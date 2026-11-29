@@ -1,0 +1,211 @@
+% PDF 第 535 页，原印第 525 页，从 §9.6 节题起。
+\section{用正交变换法化简二次型}
+
+设 \(f(\symbfit{x})=\symbfit{x}'\symbfit{A}\symbfit{x}\) 为实二次型，\(\symbfit{A}\) 为相伴的实对称矩阵，则通过非异线性变换 \(\symbfit{x}=\symbfit{P}\symbfit{y}\) 可将 \(f(\symbfit{x})\) 化为只含平方项的标准型。然而从几何的层面上看，上述处理方法并不理想。主要原因是在考虑几何对象的分类问题时，所作的线性变换通常都要求保持度量，即在欧氏空间中等价于保持内积或范数，因为这对应于两组标准正交基之间的基变换，所以过渡矩阵 \(\symbfit{P}\) 必须是正交矩阵（更严格地还可以进一步要求 \(|\symbfit{P}|=1\)）。因此从几何的层面上看，我们需要考虑实二次型和实对称矩阵在正交相似（也是正交合同）变换下的标准型。由实对称矩阵的正交相似标准型理论可知，存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},
+\]
+其中 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\) 是 \(\symbfit{A}\) 的全体特征值。因此通过正交变换 \(\symbfit{x}=\symbfit{P}\symbfit{y}\) 可将 \(f(\symbfit{x})\) 化为标准型
+\begin{equation}\label{eq:9.10}
+ \lambda_1 y_1^2+\lambda_2 y_2^2+\dots+\lambda_n y_n^2.
+\end{equation}
+具体地，用正交变换化简二次型的步骤是：
+
+(1) 写出二次型的系数矩阵 \(\symbfit{A}\)，求出 \(\symbfit{A}\) 的特征值 \(\lambda_i\) 及其线性无关的特征向量。
+
+(2) 若 \(\lambda_i\) 是 \(k\,(k>1)\) 重特征值，则用 Gram-Schmidt 正交化方法将它的 \(k\) 个线性无关的特征向量正交化。由于属于不同特征值的特征向量必互相正交，故单特征值对应的特征向量不必正交化。
+
+% PDF 第 536 页，原印第 526 页。
+(3) 假设已经得到 \(n\) 个两两正交的特征向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n\)，令 \(\symbfit{\beta}_i=\frac{\symbfit{\alpha}_i}{\|\symbfit{\alpha}_i\|}\,(1\le i\le n)\)，则 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_n\) 是一组两两正交的单位特征向量。令 \(\symbfit{P}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_n)\)，则 \(\symbfit{P}\) 就是要求的正交矩阵，此时 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，注意 \(\symbfit{\beta}_i\) 是属于特征值 \(\lambda_i\) 的特征向量。
+
+注\enspace 如果实二次型中含有未知参数，通常我们先求出这个参数，再按上面的步骤求正交矩阵。因为在正交变换过程中，特征值保持不变，所以常常利用特征值的性质确定参数。比如常用的有：特征值之和等于矩阵的迹；特征值之积等于矩阵的行列式值等。
+
+\BookEntry{例 9.48}{ex:9.48}设实二次型 \(f(x_1,\allowbreak x_2,\allowbreak x_3)=x_1^2+ax_2^2+x_3^2+2bx_1x_2+2x_1x_3+2x_2x_3\) 经过正交变换 \(\symbfit{x}=\symbfit{P}\symbfit{y}\) 可化为 \(y_2^2+4y_3^2\)，求 \(a,\allowbreak b\) 的值和正交矩阵 \(\symbfit{P}\)。
+
+解\enspace 实二次型 \(f\) 的系数矩阵为
+\[
+ \symbfit{A}=\begin{pmatrix}1&b&1\\b&a&1\\1&1&1\end{pmatrix}.
+\]
+由假设可知 \(\symbfit{A}\) 的特征值为 \(0,1,4\)，于是 \(1+a+1=0+1+4\)，从而 \(a=3\)。又 \(\symbfit{A}\) 的行列式值等于 \(0\)，经计算可得 \(b=1\)。
+
+经计算可知，\(\lambda_1=0\) 的特征向量为 \((1,0,-1)'\)；\(\lambda_2=1\) 的特征向量为 \((1,-1,1)'\)；\(\lambda_3=4\) 的特征向量为 \((1,2,1)'\)。因为属于不同特征值的特征向量互相正交，所以只需将它们单位化即可，于是
+\[
+ \symbfit{P}=\begin{pmatrix}
+ \frac1{\sqrt2}&\frac1{\sqrt3}&\frac1{\sqrt6}\\[4pt]
+ 0&-\frac1{\sqrt3}&\frac2{\sqrt6}\\[4pt]
+ -\frac1{\sqrt2}&\frac1{\sqrt3}&\frac1{\sqrt6}
+ \end{pmatrix}.\ \mdlgwhtsquare
+\]
+如果 \(n\) 元实二次型的系数矩阵 \(\symbfit{A}\) 有 \(r\) 重特征根 \(\lambda_0\)，则 \(\lambda_0\) 必有 \(r\) 个线性无关的特征向量，因此矩阵 \(\lambda_0 \symbfit{I}_n-\symbfit{A}\) 的秩为 \(n-r\)。利用这个性质也可以决定实二次型中的未知参数。下面是一个典型的例子。
+
+\BookEntry{例 9.49}{ex:9.49}设实二次型 \(f(x_1,\allowbreak x_2,\allowbreak x_3)=2x_1^2+5x_2^2+5x_3^2+2ax_1x_2+2bx_1x_3-8x_2x_3\) 经过正交变换 \(\symbfit{x}=\symbfit{P}\symbfit{y}\) 可化为 \(y_1^2+y_2^2+cy_3^2\)，求 \(a,\allowbreak b,\allowbreak c\) 的值和正交矩阵 \(\symbfit{P}\)。
+
+% PDF 第 537 页，原印第 527 页。
+解\enspace 实二次型 \(f\) 的系数矩阵为
+\[
+ \symbfit{A}=\begin{pmatrix}2&a&b\\a&5&-4\\b&-4&5\end{pmatrix}.
+\]
+由假设可知 \(\symbfit{A}\) 的特征值为 \(1,1,\allowbreak c\)，于是 \(1+1+c=2+5+5\)，从而 \(c=10\)。注意到特征值 \(1\) 的代数重数等于 \(2\)，故其几何重数也等于 \(2\)，从而 \(\mathrm r(\symbfit{I}_3-\symbfit{A})=1\)。对 \(\symbfit{I}_3-\symbfit{A}\) 进行初等变换：
+\[
+ \symbfit{I}_3-\symbfit{A}=\begin{pmatrix}-1&-a&-b\\-a&-4&4\\-b&4&-4\end{pmatrix}
+ \to\begin{pmatrix}-1&-a&-b\\-a&-4&4\\-a-b&0&0\end{pmatrix},
+\]
+故由 \(\mathrm r(\symbfit{I}_3-\symbfit{A})=1\) 可得 \(-a-b=0\)，\(\frac{-a}{-1}=\frac{-4}{-a}=\frac4{-b}\)，解出 \(a=2,\allowbreak b=-2\) 或 \(a=-2,\allowbreak b=2\)。
+
+当 \(a=2,\allowbreak b=-2\) 时，经计算可知，特征值 \(1\) 的两个线性无关的特征向量为
+\[
+ \symbfit{\alpha}_1=(-2,1,0)',\quad \symbfit{\alpha}_2=(2,0,1)',
+\]
+将它们正交化再单位化得到
+\[
+ \symbfit{\beta}_1=\left(-\frac2{\sqrt5},\frac1{\sqrt5},0\right)',\quad
+ \symbfit{\beta}_2=\left(\frac2{3\sqrt5},\frac4{3\sqrt5},\frac{\sqrt5}3\right)';
+\]
+特征值 \(10\) 的特征向量为 \(\symbfit{\alpha}_3=(-1,-2,2)'\)，将其单位化得到 \(\symbfit{\beta}_3=(-\frac13,-\frac23,\frac23)'\)，于是正交矩阵
+\[
+ \symbfit{P}=\begin{pmatrix}
+ -\frac2{\sqrt5}&\frac2{3\sqrt5}&-\frac13\\[4pt]
+ \frac1{\sqrt5}&\frac4{3\sqrt5}&-\frac23\\[4pt]
+ 0&\frac{\sqrt5}3&\frac23
+ \end{pmatrix}.
+\]
+当 \(a=-2,\allowbreak b=2\) 时，经类似的计算可得正交矩阵
+\[
+ \symbfit{P}=\begin{pmatrix}
+ -\frac2{\sqrt5}&\frac2{3\sqrt5}&-\frac13\\[4pt]
+ -\frac1{\sqrt5}&-\frac4{3\sqrt5}&\frac23\\[4pt]
+ 0&-\frac{\sqrt5}3&-\frac23
+ \end{pmatrix}.\ \mdlgwhtsquare
+\]
+
+% PDF 第 538 页，原印第 528 页。
+每个 \(n\) 阶实对称矩阵 \(\symbfit{A}\) 都有 \(n\) 个两两正交的特征向量。若已知 \(\symbfit{A}\) 的部分特征向量，利用这个性质可求出其余特征向量，从而求出正交矩阵 \(\symbfit{P}\) 以及 \(\symbfit{A}\) 自身。下面的例子可以说明这一点。
+
+\BookEntry{例 9.50}{ex:9.50}设四阶实对称矩阵 \(\symbfit{A}\) 的特征值为 \(0,0,0,4\)，且属于特征值 \(0\) 的线性无关特征向量为 \((-1,1,0,0)'\)，\((-1,0,1,0)'\)，\((-1,0,0,1)'\)，求出矩阵 \(\symbfit{A}\)。
+
+解\enspace 设属于特征值 \(4\) 的特征向量为 \((x_1,\allowbreak x_2,\allowbreak x_3,\allowbreak x_4)'\)，则它和属于特征值 \(0\) 的特征向量都正交，故
+\[
+ \begin{cases}-x_1+x_2=0,\\-x_1+x_3=0,\\-x_1+x_4=0.\end{cases}
+\]
+解此方程组得到一个线性无关解 \((1,1,1,1)'\)。用 Gram-Schmidt 正交化方法将属于特征值 \(0\) 的 \(3\) 个特征向量正交化再单位化得到
+\[
+ \left(-\frac1{\sqrt2},\frac1{\sqrt2},0,0\right)',\quad
+ \left(-\frac1{\sqrt6},-\frac1{\sqrt6},\frac2{\sqrt6},0\right)',\quad
+ \left(-\frac{\sqrt3}6,-\frac{\sqrt3}6,-\frac{\sqrt3}6,\frac{\sqrt3}2\right)'.
+\]
+又将属于特征值 \(4\) 的特征向量 \((1,1,1,1)'\) 单位化得到
+\[
+ \left(\frac12,\frac12,\frac12,\frac12\right)'.
+\]
+于是正交矩阵
+\[
+ \symbfit{P}=\begin{pmatrix}
+ -\frac1{\sqrt2}&-\frac1{\sqrt6}&-\frac{\sqrt3}6&\frac12\\[4pt]
+ \frac1{\sqrt2}&-\frac1{\sqrt6}&-\frac{\sqrt3}6&\frac12\\[4pt]
+ 0&\frac2{\sqrt6}&-\frac{\sqrt3}6&\frac12\\[4pt]
+ 0&0&\frac{\sqrt3}2&\frac12
+ \end{pmatrix},
+\qquad
+ \symbfit{A}=\symbfit{P}\operatorname{diag}\{0,0,0,4\}\symbfit{P}'
+ =\begin{pmatrix}1&1&1&1\\1&1&1&1\\1&1&1&1\\1&1&1&1\end{pmatrix}.\ \mdlgwhtsquare
+\]
+
+% PDF 第 539 页，原印第 529 页。
+\BookEntry{例 9.51}{ex:9.51}设 \(\symbfit{A}=(a_{ij})\) 为三阶实对称矩阵，\(\symbfit{A}^*\) 为 \(\symbfit{A}\) 的伴随矩阵，
+\[
+ f(x_1,x_2,x_3,x_4)=
+ \begin{vmatrix}x_1^2&x_2&x_3&x_4\\-x_2&a_{11}&a_{12}&a_{13}\\
+ -x_3&a_{21}&a_{22}&a_{23}\\-x_4&a_{31}&a_{32}&a_{33}\end{vmatrix}.
+\]
+若 \(|\symbfit{A}|=-12\)，\(\operatorname{tr}(\symbfit{A})=1\)，且 \((1,0,-2)'\) 为线性方程组 \((\symbfit{A}^*-4\symbfit{I}_3)\symbfit{x}=\symbf{0}\) 的解，试给出正交变换 \(\symbfit{x}=\symbfit{P}\symbfit{y}\) 将 \(f(x_1,\allowbreak x_2,\allowbreak x_3,\allowbreak x_4)\) 化为标准型。
+
+解\enspace 利用 \(\symbfit{A}\symbfit{A}^*=|\symbfit{A}|\symbfit{I}_3\) 经简单计算可知，\(\symbfit{\alpha}_1=(1,0,-2)'\) 也是线性方程组 \((\symbfit{A}+3\symbfit{I}_3)\symbfit{x}=\symbf{0}\) 的解，因此 \(\lambda_1=-3\) 是 \(\symbfit{A}\) 的特征值，\(\symbfit{\alpha}_1\) 是对应的特征向量。设 \(\symbfit{A}\) 的另外两个特征值为 \(\lambda_2,\allowbreak \lambda_3\)，则有
+\[
+ |\symbfit{A}|=\lambda_1\lambda_2\lambda_3=-12,\quad
+ \operatorname{tr}(\symbfit{A})=\lambda_1+\lambda_2+\lambda_3=1,
+\]
+即有 \(\lambda_2+\lambda_3=\lambda_2\lambda_3=4\)，从而可解出 \(\lambda_2=\lambda_3=2\)。设特征值 \(2\) 对应的特征向量为 \((x_1,\allowbreak x_2,\allowbreak x_3)'\)，由于属于不同特征值的特征向量相互正交，故有 \(x_1-2x_3=0\)，从而可解出 \(\symbfit{\alpha}_2=(0,1,0)'\)，\(\symbfit{\alpha}_3=(2,0,1)'\) 为特征值 \(2\) 的两个线性无关的特征向量。注意到 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 已经两两正交了，将其单位化后可得正交矩阵
+\[
+ \symbfit{Q}=\begin{pmatrix}
+ \frac1{\sqrt5}&0&\frac2{\sqrt5}\\[4pt]
+ 0&1&0\\[4pt]
+ -\frac2{\sqrt5}&0&\frac1{\sqrt5}
+ \end{pmatrix},
+\]
+使得 \(\symbfit{Q}'\symbfit{A}\symbfit{Q}=\operatorname{diag}\{-3,2,2\}\)。又由降阶公式可得
+\[
+ f(x_1,x_2,x_3,x_4)=|\symbfit{A}|\bigl(x_1^2+(x_2,x_3,x_4)\symbfit{A}^{-1}(x_2,x_3,x_4)'\bigr).
+\]
+注意到 \(\symbfit{Q}'\symbfit{A}^{-1}\symbfit{Q}=\operatorname{diag}\{-\frac13,\frac12,\frac12\}\)，若令 \(\symbfit{P}=\operatorname{diag}\{1,\allowbreak \symbfit{Q}\}\)，则 \(\symbfit{P}\) 是正交矩阵，并且正交变换 \(\symbfit{x}=\symbfit{P}\symbfit{y}\) 可将 \(f(x_1,\allowbreak x_2,\allowbreak x_3,\allowbreak x_4)\) 化为标准型
+\[
+ -12\left(y_1^2-\frac13y_2^2+\frac12y_3^2+\frac12y_4^2\right)
+ =-12y_1^2+4y_2^2-6y_3^2-6y_4^2.\ \mdlgwhtsquare
+\]
+\eqref{eq:9.10} 式还告诉我们：通过计算实二次型 \(f\) 的系数矩阵 \(\symbfit{A}\) 的全体特征值，可以快速得到 \(f\) 或 \(\symbfit{A}\) 的正负惯性指数（即正负特征值的个数）以及 \(f\) 的规范标准型。下面来看第 8 章中几道例题的新解法。
+
+% PDF 第 540 页，原印第 530 页。
+\BookEntry{例 8.8}{ex:8.8-again-9.6}设 \(\symbfit{\alpha}\) 是 \(n\) 维实列向量且 \(\symbfit{\alpha}'\symbfit{\alpha}=1\)，求矩阵 \(\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'\) 的正负惯性指数。
+
+解法 2\enspace 由\hyperref[ex:6.20]{例 6.20} 或\hyperref[ex:9.40]{例 9.40} 可知，\(\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'\) 的特征值为 \(1\)（\(n-1\) 重），\(-1\)（\(1\) 重），故其正负惯性指数分别为 \(n-1,1\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 8.9}{ex:8.9-again-9.6}求 \(n\,(n\ge2)\) 阶实对称矩阵 \(\symbfit{A}\) 的正负惯性指数，其中 \(a_i\) 均为实数：
+\[
+ \symbfit{A}=\begin{pmatrix}
+ a_1^2&a_1a_2+1&\dots&a_1a_n+1\\
+ a_2a_1+1&a_2^2&\dots&a_2a_n+1\\
+ \vdots&\vdots&&\vdots\\
+ a_na_1+1&a_na_2+1&\dots&a_n^2
+ \end{pmatrix}.
+\]
+解法 2\enspace 由\hyperref[ex:6.22]{例 6.22} 可知，\(\symbfit{A}\) 的特征值为 \(-1\)（\(n-2\) 重）及矩阵 \(\symbfit{C}\) 的两个特征值：
+\[
+ \symbfit{C}=\begin{pmatrix}
+ \displaystyle\sum_{i=1}^n a_i^2-1&\displaystyle\sum_{i=1}^n a_i\\[3pt]
+ \displaystyle\sum_{i=1}^n a_i&n-1
+ \end{pmatrix}.
+\]
+由于 \(\symbfit{C}\) 是实对称矩阵，故其特征值 \(\lambda_1,\allowbreak \lambda_2\) 都是实数；又 \(\lambda_1+\lambda_2=\operatorname{tr}(\symbfit{C})\ge0\)，故 \(\lambda_1,\allowbreak \lambda_2\) 中至少有一个为非负实数。因此，若 \(\lambda_1\lambda_2=|\symbfit{C}|>0\)，则 \(\lambda_1,\allowbreak \lambda_2\) 都是正实数；若 \(\lambda_1\lambda_2=|\symbfit{C}|=0\)，则不妨设 \(\lambda_1=0\)，于是 \(\lambda_2=\operatorname{tr}(\symbfit{C})\ge0\)。显然 \(\lambda_2\ne0\)，否则 \(\symbfit{C}=\symbfit{O}\)，矛盾，故 \(\lambda_2>0\)；若 \(\lambda_1\lambda_2=|\symbfit{C}|<0\)，则 \(\lambda_1,\allowbreak \lambda_2\) 一正一负。
+
+由\hyperref[ex:2.67]{例 2.67} 可知 \(|\symbfit{A}|=(-1)^n|\symbfit{C}|\)，因此当 \((-1)^n|\symbfit{A}|>0\) 时，\(\symbfit{A}\) 的正负惯性指数分别为 \(2,\allowbreak n-2\)；当 \(|\symbfit{A}|=0\) 时，\(\symbfit{A}\) 的正负惯性指数分别为 \(1,\allowbreak n-2\)；当 \((-1)^n|\symbfit{A}|<0\) 时，\(\symbfit{A}\) 的正负惯性指数分别为 \(1,\allowbreak n-1\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 8.10}{ex:8.10-again-9.6}设 \(\symbfit{A}\) 是 \(n\) 阶可逆实矩阵，\(\symbfit{B}=\begin{pmatrix}\symbfit{O}&\symbfit{A}\\\symbfit{A}'&\symbfit{O}\end{pmatrix}\)，求 \(\symbfit{B}\) 的正负惯性指数。
+
+解法 2\enspace 由\hyperref[ex:2.76]{例 2.76} 可得
+\[
+ |\lambda \symbfit{I}_{2n}-\symbfit{B}|=|\lambda^2 \symbfit{I}_n-\symbfit{A}'\symbfit{A}|.
+\]
+由于 \(\symbfit{A}\) 是可逆实矩阵，故 \(\symbfit{A}'\symbfit{A}\) 是正定实对称矩阵，若设其特征值为 \(\lambda_i>0\,(1\le i\le n)\)，则 \(\symbfit{B}\) 的特征值为 \(\pm\sqrt{\lambda_i}\,(1\le i\le n)\)，因此 \(\symbfit{B}\) 的正负惯性指数都等于 \(n\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 8.32}{ex:8.32-again-9.6}化下列实二次型为标准型：
+\[
+ f(x_1,x_2,\dots,x_n)=x_1x_2+x_2x_3+\dots+x_{n-1}x_n.
+\]
+
+% PDF 第 541 页，原印第 531 页，至 §9.7 节题前。
+解法 3\enspace 为了方便起见，不妨考虑 \(2f(x_1,\allowbreak x_2,\allowbreak \dots,\allowbreak x_n)\) 的系数矩阵
+\[
+ \symbfit{A}=\begin{pmatrix}
+ 0&1&&&\\
+ 1&0&1&&\\
+ &1&\ddots&\ddots&\\
+ &&\ddots&\ddots&1\\
+ &&&1&0
+ \end{pmatrix}.
+\]
+由\hyperref[ex:6.65]{例 6.65} 的计算可知，\(\symbfit{A}\) 的特征值为 \(\lambda_k=2\cos\frac{k\pi}{n+1}\,(1\le k\le n)\)。因此，当 \(n=2m\) 时，\(\symbfit{A}\) 有 \(m\) 个正特征值，\(m\) 个负特征值，于是 \(f\) 的规范标准型为 \(y_1^2-y_2^2+\dots+y_{n-1}^2-y_n^2\)；当 \(n=2m+1\) 时，\(\symbfit{A}\) 有 \(m\) 个正特征值，\(m\) 个负特征值，\(1\) 个零特征值，于是 \(f\) 的规范标准型为 \(y_1^2-y_2^2+\dots+y_{n-2}^2-y_{n-1}^2\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 8.33}{ex:8.33-again-9.6}化下列实二次型为标准型：
+\[
+ f(x_1,x_2,\dots,x_n)=\sum_{i=1}^n x_i^2+\sum_{1\le i<j\le n}x_ix_j.
+\]
+解法 4\enspace 为了方便起见，不妨考虑 \(2f(x_1,\allowbreak x_2,\allowbreak \dots,\allowbreak x_n)\) 的系数矩阵
+\[
+ \symbfit{A}=\begin{pmatrix}
+ 2&1&1&\dots&1\\
+ 1&2&1&\dots&1\\
+ 1&1&2&\dots&1\\
+ \vdots&\vdots&\vdots&&\vdots\\
+ 1&1&1&\dots&2
+ \end{pmatrix}.
+\]
+由特征值的降阶公式可得 \(|\lambda \symbfit{I}_n-\symbfit{A}|=(\lambda-1)^{n-1}(\lambda-n-1)\)，故 \(\symbfit{A}\) 的特征值为 \(1\)（\(n-1\) 重），\(n+1\)（\(1\) 重），于是 \(\symbfit{A}\) 是正定阵。因此 \(f\) 为正定型，其规范标准型为 \mbox{\(y_1^2+y_2^2+\dots+y_n^2\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)}

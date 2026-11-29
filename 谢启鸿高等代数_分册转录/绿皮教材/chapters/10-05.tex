@@ -1,0 +1,145 @@
+\section{对称型与正交几何}\label{sec:green:10.5}
+\SourcePage{477-10-05}{461}
+设 $V$ 是数域 $\mathbb K$ 上的线性空间，$g$ 是 $V$ 上的对称型。取 $V$ 的一组基 $\{e_1,e_2,\cdots,e_n\}$，设 $g$ 在这组基下的表示矩阵为 $A$，则 $A$ 是对称阵。若
+\[
+ x=x_1e_1+x_2e_2+\cdots+x_ne_n,
+\]
+则
+\[
+ g(x,x)=(x_1,x_2,\cdots,x_n)A(x_1,x_2,\cdots,x_n)'.
+\]
+这时我们得到了一个 $V$ 上的二次型。反过来，若 $f$ 是 $V$ 上的二次型，定义
+\[
+ g(x,y)=\frac12\bigl(f(x+y)-f(x)-f(y)\bigr).
+\]
+在基 $\{e_1,e_2,\cdots,e_n\}$ 下，设二次型 $f$ 的相伴对称阵为 $A$。若
+\[
+ x=x_1e_1+x_2e_2+\cdots+x_ne_n,\quad y=y_1e_1+y_2e_2+\cdots+y_ne_n,
+\]
+$\alpha,\beta$ 分别是 $x,y$ 在给定基下的坐标向量，即
+\[
+ \alpha=(x_1,x_2,\cdots,x_n)',\quad \beta=(y_1,y_2,\cdots,y_n)',
+\]
+
+\SourcePage{478}{462}
+则
+\[
+\begin{aligned}
+ g(x,y)&=\frac12\bigl((\alpha'+\beta')A(\alpha+\beta)-\alpha'A\alpha-\beta'A\beta\bigr)\\
+ &=\frac12(\alpha'A\alpha+\beta'A\beta+\beta'A\alpha+\alpha'A\beta-\alpha'A\alpha-\beta'A\beta)\\
+ &=\frac12(\alpha'A\beta+\beta'A\alpha).
+\end{aligned}
+\]
+因为 $A$ 是对称阵，故 $\alpha'A\beta=\beta'A\alpha$，于是
+\[
+ g(x,y)=g(y,x)=\alpha'A\beta.
+\]
+显然，$g$ 是 $V$ 上的对称型。从这里可以看出，对称型与二次型是等价的。在这个意义下，双线性型可以看成是二次型的推广。
+
+我们已经知道，任一 $\mathbb K$ 上的对称阵必合同于 $\mathbb K$ 上的对角阵。因此，若 $g$ 是 $V$ 上的对称型，则必存在 $V$ 的一组基，使 $g$ 在这组基下的表示矩阵为对角阵
+\[
+ \operatorname{diag}\{b_1,\cdots,b_r;0,\cdots,0\}\quad(b_i\ne0).
+\]
+这组基称为 $V$ 的正交基。
+
+欧氏空间的内积实际上就是一个正定对称型。若一个线性空间 $V$ 上定义了一个非退化的对称型，则 $V$ 上的几何学称为正交几何学。正交几何是欧氏几何的推广。下面我们来研究正交几何学中的一些基本结论。
+
+\BookEntry{定义 10.5.1}{def:10.5.1} 设 $V_i$（$i=1,2$）是有限维线性空间，$g_i$（$i=1,2$）是 $V_i$ 上非退化的对称型。若存在线性同构 $\eta:V_1\to V_2$，使
+\[
+ g_2(\eta(x),\eta(y))=g_1(x,y)
+\]
+对一切 $x,y\in V_1$ 成立，则称 $\eta$ 是 $V_1\to V_2$ 的保距同构。特别，当 $V_1=V_2=V$，$g_1=g_2=g$ 时，则 $\eta$ 称为 $(V,g)$ 上的一个正交变换。
+
+\BookEntry{定理 10.5.1}{thm:10.5.1} 设 $V$ 是数域 $\mathbb K$ 上的有限维线性空间，$g$ 是 $V$ 上非退化的对称型，则
+
+(1) $V$ 上两个正交变换之积仍是正交变换；
+
+(2) $V$ 上恒等映射是正交变换；
+
+(3) $V$ 上正交变换的逆变换也是正交变换。
+
+\BookProof 由正交变换的定义直接验证即得。\qedbook
+
+\SourcePage{479}{463}
+给定 $u\in V$ 且 $g(u,u)\ne0$，构造下列映射 $S_u$：
+\[
+ S_u(x)=x-\frac{2g(x,u)}{g(u,u)}u,
+\]
+我们有
+\[
+\begin{aligned}
+ g(S_u(x),S_u(y))
+ &=g\left(x-\frac{2g(x,u)}{g(u,u)}u,y-\frac{2g(y,u)}{g(u,u)}u\right)\\
+ &=g(x,y)-\frac{2g(y,u)}{g(u,u)}g(x,u)\\
+ &\quad-\frac{2g(x,u)}{g(u,u)}g(u,y)
+ +\frac{4g(x,u)g(y,u)}{g(u,u)^2}g(u,u)\\
+ &=g(x,y).
+\end{aligned}
+\]
+因此 $S_u$ 是正交变换。显然有 $S_u(u)=-u$。又若 $u\perp v$，则 $S_u(v)=v$。$S_u$ 称为 $V$ 上的镜像变换，它把 $u$ 映为 $-u$，而一切与 $u$ 正交的向量保持不动。由此不难验证 $S_u^2=I$，即 $S_u$ 是一个对合变换。
+
+由\hyperlink{section.9.4}{§\,9.4} 习题 12 知道，$n$ 维欧氏空间中任一正交变换均可表示为不超过 $n$ 个镜像变换之积。在正交几何中，上述结论依然成立，这就是下面的 Cartan-Dieudonné 定理。证明这个定理需要进一步引入正交几何学中的一些概念和结论，因此在这里我们就不给出相应的证明了，有兴趣的读者可以参考 \hyperlink{green.bib.4}{[4]}。
+
+\BookEntry{定理 10.5.2}{thm:10.5.2} 设 $V$ 是数域 $\mathbb K$ 上的 $n$ 维线性空间，$g$ 是 $V$ 上非退化的对称型。若 $\eta$ 是 $V$ 上的正交变换，则 $\eta$ 可以表示为不超过 $n$ 个镜像变换之积。
+
+正交几何有许多与欧氏几何相仿的性质，但也有一个明显的不同。在欧氏空间中，任一非零向量不能与自身垂直，但在正交几何中这是可能的。
+
+\BookEntry{定义 10.5.2}{def:10.5.2} 设 $V$ 是有限维线性空间，$g$ 是 $V$ 上非退化的对称型。若 $v$ 是 $V$ 中的非零向量，且 $g(v,v)=0$，则称 $v$ 是 $V$ 上的一个迷向向量。含有迷向向量的子空间称为迷向子空间，不含任何迷向向量的子空间称为全不迷向子空间。若一个子空间的非零向量全是迷向向量，则称之为全迷向子空间。
+
+一个二维线性空间若带有一个非退化的对称型且含有迷向向量，则称之为双曲平面。对双曲平面有如下基本结论。
+
+\BookEntry{定理 10.5.3}{thm:10.5.3} (1) $V$ 是双曲平面的充分必要条件是 $V$ 有一组基 $\{u,v\}$，满足条件：
+\[
+ g(u,u)=g(v,v)=0,
+\]
+
+\SourcePage{480}{464}
+\[
+ g(u,v)=g(v,u)=1,
+\]
+即 $g$ 在这组基下的表示矩阵为
+\[
+ \begin{pmatrix}0&1\\1&0\end{pmatrix};
+\]
+
+(2) 任何两个双曲平面皆保距同构；
+
+(3) 任何一个双曲平面有且只有两个一维的全迷向子空间。
+
+\BookProof (1) 设 $V$ 是双曲平面，则存在 $u\ne0$，使 $g(u,u)=0$。因为 $g$ 是非退化的，故存在 $v_0\in V$，使 $g(u,v_0)\ne0$。显然 $u,v_0$ 线性无关，故 $\{u,v_0\}$ 构成 $V$ 的一组基。不失一般性，可令 $g(u,v_0)=1$（否则在 $v_0$ 上乘一个常数）。又若 $k\in\mathbb K$，则
+\[
+ g(ku+v_0,ku+v_0)=g(v_0,v_0)+2k,
+\]
+令 $v=v_0-\frac12 g(v_0,v_0)u$，便有 $g(v,v)=0$，而这时仍有 $g(u,v)=1$。因此我们可以找到所需要的基。逆命题是显然的。
+
+(2) 由 (1) 可设两个双曲平面分别有一组基 $\{u,v\}$，$\{u',v'\}$ 适合 (1) 中的条件，作线性映射 $\varphi$，使 $\varphi(u)=u'$，$\varphi(v)=v'$。不难验证 $\varphi$ 是保距同构。
+
+(3) 设 $\{u,v\}$ 是适合 (1) 中条件的一组基。对任意的 $k,t\in\mathbb K$，
+\[
+ g(ku+tv,ku+tv)=2kt,
+\]
+因此 $ku+tv$ 为迷向向量的充分必要条件是 $k\ne0$，$t=0$ 或 $k=0$，$t\ne0$。这就是说，分别由 $u,v$ 生成的子空间是 $V$ 仅有的两个全迷向子空间。\qedbook
+
+\BookEntry{例 10.5.1}{ex:10.5.1} 设 $V$ 是实数域上的四维空间，若 $g$ 是一个非退化的对称型且其正惯性指数等于 $3$，则称 $(V,g)$ 是一个 Minkowski（闵可夫斯基）空间。$g$ 在 $V$ 适当的一组基下的表示矩阵为
+\[
+ \begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&-1\end{pmatrix}.
+\]
+$V$ 上的正交变换称为 Lorentz（洛伦兹）变换，$V$ 中的迷向向量称为光向量，$V$ 中适合 $g(x,x)>0$ 的向量 $x$ 称为空间向量，而适合 $g(x,x)<0$ 的向量 $x$ 称为时间向量。Minkowski 空间在相对论中有重要的应用。
+
+\SourcePage{481}{465}
+\ExerciseHeading{10.5}
+\begin{enumerate}
+\item 设 $g$ 是 $V$ 上非退化的对称型，$\varphi$ 是 $V$ 上的正交变换，求证：$\det\varphi=\pm1$。
+\item 若 $\varphi$ 是 $(V,g)$ 上的正交变换且 $\det\varphi=1$，求证：$\varphi$ 可以表示为偶数个镜像变换之积。
+\item 设 $\varphi$ 是 $(V,g)$ 上的线性变换，$\varphi^*$ 是 $\varphi$ 关于 $g$ 的对偶映射，证明：$\varphi$ 是正交变换的充分必要条件是 $\varphi^*\varphi=I$。
+\item 设 $V$ 是双曲平面，$\varphi$ 是 $V$ 上的正交变换且 $\det\varphi=-1$，求证：$\varphi$ 必是镜像变换。
+\item 若 $V=U_1\oplus\cdots\oplus U_r$ 且 $U_i\perp U_j$（$i\ne j$），则称 $V$ 是 $U_i$ 的正交直和，记为
+\[
+ V=U_1\perp\cdots\perp U_r.
+\]
+若 $V=U_1\perp\cdots\perp U_r=V_1\perp\cdots\perp V_r$ 且存在保距同构 $\varphi_i:U_i\to V_i$（$i=1,\cdots,r$），求证：存在 $V$ 上的正交变换 $\varphi$，使 $\varphi$ 限制在每个 $U_i$ 上就是 $\varphi_i$。
+\item 若 $\varphi$ 是 $(V,g)$ 的正交变换且 $V_1=\{x\in V\mid\varphi(x)=x\}$，求证：
+\[
+ \dim V=\dim V_1+\dim(I-\varphi)V.
+\]
+\end{enumerate}

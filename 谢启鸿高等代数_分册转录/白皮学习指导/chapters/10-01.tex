@@ -1,0 +1,174 @@
+% 源 PDF 第 614 页（原印第 604 页）
+\chapter{双线性型}\label{ch:10}
+\section{基本概念}\label{sec:10.1}
+\subsection{对偶空间}
+
+\ItemHeading{1. 对偶空间}
+设 \(V\) 是数域 \(\mathbb F\) 上的线性空间，由 \(V\) 到 \(\mathbb F\) 上的线性映射（即线性函数）全体组成的线性空间 \(V^*\) 称为 \(V\) 的共轭空间。当 \(V\) 是有限维空间时，\(V^*\) 称为 \(V\) 的对偶空间。
+
+\ItemHeading{2. 对偶基}
+设 \(V\) 是数域 \(\mathbb F\) 上的 \(n\) 维线性空间，\(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\) 是 \(V\) 的一组基，\(V\) 上的线性函数 \(\symbfit{f}_i\) 定义为 \(\symbfit{f}_i(\symbfit{e}_i)=1\)，\(\symbfit{f}_i(\symbfit{e}_j)=0\ (j\ne i)\)，则 \(\symbfit{f}_1,\symbfit{f}_2,\cdots,\symbfit{f}_n\) 是对偶空间 \(V^*\) 的一组基，称为 \(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\) 的对偶基。特别地，\(\dim V^*=\dim V\)。
+
+\ItemHeading{3. 记号 \(\langle\, ,\,\rangle\)}
+定义 \(\langle \symbfit{f},\symbfit{x}\rangle=\symbfit{f}(\symbfit{x})\)，其中 \(\symbfit{f}\in V^*\)，\(\symbfit{x}\in V\)，则 \(\langle \symbfit{f},-\rangle=\symbfit{f}\) 是 \(V\) 上的线性函数，\(\langle -, \symbfit{x}\rangle\) 是 \(V^*\) 上的线性函数。定义线性映射 \(\eta:V\to(V^*)^*=V^{**}\)，\(\eta(\symbfit{x})=\langle -, \symbfit{x}\rangle\)。
+
+\ItemHeading{4. 定理}
+当 \(V\) 是有限维空间时，线性映射 \(\eta:V\to V^{**}\) 是线性同构。如果把 \(V\) 与 \(V^{**}\) 在这个同构下等同起来，则 \(V\) 可以看成是 \(V^*\) 的对偶空间，从而 \(V\) 与 \(V^*\) 互为对偶。
+
+\ItemHeading{5. 定理}
+设 \(V,U\) 是数域 \(\mathbb F\) 上的线性空间，\(\varphi\) 是 \(V\) 到 \(U\) 的线性映射，则存在唯一的 \(U^*\) 到 \(V^*\) 的线性映射 \(\varphi^*\)，使得对任意的 \(\symbfit{x}\in V,\symbfit{f}\in U^*\) 满足等式：
+\begin{equation}\label{eq:10.1}
+  \langle\varphi^*(\symbfit{f}),\symbfit{x}\rangle=\langle \symbfit{f},\varphi(\symbfit{x})\rangle.
+\end{equation}
+线性映射 \(\varphi^*\) 称为 \(\varphi\) 的对偶映射。对偶映射具有下列性质：
+
+% 源 PDF 第 615 页（原印第 605 页），续对偶映射的性质。
+\begin{enumerate}[label=(\arabic*)]
+\item \((k_1\varphi_1+k_2\varphi_2)^*=k_1\varphi_1^*+k_2\varphi_2^*\)，其中 \(\varphi_1,\varphi_2\in\mathcal L(V,U)\)，\(k_1,k_2\in\mathbb F\)；
+\item \((\psi\varphi)^*=\varphi^*\psi^*\)，其中 \(\varphi\in\mathcal L(V,U)\)，\(\psi\in\mathcal L(U,W)\)；
+\item 若 \(\varphi:V\to U\) 是线性同构，则 \(\varphi^*:U^*\to V^*\) 也是线性同构，此时 \((\varphi^*)^{-1}=(\varphi^{-1})^*\)。
+\end{enumerate}
+
+\ItemHeading{6. 定理}
+设 \(V,U\) 是有限维线性空间，\(\varphi:V\to U\) 是线性映射，\(\varphi^*\) 是 \(\varphi\) 的对偶映射。
+
+(1) 设 \(\{\symbfit{e}_1,\cdots,\symbfit{e}_n\}\) 是 \(V\) 的一组基，\(\{\symbfit{f}_1,\cdots,\symbfit{f}_n\}\) 是其对偶基；\(\{\symbfit{u}_1,\cdots,\symbfit{u}_m\}\) 是 \(U\) 的一组基，\(\{\symbfit{g}_1,\cdots,\symbfit{g}_m\}\) 是其对偶基；\(\varphi\) 在基 \(\{\symbfit{e}_1,\cdots,\symbfit{e}_n\}\) 和基 \(\{\symbfit{u}_1,\cdots,\symbfit{u}_m\}\) 下的表示矩阵是 \(\symbfit{A}\)，则 \(\varphi^*\) 在基 \(\{\symbfit{g}_1,\cdots,\symbfit{g}_m\}\) 和基 \(\{\symbfit{f}_1,\cdots,\symbfit{f}_n\}\) 下的表示矩阵是 \(\symbfit{A}'\)。
+
+(2) \(\varphi\) 是单映射的充要条件是 \(\varphi^*\) 是满映射，\(\varphi\) 是满映射的充要条件是 \(\varphi^*\) 是单映射。特别地，\(\varphi\) 是线性同构的充要条件是 \(\varphi^*\) 也是线性同构。
+
+\subsection{双线性型}
+\ItemHeading{1. 双线性型}
+设 \(U,V\) 是数域 \(\mathbb F\) 上的线性空间，\(U\times V\) 是它们的积集合，若存在 \(U\times V\) 到 \(\mathbb F\) 的映射 \(g\) 适合下列条件：
+
+(1) 对任意的 \(\symbfit{x},\symbfit{y}\in U,\symbfit{z}\in V,\lambda\in\mathbb F\)，
+\[
+  g(\symbfit{x}+\symbfit{y},\symbfit{z})=g(\symbfit{x},\symbfit{z})+g(\symbfit{y},\symbfit{z}),\quad g(\lambda \symbfit{x},\symbfit{z})=\lambda g(\symbfit{x},\symbfit{z});
+\]
+(2) 对任意的 \(\symbfit{x}\in U,\symbfit{z},\symbfit{w}\in V,\lambda\in\mathbb F\)，
+\[
+  g(\symbfit{x},\symbfit{z}+\symbfit{w})=g(\symbfit{x},\symbfit{z})+g(\symbfit{x},\symbfit{w}),\quad g(\symbfit{x},\lambda \symbfit{z})=\lambda g(\symbfit{x},\symbfit{z}),
+\]
+则称 \(g\) 是 \(U\) 和 \(V\) 上的双线性函数或双线性型。
+
+当 \(U,V\) 是有限维线性空间时，任一 \(U\times V\) 上的双线性型均可用矩阵来表示。记 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\cdots,\symbfit{\alpha}_m\) 是 \(U\) 的基，\(\symbfit{\beta}_1,\symbfit{\beta}_2,\cdots,\symbfit{\beta}_n\) 是 \(V\) 的基，令 \(a_{ij}=g(\symbfit{\alpha}_i,\symbfit{\beta}_j)\)，则
+\[
+  \symbfit{G}=\begin{pmatrix}
+    a_{11}&a_{12}&\cdots&a_{1n}\\
+    a_{21}&a_{22}&\cdots&a_{2n}\\
+    \vdots&\vdots&&\vdots\\
+    a_{m1}&a_{m2}&\cdots&a_{mn}
+  \end{pmatrix}
+\]
+% 源 PDF 第 616 页（原印第 606 页），续表示矩阵的定义。
+\WhiteErrataSource{616}%
+称为 \(g\) 在给定基下的表示矩阵。设 \(\symbfit{\alpha}=x_1\symbfit{\alpha}_1+x_2\symbfit{\alpha}_2+\cdots+x_m\symbfit{\alpha}_m\)，\(\symbfit{\beta}=y_1\symbfit{\beta}_1+y_2\symbfit{\beta}_2+\cdots+y_n\symbfit{\beta}_n\)，\(\symbfit{x}=(x_1,x_2,\cdots,x_m)'\)，\(\symbfit{y}=(y_1,y_2,\cdots,y_n)'\) 分别为 \(\symbfit{\alpha},\symbfit{\beta}\) 的坐标向量，则
+\[
+  g(\symbfit{\alpha},\symbfit{\beta})=\symbfit{x}'\symbfit{G}\symbfit{y}.
+\]
+本节以下关于表示矩阵、矩阵标准型和维数的结论均在有限维情形下讨论。表示矩阵 \(\symbfit{G}\) 的秩称为双线性型 \(g\) 的秩，记为 \(\operatorname{r}(g)\)。
+
+\ItemHeading{2. 定理}
+设 \(g\) 是有限维线性空间 \(U,V\) 上的双线性型，则总存在 \(U,V\) 的基，使得 \(g\) 在这两组基下的表示矩阵为相抵标准型 \(\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，其中 \(r=\operatorname{r}(g)\)。
+
+\ItemHeading{3. 根子空间}
+设 \(g\) 是线性空间 \(U,V\) 上的双线性型，令
+\begin{gather*}
+  L=\{\symbfit{x}\in U\mid g(\symbfit{x},\symbfit{y})=0\text{ 对一切 }\symbfit{y}\in V\text{ 成立}\},\\
+  R=\{\symbfit{y}\in V\mid g(\symbfit{x},\symbfit{y})=0\text{ 对一切 }\symbfit{x}\in U\text{ 成立}\},
+\end{gather*}
+则 \(L\) 称为 \(g\) 的左根子空间，\(R\) 称为 \(g\) 的右根子空间。
+
+若 \(g\) 的左、右根子空间都等于零，则称 \(g\) 是非退化的双线性型。
+
+\ItemHeading{4. 定理}
+设 \(g\) 是线性空间 \(U,V\) 上的双线性型，则 \(g\) 非退化的充要条件是
+\[
+  \dim U=\dim V=\operatorname{r}(g).
+\]
+等价地，\(g\) 非退化的充要条件是它的表示矩阵为可逆矩阵。
+
+\ItemHeading{5. 定理}
+设 \(g_1,g_2\) 是线性空间 \(U,V\) 上的两个非退化双线性型，则存在 \(U\) 上的可逆线性变换 \(\varphi\) 及 \(V\) 上的可逆线性变换 \(\psi\)，使得对一切 \(\symbfit{x}\in U,\symbfit{y}\in V\)，有
+\[
+  g_2(\varphi(\symbfit{x}),\symbfit{y})=g_1(\symbfit{x},\symbfit{y}),\quad
+  g_2(\symbfit{x},\psi(\symbfit{y}))=g_1(\symbfit{x},\symbfit{y}).
+\]
+
+\subsection{纯量积}
+\ItemHeading{1. 纯量积}
+设 \(g\) 是线性空间 \(U=V\) 上的双线性型，称 \(g\) 是 \(V\) 上的一个纯量积（或数量积）。
+
+% 源 PDF 第 617 页（原印第 607 页）
+\ItemHeading{2. 对称型和交错型}
+设 \(g\) 是线性空间 \(V\) 上的纯量积，若对任意的 \(\symbfit{x},\symbfit{y}\in V\)，都有
+\[
+  g(\symbfit{x},\symbfit{y})=g(\symbfit{y},\symbfit{x}),
+\]
+则称 \(g\) 是 \(V\) 上的对称型；若对任意的 \(\symbfit{x},\symbfit{y}\in V\)，都有
+\[
+  g(\symbfit{x},\symbfit{y})=-g(\symbfit{y},\symbfit{x}),
+\]
+则称 \(g\) 是 \(V\) 上的交错型（或反对称型）。
+
+\ItemHeading{3. 正交}
+设 \(g\) 是线性空间 \(V\) 上的纯量积，\(\symbfit{x},\symbfit{y}\in V\)，若 \(g(\symbfit{x},\symbfit{y})=0\)，则称 \(\symbfit{x}\) 左正交（或左垂直）于 \(\symbfit{y}\)，称 \(\symbfit{y}\) 右正交（或右垂直）于 \(\symbfit{x}\)，记为 \(\symbfit{x}\perp \symbfit{y}\)。
+
+\ItemHeading{4. 定理}
+设 \(g\) 是线性空间 \(V\) 上的纯量积，若对任意的 \(\symbfit{x},\symbfit{y}\in V\) 都有 \(\symbfit{x}\perp \symbfit{y}\) 当且仅当 \(\symbfit{y}\perp \symbfit{x}\)，则 \(g\) 必是对称型或交错型。
+
+\ItemHeading{5. 定理}
+设 \(g_1,g_2\) 是线性空间 \(V\) 上的非退化纯量积，则存在 \(V\) 上唯一的可逆线性变换 \(\varphi\)，使得对任意的 \(\symbfit{x},\symbfit{y}\in V\)，都有
+\[
+  g_2(\varphi(\symbfit{x}),\symbfit{y})=g_1(\symbfit{x},\symbfit{y}).
+\]
+
+\subsection{交错型与辛空间}
+\ItemHeading{1. 辛空间}
+设 \(V\) 是数域 \(\mathbb F\) 上的线性空间，若在 \(V\) 上定义了一个非退化的交错型，则称 \(V\) 为辛空间。
+
+\ItemHeading{2. 定理}
+设 \(g\) 是 \(V\) 上的交错型，则存在 \(V\) 的一组基，使得 \(g\) 在这组基下的表示矩阵为分块对角矩阵：
+\[
+  \operatorname{diag}\{\symbfit{S},\cdots,\symbfit{S},0,\cdots,0\},
+\]
+
+% 源 PDF 第 618 页（原印第 608 页），续交错型的标准型。
+其中 \(\symbfit{S}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)，这组基称为 \(V\) 的辛基。
+
+\ItemHeading{3. 辛变换}
+设 \(V\) 是辛空间，\(\varphi\) 是 \(V\) 上的可逆线性变换，若 \(g(\varphi(\symbfit{x}),\varphi(\symbfit{y}))=g(\symbfit{x},\symbfit{y})\) 对任意的 \(\symbfit{x},\symbfit{y}\in V\) 成立，则称 \(\varphi\) 是 \(V\) 上的辛变换。
+
+\ItemHeading{4. 定理}
+设 \(V\) 是数域 \(\mathbb F\) 上的辛空间，则
+\begin{enumerate}[label=(\arabic*)]
+\item \(V\) 上的线性变换 \(\varphi\) 是辛变换的充要条件是 \(\varphi\) 将辛基变到辛基；
+\item 两个辛变换之积仍是辛变换；
+\item 恒等变换是辛变换；
+\item 辛变换的逆变换是辛变换。
+\end{enumerate}
+
+\subsection{对称型和正交空间}
+\ItemHeading{1. 正交空间}
+设 \(V\) 是数域 \(\mathbb F\) 上的线性空间，若在 \(V\) 上定义了一个非退化的对称型，则称 \(V\) 为（正则）正交空间。
+
+\ItemHeading{2. 定理}
+设 \(g\) 是 \(V\) 上的对称型，则必存在 \(V\) 的一组基，使得 \(g\) 在这组基下的表示矩阵为对角矩阵：
+\[
+  \operatorname{diag}\{b_1,\cdots,b_r,0,\cdots,0\},
+\]
+这组基称为 \(V\) 的正交基。
+
+\ItemHeading{3. 迷向向量}
+设 \(\symbfit{x}\) 是正交空间 \(V\) 中的非零向量，若 \(g(\symbfit{x},\symbfit{x})=0\)，则称 \(\symbfit{x}\) 是迷向向量。含有迷向向量的子空间称为迷向子空间。
+
+\ItemHeading{4. 正交变换}
+设 \(V\) 是正交空间，\(\varphi\) 是 \(V\) 上的可逆线性变换，若 \(g(\varphi(\symbfit{x}),\varphi(\symbfit{y}))=g(\symbfit{x},\symbfit{y})\) 对任意的 \(\symbfit{x},\symbfit{y}\in V\) 成立，则称 \(\varphi\) 是 \(V\) 上的正交变换。
+
+% 源 PDF 第 619 页（原印第 609 页），至 §10.2 标题前。
+\ItemHeading{5. 定理}
+设 \(V\) 是数域 \(\mathbb F\) 上的正交空间，则
+\begin{enumerate}[label=(\arabic*)]
+\item 两个正交变换之积是正交变换；
+\item 恒等变换是正交变换；
+\item 正交变换的逆变换是正交变换。
+\end{enumerate}

@@ -1,0 +1,211 @@
+% 原 PDF 401，原印 391。自 §7.7 标题起。
+\section{过渡矩阵的求法}
+
+在 \S~6.4 中，我们介绍了对可对角化矩阵 \(\symbfit{A}\)，如何求过渡矩阵 \(\symbfit{P}\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 是对角矩阵。现在我们要介绍对一般的矩阵 \(\symbfit{A}\)（未必可对角化），如何求过渡矩阵 \(\symbfit{P}\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 为 Jordan 标准型。下面将介绍 3 种方法：第一种方法是利用 \(\lambda\)-矩阵的初等变换，通过计算特征矩阵之间的相抵变换来得到 \(\symbfit{P}\)；第二种方法是求解线性方程组，通过计算特征向量和广义特征向量来得到 \(\symbfit{P}\)；第三种方法是利用 Jordan 标准型的几何意义，通过计算循环子空间的循环向量来得到 \(\symbfit{P}\)。当矩阵的阶数很大时，这些方法都要涉及复杂的计算。对于一般的阶数较低的数字矩阵，我们通常使用第二种方法。
+
+\ItemHeading{方法 1：计算特征矩阵之间的相抵变换}
+
+\BookEntry{例 7.58}{ex:7.58}
+设 \(\symbfit{A}\) 是 \(n\) 阶数字矩阵，\(\symbfit{P}(\lambda)\) 及 \(\symbfit{Q}(\lambda)\) 是同阶可逆 \(\lambda\)-矩阵，且
+\[
+ \symbfit{Q}(\lambda)(\lambda \symbfit{I}_n-\symbfit{A})\symbfit{P}(\lambda)=\lambda \symbfit{I}_n-\symbfit{J},
+\]
+其中 \(\symbfit{J}\) 是 \(\symbfit{A}\) 的 Jordan 标准型。又
+\[
+ \symbfit{P}(\lambda)=\symbfit{T}(\lambda)(\lambda \symbfit{I}_n-\symbfit{J})+\symbfit{P},
+\]
+其中 \(\symbfit{P}\) 是数字矩阵，求证：\(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)。
+
+\par\indent 证明\enspace 由已知可得 \((\lambda \symbfit{I}_n-\symbfit{A})\symbfit{P}(\lambda)=\symbfit{Q}(\lambda)^{-1}(\lambda \symbfit{I}_n-\symbfit{J})\)。代入 \(\symbfit{P}(\lambda)\)，可得
+\[
+ (\lambda \symbfit{I}_n-\symbfit{A})\bigl(\symbfit{T}(\lambda)(\lambda \symbfit{I}_n-\symbfit{J})+\symbfit{P}\bigr)=\symbfit{Q}(\lambda)^{-1}(\lambda \symbfit{I}_n-\symbfit{J}).
+\]
+% 原 PDF 402，原印 392。
+整理可得
+\[
+ (\lambda \symbfit{I}_n-\symbfit{A})\symbfit{P}=\bigl(\symbfit{Q}(\lambda)^{-1}-(\lambda \symbfit{I}_n-\symbfit{A})\symbfit{T}(\lambda)\bigr)(\lambda \symbfit{I}_n-\symbfit{J}).
+\]
+比较 \(\lambda\) 的次数可知，\(\symbfit{Q}(\lambda)^{-1}-(\lambda \symbfit{I}_n-\symbfit{A})\symbfit{T}(\lambda)\) 必须是数字矩阵，记之为 \(\symbfit{R}\)，于是
+\[
+ (\lambda \symbfit{I}_n-\symbfit{A})\symbfit{P}=\symbfit{R}(\lambda \symbfit{I}_n-\symbfit{J}).
+\]
+去括号再次比较次数可得 \(\symbfit{P}=\symbfit{R},\allowbreak \ \symbfit{A}\symbfit{P}=\symbfit{R}\symbfit{J}\)。若可证明 \(\symbfit{P}\) 是可逆矩阵，即有 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)。由 \(\symbfit{Q}(\lambda)^{-1}-(\lambda \symbfit{I}_n-\symbfit{A})\symbfit{T}(\lambda)=\symbfit{R}\) 可得
+\[
+ \symbfit{I}_n=\symbfit{Q}(\lambda)(\lambda \symbfit{I}_n-\symbfit{A})\symbfit{T}(\lambda)+\symbfit{Q}(\lambda)\symbfit{R}.
+\]
+注意到 \(\symbfit{Q}(\lambda)(\lambda \symbfit{I}_n-\symbfit{A})=(\lambda \symbfit{I}_n-\symbfit{J})\symbfit{P}(\lambda)^{-1}\)，故
+\[
+ \symbfit{I}_n=(\lambda \symbfit{I}_n-\symbfit{J})\symbfit{P}(\lambda)^{-1}\symbfit{T}(\lambda)+\symbfit{Q}(\lambda)\symbfit{R}.
+\]
+设 \(\symbfit{Q}(\lambda)=(\lambda \symbfit{I}_n-\symbfit{J})\symbfit{M}(\lambda)+\symbfit{N}\)，其中 \(\symbfit{N}\) 是数字矩阵，于是
+\[
+ \symbfit{I}_n=(\lambda \symbfit{I}_n-\symbfit{J})\bigl(\symbfit{P}(\lambda)^{-1}\symbfit{T}(\lambda)+\symbfit{M}(\lambda)\symbfit{R}\bigr)+\symbfit{N}\symbfit{R}.
+\]
+比较次数可得 \(\symbfit{N}\symbfit{R}=\symbfit{I}_n\)，即 \(\symbfit{R}\) 可逆，也即 \(\symbfit{P}\) 可逆。 \(\mdlgwhtsquare\)
+
+由例 7.58 可知，两个数字矩阵相似当且仅当它们的特征矩阵作为 \(\lambda\)-矩阵相抵。
+
+\ItemHeading{方法 2：计算特征向量和广义特征向量}
+
+\BookEntry{例 7.59}{ex:7.59}
+设复四维空间上的线性变换 \(\varphi\) 在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{e}_3,\allowbreak \symbfit{e}_4\}\) 下的表示矩阵为
+\[
+ \symbfit{A}=\begin{pmatrix}4&-1&1&-7\\9&-2&-7&-1\\0&0&5&-8\\0&0&2&-3\end{pmatrix},
+\]
+求一组新基，使 \(\varphi\) 在这组新基下的表示矩阵是 \(\symbfit{A}\) 的 Jordan 标准型，并求过渡矩阵。
+
+\par\indent 解\enspace 通过计算可知 \(\lambda \symbfit{I}_4-\symbfit{A}\) 的法式为 \(\operatorname{diag}\{1,\allowbreak 1,\allowbreak (\lambda-1)^2,\allowbreak (\lambda-1)^2\}\)，故 \(\symbfit{A}\) 的初等因子组为 \((\lambda-1)^2,\allowbreak (\lambda-1)^2\)，从而 \(\symbfit{A}\) 的 Jordan 标准型为
+\[
+ \symbfit{J}=\begin{pmatrix}1&1&0&0\\0&1&0&0\\0&0&1&1\\0&0&0&1\end{pmatrix}.
+\]
+% 原 PDF 403，原印 393。
+设过渡矩阵为 \(\symbfit{P}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3,\allowbreak \symbfit{\alpha}_4)\)，则 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)，即
+\[
+ \symbfit{A}\symbfit{P}=(\symbfit{A}\symbfit{\alpha}_1,\symbfit{A}\symbfit{\alpha}_2,\symbfit{A}\symbfit{\alpha}_3,\symbfit{A}\symbfit{\alpha}_4)=\symbfit{P}\symbfit{J}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_3,\symbfit{\alpha}_4)\symbfit{J},
+\]
+从而得到线性方程组：
+\[
+ (\symbfit{A}-\symbfit{I})\symbfit{\alpha}_1=0,\quad(\symbfit{A}-\symbfit{I})\symbfit{\alpha}_2=\symbfit{\alpha}_1,\quad(\symbfit{A}-\symbfit{I})\symbfit{\alpha}_3=0,\quad(\symbfit{A}-\symbfit{I})\symbfit{\alpha}_4=\symbfit{\alpha}_3.
+\]
+求解 \((\symbfit{A}-\symbfit{I})x=0\) 得到两个线性无关的解，将它们分别作为 \(\symbfit{\alpha}_1\) 和 \(\symbfit{\alpha}_3\)：
+\[
+ \symbfit{\alpha}_1=(1,3,0,0)',\quad \symbfit{\alpha}_3=(5,0,6,3)'.
+\]
+再求解方程组 \((\symbfit{A}-\symbfit{I})x=\symbfit{\alpha}_1,\allowbreak \ (\symbfit{A}-\symbfit{I})x=\symbfit{\alpha}_3\)，得到
+\[
+ \symbfit{\alpha}_2=(\tfrac13,0,0,0)',\quad \symbfit{\alpha}_4=(\tfrac76,0,\tfrac32,0)'.
+\]
+因此过渡矩阵
+\[
+ \symbfit{P}=\begin{pmatrix}1&\tfrac13&5&\tfrac76\\3&0&0&0\\0&0&6&\tfrac32\\0&0&3&0\end{pmatrix},
+\]
+新基为 \((\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \symbfit{f}_3,\allowbreak \symbfit{f}_4)=(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{e}_3,\allowbreak \symbfit{e}_4)\symbfit{P}\)，即
+\[
+ \symbfit{f}_1=\symbfit{e}_1+3\symbfit{e}_2,\quad \symbfit{f}_2=\tfrac13\symbfit{e}_1,\quad \symbfit{f}_3=5\symbfit{e}_1+6\symbfit{e}_3+3\symbfit{e}_4,\quad \symbfit{f}_4=\tfrac76\symbfit{e}_1+\tfrac32\symbfit{e}_3. \quad\mdlgwhtsquare
+\]
+
+\par\indent 注\enspace 在例 7.59 中，任取 \((\symbfit{A}-\symbfit{I})x=0\) 的两个线性无关的解作为特征向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_3\)，都可以解出对应的广义特征向量 \(\symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_4\)，即线性方程组 \((\symbfit{A}-\symbfit{I})x=\symbfit{\alpha}_1\) 和 \((\symbfit{A}-\symbfit{I})x=\symbfit{\alpha}_3\) 的可解性不依赖于 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_3\) 的选取（请读者自行思考其中的原因），但这并非是普遍的情形。一般来说，我们总可以取到 \((\symbfit{A}-\lambda_0\symbfit{I})x=0\) 的一个非零解 \(\symbfit{\alpha}_1\)（即特征值 \(\lambda_0\) 的特征向量），但若 \(\symbfit{\alpha}_1\) 选取不当，线性方程组 \((\symbfit{A}-\lambda_0\symbfit{I})x=\symbfit{\alpha}_1\) 有可能是无解的（即求不出对应的广义特征向量）。因此在选取特征向量时，需要我们仔细观察或设立参数，这样才能保证最终得到正确的结果。让我们来看下面两个例题中的具体分析。
+
+\BookEntry{例 7.60}{ex:7.60}
+设 \(\symbfit{A}=\begin{pmatrix}2&6&-15\\1&1&-5\\1&2&-6\end{pmatrix}\)，求非异阵 \(\symbfit{P}\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 为 Jordan 标准型。
+
+% 原 PDF 404，原印 394。
+\par\indent 解\enspace 通过计算可知 \(\lambda \symbfit{I}_3-\symbfit{A}\) 的法式为 \(\operatorname{diag}\{1,\allowbreak \lambda+1,\allowbreak (\lambda+1)^2\}\)，故 \(\symbfit{A}\) 的初等因子组为 \(\lambda+1,\allowbreak (\lambda+1)^2\)，从而 \(\symbfit{A}\) 的 Jordan 标准型为
+\[
+ \symbfit{J}=\begin{pmatrix}-1&0&0\\0&-1&1\\0&0&-1\end{pmatrix}.
+\]
+设非异阵 \(\symbfit{P}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3)\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)，则 \(\symbfit{A}\symbfit{P}=(\symbfit{A}\symbfit{\alpha}_1,\allowbreak \symbfit{A}\symbfit{\alpha}_2,\allowbreak \symbfit{A}\symbfit{\alpha}_3)=\symbfit{P}\symbfit{J}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3)\symbfit{J}\)，从而得到线性方程组：
+\[
+ (\symbfit{A}+\symbfit{I}_3)\symbfit{\alpha}_1=0,\quad(\symbfit{A}+\symbfit{I}_3)\symbfit{\alpha}_2=0,\quad(\symbfit{A}+\symbfit{I}_3)\symbfit{\alpha}_3=\symbfit{\alpha}_2.
+\]
+求解 \((\symbfit{A}+\symbfit{I}_3)x=0\) 得到两个线性无关的解 \(\symbfit{\beta}_1=(-2,\allowbreak 1,\allowbreak 0)'\) 和 \(\symbfit{\beta}_2=(5,\allowbreak 0,\allowbreak 1)'\)。注意到 \((\symbfit{A}+\symbfit{I}_3)x=\symbfit{\beta}_i\ (i=1,\allowbreak 2)\) 都是无解的，故不能将 \(\symbfit{\beta}_1\) 或 \(\symbfit{\beta}_2\) 直接作为 \(\symbfit{\alpha}_2\) 来求广义特征向量 \(\symbfit{\alpha}_3\)。一般地，可设 \(\symbfit{\alpha}_2=k_1\symbfit{\beta}_1+k_2\symbfit{\beta}_2=(-2k_1+5k_2,\allowbreak k_1,\allowbreak k_2)'\)，代入 \((\symbfit{A}+\symbfit{I}_3)x=\symbfit{\alpha}_2\) 中，利用 \(\mathrm r(\symbfit{A}+\symbfit{I}_3,\allowbreak \symbfit{\alpha}_2)=\mathrm r(\symbfit{A}+\symbfit{I}_3)\) 可得 \(k_1=k_2\)。因此，可取 \(\symbfit{\alpha}_1=\symbfit{\beta}_1=(-2,\allowbreak 1,\allowbreak 0)'\)，\(\symbfit{\alpha}_2=\symbfit{\beta}_1+\symbfit{\beta}_2=(3,\allowbreak 1,\allowbreak 1)'\)，此时可解出 \(\symbfit{\alpha}_3=(1,\allowbreak 0,\allowbreak 0)'\)，于是
+\[
+ \symbfit{P}=\begin{pmatrix}-2&3&1\\1&1&0\\0&1&0\end{pmatrix}. \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 7.61}{ex:7.61}
+设 \(\symbfit{A}=\begin{pmatrix}1&-1&0&1\\1&1&1&0\\0&-1&1&1\\1&0&1&1\end{pmatrix}\)，求非异阵 \(\symbfit{P}\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 为 Jordan 标准型。
+
+\par\indent 解\enspace 通过计算可知 \(\lambda \symbfit{I}_4-\symbfit{A}\) 的法式为 \(\operatorname{diag}\{1,\allowbreak 1,\allowbreak \lambda-1,\allowbreak (\lambda-1)^3\}\)，故 \(\symbfit{A}\) 的初等因子组为 \(\lambda-1,\allowbreak (\lambda-1)^3\)，从而 \(\symbfit{A}\) 的 Jordan 标准型为 \(\symbfit{J}=\operatorname{diag}\{1,\allowbreak \symbfit{J}_3(1)\}\)。设非异阵 \(\symbfit{P}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3,\allowbreak \symbfit{\alpha}_4)\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)，则 \(\symbfit{A}\symbfit{P}=(\symbfit{A}\symbfit{\alpha}_1,\allowbreak \symbfit{A}\symbfit{\alpha}_2,\allowbreak \symbfit{A}\symbfit{\alpha}_3,\allowbreak \symbfit{A}\symbfit{\alpha}_4)=\symbfit{P}\symbfit{J}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3,\allowbreak \symbfit{\alpha}_4)\symbfit{J}\)，从而得到线性方程组：
+\[
+ (\symbfit{A}-\symbfit{I}_4)\symbfit{\alpha}_1=0,\quad(\symbfit{A}-\symbfit{I}_4)\symbfit{\alpha}_2=0,\quad(\symbfit{A}-\symbfit{I}_4)\symbfit{\alpha}_3=\symbfit{\alpha}_2,\quad(\symbfit{A}-\symbfit{I}_4)\symbfit{\alpha}_4=\symbfit{\alpha}_3.
+\]
+求解 \((\symbfit{A}-\symbfit{I}_4)x=0\) 得到两个线性无关的解 \(\symbfit{\beta}_1=(-1,\allowbreak 0,\allowbreak 1,\allowbreak 0)'\) 和 \(\symbfit{\beta}_2=(0,\allowbreak 1,\allowbreak 0,\allowbreak 1)'\)。设 \(\symbfit{\alpha}_2=k_1\symbfit{\beta}_1+k_2\symbfit{\beta}_2\)，代入 \((\symbfit{A}-\symbfit{I}_4)x=\symbfit{\alpha}_2\) 中，利用 \(\mathrm r(\symbfit{A}-\symbfit{I}_4,\allowbreak \symbfit{\alpha}_2)=\mathrm r(\symbfit{A}-\symbfit{I}_4)\) 可得 \(k_1=0\)。于是可取 \(\symbfit{\alpha}_2=k_2\symbfit{\beta}_2\)，解出 \(\symbfit{\alpha}_3=k_2\symbfit{e}_1+k_3\symbfit{\beta}_1+k_4\symbfit{\beta}_2\)，其中 \(\symbfit{e}_1=(1,\allowbreak 0,\allowbreak 0,\allowbreak 0)'\)。再代入 \((\symbfit{A}-\symbfit{I}_4)x=\symbfit{\alpha}_3\) 中，利用 \(\mathrm r(\symbfit{A}-\symbfit{I}_4,\allowbreak \symbfit{\alpha}_3)=\mathrm r(\symbfit{A}-\symbfit{I}_4)\) 可得 \(k_2=2k_3\)。于是%
+% 原 PDF 405，原印 395。
+可取 \(k_2=2,\allowbreak k_3=1,\allowbreak k_4=0\)，最终得到特征向量 \(\symbfit{\alpha}_1=\symbfit{\beta}_1=(-1,\allowbreak 0,\allowbreak 1,\allowbreak 0)'\)，\(\symbfit{\alpha}_2=2\symbfit{\beta}_2=(0,\allowbreak 2,\allowbreak 0,\allowbreak 2)'\)，1 级广义特征向量 \(\symbfit{\alpha}_3=2\symbfit{e}_1+\symbfit{\beta}_1=(1,\allowbreak 0,\allowbreak 1,\allowbreak 0)'\)，2 级广义特征向量 \(\symbfit{\alpha}_4=(0,\allowbreak 0,\allowbreak 0,\allowbreak 1)'\)，从而
+\[
+ \symbfit{P}=\begin{pmatrix}-1&0&1&0\\0&2&0&0\\1&0&1&0\\0&2&0&1\end{pmatrix}. \quad\mdlgwhtsquare
+\]
+
+\ItemHeading{方法 3：计算循环子空间的循环向量}
+
+根据 \S~7.10 中所述 Jordan 标准型的几何意义，全空间可分解为不同特征值的根子空间的直和，每个根子空间可分解为若干个循环子空间的直和，每个循环子空间对应于一条循环轨道，这条轨道由循环向量（即最高级的广义特征向量）生成。下面以幂零根子空间为例，说明如何确定所有的循环向量，从而确定所有的基向量（等价于求过渡矩阵 \(\symbfit{P}\)）。
+
+\BookEntry{例 7.62}{ex:7.62}
+设 9 阶幂零矩阵 \(\symbfit{A}\) 的 Jordan 标准型 \(\symbfit{J}=\operatorname{diag}\{0,\allowbreak \symbfit{J}_2(0),\allowbreak \symbfit{J}_3(0),\allowbreak \symbfit{J}_3(0)\}\)，求非异阵 \(\symbfit{P}\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)。
+
+\par\indent 解\enspace 由已知条件 \(\symbfit{A}^3=\symbfit{O},\allowbreak \ \mathrm r(\symbfit{A}^2)=2\) 且 \(\mathrm r(\symbfit{A})=5\)，可设 \(\symbfit{A}^2x=0\) 的基础解系为 \(\{\symbfit{\eta}_i,\allowbreak 1\le i\le7\}\)。由于 \(\symbfit{A}^2\) 的列秩为 2，故不妨设 \(\symbfit{A}^2\) 的第 1 列和第 2 列是 \(\symbfit{A}^2\) 列向量的极大无关组，即 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2\) 线性无关，其中 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2\) 是 9 维标准单位列向量的前两个。考虑限制映射
+\(\symbfit{A}|_{\operatorname{Ker} \symbfit{A}^2}:\operatorname{Ker} \symbfit{A}^2\to\operatorname{Ker} \symbfit{A}\)，容易验证
+\(\operatorname{Ker}(\symbfit{A}|_{\operatorname{Ker} \symbfit{A}^2})=\operatorname{Ker} \symbfit{A}\)，
+\(\operatorname{\symbfit{I}m}(\symbfit{A}|_{\operatorname{Ker} \symbfit{A}^2})=\operatorname{Ker} \symbfit{A}\cap\operatorname{\symbfit{I}m} \symbfit{A}\)。
+由 \(\dim\operatorname{Ker} \symbfit{A}^2=7,\allowbreak \ \dim\operatorname{Ker} \symbfit{A}=4\) 可知
+\(\dim(\operatorname{Ker} \symbfit{A}\cap\operatorname{\symbfit{I}m} \symbfit{A})=3\)，且
+\(\operatorname{Ker} \symbfit{A}\cap\operatorname{\symbfit{I}m} \symbfit{A}=L(\symbfit{A}\symbfit{\eta}_i,\allowbreak 1\le i\le7)\)。注意到 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2\) 是 \(\operatorname{Ker} \symbfit{A}\cap\operatorname{\symbfit{I}m} \symbfit{A}\) 中两个线性无关的向量，故可从其生成元中取出一个向量，不妨设为 \(\symbfit{A}\symbfit{\eta}_1\)，使得 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2,\allowbreak \symbfit{A}\symbfit{\eta}_1\) 线性无关。再次注意到 \(\dim\operatorname{Ker} \symbfit{A}=4\)，且 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2,\allowbreak \symbfit{A}\symbfit{\eta}_1\) 是 \(\operatorname{Ker} \symbfit{A}\) 中 3 个线性无关的向量，故可从其一组基（即 \(\symbfit{A}x=0\) 的基础解系）中取出一个向量 \(\symbfit{\xi}_1\)，使得 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2,\allowbreak \symbfit{A}\symbfit{\eta}_1,\allowbreak \symbfit{\xi}_1\) 线性无关。
+
+下面证明：\(\{\symbfit{e}_1,\allowbreak \symbfit{A}\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{A}\symbfit{e}_2,\allowbreak \symbfit{A}^2\symbfit{e}_2,\allowbreak \symbfit{\eta}_1,\allowbreak \symbfit{A}\symbfit{\eta}_1,\allowbreak \symbfit{\xi}_1\}\) 构成 \(\mathbb{C}^9\) 的一组基。只要证明它们线性无关即可。设 \(c_1,\allowbreak \dots,\allowbreak c_9\in\mathbb{C}\)，使得
+\begin{equation}\label{eq:7.10}
+\begin{aligned}
+ &c_1\symbfit{e}_1+c_2\symbfit{A}\symbfit{e}_1+c_3\symbfit{A}^2\symbfit{e}_1+c_4\symbfit{e}_2+c_5\symbfit{A}\symbfit{e}_2+c_6\symbfit{A}^2\symbfit{e}_2\\
+ &\qquad+c_7\symbfit{\eta}_1+c_8\symbfit{A}\symbfit{\eta}_1+c_9\symbfit{\xi}_1=0.
+\end{aligned}
+\end{equation}
+将 \eqref{eq:7.10} 式作用 \(\symbfit{A}^2\) 可得
+\[
+ c_1\symbfit{A}^2\symbfit{e}_1+c_4\symbfit{A}^2\symbfit{e}_2=0,
+\]
+% 原 PDF 406，原印 396。
+\WhiteErrataSource{406}%
+由 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2\) 线性无关可知 \(c_1=c_4=0\)。将 \eqref{eq:7.10} 式作用 \(\symbfit{A}\) 可得
+\[
+ c_2\symbfit{A}^2\symbfit{e}_1+c_5\symbfit{A}^2\symbfit{e}_2+c_7\symbfit{A}\symbfit{\eta}_1=0,
+\]
+由 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2,\allowbreak \symbfit{A}\symbfit{\eta}_1\) 线性无关可知 \(c_2=c_5=c_7=0\)。\eqref{eq:7.10} 式最后变成
+\[
+ c_3\symbfit{A}^2\symbfit{e}_1+c_6\symbfit{A}^2\symbfit{e}_2+c_8\symbfit{A}\symbfit{\eta}_1+c_9\symbfit{\xi}_1=0,
+\]
+由 \(\symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2,\allowbreak \symbfit{A}\symbfit{\eta}_1,\allowbreak \symbfit{\xi}_1\) 线性无关可知 \(c_3=c_6=c_8=c_9=0\)。有了上面这组基，我们可以把 4 个循环子空间的循环轨道全部确定如下：
+\[
+\begin{array}{ccccccccc}
+ \text{轨道 1}&&\text{轨道 2}&&\text{轨道 3}&&\text{轨道 4}&&\\
+ &&&&\symbfit{e}_1&\text{------}&\symbfit{e}_2&\text{------}&\text{2 级广义特征向量}\\
+ &&&&\downarrow&&\downarrow&&\\
+ &&\symbfit{\eta}_1&\text{------}&\symbfit{A}\symbfit{e}_1&\text{------}&\symbfit{A}\symbfit{e}_2&\text{------}&\text{1 级广义特征向量}\\
+ &&\downarrow&&\downarrow&&\downarrow&&\\
+ \symbfit{\xi}_1&\text{------}&\symbfit{A}\symbfit{\eta}_1&\text{------}&\symbfit{A}^2\symbfit{e}_1&\text{------}&\symbfit{A}^2\symbfit{e}_2&\text{------}&\text{0 级广义特征向量}\\
+ \downarrow&&\downarrow&&\downarrow&&\downarrow&&\\
+ 0&&0&&0&&0&&
+\end{array}
+\]
+最后，令 \(\symbfit{P}=(\symbfit{\xi}_1,\allowbreak \symbfit{A}\symbfit{\eta}_1,\allowbreak \symbfit{\eta}_1,\allowbreak \symbfit{A}^2\symbfit{e}_1,\allowbreak \symbfit{A}\symbfit{e}_1,\allowbreak \symbfit{e}_1,\allowbreak \symbfit{A}^2\symbfit{e}_2,\allowbreak \symbfit{A}\symbfit{e}_2,\allowbreak \symbfit{e}_2)\) 即为所求。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 例 7.62 采用的方法可以推广到一般的情形，其原理是：设 \(n\) 阶幂零矩阵 \(\symbfit{A}\) 的极小多项式为 \(\lambda^k\)，记 \(W_i=\operatorname{Im}(\symbfit{A}^i)\cap\operatorname{Ker}\symbfit{A}\)（\(0\le i\le k\)）。从 \(i=k-1\) 到 \(0\)，逐次把 \(W_{i+1}\) 的基补成 \(W_i\) 的基。对每个新补入的向量 \(\symbfit{w}\)，取 \(\symbfit{\xi}\) 使 \(\symbfit{A}^i\symbfit{\xi}=\symbfit{w}\)，得到一条长度 \(i+1\) 的链。所有链底组成 \(\operatorname{Ker}\symbfit{A}\) 的一组基，各链合成一组 Jordan 基。具体的证明请读者参考 [10]。
+
+例 7.59 的解法 2\quad \(\symbfit{A}\) 的初等因子组的计算同解法 1，可得 \(\symbfit{A}\) 的 Jordan 标准型 \(\symbfit{J}=\operatorname{diag}\{\symbfit{J}_2(1),\allowbreak \symbfit{J}_2(1)\}\)。注意到 \((\symbfit{A}-\symbfit{I}_4)^2=\symbfit{O}\) 且 \(\mathrm r(\symbfit{A}-\symbfit{I}_4)=2\)，故可取 \(\symbfit{A}-\symbfit{I}_4\) 的第 1 列和第 3 列作为其列向量的极大无关组。因此 \(\symbfit{e}_1=(1,\allowbreak 0,\allowbreak 0,\allowbreak 0)'\)，\(\symbfit{e}_3=(0,\allowbreak 0,\allowbreak 1,\allowbreak 0)'\) 为广义特征向量，使得 \((\symbfit{A}-\symbfit{I}_4)\symbfit{e}_1=(3,\allowbreak 9,\allowbreak 0,\allowbreak 0)'\)，\((\symbfit{A}-\symbfit{I}_4)\symbfit{e}_3=(1,\allowbreak -7,\allowbreak 4,\allowbreak 2)'\) 为线性无关的特征向量，则过渡矩阵 \(\symbfit{P}=((\symbfit{A}-\symbfit{I}_4)\symbfit{e}_1,\allowbreak \symbfit{e}_1,\allowbreak (\symbfit{A}-\symbfit{I}_4)\symbfit{e}_3,\allowbreak \symbfit{e}_3)\) 满足 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)。 \(\mdlgwhtsquare\)
+
+例 7.60 的解法 2\quad \(\symbfit{A}\) 的初等因子组的计算同解法 1，可得 \(\symbfit{A}\) 的 Jordan 标准型 \(\symbfit{J}=\operatorname{diag}\{-1,\allowbreak \symbfit{J}_2(-1)\}\)。注意到 \((\symbfit{A}+\symbfit{I}_3)^2=\symbfit{O}\) 且 \(\mathrm r(\symbfit{A}+\symbfit{I}_3)=1\)，故可取 \(\symbfit{A}+\symbfit{I}_3\) 的第 1 列作为其列向量的极大无关组。因此 \(\symbfit{e}_1=(1,\allowbreak 0,\allowbreak 0)'\) 为循环向量（即广义特征向量），使得 \(\symbfit{e}_1,\allowbreak (\symbfit{A}+\symbfit{I}_3)\symbfit{e}_1=(3,\allowbreak 1,\allowbreak 1)'\) 构成了 \(\symbfit{J}_2(-1)\) 的循环轨道。再取线性无关的特征向量 \(\symbfit{\xi}_1=(-2,\allowbreak 1,\allowbreak 0)'\)，则过渡矩阵 \(\symbfit{P}=(\symbfit{\xi}_1,\allowbreak (\symbfit{A}+\symbfit{I}_3)\symbfit{e}_1,\allowbreak \symbfit{e}_1)\) 满足 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)。 \(\mdlgwhtsquare\)
+
+% 原 PDF 407，原印 397。
+例 7.61 的解法 2\quad \(\symbfit{A}\) 的初等因子组的计算同解法 1，可得 \(\symbfit{A}\) 的 Jordan 标准型 \(\symbfit{J}=\operatorname{diag}\{1,\allowbreak \symbfit{J}_3(1)\}\)。注意到 \((\symbfit{A}-\symbfit{I}_4)^3=\symbfit{O}\) 且 \(\mathrm r\bigl((\symbfit{A}-\symbfit{I}_4)^2\bigr)=1\)，故可取 \((\symbfit{A}-\symbfit{I}_4)^2\) 的第 4 列作为其列向量的极大无关组。因此 \(\symbfit{e}_4=(0,\allowbreak 0,\allowbreak 0,\allowbreak 1)'\) 为循环向量（即 2 级广义特征向量），使得 \(\symbfit{e}_4,\allowbreak (\symbfit{A}-\symbfit{I}_4)\symbfit{e}_4=(1,\allowbreak 0,\allowbreak 1,\allowbreak 0)',\allowbreak (\symbfit{A}-\symbfit{I}_4)^2\symbfit{e}_4=(0,\allowbreak 2,\allowbreak 0,\allowbreak 2)'\) 构成了 \(\symbfit{J}_3(1)\) 的循环轨道。再取线性无关的特征向量 \(\symbfit{\xi}_1=(-1,\allowbreak 0,\allowbreak 1,\allowbreak 0)'\)，则过渡矩阵 \(\symbfit{P}=(\symbfit{\xi}_1,\allowbreak (\symbfit{A}-\symbfit{I}_4)^2\symbfit{e}_4,\allowbreak (\symbfit{A}-\symbfit{I}_4)\symbfit{e}_4,\allowbreak \symbfit{e}_4)\) 满足 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)。 \(\mdlgwhtsquare\)
+
+\hyperref[ex:7.63]{下面的例题}利用根子空间直和分解给出了当矩阵有两个不同特征值时过渡矩阵的求法。一般情形的证明请读者参考 [10]。
+
+\BookEntry{例 7.63}{ex:7.63}
+设 \(\symbfit{A}=\begin{pmatrix}3&-4&0&2\\4&-5&-2&4\\0&0&3&-2\\0&0&2&-1\end{pmatrix}\)，求非异阵 \(\symbfit{P}\)，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 为 Jordan 标准型。
+
+\par\indent 解\enspace 经计算可知 \(\symbfit{A}\) 的初等因子组为 \((\lambda+1)^2,\allowbreak (\lambda-1)^2\)，于是 \(\symbfit{A}\) 的 Jordan 标准型为 \(\symbfit{J}=\operatorname{diag}\{\symbfit{J}_2(-1),\allowbreak \symbfit{J}_2(1)\}\)。由\hyperref[ex:6.94]{例 6.94} 可知，\(\mathbb{C}^4=\operatorname{Ker}(\symbfit{A}+\symbfit{I}_4)^2\oplus\operatorname{Ker}(\symbfit{A}-\symbfit{I}_4)^2\)，且 \(\operatorname{Ker}(\symbfit{A}+\symbfit{I}_4)^2=\operatorname{\symbfit{I}m}(\symbfit{A}-\symbfit{I}_4)^2\)，\(\operatorname{Ker}(\symbfit{A}-\symbfit{I}_4)^2=\operatorname{\symbfit{I}m}(\symbfit{A}+\symbfit{I}_4)^2\)。经计算可取 \((\symbfit{A}-\symbfit{I}_4)^2\) 的第二列 \(\symbfit{\alpha}=(\symbfit{A}-\symbfit{I}_4)^2\symbfit{e}_2=(16,\allowbreak 20,\allowbreak 0,\allowbreak 0)'\) 作为根子空间 \(\operatorname{Ker}(\symbfit{A}+\symbfit{I}_4)^2\) 中的循环向量（即广义特征向量），于是 \(\symbfit{\alpha},\allowbreak (\symbfit{A}+\symbfit{I}_4)\symbfit{\alpha}=(-16,\allowbreak -16,\allowbreak 0,\allowbreak 0)'\) 构成根子空间 \(\operatorname{Ker}(\symbfit{A}+\symbfit{I}_4)^2\) 中的循环轨道。经计算可取 \((\symbfit{A}+\symbfit{I}_4)^2\) 的第三列 \(\symbfit{\beta}=(\symbfit{A}+\symbfit{I}_4)^2\symbfit{e}_3=(12,\allowbreak 8,\allowbreak 12,\allowbreak 8)'\) 作为根子空间 \(\operatorname{Ker}(\symbfit{A}-\symbfit{I}_4)^2\) 中的循环向量（即广义特征向量），于是 \(\symbfit{\beta},\allowbreak (\symbfit{A}-\symbfit{I}_4)\symbfit{\beta}=(8,\allowbreak 8,\allowbreak 8,\allowbreak 8)'\) 构成根子空间 \(\operatorname{Ker}(\symbfit{A}-\symbfit{I}_4)^2\) 中的循环轨道。因此，过渡矩阵 \(\symbfit{P}=((\symbfit{A}+\symbfit{I}_4)\symbfit{\alpha},\allowbreak \symbfit{\alpha},\allowbreak (\symbfit{A}-\symbfit{I}_4)\symbfit{\beta},\allowbreak \symbfit{\beta})\) 满足 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}\)。 \(\mdlgwhtsquare\)
+
+\hyperref[ex:7.64]{下面的例题}也与过渡矩阵有关，它告诉我们：满足基础矩阵乘法性质的矩阵类与基础矩阵类之间存在着一个相似变换。利用这一结论可以证明：\(n\) 阶矩阵环 \(\symbfit{M}_n(\mathbb K)\) 的任一自同构都是内自同构。
+
+\BookEntry{例 7.64}{ex:7.64}
+设有 \(n^2\) 个 \(n\) 阶非零矩阵 \(\symbfit{A}_{ij}\ (1\le i,\allowbreak j\le n)\)，适合
+\[
+ \symbfit{A}_{ij}\symbfit{A}_{jk}=\symbfit{A}_{ik},\quad \symbfit{A}_{ij}\symbfit{A}_{lk}=\symbfit{O}\ (j\ne l).
+\]
+求证：存在可逆矩阵 \(\symbfit{P}\)，使得对任意的 \(i,\allowbreak j\)，\(\symbfit{P}^{-1}\symbfit{A}_{ij}\symbfit{P}=\symbfit{E}_{ij}\)，其中 \(\symbfit{E}_{ij}\) 是基础矩阵。
+
+\par\indent 证明\enspace 因为 \(\symbfit{A}_{11}\ne \symbfit{O}\)，故存在 \(\symbfit{\alpha}\)，使得 \(\symbfit{A}_{11}\symbfit{\alpha}\ne0\)。令 \(\symbfit{\alpha}_1=\symbfit{A}_{11}\symbfit{\alpha}\)，由 \(\symbfit{A}_{11}\symbfit{A}_{11}=\symbfit{A}_{11}\) 可得 \(\symbfit{A}_{11}\symbfit{\alpha}_1=\symbfit{\alpha}_1\)。再令 \(\symbfit{\alpha}_i=\symbfit{A}_{i1}\symbfit{\alpha}_1\)，由 \(\symbfit{A}_{1i}\symbfit{A}_{i1}=\symbfit{A}_{11}\) 可知 \(\symbfit{\alpha}_i\ne0\)。我们得到%
+% 原 PDF 408，原印 398。至 §7.8 标题前。
+了 \(n\) 个非零向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n\)，由已知条件容易验证这 \(n\) 个向量适合下列性质：
+\[
+ \symbfit{A}_{ij}\symbfit{\alpha}_j=\symbfit{\alpha}_i,\quad \symbfit{A}_{ij}\symbfit{\alpha}_k=0\ (j\ne k),
+\]
+由此不难证明这 \(n\) 个向量线性无关。令 \(\symbfit{P}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)\)，则 \(\symbfit{P}\) 是可逆矩阵，且
+\[
+ \symbfit{A}_{ij}\symbfit{P}=(\symbfit{A}_{ij}\symbfit{\alpha}_1,\symbfit{A}_{ij}\symbfit{\alpha}_2,\dots,\symbfit{A}_{ij}\symbfit{\alpha}_n)=(0,\dots,0,\symbfit{\alpha}_i,0,\dots,0),
+\]
+其中上式中的 \(\symbfit{\alpha}_i\) 在第 \(j\) 列。另一方面，有
+\[
+ \symbfit{P}\symbfit{E}_{ij}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)\symbfit{E}_{ij}=(0,\dots,0,\symbfit{\alpha}_i,0,\dots,0).
+\]
+因此，对任意的 \(i,\allowbreak j\)，\(\symbfit{A}_{ij}\symbfit{P}=\symbfit{P}\symbfit{E}_{ij}\)，即 \(\symbfit{P}^{-1}\symbfit{A}_{ij}\symbfit{P}=\symbfit{E}_{ij}\)。 \(\mdlgwhtsquare\)
+

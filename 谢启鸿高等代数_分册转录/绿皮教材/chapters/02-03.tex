@@ -1,0 +1,223 @@
+\SourcePage{87-sec23}{71}
+\section{方阵的逆阵}
+
+我们已经介绍了矩阵的加减法、数乘、乘法等运算，读者会问：矩阵有除法吗？我们知道，在数的运算中，除法是乘法的逆运算，它可以通过求倒数来实现。即若求数 \(a\) 除以 \(b\)（\(b\ne0\)）的商，只需求出 \(b^{-1}=\frac1b\)，则 \(\frac ab=ab^{-1}\)。对矩阵我们也可以这样做，先定义矩阵的逆阵，然后将矩阵的除法归结为一个矩阵和另外一个矩阵的逆阵之积。但是现在有一个问题：矩阵的乘法一般是不可交换的，因此对矩阵逆的定义要有更严格的要求。
+
+\BookEntry{定义 2.3.1}{def:2.3.1}设 \(\BookA\) 是 \(n\) 阶方阵，若存在一个 \(n\) 阶方阵 \(\BookB\)，使得
+\[
+\BookA\BookB=\BookB\BookA=\symbfit I_n,
+\]
+则称 \(\BookB\) 是 \(\BookA\) 的逆阵，记为 \(\BookB=\BookA^{-1}\)。凡有逆阵的矩阵称为可逆阵或非奇异阵（简称非异阵），否则称为奇异阵。
+
+矩阵的求逆运算有它自己的特点，我们必须注意：
+
+(1) 根据上述定义，只有对方阵才有逆阵的定义，长方阵没有逆阵。
+
+\SourcePage{88}{72}
+(2) 并非任一非零方阵都有逆阵。比如，矩阵
+\[
+\BookA=\begin{pmatrix}1&1\\0&0\end{pmatrix}
+\]
+就没有逆阵。因为对任一 \(\BookB=(b_{ij})_{2\times2}\)，有
+\[
+\BookA\BookB=\begin{pmatrix}1&1\\0&0\end{pmatrix}
+\begin{pmatrix}b_{11}&b_{12}\\b_{21}&b_{22}\end{pmatrix}
+=\begin{pmatrix}b_{11}+b_{21}&b_{12}+b_{22}\\0&0\end{pmatrix}.
+\]
+\(\BookA\BookB\) 不可能是单位阵。
+
+\BookNote 从这里我们可以发现，若某个矩阵有一行元素全等于零，则这个矩阵一定不是可逆阵。同理不难证明，若某个矩阵的一列元素全等于零，则该矩阵也必不是可逆阵。
+
+(3) 由于矩阵的乘法一般不满足交换律，因此一般来说，\(\BookA\BookB^{-1}\ne\BookB^{-1}\BookA\)，即右除不一定等于左除。
+
+一个 \(n\) 阶方阵 \(\BookA\) 若有逆阵，则逆阵唯一吗？设 \(\BookB,\symbfit C\) 是 \(n\) 阶方阵，且都是 \(\BookA\) 的逆阵，即
+\[
+\BookA\BookB=\BookB\BookA=\symbfit I_n,\qquad
+\BookA\symbfit C=\symbfit C\BookA=\symbfit I_n,
+\]
+则
+\[
+\BookB=\BookB\symbfit I_n=\BookB(\BookA\symbfit C)
+=(\BookB\BookA)\symbfit C=\symbfit I_n\symbfit C=\symbfit C.
+\]
+因此只要矩阵可逆，其逆阵必唯一。
+
+\noindent\textbf{矩阵求逆运算规则}
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 若 \(\BookA\) 是非异阵，则 \((\BookA^{-1})^{-1}=\BookA\)；
+\item 若 \(\BookA,\BookB\) 都是 \(n\) 阶非异阵，则 \(\BookA\BookB\) 也是 \(n\) 阶非异阵且 \((\BookA\BookB)^{-1}=\BookB^{-1}\BookA^{-1}\)；
+\item 若 \(\BookA\) 是非异阵，\(c\) 是非零数，则 \(c\BookA\) 也是非异阵且 \((c\BookA)^{-1}=c^{-1}\BookA^{-1}\)；
+\item 若 \(\BookA\) 是非异阵，则 \(\BookA\) 的转置 \(\BookA'\) 也是非异阵且 \((\BookA')^{-1}=(\BookA^{-1})'\)。
+\end{enumerate}
+\BookProof (1) 因为 \((\BookA^{-1})\BookA=\BookA(\BookA^{-1})=\symbfit I_n\)，故 \(\BookA\) 是 \(\BookA^{-1}\) 的逆阵。
+
+(2) 我们有
+\[
+(\BookA\BookB)(\BookB^{-1}\BookA^{-1})
+=\BookA(\BookB\BookB^{-1})\BookA^{-1}
+=\BookA\symbfit I_n\BookA^{-1}
+=\BookA\BookA^{-1}=\symbfit I_n.
+\]
+同理 \((\BookB^{-1}\BookA^{-1})(\BookA\BookB)=\symbfit I_n\)。
+
+(3) 显然。
+
+\SourcePage{89}{73}
+(4) 由 \(\BookA\BookA^{-1}=\symbfit I_n\)，两边转置并注意到 \(\symbfit I_n'=\symbfit I_n\)，得
+\[(\BookA\BookA^{-1})'=\symbfit I_n.\]
+由转置的性质知
+\[(\BookA\BookA^{-1})'=(\BookA^{-1})'\BookA'.\]
+因此
+\[(\BookA^{-1})'\BookA'=\symbfit I_n.\]
+同理可得
+\[\BookA'(\BookA^{-1})'=\symbfit I_n.\ \qedbook\]
+
+需要提醒读者注意的是规则 (2)：\((\BookA\BookB)^{-1}=\BookB^{-1}\BookA^{-1}\)。一般来说，\((\BookA\BookB)^{-1}\ne\BookA^{-1}\BookB^{-1}\)，只有当 \(\BookA\BookB=\BookB\BookA\) 时，才有 \((\BookA\BookB)^{-1}=\BookA^{-1}\BookB^{-1}\)。
+
+用数学归纳法容易证明：
+\[
+(\BookA_1\BookA_2\cdots\BookA_k)^{-1}=\BookA_k^{-1}\cdots\BookA_2^{-1}\BookA_1^{-1},
+\]
+其中每个 \(\BookA_i\) 都是可逆阵。
+
+如何求逆阵？我们介绍一个方法。
+
+设 \(\BookA\) 是 \(n\) 阶方阵，这个方阵决定了一个 \(n\) 阶行列式，记为 \(\lvert\BookA\rvert\) 或 \(\det\BookA\)。若 \(\BookA=(a_{ij})_{n\times n}\)，则
+\[
+\lvert\BookA\rvert=\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}}.
+\]
+\BookEntry{定义 2.3.2}{def:2.3.2}设 \(\BookA\) 是 \(n\) 阶方阵，\(A_{ij}\) 是行列式 \(\lvert\BookA\rvert\) 中第 \((i,j)\) 元素 \(a_{ij}\) 的代数余子式，则称下列方阵为 \(\BookA\) 的伴随阵：
+\[
+\begin{pmatrix}
+A_{11}&A_{21}&\cdots&A_{n1}\\
+A_{12}&A_{22}&\cdots&A_{n2}\\
+\vdots&\vdots&&\vdots\\
+A_{1n}&A_{2n}&\cdots&A_{nn}
+\end{pmatrix}.
+\]
+\(\BookA\) 的伴随阵通常记为 \(\BookA^*\)。
+
+方阵与其伴随阵之间有如下的关系：
+
+\SourcePage{90}{74}
+\BookEntry{引理 2.3.1}{lem:2.3.1}设 \(\BookA\) 为 \(n\) 阶方阵，\(\BookA^*\) 为 \(\BookA\) 的伴随阵，则
+\[
+\BookA\BookA^*=\BookA^*\BookA=\lvert\BookA\rvert\cdot\symbfit I_n.
+\]
+\BookProof
+\[
+\BookA\BookA^*=
+\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{pmatrix}
+\begin{pmatrix}
+A_{11}&A_{21}&\cdots&A_{n1}\\
+A_{12}&A_{22}&\cdots&A_{n2}\\
+\vdots&\vdots&&\vdots\\
+A_{1n}&A_{2n}&\cdots&A_{nn}
+\end{pmatrix}.
+\]
+上式中两个矩阵乘积的第 \((i,j)\) 元素为
+\[
+a_{i1}A_{j1}+a_{i2}A_{j2}+\cdots+a_{in}A_{jn}.
+\]
+由\hyperref[thm:1.4.2]{定理 1.4.2} 可知，当 \(i=j\) 时上式为 \(\lvert\BookA\rvert\)，当 \(i\ne j\) 时上式等于零。因此
+\[
+\BookA\BookA^*=
+\begin{pmatrix}
+\lvert\BookA\rvert&0&\cdots&0\\
+0&\lvert\BookA\rvert&\cdots&0\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&\lvert\BookA\rvert
+\end{pmatrix}
+=\lvert\BookA\rvert\cdot\symbfit I_n.
+\]
+由\hyperref[thm:1.4.1]{定理 1.4.1} 同理可证
+\[\BookA^*\BookA=\lvert\BookA\rvert\cdot\symbfit I_n.\ \qedbook\]
+\BookEntry{定理 2.3.1}{thm:2.3.1}若 \(\lvert\BookA\rvert\ne0\)，则 \(\BookA\) 是一个非异阵，且
+\[
+\BookA^{-1}=\frac{1}{\lvert\BookA\rvert}\BookA^*.
+\]
+\BookProof 注意到 \(\lvert\BookA\rvert\ne0\)，由引理 2.3.1 可得
+\[
+\BookA\left(\frac1{\lvert\BookA\rvert}\BookA^*\right)
+=\left(\frac1{\lvert\BookA\rvert}\BookA^*\right)\BookA=\symbfit I_n,
+\]
+因此 \(\BookA\) 是一个非异阵，且 \(\BookA^{-1}=\dfrac1{\lvert\BookA\rvert}\BookA^*\)。\qedbook
+
+\BookNote 我们在以后将证明若 \(\BookA\) 是非异阵，则 \(\lvert\BookA\rvert\ne0\)。因此上述定理提供了计算逆阵的一般方法。但是用这个定理计算逆阵必须计算所有的 \(A_{ij}\)，计算量一般是相当大的。我们将在 \hyperref[sec:2.5]{§ 2.5} 中介绍一种比较简单的计算方法。
+
+\SourcePage{91}{75}
+利用逆阵来解线性方程组将显得特别简单。由 \hyperref[sec:2.2]{§ 2.2} 知道一个线性方程组
+\[
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hfill\cdots\cdots\cdots\cdots\hfill\mbox{}\\
+a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n
+\end{cases}
+\]
+可写成矩阵形式
+\[\BookA\symbfit x=\symbfit\beta,\]
+其中 \(\BookA=(a_{ij})\)。若 \(\lvert\BookA\rvert\ne0\)，则 \(\BookA^{-1}\) 必存在，因此
+\[\BookA^{-1}(\BookA\symbfit x)=\BookA^{-1}\symbfit\beta,\]
+即
+\[\symbfit x=\BookA^{-1}\symbfit\beta.\]
+将上式中的矩阵写出来就是：
+\[
+\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}
+=\frac{1}{\lvert\BookA\rvert}
+\begin{pmatrix}
+A_{11}&A_{21}&\cdots&A_{n1}\\
+A_{12}&A_{22}&\cdots&A_{n2}\\
+\vdots&\vdots&&\vdots\\
+A_{1n}&A_{2n}&\cdots&A_{nn}
+\end{pmatrix}
+\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix}.
+\]
+于是
+\[
+x_1=\frac1{\lvert\BookA\rvert}(b_1A_{11}+b_2A_{21}+\cdots+b_nA_{n1})
+=\frac{\lvert\BookA_1\rvert}{\lvert\BookA\rvert},
+\]
+其中
+\[
+\lvert\BookA_1\rvert=\BookD{b_1&a_{12}&\cdots&a_{1n}\\
+b_2&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+b_n&a_{n2}&\cdots&a_{nn}}.
+\]
+同理可得其余的 \(x_i\)。显然这就是 Cramer 法则。
+
+\SourcePage{92}{76}
+\ExerciseHeading{2.3}
+\begin{enumerate}
+\item 求下列矩阵的逆阵：
+\ExercisePair{1}{\BookA=\begin{pmatrix}1&1&-1\\1&2&-3\\0&1&1\end{pmatrix};}
+{2}{\BookA=\begin{pmatrix}a_1&0&\cdots&0\\0&a_2&\cdots&0\\\vdots&\vdots&&\vdots\\0&0&\cdots&a_n\end{pmatrix}\ (a_i\ne0).}
+\item 用求逆阵的方法解线性方程组：
+\[
+\begin{cases}
+x_1-x_2+3x_3=8,\\
+2x_1-x_2+4x_3=11,\\
+-x_1+2x_2-4x_3=-11.
+\end{cases}
+\]
+\item 求证：有一行元素或一列元素全为零的 \(n\) 阶方阵必是奇异阵。
+\item 设 \(\BookA\) 是非异阵，求证：对任一正整数 \(k\)，有 \((\BookA^k)^{-1}=(\BookA^{-1})^k\)。
+\item 设 \(\BookA\) 是非异阵，证明乘法消去律成立，即从 \(\BookA\BookB=\BookA\symbfit C\)，可推出 \(\BookB=\symbfit C\)；从 \(\BookB\BookA=\symbfit C\BookA\) 也可推出 \(\BookB=\symbfit C\)。
+\item 若 \(n\) 阶方阵 \(\BookA\) 满足 \(\BookA^2=\symbfit I_n\)，则称为对合阵。设 \(\BookA\) 是对合阵且 \(\symbfit I_n+\BookA\) 是非异阵，求证：\(\BookA=\symbfit I_n\)。
+\item 设 \(\BookA\) 是非零实矩阵且 \(\BookA^*=\BookA'\)，求证：\(\BookA\) 是非异阵。
+\item 设 \(\BookA,\BookB\) 及 \(\BookA+\BookB\) 都是非异阵，求证：\(\BookA^{-1}+\BookB^{-1}\) 也是非异阵。
+\item 若 \(n\) 阶方阵 \(\BookA\) 满足 \(\BookA^m=\symbfit O\)，其中 \(m\) 为正整数，则称为幂零阵。设 \(\BookA\) 是幂零阵，求证：\(\symbfit I_n-\BookA\) 是非异阵。
+\item 若 \(n\) 阶方阵 \(\BookA\) 满足 \(\BookA^2=\BookA\)，则称为幂等阵。设 \(\BookA\) 是幂等阵，求证：\(\BookA+\symbfit I_n\) 是非异阵。
+\item 设 \(\BookA\) 适合条件 \(\BookA^2-\BookA-3\symbfit I_n=\symbfit O\)，求证：\(\BookA-2\symbfit I_n\) 是非异阵。
+\item 设 \(n\) 阶方阵 \(\BookA,\BookB\) 满足 \(\BookA+\BookB=\BookA\BookB\)，求证：\(\symbfit I_n-\BookA\) 是可逆阵且 \(\BookA\BookB=\BookB\BookA\)。
+\end{enumerate}
+

@@ -1,0 +1,202 @@
+% PDF 第 579 页，原印第 569 页。
+\section{实正规矩阵的正交相似标准型}
+
+上一节我们讨论了实正规算子和实正规矩阵的几何结构及其相关的应用，这一节将着重讨论实正规矩阵的正交相似标准型在矩阵理论中的一些应用。
+
+\hyperref[ex:9.75]{例 9.75} 告诉我们，若 \(\symbfit{A}\) 是正定实对称矩阵，\(\symbfit{B}\) 是实对称矩阵，则存在可逆矩阵 \(\symbfit{C}\)，使得 \(\symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n\)，\(\symbfit{C}'\symbfit{B}\symbfit{C}\) 是对角矩阵，这个结论称为同时合同对角化。在 §\,9.8 中，我们已看到同时合同对角化在处理实对称矩阵时的诸多应用。类似地，若 \(\symbfit{S}\) 是实反对称矩阵，则\hyperref[ex:9.114]{例 9.114} 告诉我们，存在可逆矩阵 \(\symbfit{C}\)，使得 \(\symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n\)，\(\symbfit{C}'\symbfit{S}\symbfit{C}\) 是实反对称矩阵的正交相似标准型，我们亦称之为同时合同标准化。
+
+\BookEntry{例 9.114}{ex:9.114}设 \(\symbfit{A}\) 为 \(n\) 阶正定实对称矩阵，\(\symbfit{S}\) 是同阶实反对称矩阵，求证：存在可逆矩阵 \(\symbfit{C}\)，使得
+\begin{equation}\label{eq:9.17}
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{S}\symbfit{C}=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\},
+\end{equation}
+其中 \(b_1,\dots,b_r\) 是非零实数。
+
+证明\enspace 因为 \(\symbfit{A}\) 是正定阵，故存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\symbfit{I}_n\)。又矩阵 \(\symbfit{P}'\symbfit{S}\symbfit{P}\) 还是实反对称矩阵，故存在正交矩阵 \(\symbfit{Q}\)，使得
+\[
+ \symbfit{Q}'(\symbfit{P}'\symbfit{S}\symbfit{P})\symbfit{Q}=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\},
+\]
+其中 \(b_1,\dots,b_r\) 是非零实数。此时 \(\symbfit{Q}'(\symbfit{P}'\symbfit{A}\symbfit{P})\symbfit{Q}=\symbfit{I}_n\)，只需令 \(\symbfit{C}=\symbfit{P}\symbfit{Q}\) 即得结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+同时合同标准化在处理实反对称矩阵时比较有用，我们来看 3 个典型的例题。
+
+\BookEntry{例 8.45}{ex:8.45-proof2}设 \(\symbfit{A}\) 是 \(n\) 阶正定实对称矩阵，\(\symbfit{S}\) 是 \(n\) 阶实反对称矩阵，求证：
+
+(1) \(|\symbfit{A}+\symbfit{S}|\ge |\symbfit{A}|+|\symbfit{S}|\)，且等号成立当且仅当 \(n\le2\) 或当 \(n\ge3\) 时，\(\symbfit{S}=\symbfit{O}\)。
+
+(2) \(|\symbfit{A}+\symbfit{S}|\ge |\symbfit{A}|\)，且等号成立当且仅当 \(\symbfit{S}=\symbfit{O}\)。
+
+证法 2\enspace (2) 由\hyperref[ex:9.114]{例 9.114} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得 \eqref{eq:9.17} 式成立。因此我们有
+\begin{align*}
+ |\symbfit{C}'||\symbfit{A}+\symbfit{S}||\symbfit{C}|&=|\symbfit{C}'\symbfit{A}\symbfit{C}+\symbfit{C}'\symbfit{S}\symbfit{C}|\\
+ &=\left|\operatorname{diag}\left\{\begin{pmatrix}1&b_1\\-b_1&1\end{pmatrix},\dots,\begin{pmatrix}1&b_r\\-b_r&1\end{pmatrix},1,\dots,1\right\}\right|\\
+ &=(1+b_1^2)(1+b_2^2)\dots(1+b_r^2)\ge1=|\symbfit{C}'||\symbfit{A}||\symbfit{C}|,
+\end{align*}
+且等号成立的充要条件是 \(r=0\)，这也等价于 \(\symbfit{C}'\symbfit{S}\symbfit{C}=\symbfit{O}\)，即 \(\symbfit{S}=\symbfit{O}\)。
+
+(1) 与 (2) 的证明类似，但等号成立的充要条件需要讨论，细节留给读者完成。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 580 页，原印第 570 页。
+\BookEntry{例 9.115}{ex:9.115}设 \(n\) 阶实矩阵 \(\symbfit{A}\) 满足 \(\symbfit{A}+\symbfit{A}'\) 正定（即 \(\symbfit{A}\) 是亚正定阵），求证：
+\[
+ |\symbfit{A}+\symbfit{A}'|\le 2^n|\symbfit{A}|,
+\]
+且等号成立的充要条件是 \(\symbfit{A}\) 为对称矩阵。
+
+证明\enspace 注意到矩阵 \(\symbfit{A}\) 的如下分解：
+\[
+ \symbfit{A}=\frac12(\symbfit{A}+\symbfit{A}')+\frac12(\symbfit{A}-\symbfit{A}'),
+\]
+其中 \(\dfrac12(\symbfit{A}+\symbfit{A}')\) 是正定阵，\(\dfrac12(\symbfit{A}-\symbfit{A}')\) 是实反对称矩阵，故由\hyperref[ex:8.45]{例 8.45} 可得 \(|\symbfit{A}|\ge\dfrac1{2^n}|\symbfit{A}+\symbfit{A}'|\)，等号成立的充要条件是 \(\dfrac12(\symbfit{A}-\symbfit{A}')=\symbfit{O}\)，即 \(\symbfit{A}\) 为对称矩阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.116}{ex:9.116}设 \(\symbfit{A},\symbfit{B}\) 为 \(n\) 阶实矩阵，其中 \(\symbfit{A}\) 的 \(n\) 个特征值都是正实数，并且满足 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}'=2\symbfit{A}\symbfit{A}'\)。证明：
+
+(1) \(\symbfit{B}\) 必为对称矩阵；
+
+(2) \(\symbfit{A}\) 为对称矩阵当且仅当 \(\symbfit{A}=\symbfit{B}\)，也当且仅当 \(\operatorname{tr}(\symbfit{B}^2)=\operatorname{tr}(\symbfit{A}\symbfit{A}')\)；
+
+(3) \(|\symbfit{B}|\ge|\symbfit{A}|\)，且等号成立的充要条件是 \(\symbfit{A}=\symbfit{B}\)。
+
+证明\enspace (1) 考虑矩阵方程
+\begin{equation}\label{eq:9.18}
+ \symbfit{A}\symbfit{X}-\symbfit{X}(-\symbfit{A}')=2\symbfit{A}\symbfit{A}',
+\end{equation}
+由于 \(\symbfit{A}\) 的特征值都是正实数，故 \(-\symbfit{A}'\) 的特征值都是负实数，从而它们没有公共的特征值。由\hyperref[ex:6.91]{例 6.91} 可知，矩阵方程 \eqref{eq:9.18} 存在唯一解 \(\symbfit{X}=\symbfit{B}\in M_n(\mathbb R)\)。将等式 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}'=2\symbfit{A}\symbfit{A}'\) 两边同时转置，可得 \(\symbfit{A}\symbfit{B}'+\symbfit{B}'\symbfit{A}'=2\symbfit{A}\symbfit{A}'\)，即 \(\symbfit{X}=\symbfit{B}'\) 也是矩阵方程 \eqref{eq:9.18} 的解，由解的唯一性可得 \(\symbfit{B}=\symbfit{B}'\)，即 \(\symbfit{B}\) 为对称矩阵。
+
+(2) 若 \(\symbfit{A}\) 为对称矩阵，则 \(\symbfit{X}=\symbfit{A}\) 也是矩阵方程 \eqref{eq:9.18} 的解，由解的唯一性可得 \(\symbfit{B}=\symbfit{A}\)，于是 \(\symbfit{B}^2=\symbfit{A}\symbfit{A}'\)，从而 \(\operatorname{tr}(\symbfit{B}^2)=\operatorname{tr}(\symbfit{A}\symbfit{A}')\)。反之，若 \(\operatorname{tr}(\symbfit{B}^2)=\operatorname{tr}(\symbfit{A}\symbfit{A}')\)，则
+\begin{gather*}
+ \operatorname{tr}\bigl((\symbfit{A}-\symbfit{B})(\symbfit{A}-\symbfit{B})'\bigr)=\operatorname{tr}\bigl((\symbfit{A}-\symbfit{B})(\symbfit{A}'-\symbfit{B})\bigr)\\
+ =\operatorname{tr}\bigl(\symbfit{A}\symbfit{A}'+\symbfit{B}^2-(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}')\bigr)=\operatorname{tr}(\symbfit{B}^2)-\operatorname{tr}(\symbfit{A}\symbfit{A}')=0,
+\end{gather*}
+由迹的正定性可得 \(\symbfit{A}-\symbfit{B}=\symbfit{O}\)，即 \(\symbfit{A}=\symbfit{B}\) 是对称矩阵。
+
+(3) 注意到 \(\symbfit{A}\symbfit{B}+(\symbfit{A}\symbfit{B})'=2\symbfit{A}\symbfit{A}'\) 为正定阵且 \(|\symbfit{A}|>0\)，故由\hyperref[ex:9.115]{例 9.115} 可得 \(|2\symbfit{A}\symbfit{A}'|\le2^n|\symbfit{A}\symbfit{B}|\)，由此可得 \(|\symbfit{B}|\ge|\symbfit{A}|\)，等号成立当且仅当 \(\symbfit{A}\symbfit{B}\) 为对称矩阵，即当且仅当 \(\symbfit{A}\symbfit{B}=\symbfit{A}\symbfit{A}'\)，这也当且仅当 \(\symbfit{A}=\symbfit{B}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+
+% PDF 第 581 页，原印第 571 页。
+\BookEntry{例 9.117}{ex:9.117}设 \(\symbfit{A}\) 为 \(n\) 阶实正规矩阵，求证：存在特征值为 \(1\) 或 \(-1\) 的正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\symbfit{A}'\)。
+
+证明\enspace 设 \(\symbfit{Q}\) 为正交矩阵，使得
+\[
+ \symbfit{Q}'\symbfit{A}\symbfit{Q}=\operatorname{diag}\left\{\begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\dots,
+ \begin{pmatrix}a_r&b_r\\-b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\}
+\]
+为正交相似标准型，上式两边转置后有
+\[
+ \symbfit{Q}'\symbfit{A}'\symbfit{Q}=\operatorname{diag}\left\{\begin{pmatrix}a_1&-b_1\\b_1&a_1\end{pmatrix},\dots,
+ \begin{pmatrix}a_r&-b_r\\b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\}.
+\]
+设正交矩阵 \(\symbfit{R}=\operatorname{diag}\left\{\begin{pmatrix}0&1\\1&0\end{pmatrix},\dots,\begin{pmatrix}0&1\\1&0\end{pmatrix},1,\dots,1\right\}\)，其中有 \(r\) 个二阶分块，则容易验证 \(\symbfit{R}'(\symbfit{Q}'\symbfit{A}\symbfit{Q})\symbfit{R}=\symbfit{Q}'\symbfit{A}'\symbfit{Q}\)，即有 \((\symbfit{Q}\symbfit{R}\symbfit{Q}')'\symbfit{A}(\symbfit{Q}\symbfit{R}\symbfit{Q}')=\symbfit{A}'\)。令 \(\symbfit{P}=\symbfit{Q}\symbfit{R}\symbfit{Q}'\)，则 \(\symbfit{P}\) 为正交矩阵且 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\symbfit{A}'\)。又 \(\symbfit{P}\) 正交相似于 \(\symbfit{R}\)，故其特征值为 \(1\) 或 \(-1\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.30}{ex:9.30-proof2}设 \(V\) 是 \(n\) 阶实对称矩阵构成的欧氏空间（取 Frobenius 内积）。
+
+(1) 求出 \(V\) 的一组标准正交基；
+
+(2) 设 \(\symbfit{T}\) 是一个 \(n\) 阶实矩阵，\(V\) 上的线性变换 \(\varphi\) 定义为 \(\varphi(\symbfit{A})=\symbfit{T}'\symbfit{A}\symbfit{T}\)，求证：\(\varphi\) 是自伴随算子的充要条件是 \(\symbfit{T}\) 为对称矩阵或反对称矩阵。
+
+证法 2\enspace (2) 我们用实正规矩阵的正交相似标准型来证明：若 \(\symbfit{T}'\symbfit{A}\symbfit{T}=\symbfit{T}\symbfit{A}\symbfit{T}'\) 对任意的 \(n\) 阶实对称矩阵 \(\symbfit{A}\) 都成立，则 \(\symbfit{T}\) 必为实对称矩阵或实反对称矩阵。
+
+先取 \(\symbfit{A}=\symbfit{I}_n\)，则 \(\symbfit{T}'\symbfit{T}=\symbfit{T}\symbfit{T}'\)，即 \(\symbfit{T}\) 为实正规矩阵，故存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{T}\symbfit{P}=\operatorname{diag}\left\{\begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\dots,
+ \begin{pmatrix}a_r&b_r\\-b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\},
+\]
+其中 \(b_1,\dots,b_r\) 是非零实数。注意到此时条件可改写为
+\[
+ (\symbfit{P}'\symbfit{T}\symbfit{P})'(\symbfit{P}'\symbfit{A}\symbfit{P})(\symbfit{P}'\symbfit{T}\symbfit{P})=(\symbfit{P}'\symbfit{T}\symbfit{P})(\symbfit{P}'\symbfit{A}\symbfit{P})(\symbfit{P}'\symbfit{T}\symbfit{P})',
+\]
+\(\symbfit{P}'\symbfit{A}\symbfit{P}\) 可取到任意的实对称矩阵，并且 \(\symbfit{T}\) 对称或反对称当且仅当 \(\symbfit{P}'\symbfit{T}\symbfit{P}\) 对称或反对称，故不妨从一开始就假设 \(\symbfit{T}\) 是上述标准型。若 \(\symbfit{T}\) 主对角线上的分块都是一阶矩阵，则 \(\symbfit{T}\) 就是对称矩阵。若 \(\symbfit{T}\) 主对角线上的分块存在二阶矩阵，我们只要证明此时 \(\symbfit{T}\) 必为反对称矩阵即可。首先，对二阶矩阵 \(\symbfit{T}_1=\begin{pmatrix}a&b\\-b&a\end{pmatrix}\ (b\ne0)\)，令 \(\symbfit{A}_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，则由 \(\symbfit{T}_1'\symbfit{A}_1\symbfit{T}_1=\symbfit{T}_1\symbfit{A}_1\symbfit{T}_1'\) 经过简单计算可得 \(ab=0\)，但 \(b\ne0\)，故 \(a=0\)。其次，若
+% PDF 第 582 页，原印第 572 页。
+\(\symbfit{T}\) 主对角线上的分块还存在一阶矩阵，对三阶矩阵 \(\symbfit{T}_2=\begin{pmatrix}0&b&0\\-b&0&0\\0&0&\lambda\end{pmatrix}\ (b\ne0)\)，令 \(\symbfit{A}_2=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}\)，则由 \(\symbfit{T}_2'\symbfit{A}_2\symbfit{T}_2=\symbfit{T}_2\symbfit{A}_2\symbfit{T}_2'\) 经过简单计算可得 \(b\lambda=0\)，但 \(b\ne0\)，故 \(\lambda=0\)。因此 \(\symbfit{T}=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\}\) 必为反对称矩阵。综上所述，结论得证。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+接下来我们看一看正交矩阵的正交相似标准型的若干应用。
+
+\BookEntry{例 9.118}{ex:9.118}证明：(1) 任一正交矩阵均可表示为不超过两个实对称矩阵之积；
+
+(2) 任一 \(n\) 阶实矩阵均可表示为不超过 3 个实对称矩阵之积。
+
+证明\enspace (1) 设 \(\symbfit{A}\) 是正交矩阵，则存在正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\symbfit{B}=\operatorname{diag}\{\symbfit{B}_1,\allowbreak\dots,\allowbreak \symbfit{B}_r,\allowbreak c_{2r+1},\allowbreak\dots,\allowbreak c_n\}\)，其中 \(\symbfit{B}_i=\begin{pmatrix}\cos\theta_i&-\sin\theta_i\\\sin\theta_i&\cos\theta_i\end{pmatrix}\ (1\le i\le r)\)，\(c_j=\pm1\ (2r+1\le j\le n)\)。若设
+\[
+ \symbfit{S}_i=\begin{pmatrix}\cos\theta_i&\sin\theta_i\\\sin\theta_i&-\cos\theta_i\end{pmatrix},\quad
+ \symbfit{T}_i=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+则 \(\symbfit{B}_i=\symbfit{S}_i\symbfit{T}_i\ (1\le i\le r)\)。令
+\[
+ \symbfit{S}=\operatorname{diag}\{\symbfit{S}_1,\dots,\symbfit{S}_r,c_{2r+1},\dots,c_n\},\quad
+ \symbfit{T}=\operatorname{diag}\{\symbfit{T}_1,\dots,\symbfit{T}_r,1,\dots,1\},
+\]
+则 \(\symbfit{B}=\symbfit{S}\symbfit{T}\)，其中 \(\symbfit{S},\symbfit{T}\) 都是实对称矩阵。最后 \(\symbfit{A}=(\symbfit{P}\symbfit{S}\symbfit{P}')(\symbfit{P}\symbfit{T}\symbfit{P}')\)，即 \(\symbfit{A}\) 是两个实对称矩阵之积。
+
+(2) 对任意的 \(n\) 阶实矩阵 \(\symbfit{A}\)，由矩阵的极分解可得 \(\symbfit{A}=\symbfit{Q}\symbfit{S}\)，其中 \(\symbfit{Q}\) 是正交矩阵，\(\symbfit{S}\) 是半正定实对称矩阵，再由 (1) 可知，\(\symbfit{Q}\) 可以分解为不超过两个实对称矩阵之积，从而结论得证。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.119}{ex:9.119}设 \(\symbfit{A},\symbfit{B}\) 为 \(n\) 阶正交矩阵，求证：\(|\symbfit{A}|+|\symbfit{B}|=0\) 当且仅当 \(n-\operatorname r(\symbfit{A}+\symbfit{B})\) 为奇数。
+
+证明\enspace 因为正交矩阵的逆矩阵以及正交矩阵的乘积都是正交矩阵，故 \(\symbfit{A}\symbfit{B}^{-1}\) 还是正交矩阵。\(|\symbfit{A}|+|\symbfit{B}|=0\) 等价于 \(|\symbfit{A}\symbfit{B}^{-1}|=-1\)，又 \(\operatorname r(\symbfit{A}+\symbfit{B})=\operatorname r(\symbfit{A}\symbfit{B}^{-1}+\symbfit{I}_n)\)，故只要证明：若 \(\symbfit{A}\) 是 \(n\) 阶正交矩阵，则 \(|\symbfit{A}|=-1\) 当且仅当 \(n-\operatorname r(\symbfit{A}+\symbfit{I}_n)\) 为奇数即可。下面给出两种证法。
+
+% PDF 第 583 页，原印第 573 页。
+证法 1\enspace 设 \(\symbfit{P}\) 是正交矩阵，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\left\{\begin{pmatrix}\cos\theta_1&-\sin\theta_1\\\sin\theta_1&\cos\theta_1\end{pmatrix},\dots,
+ \begin{pmatrix}\cos\theta_r&-\sin\theta_r\\\sin\theta_r&\cos\theta_r\end{pmatrix},1,\dots,1,-1,\dots,-1\right\},
+\]
+其中 \(\sin\theta_i\ne0\ (1\le i\le r)\)，且有 \(s\) 个 \(1\)，\(t\) 个 \(-1\)。于是 \(|\symbfit{A}|=(-1)^t\)，并且
+\begin{multline*}
+ \symbfit{P}'(\symbfit{A}+\symbfit{I}_n)\symbfit{P}\\
+ =\operatorname{diag}\left\{\begin{pmatrix}1+\cos\theta_1&-\sin\theta_1\\\sin\theta_1&1+\cos\theta_1\end{pmatrix},\dots,
+ \begin{pmatrix}1+\cos\theta_r&-\sin\theta_r\\\sin\theta_r&1+\cos\theta_r\end{pmatrix},2,\dots,2,0,\dots,0\right\},
+\end{multline*}
+从而 \(\operatorname r(\symbfit{A}+\symbfit{I}_n)=n-t\)。因此 \(|\symbfit{A}|=-1\) 当且仅当 \(t\) 为奇数，即当且仅当 \(n-\operatorname r(\symbfit{A}+\symbfit{I}_n)\) 为奇数。
+
+证法 2\enspace 由于正交矩阵 \(\symbfit{A}\) 也是复正规矩阵，从而酉相似于对角矩阵，特别地，\(\symbfit{A}\) 可复对角化。注意到 \(\symbfit{A}\) 的特征值是模长等于 \(1\) 的复数，故或者是模长等于 \(1\) 的共轭虚特征值，或者是 \(\pm1\)。设 \(\symbfit{A}\) 的特征值 \(-1\) 的几何重数 \(n-\operatorname r(\symbfit{A}+\symbfit{I}_n)=t\)，则其代数重数也为 \(t\)，于是 \(|\symbfit{A}|=(-1)^t=-1\) 当且仅当 \(n-\operatorname r(\symbfit{A}+\symbfit{I}_n)=t\) 为奇数。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 例 9.119 的直接推论是：若正交矩阵 \(\symbfit{A},\symbfit{B}\) 满足 \(|\symbfit{A}|+|\symbfit{B}|=0\)，则 \(|\symbfit{A}+\symbfit{B}|=0\)。这一结论也可由第 2 章矩阵的技巧（类似于\hyperref[ex:2.19]{例 2.19} 的讨论）来得到。又因为正交矩阵行列式的值等于 \(1\) 或 \(-1\)，故例 9.119 的等价命题为：设 \(\symbfit{A},\symbfit{B}\) 为 \(n\) 阶正交矩阵，则 \(|\symbfit{A}|=|\symbfit{B}|\) 当且仅当 \(n-\operatorname r(\symbfit{A}+\symbfit{B})\) 为偶数。
+
+\BookEntry{例 9.120}{ex:9.120}设 \(\symbfit{A}\) 为 \(n\) 阶正交矩阵，证明：\(\operatorname r(\symbfit{I}_n-\symbfit{A})=\operatorname r\bigl((\symbfit{I}_n-\symbfit{A})^2\bigr)\)。
+
+证法 1\enspace 设 \(\symbfit{P}\) 是正交矩阵，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\left\{\begin{pmatrix}\cos\theta_1&-\sin\theta_1\\\sin\theta_1&\cos\theta_1\end{pmatrix},\dots,
+ \begin{pmatrix}\cos\theta_r&-\sin\theta_r\\\sin\theta_r&\cos\theta_r\end{pmatrix},1,\dots,1,-1,\dots,-1\right\},
+\]
+其中 \(\sin\theta_i\ne0\ (1\le i\le r)\)，且有 \(s\) 个 \(1\)，\(t\) 个 \(-1\)。因此
+\begin{multline*}
+ \symbfit{P}'(\symbfit{I}_n-\symbfit{A})\symbfit{P}\\
+ =\operatorname{diag}\left\{\begin{pmatrix}1-\cos\theta_1&\sin\theta_1\\-\sin\theta_1&1-\cos\theta_1\end{pmatrix},\dots,
+ \begin{pmatrix}1-\cos\theta_r&\sin\theta_r\\-\sin\theta_r&1-\cos\theta_r\end{pmatrix},0,\dots,0,2,\dots,2\right\},
+\end{multline*}
+从而 \(\operatorname r(\symbfit{I}_n-\symbfit{A})=n-s\)。同理可得 \(\symbfit{P}'(\symbfit{I}_n-\symbfit{A})^2\symbfit{P}\) 的表达式，并由此可得 \(\operatorname r\bigl((\symbfit{I}_n-\symbfit{A})^2\bigr)=n-s\)，故结论成立。
+
+证法 2\enspace 由于正交矩阵 \(\symbfit{A}\) 也是复正规矩阵，从而酉相似于对角矩阵，特别地，\(\symbfit{A}\) 可复对角化，再由\hyperref[ex:7.41]{例 7.41} 即得结论。
+
+证法 3\enspace 在第 3 章解答题 8 中，令 \(a=1\) 即得结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 584 页，原印第 574 页。
+\BookEntry{例 9.121}{ex:9.121}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的正交变换，若 \(\det\varphi=1\)，则称 \(\varphi\) 是一个旋转；若 \(\det\varphi=-1\)，则称 \(\varphi\) 是一个反射。求证：
+
+(1) 奇数维空间的旋转必有保持不动的非零向量，即存在 \(\mathbf{0}\ne\symbfit{v}\in V\)，\(\varphi(\symbfit{v})=\symbfit{v}\)；
+
+(2) 反射必有反向的非零向量，即存在 \(\mathbf{0}\ne\symbfit{v}\in V\)，\(\varphi(\symbfit{v})=-\symbfit{v}\)。
+
+证明\enspace 由正交变换的正交相似标准型理论可知，存在 \(V\) 的一组标准正交基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\)，使得 \(\varphi\) 在这组基下的表示矩阵为
+\[
+ \symbfit{A}=\operatorname{diag}\left\{\begin{pmatrix}\cos\theta_1&-\sin\theta_1\\\sin\theta_1&\cos\theta_1\end{pmatrix},\dots,
+ \begin{pmatrix}\cos\theta_r&-\sin\theta_r\\\sin\theta_r&\cos\theta_r\end{pmatrix},1,\dots,1,-1,\dots,-1\right\},
+\]
+其中 \(\sin\theta_i\ne0\ (1\le i\le r)\)，且有 \(s\) 个 \(1\)，\(t\) 个 \(-1\)。因此 \(2r+s+t=n\)，且 \(\det\varphi=\det\symbfit{A}=(-1)^t\)。
+
+(1) 若 \(n\) 为奇数且 \(\det\varphi=1\)，则 \(t\) 为偶数，并且 \(s=n-2r-t\) 为奇数。特别地，\(s\ge1\)，因此存在某个基向量 \(\symbfit{e}_i\)，使得 \(\varphi(\symbfit{e}_i)=\symbfit{e}_i\)。
+
+(2) 若 \(\det\varphi=-1\)，则 \(t\) 为奇数，特别地，\(t\ge1\)，因此存在某个基向量 \(\symbfit{e}_i\)，使得 \(\varphi(\symbfit{e}_i)=-\symbfit{e}_i\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 我们来看一看二阶、三阶正交矩阵的几何意义。二阶正交矩阵 \(\symbfit{A}\) 按照行列式的值可分成两大类：若 \(|\symbfit{A}|=1\)，则 \(\symbfit{A}=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\) 表示以原点为中心的某个角度的旋转；若 \(|\symbfit{A}|=-1\)，则由例 9.121 (2) 可知，\(\symbfit{A}=\begin{pmatrix}\cos\theta&\sin\theta\\\sin\theta&-\cos\theta\end{pmatrix}\) 表示沿过原点的某条直线的反射。由例 9.121 可知，三阶正交矩阵 \(\symbfit{A}\) 的正交相似标准型总可以选择为 \(\operatorname{diag}\left\{\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},|\symbfit{A}|\right\}\) 的形式。设 \(U=L(\symbfit{e}_1,\symbfit{e}_2),L=L(\symbfit{e}_3)\)，则当 \(|\symbfit{A}|=1\) 时，正交变换是以 \(L\) 为固定轴的旋转（投影在平面 \(U\) 上是某个角度的旋转）；当 \(|\symbfit{A}|=-1\) 时，正交变换是关于平面 \(U\) 的反射（即由 \(\symbfit{e}_3\) 定义的镜像变换）再复合以 \(L\) 为固定轴的旋转。
+
+\BookEntry{例 9.122}{ex:9.122}设 \(S=\{n\text{ 阶实反对称矩阵 }\symbfit{A}\}\)，\(T=\{\symbfit{I}_n+\symbfit{B}\text{ 可逆的 }n\text{ 阶正交矩阵 }\symbfit{B}\}\)。映射 \(\varphi:S\to T\) 定义为 \(\varphi(\symbfit{A})=(\symbfit{I}_n-\symbfit{A})(\symbfit{I}_n+\symbfit{A})^{-1}\)，映射 \(\psi:T\to S\) 定义为 \(\psi(\symbfit{B})=(\symbfit{I}_n-\symbfit{B})(\symbfit{I}_n+\symbfit{B})^{-1}\)。求证：\(\psi\varphi=I_S\)，\(\varphi\psi=I_T\)，即 \(\varphi,\psi\) 实现了集合 \(S,T\) 之间的一一对应。
+
+证明\enspace 由\hyperref[ex:3.82]{例 3.82} 可知 \(\symbfit{I}_n+\symbfit{A}\) 是可逆矩阵，再由矩阵运算不难验证 \(\varphi(\symbfit{A})\in T\)，因此 \(\varphi\) 的定义是有意义的。同理由矩阵运算不难验证 \(\psi(\symbfit{B})\in S\)，因此 \(\psi\) 的定义也%
+% PDF 第 585 页，原印第 575 页。
+\WhiteErrataSource{585}%
+是有意义的。\(\psi\varphi=I_S\) 和 \(\varphi\psi=I_T\) 都可以通过矩阵运算得到验证，具体的细节留给读者完成。
+
+设 \(f(z)=(1-z)(1+z)^{-1}\)，显然 \(f(0)=1\) 且 \(f(1)=0\)，即 \(f\) 为 \(\{0\}\) 和 \(\{1\}\) 之间的双射。设 \(\theta\in(-\pi,0)\cup(0,\pi)\)，若 \(\symbfit{A}=\begin{pmatrix}0&\tan\dfrac\theta2\\-\tan\dfrac\theta2&0\end{pmatrix}\)，则通过简单的计算可得 \(f(\symbfit{A})=(\symbfit{I}_2-\symbfit{A})(\symbfit{I}_2+\symbfit{A})^{-1}=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\)；若 \(\symbfit{B}=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\)，则通过简单的计算可得 \(f(\symbfit{B})=(\symbfit{I}_2-\symbfit{B})(\symbfit{I}_2+\symbfit{B})^{-1}=\begin{pmatrix}0&\tan\dfrac\theta2\\-\tan\dfrac\theta2&0\end{pmatrix}\)，再加上零矩阵与单位矩阵的对应，\(f\) 给出了二阶实反对称矩阵与除 \(-\symbfit{I}_2\) 以外的二阶旋转矩阵之间的双射。下面我们通过正交相似标准型和上述 \(f\) 来描述本题中的一一对应。
+
+对任一 \(\symbfit{A}\in S\)，存在正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\symbfit{A}_1,\dots,\symbfit{A}_r,0,\dots,0\}\)，其中 \(\symbfit{A}_i=\begin{pmatrix}0&\tan\dfrac{\theta_i}2\\-\tan\dfrac{\theta_i}2&0\end{pmatrix}\)，则容易验证 \(\symbfit{P}'\varphi(\symbfit{A})\symbfit{P}=\operatorname{diag}\{f(\symbfit{A}_1),\dots,f(\symbfit{A}_r),1,\allowbreak\dots,1\}\)，从而 \(\varphi(\symbfit{A})\in T\)。再对任一 \(\symbfit{B}\in T\)，存在正交矩阵 \(\symbfit{Q}\)，使得 \(\symbfit{Q}'\symbfit{B}\symbfit{Q}=\operatorname{diag}\{\symbfit{B}_1,\dots,\symbfit{B}_r,1,\dots,1\}\)，其中 \(\symbfit{B}_i=\begin{pmatrix}\cos\theta_i&-\sin\theta_i\\\sin\theta_i&\cos\theta_i\end{pmatrix}\)，则容易验证 \(\symbfit{Q}'\psi(\symbfit{B})\symbfit{Q}=\operatorname{diag}\{f(\symbfit{B}_1),\dots,f(\symbfit{B}_r),0,\dots,0\}\)，从而 \(\psi(\symbfit{B})\in S\)。最后由 \(f\) 是一个双射可知，\(\varphi:S\to T\) 和 \(\psi:T\to S\) 互为逆映射。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+

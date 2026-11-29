@@ -1,0 +1,149 @@
+% 源 PDF 第 449 页；原印第 439 页
+\section{对称初等变换与矩阵合同}\label{sec:8.2}
+\WhiteErrataSource{449}%
+用对称初等变换来讨论对称矩阵的问题是常用的方法之一。设 $\symbfit{A}$ 是对称矩阵，若对 $\symbfit{A}$ 进行一次初等行变换，再进行一次对称的初等列变换，得到的矩阵仍然是对称矩阵并且和 $\symbfit{A}$ 是合同的。具体来说，下面的对称初等变换都是合同变换：
+
+(1) 对换 $\symbfit{A}$ 的第 $i$ 行和第 $j$ 行，再对换第 $i$ 列和第 $j$ 列；
+
+(2) 将 $\symbfit{A}$ 的第 $i$ 行乘以非零常数 $k$，再将第 $i$ 列乘以非零常数 $k$；
+
+(3) 将 $\symbfit{A}$ 的第 $i$ 行乘以常数 $k$ 加到第 $j$ 行上，再将第 $i$ 列乘以常数 $k$ 加到第 $j$ 列上。
+
+对分块对称矩阵 $\symbfit{A}$，我们可以用下面的对称分块初等变换来讨论，它们都是合同变换：
+
+(1) 对换 $\symbfit{A}$ 的第 $i$ 分块行和第 $j$ 分块行，再对换第 $i$ 分块列和第 $j$ 分块列；
+
+(2) 将 $\symbfit{A}$ 的第 $i$ 分块行左乘可逆矩阵 $\symbfit{M}$，再将第 $i$ 分块列右乘 $\symbfit{M}'$；
+
+(3) 将 $\symbfit{A}$ 的第 $i$ 分块行左乘矩阵 $\symbfit{M}$ 加到第 $j$ 分块行上，再将第 $i$ 分块列右乘 $\symbfit{M}'$ 加到第 $j$ 分块列上。
+
+\BookEntry{例 8.1}{ex:8.1} 设 $\operatorname{diag}\{\symbfit{A}_1,\allowbreak{}\symbfit{A}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{A}_m\}$ 是分块对角矩阵，其中 $\symbfit{A}_i$ 都是对称矩阵，求证：$\operatorname{diag}\{\symbfit{A}_1,\allowbreak{}\symbfit{A}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{A}_m\}$ 合同于 $\operatorname{diag}\{\symbfit{A}_{i_1},\symbfit{A}_{i_2},\cdots,\allowbreak{}\symbfit{A}_{i_m}\}$，其中 $\symbfit{A}_{i_1},\symbfit{A}_{i_2},\cdots,\allowbreak{}\symbfit{A}_{i_m}$ 是 $\symbfit{A}_1,\allowbreak{}\symbfit{A}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{A}_m$ 的一个排列。
+
+证明\enspace 对换分块对角矩阵的第 $i,\allowbreak{}j$ 分块行，再对换第 $i,\allowbreak{}j$ 分块列，这是一个合同变换，变换的结果是将第 $(i,\allowbreak{}i)$ 分块和第 $(j,\allowbreak{}j)$ 分块对换了位置。又任意一个排列都可以通过若干次对换来实现，因此两个分块对角矩阵 $\operatorname{diag}\{\symbfit{A}_1,\allowbreak{}\symbfit{A}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{A}_m\}$ 和 $\operatorname{diag}\{\symbfit{A}_{i_1},\symbfit{A}_{i_2},\cdots,\allowbreak{}\symbfit{A}_{i_m}\}$ 合同。$\mdlgwhtsquare$
+
+注\enspace 由 §\,6.4 中的相似分块初等变换以及\hyperref[ex:6.46]{例 6.46} 可知，$\operatorname{diag}\{\symbfit{A}_1,\allowbreak{}\symbfit{A}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{A}_m\}$ 和 $\operatorname{diag}\{\symbfit{A}_{i_1},\symbfit{A}_{i_2},\cdots,\allowbreak{}\symbfit{A}_{i_m}\}$ 之间不仅是相似关系，还是合同关系。事实上，它们之间是正交相似关系。
+
+\BookEntry{例 8.2}{ex:8.2} 求证：$n$ 阶实对称矩阵 $\symbfit{A}$ 是正定阵的充要条件是 $\symbfit{A}$ 的前 $n-1$ 个顺序主子式的代数余子式以及第 $n$ 个顺序主子式全大于零。
+
+证明\enspace 将 $\symbfit{A}$ 的行序整体反转，再将列序整体反转，得到的矩阵记为 $\symbfit{B}$，则 $\symbfit{B}$ 和 $\symbfit{A}$ 合同。注意到 $\symbfit{B}$ 的 $n$ 个顺序主子式就是 $\symbfit{A}$ 的前 $n-1$ 个顺序主子式的代数余子式以及第 $n$ 个顺序主子式，故 $\symbfit{A}$ 是正定阵当且仅当 $\symbfit{B}$ 是正定阵，这当且仅当 $\symbfit{B}$ 的 $n$ 个顺序主子式全大于零，这也当且仅当 $\symbfit{A}$ 的前 $n-1$ 个顺序主子式的代数余子式以及第 $n$ 个顺序主子式全大于零。$\mdlgwhtsquare$
+
+% 源 PDF 第 450 页；原印第 440 页
+\BookEntry{例 8.3}{ex:8.3} 求证：正定阵的任一主子阵也是正定阵，半正定阵的任一主子阵也是半正定阵。
+
+证明\enspace 对正定阵 $\symbfit{A}$ 的某个 $r$ 阶主子阵，经过适当的合同变换（对换行与列）可将它换到左上方，因此只需对 $\symbfit{A}$ 的 $r$ 阶顺序主子阵证明即可。令这个主子阵为 $\symbfit{A}_r$，作二次型 $g(\symbfit{x})=\symbfit{x}'\symbfit{A}_r\symbfit{x}$。设 $\symbfit{\alpha}$ 是 $r$ 维非零列向量，后面添上 $n-r$ 个零将 $\symbfit{\alpha}$ 加长为 $n$ 维列向量 $\symbfit{\beta}$。因为 $\symbfit{\beta}\ne\mathbf{0}$，故由 $\symbfit{A}$ 的正定性可得 $g(\symbfit{\alpha})=\symbfit{\alpha}'\symbfit{A}_r\symbfit{\alpha}=\symbfit{\beta}'\symbfit{A}\symbfit{\beta}>0$，于是 $g$ 是正定型，从而 $\symbfit{A}_r$ 是正定阵。同理可证另外一个结论。$\mdlgwhtsquare$
+
+\BookEntry{例 8.4}{ex:8.4} 设 $\symbfit{A}$ 为 $n$ 阶正定实对称矩阵，求证：
+
+(1) $\symbfit{A}$ 的所有主子式全大于零，特别地，$\symbfit{A}$ 的主对角元全大于零；
+
+(2) $\symbfit{A}$ 中绝对值最大的元素只在 $\symbfit{A}$ 的主对角线上。
+
+证明\enspace (1) 是\hyperref[ex:8.3]{例 8.3} 的直接推论，当然我们也可以直接证明它。设 $\symbfit{M}$ 是 $\symbfit{A}$ 的第 $i_1,\allowbreak{}\cdots,\allowbreak{}i_k$ 行和列交点上的元素组成的主子式。设 $i_{k+1}<\cdots<i_n$ 是 $[1,\allowbreak{}n]$ 中去掉 $i_1,\allowbreak{}\cdots,\allowbreak{}i_k$ 后剩余的指标，对二次型 $f(\symbfit{x})=\symbfit{x}'\symbfit{A}\symbfit{x}$ 作如下可逆线性变换：
+\[
+y_1=x_{i_1},\quad\cdots,\quad y_k=x_{i_k},\quad
+y_j=x_{i_j}\ (k+1\le j\le n).
+\]
+于是 $f(\symbfit{x})=\symbfit{y}'\symbfit{B}\symbfit{y}$，且 $\symbfit{B}$ 的第 $k$ 个顺序主子式就是 $\symbfit{M}$，因为 $\symbfit{B}$ 正定，故有 $\symbfit{M}>0$。
+
+(2) 假设 $\symbfit{A}=(a_{ij})$ 中第 $(i,\allowbreak{}j)$ 元素 $a_{ij}$ 的绝对值最大。用反证法，若 $i\ne j$，则 $\symbfit{A}$ 的第 $i,\allowbreak{}j$ 行和列交点上的元素组成的主子式为
+\[
+\begin{vmatrix}a_{ii}&a_{ij}\\a_{ji}&a_{jj}\end{vmatrix}
+=a_{ii}a_{jj}-a_{ij}^2\le 0,
+\]
+这与 $\symbfit{A}$ 是正定阵矛盾。$\mdlgwhtsquare$
+
+注\enspace 例 8.4 (1) 用的是变量代换，但是它和矩阵的合同变换（对换行与列）是等价的，请读者想一想为什么。
+
+\BookEntry{例 3.87}{ex:8.2-repeat-3.87} 设 $n$ 阶方阵 $\symbfit{A}$ 是对称矩阵或反对称矩阵且秩等于 $r$，求证：$\symbfit{A}$ 必有一个 $r$ 阶主子式不等于零。
+
+证法 2\enspace 设 $\symbfit{A}$ 的行向量分别为 $\symbfit{\alpha}_1,\allowbreak{}\symbfit{\alpha}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{\alpha}_n$，列向量分别为 $\symbfit{\beta}_1,\allowbreak{}\symbfit{\beta}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{\beta}_n$。设 $\symbfit{\alpha}_{i_1},\symbfit{\alpha}_{i_2},\cdots,\allowbreak{}\symbfit{\alpha}_{i_r}$ 是 $\symbfit{A}$ 行向量的极大无关组，用行对换可将这些行向量换到前 $r$ 行，再用对称的列对换可将列向量 $\symbfit{\beta}_{i_1},\symbfit{\beta}_{i_2},\cdots,\allowbreak{}\symbfit{\beta}_{i_r}$ 换到前 $r$ 列，得到的矩阵记为 $\symbfit{B}$，则 $\symbfit{B}$ 仍是对称矩阵（或反对称矩阵），且 $\symbfit{A}$ 的第 $i_1,\allowbreak{}i_2,\allowbreak{}\cdots,\allowbreak{}i_r$ 行和列交点上的元素组成的主子式变成矩阵 $\symbfit{B}$ 的第 $r$ 个顺序主子式 $|\symbfit{D}|$。只要证明 $|\symbfit{D}|\ne 0$ 即可。由于 $\symbfit{B}$
+% 源 PDF 第 451 页；原印第 441 页
+的后 $n-r$ 个行向量都是前 $r$ 个行向量的线性组合，故可用第三类初等行变换将它们消去。接着进行对称的第三类初等列变换，得到的矩阵记为 $\symbfit{C}$，则 $\symbfit{C}$ 仍是对称矩阵（或反对称矩阵）。由对称性（或反对称性）可知 $\symbfit{C}$ 具有下列形式：
+\[
+\symbfit{C}=\begin{pmatrix}\symbfit{D}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},
+\]
+因为 $\symbfit{C}$ 的秩等于 $\symbfit{A}$ 的秩，故 $\symbfit{D}$ 的秩等于 $r$，从而 $|\symbfit{D}|\ne 0$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.5}{ex:8.5} 设有分块对称矩阵：
+\[
+\symbfit{A}=\begin{pmatrix}\symbfit{A}_1&\symbfit{O}\\\symbfit{O}&\symbfit{A}_2\end{pmatrix},
+\]
+假设 $\symbfit{A}_1$ 合同于 $\symbfit{B}_1$，$\symbfit{A}_2$ 合同于 $\symbfit{B}_2$，求证：$\symbfit{A}$ 合同于分块对称矩阵
+\[
+\symbfit{B}=\begin{pmatrix}\symbfit{B}_1&\symbfit{O}\\\symbfit{O}&\symbfit{B}_2\end{pmatrix}.
+\]
+
+证明\enspace 设 $\symbfit{C}_1,\allowbreak{}\symbfit{C}_2$ 为非异阵，使得 $\symbfit{C}_1'\symbfit{A}_1\symbfit{C}_1=\symbfit{B}_1$，$\symbfit{C}_2'\symbfit{A}_2\symbfit{C}_2=\symbfit{B}_2$，令
+\[
+\symbfit{C}=\begin{pmatrix}\symbfit{C}_1&\symbfit{O}\\\symbfit{O}&\symbfit{C}_2\end{pmatrix},
+\]
+则 $\symbfit{C}$ 为非异阵，使得 $\symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{B}$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.6}{ex:8.6} 设分块实对称矩阵 $\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}$，用 $p(\symbfit{A}),q(\symbfit{A})$ 分别表示 $\symbfit{A}$ 的正负惯性指数，求证：
+\[
+p(\symbfit{M})=p(\symbfit{A})+p(\symbfit{B}),\quad q(\symbfit{M})=q(\symbfit{A})+q(\symbfit{B}).
+\]
+
+证明\enspace 由实对称矩阵的合同标准型可知，$\symbfit{A}$ 合同于 $\operatorname{diag}\{\symbfit{I}_{p(\symbfit{A})},-\symbfit{I}_{q(\symbfit{A})},\symbfit{O}\}$，$\symbfit{B}$ 合同于 $\operatorname{diag}\{\symbfit{I}_{p(\symbfit{B})},-\symbfit{I}_{q(\symbfit{B})},\symbfit{O}\}$，因此由\hyperref[ex:8.1]{例 8.1} 和\hyperref[ex:8.5]{例 8.5} 可知，$\symbfit{M}=\operatorname{diag}\{\symbfit{A},\symbfit{B}\}$ 合同于
+\[
+\operatorname{diag}\{\symbfit{I}_{p(\symbfit{A})+p(\symbfit{B})},-\symbfit{I}_{q(\symbfit{A})+q(\symbfit{B})},\symbfit{O}\},
+\]
+从而结论得证。$\mdlgwhtsquare$
+
+\BookEntry{例 8.7}{ex:8.7} （正负惯性指数的降阶公式） 设分块实对称矩阵 $\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{C}'&\symbfit{B}\end{pmatrix}$，其中 $\symbfit{A},\symbfit{B}$ 都可逆，求证：
+\[
+\begin{aligned}
+p(\symbfit{A})+p(\symbfit{B}-\symbfit{C}'\symbfit{A}^{-1}\symbfit{C})&=p(\symbfit{B})+p(\symbfit{A}-\symbfit{C}\symbfit{B}^{-1}\symbfit{C}'),\\
+q(\symbfit{A})+q(\symbfit{B}-\symbfit{C}'\symbfit{A}^{-1}\symbfit{C})&=q(\symbfit{B})+q(\symbfit{A}-\symbfit{C}\symbfit{B}^{-1}\symbfit{C}').
+\end{aligned}
+\]
+
+% 源 PDF 第 452 页；原印第 442 页
+证明\enspace 先将 $\symbfit{M}$ 的第一分块行左乘 $-\symbfit{C}'\symbfit{A}^{-1}$ 加到第二分块行上，再将第一分块列右乘 $(-\symbfit{C}'\symbfit{A}^{-1})'=-\symbfit{A}^{-1}\symbfit{C}$ 加到第二分块列上，可得如下合同变换：
+\[
+\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{C}'&\symbfit{B}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}-\symbfit{C}'\symbfit{A}^{-1}\symbfit{C}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}-\symbfit{C}'\symbfit{A}^{-1}\symbfit{C}\end{pmatrix}.
+\]
+另一种对称分块初等变换是，先将 $\symbfit{M}$ 的第二分块行左乘 $-\symbfit{C}\symbfit{B}^{-1}$ 加到第一分块行上，再将第二分块列右乘 $(-\symbfit{C}\symbfit{B}^{-1})'=-\symbfit{B}^{-1}\symbfit{C}'$ 加到第一分块列上，可得合同变换：
+\[
+\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{C}'&\symbfit{B}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}-\symbfit{C}\symbfit{B}^{-1}\symbfit{C}'&\symbfit{O}\\\symbfit{C}'&\symbfit{B}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}-\symbfit{C}\symbfit{B}^{-1}\symbfit{C}'&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}.
+\]
+因此 $\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}-\symbfit{C}'\symbfit{A}^{-1}\symbfit{C}\end{pmatrix}$ 合同于
+$\begin{pmatrix}\symbfit{A}-\symbfit{C}\symbfit{B}^{-1}\symbfit{C}'&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}$，再由\hyperref[ex:8.6]{例 8.6} 即得结论。$\mdlgwhtsquare$
+
+\BookEntry{例 8.8}{ex:8.8} 设 $\symbfit{\alpha}$ 是 $n$ 维实列向量且 $\symbfit{\alpha}'\symbfit{\alpha}=1$，求矩阵 $\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'$ 的正负惯性指数。
+
+解\enspace 构造分块对称矩阵 $\symbfit{M}=\begin{pmatrix}\symbfit{I}_n&\sqrt{2}\symbfit{\alpha}\\\sqrt{2}\symbfit{\alpha}'&1\end{pmatrix}$，由\hyperref[ex:8.7]{例 8.7} 可知，$\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'$ 的正惯性指数等于 $n-1$，负惯性指数等于 $1$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.9}{ex:8.9} 求 $n\,(n\ge 2)$ 阶实对称矩阵 $\symbfit{A}$ 的正负惯性指数，其中 $a_i$ 均为实数：
+\[
+\symbfit{A}=\begin{pmatrix}
+a_1^2&a_1a_2+1&\cdots&a_1a_n+1\\
+a_2a_1+1&a_2^2&\cdots&a_2a_n+1\\
+\vdots&\vdots&&\vdots\\
+a_na_1+1&a_na_2+1&\cdots&a_n^2
+\end{pmatrix}.
+\]
+
+解\enspace 构造分块对称矩阵
+\[
+\symbfit{M}=\begin{pmatrix}-\symbfit{I}_n&\symbfit{B}\\\symbfit{B}'&-\symbfit{I}_2\end{pmatrix},\quad
+\text{其中 }\symbfit{B}'=\begin{pmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{pmatrix},
+\]
+则 $\symbfit{A}=-\symbfit{I}_n-\symbfit{B}(-\symbfit{I}_2)^{-1}\symbfit{B}'$。由于
+$\symbfit{C}=-\symbfit{I}_2-\symbfit{B}'(-\symbfit{I}_n)^{-1}\symbfit{B}=
+\begin{pmatrix}\sum\limits_{i=1}^n a_i^2-1&\sum\limits_{i=1}^n a_i\\
+\sum\limits_{i=1}^n a_i&n-1\end{pmatrix}$
+经过对称初等变换可化为 $\operatorname{diag}\bigl\{\dfrac{|\symbfit{C}|}{n-1},n-1\bigr\}$，故当 $|\symbfit{C}|>0$ 时，$p(\symbfit{C})=2,\allowbreak{}q(\symbfit{C})=0$；当 $|\symbfit{C}|=0$ 时，$p(\symbfit{C})=1,\allowbreak{}q(\symbfit{C})=0$；当 $|\symbfit{C}|<0$ 时，$p(\symbfit{C})=1,\allowbreak{}q(\symbfit{C})=1$。再由\hyperref[ex:2.67]{例 2.67} 和\hyperref[ex:8.7]{例 8.7} 可知，当 $(-1)^n|\symbfit{A}|>0$ 时，$p(\symbfit{A})=2,\allowbreak{}q(\symbfit{A})=n-2$；当 $|\symbfit{A}|=0$ 时，$p(\symbfit{A})=1,\allowbreak{}q(\symbfit{A})=n-2$；当 $(-1)^n|\symbfit{A}|<0$ 时，$p(\symbfit{A})=1,\allowbreak{}q(\symbfit{A})=n-1$。$\mdlgwhtsquare$
+
+% 源 PDF 第 453 页；原印第 443 页（§8.3 标题前）
+\BookEntry{例 8.10}{ex:8.10} 设 $\symbfit{A}$ 是 $n$ 阶可逆实矩阵，$\symbfit{B}=\begin{pmatrix}\symbfit{O}&\symbfit{A}\\\symbfit{A}'&\symbfit{O}\end{pmatrix}$，求 $\symbfit{B}$ 的正负惯性指数。
+
+解\enspace 将 $\symbfit{B}$ 的第一分块行左乘 $\symbfit{A}^{-1}$，再将第一分块列右乘 $(\symbfit{A}^{-1})'=(\symbfit{A}')^{-1}$，于是 $\symbfit{B}$ 合同于 $\symbfit{C}=\begin{pmatrix}\symbfit{O}&\symbfit{I}_n\\\symbfit{I}_n&\symbfit{O}\end{pmatrix}$。将 $\symbfit{C}$ 的第二分块行加到第一分块行上，再将第二分块列加到第一分块列上，于是 $\symbfit{C}$ 合同于 $\symbfit{D}=\begin{pmatrix}2\symbfit{I}_n&\symbfit{I}_n\\\symbfit{I}_n&\symbfit{O}\end{pmatrix}$。将 $\symbfit{D}$ 的第一分块行左乘 $-\dfrac12 \symbfit{I}_n$ 加到第二分块行上，再将第一分块列右乘 $-\dfrac12 \symbfit{I}_n$ 加到第二分块列上，于是 $\symbfit{D}$ 合同于 $\begin{pmatrix}2\symbfit{I}_n&\symbfit{O}\\\symbfit{O}&-\frac12 \symbfit{I}_n\end{pmatrix}$，因此 $\symbfit{B}$ 的正负惯性指数都等于 $n$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.11}{ex:8.11} 设 $\symbfit{A}$ 是 $n$ 阶正定实对称矩阵，求证：$\symbfit{B}=\begin{pmatrix}\symbfit{A}&-\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{A}^{-1}\end{pmatrix}$ 是半正定阵。
+
+证明\enspace 将 $\symbfit{B}$ 的第一分块行左乘 $\symbfit{A}^{-1}$ 加到第二分块行上，再将第一分块列右乘 $\symbfit{A}^{-1}$ 加到第二分块列上，于是 $\symbfit{B}$ 合同于 $\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}$，这是一个半正定矩阵。$\mdlgwhtsquare$

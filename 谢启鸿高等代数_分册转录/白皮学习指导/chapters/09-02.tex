@@ -1,0 +1,238 @@
+% 原 PDF 503，原印 493。自 §9.2 标题起。
+\section{内积空间与 Gram 矩阵}
+如果实线性空间（或复线性空间）$V$ 上附加了一个满足对称性（共轭对称性）、第一变量的线性以及正定性的二元运算 $(-,-)$，则这个二元运算就称为 $V$ 上的内积，而带有内积结构的实线性空间（或复线性空间）$V$ 就称为实内积空间（复内积空间）。我们可把线性空间 $V$ 看成是底空间，而把内积看成是附加在 $V$ 上的度量结构，因此 $V$ 的维数和基，以及 $V$ 上的线性变换等都是由底空间的线性结构诱导出来的。本章将重点阐述的是，在添加了内积结构之后，$V$ 和 $V$ 上的线性变换具有的进一步的性质以及相关的应用等。
+
+\hyperref[ex:9.1]{下面的例题}给出了常见线性空间上的内积结构。
+
+% 原 PDF 504，原印 494。
+\WhiteErrataSource{504}%
+\BookEntry{例 9.1}{ex:9.1}
+证明下列线性空间在给定的二元运算下成为内积空间：
+\begin{enumerate}[label=(\arabic*)]
+\item 设 $V=\mathbb R^n$ 为 $n$ 维实列向量空间，$\symbfit{G}$ 为 $n$ 阶正定实对称矩阵，对任意的 $\symbfit{\alpha},\symbfit{\beta}\in V$，定义 $(\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'\symbfit{G}\symbfit{\beta}$；
+\item 设 $V=\mathbb R_n$ 为 $n$ 维实行向量空间，$\symbfit{G}$ 为 $n$ 阶正定实对称矩阵，对任意的 $\symbfit{\alpha},\symbfit{\beta}\in V$，定义 $(\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}\symbfit{G}\symbfit{\beta}'$；
+\item 设 $V=\mathbb C^n$ 为 $n$ 维复列向量空间，$\symbfit{H}$ 为 $n$ 阶正定 Hermite 矩阵，对任意的 $\symbfit{\alpha},\symbfit{\beta}\in V$，定义 $(\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'\symbfit{H}\overline{\symbfit{\beta}}$；
+\item 设 $V=\mathbb C_n$ 为 $n$ 维复行向量空间，$\symbfit{H}$ 为 $n$ 阶正定 Hermite 矩阵，对任意的 $\symbfit{\alpha},\symbfit{\beta}\in V$，定义 $(\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}\symbfit{H}\overline{\symbfit{\beta}}'$；
+\item 设 $V=C[a,b]$ 为闭区间 $[a,b]$ 上的连续函数全体构成的实线性空间，对任意的 $f(t),g(t)\in V$，定义 $(f(t),g(t))=\int_a^b f(t)g(t)\mathrm dt$；
+\item 设 $V=\mathbb R[x]$ 为实系数多项式全体构成的实线性空间，对任意的 $f(x)=a_0+a_1x+\cdots+a_nx^n$，$g(x)=b_0+b_1x+\cdots+b_mx^m$，定义 $(f(x),g(x))=a_0b_0+a_1b_1+\cdots+a_kb_k$，其中 $k=\min\{n,m\}$；
+\item 设 $V=M_n(\mathbb R)$ 为 $n$ 阶实矩阵全体构成的实线性空间，对任意的 $\symbfit{A}=(a_{ij})$，$\symbfit{B}=(b_{ij})\in V$，定义 $(\symbfit{A},\symbfit{B})=\operatorname{tr}(\symbfit{A}\symbfit{B}')=\sum_{i,j=1}^n a_{ij}b_{ij}$；
+\item 设 $V=M_n(\mathbb C)$ 为 $n$ 阶复矩阵全体构成的复线性空间，对任意的 $\symbfit{A}=(a_{ij})$，$\symbfit{B}=(b_{ij})\in V$，定义 $(\symbfit{A},\symbfit{B})=\operatorname{tr}(\symbfit{A}\overline{\symbfit{B}}')=\sum_{i,j=1}^n a_{ij}\overline{b_{ij}}$。
+\end{enumerate}
+
+证明\quad (1) 首先注意到 $\symbfit{\alpha}'\symbfit{G}\symbfit{\beta}$ 是一个数，$\symbfit{G}$ 是实对称矩阵，故它们都等于自身的转置，从而 $(\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'\symbfit{G}\symbfit{\beta}=(\symbfit{\alpha}'\symbfit{G}\symbfit{\beta})'=\symbfit{\beta}'\symbfit{G}'\symbfit{\alpha}=\symbfit{\beta}'\symbfit{G}\symbfit{\alpha}=(\symbfit{\beta},\symbfit{\alpha})$，即得对称性；其次由矩阵乘法的性质可得第一变量的线性；最后由 $\symbfit{G}$ 的正定性可知，$(\symbfit{\alpha},\symbfit{\alpha})=\symbfit{\alpha}'\symbfit{G}\symbfit{\alpha}\ge0$，且等号成立当且仅当 $\symbfit{\alpha}=\symbf{0}$，即得正定性。因此上述二元运算是 $\mathbb R^n$ 上的内积，称为由正定实对称矩阵 $\symbfit{G}$ 定义的内积。当 $\symbfit{G}=\symbfit{I}_n$ 时，上述内积称为 $\mathbb R^n$ 上的标准内积。
+
+(2) 类似于 (1) 的证明可得。当 $\symbfit{G}=\symbfit{I}_n$ 时，上述内积称为 $\mathbb R_n$ 上的标准内积。
+
+(3) 首先注意到 $\overline{\symbfit{H}}'=\symbfit{H}$，故 $\overline{(\symbfit{\alpha},\symbfit{\beta})}=\overline{\symbfit{\alpha}}'\overline{\symbfit{H}}\symbfit{\beta}=(\overline{\symbfit{\alpha}}'\overline{\symbfit{H}}\symbfit{\beta})'=\symbfit{\beta}'\overline{\symbfit{H}}'\overline{\symbfit{\alpha}}=\symbfit{\beta}'\symbfit{H}\overline{\symbfit{\alpha}}=(\symbfit{\beta},\symbfit{\alpha})$，即得共轭对称性；其次由矩阵乘法的性质可得第一变量的线性；最后由 $\symbfit{H}$ 的正定性可知，$(\symbfit{\alpha},\symbfit{\alpha})=\symbfit{\alpha}'\symbfit{H}\overline{\symbfit{\alpha}}\ge0$，且等号成立当且仅当 $\symbfit{\alpha}=\symbf{0}$，即得正定性。因此上述二元运算是 $\mathbb C^n$ 上的内积，称为由正定 Hermite 矩阵 $\symbfit{H}$ 定义的内积。当 $\symbfit{H}=\symbfit{I}_n$ 时，上述内积称为 $\mathbb C^n$ 上的标准内积。
+
+(4) 类似于 (3) 的证明可得。当 $\symbfit{H}=\symbfit{I}_n$ 时，上述内积称为 $\mathbb C_n$ 上的标准内积。
+
+(5) 对称性显然成立；由积分运算的线性可得第一变量的线性；由连续函数的性%
+% 原 PDF 505，原印 495。
+质可得正定性，因此上述二元运算是 $C[a,b]$ 上的内积。
+
+(6) 容易验证对称性、第一变量的线性和正定性都成立。
+
+(7) 参考 \S~2.7，由求迹运算的对称性、线性和正定性即得上述二元运算的对称性、线性和正定性，因此它是 $M_n(\mathbb R)$ 上的内积。
+
+(8) 证明是类似的。这两种由矩阵的迹定义的内积称为矩阵空间上的 Frobenius 内积。 $\mdlgwhtsquare$
+
+内积空间 $V$ 中向量 $\symbfit{\alpha}$ 的范数（长度）定义为 $\lVert\symbfit{\alpha}\rVert=(\symbfit{\alpha},\symbfit{\alpha})^{\frac12}$，因此由内积的正定性可得范数的正定性，即 $\lVert\symbfit{\alpha}\rVert\ge0$，且等号成立当且仅当 $\symbfit{\alpha}=\symbf{0}$。 \S\S~9.1.1 定理 7 还给出了范数其他重要的性质，例如 Cauchy-Schwarz 不等式和三角不等式等。作为内积正定性的另一个应用，我们有如下简单实用的技巧。
+
+\BookEntry{例 9.2}{ex:9.2}
+设 $V$ 为内积空间，求证：
+\begin{enumerate}[label=(\arabic*)]
+\item 若 $(\symbfit{\alpha},\symbfit{\beta})=0$ 对任意的 $\symbfit{\beta}\in V$ 都成立，则 $\symbfit{\alpha}=\symbf{0}$；若 $(\symbfit{\alpha},\symbfit{\beta})=0$ 对任意的 $\symbfit{\alpha}\in V$ 都成立，则 $\symbfit{\beta}=\symbf{0}$；
+\item 设 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 是 $V$ 的一组基，若 $(\symbfit{\alpha},\symbfit{e}_i)=(\symbfit{\beta},\symbfit{e}_i)$ 对任意的 $i$ 都成立，则 $\symbfit{\alpha}=\symbfit{\beta}$。
+\end{enumerate}
+
+证明\quad (1) 若 $(\symbfit{\alpha},\symbfit{\beta})=0$ 对任意的 $\symbfit{\beta}\in V$ 都成立，令 $\symbfit{\beta}=\symbfit{\alpha}$，可得 $(\symbfit{\alpha},\symbfit{\alpha})=0$，由内积的正定性即得 $\symbfit{\alpha}=\symbf{0}$。同理可证另一情形。
+
+(2) 若 $(\symbfit{\alpha},\symbfit{e}_i)=(\symbfit{\beta},\symbfit{e}_i)$ 对任意的 $i$ 都成立，则 $(\symbfit{\alpha}-\symbfit{\beta},\symbfit{e}_i)=0$ 对任意的 $i$ 都成立。设 $\symbfit{\alpha}-\symbfit{\beta}=\sum_{i=1}^n c_i\symbfit{e}_i$，则由第二变量的共轭线性可得 $(\symbfit{\alpha}-\symbfit{\beta},\symbfit{\alpha}-\symbfit{\beta})=(\symbfit{\alpha}-\symbfit{\beta},\sum_{i=1}^n c_i\symbfit{e}_i)=\sum_{i=1}^n\bar c_i(\symbfit{\alpha}-\symbfit{\beta},\symbfit{e}_i)=0$，再由内积的正定性即得 $\symbfit{\alpha}=\symbfit{\beta}$。 $\mdlgwhtsquare$
+
+注\quad 由实内积的对称性可推出第二变量的线性，然而复内积的共轭对称性只能推出第二变量的共轭线性，这是实内积和复内积的区别之一，请读者务必注意。因为实数的共轭等于自身，所以实内积空间的定义相容于复内积空间的定义。因此在后面很多例题的叙述和解答的过程中，除非题目已标明是哪一类内积空间，否则我们一般都按照复内积空间的情形来处理。
+
+设 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 是内积空间 $V$ 的一组基，令 $g_{ij}=(\symbfit{e}_i,\symbfit{e}_j)$，则 $\symbfit{G}=(g_{ij})_{n\times n}$ 称为内积空间 $V$ 关于基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 的 Gram 矩阵或度量矩阵。设 $\symbfit{\alpha},\symbfit{\beta}\in V$ 在上述基下的坐标向量分别为 $\symbfit{x},\symbfit{y}$，则有
+\begin{equation}\label{eq:9.2}
+(\symbfit{\alpha},\symbfit{\beta})=\begin{cases}
+\symbfit{x}'\symbfit{G}\symbfit{y}&\text{（此时 $V$ 为欧氏空间）；}\\
+\symbfit{x}'\symbfit{G}\overline{\symbfit{y}}&\text{（此时 $V$ 为酉空间）。}
+\end{cases}
+\end{equation}
+
+% 原 PDF 506，原印 496。
+进一步，由内积的对称性（共轭对称性）和正定性可知 $\symbfit{G}$ 是正定实对称矩阵（正定 Hermite 矩阵），于是 $V$ 上的一个内积结构对应于一个 $n$ 阶正定实对称矩阵（$n$ 阶正定 Hermite 矩阵）$\symbfit{G}$。反之，一个 $n$ 阶正定实对称矩阵（$n$ 阶正定 Hermite 矩阵）$\symbfit{G}$ 按照 (9.2) 式可以定义 $V$ 上的一个内积结构（验证方法与\hyperref[ex:9.1]{例 9.1} (1) 和 (3) 类似）。因此，若取定 $n$ 维实（复）线性空间 $V$ 上的一组基，则 $V$ 上的内积结构全体与 $n$ 阶正定实对称矩阵（$n$ 阶正定 Hermite 矩阵）全体之间存在着一个一一对应。正是在这个意义下，线性空间上的内积结构的研究等价于 Gram 矩阵的研究，即等价于正定实对称矩阵（正定 Hermite 矩阵）的研究，这也是我们在第 8 章研究正定阵的重要原因。
+
+我们也可以考虑另一个方向的问题：若取定 $n$ 维实（复）线性空间 $V$ 上的一种内积结构，使之成为实（复）内积空间，那么不同基的 Gram 矩阵之间会有怎样的关系呢？\hyperref[ex:9.3]{下面的例题}告诉我们，它们之间是合同（复相合）的关系。
+
+\BookEntry{例 9.3}{ex:9.3}
+设 $V$ 为 $n$ 维内积空间，$\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 和 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 分别是 $V$ 的两组基。设基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 的 Gram 矩阵为 $\symbfit{G}$，基 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 的 Gram 矩阵为 $\symbfit{H}$，从基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 到基 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 的过渡矩阵为 $\symbfit{C}$。求证：若 $V$ 为欧氏空间，则 $\symbfit{H}=\symbfit{C}'\symbfit{G}\symbfit{C}$；若 $V$ 为酉空间，则 $\symbfit{H}=\symbfit{C}'\symbfit{G}\overline{\symbfit{C}}$。
+
+证明\quad 设 $V$ 为酉空间，$\symbfit{G}=(g_{ij})$，$\symbfit{H}=(h_{ij})$，$\symbfit{C}=(c_{ij})$，则 $\symbfit{f}_k=\sum_{i=1}^n c_{ik}\symbfit{e}_i$，于是
+\[
+\begin{aligned}
+h_{kl}&=(\symbfit{f}_k,\symbfit{f}_l)=\Bigl(\sum_{i=1}^n c_{ik}\symbfit{e}_i,\sum_{j=1}^n c_{jl}\symbfit{e}_j\Bigr)\\
+&=\sum_{i,j=1}^n c_{ik}\overline{c_{jl}}(\symbfit{e}_i,\symbfit{e}_j)=\sum_{i,j=1}^n c_{ik}g_{ij}\overline{c_{jl}}.
+\end{aligned}
+\]
+上式左边是 $\symbfit{H}$ 的第 $(k,l)$ 元素，右边是 $\symbfit{C}'\symbfit{G}\overline{\symbfit{C}}$ 的第 $(k,l)$ 元素，从而结论得证。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.4}{ex:9.4}
+设 $V$ 是 $n$ 维实（复）内积空间，$\symbfit{H}$ 是一个 $n$ 阶正定实对称矩阵（正定 Hermite 矩阵），求证：必存在 $V$ 上的一组基 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$，使得它的 Gram 矩阵就是 $\symbfit{H}$。
+
+证明\quad 任取 $V$ 的一组基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$，设其 Gram 矩阵为 $\symbfit{G}$，这也是一个 $n$ 阶正定实对称矩阵（正定 Hermite 矩阵），于是 $\symbfit{G}$ 与 $\symbfit{H}$ 合同（复相合），即存在 $n$ 阶非异阵 $\symbfit{C}=(c_{ij})$，使得 $\symbfit{H}=\symbfit{C}'\symbfit{G}\symbfit{C}$（$\symbfit{H}=\symbfit{C}'\symbfit{G}\overline{\symbfit{C}}$）。令 $\symbfit{f}_j=\sum_{i=1}^n c_{ij}\symbfit{e}_i\ (1\le j\le n)$，则由 $\symbfit{C}$ 非异可知 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 是 $V$ 的一组基，并且从基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 到基 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 的过渡矩阵恰为 $\symbfit{C}$，再由\hyperref[ex:9.3]{例 9.3} 可知，基 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 的 Gram 矩阵就是 $\symbfit{C}'\symbfit{G}\symbfit{C}=\symbfit{H}$（$\symbfit{C}'\symbfit{G}\overline{\symbfit{C}}=\symbfit{H}$）。 $\mdlgwhtsquare$
+
+例 9.4 告诉我们，若给定一个 $n$ 维实（复）内积空间 $V$，则从 $V$ 所有的基构成的集合到所有 $n$ 阶正定实对称矩阵（$n$ 阶正定 Hermite 矩阵）构成的集合有一个满映%
+% 原 PDF 507，原印 497。
+射，它将 $V$ 的一组基映为这组基的 Gram 矩阵。这个映射当然不会是单映射，请读者自行思考其中的原因。
+
+Gram 矩阵的概念还可以推广到内积空间中的任一向量组，我们来看如下例题（酉空间的情形同理可得）。
+
+\BookEntry{例 9.5}{ex:9.5}
+设 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m$ 是欧氏空间 $V$ 中 $m$ 个向量，矩阵
+\[
+\symbfit{G}=\symbfit{G}(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m)=
+\begin{pmatrix}
+(\symbfit{v}_1,\symbfit{v}_1)&(\symbfit{v}_1,\symbfit{v}_2)&\cdots&(\symbfit{v}_1,\symbfit{v}_m)\\
+(\symbfit{v}_2,\symbfit{v}_1)&(\symbfit{v}_2,\symbfit{v}_2)&\cdots&(\symbfit{v}_2,\symbfit{v}_m)\\
+\vdots&\vdots&&\vdots\\
+(\symbfit{v}_m,\symbfit{v}_1)&(\symbfit{v}_m,\symbfit{v}_2)&\cdots&(\symbfit{v}_m,\symbfit{v}_m)
+\end{pmatrix}
+\]
+称为向量 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m$ 的 Gram 矩阵。求证：
+\begin{enumerate}[label=(\arabic*)]
+\item $\symbfit{G}$ 是半正定实对称矩阵；
+\item 向量组 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m$ 线性无关当且仅当 $\symbfit{G}$ 是正定阵，也当且仅当 $\symbfit{G}$ 是可逆矩阵。
+\end{enumerate}
+
+证明\quad (1) 由内积的对称性可知 $\symbfit{G}$ 是实对称矩阵。对任意的实列向量 $\symbfit{\alpha}=\allowbreak (a_1,\allowbreak a_2,\allowbreak \dots,\allowbreak a_m)'$，令 $\symbfit{v}=a_1\symbfit{v}_1+a_2\symbfit{v}_2+\cdots+a_m\symbfit{v}_m$，则有
+\[
+\symbfit{\alpha}'\symbfit{G}\symbfit{\alpha}=\sum_{i,j=1}^m a_ia_j(\symbfit{v}_i,\symbfit{v}_j)
+=\Bigl(\sum_{i=1}^m a_i\symbfit{v}_i,\sum_{j=1}^m a_j\symbfit{v}_j\Bigr)=(\symbfit{v},\symbfit{v})\ge0,
+\]
+因此 $\symbfit{G}$ 是半正定阵。
+
+(2) 注意到半正定阵 $\symbfit{G}$ 是正定阵当且仅当 $\symbfit{G}$ 是非异阵，故两个充要条件只要证明其中一个即可。我们用两种方法来证明它们。
+
+证法 1\quad 若 $\symbfit{v}_1,\allowbreak \symbfit{v}_2,\allowbreak \dots,\allowbreak \symbfit{v}_m$ 线性无关，则对任意的非零实列向量 $\symbfit{\alpha}=\allowbreak (a_1,\allowbreak a_2,\allowbreak \dots,\allowbreak a_m)'$，$\symbfit{v}=a_1\symbfit{v}_1+a_2\symbfit{v}_2+\cdots+a_m\symbfit{v}_m\ne\symbf{0}$，从而 $\symbfit{\alpha}'\symbfit{G}\symbfit{\alpha}=\allowbreak (\symbfit{v},\allowbreak \symbfit{v})>0$，故 $\symbfit{G}$ 是正定阵。若 $\symbfit{v}_1,\allowbreak \symbfit{v}_2,\allowbreak \dots,\allowbreak \symbfit{v}_m$ 线性相关，则存在非零实列向量 $\symbfit{\alpha}=\allowbreak (a_1,\allowbreak a_2,\allowbreak \dots,\allowbreak a_m)'$，使得 $\symbfit{v}=a_1\symbfit{v}_1+a_2\symbfit{v}_2+\cdots+a_m\symbfit{v}_m=\allowbreak \symbf{0}$，从而 $\symbfit{\alpha}'\symbfit{G}\symbfit{\alpha}=\allowbreak (\symbfit{v},\allowbreak \symbfit{v})=0$，故 $\symbfit{G}$ 不是正定阵。
+
+证法 2\quad 假设 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m$ 线性相关，则存在不全为零的数 $k_1,k_2,\dots,k_m$，使得 $k_1\symbfit{v}_1+k_2\symbfit{v}_2+\cdots+k_m\symbfit{v}_m=\symbf{0}$。将 $k_i$ 乘以 $\symbfit{G}$ 的第 $i$ 行后求和得到
+\begin{equation}\label{eq:9.3}
+(k_1\symbfit{v}_1+k_2\symbfit{v}_2+\cdots+k_m\symbfit{v}_m,\symbfit{v}_j)=0,\quad 1\le j\le m,
+\end{equation}
+即 $\symbfit{G}$ 的 $m$ 个行向量线性相关，因此 $\symbfit{G}$ 不是可逆矩阵。反之，若 $\symbfit{G}$ 不可逆，则 $\symbfit{G}$ 的 $m$ 个行向量线性相关，即存在不全为零的数 $k_1,k_2,\dots,k_m$，使得 (9.3) 式成立。于是
+\[
+(k_1\symbfit{v}_1+k_2\symbfit{v}_2+\cdots+k_m\symbfit{v}_m,k_1\symbfit{v}_1+k_2\symbfit{v}_2+\cdots+k_m\symbfit{v}_m)=0,
+\]
+从而 $k_1\symbfit{v}_1+k_2\symbfit{v}_2+\cdots+k_m\symbfit{v}_m=\symbf{0}$，因此 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m$ 线性相关。 $\mdlgwhtsquare$
+
+% 原 PDF 508，原印 498。
+\WhiteErrataSource{508}%
+注\quad 向量组 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m$ 的 Gram 矩阵的几何意义是，这 $m$ 个向量张成的平行 $2m$ 面体的体积等于其 Gram 矩阵的行列式的算术平方根（证明可参考\hyperref[ex:9.15]{例 9.15}）：
+\[
+V(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m)=|\symbfit{G}(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m)|^{\frac12}.
+\]
+特别地，设 $V=\mathbb R^n$（取标准内积），$n$ 阶实矩阵 $\symbfit{A}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)$ 为其列分块，则 $\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)=\symbfit{A}'\symbfit{A}$，于是 $V(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)=|\symbfit{A}'\symbfit{A}|^{\frac12}=\operatorname{abs}(|\symbfit{A}|)$。因此，$n$ 阶行列式的绝对值等于其 $n$ 个列向量张成的平行 $2n$ 面体的体积，这就是 $n$ 阶行列式的几何意义。
+
+内积的正定性在前面几道例题以及\hyperref[ex:9.6]{下面这道例题}的证明中都发挥了重要的作用。
+
+\BookEntry{例 9.6}{ex:9.6}
+证明：在 $n$ 维欧氏空间 $V$ 中，两两夹角大于直角的向量个数至多是 $n+1$ 个。
+
+证明\quad 用反证法证明。假设存在 $n+2$ 个两两夹角大于直角的向量 $\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_{n+1},\allowbreak \symbfit{\alpha}_{n+2}\in V$，则由 $\dim V=n$ 可知，$\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_{n+1}$ 必线性相关，即存在不全为零的实数 $c_1,\allowbreak c_2,\allowbreak \dots,c_{n+1}$，使得 $c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_{n+1}\symbfit{\alpha}_{n+1}=\allowbreak \symbf{0}$。将此式按照系数正负整理为如下形式：
+\begin{equation}\label{eq:9.4}
+\sum_{c_i>0} c_i\symbfit{\alpha}_i=\sum_{c_j<0}(-c_j)\symbfit{\alpha}_j.
+\end{equation}
+由 $c_1,c_2,\dots,c_{n+1}$ 不全为零不妨设存在某个 $c_i>0$。若 (9.4) 式两边都等于零，则有
+\[
+0=\Bigl(\sum_{c_i>0} c_i\symbfit{\alpha}_i,\symbfit{\alpha}_{n+2}\Bigr)=\sum_{c_i>0}c_i(\symbfit{\alpha}_i,\symbfit{\alpha}_{n+2})<0,
+\]
+矛盾。因此 (9.4) 式两边都非零，从而也存在某个 $c_j<0$，于是
+\[
+\begin{aligned}
+0&<\Bigl(\sum_{c_i>0}c_i\symbfit{\alpha}_i,\sum_{c_i>0}c_i\symbfit{\alpha}_i\Bigr)
+=\Bigl(\sum_{c_i>0}c_i\symbfit{\alpha}_i,\sum_{c_j<0}(-c_j)\symbfit{\alpha}_j\Bigr)\\
+&=\sum_{c_i>0}\sum_{c_j<0}c_i(-c_j)(\symbfit{\alpha}_i,\symbfit{\alpha}_j)<0,
+\end{aligned}
+\]
+矛盾。例如，不妨设 $V=\mathbb R^n$（取标准内积），则向量 $\symbfit{\alpha}_1=(n,-1,\dots,-1)'$，$\symbfit{\alpha}_2=(-1,n,\dots,-1)'$，\(\dots\)，$\symbfit{\alpha}_n=(-1,-1,\dots,n)'$，$\symbfit{\alpha}_{n+1}=(-1,-1,\dots,-1)'$ 就满足两两夹角大于直角。因此，$n+1$ 就是两两夹角大于直角的向量个数的最佳上界，结论得证。 $\mdlgwhtsquare$
+
+注\quad 设 $\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_{n+1}$ 是 $n$ 维欧氏空间 $V$ 中两两夹角大于直角的 $n+1$ 个向量，利用与例 9.6 的证明完全类似的讨论还能证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_{n+1}$ 中任意 $n$ 个向量必线性无关；
+\item $\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_{n+1}$ 中任一向量必为其余向量的负系数线性组合。
+\end{enumerate}
+我们把上述两个推论的证明留给读者完成。
+
+% 原 PDF 509，原印 499。
+利用内积与正定实对称矩阵（正定 Hermite 矩阵）之间的关系，我们可以用代数方法来解决几何问题，也可以用几何方法来处理代数问题，下面是几个典型的例题。
+
+\BookEntry{例 9.7}{ex:9.7}
+设 $V$ 是 $n$ 维欧氏空间，$\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 是 $V$ 的一组基，$c_1,c_2,\dots,c_n$ 是 $n$ 个实数，求证：存在唯一的向量 $\symbfit{\alpha}\in V$，使得对任意的 $i$，$(\symbfit{\alpha},\symbfit{e}_i)=c_i$。
+
+证明\quad 设 $\symbfit{\alpha}=x_1\symbfit{e}_1+x_2\symbfit{e}_2+\cdots+x_n\symbfit{e}_n$，则 $(\symbfit{\alpha},\symbfit{e}_i)=c_i\ (1\le i\le n)$ 等价于如下线性方程组：
+\[
+\begin{cases}
+(\symbfit{e}_1,\symbfit{e}_1)x_1+(\symbfit{e}_1,\symbfit{e}_2)x_2+\cdots+(\symbfit{e}_1,\symbfit{e}_n)x_n=c_1,\\
+(\symbfit{e}_2,\symbfit{e}_1)x_1+(\symbfit{e}_2,\symbfit{e}_2)x_2+\cdots+(\symbfit{e}_2,\symbfit{e}_n)x_n=c_2,\\
+\hfill\cdots\cdots\hfill\\
+(\symbfit{e}_n,\symbfit{e}_1)x_1+(\symbfit{e}_n,\symbfit{e}_2)x_2+\cdots+(\symbfit{e}_n,\symbfit{e}_n)x_n=c_n.
+\end{cases}
+\]
+注意到上述方程组的系数矩阵是基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 的 Gram 矩阵，故其行列式非零，从而上述方程组有唯一解，于是满足条件的 $\symbfit{\alpha}$ 存在且唯一。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.8}{ex:9.8}
+设 $V$ 是实系数多项式全体构成的实线性空间，任取
+\[
+f(x)=a_0+a_1x+\cdots+a_nx^n,\quad g(x)=b_0+b_1x+\cdots+b_mx^m,
+\]
+证明：如下定义的二元运算是 $V$ 上的内积：
+\[
+(f,g)=\sum_{i,j}\frac{a_ib_j}{i+j+1}.
+\]
+证明\quad 容易验证 $(f(x),g(x))=\int_0^1 f(x)g(x)\mathrm dx$，故由\hyperref[ex:9.1]{例 9.1} (5) 即得结论。因为 $1,x,\allowbreak\dots,x^{n-1}$ 是 $V$ 中一组线性无关的向量，所以由\hyperref[ex:9.5]{例 9.5} 知其 Gram 矩阵 $\symbfit{A}=\bigl(\frac1{i+j-1}\bigr)_{n\times n}$ 是一个正定阵，这也给出了\hyperref[ex:8.48]{例 8.48} (2) 的几何证明。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.9}{ex:9.9}
+设 $\symbfit{A}$ 是 $n$ 阶半正定实对称矩阵，求证：对任意的 $n$ 维实列向量 $\symbfit{x},\symbfit{y}$，有
+\[
+(\symbfit{x}'\symbfit{A}\symbfit{y})^2\le(\symbfit{x}'\symbfit{A}\symbfit{x})(\symbfit{y}'\symbfit{A}\symbfit{y}).
+\]
+证法 1\quad 由\hyperref[ex:8.63]{例 8.63} 可知，对任意正实数 $t$，$\symbfit{A}+t\symbfit{I}_n$ 都是正定阵，这决定了 $n$ 维列向量空间 $\mathbb R^n$ 上的一个内积，故由 Cauchy-Schwarz 不等式可得
+\[
+\bigl(\symbfit{x}'(\symbfit{A}+t\symbfit{I}_n)\symbfit{y}\bigr)^2\le\bigl(\symbfit{x}'(\symbfit{A}+t\symbfit{I}_n)\symbfit{x}\bigr)\bigl(\symbfit{y}'(\symbfit{A}+t\symbfit{I}_n)\symbfit{y}\bigr).
+\]
+注意到上式两边都是关于 $t$ 的连续函数，同时取极限，令 $t\to0+$，即得结论。
+
+% 原 PDF 510，原印 500。
+\WhiteErrataSource{510}%
+证法 2\quad 由于 $\symbfit{A}$ 半正定，故存在实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。考虑 $n$ 维列向量空间 $\mathbb R^n$ 上的标准内积，由 Cauchy-Schwarz 不等式可得
+\[
+(\symbfit{x}'\symbfit{A}\symbfit{y})^2=(\symbfit{C}\symbfit{x},\symbfit{C}\symbfit{y})^2\le\lVert \symbfit{C}\symbfit{x}\rVert^2\lVert \symbfit{C}\symbfit{y}\rVert^2=(\symbfit{x}'\symbfit{A}\symbfit{x})(\symbfit{y}'\symbfit{A}\symbfit{y}).
+\]
+证法 3\quad 因为 $\symbfit{A}$ 是半正定阵，故对任意的实数 $t$，有
+\[
+(\symbfit{x}'\symbfit{A}\symbfit{x})t^2+2(\symbfit{x}'\symbfit{A}\symbfit{y})t+(\symbfit{y}'\symbfit{A}\symbfit{y})=(t\symbfit{x}+\symbfit{y})'\symbfit{A}(t\symbfit{x}+\symbfit{y})\ge0.
+\]
+若 $\symbfit{x}'\symbfit{A}\symbfit{x}=0$，则由\hyperref[ex:8.71]{例 8.71} 可知 $\symbfit{A}\symbfit{x}=\symbf{0}$，从而 $\symbfit{x}'\symbfit{A}\symbfit{y}=(\symbfit{A}\symbfit{x})'\symbfit{y}=0$，于是结论成立。若 $\symbfit{x}'\symbfit{A}\symbfit{x}\ne0$，则上述关于 $t$ 的二次多项式恒大于等于零当且仅当其判别式小于等于零，由此即得要证的结论。 $\mdlgwhtsquare$
+
+本节的大部分结论都有实和复对应的两个版本，但实内积空间和复内积空间之间还是存在着一些差异，我们来看\hyperref[ex:9.10]{下面的例题}。
+
+\BookEntry{例 9.10}{ex:9.10}
+证明：当 \(n\ge2\) 时，在 $\mathbb R^n$（取标准内积）中存在一个非零线性变换 $\varphi$，使 $\varphi(\symbfit{\alpha})\perp\symbfit{\alpha}$ 对任意的 $\symbfit{\alpha}\in\mathbb R^n$ 成立，但是在 $\mathbb C^n$（取标准内积）中这样的非零线性变换不存在。
+
+证明\quad 任取一个 $n$ 阶非零实反对称矩阵 $\symbfit{A}$，对任意的 $\symbfit{\alpha}\in\mathbb R^n$，定义 $\varphi(\symbfit{\alpha})=\symbfit{A}\symbfit{\alpha}$，则由\hyperref[ex:2.5]{例 2.5} 可得 $(\symbfit{\alpha},\varphi(\symbfit{\alpha}))=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0$。下面给出 $\mathbb C^n$ 情形的 3 种证法。用反证法来证明，设在 $\mathbb C^n$（取标准内积）中存在满足条件的非零线性变换 $\varphi$。
+
+证法 1\quad 设 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 是 $\mathbb C^n$ 的标准单位列向量，$\varphi$ 在这组基下的表示矩阵为 $\symbfit{A}=(a_{ij})$，则对任意的 $\symbfit{\alpha}\in\mathbb C^n$，$\varphi(\symbfit{\alpha})=\symbfit{A}\symbfit{\alpha}$。由假设可知，对任意的 $\symbfit{\alpha}\in\mathbb C^n$，有 $(\varphi(\symbfit{\alpha}),\symbfit{\alpha})=\symbfit{\alpha}'\symbfit{A}'\overline{\symbfit{\alpha}}=0$。取 $\symbfit{\alpha}=\symbfit{e}_i$，代入条件可得 $a_{ii}=0\ (1\le i\le n)$。取 $\symbfit{\alpha}=\symbfit{e}_i+\symbfit{e}_j$，代入条件可得 $a_{ij}+a_{ji}=0\ (1\le i<j\le n)$。取 $\symbfit{\alpha}=\symbfit{e}_i+\mathrm i\symbfit{e}_j$，代入条件可得 $a_{ij}-a_{ji}=0\ (1\le i<j\le n)$。于是 $a_{ij}=a_{ji}=0\ (1\le i<j\le n)$，从而 $\symbfit{A}=\symbfit{O}$，这与 $\varphi\ne0$ 矛盾！
+
+证法 2\quad 首先，我们证明 $\varphi$ 的特征值全部为零。设 $\lambda_0$ 是 $\varphi$ 的特征值，$\symbfit{\alpha}$ 是对应的特征向量，则 $0=(\varphi(\symbfit{\alpha}),\symbfit{\alpha})=(\lambda_0\symbfit{\alpha},\symbfit{\alpha})=\lambda_0(\symbfit{\alpha},\symbfit{\alpha})$，由于 $(\symbfit{\alpha},\symbfit{\alpha})\ne0$，故只能是 $\lambda_0=0$。其次，由 Jordan 标准型理论可知，存在 $\mathbb C^n$ 的一组基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$，使得 $\varphi$ 在这组基下的表示矩阵为 $\operatorname{diag}\{\symbfit{J}_{r_1}(0),\symbfit{J}_{r_2}(0),\dots,\symbfit{J}_{r_k}(0)\}$。若 $\varphi$ 不可对角化，则必存在某个 $r_i>1$，不妨设 $r_1>1$，于是 $\varphi(\symbfit{e}_1)=\symbf{0}$，$\varphi(\symbfit{e}_2)=\symbfit{e}_1$。由 $(\varphi(\symbfit{e}_2),\symbfit{e}_2)=0$ 可得 $(\symbfit{e}_1,\symbfit{e}_2)=0$，再由 $(\varphi(\symbfit{e}_1+\symbfit{e}_2),\symbfit{e}_1+\symbfit{e}_2)=0$ 可得 $(\symbfit{e}_1,\symbfit{e}_1)=0$，从而 $\symbfit{e}_1=\symbf{0}$，这与假设矛盾，于是 $\varphi$ 可对角化。最后，由 $\varphi$ 的 Jordan 标准型是零矩阵可知 $\varphi=0$，这与假设矛盾。
+% 原 PDF 511，原印 501。至 §9.3 标题前。
+证法 3\quad 对任意的 $\symbfit{\alpha},\symbfit{\beta}\in\mathbb C^n$，有
+\[
+\begin{aligned}
+(\varphi(\symbfit{\alpha}),\symbfit{\beta})
+={}&\frac14(\varphi(\symbfit{\alpha}+\symbfit{\beta}),\symbfit{\alpha}+\symbfit{\beta})-\frac14(\varphi(\symbfit{\alpha}-\symbfit{\beta}),\symbfit{\alpha}-\symbfit{\beta})\\
+&+\frac{\mathrm i}4(\varphi(\symbfit{\alpha}+\mathrm i\symbfit{\beta}),\symbfit{\alpha}+\mathrm i\symbfit{\beta})
+-\frac{\mathrm i}4(\varphi(\symbfit{\alpha}-\mathrm i\symbfit{\beta}),\symbfit{\alpha}-\mathrm i\symbfit{\beta})=0.
+\end{aligned}
+\]
+令 $\symbfit{\beta}=\varphi(\symbfit{\alpha})$，由内积的正定性可得 $\varphi(\symbfit{\alpha})=\symbf{0}$ 对任意的 $\symbfit{\alpha}\in\mathbb C^n$ 成立，即 $\varphi=0$，这与假设矛盾。因此在 $\mathbb C^n$ 中满足条件的非零线性变换不存在。 $\mdlgwhtsquare$

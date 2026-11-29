@@ -1,0 +1,228 @@
+\section{双线性型}\label{sec:green:10.2}
+\SourcePage{463-10-02}{447}
+在上一节中，我们在两个线性空间 $V^*,V$ 上定义了一个函数 $\langle\, ,\,\rangle$。它可以看成是一个“双变元”函数，其中一个变元在 $V^*$ 中，另一个变元在 $V$ 中。这个双变%
+\SourcePage{464}{448}元函数对每个变元都是线性的，即
+\[
+\begin{aligned}
+ \langle f,x+y\rangle&=\langle f,x\rangle+\langle f,y\rangle,\\
+ \langle f,ky\rangle&=k\langle f,y\rangle,\\
+ \langle f+g,x\rangle&=\langle f,x\rangle+\langle g,x\rangle,\\
+ \langle kf,x\rangle&=k\langle f,x\rangle.
+\end{aligned}
+\]
+这样的性质称为双线性，$\langle\, ,\,\rangle$ 称为 $V^*$ 与 $V$ 上的双线性函数。现在我们要在数域 $\mathbb K$ 上的任意两个线性空间上定义双线性函数。
+
+\BookEntry{定义 10.2.1}{def:10.2.1} 设 $U,V$ 是数域 $\mathbb K$ 上的线性空间，$U\times V$ 是它们的积集合。若存在集合 $U\times V\to\mathbb K$ 的映射 $g$，满足下列条件：
+
+(1) 对任意的 $x,y\in U$，$z\in V$，$k\in\mathbb K$，
+\[
+\begin{aligned}
+ g(x+y,z)&=g(x,z)+g(y,z),\\
+ g(kx,z)&=kg(x,z);
+\end{aligned}
+\]
+(2) 对任意的 $x\in U$，$z,w\in V$，$k\in\mathbb K$，
+\[
+\begin{aligned}
+ g(x,z+w)&=g(x,z)+g(x,w),\\
+ g(x,kz)&=kg(x,z),
+\end{aligned}
+\]
+则称 $g$ 是 $U$ 与 $V$ 上的双线性函数或双线性型。
+
+显然，若固定 $z\in V$，$g(-,z)$ 是 $U$ 上的线性函数。同样，若固定 $x\in U$，$g(x,-)$ 是 $V$ 上的线性函数。显而易见，§ 10.1 中的 $\langle\, ,\,\rangle$ 是定义在 $V^*$ 与 $V$ 上的双线性函数。
+
+现在我们要研究双线性型的表示。因为双线性型对每个变元都是线性的，不难看出双线性函数的值完全被该函数在基向量上的值唯一确定。设 $U$ 及 $V$ 分别是数域 $\mathbb K$ 上的 $m$ 维与 $n$ 维线性空间，$\{e_1,e_2,\cdots,e_m\}$ 与 $\{v_1,v_2,\cdots,v_n\}$ 分别是 $U$ 与 $V$ 的基，$g$ 是定义在 $U$ 和 $V$ 上的双线性型。设 $A$ 是一个 $m\times n$ 矩阵，它的第 $(i,j)$ 元素等于 $g(e_i,v_j)$，即
+\[
+ A=\begin{pmatrix}
+ g(e_1,v_1)&g(e_1,v_2)&\cdots&g(e_1,v_n)\\
+ g(e_2,v_1)&g(e_2,v_2)&\cdots&g(e_2,v_n)\\
+ \vdots&\vdots&&\vdots\\
+ g(e_m,v_1)&g(e_m,v_2)&\cdots&g(e_m,v_n)
+ \end{pmatrix}.
+\]
+
+\SourcePage{465}{449}
+若 $x\in U$，$y\in V$，
+\[
+ x=\sum_{i=1}^m a_ie_i,\quad y=\sum_{j=1}^n b_jv_j,
+\]
+则
+\begin{equation}\label{eq:10.2.1}
+\begin{aligned}
+ g(x,y)&=g\left(\sum_{i=1}^m a_ie_i,\sum_{j=1}^n b_jv_j\right)\\
+ &=\sum_{i=1}^m\sum_{j=1}^n a_i b_j g(e_i,v_j)\\
+ &=(a_1,a_2,\cdots,a_m)A(b_1,b_2,\cdots,b_n)'.
+\end{aligned}
+\end{equation}
+\eqref{eq:10.2.1} 式告诉我们，若记 $x$ 的坐标向量（用列向量表示）为 $\alpha$，记 $y$ 的坐标向量为 $\beta$，则
+\begin{equation}\label{eq:10.2.2}
+ g(x,y)=\alpha'A\beta.
+\end{equation}
+\eqref{eq:10.2.1} 式还表明，取定基后，$U$ 和 $V$ 上的双线性型 $g$ 可以决定 $\mathbb K$ 上的 $m\times n$ 矩阵 $A=(g(e_i,v_j))$。反过来，若取定 $U$ 和 $V$ 的基以及 $\mathbb K$ 上的 $m\times n$ 矩阵 $A$，则由 \eqref{eq:10.2.1} 式可以定义 $U$ 和 $V$ 上的双线性函数 $g$。因此在固定基下，$U$ 和 $V$ 上的双线性函数全体与 $\mathbb K$ 上的 $m\times n$ 矩阵之间有一个一一对应。它使我们能够用矩阵作为工具来研究双线性型。
+
+我们自然关心这样一件事：若 $U$ 与 $V$ 的基发生变化，同一个双线性函数在不同基下的表示矩阵有什么关系？现设 $\{e_1,e_2,\cdots,e_m\}$，$\{e'_1,e'_2,\cdots,e'_m\}$ 是 $U$ 的两组基，$\{v_1,v_2,\cdots,v_n\}$，$\{v'_1,v'_2,\cdots,v'_n\}$ 是 $V$ 的两组基，它们之间的过渡矩阵分别为 $C$ 及 $D$。又设 $x\in U$ 在基 $\{e_i\}$ 下的坐标向量为 $\alpha$，在基 $\{e'_i\}$ 下的坐标向量为 $\beta$，则 $\alpha=C\beta$。类似地，设 $y\in V$ 在基 $\{v_j\}$ 下的坐标向量为 $\gamma$，在基 $\{v'_j\}$ 下的坐标向量为 $\delta$，则 $\gamma=D\delta$。设双线性型 $g$ 在基 $\{e_i\}$ 和基 $\{v_j\}$ 下的表示矩阵为 $A$，在基 $\{e'_i\}$ 和基 $\{v'_j\}$ 下的表示矩阵为 $B$，于是
+\[
+ g(x,y)=\alpha'A\gamma=(C\beta)'A(D\delta)=\beta'(C'AD)\delta.
+\]
+另一方面
+\[
+ g(x,y)=\beta'B\delta.
+\]
+因为 $x,y$ 是任意的，所以
+\[
+ B=C'AD.
+\]
+
+\SourcePage{466}{450}
+这说明，$g$ 在不同基下的表示矩阵是相抵的。由矩阵理论知道存在非异阵 $C$ 及 $D$，使 $C'AD$ 为相抵标准型。这就是说，我们可以选择 $U,V$ 的基，使 $g$ 在这两组基下的表示矩阵是相抵标准型
+\[
+ \begin{pmatrix}I_r&O\\O&O\end{pmatrix}.
+\]
+矩阵 $A$ 的秩 $r$ 称为 $g$ 的秩，它不随基的改变而改变。这样就证明了下面的定理。
+
+\BookEntry{定理 10.2.1}{thm:10.2.1} 设 $g$ 是 $U$ 和 $V$ 上的双线性型，则必存在 $U$ 的基 $\{e_1,e_2,\cdots,e_m\}$ 及 $V$ 的基 $\{v_1,v_2,\cdots,v_n\}$，使
+\[
+\begin{aligned}
+ g(e_i,v_j)&=\delta_{ij},\quad i,j=1,\cdots,r;\\
+ g(e_i,v_j)&=0,\quad i>r\text{ 或 }j>r,
+\end{aligned}
+\]
+其中 $r$ 为 $g$ 的秩。
+
+\BookEntry{定义 10.2.2}{def:10.2.2} 设 $g$ 是 $U$ 和 $V$ 上的双线性型。令
+\[
+ L=\{u\in U\mid g(u,y)=0\text{ 对一切 }y\in V\text{ 成立}\},
+\]
+\[
+ R=\{v\in V\mid g(x,v)=0\text{ 对一切 }x\in U\text{ 成立}\},
+\]
+则 $L$ 与 $R$ 分别是 $U$ 与 $V$ 的子空间，分别称为 $g$ 的左根子空间与右根子空间。
+
+设 $U$ 是 $m$ 维线性空间，$V$ 是 $n$ 维线性空间，且 $g$ 的秩等于 $r$，则由定理 10.2.1 知道可选择 $U$ 和 $V$ 的基 $\{e_i\}_{i=1,\cdots,m}$ 及 $\{v_j\}_{j=1,\cdots,n}$，使左根子空间 $L$ 恰好由 $e_{r+1},\cdots,e_m$ 张成，右根子空间 $R$ 恰好由 $v_{r+1},\cdots,v_n$ 张成。因此我们有
+\begin{equation}\label{eq:10.2.3}
+ \dim L=m-r,\quad \dim R=n-r.
+\end{equation}
+
+\BookEntry{定义 10.2.3}{def:10.2.3} 若双线性型 $g$ 的左、右根子空间都为零，则 $g$ 称为非退化的。
+
+\BookEntry{定理 10.2.2}{thm:10.2.2} $U$ 和 $V$ 上的双线性型 $g$ 为非退化双线性型的充分必要条件是
+\[
+ \dim U=\dim V=r,
+\]
+其中 $r$ 为 $g$ 的秩。
+
+\BookProof 由 \eqref{eq:10.2.3} 式即得。\qedbook
+
+\BookEntry{推论 10.2.1}{cor:10.2.1} $U$ 和 $V$ 上的双线性型 $g$ 为非退化的充分必要条件是 $g$ 在 $U$ 和 $V$ 的任意两组基下的表示矩阵都是非异阵。
+
+\SourcePage{467}{451}
+现设 $g$ 是 $U$ 和 $V$ 上非退化的双线性型，固定 $x$，$g(x,-)$ 就成了 $V$ 上的线性函数。作 $U\to V^*$ 的映射 $\varphi$：
+\[
+ \varphi(x)=g(x,-),
+\]
+则 $\varphi$ 是一个线性映射。若 $\varphi(x)=0$，即 $g(x,y)=0$ 对一切 $y\in V$ 成立，由于 $g$ 是非退化的，故 $x=0$。这说明 $\operatorname{Ker}\varphi=0$，也就是 $\varphi$ 为 $U\to V^*$ 的单映射。另一方面，$\dim V^*=\dim V=\dim U$，故 $\varphi$ 是一个线性同构。若将 $x$ 与 $g(x,-)$ 等同起来，则 $U$ 就成了 $V$ 的对偶空间 $V^*$，这时有
+\[
+ \langle\varphi(x),y\rangle=g(x,y).
+\]
+类似地，我们可将 $V$ 与 $U^*$ 等同起来，即存在线性同构 $\psi:V\to U^*$，使
+\[
+ \langle x,\psi(y)\rangle=g(x,y)
+\]
+对一切 $x\in U$，$y\in V$ 成立。这一事实表明非退化双线性型在同构的意义下与 § 10.1 中定义的双线性型 $\langle\, ,\,\rangle$ 没有什么区别，许多问题的讨论可归结为 $V^*$ 和 $V$ 上的双线性型 $\langle\, ,\,\rangle$ 的讨论。
+
+一般地，我们还有下列定理。
+
+\BookEntry{定理 10.2.3}{thm:10.2.3} 设 $g_1$ 及 $g_2$ 是 $U$ 和 $V$ 上的两个非退化双线性型，则存在 $U$ 上的非异线性变换 $\varphi$ 及 $V$ 上的非异线性变换 $\psi$，使
+\[
+ g_2(\varphi(x),y)=g_1(x,y),\quad
+ g_2(x,\psi(y))=g_1(x,y)
+\]
+对一切 $x\in U$，$y\in V$ 成立。
+
+\BookProof 由上面的讨论知道存在 $U\to V^*$ 的线性同构 $\varphi_1$，使
+\[
+ \langle\varphi_1(x),y\rangle=g_1(x,y).
+\]
+同理，存在线性同构 $\varphi_2:U\to V^*$，使
+\[
+ \langle\varphi_2(x),y\rangle=g_2(x,y).
+\]
+令 $\varphi=\varphi_2^{-1}\varphi_1$，则 $\varphi$ 是 $U$ 上的非异线性变换，且
+\[
+\begin{aligned}
+ g_2(\varphi(x),y)&=\langle\varphi_2\varphi(x),y\rangle\\
+ &=\langle\varphi_1(x),y\rangle\\
+ &=g_1(x,y).
+\end{aligned}
+\]
+
+\SourcePage{468}{452}
+同理可证明另一等式。\qedbook
+
+对偶映射的概念也可推广到双线性型上。设 $g_1$ 及 $g_2$ 是 $U$ 和 $V$ 上的非退化双线性型，$\varphi$ 是 $V$ 上的线性变换，若存在 $U$ 上的线性变换 $\varphi^*$，使
+\[
+ g_2(\varphi^*(x),y)=g_1(x,\varphi(y))
+\]
+对一切 $x\in U$，$y\in V$ 成立，则称 $\varphi^*$ 是 $\varphi$ 关于 $g_1,g_2$ 的对偶。不难证明 $\varphi$ 关于 $g_1,g_2$ 对偶的存在性。事实上，令 $\varphi^*=\varphi_2^{-1}\widetilde\varphi\varphi_1$，其中 $\varphi_1$ 和 $\varphi_2$ 是定理 10.2.3 证明中的同构，$\widetilde\varphi$ 是 $\varphi$ 关于 $\langle\, ,\,\rangle$ 的对偶，即 $\widetilde\varphi$ 适合
+\[
+ \langle\widetilde\varphi(v),y\rangle=\langle v,\varphi(y)\rangle,
+\]
+于是
+\[
+\begin{aligned}
+ g_2(\varphi^*(x),y)
+ &=\langle\varphi_2\varphi^*(x),y\rangle
+ =\langle\widetilde\varphi\varphi_1(x),y\rangle\\
+ &=\langle\varphi_1(x),\varphi(y)\rangle=g_1(x,\varphi(y)).
+\end{aligned}
+\]
+唯一性可这样来证明：若 $\xi$ 是 $U$ 上的线性变换，且
+\[
+ g_2(\xi(x),y)=g_1(x,\varphi(y)),
+\]
+则
+\[
+ g_2(\xi(x),y)=g_2(\varphi^*(x),y)
+\]
+对一切 $x\in U$，$y\in V$ 成立，因此
+\[
+ g_2(\xi(x)-\varphi^*(x),y)=0
+\]
+对一切 $y\in V$ 成立。由于 $g_2$ 是非退化的双线性型，故 $\xi(x)-\varphi^*(x)=0$，即 $\xi(x)=\varphi^*(x)$ 对一切 $x\in U$ 成立，因此 $\xi=\varphi^*$。
+
+\ExerciseHeading{10.2}
+\begin{enumerate}
+\item 设 $g_1$ 及 $g_2$ 是 $\mathbb K$ 上的线性空间 $U$ 和 $V$ 上的双线性型，定义
+\[
+ (g_1+g_2)(x,y)=g_1(x,y)+g_2(x,y),
+\]
+对 $\mathbb K$ 中任一数 $k$，定义
+\[
+ (kg_1)(x,y)=kg_1(x,y).
+\]
+
+\SourcePage{469}{453}
+求证：$g_1+g_2$ 和 $kg_1$ 仍是 $U$ 和 $V$ 上的双线性型，且在此定义下，$U$ 和 $V$ 上的全体双线性型成为 $\mathbb K$ 上的线性空间。若 $\dim U=m$，$\dim V=n$，则上述线性空间的维数为 $mn$。
+\item 设 $g$ 是 $U$ 和 $V$ 上的双线性型，$V^*$ 是 $V$ 的对偶空间，$L$ 是 $g$ 的左根子空间。定义 $U\to V^*$ 的映射 $\varphi$：
+\[
+ \varphi(x)=g(x,-),
+\]
+求证：$\varphi$ 是线性映射且 $\operatorname{Ker}\varphi=L$。
+\item 设 $g$ 是 $U$ 和 $V$ 上的非退化双线性型。若 $\{e_1,e_2,\cdots,e_n\}$，$\{v_1,v_2,\cdots,v_n\}$ 分别是 $U,V$ 的一组基，使
+\[
+ g(e_i,v_j)=\delta_{ij},\quad i,j=1,2,\cdots,n,
+\]
+则称 $\{e_i\}$，$\{v_i\}$ 是关于 $g$ 的对偶基。设 $\varphi$ 是 $V$ 上的线性变换，$\varphi^*$ 是 $\varphi$ 关于 $g$ 的对偶映射。证明：若 $\varphi$ 在 $\{v_i\}$ 下的表示矩阵为 $A$，则 $\varphi^*$ 在 $\{e_i\}$ 下的表示矩阵为 $A'$。
+\item 设 $g$ 是 $U$ 和 $V$ 上的非零双线性型，证明：必存在 $U,V$ 的子空间 $U_0,V_0$，使 $g$ 限制在 $U_0,V_0$ 上是非退化的双线性型，且
+\[
+ \dim U_0=\dim V_0=\dim U-\dim L,
+\]
+其中 $L$ 是 $g$ 的左根子空间。
+\item 设 $g$ 是 $U$ 和 $V$ 上的非退化双线性型，$S,T$ 分别是 $U,V$ 的子集，且
+\[
+ S^\perp=\{v\in V\mid g(S,v)=0\},\quad T^\perp=\{u\in U\mid g(u,T)=0\},
+\]
+求证：$S^\perp$ 是 $V$ 的子空间，$T^\perp$ 是 $U$ 的子空间。
+\item 试将 § 10.1 习题 2～习题 4 推广到 $U$ 和 $V$ 上的非退化双线性型的情形。
+\end{enumerate}

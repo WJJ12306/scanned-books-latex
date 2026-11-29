@@ -1,0 +1,169 @@
+%% 来源：PDF 268 / 原印 258（自 §5.8 起）
+\section{有理系数多项式}
+利用整数、有理数以及实数的性质来讨论有理系数多项式的性质是一种常用的方法，在下面的几个例子中读者将体会到这一点。
+
+%% 来源：PDF 269 / 原印 259
+\BookEntry{例 5.46}{ex:white-5-46}
+\(f(x)\) 是次数大于零的首一整系数多项式，若 \(f(0),f(1)\) 都是奇数，求证：\(f(x)\) 没有有理根。
+
+\textbf{证明}\enspace 设 \(f(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\)。从 \(f(0)\) 是奇数可知 \(a_0\) 是奇数，从 \(f(1)\) 是奇数可知 \(1+a_{n-1}+\cdots+a_1+a_0\) 是奇数。假设 \(f(x)\) 有有理根，因为 \(f(x)\) 是首一的，故必有整数根，设其为 \(c\)，则
+\[
+c^n+a_{n-1}c^{n-1}+\cdots+a_1c+a_0=0.
+\]
+若 \(c\) 是偶数，则上式左边为奇数，不可能等于零。若 \(c\) 是奇数，令 \(c=2b+1\)，其中 \(b\) 是整数，可得
+\[
+(2b+1)^n+a_{n-1}(2b+1)^{n-1}+\cdots+a_1(2b+1)+a_0=0.
+\]
+用二项式定理展开后将看到，上式左边是一个偶数加上 \(1+a_{n-1}+\cdots+a_1+a_0\)，故必是奇数，也不可能等于零。因此 \(f(x)\) 没有有理根。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.47}{ex:white-5-47}
+设 \(f(x)\) 是实系数多项式，若对任意的有理数 \(c\)，\(f(c)\) 总是有理数，求证：\(f(x)\) 是有理系数多项式。
+
+\textbf{证明}\enspace 类似\hyperref[ex:white-5-39]{例 5.39} 可证明。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.48}{ex:white-5-48}
+设 \(f(x)\) 是有理系数多项式，\(a,b,c\) 是有理数，但 \(\sqrt c\) 是无理数。求证：若 \(a+b\sqrt c\) 是 \(f(x)\) 的根，则 \(a-b\sqrt c\) 也是 \(f(x)\) 的根。
+
+\textbf{证明}\enspace 设 \(f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\)，则
+\[
+\begin{aligned}
+f(a+b\sqrt c)&=a_n(a+b\sqrt c)^n+a_{n-1}(a+b\sqrt c)^{n-1}\\
+&\quad+\cdots+a_1(a+b\sqrt c)+a_0=0.
+\end{aligned}
+\]
+将 \((a+b\sqrt c)^k\) 用二项式定理展开，可设
+\[
+f(a+b\sqrt c)=A+B\sqrt c=0,
+\]
+其中 \(A,B\) 都是有理数。因为 \(\sqrt c\) 是无理数，故 \(A=B=0\)。因此
+\[
+f(a-b\sqrt c)=A-B\sqrt c=0,
+\]
+即 \(a-b\sqrt c\) 也是 \(f(x)\) 的根。\(\mdlgwhtsquare\)
+
+\hyperref[ex:white-5-49]{下面的例题}和例 5.48 相似，但我们采用不同的方法来证明，这就是极小多项式的方法。例 5.48 也可以用极小多项式的方法来证明，请读者自行思考。
+
+%% 来源：PDF 270 / 原印 260
+\WhiteErrataSource{270}%
+\BookEntry{例 5.49}{ex:white-5-49}
+设 \(f(x)\) 是有理系数多项式，\(a,b,c,d\) 是有理数，但 \(\sqrt c,\sqrt d,\sqrt{cd}\) 都是无理数。求证：若 \(a\sqrt c+b\sqrt d\) 是 \(f(x)\) 的根，则下列数也是 \(f(x)\) 的根：
+\[
+a\sqrt c-b\sqrt d,\quad -a\sqrt c+b\sqrt d,\quad -a\sqrt c-b\sqrt d.
+\]
+\textbf{证明}\enspace 若 \(ab=0\)，则题中各数至多为同一有理数倍根式的两个符号取值；由\hyperref[ex:white-5-48]{例 5.48} 可得结论，二者都为零时更是同一个根。以下设 \(ab\ne0\)。令
+\[
+\begin{aligned}
+g(x)&=(x-(a\sqrt c+b\sqrt d))(x-(a\sqrt c-b\sqrt d))\\
+&\quad\times(x-(-a\sqrt c+b\sqrt d))(x-(-a\sqrt c-b\sqrt d)),
+\end{aligned}
+\]
+则经计算可得
+\[
+g(x)=x^4-2(a^2c+b^2d)x^2+(a^2c-b^2d)^2.
+\]
+注意到 \(g(x)\) 是一个有理系数首一多项式，只要证明它不可约，便可由\hyperref[ex:white-5-18]{例 5.18} 得到 \(g(x)\) 是 \(a\sqrt c+b\sqrt d\) 的极小多项式，从而 \(g(x)\mid f(x)\)，于是结论成立。显然 \(g(x)\) 没有有理系数的一次因式，只要证明它没有有理系数的二次因式即可。经过简单的计算可知，在 \(g(x)\) 的 4 个一次因式中任取 2 个一次因式相乘都不是有理系数多项式，因此 \(g(x)\) 没有有理系数的二次因式。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.50}{ex:white-5-50}
+求以 \(\sqrt2+\sqrt[3]3\) 为根的次数最小的首一有理系数多项式。
+
+\textbf{解}\enspace 本题即求 \(\sqrt2+\sqrt[3]3\) 的极小多项式。令 \(x-\sqrt2=\sqrt[3]3\)，两边立方得到 \((x-\sqrt2)^3=3\)。整理可得 \(x^3+6x-3=(3x^2+2)\sqrt2\)，再两边平方可得，\(\sqrt2+\sqrt[3]3\) 适合下列多项式：
+\[
+f(x)=x^6-6x^4-6x^3+12x^2-36x+1.
+\]
+由 \(f(x)\) 的构造过程，不难看出 \(f(x)\) 的 6 个根分别为 \(\pm\sqrt2+\sqrt[3]3\)，\(\pm\sqrt2+\sqrt[3]3\omega\)，\(\pm\sqrt2+\sqrt[3]3\omega^2\)，其中 \(\omega=-\dfrac12+\dfrac{\sqrt3}{2}\mathrm i\)。因此，我们有
+\[
+\begin{aligned}
+f(x)&=(x-\sqrt2-\sqrt[3]3)(x+\sqrt2-\sqrt[3]3)\\
+&\quad\times(x-\sqrt2-\sqrt[3]3\omega)(x+\sqrt2-\sqrt[3]3\omega)\\
+&\quad\times(x-\sqrt2-\sqrt[3]3\omega^2)(x+\sqrt2-\sqrt[3]3\omega^2).
+\end{aligned}
+\]
+通过简单的验证可知，任取 \(f(x)\) 的 2 个一次因式相乘都不是有理系数多项式；任取 \(f(x)\) 的 3 个一次因式相乘也都不是有理系数多项式，因此 \(f(x)\) 是有理数域上的不可约多项式，从而是 \(\sqrt2+\sqrt[3]3\) 的极小多项式。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.51}{ex:white-5-51}
+求证：有理系数多项式 \(x^4+px^2+q\) 在有理数域上可约的充要条件是或者 \(p^2-4q=k^2\)，其中 \(k\) 是一个有理数；或者 \(q\) 是某个有理数的平方，且 \(\pm2\sqrt q-p\) 也是有理数的平方。
+
+%% 来源：PDF 271 / 原印 261
+\textbf{证明}\enspace 必要性。若多项式 \(x^4+px^2+q\) 在有理数域上可约，考虑下列两种情况：
+
+(1) \(x^4+px^2+q\) 有有理数根 \(t\)，这时 \(t^2\) 是 \(x^2+px+q\) 的有理根，因此其判别式 \(p^2-4q\) 必是一个有理数的完全平方。
+
+(2) \(x^4+px^2+q\) 在有理数域上可分解为两个二次多项式的积。设 \(x^4+px^2+q=(x^2+ax+b)(x^2+cx+d)\)，展开后比较系数可得
+\[
+\begin{cases}
+a+c=0,\\
+ad+bc=0.
+\end{cases}
+\]
+若 \(a=0\)，则 \(c=0\)，这时将有 \(p=b+d,\ q=bd\)，因此 \(p^2-4q=(b-d)^2\)。若 \(a\ne0\)，则 \(b=d\)，比较系数后可知 \(p=2b-a^2,\ q=b^2\)，因此 \(\pm2\sqrt q-p=a^2\)。
+
+充分性。若 \(p^2-4q=k^2\)，则
+\[
+x^4+px^2+q=x^4+px^2+\frac14(p+k)(p-k)
+=\left(x^2+\frac12(p+k)\right)\left(x^2+\frac12(p-k)\right).
+\]
+因此原多项式可约。
+
+若 \(q=b^2,\ \pm2\sqrt q-p=\pm2b-p=a^2\)，则 \(p=-a^2\pm2b\)。于是
+\[
+x^4+px^2+q=x^4+(-a^2\pm2b)x^2+b^2=(x^2\pm b)^2-a^2x^2
+\]
+也可约。\(\mdlgwhtsquare\)
+
+Eisenstein 判别法是判定一个有理系数（或整系数）多项式不可约的最简单的方法之一。如果不能直接用该判别法，可作一个变换（参考\hyperref[ex:white-5-53]{例 5.53}）。
+
+\BookEntry{例 5.52}{ex:white-5-52}
+设 \(p_1,\cdots,p_m\) 是 \(m\) 个互不相同的素数，求证：对任意的 \(n\ge1\)，下列多项式在有理数域上不可约：
+\[
+f(x)=x^n-p_1\cdots p_m.
+\]
+\textbf{证明}\enspace 用 Eisenstein 判别法即可证明。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.53}{ex:white-5-53}
+证明：\(x^8+1\) 在有理数域上不可约。
+
+\textbf{证明}\enspace 作代换 \(x=y+1\)，得
+\[
+\begin{aligned}
+x^8+1&=(y+1)^8+1\\
+&=y^8+8y^7+28y^6+56y^5+70y^4+56y^3+28y^2+8y+2.
+\end{aligned}
+\]
+显然 2 可整除除第一项外的所有系数，但 4 不能整除常数项。用 Eisenstein 判别法可知 \((y+1)^8+1\) 不可约，故 \(x^8+1\) 也不可约。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 272 / 原印 262
+\BookEntry{例 5.54}{ex:white-5-54}
+设 \(f(x)\) 是有理系数多项式，已知 \(\sqrt[n]2\) 是 \(f(x)\) 的根，证明：\(\sqrt[n]2\varepsilon,\allowbreak\sqrt[n]2\varepsilon^2,\allowbreak\cdots,\allowbreak\sqrt[n]2\varepsilon^{n-1}\) 也是 \(f(x)\) 的根，其中 \(\varepsilon=\cos\dfrac{2\pi}{n}+\mathrm i\sin\dfrac{2\pi}{n}\) 是 1 的 \(n\) 次根。
+
+\textbf{证明}\enspace 显然 \(\sqrt[n]2\) 适合多项式 \(x^n-2\)，由 Eisenstein 判别法可知，\(x^n-2\) 在有理数域上不可约，因此它是 \(\sqrt[n]2\) 的极小多项式。最后由极小多项式的基本性质可得 \((x^n-2)\mid f(x)\)，从而结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.55}{ex:white-5-55}
+设 \(f(x)\) 是次数大于 1 的奇数次有理系数不可约多项式，求证：若 \(x_1,x_2\) 是 \(f(x)\) 在复数域内两个不同的根，则 \(x_1+x_2\) 必不是有理数。
+
+\textbf{证明}\enspace 不妨设 \(f(x)\) 为首一多项式，我们用反证法来证明结论。设 \(x_1+x_2=r\) 为有理数，则有理系数多项式 \(f(x)\) 与 \(f(r-x)\) 有公共根 \(x_1\)。因为 \(f(x)\) 在有理数域上不可约，故 \(f(x)\) 是 \(x_1\) 的极小多项式，从而由极小多项式的基本性质可得 \(f(x)\mid f(r-x)\)。注意到 \(f(x)\) 与 \(f(r-x)\) 次数相同，首项系数相反，从而有 \(f(r-x)=-f(x)\)。令 \(x=\dfrac r2\)，则可得 \(f(\dfrac r2)=0\)，即 \(\dfrac r2\) 是 \(f(x)\) 的一个有理根，这与 \(f(x)\) 在有理数域上不可约相矛盾。\(\mdlgwhtsquare\)
+
+除了用 Eisenstein 判别法外，另一个常用的方法是反证法，请参考下面两个例子。
+
+\BookEntry{例 5.56}{ex:white-5-56}
+设 \(f(x)=(x-a_1)(x-a_2)\cdots(x-a_n)-1\)，其中 \(a_1,a_2,\cdots,a_n\) 是 \(n\) 个不同的整数，求证：\(f(x)\) 在有理数域上不可约。
+
+\textbf{证明}\enspace 只要证明 \(f(x)\) 在整数环上不可约即可。用反证法，设 \(f(x)=g(x)h(x)\)，其中 \(g(x),h(x)\) 都是次数小于 \(n\) 的首一整系数多项式。注意到
+\[
+g(a_i)h(a_i)=-1,
+\]
+因为 \(g(x),h(x)\) 是整系数多项式，故 \(g(a_i)=1,\ h(a_i)=-1\) 或 \(g(a_i)=-1,\ h(a_i)=1\)。无论是哪种情况，都有
+\[
+g(a_i)+h(a_i)=0,\quad 1\le i\le n,
+\]
+即次数小于 \(n\) 的多项式 \(g(x)+h(x)\) 有 \(n\) 个不同的根，故 \(g(x)+h(x)=0\)。因此 \(f(x)=-g(x)^2\)，但 \(f(x)\) 是首一多项式，而 \(-g(x)^2\) 的首项系数为 \(-1\)，矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.57}{ex:white-5-57}
+设 \(f(x)=(x-a_1)^2(x-a_2)^2\cdots(x-a_n)^2+1\)，其中 \(a_1,a_2,\cdots,a_n\) 是 \(n\) 个不同的整数，求证：\(f(x)\) 在有理数域上不可约。
+
+\textbf{证明}\enspace 只要证明 \(f(x)\) 在整数环上不可约即可。用反证法，设 \(f(x)=u(x)v(x)\)，其中 \(u(x),v(x)\) 都是次数小于 \(2n\) 的首一整系数多项式。注意到 \(f(x)\) 没有实根，故%
+%% 来源：PDF 273 / 原印 263（至 §5.9 前）
+\(u(x),v(x)\) 也都没有实根，从而由实系数多项式虚根成对可知，\(u(x),v(x)\) 作为实数域上的函数都恒大于零。由于 \(f(x)\) 是 \(2n\) 次多项式，故 \(u(x)\) 和 \(v(x)\) 的次数至少有一个不超过 \(n\)，不妨设 \(u(x)\) 的次数不超过 \(n\)。
+
+若 \(u(x)\) 的次数小于 \(n\)，则由 \(f(a_i)=1\) 可得 \(u(a_i)v(a_i)=1\)，因此 \(u(a_i)=1\)。考虑非零多项式 \(u(x)-1\)，由上面的分析可知它有 \(n\) 个不同的根 \(a_1,a_2,\cdots,a_n\)，这与它的次数小于 \(n\) 矛盾。
+
+因此 \(u(x)\) 只能是 \(n\) 次首一多项式，于是 \(v(x)\) 也是 \(n\) 次首一多项式。另一方面，由于 \(u(a_i)v(a_i)=1\)，故 \(u(a_i)=v(a_i)=1\)（\(1\le i\le n\)）。注意到 \(u(x)-v(x)\) 的次数小于 \(n\)，并且它有 \(n\) 个不同的根 \(a_1,a_2,\cdots,a_n\)，因此只能是 \(u(x)=v(x)\)，\(f(x)=u(x)^2\)。令 \(h(x)=(x-a_1)(x-a_2)\cdots(x-a_n)\)，则 \(u(x)^2=h(x)^2+1\)，即 \((u(x)+h(x))(u(x)-h(x))=1\)。因为 \(u(x),h(x)\) 都是整系数多项式，故或者 \(u(x)+h(x)=1,\ u(x)-h(x)=1\)；或者 \(u(x)+h(x)=-1,\ u(x)-h(x)=-1\)，于是 \(h(x)=0\)，矛盾。因此结论得证。\(\mdlgwhtsquare\)

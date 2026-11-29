@@ -1,0 +1,166 @@
+\section{极小多项式与 Cayley-Hamilton 定理}\label{sec:green:6.3}
+\SourcePage{299-63}{283}
+我们已经知道，数域 $\mathbb K$ 上的 $n$ 阶矩阵全体组成了 $\mathbb K$ 上的线性空间，其维数等于 $n^2$。因此对任一 $n$ 阶矩阵 $A$，下列 $n^2+1$ 个矩阵必线性相关：
+\[
+ A^{n^2},A^{n^2-1},\cdots,A,I_n.
+\]
+也就是说，存在 $\mathbb K$ 中不全为零的数 $c_i$（$i=0,1,2,\cdots,n^2$），使
+\[
+ c_{n^2}A^{n^2}+c_{n^2-1}A^{n^2-1}+\cdots+c_1A+c_0I_n=O.
+\]
+这表明矩阵 $A$ 适合数域 $\mathbb K$ 上的一个非零多项式。
+
+\BookEntry{定义 6.3.1}{def:6.3.1} 若 $n$ 阶矩阵 $A$（或 $n$ 维线性空间 $V$ 上的线性变换 $\varphi$）适合一个非零首一多项式 $m(x)$，且 $m(x)$ 是 $A$（或 $\varphi$）所适合的非零多项式中次数最小者，则称 $m(x)$ 是 $A$（或 $\varphi$）的一个极小多项式或最小多项式。
+
+从本节开始的说明我们知道，极小多项式肯定是存在的，那它唯一吗？
+
+\BookEntry{引理 6.3.1}{lem:6.3.1} 若 $f(x)$ 是 $A$ 适合的一个多项式，则 $A$ 的极小多项式 $m(x)$ 整除 $f(x)$。
+
+\BookProof 由多项式的带余除法知道
+\[
+ f(x)=m(x)q(x)+r(x),
+\]
+\SourcePage{300}{284}
+且 $\deg r(x)<\deg m(x)$。将 $x=A$ 代入上式得 $r(A)=O$，若 $r(x)\ne0$，则 $A$ 适合一个比 $m(x)$ 次数更小的非零多项式，矛盾。故 $r(x)=0$，即 $m(x)\mid f(x)$。\qedbook
+
+\BookEntry{命题 6.3.1}{prop:6.3.1} 任一 $n$ 阶矩阵的极小多项式必唯一。
+
+\BookProof 若 $m(x),g(x)$ 都是矩阵 $A$ 的极小多项式，则由上述引理知道 $m(x)$ 能够整除 $g(x)$，$g(x)$ 也能够整除 $m(x)$。因此 $m(x)$ 与 $g(x)$ 只差一个常数因子，又极小多项式必须首项系数为 $1$，故 $g(x)=m(x)$。\qedbook
+
+\BookEntry{例 6.3.1}{ex:6.3.1} (1) 纯量阵 $A=cI_n$ 的极小多项式 $m(x)=x-c$。
+
+(2) 方阵 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 满足 $A^2=O$，因此由引理 6.3.1 知 $A$ 的极小多项式 $m(x)$ 必整除 $x^2$。因为 $A\ne O$，所以 $m(x)\ne x$，从而只能是 $m(x)=x^2$。这个例子也告诉我们，矩阵的极小多项式未必是不可约多项式。
+
+\BookEntry{命题 6.3.2}{prop:6.3.2} 相似的矩阵具有相同的极小多项式。
+
+\BookProof 设矩阵 $A$ 和 $B$ 相似，即存在可逆阵 $P$，使 $B=P^{-1}AP$。设 $A,B$ 的极小多项式分别为 $m(x),g(x)$，注意到
+\[
+ m(B)=m(P^{-1}AP)=P^{-1}m(A)P=O,
+\]
+因此 $g(x)\mid m(x)$。同理，$m(x)\mid g(x)$，故 $m(x)=g(x)$。\qedbook
+
+\BookEntry{命题 6.3.3}{prop:6.3.3} 设 $A$ 是一个分块对角阵
+\[
+ A=\begin{pmatrix}A_1&&&\\&A_2&&\\&&\ddots&\\&&&A_k\end{pmatrix},
+\]
+其中 $A_i$ 都是方阵，则 $A$ 的极小多项式等于诸 $A_i$ 的极小多项式之最小公倍式。
+
+\BookProof 设 $A$ 的极小多项式为 $m(x)$，$A_i$ 的极小多项式为 $m_i(x)$，诸 $m_i(x)$ 的最小公倍式为 $g(x)$，则 $g(A_i)=O$，于是
+\[
+ g(A)=\begin{pmatrix}g(A_1)&&&\\&g(A_2)&&\\&&\ddots&\\&&&g(A_k)\end{pmatrix}=O,
+\]
+\SourcePage{301}{285}
+从而 $m(x)\mid g(x)$。又因为
+\[
+ m(A)=\begin{pmatrix}m(A_1)&&&\\&m(A_2)&&\\&&\ddots&\\&&&m(A_k)\end{pmatrix}=O,
+\]
+所以对每个 $i$ 有 $m(A_i)=O$，从而 $m_i(x)\mid m(x)$。又 $g(x)$ 是诸 $m_i(x)$ 的最小公倍式，故 $g(x)\mid m(x)$。综上所述，$m(x)=g(x)$。\qedbook
+
+\BookEntry{例 6.3.2}{ex:6.3.2} 设 $n$ 阶方阵 $A$ 可对角化，$\lambda_1,\lambda_2,\cdots,\lambda_k$ 是 $A$ 的全部不同的特征值，求 $A$ 的极小多项式。
+
+\BookSolution 设 $A$ 的极小多项式为 $m(x)$。由 $A$ 可对角化知存在可逆阵 $P$，使
+\[
+ P^{-1}AP=B=\begin{pmatrix}B_1&&&\\&B_2&&\\&&\ddots&\\&&&B_k\end{pmatrix},
+\]
+其中 $B_i=\lambda_i I$（$1\le i\le k$）为纯量阵。由例 6.3.1、命题 6.3.2 和命题 6.3.3 可得
+\[
+ m(x)=[x-\lambda_1,x-\lambda_2,\cdots,x-\lambda_k]
+ =(x-\lambda_1)(x-\lambda_2)\cdots(x-\lambda_k).
+\]
+
+从上面的例子可以看出，$A$ 的特征值都是极小多项式的根。事实上，这一结论对任意方阵都是成立的。
+
+\BookEntry{引理 6.3.2}{lem:6.3.2} 设 $m(x)$ 是 $n$ 阶矩阵 $A$ 的极小多项式，$\lambda_0$ 是 $A$ 的特征值，则
+\[
+ (x-\lambda_0)\mid m(x).
+\]
+
+\BookProof 由 $m(A)=O$ 及命题 6.1.2 可得 $m(\lambda_0)=0$，故结论成立。\qedbook
+
+从本节开始的分析知道，$n$ 阶矩阵的极小多项式的次数最多不超过 $n^2$。但是这个估计实在比较粗，我们可以估计得更精确些。
+
+为了研究一个矩阵可能适合的多项式，我们先看比较简单的情形。设 $A$ 是一个上三角阵：
+\[
+ A=\begin{pmatrix}
+ \lambda_1&a_{12}&\cdots&a_{1n}\\
+ &\lambda_2&\cdots&a_{2n}\\
+ &&\ddots&\vdots\\
+ &&&\lambda_n
+ \end{pmatrix},
+\]
+\SourcePage{302}{286}
+主对角线上的元素 $\lambda_1,\lambda_2,\cdots,\lambda_n$ 正好是 $A$ 的全部特征值。将 $A$ 依次作用于标准单位列向量 $e_1,e_2,\cdots,e_n$，可得 $n$ 个等式：
+\begin{align*}
+ Ae_1&=\lambda_1e_1,\\
+ Ae_2&=a_{12}e_1+\lambda_2e_2,\\
+ &\qquad\cdots\cdots\\
+ Ae_i&=a_{1i}e_1+\cdots+a_{i-1,i}e_{i-1}+\lambda_ie_i,\\
+ &\qquad\cdots\cdots\\
+ Ae_n&=a_{1n}e_1+\cdots+a_{n-1,n}e_{n-1}+\lambda_ne_n.
+\end{align*}
+作
+\[
+ f(x)=(x-\lambda_1)(x-\lambda_2)\cdots(x-\lambda_n),
+\]
+注意到 $(A-\lambda_i I_n)(A-\lambda_j I_n)=(A-\lambda_j I_n)(A-\lambda_i I_n)$，不难算出：
+\[
+ f(A)e_i=(A-\lambda_1 I_n)(A-\lambda_2 I_n)\cdots(A-\lambda_n I_n)e_i=0
+\]
+对一切 $i=1,2,\cdots,n$ 成立，因此 $f(A)=O$。注意到 $f(x)$ 是 $A$ 的特征多项式，因此 $A$ 适合它的特征多项式。利用定理 6.1.2，我们很容易把上述结论推广到一般的情形。
+
+\BookEntry{定理 6.3.1（Cayley-Hamilton 定理）}{thm:6.3.1} 设 $A$ 是数域 $\mathbb K$ 上的 $n$ 阶矩阵，$f(x)$ 是 $A$ 的特征多项式，则 $f(A)=O$。
+
+\BookProof 由定理 6.1.2 知 $A$ 复相似于一个上三角阵，也就是说存在可逆阵 $P$，使 $P^{-1}AP=B$ 是一个上三角阵，其中 $P$ 与 $B$ 都是复矩阵，但 $A$ 与 $B$ 有相同的特征多项式 $f(x)$。记
+\[
+ f(x)=x^n+a_1x^{n-1}+\cdots+a_n,
+\]
+则 $f(B)=O$。而
+\begin{align*}
+ f(A)&=A^n+a_1A^{n-1}+\cdots+a_nI_n\\
+ &=(PBP^{-1})^n+a_1(PBP^{-1})^{n-1}+\cdots+a_nI_n\\
+ &=PB^nP^{-1}+a_1PB^{n-1}P^{-1}+\cdots+a_nI_n\\
+ &=P(B^n+a_1B^{n-1}+\cdots+a_nI_n)P^{-1}\\
+ &=Pf(B)P^{-1}=O.\quad\qedbook
+\end{align*}
+
+\SourcePage{303}{287}
+\BookEntry{推论 6.3.1}{cor:6.3.1} $n$ 阶矩阵 $A$ 的极小多项式是其特征多项式的因式。特别，$A$ 的极小多项式的次数不超过 $n$。
+
+\BookProof 由 Cayley-Hamilton 定理及引理 6.3.1 即得结论。\qedbook
+
+\BookEntry{推论 6.3.2}{cor:6.3.2} $n$ 阶矩阵 $A$ 的极小多项式和特征多项式有相同的根（不计重数）。
+
+\BookProof 由引理 6.3.2 和推论 6.3.1 即得结论。\qedbook
+
+虽然说矩阵 $A$ 的极小多项式是其特征多项式的因式，但一般来说并不一定等于特征多项式。对一个给定的矩阵，如何求它的极小多项式？我们将在下一章中加以阐述。
+
+由于矩阵与线性变换之间有一一对应关系，因此我们有下述推论。
+
+\BookEntry{推论 6.3.3（Cayley-Hamilton 定理）}{cor:6.3.3} 设 $\varphi$ 是 $n$ 维线性空间 $V$ 上的线性变换，$f(x)$ 是 $\varphi$ 的特征多项式，则 $f(\varphi)=0$。
+
+\ExerciseHeading{6.3}
+\begin{enumerate}
+\item 设数域 $\mathbb F$ 上的 $n$ 阶矩阵 $A$ 的极小多项式为 $m(x)$，求证：$\mathbb F[A]=\{f(A)\mid f(x)\in\mathbb F[x]\}$ 是 $M_n(\mathbb F)$ 的子空间，且 $\dim\mathbb F[A]=\deg m(x)$。
+\item 求证：任一矩阵与其转置均有相同的极小多项式。
+\item 举例说明：极小多项式和特征多项式都相同的矩阵未必相似。
+\item 设 $m(x)$ 和 $f(x)$ 分别是 $n$ 阶矩阵 $A$ 的极小多项式和特征多项式，求证：$f(x)\mid m(x)^n$。
+\item 设 $n$（$n>1$）阶矩阵 $A$ 的秩为 $1$，求证：$A$ 的极小多项式为 $x^2-\operatorname{tr}(A)x$。
+\item 设 $f(x)$ 和 $m(x)$ 分别是 $m$ 阶矩阵 $A$ 的特征多项式和极小多项式，$g(x)$ 和 $n(x)$ 分别是 $n$ 阶矩阵 $B$ 的特征多项式和极小多项式，证明以下结论等价：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $A,B$ 的特征多项式互素；
+\item $(f(x),g(x))=1$ 或 $(f(x),n(x))=1$ 或 $(m(x),g(x))=1$ 或 $(m(x),n(x))=1$；
+\item $f(B)$ 或 $m(B)$ 或 $g(A)$ 或 $n(A)$ 是可逆阵。
+\end{enumerate}
+\item 设 $f(x)$ 和 $m(x)$ 分别是 $n$ 阶矩阵 $A$ 的特征多项式和极小多项式，$g(x)$ 是一个多项式，求证：$g(A)$ 是可逆阵的充分必要条件是 $(f(x),g(x))=1$ 或 $(m(x),g(x))=1$。
+\item 证明：$n$ 阶方阵 $A$ 为可逆阵的充分必要条件是 $A$ 的极小多项式的常数项不为零。
+\item 设 $A$ 是 $n$ 阶可逆阵，求证：$A^{-1}=g(A)$，其中 $g(x)$ 是一个 $n-1$ 次多项式。
+\SourcePage{304}{288}
+\item 设 $A$ 为 $m$ 阶矩阵，$B$ 为 $n$ 阶矩阵，求证：若 $A,B$ 的特征多项式互素，则矩阵方程 $AX=XB$ 只有零解 $X=O$。
+\item 设 $A,B$ 分别为 $m,n$ 阶矩阵，$V$ 为 $m\times n$ 矩阵全体构成的线性空间，$V$ 上的线性变换 $\varphi$ 定义为：$\varphi(X)=AX-XB$。求证：$\varphi$ 是线性同构的充分必要条件是 $A,B$ 的特征多项式互素。此时，对任一 $m\times n$ 矩阵 $C$，矩阵方程 $AX-XB=C$ 存在惟一解。
+\item 设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，其特征多项式是 $f(\lambda)$ 且 $f(\lambda)=f_1(\lambda)f_2(\lambda)$，其中 $f_1(\lambda),f_2(\lambda)$ 是互素的首一多项式。令 $V_1=\operatorname{Ker}f_1(\varphi)$，$V_2=\operatorname{Ker}f_2(\varphi)$，求证：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $V_1,V_2$ 是 $\varphi$-不变子空间且 $V=V_1\oplus V_2$；
+\item $V_1=\operatorname{Im}f_2(\varphi)$，$V_2=\operatorname{Im}f_1(\varphi)$；
+\item $\varphi|_{V_1}$ 的特征多项式是 $f_1(\lambda)$，$\varphi|_{V_2}$ 的特征多项式是 $f_2(\lambda)$。
+\end{enumerate}
+\end{enumerate}

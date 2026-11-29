@@ -1,0 +1,235 @@
+%% 来源：PDF 220 / 原印 210
+\section{像空间和核空间}
+利用像空间和核空间来讨论线性映射的满性和单性是常见的方法，因此它们是相伴于线性映射的两个重要的子空间。如何来确定线性映射的像空间和核空间，以及如何运用它们去研究线性映射的性质，我们将在下面的例子中作介绍。
+
+\BookEntry{例 4.31}{ex:4.31}
+设线性空间 \(V\) 上的线性变换 \(\varphi\) 在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{e}_3,\allowbreak \symbfit{e}_4\}\) 下的表示矩阵为
+\[
+\symbfit{A}=\begin{pmatrix}1&0&2&1\\-1&2&1&3\\1&2&5&5\\2&-2&1&-2\end{pmatrix},
+\]
+%% 来源：PDF 221 / 原印 211
+求 \(\varphi\) 的核空间与像空间（用基的线性组合来表示）。
+
+解\quad 像空间通过坐标向量同构于 \(\symbfit{A}\) 的列向量生成的子空间，通过计算可得 \(\symbfit{A}\) 的秩等于 \(2\)，且 \(\symbfit{A}\) 的第一、第二列向量线性无关，于是 \(\operatorname{Im}\varphi\) 的基的坐标向量为 \((1,-1,1,2)',\ (0,2,2,-2)'\)，从而 \(\operatorname{Im}\varphi=k_1(\symbfit{e}_1-\symbfit{e}_2+\symbfit{e}_3+2\symbfit{e}_4)+k_2(2\symbfit{e}_2+2\symbfit{e}_3-2\symbfit{e}_4)\)。核空间通过坐标向量同构于齐次线性方程组 \(\symbfit{A}\symbfit{x}=\symbf{0}\) 的解空间，通过计算可得该方程组的基础解系为 \((-4,-3,2,0)',\ (-1,-2,0,1)'\)，此即 \(\operatorname{Ker}\varphi\) 的基的坐标向量，于是 \(\operatorname{Ker}\varphi=k_1(-4\symbfit{e}_1-3\symbfit{e}_2+2\symbfit{e}_3)+k_2(-\symbfit{e}_1-2\symbfit{e}_2+\symbfit{e}_4)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.32}{ex:4.32}
+设 \(V\) 是数域 \(\mathbb{F}\) 上的线性空间，\(\varphi_1,\allowbreak \varphi_2,\allowbreak \cdots,\allowbreak \varphi_k\) 是 \(V\) 上的非零线性变换。求证：存在 \(\symbfit{\alpha}\in V\)，使得 \(\varphi_i(\symbfit{\alpha})\ne\symbf{0}\ (1\le i\le k)\)。
+
+证明\quad 因为 \(\varphi_i\ne\symbf{0}\)，所以 \(\operatorname{Ker}\varphi_i\) 是 \(V\) 的真子空间。由\hyperref[ex:3.54]{例 3.54} 可知，有限个真子空间 \(\operatorname{Ker}\varphi_i\) 不能覆盖全空间 \(V\)，故必存在 \(\symbfit{\alpha}\in V\)，使得 \(\symbfit{\alpha}\) 不属于任意一个 \(\operatorname{Ker}\varphi_i\)，从而结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.33}{ex:4.33}
+设 \(V\) 是数域 \(\mathbb{F}\) 上的线性空间，\(\varphi_1,\allowbreak \varphi_2,\allowbreak \cdots,\allowbreak \varphi_k\) 是 \(V\) 上互不相同的线性变换。求证：存在 \(\symbfit{\alpha}\in V\)，使得 \(\varphi_1(\symbfit{\alpha}),\allowbreak \varphi_2(\symbfit{\alpha}),\allowbreak \cdots,\allowbreak \varphi_k(\symbfit{\alpha})\) 互不相同。
+
+证明\quad 令 \(\varphi_{ij}=\varphi_i-\varphi_j\ (1\le i<j\le k)\)，则 \(\varphi_{ij}\) 是 \(V\) 上的非零线性变换。由\hyperref[ex:4.32]{例 4.32} 可知，存在 \(\symbfit{\alpha}\in V\)，使得 \(\varphi_{ij}(\symbfit{\alpha})\ne\symbf{0}\)，即 \(\varphi_i(\symbfit{\alpha})\ne\varphi_j(\symbfit{\alpha})\ (1\le i<j\le k)\)，从而结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.34}{ex:4.34}
+设 \(\symbfit{A}\) 是 \(n\) 阶方阵，求证：\(\mathrm{r}(\symbfit{A}^n)=\mathrm{r}(\symbfit{A}^{n+1})=\mathrm{r}(\symbfit{A}^{n+2})=\cdots\)。
+
+证法 1（代数方法）\quad 由秩的不等式可得
+\[
+n=\mathrm{r}(\symbfit{I}_n)\ge\mathrm{r}(\symbfit{A})\ge\mathrm{r}(\symbfit{A}^2)
+\ge\cdots\ge\mathrm{r}(\symbfit{A}^n)\ge\mathrm{r}(\symbfit{A}^{n+1})\ge0.
+\]
+上述 \(n+2\) 个整数都在 \([0,n]\) 之间，故由抽屉原理可知，存在某个整数 \(m\in[0,n]\)，使得 \(\mathrm{r}(\symbfit{A}^m)=\mathrm{r}(\symbfit{A}^{m+1})\)。对任意的 \(k\ge m\)，由矩阵秩的 Frobenius 不等式可得
+\[
+\mathrm{r}(\symbfit{A}^{k+1})
+=\mathrm{r}(\symbfit{A}^{k-m}\symbfit{A}^m\symbfit{A})
+\ge\mathrm{r}(\symbfit{A}^{k-m}\symbfit{A}^m)
++\mathrm{r}(\symbfit{A}^m\symbfit{A})-\mathrm{r}(\symbfit{A}^m)=\mathrm{r}(\symbfit{A}^k),
+\]
+又 \(\mathrm{r}(\symbfit{A}^{k+1})\le\mathrm{r}(\symbfit{A}^k)\)，故 \(\mathrm{r}(\symbfit{A}^{k+1})=\mathrm{r}(\symbfit{A}^k)\) 对任意的 \(k\ge m\) 成立，结论得证。
+
+证法 2（几何方法）\quad 将 \(\symbfit{A}\) 看成是 \(n\) 维列向量空间上的线性变换，记为 \(\varphi\)，注意下列子空间链：
+\[
+V\supseteq\operatorname{Im}\varphi\supseteq\operatorname{Im}\varphi^2
+\supseteq\cdots\supseteq\operatorname{Im}\varphi^n\supseteq\operatorname{Im}\varphi^{n+1}.
+\]
+%% 来源：PDF 222 / 原印 212
+上述 \(n+2\) 个子空间的维数都在 \([0,n]\) 之间，故由抽屉原理可知，存在某个整数 \(m\in[0,n]\)，使得 \(\operatorname{Im}\varphi^m=\operatorname{Im}\varphi^{m+1}\)。现要证明对任意的 \(k\ge m\)，\(\operatorname{Im}\varphi^k=\operatorname{Im}\varphi^{k+1}\)。一方面，\(\operatorname{Im}\varphi^{k+1}\subseteq\operatorname{Im}\varphi^k\) 是显然的。另一方面，任取 \(\symbfit{\alpha}\in\operatorname{Im}\varphi^k\)，则存在 \(\symbfit{\beta}\in V\)，使得 \(\symbfit{\alpha}=\varphi^k(\symbfit{\beta})\)。由于 \(\varphi^m(\symbfit{\beta})\in\operatorname{Im}\varphi^m=\operatorname{Im}\varphi^{m+1}\)，故存在 \(\symbfit{\gamma}\in V\)，使得 \(\varphi^m(\symbfit{\beta})=\varphi^{m+1}(\symbfit{\gamma})\)，从而
+\[
+\symbfit{\alpha}=\varphi^k(\symbfit{\beta})=\varphi^{k-m}(\varphi^m(\symbfit{\beta}))
+=\varphi^{k-m}(\varphi^{m+1}(\symbfit{\gamma}))=\varphi^{k+1}(\symbfit{\gamma})\in\operatorname{Im}\varphi^{k+1},
+\]
+故 \(\operatorname{Im}\varphi^k=\operatorname{Im}\varphi^{k+1}\) 对任意的 \(k\ge m\) 成立，取维数后即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.35}{ex:4.35}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，求证：必存在整数 \(m\in[0,n]\)，使得
+\[
+\operatorname{Im}\varphi^m=\operatorname{Im}\varphi^{m+1},\quad
+\operatorname{Ker}\varphi^m=\operatorname{Ker}\varphi^{m+1},\quad
+V=\operatorname{Im}\varphi^m\oplus\operatorname{Ker}\varphi^m.
+\]
+证明\quad 根据\hyperref[ex:4.34]{例 4.34} 的证明可知，存在整数 \(m\in[0,n]\)，使得
+\[
+\operatorname{Im}\varphi^m=\operatorname{Im}\varphi^{m+1}=\operatorname{Im}\varphi^{m+2}=\cdots.
+\]
+注意到对任意的正整数 \(i\)，\(\operatorname{Ker}\varphi^i\subseteq\operatorname{Ker}\varphi^{i+1}\)。再由维数公式可知，对任意的 \(i\ge m\)，\(\dim\operatorname{Ker}\varphi^i=\dim V-\dim\operatorname{Im}\varphi^i=n-\dim\operatorname{Im}\varphi^m\) 是一个不依赖于 \(i\) 的常数，因此
+\[
+\operatorname{Ker}\varphi^m=\operatorname{Ker}\varphi^{m+1}=\operatorname{Ker}\varphi^{m+2}=\cdots.
+\]
+若 \(\symbfit{\alpha}\in\operatorname{Im}\varphi^m\cap\operatorname{Ker}\varphi^m\)，则 \(\symbfit{\alpha}=\varphi^m(\symbfit{\beta}),\allowbreak \ \varphi^m(\symbfit{\alpha})=\symbf{0}\)。于是 \(\symbf{0}=\varphi^m(\symbfit{\alpha})=\varphi^{2m}(\symbfit{\beta})\)，即 \(\symbfit{\beta}\in\operatorname{Ker}\varphi^{2m}=\operatorname{Ker}\varphi^m\)，从而 \(\symbfit{\alpha}=\varphi^m(\symbfit{\beta})=\symbf{0}\)，这证明了 \(\operatorname{Im}\varphi^m\cap\operatorname{Ker}\varphi^m=0\)。又对 \(V\) 中任一向量 \(\symbfit{\alpha}\)，因为 \(\varphi^m(\symbfit{\alpha})\in\operatorname{Im}\varphi^m=\operatorname{Im}\varphi^{2m}\)，所以 \(\varphi^m(\symbfit{\alpha})=\varphi^{2m}(\symbfit{\beta})\)，其中 \(\symbfit{\beta}\in V\)。我们有分解式
+\[
+\symbfit{\alpha}=\varphi^m(\symbfit{\beta})+(\symbfit{\alpha}-\varphi^m(\symbfit{\beta})).
+\]
+注意到 \(\varphi^m(\symbfit{\alpha}-\varphi^m(\symbfit{\beta}))=\symbf{0}\)，即 \(\symbfit{\alpha}-\varphi^m(\symbfit{\beta})\in\operatorname{Ker}\varphi^m\)，这就证明了 \(V=\operatorname{Im}\varphi^m+\operatorname{Ker}\varphi^m\)。因此
+\[
+V=\operatorname{Im}\varphi^m\oplus\operatorname{Ker}\varphi^m.\quad\mdlgwhtsquare
+\]
+注\quad 也可不证明 \(V=\operatorname{Im}\varphi^m+\operatorname{Ker}\varphi^m\)，改由维数公式 \(\dim\operatorname{Im}\varphi^m+\dim\operatorname{Ker}\varphi^m=n\) 直接得到 \(V=\operatorname{Im}\varphi^m\oplus\operatorname{Ker}\varphi^m\)。
+
+\BookEntry{例 4.36}{ex:4.36}
+设 \(V\) 是数域 \(\mathbb{K}\) 上的 \(n\) 维线性空间，\(\varphi\) 是 \(V\) 上的线性变换，证明以下 9 个结论等价：
+
+%% 来源：PDF 223 / 原印 213
+(1) \(V=\operatorname{Ker}\varphi\oplus\operatorname{Im}\varphi\)；
+
+(2) \(V=\operatorname{Ker}\varphi+\operatorname{Im}\varphi\)；
+
+(3) \(\operatorname{Ker}\varphi\cap\operatorname{Im}\varphi=0\)；
+
+(4) \(\operatorname{Ker}\varphi=\operatorname{Ker}\varphi^2\)，或等价地，\(\dim\operatorname{Ker}\varphi=\dim\operatorname{Ker}\varphi^2\)；
+
+(5) \(\operatorname{Ker}\varphi=\operatorname{Ker}\varphi^2=\operatorname{Ker}\varphi^3=\cdots\)，或等价地，
+\[
+\dim\operatorname{Ker}\varphi=\dim\operatorname{Ker}\varphi^2=\dim\operatorname{Ker}\varphi^3=\cdots\text{；}
+\]
+
+
+(6) \(\operatorname{Im}\varphi=\operatorname{Im}\varphi^2\)，或等价地，\(\mathrm{r}(\varphi)=\mathrm{r}(\varphi^2)\)；
+
+(7) \(\operatorname{Im}\varphi=\operatorname{Im}\varphi^2=\operatorname{Im}\varphi^3=\cdots\)，或等价地，\(\mathrm{r}(\varphi)=\mathrm{r}(\varphi^2)=\mathrm{r}(\varphi^3)=\cdots\)；
+
+(8) \(\operatorname{Ker}\varphi\) 存在 \(\varphi\)-不变补空间，即存在 \(\varphi\)-不变子空间 \(U\)，使得 \(V=\operatorname{Ker}\varphi\oplus U\)；
+
+(9) \(\operatorname{Im}\varphi\) 存在 \(\varphi\)-不变补空间，即存在 \(\varphi\)-不变子空间 \(W\)，使得 \(V=\operatorname{Im}\varphi\oplus W\)。
+
+证明\quad 由直和的定义可知 \((1)\Leftrightarrow(2){+}(3)\)，于是 \((1)\Rightarrow(2)\) 和 \((1)\Rightarrow(3)\) 都是显然的。根据交和空间维数公式和线性映射维数公式可知
+\begin{align*}
+\dim(\operatorname{Ker}\varphi+\operatorname{Im}\varphi)
+&=\dim\operatorname{Ker}\varphi+\dim\operatorname{Im}\varphi-\dim(\operatorname{Ker}\varphi\cap\operatorname{Im}\varphi)\\
+&=\dim V-\dim(\operatorname{Ker}\varphi\cap\operatorname{Im}\varphi),
+\end{align*}
+于是 \((2)\Leftrightarrow(3)\) 成立，从而前 3 个结论两两等价。
+
+\((3)\Rightarrow(4)\)：显然 \(\operatorname{Ker}\varphi\subseteq\operatorname{Ker}\varphi^2\) 成立。任取 \(\symbfit{\alpha}\in\operatorname{Ker}\varphi^2\)，则 \(\varphi(\symbfit{\alpha})\in\operatorname{Ker}\varphi\cap\operatorname{Im}\varphi=0\)，于是 \(\varphi(\symbfit{\alpha})=\symbf{0}\)，即 \(\symbfit{\alpha}\in\operatorname{Ker}\varphi\)，从而 \(\operatorname{Ker}\varphi^2\subseteq\operatorname{Ker}\varphi\) 也成立，故 (4) 成立。
+
+\((4)\Rightarrow(3)\)：任取 \(\symbfit{\alpha}\in\operatorname{Ker}\varphi\cap\operatorname{Im}\varphi\)，则存在 \(\symbfit{\beta}\in V\)，使得 \(\symbfit{\alpha}=\varphi(\symbfit{\beta})\)，于是 \(\symbf{0}=\varphi(\symbfit{\alpha})=\varphi^2(\symbfit{\beta})\)，即 \(\symbfit{\beta}\in\operatorname{Ker}\varphi^2=\operatorname{Ker}\varphi\)，从而 \(\symbfit{\alpha}=\varphi(\symbfit{\beta})=\symbf{0}\)，即 (3) 成立。
+
+\((5)\Rightarrow(4)\) 是显然的，下证 \((4)\Rightarrow(5)\)：设 \(\operatorname{Ker}\varphi^k=\operatorname{Ker}\varphi^{k+1}\) 已对正整数 \(k\) 成立，先证 \(\operatorname{Ker}\varphi^{k+1}=\operatorname{Ker}\varphi^{k+2}\) 也成立，然后用归纳法即得结论。\(\operatorname{Ker}\varphi^{k+1}\subseteq\operatorname{Ker}\varphi^{k+2}\) 是显然的。任取 \(\symbfit{\alpha}\in\operatorname{Ker}\varphi^{k+2}\)，即 \(\symbf{0}=\varphi^{k+2}(\symbfit{\alpha})=\varphi^{k+1}(\varphi(\symbfit{\alpha}))\)，于是 \(\varphi(\symbfit{\alpha})\in\operatorname{Ker}\varphi^{k+1}=\operatorname{Ker}\varphi^k\)，从而 \(\varphi^{k+1}(\symbfit{\alpha})=\varphi^k(\varphi(\symbfit{\alpha}))=\symbf{0}\)，即 \(\symbfit{\alpha}\in\operatorname{Ker}\varphi^{k+1}\)，于是 \(\operatorname{Ker}\varphi^{k+2}\subseteq\operatorname{Ker}\varphi^{k+1}\) 也成立。
+
+\((3)\Leftrightarrow(6)\)：考虑 \(\varphi\) 在不变子空间 \(\operatorname{Im}\varphi\) 上的限制变换 \(\varphi|_{\operatorname{Im}\varphi}:\operatorname{Im}\varphi\to\operatorname{Im}\varphi\)，由限制的定义可知它的核等于 \(\operatorname{Ker}\varphi\cap\operatorname{Im}\varphi\)，它的像等于 \(\operatorname{Im}\varphi^2\)。由于有限维线性空间上的线性变换是单射当且仅当它是满射，当且仅当它是同构，故 \((3)\Leftrightarrow(6)\) 成立。
+
+\((7)\Rightarrow(6)\) 是显然的，下证 \((6)\Rightarrow(7)\)：设 \(\operatorname{Im}\varphi^k=\operatorname{Im}\varphi^{k+1}\) 已对正整数 \(k\) 成立，先证 \(\operatorname{Im}\varphi^{k+1}=\operatorname{Im}\varphi^{k+2}\) 也成立，然后用归纳法即得结论。\(\operatorname{Im}\varphi^{k+2}\subseteq\operatorname{Im}\varphi^{k+1}\) 是显然的。任取 \(\symbfit{\alpha}\in\operatorname{Im}\varphi^{k+1}\)，即存在 \(\symbfit{\beta}\in V\)，使得 \(\symbfit{\alpha}=\varphi^{k+1}(\symbfit{\beta})\)。由于 \(\varphi^k(\symbfit{\beta})\in\operatorname{Im}\varphi^k=\operatorname{Im}\varphi^{k+1}\)，故存在 \(\symbfit{\gamma}\in V\)，使得 \(\varphi^k(\symbfit{\beta})=\varphi^{k+1}(\symbfit{\gamma})\)，于是 \(\symbfit{\alpha}=\varphi^{k+1}(\symbfit{\beta})=\varphi(\varphi^k(\symbfit{\beta}))=\varphi(\varphi^{k+1}(\symbfit{\gamma}))=\varphi^{k+2}(\symbfit{\gamma})\in\operatorname{Im}\varphi^{k+2}\)，从而 \(\operatorname{Im}\varphi^{k+1}\subseteq\operatorname{Im}\varphi^{k+2}\) 也成立。
+
+%% 来源：PDF 224 / 原印 214
+\((1)\Rightarrow(8)\) 是显然的，下证 \((8)\Rightarrow(1)\)。我们先证 \(\operatorname{Im}\varphi\subseteq U\)：任取 \(\varphi(\symbfit{v})\in\operatorname{Im}\varphi\)，由直和分解可设 \(\symbfit{v}=\symbfit{v}_1+\symbfit{u}\)，其中 \(\symbfit{v}_1\in\operatorname{Ker}\varphi,\allowbreak \ \symbfit{u}\in U\)，则由 \(U\) 的 \(\varphi\)-不变性可得 \(\varphi(\symbfit{v})=\varphi(\symbfit{v}_1)+\varphi(\symbfit{u})=\varphi(\symbfit{u})\in U\)。考虑不等式
+\[
+\dim V=\dim(\operatorname{Ker}\varphi\oplus U)=\dim\operatorname{Ker}\varphi+\dim U
+\ge\dim\operatorname{Ker}\varphi+\dim\operatorname{Im}\varphi=\dim V,
+\]
+从而只能是 \(U=\operatorname{Im}\varphi\)，于是 (1) 成立。
+
+\((1)\Rightarrow(9)\) 是显然的，下证 \((9)\Rightarrow(1)\)。我们先证 \(W\subseteq\operatorname{Ker}\varphi\)：任取 \(\symbfit{w}\in W\)，则由 \(W\) 的 \(\varphi\)-不变性可得 \(\varphi(\symbfit{w})\in\operatorname{Im}\varphi\cap W=0\)，即有 \(\symbfit{w}\in\operatorname{Ker}\varphi\)。考虑不等式
+\[
+\dim V=\dim(\operatorname{Im}\varphi\oplus W)=\dim\operatorname{Im}\varphi+\dim W
+\le\dim\operatorname{Im}\varphi+\dim\operatorname{Ker}\varphi=\dim V,
+\]
+从而只能是 \(W=\operatorname{Ker}\varphi\)，于是 (1) 成立。\(\mdlgwhtsquare\)
+
+下面我们从商空间的角度给出线性映射维数公式的第四种证法。
+
+\BookEntry{例 4.37}{ex:4.37}
+设 \(V,U\) 是数域 \(\mathbb{K}\) 上的有限维线性空间，\(\varphi:V\to U\) 是线性映射，证明：由 \(\varphi\) 诱导的线性映射 \(\overline\varphi:V/\operatorname{Ker}\varphi\to\operatorname{Im}\varphi,\allowbreak \ \overline\varphi(\symbfit{v}+\operatorname{Ker}\varphi)=\varphi(\symbfit{v})\) 是线性同构。特别地，\(\dim V=\dim\operatorname{Ker}\varphi+\dim\operatorname{Im}\varphi\)。
+
+证明\quad 首先，\(\overline\varphi\) 的定义不依赖于 \(\operatorname{Ker}\varphi\)-陪集代表元的选取。事实上，若 \(\symbfit{v}_1+\operatorname{Ker}\varphi=\symbfit{v}_2+\operatorname{Ker}\varphi\)，即 \(\symbfit{v}_1-\symbfit{v}_2\in\operatorname{Ker}\varphi\)，则 \(\symbf{0}=\varphi(\symbfit{v}_1-\symbfit{v}_2)=\varphi(\symbfit{v}_1)-\varphi(\symbfit{v}_2)\)，即 \(\varphi(\symbfit{v}_1)=\varphi(\symbfit{v}_2)\)。其次，容易验证 \(\overline\varphi\) 是一个线性映射（留给读者完成）。再次，由 \(\overline\varphi\) 的定义不难看出它是满射。最后，由 \(\overline\varphi\) 的定义可知 \(\operatorname{Ker}\overline\varphi=\{\symbf{0}+\operatorname{Ker}\varphi\}\) 是商空间 \(V/\operatorname{Ker}\varphi\) 的零子空间，故为单射，从而 \(\overline\varphi:V/\operatorname{Ker}\varphi\to\operatorname{Im}\varphi\) 是线性同构。由商空间的维数公式可得
+\[
+\dim\operatorname{Im}\varphi=\dim(V/\operatorname{Ker}\varphi)=\dim V-\dim\operatorname{Ker}\varphi,
+\]
+由此即得线性映射的维数公式。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.38}{ex:4.38}
+设 \(U,W\) 是 \(n\) 维线性空间 \(V\) 的子空间且 \(\dim U+\dim W=\dim V\)。求证：存在 \(V\) 上的线性变换 \(\varphi\)，使得 \(\operatorname{Ker}\varphi=U,\allowbreak \ \operatorname{Im}\varphi=W\)。
+
+证明\quad 取 \(U\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_m\)，并将其扩张为 \(V\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_m,\allowbreak \symbfit{e}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\)，再取 \(W\) 的一组基 \(\symbfit{f}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{f}_n\)。定义 \(\varphi\) 为 \(V\) 上的线性变换，它在基上的作用为：\(\varphi(\symbfit{e}_i)=\symbf{0}\ (1\le i\le m)\)，\(\varphi(\symbfit{e}_j)=\symbfit{f}_j\ (m+1\le j\le n)\)。注意到 \(\symbfit{f}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{f}_n\) 是 \(W\) 的一组基，故通过简单的验证可得 \(\operatorname{Ker}\varphi=U,\allowbreak \ \operatorname{Im}\varphi=W\)。\(\mdlgwhtsquare\)
+
+线性映射的维数公式是描写线性映射的像空间和核空间关系的重要公式，它在许多地方有重要的应用。下面的例子可供参考。
+
+%% 来源：PDF 225 / 原印 215
+\BookEntry{例 4.39}{ex:4.39}
+设 \(V=M_n(\mathbb{F})\) 是 \(\mathbb{F}\) 上 \(n\) 阶矩阵全体构成的线性空间，\(\varphi:V\to\mathbb{F}\) 是迹函数，即对任意的 \(\symbfit{A}=(a_{ij})\in V\)，
+\[
+\varphi(\symbfit{A})=a_{11}+a_{22}+\cdots+a_{nn}.
+\]
+求证：\(\varphi\) 是 \(V\) 到一维空间 \(\mathbb{F}\) 上的线性映射，并求 \(\operatorname{Ker}\varphi\) 的维数及其一组基。
+
+证明\quad 容易验证 \(\varphi\) 是线性映射且是映上的。注意到 \(V\) 是 \(n^2\) 维线性空间，由线性映射的维数公式可知，\(\dim\operatorname{Ker}\varphi=n^2-1\)。记 \(\symbfit{E}_{ij}\) 为 \(n\) 阶基础矩阵，即第 \((i,j)\) 元素为 \(1\)，其余元素为 \(0\) 的矩阵。容易验证下列 \(n^2-1\) 个矩阵迹为零且线性无关，因此它们组成了 \(\operatorname{Ker}\varphi\) 的一组基：
+\[
+\symbfit{E}_{ij}(i\ne j),\ 
+\symbfit{E}_{11}-\symbfit{E}_{22},\ 
+\symbfit{E}_{22}-\symbfit{E}_{33},\ \cdots,\ 
+\symbfit{E}_{n-1,n-1}-\symbfit{E}_{nn}.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 4.40}{ex:4.40}
+设 \(\varphi\) 是有限维线性空间 \(V\) 到 \(U\) 的线性映射，且 \(V\) 的维数大于 \(U\) 的维数，求证：\(\operatorname{Ker}\varphi\ne0\)。
+
+证明\quad 由线性映射的维数公式
+\[
+\dim V=\dim\operatorname{Im}\varphi+\dim\operatorname{Ker}\varphi,
+\]
+以及 \(\dim\operatorname{Im}\varphi\le\dim U<\dim V\) 可得 \(\dim\operatorname{Ker}\varphi>0\)，即 \(\operatorname{Ker}\varphi\ne0\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.41}{ex:4.41}
+设 \(\varphi\) 是有限维线性空间 \(V\) 到 \(U\) 的满线性映射，求证：必存在 \(V\) 的子空间 \(W\)，使得 \(V=W\oplus\operatorname{Ker}\varphi\)，且 \(\varphi\) 在 \(W\) 上的限制是 \(W\) 到 \(U\) 上的线性同构。
+
+证法 1\quad 取 \(\operatorname{Ker}\varphi\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_k\)，并将其扩张为 \(V\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_k,\allowbreak \symbfit{e}_{k+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\)。令 \(W=L(\symbfit{e}_{k+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n)\)，则显然 \(V=W\oplus\operatorname{Ker}\varphi\)。由\hyperref[ex:4.23]{例 4.23} 的证明可知，\(\varphi(\symbfit{e}_{k+1}),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_n)\) 是 \(\operatorname{Im}\varphi=U\) 的一组基，故 \(\varphi\) 在 \(W\) 上的限制将 \(W\) 的一组基 \(\symbfit{e}_{k+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 映射为 \(U\) 的一组基 \(\varphi(\symbfit{e}_{k+1}),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_n)\)，从而必为线性同构。
+
+证法 2\quad 取 \(W\) 为 \(\operatorname{Ker}\varphi\) 在 \(V\) 中的补空间。对任意的 \(\symbfit{u}\in U\)，由于 \(\varphi\) 是映上的，故存在 \(\symbfit{v}=\symbfit{w}+\symbfit{v}_1\)，其中 \(\symbfit{w}\in W,\allowbreak \ \symbfit{v}_1\in\operatorname{Ker}\varphi\)，使得 \(\symbfit{u}=\varphi(\symbfit{v})=\varphi(\symbfit{w})\)，于是 \(\varphi\) 在 \(W\) 上的限制也是映上的。另一方面，由维数公式可知，\(\dim W=\dim V-\dim\operatorname{Ker}\varphi=\dim U\)。再对 \(\varphi\) 在 \(W\) 上的限制用线性映射的维数公式可知，它必是单映射，于是 \(\varphi\) 在 \(W\) 上的限制是 \(W\) 到 \(U\) 上的线性同构。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.42}{ex:4.42}
+设 \(\varphi\) 是有限维线性空间 \(V\) 到 \(V'\) 的线性映射，\(U\) 是 \(V'\) 的子空间且 \(U\subseteq\operatorname{Im}\varphi\)，求证：\(\varphi^{-1}(U)=\{v\in V\mid\varphi(\symbfit{v})\in U\}\) 是 \(V\) 的子空间，且
+\[
+\dim U+\dim\operatorname{Ker}\varphi=\dim\varphi^{-1}(U).
+\]
+
+
+%% 来源：PDF 226 / 原印 216
+证明\quad 容易验证 \(\varphi^{-1}(U)\) 是 \(V\) 的子空间。将 \(\varphi\) 限制在 \(\varphi^{-1}(U)\) 上，它是到 \(U\) 上的线性映射。因为 \(\symbf{0}\in U\)，故 \(\operatorname{Ker}\varphi\subseteq\varphi^{-1}(U)\)。再对 \(\varphi\) 在 \(\varphi^{-1}(U)\) 上的限制用线性映射的维数公式即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.43}{ex:4.43}
+设 \(U\) 是有限维线性空间 \(V\) 的子空间，\(\varphi\) 是 \(V\) 上的线性变换，求证：
+
+(1) \(\dim U-\dim\operatorname{Ker}\varphi\le\dim\varphi(U)\le\dim U\)；
+
+(2) \(\dim\varphi^{-1}(U)\le\dim U+\dim\operatorname{Ker}\varphi\)。
+
+证明\quad (1) 注意到当 \(\varphi\) 限制在 \(U\) 上时，\(\operatorname{Ker}(\varphi|_U)=U\cap\operatorname{Ker}\varphi\)，故由线性映射的维数公式可得
+\[
+\dim U=\dim(U\cap\operatorname{Ker}\varphi)+\dim\varphi(U).
+\]
+于是
+\[
+\dim U-\dim\operatorname{Ker}\varphi\le\dim\varphi(U),
+\]
+而 \(\dim\varphi(U)\le\dim U\) 是显然的。
+
+(2) 设 \(\overline\varphi\) 是线性变换 \(\varphi\) 在子空间 \(\varphi^{-1}(U)\) 上的限制，则 \(\operatorname{Im}\overline\varphi=U\cap\operatorname{Im}\varphi,\allowbreak \ \operatorname{Ker}\overline\varphi=\operatorname{Ker}\varphi\cap\varphi^{-1}(U)=\operatorname{Ker}\varphi\)。由线性映射的维数公式可得
+\[
+\dim\varphi^{-1}(U)=\dim(U\cap\operatorname{Im}\varphi)+\dim\operatorname{Ker}\varphi.
+\]
+显然，由 \(\dim(U\cap\operatorname{Im}\varphi)\le\dim U\) 可推出
+\[
+\dim\varphi^{-1}(U)\le\dim U+\dim\operatorname{Ker}\varphi.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 4.44}{ex:4.44}
+利用上题证明：若 \(\symbfit{A},\symbfit{B}\) 是数域 \(\mathbb{F}\) 上两个 \(n\) 阶方阵，则
+\[
+\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})-n\le\mathrm{r}(\symbfit{A}\symbfit{B})
+\le\min\{\mathrm{r}(\symbfit{A}),\mathrm{r}(\symbfit{B})\}.
+\]
+证明\quad 令 \(V\) 是 \(\mathbb{F}\) 上 \(n\) 维列向量空间，则 \(\symbfit{A}\) 和 \(\symbfit{B}\) 可看成是 \(V\) 上的线性变换。又令 \(U=\symbfit{B}(V)\)，注意到 \(\symbfit{A}(U)=\symbfit{A}\symbfit{B}(V)\)，故 \(\dim\symbfit{A}(U)=\mathrm{r}(\symbfit{A}\symbfit{B}),\allowbreak \ \dim\operatorname{Ker}\symbfit{A}=n-\mathrm{r}(\symbfit{A})\)，即线性方程组 \(\symbfit{A}\symbfit{x}=\symbf{0}\) 的解空间维数。而 \(\dim U=\dim\symbfit{B}(V)=\mathrm{r}(\symbfit{B})\)，由上题中 (1) 的结论，可得
+\[
+\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})-n\le\mathrm{r}(\symbfit{A}\symbfit{B}).
+\]
+又显然有 \(\dim\symbfit{A}(U)\le\dim\symbfit{A}(V)\)，故得 \(\mathrm{r}(\symbfit{A}\symbfit{B})\le\mathrm{r}(\symbfit{A})\)。从 \(\dim\symbfit{A}(U)\le\dim U\) 可得 \(\mathrm{r}(\symbfit{A}\symbfit{B})\le\mathrm{r}(\symbfit{B})\)。\(\mdlgwhtsquare\)

@@ -1,0 +1,239 @@
+\SourcePage{169-sec38}{153}
+\section{基变换与过渡矩阵}\label{sec:3.8}
+
+我们在上一节中引进了基与坐标的概念。我们将在这一节中考虑这样一个问题：如果线性空间的基发生了变动，同一个向量的坐标将发生怎样的变化？
+
+\SourcePage{170}{154}
+\BookEntry{定义 3.8.1}{def:3.8.1}设 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 是数域 \(\mathbb K\) 上线性空间 \(V\) 的一组基，\(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 是另一组基，则 \(\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\) 可用 \(\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\) 的下列线性组合表示：
+\begin{equation}\tag{3.8.1}\label{eq:3.8.1}
+\begin{cases}
+\symbfit{f}_1=a_{11}\symbfit{e}_1+a_{12}\symbfit{e}_2+\cdots+a_{1n}\symbfit{e}_n,\\
+\symbfit{f}_2=a_{21}\symbfit{e}_1+a_{22}\symbfit{e}_2+\cdots+a_{2n}\symbfit{e}_n,\\
+\hphantom{\symbfit{f}_2=}\cdots\cdots\cdots\\
+\symbfit{f}_n=a_{n1}\symbfit{e}_1+a_{n2}\symbfit{e}_2+\cdots+a_{nn}\symbfit{e}_n.
+\end{cases}
+\end{equation}
+上述表示式中 \(\symbfit{e}_i\) 的系数组成了一个元素在 \(\mathbb K\) 上的 \(n\) 阶矩阵，这个矩阵的转置
+\[
+\BookA=\begin{pmatrix}
+a_{11}&a_{21}&\cdots&a_{n1}\\
+a_{12}&a_{22}&\cdots&a_{n2}\\
+\vdots&\vdots&&\vdots\\
+a_{1n}&a_{2n}&\cdots&a_{nn}
+\end{pmatrix}
+\]
+称为从基 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 的过渡矩阵。
+
+现设
+\[
+\symbfit{\alpha}=\lambda_1\symbfit{e}_1+\lambda_2\symbfit{e}_2+\cdots+\lambda_n\symbfit{e}_n
+=\mu_1\symbfit{f}_1+\mu_2\symbfit{f}_2+\cdots+\mu_n\symbfit{f}_n,
+\]
+将 \eqref{eq:3.8.1} 式代入得
+\[
+\begin{aligned}
+\symbfit{\alpha}&=\mu_1\Bigl(\sum_{j=1}^n a_{1j}\symbfit{e}_j\Bigr)
++\mu_2\Bigl(\sum_{j=1}^n a_{2j}\symbfit{e}_j\Bigr)+\cdots
++\mu_n\Bigl(\sum_{j=1}^n a_{nj}\symbfit{e}_j\Bigr)\\
+&=\Bigl(\sum_{i=1}^n\mu_i a_{i1}\Bigr)\symbfit{e}_1
++\Bigl(\sum_{i=1}^n\mu_i a_{i2}\Bigr)\symbfit{e}_2+\cdots
++\Bigl(\sum_{i=1}^n\mu_i a_{in}\Bigr)\symbfit{e}_n.
+\end{aligned}
+\]
+由于 \(\symbfit{\alpha}=\lambda_1\symbfit{e}_1+\lambda_2\symbfit{e}_2+\cdots+\lambda_n\symbfit{e}_n\)，故
+\begin{equation}\tag{3.8.2}\label{eq:3.8.2}
+\lambda_j=\mu_1a_{1j}+\mu_2a_{2j}+\cdots+\mu_na_{nj}\quad(j=1,2,\ldots,n).
+\end{equation}
+上式可用矩阵来表示：
+\begin{equation}\tag{3.8.3}\label{eq:3.8.3}
+\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}
+=\begin{pmatrix}
+a_{11}&a_{21}&\cdots&a_{n1}\\
+a_{12}&a_{22}&\cdots&a_{n2}\\
+\vdots&\vdots&&\vdots\\
+a_{1n}&a_{2n}&\cdots&a_{nn}
+\end{pmatrix}
+\begin{pmatrix}\mu_1\\\mu_2\\\vdots\\\mu_n\end{pmatrix}.
+\end{equation}
+
+\SourcePage{171}{155}
+上式表明了同一个向量在不同基下的坐标向量之间的关系。
+
+反之，若 \(V\) 中向量 \(\symbfit{\alpha}\) 在基 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 下的坐标向量 \((\lambda_1,\lambda_2,\ldots,\lambda_n)'\) 和在基 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 下的坐标向量 \((\mu_1,\mu_2,\ldots,\mu_n)'\) 适合如 \eqref{eq:3.8.3} 式的关系，注意到 \(\symbfit{f}_1\) 在 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 下的坐标向量为 \((1,0,\ldots,0)'\)，由 \eqref{eq:3.8.3} 式可知它在 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 下的坐标向量为 \((a_{11},a_{12},\ldots,a_{1n})'\)，这即是说
+\[
+\symbfit{f}_1=a_{11}\symbfit{e}_1+a_{12}\symbfit{e}_2+\cdots+a_{1n}\symbfit{e}_n.
+\]
+同理，对 \(\symbfit{f}_i\) 有
+\[
+\symbfit{f}_i=a_{i1}\symbfit{e}_1+a_{i2}\symbfit{e}_2+\cdots+a_{in}\symbfit{e}_n.
+\]
+因此，矩阵 \(\BookA\) 就是从基 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 的过渡矩阵。
+
+我们已经知道如果 \eqref{eq:3.8.1} 式中的系数矩阵（或等价于它的转置即过渡矩阵 \(\BookA\)）可逆，那么向量组 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 必线性无关，从而是线性空间 \(V\) 的一组基。那么反过来，过渡矩阵它是否一定可逆？另外一个问题是：如果已知从基 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 的过渡矩阵为 \(\BookA\)，则从 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 到 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 的过渡矩阵是什么？我们有理由猜想：过渡矩阵必是可逆阵，且从 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 到 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 的过渡矩阵就是 \(\BookA^{-1}\)。现设
+\begin{equation}\tag{3.8.4}\label{eq:3.8.4}
+\begin{cases}
+\symbfit{e}_1=b_{11}\symbfit{f}_1+b_{12}\symbfit{f}_2+\cdots+b_{1n}\symbfit{f}_n,\\
+\symbfit{e}_2=b_{21}\symbfit{f}_1+b_{22}\symbfit{f}_2+\cdots+b_{2n}\symbfit{f}_n,\\
+\hphantom{\symbfit{e}_2=}\cdots\cdots\cdots\\
+\symbfit{e}_n=b_{n1}\symbfit{f}_1+b_{n2}\symbfit{f}_2+\cdots+b_{nn}\symbfit{f}_n.
+\end{cases}
+\end{equation}
+令
+\[
+\BookB=\begin{pmatrix}
+b_{11}&b_{21}&\cdots&b_{n1}\\
+b_{12}&b_{22}&\cdots&b_{n2}\\
+\vdots&\vdots&&\vdots\\
+b_{1n}&b_{2n}&\cdots&b_{nn}
+\end{pmatrix},
+\]
+即矩阵 \(\BookB\) 是从基 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 到基 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 的过渡矩阵。
+
+\BookEntry{定理 3.8.1}{thm:3.8.1}上述 \(n\) 阶方阵 \(\BookA,\BookB\) 互为逆阵，即
+\[
+\BookB=\BookA^{-1}.
+\]
+
+\SourcePage{172}{156}
+\BookProof 设
+\[
+\symbfit{\alpha}=\lambda_1\symbfit{e}_1+\lambda_2\symbfit{e}_2+\cdots+\lambda_n\symbfit{e}_n
+=\mu_1\symbfit{f}_1+\mu_2\symbfit{f}_2+\cdots+\mu_n\symbfit{f}_n,
+\]
+则
+\[
+\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}
+=\begin{pmatrix}
+a_{11}&a_{21}&\cdots&a_{n1}\\
+a_{12}&a_{22}&\cdots&a_{n2}\\
+\vdots&\vdots&&\vdots\\
+a_{1n}&a_{2n}&\cdots&a_{nn}
+\end{pmatrix}
+\begin{pmatrix}\mu_1\\\mu_2\\\vdots\\\mu_n\end{pmatrix},
+\]
+\[
+\begin{pmatrix}\mu_1\\\mu_2\\\vdots\\\mu_n\end{pmatrix}
+=\begin{pmatrix}
+b_{11}&b_{21}&\cdots&b_{n1}\\
+b_{12}&b_{22}&\cdots&b_{n2}\\
+\vdots&\vdots&&\vdots\\
+b_{1n}&b_{2n}&\cdots&b_{nn}
+\end{pmatrix}
+\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix},
+\]
+因此
+\[
+\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}
+=\begin{pmatrix}
+a_{11}&a_{21}&\cdots&a_{n1}\\
+a_{12}&a_{22}&\cdots&a_{n2}\\
+\vdots&\vdots&&\vdots\\
+a_{1n}&a_{2n}&\cdots&a_{nn}
+\end{pmatrix}
+\begin{pmatrix}
+b_{11}&b_{21}&\cdots&b_{n1}\\
+b_{12}&b_{22}&\cdots&b_{n2}\\
+\vdots&\vdots&&\vdots\\
+b_{1n}&b_{2n}&\cdots&b_{nn}
+\end{pmatrix}
+\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}.
+\]
+但 \(\lambda_i\) 可取 \(\mathbb K\) 中任意数，因此
+\[\BookA\BookB=I_n.\quad\qedbook\]
+
+接下去一个问题是：我们假设从基 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 的过渡矩阵为 \(\BookA\)，从基 \(\{\symbfit{f}_1,\symbfit{f}_2,\ldots,\symbfit{f}_n\}\) 到基 \(\{\symbfit{g}_1,\symbfit{g}_2,\ldots,\symbfit{g}_n\}\) 的过渡矩阵为 \(\BookB\)，那么从 \(\{\symbfit{e}_1,\symbfit{e}_2,\ldots,\symbfit{e}_n\}\) 到 \(\{\symbfit{g}_1,\symbfit{g}_2,\ldots,\symbfit{g}_n\}\) 的过渡矩阵是什么？
+
+假设
+\[
+\begin{aligned}
+\symbfit{\alpha}&=\lambda_1\symbfit{e}_1+\lambda_2\symbfit{e}_2+\cdots+\lambda_n\symbfit{e}_n\\
+&=\mu_1\symbfit{f}_1+\mu_2\symbfit{f}_2+\cdots+\mu_n\symbfit{f}_n\\
+&=\xi_1\symbfit{g}_1+\xi_2\symbfit{g}_2+\cdots+\xi_n\symbfit{g}_n,
+\end{aligned}
+\]
+
+\SourcePage{173}{157}
+则
+\[
+\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}
+=\BookA\begin{pmatrix}\mu_1\\\mu_2\\\vdots\\\mu_n\end{pmatrix},\quad
+\begin{pmatrix}\mu_1\\\mu_2\\\vdots\\\mu_n\end{pmatrix}
+=\BookB\begin{pmatrix}\xi_1\\\xi_2\\\vdots\\\xi_n\end{pmatrix},
+\]
+于是
+\[
+\begin{pmatrix}\lambda_1\\\lambda_2\\\vdots\\\lambda_n\end{pmatrix}
+=\BookA\BookB\begin{pmatrix}\xi_1\\\xi_2\\\vdots\\\xi_n\end{pmatrix}.
+\]
+这就是说 \(\BookA\BookB\) 是从基 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 到基 \(\{\symbfit{g}_1,\allowbreak\symbfit{g}_2,\ldots,\allowbreak\symbfit{g}_n\}\) 的过渡矩阵。
+
+\BookEntry{例 3.8.1}{ex:3.8.1}设在 \(\mathbb K^3\) 中有两组基 \(\symbfit{f}_1=(1,0,-1),\allowbreak\symbfit{f}_2=(2,1,1),\allowbreak\symbfit{f}_3=(1,1,1)\) 和 \(\symbfit{g}_1=(0,1,1),\allowbreak\symbfit{g}_2=(-1,1,0),\allowbreak\symbfit{g}_3=(1,2,1)\)。求从 \(\{\symbfit{f}_1,\allowbreak\symbfit{f}_2,\allowbreak\symbfit{f}_3\}\) 到 \(\{\symbfit{g}_1,\allowbreak\symbfit{g}_2,\allowbreak\symbfit{g}_3\}\) 的过渡矩阵。
+
+\BookSolution 这道题如果直接做，将面临解一个九元一次方程组，非常麻烦。我们利用上面的结论可以很快得到所要求的结果。
+
+设 \(\symbfit{e}_1=(1,0,0),\allowbreak\symbfit{e}_2=(0,1,0),\allowbreak\symbfit{e}_3=(0,0,1)\)，则从 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\allowbreak\symbfit{e}_3\}\) 到 \(\{\symbfit{f}_1,\allowbreak\symbfit{f}_2,\allowbreak\symbfit{f}_3\}\) 的过渡矩阵为
+\[\BookA=\begin{pmatrix}1&2&1\\0&1&1\\-1&1&1\end{pmatrix},\]
+从 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\allowbreak\symbfit{e}_3\}\) 到 \(\{\symbfit{g}_1,\allowbreak\symbfit{g}_2,\allowbreak\symbfit{g}_3\}\) 的过渡矩阵为
+\[\BookB=\begin{pmatrix}0&-1&1\\1&1&2\\1&0&1\end{pmatrix},\]
+则从 \(\{\symbfit{f}_1,\allowbreak\symbfit{f}_2,\allowbreak\symbfit{f}_3\}\) 到 \(\{\symbfit{g}_1,\allowbreak\symbfit{g}_2,\allowbreak\symbfit{g}_3\}\) 的过渡矩阵为 \(\BookA^{-1}\BookB\)。用\hyperref[ex:2.5.4]{第二章例 2.5.4} 的方法求矩阵 \(\BookA^{-1}\BookB\)：
+\[
+(\BookA\mathrel{\vdots}\BookB)=
+\left(\begin{array}{rrr:rrr}1&2&1&0&-1&1\\0&1&1&1&1&2\\-1&1&1&1&0&1\end{array}\right)
+\to\left(\begin{array}{rrr:rrr}1&2&1&0&-1&1\\0&1&1&1&1&2\\0&3&2&1&-1&2\end{array}\right)
+\]
+\SourcePage{174}{158}
+\[
+\begin{aligned}
+&\to\left(\begin{array}{rrr:rrr}1&0&-1&-2&-3&-3\\0&1&1&1&1&2\\0&0&-1&-2&-4&-4\end{array}\right)
+\to\left(\begin{array}{rrr:rrr}1&0&0&0&1&1\\0&1&0&-1&-3&-2\\0&0&-1&-2&-4&-4\end{array}\right)\\
+&\to\left(\begin{array}{rrr:rrr}1&0&0&0&1&1\\0&1&0&-1&-3&-2\\0&0&1&2&4&4\end{array}\right).
+\end{aligned}
+\]
+因此从基 \(\{\symbfit{f}_1,\allowbreak\symbfit{f}_2,\allowbreak\symbfit{f}_3\}\) 到基 \(\{\symbfit{g}_1,\allowbreak\symbfit{g}_2,\allowbreak\symbfit{g}_3\}\) 的过渡矩阵为
+\[P=\begin{pmatrix}0&1&1\\-1&-3&-2\\2&4&4\end{pmatrix}.\]
+
+\BookNote 我们在 \eqref{eq:3.8.3} 式中采用的坐标向量是列向量。如果采用行向量，也可有类似的坐标变换公式，但在形式上略有不同。我们把结论列出如下，而把证明留给读者。这时 \eqref{eq:3.8.2} 式的矩阵表示应改为
+\[
+(\lambda_1,\lambda_2,\ldots,\lambda_n)
+=(\mu_1,\mu_2,\ldots,\mu_n)
+\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{pmatrix}.
+\]
+我们注意到上式正好是 \eqref{eq:3.8.3} 式的转置。
+
+\ExerciseHeading{3.8}
+\begin{enumerate}
+\item 求向量 \(\symbfit{\alpha}\) 在下列基下的坐标，\(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\allowbreak\symbfit{e}_3,\allowbreak\symbfit{e}_4\}\) 是 \(\mathbb K^4\) 的基：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \(\symbfit{\alpha}=(1,2,1,3),\allowbreak\ \symbfit{e}_1=(1,0,0,0),\allowbreak\ \symbfit{e}_2=(1,0,1,0),\allowbreak\ \symbfit{e}_3=(0,1,0,-1),\allowbreak\ \symbfit{e}_4=(1,0,1,1)\)；
+  \item \(\symbfit{\alpha}=(1,0,0,0),\allowbreak\ \symbfit{e}_1=(1,1,0,1),\allowbreak\ \symbfit{e}_2=(2,1,3,1),\allowbreak\ \symbfit{e}_3=(1,1,0,0),\allowbreak\ \symbfit{e}_4=(0,1,-2,-1)\)。
+  \end{enumerate}
+\item 求从基 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\allowbreak\symbfit{e}_3,\allowbreak\symbfit{e}_4\}\) 到基 \(\{\symbfit{f}_1,\allowbreak\symbfit{f}_2,\allowbreak\symbfit{f}_3,\allowbreak\symbfit{f}_4\}\) 的过渡矩阵：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \(\begin{cases}\symbfit{e}_1=(1,0,0,0),\\\symbfit{e}_2=(0,1,0,0),\\\symbfit{e}_3=(0,0,1,0),\\\symbfit{e}_4=(0,0,0,1);\end{cases}\quad
+  \begin{cases}\symbfit{f}_1=(1,0,0,1),\\\symbfit{f}_2=(0,0,1,-1),\\\symbfit{f}_3=(2,1,0,3),\\\symbfit{f}_4=(-1,0,1,2);\end{cases}\)
+\SourcePage{175}{159}
+  \item \(\begin{cases}\symbfit{e}_1=(1,1,0,1),\\\symbfit{e}_2=(2,1,2,0),\\\symbfit{e}_3=(1,1,0,0),\\\symbfit{e}_4=(0,1,-1,-1);\end{cases}\quad
+  \begin{cases}\symbfit{f}_1=(1,0,0,1),\\\symbfit{f}_2=(0,0,1,-1),\\\symbfit{f}_3=(2,1,0,3),\\\symbfit{f}_4=(-1,0,1,2).\end{cases}\)
+  \end{enumerate}
+\item 求向量 \(\symbfit{\alpha}\) 在第 \(2\) 题中两组基下的坐标：
+\TwoExercises{\symbfit{\alpha}=(1,0,0,1)\text{；}}{\symbfit{\alpha}=(3,-1,0,2)\text{。}}
+\item 设 \(a\) 为常数，求向量 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\) 在基
+\[
+\{\symbfit{f}_1=(a^{n-1},a^{n-2},\ldots,a,1),\allowbreak\symbfit{f}_2=(a^{n-2},a^{n-3},\ldots,1,0),\ldots,\allowbreak\symbfit{f}_n=(1,0,\ldots,0,0)\}
+\]
+下的坐标。
+\item 设 \(V\) 是由次数不超过 \(n\) 的实多项式全体组成的线性空间，求从基
+\[\{1,x,x^2,\ldots,x^n\}\]
+到基
+\[\{1,x-a,(x-a)^2,\ldots,(x-a)^n\}\]
+的过渡矩阵，并以此证明多项式的 Taylor（泰勒）公式：
+\[
+f(x)=f(a)+\frac{f'(a)}{1!}(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n,
+\]
+其中 \(f^{(n)}(x)\) 表示 \(f(x)\) 的 \(n\) 次导数。
+\end{enumerate}

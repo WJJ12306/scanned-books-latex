@@ -1,0 +1,179 @@
+%% PDF 144 / 原印 134（自 §3.3 标题起）
+\section{线性空间及其基}
+线性空间理论是整个高等代数的核心。因此，判断某个集合是否构成线性空间，如何计算线性空间的维数或确定其一组基，这些都是线性空间理论中的重要问题。本节将给出这方面的典型例题。
+%% PDF 145 / 原印 135
+\WhiteErrataSource{145}%
+\BookEntry{例 3.22}{ex:3.22}
+通常的教科书（如 [1]）都会提及以下线性空间的典型例子：
+\par (1) 数域 \(\mathbb K\) 上 \(n\) 维行（列）向量集合 \(\mathbb K_n\ (\mathbb K^n)\)，在行（列）向量的加法和数乘下成为 \(\mathbb K\) 上的线性空间，称为数域 \(\mathbb K\) 上的 \(n\) 维行（列）向量空间。
+\par (2) 数域 \(\mathbb K\) 上的一元多项式全体 \(\mathbb K[x]\)，在多项式的加法和数乘下成为 \(\mathbb K\) 上的线性空间。在 \(\mathbb K[x]\) 中，取次数小于等于 \(n\) 的多项式全体，记这个集合为 \(\mathbb K_n[x]\)，则 \(\mathbb K_n[x]\) 也是 \(\mathbb K\) 上的线性空间。
+\par (3) 数域 \(\mathbb K\) 上 \(m\times n\) 矩阵全体 \(M_{m\times n}(\mathbb K)\)，在矩阵的加法和数乘下成为 \(\mathbb K\) 上的线性空间。
+\par (4) 若两个数域 \(\mathbb K_1\subseteq\mathbb K_2\)，则 \(\mathbb K_2\) 可以看成是 \(\mathbb K_1\) 上的线性空间。向量就是 \(\mathbb K_2\) 中的数，向量的加法就是数的加法，数乘就是 \(\mathbb K_1\) 中的数乘以 \(\mathbb K_2\) 中的数。特别地，数域 \(\mathbb K\) 也可以看成是 \(\mathbb K\) 自身上的线性空间。
+\par (5) 实数域 \(\mathbb{R}\) 上的连续函数全体记为 \(C(\mathbb{R})\)，函数的加法及数乘分别定义为 \((f+g)(x)=f(x)+g(x)\)，\((kf)(x)=kf(x)\)，则 \(C(\mathbb{R})\) 是 \(\mathbb{R}\) 上的线性空间。 \(\mdlgwhtsquare\)
+
+在上面的例子中，列举的线性空间及其运算（加法和数乘）在某种意义下都是标准的。然而下面的例题却告诉我们，某些特殊的集合或者常见线性空间上，还可以定义一些特殊的加法或数乘，它们或者是或者不是线性空间。这足以反映线性空间这一概念的广泛包容性。
+
+\BookEntry{例 3.23}{ex:3.23}
+判断下列集合是否构成实数域 \(\mathbb{R}\) 上的线性空间：
+\par (1) \(V\) 为次数等于 \(n\ (n\ge1)\) 的实系数多项式全体，加法和数乘就是多项式的加法和数乘。
+\par (2) \(V=M_n(\mathbb{R})\)，数乘就是矩阵的数乘，加法 \(\oplus\) 定义为 \(\symbfit{A}\oplus \symbfit{B}=\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\)，其中等式右边是矩阵的乘法和减法。
+\par (3) \(V=M_n(\mathbb{R})\)，数乘就是矩阵的数乘，加法 \(\oplus\) 定义为 \(\symbfit{A}\oplus \symbfit{B}=\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}\)，其中等式右边是矩阵的乘法和加法。
+\par (4) \(V\) 是以 \(0\) 为极限的实数数列全体，即 \(V=\bigl\{\{a_n\}\mid \displaystyle\lim_{n\to\infty}a_n=0\bigr\}\)，定义两个数列的加法 \(\oplus\) 及数乘 \(\circ\) 为：\(\{a_n\}\oplus\{b_n\}=\{a_n+b_n\}\)，\(k\circ\{a_n\}=\{ka_n\}\)，其中等式右边分别是数的加法和乘法。
+\par (5) \(V\) 是正实数全体 \(\mathbb{R}^+\)，加法 \(\oplus\) 定义为 \(a\oplus b=ab\)，数乘 \(\circ\) 定义为 \(k\circ a=a^k\)，其中等式右边分别是数的乘法和乘方。
+\par (6) \(V\) 为实数对全体 \(\{(a,\allowbreak b)\mid a,\allowbreak b\in \mathbb{R}\}\)，加法 \(\oplus\) 定义为 \((a_1,\allowbreak b_1)\oplus(a_2,\allowbreak b_2)=(a_1+a_2,\allowbreak b_1+b_2+a_1a_2)\)，数乘 \(\circ\) 定义为 \(k\circ(a,\allowbreak b)=(ka,\allowbreak kb+\dfrac{k(k-1)}2a^2)\)，其中等式右边分别是数的加法和乘法。
+
+%% PDF 146 / 原印 136
+\par\textbf{解}\enspace (1) \(V\) 不是线性空间，因为加法不封闭。
+\par (2) \(V\) 不是线性空间，因为对任意矩阵 \(\symbfit E\)，都有 \(\symbfit I_n\oplus\symbfit E=\symbfit O\ne\symbfit I_n\)，故不存在加法单位元。
+\par (3) \(V\) 不是线性空间。若有加法单位元 \(\symbfit E\)，令 \(\symbfit A=\symbfit I_n\) 可得 \(2\symbfit E=\symbfit I_n\)。这时零矩阵没有加法逆元，因为对任意 \(\symbfit B\)，都有 \(\symbfit O\oplus\symbfit B=\symbfit O\ne\symbfit E\)。
+\par (4)、(5)、(6) \(V\) 都是线性空间，特别是 (5) 和 (6)，其加法和数乘的定义都不是线性的，但它们竟然都是线性空间！请读者自己验证线性空间的 8 条公理的确成立，在下一节我们会从线性同构的角度来说明它们成为线性空间的深层次理由。 \(\mdlgwhtsquare\)
+
+如果考虑的向量族是整个线性空间 \(V\)，那么其极大无关组就称为线性空间 \(V\) 的一组基。因此，要验证 \(V\) 中若干个向量是否组成 \(V\) 的一组基必须验证两点：一是它们线性无关，二是 \(V\) 中任一向量均可表示为这些向量的线性组合。但是，如果已知 \(V\) 的维数为 \(n\)，而所要验证的向量恰为 \(n\) 个，则我们可以用下面的命题。
+
+\BookEntry{例 3.24}{ex:3.24}
+设 \(V\) 是 \(n\) 维线性空间，\(e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\) 是 \(V\) 中 \(n\) 个向量。若它们满足下列条件之一：
+\par (1) \(e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\) 线性无关；
+\par (2) \(V\) 中任一向量均可由 \(e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\) 线性表示，
+\par\noindent 求证：\(e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\) 是 \(V\) 的一组基。
+
+\par\textbf{证明}\enspace 完全类似于\hyperref[ex:3.20]{例 3.20} 的证明。 \(\mdlgwhtsquare\)
+
+下面的命题通常称为基扩张定理，它在后面会经常用到。
+
+\BookEntry{例 3.25}{ex:3.25}
+设 \(V\) 是 \(n\) 维线性空间，\(v_1,\allowbreak v_2,\allowbreak \cdots,\allowbreak v_m\) 是一组线性无关的向量（\(V\) 的子空间 \(U\) 的一组基），\(e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\) 是 \(V\) 的一组基。求证：必可在 \(e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\) 中选出 \(n-m\) 个向量，使之和 \(v_1,\allowbreak v_2,\allowbreak \cdots,\allowbreak v_m\) 一起组成 \(V\) 的一组基。
+
+\par\textbf{证明}\enspace 若 \(m<n\)，将 \(e_i\ (1\le i\le n)\) 依次加入向量组 \(v_1,\allowbreak v_2,\allowbreak \cdots,\allowbreak v_m\)，则必有一个 \(e_i\)，使得 \(v_1,\allowbreak v_2,\allowbreak \cdots,\allowbreak v_m,\allowbreak e_i\) 线性无关。这是因为若任意一个 \(e_i\) 加入 \(v_1,\allowbreak v_2,\allowbreak \cdots,\allowbreak v_m\) 后均线性相关，则每个 \(e_i\) 都可用 \(v_1,\allowbreak v_2,\allowbreak \cdots,\allowbreak v_m\) 线性表示，由\hyperref[ex:3.19]{例 3.19} 可得 \(n\le m\)，矛盾。现不妨设 \(i=m+1\)。若 \(m+1<n\)，又可从 \(e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\) 中找到一个向量，加入之后仍线性无关。不断这样做下去，便可将 \(v_1,\allowbreak v_2,\allowbreak \cdots,\allowbreak v_m\) 扩张成为 \(V\) 的一组基。 \(\mdlgwhtsquare\)
+
+容易验证 \(n\) 维标准单位行（列）向量是数域 \(\mathbb K\) 上的 \(n\) 维行（列）向量空间的一组基。下面我们接着给出一些常见线性空间的基的例子。
+
+\BookEntry{例 3.26}{ex:3.26}
+设 \(V\) 是数域 \(\mathbb K\) 上次数不超过 \(n\) 的多项式全体构成的线性空间，求证：\(\{1,\allowbreak x,\allowbreak x^2,\allowbreak \cdots,\allowbreak x^n\}\) 是 \(V\) 的一组基，并且 \(\{1,\allowbreak x+1,\allowbreak (x+1)^2,\allowbreak \cdots,\allowbreak (x+1)^n\}\) 也是 \(V\) 的一组基。
+
+%% PDF 147 / 原印 137
+\par\textbf{证明}\enspace 根据多项式的定义容易验证 \(\{1,\allowbreak x,\allowbreak x^2,\allowbreak \cdots,\allowbreak x^n\}\) 是 \(V\) 的一组基，特别地，\linebreak \(\dim V=n+1\)。对任意的 \(f(x)\in V\)，设 \(y=x+1\)，则
+\[
+f(x)=f(y-1)=b_ny^n+\cdots+b_1y+b_0=b_n(x+1)^n+\cdots+b_1(x+1)+b_0,
+\]
+其中 \(b_n,\allowbreak \cdots,\allowbreak b_1,\allowbreak b_0\) 是 \(\mathbb K\) 中的数。因此，\(V\) 中任一多项式 \(f(x)\) 均可由 \(1,\allowbreak x+1,\allowbreak (x+1)^2,\allowbreak \cdots,\allowbreak (x+1)^n\) 线性表示。由\hyperref[ex:3.24]{例 3.24} 可知，\(\{1,\allowbreak x+1,\allowbreak (x+1)^2,\allowbreak \cdots,\allowbreak (x+1)^n\}\) 是 \(V\) 的一组基。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.27}{ex:3.27}
+设 \(V\) 是数域 \(\mathbb K\) 上次数小于 \(n\) 的多项式全体构成的线性空间，\(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n\) 是 \(\mathbb K\) 中互不相同的 \(n\) 个数，\(f(x)=(x-a_1)(x-a_2)\cdots(x-a_n)\)，\(f_i(x)=f(x)/(x-a_i)\)，求证：\(\{f_1(x),\allowbreak f_2(x),\allowbreak \cdots,\allowbreak f_n(x)\}\) 组成 \(V\) 的一组基。
+
+\par\textbf{证明}\enspace 因为 \(V\) 是 \(n\) 维线性空间，故由\hyperref[ex:3.24]{例 3.24} 只需证明 \(n\) 个向量 \(f_1(x),\allowbreak f_2(x),\allowbreak \cdots,\allowbreak f_n(x)\) 线性无关即可。设
+\[
+k_1f_1(x)+k_2f_2(x)+\cdots+k_nf_n(x)=0,
+\]
+依次令 \(x=a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n\)，即可求出 \(k_1=k_2=\cdots=k_n=0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.28}{ex:3.28}
+设 \(V\) 是数域 \(\mathbb K\) 上 \(m\times n\) 矩阵全体组成的线性空间，令 \(\symbfit{E}_{ij}\ (1\le i\le m,\allowbreak \,1\le j\le n)\) 是第 \((i,\allowbreak j)\) 元素为 1、其余元素为 0 的 \(m\times n\) 矩阵，求证：全体 \(\symbfit{E}_{ij}\) 组成了 \(V\) 的一组基，从而 \(V\) 是 \(mn\) 维线性空间。
+
+\par\textbf{证明}\enspace 一方面，对任意的 \(\symbfit{A}=(a_{ij})\in V\)，容易验证 \(\symbfit{A}=\displaystyle\sum_{i=1}^m\sum_{j=1}^n a_{ij}\symbfit{E}_{ij}\)。另一方面，设 \(mn\) 个数 \(c_{ij}\ (1\le i\le m,\allowbreak \,1\le j\le n)\) 满足 \(\displaystyle\sum_{i=1}^m\sum_{j=1}^n c_{ij}\symbfit{E}_{ij}=\symbfit{O}\)，则由矩阵相等的定义可得所有的 \(c_{ij}=0\)。因此，全体 \(\symbfit{E}_{ij}\) 组成了 \(V\) 的一组基，从而 \(\dim V=mn\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.29}{ex:3.29}
+求下列线性空间 \(V\) 的维数：
+\par (1) \(V\) 是数域 \(\mathbb K\) 上 \(n\) 阶上三角矩阵全体组成的线性空间；
+\par (2) \(V\) 是数域 \(\mathbb K\) 上 \(n\) 阶对称矩阵全体组成的线性空间；
+\par (3) \(V\) 是数域 \(\mathbb K\) 上 \(n\) 阶反对称矩阵全体组成的线性空间。
+
+\par\textbf{解}\enspace (1) 容易验证 \(\{\symbfit{E}_{ij}\ (1\le i\le j\le n)\}\) 是 \(V\) 的一组基，因此 \(\dim V=\dfrac{n(n+1)}2\)。
+\par (2) 容易验证 \(\{\symbfit{E}_{ii}\ (1\le i\le n);\,\allowbreak \symbfit{E}_{ij}+\symbfit{E}_{ji}\ (1\le i<j\le n)\}\) 是 \(V\) 的一组基，因此 \(\dim V=\dfrac{n(n+1)}2\)。
+\par (3) 容易验证 \(\{\symbfit{E}_{ij}-\symbfit{E}_{ji}\ (1\le i<j\le n)\}\) 是 \(V\) 的一组基，因此 \(\dim V=\dfrac{n(n-1)}2\)。 \(\mdlgwhtsquare\)
+
+%% PDF 148 / 原印 138
+\BookEntry{例 3.30}{ex:3.30}
+设 \(V_1=\{\symbfit{A}\in M_n(\mathbb{C})\mid \overline{\symbfit{A}}'=\symbfit{A}\}\) 为 \(n\) 阶 Hermite 矩阵全体，\(V_2=\{\symbfit{A}\in M_n(\mathbb{C})\mid \overline{\symbfit{A}}'=-\symbfit{A}\}\) 为 \(n\) 阶斜 Hermite 矩阵全体，求证：在矩阵加法和实数关于矩阵的数乘下，\(V_1,\allowbreak V_2\) 成为实数域 \(\mathbb{R}\) 上的线性空间，并且具有相同的维数。
+
+\par\textbf{证明}\enspace 首先，容易证明对任意的 \(\symbfit{A},\allowbreak \symbfit{B}\in V_i\)，\(c\in \mathbb{R}\)，我们有 \(\symbfit{A}+\symbfit{B}\in V_i\)，\(c\symbfit{A}\in V_i\)，这就验证了上述加法和数乘是定义好的运算。其次，容易验证线性空间的 8 条公理成立，因此 \(V_1,\allowbreak V_2\) 是实线性空间（注意虽然向量都是复矩阵，但它们绝不是复线性空间）。最后，容易验证 \(\{\symbfit{E}_{ii}\ (1\le i\le n);\,\allowbreak \symbfit{E}_{ij}+\symbfit{E}_{ji}\ (1\le i<j\le n);\,\allowbreak \mathrm{i}\symbfit{E}_{ij}-\mathrm{i}\symbfit{E}_{ji}\ (1\le i<j\le n)\}\) 是 \(V_1\) 的一组基，\(\{\mathrm{i}\symbfit{E}_{ii}\ (1\le i\le n);\,\allowbreak \symbfit{E}_{ij}-\symbfit{E}_{ji}\ (1\le i<j\le n);\,\allowbreak \mathrm{i}\symbfit{E}_{ij}+\mathrm{i}\symbfit{E}_{ji}\ (1\le i<j\le n)\}\) 是 \(V_2\) 的一组基，因此 \(\dim_{\mathbb{R}}V_1=\dim_{\mathbb{R}}V_2=n^2\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.31}{ex:3.31}
+设 \(\mathbb{Q}(\sqrt[3]{2})=\{a+b\sqrt[3]{2}+c\sqrt[3]{4}\}\)，其中 \(a,\allowbreak b,\allowbreak c\) 均是有理数，证明：\(\mathbb{Q}(\sqrt[3]{2})\) 是有理数域上的线性空间并求其维数。
+
+\par\textbf{证明}\enspace 事实上，我们可以证明 \(\mathbb{Q}(\sqrt[3]{2})\) 是一个数域。加法、减法和乘法的封闭性都是显然的，我们只要证明除法封闭，或等价地证明非零数的倒数封闭即可。为此首先需要找出一个数非零的充要条件。我们断言以下 3 个结论等价：
+\par (1) \(a+b\sqrt[3]{2}+c\sqrt[3]{4}=0\)；\quad (2) \(a^3+2b^3+4c^3-6abc=0\)；\quad (3) \(a=b=c=0\)。
+
+由公式 \((x+y+z)(x^2+y^2+z^2-xy-yz-zx)=x^3+y^3+z^3-3xyz\) 很容易从 (1) 推出 (2)。假设 (2) 对不全为零的有理数 \(a,\allowbreak b,\allowbreak c\) 成立，将 (2) 式两边同时乘以 \(a,\allowbreak b,\allowbreak c\) 公分母的立方，可将 \(a,\allowbreak b,\allowbreak c\) 化为整数；又可将整数 \(a,\allowbreak b,\allowbreak c\) 的最大公因数从 (2) 式提出，因此不妨假设满足 (2) 式的 \(a,\allowbreak b,\allowbreak c\) 是互素的整数。由 (2) 式可得 \(a\) 是偶数，可设 \(a=2a_1\)，代入 (2) 式可得 \((2')\ 4a_1^3+b^3+2c^3-6a_1bc=0\)；由 \((2')\) 式可得 \(b\) 是偶数，可设 \(b=2b_1\)，代入 \((2')\) 式可得 \((2'')\ 2a_1^3+4b_1^3+c^3-6a_1b_1c=0\)；由 \((2'')\) 式可得 \(c\) 是偶数，可设 \(c=2c_1\)，这样 \(a,\allowbreak b,\allowbreak c\) 就有了公因子 2，这与它们互素矛盾。因此，从 (2) 可以推出 (3)。从 (3) 推出 (1) 是显然的。
+
+任取 \(\mathbb{Q}(\sqrt[3]{2})\) 中的非零数 \(a+b\sqrt[3]{2}+c\sqrt[3]{4}\)，由上述充要条件以及公式可得
+\[
+\begin{aligned}
+&(a+b\sqrt[3]{2}+c\sqrt[3]{4})\bigl((a^2-2bc)+(2c^2-ab)\sqrt[3]{2}+(b^2-ac)\sqrt[3]{4}\bigr)\\
+&\qquad=a^3+2b^3+4c^3-6abc\ne0,
+\end{aligned}
+\]
+从而 \((a^2-2bc)+(2c^2-ab)\sqrt[3]{2}+(b^2-ac)\sqrt[3]{4}\ne0\)。将倒数 \(\dfrac1{(a+b\sqrt[3]{2}+c\sqrt[3]{4})}\) 的分子分母同时乘以非零数 \((a^2-2bc)+(2c^2-ab)\sqrt[3]{2}+(b^2-ac)\sqrt[3]{4}\) 进行化简，可得
+\[
+\frac1{a+b\sqrt[3]{2}+c\sqrt[3]{4}}
+=\frac{(a^2-2bc)+(2c^2-ab)\sqrt[3]{2}+(b^2-ac)\sqrt[3]{4}}{a^3+2b^3+4c^3-6abc}\in \mathbb{Q}(\sqrt[3]{2}).
+\]
+这就证明了 \(\mathbb{Q}(\sqrt[3]{2})\) 是一个数域。因为 \(\mathbb{Q}\subseteq \mathbb{Q}(\sqrt[3]{2})\)，故由\hyperref[ex:3.22]{例 3.22} 可知，\(\mathbb{Q}(\sqrt[3]{2})\) 是有理数域上的线性空间。
+%% PDF 149 / 原印 139
+由 \(\mathbb{Q}(\sqrt[3]{2})\) 的定义可知，\(\mathbb{Q}(\sqrt[3]{2})\) 中每个数都是 \(1,\allowbreak \sqrt[3]{2},\allowbreak \sqrt[3]{4}\) 的 \(\mathbb{Q}\)-线性组合；又由上述充要条件可知，\(1,\allowbreak \sqrt[3]{2},\allowbreak \sqrt[3]{4}\) 是 \(\mathbb{Q}\)-线性无关的。因此，\(\{1,\allowbreak \sqrt[3]{2},\allowbreak \sqrt[3]{4}\}\) 是 \(\mathbb{Q}(\sqrt[3]{2})\) 的一组基。特别地，\(\dim_{\mathbb{Q}}\mathbb{Q}(\sqrt[3]{2})=3\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.32}{ex:3.32}
+设 \(\mathbb K_1,\allowbreak \mathbb K_2,\allowbreak \mathbb K_3\) 是数域且 \(\mathbb K_1\subseteq\mathbb K_2\subseteq\mathbb K_3\)。若将 \(\mathbb K_2\) 看成是 \(\mathbb K_1\) 上的线性空间，其维数为 \(m\)，又将 \(\mathbb K_3\) 看成是 \(\mathbb K_2\) 上的线性空间，其维数为 \(n\)，求证：如将 \(\mathbb K_3\) 看成是 \(\mathbb K_1\) 上的线性空间，则其维数为 \(mn\)。
+
+\par\textbf{证明}\enspace \(\mathbb K_2\) 作为 \(\mathbb K_1\) 上的线性空间，取其一组基为 \(\{\alpha_1,\allowbreak \alpha_2,\allowbreak \cdots,\allowbreak \alpha_m\}\)；\(\mathbb K_3\) 作为 \(\mathbb K_2\) 上的线性空间，取其一组基为 \(\{\beta_1,\allowbreak \beta_2,\allowbreak \cdots,\allowbreak \beta_n\}\)。注意到 \(\alpha_i,\allowbreak \beta_j\) 都是数，现在我们断言：\(\mathbb K_3\) 作为 \(\mathbb K_1\) 上的线性空间，\(\{\alpha_i\beta_j\ (1\le i\le m,\allowbreak \,1\le j\le n)\}\) 恰为其一组基。
+
+一方面，对 \(\mathbb K_3\) 中任一数 \(a\)，存在 \(\mathbb K_2\) 中的数 \(b_1,\allowbreak b_2,\allowbreak \cdots,\allowbreak b_n\)，使得
+\[
+a=b_1\beta_1+b_2\beta_2+\cdots+b_n\beta_n.
+\]
+又对 \(b_j\in\mathbb K_2\)，存在 \(\mathbb K_1\) 中的数 \(c_{1j},\allowbreak c_{2j},\allowbreak \cdots,\allowbreak c_{mj}\)，使得
+\[
+b_j=c_{1j}\alpha_1+c_{2j}\alpha_2+\cdots+c_{mj}\alpha_m,\quad 1\le j\le n.
+\]
+将上述两式进行整理，可得
+\[
+a=\sum_{j=1}^n b_j\beta_j
+=\sum_{j=1}^n\Bigl(\sum_{i=1}^m c_{ij}\alpha_i\Bigr)\beta_j
+=\sum_{j=1}^n\sum_{i=1}^m c_{ij}\alpha_i\beta_j,
+\]
+即 \(\mathbb K_3\) 中任一数均可由 \(\{\alpha_i\beta_j\ (1\le i\le m,\allowbreak \,1\le j\le n)\}\) 线性表示。
+
+另一方面，设有 \(\mathbb K_1\) 中的数 \(k_{ij}\ (1\le i\le m,\allowbreak \,1\le j\le n)\)，使得
+\[
+\sum_{j=1}^n\sum_{i=1}^m k_{ij}\alpha_i\beta_j=0,
+\]
+则经过变形可得
+\[
+\sum_{j=1}^n\Bigl(\sum_{i=1}^m k_{ij}\alpha_i\Bigr)\beta_j=0.
+\]
+注意到 \(\displaystyle\sum_{i=1}^m k_{ij}\alpha_i\in\mathbb K_2\) 且 \(\beta_1,\allowbreak \beta_2,\allowbreak \cdots,\allowbreak \beta_n\) 是 \(\mathbb K_3/\mathbb K_2\) 的一组基，故有 \(\displaystyle\sum_{i=1}^m k_{ij}\alpha_i=0\ (1\le j\le n)\)。又因为 \(\{\alpha_1,\allowbreak \alpha_2,\allowbreak \cdots,\allowbreak \alpha_m\}\) 是 \(\mathbb K_2/\mathbb K_1\) 的一组基，故有 \(k_{ij}=0\ (1\le i\le m,\allowbreak \,1\le j\le n)\)，即 \(\{\alpha_i\beta_j\ (1\le i\le m,\allowbreak \,1\le j\le n)\}\) 是 \(\mathbb K_1\)-线性无关的。
+
+综上所述，\(\{\alpha_i\beta_j\ (1\le i\le m,\allowbreak \,1\le j\le n)\}\) 是 \(\mathbb K_3/\mathbb K_1\) 的一组基，特别地，\linebreak \(\dim_{\mathbb K_1}\mathbb K_3=mn=\dim_{\mathbb K_1}\mathbb K_2\cdot\dim_{\mathbb K_2}\mathbb K_3\)。 \(\mdlgwhtsquare\)
+
+%% PDF 150 / 原印 140
+\par\textbf{注}\enspace 设 \(\mathbb{F}\subseteq\mathbb K\) 为数域，\(\mathbb K\) 作为 \(\mathbb{F}\) 上的线性空间，一组基为 \(\{\alpha_1,\allowbreak \alpha_2,\allowbreak \cdots,\allowbreak \alpha_m\}\)；设 \(V\) 为 \(\mathbb K\) 上的 \(n\) 维线性空间，一组基为 \(\{e_1,\allowbreak e_2,\allowbreak \cdots,\allowbreak e_n\}\)。由与例 3.32 完全类似的证明可知，\(V\) 是 \(\mathbb{F}\) 上的 \(mn\) 维线性空间，一组基可选择为 \(\{\alpha_i e_j\ (1\le i\le m,\allowbreak \,1\le j\le n)\}\)。
+
+\BookEntry{例 3.33}{ex:3.33}
+证明下列线性空间是实数域上的无限维线性空间：
+\par (1) 实数域 \(\mathbb{R}\) 上的连续函数全体构成的线性空间 \(C(\mathbb{R})\)（见\hyperref[ex:3.22]{例 3.22} (5)）；
+\par (2) 以 \(0\) 为极限的实数数列全体构成的线性空间 \(V=\bigl\{\{a_n\}\mid \displaystyle\lim_{n\to\infty}a_n=0\bigr\}\)（见\hyperref[ex:3.23]{例 3.23} (4)）。
+
+\par\textbf{证明}\enspace 我们用反证法来证明。
+\par (1) 若 \(C(\mathbb{R})\) 是有限维线性空间，则可取到正整数 \(k>\dim C(\mathbb{R})\)。然而由\hyperref[ex:3.14]{例 3.14} 可知 \(\sin x,\allowbreak \sin 2x,\allowbreak \cdots,\allowbreak \sin kx\) 是 \(\mathbb{R}\)-线性无关的，矛盾。
+\par (2) 若 \(V\) 是有限维线性空间，则可取到正整数 \(k>\dim V\)。构造 \(V\) 中 \(k\) 个数列：
+\[
+\Bigl\{a_n^{(1)}=\frac1n\Bigr\},\
+\Bigl\{a_n^{(2)}=\frac1{n^2}\Bigr\},\ \cdots,\
+\Bigl\{a_n^{(k)}=\frac1{n^k}\Bigr\}.
+\]
+设有实数 \(c_1,\allowbreak c_2,\allowbreak \cdots,\allowbreak c_k\)，使得
+\[
+c_1\{a_n^{(1)}\}+c_2\{a_n^{(2)}\}+\cdots+c_k\{a_n^{(k)}\}=\{0\},
+\]
+则对于任意的正整数 \(n\)，成立
+\[
+\frac{c_1}n+\frac{c_2}{n^2}+\cdots+\frac{c_k}{n^k}=0.
+\]
+任取 \(k\) 个不同的正整数代入上式，并利用 Vandermonde 行列式即得 \(c_1=c_2=\cdots=c_k=0\)，从而上述 \(k\) 个数列线性无关，矛盾。 \(\mdlgwhtsquare\)
+
+事实上，对于无限维线性空间也可以定义基的概念。首先，需要适当地修改线性无关和线性表示的定义。
+
+\par\textbf{定义}\enspace 设 \(B=\{e_i\}_{i\in I}\) 为线性空间 \(V\) 中的向量族，若 \(B\) 中任意有限个向量都线性无关，则称向量族 \(B\) 线性无关；若向量 \(\symbfit{\alpha}\) 可表示为 \(B\) 中有限个向量的线性组合，则称 \(\symbfit{\alpha}\) 可被向量族 \(B\) 线性表示。若线性空间 \(V\) 中存在线性无关的向量族 \(B\)，使得 \(V=L(B)\)，即 \(V\) 中任一向量都可被 \(B\) 线性表示，则称向量族 \(B\) 是 \(V\) 的一组基。
+
+然后，再利用选择公理或 Zorn 引理就可以证明任意线性空间中基的存在性了。
+
+由于高等代数主要研究有限维线性空间理论，故我们不对上述内容做进一步的展开，有兴趣的读者可以参考相关的教材。虽然如此，在本书中我们还是会适当地强调有限维线性空间和无限维线性空间在某些性质上的巨大差异，这些讨论将为我们学习后续专业课程提供几何上的想象和例证。

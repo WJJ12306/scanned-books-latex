@@ -1,0 +1,112 @@
+%% 来源：PDF 202 / 原印 192
+\chapter{线性映射}
+\section{基本概念}
+\subsection{线性映射及运算}
+
+\ItemHeading{1. 定义}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 到 \(U\) 的映射，如果 \(\varphi\) 适合下列条件：
+
+(1) \(\varphi(\symbfit{\alpha}+\symbfit{\beta})=\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta}),\allowbreak \ \symbfit{\alpha},\allowbreak \symbfit{\beta}\in V\)；
+
+(2) \(\varphi(k\symbfit{\alpha})=k\varphi(\symbfit{\alpha}),\allowbreak \ \symbfit{\alpha}\in V,\allowbreak \ k\in\mathbb{F}\)，
+
+\noindent 则称 \(\varphi\) 是向量空间 \(V\) 到 \(U\) 的线性映射。若 \(\varphi\) 是单映射，则称之为单线性映射；若 \(\varphi\) 是满映射，则称之为满线性映射；若 \(\varphi\) 既满又单（即一一对应），则称之为线性同构。
+
+同一向量空间 \(V\) 上的线性映射称为 \(V\) 上的线性变换。
+
+\ItemHeading{2. 线性映射的运算}
+设 \(\varphi\) 和 \(\psi\) 是 \(V\to U\) 的线性映射，定义它们的加法和数乘如下：
+
+(1) \((\varphi+\psi)(\symbfit{\alpha})=\varphi(\symbfit{\alpha})+\psi(\symbfit{\alpha})\)；
+
+(2) \((k\varphi)(\symbfit{\alpha})=k\varphi(\symbfit{\alpha})\)，
+
+\noindent 则 \(\varphi+\psi,k\varphi\) 都是 \(V\to U\) 的线性映射。若记 \(\mathcal{L}(V,U)\) 为 \(V\) 到 \(U\) 的线性映射全体组成的集合，则 \(\mathcal{L}(V,U)\) 也是 \(\mathbb{F}\) 上的向量空间。
+
+\(V\) 上的全体线性变换记为 \(\mathcal{L}(V)\)，在 \(\mathcal{L}(V)\) 上定义线性变换的乘法为映射的复合，即
+\[
+(\varphi\psi)(\symbfit{\alpha})=\varphi(\psi(\symbfit{\alpha})).
+\]
+在此乘法下，\(\mathcal{L}(V)\) 成为 \(\mathbb{F}\)-代数。
+
+%% 来源：PDF 203 / 原印 193
+\subsection{线性映射与矩阵}
+\ItemHeading{1. 线性映射的表示矩阵}
+设 \(\varphi\) 是 \(V\to U\) 的线性映射，分别取 \(V\) 和 \(U\) 的基如下：
+\[
+V:\ \symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n;\quad U:\ \symbfit{f}_1,\symbfit{f}_2,\cdots,\symbfit{f}_m.
+\]
+假设有
+\[
+\begin{cases}
+\varphi(\symbfit{e}_1)=a_{11}\symbfit{f}_1+a_{21}\symbfit{f}_2+\cdots+a_{m1}\symbfit{f}_m,\\
+\varphi(\symbfit{e}_2)=a_{12}\symbfit{f}_1+a_{22}\symbfit{f}_2+\cdots+a_{m2}\symbfit{f}_m,\\
+\hphantom{\varphi(\symbfit{e}_1)=}\cdots\cdots\cdots\cdots\\
+\varphi(\symbfit{e}_n)=a_{1n}\symbfit{f}_1+a_{2n}\symbfit{f}_2+\cdots+a_{mn}\symbfit{f}_m,
+\end{cases}
+\]
+则矩阵
+\[
+\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix}
+\]
+称为线性映射 \(\varphi\) 在给定基下的表示矩阵。
+
+注\quad 若 \(\varphi\) 是向量空间 \(V\) 上的线性变换，则取 \(V\) 的一组基，而不取两组基。
+
+\ItemHeading{2. 线性映射及其表示矩阵的关系}
+取定基以后，数域 \(\mathbb{F}\) 上 \(n\) 维向量空间 \(V\) 到 \(m\) 维向量空间 \(U\) 的线性映射集合与数域 \(\mathbb{F}\) 上 \(m\times n\) 矩阵集合之间存在一个一一对应，即将线性映射 \(\varphi\) 映为它在取定基下的表示矩阵。这个一一对应还是一个线性同构。对向量空间 \(V\) 上的线性变换，这个一一对应还保持乘法，即将线性变换的乘法映为相应表示矩阵的乘法。
+
+\ItemHeading{3. 定义}
+设 \(\symbfit{A},\symbfit{B}\) 是数域 \(\mathbb{F}\) 上的 \(n\) 阶矩阵，若存在数域 \(\mathbb{F}\) 上的可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{B}=\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)，则称矩阵 \(\symbfit{A}\) 和 \(\symbfit{B}\) 相似。
+
+\ItemHeading{4. 定理}
+设 \(V\) 是数域 \(\mathbb{F}\) 上的 \(n\) 维向量空间，\(\varphi\) 是 \(V\) 上的线性变换，\(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 和 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 是 \(V\) 的两组基，从第一组基到第二组基的过渡矩阵为 \(\symbfit{P}\)。假设 \(\varphi\) 在
+%% 来源：PDF 204 / 原印 194
+第一组基下的表示矩阵为 \(\symbfit{A}\)，在第二组基下的表示矩阵为 \(\symbfit{B}\)，则 \(\symbfit{B}=\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)，即向量空间上同一个线性变换在不同基下的表示矩阵必相似。
+
+\subsection{\ziju{0.65}像与核}
+\ItemHeading{1. 定义}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 到 \(U\) 的线性映射，\(\varphi\) 的全体像元素构成 \(U\) 的子空间，称为 \(\varphi\) 的像空间，记为 \(\operatorname{Im}\varphi\)。像空间的维数称为 \(\varphi\) 的秩。\(V\) 中在 \(\varphi\) 下映射为零向量的全体向量构成 \(V\) 的子空间，称为 \(\varphi\) 的核空间，记为 \(\operatorname{Ker}\varphi\)。核空间的维数称为 \(\varphi\) 的零度。
+
+\ItemHeading{2. 定理}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 到 \(U\) 的线性映射，\(\symbfit{A}\) 是 \(\varphi\) 在任意给定基下的表示矩阵，则 \(\varphi\) 的秩等于 \(\symbfit{A}\) 的秩，\(\varphi\) 的零度等于 \(V\) 的维数减去 \(\symbfit{A}\) 的秩。
+
+\ItemHeading{3. 定理（线性映射维数公式）}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 到 \(U\) 的线性映射，则
+\[
+\dim\operatorname{Im}\varphi+\dim\operatorname{Ker}\varphi=\dim V.
+\]
+
+\ItemHeading{4. 推论}
+\(n\) 维向量空间 \(V\) 上的线性变换 \(\varphi\) 是可逆变换的充要条件是，它在 \(V\) 的任意一组基下的表示矩阵是可逆矩阵。
+
+\ItemHeading{5. 推论}
+\(n\) 维向量空间 \(V\) 上的线性变换 \(\varphi\) 是可逆变换的充要条件是，它是单映射或它是满映射。
+
+\subsection{\ziju{0.65}不变子空间}
+\ItemHeading{1. 定义}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 上的线性变换，\(W\) 是 \(V\) 的子空间，若 \(W\) 适合条件 \(\varphi(W)\subseteq W\)，则称 \(W\) 是 \(\varphi\) 的不变子空间。
+
+%% 来源：PDF 205 / 原印 195
+\ItemHeading{2. 定理}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 上的线性变换，\(W\) 是 \(\varphi\) 的不变子空间。若取 \(W\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_r\}\)，再扩张为 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_r,\allowbreak \symbfit{e}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)，则 \(\varphi\) 在这组基下的表示矩阵具有下列分块上三角矩阵的形状：
+\[
+\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{O}&\symbfit{A}_{22}\end{pmatrix},
+\]
+其中 \(\symbfit{A}_{11}\) 是一个 \(r\) 阶矩阵。
+
+\ItemHeading{3. 推论}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 上的线性变换，\(V_1,V_2,\cdots,V_m\) 是 \(\varphi\) 的不变子空间且 \(V=V_1\oplus V_2\oplus\cdots\oplus V_m\)。若取 \(V_i\) 的基拼成 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)，则 \(\varphi\) 在这组基下的表示矩阵具有下列分块对角矩阵的形状：
+\[
+\begin{pmatrix}
+\symbfit{A}_{11}&&&\\
+&\symbfit{A}_{22}&&\\
+&&\ddots&\\
+&&&\symbfit{A}_{mm}
+\end{pmatrix}.
+\]

@@ -1,0 +1,193 @@
+% PDF 374 / 原印 364，自 §7.3 标题起
+\section{有理标准型的几何与应用}
+有理标准型是利用不变因子组构造的相似标准型。从因式分解的层面上看，不变因子组并非是最简单的相似关系全系不变量，从而有理标准型也并非是最简单的相似标准型，比如 Frobenius 块有时比较大等。然而有理标准型在任意的数域 $\mathbb K$ 上均存在，因此具有广泛的用途。本节将从有理标准型的几何意义以及有理标准型在矩阵理论中的应用这两个方面进行阐述。
+
+\ItemHeading{1. 有理标准型的几何意义}
+\textbf{定义}\quad 设 $V$ 是数域 $\mathbb K$ 上的 $n$ 维线性空间，$\varphi$ 是 $V$ 上的线性变换。设 $\symbf{0}\ne\symbfit{\alpha}\in V$，则 $U=L(\symbfit{\alpha},\varphi(\symbfit{\alpha}),\varphi^2(\symbfit{\alpha}),\cdots)$ 称为 $V$ 的循环子空间，记为 $U=C(\varphi,\symbfit{\alpha})$，$\symbfit{\alpha}$ 称为 $U$ 的循环向量。显然，循环子空间 $U$ 是 $V$ 的 $\varphi$-不变子空间，并且是包含 $\symbfit{\alpha}$ 的最小 $\varphi$-不变子空间。若 $U=V$，则称 $V$ 为循环空间。
+
+\BookEntry{例 7.12}{ex:7.12}
+设 $U=C(\varphi,\symbfit{\alpha})$ 为循环子空间，若 $\dim U=r$，求证：\allowbreak $\{\symbfit{\alpha},\allowbreak\varphi(\symbfit{\alpha}),\allowbreak\cdots,\allowbreak\varphi^{r-1}(\symbfit{\alpha})\}$ 是 $U$ 的一组基。
+
+% PDF 375 / 原印 365
+\par\indent 证明\enspace 设 $m=\max\{k\in\mathbb Z^+\mid \symbfit{\alpha},\varphi(\symbfit{\alpha}),\cdots,\varphi^{k-1}(\symbfit{\alpha})\text{ 线性无关}\}$，则由\hyperref[ex:3.8]{例 3.8} 和数学归纳法容易验证：对任意的 $k\ge m$，$\varphi^k(\symbfit{\alpha})$ 都是 $\symbfit{\alpha},\varphi(\symbfit{\alpha}),\cdots,\varphi^{m-1}(\symbfit{\alpha})$ 的线性组合，于是 $\{\symbfit{\alpha},\varphi(\symbfit{\alpha}),\cdots,\varphi^{m-1}(\symbfit{\alpha})\}$ 是 $U$ 的一组基，从而 $m=\dim U=r$。$\mdlgwhtsquare$
+
+\BookEntry{例 7.13}{ex:7.13}
+设 $U$ 是 $V$ 的 $\varphi$-不变子空间，求证：$U$ 为循环子空间的充要条件是 $\varphi|_U$ 在 $U$ 的某组基下的表示矩阵为某个首一多项式的友阵。
+
+\par\indent 证明\enspace 先证充分性。设 $\varphi|_U$ 在 $U$ 的一组基 $\{\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_r\}$ 下的表示矩阵是友阵 $\symbfit{C}(d(\lambda))$，其中 $d(\lambda)=\lambda^r+a_1\lambda^{r-1}+\cdots+a_{r-1}\lambda+a_r$，则由友阵的定义（\hyperref[ex:2.3]{例 2.3}）可知 $\varphi(\symbfit e_i)=\symbfit e_{i+1}$（$1\le i\le r-1$），$\varphi(\symbfit e_r)=-\sum\limits_{i=1}^r a_{r-i+1}\symbfit e_i$。因此 $\symbfit e_i=\varphi^{i-1}(\symbfit e_1)$（$2\le i\le r$），$U=L(\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_r)=C(\varphi,\symbfit e_1)$ 为循环子空间。
+
+再证必要性。设 $U=C(\varphi,\symbfit{\alpha})$ 是 $r$ 维循环子空间，则由\hyperref[ex:7.12]{例 7.12} 可知，\allowbreak $\{\symbfit{\alpha},\allowbreak\varphi(\symbfit{\alpha}),\allowbreak\cdots,\allowbreak\varphi^{r-1}(\symbfit{\alpha})\}$ 是 $U$ 的一组基。设
+\[
+\varphi^r(\symbfit{\alpha})=-a_r\symbfit{\alpha}-a_{r-1}\varphi(\symbfit{\alpha})-\cdots-a_1\varphi^{r-1}(\symbfit{\alpha}),
+\]
+令 $d(\lambda)=\lambda^r+a_1\lambda^{r-1}+\cdots+a_{r-1}\lambda+a_r$，容易验证：$\varphi|_U$ 在基 $\{\symbfit{\alpha},\allowbreak\varphi(\symbfit{\alpha}),\allowbreak\cdots,\allowbreak\varphi^{r-1}(\symbfit{\alpha})\}$ 下的表示矩阵就是友阵 $\symbfit{C}(d(\lambda))$。$\mdlgwhtsquare$
+
+一般地，设线性变换 $\varphi$ 的不变因子组是 $1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda)$，其中 $d_i(\lambda)$ 是非常数首一多项式，$d_i(\lambda)\mid d_{i+1}(\lambda)$（$1\le i\le k-1$），则由有理标准型理论可知，存在 $V$ 的一组基，使得 $\varphi$ 在这组基下的表示矩阵为
+\[
+\symbfit{C}=\operatorname{diag}\{\symbfit{C}(d_1(\lambda)),\symbfit{C}(d_2(\lambda)),\cdots,\symbfit{C}(d_k(\lambda))\}.
+\]
+结合例 7.13 的讨论可知，此时 $V$ 有一个循环子空间的直和分解：
+\begin{equation}\label{eq:7.6}
+V=C(\varphi,\symbfit{\alpha}_1)\oplus C(\varphi,\symbfit{\alpha}_2)\oplus\cdots\oplus C(\varphi,\symbfit{\alpha}_k),
+\end{equation}
+使得 $\varphi|_{C(\varphi,\symbfit{\alpha}_i)}$ 在基 $\{\symbfit{\alpha}_i,\varphi(\symbfit{\alpha}_i),\cdots,\varphi^{r_i-1}(\symbfit{\alpha}_i)\}$ 下的表示矩阵就是友阵 $\symbfit{C}(d_i(\lambda))$，其中 $r_i=\dim C(\varphi,\symbfit{\alpha}_i)$。线性变换 $\varphi$ 的有理标准型诱导的 $V$ 的上述循环子空间直和分解 \eqref{eq:7.6} 就是有理标准型的几何意义。
+
+下面依次给出上述几何意义的一些应用，首先是循环空间的刻画。
+
+\BookEntry{例 7.14}{ex:7.14}
+设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，$\varphi$ 的特征多项式和极小多项式分别为 $f(\lambda)$ 和 $m(\lambda)$，证明以下 4 个结论等价：
+
+(1) $\varphi$ 的行列式因子组或不变因子组为 $1,\cdots,1,f(\lambda)$；
+
+(2) $\varphi$ 的初等因子组为 $P_1(\lambda)^{r_1},P_2(\lambda)^{r_2},\cdots,P_k(\lambda)^{r_k}$，其中 $P_i(\lambda)$ 是 $\mathbb K$ 上互异的首一不可约多项式，$r_i\ge1$，$1\le i\le k$；
+% PDF 376 / 原印 366
+
+(3) $\varphi$ 的极小多项式 $m(\lambda)$ 等于特征多项式 $f(\lambda)$；
+
+(4) $V$ 是关于线性变换 $\varphi$ 的循环空间。
+
+\par\indent 证明\enspace (1) $\Leftrightarrow$ (2)：由不变因子和初等因子之间的相互转换即得。
+
+(1) $\Leftrightarrow$ (3)：由极小多项式等于最大的不变因子，以及所有不变因子的乘积等于特征多项式即得。
+
+(1) $\Leftrightarrow$ (4)：若 $V$ 是循环空间，则由\hyperref[ex:7.13]{例 7.13} 可知，$\varphi$ 在某组基下的表示矩阵是友阵 $\symbfit{C}(g(\lambda))$，再由友阵的性质可知，$\varphi$ 的行列式因子组和不变因子组均为 $1,\cdots,1,g(\lambda)=f(\lambda)$。若 $\varphi$ 的不变因子组为 $1,\cdots,1,f(\lambda)$，则由有理标准型的几何意义可知，$V$ 是循环空间。$\mdlgwhtsquare$
+
+在 \S~7.4 中，我们可以看到循环空间是一类具有良好几何性质的空间。下面是循环空间的两个典型例子。
+
+\BookEntry{例 7.15}{ex:7.15}
+设 $n$ 阶矩阵 $\symbfit{A}$ 有 $n$ 个不同的特征值，求证：$\symbfit{A}$ 的特征多项式和极小多项式相等。
+
+\par\indent 证法 1\enspace 设 $\symbfit{A}$ 的 $n$ 个不同的特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_n$，则由\hyperref[ex:6.80]{例 6.80} 可知，特征多项式 $f(\lambda)$ 和极小多项式 $m(\lambda)$ 有相同的根（不计重数），因此 $f(\lambda)=m(\lambda)=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n)$。
+
+\par\indent 证法 2\enspace 由于 $\symbfit{A}$ 有 $n$ 个不同的特征值，故 $\symbfit{A}$ 相似于对角矩阵。又因为相似矩阵有相同的特征多项式和极小多项式，所以只要对对角矩阵证明此结论即可。设 $\symbfit{A}=\operatorname{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$，则 $\lambda\symbfit{I}_n-\symbfit{A}=\operatorname{diag}\{\lambda-\lambda_1,\lambda-\lambda_2,\cdots,\lambda-\lambda_n\}$，这是一个主对角元素两两互素的对角矩阵，由\hyperref[ex:7.9]{例 7.9} 以及数学归纳法可知其法式为 $\operatorname{diag}\{1,\cdots,1,(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n)\}$。因此，$\symbfit{A}$ 的特征多项式和极小多项式相等。$\mdlgwhtsquare$
+
+\par\indent 注\enspace 设特征值 $\lambda_i$ 对应的特征向量为 $\symbfit{\alpha}_i$，则 $\{\symbfit{\alpha}_1,\cdots,\symbfit{\alpha}_n\}$ 为 $\mathbb C^n$ 的一组基。我们断言：$\symbfit{\alpha}=\symbfit{\alpha}_1+\cdots+\symbfit{\alpha}_n$ 是 $\symbfit{A}$ 的循环空间 $\mathbb C^n$ 的循环向量。事实上，由 $\symbfit{A}^k\symbfit{\alpha}=\lambda_1^k\symbfit{\alpha}_1+\cdots+\lambda_n^k\symbfit{\alpha}_n$，利用 Vandermonde 行列式容易证明 $\{\symbfit{\alpha},\symbfit{A}\symbfit{\alpha},\cdots,\symbfit{A}^{n-1}\symbfit{\alpha}\}$ 是 $\mathbb C^n$ 的一组基，从而 $\mathbb C^n=L(\symbfit{\alpha},\symbfit{A}\symbfit{\alpha},\cdots,\symbfit{A}^{n-1}\symbfit{\alpha})=C(\symbfit{A},\symbfit{\alpha})$ 为循环空间，$\symbfit{\alpha}$ 是循环向量。
+
+\BookEntry{例 7.16}{ex:7.16}
+设数域 $\mathbb K$ 上的 $n$ 阶矩阵 $\symbfit{A}$ 的特征多项式 $f(\lambda)=P_1(\lambda)P_2(\lambda)\cdots P_k(\lambda)$，其中 $P_i(\lambda)$（$1\le i\le k$）是 $\mathbb K$ 上互异的首一不可约多项式。求证：$\symbfit{A}$ 的有理标准型只有一个 Frobenius 块，并且 $\symbfit{A}$ 在复数域上可对角化。
+
+\par\indent 证明\enspace 设 $\symbfit{A}$ 的不变因子组为 $d_1(\lambda),d_2(\lambda),\cdots,d_n(\lambda)$，则有
+\[
+f(\lambda)=P_1(\lambda)P_2(\lambda)\cdots P_k(\lambda)=d_1(\lambda)d_2(\lambda)\cdots d_n(\lambda).
+\]
+% PDF 377 / 原印 367
+由于 $P_i(\lambda)$ 是不可约多项式，故存在某个 $j$，使得 $P_i(\lambda)\mid d_j(\lambda)$，从而 $P_i(\lambda)\mid d_n(\lambda)$（$1\le i\le k$）。由互素多项式的性质可知，$P_1(\lambda)P_2(\lambda)\cdots P_k(\lambda)\mid d_n(\lambda)$，因此只能是 $d_1(\lambda)=\cdots=d_{n-1}(\lambda)=1$，$d_n(\lambda)=f(\lambda)$，从而 $\symbfit{A}$ 的有理标准型只有一个 Frobenius 块。由于特征多项式 $f(\lambda)=P_1(\lambda)P_2(\lambda)\cdots P_k(\lambda)$ 在 $\mathbb K$ 上无重因式，故 $(f(\lambda),f'(\lambda))=1$，从而 $f(\lambda)$ 在复数域上无重根，即 $\symbfit{A}$ 有 $n$ 个不同的特征值，于是 $\symbfit{A}$ 在复数域上可对角化。$\mdlgwhtsquare$
+
+\par\indent 注\enspace 我们也可以利用\hyperref[ex:7.14]{例 7.14} 和初等因子证明第一个结论。若利用不变因子在基域扩张下的不变性，则第一个结论也可由\hyperref[ex:7.15]{例 7.15} 得到。若设 $\symbfit{\alpha}_i$ 为线性方程组 $P_i(\symbfit{A})\symbfit x=\symbf 0$ 的非零解，则 $\symbfit{\alpha}=\symbfit{\alpha}_1+\cdots+\symbfit{\alpha}_k$ 是 $\symbfit{A}$ 的循环空间 $\mathbb K^n$ 的循环向量。这些结论的证明细节留给读者完成。
+
+下面我们再给出有理标准型几何意义的 3 个应用，分别是特征多项式是不可约多项式的刻画，极小多项式是不可约多项式的刻画，以及基于初等因子组的有理标准型。
+
+\BookEntry{例 7.17}{ex:7.17}
+设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，$\varphi$ 的特征多项式为 $f(\lambda)$，证明以下 3 个结论等价：
+
+(1) $V$ 只有平凡的 $\varphi$-不变子空间；
+
+(2) $V$ 中任一非零向量都是循环向量，使 $V$ 成为循环空间；
+
+(3) $f(\lambda)$ 是 $\mathbb K$ 上的不可约多项式。
+
+\par\indent 证明\enspace (1) $\Rightarrow$ (2)：任取 $V$ 中非零向量 $\symbfit{\alpha}$，则循环子空间 $C(\varphi,\symbfit{\alpha})$ 是非零 $\varphi$-不变子空间。由于 $V$ 只有平凡的 $\varphi$-不变子空间，故 $C(\varphi,\symbfit{\alpha})=V$，即 $V$ 中任一非零向量都是循环向量，使 $V$ 成为循环空间。
+
+(2) $\Rightarrow$ (3)：用反证法，假设 $f(\lambda)=g(\lambda)h(\lambda)$，其中 $g(\lambda),h(\lambda)$ 是 $\mathbb K$ 上次数小于 $n$ 的首一多项式。由 Cayley-Hamilton 定理可知 $\symbf 0=f(\varphi)=g(\varphi)h(\varphi)$，故 $g(\varphi),h(\varphi)$ 中至少有一个是奇异线性变换，不妨设为 $g(\varphi)$，于是 $\operatorname{Ker}g(\varphi)\ne0$。任取 $\operatorname{Ker}g(\varphi)$ 中的非零向量 $\symbfit{\alpha}$，设 $\deg g(\lambda)=r$，则 $C(\varphi,\symbfit{\alpha})=L(\symbfit{\alpha},\varphi(\symbfit{\alpha}),\cdots,\varphi^{r-1}(\symbfit{\alpha}))$，其维数 $\le r<n$，故 $C(\varphi,\symbfit{\alpha})\ne V$，这与 $V$ 中任一非零向量都是循环向量矛盾！
+
+(3) $\Rightarrow$ (1)：用反证法，假设存在非平凡的 $\varphi$-不变子空间 $U$，$\dim U=r$，则 $\varphi$ 在一组基下的表示矩阵为分块上三角矩阵 $\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}$，其中 $\symbfit{A}$ 是 $\varphi|_U$ 的表示矩阵。于是特征多项式
+\[
+f(\lambda)=|\lambda\symbfit{I}_V-\varphi|=|\lambda\symbfit{I}_n-\symbfit{M}|=|\lambda\symbfit{I}_r-\symbfit{A}|\cdot|\lambda\symbfit{I}_{n-r}-\symbfit{B}|
+\]
+是两个低次多项式的乘积，这与 $f(\lambda)$ 的不可约性矛盾！$\mdlgwhtsquare$
+
+% PDF 378 / 原印 368
+\BookEntry{例 7.18}{ex:7.18}
+设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，$\varphi$ 的极小多项式为 $m(\lambda)$。证明：$m(\lambda)$ 是 $\mathbb K$ 上的不可约多项式的充要条件是 $V$ 的任一非零 $\varphi$-不变子空间 $U$ 必为如下形式：
+\[
+U=C(\varphi,\symbfit{\alpha}_1)\oplus C(\varphi,\symbfit{\alpha}_2)\oplus\cdots\oplus C(\varphi,\symbfit{\alpha}_k),
+\]
+并且 $\varphi|_{C(\varphi,\symbfit{\alpha}_i)}$ 的极小多项式都是 $m(\lambda)$。此时，$\varphi|_U$ 的极小多项式也是 $m(\lambda)$。
+
+\par\indent 证明\enspace 必要性：设 $\varphi|_U$ 的极小多项式为 $n(\lambda)$，则 $m(\varphi|_U)=m(\varphi)|_U=\symbf 0$，从而 $n(\lambda)\mid m(\lambda)$。因为 $m(\lambda)$ 不可约，所以 $n(\lambda)=m(\lambda)$。又由于 $\varphi|_U$ 的所有不变因子都要整除 $m(\lambda)$ 且 $m(\lambda)$ 不可约，故所有的非常数不变因子都等于 $m(\lambda)$。最后，由有理标准型的几何意义即得 $U$ 的循环子空间直和分解。
+
+充分性：用反证法，设 $m(\lambda)=g(\lambda)h(\lambda)$，其中 $g(\lambda),h(\lambda)$ 是 $\mathbb K$ 上次数小于 $m(\lambda)$ 次数的首一多项式，则 $\symbf 0=m(\varphi)=g(\varphi)h(\varphi)$，故 $g(\varphi),h(\varphi)$ 中至少有一个是奇异线性变换，不妨设为 $g(\varphi)$，于是 $\operatorname{Ker}g(\varphi)\ne0$。任取 $\operatorname{Ker}g(\varphi)$ 中的非零向量 $\symbfit{\alpha}$，得到循环子空间 $U=C(\varphi,\symbfit{\alpha})$，由 $g(\varphi)(\symbfit{\alpha})=\symbf 0$ 容易验证 $g(\varphi|_U)=g(\varphi)|_U=\symbf 0$，于是 $\varphi|_U$ 的极小多项式整除 $g(\lambda)$，从而其次数 $\le\deg g(\lambda)<\deg m(\lambda)$，这与条件矛盾！$\mdlgwhtsquare$
+
+\BookEntry{例 7.19}{ex:7.19}
+设数域 $\mathbb K$ 上的 $n$ 阶矩阵 $\symbfit{A}$ 的初等因子组为 $P_1(\lambda)^{r_1},P_2(\lambda)^{r_2},\cdots,P_k(\lambda)^{r_k}$，证明：$\symbfit{A}$ 相似于分块对角矩阵
+\[
+\begin{aligned}
+\widetilde{\symbfit{F}}&=\operatorname{diag}\{\symbfit{F}(P_1(\lambda)^{r_1}),\symbfit{F}(P_2(\lambda)^{r_2}),\cdots,\symbfit{F}(P_k(\lambda)^{r_k})\},\\
+\widetilde{\symbfit{C}}&=\operatorname{diag}\{\symbfit{C}(P_1(\lambda)^{r_1}),\symbfit{C}(P_2(\lambda)^{r_2}),\cdots,\symbfit{C}(P_k(\lambda)^{r_k})\},
+\end{aligned}
+\]
+称为 $\symbfit{A}$ 的基于初等因子组的有理标准型。
+
+\par\indent 证明\enspace 由 Frobenius 块和友阵的性质可知，$\lambda\symbfit{I}_n-\widetilde{\symbfit{F}}$ 和 $\lambda\symbfit{I}_n-\widetilde{\symbfit{C}}$ 都相抵于
+\[
+\operatorname{diag}\{1,\cdots,1,P_1(\lambda)^{r_1};1,\cdots,1,P_2(\lambda)^{r_2};\cdots;1,\cdots,1,P_k(\lambda)^{r_k}\},
+\]
+再由\hyperref[ex:7.10]{例 7.10} 可知，$\widetilde{\symbfit{F}},\widetilde{\symbfit{C}}$ 与 $\symbfit{A}$ 有相同的初等因子组，从而它们相似。$\mdlgwhtsquare$
+
+\BookEntry{例 7.20}{ex:7.20}
+设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，$\varphi$ 的初等因子组为 $P_1(\lambda)^{r_1},P_2(\lambda)^{r_2},\cdots,P_k(\lambda)^{r_k}$。证明：存在 $\symbfit{\alpha}_1,\symbfit{\alpha}_2,\cdots,\symbfit{\alpha}_k\in V$，使得
+\[
+V=C(\varphi,\symbfit{\alpha}_1)\oplus C(\varphi,\symbfit{\alpha}_2)\oplus\cdots\oplus C(\varphi,\symbfit{\alpha}_k).
+\]
+\par\indent 证明\enspace 由\hyperref[ex:7.19]{例 7.19} 和\hyperref[ex:7.13]{例 7.13} 即得。$\mdlgwhtsquare$
+
+% PDF 379 / 原印 369
+\WhiteErrataSource{379}%
+\ItemHeading{2. 有理标准型在矩阵理论中的应用}
+不变因子组作为矩阵相似的全系不变量，蕴含了矩阵的众多信息，如特征多项式、极小多项式和矩阵的秩等。因此，有理标准型对于矩阵性质的研究有着重要的作用。
+
+\BookEntry{例 7.21}{ex:7.21}
+求证：存在 $n$ 阶实方阵 $\symbfit{A}$，满足 $\symbfit{A}^2+2\symbfit{A}+5\symbfit{I}_n=\symbfit{O}$ 的充要条件是 $n$ 为偶数。当 $n\ge4$ 时，验证满足上述条件的矩阵 $\symbfit{A}$ 有无限个不变子空间。
+
+\par\indent 证明\enspace 必要性：注意到 $\symbfit{A}$ 适合多项式 $g(\lambda)=\lambda^2+2\lambda+5$，故 $\symbfit{A}$ 的极小多项式 $m(\lambda)\mid g(\lambda)$，又因为 $g(\lambda)$ 在实数域上不可约，故只能是 $m(\lambda)=g(\lambda)$。同理可证 $\symbfit{A}$ 所有的非常数不变因子都等于 $g(\lambda)$，从而 $\symbfit{A}$ 的不变因子组为 $1,\cdots,1,\allowbreak g(\lambda),\cdots,g(\lambda)$（$k$ 个 $g(\lambda)$）。因此 $\symbfit{A}$ 的特征多项式 $f(\lambda)=g(\lambda)^k$，于是 $n=\deg f(\lambda)=2k$ 为偶数。
+
+充分性：设 $n=2k$ 为偶数，则由必要性的证明可知，$\symbfit{A}$ 的不变因子组为\allowbreak $1,\cdots,1,\allowbreak g(\lambda),\cdots,g(\lambda)$（$k$ 个 $g(\lambda)$）。可用有理标准型构造满足条件的矩阵：
+\[
+\symbfit{A}=\operatorname{diag}\left\{\begin{pmatrix}0&-5\\1&-2\end{pmatrix},\cdots,\begin{pmatrix}0&-5\\1&-2\end{pmatrix}\right\}\quad\text{（$k$ 个二阶方阵）}.
+\]
+当 \(n\ge4\) 时，任一满足题设的矩阵都与上面构造的矩阵具有相同的不变因子，故二者相似。相似所对应的可逆变换把不变子空间一一对应起来，只须对上面的矩阵验证。设 $\{\symbfit e_1,\symbfit e_2,\symbfit e_3,\symbfit e_4\}$ 是前 4 个标准单位列向量，则容易验证循环子空间 $\{C_l:=C(\symbfit{A},\symbfit e_1+l\symbfit e_3)=L(\symbfit e_1+l\symbfit e_3,\symbfit e_2+l\symbfit e_4),l\in\mathbb R\}$ 是两两互异的 $\symbfit{A}$-不变子空间，故 $\symbfit{A}$ 有无限个不变子空间。$\mdlgwhtsquare$
+
+\BookEntry{例 7.22}{ex:7.22}
+设 $\symbfit{A}$ 是数域 $\mathbb K$ 上的 $n$ 阶方阵，求证：$\symbfit{A}$ 的极小多项式的次数小于等于 $\operatorname r(\symbfit{A})+1$。
+
+\par\indent 证明\enspace 设 $\symbfit{A}$ 的不变因子组为 $1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda)$，则极小多项式\allowbreak $m(\lambda)=d_k(\lambda)$，$\symbfit{A}$ 相似于 $\symbfit{F}=\operatorname{diag}\{\symbfit{F}(d_1(\lambda)),\cdots,\symbfit{F}(d_k(\lambda))\}$。设 $\deg d_k(\lambda)=r$，若 $d_k(0)\ne0$，则 $\symbfit{F}(d_k(\lambda))$ 非异；若 $d_k(0)=0$，则 $\symbfit{F}(d_k(\lambda))$ 奇异且右上角的 $r-1$ 阶子式非零，从而秩为 $r-1$。因此，$\operatorname r(\symbfit{A})=\operatorname r(\symbfit{F})\ge\operatorname r(\symbfit{F}(d_k(\lambda)))\ge r-1=\deg d_k(\lambda)-1$。$\mdlgwhtsquare$
+
+\BookEntry{例 7.23}{ex:7.23}
+设数域 $\mathbb K$ 上的 $n$ 阶矩阵 $\symbfit{A}$ 的不变因子组是 $1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda)$，其中 $d_i(\lambda)$ 是非常数首一多项式，$d_i(\lambda)\mid d_{i+1}(\lambda)$（$1\le i\le k-1$）。求证：对 $\symbfit{A}$ 的任一特征值 $\lambda_0$，
+\[
+\operatorname r(\lambda_0\symbfit{I}_n-\symbfit{A})=n-\sum_{i=1}^k\delta_{d_i(\lambda_0),0},
+\]
+其中记号 $\delta_{a,b}$ 表示：若 $a=b$，取值为 1；若 $a\ne b$，取值为 0。
+
+\par\indent 证法 1\enspace 设 $\deg d_i(\lambda)=r_i$，则 $\symbfit{A}$ 相似于 $\symbfit{F}=\operatorname{diag}\{\symbfit{F}(d_1(\lambda)),\cdots,\symbfit{F}(d_k(\lambda))\}$，且 $|\lambda_0\symbfit{I}_{r_i}-\symbfit{F}(d_i(\lambda))|=d_i(\lambda_0)$。若 $d_i(\lambda_0)\ne0$，则 $\lambda_0\symbfit{I}_{r_i}-\symbfit{F}(d_i(\lambda))$ 非异；若 $d_i(\lambda_0)=0$，
+% PDF 380 / 原印 370
+则 $\lambda_0\symbfit{I}_{r_i}-\symbfit{F}(d_i(\lambda))$ 奇异且右上角的 $r_i-1$ 阶子式非零，从而秩为 $r_i-1$。因此，
+\[
+\begin{aligned}
+\operatorname r(\lambda_0\symbfit{I}_n-\symbfit{A})
+&=\operatorname r(\lambda_0\symbfit{I}_n-\symbfit{F})=\sum_{i=1}^k\operatorname r(\lambda_0\symbfit{I}_{r_i}-\symbfit{F}(d_i(\lambda)))\\
+&=\sum_{i=1}^k(r_i-\delta_{d_i(\lambda_0),0})=n-\sum_{i=1}^k\delta_{d_i(\lambda_0),0}.
+\end{aligned}
+\]
+
+\par\indent 证法 2\enspace 由已知存在可逆 $\lambda$-矩阵 $\symbfit{P}(\lambda),\symbfit{Q}(\lambda)$，使得
+\[
+\symbfit{P}(\lambda)(\lambda\symbfit{I}_n-\symbfit{A})\symbfit{Q}(\lambda)=\operatorname{diag}\{1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda)\}.
+\]
+在上式中令 $\lambda=\lambda_0$，注意到 $\symbfit{P}(\lambda_0),\symbfit{Q}(\lambda_0)$ 是 $\mathbb K$ 上的可逆矩阵，故 $\lambda_0\symbfit{I}_n-\symbfit{A}$ 相抵于 $\operatorname{diag}\{1,\cdots,1,d_1(\lambda_0),\cdots,d_k(\lambda_0)\}$，于是 $\operatorname r(\lambda_0\symbfit{I}_n-\symbfit{A})$ 等于 $n$ 减去等于零的 $d_i(\lambda_0)$ 的个数，从而结论得证。$\mdlgwhtsquare$
+
+\BookEntry{例 7.24}{ex:7.24}
+设 $\symbfit{A}$ 是数域 $\mathbb K$ 上的 $n$ 阶矩阵，求证：若 $\operatorname{tr}(\symbfit{A})=0$，则 $\symbfit{A}$ 相似于一个 $\mathbb K$ 上主对角元全为零的矩阵。
+
+\par\indent 证明\enspace 对阶数进行归纳。当 $n=1$ 时，$\symbfit{A}=\symbfit{O}$，结论显然成立。设阶数小于 $n$ 时结论成立，现证 $n$ 阶的情形。由于题目的条件和结论在相似关系下不改变，故不妨从一开始就假设 $\symbfit{A}$ 是有理标准型
+\[
+\symbfit{F}=\operatorname{diag}\{\symbfit{F}(d_1(\lambda)),\cdots,\symbfit{F}(d_k(\lambda))\},
+\]
+其中 $d_i(\lambda)$ 是 $\symbfit{A}$ 的非常数不变因子，$d_i(\lambda)\mid d_{i+1}(\lambda)$（$1\le i\le k-1$），$\deg d_i(\lambda)=r_i$。若 $r_i$ 都为 1，则 $d_1(\lambda)=\cdots=d_n(\lambda)=\lambda-c$，从而 $\symbfit{A}=c\symbfit{I}_n$。又 $\operatorname{tr}(\symbfit{A})=0$，故 $c=0$，从而 $\symbfit{A}=\symbfit{O}$，结论成立。以下假设存在某个 $r_i>1$，将第 $(1,1)$ 分块与第 $(i,i)$ 分块对换，这是一个相似变换，此时矩阵的第 $(1,1)$ 元为零，故不妨设 $\symbfit{A}$ 的第 $(1,1)$ 元为零。注意到矩阵 $\symbfit{A}=\begin{pmatrix}0&\symbfit{\alpha}'\\\symbfit{\beta}&\symbfit{B}\end{pmatrix}$，其中 $\symbfit{\alpha},\symbfit{\beta}\in\mathbb K^{n-1}$，$\symbfit{B}\in M_{n-1}(\mathbb K)$，$\operatorname{tr}(\symbfit{B})=0$。由归纳假设，存在 $\mathbb K$ 上的 $n-1$ 阶非异阵 $\symbfit{Q}$，使得 $\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}$ 的主对角元全为零，令 $\symbfit{P}=\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}$ 为 $\mathbb K$ 上的 $n$ 阶非异阵，则 $\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}0&\symbfit{\alpha}'\symbfit{Q}\\\symbfit{Q}^{-1}\symbfit{\beta}&\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}\end{pmatrix}$ 的主对角元全为零，结论得证。$\mdlgwhtsquare$
+
+\BookEntry{例 7.25}{ex:7.25}
+设 $\symbfit{C}$ 是数域 $\mathbb K$ 上的 $n$ 阶矩阵，求证：存在 $\mathbb K$ 上的 $n$ 阶矩阵 $\symbfit{A},\symbfit{B}$，使得 $\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}=\symbfit{C}$ 的充要条件是 $\operatorname{tr}(\symbfit{C})=0$。
+
+\par\indent 证明\enspace 必要性由矩阵迹的线性和交换性即得，下证充分性。由于题目的条件和结论在同时相似变换 $\symbfit{A}\mapsto\symbfit{P}^{-1}\symbfit{A}\symbfit{P}$，$\symbfit{B}\mapsto\symbfit{P}^{-1}\symbfit{B}\symbfit{P}$，$\symbfit{C}\mapsto\symbfit{P}^{-1}\symbfit{C}\symbfit{P}$ 下不改变，故
+% PDF 381 / 原印 371，至 §7.4 标题前
+由\hyperref[ex:7.24]{例 7.24} 不妨从一开始就假设 $\symbfit{C}=(c_{ij})$ 的主对角元 $c_{ii}=0$（$1\le i\le n$）。取定 $\symbfit{A}=\operatorname{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$ 为 $\mathbb K$ 上的主对角元互异的对角矩阵。设 $\symbfit{B}=(x_{ij})$，则 $\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}=\symbfit{C}$ 等价于方程 $\lambda_i x_{ij}-\lambda_j x_{ij}=c_{ij}$。当 $i=j$ 时，上式恒成立，故 $x_{ii}$ 可任取。当 $i\ne j$ 时，$x_{ij}=\dfrac{c_{ij}}{\lambda_i-\lambda_j}$ 被唯一确定。因此，一定存在 $\mathbb K$ 上的矩阵 $\symbfit{A},\symbfit{B}$，使得 $\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}=\symbfit{C}$ 成立。$\mdlgwhtsquare$

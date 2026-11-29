@@ -1,0 +1,136 @@
+%% PDF 071 / 原印 61
+\section{特殊矩阵}
+本节将介绍 8 类特殊的矩阵。随着学习的深入，读者会发现这些特殊矩阵在矩阵结构的研究中发挥了重要的作用。
+
+\ItemHeading{1. 标准单位向量}
+\(n\) 维标准单位列向量是指下列 \(n\) 个 \(n\) 维列向量：
+\[
+\symbfit{e}_1=\begin{pmatrix}1\\0\\\vdots\\0\end{pmatrix},\quad
+\symbfit{e}_2=\begin{pmatrix}0\\1\\\vdots\\0\end{pmatrix},\quad
+\cdots,\quad
+\symbfit{e}_n=\begin{pmatrix}0\\0\\\vdots\\1\end{pmatrix}.
+\]
+向量组 \(\symbfit{e}_1',\symbfit{e}_2',\cdots,\symbfit{e}_n'\) 则被称为 \(n\) 维标准单位行向量。设 \(\symbfit{f}_1,\symbfit{f}_2,\cdots,\symbfit{f}_m\) 是 \(m\) 维标准单位列向量，则容易验证标准单位向量有下列基本性质（请读者自己完成）：
+\par (1) 若 \(i\ne j\)，则 \(\symbfit{e}_i'\symbfit{e}_j=0\)，而 \(\symbfit{e}_i'\symbfit{e}_i=1\)；
+\par (2) 若 \(\symbfit{A}=(a_{ij})\) 是 \(m\times n\) 矩阵，则 \(\symbfit{A}\symbfit{e}_i\) 是 \(\symbfit{A}\) 的第 \(i\) 个列向量；\(\symbfit{f}_i'\symbfit{A}\) 是 \(\symbfit{A}\) 的第 \(i\) 个行向量；
+\par (3) 若 \(\symbfit{A}=(a_{ij})\) 是 \(m\times n\) 矩阵，则 \(\symbfit{f}_i'\symbfit{A}\symbfit{e}_j=a_{ij}\)；
+\par (4) 判定准则\enspace 设 \(\symbfit{A},\symbfit{B}\) 都是 \(m\times n\) 矩阵，则 \(\symbfit{A}=\symbfit{B}\) 当且仅当 \(\symbfit{A}\symbfit{e}_i=\symbfit{B}\symbfit{e}_i\,(1\le i\le n)\) 成立，也当且仅当 \(\symbfit{f}_i'\symbfit{A}=\symbfit{f}_i'\symbfit{B}\,(1\le i\le m)\) 成立。
+
+\ItemHeading{2. 基础矩阵}
+\(n\) 阶基础矩阵（又称初级矩阵）是指 \(n^2\) 个 \(n\) 阶矩阵 \(\{\symbfit{E}_{ij},\,1\le i,j\le n\}\)。这里 \(\symbfit{E}_{ij}\) 是一个 \(n\) 阶矩阵，它的第 \((i,j)\) 元素等于 1，其他元素全为 0。基础矩阵也可以看成是标准单位向量的积：\(\symbfit{E}_{ij}=\symbfit{e}_i\symbfit{e}_j'\)。由此不难证明基础矩阵的下列性质：
+\par (1) 若 \(j\ne k\)，则 \(\symbfit{E}_{ij}\symbfit{E}_{kl}=\symbfit{O}\)；
+\par (2) 若 \(j=k\)，则 \(\symbfit{E}_{ij}\symbfit{E}_{kl}=\symbfit{E}_{il}\)；
+\par (3) 若 \(\symbfit{A}\) 是 \(n\) 阶矩阵且 \(\symbfit{A}=(a_{ij})\)，则 \(\symbfit{A}=\displaystyle\sum_{i,j=1}^{n} a_{ij}\symbfit{E}_{ij}\)；
+\par (4) 若 \(\symbfit{A}\) 是 \(n\) 阶矩阵且 \(\symbfit{A}=(a_{ij})\)，则 \(\symbfit{E}_{ij}\symbfit{A}\) 的第 \(i\) 行是 \(\symbfit{A}\) 的第 \(j\) 行，\(\symbfit{E}_{ij}\symbfit{A}\) 的其他行全为零；
+\par (5) 若 \(\symbfit{A}\) 是 \(n\) 阶矩阵且 \(\symbfit{A}=(a_{ij})\)，则 \(\symbfit{A}\symbfit{E}_{ij}\) 的第 \(j\) 列是 \(\symbfit{A}\) 的第 \(i\) 列，\(\symbfit{A}\symbfit{E}_{ij}\) 的其他列全为零；
+\par (6) 若 \(\symbfit{A}\) 是 \(n\) 阶矩阵且 \(\symbfit{A}=(a_{ij})\)，则 \(\symbfit{E}_{ij}\symbfit{A}\symbfit{E}_{kl}=a_{jk}\symbfit{E}_{il}\)。
+
+%% PDF 072 / 原印 62
+标准单位向量和基础矩阵虽然很简单，但如能灵活应用就可以得到出乎意外的结果。我们在今后将经常应用它们，因此请读者熟记这些结论。
+
+\ItemHeading{3. 基础循环矩阵}
+\BookEntry{例 2.1}{ex:2.1}设 \(n\) 阶基础循环矩阵
+\[
+\symbfit{A}=\begin{pmatrix}
+0&1&0&\cdots&0\\
+0&0&1&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&1\\
+1&0&0&\cdots&0
+\end{pmatrix},
+\]
+求证：
+\[
+\symbfit{A}^k=\begin{pmatrix}\symbfit{O}&\symbfit{I}_{n-k}\\\symbfit{I}_k&\symbfit{O}\end{pmatrix},\quad 1\le k\le n.
+\]
+\par\indent 证明\enspace 将 \(\symbfit{A}\) 写为 \(\symbfit{A}=(\symbfit{e}_n,\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_{n-1})\)，其中 \(\symbfit{e}_i\) 是标准单位列向量。由分块矩阵乘法并注意 \(\symbfit{A}\symbfit{e}_i\) 就是 \(\symbfit{A}\) 的第 \(i\) 列，因此
+\[
+\symbfit{A}^2=(\symbfit{A}\symbfit{e}_n,\symbfit{A}\symbfit{e}_1,\symbfit{A}\symbfit{e}_2,\cdots,\symbfit{A}\symbfit{e}_{n-1})
+=(\symbfit{e}_{n-1},\symbfit{e}_n,\symbfit{e}_1,\cdots,\symbfit{e}_{n-2}).
+\]
+不断这样做下去就可得到结论。\(\mdlgwhtsquare\)
+
+\ItemHeading{4. 幂零 Jordan 块}
+\BookEntry{例 2.2}{ex:2.2}设 \(n\) 阶幂零 Jordan 块
+\[
+\symbfit{A}=\begin{pmatrix}
+0&1&0&\cdots&0\\
+0&0&1&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&1\\
+0&0&0&\cdots&0
+\end{pmatrix},
+\]
+求证：
+\[
+\symbfit{A}^k=\begin{pmatrix}\symbfit{O}&\symbfit{I}_{n-k}\\\symbfit{O}&\symbfit{O}\end{pmatrix},\quad 1\le k\le n.
+\]
+\par\indent 证明\enspace 将 \(\symbfit{A}\) 写为 \(\symbfit{A}=(\symbfit{0},\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_{n-1})\)，其中 \(\symbfit{e}_i\) 是标准单位列向量。由分块矩阵乘法并注意 \(\symbfit{A}\symbfit{e}_i\) 就是 \(\symbfit{A}\) 的第 \(i\) 列，因此
+\[
+\symbfit{A}^2=(\symbfit{0},\symbfit{A}\symbfit{e}_1,\symbfit{A}\symbfit{e}_2,\cdots,\symbfit{A}\symbfit{e}_{n-1})
+=(\symbfit{0},\symbfit{0},\symbfit{e}_1,\cdots,\symbfit{e}_{n-2}).
+\]
+不断这样做下去就可得到结论。\(\mdlgwhtsquare\)
+
+%% PDF 073 / 原印 63
+\ItemHeading{5. 多项式的友阵与 Frobenius 块}
+\BookEntry{例 2.3}{ex:2.3}设首一多项式 \(f(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\)，\(f(x)\) 的友阵
+\[
+\symbfit{C}(f(x))=\begin{pmatrix}
+0&0&\cdots&0&-a_n\\
+1&0&\cdots&0&-a_{n-1}\\
+0&1&\cdots&0&-a_{n-2}\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&1&-a_1
+\end{pmatrix},
+\]
+求证：\(|x\symbfit{I}_n-\symbfit{C}(f(x))|=f(x)\)。\(\symbfit{C}(f(x))\) 的转置 \(\symbfit{F}(f(x))\) 称为 \(f(x)\) 的 Frobenius 块。
+
+\par\indent 证明\enspace 教材 [1] 的例 1.5.7 给出了上述行列式的计算，这里不再赘述。注意到 \(\symbfit{C}(f(x))\) 具有以下性质，其中 \(\symbfit{e}_i\) 是标准单位列向量：
+\[
+\symbfit{C}(f(x))\symbfit{e}_i=\symbfit{e}_{i+1}\,(1\le i\le n-1),\quad
+\symbfit{C}(f(x))\symbfit{e}_n=-\sum_{i=1}^n a_{n-i+1}\symbfit{e}_i.\ \mdlgwhtsquare
+\]
+
+\ItemHeading{6. 对称阵与反对称阵}
+\BookEntry{例 2.4}{ex:2.4}设 \(\symbfit{A}\) 为 \(n\) 阶对称阵，求证：\(\symbfit{A}\) 是零矩阵的充要条件是对任意的 \(n\) 维列向量 \(\symbfit{\alpha}\)，有
+\[
+\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0.
+\]
+\par\indent 证明\enspace 只要证明充分性。设 \(\symbfit{A}=(a_{ij})\)，令 \(\symbfit{\alpha}=\symbfit{e}_i\) 是第 \(i\) 个标准单位列向量。因为 \(\symbfit{e}_i'\symbfit{A}\symbfit{e}_i\) 是 \(\symbfit{A}\) 的第 \((i,i)\) 元素，故 \(a_{ii}=0\)。又令 \(\symbfit{\alpha}=\symbfit{e}_i+\symbfit{e}_j\,(i\ne j)\)，则
+\[
+0=(\symbfit{e}_i+\symbfit{e}_j)'\symbfit{A}(\symbfit{e}_i+\symbfit{e}_j)
+=a_{ii}+a_{jj}+a_{ij}+a_{ji}.
+\]
+由于 \(\symbfit{A}\) 是对称阵，故 \(a_{ij}=a_{ji}\)，又上面已经证明 \(a_{ii}=a_{jj}=0\)，从而 \(a_{ij}=0\)，这就证明了 \(\symbfit{A}=\symbfit{O}\)。\(\mdlgwhtsquare\)
+
+应用上题结论，我们可以证明下列基本结论，即反对称阵的刻画。
+
+\BookEntry{例 2.5}{ex:2.5}设 \(\symbfit{A}\) 为 \(n\) 阶方阵，求证：\(\symbfit{A}\) 是反对称阵的充要条件是对任意的 \(n\) 维列向量 \(\symbfit{\alpha}\)，有
+\[
+\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0.
+\]
+\par\indent 证明\enspace 若 \(\symbfit{A}\) 是反对称阵，则对任意的 \(n\) 维列向量 \(\symbfit{\alpha}\)，有 \((\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha})'=-\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\)。而 \(\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\) 是数，因此 \((\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha})'=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\)。比较上面两个式子便有 \(\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0\)。反之，若
+%% PDF 074 / 原印 64（§2.3 标题前）
+上式对任意的 \(n\) 维列向量 \(\symbfit{\alpha}\) 成立，则 \(\symbfit{\alpha}'\symbfit{A}'\symbfit{\alpha}=0\)，故 \(\symbfit{\alpha}'(\symbfit{A}+\symbfit{A}')\symbfit{\alpha}=0\)。因为矩阵 \(\symbfit{A}+\symbfit{A}'\) 是对称阵，故由上题可得 \(\symbfit{A}+\symbfit{A}'=\symbfit{O}\)，即 \(\symbfit{A}'=-\symbfit{A}\)，\(\symbfit{A}\) 是反对称阵。\(\mdlgwhtsquare\)
+
+\ItemHeading{7. 对角阵，上（下）三角阵，分块对角阵，分块上（下）三角阵}
+\BookEntry{例 2.6}{ex:2.6}设 \(\symbfit{A}\) 是 \(n\) 阶上三角阵且主对角线上元素全为零，求证：\(\symbfit{A}^n=\symbfit{O}\)。
+
+\par\indent 证法 1\enspace 设 \(\symbfit{A}=(a_{ij})\)，当 \(i\ge j\) 时，\(a_{ij}=0\)。将 \(\symbfit{A}\) 表示为基础矩阵 \(\symbfit{E}_{ij}\) 之和：
+\[
+\symbfit{A}=\sum_{i<j}a_{ij}\symbfit{E}_{ij}.
+\]
+因为当 \(j\ne k\) 时，\(\symbfit{E}_{ij}\symbfit{E}_{kl}=\symbfit{O}\)，故在 \(\symbfit{A}^n\) 的乘法展开式中，可能非零的项只能是具有形状 \(\symbfit{E}_{ij_1}\symbfit{E}_{j_1j_2}\symbfit{E}_{j_2j_3}\cdots \symbfit{E}_{j_{n-1}j_n}\)，但足标必须满足条件 \(1\le i<j_1<j_2<j_3<\cdots<j_n\le n\)。显然这样的项也不存在，因此 \(\symbfit{A}^n=\symbfit{O}\)。
+
+\par\indent 证法 2\enspace 由假设 \(\symbfit{A}\symbfit{e}_i=a_{1i}\symbfit{e}_1+\cdots+a_{i-1,i}\symbfit{e}_{i-1}\,(1\le i\le n)\)，我们只要用归纳法证明：\(\symbfit{A}^k\symbfit{e}_k=\symbfit{0}\) 对任意的 \(1\le k\le n\) 都成立，则 \(\symbfit{A}^n\symbfit{e}_i=\symbfit{0}\) 对任意的 \(1\le i\le n\) 都成立，从而 \(\symbfit{A}^n=\symbfit{O}\) 成立。显然，\(\symbfit{A}\symbfit{e}_1=\symbfit{0}\) 成立。假设 \(\symbfit{A}^i\symbfit{e}_i=\symbfit{0}\) 对任意的 \(i<k\) 都成立，则
+\[
+\begin{aligned}
+\symbfit{A}^k\symbfit{e}_k
+&=\symbfit{A}^{k-1}(\symbfit{A}\symbfit{e}_k)=\symbfit{A}^{k-1}(a_{1k}\symbfit{e}_1+\cdots+a_{k-1,k}\symbfit{e}_{k-1})\\
+&=a_{1k}\symbfit{A}^{k-1}\symbfit{e}_1+\cdots+a_{k-1,k}\symbfit{A}^{k-1}\symbfit{e}_{k-1}=\symbfit{0}.\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\ItemHeading{8. 初等阵，分块初等阵}
+我们将在 \S~2.5 详细讨论初等变换与初等阵，在 \S~2.10 详细讨论分块初等变换与分块初等阵。

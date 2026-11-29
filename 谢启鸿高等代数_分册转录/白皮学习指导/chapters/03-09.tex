@@ -1,0 +1,321 @@
+%% PDF 183 / 原印 173（自 §3.9 标题起）
+\section{线性方程组的解及其应用}
+如何求解线性方程组是高等代数中第一个重要的问题，为了彻底地回答这个问题，我们依次引入了行列式、矩阵和线性空间等概念，并发展了它们的一整套理论，然后才给出了这一问题的完满回答。线性方程组的求解理论自身内容十分丰富，包括%
+%% PDF 184 / 原印 174
+解的判定定理和结构定理等；其应用也十分广泛，例如，我们曾用线性方程组的求解理论判定某个向量能否由给定向量组线性表出，求出交空间的基以及推出矩阵秩的相关性质等。在本节中，我们将给出带参数线性方程组解的讨论和解空间的相关性质、线性方程组公共解的讨论以及线性方程组的求解理论在解析几何上的应用等。
+
+\ItemHeading{1. 线性方程组解的讨论和解空间的性质}
+\BookEntry{例 3.96}{ex:3.96}
+讨论下列线性方程组的解，其中 \(\lambda\) 为参数：
+\[
+\begin{cases}
+2x_1+3x_2+x_3+x_4=1,\\
+x_1+2x_2-x_3+4x_4=2,\\
+x_1+3x_2-4x_3+11x_4=\lambda.
+\end{cases}
+\]
+\par\textbf{解}\enspace 对增广矩阵进行初等行变换：
+\[
+\begin{gathered}
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}2&3&1&1&1\\1&2&-1&4&2\\1&3&-4&11&\lambda\end{array}\right)\to\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}1&2&-1&4&2\\2&3&1&1&1\\1&3&-4&11&\lambda\end{array}\right)\to\\
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}1&2&-1&4&2\\0&-1&3&-7&-3\\0&1&-3&7&\lambda-2\end{array}\right)\to\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}1&2&-1&4&2\\0&-1&3&-7&-3\\0&0&0&0&\lambda-5\end{array}\right).
+\end{gathered}
+\]
+因此，当 \(\lambda=5\) 时有无穷多组解，否则无解。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.97}{ex:3.97}
+讨论下列线性方程组的解，其中 \(\lambda\) 为参数：
+\[
+\begin{cases}
+\lambda x_1+x_2+x_3+x_4=1,\\
+x_1+\lambda x_2+x_3+x_4=\lambda,\\
+x_1+x_2+\lambda x_3+x_4=\lambda^2,\\
+x_1+x_2+x_3+\lambda x_4=\lambda^3.
+\end{cases}
+\]
+\par\textbf{解}\enspace 对增广矩阵进行初等行变换（将所有行加到第一行），可得
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}\lambda+3&\lambda+3&\lambda+3&\lambda+3&b\\1&\lambda&1&1&\lambda\\1&1&\lambda&1&\lambda^2\\1&1&1&\lambda&\lambda^3\end{array}\right),
+\]
+%% PDF 185 / 原印 175
+其中 \(b=1+\lambda+\lambda^2+\lambda^3\)。若 \(\lambda=-3\)，则 \(b=-20\)，此时原方程组无解。
+
+现设 \(\lambda\ne-3\)。令 \(c=b/(\lambda+3)\)，则上述矩阵经初等行变换可变为
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}1&1&1&1&c\\1&\lambda&1&1&\lambda\\1&1&\lambda&1&\lambda^2\\1&1&1&\lambda&\lambda^3\end{array}\right)
+\to\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}1&1&1&1&c\\0&\lambda-1&0&0&\lambda-c\\0&0&\lambda-1&0&\lambda^2-c\\0&0&0&\lambda-1&\lambda^3-c\end{array}\right).
+\]
+因此，当 \(\lambda=1\) 时，\(c=1\)，原方程组有无穷多组解；当 \(\lambda\ne1,\allowbreak -3\) 时，原方程组有唯一一组解。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.98}{ex:3.98}
+设 \(\symbfit{A}\) 是一个 \(m\times n\) 矩阵，记 \(\symbfit{\alpha}_i\) 是 \(\symbfit{A}\) 的第 \(i\) 个行向量，\(\symbfit{\beta}=(b_1,\allowbreak b_2,\allowbreak \cdots,\allowbreak b_n)\)。求证：若齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解全是方程 \(b_1x_1+b_2x_2+\cdots+b_nx_n=0\) 的解，则 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合。
+
+\par\textbf{证明}\enspace 令 \(\displaystyle \symbfit{B}=\begin{pmatrix}\symbfit{A}\\\symbfit{\beta}\end{pmatrix}\)，由已知，方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 和方程组 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 同解，故 \(\mathrm{r}(\symbfit{A})=\mathrm{r}(\symbfit{B})\)，从而 \(\symbfit{A}\) 的行向量的极大无关组也是 \(\symbfit{B}\) 的行向量的极大无关组。因此，\(\symbfit{\beta}\) 可表示为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.99}{ex:3.99}
+设 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 是 \(m\) 个方程式 \(n\) 个未知数的线性方程组，求证：它有解的充要条件是方程组 \(\symbfit{A}'\symbfit{y}=\mathbf{0}\) 的任一解 \(\symbfit{\alpha}\) 均适合等式 \(\symbfit{\alpha}'\symbfit{\beta}=0\)。
+
+\par\textbf{证明}\enspace 方程组 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 有解当且仅当 \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{\beta})=\mathrm{r}(\symbfit{A})\)，当且仅当 \(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}'\\\symbfit{\beta}'\end{pmatrix}=\mathrm{r}(\symbfit{A}')\)，当且仅当方程组 \(\displaystyle \begin{pmatrix}\symbfit{A}'\\\symbfit{\beta}'\end{pmatrix}\symbfit{y}=\mathbf{0}\) 与 \(\symbfit{A}'\symbfit{y}=\mathbf{0}\) 同解，而这当且仅当 \(\symbfit{A}'\symbfit{y}=\mathbf{0}\) 的任一解 \(\symbfit{\alpha}\) 均适合等式 \(\symbfit{\beta}'\symbfit{\alpha}=0\)，即 \(\symbfit{\alpha}'\symbfit{\beta}=0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.100}{ex:3.100}
+设有两个线性方程组：
+\begin{equation}\label{eq:3.1}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m;
+\end{cases}
+\end{equation}
+%% PDF 186 / 原印 176
+\WhiteErrataSource{186}%
+\begin{equation}\label{eq:3.2}
+\begin{cases}
+a_{11}x_1+a_{21}x_2+\cdots+a_{m1}x_m=0,\\
+a_{12}x_1+a_{22}x_2+\cdots+a_{m2}x_m=0,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+a_{1n}x_1+a_{2n}x_2+\cdots+a_{mn}x_m=0,\\
+b_1x_1+b_2x_2+\cdots+b_mx_m=1.
+\end{cases}
+\end{equation}
+求证：方程组 \eqref{eq:3.1} 有解的充要条件是方程组 \eqref{eq:3.2} 无解。
+
+\par\textbf{证明}\enspace 设第一个线性方程组的系数矩阵为 \(\symbfit{A}\)，常数向量为 \(\symbfit{\beta}\)，则第二个线性方程组的系数矩阵和增广矩阵分别为
+\[
+\symbfit{B}=\begin{pmatrix}\symbfit{A}'\\\symbfit{\beta}'\end{pmatrix},\quad \widetilde{\symbfit{B}}=\begin{pmatrix}\symbfit{A}'&\symbfit{O}\\\symbfit{\beta}'&1\end{pmatrix}.
+\]
+显然，我们有 \(\mathrm{r}(\widetilde{\symbfit{B}})=\mathrm{r}(\symbfit{A}')+1=\mathrm{r}(\symbfit{A})+1\)。
+
+若方程组 \eqref{eq:3.1} 有解，则 \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{\beta})=\mathrm{r}(\symbfit{A})\)，故 \(\mathrm{r}(\symbfit{B})=\mathrm{r}(\symbfit{B}')=\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{\beta})=\mathrm{r}(\symbfit{A})\ne\mathrm{r}(\widetilde{\symbfit{B}})\)。因此，方程组 \eqref{eq:3.2} 无解。
+
+反之，若方程组 \eqref{eq:3.1} 无解，则 \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{\beta})=\mathrm{r}(\symbfit{A})+1\)，故 \(\mathrm{r}(\symbfit{B})=\mathrm{r}(\symbfit{B}')=\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{\beta})=\mathrm{r}(\symbfit{A})+1=\mathrm{r}(\widetilde{\symbfit{B}})\)。因此，方程组 \eqref{eq:3.2} 有解。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.101}{ex:3.101}
+设 \(\symbfit{A}\) 是秩为 \(r\) 的 \(m\times n\) 矩阵，求证：必存在秩为 \(n-r\) 的 \(n\times(n-r)\) 矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)。
+
+\par\textbf{证明}\enspace 考虑线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\)，取它的一个基础解系，记为 \(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_{n-r}\)。令 \(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_{n-r})\)，则 \(\symbfit{A}\symbfit{B}=(\symbfit{A}\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{A}\symbfit{\beta}_{n-r})=\symbfit{O}\)，结论得证。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.102}{ex:3.102}
+设
+\[
+\symbfit{A}=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{pmatrix}\quad (m<n),
+\]
+已知 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系为 \(\symbfit{\beta}_i=(b_{i1},\allowbreak b_{i2},\allowbreak \cdots,\allowbreak b_{in})'\ (1\le i\le n-m)\)，试求齐次线性方程组
+\[
+\sum_{j=1}^n b_{ij}y_j=0\ (i=1,2,\cdots,n-m)
+\]
+的基础解系。
+
+%% PDF 187 / 原印 177
+\par\textbf{解}\enspace 令 \(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_{n-m})\)，则 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)，\(\symbfit{B}'\symbfit{A}'=\symbfit{O}\)。已知 \(\symbfit{A}\) 的秩为 \(m\)，因此 \(\symbfit{B}'\symbfit{y}=\mathbf{0}\) 的基础解系为 \(\symbfit{A}'\) 的全部列向量，即 \(\symbfit{A}\) 的所有行向量。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.103}{ex:3.103}
+设 \(V_0\) 是数域 \(\mathbb K\) 上 \(n\) 维列向量空间的真子空间，求证：必存在矩阵 \(\symbfit{A}\)，使得 \(V_0\) 是 \(n\) 元齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解空间。
+
+\par\textbf{证明}\enspace 设 \(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 是子空间 \(V_0\) 的一组基。令 \(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r)\)，这是一个 \(n\times r\) 矩阵。考虑齐次线性方程组 \(\symbfit{B}'\symbfit{x}=\mathbf{0}\)，因为 \(\symbfit{B}\) 的秩等于 \(r\)，故其基础解系含 \(n-r\) 个向量，记为 \(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{n-r}\)。令 \(\symbfit{A}=(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{n-r})'\)，这是个 \((n-r)\times n\) 矩阵且秩为 \(n-r\)。由 \(\symbfit{B}'\symbfit{A}'=\symbfit{O}\) 可得 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)，因此齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系是 \(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\)，其解空间就是 \(V_0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.104}{ex:3.104}
+设 \(\symbfit{A}\) 是秩为 \(r\) 的 \(m\times n\) 矩阵，\(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{n-r}\) 与 \(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_{n-r}\) 是齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的两个基础解系。求证：必存在 \(n-r\) 阶可逆矩阵 \(\symbfit{P}\)，使得
+\[
+(\symbfit{\beta}_1,\cdots,\symbfit{\beta}_{n-r})=(\symbfit{\alpha}_1,\cdots,\symbfit{\alpha}_{n-r})\symbfit{P}.
+\]
+\par\textbf{证明}\enspace 设 \(U\) 是齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解空间，则向量组 \(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{n-r}\) 与 \(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_{n-r}\) 是 \(U\) 的两组基。令 \(\symbfit{P}\) 是这两组基之间的过渡矩阵，则
+\[
+(\symbfit{\beta}_1,\cdots,\symbfit{\beta}_{n-r})=(\symbfit{\alpha}_1,\cdots,\symbfit{\alpha}_{n-r})\symbfit{P}. \quad\mdlgwhtsquare
+\]
+线性方程组解的判定定理可以推广到矩阵方程的情形。
+
+\BookEntry{例 3.105}{ex:3.105}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 为 \(m\times n\) 和 \(m\times p\) 矩阵，\(\symbfit{X}\) 为 \(n\times p\) 未知矩阵，证明：矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{B}\) 有解的充要条件是 \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\mathrm{r}(\symbfit{A})\)。
+
+\par\textbf{证明}\enspace 设 \(\symbfit{A}=(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n)\)，\(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_p)\)，\(\symbfit{X}=(\symbfit{x}_1,\allowbreak \cdots,\allowbreak \symbfit{x}_p)\) 为对应的列分块。设 \(\mathrm{r}(\symbfit{A})=r\) 且 \(\symbfit{\alpha}_{i_1},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是 \(\symbfit{A}\) 的列向量的极大无关组。注意到矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{B}\) 有解当且仅当 \(p\) 个线性方程组 \(\symbfit{A}\symbfit{x}_i=\symbfit{\beta}_i\ (1\le i\le p)\) 都有解。因此，若 \(\symbfit{A}\symbfit{X}=\symbfit{B}\) 有解，则每个 \(\symbfit{\beta}_i\) 都是 \(\symbfit{A}\) 的列向量的线性组合，从而是 \(\symbfit{\alpha}_{i_1},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 的线性组合，于是 \(\symbfit{\alpha}_{i_1},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是 \((\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\) 的列向量的极大无关组，故 \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=r\)。反之，若 \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=r\)，则由\hyperref[ex:3.20]{例 3.20} 可知，\(\symbfit{\alpha}_{i_1},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是 \((\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\) 的列向量的极大无关组，于是每个 \(\symbfit{\beta}_i\) 都是 \(\symbfit{A}\) 的列向量的线性组合，从而 \(\symbfit{A}\symbfit{X}=\symbfit{B}\) 有解。 \(\mdlgwhtsquare\)
+
+线性方程组解的结构定理也可以推广到矩阵方程的情形，我们通过一个具体的例子进行说明。
+
+%% PDF 188 / 原印 178
+\BookEntry{例 3.106}{ex:3.106}
+设 \(\displaystyle \symbfit{A}=\begin{pmatrix}1&1&2&1\\1&2&3&3\\2&3&5&4\\3&5&8&7\end{pmatrix}\)，\(\displaystyle \symbfit{B}=\begin{pmatrix}1&1\\5&-1\\6&0\\11&-1\end{pmatrix}\)，\(\symbfit{X}\) 为 \(4\times2\) 未知矩阵，试求矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{B}\) 的解。
+
+\par\textbf{解}\enspace 将矩阵方程的增广矩阵 \((\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\) 进行初等行变换（必要时可进行列对换），最后化成如下解方程组的标准型：
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cc}1&1&2&1&1&1\\1&2&3&3&5&-1\\2&3&5&4&6&0\\3&5&8&7&11&-1\end{array}\right)
+\to\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cc}1&0&1&-1&-3&3\\0&1&1&2&4&-2\\0&0&0&0&0&0\\0&0&0&0&0&0\end{array}\right).
+\]
+由 \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\mathrm{r}(\symbfit{A})=2\) 可知矩阵方程有解，再由线性方程组解的结构定理可知矩阵方程的解为
+\[
+\symbfit{X}=\begin{pmatrix}-1&1\\-1&-2\\1&0\\0&1\end{pmatrix}\begin{pmatrix}k_{11}&k_{12}\\k_{21}&k_{22}\end{pmatrix}+\begin{pmatrix}-3&3\\4&-2\\0&0\\0&0\end{pmatrix},\quad
+\text{其中 }k_{ij}\in\mathbb K.\ \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 3.107}{ex:3.107}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 为 \(m\times n\) 和 \(n\times p\) 矩阵，证明：存在 \(p\times n\) 矩阵 \(\symbfit{C}\)，使得 \(\symbfit{A}\symbfit{B}\symbfit{C}=\symbfit{A}\) 的充要条件是 \(\mathrm{r}(\symbfit{A})=\mathrm{r}(\symbfit{A}\symbfit{B})\)。
+
+\par\textbf{证明}\enspace 必要性由秩的不等式 \(\mathrm{r}(\symbfit{A})\ge\mathrm{r}(\symbfit{A}\symbfit{B})\ge\mathrm{r}(\symbfit{A}\symbfit{B}\symbfit{C})=\mathrm{r}(\symbfit{A})\) 即得。充分性由\hyperref[ex:3.105]{例 3.105} 以及秩的不等式 \(\mathrm{r}(\symbfit{A}\symbfit{B})\le\mathrm{r}(\symbfit{A}\symbfit{B}\mathbin{\WhiteBookDash}\symbfit{A})=\mathrm{r}\bigl(\symbfit{A}(\symbfit{B}\mathbin{\WhiteBookDash}\symbfit{I}_n)\bigr)\le\mathrm{r}(\symbfit{A})\) 即得。 \(\mdlgwhtsquare\)
+
+\ItemHeading{2. 线性方程组的公共解}
+如果有两个含 \(n\) 个未知数的齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 和 \(\symbfit{B}\symbfit{x}=\mathbf{0}\)，要求它们的公共解，只需将它们联立起来求解即可。若只已知两个齐次线性方程组的基础解系，而不知道方程组本身，要求它们的公共解，只需求它们的基础解系生成的解空间的交即可，而求两个子空间交的方法在 \S 3.6 中已有交代。对两个非齐次线性方程组，若只已知它们的通解，而不知道方程组本身，要求它们的公共解，我们可以这样来做：
+
+设 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}_1\)，\(\symbfit{B}\symbfit{x}=\symbfit{\beta}_2\) 是两个含 \(n\) 个未知数的非齐次线性方程组。方程组 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}_1\) 有特解 \(\symbfit{\gamma}\) 且 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系为 \(\symbfit{\eta}_1,\allowbreak \cdots,\allowbreak \symbfit{\eta}_{n-r}\)。方程组 \(\symbfit{B}\symbfit{x}=\symbfit{\beta}_2\) 有特解 \(\symbfit{\delta}\) 且 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 的基础解系为 \(\symbfit{\xi}_1,\allowbreak \cdots,\allowbreak \symbfit{\xi}_{n-s}\)。
+%% PDF 189 / 原印 179
+\par\textbf{方法 1}\enspace 假设它们的公共解为 \(\symbfit{\gamma}+t_1\symbfit{\eta}_1+\cdots+t_{n-r}\symbfit{\eta}_{n-r}\)，则 \(\symbfit{\gamma}+t_1\symbfit{\eta}_1+\cdots+t_{n-r}\symbfit{\eta}_{n-r}-\symbfit{\delta}\) 是 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 的解，因此可以表示为 \(\symbfit{\xi}_1,\allowbreak \cdots,\allowbreak \symbfit{\xi}_{n-s}\) 的线性组合。于是矩阵 \((\symbfit{\xi}_1,\allowbreak \cdots,\allowbreak \symbfit{\xi}_{n-s},\allowbreak \symbfit{\gamma}+t_1\symbfit{\eta}_1+\cdots+t_{n-r}\symbfit{\eta}_{n-r}-\symbfit{\delta})\) 的秩等于 \(n-s\)。由此可以求出 \(t_1,\allowbreak \cdots,\allowbreak t_{n-r}\)，从而求出公共解。
+
+\par\textbf{方法 2}\enspace 假设它们的公共解为 \(\symbfit{\zeta}\)，则
+\[
+\symbfit{\zeta}=\symbfit{\gamma}+t_1\symbfit{\eta}_1+\cdots+t_{n-r}\symbfit{\eta}_{n-r}=\symbfit{\delta}+(-u_1)\symbfit{\xi}_1+\cdots+(-u_{n-s})\symbfit{\xi}_{n-s}.
+\]
+要求公共解 \(\symbfit{\zeta}\) 等价于求解下列关于未定元 \(t_1,\allowbreak \cdots,\allowbreak t_{n-r};u_1,\allowbreak \cdots,\allowbreak u_{n-s}\) 的线性方程组：
+\[
+t_1\symbfit{\eta}_1+\cdots+t_{n-r}\symbfit{\eta}_{n-r}+u_1\symbfit{\xi}_1+\cdots+u_{n-s}\symbfit{\xi}_{n-s}=\symbfit{\delta}-\symbfit{\gamma}.
+\]
+下面是这类问题的一个典型例子。
+
+\BookEntry{例 3.108}{ex:3.108}
+设有两个非齐次线性方程组 (I), (II)，它们的通解分别为
+\[
+\symbfit{\gamma}+t_1\symbfit{\eta}_1+t_2\symbfit{\eta}_2;\quad \symbfit{\delta}+k_1\symbfit{\xi}_1+k_2\symbfit{\xi}_2,
+\]
+其中 \(\symbfit{\gamma}=(5,\allowbreak -3,\allowbreak 0,\allowbreak 0)'\)，\(\symbfit{\eta}_1=(-6,\allowbreak 5,\allowbreak 1,\allowbreak 0)'\)，\(\symbfit{\eta}_2=(-5,\allowbreak 4,\allowbreak 0,\allowbreak 1)'\)；\(\symbfit{\delta}=(-11,\allowbreak 3,\allowbreak 0,\allowbreak 0)'\)，\(\symbfit{\xi}_1=(8,\allowbreak -1,\allowbreak 1,\allowbreak 0)'\)，\(\symbfit{\xi}_2=(10,\allowbreak -2,\allowbreak 0,\allowbreak 1)'\)。求这两个方程组的公共解。
+
+\par\textbf{解法 1}\enspace 设公共解为
+\[
+\symbfit{\gamma}+t_1\symbfit{\eta}_1+t_2\symbfit{\eta}_2=\begin{pmatrix}5-6t_1-5t_2\\-3+5t_1+4t_2\\t_1\\t_2\end{pmatrix}.
+\]
+注意矩阵 \((\symbfit{\xi}_1,\allowbreak \symbfit{\xi}_2,\allowbreak \symbfit{\gamma}-\symbfit{\delta}+t_1\symbfit{\eta}_1+t_2\symbfit{\eta}_2)\) 的秩等于 2，对此矩阵作初等行变换：
+\[
+\begin{gathered}
+\begin{pmatrix}8&10&16-6t_1-5t_2\\-1&-2&-6+5t_1+4t_2\\1&0&t_1\\0&1&t_2\end{pmatrix}
+\to\begin{pmatrix}1&0&t_1\\0&1&t_2\\8&10&16-6t_1-5t_2\\-1&-2&-6+5t_1+4t_2\end{pmatrix}\to\\
+\begin{pmatrix}1&0&t_1\\0&1&t_2\\0&0&16-14t_1-15t_2\\0&0&-6+6t_1+6t_2\end{pmatrix},
+\end{gathered}
+\]
+%% PDF 190 / 原印 180
+可得关于 \(t_1,\allowbreak t_2\) 的方程组
+\[
+\begin{cases}14t_1+15t_2=16,\\6t_1+6t_2=6.\end{cases}
+\]
+解得 \(t_1=-1,\allowbreak t_2=2\)，所以公共解为（只有一个向量）\(\symbfit{\gamma}-\symbfit{\eta}_1+2\symbfit{\eta}_2=(1,\allowbreak 0,\allowbreak -1,\allowbreak 2)'\)。
+
+\par\textbf{解法 2}\enspace 求公共解等价于求解下列线性方程组：
+\[
+t_1\symbfit{\eta}_1+t_2\symbfit{\eta}_2+u_1\symbfit{\xi}_1+u_2\symbfit{\xi}_2=\symbfit{\delta}-\symbfit{\gamma}.
+\]
+对其增广矩阵实施初等行变换，可得
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}-6&-5&8&10&-16\\5&4&-1&-2&6\\1&0&1&0&0\\0&1&0&1&0\end{array}\right)
+\to\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}1&0&0&0&-1\\0&1&0&0&2\\0&0&1&0&1\\0&0&0&1&-2\end{array}\right),
+\]
+故 \((t_1,\allowbreak t_2,\allowbreak u_1,\allowbreak u_2)\) 只有唯一解 \((-1,\allowbreak 2,\allowbreak 1,\allowbreak -2)\)。因此，公共解为 \(\symbfit{\gamma}-\symbfit{\eta}_1+2\symbfit{\eta}_2=\symbfit{\delta}-\symbfit{\xi}_1+2\symbfit{\xi}_2=(1,\allowbreak 0,\allowbreak -1,\allowbreak 2)'\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.109}{ex:3.109}
+设有非齐次线性方程组 (I)：
+\[
+\begin{cases}
+7x_1-6x_2+3x_3=b,\\8x_1-9x_2+ax_4=7.
+\end{cases}
+\]
+又已知方程组 (II) 的通解为
+\[
+(1,1,0,0)'+t_1(1,0,-1,0)'+t_2(2,3,0,1)'.
+\]
+若这两个方程组有无穷多组公共解，求出 \(a,\allowbreak b\) 的值并求出公共解。
+
+\par\textbf{解}\enspace 将 (II) 的通解写为 \((1+t_1+2t_2,\allowbreak 1+3t_2,\allowbreak -t_1,\allowbreak t_2)'\)，代入方程组 (I) 化简得到
+\[
+\begin{cases}4t_1-4t_2=b-1,\\8t_1+(a-11)t_2=8.\end{cases}
+\]
+要使这两个方程组有无穷多组公共解，\(t_1,\allowbreak t_2\) 必须有无穷多组解，于是上面方程组的系数矩阵和增广矩阵的秩都应该等于 1，从而 \(a=3,\allowbreak b=5\)。解出方程组得到 \(t_1=t_2+1\)，因此方程组 (I), (II) 的公共解为
+\[
+(1+t_1+2t_2,1+3t_2,-t_1,t_2)'=(2,1,-1,0)'+t_2(3,3,-1,1)',
+\]
+其中 \(t_2\) 为任意数。 \(\mdlgwhtsquare\)
+
+%% PDF 191 / 原印 181
+\ItemHeading{3. 在解析几何上的应用}
+\BookEntry{例 3.110}{ex:3.110}
+求平面上 \(n\) 个点 \((x_1,\allowbreak y_1),\allowbreak (x_2,\allowbreak y_2),\allowbreak \cdots,\allowbreak (x_n,\allowbreak y_n)\) 位于同一条直线上的充要条件。
+
+\par\textbf{解}\enspace 充要条件为第一个点和其余点代表的向量之差属于一个一维子空间，即 \((x_i-x_1,\allowbreak y_i-y_1)\) 都成比例。写成矩阵形式为
+\[
+\mathrm{r}\begin{pmatrix}x_2-x_1&x_3-x_1&\cdots&x_n-x_1\\y_2-y_1&y_3-y_1&\cdots&y_n-y_1\end{pmatrix}\le1,
+\]
+或
+\[
+\mathrm{r}\begin{pmatrix}x_1&x_2&x_3&\cdots&x_n\\y_1&y_2&y_3&\cdots&y_n\\1&1&1&\cdots&1\end{pmatrix}\le2.\ \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 3.111}{ex:3.111}
+求三维实空间中 4 点 \((x_i,\allowbreak y_i,\allowbreak z_i)\ (1\le i\le4)\) 共面的充要条件。
+
+\par\textbf{解}\enspace 设 4 点的向量为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3,\allowbreak \symbfit{\alpha}_4\)，则 4 点共面的充要条件是：向量组 \(\symbfit{\alpha}_2-\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_3-\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_4-\symbfit{\alpha}_1\) 的秩不超过 2。不难将此写成矩阵形式：
+\[
+\mathrm{r}\begin{pmatrix}x_2-x_1&x_3-x_1&x_4-x_1\\y_2-y_1&y_3-y_1&y_4-y_1\\z_2-z_1&z_3-z_1&z_4-z_1\end{pmatrix}\le2,
+\]
+或
+\[
+\mathrm{r}\begin{pmatrix}x_1&x_2&x_3&x_4\\y_1&y_2&y_3&y_4\\z_1&z_2&z_3&z_4\\1&1&1&1\end{pmatrix}\le3.\ \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 3.112}{ex:3.112}
+证明：通过平面内不在一条直线上的 3 点 \((x_1,\allowbreak y_1),\allowbreak (x_2,\allowbreak y_2),\allowbreak (x_3,\allowbreak y_3)\) 的圆方程为
+\[
+\begin{vmatrix}
+x^2+y^2&x&y&1\\x_1^2+y_1^2&x_1&y_1&1\\x_2^2+y_2^2&x_2&y_2&1\\x_3^2+y_3^2&x_3&y_3&1
+\end{vmatrix}=0.
+\]
+\par\textbf{证明}\enspace 圆方程可设为
+\[
+u_1(x^2+y^2)+u_2x+u_3y+u_4=0,
+\]
+%% PDF 192 / 原印 182
+\WhiteErrataSource{192}%
+于是得到未知数 \(u_1,\allowbreak u_2,\allowbreak u_3,\allowbreak u_4\) 的方程组为
+\[
+\begin{cases}
+(x_1^2+y_1^2)u_1+x_1u_2+y_1u_3+u_4=0,\\
+(x_2^2+y_2^2)u_1+x_2u_2+y_2u_3+u_4=0,\\
+(x_3^2+y_3^2)u_1+x_3u_2+y_3u_3+u_4=0.
+\end{cases}
+\]
+上述三个方程加上原圆方程组成一个含 4 个未知数、4 个方程式的齐次线性方程组，它有非零解的充要条件是系数行列式等于零，即
+\[
+\begin{vmatrix}
+x^2+y^2&x&y&1\\x_1^2+y_1^2&x_1&y_1&1\\x_2^2+y_2^2&x_2&y_2&1\\x_3^2+y_3^2&x_3&y_3&1
+\end{vmatrix}=0.
+\]
+由\hyperref[ex:3.110]{例 3.110} 可知 3 点不在一条直线上意味着
+\[
+\begin{vmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{vmatrix}\ne0,
+\]
+故圆方程不退化。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.113}{ex:3.113}
+求平面上不在一条直线上的 4 个点 \((x_1,\allowbreak y_1),\allowbreak (x_2,\allowbreak y_2),\allowbreak (x_3,\allowbreak y_3),\allowbreak (x_4,\allowbreak y_4)\) 位于同一个圆上的充要条件。
+
+\par\textbf{解}\enspace 由\hyperref[ex:3.112]{例 3.112} 可得充要条件为
+\[
+\begin{vmatrix}
+x_1^2+y_1^2&x_1&y_1&1\\x_2^2+y_2^2&x_2&y_2&1\\x_3^2+y_3^2&x_3&y_3&1\\x_4^2+y_4^2&x_4&y_4&1
+\end{vmatrix}=0.\ \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 3.114}{ex:3.114}
+已知平面上两条不同的二次曲线 \(a_ix^2+b_ixy+c_iy^2+d_ix+e_iy+f_i=0\ (i=1,\allowbreak 2)\) 交于 4 个不同的点 \((x_i,\allowbreak y_i)\ (1\le i\le4)\)。求证：过这 4 个点的二次曲线均可写为如下形状：
+\[
+\begin{aligned}
+&\lambda_1(a_1x^2+b_1xy+c_1y^2+d_1x+e_1y+f_1)\\
+&\qquad+\lambda_2(a_2x^2+b_2xy+c_2y^2+d_2x+e_2y+f_2)=0.
+\end{aligned}
+\]
+%% PDF 193 / 原印 183（§3.10 标题前）
+\par\textbf{证明}\enspace 显然上述曲线过这 4 个交点。现设 \(ax^2+bxy+cy^2+dx+ey+f=0\) 是过这 4 个交点的二次曲线，则有
+\begin{equation}\label{eq:3.3}
+\begin{cases}
+ax_1^2+bx_1y_1+cy_1^2+dx_1+ey_1+f=0,\\
+ax_2^2+bx_2y_2+cy_2^2+dx_2+ey_2+f=0,\\
+ax_3^2+bx_3y_3+cy_3^2+dx_3+ey_3+f=0,\\
+ax_4^2+bx_4y_4+cy_4^2+dx_4+ey_4+f=0.
+\end{cases}
+\end{equation}
+视 \(a,\allowbreak b,\allowbreak c,\allowbreak d,\allowbreak e,\allowbreak f\) 为未知数，则线性方程组 \eqref{eq:3.3} 有线性无关的解 \((a_1,\allowbreak b_1,\allowbreak c_1,\allowbreak d_1,\allowbreak e_1,\allowbreak f_1)'\)，\((a_2,\allowbreak b_2,\allowbreak c_2,\allowbreak d_2,\allowbreak e_2,\allowbreak f_2)'\)。如果能证明方程组 \eqref{eq:3.3} 的系数矩阵的秩等于 4，则这两个解就构成了基础解系，从而即得结论。
+
+容易验证 4 个交点中的任意 3 个点都不共线，而且经过坐标轴适当的旋转，可以假设这 4 个交点的横坐标 \(x_1,\allowbreak x_2,\allowbreak x_3,\allowbreak x_4\) 互不相同。用反证法证明结论，设方程组 \eqref{eq:3.3} 系数矩阵 \(\symbfit{A}\) 的秩小于 4。由任意 3 个交点不共线以及\hyperref[ex:3.110]{例 3.110} 可知，\((x_1,\allowbreak x_2,\allowbreak x_3,\allowbreak x_4)'\)，\((y_1,\allowbreak y_2,\allowbreak y_3,\allowbreak y_4)'\)，\((1,\allowbreak 1,\allowbreak 1,\allowbreak 1)'\) 线性无关，从而它们是 \(\symbfit{A}\) 的列向量的极大无关组，于是 \((x_1^2,\allowbreak x_2^2,\allowbreak x_3^2,\allowbreak x_4^2)'\) 是它们的线性组合，故可设 \(x_i^2=rx_i+sy_i+t\ (1\le i\le4)\)，其中 \(r,\allowbreak s,\allowbreak t\) 是实数。由于 \(x_1,\allowbreak x_2,\allowbreak x_3,\allowbreak x_4\) 互不相同，故 \(s\ne0\)，于是 \(y_i=\dfrac1s x_i^2-\dfrac rs x_i-\dfrac ts\ (1\le i\le4)\)。考虑 \(\symbfit{A}\) 的第一列、第二列、第四列和第六列构成的四阶行列式 \(|\symbfit{B}|\)，利用 Vandermonde 行列式容易算出 \(|\symbfit{B}|=-\dfrac1s\displaystyle\prod_{1\le i<j\le4}(x_i-x_j)\ne0\)，于是 \(\symbfit{A}\) 的秩等于 4，这与假设矛盾。因此方程组 \eqref{eq:3.3} 的系数矩阵的秩只能等于 4。 \(\mdlgwhtsquare\)

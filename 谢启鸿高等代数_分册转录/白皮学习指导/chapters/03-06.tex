@@ -1,0 +1,157 @@
+%% PDF 159 / 原印 149（自 §3.6 标题起）
+\section{子空间与商空间}
+\BookEntry{例 3.46}{ex:3.46}
+设 \(V=M_n(\mathbb K)\) 是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵全体组成的线性空间，\(\symbfit{A}\in V\)，求证：与 \(\symbfit{A}\) 乘法可交换的矩阵全体 \(C(\symbfit{A})\) 组成 \(V\) 的子空间且其维数不为零。又若 \(T\) 是 \(V\) 的非空子集，求证：与 \(T\) 中任一矩阵乘法可交换的矩阵全体 \(C(T)\) 也构成 \(V\) 的子空间且其维数不为零。
+
+%% PDF 160 / 原印 150
+\par\textbf{证明}\enspace 由于纯量阵 \(c\symbfit{I}_n\) 与任一 \(n\) 阶矩阵 \(\symbfit{A}\) 乘法可交换，故 \(L(\symbfit{I}_n)\subseteq C(\symbfit{A})\)。任取 \(\symbfit{B},\allowbreak \symbfit{C}\in C(\symbfit{A})\)，\(k\in\mathbb K\)，容易验证 \(\symbfit{B}+\symbfit{C}\in C(\symbfit{A})\)，\(k\symbfit{B}\in C(\symbfit{A})\)，故 \(C(\symbfit{A})\) 是 \(M_n(\mathbb K)\) 的子空间且其维数不为零。\(C(T)\) 的结论同理可证。 \(\mdlgwhtsquare\)
+
+下面的\hyperref[ex:3.47]{例 3.47} 给出了求子空间的和空间以及交空间的矩阵方法。对抽象的线性空间，可将它等同于行（列）向量空间，然后用矩阵方法来求解，这样做往往比较简便。
+
+\BookEntry{例 3.47}{ex:3.47}
+设 \(\symbfit{\alpha}_1=(1,\allowbreak 0,\allowbreak -1,\allowbreak 0),\allowbreak \symbfit{\alpha}_2=(0,\allowbreak 1,\allowbreak 2,\allowbreak 1),\allowbreak \symbfit{\alpha}_3=(2,\allowbreak 1,\allowbreak 0,\allowbreak 1)\) 是四维实行向量空间 \(V\) 中的向量，它们生成的子空间为 \(V_1\)，又向量 \(\symbfit{\beta}_1=(-1,\allowbreak 1,\allowbreak 1,\allowbreak 1),\allowbreak \symbfit{\beta}_2=(1,\allowbreak -1,\allowbreak -3,\allowbreak -1),\allowbreak \symbfit{\beta}_3=(-1,\allowbreak 1,\allowbreak -1,\allowbreak 1)\) 生成的子空间为 \(V_2\)，求子空间 \(V_1+V_2\) 和 \(V_1\cap V_2\) 的基。
+
+\par\textbf{解法 1}\enspace \(V_1+V_2\) 是由 \(\symbfit{\alpha}_i\) 和 \(\symbfit{\beta}_i\) 生成的，因此只要求出这 6 个向量的极大无关组即可。将这 6 个向量按列分块方式拼成矩阵，并用初等行变换将其化为阶梯形矩阵：
+\[
+\begin{pmatrix}1&0&2&-1&1&-1\\0&1&1&1&-1&1\\-1&2&0&1&-3&-1\\0&1&1&1&-1&1\end{pmatrix}\to
+\begin{pmatrix}1&0&2&-1&1&-1\\0&1&1&1&-1&1\\0&2&2&0&-2&-2\\0&0&0&0&0&0\end{pmatrix}\to
+\]
+\[
+\begin{pmatrix}1&0&2&-1&1&-1\\0&1&1&1&-1&1\\0&0&0&-2&0&-4\\0&0&0&0&0&0\end{pmatrix},
+\]
+故可取 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\beta}_1\) 为 \(V_1+V_2\) 的基（不唯一）。
+
+再来求 \(V_1\cap V_2\) 的基。首先注意到 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2\) 是 \(V_1\) 的基（从上面的矩阵即可看出），又不难验证 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2\) 是 \(V_2\) 的基，\(V_2\) 中的向量可以表示为 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2\) 的线性组合。假设 \(t_1\symbfit{\beta}_1+t_2\symbfit{\beta}_2\) 属于 \(V_1\)，则向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak t_1\symbfit{\beta}_1+t_2\symbfit{\beta}_2\) 和向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2\) 的秩相等（因为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2\) 是 \(V_1\) 的基）。因此，我们可以用矩阵方法来求出参数 \(t_1,\allowbreak t_2\)。注意到
+\[
+\begin{pmatrix}1&0&-t_1+t_2\\0&1&t_1-t_2\\-1&2&t_1-3t_2\\0&1&t_1-t_2\end{pmatrix}\to
+\begin{pmatrix}1&0&-t_1+t_2\\0&1&t_1-t_2\\0&2&-2t_2\\0&0&0\end{pmatrix}\to
+\begin{pmatrix}1&0&-t_1+t_2\\0&1&t_1-t_2\\0&0&-2t_1\\0&0&0\end{pmatrix},
+\]
+故可得 \(t_1=0\)，所以 \(V_1\cap V_2\) 的基可取为 \(\symbfit{\beta}_2\)。
+%% PDF 161 / 原印 151
+\par\textbf{解法 2}\enspace 求 \(V_1+V_2\) 的基同解法 1，现用解线性方程组的方法来求 \(V_1\cap V_2\) 的基。因为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2\) 是 \(V_1\) 的基，\(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2\) 是 \(V_2\) 的基，故对任一向量 \(\symbfit{\gamma}\in V_1\cap V_2\)，\(\symbfit{\gamma}=x_1\symbfit{\alpha}_1+x_2\symbfit{\alpha}_2=(-x_3)\symbfit{\beta}_1+(-x_4)\symbfit{\beta}_2\)。因此，求向量 \(\symbfit{\gamma}\) 等价于求解线性方程组
+\[
+x_1\symbfit{\alpha}_1+x_2\symbfit{\alpha}_2+x_3\symbfit{\beta}_1+x_4\symbfit{\beta}_2=\mathbf{0}.
+\]
+通过初等行变换将其系数矩阵 \((\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2)\) 进行化简：
+\[
+\begin{pmatrix}1&0&-1&1\\0&1&1&-1\\0&0&-2&0\\0&0&0&0\end{pmatrix}\to\begin{pmatrix}1&0&0&1\\0&1&0&-1\\0&0&1&0\\0&0&0&0\end{pmatrix},
+\]
+故上述线性方程组的通解为 \((x_1,\allowbreak x_2,\allowbreak x_3,\allowbreak x_4)=k(-1,\allowbreak 1,\allowbreak 0,\allowbreak 1)\)，从而 \(\symbfit{\gamma}=-k(\symbfit{\alpha}_1-\symbfit{\alpha}_2)=-k\symbfit{\beta}_2\ (k\in \mathbb{R})\)，于是 \(\symbfit{\beta}_2\) 是 \(V_1\cap V_2\) 的基。 \(\mdlgwhtsquare\)
+
+要证明向量空间 \(V\) 是其子空间 \(V_1,\allowbreak V_2\) 的直和，只需证明两件事：一是证明 \(V\) 中任一向量均可表示为 \(V_1\) 与 \(V_2\) 中向量之和，即 \(V=V_1+V_2\)；二是证明 \(V_1\) 与 \(V_2\) 的交等于零。下面是两个典型的例子。
+
+\BookEntry{例 3.48}{ex:3.48}
+设 \(V\) 是数域 \(\mathbb{F}\) 上 \(n\) 阶矩阵组成的向量空间，\(V_1\) 和 \(V_2\) 分别是 \(\mathbb{F}\) 上对称矩阵和反对称矩阵组成的子集。求证：\(V_1\) 和 \(V_2\) 都是 \(V\) 的子空间且 \(V=V_1\oplus V_2\)。
+
+\par\textbf{证明}\enspace 由于对称矩阵之和仍是对称矩阵，一个数乘以对称矩阵仍是对称矩阵，因此 \(V_1\) 是 \(V\) 的子空间。同理 \(V_2\) 也是 \(V\) 的子空间。又由\hyperref[ex:2.10]{例 2.10} 可知，任一 \(n\) 阶矩阵都可以表示为一个对称矩阵和一个反对称矩阵之和，故 \(V=V_1+V_2\)。若一个矩阵既是对称矩阵又是反对称矩阵，则它一定是零矩阵。这就是说 \(V_1\cap V_2=0\)。于是 \(V=V_1\oplus V_2\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.49}{ex:3.49}
+设 \(V_1,\allowbreak V_2\) 分别是数域 \(\mathbb{F}\) 上的齐次线性方程组 \(x_1=x_2=\cdots=x_n\) 与 \(x_1+x_2+\cdots+x_n=0\) 的解空间，求证：\(\mathbb{F}^n=V_1\oplus V_2\)。
+
+\par\textbf{证明}\enspace 由线性方程组解的定理知，\(V_1\) 的维数是 1，\(V_2\) 的维数是 \(n-1\)。若列向量 \(\symbfit{\alpha}\in V_1\cap V_2\)，则 \(\symbfit{\alpha}\) 既是第一个线性方程组的解，也是第二个线性方程组的解，不难看出 \(\symbfit{\alpha}\) 只能等于零向量，因此 \(V_1\cap V_2=0\)。又因为
+\[
+\dim(V_1\oplus V_2)=\dim V_1+\dim V_2=1+(n-1)=n=\dim \mathbb{F}^n,
+\]
+故 \(\mathbb{F}^n=V_1\oplus V_2\)。 \(\mdlgwhtsquare\)
+
+%% PDF 162 / 原印 152
+\BookEntry{例 3.50}{ex:3.50}
+设 \(U,\allowbreak V\) 是数域 \(\mathbb K\) 上的两个线性空间，\(W=U\times V\) 是 \(U\) 和 \(V\) 的积集合，即 \(W=\{(\symbfit{u},\allowbreak \symbfit{v})\mid\symbfit{u}\in U,\allowbreak \symbfit{v}\in V\}\)。现在 \(W\) 上定义加法和数乘：
+\[
+(\symbfit{u}_1,\symbfit{v}_1)+(\symbfit{u}_2,\symbfit{v}_2)=(\symbfit{u}_1+\symbfit{u}_2,\symbfit{v}_1+\symbfit{v}_2),\quad
+k(\symbfit{u},\symbfit{v})=(k\symbfit{u},k\symbfit{v}).
+\]
+验证：\(W\) 是 \(\mathbb K\) 上的线性空间（这个线性空间称为 \(U\) 和 \(V\) 的外直和）。
+
+又若设 \(U'=\{(\symbfit{u},\allowbreak \mathbf{0})\mid\symbfit{u}\in U\}\)，\(V'=\{(\mathbf{0},\allowbreak \symbfit{v})\mid\symbfit{v}\in V\}\)，求证：\(U',\allowbreak V'\) 是 \(W\) 的子空间，\(U'\) 和 \(U\) 同构，\(V'\) 和 \(V\) 同构，并且 \(W=U'\oplus V'\)。
+
+\par\textbf{证明}\enspace 容易验证 \(W\) 在上述加法和数乘下满足线性空间的 8 条公理，从而是 \(\mathbb K\) 上的线性空间。任取 \((\symbfit{u}_1,\allowbreak \mathbf{0}),\allowbreak (\symbfit{u}_2,\allowbreak \mathbf{0})\in U'\)，\(k\in\mathbb K\)，则 \((\symbfit{u}_1,\allowbreak \mathbf{0})+(\symbfit{u}_2,\allowbreak \mathbf{0})=(\symbfit{u}_1+\symbfit{u}_2,\allowbreak \mathbf{0})\in U'\)，\(k(\symbfit{u}_1,\allowbreak \mathbf{0})=(k\symbfit{u}_1,\allowbreak \mathbf{0})\in U'\)，因此 \(U'\) 是 \(W\) 的子空间。同理可证 \(V'\) 是 \(W\) 的子空间。构造映射 \(\varphi:U\to U'\)，\(\varphi(\symbfit{u})=(\symbfit{u},\allowbreak \mathbf{0})\)，容易验证 \(\varphi\) 是一一对应并且保持加法和数乘运算，所以 \(\varphi:U\to U'\) 是一个线性同构。构造映射 \(\psi:V\to V'\)，\(\psi(\symbfit{v})=(\mathbf{0},\allowbreak \symbfit{v})\)，同理可证 \(\psi:V\to V'\) 是一个线性同构。显然 \(U'\cap V'=0\)，又对 \(W\) 中任一向量 \((\symbfit{u},\allowbreak \symbfit{v})\)，有 \((\symbfit{u},\allowbreak \symbfit{v})=(\symbfit{u},\allowbreak \mathbf{0})+(\mathbf{0},\allowbreak \symbfit{v})\in U'+V'\)，因此 \(W=U'\oplus V'\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.51}{ex:3.51}
+设 \(U\) 是 \(V\) 的子空间，求证：存在 \(V\) 的子空间 \(W\)，使得 \(V=U\oplus W\)。这样的子空间 \(W\) 称为子空间 \(U\) 在 \(V\) 中的补空间。
+
+\par\textbf{证明}\enspace 取子空间 \(U\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_m\}\)，由基扩张定理可将其扩张为 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_m,\allowbreak \symbfit{e}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)。令 \(W=L(\symbfit{e}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n)\)，则 \(V=U+W\)。由于 \(\{\symbfit{e}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 是 \(W\) 的一组基，故 \(\dim V=\dim U+\dim W\)，从而 \(V=U\oplus W\)。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 在\hyperref[ex:3.51]{上例}中 \(U\cap W=\{\mathbf{0}\}\)，而不是 \(U\cap W=\varnothing\)；同时 \(V=U+W\) 是子空间的和，而不是 \(V=U\cup W\)。因此，补空间绝不是补集，请读者务必注意！一般来说，补空间并不唯一。例如，若 \(\dim V-\dim U\ge1\) 且 \(\dim U\ge1\)，则 \(U\) 有无限个补空间。
+
+和两个子空间的情形不同，要判定子空间 \(V_1,\allowbreak V_2,\allowbreak \cdots,\allowbreak V_m\ (m\ge3)\) 的和是否为直和，只验证 \(V_i\cap V_j=0\ (1\le i<j\le m)\) 是远远不够的。例如 \(\mathbb{R}_2\) 的 3 个子空间：\(V_1=\{(a,\allowbreak 0)\mid a\in \mathbb{R}\}\)，\(V_2=\{(0,\allowbreak b)\mid b\in \mathbb{R}\}\)，\(V_3=\{(a,\allowbreak a)\mid a\in \mathbb{R}\}\)，它们满足 \(V_i\cap V_j=0\ (1\le i<j\le3)\)，但 \(V_1+V_2+V_3\) 不是直和。因此在子空间个数多于两个的情形下，我们通常需要利用 \S\S 3.1.5 定理 5 来进行直和判定。
+
+\BookEntry{例 3.52}{ex:3.52}
+若 \(V=U\oplus W\) 且 \(U=U_1\oplus U_2\)，求证：\(V=U_1\oplus U_2\oplus W\)。
+
+\par\textbf{证明}\enspace 由 \(U=U_1\oplus U_2\) 可得 \(U_1\cap U_2=0\)；由 \(V=U\oplus W\) 可得 \((U_1+U_2)\cap W=U\cap W=0\)，因此由 \S\S 3.1.5 定理 5 (2) 可得 \(U_1+U_2+W\) 是直和，从而 \(V=U_1+U_2+W=U_1\oplus U_2\oplus W\)。 \(\mdlgwhtsquare\)
+
+%% PDF 163 / 原印 153
+\WhiteErrataSource{163}%
+\BookEntry{例 3.53}{ex:3.53}
+求证：每一个 \(n\) 维线性空间均可表示为 \(n\) 个一维子空间的直和。
+
+\par\textbf{证明}\enspace 设 \(V\) 是 \(n\) 维线性空间，取其一组基为 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)。设 \(V_i=L(\symbfit{e}_i)\ (1\le i\le n)\)，则 \(V_i\) 是 \(V\) 的一维子空间且 \(V=V_1+V_2+\cdots+V_n\)。注意到 \(\dim V=n=\dim V_1+\dim V_2+\cdots+\dim V_n\)，故由 \S\S 3.1.5 定理 5 (3) 可知，\(V=V_1\oplus V_2\oplus \cdots\oplus V_n\)。注意到 \(V_i\) 的基是 \(\{\symbfit{e}_i\}\)，因此 \(V_i\ (1\le i\le n)\) 的基能拼成 \(V\) 的基，故由 \S\S 3.1.5 定理 5 (4) 也可得到结论。再注意到 \(V\) 中任一向量写成基向量 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 的线性组合时，其表示是唯一的。这就是说，\(V\) 中任一向量写成 \(V_i\) 中的向量之和时，其表示是唯一的，故由 \S\S 3.1.5 定理 5 (5) 同样可得结论。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.54}{ex:3.54}
+设 \(V_1,\allowbreak V_2,\allowbreak \cdots,\allowbreak V_m\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 的 \(m\) 个真子空间，证明：在 \(V\) 中必存在一个向量 \(\symbfit{\alpha}\)，它不属于任何一个 \(V_i\)。
+
+\par\textbf{证明}\enspace 对个数 \(m\) 进行归纳，当 \(m=1\) 时结论显然成立。设 \(m=k\) 时结论成立，现要证明 \(m=k+1\) 时结论也成立。由归纳假设，存在向量 \(\symbfit{\alpha}\)，它不属于任何一个 \(V_i\ (1\le i\le k)\)。若 \(\symbfit{\alpha}\) 也不属于 \(V_{k+1}\)，则结论已成立，因此可设 \(\symbfit{\alpha}\in V_{k+1}\)。在 \(V_{k+1}\) 外选一个向量 \(\symbfit{\beta}\)，作集合 \(M=\{t\symbfit{\alpha}+\symbfit{\beta}\mid t\in \mathbb{F}\}\)。事实上，我们可将 \(M\) 看成是通过 \(\symbfit{\beta}\) 的终点且平行于 \(\symbfit{\alpha}\) 的一根“直线”，现要证明它和每个 \(V_i\) 最多只有一个交点。首先，\(M\) 和 \(V_{k+1}\) 无交点，因为若 \(t\symbfit{\alpha}+\symbfit{\beta}\in V_{k+1}\)，则从 \(t\symbfit{\alpha}\in V_{k+1}\) 可推出 \(\symbfit{\beta}\in V_{k+1}\)，与假设矛盾。又若对某个 \(V_i\ (i<k+1)\)，存在 \(t_1\ne t_2\)，使得 \(t_1\symbfit{\alpha}+\symbfit{\beta}\in V_i\)，\(t_2\symbfit{\alpha}+\symbfit{\beta}\in V_i\)，则 \((t_1-t_2)\symbfit{\alpha}\in V_i\)，从而导致 \(\symbfit{\alpha}\in V_i\)，与假设矛盾。因此，\(M\) 中只有有限个向量属于 \(V_i\) 的并集，而 \(t\) 有无穷多个选择，由此即得结论。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 上述证明要用到任意一个数域都有无穷个元素这一事实。因此，对于有限域（读者以后可能会学到）上的向量空间，\hyperref[ex:3.54]{上例}结论不一定成立。
+
+\BookEntry{例 3.55}{ex:3.55}
+设 \(V_1,\allowbreak V_2,\allowbreak \cdots,\allowbreak V_m\) 是数域 \(\mathbb{F}\) 上向量空间 \(V\) 的 \(m\) 个真子空间，证明：\(V\) 中必有一组基，使得每个基向量都不在诸 \(V_i\) 的并中。
+
+\par\textbf{证明}\enspace 由\hyperref[ex:3.54]{例 3.54} 可知，存在非零向量 \(\symbfit{e}_1\in V\)，使得 \(\symbfit{e}_1\notin\displaystyle\bigcup_{i=1}^m V_i\)。定义 \(V_{m+1}=L(\symbfit{e}_1)\)，再由\hyperref[ex:3.54]{例 3.54} 可知，存在向量 \(\symbfit{e}_2\in V\)，使得 \(\symbfit{e}_2\notin\displaystyle\bigcup_{i=1}^{m+1}V_i\)。由\hyperref[ex:3.8]{例 3.8} 可知，\(\symbfit{e}_2\notin L(\symbfit{e}_1)\) 意味着 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2\) 线性无关。重新定义 \(V_{m+1}=L(\symbfit{e}_1,\allowbreak \symbfit{e}_2)\)，再由\hyperref[ex:3.54]{例 3.54} 可知，存在向量 \(\symbfit{e}_3\in V\)，使得 \(\symbfit{e}_3\notin\displaystyle\bigcup_{i=1}^{m+1}V_i\)。再由\hyperref[ex:3.8]{例 3.8} 可知，\(\symbfit{e}_3\notin L(\symbfit{e}_1,\allowbreak \symbfit{e}_2)\) 意味着 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{e}_3\) 线性无关。不断重复上述讨论，即添加线性无关的向量重新定义 \(V_{m+1}\)，并反复利用\hyperref[ex:3.54]{例 3.54} 和\hyperref[ex:3.8]{例 3.8} 的结论，最后可以得到 \(n\) 个线性无关的向量 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\)，它们构成 \(V\) 的一组基，且满足 \(\symbfit{e}_j\notin\displaystyle\bigcup_{i=1}^m V_i\ (1\le j\le n)\)。 \(\mdlgwhtsquare\)
+
+%% PDF 164 / 原印 154
+例 3.55 上述选取过程用于有限维 \(V\)。若 \(V\) 无限维，记 \(S=V\setminus\bigcup_iV_i\)。由\hyperref[ex:3.54]{例 3.54} 可取 \(\symbfit{w}\in S\)。任给 \(\symbfit{v}\in V\)，直线 \(\symbfit{v}+t\symbfit{w}\) 对每个 \(V_i\) 至多有一个交点，否则两点之差会使 \(\symbfit{w}\in V_i\)。数域无限，故可取 \(t\) 使 \(\symbfit{v}+t\symbfit{w}\in S\)，于是 \(\symbfit{v}=(\symbfit{v}+t\symbfit{w})-t\symbfit{w}\in L(S)\)。所以 \(S\) 张成 \(V\)，从中选出一组基即得结论。
+
+利用“几何问题代数化”这一技巧，还可以对有限维情形给出上述两道例题的一个统一证法。
+
+\par\textbf{\hyperref[ex:3.54]{例 3.54} 和例 3.55 的证法 2}\enspace 任取 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)。对任意的正整数 \(k\)，构造 \(V\) 中向量 \(\symbfit{\alpha}_k=\symbfit{e}_1+k\symbfit{e}_2+\cdots+k^{n-1}\symbfit{e}_n\)，设向量族 \(S=\{\symbfit{\alpha}_k\mid k=1,\allowbreak 2,\allowbreak \cdots\}\)。由\hyperref[ex:3.41]{例 3.41} 可知，\(S\) 中任意 \(n\) 个不同的向量都构成 \(V\) 的一组基。因为 \(V_i\) 都是 \(V\) 的真子空间，所以每个 \(V_i\) 至多包含 \(S\) 中 \(n-1\) 个向量。由于 \(S\) 是无限集合，故存在某个向量 \(\symbfit{\alpha}_k\)，使得 \(\symbfit{\alpha}_k\) 不属于任何一个 \(V_i\)，这就证明了\hyperref[ex:3.54]{例 3.54}。进一步，在 \(S\) 中还存在 \(n\) 个不同的向量 \(\symbfit{\alpha}_{k_1},\allowbreak \symbfit{\alpha}_{k_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{k_n}\)，使得每个 \(\symbfit{\alpha}_{k_j}\) 都不属于任何一个 \(V_i\)，此时 \(\{\symbfit{\alpha}_{k_1},\allowbreak \symbfit{\alpha}_{k_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{k_n}\}\) 就构成了 \(V\) 的一组基，这就证明了例 3.55。 \(\mdlgwhtsquare\)
+
+在下面两个例子中，我们将介绍商空间的概念及其基本性质，并证明商空间与补空间同构。
+
+\BookEntry{例 3.56}{ex:3.56}
+设 \(V\) 是数域 \(\mathbb K\) 上的线性空间，\(U\) 是 \(V\) 的子空间。对任意的 \(\symbfit{v}\in V\)，集合 \(\symbfit{v}+U:=\{\symbfit{v}+\symbfit{u}\mid \symbfit{u}\in U\}\) 称为 \(\symbfit{v}\) 的 \(U\)-陪集。在所有 \(U\)-陪集构成的集合 \(S=\{\symbfit{v}+U\mid \symbfit{v}\in V\}\) 中，定义加法和数乘如下，其中 \(\symbfit{v}_1,\allowbreak \symbfit{v}_2\in V\)，\(k\in\mathbb K\)：
+\[
+(\symbfit{v}_1+U)+(\symbfit{v}_2+U):=(\symbfit{v}_1+\symbfit{v}_2)+U,\quad
+k\cdot(\symbfit{v}_1+U):=k\cdot\symbfit{v}_1+U.
+\]
+证明下列结论成立：
+\par (1) \(U\)-陪集之间的关系是：作为集合或者相等，或者不相交；
+\par (2) \(\symbfit{v}_1+U=\symbfit{v}_2+U\)（作为集合相等）当且仅当 \(\symbfit{v}_1-\symbfit{v}_2\in U\)。特别地，\(\symbfit{v}+U\) 是 \(V\) 的子空间当且仅当 \(\symbfit{v}\in U\)；
+\par (3) \(S\) 中的加法以及 \(\mathbb K\) 关于 \(S\) 的数乘不依赖于代表元的选取，即若 \(\symbfit{v}_1+U=\symbfit{v}'_1+U\) 以及 \(\symbfit{v}_2+U=\symbfit{v}'_2+U\)，则 \((\symbfit{v}_1+U)+(\symbfit{v}_2+U)=(\symbfit{v}'_1+U)+(\symbfit{v}'_2+U)\)，以及 \(k\cdot(\symbfit{v}_1+U)=k\cdot(\symbfit{v}'_1+U)\)；
+\par (4) \(S\) 在上述加法和数乘下成为数域 \(\mathbb K\) 上的线性空间，称为 \(V\) 关于子空间 \(U\) 的商空间，记为 \(V/U\)。
+
+\par\textbf{证明}\enspace (1) 设 \((\symbfit{v}_1+U)\cap(\symbfit{v}_2+U)\ne\varnothing\)，即存在 \(\symbfit{u}_1,\allowbreak \symbfit{u}_2\in U\)，使得 \(\symbfit{v}_1+\symbfit{u}_1=\symbfit{v}_2+\symbfit{u}_2\)，从而 \(\symbfit{v}_1-\symbfit{v}_2=\symbfit{u}_2-\symbfit{u}_1\in U\)，于是
+\[
+\symbfit{v}_1+U=\symbfit{v}_2+(\symbfit{v}_1-\symbfit{v}_2)+U\subseteq\symbfit{v}_2+U,\quad
+\symbfit{v}_2+U=\symbfit{v}_1+(\symbfit{v}_2-\symbfit{v}_1)+U\subseteq\symbfit{v}_1+U,
+\]
+因此 \(\symbfit{v}_1+U=\symbfit{v}_2+U\)。
+\par (2) 由 (1) 的证明过程即得。特别地，\(\symbfit{v}+U\) 是 \(V\) 的子空间 \(\Rightarrow \mathbf{0}\in\symbfit{v}+U\Rightarrow\symbfit{v}\in U\Rightarrow\symbfit{v}+U=U\) 是 \(V\) 的子空间。
+%% PDF 165 / 原印 155（§3.7 标题前）
+\par (3) 若 \(\symbfit{v}_1+U=\symbfit{v}'_1+U\) 以及 \(\symbfit{v}_2+U=\symbfit{v}'_2+U\)，则存在 \(\symbfit{u}_1,\allowbreak \symbfit{u}_2\in U\)，使得 \(\symbfit{v}_1-\symbfit{v}'_1=\symbfit{u}_1\)，\(\symbfit{v}_2-\symbfit{v}'_2=\symbfit{u}_2\)，从而 \((\symbfit{v}_1+\symbfit{v}_2)-(\symbfit{v}'_1+\symbfit{v}'_2)=\symbfit{u}_1+\symbfit{u}_2\in U\)，\(k\cdot\symbfit{v}_1-k\cdot\symbfit{v}'_1=k\cdot\symbfit{u}_1\in U\)，于是
+\[
+(\symbfit{v}_1+U)+(\symbfit{v}_2+U)=(\symbfit{v}_1+\symbfit{v}_2)+U=(\symbfit{v}'_1+\symbfit{v}'_2)+U=(\symbfit{v}'_1+U)+(\symbfit{v}'_2+U),
+\]
+\[
+k\cdot(\symbfit{v}_1+U)=k\cdot\symbfit{v}_1+U=k\cdot\symbfit{v}'_1+U=k\cdot(\symbfit{v}'_1+U).
+\]
+\par (4) 请读者自行验证加法和数乘满足线性空间的 8 条公理。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.57}{ex:3.57}
+设 \(V\) 是数域 \(\mathbb K\) 上的 \(n\) 维线性空间，\(U\) 是 \(V\) 的子空间，\(W\) 是 \(U\) 的补空间，证明：\(\dim V/U=\dim V-\dim U\)，并且存在线性同构 \(\varphi:W\to V/U\)。
+
+\par\textbf{证明}\enspace 取子空间 \(U\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_m\}\)，补空间 \(W\) 的一组基 \(\{\symbfit{e}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)，则 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_m,\allowbreak \symbfit{e}_{m+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 是 \(V\) 的一组基。我们断言 \(\{\symbfit{e}_{m+1}+U,\allowbreak \cdots,\allowbreak \symbfit{e}_n+U\}\) 是商空间 \(V/U\) 的一组基。一方面，对任意的 \(\symbfit{v}\in V\)，设 \(\symbfit{v}=\displaystyle\sum_{i=1}^n a_i\symbfit{e}_i\)，则
+\[
+\symbfit{v}+U=\Bigl(\sum_{i=1}^n a_i\symbfit{e}_i\Bigr)+U
+=\Bigl(\sum_{i=m+1}^n a_i\symbfit{e}_i\Bigr)+U
+=\sum_{i=m+1}^n a_i(\symbfit{e}_i+U).
+\]
+另一方面，设 \(a_{m+1},\allowbreak \cdots,\allowbreak a_n\in\mathbb K\)，使得 \(\displaystyle\sum_{i=m+1}^n a_i(\symbfit{e}_i+U)=\mathbf{0}+U\)，即 \(\Bigl(\displaystyle\sum_{i=m+1}^n a_i\symbfit{e}_i\Bigr)+U=U\)，从而 \(\displaystyle\sum_{i=m+1}^n a_i\symbfit{e}_i\in U\)。于是存在 \(a_1,\allowbreak \cdots,\allowbreak a_m\in\mathbb K\)，使得 \(\displaystyle\sum_{i=m+1}^n a_i\symbfit{e}_i=-\sum_{i=1}^m a_i\symbfit{e}_i\)，即 \(\displaystyle\sum_{i=1}^n a_i\symbfit{e}_i=\mathbf{0}\)，从而 \(a_i=0\ (1\le i\le n)\)。因此，\(\dim V/U=n-m=\dim V-\dim U\)。
+
+对任意的 \(\symbfit{w}\in W\)，设 \(\symbfit{w}=\displaystyle\sum_{i=m+1}^n a_i\symbfit{e}_i\)，定义映射 \(\varphi:W\to V/U\) 为
+\[
+\varphi(\symbfit{w})=\symbfit{w}+U=\sum_{i=m+1}^n a_i(\symbfit{e}_i+U).
+\]
+容易验证 \(\varphi\) 保持加法和数乘，并且是一一对应，从而是线性同构。 \(\mdlgwhtsquare\)

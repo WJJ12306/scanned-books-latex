@@ -1,0 +1,50 @@
+\documentclass[10pt,UTF8,openany,twoside,fontset=fandol]{ctexbook}
+\usepackage[paperwidth=162mm,paperheight=230mm,inner=14.5mm,outer=20mm,
+  top=21mm,bottom=18mm,footskip=7mm]{geometry}
+\usepackage{amsmath,enumitem,fancyhdr,needspace,tabularx,unicode-math}
+\usepackage{arydshln}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\setCJKfamilyfont{bookkai}[AutoFakeBold=1.4]{FandolKai-Regular}
+\newcommand{\BookKai}{\CJKfamily{bookkai}}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\WhiteErrataSource}[1]{\hypertarget{white.errata.source.#1}{}}
+\pdfstringdefDisableCommands{\def\ziju#1{}}
+
+\ctexset{
+  chapter={name={第,章},number=\arabic{chapter},format=\raggedright,
+    nameformat=\songti\zihao{3},numberformat=\bfseries\zihao{2},
+    titleformat=\heiti\zihao{2}\ziju{0.95},
+    aftername=\par\nobreak\vskip 2.5mm,
+    beforeskip=10mm,afterskip=5mm,pagestyle=fancy},
+  section={name={\S\space,},number=\thechapter.\arabic{section},
+    format=\centering\large,numberformat=\bfseries,titleformat=\kaishu,
+    aftername=\hspace{0.7em},beforeskip=6mm,afterskip=6mm},
+  subsection={format=\raggedright\large,numberformat=\bfseries,
+    titleformat=\kaishu,aftername=\hspace{1em},beforeskip=5mm,afterskip=5mm}
+}
+\numberwithin{equation}{chapter}
+\setlength{\parindent}{2em}
+\setlist[enumerate]{label=\arabic*.,leftmargin=2.9em,itemsep=2pt,topsep=3pt}
+\fancyhf{}
+\fancyfoot[LE]{\hspace{2mm}\small\(\cdot\ \thepage\ \cdot\)}
+\fancyfoot[RO]{\small\(\cdot\ \thepage\ \cdot\)\hspace{2mm}}
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\raggedbottom
+
+\newcommand{\BookEntry}[2]{\par\indent\phantomsection\label{#2}\textbf{#1}\enspace\ignorespaces}
+\newcommand{\ItemHeading}[1]{\par\medskip\indent\textbf{#1}\par\nobreak\smallskip}
+\newcommand{\ExerciseType}[1]{\par\Needspace{6\baselineskip}\medskip\indent{\BookKai\bfseries #1}\par\nobreak\medskip}
+\newcommand{\ChoicesFour}[4]{%
+  \par\nobreak\vspace{2pt}\nointerlineskip\noindent
+  \begin{tabularx}{\linewidth}{@{}*{4}{>{\raggedright\arraybackslash}X}@{}}
+    (A) #1 & (B) #2 & (C) #3 & (D) #4
+  \end{tabularx}}
+\newcommand{\ChoicesTwo}[4]{%
+  \par\nobreak\vspace{2pt}\nointerlineskip\noindent
+  \begin{tabularx}{\linewidth}{@{}*{2}{>{\raggedright\arraybackslash}X}@{}}
+    (A) #1 & (B) #2\\
+    (C) #3 & (D) #4
+  \end{tabularx}}
+

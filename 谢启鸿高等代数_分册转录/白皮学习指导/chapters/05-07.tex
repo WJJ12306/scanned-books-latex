@@ -1,0 +1,111 @@
+%% 来源：PDF 266 / 原印 256（自 §5.7 起）
+\section{实系数多项式}
+下面 3 个例题是实系数多项式的基本性质。
+
+\BookEntry{例 5.39}{ex:white-5-39}
+设 \(f(x)\) 是复数域上的多项式，若对任意的实数 \(c\)，\(f(c)\) 总是实数，求证：\(f(x)\) 是实系数多项式。
+
+\textbf{证明}\enspace 设 \(f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\)，分别令 \(x=0,1,2,\cdots,n\)，得到一个以 \(a_n,a_{n-1},\cdots,a_1,a_0\) 为未知数、由 \(n+1\) 个方程式组成的实系数线性方程组。该方程组的系数行列式是一个非零的 Vandermonde 行列式，故方程组必有唯一解，且解为实数。因此 \(f(x)\) 是实系数多项式。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.40}{ex:white-5-40}
+证明：奇数次实系数多项式必有实数根。
+
+\textbf{证明}\enspace 实系数多项式的虚根总是成对出现的，因此奇数次实系数多项式必有实数根。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 267 / 原印 257
+\WhiteErrataSource{267}%
+\BookEntry{例 5.41}{ex:white-5-41}
+设 \(f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\) 是实系数多项式，求证：
+
+(1) 若 \(a_i\)（\(0\le i\le n\)）全是正数或全是负数，则 \(f(x)\) 没有非负实根。
+
+(2) 若 \((-1)^i a_i\)（\(0\le i\le n\)）全是正数或全是负数，则 \(f(x)\) 没有非正实根。
+
+(3) 若 \(a_n>0\) 且 \((-1)^{n-i}a_i>0\)（\(0\le i\le n-1\)），则 \(f(x)\) 没有非正实根；若 \(a_n>0\) 且 \((-1)^{n-i}a_i\ge0\)（\(0\le i\le n-1\)），则 \(f(x)\) 没有负实根。
+
+\textbf{证明}\enspace (1) 若 \(a_i\) 全是正数且 \(f(x)\) 有非负实根 \(c\ge0\)，代入后可得
+\[
+f(c)=a_nc^n+a_{n-1}c^{n-1}+\cdots+a_1c+a_0\ge a_0>0,
+\]
+这和 \(c\) 是根矛盾，因此 \(f(x)\) 没有非负实根。同理可证 \(a_i\) 全是负数的情形。
+
+(2) 和 (3) 同理可证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.42}{ex:white-5-42}
+令 \(\Delta=\dfrac{q^2}{4}+\dfrac{p^3}{27}\) 是实系数三次方程 \(x^3+px+q=0\) 的判别式，求证：
+
+(1) 若 \(\Delta>0\)，则方程有 1 个实根和 2 个共轭复根；
+
+(2) 若 \(\Delta=0\)，则方程的 3 个根均为实根，且至少有两个相同；若 \(p=q=0\)，则三根相同；
+
+(3) 若 \(\Delta<0\)，则方程有 3 个互不相等的实根。
+
+\textbf{证明}\enspace 注意到本题中的 \(\Delta\) 和三次方程用结式定义的判别式相差一个负数（参考\hyperref[ex:white-5-65]{例 5.65}），故由\hyperref[ex:white-5-70]{例 5.70} 即得本题结论。本题也可用 Cardano 公式直接证明。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.43}{ex:white-5-43}
+求证：实系数方程 \(x^3+px^2+qx+r=0\) 的根的实部全是负数的充要条件是
+\[
+p>0,\quad r>0,\quad pq>r.
+\]
+\textbf{证明}\enspace 先证必要性。设原方程的 3 个根为 \(x_1,x_2,x_3\)，其中 \(x_1\) 是实数根，\(x_1<0\)。另假设 \(x_2=a+b\mathrm i,\ x_3=a-b\mathrm i,\ a<0\)，则
+\[
+\begin{aligned}
+p&=-(x_1+x_2+x_3)=-(x_1+2a)>0,\\
+r&=-x_1x_2x_3=-x_1(a^2+b^2)>0.
+\end{aligned}
+\]
+\[
+\begin{aligned}
+pq-r&=-(x_1+2a)(x_1x_2+x_1x_3+x_2x_3)+x_1(a^2+b^2)\\
+&=-(x_1+2a)(2x_1a+a^2+b^2)+x_1(a^2+b^2)\\
+&=-2a\bigl((x_1+a)^2+b^2\bigr)>0.
+\end{aligned}
+\]
+又假设 \(x_1,x_2,x_3\) 全是负实数，则显然 \(p>0,\ q>0,\ r>0\)，而
+\[
+\begin{aligned}
+pq-r&=-(x_1+x_2+x_3)(x_1x_2+x_1x_3+x_2x_3)+x_1x_2x_3\\
+&=-(x_1^2+q)(x_2+x_3)>0.
+\end{aligned}
+\]
+
+%% 来源：PDF 268 / 原印 258（至 §5.8 前）
+再证充分性。由 \(p>0,\ r>0,\ pq-r>0\) 可知 \(q>0\)，若方程的根是实数，则此根必是负数。现假设方程有根 \(x_1<0,\ x_2=a+b\mathrm i,\ x_3=a-b\mathrm i\)，因为
+\[
+pq-r=-2a\bigl((x_1+a)^2+b^2\bigr)>0,
+\]
+故得 \(a<0\)，结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.44}{ex:white-5-44}
+设 \(\varepsilon\) 是 1 的 \(n\) 次根：
+\[
+\varepsilon=\cos\frac{2\pi}{n}+\mathrm i\sin\frac{2\pi}{n},
+\]
+求证：\(\varepsilon^{mi}\)（\(1\le i\le n\)）是 \(x^n-1=0\) 的全部根的充要条件是 \((m,n)=1\)。
+
+\textbf{证明}\enspace 若 \((m,n)=1\)，只要证明 \(\varepsilon^{mi}\)（\(1\le i\le n\)）互不相同即可。若不然，有 \(\varepsilon^{ms}=\varepsilon^{mt}\)（\(1\le s<t\le n\)），便有 \(\varepsilon^{m(t-s)}=1,\ n\mid m(t-s)\)。因为 \(n,m\) 互素，故 \(n\mid(t-s)\)，而 \(0<t-s<n\)，矛盾。
+
+反之，若 \((m,n)=d>1\)，则 \(\varepsilon^{m\frac nd}=\varepsilon^{n\frac md}=1\)，从而 \(\varepsilon^{mi}\)（\(1\le i\le n\)）不可能是 \(x^n-1=0\) 的全部根。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.45}{ex:white-5-45}
+设 \(f(x)\) 是实系数首一多项式且无实数根，求证：\(f(x)\) 可以表示为两个实系数多项式的平方和。
+
+\textbf{证明}\enspace 因为实系数多项式的虚根成对出现，故 \(f(x)\) 是偶数次多项式，不妨设它的根为
+\[
+x_1,x_2,\cdots,x_n;\ \overline{x}_1,\overline{x}_2,\cdots,\overline{x}_n.
+\]
+令
+\[
+\begin{aligned}
+u(x)&=(x-x_1)(x-x_2)\cdots(x-x_n);\\
+v(x)&=(x-\overline{x}_1)(x-\overline{x}_2)\cdots(x-\overline{x}_n),
+\end{aligned}
+\]
+则 \(v(x)=\overline{u(x)}\)，\(f(x)=u(x)v(x)\)。又将 \(u(x),v(x)\) 的实部和虚部分开，可设
+\[
+u(x)=g(x)+\mathrm ih(x),\quad v(x)=g(x)-\mathrm ih(x),
+\]
+即有
+\[
+f(x)=g(x)^2+h(x)^2.\quad\mdlgwhtsquare
+\]

@@ -1,0 +1,268 @@
+\BookStarSection{谱分解与极分解}\label{sec:green:9.8}
+\SourcePage{433-09-08}{417}
+设 $V$ 是 $n$ 维酉空间，$\varphi$ 是 $V$ 上的正规算子，$\lambda_1,\lambda_2,\cdots,\lambda_k$ 为 $\varphi$ 的全体不同特征值。由命题 9.6.2 知道，存在 $V$ 的一组标准正交基，使 $\varphi$ 在这组基下的表示矩阵为对角阵
+\[
+ A=\operatorname{diag}\{\lambda_1,\cdots,\lambda_1;\lambda_2,\cdots,\lambda_2;\cdots;\lambda_k,\cdots,\lambda_k\}.
+\]
+
+\SourcePage{434}{418}
+假设特征值 $\lambda_i$ 的重数等于 $r_i$，则在分解式
+\[
+ V=W_1\perp W_2\perp\cdots\perp W_k
+\]
+中，$W_i$ 是 $\varphi$ 的特征子空间且维数等于 $r_i$。若记 $D_i$ 为如下对角阵
+\[
+ D_i=\operatorname{diag}\{0,\cdots,0;\cdots;1,\cdots,1;\cdots;0,\cdots,0\},
+\]
+即主对角元有 $r_i$ 个 $1$，其余都是 $0$ 的对角阵，则
+\[
+ A=\lambda_1D_1+\lambda_2D_2+\cdots+\lambda_kD_k.
+\]
+诸 $D_i$ 满足条件 $D_i^2=D_i$，$D_iD_j=O$（$i\ne j$），$D_1+D_2+\cdots+D_k=I_n$。
+
+对实对称阵也有类似的结论。如果把上面的结论“翻译”成几何语言就是下面的谱分解定理。我们将给出一个用“几何”方法的证明。
+
+\BookEntry{定理 9.8.1}{thm:9.8.1} 设 $V$ 是有限维内积空间，$\varphi$ 是 $V$ 上的线性算子，当 $V$ 是酉空间时 $\varphi$ 为正规算子；当 $V$ 是欧氏空间时 $\varphi$ 为自伴随算子。设 $\lambda_1,\lambda_2,\cdots,\lambda_k$ 是 $\varphi$ 的全体不同特征值，$W_i$ 为 $\varphi$ 属于 $\lambda_i$ 的特征子空间，则 $V$ 是 $W_1,W_2,\cdots,W_k$ 的正交直和。设 $E_i$ 是 $V$ 到 $W_i$ 上的正交投影，则 $\varphi$ 有下列分解式：
+\begin{equation}\label{eq:9.8.1}
+ \varphi=\lambda_1E_1+\lambda_2E_2+\cdots+\lambda_kE_k.
+\end{equation}
+
+\BookProof 由命题 9.6.2 知道
+\[
+ V=W_1\perp W_2\perp\cdots\perp W_k.
+\]
+又因为 $E_i$ 是 $V\to W_i$ 的正交投影，故
+\[
+ I=E_1+E_2+\cdots+E_k,
+\]
+注意 $\varphi E_i=\lambda_i E_i$，于是
+\[
+\begin{aligned}
+ \varphi&=\varphi E_1+\varphi E_2+\cdots+\varphi E_k\\
+ &=\lambda_1E_1+\lambda_2E_2+\cdots+\lambda_kE_k.\quad\qedbook
+\end{aligned}
+\]
+
+谱分解定理有许多重要的应用，下面我们择要介绍其应用。
+
+\SourcePage{435}{419}
+\BookEntry{引理 9.8.1}{lem:9.8.1} 设 $f_j(x)=\displaystyle\prod_{i\ne j}\frac{x-\lambda_i}{\lambda_j-\lambda_i}$，则 $E_j=f_j(\varphi)$。
+
+\BookProof 当 $i\ne j$ 时，$E_iE_j=0$，故
+\[
+ \varphi^2=\lambda_1^2E_1+\lambda_2^2E_2+\cdots+\lambda_k^2E_k.
+\]
+同理不难证明
+\[
+ \varphi^n=\lambda_1^nE_1+\lambda_2^nE_2+\cdots+\lambda_k^nE_k
+\]
+对一切正整数 $n$ 成立。若设
+\[
+ f(x)=a_0+a_1x+\cdots+a_nx^n,
+\]
+则
+\[
+\begin{aligned}
+ f(\varphi)&=a_0I+a_1\varphi+\cdots+a_n\varphi^n\\
+ &=a_0\left(\sum_{i=1}^k E_i\right)
+ +a_1\left(\sum_{i=1}^k\lambda_i E_i\right)
+ +\cdots+a_n\left(\sum_{i=1}^k\lambda_i^n E_i\right)\\
+ &=\sum_{i=1}^k f(\lambda_i)E_i.
+\end{aligned}
+\]
+由 $f_j(\lambda_j)=1$，$f_j(\lambda_i)=0$（$i\ne j$）即得 $f_j(\varphi)=E_j$。 \qedbook
+
+\BookEntry{推论 9.8.1}{cor:9.8.1} 设 $\varphi$ 是酉空间 $V$ 上的线性算子，则 $\varphi$ 是正规算子的充分必要条件是存在复系数多项式 $f(x)$，使 $\varphi^*=f(\varphi)$。
+
+\BookProof 若存在复系数多项式 $f(x)$，使 $\varphi^*=f(\varphi)$，则 $\varphi\varphi^*=\varphi^*\varphi$，即 $\varphi$ 是正规算子。若 $\varphi$ 是正规算子，由定理 9.8.1 知 $\varphi$ 存在谱分解：
+\[
+ \varphi=\lambda_1E_1+\lambda_2E_2+\cdots+\lambda_kE_k.
+\]
+注意到 $E_i$ 是自伴随算子，故
+\[
+ \varphi^*=\overline\lambda_1E_1+\overline\lambda_2E_2+\cdots+\overline\lambda_kE_k.
+\]
+采用与引理 9.8.1 相同的记号，令 $f(x)=\displaystyle\sum_{j=1}^k\overline\lambda_j f_j(x)$，则
+\[
+ f(\varphi)=\sum_{j=1}^k\overline\lambda_j f_j(\varphi)
+ =\sum_{j=1}^k\overline\lambda_j E_j=\varphi^*.\quad\qedbook
+\]
+
+\SourcePage{436}{420}
+\BookEntry{定义 9.8.1}{def:9.8.1} 设 $\varphi$ 是内积空间 $V$ 上的自伴随算子，若对任意的非零向量 $\alpha\in V$，总有 $(\varphi(\alpha),\alpha)>0$（$(\varphi(\alpha),\alpha)\ge0$），则称 $\varphi$ 为正定（半正定）自伴随算子。
+
+容易证明，$\varphi$ 是正定自伴随算子当且仅当 $\varphi$ 在 $V$ 的一组标准正交基下的表示矩阵是正定 Hermite 矩阵（酉空间时）或正定实对称阵（欧氏空间时）；$\varphi$ 是半正定自伴随算子当且仅当 $\varphi$ 在 $V$ 的一组标准正交基下的表示矩阵是半正定 Hermite 矩阵（酉空间时）或半正定实对称阵（欧氏空间时）。
+
+显然下面的定理用标准型很容易证明，但是用谱分解来证明亦不失为一个好方法。
+
+\BookEntry{定理 9.8.2}{thm:9.8.2} 设 $\varphi$ 是酉空间 $V$ 上的正规算子。若 $\varphi$ 的特征值全是实数，则 $\varphi$ 是自伴随算子；若 $\varphi$ 的特征值全是非负实数，则 $\varphi$ 是半正定自伴随算子；若 $\varphi$ 的特征值全是正实数，则 $\varphi$ 是正定自伴随算子；若 $\varphi$ 的特征值的模长等于 $1$，则 $\varphi$ 是酉算子。
+
+\BookProof 设 $\varphi$ 的谱分解为
+\[
+ \varphi=\lambda_1E_1+\lambda_2E_2+\cdots+\lambda_kE_k,
+\]
+则
+\[
+ \varphi^*=\overline\lambda_1E_1+\overline\lambda_2E_2+\cdots+\overline\lambda_kE_k.
+\]
+若 $\varphi$ 的特征值全是实数，则 $\varphi^*=\varphi$，即 $\varphi$ 是自伴随算子。若 $\lambda_i$ 全是非负实数，则对任意的非零向量 $\alpha\in V$，有
+\[
+\begin{aligned}
+ \alpha&=E_1(\alpha)+E_2(\alpha)+\cdots+E_k(\alpha),\\
+ \varphi(\alpha)&=\lambda_1E_1(\alpha)+\lambda_2E_2(\alpha)+\cdots+\lambda_kE_k(\alpha),
+\end{aligned}
+\]
+从而
+\[
+ (\varphi(\alpha),\alpha)=\lambda_1\|E_1(\alpha)\|^2+
+ \lambda_2\|E_2(\alpha)\|^2+\cdots+\lambda_k\|E_k(\alpha)\|^2\ge0.
+\]
+同理，若特征值全是正实数，则 $\varphi$ 是正定自伴随算子。最后，若 $|\lambda_i|=1$，则
+\[
+\begin{aligned}
+ \varphi\varphi^*&=\lambda_1\overline\lambda_1 E_1+
+ \lambda_2\overline\lambda_2 E_2+\cdots+\lambda_k\overline\lambda_k E_k\\
+ &=|\lambda_1|^2E_1+|\lambda_2|^2E_2+\cdots+|\lambda_k|^2E_k\\
+ &=E_1+E_2+\cdots+E_k=I,
+\end{aligned}
+\]
+即 $\varphi$ 是酉算子。 \qedbook
+
+\SourcePage{437}{421}
+下面的定理也可用代数方法证明，但是唯一性的证明会比较困难，而用谱分解定理证明则比较容易。
+
+\BookEntry{定理 9.8.3}{thm:9.8.3} 设 $V$ 是有限维内积空间，$\varphi$ 是 $V$ 上的半正定自伴随算子，则存在 $V$ 上唯一的半正定自伴随算子 $\psi$，使 $\psi^2=\varphi$。
+
+\BookProof 设 $\varphi$ 的谱分解为
+\[
+ \varphi=\lambda_1E_1+\lambda_2E_2+\cdots+\lambda_kE_k.
+\]
+令 $d_i=\sqrt{\lambda_i}$（$i=1,2,\cdots,k$），则
+\[
+ \psi=d_1E_1+d_2E_2+\cdots+d_kE_k
+\]
+适合 $\psi^2=\varphi$ 且 $\psi$ 也是半正定自伴随算子。
+
+现设 $\theta$ 是 $V$ 上的半正定自伴随算子且 $\theta^2=\varphi$，我们要证明 $\theta=\psi$。令
+\[
+ \theta=b_1F_1+b_2F_2+\cdots+b_rF_r
+\]
+是 $\theta$ 的谱分解，其中 $F_i$ 是正交投影算子且 $b_i$ 为非负实数。由 $\theta^2=\varphi$ 得
+\[
+ \varphi=b_1^2F_1+b_2^2F_2+\cdots+b_r^2F_r.
+\]
+因为非负实数 $b_i$ 互不相同，故 $b_1^2,b_2^2,\cdots,b_r^2$ 是 $\varphi$ 的全体不同特征值，于是 $r=k$，$b_i^2=\lambda_i$，从而 $b_i=d_i$（这里允许差一个次序）。注意到 $E_i(V)$ 及 $F_i(V)$ 都是 $\varphi$ 的关于特征值 $\lambda_i$ 的特征子空间，因此 $F_i=E_i$，这就证明了 $\theta=\psi$。 \qedbook
+
+\BookEntry{推论 9.8.2}{cor:9.8.2} 设 $A$ 是半正定实对称（Hermite）矩阵，则必存在唯一的半正定实对称（Hermite）矩阵 $B$，使 $A=B^2$。
+
+\BookEntry{定理 9.8.4}{thm:9.8.4} 设 $V$ 是 $n$ 维酉空间（欧氏空间），$\varphi$ 是 $V$ 上的任一线性算子，则存在 $V$ 上的酉算子（正交算子）$\omega$ 以及 $V$ 上的半正定自伴随算子 $\psi$，使 $\varphi=\omega\psi$，其中 $\psi$ 是唯一的，并且若 $\varphi$ 是非异线性算子，则 $\omega$ 也唯一。
+
+\BookProof 若已有 $\varphi=\omega\psi$，其中 $\omega$ 为酉算子（正交算子），$\psi$ 为半正定自伴随算子，则
+\[
+ \varphi^*=\psi^*\omega^*=\psi\omega^*,
+\]
+\[
+ \varphi^*\varphi=\psi\omega^*\omega\psi=\psi^2.
+\]
+由定义容易验证 $\varphi^*\varphi$ 是半正定自伴随算子，故由定理 9.8.3 知，$\psi$ 被 $\varphi$ 唯一确定。
+
+\SourcePage{438}{422}
+现来证明存在性。令 $\psi$ 是定理 9.8.3 中的 $\psi$ 且使 $\psi^2=\varphi^*\varphi$。若 $\varphi$ 是非异线性变换，则 $\psi$ 也是非异的。事实上，这时
+\begin{equation}\label{eq:9.8.2}
+ (\psi(v),\psi(v))=(\psi^2(v),v)=(\varphi^*\varphi(v),v)=(\varphi(v),\varphi(v))
+\end{equation}
+对一切 $v\in V$ 成立。显然从 $\varphi$ 非异即可推出 $\psi$ 也非异。这时可令 $\omega=\varphi\psi^{-1}$，只需证明 $\omega$ 是酉算子（正交算子）即可。注意到
+\[
+\begin{aligned}
+ \omega^*&=(\varphi\psi^{-1})^*=(\psi^{-1})^*\varphi^*=(\psi^*)^{-1}\varphi^*=\psi^{-1}\varphi^*,\\
+ \omega^*\omega&=\psi^{-1}\varphi^*\varphi\psi^{-1}=\psi^{-1}\psi^2\psi^{-1}=I,
+\end{aligned}
+\]
+因此 $\omega$ 是酉算子（正交算子）。
+
+若 $\varphi$ 不是非异线性变换，现来定义 $\omega$。设 $W=\operatorname{Im}\psi$，$W^\perp$ 是其正交补空间。定义 $W=\operatorname{Im}\psi\to\operatorname{Im}\varphi$ 的映射 $\eta$ 如下：若 $\psi(u)\in W$，则
+\[
+ \eta(\psi(u))=\varphi(u).
+\]
+这时我们必须验证 $\eta$ 定义的合理性，即若 $\psi(u)=\psi(v)$，则必须有 $\varphi(u)=\varphi(v)$。由 \eqref{eq:9.8.2} 式可知对任意的 $\alpha\in V$，$\|\psi(\alpha)\|^2=\|\varphi(\alpha)\|^2$，因此 $\psi(u-v)=0$ 当且仅当 $\varphi(u-v)=0$。这表明 $\eta$ 是一个合理定义的映射。又 $\eta$ 显然是线性的。
+
+再定义 $W^\perp\to(\operatorname{Im}\varphi)^\perp$ 的映射 $\xi$：由 \eqref{eq:9.8.2} 式可知 $\varphi$ 与 $\psi$ 的核空间相同，故像空间的维数相等。于是 $W^\perp$ 与 $(\operatorname{Im}\varphi)^\perp$ 的维数相等，故必存在一个保持内积的同构，这个同构记为 $\xi$。由于 $V=W\oplus W^\perp$，故 $V$ 中任一向量 $v$ 均可唯一地表示为
+\[
+ v=w+w',
+\]
+其中 $w\in W$，$w'\in W^\perp$。令
+\[
+ \omega(v)=\eta(w)+\xi(w'),
+\]
+不难看出 $\omega$ 是 $V$ 上的线性变换。若设 $w=\psi(u)$，则
+\[
+\begin{aligned}
+ (\omega(v),\omega(v))
+ &= (\eta(w)+\xi(w'),\eta(w)+\xi(w'))\\
+ &= (\varphi(u)+\xi(w'),\varphi(u)+\xi(w'))\\
+ &= (\varphi(u),\varphi(u))+(\xi(w'),\xi(w'))\\
+ &= (\psi(u),\psi(u))+(w',w')\\
+ &= (w,w)+(w',w')\\
+ &= (v,v),
+\end{aligned}
+\]
+
+\SourcePage{439}{423}
+因此 $\omega$ 是酉算子（正交算子）。显然这时 $\varphi=\omega\psi$。 \qedbook
+
+我们称 $\varphi=\omega\psi$ 是一个极分解。$\varphi$ 也可作这样的分解：$\varphi=\psi_1\omega$，这里 $\omega$ 仍为之前的酉算子（正交算子），$\psi_1=\omega\psi\omega^*$ 为半正定自伴随算子。这个式子也称为极分解。
+
+\BookEntry{推论 9.8.3}{cor:9.8.3} 设 $A$ 是 $n$ 阶实矩阵，则存在 $n$ 阶正交矩阵 $Q$ 以及 $n$ 阶半正定实对称阵 $S$，使 $A=QS$。设 $B$ 是 $n$ 阶复矩阵，则存在 $n$ 阶酉矩阵 $U$ 以及 $n$ 阶半正定 Hermite 矩阵 $H$，使 $B=UH$。当 $A,B$ 为非异阵时，上述分解式被唯一确定。
+
+矩阵极分解的另一形式读者不难自己写出。从定理 9.8.4 的证明过程很容易得到非异阵极分解的计算方法，我们将通过下面的例子进行阐述。对于奇异阵的极分解，若将定理 9.8.4 的证明过程转化为计算方法则过于繁琐，因此我们将通过 § 9.9 矩阵的奇异值分解来求相应的极分解。
+
+\BookEntry{例 9.8.1}{ex:9.8.1} 求下列非异阵的极分解：
+\[
+ A=\begin{pmatrix}10&7&11\\5&10&5\\-5&-1&2\end{pmatrix}.
+\]
+
+\BookSolution 经计算可得
+\[
+ A'A=\begin{pmatrix}150&125&125\\125&150&125\\125&125&150\end{pmatrix}.
+\]
+采用与例 9.5.2 相同的计算方法可得正交矩阵
+\[
+ P=\begin{pmatrix}
+ -\frac1{\sqrt2}&-\frac1{\sqrt6}&\frac1{\sqrt3}\\[4pt]
+ \frac1{\sqrt2}&-\frac1{\sqrt6}&\frac1{\sqrt3}\\[4pt]
+ 0&\frac2{\sqrt6}&\frac1{\sqrt3}
+ \end{pmatrix},
+\]
+使 $P'A'AP=\operatorname{diag}\{25,25,400\}$。令
+\[
+ S=P\begin{pmatrix}5&0&0\\0&5&0\\0&0&20\end{pmatrix}P'
+ =\begin{pmatrix}10&5&5\\5&10&5\\5&5&10\end{pmatrix},
+\]
+
+\SourcePage{440}{424}
+则 $S$ 为正定阵且 $A'A=S^2$。再令
+\[
+ Q=AS^{-1}=
+ \begin{pmatrix}10&7&11\\5&10&5\\-5&-1&2\end{pmatrix}
+ \begin{pmatrix}10&5&5\\5&10&5\\5&5&10\end{pmatrix}^{-1}
+ =\begin{pmatrix}\frac35&0&\frac45\\[4pt]0&1&0\\[4pt]-\frac45&0&\frac35\end{pmatrix},
+\]
+则 $A=QS$ 即为所求的极分解。
+
+\ExerciseHeading{9.8}
+\begin{enumerate}
+\item 设 $\varphi$ 是 $n$ 维酉空间 $V$ 上的线性算子，证明：$\varphi$ 正规的充分必要条件是 $\varphi=\varphi_1+\mathrm i\varphi_2$，其中 $\varphi_1,\varphi_2$ 为自伴随算子且 $\varphi_1\varphi_2=\varphi_2\varphi_1$。
+\item 设 $\varphi$ 是 $n$ 维酉空间 $V$ 上的线性算子，证明：$\varphi$ 正规的充分必要条件是 $\varphi=\omega\psi$，其中 $\omega$ 为酉算子，$\psi$ 为半正定自伴随算子且 $\omega\psi=\psi\omega$。
+\item 证明：谱分解定理之逆也成立，即若酉空间 $V$ 上存在一组线性算子 $\{E_1,\allowbreak E_2,\allowbreak\cdots,\allowbreak E_k\}$，适合 $E_1+E_2+\cdots+E_k=I$，$E_iE_j=0$（$i\ne j$），$E_i^2=E_i=E_i^*$，并且线性算子
+\[\varphi=\lambda_1E_1+\lambda_2E_2+\cdots+\lambda_kE_k,\]
+则 $\varphi$ 是正规算子。
+\item 求证：$n$ 阶实对称阵 $A$ 是半正定阵的充分必要条件是存在同阶实对称阵 $B$，使 $A=B^2$。
+\item 设 $A$ 为 $m\times n$ 列满秩实矩阵，$P=A(A'A)^{-1}A'$，求证：存在 $m\times n$ 实矩阵 $Q$，使 $I_n=Q'Q$ 且 $P=QQ'$。
+\item 设 $A$ 为 $n$ 阶实矩阵，求证：存在可逆矩阵 $Q$，使 $QAQ=A'$。
+\item 求下列非异阵的极分解：
+\[
+ \text{(1) }\begin{pmatrix}11&-5\\-2&10\end{pmatrix};\qquad
+ \text{(2) }\begin{pmatrix}1&1\\2&-2\end{pmatrix};\qquad
+ \text{(3) }\begin{pmatrix}20&4&0\\0&0&1\\4&20&0\end{pmatrix}.
+\]
+\end{enumerate}

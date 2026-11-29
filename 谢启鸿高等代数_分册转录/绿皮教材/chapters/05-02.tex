@@ -1,0 +1,158 @@
+\section{整除}\label{sec:green:5.2}
+\SourcePage{231b}{215}
+\BookEntry{定义 5.2.1}{def:5.2.1} 设 $f(x),g(x)\in\mathbb K[x]$，若存在 $h(x)\in\mathbb K[x]$，使
+\[
+ f(x)=g(x)h(x),
+\]
+则称 $g(x)$ 是 $f(x)$ 的因式，或 $g(x)$ 可以整除 $f(x)$，或 $f(x)$ 可以被 $g(x)$ 整除，记为 $g(x)\mid f(x)$。否则称 $g(x)$ 不能整除 $f(x)$，或 $f(x)$ 不能被 $g(x)$ 整除。
+
+从整除的定义知道，零多项式的因式可以是任一多项式。但零多项式不能是任一非零多项式的因式。整除有下列简单性质。
+
+\SourcePage{232}{216}
+\BookEntry{命题 5.2.1}{prop:5.2.1} 设 $f(x),g(x),h(x)\in\mathbb K[x]$，$0\ne c\in\mathbb K$，则
+
+（1）若 $f(x)\mid g(x)$，则 $cf(x)\mid g(x)$，因此非零常数多项式 $c$ 是任一非零多项式的因式；
+
+（2）$f(x)\mid f(x)$；
+
+（3）若 $f(x)\mid g(x)$，$g(x)\mid h(x)$，则 $f(x)\mid h(x)$；
+
+（4）若 $f(x)\mid g(x)$，$f(x)\mid h(x)$，则对任意的多项式 $u(x),v(x)$，有
+\[
+ f(x)\mid g(x)u(x)+h(x)v(x);
+\]
+（5）设 $f(x)\mid g(x)$，$g(x)\mid f(x)$ 且 $f(x),g(x)$ 都是非零多项式，则存在 $\mathbb K$ 中非零元 $c$，使
+\[
+ f(x)=cg(x).
+\]
+\BookProof （1）若 $g(x)=f(x)p(x)$，则
+\[
+ g(x)=(cf(x))(c^{-1}p(x)).
+\]
+此即 $cf(x)\mid g(x)$。
+
+（2）显然。
+
+（3）若 $g(x)=f(x)p(x)$，$h(x)=g(x)q(x)$，则
+\[
+ h(x)=(f(x)p(x))q(x)=f(x)(p(x)q(x)).
+\]
+（4）若 $g(x)=f(x)p(x)$，$h(x)=f(x)q(x)$，则
+\[
+ g(x)u(x)+h(x)v(x)=f(x)(p(x)u(x)+q(x)v(x)).
+\]
+（5）设 $g(x)=f(x)p(x)$，$f(x)=g(x)q(x)$，则
+\[
+ f(x)=f(x)(p(x)q(x)).
+\]
+由此即得
+\[
+ \deg f(x)=\deg f(x)+\deg(p(x)q(x)),
+\]
+从而
+\[
+ \deg(p(x)q(x))=0,
+\]
+于是
+\[
+ \deg p(x)=\deg q(x)=0.
+\]
+\SourcePage{233}{217}
+因此 $p(x)$ 及 $q(x)$ 均为非零常数多项式，即 $f(x)$ 和 $g(x)$ 相差一个非零常数。\quad\qedbook
+
+\BookNote 适合命题中条件（5）的两个多项式（即可以互相整除的两个多项式）称为相伴多项式，记为 $f(x)\sim g(x)$。
+
+任意给定两个非零多项式 $f(x)$ 及 $g(x)$，未必有 $f(x)\mid g(x)$ 或 $g(x)\mid f(x)$，但仍可做带余式的除法。
+
+\BookEntry{定理 5.2.1}{thm:5.2.1} 设 $f(x),g(x)\in\mathbb K[x]$，$g(x)\ne0$，则必存在唯一的 $q(x),r(x)\in\mathbb K[x]$，使
+\begin{equation}\label{eq:5.2.1}
+ f(x)=g(x)q(x)+r(x),
+\end{equation}
+且 $\deg r(x)<\deg g(x)$。
+
+\BookProof 若 $\deg f(x)<\deg g(x)$，只需令 $q(x)=0$，$r(x)=f(x)$ 即可。
+
+现设 $\deg f(x)\geq\deg g(x)$，对 $f(x)$ 的次数用数学归纳法。若 $\deg f(x)=0$，则 $\deg g(x)=0$。因此可设 $f(x)=a$，$g(x)=b$（$a\ne0,b\ne0$）。这时令 $q(x)=ab^{-1}$，$r(x)=0$ 即可。作为归纳假设，我们设结论对小于 $n$ 次的多项式均成立。设
+\begin{align*}
+ f(x)&=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\quad a_n\ne0,\\
+ g(x)&=b_mx^m+b_{m-1}x^{m-1}+\cdots+b_1x+b_0,\quad b_m\ne0,
+\end{align*}
+由于 $n\geq m$，可令
+\[
+ f_1(x)=f(x)-a_nb_m^{-1}x^{n-m}g(x),
+\]
+则 $\deg f_1(x)<n$。由归纳假设，有
+\[
+ f_1(x)=g(x)q_1(x)+r(x),
+\]
+且 $\deg r(x)<\deg g(x)$，于是
+\[
+ f(x)-a_nb_m^{-1}x^{n-m}g(x)=g(x)q_1(x)+r(x).
+\]
+因此
+\[
+ f(x)=g(x)(a_nb_m^{-1}x^{n-m}+q_1(x))+r(x).
+\]
+\SourcePage{234}{218}
+令
+\[
+ q(x)=a_nb_m^{-1}x^{n-m}+q_1(x),
+\]
+即得 \eqref{eq:5.2.1} 式。
+
+再证明唯一性。设另有 $p(x),t(x)$，使
+\[
+ f(x)=g(x)p(x)+t(x),
+\]
+且 $\deg t(x)<\deg g(x)$，则
+\begin{equation}\label{eq:5.2.2}
+ g(x)(q(x)-p(x))=t(x)-r(x).
+\end{equation}
+注意 \eqref{eq:5.2.2} 式左边若 $q(x)-p(x)\ne0$，便有
+\[
+ \deg\bigl(g(x)(q(x)-p(x))\bigr)\geq\deg g(x)>\deg(t(x)-r(x)),
+\]
+引出矛盾。因此只可能 $p(x)=q(x)$，$t(x)=r(x)$。\quad\qedbook
+
+\BookEntry{推论 5.2.1}{cor:5.2.1} 设 $f(x),g(x)\in\mathbb K[x]$，$g(x)\ne0$，则 $g(x)\mid f(x)$ 的充分必要条件是 $g(x)$ 除 $f(x)$ 后的余式为零。
+
+为了求出 \eqref{eq:5.2.1} 式中的 $q(x)$ 及 $r(x)$，我们可用除法算式，参见下面的例子。
+
+\BookEntry{例 5.2.1}{ex:5.2.1} 设 $f(x)=3x^4-4x^3+5x-1$，$g(x)=x^2-x+1$，试求 \eqref{eq:5.2.1} 式中的 $q(x)$ 及 $r(x)$。
+
+\BookSolution
+\[
+ \begin{array}{rrrrr|l}
+  3x^4 & -4x^3 &       & +5x & -1 & x^2-x+1\\
+  \cline{6-6}
+  3x^4 & -3x^3 & +3x^2 &     &    & 3x^2-x-4\\
+  \cline{1-5}
+       & -x^3  & -3x^2 & +5x & -1 &\\
+       & -x^3  & +x^2  & -x  &    &\\
+  \cline{2-5}
+       &       & -4x^2 & +6x & -1 &\\
+       &       & -4x^2 & +4x & -4 &\\
+  \cline{3-5}
+       &       &       & 2x  & +3 &
+ \end{array}
+\]
+因此 $q(x)=3x^2-x-4$，$r(x)=2x+3$。
+
+\SourcePage{235}{219}
+\ExerciseHeading{5.2}
+\begin{enumerate}
+\item 设 $f(x)=2x^5+x^4-x+1$，$g(x)=x^3-x+2$，试求 $q(x)$ 及 $r(x)$，使
+\[
+ f(x)=g(x)q(x)+r(x),
+\]
+且 $\deg r(x)<3$。
+\item 设 $f(x)=2x^4-3x^3+4x^2+ax+b$，$g(x)=x^2-3x+1$。若 $f(x)$ 除以 $g(x)$ 后余式为 $25x-5$，试求 $a,b$ 之值。
+\item 设 $g(x)=ax+b\in\mathbb K[x]$ 且 $a\ne0$，又 $f(x)\in\mathbb K[x]$，证明：$g(x)\mid f(x)^2$ 的充分必要条件是 $g(x)\mid f(x)$。
+\item 若 $f(x)=x^4+px^2+q$，$g(x)=x^2+mx+1$，问：$p,q,m$ 适合什么条件才有 $g(x)\mid f(x)$？
+\item 设 $g(x)=ax^2+bx+c$（$abc\ne0$），$f(x)=x^3+px^2+qx+r$，满足 $g(x)\mid f(x)$，求证：
+\[
+ \frac{ap-b}{a}=\frac{aq-c}{b}=\frac{ar}{c}.
+\]
+\item 证明：$x^d-a^d\mid x^n-a^n$ 的充分必要条件是 $d\mid n$，其中 $a\ne0$。
+\item 设 $f(x)=x^{3m}+x^{3n+1}+x^{3p+2}$，其中 $m,n,p$ 为自然数，又 $g(x)=x^2+x+1$，求证：$g(x)\mid f(x)$。
+\end{enumerate}

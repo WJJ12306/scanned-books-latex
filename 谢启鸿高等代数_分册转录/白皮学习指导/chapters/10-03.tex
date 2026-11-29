@@ -1,0 +1,149 @@
+% 源 PDF 第 623 页（原印第 613 页），自 §10.3 标题起。
+\section{双线性型与纯量积}\label{sec:10.3}
+
+\BookEntry{例 10.13}{ex:10.13}
+设 \(g\) 是 \(U,V\) 上的非退化双线性型，若 \(\{\symbfit{u}_i\},\{\symbfit{v}_i\}\ (1\le i\le n)\) 分别是 \(U,V\) 的基，使得 \(g(\symbfit{u}_i,\symbfit{v}_j)=\delta_{ij}\)，则称 \(\{\symbfit{u}_i\},\{\symbfit{v}_i\}\) 是关于 \(g\) 的对偶基。设 \(\varphi\) 是 \(V\) 上%
+% 源 PDF 第 624 页（原印第 614 页），续例 10.13 题干。
+的线性变换，\(\varphi^*\) 是 \(\varphi\) 关于 \(g\) 的对偶变换。若 \(\varphi\) 在基 \(\{\symbfit{v}_i\}\) 下的表示矩阵为 \(\symbfit{A}\)，求证：\(\varphi^*\) 在基 \(\{\symbfit{u}_i\}\) 下的表示矩阵是 \(\symbfit{A}'\)。
+
+\par\indent\textbf{证明}\enspace 设 \(\varphi^*\) 在基 \(\{\symbfit{u}_i\}\) 下的表示矩阵为 \(\symbfit{B}=(b_{ij})\)，则有
+\[
+  \varphi^*(\symbfit{u}_i)=b_{1i}\symbfit{u}_1+b_{2i}\symbfit{u}_2+\cdots+b_{ni}\symbfit{u}_n,\quad 1\le i\le n.
+\]
+设 \(\symbfit{A}=(a_{ij})\)，则有
+\[
+  \varphi(\symbfit{v}_j)=a_{1j}\symbfit{v}_1+a_{2j}\symbfit{v}_2+\cdots+a_{nj}\symbfit{v}_n,\quad 1\le j\le n.
+\]
+注意到
+\[
+  b_{ji}=g(\varphi^*(\symbfit{u}_i),\symbfit{v}_j)=g(\symbfit{u}_i,\varphi(\symbfit{v}_j))=a_{ij},\quad 1\le i,j\le n,
+\]
+此即 \(\symbfit{B}=\symbfit{A}'\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.14}{ex:10.14}
+设 \(g\) 是 \(U,V\) 上的非零双线性型，证明：必存在 \(U,V\) 的子空间 \(U_0,V_0\)，使得 \(g\) 在 \(U_0,V_0\) 上的限制是非退化的双线性型，且
+\[
+  \dim U_0=\dim V_0=\dim U-\dim L,
+\]
+其中 \(L\) 是 \(g\) 的左根子空间。
+
+\par\indent\textbf{证明}\enspace 设 \(g\) 在 \(U\) 的基 \(\{\symbfit{u}_1,\symbfit{u}_2,\cdots,\symbfit{u}_m\}\) 和 \(V\) 的基 \(\{\symbfit{v}_1,\symbfit{v}_2,\cdots,\symbfit{v}_n\}\) 下的表示矩阵为相抵标准型，即
+\[
+  \symbfit{A}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+令 \(U_0\) 是由基向量 \(\symbfit{u}_1,\cdots,\symbfit{u}_r\) 生成的子空间，\(V_0\) 是由基向量 \(\symbfit{v}_1,\cdots,\symbfit{v}_r\) 生成的子空间。显然，将 \(g\) 限制在 \(U_0,V_0\) 上是非退化的双线性型，且 \(\dim U_0=\dim V_0=r\)。又 \(g\) 的左根子空间就是由 \(\symbfit{u}_{r+1},\cdots,\symbfit{u}_m\) 生成的子空间，因此 \(\dim L=m-r\)，即有 \(\dim U_0=\dim U-\dim L\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.15}{ex:10.15}
+设 \(g\) 是 \(U,V\) 上的非退化双线性型，\(\varphi,\psi\) 是 \(V\) 上的线性变换，求证：
+\begin{enumerate}[label=(\arabic*)]
+\item \((k\varphi+l\psi)^*=k\varphi^*+l\psi^*\)，其中 \(k,l\) 是常数；
+\item \((\psi\varphi)^*=\varphi^*\psi^*\)；
+\item 若 \(\varphi\) 是 \(V\) 的自同构，则 \(\varphi^*\) 是 \(U\) 的自同构，此时 \((\varphi^*)^{-1}=(\varphi^{-1})^*\)；
+\item \((\varphi^*)^*=\varphi\)。
+\end{enumerate}
+
+% 源 PDF 第 625 页（原印第 615 页），续例 10.15 证明。
+\par\indent\textbf{证明}\enspace (1) 对任意的 \(\symbfit{u}\in U,\symbfit{v}\in V\)，由对偶变换的定义可得
+\[
+  \begin{aligned}
+    g(\symbfit{u},(k\varphi+l\psi)(\symbfit{v}))
+      &=g(\symbfit{u},k\varphi(\symbfit{v}))+g(\symbfit{u},l\psi(\symbfit{v}))\\
+      &=g(k\varphi^*(\symbfit{u}),\symbfit{v})+g(l\psi^*(\symbfit{u}),\symbfit{v})\\
+      &=g((k\varphi+l\psi)^*(\symbfit{u}),\symbfit{v}),
+  \end{aligned}
+\]
+再由对偶变换的唯一性即得 \((k\varphi+l\psi)^*=k\varphi^*+l\psi^*\)。
+
+(2) 对任意的 \(\symbfit{u}\in U,\symbfit{v}\in V\)，由对偶变换的定义可得
+\[
+  g(\symbfit{u},\psi\varphi(\symbfit{v}))=g(\psi^*(\symbfit{u}),\varphi(\symbfit{v}))=g(\varphi^*\psi^*(\symbfit{u}),\symbfit{v}),
+\]
+再由对偶变换的唯一性即得 \((\psi\varphi)^*=\varphi^*\psi^*\)。
+
+(3) 若 \(\varphi\) 是 \(V\) 的自同构，则 \(\varphi^{-1}\varphi=\varphi\varphi^{-1}=\symbfit{I}_V\)。两边同取对偶，由 (2) 可得
+\[
+  \varphi^*(\varphi^{-1})^*=(\varphi^{-1})^*\varphi^*=\symbfit{I}_V^*=\symbfit{I}_U,
+\]
+故 \(\varphi^*\) 是 \(U\) 的自同构，并且 \((\varphi^*)^{-1}=(\varphi^{-1})^*\)。
+
+(4) 对任意的 \(\symbfit{u}\in U,\symbfit{v}\in V\)，由对偶变换的定义可得
+\[
+  g(\symbfit{u},\varphi(\symbfit{v}))=g(\varphi^*(\symbfit{u}),\symbfit{v})=g(\symbfit{u},(\varphi^*)^*(\symbfit{v})),
+\]
+再由对偶变换的唯一性即得 \((\varphi^*)^*=\varphi\)。本题也可利用\hyperref[ex:10.13]{例 10.13} 的结论来证明。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.16}{ex:10.16}
+设 \(g,h\) 是 \(n\) 维线性空间 \(V\) 上秩相同的纯量积，求证：必存在 \(V\) 上的可逆线性变换 \(\varphi,\psi\)，使得 \(h(\symbfit{x},\symbfit{y})=g(\varphi(\symbfit{x}),\psi(\symbfit{y}))\) 对一切 \(\symbfit{x},\symbfit{y}\in V\) 成立。
+
+\par\indent\textbf{证明}\enspace 我们用矩阵方法来证明结论。设 \(g,h\) 在 \(V\) 的某一组基下的表示矩阵分别为 \(\symbfit{A},\symbfit{B}\)，向量 \(\symbfit{x},\symbfit{y}\) 的坐标向量（用列向量表示）分别为 \(\symbfit{\alpha},\symbfit{\beta}\)，则
+\[
+  g(\symbfit{x},\symbfit{y})=\symbfit{\alpha}'\symbfit{A}\symbfit{\beta},\quad h(\symbfit{x},\symbfit{y})=\symbfit{\alpha}'\symbfit{B}\symbfit{\beta}.
+\]
+又假设线性变换 \(\varphi\) 和 \(\psi\) 在同一组基下的表示矩阵分别为 \(\symbfit{C},\symbfit{D}\)（待定），则
+\[
+  g(\varphi(\symbfit{x}),\psi(\symbfit{y}))=(\symbfit{C}\symbfit{\alpha})'\symbfit{A}(\symbfit{D}\symbfit{\beta})=\symbfit{\alpha}'\symbfit{C}'\symbfit{A}\symbfit{D}\symbfit{\beta}.
+\]
+因为 \(\symbfit{A}\) 和 \(\symbfit{B}\) 秩相同，故存在可逆矩阵 \(\symbfit{C},\symbfit{D}\)，使得 \(\symbfit{C}'\symbfit{A}\symbfit{D}=\symbfit{B}\)，于是结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.17}{ex:10.17}
+设 \(W=U\oplus V\)，\(g\) 是 \(U\) 上的纯量积，\(h\) 是 \(V\) 上的纯量积。现定义 \(W\) 上的纯量积 \(q\) 如下：
+\[
+  q(\symbfit{x}+\symbfit{y},\symbfit{u}+\symbfit{v})=g(\symbfit{x},\symbfit{u})+h(\symbfit{y},\symbfit{v}),
+\]
+
+% 源 PDF 第 626 页（原印第 616 页），续例 10.17。
+其中 \(\symbfit{x},\symbfit{u}\in U,\symbfit{y},\symbfit{v}\in V\)，求证：
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(g,h\) 非退化，则 \(q\) 也非退化；
+\item 若 \(g,h\) 是对称型（交错型），则 \(q\) 也是对称型（交错型）；
+\item 若 \(\{\symbfit{u}_i\},\{\symbfit{v}_i\}\) 分别是 \(U\) 和 \(V\) 的基，且 \(g,h\) 在这两组基下的表示矩阵分别为 \(\symbfit{A},\symbfit{B}\)，则 \(q\) 在 \(W\) 的基 \(\{\symbfit{u}_i\}\cup\{\symbfit{v}_i\}\) 下的表示矩阵为分块对角矩阵 \(\operatorname{diag}\{\symbfit{A},\symbfit{B}\}\)。
+\end{enumerate}
+
+\par\indent\textbf{证明}\enspace 若矩阵 \(\symbfit{A}\) 和 \(\symbfit{B}\) 可逆，则 \(\operatorname{diag}\{\symbfit{A},\symbfit{B}\}\) 也可逆，因此 (1) 是 (3) 的推论。(2) 的验证很容易，现只需证明 (3)。因为
+\[
+  q(\symbfit{u}_i,\symbfit{v}_j)=q(\symbfit{u}_i+\symbfit{0},\symbfit{0}+\symbfit{v}_j)=g(\symbfit{u}_i,\symbfit{0})+h(\symbfit{0},\symbfit{v}_j)=0,
+\]
+以及 \(q(\symbfit{v}_j,\symbfit{u}_i)=0\)，所以 \(q\) 的表示矩阵是分块对角矩阵。又
+\[
+  q(\symbfit{u}_i,\symbfit{u}_j)=g(\symbfit{u}_i,\symbfit{u}_j),\quad q(\symbfit{v}_i,\symbfit{v}_j)=h(\symbfit{v}_i,\symbfit{v}_j),
+\]
+因此结论成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.18}{ex:10.18}
+设 \(V\) 是由 \(n\) 阶实矩阵全体构成的欧氏空间（取 Frobenius 内积），则 Frobenius 内积 \((-,-)\) 是 \(V\) 上的非退化对称型。设 \(\symbfit{A}_1,\cdots,\symbfit{A}_{n^2}\) 是 \(V\) 的一组基，\(\symbfit{B}_1,\allowbreak\cdots,\allowbreak\symbfit{B}_{n^2}\) 是其对偶基，即满足 \((\symbfit{A}_i,\symbfit{B}_j)=\delta_{ij}\ (1\le i,j\le n^2)\)。求证：
+\[
+  \sum_{i=1}^{n^2}\symbfit{A}_i\symbfit{B}_i=\symbfit{I}_n.
+\]
+
+\par\indent\textbf{证明}\enspace 设 \(\symbfit{E}_{11},\cdots,\symbfit{E}_{nn}\) 是 \(n\) 阶基础矩阵，为书写方便将它们依次标记为 \(\symbfit{E}_1,\cdots,\symbfit{E}_{n^2}\)。显然，这是 \(V\) 的一组标准正交基，从而它的对偶基也是其自身。设
+\[
+  \begin{gathered}
+    (\symbfit{A}_1,\cdots,\symbfit{A}_{n^2})=(\symbfit{E}_1,\cdots,\symbfit{E}_{n^2})\symbfit{P},\\
+    (\symbfit{B}_1,\cdots,\symbfit{B}_{n^2})=(\symbfit{E}_1,\cdots,\symbfit{E}_{n^2})\symbfit{Q},
+  \end{gathered}
+\]
+其中 \(\symbfit{P}=(p_{ij}),\symbfit{Q}=(q_{ij})\) 是基之间的过渡矩阵，则 \(\symbfit{A}_i=\sum\limits_{k=1}^{n^2}p_{ki}\symbfit{E}_k\)，\(\symbfit{B}_j=\sum\limits_{l=1}^{n^2}q_{lj}\symbfit{E}_l\)。于是对任意的 \(1\le i,j\le n^2\) 有
+\[
+  \delta_{ij}=(\symbfit{A}_i,\symbfit{B}_j)=
+  \Bigl(\sum_{k=1}^{n^2}p_{ki}\symbfit{E}_k,\sum_{l=1}^{n^2}q_{lj}\symbfit{E}_l\Bigr)
+  =\sum_{k=1}^{n^2}p_{ki}q_{kj},
+\]
+这即为 \(\symbfit{P}'\symbfit{Q}=\symbfit{I}_{n^2}\)。于是 \(\symbfit{Q}\symbfit{P}'=\symbfit{I}_{n^2}\)，从而 \(\symbfit{P}\symbfit{Q}'=\symbfit{I}_{n^2}\)，此即 \(\sum\limits_{i=1}^{n^2}p_{ki}q_{li}=\delta_{kl}\)。因此
+\[
+  \begin{aligned}
+    \sum_{i=1}^{n^2}\symbfit{A}_i\symbfit{B}_i
+      &=\sum_{i,k,l=1}^{n^2}p_{ki}q_{li}\symbfit{E}_k\symbfit{E}_l
+       =\sum_{k,l=1}^{n^2}\Bigl(\sum_{i=1}^{n^2}p_{ki}q_{li}\Bigr)\symbfit{E}_k\symbfit{E}_l\\
+      &=\sum_{k,l=1}^{n^2}\delta_{kl}\symbfit{E}_k\symbfit{E}_l
+       =\sum_{k=1}^{n^2}\symbfit{E}_k^2
+       =\sum_{i,j=1}^{n}\symbfit{E}_{ij}\symbfit{E}_{ij}=\sum_{i=1}^{n}\symbfit{E}_{ii}=\symbfit{I}_n.\quad\mdlgwhtsquare
+  \end{aligned}
+\]
+
+% 源 PDF 第 627 页（原印第 617 页），至 §10.4 标题前。
+\BookEntry{例 10.19}{ex:10.19}
+设 \(g\) 是 \(n\) 维线性空间 \(V\) 上的对称型或交错型，\(U\) 是 \(V\) 的子空间，求证：\(U\cap U^\perp=0\) 的充要条件是 \(g\) 限制在 \(U\) 上是一个非退化的纯量积，这时有直和分解 \(V=U\oplus U^\perp\)。
+
+\par\indent\textbf{证明}\enspace 设 \(U\cap U^\perp=0\)，若 \(g\) 限制在 \(U\) 上退化，则存在 \(U\) 中非零向量 \(\symbfit{u}\)，使得 \(g(\symbfit{u},U)=0\)，从而 \(\symbfit{u}\in U\cap U^\perp\)，推出矛盾。反之，设 \(g\) 限制在 \(U\) 上非退化，任取 \(\symbfit{u}\in U\cap U^\perp\)，则 \(g(\symbfit{u},U)=0\)，从而 \(\symbfit{u}=\symbfit{0}\)，这表明 \(U\cap U^\perp=0\)。
+
+对于第二个结论，我们先证明若 \(g\) 限制在 \(U\) 上非退化，则 \(\dim U+\dim U^\perp=n\)。对任意的 \(\symbfit{v}\in V\)，\(g(\symbfit{v},-)\) 限制在 \(U\) 上是 \(U\) 上的线性函数。作线性映射 \(\varphi:V\to U^*\)，\(\varphi(\symbfit{v})=g(\symbfit{v},-)\)，则 \(\operatorname{Ker}\varphi=U^\perp\)。因为 \(g\) 限制在 \(U\) 上非退化，故限制映射 \(\varphi|_U:U\to U^*\) 是单射，又 \(\dim U=\dim U^*\)，从而 \(\varphi|_U:U\to U^*\) 是同构。因此对任意的 \(\symbfit{f}\in U^*\)，存在 \(\symbfit{u}\in U\)，使得 \(\symbfit{f}=g(\symbfit{u},-)\)，于是 \(\varphi\) 是满射。最后，由线性映射的维数公式即得 \(\dim U+\dim U^\perp=n\)，又因为 \(U\cap U^\perp=0\)，所以 \(V=U\oplus U^\perp\)。\(\mdlgwhtsquare\)

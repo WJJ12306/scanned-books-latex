@@ -1,0 +1,53 @@
+%% 来源：PDF 253 / 原印 243（自 §5.2 起）
+\section{整除和带余除法}
+带余除法和待定系数法是讨论整除问题的两个基本方法，下面是两个简单的例子。
+
+\BookEntry{例 5.1}{ex:white-5-1}
+设 \(g(x)=ax+b\in\mathbb F[x]\) 且 \(a\ne0\)，又 \(f(x)\in\mathbb F[x]\)，求证：\(g(x)\mid f(x)^2\) 的充要条件是 \(g(x)\mid f(x)\)。
+
+\textbf{证法 1}\enspace 充分性显然，只需证明必要性。设 \(f(x)=g(x)q(x)+r\)，则
+\[
+f(x)^2=g(x)^2q(x)^2+2rg(x)q(x)+r^2.
+\]
+由 \(g(x)\mid f(x)^2\) 可得 \(g(x)\mid r^2\)，故 \(r^2=0\)，即 \(r=0\)，从而 \(g(x)\mid f(x)\)。
+
+\textbf{证法 2}\enspace 由余数定理，\(f\left(-\dfrac ba\right)^2=0\)，故 \(f\left(-\dfrac ba\right)=0\)，从而 \(g(x)\mid f(x)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.2}{ex:white-5-2}
+设 \(g(x)=ax^2+bx+c\)（\(abc\ne0\)），\(f(x)=x^3+px^2+qx+r\)，满足 \(g(x)\mid f(x)\)，求证：
+\[
+\frac{ap-b}{a}=\frac{aq-c}{b}=\frac{ar}{c}.
+\]
+\textbf{证明}\enspace 用待定系数法，设
+\[
+\begin{aligned}
+x^3+px^2+qx+r&=(ax^2+bx+c)(mx+n)\\
+&=amx^3+(an+bm)x^2+(bn+cm)x+cn.
+\end{aligned}
+\]
+比较系数得
+\[
+am=1,\quad an+bm=p,\quad bn+cm=q,\quad cn=r.
+\]
+由此即可得到所需等式。\(\mdlgwhtsquare\)
+
+“凑项法”是指在要证明的等式中添加若干项再减去若干项来证明结论的方法，下面是两个典型的例子，请读者仔细领会。
+
+\BookEntry{例 5.3}{ex:white-5-3}
+证明：\(x^d-a^d\) 整除 \(x^n-a^n\) 的充要条件是 \(d\mid n\)，其中 \(a\ne0\)。
+
+%% 来源：PDF 254 / 原印 244（至 §5.3 前）
+\textbf{证明}\enspace 充分性显然，现在来证明必要性。若 \(n=dq+r,\ 0<r<d\)，则
+\[
+x^n-a^n=x^n-x^r a^{dq}+x^r a^{dq}-a^n=x^r(x^{dq}-a^{dq})+a^{dq}(x^r-a^r).
+\]
+注意到 \(x^{dq}-a^{dq}\) 可被 \(x^d-a^d\) 整除，而 \(x^r-a^r\) 不能被 \(x^d-a^d\) 整除，故 \(x^n-a^n\) 不能被 \(x^d-a^d\) 整除。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.4}{ex:white-5-4}
+设 \(f(x)=x^{3m}+x^{3n+1}+x^{3p+2}\)，其中 \(m,n,p\) 为自然数，又 \(g(x)=x^2+x+1\)，求证：\(g(x)\mid f(x)\)。
+
+\textbf{证明}\enspace 首先注意这样一个事实：对任意的自然数 \(k\)，\(x^{3k}-1\) 含因子 \(x^3-1\)，因此 \(x^{3k}-1\) 总能被 \(x^2+x+1\) 整除。考虑下列等式：
+\[
+x^{3m}+x^{3n+1}+x^{3p+2}=(x^{3m}-1)+x(x^{3n}-1)+x^2(x^{3p}-1)+(x^2+x+1),
+\]
+即知结论成立。\(\mdlgwhtsquare\)

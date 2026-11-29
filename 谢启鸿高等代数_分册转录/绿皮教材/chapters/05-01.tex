@@ -1,0 +1,95 @@
+\section{一元多项式代数}\label{sec:green:5.1}
+\SourcePage{229}{213}
+在这一章里，我们将暂时中止对线性空间、线性变换的讨论转而研究多项式。多项式理论不仅对进一步研究线性代数是必要的，而且在数学的其他分支领域也有极其重要的应用。
+
+\BookEntry{定义 5.1.1}{def:5.1.1} 设 $\mathbb K$ 是数域，$x$ 为一个形式符号（称为未定元），若 $a_0,a_1,\cdots,a_n\in\mathbb K$（$a_n\ne0$，$n\geq0$），称形式表达式
+\[
+ a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
+\]
+为数域 $\mathbb K$ 上关于未定元 $x$ 的一元 $n$ 次多项式。$\mathbb K$ 上的一元多项式全体记为 $\mathbb K[x]$。
+
+多项式通常记为 $f(x),g(x)$ 等，其中 $a_ix^i$ 称为第 $i$ 次项，$a_i$ 称为第 $i$ 次项的系数。如果多项式 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ 中 $a_n\ne0$，则称 $f(x)$ 是一个 $n$ 次多项式，$a_nx^n$ 为 $f(x)$ 的首项或最高次项，$a_0$ 为常数项。若 $f(x)=a$，则称 $f(x)$ 为常数多项式，当 $a\ne0$ 时，称之为零次多项式；当 $a=0$ 时，称之为零多项式，规定其次数为 $-\infty$。两个多项式相等当且仅当它们次数相同且各次项的系数相等，即若
+\begin{align}
+ f(x)&=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\label{eq:5.1.1}\\
+ g(x)&=b_mx^m+b_{m-1}x^{m-1}+\cdots+b_1x+b_0,\label{eq:5.1.2}
+\end{align}
+则 $f(x)=g(x)$ 当且仅当 $m=n$，$a_i=b_i$（$i=0,1,\cdots,n$）。
+
+现在我们定义 $\mathbb K[x]$ 上的运算。设 $f(x),g(x)\in\mathbb K[x]$，适当增加几个系数为零的项，可设
+\begin{align*}
+ f(x)&=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\\
+ g(x)&=b_nx^n+b_{n-1}x^{n-1}+\cdots+b_1x+b_0,
+\end{align*}
+定义
+\begin{multline*}
+ f(x)+g(x)=(a_n+b_n)x^n+(a_{n-1}+b_{n-1})x^{n-1}\\
+ {}+\cdots+(a_1+b_1)x+(a_0+b_0),
+\end{multline*}
+\SourcePage{230}{214}
+若 $c\in\mathbb K$，定义
+\[
+ cf(x)=ca_nx^n+ca_{n-1}x^{n-1}+\cdots+ca_1x+ca_0,
+\]
+则 $\mathbb K[x]$ 在上述定义下成为 $\mathbb K$ 上的线性空间，其中零向量为零多项式。验证工作并不困难，只需逐条验证线性空间的公理即可，请读者自己完成。
+
+再来定义两个多项式的积。若 $f(x),g(x)$ 如 \eqref{eq:5.1.1} 及 \eqref{eq:5.1.2} 所示且 $a_n\ne0$，$b_m\ne0$，定义 $f(x)\cdot g(x)=h(x)$，其中 $h(x)$ 是一个 $n+m$ 次多项式，若设
+\[
+ h(x)=c_{n+m}x^{n+m}+c_{n+m-1}x^{n+m-1}+\cdots+c_1x+c_0,
+\]
+则
+\begin{align*}
+ c_{n+m}&=a_nb_m,\\
+ c_{n+m-1}&=a_{n-1}b_m+a_nb_{m-1},\\
+ &\cdots\cdots\cdots\\
+ c_k&=\sum_{i+j=k}a_ib_j=a_0b_k+a_1b_{k-1}+\cdots+a_kb_0,\\
+ &\cdots\cdots\cdots\\
+ c_0&=a_0b_0.
+\end{align*}
+约定超出范围的系数为零，并定义零多项式乘任一多项式为零。不难验证 $\mathbb K[x]$ 中元素的乘积适合下列法则：
+
+（1）$f(x)g(x)=g(x)f(x)$；
+
+（2）$(f(x)g(x))h(x)=f(x)(g(x)h(x))$；
+
+（3）$(f(x)+g(x))h(x)=f(x)h(x)+g(x)h(x)$；
+
+（4）$c(f(x)g(x))=(cf(x))g(x)=f(x)(cg(x))$；
+
+（5）若把 $c$ 看成是常数多项式，则 $c$ 与 $f(x)$ 的作为多项式的积与 $c$ 作为数乘以 $f(x)$ 的积相同。
+
+由上述法则可知，$\mathbb K[x]$ 是数域 $\mathbb K$ 上的代数，通常称 $\mathbb K[x]$ 为数域 $\mathbb K$ 上的一元多项式代数。由于 $\mathbb K[x]$ 中的加法及乘法适合环的条件，因此 $\mathbb K[x]$ 也称为 $\mathbb K$ 上的一元多项式环。
+
+若 $f(x)$ 是 $n$ 次多项式，则记 $f(x)$ 的次数为
+\[
+ \deg f(x)=n.
+\]
+显然有下列引理。
+
+\SourcePage{231}{215}
+\BookEntry{引理 5.1.1}{lem:5.1.1} 若 $f(x),g(x)\in\mathbb K[x]$，则
+\[
+ \deg(f(x)g(x))=\deg f(x)+\deg g(x).
+\]
+次数和涉及零多项式时，约定 $-\infty$ 加任一个允许的次数仍为 $-\infty$，所以上述等式仍成立。由这个引理我们可证明下面的命题。
+
+\BookEntry{命题 5.1.1}{prop:5.1.1} 若 $f(x),g(x)\in\mathbb K[x]$ 且 $f(x)\ne0$，$g(x)\ne0$，则
+\[
+ f(x)g(x)\ne0.
+\]
+\BookProof $\deg(f(x)g(x))=\deg f(x)+\deg g(x)\geq0+0=0$，因此
+\[
+ f(x)g(x)\ne0.\quad\qedbook
+\]
+\BookEntry{推论 5.1.1}{cor:5.1.1} 若 $f(x)\ne0$ 且 $f(x)g(x)=f(x)h(x)$，则
+\[
+ g(x)=h(x).
+\]
+\BookProof $f(x)(g(x)-h(x))=0$，但 $f(x)\ne0$，故必须有 $g(x)-h(x)=0$。\quad\qedbook
+
+下列命题也是显然的。
+
+\BookEntry{命题 5.1.2}{prop:5.1.2} 设 $f(x),g(x)\in\mathbb K[x]$，则
+
+（1）$\deg(cf(x))=\deg f(x)$，$0\ne c\in\mathbb K$；
+
+（2）$\deg(f(x)+g(x))\leq\max\{\deg f(x),\deg g(x)\}$。

@@ -1,0 +1,448 @@
+%% PDF 165 / 原印 155（自 §3.7 标题起）
+\section{矩阵的秩}
+矩阵秩的计算及估计在高等代数中有着诸多的应用，例如在 \S 3.2 中，我们利用矩阵秩的计算可以判定向量组的线性关系等。秩的等式（不等式）的证明是矩阵理论中的一个难点，要证明它们通常需要一定的技巧，而且我们还将发现，随着矩阵的秩
+%% PDF 166 / 原印 156
+在高等代数中应用的深入，相关的证明技巧将会更丰富，也更具有难度。在本节中，我们将主要介绍 3 种方法，分别是利用矩阵的初等变换、线性方程组的求解理论和线性空间理论来进行矩阵秩的等式（不等式）的证明。
+
+\ItemHeading{1. 初等变换法}
+因为矩阵的秩在初等变换或分块初等变换下不变，故初等变换法是处理矩阵秩的首要方法，然后再配合利用如下矩阵秩的基本公式，就可以证明一系列结论。
+
+\par\textbf{矩阵秩的基本公式}（将在下面的例题中依次证明）：
+\par (1) 若 \(k\ne0\)，\(\mathrm{r}(k\symbfit{A})=\mathrm{r}(\symbfit{A})\)；
+\par (2) \(\mathrm{r}(\symbfit{A}\symbfit{B})\le\min\{\mathrm{r}(\symbfit{A}),\allowbreak \mathrm{r}(\symbfit{B})\}\)；
+\par (3) \(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)；
+\par (4) \(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)，\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{D}&\symbfit{B}\end{pmatrix}\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)；
+\par (5) \(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)，\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)；
+\par (6) \(\mathrm{r}(\symbfit{A}+\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)，\(\mathrm{r}(\symbfit{A}-\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)；
+\par (7) \(\mathrm{r}(\symbfit{A}-\symbfit{B})\ge|\mathrm{r}(\symbfit{A})-\mathrm{r}(\symbfit{B})|\)。
+
+\BookEntry{例 3.58}{ex:3.58}
+设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(k\ne0\)，求证：\(\mathrm{r}(k\symbfit{A})=\mathrm{r}(\symbfit{A})\)。
+
+\par\textbf{证明}\enspace 由于 \(k\symbfit{A}=\symbfit{P}_1(k)\symbfit{P}_2(k)\cdots\symbfit{P}_m(k)\symbfit{A}\)，故 \(\mathrm{r}(k\symbfit{A})=\mathrm{r}(\symbfit{A})\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.59}{ex:3.59}
+设 \(\symbfit{A}=(a_{ij}),\allowbreak \symbfit{B}=(b_{ij})\) 是 \(m\times n\) 矩阵，且 \(b_{ij}=(-1)^{i+j}a_{ij}\)。求证：\(\mathrm{r}(\symbfit{A})=\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证明}\enspace 将 \(\symbfit{A}\) 的第 \(i\) 行乘以 \((-1)^i\)，又将第 \(j\) 列乘以 \((-1)^j\)，即得矩阵 \(\symbfit{B}\)，因此 \(\symbfit{A}\) 和 \(\symbfit{B}\) 相抵，故结论成立。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.60}{ex:3.60}
+求证：\(\mathrm{r}(\symbfit{A}\symbfit{B})\le\min\{\mathrm{r}(\symbfit{A}),\allowbreak \mathrm{r}(\symbfit{B})\}\)。
+
+\par\textbf{证明}\enspace 设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(\symbfit{B}\) 是 \(n\times s\) 矩阵。将矩阵 \(\symbfit{B}\) 按列分块，\(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_s)\)，则 \(\symbfit{A}\symbfit{B}=(\symbfit{A}\symbfit{\beta}_1,\allowbreak \symbfit{A}\symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{A}\symbfit{\beta}_s)\)。若 \(\symbfit{B}\) 列向量的极大无关组为 \(\{\symbfit{\beta}_{j_1},\allowbreak \symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{j_r}\}\)，则 \(\symbfit{B}\) 的任一列向量 \(\symbfit{\beta}_j\) 均可用 \(\{\symbfit{\beta}_{j_1},\allowbreak \symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{j_r}\}\) 线性表示。于是任一 \(\symbfit{A}\symbfit{\beta}_j\) 也可用 \(\{\symbfit{A}\symbfit{\beta}_{j_1},\allowbreak \symbfit{A}\symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{A}\symbfit{\beta}_{j_r}\}\) 来线性表示。因此，向量组 \(\{\symbfit{A}\symbfit{\beta}_1,\allowbreak \symbfit{A}\symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{A}\symbfit{\beta}_s\}\) 的秩不超过 \(r\)，即 \(\mathrm{r}(\symbfit{A}\symbfit{B})\le\mathrm{r}(\symbfit{B})\)。同理，对矩阵 \(\symbfit{A}\) 用行分块的方法可以证明 \(\mathrm{r}(\symbfit{A}\symbfit{B})\le\mathrm{r}(\symbfit{A})\)。 \(\mdlgwhtsquare\)
+
+%% PDF 167 / 原印 157
+\par\textbf{注}\enspace \hyperref[ex:3.60]{上例}即是说，矩阵相乘之后秩相等或变小。这是证明矩阵秩的不等式时一个重要的技巧，关键是如何选取适当的矩阵（可以是奇异矩阵）以取得较好的效果。
+
+\BookEntry{例 3.61}{ex:3.61}
+求证：\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证明}\enspace 设 \(\symbfit{A},\allowbreak \symbfit{B}\) 的秩分别为 \(r_1,\allowbreak r_2\)，则存在非异阵 \(\symbfit{P}_1,\allowbreak \symbfit{Q}_1\) 和非异阵 \(\symbfit{P}_2,\allowbreak \symbfit{Q}_2\)，使得
+\[
+\symbfit{P}_1\symbfit{A}\symbfit{Q}_1=\begin{pmatrix}\symbfit{I}_{r_1}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},\quad \symbfit{P}_2\symbfit{B}\symbfit{Q}_2=\begin{pmatrix}\symbfit{I}_{r_2}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+于是
+\[
+\begin{pmatrix}\symbfit{P}_1&\symbfit{O}\\\symbfit{O}&\symbfit{P}_2\end{pmatrix}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\begin{pmatrix}\symbfit{Q}_1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}_2\end{pmatrix}
+=\begin{pmatrix}\symbfit{P}_1\symbfit{A}\symbfit{Q}_1&\symbfit{O}\\\symbfit{O}&\symbfit{P}_2\symbfit{B}\symbfit{Q}_2\end{pmatrix}
+=\begin{pmatrix}\symbfit{I}_{r_1}&\symbfit{O}&\symbfit{O}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{I}_{r_2}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+因此，\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=r_1+r_2=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 例 3.61 是关于矩阵秩的一个十分基本的公式，它除了告诉我们分块对角矩阵的秩等于每个对角矩阵秩的和之外，我们还可以反过来用这个公式，即看到两个矩阵秩之和时，可以把这两个矩阵拼成一个分块对角矩阵去考虑问题。但如果是分块上（下）三角矩阵，通常我们只能得到如下秩的不等式。
+
+\BookEntry{例 3.62}{ex:3.62}
+求证：\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)，\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{D}&\symbfit{B}\end{pmatrix}\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证法 1}\enspace 我们只证明第一个不等式，第二个不等式同理可证。采用与\hyperref[ex:3.61]{例 3.61} 相同的证法和记号，可得
+\[
+\begin{pmatrix}\symbfit{P}_1&\symbfit{O}\\\symbfit{O}&\symbfit{P}_2\end{pmatrix}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\begin{pmatrix}\symbfit{Q}_1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}_2\end{pmatrix}
+=\begin{pmatrix}\symbfit{P}_1\symbfit{A}\symbfit{Q}_1&\symbfit{P}_1\symbfit{C}\symbfit{Q}_2\\\symbfit{O}&\symbfit{P}_2\symbfit{B}\symbfit{Q}_2\end{pmatrix}
+=\begin{pmatrix}\symbfit{I}_{r_1}&\symbfit{O}&\symbfit{C}_{11}&\symbfit{C}_{12}\\\symbfit{O}&\symbfit{O}&\symbfit{C}_{21}&\symbfit{C}_{22}\\\symbfit{O}&\symbfit{O}&\symbfit{I}_{r_2}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+在上面的分块矩阵中实施第三类分块初等变换，用 \(\symbfit{I}_{r_1}\) 消去同行的矩阵；用 \(\symbfit{I}_{r_2}\) 消去%
+%% PDF 168 / 原印 158
+同列的矩阵，再将 \(\symbfit{C}_{22}\) 对换到第 \((2,\allowbreak 2)\) 位置：
+\[
+\begin{pmatrix}\symbfit{I}_{r_1}&\symbfit{O}&\symbfit{C}_{11}&\symbfit{C}_{12}\\\symbfit{O}&\symbfit{O}&\symbfit{C}_{21}&\symbfit{C}_{22}\\\symbfit{O}&\symbfit{O}&\symbfit{I}_{r_2}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix}
+\to\begin{pmatrix}\symbfit{I}_{r_1}&\symbfit{O}&\symbfit{O}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{C}_{22}\\\symbfit{O}&\symbfit{O}&\symbfit{I}_{r_2}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix}
+\to\begin{pmatrix}\symbfit{I}_{r_1}&\symbfit{O}&\symbfit{O}&\symbfit{O}\\\symbfit{O}&\symbfit{C}_{22}&\symbfit{O}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{I}_{r_2}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix},
+\]
+最后由\hyperref[ex:3.61]{例 3.61} 可得
+\[
+\mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=\mathrm{r}(\symbfit{I}_{r_1})+\mathrm{r}(\symbfit{C}_{22})+\mathrm{r}(\symbfit{I}_{r_2})\ge r_1+r_2=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B}).
+\]
+\par\textbf{证法 2}\enspace 我们也可用子式法来证明。设 \(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=r\)，则由 \S\S 3.1.6 定理 4 可知，\(\displaystyle \begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 有一个 \(r\) 阶子式不为零，不妨设为 \(\displaystyle\begin{vmatrix}\symbfit{A}_1&\symbfit{O}\\\symbfit{O}&\symbfit{B}_1\end{vmatrix}\)，其中 \(\symbfit{A}_1,\allowbreak \symbfit{B}_1\) 分别是 \(\symbfit{A},\allowbreak \symbfit{B}\) 的子阵。注意 \(\symbfit{A}_1\) 或 \(\symbfit{B}_1\) 允许是零阶矩阵，这对应于该子式完全包含在 \(\symbfit{B}\) 或 \(\symbfit{A}\) 中，但若 \(\symbfit{A}_1,\allowbreak \symbfit{B}_1\) 的阶数都大于零，则通过该子式非零容易验证 \(\symbfit{A}_1,\allowbreak \symbfit{B}_1\) 都是方阵。设在矩阵 \(\displaystyle \begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 中对应的 \(r\) 阶子式是 \(\displaystyle\begin{vmatrix}\symbfit{A}_1&\symbfit{C}_1\\\symbfit{O}&\symbfit{B}_1\end{vmatrix}\)，则由 Laplace 定理可得 \(\displaystyle\begin{vmatrix}\symbfit{A}_1&\symbfit{C}_1\\\symbfit{O}&\symbfit{B}_1\end{vmatrix}=|\symbfit{A}_1||\symbfit{B}_1|=\begin{vmatrix}\symbfit{A}_1&\symbfit{O}\\\symbfit{O}&\symbfit{B}_1\end{vmatrix}\ne0\)，再次由 \S\S 3.1.6 定理 4 可得
+\[
+\mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\ge r=\mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B}). \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 3.63}{ex:3.63}
+求证：\(\mathrm{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)，\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证明}\enspace 注意到
+\[
+(\symbfit{I}\mathbin{\WhiteBookDash}\symbfit{I})\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B}),\quad \begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\begin{pmatrix}\symbfit{I}\\I\end{pmatrix}=\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix},
+\]
+故由\hyperref[ex:3.60]{例 3.60} 和\hyperref[ex:3.61]{例 3.61} 即得结论。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.64}{ex:3.64}
+求证：\(\mathrm{r}(\symbfit{A}+\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)，\(\mathrm{r}(\symbfit{A}-\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证明}\enspace 注意到
+\[
+(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\begin{pmatrix}\symbfit{I}\\I\end{pmatrix}=\symbfit{A}+\symbfit{B},\quad (\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\begin{pmatrix}\symbfit{I}\\-\symbfit{I}\end{pmatrix}=\symbfit{A}-\symbfit{B},
+\]
+%% PDF 169 / 原印 159
+故由\hyperref[ex:3.60]{例 3.60} 和\hyperref[ex:3.63]{例 3.63} 即得结论。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.65}{ex:3.65}
+求证：\(\mathrm{r}(\symbfit{A}-\symbfit{B})\ge |\mathrm{r}(\symbfit{A})-\mathrm{r}(\symbfit{B})|\)。
+
+\par\textbf{证明}\enspace 由于 \(\mathrm{r}(\symbfit{A}-\symbfit{B})=\mathrm{r}(\symbfit{B}-\symbfit{A})\)，故不妨设 \(\mathrm{r}(\symbfit{A})\ge\mathrm{r}(\symbfit{B})\)，则由\hyperref[ex:3.64]{例 3.64} 可得 \(\mathrm{r}(\symbfit{A}-\symbfit{B})+\mathrm{r}(\symbfit{B})\ge\mathrm{r}(\symbfit{A}-\symbfit{B}+\symbfit{B})=\mathrm{r}(\symbfit{A})\)，即 \(\mathrm{r}(\symbfit{A}-\symbfit{B})\ge\mathrm{r}(\symbfit{A})-\mathrm{r}(\symbfit{B})\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.66}{ex:3.66}
+（Sylvester 不等式）设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(\symbfit{B}\) 是 \(n\times t\) 矩阵，求证：
+\[
+\mathrm{r}(\symbfit{A}\symbfit{B})\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})-n.
+\]
+\par\textbf{证明}\enspace 考虑下列矩阵的分块初等变换：
+\[
+\begin{pmatrix}\symbfit{I}_n&\symbfit{O}\\\symbfit{O}&\symbfit{A}\symbfit{B}\end{pmatrix}\to\begin{pmatrix}\symbfit{I}_n&\symbfit{O}\\\symbfit{A}&\symbfit{A}\symbfit{B}\end{pmatrix}\to\begin{pmatrix}\symbfit{I}_n&-\symbfit{B}\\\symbfit{A}&\symbfit{O}\end{pmatrix}\to\begin{pmatrix}\symbfit{B}&\symbfit{I}_n\\\symbfit{O}&\symbfit{A}\end{pmatrix},
+\]
+由\hyperref[ex:3.61]{例 3.61} 和\hyperref[ex:3.62]{例 3.62} 可得
+\[
+\mathrm{r}(\symbfit{A}\symbfit{B})+n=\mathrm{r}\begin{pmatrix}\symbfit{I}_n&\symbfit{O}\\\symbfit{O}&\symbfit{A}\symbfit{B}\end{pmatrix}=\mathrm{r}\begin{pmatrix}\symbfit{B}&\symbfit{I}_n\\\symbfit{O}&\symbfit{A}\end{pmatrix}\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B}),
+\]
+即 \(\mathrm{r}(\symbfit{A}\symbfit{B})\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})-n\)。 \(\mdlgwhtsquare\)
+
+\par\textbf{推论}\enspace 若 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(\symbfit{B}\) 是 \(n\times t\) 矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)，则 \(\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\le n\)。
+
+\BookEntry{例 3.67}{ex:3.67}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 为 \(n\) 阶方阵，满足 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)。证明：若 \(n\) 是奇数，则 \(\symbfit{A}\symbfit{B}'+\symbfit{A}'\symbfit{B}\) 必为奇异阵；若 \(n\) 为偶数，举例说明上述结论一般不成立。
+
+\par\textbf{证明}\enspace 由\hyperref[ex:3.66]{例 3.66} 的推论可知，\(\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\le n\)。若 \(n\) 为奇数，则 \(\mathrm{r}(\symbfit{A}),\allowbreak \mathrm{r}(\symbfit{B})\) 中至少有一个小于等于 \(\dfrac n2\)，从而小于等于 \(\dfrac{n-1}2\)。不妨设 \(\mathrm{r}(\symbfit{A})\le\dfrac{n-1}2\)，于是
+\[
+\mathrm{r}(\symbfit{A}\symbfit{B}'+\symbfit{A}'\symbfit{B})\le\mathrm{r}(\symbfit{A}\symbfit{B}')+\mathrm{r}(\symbfit{A}'\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{A}')=2\mathrm{r}(\symbfit{A})\le n-1,
+\]
+从而 \(\symbfit{A}\symbfit{B}'+\symbfit{A}'\symbfit{B}\) 为奇异阵。例如，当 \(n=2\) 时，令 \(\displaystyle \symbfit{A}=\symbfit{B}=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)，则 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)，但 \(\symbfit{A}\symbfit{B}'+\symbfit{A}'\symbfit{B}=\symbfit{I}_2\) 为非异阵。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.68}{ex:3.68}
+设 \(\symbfit{A}_1,\allowbreak \symbfit{A}_2,\allowbreak \cdots,\allowbreak \symbfit{A}_m\) 为 \(n\) 阶方阵，求证：
+\[
+\mathrm{r}(\symbfit{A}_1)+\mathrm{r}(\symbfit{A}_2)+\cdots+\mathrm{r}(\symbfit{A}_m)\le(m-1)n+\mathrm{r}(\symbfit{A}_1\symbfit{A}_2\cdots\symbfit{A}_m).
+\]
+特别地，若 \(\symbfit{A}_1\symbfit{A}_2\cdots\symbfit{A}_m=\symbfit{O}\)，则 \(\mathrm{r}(\symbfit{A}_1)+\mathrm{r}(\symbfit{A}_2)+\cdots+\mathrm{r}(\symbfit{A}_m)\le(m-1)n\)。
+
+%% PDF 170 / 原印 160
+\par\textbf{证明}\enspace 反复利用\hyperref[ex:3.66]{例 3.66} 可得
+\[
+\begin{aligned}
+&\mathrm{r}(\symbfit{A}_1)+\mathrm{r}(\symbfit{A}_2)+\mathrm{r}(\symbfit{A}_3)+\cdots+\mathrm{r}(\symbfit{A}_m)\\
+&\le n+\mathrm{r}(\symbfit{A}_1\symbfit{A}_2)+\mathrm{r}(\symbfit{A}_3)+\cdots+\mathrm{r}(\symbfit{A}_m)\\
+&\le 2n+\mathrm{r}(\symbfit{A}_1\symbfit{A}_2\symbfit{A}_3)+\cdots+\mathrm{r}(\symbfit{A}_m)\\
+&\le\cdots\le(m-1)n+\mathrm{r}(\symbfit{A}_1\symbfit{A}_2\cdots\symbfit{A}_m). \quad\mdlgwhtsquare
+\end{aligned}
+\]
+我们还可以将 Sylvester 不等式进行如下的推广。
+
+\BookEntry{例 3.69}{ex:3.69}
+（Frobenius 不等式）证明：\(\mathrm{r}(\symbfit{A}\symbfit{B}\symbfit{C})\ge\mathrm{r}(\symbfit{A}\symbfit{B})+\mathrm{r}(\symbfit{B}\symbfit{C})-\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证明}\enspace 考虑下列分块初等变换：
+\[
+\begin{pmatrix}\symbfit{A}\symbfit{B}\symbfit{C}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}\symbfit{B}\symbfit{C}&\symbfit{A}\symbfit{B}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\to\begin{pmatrix}\symbfit{O}&\symbfit{A}\symbfit{B}\\-\symbfit{B}\symbfit{C}&\symbfit{B}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{B}\symbfit{C}\end{pmatrix}.
+\]
+由\hyperref[ex:3.61]{例 3.61} 和\hyperref[ex:3.62]{例 3.62} 可得
+\[
+\mathrm{r}(\symbfit{A}\symbfit{B}\symbfit{C})+\mathrm{r}(\symbfit{B})=\mathrm{r}\begin{pmatrix}\symbfit{A}\symbfit{B}\symbfit{C}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=\mathrm{r}\begin{pmatrix}\symbfit{A}\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{B}\symbfit{C}\end{pmatrix}\ge\mathrm{r}(\symbfit{A}\symbfit{B})+\mathrm{r}(\symbfit{B}\symbfit{C}),
+\]
+由此即得结论。 \(\mdlgwhtsquare\)
+
+下面我们给出幂等矩阵和对合矩阵关于秩的判定准则。
+
+\BookEntry{例 3.70}{ex:3.70}
+求证：\(n\) 阶矩阵 \(\symbfit{A}\) 是幂等矩阵（即 \(\symbfit{A}^2=\symbfit{A}\)）的充要条件是：
+\[
+\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{I}_n-\symbfit{A})=n.
+\]
+\par\textbf{证明}\enspace 在下列矩阵的分块初等变换中矩阵的秩保持不变：
+\[
+\begin{gathered}
+\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{I}-\symbfit{A}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}&\symbfit{A}\\\symbfit{O}&\symbfit{I}-\symbfit{A}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}&\symbfit{A}\\\symbfit{A}&\symbfit{I}\end{pmatrix}\to\\
+\begin{pmatrix}\symbfit{A}-\symbfit{A}^2&\symbfit{A}\\\symbfit{O}&\symbfit{I}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}-\symbfit{A}^2&\symbfit{O}\\\symbfit{O}&\symbfit{I}\end{pmatrix}.
+\end{gathered}
+\]
+因此
+\[
+\mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{I}-\symbfit{A}\end{pmatrix}=\mathrm{r}\begin{pmatrix}\symbfit{A}-\symbfit{A}^2&\symbfit{O}\\\symbfit{O}&\symbfit{I}\end{pmatrix},
+\]
+即 \(\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{I}-\symbfit{A})=\mathrm{r}(\symbfit{A}-\symbfit{A}^2)+n\)，由此即得结论。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.71}{ex:3.71}
+求证：\(n\) 阶矩阵 \(\symbfit{A}\) 是对合矩阵（即 \(\symbfit{A}^2=\symbfit{I}_n\)）的充要条件是：
+\[
+\mathrm{r}(\symbfit{I}_n+\symbfit{A})+\mathrm{r}(\symbfit{I}_n-\symbfit{A})=n.
+\]
+%% PDF 171 / 原印 161
+\par\textbf{证明}\enspace 在下列矩阵的分块初等变换中，矩阵的秩保持不变：
+\[
+\begin{gathered}
+\begin{pmatrix}\symbfit{I}_n+\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{I}_n-\symbfit{A}\end{pmatrix}\to\begin{pmatrix}\symbfit{I}_n+\symbfit{A}&\symbfit{I}_n+\symbfit{A}\\\symbfit{O}&\symbfit{I}_n-\symbfit{A}\end{pmatrix}\to\begin{pmatrix}\symbfit{I}_n+\symbfit{A}&\symbfit{I}_n+\symbfit{A}\\\symbfit{I}_n+\symbfit{A}&2\symbfit{I}_n\end{pmatrix}\to\\
+\begin{pmatrix}\dfrac12(\symbfit{I}_n-\symbfit{A}^2)&\symbfit{I}_n+\symbfit{A}\\\symbfit{O}&2\symbfit{I}_n\end{pmatrix}\to\begin{pmatrix}\dfrac12(\symbfit{I}_n-\symbfit{A}^2)&\symbfit{O}\\\symbfit{O}&2\symbfit{I}_n\end{pmatrix}.
+\end{gathered}
+\]
+因此
+\[
+\mathrm{r}\begin{pmatrix}\symbfit{I}_n+\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{I}_n-\symbfit{A}\end{pmatrix}=\mathrm{r}\begin{pmatrix}\dfrac12(\symbfit{I}_n-\symbfit{A}^2)&\symbfit{O}\\\symbfit{O}&2\symbfit{I}_n\end{pmatrix},
+\]
+即 \(\mathrm{r}(\symbfit{I}_n+\symbfit{A})+\mathrm{r}(\symbfit{I}_n-\symbfit{A})=\mathrm{r}(\symbfit{I}_n-\symbfit{A}^2)+n\)，由此即得结论。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.72}{ex:3.72}
+设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，求证：\(\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{I}_n+\symbfit{A})\ge n\)。
+
+\par\textbf{证法 1}\enspace 由下列分块初等变换即得结论
+\[
+\begin{gathered}
+\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{I}+\symbfit{A}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}&\symbfit{A}\\\symbfit{O}&\symbfit{I}+\symbfit{A}\end{pmatrix}\to! [\symbfit{A} \symbfit{A};-\symbfit{A} \symbfit{I}]\to\\
+\begin{pmatrix}\symbfit{A}+\symbfit{A}^2&\symbfit{A}\\\symbfit{O}&\symbfit{I}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}+\symbfit{A}^2&\symbfit{O}\\\symbfit{O}&\symbfit{I}\end{pmatrix}.
+\end{gathered}
+\]
+\par\textbf{证法 2}\enspace \(\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{I}+\symbfit{A})=\mathrm{r}(-\symbfit{A})+\mathrm{r}(\symbfit{I}+\symbfit{A})\ge\mathrm{r}(-\symbfit{A}+\symbfit{I}+\symbfit{A})=\mathrm{r}(\symbfit{I})=n\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.73}{ex:3.73}
+（秩的降阶公式）设有分块矩阵 \(\displaystyle \symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{pmatrix}\)，证明：
+\par (1) 若 \(\symbfit{A}\) 可逆，则 \(\mathrm{r}(\symbfit{M})=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B})\)；
+\par (2) 若 \(\symbfit{D}\) 可逆，则 \(\mathrm{r}(\symbfit{M})=\mathrm{r}(\symbfit{D})+\mathrm{r}(\symbfit{A}-\symbfit{B}\symbfit{D}^{-1}\symbfit{C})\)；
+\par (3) 若 \(\symbfit{A},\allowbreak \symbfit{D}\) 都可逆，则 \(\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B})=\mathrm{r}(\symbfit{D})+\mathrm{r}(\symbfit{A}-\symbfit{B}\symbfit{D}^{-1}\symbfit{C})\)。
+
+\par\textbf{证明}\enspace (1) 由分块初等变换可得
+\[
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{O}&\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}\end{pmatrix}\to\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}\end{pmatrix},
+\]
+由此即得结论。
+\par (2) 同理可证明。
+\par (3) 由 (1) 和 (2) 即得。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.74}{ex:3.74}
+设
+\[
+\symbfit{M}=\begin{pmatrix}a_1^2&a_1a_2+1&\cdots&a_1a_n+1\\a_2a_1+1&a_2^2&\cdots&a_2a_n+1\\\vdots&\vdots&&\vdots\\a_na_1+1&a_na_2+1&\cdots&a_n^2\end{pmatrix},
+\]
+%% PDF 172 / 原印 162
+证明：\(\mathrm{r}(\symbfit{M})\ge n-1\)，等号成立当且仅当 \(|\symbfit{M}|=0\)。
+
+\par\textbf{证明}\enspace 若 \(n=1\)，结论显然成立。下设 \(n\ge2\)。取 \(\symbfit{A}=-\symbfit{I}_n\)，\(\symbfit{D}=-\symbfit{I}_2\)，\(\displaystyle \symbfit{C}=\symbfit{B}'=\begin{pmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{pmatrix}\)，则 \(\symbfit{M}=\symbfit{A}-\symbfit{B}\symbfit{D}^{-1}\symbfit{C}\)。注意到
+\(\displaystyle \symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}=\begin{pmatrix}\sum_{i=1}^n a_i^2-1&\sum_{i=1}^n a_i\\\sum_{i=1}^n a_i&n-1\end{pmatrix}\)，从而 \(\mathrm{r}(\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B})\ge1\)。由秩的降阶公式可得
+\[
+2+\mathrm{r}(\symbfit{M})=\mathrm{r}(\symbfit{D})+\mathrm{r}(\symbfit{M})=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B})\ge n+1,
+\]
+于是 \(\mathrm{r}(\symbfit{M})\ge n-1\)，等号成立当且仅当 \(\symbfit{M}\) 不满秩，即 \(|\symbfit{M}|=0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.75}{ex:3.75}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，证明：
+\[
+\mathrm{r}(\symbfit{A}+\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})-\mathrm{r}(\symbfit{A}\symbfit{B}).
+\]
+\par\textbf{证明}\enspace 考虑如下分块矩阵的乘法：
+\[
+\begin{pmatrix}\symbfit{I}&\symbfit{I}\\\symbfit{O}&\symbfit{I}\end{pmatrix}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\begin{pmatrix}\symbfit{I}&-\symbfit{B}\\I&\symbfit{A}\end{pmatrix}=\begin{pmatrix}\symbfit{A}+\symbfit{B}&-\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}\\\symbfit{B}&\symbfit{B}\symbfit{A}\end{pmatrix}=\begin{pmatrix}\symbfit{A}+\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{A}\symbfit{B}\end{pmatrix}.
+\]
+由\hyperref[ex:3.60]{例 3.60} 和\hyperref[ex:3.62]{例 3.62} 可得
+\[
+\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})=\mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\ge\mathrm{r}\begin{pmatrix}\symbfit{A}+\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{B}\symbfit{A}\end{pmatrix}\ge\mathrm{r}(\symbfit{A}+\symbfit{B})+\mathrm{r}(\symbfit{A}\symbfit{B}),
+\]
+由此即得结论。 \(\mdlgwhtsquare\)
+
+\ItemHeading{2. 利用线性方程组的求解理论讨论矩阵的秩}
+设 \(\symbfit{A}\) 是数域 \(\mathbb K\) 上的 \(m\times n\) 矩阵，则齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解集 \(V_A\) 是 \(n\) 维列向量空间 \(\mathbb K^n\) 的子空间。根据线性方程组的求解理论，我们有
+\[
+\dim V_A+\mathrm{r}(\symbfit{A})=n,
+\]
+即齐次线性方程组解空间的维数与系数矩阵的秩之和等于未知数的个数。根据上述公式，由矩阵的秩可以讨论线性方程组解的性质；反过来，也可以由线性方程组解的性质讨论矩阵的秩。下面的几个例子具有一定的典型性。
+
+\BookEntry{例 3.76}{ex:3.76}
+设 \(\symbfit{A}\) 是 \(m\times n\) 实矩阵，求证：\(\mathrm{r}(\symbfit{A}'\symbfit{A})=\mathrm{r}(\symbfit{A}\symbfit{A}')=\mathrm{r}(\symbfit{A})\)。
+%% PDF 173 / 原印 163
+\par\textbf{证明}\enspace 首先证明 \(\mathrm{r}(\symbfit{A}'\symbfit{A})=\mathrm{r}(\symbfit{A})\)，为此我们将证明齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 和 \(\symbfit{A}'\symbfit{A}\symbfit{x}=\mathbf{0}\) 同解。显然 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解都是 \(\symbfit{A}'\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解。反之，任取方程组 \(\symbfit{A}'\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解 \(\symbfit{\alpha}\in \mathbb{R}^n\)，则 \(\symbfit{\alpha}'\symbfit{A}'\symbfit{A}\symbfit{\alpha}=0\)，即 \((\symbfit{A}\symbfit{\alpha})'(\symbfit{A}\symbfit{\alpha})=0\)。记 \(\symbfit{A}\symbfit{\alpha}=(b_1,\allowbreak b_2,\allowbreak \cdots,\allowbreak b_m)'\in \mathbb{R}^m\)，则
+\[
+b_1^2+b_2^2+\cdots+b_m^2=0.
+\]
+因为 \(b_i\) 是实数，故每个 \(b_i=0\)，即 \(\symbfit{A}\symbfit{\alpha}=\mathbf{0}\)，也即 \(\symbfit{\alpha}\) 是 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解。这就证明了方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 和 \(\symbfit{A}'\symbfit{A}\symbfit{x}=\mathbf{0}\) 同解，即 \(V_A=V_{A'A}\)，于是 \(\mathrm{r}(\symbfit{A}'\symbfit{A})=\mathrm{r}(\symbfit{A})\)。在上述等式中用 \(\symbfit{A}'\) 替代 \(\symbfit{A}\) 可得 \(\mathrm{r}(\symbfit{A}\symbfit{A}')=\mathrm{r}(\symbfit{A}')\)，又因为 \(\mathrm{r}(\symbfit{A})=\mathrm{r}(\symbfit{A}')\)，故结论得证。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 类似的方法可证明：若 \(\symbfit{A}\) 是 \(m\times n\) 复矩阵，则 \(\mathrm{r}\bigl(\overline{\symbfit{A}}'\symbfit{A}\bigr)=\mathrm{r}\bigl(\symbfit{A}\overline{\symbfit{A}}'\bigr)=\mathrm{r}(\symbfit{A})\)。
+
+\BookEntry{例 3.77}{ex:3.77}
+设 \(\symbfit{A}\) 和 \(\symbfit{B}\) 是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵，若线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 和 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 同解，且每个方程组的基础解系含 \(m\) 个线性无关的向量，求证：\(\mathrm{r}(\symbfit{A}-\symbfit{B})\le n-m\)。
+
+\par\textbf{证明}\enspace 由方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 和 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 同解可知，\(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解都是 \((\symbfit{A}-\symbfit{B})\symbfit{x}=\mathbf{0}\) 的解，即 \(V_A\subseteq V_{A-B}\)，从而 \(\dim V_{A-B}\ge\dim V_A=m\)，于是 \(\mathrm{r}(\symbfit{A}-\symbfit{B})\le n-m\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.78}{ex:3.78}
+设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(\symbfit{B}\) 是 \(n\times k\) 矩阵，证明：方程组 \(\symbfit{A}\symbfit{B}\symbfit{x}=\mathbf{0}\) 和方程组 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 同解的充要条件是 \(\mathrm{r}(\symbfit{A}\symbfit{B})=\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证明}\enspace 显然方程组 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 的解都是方程组 \(\symbfit{A}\symbfit{B}\symbfit{x}=\mathbf{0}\) 的解，即 \(V_B\subseteq V_{AB}\)，于是两个线性方程组同解，即 \(V_B=V_{AB}\) 的充要条件是 \(\dim V_B=\dim V_{AB}\)。又 \(\dim V_B=k-\mathrm{r}(\symbfit{B})\)，\(\dim V_{AB}=k-\mathrm{r}(\symbfit{A}\symbfit{B})\)，因此上述两个方程组同解的充要条件是 \(\mathrm{r}(\symbfit{A}\symbfit{B})=\mathrm{r}(\symbfit{B})\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.79}{ex:3.79}
+设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(\symbfit{B}\) 是 \(n\times k\) 矩阵。若 \(\symbfit{A}\symbfit{B}\) 和 \(\symbfit{B}\) 有相同的秩，求证：对任意的 \(k\times l\) 矩阵 \(\symbfit{C}\)，矩阵 \(\symbfit{A}\symbfit{B}\symbfit{C}\) 和矩阵 \(\symbfit{B}\symbfit{C}\) 也有相同的秩。
+
+\par\textbf{证法 1}\enspace 由假设和\hyperref[ex:3.78]{例 3.78} 可知，方程组 \(\symbfit{A}\symbfit{B}\symbfit{x}=\mathbf{0}\) 和方程组 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 同解。要证明 \(\mathrm{r}(\symbfit{A}\symbfit{B}\symbfit{C})=\mathrm{r}(\symbfit{B}\symbfit{C})\)，我们只要证明方程组 \(\symbfit{A}\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 和方程组 \(\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 同解即可。显然方程组 \(\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 的解都是方程组 \(\symbfit{A}\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 的解。反之，若列向量 \(\symbfit{\alpha}\) 是方程组 \(\symbfit{A}\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 的解，则 \(\symbfit{C}\symbfit{\alpha}\) 是方程组 \(\symbfit{A}\symbfit{B}\symbfit{x}=\mathbf{0}\) 的解，因此 \(\symbfit{C}\symbfit{\alpha}\) 也是方程组 \(\symbfit{B}\symbfit{x}=\mathbf{0}\) 的解，即 \(\symbfit{B}\symbfit{C}\symbfit{\alpha}=\mathbf{0}\)，于是 \(\symbfit{\alpha}\) 也是方程组 \(\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 的解。这就证明了方程组 \(\symbfit{A}\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 和方程组 \(\symbfit{B}\symbfit{C}\symbfit{x}=\mathbf{0}\) 同解，从而结论得证。
+
+\par\textbf{证法 2}\enspace 由 Frobenius 不等式可得
+\[
+\mathrm{r}(\symbfit{A}\symbfit{B}\symbfit{C})\ge\mathrm{r}(\symbfit{A}\symbfit{B})+\mathrm{r}(\symbfit{B}\symbfit{C})-\mathrm{r}(\symbfit{B})=\mathrm{r}(\symbfit{B}\symbfit{C}),
+\]
+又因为 \(\mathrm{r}(\symbfit{A}\symbfit{B}\symbfit{C})\le\mathrm{r}(\symbfit{B}\symbfit{C})\)，故结论得证。 \(\mdlgwhtsquare\)
+
+%% PDF 174 / 原印 164
+\BookEntry{例 3.75}{ex:3.75-proof2}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，证明：
+\[
+\mathrm{r}(\symbfit{A}+\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})-\mathrm{r}(\symbfit{A}\symbfit{B}).
+\]
+\par\textbf{证法 2}\enspace 设 \(V_A\) 是方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解空间，\(V_B,\allowbreak V_{AB},\allowbreak V_{A+B}\) 的意义同理。若列向量 \(\symbfit{\alpha}\in V_A\cap V_B\)，即 \(\symbfit{\alpha}\) 满足 \(\symbfit{A}\symbfit{\alpha}=\mathbf{0}\) 且 \(\symbfit{B}\symbfit{\alpha}=\mathbf{0}\)，于是 \((\symbfit{A}+\symbfit{B})\symbfit{\alpha}=\mathbf{0}\)，即 \(\symbfit{\alpha}\in V_{A+B}\)，从而 \(V_A\cap V_B\subseteq V_{A+B}\)。同理可证 \(V_A\subseteq V_{BA}\)，\(V_B\subseteq V_{AB}\)。因为 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，所以 \(V_{BA}=V_{AB}\)，从而 \(V_A+V_B\subseteq V_{AB}\)。因此，我们有
+\[
+\dim(V_A\cap V_B)\le\dim V_{A+B}=n-\mathrm{r}(\symbfit{A}+\symbfit{B}),\quad
+\dim(V_A+V_B)\le\dim V_{AB}=n-\mathrm{r}(\symbfit{A}\symbfit{B}).
+\]
+将上面两个不等式相加，再由交和空间维数公式可得
+\[
+\begin{aligned}
+n-\mathrm{r}(\symbfit{A}+\symbfit{B})+n-\mathrm{r}(\symbfit{A}\symbfit{B})&\ge\dim(V_A\cap V_B)+\dim(V_A+V_B)\\
+&=\dim V_A+\dim V_B=n-\mathrm{r}(\symbfit{A})+n-\mathrm{r}(\symbfit{B}),
+\end{aligned}
+\]
+因此 \(\mathrm{r}(\symbfit{A}+\symbfit{B})+\mathrm{r}(\symbfit{A}\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)，结论得证。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.80}{ex:3.80}
+设数域 \(\mathbb K\) 上的 \(n\) 阶矩阵 \(\symbfit{A}=(a_{ij})\) 满足：\(|\symbfit{A}|=0\) 且某个元素 \(a_{ij}\) 的代数余子式 \(A_{ij}\ne0\)。求证：齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的所有解都可写为下列形式：
+\[
+k\begin{pmatrix}A_{i1}\\A_{i2}\\\vdots\\A_{in}\end{pmatrix},\quad k\in\mathbb K.
+\]
+\par\textbf{证明}\enspace 显然 \(\symbfit{A}\) 的秩等于 \(n-1\)，因此线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系只含一个向量。注意到 \(|\symbfit{A}|=0\)，故 \(\symbfit{A}\symbfit{A}^*=|\symbfit{A}|\symbfit{I}_n=\symbfit{O}\)，于是伴随矩阵 \(\symbfit{A}^*\) 的任一列向量都是 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的解。又已知 \(A_{ij}\ne0\)，因此 \(\symbfit{A}^*\) 的第 \(i\) 个列向量 \((A_{i1},\allowbreak A_{i2},\allowbreak \cdots,\allowbreak A_{in})'\) 是 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.81}{ex:3.81}
+设 \(n\) 阶矩阵 \(\symbfit{A}\) 的行列式等于零，证明：\(\symbfit{A}^*\) 的秩不超过 1。
+
+\par\textbf{证明}\enspace 若 \(\symbfit{A}\) 的秩小于 \(n-1\)，则 \(\symbfit{A}\) 的任意一个 \(n-1\) 阶子式等于零，故 \(\symbfit{A}^*=\symbfit{O}\)，\(\symbfit{A}^*\) 的秩为零。若 \(\symbfit{A}\) 的秩等于 \(n-1\)，则由上题可知 \(\symbfit{A}^*\) 的 \(n\) 个列向量都成比例且至少有一列不为零，故 \(\symbfit{A}^*\) 的秩等于 1。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 当 \(n>2\) 时，若 \(\symbfit{A}\) 不是可逆矩阵，则由上题可知 \((\symbfit{A}^*)^*=\symbfit{O}\)，这就给出了\hyperref[ex:2.39]{例 2.39} 的证法 3。
+
+%% PDF 175 / 原印 165
+\BookEntry{第 2 章解答题 14}{ex:3-ch2-answer14}
+设 \(n\) 阶矩阵 \(\symbfit{A}\) 的每一行、每一列的元素之和都为零，证明：\(\symbfit{A}\) 的每个元素的代数余子式都相等。
+
+\par\textbf{证法 2}\enspace 由假设可知 \(\symbfit{A}\) 是奇异矩阵。若 \(\symbfit{A}\) 的秩小于 \(n-1\)，则 \(\symbfit{A}\) 的任意一个代数余子式 \(A_{ij}\) 都等于零，结论显然成立。若 \(\symbfit{A}\) 的秩等于 \(n-1\)，则线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系只含一个向量。又因为 \(\symbfit{A}\) 的每一行元素之和都等于零，我们可以选取 \(\symbfit{\alpha}=(1,\allowbreak 1,\allowbreak \cdots,\allowbreak 1)'\) 作为 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系。由\hyperref[ex:3.80]{例 3.80} 的证明可知 \(\symbfit{A}^*\) 的每一列都与 \(\symbfit{\alpha}\) 成比例，特别地，\(\symbfit{A}^*\) 的每一行都相等。对 \(\symbfit{A}'\) 重复上面的讨论，注意到 \((\symbfit{A}')^*=(\symbfit{A}^*)'\)，从而 \(\symbfit{A}^*\) 的每一列都相等，于是 \(\symbfit{A}\) 的所有代数余子式 \(A_{ij}\) 都相等。 \(\mdlgwhtsquare\)
+
+由公式 \(\dim V_A+\mathrm{r}(\symbfit{A})=n\) 可以得到一个简单的推论，即线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 只有零解的充要条件是 \(\symbfit{A}\) 为列满秩阵。特别地，若 \(\symbfit{A}\) 是方阵，则线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 只有零解的充要条件是 \(\symbfit{A}\) 为非异阵。这一充要条件可以用来证明方阵的非异性（参考 \S 2.4），我们在\hyperref[ex:2.30]{例 2.30} 中应用过，下面再来看几个典型例题。
+
+\BookEntry{例 3.82}{ex:3.82}
+设 \(\symbfit{A}\) 是 \(n\) 阶实反对称阵，\(\symbfit{D}=\operatorname{diag}\{d_1,\allowbreak d_2,\allowbreak \cdots,\allowbreak d_n\}\) 是同阶对角阵且主对角元素全大于零，求证：\(|\symbfit{A}+\symbfit{D}|>0\)。特别地，\(|\symbfit{I}_n\pm \symbfit{A}|>0\)，从而 \(\symbfit{I}_n\pm \symbfit{A}\) 都是非异阵。
+
+\par\textbf{证明}\enspace 先证明 \(|\symbfit{A}+\symbfit{D}|\ne0\)，只需证明 \((\symbfit{A}+\symbfit{D})\symbfit{x}=\mathbf{0}\) 只有零解。因为 \(\symbfit{x}'(\symbfit{A}+\symbfit{D})\symbfit{x}=0\)，转置可得 \(\symbfit{x}'(-\symbfit{A}+\symbfit{D})\symbfit{x}=0\)，上述两式相加即得 \(\symbfit{x}'\symbfit{D}\symbfit{x}=0\)。若设 \(\symbfit{x}=(x_1,\allowbreak x_2,\allowbreak \cdots,\allowbreak x_n)'\)，则有 \(d_1x_1^2+d_2x_2^2+\cdots+d_nx_n^2=0\)。由于 \(d_i\) 都大于零并且 \(x_i\) 都是实数，故只能是 \(x_1=x_2=\cdots=x_n=0\)，即有 \(\symbfit{x}=\mathbf{0}\)。
+
+再证明本题的结论。设 \(f(t)=|t\symbfit{A}+\symbfit{D}|\)，则 \(f(t)\) 是关于 \(t\) 的多项式，从而是关于 \(t\) 的连续函数。注意到对任意的实数 \(t\)，\(t\symbfit{A}\) 仍是实反对称阵，故由上面的讨论可得 \(f(t)=|t\symbfit{A}+\symbfit{D}|\ne0\)，即 \(f(t)\) 是 \(\mathbb{R}\) 上处处不为零的连续函数。注意到当 \(t=0\) 时，\(f(0)=|\symbfit{D}|>0\)，因此 \(f(t)\) 只能是 \(\mathbb{R}\) 上取值恒为正数的连续函数。特别地，\(f(1)=|\symbfit{A}+\symbfit{D}|>0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.83}{ex:3.83}
+如果 \(n\) 阶实方阵 \(\symbfit{A}=(a_{ij})\) 适合条件：
+\[
+|a_{ii}|>\sum_{j=1,j\ne i}^n |a_{ij}|,\quad 1\le i\le n,
+\]
+则称 \(\symbfit{A}\) 是严格对角占优阵。求证：严格对角占优阵必是非异阵。若上述条件改为
+\[
+a_{ii}>\sum_{j=1,j\ne i}^n |a_{ij}|,\quad 1\le i\le n,
+\]
+求证：\(|\symbfit{A}|>0\)。
+
+%% PDF 176 / 原印 166
+\par\textbf{证明}\enspace 对第一个结论，只需证明线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 只有零解。若有非零解，设为 \((c_1,\allowbreak c_2,\allowbreak \cdots,\allowbreak c_n)\)，假设 \(c_k\) 是其中绝对值最大者。将解代入该方程组的第 \(k\) 个方程式，得
+\[
+a_{k1}c_1+\cdots+a_{kk}c_k+\cdots+a_{kn}c_n=0,
+\]
+即有
+\[
+-a_{kk}c_k=a_{k1}c_1+\cdots+a_{k,k-1}c_{k-1}+a_{k,k+1}c_{k+1}+\cdots+a_{kn}c_n.
+\]
+上式两边同时取绝对值，由三角不等式以及 \(c_k\) 是绝对值最大的假设可得
+\[
+\begin{aligned}
+|a_{kk}||c_k|&\le |a_{k1}||c_1|+\cdots+|a_{k,k-1}||c_{k-1}|+|a_{k,k+1}||c_{k+1}|+\cdots+|a_{kn}||c_n|\\
+&\le\Bigl(\sum_{j=1,j\ne k}^n |a_{kj}|\Bigr)|c_k|,
+\end{aligned}
+\]
+从而有
+\[
+|a_{kk}|\le\sum_{j=1,j\ne k}^n |a_{kj}|,
+\]
+得到矛盾。因此，方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 只有零解。
+
+第二个结论的证明可借助连续函数的性质。考虑矩阵 \(t\symbfit{I}_n+\symbfit{A}\)，当 \(t\ge0\) 时，这是一个严格对角占优阵，因此其行列式 \(f(t)=|t\symbfit{I}_n+\symbfit{A}|\) 不为零。又 \(f(t)\) 是关于 \(t\) 的多项式且首项系数为 1，所以当 \(t\) 充分大时，\(f(t)>0\)。注意到 \(f(t)\) 是 \([0,\allowbreak +\infty)\) 上处处不为零的连续函数，并且当 \(t\) 充分大时取值为正，因此 \(f(t)\) 在 \([0,\allowbreak +\infty)\) 上取值恒为正。特别地，\(f(0)=|\symbfit{A}|>0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.84}{ex:3.84}
+设 \(\symbfit{A}\) 是 \(n\) 阶实对称阵，求证：\(\symbfit{I}_n+\mathrm{i}\symbfit{A}\) 和 \(\symbfit{I}_n-\mathrm{i}\symbfit{A}\) 都是非异阵。
+
+\par\textbf{证明}\enspace 只需证明 \((\symbfit{I}_n+\mathrm{i}\symbfit{A})\symbfit{x}=\mathbf{0}\) 只有零解。由 \(\overline{\symbfit{x}}'(\symbfit{I}_n+\mathrm{i}\symbfit{A})\symbfit{x}=0\) 共轭转置可得 \(\overline{\symbfit{x}}'(\symbfit{I}_n-\mathrm{i}\symbfit{A})\symbfit{x}=0\)。上述两式相加，可得 \(\overline{\symbfit{x}}'\symbfit{I}_n\symbfit{x}=0\)，因此 \(\symbfit{x}=\mathbf{0}\)。 \(\mdlgwhtsquare\)
+
+\ItemHeading{3. 利用线性空间理论讨论矩阵的秩}
+按照最初的定义，矩阵的秩就是矩阵的行（列）向量组的秩，因此通过线性空间理论去讨论矩阵的秩是十分自然的事情。下面我们列举一些典型的例题。
+
+\BookEntry{例 3.62}{ex:3.62-proof3}
+求证：\(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\ge\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。
+
+\par\textbf{证法 3}\enspace 设 \(\symbfit{A}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n)\) 是 \(\symbfit{A}\) 的列分块，\(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是 \(\symbfit{A}\) 的列向量的极大无关组；设 \(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_l)\)，\(\symbfit{C}=(\symbfit{\gamma}_1,\allowbreak \symbfit{\gamma}_2,\allowbreak \cdots,\allowbreak \symbfit{\gamma}_l)\) 是 \(\symbfit{B},\allowbreak \symbfit{C}\) 的列分%
+%% PDF 177 / 原印 167
+\WhiteErrataSource{177}%
+块，\(\symbfit{\beta}_{j_1},\allowbreak \symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{j_s}\) 是 \(\symbfit{B}\) 的列向量的极大无关组，则 \(\mathrm{r}(\symbfit{A})=r\) 且 \(\mathrm{r}(\symbfit{B})=s\)。我们接下来证明：作为 \(\displaystyle \begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 的列向量，\(\displaystyle \begin{pmatrix}\symbfit{\alpha}_{i_1}\\\mathbf{0}\end{pmatrix},\allowbreak \ \cdots,\allowbreak \ \begin{pmatrix}\symbfit{\alpha}_{i_r}\\\mathbf{0}\end{pmatrix},\allowbreak \ \begin{pmatrix}\symbfit{\gamma}_{j_1}\\\symbfit{\beta}_{j_1}\end{pmatrix},\allowbreak \ \cdots,\allowbreak \ \begin{pmatrix}\symbfit{\gamma}_{j_s}\\\symbfit{\beta}_{j_s}\end{pmatrix}\) 线性无关。设
+\[
+c_1\begin{pmatrix}\symbfit{\alpha}_{i_1}\\\mathbf{0}\end{pmatrix}+\cdots+c_r\begin{pmatrix}\symbfit{\alpha}_{i_r}\\\mathbf{0}\end{pmatrix}+d_1\begin{pmatrix}\symbfit{\gamma}_{j_1}\\\symbfit{\beta}_{j_1}\end{pmatrix}+\cdots+d_s\begin{pmatrix}\symbfit{\gamma}_{j_s}\\\symbfit{\beta}_{j_s}\end{pmatrix}=\mathbf{0},
+\]
+即
+\[
+c_1\symbfit{\alpha}_{i_1}+\cdots+c_r\symbfit{\alpha}_{i_r}+d_1\symbfit{\gamma}_{j_1}+\cdots+d_s\symbfit{\gamma}_{j_s}=\mathbf{0},\quad
+d_1\symbfit{\beta}_{j_1}+\cdots+d_s\symbfit{\beta}_{j_s}=\mathbf{0}.
+\]
+由上面的假设即得 \(c_1=\cdots=c_r=d_1=\cdots=d_s=0\)，于是上述结论得证。因为 \(\displaystyle \begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 的列向量中有 \(r+s\) 个线性无关，故 \(\displaystyle \mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\ge r+s=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。 \(\mdlgwhtsquare\)
+
+设 \(\symbfit{A}\) 是矩阵，\(|\symbfit{D}|\) 是 \(\symbfit{A}\) 的 \(r\) 阶子式，\(\symbfit{A}\) 中所有包含 \(|\symbfit{D}|\) 为 \(r\) 阶子式的 \(r+1\) 阶子式称为 \(|\symbfit{D}|\) 的 \(r+1\) 阶加边子式。\hyperref[ex:3.85]{下面的例题}给出了矩阵的秩关于加边子式的判定准则。
+
+\BookEntry{例 3.85}{ex:3.85}
+求证：矩阵 \(\symbfit{A}\) 的秩等于 \(r\) 的充要条件是 \(\symbfit{A}\) 存在一个 \(r\) 阶子式 \(|\symbfit{D}|\) 不等于零，而 \(|\symbfit{D}|\) 的所有 \(r+1\) 阶加边子式全等于零。
+
+\par\textbf{证明}\enspace 只需证明充分性。不失一般性，我们可设 \(|\symbfit{D}|\) 是由 \(\symbfit{A}\) 的前 \(r\) 行和前 \(r\) 列构成的 \(r\) 阶子式。设
+\[
+\symbfit{A}=\begin{pmatrix}\symbfit{\alpha}_1\\\symbfit{\alpha}_2\\\vdots\\\symbfit{\alpha}_m\end{pmatrix}=(\symbfit{\beta}_1,\symbfit{\beta}_2,\cdots,\symbfit{\beta}_n)
+\]
+为矩阵 \(\symbfit{A}\) 的行分块和列分块，记 \(\tau_{\le r}\symbfit{\alpha}_i\) 为行向量 \(\symbfit{\alpha}_i\) 关于前 \(r\) 列的缩短向量（缩短向量的定义请参考\hyperref[ex:3.13]{例 3.13}），\(\tau_{\le r}\symbfit{\beta}_j\) 为列向量 \(\symbfit{\beta}_j\) 关于前 \(r\) 行的缩短向量。由 \(|\symbfit{D}|\ne0\) 可得 \(\tau_{\le r}\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \tau_{\le r}\symbfit{\alpha}_r\) 线性无关，由\hyperref[ex:3.13]{例 3.13} 可知 \(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关。我们只要证明 \(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 是 \(\symbfit{A}\) 的行向量的极大无关组即可得到 \(\mathrm{r}(\symbfit{A})=r\)。用反证法证明，若它们不是极大无关组，则可以添加一个行向量，不妨设为 \(\symbfit{\alpha}_{r+1}\)，使得 \(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r,\allowbreak \symbfit{\alpha}_{r+1}\) 线性无关。设 \(\symbfit{A}_1\) 是 \(\symbfit{A}\) 的前 \(r+1\) 行构成的矩阵，则 \(\symbfit{A}_1=(\tau_{\le r+1}\symbfit{\beta}_1,\allowbreak \tau_{\le r+1}\symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \tau_{\le r+1}\symbfit{\beta}_n)\) 且 \(\mathrm{r}(\symbfit{A}_1)=r+1\)。由 \(|\symbfit{D}|\ne0\) 可得 \(\tau_{\le r}\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \tau_{\le r}\symbfit{\beta}_r\) 线性无关，由\hyperref[ex:3.13]{例 3.13} 可知 \(\tau_{\le r+1}\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \tau_{\le r+1}\symbfit{\beta}_r\) 线性无关。因为 \(\mathrm{r}(\symbfit{A}_1)=r+1\)，故存在 \(\symbfit{A}_1\) 的一个列向量，不妨设为 \(\tau_{\le r+1}\symbfit{\beta}_{r+1}\)，使得 \(\tau_{\le r+1}\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \tau_{\le r+1}\symbfit{\beta}_r,\allowbreak \tau_{\le r+1}\symbfit{\beta}_{r+1}\)
+%% PDF 178 / 原印 168
+\WhiteErrataSource{178}%
+线性无关。设 \(\symbfit{A}_2=(\tau_{\le r+1}\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \tau_{\le r+1}\symbfit{\beta}_r,\allowbreak \tau_{\le r+1}\symbfit{\beta}_{r+1})\)，即 \(\symbfit{A}_2\) 是 \(\symbfit{A}\) 的前 \(r+1\) 行和前 \(r+1\) 列构成的方阵，则 \(\mathrm{r}(\symbfit{A}_2)=r+1\)。因此，\(|\symbfit{A}_2|\ne0\) 是包含 \(|\symbfit{D}|\) 的 \(r+1\) 阶加边子式，这与假设矛盾。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.86}{ex:3.86}
+设 \(m\times n\) 矩阵 \(\symbfit{A}\) 的 \(m\) 个行向量为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\)，且 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是其极大无关组，又设 \(\symbfit{A}\) 的 \(n\) 个列向量为 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_n\)，且 \(\symbfit{\beta}_{j_1},\allowbreak \symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{j_r}\) 是其极大无关组。证明：\(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 和 \(\symbfit{\beta}_{j_1},\allowbreak \symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{j_r}\) 交叉点上的元素组成的子矩阵 \(\symbfit{D}\) 的行列式 \(|\symbfit{D}|\ne0\)。
+
+\par\textbf{证明}\enspace 因为 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是极大无关组，故 \(\symbfit{A}\) 的任一行向量 \(\symbfit{\alpha}_s\) 均可表示为 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 的线性组合。记 \(\tilde{\symbfit{\alpha}}_{i_1},\allowbreak \tilde{\symbfit{\alpha}}_{i_2},\allowbreak \cdots,\allowbreak \tilde{\symbfit{\alpha}}_{i_r},\allowbreak \tilde{\symbfit{\alpha}}_s\) 分别是 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r},\allowbreak \symbfit{\alpha}_s\) 在 \(j_1,\allowbreak j_2,\allowbreak \cdots,\allowbreak j_r\) 列处的缩短向量，由\hyperref[ex:3.13]{例 3.13} 可知，\(\tilde{\symbfit{\alpha}}_s\) 均可表示为 \(\tilde{\symbfit{\alpha}}_{i_1},\allowbreak \tilde{\symbfit{\alpha}}_{i_2},\allowbreak \cdots,\allowbreak \tilde{\symbfit{\alpha}}_{i_r}\) 的线性组合。考虑由列向量 \(\symbfit{\beta}_{j_1},\allowbreak \symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{j_r}\) 组成的矩阵 \(\symbfit{B}=(\symbfit{\beta}_{j_1},\allowbreak \symbfit{\beta}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{j_r})\)，这是一个 \(m\times r\) 矩阵且秩等于 \(r\)。由于矩阵 \(\symbfit{B}\) 的任一行向量 \(\tilde{\symbfit{\alpha}}_s\) 均可用 \(\tilde{\symbfit{\alpha}}_{i_1},\allowbreak \tilde{\symbfit{\alpha}}_{i_2},\allowbreak \cdots,\allowbreak \tilde{\symbfit{\alpha}}_{i_r}\) 线性表示，并且 \(\symbfit{B}\) 的行秩等于 \(r\)，故由\hyperref[ex:3.20]{例 3.20} 可知，\(\tilde{\symbfit{\alpha}}_{i_1},\allowbreak \tilde{\symbfit{\alpha}}_{i_2},\allowbreak \cdots,\allowbreak \tilde{\symbfit{\alpha}}_{i_r}\) 是 \(\symbfit{B}\) 的行向量的极大无关组，从而它们线性无关。注意到 \(r\) 阶方阵 \(\symbfit{D}\) 的行向量恰好是 \(\tilde{\symbfit{\alpha}}_{i_1},\allowbreak \tilde{\symbfit{\alpha}}_{i_2},\allowbreak \cdots,\allowbreak \tilde{\symbfit{\alpha}}_{i_r}\)，因此 \(\symbfit{D}\) 是满秩阵，从而 \(|\symbfit{D}|\ne0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.87}{ex:3.87}
+设 \(\symbfit{A}\) 是一个 \(n\) 阶方阵，\(\symbfit{A}\) 的第 \(i_1,\allowbreak \cdots,\allowbreak i_r\) 行和第 \(i_1,\allowbreak \cdots,\allowbreak i_r\) 列交叉点上的元素组成的子式称为 \(\symbfit{A}\) 的主子式。若 \(\symbfit{A}\) 是对称阵或反对称阵且秩等于 \(r\)，求证：\(\symbfit{A}\) 必有一个 \(r\) 阶主子式不等于零。
+
+\par\textbf{证明}\enspace 由对称性或反对称性，若 \(\symbfit{A}\) 的第 \(i_1,\allowbreak \cdots,\allowbreak i_r\) 行是 \(\symbfit{A}\) 的行向量的极大无关组，则它的第 \(i_1,\allowbreak \cdots,\allowbreak i_r\) 列也是 \(\symbfit{A}\) 的列向量的极大无关组，因此由\hyperref[ex:3.86]{例 3.86} 可知，它们交叉点上的元素组成的 \(r\) 阶主子式不等于零。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.88}{ex:3.88}
+证明：反对称阵的秩必为偶数。
+
+\par\textbf{证明}\enspace 用反证法，设反对称阵 \(\symbfit{A}\) 的秩等于 \(2r+1\)，则由\hyperref[ex:3.87]{例 3.87} 可知，\(\symbfit{A}\) 有一个 \(2r+1\) 阶主子式 \(|\symbfit{D}|\) 不等于零。注意到反对称阵的主子式是反对称行列式，而奇数阶反对称行列式的值等于零，从而 \(|\symbfit{D}|=0\)，矛盾。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.75}{ex:3.75-proof3}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，证明：
+\[
+\mathrm{r}(\symbfit{A}+\symbfit{B})\le\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})-\mathrm{r}(\symbfit{A}\symbfit{B}).
+\]
+\par\textbf{证法 3}\enspace 设 \(\symbfit{A}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n)\) 为 \(\symbfit{A}\) 的列分块，\(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_n)\) 为 \(\symbfit{B}\) 的列分块。记 \(U_A=L(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n)\) 为 \(\symbfit{A}\) 的列向量生成的 \(\mathbb K^n\) 的子空%
+%% PDF 179 / 原印 169（§3.8 标题前）
+间，\(U_B,\allowbreak U_{AB},\allowbreak U_{A+B}\) 的意义同理。因为向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n\) 的极大无关组就是 \(L(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n)\) 的一组基，故 \(\mathrm{r}(\symbfit{A})=\dim U_A\)，关于 \(\symbfit{B},\allowbreak \symbfit{A}\symbfit{B},\allowbreak \symbfit{A}+\symbfit{B}\) 的等式同理可得。显然，我们有 \(U_{A+B}\subseteq U_A+U_B\)。注意到 \(\symbfit{A}\symbfit{B}=(\symbfit{A}\symbfit{\beta}_1,\allowbreak \symbfit{A}\symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{A}\symbfit{\beta}_n)\)，若设 \(\symbfit{\beta}_j=(b_{1j},\allowbreak b_{2j},\allowbreak \cdots,\allowbreak b_{nj})'\)，则 \(\symbfit{A}\symbfit{B}\) 的列向量 \(\symbfit{A}\symbfit{\beta}_j=b_{1j}\symbfit{\alpha}_1+b_{2j}\symbfit{\alpha}_2+\cdots+b_{nj}\symbfit{\alpha}_n\in U_A\)，从而 \(U_{AB}\subseteq U_A\)。又因为 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，故 \(U_{AB}\subseteq U_A\cap U_B\)。最后，由上述包含关系以及交和空间维数公式可得
+\[
+\begin{aligned}
+\mathrm{r}(\symbfit{A}+\symbfit{B})+\mathrm{r}(\symbfit{A}\symbfit{B})&=\dim U_{A+B}+\dim U_{AB}\le\dim(U_A+U_B)+\dim(U_A\cap U_B)\\
+&=\dim U_A+\dim U_B=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B}). \quad\mdlgwhtsquare
+\end{aligned}
+\]
+\par\textbf{注}\enspace \hyperref[ex:3.75]{例 3.75} 是一道矩阵秩的典型例题，我们分别给出了它的 3 种证法，而这恰好对应于本节所阐述的 3 种一般的方法，请读者好好加以体会。从另一个角度来看，第一种证法利用矩阵的初等变换，从而是代数的方法；后两种证法利用线性方程组解的理论和线性空间理论，从而是几何的方法。不过从本质上看，后两种几何方法其实是一种方法，因为它们正好对应于线性映射的核空间和像空间，而这将是第 4 章要阐述的内容。

@@ -1,0 +1,146 @@
+% 原 PDF 419，原印 409。自 §7.9 标题起。
+\section{矩阵函数}
+
+矩阵函数在微分方程理论中有着重要的应用，下面介绍几道例题供读者参考。首先必须注意到，在具体计算矩阵函数时不能随便套用数值函数的性质。比如在数值函数中，成立 \(\mathrm e^x\cdot\mathrm e^y=\mathrm e^{x+y}=\mathrm e^y\cdot\mathrm e^x\)，但对一般的矩阵 \(\symbfit{A},\allowbreak \symbfit{B}\) 来说，\(\mathrm e^{\symbfit{A}}\cdot\mathrm e^{\symbfit{B}}=\mathrm e^{\symbfit{A}+\symbfit{B}}=\mathrm e^{\symbfit{B}}\cdot\mathrm e^{\symbfit{A}}\) 并不一定成立。例如，
+\[
+ \symbfit{A}=\begin{pmatrix}1&1\\0&0\end{pmatrix},\quad \symbfit{B}=\begin{pmatrix}0&0\\1&1\end{pmatrix},
+\]
+通过计算不难验证 \(\symbfit{A}\symbfit{B}=\symbfit{A},\allowbreak \ \symbfit{B}\symbfit{A}=\symbfit{B}\)，并且
+\[
+ \mathrm e^{\symbfit{A}}=\begin{pmatrix}\mathrm e&\mathrm e-1\\0&1\end{pmatrix},\quad
+ \mathrm e^{\symbfit{B}}=\begin{pmatrix}1&0\\\mathrm e-1&\mathrm e\end{pmatrix},\quad
+ \mathrm e^{\symbfit{A}+\symbfit{B}}=\begin{pmatrix}
+ \frac{\mathrm e^2+1}{2}&\frac{\mathrm e^2-1}{2}\\[3pt]
+ \frac{\mathrm e^2-1}{2}&\frac{\mathrm e^2+1}{2}
+ \end{pmatrix},
+\]
+因此 \(\symbfit{A}\symbfit{B}\ne \symbfit{B}\symbfit{A}\)，并且在 \(\mathrm e^{\symbfit{A}}\cdot\mathrm e^{\symbfit{B}},\allowbreak \ \mathrm e^{\symbfit{B}}\cdot\mathrm e^{\symbfit{A}}\) 以及 \(\mathrm e^{\symbfit{A}+\symbfit{B}}\) 这 3 个矩阵中，任意两个都不相等。但若 \(\symbfit{A},\allowbreak \symbfit{B}\) 乘法可交换，则在上述 3 个矩阵中，任意两个都相等，这就是下面的\hyperref[ex:7.78]{例 7.78} 和\hyperref[ex:7.80]{例 7.80}。
+
+\BookEntry{例 7.78}{ex:7.78}
+求证：若 \(n\) 阶矩阵 \(\symbfit{A},\allowbreak \symbfit{B}\) 乘法可交换，则 \(\mathrm e^{\symbfit{A}}\cdot\mathrm e^{\symbfit{B}}=\mathrm e^{\symbfit{B}}\cdot\mathrm e^{\symbfit{A}}\)。
+
+\par\indent 证明\enspace 设 \(f(z)=\mathrm e^z\)，并且 \(f_p(z)=1+\frac1{1!}z+\frac1{2!}z^2+\cdots+\frac1{p!}z^p\) 为 \(f(z)\) 的部分和，因为 \(f(z)\) 的收敛半径为 \(+\infty\)，所以对任一矩阵 \(\symbfit{A}\)，\(\lim_{p\to\infty}f_p(\symbfit{A})=f(\symbfit{A})=\mathrm e^{\symbfit{A}}\)。由于 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，故对任意的正整数 \(p,\allowbreak q\)，成立 \(f_p(\symbfit{A})f_q(\symbfit{B})=f_q(\symbfit{B})f_p(\symbfit{A})\)。先固定 \(p\)，令 \(q\to\infty\)，则可得
+\[
+\begin{aligned}
+ f_p(\symbfit{A})f(\symbfit{B})&=f_p(\symbfit{A})\Bigl(\lim_{q\to\infty}f_q(\symbfit{B})\Bigr)
+ =\lim_{q\to\infty}\bigl(f_p(\symbfit{A})f_q(\symbfit{B})\bigr)\\
+ &=\lim_{q\to\infty}\bigl(f_q(\symbfit{B})f_p(\symbfit{A})\bigr)
+ =\Bigl(\lim_{q\to\infty}f_q(\symbfit{B})\Bigr)f_p(\symbfit{A})=f(\symbfit{B})f_p(\symbfit{A}).
+\end{aligned}
+\]
+% 原 PDF 420，原印 410。
+同理，再对上式令 \(p\to\infty\)，则可得 \(f(\symbfit{A})f(\symbfit{B})=f(\symbfit{B})f(\symbfit{A})\)，即结论成立。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 由例 7.78 类似的讨论可证明：若 \(f(z),\allowbreak g(z)\) 是两个收敛半径都是 \(+\infty\) 的复幂级数，则对任意乘法可交换的 \(\symbfit{A},\allowbreak \symbfit{B}\)，均有 \(f(\symbfit{A})g(\symbfit{B})=g(\symbfit{B})f(\symbfit{A})\)。
+
+要证明 \(\mathrm e^{\symbfit{A}}\cdot\mathrm e^{\symbfit{B}}=\mathrm e^{\symbfit{A}+\symbfit{B}}\)，却没有例 7.78 那么简单，因为这里面涉及到级数的乘积。比如在数学分析中考虑数项级数乘积 \(\sum_{i,\allowbreak j=1}^{\infty}a_i b_j\) 的收敛性，一般来说，只有当 \(\sum_{i=1}^{\infty}a_i\) 和 \(\sum_{j=1}^{\infty}b_j\) 都是绝对收敛时，上述级数乘积的收敛性才能得到保证，特别地，还可以得到 Cauchy 乘积的收敛性，即 \(\sum_{n=1}^{\infty}(\sum_{i+j=n}a_ib_j)\) 收敛到 \((\sum_{i=1}^{\infty}a_i)\cdot(\sum_{j=1}^{\infty}b_j)\)。因此，为了类似地讨论矩阵幂级数乘积的收敛性，我们必须引入矩阵范数的概念（类似于复数的模长）。由于更一般的范数概念及其性质将在第 9 章内积空间中详细定义和研究，故这里只讨论矩阵范数的一些简单性质。另外，矩阵范数可以有很多种，这里我们选取由 Frobenius 内积诱导的范数（参考\hyperref[ex:9.1]{例 9.1}）。
+
+\BookEntry{例 7.79}{ex:7.79}设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶复矩阵，定义 \(\symbfit{A}\) 的范数为其所有元素模长的平方和的算术平方根，即 \(\|\symbfit{A}\|=\sqrt{\sum_{i,\allowbreak j=1}^n|a_{ij}|^2}\)。设 \(\symbfit{B}=(b_{ij}
+)\) 也是 \(n\) 阶复矩阵，求证：
+
+(1) \(\|\symbfit{A}\|\ge0\)，等号成立当且仅当 \(\symbfit{A}=\symbfit{O}\)；
+
+(2) \(\|\symbfit{A}+\symbfit{B}\|\le\|\symbfit{A}\|+\|\symbfit{B}\|\)；
+
+(3) \(\|\symbfit{A}\symbfit{B}\|\le\|\symbfit{A}\|\cdot\|\symbfit{B}\|\)。
+
+\par\indent 证明\enspace (1) 显然成立。(2) 就是一般范数的三角不等式（参考 \S\S~9.1.1 定理 7）。(3) 注意到
+\[
+ \|\symbfit{A}\symbfit{B}\|^2=\sum_{i,j=1}^n\left|\sum_{k=1}^n a_{ik}b_{kj}\right|^2,\quad
+ \|\symbfit{A}\|^2\cdot\|\symbfit{B}\|^2=\left(\sum_{i,k=1}^n|a_{ik}|^2\right)\cdot
+ \left(\sum_{k,j=1}^n|b_{kj}|^2\right),
+\]
+由 Cauchy-Schwarz 不等式（参考\hyperref[ex:2.63]{例 2.63} 的复数形式）即得结论。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.80}{ex:7.80}
+求证：若 \(n\) 阶矩阵 \(\symbfit{A},\allowbreak \symbfit{B}\) 乘法可交换，则 \(\mathrm e^{\symbfit{A}}\cdot\mathrm e^{\symbfit{B}}=\mathrm e^{\symbfit{A}+\symbfit{B}}\)。
+
+\par\indent 证明\enspace 设 \(f(z)=\mathrm e^z\)，并且 \(f_p(z)=1+\frac1{1!}z+\frac1{2!}z^2+\cdots+\frac1{p!}z^p\) 为 \(f(z)\) 的部分和。注意到 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，经简单的计算可知，\(f_p(\symbfit{A})f_p(\symbfit{B})\) 展开后的单项包含 \(f_p(\symbfit{A}+\symbfit{B})\) 展开后的所有单项，且剩余单项可表示为 \(\frac{\symbfit{A}^i}{i!}\frac{\symbfit{B}^j}{j!}\) 的形式，其中 \(i+j>p\)，故由\hyperref[ex:7.79]{例 7.79} 可得
+\[
+ \|f_p(\symbfit{A})f_p(\symbfit{B})-f_p(\symbfit{A}+\symbfit{B})\|\le
+ \sum_{k>p}\left(\sum_{i+j=k}\frac{\|\symbfit{A}\|^i}{i!}\frac{\|\symbfit{B}\|^j}{j!}\right)
+ =\sum_{k>p}\frac{(\|\symbfit{A}\|+\|\symbfit{B}\|)^k}{k!}.
+\]
+由于数项级数 \(\sum_{k=0}^{\infty}\frac1{k!}(\|\symbfit{A}\|+\|\symbfit{B}\|)^k\) 收敛到 \(\mathrm e^{\|\symbfit{A}\|+\|\symbfit{B}\|}\)，故当 \(p\) 充分大时，上式右边趋%
+% 原 PDF 421，原印 411。
+于零。令 \(p\to\infty\)，则由上式即得 \(\|f(\symbfit{A})f(\symbfit{B})-f(\symbfit{A}+\symbfit{B})\|=0\)，再次由\hyperref[ex:7.79]{例 7.79} 可得 \(\mathrm e^{\symbfit{A}}\cdot\mathrm e^{\symbfit{B}}=\mathrm e^{\symbfit{A}+\symbfit{B}}\)。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 从例 7.80 的证明可以看出，矩阵幂级数 \(\mathrm e^{\symbfit{A}}\) 的绝对收敛性保证了矩阵级数的 Cauchy 乘积
+\[
+ \mathrm e^{\symbfit{A}+\symbfit{B}}=\sum_{p=0}^{\infty}\left(\sum_{i+j=p}\frac{\symbfit{A}^i}{i!}\frac{\symbfit{B}^j}{j!}\right)
+ \quad\text{收敛到}\quad
+ \left(\sum_{i=0}^{\infty}\frac{\symbfit{A}^i}{i!}\right)\cdot
+ \left(\sum_{j=0}^{\infty}\frac{\symbfit{B}^j}{j!}\right)=\mathrm e^{\symbfit{A}}\cdot\mathrm e^{\symbfit{B}}.
+\]
+另外，利用例 7.80 也可给出\hyperref[ex:7.78]{例 7.78} 的另一证明。
+
+\BookEntry{例 7.81}{ex:7.81}
+设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，求证：\(\sin^2 \symbfit{A}+\cos^2 \symbfit{A}=\symbfit{I}_n\)。
+
+\par\indent 证明\enspace 由定义可知 \(\cos \symbfit{A}=\frac12(\mathrm e^{\mathrm i \symbfit{A}}+\mathrm e^{-\mathrm i \symbfit{A}})\)，\(\sin \symbfit{A}=\frac1{2\mathrm i}(\mathrm e^{\mathrm i \symbfit{A}}-\mathrm e^{-\mathrm i \symbfit{A}})\)。由\hyperref[ex:7.78]{例 7.78} 和\hyperref[ex:7.80]{例 7.80} 可知，\(\mathrm e^{\mathrm i \symbfit{A}}\mathrm e^{-\mathrm i \symbfit{A}}=\mathrm e^{-\mathrm i \symbfit{A}}\mathrm e^{\mathrm i \symbfit{A}}=\mathrm e^{\mathrm i \symbfit{A}-\mathrm i \symbfit{A}}=\symbfit{I}_n\)，\((\mathrm e^{\mathrm i \symbfit{A}})^2=\mathrm e^{2\mathrm i \symbfit{A}}\)，\((\mathrm e^{-\mathrm i \symbfit{A}})^2=\mathrm e^{-2\mathrm i \symbfit{A}}\)，故
+\[
+ \sin^2 \symbfit{A}+\cos^2 \symbfit{A}=\frac14\bigl(\mathrm e^{2\mathrm i \symbfit{A}}+2\symbfit{I}_n+\mathrm e^{-2\mathrm i \symbfit{A}}\bigr)
+ -\frac14\bigl(\mathrm e^{2\mathrm i \symbfit{A}}-2\symbfit{I}_n+\mathrm e^{-2\mathrm i \symbfit{A}}\bigr)=\symbfit{I}_n. \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 7.82}{ex:7.82}
+设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，求证：\(\sin 2\symbfit{A}=2\sin \symbfit{A}\cos \symbfit{A}\)。
+
+\par\indent 证明\enspace 与\hyperref[ex:7.81]{例 7.81} 的证明完全类似，留给读者完成。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.83}{ex:7.83}计算 \(\sin(\mathrm e^{c\symbfit{I}})\) 及 \(\cos(\mathrm e^{c\symbfit{I}}
+)\)，其中 \(c\) 是非零常数。
+
+\par\indent 解\enspace 由指数矩阵函数的定义可得
+\[
+\begin{aligned}
+ \mathrm e^{c\symbfit{I}}&=\symbfit{I}+\frac1{1!}(c\symbfit{I})+\frac1{2!}(c\symbfit{I})^2+\frac1{3!}(c\symbfit{I})^3+\cdots\\
+ &=\left(1+\frac1{1!}c+\frac1{2!}c^2+\frac1{3!}c^3+\cdots\right)\symbfit{I}=\mathrm e^c \symbfit{I}.
+\end{aligned}
+\]
+因此
+\[
+\begin{aligned}
+ \sin(\mathrm e^{c\symbfit{I}})&=\sin(\mathrm e^c \symbfit{I})=\mathrm e^c \symbfit{I}-\frac1{3!}(\mathrm e^c \symbfit{I})^3+\frac1{5!}(\mathrm e^c \symbfit{I})^5-\frac1{7!}(\mathrm e^c \symbfit{I})^7+\cdots\\
+ &=\left(\mathrm e^c-\frac1{3!}(\mathrm e^c)^3+\frac1{5!}(\mathrm e^c)^5-\frac1{7!}(\mathrm e^c)^7+\cdots\right)\symbfit{I}=(\sin\mathrm e^c)\symbfit{I},\\
+ \cos(\mathrm e^{c\symbfit{I}})&=\cos(\mathrm e^c \symbfit{I})=\symbfit{I}-\frac1{2!}(\mathrm e^c \symbfit{I})^2+\frac1{4!}(\mathrm e^c \symbfit{I})^4-\frac1{6!}(\mathrm e^c \symbfit{I})^6+\cdots\\
+ &=\left(1-\frac1{2!}(\mathrm e^c)^2+\frac1{4!}(\mathrm e^c)^4-\frac1{6!}(\mathrm e^c)^6+\cdots\right)\symbfit{I}=(\cos\mathrm e^c)\symbfit{I}. \quad\mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 7.84}{ex:7.84}
+设 \(\symbfit{A}\) 是 \(n\) 阶方阵，求 \(\mathrm e^{\symbfit{A}}\) 的行列式。
+
+\par\indent 解\enspace 设 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\)，则 \(\mathrm e^{\symbfit{A}}\) 的特征值为 \(\mathrm e^{\lambda_1},\allowbreak \mathrm e^{\lambda_2},\allowbreak \dots,\allowbreak \mathrm e^{\lambda_n}\)，因此
+\[
+ |\mathrm e^{\symbfit{A}}|=\mathrm e^{\lambda_1}\mathrm e^{\lambda_2}\cdots\mathrm e^{\lambda_n}
+ =\mathrm e^{\lambda_1+\lambda_2+\cdots+\lambda_n}=\mathrm e^{\operatorname{tr}(\symbfit{A})}. \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 7.85}{ex:7.85}
+求证：对任一 \(n\) 阶方阵 \(\symbfit{A}\)，\(\mathrm e^{\symbfit{A}}\) 总是非异阵。
+
+% 原 PDF 422，原印 412。至 §7.10 标题前。
+\WhiteErrataSource{422}%
+\par\indent 证明\enspace 由\hyperref[ex:7.84]{例 7.84} 可知 \(|\mathrm e^{\symbfit{A}}|=\mathrm e^{\operatorname{tr}(\symbfit{A})}\ne0\)，从而 \(\mathrm e^{\symbfit{A}}\) 非异。也可由\hyperref[ex:7.80]{例 7.80} 得到 \(\mathrm e^{\symbfit{A}}\mathrm e^{-\symbfit{A}}=\mathrm e^{\symbfit{A}-\symbfit{A}}=\symbfit{I}_n\)，于是 \(\mathrm e^{\symbfit{A}}\) 非异且 \((\mathrm e^{\symbfit{A}})^{-1}=\mathrm e^{-\symbfit{A}}\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.86}{ex:7.86}
+设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，求 \(\displaystyle\lim_{k\to\infty}\symbfit{A}^k\) 存在的充要条件以及极限矩阵。
+
+\par\indent 解\enspace 设 \(\symbfit{P}\) 为非异阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \symbfit{J}_{r_2}(\lambda_2),\allowbreak \dots,\allowbreak \symbfit{J}_{r_s}(\lambda_s)\}\) 为 \(\symbfit{A}\) 的 Jordan 标准型，则
+\[
+ \symbfit{A}^k=\symbfit{P}\symbfit{J}^k\symbfit{P}^{-1}=\symbfit{P}\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1)^k,\symbfit{J}_{r_2}(\lambda_2)^k,\dots,\symbfit{J}_{r_s}(\lambda_s)^k\}\symbfit{P}^{-1},
+\]
+因此 \(\lim_{k\to\infty}\symbfit{A}^k\) 存在当且仅当 \(\lim_{k\to\infty}\symbfit{J}_{r_i}(\lambda_i)^k\ (1\le i\le s)\) 都存在。不妨取 \(k>n\)，经计算可得 Jordan 块 \(\symbfit{J}_{r_i}(\lambda_i)\) 的 \(k\) 次幂为
+\[
+ \symbfit{J}_{r_i}(\lambda_i)^k=
+ \begin{pmatrix}
+ \lambda_i^k&\mathrm{C}_k^1\lambda_i^{k-1}&\mathrm{C}_k^2\lambda_i^{k-2}&\cdots&\mathrm{C}_k^{r_i-1}\lambda_i^{k-r_i+1}\\
+ &\lambda_i^k&\mathrm{C}_k^1\lambda_i^{k-1}&\cdots&\mathrm{C}_k^{r_i-2}\lambda_i^{k-r_i+2}\\
+ &&\lambda_i^k&\cdots&\mathrm{C}_k^{r_i-3}\lambda_i^{k-r_i+3}\\
+ &&&\ddots&\vdots\\
+ &&&&\lambda_i^k
+ \end{pmatrix},
+\]
+故当 \(|\lambda_i|\ge1\) 且 \(\lambda_i\ne1\) 时，\(\lim_{k\to\infty}\lambda_i^k\) 发散；当 \(\lambda_i=1\) 且 \(r_i\ge2\) 时，\(\lim_{k\to\infty}\mathrm{C}_k^1\lambda_i^{k-1}\) 发散；当 \(\lambda_i=1\) 且 \(r_i=1\) 时，\(\lim_{k\to\infty}\symbfit{J}_{r_i}(\lambda_i)^k=\symbfit{J}_1(1)\)；当 \(|\lambda_i|<1\) 时，\(\lim_{k\to\infty}\symbfit{J}_{r_i}(\lambda_i)^k=\symbfit{O}\)。因此，\(\lim_{k\to\infty}\symbfit{A}^k\) 存在的充要条件是 \(\symbfit{A}\) 的特征值的模长小于 1，或者特征值等于 1 并且 \(\symbfit{A}\) 关于特征值 1 的 Jordan 块都是一阶的。此时，极限矩阵 \(\lim_{k\to\infty}\symbfit{A}^k=\symbfit{P}\operatorname{diag}\{1,\allowbreak \dots,\allowbreak 1,\allowbreak 0,\allowbreak \dots,\allowbreak 0\}\symbfit{P}^{-1}\)，其中 1 的个数等于 \(\symbfit{A}\) 的特征值 1 的代数重数。 \(\mdlgwhtsquare\)
+

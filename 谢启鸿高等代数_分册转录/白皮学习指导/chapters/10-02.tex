@@ -1,0 +1,164 @@
+% 源 PDF 第 619 页（原印第 609 页），自 §10.2 标题起。
+\section{线性函数与对偶空间}\label{sec:10.2}
+
+线性空间的对偶空间是一个重要的概念，它在后续的专业课程以及物理学等领域中都有着广泛的应用。通常的高等代数课程只讲授数域上的有限维线性空间理论，对无限维线性空间的情形涉及不多，比如一般并不给出无限维线性空间中基的定义及其存在性证明（这需要集合论中的选择公理或 Zorn 引理）。因此除非特意指明，本章的大部分例题一般都在有限维线性空间的范畴内进行讨论。例如，教材 [1] 给出了 \S\S~10.1.1 定理 6 (2) 在有限维线性空间情形的证明，但只要建立了无限维线性空间中基的概念及其存在性，同样可证明 (2) 对无限维线性空间也成立。然而，只有当 \(V\) 是有限维线性空间时，才能由对偶基的存在性推出 \(\dim V^*=\dim V\) 成立；当 \(V\) 是无限维线性空间时，上述等式将不再成立，并且 \S\S~10.1.1 定理 4 中的 \(\eta:V\to V^{**}\) 也不再是线性同构。由于这些结论的证明涉及到集合论和抽象代数的一些理论，故这里不准备展开阐述，有兴趣的读者可参考 [5]。
+
+\BookEntry{例 10.1}{ex:10.1}
+设 \(V\) 是数域 \(\mathbb F\) 上的线性空间（不必假设维数有限），\(\symbfit{f},\symbfit{g}\) 是 \(V\) 上的非零线性函数，求证：\(\symbfit{f}\) 和 \(\symbfit{g}\) 线性相关的充要条件是 \(\operatorname{Ker}\symbfit{f}=\operatorname{Ker}\symbfit{g}\)。
+
+\par\indent\textbf{证明}\enspace 若 \(\symbfit{f}=k\symbfit{g}\)，则显然 \(\operatorname{Ker}\symbfit{f}=\operatorname{Ker}\symbfit{g}\)。下证充分性。由 \(\symbfit{f}\ne0\) 可知，存在 \(\symbfit{\alpha}\in V\)，使得 \(\symbfit{f}(\symbfit{\alpha})\ne0\)，故可设 \(\symbfit{g}(\symbfit{\alpha})=k\symbfit{f}(\symbfit{\alpha})\)。对任意的 \(\symbfit{v}\in V\)，若设 \(\symbfit{f}(\symbfit{v})=c\symbfit{f}(\symbfit{\alpha})\)，则 \(\symbfit{f}(\symbfit{v}-c\symbfit{\alpha})=0\)，即 \(\symbfit{v}-c\symbfit{\alpha}\in\operatorname{Ker}\symbfit{f}=\operatorname{Ker}\symbfit{g}\)，从而 \(\symbfit{g}(\symbfit{v}-c\symbfit{\alpha})=0\)，故 \(\symbfit{g}(\symbfit{v})=c\symbfit{g}(\symbfit{\alpha})\)。因此，对任意的 \(\symbfit{v}\in V\) 有
+\[
+  \symbfit{g}(\symbfit{v})=c\symbfit{g}(\symbfit{\alpha})=ck\symbfit{f}(\symbfit{\alpha})=kc\symbfit{f}(\symbfit{\alpha})=k\symbfit{f}(\symbfit{v}),
+\]
+于是 \(\symbfit{g}=k\symbfit{f}\)，即 \(\symbfit{f}\) 和 \(\symbfit{g}\) 线性相关。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.2}{ex:10.2}
+设 \(V\) 是数域 \(\mathbb F\) 上的 \(n\) 维线性空间，\(\symbfit{f},\symbfit{g}\) 是 \(V\) 上的非零线性函数。求证：若 \(\symbfit{f},\symbfit{g}\) 线性无关，则对任意的 \(\symbfit{v}\in V\)，存在分解 \(\symbfit{v}=\symbfit{u}+\symbfit{w}\)，使得 \(\symbfit{f}(\symbfit{v})=\symbfit{f}(\symbfit{w})\)，\(\symbfit{g}(\symbfit{v})=\symbfit{g}(\symbfit{u})\)。
+
+% 源 PDF 第 620 页（原印第 610 页），续例 10.2。
+\par\indent\textbf{证明}\enspace 设 \(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\) 是 \(V\) 的一组基，则 \(\symbfit{\alpha}=\sum\limits_{i=1}^{n}c_i\symbfit{e}_i\in\operatorname{Ker}\symbfit{f}\) 当且仅当
+\[
+  0=\symbfit{f}(\symbfit{\alpha})=\symbfit{f}\Bigl(\sum_{i=1}^{n}c_i\symbfit{e}_i\Bigr)=\sum_{i=1}^{n}c_i\symbfit{f}(\symbfit{e}_i),
+\]
+换言之，\(\symbfit{\alpha}\in\operatorname{Ker}\symbfit{f}\) 当且仅当 \(\symbfit{\alpha}\) 的坐标向量 \((c_1,c_2,\cdots,c_n)'\) 是线性方程 \(\symbfit{f}(\symbfit{e}_1)x_1+\symbfit{f}(\symbfit{e}_2)x_2+\cdots+\symbfit{f}(\symbfit{e}_n)x_n=0\) 的解。由于 \(\symbfit{f},\symbfit{g}\) 都是非零线性函数，故由线性映射的维数公式可知 \(\dim\operatorname{Ker}\symbfit{f}=n-1\)，\(\dim\operatorname{Ker}\symbfit{g}=n-1\)。根据一开始的说明可知，\(\operatorname{Ker}\symbfit{f}\cap\operatorname{Ker}\symbfit{g}\) 是下列联立线性方程组的解空间：
+\[
+  \begin{cases}
+    \symbfit{f}(\symbfit{e}_1)x_1+\symbfit{f}(\symbfit{e}_2)x_2+\cdots+\symbfit{f}(\symbfit{e}_n)x_n=0,\\
+    \symbfit{g}(\symbfit{e}_1)x_1+\symbfit{g}(\symbfit{e}_2)x_2+\cdots+\symbfit{g}(\symbfit{e}_n)x_n=0.
+  \end{cases}
+\]
+若上述方程组的系数矩阵的秩等于 \(1\)，则存在 \(k\in\mathbb F\)，使得 \(\symbfit{g}(\symbfit{e}_i)=k\symbfit{f}(\symbfit{e}_i)\ (1\le i\le n)\)，于是 \(\symbfit{g}=k\symbfit{f}\)，这与 \(\symbfit{f},\symbfit{g}\) 线性无关矛盾。因此上述方程组的系数矩阵的秩等于 \(2\)，从而 \(\dim(\operatorname{Ker}\symbfit{f}\cap\operatorname{Ker}\symbfit{g})=n-2\)。再由交和空间的维数公式可知
+\[
+  \begin{aligned}
+    \dim(\operatorname{Ker}\symbfit{f}+\operatorname{Ker}\symbfit{g})
+      &=\dim\operatorname{Ker}\symbfit{f}+\dim\operatorname{Ker}\symbfit{g}
+        -\dim(\operatorname{Ker}\symbfit{f}\cap\operatorname{Ker}\symbfit{g})\\
+      &=(n-1)+(n-1)-(n-2)=n=\dim V,
+  \end{aligned}
+\]
+于是 \(V=\operatorname{Ker}\symbfit{f}+\operatorname{Ker}\symbfit{g}\)。因此对任意的 \(\symbfit{v}\in V\)，存在分解 \(\symbfit{v}=\symbfit{u}+\symbfit{w}\)，其中 \(\symbfit{u}\in\operatorname{Ker}\symbfit{f}\)，\(\symbfit{w}\in\operatorname{Ker}\symbfit{g}\)，使得 \(\symbfit{f}(\symbfit{v})=\symbfit{f}(\symbfit{w})\)，\(\symbfit{g}(\symbfit{v})=\symbfit{g}(\symbfit{u})\)。\(\mdlgwhtsquare\)
+
+\par\indent\textbf{注}\enspace 由例 10.2 的证明方法不难得到\hyperref[ex:10.1]{例 10.1} 在有限维线性空间情形的另一证明，请读者自行补充完整。
+
+\BookEntry{例 10.3}{ex:10.3}
+设 \(V\) 是数域 \(\mathbb F\) 上的 \(n\) 维线性空间，\(U\) 是 \(V\) 的非平凡子空间，求证：必存在 \(V\) 上的线性函数 \(\symbfit{f}_i\ (1\le i\le r)\)，使得 \(U=\bigcap\limits_{i=1}^{r}\operatorname{Ker}\symbfit{f}_i\)。
+
+\par\indent\textbf{证明}\enspace 设 \(\symbfit{e}_{r+1},\cdots,\symbfit{e}_n\) 是 \(U\) 的一组基，将它扩张为 \(V\) 的一组基 \(\symbfit{e}_1,\cdots,\symbfit{e}_r,\symbfit{e}_{r+1},\cdots,\symbfit{e}_n\)。设 \(\symbfit{f}_1,\symbfit{f}_2,\cdots,\symbfit{f}_n\) 为上述基的对偶基，即满足 \(\symbfit{f}_i(\symbfit{e}_j)=\delta_{ij}\)，则不难验证
+\[
+  \operatorname{Ker}\symbfit{f}_i=L(\symbfit{e}_1,\cdots,\symbfit{e}_{i-1},\symbfit{e}_{i+1},\cdots,\symbfit{e}_n),
+\]
+于是 \(U=L(\symbfit{e}_{r+1},\cdots,\symbfit{e}_n)=\bigcap\limits_{i=1}^{r}\operatorname{Ker}\symbfit{f}_i\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.4}{ex:10.4}
+设 \(U,V\) 是数域 \(\mathbb F\) 上的线性空间（不必假设维数有限），\(U^*,V^*\) 分别是它们的共轭空间。求证：
+\[
+  U^*\oplus V^*\cong(U\oplus V)^*.
+\]
+
+% 源 PDF 第 621 页（原印第 611 页），续例 10.4。
+\par\indent\textbf{证明}\enspace 设 \(\symbfit{f}_1\in U^*,\symbfit{f}_2\in V^*\)，定义 \(\symbfit{f}\) 为 \(U\oplus V\) 上的线性函数：
+\[
+  \symbfit{f}(\symbfit{x}+\symbfit{y})=\symbfit{f}_1(\symbfit{x})+\symbfit{f}_2(\symbfit{y}),\quad \symbfit{x}\in U,\ \symbfit{y}\in V.
+\]
+令 \(\varphi(\symbfit{f}_1+\symbfit{f}_2)=\symbfit{f}\)，则不难验证 \(\varphi\) 是 \(U^*\oplus V^*\to(U\oplus V)^*\) 的线性映射。另一方面，假设 \(\symbfit{f}\) 是 \(U\oplus V\) 上的线性函数，令 \(\symbfit{f}_1,\symbfit{f}_2\) 分别是 \(\symbfit{f}\) 在 \(U,V\) 上的限制，定义 \(\psi\) 是 \((U\oplus V)^*\to U^*\oplus V^*\) 的线性映射：\(\psi(\symbfit{f})=\symbfit{f}_1+\symbfit{f}_2\)。容易验证 \(\psi\varphi\) 和 \(\varphi\psi\) 分别是 \(U^*\oplus V^*\) 和 \((U\oplus V)^*\) 上的恒等映射，因此 \(\varphi\) 是线性同构。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.5}{ex:10.5}
+设 \(V_1\) 是线性空间 \(V\)（不必假设维数有限）的子空间，记
+\[
+  V_1^\perp=\{\symbfit{f}\in V^*\mid\langle \symbfit{f},V_1\rangle=0\}.
+\]
+求证：\(V_1^\perp\) 是 \(V^*\) 的子空间，且若 \(V_2\) 是 \(V\) 的另外一个子空间，则
+\[
+  V_1^\perp\cap V_2^\perp=(V_1+V_2)^\perp.
+\]
+
+\par\indent\textbf{证明}\enspace 容易验证 \(V_1^\perp\) 是子空间。若 \(U,W\) 是 \(V\) 的子空间且 \(U\subseteq W\)，显然有 \(W^\perp\subseteq U^\perp\)。因此 \((V_1+V_2)^\perp\subseteq V_1^\perp\)，\((V_1+V_2)^\perp\subseteq V_2^\perp\)，从而 \((V_1+V_2)^\perp\subseteq V_1^\perp\cap V_2^\perp\)。反之，若 \(\symbfit{f}\in V_1^\perp\cap V_2^\perp\)，则对任意的 \(\symbfit{v}_1\in V_1,\symbfit{v}_2\in V_2\)，\(\langle \symbfit{f},\symbfit{v}_1+\symbfit{v}_2\rangle=\symbfit{f}(\symbfit{v}_1)+\symbfit{f}(\symbfit{v}_2)=0\)，因此 \(\symbfit{f}\in(V_1+V_2)^\perp\)，即有 \(V_1^\perp\cap V_2^\perp\subseteq(V_1+V_2)^\perp\)。这就证明了后一个结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.6}{ex:10.6}
+设 \(V\) 是数域 \(\mathbb F\) 上的 \(n\) 维线性空间，\(V_1\) 是 \(V\) 的子空间，求证：
+\[
+  \dim V=\dim V_1+\dim V_1^\perp.
+\]
+
+\par\indent\textbf{证明}\enspace 取 \(V_1\) 的一组基 \(\symbfit{e}_1,\cdots,\symbfit{e}_r\)，并扩张为 \(V\) 的一组基 \(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\)，再取其对偶基 \(\symbfit{f}_1,\symbfit{f}_2,\cdots,\symbfit{f}_n\)。由对偶基的定义可知 \(\symbfit{f}_j(\symbfit{e}_i)=0\ (1\le i\le r,\ r+1\le j\le n)\)，从而 \(\symbfit{f}_j(V_1)=0\)，即 \(\symbfit{f}_j\in V_1^\perp\ (r+1\le j\le n)\)。另一方面，任取 \(\symbfit{f}\in V_1^\perp\)，设 \(\symbfit{f}=a_1\symbfit{f}_1+a_2\symbfit{f}_2+\cdots+a_n\symbfit{f}_n\)，依次作用上 \(\symbfit{e}_1,\cdots,\symbfit{e}_r\) 可得 \(a_1=\cdots=a_r=0\)，故 \(\symbfit{f}\) 是 \(\symbfit{f}_{r+1},\cdots,\symbfit{f}_n\) 的线性组合。因此 \(\symbfit{f}_{r+1},\cdots,\symbfit{f}_n\) 是 \(V_1^\perp\) 的一组基，特别地，\(\dim V_1^\perp=n-r\)，故结论成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.7}{ex:10.7}
+设 \(V_1,V_2\) 是 \(n\) 维线性空间 \(V\) 的子空间，将 \(V\) 看成是 \(V^*\) 的对偶空间。求证：
+\[
+  (V_1^\perp)^\perp=V_1,\quad (V_1\cap V_2)^\perp=V_1^\perp+V_2^\perp.
+\]
+
+\par\indent\textbf{证明}\enspace 显然 \(V_1\subseteq(V_1^\perp)^\perp\)。由\hyperref[ex:10.6]{例 10.6} 可知 \(\dim V_1^\perp=n-\dim V_1\)，故 \(\dim(V_1^\perp)^\perp=n-\dim V_1^\perp=\dim V_1\)，于是 \((V_1^\perp)^\perp=V_1\)。由\hyperref[ex:10.5]{例 10.5} 和第一个结论可知，
+\[
+  (V_1^\perp+V_2^\perp)^\perp=(V_1^\perp)^\perp\cap(V_2^\perp)^\perp=V_1\cap V_2,
+\]
+再次由第一个结论可得 \((V_1\cap V_2)^\perp=((V_1^\perp+V_2^\perp)^\perp)^\perp=V_1^\perp+V_2^\perp\)。\(\mdlgwhtsquare\)
+
+% 源 PDF 第 622 页（原印第 612 页）
+\WhiteErrataSource{622}%
+\BookEntry{例 10.8}{ex:10.8}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，\(\varphi^*\) 是 \(\varphi\) 的对偶变换，求证：
+\[
+  \operatorname{Im}\varphi^*=(\operatorname{Ker}\varphi)^\perp.
+\]
+
+\par\indent\textbf{证法 1}\enspace 假设 \(\symbfit{f}\in\operatorname{Im}\varphi^*\)，则存在 \(\symbfit{g}\in V^*\)，使得 \(\symbfit{f}=\varphi^*(\symbfit{g})\)。对 \(\operatorname{Ker}\varphi\) 中任一向量 \(\symbfit{x}\)，有
+\[
+  \langle \symbfit{f},\symbfit{x}\rangle=\langle\varphi^*(\symbfit{g}),\symbfit{x}\rangle
+  =\langle \symbfit{g},\varphi(\symbfit{x})\rangle=0.
+\]
+因此 \(\symbfit{f}\in(\operatorname{Ker}\varphi)^\perp\)，从而 \(\operatorname{Im}\varphi^*\subseteq(\operatorname{Ker}\varphi)^\perp\)。
+
+另一方面，设 \(\dim\operatorname{Ker}\varphi=k\)，则由\hyperref[ex:10.6]{例 10.6} 可得 \(\dim(\operatorname{Ker}\varphi)^\perp=n-k\)。设 \(\varphi\) 在 \(V\) 的一组基 \(\{\symbfit{e}_1,\cdots,\symbfit{e}_n\}\) 下的表示矩阵为 \(\symbfit{A}\)，则 \(\varphi^*\) 在 \(V^*\) 的对偶基 \(\{\symbfit{f}_1,\cdots,\symbfit{f}_n\}\) 下的表示矩阵为 \(\symbfit{A}'\)。于是 \(\dim\operatorname{Im}\varphi^*=\operatorname{r}(\symbfit{A}')=\operatorname{r}(\symbfit{A})=\dim\operatorname{Im}\varphi=n-k\)，从而可得 \(\operatorname{Im}\varphi^*=(\operatorname{Ker}\varphi)^\perp\)。
+
+\par\indent\textbf{证法 2}\enspace 由\hyperref[ex:10.7]{例 10.7} 可知，我们只要证明 \(\operatorname{Ker}\varphi=(\operatorname{Im}\varphi^*)^\perp\) 即可。若 \(\symbfit{x}\in\operatorname{Ker}\varphi\)，则对任意的 \(\varphi^*(\symbfit{f})\in\operatorname{Im}\varphi^*\)，有 \(\langle\varphi^*(\symbfit{f}),\symbfit{x}\rangle=\langle \symbfit{f},\varphi(\symbfit{x})\rangle=0\)，因此 \(\symbfit{x}\in(\operatorname{Im}\varphi^*)^\perp\)，即 \(\operatorname{Ker}\varphi\subseteq(\operatorname{Im}\varphi^*)^\perp\)。另一方面，任取 \(\symbfit{x}\in(\operatorname{Im}\varphi^*)^\perp\)，则对任意的 \(\varphi^*(\symbfit{f})\in\operatorname{Im}\varphi^*\)，有 \(0=\langle\varphi^*(\symbfit{f}),\symbfit{x}\rangle=\langle \symbfit{f},\varphi(\symbfit{x})\rangle\)。由 \(\symbfit{f}\) 的任意性可知 \(\varphi(\symbfit{x})=\symbfit{0}\)，即 \(\symbfit{x}\in\operatorname{Ker}\varphi\)，从而 \((\operatorname{Im}\varphi^*)^\perp\subseteq\operatorname{Ker}\varphi\)，于是结论得证。\(\mdlgwhtsquare\)
+
+\par\indent\textbf{注}\enspace 例 10.8 证法 2 的好处是，证明 \(\operatorname{Ker}\varphi=(\operatorname{Im}\varphi^*)^\perp\) 的过程不涉及维数的有限性，从而这一结论在无限维线性空间的情形依然成立（此时需要无限维线性空间基的存在性）。对代数对偶，\(\operatorname{Im}\varphi^*=(\operatorname{Ker}\varphi)^\perp\) 在无限维情形也成立。事实上，若 \(f\in(\operatorname{Ker}\varphi)^\perp\)，则在 \(\operatorname{Im}\varphi\) 上定义 \(h(\varphi(x))=f(x)\)。因 \(f\) 在 \(\operatorname{Ker}\varphi\) 上为零，该定义与代表元的选取无关。把 \(h\) 线性扩张到 \(V\)，则 \(f=\varphi^*(h)\)；反向包含由对偶映射的定义立即得到。\hyperref[ex:10.9]{下面的例题}在幂等情形给出一个直接构造。
+
+\BookEntry{例 10.9}{ex:10.9}
+设 \(\varphi\) 是线性空间 \(V\)（不要求是有限维）上的幂等线性变换（即 \(\varphi^2=\varphi\)），\(\varphi^*\) 是 \(\varphi\) 的对偶变换，求证：
+\[
+  \operatorname{Im}\varphi^*=(\operatorname{Ker}\varphi)^\perp.
+\]
+
+\par\indent\textbf{证明}\enspace 与\hyperref[ex:10.8]{例 10.8} 完全一样的证明可得 \(\operatorname{Im}\varphi^*\subseteq(\operatorname{Ker}\varphi)^\perp\)。另一方面，任取 \(\symbfit{f}\in(\operatorname{Ker}\varphi)^\perp\)，如果能证明 \(\symbfit{f}=\varphi^*(\symbfit{f})\)，就能得到 \(\symbfit{f}\in\operatorname{Im}\varphi^*\)，从而 \(\operatorname{Im}\varphi^*=(\operatorname{Ker}\varphi)^\perp\) 成立。事实上，对任意的 \(\symbfit{v}\in V\)，由 \(\varphi^2=\varphi\) 可知 \(\symbfit{v}-\varphi(\symbfit{v})\in\operatorname{Ker}\varphi\)，于是 \(\symbfit{f}(\symbfit{v}-\varphi(\symbfit{v}))=0\)，从而 \(\symbfit{f}(\symbfit{v})=\symbfit{f}(\varphi(\symbfit{v}))=\varphi^*(\symbfit{f})(\symbfit{v})\) 对任意的 \(\symbfit{v}\in V\) 成立，因此 \(\symbfit{f}=\varphi^*(\symbfit{f})\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.10}{ex:10.10}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，\(V_1\) 是 \(V\) 的子空间，求证：\(V_1\) 是 \(\varphi\) 的不变子空间的充要条件是 \(V_1^\perp\) 是 \(\varphi^*\) 的不变子空间。
+
+\par\indent\textbf{证明}\enspace 若 \(V_1\) 是 \(\varphi\) 的不变子空间，则对任意的 \(\symbfit{v}\in V_1\)，有 \(\varphi(\symbfit{v})\in V_1\)，从而对任意的 \(\symbfit{f}\in V_1^\perp\)，有 \(\langle\varphi^*(\symbfit{f}),\symbfit{v}\rangle=\langle \symbfit{f},\varphi(\symbfit{v})\rangle=0\)，即 \(\varphi^*(\symbfit{f})\in V_1^\perp\)，于是 \(V_1^\perp\) 是 \(\varphi^*\) 的不%
+% 源 PDF 第 623 页（原印第 613 页），续例 10.10，至 §10.3 标题前。
+变子空间。反之，若 \(V_1^\perp\) 是 \(\varphi^*\) 的不变子空间，则对任意的 \(\symbfit{f}\in V_1^\perp\)，有 \(\varphi^*(\symbfit{f})\in V_1^\perp\)，从而对任意的 \(\symbfit{v}\in V_1\)，有 \(\langle \symbfit{f},\varphi(\symbfit{v})\rangle=\langle\varphi^*(\symbfit{f}),\symbfit{v}\rangle=0\)，即 \(\varphi(\symbfit{v})\in(V_1^\perp)^\perp=V_1\)，于是 \(V_1\) 是 \(\varphi\) 的不变子空间。\(\mdlgwhtsquare\)
+
+\par\indent\textbf{注}\enspace 设 \(V\) 是线性空间（不要求是有限维），\(V_1\) 是 \(V\) 的子空间，若承认无限维线性空间基的存在性，则可证明对任一 \(\symbfit{v}\notin V_1\)，存在 \(\symbfit{f}\in V_1^\perp\)，使得 \(\symbfit{f}(\symbfit{v})\ne0\)。如果有了这一结论，则例 10.10 的结论对无限维线性空间也成立。
+
+\BookEntry{例 10.11}{ex:10.11}
+设 \(V,U\) 是 \(\mathbb F\) 上的有限维线性空间，\(\varphi\) 是 \(V\to U\) 的线性映射。求证：若将 \(V\) 与 \(V^*\)，\(U\) 与 \(U^*\) 看成是互为对偶的空间，则 \((\varphi^*)^*=\varphi\)。
+
+\par\indent\textbf{证明}\enspace 对任意的 \(\symbfit{x}\in V=V^{**}\)，\(\symbfit{f}\in U^*\)，我们有
+\[
+  \langle \symbfit{f},\varphi(\symbfit{x})\rangle=\langle\varphi^*(\symbfit{f}),\symbfit{x}\rangle
+  =\langle \symbfit{f},\varphi^{**}(\symbfit{x})\rangle,
+\]
+因此 \(\varphi(\symbfit{x})=\varphi^{**}(\symbfit{x})\)，即 \(\varphi=\varphi^{**}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.12}{ex:10.12}
+设 \(V\) 是 \(n\) 维欧氏空间，则对任一固定的 \(\symbfit{u}\in V\)，\((\symbfit{u},-)\) 是 \(V\) 上的线性函数，作映射 \(\eta:V\to V^*\)，\(\eta(\symbfit{u})=(\symbfit{u},-)\)。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item \(\eta\) 是线性同构，特别地，若将 \(\symbfit{u}\) 与 \((\symbfit{u},-)\) 等同起来，则 \(\langle \symbfit{u},\symbfit{v}\rangle=(\symbfit{u},\symbfit{v})\)，即可将 \(V\) 看成是自身的对偶空间；
+\item \(V\) 的任一组标准正交基 \(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\) 的对偶基是其自身；
+\item \(V\) 上任一线性变换 \(\varphi\) 的对偶变换就是 \(\varphi\) 的伴随。
+\end{enumerate}
+\par\indent\textbf{证明}\enspace (1) 容易验证 \((\symbfit{u},-)\) 是线性函数以及 \(\eta\) 是线性映射。假设 \(\eta(\symbfit{u})=\symbfit{0}\)，则对任意的 \(\symbfit{v}\in V\)，\((\symbfit{u},\symbfit{v})=\eta(\symbfit{u})(\symbfit{v})=0\)，由内积的正定性可得 \(\symbfit{u}=\symbfit{0}\)，因此 \(\eta\) 是单映射。又 \(\dim V^*=\dim V=n\)，故由线性映射的维数公式可知 \(\eta\) 是线性同构。
+
+(2) 由 (1) 以及 \((\symbfit{e}_i,\symbfit{e}_j)=\delta_{ij}\) 即得结论。
+
+(3) 记 \(\varphi^\sharp\) 是 \(\varphi\) 的对偶变换，\(\varphi^*\) 是 \(\varphi\) 的伴随，则由 (1) 可知
+\[
+  \begin{aligned}
+    \langle\varphi^\sharp(\symbfit{u}),\symbfit{v}\rangle
+    &=\langle \symbfit{u},\varphi(\symbfit{v})\rangle=(\symbfit{u},\varphi(\symbfit{v}))\\
+    &=(\varphi^*(\symbfit{u}),\symbfit{v})=\langle\varphi^*(\symbfit{u}),\symbfit{v}\rangle,
+  \end{aligned}
+\]
+再由 \(\symbfit{u},\symbfit{v}\) 的任意性即得 \(\varphi^\sharp=\varphi^*\)。\(\mdlgwhtsquare\)

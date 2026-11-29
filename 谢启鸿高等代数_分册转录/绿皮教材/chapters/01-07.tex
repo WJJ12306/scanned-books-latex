@@ -1,0 +1,216 @@
+\SourcePage{60-7}{44}
+\BookStarSection{Laplace 定理}
+
+我们已经知道，行列式可以按任一列或任一行展开。现在我们要将这个结论作进一步的推广。首先引进 \(k\) 阶子式的概念。
+
+\BookEntry{定义 1.7.1}{def:1.7.1}设 \(|\BookA|\) 是一个 \(n\) 阶行列式，\(k<n\)。又 \(i_1,i_2,\ldots,i_k\) 及 \(j_1,j_2,\ldots,j_k\) 是两组自然数且适合条件：
+\[
+1\le i_1<i_2<\cdots<i_k\le n;\qquad 1\le j_1<j_2<\cdots<j_k\le n.
+\]
+取行列式 \(|\BookA|\) 中第 \(i_1\) 行，第 \(i_2\) 行，\(\ldots\ldots\)，第 \(i_k\) 行以及第 \(j_1\) 列，第 \(j_2\) 列，\(\ldots\ldots\)，第 \(j_k\) 列交点上的元素，按原来 \(|\BookA|\) 中的相对位置构成一个 \(k\) 阶行列式。我们称之为 \(|\BookA|\) 的一个 \(k\) 阶子式，记为
+\begin{equation}\label{eq:1.7.1}
+\BookA\MinorIJ.
+\end{equation}
+\SourcePage{61}{45}
+把这个子式写出来就是：
+\[
+\BookD{a_{i_1j_1}&a_{i_1j_2}&\cdots&a_{i_1j_k}\\
+a_{i_2j_1}&a_{i_2j_2}&\cdots&a_{i_2j_k}\\
+\vdots&\vdots&&\vdots\\a_{i_kj_1}&a_{i_kj_2}&\cdots&a_{i_kj_k}}.
+\]
+在行列式 \(|\BookA|\) 中去掉第 \(i_1\) 行，第 \(i_2\) 行，\(\ldots\ldots\)，第 \(i_k\) 行以及第 \(j_1\) 列，第 \(j_2\) 列，\(\ldots\ldots\)，第 \(j_k\) 列以后剩下的元素按原来的相对位置构成一个 \(n-k\) 阶行列式。这个行列式称为子式 \eqref{eq:1.7.1} 的余子式，记为
+\begin{equation}\label{eq:1.7.2}
+M\MinorIJ.
+\end{equation}
+若令 \(p=i_1+i_2+\cdots+i_k,\ q=j_1+j_2+\cdots+j_k\)，记
+\begin{equation}\label{eq:1.7.3}
+\widehat{\BookA}\MinorIJ=(-1)^{p+q}M\MinorIJ,
+\end{equation}
+称之为子式 \eqref{eq:1.7.1} 的代数余子式。
+
+我们这一节主要证明如下的 Laplace（拉普拉斯）定理。
+
+\BookEntry{定理 1.7.1}{thm:1.7.1}（Laplace 定理）\enspace 设 \(|\BookA|\) 是 \(n\) 阶行列式，在 \(|\BookA|\) 中任取 \(k\) 行（列），那么含于这 \(k\) 行（列）的全部 \(k\) 阶子式与它们所对应的代数余子式的乘积之和等于 \(|\BookA|\)。即若取定 \(k\) 个行：\(1\le i_1<i_2<\cdots<i_k\le n\)，则
+\begin{equation}\label{eq:1.7.4}
+|\BookA|=\sum_{1\le j_1<j_2<\cdots<j_k\le n}\BookA\MinorIJ\widehat{\BookA}\MinorIJ.
+\end{equation}
+同样若取定 \(k\) 个列：\(1\le j_1<j_2<\cdots<j_k\le n\)，则
+\begin{equation}\label{eq:1.7.5}
+|\BookA|=\sum_{1\le i_1<i_2<\cdots<i_k\le n}\BookA\MinorIJ\widehat{\BookA}\MinorIJ.
+\end{equation}
+在证明 Laplace 定理之前，我们先举一个例子以弄清子式、代数余子式的含义以及 Laplace 定理的内容。例如，设有下列四阶行列式：
+\[
+\BookD{1&2&-1&3\\7&0&5&2\\-2&4&6&1\\2&3&1&4}.
+\]
+\SourcePage{62}{46}
+\noindent 若固定其第二、第三行，则共有 \(\mathrm C_4^2(=6)\) 个二阶子式：
+\[
+\begin{aligned}
+\BookA\JPair12&=\BookD{7&0\\-2&4},&
+\BookA\JPair13&=\BookD{7&5\\-2&6},\\
+\BookA\JPair14&=\BookD{7&2\\-2&1},&
+\BookA\JPair23&=\BookD{0&5\\4&6},\\
+\BookA\JPair24&=\BookD{0&2\\4&1},&
+\BookA\JPair34&=\BookD{5&2\\6&1}.
+\end{aligned}
+\]
+这 6 个子式相对应的代数余子式为
+\[
+\begin{aligned}
+\widehat{\BookA}\JPair12&=(-1)^{2+3+1+2}\BookD{-1&3\\1&4}=\BookD{-1&3\\1&4},\\
+\widehat{\BookA}\JPair13&=(-1)^{2+3+1+3}\BookD{2&3\\3&4}=-\BookD{2&3\\3&4},\\
+\widehat{\BookA}\JPair14&=(-1)^{2+3+1+4}\BookD{2&-1\\3&1}=\BookD{2&-1\\3&1},\\
+\widehat{\BookA}\JPair23&=(-1)^{2+3+2+3}\BookD{1&3\\2&4}=\BookD{1&3\\2&4},\\
+\widehat{\BookA}\JPair24&=(-1)^{2+3+2+4}\BookD{1&-1\\2&1}=-\BookD{1&-1\\2&1},\\
+\widehat{\BookA}\JPair34&=(-1)^{2+3+3+4}\BookD{1&2\\2&3}=\BookD{1&2\\2&3}.
+\end{aligned}
+\]
+于是 Laplace 定理说
+\[
+\begin{aligned}
+|\BookA|&=\BookD{7&0\\-2&4}\BookD{-1&3\\1&4}
+-\BookD{7&5\\-2&6}\BookD{2&3\\3&4}
++\BookD{7&2\\-2&1}\BookD{2&-1\\3&1}\\
+&\quad+\BookD{0&5\\4&6}\BookD{1&3\\2&4}
+-\BookD{0&2\\4&1}\BookD{1&-1\\2&1}
++\BookD{5&2\\6&1}\BookD{1&2\\2&3}\\
+&=28\times(-7)-52\times(-1)+11\times5+(-20)\times(-2)\\
+&\quad-(-8)\times3+(-7)\times(-1)\\
+&=-18.
+\end{aligned}
+\]
+\SourcePage{63}{47}
+通过行列式计算，我们也得到原行列式的值为 \(-18\)。读者还可固定其列，比如第三、第四列来验证 Laplace 定理。
+
+为了证明 Laplace 定理，我们可这样考虑：\(n\) 阶行列式按照 \eqref{eq:1.6.2} 式共有 \(n!\) 项，其中每一项如不考虑符号都由 \(n\) 个元素的积组成，\(|\BookA|\) 中的每一行及每一列有且仅有一个元素在这一项中。若固定 \(|\BookA|\) 的 \(k\) 行（或列），则一共有 \(\mathrm C_n^k\) 个不同的子式，每一个子式完全展开后均含有 \(k!\) 项，相应的余子式完全展开后均含有 \((n-k)!\) 项。因此在 Laplace 定理中 \eqref{eq:1.7.4} 式（或 \eqref{eq:1.7.5} 式）右端一共有
+\[
+\mathrm C_n^k\cdot k!(n-k)!=n!
+\]
+项。所以如果我们能够证明每个 \(k\) 阶子式与其代数余子式之积中的每一项都互不相同且都属于 \(|\BookA|\) 的展开式，那么就证明了 Laplace 定理。
+
+\BookEntry{引理 1.7.1}{lem:1.7.1}\(n\) 阶行列式 \(|\BookA|\) 的任一 \(k\) 阶子式与其代数余子式之积的展开式中的每一项都属于 \(|\BookA|\) 的展开式。
+
+\BookProof 先证明一个特殊情形：\(i_1=1,i_2=2,\ldots,i_k=k;\ j_1=1,j_2=2,\ldots,j_k=k\)。这时 \(|\BookA|\) 可写为
+\begin{equation}\label{eq:1.7.6}
+\BookD{\BookA_1&*\\ *&\BookA_2},
+\end{equation}
+其中
+\begin{equation}\label{eq:1.7.7}
+|\BookA_1|=\BookA\MinorInitial=\BookD{a_{11}&\cdots&a_{1k}\\\vdots&&\vdots\\a_{k1}&\cdots&a_{kk}},
+\end{equation}
+\begin{equation}\label{eq:1.7.8}
+|\BookA_2|=\widehat{\BookA}\MinorInitial=
+\BookD{a_{k+1,k+1}&\cdots&a_{k+1,n}\\\vdots&&\vdots\\a_{n,k+1}&\cdots&a_{nn}}.
+\end{equation}
+\eqref{eq:1.7.7} 式中的任一项具有形式：
+\[
+(-1)^{N(j_1,j_2,\ldots,j_k)}a_{j_11}a_{j_22}\cdots a_{j_kk},
+\]
+其中 \(N(j_1,j_2,\ldots,j_k)\) 是排列 \((j_1,j_2,\ldots,j_k)\) 的逆序数。\eqref{eq:1.7.8} 式中的任一项具有形式：
+\[
+(-1)^{N(j_{k+1},j_{k+2},\ldots,j_n)}a_{j_{k+1},k+1}a_{j_{k+2},k+2}\cdots a_{j_n,n},
+\]
+\SourcePage{64}{48}
+\noindent 所以
+\[
+\BookA\MinorInitial\widehat{\BookA}\MinorInitial
+\]
+中的任一项具有下列形式：
+\begin{equation}\label{eq:1.7.9}
+(-1)^\sigma a_{j_11}a_{j_22}\cdots a_{j_kk}a_{j_{k+1},k+1}\cdots a_{j_n,n},
+\end{equation}
+其中 \(\sigma=N(j_1,\ldots,j_k)+N(j_{k+1},\ldots,j_n)\)。注意 \((j_1,\ldots,j_k)\) 是 \((1,\ldots,k)\) 的一个排列，\((j_{k+1},\ldots,j_n)\) 是 \((k+1,\ldots,n)\) 的一个排列，因此 \((j_1,\ldots,j_k,j_{k+1},\ldots,j_n)\) 是 \((1,2,\ldots,n)\) 的一个排列且
+\[
+N(j_1,\ldots,j_k,j_{k+1},\ldots,j_n)=N(j_1,\ldots,j_k)+N(j_{k+1},\ldots,j_n).
+\]
+这就是说 \eqref{eq:1.7.9} 式是 \(|\BookA|\) 中的某一项。
+
+再对一般情况进行证明，设
+\[
+1\le i_1<i_2<\cdots<i_k\le n;\qquad 1\le j_1<j_2<\cdots<j_k\le n.
+\]
+显然，经过 \(i_1-1\) 次相邻两行的对换，可把第 \(i_1\) 行调至第一行。同理，经过 \(i_2-2\) 次对换，可把第 \(i_2\) 行调至第二行，\(\ldots\ldots\)，经过 \((i_1+\cdots+i_k)-\tfrac12 k(k+1)\) 次对换即可把第 \(i_1,i_2,\ldots,i_k\) 行调至前 \(k\) 行。同理，经过 \((j_1+\cdots+j_k)-\tfrac12 k(k+1)\) 次对换，可把第 \(j_1,j_2,\ldots,j_k\) 列调至前 \(k\) 列。因此，\(|\BookA|\) 经过 \((i_1+\cdots+i_k)+(j_1+\cdots+j_k)-k(k+1)\) 次行列的对换，得到了一个新的行列式：
+\[
+|\symbfit C|=\BookD{\symbfit D&*\\ *&\BookB},
+\]
+其中
+\[
+|\symbfit D|=\BookA\MinorIJ.
+\]
+显然 \(|\symbfit C|=(-1)^{p+q}|\BookA|\)，\(p=i_1+\cdots+i_k,\ q=j_1+\cdots+j_k\)。\(|\BookB|\) 是子式 \(|\symbfit D|\) 在 \(|\symbfit C|\) 中的余子式（也是代数余子式）。由刚才讨论过的情形知道 \(|\symbfit D||\BookB|\) 中的任一项都是 \(|\symbfit C|\) 中的项。但是显然
+\[
+\widehat{\BookA}\MinorIJ=(-1)^{p+q}|\BookB|,
+\]
+\SourcePage{65}{49}
+\noindent 因此
+\begin{equation}\label{eq:1.7.10}
+\BookA\MinorIJ\widehat{\BookA}\MinorIJ=(-1)^{p+q}|\symbfit D||\BookB|
+\end{equation}
+中的任一项都是 \((-1)^{p+q}|\symbfit C|=|\BookA|\) 中的项。\qedbook
+
+现在我们来完成 Laplace 定理的证明。
+
+\BookProof 只需证明 \eqref{eq:1.7.4} 式，\eqref{eq:1.7.5} 式同理可得。由引理 1.7.1 可知，\eqref{eq:1.7.10} 式中的任一项均属于 \(|\BookA|\) 的展开式。容易验证当 \(i_1,i_2,\ldots,i_k\) 固定时，对不同的 \(1\le j_1<j_2<\cdots<j_k\le n\)，由 \eqref{eq:1.7.10} 式展开得到的项是没有重复的，且一共有 \(n!\) 项。又 \(|\BookA|\) 的展开式中也有 \(n!\) 项，因此 \eqref{eq:1.7.4} 式成立。\qedbook
+
+Laplace 定理通常用来做理论分析，也可以用来计算一些特殊的行列式。下面就是两个简单的例子。
+
+\BookEntry{例 1.7.1}{ex:1.7.1}计算行列式：
+\[
+|\BookA|=\BookD{-1&1&1&2&-1\\0&-1&0&1&2\\2&1&1&3&-1\\1&2&2&1&0\\0&3&0&1&3}.
+\]
+\BookSolution 因为第一、第三列含有较多的零，因此在这两列上作 Laplace 展开，得
+\[
+\begin{aligned}
+|\BookA|&=\BookD{-1&1\\2&1}\cdot(-1)^{1+3+1+3}\BookD{-1&1&2\\2&1&0\\3&1&3}\\
+&\quad+\BookD{-1&1\\1&2}\cdot(-1)^{1+4+1+3}\BookD{-1&1&2\\1&3&-1\\3&1&3}\\
+&\quad+\BookD{2&1\\1&2}\cdot(-1)^{3+4+1+3}\BookD{1&2&-1\\-1&1&2\\3&1&3}\\
+&=(-3)\times(-11)+(-3)\times32+3\times(-23)\\
+&=-132.
+\end{aligned}
+\]
+
+\SourcePage{66}{50}
+\BookEntry{例 1.7.2}{ex:1.7.2}设 \(n\) 阶行列式前 \(k\) 行和后 \(n-k\) 列的交点上的元素都是零，即
+\[
+|\BookA|=\BookD{a_{11}&\cdots&a_{1k}&0&\cdots&0\\
+\vdots&&\vdots&\vdots&&\vdots\\a_{k1}&\cdots&a_{kk}&0&\cdots&0\\
+a_{k+1,1}&\cdots&a_{k+1,k}&a_{k+1,k+1}&\cdots&a_{k+1,n}\\
+\vdots&&\vdots&\vdots&&\vdots\\a_{n1}&\cdots&a_{nk}&a_{n,k+1}&\cdots&a_{nn}},
+\]
+计算其值。
+
+\BookSolution 由 Laplace 定理（按前 \(k\) 行展开）立即得到
+\[
+|\BookA|=\BookD{a_{11}&\cdots&a_{1k}\\\vdots&&\vdots\\a_{k1}&\cdots&a_{kk}}
+\BookD{a_{k+1,k+1}&\cdots&a_{k+1,n}\\\vdots&&\vdots\\a_{n,k+1}&\cdots&a_{nn}}.
+\]
+
+\ExerciseHeading{1.7}
+\begin{enumerate}
+\item 写出下列行列式第一、第三行的所有子式及相应的代数余子式，并用 Laplace 定理计算其值：
+\TwoExercises{\BookD{1&2&0&1\\-1&0&2&1\\3&1&-1&-1\\1&-1&1&-1};}
+{\BookD{3&-1&0&-3\\0&2&7&-2\\5&0&2&1\\1&-1&2&3}.}
+\item 设 \(\omega\) 是 \(1\) 的虚立方根，即
+\[
+\omega=-\frac12+\frac{\sqrt3}{2}\mathrm i,
+\]
+试求下列行列式的值：
+\[
+\BookD{1&1&0&0&1&0\\1&\omega&0&0&\omega^2&0\\a_1&b_1&1&1&c_1&1\\
+a_2&b_2&1&\omega^2&c_2&\omega\\a_3&b_3&1&\omega&c_3&\omega^2\\1&\omega^2&0&0&\omega&0}.
+\]
+\item 证明：在确定代数余子式的符号时，可以不利用该子式的行和列的号码和，而利用该子式的余子式的号码和。
+\SourcePage{67}{51}
+\item 利用行列式及 Laplace 定理，证明下列恒等式：
+\[
+\begin{aligned}
+&(ab'-a'b)(cd'-c'd)-(ac'-a'c)(bd'-b'd)\\
+&\qquad +(ad'-a'd)(bc'-b'c)=0.
+\end{aligned}
+\]
+\item 求 \(2n\) 阶行列式的值（空缺处都是零）：
+\[
+\BookD{a&&&&&b\\ &\ddots&&&\iddots&\\ &&a&b&&\\ &&b&a&&\\ &\iddots&&&\ddots&\\ b&&&&&a}.
+\]
+\end{enumerate}
+

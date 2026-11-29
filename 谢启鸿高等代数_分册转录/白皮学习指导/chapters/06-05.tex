@@ -1,0 +1,454 @@
+%% 来源：PDF 328 / 原印 318
+\section{可对角化的判定（一）}
+矩阵或线性变换的可对角化判定是高等代数的一个重要知识点。由于判定准则多，技巧性强，故可对角化判定一直是教学及考试中的难点和热点。判定 \(n\) 阶复矩阵 \(\symbfit{A}\)（或 \(n\) 维复线性空间 \(V\) 上的线性变换 \(\varphi\)）是否可对角化，通常有以下 7 种方法：
+
+(1) \(\symbfit{A}\) 可对角化的充要条件是 \(\symbfit{A}\) 有 \(n\) 个线性无关的特征向量；
+
+(2) 若 \(\symbfit{A}\) 有 \(n\) 个不同的特征值，则 \(\symbfit{A}\) 可对角化；
+
+(3) \(\symbfit{A}\) 可对角化的充要条件是 \(\mathbb C^n\) 是 \(\symbfit{A}\) 的特征子空间的直和；
+
+(4) \(\symbfit{A}\) 可对角化的充要条件是 \(\symbfit{A}\) 有完全的特征向量系，即对 \(\symbfit{A}\) 的任一特征值，其几何重数等于其代数重数；
+
+%% 来源：PDF 329 / 原印 319
+(5) \(\symbfit{A}\) 可对角化的充要条件是 \(\symbfit{A}\) 的极小多项式无重根；
+
+(6) \(\symbfit{A}\) 可对角化的充要条件是 \(\symbfit{A}\) 的 Jordan 块都是一阶的（或 \(\symbfit{A}\) 的初等因子都是一次多项式）；
+
+(7) 若 \(\symbfit{A}\) 相似于实对称矩阵或复正规矩阵，则 \(\symbfit{A}\) 可对角化。
+
+上述第五、第六种方法将放在 \S~7.5 进行探讨，另外\hyperref[ex:7.42]{例 7.42} 也是可对角化判定准则的一个补充；第七种方法将放在 \S~9.7 的第 4 部分进行探讨；本节主要阐述可对角化判定的前 4 种方法。
+
+\textbf{注}\enspace 若要考虑数域 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit{A}\)（或 \(\mathbb F\) 上 \(n\) 维线性空间 \(V\) 上的线性变换 \(\varphi\)）在 \(\mathbb F\) 上的可对角化问题，那么首先需要验证 \(\symbfit{A}\)（或 \(\varphi\)）的特征值都在 \(\mathbb F\) 中，否则由可对角化的定义可知，\(\symbfit{A}\)（或 \(\varphi\)）在 \(\mathbb F\) 上必不可对角化。若假设 \(\symbfit{A}\)（或 \(\varphi\)）的特征值都在 \(\mathbb F\) 中，则 \(\symbfit{A}\)（或 \(\varphi\)）在 \(\mathbb F\) 上的可对角化判定准则也是上述前 6 种方法。因此，为了突出重点，本节总是在复数域 \(\mathbb C\) 上考虑可对角化问题。请读者自行将某些例题推广到数域 \(\mathbb F\) 的情形。
+
+\ItemHeading{1. 有 \(n\) 个线性无关的特征向量}
+寻找 \(\symbfit{A}\) 的 \(n\) 个线性无关的特征向量，等价于寻找 \(n\) 阶可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 为对角矩阵。下面来看两个典型的例题。
+
+\BookEntry{例 6.55}{ex:6.55}求证：复数域上 \(n\) 阶循环矩阵
+\[
+\symbfit{A}=\begin{pmatrix}
+a_1&a_2&a_3&\cdots&a_n\\
+a_n&a_1&a_2&\cdots&a_{n-1}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1
+\end{pmatrix}
+\]
+可对角化，并求出它相似的对角矩阵及过渡矩阵。
+
+\textbf{证明}\enspace 设 \(f(x)=a_1+a_2x+\cdots+a_nx^{n-1}\)，\(\omega_k=\cos\dfrac{2k\pi}{n}+\mathrm i\sin\dfrac{2k\pi}{n}\)（\(0\le k\le n-1\)），则
+\[
+\begin{pmatrix}
+a_1&a_2&a_3&\cdots&a_n\\
+a_n&a_1&a_2&\cdots&a_{n-1}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1
+\end{pmatrix}
+\begin{pmatrix}1\\\omega_k\\\vdots\\\omega_k^{n-1}\end{pmatrix}
+=f(\omega_k)\begin{pmatrix}1\\\omega_k\\\vdots\\\omega_k^{n-1}\end{pmatrix}.
+\]
+
+%% 来源：PDF 330 / 原印 320
+这表明 \((1,\omega_k,\dots,\omega_k^{n-1})'\) 是 \(\symbfit{A}\) 的属于特征值 \(f(\omega_k)\) 的特征向量。令
+\[
+\symbfit{P}=\begin{pmatrix}
+1&1&\cdots&1\\
+1&\omega_1&\cdots&\omega_{n-1}\\
+\vdots&\vdots&&\vdots\\
+1&\omega_1^{n-1}&\cdots&\omega_{n-1}^{n-1}
+\end{pmatrix},
+\]
+由 Vandermonde 行列式可知 \(|\symbfit{P}|\ne0\)，从而这 \(n\) 个特征向量线性无关，因此 \(\symbfit{A}\) 可对角化，且有
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\operatorname{diag}\{f(1),f(\omega_1),\dots,f(\omega_{n-1})\}.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 6.56}{ex:6.56}设 \(n\) 阶复矩阵 \(\symbfit{A}\) 可对角化，证明：矩阵 \(\begin{pmatrix}\symbfit{A}&\symbfit{A}^2\\\symbfit{A}^2&\symbfit{A}\end{pmatrix}\) 也可对角化。
+
+\textbf{证明}\enspace 因为 \(\symbfit{A}\) 可对角化，故可设 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n\) 是 \(\symbfit{A}\) 的 \(n\) 个线性无关的特征向量，满足 \(\symbfit{A}\symbfit{\alpha}_i=\lambda_i\symbfit{\alpha}_i\)（\(1\le i\le n\)）。注意到
+\[
+\begin{aligned}
+\begin{pmatrix}\symbfit{A}&\symbfit{A}^2\\\symbfit{A}^2&\symbfit{A}\end{pmatrix}
+\begin{pmatrix}\symbfit{\alpha}_i\\\symbfit{\alpha}_i\end{pmatrix}
+&=(\lambda_i+\lambda_i^2)\begin{pmatrix}\symbfit{\alpha}_i\\\symbfit{\alpha}_i\end{pmatrix},\\
+\begin{pmatrix}\symbfit{A}&\symbfit{A}^2\\\symbfit{A}^2&\symbfit{A}\end{pmatrix}
+\begin{pmatrix}\symbfit{\alpha}_i\\-\symbfit{\alpha}_i\end{pmatrix}
+&=(\lambda_i-\lambda_i^2)\begin{pmatrix}\symbfit{\alpha}_i\\-\symbfit{\alpha}_i\end{pmatrix}.
+\end{aligned}
+\]
+通过定义不难验证 \(\begin{pmatrix}\symbfit{\alpha}_i\\\symbfit{\alpha}_i\end{pmatrix}\)，\(\begin{pmatrix}\symbfit{\alpha}_i\\-\symbfit{\alpha}_i\end{pmatrix}\)（\(1\le i\le n\)）是线性无关的，因此 \(\begin{pmatrix}\symbfit{A}&\symbfit{A}^2\\\symbfit{A}^2&\symbfit{A}\end{pmatrix}\) 有 \(2n\) 个线性无关的特征向量，从而可对角化。\(\mdlgwhtsquare\)
+
+在\hyperref[ex:6.14]{例 6.14} 中，\(M_n(\mathbb F)\) 上的线性变换 \(\eta\) 恰有 \(n^2\) 个线性无关的特征向量，因此 \(\eta\) 可对角化。我们还有如下两个类似的例题。
+
+\BookEntry{例 6.57}{ex:6.57}设 \(V\) 为 \(n\) 阶矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}\symbfit{A}\)，其中 \(\symbfit{A}\in V\)。证明：若 \(\symbfit{A}\) 可对角化，则 \(\varphi\) 也可对角化。
+
+\textbf{证明}\enspace 设 \(\symbfit{P}\) 为 \(n\) 阶可逆矩阵，使得 
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit\Lambda=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},
+\]
+则 \(\symbfit{P}'\symbfit{A}'(\symbfit{P}')^{-1}=\symbfit\Lambda\)，即 \(\symbfit{A}'\) 也可对角化。设
+\[
+\symbfit{P}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n),\quad (\,\symbfit{P}'\,)^{-1}=(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_n)
+\]
+分别为两个矩阵的列分块，则
+\[
+\symbfit{A}\symbfit{\alpha}_i=\lambda_i\symbfit{\alpha}_i,\quad \symbfit{A}'\symbfit{\beta}_j=\lambda_j\symbfit{\beta}_j,\quad 1\le i,j\le n,
+\]
+且 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n\) 线性无关，\(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_n\) 线性无关。由第 3 章的解答题 3 可知，\(\{\symbfit{\alpha}_i\symbfit{\beta}_j',\,1\le i,j\le n\}\) 是 \(V\) 中 \(n^2\) 个线性无关的矩阵。注意到
+\[
+\varphi(\symbfit{\alpha}_i\symbfit{\beta}_j')=\symbfit{A}\symbfit{\alpha}_i\symbfit{\beta}_j'\symbfit{A}=(\symbfit{A}\symbfit{\alpha}_i)(\symbfit{A}'\symbfit{\beta}_j)'=\lambda_i\lambda_j\symbfit{\alpha}_i\symbfit{\beta}_j',
+\]
+%% 来源：PDF 331 / 原印 321
+故 \(\varphi\) 有 \(n^2\) 个线性无关的特征向量，从而可对角化。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.58}{ex:6.58}设 \(V\) 为 \(n\) 阶矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{A}\)，其中 \(\symbfit{A}\in V\)。证明：若 \(\symbfit{A}\) 可对角化，则 \(\varphi\) 也可对角化。
+
+\textbf{证明}\enspace 设 \(\symbfit{P}\) 为 \(n\) 阶可逆矩阵，使得 
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit\Lambda=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},
+\]
+则 \(\symbfit{P}'\symbfit{A}'(\symbfit{P}')^{-1}=\symbfit\Lambda\)，即 \(\symbfit{A}'\) 也可对角化。设
+\[
+\symbfit{P}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n),\quad (\,\symbfit{P}'\,)^{-1}=(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_n)
+\]
+分别为两个矩阵的列分块，则
+\[
+\symbfit{A}\symbfit{\alpha}_i=\lambda_i\symbfit{\alpha}_i,\quad \symbfit{A}'\symbfit{\beta}_j=\lambda_j\symbfit{\beta}_j,\quad 1\le i,j\le n,
+\]
+且 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n\) 线性无关，\(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_n\) 线性无关。由第 3 章的解答题 3 可知，\(\{\symbfit{\alpha}_i\symbfit{\beta}_j',\,1\le i,j\le n\}\) 是 \(V\) 中 \(n^2\) 个线性无关的矩阵。注意到
+\[
+\varphi(\symbfit{\alpha}_i\symbfit{\beta}_j')=\symbfit{A}\symbfit{\alpha}_i\symbfit{\beta}_j'-\symbfit{\alpha}_i\symbfit{\beta}_j'\symbfit{A}=(\symbfit{A}\symbfit{\alpha}_i)\symbfit{\beta}_j'-\symbfit{\alpha}_i(\symbfit{A}'\symbfit{\beta}_j)'=(\lambda_i-\lambda_j)\symbfit{\alpha}_i\symbfit{\beta}_j',
+\]
+故 \(\varphi\) 有 \(n^2\) 个线性无关的特征向量，从而可对角化。\(\mdlgwhtsquare\)
+
+\ItemHeading{2. 有 \(n\) 个不同的特征值}
+由于属于不同特征值的特征向量线性无关，故若 \(\symbfit{A}\) 有 \(n\) 个不同的特征值，则 \(\symbfit{A}\) 必有 \(n\) 个线性无关的特征向量，从而可对角化。请注意 \(\symbfit{A}\) 有 \(n\) 个不同的特征值只是可对角化的充分条件，而并非必要条件。不过在做题的过程中，这个判定方法还是很有用的，比如在\hyperref[ex:6.34]{例 6.34} 中，当 \(0<s\ll1\) 或 \(s\gg0\) 时，\(n\) 阶矩阵 \(\symbfit{A}(s)\) 有 \(n\) 个不同的特征值，从而可对角化。我们再来看下面几道典型的例题。
+
+\BookEntry{例 6.59}{ex:6.59}设 \(\symbfit{A}\) 是实二阶矩阵且 \(|\symbfit{A}|<0\)，求证：\(\symbfit{A}\) 实相似于对角矩阵。
+
+\textbf{证明}\enspace 设
+\[
+\symbfit{A}=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\]
+由 \(|\symbfit{A}|<0\) 可得 \(ad-bc<0\)。又 \(\symbfit{A}\) 的特征多项式
+\[
+|\lambda\symbfit{I}_2-\symbfit{A}|=\lambda^2-(a+d)\lambda+(ad-bc),
+\]
+上述关于 \(\lambda\) 的二次方程其判别式大于零，从而 \(\symbfit{A}\) 有两个不相等的实特征值，因此 \(\symbfit{A}\) 实相似于对角矩阵。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 332 / 原印 322
+\BookEntry{例 6.60}{ex:6.60}设 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 都是 \(n\) 阶矩阵，\(\symbfit{A},\symbfit{B}\) 各有 \(n\) 个不同的特征值，又 \(f(\lambda)\) 是 \(\symbfit{A}\) 的特征多项式，且 \(f(\symbfit{B})\) 是可逆矩阵。求证：矩阵
+\[
+\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}
+\]
+相似于对角矩阵。
+
+\textbf{证明}\enspace 任取 \(\symbfit{B}\) 的一个特征值 \(\mu_0\)，则 \(f(\mu_0)\) 是 \(f(\symbfit{B})\) 的特征值。由于 \(f(\symbfit{B})\) 可逆，故 \(f(\symbfit{B})\) 的特征值非零，从而 \(f(\mu_0)\ne0\)，即 \(\mu_0\) 不是 \(\symbfit{A}\) 的特征值，于是 \(\symbfit{A}\) 和 \(\symbfit{B}\) 的特征值互不相同。注意到
+\[
+|\lambda\symbfit{I}_{2n}-\symbfit{M}|=\begin{vmatrix}\lambda\symbfit{I}_n-\symbfit{A}&-\symbfit{C}\\\symbfit{O}&\lambda\symbfit{I}_n-\symbfit{B}\end{vmatrix}
+=|\lambda\symbfit{I}_n-\symbfit{A}||\lambda\symbfit{I}_n-\symbfit{B}|,
+\]
+故矩阵 \(\symbfit{M}\) 有 \(2n\) 个不同的特征值，从而相似于对角矩阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.61}{ex:6.61}设 \(n\) 阶矩阵 \(\symbfit{A},\symbfit{B}\) 有相同的特征值，且这 \(n\) 个特征值互不相等。求证：存在 \(n\) 阶矩阵 \(\symbfit{P},\symbfit{Q}\)，使得 \(\symbfit{A}=\symbfit{P}\symbfit{Q}\)，\(\symbfit{B}=\symbfit{Q}\symbfit{P}\)。
+
+\textbf{证明}\enspace 由假设以及\hyperref[ex:6.46]{例 6.46} 可知，矩阵 \(\symbfit{A},\symbfit{B}\) 相似于同一个对角矩阵，因此 \(\symbfit{A}\) 和 \(\symbfit{B}\) 相似。不妨设 \(\symbfit{B}=\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)，令 \(\symbfit{Q}=\symbfit{P}^{-1}\symbfit{A}\)，则 \(\symbfit{P}\symbfit{Q}=\symbfit{A}\)，\(\symbfit{Q}\symbfit{P}=\symbfit{B}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.62}{ex:6.62}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶矩阵，\(\symbfit{A}\) 有 \(n\) 个不同的特征值，并且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：\(\symbfit{B}\) 相似于对角矩阵。
+
+\textbf{证法 1（几何方法）}\enspace 因为 \(\symbfit{A}\) 有 \(n\) 个不同的特征值，故 \(\symbfit{A}\) 可对角化。令 \(V\) 是 \(n\) 维复列向量空间，将 \(\symbfit{A},\symbfit{B}\) 看成是 \(V\) 上的线性变换。又设 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，对应的特征向量为 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n\)，则 \(\lambda_i\) 的特征子空间 \(V_i=L(\symbfit{\alpha}_i)\)（\(1\le i\le n\)），且
+\[
+V=V_1\oplus V_2\oplus\cdots\oplus V_n.
+\]
+注意到 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，故由\hyperref[ex:6.35]{例 6.35} 可知，\(\symbfit{A}\) 的特征子空间 \(V_i\) 是 \(\symbfit{B}\) 的不变子空间。将 \(\symbfit{B}\) 限制在 \(V_i\) 上，这是一维线性空间 \(V_i\) 上的线性变换，从而只能是纯量变换，即存在 \(\mu_i\)，使得 \(\symbfit{B}\symbfit{\alpha}_i=\mu_i\symbfit{\alpha}_i\)（\(1\le i\le n\)），于是 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n\) 也是 \(\symbfit{B}\) 的特征向量。因此，\(\symbfit{B}\) 有 \(n\) 个线性无关的特征向量，从而 \(\symbfit{B}\) 可对角化。事实上，我们得到了一个更强的结果：\(\symbfit{A}\) 和 \(\symbfit{B}\) 可同时对角化，即存在可逆矩阵 \(\symbfit{P}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\) 和 \(\symbfit{P}^{-1}\symbfit{B}\symbfit{P}=\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\}\) 都是对角矩阵。
+
+\textbf{证法 2（代数方法）}\enspace 因为 \(\symbfit{A}\) 有 \(n\) 个不同的特征值，故 \(\symbfit{A}\) 可对角化，即存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\)。注意到问题的条件和结论在同
+%% 来源：PDF 333 / 原印 323
+时相似变换：\(\symbfit{A}\mapsto \symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)，\(\symbfit{B}\mapsto \symbfit{P}^{-1}\symbfit{B}\symbfit{P}\) 下保持不变，故不妨从一开始就假设 \(\symbfit{A}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\) 为对角矩阵。设 \(\symbfit{B}=(b_{ij})\)，则
+\[
+\symbfit{A}\symbfit{B}=\begin{pmatrix}
+\lambda_1b_{11}&\lambda_1b_{12}&\cdots&\lambda_1b_{1n}\\
+\lambda_2b_{21}&\lambda_2b_{22}&\cdots&\lambda_2b_{2n}\\
+\vdots&\vdots&&\vdots\\
+\lambda_nb_{n1}&\lambda_nb_{n2}&\cdots&\lambda_nb_{nn}
+\end{pmatrix}
+=\begin{pmatrix}
+\lambda_1b_{11}&\lambda_2b_{12}&\cdots&\lambda_nb_{1n}\\
+\lambda_1b_{21}&\lambda_2b_{22}&\cdots&\lambda_nb_{2n}\\
+\vdots&\vdots&&\vdots\\
+\lambda_1b_{n1}&\lambda_2b_{n2}&\cdots&\lambda_nb_{nn}
+\end{pmatrix}=\symbfit{B}\symbfit{A},
+\]
+比较元素可得 \(\lambda_ib_{ij}=\lambda_jb_{ij}\)。注意到 \(\lambda_1,\lambda_2,\dots,\lambda_n\) 互不相同，故 \(b_{ij}=0\)（\(i\ne j\)），即 \(\symbfit{B}\) 为对角矩阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.63}{ex:6.63}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶矩阵，\(\symbfit{A}\) 有 \(n\) 个不同的特征值，并且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：存在次数不超过 \(n-1\) 的多项式 \(f(x)\)，使得 \(\symbfit{B}=f(\symbfit{A})\)。
+
+\textbf{证明}\enspace 由上题可知 \(\symbfit{A}\) 和 \(\symbfit{B}\) 可以同时对角化，即存在可逆矩阵 \(\symbfit{P}\)，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\quad
+\symbfit{P}^{-1}\symbfit{B}\symbfit{P}=\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\},
+\]
+其中 \(\lambda_i,\mu_i\) 分别是 \(\symbfit{A},\symbfit{B}\) 的特征值。因为 \(\lambda_i\) 互不相同，故由\hyperref[ex:4.11]{例 4.11}（Lagrange 插值定理）可知，存在次数不超过 \(n-1\) 的多项式 \(f(x)\)，使得 \(f(\lambda_i)=\mu_i\)（\(1\le i\le n\)）。于是
+\[
+\symbfit{P}^{-1}\symbfit{B}\symbfit{P}=\operatorname{diag}\{f(\lambda_1),f(\lambda_2),\dots,f(\lambda_n)\}=f(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\symbfit{P}^{-1}f(\symbfit{A})\symbfit{P},
+\]
+从而 \(\symbfit{B}=f(\symbfit{A})\)。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 若 \(\symbfit{A}\) 可对角化，则对任意的多项式 \(f(x)\)，\(f(\symbfit{A})\) 也可对角化。事实上，设 \(\symbfit{P}\) 为可逆矩阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\) 为对角矩阵，则 \(\symbfit{P}^{-1}f(\symbfit{A})\symbfit{P}=f(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\operatorname{diag}\{f(\lambda_1),f(\lambda_2),\dots,f(\lambda_n)\}\) 也为对角矩阵。这一结论提醒我们：在处理可对角化问题时，如能将矩阵写成可对角化矩阵的多项式，则往往讨论起来更加方便。我们来看如下几个例子。
+
+\BookEntry{例 6.64}{ex:6.64}设 \(\symbfit{A}\) 是 \(n\) 阶复矩阵且有 \(n\) 个不同的特征值，求证：\(n\) 阶复矩阵 \(\symbfit{B}\) 可对角化的充要条件是存在次数不超过 \(n-1\) 的多项式 \(f(x)\)，使得 \(\symbfit{B}\) 相似于 \(f(\symbfit{A})\)。
+
+\textbf{证明}\enspace 先证充分性。由于 \(\symbfit{A}\) 有 \(n\) 个不同的特征值，故 \(\symbfit{A}\) 可对角化，从而 \(f(\symbfit{A})\) 也可对角化，又 \(\symbfit{B}\) 相似于 \(f(\symbfit{A})\)，于是 \(\symbfit{B}\) 也可对角化。再证必要性。设 \(\symbfit{P},\symbfit{Q}\) 为可逆矩阵，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\quad
+\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}=\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\},
+\]
+
+%% 来源：PDF 334 / 原印 324
+其中 \(\lambda_i,\mu_i\) 分别是 \(\symbfit{A},\symbfit{B}\) 的特征值。因为 \(\lambda_i\) 互不相同，故由\hyperref[ex:4.11]{例 4.11}（Lagrange 插值定理）可知，存在次数不超过 \(n-1\) 的多项式 \(f(x)\)，使得 \(f(\lambda_i)=\mu_i\)（\(1\le i\le n\)）。于是
+\[
+\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}=\operatorname{diag}\{f(\lambda_1),f(\lambda_2),\dots,f(\lambda_n)\}
+=f(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\symbfit{P}^{-1}f(\symbfit{A})\symbfit{P},
+\]
+即有 \(\symbfit{B}=(\symbfit{P}\symbfit{Q}^{-1})^{-1}f(\symbfit{A})(\symbfit{P}\symbfit{Q}^{-1})\)，从而 \(\symbfit{B}\) 相似于 \(f(\symbfit{A})\)。\(\mdlgwhtsquare\)
+
+下面的推论是\hyperref[ex:6.55]{例 6.55} 的推广。
+
+\textbf{推论}\enspace \(n\) 阶复方阵 \(\symbfit{B}\) 可对角化的充要条件是 \(\symbfit{B}\) 相似于某个循环矩阵。
+
+\textbf{证明}\enspace 设 \(\symbfit{J}=\begin{pmatrix}\symbfit{O}&\symbfit{I}_{n-1}\\1&\symbfit{O}\end{pmatrix}\)，经简单计算可得 \(|\lambda\symbfit{I}_n-\symbfit{J}|=\lambda^n-1\)，于是 \(\symbfit{J}\) 有 \(n\) 个不同的特征值。对任一循环矩阵 \(\symbfit{C}\)，由\hyperref[ex:2.14]{例 2.14} 可知，存在次数不超过 \(n-1\) 的多项式 \(f(x)\)，使得 \(\symbfit{C}=f(\symbfit{J})\)，故由例 6.64 即得本推论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.56}{w-repeat-6-56-2}设 \(n\) 阶复矩阵 \(\symbfit{A}\) 可对角化，证明：矩阵 \(\begin{pmatrix}\symbfit{A}&\symbfit{A}^2\\\symbfit{A}^2&\symbfit{A}\end{pmatrix}\) 也可对角化。
+
+\textbf{证法 2}\enspace 容易验证 \(\begin{pmatrix}\symbfit{I}_n&\symbfit{I}_n\\\symbfit{I}_n&-\symbfit{I}_n\end{pmatrix}\) 的逆矩阵为 \(\dfrac12\begin{pmatrix}\symbfit{I}_n&\symbfit{I}_n\\\symbfit{I}_n&-\symbfit{I}_n\end{pmatrix}\)。考虑如下相似变换：
+\[
+\frac12\begin{pmatrix}\symbfit{I}_n&\symbfit{I}_n\\\symbfit{I}_n&-\symbfit{I}_n\end{pmatrix}
+\begin{pmatrix}\symbfit{A}&\symbfit{A}^2\\\symbfit{A}^2&\symbfit{A}\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_n&\symbfit{I}_n\\\symbfit{I}_n&-\symbfit{I}_n\end{pmatrix}
+=\begin{pmatrix}\symbfit{A}+\symbfit{A}^2&\symbfit{O}\\\symbfit{O}&\symbfit{A}-\symbfit{A}^2\end{pmatrix}.
+\]
+显然 \(\symbfit{A}+\symbfit{A}^2,\,\symbfit{A}-\symbfit{A}^2\) 作为 \(\symbfit{A}\) 的多项式也可对角化，故原矩阵可对角化。具体地，设 \(\symbfit{P}\) 为可逆矩阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit\Lambda\) 为对角矩阵，则
+\[
+\begin{pmatrix}\symbfit{P}^{-1}&\symbfit{O}\\\symbfit{O}&\symbfit{P}^{-1}\end{pmatrix}
+\begin{pmatrix}\symbfit{A}+\symbfit{A}^2&\symbfit{O}\\\symbfit{O}&\symbfit{A}-\symbfit{A}^2\end{pmatrix}
+\begin{pmatrix}\symbfit{P}&\symbfit{O}\\\symbfit{O}&\symbfit{P}\end{pmatrix}
+=\begin{pmatrix}\symbfit\Lambda+\symbfit\Lambda^2&\symbfit{O}\\\symbfit{O}&\symbfit\Lambda-\symbfit\Lambda^2\end{pmatrix}
+\]
+为对角矩阵，因此原矩阵可对角化。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.65}{ex:6.65}设 \(a,b,c\) 为复数且 \(bc\ne0\)，证明下列 \(n\) 阶矩阵 \(\symbfit{A}\) 可对角化：
+\[
+\symbfit{A}=\begin{pmatrix}
+a&b&&&&\\
+c&a&b&&&\\
+&c&a&b&&\\
+&&\ddots&\ddots&\ddots&\\
+&&&c&a&b\\
+&&&&c&a
+\end{pmatrix}.
+\]
+
+%% 来源：PDF 335 / 原印 325
+\WhiteErrataSource{335}%
+\textbf{证明}\enspace 我们先来计算 \(\symbfit{A}\) 的特征多项式 \(|\lambda\symbfit{I}_n-\symbfit{A}|\)。设 \(x_1,x_2\) 是二次方程 \(x^2-(\lambda-a)x+bc=0\) 的两个根，则由\hyperref[ex:1.14]{例 1.14} 可得
+\[
+|\lambda\symbfit{I}_n-\symbfit{A}|=\frac{x_1^{n+1}-x_2^{n+1}}{x_1-x_2}.
+\]
+右端按多项式 \(\sum_{j=0}^n x_1^{n-j}x_2^j\) 理解。当 \(x_1=x_2\) 时，它等于 \((n+1)x_1^n\ne0\)，因为 \(x_1x_2=bc\ne0\)。因此求特征值只需考虑 \(x_1\ne x_2\) 且 \(x_1^{n+1}=x_2^{n+1}\) 的情形。下列选取给出 \(n\) 个不同的特征值。令 \(\omega=\cos\dfrac{2\pi}{n+1}+\mathrm i\sin\dfrac{2\pi}{n+1}\) 为 1 的 \(n+1\) 次方根，则由 \(x_1^{n+1}=x_2^{n+1}\) 可得 \(x_1=x_2\omega^k\)（\(1\le k\le n\)）。由 Vieta 定理可得 \(x_1x_2=bc\)，在选定 \(bc\) 的某一平方根 \(\sqrt{bc}\) 之后，可解出
+\[
+\begin{aligned}
+x_1&=\sqrt{bc}\left(\cos\frac{k\pi}{n+1}+\mathrm i\sin\frac{k\pi}{n+1}\right),\\
+x_2&=\sqrt{bc}\left(\cos\frac{k\pi}{n+1}-\mathrm i\sin\frac{k\pi}{n+1}\right),\quad 1\le k\le n.
+\end{aligned}
+\]
+再次由 Vieta 定理可得 \(\lambda-a=x_1+x_2=2\sqrt{bc}\cos\dfrac{k\pi}{n+1}\)，即
+\[
+\lambda=a+2\sqrt{bc}\cos\frac{k\pi}{n+1},\quad 1\le k\le n.
+\]
+容易验证上述 \(n\) 个数的确是 \(\symbfit{A}\) 的 \(n\) 个不同的特征值，从而 \(\symbfit{A}\) 可对角化。\(\mdlgwhtsquare\)
+
+\ItemHeading{3. 全空间等于特征子空间的直和}
+矩阵或线性变换可对角化当且仅当全空间等于特征子空间的直和这一判定准则，不仅给了我们很多几何想象的空间（如\hyperref[w-repeat-6-ex-4-52]{例 4.52} 的证法 2），而且与矩阵或线性变换适合的多项式密切相关（如\hyperref[ex:6.66]{例 6.66}）。我们来看以下几道典型的例题。
+
+\BookEntry{例 6.66}{ex:6.66}设 \(n\) 阶矩阵 \(\symbfit{A}\) 适合首一多项式 \(g(x)\)，并且 \(g(x)\) 在复数域中无重根，证明：\(\symbfit{A}\) 可对角化。
+
+\textbf{证明}\enspace 设 \(g(x)=(x-a_1)(x-a_2)\cdots(x-a_m)\) 是复数域上的因式分解，其中 \(a_1,a_2,\dots,\allowbreak a_m\) 是互异的复数。我们先来证明：
+\begin{equation}\label{w-eq-6-5}
+\mathbb C^n=\operatorname{Ker}(\symbfit{A}-a_1\symbfit{I}_n)\oplus\operatorname{Ker}(\symbfit{A}-a_2\symbfit{I}_n)\oplus\cdots\oplus\operatorname{Ker}(\symbfit{A}-a_m\symbfit{I}_n).
+\end{equation}
+设 \(g_i(x)=\displaystyle\prod_{j\ne i}(x-a_j)\)，则 \((g_1(x),g_2(x),\dots,g_m(x))=1\)，故存在 \(u_i(x)\)（\(1\le i\le m\)），使得
+\[
+g_1(x)u_1(x)+g_2(x)u_2(x)+\cdots+g_m(x)u_m(x)=1.
+\]
+代入 \(x=\symbfit{A}\)，可得恒等式
+\begin{equation}\label{w-eq-6-6}
+g_1(\symbfit{A})u_1(\symbfit{A})+g_2(\symbfit{A})u_2(\symbfit{A})+\cdots+g_m(\symbfit{A})u_m(\symbfit{A})=\symbfit{I}_n.
+\end{equation}
+
+%% 来源：PDF 336 / 原印 326
+对任一 \(\symbfit{\alpha}\in\mathbb C^n\)，由上式可知 \(\symbfit{\alpha}=\displaystyle\sum_{i=1}^m g_i(\symbfit{A})u_i(\symbfit{A})\symbfit{\alpha}\)。注意到
+\[
+(\symbfit{A}-a_i\symbfit{I}_n)g_i(\symbfit{A})u_i(\symbfit{A})\symbfit{\alpha}
+=g(\symbfit{A})u_i(\symbfit{A})\symbfit{\alpha}=\symbf{0},
+\]
+故 \(g_i(\symbfit{A})u_i(\symbfit{A})\symbfit{\alpha}\in\operatorname{Ker}(\symbfit{A}-a_i\symbfit{I}_n)\)，于是
+\begin{equation}\label{w-eq-6-7}
+\mathbb C^n=\operatorname{Ker}(\symbfit{A}-a_1\symbfit{I}_n)+\operatorname{Ker}(\symbfit{A}-a_2\symbfit{I}_n)+\cdots+\operatorname{Ker}(\symbfit{A}-a_m\symbfit{I}_n).
+\end{equation}
+任取 \(\symbfit{\alpha}\in\operatorname{Ker}(\symbfit{A}-a_1\symbfit{I}_n)\cap(\operatorname{Ker}(\symbfit{A}-a_2\symbfit{I}_n)+\cdots+\operatorname{Ker}(\symbfit{A}-a_m\symbfit{I}_n))\)，则 \(\symbfit{\alpha}=\symbfit{\alpha}_2+\cdots+\symbfit{\alpha}_m\)，其中 \(\symbfit{\alpha}_i\in\operatorname{Ker}(\symbfit{A}-a_i\symbfit{I}_n)\)（\(i\ge2\)）。由 \eqref{w-eq-6-6} 式可知
+\[
+\symbfit{\alpha}=u_1(\symbfit{A})g_1(\symbfit{A})(\symbfit{\alpha}_2+\cdots+\symbfit{\alpha}_m)+u_2(\symbfit{A})g_2(\symbfit{A})\symbfit{\alpha}+\cdots+u_m(\symbfit{A})g_m(\symbfit{A})\symbfit{\alpha}=\symbf{0}.
+\]
+注意到下指标可任意选，故 \eqref{w-eq-6-7} 式是直和。
+
+由于 \(\symbfit{A}\) 适合 \(g(x)\)，故 \(\symbfit{A}\) 的特征值也适合 \(g(x)\)，从而只可能是 \(a_1,a_2,\dots,a_m\) 中的一部分。在 \eqref{w-eq-6-5} 式中剔除等于零的直和分量，这就证明了全空间等于特征子空间的直和，从而 \(\symbfit{A}\) 可对角化。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.67}{ex:6.67}求证：
+
+(1) 若 \(n\) 阶矩阵 \(\symbfit{A}\) 适合 \(\symbfit{A}^2=\symbfit{I}_n\)，则 \(\symbfit{A}\) 必可对角化；
+
+(2) 若 \(n\) 阶矩阵 \(\symbfit{A}\) 适合 \(\symbfit{A}^2=\symbfit{A}\)，则 \(\symbfit{A}\) 必可对角化。
+
+\textbf{证明}\enspace 对合矩阵 \(\symbfit{A}\) 适合多项式 \(x^2-1\)，幂等矩阵 \(\symbfit{A}\) 适合多项式 \(x^2-x\)，它们都在复数域中无重根，故由\hyperref[ex:6.66]{例 6.66} 即得结论。\(\mdlgwhtsquare\)
+
+在\hyperref[ex:6.14]{例 6.14} 中，\(M_n(\mathbb F)\) 上的线性变换 \(\eta\) 满足 \(\eta^2=I_V\)，故 \(\eta\) 可对角化。
+
+\BookEntry{例 4.52}{w-repeat-6-ex-4-52}设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，\(\varphi\) 在 \(V\) 的一组基下的表示矩阵为对角矩阵且主对角线上的元素互不相同，求 \(\varphi\) 的所有不变子空间。
+
+\textbf{证法 2}\enspace 设线性变换 \(\varphi\) 在 \(V\) 的一组基 \(\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}\) 下的表示矩阵是对角矩阵 \(\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\)，且 \(\lambda_i\) 互不相同，因此 \(\varphi\) 可对角化，\(\varphi\) 有 \(n\) 个不同的特征值 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，且 \(\varphi(\symbfit{e}_i)=\lambda_i\symbfit{e}_i\)（\(1\le i\le n\)）。此时，特征值 \(\lambda_i\) 的特征子空间 \(V_i=L(\symbfit{e}_i)\)，并且 \(V=V_1\oplus V_2\oplus\cdots\oplus V_n\)。
+
+任取 \(\varphi\) 的非零不变子空间 \(U\) 以及 \(U\) 的一组基，并将这组基扩张为 \(V\) 的一组基，则 \(\varphi\) 在这组基下的表示矩阵是分块上三角矩阵 \(\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\)，其中 \(\symbfit{A}\) 是 \(\varphi|_U\) 的表示矩阵，不妨设为 \(r\) 阶矩阵。考虑到
+\[
+|\lambda I_V-\varphi|=|\lambda\symbfit{I}-\symbfit{A}||\lambda\symbfit{I}-\symbfit{B}|=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n),
+\]
+故 \(\symbfit{A}\) 或 \(\varphi|_U\) 有 \(r\) 个不同的特征值，设为 \(\lambda_{i_1},\lambda_{i_2},\dots,\lambda_{i_r}\)。考虑 \(\varphi|_U\) 关于特征值 \(\lambda_{i_j}\) 的特征子空间 \(U_{i_j}=\{\symbfit{u}\in U\mid \varphi(\symbfit{u})=\lambda_{i_j}\symbfit{u}\}\)，由于 \(U_{i_j}=U\cap V_{i_j}\) 且 \(\dim V_{i_j}=1\)，故
+%% 来源：PDF 337 / 原印 327
+只能是 \(U_{i_j}=V_{i_j}=L(\symbfit{e}_{i_j})\)（\(1\le j\le r\)）。因为 \(\varphi|_U\) 有 \(r\) 个不同的特征值，所以 \(\varphi|_U\) 可对角化，于是
+\[
+U=U_{i_1}\oplus U_{i_2}\oplus\cdots\oplus U_{i_r}=L(\symbfit{e}_{i_1},\symbfit{e}_{i_2},\dots,\symbfit{e}_{i_r}).\quad\mdlgwhtsquare
+\]
+
+\ItemHeading{4. 有完全的特征向量系}
+矩阵或线性变换有完全的特征向量系，即任一特征值的代数重数等于其几何重数，也就是特征值与线性无关的特征向量完全一一对应。无论从计算的层面上看（如\hyperref[ex:6.51]{例 6.51} 和\hyperref[ex:6.52]{例 6.52}），还是从证明的层面上看，这都是一个十分实用的判定可对角化的方法。下面我们来看几道典型的例题。
+
+\BookEntry{例 6.68}{ex:6.68}若矩阵 \(\symbfit{A},\symbfit{B}\) 有完全的特征向量系，求证：\(\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 也有完全的特征向量系。
+
+\textbf{证明}\enspace 因为 \(\symbfit{A},\symbfit{B}\) 有完全的特征向量系，故相似于对角矩阵。设 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 和 \(\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}\) 是对角矩阵，则
+\[
+\begin{pmatrix}\symbfit{P}&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}^{-1}
+\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}
+\begin{pmatrix}\symbfit{P}&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}
+=\begin{pmatrix}\symbfit{P}^{-1}\symbfit{A}\symbfit{P}&\symbfit{O}\\\symbfit{O}&\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}\end{pmatrix}
+\]
+是对角矩阵。因此 \(\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 有完全的特征向量系。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.69}{ex:6.69}设 \(n\) 阶矩阵 \(\symbfit{A}=\begin{pmatrix}\symbfit{I}_r&\symbfit{B}\\\symbfit{O}&-\symbfit{I}_{n-r}\end{pmatrix}\)，求证：\(\symbfit{A}\) 可对角化。
+
+\textbf{证法 1}\enspace 显然 \(\symbfit{A}\) 有特征值 \(1\)（\(r\) 重）与 \(-1\)（\(n-r\) 重）。注意到矩阵 \(\symbfit{I}_n-\symbfit{A}=\begin{pmatrix}\symbfit{O}&-\symbfit{B}\\\symbfit{O}&2\symbfit{I}_{n-r}\end{pmatrix}\) 的秩等于 \(n-r\)，因此特征值 1 的几何重数等于 \(n-\mathrm r(\symbfit{I}_n-\symbfit{A})=r\)，与其代数重数相等。同理可证特征值 \(-1\) 的几何重数为 \(n-r\)，与其代数重数相同。因此 \(\symbfit{A}\) 可对角化，且相似于对角矩阵 \(\operatorname{diag}\{\symbfit{I}_r,-\symbfit{I}_{n-r}\}\)。
+
+\textbf{证法 2}\enspace 容易算出 \(\symbfit{A}^2=\symbfit{I}_n\)，由\hyperref[ex:6.67]{例 6.67} (1) 可知 \(\symbfit{A}\) 可对角化。
+
+\textbf{证法 3}\enspace 由
+\[
+\begin{pmatrix}\symbfit{I}_r&\frac12\symbfit{B}\\\symbfit{O}&\symbfit{I}_{n-r}\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_r&\symbfit{B}\\\symbfit{O}&-\symbfit{I}_{n-r}\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_r&-\frac12\symbfit{B}\\\symbfit{O}&\symbfit{I}_{n-r}\end{pmatrix}
+=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&-\symbfit{I}_{n-r}\end{pmatrix}
+\]
+即得。\(\mdlgwhtsquare\)
+
+以下是 \S~6.2 的 4 道例题，在那里已经计算出了矩阵的全体特征值，只要再计算特征值的几何重数，即可得到矩阵可对角化的充要条件。我们把结论罗列如下，请读者自行验证细节。
+
+%% 来源：PDF 338 / 原印 328
+\begin{itemize}
+\item \textbf{\hyperref[ex:6.6]{例 6.6}}：\(\symbfit{A}\) 可对角化的充要条件是 \(a=b=0\) 或 \(ab\ne0\)。
+\item \textbf{\hyperref[ex:6.20]{例 6.20}}：\(\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'\) 可对角化。
+\item \textbf{\hyperref[ex:6.21]{例 6.21}}：\(\symbfit{A}\symbfit{\alpha}\symbfit{\beta}'\) 可对角化的充要条件是 \(\symbfit{\beta}'\symbfit{A}\symbfit{\alpha}\ne0\) 或 \(\symbfit{A}\symbfit{\alpha}\symbfit{\beta}'=\symbfit{O}\)。
+\item \textbf{\hyperref[ex:6.22]{例 6.22}}：若 \(a_i\) 全部为零，则特征值 \(-1\) 和 \(n-1\) 都有完全的特征向量系。若 \(\displaystyle\sum_{i=1}^n a_i^2=n\)，利用秩的降阶公式可得特征值 \(-1\) 和 \(n-1\) 都有完全的特征向量系。在剩余情况，利用秩的降阶公式可得 3 个特征值都有完全的特征向量系。因此，\(\symbfit{A}\) 可对角化。事实上，即使去掉 \(a_1+a_2+\cdots+a_n=0\) 的条件，也可以计算出 \(\symbfit{A}\) 的全体特征值的代数重数和几何重数，从而得到 \(\symbfit{A}\) 可对角化。这一结论的深层次背景是：\(\symbfit{A}\) 是实对称矩阵，从而可正交对角化。这也是第 7 个可对角化判定准则的出发点，我们将在 \S~9.7 详细阐述。
+\end{itemize}
+
+\hyperref[ex:6.70]{下面这道例题}是\hyperref[ex:6.60]{例 6.60} 和例 6.69 的推广。
+
+\BookEntry{例 6.70}{ex:6.70}设 \(m\) 阶矩阵 \(\symbfit{A}\) 与 \(n\) 阶矩阵 \(\symbfit{B}\) 没有公共的特征值，且 \(\symbfit{A},\symbfit{B}\) 均可对角化，又 \(\symbfit{C}\) 为 \(m\times n\) 矩阵，求证：\(\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 也可对角化。
+
+\textbf{证明}\enspace 任取 \(\symbfit{A}\) 的特征值 \(\lambda_0\)，记其代数重数为 \(m_A(\lambda_0)\)，几何重数为 \(t_A(\lambda_0)\)。首先注意到 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值，故 \(\lambda_0\) 不是 \(\symbfit{B}\) 的特征值，又 \(|\lambda\symbfit{I}-\symbfit{M}|=|\lambda\symbfit{I}-\symbfit{A}||\lambda\symbfit{I}-\symbfit{B}|\)，从而 \(m_M(\lambda_0)=m_A(\lambda_0)\)。由于 \(\lambda_0\symbfit{I}-\symbfit{B}\) 是非异阵，故有如下分块矩阵的初等变换：
+\[
+\lambda_0\symbfit{I}-\symbfit{M}=\begin{pmatrix}\lambda_0\symbfit{I}-\symbfit{A}&-\symbfit{C}\\\symbfit{O}&\lambda_0\symbfit{I}-\symbfit{B}\end{pmatrix}
+\to\begin{pmatrix}\lambda_0\symbfit{I}-\symbfit{A}&\symbfit{O}\\\symbfit{O}&\lambda_0\symbfit{I}-\symbfit{B}\end{pmatrix}.
+\]
+因为矩阵的秩在分块初等变换下不变，故由矩阵秩的等式可得
+\[
+\mathrm r(\lambda_0\symbfit{I}-\symbfit{M})=\mathrm r(\lambda_0\symbfit{I}-\symbfit{A})+\mathrm r(\lambda_0\symbfit{I}-\symbfit{B})=\mathrm r(\lambda_0\symbfit{I}-\symbfit{A})+n,
+\]
+于是 \(t_M(\lambda_0)=(m+n)-\mathrm r(\lambda_0\symbfit{I}-\symbfit{M})=m-\mathrm r(\lambda_0\symbfit{I}-\symbfit{A})=t_A(\lambda_0)\)。因为 \(\symbfit{A}\) 可对角化，所以 \(\symbfit{A}\) 有完全的特征向量系，从而 \(m_A(\lambda_0)=t_A(\lambda_0)\)，于是 \(m_M(\lambda_0)=t_M(\lambda_0)\)。同理可证，对 \(\symbfit{B}\) 的任一特征值 \(\mu_0\)，成立 \(m_M(\mu_0)=t_M(\mu_0)\)。因此 \(\symbfit{M}\) 有完全的特征向量系，从而可对角化。\(\mdlgwhtsquare\)
+
+在某种意义下，\hyperref[ex:6.71]{例 6.71} 可以看成是例 6.70 的逆命题。
+
+%% 来源：PDF 339 / 原印 329
+\WhiteErrataSource{339}%
+\BookEntry{例 6.71}{ex:6.71}设 \(\symbfit{A}\) 为 \(m\) 阶矩阵，\(\symbfit{B}\) 为 \(n\) 阶矩阵，\(\symbfit{C}\) 为 \(m\times n\) 矩阵，\(\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\)，求证：若 \(\symbfit{M}\) 可对角化，则 \(\symbfit{A},\symbfit{B}\) 均可对角化。
+
+\textbf{证明}\enspace 任取 \(\symbfit{M}\) 的特征值 \(\lambda_0\)，并采用与\hyperref[ex:6.70]{例 6.70} 的证明相同的记号。由 \(|\lambda\symbfit{I}-\symbfit{M}|=|\lambda\symbfit{I}-\symbfit{A}||\lambda\symbfit{I}-\symbfit{B}|\) 可得 \(m_M(\lambda_0)=m_A(\lambda_0)+m_B(\lambda_0)\)。考虑如下分块矩阵：
+\[
+\lambda_0\symbfit{I}-\symbfit{M}=\begin{pmatrix}\lambda_0\symbfit{I}-\symbfit{A}&-\symbfit{C}\\\symbfit{O}&\lambda_0\symbfit{I}-\symbfit{B}\end{pmatrix},
+\]
+由矩阵秩的不等式（\hyperref[ex:3.62]{例 3.62}）可得
+\[
+\mathrm r(\lambda_0\symbfit{I}-\symbfit{M})\ge \mathrm r(\lambda_0\symbfit{I}-\symbfit{A})+\mathrm r(\lambda_0\symbfit{I}-\symbfit{B}),
+\]
+于是 \(t_M(\lambda_0)=(m+n)-\mathrm r(\lambda_0\symbfit{I}-\symbfit{M})\le(m-\mathrm r(\lambda_0\symbfit{I}-\symbfit{A}))+(n-\mathrm r(\lambda_0\symbfit{I}-\symbfit{B}))=t_A(\lambda_0)+t_B(\lambda_0)\)。由于几何重数总是小于等于代数重数，故有
+\[
+t_M(\lambda_0)\le t_A(\lambda_0)+t_B(\lambda_0)\le m_A(\lambda_0)+m_B(\lambda_0)=m_M(\lambda_0).
+\]
+因为 \(\symbfit{M}\) 可对角化，所以 \(\symbfit{M}\) 有完全的特征向量系，从而 \(t_M(\lambda_0)=m_M(\lambda_0)\)，再由上述不等式可得 \(t_A(\lambda_0)=m_A(\lambda_0)\)，\(t_B(\lambda_0)=m_B(\lambda_0)\)。由 \(\lambda_0\) 的任意性即知，\(\symbfit{A},\symbfit{B}\) 均有完全的特征向量系，从而均可对角化。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 例 6.71 的几何版本是：设 \(\varphi\) 是复线性空间 \(V\) 上的线性变换，\(U\) 是 \(\varphi\)-不变子空间，若 \(\varphi\) 可对角化，则 \(\varphi\) 在不变子空间 \(U\) 上的限制变换 \(\varphi|_U\) 以及 \(\varphi\) 在商空间 \(V/U\) 上的诱导变换 \(\overline{\varphi}\) 均可对角化（参考\hyperref[ex:4.53]{例 4.53}）。
+
+\BookEntry{例 6.72}{ex:6.72}设 \(\symbfit{A}\) 为 \(m\times n\) 矩阵，\(\symbfit{B}\) 为 \(n\times m\) 矩阵，又 \(|\symbfit{B}\symbfit{A}|\ne0\)，求证：\(\symbfit{A}\symbfit{B}\) 可对角化的充要条件是 \(\symbfit{B}\symbfit{A}\) 可对角化。
+
+\textbf{证明}\enspace 由\hyperref[ex:6.19]{例 6.19} 可得 \(|\lambda\symbfit{I}_m-\symbfit{A}\symbfit{B}|=\lambda^{m-n}|\lambda\symbfit{I}_n-\symbfit{B}\symbfit{A}|\)，因此 \(\symbfit{A}\symbfit{B}\) 的特征值为 \(\symbfit{B}\symbfit{A}\) 的特征值以及 0。由于 \(\symbfit{B}\symbfit{A}\) 非异，故其特征值全部非零，从而 0 作为 \(\symbfit{A}\symbfit{B}\) 的特征值，其代数重数为 \(m-n\)。另一方面，我们有
+\[
+n=\mathrm r(\symbfit{B}\symbfit{A})\le\min\{\mathrm r(\symbfit{A}),\mathrm r(\symbfit{B})\}\le\max\{\mathrm r(\symbfit{A}),\mathrm r(\symbfit{B})\}\le\min\{m,n\}=n,
+\]
+从而 \(\mathrm r(\symbfit{A})=\mathrm r(\symbfit{B})=n\)。再由 Sylvester 不等式（\hyperref[ex:3.66]{例 3.66}）可得
+\[
+n=\mathrm r(\symbfit{A})+\mathrm r(\symbfit{B})-n\le\mathrm r(\symbfit{A}\symbfit{B})\le\min\{\mathrm r(\symbfit{A}),\mathrm r(\symbfit{B})\}=n,
+\]
+
+%% 来源：PDF 340 / 原印 330
+从而 \(\mathrm r(\symbfit{A}\symbfit{B})=n\)。当 \(m>n\) 时，特征值 0 的几何重数为 \(m-\mathrm r(\symbfit{A}\symbfit{B})=m-n\)，等于其代数重数。当 \(m=n\) 时，\(\symbfit{A}\symbfit{B}\) 可逆，0 不是其特征值。任取 \(\symbfit{B}\symbfit{A}\) 的特征值 \(\lambda_0\)，它也是 \(\symbfit{A}\symbfit{B}\) 的非零特征值，显然 \(m_{\symbfit{A}\symbfit{B}}(\lambda_0)=m_{\symbfit{B}\symbfit{A}}(\lambda_0)\)。考虑分块矩阵 \(\begin{pmatrix}\symbfit{I}_m&\symbfit{A}\\\symbfit{B}&\lambda_0\symbfit{I}_n\end{pmatrix}\)，由秩的降阶公式（\hyperref[ex:3.73]{例 3.73}）可得
+\[
+m+\mathrm r(\lambda_0\symbfit{I}_n-\symbfit{B}\symbfit{A})=n+\mathrm r\left(\symbfit{I}_m-\frac1{\lambda_0}\symbfit{A}\symbfit{B}\right)=n+\mathrm r(\lambda_0\symbfit{I}_m-\symbfit{A}\symbfit{B}),
+\]
+于是 \(t_{\symbfit{A}\symbfit{B}}(\lambda_0)=m-\mathrm r(\lambda_0\symbfit{I}_m-\symbfit{A}\symbfit{B})=n-\mathrm r(\lambda_0\symbfit{I}_n-\symbfit{B}\symbfit{A})=t_{\symbfit{B}\symbfit{A}}(\lambda_0)\)。由 \(\lambda_0\) 的任意性即知，\(\symbfit{A}\symbfit{B}\) 有完全的特征向量系当且仅当 \(\symbfit{B}\symbfit{A}\) 有完全的特征向量系，从而 \(\symbfit{A}\symbfit{B}\) 可对角化当且仅当 \(\symbfit{B}\symbfit{A}\) 可对角化。\(\mdlgwhtsquare\)
+
+\BookEntry{例 3.94}{w-repeat-6-ex-3-94}设 \(\symbfit{A},\symbfit{B}\) 分别是 \(3\times2,\,2\times3\) 矩阵且满足
+\[
+\symbfit{A}\symbfit{B}=\begin{pmatrix}8&2&-2\\2&5&4\\-2&4&5\end{pmatrix},
+\]
+试求 \(\symbfit{B}\symbfit{A}\)。
+
+\textbf{解法 3}\enspace 经简单的计算可得 \(|\lambda\symbfit{I}_3-\symbfit{A}\symbfit{B}|=\lambda(\lambda-9)^2\)，且特征值 9 的几何重数也等于 2，因此 \(\symbfit{A}\symbfit{B}\) 可对角化。由\hyperref[ex:6.19]{例 6.19} 可得 \(|\lambda\symbfit{I}_2-\symbfit{B}\symbfit{A}|=(\lambda-9)^2\)，从而 \(\symbfit{B}\symbfit{A}\) 的两个特征值都是 9，特别地，\(\symbfit{B}\symbfit{A}\) 是可逆矩阵。因此由\hyperref[ex:6.72]{例 6.72} 可知 \(\symbfit{B}\symbfit{A}\) 也可对角化，于是 \(\symbfit{B}\symbfit{A}\) 相似于 \(9\symbfit{I}_2\)，即存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{B}\symbfit{A}=\symbfit{P}^{-1}(9\symbfit{I}_2)\symbfit{P}=9\symbfit{I}_2\)。\(\mdlgwhtsquare\)
+
+通常我们采用反证法来证明某些矩阵不能对角化，下面是一个典型的例题。
+
+\BookEntry{例 6.73}{ex:6.73}求证：
+
+(1) 若 \(n\) 阶矩阵 \(\symbfit{A}\) 的特征值都是 \(\lambda_0\)，但 \(\symbfit{A}\) 不是纯量矩阵，则 \(\symbfit{A}\) 不可对角化。特别地，非零的幂零矩阵不可对角化。
+
+(2) 若 \(n\) 阶实矩阵 \(\symbfit{A}\) 适合 \(\symbfit{A}^2+\symbfit{A}+\symbfit{I}_n=\symbfit{O}\)，则 \(\symbfit{A}\) 在实数域上不可对角化。
+
+\textbf{证明}\enspace (1) 用反证法，设 \(\symbfit{A}\) 可对角化，则存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit\Lambda\) 为对角矩阵。由假设 \(\symbfit\Lambda\) 的主对角元素全为 \(\lambda_0\)，故 \(\symbfit\Lambda=\lambda_0\symbfit{I}_n\)，于是 \(\symbfit{A}=\symbfit{P}(\lambda_0\symbfit{I}_n)\symbfit{P}^{-1}=\lambda_0\symbfit{I}_n\)，这与假设矛盾。
+
+(2) 用反证法，设 \(\symbfit{A}\) 在实数域上可对角化，则 \(\symbfit{A}\) 的特征值都是实数。因为 \(\symbfit{A}\) 适合多项式 \(x^2+x+1\)，故由\hyperref[ex:6.12]{例 6.12} 可知，\(\symbfit{A}\) 的特征值也适合 \(x^2+x+1\)，从而不可能是实数，矛盾。\(\mdlgwhtsquare\)
+
+\hyperref[ex:6.74]{下面的例题}告诉我们：\hyperref[ex:6.72]{例 6.72} 中的条件 \(|\symbfit{B}\symbfit{A}|\ne0\) 是必要的。
+
+%% 来源：PDF 341 / 原印 331
+\BookEntry{例 6.74}{ex:6.74}设 \(n\)（\(n>1\)）阶矩阵 \(\symbfit{A}\) 的秩为 1，求证：\(\symbfit{A}\) 可对角化的充要条件是 \(\operatorname{tr}(\symbfit{A})\ne0\)。
+
+\textbf{证明}\enspace 由 \(\mathrm r(\symbfit{A})=1\) 可知，存在非零列向量 \(\symbfit{\alpha},\symbfit{\beta}\)，使得 \(\symbfit{A}=\symbfit{\alpha}\symbfit{\beta}'\)，于是由迹的交换性可得 \(\operatorname{tr}(\symbfit{A})=\operatorname{tr}(\symbfit{\alpha}\symbfit{\beta}')=\operatorname{tr}(\symbfit{\beta}'\symbfit{\alpha})=\symbfit{\beta}'\symbfit{\alpha}\)。
+
+\textbf{证法 1}\enspace 由\hyperref[ex:6.21]{例 6.21} 及其可对角化的讨论可知本题结论成立。
+
+\textbf{证法 2}\enspace 注意到 \(\symbfit{A}^2=(\symbfit{\alpha}\symbfit{\beta}')(\symbfit{\alpha}\symbfit{\beta}')=\symbfit{\alpha}(\symbfit{\beta}'\symbfit{\alpha})\symbfit{\beta}'=(\symbfit{\beta}'\symbfit{\alpha})\symbfit{\alpha}\symbfit{\beta}'=\operatorname{tr}(\symbfit{A})\symbfit{A}\)，故 \(\symbfit{A}\) 适合多项式 \(x^2-\operatorname{tr}(\symbfit{A})x\)。若 \(\operatorname{tr}(\symbfit{A})\ne0\)，则由\hyperref[ex:6.66]{例 6.66} 可知 \(\symbfit{A}\) 可对角化；若 \(\operatorname{tr}(\symbfit{A})=0\)，则 \(\symbfit{A}\) 是幂零矩阵，又 \(\symbfit{A}\ne\symbfit{O}\)，故由\hyperref[ex:6.73]{例 6.73} (1) 可知 \(\symbfit{A}\) 不可对角化。\(\mdlgwhtsquare\)
+

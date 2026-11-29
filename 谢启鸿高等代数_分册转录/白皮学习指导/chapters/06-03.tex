@@ -1,0 +1,167 @@
+%% 来源：PDF 316 / 原印 306
+\section{乘法交换性诱导的同时性质}
+矩阵和线性变换的乘法运算一般没有交换性，这会触发很多与数的乘法运算不一样的性质和现象，因此矩阵和线性变换乘法的不可交换性是高等代数学习中的一个难点。反之，若两个矩阵或线性变换乘法可交换，比如 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，则有 \((\symbfit{A}\symbfit{B})^m=\symbfit{A}^m\symbfit{B}^m\)，\(f(\symbfit{A})g(\symbfit{B})=g(\symbfit{B})f(\symbfit{A})\) 以及二项式定理
+\[
+(\symbfit{A}+\symbfit{B})^m=\symbfit{A}^m+\mathrm C_m^1\symbfit{A}^{m-1}\symbfit{B}+\cdots+\mathrm C_m^{m-1}\symbfit{A}\symbfit{B}^{m-1}+\symbfit{B}^m
+\]
+等成立，其中 \(m\ge1\)，\(f(x),g(x)\) 为多项式。
+
+本节将探讨矩阵和线性变换的乘法交换性诱导的相似关系下的性质，我们称之为“同时性质”。下面分成 5 步进行讨论。
+
+\ItemHeading{1. 特征子空间互为不变子空间}
+\BookEntry{例 6.35}{ex:6.35}设 \(\varphi,\psi \) 是复线性空间 \(V\) 上乘法可交换的线性变换，即 \(\varphi\psi =\psi \varphi\)，求证：\(\varphi\) 的特征子空间是 \(\psi \) 的不变子空间，\(\psi \) 的特征子空间是 \(\varphi\) 的不变子空间。
+
+\textbf{证明}\enspace 由代数基本定理以及线性方程组的求解理论可知，\(n\)（\(n\ge1\)）维复线性空间上的线性变换或 \(n\) 阶复矩阵至少有一个特征值和特征向量。任取线性变换 \(\varphi\) 的一个特征值 \(\lambda_0\)，设 \(V_0\) 是特征值 \(\lambda_0\) 的特征子空间，则对任意的 \(\symbfit{\alpha}\in V_0\)，有
+\[
+\varphi\psi (\symbfit{\alpha})=\psi \varphi(\symbfit{\alpha})=\psi (\lambda_0\symbfit{\alpha})=\lambda_0\psi (\symbfit{\alpha}),
+\]
+即 \(\psi (\symbfit{\alpha})\in V_0\)，因此 \(V_0\) 是 \(\psi \) 的不变子空间。同理可证 \(\psi \) 的特征子空间是 \(\varphi\) 的不变子空间。\(\mdlgwhtsquare\)
+
+例 6.35 是以下所有结论的出发点，它自身也有一些有趣的应用。
+
+\BookEntry{例 6.36}{ex:6.36}设 \(V\) 为 \(n\) 维复线性空间，\(S\) 是 \(\mathcal L(V)\) 的非空子集，满足：\(S\) 中的全体线性变换没有非平凡的公共不变子空间。设线性变换 \(\varphi\) 与 \(S\) 中任一线性变换乘法均可交换，证明：\(\varphi\) 是纯量变换。
+
+%% 来源：PDF 317 / 原印 307
+\textbf{证明}\enspace 任取 \(\varphi\) 的特征值 \(\lambda_0\) 及其特征子空间 \(V_0\)。任取 \(\psi \in S\)，则 \(\varphi\psi =\psi \varphi\)，由\hyperref[ex:6.35]{例 6.35} 可知 \(V_0\) 是 \(\psi \)-不变子空间，从而是 \(S\) 中全体线性变换的公共不变子空间。又 \(V_0\ne0\)，故 \(V_0=V\)，从而 \(\varphi=\lambda_0 I_V\) 为纯量变换。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.32}{w-repeat-6-32-2}设 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 是 \(n\) 阶矩阵，其中 \(\symbfit{C}=\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\)。若它们满足条件 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\)，\(\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\)，求证：\(\symbfit{C}\) 的特征值全为零。
+
+\textbf{证法 2}\enspace 将 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 看成是 \(n\) 维复列向量空间 \(V\) 上的线性变换。任取 \(\symbfit{C}\) 的特征值 \(\lambda_0\) 及其特征子空间 \(V_0\)，由 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\)，\(\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\) 以及\hyperref[ex:6.35]{例 6.35} 可知，\(V_0\) 是 \(\symbfit{A}\)-不变子空间，也是 \(\symbfit{B}\)-不变子空间。将等式 \(\symbfit{C}=\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\) 两边的线性变换同时限制在 \(V_0\) 上，可得 \(V_0\) 上线性变换的等式 \(\symbfit{C}|_{V_0}=\symbfit{A}|_{V_0}\symbfit{B}|_{V_0}-\symbfit{B}|_{V_0}\symbfit{A}|_{V_0}\)。两边同时取迹（线性变换的迹定义为它在任一组基下的表示矩阵的迹），由迹的线性和交换性可知
+\[
+\lambda_0\dim V_0=\operatorname{tr}(\symbfit{C}|_{V_0})=\operatorname{tr}(\symbfit{A}|_{V_0}\symbfit{B}|_{V_0})-\operatorname{tr}(\symbfit{B}|_{V_0}\symbfit{A}|_{V_0})=0,
+\]
+从而 \(\lambda_0=0\)，结论得证。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 在上述证明中，\(\symbfit{A},\symbfit{B},\symbfit{C}\) 在不变子空间 \(V_0\) 上的限制只能理解成线性变换在不变子空间上的限制，而不是矩阵在不变子空间上的限制。那如何得到 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 在不变子空间上限制的表示矩阵（阶数变小了）呢？请读者自己思考这个问题。
+
+\ItemHeading{2. 有公共的特征向量}
+\BookEntry{例 6.37}{ex:6.37}设 \(\varphi,\psi \) 是复线性空间 \(V\) 上乘法可交换的线性变换，求证：\(\varphi,\psi \) 至少有一个公共的特征向量。
+
+\textbf{证明}\enspace 任取 \(\varphi\) 的特征值 \(\lambda_0\) 及其特征子空间 \(V_0\)，由\hyperref[ex:6.35]{例 6.35} 可知，\(V_0\) 是 \(\psi \)-不变子空间。将线性变换 \(\psi \) 限制在 \(V_0\) 上，由于 \(V_0\) 是维数大于零的复线性空间，故 \(\psi |_{V_0}\) 至少有一个特征值 \(\mu_0\) 及其特征向量 \(\symbfit{\alpha}\in V_0\)，从而 \(\varphi(\symbfit{\alpha})=\lambda_0\symbfit{\alpha}\)，\(\psi (\symbfit{\alpha})=\mu_0\symbfit{\alpha}\)，于是 \(\symbfit{\alpha}\) 就是 \(\varphi,\psi \) 的公共特征向量。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace (1) \hyperref[ex:6.35]{例 6.35} 和例 6.37 的代数版本是：若 \(n\) 阶复矩阵 \(\symbfit{A},\symbfit{B}\) 乘法可交换，即 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，则 \(\symbfit{A},\symbfit{B}\) 的特征子空间互为不变子空间，并且 \(\symbfit{A},\symbfit{B}\) 至少有一个公共的特征向量。
+
+(2) 例 6.37 的结论对一般的数域是不成立的。例如，\(\symbfit{A}=\symbfit{I}_2,\,\symbfit{B}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)，显然 \(\symbfit{A},\symbfit{B}\) 乘法可交换，但它们在有理数域或实数域上没有公共的特征向量。事实上，\(\symbfit{B}\) 在有理数域或实数域上都没有特征值（它的特征值是 \(\pm\mathrm i\)），从而也没有特征向量，
+%% 来源：PDF 318 / 原印 308
+\WhiteErrataSource{318}%
+所以更谈不上公共的特征向量了。为了把\hyperref[ex:6.35]{例 6.35} 和例 6.37 的结论推广到数域 \(\mathbb F\) 上，我们必须假设 \(\symbfit{A},\symbfit{B}\) 的特征值都在 \(\mathbb F\) 中，这也是后面几道相关例题所必需的条件。
+
+\BookEntry{例 6.38}{ex:6.38}设 \(\varphi,\psi \) 是数域 \(\mathbb F\) 上线性空间 \(V\) 上的乘法可交换的线性变换，且 \(\varphi,\psi \) 的特征值都在 \(\mathbb F\) 中，求证：\(\varphi,\psi \) 的特征子空间互为不变子空间，并且 \(\varphi,\psi \) 至少有一个公共的特征向量。
+
+\textbf{证明}\enspace 由线性方程组的求解理论可知，若数域 \(\mathbb F\) 上的线性变换或 \(\mathbb F\) 上的矩阵在 \(\mathbb F\) 中有一个特征值，则在 \(\mathbb F\) 上的线性空间或 \(\mathbb F\) 上的列向量空间中必存在对应的特征向量。任取线性变换 \(\varphi\) 的一个特征值 \(\lambda_0\in\mathbb F\)，设 \(V_0\) 是特征值 \(\lambda_0\) 的特征子空间，则对任意的 \(\symbfit{\alpha}\in V_0\)，有
+\[
+\varphi\psi (\symbfit{\alpha})=\psi \varphi(\symbfit{\alpha})=\psi (\lambda_0\symbfit{\alpha})=\lambda_0\psi (\symbfit{\alpha}),
+\]
+即 \(\psi (\symbfit{\alpha})\in V_0\)，因此 \(V_0\) 是 \(\psi \)-不变子空间。取 \(V_0\) 的一组基并扩张为 \(V\) 的一组基，则 \(\psi \) 在这组基下的表示矩阵为分块上三角矩阵 \(\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\)，其中 \(\symbfit{A}\) 是 \(\psi |_{V_0}\) 在给定基下的表示矩阵，于是 \(|\lambda I_V-\psi |=|\lambda\symbfit{I}-\symbfit{A}||\lambda\symbfit{I}-\symbfit{B}|\)。因为 \(\psi \) 的特征值都在 \(\mathbb F\) 中，故 \(\symbfit{A}\) 的特征值都在 \(\mathbb F\) 中，于是 \(\psi |_{V_0}\) 的特征值都在 \(\mathbb F\) 中。任取 \(\psi |_{V_0}\) 的一个特征值 \(\mu_0\in\mathbb F\) 及其特征向量 \(\symbfit{\alpha}\in V_0\)，则 \(\varphi(\symbfit{\alpha})=\lambda_0\symbfit{\alpha}\)，\(\psi (\symbfit{\alpha})=\mu_0\symbfit{\alpha}\)，于是 \(\symbfit{\alpha}\) 就是 \(\varphi,\psi \) 的公共特征向量。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 例 6.38 的代数版本是：若数域 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit{A},\symbfit{B}\) 乘法可交换，且它们的特征值都在 \(\mathbb F\) 中，则 \(\symbfit{A},\symbfit{B}\) 的特征子空间互为不变子空间，并且 \(\symbfit{A},\symbfit{B}\) 在 \(\mathbb F^n\) 中至少有一个公共的特征向量。
+
+\ItemHeading{3. 可同时上三角化}
+一般来说，一个矩阵在复数域上未必可对角化，但是总可以上三角化。下面的\hyperref[ex:6.39]{例 6.39} 是上述结论的推广，它告诉我们：只要数域 \(\mathbb F\) 上的矩阵 \(\symbfit{A}\) 的特征值全部落在 \(\mathbb F\) 中，那么就可以在 \(\mathbb F\) 上将 \(\symbfit{A}\) 上三角化。这个证明所使用的方法具有普遍性。
+
+\BookEntry{例 6.39}{ex:6.39}设数域 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit{A}\) 的特征值都在 \(\mathbb F\) 中，求证：\(\symbfit{A}\) 在 \(\mathbb F\) 上可上三角化，即存在 \(\mathbb F\) 上的可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 是上三角矩阵。
+
+\textbf{证明}\enspace 对阶数进行归纳。当 \(n=1\) 时结论显然成立，设对 \(n-1\) 阶矩阵结论成立，现对 \(n\) 阶矩阵 \(\symbfit{A}\) 进行证明。设 \(\lambda_1\in\mathbb F\) 是 \(\symbfit{A}\) 的一个特征值，则由线性方程组的求解理论可知，存在特征向量 \(\symbfit{e}_1\in\mathbb F^n\)，使得 \(\symbfit{A}\symbfit{e}_1=\lambda_1\symbfit{e}_1\)。由基扩张定理，可将 \(\symbfit{e}_1\) 扩张为
+%% 来源：PDF 319 / 原印 309
+\(\mathbb F^n\) 的一组基 \(\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}\)，于是
+\[
+(\symbfit{A}\symbfit{e}_1,\symbfit{A}\symbfit{e}_2,\dots,\symbfit{A}\symbfit{e}_n)=(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n)\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{A}_1\end{pmatrix},
+\]
+其中 \(\symbfit{A}_1\) 是 \(\mathbb F\) 上的 \(n-1\) 阶矩阵。令 \(\symbfit{P}=(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n)\)，则 \(\symbfit{P}\) 是 \(\mathbb F\) 上的 \(n\) 阶可逆矩阵，且由上式可得 \(\symbfit{A}\symbfit{P}=\symbfit{P}\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{A}_1\end{pmatrix}\)，即 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{A}_1\end{pmatrix}\)。由此可得 \(|\lambda\symbfit{I}_n-\symbfit{A}|=(\lambda-\lambda_1)|\lambda\symbfit{I}_{n-1}-\symbfit{A}_1|\)，从而 \(\symbfit{A}_1\) 的特征值也全在 \(\mathbb F\) 中，故由归纳假设，存在 \(\mathbb F\) 上的 \(n-1\) 阶可逆矩阵 \(\symbfit{Q}\)，使得 \(\symbfit{Q}^{-1}\symbfit{A}_1\symbfit{Q}\) 是上三角矩阵。令
+\[
+\symbfit{R}=\symbfit{P}\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix},
+\]
+则 \(\symbfit{R}\) 是 \(\mathbb F\) 上的 \(n\) 阶可逆矩阵，且
+\[
+\symbfit{R}^{-1}\symbfit{A}\symbfit{R}=\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}^{-1}
+\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{A}_1\end{pmatrix}
+\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}
+=\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{Q}^{-1}\symbfit{A}_1\symbfit{Q}\end{pmatrix}
+\]
+是上三角矩阵。\(\mdlgwhtsquare\)
+
+下面是所谓的同时上三角化问题，它的证明方法与上题类似。
+
+\BookEntry{例 6.40}{ex:6.40}设 \(\symbfit{A},\symbfit{B}\) 是数域 \(\mathbb F\) 上的 \(n\) 阶矩阵，满足：\(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 且 \(\symbfit{A},\symbfit{B}\) 的特征值都在 \(\mathbb F\) 中，求证：\(\symbfit{A},\symbfit{B}\) 在 \(\mathbb F\) 上可同时上三角化，即存在 \(\mathbb F\) 上的可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 和 \(\symbfit{P}^{-1}\symbfit{B}\symbfit{P}\) 都是上三角矩阵。
+
+\textbf{证明}\enspace 对阶数进行归纳。当 \(n=1\) 时结论显然成立，设对 \(n-1\) 阶矩阵结论成立，现对 \(n\) 阶矩阵进行证明。因为 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 且 \(\symbfit{A},\symbfit{B}\) 的特征值都在 \(\mathbb F\) 中，故由\hyperref[ex:6.38]{例 6.38} 可知，\(\symbfit{A},\symbfit{B}\) 有公共的特征向量 \(\symbfit{e}_1\in\mathbb F^n\)，不妨设
+\[
+\symbfit{A}\symbfit{e}_1=\lambda_1\symbfit{e}_1,\quad \symbfit{B}\symbfit{e}_1=\mu_1\symbfit{e}_1,
+\]
+其中 \(\lambda_1,\mu_1\in\mathbb F\) 分别是 \(\symbfit{A},\symbfit{B}\) 的特征值。由基扩张定理，可将 \(\symbfit{e}_1\) 扩张为 \(\mathbb F^n\) 的一组基 \(\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}\)。令 \(\symbfit{P}=(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n)\)，则 \(\symbfit{P}\) 是 \(\mathbb F\) 上的 \(n\) 阶可逆矩阵，且有
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{A}_1\end{pmatrix},\quad
+\symbfit{P}^{-1}\symbfit{B}\symbfit{P}=\begin{pmatrix}\mu_1&*\\\symbfit{O}&\symbfit{B}_1\end{pmatrix},
+\]
+其中 \(\symbfit{A}_1,\symbfit{B}_1\) 是 \(\mathbb F\) 上的 \(n-1\) 阶矩阵。从 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 不难推出 \(\symbfit{A}_1\symbfit{B}_1=\symbfit{B}_1\symbfit{A}_1\)，又容易验证 \(\symbfit{A}_1,\symbfit{B}_1\) 的特征值都在 \(\mathbb F\) 中，故由归纳假设，存在 \(\mathbb F\) 上的 \(n-1\) 阶可逆矩阵
+
+%% 来源：PDF 320 / 原印 310
+\(\symbfit{Q}\)，使得 \(\symbfit{Q}^{-1}\symbfit{A}_1\symbfit{Q}\) 和 \(\symbfit{Q}^{-1}\symbfit{B}_1\symbfit{Q}\) 都是上三角矩阵。令
+\[
+\symbfit{R}=\symbfit{P}\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix},
+\]
+则 \(\symbfit{R}\) 是 \(\mathbb F\) 上的 \(n\) 阶可逆矩阵，且
+\[
+\begin{aligned}
+\symbfit{R}^{-1}\symbfit{A}\symbfit{R}&=\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}^{-1}\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{A}_1\end{pmatrix}\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}
+=\begin{pmatrix}\lambda_1&*\\\symbfit{O}&\symbfit{Q}^{-1}\symbfit{A}_1\symbfit{Q}\end{pmatrix},\\
+\symbfit{R}^{-1}\symbfit{B}\symbfit{R}&=\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}^{-1}\begin{pmatrix}\mu_1&*\\\symbfit{O}&\symbfit{B}_1\end{pmatrix}\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}\end{pmatrix}
+=\begin{pmatrix}\mu_1&*\\\symbfit{O}&\symbfit{Q}^{-1}\symbfit{B}_1\symbfit{Q}\end{pmatrix}
+\end{aligned}
+\]
+都是上三角矩阵。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace \hyperref[ex:6.39]{例 6.39} 的几何版本是：设数域 \(\mathbb F\) 上线性空间 \(V\) 上的线性变换 \(\varphi\) 的特征值都在 \(\mathbb F\) 中，则存在 \(V\) 的一组基，使得 \(\varphi\) 在这组基下的表示矩阵是上三角矩阵。例 6.40 的几何版本是：设数域 \(\mathbb F\) 上线性空间 \(V\) 上的线性变换 \(\varphi,\psi \) 乘法可交换，且它们的特征值都在 \(\mathbb F\) 中，则存在 \(V\) 的一组基，使得 \(\varphi,\psi \) 在这组基下的表示矩阵都是上三角矩阵。如果希望给出上述几何结论的直接证明，则需要对商空间上诱导的线性变换利用归纳假设（参考\hyperref[ex:4.53]{例 4.53}），请读者自行补充相关的细节。
+
+\BookEntry{例 6.32 的延拓}{w-repeat-6-32-ext}设 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 是 \(n\) 阶矩阵，其中 \(\symbfit{C}=\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\)。若它们满足条件 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\)，\(\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\)，求证：\(\symbfit{A},\symbfit{B},\symbfit{C}\) 可同时上三角化。
+
+\textbf{证明}\enspace 对阶数进行归纳。由\hyperref[w-repeat-6-32-2]{例 6.32} 的证法 2 可知，\(\symbfit{C}\) 的特征值全为 \(0\)，其特征子空间 \(V_0\) 满足
+\[
+\symbfit{A}|_{V_0}\symbfit{B}|_{V_0}-\symbfit{B}|_{V_0}\symbfit{A}|_{V_0}=\symbfit{C}|_{V_0}=\symbf{0},
+\]
+即 \(\symbfit{A}|_{V_0},\symbfit{B}|_{V_0}\) 乘法可交换。由\hyperref[ex:6.37]{例 6.37} 可知 \(\symbfit{A}|_{V_0},\symbfit{B}|_{V_0}\) 有公共的特征向量，即存在 \(\symbf{0}\ne \symbfit{e}_1\in V_0\)，使得
+\[
+\symbfit{A}\symbfit{e}_1=\symbfit{A}|_{V_0}(\symbfit{e}_1)=\lambda_1\symbfit{e}_1,\quad
+\symbfit{B}\symbfit{e}_1=\symbfit{B}|_{V_0}(\symbfit{e}_1)=\mu_1\symbfit{e}_1,\quad
+\symbfit{C}\symbfit{e}_1=\symbf{0}.
+\]
+余下的证明完全类似于\hyperref[ex:6.40]{例 6.40} 的证明，请读者自行补充相关的细节。\(\mdlgwhtsquare\)
+
+\ItemHeading{4. 可同时对角化}
+\BookEntry{例 6.41}{ex:6.41}设 \(\varphi,\psi \) 是数域 \(\mathbb F\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，满足：\(\varphi\psi =\psi \varphi\) 且 \(\varphi,\psi \) 都可对角化，求证：\(\varphi,\psi \) 可同时对角化，即存在 \(V\) 的一组基，使得 \(\varphi,\psi \) 在这组基下的表示矩阵都是对角矩阵。
+
+%% 来源：PDF 321 / 原印 311
+\textbf{证明}\enspace 对空间维数进行归纳。当 \(n=1\) 时结论显然成立，设对维数小于 \(n\) 的线性空间结论成立，现对 \(n\) 维线性空间进行证明。设 \(\varphi\) 的全体不同特征值为 \(\lambda_1,\dots,\lambda_s\in\mathbb F\)，对应的特征子空间分别为 \(V_1,\dots,V_s\)，则由 \(\varphi\) 可对角化可知
+\[
+V=V_1\oplus\cdots\oplus V_s.
+\]
+若 \(s=1\)，则 \(\varphi=\lambda_1I_V\) 为纯量变换，此时只要取 \(V\) 的一组基，使得 \(\psi \) 在这组基下的表示矩阵为对角矩阵，则 \(\varphi\) 在这组基下的表示矩阵为 \(\lambda_1\symbfit{I}_n\)，结论成立。若 \(s>1\)，则 \(\dim V_i<n\)。注意到 \(\varphi\psi =\psi \varphi\) 且 \(\varphi,\psi \) 的特征值都在 \(\mathbb F\) 中，由\hyperref[ex:6.38]{例 6.38} 可知 \(V_i\) 都是 \(\psi \)-不变子空间。考虑线性变换的限制 \(\varphi|_{V_i},\psi |_{V_i}\)：它们乘法可交换，且由可对角化线性变换的性质可知它们都可对角化，故由归纳假设可知，\(\varphi|_{V_i},\psi |_{V_i}\) 可同时对角化，即存在 \(V_i\) 的一组基，使得 \(\varphi|_{V_i},\psi |_{V_i}\) 在这组基下的表示矩阵都是对角矩阵。将 \(V_i\) 的基拼成 \(V\) 的一组基，则 \(\varphi,\psi \) 在这组基下的表示矩阵都是对角矩阵，即 \(\varphi,\psi \) 可同时对角化。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 例 6.41 的代数版本是：设 \(\symbfit{A},\symbfit{B}\) 是数域 \(\mathbb F\) 上的 \(n\) 阶矩阵，满足：\(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 且 \(\symbfit{A},\symbfit{B}\) 都在 \(\mathbb F\) 上可对角化，则 \(\symbfit{A},\symbfit{B}\) 在 \(\mathbb F\) 上可同时对角化，即存在 \(\mathbb F\) 上的可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 和 \(\symbfit{P}^{-1}\symbfit{B}\symbfit{P}\) 都是对角矩阵。
+
+\ItemHeading{5. 个数的推广}
+上述所有的结论都可以推广到多个矩阵或线性变换的情形。下面以代数语言进行阐述，其几何版本请读者自行补充完整。
+
+\BookEntry{例 6.42}{ex:6.42}设数域 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 两两乘法可交换，且它们的特征值都在 \(\mathbb F\) 中，求证：它们在 \(\mathbb F^n\) 中至少有一个公共的特征向量。
+
+\textbf{证明}\enspace 对 \(m\) 进行归纳，\(m=2\) 时就是\hyperref[ex:6.38]{例 6.38}。设矩阵个数小于 \(m\) 时结论成立，现证 \(m\) 个矩阵的情形。将所有的 \(\symbfit{A}_i\) 都看成是列向量空间 \(\mathbb F^n\) 上的线性变换，任取 \(\symbfit{A}_1\) 的一个特征值 \(\lambda_1\in\mathbb F\) 及其特征子空间 \(V_1\subseteq\mathbb F^n\)。注意到 \(\symbfit{A}_1\symbfit{A}_i=\symbfit{A}_i\symbfit{A}_1\)，故由\hyperref[ex:6.38]{例 6.38} 可知，\(V_1\) 是 \(\symbfit{A}_2,\dots,\symbfit{A}_m\) 的不变子空间。将 \(\symbfit{A}_2,\dots,\symbfit{A}_m\) 限制在 \(V_1\) 上，它们仍然两两乘法可交换且特征值都在 \(\mathbb F\) 中，故由归纳假设可得 \(\symbfit{A}_2|_{V_1},\dots,\symbfit{A}_m|_{V_1}\) 有公共的特征向量 \(\symbfit{\alpha}\in V_1\)。注意到 \(\symbfit{\alpha}\) 也是 \(\symbfit{A}_1\) 的特征向量，于是 \(\symbfit{\alpha}\) 是 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 的公共特征向量。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.43}{ex:6.43}设数域 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 两两乘法可交换，且它们的特征值都在 \(\mathbb F\) 中，求证：它们在 \(\mathbb F\) 上可同时上三角化，即存在 \(\mathbb F\) 上的可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}_i\symbfit{P}\)（\(1\le i\le m\)）都是上三角矩阵。
+
+%% 来源：PDF 322 / 原印 312
+\textbf{证明}\enspace 完全类似于\hyperref[ex:6.40]{例 6.40} 的证明，其中利用\hyperref[ex:6.42]{例 6.42} 得到 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 的公共特征向量，请读者自行补充相关的细节。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.44}{ex:6.44}设数域 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 两两乘法可交换，且它们都在 \(\mathbb F\) 上可对角化，求证：它们在 \(\mathbb F\) 上可同时对角化，即存在 \(\mathbb F\) 上的可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}_i\symbfit{P}\)（\(1\le i\le m\)）都是对角矩阵。
+
+\textbf{证明}\enspace 若 \(\symbfit{A}_i\) 都是纯量矩阵，则结论显然成立。以下不妨设 \(\symbfit{A}_1\) 不是纯量矩阵，余下的证明完全类似于\hyperref[ex:6.41]{例 6.41} 的证明，请读者自行补充相关的细节。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.45}{ex:6.45}设 \(\symbfit{A},\symbfit{B}\) 都是 \(n\) 阶矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。若 \(\symbfit{A}\) 是幂零矩阵，求证：\(|\symbfit{A}+\symbfit{B}|=|\symbfit{B}|\)。
+
+\textbf{证法 1}\enspace 由\hyperref[ex:6.40]{例 6.40} 可知，\(\symbfit{A},\symbfit{B}\) 可同时上三角化，即存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\) 和 \(\symbfit{P}^{-1}\symbfit{B}\symbfit{P}\) 都是上三角矩阵。因为上三角矩阵的主对角元是矩阵的特征值，而幂零矩阵的特征值全为零，所以 \(|\symbfit{P}^{-1}\symbfit{A}\symbfit{P}+\symbfit{P}^{-1}\symbfit{B}\symbfit{P}|=|\symbfit{P}^{-1}\symbfit{B}\symbfit{P}|\)，即有 \(|\symbfit{A}+\symbfit{B}|=|\symbfit{B}|\)。
+
+\textbf{证法 2}\enspace 先假设 \(\symbfit{B}\) 是可逆矩阵，则 \(|\symbfit{A}+\symbfit{B}|=|\symbfit{I}_n+\symbfit{A}\symbfit{B}^{-1}||\symbfit{B}|\)，只要证明 \(|\symbfit{I}_n+\symbfit{A}\symbfit{B}^{-1}|=1\) 即可。由 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 可知 \(\symbfit{A}\symbfit{B}^{-1}=\symbfit{B}^{-1}\symbfit{A}\)，再由 \(\symbfit{A}\) 是幂零矩阵容易验证 \(\symbfit{A}\symbfit{B}^{-1}\) 也是幂零矩阵，从而其特征值全为零。因此 \(\symbfit{I}_n+\symbfit{A}\symbfit{B}^{-1}\) 的特征值全为 \(1\)，故 \(|\symbfit{I}_n+\symbfit{A}\symbfit{B}^{-1}|=1\)。
+
+对于一般的矩阵 \(\symbfit{B}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{B}\) 是可逆矩阵。由可逆情形的证明可得 \(|\symbfit{A}+t_k\symbfit{I}_n+\symbfit{B}|=|t_k\symbfit{I}_n+\symbfit{B}|\)。注意到上式两边都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。将上式两边同时取极限，令 \(t_k\to0\)，即得结论。\(\mdlgwhtsquare\)
+
+在 \S~9.13，我们还将讨论由乘法交换性诱导的实对称矩阵的同时正交对角化、复正规矩阵的同时酉对角化以及实正规矩阵的同时正交标准化等问题，它们都是本节内容的自然延续。
+

@@ -1,0 +1,327 @@
+%% 来源：PDF 341 / 原印 331
+\section{极小多项式与 Cayley-Hamilton 定理}
+极小多项式是矩阵或线性变换的一个相似不变量，它在相似标准型理论中起到了重要的作用。例如，极小多项式是矩阵或线性变换的不变因子组中最大的那个不变因子，矩阵或线性变换可对角化当且仅当其极小多项式无重根。类似于代数数的极小多项式（\hyperref[ex:white-5-18]{例 5.18}），矩阵或线性变换的极小多项式也要整除其适合的任一多项式，由这一基本性质容易证明极小多项式的存在唯一性。由于两个非零矩阵相乘可能等于零矩阵，因此矩阵或线性变换的极小多项式不一定是不可约多项式，这一点和代数数的极小多项式有本质的区别。
+
+Cayley-Hamilton 定理是高等代数课程中最重要的定理之一，它告诉我们任一矩阵或线性变换必适合其特征多项式。一方面，Cayley-Hamilton 定理在矩阵或线性变换理论以及多项式理论之间建立了紧密的联系，使我们可以深入研究矩阵或线性变换的相似标准型理论。另一方面，Cayley-Hamilton 定理也是一个强有力的工具，它在很多问题的解答过程中起到了关键性的作用。由极小多项式的基本性质和 Cayley-Hamilton 定理可知，矩阵或线性变换的极小多项式必整除其特征多项式。在本节中，我们将从 5 个方面探讨极小多项式的性质以及 Cayley-Hamilton 定理的相关应用等。
+
+\ItemHeading{1. 极小多项式的性质}
+\BookEntry{例 6.75}{ex:6.75}设数域 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit{A}\) 的极小多项式为 \(m(x)\)，求证：\(\mathbb F[\symbfit{A}]=\{f(\symbfit{A})\mid f(x)\in\mathbb F[x]\}\) 是 \(M_n(\mathbb F)\) 的子空间，且 \(\dim\mathbb F[\symbfit{A}]=\deg m(x)\)。
+
+\textbf{证明}\enspace 容易验证 \(\mathbb F[\symbfit{A}]\) 在矩阵的加法和数乘下封闭，从而是 \(M_n(\mathbb F)\) 的子空间。对任一 \(f(x)\in\mathbb F[x]\)，设 \(f(x)=m(x)q(x)+r(x)\)，其中 \(\deg r(x)<\deg m(x)=d\)，于是 \(f(\symbfit{A})=m(\symbfit{A})q(\symbfit{A})+r(\symbfit{A})=r(\symbfit{A})\) 是 \(\symbfit{I}_n,\symbfit{A},\dots,\symbfit{A}^{d-1}\) 的线性组合。另一方面，若设
+%% 来源：PDF 342 / 原印 332
+\WhiteErrataSource{342}%
+\(c_0,c_1,\dots,c_{d-1}\in\mathbb F\)，使得
+\[
+c_0\symbfit{I}_n+c_1\symbfit{A}+\cdots+c_{d-1}\symbfit{A}^{d-1}=\symbfit{O},
+\]
+则 \(\symbfit{A}\) 适合多项式 \(g(x)=c_{d-1}x^{d-1}+\cdots+c_1x+c_0\)，由极小多项式的定义可知 \(g(x)=0\)，即 \(c_0=c_1=\cdots=c_{d-1}=0\)，于是 \(\symbfit{I}_n,\symbfit{A},\dots,\symbfit{A}^{d-1}\) 在 \(\mathbb F\) 上线性无关。因此，\(\{\symbfit{I}_n,\symbfit{A},\dots,\symbfit{A}^{d-1}\}\) 是 \(\mathbb F[\symbfit{A}]\) 的一组基，特别地，\(\dim\mathbb F[\symbfit{A}]=d=\deg m(x)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.76}{ex:6.76}求证：
+
+(1) 相似的矩阵具有相同的极小多项式；
+
+(2) 矩阵及其转置有相同的极小多项式。
+
+\textbf{证明}\enspace (1) 设矩阵 \(\symbfit{A}\) 和 \(\symbfit{B}\) 相似，即存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{B}=\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)。设 \(\symbfit{A}\) 的极小多项式为 \(m(x)\)，\(\symbfit{B}\) 的极小多项式为 \(n(x)\)，注意到 \(m(\symbfit{B})=m(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\symbfit{P}^{-1}m(\symbfit{A})\symbfit{P}=\symbfit{O}\)，因此 \(n(x)\mid m(x)\)。同理可证 \(m(x)\mid n(x)\)，故 \(m(x)=n(x)\)。
+
+(2) 设 \(\symbfit{A}\) 的极小多项式是 \(m(x)\)，转置 \(\symbfit{A}'\) 的极小多项式是 \(n(x)\)。将 \(m(\symbfit{A})=\symbfit{O}\) 转置可得 \(m(\symbfit{A}')=\symbfit{O}\)，因此 \(n(x)\mid m(x)\)。同理可证 \(m(x)\mid n(x)\)，故 \(m(x)=n(x)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.77}{ex:6.77}设 \(\symbfit{A}=\operatorname{diag}\{\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_k\}\) 为分块对角矩阵，其中 \(\symbfit{A}_i\) 都是方阵，求证：\(\symbfit{A}\) 的极小多项式等于诸 \(\symbfit{A}_i\) 的极小多项式之最小公倍式。
+
+\textbf{证明}\enspace 设 \(\symbfit{A}_i\) 的极小多项式为 \(m_i(x)\)，\(\symbfit{A}\) 的极小多项式为 \(m(x)\)。诸 \(m_i(x)\) 的最小公倍式是 \(g(x)\)，则 \(g(\symbfit{A}_i)=\symbfit{O}\)，故
+\[
+g(\symbfit{A})=\operatorname{diag}\{g(\symbfit{A}_1),g(\symbfit{A}_2),\dots,g(\symbfit{A}_k)\}=\symbfit{O},
+\]
+因此 \(m(x)\mid g(x)\)。注意到
+\[
+m(\symbfit{A})=\operatorname{diag}\{m(\symbfit{A}_1),m(\symbfit{A}_2),\dots,m(\symbfit{A}_k)\}=\symbfit{O},
+\]
+故对每个 \(i\) 有 \(m(\symbfit{A}_i)=\symbfit{O}\)，从而 \(m_i(x)\mid m(x)\)。又 \(g(x)\) 是诸 \(m_i(x)\) 的最小公倍式，故 \(g(x)\mid m(x)\)，于是 \(m(x)=g(x)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.78}{ex:6.78}设 \(n\) 阶矩阵 \(\symbfit{A}\) 可对角化，\(\lambda_1,\lambda_2,\dots,\lambda_k\) 是 \(\symbfit{A}\) 的全体不同的特征值，试求 \(\symbfit{A}\) 的极小多项式。
+
+\textbf{解}\enspace 设 \(\symbfit{A}\) 的极小多项式为 \(m(x)\)。由 \(\symbfit{A}\) 可对角化知存在可逆矩阵 \(\symbfit{P}\)，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{B}=\operatorname{diag}\{\symbfit{B}_1,\symbfit{B}_2,\dots,\symbfit{B}_k\},
+\]
+
+%% 来源：PDF 343 / 原印 333
+其中 \(\symbfit{B}_i=\lambda_i\symbfit{I}\) 为纯量矩阵。显然 \(\symbfit{B}_i\) 的极小多项式为 \(x-\lambda_i\)，故由\hyperref[ex:6.76]{例 6.76} 和\hyperref[ex:6.77]{例 6.77} 可得
+\[
+m(x)=[x-\lambda_1,x-\lambda_2,\dots,x-\lambda_k]=(x-\lambda_1)(x-\lambda_2)\cdots(x-\lambda_k).\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 6.79}{ex:6.79}设 \(m(x)\) 是 \(\symbfit{A}\) 的极小多项式，\(\lambda_0\) 是 \(\symbfit{A}\) 的特征值，求证：\((x-\lambda_0)\mid m(x)\)。
+
+\textbf{证明}\enspace 因为 \(m(\symbfit{A})=\symbfit{O}\)，故由\hyperref[ex:6.12]{例 6.12} 可得 \(m(\lambda_0)=0\)，再由余数定理即得 \((x-\lambda_0)\mid m(x)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.80}{ex:6.80}设 \(m(x)\) 和 \(f(x)\) 分别是 \(n\) 阶矩阵 \(\symbfit{A}\) 的极小多项式和特征多项式，求证：若不计重数，\(m(x)\) 和 \(f(x)\) 有相同的根。
+
+\textbf{证明}\enspace 由\hyperref[ex:6.79]{例 6.79} 可知，\(f(x)\) 的根（即特征值）都是 \(m(x)\) 的根。又由 Cayley-Hamilton 定理和极小多项式的基本性质可知，\(m(x)\mid f(x)\)，从而 \(m(x)\) 的根也都是 \(f(x)\) 的根。因此若不计重数，\(m(x)\) 和 \(f(x)\) 有相同的根。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.81}{ex:6.81}设 \(m(x)\) 和 \(f(x)\) 分别是 \(n\) 阶矩阵 \(\symbfit{A}\) 的极小多项式和特征多项式，求证：\(f(x)\mid m(x)^n\)。
+
+\textbf{证明}\enspace \(n\) 阶矩阵 \(\symbfit{A}\) 的特征值最多是 \(n\) 重的，故由\hyperref[ex:6.80]{例 6.80} 即知结论成立。\(\mdlgwhtsquare\)
+
+利用上述性质，我们可以求出很多矩阵的极小多项式。若 \(n\) 阶矩阵 \(\symbfit{A}\) 有 \(n\) 个不同的特征值，则极小多项式等于特征多项式。比如\hyperref[ex:2.1]{例 2.1} 中的 \(n\) 阶基础循环矩阵的极小多项式等于 \(x^n-1\)。若 \(n\) 阶矩阵 \(\symbfit{A}\) 可对角化，则\hyperref[ex:6.78]{例 6.78} 确定了 \(\symbfit{A}\) 的极小多项式。比如\hyperref[ex:6.14]{例 6.14} 中的线性变换 \(\eta\) 的极小多项式等于 \(x^2-1\)，请读者参考 \S~6.5 中更多的例子。由\hyperref[ex:2.2]{例 2.2} 可知，\(n\) 阶幂零 Jordan 块的极小多项式是 \(x^n\)。下面我们来确定秩为 1 的矩阵的极小多项式。
+
+\BookEntry{例 6.82}{ex:6.82}设 \(n\)（\(n>1\)）阶矩阵 \(\symbfit{A}\) 的秩为 1，求证：\(\symbfit{A}\) 的极小多项式为 \(x^2-\operatorname{tr}(\symbfit{A})x\)。
+
+\textbf{证明}\enspace 由\hyperref[ex:6.74]{例 6.74} 可知，\(\symbfit{A}\) 适合多项式 \(x^2-\operatorname{tr}(\symbfit{A})x\)。显然 \(\symbfit{A}\) 不可能适合多项式 \(x\)。若 \(\symbfit{A}\) 适合多项式 \(x-\operatorname{tr}(\symbfit{A})\)，则 \(\symbfit{A}=\operatorname{tr}(\symbfit{A})\symbfit{I}_n\) 为纯量矩阵，其秩等于 0 或 \(n\)，这与 \(\mathrm r(\symbfit{A})=1\) 矛盾。因此，\(\symbfit{A}\) 的极小多项式为 \(x^2-\operatorname{tr}(\symbfit{A})x\)。\(\mdlgwhtsquare\)
+
+利用多项式的技巧（例如互素多项式的性质等）来讨论矩阵的极小多项式和特征多项式的性质是常用的方法，下面是应用这种方法的几个例子。
+
+\BookEntry{例 6.83}{ex:6.83}设 \(f(x)\) 和 \(m(x)\) 分别是 \(m\) 阶矩阵 \(\symbfit{A}\) 的特征多项式和极小多项式，\(g(x)\) 和 \(n(x)\) 分别是 \(n\) 阶矩阵 \(\symbfit{B}\) 的特征多项式和极小多项式，证明以下结论等价：
+
+%% 来源：PDF 344 / 原印 334
+\WhiteErrataSource{344}%
+(1) \(\symbfit{A},\symbfit{B}\) 没有公共的特征值；
+
+(2) \((f(x),g(x))=1\) 或 \((f(x),n(x))=1\) 或 \((m(x),g(x))=1\) 或 \((m(x),n(x))=1\)；
+
+(3) \(f(\symbfit{B})\) 或 \(m(\symbfit{B})\) 或 \(g(\symbfit{A})\) 或 \(n(\symbfit{A})\) 是可逆矩阵。
+
+\textbf{证明}\enspace (1) \(\Longleftrightarrow\) (2)：由\hyperref[ex:6.80]{例 6.80} 可知，(2) 中所有的条件都等价。
+
+显然 (1) 与 \((f(x),g(x))=\allowbreak 1\) 等价，故 (1) 与 (2) 等价。
+
+(2) \(\Rightarrow\) (3)：例如，若 \((f(x),n(x))=1\)，则存在 \(u(x),v(x)\)，使得 \(f(x)u(x)+n(x)v(x)=1\)。将 \(x=\symbfit{B}\) 代入上式并注意到 \(n(\symbfit{B})=\symbfit{O}\)，故可得 \(f(\symbfit{B})u(\symbfit{B})=\symbfit{I}_n\)，这表明 \(f(\symbfit{B})\) 是可逆矩阵。将 \(x=\symbfit{A}\) 代入上式并注意到 \(f(\symbfit{A})=\symbfit{O}\)，故可得 \(n(\symbfit{A})v(\symbfit{A})=\symbfit{I}_m\)，这表明 \(n(\symbfit{A})\) 是可逆矩阵。同理可证其他的情形。
+
+(3) \(\Rightarrow\) (1)：设 \(\lambda_1,\dots,\lambda_m\) 是 \(\symbfit{A}\) 的特征值，则 \(n(\lambda_1),\dots,n(\lambda_m)\) 是 \(n(\symbfit{A})\) 的特征值。例如，若 \(n(\symbfit{A})\) 是可逆矩阵，则 \(n(\lambda_i)\ne0\)。由\hyperref[ex:6.80]{例 6.80} 可知，\(\lambda_1,\dots,\lambda_m\) 都不是 \(\symbfit{B}\) 的特征值，从而 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值。同理可证其他的情形。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.84}{ex:6.84}设 \(f(x)\) 和 \(m(x)\) 分别是 \(n\) 阶矩阵 \(\symbfit{A}\) 的特征多项式和极小多项式，\(g(x)\) 是一个多项式，求证：\(g(\symbfit{A})\) 是可逆矩阵的充要条件是 \((f(x),g(x))=1\) 或 \((m(x),g(x))=1\)。
+
+\textbf{证明}\enspace 充分性的证明和上题 (2) \(\Rightarrow\) (3) 的证明类似，必要性的证明和上题 (3) \(\Rightarrow\) (1) 的证明类似。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.85}{ex:6.85}证明：\(n\) 阶方阵 \(\symbfit{A}\) 为可逆矩阵的充要条件是 \(\symbfit{A}\) 的极小多项式的常数项不为零。
+
+\textbf{证明}\enspace 设 \(f(x)\) 和 \(m(x)\) 分别是 \(\symbfit{A}\) 的特征多项式和极小多项式，则 \(m(x)\mid f(x)\)。若 \(\symbfit{A}\) 可逆，则 \(f(x)\) 的常数项 \((-1)^n|\symbfit{A}|\) 不等于零，因此 \(m(x)\) 的常数项也不为零。
+
+反之，设 \(m(x)=x^m+b_{m-1}x^{m-1}+\cdots+b_0\)，其中 \(b_0\ne0\)，则
+\[
+m(\symbfit{A})=\symbfit{A}^m+b_{m-1}\symbfit{A}^{m-1}+\cdots+b_0\symbfit{I}_n=\symbfit{O},
+\]
+于是
+\[
+\symbfit{A}(\symbfit{A}^{m-1}+b_{m-1}\symbfit{A}^{m-2}+\cdots+b_1\symbfit{I}_n)=-b_0\symbfit{I}_n.
+\]
+由 \(b_0\ne0\) 即知 \(\symbfit{A}\) 可逆。也可利用\hyperref[ex:6.80]{例 6.80} 和 Vieta 定理来证明，请读者自行思考。\(\mdlgwhtsquare\)
+
+\ItemHeading{2. Cayley-Hamilton 定理的应用：逆矩阵和伴随矩阵的多项式表示}
+\BookEntry{例 6.86}{ex:6.86}设 \(\symbfit{A}\) 是 \(n\) 阶可逆矩阵，求证：\(\symbfit{A}^{-1}=g(\symbfit{A})\)，其中 \(g(x)\) 是一个 \(n-1\) 次多项式。
+
+%% 来源：PDF 345 / 原印 335
+\textbf{证明}\enspace 设 \(f(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\) 是 \(\symbfit{A}\) 的特征多项式，因为 \(\symbfit{A}\) 可逆，故 \(a_n=(-1)^n|\symbfit{A}|\ne0\)。由 Cayley-Hamilton 定理可得 \(f(\symbfit{A})=\symbfit{O}\)，于是
+\[
+\symbfit{A}\left(-\frac1{a_n}(\symbfit{A}^{n-1}+a_1\symbfit{A}^{n-2}+\cdots+a_{n-1}\symbfit{I}_n)\right)=\symbfit{I}_n.
+\]
+因此
+\[
+\symbfit{A}^{-1}=-\frac1{a_n}(\symbfit{A}^{n-1}+a_1\symbfit{A}^{n-2}+\cdots+a_{n-1}\symbfit{I}_n).\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 6.87}{ex:6.87}设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，求证：伴随矩阵 \(\symbfit{A}^*=h(\symbfit{A})\)，其中 \(h(x)\) 是一个 \(n-1\) 次多项式。
+
+\textbf{证明}\enspace 我们用摄动法来证明结论。设 \(f(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\) 是 \(\symbfit{A}\) 的特征多项式，其中 \(a_n=(-1)^n|\symbfit{A}|\)。若 \(\symbfit{A}\) 是可逆矩阵，则由\hyperref[ex:6.86]{例 6.86} 可得
+\[
+\symbfit{A}^*=|\symbfit{A}|\symbfit{A}^{-1}=(-1)^{n-1}(\symbfit{A}^{n-1}+a_1\symbfit{A}^{n-2}+\cdots+a_{n-1}\symbfit{I}_n).
+\]
+令 \(h(x)=(-1)^{n-1}(x^{n-1}+a_1x^{n-2}+\cdots+a_{n-1})\)，则 \(\symbfit{A}^*=h(\symbfit{A})\)，并且 \(h(x)\) 的系数由特征多项式 \(f(x)\) 的系数唯一确定。
+
+对于一般的方阵 \(\symbfit{A}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 为可逆矩阵。设
+\[
+f_{t_k}(x)=|x\symbfit{I}_n-(t_k\symbfit{I}_n+\symbfit{A})|=x^n+a_1(t_k)x^{n-1}+\cdots+a_{n-1}(t_k)x+a_n(t_k)
+\]
+为 \(t_k\symbfit{I}_n+\symbfit{A}\) 的特征多项式，则 \(a_i(t_k)\) 都是 \(t_k\) 的多项式且 \(a_i(0)=a_i\)（\(1\le i\le n\)）。由可逆矩阵情形的证明可得
+\[
+\begin{aligned}
+(t_k\symbfit{I}_n+\symbfit{A})^*={}&(-1)^{n-1}\bigl((t_k\symbfit{I}_n+\symbfit{A})^{n-1}\\
+&\qquad+a_1(t_k)(t_k\symbfit{I}_n+\symbfit{A})^{n-2}+\cdots+a_{n-1}(t_k)\symbfit{I}_n\bigr).
+\end{aligned}
+\]
+注意到上式两边的矩阵中的元素都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即得
+\[
+\symbfit{A}^*=(-1)^{n-1}(\symbfit{A}^{n-1}+a_1\symbfit{A}^{n-2}+\cdots+a_{n-1}\symbfit{I}_n).
+\]
+因此无论 \(\symbfit{A}\) 是否可逆，我们都有 \(\symbfit{A}^*=h(\symbfit{A})\) 成立。\(\mdlgwhtsquare\)
+
+\ItemHeading{3. Cayley-Hamilton 定理的应用：\(\symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{B}\) 型矩阵方程的求解及其应用}
+\BookEntry{例 6.88}{ex:6.88}设 \(\symbfit{A}\) 为 \(m\) 阶矩阵，\(\symbfit{B}\) 为 \(n\) 阶矩阵，求证：若 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值，则矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{B}\) 只有零解 \(\symbfit{X}=\symbfit{O}\)。
+
+%% 来源：PDF 346 / 原印 336
+\textbf{证法 1}\enspace 设 \(f(\lambda)=|\lambda\symbfit{I}_m-\symbfit{A}|\) 为 \(\symbfit{A}\) 的特征多项式，则由 Cayley-Hamilton 定理可知 \(f(\symbfit{A})=\symbfit{O}\)，再由 \(\symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{B}\) 可得
+\[
+\symbfit{O}=f(\symbfit{A})\symbfit{X}=\symbfit{X}f(\symbfit{B}).
+\]
+因为 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值，故由\hyperref[ex:6.83]{例 6.83} 可知，\(f(\symbfit{B})\) 是可逆矩阵，从而由上式即得 \(\symbfit{X}=\symbfit{O}\)。
+
+\textbf{证法 2}\enspace 任取矩阵方程的一个解 \(\symbfit{X}=\symbfit{C}\)，若 \(\symbfit{C}\ne\symbfit{O}\)，则 \(\mathrm r(\symbfit{C})=r\ge1\)。由\hyperref[ex:6.23]{例 6.23} 可知，\(\symbfit{A},\symbfit{B}\) 至少有 \(r\) 个相同的特征值，这与 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值相矛盾。因此 \(\symbfit{C}=\symbfit{O}\)，即矩阵方程只有零解。\(\mdlgwhtsquare\)
+
+例 6.88 是一个很强的结论，我们给出它的 3 个应用。
+
+\BookEntry{例 6.89}{ex:6.89}设 \(n\) 阶方阵 \(\symbfit{A},\symbfit{B}\) 的特征值全部大于零且满足 \(\symbfit{A}^2=\symbfit{B}^2\)，求证：\(\symbfit{A}=\symbfit{B}\)。
+
+\textbf{证明}\enspace 由 \(\symbfit{A}^2=\symbfit{B}^2\) 可得 \(\symbfit{A}(\symbfit{A}-\symbfit{B})=(\symbfit{A}-\symbfit{B})(-\symbfit{B})\)，即 \(\symbfit{A}-\symbfit{B}\) 是矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{X}(-\symbfit{B})\) 的解。注意到 \(\symbfit{A}\) 的特征值全部大于零，\(-\symbfit{B}\) 的特征值全部小于零，故它们没有公共的特征值，由\hyperref[ex:6.88]{例 6.88} 可得 \(\symbfit{A}-\symbfit{B}=\symbfit{O}\)，即 \(\symbfit{A}=\symbfit{B}\)。\(\mdlgwhtsquare\)
+
+\hyperref[ex:6.90]{例 6.90} 是\hyperref[ex:6.62]{例 6.62} 的分块版本，可用于分块对角矩阵的化简。
+
+\BookEntry{例 6.90}{ex:6.90}设 \(\symbfit{A}=\operatorname{diag}\{\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\}\) 为 \(n\) 阶分块对角矩阵，其中 \(\symbfit{A}_i\) 是 \(n_i\) 阶矩阵且两两没有公共的特征值。设 \(\symbfit{B}\) 是 \(n\) 阶矩阵，满足 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：\(\symbfit{B}=\operatorname{diag}\{\symbfit{B}_1,\symbfit{B}_2,\dots,\symbfit{B}_m\}\)，其中 \(\symbfit{B}_i\) 也是 \(n_i\) 阶矩阵。
+
+\textbf{证明}\enspace 按照 \(\symbfit{A}\) 的分块方式对 \(\symbfit{B}\) 进行分块，可设 \(\symbfit{B}=(\symbfit{B}_{ij})\)，其中 \(\symbfit{B}_{ij}\) 是 \(n_i\times n_j\) 矩阵。由 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 可知，对任意的 \(i,j\)，有 \(\symbfit{A}_i\symbfit{B}_{ij}=\symbfit{B}_{ij}\symbfit{A}_j\)。因为 \(\symbfit{A}_i,\symbfit{A}_j\)（\(i\ne j\)）没有公共的特征值，故由\hyperref[ex:6.88]{例 6.88} 可得 \(\symbfit{B}_{ij}=\symbfit{O}\)（\(i\ne j\)），从而 \(\symbfit{B}=\operatorname{diag}\{\symbfit{B}_{11},\symbfit{B}_{22},\dots,\symbfit{B}_{mm}\}\) 也是分块对角矩阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.91}{ex:6.91}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m,n\) 阶矩阵，\(V\) 为 \(m\times n\) 矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}\)。求证：\(\varphi\) 是线性自同构的充要条件是 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值。此时，对任一 \(m\times n\) 矩阵 \(\symbfit{C}\)，矩阵方程 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 存在唯一解。
+
+\textbf{证明}\enspace 若 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值，则由\hyperref[ex:6.88]{例 6.88} 可知，\(\varphi\) 是 \(V\) 上的单映射，从而是线性自同构。若 \(\symbfit{A},\symbfit{B}\) 有公共的特征值 \(\lambda_0\)，则 \(\lambda_0\) 也是 \(\symbfit{B}'\) 的特征值。设 \(\symbfit{\alpha},\symbfit{\beta}\) 为对应的特征向量，即 \(\symbfit{A}\symbfit{\alpha}=\lambda_0\symbfit{\alpha}\)，\(\symbfit{B}'\symbfit{\beta}=\lambda_0\symbfit{\beta}\)，则 \(\symbfit{\alpha}\symbfit{\beta}'\ne\symbfit{O}\) 且
+\[
+\varphi(\symbfit{\alpha}\symbfit{\beta}')=(\symbfit{A}\symbfit{\alpha})\symbfit{\beta}'-\symbfit{\alpha}(\symbfit{B}'\symbfit{\beta})'=\lambda_0\symbfit{\alpha}\symbfit{\beta}'-\lambda_0\symbfit{\alpha}\symbfit{\beta}'=\symbfit{O},
+\]
+
+%% 来源：PDF 347 / 原印 337
+\WhiteErrataSource{347}%
+于是 \(\operatorname{Ker}\varphi\ne0\)，从而 \(\varphi\) 不是线性自同构。\(\mdlgwhtsquare\)
+
+例 6.91 在处理 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 型矩阵方程解的存在唯一性等方面有着诸多的应用，下面是两个典型的例子。
+
+\BookEntry{例 6.92}{ex:6.92}设 \(n\) 阶实矩阵 \(\symbfit{A}\) 的所有特征值都是正实数，证明：对任一实对称矩阵 \(\symbfit{C}\)，存在唯一的实对称矩阵 \(\symbfit{B}\)，满足 \(\symbfit{A}'\symbfit{B}+\symbfit{B}\symbfit{A}=\symbfit{C}\)。
+
+\textbf{证明}\enspace 考虑矩阵方程 \(\symbfit{A}'\symbfit{X}-\symbfit{X}(-\symbfit{A})=\symbfit{C}\)，注意到 \(\symbfit{A}'\) 的特征值全部大于零，\(-\symbfit{A}\) 的特征值全部小于零，它们没有公共的特征值，故由\hyperref[ex:6.91]{例 6.91} 可得上述矩阵方程存在唯一解 \(\symbfit{X}=\symbfit{B}\)。容易验证 \(\symbfit{X}=\overline{\symbfit{B}},\,\symbfit{B}'\) 也都是上述矩阵方程的解，故由解的唯一性可知 \(\symbfit{B}=\overline{\symbfit{B}}\) 且 \(\symbfit{B}=\symbfit{B}'\)，即 \(\symbfit{B}\) 为实对称矩阵，结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.70}{w-repeat-6-70-2}设 \(m\) 阶矩阵 \(\symbfit{A}\) 与 \(n\) 阶矩阵 \(\symbfit{B}\) 没有公共的特征值，且 \(\symbfit{A},\symbfit{B}\) 均可对角化，又 \(\symbfit{C}\) 为 \(m\times n\) 矩阵，求证：\(\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 也可对角化。
+
+\textbf{证法 2}\enspace 由\hyperref[ex:6.91]{例 6.91} 可知，矩阵方程 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 存在唯一解 \(\symbfit{X}=\symbfit{X}_0\)。考虑如下相似变换：
+\[
+\begin{aligned}
+&\begin{pmatrix}\symbfit{I}_m&\symbfit{X}_0\\\symbfit{O}&\symbfit{I}_n\end{pmatrix}
+\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_m&-\symbfit{X}_0\\\symbfit{O}&\symbfit{I}_n\end{pmatrix}\\
+&\qquad=\begin{pmatrix}\symbfit{A}&-\symbfit{A}\symbfit{X}_0+\symbfit{X}_0\symbfit{B}+\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}
+=\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix},
+\end{aligned}
+\]
+由\hyperref[ex:6.68]{例 6.68} 可知上式最右边的分块对角矩阵可对角化，于是原矩阵也可对角化。\(\mdlgwhtsquare\)
+
+\ItemHeading{4. Cayley-Hamilton 定理的应用：特征多项式诱导的直和分解}
+\BookEntry{例 6.93}{ex:6.93}设 \(\varphi\) 是复线性空间 \(V\) 上的线性变换，又有两个复系数多项式：
+\[
+f(x)=x^m+a_1x^{m-1}+\cdots+a_m,\quad g(x)=x^n+b_1x^{n-1}+\cdots+b_n.
+\]
+设 \(\sigma=f(\varphi),\,\tau=g(\varphi)\)，矩阵 \(\symbfit{C}\) 是 \(f(x)\) 的友阵，即
+\[
+\symbfit{C}=\begin{pmatrix}
+0&0&0&\cdots&-a_m\\
+1&0&0&\cdots&-a_{m-1}\\
+0&1&0&\cdots&-a_{m-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&\cdots&1&-a_1
+\end{pmatrix}.
+\]
+若 \(g(\symbfit{C})\) 是可逆矩阵，求证：\(\operatorname{Ker}\sigma\tau=\operatorname{Ker}\sigma\oplus\operatorname{Ker}\tau\)。
+
+%% 来源：PDF 348 / 原印 338
+\textbf{证明}\enspace 经计算可知 \(\symbfit{C}\) 的特征多项式就是 \(f(x)\)，故由\hyperref[ex:6.84]{例 6.84} 可得 \((f(x),g(x))=1\)，再由\hyperref[ex:white-5-78]{例 5.78} 完全类似的证明可知结论成立。\(\mdlgwhtsquare\)
+
+利用 Cayley-Hamilton 定理，我们可以将\hyperref[ex:white-5-78]{例 5.78} 推广为如下的命题。
+
+\BookEntry{例 6.94}{ex:6.94}设 \(\varphi\) 是数域 \(\mathbb K\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，其特征多项式是 \(f(\lambda)\) 且 \(f(\lambda)=f_1(\lambda)f_2(\lambda)\)，其中 \(f_1(\lambda),\,f_2(\lambda)\) 是互素的首一多项式。令 \(V_1=\operatorname{Ker} f_1(\varphi)\)，\(V_2=\operatorname{Ker}f_2(\varphi)\)，求证：
+
+(1) \(V_1,V_2\) 是 \(\varphi\)-不变子空间且 \(V=V_1\oplus V_2\)；
+
+(2) \(V_1=\operatorname{Im} f_2(\varphi)\)，\(V_2=\operatorname{Im} f_1(\varphi)\)；
+
+(3) \(\varphi|_{V_1}\) 的特征多项式是 \(f_1(\lambda)\)，\(\varphi|_{V_2}\) 的特征多项式是 \(f_2(\lambda)\)。
+
+\textbf{证明}\enspace (1) 由 Cayley-Hamilton 定理可得 \(f(\varphi)=f_1(\varphi)f_2(\varphi)=\symbf{0}\)，故由\hyperref[ex:white-5-78]{例 5.78} 可知 (1) 的结论成立。
+
+(2) 由 \(f_1(\varphi)f_2(\varphi)=\symbf{0}\) 可得 \(\operatorname{Im}f_2(\varphi)\subseteq\operatorname{Ker}f_1(\varphi)=V_1\)，\(\operatorname{Im}f_1(\varphi)\subseteq\operatorname{Ker}f_2(\varphi)=V_2\)。因为 \(V=V_1\oplus V_2\)，故由维数公式可得
+\[
+\begin{aligned}
+\dim\operatorname{Im} f_2(\varphi)&=\dim V-\dim\operatorname{Ker} f_2(\varphi)=\dim V-\dim V_2=\dim V_1,\\
+\dim\operatorname{Im} f_1(\varphi)&=\dim V-\dim\operatorname{Ker} f_1(\varphi)=\dim V-\dim V_1=\dim V_2,
+\end{aligned}
+\]
+从而 \(V_1=\operatorname{Im} f_2(\varphi)\)，\(V_2=\operatorname{Im} f_1(\varphi)\)。
+
+(3) 设 \(\varphi|_{V_i}\) 的特征多项式为 \(g_i(\lambda)\)（\(i=1,2\)），则由\hyperref[ex:6.3]{例 6.3} 可得
+\begin{equation}\label{w-eq-6-8}
+f(\lambda)=f_1(\lambda)f_2(\lambda)=g_1(\lambda)g_2(\lambda).
+\end{equation}
+注意到 \(f_i(\varphi|_{V_i})=f_i(\varphi)|_{V_i}=\symbf{0}\)，即 \(\varphi|_{V_i}\) 适合多项式 \(f_i(\lambda)\)，因此 \(\varphi|_{V_i}\) 的特征值也适合 \(f_i(\lambda)\)，即 \(g_i(\lambda)\) 的根都是 \(f_i(\lambda)\) 的根。因为 \((f_1(\lambda),f_2(\lambda))=1\)，故 \(f_1(\lambda)\) 与 \(f_2(\lambda)\) 没有公共根，从而由 \(f_i(\lambda)\) 的首一性和 \eqref{w-eq-6-8} 式即得 \(f_1(\lambda)=g_1(\lambda)\)，\(f_2(\lambda)=g_2(\lambda)\)。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace (1) 例 6.94 告诉我们，对数域 \(\mathbb K\) 上的线性变换，其特征多项式的互素因式分解可以诱导出全空间的直和分解。特别地，当 \(\mathbb K\) 是复数域时，特征多项式的标准因式分解可以诱导出全空间的根子空间直和分解，进一步还可以得到循环子空间直和分解，从而给出了 Jordan 标准型理论的几何构造。当 \(\mathbb K\) 是一般的数域时，上述直和分解也能解决许多有趣的问题。这些内容我们将在第 7 章详细阐述。
+
+(2) 例 6.94 的结论还可以进一步推广，例如不限定 \(f(\lambda)\) 是 \(\varphi\) 的特征多项式，而只要求 \(\varphi\) 适合它（比如 \(\varphi\) 的极小多项式 \(m(\lambda)\)），则由完全相同的讨论可以证明例 6.94 的 (1) 和 (2) 都成立。特别地，如果考虑极小多项式的首一互素因式分解
+%% 来源：PDF 349 / 原印 339
+\(m(\lambda)=m_1(\lambda)m_2(\lambda)\)，\(V_1=\operatorname{Ker}m_1(\varphi)\)，\(V_2=\operatorname{Ker}m_2(\varphi)\)，则由完全类似的讨论可以证明：\(\varphi|_{V_i}\) 的极小多项式就是 \(m_i(\lambda)\)。我们把验证的细节留给读者自己完成。
+
+\ItemHeading{5. Cayley-Hamilton 定理的其他应用}
+\BookEntry{例 6.95}{ex:6.95}设 \(\symbfit{A}\) 为 \(n\) 阶矩阵，\(\symbfit{C}\) 为 \(k\times n\) 矩阵，且对任意的 \(\lambda\in\mathbb C\)，\(\begin{pmatrix}\symbfit{A}-\lambda\symbfit{I}_n\\\symbfit{C}\end{pmatrix}\) 均为列满秩阵。证明：对任意的 \(\lambda\in\mathbb C\)，
+\(\begin{pmatrix}\symbfit{C}\\\symbfit{C}(\symbfit{A}-\lambda\symbfit{I}_n)\\\symbfit{C}(\symbfit{A}-\lambda\symbfit{I}_n)^2\\\vdots\\\symbfit{C}(\symbfit{A}-\lambda\symbfit{I}_n)^{n-1}\end{pmatrix}\) 均为列满秩阵。
+
+\textbf{证明}\enspace 由线性方程组求解理论可知，对任意的 \(\lambda\in\mathbb C\)，下列线性方程组只有零解：
+\begin{equation}\label{w-eq-6-9}
+\begin{cases}
+(\symbfit{A}-\lambda\symbfit{I}_n)\symbfit{x}=\symbf{0},\\
+\symbfit{C}\symbfit{x}=\symbf{0}.
+\end{cases}
+\end{equation}
+而要证明结论，只要证明对任意的 \(\lambda\in\mathbb C\)，下列线性方程组只有零解即可：
+\begin{equation}\label{w-eq-6-10}
+\begin{cases}
+\symbfit{C}\symbfit{x}=\symbf{0},\\
+\symbfit{C}(\symbfit{A}-\lambda\symbfit{I}_n)\symbfit{x}=\symbf{0},\\
+\symbfit{C}(\symbfit{A}-\lambda\symbfit{I}_n)^2\symbfit{x}=\symbf{0},\\
+\qquad\cdots\cdots\cdots\\
+\symbfit{C}(\symbfit{A}-\lambda\symbfit{I}_n)^{n-1}\symbfit{x}=\symbf{0}.
+\end{cases}
+\end{equation}
+任取 \(\lambda_0\in\mathbb C\) 以及对应线性方程组 \eqref{w-eq-6-10} 的任一解 \(\symbfit{x}_0\)，则有 \(\symbfit{C}\symbfit{x}_0=\symbf{0}\)，\(\symbfit{C}\symbfit{A}\symbfit{x}_0=\symbf{0}\)，\(\dots\)，\(\symbfit{C}\symbfit{A}^{n-1}\symbfit{x}_0=\symbf{0}\)，因此对任意次数小于 \(n\) 的多项式 \(g(x)\)，均有 \(\symbfit{C}g(\symbfit{A})\symbfit{x}_0=\symbf{0}\)。设
+\[
+f(\lambda)=|\lambda\symbfit{I}_n-\symbfit{A}|=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n)
+\]
+为 \(\symbfit{A}\) 的特征多项式，则由 Cayley-Hamilton 定理可得
+\[
+(\symbfit{A}-\lambda_1\symbfit{I}_n)(\symbfit{A}-\lambda_2\symbfit{I}_n)\cdots(\symbfit{A}-\lambda_n\symbfit{I}_n)=\symbfit{O}.
+\]
+因此 \(\symbfit{y}=(\symbfit{A}-\lambda_2\symbfit{I}_n)\cdots(\symbfit{A}-\lambda_n\symbfit{I}_n)\symbfit{x}_0\) 既满足 \((\symbfit{A}-\lambda_1\symbfit{I}_n)\symbfit{y}=\symbf{0}\)，又满足 \(\symbfit{C}\symbfit{y}=\symbf{0}\)，故由线性方程组 \eqref{w-eq-6-9} 只有零解可得 \(\symbfit{y}=(\symbfit{A}-\lambda_2\symbfit{I}_n)\cdots(\symbfit{A}-\lambda_n\symbfit{I}_n)\symbfit{x}_0=\symbf{0}\)。不断重复上述论证，最后可得 \(\symbfit{x}_0=\symbf{0}\)，结论得证。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 350 / 原印 340
+\BookEntry{例 6.96}{ex:6.96}设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，\(\symbfit{B}\) 是 \(n\times m\) 矩阵，分块矩阵 \((\symbfit{B},\symbfit{A}\symbfit{B},\dots,\symbfit{A}^{n-2}\symbfit{B},\symbfit{A}^{n-1}\symbfit{B})\) 的秩为 \(r\)。证明：存在 \(n\) 阶可逆矩阵 \(\symbfit{P}\)，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{O}&\symbfit{A}_{22}\end{pmatrix},\quad
+\symbfit{P}^{-1}\symbfit{B}=\begin{pmatrix}\symbfit{B}_1\\\symbfit{O}\end{pmatrix},
+\]
+其中 \(\symbfit{A}_{11}\) 是 \(r\) 阶矩阵，\(\symbfit{B}_1\) 是 \(r\times m\) 矩阵。
+
+\textbf{证明}\enspace 设 \((\symbfit{B},\symbfit{A}\symbfit{B},\dots,\symbfit{A}^{n-2}\symbfit{B},\symbfit{A}^{n-1}\symbfit{B})\) 列向量的极大无关组为 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_r\)，由基扩张定理可将其扩张为 \(\mathbb F^n\) 的一组基 \(\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n\}\)。令 \(\symbfit{P}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)\)，则 \(\symbfit{P}\) 为可逆矩阵。设 \(\symbfit{A}\) 的特征多项式为 \(f(\lambda)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_{n-1}\lambda+a_n\)，则由 Cayley-Hamilton 定理可得
+\[
+f(\symbfit{A})=\symbfit{A}^n+a_1\symbfit{A}^{n-1}+\cdots+a_{n-1}\symbfit{A}+a_n\symbfit{I}_n=\symbfit{O},
+\]
+从而
+\[
+\symbfit{A}^n\symbfit{B}=-a_1\symbfit{A}^{n-1}\symbfit{B}-\cdots-a_{n-1}\symbfit{A}\symbfit{B}-a_n\symbfit{B}.
+\]
+由上式容易验证 \(\symbfit{A}\symbfit{\alpha}_i\)（\(1\le i\le r\)）都是 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_r\) 的线性组合，于是 \(\symbfit{A}\symbfit{P}=\symbfit{P}\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{O}&\symbfit{A}_{22}\end{pmatrix}\)，即有 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{O}&\symbfit{A}_{22}\end{pmatrix}\)。又 \(\symbfit{B}\) 的列向量都是 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_r\) 的线性组合，于是 \(\symbfit{B}=\symbfit{P}\begin{pmatrix}\symbfit{B}_1\\\symbfit{O}\end{pmatrix}\)，即有 \(\symbfit{P}^{-1}\symbfit{B}=\begin{pmatrix}\symbfit{B}_1\\\symbfit{O}\end{pmatrix}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.97}{ex:6.97}设 \(\symbfit{A}\) 是数域 \(\mathbb F\) 上的 \(n\) 阶矩阵，递归地定义矩阵序列 \(\{\symbfit{A}_k\}_{k=1}^\infty\)：
+\[
+\symbfit{A}_1=\symbfit{A},\quad p_k=-\frac1k\operatorname{tr}(\symbfit{A}_k),\quad
+\symbfit{A}_{k+1}=\symbfit{A}(\symbfit{A}_k+p_k\symbfit{I}_n),\quad k=1,2,\dots.
+\]
+求证：\(\symbfit{A}_{n+1}=\symbfit{O}\)。
+
+\textbf{证明}\enspace 设 \(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，它们的幂和记为 \(s_k=\displaystyle\sum_{i=1}^n\lambda_i^k=\operatorname{tr}(\symbfit{A}^k)\)，它们的初等对称多项式记为 \(\sigma_k\)，则 \(\symbfit{A}\) 的特征多项式为
+\[
+f(\lambda)=\lambda^n-\sigma_1\lambda^{n-1}+\cdots+(-1)^{n-1}\sigma_{n-1}\lambda+(-1)^n\sigma_n.
+\]
+下面用归纳法证明：\(p_k=(-1)^k\sigma_k\)（\(1\le k\le n\)）。\(p_1=-\operatorname{tr}(\symbfit{A})=-\sigma_1\)，结论成立。假设小于等于 \(k\) 时结论成立，则 \(\symbfit{A}_{k+1}=\symbfit{A}^{k+1}-\sigma_1\symbfit{A}^k+\cdots+(-1)^k\sigma_k\symbfit{A}\)。由 Newton 公式可得
+\[
+\begin{aligned}
+p_{k+1}&=-\frac1{k+1}\operatorname{tr}(\symbfit{A}_{k+1})\\
+&=-\frac1{k+1}(s_{k+1}-s_k\sigma_1+\cdots+(-1)^ks_1\sigma_k)=(-1)^{k+1}\sigma_{k+1},
+\end{aligned}
+\]
+结论得证。最后，由 Cayley-Hamilton 定理可得
+\[
+\symbfit{A}_{n+1}=\symbfit{A}^{n+1}-\sigma_1\symbfit{A}^n+\cdots+(-1)^n\sigma_n\symbfit{A}=f(\symbfit{A})\symbfit{A}=\symbfit{O}.\quad\mdlgwhtsquare
+\]
+

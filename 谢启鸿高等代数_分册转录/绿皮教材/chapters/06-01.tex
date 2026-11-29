@@ -1,0 +1,310 @@
+\section{特征值和特征向量}\label{sec:green:6.1}
+\SourcePage{283}{267}
+在这一章及下一章中，我们主要研究有限维线性空间上的线性变换。我们特别关心这样一个问题：给定线性空间 $V$ 上的线性变换 $\varphi$，能否找到 $V$ 的一组基，使线性变换 $\varphi$ 在这组基下的表示矩阵具有特别简单的形状？比如，若我们能找到 $V$ 的一组基 $\{e_1,e_2,\cdots,e_n\}$，使线性变换 $\varphi$ 在这组基下的表示矩阵为对角阵：
+\[
+\begin{pmatrix}a_1&&&\\&a_2&&\\&&\ddots&\\&&&a_n\end{pmatrix}.
+\]
+这时，若 $\alpha=k_1e_1+k_2e_2+\cdots+k_ne_n$，则
+\[
+\varphi(\alpha)=a_1k_1e_1+a_2k_2e_2+\cdots+a_nk_ne_n.
+\]
+线性变换 $\varphi$ 的表达式非常简单，线性变换 $\varphi$ 的许多性质也变得一目了然。例如，若 $a_1,a_2,\cdots,a_r$ 不为零，而 $a_{r+1}=\cdots=a_n=0$，则 $\varphi$ 的秩为 $r$，且 $\operatorname{Im}\varphi$ 就是由 $\{e_1,e_2,\cdots,e_r\}$ 生成的子空间，而 $\operatorname{Ker}\varphi$ 则是由 $\{e_{r+1},\cdots,e_n\}$ 生成的子空间。
+
+由第四章我们已经知道，一个线性变换在不同基下的表示矩阵是相似的。因此用矩阵的语言重述上面提到的问题就是：能否找到一类特别简单的矩阵，使任一矩阵都与这类矩阵中的某一个相似？比如，我们可以问：是否所有的矩阵都相似于对角阵？若不然，哪一类矩阵可以相似于对角阵？
+
+由第四章第 5 节知道，若线性空间 $V$ 可分解为
+\begin{equation}\label{eq:6.1.1}
+ V=V_1\oplus V_2\oplus\cdots\oplus V_m,
+\end{equation}
+其中每个 $V_i$ 都是线性变换 $\varphi$ 的不变子空间，那么 $\varphi$ 可以表示为分块对角阵。我们当然希望 \eqref{eq:6.1.1} 式中的 $V_i$ 越小越好。最小的非零子空间是一维子空间。若 $V_i$\SourcePage{284}{268} 是一维子空间，$x$ 是其中的任一非零向量，$\varphi$ 在 $V_i$ 上的作用相当于一个数乘，于是存在 $\lambda_0\in\mathbb K$，使
+\[
+\varphi(x)=\lambda_0x.
+\]
+
+\BookEntry{定义 6.1.1}{def:6.1.1} 设 $\varphi$ 是数域 $\mathbb K$ 上线性空间 $V$ 上的线性变换，若 $\lambda_0\in\mathbb K$，$x\in V$ 且 $x\ne0$，使
+\begin{equation}\label{eq:6.1.2}
+ \varphi(x)=\lambda_0x,
+\end{equation}
+则称 $\lambda_0$ 是线性变换 $\varphi$ 的一个特征值，向量 $x$ 称为 $\varphi$ 关于特征值 $\lambda_0$ 的特征向量。
+
+由 \eqref{eq:6.1.2} 式我们可以看出，$\varphi$ 关于特征值 $\lambda_0$ 的全体特征向量再加上零向量构成 $V$ 的一个子空间。事实上，若向量 $x,y$ 是关于特征值 $\lambda_0$ 的特征向量，则
+\begin{align*}
+ \varphi(x+y)&=\varphi(x)+\varphi(y)=\lambda_0x+\lambda_0y=\lambda_0(x+y),\\
+ \varphi(cx)&=c\varphi(x)=c\lambda_0x=\lambda_0(cx).
+\end{align*}
+因此 $\varphi$ 的关于特征值 $\lambda_0$ 的全体特征向量加上零向量构成 $V$ 的子空间，记为 $V_{\lambda_0}$，称为 $\varphi$ 的关于特征值 $\lambda_0$ 的特征子空间。显然 $V_{\lambda_0}$ 是 $\varphi$ 的不变子空间。
+
+现在设 $\varphi$ 在某组基下的表示矩阵为 $A$，向量 $x$ 在这组基下可表示为一个列向量 $\alpha$。这时 \eqref{eq:6.1.2} 式等价于
+\begin{equation}\label{eq:6.1.3}
+ A\alpha=\lambda_0\alpha,
+\end{equation}
+\eqref{eq:6.1.3} 式也等价于
+\begin{equation}\label{eq:6.1.4}
+ (\lambda_0 I_n-A)\alpha=0.
+\end{equation}
+
+\BookEntry{定义 6.1.2}{def:6.1.2} 设 $A$ 是数域 $\mathbb K$ 上的 $n$ 阶方阵，若存在 $\lambda_0\in\mathbb K$ 及 $n$ 维非零列向量 $\alpha$，使 \eqref{eq:6.1.3} 式成立，则称 $\lambda_0$ 为矩阵 $A$ 的一个特征值，$\alpha$ 为 $A$ 关于特征值 $\lambda_0$ 的特征向量。齐次线性方程组 $(\lambda_0 I_n-A)x=0$ 的解空间 $V_{\lambda_0}$ 称为 $A$ 关于特征值 $\lambda_0$ 的特征子空间。
+
+我们已经定义了线性变换与矩阵的特征值，现在的问题是如何来求一个线性变换或一个矩阵的特征值？从 \eqref{eq:6.1.4} 式可以看出，要使 $\alpha$ 非零，必须 $|\lambda_0 I_n-A|=0$。反过来，若 $\lambda_0\in\mathbb K$ 且 $|\lambda_0 I_n-A|=0$，则 \eqref{eq:6.1.4} 式有非零解 $\alpha$。因此寻找矩阵 $A$ 的特征值等价于寻找行列式 $|\lambda I_n-A|=0$ 时 $\lambda$ 的值。设 $A=(a_{ij})$，则
+\begin{equation}\label{eq:6.1.5}
+ |\lambda I_n-A|=\begin{vmatrix}
+ \lambda-a_{11}&-a_{12}&\cdots&-a_{1n}\\
+ -a_{21}&\lambda-a_{22}&\cdots&-a_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ -a_{n1}&-a_{n2}&\cdots&\lambda-a_{nn}
+ \end{vmatrix}
+\end{equation}
+\SourcePage{285}{269}
+是一个以 $\lambda$ 为未知数的 $n$ 次首一多项式。
+
+\BookEntry{定义 6.1.3}{def:6.1.3} 设 $A$ 是 $n$ 阶方阵，称 $|\lambda I_n-A|$ 为 $A$ 的特征多项式。
+
+由上面的讨论可得矩阵 $A$ 的特征值就是它的特征多项式的根。读者会提出这样的问题：既然同一个线性变换在不同基下的表示矩阵是相似的，那么相似矩阵是否有相同的特征值？回答是肯定的，这就是下面的定理。
+
+\BookEntry{定理 6.1.1}{thm:6.1.1} 若 $B$ 与 $A$ 相似，则 $B$ 与 $A$ 具有相同的特征多项式，从而具有相同的特征值（计重数）。
+
+\BookProof 设 $B=P^{-1}AP$，其中 $P$ 是可逆阵，则
+\[
+ |\lambda I_n-B|=|P^{-1}(\lambda I_n-A)P|=|P^{-1}||\lambda I_n-A||P|=|\lambda I_n-A|.
+\]
+因此相似矩阵必有相同的特征多项式，从而必有相同的特征值（计重数）。\qedbook
+
+\BookEntry{定义 6.1.4}{def:6.1.4} 设 $\varphi$ 是线性空间 $V$ 上的线性变换，$\varphi$ 在 $V$ 的某组基下的表示矩阵为 $A$，由定理 6.1.1 知 $|\lambda I_n-A|$ 与基或表示矩阵的选取无关，称 $|\lambda I_n-A|$ 为 $\varphi$ 的特征多项式，记为 $|\lambda I_V-\varphi|$。
+
+设
+\begin{align*}
+ |\lambda I_n-A|&=\lambda^n+a_1\lambda^{n-1}+\cdots+a_{n-1}\lambda+a_n\\
+ &=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n).
+\end{align*}
+由\hyperref[thm:5.6.2]{Vieta 定理}知 $\lambda_1+\lambda_2+\cdots+\lambda_n=-a_1$，$\lambda_1\lambda_2\cdots\lambda_n=(-1)^n a_n$。由行列式 \eqref{eq:6.1.5} 不难看出 $a_1=-(a_{11}+a_{22}+\cdots+a_{nn})=-\operatorname{tr}(A)$，$a_n=(-1)^n|A|$。因此将 $A$ 的特征值在分裂域中按重数计，它们的和与积分别为
+\begin{align*}
+ \lambda_1+\lambda_2+\cdots+\lambda_n&=\operatorname{tr}(A),\\
+ \lambda_1\lambda_2\cdots\lambda_n&=|A|.
+\end{align*}
+
+从上面的分析我们可以得出求一个矩阵的特征值与特征向量的方法：作矩阵 $\lambda I_n-A$（通常称为 $A$ 的特征矩阵）并求出特征多项式 $|\lambda I_n-A|$ 的根，这就是 $A$ 的特征值。将每个特征值代入线性方程组
+\[
+ (\lambda I_n-A)x=0,
+\]
+求出非零解，就是对应的特征向量。
+
+\SourcePage{286}{270}
+\BookEntry{例 6.1.1}{ex:6.1.1} 设 $A$ 是一个上三角阵：
+\[
+ \begin{pmatrix}
+ a_{11}&a_{12}&\cdots&a_{1n}\\
+ 0&a_{22}&\cdots&a_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ 0&0&\cdots&a_{nn}
+ \end{pmatrix}.
+\]
+求 $A$ 的特征值。
+
+\BookSolution $|\lambda I_n-A|$ 是一个上三角行列式，因此
+\[
+ |\lambda I_n-A|=(\lambda-a_{11})(\lambda-a_{22})\cdots(\lambda-a_{nn}),
+\]
+即 $A$ 的特征值等于 $A$ 主对角线上的元素 $a_{11},a_{22},\cdots,a_{nn}$。对下三角阵也有类似的结论。
+
+\BookEntry{例 6.1.2}{ex:6.1.2} 求下列三阶矩阵的特征值与特征向量：
+\[
+ A=\begin{pmatrix}3&1&-1\\2&2&-1\\2&2&0\end{pmatrix}.
+\]
+
+\BookSolution $A$ 的特征多项式为
+\[
+ \begin{vmatrix}\lambda-3&-1&1\\-2&\lambda-2&1\\-2&-2&\lambda\end{vmatrix}
+ =\lambda^3-5\lambda^2+8\lambda-4=(\lambda-1)(\lambda-2)^2,
+\]
+因此 $A$ 的特征值为 $1,2$。设特征向量
+\[
+ x=\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix},
+\]
+将 $\lambda=1$ 代入 $(\lambda I_3-A)x=0$ 得
+\[
+ \begin{cases}
+ -2x_1-x_2+x_3=0,\\
+ -2x_1-x_2+x_3=0,\\
+ -2x_1-2x_2+x_3=0.
+ \end{cases}
+\]
+\SourcePage{287}{271}
+这个方程组系数矩阵的秩为 $2$，故只有一个线性无关的解，可取为
+\[
+ \xi_1=\begin{pmatrix}1\\0\\2\end{pmatrix}.
+\]
+同理将 $\lambda=2$ 代入 $(\lambda I_3-A)x=0$，解得（也只有一个线性无关的解）
+\[
+ \xi_2=\begin{pmatrix}1\\1\\2\end{pmatrix}.
+\]
+故关于特征值 $1$ 的特征向量为 $c_1\xi_1$，关于特征值 $2$ 的特征向量为 $c_2\xi_2$，其中 $c_1,c_2$ 为 $\mathbb K$ 中任意的非零数。
+
+\BookEntry{例 6.1.3}{ex:6.1.3} 求下列矩阵的特征值：
+\[
+ A=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+
+\BookSolution 因为
+\[
+ \begin{vmatrix}\lambda&1\\-1&\lambda\end{vmatrix}=\lambda^2+1,
+\]
+所以 $A$ 在复数域中的特征值为 $\mathrm i,-\mathrm i$。
+
+例 6.1.3 表明，即使是有理数域上的矩阵，其特征值有可能是虚数。这就是说，对数域 $\mathbb K$ 上的矩阵（或相应的线性变换），有可能在 $\mathbb K$ 中不存在特征值。但是对复数域来说，任一 $n$ 阶方阵总存在特征值。因此在考虑特征值问题时，我们常常放在复数域里讨论。
+
+我们从例 6.1.1 也看到，一个上三角（或下三角）阵的特征值都在主对角线上。如果能把一个矩阵相似地变换到一个上三角阵，那么它的特征值也就一目了然了。但是，由于一个矩阵的特征值有可能是虚数，故数域 $\mathbb K$ 上的矩阵未必能相似于一个上三角阵。然而复数域 $\mathbb C$ 上的矩阵总相似于上三角（或下三角）阵。
+
+\BookEntry{定理 6.1.2}{thm:6.1.2} 任一复方阵必相似于一上三角阵。
+
+\BookProof 设 $A$ 是 $n$ 阶复方阵，现对 $n$ 用数学归纳法。当 $n=1$ 时结论显然成立。假设对 $n-1$ 阶矩阵结论成立，现对 $n$ 阶矩阵 $A$ 来证明。设 $\lambda_1$ 是 $A$ 的一个特征值，则存在非零列向量 $\alpha_1$，使
+\[
+ A\alpha_1=\lambda_1\alpha_1.
+\]
+\SourcePage{288}{272}
+将 $\alpha_1$ 作为 $\mathbb C_n$ 的一个基向量，并扩展为 $\mathbb C_n$ 的一组基 $\{\alpha_1,\alpha_2,\cdots,\alpha_n\}$。将这些基向量按照列分块方式拼成矩阵 $P=(\alpha_1,\alpha_2,\cdots,\alpha_n)$，则 $P$ 为 $n$ 阶非异阵，且
+\begin{align*}
+ AP&=A(\alpha_1,\alpha_2,\cdots,\alpha_n)=(A\alpha_1,A\alpha_2,\cdots,A\alpha_n)\\
+   &=(\alpha_1,\alpha_2,\cdots,\alpha_n)\begin{pmatrix}\lambda_1&*\\O&A_1\end{pmatrix},
+\end{align*}
+其中 $A_1$ 是一个 $n-1$ 阶方阵。注意到 $P=(\alpha_1,\alpha_2,\cdots,\alpha_n)$ 非异，上式即为
+\[
+ P^{-1}AP=\begin{pmatrix}\lambda_1&*\\O&A_1\end{pmatrix}.
+\]
+因为 $A_1$ 是一个 $n-1$ 阶方阵，所以由归纳假设可知，存在 $n-1$ 阶非异阵 $Q$，使 $Q^{-1}A_1Q$ 是一个上三角阵。令
+\[
+ R=\begin{pmatrix}1&O\\O&Q\end{pmatrix},
+\]
+则 $R$ 是 $n$ 阶非异阵，且
+\begin{align*}
+ R^{-1}P^{-1}APR
+ &=\begin{pmatrix}1&O\\O&Q\end{pmatrix}^{-1}
+ \begin{pmatrix}\lambda_1&*\\O&A_1\end{pmatrix}\begin{pmatrix}1&O\\O&Q\end{pmatrix}\\
+ &=\begin{pmatrix}1&O\\O&Q^{-1}\end{pmatrix}
+ \begin{pmatrix}\lambda_1&*\\O&A_1\end{pmatrix}\begin{pmatrix}1&O\\O&Q\end{pmatrix}\\
+ &=\begin{pmatrix}\lambda_1&*\\O&Q^{-1}A_1Q\end{pmatrix}.
+\end{align*}
+这是一个上三角阵，它与 $A$ 相似。\qedbook
+
+\BookNote 虽然一般数域 $\mathbb K$ 上的矩阵未必相似于上三角阵，但是从定理 6.1.2 的证明可以看出，若数域 $\mathbb K$ 上的 $n$ 阶方阵 $A$ 的特征多项式在 $\mathbb K$ 上完全分裂，则存在 $\mathbb K$ 上的非异阵 $P$，使 $P^{-1}AP$ 是一个上三角阵。
+
+作为定理 6.1.2 的应用，我们来证明 3 个有用的命题。首先，若 $A$ 是一个 $n$ 阶矩阵，$f(x)=a_mx^m+a_{m-1}x^{m-1}+\cdots+a_1x+a_0$ 是一个多项式，记
+\[
+ f(A)=a_mA^m+a_{m-1}A^{m-1}+\cdots+a_1A+a_0I_n.
+\]
+我们来考虑矩阵 $A$ 的特征值与矩阵 $f(A)$ 的特征值之间的关系。
+
+\SourcePage{289}{273}
+\BookEntry{命题 6.1.1}{prop:6.1.1} 设 $n$ 阶矩阵 $A$ 在其特征多项式分裂域中的全部特征值为 $\lambda_1,\allowbreak\lambda_2,\allowbreak\ldots,\allowbreak\lambda_n$（按重数计），$f(x)$ 是一个多项式，则 $f(A)$ 的全部特征值为 $f(\lambda_1),f(\lambda_2),\cdots,f(\lambda_n)$。
+
+\BookProof 因为任一 $n$ 阶矩阵均复相似于上三角阵，可设
+\[
+ P^{-1}AP=\begin{pmatrix}\lambda_1&*&\cdots&*\\0&\lambda_2&\cdots&*\\
+ \vdots&\vdots&&\vdots\\0&0&\cdots&\lambda_n\end{pmatrix}.
+\]
+因为上三角阵的和、数乘及乘方仍是上三角阵，经计算不难得到
+\[
+ P^{-1}f(A)P=f(P^{-1}AP)=
+ \begin{pmatrix} f(\lambda_1)&*&\cdots&*\\0&f(\lambda_2)&\cdots&*\\
+ \vdots&\vdots&&\vdots\\0&0&\cdots&f(\lambda_n)\end{pmatrix}.
+\]
+因此 $f(A)$ 的全部特征值为 $f(\lambda_1),f(\lambda_2),\cdots,f(\lambda_n)$。\qedbook
+
+\BookEntry{命题 6.1.2}{prop:6.1.2} 设 $n$ 阶矩阵 $A$ 适合一个多项式 $g(x)$，即 $g(A)=O$，则 $A$ 的任一特征值 $\lambda_0$ 也必适合 $g(x)$，即 $g(\lambda_0)=0$。
+
+\BookProof 设 $\alpha$ 是 $A$ 关于特征值 $\lambda_0$ 的特征向量，经简单计算得
+\[
+ g(\lambda_0)\alpha=g(A)\alpha=0.
+\]
+而 $\alpha\ne0$，因此 $g(\lambda_0)=0$。\qedbook
+
+对可逆阵 $A$，其逆阵 $A^{-1}$ 的特征值和 $A$ 的特征值有什么关系呢？下面的命题回答了这个问题。
+
+\BookEntry{命题 6.1.3}{prop:6.1.3} 设 $n$ 阶矩阵 $A$ 是可逆阵，且 $A$ 在其特征多项式分裂域中的全部特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_n$（按重数计），则 $A^{-1}$ 的全部特征值为 $\lambda_1^{-1},\lambda_2^{-1},\cdots,\lambda_n^{-1}$。
+
+\BookProof 首先注意到 $A$ 是可逆阵，$\lambda_1\lambda_2\cdots\lambda_n=|A|\ne0$，因此每个 $\lambda_i\ne0$（事实上，$A$ 可逆的充分必要条件是它的特征值全不为零）。
+
+由定理 6.1.2 可设
+\[
+ P^{-1}AP=\begin{pmatrix}\lambda_1&*&\cdots&*\\0&\lambda_2&\cdots&*\\
+ \vdots&\vdots&&\vdots\\0&0&\cdots&\lambda_n\end{pmatrix}.
+\]
+\SourcePage{290}{274}
+因为上三角阵的逆阵仍是上三角阵，经计算不难得到
+\[
+ P^{-1}A^{-1}P=(P^{-1}AP)^{-1}=
+ \begin{pmatrix}\lambda_1^{-1}&*&\cdots&*\\0&\lambda_2^{-1}&\cdots&*\\
+ \vdots&\vdots&&\vdots\\0&0&\cdots&\lambda_n^{-1}\end{pmatrix}.
+\]
+因此 $A^{-1}$ 的全部特征值为 $\lambda_1^{-1},\lambda_2^{-1},\cdots,\lambda_n^{-1}$。\qedbook
+
+\ExerciseHeading{6.1}
+\begin{enumerate}
+\item 求下列矩阵的特征值与特征向量：
+\[
+ (1)\ \begin{pmatrix}3&2&2\\2&3&2\\-4&-4&-3\end{pmatrix};\qquad
+ (2)\ \begin{pmatrix}2&-1&2\\5&-3&3\\-1&0&-2\end{pmatrix};\qquad
+ (3)\ \begin{pmatrix}3&-1&-1\\7&-2&-3\\3&-1&-1\end{pmatrix}.
+\]
+\item 设 $\varphi$ 是线性空间 $V$ 上的线性变换，$V$ 有一个直和分解：
+\[
+ V=V_1\oplus V_2\oplus\cdots\oplus V_m,
+\]
+其中 $V_i$ 都是 $\varphi$-不变子空间。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item 设 $\varphi$ 限制在 $V_i$ 上的特征多项式为 $f_i(\lambda)$，求证：$\varphi$ 的特征多项式
+\[
+ f(\lambda)=f_1(\lambda)f_2(\lambda)\cdots f_m(\lambda).
+\]
+\item 设 $\lambda_0$ 是 $\varphi$ 的特征值，$V_0=\{v\in V\mid\varphi(v)=\lambda_0v\}$ 为特征子空间，$V_{i,0}=V_i\cap V_0=\{v\in V_i\mid\varphi(v)=\lambda_0v\}$，求证：
+\[
+ V_0=V_{1,0}\oplus V_{2,0}\oplus\cdots\oplus V_{m,0}.
+\]
+\end{enumerate}
+\item 设 $n$ 阶分块对角阵 $A=\operatorname{diag}\{A_1,A_2,\cdots,A_m\}$，其中 $A_i$ 是 $n_i$ 阶矩阵。
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item 任取 $A_i$ 的特征值 $\lambda_i$ 及其特征向量 $x_i\in\mathbb C^{n_i}$，求证：可在 $x_i$ 的上下添加适当多的零，得到非零向量 $\widetilde{x}_i\in\mathbb C^n$，使得 $A\widetilde{x}_i=\lambda_i\widetilde{x}_i$，即 $\widetilde{x}_i$ 是 $A$ 关于特征值 $\lambda_i$ 的特征向量，称为 $x_i$ 的延拓。
+\item 任取 $A$ 的特征值 $\lambda_0$，并设 $\lambda_0$ 是 $A_{i_1},\cdots,A_{i_r}$ 的特征值，但不是其他 $A_j$（$1\le j\le m$，$j\ne i_1,\cdots,i_r$）的特征值，求证：$A$ 关于特征值 $\lambda_0$ 的特征子空间的一组基可取为 $A_{i_k}$（$1\le k\le r$）关于特征值 $\lambda_0$ 的特征子空间的一组基的延拓的并集。
+\end{enumerate}
+\item 请利用第 3 题的结论求下列矩阵的特征值与特征向量：
+\SourcePage{291}{275}
+\[
+ (1)\ \begin{pmatrix}1&0&0&0\\0&2&0&0\\0&0&a&b\\0&0&c&d\end{pmatrix};\quad
+ (2)\ \begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&-1\\0&0&1&0\end{pmatrix};\quad
+ (3)\ \begin{pmatrix}1&3&0&0\\4&2&0&0\\0&0&3&1\\0&0&6&4\end{pmatrix}.
+\]
+\item 设 $\lambda_1,\lambda_2$ 是矩阵 $A$ 的两个不同的特征值，$\alpha_1,\alpha_2$ 分别是 $\lambda_1,\lambda_2$ 的特征向量，求证：$\alpha_1+\alpha_2$ 必不是 $A$ 的特征向量。
+\item 证明：$n$ 阶矩阵 $A$ 以任一 $n$ 维非零列向量为特征向量的充分必要条件是 $A=cI_n$，其中 $c$ 是常数。
+\item 设矩阵
+\[
+ A=\begin{pmatrix}2&1&1\\1&2&1\\1&1&a\end{pmatrix}
+\]
+是可逆阵，其伴随阵 $A^*$ 有一个特征值 $\lambda_0$ 及对应的特征向量 $\alpha=(1,b,1)'$，求 $a,b,\lambda_0$ 的值。
+\item 设矩阵
+\[
+ A=\begin{pmatrix}a&-1&c\\5&b&3\\1-c&0&-a\end{pmatrix}
+\]
+满足 $|A|=-1$，又 $A^*$ 有一个特征值 $\lambda_0$ 且对应的特征向量为 $(-1,-1,1)'$，求 $a,b,c,\lambda_0$ 的值。
+\item 求证：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item 若 $A$ 是幂零阵，即存在正整数 $k$，使 $A^k=O$，则 $A$ 的特征值全为零；
+\item 若 $A$ 是对合阵，即 $A^2=I_n$，则 $A$ 的特征值只可能为 $1$ 或 $-1$；
+\item 若 $A$ 是幂等阵，即 $A^2=A$，则 $A$ 的特征值只可能为 $0$ 或 $1$。
+\end{enumerate}
+\item 设 $\alpha,\beta$ 是两个 $n$ 维非零列向量，满足 $\alpha'\beta=0$，求矩阵 $A=\alpha\beta'$ 的全部特征值。
+\item 设 $A$ 是 $n$ 阶矩阵，若 $(A+I_n)^m=O$，求证：$A$ 是可逆阵并求出 $|A|$。
+\item 设 $A$ 是 $m\times n$ 矩阵，$B$ 是 $n\times m$ 矩阵，且 $m\ge n$。求证：
+\[
+ |\lambda I_m-AB|=\lambda^{m-n}|\lambda I_n-BA|.
+\]
+特别，若 $A,B$ 都是 $n$ 阶矩阵，则 $AB$ 与 $BA$ 有相同的特征多项式。
+\item 设 $\alpha,\beta$ 是两个 $n$ 维非零列向量，求矩阵 $I_n-\alpha\beta'$ 的全部特征值。
+\item 设 $A,B$ 为 $n$ 阶矩阵，求证：$AB+B,BA+B$ 有相同的特征值。
+\item 设 $P$ 是可逆阵，$B=PAP^{-1}-P^{-1}AP$，求证：$B$ 的特征值之和为零。
+\SourcePage{292}{276}
+\item 设 $n$ 阶复矩阵 $A,B$ 乘法可交换，即 $AB=BA$，求证：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $A,B$ 的特征子空间互为不变子空间；
+\item $A,B$ 至少有一个公共的特征向量；
+\item $A,B$ 可以同时上三角化，即存在可逆阵 $P$，使 $P^{-1}AP$ 和 $P^{-1}BP$ 都是上三角阵。
+\end{enumerate}
+\end{enumerate}

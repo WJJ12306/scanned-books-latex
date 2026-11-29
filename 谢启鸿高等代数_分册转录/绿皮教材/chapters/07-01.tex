@@ -1,0 +1,219 @@
+\section{多项式矩阵}\label{sec:green:7.1}
+\SourcePage{313}{297}
+我们将在这一章里继续探讨上一章中提出的问题：给定一个线性变换，找出一组基，使该线性变换在这组基下的表示矩阵具有比较简单的形状。这个问题等价于寻找一类比较简单的矩阵，使任一同阶方阵均与这类矩阵中的某一个相似。这类比较简单的矩阵就是所谓的相似标准型。
+
+为了解决这个问题，可以分两步走。第一步找出相似矩阵的不变量，这些不变量不仅在相似关系下保持不变，而且足以判断两个矩阵是否相似。我们称这样的不变量为全系不变量。比如秩是两个同阶矩阵在相抵关系下的不变量，反之，若两个同阶矩阵的秩相同，则它们必相抵。因此，秩是矩阵相抵关系的全系不变量。第二步找出一类比较简单的矩阵，利用相似关系的全系不变量就可以判断一个矩阵与这类矩阵中的某一个相似。
+
+相似关系比相抵关系要复杂一些，它的全系不变量也比较复杂。我们在上一章中已经知道，矩阵的特征多项式（从而特征值）是相似不变量，但它并不是全系不变量，因为我们很容易举出例子来证明这一点。比如下面两个矩阵的特征多项式相同但不相似：
+\[
+ A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad B=\begin{pmatrix}0&0\\0&0\end{pmatrix}.
+\]
+$A$ 的特征多项式与 $B$ 的特征多项式都是 $\lambda^2$，但 $A$ 与 $B$ 绝不相似。
+
+人们经过研究终于发现，两个矩阵 $A$ 与 $B$ 之间的相似和 $\lambda I_n-A$ 与 $\lambda I_n-B$ 的相抵有着密切的联系。注意，$\lambda I_n-A$ 是这样形式的矩阵：
+\[
+ \begin{pmatrix}
+ \lambda-a_{11}&-a_{12}&\cdots&-a_{1n}\\
+ -a_{21}&\lambda-a_{22}&\cdots&-a_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ -a_{n1}&-a_{n2}&\cdots&\lambda-a_{nn}
+ \end{pmatrix},
+\]
+\SourcePage{314}{298}
+其中的元素含有未定元 $\lambda$。一般地，下列形式的矩阵：
+\[
+ A(\lambda)=\begin{pmatrix}
+ a_{11}(\lambda)&a_{12}(\lambda)&\cdots&a_{1n}(\lambda)\\
+ a_{21}(\lambda)&a_{22}(\lambda)&\cdots&a_{2n}(\lambda)\\
+ \vdots&\vdots&&\vdots\\
+ a_{m1}(\lambda)&a_{m2}(\lambda)&\cdots&a_{mn}(\lambda)
+ \end{pmatrix},
+\]
+其中 $a_{ij}(\lambda)$ 是以 $\lambda$ 为未定元的数域 $\mathbb K$ 上的多项式，称为多项式矩阵，或 $\lambda$-矩阵。$\lambda$-矩阵的加法、数乘及乘法与数域上的矩阵运算一样，只需在运算过程中将数的运算代之以多项式运算即可。
+
+现在我们来研究两个 $\lambda$-矩阵的相抵关系。首先我们必须定义什么叫 $\lambda$-矩阵的初等变换。
+
+\BookEntry{定义 7.1.1}{def:7.1.1} 对 $\lambda$-矩阵 $A(\lambda)$ 施行的下列 3 种变换称为 $\lambda$-矩阵的初等行变换：
+\begin{enumerate}[label=(\arabic*),leftmargin=3.05em]
+\item 将 $A(\lambda)$ 的两行对换；
+\item 将 $A(\lambda)$ 的第 $i$ 行乘以 $\mathbb K$ 中的非零常数 $c$；
+\item 将 $A(\lambda)$ 的第 $i$ 行乘以 $\mathbb K$ 上的多项式 $f(\lambda)$ 后加到不同的第 $j$ 行上去（$i\ne j$）。
+\end{enumerate}
+同理我们可以定义 3 种 $\lambda$-矩阵的初等列变换。
+
+\BookEntry{定义 7.1.2}{def:7.1.2} 若 $A(\lambda),B(\lambda)$ 是同阶 $\lambda$-矩阵且 $A(\lambda)$ 经过 $\lambda$-矩阵的初等变换后可变为 $B(\lambda)$，则称 $A(\lambda)$ 与 $B(\lambda)$ 相抵。
+
+与数字矩阵一样，$\lambda$-矩阵的相抵关系也是一种等价关系，即
+\begin{enumerate}[label=(\arabic*),leftmargin=3.05em]
+\item $A(\lambda)$ 与自身相抵；
+\item 若 $A(\lambda)$ 与 $B(\lambda)$ 相抵，则 $B(\lambda)$ 与 $A(\lambda)$ 相抵；
+\item 若 $A(\lambda)$ 与 $B(\lambda)$ 相抵，$B(\lambda)$ 与 $C(\lambda)$ 相抵，则 $A(\lambda)$ 与 $C(\lambda)$ 相抵。
+\end{enumerate}
+证明与数域上相同，请读者自己完成。
+
+类似数字矩阵，$\lambda$-矩阵的初等变换也对应于初等 $\lambda$-矩阵的相乘。
+
+\BookEntry{定义 7.1.3}{def:7.1.3} 下列 3 种矩阵称为初等 $\lambda$-矩阵：
+\begin{enumerate}[label=(\arabic*),leftmargin=3.05em]
+\item 将 $n$ 阶单位阵的第 $i$ 行与第 $j$ 行对换，记为 $P_{ij}$；
+\item 将 $n$ 阶单位阵的第 $i$ 行乘以非零常数 $c$，记为 $P_i(c)$；
+\item 将 $n$ 阶单位阵的第 $i$ 行乘以多项式 $f(\lambda)$ 后加到不同的第 $j$ 行上去（$i\ne j$）得到的矩阵，记为 $T_{ij}(f(\lambda))$。
+\end{enumerate}
+
+\SourcePage{315}{299}
+注意，第一类与第二类初等 $\lambda$-矩阵与数域上的第一类与第二类初等矩阵没有什么区别。第三类初等 $\lambda$-矩阵的形状如下：
+\[
+ T_{ij}(f(\lambda))=\begin{pmatrix}
+ 1&&&&&&\\
+ &\ddots&&&&&\\
+ &&1&&&&\\
+ &&\vdots&\ddots&&&\\
+ &&f(\lambda)&\cdots&1&&\\
+ &&&&&\ddots&\\
+ &&&&&&1
+ \end{pmatrix}.
+\]
+
+\BookEntry{定理 7.1.1}{thm:7.1.1} 对 $\lambda$-矩阵 $A(\lambda)$ 施行第 $k$（$k=1,2,3$）类初等行（列）变换等于用第 $k$ 类初等 $\lambda$-矩阵左（右）乘以 $A(\lambda)$。
+
+证明与\hyperref[thm:2.4.3]{定理 2.4.3} 完全相同，留给读者作为练习。
+
+\BookNote 下列 $\lambda$-矩阵的变换不是 $\lambda$-矩阵的初等变换：
+\[
+ \begin{pmatrix}1&1\\0&1\end{pmatrix}\to\begin{pmatrix}\lambda&\lambda\\0&1\end{pmatrix}.
+\]
+这是因为前面一个矩阵的第一行乘以 $\lambda$ 不是 $\lambda$-矩阵的初等变换。同理下面的变换需第一行乘以 $\lambda^{-1}$，因此也不是 $\lambda$-矩阵的初等变换：
+\[
+ \begin{pmatrix}\lambda&0\\0&1\end{pmatrix}\to\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+
+对 $n$ 阶 $\lambda$-矩阵，我们可定义可逆 $\lambda$-矩阵的概念。
+
+\BookEntry{定义 7.1.4}{def:7.1.4} 若 $A(\lambda),B(\lambda)$ 都是 $n$ 阶 $\lambda$-矩阵，且
+\[
+ A(\lambda)B(\lambda)=B(\lambda)A(\lambda)=I_n,
+\]
+则称 $B(\lambda)$ 是 $A(\lambda)$ 的逆 $\lambda$-矩阵。这时称 $A(\lambda)$ 为可逆 $\lambda$-矩阵，在不引起混淆的情形下，有时简称为可逆阵。
+
+\BookNote 注意不要将数字矩阵中的一些结论随意搬到 $\lambda$-矩阵上。比如下面的 $\lambda$-矩阵的行列式不为零，但它不是可逆 $\lambda$-矩阵：
+\[
+ \begin{pmatrix}\lambda&0\\0&1\end{pmatrix}.
+\]
+\SourcePage{316}{300}
+这是因为矩阵
+\[
+ \begin{pmatrix}\lambda^{-1}&0\\0&1\end{pmatrix}
+\]
+不是 $\lambda$-矩阵之故。
+
+容易证明，有限个可逆 $\lambda$-矩阵之积仍是可逆 $\lambda$-矩阵，而初等 $\lambda$-矩阵都是可逆 $\lambda$-矩阵，因此有限个初等 $\lambda$-矩阵之积也是可逆 $\lambda$-矩阵。下一节我们将证明可逆 $\lambda$-矩阵必可表示为有限个初等 $\lambda$-矩阵之积。
+
+为了把数域上矩阵的相似关系归结为 $\lambda$-矩阵的相抵关系，我们尚需证明一个有关 $\lambda$-矩阵带余除法的引理。设 $M(\lambda)$ 是一个 $n$ 阶 $\lambda$-矩阵，则 $M(\lambda)$ 可以化为如下形状：
+\[
+ M(\lambda)=M_m\lambda^m+M_{m-1}\lambda^{m-1}+\cdots+M_0,
+\]
+其中 $M_i$ 为数域 $\mathbb K$ 上的 $n$ 阶数字矩阵。因此，一个多项式矩阵可以化为系数为矩阵的多项式，反之亦然。
+
+\BookEntry{引理 7.1.1}{lem:7.1.1} 设 $M(\lambda)$ 与 $N(\lambda)$ 是两个 $n$ 阶 $\lambda$-矩阵且都不等于零。又设 $B$ 为 $n$ 阶数字矩阵，则必存在 $\lambda$-矩阵 $Q(\lambda)$ 及 $S(\lambda)$ 和数字矩阵 $R$ 及 $T$，使下式成立：
+\begin{align}
+ M(\lambda)&=(\lambda I-B)Q(\lambda)+R,\label{eq:7.1.1}\\
+ N(\lambda)&=S(\lambda)(\lambda I-B)+T.\label{eq:7.1.2}
+\end{align}
+
+\BookProof 将 $M(\lambda)$ 写为
+\[
+ M(\lambda)=M_m\lambda^m+M_{m-1}\lambda^{m-1}+\cdots+M_0,
+\]
+其中 $M_m\ne O$。可对 $m$ 用归纳法，若 $m=0$，则已适合要求（取 $Q(\lambda)=O$）。现设对小于 $m$ 次的矩阵多项式，\eqref{eq:7.1.1} 式成立。令
+\[
+ Q_1(\lambda)=M_m\lambda^{m-1},
+\]
+则
+\begin{equation}\label{eq:7.1.3}
+ \begin{aligned}
+ M(\lambda)-(\lambda I-B)Q_1(\lambda)
+ &=M(\lambda)-M_m\lambda^m+BM_m\lambda^{m-1}.
+ \end{aligned}
+\end{equation}
+上式是一个次数小于 $m$ 的矩阵多项式，由归纳假设得
+\[
+ M(\lambda)-(\lambda I-B)Q_1(\lambda)=(\lambda I-B)Q_2(\lambda)+R.
+\]
+
+\SourcePage{317}{301}
+于是
+\[
+ M(\lambda)=(\lambda I-B)[Q_1(\lambda)+Q_2(\lambda)]+R.
+\]
+令 $Q(\lambda)=Q_1(\lambda)+Q_2(\lambda)$ 即得 \eqref{eq:7.1.1} 式。同理可证 \eqref{eq:7.1.2} 式。\qedbook
+
+\BookEntry{定理 7.1.2}{thm:7.1.2} 设 $A,B$ 是数域 $\mathbb K$ 上的矩阵，则 $A$ 与 $B$ 相似的充分必要条件是 $\lambda$-矩阵 $\lambda I-A$ 与 $\lambda I-B$ 相抵。
+
+\BookProof 若 $A$ 与 $B$ 相似，则存在 $\mathbb K$ 上的非异阵 $P$，使 $B=P^{-1}AP$，于是
+\begin{equation}\label{eq:7.1.4}
+ P^{-1}(\lambda I-A)P=\lambda I-P^{-1}AP=\lambda I-B.
+\end{equation}
+把 $P$ 看成是常数 $\lambda$-矩阵，上式表明 $\lambda I-A$ 与 $\lambda I-B$ 相抵。
+
+反过来，若 $\lambda I-A$ 与 $\lambda I-B$ 相抵，即存在 $M(\lambda)$ 及 $N(\lambda)$，使
+\begin{equation}\label{eq:7.1.5}
+ M(\lambda)(\lambda I-A)N(\lambda)=\lambda I-B,
+\end{equation}
+其中 $M(\lambda)$ 与 $N(\lambda)$ 都是有限个初等矩阵之积，因而都是可逆阵。因此可将 \eqref{eq:7.1.5} 式写为
+\begin{equation}\label{eq:7.1.6}
+ M(\lambda)(\lambda I-A)=(\lambda I-B)N(\lambda)^{-1},
+\end{equation}
+由引理 7.1.1 可设
+\begin{equation}\label{eq:7.1.7}
+ M(\lambda)=(\lambda I-B)Q(\lambda)+R,
+\end{equation}
+代入 \eqref{eq:7.1.6} 式经整理得
+\begin{equation}\label{eq:7.1.8}
+ R(\lambda I-A)=(\lambda I-B)[N(\lambda)^{-1}-Q(\lambda)(\lambda I-A)].
+\end{equation}
+上式左边是次数小于等于 $1$ 的矩阵多项式，因此上式右边中括号内的矩阵多项式的次数必须小于等于零，也即必是一个常数矩阵，设为 $P$。于是
+\begin{equation}\label{eq:7.1.9}
+ R(\lambda I-A)=(\lambda I-B)P.
+\end{equation}
+\eqref{eq:7.1.9} 式又可整理为
+\[
+ (R-P)\lambda=RA-BP.
+\]
+再次比较次数得 $R=P$，$RA=BP$。现只需证明 $P$ 是一个非异阵即可。由假设
+\[
+ P=N(\lambda)^{-1}-Q(\lambda)(\lambda I-A),
+\]
+将上式两边右乘 $N(\lambda)$ 并移项得
+\[
+ PN(\lambda)+Q(\lambda)(\lambda I-A)N(\lambda)=I.
+\]
+\SourcePage{318}{302}
+但
+\[
+ (\lambda I-A)N(\lambda)=M(\lambda)^{-1}(\lambda I-B),
+\]
+因此
+\begin{equation}\label{eq:7.1.10}
+ PN(\lambda)+Q(\lambda)M(\lambda)^{-1}(\lambda I-B)=I.
+\end{equation}
+再由引理 7.1.1 可设
+\[
+ N(\lambda)=S(\lambda)(\lambda I-B)+T,
+\]
+代入 \eqref{eq:7.1.10} 式并整理得
+\[
+ [PS(\lambda)+Q(\lambda)M(\lambda)^{-1}](\lambda I-B)=I-PT.
+\]
+上式右边是次数小于等于零的矩阵多项式，因此上式左边中括号内的矩阵多项式必须为零，从而 $PT=I$，即 $P$ 是非异阵。\qedbook
+
+\ExerciseHeading{7.1}
+\begin{enumerate}
+\item 设 $M(\lambda)$ 是 $\lambda$-矩阵且可写为
+\[
+ M(\lambda)=M_m\lambda^m+M_{m-1}\lambda^{m-1}+\cdots+M_0.
+\]
+求证：若 $M(\lambda)$ 是可逆 $\lambda$-矩阵，则 $M_0$ 是非异阵。
+\item 证明引理 7.1.1 中的余式 $R$ 及 $T$ 是惟一确定的，$Q(\lambda)$ 与 $S(\lambda)$ 也惟一确定。
+\item 设 $A,B$ 是数域 $\mathbb K$ 上的 $n$ 阶矩阵，求证：它们的特征矩阵 $\lambda I_n-A$ 和 $\lambda I_n-B$ 相抵的充分必要条件是存在同阶矩阵 $P$ 和 $Q$，使 $A=PQ$，$B=QP$，且 $P$ 及 $Q$ 中至少有一个是可逆阵。
+\item 设 $A,B$ 是数域 $\mathbb K$ 上的 $n$ 阶矩阵，$\lambda I_n-A$ 相抵于 $\operatorname{diag}\{f_1(\lambda),f_2(\lambda),\cdots,f_n(\lambda)\}$，$\lambda I_n-B$ 相抵于 $\operatorname{diag}\{f_{i_1}(\lambda),f_{i_2}(\lambda),\cdots,f_{i_n}(\lambda)\}$，其中 $f_{i_1}(\lambda),f_{i_2}(\lambda),\cdots,f_{i_n}(\lambda)$ 是 $f_1(\lambda),f_2(\lambda),\cdots,f_n(\lambda)$ 的一个排列。求证：$A$ 与 $B$ 相似。
+\end{enumerate}

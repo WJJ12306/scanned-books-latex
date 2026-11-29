@@ -1,0 +1,150 @@
+\section{多元多项式}\label{sec:green:5.8}
+\SourcePage{260b}{244}
+设 $\mathbb K$ 是数域，$x_1,x_2,\cdots,x_n$ 是 $n$ 个未定元，它们彼此无关。称 $ax_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}$ 为一个单项式，其中 $a$ 是这个单项式的系数，$k_j$ 为非负整数。如果 $a\ne0$，则称该单项式的次数为 $k=k_1+k_2+\cdots+k_n$。如果两个单项式除相差一个系数外，其余
+\SourcePage{261}{245}
+都相同，即每个 $x_i$ 的次数都相同，则称这两个单项式为同类项。同类项相加，可将它们的系数相加。比如
+\[
+ 2x_1^2x_2x_3^4+3x_1^2x_2x_3^4=5x_1^2x_2x_3^4.
+\]
+不是同类项相加时不能把系数相加。有限个单项式的和称为一个 $n$ 元多项式，它的一般形式为
+\[
+ f(x_1,x_2,\cdots,x_n)=\sum a_{i_1i_2\cdots i_n}x_1^{i_1}x_2^{i_2}\cdots x_n^{i_n}.
+\]
+下面我们总假设在一个文字多项式中的各单项式彼此不同，即同类项已合并。
+
+对一个 $n$ 元多项式，它的系数非零的单项式的最大次数称为这个多项式的次数。比如下列三元多项式的次数为 $5$：
+\[
+ x_1^2x_2x_3^2+2x_1x_2x_3-3x_1x_2+1.
+\]
+两个 $n$ 元多项式相等当且仅当它们同类项的系数全都相等。
+
+两个 $n$ 元多项式相加，即将它们同类项的系数相加。例如，若
+\begin{align*}
+ f(x_1,x_2,x_3)&=x_1^3+2x_1x_3-3x_1x_2x_3,\\
+ g(x_1,x_2,x_3)&=-x_2^2-2x_1x_3+5x_1x_2x_3,
+\end{align*}
+则
+\[
+ f(x_1,x_2,x_3)+g(x_1,x_2,x_3)=x_1^3-x_2^2+2x_1x_2x_3.
+\]
+两个单项式 $ax_1^{i_1}x_2^{i_2}\cdots x_n^{i_n}$，$bx_1^{j_1}x_2^{j_2}\cdots x_n^{j_n}$ 相乘，其积为
+\[
+ abx_1^{i_1+j_1}x_2^{i_2+j_2}\cdots x_n^{i_n+j_n}.
+\]
+两个多项式相乘按分配律可化为各单项式乘积之和。如
+\begin{align*}
+ &\quad(x_1^3+x_1x_2x_3-2x_3)(x_1^2-x_1x_2-x_3^2)\\
+ &=x_1^5-x_1^4x_2-x_1^3x_3^2+x_1^3x_2x_3-x_1^2x_2^2x_3\\
+ &\quad-x_1x_2x_3^3-2x_1^2x_3+2x_1x_2x_3+2x_3^3.
+\end{align*}
+相乘后如出现同类项应予以合并。多元多项式不像一元多项式那样可按次数的大小降幂或升幂排列。比如
+\[
+ x_1^2x_2+x_1x_2x_3,
+\]
+其中两项都是三次式。为了给它们排次序，我们常采用“字典排列法”：$n$ 个未定元按自然足标为序排列，即为 $x_1,x_2,\cdots,x_n$；若有两个非零单项式：
+\[
+ ax_1^{i_1}x_2^{i_2}\cdots x_n^{i_n},\quad bx_1^{j_1}x_2^{j_2}\cdots x_n^{j_n},
+\]
+\SourcePage{262}{246}
+若 $i_1=j_1$，$i_2=j_2$，$\cdots$，$i_{k-1}=j_{k-1}$，但 $i_k>j_k$，则规定 $ax_1^{i_1}x_2^{i_2}\cdots x_n^{i_n}$ 先于 $bx_1^{j_1}x_2^{j_2}\cdots x_n^{j_n}$。按这样排列，任一多项式都只有唯一的方法把它的各单项式排序。这时要注意第一项即首项未必是最高次项，末项也未必是次数最低的项。例如多项式：
+\[
+ x_1^2x_2+x_1^3x_3+3x_1x_2x_3-4x_2x_3^5
+\]
+按字典排列应为
+\[
+ x_1^3x_3+x_1^2x_2+3x_1x_2x_3-4x_2x_3^5.
+\]
+\BookEntry{引理 5.8.1}{lem:5.8.1} 若 $f(x_1,x_2,\cdots,x_n)$ 及 $g(x_1,x_2,\cdots,x_n)$ 都是 $\mathbb K$ 上非零的 $n$ 元多项式，则按字典排列法排列后乘积的首项等于 $f$ 的首项与 $g$ 的首项之积。
+
+\BookProof 设 $ax_1^{i_1}x_2^{i_2}\cdots x_n^{i_n}$ 和 $bx_1^{j_1}x_2^{j_2}\cdots x_n^{j_n}$ 分别是 $f$ 和 $g$ 的首项（按字典排列法），它们的乘积为 $abx_1^{i_1+j_1}x_2^{i_2+j_2}\cdots x_n^{i_n+j_n}$。其他任意两个单项式 $cx_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}$ 和 $dx_1^{r_1}x_2^{r_2}\cdots x_n^{r_n}$ 之积为 $cdx_1^{k_1+r_1}x_2^{k_2+r_2}\cdots x_n^{k_n+r_n}$。设 $i_1=k_1$，$\cdots$，$i_{t-1}=k_{t-1}$，$i_t>k_t$；$j_1=r_1$，$\cdots$，$j_{s-1}=r_{s-1}$，$j_s>r_s$。不妨设 $t\leq s$，显然
+\[
+ i_1+j_1=k_1+r_1,\quad\cdots,\quad i_{t-1}+j_{t-1}=k_{t-1}+r_{t-1},\quad i_t+j_t>k_t+r_t.
+\]
+因此 $abx_1^{i_1+j_1}x_2^{i_2+j_2}\cdots x_n^{i_n+j_n}$ 先于 $cdx_1^{k_1+r_1}x_2^{k_2+r_2}\cdots x_n^{k_n+r_n}$。
+
+同理可证明：$abx_1^{i_1+j_1}x_2^{i_2+j_2}\cdots x_n^{i_n+j_n}$ 先于
+\[
+ adx_1^{i_1+r_1}x_2^{i_2+r_2}\cdots x_n^{i_n+r_n}\quad\text{和}\quad
+ cbx_1^{k_1+j_1}x_2^{k_2+j_2}\cdots x_n^{k_n+j_n}.
+\]
+因此它确是 $fg$ 的首项。\quad\qedbook
+
+\BookEntry{命题 5.8.1}{prop:5.8.1} 若 $f(x_1,x_2,\cdots,x_n)\ne0$，$g(x_1,x_2,\cdots,x_n)\ne0$，则
+\[
+ f(x_1,x_2,\cdots,x_n)g(x_1,x_2,\cdots,x_n)\ne0.
+\]
+\BookProof 由 $f$ 和 $g$ 的首项不为零可知 $fg$ 的首项不为零，于是 $fg\ne0$。\quad\qedbook
+
+\BookEntry{推论 5.8.1}{cor:5.8.1} 若 $h(x_1,x_2,\cdots,x_n)\ne0$，且
+\begin{multline*}
+ f(x_1,x_2,\cdots,x_n)h(x_1,x_2,\cdots,x_n)\\
+ =g(x_1,x_2,\cdots,x_n)h(x_1,x_2,\cdots,x_n),
+\end{multline*}
+则
+\[
+ f(x_1,x_2,\cdots,x_n)=g(x_1,x_2,\cdots,x_n).
+\]
+多元多项式除了“字典排列法”外，还有“齐次排列法”。我们先介绍齐次多项式的概念。若一个多项式 $f(x_1,x_2,\cdots,x_n)$ 的每个单项式都是 $k$ 次式，则称之为 $k$ 次齐次多项式或 $k$ 次型。如 $a_1x_1+a_2x_2+a_3x_3$ 是三元一次型。$x_1^2+x_1x_2-3x_2^2$ 为二元二次型。$x_1^4-4x_2x_3x_4^2+5x_1x_2x_3x_4$ 为四元四次型。
+
+\SourcePage{263}{247}
+两个次数相同的齐次多项式之和若不为零，则必仍是同次齐次多项式。任意两个齐次多项式之积仍为齐次多项式。
+
+任一 $n$ 元多项式均可表示为若干个齐次多项式之和，这只需要将各次数相等的项放在一起即可。如
+\begin{multline*}
+ 2x_1^3-3x_1x_2+4x_4^3-x_1x_2x_3+x_4^2\\
+ =(2x_1^3+4x_4^3-x_1x_2x_3)+(x_4^2-3x_1x_2),
+\end{multline*}
+其中 $2x_1^3+4x_4^3-x_1x_2x_3$ 为三次型，$x_4^2-3x_1x_2$ 为二次型。
+
+多元多项式与多元多项式函数之间的关系与一元的情形类似。
+
+\BookEntry{引理 5.8.2}{lem:5.8.2} 设 $f(x_1,x_2,\cdots,x_n)$ 是 $\mathbb K$ 上非零的 $n$ 元多项式，则必存在 $\mathbb K$ 中的数 $a_1,a_2,\cdots,a_n$，使 $f(a_1,a_2,\cdots,a_n)\ne0$。
+
+\BookProof 对未定元个数 $n$ 用数学归纳法。当 $n=1$ 时，多项式 $f(x)$ 只有有限个零点，故总有 $a\in\mathbb K$ 使 $f(a)\ne0$。现设对有 $n-1$ 个未定元的多项式结论成立。将 $f(x_1,x_2,\cdots,x_n)$ 写成未定元 $x_n$ 的多项式：
+\[
+ f(x_1,x_2,\cdots,x_n)=b_0+b_1x_n+\cdots+b_mx_n^m,
+\]
+其中 $b_i=b_i(x_1,x_2,\cdots,x_{n-1})$ 是 $n-1$ 元多项式。因为 $f(x_1,x_2,\cdots,x_n)\ne0$，故可设 $b_m\ne0$。由归纳假设，存在 $a_1,\cdots,a_{n-1}\in\mathbb K$，使
+\[
+ b_m(a_1,\cdots,a_{n-1})\ne0.
+\]
+因而
+\begin{align*}
+ f(a_1,\cdots,a_{n-1},x_n)
+ &=b_0(a_1,\cdots,a_{n-1})+b_1(a_1,\cdots,a_{n-1})x_n\\
+ &\quad+\cdots+b_m(a_1,\cdots,a_{n-1})x_n^m
+\end{align*}
+是一个非零的以 $x_n$ 为未定元的一元多项式，故存在 $a_n\in\mathbb K$，使
+\[
+ f(a_1,a_2,\cdots,a_n)\ne0.\quad\qedbook
+\]
+\BookEntry{命题 5.8.2}{prop:5.8.2} 数域 $\mathbb K$ 上的两个 $n$ 元多项式 $f(x_1,x_2,\cdots,x_n)$ 与 $g(x_1,x_2,\cdots,x_n)$ 相等的充分必要条件是对一切 $a_1,a_2,\cdots,a_n\in\mathbb K$，均有
+\[
+ f(a_1,a_2,\cdots,a_n)=g(a_1,a_2,\cdots,a_n).
+\]
+\BookProof 只需证明充分性。作
+\[
+ h(x_1,x_2,\cdots,x_n)=f(x_1,x_2,\cdots,x_n)-g(x_1,x_2,\cdots,x_n).
+\]
+若 $h(x_1,x_2,\cdots,x_n)\ne0$，则必有 $a_1,a_2,\cdots,a_n\in\mathbb K$，使 $h(a_1,a_2,\cdots,a_n)\ne0$，这与假设矛盾。\quad\qedbook
+
+\SourcePage{264}{248}
+\ExerciseHeading{5.8}
+\begin{enumerate}
+\item 设 $f(x_1,x_2,\cdots,x_n)$，$g(x_1,x_2,\cdots,x_n)$ 是数域 $\mathbb K$ 上的两个多项式且\newline $g(x_1,x_2,\cdots,x_n)$ 是非零多项式。
+
+如果对一切使 $g(a_1,a_2,\cdots,a_n)\ne0$ 的 $a_1,a_2,\allowbreak\cdots,a_n\in\mathbb K$，均有
+\[
+ f(a_1,a_2,\cdots,a_n)=0,
+\]
+求证：
+\[
+ f(x_1,x_2,\cdots,x_n)=0.
+\]
+\item 设 $f(x_1,x_2,\cdots,x_n)$，$g(x_1,x_2,\cdots,x_n)$ 是数域 $\mathbb K$ 上的两个多项式且 $fg$ 是非零的 $n$ 元齐次多项式，求证：$f$ 与 $g$ 都是齐次多项式。
+\item 设 $f(x_1,x_2,\cdots,x_n)$ 是 $n$ 元多项式，若存在 $n$ 元多项式 $g(x_1,x_2,\cdots,x_n)$，使
+\[
+ f(x_1,x_2,\cdots,x_n)g(x_1,x_2,\cdots,x_n)=1,
+\]
+求证：$f(x_1,x_2,\cdots,x_n)=c$，其中 $c$ 是 $\mathbb K$ 中的非零元。
+\end{enumerate}

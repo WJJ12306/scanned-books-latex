@@ -1,0 +1,233 @@
+% PDF 第 554 页，原印第 544 页，从 §9.8 节题起。
+\section{同时合同对角化}
+
+本节主要讨论涉及两个实对称矩阵的相关问题。首先我们用实对称矩阵的正交相似标准型证明\hyperref[ex:9.75]{例 9.75}，称为同时合同对角化，这一方法是后面讨论的基础，在涉及两个实对称矩阵的问题中特别有用。
+
+\BookEntry{例 9.75}{ex:9.75}设 \(\symbfit{A}\) 是 \(n\) 阶正定实对称矩阵，\(\symbfit{B}\) 是同阶实对称矩阵，求证：必存在可逆矩阵 \(\symbfit{C}\)，使得
+\begin{equation}\label{eq:9.11}
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},
+\end{equation}
+其中 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\) 是 \(\symbfit{A}^{-1}\symbfit{B}\) 的特征值。
+
+证明\enspace 因为 \(\symbfit{A}\) 正定，故存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\symbfit{I}_n\)。由于 \(\symbfit{P}'\symbfit{B}\symbfit{P}\) 仍为实对称矩阵，故存在正交矩阵 \(\symbfit{Q}\)，使得
+\[
+ \symbfit{Q}'(\symbfit{P}'\symbfit{B}\symbfit{P})\symbfit{Q}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}.
+\]
+令 \(\symbfit{C}=\symbfit{P}\symbfit{Q}\)，则 \(\symbfit{C}\) 满足 \eqref{eq:9.11} 式的要求。注意到
+\[
+ \symbfit{C}'(\lambda \symbfit{A}-\symbfit{B})\symbfit{C}=\lambda \symbfit{I}_n-\symbfit{C}'\symbfit{B}\symbfit{C}
+ =\operatorname{diag}\{\lambda-\lambda_1,\lambda-\lambda_2,\dots,\lambda-\lambda_n\},
+\]
+故 \(\lambda_i\) 是多项式 \(|\lambda \symbfit{A}-\symbfit{B}|\) 的根，又 \(\symbfit{A}\) 可逆，所以也是 \(|\lambda \symbfit{I}_n-\symbfit{A}^{-1}\symbfit{B}|\) 的根，即为 \(\symbfit{A}^{-1}\symbfit{B}\) 的特征值。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 555 页，原印第 545 页。
+\BookEntry{例 9.76}{ex:9.76}设 \(\symbfit{A}\) 是 \(n\) 阶正定实对称矩阵，\(\symbfit{B}\) 是 \(n\) 阶半正定实对称矩阵。求证：
+\[
+ |\symbfit{A}+\symbfit{B}|\ge |\symbfit{A}|+|\symbfit{B}|,
+\]
+等号成立的充要条件是 \(n=1\) 或当 \(n\ge2\) 时，\(\symbfit{B}=\symbfit{O}\)。
+
+证明\enspace 由\hyperref[ex:9.75]{例 9.75} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}.
+\]
+因为 \(\symbfit{B}\) 半正定，故 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 也半正定，从而 \(\lambda_i\ge0\)。注意到
+\begin{align*}
+ |\symbfit{C}'||\symbfit{A}+\symbfit{B}||\symbfit{C}|&=|\symbfit{C}'\symbfit{A}\symbfit{C}+\symbfit{C}'\symbfit{B}\symbfit{C}|=(1+\lambda_1)(1+\lambda_2)\cdots(1+\lambda_n)\\
+ &\ge1+\lambda_1\lambda_2\cdots\lambda_n
+ =|\symbfit{C}'\symbfit{A}\symbfit{C}|+|\symbfit{C}'\symbfit{B}\symbfit{C}|=|\symbfit{C}'|(|\symbfit{A}|+|\symbfit{B}|)|\symbfit{C}|,
+\end{align*}
+故有 \(|\symbfit{A}+\symbfit{B}|\ge |\symbfit{A}|+|\symbfit{B}|\)，等号成立当且仅当 \(n=1\) 或当 \(n\ge2\) 时，所有的 \(\lambda_i=0\)，这也当且仅当 \(n=1\) 或当 \(n\ge2\) 时，\(\symbfit{B}=\symbfit{O}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\leavevmode\phantomsection\label{ex:9.76-semidefinite-note}注\enspace 例 9.76 也可通过与\hyperref[ex:8.18]{例 8.18} 和\hyperref[ex:8.45]{例 8.45} 完全类似的讨论来得到，具体的细节留给读者完成。另外，利用摄动法可将例 9.76 推广到两个矩阵都是半正定阵的情形。设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶半正定实对称矩阵，则对任意的正实数 \(t\)，\(\symbfit{A}+t\symbfit{I}_n\) 是正定阵，因此由例 9.76 可得 \(|\symbfit{A}+t\symbfit{I}_n+\symbfit{B}|\ge |\symbfit{A}+t\symbfit{I}_n|+|\symbfit{B}|\)，令 \(t\to0+\) 即得 \(|\symbfit{A}+\symbfit{B}|\ge |\symbfit{A}|+|\symbfit{B}|\)。当然，也可以分情况讨论来证明。若 \(|\symbfit{A}|=|\symbfit{B}|=0\)，则结论显然成立；若 \(|\symbfit{A}|>0\) 或 \(|\symbfit{B}|>0\)，则 \(\symbfit{A}\) 或 \(\symbfit{B}\) 正定，直接利用例 9.76 即得结论。
+
+\BookEntry{例 9.77}{ex:9.77}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，求证：
+\[
+ |\symbfit{A}+\symbfit{B}|\ge2^n|\symbfit{A}|^{\frac12}|\symbfit{B}|^{\frac12},
+\]
+等号成立的充要条件是 \(\symbfit{A}=\symbfit{B}\)。
+
+证明\enspace 由\hyperref[ex:9.75]{例 9.75} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}.
+\]
+因为 \(\symbfit{B}\) 正定，故 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 也正定，从而 \(\lambda_i>0\)。注意到
+\begin{align*}
+ |\symbfit{C}'||\symbfit{A}+\symbfit{B}||\symbfit{C}|&=|\symbfit{C}'\symbfit{A}\symbfit{C}+\symbfit{C}'\symbfit{B}\symbfit{C}|=(1+\lambda_1)(1+\lambda_2)\cdots(1+\lambda_n)\\
+ &\ge2^n\sqrt{\lambda_1\lambda_2\cdots\lambda_n}
+ =2^n|\symbfit{C}'\symbfit{A}\symbfit{C}|^{\frac12}|\symbfit{C}'\symbfit{B}\symbfit{C}|^{\frac12}
+ =|\symbfit{C}'|(2^n|\symbfit{A}|^{\frac12}|\symbfit{B}|^{\frac12})|\symbfit{C}|,
+\end{align*}
+故 \(|\symbfit{A}+\symbfit{B}|\ge2^n|\symbfit{A}|^{\frac12}|\symbfit{B}|^{\frac12}\)，等号成立当且仅当所有的 \(\lambda_i=1\)，也当且仅当 \(\symbfit{A}=\symbfit{B}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 556 页，原印第 546 页。
+\leavevmode\phantomsection\label{ex:9.77-semidefinite-note}注\enspace 例 9.77 也可通过摄动法或分情况讨论推广到两个矩阵都是半正定阵的情形，具体的细节留给读者完成。
+
+\BookEntry{例 9.66}{ex:9.66-again-9.8}设 \(\symbfit{A}\) 是 \(n\) 阶正定实对称矩阵，\(\symbfit{B}\) 是同阶实矩阵，使得 \(\symbfit{A}\symbfit{B}\) 是实对称矩阵。求证：\(\symbfit{A}\symbfit{B}\) 是正定阵的充要条件是 \(\symbfit{B}\) 的特征值全是正实数。
+
+证法 2\enspace 由\hyperref[ex:9.75]{例 9.75} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'(\symbfit{A}\symbfit{B})\symbfit{C}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},
+\]
+其中 \(\lambda_i\) 是矩阵 \(\symbfit{A}^{-1}(\symbfit{A}\symbfit{B})=\symbfit{B}\) 的特征值。因此 \(\symbfit{A}\symbfit{B}\) 是正定阵当且仅当 \(\symbfit{C}'(\symbfit{A}\symbfit{B})\symbfit{C}\) 是正定阵，这也当且仅当 \(\symbfit{B}\) 的特征值 \(\lambda_i\) 全是正实数。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.67}{ex:9.67-again-9.8}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，求证：\(\symbfit{A}\symbfit{B}\) 是正定实对称矩阵的充要条件是 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。
+
+证法 2\enspace 若 \(\symbfit{A}\symbfit{B}\) 是正定实对称矩阵，则 \(\symbfit{A}\symbfit{B}=(\symbfit{A}\symbfit{B})'=\symbfit{B}\symbfit{A}\)。反之，若 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，则 \(\symbfit{A}\symbfit{B}\) 是实对称矩阵。因为 \(\symbfit{A}\) 正定，故 \(\symbfit{A}^{-1}\) 也正定，由\hyperref[ex:9.75]{例 9.75} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}^{-1}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},
+\]
+其中 \(\lambda_i\) 是矩阵 \(\symbfit{A}\symbfit{B}\) 的特征值。因为 \(\symbfit{B}\) 正定，故 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 也正定，从而 \(\lambda_i>0\)，因此 \(\symbfit{A}\symbfit{B}\) 是正定阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.78}{ex:9.78}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，满足 \(\symbfit{A}\ge \symbfit{B}\)，求证：\(\symbfit{B}^{-1}\ge \symbfit{A}^{-1}\)。
+
+证明\enspace 由\hyperref[ex:9.75]{例 9.75} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}.
+\]
+因为 \(\symbfit{B}\) 正定，故 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 也正定，从而 \(\lambda_i>0\)。一方面，我们有
+\[
+ \symbfit{C}'(\symbfit{A}-\symbfit{B})\symbfit{C}=\operatorname{diag}\{1-\lambda_1,1-\lambda_2,\dots,1-\lambda_n\},
+\]
+因为 \(\symbfit{A}-\symbfit{B}\) 半正定，故 \(\lambda_i\le1\)，从而 \(\lambda_i^{-1}\ge1\)。另一方面，我们有
+\[
+ \symbfit{C}^{-1}\symbfit{A}^{-1}(\symbfit{C}')^{-1}=\symbfit{I}_n,\quad
+ \symbfit{C}^{-1}\symbfit{B}^{-1}(\symbfit{C}')^{-1}=\operatorname{diag}\{\lambda_1^{-1},\lambda_2^{-1},\dots,\lambda_n^{-1}\},
+\]
+于是
+\[
+ \symbfit{C}^{-1}(\symbfit{B}^{-1}-\symbfit{A}^{-1})(\symbfit{C}^{-1})'
+ =\operatorname{diag}\{\lambda_1^{-1}-1,\lambda_2^{-1}-1,\dots,\lambda_n^{-1}-1\}
+\]
+为半正定阵，因此 \(\symbfit{B}^{-1}-\symbfit{A}^{-1}\) 也是半正定阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 557 页，原印第 547 页。
+\BookEntry{例 9.79}{ex:9.79}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，满足 \(\symbfit{A}\ge \symbfit{B}\)，求证：\(\symbfit{A}^{\frac12}\ge \symbfit{B}^{\frac12}\)。
+
+证明\enspace 由\hyperref[ex:9.75]{例 9.75} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ (\symbfit{C}^{-1})'\symbfit{A}^{\frac12}\symbfit{C}^{-1}=\symbfit{I}_n,\quad
+ (\symbfit{C}^{-1})'\symbfit{B}^{\frac12}\symbfit{C}^{-1}=\symbfit{\Lambda}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}.
+\]
+因为 \(\symbfit{B}^{\frac12}\) 正定，故 \((\symbfit{C}^{-1})'\symbfit{B}^{\frac12}\symbfit{C}^{-1}\) 也正定，从而 \(\lambda_i>0\)。设正定阵 \(\symbfit{C}\symbfit{C}'=\symbfit{D}=(d_{ij})\)，则 \(d_{ii}>0\)。注意到 \(\symbfit{A}^{\frac12}=\symbfit{C}'\symbfit{C}\)，\(\symbfit{B}^{\frac12}=\symbfit{C}'\symbfit{\Lambda} \symbfit{C}\)，故有
+\[
+ \symbfit{A}-\symbfit{B}=(\symbfit{C}'\symbfit{C})^2-(\symbfit{C}'\symbfit{\Lambda} \symbfit{C})^2=\symbfit{C}'(\symbfit{D}-\symbfit{\Lambda} \symbfit{D}\symbfit{\Lambda})\symbfit{C}\ge \symbfit{O},
+\]
+于是 \(\symbfit{D}-\symbfit{\Lambda} \symbfit{D}\symbfit{\Lambda}\) 是半正定阵，从而其 \((i,\allowbreak i)\) 元素 \(d_{ii}(1-\lambda_i^2)\ge0\)，故 \(0<\lambda_i\le1\)。因此
+\[
+ \symbfit{A}^{\frac12}-\symbfit{B}^{\frac12}=\symbfit{C}'(\symbfit{I}_n-\symbfit{\Lambda})\symbfit{C}
+ =\symbfit{C}'\operatorname{diag}\{1-\lambda_1,1-\lambda_2,\dots,1-\lambda_n\}\symbfit{C}\ge \symbfit{O},
+\]
+从而结论得证。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.80}{ex:9.80}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 是 \(n\) 阶实对称矩阵，其中 \(\symbfit{A}\) 正定且 \(\symbfit{B}\) 与 \(\symbfit{A}-\symbfit{B}\) 均半正定，求证：\(|\lambda \symbfit{A}-\symbfit{B}|=0\) 的所有根全落在 \([0,1]\) 中，并且 \(|\symbfit{A}|\ge|\symbfit{B}|\)。
+
+证明\enspace 由\hyperref[ex:9.75]{例 9.75} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},
+\]
+其中 \(\lambda_i\) 是矩阵 \(\symbfit{A}^{-1}\symbfit{B}\) 的特征值，即是 \(|\lambda \symbfit{A}-\symbfit{B}|=0\) 的根。因为 \(\symbfit{B}\) 半正定，故 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 也半正定，从而 \(\lambda_i\ge0\)。因为 \(\symbfit{A}-\symbfit{B}\) 半正定，故 \(\symbfit{C}'(\symbfit{A}-\symbfit{B})\symbfit{C}=\operatorname{diag}\{1-\lambda_1,1-\lambda_2,\allowbreak \dots,1-\lambda_n\}\) 也半正定，从而 \(\lambda_i\le1\)，因此 \(|\lambda \symbfit{A}-\symbfit{B}|=0\) 的所有根 \(\lambda_i\) 全落在 \([0,1]\) 中。由 \(|\symbfit{A}^{-1}\symbfit{B}|=\lambda_1\lambda_2\cdots\lambda_n\le1\) 可得 \(|\symbfit{A}|\ge|\symbfit{B}|\)。另外，这一不等式也可由\hyperref[ex:9.76]{例 9.76} 的半正定版本得到。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\hyperref[ex:9.76]{例 9.76} 是一个重要的不等式，下面我们来看它的两个应用。
+
+\BookEntry{例 8.56}{ex:8.56-again-9.8}设 \(\symbfit{A},\allowbreak \symbfit{D}\) 是方阵，\(\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}\) 是正定实对称矩阵，求证：\(|\symbfit{M}|\le|\symbfit{A}||\symbfit{D}|\)，且等号成立当且仅当 \(\symbfit{B}=\symbfit{O}\)。
+
+证法 2\enspace 注意到 \(\symbfit{A}\) 正定，故可对题中矩阵进行下列对称分块初等变换：
+\[
+ \begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}
+ \to\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{O}&\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\end{pmatrix}
+ \to\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\end{pmatrix},
+\]
+
+% PDF 第 558 页，原印第 548 页。
+得到的矩阵仍正定，从而 \(\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\) 是正定阵。因为第三类分块初等变换不改变行列式的值，故
+\[
+ \begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{vmatrix}=|\symbfit{A}||\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}|.
+\]
+注意到 \(\symbfit{D}=(\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B})+\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\)，其中 \(\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\) 是半正定阵，故由\hyperref[ex:9.76]{例 9.76} 可得
+\[
+ |\symbfit{D}|\ge |\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}|+|\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}|\ge |\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}|,
+\]
+上述不等式的两个等号都成立当且仅当 \(\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}=\symbfit{O}\)。由
+\[ \symbfit{O}=\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}=(\symbfit{A}^{-\frac12}\symbfit{B})'(\symbfit{A}^{-\frac12}\symbfit{B}) \]
+取迹后可得 \(\symbfit{A}^{-\frac12}\symbfit{B}=\symbfit{O}\)，从而 \(\symbfit{B}=\symbfit{O}\)，于是上述不等式的两个等号都成立当且仅当 \(\symbfit{B}=\symbfit{O}\)。综上所述，我们有
+\[
+ \begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{vmatrix}=|\symbfit{A}||\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}|\le|\symbfit{A}||\symbfit{D}|,
+\]
+等号成立当且仅当 \(\symbfit{B}=\symbfit{O}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.81}{ex:9.81}设 \(\symbfit{A}\) 是 \(m\times n\) 实矩阵，\(\symbfit{B}\) 是 \(s\times n\) 实矩阵，又假设它们都是行满秩的。令 \(\symbfit{M}=\symbfit{A}\symbfit{B}'(\symbfit{B}\symbfit{B}')^{-1}\symbfit{B}\symbfit{A}'\)，求证：\(\symbfit{M}\) 和 \(\symbfit{A}\symbfit{A}'-\symbfit{M}\) 都是半正定阵，并且 \(|\symbfit{M}|\le|\symbfit{A}\symbfit{A}'|\)。
+
+证明\enspace 设 \(\symbfit{C}=\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}\)，则 \(\symbfit{C}\symbfit{C}'=\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}(\symbfit{A}',\allowbreak \symbfit{B}')=\begin{pmatrix}\symbfit{A}\symbfit{A}'&\symbfit{A}\symbfit{B}'\\\symbfit{B}\symbfit{A}'&\symbfit{B}\symbfit{B}'\end{pmatrix}\) 是半正定阵。因为 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是行满秩阵，故由第 8 章解答题 6 可得 \(\symbfit{A}\symbfit{A}',\allowbreak \symbfit{B}\symbfit{B}'\) 都是正定阵，从而 \((\symbfit{B}\symbfit{B}')^{-1}\) 也是正定阵，于是 \(\symbfit{M}=\symbfit{A}\symbfit{B}'(\symbfit{B}\symbfit{B}')^{-1}\symbfit{B}\symbfit{A}'\) 是半正定阵。对矩阵 \(\symbfit{C}\symbfit{C}'\) 实施对称分块初等变换可得
+\[
+ \begin{pmatrix}\symbfit{A}\symbfit{A}'&\symbfit{A}\symbfit{B}'\\\symbfit{B}\symbfit{A}'&\symbfit{B}\symbfit{B}'\end{pmatrix}
+ \to\begin{pmatrix}\symbfit{A}\symbfit{A}'-\symbfit{A}\symbfit{B}'(\symbfit{B}\symbfit{B}')^{-1}\symbfit{B}\symbfit{A}'&\symbfit{O}\\\symbfit{B}\symbfit{A}'&\symbfit{B}\symbfit{B}'\end{pmatrix}
+ \to\begin{pmatrix}\symbfit{A}\symbfit{A}'-\symbfit{M}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\symbfit{B}'\end{pmatrix},
+\]
+由此即得 \(\symbfit{A}\symbfit{A}'-\symbfit{M}\) 是半正定阵。再由\hyperref[ex:9.76-semidefinite-note]{例 9.76} 的半正定版本或\hyperref[ex:9.80]{例 9.80} 即得 
+\[
+ |\symbfit{M}|\le|\symbfit{A}\symbfit{A}'|.\ \mdlgwhtsquare
+\]
+
+\hyperref[ex:9.75]{例 9.75} 的结论一般并不能推广到一个是半正定阵，另一个是实对称阵的情形。例如，\(\symbfit{A}=\begin{pmatrix}1&0\\0&0\end{pmatrix}\)，\(\symbfit{B}=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，经过简单的计算可知 \(\symbfit{A},\allowbreak \symbfit{B}\) 不能同时合同对角化。不过下面的命题告诉我们，若 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是半正定阵，则它们可以同时合同对角化。
+
+\BookEntry{例 9.82}{ex:9.82}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶半正定实对称矩阵，求证：存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\operatorname{diag}\{1,\dots,1,0,\dots,0\},\quad
+ \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\mu_1,\dots,\mu_r,\mu_{r+1},\dots,\mu_n\}.
+\]
+
+% PDF 第 559 页，原印第 549 页。
+证明\enspace 因为 \(\symbfit{A}\) 是半正定阵，故存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)。此时 \(\symbfit{P}'\symbfit{B}\symbfit{P}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{B}_{21}&\symbfit{B}_{22}\end{pmatrix}\) 仍是半正定阵。由\hyperref[ex:8.75]{例 8.75} 可知 \(\mathrm r(\symbfit{B}_{21}\mathbin{\vdots} \symbfit{B}_{22})=\mathrm r(\symbfit{B}_{22})\)，故存在实矩阵 \(\symbfit{M}\)，使得 \(\symbfit{B}_{21}=\symbfit{B}_{22}\symbfit{M}\)。考虑两个矩阵如下的同时合同变换：
+\begin{align*}
+ \begin{pmatrix}\symbfit{I}_r&-\symbfit{M}'\\\symbfit{O}&\symbfit{I}_{n-r}\end{pmatrix}
+ \begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{B}_{21}&\symbfit{B}_{22}\end{pmatrix}
+ \begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\-\symbfit{M}&\symbfit{I}_{n-r}\end{pmatrix}
+ &=\begin{pmatrix}\symbfit{B}_{11}-\symbfit{M}'\symbfit{B}_{22}\symbfit{M}&\symbfit{O}\\\symbfit{O}&\symbfit{B}_{22}\end{pmatrix},\\
+ \begin{pmatrix}\symbfit{I}_r&-\symbfit{M}'\\\symbfit{O}&\symbfit{I}_{n-r}\end{pmatrix}
+ \begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}
+ \begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\-\symbfit{M}&\symbfit{I}_{n-r}\end{pmatrix}
+ &=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\end{align*}
+由于 \(\symbfit{B}_{11}-\symbfit{M}'\symbfit{B}_{22}\symbfit{M}\) 和 \(\symbfit{B}_{22}\) 都是半正定阵，故存在正交矩阵 \(\symbfit{Q}_1,\allowbreak \symbfit{Q}_2\)，使得
+\[
+ \symbfit{Q}_1'(\symbfit{B}_{11}-\symbfit{M}'\symbfit{B}_{22}\symbfit{M})\symbfit{Q}_1=\operatorname{diag}\{\mu_1,\dots,\mu_r\},\quad
+ \symbfit{Q}_2'\symbfit{B}_{22}\symbfit{Q}_2=\operatorname{diag}\{\mu_{r+1},\dots,\mu_n\}.
+\]
+令 \(\symbfit{C}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\-\symbfit{M}&\symbfit{I}_{n-r}\end{pmatrix}\begin{pmatrix}\symbfit{Q}_1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}_2\end{pmatrix}\)，则 \(\symbfit{C}\) 是可逆矩阵，使得
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{C}=\operatorname{diag}\{1,\dots,1,0,\dots,0\},\quad
+ \symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\{\mu_1,\dots,\mu_r,\mu_{r+1},\dots,\mu_n\}.\ \mdlgwhtsquare
+\]
+利用例 9.82 可以给出\hyperref[ex:9.76-semidefinite-note]{例 9.76} 和\hyperref[ex:9.77-semidefinite-note]{例 9.77} 的半正定版本的第三种证法，此外我们再给出例 9.82 的两个应用。
+
+\BookEntry{例 9.83}{ex:9.83}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶半正定实对称矩阵，求证：
+
+(1) \(\symbfit{A}+\symbfit{B}\) 是正定阵的充要条件是存在 \(n\) 个线性无关的实列向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n\)，以及指标集 \(I\subseteq\{1,2,\allowbreak \dots,\allowbreak n\}\)，使得
+\[
+ \symbfit{\alpha}_i'\symbfit{A}\symbfit{\alpha}_j=\symbfit{\alpha}_i'\symbfit{B}\symbfit{\alpha}_j=0\;(\forall\,i\ne j),\quad
+ \symbfit{\alpha}_i'\symbfit{A}\symbfit{\alpha}_i>0\;(\forall\,i\in I),\quad
+ \symbfit{\alpha}_j'\symbfit{B}\symbfit{\alpha}_j>0\;(\forall\,j\notin I);
+\]
+(2) \(\mathrm r(\symbfit{A}\mathbin{\vdots}\symbfit{B})=\mathrm r(\symbfit{A}+\symbfit{B})\)。
+
+证明\enspace (1) 在\hyperref[ex:9.82]{例 9.82} 中，令 \(\symbfit{C}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)\) 为其列分块，由此即得结论。
+
+(2) 证明 \(\mathrm r(\symbfit{A}\mathbin{\vdots}\symbfit{B})=\mathrm r(\symbfit{A}+\symbfit{B})\) 有 3 种方法。第一种是利用线性方程组的求解理论，其讨论过程类似于\hyperref[ex:8.76]{例 8.76} 的证法 1。第二种方法是直接利用\hyperref[ex:8.76]{例 8.76} 的结论，请参考\hyperref[ex:8.77]{例 8.77} 的证明。第三种方法是直接利用\hyperref[ex:9.82]{例 9.82} 的结论，有 \(\mathrm r(\symbfit{A}\mathbin{\vdots}\symbfit{B})=\mathrm r(\symbfit{C}'\symbfit{A}\symbfit{C}\mathbin{\vdots}\symbfit{C}'\symbfit{B}\symbfit{C})\)，此时 \(\symbfit{C}'\symbfit{A}\symbfit{C}\) 和 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 都是半正定对角矩阵。若 \(\symbfit{C}'\symbfit{A}\symbfit{C}\) 和 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 同一行的主对角元全为零，则 \((\symbfit{C}'\symbfit{A}\symbfit{C}\mathbin{\vdots}\symbfit{C}'\symbfit{B}\symbfit{C})\) 和 \(\symbfit{C}'(\symbfit{A}+\symbfit{B})\symbfit{C}\) 的这一行都是零向量，对求秩不起作用；若 \(\symbfit{C}'\symbfit{A}\symbfit{C}\) 和 \(\symbfit{C}'\symbfit{B}\symbfit{C}\) 同一行的主对角元至少有一个大于零，则 \((\symbfit{C}'\symbfit{A}\symbfit{C}\mathbin{\vdots}\symbfit{C}'\symbfit{B}\symbfit{C})\) 和 \(\symbfit{C}'(\symbfit{A}+\symbfit{B})\symbfit{C}\) 的这一行对求秩都起了加 \(1\) 的作用，因此
+\[
+ \mathrm r(\symbfit{A}\mathbin{\vdots}\symbfit{B})=\mathrm r(\symbfit{C}'\symbfit{A}\symbfit{C}\mathbin{\vdots}\symbfit{C}'\symbfit{B}\symbfit{C})=\mathrm r(\symbfit{C}'(\symbfit{A}+\symbfit{B})\symbfit{C})=\mathrm r(\symbfit{A}+\symbfit{B}).\ \mdlgwhtsquare
+\]
+
+% PDF 第 560 页，原印第 550 页，至 §9.9 节题前。
+\BookEntry{例 9.67（半正定版本）}{ex:9.67-semidefinite}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶半正定实对称矩阵，求证：\(\symbfit{A}\symbfit{B}\) 是半正定实对称矩阵的充要条件是 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。
+
+证明\enspace 由\hyperref[ex:9.64]{例 9.64} (2) 可知，\(\symbfit{A}\symbfit{B}\) 的特征值全大于等于零，因此 \(\symbfit{A}\symbfit{B}\) 是半正定阵当且仅当它是实对称矩阵，即 \(\symbfit{A}\symbfit{B}=(\symbfit{A}\symbfit{B})'=\symbfit{B}\symbfit{A}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.84}{ex:9.84}设 \(\symbfit{A},\allowbreak \symbfit{B},\allowbreak \symbfit{C}\) 都是 \(n\) 阶半正定实对称矩阵，使得 \(\symbfit{A}\symbfit{B}\symbfit{C}\) 是对称矩阵，即满足 \(\symbfit{A}\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\symbfit{A}\)，求证：\(\symbfit{A}\symbfit{B}\symbfit{C}\) 是半正定阵。
+
+证明\enspace 由\hyperref[ex:9.82]{例 9.82} 可知，存在可逆矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{1,\dots,1,0,\dots,0\},\quad
+ \symbfit{P}'\symbfit{C}\symbfit{P}=\operatorname{diag}\{\mu_1,\dots,\mu_r,\mu_{r+1},\dots,\mu_n\}.
+\]
+注意到问题的条件和结论在合同变换 \(\symbfit{A}\mapsto \symbfit{P}'\symbfit{A}\symbfit{P}\)，\(\symbfit{B}\mapsto \symbfit{P}^{-1}\symbfit{B}(\symbfit{P}^{-1})'\)，\(\symbfit{C}\mapsto \symbfit{P}'\symbfit{C}\symbfit{P}\) 下不改变，故不妨从一开始就假设 \(\symbfit{A}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，\(\symbfit{C}=\begin{pmatrix}\symbfit{\Lambda}_1&\symbfit{O}\\\symbfit{O}&\symbfit{\Lambda}_2\end{pmatrix}\)，其中 \(r=\mathrm r(\symbfit{A})\)，\(\symbfit{\Lambda}_1=\operatorname{diag}\{\mu_1,\allowbreak \dots,\allowbreak \mu_r\}\)，\(\symbfit{\Lambda}_2=\operatorname{diag}\{\mu_{r+1},\allowbreak \dots,\allowbreak \mu_n\}\) 都是半正定对角矩阵。设 \(\symbfit{B}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{B}_{21}&\symbfit{B}_{22}\end{pmatrix}\) 为对应的分块，则由 \(\symbfit{A}\symbfit{B}\symbfit{C}=\begin{pmatrix}\symbfit{B}_{11}\symbfit{\Lambda}_1&\symbfit{B}_{12}\symbfit{\Lambda}_2\\\symbfit{O}&\symbfit{O}\end{pmatrix}\) 是对称矩阵可知，\(\symbfit{B}_{11}\symbfit{\Lambda}_1\) 是对称矩阵且 \(\symbfit{B}_{12}\symbfit{\Lambda}_2=\symbfit{O}\)。由 \(\symbfit{B}\) 半正定可得 \(\symbfit{B}_{11}\) 半正定，再由\hyperref[ex:9.67-semidefinite]{例 9.67} 的半正定版本可知 \(\symbfit{B}_{11}\symbfit{\Lambda}_1\) 是半正定阵，因此 \(\symbfit{A}\symbfit{B}\symbfit{C}=\operatorname{diag}\{\symbfit{B}_{11}\symbfit{\Lambda}_1,\allowbreak \symbfit{O}\}\) 也是半正定阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)

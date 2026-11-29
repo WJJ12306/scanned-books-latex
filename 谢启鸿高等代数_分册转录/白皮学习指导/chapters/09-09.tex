@@ -1,0 +1,104 @@
+% PDF 第 560 页，原印第 550 页，从 §9.9 节题起。
+\section{Schur 定理}
+
+对于一般的复（实）矩阵，我们当然不能期望它酉相似（正交相似）于对角矩阵。但对于复矩阵，我们可以证明它必酉相似于上三角矩阵，这就是著名的 Schur 定理。下面我们给出一个简洁的代数证明，其几何证明请参考教材 [1]。
+
+\BookEntry{例 9.85}{ex:9.85}设 \(\symbfit{A}\) 是 \(n\) 阶复矩阵，求证：存在 \(n\) 阶酉矩阵 \(\symbfit{U}\)，使得 \(\symbfit{U}^{-1}\symbfit{A}\symbfit{U}\) 是上三角矩阵。
+
+证明\enspace 由\hyperref[ex:6.39]{例 6.39} 可知，存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{M}\) 是上三角矩阵。又由\hyperref[ex:9.13]{例 9.13} 可知，存在酉矩阵 \(\symbfit{U}\) 和上三角矩阵 \(\symbfit{R}\)，使得 \(\symbfit{P}=\symbfit{U}\symbfit{R}\)，于是
+\[
+ \symbfit{A}=\symbfit{P}\symbfit{M}\symbfit{P}^{-1}=(\symbfit{U}\symbfit{R})\symbfit{M}(\symbfit{U}\symbfit{R})^{-1}=\symbfit{U}(\symbfit{R}\symbfit{M}\symbfit{R}^{-1})\symbfit{U}^{-1}.
+\]
+因为上三角矩阵的逆阵是上三角矩阵，上三角矩阵的乘积是上三角矩阵，故 \(\symbfit{R}\symbfit{M}\symbfit{R}^{-1}\) 仍是上三角矩阵，从而 \(\symbfit{U}^{-1}\symbfit{A}\symbfit{U}=\symbfit{R}\symbfit{M}\symbfit{R}^{-1}\) 是上三角矩阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 561 页，原印第 551 页。
+\WhiteErrataSource{561}%
+下面我们来证明实数域上的 Schur 定理，即\hyperref[ex:9.87]{例 9.87}。因为实矩阵的特征值未必都是实数，故任意一个实方阵只能正交相似于分块上三角矩阵，证明也更加复杂一些。首先，我们来讨论实矩阵的复特征值和复特征向量的相关性质。
+
+\BookEntry{例 9.86}{ex:9.86}设 \(\symbfit{A}\) 是 \(n\) 阶实矩阵，虚数 \(a+b\mathrm{i}\) 是 \(\symbfit{A}\) 的一个特征值，\(\symbfit{u}+\symbfit{v}\mathrm{i}\) 是对应的特征向量，其中 \(\symbfit{u},\allowbreak \symbfit{v}\) 是实列向量。求证：\(\symbfit{u},\allowbreak \symbfit{v}\) 必线性无关。若 \(\symbfit{A}\) 是正规矩阵，则 \(\symbfit{u},\allowbreak \symbfit{v}\) 相互正交且长度相同（取实列向量空间的标准内积）。
+
+证明\enspace 由假设
+\begin{equation}\label{eq:9.12}
+ \symbfit{A}(\symbfit{u}+\symbfit{v}\mathrm{i})=(a+b\mathrm{i})(\symbfit{u}+\symbfit{v}\mathrm{i})=(a\symbfit{u}-b\symbfit{v})+(a\symbfit{v}+b\symbfit{u})\mathrm{i}.
+\end{equation}
+假设 \(\symbfit{u},\allowbreak \symbfit{v}\) 线性相关，必要时将特征向量乘以 \(-\mathrm i\)，故不妨设 \(\symbfit{u}\ne0\)，\(\symbfit{v}=k\symbfit{u}\)，则 \((1+k\mathrm{i})\symbfit{A}\symbfit{u}=(1+k\mathrm{i})(a+b\mathrm{i})\symbfit{u}\)，于是 \(\symbfit{A}\symbfit{u}=(a+b\mathrm{i})\symbfit{u}\)，由此可得 \(\symbfit{A}\symbfit{u}=a\symbfit{u}\)，\(b\symbfit{u}=0\)，这与 \(b\ne0\) 且 \(\symbfit{u}\ne0\) 相矛盾。
+
+若 \(\symbfit{A}\) 是正规矩阵，在 \eqref{eq:9.12} 式中比较实部和虚部得到
+\[
+ \symbfit{A}\symbfit{u}=a\symbfit{u}-b\symbfit{v},\quad \symbfit{A}\symbfit{v}=a\symbfit{v}+b\symbfit{u}.
+\]
+因为 \(\symbfit{A}\) 正规，故由\hyperref[ex:9.28]{例 9.28} 可知，\(\symbfit{u}+\symbfit{v}\mathrm{i}\) 也是 \(\symbfit{A}'\) 的属于特征值 \(a-b\mathrm{i}\) 的特征向量，即
+\[
+ \symbfit{A}'(\symbfit{u}+\symbfit{v}\mathrm{i})=(a-b\mathrm{i})(\symbfit{u}+\symbfit{v}\mathrm{i})=(a\symbfit{u}+b\symbfit{v})+(a\symbfit{v}-b\symbfit{u})\mathrm{i}.
+\]
+比较实部和虚部得到
+\[
+ \symbfit{A}'\symbfit{u}=a\symbfit{u}+b\symbfit{v},\quad \symbfit{A}'\symbfit{v}=a\symbfit{v}-b\symbfit{u}.
+\]
+又 \((\symbfit{A}\symbfit{u},\allowbreak \symbfit{u})=(\symbfit{u},\allowbreak \symbfit{A}'\symbfit{u})\)，\((\symbfit{A}\symbfit{u},\allowbreak \symbfit{v})=(\symbfit{u},\allowbreak \symbfit{A}'\symbfit{v})\)，将 \(\symbfit{A}\symbfit{u}\)，\(\symbfit{A}'\symbfit{u}\) 及 \(\symbfit{A}'\symbfit{v}\) 代入得到
+\[
+ (a\symbfit{u}-b\symbfit{v},\symbfit{u})=(\symbfit{u},a\symbfit{u}+b\symbfit{v}),\quad (a\symbfit{u}-b\symbfit{v},\symbfit{v})=(\symbfit{u},a\symbfit{v}-b\symbfit{u}).
+\]
+由此可得 \((\symbfit{u},\allowbreak \symbfit{v})=0\)，\((\symbfit{u},\allowbreak \symbfit{u})=(\symbfit{v},\allowbreak \symbfit{v})\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.87}{ex:9.87}证明：\(n\) 阶实方阵 \(\symbfit{A}\) 必正交相似于下列分块上三角矩阵：
+\[
+ \symbfit{C}=\begin{pmatrix}
+ \symbfit{A}_1&&&&&\\
+ &\ddots&&&*&\\
+ &&\symbfit{A}_r&&&\\
+ &&&c_1&&\\
+ &&&&\ddots&\\
+ &&&&&c_k
+ \end{pmatrix},
+\]
+其中 \(\symbfit{A}_i\,(1\le i\le r)\) 是二阶实矩阵且 \(\symbfit{A}_i\) 的特征值具有 \(a_i\pm b_i\mathrm{i}\,(b_i\ne0)\) 的形状，\(c_j\,(1\le j\le k)\) 是实数。
+
+% PDF 第 562 页，原印第 552 页。
+\WhiteErrataSource{562}%
+证明\enspace 对阶数 \(n\) 进行归纳。当 \(n=0\) 时表示归纳过程已经结束，当 \(n=1\) 时结论显然成立。现设对阶小于 \(n\) 的矩阵结论成立，下分两种情况对 \(n\) 阶矩阵 \(\symbfit{A}\) 进行讨论。
+
+首先，假设 \(\symbfit{A}\) 有实特征值 \(\lambda\)。因为 \(\symbfit{A}\) 和 \(\symbfit{A}'\) 有相同的特征值，故 \(\lambda\) 也是 \(\symbfit{A}'\) 的特征值。将 \(\symbfit{A}\) 看成是 \(n\) 维实列向量空间 \(\mathbb R^n\)（取标准内积）上的线性变换，显然 \(\symbfit{A}'\) 是 \(\symbfit{A}\) 的伴随。设 \(\symbfit{e}_n\) 是 \(\symbfit{A}'\) 的属于特征值 \(\lambda\) 的单位特征向量，则 \(\symbfit{L}(\symbfit{e}_n)^\perp\) 是 \(\symbfit{A}\) 的不变子空间。将 \(\symbfit{A}\) 限制在 \(\symbfit{L}(\symbfit{e}_n)^\perp\) 上，由归纳假设，存在 \(\symbfit{L}(\symbfit{e}_n)^\perp\) 的标准正交基 \(\symbfit{e}_1,\allowbreak \dots,\allowbreak \symbfit{e}_{n-1}\)，使得线性变换 \(\symbfit{A}\) 在这组基下的表示矩阵为分块上三角矩阵。于是在标准正交基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\) 下，线性变换 \(\symbfit{A}\) 的表示矩阵就是要求的矩阵 \(\symbfit{C}\)。因为线性变换 \(\symbfit{A}'\) 在同一组标准正交基下的表示矩阵为 \(\symbfit{C}'\)，故由 \(\symbfit{A}'\symbfit{e}_n=\lambda \symbfit{e}_n\) 可知 \(\lambda=c_k\)。
+
+其次，假设 \(\symbfit{A}\) 没有实特征值，并设 \(a+b\mathrm{i}\) 是 \(\symbfit{A}\) 的虚特征值。因为 \(\symbfit{A}\) 和 \(\symbfit{A}'\) 有相同的特征值，故 \(a+b\mathrm{i}\) 也是 \(\symbfit{A}'\) 的特征值。假设 \(\symbfit{A}'\) 的属于特征值 \(a+b\mathrm{i}\) 的特征向量为 \(\symbfit{\alpha}+\symbfit{\beta}\mathrm{i}\)，其中 \(\symbfit{\alpha},\allowbreak \symbfit{\beta}\) 是实列向量，则有
+\[
+ \symbfit{A}'(\symbfit{\alpha}+\symbfit{\beta}\mathrm{i})=(a+b\mathrm{i})(\symbfit{\alpha}+\symbfit{\beta}\mathrm{i}).
+\]
+比较实部和虚部得到
+\[
+ \symbfit{A}'\symbfit{\alpha}=a\symbfit{\alpha}-b\symbfit{\beta},\quad \symbfit{A}'\symbfit{\beta}=b\symbfit{\alpha}+a\symbfit{\beta}.
+\]
+由\hyperref[ex:9.86]{例 9.86} 可知，\(\symbfit{\alpha},\allowbreak \symbfit{\beta}\) 必线性无关。设 \(U=\symbfit{L}(\symbfit{\alpha},\allowbreak \symbfit{\beta})\) 为 \(\mathbb R^n\) 的子空间，则上式表明 \(U\) 是线性变换 \(\symbfit{A}'\) 的不变子空间，于是 \(U^\perp\) 是 \(\symbfit{A}'\) 的伴随 \(\symbfit{A}\) 的不变子空间。注意到 \(\dim U^\perp=n-2\)，故由归纳假设，存在 \(U^\perp\) 的标准正交基 \(\symbfit{e}_1,\allowbreak \dots,\allowbreak \symbfit{e}_{n-2}\)，使得线性变换 \(\symbfit{A}\) 在这组基下的表示矩阵为分块上三角矩阵：
+\[
+ \begin{pmatrix}\symbfit{A}_1&&*\\&\ddots&\\&&\symbfit{A}_{r-1}\end{pmatrix}.
+\]
+在 \(U\) 中选取一组标准正交基 \(\symbfit{e}_{n-1},\allowbreak \symbfit{e}_n\)，则在标准正交基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\) 下，线性变换 \(\symbfit{A}\) 的表示矩阵为：
+\[
+ \symbfit{D}=\begin{pmatrix}\symbfit{A}_1&&&*\\&\ddots&&\\&&\symbfit{A}_{r-1}&\\&&&\symbfit{A}_r\end{pmatrix}.
+\]
+由于线性变换 \(\symbfit{A}'\) 在同一组标准正交基下的表示矩阵为 \(\symbfit{D}'\)，故 \(\symbfit{A}_r'\) 是 \(\symbfit{A}'\) 在 \(U\) 的标准正交基 \(\symbfit{e}_{n-1},\allowbreak \symbfit{e}_n\) 下的表示矩阵。又 \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\) 是 \(\symbfit{A}'\) 在 \(U\) 的基 \(\symbfit{\alpha},\allowbreak \symbfit{\beta}\) 下的表示矩%
+% PDF 第 563 页，原印第 553 页。
+阵，于是 \(\symbfit{A}_r'\) 相似于 \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\)。由转置不改变特征多项式，\(\symbfit{A}_r\) 的特征值为 \(a\pm b\mathrm{i}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.88}{ex:9.88}设 \(n\) 阶实矩阵 \(\symbfit{A}\) 的特征值全是实数，求证：\(\symbfit{A}\) 正交相似于上三角矩阵。
+
+证明\enspace 这是\hyperref[ex:9.87]{例 9.87} 的直接推论。另外，也可由\hyperref[ex:6.39]{例 6.39} 和\hyperref[ex:9.13]{例 9.13} 的实版本，采用完全类似于\hyperref[ex:9.85]{例 9.85} 的讨论得到。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.89}{ex:9.89}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 是实方阵且分块矩阵 \(\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\) 是实正规矩阵，求证：\(\symbfit{C}=\symbfit{O}\) 且 \(\symbfit{A},\allowbreak \symbfit{B}\) 也是正规矩阵。
+
+证明\enspace 由已知
+\[
+ \begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\begin{pmatrix}\symbfit{A}'&\symbfit{O}\\\symbfit{C}'&\symbfit{B}'\end{pmatrix}
+ =\begin{pmatrix}\symbfit{A}'&\symbfit{O}\\\symbfit{C}'&\symbfit{B}'\end{pmatrix}\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix},
+\]
+从而 \(\symbfit{A}\symbfit{A}'+\symbfit{C}\symbfit{C}'=\symbfit{A}'\symbfit{A}\)。由于 \(\operatorname{tr}(\symbfit{A}\symbfit{A}'+\symbfit{C}\symbfit{C}')=\operatorname{tr}(\symbfit{A}'\symbfit{A})=\operatorname{tr}(\symbfit{A}\symbfit{A}')\)，故可得 \(\operatorname{tr}(\symbfit{C}\symbfit{C}')=0\)，再由 \(\symbfit{C}\) 是实矩阵可推出 \(\symbfit{C}=\symbfit{O}\)，于是 \(\symbfit{A}\symbfit{A}'=\symbfit{A}'\symbfit{A}\)，\(\symbfit{B}\symbfit{B}'=\symbfit{B}'\symbfit{B}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+利用\hyperref[ex:9.87]{例 9.87} 和例 9.89 的结论，可以给出实正规矩阵正交相似标准型的一个代数证明，它和教材 [1] 中的纯几何证明完全不同。
+
+\BookEntry{例 9.90}{ex:9.90}设 \(\symbfit{A}\) 是 \(n\) 阶实正规矩阵，求证：存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\symbfit{A}_1,\dots,\symbfit{A}_r,c_{2r+1},\dots,c_n\},
+\]
+其中 \(\symbfit{A}_i=\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}\,(1\le i\le r)\) 是二阶实矩阵，\(c_j\,(2r+1\le j\le n)\) 是实数。
+
+证明\enspace 由\hyperref[ex:9.87]{例 9.87}，\(\symbfit{A}\) 正交相似于\hyperref[ex:9.87]{例 9.87} 中的分块上三角矩阵，再反复用\hyperref[ex:9.89]{例 9.89} 的结论可知这是个分块对角矩阵。又因为每一块都是正规矩阵，故或是二阶正规矩阵 \(\symbfit{A}_i\)，或是实数 \(c_j\)（一阶矩阵）。对于二阶正规矩阵的情形，由\hyperref[ex:9.86]{例 9.86} 的证明过程可知，若设 \(\symbfit{A}_i\) 的特征值为 \(a_i+b_i\mathrm{i}\)，对应的特征向量为 \(\symbfit{u}+\symbfit{v}\mathrm{i}\)，令 \(\symbfit{P}_i=\left(\frac{\symbfit{u}}{\|\symbfit{u}\|},\frac{\symbfit{v}}{\|\symbfit{v}\|}\right)\)，则 \(\symbfit{P}_i\) 为二阶正交矩阵，且 \(\symbfit{P}_i'\symbfit{A}_i\symbfit{P}_i=\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)

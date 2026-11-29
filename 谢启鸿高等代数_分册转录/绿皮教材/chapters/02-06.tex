@@ -1,0 +1,340 @@
+\SourcePage{111}{95}
+\section{分块矩阵}
+
+矩阵运算是一种比较复杂的运算。为了简化这种运算，我们引进分块矩阵及其运算的概念。请读者务必注意，分块矩阵及其运算不是新的运算，而是矩阵运算的简化形式。
+
+什么叫矩阵的分块？简单地说就是用横虚线与竖虚线将一个矩阵分成若干块，这样得到的矩阵就称为“分块矩阵”。例如：
+\[
+\BookA =\left(\begin{array}{rrr:r}
+1&2&-1&0\\2&5&0&-2\\\hdashline3&1&-1&3
+\end{array}\right)
+\]
+是一个分块矩阵，若记
+\[
+\begin{gathered}
+\BookA _{11}=\begin{pmatrix}1&2&-1\\2&5&0\end{pmatrix},\quad \BookA _{12}=\begin{pmatrix}0\\-2\end{pmatrix},\\
+\BookA _{21}=(3,1,-1),\quad \BookA _{22}=(3),
+\end{gathered}
+\]
+则 \(\BookA \) 可表示为
+\[\BookA =\begin{pmatrix}\BookA _{11}&\BookA _{12}\\\BookA _{21}&\BookA _{22}\end{pmatrix},\]
+这是一个分了 4 块的矩阵。
+
+一般地，对 \(m\times n\) 矩阵 \(\BookA \)，若先用若干条横虚线把它分成 \(r\) 块，再用若干条竖虚线把它分成 \(s\) 块，我们就得到了一个 \(rs\) 块的分块矩阵，可记为
+\[
+\BookA =\begin{pmatrix}\BookA _{11}&\BookA _{12}&\cdots&\BookA _{1s}\\\BookA _{21}&\BookA _{22}&\cdots&\BookA _{2s}\\
+\vdots&\vdots&&\vdots\\\BookA _{r1}&\BookA _{r2}&\cdots&\BookA _{rs}\end{pmatrix}.
+\]
+注意，这里 \(\BookA _{ij}\) 代表一个矩阵，\(\BookA _{ij}\) 常称为 \(\BookA \) 的第 \((i,j)\) 块。\(\BookA \) 也可记为 \(\BookA =(\BookA _{ij})\)，但需注明这是分块矩阵。
+
+一个矩阵可以有各种各样的分块方法，究竟怎么分比较好，要看具体需要而\SourcePage{112}{96}定。例如：
+\[
+\BookA =\left(\begin{array}{rr:rr:r}
+1&1&0&0&0\\-1&1&0&0&0\\\hdashline
+0&0&1&0&0\\0&0&1&1&0\\\hdashline
+0&0&0&0&1
+\end{array}\right),
+\]
+记
+\[\BookA _1=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad \BookA _2=\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad \BookA _3=(1),\]
+则
+\[\BookA =\begin{pmatrix}\BookA _1&\symbfit{O}&\symbfit{O}\\\symbfit{O}&\BookA _2&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\BookA _3\end{pmatrix}.\]
+\(\BookA \) 作为分块矩阵看，是一个对角阵。这种矩阵称为分块对角阵，尽管它本身并不是对角阵。需要注意的是 \(\BookA \) 中的 \(\symbfit{O}\) 都表示零矩阵。
+
+两个分块矩阵 \(\BookA =(\BookA _{ij})_{r\times s}\) 及 \(\BookB =(\BookB _{ij})_{k\times l}\) 称为相等，若 \(r=k,s=l\)，且 \(\BookA _{ij}=\BookB _{ij}\)（\(i=1,2,\ldots,r;\ j=1,2,\ldots,s\)）。因此两个分块矩阵相等，不仅它们的分块方式相同，而且每一块也相等。显然，这时 \(\BookA \) 与 \(\BookB \) 作为普通矩阵也相等。
+
+下面我们依次来研究分块矩阵的运算。
+
+\paragraph{一、分块矩阵的加减法}
+设有 \(m\times n\) 矩阵 \(\BookA \) 及 \(\BookB \)，它们具有相同的分块，即
+\[\BookA =(\BookA _{ij})_{r\times s},\quad \BookB =(\BookB _{ij})_{r\times s},\]
+且 \(\BookA _{ij}\) 与 \(\BookB _{ij}\) 作为矩阵其行数与列数分别相等，则
+\[\BookA +\BookB =(\BookA _{ij}+\BookB _{ij}),\quad \BookA -\BookB =(\BookA _{ij}-\BookB _{ij}).\]
+显然，两个分块矩阵之和（或差）仍是一个分块矩阵，且这个和（或差）与 \(\BookA ,\BookB \) 作为普通矩阵之和（或差）是一致的。
+
+\paragraph{二、分块矩阵的数乘}
+分块矩阵 \(\BookA =(\BookA _{ij})_{r\times s}\) 与常数 \(c\) 的数乘为
+\[c\BookA =(c\BookA _{ij})_{r\times s}.\]
+
+\SourcePage{113}{97}
+\paragraph{三、分块矩阵的乘法}
+分块矩阵的乘法与普通矩阵的乘法在形式上类似，只是在处理块与块之间的乘法时必须保证符合矩阵相乘的条件。因此，对分块的情况要特别予以注意。设 \(\BookA =(\BookA _{ij})_{r\times s},\BookB =(\BookB _{ij})_{s\times t}\) 是两个分块矩阵（注意：\(\BookA \) 的列分成 \(s\) 块而 \(\BookB \) 的行也分成 \(s\) 块）。又设
+\[
+\BookA =\begin{pmatrix}\BookA _{11}&\BookA _{12}&\cdots&\BookA _{1s}\\\BookA _{21}&\BookA _{22}&\cdots&\BookA _{2s}\\
+\vdots&\vdots&&\vdots\\\BookA _{r1}&\BookA _{r2}&\cdots&\BookA _{rs}\end{pmatrix},\quad
+\BookB =\begin{pmatrix}\BookB _{11}&\BookB _{12}&\cdots&\BookB _{1t}\\\BookB _{21}&\BookB _{22}&\cdots&\BookB _{2t}\\
+\vdots&\vdots&&\vdots\\\BookB _{s1}&\BookB _{s2}&\cdots&\BookB _{st}\end{pmatrix}.
+\]
+上述分块矩阵适合如下条件：在 \(\BookA \) 中，第 \((1,1)\) 块 \(\BookA _{11}\) 的行数为 \(m_1\)，列数为 \(n_1\)，第 \((1,2)\) 块 \(\BookA _{12}\) 的行数为 \(m_1\)，列数为 \(n_2\)，\(\ldots\)，第 \((i,j)\) 块 \(\BookA _{ij}\) 的行数为 \(m_i\)，列数为 \(n_j\)。\(\BookB \) 中第 \((i,j)\) 块 \(\BookB _{ij}\) 的行数为 \(n_i\)，列数为 \(l_j\)。这样的分块方式保证了分块相乘有意义。若记分块矩阵 \(\BookA \) 与 \(\BookB \) 的积为
+\[
+\symbfit{C}=\begin{pmatrix}\symbfit{C}_{11}&\symbfit{C}_{12}&\cdots&\symbfit{C}_{1t}\\\symbfit{C}_{21}&\symbfit{C}_{22}&\cdots&\symbfit{C}_{2t}\\
+\vdots&\vdots&&\vdots\\\symbfit{C}_{r1}&\symbfit{C}_{r2}&\cdots&\symbfit{C}_{rt}\end{pmatrix},
+\]
+则 \(\symbfit{C}_{ij}\) 是一个 \(m_i\times l_j\) 矩阵，且
+\[\symbfit{C}_{ij}=\BookA _{i1}\BookB _{1j}+\BookA _{i2}\BookB _{2j}+\cdots+\BookA _{is}\BookB _{sj}.\]
+
+\BookEntry{例 2.6.1}{ex:2.6.1}
+\[
+\BookA =\left(\begin{array}{rr:r:rr}
+1&0&2&-1&0\\0&1&1&-2&1\\\hdashline
+0&0&3&1&0\\1&0&-2&0&1
+\end{array}\right),\quad
+\BookB =\left(\begin{array}{rr:r}
+1&0&2\\0&1&0\\\hdashline-1&1&3\\\hdashline0&1&-1\\2&0&1
+\end{array}\right),
+\]
+求 \(\BookA  \BookB \)。
+
+\BookSolution 将 \(\BookA ,\BookB \) 写成下列分块形状：
+\[\BookA =\begin{pmatrix}\BookA _{11}&\BookA _{12}&\BookA _{13}\\\BookA _{21}&\BookA _{22}&\BookA _{23}\end{pmatrix},\quad
+\BookB =\begin{pmatrix}\BookB _{11}&\BookB _{12}\\\BookB _{21}&\BookB _{22}\\\BookB _{31}&\BookB _{32}\end{pmatrix},\]
+\SourcePage{114}{98}
+其中 \(\BookA _{ij},\BookB _{ij}\) 是 \(\BookA ,\BookB \) 中相应的块。容易看出这两个分块矩阵符合相乘的条件。设 \(\symbfit{C}=\BookA  \BookB \)，则 \(\symbfit{C}\) 也是分块矩阵。因为 \(\BookA \) 是 \(2\times3\) 分块，\(\BookB \) 是 \(3\times2\) 分块，故 \(\symbfit{C}\) 是 \(2\times2\) 分块。不难看出
+\[\symbfit{C}_{11}=\BookA _{11}\BookB _{11}+\BookA _{12}\BookB _{21}+\BookA _{13}\BookB _{31}.\]
+将各块代入，得到
+\[
+\begin{aligned}
+\symbfit{C}_{11}&=\begin{pmatrix}1&0\\0&1\end{pmatrix}\begin{pmatrix}1&0\\0&1\end{pmatrix}+\begin{pmatrix}2\\1\end{pmatrix}(-1,1)+\begin{pmatrix}-1&0\\-2&1\end{pmatrix}\begin{pmatrix}0&1\\2&0\end{pmatrix}\\
+&=\begin{pmatrix}1&0\\0&1\end{pmatrix}+\begin{pmatrix}-2&2\\-1&1\end{pmatrix}+\begin{pmatrix}0&-1\\2&-2\end{pmatrix}=\begin{pmatrix}-1&1\\1&0\end{pmatrix}.
+\end{aligned}
+\]
+同理
+\[
+\begin{aligned}
+\symbfit{C}_{12}&=\BookA _{11}\BookB _{12}+\BookA _{12}\BookB _{22}+\BookA _{13}\BookB _{32}=\begin{pmatrix}9\\6\end{pmatrix},\\
+\symbfit{C}_{21}&=\BookA _{21}\BookB _{11}+\BookA _{22}\BookB _{21}+\BookA _{23}\BookB _{31}=\begin{pmatrix}-3&4\\5&-2\end{pmatrix},\\
+\symbfit{C}_{22}&=\BookA _{21}\BookB _{12}+\BookA _{22}\BookB _{22}+\BookA _{23}\BookB _{32}=\begin{pmatrix}8\\-3\end{pmatrix}.
+\end{aligned}
+\]
+于是
+\[
+\symbfit{C}=\left(\begin{array}{rr:r}
+-1&1&9\\1&0&6\\\hdashline-3&4&8\\5&-2&-3
+\end{array}\right).
+\]
+读者也许感到，上述例子似乎比不分块更麻烦。现在来看几个例子，它们表明了分块运算的优越性。
+
+\BookEntry{例 2.6.2}{ex:2.6.2}设有两个分块对角阵：
+\[
+\BookA =\begin{pmatrix}\BookA _1&\symbfit{O}&\cdots&\symbfit{O}\\\symbfit{O}&\BookA _2&\cdots&\symbfit{O}\\\vdots&\vdots&&\vdots\\\symbfit{O}&\symbfit{O}&\cdots&\BookA _k\end{pmatrix},\quad
+\BookB =\begin{pmatrix}\BookB _1&\symbfit{O}&\cdots&\symbfit{O}\\\symbfit{O}&\BookB _2&\cdots&\symbfit{O}\\\vdots&\vdots&&\vdots\\\symbfit{O}&\symbfit{O}&\cdots&\BookB _k\end{pmatrix},
+\]
+\SourcePage{115}{99}
+其中 \(\BookA _i\) 与 \(\BookB _i\) 都是同阶方阵，因此 \(\BookA \) 与 \(\BookB \) 可按分块矩阵相乘，
+\[
+\BookA  \BookB =\begin{pmatrix}\BookA _1\BookB _1&\symbfit{O}&\cdots&\symbfit{O}\\\symbfit{O}&\BookA _2\BookB _2&\cdots&\symbfit{O}\\
+\vdots&\vdots&&\vdots\\\symbfit{O}&\symbfit{O}&\cdots&\BookA _k\BookB _k\end{pmatrix}.
+\]
+这个例子表明，分块对角阵相乘时只需将主对角线上的块相乘即可。
+
+\BookEntry{例 2.6.3}{ex:2.6.3}\(\BookA \) 是一个分块对角阵：
+\[
+\BookA =\begin{pmatrix}\BookA _1&\symbfit{O}&\cdots&\symbfit{O}\\\symbfit{O}&\BookA _2&\cdots&\symbfit{O}\\\vdots&\vdots&&\vdots\\\symbfit{O}&\symbfit{O}&\cdots&\BookA _k\end{pmatrix},
+\]
+其中每块 \(\BookA _i\) 都是非异阵，求证：\(\BookA \) 也是非异阵。
+
+\BookProof 设 \(\BookA _i\) 之逆为 \(\BookA _i^{-1}\)，则显然
+\[
+\BookA ^{-1}=\begin{pmatrix}\BookA _1^{-1}&\symbfit{O}&\cdots&\symbfit{O}\\\symbfit{O}&\BookA _2^{-1}&\cdots&\symbfit{O}\\
+\vdots&\vdots&&\vdots\\\symbfit{O}&\symbfit{O}&\cdots&\BookA _k^{-1}\end{pmatrix}.\ \qedbook
+\]
+又如，设 \(\BookA \) 是一个 \(m\times n\) 矩阵，\(\BookB \) 是一个 \(n\times r\) 矩阵，可对 \(\BookB \) 作列分块，即将 \(\BookB \) 的每个列向量分作一块，记为 \(\symbfit\beta_j\)（\(j=1,2,\ldots,r\)），则
+\[\BookB =(\symbfit\beta_1,\symbfit\beta_2,\ldots,\symbfit\beta_r).\]
+又将 \(\BookA \) 看成是只分成一块的矩阵，则 \(\BookA  \BookB \) 可按分块矩阵相乘，且 \(\BookA  \BookB \) 的列分块为
+\[\BookA  \BookB =(\BookA  \symbfit\beta_1,\BookA  \symbfit\beta_2,\ldots,\BookA  \symbfit\beta_r).\]
+同样，可对 \(\BookA \) 作行分块，即将 \(\BookA \) 的每个行向量分作一块，记为 \(\symbfit\alpha_i\)（\(i=1,2,\ldots,m\)），则
+\[\BookA =\begin{pmatrix}\symbfit\alpha_1\\\symbfit\alpha_2\\\vdots\\\symbfit\alpha_m\end{pmatrix}.\]
+\SourcePage{116}{100}
+又将 \(\BookB \) 看成是只有一块的矩阵，则 \(\BookA  \BookB \) 可按分块矩阵相乘，且 \(\BookA  \BookB \) 的行分块为
+\[\BookA  \BookB =\begin{pmatrix}\symbfit\alpha_1\BookB \\\symbfit\alpha_2\BookB \\\vdots\\\symbfit\alpha_m\BookB \end{pmatrix}.\]
+
+\paragraph{四、分块矩阵的转置}
+设有分块矩阵 \(\BookA =(\BookA _{ij})_{r\times s}\)，则 \(\BookA \) 的转置为 \(s\times r\) 分块矩阵：
+\[
+\BookA '=\begin{pmatrix}\BookA _{11}'&\BookA _{21}'&\cdots&\BookA _{r1}'\\\BookA _{12}'&\BookA _{22}'&\cdots&\BookA _{r2}'\\
+\vdots&\vdots&&\vdots\\\BookA _{1s}'&\BookA _{2s}'&\cdots&\BookA _{rs}'\end{pmatrix}.
+\]
+
+\paragraph{五、分块矩阵的共轭}
+设 \(\BookA \) 是一个分块复矩阵，\(\BookA =(\BookA _{ij})_{r\times s}\)，则 \(\BookA \) 的共轭矩阵也是一个 \(r\times s\) 分块矩阵，且
+\[
+\overline{\BookA }=\begin{pmatrix}\overline{\BookA _{11}}&\overline{\BookA _{12}}&\cdots&\overline{\BookA _{1s}}\\
+\overline{\BookA _{21}}&\overline{\BookA _{22}}&\cdots&\overline{\BookA _{2s}}\\
+\vdots&\vdots&&\vdots\\
+\overline{\BookA _{r1}}&\overline{\BookA _{r2}}&\cdots&\overline{\BookA _{rs}}\end{pmatrix}.
+\]
+对分块矩阵而言，也有分块初等变换和分块初等矩阵的概念。它们是处理分块矩阵问题的有用工具。
+
+分块初等变换和普通的初等变换类似，包含 3 类：
+
+第一类：对调分块矩阵的两个分块行或两个分块列；
+
+第二类：以某个可逆阵左乘以分块矩阵的某个分块行，或右乘以某个分块列；
+
+第三类：以某个矩阵左乘以分块矩阵的某个分块行后加到另一分块行上去，或以某个矩阵右乘以分块矩阵的某个分块列后加到另一分块列上去。
+
+我们假设上面所提到的运算都是可以进行的。
+
+分块初等矩阵也和普通的初等矩阵类似。
+
+记 \(\symbfit{I}=\operatorname{diag}\{\symbfit{I}_{m_1},\symbfit{I}_{m_2},\ldots,\symbfit{I}_{m_k}\}\) 是分块单位阵，定义下列 3 种矩阵为 3 类分块初等矩阵：
+\SourcePage{117}{101}
+
+第一类：对调 \(\symbfit{I}\) 的第 \(i\) 分块行（列）与第 \(j\) 分块行（列）得到的矩阵；
+
+第二类：以可逆阵 \(\symbfit{C}\) 左（右）乘以 \(\symbfit{I}\) 的第 \(i\) 分块行（列）得到的矩阵；
+
+第三类：以矩阵 \(\BookB \) 左（右）乘以 \(\symbfit{I}\) 的第 \(i\) 分块行（列）后加到第 \(j\) 分块行（列）上得到的矩阵。
+
+容易验证分块初等矩阵都是可逆阵，其中第三类分块初等矩阵的行列式的值等于 \(1\)，并且矩阵的分块初等行（列）变换相当于用同类分块初等矩阵左（右）乘以被变换的矩阵。
+
+\BookNote 由上面的结论知道，进行第三类分块初等变换不改变矩阵的行列式的值。更一般地，进行分块初等变换不改变矩阵的秩（秩的概念将在下一章介绍）。
+
+\BookEntry{引理 2.6.1}{lem:2.6.1}设 \(\BookA ,\symbfit{C}\) 分别是 \(m,n\) 阶方阵，则对分块上（下）三角行列式有：
+\[
+|\symbfit{G}|=\BookD{\BookA &\BookB \\\symbfit{O}&\symbfit{C}}=|\BookA ||\symbfit{C}|,\quad
+|\symbfit{H}|=\BookD{\BookA &\symbfit{O}\\\BookB &\symbfit{C}}=|\BookA ||\symbfit{C}|.
+\]
+\BookProof 本命题可以用 \hyperref[thm:1.7.1]{Laplace 定理}立即得到，但我们采用另外一种方法来证明。只对第一式进行证明，第二式同理可得。对 \(\BookA \) 的阶 \(m\) 用归纳法，当 \(m=1\) 时，结论显然成立。假设对左上角是 \(m-1\) 阶矩阵的分块上三角行列式结论为真。设
+\[
+\BookA =\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1m}\\a_{21}&a_{22}&\cdots&a_{2m}\\
+\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mm}\end{pmatrix},
+\]
+将 \(|\symbfit{G}|\) 按第一列展开（注意到第一列从第 \(m+1\) 行起的元素全为零）：
+\[
+|\symbfit{G}|=a_{11}G_{11}+a_{21}G_{21}+\cdots+a_{m1}G_{m1},
+\]
+其中 \(G_{i1}\) 是 \(a_{i1}\) 在 \(|\symbfit{G}|\) 中的代数余子式。与每个 \(G_{i1}\) 相应的余子式是一个左上角为 \(m-1\) 阶矩阵的分块上三角行列式，由归纳假设可得
+\[G_{i1}=A_{i1}|\symbfit{C}|,\]
+其中 \(A_{i1}\) 是元素 \(a_{i1}\) 在 \(|\BookA |\) 中的代数余子式。因此
+\[
+|\symbfit{G}|=a_{11}A_{11}|\symbfit{C}|+a_{21}A_{21}|\symbfit{C}|+\cdots+a_{m1}A_{m1}|\symbfit{C}|=|\BookA ||\symbfit{C}|.\ \qedbook
+\]
+
+\SourcePage{118}{102}
+\BookEntry{定理 2.6.1}{thm:2.6.1}若 \(\BookA \) 是 \(m\) 阶可逆阵，\(\symbfit{D}\) 是 \(n\) 阶矩阵，\(\BookB \) 为 \(m\times n\) 矩阵，\(\symbfit{C}\) 为 \(n\times m\) 矩阵，则
+\[\BookD{\BookA &\BookB \\\symbfit{C}&\symbfit{D}}=|\BookA ||\symbfit{D}-\symbfit{C} \BookA ^{-1}\BookB |.\]
+若 \(\symbfit{D}\) 可逆（这时 \(\BookA \) 不必假设可逆），则有
+\[\BookD{\BookA &\BookB \\\symbfit{C}&\symbfit{D}}=|\symbfit{D}||\BookA -\BookB  \symbfit{D}^{-1}\symbfit{C}|.\]
+\BookProof 用第三类分块初等变换，以 \(-\symbfit{C} \BookA ^{-1}\) 左乘以第一分块行加到第二分块行上得到
+\[\begin{pmatrix}\BookA &\BookB \\\symbfit{C}&\symbfit{D}\end{pmatrix}\to\begin{pmatrix}\BookA &\BookB \\\symbfit{O}&\symbfit{D}-\symbfit{C} \BookA ^{-1}\BookB \end{pmatrix}.\]
+第三类分块初等变换不改变行列式的值，由引理即得结论。另一结论类似可证。\qedbook
+
+\BookNote 当 \(\BookA \) 和 \(\symbfit{D}\) 都是可逆阵时，我们得到等式
+\[|\symbfit{D}||\BookA -\BookB  \symbfit{D}^{-1}\symbfit{C}|=|\BookA ||\symbfit{D}-\symbfit{C} \BookA ^{-1}\BookB |.\]
+这个等式称为行列式的降阶公式。因为当 \(\symbfit{D}\) 和 \(\BookA \) 的阶不等时，可以利用它把高阶行列式的计算化为低阶行列式的计算。
+
+\BookEntry{例 2.6.4}{ex:2.6.4}计算下列矩阵的行列式的值：
+\[
+\symbfit{M}=\begin{pmatrix}a_1^2&a_1a_2+1&\cdots&a_1a_n+1\\
+a_2a_1+1&a_2^2&\cdots&a_2a_n+1\\
+\vdots&\vdots&&\vdots\\
+a_na_1+1&a_na_2+1&\cdots&a_n^2\end{pmatrix}.
+\]
+\BookSolution 将 \(\symbfit{M}\) 化为
+\[
+\symbfit{M}=-\symbfit{I}_n+\begin{pmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{pmatrix}\symbfit{I}_2^{-1}
+\begin{pmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{pmatrix}.
+\]
+
+
+\SourcePage{119}{103}
+由降阶公式得到
+\[
+\begin{aligned}
+|\symbfit{M}|={}&|\symbfit{I}_2^{-1}|\,|-\symbfit{I}_n|
+\left|\symbfit{I}_2+\begin{pmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{pmatrix}
+(-\symbfit{I}_n)^{-1}\begin{pmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{pmatrix}\right|\\
+={}&(-1)^n\left|\symbfit{I}_2-\begin{pmatrix}\displaystyle\sum_{i=1}^na_i^2&\displaystyle\sum_{i=1}^na_i\\
+\displaystyle\sum_{i=1}^na_i&n\end{pmatrix}\right|\\
+={}&(-1)^n\left((1-n)\left(1-\sum_{i=1}^n a_i^2\right)-\left(\sum_{i=1}^n a_i\right)^2\right).
+\end{aligned}
+\]
+\BookEntry{例 2.6.5}{ex:2.6.5}已知 \(\BookA \) 和 \(\symbfit{D}\) 是可逆阵，求下列分块矩阵的逆阵：
+\[\begin{pmatrix}\BookA &\BookB \\\symbfit{O}&\symbfit{D}\end{pmatrix}.\]
+\BookSolution 设 \(\BookA ,\symbfit{D}\) 分别是 \(m,n\) 阶矩阵，对下列分块矩阵进行初等变换，先将第二分块行左乘以 \(-\BookB  \symbfit{D}^{-1}\) 加到第一分块行上去：
+\[
+\left(\begin{array}{cc:cc}
+\BookA &\BookB &\symbfit{I}_m&\symbfit{O}\\\symbfit{O}&\symbfit{D}&\symbfit{O}&\symbfit{I}_n
+\end{array}\right)
+\to
+\left(\begin{array}{cc:cc}
+\BookA &\symbfit{O}&\symbfit{I}_m&-\BookB  \symbfit{D}^{-1}\\\symbfit{O}&\symbfit{D}&\symbfit{O}&\symbfit{I}_n
+\end{array}\right),
+\]
+再用 \(\BookA ^{-1}\) 和 \(\symbfit{D}^{-1}\) 分别左乘以第一分块行及第二分块行得到
+\[
+\left(\begin{array}{cc:cc}
+\symbfit{I}_m&\symbfit{O}&\BookA ^{-1}&-\BookA ^{-1}\BookB  \symbfit{D}^{-1}\\\symbfit{O}&\symbfit{I}_n&\symbfit{O}&\symbfit{D}^{-1}
+\end{array}\right).
+\]
+因此原矩阵的逆阵为
+\[\begin{pmatrix}\BookA ^{-1}&-\BookA ^{-1}\BookB  \symbfit{D}^{-1}\\\symbfit{O}&\symbfit{D}^{-1}\end{pmatrix}.\]
+
+\ExerciseHeading{2.6}
+以下第 3、4 题中，零阶单位阵表示空块。
+\begin{enumerate}
+\item 计算下列分块矩阵的乘积：
+\SourcePage{120}{104}
+\[
+\begin{gathered}
+\text{(1)}\quad
+\left(\begin{array}{rr:rrr}
+1&0&1&2&-1\\0&1&3&2&-2\\\hdashline-1&4&0&0&0\\0&2&0&0&0
+\end{array}\right)
+\left(\begin{array}{rr:rr}
+2&-3&0&0\\0&-2&0&0\\\hdashline1&0&5&-1\\1&1&0&2\\0&0&3&0
+\end{array}\right);\\
+\text{(2)}\quad
+\left(\begin{array}{rr:rr}
+1&0&0&1\\0&1&1&0\\\hdashline 0&-1&1&0\\-1&0&0&1
+\end{array}\right)
+\left(\begin{array}{rr:rr}
+0&1&0&-1\\0&0&-1&0\\\hdashline0&0&0&1\\1&0&0&1
+\end{array}\right).
+\end{gathered}
+\]
+\item 计算下列分块矩阵的乘积，假设其中相乘的分块矩阵都符合相乘的条件：
+\[
+\begin{gathered}
+\text{(1)}\quad \begin{pmatrix}\BookA _1&\symbfit{O}\\\symbfit{O}&\BookA _2\end{pmatrix}\begin{pmatrix}\BookB _{11}&\BookB _{12}\\\BookB _{21}&\BookB _{22}\end{pmatrix};\\
+\text{(2)}\quad \begin{pmatrix}\BookA _{11}&\BookA _{12}&\BookA _{13}\\\symbfit{O}&\BookA _{22}&\BookA _{23}\\\symbfit{O}&\symbfit{O}&\BookA _{33}\end{pmatrix}
+\begin{pmatrix}\BookB _{11}&\BookB _{12}&\BookB _{13}\\\symbfit{O}&\BookB _{22}&\BookB _{23}\\\symbfit{O}&\symbfit{O}&\BookB _{33}\end{pmatrix}.
+\end{gathered}
+\]
+\item 设
+\[
+\BookA =\begin{pmatrix}0&1&0&\cdots&0&0\\0&0&1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&0&1\\1&0&0&\cdots&0&0\end{pmatrix},
+\]
+求证：
+\[\BookA ^k=\begin{pmatrix}\symbfit{O}&\symbfit{I}_{n-k}\\\symbfit{I}_k&\symbfit{O}\end{pmatrix}\quad(k=1,2,\ldots,n).\]
+\item 设
+\[
+\BookA =\begin{pmatrix}0&1&0&\cdots&0&0\\0&0&1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\0&0&0&\cdots&0&1\\0&0&0&\cdots&0&0\end{pmatrix},
+\]
+求证：
+\[\BookA ^k=\begin{pmatrix}\symbfit{O}&\symbfit{I}_{n-k}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\quad(k=1,2,\ldots,n).\]
+\item 求证：分块矩阵的乘法所得的结果与作为普通矩阵的乘法所得的结果是一致的。
+\item 求证：分块矩阵的第三类初等变换是普通矩阵的若干次第三类初等变换的复合。
+\item 设有分块矩阵 \(\symbfit{C}=\begin{pmatrix}\symbfit{O}&\BookA \\\BookB &\symbfit{O}\end{pmatrix}\)，其中 \(\BookA ,\BookB \) 为可逆阵，求 \(\symbfit{C}\) 的逆阵。
+\SourcePage{121}{105}
+\item 设 \(\BookA ,\BookB \) 为 \(n\) 阶方阵，求证：
+\[\BookD{\BookA &\BookB \\\BookB &\BookA }=|\BookA +\BookB ||\BookA -\BookB |.\]
+\item 设 \(\BookA ,\BookB \) 为 \(n\) 阶复方阵，求证：
+\[\BookD{\BookA &-\BookB \\\BookB &\BookA }=|\BookA +\mathrm i\BookB ||\BookA -\mathrm i\BookB |.\]
+\item 设 \(\BookA ,\BookB \) 为 \(n\) 阶方阵且 \(\BookA  \BookB =\BookB  \BookA \)，求证：
+\[\BookD{\BookA &-\BookB \\\BookB &\BookA }=|\BookA ^2+\BookB ^2|.\]
+\item 试用分块矩阵的方法求\hyperref[ex:1.5.10]{例 1.5.10} 和\hyperref[ex:2.5.2]{例 2.5.2} 中行列式的值。
+\item 求下列矩阵 \(\BookA \) 的行列式的值：
+\[
+\begin{gathered}
+\text{(1)}\quad \BookA =\begin{pmatrix}0&2&3&\cdots&n\\1&0&3&\cdots&n\\1&2&0&\cdots&n\\
+\vdots&\vdots&\vdots&&\vdots\\1&2&3&\cdots&0\end{pmatrix};\\
+\text{(2)}\quad \BookA =\begin{pmatrix}1+a_1^2&a_1a_2&\cdots&a_1a_n\\a_2a_1&1+a_2^2&\cdots&a_2a_n\\
+\vdots&\vdots&&\vdots\\a_na_1&a_na_2&\cdots&1+a_n^2\end{pmatrix}.
+\end{gathered}
+\]
+\end{enumerate}
+

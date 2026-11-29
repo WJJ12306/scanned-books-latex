@@ -1,0 +1,150 @@
+% PDF 047 / 原印 37
+\section{Laplace 定理}
+\textbf{Laplace 定理}推广了“行列式可以按任意一行（列）进行展开”这一性质：行列式可以按任意 \(k\) 行（列）进行展开。由 Laplace 定理可以推出：分块上（下）三角行列式的值等于主对角块行列式值的乘积，这一推论是行列式性质 1 的推广，在后续章节中有着众多的应用。Laplace 定理通常在理论证明中使用，下面是几个典型的例子。
+
+\BookEntry{例 1.44}{ex:1.44}利用行列式的 Laplace 定理证明恒等式：
+\[
+  (ab'-a'b)(cd'-c'd)-(ac'-a'c)(bd'-b'd)+(ad'-a'd)(bc'-b'c)=0.
+\]
+\par\indent 证明\enspace 显然下列行列式的值为零：
+\[
+  \begin{vmatrix}
+    a&a'&a&a'\\b&b'&b&b'\\c&c'&c&c'\\d&d'&d&d'
+  \end{vmatrix}.
+\]
+用 Laplace 定理按第一、第二列展开即得。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.45}{ex:1.45}求 \(2n\) 阶行列式的值（空缺处都是零）：
+\[
+  \begin{vmatrix}
+    a&&&&&b\\
+    &\ddots&&&\adots&\\
+    &&a&b&&\\
+    &&b&a&&\\
+    &\adots&&&\ddots&\\
+    b&&&&&a
+  \end{vmatrix}.
+\]
+\par\indent 解\enspace 不断用 Laplace 定理（第一行及最后一行），即可求得行列式的值为
+\[
+  (a^2-b^2)^n.\ \mdlgwhtsquare
+\]
+
+
+\BookEntry{例 1.46}{ex:1.46}设 \(\symbfit{A},\symbfit{B}\) 都是 \(n\) 阶矩阵，求证：
+\[
+|\symbfit{A}+\symbfit{B}|=|\symbfit{A}|+|\symbfit{B}|+
+\sum_{1\le k\le n-1}\left(
+\sum_{\substack{1\le i_1<i_2<\cdots<i_k\le n\\1\le j_1<j_2<\cdots<j_k\le n}}
+\symbfit{A}\binom{i_1\ i_2\ \cdots\ i_k}{j_1\ j_2\ \cdots\ j_k}
+\widehat{\symbfit{B}}\binom{i_1\ i_2\ \cdots\ i_k}{j_1\ j_2\ \cdots\ j_k}
+\right).
+\]
+% PDF 048 / 原印 38
+\par\indent 证明\enspace 设 \(|\symbfit{A}|=|\symbfit{\alpha}_1,\symbfit{\alpha}_2,\cdots,\symbfit{\alpha}_n|\)，\(|\symbfit{B}|=|\symbfit{\beta}_1,\symbfit{\beta}_2,\cdots,\symbfit{\beta}_n|\)，其中 \(\symbfit{\alpha}_i,\symbfit{\beta}_i\) 分别是 \(\symbfit{A}\) 和 \(\symbfit{B}\) 的列向量。注意到
+\[
+|\symbfit{A}+\symbfit{B}|=|\symbfit{\alpha}_1+\symbfit{\beta}_1,\symbfit{\alpha}_2+\symbfit{\beta}_2,\cdots,\symbfit{\alpha}_n+\symbfit{\beta}_n|.
+\]
+对 \(|\symbfit{A}+\symbfit{B}|\)，按列用行列式性质 6 展开，使每个行列式的每一列或者只含 \(\symbfit{\alpha}_i\)，或者只含 \(\symbfit{\beta}_i\)（即按列向量完全拆分开），则 \(|\symbfit{A}+\symbfit{B}|\) 可以表示为 \(2^n\) 个这样的行列式之和。对每个行列式用 Laplace 定理按含有 \(\symbfit{A}\) 的列向量的那些列展开便可得到结论。\(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 当 \(\symbfit{A},\symbfit{B}\) 之一是比较简单的矩阵（例如对角阵或秩较小的矩阵）时，可利用例 1.46 来计算 \(|\symbfit{A}+\symbfit{B}|\)。下面是两道典型例题，其中\hyperref[ex:1.47]{例 1.47} 是\hyperref[ex:1.40]{例 1.40} 的推广。
+\BookEntry{例 1.47}{ex:1.47}设 \(\symbfit{A}=(a_{ij})\) 为 \(n\) 阶方阵，\(x\) 为未定元，
+\[
+f(x)=|x\symbfit{I}_n-\symbfit{A}|=
+\begin{vmatrix}
+x-a_{11}&-a_{12}&\cdots&-a_{1n}\\
+-a_{21}&x-a_{22}&\cdots&-a_{2n}\\
+\vdots&\vdots&&\vdots\\
+-a_{n1}&-a_{n2}&\cdots&x-a_{nn}
+\end{vmatrix}.
+\]
+证明：\(f(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\)，其中
+\[
+a_k=(-1)^k\sum_{1\le i_1<i_2<\cdots<i_k\le n}
+\symbfit{A}\binom{i_1\ i_2\ \cdots\ i_k}{i_1\ i_2\ \cdots\ i_k},\quad 1\le k\le n.
+\]
+\par\indent 证明\enspace 注意到 \(x\symbfit{I}_n\) 非零的 \(n-k\) 阶子式只有 \(n-k\) 阶主子式，其值为 \(x^{n-k}\)，故由\hyperref[ex:1.46]{例 1.46} 即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.33}{ex:1.33:solution2} 求下列 $n$ 阶行列式的值，其中 $a_i\ne 0\,(1\le i\le n)$：
+\[
+|\symbfit{A}|=
+\begin{vmatrix}
+0 & a_1+a_2 & \cdots & a_1+a_{n-1} & a_1+a_n\\
+a_2+a_1 & 0 & \cdots & a_2+a_{n-1} & a_2+a_n\\
+\vdots & \vdots & & \vdots & \vdots\\
+a_{n-1}+a_1 & a_{n-1}+a_2 & \cdots & 0 & a_{n-1}+a_n\\
+a_n+a_1 & a_n+a_2 & \cdots & a_n+a_{n-1} & 0
+\end{vmatrix}.
+\]
+
+解法 2\quad 设
+\[
+\symbfit{B}=
+\begin{pmatrix}
+2a_1 & a_1+a_2 & \cdots & a_1+a_n\\
+a_2+a_1 & 2a_2 & \cdots & a_2+a_n\\
+\vdots & \vdots & & \vdots\\
+a_n+a_1 & a_n+a_2 & \cdots & 2a_n
+\end{pmatrix},
+\quad
+\symbfit{C}=
+\begin{pmatrix}
+-2a_1 & & &\\
+& -2a_2 & &\\
+& & \ddots &\\
+& & & -2a_n
+\end{pmatrix},
+\]
+% PDF 049 / 原印 39
+则 $\symbfit{A}=\symbfit{B}+\symbfit{C}$. 我们先来计算 $|\symbfit{B}|$，拆分 $|\symbfit{B}|$ 的第一列得到两个行列式，再用第一列分别消去后面 $n-1$ 列的对应部分，最后可得
+\begin{align*}
+|\symbfit{B}|
+&=
+\begin{vmatrix}
+a_1 & a_1+a_2 & \cdots & a_1+a_n\\
+a_2 & 2a_2 & \cdots & a_2+a_n\\
+\vdots & \vdots & & \vdots\\
+a_n & a_n+a_2 & \cdots & 2a_n
+\end{vmatrix}
++
+\begin{vmatrix}
+a_1 & a_1+a_2 & \cdots & a_1+a_n\\
+a_1 & 2a_2 & \cdots & a_2+a_n\\
+\vdots & \vdots & & \vdots\\
+a_1 & a_n+a_2 & \cdots & 2a_n
+\end{vmatrix}\\
+&=
+\begin{vmatrix}
+a_1 & a_2 & \cdots & a_n\\
+a_2 & a_2 & \cdots & a_n\\
+\vdots & \vdots & & \vdots\\
+a_n & a_2 & \cdots & a_n
+\end{vmatrix}
++
+\begin{vmatrix}
+a_1 & a_1 & \cdots & a_1\\
+a_1 & a_2 & \cdots & a_2\\
+\vdots & \vdots & & \vdots\\
+a_1 & a_n & \cdots & a_n
+\end{vmatrix}.
+\end{align*}
+因此，当 $n\ge 3$ 时，$|\symbfit{B}|=0$；当 $n=2$ 时，$|\symbfit{B}|=-(a_1-a_2)^2$；当 $n=1$ 时，$|\symbfit{B}|=2a_1$.
+由于 $\symbfit{B}$ 的任一 $k$ 阶主子式也具有相同的形状，故上面也给出了 $\symbfit{B}$ 的所有主子式的计算结果. 注意到 $\symbfit{C}$ 只有主子式非零，故由\hyperref[ex:1.46]{例 1.46} 可得
+\begin{align*}
+|\symbfit{A}|
+&=|\symbfit{B}|+|\symbfit{C}|+
+\sum_{1\le k\le n-1}
+\sum_{\substack{1\le i_1<i_2<\cdots<i_k\le n\\1\le j_1<j_2<\cdots<j_k\le n}}
+\symbfit{B}\begin{pmatrix}i_1 & i_2 & \cdots & i_k\\ j_1 & j_2 & \cdots & j_k\end{pmatrix}
+\widehat{\symbfit{C}}\begin{pmatrix}i_1 & i_2 & \cdots & i_k\\ j_1 & j_2 & \cdots & j_k\end{pmatrix}\\
+&=|\symbfit{C}|+\sum_{i=1}^{n}\symbfit{B}\begin{pmatrix}i\\ i\end{pmatrix}
+\widehat{\symbfit{C}}\begin{pmatrix}i\\ i\end{pmatrix}
++\sum_{1\le i<j\le n}\symbfit{B}\begin{pmatrix}i & j\\ i & j\end{pmatrix}
+\widehat{\symbfit{C}}\begin{pmatrix}i & j\\ i & j\end{pmatrix}\\
+&=(-2)^n a_1a_2\cdots a_n+\sum_{i=1}^{n}(2a_i)(-2)^{n-1}a_1\cdots\widehat{a}_i\cdots a_n\\
+&\quad+\sum_{1\le i<j\le n}\left(-(a_i-a_j)^2(-2)^{n-2}
+a_1\cdots\widehat{a}_i\cdots\widehat{a}_j\cdots a_n\right)\\
+&=(-2)^{n-2}\prod_{i=1}^{n}a_i
+\left((n-2)^2-\left(\sum_{i=1}^{n}a_i\right)
+\left(\sum_{i=1}^{n}\frac{1}{a_i}\right)\right).\ \mdlgwhtsquare
+\end{align*}

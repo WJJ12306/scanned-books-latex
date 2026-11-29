@@ -1,0 +1,148 @@
+\section{有理标准型}\label{sec:green:7.4}
+\SourcePage{327}{311}
+利用矩阵的不变因子，现在可以来构造所谓的“有理标准型”了。我们的想法是寻找一个比较简单的矩阵，使它与给定的矩阵有相同的不变因子。由前面两节我们已经知道，矩阵 $A$ 的特征矩阵 $\lambda I-A$ 的法式为
+\[
+ \operatorname{diag}\{1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda)\},
+\]
+其中 $d_i(\lambda)$ 为非常数首一多项式且 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,2,\cdots,k-1$），则 $A$ 的不变因子就是
+\[
+ 1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda).
+\]
+
+\BookEntry{引理 7.4.1}{lem:7.4.1} 设 $r$ 阶矩阵
+\[
+ F=\begin{pmatrix}
+ 0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\
+ 0&0&0&\cdots&1\\-a_r&-a_{r-1}&-a_{r-2}&\cdots&-a_1
+ \end{pmatrix},
+\]
+则
+
+(1) $F$ 的行列式因子为
+\begin{equation}\label{eq:7.4.1}
+ 1,\cdots,1,f(\lambda),
+\end{equation}
+其中共有 $r-1$ 个 $1$，$f(\lambda)=\lambda^r+a_1\lambda^{r-1}+\cdots+a_r$，$F$ 的不变因子也由 \eqref{eq:7.4.1} 式给出；
+
+(2) $F$ 的极小多项式等于 $f(\lambda)$。
+
+\BookProof (1) $F$ 的 $r$ 阶行列式因子就是它的特征多项式，由\hyperref[ex:1.5.7]{例 1.5.7} 得
+\[
+ |\lambda I-F|=\lambda^r+a_1\lambda^{r-1}+\cdots+a_r.
+\]
+对任一 $k<r$，$\lambda I-F$ 总有一个 $k$ 阶子式其值等于 $(-1)^k$，故 $D_k(\lambda)=1$。
+
+(2) 因为 $F$ 的特征多项式为 $f(\lambda)$，所以 $F$ 适合多项式 $f(\lambda)$。设 $e_i$（$i=1,2,\cdots,r$）是 $r$ 维标准单位行向量，则不难算出：
+\[
+ e_1F=e_2,\quad e_1F^2=e_3,\quad\cdots,\quad e_1F^{r-1}=e_r.
+\]
+显然，$e_1,e_1F,\cdots,e_1F^{r-1}$ 是一组线性无关的向量，因此 $F$ 不可能适合一个次数不超过 $r-1$ 的非零多项式，从而 $F$ 的极小多项式就是 $f(\lambda)$。\qedbook
+
+\SourcePage{328}{312}
+\BookEntry{引理 7.4.2}{lem:7.4.2} 设 $\lambda$-矩阵 $A(\lambda)$ 相抵于对角 $\lambda$-矩阵
+\begin{equation}\label{eq:7.4.2}
+ \operatorname{diag}\{d_1(\lambda),d_2(\lambda),\cdots,d_n(\lambda)\},
+\end{equation}
+$\lambda$-矩阵 $B(\lambda)$ 相抵于对角 $\lambda$-矩阵
+\begin{equation}\label{eq:7.4.3}
+ \operatorname{diag}\{d'_1(\lambda),d'_2(\lambda),\cdots,d'_n(\lambda)\},
+\end{equation}
+且 $d'_1(\lambda),d'_2(\lambda),\cdots,d'_n(\lambda)$ 是 $d_1(\lambda),d_2(\lambda),\cdots,d_n(\lambda)$ 的一个置换（即若不计次序，这两组多项式完全相同），则 $A(\lambda)$ 相抵于 $B(\lambda)$。
+
+\BookProof 利用行对换及列对换即可将 \eqref{eq:7.4.2} 式变成 \eqref{eq:7.4.3} 式，因此 \eqref{eq:7.4.2} 式所示的矩阵与 \eqref{eq:7.4.3} 式所示的矩阵相抵，从而 $A(\lambda)$ 与 $B(\lambda)$ 相抵。\qedbook
+
+\BookEntry{定理 7.4.1}{thm:7.4.1} 设 $A$ 是数域 $\mathbb K$ 上的 $n$ 阶方阵，$A$ 的不变因子组为
+\[
+ 1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda),
+\]
+其中 $\deg d_i(\lambda)=m_i\ge1$，则 $A$ 相似于下列分块对角阵：
+\begin{equation}\label{eq:7.4.4}
+ F=\begin{pmatrix}F_1&&&\\&F_2&&\\&&\ddots&\\&&&F_k\end{pmatrix},
+\end{equation}
+其中 $F_i$ 的阶等于 $m_i$，且 $F_i$ 是形如引理 7.4.1 中的矩阵，$F_i$ 的最后一行由 $d_i(\lambda)$ 的系数（除首项系数之外）的负值组成。
+
+\BookProof 注意到 $\lambda I-A$ 的第 $n$ 个行列式因子就是 $A$ 的特征多项式 $|\lambda I-A|$，再由行列式因子的相抵不变性可知：
+\[
+ |\lambda I-A|=d_1(\lambda)d_2(\lambda)\cdots d_k(\lambda).
+\]
+而 $|\lambda I-A|$ 是一个 $n$ 次多项式，因此 $m_1+m_2+\cdots+m_k=n$。一方面，$\lambda I-A$ 的法式为
+\[
+ \operatorname{diag}\{1,\cdots,1,d_1(\lambda),d_2(\lambda),\cdots,d_k(\lambda)\},
+\]
+其中有 $n-k$ 个 $1$。另一方面，对 $\lambda I-F$ 的每个分块都施以 $\lambda$-矩阵的初等变换，由引理 7.4.1 可知，$\lambda I-F$ 相抵于如下对角阵：
+\begin{equation}\label{eq:7.4.5}
+ \operatorname{diag}\{1,\cdots,1,d_1(\lambda);1,\cdots,1,d_2(\lambda);\cdots;1,\cdots,1,d_k(\lambda)\},
+\end{equation}
+\SourcePage{329}{313}
+其中每个 $d_i(\lambda)$ 前各有 $m_i-1$ 个 $1$，从而共有 $\sum_{i=1}^k(m_i-1)=n-k$ 个 $1$。因此 \eqref{eq:7.4.5} 式所示的矩阵与 $\lambda I-A$ 的法式只相差主对角线上元素的置换，由引理 7.4.2 可得 $\lambda I-A$ 与 $\lambda I-F$ 相抵，从而 $A$ 与 $F$ 相似。\qedbook
+
+\BookEntry{定义 7.4.1}{def:7.4.1} \eqref{eq:7.4.4} 式称为矩阵 $A$ 的有理标准型或 Frobenius 标准型，每个 $F_i$ 称为 Frobenius 块。
+
+\BookEntry{例 7.4.1}{ex:7.4.1} 设 $6$ 阶矩阵 $A$ 的不变因子为
+\[
+ 1,1,1,\lambda-1,(\lambda-1)^2,(\lambda-1)^2(\lambda+1),
+\]
+则 $A$ 的有理标准型为
+\[
+ \begin{pmatrix}
+ 1&&&&&\\
+ &0&1&&&\\
+ &-1&2&&&\\
+ &&&0&1&0\\
+ &&&0&0&1\\
+ &&&-1&1&1
+ \end{pmatrix}.
+\]
+
+在第六章第 3 节中我们定义了一个矩阵的极小多项式，用有理标准型可以清楚地表明极小多项式与不变因子的关系。
+
+\BookEntry{定理 7.4.2}{thm:7.4.2} 设数域 $\mathbb K$ 上的 $n$ 阶矩阵 $A$ 的不变因子为
+\[
+ 1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda),
+\]
+其中 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,\cdots,k-1$），则 $A$ 的极小多项式 $m(\lambda)=d_k(\lambda)$。
+
+\BookProof 设 $A$ 的有理标准型为
+\[
+ F=\begin{pmatrix}F_1&&&\\&F_2&&\\&&\ddots&\\&&&F_k\end{pmatrix}.
+\]
+因为相似矩阵有相同的极小多项式，故只需证明 $F$ 的极小多项式是 $d_k(\lambda)$ 即可。但 $F$ 是分块对角阵，由\hyperref[prop:6.3.3]{命题 6.3.3} 知 $F$ 的极小多项式是诸 $F_i$ 极小多项式的最小公倍式。又由引理 7.4.1 知 $F_i$ 的极小多项式为 $d_i(\lambda)$。因为 $d_i(\lambda)\mid d_{i+1}(\lambda)$，故诸 $d_i(\lambda)$ 的最小公倍式等于 $d_k(\lambda)$。\qedbook
+
+\SourcePage{330}{314}
+\BookEntry{例 7.4.2}{ex:7.4.2} 下面两个 $4$ 阶矩阵
+\[
+ A=\begin{pmatrix}0&0&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&0\end{pmatrix},
+ \quad
+ B=\begin{pmatrix}0&1&0&0\\0&0&0&0\\0&0&0&1\\0&0&0&0\end{pmatrix}
+\]
+的不变因子分别为 $A:1,\lambda,\lambda,\lambda^2$ 和 $B:1,1,\lambda^2,\lambda^2$。它们的特征多项式和极小多项式分别相等，但它们不相似。
+
+\ExerciseHeading{7.4}
+\begin{enumerate}
+\item 根据下列不变因子组写出有理标准型：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $1,1,\lambda,\lambda(\lambda+1)^2$；
+\item $1,1,1,(\lambda+1),(\lambda+1)^2,(\lambda+1)^3$。
+\end{enumerate}
+\item 求下列矩阵的有理标准型：
+\[
+ (1)\ \begin{pmatrix}1&1&1\\0&2&0\\-1&1&3\end{pmatrix};\quad
+ (2)\ \begin{pmatrix}1&3&3\\3&1&3\\-3&-3&-5\end{pmatrix};\quad
+ (3)\ \begin{pmatrix}3&-1&-1\\7&-2&-3\\3&-1&-1\end{pmatrix}.
+\]
+\item 若将有理标准型 $F=\operatorname{diag}\{F_1,F_2,\cdots,F_k\}$ 中任意两个 Frobenius 块 $F_i$ 与 $F_j$ 互换位置，问：所得的矩阵与 $F$ 是否相似？
+\item 例 7.4.2 说明特征多项式和极小多项式分别相等的两个矩阵可能不相似。若矩阵的阶数不超过 $3$，则特征多项式和极小多项式分别相等的两个矩阵是否仍有可能不相似？
+\item 证明：$n$ 阶矩阵 $A$ 的特征多项式和极小多项式相等的充分必要条件是 $\lambda I_n-A$ 的行列式因子为 $1,\cdots,1,D_n(\lambda)$。
+\item 设矩阵 $A$ 的特征多项式和极小多项式相等，矩阵 $B$ 也具有这个性质，又 $A$ 和 $B$ 的特征多项式相同，问：$A,B$ 是否必相似？
+\item 若 $k$ 是满足 $A^k=O$ 的最小正整数，则称 $A$ 为 $k$ 次幂零阵，请写出 $A$ 的最后一个不变因子，并证明：所有 $n$ 阶 $n$ 次幂零阵彼此相似。
+\item 若 $n$ 阶矩阵 $A$ 有 $n$ 个不同的特征值，求证：$A$ 的特征多项式与极小多项式相等。
+\item 设数域 $\mathbb K$ 上的 $n$ 阶矩阵 $A$ 的特征多项式 $f(\lambda)=P_1(\lambda)P_2(\lambda)\cdots P_k(\lambda)$，其中 $P_i(\lambda)$（$i=1,\cdots,k$）是 $\mathbb K$ 上互异的首一不可约多项式。求证：$A$ 的有理标准型只有一个 Frobenius 块，并且 $A$ 在复数域上可对角化。
+\SourcePage{331}{315}
+\item 设数域 $\mathbb K$ 上的 $n$ 阶矩阵 $A$ 的不变因子是 $1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda)$，其中 $d_i(\lambda)$ 是非常数首一多项式，$d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,\cdots,k-1$）。求证：对 $A$ 的任一特征值 $\lambda_0$，
+\[
+ r(\lambda_0 I_n-A)=n-\sum_{i=1}^k\delta_{d_i(\lambda_0),0},
+\]
+其中记号 $\delta_{a,b}$ 表示：若 $a=b$，取值为 $1$；若 $a\ne b$，取值为 $0$。
+\item 设 $n$ 阶矩阵 $A$ 的不变因子为 $d_1(\lambda),d_2(\lambda),\cdots,d_n(\lambda)$，其中 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,\cdots,n-1$），又 $\lambda_0$ 是 $A$ 的特征值。求证：$r(\lambda_0 I_n-A)=r$ 的充分必要条件是 $(\lambda-\lambda_0)\nmid d_r(\lambda)$ 但 $(\lambda-\lambda_0)\mid d_{r+1}(\lambda)$。约定 $d_0=1$。
+\item 设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，其极小多项式的次数等于 $n$，又 $\psi$ 是 $V$ 上的另一个线性变换，满足 $\psi\varphi=\varphi\psi$。求证：$\psi=g(\varphi)$，其中 $g(x)$ 是一个 $\mathbb K$ 上次数不超过 $n-1$ 的多项式。
+\end{enumerate}

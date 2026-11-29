@@ -1,0 +1,155 @@
+\SourcePage{121-sec27}{105}
+\BookStarSection{Cauchy-Binet 公式}
+
+我们在本章第五节中，证明了方阵乘积的行列式等于各方阵行列式之积。现在的问题是：如果 \(\BookA \) 是 \(m\times n\) 矩阵，\(\BookB \) 是 \(n\times m\) 矩阵，\(\BookA  \BookB \) 是 \(m\) 阶方阵，则行列式 \(|\BookA  \BookB |\) 应该等于什么？Cauchy-Binet（柯西–毕内）公式回答了这个问题。它可以看成是矩阵乘法的行列式定理的推广。
+
+\begingroup
+\def\MI{\begin{pmatrix}1&2&\cdots&m\\j_1&j_2&\cdots&j_m\end{pmatrix}}
+\def\MJ{\begin{pmatrix}j_1&j_2&\cdots&j_m\\1&2&\cdots&m\end{pmatrix}}
+\def\RIJ{\begin{pmatrix}i_1&i_2&\cdots&i_r\\j_1&j_2&\cdots&j_r\end{pmatrix}}
+\def\RIK{\begin{pmatrix}i_1&i_2&\cdots&i_r\\k_1&k_2&\cdots&k_r\end{pmatrix}}
+\def\RKJ{\begin{pmatrix}k_1&k_2&\cdots&k_r\\j_1&j_2&\cdots&j_r\end{pmatrix}}
+\def\RII{\begin{pmatrix}i_1&i_2&\cdots&i_r\\i_1&i_2&\cdots&i_r\end{pmatrix}}
+
+\BookEntry{定理 2.7.1}{thm:2.7.1}（Cauchy-Binet 公式）设 \(\BookA =(a_{ij})\) 是 \(m\times n\) 矩阵，\(\BookB =(b_{ij})\) 是 \(n\times m\) 矩阵。\(\BookA \begin{pmatrix}i_1&\cdots&i_s\\j_1&\cdots&j_s\end{pmatrix}\) 表示 \(\BookA \) 的一个 \(s\) 阶子式，它由 \(\BookA \) 的第 \(i_1,\ldots,i_s\) 行与第 \(j_1,\ldots,j_s\) 列交点上的元素按原次序排列组成的行列式。同理可定义 \(\BookB \) 的 \(s\) 阶子式。
+
+(1) 若 \(m>n\)，则必有 \(|\BookA  \BookB |=0\)；
+
+\SourcePage{122}{106}
+(2) 若 \(m\le n\)，则必有
+\[
+|\BookA  \BookB |=\sum_{1\le j_1<j_2<\cdots<j_m\le n}\BookA \MI \BookB \MJ.
+\]
+\BookProof 令 \(\symbfit{C}=\begin{pmatrix}\BookA &\symbfit{O}\\-\symbfit{I}_n&\BookB \end{pmatrix}\)。我们将用不同的方法来计算行列式 \(|\symbfit{C}|\)。
+
+首先，对 \(\symbfit{C}\) 进行第三类分块初等变换得到矩阵 \(\symbfit{M}=\begin{pmatrix}\symbfit{O}&\BookA  \BookB \\-\symbfit{I}_n&\BookB \end{pmatrix}\)。事实上，\(\symbfit{M}\) 可写为
+\[\symbfit{M}=\begin{pmatrix}\symbfit{I}_m&\BookA \\\symbfit{O}&\symbfit{I}_n\end{pmatrix}\symbfit{C},\]
+因此 \(|\symbfit{M}|=|\symbfit{C}|\)。用 \hyperref[thm:1.7.1]{Laplace 定理}来计算 \(|\symbfit{M}|\)，按前 \(m\) 行展开得
+\[
+|\symbfit{M}|=(-1)^{(n+1+n+2+\cdots+n+m)+(1+2+\cdots+m)}|-\symbfit{I}_n||\BookA  \BookB |
+=(-1)^{n(m+1)}|\BookA  \BookB |.
+\]
+当 \(m=n\) 时，(2) 直接由\hyperref[thm:2.5.2]{定理 2.5.2} 得出。其余情形用 \hyperref[thm:1.7.1]{Laplace 定理}按前 \(m\) 行展开。这时若 \(m>n\)，则前 \(m\) 行中任意一个 \(m\) 阶子式都至少有一列全为零，因此行列式值等于零，即 \(|\BookA  \BookB |=0\)。若 \(m<n\)，则由 \hyperref[thm:1.7.1]{Laplace 定理}得
+\[
+|\symbfit{C}|=\sum_{1\le j_1<j_2<\cdots<j_m\le n}\BookA \MI\widehat{\symbfit{C}}\MI,
+\]
+其中 \(\widehat{\symbfit{C}}\MI\) 是 \(\BookA \MI\) 在矩阵 \(\symbfit{C}\) 中的代数余子式。显然
+\[
+\widehat{\symbfit{C}}\MI=(-1)^{\frac12m(m+1)+(j_1+j_2+\cdots+j_m)}
+|-e_{i_1},-e_{i_2},\ldots,-e_{i_{n-m}},\BookB |,
+\]
+其中 \(i_1,i_2,\ldots,i_{n-m}\) 是 \(\symbfit{C}\) 中前 \(n\) 列去掉 \(j_1,j_2,\ldots,j_m\) 列后余下的列序数。\(e_{i_1},\allowbreak e_{i_2},\allowbreak\ldots,\allowbreak e_{i_{n-m}}\) 是相应的 \(n\) 维标准单位列向量（标准单位向量定义参见\hyperref[review:2.1]{本章复习题 1}）。记
+\[|\symbfit{N}|=|-e_{i_1},-e_{i_2},\ldots,-e_{i_{n-m}},\BookB |,\]
+现在来计算 \(|\symbfit{N}|\)。\(|\symbfit{N}|\) 用 \hyperref[thm:1.7.1]{Laplace 定理}按前 \(n-m\) 列展开。注意只有一个子式非零，其值等于 \(|-\symbfit{I}_{n-m}|=(-1)^{n-m}\)。而这个子式的余子式为
+\[\BookB \MJ.\]
+\SourcePage{123}{107}
+因此
+\[
+|\symbfit{N}|=(-1)^{(n-m)+(i_1+i_2+\cdots+i_{n-m})+(1+2+\cdots+n-m)}\BookB \MJ.
+\]
+注意到 \((i_1+i_2+\cdots+i_{n-m})+(j_1+j_2+\cdots+j_m)=1+2+\cdots+n\)。综合上面的结论，通过简单计算不难得到
+\[
+|\BookA  \BookB |=\sum_{1\le j_1<j_2<\cdots<j_m\le n}\BookA \MI \BookB \MJ.\ \qedbook
+\]
+下面的定理是 Cauchy-Binet 公式的进一步推广，它告诉我们如何求矩阵乘积的 \(r\) 阶子式。
+
+\BookEntry{定理 2.7.2}{thm:2.7.2}设 \(\BookA =(a_{ij})\) 是 \(m\times n\) 矩阵，\(\BookB =(b_{ij})\) 是 \(n\times m\) 矩阵，\(r\) 是一个正整数且 \(r\le m\)。
+
+(1) 若 \(r>n\)，则 \(\BookA  \BookB \) 的任意一个 \(r\) 阶子式等于零；
+
+(2) 若 \(r\le n\)，则 \(\BookA  \BookB \) 的 \(r\) 阶子式
+\[
+\begin{aligned}
+&\BookA  \BookB \RIJ\\
+&\quad=\sum_{1\le k_1<k_2<\cdots<k_r\le n}\BookA \RIK \BookB \RKJ.
+\end{aligned}
+\]
+\BookProof 设 \(\symbfit{C}=\BookA  \BookB \)，则 \(\symbfit{C}=(c_{ij})\) 是 \(m\) 阶矩阵且
+\[c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}.\]
+因此
+\[
+\symbfit{C}\RIJ=\det\left(
+\begin{pmatrix}a_{i_11}&a_{i_12}&\cdots&a_{i_1n}\\a_{i_21}&a_{i_22}&\cdots&a_{i_2n}\\
+\vdots&\vdots&&\vdots\\a_{i_r1}&a_{i_r2}&\cdots&a_{i_rn}\end{pmatrix}
+\begin{pmatrix}b_{1j_1}&b_{1j_2}&\cdots&b_{1j_r}\\b_{2j_1}&b_{2j_2}&\cdots&b_{2j_r}\\
+\vdots&\vdots&&\vdots\\b_{nj_1}&b_{nj_2}&\cdots&b_{nj_r}\end{pmatrix}\right).
+\]
+由定理 2.7.1 可知：当 \(r>n\) 时，\(\symbfit{C}\RIJ=0\)；当 \(r\le n\) 时，
+\[
+\symbfit{C}\RIJ
+\]
+\SourcePage{124}{108}
+\[
+=\sum_{1\le k_1<k_2<\cdots<k_r\le n}\BookA \RIK \BookB \RKJ.\ \qedbook
+\]
+矩阵 \(\BookA \) 的子式
+\[\BookA \RIJ\]
+如果满足条件 \(i_1=j_1,i_2=j_2,\ldots,i_r=j_r\)，则称为主子式。
+
+\BookEntry{推论 2.7.1}{cor:2.7.1}设 \(\BookA \) 是 \(m\times n\) 实矩阵，则矩阵 \(\BookA  \BookA '\) 的任一主子式都非负。
+
+\BookProof 若 \(r\le n\)，则由定理 2.7.2 得到
+\[
+\BookA  \BookA '\RII=\sum_{1\le k_1<k_2<\cdots<k_r\le n}\BookA \RIK^2\ge0;
+\]
+若 \(r>n\)，则 \(\BookA  \BookA '\) 的任一 \(r\) 阶主子式都等于零，结论也成立。\qedbook
+\endgroup
+
+下面介绍 Cauchy-Binet 公式的两个重要应用。它们分别是著名的 Lagrange（拉格朗日）恒等式和 Cauchy-Schwarz（柯西–许瓦兹）不等式。这两个结论也可以用其他方法证明，但用矩阵方法显得非常简洁。
+
+\BookEntry{例 2.7.1}{ex:2.7.1}证明 Lagrange 恒等式（\(n\ge2\)）：
+\[
+\left(\sum_{i=1}^na_i^2\right)\left(\sum_{i=1}^nb_i^2\right)
+-\left(\sum_{i=1}^na_ib_i\right)^2
+=\sum_{1\le i<j\le n}(a_ib_j-a_jb_i)^2.
+\]
+\BookProof 左边的式子等于
+\[
+\BookD{\displaystyle\sum_{i=1}^na_i^2&\displaystyle\sum_{i=1}^na_ib_i\\
+\displaystyle\sum_{i=1}^na_ib_i&\displaystyle\sum_{i=1}^nb_i^2},
+\]
+这个行列式对应的矩阵可化为
+\[
+\begin{pmatrix}a_1&a_2&\cdots&a_n\\b_1&b_2&\cdots&b_n\end{pmatrix}
+\begin{pmatrix}a_1&b_1\\a_2&b_2\\\vdots&\vdots\\a_n&b_n\end{pmatrix}.
+\]
+\SourcePage{125}{109}
+用 Cauchy-Binet 公式得
+\[
+\BookD{\displaystyle\sum_{i=1}^na_i^2&\displaystyle\sum_{i=1}^na_ib_i\\
+\displaystyle\sum_{i=1}^na_ib_i&\displaystyle\sum_{i=1}^nb_i^2}
+=\sum_{1\le i<j\le n}\BookD{a_i&a_j\\b_i&b_j}\BookD{a_i&b_i\\a_j&b_j}
+=\sum_{1\le i<j\le n}(a_ib_j-a_jb_i)^2.\ \qedbook
+\]
+\BookEntry{例 2.7.2}{ex:2.7.2}设 \(a_i,b_i\) 都是实数，证明 Cauchy-Schwarz 不等式：
+\[
+\left(\sum_{i=1}^na_i^2\right)\left(\sum_{i=1}^nb_i^2\right)
+\ge\left(\sum_{i=1}^na_ib_i\right)^2.
+\]
+\BookProof 由例 2.7.1，恒等式右边总非负，即得结论。\qedbook
+
+\ExerciseHeading{2.7}
+\begin{enumerate}
+\item 设 \(n\ge3\)，求证下列行列式的值为零：
+\[
+|\BookA |=\BookD{1+x_1y_1&1+x_1y_2&\cdots&1+x_1y_n\\
+1+x_2y_1&1+x_2y_2&\cdots&1+x_2y_n\\\vdots&\vdots&&\vdots\\
+1+x_ny_1&1+x_ny_2&\cdots&1+x_ny_n}.
+\]
+\item 设 \(\BookA \) 是 \(n\) 阶实方阵且 \(\BookA  \BookA '=\symbfit{I}_n\)。求证：若 \(1\le i_1<i_2<\cdots<i_k\le n\)，则
+\[
+\sum_{1\le j_1<j_2<\cdots<j_k\le n}\BookA \begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}^2=1.
+\]
+\item 设 \(\BookA ,\BookB \) 是 \(n\) 阶方阵，\(r\) 是小于等于 \(n\) 的正整数。求证：\(\BookA  \BookB \) 和 \(\BookB  \BookA \) 的所有 \(r\) 阶主子式之和相等。
+\item 设 \(\BookA ,\BookB \) 都是 \(m\times n\) 实矩阵，求证：
+\[|\BookA  \BookA '||\BookB  \BookB '|\ge |\BookA  \BookB '|^2.\]
+\item 设 \(\BookA \) 是 \(m\times n\) 复矩阵，求证：矩阵 \(\BookA \overline{\BookA '}\) 的任一主子式都非负。
+\item 证明复数形式的 Cauchy-Schwarz 不等式：
+\[
+\left(\sum_{i=1}^n|a_i|^2\right)\left(\sum_{i=1}^n|b_i|^2\right)
+\ge\left|\sum_{i=1}^na_i\overline{b_i}\right|^2,
+\]
+其中 \(a_i,b_i\) 都是复数，\(n\) 是大于等于 \(2\) 的正整数。
+\item 将习题 4 推广到复数形式并证明之。
+\end{enumerate}
+

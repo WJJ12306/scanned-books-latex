@@ -1,0 +1,127 @@
+% 源 PDF 第 629 页（原印第 619 页），自 §10.5 标题起。
+\section{对称型与正交几何}\label{sec:10.5}
+
+\BookEntry{例 10.23}{ex:10.23}
+设 \(g\) 是 \(n\) 维线性空间 \(V\) 上的非退化对称型，\(\varphi\) 是 \(V\) 上的正交变换，求证：\(\det\varphi=\pm1\)。
+
+% 源 PDF 第 630 页（原印第 620 页），续例 10.23。
+\WhiteErrataSource{630}%
+\par\indent\textbf{证明}\enspace 选取一组正交基 \(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\)，则非退化对称型 \(g\) 在这组基下的表示矩阵为可逆对角矩阵 \(\symbfit{A}\)。设 \(\varphi\) 在这组基下的表示矩阵为 \(\symbfit{T}\)，因为 \(\varphi\) 是正交变换，故对任意的 \(\symbfit{x},\symbfit{y}\in V\) 有 \(g(\varphi(\symbfit{x}),\varphi(\symbfit{y}))=g(\symbfit{x},\symbfit{y})\)，由类似于\hyperref[ex:10.22]{上例}的讨论可知 \(\symbfit{T}'\symbfit{A}\symbfit{T}=\symbfit{A}\)。此式取行列式可得 \(|\symbfit{T}|^2=1\)，于是 \(|\symbfit{T}|=\pm1\)，从而 \(\det\varphi=\pm1\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.24}{ex:10.24}
+设 \(g\) 是 \(n\) 维线性空间 \(V\) 上的非退化对称型，\(\varphi\) 是 \(V\) 上的线性变换，求证：\(\varphi\) 是正交变换的充要条件是 \(\varphi^*\varphi=\symbfit{I}\)。
+
+\par\indent\textbf{证明}\enspace 若 \(\varphi\) 是正交变换，则对任意的 \(\symbfit{x},\symbfit{y}\in V\) 有 \(g(\varphi(\symbfit{x}),\varphi(\symbfit{y}))=g(\symbfit{x},\symbfit{y})\)，从而可得
+\[
+  g(\symbfit{x},\varphi^*\varphi(\symbfit{y}))=g(\symbfit{x},\symbfit{y}).
+\]
+因为 \(g\) 非退化，所以 \(\varphi^*\varphi=\symbfit{I}\)。充分性只要反过来推回去即可。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.25}{ex:10.25}
+设 \(V\) 是双曲平面，\(\varphi\) 是 \(V\) 上的正交变换且 \(\det\varphi=-1\)，求证：\(\varphi\) 是镜像变换。
+
+\par\indent\textbf{证明}\enspace 设 \(g\) 是定义双曲平面 \(V\) 的非退化对称型，则由教材 [1] 中的定理 10.5.3 可知，存在 \(V\) 的一组基 \(\symbfit{u},\symbfit{v}\)，使得
+\[
+  g(\symbfit{u},\symbfit{u})=g(\symbfit{v},\symbfit{v})=0,\quad g(\symbfit{u},\symbfit{v})=g(\symbfit{v},\symbfit{u})=1.
+\]
+设 \(\varphi\) 在基 \(\symbfit{u},\symbfit{v}\) 下的表示矩阵为 \(\symbfit{A}=(a_{ij})\)，即有
+\[
+  \varphi(\symbfit{u})=a_{11}\symbfit{u}+a_{21}\symbfit{v},\quad
+  \varphi(\symbfit{v})=a_{12}\symbfit{u}+a_{22}\symbfit{v},
+\]
+则从 \(g(\varphi(\symbfit{u}),\varphi(\symbfit{u}))=g(\symbfit{u},\symbfit{u})=0\) 可推出 \(a_{11}=0\) 或 \(a_{21}=0\)；从 \(g(\varphi(\symbfit{v}),\varphi(\symbfit{v}))=g(\symbfit{v},\symbfit{v})=0\) 可推出 \(a_{22}=0\) 或 \(a_{12}=0\)。由于 \(\varphi\) 是可逆变换，故只有下列可能性：或者 \(a_{12}=a_{21}=0\)，或者 \(a_{11}=a_{22}=0\)。假设为前者，由 \(g(\varphi(\symbfit{u}),\varphi(\symbfit{v}))=g(\symbfit{u},\symbfit{v})=1\) 可推出 \(a_{11}a_{22}=1\)，这与 \(\det\varphi=-1\) 矛盾，因此必有 \(a_{11}=a_{22}=0\)。这时再由 \(g(\varphi(\symbfit{u}),\varphi(\symbfit{v}))=g(\symbfit{u},\symbfit{v})=1\) 可推出 \(a_{12}a_{21}=1\)。令 \(\symbfit{\beta}=a_{12}\symbfit{u}-\symbfit{v}\)，则不难验证 \(\varphi=\symbfit{S}_{\beta}\) 是镜像变换。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.26}{ex:10.26}
+设 \(g\) 是 \(n\) 维实线性空间 \(V\) 上的非退化对称型，\(g\) 的正惯性指数为 \(p\)，负惯性指数为 \(q\)。假设 \(W\) 是 \(V\) 的极大全迷向子空间，求证：\(\dim W=\min\{p,q\}\)。
+
+\par\indent\textbf{证明}\enspace 设 \(\{\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\}\) 是 \(V\) 的一组基，使得 \(g\) 在这组基下的表示矩阵为
+\[
+  \operatorname{diag}\{1,\cdots,1,-1,\cdots,-1\},
+\]
+% 源 PDF 第 631 页（原印第 621 页），续例 10.26。
+其中有 \(p\) 个 \(1\)，\(q\) 个 \(-1\)，不妨假设 \(p\le q\)（\(p>q\) 类似可证）。令
+\begin{gather*}
+  \symbfit{v}_1=\symbfit{e}_1+\symbfit{e}_{p+1},\quad \symbfit{v}_2=\symbfit{e}_2+\symbfit{e}_{p+2},\quad
+  \cdots,\quad \symbfit{v}_p=\symbfit{e}_p+\symbfit{e}_{2p};\\
+  \symbfit{u}_1=\symbfit{e}_1-\symbfit{e}_{p+1},\quad \symbfit{u}_2=\symbfit{e}_2-\symbfit{e}_{p+2},\quad
+  \cdots,\quad \symbfit{u}_p=\symbfit{e}_p-\symbfit{e}_{2p}.
+\end{gather*}
+显然，\(\{\symbfit{v}_1,\cdots,\symbfit{v}_p,\symbfit{u}_1,\cdots,\symbfit{u}_p,\symbfit{e}_{2p+1},\cdots,\symbfit{e}_n\}\) 是 \(V\) 的一组基。由基向量 \(\{\symbfit{v}_1,\cdots,\symbfit{v}_p\}\) 生成的子空间 \(W\)，其维数等于 \(p\)，且不难验证这是一个全迷向子空间。
+
+现假设 \(W\) 是维数大于 \(p\) 的全迷向子空间，令 \(U\) 是由基向量 \(\{\symbfit{e}_{p+1},\cdots,\symbfit{e}_n\}\) 生成的子空间。因为 \(U\) 的维数为 \(n-p\)，\(W\) 的维数大于 \(p\)，故由交和空间的维数公式可知 \(U\cap W\ne0\)。任取 \(\symbfit{0}\ne\symbfit{\beta}\in U\cap W\)，可设 \(\symbfit{\beta}=b_{p+1}\symbfit{e}_{p+1}+b_{p+2}\symbfit{e}_{p+2}+\cdots+b_n\symbfit{e}_n\)，则
+\[
+  g(\symbfit{\beta},\symbfit{\beta})=-b_{p+1}^2-b_{p+2}^2-\cdots-b_n^2<0,
+\]
+这与 \(\symbfit{\beta}\) 是迷向向量矛盾，因此 \(V\) 中全迷向子空间的维数最多为 \(p\)。
+
+记上述正、负坐标子空间为 \(V_+,V_-\)，分别取内积 \(g\) 与 \(-g\)。任一全迷向子空间 \(W\) 向 \(V_+\) 的投影在 \(W\) 上是单射，否则 \(W\) 中会有非零负向量。因此 \(W\) 是其在 \(V_+\) 中的投影子空间到 \(V_-\) 的某个线性映射的图。由 \(g\) 在 \(W\) 上为零，该映射保内积。若 \(\dim W<p\le q\)，可在定义域、像的正交补中各取一个单位向量，并把前者映到后者，使等距映射的图扩大一维。因此按包含关系极大的全迷向子空间的维数为 \(p\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.27}{ex:10.27}
+设 \(V=U_1\oplus U_2\oplus\cdots\oplus U_r\)，若 \(U_i\perp U_j\) 对一切 \(i\ne j\) 成立，则称 \(V\) 是 \(U_i\) 的正交直和，记为 \(V=U_1\perp U_2\perp\cdots\perp U_r\)。现假设
+\[
+  V=U_1\perp U_2\perp\cdots\perp U_r
+   =V_1\perp V_2\perp\cdots\perp V_r,
+\]
+若存在保距同构 \(\varphi_i:U_i\to V_i\ (1\le i\le r)\)，求证：存在 \(V\) 上的正交变换 \(\varphi\)，使之在每个 \(U_i\) 上的限制就是 \(\varphi_i\)。
+
+\par\indent\textbf{证明}\enspace 令 \(\varphi(\symbfit{u}_1+\symbfit{u}_2+\cdots+\symbfit{u}_r)=\varphi_1(\symbfit{u}_1)+\varphi_2(\symbfit{u}_2)+\cdots+\varphi_r(\symbfit{u}_r)\)，其中每个 \(\symbfit{u}_i\in U_i\)。不难验证 \(\varphi\) 就是所需之正交变换。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.28}{ex:10.28}
+设 \(g\) 是 \(n\) 维实线性空间 \(V\) 上的非退化对称型，\(\varphi\) 是 \(V\) 上的正交变换，\(V_1=\{\symbfit{x}\in V\mid\varphi(\symbfit{x})=\symbfit{x}\}\)。求证：\(V_1\) 是子空间且 \(\dim V=\dim V_1+\dim(\symbfit{I}-\varphi)V\)。
+
+\par\indent\textbf{证明}\enspace 显然 \(V_1=\operatorname{Ker}(\symbfit{I}-\varphi)\)，由线性映射的维数公式即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.29}{ex:10.29}
+设 \(V\) 是 \(n\) 维欧氏空间，\(g\) 是 \(V\) 上的一个对称型。满足 \(g(\symbfit{u},\symbfit{u})=0\) 的非零向量 \(\symbfit{u}\) 称为迷向向量。求证：\(V\) 存在一组由迷向向量组成的标准正交基的充要条件是 \(g\) 在 \(V\) 的某一组标准正交基下的表示矩阵的迹等于零。
+
+\par\indent\textbf{证明}\enspace 我们把问题转化成代数语言。设 \(\symbfit{A}\) 是 \(g\) 在某一组标准正交基下的表示矩阵，则 \(\symbfit{A}\) 是实对称矩阵。因此原问题等价于下面的矩阵问题：实对称矩阵 \(\symbfit{A}=(a_{ij})\) 正交相似于主对角元全是零的对称矩阵的充要条件是 \(\operatorname{tr}(\symbfit{A})=0\)。必要性是显然的，下证充分性。对阶数 \(n\) 进行归纳。当 \(n=1\) 时结论显然成立，假设对 \(n-1\) 阶矩阵结论已成立，现证 \(n\) 阶矩阵的情形。下面分两种情况进行讨论。
+
+% 源 PDF 第 632 页（原印第 622 页），续例 10.29。
+若 \(\symbfit{A}\) 的主对角元中有一个为零，由于主对角元的对换是正交相似变换，故不妨设 \(a_{11}=0\)，于是 \(\symbfit{A}=\begin{pmatrix}0&\symbfit{\alpha}'\\\symbfit{\alpha}&\symbfit{A}_1\end{pmatrix}\)。注意到 \(\symbfit{A}_1\) 是 \(n-1\) 阶实对称矩阵且 \(\operatorname{tr}(\symbfit{A}_1)=0\)，故由归纳假设可知，存在 \(n-1\) 阶正交矩阵 \(\symbfit{R}\)，使得 \(\symbfit{R}'\symbfit{A}_1\symbfit{R}\) 的主对角元全为零。令 \(\symbfit{P}=\operatorname{diag}\{1,\symbfit{R}\}\)，则 \(\symbfit{P}\) 是 \(n\) 阶正交矩阵，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}\) 的主对角元全为零。
+
+若 \(\symbfit{A}\) 的主对角元全部非零，我们的目标是通过正交相似变换将 \(\symbfit{A}\) 化为第 \((1,1)\) 元素为零的实对称矩阵，再由第一种情况的讨论即得结论。首先设 \(\symbfit{P}\) 为正交矩阵，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}\)，由假设可知 \(\lambda_1+\lambda_2+\cdots+\lambda_n=\operatorname{tr}(\symbfit{A})=0\)。若存在某个 \(\lambda_i=0\)，则结论得证，故不妨设 \(\lambda_i\) 全部非零。因为主对角元的对换是正交相似变换，故不妨进一步假设 \(\lambda_1>0,\lambda_2<0\)。设 \(\symbfit{P}=(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n)\)，则 \(\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\) 是 \(\mathbb R^n\) 的标准正交基，且满足 \(\symbfit{A}\symbfit{e}_i=\lambda_i\symbfit{e}_i\)。设 \(t,s\) 为实参数，满足如下条件：
+\[
+  (\symbfit{e}_1+t\symbfit{e}_2)'\symbfit{A}(\symbfit{e}_1+t\symbfit{e}_2)=\lambda_1+t^2\lambda_2=0,\quad
+  (\symbfit{e}_1+t\symbfit{e}_2)'(\symbfit{e}_1+s\symbfit{e}_2)=1+st=0,
+\]
+则容易算出 \(t=\sqrt{-\dfrac{\lambda_1}{\lambda_2}}\)，\(s=-\sqrt{-\dfrac{\lambda_2}{\lambda_1}}\)。令 \(\widetilde{\symbfit{e}}_1=\dfrac{\symbfit{e}_1+t\symbfit{e}_2}{\lVert \symbfit{e}_1+t\symbfit{e}_2\rVert}\)，\(\widetilde{\symbfit{e}}_2=\dfrac{\symbfit{e}_1+s\symbfit{e}_2}{\lVert \symbfit{e}_1+s\symbfit{e}_2\rVert}\)，则 \(\widetilde{\symbfit{e}}_1,\widetilde{\symbfit{e}}_2,\symbfit{e}_3,\cdots,\symbfit{e}_n\) 是 \(\mathbb R^n\) 的标准正交基。令 \(\symbfit{Q}=(\widetilde{\symbfit{e}}_1,\widetilde{\symbfit{e}}_2,\symbfit{e}_3,\cdots,\symbfit{e}_n)\)，则 \(\symbfit{Q}\) 是正交矩阵，且由上述条件容易验证 \(\symbfit{Q}'\symbfit{A}\symbfit{Q}\) 是一个第 \((1,1)\) 元素为零的实对称矩阵，从而结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 10.30}{ex:10.30}
+设四维实空间 \(V\) 上定义了一个对称型 \(g\)，在基 \(\{\symbfit{e}_1,\symbfit{e}_2,\symbfit{e}_3,\symbfit{e}_4\}\) 下的表示矩阵为
+\[
+  \begin{pmatrix}
+    1&0&0&0\\
+    0&1&0&0\\
+    0&0&1&0\\
+    0&0&0&-1
+  \end{pmatrix}.
+\]
+上述空间 \(V\) 称为 Minkowski 空间。\(V\) 中适合 \(g(\symbfit{\alpha},\symbfit{\alpha})>0\) 的向量 \(\symbfit{\alpha}\) 称为空间向量；适合 \(g(\symbfit{\alpha},\symbfit{\alpha})<0\) 的向量称为时间向量；适合 \(g(\symbfit{\alpha},\symbfit{\alpha})=0\) 的非零向量称为光向量。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item \(V\) 中任意两个时间向量不可能互相正交；
+\item \(V\) 中任意一个时间向量不可能正交于一个光向量；
+\item \(V\) 中两个光向量正交的充要条件是它们线性相关。
+\end{enumerate}
+
+\par\indent\textbf{证明}\enspace (1) 设 \(\symbfit{x},\symbfit{y}\) 是两个时间向量且
+\[
+  \symbfit{x}=a_1\symbfit{e}_1+a_2\symbfit{e}_2+a_3\symbfit{e}_3+a_4\symbfit{e}_4,\quad
+  \symbfit{y}=b_1\symbfit{e}_1+b_2\symbfit{e}_2+b_3\symbfit{e}_3+b_4\symbfit{e}_4.
+\]
+% 源 PDF 第 633 页（原印第 623 页），续例 10.30，至 §10.6 标题前。
+\WhiteErrataSource{633}%
+若它们正交，则 \(g(\symbfit{x},\symbfit{y})=0\) 且 \(g(\symbfit{x},\symbfit{x})<0\)，\(g(\symbfit{y},\symbfit{y})<0\)。于是
+\[
+  a_1^2+a_2^2+a_3^2<a_4^2,\quad b_1^2+b_2^2+b_3^2<b_4^2,\quad
+  a_1b_1+a_2b_2+a_3b_3=a_4b_4.
+\]
+由 Cauchy 不等式，有
+\[
+  a_4^2b_4^2=(a_1b_1+a_2b_2+a_3b_3)^2
+  \le (a_1^2+a_2^2+a_3^2)(b_1^2+b_2^2+b_3^2),
+\]
+导出矛盾。
+
+(2) 设 \(\symbfit{u}=c_1\symbfit{e}_1+c_2\symbfit{e}_2+c_3\symbfit{e}_3+c_4\symbfit{e}_4\) 是光向量，则 \(g(\symbfit{u},\symbfit{u})=0\)，即 \(c_1^2+c_2^2+c_3^2=c_4^2\)。若 \(\symbfit{x}\perp \symbfit{u}\)，则 \(a_1c_1+a_2c_2+a_3c_3=a_4c_4\)。同 (1) 用 Cauchy 不等式可证这是不可能的。
+
+(3) 设 \(\symbfit{v}=d_1\symbfit{e}_1+d_2\symbfit{e}_2+d_3\symbfit{e}_3+d_4\symbfit{e}_4\) 也是光向量，若它和 \(\symbfit{u}\) 正交，则 \(c_1d_1+c_2d_2+c_3d_3=c_4d_4\)。又 \(d_1^2+d_2^2+d_3^2=d_4^2\)，由 Cauchy 不等式的等号条件，存在 \(k\) 使 \(d_i=kc_i\ (i=1,2,3)\)。因非零光向量的 \(c_4\ne0\)，代回正交条件即得 \(d_4=kc_4\)，故 \(\symbfit{v}=k\symbfit{u}\)。反之，若两光向量线性相关，则 \(g(\symbfit{u},\symbfit{v})=k g(\symbfit{u},\symbfit{u})=0\)。\(\mdlgwhtsquare\)

@@ -1,0 +1,280 @@
+\SourcePage{28-3}{12}
+\section{\texorpdfstring{\(n\)}{n} 阶行列式}
+
+有了二阶行列式和三阶行列式的概念，定义 \(n\) 阶行列式就不困难了。
+
+我们先介绍 \(n\) 阶行列式及其相关概念。我们称下面用两条竖线围起来的由 \(n\) 行 \(n\) 列元素组成的式子为一个 \(n\) 阶行列式：
+\begin{equation}\label{eq:1.3.1}
+|\BookA|=\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}.
+\end{equation}
+它由 \(n\) 行 \(n\) 列共 \(n^2\) 个元素组成，第 \(i\) 行上元素全体称为行列式 \(|\BookA|\) 的第 \(i\) 行，第 \(j\) 列上元素全体称为行列式 \(|\BookA|\) 的第 \(j\) 列。第 \(i\) 行第 \(j\) 列交点上的元素 \(a_{ij}\) 称为行列式 \(|\BookA|\) 的第 \((i,j)\) 元素。元素 \(a_{11},a_{22},\ldots,a_{nn}\) 称为 \(|\BookA|\) 的主对角线，因为如果把行列式看成一个正方形，这些元素恰在正方形的对角线上。
+
+\BookEntry{定义 1.3.1}{def:1.3.1}定义元素 \(a_{ij}\) 的余子式 \(M_{ij}\) 为由行列式 \(|\BookA|\) 中划去第 \(i\) 行第 \(j\) 列后剩下的 \(n-1\) 行与 \(n-1\) 列元素组成的行列式：
+\[
+M_{ij}=\BookD{
+a_{11}&\cdots&a_{1,j-1}&a_{1,j+1}&\cdots&a_{1n}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{i-1,1}&\cdots&a_{i-1,j-1}&a_{i-1,j+1}&\cdots&a_{i-1,n}\\
+a_{i+1,1}&\cdots&a_{i+1,j-1}&a_{i+1,j+1}&\cdots&a_{i+1,n}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{n1}&\cdots&a_{n,j-1}&a_{n,j+1}&\cdots&a_{nn}}.
+\]
+我们注意到三阶行列式的值是用二阶行列式来定义的，因此 \(n\) 阶行列式的值可以用 \(n-1\) 阶行列式来定义。即我们可以用归纳法来定义上述行列式 \(|\BookA|\) 的值。
+
+\SourcePage{29}{13}
+\BookEntry{定义 1.3.2}{def:1.3.2}当 \(n=1\) 时，\eqref{eq:1.3.1} 式的值定义为 \(|\BookA|=a_{11}\)。现假设对 \(n-1\) 阶行列式已经定义了它们的值，则对任意的 \(i,j\)，\(M_{ij}\) 的值已经定义，定义 \(n\) 阶行列式 \(|\BookA|\) 的值为
+\begin{equation}\label{eq:1.3.2}
+|\BookA|=a_{11}M_{11}-a_{21}M_{21}+\cdots+(-1)^{n+1}a_{n1}M_{n1}.
+\end{equation}
+对于任一自然数 \(n\)，\eqref{eq:1.3.2} 式给出了一个计算 \(n\) 阶行列式的方法：将 \(n\) 阶行列式化为 \(n-1\) 阶行列式，再化 \(n-1\) 阶行列式为 \(n-2\) 阶，\(\ldots\ldots\)，最后便可求出 \(|\BookA|\) 的值。\eqref{eq:1.3.2} 式又称为行列式 \(|\BookA|\) 按第一列展开的展开式。
+
+为了使 \eqref{eq:1.3.2} 式的形状更好些，我们引进代数余子式的概念。
+
+\BookEntry{定义 1.3.3}{def:1.3.3}在行列式 \(|\BookA|\) 中，\(a_{ij}\) 的代数余子式定义为
+\[
+A_{ij}=(-1)^{i+j}M_{ij},
+\]
+其中 \(M_{ij}\) 是 \(a_{ij}\) 的余子式。
+
+用代数余子式，\eqref{eq:1.3.2} 式可写为如下形状：
+\begin{equation}\label{eq:1.3.3}
+|\BookA|=a_{11}A_{11}+a_{21}A_{21}+\cdots+a_{n1}A_{n1}.
+\end{equation}
+\BookNote 我们的定义与二阶、三阶行列式的定义是一致的。以二阶行列式为例，设有二阶行列式
+\[
+\BookD{a_{11}&a_{12}\\a_{21}&a_{22}},
+\]
+\(a_{11}\) 的余子式 \(M_{11}=a_{22}\)，\(a_{21}\) 的余子式 \(M_{21}=a_{12}\)，故 \(A_{11}=(-1)^{1+1}a_{22}=a_{22}\)，\(A_{21}=(-1)^{2+1}a_{12}=-a_{12}\)。而
+\[
+\BookD{a_{11}&a_{12}\\a_{21}&a_{22}}=a_{11}a_{22}-a_{12}a_{21},
+\]
+恰好和二阶行列式的定义一致。
+
+\BookEntry{例 1.3.1}{ex:1.3.1}设有五阶行列式
+\[
+|\BookA|=\BookD{1&0&-1&3&1\\0&2&-5&4&1\\3&-2&-1&1&0\\0&0&2&1&3\\1&3&-1&5&1}.
+\]
+\SourcePage{30}{14}
+\noindent \(|\BookA|\) 的第 \((1,1)\) 元素 \(a_{11}=1\)，它的余子式为
+\[
+M_{11}=\BookD{2&-5&4&1\\-2&-1&1&0\\0&2&1&3\\3&-1&5&1}.
+\]
+\(a_{11}\) 的代数余子式为 \(A_{11}=(-1)^{1+1}M_{11}=M_{11}\)。
+
+\noindent \(|\BookA|\) 的第 \((3,4)\) 元素 \(a_{34}=1\)，它的余子式为
+\[
+M_{34}=\BookD{1&0&-1&1\\0&2&-5&1\\0&0&2&3\\1&3&-1&1}.
+\]
+\(a_{34}\) 的代数余子式 \(A_{34}=(-1)^{3+4}M_{34}=-M_{34}\)。
+
+\noindent \(|\BookA|\) 的第 \((4,1)\) 元素 \(a_{41}=0\)，它的余子式为
+\[
+M_{41}=\BookD{0&-1&3&1\\2&-5&4&1\\-2&-1&1&0\\3&-1&5&1}.
+\]
+\(a_{41}\) 的代数余子式 \(A_{41}=(-1)^{4+1}M_{41}=-M_{41}\)。
+
+\(n\) 阶行列式同样适合前二节中二阶行列式和三阶行列式适合的 8 条性质，因为我们是用归纳法定义的行列式，自然地，这些性质的证明也要用归纳法。
+
+\BookEntry{性质 1}{prop:1.3:1}若 \(|\BookA|\) 是一个 \(n\) 阶行列式，且
+\[
+|\BookA|=\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\0&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\0&0&\cdots&a_{nn}},
+\text{ 或 }|\BookA|=\BookD{a_{11}&0&\cdots&0\\a_{21}&a_{22}&\cdots&0\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}},
+\]
+则 \(|\BookA|=a_{11}a_{22}\cdots a_{nn}\)。
+
+\BookProof 我们称上式中左边的行列式为上三角行列式（这时 \(a_{ij}=0\) 对一切 \(i>j\) 成立），称右边的行列式为下三角行列式（这时 \(a_{ij}=0\) 对一切 \(i<j\) 成立）。
+
+\SourcePage{31}{15}
+\noindent 现在用归纳法分别证明上述结论。当 \(n=1\) 时结论显然成立。对上三角行列式，由定义，有
+\[
+|\BookA|=a_{11}M_{11}.
+\]
+但 \(M_{11}\) 仍是一个上三角行列式，故由归纳假设 \(M_{11}=a_{22}\cdots a_{nn}\) 即知
+\[
+|\BookA|=a_{11}a_{22}\cdots a_{nn}.
+\]
+
+对下三角行列式，由定义，有
+\begin{equation}\label{eq:1.3.4}
+|\BookA|=a_{11}M_{11}-a_{21}M_{21}+\cdots+(-1)^{n+1}a_{n1}M_{n1}.
+\end{equation}
+对 \(M_{i1}\)（\(i>1\)），它仍是一个下三角行列式且 \(M_{i1}\) 主对角线上的元素至少有一个为 \(0\)，故由归纳假设 \(M_{i1}=0\)（\(i>1\)）。对 \(M_{11}\)，由归纳假设等于 \(a_{22}\cdots a_{nn}\)，于是 \(|\BookA|=a_{11}a_{22}\cdots a_{nn}\)。\qedbook
+
+\BookEntry{性质 2}{prop:1.3:2}若 \(n\) 阶行列式 \(|\BookA|\) 的某一行或某一列的元素全为 \(0\)，则 \(|\BookA|=0\)。
+
+\BookProof 仍用数学归纳法。当 \(n=1\) 时显然正确。假设结论对 \(n-1\) 阶行列式成立。先设 \(|\BookA|\) 中第 \(i\) 行元素全为 \(0\)，则
+\[
+|\BookA|=a_{11}M_{11}-a_{21}M_{21}+\cdots+(-1)^{n+1}a_{n1}M_{n1},
+\]
+其中每个 \(M_{j1}\)（\(j\ne i\)）都有一行元素全为 \(0\)，故由归纳假设 \(M_{j1}=0\)（\(j\ne i\)）。另外，\(a_{i1}=0\)，故 \(a_{i1}M_{i1}=0\)，从而 \(|\BookA|=0\)。
+
+再设 \(|\BookA|\) 中第 \(i\) 列全为 \(0\)。若 \(i=1\)，显然 \(|\BookA|=0\)。若 \(i>1\)，在展开式中每个 \(M_{j1}\) 都有一列元素全为 \(0\)，由归纳假设 \(M_{j1}=0\)，故 \(|\BookA|=0\)。\qedbook
+
+\BookEntry{性质 3}{prop:1.3:3}将行列式 \(|\BookA|\) 的某一行或某一列乘以一个常数 \(c\)，则得到的行列式 \(|\BookB|=c|\BookA|\)。
+
+\BookProof 对行列式的阶用数学归纳法。当 \(n=1\) 时显然正确。假设 \(|\BookB|\) 中第 \(i\) 行的每个元素等于 \(|\BookA|\) 中第 \(i\) 行的每个元素乘以 \(c\)，而其他行元素与 \(|\BookA|\) 完全相同。由定义可知，
+\begin{equation}\label{eq:1.3.5}
+|\BookB|=\sum_{\substack{1\le r\le n\\r\ne i}}(-1)^{r+1}a_{r1}N_{r1}+(-1)^{i+1}ca_{i1}N_{i1},
+\end{equation}
+其中 \(N_{r1}\) 为 \(|\BookB|\) 的第 \(r\) 行第一列元素的余子式。由题意及归纳假设知道
+\[
+N_{r1}=cM_{r1}\ (r\ne i),\quad N_{i1}=M_{i1},
+\]
+其中 \(M_{r1},M_{i1}\) 均为 \(|\BookA|\) 相应的余子式。由 \eqref{eq:1.3.5} 式即知 \(|\BookB|=c|\BookA|\)。
+
+\SourcePage{32}{16}
+\noindent 对列的情形也不难证明。若 \(|\BookB|\) 的第一列元素都是 \(|\BookA|\) 的第一列元素的 \(c\) 倍，则将 \(|\BookB|\) 按定义展开即知。若 \(|\BookB|\) 的第 \(i\)（\(i>1\)）列元素是 \(|\BookA|\) 的第 \(i\) 列元素的 \(c\) 倍，利用展开式及归纳假设即可得到结论。\qedbook
+
+\BookEntry{性质 4}{prop:1.3:4}对换行列式 \(|\BookA|\) 的任意不同的两行，则行列式的值改变符号（绝对值不变）。
+
+\BookProof 对 \(n\) 用归纳法，\(n=2\) 时已知成立，假设结论对 \(n-1\) 阶行列式也成立。对 \(n\) 阶行列式 \(|\BookA|\)，先证明特殊情形，即对换行列式的相邻两行，其值改变符号。设 \(|\BookB|\) 由 \(|\BookA|\) 对换第 \(r\) 行及第 \(r+1\) 行而得。记 \(N_{ij}\) 为 \(|\BookB|\) 的第 \(i\) 行第 \(j\) 列元素的余子式，将 \(|\BookB|\) 按行列式定义展开并注意到 \(|\BookB|\) 由 \(|\BookA|\) 对换第 \(r\) 行及第 \(r+1\) 行而得：
+\[
+\begin{aligned}
+|\BookB|&=a_{11}N_{11}-a_{21}N_{21}+\cdots+(-1)^{r+1}a_{r+1,1}N_{r1}\\
+&\quad+(-1)^{r+2}a_{r,1}N_{r+1,1}+\cdots+(-1)^{n+1}a_{n1}N_{n1}.
+\end{aligned}
+\]
+若 \(i\ne r,r+1\)，则由归纳假设 \(N_{i1}=-M_{i1}\)，而 \(N_{r1}=M_{r+1,1}\)，\(N_{r+1,1}=M_{r1}\)，由此即知 \(|\BookB|=-|\BookA|\)。
+
+现在来考虑一般情形。要将 \(|\BookA|\) 的两行对换，不妨设所换两行为第 \(i\) 行及第 \(j\) 行，且 \(j>i\)。我们可先将第 \(i\) 行与第 \(i+1\) 行对换，再与第 \(i+2\) 行对换，一直到与第 \(j\) 行对换。然后再将第 \(j-1\) 行经过不断与相邻行的对换换到原来第 \(i\) 行的位置。这样一共换了 \(2(j-i)-1\) 次，因此仍有 \(|\BookB|=-|\BookA|\)。\qedbook
+
+\BookEntry{性质 5}{prop:1.3:5}若行列式 \(|\BookA|\) 的两行成比例，则 \(|\BookA|=0\)。特别，若行列式的两行相同，则行列式的值等于零。
+
+\BookProof 先证明特例，设行列式 \(|\BookA|\) 有两行相同，将这两行对换，则由性质 4 可得 \(|\BookA|=-|\BookA|\)，因此 \(|\BookA|=0\)。再证明一般情形，设 \(|\BookA|\) 有两行成比例，则由性质 3，将比例因子提出后得到的行列式有两行相同，值等于零，故 \(|\BookA|=0\)。\qedbook
+
+\BookEntry{性质 6}{prop:1.3:6}设 \(|\BookA|,|\BookB|,|\symbfit{C}|\) 是 3 个 \(n\) 阶行列式，它们的第 \((i,j)\) 元素分别记为 \(a_{ij},b_{ij},c_{ij}\)。\(|\BookA|,|\BookB|,|\symbfit{C}|\) 的第 \(r\) 行元素适合条件：
+\begin{equation}\label{eq:1.3.6}
+c_{rj}=a_{rj}+b_{rj}\ (j=1,2,\ldots,n),
+\end{equation}
+而其他元素相同，即 \(c_{ij}=a_{ij}=b_{ij}\)（\(i\ne r,\ j=1,2,\ldots,n\)），则
+\[
+|\symbfit{C}|=|\BookA|+|\BookB|.
+\]
+
+
+\SourcePage{33}{17}
+\BookProof 对 \(n\) 用数学归纳法，\(n=1\) 时结论显然成立。设结论对 \(n-1\) 阶行列式成立。将 \(|\symbfit{C}|\) 按定义展开：
+\begin{equation}\label{eq:1.3.7}
+|\symbfit{C}|=\sum_{\substack{1\le i\le n\\i\ne r}}(-1)^{i+1}a_{i1}Q_{i1}
++(-1)^{r+1}(a_{r1}+b_{r1})Q_{r1},
+\end{equation}
+其中 \(Q_{ij}\) 为 \(|\symbfit{C}|\) 的余子式。若 \(i\ne r\)，则 \(Q_{i1}\) 仍适合 \eqref{eq:1.3.6} 式，由归纳假设得
+\[
+Q_{i1}=M_{i1}+N_{i1},
+\]
+这里 \(M_{i1},N_{i1}\) 分别是 \(|\BookA|,|\BookB|\) 的余子式。若 \(i=r\)，则
+\[
+Q_{r1}=M_{r1}=N_{r1}.
+\]
+因此 \eqref{eq:1.3.7} 式为
+\[
+\begin{aligned}
+|\symbfit{C}|&=\sum_{\substack{1\le i\le n\\i\ne r}}(-1)^{i+1}a_{i1}(M_{i1}+N_{i1})\\
+&\quad+(-1)^{r+1}(a_{r1}M_{r1}+b_{r1}N_{r1})\\
+&=\sum_{i=1}^n(-1)^{i+1}a_{i1}M_{i1}
++\sum_{i=1}^n(-1)^{i+1}b_{i1}N_{i1}\\
+&=|\BookA|+|\BookB|.\ \qedbook
+\end{aligned}
+\]
+
+性质 6 可用行列式具体表示如下：
+\[
+\begin{aligned}
+&\quad\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&&\vdots\\a_{r1}+b_{r1}&a_{r2}+b_{r2}&\cdots&a_{rn}+b_{rn}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}\\
+&=\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&&\vdots\\a_{r1}&a_{r2}&\cdots&a_{rn}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}
++\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&&\vdots\\b_{r1}&b_{r2}&\cdots&b_{rn}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}.
+\end{aligned}
+\]
+
+\SourcePage{34}{18}
+\BookEntry{性质 7}{prop:1.3:7}将行列式的一行乘以某个常数 \(c\) 加到另一行上，行列式的值不变，即
+{\setlength{\arraycolsep}{3pt}
+\[
+\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&&\vdots\\a_{i1}&a_{i2}&\cdots&a_{in}\\\vdots&\vdots&&\vdots\\a_{j1}+ca_{i1}&a_{j2}+ca_{i2}&\cdots&a_{jn}+ca_{in}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}
+=\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&&\vdots\\a_{i1}&a_{i2}&\cdots&a_{in}\\\vdots&\vdots&&\vdots\\a_{j1}&a_{j2}&\cdots&a_{jn}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}.
+\]}
+\BookProof 由性质 6 可将上式左边分拆成两个行列式之和，一个等于右边的行列式，另一个由性质 5 知其值应为零。\qedbook
+
+上面我们对行证明了性质 4 至性质 7。实际上这些性质对列也成立。
+
+\BookEntry{性质 \(5'\)}{prop:1.3:5-col}若行列式 \(|\BookA|\) 的两列成比例，则 \(|\BookA|=0\)。特别，若行列式的两列相同，则行列式的值等于零。
+
+\BookProof 先证明若 \(|\BookA|\) 有两列相同，则值等于零。假设 \(|\BookA|\) 中相同的两列都不是第一列，则将 \(|\BookA|\) 展开并用归纳法即可得 \(|\BookA|=0\)。因此我们不妨设 \(|\BookA|\) 的第一列与第 \(r\) 列相同。这时如果第一列元素全为 \(0\)，则 \(|\BookA|=0\)。故假设 \(|\BookA|\) 的第一列元素至少有一个不等于零，比如 \(a_{s1}\ne0\)。将 \(|\BookA|\) 的第一行与第 \(s\) 行对换，仅改变 \(|\BookA|\) 的符号，由于 \(-|\BookA|=0\) 即意味着 \(|\BookA|=0\)，因此我们不妨设 \(a_{11}\ne0\)，这时 \(|\BookA|\) 的形状为
+\[
+\BookD{a_{11}&\cdots&a_{11}&\cdots\\a_{21}&\cdots&a_{21}&\cdots\\\vdots&&\vdots&\vdots\\a_{n1}&\cdots&a_{n1}&\cdots}.
+\]
+将 \(|\BookA|\) 的第一行乘以 \(-\dfrac{a_{i1}}{a_{11}}\) 加到第 \(i\) 行上去（\(i=2,3,\ldots,n\)），则得到一个新的行列式 \(|\symbfit{C}|\)，它的形状为
+\[
+\BookD{a_{11}&\cdots&a_{11}&\cdots\\0&*&0&*\\\vdots&\vdots&\vdots&\vdots\\0&*&0&*}.
+\]
+\SourcePage{35}{19}
+\noindent 由性质 7 知 \(|\symbfit{C}|=|\BookA|\)，将 \(|\symbfit{C}|\) 按定义展开，\(|\symbfit{C}|=a_{11}Q_{11}\)。而 \(Q_{11}\) 是一个有一列全为 \(0\) 的 \(n-1\) 阶行列式，故 \(Q_{11}=0\)，即有 \(|\symbfit{C}|=0\)，于是 \(|\BookA|=0\)。一般情形的证明和行性质证明相同。\qedbook
+
+\BookEntry{性质 \(6'\)}{prop:1.3:6-col}\(|\BookA|,|\BookB|,|\symbfit{C}|\) 是 3 个 \(n\) 阶行列式，\(|\symbfit{C}|\) 的第 \(r\) 列元素等于 \(|\BookA|\) 的第 \(r\) 列元素与 \(|\BookB|\) 的第 \(r\) 列元素之和：
+\[
+c_{ir}=a_{ir}+b_{ir}\ (i=1,2,\ldots,n),
+\]
+而其他元素相同，即 \(c_{ij}=a_{ij}=b_{ij}\)（\(i=1,2,\ldots,n,\ j\ne r\)），则
+\[
+|\symbfit{C}|=|\BookA|+|\BookB|.
+\]
+
+\BookProof 若 \(r=1\)，用行列式定义展开 \(|\symbfit{C}|\) 即可得到结论。若 \(r>1\)，将 \(|\symbfit{C}|\) 展开：
+\[
+|\symbfit{C}|=a_{11}Q_{11}-a_{21}Q_{21}+\cdots+(-1)^{n+1}a_{n1}Q_{n1},
+\]
+每个 \(Q_{i1}\) 由归纳假设得
+\[
+Q_{i1}=M_{i1}+N_{i1},
+\]
+其中 \(Q_{i1},M_{i1},N_{i1}\) 分别是 \(|\symbfit{C}|,|\BookA|,|\BookB|\) 的余子式。代入可得
+\[
+|\symbfit{C}|=|\BookA|+|\BookB|.\ \qedbook
+\]
+
+\BookEntry{性质 \(7'\)}{prop:1.3:7-col}将行列式的一列乘以常数 \(c\) 加到另一列上，行列式的值不变。
+
+\BookProof 类似性质 7 的证明。利用性质 \(6'\) 及性质 \(5'\) 即可证明。\qedbook
+
+\BookEntry{性质 \(4'\)}{prop:1.3:4-col}交换行列式的两列，行列式的值改变符号。
+
+\BookProof 设 \(|\BookB|\) 由 \(|\BookA|\) 交换第 \(r\) 列及第 \(s\) 列得到，即
+\[
+|\BookA|=\BookD{a_{11}&\cdots&a_{1r}&\cdots&a_{1s}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2r}&\cdots&a_{2s}&\cdots&a_{2n}\\\vdots&&\vdots&&\vdots&&\vdots\\a_{n1}&\cdots&a_{nr}&\cdots&a_{ns}&\cdots&a_{nn}},
+\]
+\SourcePage{36}{20}
+\[
+|\BookB|=\BookD{a_{11}&\cdots&a_{1s}&\cdots&a_{1r}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2s}&\cdots&a_{2r}&\cdots&a_{2n}\\\vdots&&\vdots&&\vdots&&\vdots\\a_{n1}&\cdots&a_{ns}&\cdots&a_{nr}&\cdots&a_{nn}}.
+\]
+作行列式 \(|\symbfit{C}|\)，它的第 \(r\) 列及第 \(s\) 列相同，都等于 \(|\BookA|\) 的第 \(r\) 列及第 \(s\) 列之和，则
+\[
+\begin{aligned}
+|\symbfit{C}|&=\BookD{a_{11}&\cdots&a_{1r}+a_{1s}&\cdots&a_{1r}+a_{1s}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2r}+a_{2s}&\cdots&a_{2r}+a_{2s}&\cdots&a_{2n}\\\vdots&&\vdots&&\vdots&&\vdots\\a_{n1}&\cdots&a_{nr}+a_{ns}&\cdots&a_{nr}+a_{ns}&\cdots&a_{nn}}\\
+&=\BookD{a_{11}&\cdots&a_{1r}&\cdots&a_{1r}+a_{1s}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2r}&\cdots&a_{2r}+a_{2s}&\cdots&a_{2n}\\\vdots&&\vdots&&\vdots&&\vdots\\a_{n1}&\cdots&a_{nr}&\cdots&a_{nr}+a_{ns}&\cdots&a_{nn}}\\
+&\quad+\BookD{a_{11}&\cdots&a_{1s}&\cdots&a_{1r}+a_{1s}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2s}&\cdots&a_{2r}+a_{2s}&\cdots&a_{2n}\\\vdots&&\vdots&&\vdots&&\vdots\\a_{n1}&\cdots&a_{ns}&\cdots&a_{nr}+a_{ns}&\cdots&a_{nn}}\\
+&=|\BookA|+\BookD{a_{11}&\cdots&a_{1r}&\cdots&a_{1r}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2r}&\cdots&a_{2r}&\cdots&a_{2n}\\\vdots&&\vdots&&\vdots&&\vdots\\a_{n1}&\cdots&a_{nr}&\cdots&a_{nr}&\cdots&a_{nn}}\\
+&\quad+|\BookB|+\BookD{a_{11}&\cdots&a_{1s}&\cdots&a_{1s}&\cdots&a_{1n}\\a_{21}&\cdots&a_{2s}&\cdots&a_{2s}&\cdots&a_{2n}\\\vdots&&\vdots&&\vdots&&\vdots\\a_{n1}&\cdots&a_{ns}&\cdots&a_{ns}&\cdots&a_{nn}}.
+\end{aligned}
+\]
+除 \(|\BookA|,|\BookB|\) 外的两个行列式各自都有两列相同，因此值为 \(0\)。而 \(|\symbfit{C}|\) 也有两列相同，值也等于 \(0\)。于是 \(|\BookB|=-|\BookA|\)。\qedbook
+
+行列式的第 8 个性质我们将在下一节证明。
+
+\SourcePage{37}{21}
+\ExerciseHeading{1.3}
+\begin{enumerate}
+\item 求下列行列式中第 \((1,2)\)，第 \((3,1)\) 及第 \((3,3)\) 元素的余子式和代数余子式：
+\TwoExercises{\BookD{1&-1&1&1\\-1&2&-1&0\\1&1&2&-1\\1&-1&0&-2};}
+{\BookD{3&1&0&-1\\2&1&1&0\\-1&3&1&2\\0&6&5&1}.}
+\item 计算下列行列式的值：
+\TwoExercises{\BookD{1&2&3&4\\0&-3&-1&0\\0&0&-2&\sqrt7\\0&0&0&10};}
+{\BookD{2&0&0&0\\3&-1&0&0\\-2&0&3&0\\9&-1&2&1}.}
+\item 计算下列行列式的值：
+\TwoExercises{\BookD{1&1&0&-1\\2&1&1&0\\2&2&0&-2\\10&4&5&9};}
+{\BookD{1&0&0&0\\2&1&-2&1\\5&0&1&3\\7&-1&2&1}.}
+\item 计算下列行列式的值：
+\TwoExercises{\BookD{a&0&0&e\\0&b&f&0\\0&g&c&0\\h&0&0&d};}
+{\BookD{0&a&b&c\\-a&0&d&e\\-b&-d&0&f\\-c&-e&-f&0}.}
+\end{enumerate}
+

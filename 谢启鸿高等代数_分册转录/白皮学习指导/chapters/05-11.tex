@@ -1,0 +1,114 @@
+%% 来源：PDF 285 / 原印 275（自 §5.11 起）
+\section{互素多项式的应用}
+在高等代数的框架中，多项式理论起到了一个承上启下的作用。一方面，多项式理论是即将阐述的相似标准型理论的基石；另一方面，它也联系起了前面阐述的矩阵理论和线性空间理论。下面将通过几个典型例题来看一看互素多项式的相关应用。
+
+\BookEntry{例 5.76}{ex:white-5-76}
+设 \(f(x),g(x)\) 是数域 \(\mathbb K\) 上的互素多项式，\(\symbfit A\) 是 \(\mathbb K\) 上的 \(n\) 阶方阵，满足 \(f(\symbfit A)=\symbfit O\)，证明：\(g(\symbfit A)\) 是可逆矩阵。
+
+%% 来源：PDF 286 / 原印 276
+\textbf{证明}\enspace 根据假设，存在 \(\mathbb K\) 上的多项式 \(u(x),v(x)\)，使得
+\[
+f(x)u(x)+g(x)v(x)=1.
+\]
+在上式中代入 \(x=\symbfit A\)，可得恒等式
+\[
+f(\symbfit A)u(\symbfit A)+g(\symbfit A)v(\symbfit A)=\symbfit I_n.
+\]
+因为 \(f(\symbfit A)=\symbfit O\)，故有 \(g(\symbfit A)v(\symbfit A)=\symbfit I_n\)，从而 \(g(\symbfit A)\) 是非异阵且 \(g(\symbfit A)^{-1}=v(\symbfit A)\)。\(\mdlgwhtsquare\)
+
+利用例 5.76 可以证明一大类可逆矩阵的问题，比如\hyperref[ex:2.20]{例 2.20}，而\hyperref[ex:white-5-77]{下面的例题}则是\hyperref[ex:3.70]{例 3.70} 和\hyperref[ex:3.71]{例 3.71} 的推广。
+
+\BookEntry{例 5.77}{ex:white-5-77}
+设 \(f(x),g(x)\) 是数域 \(\mathbb K\) 上的互素多项式，\(\symbfit A\) 是 \(\mathbb K\) 上的 \(n\) 阶方阵，证明：\(f(\symbfit A)g(\symbfit A)=\symbfit O\) 的充要条件是 \(\mathrm r(f(\symbfit A))+\mathrm r(g(\symbfit A))=n\)。
+
+\textbf{证明}\enspace 根据假设，存在 \(\mathbb K\) 上的多项式 \(u(x),v(x)\)，使得
+\[
+f(x)u(x)+g(x)v(x)=1.
+\]
+在上式中代入 \(x=\symbfit A\)，可得恒等式
+\[
+f(\symbfit A)u(\symbfit A)+g(\symbfit A)v(\symbfit A)=\symbfit I_n.
+\]
+考虑如下分块矩阵的初等变换：
+\[
+\begin{gathered}
+\begin{pmatrix}f(\symbfit A)&\symbfit O\\\symbfit O&g(\symbfit A)\end{pmatrix}
+\to\begin{pmatrix}f(\symbfit A)&f(\symbfit A)u(\symbfit A)\\\symbfit O&g(\symbfit A)\end{pmatrix}
+\to\begin{pmatrix}f(\symbfit A)&\symbfit I_n\\\symbfit O&g(\symbfit A)\end{pmatrix}\to\\[3pt]
+\begin{pmatrix}f(\symbfit A)&\symbfit I_n\\-f(\symbfit A)g(\symbfit A)&\symbfit O\end{pmatrix}
+\to\begin{pmatrix}\symbfit O&\symbfit I_n\\-f(\symbfit A)g(\symbfit A)&\symbfit O\end{pmatrix}
+\to\begin{pmatrix}f(\symbfit A)g(\symbfit A)&\symbfit O\\\symbfit O&\symbfit I_n\end{pmatrix},
+\end{gathered}
+\]
+故有 \(\mathrm r(f(\symbfit A))+\mathrm r(g(\symbfit A))=\mathrm r(f(\symbfit A)g(\symbfit A))+n\)，从而结论得证。\(\mdlgwhtsquare\)
+
+\hyperref[ex:white-5-78]{例 5.78} 告诉我们：多项式的互素因式分解可以诱导出空间的直和分解，从几何层面上看，这就是相似标准型理论原始的出发点。另外，\hyperref[ex:white-5-78]{例 5.78} 也是\hyperref[ex:4.54]{例 4.54} 和第 4 章解答题 9 的推广。
+
+\BookEntry{例 5.78}{ex:white-5-78}
+设 \(f(x),g(x)\) 是数域 \(\mathbb K\) 上的互素多项式，\(\varphi\) 是 \(\mathbb K\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，满足 \(f(\varphi)g(\varphi)=0\)，证明：\(V=V_1\oplus V_2\)，其中 \(V_1=\operatorname{Ker} f(\varphi)\)，\(V_2=\operatorname{Ker}g(\varphi)\)。
+
+%% 来源：PDF 287 / 原印 277
+\textbf{证明}\enspace 根据假设，存在 \(\mathbb K\) 上的多项式 \(u(x),v(x)\)，使得
+\[
+f(x)u(x)+g(x)v(x)=1.
+\]
+在上式中代入 \(x=\varphi\)，可得恒等式
+\[
+f(\varphi)u(\varphi)+g(\varphi)v(\varphi)=\symbfit I_V.
+\]
+对任意的 \(\symbfit\alpha\in V\)，由上式可得
+\[
+\symbfit\alpha=f(\varphi)u(\varphi)(\symbfit\alpha)+g(\varphi)v(\varphi)(\symbfit\alpha),
+\]
+注意到 \(f(\varphi)u(\varphi)(\symbfit\alpha)\in\operatorname{Ker}g(\varphi)\)，\(g(\varphi)v(\varphi)(\symbfit\alpha)\in\operatorname{Ker}f(\varphi)\)，故有 \(V=V_1+V_2\)。任取 \(\symbfit\beta\in V_1\cap V_2\)，由上式可得
+\[
+\symbfit\beta=u(\varphi)f(\varphi)(\symbfit\beta)+v(\varphi)g(\varphi)(\symbfit\beta)=\symbf 0,
+\]
+故有 \(V_1\cap V_2=0\)，因此 \(V=V_1\oplus V_2\)。\(\mdlgwhtsquare\)
+
+\hyperref[ex:white-5-79]{下面的例题}不仅把\hyperref[ex:3.31]{例 3.31} 推广到更一般的情形，而且利用互素多项式的性质极大地简化了原来的证明，使读者能看清问题的本质。
+
+\BookEntry{例 5.79}{ex:white-5-79}
+设 \(\mathbb Q(\sqrt[n]2)=\{a_0+a_1\sqrt[n]2+a_2\sqrt[n]4+\cdots+a_{n-1}\sqrt[n]{2^{n-1}}\mid a_i\in\mathbb Q,\ 0\le i\le n-1\}\)，证明：\(\mathbb Q(\sqrt[n]2)\) 是一个数域，并求 \(\mathbb Q(\sqrt[n]2)\) 作为 \(\mathbb Q\) 上线性空间的一组基。
+
+\textbf{证明}\enspace 设 \(f(x)=x^n-2\)，由 Eisenstein 判别法可知 \(f(x)\) 在 \(\mathbb Q\) 上不可约，从而 \(f(x)\) 是 \(\sqrt[n]2\) 的极小多项式。我们先证明：\(a_0+a_1\sqrt[n]2+\cdots+a_{n-1}\sqrt[n]{2^{n-1}}=0\) 的充要条件是 \(a_0=a_1=\cdots=a_{n-1}=0\)。充分性是显然的，现证必要性。令 \(g(x)=a_0+a_1x+\cdots+a_{n-1}x^{n-1}\)，则 \(g(\sqrt[n]2)=0\)，由极小多项式的基本性质可得 \(f(x)\mid g(x)\)。因为 \(g(x)\) 的次数小于 \(n\)，故只能是 \(g(x)=0\)，即 \(a_0=a_1=\cdots=a_{n-1}=0\)。
+
+利用 \((\sqrt[n]2)^n=2\) 容易验证，\(\mathbb Q(\sqrt[n]2)\) 中任意两个数的加法、减法和乘法都是封闭的。要证明 \(\mathbb Q(\sqrt[n]2)\) 是数域，只要证明除法或者取倒数封闭即可。任取 \(\mathbb Q(\sqrt[n]2)\) 中的非零数 \(\alpha=a_0+a_1\sqrt[n]2+\cdots+a_{n-1}\sqrt[n]{2^{n-1}}\ne0\)，由上面的讨论可知 \(a_0,a_1,\cdots,a_{n-1}\) 不全为零。令 \(g(x)=a_0+a_1x+\cdots+a_{n-1}x^{n-1}\)，则 \(\alpha=g(\sqrt[n]2)\)。因为 \(f(x)\) 不可约且 \(g(x)\ne0\) 的次数小于 \(n\)，故 \(f(x)\) 与 \(g(x)\) 互素，由\hyperref[ex:white-5-6]{例 5.6} 可知，存在有理系数多项式 \(u(x),v(x)\)，使得
+\[
+f(x)u(x)+g(x)v(x)=1,\quad\deg v(x)<\deg f(x)=n.
+\]
+在上式中代入 \(x=\sqrt[n]2\)，可得 \(g(\sqrt[n]2)v(\sqrt[n]2)=1\)，于是 \(\alpha^{-1}=v(\sqrt[n]2)\in\mathbb Q(\sqrt[n]2)\)。因此，\(\mathbb Q(\sqrt[n]2)\) 是数域。
+
+%% 来源：PDF 288 / 原印 278
+由 \(\mathbb Q(\sqrt[n]2)\) 的定义可知，\(\mathbb Q(\sqrt[n]2)\) 中任一元都是 \(1,\sqrt[n]2,\cdots,\sqrt[n]{2^{n-1}}\) 的 \(\mathbb Q\)-线性组合；又由开始的讨论可知，\(1,\sqrt[n]2,\cdots,\sqrt[n]{2^{n-1}}\) 是 \(\mathbb Q\)-线性无关的，因此它们构成了 \(\mathbb Q(\sqrt[n]2)\) 作为 \(\mathbb Q\) 上线性空间的一组基。特别地，\(\dim_{\mathbb Q}\mathbb Q(\sqrt[n]2)=n\)。\(\mdlgwhtsquare\)
+
+最后，我们给出一道线性变换的例题，它是第 4 章解答题 12 的推广。我们发现利用互素多项式的性质来证明，不仅避开了繁琐的计算，而且还得到了今后各章节中处理此类问题的一个共同方法。
+
+\BookEntry{例 5.80}{ex:white-5-80}
+设 \(f(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\) 是数域 \(\mathbb K\) 上的不可约多项式，\(\varphi\) 是 \(\mathbb K\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，\(\symbfit\alpha_1\ne\symbf 0,\symbfit\alpha_2,\cdots,\symbfit\alpha_n\) 是 \(V\) 中的向量，满足
+\[
+\begin{gathered}
+\varphi(\symbfit\alpha_1)=\symbfit\alpha_2,\ \varphi(\symbfit\alpha_2)=\symbfit\alpha_3,\ \cdots,\ 
+\varphi(\symbfit\alpha_{n-1})=\symbfit\alpha_n,\\
+\varphi(\symbfit\alpha_n)=-a_n\symbfit\alpha_1-a_{n-1}\symbfit\alpha_2-\cdots-a_1\symbfit\alpha_n.
+\end{gathered}
+\]
+证明：\(\{\symbfit\alpha_1,\symbfit\alpha_2,\cdots,\symbfit\alpha_n\}\) 是 \(V\) 的一组基。
+
+\textbf{证明}\enspace 我们只要证明 \(\symbfit\alpha_1,\symbfit\alpha_2,\cdots,\symbfit\alpha_n\) 线性无关即可。用反证法，设存在不全为零的 \(n\) 个数 \(c_1,c_2,\cdots,c_n\)，使得
+\[
+c_1\symbfit\alpha_1+c_2\symbfit\alpha_2+\cdots+c_n\symbfit\alpha_n=\symbf 0,
+\]
+则有 \((c_1\symbfit I_V+c_2\varphi+\cdots+c_n\varphi^{n-1})(\symbfit\alpha_1)=\symbf 0\)。令 \(g(x)=c_1+c_2x+\cdots+c_nx^{n-1}\)，则 \(g(x)\ne0\) 且 \(g(\varphi)(\symbfit\alpha_1)=\symbf 0\)。另一方面，由假设容易验证 \(f(\varphi)(\symbfit\alpha_1)=\symbf 0\)。因为 \(f(x)\) 不可约且 \(g(x)\ne0\) 的次数小于 \(n\)，故 \(f(x)\) 与 \(g(x)\) 互素，从而存在 \(\mathbb K\) 上的多项式 \(u(x),v(x)\)，使得
+\[
+f(x)u(x)+g(x)v(x)=1.
+\]
+在上式中代入 \(x=\varphi\)，可得恒等式
+\[
+f(\varphi)u(\varphi)+g(\varphi)v(\varphi)=\symbfit I_V,
+\]
+上式两边同时作用 \(\symbfit\alpha_1\) 可得
+\[
+\symbfit\alpha_1=u(\varphi)f(\varphi)(\symbfit\alpha_1)+v(\varphi)g(\varphi)(\symbfit\alpha_1)=\symbf 0,
+\]
+这与假设 \(\symbfit\alpha_1\ne\symbf 0\) 矛盾，从而结论得证。\(\mdlgwhtsquare\)

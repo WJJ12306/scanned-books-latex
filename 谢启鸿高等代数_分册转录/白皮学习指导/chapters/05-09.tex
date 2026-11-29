@@ -1,0 +1,244 @@
+%% 来源：PDF 273 / 原印 263（自 §5.9 起）
+\section{多元多项式}\label{sec:white:5.9}
+数域 \(\mathbb K\) 上的多元多项式有 3 个重要的性质。首先是整性，即两个非零多元多项式的乘积仍然是非零多元多项式。其次是多元多项式的非零性等价于多元函数的非零性。最后是因式分解定理对多元多项式仍然成立，不过它的证明将在抽象代数课程中给出。下面我们先来看多元多项式整性的若干应用。
+
+\BookEntry{例 5.58}{ex:white-5-58}
+设 \(f(x_1,\cdots,x_n),g(x_1,\cdots,x_n)\ne0\) 是 \(\mathbb K\) 上的多元多项式。假设对一切使 \(g(a_1,\cdots,a_n)\ne0\) 的 \(a_1,\cdots,a_n\in\mathbb K\)，均有 \(f(a_1,\cdots,a_n)=0\)，求证：
+\[
+f(x_1,\cdots,x_n)=0.
+\]
+\textbf{证明}\enspace 用反证法，假设 \(f(x_1,\cdots,x_n)\ne0\)，则由多元多项式的整性可知
+\[
+h(x_1,\cdots,x_n)=f(x_1,\cdots,x_n)g(x_1,\cdots,x_n)\ne0,
+\]
+于是存在 \(a_1,\cdots,a_n\in\mathbb K\)，使得 \(h(a_1,\cdots,a_n)\ne0\)，从而
+\[
+f(a_1,\cdots,a_n)\ne0 \quad\text{并且}\quad g(a_1,\cdots,a_n)\ne0,
+\]
+这与假设矛盾。\(\mdlgwhtsquare\)
+
+我们可以利用多元多项式的整性去解决文字行列式求值中的两个问题。
+
+\BookEntry{例 5.59}{ex:white-5-59}
+\WhiteErrataSource{274}%
+设 \(\symbfit A(x_1,x_2,\cdots,x_m)=(a_{ij})\) 为 \(n\) 阶方阵，其元素 \(a_{ij}=a_{ij}(x_1,x_2,\cdots,x_m)\) 都是 \(\mathbb K\) 上的多元多项式。设 \(g(x_1,x_2,\cdots,x_m),h_i(x_1,x_2,\cdots,x_m)\ne0\)（\(1\le i\le
+%% 来源：PDF 274 / 原印 264
+k\)）都是 \(\mathbb K\) 上的多元多项式，
+\[
+U=\bigl\{(a_1,a_2,\cdots,a_m)\in\mathbb K^m\mid h_i(a_1,a_2,\cdots,a_m)\ne0\ (1\le i\le k)\bigr\}.
+\]
+若对所有的 \((a_1,a_2,\cdots,a_m)\in U\)，都成立
+\[
+|\symbfit A(a_1,a_2,\cdots,a_m)|=g(a_1,a_2,\cdots,a_m),
+\]
+证明：\(|\symbfit A(x_1,x_2,\cdots,x_m)|=g(x_1,x_2,\cdots,x_m)\)。
+
+\textbf{证明}\enspace 用反证法，设 \((|\symbfit A|-g)(x_1,x_2,\cdots,x_m)\ne0\)，则由多元多项式的整性可知
+\[
+(|\symbfit A|-g)h_1\cdots h_k(x_1,x_2,\cdots,x_m)\ne0,
+\]
+于是存在 \(a_1,a_2,\cdots,a_m\in\mathbb K\)，使得
+\[
+(|\symbfit A|-g)h_1\cdots h_k(a_1,a_2,\cdots,a_m)\ne0,
+\]
+从而 \(h_i(a_1,a_2,\cdots,a_m)\ne0\)（\(1\le i\le k\)），即 \((a_1,a_2,\cdots,a_m)\in U\)，并且 \((|\symbfit A|-g)(a_1,a_2,\cdots,a_m)\ne0\)，即 \(|\symbfit A(a_1,a_2,\cdots,a_m)|\allowbreak\ne g(a_1,a_2,\cdots,a_m)\)，这与假设矛盾。\(\mdlgwhtsquare\)
+
+例 5.59 告诉我们：在元素为多元多项式的文字行列式的求值过程中，在假设某些非零条件成立的情形下得到的结果，其实就是所求行列式的值。因此，在求行列式的过程中，可以暂不考虑未定元取特殊值的情形，而把主要精力放在一般的情形进行计算即可。例如，读者不难发现在\hyperref[ex:1.4]{例 1.4}、\hyperref[ex:1.5]{例 1.5}、\hyperref[ex:1.14]{例 1.14} 和\hyperref[ex:1.26]{例 1.26} 的求值过程中，某些参数等于零的讨论并不影响最终的答案。
+
+利用多元多项式的整性还可以给出第 1 章行列式求根法的严格证明。
+
+\BookEntry{例 5.60}{ex:white-5-60}
+设 \(\symbfit A(x_1,x_2,\cdots,x_m)=(a_{ij})\) 为 \(n\) 阶方阵，其元素 \(a_{ij}=a_{ij}(x_1,x_2,\cdots,x_m)\) 都是 \(\mathbb K\) 上的多元多项式，于是 \(|\symbfit A|\) 也是 \(\mathbb K\) 上的多元多项式。若把 \(x_1\) 看成主未定元，则可将 \(|\symbfit A|\) 整理成关于 \(x_1\) 的一元多项式：
+\begin{equation}\label{eq:white-5-1}
+|\symbfit A|=c_0(x_2,\cdots,x_m)x_1^d+c_1(x_2,\cdots,x_m)x_1^{d-1}+\cdots+c_d(x_2,\cdots,x_m),
+\end{equation}
+其中 \(c_0(x_2,\cdots,x_m)\ne0,\ d\ge1\) 为次数。假设存在互异的多项式 \(g_1(x_2,\cdots,x_m),\allowbreak\cdots,\allowbreak g_d(x_2,\cdots,x_m)\)，使得当 \(x_1=g_i(x_2,\cdots,x_m)\)（\(1\le i\le d\)）时 \(|\symbfit A|=0\)，证明：
+\[
+|\symbfit A|=c_0(x_2,\cdots,x_m)\cdot\bigl(x_1-g_1(x_2,\cdots,x_m)\bigr)\cdots\bigl(x_1-g_d(x_2,\cdots,x_m)\bigr).
+\]
+\textbf{证明}\enspace 由假设 \(0=c_0(x_2,\cdots,x_m)g_1^d+\cdots+c_{d-1}(x_2,\cdots,x_m)g_1+c_d(x_2,\cdots,x_m)\)，故有
+\[
+\begin{aligned}
+|\symbfit A|&=c_0(x_2,\cdots,x_m)(x_1^d-g_1^d)+\cdots+c_{d-1}(x_2,\cdots,x_m)(x_1-g_1)\\
+&=(x_1-g_1)R_1(x_1,x_2,\cdots,x_m).
+\end{aligned}
+\]
+
+%% 来源：PDF 275 / 原印 265
+在上式中令 \(x_1=g_2(x_2,\cdots,x_m)\)，则有 \(0=(g_2-g_1)R_1(g_2,x_2,\cdots,x_m)\)。注意到 \(g_2-g_1\ne0\)，故由多元多项式的整性可得 \(R_1(g_2,x_2,\cdots,x_m)=0\)。再由相同的讨论可知，\(x_1-g_2\) 是 \(R_1(x_1,x_2,\cdots,x_m)\) 的因式，从而
+\[
+|\symbfit A|=(x_1-g_1)(x_1-g_2)R_2(x_1,x_2,\cdots,x_m).
+\]
+不断地这样做下去，可得
+\[
+|\symbfit A|=(x_1-g_1)\cdots(x_1-g_d)R_d(x_1,x_2,\cdots,x_m),
+\]
+最后与 \eqref{eq:white-5-1} 式比较 \(x_1\) 的首项系数可得 \(R_d(x_1,x_2,\cdots,x_m)=c_0(x_2,\cdots,x_m)\)。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 若首项系数 \(c_0(x_2,\cdots,x_m)\) 能直接求出，或者可以继续通过求根法进行分解的话，那么 \(|\symbfit A|\) 的值就能计算出来。请读者参考 \S\ 1.8 求根法中的例题。
+
+对称多项式是一类常见的多元多项式，有着广泛的用途。求对称多项式的初等对称多项式表示通常有两种方法，一种是对称多项式基本定理证明中的构造方法（适合次数较高时，配合待定系数法使用），另一种是 Vieta 定理（适合次数较低时使用）。以下例题用了这两种方法来求解，请读者自行比较。
+
+\BookEntry{例 5.61}{ex:white-5-61}
+求证：\(f(x)=x^3+px^2+qx+r\) 某一根的平方等于其他两根平方和的充要条件是：
+\[
+p^4(p^2-2q)=2(p^3-2pq+2r)^2.
+\]
+\textbf{证明}\enspace 设 \(f(x)\) 的 3 个根为 \(x_1,x_2,x_3\)，则某一根的平方等于其他两根平方和的充要条件是：
+\[
+(x_1^2+x_2^2-x_3^2)(x_1^2+x_3^2-x_2^2)(x_2^2+x_3^2-x_1^2)=0.
+\]
+\textbf{证法 1}\enspace 由 Vieta 定理，有
+\[
+\begin{aligned}
+&\quad (x_1^2+x_2^2-x_3^2)(x_1^2+x_3^2-x_2^2)(x_2^2+x_3^2-x_1^2)\\
+&=(x_1^2+x_2^2+x_3^2-2x_3^2)(x_1^2+x_2^2+x_3^2-2x_2^2)\\
+&\quad\times(x_1^2+x_2^2+x_3^2-2x_1^2)\\
+&=(p^2-2q-2x_1^2)(p^2-2q-2x_2^2)(p^2-2q-2x_3^2)\\
+&=(p^2-2q)^3-2(x_1^2+x_2^2+x_3^2)(p^2-2q)^2\\
+&\quad+4(x_1^2x_2^2+x_1^2x_3^2+x_2^2x_3^2)(p^2-2q)-8x_1^2x_2^2x_3^2\\
+&=(p^2-2q)^3-2(p^2-2q)(p^2-2q)^2+4(q^2-2pr)(p^2-2q)-8r^2\\
+&=-(p^2-2q)^3+4(q^2-2pr)(p^2-2q)-8r^2\\
+&=-p^6+6p^4q-8p^3r-8p^2q^2+16pqr-8r^2\\
+&=p^4(p^2-2q)-2(p^3-2pq+2r)^2,
+\end{aligned}
+\]
+%% 来源：PDF 276 / 原印 266
+由此即得结论。
+
+\textbf{证法 2}\enspace 设 \(g(x_1,x_2,x_3)=(x_1^2+x_2^2-x_3^2)(x_1^2+x_3^2-x_2^2)(x_2^2+x_3^2-x_1^2)\)，则 \(g\) 是六次齐次多项式，字典排序的首项为 \(-x_1^6\)，指数组为 \((6,0,0)\)，对应的首项为 \(-\sigma_1^6\)。设其余的指数组为 \((k_1,k_2,k_3)\)，则有 \(k_1+k_2+k_3=6,\ 6\ge k_1\ge k_2\ge k_3\ge0\)。因此，可能的指数组分别为 \((5,1,0),\allowbreak(4,2,0),\allowbreak(4,1,1),\allowbreak(3,3,0),\allowbreak(3,2,1),\allowbreak(2,2,2)\)，对应的首项分别为 \(\sigma_1^4\sigma_2,\sigma_1^2\sigma_2^2,\sigma_1^3\sigma_3,\sigma_2^3,\sigma_1\sigma_2\sigma_3,\sigma_3^2\)。用待定系数法，设
+\[
+g(x_1,x_2,x_3)=-\sigma_1^6+c_1\sigma_1^4\sigma_2+c_2\sigma_1^2\sigma_2^2+c_3\sigma_1^3\sigma_3+c_4\sigma_2^3+c_5\sigma_1\sigma_2\sigma_3+c_6\sigma_3^2.
+\]
+取 \(x_1,x_2,x_3\) 的一些特殊值，可得到关于 \(c_i\)（\(1\le i\le6\)）的线性方程组，不难解得 \(c_1=6,\ c_2=c_3=c_6=-8,\ c_4=0,\ c_5=16\)。因此
+\[
+g(x_1,x_2,x_3)=-\sigma_1^6+6\sigma_1^4\sigma_2-8\sigma_1^2\sigma_2^2-8\sigma_1^3\sigma_3+16\sigma_1\sigma_2\sigma_3-8\sigma_3^2,
+\]
+经简单计算即得所求结论。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 类似例 5.61 的证明可知，\hyperref[ex:white-5-31]{例 5.31} 和\hyperref[ex:white-5-32]{例 5.32} 的结论其实是充要条件，请读者自行验证。
+
+\BookEntry{例 5.62}{ex:white-5-62}
+设 \(f(x_1,x_2,\cdots,x_n),g(x_1,x_2,\cdots,x_n)\ne0\) 为数域 \(\mathbb K\) 上的多元多项式，称分式 \(Q(x_1,x_2,\cdots,x_n)=\dfrac{f(x_1,x_2,\cdots,x_n)}{g(x_1,x_2,\cdots,x_n)}\) 为关于未定元 \(x_1,x_2,\cdots,x_n\) 的有理函数。若对换任意两个未定元的位置，得到的有理函数保持不变，则称之为对称有理函数，例如 \(\displaystyle\sum_{i=1}^n\dfrac1{x_i}\)。证明：对称有理函数可表示为初等对称多项式的有理函数。
+
+\textbf{证明}\enspace 设 \(Q(x_1,x_2,\cdots,x_n)=\dfrac{f(x_1,x_2,\cdots,x_n)}{g(x_1,x_2,\cdots,x_n)}\) 为对称有理函数，其中 \(g(x_1,\allowbreak x_2,\allowbreak\cdots,\allowbreak x_n)\ne0\)，于是对任意的全排列 \((k_1,k_2,\cdots,k_n)\in S_n\)，\(g(x_{k_1},\allowbreak x_{k_2},\allowbreak\cdots,\allowbreak x_{k_n})\ne0\)，从而
+\[
+Q(x_1,x_2,\cdots,x_n)=
+\frac{f(x_1,x_2,\cdots,x_n)\displaystyle\prod_{(k_1,k_2,\cdots,k_n)\in S_n\setminus\{(1,2,\cdots,n)\}}g(x_{k_1},x_{k_2},\cdots,x_{k_n})}
+{\displaystyle\prod_{(k_1,k_2,\cdots,k_n)\in S_n}g(x_{k_1},x_{k_2},\cdots,x_{k_n})}.
+\]
+注意到上述分式的分母
+\[
+\prod_{(k_1,k_2,\cdots,k_n)\in S_n}g(x_{k_1},x_{k_2},\cdots,x_{k_n})
+\]
+是对称多项式，分子等于
+\[
+Q(x_1,x_2,\cdots,x_n)\prod_{(k_1,k_2,\cdots,k_n)\in S_n}g(x_{k_1},x_{k_2},\cdots,x_{k_n})
+\]
+也是对称多项式，故由对称多项式基本定理可知结论成立。\(\mdlgwhtsquare\)
+
+Newton 公式和\hyperref[ex:white-5-64]{例 5.64} 给出了幂和 \(s_k\) 与初等对称多项式 \(\sigma_k\) 之间的关系式，它们为一些求根问题的讨论提供了工具，比如\hyperref[ex:white-5-63]{例 5.63} 以及第 6 章特征值的求解等。
+
+%% 来源：PDF 277 / 原印 267
+\BookEntry{例 5.63}{ex:white-5-63}
+求解下列方程组：
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4=4,\\
+x_1^2+x_2^2+x_3^2+x_4^2=4,\\
+x_1^3+x_2^3+x_3^3+x_4^3=4,\\
+x_1^4+x_2^4+x_3^4+x_4^4=4.
+\end{cases}
+\]
+\textbf{解}\enspace 上述方程组表明：\(s_1=s_2=s_3=s_4=4\)。由 Newton 公式可求得 \(\sigma_1=4,\ \sigma_2=6,\ \sigma_3=4,\ \sigma_4=1\)。因此若将 \(x_1,x_2,x_3,x_4\) 看成是某个四次方程的根，则该方程应为
+\[
+x^4-4x^3+6x^2-4x+1=0,
+\]
+即 \((x-1)^4=0\)。这个方程的根为 \(1,1,1,1\)，因此方程组的解为
+\[
+x_1=1,\quad x_2=1,\quad x_3=1,\quad x_4=1.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 5.64}{ex:white-5-64}
+设 \(1\le k\le n\)，求证：
+\[
+\sigma_k=\frac1{k!}\begin{vmatrix}
+s_1&1&0&\cdots&0\\
+s_2&s_1&2&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+s_{k-1}&s_{k-2}&s_{k-3}&\cdots&k-1\\
+s_k&s_{k-1}&s_{k-2}&\cdots&s_1
+\end{vmatrix},
+\]
+\[
+s_k=\begin{vmatrix}
+\sigma_1&1&0&\cdots&0\\
+2\sigma_2&\sigma_1&1&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+(k-1)\sigma_{k-1}&\sigma_{k-2}&\sigma_{k-3}&\cdots&1\\
+k\sigma_k&\sigma_{k-1}&\sigma_{k-2}&\cdots&\sigma_1
+\end{vmatrix}.
+\]
+\textbf{证法 1}\enspace 由 Newton 公式可得下列线性方程组（将 \(\sigma_i\) 看成是未知数）：
+\[
+\begin{cases}
+\sigma_1=s_1,\\
+s_1\sigma_1-2\sigma_2=s_2,\\
+s_2\sigma_1-s_1\sigma_2+3\sigma_3=s_3,\\
+\qquad\qquad\cdots\cdots\cdots\cdots\\
+s_{k-2}\sigma_1-s_{k-3}\sigma_2+\cdots+(-1)^{k-2}(k-1)\sigma_{k-1}=s_{k-1},\\
+s_{k-1}\sigma_1-s_{k-2}\sigma_2+\cdots+(-1)^{k-1}k\sigma_k=s_k.
+\end{cases}
+\]
+
+%% 来源：PDF 278 / 原印 268
+该方程组的系数行列式为
+\[
+|\symbfit A|=\begin{vmatrix}
+1&0&0&\cdots&0\\
+s_1&-2&0&\cdots&0\\
+s_2&-s_1&3&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+s_{k-2}&-s_{k-3}&s_{k-4}&\cdots&0\\
+s_{k-1}&-s_{k-2}&s_{k-3}&\cdots&(-1)^{k-1}k
+\end{vmatrix}
+=(-1)^{\frac12k(k-1)}k!.
+\]
+又
+\[
+|\symbfit A_k|=\begin{vmatrix}
+1&0&0&\cdots&s_1\\
+s_1&-2&0&\cdots&s_2\\
+s_2&-s_1&3&\cdots&s_3\\
+\vdots&\vdots&\vdots&&\vdots\\
+s_{k-2}&-s_{k-3}&s_{k-4}&\cdots&s_{k-1}\\
+s_{k-1}&-s_{k-2}&s_{k-3}&\cdots&s_k
+\end{vmatrix},
+\]
+将 \(|\symbfit A_k|\) 的最后一列经 \(k-1\) 次相邻对换后换到第一列，再用 \((-1)^{i-2}\) 依次乘以第 \(i\)（\(3\le i\le k\)）列，得到
+\[
+|\symbfit A_k|=(-1)^{k-1+\frac12(k-1)(k-2)}
+\begin{vmatrix}
+s_1&1&0&0&\cdots&0\\
+s_2&s_1&2&0&\cdots&0\\
+s_3&s_2&s_1&3&\cdots&0\\
+\vdots&\vdots&\vdots&\vdots&&\vdots\\
+s_{k-1}&s_{k-2}&s_{k-3}&s_{k-4}&\cdots&k-1\\
+s_k&s_{k-1}&s_{k-2}&s_{k-3}&\cdots&s_1
+\end{vmatrix}.
+\]
+于是由 Cramer 法则可得
+\[
+\sigma_k=\frac{|\symbfit A_k|}{|\symbfit A|}=\frac1{k!}\begin{vmatrix}
+s_1&1&0&\cdots&0\\
+s_2&s_1&2&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+s_{k-1}&s_{k-2}&s_{k-3}&\cdots&k-1\\
+s_k&s_{k-1}&s_{k-2}&\cdots&s_1
+\end{vmatrix}.
+\]
+另一结论类似可得。
+
+\textbf{证法 2}\enspace 将 \(\sigma_k\) 的表达式中的行列式的第 \(i\)（\(2\le i\le k\)）列乘以 \((-1)^{i-1}\sigma_{i-1}\) 都加到第一列上，由 Newton 公式可知，所得行列式的第一列除最后一项外都为零，再按%
+%% 来源：PDF 279 / 原印 269（至 §5.10 前）
+第一列展开就可得到第一个结论。将 \(s_k\) 的表达式中的行列式的第 \(i\)（\(2\le i\le k\)）列乘以 \((-1)^{i-1}s_{i-1}\) 都加到第一列上，由 Newton 公式可知，所得行列式的第一列除最后一项外都为零，再按第一列展开就可得到第二个结论。\(\mdlgwhtsquare\)

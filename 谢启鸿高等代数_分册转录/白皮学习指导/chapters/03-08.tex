@@ -1,0 +1,131 @@
+%% PDF 179 / 原印 169（自 §3.8 标题起）
+\section{相抵标准型及其应用}
+任一 \(m\times n\) 矩阵 \(\symbfit{A}\) 经过初等变换均可化成相抵标准型
+\[
+\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},
+\]
+其中 \(r\) 为 \(\symbfit{A}\) 的秩。矩阵的秩是矩阵在相抵关系下的全系不变量，即两个同阶矩阵相抵当且仅当它们的秩相等。在 \S 2.5 初等变换及其应用这一节，我们已经看到了相抵标准型的一些应用。在引入矩阵秩的概念后，可以利用相抵标准型来解决更多的问题。通常的方法是，先对相抵标准型证明该问题成立，然后再处理一般矩阵的情形。我们来看下面几个典型的例题。
+
+\BookEntry{例 3.89}{ex:3.89}
+求证：秩等于 \(r\) 的矩阵可以表示为 \(r\) 个秩等于 1 的矩阵之和，但不能表示为少于 \(r\) 个秩为 1 的矩阵之和。
+
+\par\textbf{证明}\enspace 将 \(\symbfit{A}\) 化为相抵标准型，即存在非异矩阵 \(\symbfit{P}\) 及 \(\symbfit{Q}\)，使得
+\[
+\symbfit{A}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q}.
+\]
+%% PDF 180 / 原印 170
+矩阵 \(\displaystyle \begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\) 显然可以化为 \(r\) 个秩等于 1 的矩阵之和，记为 \(\symbfit{A}_1+\symbfit{A}_2+\cdots+\symbfit{A}_r\)，则 \(\symbfit{A}=\symbfit{P}\symbfit{A}_1\symbfit{Q}+\symbfit{P}\symbfit{A}_2\symbfit{Q}+\cdots+\symbfit{P}\symbfit{A}_r\symbfit{Q}\)，每个 \(\symbfit{P}\symbfit{A}_i\symbfit{Q}\) 秩都等于 1。
+
+若 \(\symbfit{A}=\symbfit{B}_1+\symbfit{B}_2+\cdots+\symbfit{B}_k\)，\(k<r\)，且每个 \(\symbfit{B}_i\) 的秩都等于 1，则由\hyperref[ex:3.64]{例 3.64} 可知 \(\mathrm{r}(\symbfit{A})\le\mathrm{r}(\symbfit{B}_1)+\mathrm{r}(\symbfit{B}_2)+\cdots+\mathrm{r}(\symbfit{B}_k)=k\)，这与 \(\mathrm{r}(\symbfit{A})=r\) 矛盾，故不可能。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.90}{ex:3.90}
+设 \(\symbfit{A},\allowbreak \symbfit{B},\allowbreak \symbfit{C}\) 分别为 \(m\times n\)，\(p\times q\) 和 \(m\times q\) 矩阵，\(\displaystyle \symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\)。证明：\(\mathrm{r}(\symbfit{M})=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\) 成立的充要条件是矩阵方程 \(\symbfit{A}\symbfit{X}+\symbfit{Y}\symbfit{B}=\symbfit{C}\) 有解，其中 \(\symbfit{X},\allowbreak \symbfit{Y}\) 分别是 \(n\times q\) 和 \(m\times p\) 未知矩阵。
+
+\par\textbf{证明}\enspace 先证充分性。设 \(\symbfit{X}=\symbfit{X}_0,\allowbreak \symbfit{Y}=\symbfit{Y}_0\) 是矩阵方程 \(\symbfit{A}\symbfit{X}+\symbfit{Y}\symbfit{B}=\symbfit{C}\) 的解，则将 \(\symbfit{M}\) 的第一分块列右乘 \(-\symbfit{X}_0\) 加到第二分块列上，再将第二分块行左乘 \(-\symbfit{Y}_0\) 加到第一分块行上，可得分块对角阵 \(\displaystyle \begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\)，于是 \(\displaystyle \mathrm{r}(\symbfit{M})=\mathrm{r}\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})\)。
+
+再证必要性。设 \(\displaystyle \symbfit{P}_1\symbfit{A}\symbfit{Q}_1=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，\(\displaystyle \symbfit{P}_2\symbfit{B}\symbfit{Q}_2=\begin{pmatrix}\symbfit{I}_s&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，其中 \(\symbfit{P}_1,\allowbreak \symbfit{Q}_1,\allowbreak \symbfit{P}_2,\allowbreak \symbfit{Q}_2\) 为非异阵，\(r=\mathrm{r}(\symbfit{A}),\allowbreak s=\mathrm{r}(\symbfit{B})\)。注意到问题的条件和结论在相抵变换：
+\[
+\symbfit{A}\mapsto\symbfit{P}_1\symbfit{A}\symbfit{Q}_1,\quad \symbfit{B}\mapsto\symbfit{P}_2\symbfit{B}\symbfit{Q}_2,\quad \symbfit{C}\mapsto\symbfit{P}_1\symbfit{C}\symbfit{Q}_2,\quad \symbfit{X}\mapsto\symbfit{Q}_1^{-1}\symbfit{X}\symbfit{Q}_2,\quad \symbfit{Y}\mapsto\symbfit{P}_1\symbfit{Y}\symbfit{P}_2^{-1}
+\]
+下保持不变，故不妨从一开始就假设 \(\displaystyle \symbfit{A}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，\(\displaystyle \symbfit{B}=\begin{pmatrix}\symbfit{I}_s&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\) 都是相抵标准型。设 \(\displaystyle \symbfit{C}=\begin{pmatrix}\symbfit{C}_1&\symbfit{C}_2\\\symbfit{C}_3&\symbfit{C}_4\end{pmatrix}\)，\(\displaystyle \symbfit{X}=\begin{pmatrix}\symbfit{X}_1&\symbfit{X}_2\\\symbfit{X}_3&\symbfit{X}_4\end{pmatrix}\)，\(\displaystyle \symbfit{Y}=\begin{pmatrix}\symbfit{Y}_1&\symbfit{Y}_2\\\symbfit{Y}_3&\symbfit{Y}_4\end{pmatrix}\) 为对应的分块。考虑 \(\symbfit{M}\) 的如下分块初等变换：
+\[
+\symbfit{M}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}&\symbfit{C}_1&\symbfit{C}_2\\\symbfit{O}&\symbfit{O}&\symbfit{C}_3&\symbfit{C}_4\\\symbfit{O}&\symbfit{O}&\symbfit{I}_s&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix}\to\begin{pmatrix}\symbfit{I}_r&\symbfit{O}&\symbfit{O}&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{C}_4\\\symbfit{O}&\symbfit{O}&\symbfit{I}_s&\symbfit{O}\\\symbfit{O}&\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix},
+\]
+由于 \(\mathrm{r}(\symbfit{M})=\mathrm{r}(\symbfit{A})+\mathrm{r}(\symbfit{B})=r+s\)，故 \(\symbfit{C}_4=\symbfit{O}\)。于是矩阵方程 \(\symbfit{A}\symbfit{X}+\symbfit{Y}\symbfit{B}=\symbfit{C}\)，即
+\[
+\begin{pmatrix}\symbfit{X}_1&\symbfit{X}_2\\\symbfit{O}&\symbfit{O}\end{pmatrix}+\begin{pmatrix}\symbfit{Y}_1&\symbfit{O}\\\symbfit{Y}_3&\symbfit{O}\end{pmatrix}=\begin{pmatrix}\symbfit{X}_1+\symbfit{Y}_1&\symbfit{X}_2\\\symbfit{Y}_3&\symbfit{O}\end{pmatrix}=\begin{pmatrix}\symbfit{C}_1&\symbfit{C}_2\\\symbfit{C}_3&\symbfit{O}\end{pmatrix}
+\]
+有解，例如 \(\symbfit{X}_1=\symbfit{C}_1,\allowbreak \symbfit{X}_2=\symbfit{C}_2,\allowbreak \symbfit{Y}_1=\symbfit{O},\allowbreak \symbfit{Y}_3=\symbfit{C}_3\)，其余分块取法任意。 \(\mdlgwhtsquare\)
+%% PDF 181 / 原印 171
+\BookEntry{例 3.91}{ex:3.91}
+设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，求证：
+\par (1) 若 \(\mathrm{r}(\symbfit{A})=n\)，即 \(\symbfit{A}\) 是列满秩阵，则必存在秩等于 \(n\) 的 \(n\times m\) 矩阵 \(\symbfit{B}\)，使得 \(\symbfit{B}\symbfit{A}=\symbfit{I}_n\)（这样的矩阵 \(\symbfit{B}\) 称为 \(\symbfit{A}\) 的左逆）；
+\par (2) 若 \(\mathrm{r}(\symbfit{A})=m\)，即 \(\symbfit{A}\) 是行满秩阵，则必存在秩等于 \(m\) 的 \(n\times m\) 矩阵 \(\symbfit{C}\)，使得 \(\symbfit{A}\symbfit{C}=\symbfit{I}_m\)（这样的矩阵 \(\symbfit{C}\) 称为 \(\symbfit{A}\) 的右逆）。
+
+\par\textbf{证明}\enspace (1) 设 \(\symbfit{P}\) 为 \(m\) 阶非异阵，\(\symbfit{Q}\) 为 \(n\) 阶非异阵，使得
+\[
+\symbfit{P}\symbfit{A}\symbfit{Q}=\begin{pmatrix}\symbfit{I}_n\\\symbfit{O}\end{pmatrix},
+\]
+因此 \((\symbfit{I}_n,\allowbreak \symbfit{O})\symbfit{P}\symbfit{A}\symbfit{Q}=\symbfit{I}_n\)，即 \((\symbfit{I}_n,\allowbreak \symbfit{O})\symbfit{P}\symbfit{A}=\symbfit{Q}^{-1}\)，于是 \(\symbfit{Q}(\symbfit{I}_n,\allowbreak \symbfit{O})\symbfit{P}\symbfit{A}=\symbfit{I}_n\)。令 \(\symbfit{B}=\symbfit{Q}(\symbfit{I}_n,\allowbreak \symbfit{O})\symbfit{P}\) 即可。
+\par (2) 同理可证，或者考虑 \(\symbfit{A}'\) 并利用 (1) 的结论。 \(\mdlgwhtsquare\)
+
+\par\textbf{推论}\enspace 列满秩矩阵适合左消去律，即若 \(\symbfit{A}\) 列满秩且 \(\symbfit{A}\symbfit{D}=\symbfit{A}\symbfit{E}\)，则 \(\symbfit{D}=\symbfit{E}\)。同理，行满秩矩阵适合右消去律，即若 \(\symbfit{A}\) 行满秩且 \(\symbfit{D}\symbfit{A}=\symbfit{E}\symbfit{A}\)，则 \(\symbfit{D}=\symbfit{E}\)。
+
+\BookEntry{例 3.92}{ex:3.92}
+（满秩分解）设 \(m\times n\) 矩阵 \(\symbfit{A}\) 的秩为 \(r\)，证明：
+\par (1) \(\symbfit{A}=\symbfit{B}\symbfit{C}\)，其中 \(\symbfit{B}\) 是 \(m\times r\) 矩阵且 \(\mathrm{r}(\symbfit{B})=r\)，\(\symbfit{C}\) 是 \(r\times n\) 矩阵且 \(\mathrm{r}(\symbfit{C})=r\)，这种分解称为 \(\symbfit{A}\) 的满秩分解；
+\par (2) 若 \(\symbfit{A}\) 有两个满秩分解 \(\symbfit{A}=\symbfit{B}_1\symbfit{C}_1=\symbfit{B}_2\symbfit{C}_2\)，则存在 \(r\) 阶非异阵 \(\symbfit{P}\)，使得 \(\symbfit{B}_2=\symbfit{B}_1\symbfit{P}\)，\(\symbfit{C}_2=\symbfit{P}^{-1}\symbfit{C}_1\)。
+
+\par\textbf{证明}\enspace (1) 设 \(\symbfit{P}\) 为 \(m\) 阶非异阵，\(\symbfit{Q}\) 为 \(n\) 阶非异阵，使得
+\[
+\symbfit{A}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r\\\symbfit{O}\end{pmatrix}(\symbfit{I}_r,\symbfit{O})\symbfit{Q}.
+\]
+令 \(\displaystyle \symbfit{B}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r\\\symbfit{O}\end{pmatrix}\)，\(\symbfit{C}=(\symbfit{I}_r,\allowbreak \symbfit{O})\symbfit{Q}\)，即得结论。
+\par (2) 由\hyperref[ex:3.91]{例 3.91} 可知，存在 \(r\times m\) 行满秩阵 \(\symbfit{S}_2\)，\(n\times r\) 列满秩阵 \(\symbfit{T}_2\)，使得 \(\symbfit{S}_2\symbfit{B}_2=\symbfit{I}_r\)，\(\symbfit{C}_2\symbfit{T}_2=\symbfit{I}_r\)，于是
+\[
+\begin{gathered}
+\symbfit{B}_2=\symbfit{B}_2(\symbfit{C}_2\symbfit{T}_2)=(\symbfit{B}_2\symbfit{C}_2)\symbfit{T}_2=(\symbfit{B}_1\symbfit{C}_1)\symbfit{T}_2=\symbfit{B}_1(\symbfit{C}_1\symbfit{T}_2),\\
+\symbfit{C}_2=(\symbfit{S}_2\symbfit{B}_2)\symbfit{C}_2=\symbfit{S}_2(\symbfit{B}_2\symbfit{C}_2)=\symbfit{S}_2(\symbfit{B}_1\symbfit{C}_1)=(\symbfit{S}_2\symbfit{B}_1)\symbfit{C}_1,\\
+(\symbfit{S}_2\symbfit{B}_1)(\symbfit{C}_1\symbfit{T}_2)=\symbfit{S}_2(\symbfit{B}_1\symbfit{C}_1)\symbfit{T}_2=\symbfit{S}_2(\symbfit{B}_2\symbfit{C}_2)\symbfit{T}_2=(\symbfit{S}_2\symbfit{B}_2)(\symbfit{C}_2\symbfit{T}_2)=\symbfit{I}_r.
+\end{gathered}
+\]
+令 \(\symbfit{P}=\symbfit{C}_1\symbfit{T}_2\)，即得结论。 \(\mdlgwhtsquare\)
+
+%% PDF 182 / 原印 172
+\par\textbf{注}\enspace 从几何的观点来看，\(\symbfit{A}=\symbfit{B}\symbfit{C}\) 是满秩分解当且仅当 \(\symbfit{B}\) 的 \(r\) 个列向量是 \(\symbfit{A}\) 的 \(n\) 个列向量张成线性空间的一组基，也当且仅当 \(\symbfit{C}\) 的 \(r\) 个行向量是 \(\symbfit{A}\) 的 \(m\) 个行向量张成线性空间的一组基（请读者自行证明）。有了这个结论，我们可以不用计算 \(\symbfit{A}\) 的相抵标准型，就能得到它的满秩分解。
+
+\BookEntry{例 3.93}{ex:3.93}
+设 \(\symbfit{A}\) 为 \(m\times n\) 矩阵，证明：存在 \(n\times m\) 矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}\symbfit{A}=\symbfit{A}\)。
+
+\par\textbf{证法 1}\enspace 设 \(\displaystyle \symbfit{P}\symbfit{A}\symbfit{Q}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，其中 \(\symbfit{P}\) 是 \(m\) 阶非异阵，\(\symbfit{Q}\) 是 \(n\) 阶非异阵。注意到问题的条件和结论在相抵变换：\(\symbfit{A}\mapsto \symbfit{P}\symbfit{A}\symbfit{Q}\)，\(\symbfit{B}\mapsto \symbfit{Q}^{-1}\symbfit{B}\symbfit{P}^{-1}\) 下保持不变，故不妨从一开始就假设 \(\displaystyle \symbfit{A}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\) 是相抵标准型。设 \(\displaystyle \symbfit{B}=\begin{pmatrix}\symbfit{B}_1&\symbfit{B}_2\\\symbfit{B}_3&\symbfit{B}_4\end{pmatrix}\) 为对应的分块，由 \(\symbfit{A}\symbfit{B}\symbfit{A}=\symbfit{A}\) 可得 \(\symbfit{B}_1=\symbfit{I}_r\)，其余分块取法任意。
+
+\par\textbf{证法 2}\enspace 设 \(\symbfit{A}=\symbfit{C}\symbfit{D}\) 为 \(\symbfit{A}\) 的满秩分解，\(\symbfit{E}\) 为列满秩阵 \(\symbfit{C}\) 的左逆，\(\symbfit{F}\) 是行满秩阵 \(\symbfit{D}\) 的右逆。令 \(\symbfit{B}=\symbfit{F}\symbfit{E}\)，则
+\[
+\symbfit{A}\symbfit{B}\symbfit{A}=(\symbfit{C}\symbfit{D})(\symbfit{F}\symbfit{E})(\symbfit{C}\symbfit{D})=\symbfit{C}(\symbfit{D}\symbfit{F})(\symbfit{E}\symbfit{C})\symbfit{D}=\symbfit{C}\symbfit{D}=\symbfit{A}.\ \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 3.94}{ex:3.94}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 分别是 \(3\times2,\allowbreak \,2\times3\) 矩阵且满足
+\[
+\symbfit{A}\symbfit{B}=\begin{pmatrix}8&2&-2\\2&5&4\\-2&4&5\end{pmatrix},
+\]
+试求 \(\symbfit{B}\symbfit{A}\)。
+
+\par\textbf{解法 1}\enspace 通过简单的计算可得 \(\mathrm{r}(\symbfit{A}\symbfit{B})=2\)，从而 \(\mathrm{r}(\symbfit{A})\ge2\)，\(\mathrm{r}(\symbfit{B})\ge2\)。又因为矩阵的秩不超过行数和列数的最小值，故 \(\mathrm{r}(\symbfit{A})=\mathrm{r}(\symbfit{B})=2\)，即 \(\symbfit{A}\) 是列满秩阵，\(\symbfit{B}\) 是行满秩阵。再通过简单的计算可得 \((\symbfit{A}\symbfit{B})^2=9\symbfit{A}\symbfit{B}\)，经整理可得 \(\symbfit{A}(\symbfit{B}\symbfit{A}-9\symbfit{I}_2)\symbfit{B}=\symbfit{O}\)。根据\hyperref[ex:3.91]{例 3.91} 的推论，可以在上式的左边消去 \(\symbfit{A}\)，右边消去 \(\symbfit{B}\)，从而可得 \(\symbfit{B}\symbfit{A}=9\symbfit{I}_2\)。
+
+\par\textbf{解法 2}\enspace 由解法 1 中矩阵秩的计算可知，\(\symbfit{A}\symbfit{B}\) 是题中 3 阶矩阵 \(\symbfit{C}\) 的满秩分解。注意到 \(\symbfit{C}\) 的后两列线性无关，因此可取另一种满秩分解为
+\[
+\symbfit{C}=\begin{pmatrix}2&-2\\5&4\\4&5\end{pmatrix}\begin{pmatrix}2&1&0\\-2&0&1\end{pmatrix}=\symbfit{A}_1\symbfit{B}_1.
+\]
+由\hyperref[ex:3.92]{例 3.92} 可知，\(\symbfit{B}\symbfit{A}\) 相似于 \(\symbfit{B}_1\symbfit{A}_1=9\symbfit{I}_2\)，从而 \(\symbfit{B}\symbfit{A}=\symbfit{P}^{-1}(9\symbfit{I}_2)\symbfit{P}=9\symbfit{I}_2\)。 \(\mdlgwhtsquare\)
+
+下面我们给出幂等矩阵关于满秩分解的一个刻画。
+
+%% PDF 183 / 原印 173（§3.9 标题前）
+\BookEntry{例 3.95}{ex:3.95}
+设 \(\symbfit{A}\) 是 \(n\) 阶方阵且 \(\mathrm{r}(\symbfit{A})=r\)，求证：\(\symbfit{A}^2=\symbfit{A}\) 的充要条件是存在秩等于 \(r\) 的 \(n\times r\) 矩阵 \(\symbfit{S}\) 和秩等于 \(r\) 的 \(r\times n\) 矩阵 \(\symbfit{T}\)，使得 \(\symbfit{A}=\symbfit{S}\symbfit{T}\)，\(\symbfit{T}\symbfit{S}=\symbfit{I}_r\)。
+
+\par\textbf{证明}\enspace 充分性显然，现证必要性。设 \(\symbfit{P},\allowbreak \symbfit{Q}\) 为 \(n\) 阶非异阵，使得
+\[
+\symbfit{A}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q}.
+\]
+代入 \(\symbfit{A}^2=\symbfit{A}\) 消去两侧的非异阵 \(\symbfit{P}\) 和 \(\symbfit{Q}\)，可得
+\[
+\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q}\symbfit{P}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+只需令
+\[
+\symbfit{S}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\begin{pmatrix}\symbfit{I}_r\\\symbfit{O}\end{pmatrix},\quad \symbfit{T}=(\symbfit{I}_r,\symbfit{O})\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q},
+\]
+经简单计算即得结论。 \(\mdlgwhtsquare\)
+
+\par\textbf{推论}\enspace 设 \(\symbfit{A}\) 为 \(n\) 阶幂等阵，则 \(\operatorname{tr}(\symbfit{A})=\mathrm{r}(\symbfit{A})\)。
+\par\textbf{证明}\enspace 由\hyperref[ex:3.94]{上例}可知，\(\operatorname{tr}(\symbfit{A})=\operatorname{tr}(\symbfit{S}\symbfit{T})=\operatorname{tr}(\symbfit{T}\symbfit{S})=\operatorname{tr}(\symbfit{I}_r)=r=\mathrm{r}(\symbfit{A})\)。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 如果读者已学过相似标准型，用相似标准型来证明则更简单。事实上，由 \(\symbfit{A}^2=\symbfit{A}\) 可知，存在可逆矩阵 \(\symbfit{P}\)，使得
+\[
+\symbfit{A}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{P}^{-1}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r\\\symbfit{O}\end{pmatrix}(\symbfit{I}_r,\symbfit{O})\symbfit{P}^{-1},
+\]
+令 \(\displaystyle \symbfit{S}=\symbfit{P}\begin{pmatrix}\symbfit{I}_r\\\symbfit{O}\end{pmatrix}\)，\(\symbfit{T}=(\symbfit{I}_r,\allowbreak \symbfit{O})\symbfit{P}^{-1}\) 即可。
+
+在后面的章节中我们可以看到，利用矩阵的相抵标准型，还可以化简线性映射的表示矩阵（\hyperref[ex:4.22]{例 4.22}），证明特征值的降阶公式（\hyperref[ex:6.19]{例 6.19}），研究 \(\symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{B}\) 型矩阵方程的解（\hyperref[ex:6.23]{例 6.23}），以及处理矩阵的相似问题（\hyperref[ex:6.47]{例 6.47}）等。

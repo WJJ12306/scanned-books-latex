@@ -1,0 +1,235 @@
+\begingroup
+\ctexset{chapter/name={\texorpdfstring{*\enspace}{}第,章}}
+\chapter{双线性型}\label{chap:green:10}
+\endgroup
+\markboth{第十章\enspace 双线性型}{}
+\SourcePage{458}{442}
+\section{对偶空间}\label{sec:green:10.1}
+
+设 $V$ 是数域 $\mathbb K$ 上的线性空间，称 $V\to\mathbb K$ 的线性映射（$\mathbb K$ 作为一维空间）为 $V$ 上的线性函数。令 $V^*$ 为由 $V$ 上的线性函数全体组成的集合。我们可以在 $V^*$ 上定义加法与数乘，使 $V^*$ 成为 $\mathbb K$ 上的线性空间（参考 § 4.2）。$V^*$ 称为 $V$ 的共轭空间，当 $V$ 是有限维空间时，常称 $V^*$ 是 $V$ 的对偶空间。
+
+现设 $V$ 是 $\mathbb K$ 上的 $n$ 维线性空间，$\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组基，则 $V\to\mathbb K$ 的任一线性函数 $f$ 被它在 $V$ 基上的值唯一确定。现定义 $f_i$（$i=1,2,\cdots,n$）如下：
+\[
+ f_i(e_j)=\delta_{ij},
+\]
+这里 $\delta_{ij}$ 称为 Kronecker 符号，即当 $i=j$ 时，$\delta_{ii}=1$；当 $i\ne j$ 时，$\delta_{ij}=0$。我们得到了 $n$ 个 $V$ 上的线性函数 $\{f_1,f_2,\cdots,f_n\}$，现要证明这 $n$ 个线性函数组成了 $V^*$ 的一组基。注意若
+\[
+ x=a_1e_1+a_2e_2+\cdots+a_ne_n,
+\]
+则
+\[
+ f_i(x)=a_i,\quad i=1,2,\cdots,n.
+\]
+设 $f$ 是 $V^*$ 中任一元素，且 $f(e_j)=b_j$（$j=1,2,\cdots,n$），令
+\[
+ g=b_1f_1+b_2f_2+\cdots+b_nf_n,
+\]
+则
+\[
+\begin{aligned}
+ g(x)&=(b_1f_1+b_2f_2+\cdots+b_nf_n)(x)\\
+ &=b_1a_1+b_2a_2+\cdots+b_na_n\\
+ &=a_1f(e_1)+a_2f(e_2)+\cdots+a_nf(e_n)=f(x).
+\end{aligned}
+\]
+因为 $x$ 是 $V$ 中的任一向量，故
+\[
+ f=g=b_1f_1+b_2f_2+\cdots+b_nf_n.
+\]
+
+\SourcePage{459}{443}
+这说明 $V^*$ 中任一元素均可表示为 $f_1,f_2,\cdots,f_n$ 的线性组合。另一方面，若存在 $c_1,c_2,\cdots,c_n$，使
+\[
+ c_1 f_1+c_2 f_2+\cdots+c_n f_n=0,
+\]
+则将上式依次作用于 $e_1,e_2,\cdots,e_n$ 上即得
+\[
+ c_1=c_2=\cdots=c_n=0.
+\]
+因此 $\{f_1,f_2,\cdots,f_n\}$ 是 $V^*$ 中线性无关的向量组，组成了 $V^*$ 的一组基，称为 $\{e_1,\allowbreak e_2,\allowbreak\cdots,\allowbreak e_n\}$ 的对偶基。从这里我们顺便得到结论：
+\begin{equation}\label{eq:10.1.1}
+ \dim V^*=\dim V=n.
+\end{equation}
+需要注意的是当 $V$ 是无限维空间时，\eqref{eq:10.1.1} 式不再成立。
+
+现在引进一个记号 $\langle\, ,\,\rangle$：
+\[
+ \langle f,x\rangle=f(x),
+\]
+其中 $x\in V$，$f\in V^*$。容易证明 $\langle\, ,\,\rangle$ 有下列性质。
+
+\textbf{记号 $\langle\, ,\,\rangle$ 的性质}
+
+(1) 若 $\langle f,x\rangle=0$ 对一切 $x\in V$ 成立，则 $f=0$；
+
+(2) 若 $\langle f,x\rangle=0$ 对一切 $f\in V^*$ 成立，则 $x=0$。
+
+\BookProof (1) 是显然的。现来证明 (2)。若 $x\ne0$，把 $x$ 作为 $V$ 的一个基向量并扩充它为 $V$ 的一组基 $\{e_1=x,e_2,\cdots,e_n\}$。令 $f(e_1)=1$，$f(e_i)=0$（$i>1$），则 $f$ 可定义成为 $V$ 上的线性函数，这时 $\langle f,x\rangle\ne0$。\qedbook
+
+固定 $f$，则 $\langle f,-\rangle$ 便是 $V$ 上的线性函数且 $\langle f,-\rangle=f$。同样地，固定 $x$，$\langle -,x\rangle$ 可看成是 $V^*$ 上的线性函数。事实上，对任意的 $f,g\in V^*$ 及任意的 $k\in\mathbb K$，有
+\[
+\begin{aligned}
+ \langle f+g,x\rangle&=(f+g)(x)=f(x)+g(x)\\
+ &=\langle f,x\rangle+\langle g,x\rangle,\\
+ \langle kf,x\rangle&=(kf)(x)=kf(x)=k\langle f,x\rangle,
+\end{aligned}
+\]
+因此 $\langle -,x\rangle$ 是 $V^*$ 上的线性函数。记 $V^*$ 上的全体线性函数为 $(V^*)^*=V^{**}$，则 $V^{**}$ 就是 $V^*$ 的共轭空间。上面的讨论表明：
+\[
+ \langle -,x\rangle\in V^{**}.
+\]
+
+\SourcePage{460}{444}
+定义 $V\to V^{**}$ 的映射 $\eta$：
+\[
+ \eta(x)=\langle -,x\rangle,
+\]
+则
+\[
+\begin{aligned}
+ \eta(x+y)&=\langle -,x+y\rangle=\langle -,x\rangle+\langle -,y\rangle=\eta(x)+\eta(y),\\
+ \eta(kx)&=\langle -,kx\rangle=k\langle -,x\rangle=k\eta(x),
+\end{aligned}
+\]
+因此 $\eta$ 是线性空间 $V\to V^{**}$ 的线性映射。又若 $\eta(x)=0$（这里的 $0$ 表示 $V^{**}$ 的零向量），即对任意的 $f\in V^*$，$\langle f,x\rangle=0$。由前面的分析得知，必有 $x=0$，这就是说 $\operatorname{Ker}\eta=0$，因此 $\eta$ 是一个单映射。这时若 $\dim V=n$，则 $\dim V^{**}=\dim V^*=n$，故 $\eta$ 也是满映射，即 $\eta$ 是线性同构。如果把 $V$ 与 $V^{**}$ 在这个同构下等同起来，则 $V$ 可以看成是 $V^*$ 的对偶空间。这样 $V$ 与 $V^*$ 具有平等的地位，它们互为对偶。
+
+现在我们来研究如何把线性映射诱导到对偶空间上去。设 $\varphi$ 是 $\mathbb K$ 上线性空间 $V$ 到 $\mathbb K$ 上线性空间 $U$ 中的线性映射，$V^*,U^*$ 分别是 $V,U$ 的共轭空间。设 $g\in U^*$，则 $g\varphi$ 是 $V$ 上的线性函数。定义 $U^*\to V^*$ 的映射 $\varphi^*$ 如下：
+\[
+ \varphi^*(g)=g\varphi,
+\]
+则
+\[
+\begin{aligned}
+ \varphi^*(g_1+g_2)&=(g_1+g_2)\varphi=g_1\varphi+g_2\varphi=\varphi^*(g_1)+\varphi^*(g_2),\\
+ \varphi^*(kg)&=(kg)\varphi=k(g\varphi)=k\varphi^*(g),
+\end{aligned}
+\]
+因此 $\varphi^*$ 是线性映射。我们称 $\varphi^*$ 是线性映射 $\varphi$ 的对偶映射。
+
+\BookEntry{定理 10.1.1}{thm:10.1.1} 设 $V,U$ 是数域 $\mathbb K$ 上的线性空间，$\varphi$ 是 $V\to U$ 的线性映射，$\varphi^*:U^*\to V^*$ 是 $\varphi$ 的对偶映射，则
+
+(1) 对任意的 $x\in V$ 及任意的 $g\in U^*$，总成立：
+\begin{equation}\label{eq:10.1.2}
+ \langle\varphi^*(g),x\rangle=\langle g,\varphi(x)\rangle,
+\end{equation}
+若 $\widetilde\varphi$ 是 $U^*\to V^*$ 的线性映射且等式
+\begin{equation}\label{eq:10.1.3}
+ \langle\widetilde\varphi(g),x\rangle=\langle g,\varphi(x)\rangle
+\end{equation}
+对一切 $x\in V$，$g\in U^*$ 成立，那么 $\widetilde\varphi=\varphi^*$。
+
+(2) 若 $V,U$ 是有限维线性空间，设 $\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组基，$\{f_1,f_2,\cdots,f_n\}$ 是其对偶基；$\{u_1,u_2,\cdots,u_m\}$ 是 $U$ 的一组基，$\{g_1,g_2,\cdots,g_m\}$ 是其对偶基。设 $\varphi$ 在基 $\{e_1,e_2,\cdots,e_n\}$ 和基 $\{u_1,u_2,\cdots,u_m\}$ 下的表示矩阵是 $A$，则 $\varphi^*$ 在基 $\{g_1,g_2,\cdots,g_m\}$ 和基 $\{f_1,f_2,\cdots,f_n\}$ 下的表示矩阵为 $A'$。
+
+\SourcePage{461}{445}
+\BookProof (1) 由 $\varphi^*$ 之定义，有
+\[
+\begin{aligned}
+ \langle\varphi^*(g),x\rangle&=\varphi^*(g)(x)=(g\varphi)(x)\\
+ &=g(\varphi(x))=\langle g,\varphi(x)\rangle.
+\end{aligned}
+\]
+又若 $\widetilde\varphi$ 使 \eqref{eq:10.1.3} 式成立，则对任意的 $x\in V$，有
+\[
+ \widetilde\varphi(g)(x)=\langle\widetilde\varphi(g),x\rangle
+ =\langle g,\varphi(x)\rangle=\langle\varphi^*(g),x\rangle=\varphi^*(g)(x),
+\]
+因此 $\widetilde\varphi(g)=\varphi^*(g)$ 对一切 $g\in U^*$ 成立，即有 $\widetilde\varphi=\varphi^*$。
+
+(2) 设 $A=(a_{ij})_{m\times n}$，且 $B=(b_{ij})_{n\times m}$ 为 $\varphi^*$ 在对偶基下的表示矩阵，即有
+\[
+ \varphi(e_j)=\sum_{i=1}^m a_{ij}u_i,\quad j=1,2,\cdots,n,
+\]
+\[
+ \varphi^*(g_i)=\sum_{j=1}^n b_{ji}f_j,\quad i=1,2,\cdots,m.
+\]
+对任意的 $1\le k\le m$，$1\le l\le n$，在 \eqref{eq:10.1.2} 式中令 $g=g_k$，$x=e_l$，计算可得
+\[
+ \langle\varphi^*(g_k),e_l\rangle
+ =\left\langle\sum_{j=1}^n b_{jk}f_j,e_l\right\rangle=b_{lk},
+\]
+\[
+ \langle g_k,\varphi(e_l)\rangle
+ =\left\langle g_k,\sum_{i=1}^m a_{il}u_i\right\rangle=a_{kl}.
+\]
+因此 $b_{lk}=a_{kl}$ 对任意的 $1\le k\le m$，$1\le l\le n$ 成立，即 $B=A'$。\qedbook
+
+\BookEntry{推论 10.1.1}{cor:10.1.1} 设 $V,U,W$ 是数域 $\mathbb K$ 上的线性空间，$\varphi,\varphi_1,\varphi_2$ 是 $V\to U$ 的线性映射，$\psi$ 是 $U\to W$ 的线性映射，则
+
+(1) $(k_1\varphi_1+k_2\varphi_2)^*=k_1\varphi_1^*+k_2\varphi_2^*$，其中 $k_1,k_2\in\mathbb K$。
+
+(2) $(\psi\varphi)^*=\varphi^*\psi^*$。
+
+(3) 若 $\varphi:V\to U$ 是线性同构，则 $\varphi^*:U^*\to V^*$ 也是线性同构，此时 $(\varphi^*)^{-1}=(\varphi^{-1})^*$。
+
+(4) 若 $V,U$ 都是有限维线性空间，则 $\varphi$ 是单映射的充分必要条件是 $\varphi^*$ 为满映射，$\varphi$ 是满映射的充分必要条件是 $\varphi^*$ 为单映射。特别，$\varphi$ 是线性同构的充分必要条件是 $\varphi^*$ 也是线性同构。
+
+\SourcePage{462}{446}
+\BookProof (1) 和 (2) 都可以用定理 10.1.1 (1) 来证明。我们只证明 (2)，而把 (1) 留给读者自己证明。对任意的 $x\in V$，$h\in W^*$，有
+\[
+\begin{aligned}
+ \langle(\psi\varphi)^*(h),x\rangle
+ &=\langle h,\psi\varphi(x)\rangle=\langle\psi^*(h),\varphi(x)\rangle\\
+ &=\langle\varphi^*(\psi^*(h)),x\rangle
+ =\langle(\varphi^*\psi^*)(h),x\rangle.
+\end{aligned}
+\]
+由定理 10.1.1 (1) 即得 $(\psi\varphi)^*=\varphi^*\psi^*$。
+
+(3) 显然 $(I_V)^*=I_{V^*}$ 成立。若 $\varphi$ 是线性同构，则 $\varphi^{-1}\varphi=I_V$，由 (2) 可得 $I_{V^*}=(\varphi^{-1}\varphi)^*=\varphi^*(\varphi^{-1})^*$。同理可证 $I_{U^*}=(\varphi^{-1})^*\varphi^*$，故 (3) 的结论成立。
+
+(4) 由推论 4.4.3 知，$\varphi$ 是单映射的充分必要条件是 $\varphi$ 的表示矩阵 $A$ 是列满秩阵，$\varphi$ 是满映射的充分必要条件是 $\varphi$ 的表示矩阵 $A$ 是行满秩阵。又 $A$ 是列满秩阵（行满秩阵）当且仅当 $A'$ 是行满秩阵（列满秩阵），故由定理 10.1.1 (2) 知 (4) 的结论成立。\qedbook
+
+\BookEntry{例 10.1.1}{ex:10.1.1} 设 $V$ 是数域 $\mathbb K$ 上的 $n$ 维列向量空间，$V'$ 是 $\mathbb K$ 上的 $n$ 维行向量空间。现利用 $V'$ 定义 $V$ 上的线性函数如下：设 $v\in V$，$u$ 为 $V'$ 中固定的向量，若
+\[
+ u=(u_1,u_2,\cdots,u_n),\quad v=(v_1,v_2,\cdots,v_n)',
+\]
+定义
+\[
+ \langle u,v\rangle=u_1v_1+u_2v_2+\cdots+u_nv_n,
+\]
+则 $\langle u,-\rangle$ 是 $V$ 上的线性函数（读者不妨验证之）。另一方面，设 $f$ 是 $V$ 上的任一线性函数，$\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的标准基，若 $f(e_i)=a_i$，令
+\[
+ u=(a_1,a_2,\cdots,a_n),
+\]
+则不难验证对任意的 $v\in V$，$f(v)=\langle u,v\rangle$。这表明我们可以把 $V'$ 看成是 $V$ 的对偶空间。同理可把 $V$ 看成是 $V'$ 的对偶空间。又因为
+\[
+ \langle e_i',e_j\rangle=\delta_{ij},
+\]
+所以 $\{e_1',e_2',\cdots,e_n'\}$ 是 $\{e_1,e_2,\cdots,e_n\}$ 的对偶基。设 $A$ 是 $n$ 阶方阵，则 $A$ 定义了 $V$ 上的线性变换 $\varphi$：
+\[
+ \varphi(v)=Av,
+\]
+$A$ 也定义了 $V'$ 上的线性变换 $\psi$：
+\[
+ \psi(u)=uA.
+\]
+
+\SourcePage{463}{447}
+由于
+\[
+ \langle uA,v\rangle=(uA)v=u(Av)=\langle u,Av\rangle,
+\]
+故 $\psi=\varphi^*$。
+
+\ExerciseHeading{10.1}
+\begin{enumerate}
+\item 设 $n$ 维线性空间 $V$ 中的一组基 $\{e_1,e_2,\cdots,e_n\}$ 到另一组基 $\{v_1,v_2,\cdots,v_n\}$ 的过渡矩阵为 $P$，求这两组基的对偶基之间的过渡矩阵。
+\item 设 $V_1$ 是线性空间 $V$ 的子空间，记
+\[
+ V_1^\perp=\{f\in V^*\mid\langle f,V_1\rangle=0\}.
+\]
+求证：$V_1^\perp$ 是 $V^*$ 的子空间，且若 $V_2$ 是 $V$ 的另一子空间，则
+\[
+ V_1^\perp\cap V_2^\perp=(V_1+V_2)^\perp.
+\]
+\item 设 $V$ 是 $\mathbb K$ 上的有限维线性空间，$V_1$ 是 $V$ 的子空间，求证：
+\[
+ \dim V=\dim V_1+\dim V_1^\perp.
+\]
+\item 设 $V$ 是 $\mathbb K$ 上的有限维线性空间，$V_1,V_2$ 是 $V$ 的子空间，把 $V$ 看成是 $V^*$ 的对偶空间（按本节中的方式），求证：
+\[
+ (V_1^\perp)^\perp=V_1,\quad (V_1\cap V_2)^\perp=V_1^\perp+V_2^\perp.
+\]
+\item 设 $V,U$ 是 $\mathbb K$ 上的有限维线性空间，$\varphi,\psi$ 是 $V\to U$ 的线性映射，求证：$\varphi=\psi$ 当且仅当 $\varphi^*=\psi^*$。利用这一结论以及复习题四的第 3 题给出推论 10.1.1 (4) 的另一证明。
+\item 设 $V,U$ 是 $\mathbb K$ 上的有限维线性空间，$\varphi$ 是 $V\to U$ 的线性映射。求证：若将 $V$ 与 $V^*$，$U$ 与 $U^*$ 看成是互为对偶的空间，则 $(\varphi^*)^*=\varphi$。
+\end{enumerate}

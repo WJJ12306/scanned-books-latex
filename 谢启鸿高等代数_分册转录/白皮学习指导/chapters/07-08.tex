@@ -1,0 +1,335 @@
+% 原 PDF 408，原印 398。自 §7.8 标题起。
+\section{Jordan 标准型的应用}
+
+Jordan 标准型形式简单，理论优美，有着广泛的用途。例如利用 Jordan 标准型可以计算矩阵的多项式和幂级数，并给出矩阵函数的定义（参考 \S~7.9），这在微分方程理论中有着众多的应用。利用 Jordan 标准型还能证明许多重要的定理，例如 Jordan-Chevalley 分解定理（\hyperref[ex:7.33]{例 7.33}），它在李代数理论中发挥着重要的作用。本节主要阐述 Jordan 标准型理论在处理矩阵问题方面的应用，主要内容分成 4 个部分：利用 Jordan 标准型研究矩阵的性质；运用 Jordan 标准型进行相似问题的化简；应用 Jordan 标准型的三段论法；采用 Jordan 块作为测试矩阵。如无特殊说明，本节总在复数域 \(\mathbb{C}\) 上考虑问题。
+
+\ItemHeading{1. 利用 Jordan 标准型研究矩阵的性质}
+
+\BookEntry{例 7.65}{ex:7.65}
+设 \(\symbfit{A}\) 是 \(n\) 阶复阵，求证：\(\symbfit{A}\) 相似于分块对角矩阵 \(\operatorname{diag}\{\symbfit{B},\allowbreak \symbfit{C}\}\)，其中 \(\symbfit{B}\) 是幂零矩阵，\(\symbfit{C}\) 是可逆矩阵。
+
+\par\indent 证明\enspace 我们发现 \(\symbfit{A}\) 的初等因子分离开了零特征值和非零特征值，从而 \(\symbfit{A}\) 的 Jordan 标准型满足题目要求。此时，可将零特征值的 Jordan 块 \(\symbfit{J}_r(0)\)（幂零矩阵）放入 \(\symbfit{B}\) 中，将非零特征值的 Jordan 块 \(\symbfit{J}_r(\lambda_0)\)（可逆矩阵）放入 \(\symbfit{C}\) 中，即得结论。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 例 7.65 告诉我们：在相似的意义下，对复方阵的研究可归结为对幂零矩阵和可逆矩阵这两类特殊矩阵的研究，它们的刻画分别是：特征值全为零以及特征值全不为零。这也是前面很多例题都处理这两类矩阵的深层次原因。
+
+% 原 PDF 409，原印 399。
+\WhiteErrataSource{409}%
+注意到非零特征值的 Jordan 块满秩，零特征值 Jordan 块的秩等于阶数减 1，故 \(\mathrm r(\symbfit{A})\) 等于阶数 \(n\) 减去零特征值 Jordan 块的个数。这种关于 Jordan 块秩的观察可以给出下面例子的第二种证法。
+
+\BookEntry{例 7.22}{ex:white-7-22-proof2}设 \(\symbfit{A}\) 是数域 \(\mathbb K\) 上的 \(n\) 阶方阵，求证：\(\symbfit{A}\) 的极小多项式的次数小于等于 \(\mathrm r(\symbfit{A}
+)+1\)。
+
+\par\indent 证法 2\enspace 先扩张到复数域。矩阵的秩及 \(I,A,\ldots,A^k\) 之间的线性相关性可由子式判别，扩域后均不变，因此极小多项式也不变。以下从 \(\symbfit{A}\) 的极小多项式 \(m(\lambda)\) 分离出来的初等因子中，形如 \(\lambda^r\) 的初等因子至多只有 1 个，对应于零特征值的 Jordan 块 \(\symbfit{J}_r(0)\)，其余的初等因子对应于非零特征值的 Jordan 块。因此 \(\mathrm r(\symbfit{A})\) 大于等于这些 Jordan 块秩的和，后者等于 \(\deg m(\lambda)-1\) 或 \(\deg m(\lambda)\)。 \(\mdlgwhtsquare\)
+
+设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，\hyperref[ex:4.34]{例 4.34} 告诉我们：\(\mathrm r(\symbfit{A}^n)=\mathrm r(\symbfit{A}^{n+1})=\mathrm r(\symbfit{A}^{n+2})=\cdots\)。下面的例子给出了这一结果的推广。
+
+\BookEntry{例 7.66}{ex:7.66}
+设 \(\lambda_0\) 是 \(n\) 阶矩阵 \(\symbfit{A}\) 的特征值，其代数重数为 \(m\)。设属于特征值 \(\lambda_0\) 的最大 Jordan 块的阶数为 \(k\)，求证下列秩关系，其中 \(k=1\) 时严格递减的部分为空：
+\[
+\begin{gathered}
+ \mathrm r\bigl((\symbfit{A}-\lambda_0\symbfit{I}_n)^j\bigr)>
+ \mathrm r\bigl((\symbfit{A}-\lambda_0\symbfit{I}_n)^{j+1}\bigr)\quad(1\le j<k),\\
+ \mathrm r\bigl((\symbfit{A}-\lambda_0\symbfit{I}_n)^j\bigr)=n-m\quad(j\ge k).
+\end{gathered}
+\]
+\par\indent 证明\enspace 设 \(\symbfit{P}\) 为可逆矩阵，使 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \symbfit{J}_{r_2}(\lambda_2),\allowbreak \dots,\allowbreak \symbfit{J}_{r_s}(\lambda_s)\}\) 为 Jordan 标准型，则对任意的正整数 \(j\)，
+\[
+\begin{aligned}
+ \mathrm r\bigl((\symbfit{A}-\lambda_0\symbfit{I}_n)^j\bigr)&=\mathrm r\bigl(\symbfit{P}^{-1}(\symbfit{A}-\lambda_0\symbfit{I}_n)^j\symbfit{P}\bigr)\\
+ &=\mathrm r\bigl((\symbfit{J}-\lambda_0\symbfit{I}_n)^j\bigr)
+ =\sum_{i=1}^s\mathrm r\bigl(\symbfit{J}_{r_i}(\lambda_i-\lambda_0)^j\bigr).
+\end{aligned}
+\]
+若 \(\lambda_i\ne\lambda_0\)，则 \(\mathrm r\bigl(\symbfit{J}_{r_i}(\lambda_i-\lambda_0)^j\bigr)=r_i\)。若 \(\lambda_i=\lambda_0\)，则当 \(1\le j\le r_i\) 时，\(\mathrm r(\symbfit{J}_{r_i}(0)^j)=r_i-j\)；当 \(j\ge r_i\) 时，\(\mathrm r(\symbfit{J}_{r_i}(0)^j)=0\)。注意到 \(\symbfit{A}\) 至少有一个 Jordan 块 \(\symbfit{J}_k(\lambda_0)\)，并且属于特征值 \(\lambda_0\) 的所有 Jordan 块阶数之和等于 \(m\)，故当 \(1\le j\le k\) 时，\(\mathrm r\bigl((\symbfit{A}-\lambda_0\symbfit{I}_n)^j\bigr)\) 严格递减；当 \(j\ge k\) 时，\(\mathrm r\bigl((\symbfit{A}-\lambda_0\symbfit{I}_n)^j\bigr)=n-m\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.67}{ex:7.67}
+设 \(\lambda_0\) 是 \(n\) 阶复矩阵 \(\symbfit{A}\) 的特征值，并且属于 \(\lambda_0\) 的初等因子都是次数大于等于 2 的多项式。求证：特征值 \(\lambda_0\) 的任一特征向量 \(\symbfit{\alpha}\) 均可表示为 \(\symbfit{A}-\lambda_0\symbfit{I}_n\) 的列向量的线性组合。
+
+\par\indent 证明\enspace 由 Jordan 标准型理论可知，属于特征值 \(\lambda_0\) 的每个 Jordan 块的特征向量均只有一个，并且特征值 \(\lambda_0\) 的任一特征向量都是这些特征向量的线性组合，因此我们只要证明 \(\symbfit{A}\) 的 Jordan 标准型只含一个 Jordan 块 \(\symbfit{J}_n(\lambda_0)\) 的情形即可。设 \(\symbfit{P}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)\) 为非异阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}_n(\lambda_0)\)，即 \(\symbfit{A}\symbfit{P}=\symbfit{P}\symbfit{J}_n(\lambda_0)\)，利用%
+% 原 PDF 410，原印 400。
+分块矩阵的乘法可得
+\[
+ \symbfit{A}\symbfit{\alpha}_1=\lambda_0\symbfit{\alpha}_1,\quad \symbfit{A}\symbfit{\alpha}_2=\symbfit{\alpha}_1+\lambda_0\symbfit{\alpha}_2,\quad\dots,\quad \symbfit{A}\symbfit{\alpha}_n=\symbfit{\alpha}_{n-1}+\lambda_0\symbfit{\alpha}_n.
+\]
+注意到 \(n\ge2\)，故有 \(\symbfit{\alpha}_1=(\symbfit{A}-\lambda_0\symbfit{I}_n)\symbfit{\alpha}_2\)，从而特征向量 \(\symbfit{\alpha}_1\) 可表示为 \(\symbfit{A}-\lambda_0\symbfit{I}_n\) 的列向量的线性组合。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 若特征值 \(\lambda_0\) 有一个初等因子为一次多项式，则必存在特征向量 \(\symbfit{\alpha}\)，它不能表示为 \(\symbfit{A}-\lambda_0\symbfit{I}_n\) 的列向量的线性组合。证明的细节留给读者完成。一个极端的例子就是 \(\symbfit{A}=\symbfit{I}_n\)，其特征值 1 的初等因子都是一次的，并且任一特征向量都不是 \(\symbfit{A}-\symbfit{I}_n=\symbfit{O}\) 的列向量的线性组合。例 7.67 与\hyperref[ex:7.40]{例 7.40}（可对角化的判定）有着密切的联系，请读者思考两者之间的关系。
+
+\ItemHeading{2. 运用 Jordan 标准型进行相似问题的化简}
+
+如果矩阵问题的条件和结论在同时相似关系下不改变，则可将其中一个矩阵变成 Jordan 标准型，进行问题的化简。我们来看下面几个典型的例题。
+
+\BookEntry{例 7.68}{ex:7.68}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 为 \(n\) 阶矩阵，满足 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}=\symbfit{O},\allowbreak \ \mathrm r(\symbfit{A})=\mathrm r(\symbfit{A}^2)\)，求证：\(\mathrm r(\symbfit{A}+\symbfit{B})=\mathrm r(\symbfit{A})+\mathrm r(\symbfit{B}
+)\)。
+
+\par\indent 证明\enspace 注意到问题的条件和结论在同时相似变换：\(\symbfit{A}\mapsto \symbfit{P}^{-1}\symbfit{A}\symbfit{P},\allowbreak \ \symbfit{B}\mapsto \symbfit{P}^{-1}\symbfit{B}\symbfit{P}\) 下不改变，故不妨从一开始就假设 \(\symbfit{A}\) 为 Jordan 标准型。设 \(\symbfit{A}=\operatorname{diag}\{\symbfit{A}_0,\allowbreak \symbfit{A}_1\}\)，其中 \(\symbfit{A}_0\) 由零特征值的 Jordan 块构成，\(\symbfit{A}_1\) 由非零特征值的 Jordan 块构成。由 \(\mathrm r(\symbfit{A})=\mathrm r(\symbfit{A}^2)\) 可知，零特征值的 Jordan 块都是一阶的，即 \(\symbfit{A}_0=\symbfit{O}\)。将 \(\symbfit{B}\) 进行对应的分块 \(\symbfit{B}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\B_{21}&\symbfit{B}_{22}\end{pmatrix}\)，则由 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}=\symbfit{O}\) 以及 \(\symbfit{A}_1\) 非异可知，\(\symbfit{B}_{12},\allowbreak \symbfit{B}_{21}\) 和 \(\symbfit{B}_{22}\) 都是零矩阵。于是
+\[
+ \mathrm r(\symbfit{A}+\symbfit{B})=\mathrm r\begin{pmatrix}\symbfit{B}_{11}&\symbfit{O}\\O&\symbfit{A}_1\end{pmatrix}
+ =\mathrm r(\symbfit{B}_{11})+\mathrm r(\symbfit{A}_1)=\mathrm r(\symbfit{B})+\mathrm r(\symbfit{A}). \quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 6.32}{ex:white-6-32-proof3}
+设 \(\symbfit{A},\allowbreak \symbfit{B},\allowbreak \symbfit{C}\) 是 \(n\) 阶矩阵，其中 \(\symbfit{C}=\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\)。若它们满足条件 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A},\allowbreak \ \symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\)，求证：\(\symbfit{C}\) 的特征值全为零。
+
+\par\indent 证法 3\enspace 注意到问题的条件和结论在同时相似变换：\(\symbfit{A}\mapsto \symbfit{P}^{-1}\symbfit{A}\symbfit{P},\allowbreak \ \symbfit{B}\mapsto \symbfit{P}^{-1}\symbfit{B}\symbfit{P},\allowbreak \ \symbfit{C}\mapsto \symbfit{P}^{-1}\symbfit{C}\symbfit{P}\) 下不改变，故不妨从一开始就假设 \(\symbfit{C}\) 为 Jordan 标准型。设 \(\symbfit{C}=\operatorname{diag}\{\symbfit{J}_1,\allowbreak \symbfit{J}_2,\allowbreak \dots,\allowbreak \symbfit{J}_k\}\)，其中 \(\lambda_1,\allowbreak \lambda_2\dots,\allowbreak \lambda_k\) 是 \(\symbfit{C}\) 的全体不同特征值，\(\symbfit{J}_i\) 是属于特征值 \(\lambda_i\) 的所有 Jordan 块拼成的根子空间分块。由于 \(\symbfit{J}_i\) 的特征值为 \(\lambda_i\)，它们互不相同，又 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A},\allowbreak \ \symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\)，故由\hyperref[ex:6.90]{例 6.90} 可知，\(\symbfit{A}=\operatorname{diag}\{\symbfit{A}_1,\allowbreak \symbfit{A}_2,\allowbreak \dots,\allowbreak \symbfit{A}_k\}\)，\(\symbfit{B}=\)%
+% 原 PDF 411，原印 401。
+\(\operatorname{diag}\{\symbfit{B}_1,\allowbreak \symbfit{B}_2,\allowbreak \dots,\allowbreak \symbfit{B}_k\}\) 和 \(\symbfit{C}\) 一样也是分块对角矩阵。于是我们有 \(\symbfit{J}_i=\symbfit{A}_i\symbfit{B}_i-\symbfit{B}_i\symbfit{A}_i\)，两边同取迹可得
+\[
+ n_i\lambda_i=\operatorname{tr}(\symbfit{J}_i)=\operatorname{tr}(\symbfit{A}_i\symbfit{B}_i-\symbfit{B}_i\symbfit{A}_i)
+ =\operatorname{tr}(\symbfit{A}_i\symbfit{B}_i)-\operatorname{tr}(\symbfit{B}_i\symbfit{A}_i)=0,
+\]
+从而 \(k=1\) 且 \(\symbfit{C}\) 的特征值全为零。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 设 \(\symbfit{A},\allowbreak \symbfit{B}\) 分别是 \(m,\allowbreak n\) 阶矩阵，\(\symbfit{M}_{m\times n}(\mathbb{C})\) 上的线性变换 \(\varphi\) 定义为 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}\)，则下列 3 个结论等价：
+
+(1) \(\varphi\) 是单映射；
+
+(2) \(\varphi\) 是自同构；
+
+(3) 对某个给定的 \(m\times n\) 矩阵 \(\symbfit{C}\)，存在唯一的 \(\symbfit{X}_0\)，使得 \(\varphi(\symbfit{X}_0)=\symbfit{C}\)。
+
+事实上，(1) \(\Rightarrow\) (2) 以及 (2) \(\Rightarrow\) (3) 显然都成立。用反证法来证明 (3) \(\Rightarrow\) (1)：若 \(\operatorname{Ker}\varphi\ne0\)，则 \(\operatorname{Ker}\varphi\) 中任一非零元 \(\symbfit{X}_1\) 都满足 \(\varphi(\symbfit{X}_0+\symbfit{X}_1)=\symbfit{C}\)，这与唯一性矛盾。因此，\hyperref[ex:7.69]{例 7.69} 和\hyperref[ex:7.70]{例 7.70} 都等价于\hyperref[ex:6.91]{例 6.91}，下面给出它们的 Jordan 标准型证法。
+
+\BookEntry{例 7.69}{ex:7.69}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 分别是 \(m,\allowbreak n\) 阶矩阵，求证：矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{B}\) 只有零解的充要条件是 \(\symbfit{A},\allowbreak \symbfit{B}\) 无公共的特征值。
+
+\par\indent 证明\enspace 先做两步化简。注意到问题的条件和结论在矩阵变换：\(\symbfit{B}\mapsto \symbfit{P}^{-1}\symbfit{B}\symbfit{P},\allowbreak \ \symbfit{X}\mapsto \symbfit{X}\symbfit{P}\) 下不改变，故不妨从一开始就假设 \(\symbfit{B}\) 为 Jordan 标准型。设 \(\symbfit{X}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)\) 为列分块，则有
+\begin{equation}\label{eq:7.11}
+ \symbfit{A}\symbfit{X}=(\symbfit{A}\symbfit{\alpha}_1,\symbfit{A}\symbfit{\alpha}_2,\dots,\symbfit{A}\symbfit{\alpha}_n)=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)\symbfit{B}=\symbfit{X}\symbfit{B}.
+\end{equation}
+若 \(\symbfit{B}\) 有 \(k\) 个 Jordan 块，则方程组 \eqref{eq:7.11} 可分解为 \(k\) 个独立方程组。注意到：
+
+(i) 方程组 \eqref{eq:7.11} 只有零解当且仅当这 \(k\) 个独立方程组都只有零解；
+
+(ii) 方程组 \eqref{eq:7.11} 有非零解当且仅当这 \(k\) 个独立方程组中至少有一个有非零解。
+
+因此，不妨进一步假设 \(\symbfit{B}=\symbfit{J}_n(\lambda_0)\) 为 Jordan 块。此时，方程组 \eqref{eq:7.11} 等价于下列方程组：
+\[
+ \symbfit{A}\symbfit{\alpha}_1=\lambda_0\symbfit{\alpha}_1,\quad \symbfit{A}\symbfit{\alpha}_2=\symbfit{\alpha}_1+\lambda_0\symbfit{\alpha}_2,\quad\dots,\quad \symbfit{A}\symbfit{\alpha}_n=\symbfit{\alpha}_{n-1}+\lambda_0\symbfit{\alpha}_n.
+\]
+充分性：假设 \(\symbfit{A},\allowbreak \symbfit{B}\) 没有公共的特征值，则 \(\lambda_0\) 不是 \(\symbfit{A}\) 的特征值，从而由 \(\symbfit{A}\symbfit{\alpha}_1=\lambda_0\symbfit{\alpha}_1\) 只能得到 \(\symbfit{\alpha}_1=0\)。代入第二个方程可得 \(\symbfit{A}\symbfit{\alpha}_2=\lambda_0\symbfit{\alpha}_2\)，相同的理由可推出 \(\symbfit{\alpha}_2=0\)。不断这样做下去，最后可得 \(\symbfit{\alpha}_i=0\ (1\le i\le n)\)，即 \(\symbfit{X}=\symbfit{O}\)，从而矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{B}\) 只有零解。
+
+% 原 PDF 412，原印 402。
+\WhiteErrataSource{412}%
+必要性：假设 \(\symbfit{A}\) 和 \(\symbfit{B}=\symbfit{J}_n(\lambda_0)\) 有公共的特征值 \(\lambda_0\)，在上述方程组中令 \(\symbfit{\alpha}_1=\cdots=\symbfit{\alpha}_{n-1}=0\)。因为 \(\lambda_0\) 也是 \(\symbfit{A}\) 的特征值，所以 \(\symbfit{A}\symbfit{\alpha}_n=\lambda_0\symbfit{\alpha}_n\) 有非零解 \(\symbfit{\alpha}_n=\symbfit{\alpha}\)，于是 \(\symbfit{X}_0=(0,\allowbreak \dots,\allowbreak 0,\allowbreak \symbfit{\alpha})\) 是上述方程组的非零解，从而矩阵方程 \(\symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{B}\) 有非零解。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.70}{ex:7.70}
+设 \(\symbfit{A},\allowbreak \symbfit{B}\) 分别是 \(m,\allowbreak n\) 阶矩阵，\(\symbfit{C}\) 是 \(m\times n\) 矩阵，求证：矩阵方程 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 存在唯一解的充要条件是 \(\symbfit{A},\allowbreak \symbfit{B}\) 无公共的特征值。
+
+\par\indent 证明\enspace 先做两步化简。注意到问题的条件和结论在矩阵变换：\(\symbfit{B}\mapsto \symbfit{P}^{-1}\symbfit{B}\symbfit{P},\allowbreak \ \symbfit{C}\mapsto \symbfit{C}\symbfit{P},\allowbreak \ \symbfit{X}\mapsto \symbfit{X}\symbfit{P}\) 下不改变，故不妨从一开始就假设 \(\symbfit{B}\) 为 Jordan 标准型。设 \(\symbfit{X}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n),\allowbreak \ \symbfit{C}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_n)\) 为列分块，则 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 即为：
+\begin{equation}\label{eq:7.12}
+ (\symbfit{A}\symbfit{\alpha}_1,\symbfit{A}\symbfit{\alpha}_2,\dots,\symbfit{A}\symbfit{\alpha}_n)-(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)\symbfit{B}=(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_n).
+\end{equation}
+若 \(\symbfit{B}\) 有 \(k\) 个 Jordan 块，则方程组 \eqref{eq:7.12} 可分解为 \(k\) 个独立方程组。注意到：
+
+(i) 方程组 \eqref{eq:7.12} 无解当且仅当这 \(k\) 个独立方程组中至少有一个无解；
+
+(ii) 方程组 \eqref{eq:7.12} 有唯一解当且仅当这 \(k\) 个独立方程组都只有唯一解；
+
+(iii) 方程组 \eqref{eq:7.12} 有无穷个解当且仅当这 \(k\) 个独立方程组都有解，且至少有一个有无穷个解。
+
+进一步，若假设 \(\symbfit{B}=\symbfit{J}_n(\lambda_0)\) 为 Jordan 块，则方程组 \eqref{eq:7.12} 等价于下列方程组：
+\[
+\begin{gathered}
+ (\symbfit{A}-\lambda_0\symbfit{I}_m)\symbfit{\alpha}_1=\symbfit{\beta}_1,\quad (\symbfit{A}-\lambda_0\symbfit{I}_m)\symbfit{\alpha}_2=\symbfit{\alpha}_1+\symbfit{\beta}_2,\quad\dots,\\
+ (\symbfit{A}-\lambda_0\symbfit{I}_m)\symbfit{\alpha}_n=\symbfit{\alpha}_{n-1}+\symbfit{\beta}_n.
+\end{gathered}
+\]
+充分性：假设 \(\symbfit{A},\allowbreak \symbfit{B}\) 没有公共的特征值，则 \(\lambda_0\) 不是 \(\symbfit{A}\) 的特征值，从而 \(\symbfit{A}-\lambda_0\symbfit{I}_m\) 是可逆矩阵。从第一个方程可解得 \(\symbfit{\alpha}_1=(\symbfit{A}-\lambda_0\symbfit{I}_m)^{-1}\symbfit{\beta}_1\)，代入第二个方程可解得 \(\symbfit{\alpha}_2=(\symbfit{A}-\lambda_0\symbfit{I}_m)^{-1}(\symbfit{\alpha}_1+\symbfit{\beta}_2),\allowbreak \dots\)，代入最后一个方程可解得 \(\symbfit{\alpha}_n=(\symbfit{A}-\lambda_0\symbfit{I}_m)^{-1}(\symbfit{\alpha}_{n-1}+\symbfit{\beta}_n)\)，从而上述方程组有唯一解，因此矩阵方程 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 也有唯一解。
+
+必要性：假设 \(\symbfit{A},\allowbreak \symbfit{B}\) 有公共的特征值 \(\lambda_0\)，若这 \(k\) 个独立方程组中有一个无解，则矩阵方程 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 无解，从而结论成立。若这 \(k\) 个独立方程组都有解，则不妨设 \(\symbfit{B}=\symbfit{J}_n(\lambda_0)\) 为 Jordan 块。由于 \(\lambda_0\) 是 \(\symbfit{A}\) 的特征值，故 \((\symbfit{A}-\lambda_0\symbfit{I}_m)x=0\) 有无穷个解。注意到，若 \((\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)\) 是上述方程组的一个解，则对 \((\symbfit{A}-\lambda_0\symbfit{I}_m)x=0\) 的任一解 \(\symbfit{\alpha}_0\)，\((\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n+\symbfit{\alpha}_0)\) 也是上述方程组的解，因此矩阵方程 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 有无穷个解。 \(\mdlgwhtsquare\)
+
+\ItemHeading{3. 应用 Jordan 标准型的三段论法}
+
+如果矩阵问题的条件和结论在相似关系下不改变，则可以先证明结论对 Jordan 块成立，再证明对 Jordan 标准型成立，最后证明对一般的矩阵也成立，这就是所谓的%
+% 原 PDF 413，原印 403。
+“三段论法”。事实上，我们已经利用三段论法证明过\hyperref[ex:7.7]{例 7.7} 和\hyperref[ex:7.8]{例 7.8}，下面再来看一些典型的例题。
+
+首先，我们来看计算矩阵乘幂的问题。设 \(\symbfit{A}\) 为 \(n\) 阶矩阵，\(\symbfit{P}\) 为 \(n\) 阶可逆矩阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \symbfit{J}_{r_2}(\lambda_2),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k)\}\) 为 Jordan 标准型。注意任一 Jordan 块 \(\symbfit{J}_{r_i}(\lambda_i)\) 都有分解 \(\symbfit{J}_{r_i}(\lambda_i)=\lambda_i\symbfit{I}_{r_i}+\symbfit{N}\)，其中 \(\symbfit{N}=\symbfit{J}_{r_i}(0)\) 是特征值为零的 \(r_i\) 阶 Jordan 块，故对任意的正整数 \(m\)，
+\[
+ \symbfit{J}_{r_i}(\lambda_i)^m=(\lambda_i\symbfit{I}_{r_i}+\symbfit{N})^m
+ =\lambda_i^m \symbfit{I}_{r_i}+\mathrm{C}_m^1\lambda_i^{m-1}\symbfit{N}+\cdots+\mathrm{C}_m^{m-1}\lambda_i\symbfit{N}^{m-1}+\symbfit{N}^m.
+\]
+于是 \(\symbfit{J}^m=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1)^m,\allowbreak \symbfit{J}_{r_2}(\lambda_2)^m,\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k)^m\}\)，从而 \(\symbfit{A}^m=(\symbfit{P}\symbfit{J}\symbfit{P}^{-1})^m=\symbfit{P}\symbfit{J}^m\symbfit{P}^{-1}\) 便可计算出来了。
+
+\BookEntry{例 7.60 的延拓}{ex:white-7-60-ext}
+设 \(\symbfit{A}=\begin{pmatrix}2&6&-15\\1&1&-5\\1&2&-6\end{pmatrix}\)，求 \(\symbfit{A}^m\ (m\ge1)\)。
+
+\par\indent 解\enspace 我们已经计算出过渡矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{-1,\allowbreak \symbfit{J}_2(-1)\}\)，于是可进一步计算出
+\[
+\begin{aligned}
+ \symbfit{A}^m&=\symbfit{P}\symbfit{J}^m\symbfit{P}^{-1}\\
+ &=\begin{pmatrix}-2&3&1\\1&1&0\\0&1&0\end{pmatrix}
+ \begin{pmatrix}(-1)^m&0&0\\0&(-1)^m&(-1)^{m-1}m\\0&0&(-1)^m\end{pmatrix}
+ \begin{pmatrix}0&1&-1\\0&0&1\\1&2&-5\end{pmatrix}\\
+ &=(-1)^{m-1}\begin{pmatrix}3m-1&6m&-15m\\m&2m-1&-5m\\m&2m&-5m-1\end{pmatrix}. \quad\mdlgwhtsquare
+\end{aligned}
+\]
+我们还可以考虑反过来的问题。
+
+\BookEntry{例 7.71}{ex:7.71}
+求矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}=\symbfit{B}^2\)，其中 \(\symbfit{A}=\begin{pmatrix}3&1\\-1&5\end{pmatrix}\)。
+
+\par\indent 解\enspace 利用 \S~7.7 的方法，可求出过渡矩阵 \(\symbfit{P}=\begin{pmatrix}1&0\\1&1\end{pmatrix}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\begin{pmatrix}4&1\\0&4\end{pmatrix}\) 为 Jordan 标准型。用待定元素法不难求得 \(\symbfit{C}=\pm\begin{pmatrix}2&\tfrac14\\0&2\end{pmatrix}\)，使得 \(\symbfit{C}^2=\symbfit{J}\)。
+% 原 PDF 414，原印 404。
+\WhiteErrataSource{414}%
+注意到 \((\symbfit{P}\symbfit{C}\symbfit{P}^{-1})^2=\symbfit{P}\symbfit{C}^2\symbfit{P}^{-1}=\symbfit{P}\symbfit{J}\symbfit{P}^{-1}=\symbfit{A}\)，故可取 \(\symbfit{B}=\symbfit{P}\symbfit{C}\symbfit{P}^{-1}\)。经计算可得
+\[
+ \symbfit{B}=\pm\begin{pmatrix}\tfrac74&\tfrac14\\-\tfrac14&\tfrac94\end{pmatrix}. \quad\mdlgwhtsquare
+\]
+
+注意到例 7.71 中的 \(\symbfit{A}\) 是非异阵，\(\symbfit{B}\) 可称为 \(\symbfit{A}\) 的平方根。事实上，我们可证明如下结论，即非异阵存在任意次的方根。
+
+\BookEntry{例 7.72}{ex:7.72}
+设 \(\symbfit{A}\) 为 \(n\) 阶非异复矩阵，证明：对任一正整数 \(m\)，存在 \(n\) 阶复矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}=\symbfit{B}^m\)。
+
+\par\indent 证明\enspace 设 \(\symbfit{P}\) 为非异阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \symbfit{J}_{r_2}(\lambda_2),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k)\}\) 为 \(\symbfit{A}\) 的 Jordan 标准型。由于 \(\symbfit{A}\) 非异，故 \(\symbfit{A}\) 的所有特征值都非零。对 \(\symbfit{A}\) 的任一 Jordan 块 \(\symbfit{J}_{r_i}(\lambda_i)\)，取定 \(\lambda_i\) 的某个 \(m\) 次方根 \(\mu_i\)，即 \(\mu_i^m=\lambda_i\)，则由\hyperref[ex:7.54]{例 7.54} 可知，\(\symbfit{J}_{r_i}(\mu_i)^m\) 相似于 \(\symbfit{J}_{r_i}(\lambda_i)\)，即存在非异阵 \(\symbfit{Q}_i\)，使得 \(\symbfit{J}_{r_i}(\lambda_i)=\symbfit{Q}_i^{-1}\symbfit{J}_{r_i}(\mu_i)^m \symbfit{Q}_i=(\symbfit{Q}_i^{-1}\symbfit{J}_{r_i}(\mu_i)\symbfit{Q}_i)^m\)，即结论对 Jordan 块成立。令
+\[
+ \symbfit{C}=\operatorname{diag}\{\symbfit{Q}_1^{-1}\symbfit{J}_{r_1}(\mu_1)\symbfit{Q}_1,\symbfit{Q}_2^{-1}\symbfit{J}_{r_2}(\mu_2)\symbfit{Q}_2,\dots,\symbfit{Q}_k^{-1}\symbfit{J}_{r_k}(\mu_k)\symbfit{Q}_k\},
+\]
+则 \(\symbfit{J}=\symbfit{C}^m\)，即结论对 Jordan 标准型也成立。最后，
+\[
+ \symbfit{A}=\symbfit{P}\symbfit{J}\symbfit{P}^{-1}=\symbfit{P}\symbfit{C}^m\symbfit{P}^{-1}=(\symbfit{P}\symbfit{C}\symbfit{P}^{-1})^m.
+\]
+令 \(\symbfit{B}=\symbfit{P}\symbfit{C}\symbfit{P}^{-1}\)，则有 \(\symbfit{A}=\symbfit{B}^m\)，即结论对一般的矩阵也成立。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 例 7.72 的结论对奇异矩阵一般并不成立。例如，设 \(\symbfit{A}=\symbfit{J}_n(0)^{m-1}\)，其中 \(n=mq-r,\allowbreak \ m\ge2\) 且 \(0\le r<m,\ r<q\)，则不存在 \(\symbfit{B}\)，使得 \(\symbfit{A}=\symbfit{B}^m\)。我们用反证法来证明这个结论。若存在满足条件的 \(\symbfit{B}\)，则 \(\symbfit{B}\) 的特征值全为零，从而 \(\symbfit{B}\) 也是幂零矩阵，即有 \(\symbfit{B}^n=\symbfit{O}\)。于是 \(\symbfit{O}=\symbfit{B}^{n+r}=(\symbfit{B}^m)^q=\symbfit{A}^q=\symbfit{J}_n(0)^{(m-1)q}\ne \symbfit{O}\)，这就导出了矛盾。
+
+\BookEntry{例 7.73}{ex:7.73}
+设 \(\symbfit{A}\) 为 \(n\) 阶复矩阵，证明：存在 \(n\) 阶复对称矩阵 \(\symbfit{B},\allowbreak \symbfit{C}\)，使得 \(\symbfit{A}=\symbfit{B}\symbfit{C}\)，并且可以指定 \(\symbfit{B},\allowbreak \symbfit{C}\) 中任何一个为可逆矩阵。
+
+\par\indent 证明\enspace 设 \(\symbfit{P}\) 为非异阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \symbfit{J}_{r_2}(\lambda_2),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k)\}\)%
+% 原 PDF 415，原印 405。
+为 \(\symbfit{A}\) 的 Jordan 标准型。考虑 Jordan 块 \(\symbfit{J}_{r_i}(\lambda_i)\) 的如下两种分解：
+\begingroup
+\setlength{\arraycolsep}{3pt}
+\begin{align}
+ \begin{pmatrix}
+ \lambda_i&1&&&\\ &\lambda_i&1&&\\ &&\ddots&\ddots&\\ &&&\ddots&1\\ &&&&\lambda_i
+ \end{pmatrix}
+ &=
+ \begin{pmatrix}
+ &&&1&\lambda_i\\ &&1&\lambda_i&\\ &\adots&\adots&&\\ 1&\adots&&&\\ \lambda_i&&&&
+ \end{pmatrix}
+ \begin{pmatrix}
+ &&&&1\\ &&&1&\\ &&\adots&&\\ &\adots&&&\\ 1&&&&
+ \end{pmatrix}\label{eq:7.13}\\
+ &=
+ \begin{pmatrix}
+ &&&&1\\ &&&1&\\ &&\adots&&\\ &\adots&&&\\ 1&&&&
+ \end{pmatrix}
+ \begin{pmatrix}
+ &&&&\lambda_i\\ &&&\lambda_i&1\\ &&\adots&1&\\ &\adots&\adots&&\\ \lambda_i&1&&&
+ \end{pmatrix},\label{eq:7.14}
+\end{align}
+\endgroup
+我们将 \eqref{eq:7.13} 式的分解记为 \(\symbfit{J}_{r_i}(\lambda_i)=\symbfit{R}_i\symbfit{S}_i\)，\eqref{eq:7.14} 式的分解记为 \(\symbfit{J}_{r_i}(\lambda_i)=\symbfit{S}_i\symbfit{T}_i\)，注意到 \(\symbfit{R}_i,\allowbreak \symbfit{S}_i,\allowbreak \symbfit{T}_i\) 都是对称矩阵，并且 \(\symbfit{S}_i\) 是可逆矩阵。如果一开始选定 \(\symbfit{B}\) 为可逆矩阵，则利用 \eqref{eq:7.14} 式的分解；如果一开始选定 \(\symbfit{C}\) 为可逆矩阵，则利用 \eqref{eq:7.13} 式的分解。以下不妨设定 \(\symbfit{B}\) 为可逆矩阵，令
+\[
+ \symbfit{S}=\operatorname{diag}\{\symbfit{S}_1,\symbfit{S}_2,\dots,\symbfit{S}_k\},\quad \symbfit{T}=\operatorname{diag}\{\symbfit{T}_1,\symbfit{T}_2,\dots,\symbfit{T}_k\},
+\]
+则有 \(\symbfit{J}=\symbfit{S}\symbfit{T}\)，其中 \(\symbfit{S},\allowbreak \symbfit{T}\) 都是对称矩阵，并且 \(\symbfit{S}\) 是可逆矩阵。因此，我们有
+\[
+ \symbfit{A}=\symbfit{P}\symbfit{J}\symbfit{P}^{-1}=\symbfit{P}\symbfit{S}\symbfit{T}\symbfit{P}^{-1}=(\symbfit{P}\symbfit{S}\symbfit{P}')((\symbfit{P}^{-1})'\symbfit{T}\symbfit{P}^{-1}).
+\]
+令 \(\symbfit{B}=\symbfit{P}\symbfit{S}\symbfit{P}',\allowbreak \ \symbfit{C}=(\symbfit{P}^{-1})'\symbfit{T}\symbfit{P}^{-1}\)，则 \(\symbfit{A}=\symbfit{B}\symbfit{C}\) 即为所求分解。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.74}{ex:7.74}设 \(\symbfit{A}\) 为 \(n\) 阶复矩阵，证明：存在 \(n\) 阶非异复对称矩阵 \(\symbfit{Q}\)，使得 \(\symbfit{Q}^{-1}\symbfit{A}\symbfit{Q}=\symbfit{A}
+'\)。
+
+\par\indent 证明\enspace 设 \(\symbfit{P}\) 为非异阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \symbfit{J}_{r_2}(\lambda_2),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k)\}\) 为 \(\symbfit{A}\) 的 Jordan 标准型。采用与\hyperref[ex:7.73]{例 7.73} 的证明中相同的记号，注意到 \(\symbfit{S}_i\) 是非异对称矩阵，且 \(\symbfit{S}_i^2=\symbfit{I}\)，即 \(\symbfit{S}_i^{-1}=\symbfit{S}_i\)，我们来考虑 Jordan 块 \(\symbfit{J}_{r_i}(\lambda_i)\) 的如下相似关系：
+\[
+ \symbfit{J}_{r_i}(\lambda_i)=
+ \begin{pmatrix}&&&&1\\&&&1&\\&&\adots&&\\&\adots&&&\\1&&&&\end{pmatrix}
+ \begin{pmatrix}\lambda_i&&&&\\1&\lambda_i&&&\\&1&\ddots&&\\&&\ddots&\ddots&\\&&&1&\lambda_i\end{pmatrix}
+ \begin{pmatrix}&&&&1\\&&&1&\\&&\adots&&\\&\adots&&&\\1&&&&\end{pmatrix},
+\]
+% 原 PDF 416，原印 406。
+即有 \(\symbfit{J}_{r_i}(\lambda_i)=\symbfit{S}_i\symbfit{J}_{r_i}(\lambda_i)'\symbfit{S}_i\)。令 \(\symbfit{S}=\operatorname{diag}\{\symbfit{S}_1,\allowbreak \symbfit{S}_2,\allowbreak \dots,\allowbreak \symbfit{S}_k\}\)，则 \(\symbfit{S}\) 是非异对称矩阵，\(\symbfit{S}^2=\symbfit{I}_n\)，且 \(\symbfit{J}=\symbfit{S}\symbfit{J}'\symbfit{S}\)。因此，我们有
+\[
+ \symbfit{A}=\symbfit{P}\symbfit{J}\symbfit{P}^{-1}=\symbfit{P}\symbfit{S}\symbfit{J}'\symbfit{S}\symbfit{P}^{-1}=\symbfit{P}\symbfit{S}\symbfit{P}'\symbfit{A}'(\symbfit{P}^{-1})'\symbfit{S}\symbfit{P}^{-1}=(\symbfit{P}\symbfit{S}\symbfit{P}')\symbfit{A}'(\symbfit{P}\symbfit{S}\symbfit{P}')^{-1}.
+\]
+令 \(\symbfit{Q}=\symbfit{P}\symbfit{S}\symbfit{P}'\)，则 \(\symbfit{Q}\) 为非异复对称矩阵，使得 \(\symbfit{Q}^{-1}\symbfit{A}\symbfit{Q}=\symbfit{A}'\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.75}{ex:7.75}
+设 \(\symbfit{A}\) 为 \(n\) 阶幂零矩阵，证明：\(\mathrm e^{\symbfit{A}}\) 与 \(\symbfit{I}_n+\symbfit{A}\) 相似。
+
+\par\indent 证法 1\enspace 由 \(\symbfit{A}\) 是幂零矩阵可知，\(\symbfit{A}\) 的特征值全为零。设 \(\symbfit{P}\) 为非异阵，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(0),\allowbreak \symbfit{J}_{r_2}(0),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(0)\}\) 为 \(\symbfit{A}\) 的 Jordan 标准型。先对 Jordan 块 \(\symbfit{J}_{r_i}(0)\) 进行证明。注意到
+\[
+\begin{aligned}
+ \mathrm e^{\symbfit{J}_{r_i}(0)}
+ &=\symbfit{I}_{r_i}+\frac1{1!}\symbfit{J}_{r_i}(0)+\frac1{2!}\symbfit{J}_{r_i}(0)^2+\cdots+
+ \frac1{(r_i-1)!}\symbfit{J}_{r_i}(0)^{r_i-1}\\
+ &=\begin{pmatrix}1&1&\cdots&*\\&1&\ddots&\vdots\\&&\ddots&1\\&&&1\end{pmatrix},
+\end{aligned}
+\]
+故 \(\mathrm e^{\symbfit{J}_{r_i}(0)}\) 的特征值全为 1，其几何重数等于 \(r_i-\mathrm r(\mathrm e^{\symbfit{J}_{r_i}(0)}-\symbfit{I}_{r_i})=r_i-(r_i-1)=1\)。因此 \(\mathrm e^{\symbfit{J}_{r_i}(0)}\) 只有一个 Jordan 块，其 Jordan 标准型为 \(\symbfit{J}_{r_i}(1)=\symbfit{I}_{r_i}+\symbfit{J}_{r_i}(0)\)，即存在非异阵 \(\symbfit{Q}_i\)，使得 \(\mathrm e^{\symbfit{J}_{r_i}(0)}=\symbfit{Q}_i(\symbfit{I}_{r_i}+\symbfit{J}_{r_i}(0))\symbfit{Q}_i^{-1}\ (1\le i\le k)\)。再对 Jordan 标准型 \(\symbfit{J}\) 进行证明。令 \(\symbfit{Q}=\operatorname{diag}\{\symbfit{Q}_1,\allowbreak \symbfit{Q}_2,\allowbreak \dots,\allowbreak \symbfit{Q}_k\}\)，则 \(\symbfit{Q}\) 为非异阵，满足
+\[
+ \mathrm e^{\symbfit{J}}=\operatorname{diag}\{\mathrm e^{\symbfit{J}_{r_1}(0)},\mathrm e^{\symbfit{J}_{r_2}(0)},\dots,\mathrm e^{\symbfit{J}_{r_k}(0)}\}=\symbfit{Q}(\symbfit{I}_n+\symbfit{J})\symbfit{Q}^{-1}.
+\]
+最后对一般的矩阵 \(\symbfit{A}\) 进行证明。由前两步可得
+\[
+\begin{aligned}
+ \mathrm e^{\symbfit{A}}&=\mathrm e^{\symbfit{P}\symbfit{J}\symbfit{P}^{-1}}=\symbfit{P}\mathrm e^{\symbfit{J}}\symbfit{P}^{-1}=\symbfit{P}\symbfit{Q}(\symbfit{I}_n+\symbfit{J})\symbfit{Q}^{-1}\symbfit{P}^{-1}\\
+ &=\symbfit{P}\symbfit{Q}(\symbfit{I}_n+\symbfit{P}^{-1}\symbfit{A}\symbfit{P})\symbfit{Q}^{-1}\symbfit{P}^{-1}=(\symbfit{P}\symbfit{Q}\symbfit{P}^{-1})(\symbfit{I}_n+\symbfit{A})(\symbfit{P}\symbfit{Q}\symbfit{P}^{-1})^{-1},
+\end{aligned}
+\]
+即 \(\mathrm e^{\symbfit{A}}\) 与 \(\symbfit{I}_n+\symbfit{A}\) 相似。
+
+\par\indent 证法 2\enspace 由 \(\symbfit{A}\) 是幂零矩阵可知，\(\symbfit{A}\) 的特征值全为零，从而 \(\symbfit{I}_n+\symbfit{A}\) 和 \(\mathrm e^{\symbfit{A}}=\symbfit{I}_n+\symbfit{A}+\cdots+\frac1{(n-1)!}\symbfit{A}^{n-1}\) 的特征值全为 1。容易验证 \(\mathrm r((\mathrm e^{\symbfit{A}}-\symbfit{I}_n)^k)=\mathrm r(\symbfit{A}^k)\ (k\ge1)\) 成立，故由\hyperref[ex:7.53]{例 7.53} 即得结论。 \(\mdlgwhtsquare\)
+
+% 原 PDF 417，原印 407。
+\ItemHeading{4. 采用 Jordan 块作为测试矩阵}
+
+在矩阵问题中，如果需要构造满足某种性质的矩阵，则可以采用 Jordan 块作为测试矩阵进行探索和讨论。比如在\hyperref[ex:7.72]{例 7.72} 中，为了构造 Jordan 块 \(\symbfit{J}_{r_i}(\lambda_i)\) 的 \(m\) 次方根，我们采用了 Jordan 块 \(\symbfit{J}_{r_i}(\mu_i)\) 作为测试矩阵，并最终得到了正确的答案。下面再来看两个典型的例题。
+
+\BookEntry{例 7.76}{ex:7.76}
+证明：存在 71 阶实方阵 \(\symbfit{A}\)，使得
+\[
+ \symbfit{A}^{70}+\symbfit{A}^{69}+\cdots+\symbfit{A}+\symbfit{I}_{71}
+ =\begin{pmatrix}2019&2018&\cdots&1949\\&2019&\ddots&\vdots\\&&\ddots&2018\\&&&2019\end{pmatrix}.
+\]
+\par\indent 证明\enspace 记 \(f(x)=x^{70}+x^{69}+\cdots+x+1\)，上述等式右边的矩阵为 \(\symbfit{B}\)。注意到 \(f(1)<2019\) 和 \(f(2)>2019\)，故由连续函数的性质可知，\(f(x)=2019\) 在开区间 \((1,\allowbreak 2)\) 中必有一实根 \(\lambda_0\)。将 Jordan 块 \(\symbfit{J}_{71}(\lambda_0)\) 代入 \(f(x)\) 中，经计算可得
+\[
+ f(\symbfit{J}_{71}(\lambda_0))=\begin{pmatrix}
+ f(\lambda_0)&f'(\lambda_0)&\cdots&*\\
+ &f(\lambda_0)&\ddots&\vdots\\
+ &&\ddots&f'(\lambda_0)\\
+ &&&f(\lambda_0)
+ \end{pmatrix},
+\]
+这是一个上三角矩阵，主对角元全为 \(f(\lambda_0)=2019\)，上次对角元全为 \(f'(\lambda_0)>0\)，从而 \(f(\symbfit{J}_{71}(\lambda_0))\) 的特征值全为 2019，其几何重数为 \(71-\mathrm r(f(\symbfit{J}_{71}(\lambda_0))-2019\symbfit{I}_{71})=1\)。因此，\(f(\symbfit{J}_{71}(\lambda_0))\) 的 Jordan 标准型中只有一个 Jordan 块 \(\symbfit{J}_{71}(2019)\)，即 \(f(\symbfit{J}_{71}(\lambda_0))\) 相似于 \(\symbfit{J}_{71}(2019)\)。另一方面，矩阵 \(\symbfit{B}\) 也是一个上三角矩阵，主对角元全为 2019，上次对角元全为 2018，从而 \(\symbfit{B}\) 的特征值全为 2019，其几何重数为 \(71-\mathrm r(\symbfit{B}-2019\symbfit{I}_{71})=1\)。因此，\(\symbfit{B}\) 的 Jordan 标准型中只有一个 Jordan 块 \(\symbfit{J}_{71}(2019)\)，即 \(\symbfit{B}\) 也相似于 \(\symbfit{J}_{71}(2019)\)。由于矩阵的相似在基域扩张下不改变（参考 [1] 的推论 7.3.4），故 \(f(\symbfit{J}_{71}(\lambda_0))\) 和 \(\symbfit{B}\) 在实数域上相似，即存在非异实矩阵 \(\symbfit{P}\)，使得 \(\symbfit{B}=\symbfit{P}^{-1}f(\symbfit{J}_{71}(\lambda_0))\symbfit{P}=f(\symbfit{P}^{-1}\symbfit{J}_{71}(\lambda_0)\symbfit{P})\)。令 \(\symbfit{A}=\symbfit{P}^{-1}\symbfit{J}_{71}(\lambda_0)\symbfit{P}\)，则 \(\symbfit{A}\) 是实矩阵，且满足 \(f(\symbfit{A})=\symbfit{B}\)。 \(\mdlgwhtsquare\)
+
+下面的例子采用了广义 Jordan 块（参考\hyperref[ex:7.96]{例 7.96}）作为测试矩阵。
+
+\BookEntry{例 7.77}{ex:7.77}
+设 \(a,\allowbreak b\) 都是实数，其中 \(b\ne0\)，证明：对任意的正整数 \(m\)，存在四阶实%
+% 原 PDF 418，原印 408。
+方阵 \(\symbfit{A}\)，使得
+\[
+ \symbfit{A}^m=\symbfit{B}=\begin{pmatrix}a&b&2&0\\-b&a&2&0\\0&0&a&b\\0&0&-b&a\end{pmatrix}.
+\]
+\par\indent 证明\enspace 显然，\(\symbfit{B}\) 的特征多项式 \(f(\lambda)=((\lambda-a)^2+b^2)^2\)。我们可用 3 种方法求出 \(\symbfit{B}\) 的 Jordan 标准型（参考 \S~7.6）。第一种方法是计算行列式因子：
+\[
+ \lambda \symbfit{I}_4-\symbfit{B}=\begin{pmatrix}\lambda-a&-b&-2&0\\b&\lambda-a&-2&0\\0&0&\lambda-a&-b\\0&0&b&\lambda-a\end{pmatrix},
+\]
+经计算可知
+\[
+\begin{gathered}
+ (\lambda \symbfit{I}_4-\symbfit{B})\begin{pmatrix}1&2&3\\1&2&4\end{pmatrix}=-b((\lambda-a)^2+b^2),\\
+ (\lambda \symbfit{I}_4-\symbfit{B})\begin{pmatrix}1&2&3\\2&3&4\end{pmatrix}=-2b(\lambda-a+b).
+\end{gathered}
+\]
+显然这两个三阶子式互素，故三阶行列式因子 \(\symbfit{D}_3(\lambda)=1\)，于是 \(\symbfit{B}\) 的行列式因子组和不变因子组均为 \(1,\allowbreak 1,\allowbreak 1,\allowbreak ((\lambda-a)^2+b^2)^2\)，从而初等因子组为 \((\lambda-a-b\mathrm i)^2,\allowbreak (\lambda-a+b\mathrm i)^2\)，因此 \(\symbfit{B}\) 的 Jordan 标准型 \(\symbfit{J}=\operatorname{diag}\{\symbfit{J}_2(a+b\mathrm i),\allowbreak \symbfit{J}_2(a-b\mathrm i)\}\)。第二种方法是计算极小多项式：由于 \(\symbfit{B}\) 是实方阵，故其极小多项式 \(m(\lambda)\) 是实系数多项式，又 \(m(\lambda)\) 整除 \(f(\lambda)\)，从而只能是 \(m(\lambda)=(\lambda-a)^2+b^2\) 或 \(m(\lambda)=((\lambda-a)^2+b^2)^2\)。通过简单的计算可知 \(\symbfit{B}\) 不适合多项式 \((\lambda-a)^2+b^2\)，于是 \(m(\lambda)=f(\lambda)=((\lambda-a)^2+b^2)^2\)，剩余的讨论同第一种方法。第三种方法是计算特征值的几何重数：\(\symbfit{B}\) 的全体特征值为 \(a+b\mathrm i\)（2 重），\(a-b\mathrm i\)（2 重），通过简单的计算可知 \(\mathrm r(\symbfit{B}-(a+b\mathrm i)\symbfit{I}_4)=3\) 以及 \(\mathrm r(\symbfit{B}-(a-b\mathrm i)\symbfit{I}_4)=3\)，于是 \(a\pm b\mathrm i\) 的几何重数都等于 1，从而分别只有一个二阶 Jordan 块，因此 \(\symbfit{B}\) 的 Jordan 标准型 \(\symbfit{J}=\operatorname{diag}\{\symbfit{J}_2(a+b\mathrm i),\allowbreak \symbfit{J}_2(a-b\mathrm i)\}\)。
+
+取 \(a+b\mathrm i\) 的 \(m\) 次方根 \(c+d\mathrm i\ (c,\allowbreak d\in\mathbb{R})\)，即满足 \((c+d\mathrm i)^m=a+b\mathrm i\)（取定一个即可）。构造实方阵（取法不唯一）：
+\[
+\begin{gathered}
+ \symbfit{C}=\begin{pmatrix}c&d&2&0\\-d&c&2&0\\0&0&c&d\\0&0&-d&c\end{pmatrix},\quad\text{或}\quad
+ \symbfit{C}=\begin{pmatrix}c&d&1&0\\-d&c&0&1\\0&0&c&d\\0&0&-d&c\end{pmatrix},\\
+ \text{或}\quad \symbfit{C}=\begin{pmatrix}c&d&0&0\\-d&c&1&0\\0&0&c&d\\0&0&-d&c\end{pmatrix}.
+\end{gathered}
+\]
+注意到 \(d\ne0\)，故由开始处完全类似的讨论可知，\(\symbfit{C}\) 的 Jordan 标准型为 \(\operatorname{diag}\{\symbfit{J}_2(c+d\mathrm i),\allowbreak \symbfit{J}_2(c-d\mathrm i)\}\)。由\hyperref[ex:7.54]{例 7.54} 可知，\(\symbfit{J}_2(c\pm d\mathrm i)^m\) 的 Jordan 标准型为 \(\symbfit{J}_2(a\pm b\mathrm i)\)，从而 \(\symbfit{C}^m\)%
+% 原 PDF 419，原印 409。至 §7.9 标题前。
+的 Jordan 标准型为 \(\operatorname{diag}\{\symbfit{J}_2(a+b\mathrm i),\allowbreak \symbfit{J}_2(a-b\mathrm i)\}\)，于是 \(\symbfit{B}\) 与 \(\symbfit{C}^m\) 有相同的 Jordan 标准型，故它们在复数域上相似。注意到 \(\symbfit{B}\) 与 \(\symbfit{C}^m\) 都是实矩阵，故由矩阵相似在基域扩张下的不变性（参考 [1] 的推论 7.3.4）可知，它们在实数域上也相似，即存在非异阵 \(\symbfit{P}\in \symbfit{M}_4(\mathbb{R})\)，使得 \(\symbfit{B}=\symbfit{P}^{-1}\symbfit{C}^m\symbfit{P}=(\symbfit{P}^{-1}\symbfit{C}\symbfit{P})^m\)。令 \(\symbfit{A}=\symbfit{P}^{-1}\symbfit{C}\symbfit{P}\)，则 \(\symbfit{A}\) 为实方阵，满足 \(\symbfit{A}^m=\symbfit{B}\)。 \(\mdlgwhtsquare\)
+

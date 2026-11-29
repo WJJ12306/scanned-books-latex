@@ -1,0 +1,78 @@
+\documentclass[10pt,UTF8,openany,twoside,fontset=fandol]{ctexbook}
+\usepackage[paperwidth=156.6mm,paperheight=225.2mm,inner=18.5mm,outer=12.5mm,
+  top=21.5mm,bottom=18mm,headheight=20pt,headsep=4mm]{geometry}
+\usepackage{amsmath,enumitem,fancyhdr,graphicx,needspace,unicode-math}
+\usepackage{arydshln}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\setCJKfamilyfont{bookkai}[AutoFakeBold=1.4]{FandolKai-Regular}
+\newcommand{\BookKai}{\CJKfamily{bookkai}}
+\usepackage[hidelinks]{hyperref}
+
+\ctexset{
+  chapter={name={第,章},number=\chinese{chapter},
+    format=\centering\BookKai\bfseries\zihao{3},aftername=\hspace{1.1em},
+    titleformat=\ziju{0.85},beforeskip=2mm,afterskip=17mm,pagestyle=empty},
+  section={name={\S\space,},number=\thechapter.\arabic{section},
+    format=\centering\large,numberformat=\bfseries,
+    aftername=\hspace{0.85em},titleformat=\ziju{0.55},
+    beforeskip=7mm,afterskip=3mm}
+}
+\numberwithin{equation}{section}
+\setlength{\parindent}{2em}
+\setlength{\jot}{3pt}
+\setlist[enumerate]{label=\arabic*.,leftmargin=3.05em,itemsep=5pt,topsep=0pt}
+\fancyhf{}
+\fancyhead[LE]{\small\thepage\enspace 高等代数学（第四版）}
+\fancyhead[RO]{\small\leftmark\enspace\thepage}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{%
+  \vbox{\hrule width\headwidth height .55pt\vskip .55pt\hrule width\headwidth height .3pt}}
+\pagestyle{fancy}
+\raggedbottom
+\renewcommand{\chaptermark}[1]{\markboth{第\chinese{chapter}章\enspace{\ziju{0.7}#1}}{}}
+
+\newcommand{\BookEntry}[2]{\par\indent\phantomsection\label{#2}\textbf{#1}\enspace\ignorespaces}
+\newcommand{\ExerciseHeading}[1]{%
+  \par\Needspace{5\baselineskip}\medskip\noindent\makebox[\linewidth][c]{\BookKai\bfseries 习\enspace 题\quad #1}%
+  \par\nobreak\medskip}
+\newcommand{\ReviewHeading}[1]{%
+  \par\Needspace{6\baselineskip}\bigskip\noindent\makebox[\linewidth][c]{\BookKai\bfseries 复\enspace 习\enspace 题\enspace #1}%
+  \par\nobreak\medskip}
+\newcommand{\TwoExercises}[2]{%
+  \par\smallskip\noindent
+  \makebox[.53\linewidth][l]{(1)\enspace\(\displaystyle #1\)}%
+  \makebox[.43\linewidth][l]{(2)\enspace\(\displaystyle #2\)}}
+
+\hypersetup{pdftitle={高等代数学（第四版）}}
+\newcommand{\SourcePage}[2]{%
+  \ifvmode\phantomsection\label{src:green:#1}%
+  \else\vadjust{\phantomsection\label{src:green:#1}}\fi}
+\newcommand{\BookProof}{\par\indent\textbf{证明}\enspace\ignorespaces}
+\newcommand{\BookSolution}{\par\indent\textbf{解}\enspace\ignorespaces}
+\newcommand{\BookNote}{\par\indent\textbf{注}\enspace\ignorespaces}
+\newcommand{\qedbook}{\ensuremath{\mdlgwhtsquare}}
+\newcommand{\BookA}{\symbfit{A}}
+\newcommand{\BookB}{\symbfit{B}}
+\newcommand{\BookD}[1]{\begin{vmatrix}#1\end{vmatrix}}
+
+\newcommand{\ExercisePair}[4]{%
+  \par\smallskip\noindent
+  \makebox[.53\linewidth][l]{(#1)\enspace\(\displaystyle #2\)}%
+  \makebox[.43\linewidth][l]{(#3)\enspace\(\displaystyle #4\)}}
+\newcommand{\BookStarSection}[1]{%
+  \ctexset{section/name={\textnormal{*}\enspace\S\space,}}%
+  \section{#1}%
+  \ctexset{section/name={\S\space,}}}
+\newcommand{\BookReading}[1]{%
+  \par\bigskip\phantomsection
+  \pdfbookmark[1]{#1}{reading.\thechapter}%
+  \noindent\makebox[\linewidth][c]{\BookKai\bfseries\Large\ziju{0.8}#1}%
+  \par\nobreak\bigskip}
+\newcommand{\MinorIJ}{\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}}
+\newcommand{\MinorInitial}{\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix}}
+\newcommand{\JPair}[2]{\begin{pmatrix}2&3\\#1&#2\end{pmatrix}}
+
+\newcommand{\iddots}{\mathinner{\reflectbox{\(\ddots\)}}}
+
+\usepackage{tikz,multicol}

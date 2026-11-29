@@ -1,0 +1,174 @@
+\section{纯量积}\label{sec:green:10.3}
+\SourcePage{469-10-03}{453}
+\BookEntry{定义 10.3.1}{def:10.3.1} 设 $g$ 是 $V\times V\to\mathbb K$ 的双线性函数，则称 $g$ 是 $V$ 上的纯量积或数量积。若
+\[
+ g(x,y)=g(y,x)
+\]
+对一切 $x,y\in V$ 成立，则称 $g$ 是 $V$ 上的对称型。若
+\[
+ g(x,y)=-g(y,x)
+\]
+对一切 $x,y\in V$ 成立，则称 $g$ 是 $V$ 上的交错型。
+
+\SourcePage{470}{454}
+交错型又称为反对称型。交错型的另一等价说法是，对 $V$ 中任一元素 $x$，
+\[g(x,x)=0.\]
+事实上，由 $g(x,x)=-g(x,x)$ 可推出 $g(x,x)=0$。另一方面，若 $g(x,x)=0$ 对一切 $x$ 成立，则 $g(x+y,\allowbreak x+y)=0$，由此即可推出 $g(x,y)=-g(y,x)$。
+
+$V$ 上的纯量积也可用矩阵来表示，但是与一般的双线性型的矩阵表示有一点区别。我们只取 $V$ 的一组基而不是取两组基。因此若 $\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组基，则 $g$ 的表示矩阵为
+\[
+ A=(g(e_i,e_j)).
+\]
+若
+\[
+ x=\sum_{i=1}^n a_i e_i,\quad y=\sum_{i=1}^n b_i e_i,
+\]
+则
+\begin{equation}\label{eq:10.3.1}
+ g(x,y)=(a_1,a_2,\cdots,a_n)A(b_1,b_2,\cdots,b_n)'.
+\end{equation}
+设 $\{v_i\}$ 是 $V$ 的另一组基，$B$ 是 $g$ 在 $\{v_i\}$ 下的表示矩阵，若从 $\{e_i\}$ 到 $\{v_i\}$ 的过渡矩阵为 $C$，则
+\[
+ B=C'AC.
+\]
+这就是说纯量积 $g$ 在不同基下的表示矩阵是合同的。
+
+显然，对称型的表示矩阵是对称阵，反对称型的表示矩阵是反对称阵。反过来，在取定 $V$ 的一组基后，若给定一个对称阵（反对称阵），则 \eqref{eq:10.3.1} 式定义了 $V$ 上的一个对称型（反对称型）。
+
+设 $g$ 是 $V$ 上的纯量积，$x,y$ 是 $V$ 中两个向量。若 $g(x,y)=0$，则称 $x$ 左垂直于 $y$ 或 $y$ 右垂直于 $x$，记为 $x\perp y$。当 $g$ 是对称型或交错型时，$x\perp y$ 等价于 $y\perp x$，这时称 $x$ 与 $y$ 正交。反过来，如果 $g$ 有下列性质：由 $x\perp y$ 总可推出 $y\perp x$，那么 $g$ 是否必为对称型或交错型呢？下面的定理将给予肯定的回答。
+
+\BookEntry{定理 10.3.1}{thm:10.3.1} 设 $g$ 是 $V$ 上的纯量积，则在 $V$ 中 $x\perp y$ 等价于 $y\perp x$ 的充分必要条件是 $g$ 为对称型或交错型。
+
+\BookProof 只需证明必要性。设 $x,y,z\in V$，令
+\[
+ w=g(x,y)z-g(x,z)y,
+\]
+
+\SourcePage{471}{455}
+则
+\[
+\begin{aligned}
+ g(x,w)&=g(x,g(x,y)z-g(x,z)y)\\
+ &=g(x,y)g(x,z)-g(x,z)g(x,y)\\
+ &=0,\\[3pt]
+ g(w,x)&=g(g(x,y)z-g(x,z)y,x)\\
+ &=g(x,y)g(z,x)-g(x,z)g(y,x).
+\end{aligned}
+\]
+由于从 $x\perp w$ 可推出 $w\perp x$，故
+\begin{equation}\label{eq:10.3.2}
+ g(x,y)g(z,x)=g(y,x)g(x,z)
+\end{equation}
+对任意的 $x,y,z\in V$ 均成立。令 $x=y$ 得
+\begin{equation}\label{eq:10.3.3}
+ g(x,x)(g(x,z)-g(z,x))=0.
+\end{equation}
+因此或者 $g(x,x)=0$ 或者 $g(x,z)=g(z,x)$。若 $g(x,x)=0$ 对一切 $x\in V$ 成立，则 $g$ 是交错型。我们的目的是要证明 \eqref{eq:10.3.3} 式或者对所有的 $x$ 有 $g(x,x)=0$，或者对所有的 $x,z$ 有 $g(x,z)=g(z,x)$。假设不然，则存在 $u,v,w\in V$，使 $g(u,v)\ne g(v,u)$，$g(w,w)\ne0$。由 \eqref{eq:10.3.3} 式知道，$g(u,u)=g(v,v)=0$，并且
+\[
+ g(w,u)=g(u,w),\quad g(w,v)=g(v,w).
+\]
+因为 $g(u,v)\ne g(v,u)$，由 \eqref{eq:10.3.2} 式知道 $g(u,w)=g(w,u)=0$ 以及 $g(v,w)=g(w,v)=0$，于是
+\[
+ g(u,w+v)=g(u,v)\ne g(v,u)=g(w+v,u).
+\]
+由 \eqref{eq:10.3.3} 式得 $g(w+v,w+v)=0$，但是
+\[
+ g(w+v,w+v)=g(w,w)+g(v,v)+g(w,v)+g(v,w)=g(w,w)\ne0,
+\]
+这就出现了矛盾。\qedbook
+
+\BookEntry{推论 10.3.1}{cor:10.3.1} 若 $g$ 是 $V$ 上的对称型或交错型，$U$ 是 $V$ 的子空间，记
+\[
+\begin{aligned}
+ U^{\perp l}&=\{x\in V\mid g(x,U)=0\},\\
+ U^{\perp r}&=\{x\in V\mid g(U,x)=0\},
+\end{aligned}
+\]
+则 $U^{\perp l}=U^{\perp r}$。特别地，$g$ 的左根子空间等于右根子空间。
+
+\SourcePage{472}{456}
+\BookNote 这时记 $U^\perp=U^{\perp l}=U^{\perp r}$，称为 $U$ 的正交补空间。$g$ 的左右根子空间重合，称为 $g$ 的根子空间。
+
+需要注意的是，这里的正交补概念比内积空间中的正交补概念更一般。因为实线性空间 $V$ 上的内积显然是一种纯量积，而内积空间中正交向量的有关性质在这里不一定成立。比如在内积空间中，子空间与其正交补之交必是零空间。但即使在非退化纯量积的情形，子空间 $U$ 与其正交补 $U^\perp$ 之交未必为零。
+
+例如，设 $V$ 是二维实线性空间，$e_1,e_2$ 是 $V$ 的一组基，$g$ 为由矩阵
+\[
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}
+\]
+定义的纯量积，显然 $g$ 是非退化的对称型。令 $u=e_1+e_2$，则 $g(u,u)=0$，$u\perp u$！若记 $U$ 为 $u$ 生成的子空间，则有 $U\perp U$。
+
+\BookEntry{定理 10.3.2}{thm:10.3.2} 设 $g$ 是 $n$ 维线性空间 $V$ 上的对称型（交错型），$U$ 是 $V$ 的子空间，则 $U\cap U^\perp=0$ 的充分必要条件是 $g$ 限制在 $U$ 上是 $U$ 的一个非退化的纯量积。这时有直和分解：
+\[
+ V=U\oplus U^\perp.
+\]
+
+\BookProof 设 $U\cap U^\perp=0$，若 $g$ 限制在 $U$ 上退化，则存在 $U$ 中非零向量 $u$，使得 $g(u,U)=0$，从而 $u\in U\cap U^\perp$，推出矛盾。反之，设 $g$ 限制在 $U$ 上非退化，任取 $u\in U\cap U^\perp$，则 $g(u,U)=0$，从而 $u=0$，这表明 $U\cap U^\perp=0$。
+
+对于第二个结论，我们先证明若 $g$ 限制在 $U$ 上非退化，则
+\[
+ \dim U+\dim U^\perp=n.
+\]
+对任意的 $v\in V$，$g(v,-)$ 限制在 $U$ 上是 $U$ 上的线性函数。作线性映射
+\[
+ \varphi:V\to U^*,\quad \varphi(v)=g(v,-),
+\]
+则 $\operatorname{Ker}\varphi=U^\perp$。因为 $g$ 限制在 $U$ 上非退化，故限制映射 $\varphi|_U:U\to U^*$ 是单映射，又 $\dim U=\dim U^*$，从而 $\varphi|_U:U\to U^*$ 是同构。因此对任意的 $f\in U^*$，存在 $u\in U$，使 $f=g(u,-)$，于是 $\varphi$ 是满映射。最后，由线性映射的维数公式即得 $\dim U+\dim U^\perp=n$，又因为 $U\cap U^\perp=0$，所以 $V=U\oplus U^\perp$。\qedbook
+
+\BookNote 当 $g$ 非退化时，有 $(U^\perp)^\perp=U$，故由定理 10.3.2 知，此时 $g$ 限制在 $U$ 上非退化当且仅当 $g$ 限制在 $U^\perp$ 上也非退化。
+
+\SourcePage{473}{457}
+\BookEntry{定理 10.3.3}{thm:10.3.3} 设 $g$ 与 $h$ 是 $V$ 上的两个非退化的纯量积，则存在 $V$ 上唯一的非异线性变换 $\varphi$，使
+\[
+ h(x,y)=g(\varphi(x),y)
+\]
+对一切 $x,y\in V$ 成立。
+
+\BookProof 我们用矩阵方法来证明这一结论。取 $V$ 的一组基 $\{e_1,e_2,\cdots,e_n\}$，设 $A=(h(e_i,e_j))$，$B=(g(e_i,e_j))$，
+\[
+ x=\sum_{i=1}^na_i e_i,\quad y=\sum_{i=1}^nb_i e_i,
+\]
+则
+\[
+\begin{aligned}
+ h(x,y)&=(a_1,a_2,\cdots,a_n)A(b_1,b_2,\cdots,b_n)',\\
+ g(x,y)&=(a_1,a_2,\cdots,a_n)B(b_1,b_2,\cdots,b_n)'.
+\end{aligned}
+\]
+设 $\varphi$ 在给定基下的表示矩阵为 $C$，满足 $C'=AB^{-1}$，则 $\varphi(x)$ 的坐标向量为
+\[ C(a_1,a_2,\cdots,a_n)', \]
+于是
+\[
+\begin{aligned}
+ g(\varphi(x),y)&=(a_1,a_2,\cdots,a_n)C'B(b_1,b_2,\cdots,b_n)'\\
+ &=(a_1,a_2,\cdots,a_n)A(b_1,b_2,\cdots,b_n)'\\
+ &=h(x,y).
+\end{aligned}
+\]
+唯一性的证明留给读者完成。\qedbook
+
+\ExerciseHeading{10.3}
+\begin{enumerate}
+\item 设 $g$ 是 $V$ 上的纯量积（不一定非退化），$\varphi$ 是 $V$ 上的线性变换。设 $\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组基，$g$ 在这组基下的表示矩阵为 $A=(g(e_i,e_j))$，$\varphi$ 在这组基下的表示矩阵为 $B$。求证：$g(\varphi(x),y)$ 是 $V$ 上的纯量积且它在这组基下的表示矩阵为 $B'A$。
+\item 设 $g$ 与 $h$ 是 $V$ 上秩相同的纯量积，求证：必存在 $V$ 上的非异线性变换 $\varphi$ 和 $\psi$，使
+\[
+ h(x,y)=g(\varphi(x),\psi(y))
+\]
+对一切 $x,y\in V$ 成立。
+\item 求证：$V$ 上任一纯量积均可表示为一个对称型与一个交错型之和。
+
+\SourcePage{474}{458}
+\item 设 $W=U\oplus V$，$g$ 及 $h$ 分别是 $U$ 及 $V$ 上的纯量积。现定义 $W$ 上的纯量积 $q$ 如下：
+\[
+ q(x+y,u+v)=g(x,u)+h(y,v),
+\]
+其中 $x,u\in U$，$y,v\in V$。求证：
+
+(1) 若 $g,h$ 非退化，则 $q$ 也非退化；
+
+(2) 若 $g,h$ 为对称型（交错型），则 $q$ 也为对称型（交错型）；
+
+(3) 若 $\{e_i\}_{i=1,\cdots,m}$，$\{v_i\}_{i=1,\cdots,n}$ 分别是 $U,V$ 的一组基且 $g,h$ 在这两组基下的表示矩阵分别为 $A,B$，则 $q$ 在 $W$ 的基 $\{e_i\}\cup\{v_i\}$ 下的表示矩阵为
+\[
+ \begin{pmatrix}A&O\\O&B\end{pmatrix}.
+\]
+\end{enumerate}

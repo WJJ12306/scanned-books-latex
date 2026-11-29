@@ -1,0 +1,207 @@
+%% 来源：PDF 213 / 原印 203
+\section{线性映射与矩阵}
+线性映射与矩阵的关系是这一章的核心。线性映射是一个几何概念，矩阵是一个代数概念，它们之间的关系需要掌握以下几点：
+
+(1) 记数域 \(\mathbb{F}\) 上 \(n\) 维向量空间 \(V\) 到 \(m\) 维向量空间 \(U\) 的线性映射全体为 \(\mathcal{L}(V,U)\)，\(\mathbb{F}\) 上 \(m\times n\) 矩阵全体为 \(M_{m\times n}(\mathbb{F})\)。各自取定 \(V\) 和 \(U\) 的一组基，设 \(\varphi\in\mathcal{L}(V,U)\) 在给定基下的表示矩阵为 \(\symbfit{A}\)，则 \(\varphi\mapsto\symbfit{A}\) 定义了从 \(\mathcal{L}(V,U)\) 到 \(M_{m\times n}(\mathbb{F})\) 的一一对应，这个对应还是一个线性同构。若 \(m=n\)，则在这个对应下，线性同构（可逆线性映射）对应于可逆矩阵。特别地，若 \(V=U\)，上述对应还定义了一个代数同构，即除了保持加法与数乘外，还保持乘法。因此，两个向量空间之间线性映射的运算完全可以归结为矩阵的运算。
+
+(2) 设线性映射 \(\varphi\) 在给定基下的表示矩阵为 \(\symbfit{A}\)，则 \(\operatorname{Ker}\varphi\) 和齐次线性方程组 \(\symbfit{A}\symbfit{x}=\symbf{0}\) 的解空间同构，\(\operatorname{Im}\varphi\) 和 \(\symbfit{A}\) 的全体列向量张成的向量空间同构。这两点由\hyperref[ex:4.20]{例 4.20} 的结论即得。
+
+\BookEntry{例 4.20}{ex:4.20}
+设 \(\varphi\) 是数域 \(\mathbb{F}\) 上 \(n\) 维线性空间 \(V\) 到 \(m\) 维线性空间 \(U\) 的线性映射。令 \(\mathbb{F}^n\) 和 \(\mathbb{F}^m\) 分别是 \(\mathbb{F}\) 上 \(n\) 维和 \(m\) 维列向量空间。又设 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 和
+%% 来源：PDF 214 / 原印 204
+\(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_m\) 分别是 \(V\) 和 \(U\) 的基，\(\varphi\) 在给定基下的表示矩阵为 \(\symbfit{A}\)。记 \(\eta_1:V\to\mathbb{F}^n\) 为 \(V\) 中向量映射到它在基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 下的坐标向量的线性同构，\(\eta_2:U\to\mathbb{F}^m\) 为 \(U\) 中向量映射到它在基 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_m\) 下的坐标向量的线性同构，\(\symbfit{A}:\mathbb{F}^n\to\mathbb{F}^m\) 为矩阵乘法诱导的线性映射，即 \(\symbfit{A}(\symbfit{\alpha})=\symbfit{A}\symbfit{\alpha}\)。求证：\(\eta_2\varphi=\symbfit{A}\eta_1\)，即下列图交换，并且 \(\eta_1:\operatorname{Ker}\varphi\to\operatorname{Ker}\symbfit{A},\allowbreak \ \eta_2:\operatorname{Im}\varphi\to\operatorname{Im}\symbfit{A}\) 都是线性同构。
+\[
+\begin{array}{@{}c@{}c@{}c@{}}
+V & \xrightarrow{\ \varphi\ } & U\\
+\llap{\(\scriptstyle\eta_1\)\kern2pt}\Big\downarrow && \Big\downarrow\rlap{\kern2pt\(\scriptstyle\eta_2\)}\\
+\mathbb{F}^n & \xrightarrow{\ \symbfit{A}\ } & \mathbb{F}^m
+\end{array}
+\]
+证明\quad 请参考教材 [1] 中定理 4.3.1 和定理 4.4.1 的证明。\(\mdlgwhtsquare\)
+
+线性映射和矩阵的上述关系建立了代数语言和几何语言相互转换的桥梁。有了这座桥梁，我们可以把几何问题转化成代数问题来考虑，并用代数的方法加以解决；反过来也可以把代数问题转化成几何问题来考虑，并用几何的方法加以解决。事实上，代数方法和几何方法之间并不存在孰优孰劣的问题，只不过对于各类问题，有时用代数方法处理更简洁，有时用几何方法解决更方便而已。这就好像人的左右手，它们都是不可或缺的，只是各有各的用途而已。因此从某种意义上说，掌握了代数语言与几何语言之间的转换，并能熟练地运用代数方法或几何方法去解决问题，就是掌握了高等代数的核心。
+
+例如在 § 3.4 中，通过抽象的线性空间和具体的列向量空间之间的线性同构，我们可将几何问题代数化，并用矩阵的方法加以解决。在下面以及后面的章节中，我们将会陆续给出若干例题的代数与几何两种解法，这些不仅反映了代数与几何之间转换的重要性，而且揭示了蕴含在问题之中的代数与几何的背景及其意义。
+
+\BookEntry{例 4.21}{ex:4.21}
+设 \(\varphi\) 是线性空间 \(V\) 到 \(U\) 的线性映射，\(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 和 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 是 \(V\) 的两组基，\(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 的过渡矩阵为 \(\symbfit{P}\)。\(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_m\}\) 和 \(\{\symbfit{h}_1,\allowbreak \symbfit{h}_2,\allowbreak \cdots,\allowbreak \symbfit{h}_m\}\) 是 \(U\) 的两组基，\(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_m\}\) 到 \(\{\symbfit{h}_1,\allowbreak \symbfit{h}_2,\allowbreak \cdots,\allowbreak \symbfit{h}_m\}\) 的过渡矩阵为 \(\symbfit{Q}\)。又设 \(\varphi\) 在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 和基 \(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_m\}\) 下的表示矩阵为 \(\symbfit{A}\)，在基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 和基 \(\{\symbfit{h}_1,\allowbreak \symbfit{h}_2,\allowbreak \cdots,\allowbreak \symbfit{h}_m\}\) 下的表示矩阵为 \(\symbfit{B}\)。求证：\(\symbfit{B}=\symbfit{Q}^{-1}\symbfit{A}\symbfit{P}\)。
+
+证明\quad 任取 \(\symbfit{v}\in V\)，设它在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 下的坐标向量为 \((x_1,x_2,\cdots,x_n)'\)，则它在基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 下的坐标向量为 \(\symbfit{P}^{-1}(x_1,\allowbreak x_2,\allowbreak \cdots,\allowbreak x_n)'\)。\(\varphi(\symbfit{v})\) 在基 \(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_m\}\) 下的坐标向量为 \(\symbfit{A}(x_1,\allowbreak x_2,\allowbreak \cdots,\allowbreak x_n)'\)，在基 \(\{\symbfit{h}_1,\allowbreak \symbfit{h}_2,\allowbreak \cdots,\allowbreak \symbfit{h}_m\}\) 下的坐标向量为 
+\[
+\symbfit{B}\symbfit{P}^{-1}(x_1,x_2,\cdots,x_n)'.
+\]
+由于从 \(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_m\}\) 到 \(\{\symbfit{h}_1,\allowbreak \symbfit{h}_2,\allowbreak \cdots,\allowbreak \symbfit{h}_m\}\) 的过渡矩阵
+%% 来源：PDF 215 / 原印 205
+为 \(\symbfit{Q}\)，故 
+\[
+\symbfit{A}(x_1,x_2,\cdots,x_n)'=\symbfit{Q}\symbfit{B}\symbfit{P}^{-1}(x_1,x_2,\cdots,x_n)'.
+\]
+因为 \((x_1,x_2,\cdots,x_n)'\) 是任意的，故 \(\symbfit{A}=\symbfit{Q}\symbfit{B}\symbfit{P}^{-1}\)，即 \(\symbfit{B}=\symbfit{Q}^{-1}\symbfit{A}\symbfit{P}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.22}{ex:4.22}
+设 \(\varphi\) 是有限维线性空间 \(V\) 到 \(U\) 的线性映射，求证：必存在 \(V\) 和 \(U\) 的两组基，使线性映射 \(\varphi\) 在两组基下的表示矩阵为 \(\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)。
+
+证明\quad 设 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 是 \(V\) 的一组基，\(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_m\}\) 是 \(U\) 的一组基，\(\varphi\) 在这两组基下的表示矩阵为 \(\symbfit{A}\)。由相抵标准型理论可知，存在 \(m\) 阶非异阵 \(\symbfit{Q}\)，\(n\) 阶非异阵 \(\symbfit{P}\)，使得 \(\symbfit{Q}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)。设 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 是 \(V\) 的一组新基，使得从 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 的过渡矩阵为 \(\symbfit{P}\)；设 \(\{\symbfit{h}_1,\allowbreak \symbfit{h}_2,\allowbreak \cdots,\allowbreak \symbfit{h}_m\}\) 是 \(U\) 的一组新基，使得从 \(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_m\}\) 到 \(\{\symbfit{h}_1,\allowbreak \symbfit{h}_2,\allowbreak \cdots,\allowbreak \symbfit{h}_m\}\) 的过渡矩阵为 \(\symbfit{Q}\)，则由\hyperref[ex:4.21]{例 4.21} 可知，\(\varphi\) 在两组新基下的表示矩阵为 \(\symbfit{Q}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)。\(\mdlgwhtsquare\)
+
+注\quad 利用例 4.22 可以得到 \(\operatorname{Ker}\varphi=L(\symbfit{f}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{f}_n)\)，\(\operatorname{Im}\varphi=L(\symbfit{h}_1,\allowbreak \cdots,\allowbreak \symbfit{h}_r)\)，由此即得线性映射的维数公式。下面的\hyperref[ex:4.23]{例 4.23} 给出了线性映射维数公式的第三种证明。
+
+\BookEntry{例 4.23}{ex:4.23}
+设 \(\varphi:V\to U\) 为线性映射，求证：\(\dim\operatorname{Ker}\varphi+\dim\operatorname{Im}\varphi=\dim V\)。
+
+证明\quad 设 \(\dim V=n,\allowbreak \ \dim\operatorname{Ker}\varphi=k\)，我们只要证明 \(\dim\operatorname{Im}\varphi=n-k\) 即可。取 \(\operatorname{Ker}\varphi\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_k\)，并将其扩张为 \(V\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_k,\allowbreak \symbfit{e}_{k+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\)。任取 \(\symbfit{\alpha}\in V\)，设 \(\symbfit{\alpha}=c_1\symbfit{e}_1+\cdots+c_k\symbfit{e}_k+c_{k+1}\symbfit{e}_{k+1}+\cdots+c_n\symbfit{e}_n\)，则 \(\varphi(\symbfit{\alpha})=c_{k+1}\varphi(\symbfit{e}_{k+1})+\cdots+c_n\varphi(\symbfit{e}_n)\)，即 \(\operatorname{Im}\varphi\) 中任一向量都是 \(\varphi(\symbfit{e}_{k+1}),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_n)\) 的线性组合。下证 \(\varphi(\symbfit{e}_{k+1}),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_n)\) 线性无关。设 \(\lambda_{k+1}\varphi(\symbfit{e}_{k+1})+\cdots+\lambda_n\varphi(\symbfit{e}_n)=\symbf{0}\)，则 \(\varphi(\lambda_{k+1}\symbfit{e}_{k+1}+\cdots+\lambda_n\symbfit{e}_n)=\symbf{0}\)，即 \(\lambda_{k+1}\symbfit{e}_{k+1}+\cdots+\lambda_n\symbfit{e}_n\in\operatorname{Ker}\varphi\)，故可设 \(\lambda_{k+1}\symbfit{e}_{k+1}+\cdots+\lambda_n\symbfit{e}_n=\lambda_1\symbfit{e}_1+\cdots+\lambda_k\symbfit{e}_k\)，再由 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_k,\allowbreak \symbfit{e}_{k+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 线性无关可知 \(\lambda_1=\cdots=\lambda_k=\lambda_{k+1}=\cdots=\lambda_n=0\)。因此 \(\varphi(\symbfit{e}_{k+1}),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_n)\) 是 \(\operatorname{Im}\varphi\) 的一组基，从而 \(\dim\operatorname{Im}\varphi=n-k\)，结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.24}{ex:4.24}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 到 \(m\) 维线性空间 \(U\) 的线性映射，\(\varphi\) 在给定基下的表示矩阵为 \(\symbfit{A}\)。求证：\(\varphi\) 是满映射的充要条件是 \(\mathrm{r}(\symbfit{A})=m\)，\(\varphi\) 是单映射的充要条件是 \(\mathrm{r}(\symbfit{A})=n\)。
+
+证明\quad 注意到 \(\dim\operatorname{Im}\varphi=\mathrm{r}(\symbfit{A})\)，并且 \(\varphi\) 是满映射的充要条件是 \(\operatorname{Im}\varphi=U\)，这也等价于 \(\dim\operatorname{Im}\varphi=\dim U=m\)，故第一个结论成立。
+
+注意到 \(\dim\operatorname{Ker}\varphi=n-\mathrm{r}(\symbfit{A})\)，并且 \(\varphi\) 是单映射的充要条件是 \(\operatorname{Ker}\varphi=0\)，这也等价于 \(\dim\operatorname{Ker}\varphi=0\)，故第二个结论成立。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 216 / 原印 206
+\BookEntry{例 4.3}{ex:4.3-algebra}
+设 \(\varphi\) 是有限维线性空间 \(V\) 到 \(U\) 的线性映射，求证：必存在 \(U\) 到 \(V\) 的线性映射 \(\psi\)，使得 \(\varphi\psi\varphi=\varphi\)。
+
+证法 2（代数方法）\quad 取定 \(V\) 和 \(U\) 的两组基，设 \(\varphi\) 在这两组基下的表示矩阵为 \(m\times n\) 矩阵 \(\symbfit{A}\)，则由\hyperref[ex:3.93]{例 3.93} 可知，存在 \(n\times m\) 矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}\symbfit{A}=\symbfit{A}\)。由矩阵 \(\symbfit{B}\) 可定义从 \(U\) 到 \(V\) 的线性映射 \(\psi\)，它适合 \(\varphi\psi\varphi=\varphi\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.5}{ex:4.5-algebra}
+设 \(V,U\) 是 \(\mathbb{F}\) 上的有限维线性空间，\(\varphi\) 是 \(V\) 到 \(U\) 的线性映射，求证：
+
+(1) \(\varphi\) 是单映射的充要条件是存在 \(U\) 到 \(V\) 的线性映射 \(\psi\)，使 \(\psi\varphi=\mathbf{Id}_V\)，这里 \(\mathbf{Id}_V\) 表示 \(V\) 上的恒等映射；
+
+(2) \(\varphi\) 是满映射的充要条件是存在 \(U\) 到 \(V\) 的线性映射 \(\eta\)，使 \(\varphi\eta=\mathbf{Id}_U\)，这里 \(\mathbf{Id}_U\) 表示 \(U\) 上的恒等映射。
+
+证法 2（代数方法）\quad 充分性同证法 1，现只证必要性。取定 \(V\) 和 \(U\) 的两组基，设 \(\varphi\) 在这两组基下的表示矩阵为 \(m\times n\) 矩阵 \(\symbfit{A}\)。
+
+(1) 若 \(\varphi\) 是单映射，则由\hyperref[ex:4.24]{例 4.24} 可知 \(\symbfit{A}\) 是列满秩矩阵。再由\hyperref[ex:3.91]{例 3.91} (1) 可知，存在 \(n\times m\) 矩阵 \(\symbfit{B}\)，使得 \(\symbfit{B}\symbfit{A}=\symbfit{I}_n\)。由矩阵 \(\symbfit{B}\) 可定义从 \(U\) 到 \(V\) 的线性映射 \(\psi\)，它适合 \(\psi\varphi=\mathbf{Id}_V\)。
+
+(2) 若 \(\varphi\) 是满映射，则由\hyperref[ex:4.24]{例 4.24} 可知 \(\symbfit{A}\) 是行满秩矩阵。再由\hyperref[ex:3.91]{例 3.91} (2) 可知，存在 \(n\times m\) 矩阵 \(\symbfit{C}\)，使得 \(\symbfit{A}\symbfit{C}=\symbfit{I}_m\)。由矩阵 \(\symbfit{C}\) 可定义从 \(U\) 到 \(V\) 的线性映射 \(\eta\)，它适合 \(\varphi\eta=\mathbf{Id}_U\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.25}{ex:4.25}
+设 \(\varphi:V\to U\) 为线性映射且 \(\varphi\) 的秩为 \(r\)，证明：存在 \(r\) 个秩为 \(1\) 的线性映射 \(\varphi_i:V\to U\ (1\le i\le r)\)，使得 \(\varphi=\varphi_1+\cdots+\varphi_r\)。
+
+证明\quad 取定 \(V\) 和 \(U\) 的两组基，设 \(\varphi\) 在这两组基下的表示矩阵为 \(\symbfit{A}\)，则 \(\mathrm{r}(\symbfit{A})=\mathrm{r}(\varphi)=r\)。由\hyperref[ex:3.89]{例 3.89} 可知，存在 \(r\) 个秩为 \(1\) 的矩阵 \(\symbfit{A}_i\ (1\le i\le r)\)，使得 \(\symbfit{A}=\symbfit{A}_1+\cdots+\symbfit{A}_r\)。由于线性映射和表示矩阵之间一一对应，故存在映射 \(\varphi_i:V\to U\ (1\le i\le r)\)，使得 \(\varphi=\varphi_1+\cdots+\varphi_r\)，且 \(\mathrm{r}(\varphi_i)=\mathrm{r}(\symbfit{A}_i)=1\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.26}{ex:4.26}
+设 \(\varphi\) 是线性空间 \(V\) 上的线性变换，若它在 \(V\) 的任一组基下的表示矩阵都相同，求证：\(\varphi\) 是纯量变换，即存在常数 \(k\)，使得 \(\varphi(\symbfit{\alpha})=k\symbfit{\alpha}\) 对一切 \(\symbfit{\alpha}\in V\) 都成立。
+
+证明\quad 取定 \(V\) 的一组基，设 \(\varphi\) 在这组基下的表示矩阵是 \(\symbfit{A}\)。由已知条件可知，对任意一个同阶可逆矩阵 \(\symbfit{P}\)，\(\symbfit{A}=\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)，即 \(\symbfit{P}\symbfit{A}=\symbfit{A}\symbfit{P}\)。因此矩阵 \(\symbfit{A}\) 和任意一个可逆矩阵乘法可交换，于是 \(\symbfit{A}=k\symbfit{I}_n\)，由此即知 \(\varphi\) 是纯量变换。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 217 / 原印 207
+在上面四题中，我们将线性映射的问题转化为矩阵问题来处理。反之，我们也可将矩阵问题转化为线性映射（线性变换）问题来处理。设 \(\symbfit{A}\) 是数域 \(\mathbb{F}\) 上的 \(m\times n\) 矩阵，定义列向量空间 \(\mathbb{F}^n\) 到 \(\mathbb{F}^m\) 的线性映射：\(\varphi(\symbfit{\alpha})=\symbfit{A}\symbfit{\alpha}\)，容易验证在 \(\mathbb{F}^n\) 和 \(\mathbb{F}^m\) 的标准单位列向量构成的基下，\(\varphi\) 的表示矩阵就是 \(\symbfit{A}\)。同理，若 \(\symbfit{A}\) 是 \(\mathbb{F}\) 上的 \(n\) 阶矩阵，定义 \(\mathbb{F}^n\) 上的线性变换：\(\varphi(\symbfit{\alpha})=\symbfit{A}\symbfit{\alpha}\)，容易验证在 \(\mathbb{F}^n\) 的标准单位列向量构成的基下，\(\varphi\) 的表示矩阵就是 \(\symbfit{A}\)。因此，我们有时就把这个线性映射（线性变换）写为 \(\symbfit{A}\)。上述把代数问题转化成几何问题的语言表述，在后面的章节中一直会用到。某些矩阵问题采用这种方式转化为线性映射（线性变换）问题后，往往变得比较容易解决或者可以充分利用几何直观去得到解题思路。下面是两个典型的例子。
+
+\BookEntry{例 4.27}{ex:4.27}
+设 \(\symbfit{A},\symbfit{B}\) 都是数域 \(\mathbb{F}\) 上的 \(m\times n\) 矩阵，求证：方程组 \(\symbfit{A}\symbfit{x}=\symbf{0},\allowbreak \ \symbfit{B}\symbfit{x}=\symbf{0}\) 同解的充要条件是存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{B}=\symbfit{P}\symbfit{A}\)。
+
+证明\quad 因为 \(\symbfit{P}\) 是可逆矩阵，充分性是显然的。现通过两种方法来证明必要性。
+
+代数方法\quad 由条件可得方程组 \(\symbfit{A}\symbfit{x}=\symbf{0},\allowbreak \ \symbfit{B}\symbfit{x}=\symbf{0},\allowbreak \ \begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}\symbfit{x}=\symbf{0}\) 都同解，从而有
+\[
+\mathrm{r}(\symbfit{A})=\mathrm{r}(\symbfit{B})=\mathrm{r}\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}.
+\]
+注意到结论 \(\symbfit{B}=\symbfit{P}\symbfit{A}\) 就是说 \(\symbfit{A},\symbfit{B}\) 可以通过初等行变换相互转化，因此在证明的过程中，对 \(\symbfit{A}\) 或 \(\symbfit{B}\) 实施初等行变换不影响结论的证明。设
+\[
+\symbfit{A}=\begin{pmatrix}\symbfit{\alpha}_1\\\symbfit{\alpha}_2\\\vdots\\\symbfit{\alpha}_m\end{pmatrix},
+\quad
+\symbfit{B}=\begin{pmatrix}\symbfit{\beta}_1\\\symbfit{\beta}_2\\\vdots\\\symbfit{\beta}_m\end{pmatrix}
+\]
+分别为 \(\symbfit{A},\symbfit{B}\) 的行分块。不妨对 \(\symbfit{A},\symbfit{B}\) 都进行行对换，故可设 \(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 是 \(\symbfit{A}\) 的行向量的极大无关组，\(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 是 \(\symbfit{B}\) 的行向量的极大无关组。由于 \(\mathrm{r}\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}=r\)，故由\hyperref[ex:3.20]{例 3.20} 可知，\(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 和 \(\symbfit{\beta}_1,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 是向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m,\allowbreak \symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_m\) 的两组极大无关组。设 \(\symbfit{\beta}_i=\sum_{j=1}^r c_{ij}\symbfit{\alpha}_j\ (1\le i\le r)\)，则容易验证 \(r\) 阶方阵 \(\symbfit{C}=(c_{ij})\) 是非异阵。设 \(\symbfit{\beta}_i-\symbfit{\alpha}_i=\sum_{j=1}^r d_{ij}\symbfit{\alpha}_j\ (r+1\le i\le m)\)，\(\symbfit{D}=(d_{ij})\) 是 \((m-r)\times r\) 矩阵，则容易验证 \(\symbfit{P}=\begin{pmatrix}\symbfit{C}&\symbfit{O}\\\symbfit{D}&\symbfit{I}_{m-r}\end{pmatrix}\) 是 \(m\) 阶非异阵，并且满足 \(\symbfit{B}=\symbfit{P}\symbfit{A}\)。
+
+
+%% 来源：PDF 218 / 原印 208
+几何方法\quad 将问题转化成几何的语言即为：设 \(V\) 是 \(\mathbb{F}\) 上的 \(n\) 维线性空间，\(U\) 是 \(\mathbb{F}\) 上的 \(m\) 维线性空间，\(\varphi,\psi:V\to U\) 是两个线性映射。求证：若 \(\operatorname{Ker}\varphi=\operatorname{Ker}\psi\)，则存在 \(U\) 上的自同构 \(\sigma\)，使得 \(\psi=\sigma\varphi\)。
+
+设 \(\mathrm{r}(\varphi)=r\)，则 \(\dim\operatorname{Ker}\varphi=\dim\operatorname{Ker}\psi=n-r\)。取 \(\operatorname{Ker}\varphi=\operatorname{Ker}\psi\) 的一组基 \(\symbfit{e}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\)，并将其扩张为 \(V\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_r,\allowbreak \symbfit{e}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\)。根据\hyperref[ex:4.23]{例 4.23} 的证明可知，\(\varphi(\symbfit{e}_1),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_r)\) 是 \(\operatorname{Im}\varphi\) 的一组基，故可将其扩张为 \(U\) 的一组基 \(\varphi(\symbfit{e}_1),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_r),\allowbreak \symbfit{f}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{f}_m\)。同理可知，\(\psi(\symbfit{e}_1),\allowbreak \cdots,\allowbreak \psi(\symbfit{e}_r)\) 是 \(\operatorname{Im}\psi\) 的一组基，故可将其扩张为 \(U\) 的一组基 \(\psi(\symbfit{e}_1),\allowbreak \cdots,\allowbreak \psi(\symbfit{e}_r),\allowbreak \symbfit{g}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{g}_m\)。定义 \(U\) 上的线性变换 \(\sigma\) 如下：
+\[
+\sigma(\varphi(\symbfit{e}_i))=\psi(\symbfit{e}_i),\ 1\le i\le r;\quad \sigma(\symbfit{f}_j)=\symbfit{g}_j,\ r+1\le j\le m.
+\]
+因为 \(\sigma\) 把 \(U\) 的一组基映射为 \(U\) 的另一组基，故 \(\sigma\) 是 \(U\) 的自同构。又对 \(r+1\le j\le n\)，\(\sigma(\varphi(\symbfit{e}_j))=\symbf{0}=\psi(\symbfit{e}_j)\)，故 \(\sigma\varphi=\psi\) 成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 3.69}{ex:4-repeat-3.69}
+（Frobenius 不等式）\quad 证明：\(\mathrm{r}(\symbfit{A}\symbfit{B}\symbfit{C})\ge\mathrm{r}(\symbfit{A}\symbfit{B})+\mathrm{r}(\symbfit{B}\symbfit{C})-\mathrm{r}(\symbfit{B})\)。
+
+证法 2（几何方法）\quad 将问题转化成几何的语言即为：设 \(\varphi:V_1\to V_2,\allowbreak \ \psi:V_2\to V_3,\allowbreak \ \theta:V_3\to V_4\) 是线性映射，证明：\(\mathrm{r}(\theta\psi\varphi)\ge\mathrm{r}(\theta\psi)+\mathrm{r}(\psi\varphi)-\mathrm{r}(\psi)\)。
+
+下面考虑通过定义域的限制得到的线性映射。将 \(\theta\) 的定义域限制在 \(\operatorname{Im}\psi\varphi\) 上可得线性映射 \(\theta_1:\operatorname{Im}\psi\varphi\to V_4\)，它的像空间是 \(\operatorname{Im}\theta\psi\varphi\)，核空间是 \(\operatorname{Ker}\theta\cap\operatorname{Im}\psi\varphi\)；将 \(\theta\) 的定义域限制在 \(\operatorname{Im}\psi\) 上可得线性映射 \(\theta_2:\operatorname{Im}\psi\to V_4\)，它的像空间是 \(\operatorname{Im}\theta\psi\)，核空间是 \(\operatorname{Ker}\theta\cap\operatorname{Im}\psi\)，故由线性映射的维数公式可得
+\begin{gather}
+\dim(\operatorname{Im}\psi\varphi)
+=\dim(\operatorname{Ker}\theta\cap\operatorname{Im}\psi\varphi)+\dim(\operatorname{Im}\theta\psi\varphi),
+\label{eq:4.1}\\
+\dim(\operatorname{Im}\psi)
+=\dim(\operatorname{Ker}\theta\cap\operatorname{Im}\psi)+\dim(\operatorname{Im}\theta\psi).
+\label{eq:4.2}
+\end{gather}
+注意到 \(\operatorname{Im}\psi\varphi\subseteq\operatorname{Im}\psi\)，故 \(\dim(\operatorname{Ker}\theta\cap\operatorname{Im}\psi\varphi)\le\dim(\operatorname{Ker}\theta\cap\operatorname{Im}\psi)\)，从而由 \eqref{eq:4.1} 式和 \eqref{eq:4.2} 式可得
+\[
+\mathrm{r}(\psi\varphi)-\mathrm{r}(\theta\psi\varphi)\le\mathrm{r}(\psi)-\mathrm{r}(\theta\psi),
+\]
+结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.28}{ex:4.28}
+若数域 \(\mathbb{F}\) 上的 \(n\) 阶方阵 \(\symbfit{A}\) 和 \(\symbfit{B}\) 相似，求证：它们可以看成是某个线性空间上同一个线性变换在不同基下的表示矩阵。
+
+证明\quad 令 \(V=\mathbb{F}^n\) 是 \(n\) 维列向量空间，\(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 是由 \(n\) 维标准单位列向量构成的基，\(\varphi\) 是由矩阵 \(\symbfit{A}\) 的乘法诱导的线性变换，容易验证 \(\varphi\) 在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 下的表示矩阵就是 \(\symbfit{A}\)。已知 \(\symbfit{A}\) 和 \(\symbfit{B}\) 相似，即存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{B}=\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)。
+%% 来源：PDF 219 / 原印 209
+令 \(\symbfit{P}=(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n)\) 为其列分块，由于 \(\symbfit{P}\) 可逆，故 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\) 线性无关，从而是 \(V\) 的一组基。注意到从基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 的过渡矩阵就是 \(\symbfit{P}\)，因此线性变换 \(\varphi\) 在基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 下的表示矩阵为 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{B}\)。\(\mdlgwhtsquare\)
+
+下面两个例子说明如何选择适当的基使得线性变换的表示矩阵满足一定的条件。
+
+\BookEntry{例 4.29}{ex:4.29}
+设 \(V\) 是数域 \(\mathbb{F}\) 上 \(n\) 阶矩阵全体构成的线性空间，\(\varphi\) 是 \(V\) 上的线性变换：\(\varphi(\symbfit{A})=\symbfit{A}'\)。证明：存在 \(V\) 的一组基，使得 \(\varphi\) 在这组基下的表示矩阵是一个对角矩阵且主对角元素全是 \(1\) 或 \(-1\)，并求出 \(1\) 和 \(-1\) 的个数。
+
+证明\quad 设 \(V_1\) 是由 \(n\) 阶对称矩阵组成的子空间，\(V_2\) 是由反对称矩阵组成的子空间，则由\hyperref[ex:3.48]{例 3.48} 可得
+\[
+V=V_1\oplus V_2.
+\]
+取 \(V_1\) 的一组基和 \(V_2\) 的一组基拼成 \(V\) 的一组基，则 \(\varphi\) 在这组基下的表示矩阵是对角矩阵且主对角元素或为 \(1\) 或为 \(-1\)。因为 \(\dim V_1=\frac12 n(n+1),\allowbreak \ \dim V_2=\frac12 n(n-1)\)，故 \(1\) 的个数为 \(\frac12 n(n+1)\)，\(-1\) 的个数为 \(\frac12 n(n-1)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.30}{ex:4.30}
+设 \(V\) 是数域 \(\mathbb{K}\) 上的 \(n\) 维线性空间，\(\varphi,\psi\) 是 \(V\) 上的线性变换且 \(\varphi^2=\symbf{0},\allowbreak \ \psi^2=\symbf{0},\allowbreak \ \varphi\psi+\psi\varphi=\symbfit{I}\)，\(\symbfit{I}\) 是 \(V\) 上的恒等变换。求证：
+
+(1) \(V=\operatorname{Ker}\varphi\oplus\operatorname{Ker}\psi\)；
+
+(2) 若 \(V\) 是二维空间，则存在 \(V\) 的基 \(\symbfit{e}_1,\symbfit{e}_2\)，使得 \(\varphi,\psi\) 在这组基下的表示矩阵分别为
+\[
+\symbfit{A}=\begin{pmatrix}0&0\\1&0\end{pmatrix},\quad
+\symbfit{B}=\begin{pmatrix}0&1\\0&0\end{pmatrix};
+\]
+
+(3) \(V\) 必是偶数维空间且若 \(V\) 是 \(2k\) 维空间，则存在 \(V\) 的一组基，使得 \(\varphi,\psi\) 在这组基下的表示矩阵分别为下列分块对角矩阵：
+\[
+\begin{pmatrix}
+\symbfit{A}&\symbfit{O}&\cdots&\symbfit{O}\\
+\symbfit{O}&\symbfit{A}&\cdots&\symbfit{O}\\
+\vdots&\vdots&&\vdots\\
+\symbfit{O}&\symbfit{O}&\cdots&\symbfit{A}
+\end{pmatrix},
+\quad
+\begin{pmatrix}
+\symbfit{B}&\symbfit{O}&\cdots&\symbfit{O}\\
+\symbfit{O}&\symbfit{B}&\cdots&\symbfit{O}\\
+\vdots&\vdots&&\vdots\\
+\symbfit{O}&\symbfit{O}&\cdots&\symbfit{B}
+\end{pmatrix},
+\]
+其中主对角线上分别有 \(k\) 个 \(\symbfit{A}\) 和 \(k\) 个 \(\symbfit{B}\)。
+
+证明\quad (1) 任取 \(\symbfit{\alpha}\in V\)，则由 \(\symbfit{I}=\varphi\psi+\psi\varphi\) 得到 \(\symbfit{\alpha}=\varphi\psi(\symbfit{\alpha})+\psi\varphi(\symbfit{\alpha})\)。注意到 \(\varphi\psi(\symbfit{\alpha})\in\operatorname{Ker}\varphi,\allowbreak \ \psi\varphi(\symbfit{\alpha})\in\operatorname{Ker}\psi\)，因此 \(V=\operatorname{Ker}\varphi+\operatorname{Ker}\psi\)。又若 \(\symbfit{\beta}\in\operatorname{Ker}\varphi\cap\operatorname{Ker}\psi\)，则 \(\symbfit{\beta}=\varphi\psi(\symbfit{\beta})+\psi\varphi(\symbfit{\beta})=\symbf{0}\)，即 \(\operatorname{Ker}\varphi\cap\operatorname{Ker}\psi=0\)。于是 \(V=\operatorname{Ker}\varphi\oplus\operatorname{Ker}\psi\)。
+
+%% 来源：PDF 220 / 原印 210
+(2) 取 \(\symbf{0}\ne \symbfit{e}_1\in\operatorname{Ker}\psi,\allowbreak \ \symbfit{e}_2=\varphi(\symbfit{e}_1)\)，则 \(\varphi(\symbfit{e}_2)=\varphi^2(\symbfit{e}_1)=\symbf{0}\)，即 \(\symbfit{e}_2\in\operatorname{Ker}\varphi\)。又若 \(\symbfit{e}_2=\symbf{0}\)，则 \(\symbfit{e}_1\in\operatorname{Ker}\varphi\cap\operatorname{Ker}\psi=0\)，和假设矛盾，于是 \(\symbfit{e}_2\ne\symbf{0}\)。因此 \(\symbfit{e}_1,\symbfit{e}_2\) 组成 \(V\) 的一组基，不难验证在这组基下，\(\varphi,\psi\) 的表示矩阵符合要求。
+
+(3) 设 \(\dim\operatorname{Ker}\psi=k\)，并取 \(\operatorname{Ker}\psi\) 的一组基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_k\)。令 \(\symbfit{e}_{k+1}=\varphi(\symbfit{e}_1),\allowbreak \ \symbfit{e}_{k+2}=\varphi(\symbfit{e}_2),\allowbreak \cdots,\allowbreak \symbfit{e}_{2k}=\varphi(\symbfit{e}_k)\)，则由 \(\varphi^2=\symbf{0}\) 可得 \(\symbfit{e}_{k+1},\allowbreak \symbfit{e}_{k+2},\allowbreak \cdots,\allowbreak \symbfit{e}_{2k}\) 都属于 \(\operatorname{Ker}\varphi\)。我们先证明向量组 \(\symbfit{e}_{k+1},\allowbreak \symbfit{e}_{k+2},\allowbreak \cdots,\allowbreak \symbfit{e}_{2k}\) 是线性无关的。设有
+\[
+c_1\symbfit{e}_{k+1}+c_2\symbfit{e}_{k+2}+\cdots+c_k\symbfit{e}_{2k}=\symbf{0},
+\]
+两边作用 \(\psi\)，可得
+\[
+c_1\psi(\symbfit{e}_{k+1})+c_2\psi(\symbfit{e}_{k+2})+\cdots+c_k\psi(\symbfit{e}_{2k})=\symbf{0}.
+\]
+注意到 \(\symbfit{e}_1=\varphi\psi(\symbfit{e}_1)+\psi\varphi(\symbfit{e}_1)=\psi(\symbfit{e}_{k+1})\)，同理 \(\symbfit{e}_2=\psi(\symbfit{e}_{k+2}),\allowbreak \cdots,\allowbreak \symbfit{e}_k=\psi(\symbfit{e}_{2k})\)。因此上式就是
+\[
+c_1\symbfit{e}_1+c_2\symbfit{e}_2+\cdots+c_k\symbfit{e}_k=\symbf{0}.
+\]
+而 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_k\) 线性无关，故 \(c_1=c_2=\cdots=c_k=0\)，即向量组 \(\symbfit{e}_{k+1},\allowbreak \symbfit{e}_{k+2},\allowbreak \cdots,\allowbreak \symbfit{e}_{2k}\) 线性无关。特别地，我们有 \(\dim\operatorname{Ker}\varphi\ge k=\dim\operatorname{Ker}\psi\)。由于 \(\varphi,\psi\) 的地位是对称的，故同理可证 \(\dim\operatorname{Ker}\psi\ge\dim\operatorname{Ker}\varphi\)，从而 \(\dim\operatorname{Ker}\varphi=\dim\operatorname{Ker}\psi=k\)，并且 \(\symbfit{e}_{k+1},\allowbreak \symbfit{e}_{k+2},\allowbreak \cdots,\allowbreak \symbfit{e}_{2k}\) 是 \(\operatorname{Ker}\varphi\) 的一组基。因为 \(V=\operatorname{Ker}\varphi\oplus\operatorname{Ker}\psi\)，故 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_k,\allowbreak \symbfit{e}_{k+1},\allowbreak \cdots,\allowbreak \symbfit{e}_{2k}\) 组成 \(V\) 的一组基。现将基向量排列如下：
+\[
+\symbfit{e}_1,\symbfit{e}_{k+1},\symbfit{e}_2,\symbfit{e}_{k+2},\cdots,\symbfit{e}_k,\symbfit{e}_{2k}.
+\]
+不难验证，在这组基下 \(\varphi,\psi\) 的表示矩阵即为所求。\(\mdlgwhtsquare\)

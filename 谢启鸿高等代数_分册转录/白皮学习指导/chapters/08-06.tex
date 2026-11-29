@@ -1,0 +1,180 @@
+% 源 PDF 第 466 页；原印第 456 页（自 §8.6 标题起）
+\section{矩阵与二次型}\label{sec:8.6}
+二次型（Hermite 型）与对称矩阵（Hermite 矩阵）之间有着一一对应的关系，这种关系既可以使我们用矩阵方法来讨论二次型（Hermite 型）问题，也可以用二次型（Hermite 型）方法来讨论矩阵问题。这是二次型（Hermite 型）理论与矩阵理论中最常用的方法之一。
+
+\ItemHeading{1. 用矩阵方法来讨论二次型问题}
+\BookEntry{例 8.40}{ex:8.40} 设 $\symbfit{A}$ 是 $n$ 阶正定实对称矩阵，求证：函数 $f(\symbfit{x})=\symbfit{x}'\symbfit{A}\symbfit{x}+2\symbfit{\beta}'\symbfit{x}+c$ 的极小值等于 $c-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}$，其中 $\symbfit{\beta}=(b_1,\allowbreak{}\cdots,\allowbreak{}b_n)'$，$b_i$ 和 $c$ 都是实数。
+
+证明\enspace 注意到
+\[
+f(\symbfit{x})=(\symbfit{x}'\ \ 1)
+\begin{pmatrix}\symbfit{A}&\symbfit{\beta}\\\symbfit{\beta}'&c\end{pmatrix}
+\begin{pmatrix}\symbfit{x}\\1\end{pmatrix},
+\]
+% 源 PDF 第 467 页；原印第 457 页
+因为 $\symbfit{A}$ 可逆，故可作如下对称分块初等变换：
+\[
+\begin{aligned}
+&\begin{pmatrix}\symbfit{I}_n&\symbfit{O}\\-\symbfit{\beta}'\symbfit{A}^{-1}&1\end{pmatrix}
+\begin{pmatrix}\symbfit{A}&\symbfit{\beta}\\\symbfit{\beta}'&c\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_n&-\symbfit{A}^{-1}\symbfit{\beta}\\\symbfit{O}&1\end{pmatrix}\\
+&\qquad=\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&c-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}\end{pmatrix}.
+\end{aligned}
+\]
+由 $\begin{pmatrix}\symbfit{x}\\1\end{pmatrix}=
+\begin{pmatrix}\symbfit{I}_n&-\symbfit{A}^{-1}\symbfit{\beta}\\\symbfit{O}&1\end{pmatrix}
+\begin{pmatrix}\symbfit{y}\\1\end{pmatrix}$ 可解出 $\symbfit{y}=\symbfit{x}+\symbfit{A}^{-1}\symbfit{\beta}$，于是
+\[
+\begin{aligned}
+f(\symbfit{x})&=(\symbfit{y}'\ \ 1)
+\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&c-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}\end{pmatrix}
+\begin{pmatrix}\symbfit{y}\\1\end{pmatrix}\\
+&=\symbfit{y}'\symbfit{A}\symbfit{y}+c-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}
+\ge c-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}.
+\end{aligned}
+\]
+因此，当 $\symbfit{x}=-\symbfit{A}^{-1}\symbfit{\beta}$ 时，$f(\symbfit{x})$ 取到极小值 $c-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.32}{ex:8.6-repeat-8.32} 化下列实二次型为标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=x_1x_2+x_2x_3+\cdots+x_{n-1}x_n.
+\]
+
+解法 2\enspace 为了方便起见，不妨考虑 $2f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)$ 的系数矩阵
+\[
+\symbfit{A}=\begin{pmatrix}
+0&1&&&\\
+1&0&1&&\\
+&1&\ddots&\ddots&\\
+&&\ddots&\ddots&1\\
+&&&1&0
+\end{pmatrix}.
+\]
+记 $\symbfit{S}_n=\symbfit{A}\,(n\ge2)$，$\symbfit{S}_1$ 为一阶零矩阵，$\symbfit{C}$ 为 $2\times(n-2)$ 矩阵，其中第 $(2,1)$ 元素为 $1$，其他元素为 $0$。对 $\symbfit{S}_n$ 进行如下分块，并利用非异阵 $\symbfit{S}_2$ 对称地消去同行同列的矩阵 $\symbfit{C},\symbfit{C}'$，经计算可知 $\symbfit{C}'\symbfit{S}_2^{-1}\symbfit{C}=\symbfit{C}'\symbfit{S}_2\symbfit{C}=\symbfit{O}$，故 $\symbfit{S}_n$ 合同于下列分块对角矩阵：
+\[
+\symbfit{S}_n=\begin{pmatrix}\symbfit{S}_2&\symbfit{C}\\\symbfit{C}'&\symbfit{S}_{n-2}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{S}_2&\symbfit{O}\\\symbfit{O}&\symbfit{S}_{n-2}-\symbfit{C}'\symbfit{S}_2^{-1}\symbfit{C}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{S}_2&\symbfit{O}\\\symbfit{O}&\symbfit{S}_{n-2}\end{pmatrix}.
+\]
+因此，当 $n=2k$ 时，$\symbfit{A}$ 合同于 $\operatorname{diag}\{\symbfit{S}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{S}_2\}$，其中有 $k$ 个 $\symbfit{S}_2$；当 $n=2k+1$ 时，$\symbfit{A}$ 合同于 $\operatorname{diag}\{\symbfit{S}_2,\allowbreak{}\cdots,\allowbreak{}\symbfit{S}_2,\allowbreak{}\symbfit{S}_1\}$，其中有 $k$ 个 $\symbfit{S}_2$。注意到 $\symbfit{S}_2$ 合同于 $\operatorname{diag}\{1,\allowbreak{}-1\}$，故当 $n=2k$ 时，$f$ 的规范标准型为 $y_1^2-y_2^2+\cdots+y_{n-1}^2-y_n^2$；当 $n=2k+1$ 时，$f$ 的规范标准型为 $y_1^2-y_2^2+\cdots+y_{n-2}^2-y_{n-1}^2$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.33}{ex:8.6-repeat-8.33} 化下列实二次型为标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=\sum_{i=1}^n x_i^2+\sum_{1\le i<j\le n}x_ix_j.
+\]
+
+% 源 PDF 第 468 页；原印第 458 页
+解法 3\enspace 为了方便起见，不妨考虑 $2f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)$ 的系数矩阵
+\[
+\symbfit{A}=\begin{pmatrix}
+2&1&1&\cdots&1\\
+1&2&1&\cdots&1\\
+1&1&2&\cdots&1\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&2
+\end{pmatrix}.
+\]
+注意到 $\symbfit{A}$ 的第 $k$ 个顺序主子式 $|\symbfit{A}_k|$ 的每行元素之和都为 $k+1$，故用求和法可求出 $|\symbfit{A}_k|=k+1\,(1\le k\le n)$，于是 $\symbfit{A}$ 为正定阵。因此 $f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)$ 为正定型，其规范标准型为 $y_1^2+y_2^2+\cdots+y_n^2$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.41}{ex:8.41} 设实二次型
+\[
+f(x_1,x_2,\cdots,x_n)=\sum_{i=1}^k(a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n)^2,
+\]
+其中 $a_{ij}$ 都是实数，求证 $f$ 是半正定型且 $f$ 的秩等于下列矩阵的秩：
+\[
+\symbfit{A}=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{k1}&a_{k2}&\cdots&a_{kn}
+\end{pmatrix}.
+\]
+
+证明\enspace $f$ 的半正定性由定义即得。注意到 $f(\symbfit{x})=(\symbfit{A}\symbfit{x})'(\symbfit{A}\symbfit{x})=\symbfit{x}'(\symbfit{A}'\symbfit{A})\symbfit{x}$，故 $f$ 的相伴矩阵为 $\symbfit{A}'\symbfit{A}$，于是由\hyperref[ex:3.76]{例 3.76} 可知，$\operatorname{r}(f)=\operatorname{r}(\symbfit{A}'\symbfit{A})=\operatorname{r}(\symbfit{A})$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.34}{ex:8.6-repeat-8.34} 化下列实二次型为标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=\sum_{i=1}^n(x_i-s)^2,\quad
+s=\frac1n(x_1+x_2+\cdots+x_n).
+\]
+
+\leavevmode\phantomsection\label{ex:8.34-method2}解法 2\enspace 令 $y_i=x_i-s\,(1\le i\le n)$，用矩阵表示就是 $\symbfit{y}=\symbfit{A}\symbfit{x}$，其中
+\[
+\symbfit{A}=\begin{pmatrix}
+\dfrac{n-1}{n}&-\dfrac1n&\cdots&-\dfrac1n\\[4pt]
+-\dfrac1n&\dfrac{n-1}{n}&\cdots&-\dfrac1n\\
+\vdots&\vdots&&\vdots\\
+-\dfrac1n&-\dfrac1n&\cdots&\dfrac{n-1}{n}
+\end{pmatrix}.
+\]
+% 源 PDF 第 469 页；原印第 459 页
+\WhiteErrataSource{469}%
+注意到 $\symbfit{A}$ 的第 $k$ 个顺序主子式 $|\symbfit{A}_k|$ 的每行元素之和都为 $(n-k)/n$，故用求和法可求出 $|\symbfit{A}_k|=(n-k)/n\,(1\le k\le n)$，因此 $\symbfit{A}$ 的秩等于 $n-1$。由\hyperref[ex:8.41]{例 8.41} 可知 $\operatorname{r}(f)=\operatorname{r}(\symbfit{A})=n-1$，于是半正定型 $f$ 的正惯性指数等于 $n-1$，其规范标准型为 $z_1^2+z_2^2+\cdots+z_{n-1}^2$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.35}{ex:8.6-repeat-8.35} 化下列实二次型为标准型，其中 $a_i$ 都是实数：
+\[
+\begin{aligned}
+f(x_1,x_2,\cdots,x_n)&=(x_1-a_1x_2)^2+(x_2-a_2x_3)^2+\cdots\\
+&\quad+(x_{n-1}-a_{n-1}x_n)^2+(x_n-a_nx_1)^2.
+\end{aligned}
+\]
+
+解法 2\enspace 令 $y_i=x_i-a_ix_{i+1}\,(1\le i\le n-1)$，$y_n=x_n-a_nx_1$，用矩阵表示就是 $\symbfit{y}=\symbfit{A}\symbfit{x}$，其中
+\[
+\symbfit{A}=\begin{pmatrix}
+1&-a_1&&&\\
+&1&-a_2&&\\
+&&1&\ddots&\\
+&&&\ddots&-a_{n-1}\\
+-a_n&&&&1
+\end{pmatrix}.
+\]
+经计算可知 $|\symbfit{A}|=1-a_1a_2\cdots a_n$ 并且 $\symbfit{A}$ 的左上角的 $n-1$ 阶子式等于 $1$，于是由\hyperref[ex:8.41]{例 8.41} 可知，当 $a_1a_2\cdots a_n=1$ 时，$\operatorname{r}(f)=\operatorname{r}(\symbfit{A})=n-1$，$f$ 的规范标准型为 $z_1^2+z_2^2+\cdots+z_{n-1}^2$；当 $a_1a_2\cdots a_n\ne1$ 时，$\operatorname{r}(f)=\operatorname{r}(\symbfit{A})=n$，$f$ 的规范标准型为 $z_1^2+z_2^2+\cdots+z_n^2$。$\mdlgwhtsquare$
+
+\hyperref[ex:8.13]{例 8.13} 给出了通过计算二次型系数矩阵的顺序主子式来求标准型的方法，我们来看\hyperref[ex:8.42]{下面的例题}。
+
+\BookEntry{例 8.42}{ex:8.42} 求下列实二次型的标准型：
+
+(1) $f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)=\sum\limits_{i,\allowbreak{}j=1}^n\max\{i,\allowbreak{}j\}x_ix_j$；
+
+(2) $f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)=\sum\limits_{i,\allowbreak{}j=1}^n|i-j|x_ix_j$。
+
+解\enspace (1) $f$ 的系数矩阵是 $\symbfit{A}=(a_{ij})$，其中 $a_{ij}=\max\{i,\allowbreak{}j\}$。由第 1 章解答题 13 可知，$\symbfit{A}$ 的第 $k$ 个顺序主子式 $|\symbfit{A}_k|=(-1)^{k-1}k\,(1\le k\le n)$，再由\hyperref[ex:8.13]{例 8.13} 可知，$f$ 的规范标准型为 $y_1^2-y_2^2-\cdots-y_n^2$。
+
+(2) 当 \(n=1\) 时，\(f=0\)。以下设 \(n\ge2\)。$f$ 的系数矩阵是 $\symbfit{A}=(a_{ij})$，其中 $a_{ij}=|i-j|$。由于 $a_{11}=0$，故先做对称初等变换：将 $\symbfit{A}$ 的第二行加到第一行上，再将第二列加到第一列上，得到的矩阵记为 $\symbfit{B}=(b_{ij})$，其中 $b_{11}=2$，即 $|\symbfit{B}_1|=2$。由于第三类初等变换不改变行列式的值，故由第 1 章解答题 14 可知，$\symbfit{B}$ 的第 $k$ 个顺序主子式 $|\symbfit{B}_k|=(-1)^{k-1}(k-1)2^{k-2}\,(2\le k\le n)$，再由\hyperref[ex:8.13]{例 8.13} 可知，$f$ 的规范标准型为 $y_1^2-y_2^2-\cdots-y_n^2$。$\mdlgwhtsquare$
+
+% 源 PDF 第 470 页；原印第 460 页（§8.7 标题前）
+\ItemHeading{2. 用二次型方法来讨论矩阵问题}
+\BookEntry{例 8.43}{ex:8.43} 设 $\symbfit{A}=(a_{ij})$，$\symbfit{B}=(b_{ij})$ 都是 $n$ 阶正定实对称阵，求证：$\symbfit{A},\symbfit{B}$ 的 Hadamard 乘积 $\symbfit{H}=\symbfit{A}\circ \symbfit{B}=(a_{ij}b_{ij})$ 也是正定阵。
+
+证明\enspace 因为 $\symbfit{B}$ 是正定阵，故由\hyperref[ex:8.26]{例 8.26} 可知，存在可逆实矩阵 $\symbfit{C}$，使得 $\symbfit{B}=\symbfit{C}'\symbfit{C}$。设 $\symbfit{C}=(c_{ij})$，则 $b_{ij}=\sum\limits_{k=1}^n c_{ki}c_{kj}$。作二次型
+\[
+\begin{aligned}
+f(\symbfit{x})=\symbfit{x}'\symbfit{H}\symbfit{x}
+&=\sum_{i,j=1}^n a_{ij}b_{ij}x_ix_j
+=\sum_{i,j=1}^n\left(\sum_{k=1}^n a_{ij}(c_{ki}c_{kj})x_ix_j\right)\\
+&=\sum_{k=1}^n\left(\sum_{i,j=1}^n a_{ij}(c_{ki}x_i)(c_{kj}x_j)\right)
+=\sum_{k=1}^n\symbfit{y}_k'\symbfit{A}\symbfit{y}_k,
+\end{aligned}
+\]
+其中 $\symbfit{y}_k=(c_{k1}x_1,\allowbreak{}c_{k2}x_2,\allowbreak{}\cdots,\allowbreak{}c_{kn}x_n)'$。因为 $\symbfit{C}$ 可逆，所以当 $\symbfit{x}\ne\mathbf{0}$ 时，至少有一个 $\symbfit{y}_k\ne\mathbf{0}$，因此由 $\symbfit{A}$ 的正定性可得 $f(\symbfit{x})>0$，于是 $f$ 是正定型，从而 $\symbfit{H}$ 是正定阵。$\mdlgwhtsquare$
+
+\BookEntry{例 8.44}{ex:8.44} 设 $\symbfit{A}$ 是 $n$ 阶可逆实对称矩阵，$\symbfit{S}$ 是 $n$ 阶实反对称矩阵且 $\symbfit{A}\symbfit{S}=\symbfit{S}\symbfit{A}$，求证：$\symbfit{A}+\symbfit{S}$ 是可逆矩阵。
+
+证法 1\enspace 对任一 $n$ 维非零实列向量 $\symbfit{\alpha}$，我们有
+\[
+\begin{aligned}
+\symbfit{\alpha}'(\symbfit{A}+\symbfit{S})'(\symbfit{A}+\symbfit{S})\symbfit{\alpha}
+&=\symbfit{\alpha}'(\symbfit{A}'\symbfit{A}+\symbfit{A}'\symbfit{S}+\symbfit{S}'\symbfit{A}+\symbfit{S}'\symbfit{S})\symbfit{\alpha}\\
+&=\symbfit{\alpha}'(\symbfit{A}'\symbfit{A})\symbfit{\alpha}
++\symbfit{\alpha}'(\symbfit{A}'\symbfit{S}+\symbfit{S}'\symbfit{A})\symbfit{\alpha}
++\symbfit{\alpha}'(\symbfit{S}'\symbfit{S})\symbfit{\alpha}.
+\end{aligned}
+\]
+由于 $\symbfit{A}'\symbfit{S}+\symbfit{S}'\symbfit{A}=\symbfit{A}\symbfit{S}-\symbfit{S}\symbfit{A}=\symbfit{O}$，故上式等于 $\symbfit{\alpha}'(\symbfit{A}'\symbfit{A})\symbfit{\alpha}+\symbfit{\alpha}'(\symbfit{S}'\symbfit{S})\symbfit{\alpha}$。由\hyperref[ex:8.26]{例 8.26} 可知，$\symbfit{A}'\symbfit{A}$ 是正定阵，$\symbfit{S}'\symbfit{S}$ 是半正定阵，所以上式总大于零，即 $(\symbfit{A}+\symbfit{S})'(\symbfit{A}+\symbfit{S})$ 是正定阵，于是 $|\symbfit{A}+\symbfit{S}|^2>0$，从而 $\symbfit{A}+\symbfit{S}$ 是可逆矩阵。
+
+\leavevmode\phantomsection\label{ex:8.44-proof2}证法 2\enspace 由于 $\symbfit{A}+\symbfit{S}=\symbfit{A}(\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{S})$，故只要证明 $\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{S}$ 可逆即可。由 $\symbfit{A}\symbfit{S}=\symbfit{S}\symbfit{A}$ 可知 $\symbfit{A}^{-1}\symbfit{S}=\symbfit{S}\symbfit{A}^{-1}$，于是
+\[
+(\symbfit{A}^{-1}\symbfit{S})'=\symbfit{S}'(\symbfit{A}^{-1})'=\symbfit{S}'(\symbfit{A}')^{-1}=-\symbfit{S}\symbfit{A}^{-1}=-\symbfit{A}^{-1}\symbfit{S},
+\]
+即 $\symbfit{A}^{-1}\symbfit{S}$ 是实反对称矩阵，最后由\hyperref[ex:3.82]{例 3.82} 即得结论。$\mdlgwhtsquare$

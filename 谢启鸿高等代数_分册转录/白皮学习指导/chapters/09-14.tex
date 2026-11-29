@@ -1,0 +1,285 @@
+% PDF 第 593 页，原印第 583 页。
+\section{谱分解、极分解、奇异值分解及其应用}
+
+矩阵分解是矩阵理论中一个重要的研究方向，具有广泛的应用。前面我们已经介绍过矩阵的满秩分解、Cholesky 分解和 \(QR\) 分解等内容，本节将分成 4 个部分，分别介绍谱分解、极分解、奇异值分解以及广义逆等内容。
+
+\ItemHeading{1. 谱分解及其应用}
+
+设 \(\varphi\) 是欧氏空间 \(V\) 上的自伴随算子或酉空间 \(V\) 上的正规算子，\(\lambda_1,\lambda_2,\dots,\lambda_k\) 是 \(\varphi\) 的全体不同特征值，\(V_1,V_2,\dots,V_k\) 是对应的特征子空间，则
+\begin{equation}\label{eq:9.21}
+ V=V_1\perp V_2\perp\dots\perp V_k.
+\end{equation}
+设 \(\symbfit{E}_i\) 是从 \(V\) 到 \(V_i\) 上的正交投影算子，则 \(\varphi=\lambda_1\symbfit{E}_1+\lambda_2\symbfit{E}_2+\dots+\lambda_k\symbfit{E}_k\) 称为 \(\varphi\) 的谱分解。容易验证谱分解一定是存在并且唯一的。其实，谱分解等价于欧氏空间中自伴随算子（实对称矩阵）的正交相似标准型，以及酉空间中正规算子（复正规矩阵）的酉相似标准型，因此上述两个标准型分解有时也称为对应算子或矩阵的谱分解。
+
+谱分解有着广泛的用途。例如在 §\,9.10，我们利用谱分解证明了复正规算子的 3 个充要条件；在教材 [1] 中，我们利用谱分解证明了复正规算子是自伴随算子、正定或半正定自伴随算子、酉算子关于特征值的判定准则，利用谱分解的存在唯一性证明了半正定自伴随算子的算术平方根的存在唯一性，进一步给出了线性算子的极分解。
+
+% PDF 第 594 页，原印第 584 页。
+事实上，\eqref{eq:9.21} 式是欧氏空间中自伴随算子和酉空间中正规算子的判定准则，即若内积空间 \(V\) 上的线性算子 \(\varphi\) 的特征值都在基域中，则 \(\varphi\) 为实自伴随算子或复正规算子的充要条件是全空间等于特征子空间的正交直和。这一判定准则的两个典型应用是\hyperref[ex:9.93]{例 9.93} 和\hyperref[ex:9.131]{例 9.131}。
+
+\BookEntry{例 9.131}{ex:9.131}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的幂等线性变换（即 \(\varphi^2=\varphi\)），若对 \(V\) 中任一向量 \(\symbfit{\alpha}\)，均有 \(\|\varphi(\symbfit{\alpha})\|\le\|\symbfit{\alpha}\|\)，求证：\(\varphi\) 是自伴随算子。
+
+证明\enspace 注意到 \(\varphi\) 是幂等变换，即适合多项式 \(x^2-x\)，故 \(\varphi\) 的极小多项式无重根，从而可对角化。设 \(\varphi\) 的特征值 \(i\) 对应的特征子空间为 \(V_i\ (i=0,1)\)，则 \(V=V_0\oplus V_1\)。任取 \(\symbfit{v}_0\in V_0,\symbfit{v}_1\in V_1\)，令 \(\symbfit{v}=\symbfit{v}_0+t\symbfit{v}_1\)，其中 \(t\) 为实参数，则 \(\varphi(\symbfit{v})=t\symbfit{v}_1\)。由 \(\|\varphi(\symbfit{v})\|\le\|\symbfit{v}\|\) 可得
+\[
+ t^2\|\symbfit{v}_1\|^2\le t^2\|\symbfit{v}_1\|^2+2t(\symbfit{v}_0,\symbfit{v}_1)+\|\symbfit{v}_0\|^2,
+\]
+于是 \(2t(\symbfit{v}_0,\symbfit{v}_1)+\|\symbfit{v}_0\|^2\ge0\) 对任意的 \(t\in\mathbb R\) 成立，从而只能是 \((\symbfit{v}_0,\symbfit{v}_1)=0\)，故 \(V_0\) 与 \(V_1\) 正交。因此 \(V=V_0\perp V_1\)，故 \(\varphi\) 是自伴随算子。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+下面是利用谱分解唯一性的一个典型例题。
+
+\BookEntry{例 9.132}{ex:9.132}设 \(\varphi,\psi\) 为 \(n\) 维酉空间 \(V\) 上的正规算子，它们都满足不同特征值的模长互不相同。证明：\(\|\varphi(\symbfit{v})\|=\|\psi(\symbfit{v})\|\) 对任意的 \(\symbfit{v}\in V\) 成立的充要条件是存在谱分解：
+\[
+ \varphi=\lambda_1\symbfit{E}_1+\dots+\lambda_k\symbfit{E}_k,\quad
+ \psi=\mu_1\symbfit{E}_1+\dots+\mu_k\symbfit{E}_k,
+\]
+其中 \(\lambda_1,\dots,\lambda_k\) 和 \(\mu_1,\dots,\mu_k\) 分别是 \(\varphi\) 和 \(\psi\) 的全体不同特征值，\(\symbfit{E}_i\) 是对应的正交投影算子，并且 \(|\lambda_i|=|\mu_i|\ (1\le i\le k)\)。
+
+证明\enspace 先证充分性。对任意的 \(\symbfit{v}\in V\)，由谱分解的性质可得
+\begin{align*}
+ \|\varphi(\symbfit{v})\|^2&=|\lambda_1|^2\|\symbfit{E}_1(\symbfit{v})\|^2+\dots+|\lambda_k|^2\|\symbfit{E}_k(\symbfit{v})\|^2,\\
+ \|\psi(\symbfit{v})\|^2&=|\mu_1|^2\|\symbfit{E}_1(\symbfit{v})\|^2+\dots+|\mu_k|^2\|\symbfit{E}_k(\symbfit{v})\|^2,
+\end{align*}
+于是 \(\|\varphi(\symbfit{v})\|=\|\psi(\symbfit{v})\|\) 成立。
+
+再证必要性。注意到在酉空间 \(V\) 中，内积可用范数来表示，即对任意的 \(\symbfit{u},\symbfit{v}\in V\)，
+\[
+ (\symbfit{u},\symbfit{v})=\frac14\|\symbfit{u}+\symbfit{v}\|^2-\frac14\|\symbfit{u}-\symbfit{v}\|^2+
+ \frac{\mathrm i}4\|\symbfit{u}+\mathrm i\symbfit{v}\|^2-\frac{\mathrm i}4\|\symbfit{u}-\mathrm i\symbfit{v}\|^2,
+\]
+故由 \(\varphi,\psi\) 的线性可得
+\begin{align*}
+ (\varphi(\symbfit{u}),\varphi(\symbfit{v}))&=\tfrac14\|\varphi(\symbfit{u}+\symbfit{v})\|^2-\tfrac14\|\varphi(\symbfit{u}-\symbfit{v})\|^2+
+ \tfrac{\mathrm i}4\|\varphi(\symbfit{u}+\mathrm i\symbfit{v})\|^2-\tfrac{\mathrm i}4\|\varphi(\symbfit{u}-\mathrm i\symbfit{v})\|^2,\\
+ (\psi(\symbfit{u}),\psi(\symbfit{v}))&=\tfrac14\|\psi(\symbfit{u}+\symbfit{v})\|^2-\tfrac14\|\psi(\symbfit{u}-\symbfit{v})\|^2+
+ \tfrac{\mathrm i}4\|\psi(\symbfit{u}+\mathrm i\symbfit{v})\|^2-\tfrac{\mathrm i}4\|\psi(\symbfit{u}-\mathrm i\symbfit{v})\|^2,
+\end{align*}
+% PDF 第 595 页，原印第 585 页。
+因此 \((\varphi(\symbfit{u}),\varphi(\symbfit{v}))=(\psi(\symbfit{u}),\psi(\symbfit{v}))\)，从而 \((\varphi^*\varphi(\symbfit{u}),\symbfit{v})=(\psi^*\psi(\symbfit{u}),\symbfit{v})\)，即 \((\varphi^*\varphi(\symbfit{u})-\psi^*\psi(\symbfit{u}),\symbfit{v})=0\) 对任意的 \(\symbfit{u},\symbfit{v}\in V\) 成立。对任意给定的 \(\symbfit{u}\in V\)，在上式中令 \(\symbfit{v}=\varphi^*\varphi(\symbfit{u})-\psi^*\psi(\symbfit{u})\)，由内积的正定性可得 \(\varphi^*\varphi(\symbfit{u})=\psi^*\psi(\symbfit{u})\)，又这一等式对任意的 \(\symbfit{u}\in V\) 成立，故可得 \(\varphi^*\varphi=\psi^*\psi\)。设正规算子 \(\varphi,\psi\) 的谱分解分别为
+\[
+ \varphi=\lambda_1\symbfit{E}_1+\dots+\lambda_k\symbfit{E}_k,\quad
+ \psi=\mu_1\symbfit{F}_1+\dots+\mu_l\symbfit{F}_l,
+\]
+其中 \(\lambda_1,\dots,\lambda_k\) 是 \(\varphi\) 的全体不同特征值，\(\symbfit{E}_1,\dots,\symbfit{E}_k\) 是对应的正交投影算子；\(\mu_1,\dots,\mu_l\) 是 \(\psi\) 的全体不同特征值，\(\symbfit{F}_1,\dots,\symbfit{F}_l\) 是对应的正交投影算子，则 \(\varphi^*,\psi^*\) 的谱分解分别为
+\[
+ \varphi^*=\overline{\lambda_1}\symbfit{E}_1+\dots+\overline{\lambda_k}\symbfit{E}_k,\quad
+ \psi^*=\overline{\mu_1}\symbfit{F}_1+\dots+\overline{\mu_l}\symbfit{F}_l,
+\]
+于是有
+\[
+ \varphi^*\varphi=|\lambda_1|^2\symbfit{E}_1+\dots+|\lambda_k|^2\symbfit{E}_k
+ =|\mu_1|^2\symbfit{F}_1+\dots+|\mu_l|^2\symbfit{F}_l=\psi^*\psi.
+\]
+因为 \(|\lambda_i|\ (1\le i\le k)\) 互不相同，\(|\mu_j|\ (1\le j\le l)\) 互不相同，故上式是 \(\varphi^*\varphi=\psi^*\psi\) 的两个谱分解。由正规算子谱分解的唯一性可知 \(k=l\)，且在适当调整指标顺序后有 \(|\lambda_i|=|\mu_i|,\ \symbfit{E}_i=\symbfit{F}_i\ (1\le i\le k)\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\ItemHeading{2. 极分解及其应用}
+
+\(n\) 阶实（复）矩阵的极分解 \(\symbfit{A}=\symbfit{Q}\symbfit{S}=\symbfit{S}_1\symbfit{Q}\)，其中 \(\symbfit{Q}\) 是正交矩阵（酉矩阵），\(\symbfit{S},\symbfit{S}_1\) 是半正定实对称矩阵（Hermite 矩阵），是复数的极分解 \(z=\rho(\cos\theta+\mathrm i\sin\theta)\) 的推广。下面我们来看应用极分解的两道典型例题。
+
+\BookEntry{例 9.133}{ex:9.133}设 \(\symbfit{A}\) 为 \(n\) 阶实矩阵，\(\symbfit{A}'\symbfit{A}\) 的全体特征值为 \(\lambda_1^2,\lambda_2^2,\dots,\lambda_n^2\)，其中 \(0\le\lambda_i\le1\ (1\le i\le n)\)。证明：
+\[
+ |\symbfit{I}_n-\symbfit{A}|\ge(1-\lambda_1)(1-\lambda_2)\dots(1-\lambda_n).
+\]
+
+证明\enspace 设 \(\symbfit{A}\) 的极分解为 \(\symbfit{A}=\symbfit{Q}\symbfit{S}\)，其中 \(\symbfit{Q}\) 是正交矩阵，\(\symbfit{S}\) 是半正定实对称矩阵，则 \(\symbfit{A}'\symbfit{A}=\symbfit{S}^2\)，从而 \(\symbfit{S}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，满足 \(0\le\lambda_i\le1\)，于是只要证明 \(|\symbfit{I}_n-\symbfit{Q}\symbfit{S}|\ge(1-\lambda_1)(1-\lambda_2)\dots(1-\lambda_n)\) 即可。设 \(\symbfit{P}\) 为正交矩阵，使得 \(\symbfit{P}'\symbfit{S}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\)，则 \(|\symbfit{I}_n-\symbfit{Q}\symbfit{S}|=|\symbfit{I}_n-(\symbfit{P}'\symbfit{Q}\symbfit{P})(\symbfit{P}'\symbfit{S}\symbfit{P})|\)，注意到 \(\symbfit{P}'\symbfit{Q}\symbfit{P}\) 仍为正交矩阵，故不妨从一开始就假设 \(\symbfit{S}\) 是正交相似标准型 \(\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\)。下面分两种情况进行讨论。
+
+若存在某个 \(\lambda_i=1\)，则只要证明 \(|\symbfit{I}_n-\symbfit{Q}\symbfit{S}|\ge0\) 即可。由\hyperref[ex:9.47]{例 9.47} 可知，\(\symbfit{Q}\symbfit{S}\) 特征值的模长都小于等于 \(1\)，于是 \(\symbfit{I}_n-\symbfit{Q}\symbfit{S}\) 特征值的实部都大于等于零。注意到 \(\symbfit{I}_n-\symbfit{Q}\symbfit{S}\) 的特征值或者是非负实数，或者是共轭虚数，故 \(|\symbfit{I}_n-\symbfit{Q}\symbfit{S}|\ge0\) 成立。
+
+% PDF 第 596 页，原印第 586 页。
+若所有的 \(\lambda_i<1\)，令 \(\symbfit{T}=\symbfit{I}_n-\symbfit{S}=\operatorname{diag}\{1-\lambda_1,1-\lambda_2,\dots,1-\lambda_n\}\)，则 \(\symbfit{T}\) 正定且 \(|\symbfit{T}|=(1-\lambda_1)(1-\lambda_2)\dots(1-\lambda_n)\)。再令 \(\symbfit{R}=\symbfit{T}^{-1}=\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\}\)，其中 \(\mu_i=\dfrac1{1-\lambda_i}\ge1\)，这时只要证明 \(|\symbfit{I}_n-\symbfit{Q}(\symbfit{I}_n-\symbfit{T})|\ge|\symbfit{T}|\)，或等价地证明 \(|\symbfit{R}-\symbfit{Q}(\symbfit{R}-\symbfit{I}_n)|\ge1\) 即可。任取 \(\symbfit{R}-\symbfit{Q}(\symbfit{R}-\symbfit{I}_n)\) 的特征值 \(\lambda\in\mathbb C\) 以及对应的特征向量 \(\symbfit{\xi}\in\mathbb C^n\)，则 \((\symbfit{R}-\symbfit{Q}(\symbfit{R}-\symbfit{I}_n))\symbfit{\xi}=\lambda\symbfit{\xi}\)，即 \((\symbfit{R}-\lambda\symbfit{I}_n)\symbfit{\xi}=\symbfit{Q}(\symbfit{R}-\symbfit{I}_n)\symbfit{\xi}\)。设 \(\symbfit{\xi}=(a_1,a_2,\dots,a_n)'\)，则
+\[
+ \bar{\symbfit{\xi}}'(\symbfit{R}-\bar\lambda\symbfit{I}_n)(\symbfit{R}-\lambda\symbfit{I}_n)\symbfit{\xi}
+ =\bar{\symbfit{\xi}}'(\symbfit{R}-\symbfit{I}_n)\symbfit{Q}'\symbfit{Q}(\symbfit{R}-\symbfit{I}_n)\symbfit{\xi}=\bar{\symbfit{\xi}}'(\symbfit{R}-\symbfit{I}_n)^2\symbfit{\xi},
+\]
+从而有
+\begin{gather*}
+ |\mu_1-\lambda|^2|a_1|^2+|\mu_2-\lambda|^2|a_2|^2+\dots+|\mu_n-\lambda|^2|a_n|^2\\
+ =(\mu_1-1)^2|a_1|^2+(\mu_2-1)^2|a_2|^2+\dots+(\mu_n-1)^2|a_n|^2.
+\end{gather*}
+由于 \(a_1,a_2,\dots,a_n\) 不全为零，故存在某个 \(i\)，使得 \(|\mu_i-\lambda|\le\mu_i-1\)，这说明 \(\lambda\) 的实部大于等于 \(1\)。因此 \(\lambda\) 或者为大于等于 \(1\) 的实数，或者为实部大于等于 \(1\) 的共轭虚数，从而 \(|\symbfit{R}-\symbfit{Q}(\symbfit{R}-\symbfit{I}_n)|\ge1\) 成立。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.134}{ex:9.134}设 \(\symbfit{J}=\begin{pmatrix}\symbfit{O}&\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{O}\end{pmatrix}\)，\(\symbfit{A}\) 为 \(2n\) 阶实矩阵，满足 \(\symbfit{A}\symbfit{J}\symbfit{A}'=\symbfit{J}\)，求证：\(|\symbfit{A}|=1\)。
+
+证法 1\enspace 由 Laplace 定理容易算出 \(|\symbfit{J}|=1\)，从而由 \(\symbfit{A}\symbfit{J}\symbfit{A}'=\symbfit{J}\) 可得 \(|\symbfit{A}|^2=1\)，即 \(|\symbfit{A}|=\pm1\)。设 \(\symbfit{A}=\begin{pmatrix}\symbfit{B}&\symbfit{C}\\\symbfit{D}&\symbfit{E}\end{pmatrix}\)，则有
+\begin{multline*}
+ \symbfit{A}\symbfit{J}+\symbfit{J}\symbfit{A}=\begin{pmatrix}\symbfit{B}&\symbfit{C}\\\symbfit{D}&\symbfit{E}\end{pmatrix}\begin{pmatrix}\symbfit{O}&\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{O}\end{pmatrix}
+ +\begin{pmatrix}\symbfit{O}&\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{O}\end{pmatrix}\begin{pmatrix}\symbfit{B}&\symbfit{C}\\\symbfit{D}&\symbfit{E}\end{pmatrix}\\
+ =\begin{pmatrix}\symbfit{D}-\symbfit{C}&\symbfit{B}+\symbfit{E}\\-\symbfit{B}-\symbfit{E}&\symbfit{D}-\symbfit{C}\end{pmatrix},
+\end{multline*}
+由\hyperref[ex:2.73]{例 2.73} 可得 \(|\symbfit{A}\symbfit{J}+\symbfit{J}\symbfit{A}|\ge0\)。注意到 \((\symbfit{A}\symbfit{J}+\symbfit{J}\symbfit{A})\symbfit{A}'=\symbfit{A}\symbfit{J}\symbfit{A}'+\symbfit{J}\symbfit{A}\symbfit{A}'=\symbfit{J}(\symbfit{I}_{2n}+\symbfit{A}\symbfit{A}')\)，并且 \(\symbfit{I}_{2n}+\symbfit{A}\symbfit{A}'\) 为正定阵，故有
+\[
+ |\symbfit{A}\symbfit{J}+\symbfit{J}\symbfit{A}||\symbfit{A}|=|(\symbfit{A}\symbfit{J}+\symbfit{J}\symbfit{A})\symbfit{A}'|=|\symbfit{J}||\symbfit{I}_{2n}+\symbfit{A}\symbfit{A}'|>0,
+\]
+于是 \(|\symbfit{A}|>0\)，从而 \(|\symbfit{A}|=1\)。
+
+证法 2\enspace 设 \(\symbfit{A}=\begin{pmatrix}\symbfit{B}&\symbfit{C}\\\symbfit{D}&\symbfit{E}\end{pmatrix}\)，则由 \(\symbfit{A}\symbfit{J}\symbfit{A}'=\symbfit{J}\) 可得
+\[
+ \symbfit{B}\symbfit{C}'=\symbfit{C}\symbfit{B}',\quad \symbfit{D}\symbfit{E}'=\symbfit{E}\symbfit{D}',\quad \symbfit{E}\symbfit{B}'-\symbfit{D}\symbfit{C}'=\symbfit{I}_n.
+\]
+
+
+% PDF 第 597 页，原印第 587 页。
+\WhiteErrataSource{597}%
+设 \(\symbfit{C}=\symbfit{S}\symbfit{Q}\) 为极分解，其中 \(\symbfit{Q}\) 是正交矩阵，\(\symbfit{S}\) 是半正定实对称矩阵，则 \(\symbfit{C}'=\symbfit{Q}'\symbfit{S}\)，并且有
+\[
+ \symbfit{C}(\symbfit{B}+t\symbfit{Q})'=\symbfit{C}\symbfit{B}'+t\symbfit{C}\symbfit{Q}'=\symbfit{B}\symbfit{C}'+t\symbfit{S}=(\symbfit{B}+t\symbfit{Q})\symbfit{C}'.
+\]
+因为 \(|\symbfit{B}+t\symbfit{Q}|=|\symbfit{Q}||t\symbfit{I}_n+\symbfit{B}\symbfit{Q}'|\) 是一个关于 \(t\) 的 \(n\) 次多项式，故在实数域上至多只有 \(n\) 个根，从而可取到一列实数 \(t_k\to0\)，使得 \(\symbfit{B}+t_k\symbfit{Q}\) 均非异。利用降阶公式计算下列行列式的值：
+\begin{align*}
+ &\begin{vmatrix}\symbfit{B}+t_k\symbfit{Q}&\symbfit{C}\\\symbfit{D}&\symbfit{E}\end{vmatrix}\\
+ &=|\symbfit{B}+t_k\symbfit{Q}|\cdot|\symbfit{E}-\symbfit{D}(\symbfit{B}+t_k\symbfit{Q})^{-1}\symbfit{C}|
+ =|\symbfit{E}-\symbfit{D}(\symbfit{B}+t_k\symbfit{Q})^{-1}\symbfit{C}|\cdot|(\symbfit{B}+t_k\symbfit{Q})'|\\
+ &=|\symbfit{E}(\symbfit{B}+t_k\symbfit{Q})'-\symbfit{D}(\symbfit{B}+t_k\symbfit{Q})^{-1}\symbfit{C}(\symbfit{B}+t_k\symbfit{Q})'|
+ =|\symbfit{E}(\symbfit{B}+t_k\symbfit{Q})'-\symbfit{D}\symbfit{C}'|\\
+ &=|\symbfit{E}\symbfit{B}'-\symbfit{D}\symbfit{C}'+t_k\symbfit{E}\symbfit{Q}'|=|\symbfit{I}_n+t_k\symbfit{E}\symbfit{Q}'|.
+\end{align*}
+上式两边同取极限，令 \(t_k\to0\)，即得 \(|\symbfit{A}|=|\symbfit{I}_n|=1\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\ItemHeading{3. 奇异值分解及其应用}
+
+首先，我们简单地回顾一下矩阵奇异值分解的求法。设 \(\symbfit{A}\) 是 \(m\times n\) 实矩阵，则 \(\symbfit{A}'\symbfit{A}\) 是 \(n\) 阶半正定实对称矩阵，故存在 \(n\) 阶正交矩阵 \(\symbfit{Q}\)，使得 
+\[\symbfit{Q}'\symbfit{A}'\symbfit{A}\symbfit{Q}=\operatorname{diag}\{\lambda_1,\dots,\lambda_r,0,\dots,0\},\]
+其中 \(r=\operatorname r(\symbfit{A}'\symbfit{A})=\operatorname r(\symbfit{A})\) 且 \(\lambda_1\ge\dots\ge\lambda_r>0\) 为 \(\symbfit{A}'\symbfit{A}\) 的正特征值。设 \(\symbfit{Q}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)\) 为列分块，令 \(\sigma_i=\sqrt{\lambda_i},\ \symbfit{\beta}_i=\dfrac1{\sigma_i}\symbfit{A}\symbfit{\alpha}_i\ (1\le i\le r)\)，则 \(\symbfit{\beta}_1,\dots,\symbfit{\beta}_r\) 是两两正交长度为 \(1\) 的 \(m\) 维列向量，将其扩张为 \(\mathbb R^m\)（取标准内积）的一组标准正交基 \(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_m\)。令 \(\symbfit{P}=(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_m)\)，则 \(\symbfit{P}\) 为 \(m\) 阶正交矩阵，满足 \(\symbfit{A}\symbfit{Q}=\symbfit{P}\symbfit{\Lambda}\)，其中 \(\symbfit{\Lambda}=\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，\(\symbfit{S}=\operatorname{diag}\{\sigma_1,\sigma_2,\dots,\sigma_r\}\) 且 \(\sigma_1\ge\sigma_2\ge\dots\ge\sigma_r>0\) 为 \(\symbfit{A}\) 的全体正奇异值，\(\symbfit{A}=\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'\) 即为 \(\symbfit{A}\) 的奇异值分解。我们注意以下两点：
+
+(1) 方阵 \(\symbfit{A}\) 的极分解和奇异值分解之间可以互相推导。例如，由奇异值分解 \(\symbfit{A}=\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'\) 可得极分解 \(\symbfit{A}=(\symbfit{P}\symbfit{Q}')(\symbfit{Q}\symbfit{\Lambda}\symbfit{Q}')\)，反之亦然。因此在处理方阵问题时，这两种分解所起的作用是类似的。
+
+(2) \(\symbfit{A}\) 的正奇异值就是 \(\symbfit{A}'\symbfit{A}\) 的正特征值的算术平方根。因此遇到 \(\symbfit{A}'\symbfit{A}\) 的问题时（如\hyperref[ex:9.133]{例 9.133}），利用极分解或奇异值分解来考虑是一种自然的选择。
+
+下面我们来看一些应用奇异值分解的典型例题。
+
+\BookEntry{例 9.39}{ex:9.39-proof2}设 \(\symbfit{A},\symbfit{B}\) 是 \(m\times n\) 实矩阵，求证：\(\symbfit{A}'\symbfit{A}=\symbfit{B}'\symbfit{B}\) 的充要条件是存在 \(m\) 阶正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{A}=\symbfit{P}\symbfit{B}\)。
+
+% PDF 第 598 页，原印第 588 页。
+\WhiteErrataSource{598}%
+证法 2\enspace 沿用上面的记号。因为 \(\symbfit{A}'\symbfit{A}=\symbfit{B}'\symbfit{B}\)，故 \(\symbfit{A},\symbfit{B}\) 有相同的奇异值，并且 \(\symbfit{Q}\) 是相同的。由此可得两个 \(m\) 阶正交矩阵 \(\symbfit{P}_1,\symbfit{P}_2\)，使得
+\[
+ \symbfit{A}=\symbfit{P}_1\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q}',\quad
+ \symbfit{B}=\symbfit{P}_2\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q}'.
+\]
+令 \(\symbfit{P}=\symbfit{P}_1\symbfit{P}_2'\)，则 \(\symbfit{P}\) 为 \(m\) 阶正交矩阵，满足 \(\symbfit{A}=\symbfit{P}\symbfit{B}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{第 2 章解答题 15}{ex:2-solution15-proof3}设 \(\symbfit{A}=(a_{ij})\) 为 \(n\) 阶方阵，定义函数 \(f(\symbfit{A})=\sum_{i,j=1}^n a_{ij}^2\)。设 \(\symbfit{P}\) 为 \(n\) 阶可逆矩阵，使得对任意的 \(n\) 阶方阵 \(\symbfit{A}\) 成立：\(f(\symbfit{P}\symbfit{A}\symbfit{P}^{-1})=f(\symbfit{A})\)。证明：存在非零常数 \(c\)，使得 \(\symbfit{P}'\symbfit{P}=c\symbfit{I}_n\)。
+
+证法 3\enspace 我们把数域限定在实数域上，\(f(\symbfit{A})=\sum_{i,j=1}^n a_{ij}^2=\operatorname{tr}(\symbfit{A}\symbfit{A}')\)。设 \(\symbfit{P}=\symbfit{Q}_1\symbfit{D}\symbfit{Q}_2\) 为奇异值分解，其中 \(\symbfit{Q}_1,\symbfit{Q}_2\) 为正交矩阵，\(\symbfit{D}=\operatorname{diag}\{d_1,d_2,\dots,d_n\}\) 为对角矩阵，\(d_i>0\ (1\le i\le n)\)，则 \(\symbfit{P}'\symbfit{P}=\symbfit{Q}_2'\symbfit{D}^2\symbfit{Q}_2\)，于是有
+\begin{align*}
+ f(\symbfit{P}\symbfit{A}\symbfit{P}^{-1})&=\operatorname{tr}(\symbfit{P}\symbfit{A}\symbfit{P}^{-1}(\symbfit{P}')^{-1}\symbfit{A}'\symbfit{P}')
+ =\operatorname{tr}\bigl((\symbfit{P}'\symbfit{P})\symbfit{A}(\symbfit{P}'\symbfit{P})^{-1}\symbfit{A}'\bigr)\\
+ &=\operatorname{tr}\bigl(\symbfit{Q}_2'\symbfit{D}^2(\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2')\symbfit{D}^{-2}\symbfit{Q}_2\symbfit{A}'\bigr)
+ =\operatorname{tr}\bigl(\symbfit{D}^2(\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2')\symbfit{D}^{-2}(\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2')'\bigr).\\
+ &=f(\symbfit{D}(\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2')\symbfit{D}^{-1}),\\
+ f(\symbfit{A})&=\operatorname{tr}(\symbfit{A}\symbfit{A}')=\operatorname{tr}\bigl((\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2')(\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2')'\bigr)=f(\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2').
+\end{align*}
+因此对任意的 \(\symbfit{B}=\symbfit{Q}_2\symbfit{A}\symbfit{Q}_2'=(b_{ij})\)，总有 \(f(\symbfit{D}\symbfit{B}\symbfit{D}^{-1})=f(\symbfit{B})\) 成立，此式经简单的计算即为
+\[
+ \sum_{i,j=1}^n\frac{d_i^2}{d_j^2}b_{ij}^2=\sum_{i,j=1}^n b_{ij}^2,
+\]
+故只能是 \(d_1=d_2=\dots=d_n=d>0\)，从而 \(\symbfit{P}'\symbfit{P}=\symbfit{Q}_2'(d^2\symbfit{I}_n)\symbfit{Q}_2=d^2\symbfit{I}_n\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.135}{ex:9.135}设 \(\symbfit{A}\) 为 \(n\) 阶实矩阵，求证：\(\symbfit{A}\) 的谱半径 \(\rho(\symbfit{A})\)（即 \(\symbfit{A}\) 的特征值模长的最大值）小于等于 \(\symbfit{A}\) 的最大奇异值。
+
+证明\enspace 若 \(\symbfit{A}=\symbfit{O}\)，两边均为零。以下设 \(\symbfit{A}\ne\symbfit{O}\)。设 \(\symbfit{A}=\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'\) 为奇异值分解，其中 \(\symbfit{\Lambda}=\operatorname{diag}\{\sigma_1,\dots,\sigma_r,0,\dots,0\}\) 且 \(\sigma_1\ge\dots\ge\sigma_r>0\) 为 \(\symbfit{A}\) 的全体正奇异值。注意到 \(\symbfit{A}'\symbfit{A}=\symbfit{Q}\symbfit{\Lambda}^2\symbfit{Q}'\)，故由\hyperref[ex:9.55]{例 9.55} 即得 \(\rho(\symbfit{A})\le\sigma_1\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.136}{ex:9.136}设 \(\symbfit{A}\) 为 \(n\) 阶实矩阵，求证：\(\operatorname{tr}(\symbfit{A})^2\le\operatorname r(\symbfit{A})\operatorname{tr}(\symbfit{A}'\symbfit{A})\)，并求等号成立的充要条件。
+
+% PDF 第 599 页，原印第 589 页。
+\WhiteErrataSource{599}%
+证明\enspace 若 \(\symbfit{A}=\symbfit{O}\)，等号成立。以下设 \(\symbfit{A}\ne\symbfit{O}\)。设 \(\symbfit{A}=\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'\) 为奇异值分解，其中 \(\symbfit{\Lambda}=\operatorname{diag}\{\sigma_1,\dots,\sigma_r,0,\dots,0\}\) 且 \(\sigma_1\ge\dots\ge\sigma_r>0\) 为 \(\symbfit{A}\) 的全体正奇异值。注意到 \(\operatorname{tr}(\symbfit{A})=\operatorname{tr}(\symbfit{P}\symbfit{\Lambda}\symbfit{Q}')=\operatorname{tr}(\symbfit{Q}'\symbfit{P}\symbfit{\Lambda})\)，若设正交矩阵 \(\symbfit{Q}'\symbfit{P}=(p_{ij})\)，则 \(\operatorname{tr}(\symbfit{A})=p_{11}\sigma_1+p_{22}\sigma_2+\dots+p_{rr}\sigma_r\)。另一方面，\(\operatorname{tr}(\symbfit{A}'\symbfit{A})=\operatorname{tr}(\symbfit{Q}\symbfit{\Lambda}^2\symbfit{Q}')=\operatorname{tr}(\symbfit{\Lambda}^2)=\sigma_1^2+\sigma_2^2+\dots+\sigma_r^2\)，故由 Cauchy-Schwarz 不等式可得
+\begin{align*}
+ \operatorname{tr}(\symbfit{A})^2&=(p_{11}\sigma_1+p_{22}\sigma_2+\dots+p_{rr}\sigma_r)^2\\
+ &\le(p_{11}^2+p_{22}^2+\dots+p_{rr}^2)(\sigma_1^2+\sigma_2^2+\dots+\sigma_r^2)\\
+ &\le r(\sigma_1^2+\sigma_2^2+\dots+\sigma_r^2)=\operatorname r(\symbfit{A})\operatorname{tr}(\symbfit{A}'\symbfit{A}),
+\end{align*}
+等号成立当且仅当 \(p_{11}=\dots=p_{rr}=\pm1\) 且 \(\sigma_1=\dots=\sigma_r=\sigma>0\)，即当且仅当 \(\symbfit{Q}'\symbfit{P}=\begin{pmatrix}\pm\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{P}_{n-r}\end{pmatrix}\)，\(\symbfit{\Lambda}=\begin{pmatrix}\sigma\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)。此时，\(\symbfit{A}=\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'=\symbfit{P}\symbfit{\Lambda}(\symbfit{Q}'\symbfit{P})\symbfit{P}'=\symbfit{P}\begin{pmatrix}\pm\sigma\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{P}'\) 为实对称矩阵且非零特征值都相等，不难验证这就是上述不等式等号成立的充要条件。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.137}{ex:9.137}设 \(\symbfit{A}\) 为 \(n\) 阶幂等实矩阵，求证：\(\symbfit{A}'\symbfit{A}\) 的非零特征值都大于等于 \(1\)。
+
+证明\enspace 设 \(\symbfit{A}=\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'\) 为奇异值分解，其中 \(\symbfit{\Lambda}=\operatorname{diag}\{\sigma_1,\dots,\sigma_r,0,\dots,0\}\) 且 \(\sigma_1\ge\dots\ge\sigma_r>0\) 为 \(\symbfit{A}\) 的全体正奇异值。注意到 \(\symbfit{A}'\symbfit{A}=\symbfit{Q}\symbfit{\Lambda}^2\symbfit{Q}'\)，故 \(\symbfit{A}'\symbfit{A}\) 的非零特征值为 \(\sigma_i^2\ (1\le i\le r)\)，我们只要证明 \(\sigma_i\ge1\) 即可。设正交矩阵 \(\symbfit{Q}'\symbfit{P}=(p_{ij})\)，则由 \(\symbfit{A}^2=\symbfit{A}\) 可得 \(\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'=\symbfit{P}\symbfit{\Lambda}\symbfit{Q}'\)，于是 \(\symbfit{\Lambda}(\symbfit{Q}'\symbfit{P})\symbfit{\Lambda}=\symbfit{\Lambda}\)，又由此可得 \(\sigma_i^2p_{ii}=\sigma_i\)，于是 \(\sigma_i p_{ii}=1\ (1\le i\le r)\)。注意到 \(0<p_{ii}\le1\)，故 \(\sigma_i=p_{ii}^{-1}\ge1\ (1\le i\le r)\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.131（代数版本）}{ex:9.131-algebra}设 \(\symbfit{A}\) 为 \(n\) 阶幂等实矩阵，若对任意的实列向量 \(\symbfit{x}\)，均有 \(\symbfit{x}'\symbfit{A}'\symbfit{A}\symbfit{x}\le\symbfit{x}'\symbfit{x}\)，求证：\(\symbfit{A}\) 是实对称矩阵。
+
+\leavevmode\phantomsection\label{ex:9.131-algebra-proof2}证法 2\enspace 任取半正定阵 \(\symbfit{A}'\symbfit{A}\) 的特征值 \(\lambda_0\) 及其特征向量 \(\symbfit{\alpha}\)，即有 \(\symbfit{A}'\symbfit{A}\symbfit{\alpha}=\lambda_0\symbfit{\alpha}\)，则 \(\symbfit{\alpha}'\symbfit{A}'\symbfit{A}\symbfit{\alpha}=\lambda_0\symbfit{\alpha}'\symbfit{\alpha}\le\symbfit{\alpha}'\symbfit{\alpha}\)，由 \(\symbfit{\alpha}\ne\symbf{0}\) 和半正定性得 \(0\le\lambda_0\le1\)。又由\hyperref[ex:9.137]{例 9.137} 可知，若 \(\lambda_0\ne0\)，则 \(\lambda_0\ge1\)，从而 \(\lambda_0=1\)。设 \(\operatorname r(\symbfit{A}'\symbfit{A})=\operatorname r(\symbfit{A})=r\)，则 \(\symbfit{A}'\symbfit{A}\) 的特征值为 \(1\)（\(r\) 重），\(0\)（\(n-r\) 重）。注意到 \(\symbfit{A}\) 是幂等矩阵，故由\hyperref[ex:4.55]{例 4.55} 可得 \(\operatorname{tr}(\symbfit{A}^2)=\operatorname{tr}(\symbfit{A})=\operatorname r(\symbfit{A})=r=\operatorname{tr}(\symbfit{A}'\symbfit{A})\)，再由\hyperref[ex:2.49]{例 2.49} 可知 \(\symbfit{A}\) 为实对称矩阵。
+
+证法 3\enspace 由条件可知 \(\symbfit{I}_n-\symbfit{A}'\symbfit{A}\) 为半正定阵，故存在 \(n\) 阶实矩阵 \(\symbfit{C}\)，使得 \(\symbfit{I}_n-\symbfit{A}'\symbfit{A}=\symbfit{C}'\symbfit{C}\)。注意到 \(\symbfit{A}^2=\symbfit{A}\)，故有 \(\symbfit{A}'\symbfit{C}'\symbfit{C}\symbfit{A}=\symbfit{A}'(\symbfit{I}_n-\symbfit{A}'\symbfit{A})\symbfit{A}=\symbfit{A}'\symbfit{A}-(\symbfit{A}')^2\symbfit{A}^2=\symbfit{A}'\symbfit{A}-\symbfit{A}'\symbfit{A}=\symbfit{O}\)，由\hyperref[ex:2.9]{例 2.9} 即得 \(\symbfit{C}\symbfit{A}=\symbfit{O}\)。于是 \(\symbfit{O}=\symbfit{C}'\symbfit{C}\symbfit{A}=(\symbfit{I}_n-\symbfit{A}'\symbfit{A})\symbfit{A}=\symbfit{A}-\symbfit{A}'\symbfit{A}^2=\symbfit{A}-\symbfit{A}'\symbfit{A}\)，从而 \(\symbfit{A}=\symbfit{A}'\symbfit{A}\) 为实对称矩阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 600 页，原印第 590 页。
+\ItemHeading{4. 广义逆及其应用}
+
+利用奇异值分解，我们还可以定义线性映射和矩阵的广义逆。下面对欧氏空间之间的线性映射和实矩阵进行阐述，酉空间之间的线性映射和复矩阵的情形同理可得。
+
+\BookEntry{例 9.138}{ex:9.138}设 \(V,U\) 分别为 \(n,m\) 维欧氏空间，\(\varphi:V\to U\) 为线性映射，求证：存在唯一的线性映射 \(\psi:U\to V\)，满足如下条件：
+
+(1) \(\varphi\psi\varphi=\varphi\)；\qquad (2) \(\psi\varphi\psi=\psi\)；\qquad (3) \(\psi\varphi\) 与 \(\varphi\psi\) 都是自伴随算子。
+
+上述 \(\psi\) 称为 \(\varphi\) 的 Moore-Penrose 广义逆，记为 \(\varphi^\dagger\)。
+
+证明\enspace 先证存在性。记 \(\xi:(\operatorname{Ker}\varphi)^\perp\to\operatorname{Im}\varphi\) 为 \(\varphi\) 在 \((\operatorname{Ker}\varphi)^\perp\) 上的限制，容易验证 \(\operatorname{Ker}\xi=0\) 并且 \(\dim(\operatorname{Ker}\varphi)^\perp=n-\dim\operatorname{Ker}\varphi=\dim\operatorname{Im}\varphi\)，故由线性映射的维数公式可知，\(\xi\) 为线性同构。构造映射 \(\psi:U\to V\) 如下：
+\[
+ \psi(\symbfit{u})=\begin{cases}
+ \xi^{-1}(\symbfit{u}),&\text{若 }\symbfit{u}\in\operatorname{Im}\varphi;\\
+ \mathbf{0},&\text{若 }\symbfit{u}\in(\operatorname{Im}\varphi)^\perp,
+ \end{cases}
+\]
+因为 \(U=\operatorname{Im}\varphi\oplus(\operatorname{Im}\varphi)^\perp\)，故由\hyperref[ex:4.2]{例 4.2} 可知，上述定义可以唯一地延拓到整个 \(U\) 上并使 \(\psi\) 成为线性映射。考虑 \(\varphi\) 的奇异值分解，设 \(\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}\) 和 \(\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_m\}\) 分别为 \(V\) 和 \(U\) 的标准正交基，使得 \(\varphi\) 在这两组基下的表示矩阵为 \(\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，其中 \(\symbfit{S}=\operatorname{diag}\{\sigma_1,\sigma_2,\dots,\sigma_r\}\)，\(\sigma_1\ge\sigma_2\ge\dots\ge\sigma_r>0\) 为 \(\varphi\) 的全体正奇异值，即有 \(\varphi(\symbfit{e}_i)=\sigma_i\symbfit{f}_i\ (1\le i\le r)\)，\(\varphi(\symbfit{e}_j)=\mathbf{0}\ (r+1\le j\le n)\)。容易验证
+\begin{align*}
+ \operatorname{Ker}\varphi&=L(\symbfit{e}_{r+1},\dots,\symbfit{e}_n),&
+ (\operatorname{Ker}\varphi)^\perp&=L(\symbfit{e}_1,\dots,\symbfit{e}_r),\\
+ \operatorname{Im}\varphi&=L(\symbfit{f}_1,\dots,\symbfit{f}_r),&
+ (\operatorname{Im}\varphi)^\perp&=L(\symbfit{f}_{r+1},\dots,\symbfit{f}_m),
+\end{align*}
+并且 \(\psi(\symbfit{f}_i)=\dfrac1{\sigma_i}\symbfit{e}_i\ (1\le i\le r)\)，\(\psi(\symbfit{f}_j)=\mathbf{0}\ (r+1\le j\le m)\)。容易验证 \(\varphi,\psi\) 满足题中的 3 个条件，这就证明了 \(\varphi\) 的广义逆的存在性。
+
+再证唯一性。设 \(\varphi^\dagger\) 和 \(\varphi^\sharp\) 是 \(\varphi\) 的两个广义逆，我们来证明它们一定相等。反复利用广义逆的 3 个条件，考虑如下计算：
+\begin{align*}
+ \varphi^\dagger&=\varphi^\dagger\varphi\varphi^\dagger=(\varphi^\dagger\varphi)^*\varphi^\dagger
+ =\varphi^*(\varphi^\dagger)^*\varphi^\dagger=(\varphi\varphi^\sharp\varphi)^*(\varphi^\dagger)^*\varphi^\dagger\\
+ &=\varphi^*(\varphi^\sharp)^*\varphi^*(\varphi^\dagger)^*\varphi^\dagger
+ =(\varphi^\sharp\varphi)^*(\varphi^\dagger\varphi)^*\varphi^\dagger
+ =\varphi^\sharp\varphi\varphi^\dagger\varphi\varphi^\dagger=\varphi^\sharp\varphi\varphi^\dagger;\\
+ \varphi^\sharp&=\varphi^\sharp\varphi\varphi^\sharp=\varphi^\sharp(\varphi\varphi^\sharp)^*
+ =\varphi^\sharp(\varphi^\sharp)^*\varphi^*=\varphi^\sharp(\varphi^\sharp)^*(\varphi\varphi^\dagger\varphi)^*\\
+ &=\varphi^\sharp(\varphi^\sharp)^*\varphi^*(\varphi^\dagger)^*\varphi^*
+ =\varphi^\sharp(\varphi\varphi^\sharp)^*(\varphi\varphi^\dagger)^*
+ =\varphi^\sharp\varphi\varphi^\sharp\varphi\varphi^\dagger=\varphi^\sharp\varphi\varphi^\dagger,
+\end{align*}
+由此即得 \(\varphi^\sharp=\varphi^\dagger\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+
+% PDF 第 601 页，原印第 591 页。
+\WhiteErrataSource{601}%
+注\enspace (1) 当 \(\varphi:V\to U\) 是线性同构时，容易看出 \(\varphi^\dagger=\varphi^{-1}\)，因此线性映射的广义逆是线性同构的逆的推广。例 9.138 告诉我们，对于欧氏空间之间的任意线性映射，其广义逆都存在；特别地，当 \(\varphi=0\) 时，\(\varphi^\dagger=0\)；进一步，我们还可以利用线性映射的奇异值分解构造出其广义逆，即存在 \(V\) 和 \(U\) 的标准正交基，使得 \(\varphi\) 在这两组基下的表示矩阵为 \(\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，且 \(\varphi^\dagger\) 在这两组基下的表示矩阵为 \(\begin{pmatrix}\symbfit{S}^{-1}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，其中 \(\symbfit{S}=\operatorname{diag}\{\sigma_1,\sigma_2,\dots,\sigma_r\}\)，\(\sigma_1\ge\sigma_2\ge\dots\ge\sigma_r>0\) 为 \(\varphi\) 的全体正奇异值。
+
+(2) 例 9.138 的代数版本就是矩阵的广义逆。设 \(\symbfit{A}\) 为 \(m\times n\) 实矩阵，则存在唯一的 \(n\times m\) 实矩阵 \(\symbfit{A}^\dagger\)，满足如下条件：
+
+(1) \(\symbfit{A}\symbfit{A}^\dagger\symbfit{A}=\symbfit{A}\)；\quad (2) \(\symbfit{A}^\dagger\symbfit{A}\symbfit{A}^\dagger=\symbfit{A}^\dagger\)；\quad (3) \(\symbfit{A}^\dagger\symbfit{A}\) 与 \(\symbfit{A}\symbfit{A}^\dagger\) 都是实对称矩阵。
+
+上述矩阵 \(\symbfit{A}^\dagger\) 称为 \(\symbfit{A}\) 的 Moore-Penrose 广义逆。若 \(\symbfit{A}\) 是 \(n\) 阶可逆矩阵，则 \(\symbfit{A}^\dagger=\symbfit{A}^{-1}\)，因此矩阵的广义逆是方阵的逆阵的推广。当 \(\symbfit{A}=\symbfit{O}_{m\times n}\) 时，\(\symbfit{A}^\dagger=\symbfit{O}_{n\times m}\)。若设 \(\symbfit{A}=\symbfit{P}\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q}'\) 为 \(\symbfit{A}\) 的奇异值分解，则 \(\symbfit{A}^\dagger=\symbfit{Q}\begin{pmatrix}\symbfit{S}^{-1}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{P}'\) 给出 \(\symbfit{A}^\dagger\) 的奇异值分解形式。若要求正奇异值降序排列，把对角元 \(\sigma_i^{-1}\) 重排为降序，并同步重排 \(\symbfit{Q}\)、\(\symbfit{P}\) 的相应列。这也给出了从矩阵 \(\symbfit{A}\) 求其广义逆 \(\symbfit{A}^\dagger\) 的计算方法。矩阵的广义逆在矩阵理论中有着重要的应用，限于篇幅我们不准备展开这方面的讨论。为了联系起内积空间理论和线性方程组的求解理论，我们来看广义逆的如下应用。
+
+\BookEntry{例 9.139}{ex:9.139}设 \(V,U\) 分别为 \(n,m\) 维欧氏空间，\(\varphi:V\to U\) 为线性映射，\(\varphi^\dagger\) 为 \(\varphi\) 的广义逆。求证：\(\varphi^\dagger\varphi\) 是 \(V\) 到 \((\operatorname{Ker}\varphi)^\perp\) 上的正交投影算子，\(\varphi\varphi^\dagger\) 是 \(U\) 到 \(\operatorname{Im}\varphi\) 上的正交投影算子。
+
+证明\enspace 由\hyperref[ex:9.138]{例 9.138} 的证明过程可知，存在 \(V\) 的标准正交基 \(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\)，\(U\) 的标准正交基 \(\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_m\)，使得
+\begin{gather*}
+ \varphi(\symbfit{e}_i)=\sigma_i\symbfit{f}_i\ (1\le i\le r),\quad \varphi(\symbfit{e}_i)=\mathbf{0}\ (r+1\le i\le n);\\
+ \varphi^\dagger(\symbfit{f}_j)=\frac1{\sigma_j}\symbfit{e}_j\ (1\le j\le r),\quad \varphi^\dagger(\symbfit{f}_j)=\mathbf{0}\ (r+1\le j\le m).
+\end{gather*}
+因此 \(\varphi^\dagger\varphi(\symbfit{e}_i)=\symbfit{e}_i\ (1\le i\le r)\)，\(\varphi^\dagger\varphi(\symbfit{e}_i)=\mathbf{0}\ (r+1\le i\le n)\)；\(\varphi\varphi^\dagger(\symbfit{f}_j)=\symbfit{f}_j\ (1\le j\le r)\)，\(\varphi\varphi^\dagger(\symbfit{f}_j)=\mathbf{0}\ (r+1\le j\le m)\)。注意到 \(\operatorname{Ker}\varphi=L(\symbfit{e}_{r+1},\dots,\symbfit{e}_n)\)，\((\operatorname{Ker}\varphi)^\perp=L(\symbfit{e}_1,\dots,\symbfit{e}_r)\)，\(\operatorname{Im}\varphi=L(\symbfit{f}_1,\dots,\symbfit{f}_r)\)，\((\operatorname{Im}\varphi)^\perp=L(\symbfit{f}_{r+1},\dots,\symbfit{f}_m)\)，故结论成立。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.140}{ex:9.140}设 \(\symbfit{A}\) 为 \(m\times n\) 实矩阵，\(\symbfit{\beta}\) 是 \(m\) 维实列向量，并取实列向量空间上的标准内积。求证：
+
+(1) 若线性方程组 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 有解，则 \(\symbfit{z}=\symbfit{A}^\dagger\symbfit{\beta}\) 是唯一的长度最小的解；
+
+% PDF 第 602 页，原印第 592 页。
+(2) 若线性方程组 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 无解，则 \(\symbfit{z}=\symbfit{A}^\dagger\symbfit{\beta}\) 是最佳逼近，即满足
+\[
+ \|\symbfit{A}\symbfit{z}-\symbfit{\beta}\|\le\|\symbfit{A}\symbfit{x}-\symbfit{\beta}\|,\quad\forall \symbfit{x}\in\mathbb R^n,
+\]
+并且是所有最佳逼近中唯一的长度最小的最佳逼近。
+
+证明\enspace (1) 任取线性方程组的解 \(\symbfit{x}_0\)，即满足 \(\symbfit{A}\symbfit{x}_0=\symbfit{\beta}\)，则由 \(\symbfit{A}\symbfit{A}^\dagger\symbfit{A}=\symbfit{A}\) 可知，\(\symbfit{z}=\symbfit{A}^\dagger\symbfit{\beta}=\symbfit{A}^\dagger\symbfit{A}\symbfit{x}_0\) 也满足 \(\symbfit{A}\symbfit{z}=\symbfit{A}\symbfit{A}^\dagger\symbfit{A}\symbfit{x}_0=\symbfit{A}\symbfit{x}_0=\symbfit{\beta}\)，即 \(\symbfit{z}\) 也是线性方程组的解。由\hyperref[ex:9.139]{例 9.139} 可知，\(\symbfit{z}=\symbfit{A}^\dagger\symbfit{A}\symbfit{x}_0\) 是 \(\symbfit{x}_0\) 到 \((\operatorname{Ker}\symbfit{A})^\perp\) 上的正交投影，从而 \(\|\symbfit{z}\|\le\|\symbfit{x}_0\|\)，等号成立当且仅当 \(\symbfit{x}_0=\symbfit{z}\)。由 \(\symbfit{x}_0\) 的任意性可知，\(\symbfit{z}=\symbfit{A}^\dagger\symbfit{\beta}\) 是唯一的长度最小的解。
+
+(2) 由\hyperref[ex:9.139]{例 9.139} 可知，\(\symbfit{A}\symbfit{z}=\symbfit{A}\symbfit{A}^\dagger\symbfit{\beta}\) 是 \(\symbfit{\beta}\) 到 \(\operatorname{Im}\symbfit{A}\) 上的正交投影，因此对任意的 \(\symbfit{x}\in\mathbb R^n\)，\((\symbfit{\beta}-\symbfit{A}\symbfit{A}^\dagger\symbfit{\beta})\perp\symbfit{A}\symbfit{x}\)。于是由勾股定理可得
+\[
+ \|\symbfit{A}\symbfit{x}-\symbfit{\beta}\|^2=\|(\symbfit{A}\symbfit{z}-\symbfit{\beta})+\symbfit{A}(\symbfit{x}-\symbfit{z})\|^2
+ =\|\symbfit{A}\symbfit{z}-\symbfit{\beta}\|^2+\|\symbfit{A}(\symbfit{x}-\symbfit{z})\|^2\ge\|\symbfit{A}\symbfit{z}-\symbfit{\beta}\|^2,
+\]
+等号成立当且仅当 \(\symbfit{A}(\symbfit{x}-\symbfit{z})=\symbfit{O}\)。对满足 \(\symbfit{A}\symbfit{x}=\symbfit{A}\symbfit{z}\) 的任一 \(\symbfit{x}\)，存在 \(\symbfit{y}\in\operatorname{Ker}\symbfit{A}\)，使得 \(\symbfit{x}=\symbfit{y}+\symbfit{z}\)。由\hyperref[ex:9.139]{例 9.139} 的证明过程可知，\(\symbfit{z}=\symbfit{A}^\dagger\symbfit{\beta}\in(\operatorname{Ker}\symbfit{A})^\perp\)，因此 \(\|\symbfit{x}\|^2=\|\symbfit{y}\|^2+\|\symbfit{z}\|^2\ge\|\symbfit{z}\|^2\)，等号成立当且仅当 \(\symbfit{x}=\symbfit{z}\)，即 \(\symbfit{z}\) 是所有最佳逼近中唯一的长度最小的最佳逼近。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 在实际问题中我们遇到的 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 通常都是系数矩阵 \(\symbfit{A}\) 列满秩但无解的线性方程组。此时，容易验证 \(\symbfit{A}^\dagger=(\symbfit{A}'\symbfit{A})^{-1}\symbfit{A}'\)，因此最佳逼近为 \(\symbfit{z}=(\symbfit{A}'\symbfit{A})^{-1}\symbfit{A}'\symbfit{\beta}\)，这就是矛盾线性方程组 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 的最小二乘解。
+

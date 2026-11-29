@@ -1,0 +1,205 @@
+% 原 PDF 422，原印 412。自 §7.10 标题起。
+\section{Jordan 标准型的几何}
+
+矩阵或线性变换的标准型理论通常可采用代数方法或几何方法来阐述。我们在教材 [1] 中采用的是代数方法，即用 \(\lambda\)-矩阵的方法求有理标准型和 Jordan 标准型。另一种常用的方法是几何方法，在本节我们将详细地介绍 Jordan 标准型的几何构造和几何意义。这两种方法各有长处，代数方法不仅证明了有理标准型和 Jordan 标准型的存在性，而且给出了这两类标准型的计算方法，特别适合初学者理解和掌握；几何方法能快捷地证明标准型的存在性，但仍需进一步的计算才能完全确定标准型（参考\hyperref[ex:7.52]{例 7.52}）。由于几何方法比较直观，利于读者从几何的层面上把握矩阵或线性变换的相关性质，因此同时掌握这两种方法不失为一个好的选择。
+
+% 原 PDF 423，原印 413。
+\ItemHeading{1. Jordan 标准型的几何构造}
+
+\hyperref[ex:7.87]{下面的例题}是\hyperref[ex:6.94]{例 6.94} 的推广。
+
+\BookEntry{例 7.87}{ex:7.87}
+设 \(\varphi\) 为数域 \(\mathbb K\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，特征多项式与极小多项式分别为 \(f(\lambda)\) 和 \(m(\lambda)\)，其不可约分解为：
+\[
+ f(\lambda)=P_1(\lambda)^{r_1}P_2(\lambda)^{r_2}\cdots P_t(\lambda)^{r_t},\quad
+ m(\lambda)=P_1(\lambda)^{s_1}P_2(\lambda)^{s_2}\cdots P_t(\lambda)^{s_t},
+\]
+其中 \(P_i(\lambda)\) 是 \(\mathbb K\) 上互异的首一不可约多项式，\(r_i>0,\allowbreak \ s_i>0\)。设 \(V_i=\operatorname{Ker}P_i(\varphi)^{r_i}\)，\(U_i=\operatorname{Ker}P_i(\varphi)^{s_i},\allowbreak \ 1\le i\le t\)。求证：
+
+(1) \(V=V_1\oplus V_2\oplus\cdots\oplus V_t,\allowbreak \ U_i=V_i\ (1\le i\le t)\)；
+
+(2) \(\varphi|_{V_i}\) 的特征多项式为 \(P_i(\lambda)^{r_i}\)，极小多项式为 \(P_i(\lambda)^{s_i}\)。特别地，
+\[\dim V_i=r_i\deg P_i(\lambda).\]
+
+\par\indent 证明\enspace (1) 令 \(h_i(\lambda)=\frac{f(\lambda)}{P_i(\lambda)^{r_i}}\ (1\le i\le t)\)，则 \(h_1(\lambda),\allowbreak h_2(\lambda),\allowbreak \dots,\allowbreak h_t(\lambda)\) 互素，故存在 \(u_i(\lambda)\)，使得
+\[
+ h_1(\lambda)u_1(\lambda)+h_2(\lambda)u_2(\lambda)+\cdots+h_t(\lambda)u_t(\lambda)=1.
+\]
+将 \(\lambda=\varphi\) 代入上式，可得
+\begin{equation}\label{eq:7.15}
+ h_1(\varphi)u_1(\varphi)+h_2(\varphi)u_2(\varphi)+\cdots+h_t(\varphi)u_t(\varphi)=\symbfit{I}_V.
+\end{equation}
+由 Cayley-Hamilton 定理可知，\(0=f(\varphi)=P_i(\varphi)^{r_i}h_i(\varphi)\)，故对任意的 \(\symbfit{\alpha}\in V\)，可知 \(h_i(\varphi)u_i(\varphi)(\symbfit{\alpha})\in V_i\)，并由 \eqref{eq:7.15} 式可得
+\[
+ \symbfit{\alpha}=h_1(\varphi)u_1(\varphi)(\symbfit{\alpha})+h_2(\varphi)u_2(\varphi)(\symbfit{\alpha})+\cdots+h_t(\varphi)u_t(\varphi)(\symbfit{\alpha}),
+\]
+从而 \(V=V_1+V_2+\cdots+V_t\)。另一方面，任取 \(\symbfit{\alpha}_1\in V_1\cap(\sum_{j>1}V_j)\)，即 \(\symbfit{\alpha}_1\in V_1\)，\(\symbfit{\alpha}_1=\sum_{j>1}\symbfit{\alpha}_j\)，其中 \(\symbfit{\alpha}_j\in V_j\)，则由 \eqref{eq:7.15} 式可得
+\[
+ \symbfit{\alpha}_1=u_1(\varphi)h_1(\varphi)\Bigl(\sum_{j>1}\symbfit{\alpha}_j\Bigr)+\sum_{j>1}u_j(\varphi)h_j(\varphi)(\symbfit{\alpha}_1)=0,
+\]
+故 \(V_1\cap(\sum_{j>1}V_j)=0\)。由指标的任意性可知 \(V=V_1\oplus V_2\oplus\cdots\oplus V_t\)。同理可证 \(V=U_1\oplus U_2\oplus\cdots\oplus U_t\)。由于 \(m(\lambda)\mid f(\lambda)\)，故 \(s_i\le r_i\)，于是 \(U_i\subseteq V_i\)，从而只能是 \(U_i=V_i\ (1\le i\le t)\)。
+
+% 原 PDF 424，原印 414。
+(2) 将 \(\varphi|_{V_i}\) 简记为 \(\varphi_i\)，设其特征多项式与极小多项式分别为 \(\symbfit{f}_i(\lambda)\) 和 \(m_i(\lambda)\)。由于 \(V_i=\operatorname{Ker}P_i(\varphi)^{r_i}\)，故 \(\varphi_i\) 适合 \(P_i(\lambda)^{r_i}\)，从而 \(\varphi_i\) 的特征值都适合 \(P_i(\lambda)^{r_i}\)，即 \(\symbfit{f}_i(\lambda)\) 的根都是 \(P_i(\lambda)^{r_i}\) 的根。由\hyperref[ex:6.3]{例 6.3} 可得
+\[
+ f(\lambda)=P_1(\lambda)^{r_1}P_2(\lambda)^{r_2}\cdots P_t(\lambda)^{r_t}
+ =\symbfit{f}_1(\lambda)\symbfit{f}_2(\lambda)\cdots f_t(\lambda),
+\]
+由于 \(P_1(\lambda)^{r_1},\allowbreak P_2(\lambda)^{r_2},\allowbreak \dots,\allowbreak P_t(\lambda)^{r_t}\) 两两互素，故只能是 \(\symbfit{f}_i(\lambda)=P_i(\lambda)^{r_i}\)。另一方面，\(\varphi_i\) 也适合多项式 \(P_i(\lambda)^{s_i}\)，故由极小多项式的基本性质可得 \(m_i(\lambda)\mid P_i(\lambda)^{s_i}\)。特别地，\(m_1(\lambda),\allowbreak m_2(\lambda),\allowbreak \dots,\allowbreak m_t(\lambda)\) 两两互素，从而它们的最小公倍式等于它们的乘积。由\hyperref[ex:6.77]{例 6.77} 可得
+\[
+ m(\lambda)=P_1(\lambda)^{s_1}P_2(\lambda)^{s_2}\cdots P_t(\lambda)^{s_t}
+ =m_1(\lambda)m_2(\lambda)\cdots m_t(\lambda),
+\]
+从而只能是 \(m_i(\lambda)=P_i(\lambda)^{s_i}\)。因为特征多项式的次数等于线性空间的维数，所以 \(\dim V_i=\deg P_i(\lambda)^{r_i}=r_i\deg P_i(\lambda)\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.88}{ex:7.88}
+设 \(\varphi\) 为 \(n\) 维复线性空间 \(V\) 上的线性变换，其特征多项式的不可约分解为 \(f(\lambda)=(\lambda-\lambda_1)^{r_1}(\lambda-\lambda_2)^{r_2}\cdots(\lambda-\lambda_k)^{r_k}\)，其中 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_k\) 是 \(\varphi\) 的全体不同特征值。令 \(V_i=\operatorname{Ker}(\varphi-\lambda_i \symbfit{I})^{r_i}\)，证明：
+\begin{equation}\label{eq:7.16}
+ V=V_1\oplus V_2\oplus\cdots\oplus V_k.
+\end{equation}
+\par\indent 证明\enspace 由\hyperref[ex:7.87]{例 7.87} 即得。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 事实上，\(V_i\) 就是 \(\varphi\) 的根子空间（参考教材 [1] 的定义 7.7.2 之前的证明），故 \eqref{eq:7.16} 式称为 \(V\) 的根子空间直和分解。若将 \(\varphi\) 限制在 \(V_i\) 上，则由\hyperref[ex:7.87]{例 7.87} 可知其特征多项式就是 \((\lambda-\lambda_i)^{r_i}\)。由 \eqref{eq:7.16} 式可知，要求 \(V\) 的一组基，使得 \(\varphi\) 的表示矩阵相对简单的问题可归结为求 \(V_i\) 的一组基，使得 \(\varphi|_{V_i}\) 的表示矩阵相对简单。又因为 \(\varphi|_{V_i}-\lambda_i \symbfit{I}\) 在 \(V_i\) 上是幂零的，故只要对幂零线性变换求出其 Jordan 标准型即可。
+
+\BookEntry{例 7.89}{ex:7.89}
+设 \(\psi\) 是 \(n\) 维复线性空间 \(V\) 上的幂零线性变换，证明：存在 \(V\) 的一组基，使得 \(\psi\) 在这组基下的表示矩阵为 \(\operatorname{diag}\{\symbfit{J}_{r_1}(0),\allowbreak \symbfit{J}_{r_2}(0),\allowbreak \dots,\allowbreak \symbfit{J}_{r_s}(0)\}\)，其中 \(\symbfit{J}_{r_i}(0)\) 是零特征值的 \(r_i\) 阶 Jordan 块。
+
+\par\indent 证明\enspace 对 \(n\) 进行归纳。当 \(n=1\) 时，结论显然成立。设维数小于 \(n\) 时结论成立，现证 \(n\) 维的情形。设 \(k\) 为正整数，使得 \(\psi^k=0\)，但 \(\psi^{k-1}\ne0\)，故存在 \(v\in V\)，使得 \(\psi^{k-1}(v)\ne0\)。由\hyperref[ex:4.8]{例 4.8} 可知，\(v,\allowbreak \psi(v),\allowbreak \dots,\allowbreak \psi^{k-1}(v)\) 线性无关，它们生成的子空间记为 \(U\)。若 \(U=V\)，则 \(\psi\) 在基 \(\{\psi^{n-1}(v),\allowbreak \dots,\allowbreak \psi(v),\allowbreak v\}\) 下的表示矩阵为 \(\symbfit{J}_n(0)\)，结论成%
+% 原 PDF 425，原印 415。
+立。以下假设 \(U\ne V\)，并且 \(W\) 是满足 \(W\cap U=0\) 的维数最大的 \(\psi\)-不变子空间，我们来证明 \(V=U\oplus W\)。一旦得证，对 \(W\) 用归纳假设，命题自然成立。用反证法，假设存在 \(V\) 中向量 \(\symbfit{\alpha}\notin U\oplus W\)。因为 \(\psi^k(\symbfit{\alpha})=0\)，所以存在正整数 \(t\)，使得 \(\psi^t(\symbfit{\alpha})\in U\oplus W\)，但 \(\psi^{t-1}(\symbfit{\alpha})\notin U\oplus W\)。令 \(\symbfit{\beta}=\psi^{t-1}(\symbfit{\alpha})\)，因为 \(\psi(\symbfit{\beta})\in U\oplus W\)，故可设 \(\psi(\symbfit{\beta})=u+w\)，其中 \(u\in U,\allowbreak \ w\in W\)，于是
+\[
+ 0=\psi^k(\symbfit{\beta})=\psi^{k-1}(\psi(\symbfit{\beta}))=\psi^{k-1}(u)+\psi^{k-1}(w),
+\]
+从而 \(\psi^{k-1}(u)=-\psi^{k-1}(w)\in U\cap W=0\)，即有 \(\psi^{k-1}(u)=0\)。因为 \(u\in U\)，故可设
+\[
+ u=b_0v+b_1\psi(v)+\cdots+b_{k-1}\psi^{k-1}(v),
+\]
+从而有 \(b_0\psi^{k-1}(v)=0\)。由于 \(\psi^{k-1}(v)\ne0\)，故 \(b_0=0\)，于是
+\[
+ u=b_1\psi(v)+\cdots+b_{k-1}\psi^{k-1}(v).
+\]
+若令 \(x=b_1v+b_2\psi(v)+\cdots+b_{k-1}\psi^{k-2}(v)\)，则 \(u=\psi(x)\)，从而 \(w=\psi(\symbfit{\beta})-u=\psi(\symbfit{\beta}-x)\)。因为 \(\symbfit{\beta}\notin U\oplus W\)，故 \(\symbfit{\beta}-x\notin U\oplus W\)，从而有直和 \(U\oplus W\oplus L(\symbfit{\beta}-x)\)。若令 \(W'=W\oplus L(\symbfit{\beta}-x)\)，则由 \(\psi(\symbfit{\beta}-x)=w\in W\) 可知 \(W'\) 也是 \(\psi\)-不变子空间。显然 \(W'\) 的维数大于 \(W\) 的维数，这与 \(W\) 维数最大的假设矛盾。 \(\mdlgwhtsquare\)
+
+将\hyperref[ex:7.88]{例 7.88} 和例 7.89 合在一起，即得 Jordan 标准型的几何构造：
+
+\BookEntry{定理}{thm:white-7-10-jordan}
+设 \(\varphi\) 为 \(n\) 维复线性空间 \(V\) 上的线性变换，则存在 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\}\)，使得 \(\varphi\) 在这组基下的表示矩阵为 Jordan 标准型 \(\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \symbfit{J}_{r_2}(\lambda_2),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k)\}\)。
+
+\ItemHeading{2. Jordan 标准型的几何意义}
+
+从空间分解的角度来看，全空间 \(V\) 可分解为不同特征值的根子空间的直和，再由\hyperref[ex:7.89]{例 7.89} 的证明过程可知，每个根子空间可分解为若干个循环子空间的直和，因此全空间 \(V\) 可分解为若干个循环子空间的直和：
+\begin{equation}\label{eq:7.17}
+ V=C(\varphi-\lambda_1\symbfit{I}_V,\symbfit{e}_{r_1})\oplus C(\varphi-\lambda_2\symbfit{I}_V,\symbfit{e}_{r_1+r_2})
+ \oplus\cdots\oplus C(\varphi-\lambda_k\symbfit{I}_V,\symbfit{e}_n),
+\end{equation}
+其中循环子空间 \(C(\varphi-\lambda_i\symbfit{I}_V,\allowbreak \symbfit{e}_{r_1+\cdots+r_i})\) 与 Jordan 块 \(\symbfit{J}_{r_i}(\lambda_i)\) 一一对应。这就是 Jordan 标准型的几何意义。
+
+具体来看 Jordan 块 \(\symbfit{J}_{r_1}(\lambda_1)\) 对应的循环子空间 \(C(\varphi-\lambda_1\symbfit{I}_V,\allowbreak \symbfit{e}_{r_1})\)。由表示矩阵的定义可知
+\[
+ \varphi(\symbfit{e}_1)=\lambda_1\symbfit{e}_1,\quad\varphi(\symbfit{e}_2)=\symbfit{e}_1+\lambda_1\symbfit{e}_2,\quad\dots,\quad
+ \varphi(\symbfit{e}_{r_1})=\symbfit{e}_{r_1-1}+\lambda_1\symbfit{e}_{r_1}.
+\]
+
+% 原 PDF 426，原印 416。
+令 \(\varphi_1=\varphi-\lambda_1 \symbfit{I}_V\)，则有如下的循环轨道：
+\[
+ \symbfit{e}_{r_1}\xrightarrow{\varphi_1}\symbfit{e}_{r_1-1}\xrightarrow{\varphi_1}\cdots
+ \xrightarrow{\varphi_1}\symbfit{e}_2\xrightarrow{\varphi_1}\symbfit{e}_1\xrightarrow{\varphi_1}0.
+\]
+反之，一个循环轨道也定义了一个循环子空间 \(C(\varphi-\lambda_1\symbfit{I}_V,\allowbreak \symbfit{e}_{r_1})\)。因此，全空间 \(V\) 的循环子空间直和分解 \eqref{eq:7.17} 一一对应于 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\}\) 分解为若干条互不相交的循环轨道的并集。
+
+\par\indent 注\enspace Jordan 标准型诱导的循环子空间直和分解与有理标准型诱导的循环子空间直和分解是不同的。下面以 \(C(\varphi-\lambda_1\symbfit{I}_V,\allowbreak \symbfit{e}_{r_1})\) 为例进行说明：
+
+(1) 它是关于 \(\varphi-\lambda_1\symbfit{I}_V\)（而不是关于 \(\varphi\)）的循环子空间；
+
+(2) 它的循环向量是 \(\symbfit{J}_{r_1}(\lambda_1)\) 对应的基向量中的最后一个向量 \(\symbfit{e}_{r_1}\)；
+
+(3) 特别要求 \(\symbfit{e}_1\xrightarrow{\varphi-\lambda_1 \symbfit{I}_V}0\)，这是 Jordan 块所特有的，一般的循环子空间并没有这个要求。
+
+Jordan 标准型的几何意义有很多有趣的应用，例如在 \S~7.7，我们利用循环轨道给出了求 Jordan 标准型的过渡矩阵的第三种方法。下面再来看 3 个应用。
+
+例 7.89 的证法 2\quad 我们用循环轨道来给出一个更直接的证明。对 \(V\) 的维数进行归纳。当 \(n=1\) 时，结论显然成立。设维数小于 \(n\) 时结论成立，现证 \(n\) 维的情形。注意到 \(\psi\) 是不可逆线性变换，故 \(\operatorname{\symbfit{I}m}\psi\) 的维数小于 \(n\)，将 \(\psi\) 限制在 \(\operatorname{\symbfit{I}m}\psi\) 上，由归纳假设可知，\(\operatorname{\symbfit{I}m}\psi\) 中存在 \(t\) 条长度分别为 \(s_i\) 的循环轨道 \(\mathrm{O}_i\)：
+\[
+ \mathrm{O}_i:\quad u_i\xrightarrow{\psi}\psi(u_i)\xrightarrow{\psi}\cdots
+ \xrightarrow{\psi}\psi^{s_i-2}(u_i)\xrightarrow{\psi}\psi^{s_i-1}(u_i)
+ \xrightarrow{\psi}0,\quad1\le i\le t.
+\]
+注意到 \(\{\psi^{s_1-1}(u_1),\allowbreak \dots,\allowbreak \psi^{s_t-1}(u_t)\}\) 线性无关并且都属于 \(\operatorname{Ker}\psi\)，故可将它们扩张为 \(\operatorname{Ker}\psi\) 的一组基 \(\{\psi^{s_1-1}(u_1),\allowbreak \dots,\allowbreak \psi^{s_t-1}(u_t),\allowbreak w_1,\allowbreak \dots,\allowbreak w_k\}\)。另一方面，若设 \(u_i=\psi(v_i)\ (1\le i\le t)\)，则容易验证下列 \(s_1+\cdots+s_t+t+k\) 个向量线性无关：
+\[
+ v_1,\psi(v_1),\dots,\psi^{s_1}(v_1);\ \dots\ ;\ v_t,\psi(v_t),\dots,\psi^{s_t}(v_t);\ w_1,\dots,w_k.
+\]
+由线性变换的维数公式可知 \(n=\dim V=\dim\operatorname{\symbfit{I}m}\psi+\dim\operatorname{Ker}\psi=s_1+s_2+\cdots+s_t+t+k\)，故上述向量组是 \(V\) 的一组基。因此，可将 \(\operatorname{\symbfit{I}m}\psi\) 的 \(t\) 条长度分别为 \(s_i\) 的循环轨道 \(\mathrm{O}_i\) 扩张为 \(V\) 的 \(t\) 条长度分别为 \(s_i+1\) 的循环轨道 \(\widetilde{\mathrm{O}}_i\)，再增加 \(k\) 条长度为 1 的循环轨道 \(\mathrm{N}_j\)，这就是 \(\psi\) 所有的循环轨道：
+\[
+\begin{aligned}
+ \widetilde{\mathrm{O}}_i:\quad &v_i\xrightarrow{\psi}\psi(v_i)\xrightarrow{\psi}\cdots
+ \xrightarrow{\psi}\psi^{s_i-1}(v_i)\xrightarrow{\psi}\psi^{s_i}(v_i)
+ \xrightarrow{\psi}0,\quad1\le i\le t;\\
+ \mathrm{N}_j:\quad &w_j\xrightarrow{\psi}0,\quad1\le j\le k,
+\end{aligned}
+\]
+这样便完成了证明。 \(\mdlgwhtsquare\)
+
+% 原 PDF 427，原印 417。
+\WhiteErrataSource{427}%
+\BookEntry{例 7.55}{ex:white-7-55-method2}
+设 \(\symbfit{J}=\symbfit{J}_n(0)\) 是特征值为零的 \(n\) 阶 Jordan 块，求 \(\symbfit{J}^m\ (m\ge1)\) 的 Jordan 标准型。
+
+\par\indent 解法 2\enspace 若 \(m\ge n\)，则 \(\symbfit{J}^m=\symbfit{O}\)，这就是它的 Jordan 标准型。下设 \(m<n\)，并作带余除法：\(n=mq+r\)，其中 \(0\le r<m\)。注意到 \(\symbfit{J}\) 的循环轨道只有一条：
+\[
+ \symbfit{J}_n(0):\quad \symbfit{e}_n\xrightarrow{\symbfit{J}}\symbfit{e}_{n-1}\xrightarrow{\symbfit{J}}\cdots\xrightarrow{\symbfit{J}}\symbfit{e}_2\xrightarrow{\symbfit{J}}\symbfit{e}_1\xrightarrow{\symbfit{J}}0,
+\]
+其中 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\) 是 \(n\) 维标准单位列向量。将上述 \(n\) 个基向量的顺序进行调整，可以发现 \(\symbfit{J}^m\) 的循环轨道分裂成了以下 \(m\) 条。若 \(r=0\)，略去第一组长度为 \(q+1\) 的链；若一组只有一条链，则首尾两行表示同一条链。
+\[
+\begin{aligned}
+ \symbfit{J}_{q+1}(0):\quad &\symbfit{e}_n\xrightarrow{\symbfit{J}^m}\symbfit{e}_{n-m}\xrightarrow{\symbfit{J}^m}\cdots\xrightarrow{\symbfit{J}^m}\symbfit{e}_r\xrightarrow{\symbfit{J}^m}0;\\[-1pt]
+ \vdots\quad&\\
+ \symbfit{J}_{q+1}(0):\quad &\symbfit{e}_{n-r+1}\xrightarrow{\symbfit{J}^m}\symbfit{e}_{n-r+1-m}\xrightarrow{\symbfit{J}^m}\cdots\xrightarrow{\symbfit{J}^m}\symbfit{e}_1\xrightarrow{\symbfit{J}^m}0;\\
+ \symbfit{J}_q(0):\quad &\symbfit{e}_{n-r}\xrightarrow{\symbfit{J}^m}\symbfit{e}_{n-r-m}\xrightarrow{\symbfit{J}^m}\cdots\xrightarrow{\symbfit{J}^m}e_m\xrightarrow{\symbfit{J}^m}0;\\[-1pt]
+ \vdots\quad&\\
+ \symbfit{J}_q(0):\quad &\symbfit{e}_{n-m+1}\xrightarrow{\symbfit{J}^m}\symbfit{e}_{n-2m+1}\xrightarrow{\symbfit{J}^m}\cdots\xrightarrow{\symbfit{J}^m}\symbfit{e}_{r+1}\xrightarrow{\symbfit{J}^m}0.
+\end{aligned}
+\]
+因此，\(\symbfit{J}^m\) 的 Jordan 标准型为 \(\operatorname{diag}\{\symbfit{J}_q(0),\allowbreak \dots,\allowbreak \symbfit{J}_q(0),\allowbreak \symbfit{J}_{q+1}(0),\allowbreak \dots,\allowbreak \symbfit{J}_{q+1}(0)\}\)，其中有 \(m-r\) 个 \(\symbfit{J}_q(0)\)，\(r\) 个 \(\symbfit{J}_{q+1}(0)\)。 \(\mdlgwhtsquare\)
+
+我们还可以利用循环轨道来计算不变子空间的个数。虽然\hyperref[ex:7.90]{下面的例题}与\hyperref[ex:4.51]{例 4.51}（取一组基 \(\{x^i/i!\ (0\le i\le n-1)\}\)）和第 4 章的解答题 5（相差一个转置）完全类似，但这里我们给出另外两种不同的证明。
+
+\BookEntry{例 7.90}{ex:7.90}
+设 \(n\) 维复线性空间 \(V\) 上的线性变换 \(\varphi\) 在一组基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\}\) 下的表示矩阵为 Jordan 块 \(\symbfit{J}_n(\lambda_0)\)，求所有的 \(\varphi\)-不变子空间。
+
+\par\indent 解法 1\enspace 令 \(\psi=\varphi-\lambda_0\symbfit{I}_V\)，则有循环轨道
+\[
+ \symbfit{J}_n(0):\quad \symbfit{e}_n\xrightarrow{\psi}\symbfit{e}_{n-1}\xrightarrow{\psi}\cdots\xrightarrow{\psi}\symbfit{e}_2\xrightarrow{\psi}\symbfit{e}_1\xrightarrow{\psi}0,
+\]
+并且 \(\varphi\)-不变子空间等价于 \(\psi\)-不变子空间。显然 \(V_i=L(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_i)\ (0\le i\le n)\) 都是 \(\psi\)-不变子空间，我们来证明 \(V\) 只有这 \(n+1\) 个 \(\psi\)-不变子空间。任取非零 \(\psi\)-不变子空间 \(U\)，设
+\[
+ k=\max\{i\mid\text{存在 }u\in U,\ u=c_1\symbfit{e}_1+\cdots+c_ie_i+\cdots+c_ne_n,\ \text{其中 }c_i\ne0\},
+\]
+% 原 PDF 428，原印 418。
+则 \(U\subseteq L(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_k)\)。另一方面，取 \(u\in U,\allowbreak \ u=c_1\symbfit{e}_1+c_2\symbfit{e}_2+\cdots+c_ke_k\)，使得 \(c_k\ne0\)，则由循环轨道可得 \(u=(c_1\psi^{k-1}+c_2\psi^{k-2}+\cdots+c_k\symbfit{I}_V)(\symbfit{e}_k)\)。令 \(g(\lambda)=c_1\lambda^{k-1}+c_2\lambda^{k-2}+\cdots+c_k\)，则 \((g(\lambda),\allowbreak \lambda^n)=1\)，于是存在 \(p(\lambda),\allowbreak q(\lambda)\)，使得 \(g(\lambda)p(\lambda)+\lambda^nq(\lambda)=1\)。在上式中代入 \(\lambda=\psi\) 并作用在 \(\symbfit{e}_k\) 上可得
+\[
+ \symbfit{e}_k=p(\psi)g(\psi)(\symbfit{e}_k)+q(\psi)\psi^n(\symbfit{e}_k)=p(\psi)(u)\in U,
+\]
+于是由循环轨道可得 \(\symbfit{e}_i\in U\ (1\le i\le k)\)，从而 \(U=L(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_k)\)。
+
+\par\indent 解法 2\enspace 任取非零 \(\varphi\)-不变子空间 \(U\)，容易证明限制变换 \(\varphi|_U\) 的特征多项式是 \(\varphi\) 的特征多项式 \((\lambda-\lambda_0)^n\) 的因式，不妨设为 \((\lambda-\lambda_0)^k\)，其中 \(1\le k\le n\)，由 Cayley-Hamilton 定理可知 \(U\subseteq\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^k=\operatorname{Ker}\psi^k\)。任取 \(v=\sum_{i=1}^n c_ie_i\in\operatorname{Ker}\psi^k\)，则
+\[
+ 0=\psi^k(v)=c_{k+1}\psi^k(\symbfit{e}_{k+1})+\cdots+c_n\psi^k(\symbfit{e}_n)=c_{k+1}\symbfit{e}_1+\cdots+c_ne_{n-k},
+\]
+于是 \(c_{k+1}=\cdots=c_n=0\)，从而 \(\operatorname{Ker}\psi^k=L(\symbfit{e}_1,\allowbreak \dots,\allowbreak \symbfit{e}_k)\)。注意到 \(k=\deg(\lambda-\lambda_0)^k=\dim U\le\dim\operatorname{Ker}\psi^k=k\)，故 \(U=\operatorname{Ker}\psi^k=L(\symbfit{e}_1,\allowbreak \dots,\allowbreak \symbfit{e}_k)\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.91}{ex:7.91}
+设 \(\varphi\) 是 \(n\) 维复线性空间 \(V\) 上的线性变换，其特征多项式 \(f(\lambda)\) 等于其极小多项式 \(m(\lambda)\)，求所有的 \(\varphi\)-不变子空间。
+
+\par\indent 解\enspace 设
+\[
+ f(\lambda)=m(\lambda)=(\lambda-\lambda_1)^{r_1}(\lambda-\lambda_2)^{r_2}\cdots(\lambda-\lambda_k)^{r_k},
+\]
+其中 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_k\) 是 \(\varphi\) 的全体不同的特征值。令 \(V_i=\operatorname{Ker}(\varphi-\lambda_i\symbfit{I}_V)^{r_i}\) 为对应的根子空间，则 \(V=V_1\oplus V_2\oplus\cdots\oplus V_k\)。设 \(\varphi|_{V_i}\) 的特征多项式为 \(\symbfit{f}_i(\lambda)\)，极小多项式为 \(m_i(\lambda)\)，则由\hyperref[ex:7.87]{例 7.87} 可知，\(\symbfit{f}_i(\lambda)=m_i(\lambda)=(\lambda-\lambda_i)^{r_i}\)。任取 \(V\) 的 \(\varphi\)-不变子空间 \(U\)，设 \(\varphi|_U\) 的特征多项式为 \(g(\lambda)\)，则 \(g(\lambda)\mid f(\lambda)\)。若设
+\[
+ g(\lambda)=(\lambda-\lambda_1)^{s_1}(\lambda-\lambda_2)^{s_2}\cdots(\lambda-\lambda_k)^{s_k},
+ \quad U_i=\operatorname{Ker}(\varphi|_U-\lambda_i\symbfit{I}_U)^{s_i},
+\]
+则由\hyperref[ex:7.87]{例 7.87} 可知 \(U=U_1\oplus U_2\oplus\cdots\oplus U_k\)，其中 \(U_i\) 是 \(V_i\) 的 \(\varphi\)-不变子空间。由\hyperref[ex:7.90]{例 7.90} 的证明过程可得到 \(U_i\) 的结构（共有 \(r_i+1\) 个），进一步可得到 \(\varphi\)-不变子空间 \(U\) 的结构。因此，\(V\) 的 \(\varphi\)-不变子空间一共有 \((r_1+1)(r_2+1)\cdots(r_k+1)\) 个。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 若 \(f(\lambda)\ne m(\lambda)\)，则存在某个特征值 \(\lambda_0\)，它至少有两个初等因子，从而其特征子空间的维数大于等于 2，故此时 \(V\) 有无穷个 \(\varphi\)-不变子空间。由此可得：\(n\) 维复线性空间 \(V\) 是循环空间 \(C(\varphi,\allowbreak \symbfit{\alpha})\) 的充要条件是 \(V\) 只有有限个 \(\varphi\)-不变子空间。
+

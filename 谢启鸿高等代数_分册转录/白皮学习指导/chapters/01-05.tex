@@ -1,0 +1,158 @@
+% PDF 031 / 原印 21，自 §1.5 起
+\section{拆分法}
+\textbf{拆分法}\enspace 利用行列式的性质 6 可将一个行列式拆分为两个或多个行列式之和来计算。合理地运用拆分法会起到很好的化简效果。比如在\hyperref[ex:1.16]{例 1.16} 中，我们就用拆分法得到了递推式。\hyperref[ex:1.22]{例 1.22} 是运用拆分法的一个典型例子，也是一个重要的模板，在后面的例题中有众多的应用。
+
+\BookEntry{例 1.22}{ex:1.22}设 \(t\) 是一个参数，
+\[
+|\symbfit{A}(t)|=\begin{vmatrix}
+a_{11}+t&a_{12}+t&\cdots&a_{1n}+t\\
+a_{21}+t&a_{22}+t&\cdots&a_{2n}+t\\
+\vdots&\vdots&&\vdots\\
+a_{n1}+t&a_{n2}+t&\cdots&a_{nn}+t
+\end{vmatrix},
+\]
+求证：
+\[
+|\symbfit{A}(t)|=|\symbfit{A}(0)|+t\sum_{i,j=1}^n A_{ij},
+\]
+其中 \(A_{ij}\) 是 \(a_{ij}\) 在 \(|\symbfit{A}(0)|\) 中的代数余子式。
+\par\indent 证明\enspace 将行列式的第一列拆成两列再展开：
+\[
+|\symbfit{A}(t)|=\begin{vmatrix}
+a_{11}&a_{12}+t&\cdots&a_{1n}+t\\
+a_{21}&a_{22}+t&\cdots&a_{2n}+t\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}+t&\cdots&a_{nn}+t
+\end{vmatrix}
++\begin{vmatrix}
+t&a_{12}+t&\cdots&a_{1n}+t\\
+t&a_{22}+t&\cdots&a_{2n}+t\\
+\vdots&\vdots&&\vdots\\
+t&a_{n2}+t&\cdots&a_{nn}+t
+\end{vmatrix}.
+\]
+
+% PDF 032 / 原印 22
+上式右边的第二个行列式用 \(-1\) 乘以第一列加到后面的列上去，得到：
+\[
+\begin{vmatrix}
+t&a_{12}&\cdots&a_{1n}\\
+t&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+t&a_{n2}&\cdots&a_{nn}
+\end{vmatrix}
+=t(A_{11}+A_{21}+\cdots+A_{n1}).
+\]
+再对另一个行列式的第二列拆成两列展开，不断这样做下去就可得到结论。\(\mdlgwhtsquare\)
+\par\indent 注\enspace 用上面的方法不难证明更一般的结论。
+
+\textbf{推论}\enspace 设
+\[
+|\symbfit{A}|=\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{vmatrix},
+\]
+则
+\[
+|\symbfit{A}(t_1,t_2,\cdots,t_n)|=\begin{vmatrix}
+a_{11}+t_1&a_{12}+t_2&\cdots&a_{1n}+t_n\\
+a_{21}+t_1&a_{22}+t_2&\cdots&a_{2n}+t_n\\
+\vdots&\vdots&&\vdots\\
+a_{n1}+t_1&a_{n2}+t_2&\cdots&a_{nn}+t_n
+\end{vmatrix}
+=|\symbfit{A}|+\sum_{j=1}^n\left(t_j\sum_{i=1}^n A_{ij}\right).
+\]
+我们将用\hyperref[ex:1.22]{上面例题}的结论来计算下面的行列式。虽然这个行列式可以直接套用\hyperref[ex:1.16]{例 1.16} 的结论，但是下面的方法仍具有一定的启发性。
+
+\BookEntry{例 1.23}{ex:1.23}计算 \(n\) 阶行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+a&b&\cdots&b\\
+c&a&\cdots&b\\
+\vdots&\vdots&&\vdots\\
+c&c&\cdots&a
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 令
+\[
+|\symbfit{A}(t)|=\begin{vmatrix}
+a+t&b+t&\cdots&b+t\\
+c+t&a+t&\cdots&b+t\\
+\vdots&\vdots&&\vdots\\
+c+t&c+t&\cdots&a+t
+\end{vmatrix}
+=|\symbfit{A}|+tu,\quad u=\sum_{i,j=1}^n A_{ij}.
+\]
+
+% PDF 033 / 原印 23
+注意 \(u\) 和 \(t\) 无关。当 \(t=-b\) 时，可得
+\[
+|\symbfit{A}(-b)|=\begin{vmatrix}
+a-b&0&\cdots&0\\
+c-b&a-b&\cdots&0\\
+\vdots&\vdots&&\vdots\\
+c-b&c-b&\cdots&a-b
+\end{vmatrix}
+=|\symbfit{A}|-bu=(a-b)^n.
+\]
+同理，当 \(t=-c\) 时，\(|\symbfit{A}(-c)|=|\symbfit{A}|-cu=(a-c)^n\)。若 \(b\ne c\)，消去 \(u\) 可得
+\[
+|\symbfit{A}|=\frac{b(a-c)^n-c(a-b)^n}{b-c}.
+\]
+若 \(b=c\)，这是一个各行和相等的行列式，用求和法可得
+\[
+|\symbfit{A}|=(a+(n-1)b)(a-b)^{n-1}.\ \mdlgwhtsquare
+\]
+\BookEntry{例 1.24}{ex:1.24}设 \(f_1(x),f_2(x),\cdots,f_n(x)\) 是次数不超过 \(n-2\) 的多项式，求证：对任意 \(n\) 个数 \(a_1,a_2,\cdots,a_n\)，均有
+\[
+\begin{vmatrix}
+f_1(a_1)&f_2(a_1)&\cdots&f_n(a_1)\\
+f_1(a_2)&f_2(a_2)&\cdots&f_n(a_2)\\
+\vdots&\vdots&&\vdots\\
+f_1(a_n)&f_2(a_n)&\cdots&f_n(a_n)
+\end{vmatrix}=0.
+\]
+\par\indent 证明\enspace 因为 \(f_k(x)\,(1\le k\le n)\) 的次数不超过 \(n-2\)，所以它们都是单项式\allowbreak \(1,x,\cdots,x^{n-2}\) 的线性组合。将原行列式中每一列的多项式都按这 \(n-1\) 个单项式进行拆分，最后得到若干个简单行列式之和，这些行列式中每一列的多项式只是单项式。由于行列式有 \(n\) 列，根据抽屉原理，至少有两列是共用同一个单项式（可能相差一个系数），于是这两列成比例，从而所有这样的简单行列式都等于零，因此原行列式也等于零。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.25}{ex:1.25}求下列 \(n\) 阶行列式的值：
+\[
+D_n=\begin{vmatrix}
+1+a_1^2&a_1a_2&\cdots&a_1a_n\\
+a_2a_1&1+a_2^2&\cdots&a_2a_n\\
+\vdots&\vdots&&\vdots\\
+a_na_1&a_na_2&\cdots&1+a_n^2
+\end{vmatrix}.
+\]
+
+% PDF 034 / 原印 24，§1.6 之前
+\par\indent 解\enspace 对第 \(n\) 列进行拆分，可得
+\[
+D_n=\begin{vmatrix}
+1+a_1^2&a_1a_2&\cdots&0\\
+a_2a_1&1+a_2^2&\cdots&0\\
+\vdots&\vdots&&\vdots\\
+a_na_1&a_na_2&\cdots&1
+\end{vmatrix}
++\begin{vmatrix}
+1+a_1^2&a_1a_2&\cdots&a_1a_n\\
+a_2a_1&1+a_2^2&\cdots&a_2a_n\\
+\vdots&\vdots&&\vdots\\
+a_na_1&a_na_2&\cdots&a_n^2
+\end{vmatrix}.
+\]
+上式右边第一个行列式等于 \(D_{n-1}\)。若 \(a_n\ne0\)，则第二个行列式的第 \(n\) 列可消去前面 \(n-1\) 列成比例的部分，由此可得
+\[
+D_n=D_{n-1}+\begin{vmatrix}
+1&0&\cdots&a_1a_n\\
+0&1&\cdots&a_2a_n\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&a_n^2
+\end{vmatrix}=D_{n-1}+a_n^2.
+\]
+若 \(a_n=0\)，则第二个行列式等于零，上述递推式仍然成立。最后由递推式易得
+\[
+D_n=1+\sum_{i=1}^n a_i^2.\ \mdlgwhtsquare
+\]

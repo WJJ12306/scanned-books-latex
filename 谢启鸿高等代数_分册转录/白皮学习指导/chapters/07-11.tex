@@ -1,0 +1,204 @@
+% 原 PDF 429，原印 419。
+\section{一般数域上的相似标准型}
+
+前面已经介绍了复数域上 Jordan 标准型理论的众多应用，不过有时候我们需要考虑的问题仅在数域 \(\mathbb K\) 上，或者问题本身并不能延拓到复数域上，这时我们就不能运用 Jordan 标准型这一工具了。另一方面，虽然在数域 \(\mathbb K\) 上有有理标准型理论，但有理标准型的确不够精细，处理一些问题往往不够用。因此遇到数域 \(\mathbb K\) 上的相似问题，我们该如何处理呢？一般来说，可以有 3 种处理方法。第一种方法是先将问题转化成几何语言，再利用线性变换理论进行研究；第二种方法是先将问题转化成代数语言，再把数域 \(\mathbb K\) 上的矩阵自然地看成是复矩阵进行研究，最后利用高等代数中若干概念在基域扩张下的不变性（参考 [7]）将所得结果返回到数域 \(\mathbb K\) 上；第三种方法是利用一般数域上基于初等因子的相似标准型理论对问题进行研究。为了说明前两种方法，我们来看数域 \(\mathbb K\) 上的两个典型例题。
+
+\BookEntry{例 7.92}{ex:7.92}
+设 \(V\) 是数域 \(\mathbb K\) 上的 \(n\) 维线性空间，\(\varphi\) 是 \(V\) 上秩小于 \(n\) 的线性变换，求证：\(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\) 的充要条件是 0 是 \(\varphi\) 的极小多项式的单根。
+
+\par\indent 分析\enspace 当 \(\mathbb K=\mathbb{C}\) 时，可以利用 Jordan 标准型理论进行证明。若特征值 0 是 \(\varphi\) 的极小多项式的单根，则可设 \(\varphi\) 的初等因子组为 \(\lambda,\allowbreak \dots,\allowbreak \lambda,\allowbreak (\lambda-\lambda_1)^{r_1},\allowbreak \dots,\allowbreak (\lambda-\lambda_s)^{r_s}\)，其中 \(\lambda_1,\allowbreak \dots,\allowbreak \lambda_s\) 是非零特征值，且有 \(k\) 个 \(\lambda\)。因此，存在 \(V\) 的一组基 \(e_1,\allowbreak \dots,\allowbreak e_k,\allowbreak e_{k+1},\allowbreak \dots,\allowbreak e_n\)，使得 \(\varphi\) 在这组基下的表示矩阵为 \(\operatorname{diag}\{0,\allowbreak \dots,\allowbreak 0,\allowbreak \symbfit{J}_{r_1}(\lambda_1),\allowbreak \dots,\allowbreak \symbfit{J}_{r_s}(\lambda_s)\}\)。容易验证 \(\operatorname{Ker}\varphi=L(e_1,\allowbreak \dots,\allowbreak e_k),\allowbreak \ \operatorname{\symbfit{I}m}\varphi=L(e_{k+1},\allowbreak \dots,\allowbreak e_n)\)，于是 \(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\)。反之，若 \(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\)，则 \(\operatorname{Ker}\varphi\cap\operatorname{\symbfit{I}m}\varphi=0\)，由\hyperref[ex:7.40]{例 7.40} 充分性的证明可知，\(\varphi\) 关于特征值 0 的 Jordan 块都是一阶的，因此 0 是 \(\varphi\) 的极小多项式的单根。然而，当 \(\mathbb K\ne\mathbb{C}\) 时，上述讨论就不再适用了，并且本题的结论也不能简单地延拓到复数域上，因为 \(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\) 是数域 \(\mathbb K\) 上线性空间的直和分解，一般并不能看成是复数域上线性空间的直和分解。接下去让我们来看看前两种方法是如何巧妙地解决问题的。
+
+\par\indent 证法 1\enspace 若 \(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\)，则由\hyperref[ex:4.36]{例 4.36} 可知，\(\operatorname{Ker}\varphi=\operatorname{Ker}\varphi^2=\cdots\)。设 \(\varphi\) 的极小多项式 \(m(\lambda)=\lambda^kg(\lambda)\)，其中 \(g(0)\ne0\)，我们来证明 \(k=1\)。用反证法，假设 \(k\ge2\)，则对任意的 \(\symbfit{\alpha}\in V\)，有 \(\varphi^kg(\varphi)(\symbfit{\alpha})=0\)，从而 \(g(\varphi)(\symbfit{\alpha})\in\operatorname{Ker}\varphi^k=\operatorname{Ker}\varphi\)，于是 \(\varphi g(\varphi)(\symbfit{\alpha})=0\) 对任意的 \(\symbfit{\alpha}\in V\) 成立，即 \(\varphi g(\varphi)=0\)，因此 \(\varphi\) 适合多项式 \(\lambda g(\lambda)\)，其次数比极小多项式的次数还小，这就导出了矛盾。反之，设 \(\varphi\) 的极小多项式 \(m(\lambda)=\lambda g(\lambda)\)，其中 \(g(0)\ne0\)，则由\hyperref[ex:6.94]{例 6.94} 的注 (2) 可知，\(V=V_1\oplus V_2\)，其中 \(V_1=\operatorname{Ker}\varphi=\operatorname{\symbfit{I}m}g(\varphi),\allowbreak \ V_2=\operatorname{Ker}g(\varphi)=\operatorname{\symbfit{I}m}\varphi\)，于是 \(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\)。
+
+\par\indent 证法 2\enspace 由\hyperref[ex:4.36]{例 4.36} 可知，\(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\) 当且仅当 \(\mathrm r(\varphi)=\mathrm r(\varphi^2)\)，因此我们只要证明：\(\mathrm r(\varphi)=\mathrm r(\varphi^2)\) 当且仅当 0 是 \(\varphi\) 的极小多项式的单根。任取 \(\varphi\) 在某组基下%
+% 原 PDF 430，原印 420。
+的表示矩阵 \(\symbfit{A}\)，则上述问题的代数版本是：\(\mathrm r(\symbfit{A})=\mathrm r(\symbfit{A}^2)\) 当且仅当 0 是 \(\symbfit{A}\) 的极小多项式的单根。注意到数域 \(\mathbb K\) 上的矩阵可自然地看成是复矩阵，并且矩阵的秩和极小多项式在基域扩张下不改变，因此我们可以把 \(\symbfit{A}\) 当作复矩阵进行证明（即本题分析中的讨论，其中用\hyperref[ex:7.41]{例 7.41} 替代\hyperref[ex:7.40]{例 7.40} 的引用），具体细节请读者自行完成。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.93}{ex:7.93}
+设 \(\symbfit{A}\) 是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵，求证：\(\symbfit{A}\) 相似于 \(\operatorname{diag}\{\symbfit{B},\allowbreak \symbfit{C}\}\)，其中 \(\symbfit{B}\) 是 \(\mathbb K\) 上的幂零矩阵，\(\symbfit{C}\) 是 \(\mathbb K\) 上的可逆矩阵。
+
+\par\indent 分析\enspace 本题是\hyperref[ex:7.65]{例 7.65} 的推广，即将复数域上的结论推广到数域 \(\mathbb K\) 上。不过，\allowbreak\hyperref[ex:7.65]{\mbox{例 7.65}}\allowbreak{} 的证明利用了 Jordan 标准型理论，显然在数域 \(\mathbb K\) 上不再适用。通常当我们考虑线性变换的问题时，数域都是事先给定的，从而在讨论的过程中不会涉及数域的问题。因此我们可用第一种方法来处理本题，即把代数问题转化成几何问题，然后再用线性变换理论加以解决。本题的几何版本为：设 \(V\) 是数域 \(\mathbb K\) 上的 \(n\) 维线性空间，\(\varphi\) 是 \(V\) 上的线性变换，证明：\(V=V_1\oplus V_2\)，其中 \(V_1,\allowbreak V_2\) 都是 \(\varphi\)-不变子空间，且 \(\varphi|_{V_1}\) 是幂零线性变换，\(\varphi|_{V_2}\) 是可逆线性变换。我们可用两种几何方法来证明这一结论。
+
+\par\indent 证法 1\enspace 设 \(\varphi\) 的特征多项式为 \(f(\lambda)=\lambda^kg(\lambda)\)，其中 \(0\le k\le n,\allowbreak \ g(0)\ne0\)。注意到 \((\lambda^k,\allowbreak g(\lambda))=1\)，故由\hyperref[ex:6.94]{例 6.94} 可知，\(V=V_1\oplus V_2\)，其中 \(V_1=\operatorname{Ker}\varphi^k,\allowbreak \ V_2=\operatorname{Ker}g(\varphi)\)，并且 \(\varphi|_{V_1}\) 的特征多项式是 \(\lambda^k\)，\(\varphi|_{V_2}\) 的特征多项式是 \(g(\lambda)\)。因此，\(\varphi|_{V_1}\) 是幂零线性变换，且由 \(\varphi|_{V_2}\) 的行列式值为 \((-1)^{n-k}g(0)\ne0\) 可知，\(\varphi|_{V_2}\) 是可逆线性变换。
+
+\par\indent 证法 2\enspace 由\hyperref[ex:4.35]{例 4.35} 可知，存在整数 \(m\in[0,\allowbreak n]\)，使得
+\[
+ V=\operatorname{Ker}\varphi^m\oplus\operatorname{\symbfit{I}m}\varphi^m,\quad
+ \operatorname{Ker}\varphi^m=\operatorname{Ker}\varphi^{m+1}=\cdots,\quad
+ \operatorname{\symbfit{I}m}\varphi^m=\operatorname{\symbfit{I}m}\varphi^{m+1}=\cdots.
+\]
+令 \(V_1=\operatorname{Ker}\varphi^m,\allowbreak \ V_2=\operatorname{\symbfit{I}m}\varphi^m\)，则 \(V=V_1\oplus V_2\)。因为 \(V_1=\operatorname{Ker}\varphi^m\)，所以 \(\varphi|_{V_1}\) 适合多项式 \(\lambda^m\)，从而它是幂零线性变换。因为 \(\varphi|_{V_2}\) 的像空间是 \(\varphi(\operatorname{\symbfit{I}m}\varphi^m)=\operatorname{\symbfit{I}m}\varphi^{m+1}=\operatorname{\symbfit{I}m}\varphi^m\)，所以 \(\varphi|_{V_2}\) 是满映射，从而它是可逆线性变换。 \(\mdlgwhtsquare\)
+
+上面只是比较简单的两道例题，如果希望能更一般地处理数域 \(\mathbb K\) 上的相似问题，那么我们可以运用数域 \(\mathbb K\) 上基于初等因子的相似标准型理论。事实上，\hyperref[ex:7.19]{例 7.19} 已经给出了数域 \(\mathbb K\) 上基于初等因子的有理标准型，接下去我们将给出数域 \(\mathbb K\) 上基于初等因子的 Jordan 标准型。这一理论跟之前阐述的数域 \(\mathbb K\) 上基于不变因子的有理标准型理论和复数域上的 Jordan 标准型理论之间有着密切的联系，无论是从引入的方法，还是从最终的结论来看，这一理论都是前面两种理论的自然延续和推广，因此不妨称之为广义 Jordan 标准型理论。
+
+先固定一些常用的记号。设 \(P(\lambda)=\lambda^m+a_1\lambda^{m-1}+\cdots+a_{m-1}\lambda+a_m\) 是 \(\mathbb K\) 上%
+% 原 PDF 431，原印 421。
+的首一多项式，我们用 \(\symbfit{F}(P(\lambda))\) 表示 \(P(\lambda)\) 的 Frobenius 块：
+\[
+ \symbfit{F}(P(\lambda))=\begin{pmatrix}
+ 0&1&0&\cdots&0\\0&0&1&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\
+ 0&0&0&\cdots&1\\-a_m&-a_{m-1}&-a_{m-2}&\cdots&-a_1
+ \end{pmatrix},
+\]
+用 \(\symbfit{C}_m\) 表示第 \((m,\allowbreak 1)\) 元素为 1，其他元素全为零的 \(m\) 阶矩阵：
+\[
+ \symbfit{C}_m=\begin{pmatrix}
+ 0&0&0&\cdots&0\\0&0&0&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\
+ 0&0&0&\cdots&0\\1&0&0&\cdots&0
+ \end{pmatrix}.
+\]
+设 \(\symbfit{A}\) 是 \(\mathbb K\) 上的 \(n\) 阶矩阵，其不变因子组为 \(1,\allowbreak \dots,\allowbreak 1,\allowbreak d_1(\lambda),\allowbreak \dots,\allowbreak d_k(\lambda)\)，其中 \(d_i(\lambda)\) 是非常数首一多项式，\(d_i(\lambda)\mid d_{i+1}(\lambda)\ (1\le i\le k-1)\)。根据定义，所有不变因子 \(d_i(\lambda)\) 的准素因子全体就是 \(\symbfit{A}\) 的初等因子组，因此 \(\symbfit{A}\) 的初等因子必为 \(P(\lambda)^e\) 的形状，其中 \(P(\lambda)\) 是 \(\mathbb K\) 上的首一不可约多项式，\(e\ge1\)。
+
+\BookEntry{例 7.94}{ex:7.94}
+设 \(P(\lambda)=\lambda^m+a_1\lambda^{m-1}+\cdots+a_{m-1}\lambda+a_m\) 是 \(\mathbb K\) 上的首一不可约多项式，\(e\) 是正整数，证明下列矩阵的不变因子组均为 \(1,\allowbreak \dots,\allowbreak 1,\allowbreak P(\lambda)^e\)：
+\[
+\begin{aligned}
+ (1)\quad \symbfit{J}_e(P(\lambda)) &=
+ \begin{pmatrix}
+ \symbfit{F}(P(\lambda))&\symbfit{I}_m&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{O}\\
+ \symbfit{O}&\symbfit{F}(P(\lambda))&\symbfit{I}_m&\cdots&\symbfit{O}&\symbfit{O}\\
+ \vdots&\vdots&\vdots&&\vdots&\vdots\\
+ \symbfit{O}&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{F}(P(\lambda))&\symbfit{I}_m\\
+ \symbfit{O}&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{F}(P(\lambda))
+ \end{pmatrix};\\
+ (2)\quad \widetilde{\symbfit{J}}_e(P(\lambda)) &=
+ \begin{pmatrix}
+ \symbfit{F}(P(\lambda))&\symbfit{C}_m&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{O}\\
+ \symbfit{O}&\symbfit{F}(P(\lambda))&\symbfit{C}_m&\cdots&\symbfit{O}&\symbfit{O}\\
+ \vdots&\vdots&\vdots&&\vdots&\vdots\\
+ \symbfit{O}&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{F}(P(\lambda))&\symbfit{C}_m\\
+ \symbfit{O}&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{F}(P(\lambda))
+ \end{pmatrix}.
+\end{aligned}
+\]
+\begin{sloppypar}
+\par\indent 证明\enspace (1) 由有理标准型理论可知，\(\symbfit{F}(P(\lambda))\) 的特征多项式和极小多项式都是 \(P(\lambda)\)，
+故 \(\symbfit{J}_e(P(\lambda))\) 的特征多项式为 \(P(\lambda)^e\)，从而 \(\symbfit{J}_e(P(\lambda))\) 的极小多项式为 \(P(\lambda)^l\)，其%
+% 原 PDF 432，原印 422。
+中 \(1\le l\le e\)。下面验证 \(\symbfit{J}_e(P(\lambda))\) 不适合 \(P(\lambda)^{e-1}\)，从而 \(\symbfit{J}_e(P(\lambda))\) 的极小多项式必为 \(P(\lambda)^e\)。以下简记 \(g(\lambda)=P(\lambda)^{e-1},\allowbreak \ \symbfit{F}=\symbfit{F}(P(\lambda))\)，则通过分块矩阵的计算可得
+\end{sloppypar}
+\[
+ g(\symbfit{J}_e(P(\lambda)))=
+ \begin{pmatrix}
+ g(\symbfit{F})&\frac1{1!}g'(\symbfit{F})&\frac1{2!}g^{(2)}(\symbfit{F})&\cdots&\frac1{(e-1)!}g^{(e-1)}(\symbfit{F})\\
+ &g(\symbfit{F})&\frac1{1!}g'(\symbfit{F})&\cdots&\frac1{(e-2)!}g^{(e-2)}(\symbfit{F})\\
+ &&g(\symbfit{F})&\cdots&\frac1{(e-3)!}g^{(e-3)}(\symbfit{F})\\
+ &&&\ddots&\vdots\\
+ &&&&g(\symbfit{F})
+ \end{pmatrix}.
+\]
+由 Cayley-Hamilton 定理可得 \(P(\symbfit{F})=\symbfit{O}\)，从而 \(g^{(i)}(\symbfit{F})=\symbfit{O}\ (0\le i\le e-2)\)，但 \(g^{(e-1)}(\symbfit{F})=(e-1)!P'(\symbfit{F})^{e-1}\)。由于 \(P(\lambda)\) 是不可约多项式，故 \((P(\lambda),\allowbreak P'(\lambda))=1\)，进一步有 \((P(\lambda),\allowbreak P'(\lambda)^{e-1})=1\)，从而由\hyperref[ex:6.84]{例 6.84} 可知，\(P'(\symbfit{F})^{e-1}\) 是可逆矩阵，于是 \(\frac1{(e-1)!}g^{(e-1)}(\symbfit{F})=P'(\symbfit{F})^{e-1}\ne \symbfit{O}\)，即有 \(g(\symbfit{J}_e(P(\lambda)))\ne \symbfit{O}\)。因此 \(\symbfit{J}_e(P(\lambda))\) 的极小多项式为 \(P(\lambda)^e\)，其不变因子组为 \(1,\allowbreak \dots,\allowbreak 1,\allowbreak P(\lambda)^e\)。
+
+(2) 我们来计算 \(\widetilde{\symbfit{J}}_e(P(\lambda))\) 的 \(me-1\) 阶行列式因子，注意到特征矩阵 \(\lambda \symbfit{I}-\widetilde{\symbfit{J}}_e(P(\lambda))\) 的前 \(me-1\) 行、后 \(me-1\) 列构成的 \(me-1\) 阶子式是一个主对角元全为 \(-1\) 的下三角行列式，其值为 \((-1)^{me-1}\)，故 \(\widetilde{\symbfit{J}}_e(P(\lambda))\) 的 \(me-1\) 阶行列式因子为 1。又 \(\widetilde{\symbfit{J}}_e(P(\lambda))\) 的 \(me\) 阶行列式因子为 \(P(\lambda)^e\)，故其行列式因子组为 \(1,\allowbreak \dots,\allowbreak 1,\allowbreak P(\lambda)^e\)，从而不变因子组也为 \(1,\allowbreak \dots,\allowbreak 1,\allowbreak P(\lambda)^e\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 7.95}{ex:7.95}
+设 \(\symbfit{A}\) 是 \(\mathbb K\) 上的 \(n\) 阶矩阵，它在 \(\mathbb K\) 上的初等因子组为 \(P_1(\lambda)^{e_1},\allowbreak P_2(\lambda)^{e_2},\allowbreak \dots,\allowbreak P_t(\lambda)^{e_t}\)，其中 \(P_i(\lambda)\) 是 \(\mathbb K\) 上的首一不可约多项式，\(e_i\ge1,\allowbreak \ 1\le i\le t\)，证明 \(\symbfit{A}\) 在 \(\mathbb K\) 上相似于下列分块对角矩阵：
+
+(1) \(\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{e_1}(P_1(\lambda)),\allowbreak \symbfit{J}_{e_2}(P_2(\lambda)),\allowbreak \dots,\allowbreak \symbfit{J}_{e_t}(P_t(\lambda))\}\)；
+
+(2) \(\widetilde{\symbfit{J}}=\operatorname{diag}\{\widetilde{\symbfit{J}}_{e_1}(P_1(\lambda)),\allowbreak \widetilde{\symbfit{J}}_{e_2}(P_2(\lambda)),\allowbreak \dots,\allowbreak \widetilde{\symbfit{J}}_{e_t}(P_t(\lambda))\}\)。
+
+\par\indent 证明\enspace 将 \(\lambda \symbfit{I}-\symbfit{J}\) 和 \(\lambda \symbfit{I}-\widetilde{\symbfit{J}}\) 按照每个分块依次进行 \(\lambda\)-矩阵的初等变换，由\hyperref[ex:7.94]{例 7.94} 可知，上述两个矩阵都相抵于
+\[
+ \operatorname{diag}\{1,\dots,1,P_1(\lambda)^{e_1};\,1,\dots,1,P_2(\lambda)^{e_2};
+ \,\dots;\,1,\dots,1,P_t(\lambda)^{e_t}\}.
+\]
+由\hyperref[ex:7.10]{例 7.10} 可知，\(\symbfit{J}\) 和 \(\widetilde{\symbfit{J}}\) 的初等因子组都是 \(P_1(\lambda)^{e_1},\allowbreak P_2(\lambda)^{e_2},\allowbreak \dots,\allowbreak P_t(\lambda)^{e_t}\)，即它们与 \(\symbfit{A}\) 在 \(\mathbb K\) 上有相同的初等因子组，因此它们与 \(\symbfit{A}\) 在 \(\mathbb K\) 上相似。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 例 7.95 中的 \(\symbfit{J}\) 和 \(\widetilde{\symbfit{J}}\) 均称为数域 \(\mathbb K\) 上基于初等因子的广义 Jordan 标准型。当 \(\mathbb K=\mathbb{C}\) 时，注意到不可约多项式都是一次的，故可设 \(P(\lambda)=\lambda-\lambda_0\)，则\hyperref[ex:7.94]{例 7.94} 中%
+% 原 PDF 433，原印 423。
+的广义 Jordan 块 \(\symbfit{J}_e(P(\lambda))\) 和 \(\widetilde{\symbfit{J}}_e(P(\lambda))\) 都变成了复数域上的 Jordan 块 \(\symbfit{J}_e(\lambda_0)\)，广义 Jordan 标准型 \(\symbfit{J}\) 和 \(\widetilde{\symbfit{J}}\) 都变成了复数域上的 Jordan 标准型。\(\symbfit{J}\) 和 \(\widetilde{\symbfit{J}}\) 之间的区别只是形式上的，即对每个广义 Jordan 块而言，其上次对角线上的矩阵一个是单位矩阵 \(\symbfit{I}_m\)，一个是矩阵 \(\symbfit{C}_m\)。从本质上看，这两种广义 Jordan 标准型其实是一致的，只不过在一些具体问题的讨论中，各有各的用途而已。
+
+下面我们来看一看实数域上的广义 Jordan 标准型。
+
+\BookEntry{例 7.96}{ex:7.96}
+设 \(\symbfit{A}\) 是实数域上的 \(n\) 阶矩阵，证明 \(\symbfit{A}\) 在实数域上相似于下列分块对角矩阵：
+
+(1) \(\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k),\allowbreak \symbfit{J}_{s_1}(a_1,\allowbreak b_1),\allowbreak \dots,\allowbreak \symbfit{J}_{s_l}(a_l,\allowbreak b_l)\}\)；
+
+(2) \(\widetilde{\symbfit{J}}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_k),\allowbreak \widetilde{\symbfit{J}}_{s_1}(a_1,\allowbreak b_1),\allowbreak \dots,\allowbreak \widetilde{\symbfit{J}}_{s_l}(a_l,\allowbreak b_l)\}\)，
+
+其中 \(\lambda_1,\allowbreak \dots,\allowbreak \lambda_k,\allowbreak a_1,\allowbreak b_1,\allowbreak \dots,\allowbreak a_l,\allowbreak b_l\) 都是实数，\(b_1,\allowbreak \dots,\allowbreak b_l\) 都非零，\(\symbfit{J}_{r_i}(\lambda_i)\) 表示以 \(\lambda_i\) 为特征值的通常意义下的 Jordan 块，\(\symbfit{R}_j=\begin{pmatrix}a_j&b_j\\-b_j&a_j\end{pmatrix}\)，\(\symbfit{C}_2=\begin{pmatrix}0&0\\1&0\end{pmatrix}\)，且
+\begingroup
+\setlength{\arraycolsep}{3pt}
+\[
+ \symbfit{J}_{s_j}(a_j,b_j)=
+ \begin{pmatrix}\symbfit{R}_j&\symbfit{I}_2&&&\\&\symbfit{R}_j&\symbfit{I}_2&&\\&&\ddots&\ddots&\\&&&\symbfit{R}_j&\symbfit{I}_2\\&&&&\symbfit{R}_j\end{pmatrix},
+ \quad\widetilde{\symbfit{J}}_{s_j}(a_j,b_j)=
+ \begin{pmatrix}\symbfit{R}_j&\symbfit{C}_2&&&\\&\symbfit{R}_j&\symbfit{C}_2&&\\&&\ddots&\ddots&\\&&&\symbfit{R}_j&\symbfit{C}_2\\&&&&\symbfit{R}_j\end{pmatrix}.
+\]
+\endgroup
+\par\indent 证明\enspace 注意到实数域上的不可约多项式是一次多项式或者是判别式小于零的二次多项式，故可设 \(\symbfit{A}\) 的初等因子组为 \((\lambda-\lambda_1)^{r_1},\allowbreak \dots,\allowbreak (\lambda-\lambda_k)^{r_k},\allowbreak ((\lambda-a_1)^2+b_1^2)^{s_1},\allowbreak \dots,\allowbreak ((\lambda-a_l)^2+b_l^2)^{s_l}\)，其中 \(\lambda_1,\allowbreak \dots,\allowbreak \lambda_k,\allowbreak a_1,\allowbreak b_1,\allowbreak \dots,\allowbreak a_l,\allowbreak b_l\) 都是实数，且 \(b_1,\allowbreak \dots,\allowbreak b_l\) 都非零。
+
+(1) 由\hyperref[ex:7.95]{例 7.95} (1) 可知，\(\symbfit{A}\) 实相似于
+\[
+ \operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\dots,\symbfit{J}_{r_k}(\lambda_k),\symbfit{J}_{s_1}((\lambda-a_1)^2+b_1^2),\dots,\symbfit{J}_{s_l}((\lambda-a_l)^2+b_l^2)\},
+\]
+注意到 \(\symbfit{F}((\lambda-a_j)^2+b_j^2)=\begin{pmatrix}0&1\\-(a_j^2+b_j^2)&2a_j\end{pmatrix}\) 与
+\(\symbfit{R}_j=\begin{pmatrix}a_j&b_j\\-b_j&a_j\end{pmatrix}\) 有相同的特征值 \(a_j\pm\mathrm i b_j\)，故它们在复数域上，从而也在实数域上相似。因为 \(\symbfit{J}_{s_j}((\lambda-a_j)^2+b_j^2)\) 的上次对角线都是 \(\symbfit{I}_2\)，所以不难把这种相似关系扩张到整个广义 Jordan 块上，从而 \(\symbfit{J}_{s_j}((\lambda-a_j)^2+b_j^2)\) 实相似于 \(\symbfit{J}_{s_j}(a_j,\allowbreak b_j)\)，于是 \(\symbfit{A}\) 实相似于 \(\symbfit{J}\)。
+
+(2) 因为 \(\widetilde{\symbfit{J}}_{s_j}((\lambda-a_j)^2+b_j^2)\) 的上次对角线都是 \(\symbfit{C}_2\)，所以用\hyperref[ex:7.95]{例 7.95} (2) 很难推出第二个结论，这里我们采用直接计算 \(\widetilde{\symbfit{J}}_{s_j}(a_j,\allowbreak b_j)\) 的不变因子组的方法来证明。注意到%
+% 原 PDF 434，原印 424。
+\WhiteErrataSource{434}%
+\(\lambda \symbfit{I}-\widetilde{\symbfit{J}}_{s_j}(a_j,\allowbreak b_j)\) 右上方的 \(2s_j-1\) 阶子式等于 \((-1)^{2s_j-1}b_j^{s_j}\ne0\)，故 \(\widetilde{\symbfit{J}}_{s_j}(a_j,\allowbreak b_j)\) 的 \(2s_j-1\) 阶行列式因子为 1，于是其行列式因子组和不变因子组均为 \(1,\allowbreak \dots,\allowbreak 1,\allowbreak ((\lambda-a_j)^2+b_j^2)^{s_j}\)。由 \(\lambda\)-矩阵的初等变换以及\hyperref[ex:7.10]{例 7.10} 可知，\(\symbfit{A}\) 和 \(\widetilde{\symbfit{J}}\) 在实数域上有相同的初等因子组，从而它们在实数域上相似。 \(\mdlgwhtsquare\)
+
+下面我们同时用数域 \(\mathbb K\) 上基于初等因子的有理标准型和广义 Jordan 标准型给出\hyperref[ex:7.92]{例 7.92} 和\hyperref[ex:7.93]{例 7.93} 的第三种证法。
+
+例 7.92 的证法 3\quad 设 \(\varphi\) 在 \(\mathbb K\) 上的初等因子为 \(\lambda^{r_1},\allowbreak \dots,\allowbreak \lambda^{r_k},\allowbreak P_1(\lambda)^{e_1},\allowbreak \dots,\allowbreak P_t(\lambda)^{e_t}\)，其中 \(P_1(\lambda),\allowbreak \dots,\allowbreak P_t(\lambda)\) 是 \(\mathbb K\) 上常数项非零的不可约多项式，则由\hyperref[ex:7.19]{例 7.19} 或\hyperref[ex:7.95]{例 7.95} 可知，存在 \(V\) 的一组基 \(\{e_1,\allowbreak e_2,\allowbreak \dots,\allowbreak e_n\}\)，使得 \(\varphi\) 在这组基下的表示矩阵为
+\[
+\begin{gathered}
+ \operatorname{diag}\{\symbfit{F}(\lambda^{r_1}),\dots,\symbfit{F}(\lambda^{r_k}),\symbfit{F}(P_1(\lambda)^{e_1}),\dots,\symbfit{F}(P_t(\lambda)^{e_t})\}\text{ 或}\\
+ \operatorname{diag}\{\symbfit{J}_{r_1}(0),\dots,\symbfit{J}_{r_k}(0),\symbfit{J}_{e_1}(P_1(\lambda)),\dots,\symbfit{J}_{e_t}(P_t(\lambda))\}.
+\end{gathered}
+\]
+若特征值 0 是 \(\varphi\) 的极小多项式的单根，则 \(r_1=\cdots=r_k=1\)，容易验证 \(\operatorname{Ker}\varphi=L(e_1,\allowbreak \dots,\allowbreak e_k)\)，\(\operatorname{\symbfit{I}m}\varphi=L(e_{k+1},\allowbreak \dots,\allowbreak e_n)\)，从而 \(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\)。反之，若 \(V=\operatorname{Ker}\varphi\oplus\operatorname{\symbfit{I}m}\varphi\)，则 \(\operatorname{Ker}\varphi\cap\operatorname{\symbfit{I}m}\varphi=0\)。若存在某个 \(r_i>1\)，比如说 \(r_1>1\)，则由\hyperref[ex:7.40]{例 7.40} 的充分性完全类似的证明可知，\(0\ne e_1\in\operatorname{Ker}\varphi\cap\operatorname{\symbfit{I}m}\varphi\)，这就推出了矛盾。因此，\(r_1=\cdots=r_k=1\)，从而 0 是 \(\varphi\) 的极小多项式的单根。 \(\mdlgwhtsquare\)
+
+例 7.93 的证法 3\quad 设 \(\symbfit{A}\) 在 \(\mathbb K\) 上的初等因子为 \(\lambda^{r_1},\allowbreak \dots,\allowbreak \lambda^{r_k},\allowbreak P_1(\lambda)^{e_1},\allowbreak \dots,\allowbreak P_t(\lambda)^{e_t}\)，其中 \(P_1(\lambda),\allowbreak \dots,\allowbreak P_t(\lambda)\) 是 \(\mathbb K\) 上常数项非零的不可约多项式，则由\hyperref[ex:7.19]{例 7.19} 或\hyperref[ex:7.95]{例 7.95} 可知，\(\symbfit{A}\) 在 \(\mathbb K\) 上相似于分块对角矩阵
+\[
+\begin{gathered}
+ \operatorname{diag}\{\symbfit{F}(\lambda^{r_1}),\dots,\symbfit{F}(\lambda^{r_k}),\symbfit{F}(P_1(\lambda)^{e_1}),\dots,\symbfit{F}(P_t(\lambda)^{e_t})\}\text{ 或}\\
+ \operatorname{diag}\{\symbfit{J}_{r_1}(0),\dots,\symbfit{J}_{r_k}(0),\symbfit{J}_{e_1}(P_1(\lambda)),\dots,\symbfit{J}_{e_t}(P_t(\lambda))\}.
+\end{gathered}
+\]
+令 \(\symbfit{B}=\operatorname{diag}\{\symbfit{F}(\lambda^{r_1}),\allowbreak \dots,\allowbreak \symbfit{F}(\lambda^{r_k})\}\) 或 \(\operatorname{diag}\{\symbfit{J}_{r_1}(0),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(0)\}\)，\(\symbfit{C}=\operatorname{diag}\{\symbfit{F}(P_1(\lambda)^{e_1}),\allowbreak\dots,\allowbreak \symbfit{F}(P_t(\lambda)^{e_t})\}\) 或 \(\operatorname{diag}\{\symbfit{J}_{e_1}(P_1(\lambda)),\allowbreak\dots,\allowbreak \symbfit{J}_{e_t}(P_t(\lambda))\}\)，则由每个 \(\symbfit{F}(\lambda^{r_i})\) 或 \(\symbfit{J}_{r_i}(0)\) 都幂零可知 \(\symbfit{B}\) 是幂零矩阵，由每个 \(\symbfit{F}(P_j(\lambda)^{e_j})\) 或 \(\symbfit{J}_{e_j}(P_j(\lambda))\) 的行列式的绝对值为 \(\lvert P_j(0)^{e_j}\rvert\ne0\) 可知 \(\symbfit{C}\) 是可逆矩阵，因此结论成立。 \(\mdlgwhtsquare\)
+
+利用广义 Jordan 标准型理论可以证明 \(\mathbb K\) 上的 Jordan-Chevalley 分解定理。
+
+\BookEntry{例 7.97}{ex:7.97}
+设 \(\symbfit{A}\) 是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵，证明存在 \(\mathbb K\) 上的 \(n\) 阶矩阵 \(\symbfit{B},\allowbreak \symbfit{C}\)，使得 \(\symbfit{A}=\symbfit{B}+\symbfit{C}\)，且满足：
+\[
+ \text{(1) }\symbfit{B}\text{ 在复数域上可对角化；}\qquad
+ \text{(2) }\symbfit{C}\text{ 是幂零矩阵；}\qquad
+ \text{(3) }\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B},
+\]
+并且满足上述条件的分解一定是唯一的。
+
+% 原 PDF 435，原印 425。
+\par\indent 证明\enspace 设 \(\symbfit{A}\) 在 \(\mathbb K\) 上的初等因子组为 \(P_1(\lambda)^{e_1},\allowbreak P_2(\lambda)^{e_2},\allowbreak \dots,\allowbreak P_t(\lambda)^{e_t}\)，其中 \(P_i(\lambda)\) 是 \(\mathbb K\) 上的首一不可约多项式，\(e_i\ge1,\allowbreak \ 1\le i\le t\)。由\hyperref[ex:7.95]{例 7.95} 可知，存在 \(\mathbb K\) 上的可逆矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{e_1}(P_1(\lambda)),\symbfit{J}_{e_2}(P_2(\lambda)),\dots,\symbfit{J}_{e_t}(P_t(\lambda))\}.
+\]
+我们先对广义 Jordan 块 \(\symbfit{J}_{e_i}(P_i(\lambda))\) 来证明结论，为方便起见，记 \(\symbfit{F}_i=\symbfit{F}(P_i(\lambda))\)。由于 \(P_i(\lambda)\) 在 \(\mathbb K\) 上不可约，故 \((P_i(\lambda),\allowbreak P'_i(\lambda))=1\)，从而 \(P_i(\lambda)\) 在复数域上无重根，于是 \(\symbfit{F}_i\) 在复数域上可对角化。令
+\[
+ \symbfit{M}_i=\begin{pmatrix}
+ \symbfit{F}_i&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{O}\\O&\symbfit{F}_i&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{O}\\\vdots&\vdots&\vdots&&\vdots&\vdots\\
+ \symbfit{O}&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{F}_i&\symbfit{O}\\O&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{F}_i
+ \end{pmatrix},\quad
+ \symbfit{N}_i=\begin{pmatrix}
+ \symbfit{O}&\symbfit{I}&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{O}\\O&\symbfit{O}&\symbfit{I}&\cdots&\symbfit{O}&\symbfit{O}\\\vdots&\vdots&\vdots&&\vdots&\vdots\\
+ \symbfit{O}&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{I}\\O&\symbfit{O}&\symbfit{O}&\cdots&\symbfit{O}&\symbfit{O}
+ \end{pmatrix},
+\]
+则容易验证 \(\symbfit{J}_{e_i}(P_i(\lambda))=\symbfit{M}_i+\symbfit{N}_i\)，\(\symbfit{M}_i\) 复可对角化，\(\symbfit{N}_i\) 幂零，\(\symbfit{M}_i\symbfit{N}_i=\symbfit{N}_i\symbfit{M}_i\)。再令 \(\symbfit{M}=\operatorname{diag}\{\symbfit{M}_1,\allowbreak \dots,\allowbreak \symbfit{M}_t\}\)，\(\symbfit{N}=\operatorname{diag}\{\symbfit{N}_1,\allowbreak \dots,\allowbreak \symbfit{N}_t\}\)，则 \(\symbfit{J}=\symbfit{M}+\symbfit{N}\)，\(\symbfit{M}\) 复可对角化，\(\symbfit{N}\) 幂零，\(\symbfit{M}\symbfit{N}=\symbfit{N}\symbfit{M}\)。最后令 \(\symbfit{B}=\symbfit{P}\symbfit{M}\symbfit{P}^{-1},\allowbreak \ \symbfit{C}=\symbfit{P}\symbfit{N}\symbfit{P}^{-1}\)，则 \(\symbfit{B},\allowbreak \symbfit{C}\) 是 \(\mathbb K\) 上的矩阵，\(\symbfit{A}=\symbfit{B}+\symbfit{C}\)，\(\symbfit{B}\) 复可对角化，\(\symbfit{C}\) 幂零，\(\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\)。我们也可将 \(\symbfit{A},\allowbreak \symbfit{B},\allowbreak \symbfit{C}\) 看成是复数域上的矩阵，由复数域上的 Jordan-Chevalley 分解定理（参考\hyperref[ex:7.33]{例 7.33}）的唯一性可知，满足上述条件的分解一定是唯一的。 \(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 类似于\hyperref[ex:7.33]{例 7.33}，我们还可以证明对于上述分解 \(\symbfit{A}=\symbfit{B}+\symbfit{C}\)，存在 \(\mathbb K\) 上的多项式 \(f(x)\)，使得 \(\symbfit{B}=f(\symbfit{A})\)。不过，由于此证明涉及抽象代数中域的扩张等相关知识点，故在这里就不作详细的展开了。
+
+利用广义 Jordan 标准型理论可将\hyperref[ex:7.91]{例 7.91} 推广到数域 \(\mathbb K\) 上，其证明请参考 [8]。
+
+\BookEntry{例 7.98}{ex:7.98}
+设 \(\varphi\) 是数域 \(\mathbb K\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，其特征多项式为 \(f(\lambda)\)，极小多项式为 \(m(\lambda)\)。证明：若 \(f(\lambda)=m(\lambda)=P_1(\lambda)^{r_1}P_2(\lambda)^{r_2}\cdots P_k(\lambda)^{r_k}\)，其中 \(P_i(\lambda)\) 是 \(\mathbb K\) 上互异的首一不可约多项式，则 \(V\) 共有 \((r_1+1)(r_2+1)\cdots(r_k+1)\) 个 \(\varphi\)-不变子空间；若 \(f(\lambda)\ne m(\lambda)\)，则 \(V\) 有无穷个 \(\varphi\)-不变子空间。 \(\mdlgwhtsquare\)
+
+最后，利用实数域上的广义 Jordan 标准型理论还可将\hyperref[ex:7.72]{例 7.72} 推广到实数域上（这也是\hyperref[ex:7.77]{例 7.77} 的推广），其证明请参考 [9]。
+
+\BookEntry{例 7.99}{ex:7.99}
+设 \(\symbfit{A}\) 为 \(n\) 阶非异实矩阵，\(m\) 为任一正整数。若 \(m\) 为偶数，则再假设对 \(\symbfit{A}\) 的任一负特征值 \(\lambda_0\)，其 Jordan 块在 \(\symbfit{A}\) 的 Jordan 标准型中成对出现：\(\symbfit{J}_{r_1}(\lambda_0),\allowbreak \symbfit{J}_{r_1}(\lambda_0),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\lambda_0),\allowbreak \symbfit{J}_{r_k}(\lambda_0)\)。证明：存在 \(n\) 阶实矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}=\symbfit{B}^m\)。 \(\mdlgwhtsquare\)

@@ -1,0 +1,326 @@
+\section{内积的表示和正交基}\label{sec:green:9.2}
+\SourcePage{395-09-02}{379}
+这一节我们将只考虑有限维内积空间。我们要讨论的第一个问题是：给定内积空间的一组基以后，如何用坐标向量来表示向量的内积。具体来说，设 $V$ 是欧氏空间（酉空间），$\{\symbfit{v}_1,\symbfit{v}_2,\cdots,\symbfit{v}_n\}$ 是 $V$ 的一组基。如果 $(\symbfit{v}_i,\symbfit{v}_j)=g_{ij}$（$i,j=1,2,\cdots,n$），$\symbfit{\alpha}=a_1\symbfit{v}_1+a_2\symbfit{v}_2+\cdots+a_n\symbfit{v}_n$，$\symbfit{\beta}=b_1\symbfit{v}_1+b_2\symbfit{v}_2+\cdots+b_n\symbfit{v}_n$，问：$(\symbfit{\alpha},\symbfit{\beta})$ 等于什么？
+
+用向量内积的性质，很容易给出这个问题的答案。当 $V$ 是欧氏空间时，
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\left(\sum_{i=1}^{n}a_i\symbfit{v}_i,\sum_{j=1}^{n}b_j\symbfit{v}_j\right)
+ =\sum_{i,j=1}^{n}a_i g_{ij}b_j.
+\]
+我们把上述结论写成矩阵形式：
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=(a_1,a_2,\cdots,a_n)
+ \begin{pmatrix}g_{11}&g_{12}&\cdots&g_{1n}\\g_{21}&g_{22}&\cdots&g_{2n}\\
+ \vdots&\vdots&&\vdots\\g_{n1}&g_{n2}&\cdots&g_{nn}\end{pmatrix}
+ \begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix},
+\]
+\SourcePage{396}{380}
+其中矩阵
+\[
+ G=\begin{pmatrix}g_{11}&g_{12}&\cdots&g_{1n}\\g_{21}&g_{22}&\cdots&g_{2n}\\
+ \vdots&\vdots&&\vdots\\g_{n1}&g_{n2}&\cdots&g_{nn}\end{pmatrix}
+ =\begin{pmatrix}
+ (\symbfit{v}_1,\symbfit{v}_1)&(\symbfit{v}_1,\symbfit{v}_2)&\cdots&(\symbfit{v}_1,\symbfit{v}_n)\\
+ (\symbfit{v}_2,\symbfit{v}_1)&(\symbfit{v}_2,\symbfit{v}_2)&\cdots&(\symbfit{v}_2,\symbfit{v}_n)\\
+ \vdots&\vdots&&\vdots\\
+ (\symbfit{v}_n,\symbfit{v}_1)&(\symbfit{v}_n,\symbfit{v}_2)&\cdots&(\symbfit{v}_n,\symbfit{v}_n)
+ \end{pmatrix}
+\]
+称为基向量 $\{\symbfit{v}_1,\symbfit{v}_2,\cdots,\symbfit{v}_n\}$ 的 Gram（格列姆）矩阵或内积空间 $V$ 在给定基下的度量矩阵。
+
+于是，我们得到了内积在给定基下的表示：
+\begin{equation}\label{eq:9.2.1}
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{x}'G\symbfit{y},
+\end{equation}
+其中 $\symbfit{x},\symbfit{y}$ 分别是向量 $\symbfit{\alpha},\symbfit{\beta}$ 在给定基下的坐标向量。
+
+再来看矩阵 $G$。因为 $(\symbfit{v}_i,\symbfit{v}_j)=(\symbfit{v}_j,\symbfit{v}_i)$，所以 $G$ 是实对称阵。又因为对任意的非零向量 $\symbfit{\alpha}$，总有 $(\symbfit{\alpha},\symbfit{\alpha})>0$，所以 $\symbfit{x}'G\symbfit{x}>0$ 对一切 $n$ 维非零实列向量 $\symbfit{x}$ 成立。这表明 $G$ 是一个正定阵。反之，若给定 $n$ 阶正定实对称阵 $G$，利用 \eqref{eq:9.2.1} 式也可以定义 $V$ 上的内积（参考例 9.1.5）。由此我们可以看出，若给定了 $n$ 维实线性空间 $V$ 的一组基，则 $V$ 上的内积结构和 $n$ 阶正定实对称阵之间存在着一个一一对应。
+
+设 $V$ 是酉空间，我们类似可证若 $\symbfit{\alpha}=a_1\symbfit{v}_1+a_2\symbfit{v}_2+\cdots+a_n\symbfit{v}_n$，$\symbfit{\beta}=b_1\symbfit{v}_1+b_2\symbfit{v}_2+\cdots+b_n\symbfit{v}_n$，令
+\[
+ H=\begin{pmatrix}
+ (\symbfit{v}_1,\symbfit{v}_1)&(\symbfit{v}_1,\symbfit{v}_2)&\cdots&(\symbfit{v}_1,\symbfit{v}_n)\\
+ (\symbfit{v}_2,\symbfit{v}_1)&(\symbfit{v}_2,\symbfit{v}_2)&\cdots&(\symbfit{v}_2,\symbfit{v}_n)\\
+ \vdots&\vdots&&\vdots\\
+ (\symbfit{v}_n,\symbfit{v}_1)&(\symbfit{v}_n,\symbfit{v}_2)&\cdots&(\symbfit{v}_n,\symbfit{v}_n)
+ \end{pmatrix},
+\]
+则
+\begin{equation}\label{eq:9.2.2}
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{x}'H\overline{\symbfit{y}},
+\end{equation}
+其中 $\symbfit{x},\symbfit{y}$ 分别是 $\symbfit{\alpha},\symbfit{\beta}$ 的坐标向量，$H$ 是一个正定 Hermite 矩阵。
+
+从 \eqref{eq:9.2.1} 式和 \eqref{eq:9.2.2} 式，我们自然地会提出这样一个问题：在 $V$ 中是否存在这样一组基，它的 Gram 矩阵是单位阵 $I_n$？如果存在，那么在这组基下的内积表示将特别简单。首先，我们来看如果 $G=I_n$（或 $H=I_n$），基向量要满足什么条件？显然，$G$（或 $H$）等于 $I_n$ 的充分必要条件是：
+\[
+ (\symbfit{v}_i,\symbfit{v}_j)=0\ (i\ne j),\quad(\symbfit{v}_i,\symbfit{v}_i)=1.
+\]
+
+\SourcePage{397}{381}
+\BookEntry{定义 9.2.1}{def:9.2.1} 设 $\{e_1,e_2,\cdots,e_n\}$ 是 $n$ 维内积空间 $V$ 的一组基。若 $e_i\perp e_j$ 对一切 $i\ne j$ 成立，则称这组基是 $V$ 的一组正交基。又若 $V$ 的一组正交基中每个基向量的长度都等于 1，则称这组正交基为标准正交基。
+
+显然在标准正交基下，度量矩阵就是单位阵，那么在任意的有限维内积空间中，标准正交基一定存在吗？容易验证，$n$ 维行（列）向量空间在标准内积下，它的标准基（即由标准单位行（列）向量组成的基）是标准正交基。在证明一般内积空间的标准正交基的存在性之前，我们先证明正交向量组的两个重要性质。
+
+\BookEntry{引理 9.2.1}{lem:9.2.1} 内积空间 $V$ 中的任意一组两两正交的非零向量必线性无关。
+
+\BookProof 设 $v_1,v_2,\cdots,v_m$ 是 $V$ 中两两正交的非零向量，若
+\[
+ k_1v_1+k_2v_2+\cdots+k_mv_m=0,
+\]
+则对任一 $1\leq i\leq m$，有
+\[
+ (k_1v_1+k_2v_2+\cdots+k_mv_m,v_i)=0.
+\]
+由于 $v_i\perp v_j$（$i\ne j$），故由上式可得 $k_i(v_i,v_i)=0$，又 $v_i\ne 0$，从而 $k_i=0$。\qedbook
+
+\BookEntry{引理 9.2.2}{lem:9.2.2} 设向量 $\symbfit{\alpha}$ 和 $\symbfit{\beta}_1,\symbfit{\beta}_2,\cdots,\symbfit{\beta}_k$ 都正交，则 $\symbfit{\alpha}$ 和 $L(\symbfit{\beta}_1,\symbfit{\beta}_2,\cdots,\symbfit{\beta}_k)$ 中的每个向量都正交。
+
+\BookProof 任取 $\symbfit{\beta}=b_1\symbfit{\beta}_1+b_2\symbfit{\beta}_2+\cdots+b_k\symbfit{\beta}_k\in L(\symbfit{\beta}_1,\symbfit{\beta}_2,\cdots,\symbfit{\beta}_k)$，则
+\[
+ (\symbfit{\beta},\symbfit{\alpha})=(b_1\symbfit{\beta}_1+b_2\symbfit{\beta}_2+\cdots+b_k\symbfit{\beta}_k,\symbfit{\alpha})=\sum_{i=1}^k b_i(\symbfit{\beta}_i,\symbfit{\alpha})=0,
+\]
+结论得证。\qedbook
+
+\BookEntry{推论 9.2.1}{cor:9.2.1} $n$ 维内积空间中任意一个正交非零向量组的向量个数不超过 $n$。
+
+若 $\symbfit{\alpha}$ 是一个非零向量，则 $\frac{1}{\|\symbfit{\alpha}\|}\symbfit{\alpha}$ 是一个长度等于 1 的向量，这个过程称为单位化。因此要证明存在标准正交基，我们只需先证明存在正交基，然后将正交基单位化即可。我们从一组线性无关的向量出发，设法构造出一组正交向量来。设 $u_1,u_2,\cdots,u_m$ 是 $V$ 中 $m$ 个线性无关的向量，我们采用数学归纳法。当只有一个向量时，令 $v_1=u_1$。假设 $v_1,v_2,\cdots,v_k$ 已经构造好，是一组两两正交的非零向量，我们用待定系数法求 $v_{k+1}$。设
+\[
+ v_{k+1}=u_{k+1}+a_1v_1+a_2v_2+\cdots+a_kv_k,
+\]
+\SourcePage{398}{382}
+两边和 $v_j$（$j\leq k$）作内积，便得到
+\[
+ 0=(v_{k+1},v_j)=(u_{k+1},v_j)+a_j(v_j,v_j),
+\]
+于是
+\[
+ a_j=-\frac{(u_{k+1},v_j)}{(v_j,v_j)}.
+\]
+下面我们给出定理及其证明。
+
+\BookEntry{定理 9.2.1}{thm:9.2.1} 设 $V$ 是内积空间，$u_1,u_2,\cdots,u_m$ 是 $V$ 中 $m$ 个线性无关的向量，则在 $V$ 中存在 $m$ 个两两正交的非零向量 $v_1,v_2,\cdots,v_m$，使由 $v_1,v_2,\cdots,v_m$ 张成的子空间恰好为由 $u_1,u_2,\cdots,u_m$ 张成的子空间，即 $v_1,v_2,\cdots,v_m$ 是该子空间的一组正交基。
+
+\BookProof 设 $v_1=u_1$，其余 $v_i$ 可用数学归纳法定义如下：假设 $v_1,\cdots,v_k$（$k<m$）已定义好，这时 $v_1,\cdots,v_k$ 两两正交非零且 $L(v_1,\cdots,v_k)=L(u_1,\cdots,u_k)$。令
+\begin{equation}\label{eq:9.2.3}
+ v_{k+1}=u_{k+1}-\sum_{j=1}^k\frac{(u_{k+1},v_j)}{\|v_j\|^2}v_j.
+\end{equation}
+注意 $v_{k+1}\ne 0$，否则 $u_{k+1}$ 将是 $v_1,\cdots,v_k$ 的线性组合，从而也是 $u_1,\cdots,u_k$ 的线性组合，此与 $u_1,u_2,\cdots,u_m$ 线性无关矛盾。又对任意的 $1\leq i\leq k$，有
+\[
+\begin{aligned}
+ (v_{k+1},v_i)&=(u_{k+1},v_i)-\sum_{j=1}^k\frac{(u_{k+1},v_j)}{\|v_j\|^2}(v_j,v_i)\\
+ &=(u_{k+1},v_i)-(u_{k+1},v_i)=0,
+\end{aligned}
+\]
+因此 $v_1,\cdots,v_k,v_{k+1}$ 两两正交。由 \eqref{eq:9.2.3} 式可知 $u_{k+1}\in L(v_1,\cdots,v_k,v_{k+1})$ 及
+\[
+ v_{k+1}\in L(v_1,\cdots,v_k)+L(u_{k+1})=L(u_1,\cdots,u_k)+L(u_{k+1})=L(u_1,\cdots,u_k,u_{k+1}),
+\]
+于是 $L(v_1,\cdots,v_k,v_{k+1})=L(u_1,\cdots,u_k,u_{k+1})$，这就证明了结论。\qedbook
+
+上述正交化过程通常称为 Gram-Schmidt（格列姆–施密特）方法。
+
+\BookEntry{推论 9.2.2}{cor:9.2.2} 任一有限维内积空间均有标准正交基。
+
+\BookEntry{例 9.2.1}{ex:9.2.1} 设 $V$ 是三维实行向量空间，内积为标准内积。又已知 3 个线性无关的向量：
+\[
+ u_1=(3,0,4),\quad u_2=(-1,0,7),\quad u_3=(2,9,11),
+\]
+用 Gram-Schmidt 方法求 $V$ 的一组标准正交基。
+
+\SourcePage{399}{383}
+\BookSolution 令
+\[
+\begin{aligned}
+ v_1&=(3,0,4),\\
+ v_2&=(-1,0,7)-\frac{-1\cdot 3+0+7\cdot 4}{25}(3,0,4)=(-4,0,3),\\
+ v_3&=(2,9,11)-\frac{2\cdot3+0+11\cdot4}{25}(3,0,4)\\
+ &\quad-\frac{2\cdot(-4)+0+11\cdot3}{25}(-4,0,3)\\
+ &=(0,9,0),
+\end{aligned}
+\]
+再令
+\[
+ w_1=\frac15(3,0,4),\quad w_2=\frac15(-4,0,3),\quad w_3=(0,1,0),
+\]
+则 $\{w_1,w_2,w_3\}$ 是 $V$ 的一组标准正交基。
+
+下面我们要讨论子空间的正交问题。
+
+\BookEntry{定义 9.2.2}{def:9.2.2} 设 $U$ 是内积空间 $V$ 的子空间，令
+\[
+ U^\perp=\{v\in V\mid(v,U)=0\},
+\]
+这里 $(v,U)=0$ 表示对一切 $u\in U$，均有 $(v,u)=0$。容易验证 $U^\perp$ 是 $V$ 的子空间，称为 $U$ 的正交补空间。
+
+\BookEntry{定理 9.2.2}{thm:9.2.2} 设 $V$ 是 $n$ 维内积空间，$U$ 是 $V$ 的子空间，则
+
+(1) $V=U\oplus U^\perp$；
+
+(2) $U$ 的任一组标准正交基均可扩张为 $V$ 的一组标准正交基。
+
+\BookProof (1) 若 $x\in U\cap U^\perp$，则 $(x,x)=0$，因此 $x=0$，即 $U\cap U^\perp=0$。另一方面，由推论 9.2.2 可知，存在 $U$ 的一组标准正交基 $\{e_1,e_2,\cdots,e_m\}$。对任意的 $v\in V$，令
+\[
+ u=(v,e_1)e_1+(v,e_2)e_2+\cdots+(v,e_m)e_m,
+\]
+则 $u\in U$。又令 $w=v-u$，则对任一 $e_i$（$i=1,2,\cdots,m$），有
+\[
+ (w,e_i)=(v,e_i)-(u,e_i)=(v,e_i)-(v,e_i)=0.
+\]
+因此 $w\in U^\perp$，又 $v=u+w$，这就证明了 $V=U\oplus U^\perp$。
+
+(2) 设 $\{e_1,e_2,\cdots,e_m\}$ 是 $U$ 的任一组标准正交基，$\{e_{m+1},\cdots,e_n\}$ 是 $U^\perp$ 的任一组标准正交基，则显然 $\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组标准正交基。\qedbook
+
+\SourcePage{400}{384}
+\BookEntry{定义 9.2.3}{def:9.2.3} 设 $V$ 是 $n$ 维内积空间，$V_1,V_2,\cdots,V_k$ 是 $V$ 的子空间。如果对任意的 $\symbfit{\alpha}\in V_i$ 和任意的 $\symbfit{\beta}\in V_j$ 均有 $(\symbfit{\alpha},\symbfit{\beta})=0$，则称子空间 $V_i$ 和 $V_j$ 正交。若 $V=V_1+V_2+\cdots+V_k$ 且 $V_i$ 两两正交，则称 $V$ 是 $V_1,V_2,\cdots,V_k$ 的正交和，记为
+\[
+ V=V_1\perp V_2\perp\cdots\perp V_k.
+\]
+
+\BookEntry{引理 9.2.3}{lem:9.2.3} 正交和必为直和且任一 $V_i$ 和其余子空间的和正交。
+
+\BookProof 对任意的 $v_i\in V_i$ 和 $\sum_{j\ne i}v_j$（$v_j\in V_j$），有
+\[
+ \left(v_i,\sum_{j\ne i}v_j\right)=\sum_{j\ne i}(v_i,v_j)=0,
+\]
+因此后一个结论成立。任取 $v\in V_i\cap(\sum_{j\ne i}V_j)$，则由上述论证可得 $(v,v)=0$，故 $v=0$，从而 $V_i\cap(\sum_{j\ne i}V_j)=0$，即正交和必为直和。\qedbook
+
+由上述引理，正交和通常也称为正交直和。
+
+\BookEntry{定义 9.2.4}{def:9.2.4} 设 $V=V_1\perp V_2\perp\cdots\perp V_k$，定义 $V$ 上的线性变换 $E_i$（$i=1,2,\cdots,k$）如下：若 $v=v_1+\cdots+v_i+\cdots+v_k$（$v_i\in V_i$），令 $E_i(v)=v_i$。容易验证 $E_i$ 是 $V$ 上的线性变换，且满足
+\[
+ E_i^2=E_i,\quad E_iE_j=0\ (i\ne j),\quad E_1+E_2+\cdots+E_k=I_V.
+\]
+线性变换 $E_i$ 称为 $V$ 到 $V_i$ 上的正交投影（简称投影）。
+
+\BookEntry{命题 9.2.1}{prop:9.2.1} 设 $U$ 是内积空间 $V$ 的子空间，$V=U\perp U^\perp$。设 $E$ 是 $V$ 到 $U$ 上的正交投影，则对任意的 $\symbfit{\alpha},\symbfit{\beta}\in V$，有
+\[
+ (E(\symbfit{\alpha}),\symbfit{\beta})=(\symbfit{\alpha},E(\symbfit{\beta})).
+\]
+
+\BookProof 设 $\symbfit{\alpha}=u_1+w_1$，$\symbfit{\beta}=u_2+w_2$，其中 $u_1,u_2\in U$，$w_1,w_2\in U^\perp$，则 $E(\symbfit{\alpha})=u_1$，$E(\symbfit{\beta})=u_2$，于是
+\[
+ (E(\symbfit{\alpha}),\symbfit{\beta})=(u_1,u_2+w_2)=(u_1,u_2)+(u_1,w_2)=(u_1,u_2),
+\]
+\[
+ (\symbfit{\alpha},E(\symbfit{\beta}))=(u_1+w_1,u_2)=(u_1,u_2)+(w_1,u_2)=(u_1,u_2).
+\]
+由此即得结论。\qedbook
+
+下面的结论是“斜边大于直角边”这一几何命题在内积空间中的推广。
+
+\SourcePage{401}{385}
+\BookEntry{命题 9.2.2}{prop:9.2.2}（Bessel（贝塞尔）不等式）设 $v_1,v_2,\cdots,v_m$ 是内积空间 $V$ 中的正交非零向量组，$y$ 是 $V$ 中任一向量，则
+\[
+ \sum_{k=1}^m\frac{|(y,v_k)|^2}{\|v_k\|^2}\leq\|y\|^2,
+\]
+且等号成立的充分必要条件是 $y$ 属于由 $\{v_1,v_2,\cdots,v_m\}$ 张成的子空间。
+
+\BookProof 令
+\[
+ x=\sum_{k=1}^m\frac{(y,v_k)}{\|v_k\|^2}v_k,
+\]
+则 $x$ 属于由 $\{v_1,v_2,\cdots,v_m\}$ 张成的子空间。容易验证
+\[
+ (y-x,v_k)=0,\quad k=1,2,\cdots,m,
+\]
+因此 $(y-x,x)=0$。由勾股定理可得
+\[
+ \|y\|^2=\|y-x\|^2+\|x\|^2,
+\]
+故
+\[
+ \|x\|^2\leq\|y\|^2.
+\]
+又由 $v_1,v_2,\cdots,v_m$ 两两正交不难算出
+\[
+ \|x\|^2=\sum_{k=1}^m\frac{|(y,v_k)|^2}{\|v_k\|^2}.
+\]
+若 $y$ 属于由 $\{v_1,v_2,\cdots,v_m\}$ 张成的子空间，则 $y=x$，故等号成立。反之，若等号成立，则 $\|y-x\|^2=0$，故 $y=x$，即 $y$ 属于由 $\{v_1,v_2,\cdots,v_m\}$ 张成的子空间。\qedbook
+
+Bessel 不等式在数学分析中有重要的应用。
+
+\ExerciseHeading{9.2}
+\begin{enumerate}
+\item 用 Gram-Schmidt 方法求由下列向量张成的子空间的标准正交基：
+
+(1) $u_1=(1,1,1),\,u_2=(1,1,0),\,u_3=(1,0,0)$；
+
+(2) $u_1=(1,2,2,-1),\,u_2=(1,1,-5,3),\,u_3=(3,2,8,-7)$；
+
+(3) $u_1=(1,1,-1,-2),\,u_2=(5,8,-2,-3),\,u_3=(3,9,3,8)$。
+\item 设 $e_1,e_2,\cdots,e_n$ 为内积空间 $V$ 的一组标准正交基，求证：对任意的 $\symbfit{\alpha},\symbfit{\beta}\in V$，有
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=(\symbfit{\alpha},e_1)\overline{(\symbfit{\beta},e_1)}+(\symbfit{\alpha},e_2)\overline{(\symbfit{\beta},e_2)}+\cdots+(\symbfit{\alpha},e_n)\overline{(\symbfit{\beta},e_n)}.
+\]
+
+\SourcePage{402}{386}
+\item 设 $V$ 是内积空间，$U$ 是 $V$ 的子空间，若 $U$ 由向量组 $\{u_1,u_2,\cdots,u_m\}$ 生成，求证：
+\[
+ U^\perp=\{v\in V\mid(v,u_i)=0,\ i=1,2,\cdots,m\}.
+\]
+\item 设 $U,U_1,U_2$ 是有限维内积空间 $V$ 的子空间，求证：
+
+(1) $(U^\perp)^\perp=U$；
+
+(2) $(U_1+U_2)^\perp=U_1^\perp\cap U_2^\perp$；
+
+(3) $(U_1\cap U_2)^\perp=U_1^\perp+U_2^\perp$；
+
+(4) $V^\perp=0,\,0^\perp=V$。
+\item 设 $S$ 是有限维内积空间 $V$ 的子集，证明：
+
+(1) $S^\perp=\{\alpha\in V\mid(\alpha,S)=0\}$ 是 $V$ 的子空间；
+
+(2) $(S^\perp)^\perp$ 等于由 $S$ 生成的子空间。
+\item 设线性子空间 $U$ 为下列线性方程组的解空间：
+\[
+ \begin{cases}
+ 2x_1+x_2+3x_3-x_4=0,\\
+ 3x_1+2x_2-2x_4=0,\\
+ 3x_1+x_2+9x_3-x_4=0,
+ \end{cases}
+\]
+试求 $U^\perp$ 适合的线性方程组。
+\item 设 $V$ 为 $n$ 阶实矩阵空间（取 Frobenius 内积），$V_1$ 是 $n$ 阶实对称阵构成的子空间，$V_2$ 是 $n$ 阶实反对称阵构成的子空间，求证：
+\[
+ V=V_1\perp V_2.
+\]
+\item 设 $V$ 是 $n$ 维欧氏空间，$\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组基，$c_1,c_2,\cdots,c_n$ 是 $n$ 个实数，求证：存在惟一的向量 $\alpha\in V$，使
+\[
+ (\alpha,e_i)=c_i,\quad i=1,2,\cdots,n.
+\]
+\item 设 $u_1,u_2,\cdots,u_m$ 是欧氏空间 $V$ 中的 $m$ 个向量，矩阵
+\[
+ G(u_1,u_2,\cdots,u_m)=\begin{pmatrix}
+ (u_1,u_1)&(u_1,u_2)&\cdots&(u_1,u_m)\\
+ (u_2,u_1)&(u_2,u_2)&\cdots&(u_2,u_m)\\
+ \vdots&\vdots&&\vdots\\
+ (u_m,u_1)&(u_m,u_2)&\cdots&(u_m,u_m)
+ \end{pmatrix}
+\]
+称为 $u_1,u_2,\cdots,u_m$ 的 Gram 矩阵。证明：若用 Gram-Schmidt 方法将线性无关向量组 $\{u_1,u_2,\cdots,u_m\}$ 变成正交向量组 $\{v_1,v_2,\cdots,v_m\}$，则这两组向量的 Gram 矩阵的行列式值不变，即
+\[
+ |G(u_1,u_2,\cdots,u_m)|=|G(v_1,v_2,\cdots,v_m)|=\|v_1\|^2\|v_2\|^2\cdots\|v_m\|^2.
+\]
+\SourcePage{403}{387}
+\item 证明：向量 $u_1,u_2,\cdots,u_m$ 线性无关的充分必要条件是它们的 Gram 矩阵为非异阵。
+\item 证明下列不等式：
+\[
+ 0\leq|G(u_1,u_2,\cdots,u_m)|\leq\|u_1\|^2\|u_2\|^2\cdots\|u_m\|^2,
+\]
+后一个等号成立的充分必要条件是 $u_i$ 两两正交或者某个 $u_i=\symbf{0}$。
+\item 设 $A=(a_{ij})$ 是 $n$ 阶实矩阵，证明下列 Hadamard（阿达玛）不等式：
+\[
+ |A|^2\leq\prod_{j=1}^n\sum_{i=1}^n a_{ij}^2.
+\]
+\item 令 $V$ 是区间 $[-1,1]$ 上次数不超过 $n$ 的实系数多项式构成的实线性空间，$V$ 上的内积定义为
+\[
+ (f,g)=\int_{-1}^1 f(x)g(x)\,\mathrm dx,
+\]
+证明：$V$ 是 $n+1$ 维欧氏空间，并且下列多项式组成 $V$ 的一组正交基：
+\[
+ P_0(x)=1,\quad P_k(x)=\frac{1}{2^k k!}\cdot\frac{\mathrm d^k}{\mathrm dx^k}
+ \big[(x^2-1)^k\big]\quad(k=1,2,\cdots,n),
+\]
+称之为 Legendre（勒让德）多项式。
+\end{enumerate}

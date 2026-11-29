@@ -1,0 +1,344 @@
+\SourcePage{182-sec310}{166}
+\section{线性方程组的解}\label{sec:3.10}
+
+用矩阵秩的概念我们很容易给出一般线性方程组解的判定定理。
+
+\BookEntry{定理 3.10.1}{thm:3.10.1}设有 \(n\) 个未知数 \(m\) 个方程式组成的线性方程组：
+\begin{equation}\tag{3.10.1}\label{eq:3.10.1}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hphantom{a_{21}x_1+}\cdots\cdots\cdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m,
+\end{cases}
+\end{equation}
+它的系数矩阵记为 \(A\)，增广矩阵记为 \(\widetilde{\BookA}\)，即
+\[
+\widetilde{\BookA}=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+a_{21}&a_{22}&\cdots&a_{2n}&b_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}&b_m
+\end{pmatrix},
+\]
+则有下列结论：
+\SourcePage{183}{167}
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(\widetilde{\BookA}\) 与 \(\BookA\) 的秩都等于 \(n\)，则该方程组有唯一一组解；
+\item 若 \(\widetilde{\BookA}\) 与 \(\BookA\) 的秩相等但小于 \(n\)，即 \(\mathrm r(\widetilde{\BookA})=\mathrm r(\BookA)<n\)，则该方程组有无穷多组解；
+\item 若 \(\widetilde{\BookA}\) 与 \(\BookA\) 的秩不相等，则该方程组无解。
+\end{enumerate}
+
+\BookProof (1) 首先我们证明方程组 \eqref{eq:3.10.1} 有解的充分必要条件是
+\[
+\mathrm r(\widetilde{\BookA})=\mathrm r(\BookA).
+\]
+如同第 \(4\) 节那样把方程组 \eqref{eq:3.10.1} 写成向量形式就是
+\begin{equation}\tag{3.10.2}\label{eq:3.10.2}
+x_1\symbfit{\alpha}_1+x_2\symbfit{\alpha}_2+\cdots+x_n\symbfit{\alpha}_n=\symbfit{\beta},
+\end{equation}
+其中 \(\symbfit{\alpha}_i\) 为矩阵 \(\BookA\) 的第 \(i\) 个列向量，\(\symbfit{\beta}\) 为常数项向量。方程组 \eqref{eq:3.10.1} 有解等同于 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_n\) 的线性组合。因此 \(\mathrm r(\widetilde{\BookA})=\mathrm r(\BookA)\)。
+
+反过来，若 \(\mathrm r(\widetilde{\BookA})=\mathrm r(\BookA)\)，则 \(\BookA\) 的列向量的极大线性无关组就是 \(\widetilde{\BookA}\) 的列向量的极大线性无关组。因此 \(\symbfit{\beta}\) 可表示为 \(\BookA\) 的列向量的线性组合，即方程组 \eqref{eq:3.10.2} 有解。
+
+若再有 \(\mathrm r(\widetilde{\BookA})=\mathrm r(\BookA)=n\)，此时 \(\BookA\) 的 \(n\) 个列向量线性无关，所以 \(\symbfit{\beta}\) 只有唯一一种方法表示为 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_n\) 的线性组合，即方程组只有唯一一组解。
+
+(2) 若 \(\mathrm r(\widetilde{\BookA})=\mathrm r(\BookA)=r<n\)，则 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_n\) 线性相关，即存在不全为零的数 \(k_1,k_2,\ldots,k_n\)，使得
+\[
+k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_n\symbfit{\alpha}_n=\symbf{0}.
+\]
+这时对任意的数 \(k\)，
+\[
+kk_1\symbfit{\alpha}_1+kk_2\symbfit{\alpha}_2+\cdots+kk_n\symbfit{\alpha}_n=\symbf{0}.
+\]
+因此若 \(x_1=c_1,x_2=c_2,\ldots,x_n=c_n\) 是方程组的解，则 \(x_1=kk_1+c_1,\allowbreak x_2=kk_2+c_2,\ldots,\allowbreak x_n=kk_n+c_n\) 都是解，显然这样的解有无穷多组。\qedbook
+
+当线性方程组 \eqref{eq:3.10.1} 有无穷多组解时，我们能否用有限组解来把握所有的解，这是我们要解决的问题。我们先研究最简单的情形，即所谓齐次线性方程组的解。
+
+\BookEntry{定义 3.10.1}{def:3.10.1}若线性方程组 \eqref{eq:3.10.1} 的所有常数项 \(b_i\) 都为零，则称之为齐次线性方程组，否则称之为非齐次线性方程组。
+
+\SourcePage{184}{168}
+齐次线性方程组的矩阵形式为
+\begin{equation}\tag{3.10.3}\label{eq:3.10.3}
+\BookA\symbfit{x}=\symbf{0}.
+\end{equation}
+注意到增广矩阵 \(\widetilde{\BookA}=(\BookA\mathrel{\vdots}\symbf{0})\) 的秩与 \(\BookA\) 的秩显然相等，且 \(x_1=x_2=\cdots=x_n=0\) 总是方程组 \eqref{eq:3.10.3} 的解。若 \(\mathrm r(\BookA)<n\)，则方程组 \eqref{eq:3.10.3} 有无穷多组解；当 \(\mathrm r(\BookA)=n\) 时只有零解，这时，我们称方程组 \eqref{eq:3.10.3} 只有平凡解。我们的目的是在方程组有非平凡解时找出所有的解。
+
+从向量空间的观点来看方程组 \eqref{eq:3.10.3}，它的一个解可以看成是 \(n\) 维列向量空间中的一个元素。若 \(\symbfit{\alpha},\symbfit{\beta}\) 是方程组 \eqref{eq:3.10.3} 的解，即 \(\BookA\symbfit{\alpha}=\symbf{0},\ \BookA\symbfit{\beta}=\symbf{0}\)，则 \(\BookA(\symbfit{\alpha}+\symbfit{\beta})=\symbf{0}\)。对任意的数 \(k\)，\(\BookA(k\symbfit{\alpha})=k\BookA\symbfit{\alpha}=\symbf{0}\)。因此，\(\symbfit{\alpha}+\symbfit{\beta}\) 及 \(k\symbfit{\alpha}\) 均是方程组 \eqref{eq:3.10.3} 的解。这一事实表明方程组 \eqref{eq:3.10.3} 的全部解构成 \(n\) 维列向量空间的一个子空间。这个子空间称为齐次线性方程组 \eqref{eq:3.10.3} 的解空间。这个解空间的维数是多少呢？我们如何来求出该子空间的一组基（这时可将方程组的任意一组解表示为基向量的线性组合，从而达到用有限多组解表示无穷多组解的目的）？
+
+设 \(\mathrm r(\BookA)=r<n\)。若 \(r=0\)，所有未知数均为自由变量，标准单位列向量即为一组基础解系。以下设 \(r>0\)，则 \(\BookA\) 有 \(r\) 个行向量线性无关，因此剔除了多余的方程式以后，还剩 \(r\) 个方程式，不妨就设为前 \(r\) 个方程式。如果允许未知数的对换，则我们可假设这 \(r\) 个方程式系数矩阵的前 \(r\) 个列向量线性无关，将 \eqref{eq:3.10.3} 式化为
+\begin{equation}\tag{3.10.4}\label{eq:3.10.4}
+\begin{cases}
+a_{11}x_1+\cdots+a_{1r}x_r=-a_{1,r+1}x_{r+1}-\cdots-a_{1n}x_n,\\
+\hphantom{a_{11}x_1+}\cdots\cdots\cdots\\
+a_{r1}x_1+\cdots+a_{rr}x_r=-a_{r,r+1}x_{r+1}-\cdots-a_{rn}x_n.
+\end{cases}
+\end{equation}
+将上述方程组看成是 \(r\) 个未知数的线性方程组，注意到它的系数行列式不等于零。用 Cramer 法则将方程组 \eqref{eq:3.10.4} 解出来，其解含有 \(n-r\) 个参数，不妨设为
+\begin{equation}\tag{3.10.5}\label{eq:3.10.5}
+\begin{cases}
+x_1=c_{1,r+1}x_{r+1}+\cdots+c_{1n}x_n,\\
+\hphantom{x_1={}}\cdots\cdots\cdots\\
+x_r=c_{r,r+1}x_{r+1}+\cdots+c_{rn}x_n,
+\end{cases}
+\end{equation}
+对于 \(j=1,\ldots,n-r\)，分别令自由变量 \(x_{r+j}=1\)，其余自由变量取零。只有一个自由变量时，仅取 \(x_n=1\)。
+
+\SourcePage{185}{169}
+便得到 \(n-r\) 个解：
+\[
+\symbfit{\eta}_j=\begin{pmatrix}c_{1,r+j}\\\vdots\\c_{r,r+j}\\\symbfit e_j\end{pmatrix},
+\qquad 1\le j\le n-r,
+\]
+其中 \(\symbfit e_j\) 为 \(n-r\) 维空间的第 \(j\) 个标准单位列向量。
+不难看出 \(\symbfit{\eta}_1,\symbfit{\eta}_2,\ldots,\symbfit{\eta}_{n-r}\) 线性无关。
+
+我们希望这 \(n-r\) 个解向量就是解空间的基。为此，我们只需证明方程组的任意一个解可以表示为这 \(n-r\) 个解的线性组合即可。设 \(\symbfit{\eta}\) 是齐次线性方程组 \eqref{eq:3.10.3} 的任一解向量，且设
+\[\symbfit{\eta}=\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix},\]
+则 \(a_1,a_2,\ldots,a_n\) 必须适合 \eqref{eq:3.10.5} 式，即
+\[
+\begin{cases}
+a_1=c_{1,r+1}a_{r+1}+\cdots+c_{1n}a_n,\\
+\hphantom{a_1={}}\cdots\cdots\cdots\\
+a_r=c_{r,r+1}a_{r+1}+\cdots+c_{rn}a_n.
+\end{cases}
+\]
+于是
+\[\symbfit{\eta}=a_{r+1}\symbfit{\eta}_1+a_{r+2}\symbfit{\eta}_2+\cdots+a_n\symbfit{\eta}_{n-r}.\]
+这即表明方程组 \eqref{eq:3.10.3} 的任一解均是这些 \(\symbfit{\eta}_j\) 的线性组合，因此 \(\symbfit{\eta}_1,\allowbreak\symbfit{\eta}_2,\allowbreak\ldots,\allowbreak\symbfit{\eta}_{n-r}\) 是方程组 \eqref{eq:3.10.3} 解空间的一组基。由此即知方程组 \eqref{eq:3.10.3} 的解空间维数为 \(n-r\)。一个齐次线性方程组解空间的基又称为该方程组的基础解系。我们把上面的论证总结为如下定理。
+
+\BookEntry{定理 3.10.2}{thm:3.10.2}设有齐次线性方程组
+\begin{equation}\tag{3.10.6}\label{eq:3.10.6}
+\BookA\symbfit{x}=\symbf{0},
+\end{equation}
+\SourcePage{186}{170}
+其中 \(\BookA=(a_{ij})\) 是 \(m\times n\) 矩阵。若 \(\mathrm r(\BookA)=r<n\)，则上述方程组有非零解。它的解构成 \(n\) 维列向量空间的一个 \(n-r\) 维子空间。也就是说，存在由 \(n-r\) 个向量构成的基础解系 \(\{\symbfit{\eta}_1,\symbfit{\eta}_2,\ldots,\symbfit{\eta}_{n-r}\}\)，使方程组 \eqref{eq:3.10.6} 的任一组解均可表示为 \(\{\symbfit{\eta}_1,\symbfit{\eta}_2,\ldots,\symbfit{\eta}_{n-r}\}\) 的线性组合。
+
+现在我们转而考虑非齐次线性方程组，它的矩阵形式为
+\begin{equation}\tag{3.10.7}\label{eq:3.10.7}
+\BookA\symbfit{x}=\symbfit{\beta}.
+\end{equation}
+称齐次线性方程组
+\begin{equation}\tag{3.10.8}\label{eq:3.10.8}
+\BookA\symbfit{x}=\symbf{0}
+\end{equation}
+为方程组 \eqref{eq:3.10.7} 的相伴齐次线性方程组（或导出组）。若 \(\symbfit{\gamma}\) 是方程组 \eqref{eq:3.10.7} 的一个解，且 \(\symbfit{\alpha}\) 是其相伴齐次线性方程组的解，则
+\[\BookA(\symbfit{\alpha}+\symbfit{\gamma})=\BookA\symbfit{\alpha}+\BookA\symbfit{\gamma}=\symbf{0}+\symbfit{\beta}=\symbfit{\beta}.\]
+因此相伴齐次线性方程组的任一解与方程组 \eqref{eq:3.10.7} 的解之和仍是方程组 \eqref{eq:3.10.7} 的解。现固定方程组 \eqref{eq:3.10.7} 的一个解 \(\symbfit{\gamma}\)，称之为方程组 \eqref{eq:3.10.7} 的一个特解，我们要找出方程组 \eqref{eq:3.10.7} 的一切解。设 \(\symbfit{\xi}\) 是方程组 \eqref{eq:3.10.7} 的任一解，则
+\[\BookA\symbfit{\xi}=\symbfit{\beta}=\BookA\symbfit{\gamma},\]
+于是
+\[\BookA(\symbfit{\xi}-\symbfit{\gamma})=\symbf{0},\]
+即 \(\symbfit{\xi}-\symbfit{\gamma}\) 是相伴齐次线性方程组的解。因此只要知道方程组 \eqref{eq:3.10.7} 的一个特解和相伴齐次线性方程组的一切解，那么它的任一解都可以知道了。由\hyperref[thm:3.10.2]{定理 3.10.2}，相伴齐次线性方程组 \eqref{eq:3.10.8} 有一组基础解系 \(\{\symbfit{\eta}_1,\symbfit{\eta}_2,\ldots,\symbfit{\eta}_{n-r}\}\)，因此方程组 \eqref{eq:3.10.7} 的解可表示为
+\[k_1\symbfit{\eta}_1+k_2\symbfit{\eta}_2+\cdots+k_{n-r}\symbfit{\eta}_{n-r}+\symbfit{\gamma},\]
+于是我们得到了非齐次线性方程组解的结构定理。
+
+\BookEntry{定理 3.10.3}{thm:3.10.3}设有非齐次线性方程组 \eqref{eq:3.10.7}，它的系数矩阵 \(\BookA\) 及其增广矩阵 \(\widetilde{\BookA}\) 的秩都等于 \(r\)（\(r<n\)）。假设方程组 \eqref{eq:3.10.7} 相伴的齐次线性方程组有基础解系 \(\{\symbfit{\eta}_1,\symbfit{\eta}_2,\ldots,\symbfit{\eta}_{n-r}\}\)，又 \(\symbfit{\gamma}\) 是方程组 \eqref{eq:3.10.7} 的任一特解，则其所有解均可表示为如下形状：
+\begin{equation}\tag{3.10.9}\label{eq:3.10.9}
+k_1\symbfit{\eta}_1+k_2\symbfit{\eta}_2+\cdots+k_{n-r}\symbfit{\eta}_{n-r}+\symbfit{\gamma},
+\end{equation}
+其中 \(k_1,k_2,\ldots,k_{n-r}\) 可取任何数。
+
+\SourcePage{187}{171}
+\BookNote 我们在讨论线性方程组的解时并没有特别强调在哪个数域中求解。事实上，如果我们限定在数域 \(\mathbb K\) 中求解方程组 \eqref{eq:3.10.7}（这时 \(\widetilde{\BookA}\) 中的元素当然必须属于 \(\mathbb K\)），那么 \eqref{eq:3.10.9} 式中的 \(k_i\) 就必须取自 \(\mathbb K\) 中。
+
+我们已经从理论上完全解决了求解线性方程组的问题，下面举例说明如何具体地求解一个线性方程组。我们用初等变换的方法来做。
+
+\BookEntry{例 3.10.1}{ex:3.10.1}求解下列线性方程组：
+\[
+\begin{cases}
+x_1+3x_2-2x_3+4x_4+x_5=2,\\
+2x_1+6x_2-3x_3+5x_4+2x_5=5,\\
+4x_1+11x_2-7x_3+15x_4+5x_5=3,\\
+x_1+3x_2-x_3+x_4+x_5=3.
+\end{cases}
+\]
+\BookSolution 对方程组的增广矩阵作如下初等变换：
+\[
+\begin{aligned}
+&\left(\begin{array}{rrrrr:r}1&3&-2&4&1&2\\2&6&-3&5&2&5\\4&11&-7&15&5&3\\1&3&-1&1&1&3\end{array}\right)
+\to\left(\begin{array}{rrrrr:r}1&3&-2&4&1&2\\0&0&1&-3&0&1\\0&-1&1&-1&1&-5\\0&0&1&-3&0&1\end{array}\right)\\
+&\to\left(\begin{array}{rrrrr:r}1&3&-2&4&1&2\\0&-1&1&-1&1&-5\\0&0&1&-3&0&1\\0&0&1&-3&0&1\end{array}\right)
+\to\left(\begin{array}{rrrrr:r}1&3&-2&4&1&2\\0&1&-1&1&-1&5\\0&0&1&-3&0&1\\0&0&0&0&0&0\end{array}\right)\\
+&\to\left(\begin{array}{rrrrr:r}1&0&1&1&4&-13\\0&1&-1&1&-1&5\\0&0&1&-3&0&1\\0&0&0&0&0&0\end{array}\right)
+\to\left(\begin{array}{rrrrr:r}1&0&0&4&4&-14\\0&1&0&-2&-1&6\\0&0&1&-3&0&1\\0&0&0&0&0&0\end{array}\right).
+\end{aligned}
+\]
+由此可得原方程组的特解 \(\symbfit{\gamma}\) 及相伴齐次方程组的基础解系 \(\{\symbfit{\eta}_1,\symbfit{\eta}_2\}\) 如下：
+\[
+\symbfit{\gamma}=\begin{pmatrix}-14\\6\\1\\0\\0\end{pmatrix},\quad
+\symbfit{\eta}_1=\begin{pmatrix}-4\\2\\3\\1\\0\end{pmatrix},\quad
+\symbfit{\eta}_2=\begin{pmatrix}-4\\1\\0\\0\\1\end{pmatrix}.
+\]
+
+\SourcePage{188}{172}
+原方程组的全部解为 \(k_1\symbfit{\eta}_1+k_2\symbfit{\eta}_2+\symbfit{\gamma}\)。
+
+上例中我们只用初等行变换就把增广矩阵的左半部分化为对角形。但有时光靠初等行变换不一定能做到这一点，这时我们可用列的对换。注意列的对换仅改变未知数的次序而不影响方程组的解，因此是允许的。我们不必用其他两类列变换就可求出解来。
+
+\BookEntry{例 3.10.2}{ex:3.10.2}求解下列线性方程组：
+\[
+\begin{cases}
+x_1+2x_2-x_3+3x_4+x_5=2,\\
+2x_1+4x_2-2x_3+6x_4+3x_5=6,\\
+-x_1-2x_2+x_3-x_4+3x_5=4.
+\end{cases}
+\]
+\BookSolution 对增广矩阵进行如下初等变换：
+\[
+\begin{aligned}
+&\left(\begin{array}{rrrrr:r}1&2&-1&3&1&2\\2&4&-2&6&3&6\\-1&-2&1&-1&3&4\end{array}\right)
+\to\left(\begin{array}{rrrrr:r}1&2&-1&3&1&2\\0&0&0&0&1&2\\0&0&0&2&4&6\end{array}\right)\\
+&\to\left(\begin{array}{rrrrr:r}1&2&-1&3&1&2\\0&0&0&0&1&2\\0&0&0&1&2&3\end{array}\right)
+\xrightarrow{2\leftrightarrow4,\ 3\leftrightarrow5}
+\left(\begin{array}{rrrrr:r}1&3&1&2&-1&2\\0&0&1&0&0&2\\0&1&2&0&0&3\end{array}\right)\\
+&\to\left(\begin{array}{rrrrr:r}1&3&1&2&-1&2\\0&1&2&0&0&3\\0&0&1&0&0&2\end{array}\right)
+\to\left(\begin{array}{rrrrr:r}1&0&-5&2&-1&-7\\0&1&2&0&0&3\\0&0&1&0&0&2\end{array}\right)\\
+&\to\left(\begin{array}{rrrrr:r}1&0&-5&2&-1&-7\\0&1&0&0&0&-1\\0&0&1&0&0&2\end{array}\right)
+\to\left(\begin{array}{rrrrr:r}1&0&0&2&-1&3\\0&1&0&0&0&-1\\0&0&1&0&0&2\end{array}\right).
+\end{aligned}
+\]
+在上面作初等变换的过程中，我们进行了两次列对换，即第二列和第四列对换以及第三列和第五列对换，这相当于对未知数作了如下的变换：
+\[
+x_1=y_1,\quad x_2=y_4,\quad x_3=y_5,\quad x_4=y_2,\quad x_5=y_3.
+\]
+
+\SourcePage{189}{173}
+根据最后一个矩阵，我们可取一组特解 \(\symbfit{\gamma}\) 以及相伴齐次方程组的基础解系 \(\{\symbfit{\eta}_1,\symbfit{\eta}_2\}\) 为（关于 \(y_i\) 的）：
+\[
+\symbfit{\gamma}=\begin{pmatrix}3\\-1\\2\\0\\0\end{pmatrix},\quad
+\symbfit{\eta}_1=\begin{pmatrix}-2\\0\\0\\1\\0\end{pmatrix},\quad
+\symbfit{\eta}_2=\begin{pmatrix}1\\0\\0\\0\\1\end{pmatrix}.
+\]
+将 \(y_i\) 换成 \(x_i\)，得到特解 \(\symbfit{\delta}\) 以及基础解系 \(\{\symbfit{\xi}_1,\symbfit{\xi}_2\}\) 为：
+\[
+\symbfit{\delta}=\begin{pmatrix}3\\0\\0\\-1\\2\end{pmatrix},\quad
+\symbfit{\xi}_1=\begin{pmatrix}-2\\1\\0\\0\\0\end{pmatrix},\quad
+\symbfit{\xi}_2=\begin{pmatrix}1\\0\\1\\0\\0\end{pmatrix}.
+\]
+原线性方程组的解为
+\[k_1\symbfit{\xi}_1+k_2\symbfit{\xi}_2+\symbfit{\delta},\]
+或
+\[
+\begin{cases}
+x_1=-2k_1+k_2+3,\\
+x_2=k_1,\\
+x_3=k_2,\\
+x_4=-1,\\
+x_5=2.
+\end{cases}
+\]
+
+现在我们把求一般线性方程组解的办法总结如下：
+
+第一步：对增广矩阵 \(\widetilde{\BookA}\) 进行初等行变换及第一类初等列变换（列对换），注意用虚线将常数列隔开并且不允许常数列与其他列对换。经过若干次初等变换后将 \(\widetilde{\BookA}\) 化成下列形状：
+\[
+\left(\begin{array}{rrrrrrr:r}
+1&0&\cdots&0&c_{1,r+1}&\cdots&c_{1n}&d_1\\
+0&1&\cdots&0&c_{2,r+1}&\cdots&c_{2n}&d_2\\
+\vdots&\vdots&&\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&1&c_{r,r+1}&\cdots&c_{rn}&d_r\\
+&&&&&&&*
+\end{array}\right).
+\]
+\SourcePage{190}{174}
+上述矩阵空白部分全为零，若 \(*\) 部分有元素不等于零，则表示 \(\mathrm r(\widetilde{\BookA})>\mathrm r(\BookA)\)，因此原方程组无解；若 \(*\) 部分所有元素全为零，则原方程组有解。
+
+第二步：若 \(r=n\) 且方程组有解，只需写出特解，基础解系为空，不含自由参数。一般地，写出特解（注意：若有列变换，这还不是原方程组的特解）以及相伴齐次线性方程组的基础解系（若有列变换，这也不是原方程组相伴齐次线性方程组的基础解系）：
+\[
+\symbfit{\gamma}=\begin{pmatrix}d_1\\\vdots\\d_r\\0\\\vdots\\0\end{pmatrix},\quad
+\symbfit{\eta}_1=\begin{pmatrix}-c_{1,r+1}\\\vdots\\-c_{r,r+1}\\1\\\vdots\\0\end{pmatrix},
+\quad\ldots,\quad
+\symbfit{\eta}_{n-r}=\begin{pmatrix}-c_{1n}\\\vdots\\-c_{rn}\\0\\\vdots\\1\end{pmatrix}.
+\]
+第三步：根据列对换情况，调整 \(\symbfit{\gamma},\symbfit{\eta}_1,\ldots,\symbfit{\eta}_{n-r}\) 的各分量，得到原方程组的特解 \(\symbfit{\delta}\) 以及原方程组相伴齐次线性方程组的基础解系 \(\symbfit{\xi}_1,\ldots,\symbfit{\xi}_{n-r}\)。最后写出原方程组的解：
+\[
+k_1\symbfit{\xi}_1+\cdots+k_{n-r}\symbfit{\xi}_{n-r}+\symbfit{\delta},
+\]
+其中 \(k_1,\ldots,k_{n-r}\) 为参变数。
+
+\ExerciseHeading{3.10}
+\begin{enumerate}
+\item 求解下列线性方程组：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \(\begin{cases}x_1-x_2+2x_3=3,\\x_1-x_2+x_3-2x_4=2,\\-x_1+x_2-x_3+2x_4=0,\\-3x_1+x_2-8x_3-10x_4=-1;\end{cases}\)
+  \item \(\begin{cases}x_1+2x_2-3x_3-2x_4=-6,\\-2x_1-5x_2+8x_3+3x_4=14,\\x_1+2x_2-5x_3=0,\\x_1+2x_2-2x_3-3x_4=-9;\end{cases}\)
+  \item \(\begin{cases}x_1+2x_2+x_3-3x_4+2x_5=4,\\2x_1+x_2+x_3+x_4-4x_5=4,\\x_1+x_2+2x_3+2x_4-2x_5=4,\\2x_1+3x_2-5x_3-17x_4+8x_5=0;\end{cases}\)
+\SourcePage{191}{175}
+  \item \(\begin{cases}x_1+2x_2+x_3-x_4=2,\\2x_1+4x_2+3x_3-3x_4-x_5=5,\\-x_1-x_2-3x_3+3x_4+2x_5=-2;\end{cases}\)
+  \item \(\begin{cases}x_1-x_2+2x_3+2x_4+3x_5=1,\\2x_1-2x_2+4x_3+5x_4+7x_5=3,\\-x_1+x_2-2x_3-x_5=1.\end{cases}\)
+  \end{enumerate}
+\item 求解下列线性方程组，其中 \(\lambda\) 为参数：
+\[
+\begin{cases}
+2x_1+3x_2+x_3+x_4=1,\\
+x_1+2x_2-x_3+4x_4=2,\\
+x_1+3x_2-4x_3+11x_4=\lambda.
+\end{cases}
+\]
+\item 求解下列线性方程组，其中 \(\lambda\) 为参数：
+\[
+\begin{cases}
+\lambda x_1+x_2+x_3+x_4=1,\\
+x_1+\lambda x_2+x_3+x_4=\lambda,\\
+x_1+x_2+\lambda x_3+x_4=\lambda^2,\\
+x_1+x_2+x_3+\lambda x_4=\lambda^3.
+\end{cases}
+\]
+\item 求解下列线性方程组，其中 \(a,b\) 为参数：
+\[
+\begin{cases}
+x_1+2x_2+3x_3+3x_4+7x_5=b,\\
+3x_1+2x_2+x_3+x_4+(a-5)x_5=b+2,\\
+x_2+2x_3+2x_4+3ax_5=b,\\
+5x_1+4x_2+3x_3+3x_4+(1-a)x_5=-b.
+\end{cases}
+\]
+\item 判定下列向量 \(\symbfit{\beta}\) 能否用向量组 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_3\) 线性表示：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \(\symbfit{\beta}=(5,4,-2,4)\)；\(\symbfit{\alpha}_1=(1,0,-1,3),\ \symbfit{\alpha}_2=(2,1,0,1),\ \symbfit{\alpha}_3=(0,-2,1,1)\)；
+  \item \(\symbfit{\beta}=(1,1,1,1)\)；\(\symbfit{\alpha}_1=(-1,2,-1,1),\ \symbfit{\alpha}_2=(4,0,1,-1),\ \symbfit{\alpha}_3=(3,2,0,0)\)。
+  \end{enumerate}
+\item 设 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2\) 是某个齐次线性方程组的基础解系，问 \(\symbfit{\alpha}_1+\symbfit{\alpha}_2\) 及 \(2\symbfit{\alpha}_1-\symbfit{\alpha}_2\) 是否也是这个齐次线性方程组的基础解系？为什么？
+\item 设 \(\BookA\symbfit{x}=\symbf{0}\) 是由 \(n\) 个未知数 \(n\) 个方程式组成的线性方程组。证明：\(\BookA\symbfit{x}=\symbf{0}\) 只有零解当且仅当对任意的正整数 \(k\)，线性方程组 \(\BookA^k\symbfit{x}=\symbf{0}\) 也只有零解。
+\item 设 \(\BookA=(a_{ij})\) 是一个 \(m\times n\) 矩阵，记 \(\symbfit{\alpha}_i\) 为 \(\BookA\) 的第 \(i\) 个行向量，\(\symbfit{\beta}=(b_1,b_2,\ldots,b_n)\)。求证：如果齐次线性方程组 \(\BookA\symbfit{x}=\symbf{0}\) 的解全是方程 \(b_1x_1+b_2x_2+\cdots+b_nx_n=0\) 的解，则 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m\) 的线性组合。
+
+\SourcePage{192}{176}
+\item 设 \(\BookA\symbfit{x}=\symbfit{\beta}\) 是 \(m\) 个方程式 \(n\) 个未知数的线性方程组，求证：它有解的充分必要条件是方程组 \(\BookA'\symbfit{y}=\symbf{0}\) 的任一解 \(\symbfit{\alpha}\) 均适合等式 \(\symbfit{\alpha}'\symbfit{\beta}=0\)。
+\item 设有两个线性方程组：
+\begin{equation}\tag{1}\label{eq:ex3.10.10.1}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hphantom{a_{21}x_1+}\cdots\cdots\cdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m;
+\end{cases}
+\end{equation}
+\begin{equation}\tag{2}\label{eq:ex3.10.10.2}
+\begin{cases}
+a_{11}x_1+a_{21}x_2+\cdots+a_{m1}x_m=0,\\
+a_{12}x_1+a_{22}x_2+\cdots+a_{m2}x_m=0,\\
+\hphantom{a_{12}x_1+}\cdots\cdots\cdots\\
+a_{1n}x_1+a_{2n}x_2+\cdots+a_{mn}x_m=0,\\
+b_1x_1+b_2x_2+\cdots+b_mx_m=1.
+\end{cases}
+\end{equation}
+求证：方程组 \eqref{eq:ex3.10.10.1} 有解的充分必要条件是方程组 \eqref{eq:ex3.10.10.2} 无解。
+\item 设 \(\BookA\) 是秩为 \(r\) 的 \(m\times n\) 矩阵，\(\symbfit{\alpha}_1,\ldots,\symbfit{\alpha}_{n-r}\) 与 \(\symbfit{\beta}_1,\ldots,\symbfit{\beta}_{n-r}\) 是齐次线性方程组 \(\BookA\symbfit{x}=\symbf{0}\) 的两个基础解系。求证：必存在一个 \(n-r\) 阶非异阵 \(P\)，使
+\[
+(\symbfit{\beta}_1,\ldots,\symbfit{\beta}_{n-r})=(\symbfit{\alpha}_1,\ldots,\symbfit{\alpha}_{n-r})P.
+\]
+\item 如果 \(n\) 阶实方阵 \(\BookA=(a_{ij})\) 适合条件：
+\[
+|a_{ii}|>\sum_{j=1,j\ne i}^{n}|a_{ij}|,\quad i=1,2,\ldots,n,
+\]
+则称 \(\BookA\) 为严格对角占优阵。求证：严格对角占优阵必是非异阵。若上述条件改为
+\[
+a_{ii}>\sum_{j=1,j\ne i}^{n}|a_{ij}|,\quad i=1,2,\ldots,n,
+\]
+求证：\(\lvert\BookA\rvert>0\)。
+\item 设数域 \(\mathbb K\) 上的 \(n\) 阶方阵 \(\BookA=(a_{ij})\) 满足：\(\lvert\BookA\rvert=0\) 且某个元素 \(a_{ij}\) 的代数余子式 \(A_{ij}\ne0\)。求证：齐次线性方程组 \(\BookA\symbfit{x}=\symbf{0}\) 的所有解都可写为下列形式：
+\[
+k\begin{pmatrix}A_{i1}\\A_{i2}\\\vdots\\A_{in}\end{pmatrix},\quad k\in\mathbb K.
+\]
+\item 设 \(n\) 阶方阵 \(\BookA\) 的行列式等于零，证明：伴随矩阵 \(\BookA^*\) 的秩不超过 \(1\)。
+\end{enumerate}

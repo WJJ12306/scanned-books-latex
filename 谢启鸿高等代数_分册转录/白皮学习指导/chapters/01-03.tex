@@ -1,0 +1,143 @@
+% PDF 019 / 原印 9，自 §1.3 起
+\section{求和法}
+\textbf{求和法}\enspace 若一个行列式各行（各列）的元素和相等，则可以将这些行（列）的所有元素加起来，提取公因子后得到元素 \(1\)，然后再利用降阶法等方法对行列式进行求值。
+
+% PDF 020 / 原印 10
+\BookEntry{例 1.8}{ex:1.8}设 \(x_1,x_2,x_3\) 是方程 \(x^3+px+q=0\) 的 \(3\) 个根，求下列行列式的值：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+x_1&x_2&x_3\\
+x_2&x_3&x_1\\
+x_3&x_1&x_2
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 由 Vieta 定理可得 \(x_1+x_2+x_3=0\)，将后两列都加到第一列上去，第一列变为零，因此 \(|\symbfit{A}|=0\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.9}{ex:1.9}设 \(b_{ij}=(a_{i1}+a_{i2}+\cdots+a_{in})-a_{ij}\)，求证：
+\[
+\begin{vmatrix}
+b_{11}&\cdots&b_{1n}\\
+\vdots&&\vdots\\
+b_{n1}&\cdots&b_{nn}
+\end{vmatrix}
+=(-1)^{n-1}(n-1)\begin{vmatrix}
+a_{11}&\cdots&a_{1n}\\
+\vdots&&\vdots\\
+a_{n1}&\cdots&a_{nn}
+\end{vmatrix}.
+\]
+\par\indent 证明\enspace 将左边行列式的后 \(n-1\) 列都加到第一列上，第一列变成 \((n-1)(a_{i1}+a_{i2}+\cdots+a_{in})\,(1\le i\le n)\)。将 \(n-1\) 提出，并将第一列乘以 \(-1\) 加到后面每一列上，再将后 \(n-1\) 列都加到第一列上，最后将后 \(n-1\) 列的 \(-1\) 提出即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.10}{ex:1.10}计算 \(n\) 阶行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+0&1&\cdots&1&1\\
+1&0&\cdots&1&1\\
+\vdots&\vdots&&\vdots&\vdots\\
+1&1&\cdots&0&1\\
+1&1&\cdots&1&0
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 从第二列起将每一列加到第一列上并提出公因子 \(n-1\)，得到
+\[
+|\symbfit{A}|=(n-1)\begin{vmatrix}
+1&1&\cdots&1&1\\
+1&0&\cdots&1&1\\
+\vdots&\vdots&&\vdots&\vdots\\
+1&1&\cdots&0&1\\
+1&1&\cdots&1&0
+\end{vmatrix}.
+\]
+
+% PDF 021 / 原印 11
+再将第一行乘以 \(-1\) 依次加到后面各行，得到
+\[
+|\symbfit{A}|=(n-1)\begin{vmatrix}
+1&1&\cdots&1&1\\
+0&-1&\cdots&0&0\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&-1&0\\
+0&0&\cdots&0&-1
+\end{vmatrix}=(-1)^{n-1}(n-1).\ \mdlgwhtsquare
+\]
+\BookEntry{例 1.11}{ex:1.11}计算 \(n\) 阶行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+a_1+b&a_2&a_3&\cdots&a_n\\
+a_1&a_2+b&a_3&\cdots&a_n\\
+a_1&a_2&a_3+b&\cdots&a_n\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_1&a_2&a_3&\cdots&a_n+b
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 从第二列起将各列依次加到第一列上并提取公因子 \(b+\displaystyle\sum_{i=1}^n a_i\)，得到
+\[
+|\symbfit{A}|=\Bigl(b+\sum_{i=1}^na_i\Bigr)\begin{vmatrix}
+1&a_2&a_3&\cdots&a_n\\
+1&a_2+b&a_3&\cdots&a_n\\
+1&a_2&a_3+b&\cdots&a_n\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&a_2&a_3&\cdots&a_n+b
+\end{vmatrix},
+\]
+再将第一行乘以 \(-1\) 依次加到后面每一行，得到
+\[
+|\symbfit{A}|=\Bigl(b+\sum_{i=1}^na_i\Bigr)b^{n-1}.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 1.12}{ex:1.12}计算 \(n\) 阶行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+1&2&3&\cdots&n-1&n\\
+n&1&2&\cdots&n-2&n-1\\
+n-1&n&1&\cdots&n-3&n-2\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+3&4&5&\cdots&1&2\\
+2&3&4&\cdots&n&1
+\end{vmatrix}.
+\]
+
+% PDF 022 / 原印 12
+\par\indent 解\enspace 将后 \(n-1\) 列加到第一列，提出公因子 \(\frac12n(n+1)\)，用第 \((1,1)\) 元消去同列的其他元素，再按第一列展开得到 \(n-1\) 阶行列式：
+\begin{align*}
+|\symbfit{A}|&=\frac12n(n+1)\begin{vmatrix}
+1&2&3&\cdots&n-1&n\\
+1&1&2&\cdots&n-2&n-1\\
+1&n&1&\cdots&n-3&n-2\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+1&4&5&\cdots&1&2\\
+1&3&4&\cdots&n&1
+\end{vmatrix}\\
+&=\frac12n(n+1)\begin{vmatrix}
+1&2&3&\cdots&n-1&n\\
+0&-1&-1&\cdots&-1&-1\\
+0&n-2&-2&\cdots&-2&-2\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&2&2&\cdots&2-n&2-n\\
+0&1&1&\cdots&1&1-n
+\end{vmatrix}\\
+&=\frac12n(n+1)\begin{vmatrix}
+-1&-1&\cdots&-1&-1\\
+n-2&-2&\cdots&-2&-2\\
+\vdots&\vdots&&\vdots&\vdots\\
+2&2&\cdots&2-n&2-n\\
+1&1&\cdots&1&1-n
+\end{vmatrix}.
+\end{align*}
+用所得 \(n-1\) 阶行列式的第 \((1,1)\) 元消去同行的其他元素，再按第一行展开得到 \(n-2\) 阶上三角行列式：
+\begin{align*}
+|\symbfit{A}|&=\frac12n(n+1)\begin{vmatrix}
+-1&0&\cdots&0&0\\
+n-2&-n&\cdots&-n&-n\\
+\vdots&\vdots&&\vdots&\vdots\\
+2&0&\cdots&-n&-n\\
+1&0&\cdots&0&-n
+\end{vmatrix}\\
+&=-\frac12n(n+1)\begin{vmatrix}
+-n&\cdots&-n&-n\\
+&\ddots&\vdots&\vdots\\
+&&-n&-n\\
+&&&-n
+\end{vmatrix}
+=(-1)^{n-1}\frac{n+1}{2}n^{n-1}.\ \mdlgwhtsquare
+\end{align*}

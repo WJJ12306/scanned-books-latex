@@ -1,0 +1,84 @@
+% PDF 044 / 原印 34，自 §1.9 起
+\section{组合定义}
+\textbf{组合定义}\enspace 教材 \cite{white-bib-01} 是从行列式的递归定义出发，先利用数学归纳法证明行列式的所有性质，再推导出行列式的组合定义。事实上，也可以从行列式的组合定义出发，先证明行列式的所有性质，再推导出行列式的递归定义。因此两种定义体系是完全等价的。行列式的组合定义通常在理论证明中使用，如利用它可以证明 Laplace 定理等。
+
+\BookEntry{例 1.39}{ex:1.39}若 \(n\) 阶行列式 \(|\symbfit{A}|\) 中零元素的个数超过 \(n^2-n\) 个，证明：\(|\symbfit{A}|=0\)。
+\par\indent 证明\enspace 由行列式的组合定义可得
+\[
+|\symbfit{A}|=\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}.
+\]
+由于 \(|\symbfit{A}|\) 中零元素的个数超过 \(n^2-n\) 个，故 \(a_{k_1 1},a_{k_2 2},\cdots,a_{k_n n}\) 中至少有一个为零，从而 \(a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}=0\)，因此 \(|\symbfit{A}|=0\)。如直接利用行列式的性质，也可以这样来证明：因为 \(|\symbfit{A}|\) 中零元素的个数超过 \(n^2-n\) 个，由抽屉原理可知，\(|\symbfit{A}|\) 至少有一列其零元素的个数大于等于 \(\left[\dfrac{n^2-n}{n}\right]+1=n\)，即 \(|\symbfit{A}|\) 至少有一列其元素全为零，因此 \(|\symbfit{A}|=0\)。\(\mdlgwhtsquare\)
+
+% PDF 045 / 原印 35
+\BookEntry{例 1.21}{ex:1.21:proof2}设 \(f_{ij}(t)\) 是可微函数，
+\[
+F(t)=\begin{vmatrix}
+f_{11}(t)&f_{12}(t)&\cdots&f_{1n}(t)\\
+f_{21}(t)&f_{22}(t)&\cdots&f_{2n}(t)\\
+\vdots&\vdots&&\vdots\\
+f_{n1}(t)&f_{n2}(t)&\cdots&f_{nn}(t)
+\end{vmatrix},
+\]
+求证：\(\dfrac{\mathrm d}{\mathrm dt}F(t)=\displaystyle\sum_{j=1}^n F_j(t)\)，其中
+\[
+F_j(t)=\begin{vmatrix}
+f_{11}(t)&f_{12}(t)&\cdots&\dfrac{\mathrm d}{\mathrm dt}f_{1j}(t)&\cdots&f_{1n}(t)\\
+f_{21}(t)&f_{22}(t)&\cdots&\dfrac{\mathrm d}{\mathrm dt}f_{2j}(t)&\cdots&f_{2n}(t)\\
+\vdots&\vdots&&\vdots&&\vdots\\
+f_{n1}(t)&f_{n2}(t)&\cdots&\dfrac{\mathrm d}{\mathrm dt}f_{nj}(t)&\cdots&f_{nn}(t)
+\end{vmatrix}.
+\]
+\par\indent 证法 2\enspace 由行列式的组合定义可得
+\[
+F(t)=\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}f_{k_1 1}(t)f_{k_2 2}(t)\cdots f_{k_n n}(t).
+\]
+因此
+\begin{align*}
+\frac{\mathrm d}{\mathrm dt}F(t)
+&=\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}f'_{k_1 1}(t)f_{k_2 2}(t)\cdots f_{k_n n}(t)\\
+&\quad+\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}f_{k_1 1}(t)f'_{k_2 2}(t)\cdots f_{k_n n}(t)\\
+&\quad+\cdots+\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}f_{k_1 1}(t)f_{k_2 2}(t)\cdots f'_{k_n n}(t)\\
+&=F_1(t)+F_2(t)+\cdots+F_n(t).\ \mdlgwhtsquare
+\end{align*}
+
+\BookEntry{例 1.40}{ex:1.40}设
+\[
+f(x)=\begin{vmatrix}
+x-a_{11}&-a_{12}&\cdots&-a_{1n}\\
+-a_{21}&x-a_{22}&\cdots&-a_{2n}\\
+\vdots&\vdots&&\vdots\\
+-a_{n1}&-a_{n2}&\cdots&x-a_{nn}
+\end{vmatrix},
+\]
+其中 \(x\) 是未定元，\(a_{ij}\) 是常数。证明：\(f(x)\) 是一个最高次项系数为 \(1\) 的 \(n\) 次多项式，且其 \(n-1\) 次项的系数等于 \(-(a_{11}+a_{22}+\cdots+a_{nn})\)。
+
+% PDF 046 / 原印 36
+\par\indent 证明\enspace 由行列式的组合定义可知，\(f(x)\) 的最高次项出现在组合定义展开式中的单项 \((x-a_{11})(x-a_{22})\cdots(x-a_{nn})\) 中，且展开式中的其他单项作为 \(x\) 的多项式其次数小于等于 \(n-2\)。因此 \(f(x)\) 是一个最高次项系数为 \(1\) 的 \(n\) 次多项式，且其 \(n-1\) 次项的系数等于 \(-(a_{11}+a_{22}+\cdots+a_{nn})\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.41}{ex:1.41}设 \(\symbfit{A}=(a_{ij})\) 为 \(n\) 阶复矩阵，证明：\(|\overline{\symbfit{A}}|=\overline{|\symbfit{A}|}\)。
+\par\indent 证明\enspace 复数的共轭保持加法和乘法：\(\overline{z_1+z_2}=\overline{z_1}+\overline{z_2},\ \overline{z_1\cdot z_2}=\overline{z_1}\cdot\overline{z_2}\)，故由行列式的组合定义可得
+\begin{align*}
+\overline{|\symbfit{A}|}&=\overline{\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}}\\
+&=\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}\overline{a_{k_1 1}}\ \overline{a_{k_2 2}}\cdots\overline{a_{k_n n}}
+=|\overline{\symbfit{A}}|.\ \mdlgwhtsquare
+\end{align*}
+
+\BookEntry{例 1.42}{ex:1.42}设 \(\symbfit{A}=(a_{ij})\) 是 \(n\,(n\ge2)\) 阶非异整数方阵，满足对任意的 \(i,j\)，\(|\symbfit{A}|\) 均可整除 \(a_{ij}\)，证明：\(|\symbfit{A}|=\pm1\)。
+\par\indent 证明\enspace \(|\symbfit{A}|\) 可整除每个元素 \(a_{ij}\)，故由行列式的组合定义
+\[
+|\symbfit{A}|=\sum_{(k_1,k_2,\cdots,k_n)\in S_n}(-1)^{N(k_1,k_2,\cdots,k_n)}a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}
+\]
+可知 \(|\symbfit{A}|^n\) 可整除 \(|\symbfit{A}|\) 中每个单项 \(a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}\)，从而 \(|\symbfit{A}|^n\) 可整除 \(|\symbfit{A}|\)，即有 \(|\symbfit{A}|^{n-1}\) 可整除 \(1\)，于是 \(|\symbfit{A}|^{n-1}=\pm1\)。又 \(|\symbfit{A}|\) 是整数，从而只能是 \(|\symbfit{A}|=\pm1\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.43}{ex:1.43}如果 \(n\) 阶行列式 \(|\symbfit{A}|\) 的元素满足 \(a_{ij}=-a_{ji}\,(1\le i,j\le n)\)，则称为反对称行列式。求证：奇数阶反对称行列式的值等于零。
+\par\indent 证明\enspace 由于 \(|\symbfit{A}|\) 的主对角元全为 \(0\)，故由组合定义，只需考虑下列单项：
+\[
+T=\{a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}\mid k_i\ne i\,(1\le i\le n)\}.
+\]
+定义映射 \(\varphi:T\to T,\ a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}\mapsto a_{1k_1}a_{2k_2}\cdots a_{nk_n}\)。显然 \(\varphi^2=\mathrm{Id}_T\)，于是 \(\varphi\) 是一个双射。我们断言：\(a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}\) 和 \(a_{1k_1}a_{2k_2}\cdots a_{nk_n}\) 作为 \(|\symbfit{A}|\) 的单项不相同，否则 \(\{1,2,\cdots,n\}\) 必可分成若干对 \((i_1,j_1),\cdots,(i_l,j_l)\)，使得
+\[a_{k_1 1}a_{k_2 2}\cdots a_{k_n n}=a_{i_1j_1}a_{j_1i_1}\cdots a_{i_lj_l}a_{j_li_l},\]
+这与 \(n\) 为奇数矛盾。\allowbreak 将上述两个单项看成一组，\newline 则它们在 \(|\symbfit{A}|\) 中符号均为 \((-1)^{N(k_1,k_2,\cdots,k_n)}\)。由于 \(|\symbfit{A}|\) 反对称，故
+\[
+a_{1k_1}a_{2k_2}\cdots a_{nk_n}=(-1)^na_{k_1 1}a_{k_2 2}\cdots a_{k_n n}=-a_{k_1 1}a_{k_2 2}\cdots a_{k_n n},
+\]
+从而每组和为 \(0\)，于是 \(|\symbfit{A}|=0\)。如直接利用行列式的性质，也可以这样来证明：由反对称行列式的定义可知，\(|\symbfit{A}|\) 的转置 \(|\symbfit{A}'|\) 与 \(|\symbfit{A}|\) 的每个元素都相差一个符号，将 \(|\symbfit{A}'|\) 的每一行都提出公因子 \(-1\) 可得 \(|\symbfit{A}|=|\symbfit{A}'|=(-1)^n|\symbfit{A}|=-|\symbfit{A}|\)，从而 \(|\symbfit{A}|=0\)。\(\mdlgwhtsquare\)

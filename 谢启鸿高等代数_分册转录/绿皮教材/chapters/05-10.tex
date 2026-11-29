@@ -1,0 +1,299 @@
+\section{结式和判别式}\label{sec:green:5.10}
+\SourcePage{270b}{254}
+设 $f(x),g(x)$ 是数域 $\mathbb K$ 上的一元多项式，现在我们来讨论它们何时有公共根（简称公根）。公根问题实际上等价于公因式问题，但是现在我们要从另外一个角度来探讨这个问题。
+
+\SourcePage{271}{255}
+\BookEntry{引理 5.10.1}{lem:5.10.1} 设 $f(x),g(x)$ 都非零，$d(x)$ 是它们的最大公因式，则 $d(x)\ne1$ 的充分必要条件是存在 $\mathbb K$ 上的非零多项式 $u(x),v(x)$，使
+\begin{equation}\label{eq:5.10.1}
+ f(x)u(x)=g(x)v(x),
+\end{equation}
+且 $\deg u(x)<\deg g(x)$，$\deg v(x)<\deg f(x)$。
+
+\BookProof 若 $d(x)\ne1$，令 $f(x)=d(x)v(x)$，$g(x)=d(x)u(x)$，则
+\[
+ f(x)u(x)=d(x)v(x)u(x)=g(x)v(x),
+\]
+且 $\deg u(x)<\deg g(x)$，$\deg v(x)<\deg f(x)$。
+
+反过来，若 $d(x)=1$，则由 \eqref{eq:5.10.1} 式知 $f(x)\mid g(x)v(x)$。由于 $f(x)$ 与 $g(x)$ 互素，故 $f(x)\mid v(x)$，这与 $\deg f(x)>\deg v(x)$ 矛盾。\quad\qedbook
+
+现设
+\begin{align*}
+ f(x)&=a_0x^n+a_1x^{n-1}+\cdots+a_n,\\
+ g(x)&=b_0x^m+b_1x^{m-1}+\cdots+b_m,\\
+ u(x)&=x_0x^{m-1}+x_1x^{m-2}+\cdots+x_{m-1},\\
+ v(x)&=y_0x^{n-1}+y_1x^{n-2}+\cdots+y_{n-1},
+\end{align*}
+其中 $x_0,\cdots,x_{m-1}$；$y_0,\cdots,y_{n-1}$ 为待定未知数。将上面 $4$ 个式子代入 \eqref{eq:5.10.1} 式，比较系数得
+\[
+ \left\{
+ \begin{aligned}
+ &a_0x_0=b_0y_0,\\
+ &a_1x_0+a_0x_1=b_1y_0+b_0y_1,\\
+ &a_2x_0+a_1x_1+a_0x_2=b_2y_0+b_1y_1+b_0y_2,\\
+ &\hspace{5em}\cdots\cdots\cdots\\
+ &a_nx_{m-3}+a_{n-1}x_{m-2}+a_{n-2}x_{m-1}\\
+ &\qquad=b_my_{n-3}+b_{m-1}y_{n-2}+b_{m-2}y_{n-1},\\
+ &a_nx_{m-2}+a_{n-1}x_{m-1}=b_my_{n-2}+b_{m-1}y_{n-1},\\
+ &a_nx_{m-1}=b_my_{n-1}.
+ \end{aligned}
+ \right.
+\]
+我们把上述 $m+n$ 个等式看成是 $m+n$ 个未知数 $x_0,x_1,\cdots,x_{m-1}$；$y_0,y_1,\cdots,y_{n-1}$
+\SourcePage{272}{256}
+的线性方程组。不难算出这个线性方程组系数矩阵的转置为
+\[
+ \begin{pmatrix}
+ a_0&a_1&a_2&\cdots&\cdots&a_n&0&\cdots&0\\
+ 0&a_0&a_1&\cdots&\cdots&a_{n-1}&a_n&\cdots&0\\
+ 0&0&a_0&\cdots&\cdots&a_{n-2}&a_{n-1}&\cdots&0\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&0&\cdots&0&a_0&\cdots&\cdots&\cdots&a_n\\
+ -b_0&-b_1&-b_2&\cdots&\cdots&\cdots&-b_m&\cdots&0\\
+ 0&-b_0&-b_1&\cdots&\cdots&\cdots&-b_{m-1}&-b_m&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&-b_0&-b_1&\cdots&\cdots&\cdots&-b_m
+ \end{pmatrix}.
+\]
+若上述 $m+n$ 阶方阵的行列式不等于零，则 $x_i,y_j$ 都只能全为零，这时 $f(x),g(x)$ 互素，即没有公根。反之，若上述方阵的行列式等于零，则 $f(x),g(x)$ 有非常数公因式，即有公根。
+
+\BookEntry{定义 5.10.1}{def:5.10.1} 设
+\begin{align*}
+ f(x)&=a_0x^n+a_1x^{n-1}+\cdots+a_n,\\
+ g(x)&=b_0x^m+b_1x^{m-1}+\cdots+b_m.
+\end{align*}
+其中 $a_0b_0\ne0$。定义下列 $m+n$ 阶行列式：
+\[
+ R(f,g)=\begin{vmatrix}
+ a_0&a_1&a_2&\cdots&\cdots&a_n&0&\cdots&0\\
+ 0&a_0&a_1&\cdots&\cdots&a_{n-1}&a_n&\cdots&0\\
+ 0&0&a_0&\cdots&\cdots&a_{n-2}&a_{n-1}&\cdots&0\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&0&\cdots&0&a_0&\cdots&\cdots&\cdots&a_n\\
+ b_0&b_1&b_2&\cdots&\cdots&\cdots&b_m&\cdots&0\\
+ 0&b_0&b_1&\cdots&\cdots&\cdots&b_{m-1}&b_m&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&b_0&b_1&\cdots&\cdots&\cdots&b_m
+ \end{vmatrix}
+\]
+为 $f(x)$ 与 $g(x)$ 的结式或称为 Sylvester 行列式。
+
+显然我们可以有下列判断两个多项式存在公根的定理。
+
+\SourcePage{273}{257}
+\BookEntry{定理 5.10.1}{thm:5.10.1} 多项式 $f(x)$ 与 $g(x)$ 有公根（在复数域中）的充分必要条件是它们的结式 $R(f,g)=0$。
+
+\BookEntry{推论 5.10.1}{cor:5.10.1} 多项式 $f(x)$ 与 $g(x)$ 互素的充分必要条件是 $R(f,g)\ne0$。
+
+多项式的结式也可以用它们的根来表示。
+
+\BookEntry{定理 5.10.2}{thm:5.10.2} 设
+\begin{align*}
+ f(x)&=a_0x^n+a_1x^{n-1}+\cdots+a_n,\\
+ g(x)&=b_0x^m+b_1x^{m-1}+\cdots+b_m,
+\end{align*}
+$f(x)$ 的根为 $x_1,x_2,\cdots,x_n$，$g(x)$ 的根为 $y_1,y_2,\cdots,y_m$，则 $f(x)$ 与 $g(x)$ 的结式为
+\begin{equation}\label{eq:5.10.2}
+ R(f,g)=a_0^mb_0^n\prod_{j=1}^m\prod_{i=1}^n(x_i-y_j).
+\end{equation}
+为了证明上述定理，我们先证明一个引理。
+
+\BookEntry{引理 5.10.2}{lem:5.10.2} 记号同定理 5.10.2，设 $\lambda$ 是任意的数，则
+\[
+ R(f(x),g(x)(x-\lambda))=(-1)^nf(\lambda)R(f,g),\quad
+ R(f(x),x-\lambda)=(-1)^nf(\lambda).
+\]
+\BookProof 由假设，
+\begin{multline*}
+ g(x)(x-\lambda)=b_0x^{m+1}+(b_1-b_0\lambda)x^m\\
+ {}+\cdots+(b_m-b_{m-1}\lambda)x-b_m\lambda.
+\end{multline*}
+为了书写方便，引入以下记号：
+\begin{multline*}
+ f_0(x)=a_0,\quad f_1(x)=a_0x+a_1,\quad f_2(x)=a_0x^2+a_1x+a_2,\\
+ \cdots,\quad f_n(x)=f(x).
+\end{multline*}
+由结式的定义，
+\[
+ R(f(x),g(x)(x-\lambda))
+\]
+\[
+ \setlength{\arraycolsep}{2pt}
+ =\begin{vmatrix}
+ a_0&a_1&a_2&\cdots&\cdots&a_n&0&\cdots&0\\
+ 0&a_0&a_1&\cdots&\cdots&a_{n-1}&a_n&\cdots&0\\
+ 0&0&a_0&\cdots&\cdots&a_{n-2}&a_{n-1}&\cdots&0\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&0&\cdots&0&a_0&\cdots&\cdots&\cdots&a_n\\
+ b_0&b_1-b_0\lambda&b_2-b_1\lambda&\cdots&\cdots&\cdots&-b_m\lambda&\cdots&0\\
+ 0&b_0&b_1-b_0\lambda&\cdots&\cdots&\cdots&b_m-b_{m-1}\lambda&-b_m\lambda&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&b_0&b_1-b_0\lambda&\cdots&\cdots&\cdots&-b_m\lambda
+ \end{vmatrix}.
+\]
+\SourcePage{274}{258}
+将第 $1$ 列乘以 $\lambda$ 加到第 $2$ 列；再将第 $2$ 列乘以 $\lambda$ 加到第 $3$ 列；$\cdots$；最后将第 $n+m$ 列乘以 $\lambda$ 加到第 $n+m+1$ 列，则
+\[
+ \setlength{\arraycolsep}{2pt}
+ \text{上式}=\begin{vmatrix}
+ f_0(\lambda)&f_1(\lambda)&f_2(\lambda)&\cdots&\cdots&f(\lambda)&\lambda f(\lambda)&\cdots&\lambda^mf(\lambda)\\
+ 0&f_0(\lambda)&f_1(\lambda)&\cdots&\cdots&f_{n-1}(\lambda)&f(\lambda)&\cdots&\lambda^{m-1}f(\lambda)\\
+ 0&0&f_0(\lambda)&\cdots&\cdots&f_{n-2}(\lambda)&f_{n-1}(\lambda)&\cdots&\lambda^{m-2}f(\lambda)\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&0&\cdots&0&f_0(\lambda)&\cdots&\cdots&\cdots&f(\lambda)\\
+ b_0&b_1&b_2&\cdots&\cdots&b_m&0&\cdots&0\\
+ 0&b_0&b_1&\cdots&\cdots&b_{m-1}&b_m&0&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&b_0&b_1&\cdots&\cdots&b_m&0
+ \end{vmatrix}.
+\]
+将第 $2$ 行乘以 $-\lambda$ 加到第 $1$ 行；再将第 $3$ 行乘以 $-\lambda$ 加到第 $2$ 行；$\cdots$；最后将第 $m+1$ 行乘以 $-\lambda$ 加到第 $m$ 行，则
+\[
+ \text{上式}=\begin{vmatrix}
+ a_0&a_1&a_2&\cdots&\cdots&a_n&0&\cdots&0\\
+ 0&a_0&a_1&\cdots&\cdots&a_{n-1}&a_n&\cdots&0\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&a_0&a_1&\cdots&\cdots&a_n&0\\
+ 0&0&\cdots&0&f_0(\lambda)&\cdots&\cdots&\cdots&f(\lambda)\\
+ b_0&b_1&b_2&\cdots&\cdots&b_m&0&\cdots&0\\
+ 0&b_0&b_1&\cdots&\cdots&b_{m-1}&b_m&0&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&b_0&b_1&\cdots&\cdots&b_m&0
+ \end{vmatrix}.
+\]
+将行列式按第 $n+m+1$ 列展开，则
+\begin{align*}
+ \text{上式}&=(-1)^nf(\lambda)\begin{vmatrix}
+ a_0&a_1&a_2&\cdots&\cdots&a_n&0&\cdots\\
+ 0&a_0&a_1&\cdots&\cdots&a_{n-1}&a_n&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&a_0&a_1&\cdots&\cdots&a_n\\
+ b_0&b_1&b_2&\cdots&\cdots&b_m&0&\cdots\\
+ 0&b_0&b_1&\cdots&\cdots&b_{m-1}&b_m&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&b_0&b_1&\cdots&\cdots&b_m
+ \end{vmatrix}\\
+ &=(-1)^nf(\lambda)R(f,g).
+\end{align*}
+\SourcePage{275}{259}
+因此 $R(f(x),g(x)(x-\lambda))=(-1)^nf(\lambda)R(f,g)$。同理可证 $R(f(x),x-\lambda)=(-1)^nf(\lambda)$。\quad\qedbook
+
+定理 5.10.2 的证明\quad 令 $f(x)=a_0f_1(x)$，$g(x)=b_0g_1(x)$，则 $f_1(x)$ 与 $f(x)$ 有相同的根，$g_1(x)$ 与 $g(x)$ 有相同的根。由结式的定义知道
+\[
+ R(f,g)=a_0^mb_0^nR(f_1,g_1).
+\]
+反复利用引理 5.10.2 可得
+\begin{align*}
+ R(f_1,g_1)&=R(f_1,(x-y_1)(x-y_2)\cdots(x-y_m))\\
+ &=(-1)^nf_1(y_1)R(f_1,(x-y_2)\cdots(x-y_m))=\cdots\\
+ &=\prod_{j=1}^m\bigl((-1)^nf_1(y_j)\bigr)
+ =\prod_{j=1}^m\left((-1)^n\prod_{i=1}^n(y_j-x_i)\right)\\
+ &=\prod_{j=1}^m\prod_{i=1}^n(x_i-y_j).
+\end{align*}
+由此即得 \eqref{eq:5.10.2} 式。\quad\qedbook
+
+利用结式，可定义一个多项式的判别式如下。
+
+\BookEntry{定义 5.10.2}{def:5.10.2} 多项式
+\[
+ f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n
+\]
+的判别式定义为
+\[
+ \Delta(f)=(-1)^{\frac12n(n-1)}a_0^{-1}R(f,f').
+\]
+\BookEntry{定理 5.10.3}{thm:5.10.3} 多项式
+\[
+ f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n
+\]
+的判别式
+\begin{equation}\label{eq:5.10.3}
+ \Delta(f)=a_0^{2n-2}\prod_{1\leq i<j\leq n}(x_i-x_j)^2,
+\end{equation}
+其中 $x_1,x_2,\cdots,x_n$ 为 $f(x)$ 的根。
+
+\BookProof 由 \eqref{eq:5.10.2} 式知道
+\[
+ R(f,g)=a_0^m\prod_{i=1}^n g(x_i).
+\]
+\SourcePage{276}{260}
+现令 $g(x)=f'(x)$，$\deg f'(x)=n-1$，因此
+\[
+ R(f,f')=a_0^{n-1}\prod_{i=1}^n f'(x_i).
+\]
+又
+\begin{align*}
+ f(x)&=a_0(x-x_1)(x-x_2)\cdots(x-x_n),\\
+ f'(x)&=a_0\left(\sum_{j=1}^n(x-x_1)\cdots(x-x_{j-1})(x-x_{j+1})\cdots(x-x_n)\right),\\
+ f'(x_i)&=a_0(x_i-x_1)\cdots(x_i-x_{i-1})(x_i-x_{i+1})\cdots(x_i-x_n).
+\end{align*}
+因此
+\[
+ R(f,f')=(-1)^{\frac12n(n-1)}a_0^{2n-1}
+ \prod_{1\leq i<j\leq n}(x_i-x_j)^2.
+\]
+由此即得 \eqref{eq:5.10.3} 式。\quad\qedbook
+
+例如，$ax^2+bx+c$ 的判别式为 $a^2(x_1-x_2)^2=b^2-4ac$。这是我们早已熟悉的判别式。
+
+\BookEntry{推论 5.10.2}{cor:5.10.2} 多项式 $f(x)$ 有重根的充分必要条件是它的判别式 $\Delta(f)=0$。
+
+作为结式的应用，我们来求解二元高次方程组。设
+\begin{equation}\label{eq:5.10.4}
+ \begin{cases}
+ f(x,y)=0,\\
+ g(x,y)=0
+ \end{cases}
+\end{equation}
+是由两个二元多项式组成的方程组。我们的目的是把求解这组方程先归结为求解一个一元高次方程。将 $f(x,y),g(x,y)$ 整理为关于 $x$ 的多项式：
+\begin{gather}
+ f(x,y)=a_0(y)x^n+a_1(y)x^{n-1}+\cdots+a_n(y),\label{eq:5.10.5}\\
+ g(x,y)=b_0(y)x^m+b_1(y)x^{m-1}+\cdots+b_m(y),\label{eq:5.10.6}
+\end{gather}
+\SourcePage{277}{261}
+其中 $a_i(y),b_j(y)$ 都是 $y$ 的多项式且 $a_0(y)\ne0$，$b_0(y)\ne0$。令
+\[
+ \setlength{\arraycolsep}{2pt}
+ R_x(f,g)=\begin{vmatrix}
+ a_0(y)&a_1(y)&a_2(y)&\cdots&\cdots&a_n(y)&0&\cdots&0\\
+ 0&a_0(y)&a_1(y)&\cdots&\cdots&a_{n-1}(y)&a_n(y)&\cdots&0\\
+ 0&0&a_0(y)&\cdots&\cdots&a_{n-2}(y)&a_{n-1}(y)&\cdots&0\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&0&\cdots&0&a_0(y)&\cdots&\cdots&\cdots&a_n(y)\\
+ b_0(y)&b_1(y)&b_2(y)&\cdots&\cdots&\cdots&b_m(y)&\cdots&0\\
+ 0&b_0(y)&b_1(y)&\cdots&\cdots&\cdots&b_{m-1}(y)&b_m(y)&\cdots\\
+ \vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+ 0&\cdots&0&b_0(y)&b_1(y)&\cdots&\cdots&\cdots&b_m(y)
+ \end{vmatrix},
+\]
+这是一个关于 $y$ 的多项式。如果 $(\alpha,\beta)$ 是方程组 \eqref{eq:5.10.4} 的解，则 $\alpha$ 是 $f(x,\beta),g(x,\beta)$ 的公根，从而 $\beta$ 是 $R_x(f,g)$ 的根。若 $R_x(f,g)$ 不恒为零，可先求出它的全部根 $\beta_i$，再代回原方程组，求两式的全部公共解。特别地，当 $a_0(\beta_i)=b_0(\beta_i)=0$ 时， $\beta_i$ 可能是次数下降产生的额外候选。若结式恒为零，不能靠这一结式筛出有限个候选值，须另分析原方程组。对于多于两个未知数的高次方程组，也可采用类似方法逐个“消去”未知数，从而求出方程组的解。
+
+\ExerciseHeading{5.10}
+\begin{enumerate}
+\item 计算下列多项式的结式：
+
+（1）$f(x)=x^3+3x^2-x+4$，$g(x)=x^2-2x-1$；
+
+（2）$f(x)=x^5+1$，$g(x)=x^2+x+1$。
+\item 计算 $x^3+px+q$ 的判别式。
+\item 设 $f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n$，$g(x)=b_0x^m+b_1x^{m-1}+\cdots+b_m$。求证：
+
+（1）$R(f,g)=(-1)^{mn}R(g,f)$；
+
+（2）若 $a,b$ 为非零常数，则 $R(af,bg)=a^mb^nR(f,g)$。
+\item 求证：$R(f,g_1g_2)=R(f,g_1)R(f,g_2)$。
+\item 设 $f(x)$ 是实系数多项式，求证：
+
+（1）若 $\Delta(f)<0$，则 $f(x)$ 无重根且有奇数对虚根；
+
+（2）若 $\Delta(f)>0$，则 $f(x)$ 无重根且有偶数对虚根。
+\item 设 $f(x)$ 是数域 $\mathbb K$ 上的多项式，设其次数为 $n\ge1$，首项系数为 $a$。试用 $n,a,f(0)$ 和 $\Delta(f(x))$ 表示 $\Delta(f(x^2))$。
+\SourcePage{278}{262}
+\item 求下列参数曲线的直角坐标方程：
+\[
+ \begin{cases}
+ x=t^3+2t-3,\\
+ y=t^2-t+1.
+ \end{cases}
+\]
+\end{enumerate}

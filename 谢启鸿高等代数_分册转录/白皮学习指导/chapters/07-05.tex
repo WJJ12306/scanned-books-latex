@@ -1,0 +1,213 @@
+% PDF 386 / 原印 376，自 §7.5 标题起
+\section{可对角化的判定（二）}
+我们曾经在 \S~6.5 中讨论过矩阵可对角化的若干判定准则，现在我们又多了两个判定准则：$n$ 阶复矩阵 $\symbfit{A}$ 可对角化当且仅当它的极小多项式无重根，当且仅当它的初等因子都是一次多项式（等价于 Jordan 块都是一阶矩阵）。下面我们通过一些典型例题来看一看这两个判定准则的应用。
+
+% PDF 387 / 原印 377
+\WhiteErrataSource{387}%
+\ItemHeading{5. 极小多项式无重根}
+\BookEntry{例 6.66}{ex:6.66-method2-in-7}
+设 $n$ 阶矩阵 $\symbfit{A}$ 适合首一多项式 $g(x)$，并且 $g(x)$ 在复数域中无重根，证明：$\symbfit{A}$ 可对角化。
+
+\par\indent 证法 2\enspace 设 $m(x)$ 为 $\symbfit{A}$ 的极小多项式，则 $m(x)\mid g(x)$。由于 $g(x)$ 无重根，故 $m(x)$ 也无重根，从而 $\symbfit{A}$ 可对角化。$\mdlgwhtsquare$
+
+\BookEntry{例 7.34}{ex:7.34}
+求适合下列条件的 $n$ 阶矩阵 $\symbfit{A}$ 的 Jordan 标准型：
+
+(1) $\symbfit{A}^2=\symbfit{A}$；\hfill (2) $\symbfit{A}^k=\symbfit{I}_n$，其中 \(k\) 是正整数。\hfill\mbox{}
+
+\par\indent 解\enspace (1) 矩阵 $\symbfit{A}$ 适合 $g(x)=x^2-x$ 且 $g(x)$ 无重根，故由\hyperref[ex:6.66]{例 6.66} 可知 $\symbfit{A}$ 可对角化，并且 $\symbfit{A}$ 的特征值也适合 $g(x)$，故只能是 $0,1$。因此，$\symbfit{A}$ 的 Jordan 标准型为 $\operatorname{diag}\{1,\cdots,1,0\cdots,0\}$，其中有 $\operatorname r(\symbfit{A})$ 个 1。
+
+(2) 矩阵 $\symbfit{A}$ 适合 $g(x)=x^k-1$ 且 $g(x)$ 无重根，故由\hyperref[ex:6.66]{例 6.66} 可知 $\symbfit{A}$ 可对角化，并且 $\symbfit{A}$ 的特征值也适合 $g(x)$，故只能是 1 的 $k$ 次方根。因此，$\symbfit{A}$ 的 Jordan 标准型为 $\operatorname{diag}\{\omega_1,\omega_2,\cdots,\omega_n\}$，其中 $\omega_i^k=1$（$1\le i\le n$）。$\mdlgwhtsquare$
+
+\BookEntry{例 7.35}{ex:7.35}
+设 $\symbfit{A}$ 是有理数域上的 $n$ 阶矩阵，其特征多项式的所有不可约因式为 $\lambda^2+\lambda+1,\lambda^2-2$。又 $\symbfit{A}$ 的极小多项式是四次多项式，求证：$\symbfit{A}$ 在复数域上可对角化。
+
+\par\indent 证明\enspace 因为 $\symbfit{A}$ 的极小多项式 $m(\lambda)$ 和特征多项式 $f(\lambda)$ 有相同的根（不计重数），且 $\deg m(\lambda)=4$，所以 $m(\lambda)=(\lambda^2+\lambda+1)(\lambda^2-2)$。注意到 $m(\lambda)$ 在复数域内无重根，故 $\symbfit{A}$ 在复数域上可对角化。$\mdlgwhtsquare$
+
+\BookEntry{例 7.36}{ex:7.36}
+设 $\varphi$ 是复线性空间 $V$ 上的线性变换，$V_0$ 是 $\varphi$ 的不变子空间。求证：若 $\varphi$ 可对角化，则 $\varphi$ 在 $V_0$ 上的限制变换和 $\varphi$ 在 $V/V_0$ 上的诱导变换都可对角化。
+
+\par\indent 证法 1\enspace 由\hyperref[ex:6.71]{例 6.71} 的几何版本可知，限制变换 $\varphi|_{V_0}$ 和诱导变换 $\bar\varphi$ 都有完全的特征向量系，从而可对角化。
+
+\par\indent 证法 2\enspace 设线性变换 $\varphi$、限制变换 $\varphi|_{V_0}$ 和诱导变换 $\bar\varphi$ 的极小多项式分别为 $m(\lambda),\allowbreak g(\lambda)$ 和 $h(\lambda)$，则容易验证 $\varphi|_{V_0}$ 和 $\bar\varphi$ 都适合多项式 $m(\lambda)$，从而 $g(\lambda)\mid m(\lambda)$ 且 $h(\lambda)\mid m(\lambda)$。由于 $\varphi$ 可对角化，故 $m(\lambda)$ 无重根，从而 $g(\lambda),h(\lambda)$ 也无重根，于是 $\varphi|_{V_0}$ 和 $\bar\varphi$ 都可对角化。$\mdlgwhtsquare$
+
+\BookEntry{例 7.37}{ex:7.37}
+设 $\varphi$ 是 $n$ 维复线性空间 $V$ 上的线性变换，求证：$\varphi$ 可对角化的充要条件是对任一 $\varphi$-不变子空间 $U$，均存在 $\varphi$-不变子空间 $W$，使得 $V=U\oplus W$。这样的 $W$ 称为 $U$ 的 $\varphi$-不变补空间。
+
+% PDF 388 / 原印 378
+\par\indent 证明\enspace 先证充分性。假设 $\varphi$ 不能对角化，则 $\varphi$ 只有 $m$ 个线性无关的特征向量，其中 $1\le m<n$。设由这些特征向量张成的子空间为 $U$，由条件可知，$U$ 存在非零的 $\varphi$-不变补空间 $W$。考虑限制变换 $\varphi|_W$，它在 $W$ 上必存在特征值和特征向量，这些也是 $\varphi$ 的特征值和特征向量，于是 $\varphi$ 有多于 $m$ 个线性无关的特征向量，矛盾！
+
+再证必要性。设 $\varphi$ 可对角化，$U$ 是 $\varphi$-不变子空间，则由\hyperref[ex:7.36]{例 7.36} 可知，$\varphi|_U$ 仍可对角化，故存在 $U$ 的一组基 $\symbfit{\alpha}_1,\cdots,\symbfit{\alpha}_r$，它们是 $\varphi|_U$，也是 $\varphi$ 的线性无关的特征向量。又因为 $\varphi$ 可对角化，故存在 $n$ 个线性无关的特征向量 $\{\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_n\}$，再由基扩张定理可知，可从这组基中取出 $n-r$ 个向量和 $\symbfit{\alpha}_1,\cdots,\symbfit{\alpha}_r$ 一起组成 $V$ 的一组基。设这 $n-r$ 个向量张成的子空间为 $W$，则 $W$ 是 $U$ 的 $\varphi$-不变补空间。$\mdlgwhtsquare$
+
+\BookEntry{例 6.72}{ex:6.72-method2-in-7}
+设 $\symbfit{A}$ 为 $m\times n$ 矩阵，$\symbfit{B}$ 为 $n\times m$ 矩阵，又 $|\symbfit{B}\symbfit{A}|\ne0$，求证：$\symbfit{A}\symbfit{B}$ 可对角化的充要条件是 $\symbfit{B}\symbfit{A}$ 可对角化。
+
+\par\indent 证法 2\enspace 设 $\symbfit{A}\symbfit{B}$ 的极小多项式为 $g(\lambda)$，$\symbfit{B}\symbfit{A}$ 的极小多项式为 $h(\lambda)$。因为 $\symbfit{B}\symbfit{A}$ 是可逆矩阵，故 0 不是 $\symbfit{B}\symbfit{A}$ 的特征值，从而 0 也不是 $h(\lambda)$ 的根（参考\hyperref[ex:6.80]{例 6.80}）。注意到
+\[
+(\symbfit{A}\symbfit{B})^m=\symbfit{A}(\symbfit{B}\symbfit{A})^{m-1}\symbfit{B},\quad (\symbfit{B}\symbfit{A})^m=\symbfit{B}(\symbfit{A}\symbfit{B})^{m-1}\symbfit{A},\quad m\ge1,
+\]
+故不难验证 $g(\symbfit{B}\symbfit{A})\symbfit{B}\symbfit{A}=\symbfit{B} g(\symbfit{A}\symbfit{B})\symbfit{A}=\symbfit{O}$，$h(\symbfit{A}\symbfit{B})\symbfit{A}\symbfit{B}=\symbfit{A} h(\symbfit{B}\symbfit{A})\symbfit{B}=\symbfit{O}$，从而由极小多项式的基本性质可知，$h(\lambda)\mid g(\lambda)\lambda$，$g(\lambda)\mid h(\lambda)\lambda$。若 $\symbfit{A}\symbfit{B}$ 可对角化，则 $g(\lambda)$ 无重根，从而 $g(\lambda)\lambda$ 无非零重根，于是 $h(\lambda)$ 无重根，故 $\symbfit{B}\symbfit{A}$ 也可对角化。反之，若 $\symbfit{B}\symbfit{A}$ 可对角化，则 $h(\lambda)$ 无重根，从而 $h(\lambda)\lambda$ 也无重根，于是 $g(\lambda)$ 无重根，故 $\symbfit{A}\symbfit{B}$ 也可对角化。$\mdlgwhtsquare$
+
+设矩阵 $\symbfit{A}$ 的全体不同特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_k$，定义
+\[
+g(\lambda)=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_k).
+\]
+若 $\symbfit{A}$ 可对角化，则 $\symbfit{A}$ 的极小多项式就是 $g(\lambda)$（参考\hyperref[ex:6.78]{例 6.78}）。反之，若 $\symbfit{A}$ 适合多项式 $g(\lambda)$，则由极小多项式的性质可知，$g(\lambda)$ 就是 $\symbfit{A}$ 的极小多项式。特别地，由于 $g(\lambda)$ 无重根，故 $\symbfit{A}$ 可对角化。应用这一方法的典型例题是\hyperref[ex:7.38]{例 7.38} 和\hyperref[ex:7.42]{例 7.42} 的证法 3。
+
+\BookEntry{例 7.38}{ex:7.38}
+设 $n$ 阶矩阵 $\symbfit{A}$ 的极小多项式 $m(\lambda)$ 的次数为 $s$，$\symbfit{B}=(b_{ij})$ 为 $s$ 阶矩阵，其中 $b_{ij}=\operatorname{tr}(\symbfit{A}^{i+j-2})$（约定 $b_{11}=n$），求证：$\symbfit{A}$ 可对角化的充要条件是 $\symbfit{B}$ 为可逆矩阵。
+
+\par\indent 证明\enspace 设 $\symbfit{A}$ 的全体不同特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_k$，其代数重数分别为 $m_1,m_2,\cdots,m_k$，则 $\operatorname{tr}(\symbfit{A}^i)=m_1\lambda_1^i+m_2\lambda_2^i+\cdots+m_k\lambda_k^i$。定义 $g(\lambda)=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_k)$，
+% PDF 389 / 原印 379
+则 $g(\lambda)\mid m(\lambda)$，从而 $s\ge k$。若 $\symbfit{A}$ 可对角化，则 $m(\lambda)=g(\lambda)$，从而 $s=k$。若 $\symbfit{A}$ 不可对角化，则 $m(\lambda)$ 有重根，从而 $s>k$。考虑矩阵 $\symbfit{B}$ 的如下分解：
+\[
+\symbfit{B}=
+\begin{pmatrix}
+m_1&m_2&\cdots&m_k\\
+m_1\lambda_1&m_2\lambda_2&\cdots&m_k\lambda_k\\
+\vdots&\vdots&&\vdots\\
+m_1\lambda_1^{s-1}&m_2\lambda_2^{s-1}&\cdots&m_k\lambda_k^{s-1}
+\end{pmatrix}
+\begin{pmatrix}
+1&\lambda_1&\cdots&\lambda_1^{s-1}\\
+1&\lambda_2&\cdots&\lambda_2^{s-1}\\
+\vdots&\vdots&&\vdots\\
+1&\lambda_k&\cdots&\lambda_k^{s-1}
+\end{pmatrix},
+\]
+其中上式右边第一个矩阵是 $s\times k$ 矩阵，第二个矩阵是 $k\times s$ 矩阵。若 $s=k$，则由 Vandermonde 行列式可知
+\[
+|\symbfit{B}|=m_1m_2\cdots m_k\prod_{1\le i<j\le k}(\lambda_i-\lambda_j)^2\ne0,
+\]
+即 $\symbfit{B}$ 是可逆矩阵。若 $s>k$，则由 Cauchy-Binet 公式可得 $|\symbfit{B}|=0$，即 $\symbfit{B}$ 不可逆。$\mdlgwhtsquare$
+
+\ItemHeading{6. 初等因子都是一次多项式，或 Jordan 块都是一阶矩阵}
+\BookEntry{例 7.39}{ex:7.39}
+设 $n$ 阶复方阵 $\symbfit{A}$ 的特征多项式为 $f(\lambda)$，复系数多项式 $g(\lambda)$ 满足
+\[(f(\lambda),g'(\lambda))=1.\]
+证明：$\symbfit{A}$ 可对角化的充要条件是 $g(\symbfit{A})$ 可对角化。
+
+\par\indent 证明\enspace 必要性显然成立，下证充分性。用反证法，设 $\symbfit{A}$ 不可对角化，则存在可逆矩阵 $\symbfit{P}$，使得 $\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\cdots,\symbfit{J}_{r_k}(\lambda_k)\}$ 为 Jordan 标准型，其中 $r_1>1$。注意到
+\[
+\symbfit{P}^{-1}g(\symbfit{A})\symbfit{P}=g(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=g(\symbfit{J})=\operatorname{diag}\{g(\symbfit{J}_{r_1}(\lambda_1)),\cdots,g(\symbfit{J}_{r_k}(\lambda_k))\},
+\]
+其中
+\[
+g(\symbfit{J}_{r_1}(\lambda_1))=\begin{pmatrix}
+g(\lambda_1)&g'(\lambda_1)&\cdots&*\\
+&g(\lambda_1)&\ddots&\vdots\\
+&&\ddots&g'(\lambda_1)\\
+&&&g(\lambda_1)
+\end{pmatrix}.
+\]
+由 $(f(\lambda),g'(\lambda))=1$ 可知 $g'(\lambda_1)\ne0$，于是 $g(\symbfit{J}_{r_1}(\lambda_1))$ 的特征值全为 $g(\lambda_1)$，其几何重数为 $r_1-\operatorname r\bigl(g(\symbfit{J}_{r_1}(\lambda_1))-g(\lambda_1)\symbfit{I}_{r_1}\bigr)=1$，因此 $g(\symbfit{J}_{r_1}(\lambda_1))$ 的 Jordan 标准型为 $\symbfit{J}_{r_1}(g(\lambda_1))$，其阶数 $r_1>1$。由于 $\symbfit{J}_{r_1}(g(\lambda_1))$ 也是 $g(\symbfit{A})$ 的一个 Jordan 块，故 $g(\symbfit{A})$ 不可对角化，矛盾！$\mdlgwhtsquare$
+
+\BookEntry{例 6.57 的延拓}{ex:6.57-extension-in-7}
+设 $V$ 为 $n$ 阶矩阵全体构成的线性空间，$V$ 上的线性变换 $\varphi$ 定义为 $\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}\symbfit{A}$，其中 $\symbfit{A}\in V$。证明：$\varphi$ 可对角化的充要条件是 $\symbfit{A}$ 可对角化。
+
+% PDF 390 / 原印 380
+\par\indent 证明\enspace 充分性就是\hyperref[ex:6.57]{例 6.57}，下证必要性。用反证法，设 $\symbfit{A}$ 不可对角化，则存在可逆矩阵 $\symbfit{P},\symbfit{Q}$，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{Q}^{-1}\symbfit{A}'\symbfit{Q}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\cdots,\symbfit{J}_{r_k}(\lambda_k)\}
+\]
+为 Jordan 标准型，其中 $r_1>1$。设 $\symbfit{P}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\cdots,\symbfit{\alpha}_n)$，$\symbfit{Q}=(\symbfit{\beta}_1,\symbfit{\beta}_2,\cdots,\symbfit{\beta}_n)$ 分别为两个矩阵的列分块，令 $U=L(\symbfit{\alpha}_i\symbfit{\beta}_j',1\le i,j\le r_1)$，则由第 3 章的解答题 3 可知 $\{\symbfit{\alpha}_i\symbfit{\beta}_j',1\le i,j\le r_1\}$ 是 $U$ 的一组基。经简单计算可得
+\begin{equation}\label{eq:7.8}
+\begin{aligned}
+\varphi(\symbfit{\alpha}_1\symbfit{\beta}_1')&=\lambda_1^2\symbfit{\alpha}_1\symbfit{\beta}_1';\\
+\varphi(\symbfit{\alpha}_1\symbfit{\beta}_j')&=\lambda_1\symbfit{\alpha}_1\symbfit{\beta}_{j-1}'+\lambda_1^2\symbfit{\alpha}_1\symbfit{\beta}_j',\quad 2\le j\le r_1;\\
+\varphi(\symbfit{\alpha}_i\symbfit{\beta}_1')&=\lambda_1\symbfit{\alpha}_{i-1}\symbfit{\beta}_1'+\lambda_1^2\symbfit{\alpha}_i\symbfit{\beta}_1',\quad 2\le i\le r_1;\\
+\varphi(\symbfit{\alpha}_i\symbfit{\beta}_j')&=\symbfit{\alpha}_{i-1}\symbfit{\beta}_{j-1}'+\lambda_1\symbfit{\alpha}_{i-1}\symbfit{\beta}_j'
+  +\lambda_1\symbfit{\alpha}_i\symbfit{\beta}_{j-1}'+\lambda_1^2\symbfit{\alpha}_i\symbfit{\beta}_j',\quad 2\le i,j\le r_1,
+\end{aligned}
+\end{equation}
+于是 $U$ 是 $\varphi$-不变子空间。由于 $\varphi$ 可对角化，故由\hyperref[ex:7.36]{例 7.36} 可知 $\varphi|_U$ 也可对角化，但 \eqref{eq:7.8} 式告诉我们 $\varphi|_U$ 在基 $\{\symbfit{\alpha}_1\symbfit{\beta}_1',\cdots,\symbfit{\alpha}_1\symbfit{\beta}_{r_1}';\cdots;\symbfit{\alpha}_{r_1}\symbfit{\beta}_1',\cdots,\symbfit{\alpha}_{r_1}\symbfit{\beta}_{r_1}'\}$ 下的表示矩阵是一个上三角矩阵，主对角元全为 $\lambda_1^2$，主对角线上方至少有一个非零元素 1（其实是 Kronecker 积 $\symbfit{J}_{r_1}(\lambda_1)\otimes\symbfit{J}_{r_1}(\lambda_1)$），由\hyperref[ex:6.73]{例 6.73} 可知这个矩阵不可对角化，矛盾！$\mdlgwhtsquare$
+
+\BookEntry{例 6.58 的延拓}{ex:6.58-extension-in-7}
+设 $V$ 为 $n$ 阶矩阵全体构成的线性空间，$V$ 上的线性变换 $\varphi$ 定义为 $\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{A}$，其中 $\symbfit{A}\in V$。证明：$\varphi$ 可对角化的充要条件是 $\symbfit{A}$ 可对角化。
+
+\par\indent 证明\enspace 充分性就是\hyperref[ex:6.58]{例 6.58}，下证必要性。用反证法，设 $\symbfit{A}$ 不可对角化，则存在可逆矩阵 $\symbfit{P}$，使得 $\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\cdots,\symbfit{J}_{r_k}(\lambda_k)\}$ 为 Jordan 标准型，其中 $r_1>1$。设 $\symbfit{P}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\cdots,\symbfit{\alpha}_n)$ 为列分块，任取 $\symbfit{A}'$ 的特征值 $\lambda_0$ 及其特征向量 $\symbfit{\beta}$，即 $\symbfit{A}'\symbfit{\beta}=\lambda_0\symbfit{\beta}$。令 $U=L(\symbfit{\alpha}_i\symbfit{\beta}',1\le i\le r_1)$，则由第 3 章的解答题 3 可知 $\{\symbfit{\alpha}_i\symbfit{\beta}',1\le i\le r_1\}$ 是 $U$ 的一组基。经简单计算可得
+\begin{equation}\label{eq:7.9}
+\begin{gathered}
+\varphi(\symbfit{\alpha}_1\symbfit{\beta}')=(\lambda_1-\lambda_0)\symbfit{\alpha}_1\symbfit{\beta}',\quad
+\varphi(\symbfit{\alpha}_2\symbfit{\beta}')=\symbfit{\alpha}_1\symbfit{\beta}'+(\lambda_1-\lambda_0)\symbfit{\alpha}_2\symbfit{\beta}',\\
+\cdots,\quad\varphi(\symbfit{\alpha}_{r_1}\symbfit{\beta}')=\symbfit{\alpha}_{r_1-1}\symbfit{\beta}'+(\lambda_1-\lambda_0)\symbfit{\alpha}_{r_1}\symbfit{\beta}',
+\end{gathered}
+\end{equation}
+于是 $U$ 是 $\varphi$-不变子空间。由于 $\varphi$ 可对角化，故由\hyperref[ex:7.36]{例 7.36} 可知 $\varphi|_U$ 也可对角化，但 \eqref{eq:7.9} 式告诉我们 $\varphi|_U$ 在基 $\{\symbfit{\alpha}_i\symbfit{\beta}',1\le i\le r_1\}$ 下的表示矩阵为 $\symbfit{J}_{r_1}(\lambda_1-\lambda_0)$，这个矩阵不可对角化，矛盾！$\mdlgwhtsquare$
+
+\BookEntry{例 7.40}{ex:7.40}
+设 $\varphi$ 是 $n$ 维复线性空间 $V$ 上的线性变换，求证：$\varphi$ 可对角化的充要条件是对 $\varphi$ 的任一特征值 $\lambda_0$，总有 $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)\cap\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)=0$。
+
+% PDF 391 / 原印 381
+\WhiteErrataSource{391}%
+\par\indent 证明\enspace 先证必要性。若 $\varphi$ 可对角化，则存在一组基 $\{\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_n\}$，使得 $\varphi$ 在这组基下的表示矩阵为 $\operatorname{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$。适当调整基向量的顺序，不妨设 $\lambda_0=\lambda_1=\cdots=\lambda_r$，$\lambda_0\ne\lambda_j$（$j>r$），则容易验证 $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)=L(\symbfit e_1,\cdots,\symbfit e_r)$，$\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)=L(\symbfit e_{r+1},\cdots,\symbfit e_n)$，从而 $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)\cap\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)=0$。
+
+再证充分性。用反证法，设 $\varphi$ 不可对角化，则存在 $V$ 的一组基 $\{\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_n\}$，使得 $\varphi$ 在这组基下的表示矩阵为 Jordan 标准型 $\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\cdots,\symbfit{J}_{r_k}(\lambda_k)\}$，其中 $r_1>1$。由表示矩阵的定义可得 $\varphi(\symbfit e_1)=\lambda_1\symbfit e_1$，$\varphi(\symbfit e_2)=\symbfit e_1+\lambda_1\symbfit e_2$，于是 $(\varphi-\lambda_1\symbfit{I}_V)(\symbfit e_1)=\symbf 0$，$(\varphi-\lambda_1\symbfit{I}_V)(\symbfit e_2)=\symbfit e_1$，从而 $\symbf 0\ne\symbfit e_1\in\operatorname{Ker}(\varphi-\lambda_1\symbfit{I}_V)\cap\operatorname{Im}(\varphi-\lambda_1\symbfit{I}_V)$，这与假设矛盾。$\mdlgwhtsquare$
+
+\BookEntry{例 7.41}{ex:7.41}
+求证：$n$ 阶复矩阵 $\symbfit{A}$ 可对角化的充要条件是对 $\symbfit{A}$ 的任一特征值 $\lambda_0$，\allowbreak $(\lambda_0\symbfit{I}_n-\symbfit{A})^2$ 和 $\lambda_0\symbfit{I}_n-\symbfit{A}$ 的秩相同。
+
+\par\indent 证明\enspace 先证必要性。若 $\symbfit{A}$ 可对角化，则存在可逆矩阵 $\symbfit{P}$，使得 $\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{\Lambda}=\operatorname{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$。适当调整 $\symbfit{P}$ 的列向量的顺序，不妨设 $\lambda_0=\lambda_1=\cdots=\lambda_r$，$\lambda_0\ne\lambda_j$（$j>r$），则 $\operatorname r(\lambda_0\symbfit{I}_n-\symbfit{A})=\operatorname r(\lambda_0\symbfit{I}_n-\symbfit{\Lambda})=n-r$，$\operatorname r((\lambda_0\symbfit{I}_n-\symbfit{A})^2)=\operatorname r((\lambda_0\symbfit{I}_n-\symbfit{\Lambda})^2)=n-r$，于是结论成立。
+
+再证充分性。用反证法，若 $\symbfit{A}$ 不可对角化，则存在可逆矩阵 $\symbfit{P}$，使得 $\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\cdots,\symbfit{J}_{r_k}(\lambda_k)\}$ 为 Jordan 标准型，其中 $r_1>1$。注意到
+\[
+\operatorname r\bigl((\lambda_1\symbfit{I}_n-\symbfit{A})^j\bigr)=\operatorname r\bigl((\lambda_1\symbfit{I}_n-\symbfit{J})^j\bigr)=
+\sum_{i=1}^{k}\operatorname r\bigl((\lambda_1\symbfit{I}_{r_i}-\symbfit{J}_{r_i}(\lambda_i))^j\bigr),\quad j\ge1,
+\]
+又 $\operatorname r(\lambda_1\symbfit{I}_{r_1}-\symbfit{J}_{r_1}(\lambda_1))=r_1-1$，$\operatorname r((\lambda_1\symbfit{I}_{r_1}-\symbfit{J}_{r_1}(\lambda_1))^2)=r_1-2$，因此 $\operatorname r((\lambda_1\symbfit{I}_n-\symbfit{A})^2)<\operatorname r(\lambda_1\symbfit{I}_n-\symbfit{A})$，这与假设矛盾。$\mdlgwhtsquare$
+
+\hyperref[ex:7.42]{例 7.42} 给出了可对角化判定准则的一个补充，\hyperref[ex:7.40]{例 7.40} 和例 7.41 都是它的特例。
+
+\BookEntry{例 7.42}{ex:7.42}
+设 $\varphi$ 是 $n$ 维复线性空间 $V$ 上的线性变换，求证：$\varphi$ 可对角化的充要条件是对 $\varphi$ 的任一特征值 $\lambda_0$，下列条件之一成立：
+
+(1) $V=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)+\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)$；
+
+(2) $V=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)\oplus\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)$；
+
+(3) $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)\cap\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)=0$；
+
+(4) $\dim\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)=\dim\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^2$；
+
+(5) $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^2=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^3=\cdots$；
+
+(6) $\operatorname r(\varphi-\lambda_0\symbfit{I}_V)=\operatorname r((\varphi-\lambda_0\symbfit{I}_V)^2)$；
+
+(7) $\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)=\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)^2=\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)^3=\cdots$；
+
+% PDF 392 / 原印 382
+(8) $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)$ 存在 $\varphi$-不变补空间，即存在 $\varphi$-不变子空间 $U$，使得 $V=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)\oplus U$；
+
+(9) $\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)$ 存在 $\varphi$-不变补空间，即存在 $\varphi$-不变子空间 $W$，使得 $V=\operatorname{Im}(\varphi-\lambda_0\symbfit{I}_V)\oplus W$。
+
+\par\indent 证明\enspace 由\hyperref[ex:4.36]{例 4.36} 可知条件 (1) $\sim$ (9) 是相互等价的，因此本题的结论由\hyperref[ex:7.40]{例 7.40}（与条件 (3) 对应）或\hyperref[ex:7.41]{例 7.41}（与条件 (6) 对应）即得。事实上，对充分性而言，我们还可以从其他条件出发来证明 $\varphi$ 可对角化，下面是 3 种证法。
+
+\par\indent 证法 1\enspace 对任一特征值 $\lambda_0$，由 $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^2=\cdots=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^n$，取维数之后可得特征值 $\lambda_0$ 的几何重数等于代数重数，从而 $\varphi$ 有完全的特征向量系，于是 $\varphi$ 可对角化。
+
+\par\indent 证法 2\enspace 对任一特征值 $\lambda_0$，由 $\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^2=\cdots=\operatorname{Ker}(\varphi-\lambda_0\symbfit{I}_V)^n$ 可知，特征子空间等于根子空间，再由根子空间的直和分解可知，全空间等于特征子空间的直和，从而 $\varphi$ 可对角化。
+
+\par\indent 证法 3\enspace 设 $\varphi$ 的全体不同特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_k$，特征多项式
+\[f(\lambda)=(\lambda-\lambda_1)^{m_1}(\lambda-\lambda_2)^{m_2}\cdots(\lambda-\lambda_k)^{m_k},\]
+则对任意的 $\symbfit{\alpha}\in V$，由 Cayley-Hamilton 定理可得
+\[
+(\varphi-\lambda_1\symbfit{I}_V)^{m_1}(\varphi-\lambda_2\symbfit{I}_V)^{m_2}\cdots(\varphi-\lambda_k\symbfit{I}_V)^{m_k}(\symbfit{\alpha})=\symbf 0,
+\]
+即有 $(\varphi-\lambda_2\symbfit{I}_V)^{m_2}\cdots(\varphi-\lambda_k\symbfit{I}_V)^{m_k}(\symbfit{\alpha})\in\operatorname{Ker}(\varphi-\lambda_1\symbfit{I}_V)^{m_1}=\operatorname{Ker}(\varphi-\lambda_1\symbfit{I}_V)$，从而
+\[
+(\varphi-\lambda_1\symbfit{I}_V)(\varphi-\lambda_2\symbfit{I}_V)^{m_2}\cdots(\varphi-\lambda_k\symbfit{I}_V)^{m_k}(\symbfit{\alpha})=\symbf 0.
+\]
+不断这样做下去，最终可得对任意的 $\symbfit{\alpha}\in V$，总有
+\[
+(\varphi-\lambda_1\symbfit{I}_V)(\varphi-\lambda_2\symbfit{I}_V)\cdots(\varphi-\lambda_k\symbfit{I}_V)(\symbfit{\alpha})=\symbf 0,
+\]
+即 $\varphi$ 适合多项式 $g(\lambda)=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_k)$，从而 $\varphi$ 可对角化。$\mdlgwhtsquare$
+
+最后，我们来看一道矩阵可对角化应用的例题。
+
+\BookEntry{例 7.43}{ex:7.43}
+若 $n$（$n\ge2$）阶矩阵 $\symbfit{B}$ 相似于 $\symbfit{R}=\operatorname{diag}\left\{\begin{pmatrix}0&1\\1&0\end{pmatrix},\symbfit{I}_{n-2}\right\}$，则称 $\symbfit{B}$ 为反射矩阵。证明：任一对合矩阵 $\symbfit{A}$（即 $\symbfit{A}^2=\symbfit{I}_n$）均可分解为至多 $n$ 个两两乘法可交换的反射矩阵的乘积。
+
+\par\indent 证明\enspace 由\hyperref[ex:7.34]{例 7.34} 可知，对合矩阵 $\symbfit{A}$ 可对角化，即存在可逆矩阵 $\symbfit{P}$，使得 $\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\operatorname{diag}\{-\symbfit{I}_r,\symbfit{I}_{n-r}\}$，其中 $0\le r\le n$。当 $r=0$ 时，$\symbfit{A}=\symbfit{I}_n=\symbfit{R}^2$，结论成立。当 $r\ge1$ 时，设 $\symbfit{B}_i=\symbfit{P}\operatorname{diag}\{1,\cdots,1,-1,1,\cdots,1\}\symbfit{P}^{-1}$，其中 $-1$ 在主对角线上的第 $i$ 个位%
+% PDF 393 / 原印 383，仅页首例 7.43 续文，至 §7.6 标题前
+\WhiteErrataSource{393}%
+置，则 $\symbfit{B}_i$（$1\le i\le r$）两两乘法可交换，并且 $\symbfit{A}=\symbfit{B}_1\symbfit{B}_2\cdots\symbfit{B}_r$。由于 $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ 的特征值是 $-1,1$，故其相似于 $\operatorname{diag}\{-1,1\}$，因此矩阵 $\symbfit{B}$ 是反射矩阵当且仅当 $\symbfit{B}$ 相似于 $\operatorname{diag}\{-1,1,\cdots,1\}$。因为对角矩阵的两个主对角元素对换是一个相似变换，所以上述 $\symbfit{B}_i$ 都是反射矩阵，于是 $\symbfit{A}$ 可以分解为 $r$ 个两两乘法可交换的反射矩阵的乘积。$\mdlgwhtsquare$

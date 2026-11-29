@@ -1,0 +1,603 @@
+%% 来源：PDF 300 / 原印 290
+\section{特征值和特征向量}
+特征值和特征向量是矩阵和线性变换蕴含的最本质的信息之一，它们的计算及其性质的研究是相似标准型理论的起点。本节我们将从 6 个方面来阐述相关的方法。
+
+\textbf{注}\enspace 代数基本定理保证了任一 \(n\)（\(n\ge1\)）阶复矩阵 \(\symbfit{A}\) 或 \(n\) 维复线性空间 \(V\) 上的线性变换 \(\varphi\) 至少有一个复特征值 \(\lambda_0\)，线性方程组的求解理论保证了 \(\lambda_0\) 至少有一个复特征向量。如果是在数域 \(\mathbb F\) 上，则需要 \(\symbfit{A}\) 或 \(\varphi\) 的特征值 \(\lambda_0\) 属于 \(\mathbb F\)，然后线性方程组的求解理论才能保证 \(\lambda_0\) 在 \(\mathbb F^n\) 或 \(V\) 中有对应的特征向量。因此，后面如无特殊说明，总是假设在复数域 \(\mathbb C\) 上考虑问题。
+
+\ItemHeading{1. 直接利用定义计算和证明}
+\BookEntry{例 6.1}{ex:6.1}设 \(V\) 是 \(n\) 阶矩阵全体组成的线性空间，\(\varphi\) 是 \(V\) 上的线性变换：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}\)，其中 \(\symbfit{A}\) 是一个 \(n\) 阶矩阵。求证：\(\varphi\) 和 \(\symbfit{A}\) 具有相同的特征值（重数可能不同）。
+
+\textbf{证明}\enspace 设 \(\lambda_0\) 是 \(\symbfit{A}\) 的特征值，\(\symbfit{x}_0\) 是对应的特征向量，即 \(\symbfit{A}\symbfit{x}_0=\lambda_0\symbfit{x}_0\)。令 \(\symbfit{X}=(\symbfit{x}_0,\symbf{0},\dots,\symbf{0})\)，则 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}=\lambda_0\symbfit{X}\) 且 \(\symbfit{X}\ne \symbfit{O}\)，因此 \(\lambda_0\) 也是 \(\varphi\) 的特征值。
+
+反之，设 \(\lambda_0\) 是 \(\varphi\) 的特征值，\(\symbfit{X}\) 是对应的特征向量，即 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}=\lambda_0\symbfit{X}\)。令 \(\symbfit{X}=(\symbfit{x}_1,\symbfit{x}_2,\dots,\symbfit{x}_n)\) 为列分块，设第 \(i\) 个列向量 \(\symbfit{x}_i\ne \symbf{0}\)，则 \(\symbfit{A}\symbfit{x}_i=\lambda_0\symbfit{x}_i\)，因此 \(\lambda_0\) 也是 \(\symbfit{A}\) 的特征值。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 301 / 原印 291
+\BookEntry{例 6.2}{ex:6.2}设 \(\lambda_1,\lambda_2\) 是矩阵 \(\symbfit{A}\) 的两个不同的特征值，\(\symbfit{\alpha}_1,\symbfit{\alpha}_2\) 分别是 \(\lambda_1,\lambda_2\) 的特征向量，求证：\(\symbfit{\alpha}_1+\symbfit{\alpha}_2\) 必不是 \(\symbfit{A}\) 的特征向量。
+
+\textbf{证明}\enspace 用反证法，设 \(\symbfit{A}(\symbfit{\alpha}_1+\symbfit{\alpha}_2)=\mu(\symbfit{\alpha}_1+\symbfit{\alpha}_2)\)，又
+\[
+\symbfit{A}(\symbfit{\alpha}_1+\symbfit{\alpha}_2)=\symbfit{A}\symbfit{\alpha}_1+\symbfit{A}\symbfit{\alpha}_2=\lambda_1\symbfit{\alpha}_1+\lambda_2\symbfit{\alpha}_2,
+\]
+于是 \((\lambda_1-\mu)\symbfit{\alpha}_1+(\lambda_2-\mu)\symbfit{\alpha}_2=\symbf{0}\)。由于属于不同特征值的特征向量线性无关，故有 \(\lambda_1=\mu,\,\lambda_2=\mu\)，从而 \(\lambda_1=\lambda_2\)，引出矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.3}{ex:6.3}设 \(\varphi\) 是线性空间 \(V\) 上的线性变换，\(V\) 有一个直和分解：
+\[
+V=V_1\oplus V_2\oplus\cdots\oplus V_m,
+\]
+其中 \(V_i\) 都是 \(\varphi\)-不变子空间。
+
+(1) 设 \(\varphi\) 限制在 \(V_i\) 上的特征多项式为 \(f_i(\lambda)\)，求证：\(\varphi\) 的特征多项式
+\[
+f(\lambda)=f_1(\lambda)f_2(\lambda)\cdots f_m(\lambda).
+\]
+(2) 设 \(\lambda_0\) 是 \(\varphi\) 的特征值，\(V_0=\{\symbfit{v}\in V\mid \varphi(\symbfit{v})=\lambda_0\symbfit{v}\}\) 为特征子空间，\(V_{i,0}=V_i\cap V_0=\{\symbfit{v}\in V_i\mid \varphi(\symbfit{v})=\lambda_0\symbfit{v}\}\)，求证：
+\[
+V_0=V_{1,0}\oplus V_{2,0}\oplus\cdots\oplus V_{m,0}.
+\]
+
+\textbf{证明}\enspace (1) 取 \(V_i\) 的一组基，将它们拼成 \(V\) 的一组基。记 \(\symbfit{A}_i\) 是 \(\varphi\) 在 \(V_i\) 上的限制在 \(V_i\) 所取基下的表示矩阵，则 \(\varphi\) 在 \(V\) 的这组基下的表示矩阵为分块对角矩阵 \(\symbfit{A}=\operatorname{diag}\{\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\}\)，于是
+\[
+f(\lambda)=|\lambda\symbfit{I}_n-\symbfit{A}|=|\lambda\symbfit{I}-\symbfit{A}_1||\lambda\symbfit{I}-\symbfit{A}_2|\cdots|\lambda\symbfit{I}-\symbfit{A}_m|,
+\]
+即 \(f(\lambda)=f_1(\lambda)f_2(\lambda)\cdots f_m(\lambda)\)。
+
+(2) 任取 \(\symbfit{\alpha}\in V_0\)，设 \(\symbfit{\alpha}=\symbfit{\alpha}_1+\symbfit{\alpha}_2+\cdots+\symbfit{\alpha}_m\)，其中 \(\symbfit{\alpha}_i\in V_i\)，则
+\[
+\varphi(\symbfit{\alpha}_1)+\varphi(\symbfit{\alpha}_2)+\cdots+\varphi(\symbfit{\alpha}_m)=\varphi(\symbfit{\alpha})=\lambda_0\symbfit{\alpha}=\lambda_0\symbfit{\alpha}_1+\lambda_0\symbfit{\alpha}_2+\cdots+\lambda_0\symbfit{\alpha}_m.
+\]
+注意到 \(\varphi(\symbfit{\alpha}_i)\in V_i\)，故由直和的充要条件可得 \(\varphi(\symbfit{\alpha}_i)=\lambda_0\symbfit{\alpha}_i\)，即 \(\symbfit{\alpha}_i\in V_{i,0}\)，从而 \(V_0=V_{1,0}+V_{2,0}+\cdots+V_{m,0}\)。注意到 \(V_{i,0}\subseteq V_i\)，故
+\[
+V_{i,0}\cap(V_{1,0}+\cdots+V_{i-1,0})\subseteq V_i\cap(V_1+\cdots+V_{i-1})=0,\quad 2\le i\le m,
+\]
+于是上述和为直和。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 302 / 原印 292
+\textbf{注}\enspace 将例 6.3 的条件和结论代数化之后，可知：对分块对角矩阵
+\[
+\symbfit{A}=\operatorname{diag}\{\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\}
+\]
+的任一特征值 \(\lambda_0\)，其代数重数等于每个分块的代数重数之和，其几何重数等于每个分块的几何重数之和。进一步，还可以得到如下构造极大线性无关特征向量组（即特征子空间的一组基）的结论。
+
+\BookEntry{例 6.4}{ex:6.4}设 \(n\) 阶分块对角矩阵 \(\symbfit{A}=\operatorname{diag}\{\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\}\)，其中 \(\symbfit{A}_i\) 是 \(n_i\) 阶矩阵。
+
+(1) 任取 \(\symbfit{A}_i\) 的特征值 \(\lambda_i\) 及其特征向量 \(\symbfit{x}_i\in \mathbb C^{n_i}\)，求证：可在 \(\symbfit{x}_i\) 的上下添加适当多的零，得到非零向量 \(\widetilde{\symbfit{x}}_i\in \mathbb C^n\)，使得 \(\symbfit{A}\widetilde{\symbfit{x}}_i=\lambda_i\widetilde{\symbfit{x}}_i\)，即 \(\widetilde{\symbfit{x}}_i\) 是 \(\symbfit{A}\) 关于特征值 \(\lambda_i\) 的特征向量，称为 \(\symbfit{x}_i\) 的延拓。
+
+(2) 任取 \(\symbfit{A}\) 的特征值 \(\lambda_0\)，并设 \(\lambda_0\) 是 \(\symbfit{A}_{i_1},\dots,\symbfit{A}_{i_r}\) 的特征值，但不是其他 \(\symbfit{A}_j\)（\(1\le j\le m,\,j\ne i_1,\dots,i_r\)）的特征值，求证：\(\symbfit{A}\) 关于特征值 \(\lambda_0\) 的特征子空间的一组基可取为 \(\symbfit{A}_{i_k}\)（\(1\le k\le r\)）关于特征值 \(\lambda_0\) 的特征子空间的一组基的延拓的并集。
+
+\textbf{证明}\enspace (1) 令 \(\widetilde{\symbfit{x}}_i=(\symbf{0},\dots,\symbfit{x}_i',\dots,\symbf{0})'\)，即 \(\widetilde{\symbfit{x}}_i\) 的第 \(i\) 块为 \(\symbfit{x}_i\)，其余块均为 \(\symbf{0}\)，显然 \(\widetilde{\symbfit{x}}_i\ne \symbf{0}\)。容易验证 \(\symbfit{A}\widetilde{\symbfit{x}}_i=\lambda_i\widetilde{\symbfit{x}}_i\)，故结论成立。
+
+(2) 由\hyperref[ex:6.3]{例 6.3} (2) 以及直和的充要条件即得。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.5}{ex:6.5}设 \(\symbfit{A}\) 是 \(n\) 阶整数矩阵，\(p,q\) 为互素的整数且 \(q>1\)。求证：矩阵方程 \(\symbfit{A}\symbfit{x}=\dfrac pq\symbfit{x}\) 必无非零解。
+
+\textbf{证明}\enspace 用反证法。设上述矩阵方程有非零解，则 \(\dfrac pq\) 为 \(\symbfit{A}\) 的特征值，即为特征多项式 \(f(\lambda)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_{n-1}\lambda+a_n\) 的根。由于 \(\symbfit{A}\) 是整数矩阵，故 \(f(\lambda)\) 为整系数多项式。由整系数多项式有有理根的必要条件可知 \(q\mid1\)，从而 \(q=\pm1\)，这与假设矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.6}{ex:6.6}求下列 \(n\) 阶矩阵的特征值：
+\[
+\symbfit{A}=\begin{pmatrix}
+0&a&\cdots&a&a\\
+b&0&\cdots&a&a\\
+\vdots&\vdots&&\vdots&\vdots\\
+b&b&\cdots&0&a\\
+b&b&\cdots&b&0
+\end{pmatrix}.
+\]
+
+\textbf{解}\enspace 若 \(a=0\) 或 \(b=0\)，则 \(\symbfit{A}\) 是主对角元全为零的下三角或上三角矩阵，故 \(\symbfit{A}\) 的特征值全为零。下设 \(a\ne0\) 且 \(b\ne0\)，则由\hyperref[ex:1.23]{例 1.23} 可知：
+
+若 \(a\ne b\)，则 \(|\lambda\symbfit{I}_n-\symbfit{A}|=\dfrac{a(\lambda+b)^n-b(\lambda+a)^n}{a-b}\)。设 \(\dfrac ba\) 的 \(n\) 次方根为 \(\omega_i\)（\(1\le i\le n\)），则 \(\symbfit{A}\) 的特征值为 \(\dfrac{a\omega_i-b}{1-\omega_i}\)（\(1\le i\le n\)）。
+
+%% 来源：PDF 303 / 原印 293
+若 \(a=b\)，则 \(|\lambda\symbfit{I}_n-\symbfit{A}|=(\lambda-(n-1)a)(\lambda+a)^{n-1}\)，从而 \(\symbfit{A}\) 的特征值为 \((n-1)a\)（1 重），\(-a\)（\(n-1\) 重）。\(\mdlgwhtsquare\)
+
+\ItemHeading{2. 正向利用矩阵的多项式}
+设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，\(f(x)=a_mx^m+a_{m-1}x^{m-1}+\cdots+a_1x+a_0\) 是多项式，定义
+\[
+f(\symbfit{A})=a_m\symbfit{A}^m+a_{m-1}\symbfit{A}^{m-1}+\cdots+a_1\symbfit{A}+a_0\symbfit{I}_n.
+\]
+矩阵 \(\symbfit{A}\) 的特征值与矩阵 \(f(\symbfit{A})\) 的特征值之间有着密切的关系，这就是下面的\hyperref[ex:6.7]{例 6.7}。
+
+\BookEntry{例 6.7}{ex:6.7}设 \(n\) 阶矩阵 \(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，\(f(x)\) 是一个多项式，求证：\(f(\symbfit{A})\) 的全体特征值为 \(f(\lambda_1),f(\lambda_2),\dots,f(\lambda_n)\)。
+
+\textbf{证明}\enspace 因为任一 \(n\) 阶矩阵均复相似于上三角矩阵，故可设
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}
+\lambda_1&*&\cdots&*\\
+0&\lambda_2&\cdots&*\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&\lambda_n
+\end{pmatrix}.
+\]
+注意到上三角矩阵的和、数乘及乘方仍是上三角矩阵（参考\hyperref[ex:2.8]{例 2.8}），经计算可得
+\[
+\symbfit{P}^{-1}f(\symbfit{A})\symbfit{P}=f(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\begin{pmatrix}
+f(\lambda_1)&*&\cdots&*\\
+0&f(\lambda_2)&\cdots&*\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&f(\lambda_n)
+\end{pmatrix},
+\]
+因此 \(f(\symbfit{A})\) 的全体特征值为 \(f(\lambda_1),f(\lambda_2),\dots,f(\lambda_n)\)。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 例 6.7 告诉我们：如果能将一个复杂矩阵写成一个简单矩阵的多项式，那么就可由简单矩阵的特征值得到复杂矩阵的特征值。下面是应用这一技巧的几道典型例题。
+
+\BookEntry{例 6.8}{ex:6.8}设 \(n\) 阶矩阵 \(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，求 \(2n\) 阶矩阵 \(\begin{pmatrix}\symbfit{A}&\symbfit{A}^2\\\symbfit{A}^2&\symbfit{A}\end{pmatrix}\) 的全体特征值。
+
+\textbf{解}\enspace 由\hyperref[ex:2.69]{例 2.69} 可知
+\[
+\begin{vmatrix}
+\lambda\symbfit{I}_n-\symbfit{A}&-\symbfit{A}^2\\
+-\symbfit{A}^2&\lambda\symbfit{I}_n-\symbfit{A}
+\end{vmatrix}
+=|\lambda\symbfit{I}_n-\symbfit{A}-\symbfit{A}^2||\lambda\symbfit{I}_n-\symbfit{A}+\symbfit{A}^2|.
+\]
+
+%% 来源：PDF 304 / 原印 294
+注意到 \(\symbfit{A}+\symbfit{A}^2\) 的全体特征值为 \(\lambda_i+\lambda_i^2\)（\(1\le i\le n\)），\(\symbfit{A}-\symbfit{A}^2\) 的全体特征值为 \(\lambda_i-\lambda_i^2\)（\(1\le i\le n\)），因此所求矩阵的全体特征值为
+\[
+\lambda_1+\lambda_1^2,\,\lambda_1-\lambda_1^2,\,\lambda_2+\lambda_2^2,\,\lambda_2-\lambda_2^2,\,\dots,\,\lambda_n+\lambda_n^2,\,\lambda_n-\lambda_n^2.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 6.9}{ex:6.9}求下列循环矩阵的特征值：
+\[
+\symbfit{A}=\begin{pmatrix}
+a_1&a_2&a_3&\cdots&a_n\\
+a_n&a_1&a_2&\cdots&a_{n-1}\\
+a_{n-1}&a_n&a_1&\cdots&a_{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1
+\end{pmatrix}.
+\]
+
+\textbf{解}\enspace 设 \(\symbfit{J}=\begin{pmatrix}\symbfit{O}&\symbfit{I}_{n-1}\\1&\symbfit{O}\end{pmatrix}\)，\(f(x)=a_1+a_2x+a_3x^2+\cdots+a_nx^{n-1}\)，则由\hyperref[ex:2.14]{例 2.14} 可知 \(\symbfit{A}=f(\symbfit{J})\)。经简单计算可得 \(|\lambda\symbfit{I}_n-\symbfit{J}|=\lambda^n-1\)，于是 \(\symbfit{J}\) 的特征值为
+\[
+\omega_k=\cos\frac{2k\pi}{n}+\mathrm i\sin\frac{2k\pi}{n},\quad 0\le k\le n-1.
+\]
+因此 \(\symbfit{A}\) 的特征值为 \(f(1),f(\omega_1),\dots,f(\omega_{n-1})\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.10}{ex:6.10}设矩阵 \(\symbfit{A}\) 的特征多项式为 \(f(\lambda)\)，\(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，\(g(\lambda)\) 为任一多项式。证明：矩阵 \(g(\symbfit{A})\) 的行列式等于 \(f(\lambda),g(\lambda)\) 的结式 \(R(f,g)\)。
+
+\textbf{证明}\enspace 注意到 \(f(\lambda)\) 是首一多项式，故由结式的其他表达式可知
+\[
+R(f,g)=\prod_{i=1}^n g(\lambda_i).
+\]
+由于矩阵 \(g(\symbfit{A})\) 的全体特征值就是 \(g(\lambda_1),g(\lambda_2),\dots,g(\lambda_n)\)，故
+\[
+|g(\symbfit{A})|=\prod_{i=1}^n g(\lambda_i)=R(f,g).\quad\mdlgwhtsquare
+\]
+
+\textbf{注}\enspace 作为例 6.10 的推论可知，若 \(f(\lambda),g(\lambda)\) 互素，则 \(|g(\symbfit{A})|=R(f,g)\ne0\)，从而 \(g(\symbfit{A})\) 是非异阵。进一步的讨论可参考\hyperref[ex:6.84]{例 6.84}。
+
+\BookEntry{例 6.11}{ex:6.11}设首一多项式 \(f(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\)，\(f(x)\) 的友阵
+\[
+\symbfit{C}=\begin{pmatrix}
+0&0&\cdots&0&-a_0\\
+1&0&\cdots&0&-a_1\\
+0&1&\cdots&0&-a_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&1&-a_{n-1}
+\end{pmatrix}.
+\]
+
+
+%% 来源：PDF 305 / 原印 295
+(1) 求证：矩阵 \(\symbfit{C}\) 的特征多项式就是 \(f(\lambda)\)。
+
+(2) 设 \(f(x)\) 的根为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，\(g(x)\) 为任一多项式，求以 \(g(\lambda_1),g(\lambda_2),\dots,g(\lambda_n)\) 为根的 \(n\) 次多项式。
+
+\textbf{证明}\enspace (1) 按行列式 \(|\lambda\symbfit{I}_n-\symbfit{C}|\) 第一行展开并用递推法即得结论。
+
+(2) 由假设 \(\lambda_1,\lambda_2,\dots,\lambda_n\) 是 \(\symbfit{C}\) 的全体特征值，故 \(g(\lambda_1),g(\lambda_2),\dots,g(\lambda_n)\) 是 \(g(\symbfit{C})\) 的全体特征值，从而 \(h(x)=|x\symbfit{I}_n-g(\symbfit{C})|\) 即为所求的多项式。\(\mdlgwhtsquare\)
+
+\ItemHeading{3. 反向利用矩阵的多项式}
+\BookEntry{例 6.12}{ex:6.12}设 \(n\) 阶矩阵 \(\symbfit{A}\) 适合一个多项式 \(g(x)\)，即 \(g(\symbfit{A})=\symbfit{O}\)。求证：\(\symbfit{A}\) 的特征值 \(\lambda_0\) 也适合 \(g(x)\)，即 \(g(\lambda_0)=0\)。
+
+\textbf{证明}\enspace 由\hyperref[ex:6.7]{例 6.7} 可知，\(g(\lambda_0)\) 是 \(g(\symbfit{A})=\symbfit{O}\) 的特征值，从而 \(g(\lambda_0)=0\)。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 例 6.12 告诉我们：可以由 \(\symbfit{A}\) 适合的多项式得到 \(\symbfit{A}\) 可能的特征值。一般地，还可以由 \(g(\symbfit{A})\) 的特征值的约束条件得到 \(\symbfit{A}\) 的特征值的约束条件。下面是应用这一技巧的几道典型例题。
+
+\BookEntry{例 6.13}{ex:6.13}求证：\(n\) 阶矩阵 \(\symbfit{A}\) 为幂零矩阵的充要条件是 \(\symbfit{A}\) 的特征值全为零。
+
+\textbf{证明}\enspace 若 \(\symbfit{A}\) 为幂零矩阵，即存在正整数 \(k\)，使得 \(\symbfit{A}^k=\symbfit{O}\)，则 \(\symbfit{A}\) 的任一特征值 \(\lambda_0\) 也适合 \(x^k\)，于是 \(\lambda_0=0\)。反之，若 \(\symbfit{A}\) 的特征值全为零，则存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{B}\) 为上三角矩阵且主对角元素全为零。由\hyperref[ex:2.6]{例 2.6} 可知 \(\symbfit{B}^n=\symbfit{O}\)，于是 \(\symbfit{A}^n=(\symbfit{P}\symbfit{B}\symbfit{P}^{-1})^n=\symbfit{P}\symbfit{B}^n\symbfit{P}^{-1}=\symbfit{O}\)，即 \(\symbfit{A}\) 为幂零矩阵。也可以利用 Cayley-Hamilton 定理来证明，由于 \(\symbfit{A}\) 的特征值全为零，故其特征多项式为 \(\lambda^n\)，从而 \(\symbfit{A}^n=\symbfit{O}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.14}{ex:6.14}设 \(V\) 是数域 \(\mathbb F\) 上的 \(n\) 阶方阵全体构成的线性空间，\(n\) 阶方阵
+\[
+\symbfit{P}=\begin{pmatrix}
+0&\cdots&0&1\\
+0&\cdots&1&0\\
+\vdots&&\vdots&\vdots\\
+1&\cdots&0&0
+\end{pmatrix},
+\]
+\(V\) 上的线性变换 \(\eta\) 定义为 \(\eta(\symbfit{X})=\symbfit{P}\symbfit{X}'\symbfit{P}\)。试求 \(\eta\) 的全体特征值及其特征向量。
+
+\textbf{解}\enspace 由 \(\symbfit{P}=\symbfit{P}'\)，\(\symbfit{P}^2=\symbfit{I}_n\) 容易验证 \(\eta^2(\symbfit{X})=\symbfit{P}(\symbfit{P}\symbfit{X}'\symbfit{P})'\symbfit{P}=\symbfit{X}\)，即 \(\eta^2=I_V\)，于是 \(\eta\) 的特征值也适合多项式 \(x^2-1\)，从而特征值只能是 \(\pm1\)。
+
+%% 来源：PDF 306 / 原印 296
+设 \(\eta(\symbfit{X}_0)=\symbfit{P}\symbfit{X}_0'\symbfit{P}=\pm\symbfit{X}_0\)，这等价于 \((\symbfit{P}\symbfit{X}_0)'=\pm\symbfit{P}\symbfit{X}_0\)，即 \(\symbfit{P}\symbfit{X}_0\) 为对称矩阵或反对称矩阵。令 \(\symbfit{P}\symbfit{X}_0=\symbfit{E}_{ii},\,\symbfit{E}_{ij}+\symbfit{E}_{ji}\)（对称矩阵空间的基向量），易证 \(\eta\) 关于特征值 1 的线性无关的特征向量为 \(\symbfit{X}_0=\symbfit{P}\symbfit{E}_{ii}\)（\(1\le i\le n\)），\(\symbfit{P}(\symbfit{E}_{ij}+\symbfit{E}_{ji})\)（\(1\le i<j\le n\)）。令 \(\symbfit{P}\symbfit{X}_0=\symbfit{E}_{ij}-\symbfit{E}_{ji}\)（反对称矩阵空间的基向量），易证 \(\eta\) 关于特征值 \(-1\) 的线性无关的特征向量为 \(\symbfit{X}_0=\symbfit{P}(\symbfit{E}_{ij}-\symbfit{E}_{ji})\)（\(1\le i<j\le n\)）。注意到这些特征向量恰好构成 \(V\) 的一组基，故 \(\eta\) 的特征值为 \(1\)（\(\dfrac{n(n+1)}2\) 重），\(-1\)（\(\dfrac{n(n-1)}2\) 重）。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.15}{ex:6.15}设 \(n\) 阶方阵 \(\symbfit{A}\) 的每行每列只有一个元素非零，并且那些非零元素为 \(1\) 或 \(-1\)，证明：\(\symbfit{A}\) 的特征值都是单位根。
+
+\textbf{证明}\enspace 设 \(S\) 为由每行每列只有一个元素非零，并且那些非零元素为 \(1\) 或 \(-1\) 的所有 \(n\) 阶方阵构成的集合，由排列组合可得 \(\#S=2^nn!\)，即 \(S\) 是一个有限集合。注意到矩阵 \(\symbfit{M}\in S\) 当且仅当 \(\symbfit{M}=\symbfit{P}_1\symbfit{P}_2\cdots \symbfit{P}_r\)，其中 \(\symbfit{P}_k\) 是初等矩阵 \(\symbfit{P}_{ij}\) 或 \(\symbfit{P}_i(-1)\)，因此对任意的 \(\symbfit{M},\symbfit{N}\in S\)，\(\symbfit{M}\symbfit{N}\in S\)。特别地，由 \(\symbfit{A}\in S\) 可知 \(\symbfit{A}^k\in S\)（\(k\ge1\)），即 \(\{\symbfit{A},\symbfit{A}^2,\symbfit{A}^3,\dots\}\subseteq S\)，于是存在正整数 \(k>l\)，使得 \(\symbfit{A}^k=\symbfit{A}^l\)。注意到 \(|\symbfit{A}|=\pm1\)，故 \(\symbfit{A}\) 可逆，于是 \(\symbfit{A}^{k-l}=\symbfit{I}_n\)，从而 \(\symbfit{A}\) 的特征值都适合多项式 \(x^{k-l}-1\)，即为单位根。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.16}{ex:6.16}设 \(\symbfit{A}\) 是 \(n\) 阶实方阵，又 \(\symbfit{I}_n-\symbfit{A}\) 的特征值的模长都小于 \(1\)，求证：\(0<|\symbfit{A}|<2^n\)。
+
+\textbf{证明}\enspace 设 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\dots,\lambda_n\)，则 \(\symbfit{I}_n-\symbfit{A}\) 的特征值为 \(1-\lambda_1,\dots,1-\lambda_n\)。由假设 \(|1-\lambda_i|<1\)，若 \(\lambda_i\) 是实数，则 \(0<\lambda_i<2\)；若 \(\lambda_i\) 是虚数，则 \(\overline{\lambda_i}\) 也是 \(\symbfit{A}\) 的特征值，此时有 \(0<|\lambda_i|<2\)。由于 \(|\symbfit{A}|\) 等于所有特征值之积，故 \(0<|\symbfit{A}|<2^n\)。\(\mdlgwhtsquare\)
+
+对可逆矩阵 \(\symbfit{A}\)，其逆矩阵 \(\symbfit{A}^{-1}\) 的特征值和 \(\symbfit{A}\) 的特征值有下列关系。
+
+\BookEntry{例 6.17}{ex:6.17}设 \(n\) 阶可逆矩阵 \(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，求证：\(\symbfit{A}^{-1}\) 的全体特征值为 \(\lambda_1^{-1},\lambda_2^{-1},\dots,\lambda_n^{-1}\)。
+
+\textbf{证明}\enspace 首先注意到 \(\symbfit{A}\) 是可逆矩阵，\(\lambda_1\lambda_2\cdots \lambda_n=|\symbfit{A}|\ne0\)，因此每个 \(\lambda_i\ne0\)（事实上，\(\symbfit{A}\) 可逆的充要条件是它的特征值全不为零）。
+
+因为任一 \(n\) 阶矩阵均复相似于上三角矩阵，故可设
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}
+\lambda_1&*&\cdots&*\\
+0&\lambda_2&\cdots&*\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&\lambda_n
+\end{pmatrix}.
+\]
+
+%% 来源：PDF 307 / 原印 297
+注意到上三角矩阵的逆矩阵仍是上三角矩阵（参考\hyperref[ex:2.8]{例 2.8}），经计算可得
+\[
+\symbfit{P}^{-1}\symbfit{A}^{-1}\symbfit{P}=(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})^{-1}=\begin{pmatrix}
+\lambda_1^{-1}&*&\cdots&*\\
+0&\lambda_2^{-1}&\cdots&*\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&\lambda_n^{-1}
+\end{pmatrix},
+\]
+因此 \(\symbfit{A}^{-1}\) 的全体特征值为 \(\lambda_1^{-1},\lambda_2^{-1},\dots,\lambda_n^{-1}\)。\(\mdlgwhtsquare\)
+
+伴随矩阵 \(\symbfit{A}^*\) 的特征值和 \(\symbfit{A}\) 的特征值有下列关系。
+
+\BookEntry{例 6.18}{ex:6.18}设 \(n\) 阶矩阵 \(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，求证：\(\symbfit{A}^*\) 的全体特征值为 \(\displaystyle\prod_{i\ne1}\lambda_i,\prod_{i\ne2}\lambda_i,\dots,\prod_{i\ne n}\lambda_i\)。
+
+\textbf{证明}\enspace 因为任一 \(n\) 阶矩阵均复相似于上三角矩阵，故可设
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}
+\lambda_1&*&\cdots&*\\
+0&\lambda_2&\cdots&*\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&\lambda_n
+\end{pmatrix}.
+\]
+注意到上三角矩阵的伴随矩阵仍是上三角矩阵（参考\hyperref[ex:2.8]{例 2.8}），经计算可得
+\[
+\symbfit{P}^{-1}\symbfit{A}^*\symbfit{P}=\symbfit{P}^*\symbfit{A}^*(\symbfit{P}^{-1})^*=(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})^*=\begin{pmatrix}
+\displaystyle\prod_{i\ne1}\lambda_i&*&\cdots&*\\
+0&\displaystyle\prod_{i\ne2}\lambda_i&\cdots&*\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&\displaystyle\prod_{i\ne n}\lambda_i
+\end{pmatrix},
+\]
+因此 \(\symbfit{A}^*\) 的全部特征值为 \(\displaystyle\prod_{i\ne1}\lambda_i,\prod_{i\ne2}\lambda_i,\dots,\prod_{i\ne n}\lambda_i\)。\(\mdlgwhtsquare\)
+
+\ItemHeading{4. 特征值的降阶公式}
+求 \(n\) 阶方阵 \(\symbfit{A}\) 的特征值等价于计算特征多项式 \(|\lambda\symbfit{I}_n-\symbfit{A}|\)，这是一个 \(n\) 阶文字行列式，第 1 章阐述的十余种求行列式的方法都可以利用。这里我们重点介绍用行列式的降阶公式来求某类矩阵的特征多项式，下面的例题称为特征值的降阶公式。
+
+\BookEntry{例 6.19}{ex:6.19}（特征值的降阶公式）\enspace 设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(\symbfit{B}\) 是 \(n\times m\) 矩阵，且 \(m\ge n\)。求证：
+\[
+|\lambda\symbfit{I}_m-\symbfit{A}\symbfit{B}|=\lambda^{m-n}|\lambda\symbfit{I}_n-\symbfit{B}\symbfit{A}|.
+\]
+
+%% 来源：PDF 308 / 原印 298
+特别地，若 \(\symbfit{A},\symbfit{B}\) 都是 \(n\) 阶矩阵，则 \(\symbfit{A}\symbfit{B}\) 与 \(\symbfit{B}\symbfit{A}\) 有相同的特征多项式。
+
+\textbf{证法 1}\enspace 当 \(\lambda\ne0\) 时，考虑下列分块矩阵：
+\[
+\begin{pmatrix}\lambda\symbfit{I}_m&\symbfit{A}\\\symbfit{B}&\symbfit{I}_n\end{pmatrix},
+\]
+因为 \(\lambda\symbfit{I}_m,\symbfit{I}_n\) 都是可逆矩阵，故由行列式的降阶公式可得
+\[
+|\symbfit{I}_n|\cdot|\lambda\symbfit{I}_m-\symbfit{A}(\symbfit{I}_n)^{-1}\symbfit{B}|
+=|\lambda\symbfit{I}_m|\cdot|\symbfit{I}_n-\symbfit{B}(\lambda\symbfit{I}_m)^{-1}\symbfit{A}|,
+\]
+即有 \(|\lambda\symbfit{I}_m-\symbfit{A}\symbfit{B}|=\lambda^{m-n}|\lambda\symbfit{I}_n-\symbfit{B}\symbfit{A}|\) 成立。
+
+当 \(\lambda=0\) 时，若 \(m>n\)，则 \(\mathrm r(\symbfit{A}\symbfit{B})\le\min\{\mathrm r(\symbfit{A}),\mathrm r(\symbfit{B})\}\le\min\{m,n\}=n<m\)，故 \(|-\symbfit{A}\symbfit{B}|=0\)，结论成立；若 \(m=n\)，则 \(|-\symbfit{A}\symbfit{B}|=(-1)^n|\symbfit{A}||\symbfit{B}|=|-\symbfit{B}\symbfit{A}|\)，结论也成立。事实上，\(\lambda=0\) 的情形也可以用 Cauchy-Binet 公式来处理，还可以通过摄动法由 \(\lambda\ne0\) 的情形来得到。
+
+\textbf{证法 2}\enspace 设 \(\symbfit{A}\) 的秩等于 \(r\)，则存在 \(m\) 阶可逆矩阵 \(\symbfit{P}\) 和 \(n\) 阶可逆矩阵 \(\symbfit{Q}\)，使得
+\[
+\symbfit{P}\symbfit{A}\symbfit{Q}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+令
+\[
+\symbfit{Q}^{-1}\symbfit{B}\symbfit{P}^{-1}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{B}_{21}&\symbfit{B}_{22}\end{pmatrix},
+\]
+其中 \(\symbfit{B}_{11}\) 是 \(r\times r\) 矩阵，则
+\[
+\symbfit{P}\symbfit{A}\symbfit{B}\symbfit{P}^{-1}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{O}&\symbfit{O}\end{pmatrix},\quad
+\symbfit{Q}^{-1}\symbfit{B}\symbfit{A}\symbfit{Q}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{O}\\\symbfit{B}_{21}&\symbfit{O}\end{pmatrix}.
+\]
+因此
+\[
+|\lambda\symbfit{I}_m-\symbfit{A}\symbfit{B}|=\begin{vmatrix}\lambda\symbfit{I}_r-\symbfit{B}_{11}&-\symbfit{B}_{12}\\\symbfit{O}&\lambda\symbfit{I}_{m-r}\end{vmatrix}
+=\lambda^{m-r}|\lambda\symbfit{I}_r-\symbfit{B}_{11}|.
+\]
+同理
+\[
+|\lambda\symbfit{I}_n-\symbfit{B}\symbfit{A}|=\begin{vmatrix}\lambda\symbfit{I}_r-\symbfit{B}_{11}&\symbfit{O}\\-\symbfit{B}_{21}&\lambda\symbfit{I}_{n-r}\end{vmatrix}
+=\lambda^{n-r}|\lambda\symbfit{I}_r-\symbfit{B}_{11}|.
+\]
+比较上面两个式子即可得到结论。
+
+\textbf{证法 3}\enspace 先证明 \(m=n\) 的情形。若 \(\symbfit{A}\) 可逆，则 \(\symbfit{B}\symbfit{A}=\symbfit{A}^{-1}(\symbfit{A}\symbfit{B})\symbfit{A}\)，即 \(\symbfit{A}\symbfit{B}\) 和 \(\symbfit{B}\symbfit{A}\) 相似，因此它们的特征多项式相等。对于一般的方阵 \(\symbfit{A}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 是可逆矩阵。由可逆情形的证明可得
+\[
+|\lambda\symbfit{I}_n-(t_k\symbfit{I}_n+\symbfit{A})\symbfit{B}|=|\lambda\symbfit{I}_n-\symbfit{B}(t_k\symbfit{I}_n+\symbfit{A})|.
+\]
+
+%% 来源：PDF 309 / 原印 299
+\WhiteErrataSource{309}%
+注意到上式两边的行列式都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即有 \(|\lambda\symbfit{I}_n-\symbfit{A}\symbfit{B}|=|\lambda\symbfit{I}_n-\symbfit{B}\symbfit{A}|\) 成立。
+
+再证明 \(m>n\) 的情形。令
+\[
+\symbfit{C}=(\symbfit{A}\ \ \symbfit{O}),\quad \symbfit{D}=\begin{pmatrix}\symbfit{B}\\\symbfit{O}\end{pmatrix},
+\]
+其中 \(\symbfit{C},\symbfit{D}\) 均为 \(m\times m\) 分块矩阵，则
+\[
+\symbfit{C}\symbfit{D}=\symbfit{A}\symbfit{B},\quad \symbfit{D}\symbfit{C}=\begin{pmatrix}\symbfit{B}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+因此由方阵的情形可得
+\[
+\begin{aligned}
+|\lambda\symbfit{I}_m-\symbfit{A}\symbfit{B}|&=|\lambda\symbfit{I}_m-\symbfit{C}\symbfit{D}|=|\lambda\symbfit{I}_m-\symbfit{D}\symbfit{C}|\\
+&=\begin{vmatrix}\lambda\symbfit{I}_n-\symbfit{B}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\lambda\symbfit{I}_{m-n}\end{vmatrix}=\lambda^{m-n}|\lambda\symbfit{I}_n-\symbfit{B}\symbfit{A}|.\quad\mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 6.20}{ex:6.20}设 \(\symbfit{\alpha}\) 是 \(n\) 维实列向量且 \(\symbfit{\alpha}'\symbfit{\alpha}=1\)，试求矩阵 \(\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'\) 的特征值。
+
+\textbf{解}\enspace 设 \(\symbfit{A}=\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'\)，则由\hyperref[ex:6.19]{例 6.19} 可得
+\[
+\begin{aligned}
+|\lambda\symbfit{I}_n-\symbfit{A}|&=|(\lambda-1)\symbfit{I}_n+2\symbfit{\alpha}\symbfit{\alpha}'|\\
+&=(\lambda-1)^{n-1}(\lambda-1+2\symbfit{\alpha}'\symbfit{\alpha})=(\lambda-1)^{n-1}(\lambda+1).
+\end{aligned}
+\]
+因此，矩阵 \(\symbfit{A}\) 的特征值为 \(1\)（\(n-1\) 重），\(-1\)（1 重）。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.21}{ex:6.21}设 \(\symbfit{A}\) 为 \(n\) 阶方阵，\(\symbfit{\alpha},\symbfit{\beta}\) 为 \(n\) 维列向量，试求矩阵 \(\symbfit{A}\symbfit{\alpha}\symbfit{\beta}'\) 的特征值。
+
+\textbf{解}\enspace 设 \(\symbfit{B}=\symbfit{A}\symbfit{\alpha}\symbfit{\beta}'\)，则由\hyperref[ex:6.19]{例 6.19} 可得
+\[
+|\lambda\symbfit{I}_n-\symbfit{B}|=|\lambda\symbfit{I}_n-(\symbfit{A}\symbfit{\alpha})\symbfit{\beta}'|=\lambda^{n-1}(\lambda-\symbfit{\beta}'\symbfit{A}\symbfit{\alpha}).
+\]
+若 \(\symbfit{\beta}'\symbfit{A}\symbfit{\alpha}\ne0\)，则 \(\symbfit{B}\) 的特征值为 \(0\)（\(n-1\) 重），\(\symbfit{\beta}'\symbfit{A}\symbfit{\alpha}\)（1 重）；若 \(\symbfit{\beta}'\symbfit{A}\symbfit{\alpha}=0\)，则 \(\symbfit{B}\) 的特征值为 \(0\)（\(n\) 重）。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.22}{ex:6.22}设 \(a_i\)（\(1\le i\le n\)）都是实数，且 \(a_1+a_2+\cdots+a_n=0\)，试求下列矩阵的特征值。当 \(n=1\) 时，由条件知 \(a_1=0\)，唯一特征值为 \(0\)；下式及其后的解针对 \(n\ge2\)。
+\[
+\symbfit{A}=\begin{pmatrix}
+a_1^2&a_1a_2+1&\cdots&a_1a_n+1\\
+a_2a_1+1&a_2^2&\cdots&a_2a_n+1\\
+\vdots&\vdots&&\vdots\\
+a_na_1+1&a_na_2+1&\cdots&a_n^2
+\end{pmatrix}.
+\]
+
+
+%% 来源：PDF 310 / 原印 300
+\WhiteErrataSource{310}%
+\textbf{解}\enspace 矩阵 \(\symbfit{A}\) 可以分解为 \(\symbfit{A}=-\symbfit{I}_n+\symbfit{B}\symbfit{C}\)，其中
+\[
+\symbfit{B}=\begin{pmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{pmatrix},\quad
+\symbfit{C}=\begin{pmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{pmatrix}.
+\]
+由\hyperref[ex:6.19]{例 6.19} 可得
+\[
+|\lambda\symbfit{I}_n-\symbfit{A}|=|(\lambda+1)\symbfit{I}_n-\symbfit{B}\symbfit{C}|=(\lambda+1)^{n-2}|(\lambda+1)\symbfit{I}_2-\symbfit{C}\symbfit{B}|.
+\]
+注意到 \(a_1+a_2+\cdots+a_n=0\)，故有
+\[
+\symbfit{C}\symbfit{B}=\begin{pmatrix}a_1^2+a_2^2+\cdots+a_n^2&0\\0&n\end{pmatrix},
+\]
+因此 \(\symbfit{A}\) 的特征值为 \(-1\)（\(n-2\) 重），\(n-1\)，\(a_1^2+a_2^2+\cdots+a_n^2-1\)。\(\mdlgwhtsquare\)
+
+在\hyperref[ex:6.19]{例 6.19} 的 3 种证法中，我们都用了分块矩阵的方法，这在矩阵特征值的理论分析中是一个常用的方法。为了使读者有更深的印象，我们再给出下面的例子。
+
+\BookEntry{例 6.23}{ex:6.23}设 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 分别是 \(m\times m,\,n\times n,\,m\times n\) 矩阵，满足：\(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{B}\)，\(\mathrm r(\symbfit{C})=r\)。求证：\(\symbfit{A}\) 和 \(\symbfit{B}\) 至少有 \(r\) 个相同的特征值。
+
+\textbf{证明}\enspace 设 \(\symbfit{P}\) 为 \(m\) 阶非异阵，\(\symbfit{Q}\) 为 \(n\) 阶非异阵，使得 \(\symbfit{P}\symbfit{C}\symbfit{Q}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)。注意到问题的条件和结论在相抵变换：\(\symbfit{C}\mapsto \symbfit{P}\symbfit{C}\symbfit{Q}\)，\(\symbfit{A}\mapsto \symbfit{P}\symbfit{A}\symbfit{P}^{-1}\)，\(\symbfit{B}\mapsto \symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}\) 下保持不变，故不妨从一开始就假设 \(\symbfit{C}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\) 是相抵标准型。设 \(\symbfit{A}=\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{A}_{21}&\symbfit{A}_{22}\end{pmatrix}\)，\(\symbfit{B}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{B}_{21}&\symbfit{B}_{22}\end{pmatrix}\) 为对应的分块，则
+\[
+\symbfit{A}\symbfit{C}=\begin{pmatrix}\symbfit{A}_{11}&\symbfit{O}\\\symbfit{A}_{21}&\symbfit{O}\end{pmatrix},\quad
+\symbfit{C}\symbfit{B}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+由 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{B}\) 可得 \(\symbfit{A}_{11}=\symbfit{B}_{11}\)，\(\symbfit{A}_{21}=\symbfit{O}\)，\(\symbfit{B}_{12}=\symbfit{O}\)。于是
+\[
+\begin{aligned}
+|\lambda\symbfit{I}_m-\symbfit{A}|&=|\lambda\symbfit{I}_r-\symbfit{A}_{11}|\cdot|\lambda\symbfit{I}_{m-r}-\symbfit{A}_{22}|,\\
+|\lambda\symbfit{I}_n-\symbfit{B}|&=|\lambda\symbfit{I}_r-\symbfit{B}_{11}|\cdot|\lambda\symbfit{I}_{n-r}-\symbfit{B}_{22}|,
+\end{aligned}
+\]
+从而 \(\symbfit{A},\symbfit{B}\) 至少有 \(r\) 个相同的特征值（即 \(\symbfit{A}_{11}=\symbfit{B}_{11}\) 的特征值）。\(\mdlgwhtsquare\)
+
+\ItemHeading{5. 特征值与特征多项式系数的关系}
+\hyperref[ex:6.24]{下面的例题}描述了特征值与特征多项式的系数之间的关系。
+
+%% 来源：PDF 311 / 原印 301
+\BookEntry{例 6.24}{ex:6.24}设 \(n\) 阶矩阵 \(\symbfit{A}\) 的特征多项式为
+\[
+f(\lambda)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_{n-1}\lambda+a_n.
+\]
+求证：\(a_r\) 等于 \((-1)^r\) 乘以 \(\symbfit{A}\) 的所有 \(r\) 阶主子式之和，即
+\[
+a_r=(-1)^r\sum_{1\le i_1<i_2<\cdots<i_r\le n}
+ A\begin{pmatrix}i_1&i_2&\cdots&i_r\\i_1&i_2&\cdots&i_r\end{pmatrix},\quad 1\le r\le n.
+\]
+进一步，若设 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，则
+\[
+\sum_{1\le i_1<i_2<\cdots<i_r\le n}\lambda_{i_1}\lambda_{i_2}\cdots \lambda_{i_r}
+=\sum_{1\le i_1<i_2<\cdots<i_r\le n} A\begin{pmatrix}i_1&i_2&\cdots&i_r\\i_1&i_2&\cdots&i_r\end{pmatrix},\quad 1\le r\le n.
+\]
+
+\textbf{证明}\enspace 第一个结论就是\hyperref[ex:1.47]{例 1.47}。第二个结论由 Vieta 定理即得。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 上述结论中最常用的是 \(r=1\) 和 \(r=n\) 的情形：
+\[
+\lambda_1+\lambda_2+\cdots+\lambda_n=\operatorname{tr}(\symbfit{A}),\quad \lambda_1\lambda_2\cdots \lambda_n=|\symbfit{A}|.
+\]
+特别地，\(\symbfit{A}\) 是非异阵的充要条件是 \(\symbfit{A}\) 的特征值全不为零。因此，特征值的计算是判断矩阵非异性的第五种方法（参考 \S~2.4 可逆矩阵），下面给出两个例题进行说明。
+
+\BookEntry{例 6.25}{ex:6.25}设 \(n\) 阶方阵 \(\symbfit{A}\) 满足 \(\symbfit{A}^2-\symbfit{A}-3\symbfit{I}_n=\symbfit{O}\)，求证：\(\symbfit{A}-2\symbfit{I}_n\) 是非异阵。
+
+\textbf{证明}\enspace 用反证法。设 \(\symbfit{A}-2\symbfit{I}_n\) 为奇异阵，则 \(2\) 是 \(\symbfit{A}\) 的特征值。注意到 \(\symbfit{A}\) 适合 \(f(x)=x^2-x-3\)，但特征值 \(2\) 却不适合 \(f(x)\)，矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 3.82，例 3.84}{w-repeat-6-ex-3-82-84}设 \(\symbfit{A}\) 是 \(n\) 阶实对称阵，\(\symbfit{S}\) 是 \(n\) 阶实反对称阵，求证：\(\symbfit{I}_n\pm \symbfit{S}\) 和 \(\symbfit{I}_n\pm\mathrm i\symbfit{A}\) 都是非异阵。
+
+\textbf{证法 2}\enspace 设 \(\lambda_0\in\mathbb C\) 是 \(\symbfit{A}\) 的任一特征值，\(\symbfit{\alpha}=(a_1,a_2,\dots,a_n)'\in\mathbb C^n\) 是对应的特征向量，即 \(\symbfit{A}\symbfit{\alpha}=\lambda_0\symbfit{\alpha}\)。此式两边同时左乘 \(\overline{\symbfit{\alpha}}'\)，则有 \(\overline{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha}=\lambda_0\overline{\symbfit{\alpha}}'\symbfit{\alpha}\)。注意到 \(\symbfit{\alpha}\) 是非零向量，故 \(\overline{\symbfit{\alpha}}'\symbfit{\alpha}=\displaystyle\sum_{i=1}^n|a_i|^2>0\)。注意到 \(\symbfit{A}\) 为实对称阵，故 \(\overline{(\overline{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha})}'=\overline{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha}\)，即 \(\overline{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha}\) 是一个实数，从而 \(\lambda_0=\overline{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha}/\overline{\symbfit{\alpha}}'\symbfit{\alpha}\) 也是实数。同理可证 \(\symbfit{S}\) 的任一特征值 \(\mu_0=c\mathrm i\) 为零或纯虚数，其中 \(c\in\mathbb R\)。于是 \(\symbfit{I}_n\pm \symbfit{S}\) 的任一特征值为 \(1\pm \mu_0=1\pm c\mathrm i\ne0\)，\(\symbfit{I}_n\pm\mathrm i\symbfit{A}\) 的任一特征值为 \(1\pm\mathrm i\lambda_0\ne0\)，结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.26}{ex:6.26}设 \(\symbfit{P}\) 是可逆矩阵，\(\symbfit{B}=\symbfit{P}\symbfit{A}\symbfit{P}^{-1}-\symbfit{P}^{-1}\symbfit{A}\symbfit{P}\)，求证：\(\symbfit{B}\) 的特征值之和为零。
+
+\textbf{证明}\enspace 只要证 \(\operatorname{tr}(\symbfit{B})=0\) 即可。由迹的线性和交换性即得
+\[
+\operatorname{tr}(\symbfit{B})=\operatorname{tr}(\symbfit{P}\symbfit{A}\symbfit{P}^{-1})-\operatorname{tr}(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\operatorname{tr}(\symbfit{A})-\operatorname{tr}(\symbfit{A})=0.\quad\mdlgwhtsquare
+\]
+
+%% 来源：PDF 312 / 原印 302
+\WhiteErrataSource{312}%
+\BookEntry{例 6.27}{ex:6.27}设 \(n\) 阶实方阵 \(\symbfit{A}\) 的特征值全是实数，且 \(\symbfit{A}\) 的一阶主子式之和与二阶主子式之和都等于零。求证：\(\symbfit{A}\) 是幂零矩阵。
+
+\textbf{证明}\enspace 设 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，由条件和\hyperref[ex:6.24]{例 6.24} 可知
+\[
+\begin{aligned}
+\sum_{i=1}^n \lambda_i&=\lambda_1+\lambda_2+\cdots+\lambda_n=0,\\
+\sum_{1\le i<j\le n}\lambda_i\lambda_j&=\lambda_1\lambda_2+\lambda_1\lambda_3+\cdots+\lambda_{n-1}\lambda_n=0,
+\end{aligned}
+\]
+则
+\[
+\sum_{i=1}^n\lambda_i^2=\biggl(\sum_{i=1}^n\lambda_i\biggr)^2-2\sum_{1\le i<j\le n}\lambda_i\lambda_j=0.
+\]
+由于 \(\lambda_i\) 都是实数，故 \(\lambda_i=0\)（\(1\le i\le n\)）成立，再由\hyperref[ex:6.13]{例 6.13} 可知 \(\symbfit{A}\) 为幂零矩阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.28}{ex:6.28}设 \(n\)（\(n\ge3\)）阶非异实方阵 \(\symbfit{A}\) 的特征值都是实数，且 \(\symbfit{A}\) 的 \(n-1\) 阶主子式之和等于零。证明：存在 \(\symbfit{A}\) 的一个 \(n-2\) 阶主子式，其符号与 \(|\symbfit{A}|\) 的符号相反。
+
+\textbf{证明}\enspace 设 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，由 \(\symbfit{A}\) 非异可知它们都是非零实数。再由条件和\hyperref[ex:6.24]{例 6.24} 可知
+\begin{equation}\label{w-eq-6-1}
+\sum_{1\le i_1<i_2<\cdots<i_{n-1}\le n}\lambda_{i_1}\lambda_{i_2}\cdots \lambda_{i_{n-1}}=0.
+\end{equation}
+将 \eqref{w-eq-6-1} 式左边除以 \(|\symbfit{A}|=\lambda_1\lambda_2\cdots \lambda_n\) 可得
+\begin{equation}\label{w-eq-6-2}
+\sum_{i=1}^n\frac1{\lambda_i}=0,
+\end{equation}
+将 \eqref{w-eq-6-2} 式左边平方，并将平方项移到等式的右边可得
+\begin{equation}\label{w-eq-6-3}
+\sum_{1\le i<j\le n}\frac1{\lambda_i\lambda_j}=-\frac12\biggl(\sum_{i=1}^n\frac1{\lambda_i^2}\biggr)<0,
+\end{equation}
+将 \eqref{w-eq-6-3} 式两边同时乘以 \(|\symbfit{A}|=\lambda_1\lambda_2\cdots \lambda_n\) 可得
+\begin{equation}\label{w-eq-6-4}
+\sum_{1\le i_1<i_2<\cdots<i_{n-2}\le n}\lambda_{i_1}\lambda_{i_2}\cdots \lambda_{i_{n-2}}
+=-\frac12\biggl(\sum_{i=1}^n\frac1{\lambda_i^2}\biggr)|\symbfit{A}|.
+\end{equation}
+由 \eqref{w-eq-6-4} 式和\hyperref[ex:6.24]{例 6.24} 可得
+\[
+\sum_{1\le i_1<i_2<\cdots<i_{n-2}\le n} A\begin{pmatrix}i_1&i_2&\cdots&i_{n-2}\\i_1&i_2&\cdots&i_{n-2}\end{pmatrix}
+=-\frac12\biggl(\sum_{i=1}^n\frac1{\lambda_i^2}\biggr)|\symbfit{A}|,
+\]
+
+%% 来源：PDF 313 / 原印 303
+于是 \(\symbfit{A}\) 的 \(n-2\) 阶主子式之和与 \(|\symbfit{A}|\) 的符号相反，从而至少存在 \(\symbfit{A}\) 的一个 \(n-2\) 阶主子式，其符号与 \(|\symbfit{A}|\) 的符号相反。\(\mdlgwhtsquare\)
+
+设 \(n\) 阶方阵 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，则对任意的正整数 \(k\)，\(\symbfit{A}^k\) 的特征值为 \(\lambda_1^k,\lambda_2^k,\dots,\lambda_n^k\)，于是特征值的 \(k\) 次幂和
+\[
+s_k=\lambda_1^k+\lambda_2^k+\cdots+\lambda_n^k=\operatorname{tr}(\symbfit{A}^k),\quad k\ge1.
+\]
+由 Newton 公式可以计算出特征值的初等对称多项式
+\[
+\sigma_r=\sum_{1\le i_1<i_2<\cdots<i_r\le n}\lambda_{i_1}\lambda_{i_2}\cdots \lambda_{i_r},\quad 1\le r\le n,
+\]
+从而可以确定特征多项式的系数，最后便可计算出 \(\symbfit{A}\) 的所有特征值。下面我们来看由 \(\operatorname{tr}(\symbfit{A}^k)\) 确定 \(\symbfit{A}\) 的特征值的几道典型例题。
+
+\BookEntry{例 6.29}{ex:6.29}设 \(\symbfit{A}\) 是 \(n\) 阶对合矩阵，即 \(\symbfit{A}^2=\symbfit{I}_n\)，证明：\(n-\operatorname{tr}(\symbfit{A})\) 为偶数，并且 \(\operatorname{tr}(\symbfit{A})=n\) 的充要条件是 \(\symbfit{A}=\symbfit{I}_n\)。
+
+\textbf{证明}\enspace 由 \(\symbfit{A}^2=\symbfit{I}_n\) 可知 \(\symbfit{A}\) 的特征值也适合 \(x^2-1\)，从而只能是 \(\pm1\)。设 \(\symbfit{A}\) 的特征值为 \(1\)（\(p\) 重），\(-1\)（\(q\) 重），则 \(p+q=n\) 且 \(\operatorname{tr}(\symbfit{A})=p-q\)，于是 \(n-\operatorname{tr}(\symbfit{A})=2q\) 为偶数。若 \(\symbfit{A}=\symbfit{I}_n\)，则 \(\operatorname{tr}(\symbfit{A})=n\)。反之，若 \(\operatorname{tr}(\symbfit{A})=n\)，则由上述讨论可知 \(p=n,\,q=0\)，从而 \(-1\) 不是 \(\symbfit{A}\) 的特征值，即 \(\symbfit{A}+\symbfit{I}_n\) 是非异阵。最后由 \((\symbfit{A}-\symbfit{I}_n)(\symbfit{A}+\symbfit{I}_n)=\symbfit{O}\) 可得 \(\symbfit{A}=\symbfit{I}_n\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.30}{ex:6.30}设 4 阶方阵 \(\symbfit{A}\) 满足：\(\operatorname{tr}(\symbfit{A}^k)=k\)（\(1\le k\le4\)），试求 \(\symbfit{A}\) 的行列式。
+
+\textbf{证明}\enspace 题目条件即为 \(s_k=k\)（\(1\le k\le4\)），要求 \(|\symbfit{A}|=\sigma_4\)。根据 Newton 公式 \(s_k-s_{k-1}\sigma_1+\cdots+(-1)^kk\sigma_k=0\)（\(1\le k\le4\)）可依次算出 \(\sigma_1=1\)，\(\sigma_2=-\dfrac12\)，\(\sigma_3=\dfrac16\)，\(\sigma_4=\dfrac1{24}\)，故 \(|\symbfit{A}|=\dfrac1{24}\)。也可以直接利用\hyperref[ex:white-5-64]{例 5.64} 来计算 \(\sigma_4\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.31}{ex:6.31}求证：\(n\) 阶矩阵 \(\symbfit{A}\) 是幂零矩阵的充要条件是 \(\operatorname{tr}(\symbfit{A}^k)=0\)（\(1\le k\le n\)）。
+
+\textbf{证明}\enspace 设 \(\symbfit{A}\) 的特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)。若 \(\symbfit{A}\) 是幂零矩阵，则 \(\symbfit{A}\) 的特征值全为零，从而 \(\operatorname{tr}(\symbfit{A}^k)=s_k=0\)（\(k\ge1\)）。若 \(s_k=\operatorname{tr}(\symbfit{A}^k)=0\)（\(1\le k\le n\)），则由 Newton 公式或直接利用\hyperref[ex:white-5-64]{例 5.64} 可计算出 \(\sigma_r=0\)（\(1\le r\le n\)），于是 \(\symbfit{A}\) 的特征多项式为 \(\lambda^n\)，从而 \(\symbfit{A}\) 的特征值全为零，再由\hyperref[ex:6.13]{例 6.13} 可知 \(\symbfit{A}\) 为幂零矩阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.32}{ex:6.32}设 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 是 \(n\) 阶矩阵，其中 \(\symbfit{C}=\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\)。若它们满足条件 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\)，\(\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\)，求证：\(\symbfit{C}\) 的特征值全为零。又若将条件减弱为 \(\symbfit{A}\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{A}\symbfit{B}\)，\(\symbfit{B}\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{B}\symbfit{A}\)，则上述结论不再成立。
+
+%% 来源：PDF 314 / 原印 304
+\textbf{证明}\enspace 由 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\) 可知，对任意的正整数 \(k\)，
+\[
+\symbfit{C}^k=\symbfit{C}^{k-1}\symbfit{A}\symbfit{B}-\symbfit{C}^{k-1}\symbfit{B}\symbfit{A}=\symbfit{A}(\symbfit{C}^{k-1}\symbfit{B})-(\symbfit{C}^{k-1}\symbfit{B})\symbfit{A}.
+\]
+由迹的线性和交换性可得 \(\operatorname{tr}(\symbfit{C}^k)=0\)（\(k\ge1\)），再由\hyperref[ex:6.31]{例 6.31} 可知 \(\symbfit{C}\) 为幂零矩阵，从而 \(\symbfit{C}\) 的特征值全为零。
+
+如将条件减弱为如题所述，则结论不再成立，可参考下面的反例：
+\[
+\symbfit{A}=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad
+\symbfit{B}=\begin{pmatrix}0&\frac12\\-\frac12&0\end{pmatrix},\quad
+\symbfit{C}=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+由计算可得 \(\symbfit{C}=\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\)，\(\symbfit{A}\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{A}\symbfit{B}\)，\(\symbfit{C}\symbfit{B}\symbfit{A}=\symbfit{B}\symbfit{A}\symbfit{C}\)，但 \(\symbfit{C}\) 的特征值为 \(1\) 和 \(-1\)。\(\mdlgwhtsquare\)
+
+\textbf{注}\enspace 从上述证明不难看出：只需要 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\) 和 \(\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}\) 这两个条件中的一个就能证明本题的结论。如果这两个条件都有，我们将在后面给出另外两个证明：一个是利用矩阵乘法交换性诱导的同时性质，另一个是 Jordan 标准型理论的应用。另外，我们还将证明 \(\symbfit{A},\symbfit{B},\symbfit{C}\) 可同时上三角化。
+
+\ItemHeading{6. 特征值的估计}
+\BookEntry{例 3.83}{w-repeat-6-ex-3-83}如果 \(n\) 阶实方阵 \(\symbfit{A}=(a_{ij})\) 适合条件：
+\[
+|a_{ii}|>\sum_{j=1,j\ne i}^n|a_{ij}|,\quad 1\le i\le n,
+\]
+则称 \(\symbfit{A}\) 是严格对角占优阵。求证：严格对角占优阵必是非异阵。若上述条件改为
+\[
+a_{ii}>\sum_{j=1,j\ne i}^n|a_{ij}|,\quad 1\le i\le n,
+\]
+求证：\(|\symbfit{A}|>0\)。
+
+\textbf{证法 2}\enspace 由第一圆盘定理，\(\symbfit{A}\) 的特征值落在下列戈氏圆盘中：
+\[
+|z-a_{ii}|\le R_i=\sum_{j=1,j\ne i}^n|a_{ij}|,\quad 1\le i\le n.
+\]
+\(\symbfit{A}\) 的严格对角占优条件保证了复平面的原点不落在这些戈氏圆盘中，因此 \(\symbfit{A}\) 的特征值全不为零，从而 \(\symbfit{A}\) 是非异阵。进一步，若 \(a_{ii}>R_i\)（\(1\le i\le n\)），则这些戈氏圆盘全部位于虚轴的右侧，因此 \(\symbfit{A}\) 的特征值 \(\lambda_i\) 或者是正实数，或者是实部为正的共轭虚数，从而 \(|\symbfit{A}|=\lambda_1\lambda_2\cdots \lambda_n>0\)。\(\mdlgwhtsquare\)
+
+
+%% 来源：PDF 315 / 原印 305
+\WhiteErrataSource{315}%
+在一些问题中引进参变量 \(t\)，利用连续性来证明某些结论也是一种常用的方法（可以看成是某种摄动法），下面我们用这个方法来估计特征值的范围。
+
+\BookEntry{例 6.33}{ex:6.33}如果圆盘定理中有一个连通分支由两个圆盘外切组成，证明：每个圆盘除去切点的区域不可能同时包含两个特征值。
+
+\textbf{证明}\enspace 设 \(\symbfit{A}=(a_{ij})\) 为 \(n\) 阶矩阵，\(D_i: |z-a_{ii}|\le R_i\)（\(1\le i\le n\)）是 \(\symbfit{A}\) 的 \(n\) 个戈氏圆盘。不妨设 \(\symbfit{A}\) 的两个戈氏圆盘 \(D_1,D_2\) 外切并组成一个连通分支。令
+\[
+\symbfit{A}(t)=\begin{pmatrix}
+a_{11}&ta_{12}&\cdots&ta_{1n}\\
+ta_{21}&a_{22}&\cdots&ta_{2n}\\
+\vdots&\vdots&&\vdots\\
+ta_{n1}&ta_{n2}&\cdots&a_{nn}
+\end{pmatrix},
+\]
+由第一圆盘定理，\(\symbfit{A}(t)\) 的特征值落在下列圆盘中：
+\[
+tD_i:\ |z-a_{ii}|\le tR_i,\quad 1\le i\le n.
+\]
+由于当 \(0\le t<1\) 时，\(\symbfit{A}(t)\) 的特征值是关于 \(t\) 的连续函数，故 \(\symbfit{A}(t)\) 的特征值 \(\lambda_i(t)\) 从 \(D_i\) 的圆心开始，始终在圆盘 \(tD_i\)（\(1\le i\le n\)）中连续变动。注意此时 \(tD_1,tD_2\) 不相交，它们是两个连通分支，于是特征值 \(\lambda_i(t)\) 落在 \(tD_i\)（\(i=1,2\)）中。最后当 \(t=1\) 时，\(\symbfit{A}\) 的特征值 \(\lambda_1=\lambda_1(1)\) 落在 \(D_1\) 中，特征值 \(\lambda_2=\lambda_2(1)\) 落在 \(D_2\) 中。因此，\(\lambda_1,\lambda_2\) 不可能同时落在 \(D_1\) 或 \(D_2\) 除去切点的区域中。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.34}{ex:6.34}设 \(\symbfit{A}=(a_{ij})\) 为 \(n\) 阶矩阵，证明：存在正数 \(\delta\)，使得对任意的 \(s\in(0,\delta)\)，下列矩阵均有 \(n\) 个不同的特征值：
+\[
+\symbfit{A}(s)=\begin{pmatrix}
+a_{11}+s&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}+s^2&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}+s^n
+\end{pmatrix}.
+\]
+
+\textbf{证明}\enspace 先证当 \(s\) 充分大时，\(\symbfit{A}(s)\) 有 \(n\) 个不同的特征值。由第一圆盘定理，\(\symbfit{A}(s)\) 的特征值落在下列戈氏圆盘中：
+\[
+D_i:\ |z-a_{ii}-s^i|\le R_i=\sum_{j=1,j\ne i}^n|a_{ij}|,\quad 1\le i\le n.
+\]
+取 \(s\) 充分大，使得 \(s^n\gg s^{n-1}\gg\cdots\gg s\)。注意到 \(R_i\) 的值固定，故可使任意两圆盘 \(D_i,D_j\) 的圆心距离大于 \(R_i+R_j\)，从而 \(D_i\) 互不相交，各自构成了一个连通分支。再由第二圆盘定理，每个连通分支 \(D_i\) 中有且仅有一个特征值，于是 \(\symbfit{A}(s)\) 有 \(n\) 个不同的特征值。
+
+%% 来源：PDF 316 / 原印 306
+设 \(f_s(\lambda)=|\lambda\symbfit{I}_n-\symbfit{A}(s)|\) 是 \(\symbfit{A}(s)\) 的特征多项式，则其判别式 \(\Delta(f_s(\lambda))\) 是关于 \(s\) 的多项式。由前面的讨论可知，当 \(s\) 充分大时，\(f_s(\lambda)\) 无重根，从而 \(\Delta(f_s(\lambda))\ne0\)，即 \(\Delta(f_s(\lambda))\) 是关于 \(s\) 的非零多项式。若 \(\Delta(f_s(\lambda))\) 的所有复根都是零，则任取一个正数 \(\delta\)；若 \(\Delta(f_s(\lambda))\) 的复根不全为零，则可取 \(\delta\) 为 \(\Delta(f_s(\lambda))\) 的非零复根的模长的最小值。于是对任意的 \(s\in(0,\delta)\)，\(s\) 都不是 \(\Delta(f_s(\lambda))\) 的根，即 \(\Delta(f_s(\lambda))\ne0\)，从而 \(f_s(\lambda)\) 都无重根，即 \(\symbfit{A}(s)\) 都有 \(n\) 个不同的特征值。\(\mdlgwhtsquare\)
+

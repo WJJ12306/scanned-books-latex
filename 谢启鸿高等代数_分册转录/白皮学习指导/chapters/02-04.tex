@@ -1,0 +1,184 @@
+%% PDF 079 / 原印 69
+\section{可逆矩阵}
+判定 \(n\) 阶方阵 \(\symbfit{A}\) 是可逆矩阵的常见方法有以下 5 种，本节主要介绍前两种方法：
+\par (1) 行列式的计算\enspace 若 \(|\symbfit{A}|\ne0\)，则 \(\symbfit{A}\) 是可逆阵，否则 \(\symbfit{A}\) 是不可逆阵；
+\par (2) 凑因子法\enspace 找到或验证同阶方阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}=\symbfit{I}_n\) 或 \(\symbfit{B}\symbfit{A}=\symbfit{I}_n\)；
+\par (3) 线性方程组求解理论的应用\enspace 参考 \S~3.7 的第 2 部分；
+\par (4) 互素多项式的应用\enspace 参考 \S~5.11；
+\par (5) 特征值的计算\enspace 参考 \S~6.2 的第 5 部分。
+
+\ItemHeading{1. 行列式的计算}
+这是第 1 章的主要内容。例如，当 \(x_1,x_2,\cdots,x_n\) 互异时，Vandermonde 行列式 \(|\symbfit{A}|=\displaystyle\prod_{1\le i<j\le n}(x_j-x_i)\ne0\)，从而 Vandermonde 矩阵
+\[
+\symbfit{A}=\begin{pmatrix}
+1&x_1&\cdots&x_1^{n-1}\\
+1&x_2&\cdots&x_2^{n-1}\\
+\vdots&\vdots&&\vdots\\
+1&x_n&\cdots&x_n^{n-1}
+\end{pmatrix}
+\]
+是可逆阵。我们再来看几个典型的例子。
+
+\BookEntry{例 2.17}{ex:2.17}设 \(\symbfit{A}\) 是非零实矩阵且 \(\symbfit{A}^*=\symbfit{A}'\)。求证：\(\symbfit{A}\) 是可逆阵。
+
+\par\indent 证明\enspace 设 \(\symbfit{A}=(a_{ij})\)，\(a_{ij}\) 的代数余子式记为 \(A_{ij}\)，由已知，\(a_{ij}=A_{ij}\)。由于 \(\symbfit{A}\) 是非零实矩阵，故必有某个 \(a_{rs}\ne0\)，将 \(|\symbfit{A}|\) 按第 \(r\) 行展开，可得
+\[
+|\symbfit{A}|=a_{r1}A_{r1}+\cdots+a_{rs}A_{rs}+\cdots+a_{rn}A_{rn}
+=a_{r1}^2+\cdots+a_{rs}^2+\cdots+a_{rn}^2>0.
+\]
+特别地，\(|\symbfit{A}|\ne0\)，即 \(\symbfit{A}\) 是可逆阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.18}{ex:2.18}设 \(\symbfit{A}\) 是奇数阶矩阵，满足 \(\symbfit{A}\symbfit{A}'=\symbfit{I}_n\) 且 \(|\symbfit{A}|>0\)，证明：\(\symbfit{I}_n-\symbfit{A}\) 是奇异阵。
+
+\par\indent 证明\enspace 由 \(1=|\symbfit{I}_n|=|\symbfit{A}\symbfit{A}'|=|\symbfit{A}||\symbfit{A}'|=|\symbfit{A}|^2\) 以及 \(|\symbfit{A}|>0\) 可得 \(|\symbfit{A}|=1\)。因为
+\[
+|\symbfit{I}_n-\symbfit{A}|=|\symbfit{A}\symbfit{A}'-\symbfit{A}|=|\symbfit{A}||\symbfit{A}'-\symbfit{I}_n|
+=|(\symbfit{A}-\symbfit{I}_n)'|=|\symbfit{A}-\symbfit{I}_n|=(-1)^n|\symbfit{I}_n-\symbfit{A}|,
+\]
+又 \(n\) 是奇数，故 \(|\symbfit{I}_n-\symbfit{A}|=-|\symbfit{I}_n-\symbfit{A}|\)，从而 \(|\symbfit{I}_n-\symbfit{A}|=0\)，即 \(\symbfit{I}_n-\symbfit{A}\) 是奇异阵。\(\mdlgwhtsquare\)
+
+%% PDF 080 / 原印 70
+\BookEntry{例 2.19}{ex:2.19}设 \(\symbfit{A},\symbfit{B}\) 为 \(n\) 阶可逆阵，满足 \(\symbfit{A}^2=\symbfit{B}^2\) 且 \(|\symbfit{A}|+|\symbfit{B}|=0\)，求证：\(\symbfit{A}+\symbfit{B}\) 是奇异阵。
+
+\par\indent 证明\enspace 由已知 \(\symbfit{A},\symbfit{B}\) 都是可逆阵且 \(|\symbfit{B}|=-|\symbfit{A}|\)，因此
+\[
+|\symbfit{A}||\symbfit{A}+\symbfit{B}|=|\symbfit{A}^2+\symbfit{A}\symbfit{B}|=|\symbfit{B}^2+\symbfit{A}\symbfit{B}|=|\symbfit{B}+\symbfit{A}||\symbfit{B}|=-|\symbfit{A}||\symbfit{A}+\symbfit{B}|,
+\]
+于是 \(|\symbfit{A}||\symbfit{A}+\symbfit{B}|=0\)。因为 \(|\symbfit{A}|\ne0\)，故 \(|\symbfit{A}+\symbfit{B}|=0\)，即 \(\symbfit{A}+\symbfit{B}\) 是奇异阵。\(\mdlgwhtsquare\)
+
+\ItemHeading{2. 凑因子法}
+通过给定条件的重组变化，把方阵 \(\symbfit{A}\) 的逆阵凑出来。凑因子的过程通常需要一定的技巧，下面是几个典型的例子。
+
+\BookEntry{例 2.20}{ex:2.20}设 \(n\) 阶方阵 \(\symbfit{A}\) 适合等式 \(\symbfit{A}^2-3\symbfit{A}+2\symbfit{I}_n=\symbfit{O}\)，求证：\(\symbfit{A}\) 和 \(\symbfit{A}+\symbfit{I}_n\) 都是可逆阵，而若 \(\symbfit{A}\ne\symbfit{I}_n\)，则 \(\symbfit{A}-2\symbfit{I}_n\) 必不是可逆阵。
+
+\par\indent 证明\enspace 由已知得 \(\symbfit{A}(\symbfit{A}-3\symbfit{I}_n)=-2\symbfit{I}_n\)，因此 \(\symbfit{A}\) 是可逆阵。又 \(\symbfit{A}^2-3\symbfit{A}-4\symbfit{I}_n=-6\symbfit{I}_n\)，于是 \((\symbfit{A}+\symbfit{I}_n)(\symbfit{A}-4\symbfit{I}_n)=-6\symbfit{I}_n\)，故 \(\symbfit{A}+\symbfit{I}_n\) 也是可逆阵。
+
+另一方面，由已知等式可得 \((\symbfit{A}-\symbfit{I}_n)(\symbfit{A}-2\symbfit{I}_n)=\symbfit{O}\)，如果 \(\symbfit{A}-2\symbfit{I}_n\) 可逆，则 \(\symbfit{A}-\symbfit{I}_n=\symbfit{O}\)，\(\symbfit{A}=\symbfit{I}_n\) 和假设不合，因此 \(\symbfit{A}-2\symbfit{I}_n\) 不是可逆阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.21}{ex:2.21}设 \(n\) 阶方阵 \(\symbfit{A}\) 和 \(\symbfit{B}\) 满足 \(\symbfit{A}+\symbfit{B}=\symbfit{A}\symbfit{B}\)，求证：\(\symbfit{I}_n-\symbfit{A}\) 是可逆阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。
+
+\par\indent 证明\enspace 因为
+\[
+(\symbfit{I}_n-\symbfit{A})(\symbfit{I}_n-\symbfit{B})=\symbfit{I}_n-\symbfit{A}-\symbfit{B}+\symbfit{A}\symbfit{B}=\symbfit{I}_n,
+\]
+所以 \(\symbfit{I}_n-\symbfit{A}\) 是可逆阵。另一方面，由上式可得 \((\symbfit{I}_n-\symbfit{A})^{-1}=(\symbfit{I}_n-\symbfit{B})\)，故
+\[
+\symbfit{I}_n=(\symbfit{I}_n-\symbfit{B})(\symbfit{I}_n-\symbfit{A})=\symbfit{I}_n-\symbfit{B}-\symbfit{A}+\symbfit{B}\symbfit{A},
+\]
+从而 \(\symbfit{B}\symbfit{A}=\symbfit{A}+\symbfit{B}=\symbfit{A}\symbfit{B}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.22}{ex:2.22}设 \(\symbfit{A},\symbfit{B},\symbfit{A}\symbfit{B}-\symbfit{I}_n\) 都是 \(n\) 阶可逆阵，证明：\(\symbfit{A}-\symbfit{B}^{-1}\) 与 \((\symbfit{A}-\symbfit{B}^{-1})^{-1}-\symbfit{A}^{-1}\) 均可逆，并求它们的逆矩阵。
+
+\par\indent 证明\enspace 注意到 \(\symbfit{A}-\symbfit{B}^{-1}=(\symbfit{A}\symbfit{B}-\symbfit{I}_n)\symbfit{B}^{-1}\)，故 \(\symbfit{A}-\symbfit{B}^{-1}\) 是可逆矩阵，并且 \((\symbfit{A}-\symbfit{B}^{-1})^{-1}=\symbfit{B}(\symbfit{A}\symbfit{B}-\symbfit{I}_n)^{-1}\)。注意到如下变形：
+\[
+\begin{aligned}
+&\quad (\symbfit{A}-\symbfit{B}^{-1})^{-1}-\symbfit{A}^{-1}\\
+&=\symbfit{B}(\symbfit{A}\symbfit{B}-\symbfit{I}_n)^{-1}-\symbfit{A}^{-1}
+=\symbfit{A}^{-1}(\symbfit{A}\symbfit{B}(\symbfit{A}\symbfit{B}-\symbfit{I}_n)^{-1}-\symbfit{I}_n)\\
+&=\symbfit{A}^{-1}(\symbfit{A}\symbfit{B}-(\symbfit{A}\symbfit{B}-\symbfit{I}_n))(\symbfit{A}\symbfit{B}-\symbfit{I}_n)^{-1}
+=\symbfit{A}^{-1}(\symbfit{A}\symbfit{B}-\symbfit{I}_n)^{-1},
+\end{aligned}
+\]
+%% PDF 081 / 原印 71
+故 \((\symbfit{A}-\symbfit{B}^{-1})^{-1}-\symbfit{A}^{-1}\) 可逆，并且 \(\bigl((\symbfit{A}-\symbfit{B}^{-1})^{-1}-\symbfit{A}^{-1}\bigr)^{-1}=(\symbfit{A}\symbfit{B}-\symbfit{I}_n)\symbfit{A}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.23}{ex:2.23}设 \(\symbfit{A}\) 为 \(m\times n\) 矩阵，\(\symbfit{B}\) 为 \(n\times m\) 矩阵，使得 \(\symbfit{I}_m+\symbfit{A}\symbfit{B}\) 可逆，求证：\(\symbfit{I}_n+\symbfit{B}\symbfit{A}\) 也可逆。
+
+\par\indent 证明\enspace 注意到 \(\symbfit{A}(\symbfit{I}_n+\symbfit{B}\symbfit{A})=(\symbfit{I}_m+\symbfit{A}\symbfit{B})\symbfit{A}\)，故 \((\symbfit{I}_m+\symbfit{A}\symbfit{B})^{-1}\symbfit{A}(\symbfit{I}_n+\symbfit{B}\symbfit{A})=\symbfit{A}\)，于是 \(\symbfit{B}(\symbfit{I}_m+\symbfit{A}\symbfit{B})^{-1}\symbfit{A}(\symbfit{I}_n+\symbfit{B}\symbfit{A})=\symbfit{B}\symbfit{A}\)，从而
+\[
+\begin{aligned}
+\symbfit{I}_n&=\symbfit{I}_n+\symbfit{B}\symbfit{A}-\symbfit{B}\symbfit{A}=(\symbfit{I}_n+\symbfit{B}\symbfit{A})-\symbfit{B}(\symbfit{I}_m+\symbfit{A}\symbfit{B})^{-1}\symbfit{A}(\symbfit{I}_n+\symbfit{B}\symbfit{A})\\
+&=(\symbfit{I}_n-\symbfit{B}(\symbfit{I}_m+\symbfit{A}\symbfit{B})^{-1}\symbfit{A})(\symbfit{I}_n+\symbfit{B}\symbfit{A}).
+\end{aligned}
+\]
+于是 \((\symbfit{I}_n+\symbfit{B}\symbfit{A})^{-1}=\symbfit{I}_n-\symbfit{B}(\symbfit{I}_m+\symbfit{A}\symbfit{B})^{-1}\symbfit{A}\)。\(\mdlgwhtsquare\)
+
+例 2.23 是一个很强的结论，我们给出它的两个应用。
+
+\BookEntry{例 2.24}{ex:2.24}设 \(\symbfit{A},\symbfit{B}\) 均为 \(n\) 阶可逆阵，使得 \(\symbfit{A}^{-1}+\symbfit{B}^{-1}\) 可逆，证明：\(\symbfit{A}+\symbfit{B}\) 也可逆，并且
+\[
+(\symbfit{A}+\symbfit{B})^{-1}=\symbfit{A}^{-1}-\symbfit{A}^{-1}(\symbfit{A}^{-1}+\symbfit{B}^{-1})^{-1}\symbfit{A}^{-1}.
+\]
+\par\indent 证明\enspace 注意到 \(\symbfit{A}+\symbfit{B}=\symbfit{A}(\symbfit{A}^{-1}+\symbfit{B}^{-1})\symbfit{B}\)，故 \(\symbfit{A}+\symbfit{B}\) 可逆。由\hyperref[ex:2.23]{例 2.23} 可得
+\[
+(\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{B})^{-1}=\symbfit{I}_n-\symbfit{A}^{-1}(\symbfit{I}_n+\symbfit{B}\symbfit{A}^{-1})^{-1}\symbfit{B}
+=\symbfit{I}_n-\symbfit{A}^{-1}(\symbfit{A}^{-1}+\symbfit{B}^{-1})^{-1},
+\]
+于是
+\[
+\begin{aligned}
+(\symbfit{A}+\symbfit{B})^{-1}&=(\symbfit{A}(\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{B}))^{-1}=(\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{B})^{-1}\symbfit{A}^{-1}\\
+&=\symbfit{A}^{-1}-\symbfit{A}^{-1}(\symbfit{A}^{-1}+\symbfit{B}^{-1})^{-1}\symbfit{A}^{-1}.\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 2.25}{ex:2.25}（Sherman-Morrison-Woodbury 公式）\enspace 设 \(\symbfit{A}\) 为 \(n\) 阶可逆阵，\(\symbfit{C}\) 为 \(m\) 阶可逆阵，\(\symbfit{B}\) 为 \(n\times m\) 矩阵，\(\symbfit{D}\) 为 \(m\times n\) 矩阵，使得 \(\symbfit{C}^{-1}+\symbfit{D}\symbfit{A}^{-1}\symbfit{B}\) 可逆。求证：\(\symbfit{A}+\symbfit{B}\symbfit{C}\symbfit{D}\) 也可逆，并且
+\[
+(\symbfit{A}+\symbfit{B}\symbfit{C}\symbfit{D})^{-1}=\symbfit{A}^{-1}-\symbfit{A}^{-1}\symbfit{B}(\symbfit{C}^{-1}+\symbfit{D}\symbfit{A}^{-1}\symbfit{B})^{-1}\symbfit{D}\symbfit{A}^{-1}.
+\]
+\par\indent 证明\enspace 注意到 \(\symbfit{A}+\symbfit{B}\symbfit{C}\symbfit{D}=\symbfit{A}(\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{B}\symbfit{C}\symbfit{D})\)，将 \(\symbfit{A}^{-1}\symbfit{B}\) 和 \(\symbfit{C}\symbfit{D}\) 分别看成整体，此时 \(\symbfit{I}_m+(\symbfit{C}\symbfit{D})(\symbfit{A}^{-1}\symbfit{B})=\symbfit{C}(\symbfit{C}^{-1}+\symbfit{D}\symbfit{A}^{-1}\symbfit{B})\) 可逆，故由\hyperref[ex:2.23]{例 2.23} 的结论可知 \(\symbfit{I}_n+(\symbfit{A}^{-1}\symbfit{B})(\symbfit{C}\symbfit{D})\) 也可逆，并且
+\[
+\begin{aligned}
+(\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{B}\symbfit{C}\symbfit{D})^{-1}
+&=\symbfit{I}_n-\symbfit{A}^{-1}\symbfit{B}(\symbfit{I}_m+\symbfit{C}\symbfit{D}\symbfit{A}^{-1}\symbfit{B})^{-1}\symbfit{C}\symbfit{D}\\
+&=\symbfit{I}_n-\symbfit{A}^{-1}\symbfit{B}(\symbfit{C}^{-1}+\symbfit{D}\symbfit{A}^{-1}\symbfit{B})^{-1}\symbfit{D}.
+\end{aligned}
+\]
+%% PDF 082 / 原印 72
+于是 \(\symbfit{A}+\symbfit{B}\symbfit{C}\symbfit{D}=\symbfit{A}(\symbfit{I}_n+\symbfit{A}^{-1}\symbfit{B}\symbfit{C}\symbfit{D})\) 也可逆，并且
+\[
+(\symbfit{A}+\symbfit{B}\symbfit{C}\symbfit{D})^{-1}=\symbfit{A}^{-1}-\symbfit{A}^{-1}\symbfit{B}(\symbfit{C}^{-1}+\symbfit{D}\symbfit{A}^{-1}\symbfit{B})^{-1}\symbfit{D}\symbfit{A}^{-1}.\ \mdlgwhtsquare
+\]
+若已知逆阵的表达式，当然可以采取直接验证的方法进行证明，下面是两个例子。注意到\hyperref[ex:2.24]{例 2.24} 其实是例 2.25 的特例，而\hyperref[ex:2.26]{例 2.26} 与\hyperref[ex:2.24]{例 2.24} 之间可以相互推导，请读者验证它们之间的等价性。
+
+\BookEntry{例 2.26}{ex:2.26}设 \(\symbfit{A},\symbfit{B},\symbfit{A}-\symbfit{B}\) 都是 \(n\) 阶可逆阵，证明：
+\[
+\symbfit{B}^{-1}-\symbfit{A}^{-1}=\bigl(\symbfit{B}+\symbfit{B}(\symbfit{A}-\symbfit{B})^{-1}\symbfit{B}\bigr)^{-1}.
+\]
+\par\indent 证明\enspace 只需直接验证即可：
+\[
+\begin{aligned}
+&\quad\bigl(\symbfit{B}+\symbfit{B}(\symbfit{A}-\symbfit{B})^{-1}\symbfit{B}\bigr)(\symbfit{B}^{-1}-\symbfit{A}^{-1})\\
+&=\symbfit{I}_n+\symbfit{B}(\symbfit{A}-\symbfit{B})^{-1}-\symbfit{B}\symbfit{A}^{-1}-\symbfit{B}(\symbfit{A}-\symbfit{B})^{-1}\symbfit{B}\symbfit{A}^{-1}\\
+&=(\symbfit{A}-\symbfit{B}+\symbfit{B})(\symbfit{A}-\symbfit{B})^{-1}-(\symbfit{A}-\symbfit{B}+\symbfit{B})(\symbfit{A}-\symbfit{B})^{-1}\symbfit{B}\symbfit{A}^{-1}\\
+&=\symbfit{A}(\symbfit{A}-\symbfit{B})^{-1}-\symbfit{A}(\symbfit{A}-\symbfit{B})^{-1}\symbfit{B}\symbfit{A}^{-1}\\
+&=\symbfit{A}(\symbfit{A}-\symbfit{B})^{-1}(\symbfit{A}-\symbfit{B})\symbfit{A}^{-1}=\symbfit{I}_n.\ \mdlgwhtsquare
+\end{aligned}
+\]
+注意到\hyperref[ex:2.27]{例 2.27} 是\hyperref[ex:2.25]{例 2.25} 的特例，只要取 \(\symbfit{C}=(1)\) 为一阶可逆阵即可。
+
+\BookEntry{例 2.27}{ex:2.27}（Sherman-Morrison 公式）\enspace 设 \(\symbfit{A}\) 是 \(n\) 阶可逆阵，\(\symbfit{\alpha},\symbfit{\beta}\) 是 \(n\) 维列向量，且 \(1+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}\ne0\)。求证：
+\[
+(\symbfit{A}+\symbfit{\alpha}\symbfit{\beta}')^{-1}=\symbfit{A}^{-1}-\frac{1}{1+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}}\symbfit{A}^{-1}\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}.
+\]
+\par\indent 证明\enspace 只需直接验证即可（其中注意到 \(\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}\) 是一个数，可以提出）：
+\[
+\begin{aligned}
+&\quad (\symbfit{A}+\symbfit{\alpha}\symbfit{\beta}')\left(\symbfit{A}^{-1}-\frac{1}{1+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}}\symbfit{A}^{-1}\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}\right)\\
+&=\symbfit{I}_n+\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}-\frac{1}{1+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}}\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}
+-\frac{1}{1+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}}\symbfit{\alpha}(\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha})\symbfit{\beta}'\symbfit{A}^{-1}\\
+&=\symbfit{I}_n+\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}-\frac{1+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}}{1+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}}\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}\\
+&=\symbfit{I}_n+\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}-\symbfit{\alpha}\symbfit{\beta}'\symbfit{A}^{-1}=\symbfit{I}_n.\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+%% PDF 083 / 原印 73（§2.5 标题前）
+\WhiteErrataSource{83}%
+\BookEntry{例 2.16}{ex:2.16-method3}设 \(n\ge2\)，求下列 \(n\) 阶矩阵的逆阵：
+\[
+\symbfit{A}=\begin{pmatrix}
+0&1&1&\cdots&1\\
+1&0&1&\cdots&1\\
+1&1&0&\cdots&1\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&0
+\end{pmatrix}.
+\]
+\par\indent 解法 3\enspace 设 \(\symbfit{\alpha}=(1,1,\cdots,1)'\)，则 \(\symbfit{A}=-\symbfit{I}_n+\symbfit{\alpha}\symbfit{\alpha}'\)。由 Sherman-Morrison 公式可得
+\[
+\begin{aligned}
+\symbfit{A}^{-1}=(-\symbfit{I}_n+\symbfit{\alpha}\symbfit{\alpha}')^{-1}
+&=(-\symbfit{I}_n)^{-1}-\frac{1}{1+\symbfit{\alpha}'(-\symbfit{I}_n)^{-1}\symbfit{\alpha}}(-\symbfit{I}_n)^{-1}\symbfit{\alpha}\symbfit{\alpha}'(-\symbfit{I}_n)^{-1}\\
+&=-\symbfit{I}_n+\frac{1}{n-1}\symbfit{\alpha}\symbfit{\alpha}'.\ \mdlgwhtsquare
+\end{aligned}
+\]

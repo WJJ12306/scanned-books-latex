@@ -1,0 +1,227 @@
+%% PDF 064 / 原印 54
+\chapter{矩阵}
+\section{基本概念}
+\subsection{矩阵及其运算}
+
+\ItemHeading{1. 矩阵的定义}
+由 \(m\times n\) 个数 \(a_{ij}\,(1\le i\le m,1\le j\le n)\) 排成 \(m\) 行 \(n\) 列的如下矩形阵列：
+\[
+\symbfit{A}=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix}
+\]
+称为 \(m\) 行 \(n\) 列矩阵，简称 \(m\times n\) 矩阵。
+
+\ItemHeading{2. 矩阵的运算}
+(1) 矩阵的加法与数乘。设有两个 \(m\times n\) 矩阵 \(\symbfit{A}=(a_{ij}),\symbfit{B}=(b_{ij})\)，定义 \(\symbfit{A}+\symbfit{B}\) 仍是一个 \(m\times n\) 矩阵，且 \(\symbfit{A}+\symbfit{B}\) 的第 \((i,j)\) 元素等于 \(a_{ij}+b_{ij}\)，即 \(\symbfit{A}+\symbfit{B}=(a_{ij}+b_{ij})\)。若 \(k\) 是一个数，定义 \(k\) 和矩阵 \(\symbfit{A}\) 的乘法也是一个 \(m\times n\) 矩阵，且 \(k\symbfit{A}\) 的第 \((i,j)\) 元素等于 \(ka_{ij}\)，即 \(k\symbfit{A}=(ka_{ij})\)。
+
+矩阵的加法和数乘适合的法则（我们假设下列矩阵都是 \(m\times n\) 矩阵）：
+\par (i) \(\symbfit{A}+\symbfit{B}=\symbfit{B}+\symbfit{A}\)；
+\par (ii) \((\symbfit{A}+\symbfit{B})+\symbfit{C}=\symbfit{A}+(\symbfit{B}+\symbfit{C})\)；
+\par (iii) \(\symbfit{O}+\symbfit{A}=\symbfit{A}+\symbfit{O}=\symbfit{A}\)（这里 \(\symbfit{O}\) 表示 \(m\times n\) 零矩阵）；
+\par (iv) \(\symbfit{A}+(-\symbfit{A})=\symbfit{O}\)；
+\par (v) \(1\cdot \symbfit{A}=\symbfit{A}\)；
+\par (vi) \(k(\symbfit{A}+\symbfit{B})=k\symbfit{A}+k\symbfit{B}\)；
+\par (vii) \((k+l)\symbfit{A}=k\symbfit{A}+l\symbfit{A}\)；
+%% PDF 065 / 原印 55
+\par (viii) \((kl)\symbfit{A}=k(l\symbfit{A})\)。
+
+(2) 矩阵的乘法。设 \(\symbfit{A}=(a_{ij}),\symbfit{B}=(b_{ij})\) 分别是 \(m\times k\) 矩阵和 \(k\times n\) 矩阵，定义 \(\symbfit{A}\) 与 \(\symbfit{B}\) 的乘积 \(\symbfit{A}\symbfit{B}\) 是一个 \(m\times n\) 矩阵，它的第 \((i,j)\) 元素 \(c_{ij}\) 等于：
+\[
+c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{ik}b_{kj}.
+\]
+矩阵乘法适合的法则：
+\par (i) \((\symbfit{A}\symbfit{B})\symbfit{C}=\symbfit{A}(\symbfit{B}\symbfit{C})\)；
+\par (ii) \((\symbfit{A}+\symbfit{B})\symbfit{C}=\symbfit{A}\symbfit{C}+\symbfit{B}\symbfit{C},\ \symbfit{C}(\symbfit{A}+\symbfit{B})=\symbfit{C}\symbfit{A}+\symbfit{C}\symbfit{B}\)；
+\par (iii) \(k(\symbfit{A}\symbfit{B})=(k\symbfit{A})\symbfit{B}=\symbfit{A}(k\symbfit{B})\)。
+
+(3) 方阵的幂。设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶方阵，定义 \(\symbfit{A}\) 的 \(k\) 次幂为 \(k\) 个 \(\symbfit{A}\) 的乘积，即 \(\symbfit{A}^k=\symbfit{A}\cdot \symbfit{A}\cdots\cdots \symbfit{A}\)（\(k\) 个 \(\symbfit{A}\)）。
+
+方阵幂适合的法则：
+\par (i) \(\symbfit{A}^r\symbfit{A}^s=\symbfit{A}^{r+s}\)；
+\par (ii) \((\symbfit{A}^r)^s=\symbfit{A}^{rs}\)。
+
+(4) 矩阵的转置。设 \(\symbfit{A}=(a_{ij})\) 是一个 \(m\times n\) 矩阵，定义 \(\symbfit{A}\) 的转置 \(\symbfit{A}'\)（或写为 \(\symbfit{A}^{\mathrm T}\)）为一个 \(n\times m\) 矩阵，它的第 \(j\) 行正好是 \(\symbfit{A}\) 的第 \(j\) 列（\(1\le j\le n\)）。
+
+矩阵转置适合的法则：
+\par (i) \((\symbfit{A}')'=\symbfit{A}\)；
+\par (ii) \((\symbfit{A}+\symbfit{B})'=\symbfit{A}'+\symbfit{B}'\)；
+\par (iii) \((k\symbfit{A})'=k\symbfit{A}'\)；
+\par (iv) \((\symbfit{A}\symbfit{B})'=\symbfit{B}'\symbfit{A}'\)。
+
+(5) 矩阵的共轭。设 \(\symbfit{A}=(a_{ij})\) 是一个 \(m\times n\) 复数矩阵，定义 \(\symbfit{A}\) 的共轭为一个 \(m\times n\) 矩阵 \(\overline{\symbfit{A}}=(\overline{a_{ij}})\)。
+
+矩阵共轭适合的法则：
+\par (i) \(\overline{\symbfit{A}+\symbfit{B}}=\overline{\symbfit{A}}+\overline{\symbfit{B}}\)；
+\par (ii) \(\overline{k\symbfit{A}}=\overline{k}\,\overline{\symbfit{A}}\)；
+\par (iii) \(\overline{\symbfit{A}\symbfit{B}}=\overline{\symbfit{A}}\,\overline{\symbfit{B}}\)；
+\par (iv) \(\overline{(\symbfit{A}')}=(\overline{\symbfit{A}})'\)。
+
+\ItemHeading{3. 方阵乘积的行列式}
+\textbf{定理}\enspace 两个同阶方阵乘积的行列式等于行列式的乘积，即有 \(|\symbfit{A}\symbfit{B}|=|\symbfit{A}||\symbfit{B}|\)。
+
+%% PDF 066 / 原印 56
+\subsection{逆矩阵}
+
+\ItemHeading{1. 逆矩阵的概念}
+设 \(\symbfit{A}\) 是 \(n\) 阶方阵，如果存在 \(n\) 阶方阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}=\symbfit{I}_n\)（其中 \(\symbfit{I}_n\) 是 \(n\) 阶单位矩阵），则称 \(\symbfit{A}\) 是可逆矩阵，称 \(\symbfit{B}\) 是 \(\symbfit{A}\) 的逆矩阵，记 \(\symbfit{B}=\symbfit{A}^{-1}\)。可逆矩阵也称非奇异矩阵，简称非异阵，并不是任意一个非零的 \(n\) 阶方阵都是可逆矩阵，不是可逆矩阵的方阵称为奇异矩阵，简称奇异阵。
+
+求逆运算适合下列法则（下列矩阵均假设是可逆矩阵）：
+\par (i) \((\symbfit{A}^{-1})^{-1}=\symbfit{A}\)；
+\par (ii) \((\symbfit{A}\symbfit{B})^{-1}=\symbfit{B}^{-1}\symbfit{A}^{-1}\)；
+\par (iii) \((k\symbfit{A})^{-1}=k^{-1}\symbfit{A}^{-1}\)（\(k\) 是非零常数）；
+\par (iv) \((\symbfit{A}')^{-1}=(\symbfit{A}^{-1})'\)。
+
+\ItemHeading{2. 可逆矩阵和奇异阵的性质}
+\textbf{性质 1}\enspace 可逆矩阵之积必是可逆矩阵。
+\par\textbf{性质 2}\enspace 任意一个方阵和同阶奇异阵之积必是奇异阵。
+
+\ItemHeading{3. 伴随矩阵}
+设 \(\symbfit{A}=(a_{ij})\) 是一个 \(n\) 阶方阵，行列式 \(|\symbfit{A}|\) 中元素 \(a_{ij}\) 的代数余子式记为 \(A_{ij}\)，称下列矩阵为 \(\symbfit{A}\) 的伴随矩阵，记为 \(\symbfit{A}^*\)：
+\[
+\symbfit{A}^*=\begin{pmatrix}
+A_{11}&A_{21}&\cdots&A_{n1}\\
+A_{12}&A_{22}&\cdots&A_{n2}\\
+\vdots&\vdots&&\vdots\\
+A_{1n}&A_{2n}&\cdots&A_{nn}
+\end{pmatrix}.
+\]
+伴随矩阵具有下列重要的性质：
+\[
+\symbfit{A}\symbfit{A}^*=\symbfit{A}^*\symbfit{A}=|\symbfit{A}|\symbfit{I}_n.
+\]
+
+\ItemHeading{4. 定理}
+设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶方阵，则 \(\symbfit{A}\) 是可逆矩阵的充要条件是 \(\symbfit{A}\) 的行列式 \(|\symbfit{A}|\ne 0\)，此时
+\[
+\symbfit{A}^{-1}=\frac{1}{|\symbfit{A}|}\symbfit{A}^*.
+\]
+
+%% PDF 067 / 原印 57
+\subsection{矩阵的初等变换与初等矩阵}
+
+\ItemHeading{1. 初等变换}
+下列 3 种矩阵变换分别称为矩阵的第一、第二、第三类初等行（列）变换：
+\par (1) 对换矩阵中的某两行（列）；
+\par (2) 用非零常数 \(k\) 乘以矩阵的某一行（列）；
+\par (3) 将矩阵的某一行（列）乘以常数 \(k\) 后加到另一行（列）上去。
+
+\ItemHeading{2. 定理}
+任一 \(m\times n\) 矩阵 \(\symbfit{A}=(a_{ij})\) 总可经过有限次初等变换化为下列形式的 \(m\times n\) 矩阵：
+\[
+\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+这是一个分块矩阵，\(\symbfit{I}_r\) 表示 \(r\) 阶单位矩阵，\(\symbfit{O}\) 表示零矩阵。
+
+\ItemHeading{3. 初等矩阵}
+设 \(\symbfit{I}_n\) 是 \(n\) 阶单位矩阵，对换 \(\symbfit{I}_n\) 的第 \(i\) 行和第 \(j\) 行，得到第一类初等矩阵 \(\symbfit{P}_{ij}\)；用非零常数 \(k\) 乘以 \(\symbfit{I}_n\) 的第 \(i\) 行，得到第二类初等矩阵 \(\symbfit{P}_i(k)\)；将 \(\symbfit{I}_n\) 的第 \(i\) 行乘以常数 \(k\) 后加到第 \(j\) 行上去，得到第三类初等矩阵 \(\symbfit{T}_{ij}(k)\)。
+
+三类初等矩阵都是可逆矩阵，即为非异阵。
+
+三类初等矩阵的行列式值分别为：\(|\symbfit{P}_{ij}|=-1,\ |\symbfit{P}_i(k)|=k,\ |\symbfit{T}_{ij}(k)|=1\)。
+
+\ItemHeading{4. 定理}
+设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，则对 \(\symbfit{A}\) 作一次初等行变换后得到的矩阵等于用一个相应的 \(m\) 阶初等矩阵左乘 \(\symbfit{A}\) 所得的积，矩阵 \(\symbfit{A}\) 作一次初等列变换后得到的矩阵等于用一个相应的 \(n\) 阶初等矩阵右乘 \(\symbfit{A}\) 所得的积。
+
+\ItemHeading{5. 矩阵的等价（相抵）}
+如果矩阵 \(\symbfit{A}\) 经过若干次初等变换后变成矩阵 \(\symbfit{B}\)，则称矩阵 \(\symbfit{A}\) 和 \(\symbfit{B}\) 等价（相抵）。
+
+两个同阶矩阵等价（相抵）当且仅当它们具有相同的秩。
+
+\ItemHeading{6. 与初等变换、矩阵奇异性相关的几个命题}
+\textbf{定理 1}\enspace 一个奇异阵经过初等变换后仍是奇异阵；一个可逆矩阵经过初等变换后仍是可逆矩阵。
+
+%% PDF 068 / 原印 58
+\textbf{定理 2}\enspace 以下是矩阵可逆的等价命题：
+\par (1) \(n\) 阶方阵 \(\symbfit{A}\) 可逆的充要条件是 \(\symbfit{A}\) 的行列式 \(|\symbfit{A}|\ne0\)；
+\par (2) \(n\) 阶方阵 \(\symbfit{A}\) 可逆的充要条件是 \(\symbfit{A}\) 等价（相抵）于 \(n\) 阶单位矩阵；
+\par (3) \(n\) 阶方阵 \(\symbfit{A}\) 可逆的充要条件是 \(\symbfit{A}\) 可以表示为有限个初等矩阵的积；
+\par (4) \(n\) 阶方阵 \(\symbfit{A}\) 可逆的充要条件是 \(\symbfit{A}\) 的 \(n\) 个行向量（列向量）线性无关。
+
+\ItemHeading{7. 用初等变换法求逆矩阵}
+设 \(\symbfit{A}\) 是 \(n\) 阶非异阵，作 \(n\times 2n\) 矩阵 \((\symbfit{A}\mathbin{\vdots}\symbfit{I}_n)\)，对这个矩阵作初等行变换，将 \(\symbfit{A}\) 变成单位矩阵 \(\symbfit{I}_n\)，这时右边一块就变成了 \(\symbfit{A}^{-1}\)。
+
+\subsection{分块矩阵}
+
+\ItemHeading{1. 分块矩阵的概念}
+设 \(\symbfit{A}\) 是一个 \(m\times n\) 矩阵，若用若干条横虚线将它分成 \(r\) 块，再用若干条纵虚线将它分成 \(s\) 块，则得到了一个有 \(rs\) 块的分块矩阵，可记为
+\[
+\symbfit{A}=\begin{pmatrix}
+\symbfit{A}_{11}&\symbfit{A}_{12}&\cdots&\symbfit{A}_{1s}\\
+\symbfit{A}_{21}&\symbfit{A}_{22}&\cdots&\symbfit{A}_{2s}\\
+\vdots&\vdots&&\vdots\\
+\symbfit{A}_{r1}&\symbfit{A}_{r2}&\cdots&\symbfit{A}_{rs}
+\end{pmatrix}.
+\]
+这里 \(\symbfit{A}_{ij}\) 表示一个矩阵，而不是一个数。\(\symbfit{A}_{ij}\) 通常称为 \(\symbfit{A}\) 的第 \((i,j)\) 块。
+
+\ItemHeading{2. 分块矩阵的运算}
+分块矩阵的运算在形式上和数字矩阵完全一样，我们在这里不再赘述。最重要的分块矩阵是下面的分块对角阵。
+
+\ItemHeading{3. 分块对角阵}
+分块对角阵经常用到的运算是：
+\par (1) 乘法：若 \(\symbfit{A},\symbfit{B}\) 是分块对角阵且符合相乘条件，则 \(\symbfit{A}\symbfit{B}\) 也是分块对角阵，即%
+%% PDF 069 / 原印 59
+有
+\[
+\begin{pmatrix}\symbfit{A}_1&&&\\&\symbfit{A}_2&&\\&&\ddots&\\&&&\symbfit{A}_s\end{pmatrix}
+\begin{pmatrix}\symbfit{B}_1&&&\\&\symbfit{B}_2&&\\&&\ddots&\\&&&\symbfit{B}_s\end{pmatrix}
+=\begin{pmatrix}\symbfit{A}_1\symbfit{B}_1&&&\\&\symbfit{A}_2\symbfit{B}_2&&\\&&\ddots&\\&&&\symbfit{A}_s\symbfit{B}_s\end{pmatrix}.
+\]
+\par (2) 乘方：
+\[
+\begin{pmatrix}\symbfit{A}_1&&&\\&\symbfit{A}_2&&\\&&\ddots&\\&&&\symbfit{A}_s\end{pmatrix}^{k}
+=\begin{pmatrix}\symbfit{A}_1^k&&&\\&\symbfit{A}_2^k&&\\&&\ddots&\\&&&\symbfit{A}_s^k\end{pmatrix}.
+\]
+\par (3) 求逆：若 \(\symbfit{A}_1,\symbfit{A}_2,\cdots,\symbfit{A}_s\) 都是可逆矩阵，则
+\[
+\begin{pmatrix}\symbfit{A}_1&&&\\&\symbfit{A}_2&&\\&&\ddots&\\&&&\symbfit{A}_s\end{pmatrix}^{-1}
+=\begin{pmatrix}\symbfit{A}_1^{-1}&&&\\&\symbfit{A}_2^{-1}&&\\&&\ddots&\\&&&\symbfit{A}_s^{-1}\end{pmatrix}.
+\]
+
+\ItemHeading{4. 分块初等变换}
+所谓分块初等变换和普通的初等变换类似，包含 3 类：
+\par 第一类：对换分块矩阵的两个分块行（分块列）；
+\par 第二类：以某个可逆矩阵左乘以分块矩阵的某一分块行，或右乘以某一分块列；
+\par 第三类：以某个矩阵左乘以分块矩阵的某一分块行后加到另一分块行上去，或以某个矩阵右乘以分块矩阵的某一分块列后加到另一分块列上去。
+
+我们假设上面所提到的运算都是可以进行的。
+
+\ItemHeading{5. 分块初等矩阵}
+和普通矩阵一样，我们也有分块初等矩阵的概念。记 \(\symbfit{I}=\operatorname{diag}\{\symbfit{I}_{m_1},\symbfit{I}_{m_2},\cdots,\symbfit{I}_{m_k}\}\) 是分块单位矩阵，定义下列 3 种矩阵为 3 类分块初等矩阵：
+\par 第一类：对换 \(\symbfit{I}\) 的第 \(i\) 分块行与第 \(j\) 分块行得到的矩阵；
+\par 第二类：以可逆矩阵 \(\symbfit{C}\) 左乘以 \(\symbfit{I}\) 的第 \(i\) 分块行得到的矩阵；
+\par 第三类：以矩阵 \(\symbfit{B}\) 左乘以 \(\symbfit{I}\) 的第 \(i\) 分块行后加到第 \(j\) 分块行上得到的矩阵。
+
+分块初等矩阵都是可逆矩阵，其中第三类分块初等矩阵的行列式值等于 1。
+
+%% PDF 070 / 原印 60
+\ItemHeading{6. 定理}
+矩阵的分块初等行（列）变换等价于用同类分块初等矩阵左（右）乘以被变换的矩阵。特别地，第三类分块初等变换不改变矩阵的行列式值；分块初等变换不改变矩阵的秩（秩的概念将在下一章介绍）。
+
+\subsection{Cauchy-Binet 公式}
+Cauchy-Binet 公式可以看成是矩阵乘法的行列式定理的推广。它是矩阵理论中的一个重要定理，有许多重要的应用。这个定理及其推论的证明请参考教材 [1] 的 \S~2.7。
+
+\ItemHeading{1. 定理（Cauchy-Binet 公式）}
+设 \(\symbfit{A}=(a_{ij})\) 是 \(m\times n\) 矩阵，\(\symbfit{B}=(b_{ij})\) 是 \(n\times m\) 矩阵。\(\symbfit{A}\begin{pmatrix}i_1&\cdots&i_s\\j_1&\cdots&j_s\end{pmatrix}\) 表示 \(\symbfit{A}\) 的一个 \(s\) 阶子式，它是由 \(\symbfit{A}\) 的第 \(i_1,\cdots,i_s\) 行与第 \(j_1,\cdots,j_s\) 列交点上的元素按原次序排列组成的行列式。同理定义 \(\symbfit{B}\) 的 \(s\) 阶子式。
+\par (1) 若 \(m>n\)，则有 \(|\symbfit{A}\symbfit{B}|=0\)；
+\par (2) 若 \(m\le n\)，则有
+\[
+|\symbfit{A}\symbfit{B}|=\sum_{1\le j_1<j_2<\cdots<j_m\le n}
+\symbfit{A}\begin{pmatrix}1&2&\cdots&m\\j_1&j_2&\cdots&j_m\end{pmatrix}
+\symbfit{B}\begin{pmatrix}j_1&j_2&\cdots&j_m\\1&2&\cdots&m\end{pmatrix}.
+\]
+
+\ItemHeading{2. 推论}
+设 \(\symbfit{A}=(a_{ij})\) 是 \(m\times n\) 矩阵，\(\symbfit{B}=(b_{ij})\) 是 \(n\times m\) 矩阵，\(r\) 是一个正整数且 \(r\le m\)。
+\par (1) 若 \(r>n\)，则 \(\symbfit{A}\symbfit{B}\) 的任意 \(r\) 阶子式都等于零；
+\par (2) 若 \(r\le n\)，则 \(\symbfit{A}\symbfit{B}\) 的 \(r\) 阶子式
+\[
+\symbfit{A}\symbfit{B}\begin{pmatrix}i_1&i_2&\cdots&i_r\\j_1&j_2&\cdots&j_r\end{pmatrix}
+=\sum_{1\le k_1<k_2<\cdots<k_r\le n}
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_r\\k_1&k_2&\cdots&k_r\end{pmatrix}
+\symbfit{B}\begin{pmatrix}k_1&k_2&\cdots&k_r\\j_1&j_2&\cdots&j_r\end{pmatrix}.
+\]

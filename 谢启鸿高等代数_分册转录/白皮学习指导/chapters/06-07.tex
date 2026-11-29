@@ -1,0 +1,267 @@
+%% 来源：PDF 351 / 原印 341
+\section{矩阵的 Kronecker 积}
+矩阵的 Kronecker 积是一个重要的概念，它在数学的众多研究领域中都有着重要的应用。利用多重线性代数的相关理论可以证明：两个线性映射的张量积的表示矩阵是它们的表示矩阵的 Kronecker 积。这就是矩阵 Kronecker 积的几何意义，也是 Kronecker 积与张量积采用相同运算符号的原因。
+
+\textbf{定义}\enspace 设 \(\symbfit{A}=(a_{ij})\) 和 \(\symbfit{B}=(b_{ij})\) 分别是数域 \(\mathbb F\) 上的 \(m\times n\) 和 \(k\times l\) 矩阵，它们的 Kronecker 积 \(\symbfit{A}\otimes\symbfit{B}\) 是 \(\mathbb F\) 上的 \(mk\times nl\) 矩阵：
+\[
+\symbfit{A}\otimes\symbfit{B}=\begin{pmatrix}
+a_{11}\symbfit{B}&a_{12}\symbfit{B}&\cdots&a_{1n}\symbfit{B}\\
+a_{21}\symbfit{B}&a_{22}\symbfit{B}&\cdots&a_{2n}\symbfit{B}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}\symbfit{B}&a_{m2}\symbfit{B}&\cdots&a_{mn}\symbfit{B}
+\end{pmatrix}.
+\]
+
+\BookEntry{例 6.98}{ex:6.98}证明矩阵的 Kronecker 积满足下列性质（假设以下的矩阵加法和乘法都有意义）：
+
+(1) \((\symbfit{A}+\symbfit{B})\otimes\symbfit{C}=\symbfit{A}\otimes\symbfit{C}+\symbfit{B}\otimes\symbfit{C}\)，\(\symbfit{A}\otimes(\symbfit{B}+\symbfit{C})=\symbfit{A}\otimes\symbfit{B}+\symbfit{A}\otimes\symbfit{C}\)；
+
+(2) \((k\symbfit{A})\otimes\symbfit{B}=k(\symbfit{A}\otimes\symbfit{B})=\symbfit{A}\otimes(k\symbfit{B})\)；
+
+(3) \((\symbfit{A}\otimes\symbfit{C})(\symbfit{B}\otimes\symbfit{D})=(\symbfit{A}\symbfit{B})\otimes(\symbfit{C}\symbfit{D})\)；
+
+(4) \((\symbfit{A}\otimes\symbfit{B})\otimes\symbfit{C}=\symbfit{A}\otimes(\symbfit{B}\otimes\symbfit{C})\)；
+
+(5) \(\symbfit{I}_m\otimes\symbfit{I}_n=\symbfit{I}_{mn}\)；
+
+(6) \((\symbfit{A}\otimes\symbfit{B})'=\symbfit{A}'\otimes\symbfit{B}'\)；
+
+(7) 若 \(\symbfit{A},\symbfit{B}\) 都是可逆矩阵，则 \(\symbfit{A}\otimes\symbfit{B}\) 也是可逆矩阵，并且
+\[
+(\symbfit{A}\otimes\symbfit{B})^{-1}=\symbfit{A}^{-1}\otimes\symbfit{B}^{-1};
+\]
+
+(8) 若 \(\symbfit{A}\) 是 \(m\) 阶矩阵，\(\symbfit{B}\) 是 \(n\) 阶矩阵，则 \(|\symbfit{A}\otimes\symbfit{B}|=|\symbfit{A}|^n|\symbfit{B}|^m\)；
+
+(9) 若 \(\symbfit{A}\) 是 \(m\) 阶矩阵，\(\symbfit{B}\) 是 \(n\) 阶矩阵，则 \(\operatorname{tr}(\symbfit{A}\otimes\symbfit{B})=\operatorname{tr}(\symbfit{A})\cdot\operatorname{tr}(\symbfit{B})\)。
+
+\textbf{证明}\enspace (1), (2), (5), (6) 和 (9) 由 Kronecker 积的定义经简单计算即可验证。
+
+(3) 设 \(\symbfit{A}=(a_{ij})\) 是 \(m\times p\) 矩阵，\(\symbfit{B}=(b_{ij})\) 是 \(p\times n\) 矩阵，\(\symbfit{C}=(c_{ij})\) 是 \(k\times q\) 矩阵，\(\symbfit{D}=(d_{ij})\) 是 \(q\times l\) 矩阵。由 Kronecker 积的定义以及分块矩阵的乘法可得
+%% 来源：PDF 352 / 原印 342
+\[
+\begin{aligned}
+&(\symbfit{A}\otimes\symbfit{C})(\symbfit{B}\otimes\symbfit{D})\\
+&\quad=\begin{pmatrix}
+a_{11}\symbfit{C}&a_{12}\symbfit{C}&\cdots&a_{1p}\symbfit{C}\\
+a_{21}\symbfit{C}&a_{22}\symbfit{C}&\cdots&a_{2p}\symbfit{C}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}\symbfit{C}&a_{m2}\symbfit{C}&\cdots&a_{mp}\symbfit{C}
+\end{pmatrix}\begin{pmatrix}
+b_{11}\symbfit{D}&b_{12}\symbfit{D}&\cdots&b_{1n}\symbfit{D}\\
+b_{21}\symbfit{D}&b_{22}\symbfit{D}&\cdots&b_{2n}\symbfit{D}\\
+\vdots&\vdots&&\vdots\\
+b_{p1}\symbfit{D}&b_{p2}\symbfit{D}&\cdots&b_{pn}\symbfit{D}
+\end{pmatrix}\\
+&\quad=\begin{pmatrix}
+\displaystyle\sum_{j=1}^p a_{1j}b_{j1}\symbfit{C}\symbfit{D}&\displaystyle\sum_{j=1}^p a_{1j}b_{j2}\symbfit{C}\symbfit{D}&\cdots&\displaystyle\sum_{j=1}^p a_{1j}b_{jn}\symbfit{C}\symbfit{D}\\
+\displaystyle\sum_{j=1}^p a_{2j}b_{j1}\symbfit{C}\symbfit{D}&\displaystyle\sum_{j=1}^p a_{2j}b_{j2}\symbfit{C}\symbfit{D}&\cdots&\displaystyle\sum_{j=1}^p a_{2j}b_{jn}\symbfit{C}\symbfit{D}\\
+\vdots&\vdots&&\vdots\\
+\displaystyle\sum_{j=1}^p a_{mj}b_{j1}\symbfit{C}\symbfit{D}&\displaystyle\sum_{j=1}^p a_{mj}b_{j2}\symbfit{C}\symbfit{D}&\cdots&\displaystyle\sum_{j=1}^p a_{mj}b_{jn}\symbfit{C}\symbfit{D}
+\end{pmatrix}\\
+&\quad=(\symbfit{A}\symbfit{B})\otimes(\symbfit{C}\symbfit{D}).
+\end{aligned}
+\]
+
+(4) 设 \(\symbfit{A}=(a_{ij})\)，\(\symbfit{B}=(b_{ij})\) 和 \(\symbfit{C}=(c_{ij})\) 分别是 \(m\times n,\,k\times l\) 和 \(p\times q\) 矩阵，则经计算即可发现 \((\symbfit{A}\otimes\symbfit{B})\otimes\symbfit{C}\) 和 \(\symbfit{A}\otimes(\symbfit{B}\otimes\symbfit{C})\) 都等于下面的 \(mkp\times nlq\) 矩阵：
+\[
+\begin{pmatrix}
+a_{11}b_{11}\symbfit{C}&\cdots&a_{11}b_{1l}\symbfit{C}&\cdots&a_{1n}b_{11}\symbfit{C}&\cdots&a_{1n}b_{1l}\symbfit{C}\\
+\vdots&&\vdots&&\vdots&&\vdots\\
+a_{11}b_{k1}\symbfit{C}&\cdots&a_{11}b_{kl}\symbfit{C}&\cdots&a_{1n}b_{k1}\symbfit{C}&\cdots&a_{1n}b_{kl}\symbfit{C}\\
+\vdots&&\vdots&&\vdots&&\vdots\\
+a_{m1}b_{11}\symbfit{C}&\cdots&a_{m1}b_{1l}\symbfit{C}&\cdots&a_{mn}b_{11}\symbfit{C}&\cdots&a_{mn}b_{1l}\symbfit{C}\\
+\vdots&&\vdots&&\vdots&&\vdots\\
+a_{m1}b_{k1}\symbfit{C}&\cdots&a_{m1}b_{kl}\symbfit{C}&\cdots&a_{mn}b_{k1}\symbfit{C}&\cdots&a_{mn}b_{kl}\symbfit{C}
+\end{pmatrix}.
+\]
+
+(7) 由 (3) 和 (5) 可得
+\[
+(\symbfit{A}\otimes\symbfit{B})(\symbfit{A}^{-1}\otimes\symbfit{B}^{-1})=(\symbfit{A}\symbfit{A}^{-1})\otimes(\symbfit{B}\symbfit{B}^{-1})=\symbfit{I}_m\otimes\symbfit{I}_n=\symbfit{I}_{mn}.
+\]
+
+(8) 由 Laplace 定理容易证明：
+\[
+|\symbfit{A}\otimes\symbfit{I}_n|=|\symbfit{A}|^n,\quad |\symbfit{I}_m\otimes\symbfit{B}|=|\symbfit{B}|^m;
+\]
+再由 (3) 以及矩阵乘积的行列式等于行列式的乘积可得
+\[
+|\symbfit{A}\otimes\symbfit{B}|=|(\symbfit{A}\otimes\symbfit{I}_n)(\symbfit{I}_m\otimes\symbfit{B})|=|\symbfit{A}\otimes\symbfit{I}_n||\symbfit{I}_m\otimes\symbfit{B}|=|\symbfit{A}|^n|\symbfit{B}|^m.\quad\mdlgwhtsquare
+\]
+
+%% 来源：PDF 353 / 原印 343
+\BookEntry{例 6.99}{ex:6.99}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m\times n,\,k\times l\) 矩阵，求证：\(\mathrm r(\symbfit{A}\otimes\symbfit{B})=\mathrm r(\symbfit{A})\cdot\mathrm r(\symbfit{B})\)。
+
+\textbf{证明}\enspace 设 \(\mathrm r(\symbfit{A})=r,\,\mathrm r(\symbfit{B})=s\)，\(\symbfit{P},\symbfit{Q},\symbfit{R},\symbfit{S}\) 为可逆矩阵，使得
+\[
+\symbfit{P}\symbfit{A}\symbfit{Q}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},\quad
+\symbfit{R}\symbfit{B}\symbfit{S}=\begin{pmatrix}\symbfit{I}_s&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},
+\]
+则由性质 (7) 可知 \(\symbfit{P}\otimes\symbfit{R},\,\symbfit{Q}\otimes\symbfit{S}\) 均非异，再由性质 (3) 可得
+\[
+(\symbfit{P}\otimes\symbfit{R})(\symbfit{A}\otimes\symbfit{B})(\symbfit{Q}\otimes\symbfit{S})=(\symbfit{P}\symbfit{A}\symbfit{Q})\otimes(\symbfit{R}\symbfit{B}\symbfit{S})\sim\begin{pmatrix}\symbfit{I}_{rs}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},
+\]
+于是 \(\mathrm r(\symbfit{A}\otimes\symbfit{B})=rs=\mathrm r(\symbfit{A})\cdot\mathrm r(\symbfit{B})\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.100}{ex:6.100}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m\times n,\,k\times l\) 矩阵，求证：\(\symbfit{A}\otimes\symbfit{B}\) 是行满秩阵（列满秩阵）的充要条件是 \(\symbfit{A},\symbfit{B}\) 均为行满秩阵（列满秩阵）。
+
+\textbf{证明}\enspace 由\hyperref[ex:6.99]{例 6.99} 即得。\(\mdlgwhtsquare\)
+
+下面的几道例题都涉及 Kronecker 积的特征值，故在复数域 \(\mathbb C\) 上考虑问题。
+
+\BookEntry{例 6.101}{ex:6.101}设 \(\symbfit{A},\symbfit{B}\) 分别是 \(m,n\) 阶矩阵，\(\symbfit{A}\) 的特征值为 \(\lambda_i\)（\(1\le i\le m\)），\(\symbfit{B}\) 的特征值为 \(\mu_j\)（\(1\le j\le n\)），求证：\(\symbfit{A}\otimes\symbfit{B}\) 的特征值为 \(\lambda_i\mu_j\)（\(1\le i\le m;\ 1\le j\le n\)）。
+
+\textbf{证明}\enspace 由\hyperref[ex:6.39]{例 6.39} 可知，存在 \(m\) 阶可逆矩阵 \(\symbfit{P}\) 以及 \(n\) 阶可逆矩阵 \(\symbfit{Q}\)，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\lambda_1&*&*&*\\&\lambda_2&*&*\\&&\ddots&\vdots\\&&&\lambda_m\end{pmatrix},\quad
+\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}=\begin{pmatrix}\mu_1&*&*&*\\&\mu_2&*&*\\&&\ddots&\vdots\\&&&\mu_n\end{pmatrix}.
+\]
+容易验证上三角矩阵的 Kronecker 积仍是上三角矩阵且 \((\symbfit{P}^{-1}\symbfit{A}\symbfit{P})\otimes(\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q})\) 的主对角元依次为
+\[
+\lambda_1\mu_1,\dots,\lambda_1\mu_n,\lambda_2\mu_1,\dots,\lambda_2\mu_n,\dots,\lambda_m\mu_1\dots,\lambda_m\mu_n.
+\]
+注意到 \((\symbfit{P}^{-1}\symbfit{A}\symbfit{P})\otimes(\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q})=(\symbfit{P}\otimes\symbfit{Q})^{-1}(\symbfit{A}\otimes\symbfit{B})(\symbfit{P}\otimes\symbfit{Q})\)，故结论得证。\(\mdlgwhtsquare\)
+
+下面的例子是\hyperref[ex:6.1]{例 6.1} 的推广。
+
+\BookEntry{例 6.102}{ex:6.102}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m,n\) 阶矩阵，\(V\) 为 \(m\times n\) 矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}\symbfit{B}\)。设 \(\symbfit{A}\) 的特征值为 \(\lambda_i\)（\(1\le i\le m\)），\(\symbfit{B}\) 的特征值为 \(\mu_j\)（\(1\le j\le n\)）。求证：线性变换 \(\varphi\) 的特征值为 \(\lambda_i\mu_j\)（\(1\le i\le m;\ 1\le j\le n\)）。
+
+%% 来源：PDF 354 / 原印 344
+\textbf{证明}\enspace 取 \(V\) 的一组基为 \(m\times n\) 基础矩阵：
+\[
+\symbfit{E}_{11},\dots,\symbfit{E}_{1n},\symbfit{E}_{21},\dots,\symbfit{E}_{2n},\dots,\symbfit{E}_{m1},\dots,\symbfit{E}_{mn},
+\]
+我们首先证明 \(\varphi\) 在这组基下的表示矩阵为 \(\symbfit{A}\otimes\symbfit{B}'\)。事实上，
+\[
+\varphi(\symbfit{E}_{ij})=\symbfit{A}\symbfit{E}_{ij}\symbfit{B}=\symbfit{A}\symbfit{e}_i\symbfit{f}_j'\symbfit{B}=\sum_{k=1}^m\sum_{l=1}^n a_{ki}b_{jl}\symbfit{E}_{kl},
+\]
+其中 \(\symbfit{e}_i,\symbfit{f}_j\) 分别是 \(m,n\) 维标准单位列向量，故 \(\varphi\) 的表示矩阵为
+\[
+\begin{pmatrix}
+a_{11}\symbfit{B}'&a_{12}\symbfit{B}'&\cdots&a_{1m}\symbfit{B}'\\
+a_{21}\symbfit{B}'&a_{22}\symbfit{B}'&\cdots&a_{2m}\symbfit{B}'\\
+\vdots&\vdots&&\vdots\\
+a_{m1}\symbfit{B}'&a_{m2}\symbfit{B}'&\cdots&a_{mm}\symbfit{B}'
+\end{pmatrix}=\symbfit{A}\otimes\symbfit{B}'.
+\]
+注意到 \(\symbfit{B}'\) 与 \(\symbfit{B}\) 有相同的特征值，故由\hyperref[ex:6.101]{例 6.101} 可知，\(\varphi\) 的特征值为 \(\lambda_i\mu_j\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.103}{ex:6.103}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m,n\) 阶矩阵，\(V\) 为 \(m\times n\) 矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}\symbfit{B}\)。证明：\(\varphi\) 是线性自同构的充要条件是 \(\symbfit{A},\symbfit{B}\) 都是可逆矩阵。
+
+\textbf{证明}\enspace \hyperref[ex:4.16]{例 4.16} 作为本题的特例，我们已经给出了两种证法，其中证法 1 仍然可以适用于本题，证法 2 则需改用\hyperref[ex:6.99]{例 6.99} 进行讨论，当然也可用第 4 章解答题 13 进行统一的处理，请读者自行补充细节。下面再给出两种证法。
+
+\textbf{证法 3}\enspace 由\hyperref[ex:6.102]{例 6.102} 的证明过程可知，\(\varphi\) 在基础矩阵这组基下的表示矩阵为 \(\symbfit{A}\otimes\symbfit{B}'\)，再由性质 (8) 可知 \(|\symbfit{A}\otimes\symbfit{B}'|=|\symbfit{A}|^n|\symbfit{B}|^m\)，故 \(\varphi\) 是自同构当且仅当表示矩阵 \(\symbfit{A}\otimes\symbfit{B}'\) 是可逆矩阵，这也当且仅当 \(\symbfit{A},\symbfit{B}\) 都是可逆矩阵。
+
+\textbf{证法 4}\enspace 由\hyperref[ex:6.102]{例 6.102} 可知，\(\varphi\) 是自同构当且仅当 \(\varphi\) 所有的特征值 \(\lambda_i\mu_j\ne0\)，这当且仅当所有的 \(\lambda_i\ne0\) 以及所有的 \(\mu_j\ne0\)，这也当且仅当 \(\symbfit{A},\symbfit{B}\) 都是可逆矩阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.104}{ex:6.104}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m,n\) 阶矩阵，\(V\) 为 \(m\times n\) 矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}\symbfit{B}\)。证明：\(\varphi\) 是幂零线性变换的充要条件是 \(\symbfit{A},\symbfit{B}\) 至少有一个是幂零矩阵。
+
+\textbf{证明}\enspace 先证充分性。不妨设 \(\symbfit{A}\) 是幂零矩阵，即存在正整数 \(k\)，使得 \(\symbfit{A}^k=\symbfit{O}\)，则 \(\varphi^k(\symbfit{X})=\symbfit{A}^k\symbfit{X}\symbfit{B}^k=\symbfit{O}\)，即 \(\varphi^k=\symbf{0}\)，于是 \(\varphi\) 是幂零线性变换。
+
+再证必要性。设 \(\symbfit{A},\symbfit{B}\) 都不是幂零矩阵，即对任意给定的正整数 \(k\)，\(\symbfit{A}^k\ne\symbfit{O}\)，\(\symbfit{B}^k\ne\symbfit{O}\)，只要证明 \(\varphi^k\ne\symbf{0}\) 即可。我们给出以下 4 种证法。
+
+%% 来源：PDF 355 / 原印 345
+\WhiteErrataSource{355}%
+\textbf{证法 1}\enspace 不妨设 \(\symbfit{A}^k\) 的第 \(i\) 列非零，\(\symbfit{B}^k\) 的第 \(j\) 行非零，即有列向量 \(\symbfit{A}^k\symbfit{e}_i\ne\symbf{0}\)，行向量 \(\symbfit{f}_j'\symbfit{B}^k\ne\symbf{0}\)，其中 \(\symbfit{e}_i,\symbfit{f}_j\) 分别是 \(m,n\) 维标准单位列向量，于是
+\[
+\varphi^k(\symbfit{E}_{ij})=\symbfit{A}^k\symbfit{E}_{ij}\symbfit{B}^k=\symbfit{A}^k\symbfit{e}_i\symbfit{f}_j'\symbfit{B}^k=(\symbfit{A}^k\symbfit{e}_i)(\symbfit{f}_j'\symbfit{B}^k)\ne\symbfit{O}.
+\]
+
+\textbf{证法 2}\enspace 设 \(\symbfit{P}_i,\symbfit{Q}_i\) 为可逆矩阵，使得 \(\symbfit{P}_1\symbfit{A}^k\symbfit{Q}_1=\operatorname{diag}\{\symbfit{I}_r,\symbfit{O}\}\)，\(\symbfit{P}_2\symbfit{B}^k\symbfit{Q}_2=\operatorname{diag}\{\symbfit{I}_s,\symbfit{O}\}\)，其中 \(r,s\ge1\)。令 \(\symbfit{E}_{11}\) 为 \(m\times n\) 的矩阵单位，取 \(\symbfit{X}=\symbfit{Q}_1\symbfit{E}_{11}\symbfit{P}_2\)，则
+\[
+\begin{aligned}
+\varphi^k(\symbfit{X})
+ &=\symbfit{P}_1^{-1}\operatorname{diag}\{\symbfit{I}_r,\symbfit{O}\}
+ \symbfit{E}_{11}\operatorname{diag}\{\symbfit{I}_s,\symbfit{O}\}\symbfit{Q}_2^{-1}\\
+ &=\symbfit{P}_1^{-1}\symbfit{E}_{11}\symbfit{Q}_2^{-1}\ne\symbfit{O}.
+\end{aligned}
+\]
+
+\textbf{证法 3}\enspace 由\hyperref[ex:6.102]{例 6.102} 的证明过程可知，\(\varphi^k\) 在基础矩阵这组基下的表示矩阵为 \(\symbfit{A}^k\otimes(\symbfit{B}^k)'\)，再由 Kronecker 积的定义可知 \(\symbfit{A}^k\otimes(\symbfit{B}^k)'\ne\symbfit{O}\)，于是 \(\varphi^k\ne\symbf{0}\)。
+
+\textbf{证法 4}\enspace 由\hyperref[ex:6.13]{例 6.13} 可知，\(\varphi\) 是幂零线性变换当且仅当 \(\varphi\) 的所有特征值都等于零。由于 \(\symbfit{A},\symbfit{B}\) 都不是幂零矩阵，故 \(\symbfit{A}\) 的特征值 \(\lambda_i\) 不全为零，\(\symbfit{B}\) 的特征值 \(\mu_j\) 不全为零。再由\hyperref[ex:6.102]{例 6.102} 可知，\(\varphi\) 的特征值 \(\lambda_i\mu_j\) 也不全为零，从而 \(\varphi\) 不是幂零线性变换。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.57}{w-repeat-6-57-2}设 \(V\) 为 \(n\) 阶矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}\symbfit{A}\)，其中 \(\symbfit{A}\in V\)。证明：若 \(\symbfit{A}\) 可对角化，则 \(\varphi\) 也可对角化。
+
+\textbf{证法 2}\enspace 由于 \(\symbfit{A}\) 可对角化，故存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit\Lambda\) 为对角矩阵。由\hyperref[ex:6.102]{例 6.102} 可知，\(\varphi\) 在基础矩阵这组基下的表示矩阵为 \(\symbfit{A}\otimes\symbfit{A}'\)，于是
+\[
+(\symbfit{P}\otimes(\symbfit{P}')^{-1})^{-1}(\symbfit{A}\otimes\symbfit{A}')(\symbfit{P}\otimes(\symbfit{P}')^{-1})=\symbfit\Lambda\otimes\symbfit\Lambda
+\]
+为对角矩阵，即 \(\symbfit{A}\otimes\symbfit{A}'\) 可对角化，从而 \(\varphi\) 可对角化。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.105}{ex:6.105}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m,n\) 阶矩阵，\(V\) 为 \(m\times n\) 矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}\)。设 \(\symbfit{A}\) 的特征值为 \(\lambda_i\)（\(1\le i\le m\)），\(\symbfit{B}\) 的特征值为 \(\mu_j\)（\(1\le j\le n\)）。求证：线性变换 \(\varphi\) 的特征值为 \(\lambda_i-\mu_j\)（\(1\le i\le m;\ 1\le j\le n\)）。
+
+\textbf{证明}\enspace 取 \(V\) 的一组基为 \(m\times n\) 基础矩阵：
+\[
+\symbfit{E}_{11},\dots,\symbfit{E}_{1n},\symbfit{E}_{21},\dots,\symbfit{E}_{2n},\dots,\symbfit{E}_{m1},\dots,\symbfit{E}_{mn},
+\]
+类似\hyperref[ex:6.102]{例 6.102} 的讨论可得，\(\varphi\) 在上述基下的表示矩阵为 \(\symbfit{A}\otimes\symbfit{I}_n-\symbfit{I}_m\otimes\symbfit{B}'\)。由\hyperref[ex:6.39]{例 6.39} 可知，存在 \(m\) 阶可逆矩阵 \(\symbfit{P}\) 以及 \(n\) 阶可逆矩阵 \(\symbfit{Q}\)，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\lambda_1&*&*&*\\&\lambda_2&*&*\\&&\ddots&\vdots\\&&&\lambda_m\end{pmatrix},\quad
+\symbfit{Q}^{-1}\symbfit{B}'\symbfit{Q}=\begin{pmatrix}\mu_1&*&*&*\\&\mu_2&*&*\\&&\ddots&\vdots\\&&&\mu_n\end{pmatrix}.
+\]
+
+%% 来源：PDF 356 / 原印 346
+注意到
+\[
+\begin{aligned}
+&(\symbfit{P}\otimes\symbfit{Q})^{-1}(\symbfit{A}\otimes\symbfit{I}_n-\symbfit{I}_m\otimes\symbfit{B}')(\symbfit{P}\otimes\symbfit{Q})\\
+&\qquad=(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})\otimes\symbfit{I}_n-\symbfit{I}_m\otimes(\symbfit{Q}^{-1}\symbfit{B}'\symbfit{Q})
+\end{aligned}
+\]
+是一个上三角矩阵，其主对角元素依次为
+\[
+\lambda_1-\mu_1,\dots,\lambda_1-\mu_n,\lambda_2-\mu_1,\dots,\lambda_2-\mu_n,\dots,\lambda_m-\mu_1,\dots,\lambda_m-\mu_n,
+\]
+由此即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.91}{w-repeat-6-91-2}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m,n\) 阶矩阵，\(V\) 为 \(m\times n\) 矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}\)。求证：\(\varphi\) 是线性自同构的充要条件是 \(\symbfit{A},\symbfit{B}\) 没有公共的特征值。此时，对任一 \(m\times n\) 矩阵 \(\symbfit{C}\)，矩阵方程 \(\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}=\symbfit{C}\) 存在唯一解。
+
+\textbf{证法 2}\enspace 由\hyperref[ex:6.105]{例 6.105} 可知，\(\varphi\) 是 \(V\) 上的线性自同构当且仅当其表示矩阵 \(\symbfit{A}\otimes\symbfit{I}_n-\symbfit{I}_m\otimes\symbfit{B}'\) 是可逆矩阵，这当且仅当 \(\symbfit{A},\symbfit{B}\) 在复数域中没有公共的特征值。由这一证明不难看出，\hyperref[ex:6.91]{例 6.91} 的结论在数域 \(\mathbb F\) 上也成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.106}{ex:6.106}设 \(\symbfit{A},\symbfit{B}\) 分别为 \(m,n\) 阶矩阵，\(V\) 为 \(m\times n\) 矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为：\(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{B}\)。证明：若 \(\symbfit{A},\symbfit{B}\) 都是幂零矩阵，则 \(\varphi\) 是幂零线性变换。
+
+\textbf{证明}\enspace 因为 \(\symbfit{A},\symbfit{B}\) 都是幂零矩阵，所以它们的特征值都为零。由\hyperref[ex:6.105]{例 6.105} 可知，\(\varphi\) 的特征值也都为零，于是 \(\varphi\) 是幂零线性变换。也可由矩阵的运算直接证明本题。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.107}{ex:6.107}设 \(V\) 为 \(n\) 阶矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{A}\)，其中 \(\symbfit{A}\in V\)。证明：\(\varphi\) 是幂零线性变换的充要条件是存在 \(\lambda_0\in\mathbb C\)，使得 \(\symbfit{A}-\lambda_0\symbfit{I}_n\) 是幂零矩阵。
+
+\textbf{证明}\enspace \(\varphi\) 是幂零线性变换当且仅当 \(\varphi\) 的特征值都为零，由\hyperref[ex:6.105]{例 6.105} 可知，这当且仅当 \(\symbfit{A}\) 的 \(n\) 个特征值都等于某个复数 \(\lambda_0\)，这也当且仅当 \(\symbfit{A}-\lambda_0\symbfit{I}_n\) 的特征值都为零，即 \(\symbfit{A}-\lambda_0\symbfit{I}_n\) 是幂零矩阵。\(\mdlgwhtsquare\)
+
+\BookEntry{例 6.58}{w-repeat-6-58-2}设 \(V\) 为 \(n\) 阶矩阵全体构成的线性空间，\(V\) 上的线性变换 \(\varphi\) 定义为 \(\varphi(\symbfit{X})=\symbfit{A}\symbfit{X}-\symbfit{X}\symbfit{A}\)，其中 \(\symbfit{A}\in V\)。证明：若 \(\symbfit{A}\) 可对角化，则 \(\varphi\) 也可对角化。
+
+\textbf{证法 2}\enspace 由于 \(\symbfit{A}\) 可对角化，故存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit\Lambda\) 为对角矩阵。由\hyperref[ex:6.105]{例 6.105} 可知，\(\varphi\) 在基础矩阵这组基下的表示矩阵为 \(\symbfit{A}\otimes\symbfit{I}_n-\symbfit{I}_n\otimes\symbfit{A}'\)，于是
+\[
+\begin{aligned}
+&(\symbfit{P}\otimes(\symbfit{P}')^{-1})^{-1}(\symbfit{A}\otimes\symbfit{I}_n-\symbfit{I}_n\otimes\symbfit{A}')(\symbfit{P}\otimes(\symbfit{P}')^{-1})\\
+&\qquad=\symbfit\Lambda\otimes\symbfit{I}_n-\symbfit{I}_n\otimes\symbfit\Lambda
+\end{aligned}
+\]
+为对角矩阵，即 \(\symbfit{A}\otimes\symbfit{I}_n-\symbfit{I}_n\otimes\symbfit{A}'\) 可对角化，从而 \(\varphi\) 可对角化。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 357 / 原印 347
+\BookEntry{例 6.108}{ex:6.108}设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶矩阵，\(g(\lambda)=|\lambda\symbfit{I}_n+\symbfit{A}|\)。求证：\(n^2\) 阶矩阵
+\[
+\symbfit{B}=\begin{pmatrix}
+a_{11}\symbfit{I}_n+\symbfit{A}&a_{12}\symbfit{I}_n&\cdots&a_{1n}\symbfit{I}_n\\
+a_{21}\symbfit{I}_n&a_{22}\symbfit{I}_n+\symbfit{A}&\cdots&a_{2n}\symbfit{I}_n\\
+\vdots&\vdots&&\vdots\\
+a_{n1}\symbfit{I}_n&a_{n2}\symbfit{I}_n&\cdots&a_{nn}\symbfit{I}_n+\symbfit{A}
+\end{pmatrix}
+\]
+是可逆矩阵的充要条件是 \(g(\symbfit{A})\) 是可逆矩阵。
+
+\textbf{证明}\enspace 显然 \(\symbfit{B}=\symbfit{A}\otimes\symbfit{I}_n+\symbfit{I}_n\otimes\symbfit{A}\)。设 \(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\lambda_2,\dots,\lambda_n\)，则 \(g(\lambda)=(\lambda+\lambda_1)(\lambda+\lambda_2)\cdots(\lambda+\lambda_n)\)。由\hyperref[ex:6.39]{例 6.39} 可知，存在 \(n\) 阶可逆矩阵 \(\symbfit{P}\)，使得
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\begin{pmatrix}\lambda_1&*&*&*\\&\lambda_2&*&*\\&&\ddots&\vdots\\&&&\lambda_n\end{pmatrix}.
+\]
+注意到
+\[
+(\symbfit{P}\otimes\symbfit{P})^{-1}\symbfit{B}(\symbfit{P}\otimes\symbfit{P})=(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})\otimes\symbfit{I}_n+\symbfit{I}_n\otimes(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})
+\]
+是一个上三角矩阵，其主对角元素为 \(\lambda_i+\lambda_j\)（\(1\le i,j\le n\)），故
+\[
+|\symbfit{B}|=\prod_{i,j=1}^n(\lambda_i+\lambda_j)=\prod_{i=1}^n g(\lambda_i).
+\]
+因为 \(g(\symbfit{A})\) 的特征值为 \(g(\lambda_1),g(\lambda_2),\dots,g(\lambda_n)\)，所以 \(|\symbfit{B}|=|g(\symbfit{A})|\)，从而 \(\symbfit{B}\) 是可逆矩阵等价于 \(g(\symbfit{A})\) 是可逆矩阵。\(\mdlgwhtsquare\)
+

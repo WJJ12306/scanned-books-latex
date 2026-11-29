@@ -1,0 +1,164 @@
+%% PDF 101 / 原印 91（从 §2.9 标题起）
+\section{Cauchy-Binet 公式}
+若 \(\symbfit{A},\symbfit{B}\) 分别是 \(m\times n,\ n\times m\) 矩阵，则 Cauchy-Binet 公式给出了 \(\symbfit{A}\symbfit{B}\) 的行列式及其 \(r\) 阶子式的计算公式。我们已在\hyperref[ex:2.36]{例 2.36} 中利用 Cauchy-Binet 公式证明了 \((\symbfit{A}\symbfit{B})^*=\symbfit{B}^*\symbfit{A}^*\)，下面再来看一些典型例题。
+
+\BookEntry{例 2.58}{ex:2.58}设 \(n\ge3\)，证明下列矩阵是奇异阵：
+\[
+\symbfit{A}=\begin{pmatrix}
+\cos(\alpha_1-\beta_1)&\cos(\alpha_1-\beta_2)&\cdots&\cos(\alpha_1-\beta_n)\\
+\cos(\alpha_2-\beta_1)&\cos(\alpha_2-\beta_2)&\cdots&\cos(\alpha_2-\beta_n)\\
+\vdots&\vdots&&\vdots\\
+\cos(\alpha_n-\beta_1)&\cos(\alpha_n-\beta_2)&\cdots&\cos(\alpha_n-\beta_n)
+\end{pmatrix}.
+\]
+%% PDF 102 / 原印 92
+\par\indent 证明\enspace 利用三角公式 \(\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta\) 可将矩阵 \(\symbfit{A}\) 分解为如下形式：
+\[
+\symbfit{A}=\begin{pmatrix}\cos\alpha_1&\sin\alpha_1\\\cos\alpha_2&\sin\alpha_2\\
+\vdots&\vdots\\\cos\alpha_n&\sin\alpha_n\end{pmatrix}
+\begin{pmatrix}\cos\beta_1&\cos\beta_2&\cdots&\cos\beta_n\\
+\sin\beta_1&\sin\beta_2&\cdots&\sin\beta_n\end{pmatrix}.
+\]
+因为 \(n>2\)，由 Cauchy-Binet 公式马上得到 \(|\symbfit{A}|=0\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.52}{ex:2.52-method2}设 \(n\ge3\)，证明下列矩阵 \(\symbfit{A}\) 的行列式值等于零：
+\[
+\symbfit{A}=\begin{pmatrix}
+1+x_1y_1&1+x_1y_2&\cdots&1+x_1y_n\\
+1+x_2y_1&1+x_2y_2&\cdots&1+x_2y_n\\
+\vdots&\vdots&&\vdots\\
+1+x_ny_1&1+x_ny_2&\cdots&1+x_ny_n
+\end{pmatrix}.
+\]
+\par\indent 证法 2\enspace 将矩阵 \(\symbfit{A}\) 分解为如下形式：
+\[
+\symbfit{A}=\begin{pmatrix}1&x_1\\1&x_2\\1&x_3\\\vdots&\vdots\\1&x_n\end{pmatrix}
+\begin{pmatrix}1&1&1&\cdots&1\\y_1&y_2&y_3&\cdots&y_n\end{pmatrix}.
+\]
+因为 \(n>2\)，由 Cauchy-Binet 公式马上得到 \(|\symbfit{A}|=0\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.24}{ex:1.24-method3}设 \(f_1(x),f_2(x),\cdots,f_n(x)\) 是次数不超过 \(n-2\) 的多项式，求证：对任意 \(n\) 个数 \(a_1,a_2,\cdots,a_n\)，均有
+\[
+\begin{vmatrix}
+f_1(a_1)&f_2(a_1)&\cdots&f_n(a_1)\\
+f_1(a_2)&f_2(a_2)&\cdots&f_n(a_2)\\
+\vdots&\vdots&&\vdots\\
+f_1(a_n)&f_2(a_n)&\cdots&f_n(a_n)
+\end{vmatrix}=0.
+\]
+\par\indent 证法 3\enspace 设多项式
+\[
+f_k(x)=c_{k,n-2}x^{n-2}+\cdots+c_{k1}x+c_{k0},\quad 1\le k\le n,
+\]
+%% PDF 103 / 原印 93
+则有如下的矩阵分解：
+\[
+\begingroup\setlength{\arraycolsep}{2.5pt}
+\begin{pmatrix}
+f_1(a_1)&f_2(a_1)&\cdots&f_n(a_1)\\
+f_1(a_2)&f_2(a_2)&\cdots&f_n(a_2)\\
+\vdots&\vdots&&\vdots\\
+f_1(a_n)&f_2(a_n)&\cdots&f_n(a_n)
+\end{pmatrix}=
+\begin{pmatrix}
+1&a_1&\cdots&a_1^{n-2}\\1&a_2&\cdots&a_2^{n-2}\\
+\vdots&\vdots&&\vdots\\1&a_n&\cdots&a_n^{n-2}
+\end{pmatrix}
+\begin{pmatrix}
+c_{10}&c_{20}&\cdots&c_{n0}\\c_{11}&c_{21}&\cdots&c_{n1}\\
+\vdots&\vdots&&\vdots\\c_{1,n-2}&c_{2,n-2}&\cdots&c_{n,n-2}
+\end{pmatrix}.
+\endgroup
+\]
+注意到上式右边的两个矩阵分别是 \(n\times(n-1)\) 和 \((n-1)\times n\) 矩阵，故由 Cauchy-Binet 公式马上得到左边矩阵的行列式值等于零。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.59}{ex:2.59}设 \(\symbfit{A}\) 是 \(m\times n\) 实矩阵，求证：矩阵 \(\symbfit{A}\symbfit{A}'\) 的任一主子式都非负。
+
+\par\indent 证明\enspace 若 \(r\le n\)，则由 Cauchy-Binet 公式可得
+\[
+\symbfit{A}\symbfit{A}'\begin{pmatrix}i_1&i_2&\cdots&i_r\\i_1&i_2&\cdots&i_r\end{pmatrix}
+=\sum_{1\le j_1<j_2<\cdots<j_r\le n}\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_r\\j_1&j_2&\cdots&j_r\end{pmatrix}^2\ge0;
+\]
+若 \(r>n\)，则 \(\symbfit{A}\symbfit{A}'\) 的任一 \(r\) 阶主子式都等于零，结论也成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.60}{ex:2.60}设 \(\symbfit{A}\) 是 \(n\) 阶实方阵且 \(\symbfit{A}\symbfit{A}'=\symbfit{I}_n\)。求证：若 \(1\le i_1<i_2<\cdots<i_r\le n\)，则
+\[
+\sum_{1\le j_1<j_2<\cdots<j_r\le n}\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_r\\j_1&j_2&\cdots&j_r\end{pmatrix}^2=1.
+\]
+\par\indent 证明\enspace 类似\hyperref[ex:2.59]{例 2.59}，对等式 \(\symbfit{A}\symbfit{A}'=\symbfit{I}_n\) 两边同时求 \(r\) 阶主子式即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.61}{ex:2.61}设 \(\symbfit{A},\symbfit{B}\) 分别是 \(m\times n,\ n\times m\) 矩阵，求证：\(\symbfit{A}\symbfit{B}\) 和 \(\symbfit{B}\symbfit{A}\) 的 \(r\) 阶主子式之和相等，其中 \(1\le r\le\min\{m,n\}\)。
+
+\par\indent 证明\enspace 由 Cauchy-Binet 公式可得
+\[
+\begin{aligned}
+&\quad\sum_{1\le i_1<i_2<\cdots<i_r\le m}\symbfit{A}\symbfit{B}\begin{pmatrix}i_1&i_2&\cdots&i_r\\i_1&i_2&\cdots&i_r\end{pmatrix}\\
+&=\sum_{1\le i_1<i_2<\cdots<i_r\le m}\sum_{1\le j_1<j_2<\cdots<j_r\le n}
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_r\\j_1&j_2&\cdots&j_r\end{pmatrix}
+\symbfit{B}\begin{pmatrix}j_1&j_2&\cdots&j_r\\i_1&i_2&\cdots&i_r\end{pmatrix}\\
+&=\sum_{1\le j_1<j_2<\cdots<j_r\le n}\sum_{1\le i_1<i_2<\cdots<i_r\le m}
+\symbfit{B}\begin{pmatrix}j_1&j_2&\cdots&j_r\\i_1&i_2&\cdots&i_r\end{pmatrix}
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_r\\j_1&j_2&\cdots&j_r\end{pmatrix}\\
+&=\sum_{1\le j_1<j_2<\cdots<j_r\le n}\symbfit{B}\symbfit{A}\begin{pmatrix}j_1&j_2&\cdots&j_r\\j_1&j_2&\cdots&j_r\end{pmatrix}.\ \mdlgwhtsquare
+\end{aligned}
+\]
+%% PDF 104 / 原印 94
+\par\indent 注\enspace 当 \(r=1\) 时，本命题就是 \(\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{B}\symbfit{A})\)。
+
+下面介绍 Cauchy-Binet 公式的两个重要应用，它们分别是著名的 Lagrange 恒等式和 Cauchy-Schwarz 不等式。这两个结论也可以用其他方法证明，但用矩阵方法显得非常简洁。
+
+\BookEntry{例 2.62}{ex:2.62}证明 Lagrange 恒等式 \((n\ge2)\)：
+\[
+\left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right)
+-\left(\sum_{i=1}^n a_ib_i\right)^2=\sum_{1\le i<j\le n}(a_ib_j-a_jb_i)^2.
+\]
+\par\indent 证明\enspace 左边的式子等于
+\[
+\begin{vmatrix}
+\displaystyle\sum_{i=1}^n a_i^2&\displaystyle\sum_{i=1}^n a_i b_i\\
+\displaystyle\sum_{i=1}^n a_i b_i&\displaystyle\sum_{i=1}^n b_i^2
+\end{vmatrix},
+\]
+这个行列式对应的矩阵可化为
+\[
+\begin{pmatrix}a_1&a_2&\cdots&a_n\\b_1&b_2&\cdots&b_n\end{pmatrix}
+\begin{pmatrix}a_1&b_1\\a_2&b_2\\\vdots&\vdots\\a_n&b_n\end{pmatrix}.
+\]
+由 Cauchy-Binet 公式可得
+\[
+\begin{vmatrix}
+\displaystyle\sum_{i=1}^n a_i^2&\displaystyle\sum_{i=1}^n a_i b_i\\
+\displaystyle\sum_{i=1}^n a_i b_i&\displaystyle\sum_{i=1}^n b_i^2
+\end{vmatrix}
+=\sum_{1\le i<j\le n}\begin{vmatrix}a_i&a_j\\b_i&b_j\end{vmatrix}
+\begin{vmatrix}a_i&b_i\\a_j&b_j\end{vmatrix}
+=\sum_{1\le i<j\le n}(a_ib_j-a_jb_i)^2.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 2.63}{ex:2.63}设 \(a_i,b_i\) 都是实数，证明 Cauchy-Schwarz 不等式：
+\[
+\left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right)\ge\left(\sum_{i=1}^n a_ib_i\right)^2.
+\]
+\par\indent 证明\enspace 由\hyperref[ex:2.62]{上例}，恒等式右边总非负，即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.64}{ex:2.64}设 \(\symbfit{A},\symbfit{B}\) 都是 \(m\times n\) 实矩阵，求证：
+\[
+|\symbfit{A}\symbfit{A}'||\symbfit{B}\symbfit{B}'|\ge|\symbfit{A}\symbfit{B}'|^2.
+\]
+
+%% PDF 105 / 原印 95（§2.10 标题前）
+\par\indent 证明\enspace 若 \(m>n\)，则 \(|\symbfit{A}\symbfit{A}'|=|\symbfit{B}\symbfit{B}'|=|\symbfit{A}\symbfit{B}'|=0\)，结论显然成立。
+
+若 \(m\le n\)，则由 Cauchy-Binet 公式可得
+\[
+\begin{aligned}
+|\symbfit{A}\symbfit{A}'|&=\sum_{1\le j_1<j_2<\cdots<j_m\le n}
+\symbfit{A}\begin{pmatrix}1&2&\cdots&m\\j_1&j_2&\cdots&j_m\end{pmatrix}^2;\\
+|\symbfit{B}\symbfit{B}'|&=\sum_{1\le j_1<j_2<\cdots<j_m\le n}
+\symbfit{B}\begin{pmatrix}1&2&\cdots&m\\j_1&j_2&\cdots&j_m\end{pmatrix}^2;\\
+|\symbfit{A}\symbfit{B}'|&=\sum_{1\le j_1<j_2<\cdots<j_m\le n}
+\symbfit{A}\begin{pmatrix}1&2&\cdots&m\\j_1&j_2&\cdots&j_m\end{pmatrix}
+\symbfit{B}\begin{pmatrix}1&2&\cdots&m\\j_1&j_2&\cdots&j_m\end{pmatrix},
+\end{aligned}
+\]
+再由\hyperref[ex:2.63]{例 2.63} 即得结论。\(\mdlgwhtsquare\)

@@ -1,0 +1,185 @@
+% 源 PDF 第 462 页；原印第 452 页（自 §8.5 标题起）
+\section{多变元二次型的计算}\label{sec:8.5}
+教材 [1] 介绍了配方法来化简二次型。事实上，我们可以根据具体情况选取合适的可逆线性变换来计算实二次型的合同不变量或标准型，下面是几个典型的例题。
+
+\BookEntry{例 8.31}{ex:8.31} 证明：一个秩大于 $1$ 的实二次型可以分解为两个实系数一次多项式之积的充要条件是它的秩等于 $2$，且符号差等于零。
+
+证明\enspace 先证必要性。设秩大于 $1$ 的实二次型
+\[
+f(x_1,x_2,\cdots,x_n)=(a_1x_1+a_2x_2+\cdots+a_nx_n)(b_1x_1+b_2x_2+\cdots+b_nx_n),
+\]
+令
+\[
+y_1=a_1x_1+a_2x_2+\cdots+a_nx_n,\quad y_2=b_1x_1+b_2x_2+\cdots+b_nx_n.
+\]
+如果向量 $(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)$ 和 $(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)$ 线性相关，则它们的元素成比例，不妨假设 $(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)=k(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)$，于是 $f=ky_1^2$，这与 $f$ 的秩大于 $1$ 相矛盾。因此向量 $(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)$ 和 $(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)$ 线性无关。不妨设 $\begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}\ne0$，定义可逆线性变换如下：
+\[
+\begin{cases}
+y_1=a_1x_1+a_2x_2+\cdots+a_nx_n,\\
+y_2=b_1x_1+b_2x_2+\cdots+b_nx_n,\\
+y_i=x_i\ (3\le i\le n),
+\end{cases}
+\]
+得到 $f=y_1y_2$。再令 $y_1=z_1+z_2$，$y_2=z_1-z_2$，$y_i=z_i\,(3\le i\le n)$，可得 $f=z_1^2-z_2^2$，显然 $f$ 的秩为 $2$ 且符号差为零。
+
+再证充分性。假设 $f=y_1^2-y_2^2$，显然有 $f=(y_1+y_2)(y_1-y_2)$，即 $f$ 可以分解为两个一次多项式之积。$\mdlgwhtsquare$
+
+\BookEntry{例 8.32}{ex:8.32} 化下列实二次型为标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=x_1x_2+x_2x_3+\cdots+x_{n-1}x_n.
+\]
+
+% 源 PDF 第 463 页；原印第 453 页
+解\enspace 令
+\[
+y_i=\frac12(x_i+x_{i+1}+x_{i+2}),\quad
+y_{i+1}=\frac12(x_i-x_{i+1}+x_{i+2}),
+\]
+则 $y_i^2-y_{i+1}^2=x_ix_{i+1}+x_{i+1}x_{i+2}$。因此当 $n=2k$ 时，令
+\[
+\begin{cases}
+y_i=\dfrac12(x_i+x_{i+1}+x_{i+2})\ (i=1,3,\cdots,n-3),\\[3pt]
+y_{i+1}=\dfrac12(x_i-x_{i+1}+x_{i+2})\ (i=1,3,\cdots,n-3),\\[3pt]
+y_{n-1}=\dfrac12(x_{n-1}+x_n),\quad y_n=\dfrac12(x_{n-1}-x_n),
+\end{cases}
+\]
+得到
+\[
+f=y_1^2-y_2^2+y_3^2-y_4^2+\cdots+y_{n-1}^2-y_n^2.
+\]
+当 $n=2k+1$ 时，令
+\[
+\begin{cases}
+y_i=\dfrac12(x_i+x_{i+1}+x_{i+2})\ (i=1,3,\cdots,n-2),\\[3pt]
+y_{i+1}=\dfrac12(x_i-x_{i+1}+x_{i+2})\ (i=1,3,\cdots,n-2),\\
+y_n=x_n,
+\end{cases}
+\]
+得到
+\[
+f=y_1^2-y_2^2+y_3^2-y_4^2+\cdots+y_{n-2}^2-y_{n-1}^2.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 8.33}{ex:8.33} 化下列实二次型为标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=\sum_{i=1}^n x_i^2+
+\sum_{1\le i<j\le n}x_ix_j.
+\]
+
+解法 1\enspace 用教材 [1] 介绍的配方法可将原式化为
+\[
+\begin{aligned}
+&\left(x_1+\frac12\sum_{i=2}^n x_i\right)^2
++\frac34\left(x_2+\frac13\sum_{i=3}^n x_i\right)^2+\cdots\\
+&\qquad+\frac{n}{2n-2}\left(x_{n-1}+\frac1n x_n\right)^2
++\frac{n+1}{2n}x_n^2.
+\end{aligned}
+\]
+
+解法 2\enspace 将原式配方为
+\[
+f(x_1,x_2,\cdots,x_n)=\frac12\sum_{i=1}^n x_i^2+
+\frac12\left(\sum_{i=1}^n x_i\right)^2.
+\]
+容易验证对不全为零的实数 $a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n$，$f(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)>0$，于是 $f$ 是正定型，从而其规范标准型为 $y_1^2+y_2^2+\cdots+y_n^2$。$\mdlgwhtsquare$
+
+% 源 PDF 第 464 页；原印第 454 页
+\WhiteErrataSource{464}%
+\BookEntry{例 8.34}{ex:8.34} 化下列实二次型为标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=\sum_{i=1}^n(x_i-s)^2,\quad
+s=\frac1n(x_1+x_2+\cdots+x_n).
+\]
+
+解\enspace 作线性变换：$y_i=x_i-s\,(1\le i\le n-1)$，$y_n=x_n$，容易验证这是一个可逆线性变换且 $s=y_1+y_2+\cdots+y_n$。由此可得
+\[
+f=y_1^2+y_2^2+\cdots+y_{n-1}^2+(y_1+y_2+\cdots+y_{n-1})^2,
+\]
+进一步可化为
+\[
+f=2\left(\sum_{i=1}^{n-1}y_i^2+\sum_{1\le i<j\le n-1}y_iy_j\right).
+\]
+再由\hyperref[ex:8.33]{例 8.33} 即得
+\[
+f=2z_1^2+\frac32 z_2^2+\cdots+\frac{n}{n-1}z_{n-1}^2.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 8.35}{ex:8.35} 化下列实二次型为标准型，其中 $a_i$ 都是实数：
+\[
+\begin{aligned}
+f(x_1,x_2,\cdots,x_n)&=(x_1-a_1x_2)^2+(x_2-a_2x_3)^2+\cdots\\
+&\quad+(x_{n-1}-a_{n-1}x_n)^2+(x_n-a_nx_1)^2.
+\end{aligned}
+\]
+
+解\enspace 令 $y_i=x_i-a_ix_{i+1}\,(1\le i\le n-1)$，若 $a_1a_2\cdots a_n\ne1$，则令 $y_n=x_n-a_nx_1$；若 $a_1a_2\cdots a_n=1$，则令 $y_n=x_n$，通过计算行列式容易验证上述坐标变换是可逆线性变换。因此，当 $a_1a_2\cdots a_n\ne1$ 时，$f$ 的标准型为 $y_1^2+y_2^2+\cdots+y_n^2$；当 $a_1a_2\cdots a_n=1$ 时，$f=y_1^2+y_2^2+\cdots+y_{n-1}^2+a_n^2(y_1+a_1y_2+\cdots+a_1\cdots a_{n-2}y_{n-1})^2$，这是关于 $y_1,\allowbreak{}y_2,\allowbreak{}\cdots,\allowbreak{}y_{n-1}$ 的正定型（与 $y_n$ 无关），故 $f$ 的标准型为 $z_1^2+z_2^2+\cdots+z_{n-1}^2$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.36}{ex:8.36} 设 $\symbfit{X}=(x_{ij})_{n\times n}$ 是 $n$ 阶矩阵变量，$f(\symbfit{X})=\operatorname{tr}(\symbfit{X}^2)$ 是关于未定元 $x_{ij}\,(1\le i,\allowbreak{}j\le n)$ 的实二次型，试求 $f$ 的正负惯性指数。
+
+解\enspace 经计算可得 $f=\sum\limits_{i=1}^n x_{ii}^2+2\sum\limits_{1\le i<j\le n}x_{ij}x_{ji}$。作如下可逆线性变换：
+\[
+\begin{cases}
+x_{ii}=y_{ii}\ (1\le i\le n),\\[3pt]
+x_{ij}=\dfrac1{\sqrt2}(y_{ij}+y_{ji}),\quad
+x_{ji}=\dfrac1{\sqrt2}(y_{ij}-y_{ji})\ (1\le i<j\le n),
+\end{cases}
+\]
+可得 $f=\sum\limits_{i=1}^n y_{ii}^2+\sum\limits_{1\le i<j\le n}(y_{ij}^2-y_{ji}^2)$，因此 $f$ 的正惯性指数为 $\dfrac12n(n+1)$，负惯性指数为 $\dfrac12n(n-1)$。$\mdlgwhtsquare$
+
+% 源 PDF 第 465 页；原印第 455 页
+注\enspace 由\hyperref[ex:3.48]{例 3.48} 可知 $\symbfit{M}_n(\mathbb{R})=V_1\oplus V_2$，其中 $V_1$ 是 $n$ 阶实对称矩阵构成的子空间，$V_2$ 是 $n$ 阶实反对称矩阵构成的子空间。对任意的 $\symbfit{X}\in V_1,\allowbreak{}\symbfit{Y}\in V_2$，我们有 $f(\symbfit{X})=\operatorname{tr}(\symbfit{X}^2)=\operatorname{tr}(\symbfit{X}\symbfit{X}')\ge0$，等号成立当且仅当 $\symbfit{X}=\symbfit{O}$；$f(\symbfit{Y})=\operatorname{tr}(\symbfit{Y}^2)=-\operatorname{tr}(\symbfit{Y}\symbfit{Y}')\le0$，等号成立当且仅当 $\symbfit{Y}=\symbfit{O}$；$\operatorname{tr}(\symbfit{X}\symbfit{Y})=\operatorname{tr}((\symbfit{X}\symbfit{Y})')=\operatorname{tr}(\symbfit{Y}'\symbfit{X}')=-\operatorname{tr}(\symbfit{Y}\symbfit{X})=-\operatorname{tr}(\symbfit{X}\symbfit{Y})$，即有 $\operatorname{tr}(\symbfit{X}\symbfit{Y})=\operatorname{tr}(\symbfit{Y}\symbfit{X})=0$，因此
+\[
+\begin{aligned}
+f(\symbfit{X}+\symbfit{Y})&=\operatorname{tr}((\symbfit{X}+\symbfit{Y})^2)
+=\operatorname{tr}(\symbfit{X}^2)+\operatorname{tr}(\symbfit{X}\symbfit{Y})+\operatorname{tr}(\symbfit{Y}\symbfit{X})+\operatorname{tr}(\symbfit{Y}^2)\\
+&=\operatorname{tr}(\symbfit{X}\symbfit{X}')-\operatorname{tr}(\symbfit{Y}\symbfit{Y}').
+\end{aligned}
+\]
+因为 $\dim V_1=\dfrac12n(n+1)$，$\dim V_2=\dfrac12n(n-1)$，故上述等式给出例 8.36 的几何解释。
+
+下面的例子告诉我们：如果坐标变换不一定是可逆线性变换，那么实二次型的正负惯性指数会相应地变小或相等。
+
+\BookEntry{例 8.37}{ex:8.37} 设实二次型
+\[
+f(x_1,x_2,\cdots,x_n)=y_1^2+\cdots+y_k^2-y_{k+1}^2-\cdots-y_{k+s}^2,
+\]
+其中 $y_i=a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n\,(1\le i\le k+s)$，求证：$f$ 的正惯性指数 $p\le k$，负惯性指数 $q\le s$。
+
+证明\enspace 假设经过可逆线性变换 $\symbfit{x}=\symbfit{C}\symbfit{z}$ 后 $f$ 变为规范标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=z_1^2+\cdots+z_p^2-z_{p+1}^2-\cdots-z_{p+q}^2.
+\]
+于是有
+\begin{equation}\label{eq:8.3}
+y_1^2+\cdots+y_k^2-y_{k+1}^2-\cdots-y_{k+s}^2
+=z_1^2+\cdots+z_p^2-z_{p+1}^2-\cdots-z_{p+q}^2.
+\end{equation}
+若 $p>k$，作线性方程组
+\[
+\begin{cases}
+y_i=0\ (1\le i\le k),\\
+z_j=0\ (p+1\le j\le n),
+\end{cases}
+\]
+这是一个未知数个数（以 $x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n$ 为未知数）超过方程式个数（$n-(p-k)$）的齐次线性方程组，故必有非零解 $\symbfit{x}=\symbfit{\alpha}$。将 $\symbfit{x}=\symbfit{\alpha}$ 代入 (8.3) 式，其左边小于等于零，而其右边大于等于零，于是只能等于零。又从 $z_1^2+\cdots+z_p^2=0$ 推出 $z_1=\cdots=z_p=0$，这表明 $\symbfit{\alpha}=\symbfit{C}\symbfit{z}=\mathbf{0}$，这与 $\symbfit{\alpha}$ 非零相矛盾，因此 $p\le k$。同理可证 $q\le s$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.38}{ex:8.38} 设 $\symbfit{A}$ 为 $m$ 阶实对称矩阵，$\symbfit{C}$ 为 $m\times n$ 实矩阵，证明：$\symbfit{C}'\symbfit{A}\symbfit{C}$ 的正惯性指数小于等于 $\symbfit{A}$ 的正惯性指数；$\symbfit{C}'\symbfit{A}\symbfit{C}$ 的负惯性指数小于等于 $\symbfit{A}$ 的负惯性指数。
+
+% 源 PDF 第 466 页；原印第 456 页（§8.6 标题前）
+证明\enspace 由于正负惯性指数是合同不变量，故不妨假设 $\symbfit{A}=\operatorname{diag}\{\symbfit{I}_k,\allowbreak{}-\symbfit{I}_s,\allowbreak{}\symbfit{O}\}$ 是合同标准型，其中 $k,\allowbreak{}s$ 分别是 $\symbfit{A}$ 的正负惯性指数。设 $\symbfit{x}=(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)'$，$f(\symbfit{x})=\symbfit{x}'\symbfit{C}'\symbfit{A}\symbfit{C}\symbfit{x}$ 是相伴于 $\symbfit{C}'\symbfit{A}\symbfit{C}$ 的二次型，$\symbfit{C}=(a_{ij})_{m\times n}$，$\symbfit{y}=(y_1,\allowbreak{}y_2,\allowbreak{}\cdots,\allowbreak{}y_m)'=\symbfit{C}\symbfit{x}$，即 $y_i=a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n\,(1\le i\le m)$，则
+\[
+f(\symbfit{x})=(\symbfit{C}\symbfit{x})'\symbfit{A}(\symbfit{C}\symbfit{x})=\symbfit{y}'\symbfit{A}\symbfit{y}
+=y_1^2+\cdots+y_k^2-y_{k+1}^2-\cdots-y_{k+s}^2.
+\]
+由\hyperref[ex:8.37]{例 8.37} 可知，$f(\symbfit{x})$ 的正惯性指数 $p\le k$，负惯性指数 $q\le s$，结论得证。$\mdlgwhtsquare$
+
+\BookEntry{例 8.39}{ex:8.39} 设 $\symbfit{A},\symbfit{B}$ 为 $n$ 阶实对称矩阵，并用 $p(\symbfit{A}),q(\symbfit{A})$ 分别表示 $\symbfit{A}$ 的正负惯性指数。求证：$p(\symbfit{A}+\symbfit{B})\le p(\symbfit{A})+p(\symbfit{B})$，$q(\symbfit{A}+\symbfit{B})\le q(\symbfit{A})+q(\symbfit{B})$。
+
+证明\enspace 考虑如下分块矩阵的乘积：
+\[
+\begin{pmatrix}\symbfit{I}_n&\symbfit{I}_n\end{pmatrix}
+\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_n\\\symbfit{I}_n\end{pmatrix}=\symbfit{A}+\symbfit{B},
+\]
+由\hyperref[ex:8.6]{例 8.6} 和\hyperref[ex:8.38]{例 8.38} 可得 $p(\symbfit{A}+\symbfit{B})\le p\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=p(\symbfit{A})+p(\symbfit{B})$，
+$q(\symbfit{A}+\symbfit{B})\le q\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}=q(\symbfit{A})+q(\symbfit{B})$。$\mdlgwhtsquare$

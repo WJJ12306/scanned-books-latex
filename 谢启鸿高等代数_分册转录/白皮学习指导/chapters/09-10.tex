@@ -1,0 +1,229 @@
+% PDF 第 564 页，原印第 554 页。
+\section{复正规算子与复正规矩阵}
+
+酉空间 \(V\) 上的线性变换 \(\varphi\) 是正规算子的充要条件是存在 \(V\) 的一组标准正交基，使得 \(\varphi\) 在这组基下的表示矩阵为对角矩阵。酉变换、Hermite 变换以及斜 Hermite 变换都是正规算子的常见例子。本节将给出酉空间 \(V\) 上的线性变换 \(\varphi\) 是正规算子的其他几个充要条件，以及复正规矩阵的一些性质等。
+
+\BookEntry{例 9.91}{ex:9.91}设 \(\varphi\) 是 \(n\) 维酉空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是对 \(V\) 中任意的向量 \(\symbfit{\alpha}\)，都有 \(\|\varphi(\symbfit{\alpha})\|=\|\varphi^*(\symbfit{\alpha})\|\)。
+
+证法 1\enspace 必要性由\hyperref[ex:9.28]{例 9.28} 给出，现证充分性。我们只要证明对任意的 \(\symbfit{u},\allowbreak \symbfit{v}\in V\)，都有 \((\varphi(\symbfit{u}),\varphi(\symbfit{v}))=(\varphi^*(\symbfit{u}),\varphi^*(\symbfit{v}))\)。事实上，由上述等式可知 \((\symbfit{u},\varphi^*\varphi(\symbfit{v}))=(\symbfit{u},\varphi\varphi^*(\symbfit{v}))\) 成立，由此即可推出 \(\varphi\varphi^*=\varphi^*\varphi\)。我们可以仿照教材 [1] 中证明保持范数的线性变换一定保持内积的方法进行讨论。注意到在酉空间 \(V\) 中，内积可用范数来表示，即对任意的 \(\symbfit{u},\allowbreak \symbfit{v}\in V\)，
+\[
+ (\symbfit{u},\symbfit{v})=\frac14\|\symbfit{u}+\symbfit{v}\|^2-\frac14\|\symbfit{u}-\symbfit{v}\|^2
+ +\frac{\mathrm i}4\|\symbfit{u}+\mathrm i\symbfit{v}\|^2-\frac{\mathrm i}4\|\symbfit{u}-\mathrm i\symbfit{v}\|^2,
+\]
+故由 \(\varphi,\varphi^*\) 的线性可得
+\begin{align*}
+ (\varphi(\symbfit{u}),\varphi(\symbfit{v}))
+ &=\tfrac14\|\varphi(\symbfit{u}+\symbfit{v})\|^2-\tfrac14\|\varphi(\symbfit{u}-\symbfit{v})\|^2
+ +\tfrac{\mathrm i}4\|\varphi(\symbfit{u}+\mathrm i\symbfit{v})\|^2-\tfrac{\mathrm i}4\|\varphi(\symbfit{u}-\mathrm i\symbfit{v})\|^2\\
+ &=\tfrac14\|\varphi^*(\symbfit{u}+\symbfit{v})\|^2-\tfrac14\|\varphi^*(\symbfit{u}-\symbfit{v})\|^2
+ +\tfrac{\mathrm i}4\|\varphi^*(\symbfit{u}+\mathrm i\symbfit{v})\|^2-\tfrac{\mathrm i}4\|\varphi^*(\symbfit{u}-\mathrm i\symbfit{v})\|^2\\
+ &=(\varphi^*(\symbfit{u}),\varphi^*(\symbfit{v})).
+\end{align*}
+
+证法 2\enspace 考虑线性算子 \(\varphi\varphi^*-\varphi^*\varphi\)，这是一个自伴随算子，因此存在 \(V\) 的一组标准正交基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\)，使得 \(\varphi\varphi^*-\varphi^*\varphi\) 在这组基下的表示矩阵是对角矩阵 \(\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，即有 \((\varphi\varphi^*-\varphi^*\varphi)(\symbfit{e}_i)=\lambda_i \symbfit{e}_i\,(1\le i\le n)\)。于是
+\[
+ \lambda_i(\symbfit{e}_i,\symbfit{e}_i)=(\lambda_i \symbfit{e}_i,\symbfit{e}_i)=((\varphi\varphi^*-\varphi^*\varphi)(\symbfit{e}_i),\symbfit{e}_i)
+ =(\varphi^*(\symbfit{e}_i),\varphi^*(\symbfit{e}_i))-(\varphi(\symbfit{e}_i),\varphi(\symbfit{e}_i))=0,
+\]
+从而 \(\lambda_i=0\,(1\le i\le n)\)，因此 \(\varphi\varphi^*=\varphi^*\varphi\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.92}{ex:9.92}设 \(\varphi\) 是 \(n\) 维酉空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是若 \(\symbfit{v}\) 是 \(\varphi\) 属于特征值 \(\lambda\) 的特征向量，则 \(\symbfit{v}\) 也是 \(\varphi^*\) 属于特征值 \(\bar\lambda\) 的特征向量。
+
+证法 1\enspace 必要性就是\hyperref[ex:9.28]{例 9.28}，现证充分性。对维数 \(n\) 进行归纳，当 \(n=1\) 时结论显然成立，假设对 \(n-1\) 维酉空间结论成立。设 \(\symbfit{v}\) 是 \(\varphi\) 的属于特征值 \(\lambda\) 的特征%
+% PDF 第 565 页，原印第 555 页。
+向量，即 \(\varphi(\symbfit{v})=\lambda \symbfit{v}\)，由条件可知，\(\varphi^*(\symbfit{v})=\bar\lambda \symbfit{v}\)。记 \(U=L(\symbfit{v})^\perp\)，则 \(\dim U=n-1\)，由\hyperref[ex:9.26]{例 9.26} 可知 \(U\) 是 \(\varphi\) 及 \(\varphi^*\) 的不变子空间。将 \(\varphi\) 和 \(\varphi^*\) 限制在 \(U\) 上，容易验证 \(\varphi^*|_U=(\varphi|_U)^*\)，故由归纳假设可知，\(\varphi|_U\) 是 \(U\) 上的正规算子，即 \(\varphi|_U\varphi^*|_U=\varphi^*|_U\varphi|_U\)。显然 \(\varphi\varphi^*(\symbfit{v})=\varphi^*\varphi(\symbfit{v})\)，因此 \(\varphi\varphi^*=\varphi^*\varphi\) 成立，即 \(\varphi\) 是 \(V\) 上的正规算子。
+
+证法 2\enspace 由 Schur 定理可知，存在 \(V\) 的一组标准正交基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\)，使得 \(\varphi\) 在这组基下的表示矩阵是上三角矩阵 \(\symbfit{A}=(a_{ij})\)，于是 \(\varphi^*\) 在同一组基下的表示矩阵为 \(\bar{\symbfit{A}}'\)。注意到
+\[
+ \varphi(\symbfit{e}_1)=a_{11}\symbfit{e}_1,\quad
+ \varphi^*(\symbfit{e}_1)=\overline{a_{11}}\symbfit{e}_1+\overline{a_{12}}\symbfit{e}_2+\dots+\overline{a_{1n}}\symbfit{e}_n,
+\]
+但由条件可知 \(\varphi^*(\symbfit{e}_1)=\overline{a_{11}}\symbfit{e}_1\)，因此 \(a_{12}=\dots=a_{1n}=0\)。同理不断地讨论下去，可得 \(a_{ij}=0\,(1\le i<j\le n)\)，于是 \(\symbfit{A}\) 是对角矩阵。因此 \(\varphi\) 在一组标准正交基下的表示矩阵是对角矩阵，从而 \(\varphi\) 是正规算子。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 在教材 [1] 中，我们采用了如下证法：\(\varphi\varphi^*=\varphi^*\varphi\Rightarrow\) \hyperref[ex:9.91]{例 9.91} 的充分条件 \(\Rightarrow\) 例 9.92 的充分条件 \(\Rightarrow\) \(\varphi\) 在一组标准正交基下的表示矩阵是对角矩阵 \(\Rightarrow\) \(\varphi\varphi^*=\varphi^*\varphi\)。因此在这个意义下，\hyperref[ex:9.91]{例 9.91} 和例 9.92 其实是自然的推论。
+
+\BookEntry{例 9.93}{ex:9.93}设 \(\varphi\) 是 \(n\) 维酉空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是对 \(\varphi\) 的任一特征值 \(\lambda_0\)，都有 \(V=\operatorname{Ker}(\varphi-\lambda_0 I_V)\perp\operatorname{Im}(\varphi-\lambda_0 I_V)\)。
+
+证明\enspace 设 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_k\) 是 \(\varphi\) 的全体不同特征值，\(V_1,\allowbreak V_2,\allowbreak \dots,\allowbreak V_k\) 是对应的特征子空间。先证必要性。若 \(\varphi\) 是正规算子，则 \(V=V_1\perp V_2\perp\dots\perp V_k\)。容易验证 \(\operatorname{Ker}(\varphi-\lambda_i I_V)=V_i\)，\(\operatorname{Im}(\varphi-\lambda_i I_V)=V_1\perp\dots\perp V_{i-1}\perp V_{i+1}\perp\dots\perp V_k\)，于是 \(V=\operatorname{Ker}(\varphi-\lambda_i I_V)\perp\operatorname{Im}(\varphi-\lambda_i I_V)\,(1\le i\le k)\)。
+
+再证充分性。由条件可知，对 \(\varphi\) 的任一特征值 \(\lambda_0\)，都有 \(\operatorname{Ker}(\varphi-\lambda_0 I_V)\cap\operatorname{Im}(\varphi-\lambda_0 I_V)=0\)，故由\hyperref[ex:7.40]{例 7.40} 可知 \(\varphi\) 可对角化，于是 \(V=V_1\oplus V_2\oplus\dots\oplus V_k\)。对任意的 \(1\le i\ne j\le k\)，\(V_i=\operatorname{Ker}(\varphi-\lambda_i I_V)\)，\(V_j\subseteq\operatorname{Im}(\varphi-\lambda_i I_V)\)，于是 \(V_i\perp V_j\)，从而 \(V=V_1\perp V_2\perp\dots\perp V_k\)，因此 \(\varphi\) 是正规算子。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+利用复正规算子的谱分解，我们还可以证明下面 3 个充要条件。
+
+\BookEntry{例 9.94}{ex:9.94}设 \(\varphi\) 是 \(n\) 维酉空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是 \(\varphi=\varphi_1+\mathrm i\varphi_2\)，其中 \(\varphi_1\) 和 \(\varphi_2\) 是自伴随算子且 \(\varphi_1\varphi_2=\varphi_2\varphi_1\)。
+
+证明\enspace 先证充分性。由条件可知，\(\varphi\varphi^*=(\varphi_1+\mathrm i\varphi_2)(\varphi_1-\mathrm i\varphi_2)=\varphi_1^2+\varphi_2^2=\varphi^*\varphi\)。再证必要性。令
+\[
+ \varphi_1=\frac12(\varphi+\varphi^*),\quad
+ \varphi_2=\frac1{2\mathrm i}(\varphi-\varphi^*),
+\]
+
+% PDF 第 566 页，原印第 556 页。
+则容易验证 \(\varphi_1,\varphi_2\) 是自伴随算子且乘法可交换。上述构造用谱分解来看更加清楚，设 \(\varphi=\lambda_1 \symbfit{E}_1+\lambda_2 \symbfit{E}_2+\dots+\lambda_k \symbfit{E}_k\)，其中 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_k\) 是 \(\varphi\) 的全体不同特征值，\(\symbfit{E}_i\) 是从 \(V\) 到 \(\lambda_i\) 的特征子空间 \(V_i\) 的正交投影。设 \(\lambda_i=a_i+\mathrm ib_i\)，其中 \(a_i,\allowbreak b_i\) 是实数，令
+\[
+ \varphi_1=a_1 \symbfit{E}_1+a_2 \symbfit{E}_2+\dots+a_k \symbfit{E}_k,\quad
+ \varphi_2=b_1 \symbfit{E}_1+b_2 \symbfit{E}_2+\dots+b_k \symbfit{E}_k,
+\]
+则容易验证 \(\varphi=\varphi_1+\mathrm i\varphi_2\)，\(\varphi_1,\varphi_2\) 是自伴随算子且 \(\varphi_1\varphi_2=\varphi_2\varphi_1\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.95}{ex:9.95}设 \(\varphi\) 是 \(n\) 维酉空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是存在某个复系数多项式 \(f(x)\)，使得 \(\varphi^*=f(\varphi)\)。
+
+证明\enspace 先证充分性。若 \(\varphi^*=f(\varphi)\)，显然有 \(\varphi\varphi^*=\varphi^*\varphi\)，因此 \(\varphi\) 是正规算子。
+
+再证必要性。设 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_k\) 是 \(\varphi\) 的全体不同特征值，由谱分解定理，有
+\[
+ \varphi=\lambda_1 \symbfit{E}_1+\lambda_2 \symbfit{E}_2+\dots+\lambda_k \symbfit{E}_k.
+\]
+因为 \(\symbfit{E}_i^*=\symbfit{E}_i\)，所以
+\[
+ \varphi^*=\overline{\lambda_1}\symbfit{E}_1+\overline{\lambda_2}\symbfit{E}_2+\dots+\overline{\lambda_k}\symbfit{E}_k.
+\]
+注意到 \(\symbfit{E}_i^2=\symbfit{E}_i\)，\(\symbfit{E}_i\symbfit{E}_j=0\,(i\ne j)\)，故对任意的正整数 \(m\)，有
+\[
+ \varphi^m=\lambda_1^m \symbfit{E}_1+\lambda_2^m \symbfit{E}_2+\dots+\lambda_k^m \symbfit{E}_k.
+\]
+进一步，对任意的多项式 \(f(x)=a_0+a_1 x+\dots+a_m x^m\)，有
+\begin{align*}
+ f(\varphi)&=a_0 \symbfit{I}+a_1\varphi+\dots+a_m\varphi^m\\
+ &=a_0\Bigl(\sum_{i=1}^k \symbfit{E}_i\Bigr)+a_1\Bigl(\sum_{i=1}^k\lambda_i \symbfit{E}_i\Bigr)+\dots+a_m\Bigl(\sum_{i=1}^k\lambda_i^m \symbfit{E}_i\Bigr)\\
+ &=\sum_{i=1}^k f(\lambda_i)\symbfit{E}_i.
+\end{align*}
+令 \(f_j(x)=\prod_{i\ne j}\frac{x-\lambda_i}{\lambda_j-\lambda_i}\)，则 \(f_j(\lambda_j)=1\)，\(f_j(\lambda_i)=0\,(i\ne j)\)，由此即得
+\[
+ f_j(\varphi)=\sum_{i=1}^k f_j(\lambda_i)\symbfit{E}_i=\symbfit{E}_j.
+\]
+再令 \(f(x)=\sum_{j=1}^k\overline{\lambda_j}f_j(x)\)，则有
+\[
+ f(\varphi)=\sum_{j=1}^k\overline{\lambda_j}f_j(\varphi)
+ =\sum_{j=1}^k\overline{\lambda_j}\symbfit{E}_j=\varphi^*.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 9.96}{ex:9.96}设 \(\varphi\) 是 \(n\) 维酉空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是 \(\varphi=\omega\psi\)，其中 \(\omega\) 为酉算子，\(\psi\) 是半正定自伴随算子，且 \(\omega\) 与 \(\psi\) 乘法可交换。
+
+% PDF 第 567 页，原印第 557 页。
+证明\enspace 先证充分性。若 \(\varphi=\omega\psi\)，则 \(\varphi^*=\psi^*\omega^*=\psi\omega^{-1}\)，故由 \(\omega\psi=\psi\omega\) 可得 \(\varphi\varphi^*=\omega\psi^2\omega^{-1}=\psi^2=\varphi^*\varphi\)，因此 \(\varphi\) 是正规算子。
+
+再证必要性。设 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_k\) 是 \(\varphi\) 的全体不同特征值，由谱分解定理，有
+\[
+ \varphi=\lambda_1 \symbfit{E}_1+\lambda_2 \symbfit{E}_2+\dots+\lambda_k \symbfit{E}_k.
+\]
+若 \(\lambda_i\ne0\)，令 \(r_i=|\lambda_i|\)，\(s_i=\frac{\lambda_i}{|\lambda_i|}\)；若 \(\lambda_i=0\)，令 \(r_i=0\)，\(s_i=1\) 或 \(-1\)。再令
+\[
+ \omega=s_1 \symbfit{E}_1+s_2 \symbfit{E}_2+\dots+s_k \symbfit{E}_k,\quad
+ \psi=r_1 \symbfit{E}_1+r_2 \symbfit{E}_2+\dots+r_k \symbfit{E}_k,
+\]
+则容易验证 \(\omega\) 为酉算子，\(\psi\) 是半正定自伴随算子，且 \(\omega\) 与 \(\psi\) 乘法可交换。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.97}{ex:9.97}设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶复矩阵，\(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\) 是其特征值，求证：
+\[
+ \sum_{i=1}^n|\lambda_i|^2\le\sum_{i,j=1}^n|a_{ij}|^2,
+\]
+且等号成立的充要条件是 \(\symbfit{A}\) 为正规矩阵。
+
+证明\enspace 由 Schur 定理可知，存在酉矩阵 \(\symbfit{U}\)，使得
+\[
+ \bar{\symbfit{U}}'\symbfit{A}\symbfit{U}=\symbfit{B}=\begin{pmatrix}
+ \lambda_1&b_{12}&\dots&b_{1n}\\
+ 0&\lambda_2&\dots&b_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ 0&0&\dots&\lambda_n
+ \end{pmatrix}
+\]
+为上三角矩阵，于是
+\[
+ \symbfit{B}\bar{\symbfit{B}}'=\begin{pmatrix}
+ \lambda_1&b_{12}&\dots&b_{1n}\\
+ 0&\lambda_2&\dots&b_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ 0&0&\dots&\lambda_n
+ \end{pmatrix}
+ \begin{pmatrix}
+ \overline{\lambda_1}&0&\dots&0\\
+ \overline{b_{12}}&\overline{\lambda_2}&\dots&0\\
+ \vdots&\vdots&&\vdots\\
+ \overline{b_{1n}}&\overline{b_{2n}}&\dots&\overline{\lambda_n}
+ \end{pmatrix},
+\]
+经计算可得
+\[
+ \operatorname{tr}(\symbfit{B}\bar{\symbfit{B}}')=\sum_{i=1}^n|\lambda_i|^2+\sum_{1\le i<j\le n}|b_{ij}|^2.
+\]
+另一方面，由迹的交换性可得
+\[
+ \operatorname{tr}(\symbfit{B}\bar{\symbfit{B}}')=\operatorname{tr}(\bar{\symbfit{U}}'\symbfit{A}\bar{\symbfit{A}}'\symbfit{U})
+ =\operatorname{tr}(\symbfit{A}\bar{\symbfit{A}}')=\sum_{i,j=1}^n|a_{ij}|^2,
+\]
+
+% PDF 第 568 页，原印第 558 页。
+\WhiteErrataSource{568}%
+再由上述两个等式可得
+\begin{equation}\label{eq:9.13}
+ \sum_{i=1}^n|\lambda_i|^2+\sum_{1\le i<j\le n}|b_{ij}|^2=\sum_{i,j=1}^n|a_{ij}|^2.
+\end{equation}
+由 \eqref{eq:9.13} 式即得要证的不等式，且等号成立当且仅当 \(b_{ij}=0\,(1\le i<j\le n)\)，这也当且仅当 \(\symbfit{A}\) 酉相似于对角矩阵 \(\symbfit{B}\)，从而当且仅当 \(\symbfit{A}\) 是正规矩阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+下面我们来看例 9.97 的 3 个应用。
+
+\BookEntry{例 9.98}{ex:9.98}设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶复矩阵，\(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\) 是其特征值，求证：
+\[
+ \sum_{i=1}^n|\lambda_i|^2=\inf_{\det \symbfit{X}\ne0}\|\symbfit{X}^{-1}\symbfit{A}\symbfit{X}\|_{\mathrm F}^2,
+\]
+其中 \(\|\cdot\|_{\mathrm F}\) 表示由复矩阵的 Frobenius 内积诱导的范数。
+
+证明\enspace 注意到对任意的可逆矩阵 \(\symbfit{X}\)，矩阵 \(\symbfit{X}^{-1}\symbfit{A}\symbfit{X}\) 的特征值仍为 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\)，故由\hyperref[ex:9.97]{例 9.97} 可得
+\begin{equation}\label{eq:9.14}
+ \|\symbfit{X}^{-1}\symbfit{A}\symbfit{X}\|_{\mathrm F}^2\ge\sum_{i=1}^n|\lambda_i|^2.
+\end{equation}
+另一方面，设 \(P\) 为可逆矩阵，使得
+\[
+ P^{-1}\symbfit{A}P=\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\mu_1),\symbfit{J}_{r_2}(\mu_2),\dots,\symbfit{J}_{r_k}(\mu_k)\}
+\]
+为 Jordan 标准型，其中 \(\mu_i\) 是第 \(i\) 个块的特征值。对任意的 \(\varepsilon>0\)，记 \(\symbfit{J}_{r_i}(\mu_i,\varepsilon)\) 为 \(r_i\) 阶上三角矩阵，其主对角元全为 \(\mu_i\)，上次对角元全为 \(\varepsilon\)，其余元素全为零。显然，\(\symbfit{J}_{r_i}(\mu_i,\varepsilon)\) 的特征值全为 \(\mu_i\)，其几何重数为 \(1\)，于是 \(\symbfit{J}_{r_i}(\mu_i,\varepsilon)\) 相似于 \(\symbfit{J}_{r_i}(\mu_i)\,(1\le i\le k)\)。记 \(\symbfit{J}(\varepsilon)=\operatorname{diag}\{\symbfit{J}_{r_1}(\mu_1,\varepsilon),\allowbreak \symbfit{J}_{r_2}(\mu_2,\varepsilon),\allowbreak \dots,\allowbreak \symbfit{J}_{r_k}(\mu_k,\varepsilon)\}\)，则对任意的 \(\varepsilon>0\)，\(\symbfit{J}(\varepsilon)\) 相似于 \(\symbfit{J}\)，从而也相似于 \(\symbfit{A}\)，因此
+\begin{equation}\label{eq:9.15}
+ \inf_{\det \symbfit{X}\ne0}\|\symbfit{X}^{-1}\symbfit{A}\symbfit{X}\|_{\mathrm F}^2\le\|\symbfit{J}(\varepsilon)\|_{\mathrm F}^2
+ \le\sum_{i=1}^n|\lambda_i|^2+(n-1)\varepsilon^2.
+\end{equation}
+最后由 \eqref{eq:9.14} 式和 \eqref{eq:9.15} 式即得结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.99}{ex:9.99}设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶实矩阵，其特征值 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\) 都是实数，求证：
+\[
+ \sum_{i=1}^n\lambda_i^2\le\sum_{i,j=1}^n a_{ij}^2,
+\]
+且等号成立的充要条件是 \(\symbfit{A}\) 为对称矩阵。
+
+% PDF 第 569 页，原印第 559 页。
+证法 1\enspace 由\hyperref[ex:9.97]{例 9.97} 即得不等式，且等号成立当且仅当 \(\symbfit{A}\) 是实正规矩阵。又 \(\symbfit{A}\) 的特征值全为实数，故由\hyperref[ex:9.90]{例 9.90} 可知，\(\symbfit{A}\) 正交相似于对角矩阵，从而为实对称矩阵。
+
+证法 2\enspace 由\hyperref[ex:9.88]{例 9.88} 以及完全类似于\hyperref[ex:9.97]{例 9.97} 的讨论可得不等式，且等号成立当且仅当 \(\symbfit{A}\) 正交相似于对角矩阵，从而为实对称矩阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.100}{ex:9.100}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 和 \(\symbfit{A}\symbfit{B}\) 都是 \(n\) 阶复正规矩阵，求证：\(\symbfit{B}\symbfit{A}\) 也是复正规矩阵。
+
+证明\enspace 设 \(\symbfit{A}\symbfit{B}\) 的特征值为 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\)，则由\hyperref[ex:9.97]{例 9.97} 可得
+\[
+ \operatorname{tr}\bigl((\symbfit{A}\symbfit{B})(\overline{\symbfit{A}\symbfit{B}})'\bigr)=|\lambda_1|^2+|\lambda_2|^2+\dots+|\lambda_n|^2.
+\]
+由迹的交换性可得
+\begin{align*}
+ \operatorname{tr}\bigl((\symbfit{A}\symbfit{B})(\overline{\symbfit{A}\symbfit{B}})'\bigr)
+ &=\operatorname{tr}(\symbfit{A}\symbfit{B}\bar{\symbfit{B}}'\bar{\symbfit{A}}')=\operatorname{tr}(\symbfit{B}\bar{\symbfit{B}}'\bar{\symbfit{A}}'\symbfit{A}),\\
+ \operatorname{tr}\bigl((\symbfit{B}\symbfit{A})(\overline{\symbfit{B}\symbfit{A}})'\bigr)
+ &=\operatorname{tr}(\symbfit{B}\symbfit{A}\bar{\symbfit{A}}'\bar{\symbfit{B}}')=\operatorname{tr}(\bar{\symbfit{B}}'\symbfit{B}\symbfit{A}\bar{\symbfit{A}}').
+\end{align*}
+再由 \(\symbfit{A},\allowbreak \symbfit{B}\) 是正规矩阵可得 \(\symbfit{A}\bar{\symbfit{A}}'=\bar{\symbfit{A}}'\symbfit{A}\)，\(\symbfit{B}\bar{\symbfit{B}}'=\bar{\symbfit{B}}'\symbfit{B}\)，由此即得
+\[
+ \operatorname{tr}\bigl((\symbfit{B}\symbfit{A})(\overline{\symbfit{B}\symbfit{A}})'\bigr)=|\lambda_1|^2+|\lambda_2|^2+\dots+|\lambda_n|^2.
+\]
+注意到 \(\symbfit{B}\symbfit{A}\) 和 \(\symbfit{A}\symbfit{B}\) 具有相同的特征值，故由\hyperref[ex:9.97]{例 9.97} 可知，\(\symbfit{B}\symbfit{A}\) 也是正规矩阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.101}{ex:9.101}设 \(\symbfit{A}\) 是 \(n\) 阶斜 Hermite 矩阵，即 \(\bar{\symbfit{A}}'=-\symbfit{A}\)。证明：\(\symbfit{A}\) 必酉相似于对角矩阵 \(\operatorname{diag}\{c_1,\allowbreak c_2,\allowbreak \dots,\allowbreak c_n\}\)，其中 \(c_i\) 是零或纯虚数。
+
+证明\enspace 注意到斜 Hermite 矩阵 \(\symbfit{A}\) 满足 \(\symbfit{A}\bar{\symbfit{A}}'=-\symbfit{A}^2=\bar{\symbfit{A}}'\symbfit{A}\)，故 \(\symbfit{A}\) 为正规矩阵，因此存在酉矩阵 \(\symbfit{U}\)，使得 \(\bar{\symbfit{U}}'\symbfit{A}\symbfit{U}=\operatorname{diag}\{c_1,\allowbreak c_2,\allowbreak \dots,\allowbreak c_n\}\)。因为 \((\overline{\bar{\symbfit{U}}'\symbfit{A}\symbfit{U}})'=\bar{\symbfit{U}}'\bar{\symbfit{A}}'\symbfit{U}=-\bar{\symbfit{U}}'\symbfit{A}\symbfit{U}\)，故对角矩阵 \(\operatorname{diag}\{c_1,\allowbreak c_2,\allowbreak \dots,\allowbreak c_n\}\) 也是斜 Hermite 矩阵，从而每个 \(c_i\) 都满足 \(\overline{c_i}=-c_i\)，即 \(c_i\) 是零或纯虚数。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.102}{ex:9.102}设 \(S=\{n\text{ 阶斜 Hermite 矩阵 }\symbfit{A}\}\)，\(T=\{\symbfit{I}_n+\symbfit{B}\text{ 可逆的 }n\text{ 阶酉矩阵 }\symbfit{B}\}\)。映射 \(\varphi:S\to T\) 定义为 \(\varphi(\symbfit{A})=(\symbfit{I}_n-\symbfit{A})(\symbfit{I}_n+\symbfit{A})^{-1}\)，映射 \(\psi:T\to S\) 定义为 \(\psi(\symbfit{B})=(\symbfit{I}_n-\symbfit{B})(\symbfit{I}_n+\symbfit{B})^{-1}\)。求证：\(\psi\varphi=I_S\)，\(\varphi\psi=I_T\)，即 \(\varphi,\psi\) 实现了集合 \(S,\allowbreak T\) 之间的一一对应。
+
+证明\enspace 由\hyperref[ex:9.101]{例 9.101} 可知斜 Hermite 矩阵 \(\symbfit{A}\) 的特征值都是零或纯虚数，于是 \(\symbfit{I}_n+\symbfit{A}\) 是可逆矩阵。再由矩阵运算不难验证 \(\varphi(\symbfit{A})\in T\)，因此 \(\varphi\) 的定义是有意义的。同理由矩阵运算不难验证 \(\psi(\symbfit{B})\in S\)，因此 \(\psi\) 的定义也是有意义的。\(\psi\varphi=I_S\) 和 \(\varphi\psi=I_T\) 都可以通过矩阵运算得到验证，具体的细节留给读者完成。
+
+% PDF 第 570 页，原印第 560 页，至 §9.11 节题前。
+设 \(C=\{z\in\mathbb C\mid |z|=1,\allowbreak z\ne-1\}\) 是复平面上的单位圆挖去 \((-1,0)\) 点，\(I=\{y\mathrm i\mid y\in\mathbb R\}\) 是复平面上的虚轴，容易验证 \(f(z)=\frac{1-z}{1+z}\) 不仅是 \(I\to C\) 的连续映射，还是 \(C\to I\) 的连续映射，并且由 \(f\circ f(z)=z\) 可知，\(f:I\to C\) 是一个连续双射（称为同胚）。下面我们通过酉相似标准型和上述 \(f\) 来描述本题中的一一对应。
+
+对任一 \(\symbfit{A}\in S\)，由\hyperref[ex:9.101]{例 9.101} 可知，存在酉矩阵 \(\symbfit{U}\)，使得 \(\bar{\symbfit{U}}'\symbfit{A}\symbfit{U}=\symbfit{\Lambda}_{A}=\operatorname{diag}\{c_1,\allowbreak c_2,\allowbreak \dots,\allowbreak c_n\}\)，其中 \(c_i\in I\)。因此 \(\bar{\symbfit{U}}'\varphi(\symbfit{A})\symbfit{U}=\varphi(\symbfit{\Lambda}_{A})=\operatorname{diag}\{f(c_1),\allowbreak f(c_2),\allowbreak \dots,\allowbreak f(c_n)\}\)，其中 \(f(c_i)\in C\)，从而 \(\varphi(\symbfit{A})\in T\)。再对任一 \(\symbfit{B}\in T\)，由 \S\S~9.1.5 推论 8 可知，存在酉矩阵 \(\symbfit{V}\)，使得 \(\bar{\symbfit{V}}'\symbfit{B}\symbfit{V}=\symbfit{\Lambda}_{B}=\operatorname{diag}\{d_1,\allowbreak d_2,\allowbreak \dots,\allowbreak d_n\}\)，其中 \(d_i\in C\)。因此 \(\bar{\symbfit{V}}'\psi(\symbfit{B})\symbfit{V}=\psi(\symbfit{\Lambda}_{B})=\operatorname{diag}\{f(d_1),\allowbreak f(d_2),\allowbreak \dots,\allowbreak f(d_n)\}\)，其中 \(f(d_i)\in I\)，从而 \(\psi(\symbfit{B})\in S\)。最后由 \(f:I\to C\) 是一个双射可知，\(\varphi:S\to T\) 和 \(\psi:T\to S\) 互为逆映射。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)

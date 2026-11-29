@@ -1,0 +1,138 @@
+\BookStarSection{特征值的估计}\label{sec:green:6.4}
+\SourcePage{304-64}{288}
+在许多实际问题及理论问题中，常常需要对矩阵的特征值做出估计。比如，特征值是否在单位圆内？特征值的实部是否小于零？我们将在这一节中介绍两个常用的定理。
+
+一般来说，矩阵的特征值是一些复数。复数值的估计常常用复平面上的圆来给定范围。复平面上以 $z_0$ 为圆心、$r$ 为半径的圆常用 $|z-z_0|=r$ 来表示。该圆内部（包括圆周）用 $|z-z_0|\le r$ 来表示，该圆的外部用 $|z-z_0|>r$ 来表示。
+
+现设 $A=(a_{ij})_{n\times n}$ 是一个 $n$ 阶方阵，$A$ 的特征多项式为
+\[
+ f(\lambda)=|\lambda I_n-A|.
+\]
+令
+\[
+ R_i=\sum_{\substack{j=1,\,j\ne i}}^n |a_{ij}|
+ =|a_{i1}|+\cdots+|a_{i,i-1}|+|a_{i,i+1}|+\cdots+|a_{in}|,
+\]
+即 $R_i$ 为 $A$ 的第 $i$ 行元素去掉 $a_{ii}$ 后的模长之和。我们有下列“圆盘定理”（又称 Gerschgorin（戈尔斯哥利）圆盘第一定理）。
+
+\BookEntry{定理 6.4.1}{thm:6.4.1} 设 $A=(a_{ij})_{n\times n}$ 是 $n$ 阶复矩阵，则 $A$ 的特征值在复平面上的下列圆盘（又称戈氏圆盘）的并集中：
+\[
+ |z-a_{ii}|\le R_i,\quad i=1,2,\cdots,n.
+\]
+
+\SourcePage{305}{289}
+\BookProof 任取 $A$ 的一个特征值 $\lambda_0$，设 $\xi$ 为属于 $\lambda_0$ 的特征向量，则 $A\xi=\lambda_0\xi$。记 $\xi$ 的第 $i$ 个坐标为 $x_i$（$i=1,2,\cdots,n$），将 $A\xi=\lambda_0\xi$ 写成线性方程组：
+\[
+ \begin{cases}
+ a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=\lambda_0x_1,\\
+ a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=\lambda_0x_2,\\
+ \hfill\cdots\cdots\hfill\\
+ a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=\lambda_0x_n.
+ \end{cases}
+\]
+设 $|x_1|,|x_2|,\cdots,|x_n|$ 中 $|x_r|$ 最大，从上式可得
+\[
+ (\lambda_0-a_{rr})x_r=a_{r1}x_1+\cdots+a_{r,r-1}x_{r-1}+a_{r,r+1}x_{r+1}+\cdots+a_{rn}x_n.
+\]
+于是
+\begin{align*}
+ |\lambda_0-a_{rr}||x_r|
+ &\le |a_{r1}||x_1|+\cdots+|a_{r,r-1}||x_{r-1}|\\
+ &\qquad+|a_{r,r+1}||x_{r+1}|+\cdots+|a_{rn}||x_n|\\
+ &\le (|a_{r1}|+\cdots+|a_{r,r-1}|+|a_{r,r+1}|+\cdots+|a_{rn}|)|x_r|,
+\end{align*}
+此即
+\[
+ |\lambda_0-a_{rr}||x_r|\le R_r|x_r|.
+\]
+由于 $|x_r|>0$，故
+\[
+ |\lambda_0-a_{rr}|\le R_r.\quad\qedbook
+\]
+
+\BookEntry{例 6.4.1}{ex:6.4.1} 估计下列矩阵特征值的范围：
+\[
+ \begin{pmatrix}
+ 1&0.5&-0.2&-1\\
+ 0.3&2&-0.2&1.1\\
+ -0.5&0.1&-4&0.2\\
+ -1&-0.1&0.2&0
+ \end{pmatrix}.
+\]
+
+\BookSolution 由定理 6.4.1，写出 4 个戈氏圆盘为
+\begin{align*}
+ D_1:\quad&|z-1|\le0.5+0.2+1=1.7,\\
+ D_2:\quad&|z-2|\le0.3+0.2+1.1=1.6,\\
+ D_3:\quad&|z+4|\le0.5+0.1+0.2=0.8,\\
+ D_4:\quad&|z|\le1+0.1+0.2=1.3.
+\end{align*}
+\SourcePage{306}{290}
+若把这 4 个圆盘画在复平面上，则可看出 $D_1,D_2,D_4$ 连在一起，$D_3$ 不与其他 3 个圆盘相连。
+
+若一个戈氏圆盘与另一个相连，则称这两个圆盘内（包括圆周）的区域是连通的。若几个圆盘连在一起，比如 $D_1$ 与 $D_2$ 相连，$D_2$ 与 $D_4$ 相连，则称这些相连圆盘内的区域（包括圆周）为连通区域，这几个圆盘称为连通圆盘。
+
+在阐述戈氏圆盘第二定理之前，我们需要引用如下的结果。
+
+\BookEntry{定理 6.4.2}{thm:6.4.2} 设
+\[
+ f(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n
+\]
+是 $n$ 次首一复系数多项式，则 $f(x)$ 的 $n$ 个根 $\lambda_1,\lambda_2,\cdots,\lambda_n$ 作为整体是 $a_1,a_2,\cdots,a_n$ 的连续函数。
+
+我们先解释一下定理的含义。设 $f(x)$ 的 $n$ 个根为 $\lambda_1,\lambda_2,\cdots,\lambda_n$，它们都是 $a_1,a_2,\cdots,a_n$ 的函数。$\lambda_1,\lambda_2,\cdots,\lambda_n$ 作为整体关于 $a_1,a_2,\cdots,a_n$ 连续的意思是：对任意给定的 $\varepsilon>0$，存在 $\delta>0$，使得对满足条件 $|\widetilde a_i-a_i|<\delta$（$i=1,2,\cdots,n$）的任意多项式
+\[
+ \widetilde f(x)=x^n+\widetilde a_1x^{n-1}+\cdots+\widetilde a_{n-1}x+\widetilde a_n,
+\]
+$\widetilde f(x)$ 的 $n$ 个根存在一个排列，记为 $\widetilde\lambda_1,\widetilde\lambda_2,\cdots,\widetilde\lambda_n$，成立
+\[
+ |\widetilde\lambda_i-\lambda_i|<\varepsilon,\quad i=1,2,\cdots,n.
+\]
+
+关于定理 6.4.2 的证明，有兴趣的读者可以参考 \hyperlink{green.bib.2}{[2]}。注意定理 6.4.2 并非断言多项式的某个根是关于系数的连续函数，因此一般来说，矩阵的某个特征值也并非是关于矩阵元素的连续函数。例如，矩阵 $A(z)=\begin{pmatrix}0&z\\1&0\end{pmatrix}$，当参数 $z$ 在复平面上的单位圆内变动时，$A(z)$ 的特征值就不是关于 $z$ 的连续函数。不过当参数的变动范围是实轴上的区间时，我们有如下肯定的结论，其证明可以参考 \hyperlink{green.bib.3}{[3]}。
+
+\BookEntry{定理 6.4.3}{thm:6.4.3} 设 $D$ 是实轴上的区间，$A:D\to M_n(\mathbb C)$ 是一个取值为复矩阵的连续函数，则可将 $A(t)$ 的 $n$ 个特征值（按重数计）编号为 $\lambda_1(t),\lambda_2(t),\cdots,\lambda_n(t)$，使每个 $\lambda_j$ 都是关于 $t$ 的连续函数。
+
+\BookEntry{定理 6.4.4}{thm:6.4.4} 设矩阵 $A=(a_{ij})_{n\times n}$ 的 $n$ 个戈氏圆盘分成若干个连通区域，若其中一个连通区域含有 $k$ 个戈氏圆盘，则有且只有 $k$ 个特征值落在这个连通区域内（若两个戈氏圆盘重合，需计重数；又若特征值为重根，也计重数）。
+
+\SourcePage{307}{291}
+\BookProof 考虑下列带参数 $t$ 的矩阵：
+\[
+ A(t)=\begin{pmatrix}
+ a_{11}&ta_{12}&\cdots&ta_{1n}\\
+ ta_{21}&a_{22}&\cdots&ta_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ ta_{n1}&ta_{n2}&\cdots&a_{nn}
+ \end{pmatrix},
+\]
+显然 $A(1)=A$，而 $A(0)$ 为下列对角阵：
+\[
+ A(0)=\begin{pmatrix}a_{11}&&&\\&a_{22}&&\\&&\ddots&\\&&&a_{nn}\end{pmatrix}.
+\]
+由戈氏圆盘第一定理，矩阵 $A(t)$ 的特征值落在下列圆盘中：
+\[
+ |z-a_{ii}|\le tR_i,\quad i=1,2,\cdots,n,
+\]
+其中 $R_i$ 为 $A$ 的第 $i$ 行元素去掉 $a_{ii}$ 后的模长之和。让 $t$ 从 $0$ 变到 $1$，则 $A(t)$ 的特征值始终不会越出下列圆盘：
+\[
+ |z-a_{ii}|\le R_i,\quad i=1,2,\cdots,n.
+\]
+
+又 $A(t)$ 的特征多项式的系数是 $t$ 的多项式，故由定理 6.4.3 知 $A(t)$ 的特征值关于 $t$ 连续。若 $k$ 个圆盘组成一个连通区域，由于 $A(0)$ 的 $k$ 个特征值（即 $a_{ii}$ 中的 $k$ 个元）总在这 $k$ 个圆盘内，故 $A$ 在这 $k$ 个圆盘内至少有 $k$ 个特征值，即它们不可能跑到与这 $k$ 个圆盘不相连通的圆盘内。由于这一结论对任一圆盘连通区域都对，故由这 $k$ 个圆盘组成的连通区域内只有 $A$ 的 $k$ 个特征值。\qedbook
+
+\ExerciseHeading{6.4}
+\begin{enumerate}
+\item 估计下列矩阵的特征值范围并在复平面上画出其戈氏圆盘：
+\[
+ (1)\ \begin{pmatrix}1&-0.1&0.2\\-1.1&-1&0.4\\-0.3&0.1&0\end{pmatrix};\qquad
+ (2)\ \begin{pmatrix}-3&1&0.1&-0.5\\0.1&2&0.4&-0.1\\1&0.3&0&0\\0&-2&1&1\end{pmatrix}
+\]
+\SourcePage{308}{292}
+\item 如果 $n$ 阶实方阵 $A=(a_{ij})$ 适合条件：
+\[
+ |a_{ii}|>\sum_{\substack{j=1,\,j\ne i}}^n|a_{ij}|,\quad i=1,2,\cdots,n,
+\]
+则称 $A$ 是严格对角占优阵。求证：严格对角占优阵的特征值不等于零，从而 $A$ 必是非异阵。
+\item 设 $A$ 是主对角元素全部大于零的严格对角占优阵，求证：$A$ 的特征值的实部均为正数，从而 $|A|>0$。
+\item 如果圆盘定理中有一个连通分支由两个圆盘外切组成，证明：每个圆盘除去切点的区域不可能同时包含两个特征值。
+\end{enumerate}

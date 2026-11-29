@@ -1,0 +1,106 @@
+\SourcePage{134-sec32}{118}
+\section{行向量和列向量}
+
+读者已经学过平面直角坐标系的概念。在一个平面上，如果建立了一个直角坐标系，那么平面上任一点 \(C\) 均可以用两个有序实数 \((a,b)\) 来表示，其中 \(a\) 称为点 \(C\) 的横坐标，\(b\) 称为点 \(C\) 的纵坐标。反过来，给定两个有序实数 \((a,b)\)，必有平面上一点与之对应。这样平面上的点与有序实数对之间可建立起一个一一对应。读者还学过向量（矢量）的概念。所谓平面上的向量是指平面上的一条有向线段，其中一端称为起点，另一端称为终点。如图 \ref{fig:green:3.1} 所示，若将点 \(O\) 与点 \(C\) 连起来并用一个箭头表示这条线段的方向，则 \(\overrightarrow{OC}\) 就是一个向量，它的起点为 \(O\)，终点为 \(C\)。
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-1.6,0) -- (2.8,0) node[right] {$x$};
+\draw[->] (0,-.5) -- (0,2.2) node[above] {$y$};
+\draw[dashed] (0,1.6) node[left] {$b$} -- (1.6,1.6) -- (1.6,0) node[below] {$a$};
+\draw[->] (0,0) node[below left] {$O$} -- (1.6,1.6) node[right] {$C(a,b)$};
+\end{tikzpicture}\\
+\refstepcounter{figure}\label{fig:green:3.1}\textbf{图 \thefigure}
+\end{center}
+
+\SourcePage{135}{119}
+现在我们把平面上所有以原点 \(O\) 为起点的向量组成的集合记为 \(V\)。显然 \(V\) 与平面 \(xOy\) 上的点之间有一个一一对应：平面 \(xOy\) 上的任一点 \(C\) 对应于向量 \(\overrightarrow{OC}\)；反之，任一以 \(O\) 为起点的向量对应于平面上一点，即该向量的终点。起点为 \(O\) 而终点也为 \(O\) 的向量称为零向量，它对应于原点 \(O\)。我们刚才已经提到，平面上的点与有序实数对之间有一个一一对应关系，因此不难看出，平面上任一以原点 \(O\) 为始点的向量均可对应一个实数对，即向量 \(\overrightarrow{OC}\) 可以用点 \(C\) 的坐标 \((a,b)\) 来唯一确定。这样，我们可以用实数对来代替平面上以原点为始点的全体向量。或者更直接地，把实数对 \((a,b)\) 就定义为平面上的以原点为始点的向量。这种把向量“代数化”的方法有着明显的好处：一是可以用代数的工具来研究几何对象；二是它可以推广到更一般的情形，即所谓的 \(n\) 维向量。这种推广不仅是形式上的，而且对于数学的发展及应用起着极其重要的作用。下面我们就抛开向量的几何形象，来定义 \(n\) 维向量的概念。
+
+\BookEntry{定义 3.2.1}{def:3.2.1}设 \(\mathbb K\) 是一个数域，\(a_1,a_2,\ldots,a_n\) 是 \(\mathbb K\) 中的元素，由 \(a_1,a_2,\ldots,a_n\) 组成的有序数组 \((a_1,a_2,\ldots,a_n)\) 称为数域 \(\mathbb K\) 上的一个 \(n\) 维行向量。
+
+对这个定义，我们需要说明以下几点：
+
+第一，我们称 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\) 是 \(\mathbb K\) 上的 \(n\) 维行向量。当然也有 \(\mathbb K\) 上的 \(n\) 维列向量的概念。如果把 \(\mathbb K\) 上的 \(n\) 个数 \(a_1,a_2,\ldots,a_n\) 依次排成一列，就称为 \(\mathbb K\) 上的一个 \(n\) 维列向量：
+\[
+\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix}.
+\]
+注意不要把行向量与列向量混为一谈。即使一个行向量中的元素与一个列向量中的元素对应相等，也不认为它们是一回事。当然我们将会看到，行向量与列向量有相同的性质，这种相似性的本质我们将在后面加以阐明。在不引起混淆的情况下，行向量、列向量统称为向量。
+
+第二，两个行向量 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\)，\(\symbfit{\beta}=(b_1,b_2,\ldots,b_n)\) 仅当 \(a_i=b_i\)（\(i=1,2,\ldots,n\)）时相等。如二维向量 \((1,2)\) 与 \((2,1)\) 是两个不同的向量，虽然它们都由 \(1,2\) 两个数组成。因此两个向量相等不仅要求它们的元素相同，而且要求元素出现的次序也相同。
+
+第三，读者可能已经看出，\(n\) 维行向量也可以看成一个 \(1\times n\) 矩阵。\(n\) 维列向量可以看成是一个 \(n\times1\) 矩阵。事实上我们确实可以这样看。对一个 \(m\times n\) 矩阵
+\SourcePage{136}{120}
+\(\BookA=(a_{ij})\)，我们在上一章中已经定义过它的第 \(i\) 行为第 \(i\) 行向量，第 \(j\) 列为第 \(j\) 列向量。用矩阵的观点来看上面的三点说明，那就是不言而喻的了。
+
+对数域 \(\mathbb K\) 上的 \(n\) 维行向量（或 \(n\) 维列向量），我们可以定义加法、减法及数乘。这些定义与矩阵的相应运算的定义相同。
+
+若 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\)，\(\symbfit{\beta}=(b_1,b_2,\ldots,b_n)\)，定义
+\[
+\begin{aligned}
+\symbfit{\alpha}+\symbfit{\beta}&=(a_1+b_1,a_2+b_2,\ldots,a_n+b_n),\\
+\symbfit{\alpha}-\symbfit{\beta}&=(a_1-b_1,a_2-b_2,\ldots,a_n-b_n).
+\end{aligned}
+\]
+若 \(k\in\mathbb K\)，定义
+\[
+k\symbfit{\alpha}=(ka_1,ka_2,\ldots,ka_n).
+\]
+由于 \(\mathbb K\) 是数域，不难看出 \(\mathbb K\) 上 \(n\) 维行向量的和、差及数乘（该数取自 \(\mathbb K\)）仍然是 \(\mathbb K\) 上的 \(n\) 维行向量。对列向量的加法、减法与数乘也可类似定义。从这里可以看出，如果把向量看成矩阵，其运算就是相应的矩阵运算。
+
+若一个 \(n\) 维向量的所有元素都等于零，就称之为零向量，记为 \(\symbf{0}\)。但需注意一个 \(n\) 维行（列）零向量指的是一个 \(1\times n\)（\(n\times1\)）零矩阵。又若 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\)，记 \(-\symbfit{\alpha}=(-a_1,-a_2,\ldots,-a_n)\)，称 \(-\symbfit{\alpha}\) 为 \(\symbfit{\alpha}\) 的负向量。
+
+\textbf{向量运算规则}
+\begin{enumerate}[label=(\arabic*)]
+\item 加法交换律：\(\symbfit{\alpha}+\symbfit{\beta}=\symbfit{\beta}+\symbfit{\alpha}\)；
+\item 加法结合律：\((\symbfit{\alpha}+\symbfit{\beta})+\symbfit{\gamma}=\symbfit{\alpha}+(\symbfit{\beta}+\symbfit{\gamma})\)；
+\item \(\symbfit{\alpha}+\symbf{0}=\symbfit{\alpha}\)；
+\item \(\symbfit{\alpha}+(-\symbfit{\alpha})=\symbf{0}\)；
+\item \(1\cdot\symbfit{\alpha}=\symbfit{\alpha}\)；
+\item \(k(\symbfit{\alpha}+\symbfit{\beta})=k\symbfit{\alpha}+k\symbfit{\beta},\ k\in\mathbb K\)；
+\item \((k+l)\symbfit{\alpha}=k\symbfit{\alpha}+l\symbfit{\alpha},\ k,l\in\mathbb K\)；
+\item \(k(l\symbfit{\alpha})=(kl)\symbfit{\alpha}\)。
+\end{enumerate}
+上述规则也可以看成是矩阵的相应运算规则。
+
+作为例子，我们来看一下二维实向量的加法与数乘的几何意义。设在平面直角坐标系内有两个向量 \(\symbfit{\alpha}=(a_1,a_2)\)，\(\symbfit{\beta}=(b_1,b_2)\)。如图 \ref{fig:green:3.2} 所示，则 \(\symbfit{\alpha}+\symbfit{\beta}=(a_1+b_1,a_2+b_2)\)。这和用平行四边形法则求两个向量之和的结果完全一致。
+
+再看图 \ref{fig:green:3.3}，设 \(\symbfit{\alpha}=(a_1,a_2)\)，\(k\) 是一个实数，则 \(k\symbfit{\alpha}=(ka_1,ka_2)\) 表示将 \(\symbfit{\alpha}\) 伸长 \(k\) 倍。当 \(k>0\) 时表示在原方向上伸长 \(k\) 倍，当 \(k<0\) 时表示在反方向上伸长 \(-k\) 倍。
+
+\SourcePage{137}{121}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-1.6,0) -- (2.75,0) node[right] {$x$};
+\draw[->] (0,-.5) -- (0,2.2) node[above] {$y$};
+\draw[->] (0,0) node[below left] {$O$} -- (1.1,.55) node[right] {$\alpha$};
+\draw[->] (0,0) -- (.55,1.1) node[left] {$\beta$};
+\draw[->] (0,0) -- (1.65,1.65) node[right] {$\alpha+\beta$};
+\draw[dashed] (.55,1.1) -- (1.65,1.65) -- (1.1,.55);
+\end{tikzpicture}\\
+\refstepcounter{figure}\label{fig:green:3.2}\textbf{图 \thefigure}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\draw[->] (-1.6,0) -- (2.75,0) node[right] {$x$};
+\draw[->] (0,-.5) -- (0,2.2) node[above] {$y$};
+\draw[->] (0,0) node[below left] {$O$} -- (1.65,1.65) node[right] {$k\alpha$};
+\draw[->] (0,0) -- (1.1,1.1) node[right] {$\alpha$};
+\end{tikzpicture}\\
+\refstepcounter{figure}\label{fig:green:3.3}\textbf{图 \thefigure}
+\end{center}
+
+对三维实向量，也有类似的几何意义。
+
+由数域 \(\mathbb K\) 上的 \(n\) 维行向量全体组成的集合称为域 \(\mathbb K\) 上的 \(n\) 维行向量空间。由 \(\mathbb K\) 上的 \(n\) 维列向量全体组成的集合称为 \(\mathbb K\) 上的 \(n\) 维列向量空间。实数域 \(\mathbb R\) 上的二维空间与三维空间就是我们所熟悉的平面及三维空间。
+
+\ExerciseHeading{3.2}
+\begin{enumerate}
+\item 已知向量 \(\symbfit{\alpha}=(1,1,0,-1)\)，\(\symbfit{\beta}=(-2,1,0,0)\)，\(\symbfit{\gamma}=(-1,-2,0,1)\)，试求下列向量：
+\[
+\symbfit{\alpha}+\symbfit{\beta}+\symbfit{\gamma};\quad
+3\symbfit{\alpha}-\symbfit{\beta}+5\symbfit{\gamma}.
+\]
+\item 已知 \(\symbfit{\beta}=(1,0,1)\)，\(\symbfit{\gamma}=(1,1,-1)\)，求解下列向量方程：
+\[
+3\symbfit{x}+\symbfit{\beta}=\symbfit{\gamma}.
+\]
+\end{enumerate}

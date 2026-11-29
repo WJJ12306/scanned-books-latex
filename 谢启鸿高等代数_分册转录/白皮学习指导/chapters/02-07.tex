@@ -1,0 +1,137 @@
+%% PDF 094 / 原印 84（从 §2.7 标题起）
+\section{矩阵的迹}
+设 \(\symbfit{A}=(a_{ij})\) 是 \(n\) 阶矩阵，则 \(\symbfit{A}\) 主对角线上元素之和
+\[
+a_{11}+a_{22}+\cdots+a_{nn}
+\]
+称为矩阵 \(\symbfit{A}\) 的迹，记为 \(\operatorname{tr}(\symbfit{A})\)。迹是矩阵的一个重要不变量（相似不变量）。用迹来证明某些问题有时特别简单，我们将在后面的章节中陆续介绍。这里我们介绍迹的几个基本性质，首先是迹的“线性”、“对称性”和“交换性”。
+
+\BookEntry{例 2.43}{ex:2.43}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶矩阵，求证：
+\[
+\begin{array}{ll}
+\text{(1) }\operatorname{tr}(\symbfit{A}+\symbfit{B})=\operatorname{tr}(\symbfit{A})+\operatorname{tr}(\symbfit{B});&
+\text{(2) }\operatorname{tr}(k\symbfit{A})=k\operatorname{tr}(\symbfit{A});\\
+\text{(3) }\operatorname{tr}(\symbfit{A}')=\operatorname{tr}(\symbfit{A});&
+\text{(4) }\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{B}\symbfit{A}).
+\end{array}
+\]
+\par\indent 证明\enspace (1)、(2) 以及 (3) 由迹的定义即得，下面证明 (4) 的一个推广。设
+\[
+\symbfit{A}=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\a_{m1}&a_{m2}&\cdots&a_{mn}\end{pmatrix},\quad
+\symbfit{B}=\begin{pmatrix}b_{11}&b_{12}&\cdots&b_{1m}\\b_{21}&b_{22}&\cdots&b_{2m}\\
+\vdots&\vdots&&\vdots\\b_{n1}&b_{n2}&\cdots&b_{nm}\end{pmatrix}
+\]
+%% PDF 095 / 原印 85
+分别为 \(m\times n\) 矩阵、\(n\times m\) 矩阵，则 \(\symbfit{A}\symbfit{B}=(c_{ij})\) 为 \(m\) 阶方阵，\(\symbfit{B}\symbfit{A}=(d_{ij})\) 为 \(n\) 阶方阵，于是
+\[
+\operatorname{tr}(\symbfit{A}\symbfit{B})=\sum_{i=1}^m c_{ii}=\sum_{i=1}^m\sum_{k=1}^n a_{ik}b_{ki},
+\quad\operatorname{tr}(\symbfit{B}\symbfit{A})=\sum_{k=1}^n d_{kk}=\sum_{k=1}^n\sum_{i=1}^m b_{ki}a_{ik}.
+\]
+由求和的交换性即得：\(\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{B}\symbfit{A})\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.44}{ex:2.44}求证：不存在 \(n\) 阶矩阵 \(\symbfit{A},\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}=k\symbfit{I}_n\,(k\ne0)\)。
+
+\par\indent 证明\enspace 用反证法证明。若存在 \(n\) 阶矩阵 \(\symbfit{A},\symbfit{B}\) 满足条件 \(\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}=k\symbfit{I}_n\,(k\ne0)\)，则 \(kn=\operatorname{tr}(k\symbfit{I}_n)=\operatorname{tr}(\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A})=\operatorname{tr}(\symbfit{A}\symbfit{B})-\operatorname{tr}(\symbfit{B}\symbfit{A})=0\)，矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.45}{ex:2.45}设 \(\symbfit{A}\) 是 \(n\) 阶矩阵，\(\symbfit{P}\) 是同阶可逆阵，求证：\(\operatorname{tr}(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\operatorname{tr}(\symbfit{A})\)，即相似矩阵具有相同的迹。
+
+\par\indent 证明\enspace 因为 \(\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{B}\symbfit{A})\)，故 \(\operatorname{tr}(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})=\operatorname{tr}(\symbfit{A}\symbfit{P}\symbfit{P}^{-1})=\operatorname{tr}(\symbfit{A})\)。\(\mdlgwhtsquare\)
+
+迹还有一个基本性质是所谓的“正定性”，用它可以证明一个矩阵是零矩阵。
+
+\BookEntry{例 2.46}{ex:2.46}证明下列结论：
+\par (1) 若 \(\symbfit{A}\) 是 \(m\times n\) 实矩阵，则 \(\operatorname{tr}(\symbfit{A}\symbfit{A}')\ge0\)，等号成立的充要条件是 \(\symbfit{A}=\symbfit{O}\)；
+\par (2) 若 \(\symbfit{A}\) 是 \(m\times n\) 复矩阵，则 \(\operatorname{tr}(\symbfit{A}\overline{\symbfit{A}}')\ge0\)，等号成立的充要条件是 \(\symbfit{A}=\symbfit{O}\)。
+
+\par\indent 证明\enspace (1) 设 \(\symbfit{A}=(a_{ij})\) 为 \(m\times n\) 实矩阵，则通过计算可得
+\[
+\operatorname{tr}(\symbfit{A}\symbfit{A}')=\sum_{i=1}^m\sum_{j=1}^n a_{ij}^2\ge0,
+\]
+等号成立当且仅当 \(a_{ij}=0\,(1\le i\le m,\,1\le j\le n)\)，即 \(\symbfit{A}=\symbfit{O}\)。
+\par (2) 设 \(\symbfit{A}=(a_{ij})\) 为 \(m\times n\) 复矩阵，则通过计算可得
+\[
+\operatorname{tr}(\symbfit{A}\overline{\symbfit{A}}')=\sum_{i=1}^m\sum_{j=1}^n |a_{ij}|^2\ge0,
+\]
+等号成立当且仅当 \(a_{ij}=0\,(1\le i\le m,\,1\le j\le n)\)，即 \(\symbfit{A}=\symbfit{O}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.47}{ex:2.47}设 \(\symbfit{A}_1,\symbfit{A}_2,\cdots,\symbfit{A}_k\) 是实对称阵且 \(\symbfit{A}_1^2+\symbfit{A}_2^2+\cdots+\symbfit{A}_k^2=\symbfit{O}\)，证明：每个 \(\symbfit{A}_i=\symbfit{O}\)。
+
+\par\indent 证明\enspace 对题设中的等式两边同时取迹，可得
+\[
+0=\operatorname{tr}(\symbfit{O})=\operatorname{tr}(\symbfit{A}_1^2+\symbfit{A}_2^2+\cdots+\symbfit{A}_k^2)
+=\operatorname{tr}(\symbfit{A}_1\symbfit{A}_1')+\operatorname{tr}(\symbfit{A}_2\symbfit{A}_2')+\cdots+\operatorname{tr}(\symbfit{A}_k\symbfit{A}_k').
+\]
+由\hyperref[ex:2.46]{例 2.46} 可得 \(\operatorname{tr}(\symbfit{A}_i\symbfit{A}_i')\ge0\)，从而只可能是 \(\operatorname{tr}(\symbfit{A}_i\symbfit{A}_i')=0\,(1\le i\le k)\)，再次由\hyperref[ex:2.46]{例 2.46} 可得 \(\symbfit{A}_i=\symbfit{O}\,(1\le i\le k)\)。\(\mdlgwhtsquare\)
+
+%% PDF 096 / 原印 86
+\BookEntry{例 2.48}{ex:2.48}证明下列结论：
+\par (1) 设 \(n\) 阶实矩阵 \(\symbfit{A}\) 适合 \(\symbfit{A}'=-\symbfit{A}\)，如果存在同阶实矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}=\symbfit{B}\)，则 \(\symbfit{B}=\symbfit{O}\)；
+\par (2) 设 \(n\) 阶复矩阵 \(\symbfit{A}\) 适合 \(\overline{\symbfit{A}}'=-\symbfit{A}\)，如果存在同阶复矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}=\symbfit{B}\)，则 \(\symbfit{B}=\symbfit{O}\)。
+
+\par\indent 证明\enspace (1) 在等式 \(\symbfit{A}\symbfit{B}=\symbfit{B}\) 两边同时左乘 \(\symbfit{B}'\) 可得
+\[
+\symbfit{B}'\symbfit{A}\symbfit{B}=\symbfit{B}'\symbfit{B}.
+\]
+上式两边同时转置并注意到 \(\symbfit{A}'=-\symbfit{A}\)，可得
+\[
+\symbfit{B}'\symbfit{B}=(\symbfit{B}'\symbfit{B})'=(\symbfit{B}'\symbfit{A}\symbfit{B})'=\symbfit{B}'\symbfit{A}'\symbfit{B}=-\symbfit{B}'\symbfit{A}\symbfit{B}=-\symbfit{B}'\symbfit{B},
+\]
+从而有 \(\symbfit{B}'\symbfit{B}=\symbfit{O}\)。两边同时取迹，由\hyperref[ex:2.46]{例 2.46} 可得 \(\symbfit{B}=\symbfit{O}\)。
+\par (2) 的证明与 (1) 类似。\(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 例 2.48 也可用\hyperref[ex:2.30]{例 2.30} 及其复版本来证明，我们把细节留给读者完成。
+
+\BookEntry{例 2.49}{ex:2.49}设 \(\symbfit{A}\) 为 \(n\) 阶实矩阵，求证：\(\operatorname{tr}(\symbfit{A}^2)\le\operatorname{tr}(\symbfit{A}\symbfit{A}')\)，等号成立当且仅当 \(\symbfit{A}\) 是对称阵。
+
+\par\indent 证明\enspace 由迹的线性、对称性、交换性和正定性可得
+\[
+\begin{aligned}
+&\quad\operatorname{tr}\bigl((\symbfit{A}-\symbfit{A}')(\symbfit{A}-\symbfit{A}')'\bigr)\\
+&=\operatorname{tr}\bigl((\symbfit{A}-\symbfit{A}')(\symbfit{A}'-\symbfit{A})\bigr)
+=\operatorname{tr}\bigl(\symbfit{A}\symbfit{A}'-\symbfit{A}^2-(\symbfit{A}')^2+\symbfit{A}'\symbfit{A}\bigr)\\
+&=2\operatorname{tr}(\symbfit{A}\symbfit{A}')-2\operatorname{tr}(\symbfit{A}^2)\ge0,
+\end{aligned}
+\]
+故要证的不等式成立。若上述不等式的等号成立，则由迹的正定性可知 \(\symbfit{A}-\symbfit{A}'=\symbfit{O}\)，即 \(\symbfit{A}\) 为对称阵。\(\mdlgwhtsquare\)
+
+矩阵求迹的技巧也常常和基础矩阵联系在一起，让我们来看下面两个例题。
+
+\BookEntry{例 2.50}{ex:2.50}设 \(\symbfit{A},\symbfit{B}\) 是两个 \(n\) 阶矩阵，使得 \(\operatorname{tr}(\symbfit{A}\symbfit{B}\symbfit{C})=\operatorname{tr}(\symbfit{C}\symbfit{B}\symbfit{A})\) 对任意 \(n\) 阶矩阵 \(\symbfit{C}\) 成立，求证：\(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。
+
+\par\indent 证明\enspace 设 \(\symbfit{A}\symbfit{B}=(d_{ij}),\ \symbfit{B}\symbfit{A}=(e_{ij})\)，令 \(\symbfit{C}=\symbfit{E}_{kl}\,(1\le k,l\le n)\)，则
+\[
+\operatorname{tr}(\symbfit{A}\symbfit{B}\symbfit{C})=d_{lk},\quad\operatorname{tr}(\symbfit{C}\symbfit{B}\symbfit{A})=e_{lk},
+\]
+因此 \(d_{lk}=e_{lk}\,(1\le k,l\le n)\)，即有 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。\(\mdlgwhtsquare\)
+
+%% PDF 097 / 原印 87（§2.8 标题前）
+\par\indent 注\enspace 若 \(\symbfit{A},\symbfit{B}\) 是实（复）矩阵，我们还可以通过迹的正定性来证明结论。事实上，由迹的交换性和线性可得 \(\operatorname{tr}\bigl((\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A})\symbfit{C}\bigr)=0\)，令 \(\symbfit{C}\) 为 \(\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A}\) 的转置（共轭转置），再由\hyperref[ex:2.46]{例 2.46} 即得结论。
+
+\hyperref[ex:2.51]{下面的例题}给出了迹的刻画，它告诉我们迹函数由线性、交换性和正规性（即单位矩阵处的取值为其阶数）唯一决定。
+
+\BookEntry{例 2.51}{ex:2.51}设 \(f\) 是数域 \(\mathbb{F}\) 上 \(n\) 阶矩阵集合到 \(\mathbb{F}\) 的一个映射，它满足下列条件：
+\par (1) 对任意的 \(n\) 阶矩阵 \(\symbfit{A},\symbfit{B}\)，\(f(\symbfit{A}+\symbfit{B})=f(\symbfit{A})+f(\symbfit{B})\)；
+\par (2) 对任意的 \(n\) 阶矩阵 \(\symbfit{A}\) 和 \(\mathbb{F}\) 中的数 \(k\)，\(f(k\symbfit{A})=kf(\symbfit{A})\)；
+\par (3) 对任意的 \(n\) 阶矩阵 \(\symbfit{A},\symbfit{B}\)，\(f(\symbfit{A}\symbfit{B})=f(\symbfit{B}\symbfit{A})\)；
+\par (4) \(f(\symbfit{I}_n)=n\)。
+\par 求证：\(f\) 就是迹，即 \(f(\symbfit{A})=\operatorname{tr}(\symbfit{A})\) 对一切 \(\mathbb{F}\) 上 \(n\) 阶矩阵 \(\symbfit{A}\) 成立。
+
+\par\indent 证明\enspace 设 \(\symbfit{E}_{ij}\) 是 \(n\) 阶基础矩阵。由 (1) 和 (4)，有
+\[
+n=f(\symbfit{I}_n)=f(\symbfit{E}_{11}+\symbfit{E}_{22}+\cdots+\symbfit{E}_{nn})
+=f(\symbfit{E}_{11})+f(\symbfit{E}_{22})+\cdots+f(\symbfit{E}_{nn}).
+\]
+又由 (3)，有
+\[
+f(\symbfit{E}_{ii})=f(\symbfit{E}_{ij}\symbfit{E}_{ji})=f(\symbfit{E}_{ji}\symbfit{E}_{ij})=f(\symbfit{E}_{jj}),
+\]
+所以 \(f(\symbfit{E}_{ii})=1\,(1\le i\le n)\)。另一方面，若 \(i\ne j\)，则
+\[
+f(\symbfit{E}_{ij})=f(\symbfit{E}_{i1}\symbfit{E}_{1j})=f(\symbfit{E}_{1j}\symbfit{E}_{i1})=f(\symbfit{O})=f(0\cdot \symbfit{I}_n)=0\cdot f(\symbfit{I}_n)=0.
+\]
+设 \(n\) 阶矩阵 \(\symbfit{A}=(a_{ij})\)，则
+\[
+f(\symbfit{A})=f\left(\sum_{i,j=1}^n a_{ij}\symbfit{E}_{ij}\right)
+=\sum_{i,j=1}^n a_{ij}f(\symbfit{E}_{ij})=\sum_{i=1}^n a_{ii}=\operatorname{tr}(\symbfit{A}).\ \mdlgwhtsquare
+\]

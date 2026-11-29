@@ -1,0 +1,280 @@
+\section{对称多项式}\label{sec:green:5.9}
+\SourcePage{264b}{248}
+\BookEntry{定义 5.9.1}{def:5.9.1} 设 $f(x_1,x_2,\cdots,x_n)$ 是数域 $\mathbb K$ 上的 $n$ 元多项式，若对任意的 $1\leq i<j\leq n$，均有
+\begin{multline*}
+ f(x_1,\cdots,x_i,\cdots,x_j,\cdots,x_n)\\
+ =f(x_1,\cdots,x_j,\cdots,x_i,\cdots,x_n),
+\end{multline*}
+则称 $f(x_1,x_2,\cdots,x_n)$ 是数域 $\mathbb K$ 上的 $n$ 元对称多项式。
+
+例如，三元多项式 $x_1^2+x_2^2+x_3^2$，将 $x_1$ 与 $x_2$ 对换有
+\[
+ x_1^2+x_2^2+x_3^2=x_2^2+x_1^2+x_3^2.
+\]
+又将 $x_1$ 与 $x_3$ 对换及将 $x_2$ 与 $x_3$ 对换都得到同一个多项式。因此 $x_1^2+x_2^2+x_3^2$ 是对称多项式。多项式 $x_1^2-x_1x_2$ 与 $x_2^2-x_1x_2$ 不相等，故 $x_1^2-x_1x_2$ 不是对称多项式。
+
+设 $(k_1,k_2,\cdots,k_n)$ 是数组 $(1,2,\cdots,n)$ 的一个全排列。若 $f(x_1,x_2,\cdots,x_n)$ 是一个对称多项式，则不难看出：
+\[
+ f(x_{k_1},x_{k_2},\cdots,x_{k_n})=f(x_1,x_2,\cdots,x_n).
+\]
+我们称 $x_1\to x_{k_1}$，$x_2\to x_{k_2}$，$\cdots$，$x_n\to x_{k_n}$ 是未定元的一个置换。因此对称多项式在未定元的任一置换下不变。
+
+\SourcePage{265}{249}
+容易看出对称多项式之和仍是对称多项式，对称多项式之积也是对称多项式。因此对称多项式的多项式还是对称多项式。这句话的意思是说：若 $f_1,f_2,\cdots,f_m$ 是 $m$ 个 $n$ 元对称多项式，$g(y_1,y_2,\cdots,y_m)$ 是 $m$ 元多项式，则将 $f_1,f_2,\cdots,f_m$ 代替 $y_1,y_2,\cdots,y_m$ 后得到的多项式
+\[
+ h(x_1,x_2,\cdots,x_n)=g(f_1,f_2,\cdots,f_m)
+\]
+仍是一个 $n$ 元对称多项式。
+
+在对称多项式中，有一类基本的多项式，称为初等对称多项式。它们是这样定义的：
+\begin{align*}
+ \sigma_1&=x_1+x_2+\cdots+x_n=\sum_{i=1}^n x_i,\\
+ \sigma_2&=x_1x_2+x_1x_3+\cdots+x_{n-1}x_n=\sum_{1\leq i<j\leq n}x_ix_j,\\
+ &\qquad\cdots\cdots\cdots\\
+ \sigma_n&=x_1x_2\cdots x_n.
+\end{align*}
+这 $n$ 个多项式称为 $n$ 元初等对称多项式。初等对称多项式之所以重要，是因为我们有下列定理。
+
+\BookEntry{定理 5.9.1}{thm:5.9.1} 设 $f(x_1,x_2,\cdots,x_n)$ 是数域 $\mathbb K$ 上的对称多项式，则必存在 $\mathbb K$ 上唯一的一个多项式 $g(y_1,y_2,\cdots,y_n)$，使
+\[
+ f(x_1,x_2,\cdots,x_n)=g(\sigma_1,\sigma_2,\cdots,\sigma_n).
+\]
+\BookProof 存在性：设 $f(x_1,x_2,\cdots,x_n)$ 按字典排列法的首项为
+\[
+ ax_1^{i_1}x_2^{i_2}\cdots x_n^{i_n},\quad a\ne0,
+\]
+则必有 $i_1\geq i_2\geq\cdots\geq i_n$。事实上 $f(x_1,x_2,\cdots,x_n)$ 是对称多项式，若 $i_k<i_{k+1}$，则将 $x_k$ 与 $x_{k+1}$ 对换得到 $ax_1^{i_1}\cdots x_k^{i_{k+1}}x_{k+1}^{i_k}\cdots x_n^{i_n}$，这一项也是 $f(x_1,x_2,\cdots,x_n)$ 中的项，但它在 $ax_1^{i_1}x_2^{i_2}\cdots x_n^{i_n}$ 之前，此与首项的假设相矛盾。
+
+作多项式
+\[
+ g_1(x_1,x_2,\cdots,x_n)=a\sigma_1^{i_1-i_2}\sigma_2^{i_2-i_3}\cdots\sigma_{n-1}^{i_{n-1}-i_n}\sigma_n^{i_n}.
+\]
+显然 $g_1$ 是 $x_1,x_2,\cdots,x_n$ 的对称多项式，且 $g_1$ 的首项为
+\[
+ ax_1^{i_1-i_2}(x_1x_2)^{i_2-i_3}\cdots(x_1\cdots x_n)^{i_n}
+ =ax_1^{i_1}x_2^{i_2}\cdots x_n^{i_n}.
+\]
+\SourcePage{266}{250}
+因此 $g_1$ 与 $f$ 的首项相同，于是 $f_1=f-g_1$ 是一个对称多项式，其首项后于 $f$ 的首项。对 $f_1$ 重复上述做法，不断做下去，便得到一列对称多项式：
+\[
+ f_0=f,\quad f_1=f_0-g_1,\quad f_2=f_1-g_2,\quad\cdots,
+\]
+每个 $f_i$ 的首项都后于 $f_{i-1}$ 的首项。设 $bx_1^{k_1}x_2^{k_2}\cdots x_n^{k_n}$ 是某个 $f_i$（$i\geq1$）的首项，因它后于 $f$ 的首项，故有
+\[
+ i_1\geq k_1\geq k_2\geq\cdots\geq k_n\geq0.
+\]
+这样的 $k_1,k_2,\cdots,k_n$ 只有有限个，故多项式 $f_i$ 不能无限地构造下去，即存在某个正整数 $s$，使 $f_s=0$。于是
+\[
+ f=g_1+f_1=g_1+g_2+f_2=\cdots=g_1+g_2+\cdots+g_s.
+\]
+由于每个 $g_i$ 都可表示为 $\sigma_1,\sigma_2,\cdots,\sigma_n$ 的多项式，故 $f$ 也可表示为 $\sigma_1,\sigma_2,\cdots,\sigma_n$ 的多项式。
+
+唯一性：设 $g(y_1,\cdots,y_n)$ 及 $h(y_1,\cdots,y_n)$ 都是 $\mathbb K$ 上的 $n$ 元多项式，且
+\[
+ f(x_1,\cdots,x_n)=g(\sigma_1,\cdots,\sigma_n)=h(\sigma_1,\cdots,\sigma_n).
+\]
+令
+\[
+ \varphi(y_1,\cdots,y_n)=g(y_1,\cdots,y_n)-h(y_1,\cdots,y_n),
+\]
+由假设，有
+\[
+ \varphi(\sigma_1,\cdots,\sigma_n)=0.
+\]
+我们要证明多项式
+\[
+ \varphi(y_1,\cdots,y_n)=0.
+\]
+假设 $\varphi(y_1,\cdots,y_n)\ne0$，不妨设
+\[
+ \varphi(y_1,y_2,\cdots,y_n)=cy_1^{k_1}y_2^{k_2}\cdots y_n^{k_n}
+ +dy_1^{j_1}y_2^{j_2}\cdots y_n^{j_n}+\cdots,
+\]
+其中 $c,d,\cdots$ 均不为零且假设各单项式彼此不是同类项。在 $\varphi(\sigma_1,\sigma_2,\cdots,\sigma_n)$ 中，
+\begin{align*}
+ c\sigma_1^{k_1}\sigma_2^{k_2}\cdots\sigma_n^{k_n}
+ &=cx_1^{k_1}(x_1x_2)^{k_2}\cdots(x_1x_2\cdots x_n)^{k_n}+\cdots\\
+ &=cx_1^{k_1+k_2+\cdots+k_n}x_2^{k_2+k_3+\cdots+k_n}\cdots x_n^{k_n}+\cdots,\\
+ d\sigma_1^{j_1}\sigma_2^{j_2}\cdots\sigma_n^{j_n}
+ &=dx_1^{j_1}(x_1x_2)^{j_2}\cdots(x_1x_2\cdots x_n)^{j_n}+\cdots\\
+ &=dx_1^{j_1+j_2+\cdots+j_n}x_2^{j_2+j_3+\cdots+j_n}\cdots x_n^{j_n}+\cdots.
+\end{align*}
+\SourcePage{267}{251}
+因此 $c\sigma_1^{k_1}\sigma_2^{k_2}\cdots\sigma_n^{k_n}$ 与 $d\sigma_1^{j_1}\sigma_2^{j_2}\cdots\sigma_n^{j_n}$ 等化成 $x_1,x_2,\cdots,x_n$ 的多项式后其首项都不是同类项，从而 $\varphi(\sigma_1,\sigma_2,\cdots,\sigma_n)$ 的首项一定是这些首项中排在最前的那一个。特别，
+\[
+ \varphi(\sigma_1,\sigma_2,\cdots,\sigma_n)\ne0,
+\]
+引出矛盾。\quad\qedbook
+
+上述定理通常被称为对称多项式基本定理。这个定理的存在性证明是构造性的，可用来求对称多项式的初等对称多项式表示。
+
+\BookEntry{例 5.9.1}{ex:5.9.1} 将对称多项式
+\begin{multline*}
+ f(x_1,x_2,x_3)=x_1^2x_2+x_1^2x_3+x_1x_2^2+x_1x_3^2\\
+ {}+x_2^2x_3+x_2x_3^2
+\end{multline*}
+表示为 $\sigma_1,\sigma_2,\sigma_3$ 的多项式。
+
+\BookSolution 这时首项为 $x_1^2x_2$，作
+\begin{align*}
+ \sigma_1^{2-1}\sigma_2^1
+ &=\sigma_1\sigma_2=(x_1+x_2+x_3)(x_1x_2+x_1x_3+x_2x_3)\\
+ &=x_1^2x_2+x_1^2x_3+x_1x_2^2+x_1x_3^2+x_2^2x_3+x_2x_3^2+3x_1x_2x_3.
+\end{align*}
+因此
+\[
+ f(x_1,x_2,x_3)=\sigma_1\sigma_2-3\sigma_3.
+\]
+这种做法当多项式次数较高时计算可能相当繁琐。下面我们通过举例介绍“待定系数法”。
+
+\BookEntry{例 5.9.2}{ex:5.9.2} 试将对称多项式
+\[
+ f(x_1,x_2,x_3)=(x_1^2+x_2^2)(x_1^2+x_3^2)(x_2^2+x_3^2)
+\]
+表示为初等对称多项式的多项式。
+
+\BookSolution 注意到 $f$ 是一个齐次多项式，次数等于 $6$。又 $f$ 的首项是 $x_1^4x_2^2$，它的指数组为 $(4,2,0)$。从定理 5.9.1 的证明中可看出 $f_i$ 首项的指数组只可能是
+\[
+ (4,1,1),\quad(3,3,0),\quad(3,2,1),\quad(2,2,2),
+\]
+为消去这些首项而构造的初等对称多项式乘积为
+\begin{align*}
+ \sigma_1^{4-1}\sigma_2^{1-1}\sigma_3^1&=\sigma_1^3\sigma_3,\quad
+ \sigma_1^{3-3}\sigma_2^{3-0}\sigma_3^0=\sigma_2^3,\\
+ \sigma_1^{3-2}\sigma_2^{2-1}\sigma_3^1&=\sigma_1\sigma_2\sigma_3,\quad
+ \sigma_1^{2-2}\sigma_2^{2-2}\sigma_3^2=\sigma_3^2,
+\end{align*}
+因此可设
+\[
+ f=\sigma_1^2\sigma_2^2+a\sigma_1^3\sigma_3+b\sigma_2^3+c\sigma_1\sigma_2\sigma_3+d\sigma_3^2.
+\]
+\SourcePage{268}{252}
+取 $x_1,x_2,x_3$ 的一些特殊值便得到关于 $a,b,c,d$ 的线性方程组。不难解得
+\[
+ a=-2,\quad b=-2,\quad c=4,\quad d=-1.
+\]
+因此
+\[
+ f=\sigma_1^2\sigma_2^2-2\sigma_1^3\sigma_3-2\sigma_2^3+4\sigma_1\sigma_2\sigma_3-\sigma_3^2.
+\]
+上述例子中 $f$ 是一个齐次多项式。若 $f$ 不是齐次多项式，则可把 $f$ 分解为齐次多项式之和。显然每个齐次多项式仍是对称多项式，可用初等对称多项式来表示。这样便可得到 $f$ 的表示。
+
+下面我们证明著名的 Newton（牛顿）公式。令
+\[
+ s_k=x_1^k+x_2^k+\cdots+x_n^k\ (k\geq1);\quad s_0=n.
+\]
+\BookEntry{引理 5.9.1}{lem:5.9.1} 设
+\begin{align*}
+ f(x)&=(x-x_1)(x-x_2)\cdots(x-x_n)\\
+ &=x^n-\sigma_1x^{n-1}+\sigma_2x^{n-2}+\cdots+(-1)^n\sigma_n,
+\end{align*}
+则
+\[
+ x^{k+1}f'(x)=(s_0x^k+s_1x^{k-1}+\cdots+s_k)f(x)+g(x),
+\]
+其中 $g(x)$ 作为 $x$ 的多项式次数小于 $n$。
+
+\BookProof 容易看出
+\[
+ f'(x)=\sum_{i=1}^n\frac{f(x)}{x-x_i}.
+\]
+因此
+\begin{align*}
+ x^{k+1}f'(x)&=\sum_{i=1}^n\frac{x^{k+1}}{x-x_i}f(x)\\
+ &=\sum_{i=1}^n\frac{x^{k+1}-x_i^{k+1}+x_i^{k+1}}{x-x_i}f(x)\\
+ &=f(x)\sum_{i=1}^n\frac{x^{k+1}-x_i^{k+1}}{x-x_i}+g(x),
+\end{align*}
+其中
+\[
+ g(x)=\sum_{i=1}^n\frac{x_i^{k+1}f(x)}{x-x_i}
+\]
+\SourcePage{269}{253}
+作为 $x$ 的多项式其次数小于 $n$。又
+\begin{align*}
+ \sum_{i=1}^n\frac{x^{k+1}-x_i^{k+1}}{x-x_i}
+ &=\sum_{i=1}^n(x^k+x_ix^{k-1}+\cdots+x_i^k)\\
+ &=nx^k+(x_1+\cdots+x_n)x^{k-1}+\cdots+(x_1^k+\cdots+x_n^k)\\
+ &=s_0x^k+s_1x^{k-1}+\cdots+s_k,
+\end{align*}
+于是
+\[
+ x^{k+1}f'(x)=(s_0x^k+s_1x^{k-1}+\cdots+s_k)f(x)+g(x).\quad\qedbook
+\]
+\BookEntry{命题 5.9.1（Newton 公式）}{prop:5.9.1} 记号同上，设 $k\ge1$。若 $k\leq n-1$，则
+\[
+ s_k+\sum_{j=1}^{k-1}(-1)^j\sigma_j s_{k-j}+(-1)^k k\sigma_k=0.
+\]
+若 $k\geq n$，则
+\[
+ s_k+\sum_{j=1}^n(-1)^j\sigma_j s_{k-j}=0.
+\]
+式中空和为零，仍取 $s_0=n$。
+\BookProof 对 $f(x)=x^n-\sigma_1x^{n-1}+\sigma_2x^{n-2}+\cdots+(-1)^n\sigma_n$ 求导并乘以 $x^{k+1}$ 得到
+\begin{align*}
+ x^{k+1}f'(x)&=nx^{n+k}-(n-1)\sigma_1x^{n+k-1}+(n-2)\sigma_2x^{n+k-2}\\
+ &\quad-\cdots+(-1)^{n-1}\sigma_{n-1}x^{k+1}.
+\end{align*}
+由引理，有
+\begin{align*}
+ x^{k+1}f'(x)&=(s_0x^k+s_1x^{k-1}+\cdots+s_k)f(x)+g(x)\\
+ &=(s_0x^k+s_1x^{k-1}+\cdots+s_k)(x^n-\sigma_1x^{n-1}\\
+ &\qquad+\sigma_2x^{n-2}-\cdots+(-1)^n\sigma_n)+g(x).
+\end{align*}
+比较 $x^n$ 的系数即知，当 $1\le k\leq n-1$ 时，有
+\[
+ s_k+\sum_{j=1}^{k-1}(-1)^j\sigma_j s_{k-j}+(-1)^k k\sigma_k=0.
+\]
+若 $k\geq n$，则比较同次项得
+\[
+ s_k+\sum_{j=1}^n(-1)^j\sigma_j s_{k-j}=0.\quad\qedbook
+\]
+
+\SourcePage{270}{254}
+\ExerciseHeading{5.9}
+\begin{enumerate}
+\item 求下列对称多项式的初等对称多项式表示：
+
+（1）
+\begin{multline*}
+ (x_1+x_2+x_3)^3-(x_2+x_3-x_1)^3\\
+ {}-(x_1+x_3-x_2)^3-(x_1+x_2-x_3)^3;
+\end{multline*}
+（2）$x_1^3+x_2^3+x_3^3-3x_1x_2x_3$。
+\item 已知 $x^3+px^2+qx+r=0$ 的 $3$ 个根为 $x_1,x_2,x_3$，求一个三次方程，其根为 $x_1^3,x_2^3,x_3^3$。
+\item 求证：$f(x)=x^3+px^2+qx+r$ 的某一根平方等于其他两根平方和的充分必要条件是
+\[
+ p^4(p^2-2q)=2(p^3-2pq+2r)^2.
+\]
+\item 利用 Newton 公式求出 $s_4$ 的初等对称多项式表示。
+\item 求解下列方程组：
+\[
+ \begin{cases}
+ x_1+x_2+x_3+x_4=4,\\
+ x_1^2+x_2^2+x_3^2+x_4^2=4,\\
+ x_1^3+x_2^3+x_3^3+x_4^3=4,\\
+ x_1^4+x_2^4+x_3^4+x_4^4=4.
+ \end{cases}
+\]
+\item 设 $1\leq k\leq n$，求证：
+
+（1）
+\[
+ \sigma_k=\frac1{k!}\begin{vmatrix}
+ s_1&1&0&\cdots&0\\
+ s_2&s_1&2&\cdots&0\\
+ \vdots&\vdots&\vdots&&\vdots\\
+ s_{k-1}&s_{k-2}&s_{k-3}&\cdots&k-1\\
+ s_k&s_{k-1}&s_{k-2}&\cdots&s_1
+ \end{vmatrix};
+\]
+（2）
+\[
+ s_k=\begin{vmatrix}
+ \sigma_1&1&0&\cdots&0\\
+ 2\sigma_2&\sigma_1&1&\cdots&0\\
+ \vdots&\vdots&\vdots&&\vdots\\
+ (k-1)\sigma_{k-1}&\sigma_{k-2}&\sigma_{k-3}&\cdots&1\\
+ k\sigma_k&\sigma_{k-1}&\sigma_{k-2}&\cdots&\sigma_1
+ \end{vmatrix}.
+\]
+\end{enumerate}

@@ -1,0 +1,107 @@
+\SourcePage{73}{57}
+\section{矩阵的概念}
+
+矩阵是什么？它有什么用处？
+
+在上一章我们学习了 \(n\) 阶行列式的概念。一个 \(n\) 阶行列式从形式上看无非是将 \(n^2\) 个元素排成 \(n\) 行与 \(n\) 列：
+\[
+\begin{matrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{matrix},
+\]
+在许多实际问题中，还会碰到由若干个数排成行与列的长方形数组。在研究问题时常常需要把它作为一个整体来处理，这就需要我们引进矩阵的概念。
+
+\BookEntry{定义 2.1.1}{def:2.1.1}由 \(mn\) 个数 \(a_{ij}\)（\(i=1,2,\ldots,m;\ j=1,2,\ldots,n\)）排成 \(m\) 行、\(n\) 列的矩形阵列：
+\[
+\begin{matrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{matrix}
+\]
+称为 \(m\) 行 \(n\) 列矩阵，简称为 \(m\times n\) 矩阵（或 \(m\times n\) 阵）。
+
+矩阵常用大写英文字母来表示，且为了写得紧凑便于分辨，往往用括弧将上述矩阵括起来。比如上面定义中的矩阵可记为
+\[
+\BookA=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix}.
+\]
+\SourcePage{74}{58}
+有时为了简单起见，就记为 \(\BookA=(a_{ij})_{m\times n}\)。这里 \(m\) 写在前面表示共有 \(m\) 行，\(n\) 写在后面表示共有 \(n\) 列。
+
+\(a_{ij}\)（\(i=1,2,\ldots,m;\ j=1,2,\ldots,n\)）称为矩阵 \(\BookA\) 的元素，前一个足标 \(i\) 表示这个元素在第 \(i\) 行，后一个足标 \(j\) 表示这个元素在第 \(j\) 列。\(a_{ij}\) 称为矩阵 \(\BookA\) 的第 \(i\) 行第 \(j\) 列元素，或简称为 \(\BookA\) 的第 \((i,j)\) 元素。矩阵的元素通常用英文小写字母表示或直接用数字表示。
+
+如果矩阵 \(\BookA\) 的元素全是实数，则称 \(\BookA\) 为实矩阵；如果 \(\BookA\) 的元素全为复数，则称之为复矩阵。所有元素均为零的矩阵，叫零矩阵，记为 \(\symbfit O\)。但是必须注意这个 \(\symbfit O\) 不是一个数，而是一个矩阵。有时为了强调这是一个 \(m\times n\) 阵，可写为 \(\symbfit O_{m\times n}\)。
+
+若矩阵的行列数相等，则称之为方阵。含有 \(n\) 行及 \(n\) 列的矩阵称为 \(n\) 阶方阵（亦称为 \(n\) 阶矩阵），行列数不相等的矩阵称为长方阵。方阵在矩阵理论中占有特别重要的位置。若 \(\BookA=(a_{ij})\) 是 \(n\) 阶方阵，则元素 \(a_{11},a_{22},\ldots,a_{nn}\) 称为 \(\BookA\) 的主对角线。若一个方阵除了主对角线上的元素外其余元素都等于零，就称之为对角阵。对角阵的形状为
+\[
+\BookA=\begin{pmatrix}
+a_{11}&0&\cdots&0\\
+0&a_{22}&\cdots&0\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&a_{nn}
+\end{pmatrix}.
+\]
+上述对角阵可简记为 \(\operatorname{diag}\{a_{11},a_{22},\ldots,a_{nn}\}\)。若进一步有 \(a_{11}=a_{22}=\cdots=a_{nn}=1\)，则称这个矩阵为单位阵。\(n\) 阶单位阵通常记为 \(\symbfit I_n\)：
+\[
+\symbfit I_n=\begin{pmatrix}
+1&0&\cdots&0\\
+0&1&\cdots&0\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&1
+\end{pmatrix}.
+\]
+一个 \(n\) 阶方阵，如果它的主对角线以下的元素都等于零，即它具有下列形状：
+\[
+\BookA=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+0&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&a_{nn}
+\end{pmatrix},
+\]
+则称 \(\BookA\) 为上三角阵。同样地，若 \(\BookA\) 的主对角线上面的元素全为零，则称 \(\BookA\) 为下三\SourcePage{75}{59}角阵。下三角阵的形状为
+\[
+\BookA=\begin{pmatrix}
+a_{11}&0&\cdots&0\\
+a_{21}&a_{22}&\cdots&0\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{pmatrix}.
+\]
+
+我们定义了矩阵的概念。从定义可以看出，矩阵可以是各种各样的。为了判断其异同，我们必须说明什么叫两个矩阵相等。简单地说，两个矩阵相等要求它们“完全一样”。即若 \(\BookA=(a_{ij})_{m\times n}\)，\(\BookB=(b_{ij})_{s\times t}\)，则 \(\BookA=\BookB\) 当且仅当 \(m=s,n=t\)，且 \(a_{ij}=b_{ij}\) 对所有 \(i,j\) 都成立。换言之，两个矩阵相等要求它们含有相同数目的行及相同数目的列，且第 \((i,j)\) 元素都对应相等。
+
+矩阵相等的概念并不复杂，但有时也会产生混淆。比如下面两个矩阵：
+\[
+\begin{pmatrix}0&0\\0&0\end{pmatrix},\quad
+\begin{pmatrix}0&0&0\\0&0&0\end{pmatrix}
+\]
+都是零矩阵且常用同一个符号表示，但它们不相等。因为一个是 \(2\times2\) 矩阵，另一个是 \(2\times3\) 矩阵。下面两个矩阵也不相等，虽然它们都是二阶矩阵且都含有两个 \(0\) 与两个 \(1\)：
+\[
+\begin{pmatrix}1&1\\0&0\end{pmatrix},\quad
+\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+
+矩阵的每一行称为这个矩阵的一个行向量，同样它的每一列称为它的一个列向量。一个 \(1\times n\) 矩阵：
+\[
+(a_1,a_2,\ldots,a_n)
+\]
+称为 \(n\) 维行向量；一个 \(n\times 1\) 矩阵：
+\[
+\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix}
+\]
+称为 \(n\) 维列向量。
+
+读者可能会问，矩阵和行列式有什么不同？从上面的定义我们可以看出，矩阵就是矩形数组，而行列式（注意仅对方阵而言）是指这个方阵所对应的一个数值。
+\SourcePage{76}{60}
+若 \(\BookA\) 是 \(n\) 阶方阵，则我们用 \(\lvert\BookA\rvert\) 或 \(\det\BookA\) 表示矩阵 \(\BookA\) 的行列式。注意对长方阵而言，谈论其行列式显然没有意义。
+

@@ -1,0 +1,235 @@
+%% PDF 126 / 原印 116
+\chapter[线性空间与线性方程组]{\ziju{0.35}线性空间与线性方程组}
+
+% 增广矩阵的虚线分隔。每一行用两个短划，避免首行漏划。
+\providecommand{\WhiteBookDash}{%
+  \vcenter{\offinterlineskip
+    \hrule width 0.4pt height 2.6pt
+    \kern 2.4pt
+    \hrule width 0.4pt height 2.6pt}}
+\section{基本概念}
+\subsection{向量与向量空间}
+
+\ItemHeading{1. 定义}
+设 \(\mathbb{F}\) 是一个数域，\(\mathbb{F}\) 中 \(n\) 个元素 \(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n\) 组成的有序组 \(\symbfit{\alpha}=(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n)\) 称为数域 \(\mathbb{F}\) 上的一个 \(n\) 维行向量。若将这 \(n\) 个元素排成一列：
+\[
+\symbfit{\alpha}'=\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix},
+\]
+则称之为 \(n\) 维列向量。
+
+\ItemHeading{2. 向量的运算}
+若 \(\symbfit{\alpha}=(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n)\)，\(\symbfit{\beta}=(b_1,\allowbreak b_2,\allowbreak \cdots,\allowbreak b_n)\)，定义向量加法为
+\[
+\symbfit{\alpha}+\symbfit{\beta}=(a_1+b_1,a_2+b_2,\cdots,a_n+b_n).
+\]
+又若 \(k\in \mathbb{F}\)，定义 \(k\) 与 \(\symbfit{\alpha}\) 的数乘为
+\[
+k\symbfit{\alpha}=(ka_1,ka_2,\cdots,ka_n).
+\]
+
+\ItemHeading{3. 向量运算适合的规则}
+\par (1) 加法交换律：\(\symbfit{\alpha}+\symbfit{\beta}=\symbfit{\beta}+\symbfit{\alpha}\)；
+\par (2) 加法结合律：\((\symbfit{\alpha}+\symbfit{\beta})+\symbfit{\gamma}=\symbfit{\alpha}+(\symbfit{\beta}+\symbfit{\gamma})\)；
+\par (3) \(\symbfit{\alpha}+\mathbf{0}=\symbfit{\alpha}\)；
+
+%% PDF 127 / 原印 117
+\par (4) \(\symbfit{\alpha}+(-\symbfit{\alpha})=\mathbf{0}\)；
+\par (5) \(1\cdot \symbfit{\alpha}=\symbfit{\alpha}\)；
+\par (6) \(k(\symbfit{\alpha}+\symbfit{\beta})=k\symbfit{\alpha}+k\symbfit{\beta}\)；
+\par (7) \((k+l)\symbfit{\alpha}=k\symbfit{\alpha}+l\symbfit{\alpha}\)；
+\par (8) \(k(l\symbfit{\alpha})=(kl)\symbfit{\alpha}\)。
+
+\ItemHeading{4. 定义}
+设 \(V\) 是一个集合，\(\mathbb{F}\) 是数域，若在 \(V\) 上定义了元素的加法和 \(\mathbb{F}\) 中的数对 \(V\) 中元素的数乘，且这两种运算适合上面的 \(8\) 条运算规则，则称 \(V\) 是数域 \(\mathbb{F}\) 上的线性空间或向量空间。
+
+\subsection{向量的线性关系}
+
+\ItemHeading{1. 定义}
+设 \(V\) 是数域 \(\mathbb{F}\) 上的向量空间，\(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 是 \(V\) 中的向量，若存在 \(\mathbb{F}\) 中不全为零的 \(m\) 个数 \(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_m\)，使得
+\[
+a_1\symbfit{\alpha}_1+a_2\symbfit{\alpha}_2+\cdots+a_m\symbfit{\alpha}_m=\mathbf{0},
+\]
+则称向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性相关。反之，若不存在这样的数使得上式成立，则称 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性无关。
+
+\ItemHeading{2. 定义}
+设 \(V\) 是数域 \(\mathbb{F}\) 上的向量空间，\(\symbfit{\beta},\allowbreak \symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 是 \(V\) 中向量，若存在 \(\mathbb{F}\) 中 \(m\) 个数 \(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_m\)，使得
+\[
+\symbfit{\beta}=a_1\symbfit{\alpha}_1+a_2\symbfit{\alpha}_2+\cdots+a_m\symbfit{\alpha}_m,
+\]
+则称向量 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合，或称向量 \(\symbfit{\beta}\) 可用向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 来线性表示（或线性表出）。
+
+\ItemHeading{3. 定理}
+设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m,\allowbreak \symbfit{\beta}\) 是线性空间 \(V\) 中的向量。
+\par (1) 若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性相关，则任意一组包含这组向量的向量组必线性相关；若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性无关，则从这组向量中任意取出一组向量必线性无关。
+
+%% PDF 128 / 原印 118
+\par (2) 向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性相关的充要条件是其中至少有一个向量可以表示为其余向量的线性组合。
+\par (3) 若 \(\symbfit{\beta}\) 可表示为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合，即
+\[
+\symbfit{\beta}=k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_m\symbfit{\alpha}_m,
+\]
+则表示唯一的充要条件是向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性无关。
+
+\ItemHeading{4. 定理}
+设向量组 \(A=\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\}\)，\(B=\{\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_n\}\) 和 \(C=\{\symbfit{\gamma}_1,\allowbreak \symbfit{\gamma}_2,\allowbreak \cdots,\allowbreak \symbfit{\gamma}_p\}\) 满足：\(A\) 中任一向量都是 \(B\) 中向量的线性组合，\(B\) 中任一向量都是 \(C\) 中向量的线性组合，则 \(A\) 中任一向量都是 \(C\) 中向量的线性组合。
+
+\subsection{基与维数}
+
+\ItemHeading{1. 定义}
+设线性空间 \(V\) 中有一族向量 \(S\)，如果在 \(S\) 中存在一组向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\)，适合如下条件：
+\par (1) \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关；
+\par (2) \(S\) 中任一向量都可以用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性表示，
+\par\noindent 则称向量组 \(\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\}\) 是向量族 \(S\) 的极大无关组。向量族的极大无关组可能有许多，但由下面的定理可得：每个极大无关组所含向量的个数都相同。这个数称为向量族的秩。
+
+\ItemHeading{2. 定理}
+设 \(A,\allowbreak B\) 是两组向量，\(A\) 含有 \(r\) 个向量，\(B\) 含有 \(s\) 个向量，且 \(A\) 中每个向量均可用 \(B\) 中向量线性表示。若 \(A\) 中向量线性无关，则 \(r\le s\)。
+
+\ItemHeading{3. 定义}
+数域 \(\mathbb{F}\) 上的向量空间 \(V\) 的一个极大无关组称为 \(V\) 的一组基。若 \(V\) 的基含 \(n\) 个向量，则称 \(V\) 是 \(n\) 维向量空间。
+
+在向量空间 \(V\) 中引进一组基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 以后，\(V\) 中任意一个向量 \(\symbfit{\alpha}\) 有且只有一种方法表示为基向量的线性组合。设 \(\symbfit{\alpha}=a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n\)，则称 \(n\) 维列向量 \((a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n)'\) 为向量 \(\symbfit{\alpha}\) 在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 下的坐标向量。映射
+%% PDF 129 / 原印 119
+\(\varphi:V\to \mathbb{F}^n\)，\(\varphi(\symbfit{\alpha})=(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n)'\)，是一个一一对应。
+
+\ItemHeading{4. 定义}
+设 \(V\) 和 \(U\) 都是数域 \(\mathbb{F}\) 上的线性空间，若存在 \(V\) 到 \(U\) 的映射 \(\varphi\) 适合条件：
+\par (1) \(\varphi(\symbfit{\alpha}+\symbfit{\beta})=\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta})\) 对任意的 \(\symbfit{\alpha},\allowbreak \symbfit{\beta}\in V\) 成立；
+\par (2) \(\varphi(k\symbfit{\alpha})=k\varphi(\symbfit{\alpha})\) 对任意的 \(\symbfit{\alpha}\in V\)，\(k\in \mathbb{F}\) 成立；
+\par (3) \(\varphi\) 是一一对应的，
+\par\noindent 则称 \(\varphi\) 是 \(V\) 到 \(U\) 的线性同构。
+
+将任一向量映射为它在给定基下的坐标向量的映射 \(\varphi:V\to \mathbb{F}^n\) 是线性同构。
+
+\ItemHeading{5. 定理}
+\par (1) 同构关系是一种等价关系；
+\par (2) 线性同构不仅将线性相关的向量组映射为线性相关的向量组，而且将线性无关的向量组映射为线性无关的向量组；
+\par (3) 同一个数域 \(\mathbb{F}\) 上的线性空间同构的充要条件是它们具有相同的维数。
+
+\subsection{基变换与过渡矩阵}
+
+\ItemHeading{1. 过渡矩阵}
+设 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 和 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 是 \(n\) 维线性空间 \(V\) 的两组基，若
+\[
+\begin{cases}
+\symbfit{f}_1=a_{11}\symbfit{e}_1+a_{21}\symbfit{e}_2+\cdots+a_{n1}\symbfit{e}_n,\\
+\symbfit{f}_2=a_{12}\symbfit{e}_1+a_{22}\symbfit{e}_2+\cdots+a_{n2}\symbfit{e}_n,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+\symbfit{f}_n=a_{1n}\symbfit{e}_1+a_{2n}\symbfit{e}_2+\cdots+a_{nn}\symbfit{e}_n,
+\end{cases}
+\]
+则矩阵
+\[
+\symbfit{A}=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{pmatrix}
+\]
+称为从基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 的过渡矩阵。
+
+%% PDF 130 / 原印 120
+\ItemHeading{2. 同一向量在不同基下坐标向量的关系}
+设 \(V\) 是数域 \(\mathbb{F}\) 上 \(n\) 维线性空间，从基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 的过渡矩阵为 \(\symbfit{A}=(a_{ij})\)。若 \(V\) 中向量 \(\symbfit{\alpha}\) 在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 下的坐标向量是 \((x_1,\allowbreak x_2,\allowbreak \cdots,\allowbreak x_n)'\)，在基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 下的坐标向量是 \((y_1,\allowbreak y_2,\allowbreak \cdots,\allowbreak y_n)'\)，则
+\[
+\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix}
+=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{pmatrix}
+\begin{pmatrix}y_1\\y_2\\\vdots\\y_n\end{pmatrix}.
+\]
+
+\ItemHeading{3. 定理}
+矩阵 \(\symbfit{A}\) 是 \(n\) 维线性空间 \(V\) 的基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 的过渡矩阵，则 \(\symbfit{A}\) 是可逆矩阵且从基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 到基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 的过渡矩阵为 \(\symbfit{A}^{-1}\)。又若 \(\symbfit{B}\) 是从基 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 到基 \(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_n\}\) 的过渡矩阵，则从基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到基 \(\{\symbfit{g}_1,\allowbreak \symbfit{g}_2,\allowbreak \cdots,\allowbreak \symbfit{g}_n\}\) 的过渡矩阵为 \(\symbfit{AB}\)。
+
+\subsection{子空间}
+
+\ItemHeading{1. 定义}
+设 \(V\) 是数域 \(\mathbb{F}\) 上的线性空间，\(U\) 是 \(V\) 的非空子集，若 \(U\) 在 \(V\) 的向量加法与数乘下也成为线性空间，则称 \(U\) 是 \(V\) 的子空间。
+
+要验证线性空间 \(V\) 的非空子集 \(U\) 是子空间，只要验证 \(U\) 中元素在向量加法与数乘下封闭即可。
+
+\ItemHeading{2. 子空间的运算}
+设 \(V_1,\allowbreak V_2\) 是线性空间 \(V\) 的子空间，定义 \(V_1+V_2=\{v_1+v_2\mid v_1\in V_1,\allowbreak \,v_2\in V_2\}\)，则 \(V_1+V_2\) 是 \(V\) 的子空间，称为 \(V_1\) 与 \(V_2\) 的和空间。又交集 \(V_1\cap V_2\) 也是 \(V\) 的子空间，称为 \(V_1\) 与 \(V_2\) 的交空间。
+
+\ItemHeading{3. 生成}
+设 \(S\) 是线性空间 \(V\) 的子集，\(V\) 中所有包含 \(S\) 的子空间的交称为由子集 \(S\) 生成的子空间，记为 \(L(S)\)。\(L(S)\) 是 \(V\) 中包含子集 \(S\) 的最小子空间，它由 \(S\) 中向量所有可能的线性组合组成。
+
+%% PDF 131 / 原印 121
+\ItemHeading{4. 直和}
+设 \(V_1,\allowbreak V_2,\allowbreak \cdots,\allowbreak V_k\) 是线性空间 \(V\) 的子空间，若对任意的 \(i\ (1\le i\le k)\)，均有
+\[
+V_i\cap(V_1+\cdots+V_{i-1}+V_{i+1}+\cdots+V_k)=0,
+\]
+则称和 \(V_1+V_2+\cdots+V_k\) 是直接和，简称直和，记为 \(V_1\oplus V_2\oplus \cdots\oplus V_k\)。
+
+\ItemHeading{5. 定理}
+设 \(V_1,\allowbreak V_2,\allowbreak \cdots,\allowbreak V_k\) 是线性空间 \(V\) 的子空间，\(V_0=V_1+V_2+\cdots+V_k\)，则下列命题等价：
+\par (1) \(V_0=V_1\oplus V_2\oplus \cdots\oplus V_k\) 是直和；
+\par (2) 对任意的 \(2\le i\le k\)，有 \(V_i\cap(V_1+V_2+\cdots+V_{i-1})=0\)；
+\par (3) \(\dim V_0=\dim V_1+\dim V_2+\cdots+\dim V_k\)；
+\par (4) \(V_1,\allowbreak V_2,\allowbreak \cdots,\allowbreak V_k\) 的一组基可以拼成 \(V_0\) 的一组基；
+\par (5) \(V_0\) 中的向量表示为 \(V_1,\allowbreak V_2,\allowbreak \cdots,\allowbreak V_k\) 中的向量之和时其表示唯一。
+
+\ItemHeading{6. 定理（交和空间维数公式）}
+设 \(V_1,\allowbreak V_2\) 是线性空间 \(V\) 的两个子空间，则
+\[
+\dim(V_1+V_2)=\dim V_1+\dim V_2-\dim(V_1\cap V_2).
+\]
+
+\subsection{矩阵的秩}
+
+\ItemHeading{1. 定义}
+设 \(\symbfit{A}\) 是 \(m\times n\) 矩阵，\(\symbfit{A}\) 的行向量组（或列向量组）的秩定义为 \(\symbfit{A}\) 的秩。
+
+\ItemHeading{2. 定理}
+矩阵的秩在矩阵的初等变换下不变。
+
+\ItemHeading{3. 推论}
+\par (1) 对任意一个秩为 \(r\) 的 \(m\times n\) 矩阵 \(\symbfit{A}\)，总存在 \(m\) 阶非异阵 \(\symbfit{P}\) 和 \(n\) 阶非异阵 \(\symbfit{Q}\)，使得
+\[
+\symbfit{PAQ}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+\par (2) 任一矩阵与非异阵相乘，其秩不变。
+
+%% PDF 132 / 原印 122
+\par (3) \(n\) 阶方阵是可逆阵的充要条件是它是满秩阵，即它的秩等于 \(n\)。
+\par (4) 两个 \(m\times n\) 矩阵等价（相抵）的充要条件是它们具有相同的秩。
+
+\ItemHeading{4. 定理}
+矩阵 \(\symbfit{A}\) 的秩等于 \(r\) 的充要条件是 \(\symbfit{A}\) 有一个 \(r\) 阶子式不等于零，而 \(\symbfit{A}\) 的所有 \(r+1\) 阶子式都等于零。
+
+\subsection{线性方程组的解}
+
+\ItemHeading{1. 定理}
+设有 \(n\) 个未知数 \(m\) 个方程式组成的线性方程组
+\[
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m.
+\end{cases}
+\]
+它的系数矩阵记为 \(\symbfit{A}\)，增广矩阵记为 \(\widetilde{\symbfit{A}}\)，则
+\par (1) 若 \(\widetilde{\symbfit{A}}\) 和 \(\symbfit{A}\) 的秩都等于 \(n\)，则方程组有且只有一组解。
+\par (2) 若 \(\widetilde{\symbfit{A}}\) 和 \(\symbfit{A}\) 的秩相等但小于 \(n\)，则方程组有无穷多组解。
+\par (3) 若 \(\widetilde{\symbfit{A}}\) 和 \(\symbfit{A}\) 的秩不相等，则方程组无解。
+
+\ItemHeading{2. 定义}
+设 \(\symbfit{Ax}=\mathbf{0}\) 是 \(n\) 个变元 \(m\) 个方程式的齐次线性方程组。假设 \(\symbfit{\eta}_1,\allowbreak \symbfit{\eta}_2,\allowbreak \cdots,\allowbreak \symbfit{\eta}_k\) 是它的一组解向量，若这组解向量线性无关且方程组的任意一个解向量均可表示为它们的线性组合，则 \(\symbfit{\eta}_1,\allowbreak \symbfit{\eta}_2,\allowbreak \cdots,\allowbreak \symbfit{\eta}_k\) 称为齐次线性方程组 \(\symbfit{Ax}=\mathbf{0}\) 的一个基础解系。
+
+\ItemHeading{3. 定理}
+设 \(\symbfit{Ax}=\mathbf{0}\) 是 \(n\) 个变元 \(m\) 个方程式的齐次线性方程组。假设系数矩阵 \(\symbfit{A}\) 的秩等于 \(r<n\)，则方程组有非零解且每个基础解系均由 \(n-r\) 个向量组成。
+
+\ItemHeading{4. 定理}
+设 \(\symbfit{Ax}=\symbfit{\beta}\) 是 \(n\) 个变元 \(m\) 个方程式的非齐次线性方程组。假设 \(\symbfit{A}\) 的秩等于增广矩阵 \(\widetilde{\symbfit{A}}\) 的秩，又假设该方程组的相伴齐次线性方程组（或称导出组）\(\symbfit{Ax}=\mathbf{0}\) 的基%
+%% PDF 133 / 原印 123（§3.2 标题前）
+础解系为 \(\symbfit{\eta}_1,\allowbreak \symbfit{\eta}_2,\allowbreak \cdots,\allowbreak \symbfit{\eta}_{n-r}\)，向量 \(\symbfit{\gamma}\) 是 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 的一个解（也称为特解），则非齐次线性方程组 \(\symbfit{A}\symbfit{x}=\symbfit{\beta}\) 的所有解均可表示为下列形状：
+\[
+a_1\symbfit{\eta}_1+a_2\symbfit{\eta}_2+\cdots+a_{n-r}\symbfit{\eta}_{n-r}+\symbfit{\gamma},
+\]
+其中 \(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_{n-r}\) 可取任意数。

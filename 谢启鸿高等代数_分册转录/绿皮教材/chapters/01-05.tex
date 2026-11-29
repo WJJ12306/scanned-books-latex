@@ -1,0 +1,301 @@
+\SourcePage{44-5}{28}
+\section{行列式的计算}
+
+我们已经看到，线性方程组可以用行列式求解。但是当未知数个数很多时，行列式的阶将很大，用行列式的定义来计算高阶行列式是非常麻烦的。有没有好办法使得行列式的计算简单一些？这是本节要研究的问题。
+
+我们先来看下面一个例子。
+
+\BookEntry{例 1.5.1}{ex:1.5.1}设有行列式
+\[
+|\BookA|=\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\0&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\0&a_{n2}&\cdots&a_{nn}},
+\]
+即 \(|\BookA|\) 的第一列除了第一个元素外都等于零，则 \(|\BookA|=a_{11}M_{11}\)。
+
+\SourcePage{45}{29}
+注意 \(M_{11}\) 是一个 \(n-1\) 阶行列式。这个命题启发我们，如果能设法把一个行列式变成上例中行列式的形状，那么就可以将这个行列式“降阶处理”。不断地重复这个过程，就可以将高阶行列式的值计算出来。如何做到这一点？我们来看下面的例子。
+
+\BookEntry{例 1.5.2}{ex:1.5.2}计算下列行列式：
+\[
+|\BookA|=\BookD{1&0&2&1\\2&-1&1&0\\1&0&0&3\\-1&0&2&1}.
+\]
+\BookSolution 我们的目的首先是设法将 \(|\BookA|\) 的第一列中的第二、第三及第四行的元素变为零。为此，先将 \(|\BookA|\) 的第一行乘以 \(-2\) 加到第二行上去，由性质 7 可知 \(|\BookA|\) 的值不变，我们用下列记号来表示这个过程：
+\[
+\underset{R_2\gets R_2-2R_1}{\BookD{1&0&2&1\\2&-1&1&0\\1&0&0&3\\-1&0&2&1}}
+=\BookD{1&0&2&1\\0&-1&-3&-2\\1&0&0&3\\-1&0&2&1}.
+\]
+再将第一行乘以 \(-1\) 加到第三行上，即
+\[
+\underset{R_3\gets R_3-R_1}{\BookD{1&0&2&1\\0&-1&-3&-2\\1&0&0&3\\-1&0&2&1}}
+=\BookD{1&0&2&1\\0&-1&-3&-2\\0&0&-2&2\\-1&0&2&1}.
+\]
+再将第一行加到第四行上去：
+\[
+\underset{R_4\gets R_4+R_1}{\BookD{1&0&2&1\\0&-1&-3&-2\\0&0&-2&2\\-1&0&2&1}}
+=\BookD{1&0&2&1\\0&-1&-3&-2\\0&0&-2&2\\0&0&4&2}.
+\]
+这样就把 \(|\BookA|\) 的第一列除第一行外的元素全化为零，于是可将行列式降阶处理：
+\[
+|\BookA|=1\cdot\BookD{-1&-3&-2\\0&-2&2\\0&4&2}.
+\]
+\SourcePage{46}{30}
+\noindent 在上面的三阶行列式中第一列元素除 \(-1\) 外都是零，又可作降阶处理：
+\[
+|\BookA|=(-1)\cdot\BookD{-2&2\\4&2}.
+\]
+对二阶行列式可直接用定义计算出它的值：
+\[
+|\BookA|=(-1)(-4-8)=12.
+\]
+
+我们详细分析了求 \(|\BookA|\) 值的过程。在实际运算过程中，常把上述运算简写为
+\[
+\begin{aligned}
+&\underset{\substack{R_2\gets R_2-2R_1\\R_3\gets R_3-R_1\\R_4\gets R_4+R_1}}{\BookD{1&0&2&1\\2&-1&1&0\\1&0&0&3\\-1&0&2&1}}
+=\BookD{1&0&2&1\\0&-1&-3&-2\\0&0&-2&2\\0&0&4&2}\\
+&\quad=\BookD{-1&-3&-2\\0&-2&2\\0&4&2}
+=-\BookD{-2&2\\4&2}=-(-4-8)=12.
+\end{aligned}
+\]
+上面的方法是基于行列式可按列展开这一事实。同理，由于行列式也可按行展开，故可采用将第一行除第一个元素外都消为零的办法来求行列式的值。仍以上面的行列式为例，采用行消去法：
+\[
+\underset{\substack{C_3\gets C_3-2C_1\\C_4\gets C_4-C_1}}{\BookD{1&0&2&1\\2&-1&1&0\\1&0&0&3\\-1&0&2&1}}
+=\BookD{1&0&0&0\\2&-1&-3&-2\\1&0&-2&2\\-1&0&4&2}
+=\BookD{-1&-3&-2\\0&-2&2\\0&4&2}.
+\]
+这时再按列展开即可。
+
+究竟何时用行消去法，何时用列消去法，要具体分析，看用哪种方法能较顺利地降阶。在计算一个行列式中可以交叉地使用这两种方法。
+
+有时会出现这样的情形，行列式的第一行第一列的元素等于零，这时可用其他非零元素来消去别的行或列，再将行列式降阶。
+
+\SourcePage{47}{31}
+\BookEntry{例 1.5.3}{ex:1.5.3}计算行列式：
+\[
+|\BookA|=\BookD{0&-2&4\\2&5&-1\\6&1&7}.
+\]
+\BookSolution 这时可将第二行乘以 \(-3\) 加到第三行上去再按定义展开：
+\[
+\begin{aligned}
+\BookD{0&-2&4\\2&5&-1\\6&1&7}
+&=\BookD{0&-2&4\\2&5&-1\\0&-14&10}
+=(-1)^{2+1}\cdot2\cdot\BookD{-2&4\\-14&10}\\
+&=-2(-20+56)=-72.
+\end{aligned}
+\]
+
+有时为了方便，我们不必拘泥于消去第一行或第一列的元素，看哪行（列）消为零方便就消去该行（列）。
+
+\BookEntry{例 1.5.4}{ex:1.5.4}计算行列式：
+\[
+|\BookA|=\BookD{7&3&1&-5\\2&6&-3&0\\3&11&-1&4\\-6&5&2&-9}.
+\]
+\BookSolution 这时若消去第一列将出现分数运算。因此我们采用消去第三列的方法：
+\[
+\begin{aligned}
+&\underset{\substack{R_2\gets R_2+3R_1\\R_3\gets R_3+R_1\\R_4\gets R_4-2R_1}}{\BookD{7&3&1&-5\\2&6&-3&0\\3&11&-1&4\\-6&5&2&-9}}
+=\BookD{7&3&1&-5\\23&15&0&-15\\10&14&0&-1\\-20&-1&0&1}\\
+&\quad=(-1)^{1+3}\underset{C_3\gets C_3+C_2}{\BookD{23&15&-15\\10&14&-1\\-20&-1&1}}
+=\BookD{23&15&0\\10&14&13\\-20&-1&0}\\
+&\quad=(-1)^{2+3}\cdot13\cdot\BookD{23&15\\-20&-1}
+=-13(-23+300)=-3601.
+\end{aligned}
+\]
+
+如果一个行列式中某一行或某一列有公因子，则根据性质 3 可以将它提出来，这样往往能简化计算。
+
+\SourcePage{48}{32}
+\BookEntry{例 1.5.5}{ex:1.5.5}计算行列式：
+\[
+|\BookA|=\BookD{3&6&12\\2&-3&0\\5&1&2}.
+\]
+\BookSolution 先将第一行中的公因子提出：
+\[
+|\BookA|=3\BookD{1&2&4\\2&-3&0\\5&1&2}.
+\]
+再计算
+\[
+\underset{\substack{R_2\gets R_2-2R_1\\R_3\gets R_3-5R_1}}{\BookD{1&2&4\\2&-3&0\\5&1&2}}
+=\BookD{1&2&4\\0&-7&-8\\0&-9&-18}=\BookD{-7&-8\\-9&-18}=54,
+\]
+因此，\(|\BookA|=3\times54=162\)。
+
+上面详细介绍了计算行列式的方法。在实际计算过程中不必拘于固定的步骤，可以根据不同的情况灵活运用行列式的性质，较快地计算出行列式的值。其原则是尽可能多地使行列式的元素变为零，尽可能快地将行列式降阶处理。
+
+下面举几个文字行列式的例子。
+
+\BookEntry{例 1.5.6}{ex:1.5.6}计算 \(n\) 阶 Vandermonde（范德蒙）行列式：
+\[
+V_n=\BookD{1&x_1&x_1^2&\cdots&x_1^{n-2}&x_1^{n-1}\\
+1&x_2&x_2^2&\cdots&x_2^{n-2}&x_2^{n-1}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+1&x_{n-1}&x_{n-1}^2&\cdots&x_{n-1}^{n-2}&x_{n-1}^{n-1}\\
+1&x_n&x_n^2&\cdots&x_n^{n-2}&x_n^{n-1}}.
+\]
+\BookSolution 我们采用行消去法。将第 \(n-1\) 列乘以 \(-x_n\) 后加到第 \(n\) 列上，再将第 \(n-2\) 列乘以 \(-x_n\) 加到第 \(n-1\) 列上。这样一直做下去，直至将第一列乘以 \(-x_n\)
+\SourcePage{49}{33}
+加到第二列上为止。每次这样变形后行列式的值不改变，于是
+{\setlength{\arraycolsep}{2pt}\small
+\[
+\begin{aligned}
+V_n&=\BookD{1&x_1-x_n&x_1^2-x_1x_n&\cdots&x_1^{n-2}-x_1^{n-3}x_n&x_1^{n-1}-x_1^{n-2}x_n\\
+1&x_2-x_n&x_2^2-x_2x_n&\cdots&x_2^{n-2}-x_2^{n-3}x_n&x_2^{n-1}-x_2^{n-2}x_n\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+1&x_{n-1}-x_n&x_{n-1}^2-x_{n-1}x_n&\cdots&x_{n-1}^{n-2}-x_{n-1}^{n-3}x_n&x_{n-1}^{n-1}-x_{n-1}^{n-2}x_n\\
+1&0&0&\cdots&0&0}\\
+&=(-1)^{n+1}\BookD{x_1-x_n&x_1(x_1-x_n)&\cdots&x_1^{n-3}(x_1-x_n)&x_1^{n-2}(x_1-x_n)\\
+x_2-x_n&x_2(x_2-x_n)&\cdots&x_2^{n-3}(x_2-x_n)&x_2^{n-2}(x_2-x_n)\\
+\vdots&\vdots&&\vdots&\vdots\\
+x_{n-1}-x_n&x_{n-1}(x_{n-1}-x_n)&\cdots&x_{n-1}^{n-3}(x_{n-1}-x_n)&x_{n-1}^{n-2}(x_{n-1}-x_n)}.
+\end{aligned}
+\]}
+将上式中各行公因子提出后得到的 \(n-1\) 阶行列式恰好是一个 \(x_1,x_2,\ldots,x_{n-1}\) 的 \(n-1\) 阶 Vandermonde 行列式，我们记之为 \(V_{n-1}\)。于是
+\[
+\begin{aligned}
+V_n&=(-1)^{n+1}(x_1-x_n)(x_2-x_n)\cdots(x_{n-1}-x_n)\\
+&\qquad\cdot\BookD{1&x_1&x_1^2&\cdots&x_1^{n-2}\\1&x_2&x_2^2&\cdots&x_2^{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\1&x_{n-1}&x_{n-1}^2&\cdots&x_{n-1}^{n-2}}\\
+&=(x_n-x_1)(x_n-x_2)\cdots(x_n-x_{n-1})V_{n-1}.
+\end{aligned}
+\]
+我们得到了递推公式：
+\[
+V_n=(x_n-x_1)(x_n-x_2)\cdots(x_n-x_{n-1})V_{n-1}.
+\]
+于是
+\[
+V_n=\prod_{1\le i<j\le n}(x_j-x_i),
+\]
+这里 \(\Pi\) 表示连乘积，\(i,j\) 在保持 \(i<j\) 的条件下遍历 \(1\) 到 \(n\)。例如，
+\[
+V_4=(x_4-x_1)(x_4-x_2)(x_4-x_3)(x_3-x_1)(x_3-x_2)(x_2-x_1),
+\]
+\[
+V_5=(x_5-x_1)(x_5-x_2)(x_5-x_3)(x_5-x_4)V_4.
+\]
+
+
+\SourcePage{50}{34}
+\BookEntry{例 1.5.7}{ex:1.5.7}求下列行列式的值：
+\[
+F_n=\BookD{\lambda&0&0&\cdots&0&a_n\\-1&\lambda&0&\cdots&0&a_{n-1}\\
+0&-1&\lambda&\cdots&0&a_{n-2}\\\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&\lambda&a_2\\0&0&0&\cdots&-1&\lambda+a_1}.
+\]
+\BookSolution 按第一行展开并注意到以下两点：一是 \(a_n\) 的余子式是一个上三角行列式，故其值等于 \((-1)^{n-1}\)；二是 \(\lambda\) 的余子式是与 \(F_n\) 相类似的 \(n-1\) 阶行列式，我们记之为 \(F_{n-1}\)，于是
+\[
+F_n=\lambda F_{n-1}+(-1)^{1+n}(-1)^{n-1}a_n=\lambda F_{n-1}+a_n.
+\]
+利用递推关系不难求得
+\[
+F_n=\lambda^n+a_1\lambda^{n-1}+a_2\lambda^{n-2}+\cdots+a_n.
+\]
+
+\BookEntry{例 1.5.8}{ex:1.5.8}求证：
+\[
+|\BookA|=\BookD{ax+by&ay+bz&az+bx\\ay+bz&az+bx&ax+by\\az+bx&ax+by&ay+bz}
+=(a^3+b^3)\BookD{x&y&z\\y&z&x\\z&x&y}.
+\]
+\BookProof 注意到行列式 \(|\BookA|\) 的每个元素都是两个数之和，根据行列式的性质 6，可依次将第一列、第二列、第三列拆分开，得到行列式 \(|\BookA|\) 是 8 个行列式之和。注意到其中 6 个行列式都有两列成比例，从而值为零，最后可得
+\[
+|\BookA|=\BookD{ax&ay&az\\ay&az&ax\\az&ax&ay}+\BookD{by&bz&bx\\bz&bx&by\\bx&by&bz}
+=(a^3+b^3)\BookD{x&y&z\\y&z&x\\z&x&y}.\ \qedbook
+\]
+
+\BookEntry{例 1.5.9}{ex:1.5.9}计算下列 \(n\) 阶行列式：
+\[
+|\BookA|=\BookD{x&a&a&\cdots&a\\a&x&a&\cdots&a\\a&a&x&\cdots&a\\\vdots&\vdots&\vdots&&\vdots\\a&a&a&\cdots&x}.
+\]
+\SourcePage{51}{35}
+\BookSolution 将第二行、第三行直至第 \(n\) 行都加到第一行上，\(|\BookA|\) 的值不变：
+{\setlength{\arraycolsep}{2.5pt}
+\[
+\begin{aligned}
+|\BookA|&=\BookD{x+(n-1)a&x+(n-1)a&x+(n-1)a&\cdots&x+(n-1)a\\
+a&x&a&\cdots&a\\a&a&x&\cdots&a\\\vdots&\vdots&\vdots&&\vdots\\a&a&a&\cdots&x}\\
+&=(x+(n-1)a)\BookD{1&1&1&\cdots&1\\a&x&a&\cdots&a\\a&a&x&\cdots&a\\\vdots&\vdots&\vdots&&\vdots\\a&a&a&\cdots&x}.
+\end{aligned}
+\]}
+再将第一行乘以 \(-a\) 分别加到第二行、第三行，直至第 \(n\) 行上，得
+\[
+\begin{aligned}
+|\BookA|&=(x+(n-1)a)\BookD{1&1&1&\cdots&1\\0&x-a&0&\cdots&0\\0&0&x-a&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\0&0&0&\cdots&x-a}\\
+&=(x+(n-1)a)(x-a)^{n-1}.
+\end{aligned}
+\]
+
+\BookEntry{例 1.5.10}{ex:1.5.10}计算
+\[
+|\BookA|=\BookD{x&y&z&w\\y&x&w&z\\z&w&x&y\\w&z&y&x}.
+\]
+\BookSolution 将第二列、第三列和第四列都加到第一列上，\(|\BookA|\) 的值不变：
+\[
+|\BookA|=\BookD{x+y+z+w&y&z&w\\x+y+z+w&x&w&z\\x+y+z+w&w&x&y\\x+y+z+w&z&y&x}
+=(x+y+z+w)\BookD{1&y&z&w\\1&x&w&z\\1&w&x&y\\1&z&y&x}.
+\]
+
+\SourcePage{52}{36}
+\noindent 再将第一行乘以 \(-1\) 分别加到第二行、第三行和第四行上，得
+\[
+\begin{aligned}
+|\BookA|&=(x+y+z+w)\BookD{1&y&z&w\\0&x-y&w-z&z-w\\0&w-y&x-z&y-w\\0&z-y&y-z&x-w}\\
+&=(x+y+z+w)\BookD{x-y&w-z&z-w\\w-y&x-z&y-w\\z-y&y-z&x-w}.
+\end{aligned}
+\]
+再将第二列分别加到第一列和第三列上，得
+\[
+\begin{aligned}
+|\BookA|&=(x+y+z+w)\BookD{x+w-y-z&w-z&0\\x+w-y-z&x-z&x+y-z-w\\0&y-z&x+y-z-w}\\
+&=(x+y+z+w)(x+y-z-w)(x+w-y-z)\BookD{1&w-z&0\\1&x-z&1\\0&y-z&1}\\
+&=(x+y+z+w)(x+y-z-w)(x+z-y-w)(x+w-y-z).
+\end{aligned}
+\]
+
+一般来说，文字行列式的计算往往需要较高的技巧。然而在实际问题中人们大量遇到的是数字行列式，这类行列式现在已可借助计算机进行计算，但是懂得行列式的计算原理及行列式的性质对正确应用计算机计算行列式是有益的。
+
+\ExerciseHeading{1.5}
+\begin{enumerate}
+\item 用行列式性质计算下列行列式的值：
+\TwoExercises{\BookD{1&2&-1&2\\3&0&1&5\\1&-2&0&3\\-2&-4&1&6};}
+{\BookD{1&-1&2&-1\\-3&4&1&-1\\2&-5&-3&8\\-2&6&-4&1};}
+\ExercisePair{3}{\BookD{0&1&1&1&1\\1&0&1&1&1\\1&1&0&1&1\\1&1&1&0&1\\1&1&1&1&0};}
+{4}{\BookD{1&2&3&4&5\\2&3&7&10&13\\3&5&11&16&21\\2&-7&7&7&2\\1&4&5&3&10}.}
+\SourcePage{53}{37}
+\item 计算 \(n\) 阶行列式的值：
+\TwoExercises{\BookD{1&1&\cdots&1\\1&\mathrm C_2^1&\cdots&\mathrm C_n^1\\1&\mathrm C_3^2&\cdots&\mathrm C_{n+1}^2\\\vdots&\vdots&&\vdots\\1&\mathrm C_n^{n-1}&\cdots&\mathrm C_{2n-2}^{n-1}};}
+{\BookD{1&2&3&\cdots&n\\-1&0&3&\cdots&n\\-1&-2&0&\cdots&n\\\vdots&\vdots&\vdots&&\vdots\\-1&-2&-3&\cdots&0};}
+\ExercisePair{3}{\BookD{a_1b_1&a_1b_2&a_1b_3&\cdots&a_1b_n\\a_1b_2&a_2b_2&a_2b_3&\cdots&a_2b_n\\
+a_1b_3&a_2b_3&a_3b_3&\cdots&a_3b_n\\\vdots&\vdots&\vdots&&\vdots\\a_1b_n&a_2b_n&a_3b_n&\cdots&a_nb_n};}
+{4}{\BookD{a&0&\cdots&0&1\\0&a&\cdots&0&0\\\vdots&\vdots&&\vdots&\vdots\\0&0&\cdots&a&0\\1&0&\cdots&0&a}.}
+\item 设 \(b_{ij}=(a_{i1}+a_{i2}+\cdots+a_{in})-a_{ij}\)，求证：
+\[
+\BookD{b_{11}&\cdots&b_{1n}\\\vdots&&\vdots\\b_{n1}&\cdots&b_{nn}}
+=(-1)^{n-1}(n-1)\BookD{a_{11}&\cdots&a_{1n}\\\vdots&&\vdots\\a_{n1}&\cdots&a_{nn}}.
+\]
+\item 利用 Vandermonde 行列式计算下列行列式的值：
+\[
+\BookD{a_1^{n-1}&a_1^{n-2}b_1&\cdots&a_1b_1^{n-2}&b_1^{n-1}\\
+a_2^{n-1}&a_2^{n-2}b_2&\cdots&a_2b_2^{n-2}&b_2^{n-1}\\
+\vdots&\vdots&&\vdots&\vdots\\a_n^{n-1}&a_n^{n-2}b_n&\cdots&a_nb_n^{n-2}&b_n^{n-1}}.
+\]
+\item 设 \(f_i(x)\)（\(i=1,2,\ldots,n\)）是次数不超过 \(n-2\) 的多项式，求证：对任意 \(n\) 个数 \(a_1,a_2,\ldots,a_n\)，均有
+\[
+\BookD{f_1(a_1)&f_1(a_2)&\cdots&f_1(a_n)\\f_2(a_1)&f_2(a_2)&\cdots&f_2(a_n)\\\vdots&\vdots&&\vdots\\f_n(a_1)&f_n(a_2)&\cdots&f_n(a_n)}=0.
+\]
+
+提示：若 \(a_2,\ldots,a_n\) 中有重复值，行列式有相同的两列。否则，下列关于 \(x\) 的行列式次数不超过 \(n-2\)，却有 \(a_2,\ldots,a_n\) 这 \(n-1\) 个不同的零点，故恒为零：
+\[
+\BookD{f_1(x)&f_1(a_2)&\cdots&f_1(a_n)\\f_2(x)&f_2(a_2)&\cdots&f_2(a_n)\\\vdots&\vdots&&\vdots\\f_n(x)&f_n(a_2)&\cdots&f_n(a_n)}.
+\]
+
+\SourcePage{54}{38}
+\item 设 \(t\) 是一个参数，
+\[
+|\BookA(t)|=\BookD{a_{11}+t&a_{12}+t&\cdots&a_{1n}+t\\a_{21}+t&a_{22}+t&\cdots&a_{2n}+t\\\vdots&\vdots&&\vdots\\a_{n1}+t&a_{n2}+t&\cdots&a_{nn}+t},
+\]
+求证：
+\[
+|\BookA(t)|=|\BookA(0)|+t\sum_{i,j=1}^n A_{ij},
+\]
+其中 \(A_{ij}\) 是 \(a_{ij}\) 在 \(|\BookA(0)|\) 中的代数余子式。
+\end{enumerate}
+

@@ -1,0 +1,113 @@
+%% 来源：PDF 205 / 原印 195
+\section{线性映射及其运算}
+在许多问题中，常常需要定义向量空间之间的线性映射（或某一向量空间上的线性变换）。一般来说，无须对向量空间中的每个元素进行定义，我们可采用下列两种方法来简化定义：第一，只要对向量空间的基向量进行定义即可；第二，若向量空间可分解为两个（或多个）子空间的直和，则只要对每个子空间进行定义即可。第一种方法的理论基础是下面的\hyperref[ex:4.1]{例 4.1}；第二种方法的理论基础是下面的\hyperref[ex:4.2]{例 4.2}。后面的几个例子用来说明其应用。
+
+\BookEntry{例 4.1}{ex:4.1}
+设 \(V\) 和 \(U\) 是数域 \(\mathbb{F}\) 上的向量空间，\(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 是 \(V\) 的一组基，\(\symbfit{u}_1,\allowbreak \symbfit{u}_2,\allowbreak \cdots,\allowbreak \symbfit{u}_n\) 是 \(U\) 中 \(n\) 个向量，求证：存在唯一的 \(V\) 到 \(U\) 的线性映射 \(\varphi\)，使得 \(\varphi(\symbfit{e}_i)=\symbfit{u}_i\)。
+
+证明\quad 先证存在性。对任意的 \(\symbfit{\alpha}\in V\)，设 \(\symbfit{\alpha}=a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n\)，则 \(a_1,a_2,\cdots,a_n\) 被 \(\symbfit{\alpha}\) 唯一确定。令
+\[
+\varphi(\symbfit{\alpha})=a_1\symbfit{u}_1+a_2\symbfit{u}_2+\cdots+a_n\symbfit{u}_n,
+\]
+%% 来源：PDF 206 / 原印 196
+则 \(\varphi\) 是 \(V\) 到 \(U\) 的映射。若另有 \(\symbfit{\beta}=b_1\symbfit{e}_1+b_2\symbfit{e}_2+\cdots+b_n\symbfit{e}_n\)，则
+\[
+\varphi(\symbfit{\alpha}+\symbfit{\beta})=(a_1+b_1)\symbfit{u}_1+(a_2+b_2)\symbfit{u}_2+\cdots+(a_n+b_n)\symbfit{u}_n
+=\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta}).
+\]
+又对 \(\mathbb{F}\) 中的任意元素 \(k\)，有
+\[
+\varphi(k\symbfit{\alpha})=ka_1\symbfit{u}_1+ka_2\symbfit{u}_2+\cdots+ka_n\symbfit{u}_n=k\varphi(\symbfit{\alpha}).
+\]
+因此 \(\varphi\) 是线性映射，显然它满足 \(\varphi(\symbfit{e}_i)=\symbfit{u}_i\)。
+
+设另有 \(V\) 到 \(U\) 的线性映射 \(\psi\) 满足 \(\psi(\symbfit{e}_i)=\symbfit{u}_i\)，则对任意的 \(\symbfit{\alpha}\in V\)，有
+\begin{align*}
+\psi(\symbfit{\alpha})&=\psi(a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n)\\
+&=a_1\psi(\symbfit{e}_1)+a_2\psi(\symbfit{e}_2)+\cdots+a_n\psi(\symbfit{e}_n)\\
+&=a_1\symbfit{u}_1+a_2\symbfit{u}_2+\cdots+a_n\symbfit{u}_n=\varphi(\symbfit{\alpha}).
+\end{align*}
+因此 \(\psi=\varphi\)，这就证明了唯一性。\(\mdlgwhtsquare\)
+
+注\quad 这是一个重要的命题，通常称为线性扩张定理。它表明只要选定 \(V\) 的一组基和 \(U\) 中 \(n\) 个向量，则有且仅有一个线性映射将基向量映到对应的向量。后面我们将经常采用线性扩张定理来构造线性映射以及判定两个线性映射是否相等。
+
+\BookEntry{例 4.2}{ex:4.2}
+设线性空间 \(V=V_1\oplus V_2\)，并且 \(\varphi_1\) 及 \(\varphi_2\) 分别是 \(V_1,V_2\) 到 \(U\) 的线性映射，求证：存在唯一的从 \(V\) 到 \(U\) 的线性映射 \(\varphi\)，当 \(\varphi\) 限制在 \(V_i\) 上时等于 \(\varphi_i\)。
+
+证明\quad 因为 \(V=V_1\oplus V_2\)，故对任意的 \(\symbfit{\alpha}\in V\)，\(\symbfit{\alpha}\) 可唯一地写为 \(\symbfit{\alpha}=\symbfit{\alpha}_1+\symbfit{\alpha}_2\)，其中 \(\symbfit{\alpha}_1\in V_1,\allowbreak \symbfit{\alpha}_2\in V_2\)。令 \(\varphi(\symbfit{\alpha})=\varphi_1(\symbfit{\alpha}_1)+\varphi_2(\symbfit{\alpha}_2)\)，则 \(\varphi\) 是 \(V\) 到 \(U\) 的映射。不难验证 \(\varphi\) 保持加法和数乘，因此 \(\varphi\) 是线性映射。若另有线性映射 \(\psi\)，它在 \(V_i\) 上的限制等于 \(\varphi_i\)，则
+\[
+\psi(\symbfit{\alpha})=\psi(\symbfit{\alpha}_1)+\psi(\symbfit{\alpha}_2)=\varphi_1(\symbfit{\alpha}_1)+\varphi_2(\symbfit{\alpha}_2)=\varphi(\symbfit{\alpha}).
+\]
+因此 \(\psi=\varphi\)，唯一性得证。\(\mdlgwhtsquare\)
+
+注\quad 例 4.2 可以推广到多个子空间的情形：设 \(V=V_1\oplus\cdots\oplus V_m\)，给定线性映射 \(\varphi_i:V_i\to U\ (1\le i\le m)\)，则存在唯一的线性映射 \(\varphi:V\to U\)，使得 \(\varphi|_{V_i}=\varphi_i\ (1\le i\le m)\)。我们可以把这样的线性映射 \(\varphi\) 简记为 \(\varphi_1\oplus\cdots\oplus\varphi_m\)。
+
+\BookEntry{例 4.3}{ex:4.3}
+设 \(\varphi\) 是有限维线性空间 \(V\) 到 \(U\) 的线性映射，求证：必存在 \(U\) 到 \(V\) 的线性映射 \(\psi\)，使得 \(\varphi\psi\varphi=\varphi\)。
+
+%% 来源：PDF 207 / 原印 197
+证明\quad 设 \(V\) 和 \(U\) 的维数分别是 \(n\) 和 \(m\)。由\hyperref[ex:4.22]{例 4.22} 可知，存在 \(V\) 和 \(U\) 的基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\},\allowbreak \{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_m\}\)，使得 \(\varphi\) 在这两组基下的表示矩阵为
+\[
+\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+这就是 \(\varphi(\symbfit{e}_i)=\symbfit{f}_i,\allowbreak \ 1\le i\le r\)；\(\varphi(\symbfit{e}_j)=\symbf{0},\allowbreak \ r+1\le j\le n\)。定义 \(\psi\) 是 \(U\) 到 \(V\) 的线性映射，它在基上的作用为
+\[
+\psi(\symbfit{f}_i)=\symbfit{e}_i,\ 1\le i\le r;\quad \psi(\symbfit{f}_j)=\symbf{0},\ r+1\le j\le m,
+\]
+则在 \(V\) 的基上，有
+\begin{gather*}
+\varphi\psi\varphi(\symbfit{e}_i)=\varphi\psi(\symbfit{f}_i)=\varphi(\symbfit{e}_i),\ 1\le i\le r;\\
+\varphi\psi\varphi(\symbfit{e}_j)=\varphi\psi(\symbf{0})=\symbf{0}=\varphi(\symbfit{e}_j),\ r+1\le j\le n.
+\end{gather*}
+于是 \(\varphi\psi\varphi=\varphi\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.4}{ex:4.4}
+设有数域 \(\mathbb{F}\) 上的有限维线性空间 \(V,V'\)，又 \(U\) 是 \(V\) 的子空间，\(\varphi\) 是 \(U\) 到 \(V'\) 的线性映射。求证：必存在 \(V\) 到 \(V'\) 的线性映射 \(\psi\)，它在 \(U\) 上的限制就是 \(\varphi\)。
+
+证明\quad 令 \(W\) 是子空间 \(U\) 在 \(V\) 中的补空间，即 \(V=U\oplus W\)。定义 \(\psi\) 为 \(V\) 到 \(V'\) 的线性映射，它在 \(U\) 上的限制是 \(\varphi\)，它在 \(W\) 上的限制是零线性映射，这样的 \(\psi\) 即为所求。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.5}{ex:4.5}
+设 \(V,U\) 是 \(\mathbb{F}\) 上的有限维线性空间，\(\varphi\) 是 \(V\) 到 \(U\) 的线性映射，求证：
+
+(1) \(\varphi\) 是单映射的充要条件是存在 \(U\) 到 \(V\) 的线性映射 \(\psi\)，使 \(\psi\varphi=\mathbf{Id}_V\)，这里 \(\mathbf{Id}_V\) 表示 \(V\) 上的恒等映射；
+
+(2) \(\varphi\) 是满映射的充要条件是存在 \(U\) 到 \(V\) 的线性映射 \(\eta\)，使 \(\varphi\eta=\mathbf{Id}_U\)，这里 \(\mathbf{Id}_U\) 表示 \(U\) 上的恒等映射。
+
+证明\quad (1) 若 \(\psi\varphi=\mathbf{Id}_V\)，则对任意的 \(\symbfit{v}\in\operatorname{Ker}\varphi\)，\(\symbfit{v}=\psi(\varphi(\symbfit{v}))=\symbf{0}\)，即 \(\operatorname{Ker}\varphi=0\)，从而 \(\varphi\) 是单映射。反之，若 \(\varphi\) 是单映射，则定义映射 \(\varphi_1:V\to\operatorname{Im}\varphi\)，它与 \(\varphi\) 有相同的映射法则，但值域变为 \(\operatorname{Im}\varphi\)。容易验证 \(\varphi_1\) 是线性同构。设 \(U_0\) 是 \(\operatorname{Im}\varphi\) 在 \(U\) 中的补空间，即 \(U=\operatorname{Im}\varphi\oplus U_0\)。定义 \(\psi\) 为 \(U\) 到 \(V\) 的线性映射，它在 \(\operatorname{Im}\varphi\) 上的限制为 \(\varphi_1^{-1}\)，它在 \(U_0\) 上的限制是零线性映射，则容易验证 \(\psi\varphi=\mathbf{Id}_V\) 成立。
+
+(2) 若 \(\varphi\eta=\mathbf{Id}_U\)，则对任意的 \(\symbfit{u}\in U\)，\(\symbfit{u}=\varphi(\eta(\symbfit{u}))\)，从而 \(\varphi\) 是满映射。反之，若 \(\varphi\) 是满映射，则可取 \(U\) 的一组基 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_m\) 以及 \(V\) 中的向量 \(\symbfit{v}_1,\allowbreak \symbfit{v}_2,\allowbreak \cdots,\allowbreak \symbfit{v}_m\)，使得 \(\varphi(\symbfit{v}_i)=\symbfit{f}_i\ (1\le i\le m)\)。定义 \(\eta\) 为 \(U\) 到 \(V\) 的线性映射，它在基上的作用为 \(\eta(\symbfit{f}_i)=\symbfit{v}_i\ (1\le i\le m)\)，则容易验证 \(\varphi\eta=\mathbf{Id}_U\) 成立。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 208 / 原印 198
+\BookEntry{例 4.6}{ex:4.6}
+设 \(V,U\) 是数域 \(\mathbb{K}\) 上的有限维线性空间，\(\varphi,\psi:V\to U\) 是两个线性映射，证明：存在 \(U\) 上的线性变换 \(\xi\)，使得 \(\psi=\xi\varphi\) 成立的充要条件是 \(\operatorname{Ker}\varphi\subseteq\operatorname{Ker}\psi\)。
+
+证明\quad 先证必要性：任取 \(\symbfit{v}\in\operatorname{Ker}\varphi\)，则 \(\psi(\symbfit{v})=\xi\varphi(\symbfit{v})=\symbf{0}\)，即有 \(\symbfit{v}\in\operatorname{Ker}\psi\)，从而 \(\operatorname{Ker}\varphi\subseteq\operatorname{Ker}\psi\)。再证充分性：设 \(\dim V=n,\allowbreak \ \dim U=m,\allowbreak \ \dim\operatorname{Ker}\varphi=n-r\)。取 \(\operatorname{Ker}\varphi\) 的一组基 \(\symbfit{e}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\)，扩张为 \(V\) 的一组基 \(\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_r,\allowbreak \symbfit{e}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\)。由\hyperref[ex:4.23]{例 4.23} 的证明可知，\(\varphi(\symbfit{e}_1),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_r)\) 是 \(\operatorname{Im}\varphi\) 的一组基，将其扩张为 \(U\) 的一组基 \(\varphi(\symbfit{e}_1),\allowbreak \cdots,\allowbreak \varphi(\symbfit{e}_r),\allowbreak \symbfit{g}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{g}_m\)。定义 \(\xi\) 为 \(U\) 上的线性变换，它在基上的作用为：\(\xi(\varphi(\symbfit{e}_i))=\psi(\symbfit{e}_i)\ (1\le i\le r)\)，\(\xi(\symbfit{g}_j)=\symbf{0}\ (r+1\le j\le m)\)。由于 \(\operatorname{Ker}\varphi\subseteq\operatorname{Ker}\psi\)，故容易验证 \(\psi(\symbfit{e}_i)=\xi\varphi(\symbfit{e}_i)\ (1\le i\le n)\) 成立，从而 \(\psi=\xi\varphi\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.7}{ex:4.7}
+设 \(V,U\) 是数域 \(\mathbb{K}\) 上的有限维线性空间，\(\varphi,\psi:V\to U\) 是两个线性映射，证明：存在 \(V\) 上的线性变换 \(\xi\)，使得 \(\psi=\varphi\xi\) 成立的充要条件是 \(\operatorname{Im}\psi\subseteq\operatorname{Im}\varphi\)。
+
+证明\quad 先证必要性：任取 \(\symbfit{v}\in V\)，则 \(\psi(\symbfit{v})=\varphi(\xi(\symbfit{v}))\in\operatorname{Im}\varphi\)，从而 \(\operatorname{Im}\psi\subseteq\operatorname{Im}\varphi\)。再证充分性：取 \(V\) 的一组基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\)，则 \(\psi(\symbfit{e}_i)\in\operatorname{Im}\psi\subseteq\operatorname{Im}\varphi\)，从而存在 \(\symbfit{f}_i\in V\)，使得 \(\varphi(\symbfit{f}_i)=\psi(\symbfit{e}_i)\ (1\le i\le n)\)。定义 \(\xi\) 为 \(V\) 上的线性变换，它在基上的作用为：\(\xi(\symbfit{e}_i)=\symbfit{f}_i\ (1\le i\le n)\)。容易验证 \(\psi(\symbfit{e}_i)=\varphi\xi(\symbfit{e}_i)\ (1\le i\le n)\) 成立，从而 \(\psi=\varphi\xi\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.8}{ex:4.8}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，\(\symbfit{\alpha}\in V\)。若 \(\varphi^{m-1}(\symbfit{\alpha})\ne\symbf{0}\)，而 \(\varphi^m(\symbfit{\alpha})=\symbf{0}\)，求证：\(\symbfit{\alpha},\allowbreak \varphi(\symbfit{\alpha}),\allowbreak \varphi^2(\symbfit{\alpha}),\allowbreak \cdots,\allowbreak \varphi^{m-1}(\symbfit{\alpha})\) 线性无关。
+
+证明\quad 设有 \(m\) 个数 \(a_0,a_1,\cdots,a_{m-1}\)，使得
+\[
+a_0\symbfit{\alpha}+a_1\varphi(\symbfit{\alpha})+\cdots+a_{m-1}\varphi^{m-1}(\symbfit{\alpha})=\symbf{0}.
+\]
+上式两边同时作用 \(\varphi^{m-1}\)，则有 \(a_0\varphi^{m-1}(\symbfit{\alpha})=\symbf{0}\)，由于 \(\varphi^{m-1}(\symbfit{\alpha})\ne\symbf{0}\)，故 \(a_0=0\)。上式两边同时作用 \(\varphi^{m-2}\)，则有 \(a_1\varphi^{m-1}(\symbfit{\alpha})=\symbf{0}\)，由于 \(\varphi^{m-1}(\symbfit{\alpha})\ne\symbf{0}\)，故 \(a_1=0\)。不断这样做下去，最后可得 \(a_0=a_1=\cdots=a_{m-1}=0\)，于是 \(\symbfit{\alpha},\allowbreak \varphi(\symbfit{\alpha}),\allowbreak \varphi^2(\symbfit{\alpha}),\allowbreak \cdots,\allowbreak \varphi^{m-1}(\symbfit{\alpha})\) 线性无关。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.9}{ex:4.9}
+设 \(V\) 是数域 \(\mathbb{K}\) 上的 \(n\) 维线性空间，\(\varphi\) 是 \(V\) 上的幂零线性变换，满足 \(\mathrm{r}(\varphi)=n-1\)。求证：存在 \(V\) 的一组基，使得 \(\varphi\) 在这组基下的表示矩阵为
+\[
+\symbfit{A}=\begin{pmatrix}
+0&0&\cdots&0&0\\
+1&0&\cdots&0&0\\
+0&1&\cdots&0&0\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&1&0
+\end{pmatrix}.
+\]
+
+%% 来源：PDF 209 / 原印 199
+证明\quad 由假设存在正整数 \(m\)，使得 \(\varphi^m=\symbf{0},\allowbreak \ \varphi^{m-1}\ne\symbf{0}\)，从而存在 \(\symbfit{\alpha}\in V\)，使得 \(\varphi^m(\symbfit{\alpha})=\symbf{0},\allowbreak \ \varphi^{m-1}(\symbfit{\alpha})\ne\symbf{0}\)。由\hyperref[ex:4.8]{例 4.8} 可知，\(\symbfit{\alpha},\allowbreak \varphi(\symbfit{\alpha}),\allowbreak \cdots,\allowbreak \varphi^{m-1}(\symbfit{\alpha})\) 线性无关，于是 \(m\le\dim V=n\)。另一方面，由 Sylvester 不等式（\hyperref[ex:3.66]{例 3.66}）以及 \(\mathrm{r}(\varphi)=n-1\) 可知，\(\mathrm{r}(\varphi^2)\ge 2\mathrm{r}(\varphi)-n=n-2\)。不断这样讨论下去，最终可得 \(0=\mathrm{r}(\varphi^m)\ge n-m\)，即有 \(m\ge n\)，从而 \(m=n\)。于是 \(\symbfit{\alpha},\allowbreak \varphi(\symbfit{\alpha}),\allowbreak \cdots,\allowbreak \varphi^{n-1}(\symbfit{\alpha})\) 是 \(V\) 的一组基，\(\varphi\) 在这组基下的表示矩阵为 \(\symbfit{A}\)。\(\mdlgwhtsquare\)

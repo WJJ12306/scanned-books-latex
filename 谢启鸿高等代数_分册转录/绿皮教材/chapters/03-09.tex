@@ -1,0 +1,278 @@
+\SourcePage{175-sec39}{159}
+\section{子空间}\label{sec:3.9}
+
+在空间解析几何中，读者已经知道，通常的三维空间中任一经过原点的平面有这样的性质：任意以原点为始点、终点在该平面内的向量之和仍在该平面内；平面内任一向量的数乘也仍在该平面内，即这个平面关于向量的线性组合封闭。这样的平面称为三维空间的子空间。我们把这一概念推广到一般的线性空间。
+
+\BookEntry{定义 3.9.1}{def:3.9.1}设 \(V\) 是数域 \(\mathbb K\) 上的线性空间，\(V_0\) 是 \(V\) 的非空子集，且对 \(V_0\) 中的任意两个向量 \(\symbfit{\alpha},\symbfit{\beta}\) 及 \(\mathbb K\) 中任一数 \(k\)，总有 \(\symbfit{\alpha}+\symbfit{\beta}\in V_0\) 及 \(k\symbfit{\alpha}\in V_0\)，则称 \(V_0\) 是 \(V\) 的线性子空间，简称子空间。
+
+\BookEntry{命题 3.9.1}{prop:3.9.1}\hyperref[def:3.9.1]{定义 3.9.1} 中的 \(V_0\) 在 \(V\) 的加法及数乘下是数域 \(\mathbb K\) 上的线性空间。
+
+\BookProof 我们要证明 \(V_0\) 适合\hyperref[def:3.3.1]{定义 3.3.1} 中的 \(8\) 条规则。因为 \(V_0\) 是 \(V\) 的子集，因此 \(V_0\) 中向量的加法适合定义规则 (1)、(2)。由于 \(V_0\) 非空，\(\symbf{0}=\symbfit{\alpha}+(-1)\symbfit{\alpha}\)，因此规则 (3) 成立。又 \(-\symbfit{\alpha}=(-1)\symbfit{\alpha}\)，因此规则 (4) 也成立。规则 (5)～(8) 显然对 \(V_0\) 成立，因此 \(V_0\) 是 \(\mathbb K\) 上的线性空间。\qedbook
+
+\SourcePage{176}{160}
+由上述命题，我们称定义 3.9.1 中的 \(V_0\) 为线性子空间是合理的。由定义不难证明，对 \(V_0\) 中任意有限个向量 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m\)，它们任意的线性组合
+\[
+\lambda_1\symbfit{\alpha}_1+\lambda_2\symbfit{\alpha}_2+\cdots+\lambda_m\symbfit{\alpha}_m
+\]
+仍属于 \(V_0\)。
+
+任一线性空间 \(V\) 都含有零子空间 \(\{\symbf{0}\}\)（维数规定为 \(0\)）及子空间 \(V\) 自身。它们称为平凡子空间。当 \(V\) 为零空间时，两者重合。
+
+如果 \(V\) 是 \(n\) 维线性空间，则由\hyperref[cor:3.5.1]{推论 3.5.1} 知道，\(V\) 的任一子空间的维数不超过 \(n\)。若 \(V_0\) 是 \(V\) 的非平凡子空间，则
+\[
+0<\dim V_0<\dim V=n.
+\]
+事实上，若 \(\dim V_0=n\)，则 \(V_0\) 有一组由 \(n\) 个向量组成的基。但任意 \(n\) 个线性无关的向量均可组成 \(V\) 的一组基，因此这时 \(V_0=V\)，与 \(V_0\) 是非平凡子空间矛盾。
+
+在通常的三维空间中，通过原点的平面是二维子空间，过原点的直线是一维子空间。反之，二维子空间必是过原点的平面，一维子空间必是过原点的直线。
+
+\BookEntry{定义 3.9.2}{def:3.9.2}若 \(V_1,V_2\) 是 \(V\) 的子空间，定义它们的交为既在 \(V_1\) 中又在 \(V_2\) 中的全体向量组成的集合 \(V_1\cap V_2\)。定义它们的和为
+\[
+V_1+V_2=\{\symbfit{\alpha}+\symbfit{\beta}\mid \symbfit{\alpha}\in V_1,\ \symbfit{\beta}\in V_2\},
+\]
+即所有形如 \(\symbfit{\alpha}+\symbfit{\beta}\) 的向量的集合，其中要求 \(\symbfit{\alpha}\in V_1,\ \symbfit{\beta}\in V_2\)。
+
+\BookEntry{命题 3.9.2}{prop:3.9.2}\(V_1\cap V_2,\ V_1+V_2\) 都是 \(V\) 的子空间。
+
+\BookProof 按\hyperref[def:3.9.1]{定义 3.9.1} 直接验证即可。\qedbook
+
+类似地，可以定义 \(m\) 个子空间的交
+\[
+V_1\cap V_2\cap\cdots\cap V_m
+\]
+为属于所有 \(V_i\)（\(i=1,2,\ldots,m\)）的向量全体组成的子集，它也是 \(V\) 的子空间。定义 \(m\) 个子空间的和为
+\[
+V_1+V_2+\cdots+V_m=\{\symbfit{\alpha}_1+\symbfit{\alpha}_2+\cdots+\symbfit{\alpha}_m\mid \symbfit{\alpha}_i\in V_i,\ i=1,2,\ldots,m\},
+\]
+\(V_1+V_2+\cdots+V_m\) 也是 \(V\) 的子空间。
+
+\SourcePage{177}{161}
+\BookEntry{例 3.9.1}{ex:3.9.1}在三维行向量空间 \(\mathbb K^3\) 中，定义
+\[
+\begin{aligned}
+V_1&=\{(a,0,0)\mid a\in\mathbb K\},&
+V_2&=\{(0,b,0)\mid b\in\mathbb K\},\\
+V_3&=\{(0,0,c)\mid c\in\mathbb K\},&
+V_4&=\{(a,b,0)\mid a,b\in\mathbb K\},\\
+V_5&=\{(0,b,c)\mid b,c\in\mathbb K\},
+\end{aligned}
+\]
+则 \(V_4=V_1+V_2\)，\(V_5=V_2+V_3\)，\(V_2=V_4\cap V_5\)，\(\mathbb K^3=V_3+V_4=V_1+V_5=V_4+V_5=V_1+V_2+V_3\)。
+
+\BookEntry{定义 3.9.3}{def:3.9.3}设 \(S\) 是线性空间 \(V\) 的子集，记 \(L(S)\) 为 \(S\) 中向量所有可能的有限线性组合构成的子集（空组合取零向量），则由\hyperref[def:3.9.1]{定义 3.9.1} 不难看出，\(L(S)\) 是 \(V\) 的一个子空间，称为由 \(S\) 生成的子空间，或由 \(S\) 张成的子空间。
+
+\BookEntry{定理 3.9.1}{thm:3.9.1}设 \(S\) 是线性空间 \(V\) 的子集，\(L(S)\) 为由 \(S\) 张成的子空间。
+
+(1) \(S\subseteq L(S)\) 且若 \(V_0\) 是包含集合 \(S\) 的子空间，则 \(L(S)\subseteq V_0\)，也即 \(L(S)\) 是包含 \(S\) 的 \(V\) 的最小子空间；
+
+(2) 若 \(L(S)\) 有限维，则其维数等于 \(S\) 中极大无关组所含向量的个数，且若 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m\) 是 \(S\) 的极大无关组，则
+\[
+L(S)=L(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m).
+\]
+
+\BookProof (1) 显然 \(S\subseteq L(S)\)。设 \(\symbfit{\beta}\in L(S)\)，则 \(\symbfit{\beta}\) 是 \(S\) 中若干个向量 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_r\) 的线性组合：
+\[
+\symbfit{\beta}=\lambda_1\symbfit{\alpha}_1+\lambda_2\symbfit{\alpha}_2+\cdots+\lambda_r\symbfit{\alpha}_r.
+\]
+因为 \(S\subseteq V_0\)，由子空间的定义可知 \(\symbfit{\beta}\in V_0\)，所以 \(L(S)\subseteq V_0\)。
+
+(2) 设 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m\) 是 \(S\) 的极大无关组，则 \(S\) 中任一向量都是 \(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m\) 的线性组合，即
+\[
+S\subseteq L(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m).
+\]
+因此
+\[
+L(S)\subseteq L(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m).
+\]
+另一方面，显然有
+\[
+L(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m)\subseteq L(S),
+\]
+因此
+\[
+L(S)=L(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\ldots,\symbfit{\alpha}_m).
+\]
+\(L(S)\) 的维数等于 \(m\)。\qedbook
+
+\BookEntry{例 3.9.2}{ex:3.9.2}在三维实空间中，由一个非零向量生成的子空间为这个向量所在的直线。由不在同一条直线上的两个向量生成的子空间为这两个向量所在的平面。由 \(3\) 个不在同一平面内的向量生成的子空间即为整个空间。
+
+\SourcePage{178}{162}
+\BookEntry{例 3.9.3}{ex:3.9.3}设 \(V_1,V_2\) 是线性空间 \(V\) 的子空间，则 \(L(V_1\cup V_2)=V_1+V_2\)。
+
+\BookProof 由生成的定义，对任意的 \(\symbfit{\alpha}_1\in V_1,\ \symbfit{\alpha}_2\in V_2\)，\(\symbfit{\alpha}_1+\symbfit{\alpha}_2\in L(V_1\cup V_2)\)，故 \(V_1+V_2\subseteq L(V_1\cup V_2)\)。另一方面，因为 \(V_1\subseteq V_1+V_2,\ V_2\subseteq V_1+V_2\)，由\hyperref[thm:3.9.1]{定理 3.9.1} (1)，\(L(V_1\cup V_2)\subseteq V_1+V_2\)。于是 \(L(V_1\cup V_2)=V_1+V_2\)。\qedbook
+
+\BookNote 一般地，不难证明：若 \(V_1,V_2,\ldots,V_m\) 是 \(V\) 的子空间，则
+\[
+L(V_1\cup V_2\cup\cdots\cup V_m)=V_1+V_2+\cdots+V_m.
+\]
+
+下面我们给出和空间与交空间之间的维数公式。
+
+\BookEntry{定理 3.9.2}{thm:3.9.2}设 \(V_1,V_2\) 是线性空间 \(V\) 的有限维子空间，则
+\begin{equation}\tag{3.9.1}\label{eq:3.9.1}
+\dim(V_1+V_2)=\dim V_1+\dim V_2-\dim(V_1\cap V_2).
+\end{equation}
+
+\BookProof 设 \(\dim V_1=n_1,\ \dim V_2=n_2,\ \dim(V_1\cap V_2)=m\)。取 \(V_1\cap V_2\) 的一组基 \(\{\symbfit{\alpha}_1,\ldots,\symbfit{\alpha}_m\}\)，由于 \(V_1\cap V_2\) 是 \(V_1\) 的子空间，故可添上 \(V_1\) 中的向量 \(\symbfit{\alpha}_{m+1},\ldots,\symbfit{\alpha}_{n_1}\)，使 \(\{\symbfit{\alpha}_1,\ldots,\symbfit{\alpha}_m,\symbfit{\alpha}_{m+1},\ldots,\symbfit{\alpha}_{n_1}\}\) 是 \(V_1\) 的一组基。同样道理，可添上 \(\symbfit{\beta}_{m+1},\ldots,\symbfit{\beta}_{n_2}\)，使 \(\{\symbfit{\alpha}_1,\ldots,\symbfit{\alpha}_m,\symbfit{\beta}_{m+1},\ldots,\symbfit{\beta}_{n_2}\}\) 成为 \(V_2\) 的一组基。显然，\(V_1+V_2\) 中的向量均可由向量组
+\begin{equation}\tag{3.9.2}\label{eq:3.9.2}
+\symbfit{\alpha}_1,\ldots,\symbfit{\alpha}_m,\symbfit{\alpha}_{m+1},\ldots,\symbfit{\alpha}_{n_1},\symbfit{\beta}_{m+1},\ldots,\symbfit{\beta}_{n_2}
+\end{equation}
+的线性组合给出。如能证明上式中的向量线性无关，则它们构成 \(V_1+V_2\) 的一组基，由此即可推出所要的结论。现假设
+\[
+\lambda_1\symbfit{\alpha}_1+\cdots+\lambda_m\symbfit{\alpha}_m+\lambda_{m+1}\symbfit{\alpha}_{m+1}
++\cdots+\lambda_{n_1}\symbfit{\alpha}_{n_1}+\mu_{m+1}\symbfit{\beta}_{m+1}+\cdots+\mu_{n_2}\symbfit{\beta}_{n_2}=\symbf{0},
+\]
+则
+\[
+\begin{aligned}
+&\lambda_1\symbfit{\alpha}_1+\cdots+\lambda_m\symbfit{\alpha}_m+\lambda_{m+1}\symbfit{\alpha}_{m+1}
++\cdots+\lambda_{n_1}\symbfit{\alpha}_{n_1}\\
+&\qquad=-(\mu_{m+1}\symbfit{\beta}_{m+1}+\cdots+\mu_{n_2}\symbfit{\beta}_{n_2}).
+\end{aligned}
+\]
+上式左端属于 \(V_1\)，右端属于 \(V_2\)，故
+\[
+\mu_{m+1}\symbfit{\beta}_{m+1}+\cdots+\mu_{n_2}\symbfit{\beta}_{n_2}\in V_1\cap V_2,
+\]
+即存在 \(\xi_1,\ldots,\xi_m\in\mathbb K\)，使
+\[
+\mu_{m+1}\symbfit{\beta}_{m+1}+\cdots+\mu_{n_2}\symbfit{\beta}_{n_2}=\xi_1\symbfit{\alpha}_1+\cdots+\xi_m\symbfit{\alpha}_m.
+\]
+
+\SourcePage{179}{163}
+但 \(\symbfit{\alpha}_1,\ldots,\allowbreak\symbfit{\alpha}_m,\allowbreak\symbfit{\beta}_{m+1},\ldots,\allowbreak\symbfit{\beta}_{n_2}\) 是 \(V_2\) 的基，因此 \(\mu_{m+1}=\cdots=\mu_{n_2}=\xi_1=\cdots=\xi_m=0\)。再由 \(\symbfit{\alpha}_1,\ldots,\allowbreak\symbfit{\alpha}_m,\allowbreak\symbfit{\alpha}_{m+1},\ldots,\allowbreak\symbfit{\alpha}_{n_1}\) 线性无关得 \(\lambda_1=\cdots=\lambda_m=\lambda_{m+1}=\cdots=\lambda_{n_1}=0\)。\qedbook
+
+若 \(V_1\cap V_2=0\)，则由维数公式马上得到 \(\dim(V_1+V_2)=\dim V_1+\dim V_2\)，即和空间的维数等于维数的和。我们可以自然地问：若 \(V_1,V_2,\ldots,V_m\) 是 \(V\) 的子空间，当它们之间满足怎样的关系时，\(\dim(V_1+V_2+\cdots+V_m)=\dim V_1+\dim V_2+\cdots+\dim V_m\) 才会成立呢？为了回答这个问题，我们需要先引入直和的概念，它是子空间的一类特别重要的和。
+
+\BookEntry{定义 3.9.4}{def:3.9.4}设 \(V_1,V_2,\ldots,V_m\) 是线性空间 \(V\) 的子空间，若对一切 \(i\)（\(i=1,2,\ldots,m\)），
+\[
+V_i\cap(V_1+\cdots+V_{i-1}+V_{i+1}+\cdots+V_m)=0,
+\]
+则称和 \(V_1+V_2+\cdots+V_m\) 为直接和，简称直和，记为
+\[
+V_1\oplus V_2\oplus\cdots\oplus V_m.
+\]
+
+\BookEntry{例 3.9.4}{ex:3.9.4}同\hyperref[ex:3.9.1]{例 3.9.1} 的假设，则 \(V_4=V_1\oplus V_2\)，\(V_5=V_2\oplus V_3\)，\(\mathbb K^3=V_3\oplus V_4=V_1\oplus V_5=V_1\oplus V_2\oplus V_3\) 都是直和，但 \(\mathbb K^3=V_4+V_5\) 不是直和。
+
+\BookEntry{定理 3.9.3}{thm:3.9.3}设 \(V_1,V_2,\ldots,V_m\) 是线性空间 \(V\) 的有限维子空间，\(V_0=V_1+V_2+\cdots+V_m\)，则下列命题等价：
+\begin{enumerate}[label=(\arabic*)]
+\item \(V_0=V_1\oplus V_2\oplus\cdots\oplus V_m\) 是直和；
+\item 对任意的 \(2\le i\le m\)，
+\[
+V_i\cap(V_1+V_2+\cdots+V_{i-1})=0;
+\]
+\item \(\dim(V_1+V_2+\cdots+V_m)=\dim V_1+\dim V_2+\cdots+\dim V_m\)；
+\item \(V_1,V_2,\ldots,V_m\) 的一组基可以拼成 \(V_0\) 的一组基；
+\item \(V_0\) 中的向量表示为 \(V_1,V_2,\ldots,V_m\) 中的向量之和时其表示唯一，即若 \(\symbfit{\alpha}\in V_0\) 且
+\[
+\symbfit{\alpha}=\symbfit{v}_1+\symbfit{v}_2+\cdots+\symbfit{v}_m=\symbfit{u}_1+\symbfit{u}_2+\cdots+\symbfit{u}_m,
+\]
+其中 \(\symbfit{v}_i,\allowbreak\symbfit{u}_i\in V_i\)，则 \(\symbfit{u}_i=\symbfit{v}_i\)（\(i=1,2,\ldots,m\)）。
+\end{enumerate}
+
+\BookProof \((1)\Rightarrow(2)\)：显然。
+
+\((2)\Rightarrow(3)\)：由维数公式可知，对任意的 \(2\le i\le m\)，
+\[
+\dim(V_1+V_2+\cdots+V_i)=\dim(V_1+V_2+\cdots+V_{i-1})+\dim V_i.
+\]
+
+\SourcePage{180}{164}
+不断迭代下去即得
+\[
+\dim(V_1+V_2+\cdots+V_m)=\dim V_1+\dim V_2+\cdots+\dim V_m.
+\]
+
+\((3)\Rightarrow(4)\)：依次取 \(V_1,V_2,\ldots,V_m\) 的一组基为
+\begin{equation}\tag{3.9.3}\label{eq:3.9.3}
+\symbfit{e}_{11},\ldots,\allowbreak\symbfit{e}_{1n_1};\ \symbfit{e}_{21},\ldots,\allowbreak\symbfit{e}_{2n_2};\ \cdots;\ \symbfit{e}_{m1},\ldots,\allowbreak\symbfit{e}_{mn_m},
+\end{equation}
+则 \(\dim V_0=n_1+n_2+\cdots+n_m\) 且 \(V_0\) 中任一向量均可由 \eqref{eq:3.9.3} 式中向量的线性组合来表示。由\hyperref[thm:3.5.3]{定理 3.5.3} 知 \eqref{eq:3.9.3} 式中的向量构成了 \(V_0\) 的一组基，即 \(V_1,V_2,\ldots,V_m\) 的一组基可以拼成 \(V_0\) 的一组基。
+
+接下去我们先证明 (5) 等价于一个弱一点的条件：
+
+\((5')\) \(V_0\) 中的零向量表示为 \(V_1,V_2,\ldots,V_m\) 中的向量之和时其表示唯一，即若
+\[
+\symbf{0}=\symbfit{v}_1+\symbfit{v}_2+\cdots+\symbfit{v}_m,
+\]
+其中 \(\symbfit{v}_i\in V_i\)，则 \(\symbfit{v}_i=\symbf{0}\)（\(i=1,2,\ldots,m\)）。
+
+\((5)\Rightarrow(5')\)：显然。反之，由向量 \(\symbfit{\alpha}\) 的两个表示可得
+\[
+\symbf{0}=(\symbfit{u}_1-\symbfit{v}_1)+(\symbfit{u}_2-\symbfit{v}_2)+\cdots+(\symbfit{u}_m-\symbfit{v}_m),
+\]
+从而由 \((5')\) 可推出 (5) 的结论。
+
+\((4)\Rightarrow(5')\)：依次取 \(V_1,V_2,\ldots,V_m\) 的一组基如 \eqref{eq:3.9.3} 式所设，于是它们拼成了 \(V_0\) 的一组基，特别地，\eqref{eq:3.9.3} 式中诸向量线性无关。对任意的 \(1\le i\le m\)，设 \(\symbfit{v}_i=\lambda_{i1}\symbfit{e}_{i1}+\lambda_{i2}\symbfit{e}_{i2}+\cdots+\lambda_{in_i}\symbfit{e}_{in_i}\)，则
+\[
+\begin{aligned}
+\symbf{0}&=\lambda_{11}\symbfit{e}_{11}+\lambda_{12}\symbfit{e}_{12}+\cdots+\lambda_{1n_1}\symbfit{e}_{1n_1}\\
+&\quad+\lambda_{21}\symbfit{e}_{21}+\lambda_{22}\symbfit{e}_{22}+\cdots+\lambda_{2n_2}\symbfit{e}_{2n_2}+\cdots\\
+&\quad+\lambda_{m1}\symbfit{e}_{m1}+\lambda_{m2}\symbfit{e}_{m2}+\cdots+\lambda_{mn_m}\symbfit{e}_{mn_m}.
+\end{aligned}
+\]
+由 \eqref{eq:3.9.3} 式中向量的线性无关性，即得 \(\lambda_{ij}=0\)。因此 \(\symbfit{v}_i=\symbf{0}\)（\(i=1,2,\ldots,m\)）。
+
+\((5')\Rightarrow(1)\)：任取 \(\symbfit{v}\in V_i\cap(V_1+\cdots+V_{i-1}+V_{i+1}+\cdots+V_m)\)，则
+\[
+\symbfit{v}=\symbfit{v}_1+\cdots+\symbfit{v}_{i-1}+\symbfit{v}_{i+1}+\cdots+\symbfit{v}_m,
+\]
+其中 \(\symbfit{v}_j\in V_j\)（\(j=1,\ldots,i-1,i+1,\ldots,m\)），于是
+\[
+\symbf{0}=\symbfit{v}_1+\cdots+\symbfit{v}_{i-1}+(-\symbfit{v})+\symbfit{v}_{i+1}+\cdots+\symbfit{v}_m.
+\]
+
+\SourcePage{181}{165}
+注意到 \(\symbfit{v}\in V_i\)，由 \((5')\) 可得 \(\symbfit{v}=\symbf{0}\)，从而对任意的 \(1\le i\le m\)，
+\[
+V_i\cap(V_1+\cdots+V_{i-1}+V_{i+1}+\cdots+V_m)=0,
+\]
+即 \(V_1+V_2+\cdots+V_m\) 是直和。\qedbook
+
+\ExerciseHeading{3.9}
+\begin{enumerate}
+\item 判断 \(n\) 维实行向量空间 \(\mathbb R^n\) 的下列子集是否子空间：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \(S=\{(a_1,a_2,\ldots,a_n)\mid\sum_{i=1}^{n}a_i=0\}\)；
+  \item \(S=\{(a_1,a_2,\ldots,a_n)\mid\sum_{i=1}^{n}a_i^2=1\}\)；
+  \item \(S=\{(a_1,a_2,\ldots,a_n)\mid a_1=0\}\)；
+  \item \(S=\{(a_1,a_2,\ldots,a_n)\mid a_i\ge0\}\)；
+  \item \(S=\{(a_1,a_2,\ldots,a_n)\mid a_1=a_2=\cdots=a_n\}\)。
+  \end{enumerate}
+\item 试求 \(\mathbb R^3\) 中下列子空间的维数：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \(V=\{(a,0,b)\mid a,b\in\mathbb R\}\)；
+  \item \(V=\{(a,2a,b)\mid a,b\in\mathbb R\}\)；
+  \item \(V=L((1,0,1),(1,2,3))\)；
+  \item \(V=L((1,2,-1),(3,6,-3))\)。
+  \end{enumerate}
+\item 若 \(V_1,V_2\) 是线性空间 \(V\) 的子空间且 \(V_1\subseteq V_2\)。求证：\(V_1=V_2\) 成立的充分必要条件是 \(\dim V_1=\dim V_2\)。
+\item 设 \(V=M_n(\mathbb K)\) 是数域 \(\mathbb K\) 上的 \(n\) 阶矩阵全体组成的线性空间，\(\BookA\in V\)，求证：与 \(\BookA\) 乘法可交换的矩阵全体 \(C(\BookA)\) 组成 \(V\) 的子空间且其维数不为零。又若 \(T\) 是 \(V\) 的非空子集，求证：与 \(T\) 中任一矩阵乘法可交换的矩阵全体 \(C(T)\) 也构成 \(V\) 的子空间且其维数不为零。
+\item 求 § 2.2 习题 13 中子空间 \(C(\BookA)\) 的一组基和维数。
+\item 设 \(V_1,V_2,V_3\) 是线性空间 \(V\) 的子空间。
+  \begin{enumerate}[label=(\arabic*)]
+  \item 举例说明：\(V_1\cap(V_2+V_3)=V_1\cap V_2+V_1\cap V_3\) 未必成立；
+  \item 若 \(V_1\) 包含 \(V_2\) 或 \(V_1\) 包含 \(V_3\)，求证：\(V_1\cap(V_2+V_3)=V_1\cap V_2+V_1\cap V_3\) 成立。进一步，若 \(V_2+V_3\) 是直和，求证：\(V_1\cap(V_2\oplus V_3)=(V_1\cap V_2)\oplus(V_1\cap V_3)\) 成立。
+  \end{enumerate}
+\item 设 \(\symbfit{\alpha}_1=(1,0,-1,0),\allowbreak\symbfit{\alpha}_2=(0,1,2,1),\allowbreak\symbfit{\alpha}_3=(2,1,0,1)\) 是四维实行向量空间 \(V\) 中的向量，它们生成的子空间为 \(V_1\)，又向量 \(\symbfit{\beta}_1=(-1,1,1,1),\allowbreak\symbfit{\beta}_2=(1,-1,-3,-1),\allowbreak\symbfit{\beta}_3=(-1,1,-1,1)\) 生成的子空间为 \(V_2\)，求子空间 \(V_1+V_2\) 和 \(V_1\cap V_2\) 的基。
+\item 设 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\allowbreak\symbfit{\alpha}_3\) 是线性空间 \(V\) 中的向量，若它们两两线性无关但全体线性相关，求证：
+\[
+L(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2)=L(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_3)=L(\symbfit{\alpha}_2,\allowbreak\symbfit{\alpha}_3).
+\]
+\item 若 \(V\) 的子空间 \(V_1,V_2,V_3\) 满足 \(V_i\cap V_j=0\)（\(1\le i<j\le3\)），问：\(V_1+V_2+V_3\) 是否直和？
+\item 设 \(V\) 是数域 \(\mathbb K\) 上 \(n\) 阶矩阵组成的向量空间，\(V_1\) 和 \(V_2\) 分别是 \(\mathbb K\) 上对称阵和反对称阵组成的子集。求证：\(V_1\) 和 \(V_2\) 都是 \(V\) 的子空间且 \(V=V_1\oplus V_2\)。
+
+\SourcePage{182}{166}
+\item 设 \(U,V\) 是数域 \(\mathbb K\) 上的两个线性空间，\(W=U\times V\) 是 \(U\) 和 \(V\) 的积集合，即 \(W=\{(\symbfit{u},\symbfit{v})\mid \symbfit{u}\in U,\symbfit{v}\in V\}\)。现在 \(W\) 上定义加法和数乘：
+\[
+(\symbfit{u}_1,\symbfit{v}_1)+(\symbfit{u}_2,\symbfit{v}_2)=(\symbfit{u}_1+\symbfit{u}_2,\symbfit{v}_1+\symbfit{v}_2),\quad k(\symbfit{u},\symbfit{v})=(k\symbfit{u},k\symbfit{v}).
+\]
+验证：\(W\) 是 \(\mathbb K\) 上的线性空间（这个线性空间称为 \(U\) 和 \(V\) 的外直和）。
+
+又若设 \(U'=\{(\symbfit{u},\symbf{0})\mid \symbfit{u}\in U\}\)，\(V'=\{(\symbf{0},\symbfit{v})\mid \symbfit{v}\in V\}\)，求证：\(U',V'\) 是 \(W\) 的子空间，\(U'\) 和 \(U\) 同构，\(V'\) 和 \(V\) 同构，并且 \(W=U'\oplus V'\)。
+\item 设 \(U\) 是 \(V\) 的子空间，求证：存在 \(V\) 的子空间 \(W\)，使得 \(V=U\oplus W\)。这样的子空间 \(W\) 称为子空间 \(U\) 在 \(V\) 中的补空间。
+\item 若 \(V=U\oplus W\)，且 \(U=U_1\oplus U_2\)，求证：\(V=U_1\oplus U_2\oplus W\)。
+\item 求证：每一个 \(n\) 维线性空间均可表示为 \(n\) 个一维子空间的直和。
+\item 设 \(V_1,V_2,\ldots,V_m\) 是数域 \(\mathbb K\) 上向量空间 \(V\) 的 \(m\) 个非平凡子空间，证明：在 \(V\) 中必存在一个向量 \(\symbfit{\alpha}\)，它不属于任何一个 \(V_i\)。
+\end{enumerate}

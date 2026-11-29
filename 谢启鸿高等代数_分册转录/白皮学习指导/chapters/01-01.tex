@@ -1,0 +1,179 @@
+% PDF 011 / 原印 1
+\chapter{行列式}
+\section{基本概念}
+\subsection{行列式的定义}
+
+\ItemHeading{1. 行列式的概念}
+\(n^2\) 个数（或称元素）依次排成 \(n\) 行、\(n\) 列，并用两条竖线围起的式子：
+\begin{equation}\label{eq:1.1}
+  |\symbfit{A}|=
+  \begin{vmatrix}
+    a_{11}&a_{12}&\cdots&a_{1n}\\
+    a_{21}&a_{22}&\cdots&a_{2n}\\
+    \vdots&\vdots&&\vdots\\
+    a_{n1}&a_{n2}&\cdots&a_{nn}
+  \end{vmatrix}
+\end{equation}
+称为 \(n\) 阶行列式。
+
+\ItemHeading{2. 余子式}
+设 \(|\symbfit{A}|\) 是一个 \(n\) 阶行列式，划去 \(|\symbfit{A}|\) 的第 \(i\) 行及第 \(j\) 列，剩下的 \((n-1)^2\) 个元素按照原来的顺序组成一个 \(n-1\) 阶行列式，这个行列式称为 \(|\symbfit{A}|\) 的第 \((i,j)\) 元素的余子式，记为 \(M_{ij}\)。
+
+\ItemHeading{3. 行列式值的递归定义}
+设 \(|\symbfit{A}| \) 是如 \eqref{eq:1.1} 式所示的行列式，若 \(n=1\)，即 \(|\symbfit{A}|\) 只含一个元素 \(a_{11}\)，则定义 \(|\symbfit{A}|\) 的值就等于 \(a_{11}\)。假设 \(n-1\) 阶行列式的值已定义好，那么对任意的 \(i,j\)，\(|\symbfit{A}|\) 的第 \((i,j)\) 元素 \(a_{ij}\) 的余子式 \(M_{ij}\) 的值已定义好，定义 \(|\symbfit{A}|\) 的值为
+\begin{equation}\label{eq:1.2}
+  |\symbfit{A}|=a_{11}M_{11}-a_{21}M_{21}+\cdots+
+  (-1)^{i+1}a_{i1}M_{i1}+\cdots+(-1)^{n+1}a_{n1}M_{n1}.
+\end{equation}
+
+
+% PDF 012 / 原印 2
+\ItemHeading{4. 代数余子式}
+设 \(|\symbfit{A}|\) 是如 \eqref{eq:1.1} 式所示的 \(n\) 阶行列式，\(M_{ij}\) 是 \(|\symbfit{A}|\) 的第 \((i,j)\) 元素的余子式，定义 \(|\symbfit{A}|\) 的第 \((i,j)\) 元素的代数余子式为
+\begin{equation}\label{eq:1.3}
+A_{ij}=(-1)^{i+j}M_{ij}.
+\end{equation}
+\ItemHeading{5. 定理}
+设 \(|\symbfit{A}|\) 是如 \eqref{eq:1.1} 式所示的 \(n\) 阶行列式，则对任意的 \(1\le j\le n\)，
+\begin{equation}\label{eq:1.4}
+|\symbfit{A}|=(-1)^{1+j}a_{1j}M_{1j}+\cdots+(-1)^{i+j}a_{ij}M_{ij}+\cdots+(-1)^{n+j}a_{nj}M_{nj},
+\end{equation}
+或用代数余子式表示为
+\begin{equation}\label{eq:1.5}
+|\symbfit{A}|=a_{1j}A_{1j}+\cdots+a_{ij}A_{ij}+\cdots+a_{nj}A_{nj}.
+\end{equation}
+\eqref{eq:1.4} 式和 \eqref{eq:1.5} 式称为行列式按第 \(j\) 列进行展开。由对称性，行列式也可以按第 \(i\) 行进行展开：
+\begin{equation}\label{eq:1.6}
+|\symbfit{A}|=(-1)^{i+1}a_{i1}M_{i1}+\cdots+(-1)^{i+j}a_{ij}M_{ij}+\cdots+(-1)^{i+n}a_{in}M_{in},
+\end{equation}
+或用代数余子式表示为
+\begin{equation}\label{eq:1.7}
+|\symbfit{A}|=a_{i1}A_{i1}+\cdots+a_{ij}A_{ij}+\cdots+a_{in}A_{in}.
+\end{equation}
+\ItemHeading{6. 行列式值的组合定义}
+设 \(|\symbfit{A}|\) 是 \(n\) 阶行列式，它的第 \((i,j)\) 元素是 \(a_{ij}\)，定义 \(|\symbfit{A}|\) 的值为
+\[
+\sum_{(k_1,\cdots,k_n)\in S_n}(-1)^{N(k_1,\cdots,k_n)}a_{k_1 1}a_{k_2 2}\cdots a_{k_n n},
+\]
+其中 \(N(k_1,\cdots,k_n)\) 表示排列 \((k_1,\cdots,k_n)\) 的逆序数。
+
+\subsection{行列式的性质及行列式的计算}
+\ItemHeading{1. 行列式的性质}
+\par\textbf{性质 1}\enspace 上（下）三角行列式的值等于其主对角线上元素之积。
+\par\textbf{性质 2}\enspace 若行列式的某一行（或某一列）全为零，则行列式的值等于零。
+\par\textbf{性质 3}\enspace 用某个常数 \(c\) 乘以行列式的某一行（或某一列），所得行列式的值等于原行列式值的 \(c\) 倍。
+\par\textbf{性质 4}\enspace 对换行列式的两行（或两列），行列式的值改变符号。
+
+% PDF 013 / 原印 3
+\par\textbf{性质 5}\enspace 若行列式的某两行（或某两列）成比例，则行列式的值等于零。
+\par\textbf{性质 6}\enspace 若行列式的某一行（或某一列）元素 \(a_{ij}=b_{ij}+c_{ij}\)，则该行列式可分解为两个行列式之和，其中一个行列式的相应行（或列）的元素为 \(b_{ij}\)，另一个行列式的相应行（或列）的元素为 \(c_{ij}\)，用式子来表示就是：
+\[
+\begingroup\setlength{\arraycolsep}{3pt}
+\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+\vdots&\vdots&&\vdots\\
+b_{i1}+c_{i1}&b_{i2}+c_{i2}&\cdots&b_{in}+c_{in}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{vmatrix}
+=\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+\vdots&\vdots&&\vdots\\
+b_{i1}&b_{i2}&\cdots&b_{in}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{vmatrix}
++\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+\vdots&\vdots&&\vdots\\
+c_{i1}&c_{i2}&\cdots&c_{in}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{vmatrix},
+\endgroup
+\]
+对列也有类似等式成立。
+\par\textbf{性质 7}\enspace 将行列式的某一行（或某一列）乘以常数 \(c\) 加到另一行（或另一列）上去，行列式的值不变。
+\par\textbf{性质 8}\enspace 行列式转置后的值不变，即 \(|\symbfit{A}'|=|\symbfit{A}|\)。
+\ItemHeading{2. 行列式的计算}
+如果用定义来计算行列式，除了极少量的行列式可以比较容易算出外，大多数行列式的计算十分繁琐。行列式的计算主要运用它的性质来进行。
+
+\subsection{Cramer 法则}
+Cramer 法则适用于计算含有 \(n\) 个未知数、\(n\) 个方程式的线性方程组。
+\ItemHeading{1. 线性方程组}
+线性方程组的一般形式为
+\begin{equation}\label{eq:1.8}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hfill\cdots\cdots\cdots\cdots\hfill\\
+a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n,
+\end{cases}
+\end{equation}
+其中 \(x_1,x_2,\cdots,x_n\) 是未知数；\newline \(a_{ij}\,(1\le i,j\le n)\) 是常数，称为各未知数的系数； \(b_1,b_2,\cdots,b_n\) 也是常数，称为常数项。\eqref{eq:1.8} 式称为 \(n\) 个未知数、\(n\) 个方程式的线性方程组的标准式。
+
+% PDF 014 / 原印 4
+现设有如 \eqref{eq:1.8} 式的线性方程组，\eqref{eq:1.8} 式中诸未知数的系数按式中的顺序排列组成一个 \(n\) 阶行列式 \(|\symbfit{A}|\)：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{vmatrix},
+\]
+\(|\symbfit{A}|\) 称为线性方程组 \eqref{eq:1.8} 的系数行列式。
+
+将常数项 \(b_1,b_2,\cdots,b_n\) 依次置换 \(|\symbfit{A}|\) 的第 \(i\) 列元素，可得行列式 \(|\symbfit{A}_i|\,(1\le i\le n)\)：
+\[
+|\symbfit{A}_i|=\begin{vmatrix}
+a_{11}&\cdots&b_1&\cdots&a_{1n}\\
+a_{21}&\cdots&b_2&\cdots&a_{2n}\\
+\vdots&&\vdots&&\vdots\\
+a_{n1}&\cdots&b_n&\cdots&a_{nn}
+\end{vmatrix}.
+\]
+\ItemHeading{2. 定理（Cramer 法则）}
+设有 \(n\) 个未知数、\(n\) 个方程式的线性方程组如 \eqref{eq:1.8} 式所示，若它的系数行列式 \(|\symbfit{A}|\) 的值不等于零，则该方程组有且只有一组解：
+\[
+x_1=\frac{|\symbfit{A}_1|}{|\symbfit{A}|},\quad x_2=\frac{|\symbfit{A}_2|}{|\symbfit{A}|},\quad \cdots,\quad x_n=\frac{|\symbfit{A}_n|}{|\symbfit{A}|}.
+\]
+\subsection{行列式的其他性质}
+\ItemHeading{1. Vandermonde 行列式}
+Vandermonde 行列式的值为
+\[
+V_n=\begin{vmatrix}
+1&x_1&x_1^2&\cdots&x_1^{n-1}\\
+1&x_2&x_2^2&\cdots&x_2^{n-1}\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&x_{n-1}&x_{n-1}^2&\cdots&x_{n-1}^{n-1}\\
+1&x_n&x_n^2&\cdots&x_n^{n-1}
+\end{vmatrix}
+=\prod_{1\le i<j\le n}(x_j-x_i).
+\]
+
+% PDF 015 / 原印 5，上半页
+\ItemHeading{2. 分块上（下）三角行列式}
+\[
+\begin{vmatrix}
+\symbfit{A}&\symbfit M\\
+\symbfit O&\symbfit{B}
+\end{vmatrix}=|\symbfit{A}||\symbfit{B}|,\quad
+\begin{vmatrix}
+\symbfit{A}&\symbfit O\\
+\symbfit N&\symbfit{B}
+\end{vmatrix}=|\symbfit{A}||\symbfit{B}|.
+\]
+\ItemHeading{3. Laplace 定理}
+设 \(|\symbfit{A}|\) 是 \(n\) 阶行列式，在 \(|\symbfit{A}|\) 中任取 \(k\) 行（列），那么含于这 \(k\) 行（列）的全部 \(k\) 阶子式与它们所对应的代数余子式的乘积之和等于 \(|\symbfit{A}|\)，即若取定 \(k\) 个行：\(1\le i_1<i_2<\cdots<i_k\le n\)，则
+\[
+|\symbfit{A}|=\sum_{1\le j_1<j_2<\cdots<j_k\le n}
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}
+\widehat{\symbfit{A}}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}.
+\]
+同样，若取定 \(k\) 个列：\(1\le j_1<j_2<\cdots<j_k\le n\)，则
+\[
+|\symbfit{A}|=\sum_{1\le i_1<i_2<\cdots<i_k\le n}
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}
+\widehat{\symbfit{A}}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}.
+\]

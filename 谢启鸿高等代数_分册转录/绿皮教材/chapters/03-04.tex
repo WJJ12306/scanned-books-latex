@@ -1,0 +1,249 @@
+\SourcePage{142}{126}
+\section{向量的线性关系}\label{sec:3.4}
+
+设有 \(n\) 个未知数 \(m\) 个方程式的线性方程组：
+\begin{equation}\tag{3.4.1}\label{eq:3.4.1}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hphantom{a_{21}x_1+}\cdots\cdots\cdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m.
+\end{cases}
+\end{equation}
+这个方程组我们曾经用矩阵来表示过。现在我们要用向量来表示该方程组，设方程组的增广矩阵为
+\[
+\widetilde{\BookA}=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+a_{21}&a_{22}&\cdots&a_{2n}&b_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}&b_m
+\end{pmatrix}.
+\]
+分别用 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n,\allowbreak\symbfit{\beta}\) 表示上述矩阵的列向量，即
+\[
+\symbfit{\alpha}_1=\begin{pmatrix}a_{11}\\a_{21}\\\vdots\\a_{m1}\end{pmatrix},\quad
+\symbfit{\alpha}_2=\begin{pmatrix}a_{12}\\a_{22}\\\vdots\\a_{m2}\end{pmatrix},\quad\ldots,\quad
+\symbfit{\alpha}_n=\begin{pmatrix}a_{1n}\\a_{2n}\\\vdots\\a_{mn}\end{pmatrix};\quad
+\symbfit{\beta}=\begin{pmatrix}b_1\\b_2\\\vdots\\b_m\end{pmatrix},
+\]
+则方程组 \eqref{eq:3.4.1} 等价于下列向量形式的方程式：
+\begin{equation}\tag{3.4.2}\label{eq:3.4.2}
+x_1\symbfit{\alpha}_1+x_2\symbfit{\alpha}_2+\cdots+x_n\symbfit{\alpha}_n=\symbfit{\beta}.
+\end{equation}
+
+\BookEntry{定义 3.4.1}{def:3.4.1}设 \(V\) 是数域 \(\mathbb K\) 上的线性空间，\(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 和 \(\symbfit{\beta}\) 均是 \(V\) 中的向量，若存在 \(\mathbb K\) 中的 \(n\) 个数 \(k_1,k_2,\ldots,k_n\)，使
+\[
+\symbfit{\beta}=k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_n\symbfit{\alpha}_n,
+\]
+则称 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 的线性组合或 \(\symbfit{\beta}\) 可由 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 线性表示。
+
+显而易见，方程组 \eqref{eq:3.4.1} 有解当且仅当向量 \(\symbfit{\beta}\) 可以表示为向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 的线性组合。
+
+\SourcePage{143}{127}
+\BookEntry{例 3.4.1}{ex:3.4.1}设 \(V\) 是三维行向量空间，下列向量
+\[
+\symbfit{\alpha}_1=(1,0,1),\quad \symbfit{\alpha}_2=(-1,2,2),\quad \symbfit{\beta}=(1,2,4)
+\]
+适合关系式
+\[
+\symbfit{\beta}=2\symbfit{\alpha}_1+\symbfit{\alpha}_2,
+\]
+因此 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2\) 的线性组合。
+
+\BookEntry{例 3.4.2}{ex:3.4.2}设 \(\symbfit{e}_1=(1,0,\ldots,0),\allowbreak\symbfit{e}_2=(0,1,\ldots,0),\ldots,\allowbreak\symbfit{e}_n=(0,0,\ldots,1)\) 是 \(n\) 维标准单位行向量，则对任一 \(n\) 维行向量 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\)，
+\[
+\symbfit{\alpha}=a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n,
+\]
+即任一 \(n\) 维行向量 \(\symbfit{\alpha}\) 均可由 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 线性表示。
+
+再看齐次线性方程组：
+\begin{equation}\tag{3.4.3}\label{eq:3.4.3}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=0,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=0,\\
+\hphantom{a_{21}x_1+}\cdots\cdots\cdots\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=0.
+\end{cases}
+\end{equation}
+这个方程组等价于下列向量形式的方程式：
+\begin{equation}\tag{3.4.4}\label{eq:3.4.4}
+x_1\symbfit{\alpha}_1+x_2\symbfit{\alpha}_2+\cdots+x_n\symbfit{\alpha}_n=\symbf{0}.
+\end{equation}
+
+\BookEntry{定义 3.4.2}{def:3.4.2}设 \(V\) 是数域 \(\mathbb K\) 上的线性空间，\(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 是 \(V\) 中的 \(n\) 个向量，若存在 \(\mathbb K\) 中不全为零的 \(n\) 个数 \(k_1,k_2,\ldots,k_n\)，使
+\[
+k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_n\symbfit{\alpha}_n=\symbf{0},
+\]
+则称 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 线性相关。反之，若不存在 \(\mathbb K\) 中不全为零的数 \(k_1,k_2,\ldots,k_n\)，使上式成立，则称 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 线性无关或线性独立。
+
+于是，方程组 \eqref{eq:3.4.3} 有非零解（即在解中至少有一个数不等于零）的充分必要条件是向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 线性相关。
+
+\BookNote (1) 在线性相关、线性无关的定义中，数 \(k_1,k_2,\ldots,k_n\) 必须取自数域 \(\mathbb K\)。举例来说，若把复数域看成是实数域上的线性空间，那么 \(1\) 与 \(\mathrm i=\sqrt{-1}\) 是两个线%
+\SourcePage{144}{128}
+性无关的向量，因为不存在不全为零的实数 \(a,b\) 使 \(a+b\mathrm i=0\)。但是如果允许 \(a,b\) 取复数，比如取 \(a=1,b=\mathrm i\)，就有 \(a+b\mathrm i=0\)。
+
+(2) 线性无关还可这样等价地定义：若存在 \(k_1,k_2,\ldots,k_n\in\mathbb K\)，使
+\[
+k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_n\symbfit{\alpha}_n=\symbf{0},
+\]
+则必有 \(k_1=k_2=\cdots=k_n=0\)。
+
+\BookEntry{例 3.4.3}{ex:3.4.3}设 \(V\) 是三维行向量空间，下列向量
+\[
+\symbfit{\alpha}_1=(1,2,3),\quad \symbfit{\alpha}_2=(2,-1,-4),\quad \symbfit{\alpha}_3=(1,1,1)
+\]
+满足关系式
+\[
+3\symbfit{\alpha}_1+\symbfit{\alpha}_2-5\symbfit{\alpha}_3=\symbf{0},
+\]
+因此 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\allowbreak\symbfit{\alpha}_3\) 线性相关。
+
+\BookEntry{例 3.4.4}{ex:3.4.4}同\hyperref[ex:3.4.2]{例 3.4.2} 的假设，则 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 线性无关。
+
+\BookProof 假设
+\[
+k_1\symbfit{e}_1+k_2\symbfit{e}_2+\cdots+k_n\symbfit{e}_n=\symbf{0},
+\]
+则 \((k_1,k_2,\ldots,k_n)=\symbf{0}\)，即 \(k_1=k_2=\cdots=k_n=0\)，因此这 \(n\) 个向量线性无关。\qedbook
+
+\BookNote 对 \(n\) 维标准单位列向量也有同\hyperref[ex:3.4.2]{例 3.4.2} 和\hyperref[ex:3.4.4]{例 3.4.4} 一样的结论。
+
+\BookEntry{例 3.4.5}{ex:3.4.5}设 \(V\) 是数域 \(\mathbb K\) 上的线性空间，若 \(S\) 是只含一个向量 \(\symbfit{\alpha}\) 的向量组，则 \(S\) 线性相关的充分必要条件是 \(\symbfit{\alpha}=\symbf{0}\)。又若 \(S\) 是含有零向量的向量组，则 \(S\) 必线性相关。
+
+\BookProof 从 \(k\symbfit{\alpha}=\symbf{0}\) 及 \(k\ne0\) 可推出 \(\symbfit{\alpha}=\symbf{0}\)，反之亦然。因此单个向量 \(\symbfit{\alpha}\) 线性相关的充分必要条件是 \(\symbfit{\alpha}=\symbf{0}\)。
+
+设 \(\symbf{0},\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是一个向量组，则
+\[
+1\cdot\symbf{0}+0\cdot\symbfit{\alpha}_2+\cdots+0\cdot\symbfit{\alpha}_m=\symbf{0},
+\]
+即这组向量线性相关。\qedbook
+
+在线性空间理论中，线性组合、线性相关及线性无关是向量之间最基本的关系，统称为向量的线性关系。接下去，我们要探讨向量线性关系最基本的性质。
+
+\SourcePage{145}{129}
+\BookEntry{定理 3.4.1}{thm:3.4.1}若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是一组线性相关的向量，则任一包含这组向量的向量组必线性相关。又若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是一组线性无关的向量，则从这一组向量中任意取出一组向量必线性无关。
+
+\BookProof 设 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m,\allowbreak\symbfit{\alpha}_{m+1},\ldots,\allowbreak\symbfit{\alpha}_n\) 是包含 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 的一组向量。若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性相关，则存在不全为零的一组数 \(k_1,k_2,\ldots,k_m\)，使
+\[
+k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_m\symbfit{\alpha}_m=\symbf{0}.
+\]
+令 \(k_{m+1}=\cdots=k_n=0\)，则仍有
+\[
+k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_m\symbfit{\alpha}_m+k_{m+1}\symbfit{\alpha}_{m+1}+\cdots+k_n\symbfit{\alpha}_n=\symbf{0}.
+\]
+因此 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 线性相关。另一个论断显然和已证明的结论是等价的。\qedbook
+
+\BookEntry{定理 3.4.2}{thm:3.4.2}设 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是线性空间 \(V\) 中的向量，则 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性相关的充分必要条件是其中至少有一个向量可以表示为其余向量的线性组合。当 \(m=1\) 时，空线性组合按零向量理解。
+
+\BookProof 设 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性相关，则存在不全为零的一组数 \(k_1,k_2,\ldots,k_m\)，使 \(k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_m\symbfit{\alpha}_m=\symbf{0}\)，其中有某个 \(k_i\ne0\)。于是
+\[
+\symbfit{\alpha}_i=-\frac{k_1}{k_i}\symbfit{\alpha}_1-\cdots-\frac{k_{i-1}}{k_i}\symbfit{\alpha}_{i-1}
+    -\frac{k_{i+1}}{k_i}\symbfit{\alpha}_{i+1}-\cdots-\frac{k_m}{k_i}\symbfit{\alpha}_m,
+\]
+即 \(\symbfit{\alpha}_i\) 是其余 \(m-1\) 个向量的线性组合。
+
+反过来，若
+\[
+\symbfit{\alpha}_i=b_1\symbfit{\alpha}_1+\cdots+b_{i-1}\symbfit{\alpha}_{i-1}+b_{i+1}\symbfit{\alpha}_{i+1}+\cdots+b_m\symbfit{\alpha}_m,
+\]
+则
+\[
+b_1\symbfit{\alpha}_1+\cdots+b_{i-1}\symbfit{\alpha}_{i-1}+(-1)\symbfit{\alpha}_i+b_{i+1}\symbfit{\alpha}_{i+1}+\cdots+b_m\symbfit{\alpha}_m=\symbf{0},
+\]
+即 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性相关。\qedbook
+
+\BookEntry{定理 3.4.3}{thm:3.4.3}设 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m,\allowbreak\symbfit{\beta}\) 是线性空间 \(V\) 中的向量。已知 \(\symbfit{\beta}\) 可表示为 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 的线性组合，即
+\[
+\symbfit{\beta}=k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_m\symbfit{\alpha}_m,
+\]
+则表示唯一的充分必要条件是向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性无关。
+
+\SourcePage{146}{130}
+\BookProof 假设向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性无关且另外有一个表示：
+\[
+\symbfit{\beta}=b_1\symbfit{\alpha}_1+b_2\symbfit{\alpha}_2+\cdots+b_m\symbfit{\alpha}_m,
+\]
+则将已知的两个表示式相减得到
+\[
+(b_1-k_1)\symbfit{\alpha}_1+(b_2-k_2)\symbfit{\alpha}_2+\cdots+(b_m-k_m)\symbfit{\alpha}_m=\symbf{0}.
+\]
+因为 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性无关，故 \(b_1-k_1=b_2-k_2=\cdots=b_m-k_m=0\)，即 \(b_i=k_i\)（\(i=1,2,\ldots,m\)）。也就是说 \(\symbfit{\beta}\) 只能用唯一一种方式表示为 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 的线性组合。
+
+反之，若向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性相关，即存在不全为零的数 \(c_1,c_2,\ldots,c_m\)，使得
+\[
+c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m=\symbf{0},
+\]
+则除了已知的表示外，\(\symbfit{\beta}\) 还有另外一个不同的表示：
+\[
+\symbfit{\beta}=(k_1+c_1)\symbfit{\alpha}_1+(k_2+c_2)\symbfit{\alpha}_2+\cdots+(k_m+c_m)\symbfit{\alpha}_m.\quad\qedbook
+\]
+
+\BookNote 由上述定理知道，如果方程组 \eqref{eq:3.4.1} 或方程式 \eqref{eq:3.4.2} 有解，则有唯一解的充分必要条件是向量组 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 线性无关。
+
+\BookEntry{定理 3.4.4}{thm:3.4.4}设向量组 \(A=\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\}\)，\(B=\{\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_n\}\) 和 \(C=\{\symbfit{\gamma}_1,\allowbreak\symbfit{\gamma}_2,\ldots,\allowbreak\symbfit{\gamma}_p\}\) 满足：\(A\) 中任一向量都是 \(B\) 中向量的线性组合，\(B\) 中任一向量都是 \(C\) 中向量的线性组合，则 \(A\) 中任一向量都是 \(C\) 中向量的线性组合。
+
+\BookProof 设
+\[
+\symbfit{\alpha}_i=\sum_{j=1}^n a_{ij}\symbfit{\beta}_j\ (1\le i\le m);\quad
+\symbfit{\beta}_j=\sum_{k=1}^p b_{jk}\symbfit{\gamma}_k\ (1\le j\le n),
+\]
+则可得
+\[
+\symbfit{\alpha}_i=\sum_{j=1}^n a_{ij}\Bigl(\sum_{k=1}^p b_{jk}\symbfit{\gamma}_k\Bigr)
+=\sum_{k=1}^p\Bigl(\sum_{j=1}^n a_{ij}b_{jk}\Bigr)\symbfit{\gamma}_k,
+\]
+即任一 \(\symbfit{\alpha}_i\) 都是 \(\symbfit{\gamma}_1,\allowbreak\symbfit{\gamma}_2,\ldots,\allowbreak\symbfit{\gamma}_p\) 的线性组合。\qedbook
+
+\BookEntry{例 3.4.6}{ex:3.4.6}若 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\)，\(\symbfit{\beta}=(b_1,b_2,\ldots,b_n)\) 是两个 \(n\) 维行向量，则 \(\symbfit{\alpha},\allowbreak\symbfit{\beta}\) 线性相关的充分必要条件是两个向量中至少有一个是另一个的标量倍。
+
+\SourcePage{147}{131}
+\BookProof 假设 \(\symbfit{\alpha},\allowbreak\symbfit{\beta}\) 线性相关，由\hyperref[thm:3.4.2]{定理 3.4.2}，不妨设 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}\) 的线性组合。令 \(\symbfit{\beta}=k\symbfit{\alpha}\)，则
+\[
+(ka_1,ka_2,\ldots,ka_n)=(b_1,b_2,\ldots,b_n).
+\]
+因此 \(ka_i=b_i\)（\(1\le i\le n\)），即 \(a_i,b_i\) 成比例。
+
+反之，必要时交换两个向量，可设 \(ka_i=b_i\)（\(1\le i\le n\)），于是 \(k\symbfit{\alpha}-\symbfit{\beta}=\symbf{0}\)，即 \(\symbfit{\alpha},\allowbreak\symbfit{\beta}\) 线性相关。\qedbook
+
+请读者思考下面两个问题：
+
+(1) 在三维几何空间中，\(3\) 个以原点为始点的向量线性相关、线性无关的几何意义是什么？在 Descartes（笛卡尔）平面上，两个以原点为始点的向量线性相关的几何意义又是什么？在 Descartes 平面上，\(3\) 个以原点为始点的向量是否一定线性相关？
+
+(2) 我们先看下面的线性方程组：
+\[
+\begin{cases}
+x_1+x_2+x_3=3,\\
+2x_1-x_2-3x_3=-2,\\
+4x_1+x_2-x_3=4.
+\end{cases}
+\]
+这个方程组的第三个方程式是多余的，因为它可以由第一个方程式乘以 \(2\) 加上第二个方程式得到。用向量的语言来说，就是方程组增广矩阵
+\begin{equation}\tag{3.4.5}\label{eq:3.4.5}
+\widetilde{\BookA}=\begin{pmatrix}1&1&1&3\\2&-1&-3&-2\\4&1&-1&4\end{pmatrix}
+\end{equation}
+的第三个行向量可以表示为第一和第二个行向量的线性组合。现假设有线性方程组 \eqref{eq:3.4.1}，其增广矩阵的行向量线性相关，你能得到什么结论？
+
+\ExerciseHeading{3.4}
+\begin{enumerate}
+\item 确定下列三维实向量是线性相关还是线性无关：
+\TwoExercises{(-1,3,1),(2,1,0),(1,4,1)\text{；}}{(2,3,0),(-1,4,0),(0,0,2)\text{。}}
+\item 问 \(a\) 取何值时，下列实向量线性相关？
+\[
+(a,1,1),\quad(1,a,1),\quad(1,1,a).
+\]
+\item \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是一组线性无关的向量，\(c\) 是非零常数，问 \(c\symbfit{\alpha}_1,c\symbfit{\alpha}_2,\ldots,c\symbfit{\alpha}_m\) 是否线性无关？
+\SourcePage{148}{132}
+\item 若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2\) 线性相关，\(\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2\) 线性相关，问 \(\symbfit{\alpha}_1+\symbfit{\beta}_1\) 和 \(\symbfit{\alpha}_2+\symbfit{\beta}_2\) 是否必线性相关？
+\item 若 \(\symbfit{\alpha}_1\) 和 \(\symbfit{\alpha}_2\) 线性无关，\(\symbfit{\beta}\) 是另一个向量，问 \(\symbfit{\alpha}_1+\symbfit{\beta}\) 和 \(\symbfit{\alpha}_2+\symbfit{\beta}\) 是否必线性无关？
+\item 若 \(\symbfit{\alpha},\allowbreak\symbfit{\beta}\) 线性无关，\(\symbfit{\alpha},\allowbreak\symbfit{\gamma}\) 线性无关，\(\symbfit{\beta},\allowbreak\symbfit{\gamma}\) 线性无关，问 \(\symbfit{\alpha},\allowbreak\symbfit{\beta},\allowbreak\symbfit{\gamma}\) 是否必线性无关？
+\item 设 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是线性空间 \(V\) 中一组线性无关的向量，\(\symbfit{\beta}\) 是 \(V\) 中的向量。求证：或者 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m,\allowbreak\symbfit{\beta}\) 线性无关，或者 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 的线性组合。
+\item 设向量 \(\symbfit{\beta}\) 可由向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性表示，但不能由其中任何个数少于 \(m\) 的部分向量线性表示，求证：这 \(m\) 个向量线性无关。
+\item 设线性空间 \(V\) 中向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\) 线性无关，已知有序向量组 \(\{\symbfit{\beta},\allowbreak\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\}\) 线性相关，求证：最多只有一个 \(\symbfit{\alpha}_i\) 可以表示为前面向量的线性组合。
+\item 设 \(n\) 维列向量 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性无关，\(\BookA\) 为 \(n\) 阶可逆阵，求证：\(\BookA\symbfit{\alpha}_1,\allowbreak\BookA\symbfit{\alpha}_2,\ldots,\allowbreak\BookA\symbfit{\alpha}_m\) 线性无关。
+\item 设 \(\BookA\) 是 \(n\times m\) 矩阵，\(\BookB\) 是 \(m\times n\) 矩阵，满足 \(\BookA\BookB=I_n\)，求证：\(\BookB\) 的 \(n\) 个列向量线性无关。
+\item 设 \(\{\symbfit{\alpha}_i=(a_{i1},a_{i2},\ldots,a_{in}),\ 1\le i\le m\}\) 是一组 \(n\) 维行向量，\(1\le j_1<j_2<\cdots<j_t\le n\) 是给定的 \(t\)（\(t<n\)）个指标。定义 \(\widetilde{\symbfit{\alpha}}_i=(a_{ij_1},a_{ij_2},\ldots,a_{ij_t})\)，称 \(\widetilde{\symbfit{\alpha}}_i\) 为 \(\symbfit{\alpha}_i\) 的 \(t\) 维缩短向量。求证：
+  \begin{enumerate}[label=(\arabic*)]
+  \item 若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性相关，则 \(\widetilde{\symbfit{\alpha}}_1,\widetilde{\symbfit{\alpha}}_2,\ldots,\widetilde{\symbfit{\alpha}}_m\) 也线性相关；
+  \item 设 \(n\) 维行向量 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\) 是 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 的线性组合，则 \(\widetilde{\symbfit{\alpha}}\) 也是 \(\widetilde{\symbfit{\alpha}}_1,\widetilde{\symbfit{\alpha}}_2,\ldots,\widetilde{\symbfit{\alpha}}_m\) 的线性组合。
+  \end{enumerate}
+\end{enumerate}

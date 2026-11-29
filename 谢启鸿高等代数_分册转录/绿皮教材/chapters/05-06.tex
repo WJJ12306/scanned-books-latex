@@ -1,0 +1,207 @@
+\section{复系数多项式}\label{sec:green:5.6}
+\SourcePage{250}{234}
+现在我们来研究复数域上的多项式，首先我们要证明重要的“代数基本定理”。这个定理的内容读者可能在中学里就已经知道。定理的证明要用到二元连续函数的性质，对这方面不熟悉的读者可以跳过这一证明，承认其结论就可以了。这个定理在复变函数课程里还将有一个非常简洁的证明。在下面的证明里，我们不再区别多项式和多项式函数。
+
+\BookEntry{定理 5.6.1（代数基本定理）}{thm:5.6.1} 次数大于零的复数域上的一元多项式至少有一个复数根。
+
+\BookProof 设复数域上的 $n$ 次多项式为
+\begin{equation}\label{eq:5.6.1}
+ f(z)=a_nz^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0.
+\end{equation}
+首先证明，必存在一个复数 $z_0$，使对一切复数 $z$，有
+\[
+ |f(z)|\geq |f(z_0)|.
+\]
+令 $z=x+iy$，其中 $x,y$ 是实变量。展开 $f(x+iy)$ 并分开实部和虚部，则
+\[
+ f(z)=u(x,y)+iv(x,y),
+\]
+其中 $u(x,y)$ 及 $v(x,y)$ 为实系数二元多项式函数。又
+\[
+ |f(z)|=\sqrt{u(x,y)^2+v(x,y)^2}
+\]
+是一个二元连续函数，但
+\begin{align*}
+ |f(z)|&=|a_nz^n+a_{n-1}z^{n-1}+\cdots+a_0|\\
+ &\geq |a_nz^n|-|a_{n-1}z^{n-1}+\cdots+a_0|\\
+ &\geq |z^n|\left(|a_n|-\left(\frac{|a_{n-1}|}{|z|}+
+ \frac{|a_{n-2}|}{|z|^2}+\cdots+\frac{|a_0|}{|z^n|}\right)\right),
+\end{align*}
+因此当 $|z|\to\infty$ 时，$|f(z)|\to\infty$。取 $R>0$，使得 $|z|>R$ 时 $|f(z)|>|f(0)|$。闭圆盘 $|z|\leq R$ 有界且闭，连续函数 $|f|$ 在其中取到最小值，设取得于 $z_0$。由圆盘外的估计，这也是全平面上的最小值。
+
+接下去要证明 $f(z_0)=0$。用反证法，即若 $f(z_0)\ne0$，则必可找到 $z_1$，使 $|f(z_1)|<|f(z_0)|$，这样就与 $|f(z_0)|$ 是最小值相矛盾。
+
+\SourcePage{251}{235}
+将 $z=z_0+h$ 代入 \eqref{eq:5.6.1} 式便可得到一个关于 $h$ 的 $n$ 次多项式：
+\begin{equation}\label{eq:5.6.2}
+ f(z_0+h)=b_nh^n+b_{n-1}h^{n-1}+\cdots+b_1h+b_0.
+\end{equation}
+当 $h=0$ 时，$f(z_0)=b_0$，由假设 $f(z_0)\ne0$，故
+\[
+ \frac{f(z_0+h)}{f(z_0)}
+ =\frac{b_n}{f(z_0)}h^n+\frac{b_{n-1}}{f(z_0)}h^{n-1}
+ +\cdots+\frac{b_1}{f(z_0)}h+1.
+\]
+$b_1,b_2,\cdots,b_n$ 中有些可能为零，但绝不全为零。设 $b_k$ 是第一个不为零的复数，则
+\begin{equation}\label{eq:5.6.3}
+ \frac{f(z_0+h)}{f(z_0)}=1+c_kh^k+c_{k+1}h^{k+1}+\cdots+c_nh^n,
+\end{equation}
+其中 $c_j=\frac{b_j}{f(z_0)}$。令 $d=\sqrt[k]{-\frac{1}{c_k}}$，$h=ed$ 代入 \eqref{eq:5.6.3} 式得
+\[
+ \frac{f(z_0+h)}{f(z_0)}
+ =1-e^k+e^{k+1}(c_{k+1}d^{k+1}+c_{k+2}d^{k+2}e+\cdots),
+\]
+取充分小的正实数 $e$（至少小于 $1$），使
+\[
+ e\bigl(|c_{k+1}d^{k+1}|+|c_{k+2}d^{k+2}|+\cdots\bigr)<\frac12,
+\]
+于是
+\begin{align*}
+ \left|\frac{f(z_0+h)}{f(z_0)}\right|
+ &\leq |1-e^k|+|e^{k+1}(c_{k+1}d^{k+1}+c_{k+2}d^{k+2}e+\cdots)|\\
+ &\leq 1-e^k+e^{k+1}(|c_{k+1}d^{k+1}|+|c_{k+2}d^{k+2}|+\cdots)\\
+ &<1-e^k+\frac12e^k\\
+ &=1-\frac12e^k<1.
+\end{align*}
+将这样的 $e$ 代入 $h=ed$，得
+\[
+ |f(z_0+ed)|<|f(z_0)|.
+\]
+这就推出了矛盾。\quad\qedbook
+
+\BookEntry{推论 5.6.1}{cor:5.6.1} 复数域上的一元 $n$ 次多项式恰有 $n$ 个复根（包括重根）。
+
+\BookEntry{推论 5.6.2}{cor:5.6.2} 复数域上的不可约多项式都是一次多项式。
+
+\SourcePage{252}{236}
+\BookEntry{推论 5.6.3}{cor:5.6.3} 复数域上的一元 $n$ 次多项式必可表示为其首项系数乘以 $n$ 个首一次因式的乘积。
+
+关于多项式根与系数的关系，我们有如下的 Vieta（韦达）定理。
+
+\BookEntry{定理 5.6.2（Vieta 定理）}{thm:5.6.2} 若数域 $\mathbb K$ 上的一元 $n$ 次多项式
+\[
+ f(x)=a_0x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_n
+\]
+在 $\mathbb K$ 中有 $n$ 个根 $x_1,x_2,\cdots,x_n$（按重数计），则有下列等式（只保留阶数不超过 $n$ 的各式）：
+\begin{gather*}
+ \sum_{i=1}^n x_i=-\frac{a_1}{a_0},\\
+ \sum_{1\leq i<j\leq n} x_ix_j=\frac{a_2}{a_0},\\
+ \sum_{1\leq i<j<k\leq n} x_ix_jx_k=-\frac{a_3}{a_0},\\
+ \cdots\cdots\cdots\\
+ x_1x_2\cdots x_n=(-1)^n\frac{a_n}{a_0}.
+\end{gather*}
+\BookProof $f(x)=a_0(x-x_1)(x-x_2)\cdots(x-x_n)$，将这个式子的右边展开与 $f(x)$ 比较系数即得结论。\quad\qedbook
+
+由代数基本定理，一个复数域上的一元 $n$ 次方程必有 $n$ 个根。如何求这 $n$ 个根，读者已在中学里学到过一元一次及一元二次方程的求根公式。对于一元三次、一元四次方程也有求根公式，当然要复杂得多。下面我们介绍一下如何来求解一元三次、一元四次方程。
+
+由于将一个方程式两边乘以非零常数不影响该方程的根，因此不妨设有下列一元三次方程式：
+\[
+ f(x)=x^3+ax^2+bx+c=0.
+\]
+作变换 $x=y-\frac13a$，代入上述方程化简后得到一个缺二次项的方程：
+\[
+ y^3+py+q=0.
+\]
+显然，只要将上面方程的根减去 $\frac13a$ 即可得原方程的根，因此我们把问题归结为求
+\begin{equation}\label{eq:5.6.4}
+ f(x)=x^3+px+q=0
+\end{equation}
+\SourcePage{253}{237}
+这一类方程式的根。
+
+若 $q=0$，则 $x_1=0$，$x_2=\sqrt{-p}$，$x_3=-\sqrt{-p}$ 便是方程的根。若 $p=0$，则 $x_1=\sqrt[3]{-q}$，$x_2=\sqrt[3]{-q}\omega$，$x_3=\sqrt[3]{-q}\omega^2$ 就是方程的根，其中
+\[
+ \omega=-\frac12+\frac{\sqrt3}{2}\mathrm i.
+\]
+因此我们只需讨论 $p\ne0$，$q\ne0$ 的情形。
+
+引进新的未知数 $x=u+v$，则
+\[
+ x^3=u^3+v^3+3uv(u+v)=u^3+v^3+3uvx,
+\]
+或
+\[
+ x^3-3uvx-(u^3+v^3)=0.
+\]
+与 \eqref{eq:5.6.4} 式比较得
+\begin{equation}\label{eq:5.6.5}
+ \begin{cases}
+ uv=-\dfrac13p,\\
+ u^3+v^3=-q.
+ \end{cases}
+\end{equation}
+如何求出 \eqref{eq:5.6.5} 式中的 $u,v$ 即可求出 $x$，但 \eqref{eq:5.6.5} 式又可变为
+\begin{equation}\label{eq:5.6.6}
+ \begin{cases}
+ u^3v^3=-\dfrac1{27}p^3,\\
+ u^3+v^3=-q.
+ \end{cases}
+\end{equation}
+由 Vieta 定理可知 $u^3,v^3$ 是下列二次方程的两个根：
+\[
+ y^2+qy-\frac{p^3}{27}=0.
+\]
+于是
+\[
+ u^3=-\frac q2+\sqrt{\frac{q^2}{4}+\frac{p^3}{27}},\quad
+ v^3=-\frac q2-\sqrt{\frac{q^2}{4}+\frac{p^3}{27}}.
+\]
+令
+\[
+ \Delta=\frac{q^2}{4}+\frac{p^3}{27},
+\]
+两个立方根须成对选取，使 $uv=-p/3$，以满足 \eqref{eq:5.6.5} 式。仅满足 \eqref{eq:5.6.6} 式时，乘积可能取到其他立方根。故可得方程 \eqref{eq:5.6.4} 的根为
+\begin{equation}\label{eq:5.6.7}
+ \begin{cases}
+ x_1=\sqrt[3]{-\dfrac q2+\sqrt\Delta}+\sqrt[3]{-\dfrac q2-\sqrt\Delta},\\
+ x_2=\omega\sqrt[3]{-\dfrac q2+\sqrt\Delta}+\omega^2\sqrt[3]{-\dfrac q2-\sqrt\Delta},\\
+ x_3=\omega^2\sqrt[3]{-\dfrac q2+\sqrt\Delta}+\omega\sqrt[3]{-\dfrac q2-\sqrt\Delta}.
+ \end{cases}
+\end{equation}
+\SourcePage{254}{238}
+上式通常称为 Cardano（卡尔达诺）公式。
+
+现在来考虑四次方程，我们采用与讨论三次方程同样的方法，令 $x=y-\frac14a$，可消去方程 $x^4+ax^3+bx^2+cx+d=0$ 的三次项，把求解四次方程的问题归结为求解下面类型的方程：
+\begin{equation}\label{eq:5.6.8}
+ x^4+ax^2+bx+c=0.
+\end{equation}
+引进新的未知数 $u$，在 \eqref{eq:5.6.8} 式中加 $ux^2+\dfrac{u^2}{4}$，再减 $ux^2+\dfrac{u^2}{4}$，得
+\begin{equation}\label{eq:5.6.9}
+ x^4+ux^2+\frac{u^2}{4}-\left[(u-a)x^2-bx+\frac{u^2}{4}-c\right]=0.
+\end{equation}
+我们注意到上式中 $x^4+ux^2+\dfrac{u^2}{4}=(x^2+\dfrac u2)^2$，如果中括号内是一个完全平方，则 \eqref{eq:5.6.9} 式可化为两个二次方程来解。而中括号是一个完全平方的条件是
+\begin{equation}\label{eq:5.6.10}
+ b^2-4(u-a)\left(\frac{u^2}{4}-c\right)=0.
+\end{equation}
+这是一个 $u$ 的三次方程，称为方程 \eqref{eq:5.6.8} 的预解式。若 $b=0$，直接解关于 $x^2$ 的二次方程即可。以下设 $b\ne0$，则预解式的任一根 $u$ 都不等于 $a$。取其中一个根，\eqref{eq:5.6.9} 式将变成
+\[
+ \left(x^2+\frac u2\right)^2-\left(\sqrt{u-a}x-\frac b{2\sqrt{u-a}}\right)^2=0.
+\]
+分解因式后得到两个二次方程：
+\begin{align}
+ x^2+\sqrt{u-a}x+\frac u2-\frac b{2\sqrt{u-a}}&=0,\label{eq:5.6.11}\\
+ x^2-\sqrt{u-a}x+\frac u2+\frac b{2\sqrt{u-a}}&=0.\label{eq:5.6.12}
+\end{align}
+这样便可求出方程 \eqref{eq:5.6.8} 的所有根。
+
+这里需要注意的是 \eqref{eq:5.6.10} 式是一个三次方程，$u$ 有 $3$ 个根。如依次将这 $3$ 个根代入 \eqref{eq:5.6.11} 式、\eqref{eq:5.6.12} 式，岂非得到方程 \eqref{eq:5.6.8} 的 $12$ 个根！其实我们只需取 \eqref{eq:5.6.10} 式的一个根就可以了。因为任取其他根所得的结果是完全一样的。事实上，\eqref{eq:5.6.11} 式与 \eqref{eq:5.6.12} 式之积就是方程 \eqref{eq:5.6.8}，因此方程 \eqref{eq:5.6.11}、方程 \eqref{eq:5.6.12} 的根总是方程 \eqref{eq:5.6.8} 的根，只不过在方程 \eqref{eq:5.6.11}、方程 \eqref{eq:5.6.12} 中出现的情形不同而已。比如设 $x_1,x_2,x_3,x_4$ 为方程 \eqref{eq:5.6.8} 的 $4$ 个根。可能 $x_1,x_2$ 为方程 \eqref{eq:5.6.11} 的根，这时 $x_3,x_4$ 为方程 \eqref{eq:5.6.12} 的根；又可能 $x_3,x_4$ 为方程 \eqref{eq:5.6.11} 的根，这时 $x_1,x_2$ 为方程 \eqref{eq:5.6.12} 的根；等等。四次方程的这种解法通常称为 Ferrari（费拉里）解法。
+
+\SourcePage{255}{239}
+高于四次以上的方程一般是不能用根式来求解的，这一结论在 19 世纪 30 年代被法国数学家 Galois（伽罗瓦）证明。他的证明涉及群、域等抽象代数知识，读者将在抽象代数的课程中学到。需要注意的是，我们这里说五次及五次以上的方程一般不能用根式求解，但是并不是说不能解。另外，也并不是所有五次及五次以上的方程都不能用根式求解。什么时候可用根式解，什么时候不能用根式解，Galois 给出了一个充分必要条件。读者欲知其详，请参阅有关 Galois 理论的著作，如 \hyperlink{green.bib.1}{[1]}。
+
+\ExerciseHeading{5.6}
+\begin{enumerate}
+\item 设三次方程 $x^3+px^2+qx+r=0$ 的 $3$ 个根成等差数列，求证：
+\[
+ 2p^3-9pq+27r=0.
+\]
+\item 设三次方程 $x^3+px^2+qx+r=0$（$r\ne0$）的 $3$ 个根成等比数列，求证：
+\[
+ rp^3=q^3.
+\]
+\item 设多项式 $x^3+3x^2+mx+n$ 的 $3$ 个根成等差数列，多项式 $x^3-(m-2)x^2+(n-3)x+8$ 的 $3$ 个根成等比数列，求 $m$ 和 $n$。
+\item 证明：方程 $x^3+px+q=0$ 有重根的充分必要条件是 $4p^3+27q^2=0$。
+\item 设方程 $x^3+px^2+qx+r=0$ 的 $3$ 个根都是实数，求证：$p^2\geq3q$。
+\item 设 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_0$ 的 $n$ 个根 $x_1,x_2,\cdots,x_n$ 皆不等于零，求以 $\dfrac1{x_1}$，$\dfrac1{x_2}$，$\cdots$，$\dfrac1{x_n}$ 为根的多项式。
+\item 设 $f(x)$ 是复数域上的多项式，若对任意的实数 $c$，$f(c)$ 总是实数，求证：$f(x)$ 是实系数多项式。
+\end{enumerate}

@@ -1,0 +1,254 @@
+% PDF 第 585 页，原印第 575 页。
+\section{同时正交对角化与同时正交标准化}
+
+在 §\,6.3 中，我们讨论过乘法交换性诱导的同时上三角化和同时对角化的问题，接下来我们将讨论这样两个问题：
+
+(1) \textbf{同时正交（酉）对角化}\enspace 对实对称矩阵（复正规矩阵）\(\symbfit{A}\) 和 \(\symbfit{B}\)，何时存在正交矩阵（酉矩阵）\(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}\) 和 \(\symbfit{P}'\symbfit{B}\symbfit{P}\) 都是对角矩阵（\(\bar{\symbfit{P}}'\symbfit{A}\symbfit{P}\) 和 \(\bar{\symbfit{P}}'\symbfit{B}\symbfit{P}\) 都是对角矩阵）。这个问题的几何版本是：对欧氏空间上的自伴随算子（酉空间上的正规算子）\(\varphi\) 和 \(\psi\)，该内积空间中何时存在一组由它们的公共特征向量构成的标准正交基。\hyperref[ex:9.123]{例 9.123} 回答了这个问题，\hyperref[ex:9.124]{例 9.124} 将这一结论推广到多个矩阵或线性变换的情形。处理这类问题的关键是要找出线性变换的公共特征向量，然后使用归纳法。
+
+(2) \textbf{同时正交标准化}\enspace 对实正规矩阵 \(\symbfit{A}\) 和 \(\symbfit{B}\)，何时存在正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}\)
+% PDF 第 586 页，原印第 576 页。
+\WhiteErrataSource{586}%
+和 \(\symbfit{P}'\symbfit{B}\symbfit{P}\) 都是正交相似标准型。\hyperref[ex:9.125]{例 9.125} 回答了这个问题，\hyperref[ex:9.126]{例 9.126} 将这一结论推广到多个矩阵或线性变换的情形。因为实矩阵未必有实特征值和实特征向量，所以我们采用实与复之间相互转换的方法来解决这个问题。这也是解决实矩阵或实空间问题的一个常用方法，在 §\,9.11 实正规算子和实正规矩阵的有关讨论中经常用到它。
+
+\BookEntry{例 9.123}{ex:9.123}设 \(\varphi,\psi\) 是 \(n\) 维欧氏空间（酉空间）\(V\) 上的两个自伴随算子（正规算子），求证：\(V\) 有一组由 \(\varphi,\psi\) 的公共特征向量构成的标准正交基的充要条件是 \(\varphi\psi=\psi\varphi\)。
+
+证明\enspace 先证必要性。因为 \(\varphi\) 和 \(\psi\) 在由它们的公共特征向量构成的标准正交基下的表示矩阵都是对角矩阵，并且对角矩阵乘法可交换，所以 \(\varphi\psi=\psi\varphi\)。
+
+再证充分性。对维数 \(n\) 进行归纳。当 \(n=1\) 时结论显然成立。假设对 \(n-1\) 维内积空间结论成立，现考虑 \(n\) 维内积空间的情形。因为 \(\varphi,\psi\) 是欧氏空间（酉空间）上乘法可交换的自伴随算子（正规算子），并且它们的特征值都是实数（复数），故由\hyperref[ex:6.38]{例 6.38} 可知，\(\varphi,\psi\) 至少有一个公共的单位特征向量 \(\symbfit{e}_1\)。由\hyperref[ex:9.28]{例 9.28} 可知，\(\symbfit{e}_1\) 也是 \(\varphi^*,\psi^*\) 的特征向量，再由\hyperref[ex:9.26]{例 9.26} 可知，\(L(\symbfit{e}_1)^\perp\) 是 \(\varphi,\psi\) 和 \(\varphi^*,\psi^*\) 的不变子空间，从而 \(\varphi,\psi\) 限制在 \(L(\symbfit{e}_1)^\perp\) 上仍为乘法可交换的自伴随算子（正规算子）。由归纳假设，\(n-1\) 维子空间 \(L(\symbfit{e}_1)^\perp\) 有一组由 \(\varphi,\psi\) 的公共特征向量构成的标准正交基 \(\symbfit{e}_2,\dots,\symbfit{e}_n\)，于是 \(V\) 有一组由 \(\varphi,\psi\) 的公共特征向量构成的标准正交基 \(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 例 9.123 还可以有以下两种证法：或者仿照\hyperref[ex:6.41]{例 6.41} 的证明思路进行讨论（此时全空间等于特征子空间的正交直和），或者直接利用\hyperref[ex:6.41]{例 6.41} 的结论得到由 \(\varphi,\psi\) 的公共特征向量构成的一组基，再用 Gram-Schmidt 方法得到要求的标准正交基。例 9.123 的代数版本是：\(n\) 阶实对称矩阵（复正规矩阵）\(\symbfit{A},\symbfit{B}\) 同时正交（酉）相似于对角矩阵的充要条件是 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。\hyperref[ex:9.124]{下面的例题}是例 9.123 关于个数的推广。
+
+\BookEntry{例 9.124}{ex:9.124}设 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 是 \(m\) 个实对称矩阵（复正规矩阵）且两两乘法可交换，求证：存在正交矩阵（酉矩阵）\(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}_i\symbfit{P}\ (\bar{\symbfit{P}}'\symbfit{A}_i\symbfit{P})\) 都是对角矩阵。
+
+证明\enspace 将 \(\symbfit{A}_i\) 看成是 \(n\) 维列向量空间（取标准内积）上的线性变换，对维数 \(n\) 用数学归纳法，证明存在一组由诸 \(\symbfit{A}_i\) 的公共特征向量组成的标准正交基。当 \(n=1\) 时结论显然成立，假设对 \(n-1\) 维空间结论成立，我们用\hyperref[ex:9.123]{例 9.123} 同样的方法来处理 \(n\) 维空间的情形。由\hyperref[ex:6.42]{例 6.42} 可知，诸 \(\symbfit{A}_i\) 至少有一个公共的单位特征向量 \(\symbfit{e}_1\)，这也是诸 \(\symbfit{A}_i\) 的伴随算子的公共特征向量（复情形的伴随矩阵为 \(\overline{\symbfit{A}_i}'\)），于是 \(L(\symbfit{e}_1)^\perp\) 是诸 \(\symbfit{A}_i\) 及其伴随算子 的 \(n-1\) 维不变子空间。将 \(\symbfit{A}_i\) 限制在 \(L(\symbfit{e}_1)^\perp\) 上，由归纳假设，\(L(\symbfit{e}_1)^\perp\) 有一组由诸 \(\symbfit{A}_i\) 的公共特征向量组成的标准正交基 \(\symbfit{e}_2,\dots,\symbfit{e}_n\)，因此 \(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\) 就是要求的标准正交基。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 587 页，原印第 577 页。
+\WhiteErrataSource{587}%
+\BookEntry{例 9.125}{ex:9.125}设 \(\symbfit{A},\symbfit{B}\) 是两个 \(n\) 阶实正规矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：存在正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}\) 和 \(\symbfit{P}'\symbfit{B}\symbfit{P}\) 同时为正交相似标准型。
+
+证明\enspace 同上可将 \(\symbfit{A},\symbfit{B}\) 看成是 \(n\) 维列向量空间（取标准内积）上的线性变换。对维数 \(n\) 进行归纳。当 \(n=0\) 时表示归纳过程已经结束，当 \(n=1\) 时结论显然成立。假设对维数小于 \(n\) 的空间结论成立，现考虑 \(n\) 维空间的情形。因为 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，所以 \(\symbfit{A},\symbfit{B}\) 有公共的特征向量，但未必是实向量。如果是实向量，可设它的长度为 \(1\)，记之为 \(\symbfit{e}_1\)。由于 \(\symbfit{A},\symbfit{B}\) 都是正规算子，故由\hyperref[ex:9.28]{例 9.28} 可知，\(\symbfit{e}_1\) 也是 \(\symbfit{A}',\symbfit{B}'\) 的特征向量，从而由\hyperref[ex:9.26]{例 9.26} 可知，\(L(\symbfit{e}_1)^\perp\) 是 \(\symbfit{A},\symbfit{B}\) 的不变子空间，并且线性变换 \(\symbfit{A},\symbfit{B}\) 限制在 \(L(\symbfit{e}_1)^\perp\) 上仍为乘法可交换的正规算子，从而由归纳假设即得结论。因此我们只需讨论复特征向量的情形。设这个公共的特征向量为 \(\symbfit{\alpha}=\symbfit{u}+\symbfit{v}\mathrm i\)，其中 \(\symbfit{u},\symbfit{v}\) 都是实向量，再设
+\[
+ \symbfit{A}(\symbfit{u}+\symbfit{v}\mathrm i)=(a_1+b_1\mathrm i)(\symbfit{u}+\symbfit{v}\mathrm i),\quad
+ \symbfit{B}(\symbfit{u}+\symbfit{v}\mathrm i)=(a_2+b_2\mathrm i)(\symbfit{u}+\symbfit{v}\mathrm i).
+\]
+若 \(b_1=b_2=0\)，则 \(\symbfit{u},\symbfit{v}\) 中任一非零向量都是公共实特征向量，已归入上一种情形。因此以下至少有一个 \(b_i\ne0\)。由\hyperref[ex:9.86]{例 9.86} 的证明过程及其结论，我们可得
+\begin{gather*}
+ \symbfit{A}\symbfit{u}=a_1\symbfit{u}-b_1\symbfit{v},\quad \symbfit{A}\symbfit{v}=b_1\symbfit{u}+a_1\symbfit{v},\quad \symbfit{A}'\symbfit{u}=a_1\symbfit{u}+b_1\symbfit{v},\quad \symbfit{A}'\symbfit{v}=-b_1\symbfit{u}+a_1\symbfit{v};\\
+ \symbfit{B}\symbfit{u}=a_2\symbfit{u}-b_2\symbfit{v},\quad \symbfit{B}\symbfit{v}=b_2\symbfit{u}+a_2\symbfit{v},\quad \symbfit{B}'\symbfit{u}=a_2\symbfit{u}+b_2\symbfit{v},\quad \symbfit{B}'\symbfit{v}=-b_2\symbfit{u}+a_2\symbfit{v};
+\end{gather*}
+并且 \(\|\symbfit{u}\|=\|\symbfit{v}\|\)，\((\symbfit{u},\symbfit{v})=0\)。不妨假设 \(\symbfit{u},\symbfit{v}\) 是单位向量，于是在二维子空间 \(L(\symbfit{u},\symbfit{v})\) 上，线性变换 \(\symbfit{A},\symbfit{B}\) 在标准正交基 \(\symbfit{u},\symbfit{v}\) 下的表示矩阵分别为
+\[
+ \begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\quad
+ \begin{pmatrix}a_2&b_2\\-b_2&a_2\end{pmatrix}.
+\]
+设 \(W=L(\symbfit{u},\symbfit{v})^\perp\)，因为 \(L(\symbfit{u},\symbfit{v})\) 也是 \(\symbfit{A}',\symbfit{B}'\) 的不变子空间，故由\hyperref[ex:9.26]{例 9.26} 可知，\(W\) 是 \(\symbfit{A},\symbfit{B}\) 的不变子空间，并且线性变换 \(\symbfit{A},\symbfit{B}\) 限制在 \(W\) 上仍为乘法可交换的正规算子。由归纳假设，存在 \(W\) 的一组标准正交基 \(\symbfit{e}_3,\dots,\symbfit{e}_n\)，使得 \(\symbfit{A},\symbfit{B}\) 在这组基下的表示矩阵同时为正交相似标准型。令 \(\symbfit{e}_1=\symbfit{u},\symbfit{e}_2=\symbfit{v}\)，则 \(\symbfit{A},\symbfit{B}\) 在标准正交基 \(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\) 下的表示矩阵同时为正交相似标准型。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 例 9.125 的几何版本是：设 \(\varphi,\psi\) 是 \(n\) 维欧氏空间 \(V\) 上两个乘法可交换的正规算子，则存在 \(V\) 的一组标准正交基，使得 \(\varphi,\psi\) 在这组基下的表示矩阵同时为正交相似标准型。我们也可以沿着教材 [1] 中建立实正规算子正交相似标准型理论的主线，给出上述结论的纯几何证明。\hyperref[ex:9.126]{下面的例题}是例 9.125 关于个数的推广，其证明与例 9.125 的证明完全类似。上述两个证明细节留给读者自行完成。
+
+\BookEntry{例 9.126}{ex:9.126}设 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 是 \(m\) 个实正规矩阵且两两乘法可交换，求证：存在正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}_i\symbfit{P}\) 同时为正交相似标准型。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 588 页，原印第 578 页。
+下面我们先来看同时正交对角化的几个应用。
+
+\BookEntry{例 9.67}{ex:9.67-proof3}设 \(\symbfit{A},\symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，求证：\(\symbfit{A}\symbfit{B}\) 是正定实对称矩阵的充要条件是 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。
+
+证法 3\enspace 必要性显然，下证充分性。由于 \(\symbfit{A},\symbfit{B}\) 都是正定实对称矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，故由\hyperref[ex:9.124]{例 9.124} 可知，存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\quad
+ \symbfit{P}'\symbfit{B}\symbfit{P}=\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\},
+\]
+其中 \(\lambda_i,\mu_i\) 都是正实数。因此 \(\symbfit{P}'\symbfit{A}\symbfit{B}\symbfit{P}=\operatorname{diag}\{\lambda_1\mu_1,\lambda_2\mu_2,\dots,\lambda_n\mu_n\}\)，从而 \(\symbfit{A}\symbfit{B}\) 是正定实对称矩阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.68}{ex:9.68-proof2}设 \(\symbfit{A},\symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，满足 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：\(\symbfit{A}-\symbfit{B}\) 是正定阵的充要条件是 \(\symbfit{A}^2-\symbfit{B}^2\) 是正定阵。
+
+证法 2\enspace 由于 \(\symbfit{A},\symbfit{B}\) 都是正定实对称矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，故由\hyperref[ex:9.124]{例 9.124} 可知，存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\quad
+ \symbfit{P}'\symbfit{B}\symbfit{P}=\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\},
+\]
+其中 \(\lambda_i,\mu_i\) 都是正实数。若 \(\symbfit{A}-\symbfit{B}\) 是正定阵，则 \(\symbfit{P}'(\symbfit{A}-\symbfit{B})\symbfit{P}\) 也是正定阵，故 \(\lambda_i>\mu_i\ (1\le i\le n)\)，于是对任意的正有理数 \(k\)，有
+\[
+ \symbfit{P}'(\symbfit{A}^k-\symbfit{B}^k)\symbfit{P}=\operatorname{diag}\{\lambda_1^k-\mu_1^k,\lambda_2^k-\mu_2^k,\dots,\lambda_n^k-\mu_n^k\},
+\]
+从而 \(\symbfit{A}^k-\symbfit{B}^k\) 也是正定阵。由上述讨论即得本题结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.70}{ex:9.70-proof2}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶实对称矩阵，满足 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}=\symbfit{O}\)，证明：若 \(\symbfit{A}\) 半正定，则存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\dots,\lambda_r,0,\dots,0\},\quad
+ \symbfit{P}'\symbfit{B}\symbfit{P}=\operatorname{diag}\{0,\dots,0,\mu_{r+1},\dots,\mu_n\}.
+\]
+证法 2\enspace 注意到 \((\symbfit{A}\symbfit{B})'=\symbfit{B}'\symbfit{A}'=\symbfit{B}\symbfit{A}=-\symbfit{A}\symbfit{B}\)，即 \(\symbfit{A}\symbfit{B}\) 是实反对称阵。我们断言 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)。用反证法，若 \(\symbfit{A}\symbfit{B}\) 为非零实反对称矩阵，则存在 \(n\) 阶正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'(\symbfit{A}\symbfit{B})\symbfit{P}=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\},
+\]
+其中 \(b_i\ne0\ (1\le i\le r)\)，\(r\ge1\)。设 \(\symbfit{P}\) 的前两个列向量为 \(\symbfit{\alpha}_1\ne\mathbf{0},\symbfit{\alpha}_2\ne\mathbf{0}\)，则有
+\[
+ \symbfit{A}\symbfit{B}\symbfit{\alpha}_1=-b_1\symbfit{\alpha}_2,\quad \symbfit{A}\symbfit{B}\symbfit{\alpha}_2=b_1\symbfit{\alpha}_1.
+\]
+
+
+% PDF 第 589 页，原印第 579 页。
+由 \(\symbfit{A}\) 的半正定性可得
+\[
+ \symbfit{\alpha}_1'\symbfit{B}\symbfit{A}\symbfit{B}\symbfit{\alpha}_1=-b_1\symbfit{\alpha}_1'\symbfit{B}\symbfit{\alpha}_2\ge0,\quad
+ \symbfit{\alpha}_2'\symbfit{B}\symbfit{A}\symbfit{B}\symbfit{\alpha}_2=b_1\symbfit{\alpha}_2'\symbfit{B}\symbfit{\alpha}_1=b_1\symbfit{\alpha}_1'\symbfit{B}\symbfit{\alpha}_2\ge0,
+\]
+从而有 \(\symbfit{\alpha}_1'\symbfit{B}\symbfit{A}\symbfit{B}\symbfit{\alpha}_1=0\)。由\hyperref[ex:8.71]{例 8.71} 可知 \(\symbfit{A}\symbfit{B}\symbfit{\alpha}_1=\symbfit{O}\)，于是 \(b_1\symbfit{\alpha}_2=\symbfit{O}\)，这与 \(b_1\ne0,\symbfit{\alpha}_2\ne\mathbf{0}\) 矛盾。因此 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}=\symbfit{O}\)，故由\hyperref[ex:9.124]{例 9.124} 可知，\(\symbfit{A},\symbfit{B}\) 可同时正交对角化。再由 \(\symbfit{A}\symbfit{B}=\symbfit{O}\) 即得要证的结论。
+
+证法 3\enspace 由 \(\symbfit{A}\symbfit{B}=-\symbfit{B}\symbfit{A}\) 可得 \(\symbfit{A}^2\symbfit{B}=-\symbfit{A}\symbfit{B}\symbfit{A}=\symbfit{B}\symbfit{A}^2\)，即 \(\symbfit{A}^2\) 与 \(\symbfit{B}\) 乘法可交换。由\hyperref[ex:9.124]{例 9.124} 可知，存在 \(n\) 阶正交矩阵 \(\symbfit{P}\)，使得
+\begin{gather*}
+ \symbfit{P}'\symbfit{A}^2\symbfit{P}=\operatorname{diag}\{\lambda_1^2,\dots,\lambda_r^2,0,\dots,0\},\quad
+ \symbfit{P}'\symbfit{B}\symbfit{P}=\operatorname{diag}\{\mu_1,\dots,\mu_r,\mu_{r+1},\dots,\mu_n\},
+\end{gather*}
+其中 \(\lambda_i>0\ (1\le i\le r)\)，\(r=\operatorname r(\symbfit{A})\)。注意到
+\[
+ \symbfit{P}'\symbfit{A}^2\symbfit{P}=(\symbfit{P}'\symbfit{A}\symbfit{P})^2=\bigl(\operatorname{diag}\{\lambda_1,\dots,\lambda_r,0,\dots,0\}\bigr)^2,
+\]
+由于 \(\symbfit{A}\) 是半正定阵，故 \(\symbfit{P}'\symbfit{A}\symbfit{P}\) 与 \(\operatorname{diag}\{\lambda_1,\dots,\lambda_r,0,\dots,0\}\) 都是 \(\symbfit{P}'\symbfit{A}^2\symbfit{P}\) 的算术平方根。由半正定阵算术平方根的唯一性（即\hyperref[ex:9.61]{例 9.61}）可得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\dots,\lambda_r,0,\dots,0\}.
+\]
+将上述诸式代入 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}=\symbfit{O}\) 中可得 \(\mu_1=\dots=\mu_r=0\)，结论得证。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+当我们遇到复特征值和复特征向量时，我们可以把实矩阵看成是复矩阵来处理，这是我们常用的技巧之一。因此，我们可以把实对称矩阵、实反对称矩阵和正交矩阵等实正规矩阵自然地看成是复正规矩阵来处理，这样便可应用同时酉对角化的技巧。
+
+\BookEntry{例 8.44}{ex:8.44-proof3}设 \(\symbfit{A}\) 是 \(n\) 阶可逆实对称矩阵，\(\symbfit{S}\) 是 \(n\) 阶实反对称矩阵且 \(\symbfit{A}\symbfit{S}=\symbfit{S}\symbfit{A}\)，求证：\(\symbfit{A}+\symbfit{S}\) 是可逆矩阵。
+
+证法 3\enspace \(\symbfit{A}\) 是实对称矩阵，可把它看成是 Hermite 矩阵，\(\symbfit{S}\) 是实反对称矩阵，可把它看成是斜 Hermite 矩阵。因为 \(\symbfit{A}\symbfit{S}=\symbfit{S}\symbfit{A}\)，故由\hyperref[ex:9.124]{例 9.124} 可知，存在酉矩阵 \(\symbfit{U}\)，使得
+\[
+ \bar{\symbfit{U}}'\symbfit{A}\symbfit{U}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\quad
+ \bar{\symbfit{U}}'\symbfit{S}\symbfit{U}=\operatorname{diag}\{\mu_1\mathrm i,\mu_2\mathrm i,\dots,\mu_n\mathrm i\},
+\]
+其中 \(\lambda_i\ne0\)，\(\mu_i\) 都是实数，于是
+\[
+ \bar{\symbfit{U}}'(\symbfit{A}+\symbfit{S})\symbfit{U}=\operatorname{diag}\{\lambda_1+\mu_1\mathrm i,\lambda_2+\mu_2\mathrm i,\dots,\lambda_n+\mu_n\mathrm i\},
+\]
+即 \(\lambda_i+\mu_i\mathrm i\) 是 \(\symbfit{A}+\symbfit{S}\) 的全体特征值。因为实矩阵的虚特征值成对，故不妨设 \(\lambda_{2i-1}+\mu_{2i-1}\mathrm i\) 与 \(\lambda_{2i}+\mu_{2i}\mathrm i\ (1\le i\le r)\) 互为共轭虚特征值，而 \(\mu_j=0\ (2r+1\le j\le n)\)，从而
+\[
+ |\symbfit{A}+\symbfit{S}|=|\bar{\symbfit{U}}'(\symbfit{A}+\symbfit{S})\symbfit{U}|=(\lambda_1^2+\mu_1^2)\dots(\lambda_{2r-1}^2+\mu_{2r-1}^2)\lambda_{2r+1}\dots\lambda_n\ne0.\quad\mdlgwhtsquare
+\]
+
+% PDF 第 590 页，原印第 580 页。
+下面我们来看同时正交标准化的几个应用。
+
+\leavevmode\phantomsection\label{ex:8.44-proof4}例 8.44 的证法 4\enspace 因为 \(\symbfit{A}\) 为实对称矩阵，\(\symbfit{S}\) 为实反对称矩阵且 \(\symbfit{A}\symbfit{S}=\symbfit{S}\symbfit{A}\)，故由\hyperref[ex:9.125]{例 9.125} 可知，存在正交矩阵 \(\symbfit{P}\)，使得
+\begin{align*}
+ \symbfit{P}'\symbfit{A}\symbfit{P}&=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\\
+ \symbfit{P}'\symbfit{S}\symbfit{P}&=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\},
+\end{align*}
+其中 \(b_1,\dots,b_r\) 是非零实数。由 \(\symbfit{A},\symbfit{S}\) 乘法可交换可知 \(\symbfit{P}'\symbfit{A}\symbfit{P},\symbfit{P}'\symbfit{S}\symbfit{P}\) 乘法可交换，从而可得 \(\lambda_1=\lambda_2,\dots,\lambda_{2r-1}=\lambda_{2r}\)。注意到 \(\symbfit{A}\) 可逆，故 \(\lambda_i\ne0\ (1\le i\le n)\)，于是
+\[
+ \symbfit{P}'(\symbfit{A}+\symbfit{S})\symbfit{P}=\operatorname{diag}\left\{\begin{pmatrix}\lambda_1&b_1\\-b_1&\lambda_1\end{pmatrix},\dots,
+ \begin{pmatrix}\lambda_{2r-1}&b_r\\-b_r&\lambda_{2r-1}\end{pmatrix},\lambda_{2r+1},\dots,\lambda_n\right\},
+\]
+从而
+\[
+ |\symbfit{A}+\symbfit{S}|=|\symbfit{P}'(\symbfit{A}+\symbfit{S})\symbfit{P}|=(\lambda_1^2+b_1^2)\dots(\lambda_{2r-1}^2+b_r^2)\lambda_{2r+1}\dots\lambda_n\ne0.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 9.71}{ex:9.71-proof2-3}设 \(\symbfit{A}\) 为 \(n\) 阶半正定实对称矩阵，\(\symbfit{S}\) 为 \(n\) 阶实反对称矩阵，满足 \(\symbfit{A}\symbfit{S}+\symbfit{S}\symbfit{A}=\symbfit{O}\)。证明：\(|\symbfit{A}+\symbfit{S}|>0\) 的充要条件是 \(\operatorname r(\symbfit{A})+\operatorname r(\symbfit{S})=n\)。
+
+证法 2\enspace 注意到 \((\symbfit{A}\symbfit{S})'=\symbfit{S}'\symbfit{A}'=-\symbfit{S}\symbfit{A}=\symbfit{A}\symbfit{S}\)，即 \(\symbfit{A}\symbfit{S}\) 是实对称矩阵。我们断言 \(\symbfit{A}\symbfit{S}=\symbfit{O}\)。用反证法，若 \(\symbfit{A}\symbfit{S}\) 是非零实对称矩阵，则它必有非零的实特征值 \(\lambda_0\) 及其实特征向量 \(\symbfit{\alpha}\)，满足 \(\symbfit{A}\symbfit{S}\symbfit{\alpha}=\lambda_0\symbfit{\alpha}\)。此式两边左乘 \((\symbfit{S}\symbfit{\alpha})'\)，并由\hyperref[ex:2.5]{例 2.5} 可得 \((\symbfit{S}\symbfit{\alpha})'\symbfit{A}(\symbfit{S}\symbfit{\alpha})=-\lambda_0\symbfit{\alpha}'\symbfit{S}\symbfit{\alpha}=0\)。再由\hyperref[ex:8.71]{例 8.71} 可知 \(\symbfit{A}(\symbfit{S}\symbfit{\alpha})=\symbfit{O}\)，于是 \(\lambda_0\symbfit{\alpha}=\mathbf{0}\)，这与 \(\lambda_0\ne0,\symbfit{\alpha}\ne\mathbf{0}\) 矛盾。因此 \(\symbfit{A}\symbfit{S}=\symbfit{S}\symbfit{A}=\symbfit{O}\)，故由\hyperref[ex:9.125]{例 9.125} 可知，存在正交矩阵 \(\symbfit{P}\)，使得
+\begin{align*}
+ \symbfit{P}'\symbfit{A}\symbfit{P}&=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\\
+ \symbfit{P}'\symbfit{S}\symbfit{P}&=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\},
+\end{align*}
+其中 \(\lambda_i\ge0\ (1\le i\le n)\)，\(b_1,\dots,b_r\) 是非零实数，\(\operatorname r(\symbfit{S})=2r\)。由 \(\symbfit{A}\symbfit{S}=\symbfit{O}\) 可得 \(\lambda_i=0\ (1\le i\le2r)\)，因此
+\[
+ |\symbfit{A}+\symbfit{S}|=|\symbfit{P}'\symbfit{A}\symbfit{P}+\symbfit{P}'\symbfit{S}\symbfit{P}|=b_1^2\dots b_r^2\lambda_{2r+1}\dots\lambda_n>0
+\]
+当且仅当 \(\lambda_j>0\ (2r+1\le j\le n)\)，这也当且仅当 \(\operatorname r(\symbfit{A})=n-2r\)，即当且仅当 \(\operatorname r(\symbfit{A})+\operatorname r(\symbfit{S})=n\)。在得到 \(\symbfit{A}\symbfit{S}=\symbfit{S}\symbfit{A}=\symbfit{O}\) 之后，也可用同时酉对角化的技巧来处理，这与\hyperref[ex:8.44-proof3]{例 8.44} 的证法 3 完全类似，细节留给读者补充完整。
+
+% PDF 第 591 页，原印第 581 页。
+证法 3\enspace 由 \(\symbfit{A}\symbfit{S}=-\symbfit{S}\symbfit{A}\) 可得 \(\symbfit{A}^2\symbfit{S}=-\symbfit{A}\symbfit{S}\symbfit{A}=\symbfit{S}\symbfit{A}^2\)，即 \(\symbfit{A}^2\) 与 \(\symbfit{S}\) 乘法可交换。由\hyperref[ex:9.125]{例 9.125} 可知，存在 \(n\) 阶正交矩阵 \(\symbfit{P}\)，使得
+\begin{align*}
+ \symbfit{P}'\symbfit{A}^2\symbfit{P}&=\operatorname{diag}\{\lambda_1^2,\lambda_2^2,\dots,\lambda_n^2\},\\
+ \symbfit{P}'\symbfit{S}\symbfit{P}&=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\},
+\end{align*}
+其中 \(\lambda_i\ge0\ (1\le i\le n)\)，\(b_1,\dots,b_r\) 是非零实数，\(\operatorname r(\symbfit{S})=2r\)。注意到
+\[
+ \symbfit{P}'\symbfit{A}^2\symbfit{P}=(\symbfit{P}'\symbfit{A}\symbfit{P})^2=\bigl(\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\bigr)^2,
+\]
+由于 \(\symbfit{A}\) 是半正定阵，故 \(\symbfit{P}'\symbfit{A}\symbfit{P}\) 与 \(\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\) 都是 \(\symbfit{P}'\symbfit{A}^2\symbfit{P}\) 的算术平方根。由半正定阵算术平方根的唯一性（即\hyperref[ex:9.61]{例 9.61}）可得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}.
+\]
+将上述诸式代入 \(\symbfit{A}\symbfit{S}+\symbfit{S}\symbfit{A}=\symbfit{O}\) 中可得 \(\lambda_i=0\ (1\le i\le2r)\)，剩余讨论同证法 2。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+在\hyperref[ex:9.96]{例 9.96} 和\hyperref[ex:9.107]{例 9.107} 中，满足条件 \(\omega\psi=\psi\omega\) 的极分解 \(\varphi=\omega\psi\) 虽然不一定唯一（比如当正规算子 \(\varphi\) 不可逆时），但由\hyperref[ex:9.124]{例 9.124} 和\hyperref[ex:9.125]{例 9.125} 可知，\(\varphi\) 的极分解一定是形如必要性证明中那样的构造。我们把具体的细节留给读者自己验证。
+
+利用\hyperref[ex:9.124]{例 9.124}，还可以把同时合同对角化（即\hyperref[ex:9.75]{例 9.75}）推广到多个矩阵的情形。
+
+\BookEntry{例 9.127}{ex:9.127}设 \(\symbfit{A}_1,\symbfit{A}_2,\dots,\symbfit{A}_m\) 为 \(n\) 阶实对称矩阵，其中 \(\symbfit{A}_1\) 是正定阵，且对任意的 \(2\le i<j\le m\)，\(\symbfit{A}_i\symbfit{A}_1^{-1}\symbfit{A}_j\) 都是对称矩阵。求证：存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}_1\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{A}_i\symbfit{C}=\operatorname{diag}\{\lambda_{i1},\lambda_{i2},\dots,\lambda_{in}\},\quad 2\le i\le m,
+\]
+其中 \(\{\lambda_{i1},\lambda_{i2},\dots,\lambda_{in}\}\) 是 \(\symbfit{A}_1^{-1}\symbfit{A}_i\) 的全体特征值。
+
+证明\enspace 由 \(\symbfit{A}_1\) 正定可知 \(\symbfit{A}_1^{-\frac12}\symbfit{A}_1\symbfit{A}_1^{-\frac12}=\symbfit{I}_n\)，由 \(\symbfit{A}_i\symbfit{A}_1^{-1}\symbfit{A}_j\) 对称可知 \(\symbfit{A}_i\symbfit{A}_1^{-1}\symbfit{A}_j=\symbfit{A}_j\symbfit{A}_1^{-1}\symbfit{A}_i\)，从而
+\[
+ (\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12})(\symbfit{A}_1^{-\frac12}\symbfit{A}_j\symbfit{A}_1^{-\frac12})
+ =(\symbfit{A}_1^{-\frac12}\symbfit{A}_j\symbfit{A}_1^{-\frac12})(\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12}),
+\]
+即实对称矩阵 \(\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12}\ (2\le i\le m)\) 两两乘法可交换。由\hyperref[ex:9.124]{例 9.124} 可知，存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12}\symbfit{P}=\operatorname{diag}\{\lambda_{i1},\lambda_{i2},\dots,\lambda_{in}\},\quad 2\le i\le m,
+\]
+此时 \(\symbfit{P}'\symbfit{A}_1^{-\frac12}\symbfit{A}_1\symbfit{A}_1^{-\frac12}\symbfit{P}=\symbfit{I}_n\)，故只要令 \(\symbfit{C}=\symbfit{A}_1^{-\frac12}\symbfit{P}\) 即得结论。由特征值的降阶公式可知，\(\{\lambda_{i1},\lambda_{i2},\dots,\lambda_{in}\}\) 也是 \((\symbfit{A}_1^{-\frac12}\symbfit{P})(\symbfit{P}'\symbfit{A}_1^{-\frac12}\symbfit{A}_i)=\symbfit{A}_1^{-1}\symbfit{A}_i\) 的全体特征值。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 592 页，原印第 582 页。
+\BookEntry{例 9.128}{ex:9.128}设 \(\symbfit{A}\) 为 \(n\) 阶正定实对称矩阵，\(\symbfit{B},\symbfit{C}\) 为 \(n\) 阶半正定实对称矩阵，使得 \(\symbfit{B}\symbfit{A}^{-1}\symbfit{C}\) 是对称矩阵。求证：
+\begin{equation}\label{eq:9.19}
+ |\symbfit{A}|\cdot|\symbfit{A}+\symbfit{B}+\symbfit{C}|\le|\symbfit{A}+\symbfit{B}|\cdot|\symbfit{A}+\symbfit{C}|,
+\end{equation}
+且等号成立的充要条件是 \(\symbfit{B}\symbfit{A}^{-1}\symbfit{C}=\symbfit{O}\)。
+
+证明\enspace 由\hyperref[ex:9.127]{例 9.127} 可知，存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\symbfit{I}_n\)，
+\[
+ \symbfit{P}'\symbfit{B}\symbfit{P}=\symbfit{\Lambda}_B=\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\},\quad
+ \symbfit{P}'\symbfit{C}\symbfit{P}=\symbfit{\Lambda}_C=\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\},
+\]
+其中 \(\lambda_i\ge0,\mu_i\ge0\ (1\le i\le n)\)。将 \eqref{eq:9.19} 式两边左乘 \(|\symbfit{P}'|^2\)，右乘 \(|\symbfit{P}|^2\)，故只要证明
+\[
+ |\symbfit{I}_n+\symbfit{\Lambda}_B+\symbfit{\Lambda}_C|\le|\symbfit{I}_n+\symbfit{\Lambda}_B|\cdot|\symbfit{I}_n+\symbfit{\Lambda}_C|
+\]
+即可，而这由 \(1+\lambda_i+\mu_i\le(1+\lambda_i)(1+\mu_i)\ (1\le i\le n)\) 即得。\eqref{eq:9.19} 式的等号成立当且仅当 \(\lambda_i\mu_i=0\ (1\le i\le n)\)，即当且仅当 \(\symbfit{O}=\symbfit{\Lambda}_B\symbfit{\Lambda}_C=(\symbfit{P}'\symbfit{B}\symbfit{P})(\symbfit{P}'\symbfit{C}\symbfit{P})=\symbfit{P}'(\symbfit{B}\symbfit{A}^{-1}\symbfit{C})\symbfit{P}\)，这也当且仅当 \(\symbfit{B}\symbfit{A}^{-1}\symbfit{C}=\symbfit{O}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+利用\hyperref[ex:9.126]{例 9.126}，还可以把同时合同标准化（即\hyperref[ex:9.114]{例 9.114}）推广到多个矩阵的情形。
+
+\BookEntry{例 9.129}{ex:9.129}设 \(\symbfit{A}_1\) 为 \(n\) 阶正定实对称矩阵，\(\symbfit{A}_2,\dots,\symbfit{A}_m\) 是 \(n\) 阶实反对称矩阵，且对任意的 \(2\le i<j\le m\)，\(\symbfit{A}_i\symbfit{A}_1^{-1}\symbfit{A}_j\) 都是对称矩阵。求证：存在可逆矩阵 \(\symbfit{C}\)，使得
+\[
+ \symbfit{C}'\symbfit{A}_1\symbfit{C}=\symbfit{I}_n,\quad \symbfit{C}'\symbfit{A}_i\symbfit{C}=\operatorname{diag}\left\{\begin{pmatrix}0&b_{i1}\\-b_{i1}&0\end{pmatrix},\dots,
+ \begin{pmatrix}0&b_{ir}\\-b_{ir}&0\end{pmatrix},0,\dots,0\right\},\quad 2\le i\le m.
+\]
+证明\enspace 由 \(\symbfit{A}_1\) 正定可知 \(\symbfit{A}_1^{-\frac12}\symbfit{A}_1\symbfit{A}_1^{-\frac12}=\symbfit{I}_n\)，由 \(\symbfit{A}_i\symbfit{A}_1^{-1}\symbfit{A}_j\) 对称可知 \(\symbfit{A}_i\symbfit{A}_1^{-1}\symbfit{A}_j=\symbfit{A}_j\symbfit{A}_1^{-1}\symbfit{A}_i\)，从而
+\[
+ (\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12})(\symbfit{A}_1^{-\frac12}\symbfit{A}_j\symbfit{A}_1^{-\frac12})
+ =(\symbfit{A}_1^{-\frac12}\symbfit{A}_j\symbfit{A}_1^{-\frac12})(\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12}),
+\]
+即实反对称矩阵 \(\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12}\ (2\le i\le m)\) 两两乘法可交换。由\hyperref[ex:9.126]{例 9.126} 可知，存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}_1^{-\frac12}\symbfit{A}_i\symbfit{A}_1^{-\frac12}\symbfit{P}=\operatorname{diag}\left\{\begin{pmatrix}0&b_{i1}\\-b_{i1}&0\end{pmatrix},\dots,
+ \begin{pmatrix}0&b_{ir}\\-b_{ir}&0\end{pmatrix},0,\dots,0\right\},\quad 2\le i\le m,
+\]
+此时 \(\symbfit{P}'\symbfit{A}_1^{-\frac12}\symbfit{A}_1\symbfit{A}_1^{-\frac12}\symbfit{P}=\symbfit{I}_n\)，故只要令 \(\symbfit{C}=\symbfit{A}_1^{-\frac12}\symbfit{P}\) 即得结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.130}{ex:9.130}设 \(\symbfit{A}\) 为 \(n\) 阶正定实对称矩阵，\(\symbfit{B},\symbfit{C}\) 为 \(n\) 阶实反对称矩阵，使得 \(\symbfit{B}\symbfit{A}^{-1}\symbfit{C}\) 是对称矩阵。求证：
+\begin{equation}\label{eq:9.20}
+ |\symbfit{A}|\cdot|\symbfit{B}+\symbfit{C}|\le|\symbfit{A}+\symbfit{B}|\cdot|\symbfit{A}+\symbfit{C}|,
+\end{equation}
+且等号成立的充要条件是 \(\symbfit{B}\symbfit{A}^{-1}\symbfit{C}=-\symbfit{A}\)。
+
+
+% PDF 第 593 页，原印第 583 页。
+证明\enspace 由\hyperref[ex:9.129]{例 9.129} 可知，存在可逆矩阵 \(\symbfit{P}\)，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\symbfit{I}_n\)，
+\begin{align*}
+ \symbfit{P}'\symbfit{B}\symbfit{P}&=\symbfit{\Lambda}_B=\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\},\\
+ \symbfit{P}'\symbfit{C}\symbfit{P}&=\symbfit{\Lambda}_C=\operatorname{diag}\left\{\begin{pmatrix}0&c_1\\-c_1&0\end{pmatrix},\dots,\begin{pmatrix}0&c_r\\-c_r&0\end{pmatrix},0,\dots,0\right\}.
+\end{align*}
+将 \eqref{eq:9.20} 式两边左乘 \(|\symbfit{P}'|^2\)，右乘 \(|\symbfit{P}|^2\)，故只要证明
+\[
+ |\symbfit{\Lambda}_B+\symbfit{\Lambda}_C|\le|\symbfit{I}_n+\symbfit{\Lambda}_B|\cdot|\symbfit{I}_n+\symbfit{\Lambda}_C|
+\]
+即可，而这由 \((b_i+c_i)^2\le(1+b_i^2)(1+c_i^2)\ (1\le i\le r)\) 即得。\eqref{eq:9.20} 式的等号成立当且仅当 \(n=2r\) 且 \(b_i c_i=1\ (1\le i\le r)\)，即当且仅当 \(-\symbfit{I}_n=\symbfit{\Lambda}_B\symbfit{\Lambda}_C=(\symbfit{P}'\symbfit{B}\symbfit{P})(\symbfit{P}'\symbfit{C}\symbfit{P})=\symbfit{P}'(\symbfit{B}\symbfit{A}^{-1}\symbfit{C})\symbfit{P}\)，这也当且仅当 \(\symbfit{B}\symbfit{A}^{-1}\symbfit{C}=-(\symbfit{P}\symbfit{P}')^{-1}=-\symbfit{A}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+

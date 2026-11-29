@@ -1,0 +1,215 @@
+\BookStarSection{奇异值分解}\label{sec:green:9.9}
+\SourcePage{440-09-09}{424}
+\BookEntry{定义 9.9.1}{def:9.9.1} 设 $A$ 是 $m\times n$ 实矩阵，如果存在非负实数 $\sigma$ 以及 $n$ 维非零实列向量 $\alpha$，$m$ 维非零实列向量 $\beta$，使
+\[
+ A\alpha=\sigma\beta,\quad A'\beta=\sigma\alpha,
+\]
+则称 $\sigma$ 是 $A$ 的奇异值，$\alpha,\beta$ 分别称为 $A$ 关于 $\sigma$ 的右奇异向量与左奇异向量。
+
+\SourcePage{441}{425}
+为了从几何上描述奇异值问题，我们引入线性映射的伴随概念，它可以看成是内积空间上线性变换的伴随概念的推广。
+
+\BookEntry{定义 9.9.2}{def:9.9.2} 设 $V,U$ 分别是 $n$ 维、$m$ 维欧氏空间，$\varphi$ 是 $V\to U$ 的线性映射。若存在 $U\to V$ 的线性映射 $\varphi^*$，使对任意的 $v\in V$，$u\in U$，都有
+\[
+ (\varphi(v),u)=(v,\varphi^*(u))
+\]
+成立，则称 $\varphi^*$ 是 $\varphi$ 的伴随。
+
+\BookEntry{定理 9.9.1}{thm:9.9.1} 设 $V,U$ 分别是 $n$ 维、$m$ 维欧氏空间，$\varphi$ 是 $V\to U$ 的线性映射，则 $\varphi$ 的伴随 $\varphi^*$ 存在且唯一。
+
+\BookProof 与定理 9.3.1（即线性变换伴随的存在唯一性）的证明类似，故从略。 \qedbook
+
+从伴随的定义我们不难发现，若取定 $V$ 的一组标准正交基 $\{e_1,e_2,\cdots,e_n\}$，$U$ 的一组标准正交基 $\{f_1,f_2,\cdots,f_m\}$，设 $\varphi$ 在这两组基下的表示矩阵为 $A$，则 $\varphi^*$ 在这两组基下的表示矩阵为 $A'$，证明也和线性变换的情形相同。因此，奇异值与奇异向量的几何定义即为下列等式成立：
+\[
+ \varphi(v)=\sigma u,\quad \varphi^*(u)=\sigma v,
+\]
+其中 $\sigma\ge0$，$v\in V$，$u\in U$ 都是非零向量。不难验证 $\varphi^*\varphi$ 是 $V$ 上的半正定自伴随算子，$\varphi\varphi^*$ 是 $U$ 上的半正定自伴随算子。又
+\[
+ \varphi^*\varphi(v)=\varphi^*(\sigma u)=\sigma\varphi^*(u)=\sigma^2v,
+\]
+因此，$\sigma^2$ 是 $\varphi^*\varphi$ 的特征值，$v$ 是 $\varphi^*\varphi$ 的属于 $\sigma^2$ 的特征向量。同理，$\sigma^2$ 也是 $\varphi\varphi^*$ 的特征值，$u$ 是 $\varphi\varphi^*$ 的属于 $\sigma^2$ 的特征向量。
+
+\BookEntry{定理 9.9.2}{thm:9.9.2} 设 $V,U$ 分别是 $n$ 维、$m$ 维欧氏空间，$\varphi$ 是 $V\to U$ 的线性映射，则存在 $V$ 和 $U$ 的标准正交基，使 $\varphi$ 在这两组基下的表示矩阵为
+\[
+ \begin{pmatrix}S&O\\O&O\end{pmatrix},
+\]
+其中
+\[
+ S=\begin{pmatrix}
+ \sigma_1&&&\\
+ &\sigma_2&&\\
+ &&\ddots&\\
+ &&&\sigma_r
+ \end{pmatrix}
+\]
+是一个 $r$ 阶对角阵，$\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_r>0$ 是 $\varphi$ 的非零奇异值。
+
+\SourcePage{442}{426}
+\BookProof 因为 $\varphi^*\varphi$ 是 $V$ 上的半正定自伴随算子，故存在 $V$ 的一组标准正交基 $\{e_1,e_2,\cdots,e_n\}$，使 $\varphi^*\varphi$ 在这组基下的表示矩阵为 $n$ 阶对角阵 $\operatorname{diag}\{\lambda_1,\cdots,\lambda_r,0,\cdots,0\}$，其中 $r=\operatorname{r}(\varphi^*\varphi)=\operatorname{r}(\varphi)$ 且 $\lambda_1\ge\cdots\ge\lambda_r>0$ 为 $\varphi^*\varphi$ 的正特征值，从而有
+\[
+ \varphi^*\varphi(e_i)=\lambda_i e_i,\quad 1\le i\le r;\qquad
+ \varphi^*\varphi(e_j)=0,\quad r+1\le j\le n.
+\]
+令 $\sigma_i=\sqrt{\lambda_i}$（$i=1,2,\cdots,r$）为算术平方根。注意到对任意的 $1\le i\le r$，
+\[
+\begin{aligned}
+ \|\varphi(e_i)\|^2&=(\varphi(e_i),\varphi(e_i))=(\varphi^*\varphi(e_i),e_i)\\
+ &=\lambda_i(e_i,e_i)=\sigma_i^2\|e_i\|^2=\sigma_i^2,
+\end{aligned}
+\]
+即 $\|\varphi(e_i)\|=\sigma_i$；对任意的 $1\le i\ne j\le r$，
+\[
+ (\varphi(e_i),\varphi(e_j))=(\varphi^*\varphi(e_i),e_j)=\lambda_i(e_i,e_j)=0;
+\]
+又对任意的 $r+1\le j\le n$，
+\[
+ \|\varphi(e_j)\|^2=(\varphi(e_j),\varphi(e_j))=(\varphi^*\varphi(e_j),e_j)=0,
+\]
+即 $\varphi(e_j)=0$。令
+\[
+ f_i=\frac{1}{\sigma_i}\varphi(e_i),\quad i=1,2,\cdots,r,
+\]
+则 $f_1,f_2,\cdots,f_r$ 是 $U$ 中一组两两正交的单位向量，由定理 9.2.2 可将它们扩张为 $U$ 的一组标准正交基 $\{f_1,\cdots,f_r,f_{r+1},\cdots,f_m\}$。于是在 $V$ 的标准正交基 $\{e_1,e_2,\cdots,e_n\}$ 和 $U$ 的标准正交基 $\{f_1,f_2,\cdots,f_m\}$ 下，$\varphi$ 满足：
+\[
+ \varphi(e_i)=\sigma_i f_i,\quad 1\le i\le r;\qquad
+ \varphi(e_j)=0,\quad r+1\le j\le n.
+\]
+由 $\varphi^*$ 在上述两组标准正交基下的表示矩阵是 $\varphi$ 的表示矩阵的转置可得
+\[
+ \varphi^*(f_i)=\sigma_i e_i,\quad 1\le i\le r;\qquad
+ \varphi^*(f_j)=0,\quad r+1\le j\le m,
+\]
+这就得到了要证的结论。 \qedbook
+
+\BookEntry{推论 9.9.1}{cor:9.9.1} 设 $A$ 是 $m\times n$ 实矩阵，则存在 $m$ 阶正交矩阵 $P$ 以及 $n$ 阶正交矩阵 $Q$，使
+\[
+ P'AQ=\begin{pmatrix}S&O\\O&O\end{pmatrix},
+\]
+
+\SourcePage{443}{427}
+其中
+\[
+ S=\begin{pmatrix}
+ \sigma_1&&&\\
+ &\sigma_2&&\\
+ &&\ddots&\\
+ &&&\sigma_r
+ \end{pmatrix}
+\]
+是一个 $r$ 阶对角阵，$\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_r>0$ 是 $A$ 的非零奇异值。
+
+$P'AQ=\begin{pmatrix}S&O\\O&O\end{pmatrix}$ 称为矩阵 $A$ 的正交相抵标准型，而 $A=P\begin{pmatrix}S&O\\O&O\end{pmatrix}Q'$ 则称为矩阵 $A$ 的奇异值分解。矩阵的奇异值分解在信息理论、控制理论和大数据科学等领域有着重要的应用。
+
+如何计算 $m\times n$ 实矩阵 $A$ 的奇异值分解？事实上，从定理 9.9.2 的证明过程中可以得到具体的计算方法。首先，求出 $A'A$ 的正交相似标准型，即求出 $n$ 阶正交矩阵 $Q$，使
+\[
+ Q'A'AQ=\operatorname{diag}\{\lambda_1,\cdots,\lambda_r,0,\cdots,0\},
+\]
+其中 $r=\operatorname{r}(A'A)=\operatorname{r}(A)$ 且 $\lambda_1\ge\cdots\ge\lambda_r>0$ 为 $A'A$ 的正特征值。其次，设 $Q=(\alpha_1,\alpha_2,\cdots,\alpha_n)$ 为列分块，令
+\[
+ \sigma_i=\sqrt{\lambda_i},\quad
+ \beta_i=\frac{1}{\sigma_i}A\alpha_i,\quad i=1,2,\cdots,r,
+\]
+则 $\beta_1,\beta_2,\cdots,\beta_r$ 是两两正交长度为 $1$ 的 $m$ 维列向量，将它们扩张为 $\mathbb R_m$ 的一组标准正交基 $\{\beta_1,\beta_2,\cdots,\beta_m\}$。最后，令 $P=(\beta_1,\beta_2,\cdots,\beta_m)$ 为 $m$ 阶正交矩阵，则
+\[
+ AQ=P\begin{pmatrix}S&O\\O&O\end{pmatrix},
+\]
+从而
+\begin{equation}\label{eq:9.9.1}
+ A=P\begin{pmatrix}S&O\\O&O\end{pmatrix}Q'
+\end{equation}
+即为 $A$ 的奇异值分解。
+
+在上述计算过程中，正交矩阵 $Q$ 的选取并不唯一；当 $Q$ 取定之后，若 $\operatorname{r}(A)=r<m$，则正交矩阵 $P$ 的选取也不唯一。因此在奇异值分解中，除了 $\operatorname{diag}\{S,O\}$（即 $A$ 的奇异值）是由 $A$ 唯一确定之外，正交矩阵 $P,Q$ 的选取一般都不唯一。
+
+\SourcePage{444}{428}
+从 $n$ 阶矩阵 $A$ 的奇异值分解很容易得到 $A$ 的极分解。事实上，由 \eqref{eq:9.9.1} 式可得
+\begin{equation}\label{eq:9.9.2}
+ A=(PQ')Q\begin{pmatrix}S&O\\O&O\end{pmatrix}Q',
+\end{equation}
+其中 $R=PQ'$ 是 $n$ 阶正交矩阵，$B=Q\operatorname{diag}\{S,O\}Q'$ 是 $n$ 阶半正定实对称阵，从而 $A=RB$ 即为 $A$ 的极分解。通过奇异值分解来求极分解，在处理奇异阵时很有用。
+
+\BookEntry{例 9.9.1}{ex:9.9.1} 求下列矩阵的奇异值分解和极分解：
+\[
+ A=\begin{pmatrix}1&2&5\\1&0&1\\0&1&2\end{pmatrix}.
+\]
+
+\BookSolution 经计算可得
+\[
+ A'A=\begin{pmatrix}2&2&6\\2&5&12\\6&12&30\end{pmatrix}.
+\]
+采用与例 9.5.2 相同的计算方法可得正交矩阵
+\[
+ Q=\begin{pmatrix}
+ \frac1{\sqrt{30}}&\frac2{\sqrt5}&\frac1{\sqrt6}\\[4pt]
+ \frac2{\sqrt{30}}&-\frac1{\sqrt5}&\frac2{\sqrt6}\\[4pt]
+ \frac5{\sqrt{30}}&0&-\frac1{\sqrt6}
+ \end{pmatrix},
+\]
+使 $Q'A'AQ=\operatorname{diag}\{36,1,0\}$。设 $Q$ 的 $3$ 个列向量依次为 $\alpha_1,\alpha_2,\alpha_3$，令
+\[
+ \sigma_1=6,\quad \beta_1=\frac16 A\alpha_1=\frac1{\sqrt{30}}(5,1,2)',
+\]
+\[
+ \sigma_2=1,\quad \beta_2=A\alpha_2=\frac1{\sqrt5}(0,2,-1)'.
+\]
+添加单位向量 $\beta_3=\frac1{\sqrt6}(-1,1,2)'$，使 $\beta_1,\beta_2,\beta_3$ 成为 $\mathbb R_3$ 的一组标准正交基。令
+
+\SourcePage{445}{429}
+$P=(\beta_1,\beta_2,\beta_3)$，则 $P$ 为正交矩阵。由 \eqref{eq:9.9.1} 式可得 $A$ 的奇异值分解为
+\[
+ A=\begin{pmatrix}
+ \frac5{\sqrt{30}}&0&-\frac1{\sqrt6}\\[4pt]
+ \frac1{\sqrt{30}}&\frac2{\sqrt5}&\frac1{\sqrt6}\\[4pt]
+ \frac2{\sqrt{30}}&-\frac1{\sqrt5}&\frac2{\sqrt6}
+ \end{pmatrix}
+ \begin{pmatrix}6&&\\&1&\\&&0\end{pmatrix}
+ \begin{pmatrix}
+ \frac1{\sqrt{30}}&\frac2{\sqrt{30}}&\frac5{\sqrt{30}}\\[4pt]
+ \frac2{\sqrt5}&-\frac1{\sqrt5}&0\\[4pt]
+ \frac1{\sqrt6}&\frac2{\sqrt6}&-\frac1{\sqrt6}
+ \end{pmatrix}.
+\]
+由 \eqref{eq:9.9.2} 式可得 $A$ 的极分解为
+\[
+ A=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}
+ \begin{pmatrix}1&0&1\\0&1&2\\1&2&5\end{pmatrix}.
+\]
+如果我们选取 $-\beta_3$ 与 $\beta_1,\beta_2$ 组成 $\mathbb R_3$ 的一组标准正交基，令 $P_1=(\beta_1,\beta_2,-\beta_3)$，则可得 $A$ 的另一种奇异值分解，由此诱导的 $A$ 的另一种极分解为
+\[
+ A=\begin{pmatrix}
+ \frac13&\frac23&\frac23\\[4pt]
+ \frac23&-\frac23&\frac13\\[4pt]
+ -\frac23&-\frac13&\frac23
+ \end{pmatrix}
+ \begin{pmatrix}1&0&1\\0&1&2\\1&2&5\end{pmatrix}.
+\]
+
+\BookEntry{例 9.9.2}{ex:9.9.2} 设 $V,U$ 分别是 $n$ 维、$m$ 维欧氏空间，$\varphi,\psi$ 是 $V\to U$ 的线性映射，$\varphi^*$ 和 $\psi^*$ 分别是 $\varphi$ 和 $\psi$ 的伴随。若 $\varphi^*\varphi=\psi^*\psi$，证明：存在 $U$ 上的正交变换 $\omega$，使 $\varphi=\omega\psi$。
+
+\BookProof 我们将沿用定理 9.9.2 证明中的记号。设在 $V$ 的标准正交基 $\{e_1,e_2,\cdots,e_n\}$ 下，$\varphi^*\varphi=\psi^*\psi$ 的表示矩阵为 $n$ 阶对角阵 $\operatorname{diag}\{\lambda_1,\cdots,\lambda_r,0,\cdots,0\}$，则由定理 9.9.2 的证明知存在 $U$ 的标准正交基 $\{f_1,f_2,\cdots,f_m\}$，使 $\varphi$ 在这两组基下的表示矩阵为分块对角阵 $\operatorname{diag}\{S,O\}$。同理，存在 $U$ 的另一组标准正交基 $\{g_1,g_2,\cdots,g_m\}$，使 $\psi$ 在 $\{e_1,e_2,\cdots,e_n\}$ 和 $\{g_1,g_2,\cdots,g_m\}$ 下的表示矩阵也是 $\operatorname{diag}\{S,O\}$。现定义 $U$ 上的线性变换 $\omega$ 为 $\omega(g_i)=f_i$（$i=1,2,\cdots,m$），则 $\omega$ 是 $U$ 上的正交变换且
+\[
+ \omega\psi(e_i)=\omega(\sigma_i g_i)=\sigma_i\omega(g_i)=\sigma_i f_i=\varphi(e_i),
+ \quad i=1,\cdots,r;
+\]
+\[
+ \omega\psi(e_j)=\omega(0)=0=\varphi(e_j),\quad j=r+1,\cdots,n,
+\]
+故 $\varphi=\omega\psi$。 \qedbook
+
+\SourcePage{446}{430}
+实矩阵（欧氏空间之间的线性映射）的奇异值分解理论完全可以类似地推广到复矩阵（酉空间之间的线性映射）的情形，我们把这些推广留给读者自己完成。
+
+\ExerciseHeading{9.9}
+\begin{enumerate}
+\item 求下列矩阵的奇异值分解：
+\[
+ \text{(1) }\begin{pmatrix}1&1\\1&1\\-1&-1\end{pmatrix};\quad
+ \text{(2) }\begin{pmatrix}1&1\\0&1\\1&0\\1&1\end{pmatrix};\quad
+ \text{(3) }\begin{pmatrix}1&1&1\\1&0&-1\\1&-2&1\\1&1&1\end{pmatrix}.
+\]
+\item 求下列矩阵的极分解：
+\[
+ \text{(1) }\begin{pmatrix}1&2\\1&2\end{pmatrix};\quad
+ \text{(2) }\begin{pmatrix}1&1&-3&1\\-3&1&1&1\\1&1&1&-3\\1&-3&1&1\end{pmatrix}.
+\]
+\end{enumerate}

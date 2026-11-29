@@ -1,0 +1,410 @@
+%% PDF 133 / 原印 123（自 §3.2 标题起）
+\section{向量的线性关系}
+对线性空间 \(V\) 中的一组向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\)，判定它们是线性相关还是线性无关，这是线性空间理论中的一个基本问题。处理这类问题通常有两种方法，一种是代数方法，即矩阵的初等变换以及秩的理论；另一种是几何方法，即向量线性关系的定义以及发展起来的线性空间理论。
+
+\ItemHeading{1. 代数方法和具体计算问题}
+矩阵 \(\symbfit{A}\) 的第 \(i\) 行从左至右第一个非零元素称为第 \(i\) 行的阶梯点。若矩阵 \(\symbfit{A}\) 的阶梯点的列指标随着行数严格递增，则称这样的矩阵为阶梯形矩阵。利用数学归纳法容易证明：对任一矩阵 \(\symbfit{A}\)，经过若干次初等行变换之后，均可以化为阶梯形矩阵。
+
+\BookEntry{例 3.1}{ex:3.1}
+设 \(\symbfit{A}\) 是 \(m\times n\) 阶梯形矩阵，证明：\(\symbfit{A}\) 的秩等于其非零行的个数，且阶梯点所在的列向量是 \(\symbfit{A}\) 的列向量的极大无关组。
+
+\par\textbf{证明}\enspace 设
+\[
+\symbfit{A}=\left(\begin{array}{cccccccc}
+0&\cdots&a_{1k_1}&\cdots&\cdots&\cdots&\cdots&\cdots\\
+0&\cdots&0&\cdots&a_{2k_2}&\cdots&\cdots&\cdots\\
+\vdots&&\vdots&&\vdots&&\vdots&\vdots\\
+0&\cdots&0&\cdots&0&\cdots&a_{rk_r}&\cdots\\
+\multicolumn{8}{c}{\text{\Large \(O\)}}
+\end{array}\right),
+\]
+其中 \(a_{1k_1},\allowbreak a_{2k_2},\allowbreak \cdots,\allowbreak a_{rk_r}\) 是 \(\symbfit{A}\) 的阶梯点。设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 是 \(\symbfit{A}\) 的前 \(r\) 行，我们先证明它们线性无关。设
+\[
+c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_r\symbfit{\alpha}_r=\mathbf{0},
+\]
+其中 \(c_1,\allowbreak c_2,\allowbreak \cdots,\allowbreak c_r\) 是常数。上式是关于 \(n\) 维行向量的等式，先考察行向量的第 \(k_1\) 分量，可得 \(c_1a_{1k_1}=0\)。因为 \(a_{1k_1}\ne0\)，故 \(c_1=0\)；再依次考察行向量的第 \(k_2,\allowbreak \cdots,\allowbreak k_r\) 分%
+%% PDF 134 / 原印 124
+量，最后可得 \(c_1=c_2=\cdots=c_r=0\)。因此 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关，从而 \(\symbfit{A}\) 的秩等于 \(r\)，即其非零行的个数。
+
+再将 \(r\) 个阶梯点所在的列向量取出，拼成一个新的矩阵：
+\[
+\symbfit{B}=\left(\begin{array}{cccc}
+a_{1k_1}&\cdots&\cdots&\cdots\\
+0&a_{2k_2}&\cdots&\cdots\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&a_{rk_r}\\
+\multicolumn{4}{c}{\text{\Large \(O\)}}
+\end{array}\right).
+\]
+采用相同的方法可证明矩阵 \(\symbfit{B}\) 的前 \(r\) 行线性无关，因此 \(\mathrm{r}(\symbfit{B})=r\)，从而阶梯点所在的列向量组的秩也等于 \(r\)。又因为 \(\mathrm{r}(\symbfit{A})=r\)，故它们是 \(\symbfit{A}\) 的列向量的极大无关组。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.2}{ex:3.2}
+设 \(\symbfit{A}=(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n)\) 是一个 \(m\times n\) 矩阵，\(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_n\) 是列向量。\(\symbfit{P}\) 是一个 \(m\) 阶可逆矩阵，\(\symbfit{B}=\symbfit{P}\symbfit{A}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_n)\)，其中 \(\symbfit{\beta}_j=\symbfit{P}\symbfit{\alpha}_j\ (1\le j\le n)\)。证明：若 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是 \(\symbfit{A}\) 的列向量的极大无关组，则 \(\symbfit{\beta}_{i_1},\allowbreak \symbfit{\beta}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{i_r}\) 是 \(\symbfit{B}\) 的列向量的极大无关组。
+
+\par\textbf{证明}\enspace 先证明向量组 \(\symbfit{\beta}_{i_1},\allowbreak \symbfit{\beta}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{i_r}\) 线性无关。设
+\[
+c_1\symbfit{\beta}_{i_1}+c_2\symbfit{\beta}_{i_2}+\cdots+c_r\symbfit{\beta}_{i_r}=\mathbf{0},
+\]
+即
+\[
+c_1\symbfit{P}\symbfit{\alpha}_{i_1}+c_2\symbfit{P}\symbfit{\alpha}_{i_2}+\cdots+c_r\symbfit{P}\symbfit{\alpha}_{i_r}=\mathbf{0}.
+\]
+已知 \(\symbfit{P}\) 是可逆矩阵，因此
+\[
+c_1\symbfit{\alpha}_{i_1}+c_2\symbfit{\alpha}_{i_2}+\cdots+c_r\symbfit{\alpha}_{i_r}=\mathbf{0}.
+\]
+而向量组 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 线性无关，故 \(c_1=c_2=\cdots=c_r=0\)，这证明了向量组 \(\symbfit{\beta}_{i_1},\allowbreak \symbfit{\beta}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\beta}_{i_r}\) 线性无关。要证这是 \(\symbfit{B}\) 的列向量的极大无关组，只需证明 \(\symbfit{B}\) 的任意一个列向量都是这些向量的线性组合即可。设 \(\symbfit{\beta}_j\) 是 \(\symbfit{B}\) 的任意一个列向量，则 \(\symbfit{\beta}_j=\symbfit{P}\symbfit{\alpha}_j\)。因为 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是 \(\symbfit{A}\) 的列向量的极大无关组，故 \(\symbfit{\alpha}_j\) 可用 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 线性表示。不妨设
+\[
+\symbfit{\alpha}_j=b_1\symbfit{\alpha}_{i_1}+b_2\symbfit{\alpha}_{i_2}+\cdots+b_r\symbfit{\alpha}_{i_r},
+\]
+则
+\[
+\symbfit{P}\symbfit{\alpha}_j=b_1\symbfit{P}\symbfit{\alpha}_{i_1}+b_2\symbfit{P}\symbfit{\alpha}_{i_2}+\cdots+b_r\symbfit{P}\symbfit{\alpha}_{i_r},
+\]
+%% PDF 135 / 原印 125
+即
+\[
+\symbfit{\beta}_j=b_1\symbfit{\beta}_{i_1}+b_2\symbfit{\beta}_{i_2}+\cdots+b_r\symbfit{\beta}_{i_r}.\ \quad\mdlgwhtsquare
+\]
+
+\par\textbf{注}\enspace (1) 由于矩阵的秩在初等变换下不变，因此由\hyperref[ex:3.1]{例 3.1} 得到一个求矩阵秩的方法：用初等行变换将一个矩阵 \(\symbfit{A}\) 化为阶梯形矩阵 \(\symbfit{B}\)，则矩阵 \(\symbfit{B}\) 的非零行个数就是矩阵 \(\symbfit{A}\) 的秩。
+\par (2) 求矩阵秩的方法也可以用来求行（列）向量组的秩，方法是将行（列）向量组拼成一个矩阵，用初等变换求出矩阵的秩，由于矩阵的秩就是其行（列）向量组的秩，从而就得到了向量组的秩。
+\par (3) 知道向量组的秩之后，我们就可以判定向量组是否线性相关了。若向量组的秩等于向量的个数，则向量组线性无关；若向量组的秩小于向量的个数，则向量组线性相关。
+\par (4) 进一步还可以求行（列）向量组的极大无关组，注意此时应将行（列）向量组按列分块的方式拼成矩阵 \(\symbfit{A}\)，并用初等行变换将矩阵变为阶梯形矩阵 \(\symbfit{B}\)。由\hyperref[ex:3.1]{例 3.1} 知 \(\symbfit{B}\) 的阶梯点所在的列向量是 \(\symbfit{B}\) 的列向量的极大无关组，再由例 3.2 知初等行变换保持 \(\symbfit{A},\allowbreak \symbfit{B}\) 列向量的极大无关组的列指标，从而可得 \(\symbfit{A}\) 的列向量的极大无关组。
+
+遇到具体的行（列）向量组，要判定线性相关还是线性无关，或者要求出它的秩和极大无关组，我们通常都是利用上面的代数方法去做。
+
+\BookEntry{例 3.3}{ex:3.3}
+求下列向量组的秩：
+\[
+(1,0,-1,3,-2),(2,1,0,-1,0),(3,1,-1,2,-2).
+\]
+\par\textbf{解}\enspace 将向量拼成矩阵，并用初等行变换化为阶梯形矩阵：
+\[
+\begin{pmatrix}1&0&-1&3&-2\\2&1&0&-1&0\\3&1&-1&2&-2\end{pmatrix}\to
+\begin{pmatrix}1&0&-1&3&-2\\0&1&2&-7&4\\0&0&0&0&0\end{pmatrix},
+\]
+上述矩阵的秩为 2，故向量组的秩也为 2。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.4}{ex:3.4}
+判定下列两组向量是线性相关还是线性无关：
+\par (1) \((-1,\allowbreak 3,\allowbreak 1),\allowbreak (2,\allowbreak 1,\allowbreak 0),\allowbreak (1,\allowbreak 4,\allowbreak 1)\)；
+\par (2) \((2,\allowbreak 3,\allowbreak 0),\allowbreak (-1,\allowbreak 4,\allowbreak 0),\allowbreak (0,\allowbreak 0,\allowbreak 2)\)。
+
+\par\textbf{解}\enspace (1) 将向量拼成矩阵，并用初等行变换化为阶梯形矩阵：
+\[
+\begin{pmatrix}-1&3&1\\2&1&0\\1&4&1\end{pmatrix}\to\begin{pmatrix}-1&3&1\\0&7&2\\0&7&2\end{pmatrix}\to\begin{pmatrix}-1&3&1\\0&7&2\\0&0&0\end{pmatrix},
+\]
+%% PDF 136 / 原印 126
+上述矩阵的秩等于 2，故向量组线性相关。
+\par (2) 将向量拼成矩阵，并用初等行变换化为阶梯形矩阵：
+\[
+\begin{pmatrix}2&3&0\\-1&4&0\\0&0&2\end{pmatrix}\to\begin{pmatrix}-1&4&0\\2&3&0\\0&0&2\end{pmatrix}\to\begin{pmatrix}-1&4&0\\0&11&0\\0&0&2\end{pmatrix},
+\]
+上述矩阵秩等于 3，故向量组线性无关。 \(\mdlgwhtsquare\)
+
+要判定一个向量 \(\symbfit{\beta}\) 是向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合，也可以用矩阵方法。先求出向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的秩，再求出向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m,\allowbreak \symbfit{\beta}\) 的秩，如果两者相等，则 \(\symbfit{\beta}\) 可用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性表示，否则 \(\symbfit{\beta}\) 不能用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性表示。这种方法实际上和求解非齐次线性方程组是一回事，即判断是否存在 \(x_1,\allowbreak x_2,\allowbreak \cdots,\allowbreak x_m\)，使得 \(\symbfit{\beta}=x_1\symbfit{\alpha}_1+x_2\symbfit{\alpha}_2+\cdots+x_m\symbfit{\alpha}_m\)。求出 \(x_i\) 就可以得到具体的表达式，同时还可以判断表示是否唯一。
+
+\BookEntry{例 3.5}{ex:3.5}
+判定下列向量 \(\symbfit{\beta}\) 能否用向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 线性表示：
+\par (1) \(\symbfit{\beta}=(5,\allowbreak 4,\allowbreak -2,\allowbreak 4)\)；\(\symbfit{\alpha}_1=(1,\allowbreak 0,\allowbreak -1,\allowbreak 3),\allowbreak \symbfit{\alpha}_2=(2,\allowbreak 1,\allowbreak 0,\allowbreak 1),\allowbreak \symbfit{\alpha}_3=(0,\allowbreak -2,\allowbreak 1,\allowbreak 1)\)；
+\par (2) \(\symbfit{\beta}=(1,\allowbreak 1,\allowbreak 1,\allowbreak 1)\)；\(\symbfit{\alpha}_1=(-1,\allowbreak 2,\allowbreak -1,\allowbreak 1),\allowbreak \symbfit{\alpha}_2=(4,\allowbreak 0,\allowbreak 1,\allowbreak -1),\allowbreak \symbfit{\alpha}_3=(3,\allowbreak 2,\allowbreak 0,\allowbreak 0)\)。
+
+\par\textbf{解}\enspace (1) 将向量按列分块方式拼成矩阵，并用初等行变换化为阶梯形矩阵：
+\[
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}1&2&0&5\\0&1&-2&4\\-1&0&1&-2\\3&1&1&4\end{array}\right)\to
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}1&2&0&5\\0&1&-2&4\\0&2&1&3\\0&1&4&-2\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}1&2&0&5\\0&1&-2&4\\0&0&5&-5\\0&0&6&-6\end{array}\right)\to
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}1&2&0&5\\0&1&-2&4\\0&0&5&-5\\0&0&0&0\end{array}\right)\to
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}1&0&0&1\\0&1&0&2\\0&0&1&-1\\0&0&0&0\end{array}\right),
+\]
+故 \(\symbfit{\beta}\) 能用向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 线性表示。由线性方程组的求解理论可知上述表示是唯一的，且
+\[
+\symbfit{\beta}=\symbfit{\alpha}_1+2\symbfit{\alpha}_2-\symbfit{\alpha}_3.
+\]
+%% PDF 137 / 原印 127
+\par (2) 将向量按列分块方式拼成矩阵，并用初等行变换化为阶梯形矩阵：
+\[
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}-1&4&3&1\\2&0&2&1\\-1&1&0&1\\1&-1&0&1\end{array}\right)\to
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}-1&4&3&1\\0&8&8&3\\0&-3&-3&0\\0&0&0&2\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}-1&4&3&1\\0&0&0&3\\0&-3&-3&0\\0&0&0&2\end{array}\right)\to
+\left(\begin{array}{ccc!{\ensuremath{\WhiteBookDash}}c}-1&4&3&1\\0&-3&-3&0\\0&0&0&3\\0&0&0&0\end{array}\right),
+\]
+故 \(\symbfit{\beta}\) 不能用向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 线性表示。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.6}{ex:3.6}
+求下列向量组的一个极大无关组：
+\[
+\symbfit{\alpha}_1=(1,1,2,2,1),\symbfit{\alpha}_2=(0,2,1,5,-1),\symbfit{\alpha}_3=(2,0,3,-1,3),\symbfit{\alpha}_4=(1,1,0,4,-1).
+\]
+\par\textbf{解}\enspace 将向量按列分块方式拼成矩阵，并用初等行变换化为阶梯形矩阵：
+\[
+\begin{pmatrix}1&0&2&1\\1&2&0&1\\2&1&3&0\\2&5&-1&4\\1&-1&3&-1\end{pmatrix}\to
+\begin{pmatrix}1&0&2&1\\0&1&-1&-2\\0&0&0&4\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+注意到右边阶梯形矩阵中阶梯点所在的列指标为 \(1,\allowbreak 2,\allowbreak 4\)，所以 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_4\) 是向量组的一个极大无关组。注意到极大无关组一般并不唯一，在本题中，除了 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_4\) 之外，\(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_3,\allowbreak \symbfit{\alpha}_4\) 和 \(\symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3,\allowbreak \symbfit{\alpha}_4\) 也都是极大无关组，但 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 不是极大无关组。 \(\mdlgwhtsquare\)
+
+\ItemHeading{2. 几何方法和理论证明问题}
+遇到向量线性关系的证明题，通常我们从线性关系的定义出发，利用发展起来的线性空间理论加以证明。下面我们给出一些典型的例题。
+
+\BookEntry{例 3.7}{ex:3.7}
+在 \(n\ (n\ge2)\) 维线性空间 \(V\) 中，试回答如下问题：
+\par (1) 若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2\) 线性相关，\(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2\) 线性相关，问 \(\symbfit{\alpha}_1+\symbfit{\beta}_1,\allowbreak \symbfit{\alpha}_2+\symbfit{\beta}_2\) 是否必线性相关？
+\par (2) 若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2\) 线性无关，\(\symbfit{\beta}\) 是另一个向量，问 \(\symbfit{\alpha}_1+\symbfit{\beta},\allowbreak \symbfit{\alpha}_2+\symbfit{\beta}\) 是否必线性无关？
+\par (3) 若 \(\symbfit{\alpha},\allowbreak \symbfit{\beta}\) 线性无关，\(\symbfit{\beta},\allowbreak \symbfit{\gamma}\) 线性无关，\(\symbfit{\gamma},\allowbreak \symbfit{\alpha}\) 线性无关，问 \(\symbfit{\alpha},\allowbreak \symbfit{\beta},\allowbreak \symbfit{\gamma}\) 是否必线性无关？
+
+%% PDF 138 / 原印 128
+\par\textbf{解}\enspace (1) 设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\beta}_1\) 线性无关，\(\symbfit{\alpha}_2=\symbfit{\alpha}_1,\allowbreak \symbfit{\beta}_2=-\symbfit{\beta}_1\)，容易验证 \(\symbfit{\alpha}_1+\symbfit{\beta}_1,\allowbreak \symbfit{\alpha}_2+\symbfit{\beta}_2\) 线性无关。
+\par (2) 设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2\) 线性无关，\(\symbfit{\beta}=-\dfrac12(\symbfit{\alpha}_1+\symbfit{\alpha}_2)\)，容易验证 \(\symbfit{\alpha}_1+\symbfit{\beta},\allowbreak \symbfit{\alpha}_2+\symbfit{\beta}\) 线性相关。
+\par (3) 设 \(\symbfit{\alpha},\allowbreak \symbfit{\beta}\) 线性无关，\(\symbfit{\gamma}=\dfrac12(\symbfit{\alpha}+\symbfit{\beta})\)，容易验证 \(\symbfit{\beta},\allowbreak \symbfit{\gamma}\) 线性无关，\(\symbfit{\gamma},\allowbreak \symbfit{\alpha}\) 线性无关，但 \(\symbfit{\alpha},\allowbreak \symbfit{\beta},\allowbreak \symbfit{\gamma}\) 线性相关。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.8}{ex:3.8}
+设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 是线性空间 \(V\) 中一组线性无关的向量，\(\symbfit{\beta}\) 是 \(V\) 中的向量。求证：或者 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m,\allowbreak \symbfit{\beta}\) 线性无关，或者 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合。
+
+\par\textbf{证明}\enspace 若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m,\allowbreak \symbfit{\beta}\) 线性无关，则结论得证。若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m,\allowbreak \symbfit{\beta}\) 线性相关，则存在不全为零的数 \(c_1,\allowbreak c_2,\allowbreak \cdots,\allowbreak c_m,\allowbreak d\)，使得
+\[
+c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m+d\symbfit{\beta}=\mathbf{0}.
+\]
+若 \(d=0\)，则 \(c_1,\allowbreak c_2,\allowbreak \cdots,\allowbreak c_m\) 不全为零且 \(c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m=\mathbf{0}\)，这与 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性无关矛盾。因此 \(d\ne0\)，从而
+\[
+\symbfit{\beta}=-\frac{c_1}{d}\symbfit{\alpha}_1-\frac{c_2}{d}\symbfit{\alpha}_2-\cdots-\frac{c_m}{d}\symbfit{\alpha}_m,
+\]
+即 \(\symbfit{\beta}\) 是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 上述结论等价于：若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性无关且 \(\symbfit{\beta}\notin L(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m)\)，则 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m,\allowbreak \symbfit{\beta}\) 线性无关。虽然这个等价命题很简单，但后面经常会用到。
+
+\BookEntry{例 3.9}{ex:3.9}
+设向量 \(\symbfit{\beta}\) 可由向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性表示，但不能由其中任何个数少于 \(m\) 的部分向量线性表示，求证：这 \(m\) 个向量线性无关。
+
+\par\textbf{证明}\enspace 用反证法，设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性相关，则至少有一个向量是其余向量的线性组合。不妨设 \(\symbfit{\alpha}_m\) 是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{m-1}\) 的线性组合，则由线性组合的传递性可知，\(\symbfit{\beta}\) 也是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{m-1}\) 的线性组合，这与假设矛盾。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.10}{ex:3.10}
+设线性空间 \(V\) 中向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关，已知有序向量组 \(\{\symbfit{\beta},\allowbreak \symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\}\) 线性相关，求证：最多只有一个 \(\symbfit{\alpha}_i\) 可以表示为前面向量的线性组合。
+
+\par\textbf{证明}\enspace 用反证法，设存在 \(1\le i<j\le r\)，使得
+\[
+\begin{aligned}
+\symbfit{\alpha}_i&=b\symbfit{\beta}+a_1\symbfit{\alpha}_1+a_2\symbfit{\alpha}_2+\cdots+a_{i-1}\symbfit{\alpha}_{i-1},\\
+\symbfit{\alpha}_j&=d\symbfit{\beta}+c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_{j-1}\symbfit{\alpha}_{j-1}.
+\end{aligned}
+\]
+%% PDF 139 / 原印 129
+由于 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关，故 \(b\ne0\)。将第一个等式乘以 \(-\dfrac{d}{b}\) 加到第二个等式上，可得 \(\symbfit{\alpha}_j\) 是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{j-1}\) 的线性组合，这与 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关矛盾。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.11}{ex:3.11}
+设 \(n\) 维列向量 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性无关，\(\symbfit{A}\) 为 \(n\) 阶可逆矩阵，求证：\(\symbfit{A}\symbfit{\alpha}_1,\allowbreak \symbfit{A}\symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{A}\symbfit{\alpha}_m\) 线性无关。
+
+\par\textbf{证明}\enspace 由\hyperref[ex:3.2]{例 3.2} 即得。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.12}{ex:3.12}
+设 \(\symbfit{A}\) 是 \(n\times m\) 矩阵，\(\symbfit{B}\) 是 \(m\times n\) 矩阵，满足 \(\symbfit{A}\symbfit{B}=\symbfit{I}_n\)，求证：\(\symbfit{B}\) 的 \(n\) 个列向量线性无关。
+
+\par\textbf{证明}\enspace 设 \(\symbfit{B}=(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_n)\) 为列分块，则 \(\symbfit{A}\symbfit{B}=(\symbfit{A}\symbfit{\beta}_1,\allowbreak \symbfit{A}\symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{A}\symbfit{\beta}_n)\)。由 \(\symbfit{A}\symbfit{B}=\symbfit{I}_n\) 可得 \(\symbfit{A}\symbfit{\beta}_i=\symbfit{e}_i\ (1\le i\le n)\)，其中 \(\symbfit{e}_i\) 是 \(n\) 维标准单位列向量。设
+\[
+c_1\symbfit{\beta}_1+c_2\symbfit{\beta}_2+\cdots+c_n\symbfit{\beta}_n=\mathbf{0},
+\]
+上式两边同时左乘 \(\symbfit{A}\)，可得
+\[
+\mathbf{0}=c_1\symbfit{A}\symbfit{\beta}_1+c_2\symbfit{A}\symbfit{\beta}_2+\cdots+c_n\symbfit{A}\symbfit{\beta}_n
+=c_1\symbfit{e}_1+c_2\symbfit{e}_2+\cdots+c_n\symbfit{e}_n=(c_1,c_2,\cdots,c_n)',
+\]
+因此 \(c_1=c_2=\cdots=c_n=0\)，即 \(\symbfit{B}\) 的 \(n\) 个列向量 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_n\) 线性无关。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.13}{ex:3.13}
+设 \(\{\symbfit{\alpha}_i=(a_{i1},\allowbreak a_{i2},\allowbreak \cdots,\allowbreak a_{in}),\allowbreak \,1\le i\le m\}\) 是一组 \(n\) 维行向量，\(1\le j_1<j_2<\cdots<j_t\le n\) 是给定的 \(t\ (t<n)\) 个指标。定义 \(\tilde{\symbfit{\alpha}}_i=(a_{ij_1},\allowbreak a_{ij_2},\allowbreak \cdots,\allowbreak a_{ij_t})\)，称 \(\tilde{\symbfit{\alpha}}_i\) 为 \(\symbfit{\alpha}_i\) 的 \(t\) 维缩短向量。求证：
+\par (1) 若 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性相关，则 \(\tilde{\symbfit{\alpha}}_1,\allowbreak \tilde{\symbfit{\alpha}}_2,\allowbreak \cdots,\allowbreak \tilde{\symbfit{\alpha}}_m\) 也线性相关；
+\par (2) 设 \(n\) 维行向量 \(\symbfit{\alpha}=(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n)\) 是 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的线性组合，则 \(\tilde{\symbfit{\alpha}}\) 也是 \(\tilde{\symbfit{\alpha}}_1,\allowbreak \tilde{\symbfit{\alpha}}_2,\allowbreak \cdots,\allowbreak \tilde{\symbfit{\alpha}}_m\) 的线性组合。
+
+\par\textbf{证明}\enspace (1) 由假设存在不全为零的数 \(c_1,\allowbreak c_2,\allowbreak \cdots,\allowbreak c_m\)，使得
+\[
+\mathbf{0}=c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m
+=\Bigl(\sum_{i=1}^m c_i a_{i1},\sum_{i=1}^m c_i a_{i2},\cdots,\sum_{i=1}^m c_i a_{in}\Bigr).
+\]
+在等式两边同时取 \(t\) 维缩短向量，可得
+\[
+\mathbf{0}=\Bigl(\sum_{i=1}^m c_i a_{ij_1},\sum_{i=1}^m c_i a_{ij_2},\cdots,\sum_{i=1}^m c_i a_{ij_t}\Bigr)
+=c_1\tilde{\symbfit{\alpha}}_1+c_2\tilde{\symbfit{\alpha}}_2+\cdots+c_m\tilde{\symbfit{\alpha}}_m,
+\]
+从而结论成立。
+
+%% PDF 140 / 原印 130
+\par (2) 设 \(\symbfit{\alpha}=c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m\)，则由 (1) 的证明过程可得
+\[
+\tilde{\symbfit{\alpha}}=c_1\tilde{\symbfit{\alpha}}_1+c_2\tilde{\symbfit{\alpha}}_2+\cdots+c_m\tilde{\symbfit{\alpha}}_m,
+\]
+从而结论成立。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.14}{ex:3.14}
+设 \(V\) 是实数域上连续函数全体构成的实线性空间，求证下列函数线性无关：
+\par (1) \(\sin x,\allowbreak \sin 2x,\allowbreak \cdots,\allowbreak \sin nx\)；\qquad (2) \(1,\allowbreak \cos x,\allowbreak \cos 2x,\allowbreak \cdots,\allowbreak \cos nx\)；
+\par (3) \(1,\allowbreak \sin x,\allowbreak \cos x,\allowbreak \sin 2x,\allowbreak \cos 2x,\allowbreak \cdots,\allowbreak \sin nx,\allowbreak \cos nx\)。
+
+\par\textbf{证法 1}\enspace 根据向量线性无关的基本性质，我们只要证明 (3) 即可。对 \(n\) 进行归纳，当 \(n=0\) 时，显然 \(1\) 作为一个函数线性无关。假设命题对小于 \(n\) 的自然数成立，现证明等于 \(n\) 的情形。设
+\[
+a+b_1\sin x+c_1\cos x+b_2\sin 2x+c_2\cos 2x+\cdots+b_n\sin nx+c_n\cos nx=0,
+\]
+其中 \(a,\allowbreak b_i,\allowbreak c_i\) 都是实数。对上式两次求导，可得
+\[
+-b_1\sin x-c_1\cos x-4b_2\sin 2x-4c_2\cos 2x-\cdots-n^2b_n\sin nx-n^2c_n\cos nx=0,
+\]
+再将第一个式子乘以 \(n^2\) 加到第二个式子上，可得
+\[
+an^2+\sum_{i=1}^{n-1}b_i(n^2-i^2)\sin ix+
+\sum_{i=1}^{n-1}c_i(n^2-i^2)\cos ix=0,
+\]
+由归纳假设即得 \(a=b_1=c_1=\cdots=b_{n-1}=c_{n-1}=0\)。将此结论代入第一个式子可得 \(b_n\sin nx+c_n\cos nx=0\)。若 \(b_n\ne0\ (c_n\ne0)\)，则 \(\tan nx=-c_n/b_n\)（\(\cot nx=-b_n/c_n\)）为常数，矛盾。因此，\(b_n=c_n=0\)。
+
+\par\textbf{证法 2}\enspace 设
+\[
+f(x)=a+b_1\sin x+c_1\cos x+b_2\sin 2x+c_2\cos 2x+\cdots+b_n\sin nx+c_n\cos nx=0,
+\]
+其中 \(a,\allowbreak b_i,\allowbreak c_i\) 都是实数。依次设 \(g(x)=1,\allowbreak \sin x,\allowbreak \cos x,\allowbreak \sin 2x,\allowbreak \cos 2x,\allowbreak \cdots,\allowbreak \sin nx,\allowbreak \cos nx\)，并分别计算定积分 \(\displaystyle\int_0^{2\pi} f(x)g(x)\,\allowbreak \mathrm{d}x\)，可得 \(a=b_1=c_1=\cdots=b_n=c_n=0\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.15}{ex:3.15}
+设向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关，又
+\[
+\begin{cases}
+\symbfit{\beta}_1=a_{11}\symbfit{\alpha}_1+a_{12}\symbfit{\alpha}_2+\cdots+a_{1r}\symbfit{\alpha}_r,\\
+\symbfit{\beta}_2=a_{21}\symbfit{\alpha}_1+a_{22}\symbfit{\alpha}_2+\cdots+a_{2r}\symbfit{\alpha}_r,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+\symbfit{\beta}_r=a_{r1}\symbfit{\alpha}_1+a_{r2}\symbfit{\alpha}_2+\cdots+a_{rr}\symbfit{\alpha}_r.
+\end{cases}
+\]
+%% PDF 141 / 原印 131
+求证：\(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 线性相关的充要条件是系数矩阵 \(\symbfit{A}=(a_{ij})_{r\times r}\) 的行列式为零。
+
+\par\textbf{证明}\enspace 记 \(\symbfit{A}\) 的行向量为 \(\symbfit{\gamma}_1,\allowbreak \symbfit{\gamma}_2,\allowbreak \cdots,\allowbreak \symbfit{\gamma}_r\)。若 \(|\symbfit{A}|=0\)，则 \(\symbfit{A}\) 的行向量线性相关，即存在不全为零的 \(r\) 个数 \(c_1,\allowbreak c_2,\allowbreak \cdots,\allowbreak c_r\)，使得
+\[
+c_1\symbfit{\gamma}_1+c_2\symbfit{\gamma}_2+\cdots+c_r\symbfit{\gamma}_r=\mathbf{0}.
+\]
+经简单计算可得
+\[
+c_1\symbfit{\beta}_1+c_2\symbfit{\beta}_2+\cdots+c_r\symbfit{\beta}_r=\mathbf{0},
+\]
+从而 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 线性相关。
+
+反之，若 \(\symbfit{A}\) 可逆，如有 \(k_1,\allowbreak k_2,\allowbreak \cdots,\allowbreak k_r\)，使得
+\[
+k_1\symbfit{\beta}_1+k_2\symbfit{\beta}_2+\cdots+k_r\symbfit{\beta}_r=\mathbf{0},
+\]
+将 \(\symbfit{\beta}_i\) 代入，并利用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 的线性无关性，可得以 \(k_i\) 为未知数的线性方程组：
+\[
+\begin{cases}
+a_{11}k_1+a_{21}k_2+\cdots+a_{r1}k_r=0,\\
+a_{12}k_1+a_{22}k_2+\cdots+a_{r2}k_r=0,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+a_{1r}k_1+a_{2r}k_2+\cdots+a_{rr}k_r=0.
+\end{cases}
+\]
+因为 \(\symbfit{A}\) 可逆，所以该方程组只有零解，从而 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 线性无关。 \(\mdlgwhtsquare\)
+
+我们可以得到例 3.15 在计算方面的应用。
+
+\BookEntry{例 3.16}{ex:3.16}
+设向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 线性无关，向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \symbfit{\beta}_3\) 可由 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 线性表示：
+\[
+\begin{cases}
+\symbfit{\beta}_1=\symbfit{\alpha}_1+2\symbfit{\alpha}_2+3\symbfit{\alpha}_3,\\
+\symbfit{\beta}_2=3\symbfit{\alpha}_1-\symbfit{\alpha}_2+4\symbfit{\alpha}_3,\\
+\symbfit{\beta}_3=\symbfit{\alpha}_2+\symbfit{\alpha}_3.
+\end{cases}
+\]
+问 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \symbfit{\beta}_3\) 是否线性无关？
+
+\par\textbf{解}\enspace 由计算可知系数矩阵
+\[
+\begin{pmatrix}1&2&3\\3&-1&4\\0&1&1\end{pmatrix}
+\]
+的行列式值等于 \(-2\)，因此向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \symbfit{\beta}_3\) 线性无关。 \(\mdlgwhtsquare\)
+
+%% PDF 142 / 原印 132
+\BookEntry{例 3.17}{ex:3.17}
+设向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \symbfit{\alpha}_3\) 是齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的一个基础解系，问向量组
+\[
+\symbfit{\alpha}_1+2\symbfit{\alpha}_2+\symbfit{\alpha}_3,\ 2\symbfit{\alpha}_1+\symbfit{\alpha}_2+2\symbfit{\alpha}_3,\ \symbfit{\alpha}_1+\symbfit{\alpha}_2+\symbfit{\alpha}_3
+\]
+是否也是齐次线性方程组 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的一个基础解系？
+
+\par\textbf{解}\enspace 由计算可知系数矩阵
+\[
+\begin{pmatrix}1&2&1\\2&1&2\\1&1&1\end{pmatrix}
+\]
+的行列式值等于 \(0\)，故要判定的向量组线性相关，不可能是 \(\symbfit{A}\symbfit{x}=\mathbf{0}\) 的基础解系。 \(\mdlgwhtsquare\)
+
+我们还可以将\hyperref[ex:3.15]{例 3.15} 进一步推广为如下有用的命题，它将文字向量组秩的判定也归结为矩阵秩的计算。
+
+\BookEntry{例 3.18}{ex:3.18}
+设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 是一组线性无关的向量，向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 可用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性表示如下：
+\[
+\begin{cases}
+\symbfit{\beta}_1=a_{11}\symbfit{\alpha}_1+a_{12}\symbfit{\alpha}_2+\cdots+a_{1m}\symbfit{\alpha}_m,\\
+\symbfit{\beta}_2=a_{21}\symbfit{\alpha}_1+a_{22}\symbfit{\alpha}_2+\cdots+a_{2m}\symbfit{\alpha}_m,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+\symbfit{\beta}_k=a_{k1}\symbfit{\alpha}_1+a_{k2}\symbfit{\alpha}_2+\cdots+a_{km}\symbfit{\alpha}_m.
+\end{cases}
+\]
+记表示矩阵 \(\symbfit{A}=(a_{ij})_{k\times m}\)，求证：向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 的秩等于 \(\mathrm{r}(\symbfit{A})\)。
+
+\par\textbf{证明}\enspace 设 \(\mathrm{r}(\symbfit{A})=r\)，记 \(\symbfit{A}\) 的 \(k\) 个行向量为 \(\symbfit{\gamma}_1,\allowbreak \symbfit{\gamma}_2,\allowbreak \cdots,\allowbreak \symbfit{\gamma}_k\)。不失一般性，可假设 \(\symbfit{A}\) 的前 \(r\) 个行向量线性无关，其余行向量均可用前 \(r\) 个行向量线性表示。若
+\[
+\symbfit{\gamma}_i=c_1\symbfit{\gamma}_1+c_2\symbfit{\gamma}_2+\cdots+c_r\symbfit{\gamma}_r,
+\]
+则经过简单计算可得
+\[
+\symbfit{\beta}_i=c_1\symbfit{\beta}_1+c_2\symbfit{\beta}_2+\cdots+c_r\symbfit{\beta}_r.
+\]
+另一方面，若
+\[
+c_1\symbfit{\beta}_1+c_2\symbfit{\beta}_2+\cdots+c_r\symbfit{\beta}_r=\mathbf{0},
+\]
+则
+\[
+c_1(a_{11}\symbfit{\alpha}_1+\cdots+a_{1m}\symbfit{\alpha}_m)+\cdots+c_r(a_{r1}\symbfit{\alpha}_1+\cdots+a_{rm}\symbfit{\alpha}_m)=\mathbf{0},
+\]
+%% PDF 143 / 原印 133
+即
+\[
+(c_1a_{11}+\cdots+c_ra_{r1})\symbfit{\alpha}_1+\cdots+(c_1a_{1m}+\cdots+c_ra_{rm})\symbfit{\alpha}_m=\mathbf{0}.
+\]
+因为 \(\symbfit{\alpha}_1,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性无关，故可得
+\[
+\begin{cases}
+a_{11}c_1+a_{21}c_2+\cdots+a_{r1}c_r=0,\\
+a_{12}c_1+a_{22}c_2+\cdots+a_{r2}c_r=0,\\
+\hfill\cdots\cdots\cdots\hfill{}\\
+a_{1m}c_1+a_{2m}c_2+\cdots+a_{rm}c_r=0.
+\end{cases}
+\]
+将上述方程组看成是未知数 \(c_i\) 的齐次线性方程组，其系数矩阵的秩为 \(r\)，未知数个数也是 \(r\)，因此只有唯一一组解，即零解。这表明 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 是向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 的极大无关组，因此向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 的秩等于 \(r\)。 \(\mdlgwhtsquare\)
+
+下列命题对判断向量组秩的大小是很有用的。
+
+\BookEntry{例 3.19}{ex:3.19}
+设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 是向量空间 \(V\) 中一组向量，向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 可用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 线性表出，求证：向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 的秩小于等于向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的秩。
+
+\par\textbf{证明}\enspace 不失一般性，可设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 是向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 的极大无关组，\(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_s\) 是向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 的极大无关组。因为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 可用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性表出，所以 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_s\) 也可用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性表出，从而由 \S\S 3.1.3 定理 2 可知 \(s\le r\)，结论成立。 \(\mdlgwhtsquare\)
+
+\par\textbf{注}\enspace 如果将向量组 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 称为原向量组，将向量组 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_k\) 称为表出向量组，则例 3.19 可简述为：“表出向量组的秩不超过原向量组的秩。”从几何上看，这是一个自然的结果。因为每个 \(\symbfit{\beta}_i\) 都属于由 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 生成的子空间，故它们的秩不会超过该子空间的维数。
+
+如果已知向量组的秩，那么判定其极大无关组有如下简洁的方法，它在后面会经常用到。
+
+\BookEntry{例 3.20}{ex:3.20}
+设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\) 是向量空间 \(V\) 中一组向量且其秩等于 \(r\)，\(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是其中 \(r\) 个向量。假设下列条件之一成立：
+\par (1) \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 线性无关；
+\par (2) 任一 \(\symbfit{\alpha}_i\) 均可由 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 线性表示。
+\par\noindent 求证：\(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是向量组的极大无关组。
+
+%% PDF 144 / 原印 134（§3.3 标题前）
+\par\textbf{证明}\enspace (1) 设 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 线性无关，又设 \(\symbfit{\alpha}_{j_1},\allowbreak \symbfit{\alpha}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{j_r}\) 是向量组的极大无关组。对任意的 \(1\le i\le m\)，\(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r},\allowbreak \symbfit{\alpha}_i\) 均可由 \(\symbfit{\alpha}_{j_1},\allowbreak \symbfit{\alpha}_{j_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{j_r}\) 线性表示，由 \S\S 3.1.3 定理 2 的逆否命题可知 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r},\allowbreak \symbfit{\alpha}_i\) 必线性相关。再由\hyperref[ex:3.8]{例 3.8} 可知 \(\symbfit{\alpha}_i\) 可由 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 线性表示，从而 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 也是向量组的极大无关组。
+\par (2) 设任一 \(\symbfit{\alpha}_i\) 均可由 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 线性表示。不失一般性，可设 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_s}\) 是向量组 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 的极大无关组。因此，\(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_s}\) 线性无关。再由线性组合的传递性可知，任一 \(\symbfit{\alpha}_i\) 均可由 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_s}\) 线性表示，故 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_s}\) 是原向量组的极大无关组，从而 \(s=r\)，即 \(\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{\alpha}_{i_r}\) 是原向量组的极大无关组。 \(\mdlgwhtsquare\)
+
+若两个向量组可以互相线性表示，则称它们为等价的向量组。注意向量组的等价与矩阵的等价（相抵）不是一回事。两个矩阵 \(\symbfit{A}\) 和 \(\symbfit{B}\) 等价（相抵）是指通过初等变换可将 \(\symbfit{A}\) 变成 \(\symbfit{B}\)。两个矩阵等价（相抵）的充要条件是它们具有相同的秩。但是，两个向量组如果只具有相同的秩还不能保证它们等价。比如 \(A=\{(1,\allowbreak 0)\}\)，\(B=\{(0,\allowbreak 1)\}\)，它们的秩都等于 1，但它们不等价。\hyperref[ex:3.21]{下面的例题}给出了两个向量组等价的充要条件。
+
+\BookEntry{例 3.21}{ex:3.21}
+设有两个向量组 \(A=\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_m\}\) 和 \(B=\{\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_n\}\)。求证：它们等价的充要条件是它们的秩相等且其中一组向量可以用另外一组向量线性表示。
+
+\par\textbf{证明}\enspace 必要性由向量组等价的定义和\hyperref[ex:3.19]{例 3.19} 即得，下证充分性。假设向量组 \(A\) 可用向量组 \(B\) 线性表示，且它们的秩都等于 \(r\)。不失一般性，设 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 是向量组 \(A\) 的极大无关组，\(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 是向量组 \(B\) 的极大无关组。考虑向量组 \(C=\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r;\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\}\)。因为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 可用 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 线性表示，故 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 是向量组 \(C\) 的极大无关组，从而向量组 \(C\) 的秩等于 \(r\)。又因为 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性无关，故由\hyperref[ex:3.20]{例 3.20} 可知，\(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 也是向量组 \(C\) 的极大无关组，从而 \(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \cdots,\allowbreak \symbfit{\beta}_r\) 可用 \(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \cdots,\allowbreak \symbfit{\alpha}_r\) 线性表示，于是向量组 \(B\) 也可用向量组 \(A\) 线性表示。因此，向量组 \(A\) 与向量组 \(B\) 等价。 \(\mdlgwhtsquare\)

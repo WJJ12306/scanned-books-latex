@@ -1,0 +1,124 @@
+%% 来源：PDF 227 / 原印 217
+\section{不变子空间}
+通过不变子空间来研究线性变换是一种常用的方法，它可以将全空间上的问题化为维数较小的子空间上的问题。因此，在许多问题中常常要证明一个子空间是某个线性变换的不变子空间。下面是几个典型的例子。
+
+\BookEntry{例 4.45}{ex:4.45}
+设线性空间 \(V\) 上的线性变换 \(\varphi\) 在基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{e}_3,\allowbreak \symbfit{e}_4\}\) 下的表示矩阵为
+\[
+\symbfit{A}=\begin{pmatrix}1&0&2&-1\\0&1&4&-2\\2&-1&0&1\\2&-1&-1&2\end{pmatrix},
+\]
+求证：\(U=L(\symbfit{e}_1+2\symbfit{e}_2,\allowbreak \symbfit{e}_3+\symbfit{e}_4,\allowbreak \symbfit{e}_1+\symbfit{e}_2)\) 和 \(W=L(\symbfit{e}_2+\symbfit{e}_3+2\symbfit{e}_4)\) 都是 \(\varphi\) 的不变子空间。
+
+证明\quad 要证明由若干个向量生成的子空间是某个线性变换的不变子空间，通常只需证明这些向量在线性变换的作用下仍在这个子空间中即可。注意到 \(\varphi(\symbfit{e}_1+2\symbfit{e}_2)\) 的坐标向量为
+\[
+\begin{pmatrix}1&0&2&-1\\0&1&4&-2\\2&-1&0&1\\2&-1&-1&2\end{pmatrix}
+\begin{pmatrix}1\\2\\0\\0\end{pmatrix}
+=\begin{pmatrix}1\\2\\0\\0\end{pmatrix},
+\]
+即 \(\varphi(\symbfit{e}_1+2\symbfit{e}_2)=\symbfit{e}_1+2\symbfit{e}_2\in U\)。同理可计算出
+\begin{align*}
+\varphi(\symbfit{e}_3+\symbfit{e}_4)&=(\symbfit{e}_1+2\symbfit{e}_2)+(\symbfit{e}_3+\symbfit{e}_4)\in U,\\
+\varphi(\symbfit{e}_1+\symbfit{e}_2)&=(\symbfit{e}_1+\symbfit{e}_2)+(\symbfit{e}_3+\symbfit{e}_4)\in U,\\
+\varphi(\symbfit{e}_2+\symbfit{e}_3+2\symbfit{e}_4)&=\symbfit{e}_2+\symbfit{e}_3+2\symbfit{e}_4\in W,
+\end{align*}
+因此结论成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.46}{ex:4.46}
+设 \(V_1,V_2\) 是 \(V\) 上线性变换 \(\varphi\) 的不变子空间，求证：\(V_1\cap V_2,\ V_1+V_2\) 也是 \(\varphi\) 的不变子空间。
+
+证明\quad 任取 \(\symbfit{v}\in V_1\cap V_2\)，则由 \(\symbfit{v}\in V_i\) 可得 \(\varphi(\symbfit{v})\in V_i\ (i=1,\allowbreak 2)\)，于是 \(\varphi(\symbfit{v})\in V_1\cap V_2\)，从而 \(V_1\cap V_2\) 是 \(\varphi\)-不变子空间。
+
+任取 \(\symbfit{v}\in V_1+V_2\)，则 \(\symbfit{v}=\symbfit{v}_1+\symbfit{v}_2\)，其中 \(\symbfit{v}_i\in V_i\)，故 \(\varphi(\symbfit{v}_i)\in V_i\ (i=1,\allowbreak 2)\)，于是 \(\varphi(\symbfit{v})=\varphi(\symbfit{v}_1)+\varphi(\symbfit{v}_2)\in V_1+V_2\)，从而 \(V_1+V_2\) 是 \(\varphi\)-不变子空间。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 228 / 原印 218
+\BookEntry{例 4.47}{ex:4.47}
+设 \(\varphi\) 是 \(n\,(n\ge2)\) 维线性空间 \(V\) 上的线性变换，证明以下 \(n\) 个结论等价：
+
+(1) \(V\) 的任一 \(1\) 维子空间都是 \(\varphi\)-不变子空间；
+
+\hspace{2em}\(\cdots\cdots\cdots\cdots\)
+
+(r) \(V\) 的任一 \(r\) 维子空间都是 \(\varphi\)-不变子空间；
+
+\hspace{2em}\(\cdots\cdots\cdots\cdots\)
+
+(n-1) \(V\) 的任一 \(n-1\) 维子空间都是 \(\varphi\)-不变子空间；
+
+(n) \(\varphi\) 是纯量变换。
+
+证明\quad 注意到当 \(1\le i\le n-2\) 时，任一 \(i\) 维子空间 \(V_0\) 都可表示为两个 \(i+1\) 维子空间 \(V_1,V_2\) 的交，于是由\hyperref[ex:4.46]{例 4.46} 可知：\((\mathrm{n})\Rightarrow(\mathrm{n}-1)\Rightarrow(\mathrm{n}-2)\Rightarrow\cdots\Rightarrow(1)\) 显然成立，剩下只要证明 \((1)\Rightarrow(\mathrm{n})\) 即可。取 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)，由 (1) 可设 \(\varphi(\symbfit{e}_i)=\lambda_i \symbfit{e}_i\ (1\le i\le n)\)。只要证明 \(\lambda_1=\lambda_2=\cdots=\lambda_n\) 即可得到 \(\varphi\) 为纯量变换。用反证法，不妨设 \(\lambda_1\ne\lambda_2\)，则由 \(L(\symbfit{e}_1+\symbfit{e}_2)\) 也是 \(\varphi\)-不变子空间可设 \(\varphi(\symbfit{e}_1+\symbfit{e}_2)=\lambda_0(\symbfit{e}_1+\symbfit{e}_2)\)，于是 \((\lambda_1-\lambda_0)\symbfit{e}_1+(\lambda_2-\lambda_0)\symbfit{e}_2=\symbf{0}\)，从而 \(\lambda_1=\lambda_2=\lambda_0\)，矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.48}{ex:4.48}
+设 \(\varphi,\psi\) 是线性空间 \(V\) 上的线性变换且 \(\varphi\psi=\psi\varphi\)，求证：\(\operatorname{Im}\varphi\) 及 \(\operatorname{Ker}\varphi\) 都是 \(\psi\) 的不变子空间。
+
+证明\quad 任取 \(\symbfit{v}\in\operatorname{Im}\varphi\)，即 \(\symbfit{v}=\varphi(\symbfit{u})\)，则 \(\psi(\symbfit{v})=\psi\varphi(\symbfit{u})=\varphi\psi(\symbfit{u})\in\operatorname{Im}\varphi\)，即 \(\operatorname{Im}\varphi\) 是 \(\psi\) 的不变子空间。
+
+任取 \(\symbfit{v}\in\operatorname{Ker}\varphi\)，即 \(\varphi(\symbfit{v})=\symbf{0}\)，则 \(\varphi\psi(\symbfit{v})=\psi\varphi(\symbfit{v})=\symbf{0}\)。因此，\(\psi(\symbfit{v})\in\operatorname{Ker}\varphi\)，即 \(\operatorname{Ker}\varphi\) 是 \(\psi\) 的不变子空间。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.49}{ex:4.49}
+设 \(\symbfit{A}\) 为数域 \(\mathbb{K}\) 上的 \(n\) 阶幂零阵，\(\symbfit{B}\) 为 \(n\) 阶方阵，满足 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 且 \(\mathrm{r}(\symbfit{A}\symbfit{B})=\mathrm{r}(\symbfit{B})\)。求证：\(\symbfit{B}=\symbfit{O}\)。
+
+证明\quad 将 \(\symbfit{A},\symbfit{B}\) 都看成是 \(\mathbb{K}^n\) 上的线性变换，设 \(\symbfit{A}^k=\symbfit{O}\)，其中 \(k\) 为正整数。由 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 以及\hyperref[ex:4.48]{例 4.48} 可知 \(\operatorname{Im}\symbfit{B}\) 是 \(\symbfit{A}\)-不变子空间。考虑 \(\symbfit{A}\) 在 \(\operatorname{Im}\symbfit{B}\) 上的限制 \(\symbfit{A}|_{\operatorname{Im}\symbfit{B}}\)，其像空间的维数 \(\dim\symbfit{A}\symbfit{B}(\mathbb{K}^n)=\mathrm{r}(\symbfit{A}\symbfit{B})=\mathrm{r}(\symbfit{B})=\dim\operatorname{Im}\symbfit{B}\)，故 \(\symbfit{A}|_{\operatorname{Im}\symbfit{B}}\) 是 \(\operatorname{Im}\symbfit{B}\) 上的满线性变换。于是 \((\symbfit{A}|_{\operatorname{Im}\symbfit{B}})^k=\symbfit{A}^k|_{\operatorname{Im}\symbfit{B}}=\symbfit{O}|_{\operatorname{Im}\symbfit{B}}\) 也是 \(\operatorname{Im}\symbfit{B}\) 上的满线性变换，从而只能是 \(\operatorname{Im}\symbfit{B}=0\)，即 \(\symbfit{B}=\symbfit{O}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.50}{ex:4.50}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的自同构，若 \(W\) 是 \(\varphi\) 的不变子空间，求证：\(W\) 也是 \(\varphi^{-1}\) 的不变子空间。
+
+%% 来源：PDF 229 / 原印 219
+证明\quad 将 \(\varphi\) 限制在 \(W\) 上，它是 \(W\) 上的线性变换。由于 \(\varphi\) 是单映射，故它在 \(W\) 上的限制也是单映射，从而也是满映射，即它是 \(W\) 上的自同构，于是 \(\varphi(W)=W\)，由此即得 \(\varphi^{-1}(W)=W\)。\(\mdlgwhtsquare\)
+
+注\quad 如果 \(V\) 是无限维线性空间，则例 4.50 的结论一般并不成立。例如，\(V=\mathbb{K}[x^{-1},x]\) 是由数域 \(\mathbb{K}\) 上的 Laurent 多项式 \(f(x)=\sum_{i=-m}^n a_ix^i\ (m,\allowbreak n\in\mathbb{N})\) 构成的线性空间，\(V\) 上的线性变换 \(\varphi,\psi\) 定义为 \(\varphi(f(x))=xf(x),\allowbreak \ \psi(f(x))=x^{-1}f(x)\)。显然，\(\varphi,\psi\) 互为逆映射，从而都是自同构。注意到 \(W=\mathbb{K}[x]\) 是 \(V\) 的 \(\varphi\)-不变子空间，但 \(W\) 显然不是 \(\varphi^{-1}\)-不变子空间。
+
+\BookEntry{例 4.51}{ex:4.51}
+设 \(V\) 是次数小于 \(n\) 的实系数多项式组成的线性空间，\(\symbfit{D}\) 是 \(V\) 上的求导变换。求证：\(\symbfit{D}\) 的任一 \(k\,(k\ge1)\) 维不变子空间必是由 \(\{1,x,\cdots,x^{k-1}\}\) 生成的子空间。特别地，向量 \(1\) 包含在 \(\symbfit{D}\) 的任一非零不变子空间中。
+
+证明\quad 任取 \(\symbfit{D}\) 的一个 \(k\,(k\ge1)\) 维不变子空间 \(V_0\)，再取出 \(V_0\) 中次数最高的一个多项式（不唯一）\(f(x)=a_lx^l+a_{l-1}x^{l-1}+\cdots+a_1x+a_0\)，其中 \(a_l\ne0\)。注意到 \(V_0\) 是 \(\symbfit{D}\)-不变子空间，由 \(\symbfit{D}^lf(x)=a_ll!\in V_0\) 可得 \(1\in V_0\)；由 \(\symbfit{D}^{l-1}f(x)=a_ll!x+a_{l-1}(l-1)!\in V_0\) 可得 \(x\in V_0\)；\(\cdots\)；由 \(\symbfit Df(x)=a_llx^{l-1}+a_{l-1}(l-1)x^{l-2}+\cdots+a_1\in V_0\) 可得 \(x^{l-1}\in V_0\)；最后由 \(f(x)\in V_0\) 可得 \(x^l\in V_0\)。因为 \(V_0\) 中所有多项式的次数都小于等于 \(l\)，所以 \(\{1,x,\cdots,x^l\}\) 构成了 \(V_0\) 的一组基，于是 \(k=\dim V_0=l+1\)，即 \(l=k-1\)，从而结论得证。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.52}{ex:4.52}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，\(\varphi\) 在 \(V\) 的一组基下的表示矩阵为对角阵且主对角线上的元素互不相同，求 \(\varphi\) 的所有不变子空间。
+
+解\quad 设 \(\varphi\) 在基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 下的表示矩阵为 \(\operatorname{diag}\{d_1,\allowbreak d_2,\allowbreak \cdots,\allowbreak d_n\}\)，其中 \(d_1,d_2,\cdots,d_n\) 互不相同，则 \(\varphi(\symbfit{e}_i)=d_i\symbfit{e}_i\)。对任意的指标集 \(1\le i_1<i_2<\cdots<i_r\le n\)，容易验证 \(U=L(\symbfit{e}_{i_1},\allowbreak \symbfit{e}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{e}_{i_r})\) 是 \(\varphi\) 的不变子空间。注意到 \(1,2,\cdots,n\) 的子集共有 \(2^n\) 个（空集对应于零子空间），故上述形式的 \(\varphi\)-不变子空间共有 \(2^n\) 个。下面我们证明 \(\varphi\) 的任一不变子空间都是上述不变子空间之一。
+
+任取 \(\varphi\) 的非零不变子空间 \(U\)，设指标集
+\[
+I=\{i\in[1,n]\mid\text{存在某个 }\symbfit{\alpha}\in U,\ \text{使得 }\symbfit{\alpha}=c\symbfit{e}_i+\cdots,\ \text{其中 }c\ne0\}.
+\]
+因为 \(U\ne0\)，故 \(I\ne\varnothing\)，不妨设 \(I=\{i_1,i_2,\cdots,i_r\}\)。由指标集 \(I\) 的定义可知，\(U\subseteq L(\symbfit{e}_{i_1},\allowbreak \symbfit{e}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{e}_{i_r})\)。下面我们证明 \(\symbfit{e}_{i_j}\in U\ (j=1,\allowbreak 2,\allowbreak \cdots,\allowbreak r)\) 成立。不失一般性，我们只需证明 \(\symbfit{e}_{i_1}\in U\) 即可。由指标集 \(I\) 的定义可知，存在 \(\symbfit{\alpha}\in U\)，使得
+\[
+\symbfit{\alpha}=c_1\symbfit{e}_{i_1}+c_2\symbfit{e}_{i_2}+\cdots+c_k\symbfit{e}_{i_k},
+\]
+
+
+%% 来源：PDF 230 / 原印 220
+其中 \(c_1,c_2,\cdots,c_k\) 都是非零常数。将上式作用 \(\varphi^l\)，可得
+\[
+\varphi^l(\symbfit{\alpha})=c_1d_{i_1}^l \symbfit{e}_{i_1}+c_2d_{i_2}^l \symbfit{e}_{i_2}+\cdots+c_kd_{i_k}^l \symbfit{e}_{i_k},
+\quad l=1,2,\cdots,k-1.
+\]
+因此，我们有
+\[
+(\symbfit{\alpha},\varphi(\symbfit{\alpha}),\cdots,\varphi^{k-1}(\symbfit{\alpha}))
+=(\symbfit{e}_{i_1},\symbfit{e}_{i_2},\cdots,\symbfit{e}_{i_k})
+\begin{pmatrix}
+c_1&c_1d_{i_1}&\cdots&c_1d_{i_1}^{k-1}\\
+c_2&c_2d_{i_2}&\cdots&c_2d_{i_2}^{k-1}\\
+\vdots&\vdots&&\vdots\\
+c_k&c_kd_{i_k}&\cdots&c_kd_{i_k}^{k-1}
+\end{pmatrix}.
+\]
+上式右边的矩阵记为 \(\symbfit{A}\)，由于 \(|\symbfit{A}|=c_1c_2\cdots c_k\displaystyle\prod_{1\le r<s\le k}(d_{i_s}-d_{i_r})\ne0\)，故 \(\symbfit{A}\) 为可逆矩阵，从而
+\[
+(\symbfit{e}_{i_1},\symbfit{e}_{i_2},\cdots,\symbfit{e}_{i_k})
+=(\symbfit{\alpha},\varphi(\symbfit{\alpha}),\cdots,\varphi^{k-1}(\symbfit{\alpha}))\symbfit{A}^{-1},
+\]
+特别地，\(\symbfit{e}_{i_1}\) 可以表示为 \(\symbfit{\alpha},\allowbreak \varphi(\symbfit{\alpha}),\allowbreak \cdots,\allowbreak \varphi^{k-1}(\symbfit{\alpha})\) 的线性组合。因为 \(U\) 是 \(\varphi\) 的不变子空间，故 \(\symbfit{\alpha},\allowbreak \varphi(\symbfit{\alpha}),\allowbreak \cdots,\allowbreak \varphi^{k-1}(\symbfit{\alpha})\) 都是 \(U\) 中的向量，从而 \(\symbfit{e}_{i_1}\in U\)，因此 \(U=L(\symbfit{e}_{i_1},\allowbreak \symbfit{e}_{i_2},\allowbreak \cdots,\allowbreak \symbfit{e}_{i_r})\)。综上所述，\(\varphi\) 的不变子空间共有 \(2^n\) 个。\(\mdlgwhtsquare\)
+
+\BookEntry{例 4.53}{ex:4.53}
+设 \(\varphi\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，\(U\) 是 \(r\) 维 \(\varphi\)-不变子空间。取 \(U\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_r\}\)，并扩张为 \(V\) 的一组基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_r,\allowbreak \symbfit{e}_{r+1},\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)。设 \(\varphi\) 在这组基下的表示矩阵 \(\symbfit{A}=(a_{ij})=\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{O}&\symbfit{A}_{22}\end{pmatrix}\) 为分块上三角阵，其中 \(\symbfit{A}_{11}\) 是 \(\varphi\) 在不变子空间 \(U\) 上的限制 \(\varphi|_U\) 在基 \(\{\symbfit{e}_1,\allowbreak \cdots,\allowbreak \symbfit{e}_r\}\) 下的表示矩阵。证明：\(\varphi\) 诱导的变换 \(\overline\varphi(\symbfit{v}+U)=\varphi(\symbfit{v})+U\) 是商空间 \(V/U\) 上的线性变换，并且在 \(V/U\) 的一组基 \(\{\symbfit{e}_{r+1}+U,\allowbreak \cdots,\allowbreak \symbfit{e}_n+U\}\) 下的表示矩阵为 \(\symbfit{A}_{22}\)。
+
+证明\quad 由 \(U\) 是 \(\varphi\)-不变子空间容易验证 \(\overline\varphi\) 的定义不依赖于 \(U\)-陪集代表元的选取，从而是定义好的变换。\(\overline\varphi\) 的线性由 \(\varphi\) 的线性即得（请读者自行验证）。由 \(\varphi\) 的表示矩阵为 \(\symbfit{A}\) 可得
+\begin{gather*}
+\overline\varphi(\symbfit{e}_{r+1}+U)=a_{r+1,r+1}(\symbfit{e}_{r+1}+U)+\cdots+a_{n,r+1}(\symbfit{e}_n+U),\\
+\cdots\cdots\cdots\cdots\\
+\overline\varphi(\symbfit{e}_n+U)=a_{r+1,n}(\symbfit{e}_{r+1}+U)+\cdots+a_{n,n}(\symbfit{e}_n+U),
+\end{gather*}
+故 \(\overline\varphi\) 在基 \(\{\symbfit{e}_{r+1}+U,\allowbreak \cdots,\allowbreak \symbfit{e}_n+U\}\) 下的表示矩阵为 \(\symbfit{A}_{22}\)。\(\mdlgwhtsquare\)

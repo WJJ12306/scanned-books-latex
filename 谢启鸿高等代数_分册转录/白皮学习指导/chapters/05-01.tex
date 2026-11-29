@@ -1,0 +1,331 @@
+%% 来源：PDF 244 / 原印 234
+\chapter{多项式}
+\section{基本概念}
+\subsection{一元多项式代数}
+
+\ItemHeading{1. 定义}
+设 \(\mathbb F\) 是一个数域，\(x\) 是未定元，\(a_0,a_1,\cdots,a_n\in\mathbb F\)（\(n\ge0,\ a_n\ne0\)），称形式表达式
+\[
+a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
+\]
+为数域 \(\mathbb F\) 上关于未定元 \(x\) 的 \(n\) 次多项式。数域 \(\mathbb F\) 上的一元多项式全体组成的集合记为 \(\mathbb F[x]\)。
+
+\ItemHeading{2. 运算及运算法则}
+(1) 加法：设 \(f(x),g(x)\) 是 \(\mathbb F\) 上两个多项式，适当添上若干个零，可设
+\[
+\begin{aligned}
+f(x)&=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\\
+g(x)&=b_nx^n+b_{n-1}x^{n-1}+\cdots+b_1x+b_0,
+\end{aligned}
+\]
+定义 \(f(x)\) 和 \(g(x)\) 的加法如下：
+\[
+f(x)+g(x)=(a_n+b_n)x^n+(a_{n-1}+b_{n-1})x^{n-1}+\cdots+(a_1+b_1)x+(a_0+b_0).
+\]
+(2) 数乘：设
+\[
+f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,
+\]
+又 \(k\) 是 \(\mathbb F\) 中的数，则定义 \(k\) 和 \(f(x)\) 的数乘为
+\[
+kf(x)=ka_nx^n+ka_{n-1}x^{n-1}+\cdots+ka_1x+ka_0.
+\]
+
+%% 来源：PDF 245 / 原印 235
+\(\mathbb F[x]\) 在加法和数乘的定义下满足向量空间的 8 条公理，因此 \(\mathbb F[x]\) 是 \(\mathbb F\) 上的向量空间。
+
+(3) 乘法：设 \(f(x),g(x)\in\mathbb F[x]\)，且
+\[
+\begin{aligned}
+f(x)&=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\quad a_n\ne0,\\
+g(x)&=b_mx^m+b_{m-1}x^{m-1}+\cdots+b_1x+b_0,\quad b_m\ne0,
+\end{aligned}
+\]
+定义 \(f(x)\) 和 \(g(x)\) 的乘法为
+\[
+f(x)\cdot g(x)=c_{n+m}x^{n+m}+c_{n+m-1}x^{n+m-1}+\cdots+c_1x+c_0,
+\]
+其中
+\[
+\begin{aligned}
+&c_{n+m}=a_nb_m,\\
+&c_{n+m-1}=a_{n-1}b_m+a_nb_{m-1},\\
+&\cdots\cdots\cdots\cdots\\
+&c_k=\sum_{i+j=k}a_i b_j=a_kb_0+a_{k-1}b_1+\cdots+a_1b_{k-1}+a_0b_k,\\
+&\cdots\cdots\cdots\cdots\\
+&c_0=a_0b_0.
+\end{aligned}
+\]
+乘法适合下列法则：
+
+(i) \(f(x)g(x)=g(x)f(x)\)；
+
+(ii) \((f(x)g(x))h(x)=f(x)(g(x)h(x))\)；
+
+(iii) \((f(x)+g(x))h(x)=f(x)h(x)+g(x)h(x)\)；
+
+(iv) \(k(f(x)g(x))=(kf(x))g(x)=f(x)(kg(x))\)。
+
+\ItemHeading{3. 多项式的次数及其性质}
+设
+\[
+f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\quad a_n\ne0,
+\]
+则定义 \(f(x)\) 的次数为 \(n\)，记为 \(\deg f(x)=n\)。约定零多项式的次数为 \(-\infty\)。
+
+\ItemHeading{性质}
+(1) \(\deg f(x)g(x)=\deg f(x)+\deg g(x)\)；
+
+(2) \(\deg kf(x)=\deg f(x)\)（\(k\ne0\)）；
+
+(3) \(\deg(f(x)+g(x))\le\max\{\deg f(x),\deg g(x)\}\)。
+
+%% 来源：PDF 246 / 原印 236
+\subsection{整除}
+
+\ItemHeading{1. 定义}
+设 \(f(x),g(x)\) 是 \(\mathbb F\) 上的多项式，若存在 \(\mathbb F\) 上的多项式 \(h(x)\)，使得
+\[
+f(x)=g(x)h(x),
+\]
+则称 \(g(x)\) 是 \(f(x)\) 的因式，或称 \(g(x)\) 可整除 \(f(x)\)（也称 \(f(x)\) 可被 \(g(x)\) 整除），记为 \(g(x)\mid f(x)\)。
+
+\ItemHeading{2. 定理}
+设 \(f(x),g(x)\in\mathbb F[x]\)，\(g(x)\ne0\)，则必存在唯一的 \(q(x),r(x)\in\mathbb F[x]\)，使得
+\[
+f(x)=g(x)q(x)+r(x),
+\]
+且 \(\deg r(x)<\deg g(x)\)。
+
+\ItemHeading{3. 推论}
+设 \(f(x),g(x)\in\mathbb F[x]\)，\(g(x)\ne0\)，则 \(g(x)\mid f(x)\) 的充要条件是 \(r(x)=0\)。
+
+\subsection{最大公因式}
+\ItemHeading{1. 定义}
+设 \(f(x),g(x)\) 是 \(\mathbb F\) 上的多项式，\(d(x)\) 是 \(f(x),g(x)\) 的公因式，若对 \(f(x),g(x)\) 的任一公因式 \(h(x)\)，都有 \(h(x)\mid d(x)\)，则称 \(d(x)\) 为 \(f(x),g(x)\) 的最大公因式，记为 \(d(x)=(f(x),g(x))\)。
+
+特别地，若 \(d(x)=1\)，则称 \(f(x),g(x)\) 互素。
+
+\ItemHeading{2. 定理}
+设 \(f(x),g(x)\) 是 \(\mathbb F\) 上的多项式，\(d(x)\) 是它们的最大公因式，则必存在 \(\mathbb F\) 上的多项式 \(u(x),v(x)\)，使得 \(f(x)u(x)+g(x)v(x)=d(x)\)。
+
+\ItemHeading{3. 定理}
+设 \(f(x),g(x)\) 是 \(\mathbb F\) 上的多项式，则它们互素的充要条件是，存在 \(\mathbb F\) 上的多项式 \(u(x),v(x)\)，使得 \(f(x)u(x)+g(x)v(x)=1\)。
+
+%% 来源：PDF 247 / 原印 237
+\WhiteErrataSource{247}%
+\ItemHeading{4. 互素多项式的性质}
+(1) 若 \(f_1(x)\mid g(x)\)，\(f_2(x)\mid g(x)\)，且 \((f_1(x),f_2(x))=1\)，则 \(f_1(x)f_2(x)\mid g(x)\)。
+
+(2) 若 \((f(x),g(x))=1\)，且 \(f(x)\mid g(x)h(x)\)，则 \(f(x)\mid h(x)\)。
+
+(3) 若 \((f(x),g(x))=d(x)\)，\(f(x)=f_1(x)d(x)\)，\(g(x)=g_1(x)d(x)\)，则 \((f_1(x),g_1(x))=1\)。
+
+(4) 若 \((f(x),g(x))=d(x)\)，则 \((t(x)f(x),t(x)g(x))=t(x)d(x)\)。
+
+(5) 若 \((f_1(x),g(x))=1\)，\((f_2(x),g(x))=1\)，则 \((f_1(x)f_2(x),g(x))=1\)。
+
+\subsection{因式分解}
+\ItemHeading{1. 定义}
+设 \(f(x)\) 是数域 \(\mathbb F\) 上的非常数多项式，若 \(f(x)\) 可以分解为两个次数小于 \(f(x)\) 的 \(\mathbb F\) 上多项式之积，则称 \(f(x)\) 是 \(\mathbb F\) 上的可约多项式，否则称 \(f(x)\) 为 \(\mathbb F\) 上的不可约多项式。
+
+\ItemHeading{2. 定理}
+设 \(p(x)\) 是 \(\mathbb F\) 上的不可约多项式且 \(p(x)\mid f(x)g(x)\)，则或者 \(p(x)\mid f(x)\) 或者 \(p(x)\mid g(x)\)。
+
+\ItemHeading{3. 定理}
+设 \(f(x)\) 是数域 \(\mathbb F\) 上的多项式且次数大于等于 1，则
+
+(1) \(f(x)\) 可分解为 \(\mathbb F\) 上有限个不可约多项式之积；
+
+(2) 若
+\[
+f(x)=p_1(x)p_2(x)\cdots p_s(x)=q_1(x)q_2(x)\cdots q_t(x)
+\]
+是 \(f(x)\) 的两个不可约分解，则 \(s=t\) 且经过适当调换不可约因式的次序后，有
+\[
+p_i(x)=c_iq_i(x)\quad(1\le i\le s),
+\]
+其中 \(c_i\) 是 \(\mathbb F\) 中的非零常数。
+
+在多项式 \(f(x)\) 的不可约分解中，若要求每个不可约因式都是首一多项式，且相同的不可约因式合并在一起，则
+\[
+f(x)=cp_1(x)^{e_1}p_2(x)^{e_2}\cdots p_k(x)^{e_k},
+\]
+其中 \(c\) 是 \(\mathbb F\) 中的非零常数。上述分解式称为 \(f(x)\) 的标准分解。
+
+%% 来源：PDF 248 / 原印 238
+\ItemHeading{4. 定理}
+多项式 \(f(x)\) 没有重因式的充要条件是 \(f(x)\) 和它的形式导数 \(f'(x)\) 互素。
+
+\ItemHeading{5. 定理}
+设 \((f(x),f'(x))=d(x)\)，则 \(f(x)/d(x)\) 是一个没有重因式的多项式，且这个多项式的不可约因式和 \(f(x)\) 的不可约因式相同（不计重数）。
+
+\subsection{多项式函数}
+\ItemHeading{1. 定义}
+若 \(f(b)=0\)，则称 \(b\in\mathbb F\) 适合 \(\mathbb F\) 上的多项式 \(f(x)\)，也称 \(b\) 为多项式 \(f(x)\) 的零点或根。
+
+\ItemHeading{2. 余数定理}
+设 \(f(x)\in\mathbb F[x]\)，\(b\in\mathbb F\)，则存在 \(\mathbb F\) 上的多项式 \(g(x)\)，使得
+\[
+f(x)=(x-b)g(x)+f(b).
+\]
+特别地，\(b\) 是 \(f(x)\) 的根的充要条件是 \((x-b)\mid f(x)\)。
+
+\ItemHeading{3. 定理}
+设 \(f(x)\) 是数域 \(\mathbb F\) 上的 \(n\) 次多项式，则 \(f(x)\) 在 \(\mathbb F\) 中最多只有 \(n\) 个根。
+
+\subsection{复系数多项式}
+\ItemHeading{1. 代数基本定理}
+次数大于零的复数域上的一元多项式至少有一个复数根。
+
+\ItemHeading{2. 推论}
+复数域上的一元 \(n\)（\(n>0\)）次多项式恰有 \(n\) 个复数根（包括重根）。
+
+\ItemHeading{3. 推论}
+复数域上的一元 \(n\)（\(n>0\)）次多项式必可分解为一次因式的乘积。
+
+%% 来源：PDF 249 / 原印 239
+\ItemHeading{4. 推论}
+复数域上的不可约多项式都是一次多项式。
+
+\ItemHeading{5. Vieta 定理}
+若数域 \(\mathbb F\) 上的多项式 \(f(x)=x^n+p_1x^{n-1}+\cdots+p_{n-1}x+p_n\) 在 \(\mathbb F\) 中有 \(n\) 个根 \(x_1,x_2,\cdots,x_n\)，则
+\[
+\begin{aligned}
+&\sum_{i=1}^n x_i=x_1+x_2+\cdots+x_n=-p_1,\\
+&\sum_{i<j}x_i x_j=x_1x_2+\cdots+x_1x_n+x_2x_3+\cdots+x_{n-1}x_n=p_2,\\
+&\cdots\cdots\cdots\cdots\\
+&x_1x_2\cdots x_n=(-1)^n p_n.
+\end{aligned}
+\]
+
+\subsection{实系数多项式}
+\ItemHeading{1. 定理}
+设有实系数多项式
+\[
+f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,
+\]
+若虚数 \(a+bi\) 是 \(f(x)\) 的根，则其共轭虚数 \(a-bi\) 也是 \(f(x)\) 的根。
+
+\ItemHeading{2. 推论}
+实数域上的不可约多项式的次数不超过 2。因此实数域上的多项式可分解为有限个次数不超过 2 的实系数不可约多项式之积。
+
+\subsection{有理系数多项式}
+\ItemHeading{1. 定理}
+设有整系数多项式
+\[
+f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,
+\]
+%% 来源：PDF 250 / 原印 240
+则有理数 \(\dfrac pq\)（\(p,q\) 互素）是 \(f(x)\) 的根的必要条件是 \(p\mid a_0,\ q\mid a_n\)。
+
+\ItemHeading{2. 定理}
+若整系数多项式 \(f(x)\) 在有理数域上可约，则它在整数环上也可约，即可分解为两个次数较低的整系数多项式之积。
+
+\ItemHeading{3. Eisenstein 判别法}
+设有整系数多项式
+\[
+f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\quad a_n\ne0,\ n>0,
+\]
+若有素数 \(p\) 适合 \(p\mid a_i\)（\(0\le i\le n-1\)），但 \(p\) 不能整除 \(a_n\)，\(p^2\) 也不能整除 \(a_0\)，则 \(f(x)\) 在有理数域上不可约。
+
+\subsection{多元多项式}
+\ItemHeading{1. 定理}
+设 \(f(x_1,x_2,\cdots,x_n)\) 是数域 \(\mathbb F\) 上的 \(n\) 元非零多项式，则必存在 \(\mathbb F\) 上元素 \(a_1,\allowbreak a_2,\allowbreak\cdots,\allowbreak a_n\)，使得
+\[
+f(a_1,a_2,\cdots,a_n)\ne0.
+\]
+
+\ItemHeading{2. 定义}
+设 \(f(x_1,x_2,\cdots,x_n)\) 是数域 \(\mathbb F\) 上的 \(n\) 元多项式，若对任意的 \(1\le i<j\le n\)，均有
+\[
+f(x_1,\cdots,x_i,\cdots,x_j,\cdots,x_n)=f(x_1,\cdots,x_j,\cdots,x_i,\cdots,x_n),
+\]
+则称 \(f(x_1,x_2,\cdots,x_n)\) 是数域 \(\mathbb F\) 上的 \(n\) 元对称多项式。
+
+\ItemHeading{3. 定义}
+下列多项式称为 \(n\) 元初等对称多项式：
+%% 来源：PDF 251 / 原印 241
+\[
+\begin{aligned}
+\sigma_1&=x_1+x_2+\cdots+x_n=\sum_{i=1}^n x_i,\\
+\sigma_2&=x_1x_2+\cdots+x_1x_n+x_2x_3+\cdots+x_{n-1}x_n=\sum_{1\le i<j\le n} x_i x_j,\\
+&\qquad\cdots\cdots\cdots\cdots\\
+\sigma_n&=x_1x_2\cdots x_n.
+\end{aligned}
+\]
+
+\ItemHeading{4. 对称多项式基本定理}
+设 \(f(x_1,x_2,\cdots,x_n)\) 是数域 \(\mathbb F\) 上的 \(n\) 元对称多项式，则存在唯一的 \(\mathbb F\) 上的多项式 \(g(y_1,y_2,\cdots,y_n)\)，使得
+\[
+f(x_1,x_2,\cdots,x_n)=g(\sigma_1,\sigma_2,\cdots,\sigma_n).
+\]
+
+\ItemHeading{5. Newton 公式}
+令 \(s_k=x_1^k+x_2^k+\cdots+x_n^k\)，若 \(k<n\)，则
+\[
+s_k-s_{k-1}\sigma_1+s_{k-2}\sigma_2+\cdots+(-1)^{k-1}s_1\sigma_{k-1}+(-1)^k k\sigma_k=0;
+\]
+若 \(k\ge n\)，则
+\[
+s_k-s_{k-1}\sigma_1+s_{k-2}\sigma_2+\cdots+(-1)^n s_{k-n}\sigma_n=0.
+\]
+
+\subsection{结式与判别式}
+\ItemHeading{1. 定义}
+设
+\[
+\begin{aligned}
+f(x)&=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n,\\
+g(x)&=b_0x^m+b_1x^{m-1}+\cdots+b_{m-1}x+b_m,
+\end{aligned}
+\]
+%% 来源：PDF 252 / 原印 242
+定义下列 \(m+n\) 阶行列式：
+\[
+R(f,g)=\begin{vmatrix}
+a_0&a_1&a_2&\cdots&\cdots&a_n&0&\cdots&0\\
+0&a_0&a_1&\cdots&\cdots&a_{n-1}&a_n&\cdots&0\\
+0&0&a_0&\cdots&\cdots&a_{n-2}&a_{n-1}&\cdots&0\\
+\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+0&0&\cdots&0&a_0&\cdots&\cdots&\cdots&a_n\\
+b_0&b_1&b_2&\cdots&\cdots&\cdots&b_m&\cdots&0\\
+0&b_0&b_1&\cdots&\cdots&\cdots&b_{m-1}&b_m&\cdots\\
+\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots&\vdots\\
+0&\cdots&0&b_0&b_1&\cdots&\cdots&\cdots&b_m
+\end{vmatrix}
+\]
+为 \(f(x)\) 和 \(g(x)\) 的结式。
+
+\ItemHeading{2. 定理}
+多项式 \(f(x),g(x)\) 在复数域中有公共根的充要条件是它们的结式 \(R(f,g)=0\)。
+等价地，\(f(x),g(x)\) 互素的充要条件是它们的结式 \(R(f,g)\ne0\)。
+
+\ItemHeading{3. 结式的其他表达式}
+设
+\[
+\begin{aligned}
+f(x)&=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n,\\
+g(x)&=b_0x^m+b_1x^{m-1}+\cdots+b_{m-1}x+b_m,
+\end{aligned}
+\]
+又设 \(f(x)\) 的根为 \(x_1,x_2,\cdots,x_n\)，\(g(x)\) 的根为 \(y_1,y_2,\cdots,y_m\)，则
+\[
+R(f,g)=a_0^m\prod_{i=1}^n g(x_i)=a_0^m b_0^n\prod_{i=1}^n\prod_{j=1}^m(x_i-y_j).
+\]
+\ItemHeading{4. 定义}
+设有多项式 \(f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\)，定义 \(f(x)\) 的判别式为
+\[
+\Delta(f(x))=(-1)^{\frac12 n(n-1)}a_0^{-1}R(f,f').
+\]
+
+\ItemHeading{5. 判别式的其他表达式}
+设 \(f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\)，则 \(f(x)\) 的判别式为
+\[
+\Delta(f(x))=a_0^{2n-2}\prod_{1\le i<j\le n}(x_i-x_j)^2,
+\]
+%% 来源：PDF 253 / 原印 243（至 §5.2 前）
+其中 \(x_1,x_2,\cdots,x_n\) 是 \(f(x)\) 的根。
+
+\ItemHeading{6. 定理}
+多项式 \(f(x)\) 有重根的充要条件是其判别式等于零。

@@ -1,0 +1,187 @@
+% PDF 第 570 页，原印第 560 页。
+\section{实正规算子与实正规矩阵}
+
+欧氏空间上的正规算子或实正规矩阵的理论要比酉空间上的正规算子或复正规矩阵的理论复杂得多，其原因是实矩阵不一定有实特征值及实特征向量。通常可以有多种方法得到实正规矩阵的正交相似标准型理论。例如在 §\,9.9 中，我们已通过实数版本的 Schur 定理（\hyperref[ex:9.87]{例 9.87}）和正规矩阵的性质证明了其正交相似标准型理论，这是一个代数的证明。在教材 [1] 中，通过极小多项式诱导的空间直和分解以及极小多项式为二次多项式的实正规算子的研究给出了其正交相似标准型理论，这是一个几何的证明。事实上，我们还可以通过数学归纳法给出实正规矩阵正交相似标准型理论的直接证明，其中最关键的技巧就是\hyperref[ex:9.86]{例 9.86}，即当 \(\symbfit{A}\) 没有实特征值时，亦可构造它的二维不变子空间来运用归纳假设。
+
+\BookEntry{例 9.90}{ex:9.90-proof2}设 \(\symbfit{A}\) 是 \(n\) 阶实正规矩阵，求证：存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\symbfit{A}_1,\dots,\symbfit{A}_r,c_{2r+1},\dots,c_n\},
+\]
+其中 \(\symbfit{A}_i=\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}\ (1\le i\le r)\) 是二阶实矩阵，\(c_j\ (2r+1\le j\le n)\) 是实数。
+
+证法 2\enspace 对阶数 \(n\) 进行归纳。当 \(n=0\) 时表示归纳过程已经结束。当 \(n=1\) 时，结论显然成立。假设对小于 \(n\) 阶的实正规矩阵结论成立，现证 \(n\) 阶实正规矩阵 \(\symbfit{A}\) 的情形。将 \(\symbfit{A}\) 看成是 \(n\) 维实列向量空间 \(\mathbb R^n\)（取标准内积）上的线性变换，则 \(\symbfit{A}\) 是实正规算子且 \(\symbfit{A}'\) 是其伴随。下面分两种情况进行讨论。
+
+% PDF 第 571 页，原印第 561 页。
+首先，假设 \(\symbfit{A}\) 有实特征值 \(\lambda\)，取其单位特征向量 \(\symbfit{e}_n\)，则由\hyperref[ex:9.28]{例 9.28} 可知，\(\symbfit{e}_n\) 也是 \(\symbfit{A}'\) 属于特征值 \(\lambda\) 的特征向量。因此 \(L(\symbfit{e}_n)\) 是 \(\symbfit{A},\symbfit{A}'\) 的不变子空间，故由\hyperref[ex:9.26]{例 9.26} 可知，\(L(\symbfit{e}_n)^\perp\) 也是 \(\symbfit{A},\symbfit{A}'\) 的不变子空间，将 \(\symbfit{A},\symbfit{A}'\) 限制在 \(L(\symbfit{e}_n)^\perp\)，容易验证 \(\symbfit{A}\) 仍然是实正规算子。由归纳假设，存在 \(L(\symbfit{e}_n)^\perp\) 的标准正交基 \(\symbfit{e}_1,\dots,\symbfit{e}_{n-1}\)，使得线性变换 \(\symbfit{A}\) 在这组基下的表示矩阵是 \(n-1\) 阶的标准型，于是在标准正交基 \(\symbfit{e}_1,\dots,\symbfit{e}_{n-1},\symbfit{e}_n\) 下，线性变换 \(\symbfit{A}\) 的表示矩阵就是要求的标准型。
+
+其次，假设 \(\symbfit{A}\) 没有实特征值，并设虚数 \(a+b\mathrm i\) 是 \(\symbfit{A}\) 的特征值，\(\symbfit{u}+\symbfit{v}\mathrm i\) 是对应的特征向量，其中 \(\symbfit{u},\symbfit{v}\) 是实列向量，则由\hyperref[ex:9.86]{例 9.86} 可知，\((\symbfit{u},\symbfit{v})=0\) 且 \(\|\symbfit{u}\|=\|\symbfit{v}\|\)。令 \(\symbfit{e}_{n-1}=\dfrac{\symbfit{u}}{\|\symbfit{u}\|},\symbfit{e}_n=\dfrac{\symbfit{v}}{\|\symbfit{v}\|}\)，则由\hyperref[ex:9.86]{例 9.86} 的证明过程可得
+\begin{gather*}
+ \symbfit{A}\symbfit{e}_{n-1}=a\symbfit{e}_{n-1}-b\symbfit{e}_n,\quad \symbfit{A}\symbfit{e}_n=b\symbfit{e}_{n-1}+a\symbfit{e}_n,\\
+ \symbfit{A}'\symbfit{e}_{n-1}=a\symbfit{e}_{n-1}+b\symbfit{e}_n,\quad \symbfit{A}'\symbfit{e}_n=-b\symbfit{e}_{n-1}+a\symbfit{e}_n.
+\end{gather*}
+令 \(U=L(\symbfit{e}_{n-1},\symbfit{e}_n)\)，则上式表明 \(U\) 是 \(\symbfit{A},\symbfit{A}'\) 的不变子空间，故由\hyperref[ex:9.26]{例 9.26} 可知，\(U^\perp\) 也是 \(\symbfit{A},\symbfit{A}'\) 的不变子空间，将 \(\symbfit{A},\symbfit{A}'\) 限制在 \(U^\perp\)，容易验证 \(\symbfit{A}\) 仍然是实正规算子。由归纳假设，存在 \(U^\perp\) 的标准正交基 \(\symbfit{e}_1,\dots,\symbfit{e}_{n-2}\)，使得线性变换 \(\symbfit{A}\) 在这组基下的表示矩阵是 \(n-2\) 阶的标准型，又 \(\symbfit{A}\) 在 \(\symbfit{e}_{n-1},\symbfit{e}_n\) 下的表示矩阵为 \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\)，于是在标准正交基 \(\symbfit{e}_1,\dots,\symbfit{e}_{n-2},\symbfit{e}_{n-1},\symbfit{e}_n\) 下，线性变换 \(\symbfit{A}\) 的表示矩阵就是要求的标准型。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 实正规矩阵的正交相似标准型理论的上述证明其实是\hyperref[ex:9.86]{例 9.86} 和\hyperref[ex:9.87]{例 9.87} 证明的综合体，这一证明的特点是将代数方法和几何方法综合在一起，而不是把它们割裂开来。运用代数（矩阵）技巧，可以把实矩阵自然地看成复矩阵，从而得到复特征值和复特征向量，再将复特征向量分离出两个线性无关的实列向量，并由此构造出二维不变子空间；而运用几何（线性变换）技巧，则可以有效地处理不变子空间，并将问题化约到低维空间上，以此完成归纳过程。请读者仔细体会证明中的精妙之处。
+
+下面我们将给出欧氏空间中的线性变换是实正规算子的几个充要条件，并和复正规算子的情形进行一些比较。
+
+\BookEntry{例 9.103}{ex:9.103}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是对 \(V\) 中任意的向量 \(\symbfit{\alpha}\)，都有 \(\|\varphi(\symbfit{\alpha})\|=\|\varphi^*(\symbfit{\alpha})\|\)。
+
+证明\enspace \hyperref[ex:9.91]{例 9.91} 的证法 2 可以原封不动地搬到实正规算子的情形，而其证法 1 也可以适用于实正规算子的情形，只要采用实内积空间中内积表示为范数的如下表达式即可：
+\[
+ (\symbfit{u},\symbfit{v})=\frac14\|\symbfit{u}+\symbfit{v}\|^2-\frac14\|\symbfit{u}-\symbfit{v}\|^2.\quad\mdlgwhtsquare
+\]
+
+% PDF 第 572 页，原印第 562 页。
+因为实正规算子可能没有实特征值和实特征向量，所以需要将\hyperref[ex:9.104]{例 9.92} 和 \hyperref[ex:9.105]{9.94} 的实正规算子版本作一些调整才行。
+
+\BookEntry{例 9.104}{ex:9.104}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是对 \(V\) 中任意两个向量 \(\symbfit{\alpha},\symbfit{\beta}\)，若 \(\varphi(\symbfit{\alpha})=a\symbfit{\alpha}-b\symbfit{\beta}\) 且 \(\varphi(\symbfit{\beta})=b\symbfit{\alpha}+a\symbfit{\beta}\)（其中 \(a,b\) 是实数），则必有 \(\varphi^*(\symbfit{\alpha})=a\symbfit{\alpha}+b\symbfit{\beta}\) 且 \(\varphi^*(\symbfit{\beta})=-b\symbfit{\alpha}+a\symbfit{\beta}\)。
+
+证明\enspace 任取 \(V\) 的一组标准正交基，设 \(\varphi\) 在这组基下的表示矩阵为 \(\symbfit{A}\)，则 \(\varphi^*\) 在这组基下的表示矩阵为 \(\symbfit{A}'\)，再设 \(\symbfit{\alpha},\symbfit{\beta}\) 的坐标向量分别为 \(\symbfit{u},\symbfit{v}\)。
+
+先证必要性。若 \(\symbfit{u}=\symbfit{v}=\mathbf{0}\)，则结论显然成立，以下不妨设 \(\symbfit{u},\symbfit{v}\) 不全为零。若 \(b=0\)，则 \(\symbfit{A}\symbfit{u}=a\symbfit{u},\ \symbfit{A}\symbfit{v}=a\symbfit{v}\)，即 \(\symbfit{u},\symbfit{v}\) 是 \(\symbfit{A}\) 属于实特征值 \(a\) 的特征向量或零向量，从而由\hyperref[ex:9.28]{例 9.28} 可知，\(\symbfit{u},\symbfit{v}\) 也是 \(\symbfit{A}'\) 属于实特征值 \(a\) 的特征向量或零向量，结论得证。若 \(b\ne0\)，令 \(\symbfit{w}=\symbfit{u}+\symbfit{v}\mathrm i\)，则 \(\symbfit{w}\ne\mathbf{0}\) 且 \(\symbfit{A}\symbfit{w}=(a+b\mathrm i)\symbfit{w}\)，即 \(\symbfit{w}\) 是 \(\symbfit{A}\) 属于特征值 \(a+b\mathrm i\) 的特征向量，故由\hyperref[ex:9.28]{例 9.28} 可知，\(\symbfit{w}\) 也是 \(\symbfit{A}'\) 属于特征值 \(a-b\mathrm i\) 的特征向量，从而不难验证结论成立。
+
+再证充分性。与必要性完全类似的讨论可得，若 \(\symbfit{w}\) 是 \(\symbfit{A}\) 属于特征值 \(\lambda\) 的特征向量，则 \(\symbfit{w}\) 也是 \(\symbfit{A}'\) 属于特征值 \(\bar\lambda\) 的特征向量，故由\hyperref[ex:9.92]{例 9.92} 可知，\(\symbfit{A}\) 是复正规矩阵。又 \(\symbfit{A}\) 是实矩阵，故 \(\symbfit{A}\) 也是实正规矩阵，从而 \(\varphi\) 是实正规算子。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.105}{ex:9.105}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是 \(\varphi=\varphi_1+\varphi_2\)，其中 \(\varphi_1\) 是自伴随算子，\(\varphi_2\) 是斜对称算子，且 \(\varphi_1\varphi_2=\varphi_2\varphi_1\)。
+
+证明\enspace 先证充分性。由条件可得
+\[
+ \varphi\varphi^*=(\varphi_1+\varphi_2)(\varphi_1-\varphi_2)=\varphi_1^2-\varphi_2^2=\varphi^*\varphi.
+\]
+再证必要性。令 \(\varphi_1=\dfrac12(\varphi+\varphi^*)\)，\(\varphi_2=\dfrac12(\varphi-\varphi^*)\)，则容易验证 \(\varphi_1\) 是自伴随算子，\(\varphi_2\) 是斜对称算子，且 \(\varphi_1\varphi_2=\varphi_2\varphi_1\)。
+
+上面的构造用正交相似标准型来看更加清楚，设 \(\varphi\) 在一组标准正交基下的表示矩阵为正交相似标准型
+\[
+ \operatorname{diag}\left\{\begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\dots,
+ \begin{pmatrix}a_r&b_r\\-b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\},
+\]
+则实对角矩阵 \(\operatorname{diag}\{a_1,a_1,\dots,a_r,a_r,c_{2r+1},\dots,c_n\}\) 对应的自伴随算子即为 \(\varphi_1\)，实反对称矩阵 \(\operatorname{diag}\left\{\begin{pmatrix}0&b_1\\-b_1&0\end{pmatrix},\dots,\begin{pmatrix}0&b_r\\-b_r&0\end{pmatrix},0,\dots,0\right\}\) 对应的斜对称算子即为 \(\varphi_2\)，并且矩阵的乘法可交换性对应于线性算子的乘法可交换性。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+
+% PDF 第 573 页，原印第 563 页。
+\WhiteErrataSource{573}%
+\BookEntry{例 9.106}{ex:9.106}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是存在某个实系数多项式 \(g(x)\)，使得 \(\varphi^*=g(\varphi)\)。
+
+\leavevmode\phantomsection\label{ex:9.106-proof1}证法 1\enspace 先证充分性。若 \(\varphi^*=g(\varphi)\)，则 \(\varphi\varphi^*=\varphi^*\varphi\) 显然成立。再证必要性。设 \(\varphi\) 在 \(V\) 的某组标准正交基下的表示矩阵为正交相似标准型
+\[
+ \symbfit{A}=\operatorname{diag}\left\{\begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\dots,
+ \begin{pmatrix}a_r&b_r\\-b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\},
+\]
+其中 \(a_i,b_i,c_j\) 都是实数并且 \(b_i\ne0\)。在每个二阶块内交换两个基向量可将 \(b_i\) 改为 \(-b_i\)，故可先把所有 \(b_i\) 调整为正，再合并同型块。由线性变换与矩阵的一一对应，我们只要证明存在某个实系数多项式 \(g(x)\)，使得 \(\symbfit{A}'=g(\symbfit{A})\) 即可。由于分块对角矩阵主对角线上的分块调换次序是一个正交相似变换（这也等价于调换基向量的次序），故不妨将完全相同的分块放在一起，于是可假设 \(\symbfit{A}\) 已是如下形状：
+\[
+ \symbfit{A}=\operatorname{diag}\{\symbfit{B}_1,\dots,\symbfit{B}_s,\symbfit{B}_{s+1},\dots,\symbfit{B}_t\},
+\]
+其中 \(\symbfit{B}_i=\operatorname{diag}\left\{\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix},\dots,\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}\right\}\)，\(1\le i\le s\)；\(\symbfit{B}_j=\operatorname{diag}\{c_j,\dots,c_j\}\)，\(s+1\le j\le t\)。注意到 \(\symbfit{B}_i\) 适合多项式 \(g_i(x)=(x-a_i)^2+b_i^2\ (1\le i\le s)\)，\(\symbfit{B}_j\) 适合多项式 \(g_j(x)=x-c_j\ (s+1\le j\le t)\)，故 \(\{g_1(x),g_2(x),\dots,g_t(x)\}\) 是一组两两互素的多项式。令 \(f_i(x)=2a_i-x\ (1\le i\le s)\)，\(f_j(x)=x\ (s+1\le j\le t)\)，则容易验证 \(\symbfit{B}_i'=f_i(\symbfit{B}_i)\ (1\le i\le s)\)，\(\symbfit{B}_j'=f_j(\symbfit{B}_j)\ (s+1\le j\le t)\)，因此由\hyperref[ex:7.31]{例 7.31} 可知，存在实系数多项式 \(g(x)\)，使得 \(\symbfit{A}'=g(\symbfit{A})\)。
+
+证法 2\enspace 充分性同证法 1，下证必要性。设 \(\symbfit{A}\) 是 \(\varphi\) 在某组标准正交基下的表示矩阵，我们只要证明存在某个实系数多项式 \(g(x)\)，使得 \(\symbfit{A}'=g(\symbfit{A})\) 即可。由于 \(\symbfit{A}\) 是实正规矩阵，故可以自然地看成是复正规矩阵，由\hyperref[ex:9.95]{例 9.95} 可知，存在复系数多项式 \(f(x)\)，使得 \(\symbfit{A}'=f(\symbfit{A})\)。将 \(f(x)\) 各项系数的实部和虚部分开得到两个实系数多项式 \(g(x),h(x)\)，使得 \(f(x)=g(x)+\mathrm ih(x)\)，于是可得 \(\symbfit{A}'=g(\symbfit{A})+\mathrm ih(\symbfit{A})\)，从而只能是 \(\symbfit{A}'=g(\symbfit{A}),\ h(\symbfit{A})=\symbfit{O}\)，结论得证。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.107}{ex:9.107}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，求证：\(\varphi\) 是正规算子的充要条件是 \(\varphi=\omega\psi\)，其中 \(\omega\) 是正交算子，\(\psi\) 是半正定自伴随算子，且 \(\omega\psi=\psi\omega\)。
+
+证明\enspace 充分性的证明同\hyperref[ex:9.96]{例 9.96} 充分性的证明，下证必要性。设 \(\varphi\) 在 \(V\) 的某组标准正交基下的表示矩阵为正交相似标准型
+\[
+ \symbfit{A}=\operatorname{diag}\left\{\begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\dots,
+ \begin{pmatrix}a_r&b_r\\-b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\},
+\]
+% PDF 第 574 页，原印第 564 页。
+其中 \(a_i,b_i,c_j\) 都是实数并且 \(b_i\ne0\)。由线性变换与矩阵的一一对应，我们只要证明存在乘法可交换的正交矩阵 \(\symbfit{P}\) 和半正定实对称矩阵 \(\symbfit{S}\)，使得 \(\symbfit{A}=\symbfit{P}\symbfit{S}\) 即可。令 \(k_i=\sqrt{a_i^2+b_i^2},\ a_i=k_i\cos\theta_i,\ b_i=k_i\sin\theta_i,\ 1\le i\le r\)。若 \(c_j=0\)，则令 \(k_j=0,\ d_j=1\) 或 \(-1\)；若 \(c_j\ne0\)，则令 \(k_j=|c_j|,\ d_j=\dfrac{c_j}{|c_j|},\ 2r+1\le j\le n\)。令
+\begin{align*}
+ \symbfit{P}&=\operatorname{diag}\left\{\begin{pmatrix}\cos\theta_1&\sin\theta_1\\-\sin\theta_1&\cos\theta_1\end{pmatrix},\dots,
+ \begin{pmatrix}\cos\theta_r&\sin\theta_r\\-\sin\theta_r&\cos\theta_r\end{pmatrix},
+ d_{2r+1},\dots,d_n\right\},\\
+ \symbfit{S}&=\operatorname{diag}\{k_1,k_1,\dots,k_r,k_r,k_{2r+1},\dots,k_n\},
+\end{align*}
+则容易验证这就是所要求的分解。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.108}{ex:9.108}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的正规算子，其极小多项式为 \(g(x)=(x-a)^2+b^2\)，其中 \(b\ne0\)，求证：\(\varphi\) 是 \(V\) 上的自同构且 \(\varphi^*=(a^2+b^2)\varphi^{-1}\)。
+
+证明\enspace 只要证明 \(\varphi^*\varphi=(a^2+b^2)I_V\) 即可。设 \(\varphi\) 在 \(V\) 的某组标准正交基下的表示矩阵为正交相似标准型
+\[
+ \symbfit{A}=\operatorname{diag}\left\{\begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\dots,
+ \begin{pmatrix}a_r&b_r\\-b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\},
+\]
+其中 \(a_i,b_i,c_j\) 都是实数并且 \(b_i\ne0\)。因为 \(\varphi\) 的极小多项式为 \(g(x)=(x-a)^2+b^2\)，所以在上述分块矩阵中没有一阶的块，并且每个二阶块的参数满足 \(a_i=a\)，\(b_i=\pm b\)。在需要的块中交换两个基向量后，每个二阶块都等于 \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\)（也可以直接引用教材 [1] 中的定理 9.7.2 得到这一结论），从而 \(\varphi\) 在这组基下的表示矩阵为
+\[
+ \symbfit{A}=\operatorname{diag}\left\{\begin{pmatrix}a&b\\-b&a\end{pmatrix},\dots,
+ \begin{pmatrix}a&b\\-b&a\end{pmatrix}\right\},\quad r=\frac n2.
+\]
+因为 \(\symbfit{A}'\symbfit{A}=(a^2+b^2)\symbfit{I}_n\)，所以 \(\varphi^*\varphi=(a^2+b^2)I_V\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.109}{ex:9.109}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的正规算子，\(\psi\) 是 \(V\) 上某一线性算子，满足 \(\varphi\psi=\psi\varphi\)，求证：\(\varphi^*\psi=\psi\varphi^*\)。
+
+证法 1\enspace 我们引用一下教材 [1] 中证明实正规算子正交相似标准型的几何方法。设 \(g(x)\) 是 \(\varphi\) 的极小多项式，则 \(g(x)=g_1(x)g_2(x)\dots g_t(x)\) 在实数域上可以分解为互异的首一不可约多项式 \(g_i(x)\) 的乘积。令 \(V_i=\operatorname{Ker}g_i(\varphi)\)，则
+\[
+ V=V_1\perp V_2\perp\dots\perp V_t,
+\]
+% PDF 第 575 页，原印第 565 页。
+\(\varphi_i=\varphi|_{V_i}\) 是 \(V_i\) 上的正规算子且极小多项式为 \(g_i(x)\)。若 \(g_i(x)=(x-a_i)^2+b_i^2\)，则可在各二阶块内交换基向量以统一 \(b_i\) 的符号，故存在 \(V_i\) 的标准正交基，使得 \(\varphi_i\) 的表示矩阵为 \(\operatorname{diag}\left\{\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix},\dots,\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}\right\}\)；若 \(g_i(x)=x-c_i\)，则 \(\varphi_i=c_i I_{V_i}\)。具体的证明请参考教材 [1] §\,9.7。回到本题的证明，由于 \(\varphi\psi=\psi\varphi\)，故易证 \(V_i\) 也是 \(\psi\) 的不变子空间。令 \(\psi_i=\psi|_{V_i}\)，则有 \(\varphi_i\psi_i=\psi_i\varphi_i\)。若 \(g_i(x)=(x-a_i)^2+b_i^2\)，则 \(\varphi_i\) 满足\hyperref[ex:9.108]{例 9.108} 的条件，从而 \(\varphi_i^*=(a_i^2+b_i^2)\varphi_i^{-1}\)，于是由 \(\varphi_i^{-1}\psi_i=\psi_i\varphi_i^{-1}\) 即得 \(\varphi_i^*\psi_i=\psi_i\varphi_i^*\)；若 \(g_i(x)=x-c_i\)，则 \(\varphi_i=\varphi_i^*=c_i I_{V_i}\)，此时 \(\varphi_i^*\psi_i=\psi_i\varphi_i^*\) 显然成立。因为 \(\varphi^*\psi=\psi\varphi^*\) 在每一个 \(V_i\) 上都成立，所以在 \(V\) 上也成立。我们也可以平行地给出代数的证明，类似于\hyperref[ex:9.106-proof1]{例 9.106} 证法 1 中的讨论，可假设 \(\varphi\) 在某组标准正交基下的表示矩阵已是如下形状的标准型：
+\[
+ \symbfit{A}=\operatorname{diag}\{\symbfit{B}_1,\dots,\symbfit{B}_s,\symbfit{B}_{s+1},\dots,\symbfit{B}_t\},
+\]
+其中 \(\symbfit{B}_i=\operatorname{diag}\left\{\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix},\dots,\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}\right\}\)，\(1\le i\le s\)；\(\symbfit{B}_j=\operatorname{diag}\{c_j,\dots,c_j\}\)，\(s+1\le j\le t\)。设 \(\psi\) 在同一组基下的表示矩阵是 \(\symbfit{C}\)，则 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\)。因为 \(\symbfit{B}_i\) 的特征值互不相同，故由\hyperref[ex:6.90]{例 6.90} 可知，\(\symbfit{C}=\operatorname{diag}\{\symbfit{C}_1,\symbfit{C}_2,\dots,\symbfit{C}_t\}\)，从而 \(\symbfit{B}_i\symbfit{C}_i=\symbfit{C}_i\symbfit{B}_i\)。注意到 \(\symbfit{B}_i'=(a_i^2+b_i^2)\symbfit{B}_i^{-1}\ (1\le i\le s)\)，\(\symbfit{B}_j'=\symbfit{B}_j\ (s+1\le j\le t)\)，故可得 \(\symbfit{B}_i'\symbfit{C}_i=\symbfit{C}_i\symbfit{B}_i'\)，于是 \(\symbfit{A}'\symbfit{C}=\symbfit{C}\symbfit{A}'\)，从而 \(\varphi^*\psi=\psi\varphi^*\) 成立。
+
+证法 2\enspace 由\hyperref[ex:9.106]{例 9.106} 可知，存在实系数多项式 \(g(x)\)，使得 \(\varphi^*=g(\varphi)\)。因为 \(\varphi\) 与 \(\psi\) 乘法可交换，所以 \(\varphi^*\) 也与 \(\psi\) 乘法可交换。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.110}{ex:9.110}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的非零线性变换，求证：\(\varphi\) 保持向量的正交性不变的充要条件是存在正实数 \(k\)，使得 \(\varphi^*\varphi=kI_V\)。
+
+证法 1\enspace 先证充分性。若 \(\varphi^*\varphi=kI_V\)，则对任意正交的向量 \(\symbfit{u},\symbfit{v}\)，\((\varphi(\symbfit{u}),\varphi(\symbfit{v}))=(\varphi^*\varphi(\symbfit{u}),\symbfit{v})=k(\symbfit{u},\symbfit{v})=0\)，即 \(\varphi\) 保持向量的正交性不变。再证必要性。取 \(V\) 的一组标准正交基 \(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\)，因为 \(\varphi\) 保持向量的正交性不变，所以 \(\varphi(\symbfit{e}_1),\varphi(\symbfit{e}_2),\allowbreak\dots,\allowbreak\varphi(\symbfit{e}_n)\) 是一个两两正交的向量组。对任意的 \(i\ne j\)，\((\symbfit{e}_i+\symbfit{e}_j,\symbfit{e}_i-\symbfit{e}_j)=0\)，故 \((\varphi(\symbfit{e}_i)+\varphi(\symbfit{e}_j),\varphi(\symbfit{e}_i)-\varphi(\symbfit{e}_j))=0\)，从而 \((\varphi(\symbfit{e}_i),\varphi(\symbfit{e}_i))=(\varphi(\symbfit{e}_j),\varphi(\symbfit{e}_j))\)，于是 \((\varphi(\symbfit{e}_i),\varphi(\symbfit{e}_i))\) 是一个不依赖于 \(i\) 的常数，设之为 \(k\)。又因为 \(\varphi\) 是非零线性变换，故至少存在一个 \(i\)，使得 \(\varphi(\symbfit{e}_i)\ne\mathbf{0}\)，从而 \(k>0\)，于是 \(\|\varphi(\symbfit{e}_i)\|=\sqrt{k}\ (1\le i\le n)\)。考虑线性变换 \(\dfrac1{\sqrt k}\varphi\)，它将标准正交基 \(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\) 映为标准正交基 \(\dfrac1{\sqrt k}\varphi(\symbfit{e}_1),\dfrac1{\sqrt k}\varphi(\symbfit{e}_2),\dots,\dfrac1{\sqrt k}\varphi(\symbfit{e}_n)\)，故为正交变换，从而 \(\left(\dfrac1{\sqrt k}\varphi^*\right)\left(\dfrac1{\sqrt k}\varphi\right)=I_V\)，即 \(\varphi^*\varphi=kI_V\) 成立。
+
+% PDF 第 576 页，原印第 566 页。
+证法 2\enspace 充分性的证明同证法 1，下证必要性。设 \(S=\{\symbfit{v}\in V\mid\|\symbfit{v}\|=1\}\)，任取两个不正交的向量 \(\symbfit{u},\symbfit{v}\in S\)，由 Gram-Schmidt 正交化方法可知 \((\symbfit{v}-(\symbfit{v},\symbfit{u})\symbfit{u},\symbfit{u})=0\)，从而有 \((\varphi(\symbfit{v})-(\symbfit{v},\symbfit{u})\varphi(\symbfit{u}),\varphi(\symbfit{u}))=0\)，于是 \((\varphi(\symbfit{v}),\varphi(\symbfit{u}))=(\symbfit{v},\symbfit{u})(\varphi(\symbfit{u}),\varphi(\symbfit{u}))\)。同理可得 \((\varphi(\symbfit{u}),\varphi(\symbfit{v}))=(\symbfit{u},\symbfit{v})(\varphi(\symbfit{v}),\varphi(\symbfit{v}))\)，由于 \((\symbfit{u},\symbfit{v})\ne0\)，故 \((\varphi(\symbfit{u}),\varphi(\symbfit{u}))=(\varphi(\symbfit{v}),\varphi(\symbfit{v}))\)。对两个正交的向量 \(\symbfit{u},\symbfit{v}\in S\)，令 \(\symbfit{w}=\dfrac1{\sqrt2}(\symbfit{u}+\symbfit{v})\in S\)，则 \(\symbfit{w}\) 与 \(\symbfit{u},\symbfit{v}\) 中任意一个都不正交，从而由上面的讨论可知，\((\varphi(\symbfit{u}),\varphi(\symbfit{u}))=(\varphi(\symbfit{w}),\varphi(\symbfit{w}))=(\varphi(\symbfit{v}),\varphi(\symbfit{v}))\)，因此 \((\varphi(\symbfit{v}),\varphi(\symbfit{v}))\) 是 \(S\) 上的常值函数，记之为 \(k\)。因为 \(\varphi\) 是非零线性变换，故存在非零向量 \(\symbfit{v}\in V\)，使得 \(\varphi(\symbfit{v})\ne\mathbf{0}\)，从而 \(\varphi\left(\dfrac{\symbfit{v}}{\|\symbfit{v}\|}\right)=\dfrac{\varphi(\symbfit{v})}{\|\symbfit{v}\|}\ne\symbfit{O}\)，于是 \(k>0\)。因此对任一非零向量 \(\symbfit{v}\in V\)，有 \(\sqrt k=\left\|\varphi\left(\dfrac{\symbfit{v}}{\|\symbfit{v}\|}\right)\right\|=\dfrac{\|\varphi(\symbfit{v})\|}{\|\symbfit{v}\|}\)，从而 \(\left\|\dfrac1{\sqrt k}\varphi(\symbfit{v})\right\|=\|\symbfit{v}\|\)，这个等式对 \(\symbfit{v}=\mathbf{0}\) 也成立，这说明 \(\dfrac1{\sqrt k}\varphi\) 保持范数，从而是正交变换，于是 \(\left(\dfrac1{\sqrt k}\varphi^*\right)\left(\dfrac1{\sqrt k}\varphi\right)=I_V\)，即 \(\varphi^*\varphi=kI_V\) 成立。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+例 9.110 及其两种证法可以推广到酉空间的情形，相关细节留给读者自行完成。利用例 9.110 还能证明\hyperref[ex:9.111]{例 9.93} 的实正规算子版本。
+
+\BookEntry{例 9.111}{ex:9.111}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，\(g(x)\) 是 \(\varphi\) 的极小多项式，求证：\(\varphi\) 是正规算子的充要条件是对 \(g(x)\) 的任一不可约因式 \(g_i(x)\)，以下两个条件都成立：
+
+(1) \(V=\operatorname{Ker}g_i(\varphi)\perp\operatorname{Im}g_i(\varphi)\)；
+
+(2) 任取 \(\operatorname{Ker}g_i(\varphi)\) 中两个正交的向量 \(\symbfit{\alpha},\symbfit{\beta}\)，则 \(\varphi(\symbfit{\alpha})\) 与 \(\varphi(\symbfit{\beta})\) 也正交。
+
+证明\enspace 先证必要性。若 \(\varphi\) 是正规算子，则由教材 [1] 中的定理 9.7.1 可知，\(\varphi\) 的极小多项式 \(g(x)\) 无重因式，即 \(g(x)=g_1(x)g_2(x)\dots g_k(x)\)，其中 \(g_i(x)\) 是 \(g(x)\) 互异的首一不可约因式，并且
+\begin{equation}\label{eq:9.16}
+ V=\operatorname{Ker}g_1(\varphi)\perp\operatorname{Ker}g_2(\varphi)\perp\dots\perp\operatorname{Ker}g_k(\varphi).
+\end{equation}
+对任意的 \(i\ne j\)，由 \((g_i(x),g_j(x))=1\) 可知，存在实系数多项式 \(u(x),v(x)\)，使得 \(g_i(x)u(x)+g_j(x)v(x)=1\)，于是 \(g_i(\varphi)u(\varphi)+g_j(\varphi)v(\varphi)=I_V\)。任取 \(\symbfit{v}\in\operatorname{Ker}g_j(\varphi)\)，则有 \(\symbfit{v}=g_i(\varphi)u(\varphi)(\symbfit{v})+v(\varphi)g_j(\varphi)(\symbfit{v})=g_i(\varphi)u(\varphi)(\symbfit{v})\in\operatorname{Im}g_i(\varphi)\)，于是 \(\operatorname{Ker}g_j(\varphi)\subseteq\operatorname{Im}g_i(\varphi)\)。进一步，\(\sum_{j\ne i}\operatorname{Ker}g_j(\varphi)\subseteq\operatorname{Im}g_i(\varphi)\)。由线性映射维数公式以及 \eqref{eq:9.16} 式可得 \(\operatorname{Im}g_i(\varphi)=\sum_{j\ne i}\operatorname{Ker}g_j(\varphi)=\perp_{j\ne i}\operatorname{Ker}g_j(\varphi)\)，从而 \(V=\operatorname{Ker}g_i(\varphi)\perp\operatorname{Im}g_i(\varphi)\)，即条件 (1) 成立。令 \(\varphi_i\) 为 \(\varphi\) 在 \(\operatorname{Ker}g_i(\varphi)\) 上的限制，则 \(\varphi_i\) 仍为实正规算子且极小多项式为 \(g_i(x)\)。若 \(g_i(x)=x-c_i\)，则 \(\varphi_i=c_i I\) 为纯量变换，它显然保持向量的正交性不%
+% PDF 第 577 页，原印第 567 页。
+\WhiteErrataSource{577}%
+变。若 \(g_i(x)=(x-a_i)^2+b_i^2\)，其中 \(b_i\ne0\)，则由\hyperref[ex:9.108]{例 9.108} 可得 \(\varphi_i^*\varphi_i=(a_i^2+b_i^2)\symbfit{I}\)，再由\hyperref[ex:9.110]{例 9.110} 可知 \(\varphi_i\) 保持向量的正交性不变，即条件 (2) 也成立。
+
+再证充分性。设 \(\varphi\) 满足条件 (1) 和 (2)，其极小多项式
+\[g(x)=g_1(x)^{r_1}g_2(x)^{r_2}\dots g_k(x)^{r_k},\]
+其中 \(g_i(x)\) 是 \(g(x)\) 互异的首一不可约因式。若有 \(r_i>1\)，重编号使其成为 \(r_1>1\)。此时对任一 \(\symbfit{v}\in V\)，
+\[g_1(\varphi)^{r_1-1}g_2(\varphi)^{r_2}\dots g_k(\varphi)^{r_k}(\symbfit{v})\in\operatorname{Ker}g_1(\varphi)\cap\operatorname{Im}g_1(\varphi)=0,\]
+于是 \(\varphi\) 也适合多项式 \(g_1(x)^{r_1-1}g_2(x)^{r_2}\dots g_k(x)^{r_k}\)，这与 \(g(x)\) 是极小多项式相矛盾，因此 \(g(x)=g_1(x)g_2(x)\dots g_k(x)\)。由\hyperref[ex:7.87]{例 7.87} 可知，\(V=\operatorname{Ker}g_1(\varphi)\oplus\operatorname{Ker}g_2(\varphi)\oplus\dots\oplus\operatorname{Ker}g_k(\varphi)\)，由必要性中间完全类似的讨论可得 \(\operatorname{Im}g_i(\varphi)=\oplus_{j\ne i}\operatorname{Ker}g_j(\varphi)\)，再由条件 (1) 可知，对任意的 \(i\ne j\)，\(\operatorname{Ker}g_i(\varphi)\perp\operatorname{Ker}g_j(\varphi)\)，于是
+\[
+ V=\operatorname{Ker}g_1(\varphi)\perp\operatorname{Ker}g_2(\varphi)\perp\dots\perp\operatorname{Ker}g_k(\varphi).
+\]
+若 \(g_i(x)=x-c_i\)，则 \(\varphi_i=c_i\symbfit{I}\) 为纯量变换，于是存在 \(\operatorname{Ker}g_i(\varphi)\) 的一组标准正交基，使得 \(\varphi_i\) 的表示矩阵为纯量矩阵 \(c_i\symbfit{I}\)。若 \(g_i(x)=(x-a_i)^2+b_i^2\)，其中 \(b_i\ne0\)，则 \(\varphi_i\) 是非零线性变换且保持 \(\operatorname{Ker}g_i(\varphi)\) 中向量的正交性不变，故由\hyperref[ex:9.110]{例 9.110} 可知，存在正实数 \(k_i\)，使得 \(\varphi_i^*\varphi_i=k_i\symbfit{I}\)，故 \(\varphi_i^*=k_i\varphi_i^{-1}\)，于是 \(\varphi_i\) 是 \(\operatorname{Ker}g_i(\varphi)\) 上的正规算子，从而存在一组标准正交基，使得 \(\varphi_i\) 的表示矩阵为 \(\symbfit{A}_i=\operatorname{diag}\left\{\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix},\dots,\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}\right\}\)。将 \(\operatorname{Ker}g_i(\varphi)\) 的标准正交基拼成全空间 \(V\) 的一组标准正交基，则 \(\varphi\) 在这组基下的表示矩阵为
+\[
+ \symbfit{A}=\operatorname{diag}\left\{\begin{pmatrix}a_1&b_1\\-b_1&a_1\end{pmatrix},\dots,\begin{pmatrix}a_r&b_r\\-b_r&a_r\end{pmatrix},c_{2r+1},\dots,c_n\right\},
+\]
+这是一个实正规矩阵，从而 \(\varphi\) 是实正规算子。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.112}{ex:9.112}设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，求证：\(\varphi\) 是斜对称算子（即 \(\varphi^*=-\varphi\)）的充要条件是对任意的向量 \(\symbfit{v}\)，\(\varphi(\symbfit{v})\) 与 \(\symbfit{v}\) 都正交。
+
+证明\enspace 先证必要性。若 \(\varphi^*=-\varphi\)，则对任意的 \(\symbfit{v}\in V\)，\((\varphi(\symbfit{v}),\symbfit{v})=(\symbfit{v},\varphi^*(\symbfit{v}))=(\symbfit{v},-\varphi(\symbfit{v}))=-(\varphi(\symbfit{v}),\symbfit{v})\)，从而 \((\varphi(\symbfit{v}),\symbfit{v})=0\)。再证充分性。任取 \(\symbfit{u},\symbfit{v}\in V\)，则由条件可得
+\begin{align*}
+ 0=(\varphi(\symbfit{u}+\symbfit{v}),\symbfit{u}+\symbfit{v})
+ &= (\varphi(\symbfit{u}),\symbfit{u})+(\varphi(\symbfit{u}),\symbfit{v})+(\varphi(\symbfit{v}),\symbfit{u})+(\varphi(\symbfit{v}),\symbfit{v}),\\
+ &= (\varphi(\symbfit{u}),\symbfit{v})+(\varphi(\symbfit{v}),\symbfit{u}),
+\end{align*}
+从而 \((\varphi(\symbfit{u}),\symbfit{v})=-(\varphi(\symbfit{v}),\symbfit{u})=(\symbfit{u},-\varphi(\symbfit{v}))\) 对任意的 \(\symbfit{u},\symbfit{v}\in V\) 成立，再由伴随的唯一性即得 \(\varphi^*=-\varphi\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 例 9.112 对酉空间就不成立了，请读者自行思考其中的原因（参考\hyperref[ex:9.10]{例 9.10}）。
+
+% PDF 第 578 页，原印第 568 页。
+在前面我们已经看到不变子空间对研究正规算子的重要意义，接下去的\hyperref[ex:9.113]{例 9.113} 是关于正规算子不变子空间的最重要的结论，其中对实正规算子不变子空间的证明虽然比较复杂，但其方法在前面的例题中已使用过多次，相信读者是不会陌生的。
+
+\BookEntry{例 9.113}{ex:9.113}设 \(\varphi\) 是 \(n\) 维内积空间 \(V\) 上的正规算子，\(U\) 是 \(\varphi\) 的不变子空间。求证：\(U\) 也是 \(\varphi^*\) 的不变子空间，从而 \(\varphi\) 在 \(U\) 上的限制仍然是一个正规算子。
+
+证法 1\enspace 我们对欧氏空间和酉空间分别进行证明。先假设 \(V\) 是酉空间，我们对不变子空间 \(U\) 的维数 \(k\) 进行归纳。当 \(k=1\) 时，\(U\) 是一维子空间，可以由一个向量 \(\symbfit{u}\) 生成。显然 \(\symbfit{u}\) 是 \(\varphi\) 的特征向量，由\hyperref[ex:9.28]{例 9.28} 可知，\(\symbfit{u}\) 也是 \(\varphi^*\) 的特征向量，从而 \(U=L(\symbfit{u})\) 也是 \(\varphi^*\) 的不变子空间。假设对 \(k-1\) 维不变子空间结论成立，现设 \(U\) 是 \(k\) 维不变子空间。将 \(\varphi\) 限制在 \(U\) 上，设 \(\lambda\) 是 \(\varphi|_U\) 的特征值，\(\symbfit{u}\in U\) 是对应的特征向量。令 \(W=L(\symbfit{u})\)，则由\hyperref[ex:9.28]{例 9.28} 可知，\(W\) 既是 \(\varphi\) 的不变子空间，也是 \(\varphi^*\) 的不变子空间，再由\hyperref[ex:9.26]{例 9.26} 可知，\(W^\perp\) 也是 \(\varphi\) 和 \(\varphi^*\) 的不变子空间。令 \(W_0=U\cap W^\perp\)，则易证 \(U=W\perp W_0\) 且 \(W_0\) 是 \(\varphi\) 的 \(k-1\) 维不变子空间。由归纳假设，\(W_0\) 是 \(\varphi^*\) 的不变子空间，于是 \(U\) 也是 \(\varphi^*\) 的不变子空间。至此我们对酉空间证明了结论。
+
+再假设 \(V\) 是欧氏空间，我们也对 \(U\) 的维数 \(k\) 进行归纳。当 \(k=0\) 时表示归纳过程已经结束。当 \(k=1\) 时，类似于酉空间的情形同理可证明。假设对小于 \(k\) 维的不变子空间结论成立，现设 \(U\) 是 \(k\) 维不变子空间。取 \(U\) 和 \(U^\perp\) 的标准正交基组成 \(V\) 的基，\(\varphi\) 在此基下的表示矩阵为 \(\symbfit{N}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\)，\(\symbfit{N}\) 是正规矩阵。我们将 \(V\) 等同于 \(\mathbb R^n\)（取标准内积），\(U\) 等同于 \(\mathbb R^k\)（看成是 \(\mathbb R^n\) 的子空间，后 \(n-k\) 个分量全为零），将 \(\varphi\) 等同于 \(\symbfit{N}\)，\(\varphi|_U\) 等同于 \(\symbfit{A}\)。若 \(\symbfit{A}\) 有实特征值，则类似于酉空间的情形用归纳假设即得结论。以下假设 \(\symbfit{A}\) 没有实特征值，并设 \(a+b\mathrm i\) 是其虚特征值，\(\symbfit{u}+\symbfit{v}\mathrm i\) 是对应的特征向量，注意到它们也是 \(\symbfit{N}\) 的虚特征值和虚特征向量，故由\hyperref[ex:9.86]{例 9.86} 可知，\(W=L(\symbfit{u},\symbfit{v})\) 作为 \(U\) 的二维子空间，既是 \(\symbfit{N}\) 的不变子空间，也是 \(\symbfit{N}'\) 的不变子空间，再由\hyperref[ex:9.26]{例 9.26} 可知，\(W^\perp\) 也是 \(\symbfit{N}\) 和 \(\symbfit{N}'\) 的不变子空间。令 \(W_0=U\cap W^\perp\)，则易证 \(U=W\perp W_0\) 且 \(W_0\) 是 \(\symbfit{N}\) 的 \(k-2\) 维不变子空间。由归纳假设，\(W_0\) 是 \(\symbfit{N}'\) 的不变子空间，于是 \(U\) 也是 \(\symbfit{N}'\) 的不变子空间。至此我们对欧氏空间也证明了结论。
+
+证法 2\enspace 我们只对欧氏空间证明，酉空间的证明类似。取 \(U\) 和 \(U^\perp\) 的标准正交基组成 \(V\) 的基，\(\varphi\) 在此基下的表示矩阵为 \(\symbfit{N}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\)，\(\symbfit{N}\) 是正规矩阵，故由\hyperref[ex:9.89]{例 9.89} 可知 \(\symbfit{C}=\symbfit{O}\)。又 \(\varphi^*\) 的表示矩阵为 \(\symbfit{N}'\)，故 \(U\) 也是 \(\varphi^*\) 的不变子空间。
+
+特别地，可将 \(\varphi\) 和 \(\varphi^*\) 限制在 \(U\) 上，并且容易验证 \(\varphi^*|_U\) 仍是 \(\varphi|_U\) 的伴随，故由 \(\varphi|_U\varphi^*|_U=\varphi^*|_U\varphi|_U\) 可知 \(\varphi|_U\) 仍是正规算子。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+

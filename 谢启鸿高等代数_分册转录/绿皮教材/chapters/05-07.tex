@@ -1,0 +1,191 @@
+\section{实系数多项式和有理系数多项式}\label{sec:green:5.7}
+\SourcePage{255b}{239}
+我们已经知道，复数域上的不可约多项式都是一次的。实数域上的不可约多项式应该是什么样的呢？
+
+\BookEntry{定理 5.7.1}{thm:5.7.1} 设
+\[
+ f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
+\]
+是实系数多项式，若复数 $a+b\mathrm i$（$b\ne0$）是其根，则 $a-b\mathrm i$ 也是它的根。
+
+\SourcePage{256}{240}
+\BookProof 令 $z=a+b\mathrm i$，其共轭复数为 $\bar z=a-b\mathrm i$，则
+\begin{align*}
+ f(\bar z)&=a_n\bar z^n+a_{n-1}\bar z^{n-1}+\cdots+a_1\bar z+a_0\\
+ &=\overline{a_nz^n+a_{n-1}z^{n-1}+\cdots+a_1z+a_0}=0.
+\end{align*}
+由此即得结论。\quad\qedbook
+
+定理 5.7.1 表明，实系数多项式 $f(x)$ 的虚部不为零的复根必成对出现。
+
+\BookEntry{推论 5.7.1}{cor:5.7.1} 实数域上的不可约多项式为一次多项式或下列二次多项式：
+\[
+ ax^2+bx+c,\quad\text{其中 }b^2-4ac<0.
+\]
+\BookProof 一次多项式显然为不可约。当 $b^2-4ac<0$ 时，$ax^2+bx+c$ 没有实根，故不可约。反过来，判别式非负的实系数二次式有实根，因而可约。任一高于二次的实系数多项式 $f(x)$ 如有实根，则 $f(x)$ 可约；如有一复根 $a+b\mathrm i$（$b\ne0$），则 $a-b\mathrm i$ 也是它的根，从而
+\[
+ \bigl(x-(a+b\mathrm i)\bigr)\bigl(x-(a-b\mathrm i)\bigr)=x^2-2ax+(a^2+b^2)
+\]
+是 $f(x)$ 的因式，故 $f(x)$ 可约。\quad\qedbook
+
+\BookEntry{推论 5.7.2}{cor:5.7.2} 实数域上的非零多项式 $f(x)$ 可分解为非零常数与有限个首一次因式及首一不可约二次因式的乘积。
+
+接下去讨论有理系数多项式。我们首先证明一个整系数多项式有有理根的必要条件，然后研究有理系数多项式的因式分解。
+
+\BookEntry{定理 5.7.2}{thm:5.7.2} 设有 $n$ 次整系数多项式
+\begin{equation}\label{eq:5.7.1}
+ f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,
+\end{equation}
+则有理数 $\dfrac qp$ 是 $f(x)$ 的根的必要条件是 $p\mid a_n$，且在 $q\ne0$ 时有 $q\mid a_0$，其中 $p,q$ 是互素的整数，$p\ne0$。若 $q=0$，则根为零，此时 $a_0=0$。
+
+\BookProof $q=0$ 时，结论由代入零立即得到。以下设 $q\ne0$。将 $\dfrac qp$ 代入 \eqref{eq:5.7.1} 式得
+\[
+ a_n\left(\frac qp\right)^n+a_{n-1}\left(\frac qp\right)^{n-1}
+ +\cdots+a_1\left(\frac qp\right)+a_0=0,
+\]
+将上式两边乘以 $p^n$ 得
+\[
+ a_nq^n+a_{n-1}q^{n-1}p+\cdots+a_1qp^{n-1}+a_0p^n=0.
+\]
+\SourcePage{257}{241}
+显然必须有 $p\mid a_n$，$q\mid a_0$。\quad\qedbook
+
+定理 5.7.2 给出了整系数多项式有有理根的必要条件。由于任一有理系数方程均可化为同解的整系数方程（只需用系数的公分母乘以方程的两边即可），因此定理 5.7.2 也可用来判别一个有理系数多项式是否有有理根。
+
+\BookEntry{例 5.7.1}{ex:5.7.1} 证明下列多项式没有有理根：
+\[
+ f(x)=x^5-12x^3+36x+12.
+\]
+\BookProof $f(x)$ 如有有理根，只可能为 $\pm1$，$\pm2$，$\pm3$，$\pm4$，$\pm6$，$\pm12$。将上述这些数代入 $f(x)$ 均不为零，因此 $f(x)$ 无有理根。\quad\qedbook
+
+现在来讨论有理系数多项式的因式分解。首先我们要探讨一下有理系数多项式的可约性与整系数多项式可约性的关系。
+
+\BookEntry{定义 5.7.1}{def:5.7.1} 设多项式
+\[
+ f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
+\]
+是整系数多项式，若 $a_n,a_{n-1},\cdots,a_1,a_0$ 的最大公约数等于 $1$，则称 $f(x)$ 为本原多项式。
+
+\BookEntry{引理 5.7.1（Gauss 引理）}{lem:5.7.1} 两个本原多项式之积仍是本原多项式。
+
+\BookProof 设
+\begin{align*}
+ f(x)&=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\\
+ g(x)&=b_mx^m+b_{m-1}x^{m-1}+\cdots+b_1x+b_0
+\end{align*}
+是两个本原多项式。若
+\[
+ f(x)g(x)=c_{m+n}x^{m+n}+c_{m+n-1}x^{m+n-1}+\cdots+c_1x+c_0
+\]
+不是本原多项式，则 $c_0,c_1,\cdots,c_{m+n}$ 必有一个公共素因子 $p$。因为 $f(x)$ 是本原多项式，故 $p$ 不能整除 $f(x)$ 的所有系数，可设 $p\mid a_0$，$p\mid a_1$，$\cdots$，$p\mid a_{i-1}$，但 $p$ 不能整除 $a_i$。同理，可设 $p\mid b_0$，$p\mid b_1$，$\cdots$，$p\mid b_{j-1}$，但 $p$ 不能整除 $b_j$。注意到
+\[
+ c_{i+j}=\cdots+a_{i-2}b_{j+2}+a_{i-1}b_{j+1}+a_ib_j+a_{i+1}b_{j-1}+\cdots,
+\]
+$p$ 可整除 $c_{i+j}$，$p$ 也能整除右式除 $a_ib_j$ 以外的所有项。但 $p$ 不能整除 $a_i$ 和 $b_j$，故 $p$ 不能整除 $a_ib_j$，引出矛盾。\quad\qedbook
+
+\SourcePage{258}{242}
+\BookEntry{定理 5.7.3}{thm:5.7.3} 若整系数多项式 $f(x)$ 在有理数域上可约，则它必可分解为两个次数较低的整系数多项式之积。
+
+\BookProof 假设整系数多项式 $f(x)$ 可以分解为两个次数较低的有理系数多项式之积：
+\[
+ f(x)=g(x)h(x),
+\]
+$g(x)$ 的各项系数为有理数，必有一个公分母记为 $c$，于是 $g(x)=\frac1c(cg(x))$，其中 $cg(x)$ 为整系数多项式。若把 $cg(x)$ 中所有系数的最大公因数 $d$ 提出来，则 $g(x)=\frac dc(\frac cdg(x))$，$\frac cdg(x)$ 是一个本原多项式。这表明 $g(x)=ag_1(x)$，$a$ 为有理数，$g_1(x)$ 为本原多项式。同理，$h(x)=bh_1(x)$，其中 $b$ 为有理数，$h_1(x)$ 为本原多项式。于是我们得到
+\[
+ f(x)=g(x)h(x)=abg_1(x)h_1(x).
+\]
+由 Gauss 引理知，$g_1(x)h_1(x)$ 是本原多项式。若 $ab$ 不是一个整数，则 $abg_1(x)h_1(x)$ 将不是整系数多项式，这与 $f(x)$ 是整系数多项式相矛盾。因此 $ab$ 必须是整数，于是 $f(x)$ 可以分解为两个次数较小的整系数多项式之积。\quad\qedbook
+
+我们通常称一个整系数多项式 $f(x)$ 在整数环上可约，若它可以分解为两个次数较低的整系数多项式之积。定理 5.7.3 告诉我们，整系数多项式 $f(x)$ 若在整数环上不可约，则在有理数域上也不可约。如何判断一个整系数多项式不可约，我们有如下的 Eisenstein 判别法。
+
+\BookEntry{定理 5.7.4（Eisenstein 判别法）}{thm:5.7.4} 设多项式
+\[
+ f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0
+\]
+是整系数多项式，$a_n\ne0$，$n\geq1$，$p$ 是一个素数。若 $p\mid a_i$（$i=0,1,\cdots,n-1$），但 $p$ 不能整除 $a_n$ 且 $p^2$ 不能整除 $a_0$，则 $f(x)$ 在有理数域上不可约。
+
+\BookProof 只需证明 $f(x)$ 在整数环上不可约即可。设 $f(x)$ 可分解为两个次数较低的整系数多项式之积：
+\begin{multline*}
+ f(x)=(b_mx^m+b_{m-1}x^{m-1}+\cdots+b_0)\\
+ {}\times(c_tx^t+c_{t-1}x^{t-1}+\cdots+c_0),
+\end{multline*}
+其中 $m+t=n$。显然 $a_0=b_0c_0$，$a_n=b_mc_t$。由假设 $p\mid a_0$，故 $p\mid b_0$ 或 $p\mid c_0$。又 $p^2$ 不能整除 $a_0$，故 $p$ 不能同时整除 $b_0$ 及 $c_0$。不妨设 $p\mid b_0$ 但 $p$ 不能整除 $c_0$。又
+\SourcePage{259}{243}
+由假设，$p$ 不能整除 $a_n=b_mc_t$，故 $p$ 既不能整除 $b_m$ 又不能整除 $c_t$。因此不妨设 $p\mid b_0$，$p\mid b_1$，$\cdots$，$p\mid b_{j-1}$ 但 $p$ 不能整除 $b_j$，其中 $0<j\leq m<n$。而
+\[
+ a_j=b_jc_0+b_{j-1}c_1+\cdots+b_0c_j,
+\]
+其中超过 $c$ 所在多项式次数的系数 $c_i$ 取零。
+根据假设，$p\mid a_j$，又 $p$ 可整除上式右端除 $b_jc_0$ 外的其余项，而不能整除 $b_jc_0$ 这一项，引出矛盾。\quad\qedbook
+
+\BookEntry{例 5.7.2}{ex:5.7.2} 对任意的 $n\geq1$，$x^n-2$ 在有理数域上不可约。
+
+\BookProof 由于 $2$ 可整除 $x^n-2$ 中除首项以外的一切系数，又 $2^2=4$ 不能整除 $-2$。由 Eisenstein 判别法知 $x^n-2$ 不可约。\quad\qedbook
+
+这个例子表明，存在任意次的有理数域上的不可约多项式。
+
+\BookEntry{例 5.7.3}{ex:5.7.3} 若 $p$ 为素数，证明：
+\[
+ f(x)=x^{p-1}+x^{p-2}+\cdots+x+1
+\]
+在有理数域上不可约。
+
+\BookProof 作变量代换
+\[
+ x=y+1,
+\]
+得
+\begin{multline*}
+ f(x)=\frac{x^p-1}{x-1}=\frac{(y+1)^p-1}{y}\\
+ =y^{p-1}+\mathrm C_p^1y^{p-2}+\mathrm C_p^2y^{p-3}
+ +\cdots+\mathrm C_p^{p-1}.
+\end{multline*}
+注意 $p\mid\mathrm C_p^i$（$1\leq i\leq p-1$），$p$ 不能整除首项系数 $1$，$p^2$ 不能整除 $\mathrm C_p^{p-1}=p$，因此，上述关于 $y$ 的多项式在有理数域上不可约，从而 $f(x)$ 在有理数域上也不可约。\quad\qedbook
+
+\BookEntry{例 5.7.4}{ex:5.7.4} 证明：
+\[
+ f(x)=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}
+\]
+当 $n$ 是素数时在有理数域上不可约。
+
+\BookProof 将 $n!$ 乘以 $f(x)$，只需证明当 $n=p$ 为素数时，在整数环上不可约即可。而由 Eisenstein 判别法即知 $p!f(x)$ 不可约。\quad\qedbook
+
+\SourcePage{260}{244}
+\ExerciseHeading{5.7}
+\begin{enumerate}
+\item 证明：奇数次实系数多项式必有实数根。
+\item 设 $f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ 是实系数多项式，求证：
+
+（1）若 $a_i$（$0\leq i\leq n$）全是正数或全是负数，则 $f(x)$ 没有非负实根。
+
+（2）若 $(-1)^ia_i$（$0\leq i\leq n$）全是正数或全是负数，则 $f(x)$ 没有非正实根。
+
+（3）若 $a_n>0$ 且 $(-1)^{n-i}a_i>0$（$0\leq i\leq n-1$），则 $f(x)$ 没有非正实根；若 $a_n>0$ 且 $(-1)^{n-i}a_i\geq0$（$0\leq i\leq n-1$），则 $f(x)$ 没有负实根。
+\item 求证：方程 $x^8+5x^6+4x^4+2x^2+1=0$ 无实数根。
+\item 求下列多项式的有理根：
+
+（1）$x^3-6x^2+15x-14$；
+
+（2）$4x^4-7x^2-5x-1$；
+
+（3）$6x^4-25x^3+20x^2-25x+14$；
+
+（4）$x^5-x^4-\dfrac52 x^3+2x^2-\dfrac12 x-3$。
+\item 设 $f(x)$ 是首一整系数多项式，若 $f(0)$，$f(1)$ 都是奇数，求证：$f(x)$ 没有有理根。
+\item 证明下列多项式在有理数域上不可约：
+
+（1）$x^p+px+p$（$p$ 是素数）；
+
+（2）$x^6+x^3+1$；
+
+（3）$x^4-18x^3+12x^2-6x+2$。
+\item 设 $p_1,\cdots,p_m$ 是 $m$ 个互不相同的素数，求证：对任意的 $n\geq1$，下列多项式在有理数域上不可约：
+\[
+ f(x)=x^n-p_1\cdots p_m.
+\]
+\item 证明：$x^8+1$ 在有理数域上不可约。
+\item 写出一个次数最小的首一有理系数多项式，使它有下列根：
+\[
+ 1+\sqrt3,\quad 3+\sqrt2\mathrm i.
+\]
+\end{enumerate}

@@ -1,0 +1,248 @@
+%% PDF 083 / 原印 73（从 §2.5 标题起）
+\section{初等变换及其应用}
+本节主要介绍初等变换在相抵标准型和求逆阵这两方面的应用。
+
+\ItemHeading{1. 相抵标准型}
+任一矩阵经过初等变换可化为相抵标准型。下面的例题说明了相抵标准型的用处，即通常可先对相抵标准型证明矩阵问题的结论，然后再化归到一般矩阵的情形，这是矩阵理论中的常用方法。在 \S~3.8 中，我们会给出相抵标准型更多的应用。
+
+\BookEntry{例 2.28}{ex:2.28}求证：\(n\) 阶方阵 \(\symbfit{A}\) 是奇异阵的充要条件是存在不为零的同阶方阵 \(\symbfit{B}\)，使得 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)。
+
+\par\indent 证明\enspace 显然若 \(\symbfit{A}\) 可逆，则从 \(\symbfit{A}\symbfit{B}=\symbfit{O}\) 可得到 \(\symbfit{B}=\symbfit{O}\)，因此充分性成立。
+
+反之，若 \(\symbfit{A}\) 是奇异阵，则存在可逆阵 \(\symbfit{P},\symbfit{Q}\)，使得 \(\symbfit{P}\symbfit{A}\symbfit{Q}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，其中 \(r<n\)。令 \(\symbfit{C}=\begin{pmatrix}\symbfit{O}&\symbfit{O}\\\symbfit{O}&\symbfit{I}_{n-r}\end{pmatrix}\)，则 \(\symbfit{P}\symbfit{A}\symbfit{Q}\symbfit{C}=\symbfit{O}\)。又因为 \(\symbfit{P}\) 可逆，故 \(\symbfit{A}\symbfit{Q}\symbfit{C}=\symbfit{O}\)。只要令 \(\symbfit{B}=\symbfit{Q}\symbfit{C}\) 就得到了结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.29}{ex:2.29}求证：\(n\) 阶方阵 \(\symbfit{A}\) 是奇异阵的充要条件是存在 \(n\) 维非零列向量 \(\symbfit{x}\)，使得 \(\symbfit{A}\symbfit{x}=\symbfit{0}\)。
+
+%% PDF 084 / 原印 74
+\par\indent 证明\enspace 显然若 \(\symbfit{A}\) 可逆，则从 \(\symbfit{A}\symbfit{x}=\symbfit{0}\) 可得到 \(\symbfit{x}=\symbfit{0}\)，因此充分性成立。
+
+反之，若 \(\symbfit{A}\) 是奇异阵，则存在可逆阵 \(\symbfit{P},\symbfit{Q}\)，使 \(\symbfit{P}\symbfit{A}\symbfit{Q}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)，其中 \(r<n\)。令 \(\symbfit{y}=(0,\cdots,0,1)'\) 为 \(n\) 维列向量，则 \(\symbfit{P}\symbfit{A}\symbfit{Q}\symbfit{y}=\symbfit{0}\)。又因为 \(\symbfit{P}\) 可逆，故 \(\symbfit{A}\symbfit{Q}\symbfit{y}=\symbfit{0}\)。只要令 \(\symbfit{x}=\symbfit{Q}\symbfit{y}\) 就得到了结论。\(\mdlgwhtsquare\)
+
+例 2.29 可以用来判定矩阵是否非异，这个判定准则在有些时候特别有用。
+
+\BookEntry{例 2.30}{ex:2.30}设 \(\symbfit{A}\) 为 \(n\) 阶实反对称阵，证明：\(\symbfit{I}_n-\symbfit{A}\) 是非异阵。
+
+\par\indent 证明\enspace 用反证法证明。设 \(\symbfit{I}_n-\symbfit{A}\) 是奇异阵，则由\hyperref[ex:2.29]{例 2.29} 可知存在 \(n\) 维非零列向量 \(\symbfit{x}\)，使得 \((\symbfit{I}_n-\symbfit{A})\symbfit{x}=\symbfit{0}\)，即 \(\symbfit{A}\symbfit{x}=\symbfit{x}\)。事实上，通过\hyperref[ex:2.29]{例 2.29} 的证明还可以知道，因为 \(\symbfit{A}\) 是实矩阵，所以非异阵 \(\symbfit{P},\symbfit{Q}\) 可以取为实矩阵，从而 \(\symbfit{x}\) 也可取为非零实列向量。设 \(\symbfit{x}=(a_1,a_2,\cdots,a_n)'\)，其中 \(a_i\) 都是实数，则由 \(\symbfit{A}\) 的反对称性以及\hyperref[ex:2.5]{例 2.5} 可得
+\[
+0=\symbfit{x}'\symbfit{A}\symbfit{x}=\symbfit{x}'\symbfit{x}=a_1^2+a_2^2+\cdots+a_n^2,
+\]
+从而 \(a_1=a_2=\cdots=a_n=0\)，即 \(\symbfit{x}=\symbfit{0}\)，这与已知矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.31}{ex:2.31}设 \(\symbfit{A}\) 为 \(n\) 阶可逆阵，求证：只用第三类初等变换就可以将 \(\symbfit{A}\) 化为如下形状：
+\[
+\operatorname{diag}\{1,\cdots,1,|\symbfit{A}|\}.
+\]
+\par\indent 证明\enspace 假设 \(\symbfit{A}\) 的第 \((1,1)\) 元素等于零，因为 \(\symbfit{A}\) 可逆，故第一行必有元素不为零。用第三类初等变换将非零元素所在的列加到第一列，则得到的矩阵中第 \((1,1)\) 元素不为零。因此不妨设 \(\symbfit{A}\) 的第 \((1,1)\) 元素非零，于是可用第三类初等变换将 \(\symbfit{A}\) 的第一行及第一列其余元素都消为零。这就是说，\(\symbfit{A}\) 经过第三类初等变换可化为如下形状：
+\[
+\begin{pmatrix}a&\symbfit{O}\\\symbfit{O}&\symbfit{A}_1\end{pmatrix}.
+\]
+再对 \(\symbfit{A}_1\) 同样处理，不断做下去，可将 \(\symbfit{A}\) 化为对角阵。因此我们只要对对角阵证明结论即可。为简化讨论，我们先考虑二阶矩阵：
+\[
+\begin{pmatrix}a&0\\0&b\end{pmatrix}.
+\]
+将其第一行乘以 \((1-a)a^{-1}\) 加到第二行上，再将第二行加到第一行上得到：
+\[
+\begin{pmatrix}a&0\\0&b\end{pmatrix}\to
+\begin{pmatrix}a&0\\1-a&b\end{pmatrix}\to
+\begin{pmatrix}1&b\\1-a&b\end{pmatrix}.
+\]
+%% PDF 085 / 原印 75
+\WhiteErrataSource{85}%
+将其第一列乘以 \(-b\) 加到第二列上，再将第一行乘以 \(a-1\) 加到第二行上得到：
+\[
+\begin{pmatrix}1&b\\1-a&b\end{pmatrix}\to
+\begin{pmatrix}1&0\\1-a&ab\end{pmatrix}\to
+\begin{pmatrix}1&0\\0&ab\end{pmatrix}.
+\]
+显然上述方法对 \(n\) 阶对角阵也适用，而我们所用的初等变换始终是第三类初等变换。这就得到了结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.32}{ex:2.32}求证：任一 \(n\) 阶矩阵均可表示为形如 \(\symbfit{I}_n+a_{ij}\symbfit{E}_{ij}\) 这样的矩阵之积，其中 \(\symbfit{E}_{ij}\) 是 \(n\) 阶基础矩阵。
+
+\par\indent 证明\enspace 任意一个 \(n\) 阶矩阵都可表示为有限个初等阵和具有下列形状的对角阵 \(\symbfit{D}\) 之积：
+\[
+\symbfit{D}=\operatorname{diag}\{1,\cdots,1,0,\cdots,0\},
+\]
+故只要对初等阵和 \(\symbfit{D}\) 证明结论即可。对 \(\symbfit{D}\)，假设 \(\symbfit{D}\) 有 \(r\) 个 1，则
+\[
+\symbfit{D}=(\symbfit{I}_n-\symbfit{E}_{r+1,r+1})\cdots(\symbfit{I}_n-\symbfit{E}_{nn}).
+\]
+第三类初等阵已经是这种形状了。对第二类初等阵 \(\symbfit{P}_i(c)\)，显然我们有 \(\symbfit{P}_i(c)=\symbfit{I}_n+(c-1)\symbfit{E}_{ii}\)。对第一类初等阵 \(\symbfit{P}_{ij}\)，由\hyperref[ex:2.31]{例 2.31} 可知，只用第三类初等变换就可以将 \(\symbfit{P}_{ij}\) 化为 \(\symbfit{P}_n(-1)=\operatorname{diag}\{1,\cdots,1,-1\}\)，因此对第一类初等阵结论也成立。具体地，我们可以写出：
+\[
+\symbfit{P}_{ij}=(\symbfit{I}_n-\symbfit{E}_{ij})(\symbfit{I}_n+\symbfit{E}_{ji})(\symbfit{I}_n-2\symbfit{E}_{jj})(\symbfit{I}_n+\symbfit{E}_{ij}).\ \mdlgwhtsquare
+\]
+
+\ItemHeading{2. 求逆阵}
+初等变换可以用来求可逆阵的逆阵。这种方法不仅对数字矩阵有效，对文字矩阵也同样有效。下面是几个典型的例子，请读者细心领会其中的技巧。注意到\hyperref[ex:2.16]{例 2.16} 是\hyperref[ex:2.33]{例 2.33} 的特例，于是我们得到了\hyperref[ex:2.16]{例 2.16} 的第四种解法。
+
+\BookEntry{例 2.33}{ex:2.33}求下列 \(n\) 阶矩阵的逆阵，其中 \(a_i\ne0\,(1\le i\le n)\)：
+\[
+\symbfit{A}=\begin{pmatrix}
+1+a_1&1&1&\cdots&1\\
+1&1+a_2&1&\cdots&1\\
+1&1&1+a_3&\cdots&1\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&1+a_n
+\end{pmatrix}.
+\]
+%% PDF 086 / 原印 76
+\par\indent 解\enspace 对 \((\symbfit{A}\mathbin{\vdots}\symbfit{I}_n)\) 用初等变换法，将第 \(i\) 行乘以 \(a_i^{-1}\,(1\le i\le n)\)，有
+\[
+\left(\begin{array}{ccccc:ccccc}
+1+a_1&1&1&\cdots&1&1&0&0&\cdots&0\\
+1&1+a_2&1&\cdots&1&0&1&0&\cdots&0\\
+1&1&1+a_3&\cdots&1&0&0&1&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&1+a_n&0&0&0&\cdots&1
+\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{ccccc:ccccc}
+1+\frac{1}{a_1}&\frac{1}{a_1}&\frac{1}{a_1}&\cdots&\frac{1}{a_1}&\frac{1}{a_1}&0&0&\cdots&0\\
+\frac{1}{a_2}&1+\frac{1}{a_2}&\frac{1}{a_2}&\cdots&\frac{1}{a_2}&0&\frac{1}{a_2}&0&\cdots&0\\
+\frac{1}{a_3}&\frac{1}{a_3}&1+\frac{1}{a_3}&\cdots&\frac{1}{a_3}&0&0&\frac{1}{a_3}&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&&\vdots\\
+\frac{1}{a_n}&\frac{1}{a_n}&\frac{1}{a_n}&\cdots&1+\frac{1}{a_n}&0&0&0&\cdots&\frac{1}{a_n}
+\end{array}\right).
+\]
+令 \(s=1+\dfrac{1}{a_1}+\dfrac{1}{a_2}+\cdots+\dfrac{1}{a_n}\)。若 \(s=0\)，则列向量 \((1/a_1,\ldots,1/a_n)'\) 在 \(\symbfit{A}\) 的核中且非零，故 \(\symbfit{A}\) 无逆。以下设 \(s\ne0\)，将下面的行都加到第一行上，则上面的矩阵变为
+\[
+\left(\begin{array}{ccccc:ccccc}
+s&s&s&\cdots&s&\frac{1}{a_1}&\frac{1}{a_2}&\frac{1}{a_3}&\cdots&\frac{1}{a_n}\\
+\frac{1}{a_2}&1+\frac{1}{a_2}&\frac{1}{a_2}&\cdots&\frac{1}{a_2}&0&\frac{1}{a_2}&0&\cdots&0\\
+\frac{1}{a_3}&\frac{1}{a_3}&1+\frac{1}{a_3}&\cdots&\frac{1}{a_3}&0&0&\frac{1}{a_3}&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&&\vdots\\
+\frac{1}{a_n}&\frac{1}{a_n}&\frac{1}{a_n}&\cdots&1+\frac{1}{a_n}&0&0&0&\cdots&\frac{1}{a_n}
+\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{ccccc:ccccc}
+1&1&1&\cdots&1&\frac{1}{sa_1}&\frac{1}{sa_2}&\frac{1}{sa_3}&\cdots&\frac{1}{sa_n}\\
+\frac{1}{a_2}&1+\frac{1}{a_2}&\frac{1}{a_2}&\cdots&\frac{1}{a_2}&0&\frac{1}{a_2}&0&\cdots&0\\
+\frac{1}{a_3}&\frac{1}{a_3}&1+\frac{1}{a_3}&\cdots&\frac{1}{a_3}&0&0&\frac{1}{a_3}&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&&\vdots\\
+\frac{1}{a_n}&\frac{1}{a_n}&\frac{1}{a_n}&\cdots&1+\frac{1}{a_n}&0&0&0&\cdots&\frac{1}{a_n}
+\end{array}\right)\to
+\]
+%% PDF 087 / 原印 77
+\[
+\left(\begin{array}{ccccc:ccccc}
+1&1&1&\cdots&1&\frac{1}{sa_1}&\frac{1}{sa_2}&\frac{1}{sa_3}&\cdots&\frac{1}{sa_n}\\
+0&1&0&\cdots&0&-\frac{1}{sa_2a_1}&\frac{sa_2-1}{sa_2^2}&-\frac{1}{sa_2a_3}&\cdots&-\frac{1}{sa_2a_n}\\
+0&0&1&\cdots&0&-\frac{1}{sa_3a_1}&-\frac{1}{sa_3a_2}&\frac{sa_3-1}{sa_3^2}&\cdots&-\frac{1}{sa_3a_n}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&1&-\frac{1}{sa_na_1}&-\frac{1}{sa_na_2}&-\frac{1}{sa_na_3}&\cdots&\frac{sa_n-1}{sa_n^2}
+\end{array}\right).
+\]
+再消去第一行的后 \(n-1\) 个 1 就得到
+\[
+\symbfit{A}^{-1}=-\frac{1}{s}\begin{pmatrix}
+\frac{1-sa_1}{a_1^2}&\frac{1}{a_1a_2}&\frac{1}{a_1a_3}&\cdots&\frac{1}{a_1a_n}\\
+\frac{1}{a_2a_1}&\frac{1-sa_2}{a_2^2}&\frac{1}{a_2a_3}&\cdots&\frac{1}{a_2a_n}\\
+\frac{1}{a_3a_1}&\frac{1}{a_3a_2}&\frac{1-sa_3}{a_3^2}&\cdots&\frac{1}{a_3a_n}\\
+\vdots&\vdots&\vdots&&\vdots\\
+\frac{1}{a_na_1}&\frac{1}{a_na_2}&\frac{1}{a_na_3}&\cdots&\frac{1-sa_n}{a_n^2}
+\end{pmatrix}.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 2.34}{ex:2.34}求矩阵 \(\symbfit{A}\) 的逆阵：
+\[
+\symbfit{A}=\begin{pmatrix}
+1&2&3&\cdots&n-1&n\\
+n&1&2&\cdots&n-2&n-1\\
+n-1&n&1&\cdots&n-3&n-2\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+2&3&4&\cdots&n&1
+\end{pmatrix}.
+\]
+\par\indent 解\enspace 对 \((\symbfit{A}\mathbin{\vdots}\symbfit{I}_n)\) 用初等变换法，将所有行加到第一行上，再将第一行乘以 \(s^{-1}\)，其中 \(s=\dfrac12n(n+1)\)，得到
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&2&3&\cdots&n-1&n&1&0&0&\cdots&0&0\\
+n&1&2&\cdots&n-2&n-1&0&1&0&\cdots&0&0\\
+n-1&n&1&\cdots&n-3&n-2&0&0&1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+2&3&4&\cdots&n&1&0&0&0&\cdots&0&1
+\end{array}\right)\to
+\]
+
+%% PDF 088 / 原印 78
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&1&1&\cdots&1&1&\frac{1}{s}&\frac{1}{s}&\frac{1}{s}&\cdots&\frac{1}{s}&\frac{1}{s}\\
+n&1&2&\cdots&n-2&n-1&0&1&0&\cdots&0&0\\
+n-1&n&1&\cdots&n-3&n-2&0&0&1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+2&3&4&\cdots&n&1&0&0&0&\cdots&0&1
+\end{array}\right).
+\]
+从第二行起依次减去下一行，得到
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&1&1&\cdots&1&1&\frac{1}{s}&\frac{1}{s}&\frac{1}{s}&\cdots&\frac{1}{s}&\frac{1}{s}\\
+1&1-n&1&\cdots&1&1&0&1&-1&\cdots&0&0\\
+1&1&1-n&\cdots&1&1&0&0&1&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+2&3&4&\cdots&n&1&0&0&0&\cdots&0&1
+\end{array}\right).
+\]
+消去第一列除第一行外的所有元素后，得到
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&1&1&\cdots&1&1&\frac{1}{s}&\frac{1}{s}&\frac{1}{s}&\cdots&\frac{1}{s}&\frac{1}{s}\\
+0&-n&0&\cdots&0&0&-\frac{1}{s}&\frac{s-1}{s}&-\frac{s+1}{s}&\cdots&-\frac{1}{s}&-\frac{1}{s}\\
+0&0&-n&\cdots&0&0&-\frac{1}{s}&-\frac{1}{s}&\frac{s-1}{s}&\cdots&-\frac{1}{s}&-\frac{1}{s}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&1&2&\cdots&n-2&-1&-\frac{2}{s}&-\frac{2}{s}&-\frac{2}{s}&\cdots&-\frac{2}{s}&\frac{s-2}{s}
+\end{array}\right).
+\]
+从第二行到第 \(n-1\) 行分别乘以 \(-\dfrac{1}{n}\)，得到
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&1&1&\cdots&1&1&\frac{1}{s}&\frac{1}{s}&\frac{1}{s}&\cdots&\frac{1}{s}&\frac{1}{s}\\
+0&1&0&\cdots&0&0&\frac{1}{ns}&\frac{1-s}{ns}&\frac{s+1}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+0&0&1&\cdots&0&0&\frac{1}{ns}&\frac{1}{ns}&\frac{1-s}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&1&2&\cdots&n-2&-1&-\frac{2}{s}&-\frac{2}{s}&-\frac{2}{s}&\cdots&-\frac{2}{s}&\frac{s-2}{s}
+\end{array}\right).
+\]
+%% PDF 089 / 原印 79
+将第一行依次减去第二行，第三行，\(\cdots\cdots\)，第 \(n-1\) 行，得到
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&0&0&\cdots&0&1&\frac{2}{ns}&\frac{s+2}{ns}&\frac{2}{ns}&\cdots&\frac{2}{ns}&\frac{2-s}{ns}\\
+0&1&0&\cdots&0&0&\frac{1}{ns}&\frac{1-s}{ns}&\frac{s+1}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+0&0&1&\cdots&0&0&\frac{1}{ns}&\frac{1}{ns}&\frac{1-s}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&1&2&\cdots&n-2&-1&-\frac{2}{s}&-\frac{2}{s}&-\frac{2}{s}&\cdots&-\frac{2}{s}&\frac{s-2}{s}
+\end{array}\right).
+\]
+将第二行乘以 \(-1\) 加到最后一行，将第三行乘以 \(-2\) 加到最后一行，\(\cdots\cdots\)，将第 \(n-1\) 行乘以 \(2-n\) 加到最后一行，得到
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&0&0&\cdots&0&1&\frac{2}{ns}&\frac{s+2}{ns}&\frac{2}{ns}&\cdots&\frac{2}{ns}&\frac{2-s}{ns}\\
+0&1&0&\cdots&0&0&\frac{1}{ns}&\frac{1-s}{ns}&\frac{s+1}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+0&0&1&\cdots&0&0&\frac{1}{ns}&\frac{1}{ns}&\frac{1-s}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&0&-1&-\frac{s+1}{ns}&-\frac{1}{ns}&-\frac{1}{ns}&\cdots&-\frac{1}{ns}&\frac{s-1}{ns}
+\end{array}\right).
+\]
+将最后一行加到第一行，再将最后一行乘以 \(-1\)，得到
+\[
+\left(\begin{array}{cccccc:cccccc}
+1&0&0&\cdots&0&0&\frac{1-s}{ns}&\frac{1+s}{ns}&\frac{1}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+0&1&0&\cdots&0&0&\frac{1}{ns}&\frac{1-s}{ns}&\frac{s+1}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+0&0&1&\cdots&0&0&\frac{1}{ns}&\frac{1}{ns}&\frac{1-s}{ns}&\cdots&\frac{1}{ns}&\frac{1}{ns}\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&0&1&\frac{s+1}{ns}&\frac{1}{ns}&\frac{1}{ns}&\cdots&\frac{1}{ns}&\frac{1-s}{ns}
+\end{array}\right).
+\]
+因此
+\[
+\symbfit{A}^{-1}=\frac{1}{ns}\begin{pmatrix}
+1-s&1+s&1&\cdots&1&1\\
+1&1-s&1+s&\cdots&1&1\\
+1&1&1-s&\cdots&1&1\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+1+s&1&1&\cdots&1&1-s
+\end{pmatrix}.\ \mdlgwhtsquare
+\]

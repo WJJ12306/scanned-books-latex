@@ -1,0 +1,153 @@
+%% PDF 074 / 原印 64（从 §2.3 标题起）
+\section{矩阵的运算}
+矩阵的运算包括加减法、数乘、乘法、转置和共轭等。对于方阵，还有幂、多项式、伴随和求逆等运算。我们将在 \S~2.4 讨论求逆，在 \S~2.6 讨论伴随。首先来看一个矩阵乘法的简单例子。
+
+\BookEntry{例 2.7}{ex:2.7}若 \(\symbfit{A},\symbfit{B}\) 都是由非负实数组成的矩阵且 \(\symbfit{A}\symbfit{B}\) 有一行等于零，求证：或者 \(\symbfit{A}\) 有一行为零，或者 \(\symbfit{B}\) 有一行为零。
+
+\par\indent 证明\enspace 设 \(\symbfit{A}=(a_{ij})_{m\times n},\ \symbfit{B}=(b_{ij})_{n\times s}\)。假设 \(\symbfit{C}=\symbfit{A}\symbfit{B},\ \symbfit{C}=(c_{ij})_{m\times s}\) 的第 \(i\) 行为零，则对任意的 \(j\)，\(c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}=0\)。已知 \(a_{ij}\ge0,\ b_{ij}\ge0\)。若
+%% PDF 075 / 原印 65
+\(\symbfit{A}\) 的第 \(i\) 行元素不全为零，不妨设 \(a_{ik}\ne0\)，而 \(a_{il}=0,\ l=1,\cdots,k-1\)，则 \(b_{kj}=0\) 对一切 \(j\) 成立，这就是说 \(\symbfit{B}\) 的第 \(k\) 行为零。\(\mdlgwhtsquare\)
+
+上（下）三角阵是指主对角线下（上）方所有元素全为零的方阵，它们在矩阵理论中发挥了重要的作用。
+
+\BookEntry{例 2.8}{ex:2.8}求证：上（下）三角阵的加减、数乘、乘积（幂）、多项式、伴随和求逆仍然是上（下）三角阵，并且所得上（下）三角阵的主对角元是原上（下）三角阵对应主对角元的加减、数乘、乘积（幂）、多项式、伴随和求逆。
+
+\par\indent 证明\enspace 只证上三角阵的情形，下三角阵的情形完全类似。上三角阵的加减、数乘、乘积（幂）以及多项式结论的证明比较简单，留给读者完成。下面来证明伴随和求逆的结论。设 \(\symbfit{A}=(a_{ij})\) 为 \(n\) 阶上三角阵，即满足 \(a_{ij}=0\,(\forall\,i>j)\)。取定 \(i\le j\)，设 \(a_{ij}\) 的余子式 \(M_{ij}=|b_{kl}|\)，代数余子式 \(A_{ij}=(-1)^{i+j}M_{ij}\)，则有
+\[
+b_{kl}=\left\{\begin{array}{lll}
+a_{kl},&\text{当 }k\le i-1\text{ 且 }l\le j-1\text{ 时；}&\cdots(1)\\
+a_{k,l+1},&\text{当 }k\le i-1\text{ 且 }l\ge j\text{ 时；}&\cdots(2)\\
+a_{k+1,l},&\text{当 }k\ge i\text{ 且 }l\le j-1\text{ 时；}&\cdots(3)\\
+a_{k+1,l+1},&\text{当 }k\ge i\text{ 且 }l\ge j\text{ 时。}&\cdots(4)
+\end{array}\right.
+\]
+若 \(k>l\)，则在情况 (1,3,4) 中有 \(b_{kl}=0\)，并且情况 (2) 不可能发生，因为此时有 \(i>k>l\ge j\)，这与 \(i\le j\) 矛盾。因此，\(A_{ij}\) 是一个上三角行列式。进一步，若 \(i<j\)，则在情况 (3) 中，在闭区间 \([i,j-1]\) 里一定可取到 \(k=l\)，此时 \(b_{kk}=a_{k+1,k}=0\)，即 \(A_{ij}\) 的主对角元中至少有一个为零，从而 \(A_{ij}=0\,(\forall\,i<j)\) 成立。若 \(i=j\)，则由情况 (1,4) 可知，\(b_{kk}\,(1\le k\le n-1)\) 可取到 \(a_{11},\cdots,a_{i-1,i-1},a_{i+1,i+1},\cdots,a_{nn}\)，由此可知 \(A_{ii}=a_{11}\cdots\widehat{a_{ii}}\cdots a_{nn}\)，这个数称为 \(a_{ii}\) 的伴随，这就完成了 \(\symbfit{A}^*\) 结论的证明。由于 \(\symbfit{A}^{-1}=\dfrac{1}{|\symbfit{A}|}\symbfit{A}^*\)，故 \(\symbfit{A}^{-1}\) 也是上三角阵，其主对角元为 \(\dfrac{1}{|\symbfit{A}|}A_{ii}=a_{ii}^{-1}\)，结论得证。\(\mdlgwhtsquare\)
+
+下面的例子也可用矩阵的迹来证明，我们将在 \S~2.7 中进行讨论。
+
+\BookEntry{例 2.9}{ex:2.9}求证：
+\par (1) \(m\times n\) 实矩阵 \(\symbfit{A}\) 适合条件 \(\symbfit{A}\symbfit{A}'=\symbfit{O}\) 的充要条件是 \(\symbfit{A}=\symbfit{O}\)；
+\par (2) \(m\times n\) 复矩阵 \(\symbfit{A}\) 适合条件 \(\symbfit{A}\overline{\symbfit{A}}'=\symbfit{O}\) 的充要条件是 \(\symbfit{A}=\symbfit{O}\)。
+
+\par\indent 证明\enspace (1) 设 \(\symbfit{A}=(a_{ij})_{m\times n}\)，则 \(\symbfit{A}\symbfit{A}'\) 的第 \((i,i)\) 元素等于零，即
+\[
+a_{i1}^2+a_{i2}^2+\cdots+a_{in}^2=0.
+\]
+因为 \(a_{ij}\) 都是实数，必有 \(a_{ij}=0\)。
+\par (2) 同理可证明。\(\mdlgwhtsquare\)
+
+%% PDF 076 / 原印 66
+\WhiteErrataSource{76}%
+\BookEntry{例 2.10}{ex:2.10}求证：任一 \(n\) 阶方阵均可表示为一个对称阵与一个反对称阵之和。
+
+\par\indent 证明\enspace 设 \(\symbfit{A}\) 是 \(n\) 阶方阵，则 \(\symbfit{A}+\symbfit{A}'\) 是对称阵，\(\symbfit{A}-\symbfit{A}'\) 是反对称阵，并且
+\[
+\symbfit{A}=\frac12(\symbfit{A}+\symbfit{A}')+\frac12(\symbfit{A}-\symbfit{A}').\ \mdlgwhtsquare
+\]
+\par\indent 注\enspace \hyperref[ex:2.10]{上例}中的 \(\dfrac12(\symbfit{A}+\symbfit{A}')\) 称为 \(\symbfit{A}\) 的对称化，\(\dfrac12(\symbfit{A}-\symbfit{A}')\) 称为 \(\symbfit{A}\) 的反对称化。上述分解使得我们可以利用对称阵和反对称阵的众多性质去研究方阵的性质。
+
+\BookEntry{例 2.11}{ex:2.11}求证：和所有 \(n\) 阶矩阵乘法可交换的矩阵必是纯量阵 \(k\symbfit{I}_n\)。
+
+\par\indent 证明\enspace 设 \(\symbfit{A}=(a_{ij})\) 和所有 \(n\) 阶矩阵乘法可交换。
+\par\indent 证法 1\enspace 设 \(\symbfit{E}_{ij}\,(1\le i,j\le n)\) 为基础矩阵，则 \(\symbfit{E}_{ij}\symbfit{A}=\symbfit{A}\symbfit{E}_{ij}\)。注意到 \(\symbfit{E}_{ij}\symbfit{A}\) 是将 \(\symbfit{A}\) 的第 \(j\) 行变为第 \(i\) 行而其他行都是零的 \(n\) 阶矩阵，\(\symbfit{A}\symbfit{E}_{ij}\) 是将 \(\symbfit{A}\) 的第 \(i\) 列变为第 \(j\) 列而其他列都是零的 \(n\) 阶矩阵，它们相等导致 \(a_{ji}=0\,(i\ne j),\ a_{ii}=a_{jj}\)，因此 \(\symbfit{A}\) 是纯量阵。
+\par\indent 证法 2\enspace 设 \(\symbfit{D}=\operatorname{diag}\{1,2,\cdots,n\}\) 为对角阵，则由 \(\symbfit{A}\symbfit{D}=\symbfit{D}\symbfit{A}\) 可得 \(\symbfit{A}=\allowbreak\operatorname{diag}\{a_{11},\allowbreak a_{22},\cdots,a_{nn}\}\) 也为对角阵。设 \(\symbfit{P}_{ij}\,(1\le i\ne j\le n)\) 为第一类初等阵，则由 \(\symbfit{A}\symbfit{P}_{ij}=\symbfit{P}_{ij}\symbfit{A}\) 可得 \(a_{ii}=a_{jj}\,(1\le i\ne j\le n)\)，于是 \(\symbfit{A}\) 为纯量阵。
+\par\indent 证法 3\enspace 考虑 \(\symbfit{A}\) 与第二类初等阵 \(\symbfit{P}_i(c)\,(c\ne1,\,1\le i\le n)\) 以及与第一类初等阵 \(\symbfit{P}_{ij}\,(1\le i\ne j\le n)\) 的乘法交换性，马上可得 \(\symbfit{A}\) 为纯量阵。\(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 由证法 1 可知：和所有奇异阵乘法可交换的矩阵必是纯量阵；由证法 2 可知：和所有非异阵乘法可交换的矩阵必是纯量阵；由证法 3 可知：和所有初等阵乘法可交换的矩阵必是纯量阵；在证法 3 中取 \(c=-1\)，则可知：和所有正交阵乘法可交换的矩阵必是纯量阵。
+
+\BookEntry{例 2.12}{ex:2.12}计算下列矩阵的 \(k\) 次幂，其中 \(k\) 为正整数：
+\[
+\text{(1) }\symbfit{A}=\begin{pmatrix}a&1&0\\0&a&1\\0&0&a\end{pmatrix};
+\qquad
+\text{(2) }\symbfit{A}=\begin{pmatrix}1&2&4\\2&4&8\\3&6&12\end{pmatrix}.
+\]
+\par\indent 解\enspace (1) 设 \(\symbfit{J}=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\)，则 \(\symbfit{A}=a\symbfit{I}_3+\symbfit{J}\)。注意到 \(a\symbfit{I}_3\) 和 \(\symbfit{J}\) 乘法可交换，并%
+%% PDF 077 / 原印 67
+且 \(\symbfit{J}^3=\symbfit{O}\)。当 \(k=1\) 时，\(\symbfit{A}^k=\symbfit{A}\)。当 \(k\ge2\) 时，可用二项式定理来求 \(\symbfit{A}\) 的 \(k\) 次幂：
+\[
+\begin{aligned}
+\symbfit{A}^k&=(a\symbfit{I}_3+\symbfit{J})^k=(a\symbfit{I}_3)^k+C_k^1(a\symbfit{I}_3)^{k-1}\symbfit{J}+C_k^2(a\symbfit{I}_3)^{k-2}\symbfit{J}^2\\
+&=a^k\symbfit{I}_3+C_k^1a^{k-1}\symbfit{J}+C_k^2a^{k-2}\symbfit{J}^2
+=\begin{pmatrix}a^k&C_k^1a^{k-1}&C_k^2a^{k-2}\\
+0&a^k&C_k^1a^{k-1}\\0&0&a^k\end{pmatrix}.
+\end{aligned}
+\]
+\par (2) 注意到 \(\symbfit{A}\) 的列向量成比例，故可设 \(\symbfit{\alpha}=(1,2,3),\ \symbfit{\beta}=(1,2,4)\)，则 \(\symbfit{A}=\symbfit{\alpha}'\symbfit{\beta}\)。由矩阵乘法的结合律并注意到 \(\symbfit{\beta}\symbfit{\alpha}'=17\)，可得
+\[
+\begin{aligned}
+\symbfit{A}^k&=(\symbfit{\alpha}'\symbfit{\beta})(\symbfit{\alpha}'\symbfit{\beta})\cdots(\symbfit{\alpha}'\symbfit{\beta})
+=\symbfit{\alpha}'(\symbfit{\beta}\symbfit{\alpha}')\cdots(\symbfit{\beta}\symbfit{\alpha}')\symbfit{\beta}\\
+&=(\symbfit{\beta}\symbfit{\alpha}')^{k-1}\symbfit{\alpha}'\symbfit{\beta}=17^{k-1}\symbfit{A}\\
+&=\begin{pmatrix}
+17^{k-1}&2\cdot17^{k-1}&4\cdot17^{k-1}\\
+2\cdot17^{k-1}&4\cdot17^{k-1}&8\cdot17^{k-1}\\
+3\cdot17^{k-1}&6\cdot17^{k-1}&12\cdot17^{k-1}
+\end{pmatrix}.\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 2.13}{ex:2.13}设 \(\symbfit{A}\) 是二阶矩阵，若存在 \(n>2\)，使得 \(\symbfit{A}^n=\symbfit{O}\)，求证：\(\symbfit{A}^2=\symbfit{O}\)。
+
+\par\indent 证明\enspace 由 \(\symbfit{A}^n=\symbfit{O}\) 可得 \(0=|\symbfit{A}^n|=|\symbfit{A}|^n\)，从而 \(|\symbfit{A}|=0\)。因为 \(\symbfit{A}\) 是二阶矩阵，由 \(|\symbfit{A}|=0\) 容易验证 \(\symbfit{A}\) 的两个列向量成比例，于是存在二维行向量 \(\symbfit{\alpha},\symbfit{\beta}\)，使得 \(\symbfit{A}=\symbfit{\alpha}'\symbfit{\beta}\)。注意到 \(\symbfit{\beta}\symbfit{\alpha}'\) 是一个数，由矩阵乘法的结合律可得
+\[
+\begin{aligned}
+\symbfit{O}&=\symbfit{A}^n=(\symbfit{\alpha}'\symbfit{\beta})(\symbfit{\alpha}'\symbfit{\beta})\cdots(\symbfit{\alpha}'\symbfit{\beta})
+=\symbfit{\alpha}'(\symbfit{\beta}\symbfit{\alpha}')\cdots(\symbfit{\beta}\symbfit{\alpha}')\symbfit{\beta}\\
+&=(\symbfit{\beta}\symbfit{\alpha}')^{n-1}\symbfit{\alpha}'\symbfit{\beta}=(\symbfit{\beta}\symbfit{\alpha}')^{n-1}\symbfit{A}.
+\end{aligned}
+\]
+因此或者 \(\symbfit{\beta}\symbfit{\alpha}'=0\)，或者 \(\symbfit{A}=\symbfit{O}\)，但无论哪种情况，我们最后都有
+\[
+\symbfit{A}^2=(\symbfit{\alpha}'\symbfit{\beta})(\symbfit{\alpha}'\symbfit{\beta})=\symbfit{\alpha}'(\symbfit{\beta}\symbfit{\alpha}')\symbfit{\beta}
+=(\symbfit{\beta}\symbfit{\alpha}')\symbfit{A}=\symbfit{O}.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 2.14}{ex:2.14}下列形状的矩阵称为循环矩阵：
+\[
+\begin{pmatrix}
+a_1&a_2&a_3&\cdots&a_n\\
+a_n&a_1&a_2&\cdots&a_{n-1}\\
+a_{n-1}&a_n&a_1&\cdots&a_{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1
+\end{pmatrix}.
+\]
+求证：同阶循环矩阵之积仍是循环矩阵。
+
+%% PDF 078 / 原印 68
+\WhiteErrataSource{78}%
+\par\indent 证明\enspace 设基础循环矩阵
+\[
+\symbfit{J}=\begin{pmatrix}\symbfit{O}&\symbfit{I}_{n-1}\\1&\symbfit{O}\end{pmatrix},
+\]
+则由\hyperref[ex:2.1]{例 2.1} 可知，上述循环矩阵 \(\symbfit{A}\) 可表示为基础循环矩阵 \(\symbfit{J}\) 的多项式：
+\[
+\symbfit{A}=a_1\symbfit{I}_n+a_2\symbfit{J}+a_3\symbfit{J}^2+\cdots+a_n\symbfit{J}^{n-1}.
+\]
+反之，若一个矩阵能表示为基础循环矩阵 \(\symbfit{J}\) 的上述多项式形状，则它必是循环矩阵。两个循环矩阵之积可写为 \(\symbfit{J}\) 的两个多项式之积，注意到 \(\symbfit{J}^n=\symbfit{I}_n\)，由此即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.15}{ex:2.15}设 \(n\) 阶方阵 \(\symbfit{A}\) 的每一行元素之和等于常数 \(c\)，求证：
+\par (1) 对任意的正整数 \(k\)，\(\symbfit{A}^k\) 的每一行元素之和等于 \(c^k\)；
+\par (2) 若 \(\symbfit{A}\) 为可逆阵，则 \(c\ne0\) 并且 \(\symbfit{A}^{-1}\) 的每一行元素之和等于 \(c^{-1}\)。
+
+\par\indent 证明\enspace 设 \(\symbfit{\alpha}=(1,1,\cdots,1)'\)，则由矩阵乘法可知，\(\symbfit{A}\) 的每一行元素之和等于 \(c\) 当且仅当 \(\symbfit{A}\symbfit{\alpha}=c\cdot\symbfit{\alpha}\) 成立。
+\par (1) 由 \(\symbfit{A}\symbfit{\alpha}=c\cdot\symbfit{\alpha}\) 不断递推可得 \(\symbfit{A}^k\symbfit{\alpha}=c^k\cdot\symbfit{\alpha}\)，故结论成立。
+\par (2) 若 \(c=0\)，则由 \(\symbfit{A}\) 可逆以及 \(\symbfit{A}\symbfit{\alpha}=\symbfit{0}\) 可得 \(\symbfit{\alpha}=\symbfit{0}\)，矛盾。在 \(\symbfit{A}\symbfit{\alpha}=c\cdot\symbfit{\alpha}\) 的两边同时左乘 \(c^{-1}\symbfit{A}^{-1}\)，可得 \(\symbfit{A}^{-1}\symbfit{\alpha}=c^{-1}\cdot\symbfit{\alpha}\)，由此即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.16}{ex:2.16}若 \(n=1\)，下列矩阵为零矩阵，无逆。设 \(n\ge2\)，求下列 \(n\) 阶矩阵的逆矩阵：
+\[
+\symbfit{A}=\begin{pmatrix}
+0&1&1&\cdots&1\\
+1&0&1&\cdots&1\\
+1&1&0&\cdots&1\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&0
+\end{pmatrix}.
+\]
+\par\indent 解\enspace 我们用两种方法来求解，第一种是利用矩阵乘法的结合律，比如\hyperref[ex:2.12]{例 2.12} (2) 和\hyperref[ex:2.13]{例 2.13}，第二种是利用基础循环矩阵的多项式来表示循环矩阵，比如\hyperref[ex:2.14]{例 2.14}。
+\par\indent 解法 1\enspace 设 \(\symbfit{\alpha}=(1,1,\cdots,1)'\)，则 \(\symbfit{A}=-\symbfit{I}_n+\symbfit{\alpha}\symbfit{\alpha}'\)。设 \(\symbfit{B}=c\symbfit{I}_n+d\symbfit{\alpha}\symbfit{\alpha}'\)，则通过简单的计算可知 \(\symbfit{A}\symbfit{B}=-c\symbfit{I}_n+(c+(n-1)d)\symbfit{\alpha}\symbfit{\alpha}'\)。令 \(c=-1,\ c+(n-1)d=0\)，则 \(d=\dfrac{1}{n-1}\)，于是 \(\symbfit{A}\symbfit{B}=\symbfit{I}_n\)，从而 \(\symbfit{A}^{-1}=\symbfit{B}=-\symbfit{I}_n+\dfrac{1}{n-1}\symbfit{\alpha}\symbfit{\alpha}'\)。
+\par\indent 解法 2\enspace 设 \(\symbfit{J}\) 为基础循环矩阵，则 \(\symbfit{A}=\symbfit{J}+\symbfit{J}^2+\cdots+\symbfit{J}^{n-1}\)。设 \(\symbfit{B}=c\symbfit{I}_n+\symbfit{J}+\symbfit{J}^2+\cdots+\symbfit{J}^{n-1}\)，其中 \(c\) 为待定系数，则通过简单的计算可得
+\[
+\symbfit{A}\symbfit{B}=(n-1)\symbfit{I}_n+(c+n-2)(\symbfit{J}+\symbfit{J}^2+\cdots+\symbfit{J}^{n-1}).
+\]
+只要令 \(c=2-n\)，则 \(\symbfit{A}\symbfit{B}=(n-1)\symbfit{I}_n\)，于是 \(\symbfit{A}^{-1}=\dfrac{1}{n-1}\symbfit{B}\)。\(\mdlgwhtsquare\)

@@ -1,0 +1,79 @@
+\section{多项式函数}\label{sec:green:5.5}
+\SourcePage{247b}{231}
+我们在定义数域 $\mathbb K$ 上的多项式 $f(x)$ 时，未定元 $x$ 被看成是一个形式元，多项式 $f(x)$ 是一个形式多项式。若
+\[
+ f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,
+\]
+对 $\mathbb K$ 中任一元 $b$，定义
+\[
+ f(b)=a_nb^n+a_{n-1}b^{n-1}+\cdots+a_1b+a_0,
+\]
+\SourcePage{248}{232}
+则称 $f(b)$ 为 $f(x)$ 在点 $b$ 的值。这样多项式 $f(x)$ 又可看成是数域 $\mathbb K$ 上的函数，这个函数称为多项式函数。一个很自然的问题是：多项式函数与多项式是否是一回事？也就是说，若两个多项式 $f(x)$ 与 $g(x)$ 在 $\mathbb K$ 上取值相同，那么是否必有 $f(x)=g(x)$，即它们对应的各次项的系数相同？我们将在下面给予肯定的回答。
+
+\BookEntry{定义 5.5.1}{def:5.5.1} 设 $f(x)\in\mathbb K[x]$，$b\in\mathbb K$，若 $f(b)=0$，则称 $b$ 是 $f(x)$ 的一个根或零点。
+
+\BookEntry{定理 5.5.1（余数定理）}{thm:5.5.1} 设 $f(x)\in\mathbb K[x]$，$b\in\mathbb K$，则存在 $g(x)\in\mathbb K[x]$，使
+\[
+ f(x)=(x-b)g(x)+f(b).
+\]
+特别，$b$ 是 $f(x)$ 的根当且仅当 $(x-b)\mid f(x)$。
+
+\BookProof 由带余除法知
+\begin{equation}\label{eq:5.5.1}
+ f(x)=(x-b)g(x)+r(x),
+\end{equation}
+其中 $\deg r(x)<1$，因此 $r(x)$ 为常数多项式。在 \eqref{eq:5.5.1} 式中用 $b$ 代替 $x$，即得 $r(x)=f(b)$。\quad\qedbook
+
+由定理 5.5.1，我们可以仿照标准因式分解中重因式的概念来给出多项式重根的定义。
+
+\BookEntry{定义 5.5.2}{def:5.5.2} 设 $f(x)\in\mathbb K[x]$，$b\in\mathbb K$，若存在正整数 $k$，使 $(x-b)^k\mid f(x)$，但 $(x-b)^{k+1}$ 不能整除 $f(x)$，则称 $b$ 是 $f(x)$ 的一个 $k$ 重根。若 $k=1$，则称 $b$ 为单根。
+
+\BookEntry{引理 5.5.1}{lem:5.5.1} 设 $f(x)$ 是数域 $\mathbb K$ 上的不可约多项式且 $\deg f(x)\geq2$，则 $f(x)$ 在 $\mathbb K$ 中没有根。
+
+\BookProof 用反证法，设 $b\in\mathbb K$ 是 $f(x)$ 的根，由定理 5.5.1 知 $(x-b)\mid f(x)$，即 $f(x)=(x-b)g(x)$ 可分解为两个低次多项式之积，这与 $f(x)$ 不可约矛盾。\quad\qedbook
+
+如果把 $k$ 重根看成 $f(x)$ 有 $k$ 个根，则有下列结论。
+
+\BookEntry{定理 5.5.2}{thm:5.5.2} 若 $f(x)$ 是数域 $\mathbb K$ 上的 $n$ 次多项式，则 $f(x)$ 在 $\mathbb K$ 中最多只有 $n$ 个根。
+
+\BookProof 将 $f(x)$ 作标准因式分解，则由引理 5.5.1 知 $f(x)$ 在 $\mathbb K$ 中根的个数等于该分解式中一次因式的个数，它不会超过 $n$。\quad\qedbook
+
+\SourcePage{249}{233}
+\BookEntry{推论 5.5.1}{cor:5.5.1} 设 $f(x)$ 与 $g(x)$ 是 $\mathbb K$ 上的次数不超过 $n$ 的两个多项式，若存在 $\mathbb K$ 上 $n+1$ 个不同的数 $b_1,\allowbreak{}b_2,\allowbreak{}\cdots,b_{n+1}$，使
+\[
+ f(b_i)=g(b_i),\quad i=1,2,\cdots,n+1,
+\]
+则 $f(x)=g(x)$。
+
+\BookProof 作 $h(x)=f(x)-g(x)$，显然 $h(x)$ 次数不超过 $n$。但它有 $n+1$ 个不同的根，因此只可能 $h(x)=0$，即 $f(x)=g(x)$。\quad\qedbook
+
+推论 5.5.1 肯定地回答了我们一开始提出的问题，即若两个多项式 $f(x),g(x)$ 在数域 $\mathbb K$ 上的值相同，则 $f(x)=g(x)$。但是读者必须注意，这是因为任一数域都有无限个元素之故。对一般的域（读者将在抽象代数教程中遇到）来说，上述结论是不一定成立的，即存在两个不同的多项式，它们在某一有限域上的值处处相同。
+
+\ExerciseHeading{5.5}
+\begin{enumerate}
+\item 用余数定理证明：
+
+（1）$x(x+1)(2x+1)\mid((x+1)^{2n}-x^{2n}-2x-1)$；
+
+（2）$(x^4+x^3+x^2+x+1)\mid(x^5+x^{11}+x^{17}+x^{23}+x^{29})$。
+\item 证明：数域 $\mathbb K$ 上任意一个不可约多项式在复数域 $\mathbb C$ 中无重根。
+\item 求证：$a$ 是多项式 $f(x)$ 的 $k$ 重根的充分必要条件是
+\[
+ f(a)=f'(a)=\cdots=f^{(k-1)}(a)=0,\quad f^{(k)}(a)\ne0.
+\]
+\item 设 $\deg f(x)=n\geq1$，若 $f'(x)\mid f(x)$，证明：$f(x)$ 有 $n$ 重根。
+\item 设 $f(x)$ 是数域 $\mathbb K$ 上的多项式，若对 $\mathbb K$ 中某个非零常数 $a$，有 $f(x+a)=f(x)$，求证：$f(x)$ 必是常数多项式。
+\item 证明下列 Lagrange 插值定理：设 $a_1,\allowbreak{}a_2,\allowbreak{}\cdots,a_n$ 是 $\mathbb K$ 中 $n$ 个不同的数，$b_1,\allowbreak{}b_2,\allowbreak{}\cdots,b_n$ 是 $\mathbb K$ 中任意 $n$ 个数，则存在唯一的 $\mathbb K$ 上的多项式 $f(x)$，$\deg f(x)\leq n-1$，且
+\[
+ f(a_i)=b_i,\quad i=1,2,\cdots,n.
+\]
+试求出这个多项式。
+\item 设 $f(x)$ 是一个 $n$ 次多项式，若当 $k=0,1,\cdots,n$ 时有 $f(k)=\frac{k}{k+1}$，求 $f(n+1)$。
+\item 设
+\[
+ (x^4+x^3+x^2+x+1)\mid
+ \bigl(x^3f_1(x^5)+x^2f_2(x^5)+xf_3(x^5)+f_4(x^5)\bigr),
+\]
+这里 $f_i(x)$（$i=1,2,3,4$）都是实系数多项式，求证：$f_i(1)=0$（$i=1,2,3,4$）。
+\end{enumerate}

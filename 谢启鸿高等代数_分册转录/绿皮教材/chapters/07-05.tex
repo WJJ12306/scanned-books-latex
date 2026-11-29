@@ -1,0 +1,104 @@
+\section{初等因子}\label{sec:green:7.5}
+\SourcePage{331-75}{315}
+利用矩阵的不变因子，我们可以求一个矩阵的有理标准型。有理标准型对任何数域 $\mathbb K$ 都可以求出来，它有着诸多用途。但是有理标准型也有一些缺点，主要是它有时不够“简单”，即有时每个 Frobenius 块太大，用起来不太方便。有理标准型中 Frobenius 块太大的原因是不变因子 $d_i(\lambda)$ 的次数可能比较高。如果我们用因式分解的方法分解每个 $d_i(\lambda)$，这就有可能造出更“细”的标准型来。为此，我们先引进初等因子的概念。
+
+设 $d_1(\lambda),d_2(\lambda),\cdots,d_k(\lambda)$ 是数域 $\mathbb K$ 上矩阵 $A$ 的非常数不变因子，在 $\mathbb K$ 上把 $d_i(\lambda)$ 分解成不可约因式之积：
+\begin{equation}\label{eq:7.5.1}
+ \begin{aligned}
+ d_1(\lambda)&=p_1(\lambda)^{e_{11}}p_2(\lambda)^{e_{12}}\cdots p_t(\lambda)^{e_{1t}},\\
+ d_2(\lambda)&=p_1(\lambda)^{e_{21}}p_2(\lambda)^{e_{22}}\cdots p_t(\lambda)^{e_{2t}},\\
+ &\qquad\cdots\cdots\\
+ d_k(\lambda)&=p_1(\lambda)^{e_{k1}}p_2(\lambda)^{e_{k2}}\cdots p_t(\lambda)^{e_{kt}},
+ \end{aligned}
+\end{equation}
+其中 $e_{ij}$ 是非负整数（注意 $e_{ij}$ 可以为零！）。由于 $d_i(\lambda)\mid d_{i+1}(\lambda)$，因此
+\[
+ e_{1j}\le e_{2j}\le\cdots\le e_{kj},\quad j=1,2,\cdots,t.
+\]
+
+\BookEntry{定义 7.5.1}{def:7.5.1} 若 \eqref{eq:7.5.1} 式中的 $e_{ij}>0$，则称 $p_j(\lambda)^{e_{ij}}$ 为 $A$ 的一个初等因子，$A$ 的全体初等因子称为 $A$ 的初等因子组。
+
+\SourcePage{332}{316}
+由因式分解的惟一性可知 $A$ 的初等因子被 $A$ 的不变因子惟一确定。反过来，若给定一组初等因子 $p_j(\lambda)^{e_{ij}}$，适当增加一些 $1$（表示为 $p_j(\lambda)^{e_{ij}}$，其中 $e_{ij}=0$），以不同的不可约因式为行，将每行初等因子按指数从大到小排列，保留重复项。在各行右端补 $1$ 至最长行的长度，记这个长度为 $k$。各列的乘积给出 $k$ 个非单位不变因子。对 $n$ 阶矩阵，初等因子的总次数等于 $n$，另有 $n-k$ 个单位不变因子。排列如下：
+\begin{equation}\label{eq:7.5.2}
+ \begin{gathered}
+ p_1(\lambda)^{e_{k1}},p_1(\lambda)^{e_{k-1,1}},\cdots,p_1(\lambda)^{e_{11}},\\
+ p_2(\lambda)^{e_{k2}},p_2(\lambda)^{e_{k-1,2}},\cdots,p_2(\lambda)^{e_{12}},\\
+ \cdots\cdots\\
+ p_t(\lambda)^{e_{kt}},p_t(\lambda)^{e_{k-1,t}},\cdots,p_t(\lambda)^{e_{1t}},
+ \end{gathered}
+\end{equation}
+令
+\begin{align*}
+ d_k(\lambda)&=p_1(\lambda)^{e_{k1}}p_2(\lambda)^{e_{k2}}\cdots p_t(\lambda)^{e_{kt}},\\
+ d_{k-1}(\lambda)&=p_1(\lambda)^{e_{k-1,1}}p_2(\lambda)^{e_{k-1,2}}\cdots p_t(\lambda)^{e_{k-1,t}},\\
+ &\qquad\cdots\cdots\\
+ d_1(\lambda)&=p_1(\lambda)^{e_{11}}p_2(\lambda)^{e_{12}}\cdots p_t(\lambda)^{e_{1t}},
+\end{align*}
+则 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,\cdots,k-1$），且 $d_1(\lambda),\cdots,d_k(\lambda)$ 的初等因子组就如 \eqref{eq:7.5.2} 式所示。因此，给定 $A$ 的初等因子组，我们可惟一地确定 $A$ 的不变因子组。这一事实表明，$A$ 的不变因子组与初等因子组在讨论矩阵相似关系中的作用是相同的。因此我们有下述定理。
+
+\BookEntry{定理 7.5.1}{thm:7.5.1} 数域 $\mathbb K$ 上的两个矩阵 $A$ 与 $B$ 相似的充分必要条件是它们有相同的初等因子组，即矩阵的初等因子组是矩阵相似关系的全系不变量。
+
+\BookEntry{例 7.5.1}{ex:7.5.1} 设 $9$ 阶矩阵 $A$ 的不变因子组为
+\[
+ 1,\cdots,1,(\lambda-1)(\lambda^2+1),(\lambda-1)^2(\lambda^2+1)(\lambda^2-2),
+\]
+试分别在有理数域、实数域和复数域上求 $A$ 的初等因子组。
+
+\BookSolution $A$ 在有理数域上的初等因子组为
+\[
+ \lambda-1,(\lambda-1)^2,\lambda^2+1,\lambda^2+1,\lambda^2-2.
+\]
+$A$ 在实数域上的初等因子组为
+\[
+ \lambda-1,(\lambda-1)^2,\lambda^2+1,\lambda^2+1,\lambda+\sqrt2,\lambda-\sqrt2.
+\]
+$A$ 在复数域上的初等因子组为
+\[
+ \lambda-1,(\lambda-1)^2,\lambda+\mathrm i,\lambda+\mathrm i,\lambda-\mathrm i,
+ \lambda-\mathrm i,\lambda+\sqrt2,\lambda-\sqrt2.
+\]
+
+\SourcePage{333}{317}
+\BookEntry{例 7.5.2}{ex:7.5.2} 设 $A$ 是一个 $10$ 阶矩阵，它的初等因子组为
+\[
+ \lambda-1,\lambda-1,(\lambda-1)^2,(\lambda+1)^2,(\lambda+1)^3,\lambda-2.
+\]
+求 $A$ 的不变因子组。
+
+\BookSolution 将上述多项式按不可约因式的降幂排列：
+\[
+ \begin{array}{ccc}
+ (\lambda-1)^2,&\lambda-1,&\lambda-1;\\
+ (\lambda+1)^3,&(\lambda+1)^2,&1;\\
+ \lambda-2,&1,&1.
+ \end{array}
+\]
+于是
+\[
+ d_3(\lambda)=(\lambda-1)^2(\lambda+1)^3(\lambda-2),\quad
+ d_2(\lambda)=(\lambda-1)(\lambda+1)^2,\quad d_1(\lambda)=\lambda-1.
+\]
+从而 $A$ 的不变因子组为
+\[
+ 1,\cdots,1,\lambda-1,(\lambda-1)(\lambda+1)^2,(\lambda-1)^2(\lambda+1)^3(\lambda-2),
+\]
+其中有 $7$ 个 $1$。
+
+用初等因子组我们可以得到比有理标准型更精细的标准型。对每个初等因子 $p(\lambda)^l$，可构造一个比较简单的矩阵，使它的初等因子组就是 $p(\lambda)^l$，再将所有这样的矩阵拼成一个分块对角阵就可以得到标准型。扩域后原不可约因式可能继续分裂，故矩阵的初等因子个数不会减少，所得分块可进一步细化。我们在这里不打算构造一般数域上以初等因子为基础的标准型，在下一节中我们将讨论复数域上以初等因子为基础的 Jordan（若当）标准型。
+
+\ExerciseHeading{7.5}
+\begin{enumerate}
+\item 已知矩阵的不变因子组，求它的初等因子组（分别在有理数域、实数域与复数域上）：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $1,\cdots,1,\lambda,\lambda^2(\lambda-1),\lambda^2(\lambda-1)^3(\lambda+1)$；
+\item $1,\cdots,1,\lambda^2+1,\lambda(\lambda^2+1)^2,\lambda^2(\lambda^4-1)^2$；
+\item $1,\cdots,1,\lambda(\lambda^2+1),\lambda^2(\lambda^2+1),\lambda^3(\lambda^2+1)^2(\lambda^2-2)$。
+\end{enumerate}
+\item 已知矩阵的初等因子组，求它的不变因子组：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $\lambda,\lambda,\lambda^2,\lambda+1,(\lambda+1)^2,\lambda-1,\lambda-1,(\lambda-1)^2$；
+\item $\lambda,\lambda^2,\lambda^3,\lambda-\sqrt2,(\lambda-\sqrt2)^2,\lambda+\sqrt2,(\lambda+\sqrt2)^2$；
+\item $\lambda-1,(\lambda-1)^3,\lambda+1,\lambda+1,(\lambda+1)^3,\lambda-2,(\lambda-2)^2$。
+\end{enumerate}
+\end{enumerate}

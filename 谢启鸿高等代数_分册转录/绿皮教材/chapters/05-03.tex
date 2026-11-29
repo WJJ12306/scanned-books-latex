@@ -1,0 +1,267 @@
+\section{最大公因式}\label{sec:green:5.3}
+\SourcePage{235b}{219}
+设 $f(x),g(x)$ 是数域 $\mathbb K$ 上的多项式。若 $h(x)\in\mathbb K[x]$ 适合：$h(x)\mid f(x)$，$h(x)\mid g(x)$，则称 $h(x)$ 是 $f(x)$ 与 $g(x)$ 的公因式（或公因子）；若 $l(x)\in\mathbb K[x]$ 适合：$f(x)\mid l(x)$，$g(x)\mid l(x)$，则称 $l(x)$ 是 $f(x)$ 与 $g(x)$ 的公倍式。
+
+\BookEntry{定义 5.3.1}{def:5.3.1} 设 $f(x),g(x)\in\mathbb K[x]$，若 $d(x)$ 是 $f(x)$ 与 $g(x)$ 的公因式，且对 $f(x)$ 与 $g(x)$ 的任一公因式 $h(x)$ 均有 $h(x)\mid d(x)$，则称 $d(x)$ 为 $f(x)$ 与 $g(x)$ 的最大公因式（或称 $d(x)$ 为 $f(x),g(x)$ 的 g.c.d.），记为 $d(x)=(f(x),g(x))$。
+
+同理，若 $m(x)$ 是 $f(x)$ 与 $g(x)$ 的公倍式，且对 $f(x)$ 与 $g(x)$ 的任一公倍式 $l(x)$ 均有 $m(x)\mid l(x)$，则称 $m(x)$ 为 $f(x)$ 与 $g(x)$ 的最小公倍式（或称 $m(x)$ 为 $f(x),g(x)$ 的 l.c.m.），记为 $m(x)=[f(x),g(x)]$。
+
+\SourcePage{236}{220}
+如何求两个多项式 $f(x),g(x)$ 的最大公因式 $d(x)$？先设 $g(x)\ne0$，并不妨假设 $\deg f(x)\geq\deg g(x)$。由带余除法，有
+\[
+ f(x)=g(x)q(x)+r(x),
+\]
+其中 $\deg r(x)<\deg g(x)$。若 $r(x)\ne0$，因为 $d(x)\mid f(x)$，$d(x)\mid g(x)$，故 $d(x)\mid r(x)$，这表明 $d(x)$ 是 $g(x)$ 和 $r(x)$ 的公因式。注意到 $r(x)$ 的次数比 $f(x),g(x)$ 都小。如果我们再将 $g(x)$ 除以 $r(x)$，得到的余式次数更小（如果不为零的话），而 $d(x)$ 是 $r(x)$ 和这个余式的公因式。不断这样做下去，肯定会得到余式为零的除式，其中的一个因式便是最大公因式。这个方法称为 Euclid（欧几里得）辗转相除法。
+
+\BookEntry{定理 5.3.1}{thm:5.3.1} 设 $f(x),g(x)\in\mathbb K[x]$，则 $f(x)$ 与 $g(x)$ 的最大公因式 $d(x)$ 必存在，且有 $u(x),v(x)\in\mathbb K[x]$，使
+\begin{equation}\label{eq:5.3.1}
+ f(x)u(x)+g(x)v(x)=d(x).
+\end{equation}
+\BookProof 若两式均为零，则取 $d(x)=0$。若恰有一个为零，则取另一个作为最大公因式，再乘适当的非零常数可使之首一。若两者均非零且 $g(x)\mid f(x)$，同样取 $g(x)$（或其首一代表），式 \eqref{eq:5.3.1} 立即成立。以下设二者都非零且 $g(x)\nmid f(x)$。由带余除法，我们有下列等式：
+\begin{align*}
+ f(x)&=g(x)q_1(x)+r_1(x),\\
+ g(x)&=r_1(x)q_2(x)+r_2(x),\\
+ r_1(x)&=r_2(x)q_3(x)+r_3(x),\\
+ &\qquad\cdots\cdots\cdots\\
+ r_{s-2}(x)&=r_{s-1}(x)q_s(x)+r_s(x),\\
+ &\qquad\cdots\cdots\cdots
+\end{align*}
+余式的次数是严格递减的，因此经过有限步后，必有一个等式其余式为零。不妨设 $r_{s+1}(x)=0$，于是
+\[
+ r_{s-1}(x)=r_s(x)q_{s+1}(x).
+\]
+现在要证明 $r_s(x)$ 即为 $f(x)$ 与 $g(x)$ 的最大公因式。由上式知 $r_s(x)\mid r_{s-1}(x)$，但
+\begin{equation}\label{eq:5.3.2}
+ r_{s-2}(x)=r_{s-1}(x)q_s(x)+r_s(x),
+\end{equation}
+因此 $r_s(x)\mid r_{s-2}(x)$。这样可一直推下去，得到 $r_s(x)\mid g(x)$，$r_s(x)\mid f(x)$。这表明 $r_s(x)$ 是 $f(x)$ 与 $g(x)$ 的公因式。又设 $h(x)$ 是 $f(x)$ 与 $g(x)$ 的公因式，则 $h(x)\mid r_1(x)$，于是 $h(x)\mid r_2(x)$，不断往下推，容易看出有 $h(x)\mid r_s(x)$。因此 $r_s(x)$ 是最大公因式。
+
+\SourcePage{237}{221}
+再证明 \eqref{eq:5.3.1} 式。从 \eqref{eq:5.3.2} 式得
+\begin{equation}\label{eq:5.3.3}
+ r_s(x)=r_{s-2}(x)-r_{s-1}(x)q_s(x),
+\end{equation}
+但我们有
+\begin{equation}\label{eq:5.3.4}
+ r_{s-3}(x)=r_{s-2}(x)q_{s-1}(x)+r_{s-1}(x),
+\end{equation}
+从 \eqref{eq:5.3.4} 式中解出 $r_{s-1}(x)$ 代入 \eqref{eq:5.3.3} 式，得
+\[
+ r_s(x)=r_{s-2}(x)(1+q_{s-1}(x)q_s(x))-r_{s-3}(x)q_s(x).
+\]
+用类似的方法逐步将 $r_i(x)$ 用 $r_{i-1}(x),r_{i-2}(x)$ 代入，最后得到
+\[
+ r_s(x)=f(x)u(x)+g(x)v(x).
+\]
+显然 $u(x),v(x)\in\mathbb K[x]$。\quad\qedbook
+
+若 $d_1(x)$ 与 $d_2(x)$ 都是 $f(x),g(x)$ 的最大公因式，则 $d_1(x)\mid d_2(x)$，$d_2(x)\mid d_1(x)$，因此必存在 $c\in\mathbb K$，使 $d_2(x)=cd_1(x)$，即 $f(x)$ 与 $g(x)$ 的两个最大公因式最多相差一个非零常数。若规定 $f(x),g(x)$ 的最大公因式首项系数为 1（首项系数等于 1 的多项式称为首一多项式），则 $f(x)$ 与 $g(x)$ 的最大公因式就唯一确定了。今后，最大公因式若非零，均取其首一代表。全部输入为零时，最大公因式取零。
+
+对 $m$ 个多项式，也可以定义最大公因式的概念。设 $f_i(x)$（$i=1,2,\cdots,m$）是 $\mathbb K[x]$ 中元素，若 $d(x)\mid f_i(x)$（$i=1,2,\cdots,m$），则称 $d(x)$ 是 $\{f_i(x)\}$ 的公因式。如果对 $\{f_i(x)\}$ 的任一公因式 $h(x)$，$h(x)\mid d(x)$，则称 $d(x)$ 为 $\{f_i(x)\}$ 的最大公因式，记为 $d(x)=(f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x))$。
+
+\BookEntry{引理 5.3.1}{lem:5.3.1} 设 $f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x)\in\mathbb K[x]$，则
+\[
+ ((f_1(x),\allowbreak{}f_2(x)),f_3(x),\allowbreak{}\cdots,f_m(x))=(f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x)).
+\]
+\BookProof 设 $d_1(x)=(f_1(x),\allowbreak{}f_2(x))$，$d(x)=(f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x))$，则 $d(x)\mid d_1(x)$，$d(x)\mid f_i(x)$（$i>2$）。另一方面，若 $u(x)\mid d_1(x)$，$u(x)\mid f_i(x)$（$i>2$），则 $u(x)\mid f_1(x)$，$u(x)\mid f_2(x)$，从而 $u(x)$ 是所有 $f_i(x)$ 的公因式，于是 $u(x)\mid d(x)$，故
+\begin{multline*}
+ d(x)=(d_1(x),f_3(x),\allowbreak{}\cdots,f_m(x))\\
+ =((f_1(x),\allowbreak{}f_2(x)),f_3(x),\allowbreak{}\cdots,f_m(x)).\quad\qedbook
+\end{multline*}
+最大公因式的定义显然与多项式的排列顺序无关，因此引理 5.3.1 告诉我们，求 $m$ 个多项式的最大公因式时可以先求其中任意两个的最大公因式，从而把问题化为 $m-1$ 个多项式的情形。不断这样做下去，最后便可计算出 $m$ 个多项式的最大公因式。
+
+\SourcePage{238}{222}
+\BookEntry{例 5.3.1}{ex:5.3.1} $f(x)=x^4-x^3-x^2+2x-1$，$g(x)=x^3-2x+1$，求 $(f(x),g(x))$ 以及 $u(x),v(x)$，使 $f(x)u(x)+g(x)v(x)=(f(x),g(x))$。
+
+\BookSolution 对 $f(x),g(x)$ 进行辗转相除：
+\[
+ \setlength{\arraycolsep}{2.5pt}
+ \begin{array}{r|rrrrr|rrrr|l}
+ &\multicolumn{5}{c|}{f(x)}&\multicolumn{4}{c|}{g(x)}&\\
+ &x^4&-x^3&-x^2&+2x&-1&x^3&&-2x&+1&\\\hline
+ q_1(x)=x-1&x^4&&-2x^2&+x&&x^3&-x^2&&&q_2(x)=x+1\\
+ &&-x^3&+x^2&+x&-1&&x^2&-2x&+1&\\
+ &&-x^3&&+2x&-1&&x^2&-x&&\\
+ &\multicolumn{2}{l}{r_1(x)=}&x^2&-x&&\multicolumn{2}{l}{r_2(x)=}&-x&+1&\\
+ q_3(x)=-x&&&x^2&-x&&&&&&\\
+ &&&&0&&&&&&
+ \end{array}
+\]
+因此 $(f(x),g(x))=x-1=-r_2(x)$。又
+\begin{align*}
+ r_2(x)&=g(x)-r_1(x)q_2(x)\\
+ &=g(x)-(f(x)-g(x)q_1(x))q_2(x)\\
+ &=f(x)(-q_2(x))+g(x)(1+q_1(x)q_2(x)),
+\end{align*}
+所以
+\[
+ u(x)=x+1,\quad v(x)=-x^2.
+\]
+利用最大公因式，我们可以定义互素的概念。
+
+\BookEntry{定义 5.3.2}{def:5.3.2} 设 $f(x),g(x)\in\mathbb K[x]$，若 $(f(x),g(x))=1$，则称 $f(x)$ 与 $g(x)$ 互素。
+
+\BookEntry{定理 5.3.2}{thm:5.3.2} 设 $f(x),g(x)\in\mathbb K[x]$，则 $f(x)$ 与 $g(x)$ 互素的充分必要条件是存在 $u(x),v(x)\in\mathbb K[x]$，使
+\begin{equation}\label{eq:5.3.5}
+ f(x)u(x)+g(x)v(x)=1.
+\end{equation}
+\BookProof 若 $(f(x),g(x))=1$，则由定理 5.3.1 可知，存在 $u(x),v(x)$，使 \eqref{eq:5.3.5} 式成立。反之，若 \eqref{eq:5.3.5} 式成立，假设 $(f(x),g(x))=d(x)$，由 \eqref{eq:5.3.5} 式可知 $d(x)\mid1$，于是 $d(x)=1$。\quad\qedbook
+
+\SourcePage{239}{223}
+\BookEntry{推论 5.3.1}{cor:5.3.1} 若 $f_1(x)\mid g(x)$，$f_2(x)\mid g(x)$，且 $(f_1(x),\allowbreak{}f_2(x))=1$，则
+\[
+ f_1(x)f_2(x)\mid g(x).
+\]
+\BookProof 设 $u(x),v(x)\in\mathbb K[x]$，使
+\[
+ f_1(x)u(x)+f_2(x)v(x)=1.
+\]
+设 $g(x)=f_1(x)s(x)=f_2(x)t(x)$，则
+\begin{align*}
+ g(x)&=g(x)(f_1(x)u(x)+f_2(x)v(x))\\
+ &=f_2(x)t(x)f_1(x)u(x)+f_1(x)s(x)f_2(x)v(x)\\
+ &=f_1(x)f_2(x)(t(x)u(x)+s(x)v(x)),
+\end{align*}
+即 $f_1(x)f_2(x)\mid g(x)$。\quad\qedbook
+
+\BookEntry{推论 5.3.2}{cor:5.3.2} 若 $(f(x),g(x))=1$，且 $f(x)\mid g(x)h(x)$，则
+\[
+ f(x)\mid h(x).
+\]
+\BookProof 设 $u(x),v(x)\in\mathbb K[x]$，使
+\[
+ f(x)u(x)+g(x)v(x)=1,
+\]
+则
+\[
+ f(x)u(x)h(x)+g(x)v(x)h(x)=h(x).
+\]
+因上式左边可被 $f(x)$ 整除，故 $f(x)\mid h(x)$。\quad\qedbook
+
+\BookEntry{推论 5.3.3}{cor:5.3.3} 设 $(f(x),g(x))=d(x)\ne0$，$f(x)=f_1(x)d(x)$，$g(x)=g_1(x)d(x)$，则
+\[
+ (f_1(x),g_1(x))=1.
+\]
+\BookProof 设 $u(x),v(x)\in\mathbb K[x]$，使
+\[
+ f(x)u(x)+g(x)v(x)=d(x),
+\]
+即
+\[
+ f_1(x)d(x)u(x)+g_1(x)d(x)v(x)=d(x),
+\]
+两边消去 $d(x)$ 即得
+\[
+ f_1(x)u(x)+g_1(x)v(x)=1,
+\]
+因此 $f_1(x),g_1(x)$ 互素。\quad\qedbook
+
+\SourcePage{240}{224}
+\BookEntry{推论 5.3.4}{cor:5.3.4} 设 $(f(x),g(x))=d(x)$，则
+\[
+ (t(x)f(x),t(x)g(x))=\operatorname{mon}\bigl(t(x)d(x)\bigr).
+\]
+这里 $\operatorname{mon}$ 表示非零多项式的首一代表，并约定 $\operatorname{mon}(0)=0$。
+\BookProof 设 $u(x),v(x)\in\mathbb K[x]$，使
+\[
+ f(x)u(x)+g(x)v(x)=d(x),
+\]
+则
+\[
+ t(x)f(x)u(x)+t(x)g(x)v(x)=t(x)d(x).
+\]
+因此，若 $h(x)\mid t(x)f(x)$，$h(x)\mid t(x)g(x)$，则必有 $h(x)\mid t(x)d(x)$。又 $t(x)d(x)$ 是 $t(x)f(x),t(x)g(x)$ 的公因式，因此 $t(x)d(x)$ 是 $t(x)f(x)$ 与 $t(x)g(x)$ 的一个最大公因式，按约定归一化即得等式。\quad\qedbook
+
+\BookEntry{推论 5.3.5}{cor:5.3.5} 若 $(f_1(x),g(x))=1$，$(f_2(x),g(x))=1$，则
+\[
+ (f_1(x)f_2(x),g(x))=1.
+\]
+\BookProof 设
+\begin{align*}
+ f_1(x)u_1(x)+g(x)v_1(x)&=1,\\
+ f_2(x)u_2(x)+g(x)v_2(x)&=1,
+\end{align*}
+将上两式两边分别相乘得
+\begin{multline*}
+ (f_1(x)f_2(x))u_1(x)u_2(x)+g(x)\bigl(v_1(x)f_2(x)u_2(x)\\
+ {}+g(x)v_1(x)v_2(x)+v_2(x)f_1(x)u_1(x)\bigr)=1.
+\end{multline*}
+这就是说 $f_1(x)f_2(x)$ 和 $g(x)$ 互素。\quad\qedbook
+
+下面的推论证明了最小公倍式的存在性。与最大公因式类似的讨论可知，$f(x)$ 与 $g(x)$ 的两个最小公倍式最多相差一个非零常数。今后，最小公倍式若非零，均取其首一代表。有零输入时，最小公倍式取零。
+
+\BookEntry{推论 5.3.6}{cor:5.3.6} 设 $f(x),g(x)$ 是非零多项式，则
+\[
+ f(x)g(x)\sim(f(x),g(x))[f(x),g(x)].
+\]
+\BookProof 设 $d(x)=(f(x),g(x))$ 且 $f(x)=f_0(x)d(x)$，$g(x)=g_0(x)d(x)$，则 $f_0(x),g_0(x)$ 互素。假设 $l(x)$ 是 $f(x),g(x)$ 的公倍式且
+\[
+ l(x)=f(x)u(x)=g(x)v(x),
+\]
+\SourcePage{241}{225}
+则 $f_0(x)d(x)u(x)=g_0(x)d(x)v(x)$，消去 $d(x)$ 得
+\[
+ f_0(x)u(x)=g_0(x)v(x).
+\]
+因为 $f_0(x),g_0(x)$ 互素，所以 $f_0(x)\mid v(x)$，$g_0(x)\mid u(x)$。设 $u(x)=g_0(x)p(x)$，则
+\[
+ l(x)=f_0(x)d(x)g_0(x)p(x),
+\]
+即 $f_0(x)d(x)g_0(x)\mid l(x)$。显然 $f_0(x)d(x)g_0(x)$ 是 $f(x),g(x)$ 的公倍式，因此它与 $f(x),g(x)$ 的最小公倍式相差一个非零常数，即
+\[
+ \frac{f(x)g(x)}{d(x)}=f_0(x)d(x)g_0(x)\sim[f(x),g(x)].\quad\qedbook
+\]
+下面的定理是多项式形式的“中国剩余定理”。“中国剩余定理”又称为“孙子定理”，是一个在数论、代数学等领域有广泛应用的定理。
+
+\BookEntry{定理 5.3.3（中国剩余定理）}{thm:5.3.3} 设 $g_1(x),\allowbreak{}\cdots,g_n(x)$ 是两两互素的多项式，$r_1(x),\allowbreak{}\cdots,r_n(x)$ 是 $n$ 个多项式，则存在多项式 $f(x),q_1(x),\allowbreak{}\cdots,q_n(x)$，使
+\[
+ f(x)=g_i(x)q_i(x)+r_i(x),\quad i=1,\cdots,n.
+\]
+\BookProof 先证明存在多项式 $f_i(x)$，使对任意的 $i$，有
+\[
+ f_i(x)=g_i(x)p_i(x)+1,\quad g_j(x)\mid f_i(x)\ (j\ne i).
+\]
+一旦得证，只需令 $f(x)=r_1(x)f_1(x)+\cdots+r_n(x)f_n(x)$ 即可。现构造 $f_1(x)$ 如下。因为 $g_1(x)$ 和 $g_j(x)$（$j\ne1$）互素，故存在 $u_j(x),v_j(x)$，使 $g_1(x)u_j(x)+g_j(x)v_j(x)=1$。令
+\begin{align*}
+ f_1(x)&=g_2(x)v_2(x)\cdots g_n(x)v_n(x)\\
+ &=\bigl(1-g_1(x)u_2(x)\bigr)\cdots\bigl(1-g_1(x)u_n(x)\bigr),
+\end{align*}
+显然 $f_1(x)$ 符合要求。同理可构造 $f_i(x)$。\quad\qedbook
+
+\ExerciseHeading{5.3}
+\begin{enumerate}
+\item 用辗转相除法求下列多项式的最大公因式：
+
+（1）$f(x)=x^4-x^3-4x^2-x+1$，$g(x)=x^2-x-2$；
+
+（2）$f(x)=x^4+3x^3-2x-2$，$g(x)=x^2+2x-3$；
+
+（3）$f(x)=x^5-2x^4-4x^3+2x^2+4x+6$，$g(x)=x^2+x+1$。
+
+\SourcePage{242}{226}
+\item 求 $u(x),v(x)$，使 $f(x)u(x)+g(x)v(x)=(f(x),g(x))$：
+
+（1）$f(x)=x^4+2x^3-x^2-4x-2$，$g(x)=x^4+x^3-x^2-2x-2$；
+
+（2）$f(x)=x^4-x^3-4x^2+4x+1$，$g(x)=x^2-x-1$。
+\item 设 $d(x)=f(x)u(x)+g(x)v(x)$，举例说明 $d(x)$ 不必是 $f(x)$ 与 $g(x)$ 的最大公因式。若进一步有 $d(x)\mid f(x)$，$d(x)\mid g(x)$，求证：$d(x)$ 具备最大公因式的整除性质，其首一代表（若 $d(x)=0$ 则取零）就是按本节约定选取的最大公因式。
+\item 设 $f(x)$ 与 $g(x)$ 互素，求证：$f(x^m)$ 与 $g(x^m)$ 也互素，其中 $m$ 为任一正整数。
+\item 设 $(f(x),g(x))=1$，求证：$(f(x)g(x),f(x)+g(x))=1$。
+\item 设 $f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x)$，$g_1(x),\allowbreak{}g_2(x),\allowbreak{}\cdots,g_n(x)$ 为多项式，且
+\[
+ (f_i(x),g_j(x))=1,\quad i=1,\cdots,m;\quad j=1,\cdots,n,
+\]
+求证：$(f_1(x)f_2(x)\cdots f_m(x),g_1(x)g_2(x)\cdots g_n(x))=1$。
+\item 设 $f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_n(x)$ 的最大公因式为 $d(x)$，求证：必存在 $g_1(x),\allowbreak{}g_2(x),\allowbreak{}\cdots,g_n(x)$，使
+\[
+ f_1(x)g_1(x)+f_2(x)g_2(x)+\cdots+f_n(x)g_n(x)=d(x).
+\]
+特别，$f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_n(x)$ 互素（$d(x)=1$）的充分必要条件是存在 $g_1(x),\allowbreak{}g_2(x),\allowbreak{}\cdots,g_n(x)$，使
+\[
+ f_1(x)g_1(x)+f_2(x)g_2(x)+\cdots+f_n(x)g_n(x)=1.
+\]
+\item 设 $f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x)\in\mathbb K[x]$，若 $f_i(x)\mid m(x)$（$i=1,2,\cdots,m$），则称 $m(x)$ 是 $\{f_i(x)\}$ 的公倍式。进一步，若对 $\{f_i(x)\}$ 的任一公倍式 $l(x)$，$m(x)\mid l(x)$，则称 $m(x)$ 为 $\{f_i(x)\}$ 的最小公倍式，记为 $m(x)=[f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x)]$。求证：
+\[
+ [[f_1(x),\allowbreak{}f_2(x)],f_3(x),\allowbreak{}\cdots,f_m(x)]=[f_1(x),\allowbreak{}f_2(x),\allowbreak{}\cdots,f_m(x)].
+\]
+\end{enumerate}

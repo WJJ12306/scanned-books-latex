@@ -1,0 +1,204 @@
+% 原 PDF 496，原印 486。
+\chapter{内积空间}
+\section{基本概念}
+\subsection{内积空间的定义}
+\ItemHeading{1. 欧氏空间}
+设 $V$ 是实数域上的线性空间，若存在某种规则，使得对 $V$ 中任意一对有序向量 $\symbfit{x},\symbfit{y}$，都对应一个实数 $(\symbfit{x},\symbfit{y})$，适合如下性质：
+\begin{enumerate}[label=(\arabic*)]
+\item $(\symbfit{y},\symbfit{x})=(\symbfit{x},\symbfit{y})$；
+\item $(\symbfit{x}+\symbfit{y},\symbfit{z})=(\symbfit{x},\symbfit{z})+(\symbfit{y},\symbfit{z})$；
+\item $(c\symbfit{x},\symbfit{y})=c(\symbfit{x},\symbfit{y})$，$c$ 为任一实数；
+\item $(\symbfit{x},\symbfit{x})\ge0$，且等号成立当且仅当 $\symbfit{x}=\symbf{0}$，
+\end{enumerate}
+则称在 $V$ 上定义了一个内积。实数 $(\symbfit{x},\symbfit{y})$ 称为向量 $\symbfit{x}$ 和 $\symbfit{y}$ 的内积。若 $V$ 是 $n$ 维空间，则称 $V$ 是 $n$ 维欧氏空间。
+
+\ItemHeading{2. 酉空间}
+设 $V$ 是复数域上的线性空间，若存在某种规则，使得对 $V$ 中任意一对有序向量 $\symbfit{x},\symbfit{y}$，都对应一个复数 $(\symbfit{x},\symbfit{y})$，适合如下性质：
+\begin{enumerate}[label=(\arabic*)]
+\item $(\symbfit{y},\symbfit{x})=\overline{(\symbfit{x},\symbfit{y})}$；
+\item $(\symbfit{x}+\symbfit{y},\symbfit{z})=(\symbfit{x},\symbfit{z})+(\symbfit{y},\symbfit{z})$；
+\item $(c\symbfit{x},\symbfit{y})=c(\symbfit{x},\symbfit{y})$，$c$ 为任一复数；
+\item $(\symbfit{x},\symbfit{x})\ge0$，且等号成立当且仅当 $\symbfit{x}=\symbf{0}$，
+\end{enumerate}
+则称在 $V$ 上定义了一个内积。复数 $(\symbfit{x},\symbfit{y})$ 称为向量 $\symbfit{x}$ 和 $\symbfit{y}$ 的内积。若 $V$ 是 $n$ 维空间，则称 $V$ 是 $n$ 维酉空间。
+
+欧氏空间和酉空间统称为内积空间。
+
+% 原 PDF 497，原印 487。
+\ItemHeading{3. 向量范数或长度}
+设 $V$ 是内积空间，$\symbfit{x}$ 是 $V$ 中的向量，定义 $\symbfit{x}$ 的范数（长度）为
+\[
+\lVert \symbfit{x}\rVert=(\symbfit{x},\symbfit{x})^{\frac12}.
+\]
+\ItemHeading{4. 距离}
+设 $\symbfit{x},\symbfit{y}$ 是内积空间 $V$ 中的向量，定义 $\symbfit{x},\symbfit{y}$ 之间的距离为 $d(\symbfit{x},\symbfit{y})=\lVert \symbfit{x}-\symbfit{y}\rVert$。
+\ItemHeading{5. 向量之间的夹角}
+设 $\symbfit{x},\symbfit{y}$ 是内积空间 $V$ 中的非零向量，定义 $\symbfit{x},\symbfit{y}$ 之间的夹角 $\theta$ 的余弦为
+\[
+\cos\theta=\begin{cases}
+\dfrac{(\symbfit{x},\symbfit{y})}{\lVert \symbfit{x}\rVert\lVert \symbfit{y}\rVert}&\text{（此时 $V$ 为实内积空间）；}\\[4pt]
+\dfrac{|(\symbfit{x},\symbfit{y})|}{\lVert \symbfit{x}\rVert\lVert \symbfit{y}\rVert}&\text{（此时 $V$ 为复内积空间）。}
+\end{cases}
+\]
+\ItemHeading{6. 正交}
+设 $\symbfit{x},\symbfit{y}$ 是内积空间 $V$ 中的向量，若 $(\symbfit{x},\symbfit{y})=0$，则称 $\symbfit{x}$ 和 $\symbfit{y}$ 正交，记为 $\symbfit{x}\perp \symbfit{y}$。
+\ItemHeading{7. 定理}
+设 $V$ 是内积空间，$\symbfit{x},\symbfit{y}$ 是 $V$ 中的向量，$c$ 是任意常数，则
+\begin{enumerate}[label=(\arabic*)]
+\item $\lVert c\symbfit{x}\rVert=|c|\cdot\lVert \symbfit{x}\rVert$；
+\item $|(\symbfit{x},\symbfit{y})|\le\lVert \symbfit{x}\rVert\cdot\lVert \symbfit{y}\rVert$；
+\item $\lVert \symbfit{x}+\symbfit{y}\rVert\le\lVert \symbfit{x}\rVert+\lVert \symbfit{y}\rVert$。
+\end{enumerate}
+
+\subsection{正交基}
+\ItemHeading{1. 正交基}
+设 $V$ 是 $n$ 维内积空间，若 $V$ 有一组基两两正交，则称这组基为 $V$ 的正交基。进一步，若每个基向量的长度都等于 1，则称之为标准正交基。
+\ItemHeading{2. 定理}
+$n$ 维内积空间中两两正交的非零向量组必线性无关；任意一个 $n$ 维内积空间必有标准正交基。
+
+% 原 PDF 498，原印 488。
+\ItemHeading{3. Gram-Schmidt 正交化方法}
+设 $V$ 是 $n$ 维内积空间，$\symbfit{x}_1,\symbfit{x}_2,\dots,\symbfit{x}_m$ 是 $V$ 中 $m$ 个线性无关的向量，令
+\[
+\begin{aligned}
+\symbfit{y}_1&=\symbfit{x}_1,\\
+\symbfit{y}_2&=\symbfit{x}_2-\frac{(\symbfit{x}_2,\symbfit{y}_1)}{\lVert \symbfit{y}_1\rVert^2}\symbfit{y}_1,\\
+\symbfit{y}_3&=\symbfit{x}_3-\frac{(\symbfit{x}_3,\symbfit{y}_1)}{\lVert \symbfit{y}_1\rVert^2}\symbfit{y}_1-\frac{(\symbfit{x}_3,\symbfit{y}_2)}{\lVert \symbfit{y}_2\rVert^2}\symbfit{y}_2,\\
+&\qquad\cdots\cdots\\
+\symbfit{y}_m&=\symbfit{x}_m-\sum_{j=1}^{m-1}\frac{(\symbfit{x}_m,\symbfit{y}_j)}{\lVert \symbfit{y}_j\rVert^2}\symbfit{y}_j,
+\end{aligned}
+\]
+则 $\symbfit{y}_1,\symbfit{y}_2,\dots,\symbfit{y}_m$ 是两两正交的非零向量组。
+\ItemHeading{4. 正交补}
+设 $V$ 是 $n$ 维内积空间，$U$ 是子空间，则和 $U$ 正交的全体向量组成 $V$ 的一个子空间，称为 $U$ 的正交补空间，记为 $U^\perp$。
+\ItemHeading{5. 正交直和}
+设 $V$ 是 $n$ 维内积空间，$U_i\ (1\le i\le m)$ 是子空间。假设 $U_i$ 两两正交且 $V$ 是 $U_i$ 的和空间，则称 $V$ 是 $U_i$ 的正交直和，记为
+\[
+V=U_1\perp U_2\perp\cdots\perp U_m.
+\]
+\ItemHeading{6. 定理}
+设 $V$ 是 $n$ 维内积空间，$U$ 是子空间，则
+\begin{enumerate}[label=(\arabic*)]
+\item $V=U\perp U^\perp$；
+\item $U$ 的任意一组标准正交基都可以扩张为 $V$ 的一组标准正交基。
+\end{enumerate}
+
+\subsection{伴随}
+\ItemHeading{1. 定理}
+设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的线性变换，则存在 $V$ 上唯一的线性变换 $\varphi^*$，使得对任意的 $\symbfit{x},\symbfit{y}\in V$，都有
+\[
+(\varphi(\symbfit{x}),\symbfit{y})=(\symbfit{x},\varphi^*(\symbfit{y})).
+\]
+% 原 PDF 499，原印 489。
+\WhiteErrataSource{499}%
+上述 $\varphi^*$ 称为线性变换 $\varphi$ 的伴随。
+\ItemHeading{2. 伴随的表示矩阵}
+设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的线性变换，$\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 是 $V$ 的一组标准正交基，且 $\varphi$ 在这组基下的表示矩阵为 $\symbfit{A}$。若 $V$ 是欧氏空间，则 $\varphi^*$ 在这组基下的表示矩阵为 $\symbfit{A}'$，即 $\symbfit{A}$ 的转置；若 $V$ 是酉空间，则 $\varphi^*$ 在这组基下的表示矩阵为 $\overline{\symbfit{A}}'$，即 $\symbfit{A}$ 的共轭转置。
+\ItemHeading{3. 伴随的性质}
+设 $V$ 是 $n$ 维内积空间，$\varphi,\psi$ 是 $V$ 上的线性变换，$c$ 是某个常数，则
+\begin{enumerate}[label=(\arabic*)]
+\item $(\varphi+\psi)^*=\varphi^*+\psi^*$；
+\item $(c\varphi)^*=\bar c\varphi^*$；
+\item $(\varphi\psi)^*=\psi^*\varphi^*$；
+\item $(\varphi^*)^*=\varphi$。
+\end{enumerate}
+
+\subsection{正交变换与酉变换}
+\ItemHeading{1. 定义}
+设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的线性变换，若 $\varphi$ 保持内积，即对任意的 $\symbfit{x},\symbfit{y}\in V$，$(\varphi(\symbfit{x}),\varphi(\symbfit{y}))=(\symbfit{x},\symbfit{y})$，则当 $V$ 是欧氏空间时，称 $\varphi$ 是 $V$ 上的正交变换；当 $V$ 是酉空间时，称 $\varphi$ 是 $V$ 上的酉变换。
+\ItemHeading{2. 正交矩阵和酉矩阵}
+若 $n$ 阶实矩阵 $\symbfit{P}$ 适合 $\symbfit{P}'\symbfit{P}=\symbfit{P}\symbfit{P}'=\symbfit{I}_n$，则称为正交矩阵；若 $n$ 阶复矩阵 $\symbfit{U}$ 适合 $\overline{\symbfit{U}}'\symbfit{U}=\symbfit{U}\overline{\symbfit{U}}'=\symbfit{I}_n$，则称为酉矩阵。
+\ItemHeading{3. 定理}
+欧氏空间上的线性变换 $\varphi$ 是正交变换的充要条件是 $\varphi$ 在某一组（任一组）标准正交基下的表示矩阵是正交矩阵；酉空间上的线性变换 $\varphi$ 是酉变换的充要条件是 $\varphi$ 在某一组（任一组）标准正交基下的表示矩阵是酉矩阵。
+
+% 原 PDF 500，原印 490。
+\subsection{正规算子}
+\ItemHeading{1. 自伴随算子}
+设 $\varphi$ 是 $n$ 维内积空间 $V$ 上的线性变换，若 $\varphi=\varphi^*$，则称 $\varphi$ 是 $V$ 上的自伴随算子。当 $V$ 是欧氏空间时，$\varphi$ 是自伴随算子的充要条件是 $\varphi$ 在某一组（任一组）标准正交基下的表示矩阵是对称矩阵；当 $V$ 是酉空间时，$\varphi$ 是自伴随算子的充要条件是 $\varphi$ 在某一组（任一组）标准正交基下的表示矩阵是 Hermite 矩阵。
+
+注\quad 当 $V$ 是欧氏空间时，自伴随算子又称为对称变换；当 $V$ 是酉空间时，自伴随算子又称为 Hermite 变换。
+\ItemHeading{2. 定理}
+设 $\varphi$ 是 $n$ 维内积空间 $V$ 上的自伴随算子，则存在 $V$ 的一组标准正交基 $\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \dots,\allowbreak \symbfit{e}_n\}$，使得 $\varphi$ 在这组基下的表示矩阵是实对角矩阵，且该对角矩阵的主对角元就是 $\varphi$ 的特征值，每个基向量 $\symbfit{e}_i$ 都是 $\varphi$ 的特征向量。
+\ItemHeading{3. 定理}
+实对称矩阵和 Hermite 矩阵的特征值都是实数。
+\ItemHeading{4. 定理}
+任意一个实对称矩阵 $\symbfit{A}$ 都正交相似于对角矩阵，即存在正交矩阵 $\symbfit{P}$，使得 $\symbfit{P}'\symbfit{A}\symbfit{P}$ 是对角矩阵，且该对角矩阵的主对角元是 $\symbfit{A}$ 的特征值。任意一个 Hermite 矩阵 $\symbfit{H}$ 都酉相似于实对角矩阵，即存在酉矩阵 $\symbfit{U}$，使得 $\overline{\symbfit{U}}'\symbfit{H}\symbfit{U}$ 是实对角矩阵，且该对角矩阵的主对角元是 $\symbfit{H}$ 的特征值。
+\ItemHeading{5. 正规算子与正规矩阵}
+设 $\varphi$ 是内积空间 $V$ 上的线性变换，若 $\varphi\varphi^*=\varphi^*\varphi$，则称 $\varphi$ 是正规算子。
+
+若 $n$ 阶复矩阵 $\symbfit{A}$ 适合 $\symbfit{A}\overline{\symbfit{A}}'=\overline{\symbfit{A}}'\symbfit{A}$，则称为复正规矩阵；若 $n$ 阶实矩阵 $\symbfit{A}$ 适合 $\symbfit{A}\symbfit{A}'=\symbfit{A}'\symbfit{A}$，则称为实正规矩阵。
+\ItemHeading{6. 定理}
+设 $\varphi$ 是 $n$ 维酉空间 $V$ 上的正规算子，则存在 $V$ 的一组标准正交基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$，使得 $\varphi$ 在这组基下的表示矩阵是对角矩阵，且该对角矩阵的主对角元就是 $\varphi$ 的特征值，每个基向量 $\symbfit{e}_i$ 都是 $\varphi$ 的特征向量。
+
+% 原 PDF 501，原印 491。
+\ItemHeading{7. 定理}
+任一复正规矩阵均酉相似于复对角矩阵。
+\ItemHeading{8. 推论}
+任一 $n$ 阶酉矩阵均酉相似于下列形状的对角矩阵：
+\[
+\operatorname{diag}\{c_1,c_2,\dots,c_n\},
+\]
+其中 $c_i$ 为模长等于 1 的复数。
+\ItemHeading{9. 定理}
+设 $V$ 是 $n$ 维欧氏空间，$\varphi$ 是 $V$ 上的正规算子，则存在 $V$ 的一组标准正交基，使得 $\varphi$ 在这组基下的表示矩阵为下列分块对角矩阵：
+\begin{equation}\label{eq:9.1}
+\operatorname{diag}\{\symbfit{A}_1,\dots,\symbfit{A}_r,c_{2r+1},\dots,c_n\},
+\end{equation}
+其中 $\symbfit{A}_i$ 为形如 $\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}$ 的二阶实矩阵，$c_j$ 是实数。
+\ItemHeading{10. 定理}
+设 $\symbfit{A}$ 是 $n$ 阶实正规矩阵，则存在正交矩阵 $\symbfit{P}$，使得
+\[
+\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\symbfit{A}_1,\dots,\symbfit{A}_r,c_{2r+1},\dots,c_n\},
+\]
+其中 $\symbfit{A}_i$ 为形如 $\begin{pmatrix}a_i&b_i\\-b_i&a_i\end{pmatrix}$ 的二阶实矩阵，$c_j$ 是实数。
+\ItemHeading{11. 推论}
+设 $\symbfit{A}$ 是 $n$ 阶正交矩阵，则存在正交矩阵 $\symbfit{P}$，使得
+\[
+\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\symbfit{A}_1,\dots,\symbfit{A}_r,c_{2r+1},\dots,c_n\},
+\]
+其中 $\symbfit{A}_i$ 为形如 $\begin{pmatrix}\cos\theta_i&\sin\theta_i\\-\sin\theta_i&\cos\theta_i\end{pmatrix}$ 的二阶实矩阵，$c_j=1$ 或 $-1$。
+\ItemHeading{12. 推论}
+设 $\symbfit{A}$ 是 $n$ 阶实反对称矩阵，则存在正交矩阵 $\symbfit{P}$，使得
+\[
+\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\symbfit{A}_1,\dots,\symbfit{A}_r,0,\dots,0\},
+\]
+% 原 PDF 502，原印 492。
+其中 $\symbfit{A}_i$ 为形如 $\begin{pmatrix}0&c_i\\-c_i&0\end{pmatrix}$ 的二阶实矩阵。特别地，实反对称矩阵的特征值为零或纯虚数。
+
+\subsection{谱分解和极分解}
+\ItemHeading{1. 谱分解定理}
+设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的线性变换，当 $V$ 是欧氏空间时假设 $\varphi$ 是自伴随算子，当 $V$ 是酉空间时假设 $\varphi$ 是复正规算子。设 $\lambda_1,\lambda_2,\dots,\lambda_k$ 是 $\varphi$ 的所有不同的特征值，$V_i$ 是 $\lambda_i$ 的特征子空间，则 $V$ 是诸 $V_i$ 的正交直和。又设 $\symbfit{E}_i$ 为 $V$ 到 $V_i$ 上的正交投影，则
+\[
+\varphi=\lambda_1\symbfit{E}_1+\lambda_2\symbfit{E}_2+\cdots+\lambda_k\symbfit{E}_k.
+\]
+\ItemHeading{2. 极分解定理}
+设 $V$ 是 $n$ 维酉（欧氏）空间，$\varphi$ 是 $V$ 上的线性变换，则存在 $V$ 上的酉变换（正交变换）$\omega$ 以及 $V$ 上的半正定自伴随算子 $\psi$，使得 $\varphi=\omega\psi$，其中 $\psi$ 被 $\varphi$ 唯一确定，当 $\varphi$ 是可逆线性变换时，$\omega$ 也被 $\varphi$ 唯一确定。
+\ItemHeading{3. 矩阵的极分解}
+若 $\symbfit{A}$ 是 $n$ 阶实矩阵，则存在 $n$ 阶正交矩阵 $\symbfit{Q}$ 和半正定实对称矩阵 $\symbfit{S}$，使得 $\symbfit{A}=\symbfit{Q}\symbfit{S}$。若 $\symbfit{B}$ 是 $n$ 阶复矩阵，则存在 $n$ 阶酉矩阵 $\symbfit{U}$ 和半正定 Hermite 矩阵 $\symbfit{H}$，使得 $\symbfit{B}=\symbfit{U}\symbfit{H}$。上述分解式当 $\symbfit{A},\symbfit{B}$ 是可逆矩阵时是唯一的。
+
+\subsection{奇异值分解}
+\ItemHeading{1. 定理}
+设 $V,U$ 分别为 $n,m$ 维欧氏空间（酉空间），$\varphi\colon V\to U$ 是线性映射，则存在唯一的线性映射 $\varphi^*\colon U\to V$，使得对任意的 $\symbfit{v}\in V$，$\symbfit{u}\in U$，总有
+\[
+(\varphi(\symbfit{v}),\symbfit{u})=(\symbfit{v},\varphi^*(\symbfit{u})).
+\]
+上述 $\varphi^*$ 称为线性映射 $\varphi$ 的伴随。
+% 原 PDF 503，原印 493。至 §9.2 标题前。
+\ItemHeading{2. 奇异值}
+设 $V,U$ 分别为 $n,m$ 维欧氏空间（酉空间），$\varphi\colon V\to U$ 是线性映射，若存在非负实数 $\sigma$ 以及非零向量 $\symbfit{v}\in V$，$\symbfit{u}\in U$，使得
+\[
+\varphi(\symbfit{v})=\sigma\symbfit{u},\quad \varphi^*(\symbfit{u})=\sigma\symbfit{v},
+\]
+则称 $\sigma$ 是 $\varphi$ 的奇异值，$\symbfit{v},\symbfit{u}$ 分别称为 $\varphi$ 关于 $\sigma$ 的右奇异向量与左奇异向量。
+\ItemHeading{3. 奇异值分解定理}
+设 $V,U$ 分别为 $n,m$ 维欧氏空间（酉空间），$\varphi\colon V\to U$ 是线性映射，则存在 $V$ 和 $U$ 的标准正交基，使得 $\varphi$ 在这两组基下的表示矩阵为
+\[
+\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},
+\]
+其中 $\symbfit{S}=\operatorname{diag}\{\sigma_1,\sigma_2,\dots,\sigma_r\}$，$\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_r>0$ 是 $\varphi$ 的非零奇异值。
+\ItemHeading{4. 矩阵的奇异值分解}
+设 $\symbfit{A}$ 为 $m\times n$ 实矩阵（复矩阵），则存在 $m$ 阶正交矩阵（酉矩阵）$\symbfit{P}$，$n$ 阶正交矩阵（酉矩阵）$\symbfit{Q}$，使得
+\[
+\symbfit{A}=\symbfit{P}\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\symbfit{Q},
+\]
+其中 $\symbfit{S}=\operatorname{diag}\{\sigma_1,\sigma_2,\dots,\sigma_r\}$，$\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_r>0$ 是 $\symbfit{A}$ 的非零奇异值。

@@ -1,0 +1,179 @@
+%% 来源：PDF 254 / 原印 244（自 §5.3 起）
+\section{最大公因式与互素多项式}
+若 \(f(x),g(x)\) 的最大公因式是 \(d(x)\)，则必存在多项式 \(u(x),v(x)\)，使得 \(f(x)u(x)+g(x)v(x)=d(x)\)。但读者需注意，这不是 \(d(x)\) 为 \(f(x),g(x)\) 最大公因式的充要条件，下面的\hyperref[ex:white-5-5]{例 5.5} 说明了这一点。另外，\(u(x)\) 与 \(v(x)\) 也不唯一，只有在一定的条件下才能保证唯一性，请参考\hyperref[ex:white-5-6]{例 5.6}。\hyperref[ex:white-5-7]{例 5.7} 及其推论是对两个多项式的结论的推广。
+
+\BookEntry{例 5.5}{ex:white-5-5}
+设 \(d(x)=f(x)u(x)+g(x)v(x)\)，举例说明 \(d(x)\) 不必是 \(f(x)\) 和 \(g(x)\) 的最大公因式。若进一步有 \(d(x)\mid f(x),\ d(x)\mid g(x)\)，求证：\(d(x)\) 必是 \(f(x)\) 和 \(g(x)\) 的最大公因式。
+
+\textbf{证明}\enspace 举例非常简单，请读者自己完成。如果同时 \(d(x)\mid f(x),\ d(x)\mid g(x)\)，则 \(d(x)\) 是 \(f(x)\) 和 \(g(x)\) 的公因式。若 \(h(x)\) 也是 \(f(x),g(x)\) 的公因式，则由 \(h(x)\mid f(x),\ h(x)\mid g(x)\) 可推出 \(h(x)\mid(f(x)u(x)+g(x)v(x))=d(x)\)，因此 \(d(x)\) 是最大公因式。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.6}{ex:white-5-6}
+设 \(f(x),g(x)\) 是次数不小于 1 的互素多项式，求证：必唯一地存在两个多项式 \(u(x),v(x)\)，使得
+\[
+f(x)u(x)+g(x)v(x)=1,
+\]
+且 \(\deg u(x)<\deg g(x),\ \deg v(x)<\deg f(x)\)。
+
+%% 来源：PDF 255 / 原印 245
+\textbf{证明}\enspace 先证存在性。因为 \((f(x),g(x))=1\)，故必存在 \(h(x),k(x)\)，使得
+\[
+f(x)h(x)+g(x)k(x)=1.
+\]
+若 \(h(x)\) 的次数大于等于 \(g(x)\) 的次数，由带余除法，有
+\[
+h(x)=g(x)q(x)+u(x),\quad\deg u(x)<\deg g(x).
+\]
+代入前式得
+\[
+f(x)(g(x)q(x)+u(x))+g(x)k(x)=1,
+\]
+即有
+\[
+f(x)u(x)+g(x)(f(x)q(x)+k(x))=1.
+\]
+令 \(v(x)=f(x)q(x)+k(x)\)，则 \(\deg v(x)<\deg f(x)\)，否则由比较次数可知，上式将不可能成立。
+
+再证唯一性。设另有 \(u_1(x),v_1(x)\) 适合条件，即
+\[
+f(x)u_1(x)+g(x)v_1(x)=f(x)u(x)+g(x)v(x)=1,
+\]
+则
+\[
+f(x)(u(x)-u_1(x))=g(x)(v_1(x)-v(x)).
+\]
+因为 \(g(x)\) 和 \(f(x)\) 互素，上式表明 \(g(x)\mid(u(x)-u_1(x))\)。但 \(u(x)-u_1(x)\) 的次数小于 \(g(x)\) 的次数，所以只可能 \(u(x)-u_1(x)=0\)，即 \(u(x)=u_1(x)\)。这时 \(v(x)=v_1(x)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.7}{ex:white-5-7}
+设 \(d(x)\) 是 \(f_1(x),f_2(x),\cdots,f_m(x)\) 的最大公因式，求证：必存在多项式 \(g_1(x),\allowbreak g_2(x),\allowbreak\cdots,\allowbreak g_m(x)\)，使得
+\[
+f_1(x)g_1(x)+f_2(x)g_2(x)+\cdots+f_m(x)g_m(x)=d(x).
+\]
+\textbf{证明}\enspace 用数学归纳法。对 \(m=2\)，结论已成立。设结论对 \(m-1\) 成立。设 \(h(x)\) 是 \(f_1(x),f_2(x),\cdots,f_{m-1}(x)\) 的最大公因式，则有 \(g_1(x),g_2(x),\cdots,g_{m-1}(x)\)，使得
+\[
+f_1(x)g_1(x)+f_2(x)g_2(x)+\cdots+f_{m-1}(x)g_{m-1}(x)=h(x).
+\]
+容易验证 \(d(x)\) 是 \(h(x)\) 和 \(f_m(x)\) 的最大公因式，故存在 \(u(x),v(x)\)，使得
+\[
+h(x)u(x)+f_m(x)v(x)=d(x).
+\]
+将 \(h(x)\) 代入可得
+\[
+\begin{aligned}
+&f_1(x)g_1(x)u(x)+f_2(x)g_2(x)u(x)+\cdots\\
+&\qquad +f_{m-1}(x)g_{m-1}(x)u(x)+f_m(x)v(x)=d(x),
+\end{aligned}
+\]
+即知结论成立。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 256 / 原印 246
+\WhiteErrataSource{256}%
+\textbf{推论}\enspace 数域 \(\mathbb F\) 上的多项式 \(f_1(x),f_2(x),\cdots,f_m(x)\) 互素的充要条件是存在 \(\mathbb F\) 上的多项式 \(g_1(x),\allowbreak g_2(x),\allowbreak\cdots,\allowbreak g_m(x)\)，使得
+\[
+f_1(x)g_1(x)+f_2(x)g_2(x)+\cdots+f_m(x)g_m(x)=1.
+\]
+下面几个例题是应用互素多项式性质的例子。
+
+\BookEntry{例 5.8}{ex:white-5-8}
+设 \(f(x)\) 和 \(g(x)\) 互素，求证：\(f(x^m)\) 和 \(g(x^m)\) 也互素，其中 \(m\) 为任一正整数。
+
+\textbf{证明}\enspace 因为 \(f(x)\) 和 \(g(x)\) 互素，故存在多项式 \(u(x),v(x)\)，使得
+\[
+f(x)u(x)+g(x)v(x)=1,
+\]
+从而有
+\[
+f(x^m)u(x^m)+g(x^m)v(x^m)=1,
+\]
+于是 \(f(x^m)\) 和 \(g(x^m)\) 互素。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.9}{ex:white-5-9}
+设 \((f(x),g(x))=1\)，求证：\((f(x)g(x),f(x)+g(x))=1\)。
+
+\textbf{证明}\enspace 由已知条件不难看出，\((f(x),f(x)+g(x))=1\)，\((g(x),f(x)+g(x))=1\)。再由 \S\S\ 5.1.3 中互素多项式的性质 (5) 即得 \((f(x)g(x),f(x)+g(x))=1\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.10}{ex:white-5-10}
+设 \(f_1(x),\cdots,f_m(x),g_1(x),\cdots,g_n(x)\) 为多项式，且
+\[
+(f_i(x),g_j(x))=1,\quad 1\le i\le m;\ 1\le j\le n,
+\]
+求证：
+\[
+(f_1(x)f_2(x)\cdots f_m(x),g_1(x)g_2(x)\cdots g_n(x))=1.
+\]
+\textbf{证明}\enspace 利用 \S\S\ 5.1.3 中互素多项式的性质 (5) 以及归纳法即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.11}{ex:white-5-11}
+求证：\((f(x),g(x))=1\) 的充要条件是对任意给定的正整数 \(m,n\)，\((f(x)^m,\allowbreak g(x)^n)=1\)。
+
+\textbf{证明}\enspace 必要性由\hyperref[ex:white-5-10]{例 5.10} 即得。反过来，若非常数多项式 \(d(x)\) 是 \(f(x)\) 和 \(g(x)\) 的公因式，则它也是 \(f(x)^m\) 和 \(g(x)^n\) 的公因式，因此 \(f(x)^m\) 和 \(g(x)^n\) 不可能互素。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.12}{ex:white-5-12}
+（中国剩余定理）设 \(g_1(x),\cdots,g_n(x)\) 是两两互素的多项式，\(r_1(x),\cdots,r_n(x)\) 是 \(n\) 个多项式。求证：存在多项式 \(f(x)\)，使得 \(f(x)=g_i(x)q_i(x)+r_i(x)\)（\(1\le i\le n\)）。
+
+%% 来源：PDF 257 / 原印 247
+\textbf{证明}\enspace 先证存在多项式 \(f_i(x)\)，使得对任意的 \(i\)，有
+\[
+f_i(x)=g_i(x)p_i(x)+1,\quad g_j(x)\mid f_i(x)\quad(j\ne i).
+\]
+一旦得证，只需令 \(f(x)=r_1(x)f_1(x)+\cdots+r_n(x)f_n(x)\) 即可。现构造 \(f_1(x)\) 如下。因为 \(g_1(x)\) 和 \(g_j(x)\)（\(j\ne1\)）互素，故存在 \(u_j(x),v_j(x)\)，使得
+\[
+g_1(x)u_j(x)+g_j(x)v_j(x)=1.
+\]
+令
+\[
+\begin{aligned}
+f_1(x)&=g_2(x)v_2(x)\cdots g_n(x)v_n(x)\\
+&=(1-g_1(x)u_2(x))\cdots(1-g_1(x)u_n(x)),
+\end{aligned}
+\]
+显然 \(f_1(x)\) 符合要求。同理可构造 \(f_i(x)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.13}{ex:white-5-13}
+设 \((f(x),g(x))=d(x)\)，\([f(x),g(x)]=h(x)\)，求证：
+\[
+(f(x)^n,g(x)^n)=d(x)^n,\quad [f(x)^n,g(x)^n]=h(x)^n.
+\]
+\textbf{证明}\enspace 不妨设 \(f(x),g(x)\) 都是首一多项式，\(f(x)=f_1(x)d(x)\)，\(g(x)=g_1(x)d(x)\)，则 \((f_1(x),g_1(x))=1\)，\(h(x)=f_1(x)g_1(x)d(x)\)。由\hyperref[ex:white-5-11]{例 5.11} 可知，\((f_1(x)^n,g_1(x)^n)=1\)，从而
+\[
+(f(x)^n,g(x)^n)=(f_1(x)^nd(x)^n,g_1(x)^nd(x)^n)=d(x)^n.
+\]
+从 \(f(x)^ng(x)^n=(f(x)^n,g(x)^n)[f(x)^n,g(x)^n]=d(x)^n[f(x)^n,g(x)^n]\) 可得
+\[
+[f(x)^n,g(x)^n]=f_1(x)^ng_1(x)^nd(x)^n=h(x)^n.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 5.14}{ex:white-5-14}
+设 \(f(x)=x^m-1\)，\(g(x)=x^n-1\)，求证：\((f(x),g(x))=x^d-1\)，其中 \(d\) 是 \(m,n\) 的最大公因子。
+
+\textbf{证法 1}\enspace 不妨设 \(m\ge n,\ m=nq+r\)，先证明 \((x^m-1,x^n-1)=(x^r-1,x^n-1)\)。假设 \(d_1(x)=(x^m-1,x^n-1)\)，\(d_2(x)=(x^r-1,x^n-1)\)。注意到
+\[
+x^m-1=x^{nq+r}-1=x^r(x^{nq}-1)+(x^r-1),
+\]
+\((x^n-1)\mid(x^{nq}-1)\)，故 \(d_1(x)\mid(x^r-1)\)，从而 \(d_1(x)\mid d_2(x)\)。从上式也可以看出 \(d_2(x)\mid(x^m-1)\)，从而 \(d_2(x)\mid d_1(x)\)，因此 \(d_1(x)=d_2(x)\)。又设 \(n=q_1r+r_1\)，则 \((x^m-1,x^n-1)=(x^n-1,x^r-1)=(x^r-1,x^{r_1}-1)\)。再由辗转相除，有某个 \(r_{s-1}=q_{s+1}r_s\)，其中 \(r_s=d\) 是 \(m,n\) 的最大公因子，于是 \((x^m-1,x^n-1)=(x^{r_{s-1}}-1,x^{r_s}-1)=x^d-1\)。
+
+%% 来源：PDF 258 / 原印 248（至 §5.4 前）
+\WhiteErrataSource{258}%
+\textbf{证法 2}\enspace 只需求出 \(f(x),g(x)\) 的公根。\(f(x)\) 的根为
+\[
+\cos\frac{2k\pi}{m}+\mathrm i\sin\frac{2k\pi}{m},\quad 1\le k\le m,
+\]
+\(g(x)\) 的根为
+\[
+\cos\frac{2k\pi}{n}+\mathrm i\sin\frac{2k\pi}{n},\quad 1\le k\le n,
+\]
+则公根为
+\[
+\cos\frac{2k\pi}{d}+\mathrm i\sin\frac{2k\pi}{d},\quad 1\le k\le d.
+\]
+这就是 \(x^d-1\) 的全部根，于是结论成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.15}{ex:white-5-15}
+设 \((f(x),g(x))=d(x)\)，求证：对任意的正整数 \(n\)，
+\[
+(f(x)^n,f(x)^{n-1}g(x),\cdots,g(x)^n)=d(x)^n.
+\]
+\textbf{证明}\enspace 显然 \(d(x)^n\) 是 \(f(x)^{n-k}g(x)^k\)（\(0\le k\le n\)）的公因式。又假设
+\[
+f(x)u(x)+g(x)v(x)=d(x),
+\]
+两边同时 \(n\) 次方即可证明 \(d(x)^n\) 是 \(f(x)^{n-k}g(x)^k\)（\(0\le k\le n\)）的最大公因式。\(\mdlgwhtsquare\)

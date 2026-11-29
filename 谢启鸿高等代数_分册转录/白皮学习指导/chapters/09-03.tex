@@ -1,0 +1,235 @@
+% 原 PDF 511，原印 501。自 §9.3 标题起。
+\section{Gram-Schmidt 正交化方法和正交补空间}
+设 $V$ 为 $n$ 维内积空间，则由\hyperref[ex:9.4]{例 9.4} 可知，任一 $n$ 阶正定实对称矩阵（正定 Hermite 矩阵）$\symbfit{H}$ 都能成为 $V$ 的某组基的 Gram 矩阵。特别地，取 $\symbfit{H}=\symbfit{I}_n$，则存在 $V$ 的一组基 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$，使得它的 Gram 矩阵就是单位矩阵 $\symbfit{I}_n$，即 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 是 $V$ 的一组标准正交基。由\hyperref[ex:9.3]{例 9.3} 我们也可以具体地构造出一组标准正交基，以下不妨设 $V$ 是欧氏空间。首先，任取 $V$ 的一组基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$，设其 Gram 矩阵为 $\symbfit{G}$，则 $\symbfit{G}$ 是正定实对称矩阵。其次，通过对称初等变换法可将 $\symbfit{G}$ 化为单位矩阵 $\symbfit{I}_n$，即存在 $n$ 阶非异实矩阵 $\symbfit{C}=(c_{ij})$，使得 $\symbfit{C}'\symbfit{G}\symbfit{C}=\symbfit{I}_n$。最后，令
+\[
+(\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n)=(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n)\symbfit{C},
+\]
+即 $\symbfit{f}_j=\sum_{i=1}^n c_{ij}\symbfit{e}_i$，则 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 是 $V$ 的一组基，并且它的 Gram 矩阵就是 $\symbfit{C}'\symbfit{G}\symbfit{C}=\symbfit{I}_n$。从上述过程不难看出，因为当 $n\ge2$ 时，过渡矩阵 $\symbfit{C}$ 有无穷多种选法，所以可构造出 $V$ 的无穷多组标准正交基。
+
+从几何的层面上看，上述构造标准正交基的代数方法虽然简单，但缺乏几何直观和意义。然而，Gram-Schmidt 方法却是一个从几何直观入手的向量组的正交化方法，具有重要的几何意义。Gram-Schmidt 方法（具体公式参考 \S\S~9.1.2）粗略地说就是，如果前 $k-1$ 个向量 $\symbfit{v}_1,\dots,\symbfit{v}_{k-1}$ 已经两两正交，那么只要将第 $k$ 个向量 $\symbfit{u}_k$ 减去其在 $\symbfit{v}_1,\dots,\symbfit{v}_{k-1}$ 张成子空间上的正交投影，即可得到与 $\symbfit{v}_1,\dots,\symbfit{v}_{k-1}$ 都正交的向量 $\symbfit{v}_k$。特别地，若 $\{\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n\}$ 是欧氏空间 $V$ 的一组基，则通过 Gram-Schmidt 方法可得到一组正交基 $\{\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n\}$，再将每个基向量标准化，即可得到 $V$ 的一组标准正交基 $\{\symbfit{w}_1,\symbfit{w}_2,\dots,\symbfit{w}_n\}$。这 3 组基之间的关系为
+\[
+(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n)=(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n)\symbfit{B}=(\symbfit{w}_1,\symbfit{w}_2,\dots,\symbfit{w}_n)\symbfit{C},
+\]
+其中 $\symbfit{B}$ 是主对角元全为 1 的上三角矩阵，$\symbfit{C}$ 是主对角元全为正实数的上三角矩阵。设 $\symbfit{A}=\symbfit{G}(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n)$，$\symbfit{D}=\symbfit{G}(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n)$ 分别是对应的 Gram 矩阵，则 $\symbfit{A}$
+% 原 PDF 512，原印 502。
+是正定实对称矩阵，$\symbfit{D}$ 是正定对角矩阵，由\hyperref[ex:9.3]{例 9.3} 可得 $\symbfit{A}$ 的如下分解：
+\[
+\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}=\symbfit{C}'\symbfit{C},
+\]
+这就是\hyperref[ex:8.12]{例 8.12} 中关于正定实对称矩阵 $\symbfit{A}$ 的两种分解，再由\hyperref[ex:8.12]{例 8.12} 后面的注可知上述两种分解的唯一性。因此，基 $\{\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n\}$ 的 Gram 矩阵的分解 $\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}$ 一一对应于通过 Gram-Schmidt 方法得到的正交基 $\{\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_n\}$，而 Gram 矩阵的 Cholesky 分解 $\symbfit{A}=\symbfit{C}'\symbfit{C}$ 则一一对应于通过 Gram-Schmidt 正交化和标准化得到的标准正交基 $\{\symbfit{w}_1,\symbfit{w}_2,\dots,\symbfit{w}_n\}$。
+
+除了求标准正交基之外，Gram-Schmidt 方法还有许多其他的应用。设 $V$ 是内积空间，$\symbfit{u}$ 是 $V$ 中的向量，$\{\symbfit{w}_1,\dots,\symbfit{w}_k\}$ 是子空间 $W$ 的一组标准正交基，则由 Gram-Schmidt 方法可知 $\symbfit{v}=\symbfit{u}-\sum_{i=1}^k(\symbfit{u},\symbfit{w}_i)\symbfit{w}_i$ 与 $\symbfit{w}_1,\dots,\symbfit{w}_k$ 正交。令 $\symbfit{w}=\sum_{i=1}^k(\symbfit{u},\symbfit{w}_i)\symbfit{w}_i$，则 $\symbfit{u}=\symbfit{v}+\symbfit{w}$ 且 $(\symbfit{v},\symbfit{w})=0$，于是 $\lVert \symbfit{u}\rVert^2=\lVert \symbfit{v}\rVert^2+\lVert \symbfit{w}\rVert^2$。由此可得
+\begin{enumerate}[label=(\arabic*)]
+\item Bessel 不等式：$\lVert \symbfit{u}\rVert^2\ge\lVert \symbfit{w}\rVert^2=\sum_{i=1}^k|(\symbfit{u},\symbfit{w}_i)|^2$；
+\item 向量 $\symbfit{u}$ 到子空间 $W$ 的距离为 $\lVert \symbfit{v}\rVert$，即 $\min_{\symbfit{x}\in W}\lVert \symbfit{u}-\symbfit{x}\rVert=\lVert \symbfit{v}\rVert$。
+\end{enumerate}
+我们来看 Gram-Schmidt 正交化方法及其应用的几道典型例题。
+
+\BookEntry{例 9.11}{ex:9.11}
+设 $V=\mathbb R[x]_n$ 为次数小于等于 $n$ 的实系数多项式构成的欧氏空间，对任意的 $f(x),g(x)$，其内积定义为 $(f(x),g(x))=\int_{-1}^1 f(x)g(x)\mathrm dx$（参考\hyperref[ex:9.1]{例 9.1} (5)）。设 $u_0(x)=1$，$u_k(x)=\frac{\mathrm d^k}{\mathrm dx^k}[(x^2-1)^k]\ (k\ge1)$，$m_k=\sqrt{\frac{2^{k+1}k!(2k)!}{(2k+1)!!}}\ (k\ge0)$。求证：从基 $\{1,x,\dots,x^n\}$ 出发，由 Gram-Schmidt 正交化方法得到的标准正交基为 $\left\{\frac{u_k(x)}{m_k},0\le k\le n\right\}$，称之为 Legendre 多项式。
+
+证明\quad 由 Gram-Schmidt 正交化方法，从 $1,x,x^2,x^3$ 可得标准正交基中前 4 个基向量分别为 $w_0(x)=\frac1{\sqrt2}$，$w_1(x)=\sqrt{\frac32}x$，$w_2(x)=\sqrt{\frac58}(3x^2-1)$，$w_3(x)=\sqrt{\frac78}(5x^3-3x)$，读者不难验证这就是 Legendre 多项式的前 4 个多项式。不过这样的计算很难推广到一般的情形，但我们可以通过验证 $\{u_k(x)\}$ 是一组正交基以及 Cholesky 分解与 Gram-Schmidt 正交化和标准化之间的一一对应来证明结论。
+
+首先注意到，对任意的 $j<k$，有 $\left.\frac{\mathrm d^j}{\mathrm dx^j}[(x^2-1)^k]\right|_{x=\pm1}=0$，故由分部积分可得
+\[
+(u_k(x),x^j)=\int_{-1}^1\frac{\mathrm d^k}{\mathrm dx^k}[(x^2-1)^k]x^j\mathrm dx
+=-j\int_{-1}^1\frac{\mathrm d^{k-1}}{\mathrm dx^{k-1}}[(x^2-1)^k]x^{j-1}\mathrm dx.
+\]
+不断做下去可知，当 $j<k$ 时，$(u_k(x),x^j)=0$；$(u_k(x),x^k)=(-1)^kk!\int_{-1}^1(x^2-1)^k\mathrm dx$。注意到 $u_k(x)$ 是一个 $k$ 次多项式且首项系数为 $2k(2k-1)\cdots(k+1)$，由上述结果并%
+% 原 PDF 513，原印 503。
+且经过进一步的计算可知，
+\[
+\lVert u_k(x)\rVert^2=\frac{2^{k+1}k!(2k)!}{(2k+1)!!},\quad (u_k(x),u_l(x))=0\ (k>l),
+\]
+因此 $\left\{\frac{u_k(x)}{m_k},0\le k\le n\right\}$ 是 $V$ 的一组标准正交基。设从基 $\{1,x,\dots,x^n\}$ 到基 $\bigl\{\frac{u_k(x)}{m_k},\allowbreak 0\le k\le n\bigr\}$ 的过渡矩阵为 $\symbfit{P}$，基 $\{1,x,\dots,x^n\}$ 的 Gram 矩阵为 $\symbfit{A}$，则 $\symbfit{P}$ 是一个主对角元全大于零的上三角矩阵，且由\hyperref[ex:9.3]{例 9.3} 可得 $\symbfit{I}_{n+1}=\symbfit{P}'\symbfit{A}\symbfit{P}$，从而 $\symbfit{A}=(\symbfit{P}^{-1})'\symbfit{P}^{-1}$ 是 Cholesky 分解。由 Cholesky 分解的唯一性以及它与 Gram-Schmidt 正交化和标准化之间的一一对应可知，$\left\{\frac{u_k(x)}{m_k},0\le k\le n\right\}$ 就是从基 $\{1,x,\dots,x^n\}$ 出发由 Gram-Schmidt 正交化方法得到的标准正交基。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.12}{ex:9.12}
+设 $V=\mathbb R[x]_3$ 为次数小于等于 3 的实系数多项式构成的欧氏空间，其内积定义同\hyperref[ex:9.11]{例 9.11}，试求 $\min_{f(x)\in V}\int_{-1}^{1}(\mathrm e^x-f(x))^2\mathrm dx$。
+
+解\quad 本题即求 $\min_{f(x)\in V}\lVert\mathrm e^x-f(x)\rVert^2$。由\hyperref[ex:9.11]{例 9.11} 可知，$V$ 的一组标准正交基为 $w_0(x)=\frac1{\sqrt2}$，$w_1(x)=\sqrt{\frac32}x$，$w_2(x)=\sqrt{\frac58}(3x^2-1)$，$w_3(x)=\sqrt{\frac78}(5x^3-3x)$，经计算可得 $(\mathrm e^x,w_0(x))=\frac{\sqrt2}2(\mathrm e-\mathrm e^{-1})$，$(\mathrm e^x,w_1(x))=\sqrt6\mathrm e^{-1}$，$(\mathrm e^x,w_2(x))=\frac{\sqrt{10}}2(\mathrm e-7\mathrm e^{-1})$，$(\mathrm e^x,w_3(x))=\frac{\sqrt{14}}2(37\mathrm e^{-1}-5\mathrm e)$。因此，由 Gram-Schmidt 方法的几何意义可得
+\[
+\begin{aligned}
+&\min_{f(x)\in V}\lVert\mathrm e^x-f(x)\rVert^2
+=\Bigl\lVert\mathrm e^x-\sum_{i=0}^3(\mathrm e^x,w_i(x))w_i(x)\Bigr\rVert^2\\
+={}&\biggl\lVert\mathrm e^x-\frac12(\mathrm e-\mathrm e^{-1})-3\mathrm e^{-1}x-\frac54(\mathrm e-7\mathrm e^{-1})(3x^2-1)\\
+&\qquad-\frac74(37\mathrm e^{-1}-5\mathrm e)(5x^3-3x)\biggr\rVert^2\\
+\approx{}&0.00002228887.\quad\mdlgwhtsquare
+\end{aligned}
+\]
+列向量组的 Gram-Schmidt 正交化还给出了矩阵的 $QR$ 分解，这可以看成是 Gram-Schmidt 正交化方法的另一个应用。
+
+\BookEntry{例 9.13}{ex:9.13}
+设 $\symbfit{A}$ 是 $n$ 阶实（复）矩阵，则 $\symbfit{A}$ 可分解为 $\symbfit{A}=\symbfit{Q}\symbfit{R}$，其中 $\symbfit{Q}$ 是正交（酉）矩阵，$\symbfit{R}$ 是一个主对角元全大于等于零的上三角矩阵，并且若 $\symbfit{A}$ 是可逆矩阵，则这样的分解必唯一。
+
+\leavevmode\phantomsection\label{ex:9.13-proof1}证明\quad 设 $\symbfit{A}$ 是 $n$ 阶实矩阵，$\symbfit{A}=(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n)$ 是 $\symbfit{A}$ 的列分块。考虑 $n$ 维实列向量空间 $\mathbb R^n$，并取其标准内积，我们先通过类似于 Gram-Schmidt 方法的正交化%
+% 原 PDF 514，原印 504。
+过程，把 $\{\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n\}$ 变成一组两两正交的向量 $\{\symbfit{w}_1,\symbfit{w}_2,\dots,\symbfit{w}_n\}$，并且 $\symbfit{w}_k$ 或者是零向量或者是单位向量。
+
+我们用数学归纳法来定义上述向量 $\symbfit{w}_k\ (1\le k\le n)$。假设 $\symbfit{w}_1,\dots,\symbfit{w}_{k-1}$ 已经定义好，现来定义 $\symbfit{w}_k$。令
+\[
+\symbfit{v}_k=\symbfit{u}_k-\sum_{j=1}^{k-1}(\symbfit{u}_k,\symbfit{w}_j)\symbfit{w}_j,
+\]
+若 $\symbfit{v}_k=\symbf{0}$，则令 $\symbfit{w}_k=\symbf{0}$；若 $\symbfit{v}_k\ne\symbf{0}$，则令 $\symbfit{w}_k=\frac{\symbfit{v}_k}{\lVert \symbfit{v}_k\rVert}$。容易验证 $\{\symbfit{w}_1,\symbfit{w}_2,\dots,\symbfit{w}_n\}$ 是一组两两正交的向量，$\symbfit{w}_k$ 或者是零向量或者是单位向量，并且满足：
+\begin{equation}\label{eq:9.5}
+\symbfit{u}_k=\sum_{j=1}^{k-1}(\symbfit{u}_k,\symbfit{w}_j)\symbfit{w}_j+\lVert \symbfit{v}_k\rVert \symbfit{w}_k,\quad 1\le k\le n.
+\end{equation}
+由上式可得
+\begin{equation}\label{eq:9.6}
+\symbfit{A}=(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n)=(\symbfit{w}_1,\symbfit{w}_2,\dots,\symbfit{w}_n)\symbfit{R},
+\end{equation}
+其中 $\symbfit{R}$ 是一个上三角矩阵且主对角元依次为 $\lVert \symbfit{v}_1\rVert,\lVert \symbfit{v}_2\rVert,\dots,\lVert \symbfit{v}_n\rVert$，全大于等于零，并且由 (9.5) 式可知，如果 $\symbfit{w}_k=\symbf{0}$，则 $\symbfit{R}$ 的第 $k$ 行元素全为零。
+
+假设 $\symbfit{w}_{i_1},\symbfit{w}_{i_2},\dots,\symbfit{w}_{i_r}$ 是其中的非零向量全体，则可将它们扩张为 $\mathbb R^n$ 的一组标准正交基 $\{\widetilde{\symbfit{w}}_1,\widetilde{\symbfit{w}}_2,\dots,\widetilde{\symbfit{w}}_n\}$，其中 $\widetilde{\symbfit{w}}_j=\symbfit{w}_j\ (j=i_1,i_2,\dots,i_r)$。令 $\symbfit{Q}=(\widetilde{\symbfit{w}}_1,\widetilde{\symbfit{w}}_2,\dots,\widetilde{\symbfit{w}}_n)$，则 $\symbfit{Q}$ 是正交矩阵。注意到若 $\symbfit{w}_k=\symbf{0}$，则 $\symbfit{R}$ 的第 $k$ 行元素全为零，此时用 $\widetilde{\symbfit{w}}_k$ 代替 $\symbfit{w}_k$ 仍然可使 (9.6) 式成立，因此
+\[
+\symbfit{A}=(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n)=(\widetilde{\symbfit{w}}_1,\widetilde{\symbfit{w}}_2,\dots,\widetilde{\symbfit{w}}_n)\symbfit{R}=\symbfit{Q}\symbfit{R},
+\]
+从而得到了 $\symbfit{A}$ 的 $QR$ 分解。
+
+若可逆实矩阵 $\symbfit{A}$ 有两个 $QR$ 分解 $\symbfit{A}=\symbfit{Q}\symbfit{R}=\symbfit{Q}_1\symbfit{R}_1$，则 $\symbfit{Q}^{-1}\symbfit{Q}_1=\symbfit{R}\symbfit{R}_1^{-1}$。因为正交矩阵的逆矩阵和乘积仍是正交矩阵，上三角矩阵的逆矩阵和乘积仍是上三角矩阵，故 $\symbfit{Q}^{-1}\symbfit{Q}_1=\symbfit{R}\symbfit{R}_1^{-1}$ 是正交上三角矩阵，从而是正交对角矩阵。又因为正交对角矩阵的主对角元只能是 1 或 $-1$，且 $\symbfit{R}\symbfit{R}_1^{-1}$ 的主对角元全大于零，故 $\symbfit{R}\symbfit{R}_1^{-1}=\symbfit{I}_n$，从而 $\symbfit{R}_1=\symbfit{R}$，$\symbfit{Q}_1=\symbfit{Q}$，分解唯一性得证。复矩阵情形的证明完全类似。 $\mdlgwhtsquare$
+
+\BookEntry{例 8.12 和例 8.78}{ex:8.12-8.78-in-9.3}
+证明下列关于 $n$ 阶实对称矩阵 $\symbfit{A}=(a_{ij})$ 的命题等价：
+\begin{enumerate}[label=(\arabic*)]
+\item $\symbfit{A}$ 是正定阵（半正定阵）；
+\item 存在主对角元全等于 1 的上三角矩阵 $\symbfit{B}$ 和主对角元全为正数（非负实数）的对角矩阵 $\symbfit{D}$，使得 $\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}$；
+\item 存在主对角元全为正数（非负实数）的上三角矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。
+\end{enumerate}
+% 原 PDF 515，原印 505。
+\WhiteErrataSource{515}%
+\leavevmode\phantomsection\label{ex:8.12-8.78-in-9.3-proof2}证法 2\quad 因为半正定阵 $\symbfit{A}$ 是正定阵当且仅当 $\symbfit{A}$ 是可逆矩阵，所以由可逆性和例 8.78 的结论很容易推出例 8.12 的结论，下面只证明例 8.78。
+
+(1) $\Rightarrow$ (3)、(2)：因为 $\symbfit{A}$ 半正定，故存在实矩阵 $\symbfit{P}$，使得 $\symbfit{A}=\symbfit{P}'\symbfit{P}$。用\hyperref[ex:9.13-proof1]{例 9.13} 证法 1 的构造取 $\symbfit{P}=\symbfit{Q}\symbfit{C}$ 为 $QR$ 分解，其中 $\symbfit{Q}$ 是正交矩阵，$\symbfit{C}$ 是主对角元全大于等于零的上三角矩阵，则 $\symbfit{A}=(\symbfit{Q}\symbfit{C})'(\symbfit{Q}\symbfit{C})=\symbfit{C}'(\symbfit{Q}'\symbfit{Q})\symbfit{C}=\symbfit{C}'\symbfit{C}$。由\hyperref[ex:9.13]{例 9.13} 的证明可知，若 $\symbfit{C}=(c_{ij})$ 的第 $(i,i)$ 元素 $c_{ii}=0$，则 $\symbfit{C}$ 的第 $i$ 行元素全为零。令 $\symbfit{D}=\operatorname{diag}\{c_{11}^2,c_{22}^2,\dots,c_{nn}^2\}$，且 $\symbfit{B}=(b_{ij})$ 定义为：若 $c_{ii}>0$，则 $b_{ij}=\frac{c_{ij}}{c_{ii}}\ (1\le j\le n)$；若 $c_{ii}=0$，则 $b_{ij}=\delta_{ij}\ (1\le j\le n)$，其中 $\delta_{ij}$ 是 Kronecker 符号。容易验证 $\symbfit{B}$ 是主对角元全等于 1 的上三角矩阵且 $\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}$。
+
+(2) $\Rightarrow$ (1) 和 (3) $\Rightarrow$ (1) 都是显然的。 $\mdlgwhtsquare$
+
+注\quad 事实上，正定阵的 Cholesky 分解和非异阵的 $QR$ 分解从某种意义上看是等价的。上面的证明即是由非异阵的 $QR$ 分解推出正定阵的 Cholesky 分解。反之，对任一非异实矩阵 $\symbfit{A}$，$\symbfit{A}'\symbfit{A}$ 是正定阵，设 $\symbfit{A}'\symbfit{A}=\symbfit{R}'\symbfit{R}$ 是 Cholesky 分解，其中 $\symbfit{R}$ 是主对角元全大于零的上三角矩阵。令 $\symbfit{Q}=\symbfit{A}\symbfit{R}^{-1}$，则 $\symbfit{Q}'\symbfit{Q}=(\symbfit{A}\symbfit{R}^{-1})'(\symbfit{A}\symbfit{R}^{-1})=(\symbfit{R}')^{-1}(\symbfit{A}'\symbfit{A})\symbfit{R}^{-1}=(\symbfit{R}')^{-1}(\symbfit{R}'\symbfit{R})\symbfit{R}^{-1}=\symbfit{I}_n$，即 $\symbfit{Q}$ 是正交矩阵，从而 $\symbfit{A}=\symbfit{Q}\symbfit{R}$ 是 $QR$ 分解。从几何的层面上看，上述两种矩阵分解都等价于 Gram-Schmidt 正交化和标准化过程，所以它们之间的等价性是自然的。
+
+在内积空间中使用标准正交基通常可以简化问题的讨论。例如，因为标准正交基的 Gram 矩阵是单位矩阵 $\symbfit{I}_n$，故通过坐标向量表示内积的 (9.2) 式就变成了列向量空间中的标准内积，这为我们讨论进一步的问题（如保积同构、伴随算子等）提供了方便。\hyperref[ex:9.14]{下面的例题}推广了\hyperref[ex:9.4]{例 9.4}，利用标准正交基可以简化其证明过程。
+
+\BookEntry{例 9.14}{ex:9.14}
+设 $V$ 是 $n$ 维欧氏空间，$\symbfit{A}$ 是 $m$ 阶半正定实对称矩阵且 $\mathrm r(\symbfit{A})=r\le n$，求证：必存在 $V$ 上的向量组 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m\}$，使得其 Gram 矩阵就是 $\symbfit{A}$。
+
+证明\quad 采用与\hyperref[ex:9.3]{例 9.3} 类似的讨论可证明：若向量组 $\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m\}$ 与 $\{\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_k\}$ 满足 $\symbfit{\alpha}_j=\allowbreak \sum_{i=1}^k c_{ij}\symbfit{\beta}_i\ (1\le j\le m)$，即 $(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m)=\allowbreak (\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_k)\symbfit{C}$，其中 $\symbfit{C}=\allowbreak (c_{ij})_{k\times m}$，则有
+\[
+\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m)=\symbfit{C}'\symbfit{G}(\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_k)\symbfit{C}.
+\]
+因为 $\symbfit{A}$ 是秩为 $r$ 的 $m$ 阶半正定阵，故由第 8 章解答题 12 可知，存在 $r\times m$ 实矩阵 $\symbfit{T}$，使得 $\symbfit{A}=\symbfit{T}'\symbfit{T}$。取 $V$ 的一组标准正交基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$，令
+\[
+(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m)=(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_r)\symbfit{T},
+\]
+% 原 PDF 516，原印 506。
+\WhiteErrataSource{516}%
+则由上面的结论即得
+\[
+\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m)=\symbfit{T}'\symbfit{G}(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_r)\symbfit{T}=\symbfit{T}'\symbfit{T}=\symbfit{A}.\quad\mdlgwhtsquare
+\]
+下面 3 个例题反映了 Gram-Schmidt 正交化方法对向量组的 Gram 矩阵的影响。
+
+\BookEntry{例 9.15}{ex:9.15}
+证明：若用 Gram-Schmidt 方法将线性无关的向量组 $\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m$ 变成正交向量组 $\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m$，则这两组向量的 Gram 矩阵的行列式值不变，即
+\[
+|\symbfit{G}(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m)|=|\symbfit{G}(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m)|=\lVert \symbfit{v}_1\rVert^2\lVert \symbfit{v}_2\rVert^2\cdots\lVert \symbfit{v}_m\rVert^2.
+\]
+证明\quad 先证实内积情形。由 Gram-Schmidt 正交化过程可得
+\[
+(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m)=(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m)\symbfit{B},
+\]
+其中 $\symbfit{B}$ 是一个主对角元全为 1 的上三角矩阵，再由\hyperref[ex:9.14]{例 9.14} 的证明过程可得
+\[
+\symbfit{G}(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m)=\symbfit{B}'\symbfit{G}(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m)\symbfit{B}.
+\]
+注意到 $\symbfit{G}(\symbfit{v}_1,\symbfit{v}_2,\dots,\symbfit{v}_m)$ 是主对角元分别为 $\lVert \symbfit{v}_1\rVert^2,\lVert \symbfit{v}_2\rVert^2,\dots,\lVert \symbfit{v}_m\rVert^2$ 的对角矩阵，故上式两边同取行列式即得结论。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.16}{ex:9.16}
+证明下列不等式：
+\[
+0\le |\symbfit{G}(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m)|\le\lVert \symbfit{u}_1\rVert^2\lVert \symbfit{u}_2\rVert^2\cdots\lVert \symbfit{u}_m\rVert^2,
+\]
+后一个等号成立的充要条件是 $\symbfit{u}_i$ 两两正交或者某个 $\symbfit{u}_i=\symbf{0}$。
+
+证明\quad 先证实内积情形。记 $\symbfit{G}(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m)=\symbfit{G}$。由\hyperref[ex:9.5]{例 9.5} 知 $\symbfit{G}$ 是一个半正定实对称矩阵，故由\hyperref[ex:8.26]{例 8.26} 可知 $|\symbfit{G}|\ge0$。对第二个不等式，我们分情况讨论。若 $\symbfit{G}$ 是非正定的半正定阵，则 $0=|\symbfit{G}|\le\lVert \symbfit{u}_1\rVert^2\lVert \symbfit{u}_2\rVert^2\cdots\lVert \symbfit{u}_m\rVert^2$，并且等号成立的充要条件是某个 $\symbfit{u}_i=\symbf{0}$。若 $\symbfit{G}$ 是正定阵，则由\hyperref[ex:9.5]{例 9.5} 可知 $\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m$ 线性无关。由 Gram-Schmidt 正交化过程可得
+\[
+\symbfit{v}_i=\symbfit{u}_i-\sum_{j=1}^{i-1}\frac{(\symbfit{u}_i,\symbfit{v}_j)}{\lVert \symbfit{v}_j\rVert^2}\symbfit{v}_j.
+\]
+再由勾股定理可得 $\lVert \symbfit{u}_i\rVert^2=\lVert \symbfit{v}_i\rVert^2+\sum_{j=1}^{i-1}\frac{(\symbfit{u}_i,\symbfit{v}_j)^2}{\lVert \symbfit{v}_j\rVert^2}\ge\lVert \symbfit{v}_i\rVert^2>0$。最后由\hyperref[ex:9.15]{例 9.15} 可得
+\[
+|\symbfit{G}(\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_m)|=\lVert \symbfit{v}_1\rVert^2\lVert \symbfit{v}_2\rVert^2\cdots\lVert \symbfit{v}_m\rVert^2
+\le\lVert \symbfit{u}_1\rVert^2\lVert \symbfit{u}_2\rVert^2\cdots\lVert \symbfit{u}_m\rVert^2,
+\]
+等号成立当且仅当 $\lVert \symbfit{v}_i\rVert^2=\lVert \symbfit{u}_i\rVert^2\ (1\le i\le m)$，这也当且仅当 $\symbfit{v}_i=\symbfit{u}_i\ (1\le i\le m)$，从而当且仅当 $\symbfit{u}_i$ 两两正交。 $\mdlgwhtsquare$
+
+% 原 PDF 517，原印 507。
+\BookEntry{例 9.17}{ex:9.17}
+设 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶实矩阵，证明下列 Hadamard 不等式：
+\[
+|\symbfit{A}|^2\le\prod_{j=1}^n\sum_{i=1}^n a_{ij}^2.
+\]
+证明\quad 设 $\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n$ 是 $\symbfit{A}$ 的 $n$ 个列向量，则 $\symbfit{G}=\symbfit{A}'\symbfit{A}$ 可以看成是 $\symbfit{u}_1,\symbfit{u}_2,\dots,\symbfit{u}_n$ 在 $\mathbb R^n$ 的标准内积下的 Gram 矩阵。由\hyperref[ex:9.16]{例 9.16} 可得
+\[
+|\symbfit{A}|^2=|\symbfit{A}'\symbfit{A}|=|\symbfit{G}|\le\prod_{j=1}^n\lVert \symbfit{u}_j\rVert^2=\prod_{j=1}^n\sum_{i=1}^n a_{ij}^2.\quad\mdlgwhtsquare
+\]
+注\quad (1) \hyperref[ex:9.16]{例 9.16} 和例 9.17 还可以直接由\hyperref[ex:8.68]{例 8.68} 得到。另外，利用 Hadamard 不等式可以证明如下结论：若 $n$ 阶实矩阵 $\symbfit{A}=(a_{ij})$ 满足 $|a_{ij}|\le M\ (1\le i,j\le n)$，则 $|\symbfit{A}|\le M^n\cdot n^{\frac n2}$。这些证明的细节留给读者自行完成。
+
+(2) \hyperref[ex:9.15]{例 9.15} 和\hyperref[ex:9.16]{例 9.16} 的结论对复内积空间也成立，不过证明中有两个细微之处需要修改，请读者自行完成。因此对 $n$ 阶复矩阵 $\symbfit{A}=(a_{ij})$，用相同的方法可以证明：
+\[
+|\det \symbfit{A}|^2\le\prod_{j=1}^n\sum_{i=1}^n|a_{ij}|^2.
+\]
+有限维内积空间 $V$ 是任一子空间 $U$ 与其正交补空间 $U^\perp$ 的正交直和，因此我们经常利用正交补空间配合数学归纳法证明关于内积空间以及线性算子的某些重要命题。关于正交补空间的验证，常常利用有限维空间中的维数关系，它可以使证明更加简洁。我们先来看正交补空间性质的两道例题。
+
+\BookEntry{例 9.18}{ex:9.18}
+设 $U_1,U_2,U$ 是 $n$ 维内积空间 $V$ 的子空间，求证：
+\begin{enumerate}[label=(\arabic*)]
+\item $(U^\perp)^\perp=U$；
+\item $(U_1+U_2)^\perp=U_1^\perp\cap U_2^\perp$；
+\item $(U_1\cap U_2)^\perp=U_1^\perp+U_2^\perp$；
+\item $V^\perp=0$，$0^\perp=V$。
+\end{enumerate}
+
+证明\quad (1) 因为 $V=U^\perp\oplus(U^\perp)^\perp$，故 $\dim(U^\perp)^\perp=n-\dim U^\perp=\dim U$。另一方面，显然有 $U\subseteq(U^\perp)^\perp$，因此 $(U^\perp)^\perp=U$。
+
+(2) 显然 $(U_1+U_2)^\perp\subseteq U_1^\perp$，$(U_1+U_2)^\perp\subseteq U_2^\perp$，于是 $(U_1+U_2)^\perp\subseteq U_1^\perp\cap U_2^\perp$。反之，对任一 $\symbfit{\alpha}\in U_1^\perp\cap U_2^\perp$，$\symbfit{\beta}\in U_1+U_2$，记 $\symbfit{\beta}=\symbfit{\beta}_1+\symbfit{\beta}_2$，其中 $\symbfit{\beta}_1\in U_1$，$\symbfit{\beta}_2\in U_2$，则
+\[
+(\symbfit{\alpha},\symbfit{\beta})=(\symbfit{\alpha},\symbfit{\beta}_1+\symbfit{\beta}_2)=(\symbfit{\alpha},\symbfit{\beta}_1)+(\symbfit{\alpha},\symbfit{\beta}_2)=0,
+\]
+故 $\symbfit{\alpha}\in(U_1+U_2)^\perp$，于是 $U_1^\perp\cap U_2^\perp\subseteq(U_1+U_2)^\perp$。因此 $(U_1+U_2)^\perp=U_1^\perp\cap U_2^\perp$。
+
+(3) 由 (1) 及 (2)，有 $(U_1^\perp+U_2^\perp)^\perp=(U_1^\perp)^\perp\cap(U_2^\perp)^\perp=U_1\cap U_2$。
+
+(4) 显然成立。 $\mdlgwhtsquare$
+
+% 原 PDF 518，原印 508。
+\BookEntry{例 9.19}{ex:9.19}
+设 $S$ 是 $n$ 维内积空间 $V$ 的子集，证明：
+\begin{enumerate}[label=(\arabic*)]
+\item $S^\perp=\{\symbfit{\alpha}\in V\mid(\symbfit{\alpha},S)=0\}$ 是 $V$ 的子空间；
+\item $(S^\perp)^\perp$ 等于由 $S$ 生成的子空间。
+\end{enumerate}
+证明\quad (1) 显然成立，下证明 (2)。设 $S$ 生成的子空间为 $U$，一方面有 $U^\perp\subseteq S^\perp$。另一方面，对任一 $\symbfit{v}\in S^\perp$，$\symbfit{u}\in U$，将 $\symbfit{u}$ 表示为 $S$ 中向量的线性组合，$\symbfit{u}=a_1\symbfit{x}_1+\cdots+a_k\symbfit{x}_k$，其中 $\symbfit{x}_i\in S$。由 $(\symbfit{x}_i,\symbfit{v})=0$ 可得 $(\symbfit{u},\symbfit{v})=0$，于是 $\symbfit{v}\in U^\perp$，从而 $S^\perp\subseteq U^\perp$，因此 $S^\perp=U^\perp$。最后由\hyperref[ex:9.18]{例 9.18} (1) 可知 $(S^\perp)^\perp=(U^\perp)^\perp=U$。 $\mdlgwhtsquare$
+
+下面 4 个例题是正交补空间的一些应用，其中\hyperref[ex:9.20]{例 9.20} 与\hyperref[ex:3.103]{例 3.103}，\hyperref[ex:9.21]{例 9.21} 与\hyperref[ex:3.99]{例 3.99} 之间有着密切的联系。
+
+\BookEntry{例 9.20}{ex:9.20}
+设 $\symbfit{A}$ 为 $m\times n$ 实矩阵，齐次线性方程组 $\symbfit{A}\symbfit{x}=\symbf{0}$ 的解空间为 $U$，求 $U^\perp$ 适合的线性方程组。
+
+解\quad 设 $\symbfit{A}$ 的秩为 $r$，则解空间 $U$ 是 $\mathbb R^n$（取标准内积）的 $n-r$ 维子空间。取 $U$ 的一组基 $\symbfit{\eta}_1,\dots,\symbfit{\eta}_{n-r}$，令 $\symbfit{B}=(\symbfit{\eta}_1,\dots,\symbfit{\eta}_{n-r})$ 为 $n\times(n-r)$ 实矩阵，则由\hyperref[ex:9.19]{例 9.19} (2) 的证明可得 $U^\perp=\{\symbfit{\eta}_1,\dots,\symbfit{\eta}_{n-r}\}^\perp$，因此 $U^\perp$ 适合的线性方程组为 $\symbfit{B}'\symbfit{x}=\symbf{0}$。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.21}{ex:9.21}
+设 $\symbfit{A}$ 为 $m\times n$ 实矩阵，求证：非齐次线性方程组 $\symbfit{A}\symbfit{x}=\symbfit{\beta}$ 有解的充要条件是向量 $\symbfit{\beta}$ 属于齐次线性方程组 $\symbfit{A}'\symbfit{y}=\symbf{0}$ 解空间的正交补空间。
+
+证明\quad 设 $\symbfit{A}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)$ 为列分块，$U=L(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)$ 为 $\mathbb R^m$（取标准内积）的子空间，则 $\symbfit{A}\symbfit{x}=\symbfit{\beta}$ 有解当且仅当 $\symbfit{\beta}\in U$。另一方面，$\symbfit{A}'\symbfit{y}=\symbf{0}$ 的解空间即为 $\{\symbfit{y}\in\mathbb R^m\mid(\symbfit{\alpha}_i,\symbfit{y})=0,\ 1\le i\le n\}=U^\perp$，注意到 $U=(U^\perp)^\perp$，故结论得证。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.22}{ex:9.22}
+设 $V$ 为 $n$ 阶实矩阵全体构成的欧氏空间（取 Frobenius 内积），$V_1,V_2$ 分别为 $n$ 阶实对称矩阵全体和 $n$ 阶实反对称矩阵全体构成的子空间，求证：
+\[
+V=V_1\perp V_2.
+\]
+证明\quad 一方面，由\hyperref[ex:3.48]{例 3.48} 可知 $V=V_1\oplus V_2$。另一方面，对任意的 $\symbfit{A}\in V_1$，$\symbfit{B}\in V_2$，由迹的交换性可得
+\[
+(\symbfit{A},\symbfit{B})=\operatorname{tr}(\symbfit{A}\symbfit{B}')=-\operatorname{tr}(\symbfit{A}\symbfit{B})=-\operatorname{tr}(\symbfit{B}\symbfit{A})
+=-\operatorname{tr}(\symbfit{B}\symbfit{A}')=-(\symbfit{B},\symbfit{A})=-(\symbfit{A},\symbfit{B}),
+\]
+于是 $(\symbfit{A},\symbfit{B})=0$，从而 $V_1\perp V_2$，因此 $V=V_1\perp V_2$。 $\mdlgwhtsquare$
+
+例 9.11 的证法 2\quad 设 $V_k$ 是由次数小于等于 $k$ 的实系数多项式构成的子空间，$w_k(x)=\frac{u_k(x)}{m_k}\ (0\le k\le n)$，同证法 1 的计算可知这是一组两两正交的单位向量。
+% 原 PDF 519，原印 509。至 §9.4 标题前。
+下面用归纳法来证明结论。当 $k=0$ 时结论显然成立，假设从 $1,x,\dots,x^k$ 出发，经过 Gram-Schmidt 正交化方法得到 $V_k$ 的一组标准正交基为 $w_0(x),w_1(x),\dots,w_k(x)$。现设 $x^{k+1}$ 经过 Gram-Schmidt 正交化方法得到的单位向量为 $\widetilde{w}_{k+1}(x)$，满足 $(w_i(x),\widetilde{w}_{k+1}(x))=0\ (0\le i\le k)$，于是 $V_{k+1}=V_k\perp L(w_{k+1}(x))=V_k\perp L(\widetilde{w}_{k+1}(x))$。因此 $L(w_{k+1}(x))=L(\widetilde{w}_{k+1}(x))$ 是 $V_k$ 在 $V_{k+1}$ 中的正交补空间，注意到 $w_{k+1}(x)$ 和 $\widetilde{w}_{k+1}(x)$ 都是范数为 1 且首项系数为正数的 $k+1$ 次多项式，故 $\widetilde{w}_{k+1}(x)=w_{k+1}(x)$，结论得证。 $\mdlgwhtsquare$

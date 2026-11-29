@@ -1,0 +1,138 @@
+% PDF 040 / 原印 30，自 §1.8 起
+\section{求根法}
+\textbf{求根法}\enspace 我们在 \hyperref[sec:white:5.9]{\S~5.9} 中给出了求根法的严格证明，其中需要用到多元多项式的整性，下面只简单复述一下结论。
+
+% PDF 041 / 原印 31
+设 \(n\) 阶行列式 \(|\symbfit{A}|\) 的元素 \(a_{ij}=a_{ij}(x_1,x_2,\cdots,x_m)\) 都是关于未定元 \(x_1,x_2,\cdots,x_m\) 的多项式，则 \(|\symbfit{A}|\) 是一个多元多项式。若把 \(x_1\) 看成主未定元，则可将 \(|\symbfit{A}|\) 整理成关于 \(x_1\) 的一元多项式：
+\begin{equation}\label{eq:1.9}
+|\symbfit{A}|=c_0(x_2,\cdots,x_m)x_1^d+c_1(x_2,\cdots,x_m)x_1^{d-1}+\cdots+c_d(x_2,\cdots,x_m),
+\end{equation}
+其中 \(c_0(x_2,\cdots,x_m)\ne0\)，\(d\ge1\) 为次数。假设存在互异的多项式 \(g_1(x_2,\cdots,x_m),\allowbreak\cdots,\allowbreak g_d(x_2,\cdots,x_m)\)，使得当 \(x_1=g_i(x_2,\cdots,x_m)\,(1\le i\le d)\) 时 \(|\symbfit{A}|=0\)，则
+\[
+|\symbfit{A}|=c_0(x_2,\cdots,x_m)\cdot\bigl(x_1-g_1(x_2,\cdots,x_m)\bigr)\cdots\bigl(x_1-g_d(x_2,\cdots,x_m)\bigr).
+\]
+\ItemHeading{求根法的原理}
+\begin{enumerate}[label=(\arabic*)]
+\item 确定主未定元 \(x_1\) 的次数 \(d\) 以及方程 \eqref{eq:1.9} 的 \(d\) 个不同的根 \(g_i(x_2,\cdots,x_m)\)；
+\item 首项系数 \(c_0(x_2,\cdots,x_m)\) 或可直接得到，或可通过第一步的方法继续确定；
+\item 若 \(|\symbfit{A}|\) 是对称多项式，则可将主未定元进行轮换，简化讨论的过程。
+\end{enumerate}
+
+\BookEntry{例 1.34}{ex:1.34}试用求根法计算 Vandermonde 行列式：
+\[
+D_n=\begin{vmatrix}
+1&x_1&\cdots&x_1^{n-2}&x_1^{n-1}\\
+1&x_2&\cdots&x_2^{n-2}&x_2^{n-1}\\
+\vdots&\vdots&&\vdots&\vdots\\
+1&x_{n-1}&\cdots&x_{n-1}^{n-2}&x_{n-1}^{n-1}\\
+1&x_n&\cdots&x_n^{n-2}&x_n^{n-1}
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 将 \(x_n\) 看成主未定元，则次数为 \(n-1\)，首项系数为 \(D_{n-1}\)。当 \(x_n=x_i\,(1\le i\le n-1)\) 时，行列式有两行相同，故 \(D_n=0\)，从而 \(x_1,\cdots,x_{n-1}\) 是 \(n-1\) 个不同的根，于是
+\[
+D_n=D_{n-1}\cdot(x_n-x_1)\cdots(x_n-x_{n-1}).
+\]
+再对系数 \(D_{n-1}\) 做类似的讨论，不断这样做下去，最后可得 \(D_n=\displaystyle\prod_{1\le i<j\le n}(x_j-x_i)\)。也可以直接讨论，将任一 \(x_j\) 看成主未定元，则其余未定元 \(x_i\,(i\ne j)\) 都是 \(D_n\) 的根，故 \(D_n=c\displaystyle\prod_{1\le i<j\le n}(x_j-x_i)\)。规定未定元的字典排序为 \(x_n\succ x_{n-1}\succ\cdots\succ x_1\)，则由行列式的组合定义可知 \(D_n\) 的首项为 \(x_n^{n-1}x_{n-1}^{n-2}\cdots x_2\)，比较之后即得 \(c=1\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.35}{ex:1.35}求下列行列式的值：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+1&1&2&3\\
+1&2-x^2&2&3\\
+2&3&1&5\\
+2&3&1&9-x^2
+\end{vmatrix}.
+\]
+
+% PDF 042 / 原印 32
+\par\indent 解\enspace 上述行列式按组合定义展开将得到一个关于未定元 \(x\) 的首项系数为 \(-3\) 的四次多项式，注意到当 \(2-x^2=1\) 或 \(9-x^2=5\) 时，行列式均有两行相同，从而值为零。因此 \(x=\pm1,\pm2\) 是上述一元四次多项式的 \(4\) 个不同的根，从而由求根法可知 \(|\symbfit{A}|=-3(x^2-1)(x^2-4)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.24}{ex:1.24:proof2}设 \(f_1(x),f_2(x),\cdots,f_n(x)\) 是次数不超过 \(n-2\) 的多项式，求证：对任意 \(n\) 个数 \(a_1,a_2,\cdots,a_n\)，均有
+\[
+\begin{vmatrix}
+f_1(a_1)&f_2(a_1)&\cdots&f_n(a_1)\\
+f_1(a_2)&f_2(a_2)&\cdots&f_n(a_2)\\
+\vdots&\vdots&&\vdots\\
+f_1(a_n)&f_2(a_n)&\cdots&f_n(a_n)
+\end{vmatrix}=0.
+\]
+\par\indent 证法 2\enspace 作行列式
+\[
+g(x)=\begin{vmatrix}
+f_1(x)&f_2(x)&\cdots&f_n(x)\\
+f_1(a_2)&f_2(a_2)&\cdots&f_n(a_2)\\
+\vdots&\vdots&&\vdots\\
+f_1(a_n)&f_2(a_n)&\cdots&f_n(a_n)
+\end{vmatrix},
+\]
+这是一个次数不超过 \(n-2\) 的多项式。若 \(a_2,\cdots,a_n\) 中有相同者，则显然 \(g(x)=0\)。若 \(a_2,\cdots,a_n\) 互不相同，则由 \(g(a_i)=0\,(2\le i\le n)\) 可知 \(g(x)\) 有 \(n-1\) 个不同的根，再由\hyperref[ex:1.30]{例 1.30} 可得 \(g(x)=0\)。总之，\(g(x)\) 是一个恒为零的多项式，因此原行列式的值 \(g(a_1)=0\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.36}{ex:1.36}计算行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+x&y&z&w\\
+y&x&w&z\\
+z&w&x&y\\
+w&z&y&x
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 设 \(|\symbfit{A}|=f(x)\)，将所有行加到第一行上可以提出因子 \(x+y+z+w\)。第二行乘以 \(1\)，第三、第四行乘以 \(-1\) 加到第一行上可提出因子 \(x+y-z-w\)。同理可知 \(|\symbfit{A}|\) 有因子 \(x+z-y-w,\ x+w-y-z\)。又 \(|\symbfit{A}|\) 看成为 \(x\) 的多项式是四次的，首项系数为 \(1\)，故
+\[
+|\symbfit{A}|=(x+y+z+w)(x+y-z-w)(x+z-y-w)(x+w-y-z).\ \mdlgwhtsquare
+\]
+\par\indent 注\enspace 利用行列式的性质可以给出例 1.36 的另一种解法，请参考 \cite{white-bib-01} 的例 1.5.10。
+
+% PDF 043 / 原印 33
+\BookEntry{例 1.37}{ex:1.37}计算行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+1+x&1&1&1\\
+1&1-x&1&1\\
+1&1&1+y&1\\
+1&1&1&1-y
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 显然当 \(x=0\) 或 \(y=0\) 时 \(|\symbfit{A}|=0\)。因此 \(|\symbfit{A}|\) 含有因子 \(xy\)。若将 \(-x\) 代 \(x\)，所得行列式仍和 \(|\symbfit{A}|\) 相等（只要将第一、第二行对换，再将第一、第二列对换）。可见，\(|\symbfit{A}|\) 含有因子 \(x^2\)，同理 \(|\symbfit{A}|\) 含有因子 \(y^2\)。而 \(x^2y^2\) 项的系数是 \(1\)，因此 \(|\symbfit{A}|=x^2y^2\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.38}{ex:1.38}求下列行列式的值：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+(a+b)^2&c^2&c^2\\
+a^2&(b+c)^2&a^2\\
+b^2&b^2&(c+a)^2
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 若 \(a=0\)，则第一列和第三列成比例，故行列式值为零，于是 \(a\) 是 \(|\symbfit{A}|\) 的因子，同理可证 \(b,c\) 也是 \(|\symbfit{A}|\) 的因子。注意到第一列减去第二列，以及第三列减去第二列均可提出公因子 \(a+b+c\)，于是 \(|\symbfit{A}|=abc(a+b+c)^2 f(a,b,c)\)，其中 \(f(a,b,c)\) 是一次齐次多项式。设 \(f(a,b,c)=k_1a+k_2b+k_3c\)，若将 \(a,b,c\) 做置换，容易验证 \(|\symbfit{A}|\) 的值仍不变，故 \(k_1=k_2=k_3\)，于是 \(|\symbfit{A}|=kabc(a+b+c)^3\)。最后取 \(a=b=c=1\) 可以确定 \(k=2\)，因此 \(|\symbfit{A}|=2abc(a+b+c)^3\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.18}{ex:1.18:solution2}（Cauchy 行列式）\enspace 计算 \(n\) 阶行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+(a_1+b_1)^{-1}&(a_1+b_2)^{-1}&\cdots&(a_1+b_n)^{-1}\\
+(a_2+b_1)^{-1}&(a_2+b_2)^{-1}&\cdots&(a_2+b_n)^{-1}\\
+\vdots&\vdots&&\vdots\\
+(a_n+b_1)^{-1}&(a_n+b_2)^{-1}&\cdots&(a_n+b_n)^{-1}
+\end{vmatrix}.
+\]
+\par\indent 解法 2\enspace 将 \(|\symbfit{A}|\) 的每一行提出公分母，得到
+\[
+|\symbfit{A}|=\prod_{i,j=1}^n(a_i+b_j)^{-1}|\symbfit{B}|,
+\]
+其中 \(|\symbfit{B}|\) 是一个 \(n\) 阶行列式，它的第 \((i,j)\) 元素为
+\[
+\prod_{k=1}^n(a_i+b_k)\left/(a_i+b_j)\right..
+\]
+
+% PDF 044 / 原印 34，§1.9 之前
+现来计算 \(|\symbfit{B}|\)。若 \(a_i=a_j\,(i\ne j)\)，则显然 \(|\symbfit{B}|=0\)（有两行相同），因此 \(|\symbfit{B}|\) 含有因子 \(a_i-a_j\)。同理可证 \(|\symbfit{B}|\) 也含有因子 \(b_i-b_j\)。又 \(a_i\) 在 \(|\symbfit{B}|\) 展开式中的次数为 \(n-1\)，\(b_i\) 的次数也是 \(n-1\)，因此
+\[
+|\symbfit{B}|=k\prod_{1\le i<j\le n}(a_i-a_j)(b_i-b_j).
+\]
+为确定 \(k\) 的值，令 \(a_i=-b_i\,(i=1,2,\cdots,n)\)。\(|\symbfit{B}|\) 这时成为对角行列式，注意到 \(b_i=-a_i\)，我们有
+\[
+|\symbfit{B}|=\prod_{1\le i\ne j\le n}(a_i-a_j)=\prod_{1\le i<j\le n}(a_i-a_j)(b_i-b_j).
+\]
+这表明 \(k=1\)。因此
+\[
+|\symbfit{A}|=\frac{\displaystyle\prod_{1\le i<j\le n}(a_i-a_j)(b_i-b_j)}
+{\displaystyle\prod_{i,j=1}^n(a_i+b_j)}.\ \mdlgwhtsquare
+\]

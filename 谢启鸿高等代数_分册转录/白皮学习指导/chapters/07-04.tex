@@ -1,0 +1,163 @@
+% PDF 381 / 原印 371，自 §7.4 标题起
+\section{乘法交换性诱导的多项式表示}
+设 $\symbfit{A}$ 是数域 $\mathbb K$ 上的 $n$ 阶矩阵，定义 $\mathbb K[\symbfit{A}]=\{f(\symbfit{A})\mid f(x)\in\mathbb K[x]\}$ 为 $\symbfit{A}$ 的多项式全体构成的线性空间，$C(\symbfit{A})=\{\symbfit{B}\in M_n(\mathbb K)\mid \symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\}$ 为与 $\symbfit{A}$ 乘法可交换的 $n$ 阶矩阵全体构成的线性空间。由于 $\symbfit{A}$ 与任意的 $f(\symbfit{A})$ 乘法可交换，故有 $\mathbb K[\symbfit{A}]\subseteq C(\symbfit{A})$。但上述包含关系一般并不相等，例如，$K[\symbfit{I}_n]$ 为纯量矩阵全体，但 $C(\symbfit{I}_n)=M_n(\mathbb K)$。因此可以自然地问：当 $\symbfit{A}$ 满足怎样的条件时，$C(\symbfit{A})=\mathbb K[\symbfit{A}]$ 成立呢？换言之，当 $\symbfit{A}$ 满足怎样的条件时，对任一与 $\symbfit{A}$ 乘法可交换的 $\symbfit{B}$，都存在 $f(x)\in\mathbb K[x]$，使得 $\symbfit{B}=f(\symbfit{A})$ 呢？
+
+本节我们将利用循环空间和循环向量的几何性质来证明：$C(\symbfit{A})=\mathbb K[\symbfit{A}]$ 成立的充要条件是 $\symbfit{A}$ 的极小多项式等于其特征多项式。此时，线性空间 $C(\symbfit{A})$ 的一组基为 $\{\symbfit{I}_n,\symbfit{A},\cdots,\symbfit{A}^{n-1}\}$。由上述结论能得到许多有趣的应用。另外，我们还将给出分块多项式表示及其应用等。
+
+\BookEntry{例 7.26}{ex:7.26}
+设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，则对 $V$ 上任一与 $\varphi$ 乘法可交换的线性变换 $\psi$，都存在不超过 $n-1$ 次的多项式 $g(x)\in\mathbb K[x]$，使得 $\psi=g(\varphi)$ 成立的充要条件是 $\varphi$ 的极小多项式等于其特征多项式。
+
+\par\indent 证明\enspace 先证充分性。设 $\varphi$ 的极小多项式等于其特征多项式 $f(\lambda)=\lambda^n+a_1\lambda^{n-1}+\cdots+a_{n-1}\lambda+a_n$，则 $\varphi$ 只有一个非常数不变因子。由有理标准型理论，存在 $V$ 的一组基 $\{\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_n\}$，使得 $\varphi$ 在这组基下的表示矩阵为友阵
+\[
+\symbfit{C}(f(\lambda))=\begin{pmatrix}
+0&0&\cdots&0&-a_n\\
+1&0&\cdots&0&-a_{n-1}\\
+0&1&\cdots&0&-a_{n-2}\\
+\vdots&\vdots&&\vdots&\vdots\\
+0&0&\cdots&1&-a_1
+\end{pmatrix},
+\]
+% PDF 382 / 原印 372
+即有
+\[
+\begin{gathered}
+\varphi(\symbfit e_1)=\symbfit e_2,\quad \varphi(\symbfit e_2)=\symbfit e_3,\quad\cdots,\quad
+\varphi(\symbfit e_{n-1})=\symbfit e_n,\\
+\varphi(\symbfit e_n)=-a_n\symbfit e_1-a_{n-1}\symbfit e_2-\cdots-a_1\symbfit e_n.
+\end{gathered}
+\]
+任取 $V$ 上满足 $\varphi\psi=\psi\varphi$ 的线性变换 $\psi$，设
+\begin{equation}\label{eq:7.7}
+\psi(\symbfit e_1)=b_n\symbfit e_1+b_{n-1}\symbfit e_2+\cdots+b_1\symbfit e_n,
+\end{equation}
+令 $g(x)=b_1x^{n-1}+\cdots+b_{n-1}x+b_n$，我们来证明：$\psi=g(\varphi)$。首先由 $\symbfit e_k=\varphi^{k-1}(\symbfit e_1)$（$k\ge2$）以及 \eqref{eq:7.7} 式可知 $\psi(\symbfit e_1)=g(\varphi)(\symbfit e_1)$ 成立。其次由 $\varphi,\psi$ 乘法可交换，故对任意的 $\symbfit e_k$（$k\ge2$）有
+\[
+\begin{aligned}
+\psi(\symbfit e_k)
+&=\psi(\varphi^{k-1}(\symbfit e_1))=\varphi^{k-1}(\psi(\symbfit e_1))=\varphi^{k-1}(g(\varphi)(\symbfit e_1))\\
+&=g(\varphi)(\varphi^{k-1}(\symbfit e_1))=g(\varphi)(\symbfit e_k).
+\end{aligned}
+\]
+最后，注意到 $\psi$ 与 $g(\varphi)$ 在基向量 $\{\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_n\}$ 上的取值都相等，故由线性扩张定理可知 $\psi=g(\varphi)$ 成立。
+
+再证必要性。设 $\varphi$ 的不变因子组为 $1,\cdots,1,d_1(\lambda),\cdots,d_k(\lambda)$，其中 $d_i(\lambda)$ 为非常数首一多项式，$d_i(\lambda)\mid d_{i+1}(\lambda)$（$1\le i\le k-1$），则 $\varphi$ 的有理标准型 $\symbfit{F}=\operatorname{diag}\{\symbfit{F}_1,\symbfit{F}_2,\cdots,\symbfit{F}_k\}$，其中 $\symbfit{F}_i=\symbfit{F}(d_i(\lambda))$ 为 $n_i$ 阶矩阵。若 $\varphi$ 的极小多项式不等于其特征多项式，则 $k\ge2$。构造分块对角矩阵
+\[
+\symbfit{B}=\operatorname{diag}\{\symbfit{I}_{n_1},\symbfit{O}_{n_2},\cdots,\symbfit{O}_{n_k}\},
+\]
+显然 $\symbfit{B}\symbfit{F}=\symbfit{F}\symbfit{B}$。用反证法，若存在多项式 $g(x)$，使得 $\symbfit{B}=g(\symbfit{F})$，即
+\[
+\symbfit{B}=\operatorname{diag}\{g(\symbfit{F}_1),g(\symbfit{F}_2),\cdots,g(\symbfit{F}_k)\},
+\]
+则 $g(\symbfit{F}_1)=\symbfit{I}_{n_1}$，$g(\symbfit{F}_i)=\symbfit{O}$（$i\ge2$）。由于 $d_k(\lambda)$ 是 $\symbfit{F}_k$ 的极小多项式（也是特征多项式），故 $d_k(\lambda)\mid g(\lambda)$，从而 $d_1(\lambda)\mid g(\lambda)$，于是 $g(\symbfit{F}_1)=\symbfit{O}$，矛盾！因此 $\symbfit{B}$ 不能表示为 $\symbfit{F}$ 的多项式，从而由 $\symbfit{B}$ 定义的线性变换 $\psi$ 符合题目要求。$\mdlgwhtsquare$
+
+\par\indent 注\enspace 本题充分性证明的关键点是：$V=C(\varphi,\symbfit e_1)$ 是一个循环空间，循环向量 $\symbfit e_1$ 经过 $\varphi$ 的 $n-1$ 次作用，生成了 $V$ 的一组基 $\{\symbfit e_1,\symbfit e_2,\cdots,\symbfit e_n\}$。因此，只要验证了 $\psi$ 和 $g(\varphi)$ 在循环向量 $\symbfit e_1$ 上的取值相同，那么由 $\varphi,\psi$ 的乘法交换性可知 $\psi$ 和 $g(\varphi)$ 在上述基上的取值也相同，从而它们必相等。另外，\hyperref[ex:7.14]{例 7.14} 证明了：线性变换 $\varphi$ 的极小多项式等于其特征多项式当且仅当 $V$ 是关于 $\varphi$ 的循环空间。因此，作为本题的推论，我们给出了循环空间的另一刻画。
+
+% PDF 383 / 原印 373
+\WhiteErrataSource{383}%
+\textbf{推论}\enspace 设 $\varphi$ 是数域 $\mathbb K$ 上 $n$ 维线性空间 $V$ 上的线性变换，$\mathbb K[\varphi]=\{f(\varphi)\mid f(x)\in\mathbb K[x]\}$，$C(\varphi)=\{\psi\in\mathcal L(V)\mid\varphi\psi=\psi\varphi\}$，则 $V$ 是关于 $\varphi$ 的循环空间的充要条件是 $C(\varphi)=\mathbb K[\varphi]$。此时，$C(\varphi)$ 的一组基为 $\{\symbfit{I}_V,\varphi,\cdots,\varphi^{n-1}\}$。
+
+\S~7.3 中给出了很多循环空间的例子，故由例 7.26 可得如下几个应用。
+
+\BookEntry{例 6.63}{ex:6.63-method2-in-7}
+设 $\symbfit{A},\symbfit{B}$ 是 $n$ 阶矩阵，$\symbfit{A}$ 有 $n$ 个不同的特征值，并且 $\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}$，求证：存在次数不超过 $n-1$ 的多项式 $f(x)$，使得 $\symbfit{B}=f(\symbfit{A})$。
+
+\par\indent 证法 2\enspace 由\hyperref[ex:7.15]{例 7.15} 可知，$\mathbb C^n$ 是关于 $\symbfit{A}$ 的循环空间，再由\hyperref[ex:7.26]{例 7.26} 即得结论。$\mdlgwhtsquare$
+
+\BookEntry{例 7.27}{ex:7.27}
+设数域 $\mathbb K$ 上的 $n$ 阶矩阵 $\symbfit{A}$ 的特征多项式 $f(\lambda)=P_1(\lambda)P_2(\lambda)\cdots P_k(\lambda)$，其中 $P_i(\lambda)$（$1\le i\le k$）是 $\mathbb K$ 上互异的首一不可约多项式。设 $\mathbb K$ 上的 $n$ 阶矩阵 $\symbfit{B}$ 满足 $\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}$，求证：存在 $\mathbb K$ 上次数不超过 $n-1$ 的多项式 $g(x)$，使得 $\symbfit{B}=g(\symbfit{A})$。
+
+\par\indent 证明\enspace 由\hyperref[ex:7.16]{例 7.16} 可知，$\mathbb K^n$ 是关于 $\symbfit{A}$ 的循环空间，再由\hyperref[ex:7.26]{例 7.26} 即得结论。$\mdlgwhtsquare$
+
+\BookEntry{例 7.28}{ex:7.28}
+设 $\symbfit{A}$ 是数域 $\mathbb K$ 上的 2 阶矩阵，试求 $C(\symbfit{A})=\{\symbfit{X}\in M_2(\mathbb K)\mid \symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{A}\}$。
+
+\par\indent 证明\enspace 若 $\symbfit{A}$ 的极小多项式等于特征多项式，则由\hyperref[ex:7.26]{例 7.26} 可知 $C(\symbfit{A})=\mathbb K[\symbfit{A}]$。若极小多项式不等于特征多项式，则极小多项式必为一次多项式 $x-c$，从而 $\symbfit{A}=c\symbfit{I}_2$，于是 $C(\symbfit{A})=M_2(\mathbb K)$。$\mdlgwhtsquare$
+
+\BookEntry{例 7.29}{ex:7.29}
+设 $\symbfit{J}=\symbfit{J}_n(\lambda_0)$ 是特征值为 $\lambda_0$ 的 $n$ 阶 Jordan 块，求证：和 $\symbfit{J}$ 乘法可交换的 $n$ 阶矩阵必可表示为 $\symbfit{J}$ 的次数不超过 $n-1$ 的多项式。
+
+\par\indent 证明\enspace 根据 Jordan 标准型的几何意义，$\mathbb C^n=C(\symbfit{J}-\lambda_0\symbfit{I}_n,\symbfit e_n)$ 是关于线性变换 $\symbfit{J}-\lambda_0\symbfit{I}_n$ 的循环空间，循环向量是标准单位列向量中的最后一个 $\symbfit e_n=(0,\cdots,0,1)'$，再由\hyperref[ex:7.26]{例 7.26} 即得结论。当然也可以通过代数方法直接进行证明。设 $\symbfit{A}$ 和 $\symbfit{J}$ 可交换，注意到 $\symbfit{J}=\lambda_0\symbfit{I}_n+\symbfit{J}_0$，其中 $\symbfit{J}_0=\symbfit{J}_n(0)$ 是特征值为零的 Jordan 块，故 $\symbfit{A},\symbfit{J}$ 乘法可交换当且仅当 $\symbfit{A},\symbfit{J}_0$ 乘法可交换。经计算得到 $\symbfit{A}$ 必为下列形状的上三角矩阵：
+\[
+\symbfit{A}=\begin{pmatrix}
+a_1&a_2&\cdots&a_n\\
+&a_1&\ddots&\vdots\\
+&&\ddots&a_2\\
+&&&a_1
+\end{pmatrix},
+\]
+于是
+\[
+\begin{aligned}
+\symbfit{A}&=a_1\symbfit{I}_n+a_2\symbfit{J}_0+\cdots+a_n\symbfit{J}_0^{n-1}\\
+&=a_1\symbfit{I}_n+a_2(\symbfit{J}-\lambda_0\symbfit{I}_n)+\cdots+a_n(\symbfit{J}-\lambda_0\symbfit{I}_n)^{n-1}
+\end{aligned}
+\]
+
+% PDF 384 / 原印 374
+可表示为 $\symbfit{J}$ 的次数不超过 $n-1$ 的多项式。$\mdlgwhtsquare$
+
+\BookEntry{例 7.30}{ex:7.30}
+设数域 $\mathbb K$ 上的 $n$ 阶矩阵
+\[
+\symbfit{A}=\begin{pmatrix}
+a_1&b_1&0&\cdots&0\\
+&\ddots&\ddots&\ddots&\vdots\\
+&&\ddots&\ddots&0\\
+&*&&\ddots&b_{n-1}\\
+&&&&a_n
+\end{pmatrix},
+\]
+其中 $b_1,\cdots,b_{n-1}$ 均不为零。记 $C(\symbfit{A})=\{\symbfit{X}\in M_n(\mathbb K)\mid \symbfit{A}\symbfit{X}=\symbfit{X}\symbfit{A}\}$，证明：线性空间 $C(\symbfit{A})$ 的一组基为 $\{\symbfit{I}_n,\symbfit{A},\cdots,\symbfit{A}^{n-1}\}$。
+
+\par\indent 证明\enspace 题目中的 $\symbfit{A}$ 是类下三角矩阵，上次对角元全部非零，比如 Frobenius 块、Jordan 块和三对角矩阵都满足这样的特点。考虑特征矩阵 $\lambda\symbfit{I}_n-\symbfit{A}$ 的前 $n-1$ 行、后 $n-1$ 列构成的下三角行列式，其值为 $(-1)^{n-1}b_1\cdots b_{n-1}\ne0$，故 $\symbfit{A}$ 的行列式因子组为 $1,\cdots,1,f(\lambda)$，从而 $\mathbb K^n$ 是关于 $\symbfit{A}$ 的循环空间，再由\hyperref[ex:7.26]{例 7.26} 即得结论。$\mdlgwhtsquare$
+
+下面的命题告诉我们，在什么条件下可以将分块对角矩阵的多项式表示问题归结为对每一分块的讨论。
+
+\BookEntry{例 7.31}{ex:7.31}
+设有 $n$ 阶分块对角矩阵
+\[
+\symbfit{A}=\begin{pmatrix}\symbfit{A}_1&&\\&\ddots&\\&&\symbfit{A}_k\end{pmatrix},\quad
+\symbfit{B}=\begin{pmatrix}\symbfit{B}_1&&\\&\ddots&\\&&\symbfit{B}_k\end{pmatrix},
+\]
+其中 $\symbfit{A}_i$ 和 $\symbfit{B}_i$ 是同阶方阵。设 $\symbfit{A}_i$ 适合非零多项式 $g_i(x)$，且 $g_i(x)$（$1\le i\le k$）两两互素。求证：若对每个 $i$，存在多项式 $f_i(x)$，使得 $\symbfit{B}_i=f_i(\symbfit{A}_i)$，则必存在次数不超过 $n-1$ 的多项式 $f(x)$，使得 $\symbfit{B}=f(\symbfit{A})$。
+
+\par\indent 证明\enspace 因为 $g_i(x)$ 两两互素，故由中国剩余定理（\hyperref[ex:white-5-12]{例 5.12}）可知，存在多项式 $h(x)$ 满足 $h(x)=g_i(x)q_i(x)+f_i(x)$。将 $x=\symbfit{A}_i$ 代入上式，可得 $h(\symbfit{A}_i)=f_i(\symbfit{A}_i)=\symbfit{B}_i$，从而
+\[
+h(\symbfit{A})=\operatorname{diag}\{h(\symbfit{A}_1),\cdots,h(\symbfit{A}_k)\}=\operatorname{diag}\{\symbfit{B}_1,\cdots,\symbfit{B}_k\}=\symbfit{B}.
+\]
+设 $\symbfit{A}$ 的特征多项式为 $g(x)$，作带余除法 $h(x)=g(x)q(x)+f(x)$，其中 $\deg f(x)<n$。将 $x=\symbfit{A}$ 代入上式，则由 Cayley-Hamilton 定理可得 $\symbfit{B}=h(\symbfit{A})=f(\symbfit{A})$。$\mdlgwhtsquare$
+
+% PDF 385 / 原印 375
+对适合 $\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}$ 的矩阵，由于 $\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}$ 当且仅当
+\[(\symbfit{P}^{-1}\symbfit{A}\symbfit{P})(\symbfit{P}^{-1}\symbfit{B}\symbfit{P})=(\symbfit{P}^{-1}\symbfit{B}\symbfit{P})(\symbfit{P}^{-1}\symbfit{A}\symbfit{P}),\]
+因此我们可以通过同时相似变换，把问题归结为其中一个矩阵是相似标准型（或分块对角型矩阵）的情形来证明。下面的几个例子可供读者参考。
+
+\BookEntry{例 7.32}{ex:7.32}
+设 $n$ 阶矩阵 $\symbfit{A}$ 的秩等于 $n-1$，$\symbfit{B}$ 是同阶非零矩阵且 $\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}=\symbfit{O}$，求证：存在次数不超过 $n-1$ 的多项式 $f(x)$，使得 $\symbfit{B}=f(\symbfit{A})$。
+
+\par\indent 证法 1\enspace 由于题目的条件和结论在同时相似变换：$\symbfit{A}\mapsto\symbfit{P}^{-1}\symbfit{A}\symbfit{P}$，$\symbfit{B}\mapsto\symbfit{P}^{-1}\symbfit{B}\symbfit{P}$ 下保持不变，故不妨从一开始就假设 $\symbfit{A}$ 为 Jordan 标准型。因为 $\operatorname r(\symbfit{A})=n-1$，故 $\symbfit{A}$ 关于特征值 0 的几何重数为 1，从而属于特征值 0 的 Jordan 块只有一个，记为 $\symbfit{J}_0$；将属于其他非零特征值的 Jordan 块合在一起，记为 $\symbfit{J}_1$，于是 $\symbfit{A}=\operatorname{diag}\{\symbfit{J}_0,\symbfit{J}_1\}$。设 $\symbfit{B}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{B}_{21}&\symbfit{B}_{22}\end{pmatrix}$ 为相应的分块，则由 $\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}=\symbfit{O}$ 可得 $\symbfit{B}_{12},\symbfit{B}_{21},\symbfit{B}_{22}$ 都是零矩阵，于是 $\symbfit{B}=\operatorname{diag}\{\symbfit{B}_{11},\symbfit{O}\}$ 且 $\symbfit{J}_0\symbfit{B}_{11}=\symbfit{B}_{11}\symbfit{J}_0$。由于 $\symbfit{J}_0$ 是幂零矩阵而 $\symbfit{J}_1$ 是可逆矩阵，故 $\symbfit{J}_0$ 的特征多项式 $g_0(x)$ 和 $\symbfit{J}_1$ 的特征多项式 $g_1(x)$ 互素；又由\hyperref[ex:7.29]{例 7.29} 可知，存在多项式 $f_0(x)$，使得 $\symbfit{B}_{11}=f_0(\symbfit{J}_0)$；再取 $f_1(x)=0$，则 $\symbfit{O}=f_1(\symbfit{J}_1)$；最后由\hyperref[ex:7.31]{例 7.31} 即得结论。
+
+\par\indent 证法 2\enspace 也可以用线性方程组的求解理论和极小多项式来做。由于 $\operatorname r(\symbfit{A})=n-1$，故线性方程组 $\symbfit{A}\symbfit x=\symbf 0$ 解空间的维数为 1，再由 $\symbfit{A}\symbfit{B}=\symbfit{O}$ 可知，$\symbfit{B}$ 的列向量都是解空间的向量，从而它们成比例，于是 $\operatorname r(\symbfit{B})=1$。设 $\symbfit{B}=\symbfit{\alpha}\symbfit{\beta}'$，其中 $\symbfit{\alpha},\symbfit{\beta}$ 为 $n$ 维非零列向量，由 $\symbfit{A}\symbfit{B}=\symbfit{O}$ 可推出 $\symbfit{A}\symbfit{\alpha}=\symbf 0$，即 $\symbfit{\alpha}$ 是线性方程组 $\symbfit{A}\symbfit x=\symbf 0$ 的基础解系。同理，由 $\symbfit{B}\symbfit{A}=\symbfit{O}$ 可推出 $\symbfit{\beta}$ 是 $\symbfit{A}'\symbfit x=\symbf 0$ 的基础解系。设 $m(x)$ 是 $\symbfit{A}$ 的极小多项式，由于 $\symbfit{A}$ 不是可逆矩阵，故 $m(x)$ 的常数项等于零，即 $m(x)=xg(x)$，于是 $\symbfit{A}g(\symbfit{A})=\symbfit{O}$ 但 $g(\symbfit{A})\ne\symbfit{O}$。由类似于矩阵 $\symbfit{B}$ 的讨论可得，$g(\symbfit{A})$ 也可以写为 $g(\symbfit{A})=\symbfit{\eta}\symbfit{\xi}'$，其中 $\symbfit{\eta}$ 是 $\symbfit{A}\symbfit x=\symbf 0$ 的解，故 $\symbfit{\eta}=k\symbfit{\alpha}$。同理可得 $\symbfit{\xi}=t\symbfit{\beta}$，于是 $g(\symbfit{A})=kt\symbfit{B}$，从而 $\symbfit{B}=\dfrac{1}{kt}g(\symbfit{A})$ 可表示为 $\symbfit{A}$ 的次数不超过 $n-1$ 的多项式。$\mdlgwhtsquare$
+
+\BookEntry{例 6.87}{ex:6.87-method2-in-7}
+设 $\symbfit{A}$ 为 $n$ 阶矩阵，求证：伴随矩阵 $\symbfit{A}^*$ 可表示为 $\symbfit{A}$ 的次数不超过 $n-1$ 的多项式。
+
+\par\indent 证法 2\enspace 若 $\operatorname r(\symbfit{A})=n$，则由 Cayley-Hamilton 定理易证结论成立；若 $\operatorname r(\symbfit{A})\le n-2$，则 $\symbfit{A}^*=\symbfit{O}$，结论显然成立；若 $\operatorname r(\symbfit{A})=n-1$，则 $\symbfit{A}^*\ne\symbfit{O}$ 且 $\symbfit{A}\symbfit{A}^*=\symbfit{A}^*\symbfit{A}=\symbfit{O}$，由\hyperref[ex:7.32]{例 7.32} 可知结论也成立。$\mdlgwhtsquare$
+
+\BookEntry{例 7.33}{ex:7.33}
+（Jordan-Chevalley 分解定理）设 $\symbfit{A}$ 是 $n$ 阶复矩阵，证明：$\symbfit{A}$ 可分解为
+\[
+\symbfit{A}=\symbfit{B}+\symbfit{C},
+\]
+% PDF 386 / 原印 376，至 §7.5 标题前
+其中 $\symbfit{B}$ 是可对角化矩阵，$\symbfit{C}$ 是幂零矩阵且 $\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}$，并且这种分解是唯一的。
+
+\par\indent 证明\enspace 设 $\symbfit{A}$ 的 Jordan 标准型为
+\[
+\symbfit{P}^{-1}\symbfit{A}\symbfit{P}=\symbfit{J}=\begin{pmatrix}\symbfit{J}_1&&\\&\ddots&\\&&\symbfit{J}_k\end{pmatrix},
+\]
+其中 $\lambda_1,\cdots,\lambda_k$ 是 $\symbfit{A}$ 的全体不同特征值，$\symbfit{J}_i$ 是属于特征值 $\lambda_i$ 的所有 Jordan 块拼成的分块对角矩阵。注意到 $\symbfit{J}_i=\lambda_i\symbfit{I}+\symbfit{N}_i$，其中 $\symbfit{N}_i$ 是幂零矩阵，故 $\symbfit{J}$ 可以分解为一个对角矩阵 $\symbfit{M}=\operatorname{diag}\{\lambda_1\symbfit{I},\cdots,\lambda_k\symbfit{I}\}$ 与一个幂零矩阵 $\symbfit{N}=\operatorname{diag}\{\symbfit{N}_1,\cdots,\symbfit{N}_k\}$ 之和且它们乘法可交换。于是 $\symbfit{A}$ 可以分解为 $\symbfit{A}=\symbfit{B}+\symbfit{C}$，其中 $\symbfit{B}=\symbfit{P}\symbfit{M}\symbfit{P}^{-1}$ 相似于对角矩阵，$\symbfit{C}=\symbfit{P}\symbfit{N}\symbfit{P}^{-1}$ 是幂零矩阵且 $\symbfit{B}\symbfit{C}=\symbfit{C}\symbfit{B}$。这时显然有 $\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}$，$\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}$。
+
+为了证明唯一性，我们首先证明存在多项式 $f(\lambda)$，使得 $\symbfit{B}=f(\symbfit{A})$。由于 $\symbfit{N}_i$ 是幂零矩阵，故 $\symbfit{J}_i$ 适合多项式 $(\lambda-\lambda_i)^n$，显然 $(\lambda-\lambda_1)^n,\cdots,(\lambda-\lambda_k)^n$ 两两互素。设 $f_i(\lambda)=\lambda_i$ 为常数多项式，则 $f_i(\symbfit{J}_i)=\lambda_i\symbfit{I}$。由\hyperref[ex:7.31]{例 7.31} 可知，存在多项式 $f(\lambda)$，使得 $\symbfit{M}=f(\symbfit{J})$，于是 $\symbfit{B}=\symbfit{P} f(\symbfit{J})\symbfit{P}^{-1}=f(\symbfit{P}\symbfit{J}\symbfit{P}^{-1})=f(\symbfit{A})$。注意到 $\symbfit{C}=\symbfit{A}-\symbfit{B}$，故 $\symbfit{C}$ 也是 $\symbfit{A}$ 的多项式。
+
+设另有满足条件的分解 $\symbfit{A}=\symbfit{B}_1+\symbfit{C}_1$ 且 $\symbfit{B}_1\symbfit{C}_1=\symbfit{C}_1\symbfit{B}_1$，则 $\symbfit{A}\symbfit{B}_1=(\symbfit{B}_1+\symbfit{C}_1)\symbfit{B}_1=\symbfit{B}_1(\symbfit{B}_1+\symbfit{C}_1)=\symbfit{B}_1\symbfit{A}$，即 $\symbfit{A}$ 和 $\symbfit{B}_1$ 乘法可交换，同理可证 $\symbfit{A}$ 和 $\symbfit{C}_1$ 乘法可交换。因为 $\symbfit{B},\symbfit{C}$ 都是 $\symbfit{A}$ 的多项式，所以 $\symbfit{B}$ 和 $\symbfit{B}_1$ 乘法可交换，$\symbfit{C}$ 和 $\symbfit{C}_1$ 乘法可交换。由\hyperref[ex:6.41]{例 6.41} 可知，$\symbfit{B}$ 和 $\symbfit{B}_1$ 可同时对角化，即存在可逆矩阵 $\symbfit{Q}$，使得 $\symbfit{Q}^{-1}\symbfit{B}\symbfit{Q}$ 和 $\symbfit{Q}^{-1}\symbfit{B}_1\symbfit{Q}$ 都是对角矩阵，因此 $\symbfit{B}-\symbfit{B}_1$ 相似于对角矩阵。另一方面，从 $\symbfit{C}$ 和 $\symbfit{C}_1$ 的乘法可交换性和幂零性容易推出 $\symbfit{C}_1-\symbfit{C}$ 也是幂零矩阵。事实上，若 $\symbfit{C}^s=\symbfit{O}$，$\symbfit{C}_1^t=\symbfit{O}$，则 $(\symbfit{C}_1-\symbfit{C})^{s+t}=\symbfit{O}$。注意到 $\symbfit{B}-\symbfit{B}_1=\symbfit{C}_1-\symbfit{C}$，故 $\symbfit{B}-\symbfit{B}_1=\symbfit{O}$，$\symbfit{C}_1-\symbfit{C}=\symbfit{O}$，即 $\symbfit{B}_1=\symbfit{B}$，$\symbfit{C}_1=\symbfit{C}$。$\mdlgwhtsquare$

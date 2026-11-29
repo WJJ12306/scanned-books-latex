@@ -1,0 +1,215 @@
+\SourcePage{104}{88}
+\section{矩阵乘积的行列式与初等变换法求逆阵}\label{sec:2.5}
+
+\paragraph{一、矩阵乘积的行列式}
+我们在上一节中证明了任意一个矩阵 \(\BookA \) 都可以通过初等变换化为相抵标准型，还证明了如果限制只用行变换，则可以将矩阵化为阶梯形。如果矩阵 \(\BookA \) 是一个 \(n\) 阶可逆阵，是否能够只用行变换就将它化为标准型呢？
+
+\BookEntry{引理 2.5.1}{lem:2.5.1}设 \(\BookA \) 是一个 \(n\) 阶可逆阵（即非异阵），则仅用初等行变换或仅用初等列变换就可以将它化为单位阵 \(\symbfit{I}_n\)。
+
+\BookProof 因为 \(\BookA \) 可逆，所以它没有整行或整列元素全为零，于是 \(\BookA \) 的第一列至少有一个非零元素，通过初等行变换可以将它换到第 \((1,1)\) 位置。用这个非零元素经过第三类初等行变换就可以将第一列元素（除第 \((1,1)\) 元素外）全化为零。于是不妨假设
+\[
+\BookA =\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\0&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\0&a_{n2}&\cdots&a_{nn}\end{pmatrix}.
+\]
+现在要说明 \(a_{22},\ldots,a_{n2}\) 不全为零。若否，则可以通过第三类初等列变换用 \(a_{11}\) 消去 \(a_{12}\)，于是非异阵 \(\BookA \) 经过初等变换可化为一个第二列全为零的矩阵，即化为一个奇异阵，这与推论 2.4.2 矛盾。既然 \(a_{22},\ldots,a_{n2}\) 不全为零，我们又可以通过初等行变换将非零元素换到第 \((2,2)\) 位置。再用这个非零元素经过第三类初等行变换就可以将第二列元素（除第 \((2,2)\) 元素外）全化为零。不断这样做下去，即可将 \(\BookA \) 化为一个主对角元素全不为零的对角阵。最后用第二类初等行变换即可将之化为单位阵 \(\symbfit{I}_n\)。同理可证仅用初等列变换也可以将非异阵 \(\BookA \) 化为单位阵 \(\symbfit{I}_n\)。\qedbook
+
+\BookEntry{推论 2.5.1}{cor:2.5.1}任一 \(n\) 阶非异阵均可表示成有限个初等矩阵的积。
+
+\BookProof 由引理 2.5.1 知道，存在有限个初等矩阵 \(\symbfit{P}_1,\ldots,\symbfit{P}_m\)，使得
+\[\symbfit{P}_m\cdots \symbfit{P}_1 \BookA =\symbfit{I}_n,\]
+因此
+\[\BookA =\symbfit{P}_1^{-1}\cdots \symbfit{P}_m^{-1}.\]
+而初等矩阵的逆阵仍是初等矩阵，故结论成立。\qedbook
+
+\SourcePage{105}{89}
+下面我们要讨论这样一个问题：若 \(\BookA ,\BookB \) 都是 \(n\) 阶矩阵，它们积的行列式 \(|\BookA  \BookB |\) 和 \(|\BookA |,|\BookB |\) 有什么关系？我们先讨论简单的情形，即 \(\BookA ,\BookB \) 中至少有一个是初等矩阵的情形。由行列式性质，很容易得到下面的引理。
+
+\BookEntry{引理 2.5.2}{lem:2.5.2}设 \(\BookA \) 是一个 \(n\) 阶方阵，\(\symbfit{Q}\) 是一个 \(n\) 阶初等矩阵，则
+\[|\symbfit{Q} \BookA |=|\symbfit{Q}||\BookA |=|\BookA  \symbfit{Q}|.\]
+\BookProof 若 \(\symbfit{Q}=\symbfit{P}_{ij}\)，则 \(\symbfit{Q} \BookA \) 为 \(\BookA \) 的第 \(i\) 行及第 \(j\) 行对换后所得之矩阵，其行列式值等于 \(-|\BookA |\)。又 \(|\symbfit{P}_{ij}|=-1\)，因此 \(|\symbfit{P}_{ij}\BookA |=-|\BookA |=|\symbfit{P}_{ij}||\BookA |\)。若 \(\symbfit{Q}=\symbfit{P}_i(c)\)（\(c\ne0\)），不难验证 \(|\symbfit{P}_i(c)\BookA |=c|\BookA |=|\symbfit{P}_i(c)||\BookA |\)。若 \(\symbfit{Q}=\symbfit{T}_{ij}(c)\)，同样不难验证 \(|\symbfit{T}_{ij}(c)\BookA |=|\BookA |=|\symbfit{T}_{ij}(c)||\BookA |\)。当 \(\symbfit{Q}\) 作用在 \(\BookA \) 的右侧时也可类似证明。\qedbook
+
+\BookEntry{定理 2.5.1}{thm:2.5.1}一个 \(n\) 阶方阵 \(\BookA \) 为非异阵的充分必要条件是它的行列式的值不等于零。
+
+\BookProof 由定理 2.3.1 知道若 \(|\BookA |\ne0\)，则 \(\BookA \) 是非异阵，故只需证明若 \(\BookA \) 非异，则 \(|\BookA |\ne0\)。由推论 2.5.1，非异阵 \(\BookA \) 等于有限个初等矩阵之积，设 \(\BookA =\symbfit{P}_1 \symbfit{P}_2\cdots \symbfit{P}_t\)，则从上面的引理知道，\(|\BookA |=|\symbfit{P}_1||\symbfit{P}_2|\cdots|\symbfit{P}_t|\)。由于初等矩阵的行列式不等于零，故 \(|\BookA |\ne0\)。\qedbook
+
+现在我们可以证明下述重要的行列式乘法定理。
+
+\BookEntry{定理 2.5.2}{thm:2.5.2}设 \(\BookA ,\BookB \) 都是 \(n\) 阶矩阵，则
+\[|\BookA  \BookB |=|\BookA ||\BookB |.\]
+\BookProof 分两种情形进行讨论。第一种情形，设 \(\BookA \) 是非异阵，则存在若干个初等矩阵 \(\symbfit{Q}_1,\ldots,\symbfit{Q}_m\)，使得 \(\BookA =\symbfit{Q}_1\cdots \symbfit{Q}_m\)，故
+\[
+|\BookA  \BookB |=|\symbfit{Q}_1\cdots \symbfit{Q}_m \BookB |=|\symbfit{Q}_1|\cdots|\symbfit{Q}_m||\BookB |
+=|\symbfit{Q}_1\cdots \symbfit{Q}_m||\BookB |=|\BookA ||\BookB |.
+\]
+第二种情形，设 \(\BookA \) 为奇异阵，这时 \(|\BookA |=0\)，故只需证明 \(|\BookA  \BookB |=0\)。因为 \(\BookA \) 是奇异阵，故存在初等矩阵 \(\symbfit{P}_1,\ldots,\symbfit{P}_s;\ \symbfit{Q}_1,\ldots,\symbfit{Q}_r\)，使得
+\[
+\symbfit{P}_s\cdots \symbfit{P}_1 \BookA  \symbfit{Q}_1\cdots \symbfit{Q}_r=\symbfit{D},
+\]
+其中 \(\symbfit{D}\) 是 \(\BookA \) 的相抵标准型，它是一个对角阵，主对角元素为 \(1\) 或 \(0\)。因为 \(\BookA \) 奇异，所以 \(\symbfit{D}\) 也是奇异阵，于是至少最后一行元素全为零。注意到
+\[
+\symbfit{P}_s\cdots \symbfit{P}_1 \BookA =\symbfit{D} \symbfit{Q}_r^{-1}\cdots \symbfit{Q}_1^{-1},
+\]
+\SourcePage{106}{90}
+由矩阵乘法可知，因为 \(\symbfit{D}\) 的第 \(n\) 行元素全为零，所以 \(\symbfit{D} \symbfit{Q}_r^{-1}\cdots \symbfit{Q}_1^{-1}=\symbfit{P}_s\cdots \symbfit{P}_1 \BookA \) 的第 \(n\) 行元素全为零，从而 \(\symbfit{P}_s\cdots \symbfit{P}_1 \BookA  \BookB \) 的第 \(n\) 行元素也全为零，于是
+\[
+|\symbfit{P}_s|\cdots|\symbfit{P}_1||\BookA  \BookB |=|\symbfit{P}_s\cdots \symbfit{P}_1 \BookA  \BookB |=0,
+\]
+又 \(|\symbfit{P}_i|\ne0\)（\(i=1,\ldots,s\)），故 \(|\BookA  \BookB |=0=|\BookA ||\BookB |\)。\qedbook
+
+\BookEntry{推论 2.5.2}{cor:2.5.2}一个奇异阵与任一同阶方阵之积仍为奇异阵，两个同阶非异阵之积仍为非异阵。
+
+\BookProof 由定理 2.5.2 及定理 2.5.1 即得。\qedbook
+
+\BookEntry{推论 2.5.3}{cor:2.5.3}若 \(\BookA \) 是非异阵，则 \(|\BookA ^{-1}|=|\BookA |^{-1}\)。
+
+\BookProof 由 \(1=|\symbfit{I}_n|=|\BookA  \BookA ^{-1}|=|\BookA ||\BookA ^{-1}|\) 即得 \(|\BookA ^{-1}|=|\BookA |^{-1}\)。\qedbook
+
+\BookEntry{推论 2.5.4}{cor:2.5.4}若 \(\BookA ,\BookB \) 都是 \(n\) 阶方阵且 \(\BookA  \BookB =\symbfit{I}_n\)（或 \(\BookB  \BookA =\symbfit{I}_n\)），则 \(\BookB  \BookA =\symbfit{I}_n\)（或 \(\BookA  \BookB =\symbfit{I}_n\)），即 \(\BookB =\BookA ^{-1}\)。
+
+\BookProof 因为 \(|\BookA ||\BookB |=|\BookA  \BookB |=|\symbfit{I}_n|=1\)，所以 \(|\BookA |\ne0\)，即 \(\BookA \) 是非异阵。设 \(\symbfit{C}\) 是 \(\BookA \) 的逆阵，则 \(\symbfit{C} \BookA =\symbfit{I}_n\)，而 \(\BookB =\symbfit{I}_n \BookB =(\symbfit{C} \BookA )\BookB =\symbfit{C}(\BookA  \BookB )=\symbfit{C} \symbfit{I}_n=\symbfit{C}\)，因此 \(\BookB =\BookA ^{-1}\)。同理若 \(\BookB  \BookA =\symbfit{I}_n\)，也可推出 \(\BookA  \BookB =\symbfit{I}_n\)。\qedbook
+
+\BookEntry{例 2.5.1}{ex:2.5.1}计算下列 \(n+1\) 阶矩阵 \(\BookA \) 的行列式：
+\[
+\BookA =\begin{pmatrix}(a_0+b_0)^n&(a_0+b_1)^n&\cdots&(a_0+b_n)^n\\
+(a_1+b_0)^n&(a_1+b_1)^n&\cdots&(a_1+b_n)^n\\
+\vdots&\vdots&&\vdots\\
+(a_n+b_0)^n&(a_n+b_1)^n&\cdots&(a_n+b_n)^n\end{pmatrix}.
+\]
+\BookSolution 将 \(\BookA \) 分解为两个矩阵之积：
+\[
+\BookA =\begin{pmatrix}1&C_n^1a_0&C_n^2a_0^2&\cdots&C_n^na_0^n\\
+1&C_n^1a_1&C_n^2a_1^2&\cdots&C_n^na_1^n\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&C_n^1a_n&C_n^2a_n^2&\cdots&C_n^na_n^n\end{pmatrix}
+\begin{pmatrix}b_0^n&b_1^n&b_2^n&\cdots&b_n^n\\
+b_0^{n-1}&b_1^{n-1}&b_2^{n-1}&\cdots&b_n^{n-1}\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&1\end{pmatrix}.
+\]
+上式左边矩阵的行列式每一列提出公因子后就是一个 Vandermonde 行列式。右边矩阵的行列式也可以化为 Vandermonde 行列式并求出其值，于是
+\[
+|\BookA |=C_n^1C_n^2\cdots C_n^n\prod_{0\le i<j\le n}(a_j-a_i)(b_i-b_j).
+\]
+
+\SourcePage{107}{91}
+\BookEntry{例 2.5.2}{ex:2.5.2}计算行列式：
+\[
+\BookD{x&-y&-z&-w\\y&x&-w&z\\z&w&x&-y\\w&-z&y&x}.
+\]
+\BookSolution 设该行列式代表的矩阵为 \(\BookA \)，则
+\[
+\BookA  \BookA '=\begin{pmatrix}x&-y&-z&-w\\y&x&-w&z\\z&w&x&-y\\w&-z&y&x\end{pmatrix}
+\begin{pmatrix}x&y&z&w\\-y&x&w&-z\\-z&-w&x&y\\-w&z&-y&x\end{pmatrix}
+=\begin{pmatrix}u&0&0&0\\0&u&0&0\\0&0&u&0\\0&0&0&u\end{pmatrix},
+\]
+其中 \(u=x^2+y^2+z^2+w^2\)。因此
+\[
+|\BookA |^2=(x^2+y^2+z^2+w^2)^4.
+\]
+在多项式环中，上式意味着 \(|\BookA |\) 等于 \((x^2+y^2+z^2+w^2)^2\) 或其相反数。令 \(x=1,\ y=z=w=0\)，得 \(|\BookA |=1\)，遂排除负号，故
+\[
+|\BookA |=(x^2+y^2+z^2+w^2)^2.
+\]
+
+\paragraph{二、初等变换法求逆阵}
+我们知道，用伴随阵求非异阵的逆阵是非常麻烦的，有没有更加简单的方法？
+
+由引理 2.5.1 知道，任意一个可逆阵都可以只用初等行变换将它化为单位阵。若 \(\BookA \) 是可逆阵，则存在初等矩阵 \(\symbfit{Q}_1,\symbfit{Q}_2,\ldots,\symbfit{Q}_t\)，使得
+\[\symbfit{Q}_1 \symbfit{Q}_2\cdots \symbfit{Q}_t \BookA =\symbfit{I}_n,\]
+故
+\[\BookA ^{-1}=\symbfit{Q}_1 \symbfit{Q}_2\cdots \symbfit{Q}_t=\symbfit{Q}_1 \symbfit{Q}_2\cdots \symbfit{Q}_t \symbfit{I}_n.\]
+这两个式子启发我们可以这样来求逆阵：
+
+作一个 \(n\times2n\) 矩阵 \((\BookA \mathbin{\vdots}\symbfit{I}_n)\)，这个矩阵的前 \(n\) 列为 \(\BookA \)，后 \(n\) 列为单位阵 \(\symbfit{I}_n\)。对矩阵 \((\BookA \mathbin{\vdots}\symbfit{I}_n)\) 进行初等行变换把 \(\BookA \) 变成 \(\symbfit{I}_n\)，这时右边的 \(\symbfit{I}_n\) 就变成了 \(\BookA ^{-1}\)。我们下面举例来说明这个方法。
+
+\SourcePage{108}{92}
+\BookEntry{例 2.5.3}{ex:2.5.3}求下列非异阵 \(\BookA \) 的逆阵：
+\[\BookA =\begin{pmatrix}1&2&3\\2&1&2\\1&3&4\end{pmatrix}.\]
+\BookSolution
+\begingroup
+\def\Aug#1{\left(\begin{array}{rrr:rrr}#1\end{array}\right)}
+\[
+(\BookA \mathbin{\vdots}\symbfit{I}_3)=\Aug{1&2&3&1&0&0\\2&1&2&0&1&0\\1&3&4&0&0&1}.
+\]
+对 \((\BookA \mathbin{\vdots}\symbfit{I}_3)\) 进行初等行变换：
+\[
+\begin{gathered}
+\Aug{1&2&3&1&0&0\\2&1&2&0&1&0\\1&3&4&0&0&1}
+\xrightarrow{\substack{R_2\gets R_2-2R_1\\R_3\gets R_3-R_1}}
+\Aug{1&2&3&1&0&0\\0&-3&-4&-2&1&0\\0&1&1&-1&0&1}\\
+\xrightarrow{R_2\leftrightarrow R_3}
+\Aug{1&2&3&1&0&0\\0&1&1&-1&0&1\\0&-3&-4&-2&1&0}
+\xrightarrow{\substack{R_1\gets R_1-2R_2\\R_3\gets R_3+3R_2}}
+\Aug{1&0&1&3&0&-2\\0&1&1&-1&0&1\\0&0&-1&-5&1&3}\\
+\xrightarrow{\substack{R_1\gets R_1+R_3\\R_2\gets R_2+R_3}}
+\Aug{1&0&0&-2&1&1\\0&1&0&-6&1&4\\0&0&-1&-5&1&3}
+\xrightarrow{R_3\gets -R_3}
+\Aug{1&0&0&-2&1&1\\0&1&0&-6&1&4\\0&0&1&5&-1&-3}.
+\end{gathered}
+\]
+\endgroup
+于是
+\[\BookA ^{-1}=\begin{pmatrix}-2&1&1\\-6&1&4\\5&-1&-3\end{pmatrix}.\]
+\BookNote 在用初等变换法求逆阵的整个过程中，对 \((\BookA \mathbin{\vdots}\symbfit{I}_n)\) 只能用初等行变换而不能用初等列变换。请读者考虑这样一个问题：
+
+如果我们只用初等列变换，如何来求已知可逆阵的逆阵？
+
+\SourcePage{109}{93}
+\BookEntry{例 2.5.4}{ex:2.5.4}求解下列矩阵方程：
+\[\begin{pmatrix}1&0&1\\-1&1&1\\2&-1&1\end{pmatrix}\symbfit{X}=\begin{pmatrix}1&1\\0&1\\-1&0\end{pmatrix}.\]
+\BookSolution 因为
+\[\BookD{1&0&1\\-1&1&1\\2&-1&1}\ne0,\]
+故
+\[\symbfit{X}=\begin{pmatrix}1&0&1\\-1&1&1\\2&-1&1\end{pmatrix}^{-1}\begin{pmatrix}1&1\\0&1\\-1&0\end{pmatrix}.\]
+我们用与求逆阵类似的初等变换法求 \(\symbfit{X}\)：
+\begingroup
+\def\Aug#1{\left(\begin{array}{rrr:rr}#1\end{array}\right)}
+\[
+\begin{gathered}
+\Aug{1&0&1&1&1\\-1&1&1&0&1\\2&-1&1&-1&0}
+\xrightarrow{\substack{R_2\gets R_2+R_1\\R_3\gets R_3-2R_1}}
+\Aug{1&0&1&1&1\\0&1&2&1&2\\0&-1&-1&-3&-2}\\
+\xrightarrow{R_3\gets R_3+R_2}
+\Aug{1&0&1&1&1\\0&1&2&1&2\\0&0&1&-2&0}
+\xrightarrow{\substack{R_1\gets R_1-R_3\\R_2\gets R_2-2R_3}}
+\Aug{1&0&0&3&1\\0&1&0&5&2\\0&0&1&-2&0}.
+\end{gathered}
+\]
+\endgroup
+因此
+\[\symbfit{X}=\begin{pmatrix}3&1\\5&2\\-2&0\end{pmatrix}.\]
+
+\ExerciseHeading{2.5}
+\begin{enumerate}
+\item 用初等变换法求下列矩阵的逆阵：
+\SourcePage{110}{94}
+\[
+\text{(1)}\quad \begin{pmatrix}1&2&3&4\\2&3&1&2\\1&1&-1&-1\\1&0&-6&-6\end{pmatrix};\quad
+\text{(2)}\quad \begin{pmatrix}1&1&0\\-2&1&-1\\3&1&1\end{pmatrix};\quad
+\text{(3)}\quad \begin{pmatrix}1&2&-1\\3&1&0\\7&6&-2\end{pmatrix}.
+\]
+\item 求下列 \(n\) 阶方阵的逆阵：
+\[
+\BookA =\begin{pmatrix}0&a_1&0&\cdots&0\\0&0&a_2&\cdots&0\\\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&a_{n-1}\\a_n&0&0&\cdots&0\end{pmatrix},
+\]
+其中 \(a_i\ne0\)（\(i=1,2,\ldots,n\)）。
+\item 求下列矩阵方程的解：
+\[\begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix}\symbfit{X}=\begin{pmatrix}4&-1\\2&1\\1&0\end{pmatrix}.\]
+\item 求下列矩阵方程的解：
+\[\symbfit{X}\begin{pmatrix}2&2&3\\1&-1&0\\-1&2&1\end{pmatrix}=\begin{pmatrix}1&1&2\\0&-1&3\end{pmatrix}.\]
+\item 设
+\[
+\symbfit{S}=\begin{pmatrix}s_0&s_1&s_2&\cdots&s_{n-1}\\s_1&s_2&s_3&\cdots&s_n\\
+s_2&s_3&s_4&\cdots&s_{n+1}\\\vdots&\vdots&\vdots&&\vdots\\
+s_{n-1}&s_n&s_{n+1}&\cdots&s_{2n-2}\end{pmatrix},
+\]
+其中 \(s_k=x_1^k+x_2^k+\cdots+x_n^k\)。计算 \(|\symbfit{S}|\) 并证明 \(|\symbfit{S}|\ge0\) 对一切实数 \(x_i\)（\(i=1,2,\ldots,n\)）成立。
+\item 利用行列式乘法证明循环矩阵的行列式的值等于 \(f(\varepsilon_1)f(\varepsilon_2)\cdots f(\varepsilon_n)\)，其中 \(f(x)=a_1+a_2x+a_3x^2+\cdots+a_nx^{n-1}\)，\(\varepsilon_i\)（\(i=1,2,\ldots,n\)）为 \(1\) 的全体 \(n\) 次方根：
+\[
+\BookD{a_1&a_2&a_3&\cdots&a_n\\a_n&a_1&a_2&\cdots&a_{n-1}\\
+a_{n-1}&a_n&a_1&\cdots&a_{n-2}\\\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1}.
+\]
+\item 利用习题 6 的结论计算\hyperref[src:green:69]{复习题一第 5 题}。
+\end{enumerate}
+

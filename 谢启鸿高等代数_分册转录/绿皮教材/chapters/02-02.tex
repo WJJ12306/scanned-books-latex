@@ -1,0 +1,430 @@
+\SourcePage{76-sec22}{60}
+\section{矩阵的运算}\label{sec:2.2}
+
+初等代数研究的是数，但是数不仅仅是数字的集合，它们之间还可以进行运算。因此，初等代数可以说是研究数及其运算的学科。现在我们要研究矩阵，即数组。数组之间也可以定义运算，研究矩阵及其运算规律是高等代数的基本任务。读者要注意，矩阵的代数运算是应实际需要引进的而不是数学家的随意创造。在这一节里我们将介绍矩阵的加减法、数乘、乘法（包括乘方）、转置与共轭。这些运算有些与通常数字的运算相似，有些则有很大的差别。读者务须熟练掌握这些概念。
+
+\paragraph{一、矩阵的加减法}
+\BookEntry{定义 2.2.1}{def:2.2.1}设有两个 \(m\times n\) 矩阵 \(\BookA=(a_{ij}),\BookB=(b_{ij})\)。定义 \(\BookA+\BookB\) 是一个 \(m\times n\) 矩阵且 \(\BookA+\BookB\) 的第 \((i,j)\) 元素等于 \(a_{ij}+b_{ij}\)，即
+\[
+\BookA+\BookB=(a_{ij}+b_{ij}).
+\]
+例如
+\[
+\begin{pmatrix}1&2&0\\-1&3&1\end{pmatrix}
++\begin{pmatrix}1&-2&1\\-1&-3&0\end{pmatrix}
+=\begin{pmatrix}2&0&1\\-2&0&1\end{pmatrix}.
+\]
+在进行矩阵加法时需特别注意，相加的两个矩阵的行数与列数必须分别对应相等。凡不满足这个条件的矩阵是不可以相加的。
+
+一个 \(m\times n\) 矩阵 \(\BookA\) 与一个 \(m\times n\) 零矩阵相加显然仍等于 \(\BookA\)，即
+\[
+\BookA+\symbfit O=\BookA.
+\]
+因此零矩阵在矩阵加法中的作用与数字 \(0\) 在数的加法中的作用类似。
+
+矩阵的减法可以看成是矩阵加法的逆运算，因此行数与列数分别相等的两个矩阵才可以相减。若 \(\BookA=(a_{ij})_{m\times n},\BookB=(b_{ij})_{m\times n}\)，则
+\[
+\BookA-\BookB=(a_{ij}-b_{ij}).
+\]
+例如
+\[
+\begin{pmatrix}1&3\\5&2\\-1&0\end{pmatrix}
+-\begin{pmatrix}1&1\\3&0\\0&1\end{pmatrix}
+=\begin{pmatrix}0&2\\2&2\\-1&-1\end{pmatrix}.
+\]
+\SourcePage{77}{61}
+两个相等的矩阵相减为零矩阵，即若 \(\BookA=\BookB\)，则
+\[
+\BookA-\BookB=\symbfit O.
+\]
+我们还可以定义负矩阵，设 \(\BookA=(a_{ij})\)，定义 \(-\BookA=(-a_{ij})\)。显然
+\[
+\BookA+(-\BookA)=\symbfit O.
+\]
+
+\noindent\textbf{矩阵加减法运算规则}\enspace 矩阵的加减法运算适合下列规则：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 交换律：\(\BookA+\BookB=\BookB+\BookA\)；
+\item 结合律：\((\BookA+\BookB)+\symbfit C=\BookA+(\BookB+\symbfit C)\)；
+\item \(\symbfit O+\BookA=\BookA+\symbfit O=\BookA\)；
+\item \(\BookA+(-\BookB)=\BookA-\BookB\)。
+\end{enumerate}
+这些规则的验证是十分容易的，请读者自己完成。
+
+\paragraph{二、矩阵的数乘}
+\BookEntry{定义 2.2.2}{def:2.2.2}设 \(\BookA\) 是一个 \(m\times n\) 矩阵，\(\BookA=(a_{ij})_{m\times n}\)，\(c\) 是一个数，定义 \(c\BookA=(ca_{ij})_{m\times n}\)。\(c\BookA\) 称为数 \(c\) 与矩阵 \(\BookA\) 的数乘。
+
+上述定义告诉我们：一个数与一个矩阵的数乘等于将这个数乘以矩阵的每一项（即每个元素）所得的矩阵。例如：
+\[
+3\cdot\begin{pmatrix}1&1\\3&0\\0&1\end{pmatrix}
+=\begin{pmatrix}3&3\\9&0\\0&3\end{pmatrix}.
+\]
+矩阵 \(\BookA\) 的负矩阵也可以看成是 \(-1\) 与 \(\BookA\) 的数乘。
+
+\noindent\textbf{矩阵数乘运算规则}\enspace 矩阵的数乘运算适合下列规则：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item \(c(\BookA+\BookB)=c\BookA+c\BookB\)；
+\item \((c+d)\BookA=c\BookA+d\BookA\)；
+\item \((cd)\BookA=c(d\BookA)\)；
+\item \(1\cdot\BookA=\BookA\)；
+\item \(0\cdot\BookA=\symbfit O\)。
+\end{enumerate}
+
+\paragraph{三、矩阵的乘法}
+下面要定义的矩阵乘法是矩阵运算中最复杂也是最重要的一种运算。矩阵乘法的概念是从实际需要中产生出来的，读者以后会看到这一点。
+
+\SourcePage{78}{62}
+\BookEntry{定义 2.2.3}{def:2.2.3}设有 \(m\times k\) 矩阵 \(\BookA=(a_{ij})_{m\times k}\)，以及 \(k\times n\) 矩阵 \(\BookB=(b_{ij})_{k\times n}\)。定义 \(\BookA\) 和 \(\BookB\) 的乘积 \(\BookA\BookB\) 是一个 \(m\times n\) 矩阵且 \(\BookA\BookB\) 的第 \((i,j)\) 元素
+\[
+c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{ik}b_{kj}.
+\]
+为了使读者看得更清楚，我们写出矩阵乘积的表达式：
+\[
+\begin{gathered}
+\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1k}\\
+a_{21}&a_{22}&\cdots&a_{2k}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mk}
+\end{pmatrix}
+\begin{pmatrix}
+b_{11}&b_{12}&\cdots&b_{1n}\\
+b_{21}&b_{22}&\cdots&b_{2n}\\
+\vdots&\vdots&&\vdots\\
+b_{k1}&b_{k2}&\cdots&b_{kn}
+\end{pmatrix}\\
+=\begin{pmatrix}
+\sum\limits_{r=1}^k a_{1r}b_{r1}&\sum\limits_{r=1}^k a_{1r}b_{r2}&\cdots&\sum\limits_{r=1}^k a_{1r}b_{rn}\\
+\sum\limits_{r=1}^k a_{2r}b_{r1}&\sum\limits_{r=1}^k a_{2r}b_{r2}&\cdots&\sum\limits_{r=1}^k a_{2r}b_{rn}\\
+\vdots&\vdots&&\vdots\\
+\sum\limits_{r=1}^k a_{mr}b_{r1}&\sum\limits_{r=1}^k a_{mr}b_{r2}&\cdots&\sum\limits_{r=1}^k a_{mr}b_{rn}
+\end{pmatrix}.
+\end{gathered}
+\]
+为了掌握这个定义，我们需要注意以下两个要点：
+
+第一，\(\BookA\) 和 \(\BookB\) 只有在 \(\BookA\) 的列数等于 \(\BookB\) 的行数时才可以相乘，这时的积写为 \(\BookA\BookB\)（注意不能写为 \(\BookB\BookA\)）。得到的积矩阵 \(\BookA\BookB\) 的行数等于 \(\BookA\) 的行数，列数等于 \(\BookB\) 的列数。我们用下列式子来帮助记忆：
+\[
+\begin{array}{cccc}
+\BookA & \BookB &\longrightarrow &\BookA\BookB,\\
+m\times k &k\times n &\longrightarrow & m\times n,
+\end{array}
+\]
+即 \(\BookA\BookB\) 的行列数只需把 \(\BookA\) 与 \(\BookB\) 的行列数合并去掉中间的两个 \(k\) 就可以了。
+
+第二，\(\BookA\) 与 \(\BookB\) 的积 \(\BookA\BookB\) 的第 \((i,j)\) 元素为
+\[
+c_{ij}=a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{ik}b_{kj}.
+\]
+上式中只涉及 \(\BookA\) 的第 \(i\) 行元素与 \(\BookB\) 的第 \(j\) 列元素。也就是说 \(c_{ij}\) 等于将 \(\BookA\) 的第 \(i\) 行元素与 \(\BookB\) 的第 \(j\) 列元素分别相乘以后再求和的结果。
+
+
+\SourcePage{79}{63}
+\BookEntry{例 2.2.1}{ex:2.2.1}
+\[
+\BookA=\begin{pmatrix}1&0&1\\2&1&0\end{pmatrix},\quad
+\BookB=\begin{pmatrix}1&0&1&1\\1&1&2&-1\\-1&0&-1&0\end{pmatrix},
+\]
+求 \(\BookA\BookB\)。
+
+\BookSolution \(\BookA\) 是 \(2\times3\) 矩阵，\(\BookB\) 是 \(3\times4\) 矩阵。因此 \(\BookA\BookB\) 是 \(2\times4\) 矩阵。若令
+\[
+\symbfit C=(c_{ij})=\BookA\BookB,
+\]
+则
+\[
+\begin{aligned}
+c_{11}&=1\cdot 1+0\cdot 1+1\cdot(-1)=0,\\
+c_{12}&=1\cdot 0+0\cdot 1+1\cdot0=0,\\
+c_{13}&=1\cdot 1+0\cdot 2+1\cdot(-1)=0,\\
+c_{14}&=1\cdot 1+0\cdot(-1)+1\cdot0=1,\\
+c_{21}&=2\cdot 1+1\cdot1+0\cdot(-1)=3,\\
+c_{22}&=2\cdot 0+1\cdot1+0\cdot0=1,\\
+c_{23}&=2\cdot 1+1\cdot2+0\cdot(-1)=4,\\
+c_{24}&=2\cdot 1+1\cdot(-1)+0\cdot0=1.
+\end{aligned}
+\]
+所以
+\[
+\BookA\BookB=\begin{pmatrix}0&0&0&1\\3&1&4&1\end{pmatrix}.
+\]
+在这个例子中，如果把 \(\BookA,\BookB\) 的次序倒过来，则由于 \(\BookB\) 的列数等于 \(4\)，\(\BookA\) 的行数等于 \(2\)，\(\BookB\) 与 \(\BookA\) 不能相乘或者说它们的乘法无意义。从这里可以看出，矩阵的乘法一般不满足交换律，即一般来说 \(\BookA\BookB\ne\BookB\BookA\)。对于某些矩阵 \(\BookA,\BookB\)，即使 \(\BookA\BookB\) 与 \(\BookB\BookA\) 都有意义，它们也未必相等。
+
+\BookEntry{例 2.2.2}{ex:2.2.2}
+\[
+\BookA=(1,0,4),\quad \BookB=\begin{pmatrix}1\\1\\0\end{pmatrix},
+\]
+求 \(\BookA\BookB\) 和 \(\BookB\BookA\)。
+
+\SourcePage{80}{64}
+\BookSolution
+\[
+\begin{aligned}
+\BookA\BookB&=(1,0,4)\begin{pmatrix}1\\1\\0\end{pmatrix}
+=1\cdot1+0\cdot1+4\cdot0=1,\\
+\BookB\BookA&=\begin{pmatrix}1\\1\\0\end{pmatrix}(1,0,4)
+=\begin{pmatrix}1&0&4\\1&0&4\\0&0&0\end{pmatrix}.
+\end{aligned}
+\]
+从上面可以看出 \(\BookA\BookB\) 是一个 \(1\times1\) 矩阵（我们通常把 \(1\times1\) 矩阵看成是一个数，不必加括号），而 \(\BookB\BookA\) 是一个 \(3\times3\) 矩阵，显然 \(\BookA\BookB\ne\BookB\BookA\)。
+
+\BookEntry{例 2.2.3}{ex:2.2.3}
+\[
+\BookA=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad
+\BookB=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+\]
+求 \(\BookA\BookB\) 和 \(\BookB\BookA\)。
+
+\BookSolution
+\[
+\BookA\BookB=\begin{pmatrix}0&0\\0&0\end{pmatrix},\quad
+\BookB\BookA=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+在这个例子中，\(\BookA,\BookB\) 都是二阶方阵，但 \(\BookA\BookB\) 是零矩阵，\(\BookB\BookA\) 不是零矩阵，因此 \(\BookA\BookB\ne\BookB\BookA\)。由于矩阵乘法不满足交换律，因此读者在进行运算时千万要注意，不能把乘积的次序搞错。
+
+矩阵的乘法比通常人们所熟悉的数的乘法要复杂得多。读者也许会问：为什么要这样来定义矩阵乘法？当 \(\BookA=(a_{ij})_{m\times n},\BookB=(b_{ij})_{m\times n}\) 时，定义 \(\BookA\) 与 \(\BookB\) 之积为矩阵 \((a_{ij}\cdot b_{ij})_{m\times n}\) 不是更简单吗？我们说矩阵乘法的定义是出于实际需要。将 \(\BookA\) 与 \(\BookB\) 的积定义成 \((a_{ij}\cdot b_{ij})_{m\times n}\) 在历史上也有过，但是这种乘法比起我们刚才定义的乘法来，用处要小得多。矩阵乘法虽然比较复杂，但只要多练习，是不难掌握的。下面我们举例来说明矩阵乘法的用途。
+
+\BookEntry{例 2.2.4}{ex:2.2.4}设有 \(n\) 个未知数 \(m\) 个方程式的线性方程组：
+\begin{equation}\label{eq:2.2.1}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hfill\cdots\cdots\cdots\cdots\hfill\mbox{}\\
+a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m,
+\end{cases}
+\end{equation}
+\SourcePage{81}{65}
+令
+\[
+\BookA=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix},
+\]
+\[
+\symbfit x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},
+\quad \symbfit\beta=\begin{pmatrix}b_1\\b_2\\\vdots\\b_m\end{pmatrix}.
+\]
+注意到 \(\BookA\) 是一个 \(m\times n\) 矩阵，\(\symbfit x\) 是一个 \(n\times1\) 矩阵，因此 \(\BookA\symbfit x\) 是一个 \(m\times1\) 矩阵。方程组 \eqref{eq:2.2.1} 用矩阵乘法就可简写为
+\begin{equation}\label{eq:2.2.2}
+\BookA\symbfit x=\symbfit\beta.
+\end{equation}
+这种写法不仅节省了篇幅，更重要的是可以用矩阵的方法来处理线性方程组。
+
+\noindent\textbf{矩阵乘法运算规则}\enspace 矩阵乘法运算适合下列规则：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 结合律：\((\BookA\BookB)\symbfit C=\BookA(\BookB\symbfit C)\)；
+\item 分配律：\(\BookA(\BookB+\symbfit C)=\BookA\BookB+\BookA\symbfit C\)，\((\BookA+\BookB)\symbfit C=\BookA\symbfit C+\BookB\symbfit C\)；
+\item \(c(\BookA\BookB)=(c\BookA)\BookB=\BookA(c\BookB)\)，这里 \(c\) 是一个数；
+\item 对任意的 \(m\times n\) 矩阵 \(\BookA\)，\(\symbfit I_m\BookA=\BookA=\BookA\symbfit I_n\)，其中 \(\symbfit I_m\) 和 \(\symbfit I_n\) 分别是 \(m\) 阶和 \(n\) 阶单位阵，即单位阵在矩阵乘法运算中起的作用和数 \(1\) 在数的乘法运算中起的作用类似。
+\end{enumerate}
+
+\BookProof (1) 结合律。
+
+首先我们注意到，由于 \(\BookA\) 与 \(\BookB\) 可相乘，\(\BookB\) 与 \(\symbfit C\) 也可相乘，因此可设 \(\BookA\) 是 \(m\times n\) 阵，\(\BookB\) 是 \(n\times p\) 阵，\(\symbfit C\) 是 \(p\times q\) 阵。于是，\(\BookA\BookB\) 是一个 \(m\times p\) 阵，\((\BookA\BookB)\symbfit C\) 是一个 \(m\times q\) 阵。另一方面 \(\BookB\symbfit C\) 是一个 \(n\times q\) 阵，\(\BookA(\BookB\symbfit C)\) 是一个 \(m\times q\) 阵。因此只需验证两个 \(m\times q\) 阵的任意第 \((i,j)\) 元素对应相等就可以了。现设 \(\BookA=(a_{ij})_{m\times n}\)，\(\BookB=(b_{ij})_{n\times p}\)，\(\symbfit C=(c_{ij})_{p\times q}\)。矩阵 \((\BookA\BookB)\symbfit C\) 的第 \((i,j)\) 元素可以看成是 \(\BookA\BookB\) 的第 \(i\) 行元素与 \(\symbfit C\) 的第 \(j\) 列元素对应相乘之和，而 \(\BookA\BookB\) 的第 \(i\) 行的元素为
+\[
+\left(\sum_{r=1}^{n}a_{ir}b_{r1},
+\sum_{r=1}^{n}a_{ir}b_{r2},\ldots,
+\sum_{r=1}^{n}a_{ir}b_{rp}\right),
+\]
+\SourcePage{82}{66}
+\(\symbfit C\) 的第 \(j\) 列为
+\[
+\begin{pmatrix}c_{1j}\\c_{2j}\\\vdots\\c_{pj}\end{pmatrix},
+\]
+因此，\((\BookA\BookB)\symbfit C\) 的第 \((i,j)\) 元素为
+\[
+\begin{aligned}
+&\left(\sum_{r=1}^{n}a_{ir}b_{r1}\right)c_{1j}
++\left(\sum_{r=1}^{n}a_{ir}b_{r2}\right)c_{2j}
++\cdots+\left(\sum_{r=1}^{n}a_{ir}b_{rp}\right)c_{pj}\\
+&\quad=\sum_{k=1}^{p}\left(\sum_{r=1}^{n}a_{ir}b_{rk}\right)c_{kj}
+=\sum_{k=1}^{p}\sum_{r=1}^{n}a_{ir}b_{rk}c_{kj}.
+\end{aligned}
+\]
+另一方面，用同样办法可以求得 \(\BookA(\BookB\symbfit C)\) 的第 \((i,j)\) 元素为
+\[
+\sum_{r=1}^{n}a_{ir}\left(\sum_{k=1}^{p}b_{rk}c_{kj}\right)
+=\sum_{r=1}^{n}\sum_{k=1}^{p}a_{ir}b_{rk}c_{kj}.
+\]
+由于
+\[
+\sum_{k=1}^{p}\sum_{r=1}^{n}a_{ir}b_{rk}c_{kj}
+=\sum_{r=1}^{n}\sum_{k=1}^{p}a_{ir}b_{rk}c_{kj},
+\]
+因此有
+\[
+(\BookA\BookB)\symbfit C=\BookA(\BookB\symbfit C).
+\]
+
+(2) 分配律。
+
+设 \(\BookA=(a_{ij})_{m\times n}\)，\(\BookB=(b_{ij})_{n\times p}\)，\(\symbfit C=(c_{ij})_{n\times p}\)，则 \(\BookB+\symbfit C=(b_{ij}+c_{ij})_{n\times p}\)。因此 \(\BookA(\BookB+\symbfit C)\) 的第 \((i,j)\) 元素为
+\[
+\begin{aligned}
+&a_{i1}(b_{1j}+c_{1j})+a_{i2}(b_{2j}+c_{2j})+\cdots+a_{in}(b_{nj}+c_{nj})\\
+&\quad=(a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj})\\
+&\qquad+(a_{i1}c_{1j}+a_{i2}c_{2j}+\cdots+a_{in}c_{nj}).
+\end{aligned}
+\]
+显然这就是 \(\BookA\BookB+\BookA\symbfit C\) 的第 \((i,j)\) 元素。
+
+(3) 与 (4) 都很容易，请读者自己验证。\qedbook
+
+由矩阵乘法的结合律，我们今后将 \((\BookA\BookB)\symbfit C\) 或 \(\BookA(\BookB\symbfit C)\) 直接写为 \(\BookA\BookB\symbfit C\)，中间不再加括号。利用结合律还可将若干个矩阵的乘积简写为 \(\symbfit A_1\symbfit A_2\cdots\symbfit A_m\)，中间无需加任何括号。
+
+
+\SourcePage{83}{67}
+我们还可以定义同一矩阵的乘方（即幂）。记
+\[
+\begin{aligned}
+\BookA^2&=\BookA\cdot\BookA,\\
+\BookA^3&=\BookA\cdot\BookA\cdot\BookA,\\
+&\phantom{=}\cdots\cdots\cdots\\
+\BookA^k&=\BookA\cdot\BookA\cdots\BookA\ \text{（\(k\) 个 \(\BookA\)）}.
+\end{aligned}
+\]
+要使 \(\BookA\) 的乘方有意义，\(\BookA\) 的行数必须等于列数，也就是说 \(\BookA\) 必须是方阵。
+
+\noindent\textbf{方阵幂的运算规则}
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item \(\BookA^r\BookA^s=\BookA^{r+s}\)；
+\item \((\BookA^r)^s=\BookA^{rs}\)。
+\end{enumerate}
+由于矩阵的乘法不满足交换律，因此一般来说，若 \(r>1\)，\((\BookA\BookB)^r\ne\BookA^r\BookB^r\)。若 \(\BookA\BookB=\BookB\BookA\)，则有 \((\BookA\BookB)^r=\BookA^r\BookB^r\)。虽然矩阵乘法不可交换，但对于某些特殊的矩阵，乘法仍是可交换的。比如由矩阵乘法的运算规则 (4) 知，\(\symbfit I_n\) 与任一 \(n\) 阶方阵乘法可交换。事实上，若 \(c\) 是某个数，则 \(c\symbfit I_n\) 与任一 \(n\) 阶方阵乘法也可交换。当 \(\BookA\BookB=\BookB\BookA\) 时，不难验证“二项式定理”也成立：
+\[
+\begin{aligned}
+(\BookA+\BookB)^n={}&\BookA^n+C_n^1\BookA^{n-1}\BookB+C_n^2\BookA^{n-2}\BookB^2\\
+&+\cdots+C_n^{n-1}\BookA\BookB^{n-1}+\BookB^n.
+\end{aligned}
+\]
+矩阵乘法除了不可交换是它的一个特点外，还有一个特点是两个非零矩阵的乘积可能为零矩阵。这一点由前面的例子我们已经看到。由于这个缘故，对矩阵的乘法来说，消去律一般不成立，即若 \(\BookA\BookB=\BookA\symbfit C,\ \BookA\ne\symbfit O\)，我们不能推出 \(\BookB=\symbfit C\)。何时可用消去律，我们将在后面讨论。
+
+\paragraph{四、矩阵的转置}
+矩阵的转置与行列式的转置定义是类似的。
+
+\BookEntry{定义 2.2.4}{def:2.2.4}设 \(\BookA=(a_{ij})\) 是 \(m\times n\) 矩阵，定义 \(\BookA\) 的转置 \(\BookA'\) 为一个 \(n\times m\) 矩阵，它的第 \(k\) 行正好是矩阵 \(\BookA\) 的第 \(k\) 列（\(k=1,2,\ldots,n\)）；它的第 \(r\) 列是 \(\BookA\) 的第 \(r\) 行（\(r=1,2,\ldots,m\)）。
+
+例如，设
+\[
+\BookA=\begin{pmatrix}1&2&1&0\\-1&3&0&5\\\sqrt2&1&-2&0\end{pmatrix},
+\]
+\SourcePage{84}{68}
+则
+\[
+\BookA'=\begin{pmatrix}1&-1&\sqrt2\\2&3&1\\1&0&-2\\0&5&0\end{pmatrix}.
+\]
+\noindent\textbf{矩阵转置运算规则}
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item \((\BookA')'=\BookA\)；
+\item \((\BookA+\BookB)'=\BookA'+\BookB'\)；
+\item \((c\BookA)'=c\BookA'\)；
+\item \((\BookA\BookB)'=\BookB'\BookA'\)。
+\end{enumerate}
+\BookProof 上述 (1)～(3) 是显然的，现来证明 (4)。设 \(\BookA=(a_{ij})_{m\times n},\BookB=(b_{ij})_{n\times p}\)，又设 \(\symbfit C=\BookA\BookB\)，且 \(\symbfit C=(c_{ij})_{m\times p}\)，则 \(\symbfit C\) 的第 \((i,j)\) 元素为
+\[
+c_{ij}=\sum_{r=1}^n a_{ir}b_{rj}.
+\]
+因此 \(\symbfit C'\) 的第 \((j,i)\) 元素为 \(c_{ij}\)。再看 \(\BookB'\BookA'\)，它的第 \((j,i)\) 元素等于 \(\BookB'\) 的第 \(j\) 行元素与 \(\BookA'\) 的第 \(i\) 列元素对应相乘之和。但 \(\BookB'\) 的第 \(j\) 行元素等于 \(\BookB\) 的第 \(j\) 列元素，\(\BookA'\) 的第 \(i\) 列元素等于 \(\BookA\) 的第 \(i\) 行元素。它们对应元素相乘之和恰为
+\[
+a_{i1}b_{1j}+a_{i2}b_{2j}+\cdots+a_{in}b_{nj}=c_{ij}.
+\]
+另外，显然 \(\symbfit C'\) 与 \(\BookB'\BookA'\) 的行、列数分别相等，因此 \(\symbfit C'=\BookB'\BookA'\)。\qedbook
+
+一个矩阵经转置以后得到的矩阵一般来说与原矩阵不同。如果一个方阵转置后仍与原矩阵相同，即 \(\BookA'=\BookA\)，则称这样的矩阵为对称阵。例如，下列矩阵为对称阵：
+\[
+\begin{pmatrix}1&1&0\\1&3&5\\0&5&-1\end{pmatrix}.
+\]
+若一个方阵经转置后等于原矩阵的负矩阵，即 \(\BookA'=-\BookA\)，就称它是一个反对称阵。例如，下列矩阵为反对称阵：
+\[
+\begin{pmatrix}0&2&1\\-2&0&-5\\-1&5&0\end{pmatrix}.
+\]
+\SourcePage{85}{69}
+对称阵特别是实对称阵我们今后还要进行仔细研究。读者不难看出，对称阵的元素以主对角线为对称线，即 \(a_{ij}=a_{ji}\)；反对称阵主对角线上的元素皆为零，且 \(a_{ij}=-a_{ji}\)。
+
+\paragraph{五、矩阵的共轭}
+复矩阵还有一种运算，称为共轭运算。设 \(z\) 是一个复数，\(z=a+b\mathrm i\)，我们用 \(\overline z\) 表示 \(z\) 的共轭复数 \(a-b\mathrm i\)。
+
+\BookEntry{定义 2.2.5}{def:2.2.5}设 \(\BookA=(a_{ij})_{m\times n}\) 是一个复矩阵，则 \(\BookA\) 的共轭矩阵 \(\overline{\BookA}\) 是一个 \(m\times n\) 复矩阵，且
+\[
+\overline{\BookA}=(\overline{a_{ij}})_{m\times n}.
+\]
+这就是说 \(\BookA\) 的共轭矩阵的每个第 \((i,j)\) 元素是 \(\BookA\) 的第 \((i,j)\) 元素的共轭复数。例如
+\[
+\BookA=\begin{pmatrix}1+\mathrm i&0&1+\sqrt2\,\mathrm i\\
+2\mathrm i&-1&-4\mathrm i\\-4-\mathrm i&\sqrt3\,\mathrm i&\mathrm i\end{pmatrix},
+\]
+则
+\[
+\overline{\BookA}=\begin{pmatrix}1-\mathrm i&0&1-\sqrt2\,\mathrm i\\
+-2\mathrm i&-1&4\mathrm i\\-4+\mathrm i&-\sqrt3\,\mathrm i&-\mathrm i\end{pmatrix}.
+\]
+\noindent\textbf{矩阵共轭运算规则}
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item \(\overline{\BookA+\BookB}=\overline{\BookA}+\overline{\BookB}\)；
+\item \(\overline{c\BookA}=\overline c\,\overline{\BookA}\)；
+\item \(\overline{\BookA\BookB}=\overline{\BookA}\,\overline{\BookB}\)；
+\item \(\overline{(\BookA')}=(\overline{\BookA})'\)。
+\end{enumerate}
+这些规则很容易验证，请读者自己完成。
+
+\ExerciseHeading{2.2}\label{exercise:2.2}
+\begin{enumerate}
+\item 计算：
+\ExercisePair{1}{\begin{pmatrix}1&2\\-3&0\end{pmatrix}+\begin{pmatrix}2&-2\\0&1\end{pmatrix};}
+{2}{3\begin{pmatrix}1&\sqrt2\\0&-4\end{pmatrix};}
+\SourcePage{86}{70}
+\[
+\begin{gathered}
+\text{(3)}\quad 2\begin{pmatrix}1&2&3\\4&-1&\sqrt2\end{pmatrix}
+-3\begin{pmatrix}\frac13&1&0\\0&-1&-\sqrt2\end{pmatrix};\\[4pt]
+\text{(4)}\quad \begin{pmatrix}1&2&3&4\\0&1&-1&0\\3&4&1&5\end{pmatrix}
+-\frac12\begin{pmatrix}2&4&0&1\\0&2&3&1\\4&2&8&0\end{pmatrix}.
+\end{gathered}
+\]
+\item 计算：
+\ExercisePair{1}{\begin{pmatrix}1&2&0\\1&-1&1\end{pmatrix}\begin{pmatrix}1&3\\0&1\\1&-1\end{pmatrix};}
+{2}{\begin{pmatrix}2&0\\0&1\end{pmatrix}\begin{pmatrix}-1&1\\-2&0\end{pmatrix};}
+\ExercisePair{3}{\begin{pmatrix}0&1&-1&3\\-1&2&1&0\end{pmatrix}\begin{pmatrix}1&1\\-1&4\\3&0\\1&2\end{pmatrix};}
+{4}{\begin{pmatrix}2&1&-2\\1&0&4\\-3&1&0\\0&1&1\end{pmatrix}\begin{pmatrix}3&1&0\\0&0&1\\-1&2&0\end{pmatrix}.}
+\item 设
+\[
+\BookA=\begin{pmatrix}1&0&3\\2&-1&0\end{pmatrix},\qquad
+\BookB=\begin{pmatrix}1&-1\\2&3\\4&0\end{pmatrix},
+\]
+试求 \(\BookA\BookB\) 与 \(\BookB\BookA\)。
+\item 计算下列矩阵的 \(k\) 次幂，其中 \(k\) 为正整数：
+\ExercisePair{1}{\BookA=\begin{pmatrix}a&0&0\\0&b&0\\0&0&c\end{pmatrix};}
+{2}{\BookA=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix};}
+\ExercisePair{3}{\BookA=\begin{pmatrix}a&1&0\\0&a&1\\0&0&a\end{pmatrix};}
+{4}{\BookA=\begin{pmatrix}1&2&4\\2&4&8\\3&6&12\end{pmatrix}.}
+\item 设 \(\BookA=(a_{ij})\) 是 \(n\) 阶对称阵，\(\symbfit x=(x_1,x_2,\ldots,x_n)'\) 是 \(n\) 维列向量，试求 \(\symbfit x'\BookA\symbfit x\)。
+\item 求证：上（下）三角阵的和、差、数乘及乘积仍是上（下）三角阵，并且所得上（下）三角阵的主对角元是原上（下）三角阵的对应主对角元的和、差、数乘及乘积。
+\item 若 \(\BookA\) 是 \(n\) 阶方阵且 \(\BookA^n=\symbfit O\)，求证：
+\[
+(\symbfit I_n-\BookA)(\symbfit I_n+\BookA+\BookA^2+\cdots+\BookA^{n-1})=\symbfit I_n.
+\]
+\item 设 \(\BookA\) 是实对称阵，若 \(\BookA^2=\symbfit O\)，求证：\(\BookA=\symbfit O\)。
+\item 证明：任一 \(n\) 阶方阵均可表示为一个对称阵和一个反对称阵之和。
+\item 设 \(\BookA\) 是 \(n\) 阶复矩阵，若 \(\overline{\BookA'}=\BookA\)（即矩阵的共轭转置等于自身），则称 \(\BookA\) 是一个 Hermite（厄米特）矩阵。若 \(\overline{\BookA'}=-\BookA\)，称 \(\BookA\) 是斜 Hermite 矩阵。求证：任一 \(n\) 阶复矩阵均可表示为一个 Hermite 矩阵与一个斜 Hermite 矩阵之和。
+\SourcePage{87}{71}
+\item 设 \(\BookA\) 是 \(n\) 阶复矩阵，求证：\(\lvert\overline{\BookA}\rvert=\overline{\lvert\BookA\rvert}\)。
+\item 设 \(\BookA,\BookB\) 为 \(n\) 阶方阵，求证：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 若 \(\BookA,\BookB\) 为对称阵，则 \(\BookA\BookB\) 为对称阵的充分必要条件是 \(\BookA\BookB=\BookB\BookA\)，\(\BookA\BookB\) 为反对称阵的充分必要条件是 \(\BookA\BookB=-\BookB\BookA\)；
+\item 若 \(\BookA\) 为对称阵，\(\BookB\) 为反对称阵，则 \(\BookA\BookB\) 为反对称阵的充分必要条件是 \(\BookA\BookB=\BookB\BookA\)，\(\BookA\BookB\) 为对称阵的充分必要条件是 \(\BookA\BookB=-\BookB\BookA\)。
+\end{enumerate}
+\item 求与矩阵 \(\BookA\) 乘法可交换的所有矩阵：
+\ExercisePair{1}{\BookA=\begin{pmatrix}1&1\\0&1\end{pmatrix};}
+{2}{\BookA=\begin{pmatrix}0&1\\1&0\end{pmatrix};}
+\ExercisePair{3}{\BookA=\begin{pmatrix}1&0&0\\0&1&0\\3&1&1\end{pmatrix};}
+{4}{\BookA=\begin{pmatrix}0&1&0\\0&0&1\\1&1&0\end{pmatrix}.}
+\item 求证：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 与所有 \(n\) 阶对角阵乘法可交换的矩阵也必是 \(n\) 阶对角阵；
+\item 与所有 \(n\) 阶矩阵乘法可交换的矩阵是形如 \(c\symbfit I_n\) 的对角阵（\(c\symbfit I_n\) 称为纯量阵或数量阵）。
+\end{enumerate}
+\end{enumerate}
+

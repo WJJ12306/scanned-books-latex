@@ -1,0 +1,109 @@
+% PDF 034 / 原印 24，自 §1.6 起
+\section{Vandermonde 行列式}
+\textbf{Vandermonde 行列式}不仅是一个常见模板，而且在后续章节中有重要的应用。下面是几个相关的例子，其中的行列式都可以归结为 Vandermonde 行列式来计算，但通常需要一定的技巧，读者也许可从中得到某些启发。
+
+\BookEntry{例 1.26}{ex:1.26}计算下列行列式的值：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+a_1^{n-1}&a_1^{n-2}b_1&\cdots&a_1b_1^{n-2}&b_1^{n-1}\\
+a_2^{n-1}&a_2^{n-2}b_2&\cdots&a_2b_2^{n-2}&b_2^{n-1}\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_n^{n-1}&a_n^{n-2}b_n&\cdots&a_nb_n^{n-2}&b_n^{n-1}
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 若所有的 \(a_i\) 都不为零，则从第 \(i\) 行提出公因子 \(a_i^{n-1}\,(1\le i\le n)\)，得到的行列式是一个 Vandermonde 行列式，因此原行列式的值为
+\[
+|\symbfit{A}|=\prod_{i=1}^n a_i^{n-1}\cdot\prod_{1\le i<j\le n}\left(\frac{b_j}{a_j}-\frac{b_i}{a_i}\right)=\prod_{1\le i<j\le n}(a_ib_j-a_jb_i).
+\]
+
+% PDF 035 / 原印 25
+若只有一个 \(a_i=0\)，则按第 \(i\) 行进行展开，得到的行列式是具有相同类型的 \(n-1\) 阶行列式。若至少有两个 \(a_i=a_j=0\)，则第 \(i\) 行与第 \(j\) 行成比例，因此行列式的值等于零。经过简单的计算发现，后面两种情形的答案都可以统一到第一种情形的答案。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.27}{ex:1.27}设 \(f_k(x)=x^k+a_{k1}x^{k-1}+a_{k2}x^{k-2}+\cdots+a_{kk}\)，求下列行列式的值：
+\[
+\begin{vmatrix}
+1&f_1(x_1)&f_2(x_1)&\cdots&f_{n-1}(x_1)\\
+1&f_1(x_2)&f_2(x_2)&\cdots&f_{n-1}(x_2)\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&f_1(x_n)&f_2(x_n)&\cdots&f_{n-1}(x_n)
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 将原行列式写为
+\[
+\begin{vmatrix}
+1&x_1+a_{11}&x_1^2+a_{21}x_1+a_{22}&\cdots&f_{n-1}(x_1)\\
+1&x_2+a_{11}&x_2^2+a_{21}x_2+a_{22}&\cdots&f_{n-1}(x_2)\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&x_n+a_{11}&x_n^2+a_{21}x_n+a_{22}&\cdots&f_{n-1}(x_n)
+\end{vmatrix}.
+\]
+显然，利用行列式的性质，可将每一列消去除最高次项外的其他项，从而得到一个 Vandermonde 行列式，因此行列式的值为 \(\displaystyle\prod_{1\le i<j\le n}(x_j-x_i)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.28}{ex:1.28}求下列行列式的值：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+1&\cos\theta_1&\cos2\theta_1&\cdots&\cos(n-1)\theta_1\\
+1&\cos\theta_2&\cos2\theta_2&\cdots&\cos(n-1)\theta_2\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&\cos\theta_n&\cos2\theta_n&\cdots&\cos(n-1)\theta_n
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 由 De Moivre 公式及二项式定理可得
+\begin{align*}
+\cos k\theta+\mathrm i\sin k\theta
+&=(\cos\theta+\mathrm i\sin\theta)^k\\
+&=\cos^k\theta+\mathrm i\mathrm C_k^1\cos^{k-1}\theta\sin\theta-\mathrm C_k^2\cos^{k-2}\theta\sin^2\theta+\cdots.
+\end{align*}
+比较实部并将 \(\sin^2\theta\) 用 \(1-\cos^2\theta\) 代替便可将 \(\cos k\theta\) 表示为 \(\cos\theta\) 的多项式，且最高次项 \(\cos^k\theta\) 的系数为 \(2^{k-1}\,(1+\mathrm C_k^2+\mathrm C_k^4+\cdots=2^{k-1})\)。利用这个事实，依次将行列式各列表示成 \(\cos\theta_j\) 的多项式。类似上题，可将后面各列的低次项消去，提出 \(2\) 的某个%
+% PDF 036 / 原印 26
+幂后得到一个 Vandermonde 行列式：
+\[
+|\symbfit{A}|=2^{\frac12(n-1)(n-2)}\begin{vmatrix}
+1&\cos\theta_1&\cos^2\theta_1&\cdots&\cos^{n-1}\theta_1\\
+1&\cos\theta_2&\cos^2\theta_2&\cdots&\cos^{n-1}\theta_2\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&\cos\theta_n&\cos^2\theta_n&\cdots&\cos^{n-1}\theta_n
+\end{vmatrix}.
+\]
+因此
+\[
+|\symbfit{A}|=2^{\frac12(n-1)(n-2)}\prod_{1\le i<j\le n}(\cos\theta_j-\cos\theta_i).\ \mdlgwhtsquare
+\]
+\BookEntry{例 1.29}{ex:1.29}求下列行列式的值：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+\sin\theta_1&\sin2\theta_1&\cdots&\sin n\theta_1\\
+\sin\theta_2&\sin2\theta_2&\cdots&\sin n\theta_2\\
+\vdots&\vdots&&\vdots\\
+\sin\theta_n&\sin2\theta_n&\cdots&\sin n\theta_n
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 可以用与上题类似的方法来解，但我们给出另外一种解法，目的是直接利用上题的结论。
+
+不难验证下列等式（和差化积公式）：
+\[
+\sin k\theta-\sin(k-2)\theta=2\sin\theta\cos(k-1)\theta,\quad k\ge2.
+\]
+依次将 \(|\symbfit{A}|\) 的第 \(k-2\) 列乘以 \(-1\) 加到第 \(k\) 列上（\(k=n,n-1,\cdots,3\)），利用上面的公式进行化简。将每一行的公因子 \(\sin\theta_i\) 提出，再将后面 \(n-1\) 列的公因子 \(2\) 提出，剩下的行列式就是上题中的行列式，因此可求得
+\[
+|\symbfit{A}|=2^{\frac12n(n-1)}\prod_{i=1}^n\sin\theta_i\cdot\prod_{1\le i<j\le n}(\cos\theta_j-\cos\theta_i).\ \mdlgwhtsquare
+\]
+我们还可以利用 Vandermonde 行列式和 Cramer 法则来证明一个关于多项式的命题。
+
+\BookEntry{例 1.30}{ex:1.30}设多项式
+\[
+f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,
+\]
+若 \(f(x)\) 有 \(n+1\) 个不同的根 \(b_1,b_2,\cdots,b_{n+1}\)，即 \(f(b_1)=f(b_2)=\cdots=f(b_{n+1})=0\)，求证：\(f(x)\) 是零多项式，即 \(a_n=a_{n-1}=\cdots=a_1=a_0=0\)。
+
+% PDF 037 / 原印 27，§1.7 之前
+\par\indent 证明\enspace 由假设 \(x_0=a_0,\ x_1=a_1,\ \cdots,\ x_{n-1}=a_{n-1},\ x_n=a_n\) 是下列线性方程组的解：
+\[
+\begin{cases}
+x_0+b_1x_1+\cdots+b_1^{n-1}x_{n-1}+b_1^nx_n=0,\\
+x_0+b_2x_1+\cdots+b_2^{n-1}x_{n-1}+b_2^nx_n=0,\\
+\hfill\cdots\cdots\cdots\cdots\hfill\\
+x_0+b_{n+1}x_1+\cdots+b_{n+1}^{n-1}x_{n-1}+b_{n+1}^nx_n=0.
+\end{cases}
+\]
+上述线性方程组的系数行列式是一个 Vandermonde 行列式，由于 \(b_1,b_2,\cdots,b_{n+1}\) 互不相同，所以系数行列式不等于零。由 Cramer 法则可知上述线性方程组只有零解，即有 \(a_n=a_{n-1}=\cdots=a_1=a_0=0\)。\(\mdlgwhtsquare\)

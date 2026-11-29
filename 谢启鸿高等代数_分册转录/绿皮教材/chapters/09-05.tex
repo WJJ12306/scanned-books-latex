@@ -1,0 +1,264 @@
+\section{自伴随算子}\label{sec:green:9.5}
+\SourcePage{415-09-05}{399}
+在下面的几节里我们将讨论与相似标准型类似的问题：一个内积空间上的线性变换适合什么条件，它在一组标准正交基下的表示矩阵具有比较简单的形状？设 $n$ 维内积空间 $V$ 上的线性变换 $\varphi$ 在一组标准正交基下的表示矩阵为 $A$，在另一组标准正交基下的表示矩阵为 $B$，两组基之间的过渡矩阵为 $P$，我们首先要问：$P$ 是一个什么样的矩阵？
+
+\BookEntry{引理 9.5.1}{lem:9.5.1} 欧氏空间中两组标准正交基之间的过渡矩阵是正交矩阵，酉空间中两组标准正交基之间的过渡矩阵是酉矩阵。
+
+\BookProof 设 $V$ 是 $n$ 维欧氏空间，$\{e_1,e_2,\cdots,e_n\}$ 和 $\{f_1,f_2,\cdots,f_n\}$ 是 $V$ 的两组标准正交基且
+\[
+\begin{cases}
+ f_1=a_{11}e_1+a_{21}e_2+\cdots+a_{n1}e_n,\\
+ f_2=a_{12}e_1+a_{22}e_2+\cdots+a_{n2}e_n,\\
+ \qquad\cdots\cdots\\
+ f_n=a_{1n}e_1+a_{2n}e_2+\cdots+a_{nn}e_n.
+\end{cases}
+\]
+因为 $(f_i,f_i)=1$，故
+\begin{equation}\label{eq:9.5.1}
+ a_{1i}^2+a_{2i}^2+\cdots+a_{ni}^2=1.
+\end{equation}
+又若 $i\ne j$，则 $(f_i,f_j)=0$，故
+\begin{equation}\label{eq:9.5.2}
+ a_{1i}a_{1j}+a_{2i}a_{2j}+\cdots+a_{ni}a_{nj}=0.
+\end{equation}
+
+\SourcePage{416}{400}
+\eqref{eq:9.5.1} 式、\eqref{eq:9.5.2} 式和定理 9.4.4 表明过渡矩阵
+\[
+ P=\begin{pmatrix}
+ a_{11}&a_{12}&\cdots&a_{1n}\\
+ a_{21}&a_{22}&\cdots&a_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ a_{n1}&a_{n2}&\cdots&a_{nn}
+ \end{pmatrix}
+\]
+是正交矩阵。同理可证明酉空间中两组标准正交基之间的过渡矩阵是酉矩阵。 \qedbook
+
+根据引理我们知道，当 $V$ 是欧氏空间时，有
+\[
+ B=P^{-1}AP=P'AP;
+\]
+当 $V$ 是酉空间时，有
+\[
+ B=P^{-1}AP=\overline P'AP.
+\]
+
+\BookEntry{定义 9.5.1}{def:9.5.1} 设 $A,B$ 是 $n$ 阶实矩阵，若存在正交矩阵 $P$，使 $B=P'AP$，则称 $B$ 和 $A$ 正交相似。设 $A,B$ 是 $n$ 阶复矩阵，若存在酉矩阵 $P$，使 $B=\overline P'AP$，则称 $B$ 和 $A$ 酉相似。
+
+和矩阵的相似关系一样，我们不难证明正交（酉）相似关系是等价关系，即：
+
+(1) $n$ 阶矩阵 $A$ 和自己正交（酉）相似；
+
+(2) 若 $B$ 和 $A$ 正交（酉）相似，则 $A$ 和 $B$ 也正交（酉）相似；
+
+(3) 若 $B$ 和 $A$ 正交（酉）相似，$C$ 和 $B$ 正交（酉）相似，则 $C$ 和 $A$ 也正交（酉）相似。
+
+我们的问题是寻找一类矩阵的正交（酉）相似标准型。显而易见，正交（酉）相似比普通的相似要求更高，因此对一般的矩阵寻求它们的正交（酉）相似标准型将是很困难的。在这一节里我们将把注意力限制在一类特殊的矩阵——实对称阵和 Hermite 矩阵上。
+
+\BookEntry{定义 9.5.2}{def:9.5.2} 设 $\varphi$ 是内积空间 $V$ 上的线性变换，$\varphi^*$ 是 $\varphi$ 的伴随，若 $\varphi^*=\varphi$，则称 $\varphi$ 是自伴随算子。当 $V$ 是欧氏空间时，$\varphi$ 也称为对称算子或对称变换；当 $V$ 是酉空间时，$\varphi$ 也称为 Hermite 算子或 Hermite 变换。
+
+\BookEntry{例 9.5.1}{ex:9.5.1} 设 $V$ 是 $n$ 维内积空间，$V_0$ 是 $V$ 的子空间，$V=V_0\oplus V_0^\perp$。令 $E$ 是 $V$ 到 $V_0$ 上的正交投影，由命题 9.2.1 知道 $E$ 是自伴随算子。
+
+设 $V$ 是 $n$ 维欧氏空间，$\{e_1,e_2,\cdots,e_n\}$ 是一组标准正交基，若 $\varphi$ 在这组基下的表示矩阵为 $A$，则 $\varphi^*$ 在同一组基下的表示矩阵为 $A'$。若 $\varphi^*=\varphi$，则
+
+\SourcePage{417}{401}
+$A'=A$。也就是说欧氏空间上的自伴随算子在任一组标准正交基下的表示矩阵都是实对称阵。同理可证明酉空间上的自伴随算子在任一组标准正交基下的表示矩阵都是 Hermite 矩阵。反之亦容易看出，若欧氏空间上的线性变换 $\varphi$ 在某一组标准正交基下的表示矩阵是实对称阵，则 $\varphi^*=\varphi$。对酉空间也有类似结论。
+
+\BookEntry{定理 9.5.1}{thm:9.5.1} 设 $V$ 是 $n$ 维酉空间，$\varphi$ 是 $V$ 上的自伴随算子，则 $\varphi$ 的特征值全是实数且属于不同特征值的特征向量互相正交。
+
+\BookProof 设 $\lambda$ 是 $\varphi$ 的特征值，$x$ 是属于 $\lambda$ 的特征向量，则
+\[
+\begin{aligned}
+ \lambda(x,x)&=(\lambda x,x)=(\varphi(x),x)=(x,\varphi^*(x))\\
+ &=(x,\varphi(x))=(x,\lambda x)=\overline\lambda(x,x).
+\end{aligned}
+\]
+因为 $(x,x)\ne0$，故 $\overline\lambda=\lambda$，即 $\lambda$ 是实数。又若设 $\mu$ 是 $\varphi$ 的另一个特征值，$y$ 是属于 $\mu$ 的特征向量，注意到 $\lambda,\mu$ 都是实数，故有
+\[
+\begin{aligned}
+ \lambda(x,y)&=(\lambda x,y)=(\varphi(x),y)=(x,\varphi^*(y))\\
+ &=(x,\varphi(y))=(x,\mu y)=\mu(x,y).
+\end{aligned}
+\]
+由于 $\lambda\ne\mu$，故 $(x,y)=0$，即 $x\perp y$。 \qedbook
+
+\BookEntry{推论 9.5.1}{cor:9.5.1} Hermite 矩阵的特征值全是实数，实对称阵的特征值也全是实数。这两种矩阵属于不同特征值的特征向量互相正交。
+
+\BookProof Hermite 矩阵的结论是定理的显然推论，而实对称阵也是 Hermite 矩阵，因此结论成立。 \qedbook
+
+\BookEntry{定理 9.5.2}{thm:9.5.2} 设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的自伴随算子，则存在 $V$ 的一组标准正交基，使 $\varphi$ 在这组基下的表示矩阵为实对角阵，且这组基恰为 $\varphi$ 的 $n$ 个线性无关的特征向量。
+
+\BookProof 首先需要说明的是，若 $V$ 是欧氏空间，则由于自伴随算子 $\varphi$ 的特征值都是实数，故有实的特征向量。不妨设 $u$ 是 $\varphi$ 的特征向量，令 $v_1=\dfrac{u}{\|u\|}$，则 $v_1$ 是 $\varphi$ 的长度等于 $1$ 的特征向量。我们对维数 $n$ 用归纳法。
+
+若 $\dim V=1$，结论已成立。设对小于 $n$ 维的内积空间结论成立。令 $W$ 为由 $v_1$ 张成的子空间，$W^\perp$ 为 $W$ 的正交补空间，则 $W$ 是 $\varphi$ 的不变子空间且
+\[
+ V=W\oplus W^\perp,\quad \dim W^\perp=n-1.
+\]
+
+\SourcePage{418}{402}
+由命题 9.3.1 可知 $W^\perp$ 是 $\varphi^*=\varphi$ 的不变子空间。将 $\varphi$ 限制在 $W^\perp$ 上仍是自伴随算子。由归纳假设，存在 $W^\perp$ 的一组标准正交基 $\{v_2,\cdots,v_n\}$，使 $\varphi$ 在这组基下的表示矩阵为实对角阵，且 $\{v_2,\cdots,v_n\}$ 是其特征向量。因此，$\{v_1,v_2,\cdots,v_n\}$ 构成了 $V$ 的一组标准正交基，$\varphi$ 在这组基下的表示矩阵为实对角阵，且 $\{v_1,v_2,\cdots,v_n\}$ 为 $\varphi$ 的 $n$ 个线性无关的特征向量。 \qedbook
+
+\BookEntry{定理 9.5.3}{thm:9.5.3} (1) 设 $A$ 是 $n$ 阶实对称阵，则存在正交矩阵 $P$，使 $P'AP$ 为对角阵，且 $P$ 的 $n$ 个列向量恰为 $A$ 的 $n$ 个两两正交的单位特征向量。
+
+(2) 设 $A$ 是 $n$ 阶 Hermite 矩阵，则存在酉矩阵 $P$，使 $\overline P'AP$ 为实对角阵，且 $P$ 的 $n$ 个列向量恰为 $A$ 的 $n$ 个两两正交的单位特征向量。
+
+\BookProof 由定理 9.5.2 即知实对称阵正交相似于对角阵，Hermite 矩阵酉相似于实对角阵。从 § 6.2 知道 $P$ 的列向量都是 $A$ 的特征向量，又 $P$ 是正交（酉）矩阵，故这些列向量两两正交且长度等于 $1$。 \qedbook
+
+上述对角阵称为实对称（Hermite）矩阵 $A$ 的正交（酉）相似标准型。对角阵主对角线上的元素就是 $A$ 的全体特征值。
+
+现在的问题是实对称（Hermite）矩阵在正交（酉）相似关系下的全系不变量是什么呢？
+
+\BookEntry{推论 9.5.2}{cor:9.5.2} 实对称阵的全体特征值是实对称阵在正交相似关系下的全系不变量，Hermite 矩阵的全体特征值是 Hermite 矩阵在酉相似关系下的全系不变量。
+
+\BookProof 只证明实的情形。显然正交相似的矩阵有相同的特征值。另一方面，由定理 9.5.3 知道只需对对角阵证明，若它们的特征值相同，则必正交相似即可。设
+\[
+ B=\operatorname{diag}\{\lambda_1,\lambda_2,\cdots,\lambda_n\},\quad
+ D=\operatorname{diag}\{\lambda_{i_1},\lambda_{i_2},\cdots,\lambda_{i_n}\},
+\]
+其中 $\{\lambda_{i_1},\lambda_{i_2},\cdots,\lambda_{i_n}\}$ 是 $\{\lambda_1,\lambda_2,\cdots,\lambda_n\}$ 的一个排列。由于任一排列可通过若干次对换来实现，因此只要证明对 $B$ 的第 $(i,i)$ 元素和第 $(j,j)$ 元素对换后得到的矩阵与 $B$ 正交相似即可。设 $P_{ij}$ 是第一类初等矩阵，则 $P_{ij}$ 是正交阵且 $P'_{ij}=P_{ij}$，因此 $P'_{ij}BP_{ij}$ 和 $B$ 正交相似。这就是我们要证明的结论。 \qedbook
+
+实对称阵的正交相似标准型理论在实二次型理论中有重要的应用。从几何的角度来看，以三维欧氏空间为例，就是要在不改变度量的条件下将二次曲面的方程化为标准型。这也是解析几何中所谓的主轴问题。
+
+\SourcePage{419}{403}
+\BookEntry{定理 9.5.4}{thm:9.5.4} 设 $f(x)=x'Ax$ 是 $n$ 元实二次型，系数矩阵 $A$ 的特征值为 $\lambda_1,\allowbreak\lambda_2,\allowbreak\cdots,\allowbreak\lambda_n$，则 $f$ 经过正交变换 $x=Py$ 可以化为下列标准型：
+\[
+ \lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_ny_n^2.
+\]
+因此，$f$ 的正惯性指数等于 $A$ 的正特征值的个数，负惯性指数等于 $A$ 的负特征值的个数，$f$ 的秩等于 $A$ 的非零特征值的个数。
+
+\BookProof 注意到正交相似既是相似又是合同，故由定理 9.5.3 即得结论。 \qedbook
+
+\BookEntry{推论 9.5.3}{cor:9.5.3} 设 $f(x)=x'Ax$ 是 $n$ 元实二次型，则 $f$ 是正定型当且仅当系数矩阵 $A$ 的特征值全是正数，$f$ 是负定型当且仅当 $A$ 的特征值全是负数，$f$ 是半正定型当且仅当 $A$ 的特征值全非负，$f$ 是半负定型当且仅当 $A$ 的特征值全非正。
+
+下面我们通过具体例子来说明对实对称阵 $A$，如何求正交矩阵 $P$，使 $P'AP$ 是对角阵。我们的方法和 § 6.2 类似，只是增加了特征向量的标准正交化过程。
+
+\BookEntry{例 9.5.2}{ex:9.5.2} 求正交矩阵 $P$，使 $P'AP$ 为对角阵，其中
+\[
+ A=\begin{pmatrix}4&2&2\\2&4&2\\2&2&4\end{pmatrix}.
+\]
+
+\BookSolution 先求特征值
+\[
+ |\lambda I-A|=\begin{vmatrix}
+ \lambda-4&-2&-2\\
+ -2&\lambda-4&-2\\
+ -2&-2&\lambda-4
+ \end{vmatrix}=(\lambda-8)(\lambda-2)^2.
+\]
+因此，$A$ 的特征值为 $\lambda_1=8$，$\lambda_2=\lambda_3=2$。当 $\lambda=8$ 时，求解齐次线性方程组 $(\lambda I-A)x=0$，得到基础解系（只有一个向量）：
+\[
+ \eta_1=(1,1,1)'.
+\]
+当 $\lambda=2$ 时，求解齐次线性方程组 $(\lambda I-A)x=0$，得到基础解系（有两个向量）：
+\[
+ \eta_2=(-1,1,0)',\quad \eta_3=(-1,0,1)'.
+\]
+由于实对称阵属于不同特征值的特征向量必正交，因此只要对上面两个向量正交化，用 Gram-Schmidt 方法将 $\eta_2,\eta_3$ 正交化得到
+\[
+ \xi_2=(-1,1,0)',\quad \xi_3=(-\tfrac12,-\tfrac12,1)'.
+\]
+
+\SourcePage{420}{404}
+再将 $\eta_1,\xi_2,\xi_3$ 化为单位向量得到
+\[
+ v_1=(\tfrac1{\sqrt3},\tfrac1{\sqrt3},\tfrac1{\sqrt3})',\quad
+ v_2=(-\tfrac1{\sqrt2},\tfrac1{\sqrt2},0)',\quad
+ v_3=(-\tfrac1{\sqrt6},-\tfrac1{\sqrt6},\tfrac2{\sqrt6})'.
+\]
+令
+\[
+ P=(v_1,v_2,v_3)=
+ \begin{pmatrix}
+ \frac1{\sqrt3}&-\frac1{\sqrt2}&-\frac1{\sqrt6}\\[4pt]
+ \frac1{\sqrt3}&\frac1{\sqrt2}&-\frac1{\sqrt6}\\[4pt]
+ \frac1{\sqrt3}&0&\frac2{\sqrt6}
+ \end{pmatrix},
+\]
+于是
+\[
+ P'AP=\begin{pmatrix}8&0&0\\0&2&0\\0&0&2\end{pmatrix}.
+\]
+
+\BookNote 上述方法也适用于 Hermite 矩阵，即对 Hermite 矩阵 $A$，求酉矩阵 $P$，使 $\overline P'AP$ 为对角阵。
+
+\BookEntry{例 9.5.3}{ex:9.5.3} 设 $A$ 是三阶实对称阵，$A$ 的特征值为 $0,3,3$。已知属于特征值 $0$ 的特征向量为 $v_1=(1,1,1)'$，又向量 $v_2=(-1,1,0)'$ 是属于特征值 $3$ 的特征向量，求矩阵 $A$。
+
+\BookSolution 设 $A$ 属于特征值 $3$ 的另一特征向量 $v_3=(x_1,x_2,x_3)'$ 和 $v_1,v_2$ 都正交，则
+\[
+ \begin{cases}
+ x_1+x_2+x_3=0,\\
+ -x_1+x_2=0,
+ \end{cases}
+\]
+求出一个非零解 $v_3=(1,1,-2)'$。因为 $v_1,v_2,v_3$ 已经两两正交，故只需将 $v_1,v_2,v_3$ 标准化，得到
+\[
+ \xi_1=\begin{pmatrix}\frac1{\sqrt3}\\[4pt]\frac1{\sqrt3}\\[4pt]\frac1{\sqrt3}\end{pmatrix},\quad
+ \xi_2=\begin{pmatrix}-\frac1{\sqrt2}\\[4pt]\frac1{\sqrt2}\\[4pt]0\end{pmatrix},\quad
+ \xi_3=\begin{pmatrix}\frac1{\sqrt6}\\[4pt]\frac1{\sqrt6}\\[4pt]-\frac2{\sqrt6}\end{pmatrix}.
+\]
+
+\SourcePage{421}{405}
+令
+\[
+ P=(\xi_1,\xi_2,\xi_3)=
+ \begin{pmatrix}
+ \frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\[4pt]
+ \frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\[4pt]
+ \frac1{\sqrt3}&0&-\frac2{\sqrt6}
+ \end{pmatrix},\quad
+ B=\begin{pmatrix}0&0&0\\0&3&0\\0&0&3\end{pmatrix},
+\]
+则
+\[
+ A=PBP'=\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}.
+\]
+
+\BookEntry{例 9.5.4}{ex:9.5.4} 设 $A$ 是 $n$ 阶实对称阵且 $A^3=I_n$，证明：$A=I_n$。
+
+\BookProof 设 $A$ 的特征值为 $\lambda$，则 $\lambda^3=1$。因为 $\lambda$ 是实数，故 $\lambda=1$，这就是说 $A$ 的特征值全是 $1$。由定理 9.5.3，存在正交矩阵 $P$，使 $P'AP=I_n$，于是 $A=PI_nP'=I_n$。 \qedbook
+
+\ExerciseHeading{9.5}
+\begin{enumerate}
+\item 求正交矩阵 $P$，使 $P'AP$ 为对角阵：
+\[
+ \text{(1) } A=\begin{pmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{pmatrix};\quad
+ \text{(2) } A=\begin{pmatrix}5&-1&3\\-1&5&-3\\3&-3&3\end{pmatrix};
+\]
+\[
+ \text{(3) } A=\begin{pmatrix}-1&-3&3&-3\\-3&-1&-3&3\\3&-3&-1&-3\\-3&3&-3&-1\end{pmatrix};\quad
+ \text{(4) } A=\begin{pmatrix}3&1&0&-1\\1&3&0&1\\0&0&4&0\\-1&1&0&3\end{pmatrix}.
+\]
+\item 求酉矩阵 $P$，使 $\overline P'AP$ 为对角阵：
+\[
+ \text{(1) } A=\begin{pmatrix}3&2+2\mathrm i\\2-2\mathrm i&1\end{pmatrix};\quad
+ \text{(2) } A=\begin{pmatrix}3&2-\mathrm i\\2+\mathrm i&7\end{pmatrix}.
+\]
+\item 设实对称阵
+\[
+ A=\begin{pmatrix}
+ a&1&1&-1\\1&a&-1&1\\1&-1&a&1\\-1&1&1&a
+ \end{pmatrix}
+\]
+\SourcePage{422}{406}
+有一个单特征值 $-3$，求 $a$ 的值并求正交矩阵 $P$，使 $P'AP$ 为对角阵。
+\item 设三阶实对称阵 $A$ 的各行元素之和均为 $3$，向量 $\alpha_1=(-1,2,-1)'$，$\alpha_2=(0,-1,1)'$ 是线性方程组 $Ax=0$ 的两个解。
+
+(1) 求 $A$ 的特征值和特征向量；
+
+(2) 求正交矩阵 $Q$ 和对角阵 $D$，使 $Q'AQ=D$。
+\item 设四阶实对称阵 $A$ 的特征值为 $0,0,0,4$，且属于特征值 $0$ 的线性无关特征向量为 $(-1,1,0,0)'$，$(-1,0,1,0)'$，$(-1,0,0,1)'$，求出矩阵 $A$。
+\item 设实二次型 $f(x_1,x_2,x_3)=2x_1^2+5x_2^2+5x_3^2+2ax_1x_2+2bx_1x_3-8x_2x_3$，经过正交变换后 $f$ 可化为 $y_1^2+y_2^2+cy_3^2$，求出 $a,b,c$ 的值和正交变换矩阵 $P$。
+\item 已知曲面 $x^2+ay^2+z^2+2bxy+2xz+2yz=4$ 可以经过正交变换
+\[
+ \begin{pmatrix}x\\y\\z\end{pmatrix}
+ =P\begin{pmatrix}u\\v\\w\end{pmatrix}
+\]
+化为椭圆柱面 $v^2+4w^2=4$，求 $a,b$ 之值和正交矩阵 $P$。
+\item 设 $\varphi,\psi$ 是内积空间 $V$ 上的两个自伴随算子，求证：
+
+(1) $\varphi+\psi$ 和 $\varphi\psi+\psi\varphi$ 都是自伴随算子。若 $V$ 是酉空间，则 $\mathrm i(\varphi\psi-\psi\varphi)$ 也是自伴随算子；
+
+(2) $\varphi\psi$ 是自伴随算子的充分必要条件是 $\varphi\psi=\psi\varphi$。
+\item 设 $V$ 是 $n$ 维欧氏空间，$G$ 是 $V$ 关于基 $\{e_1,e_2,\cdots,e_n\}$ 的度量矩阵，线性变换 $\varphi$ 在这组基下的表示矩阵为 $A$，求 $\varphi$ 是自伴随算子的充分必要条件。
+\item 设 $\varphi,\psi$ 是 $n$ 维内积空间 $V$ 上的两个自伴随算子，证明：$V$ 有一组由 $\varphi$ 和 $\psi$ 的公共特征向量构成的标准正交基的充分必要条件是 $\varphi\psi=\psi\varphi$。
+\end{enumerate}

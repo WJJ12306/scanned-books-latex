@@ -1,0 +1,134 @@
+%% PDF 111 / 原印 101（从 §2.11 标题起）
+\section{摄动法及其应用}
+摄动法是矩阵理论中的常用方法，它利用连续函数的性质将一般矩阵问题的讨论转化为对非异阵的讨论。在本节中，我们将详细阐述摄动法的原理及其在伴随矩阵性质的证明和行列式求值中的应用。我们将会在后面的章节中陆续看到摄动法的进一步应用。
+
+首先，我们来证明一个简单的命题，它告诉我们对任意的 \(n\) 阶矩阵 \(\symbfit{A}\)，经过微小的一维摄动之后，\(t\symbfit{I}_n+\symbfit{A}\) 总能成为一个非异阵。
+
+\BookEntry{例 2.75}{ex:2.75}设 \(\symbfit{A}\) 是一个 \(n\) 阶方阵，求证：存在一个正数 \(a\)，使得对任意的 \(0<t<a\)，矩阵 \(t\symbfit{I}_n+\symbfit{A}\) 都是非异阵。
+
+\par\indent 证明\enspace 通过简单的计算可得
+\[
+|t\symbfit{I}_n+\symbfit{A}|=t^n+a_1t^{n-1}+\cdots+a_{n-1}t+a_n,
+\]
+这是一个关于未定元 \(t\) 的 \(n\) 次多项式。由\hyperref[ex:1.30]{例 1.30} 可知上述多项式至多只有 \(n\) 个不同的根。若上述多项式的根都是零，则不妨取 \(a=1\)；若上述多项式有非零根，则令 \(a\) 为
+%% PDF 112 / 原印 102
+\(|t\symbfit{I}_n+\symbfit{A}|\) 所有非零根的模长的最小值。因此对任意的 \(0<t_0<a\)，\(t_0\) 都不是 \(|t\symbfit{I}_n+\symbfit{A}|\) 的根，即 \(|t_0\symbfit{I}_n+\symbfit{A}|\ne0\)，从而 \(t_0\symbfit{I}_n+\symbfit{A}\) 是非异阵。\(\mdlgwhtsquare\)
+
+\ItemHeading{摄动法的原理}
+(1) 证明矩阵问题对非异阵成立。
+\par (2) 对任意的 \(n\) 阶矩阵 \(\symbfit{A}\)，由\hyperref[ex:2.75]{上例}可知，存在一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 都是非异阵。验证 \(t_k\symbfit{I}_n+\symbfit{A}\) 仍满足矩阵问题的条件，从而该问题对 \(t_k\symbfit{I}_n+\symbfit{A}\) 成立。
+\par (3) 若矩阵问题关于 \(t_k\) 连续，则可取极限令 \(t_k\to0\)，从而得到该问题对一般的矩阵 \(\symbfit{A}\) 也成立。
+
+\par\indent 注\enspace (1) 矩阵问题对非异阵成立以及矩阵问题关于 \(t_k\) 连续，这两个要求缺一不可，否则将不能使用摄动法进行证明。请参考\hyperref[ex:7.72]{例 7.72} 及其注。
+\par (2) 验证摄动矩阵仍然满足矩阵问题的条件是必要的。例如，若矩阵问题中有 \(\symbfit{A}\symbfit{B}=-\symbfit{B}\symbfit{A}\) 这一条件，但 \((t_k\symbfit{I}_n+\symbfit{A})\symbfit{B}\ne-\symbfit{B}(t_k\symbfit{I}_n+\symbfit{A})\)，因此便不能使用摄动法。
+\par (3) 根据实际问题的需要，也可以使用其他非异阵来替代 \(\symbfit{I}_n\) 对 \(\symbfit{A}\) 进行摄动。
+
+首先，我们给出伴随矩阵的几个基本性质的摄动法证明。
+
+\BookEntry{例 2.36}{ex:2.36-method2}设 \(\symbfit{A},\symbfit{B}\) 为 \(n\) 阶矩阵，求证：\((\symbfit{A}\symbfit{B})^*=\symbfit{B}^*\symbfit{A}^*\)。
+
+\par\indent 证法 2\enspace 若 \(\symbfit{A},\symbfit{B}\) 均为非异阵，则 \(\symbfit{A}^*=|\symbfit{A}|\symbfit{A}^{-1},\ \symbfit{B}^*=|\symbfit{B}|\symbfit{B}^{-1}\)，从而
+\[
+(\symbfit{A}\symbfit{B})^*=|\symbfit{A}\symbfit{B}|(\symbfit{A}\symbfit{B})^{-1}=|\symbfit{A}||\symbfit{B}|(\symbfit{B}^{-1}\symbfit{A}^{-1})
+=(|\symbfit{B}|\symbfit{B}^{-1})(|\symbfit{A}|\symbfit{A}^{-1})=\symbfit{B}^*\symbfit{A}^*.
+\]
+对于一般的方阵 \(\symbfit{A},\symbfit{B}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 与 \(t_k\symbfit{I}_n+\symbfit{B}\) 均为非异阵。由非异阵情形的证明可得
+\[
+\bigl((t_k\symbfit{I}_n+\symbfit{A})(t_k\symbfit{I}_n+\symbfit{B})\bigr)^*=(t_k\symbfit{I}_n+\symbfit{B})^*(t_k\symbfit{I}_n+\symbfit{A})^*.
+\]
+注意到上式两边均为 \(n\) 阶方阵，其元素都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即有 \((\symbfit{A}\symbfit{B})^*=\symbfit{B}^*\symbfit{A}^*\) 成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.38}{ex:2.38-method2}设 \(\symbfit{A}\) 为 \(n\) 阶矩阵，求证：\(|\symbfit{A}^*|=|\symbfit{A}|^{n-1}\)。
+
+\par\indent 证法 2\enspace 若 \(\symbfit{A}\) 是非异阵，\hyperref[ex:2.38]{例 2.38} 的证法 1 已经证明了 \(|\symbfit{A}^*|=|\symbfit{A}|^{n-1}\)。对于一般的方阵 \(\symbfit{A}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 为非异阵。由非异阵情形的证明可得
+\[
+|(t_k\symbfit{I}_n+\symbfit{A})^*|=|t_k\symbfit{I}_n+\symbfit{A}|^{n-1}.
+\]
+注意到上式两边均为行列式的幂次，其值都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即有 \(|\symbfit{A}^*|=|\symbfit{A}|^{n-1}\) 成立。\(\mdlgwhtsquare\)
+
+%% PDF 113 / 原印 103
+\BookEntry{例 2.39}{ex:2.39-method2}设 \(\symbfit{A}\) 为 \(n\,(n>2)\) 阶矩阵，求证：\((\symbfit{A}^*)^*=|\symbfit{A}|^{n-2}\symbfit{A}\)。
+
+\par\indent 证法 2\enspace 若 \(\symbfit{A}\) 是非异阵，\hyperref[ex:2.39]{例 2.39} 的证法 1 已经证明了 \((\symbfit{A}^*)^*=|\symbfit{A}|^{n-2}\symbfit{A}\)。对于一般的方阵 \(\symbfit{A}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 为非异阵。由非异阵情形的证明可得
+\[
+\bigl((t_k\symbfit{I}_n+\symbfit{A})^*\bigr)^*=|t_k\symbfit{I}_n+\symbfit{A}|^{n-2}(t_k\symbfit{I}_n+\symbfit{A}).
+\]
+注意到上式两边均为 \(n\) 阶方阵，其元素都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即有 \((\symbfit{A}^*)^*=|\symbfit{A}|^{n-2}\symbfit{A}\) 成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.40}{ex:2.40-method2}设 \(\symbfit{A}\) 为 \(m\) 阶矩阵，\(\symbfit{B}\) 为 \(n\) 阶矩阵，求分块对角阵 \(\symbfit{C}\) 的伴随矩阵：
+\[
+\symbfit{C}=\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}.
+\]
+\par\indent 解法 2\enspace 若 \(\symbfit{A},\symbfit{B}\) 均为非异阵，则
+\[
+\begin{aligned}
+\symbfit{C}\begin{pmatrix}|\symbfit{B}|\symbfit{A}^*&\symbfit{O}\\\symbfit{O}&|\symbfit{A}|\symbfit{B}^*\end{pmatrix}
+&=\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}
+\begin{pmatrix}|\symbfit{B}|\symbfit{A}^*&\symbfit{O}\\\symbfit{O}&|\symbfit{A}|\symbfit{B}^*\end{pmatrix}\\
+&=\begin{pmatrix}|\symbfit{B}|\symbfit{A}\symbfit{A}^*&\symbfit{O}\\\symbfit{O}&|\symbfit{A}|\symbfit{B}\symbfit{B}^*\end{pmatrix}
+=\begin{pmatrix}|\symbfit{A}||\symbfit{B}|\symbfit{I}_m&\symbfit{O}\\\symbfit{O}&|\symbfit{A}||\symbfit{B}|\symbfit{I}_n\end{pmatrix}\\
+&=|\symbfit{C}|\symbfit{I}_{m+n}=\symbfit{C}\symbfit{C}^*,
+\end{aligned}
+\]
+注意到 \(\symbfit{C}\) 非异，故由上式可得
+\[
+\symbfit{C}^*=\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}^*
+=\begin{pmatrix}|\symbfit{B}|\symbfit{A}^*&\symbfit{O}\\\symbfit{O}&|\symbfit{A}|\symbfit{B}^*\end{pmatrix}.
+\]
+对于一般的方阵 \(\symbfit{A},\symbfit{B}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_m+\symbfit{A}\) 与 \(t_k\symbfit{I}_n+\symbfit{B}\) 均为非异阵。由非异阵情形的证明可得
+\[
+\begin{pmatrix}t_k\symbfit{I}_m+\symbfit{A}&\symbfit{O}\\\symbfit{O}&t_k\symbfit{I}_n+\symbfit{B}\end{pmatrix}^*
+=\begin{pmatrix}
+|t_k\symbfit{I}_n+\symbfit{B}|(t_k\symbfit{I}_m+\symbfit{A})^*&\symbfit{O}\\
+\symbfit{O}&|t_k\symbfit{I}_m+\symbfit{A}|(t_k\symbfit{I}_n+\symbfit{B})^*
+\end{pmatrix}.
+\]
+注意到上式两边均为 \(m+n\) 阶方阵，其元素都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即有 \(\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}^*=\begin{pmatrix}|\symbfit{B}|\symbfit{A}^*&\symbfit{O}\\\symbfit{O}&|\symbfit{A}|\symbfit{B}^*\end{pmatrix}\) 成立。\(\mdlgwhtsquare\)
+
+下面两个例子显示了摄动法在行列式求值中的作用。
+
+%% PDF 114 / 原印 104
+\BookEntry{例 2.76}{ex:2.76}设 \(\symbfit{A},\symbfit{B},\symbfit{C},\symbfit{D}\) 是 \(n\) 阶矩阵且 \(\symbfit{A}\symbfit{C}=\symbfit{C}\symbfit{A}\)，求证：
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{vmatrix}=|\symbfit{A}\symbfit{D}-\symbfit{C}\symbfit{B}|.
+\]
+\par\indent 证明\enspace 若 \(\symbfit{A}\) 是非异阵，则由降阶公式可得
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{vmatrix}
+=|\symbfit{A}||\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}|=|\symbfit{A}\symbfit{D}-\symbfit{A}\symbfit{C}\symbfit{A}^{-1}\symbfit{B}|=|\symbfit{A}\symbfit{D}-\symbfit{C}\symbfit{B}|.
+\]
+对于一般的方阵 \(\symbfit{A}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 为非异阵，并且条件 \((t_k\symbfit{I}_n+\symbfit{A})\symbfit{C}=\symbfit{C}(t_k\symbfit{I}_n+\symbfit{A})\) 仍然成立。由非异阵情形的证明可得
+\[
+\begin{vmatrix}t_k\symbfit{I}_n+\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{vmatrix}
+=|(t_k\symbfit{I}_n+\symbfit{A})\symbfit{D}-\symbfit{C}\symbfit{B}|.
+\]
+注意到上式两边均为行列式，其值都是 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即有 \(\begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{vmatrix}=|\symbfit{A}\symbfit{D}-\symbfit{C}\symbfit{B}|\) 成立。\(\mdlgwhtsquare\)
+
+\par\indent 注\enspace 例 2.76 也给出了\hyperref[ex:2.72]{例 2.72} 的摄动法证明。
+
+\BookEntry{例 1.7}{ex:1.7-method2}设 \(|\symbfit{A}|=|a_{ij}|\) 是一个 \(n\) 阶行列式，\(A_{ij}\) 是它的第 \((i,j)\) 元素的代数余子式，求证：
+\[
+\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}&x_1\\
+a_{21}&a_{22}&\cdots&a_{2n}&x_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}&x_n\\
+y_1&y_2&\cdots&y_n&z
+\end{vmatrix}
+=z|\symbfit{A}|-\sum_{i=1}^n\sum_{j=1}^n A_{ij}x_i y_j.
+\]
+\par\indent 证法 2\enspace 设 \(\symbfit{x}=(x_1,x_2,\cdots,x_n)',\ \symbfit{y}=(y_1,y_2,\cdots,y_n)'\)。若 \(\symbfit{A}\) 是非异阵，则由降阶公式可得
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{x}\\\symbfit{y}'&z\end{vmatrix}=|\symbfit{A}|(z-\symbfit{y}'\symbfit{A}^{-1}\symbfit{x})=z|\symbfit{A}|-\symbfit{y}'\symbfit{A}^*\symbfit{x}.
+\]
+对于一般的方阵 \(\symbfit{A}\)，可取到一列有理数 \(t_k\to0\)，使得 \(t_k\symbfit{I}_n+\symbfit{A}\) 为非异阵。由非异阵情形的证明可得
+\[
+\begin{vmatrix}t_k\symbfit{I}_n+\symbfit{A}&\symbfit{x}\\\symbfit{y}'&z\end{vmatrix}
+=z|t_k\symbfit{I}_n+\symbfit{A}|-\symbfit{y}'(t_k\symbfit{I}_n+\symbfit{A})^*\symbfit{x}.
+\]
+%% PDF 115 / 原印 105（§2.12 标题前）
+注意到上式两边都是关于 \(t_k\) 的多项式，从而关于 \(t_k\) 连续。上式两边同时取极限，令 \(t_k\to0\)，即有
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{x}\\\symbfit{y}'&z\end{vmatrix}=z|\symbfit{A}|-\symbfit{y}'\symbfit{A}^*\symbfit{x}
+=z|\symbfit{A}|-\sum_{i=1}^n\sum_{j=1}^n A_{ij}x_i y_j.\ \mdlgwhtsquare
+\]

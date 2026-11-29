@@ -1,0 +1,153 @@
+\section{复正规算子}\label{sec:green:9.6}
+\SourcePage{422-09-06}{406}
+我们现在来讨论这样一个问题：如果 $n$ 维酉空间 $V$ 上的线性变换 $\varphi$ 在一组标准正交基下的表示矩阵是对角阵，则 $\varphi$ 必须满足什么条件？设 $\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的标准正交基，$\varphi$ 在这组基下的表示矩阵为
+\[
+ A=\operatorname{diag}\{c_1,c_2,\cdots,c_n\},
+\]
+则
+\[
+ \varphi(e_i)=c_ie_i,\quad i=1,2,\cdots,n,
+\]
+
+\SourcePage{423}{407}
+即 $\varphi$ 以 $c_1,c_2,\cdots,c_n$ 为特征值，$e_1,e_2,\cdots,e_n$ 为对应的特征向量。设 $\varphi^*$ 为 $\varphi$ 的伴随，则 $\varphi^*$ 在这组基下的表示矩阵为
+\[
+ \overline A'=\operatorname{diag}\{\overline c_1,\overline c_2,\cdots,\overline c_n\}.
+\]
+于是，我们有
+\[
+ \overline A'A=A\overline A',\quad \varphi\varphi^*=\varphi^*\varphi.
+\]
+
+\BookEntry{定义 9.6.1}{def:9.6.1} 设 $\varphi$ 是内积空间 $V$ 上的线性变换，$\varphi^*$ 是其伴随，若 $\varphi\varphi^*=\varphi^*\varphi$，则称 $\varphi$ 是 $V$ 上的正规算子。为了不引起混淆，我们也称酉空间（欧氏空间）$V$ 上的正规算子 $\varphi$ 为复正规算子（实正规算子）。复矩阵 $A$ 若适合 $\overline A'A=A\overline A'$，则称其为复正规矩阵。实矩阵 $A$ 若适合 $A'A=AA'$，则称其为实正规矩阵。
+
+\BookNote (1) 容易验证酉算子（酉矩阵）和 Hermite 算子（Hermite 矩阵）都是复正规算子（矩阵）。正交变换（正交矩阵）和对称变换（实对称矩阵）都是实正规算子（矩阵）。我们将在下一节中详细讨论实正规算子和实正规矩阵。
+
+(2) 容易证明酉空间（欧氏空间）$V$ 上的线性变换 $\varphi$ 是复（实）正规算子的充分必要条件是 $\varphi$ 在 $V$ 的某一组或任一组标准正交基下的表示矩阵都是复（实）正规矩阵。因此，复（实）矩阵的正规性在酉（正交）相似下是不变的。
+
+从上面的论证我们看出：一个复矩阵如果酉相似于对角阵，则它一定是复正规矩阵。那么复正规矩阵是否必酉相似于对角阵呢？
+
+我们先证明复正规算子（复正规矩阵）的特征值和特征向量的一些重要性质。
+
+\BookEntry{引理 9.6.1}{lem:9.6.1} 设 $\varphi$ 是内积空间 $V$ 上的正规算子，则对任意的 $\alpha\in V$，成立
+\[
+ \|\varphi(\alpha)\|=\|\varphi^*(\alpha)\|.
+\]
+
+\BookProof 由 $\varphi$ 的正规性，有
+\[
+\begin{aligned}
+ \|\varphi(\alpha)\|^2&=(\varphi(\alpha),\varphi(\alpha))=(\alpha,\varphi^*\varphi(\alpha))\\
+ &=(\alpha,\varphi\varphi^*(\alpha))=(\varphi^*(\alpha),\varphi^*(\alpha))\\
+ &=\|\varphi^*(\alpha)\|^2.\quad\qedbook
+\end{aligned}
+\]
+
+\BookEntry{命题 9.6.1}{prop:9.6.1} 设 $V$ 是 $n$ 维酉空间，$\varphi$ 是 $V$ 上的正规算子。
+
+(1) 向量 $u$ 是 $\varphi$ 属于特征值 $\lambda$ 的特征向量的充分必要条件为 $u$ 是 $\varphi^*$ 属于特征值 $\overline\lambda$ 的特征向量；
+
+(2) 属于 $\varphi$ 不同特征值的特征向量必正交。
+
+\SourcePage{424}{408}
+\BookProof (1) 若 $\lambda$ 是任一数，则 $(\lambda I-\varphi)^*=\overline\lambda I-\varphi^*$，且
+\[
+ (\lambda I-\varphi)(\overline\lambda I-\varphi^*)
+ =(\overline\lambda I-\varphi^*)(\lambda I-\varphi),
+\]
+即 $\lambda I-\varphi$ 也是正规算子。于是由引理 9.6.1，
+\[
+ \|(\lambda I-\varphi)(\alpha)\|=\|(\overline\lambda I-\varphi^*)(\alpha)\|
+\]
+对一切 $\alpha\in V$ 成立，故 $(\lambda I-\varphi)(u)=0$ 当且仅当 $(\overline\lambda I-\varphi^*)(u)=0$ 成立。
+
+(2) 设 $\varphi(u)=\lambda u$，$\varphi(v)=\mu v$ 且 $\lambda\ne\mu$，则由 (1) 知 $\varphi^*(v)=\overline\mu v$，于是
+\[
+ \lambda(u,v)=(\lambda u,v)=(\varphi(u),v)=(u,\varphi^*(v))=(u,\overline\mu v)=\mu(u,v).
+\]
+因为 $\lambda\ne\mu$，故 $(u,v)=0$。 \qedbook
+
+\BookEntry{引理 9.6.2}{lem:9.6.2} 设 $V$ 是 $n$ 维酉空间，$\varphi$ 是 $V$ 上的线性变换，又 $\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组标准正交基。设 $\varphi$ 在这组基下的表示矩阵 $A$ 是一个上三角阵，则 $\varphi$ 是正规算子的充分必要条件是 $A$ 为对角阵。
+
+\BookProof 若 $A$ 是对角阵，则 $A\overline A'=\overline A'A$，故 $\varphi\varphi^*=\varphi^*\varphi$，即 $\varphi$ 是正规算子。反之，设 $\varphi$ 是正规算子。由于 $A$ 是上三角阵，可记 $A=(a_{ij})$，$a_{ij}=0\ (i>j)$。于是 $\varphi(e_1)=a_{11}e_1$，再由上面的命题可知 $\varphi^*(e_1)=\overline a_{11}e_1$。另一方面，有
+\[
+ \varphi^*(e_1)=\overline a_{11}e_1+\overline a_{12}e_2+\cdots+\overline a_{1n}e_n.
+\]
+因此 $a_{1j}=0$ 对一切 $j>1$ 成立。又因为 $A$ 是上三角阵，所以
+\[
+ \varphi(e_2)=a_{22}e_2,
+\]
+故又有 $\varphi^*(e_2)=\overline a_{22}e_2$ 及 $a_{2j}=0\ (j>2)$。不断这样做下去即得 $A$ 是对角阵。 \qedbook
+
+\BookEntry{定理 9.6.1}{thm:9.6.1} （Schur（舒尔）定理）设 $V$ 是 $n$ 维酉空间，$\varphi$ 是 $V$ 上的线性算子，则存在 $V$ 的一组标准正交基，使 $\varphi$ 在这组基下的表示矩阵为上三角阵。
+
+\BookProof 对 $V$ 的维数 $n$ 用数学归纳法。当 $n=1$ 时结论显然成立。设对 $n-1$ 维酉空间结论成立，现证 $n$ 维酉空间的情形。由于 $V$ 是复线性空间，故 $\varphi^*$ 总存在特征值与特征向量，即有
+\[
+ \varphi^*(e)=\lambda e.
+\]
+设 $W$ 是由 $e$ 张成的一维子空间的正交补空间，由命题 9.3.1 知 $W$ 是 $(\varphi^*)^*=\varphi$ 的不变子空间，将 $\varphi$ 限制在 $W$ 上得到 $W$ 上的一个线性变换。注意到 $\dim W=n-1$，
+
+\SourcePage{425}{409}
+故由归纳假设，存在 $W$ 的一组标准正交基 $\{e_1,e_2,\cdots,e_{n-1}\}$，使 $\varphi|_W$ 在这组基下的表示矩阵为上三角阵。令 $e_n=\dfrac{e}{\|e\|}$，则 $\{e_1,e_2,\cdots,e_n\}$ 成为 $V$ 的一组标准正交基，使 $\varphi$ 在这组基下的表示矩阵为上三角阵。 \qedbook
+
+\BookEntry{推论 9.6.1}{cor:9.6.1} （Schur 定理）任一 $n$ 阶复矩阵均酉相似于一个上三角阵。
+
+利用上面两个命题，我们立即得到下列定理。
+
+\BookEntry{定理 9.6.2}{thm:9.6.2} 设 $V$ 是 $n$ 维酉空间，$\varphi$ 是 $V$ 上的线性算子，则 $\varphi$ 为正规算子的充分必要条件是存在 $V$ 的一组标准正交基，使 $\varphi$ 在这组基下的表示矩阵是对角阵。特别，这组基恰为 $\varphi$ 的 $n$ 个线性无关的特征向量。
+
+\BookEntry{定理 9.6.3}{thm:9.6.3} 复矩阵 $A$ 为复正规矩阵的充分必要条件是 $A$ 酉相似于对角阵。
+
+显而易见，复正规矩阵的特征值就是复正规矩阵在酉相似关系下的全系不变量，即两个复正规矩阵酉相似的充分必要条件是它们具有相同的特征值。
+
+由推论 6.2.3 我们知道，对一个可对角化线性变换，它的所有特征子空间的直和就是全空间 $V$。对复正规算子我们也有类似的结论。
+
+\BookEntry{命题 9.6.2}{prop:9.6.2} 设 $\varphi$ 是 $n$ 维酉空间 $V$ 上的线性算子，$\lambda_1,\lambda_2,\cdots,\lambda_k$ 是 $\varphi$ 的全体不同特征值，$V_1,V_2,\cdots,V_k$ 是对应的特征子空间，则 $\varphi$ 是正规算子的充分必要条件是
+\begin{equation}\label{eq:9.6.1}
+ V=V_1\perp V_2\perp\cdots\perp V_k.
+\end{equation}
+
+\BookProof 设 $\varphi$ 是正规算子，则它是一个可对角化线性变换，因此
+\[
+ V=V_1\oplus V_2\oplus\cdots\oplus V_k.
+\]
+又从命题 9.6.1 知道，若 $i\ne j$，则 $V_i\perp V_j$，所以 \eqref{eq:9.6.1} 式成立。
+
+反之，若 \eqref{eq:9.6.1} 式成立，则在每个 $V_i$ 中取一组标准正交基，将这些基向量组成 $V$ 的一组标准正交基。因为每个 $V_i$ 都是 $\varphi$ 的特征子空间，即 $\varphi(\alpha)=\lambda_i\alpha$ 对一切 $\alpha\in V_i$ 成立，故 $\varphi$ 在这组基下的表示矩阵是对角阵，因此 $\varphi$ 是正规算子。 \qedbook
+
+由于酉矩阵是正规矩阵，故有下列结论。
+
+\BookEntry{定理 9.6.4}{thm:9.6.4} 任一 $n$ 阶酉矩阵必酉相似于下列对角阵：
+\[
+ \operatorname{diag}\{c_1,c_2,\cdots,c_n\},
+\]
+其中 $c_i$ 为模长等于 $1$ 的复数。
+
+\SourcePage{426}{410}
+\BookProof 由定理 9.6.3 知酉矩阵酉相似于 $\operatorname{diag}\{c_1,c_2,\cdots,c_n\}$。由于与酉矩阵酉相似的矩阵仍是酉矩阵，故 $\operatorname{diag}\{c_1,c_2,\cdots,c_n\}$ 是酉矩阵，因此 $|c_i|=1$。 \qedbook
+
+\ExerciseHeading{9.6}
+\begin{enumerate}
+\item 构造一个二阶复矩阵，它可对角化但不是复正规矩阵。
+\item 设复矩阵 $A$ 是斜 Hermite 矩阵，即 $\overline A'=-A$。证明：$A$ 必酉相似于对角阵
+\[
+ \operatorname{diag}\{c_1,c_2,\cdots,c_n\},
+\]
+其中 $c_i$ 是零或纯虚数。
+\item 求酉矩阵 $P$，使 $\overline P'AP$ 是对角阵，其中
+\[
+ A=\begin{pmatrix}1&\mathrm i\\\mathrm i&1\end{pmatrix}.
+\]
+\item 设 $A$ 是复正规矩阵，求证：$A$ 是 Hermite 矩阵的充分必要条件是 $A$ 的特征值全是实数。
+\item 设 $A$ 是复正规矩阵，求证：$A$ 是酉矩阵的充分必要条件是 $A$ 的特征值全是模长等于 $1$ 的复数。
+\item 设 $A$ 是复正规矩阵，求证：$A$ 是幂零阵（即存在正整数 $k$，使 $A^k=O$）的充分必要条件是 $A=O$。
+\item 设 $\varphi$ 是 $n$ 维酉空间 $V$ 上的正规算子，求证：对 $\varphi$ 的任一特征值 $\lambda_0$，总有
+\[
+ V=\operatorname{Ker}(\varphi-\lambda_0 I_V)\perp\operatorname{Im}(\varphi-\lambda_0 I_V).
+\]
+\item 设 $\lambda_1,\lambda_2,\cdots,\lambda_n$ 是 $n$ 阶复矩阵 $A=(a_{ij})$ 的特征值，求证：
+\[
+ \sum_{i=1}^n|\lambda_i|^2\le \sum_{i,j=1}^n|a_{ij}|^2,
+\]
+等号成立的充分必要条件是 $A$ 为复正规矩阵。
+\end{enumerate}

@@ -1,0 +1,106 @@
+% 源 PDF 第 627 页（原印第 617 页），自 §10.4 标题起。
+\section{交错型与辛几何}\label{sec:10.4}
+
+\BookEntry{例 10.20}{ex:10.20}
+设 \(h\) 是三维线性空间 \(V\) 上的非零交错型，求证：存在 \(V\) 上的线性函数 \(\symbfit{f},\symbfit{g}\)，使得对任意的 \(\symbfit{x},\symbfit{y}\in V\)，有 \(h(\symbfit{x},\symbfit{y})=\symbfit{f}(\symbfit{x})\symbfit{g}(\symbfit{y})-\symbfit{f}(\symbfit{y})\symbfit{g}(\symbfit{x})\)。
+
+\par\indent\textbf{证明}\enspace 设 \(h\) 在 \(V\) 的基 \(\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3\) 下的表示矩阵为标准型 \(\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix}\)，令
+\[
+  \symbfit{f}(\symbfit{x})=h(\symbfit{x},\symbfit{v}_2),\quad \symbfit{g}(\symbfit{x})=h(\symbfit{v}_1,\symbfit{x}),
+\]
+不难验证 \(\symbfit{f},\symbfit{g}\) 即为要求之线性函数。\(\mdlgwhtsquare\)
+
+我们通过\hyperref[ex:10.21]{下面这道例题}来看一看如何求出辛空间的一组辛基。
+
+\BookEntry{例 10.21}{ex:10.21}
+设四维辛空间 \((V,g)\) 在一组基 \(\{\symbfit{e}_1,\symbfit{e}_2,\symbfit{e}_3,\symbfit{e}_4\}\) 下的表示矩阵为
+\[
+  \symbfit{A}=\begin{pmatrix}
+    0&2&-1&3\\
+    -2&0&4&-2\\
+    1&-4&0&1\\
+    -3&2&-1&0
+  \end{pmatrix},
+\]
+求 \(V\) 的一组辛基。
+
+% 源 PDF 第 628 页（原印第 618 页），续例 10.21。
+\par\indent\textbf{解}\enspace 由\hyperref[ex:8.16]{例 8.16} 可知，存在可逆矩阵 \(\symbfit{C}\)，使得 \(\symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{B}=\operatorname{diag}\{\symbfit{S},\symbfit{S}\}\)，其中
+\[
+  \symbfit{S}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+% 增广矩阵原印分栏为虚线。
+\begingroup
+\newcommand{\AugmentDash}{\vcenter{\offinterlineskip
+  \hbox{\rule{0.35pt}{3pt}}\vskip 2pt\hbox{\rule{0.35pt}{3pt}}}}
+\renewcommand{\arraystretch}{1.4}
+
+基之间的过渡矩阵 \(\symbfit{C}\) 可用对称初等变换法来求（类似于对称矩阵合同于对角矩阵的求法）：对矩阵 \((\symbfit{A}\mathrel{\AugmentDash}\symbfit{I})\) 施以初等行变换，再对 \(\symbfit{A}\) 施以对称的初等列变换，直到将 \(\symbfit{A}\) 变为 \(\symbfit{B}\)，此时 \(\symbfit{I}\) 就变成 \(\symbfit{C}'\)，转置后即得 \(\symbfit{C}\)。
+
+将 \(\dfrac12\) 乘以 \((\symbfit{A}\mathrel{\AugmentDash}\symbfit{I})\) 的第二行，再乘以第二列得到
+\[
+  (\symbfit{A}\mathrel{\AugmentDash}\symbfit{I})\longrightarrow
+  \left(\begin{array}{rrrr@{\;\AugmentDash\;}rrrr}
+    0&1&-1&3&1&0&0&0\\
+    -1&0&2&-1&0&\frac12&0&0\\
+    1&-2&0&1&0&0&1&0\\
+    -3&1&-1&0&0&0&0&1
+  \end{array}\right);
+\]
+将第二行分别乘以 \(1,-3\) 后加到第三行及第四行上，再将第二列分别乘以 \(1,-3\) 后加到第三列及第四列上得到
+\[
+  \longrightarrow
+  \left(\begin{array}{rrrr@{\;\AugmentDash\;}rrrr}
+    0&1&0&0&1&0&0&0\\
+    -1&0&2&-1&0&\frac12&0&0\\
+    0&-2&0&6&0&\frac12&1&0\\
+    0&1&-6&0&0&-\frac32&0&1
+  \end{array}\right);
+\]
+将第一行分别乘以 \(2,-1\) 后加到第三行及第四行上，再将第一列分别乘以 \(2,-1\) 后加到第三列及第四列上得到
+\[
+  \longrightarrow
+  \left(\begin{array}{rrrr@{\;\AugmentDash\;}rrrr}
+    0&1&0&0&1&0&0&0\\
+    -1&0&0&0&0&\frac12&0&0\\
+    0&0&0&6&2&\frac12&1&0\\
+    0&0&-6&0&-1&-\frac32&0&1
+  \end{array}\right);
+\]
+
+% 源 PDF 第 629 页（原印第 619 页），续例 10.21，至 §10.5 标题前。
+\WhiteErrataSource{629}%
+将第三行乘以 \(\dfrac16\)，再将第三列乘以 \(\dfrac16\) 后得到
+\[
+  \longrightarrow
+  \left(\begin{array}{rrrr@{\;\AugmentDash\;}rrrr}
+    0&1&0&0&1&0&0&0\\
+    -1&0&0&0&0&\frac12&0&0\\
+    0&0&0&1&\frac13&\frac1{12}&\frac16&0\\
+    0&0&-1&0&-1&-\frac32&0&1
+  \end{array}\right).
+\]
+\endgroup
+因此，要求的一组辛基 \(\{\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3,\symbfit{v}_4\}\) 为
+\[
+  (\symbfit{v}_1,\symbfit{v}_2,\symbfit{v}_3,\symbfit{v}_4)=(\symbfit{e}_1,\symbfit{e}_2,\symbfit{e}_3,\symbfit{e}_4)\symbfit{C},\quad
+  \text{其中 } \symbfit{C}=\begin{pmatrix}
+    1&0&\frac13&-1\\
+    0&\frac12&\frac1{12}&-\frac32\\
+    0&0&\frac16&0\\
+    0&0&0&1
+  \end{pmatrix}.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 10.22}{ex:10.22}
+设 \((V,g)\) 是辛空间，\(\varphi\) 是 \(V\) 上的辛变换，\(\varphi\) 在一组辛基下的表示矩阵称为辛矩阵。令 \(\symbfit{A}=\operatorname{diag}\{\symbfit{S},\cdots,\symbfit{S}\}\)，其中 \(\symbfit{S}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\)。求证：\(n\) 阶方阵 \(\symbfit{T}\) 是辛矩阵的充要条件是 \(\symbfit{T}'\symbfit{A}\symbfit{T}=\symbfit{A}\)。特别地，辛变换的行列式值等于 \(1\) 或 \(-1\)。
+
+\par\indent\textbf{证明}\enspace 选取一组辛基 \(\symbfit{v}_1,\symbfit{v}_2,\cdots,\symbfit{v}_n\)，则交错型 \(g\) 在这组基下的表示矩阵恰为 \(\symbfit{A}\)。设 \(V\) 中向量 \(\symbfit{x},\symbfit{y}\) 在这组基下的坐标向量分别为 \(\symbfit{\alpha},\symbfit{\beta}\)，辛变换 \(\varphi\) 在这组基下的表示矩阵为 \(\symbfit{T}\)，则
+\[
+  \symbfit{\alpha}'\symbfit{A}\symbfit{\beta}=g(\symbfit{x},\symbfit{y})
+  =g(\varphi(\symbfit{x}),\varphi(\symbfit{y}))=(\symbfit{T}\symbfit{\alpha})'\symbfit{A}(\symbfit{T}\symbfit{\beta})
+  =\symbfit{\alpha}'\symbfit{T}'\symbfit{A}\symbfit{T}\symbfit{\beta}
+\]
+对任意的列向量 \(\symbfit{\alpha},\symbfit{\beta}\) 都成立，从而 \(\symbfit{T}'\symbfit{A}\symbfit{T}=\symbfit{A}\) 成立。反之亦不难倒推回去，故结论成立。由 \(\symbfit{T}'\symbfit{A}\symbfit{T}=\symbfit{A}\) 取行列式可得 \(|\symbfit{T}|^2=1\)，于是 \(|\symbfit{T}|=\pm1\)，从而 \(\det\varphi=\pm1\)。\(\mdlgwhtsquare\)
+
+\par\indent\textbf{注}\enspace 由\hyperref[ex:9.134]{例 9.134} 可知，实辛空间 \((V,g)\) 上的辛变换 \(\varphi\) 的行列式值等于 \(1\)，请读者自行思考其中的原因。

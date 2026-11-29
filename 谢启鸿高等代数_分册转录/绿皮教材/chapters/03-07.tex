@@ -1,0 +1,238 @@
+\SourcePage{163-sec37}{147}
+\section{坐标向量}\label{sec:3.7}
+
+读者已经学过解析几何。解析几何就是用代数工具来研究几何问题，做到这一点最根本的是要建立坐标系，将平面（或空间）上的点和有序实数组对应起来。我们在线性空间中引进基的目的就是为了要在其中引进“坐标”。
+
+\BookEntry{引理 3.7.1}{lem:3.7.1}设 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是 \(n\) 维线性空间 \(V\) 的一组基，且
+\[
+\symbfit{\alpha}=a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n=b_1\symbfit{e}_1+b_2\symbfit{e}_2+\cdots+b_n\symbfit{e}_n,
+\]
+则 \(a_1=b_1,a_2=b_2,\ldots,a_n=b_n\)。
+
+\BookProof 由假设得
+\[
+(a_1-b_1)\symbfit{e}_1+(a_2-b_2)\symbfit{e}_2+\cdots+(a_n-b_n)\symbfit{e}_n=\symbf{0}.
+\]
+但 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 线性无关，因此 \(a_i-b_i=0\)，即 \(a_i=b_i\)（\(i=1,2,\ldots,n\)）。\qedbook
+
+这个引理表明，如果取定 \(V\) 中的一组基，则 \(V\) 中任一向量可以而且只可以用一种方式表示为 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 的线性组合。如果我们固定基向量的次序为
+\SourcePage{164}{148}
+\(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\)，则 \(\symbfit{\alpha}\) 唯一地对应 \(\mathbb K\) 中的一组有序数 \((a_1,a_2,\ldots,a_n)\)。我们称这组有序数为 \(\symbfit{\alpha}\) 在基 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 下的坐标向量，其中 \(a_i\) 称为第 \(i\) 个坐标。反过来，\(\mathbb K\) 中的任一组有序的 \(n\) 个数 \((a_1,a_2,\ldots,a_n)\) 也唯一地对应 \(V\) 中的一个向量 \(a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n\)。我们把坐标向量看成是 \(n\) 维行向量，于是在 \(V\) 与 \(\mathbb K^n\) 之间存在一个一一对应的映射 \(\varphi\)：
+\[
+a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n\mapsto(a_1,a_2,\ldots,a_n).
+\]
+
+我们知道，\(V\) 不仅是一个集合，而且在其中存在着一个代数结构，即向量之间有加减法与数乘。同样的道理，\(\mathbb K^n\) 也是一个向量空间，其向量之间也有运算关系。我们希望知道上述一一对应和这两个线性空间中向量的运算有着怎样的联系。
+
+先来看加法。设
+\[
+\begin{aligned}
+\symbfit{\alpha}&=a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n,\\
+\symbfit{\beta}&=b_1\symbfit{e}_1+b_2\symbfit{e}_2+\cdots+b_n\symbfit{e}_n,
+\end{aligned}
+\]
+则
+\[
+\symbfit{\alpha}+\symbfit{\beta}=(a_1+b_1)\symbfit{e}_1+(a_2+b_2)\symbfit{e}_2+\cdots+(a_n+b_n)\symbfit{e}_n.
+\]
+于是 \(\symbfit{\alpha}+\symbfit{\beta}\) 对应于
+\[
+(a_1+b_1,a_2+b_2,\ldots,a_n+b_n).
+\]
+当我们把 \((a_1,a_2,\ldots,a_n)\) 看成行向量空间 \(\mathbb K^n\) 中的向量时，
+\[
+(a_1+b_1,a_2+b_2,\ldots,a_n+b_n)=(a_1,a_2,\ldots,a_n)+(b_1,b_2,\ldots,b_n),
+\]
+因此
+\[
+\varphi(\symbfit{\alpha}+\symbfit{\beta})=\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta}).
+\]
+这里需要注意的是 \(\symbfit{\alpha}+\symbfit{\beta}\) 中的“\(+\)”是在 \(V\) 中的加法，而 \(\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta})\) 中的“\(+\)”是 \(\mathbb K^n\) 中的加法。
+
+另一方面，若 \(k\in\mathbb K\)，则
+\[
+k\symbfit{\alpha}=ka_1\symbfit{e}_1+ka_2\symbfit{e}_2+\cdots+ka_n\symbfit{e}_n,
+\]
+因此
+\[
+\varphi(k\symbfit{\alpha})=(ka_1,ka_2,\ldots,ka_n)=k(a_1,a_2,\ldots,a_n)=k\varphi(\symbfit{\alpha}).
+\]
+上面的分析表明，当我们在 \(V\) 中引进一组基后，可以建立起 \(V\) 中的向量与 \(\mathbb K\) 上的 \(n\) 维行向量之间的一一对应。这个对应保持了线性运算，即
+\[
+\varphi(\symbfit{\alpha}+\symbfit{\beta})=\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta});\quad \varphi(k\symbfit{\alpha})=k\varphi(\symbfit{\alpha}).
+\]
+
+\SourcePage{165}{149}
+\BookEntry{定义 3.7.1}{def:3.7.1}设 \(V,U\) 是数域 \(\mathbb K\) 上的两个线性空间，若存在 \(V\) 到 \(U\) 上的一个一一对应的映射 \(\varphi\)，使得对任意 \(V\) 中向量 \(\symbfit{\alpha},\allowbreak\symbfit{\beta}\) 以及 \(\mathbb K\) 中的数 \(k\)，均有
+\[
+\varphi(\symbfit{\alpha}+\symbfit{\beta})=\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta});\quad \varphi(k\symbfit{\alpha})=k\varphi(\symbfit{\alpha}),
+\]
+则称 \(V\) 与 \(U\) 这两个线性空间同构，记为 \(V\cong U\)。
+
+上面的论证可归结为下列定理。
+
+\BookEntry{定理 3.7.1}{thm:3.7.1}数域 \(\mathbb K\) 上的任一 \(n\) 维线性空间 \(V\) 均与 \(\mathbb K\) 上的 \(n\) 维行向量空间 \(\mathbb K^n\) 同构。
+
+同构的线性空间顾名思义其代数结构是相同的，那么它们中向量的线性关系应该是一致的。事实上同构的线性空间有如下定理所表述的性质。
+
+\BookEntry{定理 3.7.2}{thm:3.7.2}(1) 设 \(\varphi:V\to U\) 为线性空间的同构，则
+\[
+\varphi(\symbf{0})=\symbf{0}.
+\]
+
+(2) \(\varphi\) 将线性相关的向量组映成线性相关的向量组，将线性无关的向量组映成线性无关的向量组。
+
+(3) 同构关系是一个等价关系，即
+\begin{enumerate}[label=(\roman*)]
+\item \(V\cong V\)；
+\item 若 \(V\cong U\)，则 \(U\cong V\)；
+\item 若 \(V\cong U,\ U\cong W\)，则 \(V\cong W\)。
+\end{enumerate}
+
+(4) 数域 \(\mathbb K\) 上的两个有限维线性空间同构的充分必要条件是它们具有相同的维数。
+
+\BookProof (1) 显然有
+\[
+\varphi(\symbf{0})=\varphi(\symbf{0}+\symbf{0})=\varphi(\symbf{0})+\varphi(\symbf{0}).
+\]
+消去一个 \(\varphi(\symbf{0})\) 就有 \(\varphi(\symbf{0})=\symbf{0}\)。
+
+(2) 若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是 \(V\) 中线性相关的向量，则存在不全为零的数 \(k_1,\allowbreak k_2,\ldots,\allowbreak k_m\)，使
+\[
+k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_m\symbfit{\alpha}_m=\symbf{0},
+\]
+于是由 (1)，有
+\[
+\varphi(k_1\symbfit{\alpha}_1+k_2\symbfit{\alpha}_2+\cdots+k_m\symbfit{\alpha}_m)=\symbf{0}.
+\]
+
+\SourcePage{166}{150}
+上式左端为
+\[
+\begin{aligned}
+&\varphi(k_1\symbfit{\alpha}_1)+\varphi(k_2\symbfit{\alpha}_2)+\cdots+\varphi(k_m\symbfit{\alpha}_m)\\
+&\qquad=k_1\varphi(\symbfit{\alpha}_1)+k_2\varphi(\symbfit{\alpha}_2)+\cdots+k_m\varphi(\symbfit{\alpha}_m).
+\end{aligned}
+\]
+因此 \(\varphi(\symbfit{\alpha}_1),\allowbreak\varphi(\symbfit{\alpha}_2),\ldots,\allowbreak\varphi(\symbfit{\alpha}_m)\) 是一组线性相关的向量。
+
+另一方面，若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性无关且如果 \(\varphi(\symbfit{\alpha}_1),\allowbreak\varphi(\symbfit{\alpha}_2),\ldots,\allowbreak\varphi(\symbfit{\alpha}_m)\) 在 \(U\) 中线性相关，则存在一组不全为零的数 \(c_1,c_2,\ldots,c_m\)，使
+\[
+c_1\varphi(\symbfit{\alpha}_1)+c_2\varphi(\symbfit{\alpha}_2)+\cdots+c_m\varphi(\symbfit{\alpha}_m)=\symbf{0}.
+\]
+但上式左端等于
+\[
+\varphi(c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m).
+\]
+由于 \(\varphi\) 是一一对应的映射且已证明 \(V\) 中的零向量与 \(U\) 中的零向量对应，因此
+\[
+c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m=\symbf{0}.
+\]
+但 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性无关，这就引出了矛盾，故 \(\varphi(\symbfit{\alpha}_1),\allowbreak\varphi(\symbfit{\alpha}_2),\ldots,\allowbreak\varphi(\symbfit{\alpha}_m)\) 必线性无关。
+
+(3) (i) 显然 \(V\) 与自身同构，这时取 \(\varphi\) 为恒同映射，即
+\[
+\varphi(\symbfit{\alpha})=\symbfit{\alpha},\quad \symbfit{\alpha}\in V.
+\]
+
+(ii) 设 \(\varphi\) 是 \(V\to U\) 上的一一对应，\(\varphi^{-1}\) 是其逆对应：\(U\to V\)，则 \(\varphi^{-1}\) 也是一一对应。设 \(\symbfit{x},\allowbreak\symbfit{y}\) 是 \(U\) 中的向量，由于 \(\varphi\) 是一一对应，故存在 \(\symbfit{\alpha},\allowbreak\symbfit{\beta}\in V\)，使
+\[
+\varphi(\symbfit{\alpha})=\symbfit{x},\quad\varphi(\symbfit{\beta})=\symbfit{y},
+\]
+也就是
+\[
+\symbfit{\alpha}=\varphi^{-1}(\symbfit{x}),\quad \symbfit{\beta}=\varphi^{-1}(\symbfit{y}).
+\]
+由 \(\varphi\) 是同构可知
+\[
+\varphi(\symbfit{\alpha}+\symbfit{\beta})=\symbfit{x}+\symbfit{y},\quad\varphi(k\symbfit{\alpha})=k\symbfit{x},
+\]
+因此
+\[
+\begin{aligned}
+\varphi^{-1}(\symbfit{x}+\symbfit{y})&=\symbfit{\alpha}+\symbfit{\beta}=\varphi^{-1}(\symbfit{x})+\varphi^{-1}(\symbfit{y}),\\
+\varphi^{-1}(k\symbfit{x})&=k\symbfit{\alpha}=k\varphi^{-1}(\symbfit{x}).
+\end{aligned}
+\]
+这表明 \(\varphi^{-1}\) 是 \(U\to V\) 上的同构，故 \(U\cong V\)。
+
+\SourcePage{167}{151}
+(iii) 若 \(\varphi\) 是 \(V\to U\) 上的同构，\(\psi\) 是 \(U\to W\) 上的同构。令 \(\xi=\psi\varphi\)，即对任意的 \(\symbfit{\alpha}\in V\)，有
+\[\xi(\symbfit{\alpha})=\psi(\varphi(\symbfit{\alpha})),\]
+则 \(\xi\) 是 \(V\to W\) 上的一一对应，且
+\[
+\begin{aligned}
+\xi(\symbfit{\alpha}+\symbfit{\beta})&=\psi(\varphi(\symbfit{\alpha}+\symbfit{\beta}))=\psi(\varphi(\symbfit{\alpha})+\varphi(\symbfit{\beta}))\\
+&=\psi(\varphi(\symbfit{\alpha}))+\psi(\varphi(\symbfit{\beta}))\\
+&=\xi(\symbfit{\alpha})+\xi(\symbfit{\beta}),\\
+\xi(k\symbfit{\alpha})&=\psi(\varphi(k\symbfit{\alpha}))=\psi(k\varphi(\symbfit{\alpha}))\\
+&=k\psi(\varphi(\symbfit{\alpha}))=k\xi(\symbfit{\alpha}).
+\end{aligned}
+\]
+这就是说 \(\xi\) 是 \(V\to W\) 上的同构。
+
+(4) 设 \(V\) 与 \(U\) 是 \(\mathbb K\) 上的两个线性空间，\(V\cong U\)。设 \(\dim V=n\)，\(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是 \(V\) 的一组基，则 \(\{\varphi(\symbfit{e}_1),\allowbreak\varphi(\symbfit{e}_2),\ldots,\allowbreak\varphi(\symbfit{e}_n)\}\) 是 \(U\) 的一组线性无关的向量。又若 \(\symbfit{x}\in U\)，则由于 \(\varphi\) 是一一对应，因此存在 \(\symbfit{\alpha}\in V\)，使 \(\symbfit{x}=\varphi(\symbfit{\alpha})\)。设
+\[\symbfit{\alpha}=k_1\symbfit{e}_1+k_2\symbfit{e}_2+\cdots+k_n\symbfit{e}_n,\]
+则
+\[\symbfit{x}=\varphi(\symbfit{\alpha})=k_1\varphi(\symbfit{e}_1)+k_2\varphi(\symbfit{e}_2)+\cdots+k_n\varphi(\symbfit{e}_n).\]
+即 \(U\) 中任一向量可表示为 \(\varphi(\symbfit{e}_1),\allowbreak\varphi(\symbfit{e}_2),\ldots,\allowbreak\varphi(\symbfit{e}_n)\) 的线性组合，故 \(\{\varphi(\symbfit{e}_1),\allowbreak\varphi(\symbfit{e}_2),\ldots,\allowbreak\varphi(\symbfit{e}_n)\}\) 是 \(U\) 的一组基。因此 \(\dim U=n=\dim V\)。
+
+反之，若 \(\dim U=\dim V=n\)，则 \(U\) 与 \(V\) 皆同构于 \(n\) 维行向量空间 \(\mathbb K^n\)，由 (3) 可知 \(V\) 和 \(U\) 同构。\qedbook
+
+由同构的定义我们可以看出，两个同构的线性空间不仅元素之间有一个一一对应关系，而且这个对应保持了线性关系。因此，在一个线性空间中由线性关系获得的性质在与之同构的线性空间中也成立。又由上述定理知道，数域 \(\mathbb K\) 上的任一 \(n\) 维线性空间同构于 \(\mathbb K^n\)。\(\mathbb K^n\) 是 \(\mathbb K\) 上的行向量空间，它比较具体，容易捉摸，它是一般 \(n\) 维线性空间的“模型”。我们常常通过对 \(\mathbb K^n\) 的研究来探讨一般 \(n\) 维线性空间的性质。显然，上述讨论也适用于 \(n\) 维列向量空间，即 \(\mathbb K_n\) 也是一个合适的模型。我们可视讨论的方便采用合适的模型。在本书中，我们将比较多地采用列向量空间
+\SourcePage{168}{152}
+\(\mathbb K_n\)。如果 \(\symbfit{\alpha}=a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n\)，我们称列向量
+\[\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix}\]
+为向量 \(\symbfit{\alpha}\) 在基 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 下的坐标向量。
+
+既然同构保持了向量的线性关系，那么向量组的秩在同构关系下也应该保持，即我们有下面的推论。
+
+\BookEntry{推论 3.7.1}{cor:3.7.1}设 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是线性空间 \(V\) 的基，\(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 是 \(V\) 中的向量。它们在这组基下的坐标向量依次为 \(\widetilde{\symbfit{\alpha}}_1,\allowbreak\widetilde{\symbfit{\alpha}}_2,\ldots,\allowbreak\widetilde{\symbfit{\alpha}}_m\)，则向量组 \(\widetilde{\symbfit{\alpha}}_1,\allowbreak\widetilde{\symbfit{\alpha}}_2,\ldots,\allowbreak\widetilde{\symbfit{\alpha}}_m\) 和向量组 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 有相同的秩。
+
+\BookProof 同构映射将 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\}\) 的极大无关组映为 \(\{\widetilde{\symbfit{\alpha}}_1,\allowbreak\widetilde{\symbfit{\alpha}}_2,\ldots,\allowbreak\widetilde{\symbfit{\alpha}}_m\}\) 的极大无关组，所以这两组向量的秩相同。\qedbook
+
+这个推论可以将一般的线性空间中向量组的求秩问题归结为行向量组或列向量组的求秩问题，我们已经知道后者可以用矩阵来处理。特别，判断向量组是否线性相关也可以这样做。
+
+\BookEntry{例 3.7.1}{ex:3.7.1}设 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\allowbreak\symbfit{e}_3\}\) 是线性空间 \(V\) 的基，又
+\[
+\begin{cases}
+\symbfit{\alpha}_1=\symbfit{e}_1+2\symbfit{e}_2+3\symbfit{e}_3,\\
+\symbfit{\alpha}_2=2\symbfit{e}_1-\symbfit{e}_2-3\symbfit{e}_3,\\
+\symbfit{\alpha}_3=\symbfit{e}_1-3\symbfit{e}_2-6\symbfit{e}_3,
+\end{cases}
+\]
+求向量组 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\allowbreak\symbfit{\alpha}_3\}\) 的秩并判断它们是否线性相关。
+
+\BookSolution 因为矩阵
+\[\begin{pmatrix}1&2&3\\2&-1&-3\\1&-3&-6\end{pmatrix}\]
+的秩等于 \(2\)，所以向量组 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\allowbreak\symbfit{\alpha}_3\}\) 的秩等于 \(2\)。这 \(3\) 个向量线性相关。
+
+\SourcePage{169}{153}
+\ExerciseHeading{3.7}
+\begin{enumerate}
+\item 求向量 \(\symbfit{\alpha}=(a_1,a_2,\ldots,a_n)\) 在基
+\[\{\symbfit{\beta}_1=(1,1,\ldots,1,1),\allowbreak\symbfit{\beta}_2=(1,1,\ldots,1,0),\ldots,\allowbreak\symbfit{\beta}_n=(1,0,\ldots,0,0)\}\]
+下的坐标。
+\item 设 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是线性空间 \(V\) 的一组基，问：\(\{\symbfit{e}_1,\allowbreak\symbfit{e}_1+\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_1+\symbfit{e}_2+\cdots+\symbfit{e}_n\}\) 是否也是 \(V\) 的基？
+\item 已知向量组 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_s\}\)（\(s>1\)）是线性空间 \(V\) 的一组基。设 \(\symbfit{\beta}_1=\symbfit{\alpha}_1+\symbfit{\alpha}_2\)，\(\symbfit{\beta}_2=\symbfit{\alpha}_2+\symbfit{\alpha}_3\)，\(\ldots\)，\(\symbfit{\beta}_s=\symbfit{\alpha}_s+\symbfit{\alpha}_1\)。讨论向量 \(\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_s\) 的线性相关性。
+\item 设 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\allowbreak\symbfit{e}_3,\allowbreak\symbfit{e}_4\}\) 是线性空间 \(V\) 的一组基，已知
+\[
+\begin{cases}
+\symbfit{\alpha}_1=\symbfit{e}_1+\symbfit{e}_2+\symbfit{e}_3+3\symbfit{e}_4,\\
+\symbfit{\alpha}_2=-\symbfit{e}_1-3\symbfit{e}_2+5\symbfit{e}_3+\symbfit{e}_4,\\
+\symbfit{\alpha}_3=3\symbfit{e}_1+2\symbfit{e}_2-\symbfit{e}_3+4\symbfit{e}_4,\\
+\symbfit{\alpha}_4=-2\symbfit{e}_1-6\symbfit{e}_2+10\symbfit{e}_3+2\symbfit{e}_4,
+\end{cases}
+\]
+求 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\allowbreak\symbfit{\alpha}_3,\allowbreak\symbfit{\alpha}_4\) 的一个极大无关组。
+\item 设 \(a_i\)（\(i=1,2,\ldots,n\)）是 \(n\) 个不同的数，\(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是线性空间 \(V\) 的一组基，已知
+\[
+\begin{cases}
+\symbfit{\alpha}_1=\symbfit{e}_1+a_1\symbfit{e}_2+\cdots+a_1^{n-1}\symbfit{e}_n,\\
+\symbfit{\alpha}_2=\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_2^{n-1}\symbfit{e}_n,\\
+\hphantom{\symbfit{\alpha}_2=}\cdots\cdots\cdots\\
+\symbfit{\alpha}_n=\symbfit{e}_1+a_n\symbfit{e}_2+\cdots+a_n^{n-1}\symbfit{e}_n,
+\end{cases}
+\]
+求证：\(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\}\) 也是 \(V\) 的一组基。
+\end{enumerate}

@@ -1,0 +1,383 @@
+% 原 PDF 523，原印 513。自 §9.5 标题起。
+\section{保积同构、正交变换和正交矩阵}
+设 $\varphi\colon V\to U$ 是内积空间之间的线性同构，若 $\varphi$ 保持内积，则称为保积同构。若两个线性空间之间存在线性同构，则它们具有相同的线性结构，从而在考虑线性问题时可将它们等同起来。同理，若两个内积空间之间存在保积同构，则它们具有相同的内积结构，从而在考虑内积问题时也可将它们等同起来，这也是研究保积同构的意义所在。本节将从 4 个方面研究保积同构的性质及其应用。
+
+\ItemHeading{1. 保积同构和几何问题代数化}
+在欧氏空间（酉空间）$V$ 中取定一组标准正交基，容易验证将任一向量映射为它在这组基下的坐标向量的线性同构 $\varphi\colon V\to\mathbb R^n$（$\varphi\colon V\to\mathbb C^n$）实际上也是一个保积同构。因此我们可以把抽象的欧氏空间（酉空间）$V$ 上的问题转化为具体的取标准内积的列向量空间 $\mathbb R^n$（$\mathbb C^n$）上的问题来解决，这就是内积空间版本的“几何问题代数化”技巧（线性空间的版本请参考 \S~3.4）。我们先来看这一技巧的两个应用。
+
+\BookEntry{例 9.32}{ex:9.32}
+设 $V$ 是 $n$ 维欧氏空间，$\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n$，$\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_n\in V$。证明：若存在非零向量 $\symbfit{\alpha}\in V$，使得 $\sum_{i=1}^n(\symbfit{\alpha},\symbfit{\alpha}_i)\symbfit{\beta}_i=\symbf{0}$，则必存在非零向量 $\symbfit{\beta}\in V$，使得 $\sum_{i=1}^n(\symbfit{\beta},\symbfit{\beta}_i)\symbfit{\alpha}_i=\symbf{0}$。
+
+证明\quad 取 $V$ 的一组标准正交基 $\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n$，设 $\symbfit{\alpha},\symbfit{\beta}$ 的坐标向量分别为 $\symbfit{x},\symbfit{y}$；
+% 原 PDF 524，原印 514。
+$\symbfit{\alpha}_i$ 的坐标向量为 $\symbfit{x}_i\ (1\le i\le n)$；$\symbfit{\beta}_i$ 的坐标向量为 $\symbfit{y}_i\ (1\le i\le n)$；$n$ 阶实矩阵 $\symbfit{A}=(\symbfit{x}_1,\symbfit{x}_2,\dots,\symbfit{x}_n)$，$\symbfit{B}=(\symbfit{y}_1,\symbfit{y}_2,\dots,\symbfit{y}_n)$，则由抽象向量映射到坐标向量的保积同构 $\varphi\colon V\to\mathbb R^n$，可把本题化为如下矩阵问题：若存在非零列向量 $\symbfit{x}$，使得
+\begin{equation}\label{eq:9.8}
+\sum_{i=1}^n(\symbfit{x}'\symbfit{x}_i)\symbfit{y}_i=\symbfit{B}\symbfit{A}'\symbfit{x}=\symbf{0},
+\end{equation}
+则必存在非零列向量 $\symbfit{y}$，使得
+\begin{equation}\label{eq:9.9}
+\sum_{i=1}^n(\symbfit{y}'\symbfit{y}_i)\symbfit{x}_i=\symbfit{A}\symbfit{B}'\symbfit{y}=\symbf{0}.
+\end{equation}
+事实上，由齐次线性方程组 (9.8) 有非零解可得 $\mathrm r(\symbfit{B}\symbfit{A}')<n$，注意到 $\symbfit{A}\symbfit{B}'=(\symbfit{B}\symbfit{A}')'$，故 $\mathrm r(\symbfit{A}\symbfit{B}')<n$，于是齐次线性方程组 (9.9) 也有非零解，结论得证。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.33}{ex:9.33}
+设 $V$ 是 $n$ 维欧氏空间，$\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m\}$ 是一组向量，$\symbfit{G}=\allowbreak \symbfit{G}(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m)$ 是其 Gram 矩阵，求证：$\mathrm r(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m)=\allowbreak \mathrm r(\symbfit{G})$。
+
+证明\quad 取 $V$ 的一组标准正交基 $\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n$，设 $\symbfit{\alpha}_i$ 的坐标向量为 $\symbfit{x}_i\ (1\le i\le m)$，$\symbfit{A}=(\symbfit{x}_1,\symbfit{x}_2,\dots,\symbfit{x}_m)$ 为 $n\times m$ 实矩阵，则由抽象向量映射到坐标向量的保积同构 $\varphi\colon V\to\mathbb R^n$ 可知 $\symbfit{G}=\symbfit{A}'\symbfit{A}$，于是只要证明 $\mathrm r(\symbfit{A})=\mathrm r(\symbfit{A}'\symbfit{A})$ 成立即可，而这由\hyperref[ex:3.76]{例 3.76} 即得。 $\mdlgwhtsquare$
+
+\ItemHeading{2. 保积同构的判定及其应用}
+下面是保积同构的几个例子。
+
+\BookEntry{例 9.34}{ex:9.34}
+试构造下列内积空间之间的保积同构：
+\begin{enumerate}[label=(\arabic*)]
+\item $M_n(\mathbb R)$（取 Frobenius 内积）与 $\mathbb R^{n^2}$（取标准内积）；
+\item $M_n(\mathbb C)$（取 Frobenius 内积）与 $\mathbb C^{n^2}$（取标准内积）；
+\item $V=\mathbb R[x]$（取 $[0,1]$ 区间的积分内积）与 $U=\mathbb R[x]$（取\hyperref[ex:9.1]{例 9.1} (6) 中的内积）。
+\end{enumerate}
+解\quad (1) 取 $M_n(\mathbb R)$ 中基础矩阵 $\{\symbfit{E}_{ij}\}$ 构成的标准正交基，则将任一 $\symbfit{A}=(a_{ij})$ 映射为在上述基下的坐标向量 $(a_{11},a_{12},\dots,a_{1n},\dots,a_{n1},a_{n2},\dots,a_{nn})'$ 的线性映射 $\psi\colon M_n(\mathbb R)\to\mathbb R^{n^2}$ 是线性同构。对任意的 $\symbfit{B}=(b_{ij})\in M_n(\mathbb R)$，有
+\[
+(\psi(\symbfit{A}),\psi(\symbfit{B}))=\sum_{i,j=1}^n a_{ij}b_{ij}=(\symbfit{A},\symbfit{B}),
+\]
+故 $\psi\colon M_n(\mathbb R)\to\mathbb R^{n^2}$ 是保积同构。
+
+(2) 同理可证复矩阵的情形。
+
+% 原 PDF 525，原印 515。
+(3) 设线性无关向量组 $\{1,x,\dots,x^n\}$ 在 $[0,1]$ 区间的积分内积下的 Gram 矩阵为 $\symbfit{A}=(a_{ij})$，其中 $a_{ij}=\frac1{i+j-1}\ (1\le i,j\le n+1)$。由\hyperref[ex:9.5]{例 9.5} 可知，$\symbfit{A}$ 是正定阵，取其 Cholesky 分解 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，其中 $\symbfit{C}=(c_{ij})$ 是主对角元全大于零的上三角矩阵。我们先构造一个线性同构 $\psi\colon V\to U$，对任意的 $f(x)=a_0+a_1x+\cdots+a_nx^n$，定义
+\[
+\psi(f(x))=a_0c_{11}+a_1(c_{12}+c_{22}x)+\cdots+a_n(c_{1,n+1}+c_{2,n+1}x+\cdots+c_{n+1,n+1}x^n),
+\]
+即
+\[
+(\psi(1),\psi(x),\dots,\psi(x^n))=(1,x,\dots,x^n)\symbfit{C}.
+\]
+容易证明 $\symbfit{A}$ 的第 $r$ 个顺序主子阵的 Cholesky 分解恰由 $\symbfit{C}$ 的第 $r$ 个顺序主子阵决定（这仍然是一个上三角矩阵）。若取线性无关向量组 $\{1,x,\dots,x^m\}$，则按照上述方法定义出来的 $\psi(1),\psi(x),\dots,\psi(x^m)$ 与已定义的 $\psi(1),\psi(x),\dots,\psi(x^n)$ 的前面部分总是相同的。因此 $\psi$ 的定义不依赖于 $n$ 的选取，并且容易验证 $\psi$ 是 $V\to U$ 的线性映射。再由 $\symbfit{C}$ 的非异性容易证明 $\psi\colon V\to U$ 是线性同构。任取 $f(x),g(x)\in V$，若设某些系数为零，则可将它们都写成统一的形式：$f(x)=a_0+a_1x+\cdots+a_nx^n$，$g(x)=b_0+b_1x+\cdots+b_nx^n$。记 $\symbfit{\alpha}=(a_0,a_1,\dots,a_n)'$，$\symbfit{\beta}=(b_0,b_1,\dots,b_n)'$，则由内积的定义可得
+\[
+(\psi(f(x)),\psi(g(x)))=(\symbfit{C}\symbfit{\alpha})'(\symbfit{C}\symbfit{\beta})=\symbfit{\alpha}'(\symbfit{C}'\symbfit{C})\symbfit{\beta}=\symbfit{\alpha}'\symbfit{A}\symbfit{\beta}=(f(x),g(x)),
+\]
+因此 $\psi\colon V\to U$ 是保积同构。 $\mdlgwhtsquare$
+
+注\quad 通过例 9.34 (3) 可以把\hyperref[ex:9.31]{例 9.31} (2) 中的线性算子 $\varphi$ 从 $U$ 拉回到 $V$ 上，即有 $V$ 上的线性算子 $\psi^{-1}\varphi\psi$，它在 $[0,1]$ 区间的积分内积下不存在伴随算子。
+
+两个维数相同的欧氏空间（酉空间）之间的线性映射 $\varphi\colon V\to U$ 是保积同构当且仅当 $\varphi$ 保持内积或保持范数，当且仅当 $\varphi$ 把 $V$ 的某一组（任一组）标准正交基映为 $U$ 的一组标准正交基。我们已经知道一组基的 Gram 矩阵完全决定了内积结构，因此也有如下保积同构的判定准则。
+
+\BookEntry{例 9.35}{ex:9.35}
+设 $V,U$ 都是 $n$ 维欧氏空间，$\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 和 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 分别是 $V$ 和 $U$ 的一组基（不一定是标准正交基），线性映射 $\varphi\colon V\to U$ 满足 $\varphi(\symbfit{e}_i)=\symbfit{f}_i\ (1\le i\le n)$。求证：$\varphi$ 是保积同构的充要条件是这两组基的 Gram 矩阵相等，即
+\[
+\symbfit{G}(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n)=\symbfit{G}(\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n).
+\]
+证明\quad $\varphi$ 把 $V$ 的一组基映为 $U$ 的一组基保证了 $\varphi$ 是线性同构。若 $\varphi$ 保持内积，则 $(\symbfit{e}_i,\symbfit{e}_j)=(\varphi(\symbfit{e}_i),\varphi(\symbfit{e}_j))=(\symbfit{f}_i,\symbfit{f}_j)$，从而它们的 Gram 矩阵相同。反之，若它们的 Gram 矩阵相同，任取 $\symbfit{\alpha},\symbfit{\beta}\in V$，设它们在基 $\{\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n\}$ 下的坐标向量分别为 $\symbfit{x},\symbfit{y}$，则 $\varphi(\symbfit{\alpha}),\varphi(\symbfit{\beta})$ 在基 $\{\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n\}$ 下的坐标向量也分别为 $\symbfit{x},\symbfit{y}$，于是
+\[
+(\varphi(\symbfit{\alpha}),\varphi(\symbfit{\beta}))=\symbfit{x}'\symbfit{G}(\symbfit{f}_1,\symbfit{f}_2,\dots,\symbfit{f}_n)\symbfit{y}=\symbfit{x}'\symbfit{G}(\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n)\symbfit{y}=(\symbfit{\alpha},\symbfit{\beta}),
+\]
+% 原 PDF 526，原印 516。
+故 $\varphi\colon V\to U$ 是保积同构。 $\mdlgwhtsquare$
+
+接下来我们考虑例 9.35 关于向量组的推广。我们已经知道向量组 Gram 矩阵的许多性质，而\hyperref[ex:9.36]{下面的例题}告诉我们，向量组的 Gram 矩阵不仅决定了向量之间的内积关系，也决定了向量之间的线性关系。
+
+\BookEntry{例 9.36}{ex:9.36}
+设 $V$ 是 $n$ 维欧氏空间，$\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m\}$ 是一组向量，$\symbfit{G}=\allowbreak \symbfit{G}(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m)$ 是其 Gram 矩阵。
+\begin{enumerate}[label=(\arabic*)]
+\item 求证：$\{\symbfit{\alpha}_{i_1},\symbfit{\alpha}_{i_2},\dots,\symbfit{\alpha}_{i_r}\}$ 是极大无关组的充要条件是 $\symbfit{G}$ 的第 $i_1,i_2,\dots,i_r$ 行和列构成的主子式非零，且对任意的 $i\ne i_1,i_2,\dots,i_r$，$\symbfit{G}$ 的第 $i_1,i_2,\dots,i_r,i$ 行和列构成的主子式等于零。
+\item $R=\{(c_1,c_2,\dots,c_m)'\in\mathbb R^m\mid c_1\symbfit{\alpha}_1+c_2\symbfit{\alpha}_2+\cdots+c_m\symbfit{\alpha}_m=\symbf{0}\}$ 称为向量组 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m\}$ 的线性关系集合，容易验证它是 $\mathbb R^m$ 的线性子空间。求证：$R$ 是线性方程组 $\symbfit{G}\symbfit{x}=\symbf{0}$ 的解空间。
+\item 设 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m\}$ 线性无关，$\{\symbfit{\gamma}_1,\symbfit{\gamma}_2,\dots,\symbfit{\gamma}_m\}$ 是由 Gram-Schmidt 方法得到的标准正交向量组。设上述两组向量之间的线性关系由可逆矩阵 $\symbfit{P}$ 定义，即 $(\symbfit{\gamma}_1,\symbfit{\gamma}_2,\dots,\symbfit{\gamma}_m)=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m)\symbfit{P}$，求证：$\symbfit{P}$ 由 $\symbfit{G}$ 唯一确定。
+\end{enumerate}
+{\widowpenalty=10000 证明\quad (1) $\{\symbfit{\alpha}_{i_1},\symbfit{\alpha}_{i_2},\dots,\symbfit{\alpha}_{i_r}\}$ 是极大无关组当且仅当 $\{\symbfit{\alpha}_{i_1},\symbfit{\alpha}_{i_2},\dots,\symbfit{\alpha}_{i_r}\}$ 线性无关，且对任意的 $i\ne i_1,i_2,\dots,i_r$，$\{\symbfit{\alpha}_{i_1},\symbfit{\alpha}_{i_2},\dots,\symbfit{\alpha}_{i_r},\symbfit{\alpha}_i\}$ 线性相关，故由\hyperref[ex:9.5]{例 9.5} (2) 即知结论成立。\par}
+
+(2) 由内积的正定性可知，$\symbfit{\beta}=\allowbreak (c_1,\allowbreak c_2,\allowbreak \dots,\allowbreak c_m)'\in R$ 当且仅当
+\[
+\Bigl(\sum_{i=1}^m c_i\symbfit{\alpha}_i,\sum_{i=1}^m c_i\symbfit{\alpha}_i\Bigr)=0,
+\]
+即 $\symbfit{\beta}'\symbfit{G}\symbfit{\beta}=0$，再由\hyperref[ex:8.71]{例 8.71} 可知，这也当且仅当 $\symbfit{G}\symbfit{\beta}=\allowbreak \symbf{0}$，即 $\symbfit{\beta}=\allowbreak (c_1,\allowbreak c_2,\allowbreak \dots,\allowbreak c_m)'$ 是线性方程组 $\symbfit{G}\symbfit{x}=\allowbreak \symbf{0}$ 的解。
+
+(3) 由\hyperref[ex:9.14]{例 9.14} 的证明过程可得
+\[
+\symbfit{I}_m=\symbfit{G}(\symbfit{\gamma}_1,\symbfit{\gamma}_2,\dots,\symbfit{\gamma}_m)=\symbfit{P}'\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m)\symbfit{P}=\symbfit{P}'\symbfit{G}\symbfit{P},
+\]
+从而 $\symbfit{G}=(\symbfit{P}^{-1})'\symbfit{P}^{-1}$ 为 Cholesky 分解。由 Cholesky 分解的唯一性可知，$\symbfit{P}$ 由 $\symbfit{G}$ 唯一确定。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.37}{ex:9.37}
+设 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_3,\symbfit{\alpha}_4\}$ 是欧氏空间 $V$ 中的向量，其 Gram 矩阵为 $\symbfit{G}=\symbfit{A}'\symbfit{A}$，其中
+\[
+\symbfit{A}=\begin{pmatrix}
+1&4&5&3\\
+1&1&-1&3\\
+1&7&11&9\\
+1&0&-3&1
+\end{pmatrix}.
+\]
+% 原 PDF 527，原印 517。
+\WhiteErrataSource{527}%
+试求 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_3,\symbfit{\alpha}_4\}$ 的一组极大无关组，以及由这一极大无关组通过 Gram-Schmidt 方法得到的标准正交向量组。
+
+解\quad 设 $\symbfit{A}=(\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_3,\symbfit{u}_4)$ 为列分块，利用初等行变换容易验证 $\{\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_4\}$ 是 $\symbfit{A}$ 的列向量的极大无关组，再利用 Cauchy-Binet 公式可得 $\symbfit{G}\begin{pmatrix}1&2&4\\1&2&4\end{pmatrix}>0$，但 $|\symbfit{G}|=|\symbfit{A}|^2=0$，故由\hyperref[ex:9.36]{例 9.36} (1) 可知 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4\}$ 是一组极大无关组，其 Gram 矩阵为
+\[
+\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4)=
+\begin{pmatrix}1&1&1&1\\4&1&7&0\\3&3&9&1\end{pmatrix}
+\begin{pmatrix}1&4&3\\1&1&3\\1&7&9\\1&0&1\end{pmatrix}
+=\begin{pmatrix}4&12&16\\12&66&78\\16&78&100\end{pmatrix}.
+\]
+经计算可得 $\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4)$ 的 Cholesky 分解为
+\[
+\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4)=
+\begin{pmatrix}4&12&16\\12&66&78\\16&78&100\end{pmatrix}
+=\begin{pmatrix}2&0&0\\6&\sqrt{30}&0\\8&\sqrt{30}&\sqrt6\end{pmatrix}
+\begin{pmatrix}2&6&8\\0&\sqrt{30}&\sqrt{30}\\0&0&\sqrt6\end{pmatrix},
+\]
+故由\hyperref[ex:9.36]{例 9.36} (3) 可知，经 Gram-Schmidt 正交化方法从 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4\}$ 得到的正交标准向量组 $\{\symbfit{\gamma}_1,\symbfit{\gamma}_2,\symbfit{\gamma}_4\}$ 之间的线性关系为
+\[
+\begin{gathered}
+(\symbfit{\gamma}_1,\symbfit{\gamma}_2,\symbfit{\gamma}_4)=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4)\symbfit{P},\\
+\symbfit{P}=\begin{pmatrix}
+2&6&8\\0&\sqrt{30}&\sqrt{30}\\0&0&\sqrt6
+\end{pmatrix}^{-1}
+=\begin{pmatrix}
+\dfrac12&-\dfrac3{\sqrt{30}}&-\dfrac1{\sqrt6}\\[3pt]
+0&\dfrac1{\sqrt{30}}&-\dfrac1{\sqrt6}\\[3pt]
+0&0&\dfrac1{\sqrt6}
+\end{pmatrix}.\quad\mdlgwhtsquare
+\end{gathered}
+\]
+
+\BookEntry{例 9.38}{ex:9.38}
+设 $V,U$ 都是 $n$ 维欧氏空间，$\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m\}$ 和 $\{\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_m\}$ 分别是 $V$ 和 $U$ 中的向量组。证明：存在保积同构 $\varphi\colon V\to U$，使得
+\[
+\varphi(\symbfit{\alpha}_i)=\symbfit{\beta}_i\ (1\le i\le m)
+\]
+成立的充要条件是这两组向量的 Gram 矩阵相等。
+
+证明\quad 必要性类似于\hyperref[ex:9.35]{例 9.35} 的必要性的证明，下证充分性。设向量组 $\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m\}$ 和 $\{\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_m\}$ 有相同的 Gram 矩阵，$V_1=L(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m)$，$U_1=L(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_m)$。设 $\{\symbfit{\alpha}_{i_1},\allowbreak \symbfit{\alpha}_{i_2},\allowbreak \dots,\allowbreak \symbfit{\alpha}_{i_r}\}$ 是向量组 $\{\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_m\}$ 的极大无关组，若设 $c_1\symbfit{\beta}_{i_1}+c_2\symbfit{\beta}_{i_2}+\cdots+c_r\symbfit{\beta}_{i_r}=\allowbreak \symbf{0}$，则由\hyperref[ex:9.36]{例 9.36} (2) 可得 $c_1\symbfit{\alpha}_{i_1}+c_2\symbfit{\alpha}_{i_2}+\cdots+
+% 原 PDF 528，原印 518。
+c_r\symbfit{\alpha}_{i_r}=\symbf{0}$，从而 $c_1=c_2=\cdots=c_r=0$，即 $\symbfit{\beta}_{i_1},\symbfit{\beta}_{i_2},\dots,\symbfit{\beta}_{i_r}$ 线性无关；又对任意的 $i\ne i_1,i_2,\dots,i_r$，若设 $\symbfit{\alpha}_i=a_1\symbfit{\alpha}_{i_1}+a_2\symbfit{\alpha}_{i_2}+\cdots+a_r\symbfit{\alpha}_{i_r}$，则由\hyperref[ex:9.36]{例 9.36} (2) 可得 $\symbfit{\beta}_i=a_1\symbfit{\beta}_{i_1}+a_2\symbfit{\beta}_{i_2}+\cdots+a_r\symbfit{\beta}_{i_r}$，于是 $\{\symbfit{\beta}_{i_1},\symbfit{\beta}_{i_2},\dots,\symbfit{\beta}_{i_r}\}$ 也是向量组 $\{\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_m\}$ 的极大无关组，从而 $\{\symbfit{\alpha}_{i_1},\symbfit{\alpha}_{i_2},\dots,\symbfit{\alpha}_{i_r}\}$ 和 $\{\symbfit{\beta}_{i_1},\symbfit{\beta}_{i_2},\dots,\symbfit{\beta}_{i_r}\}$ 分别是 $V_1,U_1$ 的一组基。定义线性映射 $\varphi_1\colon V_1\to U_1$ 为 $\varphi_1(\symbfit{\alpha}_{i_k})=\symbfit{\beta}_{i_k}\ (1\le k\le r)$，则由\hyperref[ex:9.35]{例 9.35} 的充分性可知，$\varphi_1\colon V_1\to U_1$ 是保积同构。对任意的 $i\ne i_1,i_2,\dots,i_r$，
+\[
+\varphi_1(\symbfit{\alpha}_i)=\varphi_1\Bigl(\sum_{k=1}^r a_k\symbfit{\alpha}_{i_k}\Bigr)
+=\sum_{k=1}^r a_k\varphi_1(\symbfit{\alpha}_{i_k})=\sum_{k=1}^r a_k\symbfit{\beta}_{i_k}=\symbfit{\beta}_i,
+\]
+从而 $\varphi_1(\symbfit{\alpha}_i)=\symbfit{\beta}_i\ (1\le i\le m)$。注意到 $V=V_1\perp V_1^\perp$，$U=U_1\perp U_1^\perp$，故可取 $V_1^\perp$ 的一组标准正交基 $\symbfit{\gamma}_{r+1},\dots,\symbfit{\gamma}_n$，$U_1^\perp$ 的一组标准正交基 $\symbfit{\delta}_{r+1},\dots,\symbfit{\delta}_n$，定义线性映射 $\varphi_2\colon V_1^\perp\to U_1^\perp$ 为 $\varphi_2(\symbfit{\gamma}_j)=\symbfit{\delta}_j\ (r+1\le j\le n)$，则 $\varphi_2\colon V_1^\perp\to U_1^\perp$ 也是保积同构。下面定义线性映射 $\varphi\colon V\to U$，对任一 $\symbfit{v}=\symbfit{\alpha}+\symbfit{\gamma}\in V$，其中 $\symbfit{\alpha}\in V_1$，$\symbfit{\gamma}\in V_1^\perp$，定义 $\varphi(\symbfit{v})=\varphi_1(\symbfit{\alpha})+\varphi_2(\symbfit{\gamma})$，容易验证 $\varphi\colon V\to U$ 是线性同构。我们还有
+\[
+\begin{aligned}
+(\varphi(\symbfit{v}),\varphi(\symbfit{v}))&=(\varphi_1(\symbfit{\alpha})+\varphi_2(\symbfit{\gamma}),\varphi_1(\symbfit{\alpha})+\varphi_2(\symbfit{\gamma}))\\
+&=(\varphi_1(\symbfit{\alpha}),\varphi_1(\symbfit{\alpha}))+(\varphi_2(\symbfit{\gamma}),\varphi_2(\symbfit{\gamma}))\\
+&=(\symbfit{\alpha},\symbfit{\alpha})+(\symbfit{\gamma},\symbfit{\gamma})=(\symbfit{\alpha}+\symbfit{\gamma},\symbfit{\alpha}+\symbfit{\gamma})=(\symbfit{v},\symbfit{v}),
+\end{aligned}
+\]
+故 $\varphi\colon V\to U$ 保持范数，从而是满足题目条件的保积同构。 $\mdlgwhtsquare$
+
+注\quad 若设 $\{\symbfit{\alpha}_{i_1},\symbfit{\alpha}_{i_2},\dots,\symbfit{\alpha}_{i_r}\}$ 是向量组 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_m\}$ 的极大无关组，则由\hyperref[ex:9.36]{例 9.36} (1) 可以直接得到 $\{\symbfit{\beta}_{i_1},\symbfit{\beta}_{i_2},\dots,\symbfit{\beta}_{i_r}\}$ 也是向量组 $\{\symbfit{\beta}_1,\symbfit{\beta}_2,\dots,\symbfit{\beta}_m\}$ 的极大无关组。
+
+例 9.38 具有十分明显的几何意义，并且它的证明是构造性的，从而可用来构造满足某些条件的保积同构。\hyperref[ex:9.37-method2]{例 9.37} 的解法 2 和\hyperref[ex:9.39]{例 9.39} 是两个应用。
+
+\leavevmode\phantomsection\label{ex:9.37-method2}例 9.37 的解法 2\quad 设 $\symbfit{A}=(\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_3,\symbfit{u}_4)$ 为列分块，容易验证 $\{\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_4\}$ 是 $\symbfit{A}$ 的列向量的极大无关组。设 $U=L(\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_3,\symbfit{u}_4)$，则 $U$ 是 $\mathbb R^4$（取标准内积）的三维子空间，并且 $\symbfit{A}'\symbfit{A}$ 就是列向量组 $\{\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_3,\symbfit{u}_4\}$ 的 Gram 矩阵。由假设 $\symbfit{G}(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_3,\symbfit{\alpha}_4)=\symbfit{G}(\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_3,\symbfit{u}_4)$，故由\hyperref[ex:9.38]{例 9.38} 可知，存在一个从 $V$ 的三维子空间 $W$ 到 $U$ 上的保积同构 $\varphi$，使得 $\varphi(\symbfit{\alpha}_i)=\symbfit{u}_i\ (1\le i\le4)$。由于保积同构保持极大无关组的下指标，并且保持对应向量在 Gram-Schmidt 正交化和标准化过程中出现的所有系数（参考\hyperref[ex:9.36]{例 9.36} (3)），故 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4\}$ 就是向量组 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_3,\symbfit{\alpha}_4\}$ 的极大无关组，并且求 $\{\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4\}$ 与 Gram-Schmidt 正交化方法得到的标准正交向量组 $\{\symbfit{\gamma}_1,\symbfit{\gamma}_2,\symbfit{\gamma}_4\}$ 之间的线性关系等价于求 $\{\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_4\}$ 与 Gram-Schmidt 正交化方法得%
+% 原 PDF 529，原印 519。
+到的标准正交向量组 $\{\symbfit{w}_1,\symbfit{w}_2,\symbfit{w}_4\}$ 之间的线性关系。经计算可得
+\[
+(\symbfit{w}_1,\symbfit{w}_2,\symbfit{w}_4)=(\symbfit{u}_1,\symbfit{u}_2,\symbfit{u}_4)\symbfit{P},\quad
+\symbfit{P}=\begin{pmatrix}
+\dfrac12&-\dfrac3{\sqrt{30}}&-\dfrac1{\sqrt6}\\[3pt]
+0&\dfrac1{\sqrt{30}}&-\dfrac1{\sqrt6}\\[3pt]
+0&0&\dfrac1{\sqrt6}
+\end{pmatrix},
+\]
+因此 $(\symbfit{\gamma}_1,\symbfit{\gamma}_2,\symbfit{\gamma}_4)=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\symbfit{\alpha}_4)\symbfit{P}$。 $\mdlgwhtsquare$
+
+\ItemHeading{3. 正交变换与镜像变换}
+实（复）内积空间 $V$ 上的保积自同构称为正交变换（酉变换），这是内积空间理论中一个重要的研究对象。前面关于保积同构的判定准则都适用于正交变换（酉变换），此外利用伴随算子，我们还有如下判定准则：线性变换 $\varphi$ 是正交变换（酉变换）当且仅当 $\varphi^*=\varphi^{-1}$，当且仅当 $\varphi$ 在 $V$ 的某一组（任一组）标准正交基下的表示矩阵为正交矩阵（酉矩阵）。
+
+\BookEntry{例 9.39}{ex:9.39}
+设 $\symbfit{A},\symbfit{B}$ 是 $m\times n$ 实矩阵，求证：$\symbfit{A}'\symbfit{A}=\symbfit{B}'\symbfit{B}$ 的充要条件是存在 $m$ 阶正交矩阵 $\symbfit{Q}$，使得 $\symbfit{A}=\symbfit{Q}\symbfit{B}$。
+
+证明\quad 充分性显然成立，下证必要性。取 $V=\allowbreak \mathbb R^m$ 上的标准内积，设 $\symbfit{A}=\allowbreak (\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)$，$\symbfit{B}=\allowbreak (\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_n)$ 为列分块，则由 $\symbfit{A}'\symbfit{A}=\allowbreak \symbfit{B}'\symbfit{B}$ 可得 $\symbfit{G}(\symbfit{\alpha}_1,\allowbreak \symbfit{\alpha}_2,\allowbreak \dots,\allowbreak \symbfit{\alpha}_n)=\allowbreak \symbfit{G}(\symbfit{\beta}_1,\allowbreak \symbfit{\beta}_2,\allowbreak \dots,\allowbreak \symbfit{\beta}_n)$，再由\hyperref[ex:9.38]{例 9.38} 可知，存在 $V$ 上的正交变换 $\varphi$，使得 $\varphi(\symbfit{\beta}_i)=\allowbreak \symbfit{\alpha}_i\ (1\le i\le n)$。设 $\varphi$ 在 $V$ 的标准单位列向量构成的标准正交基下的表示矩阵为 $\symbfit{Q}$，则 $\symbfit{Q}$ 为正交矩阵且 $\symbfit{Q}\symbfit{\beta}_i=\allowbreak \symbfit{\alpha}_i\ (1\le i\le n)$，因此
+\[
+\symbfit{Q}\symbfit{B}=(\symbfit{Q}\symbfit{\beta}_1,\symbfit{Q}\symbfit{\beta}_2,\dots,\symbfit{Q}\symbfit{\beta}_n)=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)=\symbfit{A}.\quad\mdlgwhtsquare
+\]
+
+镜像变换是一种正交变换，它特别简单，容易研究，而一般的正交变换都可以表示为镜像变换之积，这就使它在正交变换中显得特别重要。\hyperref[ex:9.40]{例 9.40} 介绍了镜像变换的定义；\hyperref[ex:9.41]{例 9.41} 介绍了镜像矩阵的定义以及和镜像变换的基本关系；\hyperref[ex:9.42]{例 9.42} 是常用的构造镜像变换的方法；\hyperref[ex:9.43]{例 9.43} 是一个著名的结论，称为 Cartan-Dieudonné 定理，它把正交变换（正交矩阵）表示为若干个镜像变换（镜像矩阵）之积。证明采用数学归纳法，这也是处理这类问题的常用方法。
+
+\BookEntry{例 9.40}{ex:9.40}
+(1) 设 $\symbfit{v}$ 是 $n$ 维欧氏空间 $V$ 中长度为 1 的向量，定义线性变换：
+\[
+\varphi(\symbfit{x})=\symbfit{x}-2(\symbfit{v},\symbfit{x})\symbfit{v},
+\]
+% 原 PDF 530，原印 520。
+证明：$\varphi$ 是正交变换且 $\det\varphi=-1$；
+
+(2) 设 $\psi$ 是 $n$ 维欧氏空间 $V$ 中的正交变换，1 是 $\psi$ 的特征值且几何重数等于 $n-1$，证明：必存在 $V$ 中长度为 1 的向量 $\symbfit{v}$，使得
+\[
+\psi(\symbfit{x})=\symbfit{x}-2(\symbfit{v},\symbfit{x})\symbfit{v}.
+\]
+
+证明\quad (1) 取 $\symbfit{e}_1=\symbfit{v}$，并将它扩张为 $V$ 的一组标准正交基 $\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n$，则 $\varphi(\symbfit{e}_1)=-\symbfit{e}_1$，$\varphi(\symbfit{e}_i)=\symbfit{e}_i\ (i>1)$，于是 $\varphi$ 在这组标准正交基下的表示矩阵为 $\operatorname{diag}\{-1,1,\dots,1\}$。这是一个正交矩阵，因此 $\varphi$ 是正交变换且行列式值为 $-1$。
+
+(2) 设 $\psi$ 的属于特征值 1 的特征子空间为 $V_1$，由假设 $\dim V_1=n-1$，取 $V_1$ 的一组标准正交基 $\symbfit{e}_2,\dots,\symbfit{e}_n$，则 $\psi(\symbfit{e}_i)=\symbfit{e}_i\ (2\le i\le n)$。设 $V_1^\perp=L(\symbfit{e}_1)$，其中 $\symbfit{e}_1$ 是单位向量，则 $\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n$ 是 $V$ 的一组标准正交基。注意到 $V_1$ 是 $\psi$ 的不变子空间，故由\hyperref[ex:9.26]{例 9.26} 可知，$V_1^\perp=L(\symbfit{e}_1)$ 是 $\psi^*=\psi^{-1}$ 的不变子空间，从而也是 $\psi$ 的不变子空间，于是 $\symbfit{e}_1$ 是 $\psi$ 的特征向量。设 $\psi(\symbfit{e}_1)=\lambda_1\symbfit{e}_1$，其中特征值 $\lambda_1$ 为实数。由于 $\psi$ 是正交变换，故 $\lambda_1$ 等于 1 或 $-1$。若 $\lambda_1=1$，则 $\psi(\symbfit{e}_1)=\symbfit{e}_1$，从而 $\psi$ 的属于特征值 1 的特征子空间将是 $V$，这与假设矛盾。因此 $\lambda_1=-1$，即有 $\psi(\symbfit{e}_1)=-\symbfit{e}_1$。令 $\symbfit{v}=\symbfit{e}_1$，作线性变换
+\[
+\varphi(\symbfit{x})=\symbfit{x}-2(\symbfit{v},\symbfit{x})\symbfit{v},
+\]
+不难验证 $\psi(\symbfit{e}_i)=\varphi(\symbfit{e}_i)\ (1\le i\le n)$ 成立，故 $\psi=\varphi$。 $\mdlgwhtsquare$
+
+注\quad 例 9.40 中的线性变换 $\varphi$ 称为镜像变换。镜像变换的几何意义是：它将某个向量（如\hyperref[ex:9.40]{上例}的向量 $\symbfit{v}$）变为其反向向量，而和该向量正交的向量保持不动。更加直观的描述是：镜像变换就是关于某个 $n-1$ 维超平面（如\hyperref[ex:9.40]{上例}的 $L(\symbfit{v})^\perp$）的镜像对称。
+
+\BookEntry{例 9.41}{ex:9.41}
+设 $n$ 阶矩阵 $\symbfit{M}=\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'$，其中 $\symbfit{\alpha}$ 是 $n$ 维实列向量且 $\symbfit{\alpha}'\symbfit{\alpha}=1$，这样的 $\symbfit{M}$ 称为镜像矩阵。设 $\varphi$ 是 $n$ 维欧氏空间 $V$ 上的线性变换，求证：$\varphi$ 是镜像变换的充要条件是 $\varphi$ 在 $V$ 的某一组（任一组）标准正交基下的表示矩阵为镜像矩阵。
+
+证明\quad 先证必要性。设 $\varphi$ 是镜像变换，则由\hyperref[ex:9.40]{例 9.40} 可知，$\varphi$ 在 $V$ 的某一组标准正交基下的表示矩阵为 $\symbfit{A}=\operatorname{diag}\{-1,1,\dots,1\}=\symbfit{I}_n-2\symbfit{\beta}\symbfit{\beta}'$，其中 $\symbfit{\beta}=(1,0,\dots,0)'$。设 $\varphi$ 在 $V$ 的任一组标准正交基下的表示矩阵为 $\symbfit{M}$，则 $\symbfit{M}$ 和 $\symbfit{A}$ 正交相似，即存在正交矩阵 $\symbfit{P}$，使得 $\symbfit{M}=\symbfit{P}\symbfit{A}\symbfit{P}'$，于是
+\[
+\symbfit{M}=\symbfit{P}(\symbfit{I}_n-2\symbfit{\beta}\symbfit{\beta}')\symbfit{P}'=\symbfit{I}_n-2(\symbfit{P}\symbfit{\beta})(\symbfit{P}\symbfit{\beta})'.
+\]
+令 $\symbfit{\alpha}=\symbfit{P}\symbfit{\beta}$，则 $\symbfit{\alpha}$ 的长度为 1 且 $\symbfit{M}=\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'$。
+% 原 PDF 531，原印 521。
+再证充分性。设 $\varphi$ 在 $V$ 的某一组标准正交基 $\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n$ 下的表示矩阵为 $\symbfit{M}=\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'$，其中 $\symbfit{\alpha}'\symbfit{\alpha}=1$。设 $\symbfit{\alpha}=(a_1,a_2,\dots,a_n)'$，令 $\symbfit{v}=a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n$。对 $V$ 中任一向量 $\symbfit{x}=b_1\symbfit{e}_1+b_2\symbfit{e}_2+\cdots+b_n\symbfit{e}_n$，记 $\symbfit{\beta}=(b_1,b_2,\dots,b_n)'$，则
+\[
+\symbfit{M}\symbfit{\beta}=\symbfit{\beta}-2\symbfit{\alpha}\symbfit{\alpha}'\symbfit{\beta}=\symbfit{\beta}-2(\symbfit{\alpha},\symbfit{\beta})\symbfit{\alpha}.
+\]
+由线性变换和表示矩阵的一一对应可得
+\[
+\varphi(\symbfit{x})=\symbfit{x}-2(\symbfit{v},\symbfit{x})\symbfit{v},
+\]
+注意到 $\symbfit{v}$ 的长度为 1，故 $\varphi$ 是镜像变换。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.42}{ex:9.42}
+设 $\symbfit{u},\symbfit{v}$ 是欧氏空间中两个长度相等的不同向量，求证：必存在镜像变换 $\varphi$，使得 $\varphi(\symbfit{u})=\symbfit{v}$。
+
+证明\quad 令
+\[
+\symbfit{e}=\frac{\symbfit{u}-\symbfit{v}}{\lVert \symbfit{u}-\symbfit{v}\rVert},
+\]
+定义 $\varphi$ 如下：
+\[
+\varphi(\symbfit{x})=\symbfit{x}-2(\symbfit{e},\symbfit{x})\symbfit{e},
+\]
+则 $\varphi$ 是镜像变换，注意 $(\symbfit{u},\symbfit{u})=(\symbfit{v},\symbfit{v})$，我们有
+\[
+\begin{aligned}
+\lVert \symbfit{u}-\symbfit{v}\rVert^2&=(\symbfit{u}-\symbfit{v},\symbfit{u}-\symbfit{v})=(\symbfit{u},\symbfit{u})+(\symbfit{v},\symbfit{v})-2(\symbfit{u},\symbfit{v})\\
+&=2(\symbfit{u},\symbfit{u})-2(\symbfit{u},\symbfit{v})=2(\symbfit{u},\symbfit{u}-\symbfit{v}).
+\end{aligned}
+\]
+\[
+\begin{aligned}
+\varphi(\symbfit{u})&=\symbfit{u}-2(\symbfit{e},\symbfit{u})\symbfit{e}
+=\symbfit{u}-2\biggl(\frac{\symbfit{u}-\symbfit{v}}{\lVert \symbfit{u}-\symbfit{v}\rVert},\symbfit{u}\biggr)\frac{\symbfit{u}-\symbfit{v}}{\lVert \symbfit{u}-\symbfit{v}\rVert}\\
+&=\symbfit{u}-2\frac{(\symbfit{u},\symbfit{u}-\symbfit{v})}{\lVert \symbfit{u}-\symbfit{v}\rVert^2}(\symbfit{u}-\symbfit{v})=\symbfit{v}.\quad\mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 9.43}{ex:9.43}
+$n$ 维欧氏空间中任一正交变换均可表示为不超过 $n$ 个镜像变换之积。
+
+证明\quad 对 $n$ 进行归纳。当 $n=1$ 时，正交变换 $\varphi$ 或是恒等变换，或是 $\varphi(\symbfit{x})=-\symbfit{x}$，后者已是镜像变换，而恒等变换可看成是零个镜像变换之积，故结论成立。假设结论对 $n-1$ 成立，现设 $V$ 是 $n$ 维欧氏空间，$\varphi$ 是 $V$ 上的正交变换。若 $\varphi$ 是恒等变换，则可看成是零个镜像变换之积，故结论成立。下设 $\varphi$ 不是恒等变换，取 $V$ 的一组标准正交基 $\symbfit{e}_1,\symbfit{e}_2,\dots,\symbfit{e}_n$，则存在某个 $i$，使得 $\varphi(\symbfit{e}_i)\ne\symbfit{e}_i$。不失一般性，可设 $\varphi(\symbfit{e}_1)\ne\symbfit{e}_1$，因为 $\lVert\varphi(\symbfit{e}_1)\rVert=\lVert \symbfit{e}_1\rVert=1$，故由\hyperref[ex:9.42]{例 9.42} 可知，存在镜像变换 $\psi$，使得 $\psi\varphi(\symbfit{e}_1)=\symbfit{e}_1$。注意到 $\psi\varphi$ 也是正交变换，故 $(\psi\varphi)^*(\symbfit{e}_1)=(\psi\varphi)^{-1}(\symbfit{e}_1)=\symbfit{e}_1$，于是 $V_1=L(\symbfit{e}_1)^\perp$ 是 $\psi\varphi$ 的不变子空间。由归纳假设，$\psi\varphi|_{V_1}=\psi_1\psi_2\cdots\psi_k$，其中 $k\le n-1$，且每个 $\psi_i$ 都是 $V_1$ 上的镜像变换。我们可将 $\psi_i$ 扩张到全空间 $V$ 上，满足 $\psi_i(\symbfit{e}_1)=\symbfit{e}_1$，不难验证得到的线性变换都是 $V$ 上的镜像变换（仍记为 $\psi_i$）。注意到 $\psi^{-1}=\psi^*=\psi$，故
+\[
+\varphi=\psi^{-1}\psi_1\cdots\psi_k=\psi\psi_1\cdots\psi_k
+\]
+% 原 PDF 532，原印 522。
+可表示为不超过 $n$ 个镜像变换之积，结论得证。 $\mdlgwhtsquare$
+
+下面是镜像变换的两个应用，首先我们给出矩阵 $QR$ 分解的另一证明。
+
+\BookEntry{例 9.13}{ex:9.13-in-9.5}
+设 $\symbfit{A}$ 是 $n$ 阶实矩阵，则 $\symbfit{A}$ 可分解为 $\symbfit{A}=\symbfit{Q}\symbfit{R}$，其中 $\symbfit{Q}$ 是正交矩阵，$\symbfit{R}$ 是一个主对角元全大于等于零的上三角矩阵，并且若 $\symbfit{A}$ 是可逆矩阵，则这样的分解必唯一。
+
+证法 2\quad 对阶数 $n$ 进行归纳。当 $n=1$ 时结论显然成立。假设对 $n-1$ 阶矩阵结论成立，现证 $n$ 阶矩阵的情形。设 $\symbfit{A}=(\symbfit{\alpha}_1,\symbfit{\alpha}_2,\dots,\symbfit{\alpha}_n)$ 为其列分块，$\symbfit{\beta}=(\lVert \symbfit{\alpha}_1\rVert,0,\dots,0)'$ 为 $n$ 维列向量，则 $\lVert \symbfit{\alpha}_1\rVert=\lVert \symbfit{\beta}\rVert$，故由\hyperref[ex:9.42]{例 9.42} 可知，存在 $n$ 阶单位矩阵或镜像矩阵 $\symbfit{M}$，使得 $\symbfit{M}\symbfit{\alpha}_1=\symbfit{\beta}$。于是
+\[
+\symbfit{M}\symbfit{A}=(\symbfit{M}\symbfit{\alpha}_1,\symbfit{M}\symbfit{\alpha}_2,\dots,\symbfit{M}\symbfit{\alpha}_n)
+=\begin{pmatrix}\lVert \symbfit{\alpha}_1\rVert&*\\\symbfit{O}&\symbfit{A}_1\end{pmatrix},
+\]
+其中 $\symbfit{A}_1$ 是 $n-1$ 阶实矩阵。由归纳假设，存在 $n-1$ 阶正交矩阵 $\symbfit{Q}_1$ 和主对角元全大于等于零的上三角矩阵 $\symbfit{R}_1$，使得 $\symbfit{A}_1=\symbfit{Q}_1\symbfit{R}_1$。容易验证单位矩阵或镜像矩阵 $\symbfit{M}$ 适合 $\symbfit{M}^{-1}=\symbfit{M}'=\symbfit{M}$，因此
+\[
+\symbfit{A}=\symbfit{M}\begin{pmatrix}\lVert \symbfit{\alpha}_1\rVert&*\\\symbfit{O}&\symbfit{Q}_1\symbfit{R}_1\end{pmatrix}
+=\symbfit{M}\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}_1\end{pmatrix}
+\begin{pmatrix}\lVert \symbfit{\alpha}_1\rVert&*\\\symbfit{O}&\symbfit{R}_1\end{pmatrix}.
+\]
+令
+\[
+\symbfit{Q}=\symbfit{M}\begin{pmatrix}1&\symbfit{O}\\\symbfit{O}&\symbfit{Q}_1\end{pmatrix},\quad
+\symbfit{R}=\begin{pmatrix}\lVert \symbfit{\alpha}_1\rVert&*\\\symbfit{O}&\symbfit{R}_1\end{pmatrix},
+\]
+显然 $\symbfit{A}=\symbfit{Q}\symbfit{R}$ 满足要求。当 $\symbfit{A}$ 是可逆矩阵时，$QR$ 分解的唯一性同证法 1。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.44}{ex:9.44}
+设 $\symbfit{Q}$ 为 $n$ 阶正交矩阵，1 不是 $\symbfit{Q}$ 的特征值。设 $\symbfit{P}=\symbfit{I}_n-2\symbfit{\alpha}\symbfit{\alpha}'$，其中 $\symbfit{\alpha}$ 是 $n$ 维实列向量且 $\symbfit{\alpha}'\symbfit{\alpha}=1$。求证：1 是 $\symbfit{P}\symbfit{Q}$ 的特征值。
+
+证明\quad 由于 1 不是 $\symbfit{Q}$ 的特征值，故 $\symbfit{Q}-\symbfit{I}_n$ 为可逆矩阵，令 $\symbfit{x}=(\symbfit{Q}-\symbfit{I}_n)^{-1}\symbfit{\alpha}$，则非零实列向量 $\symbfit{x}$ 满足 $\symbfit{Q}\symbfit{x}-\symbfit{x}=\symbfit{\alpha}$。取 $\mathbb R^n$ 的标准内积，由 $\symbfit{Q}$ 为正交矩阵可知 $\lVert \symbfit{Q}\symbfit{x}\rVert=\lVert \symbfit{x}\rVert$，并且 $\symbfit{P}$ 是关于 $n-1$ 维超平面 $L(\symbfit{\alpha})^\perp$ 的镜像对称，故由 $\symbfit{Q}\symbfit{x}-\symbfit{x}=\symbfit{\alpha}$ 以及\hyperref[ex:9.42]{例 9.42} 可知 $\symbfit{P}(\symbfit{Q}\symbfit{x})=\symbfit{x}$，即 $\symbfit{x}$ 是 $\symbfit{P}\symbfit{Q}$ 关于特征值 1 的特征向量，结论得证。 $\mdlgwhtsquare$
+
+\ItemHeading{4. 正交矩阵的性质}
+正交矩阵的刻画是：$n$ 阶实矩阵 $\symbfit{A}$ 为正交矩阵当且仅当 $\symbfit{A}$ 的 $n$ 个行向量构成 $\mathbb R_n$（取标准内积）的一组标准正交基，也当且仅当 $\symbfit{A}$ 的 $n$ 个列向量构成 $\mathbb R^n$（取标准%
+% 原 PDF 533，原印 523。
+内积）的一组标准正交基。另外，正交矩阵的行列式值等于 $\pm1$，特征值是模长等于 1 的复数。下面我们来看一些应用正交矩阵性质的典型例题。
+
+\BookEntry{例 9.44 的推广}{ex:9.44-extension}
+设 $\symbfit{Q}$ 为 $n$ 阶正交矩阵，1 不是 $\symbfit{Q}$ 的特征值。设 $\symbfit{P}$ 为 $n$ 阶正交矩阵，$|\symbfit{P}|=-1$。求证：1 是 $\symbfit{P}\symbfit{Q}$ 的特征值。
+
+证明\quad 若 $\symbfit{A}$ 为正交矩阵，则可设 $\symbfit{A}$ 的全体特征值为 $1,\dots,1$，$-1,\dots,-1$，$\cos\theta_i\pm\mathrm i\sin\theta_i\ (1\le i\le r)$，其中 $\sin\theta_i\ne0$。若 1 不是 $\symbfit{A}$ 的特征值，则特征值 $-1$ 有 $n-2r$ 个，从而 $|\symbfit{A}|=(-1)^{n-2r}=(-1)^n$。回到本题，由条件可知 $|\symbfit{P}|=-1$，$|\symbfit{Q}|=(-1)^n$，从而 $|\symbfit{P}\symbfit{Q}|=(-1)^{n+1}\ne(-1)^n$。注意到 $\symbfit{P}\symbfit{Q}$ 仍为正交阵，从而 1 必为 $\symbfit{P}\symbfit{Q}$ 的特征值。 $\mdlgwhtsquare$
+
+设正交矩阵 $\symbfit{A}=(a_{ij})$，则 $\symbfit{A}'=\symbfit{A}^{-1}=|\symbfit{A}|^{-1}\symbfit{A}^*$，于是 $a_{ij}=|\symbfit{A}|^{-1}A_{ij}=\pm A_{ij}$，其中 $A_{ij}$ 是元素 $a_{ij}$ 的代数余子式。这个结论还可以推广，这就是下面的命题。
+
+\BookEntry{例 9.45}{ex:9.45}
+设 $\symbfit{A}$ 是 $n$ 阶正交矩阵，求证：$\symbfit{A}$ 的任一 $k$ 阶子式 $\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}$ 的值等于 $|\symbfit{A}|^{-1}$ 乘以其代数余子式的值。
+
+证明\quad 先对特殊情形 $\symbfit{A}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix}$ 进行证明。设 $\symbfit{A}=\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{A}_{21}&\symbfit{A}_{22}\end{pmatrix}$，其中 $|\symbfit{A}_{11}|=\symbfit{A}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix}$，$|\symbfit{A}_{22}|$ 就是 $|\symbfit{A}_{11}|$ 的代数余子式。注意到 $\symbfit{A}'=\begin{pmatrix}\symbfit{A}'_{11}&\symbfit{A}'_{21}\\\symbfit{A}'_{12}&\symbfit{A}'_{22}\end{pmatrix}$，故由 $\symbfit{A}\symbfit{A}'=\symbfit{I}_n$ 可得
+\[
+\begin{pmatrix}
+\symbfit{A}_{11}\symbfit{A}'_{11}+\symbfit{A}_{12}\symbfit{A}'_{12}&\symbfit{A}_{11}\symbfit{A}'_{21}+\symbfit{A}_{12}\symbfit{A}'_{22}\\
+\symbfit{A}_{21}\symbfit{A}'_{11}+\symbfit{A}_{22}\symbfit{A}'_{12}&\symbfit{A}_{21}\symbfit{A}'_{21}+\symbfit{A}_{22}\symbfit{A}'_{22}
+\end{pmatrix}
+=\begin{pmatrix}\symbfit{I}_k&\symbfit{O}\\\symbfit{O}&\symbfit{I}_{n-k}\end{pmatrix}.
+\]
+于是
+\[
+\begin{gathered}
+\symbfit{A}_{11}\symbfit{A}'_{11}+\symbfit{A}_{12}\symbfit{A}'_{12}=\symbfit{I}_k,\quad
+\symbfit{A}_{21}\symbfit{A}'_{21}+\symbfit{A}_{22}\symbfit{A}'_{22}=\symbfit{I}_{n-k},\\
+\symbfit{A}_{21}\symbfit{A}'_{11}+\symbfit{A}_{22}\symbfit{A}'_{12}=\symbfit{O}.
+\end{gathered}
+\]
+令 $\symbfit{C}=\begin{pmatrix}\symbfit{A}'_{11}&\symbfit{O}\\\symbfit{A}'_{12}&\symbfit{I}_{n-k}\end{pmatrix}$，则 $|\symbfit{C}|=|\symbfit{A}'_{11}|=|\symbfit{A}_{11}|$。又
+\[
+\symbfit{A}\symbfit{C}=\begin{pmatrix}
+\symbfit{A}_{11}\symbfit{A}'_{11}+\symbfit{A}_{12}\symbfit{A}'_{12}&\symbfit{A}_{12}\\
+\symbfit{A}_{21}\symbfit{A}'_{11}+\symbfit{A}_{22}\symbfit{A}'_{12}&\symbfit{A}_{22}
+\end{pmatrix}=\begin{pmatrix}\symbfit{I}_k&\symbfit{A}_{12}\\\symbfit{O}&\symbfit{A}_{22}\end{pmatrix},
+\]
+故 $|\symbfit{A}\symbfit{C}|=|\symbfit{A}||\symbfit{C}|=|\symbfit{A}_{22}|$，即 $|\symbfit{A}||\symbfit{A}_{11}|=|\symbfit{A}_{22}|$，从而 $|\symbfit{A}_{11}|=|\symbfit{A}|^{-1}|\symbfit{A}_{22}|$。
+
+% 原 PDF 534，原印 524。
+\WhiteErrataSource{534}%
+对一般情形，将矩阵 $\symbfit{A}$ 的第 $i_1,i_2,\dots,i_k$ 行经过 $(i_1-1)+(i_2-2)+\cdots+(i_k-k)=i_1+i_2+\cdots+i_k-\frac12 k(k+1)$ 次相邻对换移至第 $1,2,\dots,k$ 行；再将第 $j_1,j_2,\dots,j_k$ 列经过 $(j_1-1)+(j_2-2)+\cdots+(j_k-k)=j_1+j_2+\cdots+j_k-\frac12 k(k+1)$ 次相邻对换移至第 $1,2,\dots,k$ 列；得到的矩阵记为 $\symbfit{B}$。因为第一类初等矩阵 $\symbfit{P}_{ij}$ 也是正交矩阵，故矩阵 $\symbfit{B}$ 仍是正交矩阵。记 $p=i_1+i_2+\cdots+i_k$，$q=j_1+j_2+\cdots+j_k$，则 $|\symbfit{B}|=(-1)^{p+q}|\symbfit{A}|$。注意到
+\[
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}
+=\symbfit{B}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix},
+\]
+\[
+\widehat{\symbfit{A}}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}
+=(-1)^{p+q}\widehat{\symbfit{B}}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix},
+\]
+并由特殊情形可得 $\symbfit{B}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix}=|\symbfit{B}|^{-1}\widehat{\symbfit{B}}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix}$，因此
+\[
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}
+=|\symbfit{A}|^{-1}\widehat{\symbfit{A}}\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}.\quad\mdlgwhtsquare
+\]
+正交矩阵的特征值的模长都等于 1，这个结论也可作如下两个推广。
+
+\BookEntry{例 9.46}{ex:9.46}
+证明：正交矩阵任一 $k$ 阶子阵的特征值的模长都不超过 1。
+
+证明\quad 设 $\symbfit{A}$ 为 $n$ 阶正交矩阵，先对特殊情形 $\symbfit{A}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix}$ 进行证明。设 $\symbfit{A}=\begin{pmatrix}\symbfit{A}_{11}&\symbfit{A}_{12}\\\symbfit{A}_{21}&\symbfit{A}_{22}\end{pmatrix}$，其中 $\symbfit{A}_{11}=\symbfit{A}\begin{pmatrix}1&2&\cdots&k\\1&2&\cdots&k\end{pmatrix}$。这里该记号表示选出的子阵。由 $\symbfit{A}'\symbfit{A}=\symbfit{I}_n$ 可得 $\symbfit{A}'_{11}\symbfit{A}_{11}+\symbfit{A}'_{21}\symbfit{A}_{21}=\symbfit{I}_k$。任取 $\symbfit{A}_{11}$ 的一个特征值 $\lambda\in\mathbb C$ 以及对应的特征向量 $\symbfit{\alpha}\in\mathbb C^k$，则将上式左乘 $\overline{\symbfit{\alpha}}'$，右乘 $\symbfit{\alpha}$ 可得
+\[
+\overline{(\symbfit{A}_{11}\symbfit{\alpha})}'(\symbfit{A}_{11}\symbfit{\alpha})+\overline{(\symbfit{A}_{21}\symbfit{\alpha})}'(\symbfit{A}_{21}\symbfit{\alpha})=\overline{\symbfit{\alpha}}'\symbfit{\alpha},
+\]
+即有 $|\lambda|^2\overline{\symbfit{\alpha}}'\symbfit{\alpha}+\overline{(\symbfit{A}_{21}\symbfit{\alpha})}'(\symbfit{A}_{21}\symbfit{\alpha})=\overline{\symbfit{\alpha}}'\symbfit{\alpha}$，从而 $(1-|\lambda|^2)\overline{\symbfit{\alpha}}'\symbfit{\alpha}=\overline{(\symbfit{A}_{21}\symbfit{\alpha})}'(\symbfit{A}_{21}\symbfit{\alpha})\ge0$。由 $\symbfit{\alpha}\ne\symbf{0}$ 可得 $\overline{\symbfit{\alpha}}'\symbfit{\alpha}>0$，于是 $1-|\lambda|^2\ge0$，即有 $|\lambda|\le1$。
+
+对一般情形，经过行对换与列对换，总可将正交矩阵 $\symbfit{A}$ 的 $k$ 阶子阵换到左上角。因为第一类初等矩阵 $\symbfit{P}_{ij}$ 也是正交矩阵，故变换后的矩阵 $\symbfit{B}$ 仍是正交矩阵，从而由特殊情形即得结论成立。 $\mdlgwhtsquare$
+
+% 原 PDF 535，原印 525。至 §9.6 标题前。
+\BookEntry{例 9.47}{ex:9.47}
+设 $\symbfit{P}$ 是 $n$ 阶正交矩阵，$\symbfit{D}=\operatorname{diag}\{d_1,d_2,\dots,d_n\}$ 是实对角矩阵，记 $m$ 和 $M$ 分别是诸 $|d_i|$ 中的最小者和最大者。求证：若 $\lambda$ 是矩阵 $\symbfit{P}\symbfit{D}$ 的特征值，则 $m\le|\lambda|\le M$。
+
+证明\quad 设特征值 $\lambda$ 对应的特征向量为 $\symbfit{\alpha}=(a_1,a_2,\dots,a_n)'\in\mathbb C^n$，即有 $\symbfit{P}\symbfit{D}\symbfit{\alpha}=\lambda\symbfit{\alpha}$，上式共轭转置后可得 $\overline{\symbfit{\alpha}}'\symbfit{D}\symbfit{P}'=\bar\lambda\overline{\symbfit{\alpha}}'$。将这两个等式相乘后可得 $\overline{\symbfit{\alpha}}'\symbfit{D}\symbfit{P}'\symbfit{P}\symbfit{D}\symbfit{\alpha}=\bar\lambda\lambda\overline{\symbfit{\alpha}}'\symbfit{\alpha}$，即有 $\overline{\symbfit{\alpha}}'\symbfit{D}^2\symbfit{\alpha}=|\lambda|^2\overline{\symbfit{\alpha}}'\symbfit{\alpha}$。由假设可得
+\[
+m^2\sum_{i=1}^n|a_i|^2\le\sum_{i=1}^n d_i^2|a_i|^2
+=|\lambda|^2\sum_{i=1}^n|a_i|^2\le M^2\sum_{i=1}^n|a_i|^2,
+\]
+由此即得 $m\le|\lambda|\le M$。 $\mdlgwhtsquare$
+
+本节所有关于欧氏空间或正交矩阵的例题都可以平行地推广到酉空间或酉矩阵的情形，我们把相关细节留给读者自己完成。

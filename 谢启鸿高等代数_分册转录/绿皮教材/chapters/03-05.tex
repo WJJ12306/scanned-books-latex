@@ -1,0 +1,142 @@
+\SourcePage{148-sec35}{132}
+\section{向量组的秩}\label{sec:3.5}
+
+在上一节最后，我们在思考题 (2) 中发现，矩阵 \eqref{eq:3.4.5} 的 \(3\) 个行向量线性相关，第三个行向量可以用其余两个行向量线性表示。这表明原线性方程组的第三个方程式是多余的。我们也不难证明第一和第二两个行向量是线性无关的，因此如果将原方程组的第三个方程式去掉以后，剩下的两个方程式再也不能去掉了，否则得到的方程组将和原方程组不同解。一般来说，给定一组向量，如果线性相关，这时必有某个向量可以用其余向量线性表示，我们将它丢掉。不断地重复这个过程直到剩下的向量线性无关为止，剩下的向量就称为原向量组的极大无关组。我们给它下一个严格的定义。
+
+\SourcePage{149}{133}
+\BookEntry{定义 3.5.1}{def:3.5.1}在线性空间 \(V\) 中，向量的集合称为向量族，向量的有限集合称为向量组。设 \(S\) 是向量族，若在 \(S\) 中存在一组向量 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\}\) 满足如下条件：
+\begin{enumerate}[label=(\arabic*)]
+\item \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\) 线性无关；
+\item \(S\) 中任意一个向量都可以用 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\) 线性表示，
+\end{enumerate}
+则称 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\}\) 是向量族 \(S\) 的极大线性无关组，简称极大无关组。
+
+\BookNote 上述定义 (2) 表明若将 \(S\) 中任一向量 \(\symbfit{\alpha}\) 加入 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\}\)，则向量组 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r,\allowbreak\symbfit{\alpha}\}\) 一定线性相关。正是在这个意义上，我们称 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\}\) 为极大线性无关组。
+
+\BookEntry{命题 3.5.1}{prop:3.5.1}设 \(S\) 是一个向量组且至少包含一个非零向量，则 \(S\) 的极大无关组一定存在。
+
+\BookProof 设 \(S\) 所含向量的个数为 \(k\)，对 \(k\) 用归纳法进行证明。若 \(k=1\)，则 \(S\) 由一个非零向量 \(\symbfit{\alpha}\) 组成，于是 \(\{\symbfit{\alpha}\}\) 就是 \(S\) 的极大无关组。一般地，若 \(S\) 中的 \(k\) 个向量线性无关，那么这 \(k\) 个向量就构成了 \(S\) 的极大无关组。若这 \(k\) 个向量线性相关，由\hyperref[thm:3.4.2]{定理 3.4.2} 知至少有一个向量是其余向量的线性组合，不妨设为 \(\symbfit{\alpha}\)。考虑向量组 \(S\setminus\{\symbfit{\alpha}\}\)，它所含向量的个数为 \(k-1\) 且至少包含一个非零向量（否则容易推出 \(S\) 只包含零向量），由归纳假设知 \(S\setminus\{\symbfit{\alpha}\}\) 存在极大无关组 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\}\)。由\hyperref[thm:3.4.4]{定理 3.4.4} 知 \(\symbfit{\alpha}\) 也可由 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\) 线性表示，因此 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\}\) 也是 \(S\) 的极大无关组。\qedbook
+
+一个向量族的极大无关组唯一吗？我们来看一个简单的例子。
+
+\BookEntry{例 3.5.1}{ex:3.5.1}设有向量组 \(S=\{(1,0),(0,1),(1,1)\}\)。这 \(3\) 个向量线性相关，但不难验证 \(S\) 的 \(3\) 个子集 \(\{(1,0),(0,1)\}\)，\(\{(1,0),(1,1)\}\) 以及 \(\{(0,1),(1,1)\}\) 都是 \(S\) 的极大无关组。因此一般来说，向量族的极大无关组并不唯一。
+
+虽然极大无关组不唯一，但是我们在\hyperref[ex:3.5.1]{例 3.5.1} 中发现，向量组 \(S\) 的每个极大无关组所含向量的个数是相同的。我们要问：这个结论对一般的向量组还对吗？
+
+我们不妨来分析一下：假设已知向量族 \(S\) 有两个极大无关组 \(A,B\)。由极大无关组的定义，\(A\) 和 \(B\) 都是线性无关的向量组，且 \(A\) 中每个向量可以用 \(B\) 中向量线性表示，\(B\) 中每个向量也可以用 \(A\) 中向量线性表示。我们希望证明：两个线性无关的向量组如果能够互相线性表示，则它们含有相同个数的向量。这只需证明如下命题。
+
+\BookEntry{引理 3.5.1}{lem:3.5.1}设 \(A,B\) 是 \(V\) 中两组向量，\(A\) 含有 \(r\) 个向量，\(B\) 含有 \(s\) 个向量，且 \(A\) 中每个向量均可用 \(B\) 中向量线性表示。如果 \(A\) 中向量线性无关，则 \(r\le s\)。
+
+\SourcePage{150}{134}
+\BookProof 我们用反证法。设
+\[
+\begin{aligned}
+A&=\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_r\},\\
+B&=\{\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_s\}.
+\end{aligned}
+\]
+假设 \(r>s\)，我们来推出矛盾。
+
+由已知，\(A\) 中向量 \(\symbfit{\alpha}_1\) 可由 \(B\) 中向量的线性组合来表示，即存在数 \(\lambda_1,\lambda_2,\ldots,\lambda_s\)，使
+\begin{equation}\tag{3.5.1}\label{eq:3.5.1}
+\symbfit{\alpha}_1=\lambda_1\symbfit{\beta}_1+\lambda_2\symbfit{\beta}_2+\cdots+\lambda_s\symbfit{\beta}_s.
+\end{equation}
+因为 \(A\) 中向量线性无关，故 \(\symbfit{\alpha}_1\ne\symbf{0}\)，从而 \(\lambda_i\) 中至少有一个不为零，不妨假设 \(\lambda_1\ne0\)。由 \eqref{eq:3.5.1} 式解出 \(\symbfit{\beta}_1\)：
+\begin{equation}\tag{3.5.2}\label{eq:3.5.2}
+\symbfit{\beta}_1=\frac{1}{\lambda_1}\symbfit{\alpha}_1-\frac{\lambda_2}{\lambda_1}\symbfit{\beta}_2-\cdots-\frac{\lambda_s}{\lambda_1}\symbfit{\beta}_s.
+\end{equation}
+但对任意的 \(\symbfit{\alpha}_i\)（\(i=2,3,\ldots,r\)），已知 \(\symbfit{\alpha}_i\) 可由 \(\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_s\) 的线性组合表示，将 \eqref{eq:3.5.2} 式代入 \(\symbfit{\alpha}_i\) 的表示式，则 \(\symbfit{\alpha}_i\) 可由 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_s\) 的线性组合表示。这样，我们可将 \(B\) 中的向量 \(\symbfit{\beta}_1\) 换成 \(\symbfit{\alpha}_1\)，这时 \(A\) 中任一向量仍可用 \(B\) 中向量的线性组合来表示。
+
+现在我们用归纳法，设 \(B\) 中向量已经换成 \(\{\symbfit{\alpha}_1,\ldots,\allowbreak\symbfit{\alpha}_k;\allowbreak \symbfit{\beta}_{k+1},\ldots,\allowbreak\symbfit{\beta}_s\}\)，且 \(A\) 中任一向量都可以用 \(\{\symbfit{\alpha}_1,\ldots,\allowbreak\symbfit{\alpha}_k;\allowbreak \symbfit{\beta}_{k+1},\ldots,\allowbreak\symbfit{\beta}_s\}\) 的线性组合表示。若 \(k<s\)（此时 \(k<r\)），则 \(\symbfit{\alpha}_{k+1}\) 可表示为
+\[
+\symbfit{\alpha}_{k+1}=\mu_1\symbfit{\alpha}_1+\cdots+\mu_k\symbfit{\alpha}_k+\mu_{k+1}\symbfit{\beta}_{k+1}+\cdots+\mu_s\symbfit{\beta}_s,
+\]
+其中至少有一个 \(\mu_i\)（\(i=k+1,\ldots,s\)）不为零。这是因为若 \(\mu_{k+1}=\cdots=\mu_s=0\)，则 \(\symbfit{\alpha}_{k+1}\) 可用 \(\symbfit{\alpha}_1,\ldots,\allowbreak\symbfit{\alpha}_k\) 线性表示，这与 \(A\) 中向量线性无关矛盾。不失一般性，可设 \(\mu_{k+1}\ne0\)。用与上述相同的论证，又可将 \(\symbfit{\beta}_{k+1}\) 换成 \(\symbfit{\alpha}_{k+1}\)，得到向量组 \(\{\symbfit{\alpha}_1,\ldots,\allowbreak\symbfit{\alpha}_{k+1};\allowbreak \symbfit{\beta}_{k+2},\ldots,\allowbreak\symbfit{\beta}_s\}\)，且 \(A\) 中任一向量都可以用这组向量的线性组合表示。这一事实表明，我们可将 \(A\) 中向量依次换入 \(B\)。但 \(r>s\)，因此可将 \(A\) 中 \(s\) 个向量换入 \(B\) 中。不妨设 \(B\) 经调换以后的向量组为 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_s\}\)，则 \(A\) 中向量 \(\symbfit{\alpha}_r\) 也可用 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_s\) 的线性组合来表示，从而向量组 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_s,\allowbreak\symbfit{\alpha}_r\}\) 线性相关，引出矛盾。\qedbook
+
+\hyperref[lem:3.5.1]{引理 3.5.1} 的逆否命题也非常有用，为了记住它，我们用一句话来概括：“多”若可以用“少”来线性表示，则“多”线性相关。
+
+\SourcePage{151}{135}
+\BookEntry{引理 3.5.2}{lem:3.5.2}设 \(A,B\) 都是线性无关的向量组，又 \(A\) 中任一向量可用 \(B\) 中向量的线性组合来表示，\(B\) 中任一向量也可用 \(A\) 中向量的线性组合来表示，则这两组向量所含的向量个数相等。
+
+\BookProof 设 \(A\) 有 \(r\) 个向量，\(B\) 有 \(s\) 个向量。由\hyperref[lem:3.5.1]{引理 3.5.1} 得 \(r\le s\)。同理又有 \(s\le r\)，故 \(r=s\)。\qedbook
+
+\BookEntry{定理 3.5.1}{thm:3.5.1}设 \(A\) 与 \(B\) 都是向量族 \(S\) 的极大线性无关组，则 \(A\) 与 \(B\) 所含的向量个数相等。
+
+\BookProof 由\hyperref[def:3.5.1]{定义 3.5.1} 及\hyperref[lem:3.5.2]{引理 3.5.2} 即得。\qedbook
+
+\BookEntry{定义 3.5.2}{def:3.5.2}向量族 \(S\) 的极大无关组所含的向量个数称为 \(S\) 的秩，记作 \(\mathrm r(S)\) 或 \(\operatorname{rank}(S)\)。
+
+向量族的秩可以看成是向量族线性无关程度的度量。
+
+\BookEntry{定义 3.5.3}{def:3.5.3}若向量组 \(A\) 和 \(B\) 可以互相线性表示，则称这两个向量组等价。
+
+\BookEntry{定理 3.5.2}{thm:3.5.2}等价的向量组有相同的秩。
+
+\BookProof 设 \(A_1\) 和 \(B_1\) 分别是 \(A\) 和 \(B\) 的极大无关组，\(A_1\) 有 \(r\) 个向量，\(B_1\) 有 \(s\) 个向量，则 \(\mathrm r(A)=r,\ \mathrm r(B)=s\)。因为 \(B_1\) 中向量均可用 \(A\) 中向量线性表示，而 \(A\) 中向量均可用 \(A_1\) 中向量线性表示，故由\hyperref[thm:3.4.4]{定理 3.4.4}，\(B_1\) 中向量均可用 \(A_1\) 中向量线性表示，再由\hyperref[lem:3.5.1]{引理 3.5.1} 可得 \(s\le r\)。同理可证 \(r\le s\)，于是 \(r=s\)。\qedbook
+
+如果我们考虑的向量族是整个的线性空间，其极大无关组就是所谓的基。
+
+\BookEntry{定义 3.5.4}{def:3.5.4}设 \(V\) 是数域 \(\mathbb K\) 上的线性空间，若在 \(V\) 中存在线性无关的向量 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\)，使得 \(V\) 中任一向量均可表示为这组向量的线性组合，则称 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是 \(V\) 的一组基，线性空间 \(V\) 称为 \(n\) 维线性空间（具有维数 \(n\)）。如果不存在有限个向量组成 \(V\) 的一组基，则称 \(V\) 是无限维线性空间。
+
+\BookNote 对任一无限维线性空间，也有基的概念。无限维线性空间基的存在性证明超出了本课程的范围。
+
+显然，\(V\) 中的一组极大线性无关组就是 \(V\) 的一组基。\(n\) 维线性空间任一组基都含有 \(n\) 个向量。如果 \(V\) 是数域 \(\mathbb K\) 上的 \(n\) 维线性空间，则记为 \(\dim_{\mathbb K} V=n\)。
+
+\BookEntry{例 3.5.2}{ex:3.5.2}\(n\) 维标准单位行向量
+\[
+\{\symbfit{e}_1=(1,0,\ldots,0),\allowbreak \symbfit{e}_2=(0,1,\ldots,0),\allowbreak\ldots,\allowbreak \symbfit{e}_n=(0,0,\ldots,1)\}
+\]
+是 \(n\) 维行向量空间 \(\mathbb K^n\) 的一组基（证明见\hyperref[ex:3.4.2]{例 3.4.2} 和\hyperref[ex:3.4.4]{例 3.4.4}），
+\SourcePage{152}{136}
+因此 \(\dim_{\mathbb K}\mathbb K^n=n\)。同理，\(n\) 维标准单位列向量 \(\{\symbfit{e}'_1,\allowbreak\symbfit{e}'_2,\ldots,\allowbreak\symbfit{e}'_n\}\) 是 \(n\) 维列向量空间 \(\mathbb K_n\) 的一组基，因此 \(\dim_{\mathbb K}\mathbb K_n=n\)。
+
+\BookEntry{例 3.5.3}{ex:3.5.3}将复数域 \(\mathbb C\) 看成是实数域 \(\mathbb R\) 上的线性空间，容易验证 \(\{1,\mathrm i=\sqrt{-1}\}\) 是一组基，因此 \(\dim_{\mathbb R}\mathbb C=2\)。
+
+\BookEntry{推论 3.5.1}{cor:3.5.1}\(n\) 维线性空间 \(V\) 中任一超过 \(n\) 个向量的向量组必线性相关。
+
+\BookProof 设 \(V\) 的一组基为 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\)，且 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 为 \(V\) 中 \(m\)（\(m>n\)）个向量，则 \(\symbfit{\alpha}_i\) 均可由 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 的线性组合来表示，由\hyperref[lem:3.5.1]{引理 3.5.1} 的逆否命题知 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_m\) 线性相关。\qedbook
+
+\BookEntry{定理 3.5.3}{thm:3.5.3}设 \(V\) 是 \(n\) 维线性空间，\(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 是 \(V\) 中 \(n\) 个向量。若它们适合下列条件之一，则 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是 \(V\) 的一组基。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 线性无关；
+\item \(V\) 中任一向量均可由 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 线性表示。
+\end{enumerate}
+
+\BookProof (1) 因为 \(V\) 中任意 \(n+1\) 个向量一定线性相关，故对 \(V\) 中任一向量 \(\symbfit{v}\)，向量组 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n,\allowbreak\symbfit{v}\) 线性相关。于是存在不全为零的数 \(a_1,a_2,\ldots,a_n,c\)，使
+\[
+a_1\symbfit{e}_1+a_2\symbfit{e}_2+\cdots+a_n\symbfit{e}_n+c\symbfit{v}=\symbf{0},
+\]
+其中 \(c\ne0\)。事实上若 \(c=0\)，因为 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 线性无关，将导致 \(a_1=a_2=\cdots=a_n=c=0\)，与假设矛盾。由 \(c\ne0\) 可得
+\[
+\symbfit{v}=-\frac{a_1}{c}\symbfit{e}_1-\frac{a_2}{c}\symbfit{e}_2-\cdots-\frac{a_n}{c}\symbfit{e}_n.
+\]
+因此 \(\symbfit{v}\) 可用向量组 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 线性表示，即 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是 \(V\) 的一组基。
+
+(2) 由\hyperref[prop:3.5.1]{命题 3.5.1}，不妨设 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_r\}\) 是 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 的极大无关组，其中 \(r\le n\)。由\hyperref[thm:3.4.4]{定理 3.4.4} 知 \(V\) 中任一向量均可由 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_r\) 线性表示，因此 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_r\}\) 是 \(V\) 的一组基。特别地，\(r=\dim V=n\)，即 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是 \(V\) 的一组基。\qedbook
+
+\BookEntry{定理 3.5.4}{thm:3.5.4}设 \(V\) 是 \(n\) 维线性空间，\(\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m\) 是 \(V\) 中 \(m\)（\(m<n\)）个线性无关的向量，又假设 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 是 \(V\) 的一组基，则必可在 \(\{\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\}\) 中选出 \(n-m\) 个向量，使之和 \(\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m\) 一起组成 \(V\) 的一组基。
+
+\BookProof 将 \(\symbfit{e}_i\)（\(i=1,\ldots,n\)）依次放入 \(\{\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m\}\)，则必有一个 \(\symbfit{e}_i\)，使 \(\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m,\allowbreak\symbfit{e}_i\) 线性无关。这是因为若任一 \(\symbfit{e}_i\) 加入 \(\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m\) 后线性相%
+\SourcePage{153}{137}
+关，则每个 \(\symbfit{e}_i\) 可用 \(\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m\) 线性表示，将和\hyperref[lem:3.5.1]{引理 3.5.1} 的结论矛盾。现不妨设 \(i=m+1\)。若 \(m+1<n\)，又可从 \(\symbfit{e}_1,\allowbreak\symbfit{e}_2,\ldots,\allowbreak\symbfit{e}_n\) 中找到一个向量，加入 \(\{\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m,\allowbreak\symbfit{e}_{m+1}\}\) 后仍线性无关。不断这样做下去，便可将 \(\symbfit{v}_1,\allowbreak\symbfit{v}_2,\ldots,\allowbreak\symbfit{v}_m\) 扩张成为 \(V\) 的一组基。\qedbook
+
+\BookNote \hyperref[thm:3.5.4]{定理 3.5.4} 通常称为基扩张定理，常用的形式是：\(n\) 维线性空间 \(V\) 中任意 \(m\)（\(m<n\)）个线性无关的向量均可扩张为 \(V\) 的一组基，或 \(V\) 的任意一个子空间（子空间的概念见\hyperref[def:3.9.1]{§\,3.9}）的基均可扩张为 \(V\) 的一组基。
+
+\ExerciseHeading{3.5}
+\begin{enumerate}
+\item 若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 是线性空间 \(V\) 中的向量，且 \(V\) 中任一向量均可用唯一的方法表示为 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 的线性组合，求证：\(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\}\) 是 \(V\) 的一组基。
+\item 设 \(\{\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\}\) 是线性空间 \(V\) 的一组基，\(\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_n\) 是 \(V\) 中 \(n\) 个向量，若 \(\symbfit{\alpha}_1,\allowbreak\symbfit{\alpha}_2,\ldots,\allowbreak\symbfit{\alpha}_n\) 中任一向量均可由 \(\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_n\) 线性表示，求证：\(\{\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_n\}\) 也是 \(V\) 的一组基。
+\item 设 \(V\) 是数域 \(\mathbb K\) 上次数不超过 \(n\) 的多项式全体构成的线性空间。求证：下列两组都是 \(V\) 的基：
+\[
+\{1,x,x^2,\ldots,x^n\},\qquad
+\{1,x+1,(x+1)^2,\ldots,(x+1)^n\}.
+\]
+\item 设 \(V\) 是数域 \(\mathbb K\) 上次数小于 \(n\) 的多项式全体构成的线性空间，\(a_1,a_2,\ldots,a_n\) 是 \(\mathbb K\) 中互不相同的 \(n\) 个数，\(f(x)=(x-a_1)(x-a_2)\cdots(x-a_n)\)，\(f_i(x)=f(x)/(x-a_i)\)，求证：\(\{f_1(x),f_2(x),\ldots,f_n(x)\}\) 组成 \(V\) 的一组基。
+\item 设 \(V\) 是数域 \(\mathbb K\) 上 \(m\times n\) 矩阵组成的线性空间，令 \(\symbfit E_{ij}\)（\(1\le i\le m,\ 1\le j\le n\)）是第 \((i,j)\) 元素为 \(1\)、其余元素为 \(0\) 的 \(m\times n\) 矩阵，求证：全体 \(\symbfit E_{ij}\) 组成了 \(V\) 的一组基，从而 \(V\) 是 \(mn\) 维线性空间。
+\item 设 \(V\) 是数域 \(\mathbb K\) 上 \(n\) 阶上三角阵全体组成的线性空间，求 \(V\) 的一组基和维数。
+\item 设 \(V\) 是数域 \(\mathbb K\) 上 \(n\) 阶对称阵全体组成的线性空间，求 \(V\) 的一组基和维数。
+\item 设 \(V\) 是数域 \(\mathbb K\) 上 \(n\) 阶反对称阵全体组成的线性空间，求 \(V\) 的一组基和维数。
+\item 设 \(V_1=\{\BookA\in M_n(\mathbb C)\mid\overline{\BookA}'=\BookA\}\) 为 \(n\) 阶 Hermite 矩阵全体，\(V_2=\{\BookA\in M_n(\mathbb C)\mid\overline{\BookA}'=-\BookA\}\) 为 \(n\) 阶斜 Hermite 矩阵全体，求证：在矩阵加法和实数关于矩阵的数乘下，\(V_1,V_2\) 成为实数域 \(\mathbb R\) 上的线性空间，并且具有相同的维数。
+\item 设 \(V=\{a+b\sqrt[3]2+c\sqrt[3]4\}\)，其中 \(a,b,c\) 均是有理数，证明：\(V\) 是有理数域上的线性空间并求其维数。
+\item 设 \(V=\{a+b\sqrt2+c\sqrt3+d\sqrt6\}\)，其中 \(a,b,c,d\) 均是有理数，证明：\(V\) 是有理数域上的线性空间并求其维数。
+\end{enumerate}

@@ -1,0 +1,262 @@
+%% PDF 105 / 原印 95（从 §2.10 标题起）
+\section{分块初等变换与降阶公式}
+分块初等变换与分块初等矩阵是处理分块矩阵问题的有力工具，我们将会在后面的章节中陆续看到它们的各种应用。在这一节我们主要向读者介绍分块初等变换在行列式的求值以及求逆阵中的应用。
+
+\BookEntry{例 2.65}{ex:2.65}设 \(\symbfit{A}\) 是 \(n\) 阶可逆阵，\(\symbfit{\alpha},\symbfit{\beta}\) 是 \(n\) 维列向量，\(b\) 是常数，现有分块矩阵
+\[
+\symbfit{Q}=\begin{pmatrix}\symbfit{A}&\symbfit{\alpha}\\\symbfit{\beta}'&b\end{pmatrix}.
+\]
+求证：矩阵 \(\symbfit{Q}\) 是可逆阵的充要条件是 \(b\ne\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}\)。
+
+\par\indent 证明\enspace 对矩阵 \(\symbfit{Q}\) 施以分块初等变换，以 \(-\symbfit{\beta}'\symbfit{A}^{-1}\) 左乘以第一分块行加到第二分块行上：
+\[
+\symbfit{Q}=\begin{pmatrix}\symbfit{A}&\symbfit{\alpha}\\\symbfit{\beta}'&b\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}&\symbfit{\alpha}\\\symbfit{O}&b-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}\end{pmatrix}.
+\]
+由于第三类分块初等变换不改变行列式的值，故 \(|\symbfit{Q}|=|\symbfit{A}|(b-\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha})\)。又 \(|\symbfit{A}|\ne0\)，于是 \(|\symbfit{Q}|\ne0\) 当且仅当 \(b\ne\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\alpha}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 2.66}{ex:2.66}（行列式的降阶公式）\enspace 设 \(\symbfit{A}\) 是 \(m\) 阶矩阵，\(\symbfit{D}\) 是 \(n\) 阶矩阵，\(\symbfit{B}\) 是 \(m\times n\) 矩阵，\(\symbfit{C}\) 是 \(n\times m\) 矩阵，证明：
+\par (1) 若 \(\symbfit{A}\) 可逆，则
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{vmatrix}=|\symbfit{A}||\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}|;
+\]
+%% PDF 106 / 原印 96
+\par (2) 若 \(\symbfit{D}\) 可逆，则
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{vmatrix}=|\symbfit{D}||\symbfit{A}-\symbfit{B}\symbfit{D}^{-1}\symbfit{C}|;
+\]
+\par (3) 若 \(\symbfit{A},\symbfit{D}\) 都可逆，则
+\[
+|\symbfit{D}||\symbfit{A}-\symbfit{B}\symbfit{D}^{-1}\symbfit{C}|=|\symbfit{A}||\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}|.
+\]
+
+\par\indent 证明\enspace (1) 用第三类分块初等变换，以 \(-\symbfit{C}\symbfit{A}^{-1}\) 左乘以第一分块行加到第二分块行上，得到
+\[
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{O}&\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}\end{pmatrix}.
+\]
+由于第三类分块初等变换不改变行列式的值，故结论即得。(2) 同理可证。(3) 是 (1) 和 (2) 的推论。\(\mdlgwhtsquare\)
+
+\par\indent 注\enspace (1) 例如当 \(m>n\) 时，利用降阶公式可以把高阶行列式 \(|\symbfit{A}-\symbfit{B}\symbfit{D}^{-1}\symbfit{C}|\) 的计算化为低阶行列式 \(|\symbfit{D}-\symbfit{C}\symbfit{A}^{-1}\symbfit{B}|\) 的计算。
+\par (2) 降阶公式的用法：根据元素的特点，将复杂矩阵 \(\symbfit{M}\) 进行分解 \(\symbfit{M}=\symbfit{A}-\symbfit{B}\symbfit{D}^{-1}\symbfit{C}\)，其中 \(\symbfit{A},\symbfit{D}\) 可取为简单矩阵，例如非异对角阵等。这个过程等价于从矩阵 \(\symbfit{M}\) 反向构造高阶矩阵 \(\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{C}&\symbfit{D}\end{pmatrix}\)，然后就可以利用降阶公式计算行列式了。
+\par (3) 如果用 \(-\symbfit{B}\) 替代 \(\symbfit{B}\)，则可得等式：\(|\symbfit{D}||\symbfit{A}+\symbfit{B}\symbfit{D}^{-1}\symbfit{C}|=|\symbfit{A}||\symbfit{D}+\symbfit{C}\symbfit{A}^{-1}\symbfit{B}|\)，这是降阶公式的另一种形式。
+
+\BookEntry{例 2.67}{ex:2.67}求下列矩阵的行列式的值：
+\[
+\symbfit{A}=\begin{pmatrix}
+a_1^2&a_1a_2+1&\cdots&a_1a_n+1\\
+a_2a_1+1&a_2^2&\cdots&a_2a_n+1\\
+\vdots&\vdots&&\vdots\\
+a_na_1+1&a_na_2+1&\cdots&a_n^2
+\end{pmatrix}.
+\]
+\par\indent 解\enspace 将 \(\symbfit{A}\) 化为
+\[
+\symbfit{A}=-\symbfit{I}_n+\begin{pmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{pmatrix}
+\symbfit{I}_2^{-1}\begin{pmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{pmatrix}.
+\]
+%% PDF 107 / 原印 97
+由降阶公式得到
+\[
+\begin{aligned}
+|\symbfit{A}|
+&=|\symbfit{I}_2|^{-1}|-\symbfit{I}_n|\left|\symbfit{I}_2+
+\begin{pmatrix}a_1&a_2&\cdots&a_n\\1&1&\cdots&1\end{pmatrix}(-\symbfit{I}_n)^{-1}
+\begin{pmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{pmatrix}\right|\\
+&=(-1)^n\left|\symbfit{I}_2-\begin{pmatrix}
+\displaystyle\sum_{i=1}^n a_i^2&\displaystyle\sum_{i=1}^n a_i\\
+\displaystyle\sum_{i=1}^n a_i&n
+\end{pmatrix}\right|\\
+&=(-1)^n\left((1-n)\left(1-\sum_{i=1}^n a_i^2\right)-\left(\sum_{i=1}^n a_i\right)^2\right).\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 2.68}{ex:2.68}求下列矩阵的行列式的值：
+\[
+\symbfit{A}=\begin{pmatrix}
+0&2&3&\cdots&n\\
+1&0&3&\cdots&n\\
+1&2&0&\cdots&n\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&2&3&\cdots&0
+\end{pmatrix}.
+\]
+\par\indent 解\enspace 将 \(\symbfit{A}\) 化为
+\[
+\symbfit{A}=\begin{pmatrix}
+-1&0&\cdots&0\\0&-2&\cdots&0\\\vdots&\vdots&&\vdots\\0&0&\cdots&-n
+\end{pmatrix}
++\begin{pmatrix}1\\1\\\vdots\\1\end{pmatrix}(1,2,\cdots,n),
+\]
+利用降阶公式容易求得 \(|\symbfit{A}|=(-1)^nn!(1-n)\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.33}{ex:1.33-method3}求下列矩阵的行列式的值，其中 \(a_i\ne0\,(1\le i\le n)\)：
+\[
+\symbfit{A}=\begin{pmatrix}
+0&a_1+a_2&\cdots&a_1+a_n\\
+a_2+a_1&0&\cdots&a_2+a_n\\
+\vdots&\vdots&&\vdots\\
+a_n+a_1&a_n+a_2&\cdots&0
+\end{pmatrix}.
+\]
+%% PDF 108 / 原印 98
+\par\indent 解法 3\enspace 将 \(\symbfit{A}\) 化为
+\[
+\symbfit{A}=\begin{pmatrix}-2a_1&&&\\&-2a_2&&\\&&\ddots&\\&&&-2a_n\end{pmatrix}
++\begin{pmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{pmatrix}
+\symbfit{I}_2^{-1}\begin{pmatrix}1&1&\cdots&1\\a_1&a_2&\cdots&a_n\end{pmatrix}.
+\]
+由降阶公式得到
+\[
+\begin{aligned}
+|\symbfit{A}|&=|\symbfit{I}_2|^{-1}\begin{vmatrix}-2a_1&&&\\&-2a_2&&\\&&\ddots&\\&&&-2a_n\end{vmatrix}\\
+&\quad\cdot\left|\symbfit{I}_2+\begin{pmatrix}1&1&\cdots&1\\a_1&a_2&\cdots&a_n\end{pmatrix}
+\begin{pmatrix}-2a_1&&&\\&-2a_2&&\\&&\ddots&\\&&&-2a_n\end{pmatrix}^{-1}
+\begin{pmatrix}a_1&1\\a_2&1\\\vdots&\vdots\\a_n&1\end{pmatrix}\right|\\
+&=(-2)^n\prod_{i=1}^n a_i
+\begin{vmatrix}
+1-\dfrac n2&-\dfrac12\displaystyle\sum_{i=1}^n\dfrac{1}{a_i}\\[4pt]
+-\dfrac12\displaystyle\sum_{i=1}^n a_i&1-\dfrac n2
+\end{vmatrix}\\
+&=(-2)^{n-2}\prod_{i=1}^n a_i\left((n-2)^2-\left(\sum_{i=1}^n a_i\right)\left(\sum_{i=1}^n\frac{1}{a_i}\right)\right).\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 2.69}{ex:2.69}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶矩阵，求证：
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}=|\symbfit{A}+\symbfit{B}||\symbfit{A}-\symbfit{B}|.
+\]
+\par\indent 证明\enspace 将分块矩阵的第二行加到第一行上，再将第二列减去第一列，可得
+\[
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}+\symbfit{B}&\symbfit{A}+\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}+\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{A}-\symbfit{B}\end{pmatrix}.
+\]
+第三类分块初等变换不改变行列式的值，因此可得
+\[
+\begin{vmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}=
+\begin{vmatrix}\symbfit{A}+\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{A}-\symbfit{B}\end{vmatrix}
+=|\symbfit{A}+\symbfit{B}||\symbfit{A}-\symbfit{B}|.\ \mdlgwhtsquare
+\]
+%% PDF 109 / 原印 99
+\BookEntry{例 1.36}{ex:1.36-method2}计算：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+x&y&z&w\\y&x&w&z\\z&w&x&y\\w&z&y&x
+\end{vmatrix}.
+\]
+\par\indent 解法 2\enspace 令
+\[
+\symbfit{B}=\begin{pmatrix}x&y\\y&x\end{pmatrix},\quad
+\symbfit{C}=\begin{pmatrix}z&w\\w&z\end{pmatrix},
+\]
+则 \(|\symbfit{A}|=\begin{vmatrix}\symbfit{B}&\symbfit{C}\\\symbfit{C}&\symbfit{B}\end{vmatrix}\)。由\hyperref[ex:2.69]{例 2.69} 可得
+\[
+\begin{aligned}
+|\symbfit{A}|&=|\symbfit{B}+\symbfit{C}||\symbfit{B}-\symbfit{C}|=
+\begin{vmatrix}x+z&y+w\\y+w&x+z\end{vmatrix}
+\begin{vmatrix}x-z&y-w\\y-w&x-z\end{vmatrix}\\
+&=(x+y+z+w)(x+z-y-w)(x+y-z-w)(x+w-y-z).\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 2.70}{ex:2.70}设 \(\symbfit{A},\symbfit{B},\symbfit{C},\symbfit{D}\) 都是 \(n\) 阶矩阵，求证：
+\[
+\begin{aligned}
+|\symbfit{M}|&=\begin{vmatrix}
+\symbfit{A}&\symbfit{B}&\symbfit{C}&\symbfit{D}\\\symbfit{B}&\symbfit{A}&\symbfit{D}&\symbfit{C}\\\symbfit{C}&\symbfit{D}&\symbfit{A}&\symbfit{B}\\\symbfit{D}&\symbfit{C}&\symbfit{B}&\symbfit{A}
+\end{vmatrix}\\
+&=|\symbfit{A}+\symbfit{B}+\symbfit{C}+\symbfit{D}||\symbfit{A}+\symbfit{B}-\symbfit{C}-\symbfit{D}||\symbfit{A}-\symbfit{B}+\symbfit{C}-\symbfit{D}||\symbfit{A}-\symbfit{B}-\symbfit{C}+\symbfit{D}|.
+\end{aligned}
+\]
+\par\indent 证明\enspace 反复利用\hyperref[ex:2.69]{例 2.69} 的结论可得
+\[
+\begin{aligned}
+|\symbfit{M}|&=\left|\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{pmatrix}+
+\begin{pmatrix}\symbfit{C}&\symbfit{D}\\\symbfit{D}&\symbfit{C}\end{pmatrix}\right|
+\cdot\left|\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{pmatrix}-
+\begin{pmatrix}\symbfit{C}&\symbfit{D}\\\symbfit{D}&\symbfit{C}\end{pmatrix}\right|\\
+&=\begin{vmatrix}\symbfit{A}+\symbfit{C}&\symbfit{B}+\symbfit{D}\\\symbfit{B}+\symbfit{D}&\symbfit{A}+\symbfit{C}\end{vmatrix}
+\cdot\begin{vmatrix}\symbfit{A}-\symbfit{C}&\symbfit{B}-\symbfit{D}\\\symbfit{B}-\symbfit{D}&\symbfit{A}-\symbfit{C}\end{vmatrix}\\
+&=|\symbfit{A}+\symbfit{B}+\symbfit{C}+\symbfit{D}||\symbfit{A}-\symbfit{B}+\symbfit{C}-\symbfit{D}||\symbfit{A}+\symbfit{B}-\symbfit{C}-\symbfit{D}||\symbfit{A}-\symbfit{B}-\symbfit{C}+\symbfit{D}|.\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 2.71}{ex:2.71}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶复矩阵，求证：
+\[
+\begin{vmatrix}\symbfit{A}&-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}
+=|\symbfit{A}+\mathrm{i}\symbfit{B}||\symbfit{A}-\mathrm{i}\symbfit{B}|.
+\]
+\par\indent 证明\enspace 将分块矩阵的第二行乘以 \(\mathrm{i}\) 加到第一行上，再将第一列乘以 \(-\mathrm{i}\) 加到第二列上，可得
+\[
+\begin{pmatrix}\symbfit{A}&-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}+\mathrm{i}\symbfit{B}&\mathrm{i}\symbfit{A}-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}+\mathrm{i}\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{A}-\mathrm{i}\symbfit{B}\end{pmatrix}.
+\]
+%% PDF 110 / 原印 100
+第三类分块初等变换不改变行列式的值，因此可得
+\[
+\begin{vmatrix}\symbfit{A}&-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}
+=\begin{vmatrix}\symbfit{A}+\mathrm{i}\symbfit{B}&\symbfit{O}\\\symbfit{B}&\symbfit{A}-\mathrm{i}\symbfit{B}\end{vmatrix}
+=|\symbfit{A}+\mathrm{i}\symbfit{B}||\symbfit{A}-\mathrm{i}\symbfit{B}|.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 2.72}{ex:2.72}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：
+\[
+\begin{vmatrix}\symbfit{A}&-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}=|\symbfit{A}^2+\symbfit{B}^2|.
+\]
+\par\indent 证明\enspace 由\hyperref[ex:2.71]{例 2.71} 的结论可得
+\[
+\begin{aligned}
+\begin{vmatrix}\symbfit{A}&-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}
+&=|\symbfit{A}+\mathrm{i}\symbfit{B}|\cdot|\symbfit{A}-\mathrm{i}\symbfit{B}|
+=|(\symbfit{A}+\mathrm{i}\symbfit{B})(\symbfit{A}-\mathrm{i}\symbfit{B})|\\
+&=|\symbfit{A}^2+\symbfit{B}^2-\mathrm{i}(\symbfit{A}\symbfit{B}-\symbfit{B}\symbfit{A})|=|\symbfit{A}^2+\symbfit{B}^2|.\ \mdlgwhtsquare
+\end{aligned}
+\]
+
+\BookEntry{例 2.73}{ex:2.73}设 \(\symbfit{A},\symbfit{B}\) 是 \(n\) 阶实矩阵，求证：\(\begin{vmatrix}\symbfit{A}&-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}\ge0\)。
+
+\par\indent 证明\enspace 注意到 \(\symbfit{A},\symbfit{B}\) 都是实矩阵，故 \(\overline{|\symbfit{A}+\mathrm{i}\symbfit{B}|}=|\overline{\symbfit{A}+\mathrm{i}\symbfit{B}}|=|\symbfit{A}-\mathrm{i}\symbfit{B}|\)，再由\hyperref[ex:2.71]{例 2.71} 的结论可得
+\[
+\begin{vmatrix}\symbfit{A}&-\symbfit{B}\\\symbfit{B}&\symbfit{A}\end{vmatrix}
+=|\symbfit{A}+\mathrm{i}\symbfit{B}|\cdot|\symbfit{A}-\mathrm{i}\symbfit{B}|
+=|\symbfit{A}+\mathrm{i}\symbfit{B}|\cdot\overline{|\symbfit{A}+\mathrm{i}\symbfit{B}|}\ge0.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 2.55}{ex:2.55-method2}求下列矩阵的行列式的值：
+\[
+\symbfit{A}=\begin{pmatrix}x&-y&-z&-w\\y&x&-w&z\\z&w&x&-y\\w&-z&y&x\end{pmatrix}.
+\]
+\par\indent 解法 2\enspace 令
+\[
+\symbfit{B}=\begin{pmatrix}x&-y\\y&x\end{pmatrix},\quad
+\symbfit{C}=\begin{pmatrix}z&w\\w&-z\end{pmatrix},
+\]
+则 \(|\symbfit{A}|=\begin{vmatrix}\symbfit{B}&-\symbfit{C}\\\symbfit{C}&\symbfit{B}\end{vmatrix}\)。由\hyperref[ex:2.71]{例 2.71} 可得
+\[
+\begin{aligned}
+|\symbfit{A}|&=|\symbfit{B}+\mathrm{i}\symbfit{C}||\symbfit{B}-\mathrm{i}\symbfit{C}|
+=\begin{vmatrix}x+\mathrm{i}z&-y+\mathrm{i}w\\y+\mathrm{i}w&x-\mathrm{i}z\end{vmatrix}
+\begin{vmatrix}x-\mathrm{i}z&-y-\mathrm{i}w\\y-\mathrm{i}w&x+\mathrm{i}z\end{vmatrix}\\
+&=(x^2+y^2+z^2+w^2)^2.\ \mdlgwhtsquare
+\end{aligned}
+\]
+%% PDF 111 / 原印 101（§2.11 标题前）
+\BookEntry{例 2.74}{ex:2.74}已知 \(\symbfit{A}\) 和 \(\symbfit{D}\) 是可逆阵，求下列分块矩阵的逆阵
+\[
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{O}&\symbfit{D}\end{pmatrix}.
+\]
+\par\indent 解\enspace 设 \(\symbfit{A},\symbfit{D}\) 分别是 \(m,n\) 阶矩阵。对下列分块矩阵进行分块初等变换，先将第二分块行左乘以 \(-\symbfit{B}\symbfit{D}^{-1}\) 加到第一分块行上去：
+\[
+\left(\begin{array}{cc:cc}\symbfit{A}&\symbfit{B}&\symbfit{I}_m&\symbfit{O}\\\symbfit{O}&\symbfit{D}&\symbfit{O}&\symbfit{I}_n\end{array}\right)
+\to\left(\begin{array}{cc:cc}\symbfit{A}&\symbfit{O}&\symbfit{I}_m&-\symbfit{B}\symbfit{D}^{-1}\\\symbfit{O}&\symbfit{D}&\symbfit{O}&\symbfit{I}_n\end{array}\right),
+\]
+再用 \(\symbfit{A}^{-1}\) 和 \(\symbfit{D}^{-1}\) 分别左乘以第一分块行及第二分块行得到：
+\[
+\left(\begin{array}{cc:cc}\symbfit{I}_m&\symbfit{O}&\symbfit{A}^{-1}&-\symbfit{A}^{-1}\symbfit{B}\symbfit{D}^{-1}\\\symbfit{O}&\symbfit{I}_n&\symbfit{O}&\symbfit{D}^{-1}\end{array}\right).
+\]
+因此原矩阵的逆阵为
+\[
+\begin{pmatrix}\symbfit{A}^{-1}&-\symbfit{A}^{-1}\symbfit{B}\symbfit{D}^{-1}\\\symbfit{O}&\symbfit{D}^{-1}\end{pmatrix}.\ \mdlgwhtsquare
+\]

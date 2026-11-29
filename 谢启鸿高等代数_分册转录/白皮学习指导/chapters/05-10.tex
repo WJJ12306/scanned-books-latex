@@ -1,0 +1,314 @@
+%% 来源：PDF 279 / 原印 269（自 §5.10 起）
+\section{结式与判别式}
+求结式和判别式通常要计算行列式，一般来说计算它们并不容易。但在一些比较简单的情形，用结式的定义往往就能得到确定的结果。下面是计算结式和判别式的几个例子。
+
+\BookEntry{例 5.65}{ex:white-5-65}
+求 \(n\) 次多项式 \(x^n+px+q\)（\(n>1\)）的判别式。
+
+\textbf{解}\enspace 设 \(f(x)=x^n+px+q,\ f'(x)=nx^{n-1}+p\)。计算下列 \(2n-1\) 阶行列式：
+\[
+R(f,f')=\begin{vmatrix}
+1&0&\cdots&0&p&q&&&\\
+ &1&0&\cdots&0&p&q&&\\
+ & &\ddots&\ddots&&\ddots&\ddots&\ddots&\\
+ & & &1&0&\cdots&0&p&q\\
+n&0&\cdots&0&p&&&&\\
+ &n&0&\cdots&0&p&&&\\
+ & &n&0&\cdots&0&p&&\\
+ & & &\ddots&\ddots&&\ddots&\ddots&\\
+ & & & &n&0&\cdots&0&p
+\end{vmatrix},
+\]
+求得
+\[
+R(f,f')=(1-n)^{n-1}p^n+n^nq^{n-1}.
+\]
+因此
+\[
+\Delta(f)=(-1)^{\frac12n(n-1)}\bigl((1-n)^{n-1}p^n+n^nq^{n-1}\bigr).\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 5.66}{ex:white-5-66}
+求下列多项式的判别式：
+
+(1) \(f(x)=x^n+2x+1\)；\qquad (2) \(f(x)=x^n+2\)；
+
+(3) \(f(x)=x^{n-1}+x^{n-2}+\cdots+x+1\)。
+
+\textbf{解}\enspace (1) 在\hyperref[ex:white-5-65]{例 5.65} 中令 \(p=2,\ q=1\)，可得
+\[
+\Delta(f)=(-1)^{\frac12n(n-1)}\bigl(2^n(1-n)^{n-1}+n^n\bigr).
+\]
+
+%% 来源：PDF 280 / 原印 270
+(2) 在\hyperref[ex:white-5-65]{例 5.65} 中令 \(p=0,\ q=2\)，可得
+\[
+\Delta(f)=(-1)^{\frac12n(n-1)}2^{n-1}n^n.
+\]
+(3) 在\hyperref[ex:white-5-65]{例 5.65} 中令 \(p=0,\ q=-1\)，可得
+\[
+\Delta(x^n-1)=(-1)^{\frac12(n-1)(n-2)}n^n.
+\]
+另一方面，由\hyperref[ex:white-5-73]{例 5.73} 可得
+\[
+\Delta(x^n-1)=\Delta((x-1)f(x))=f(1)^2\Delta(f(x)),
+\]
+因此
+\[
+\Delta(f(x))=(-1)^{\frac12(n-1)(n-2)}n^{n-2}.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 5.67}{ex:white-5-67}
+求证：多项式 \(f(x)=x^4+px+q\) 有重因式的充要条件是 \(27p^4=256q^3\)。
+
+\textbf{证明}\enspace 在\hyperref[ex:white-5-65]{例 5.65} 中令 \(n=4\)，可得 \(\Delta(f)=-27p^4+256q^3\)。因此 \(x^4+px+q\) 有重因式的充要条件是 \(27p^4=256q^3\)。\(\mdlgwhtsquare\)
+
+下面是结式与判别式的一些基本性质，它们的证明并不复杂，只需用定义直接验证即可。
+
+\BookEntry{例 5.68}{ex:white-5-68}
+设 \(f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n\)，\(g(x)=b_0x^m+b_1x^{m-1}+\cdots+b_m\)，其中 \(a_0\ne0,\ b_0\ne0\)，求证：
+
+(1) \(R(f,g)=(-1)^{mn}R(g,f)\)；
+
+(2) 若 \(a,b\) 为非零常数，\(R(af,bg)=a^mb^nR(f,g)\)。
+
+\textbf{证明}\enspace (1) 对结式定义中的行列式进行 \(mn\) 次行对换，\newline 就可以将 \(R(f,g)\) 变成 \(R(g,f)\)。因此 \(R(f,g)=\allowbreak(-1)^{mn}R(g,f)\)。
+
+(2) 用结式的行列式定义以及行列式性质即得。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.69}{ex:white-5-69}
+求证：\(R(f,g_1g_2)=R(f,g_1)R(f,g_2)\)。
+
+\textbf{证明}\enspace 设 \(f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\)，其 \(n\) 个根为 \(x_1,x_2,\cdots,x_n\)。又设 \(g_1(x)\) 和 \(g_2(x)\) 分别是 \(m_1,m_2\) 次多项式，则
+\[
+\begin{aligned}
+R(f,g_1)&=a_0^{m_1}g_1(x_1)g_1(x_2)\cdots g_1(x_n),\\
+R(f,g_2)&=a_0^{m_2}g_2(x_1)g_2(x_2)\cdots g_2(x_n),\\
+R(f,g_1g_2)&=a_0^{m_1+m_2}g_1(x_1)g_2(x_1)g_1(x_2)g_2(x_2)\cdots g_1(x_n)g_2(x_n).
+\end{aligned}
+\]
+比较上面 3 个等式即知结论成立。\(\mdlgwhtsquare\)
+
+下面的例题说明了判别式的用途。
+
+%% 来源：PDF 281 / 原印 271
+\WhiteErrataSource{281}%
+\BookEntry{例 5.70}{ex:white-5-70}
+设 \(f(x)\) 是实系数多项式，求证：
+
+(1) 若 \(\Delta(f)<0\)，则 \(f(x)\) 无重根且有奇数对虚根；
+
+(2) 若 \(\Delta(f)>0\)，则 \(f(x)\) 无重根且有偶数对虚根。
+
+\textbf{证明}\enspace 不妨设 \(f(x)\) 为 \(n\) 次首一多项式，则
+\[
+\Delta(f)=\prod_{1\le i<j\le n}(x_i-x_j)^2.
+\]
+显然若 \(\Delta(f)\ne0\)，则多项式无重根。现设 \(f(x)\) 的根如下：
+\[
+x_1,\overline{x}_1,\cdots,x_k,\overline{x}_k;\ x_{2k+1},\cdots,x_n,
+\]
+其中 \(x_i\)（\(1\le i\le k\)）为虚根，\(\overline{x}_i\) 是 \(x_i\) 的共轭虚根，\(x_j\)（\(2k+1\le j\le n\)）为实根。对判别式中各项的情况讨论如下：
+
+若 \(i,j\ge2k+1,\ i\ne j,\ x_i,x_j\) 都是实数，因此 \((x_i-x_j)^2>0\)。
+
+若 \(i\le k,\ j\ge2k+1\)，则 \((x_i-x_j)(\overline{x}_i-x_j)\) 是实数，因此 \((x_i-x_j)^2(\overline{x}_i-x_j)^2>0\)。
+
+若 \(i,j\le k,\ i\ne j\)，则 \((x_i-x_j)(x_i-\overline{x}_j)(\overline{x}_i-x_j)(\overline{x}_i-\overline{x}_j)\) 是实数，因此 \((x_i-x_j)^2(x_i-\overline{x}_j)^2(\overline{x}_i-x_j)^2(\overline{x}_i-\overline{x}_j)^2>0\)。
+
+若 \(i\le k,\ x_i-\overline{x}_i\) 为纯虚数，故 \((x_i-\overline{x}_i)^2<0\)。
+
+因此若 \(\Delta(f)>0\)，则虚根对数为偶数；若 \(\Delta(f)<0\)，则虚根对数为奇数。\(\mdlgwhtsquare\)
+
+下面几道例题涉及判别式的进一步性质，虽然证明比较繁琐，但思路并不复杂，只需利用判别式的定义公式进行计算即可。计算的时候请注意根的分类。
+
+\BookEntry{例 5.71}{ex:white-5-71}
+设 \(f(x)\) 是数域 \(\mathbb F\) 上的多项式，已知 \(\Delta(f(x))\)，求 \(\Delta(f(x^2))\)。
+
+\textbf{解法 1}\enspace 设 \(f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n\)，令 \(g=f/a_0\)。由\hyperref[ex:white-5-74]{例 5.74} 对首一多项式 \(g(x)\) 与 \(x^2\) 应用判别式公式，得 \(\Delta(g(x^2))=(-4)^n(a_n/a_0)(\Delta(g(x)))^2\)。次数为 \(d\) 的多项式乘以 \(a_0\) 时判别式乘以 \(a_0^{2d-2}\)。分别取 \(d=2n,n\)，得到
+\[
+\Delta(f(x^2))=(-4)^na_0a_n(\Delta(f(x)))^2.
+\]
+\textbf{解法 2}\enspace 设 \(f(x)\) 的根为 \(x_1,x_2,\cdots,x_n\)，则 \(f(x^2)\) 的根为 \(\pm\sqrt{x_i}\)（\(1\le i\le n\)）。
+\[
+\begin{aligned}
+\Delta(f(x^2))
+&=a_0^{4n-2}\prod_{1\le i<j\le n}(\sqrt{x_i}+\sqrt{x_j})^2(\sqrt{x_i}-\sqrt{x_j})^2\\
+&\qquad\times(-\sqrt{x_i}+\sqrt{x_j})^2(-\sqrt{x_i}-\sqrt{x_j})^2
+  \cdot\prod_{i=1}^n(\sqrt{x_i}+\sqrt{x_i})^2\\
+&=a_0^{4n-2}\left(\prod_{1\le i<j\le n}(x_i-x_j)^4\right)\cdot4^n x_1x_2\cdots x_n\\
+&=a_0^{4n-2}\left(\prod_{1\le i<j\le n}(x_i-x_j)^4\right)\cdot4^n(-1)^n\frac{a_n}{a_0}\\
+&=(-4)^na_0a_n(\Delta(f(x)))^2.\quad\mdlgwhtsquare
+\end{aligned}
+\]
+
+%% 来源：PDF 282 / 原印 272
+\BookEntry{例 5.72}{ex:white-5-72}
+设 \(f(x)\) 和 \(g(x)\) 是次数大于 1 的多项式，求证：
+\[
+\Delta(f(x)g(x))=\Delta(f(x))\Delta(g(x))R(f,g)^2.
+\]
+\textbf{证明}\enspace 设
+\[
+\begin{aligned}
+f(x)&=a_0x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n,\\
+g(x)&=b_0x^m+b_1x^{m-1}+\cdots+b_{m-1}x+b_m,
+\end{aligned}
+\]
+且 \(f(x),g(x)\) 的根分别是
+\[
+x_1,x_2,\cdots,x_n;\ x_{n+1},x_{n+2},\cdots,x_{n+m},
+\]
+则
+\[
+\Delta(f(x)g(x))=(a_0b_0)^{2(n+m)-2}\prod_{1\le i<j\le n+m}(x_i-x_j)^2.
+\]
+现将乘积中的因式作如下分类：若 \(i\le n,\ j\le n\)，则
+\[
+a_0^{2n-2}\prod_{1\le i<j\le n}(x_i-x_j)^2=\Delta(f(x));
+\]
+若 \(i>n,\ j>n\)，则
+\[
+b_0^{2m-2}\prod_{n+1\le i<j\le n+m}(x_i-x_j)^2=\Delta(g(x));
+\]
+若 \(i\le n,\ j>n\)，则
+\[
+a_0^{2m}b_0^{2n}\prod_{1\le i\le n<j\le n+m}(x_i-x_j)^2=R(f,g)^2.
+\]
+因此便有
+\[
+\Delta(f(x)g(x))=\Delta(f(x))\Delta(g(x))R(f,g)^2.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 5.73}{ex:white-5-73}
+设 \(g(x)\) 是次数大于 1 的多项式，求证：
+\[
+\Delta((x-a)g(x))=g(a)^2\Delta(g(x)).
+\]
+\textbf{证明}\enspace 设 \(g(x)=b_0x^m+b_1x^{m-1}+\cdots+b_{m-1}x+b_m\)，其根为 \(x_1,\cdots,x_m\)，则
+\[
+\begin{aligned}
+\Delta((x-a)g(x))
+&=b_0^{2m}\prod_{i=1}^{m}(a-x_i)^2\prod_{1\le i<j\le m}(x_i-x_j)^2\\
+&=\bigl(b_0(a-x_1)\cdots(a-x_m)\bigr)^2\cdot b_0^{2m-2}
+  \prod_{1\le i<j\le m}(x_i-x_j)^2\\
+&=g(a)^2\Delta(g(x)).\quad\mdlgwhtsquare
+\end{aligned}
+\]
+
+%% 来源：PDF 283 / 原印 273
+\WhiteErrataSource{283}%
+\textbf{注}\enspace 只有当多项式 \(f(x),g(x)\) 的次数都大于 0 时，其结式 \(R(f(x),g(x))\) 的定义才有意义。同理，只有当 \(f(x)\) 的次数大于 1 时，其判别式 \(\Delta(f(x))\) 的定义才有意义。当然我们也可以作一些人为的规定，例如，若 \(g(x)=c\) 是一个非零常数多项式，则约定 \(R(f(x),g(x))=c^n\)，其中 \(n=\deg f(x)\)；若 \(f(x)\) 是一个一次多项式，则约定 \(\Delta(f(x))=1\)。我们不难发现这些约定可以完美地融入到已证明的关于结式和判别式的结果中。特别地，\hyperref[ex:white-5-72]{例 5.72} 和例 5.73 的结论也适合 \(\deg f(x)=1\) 或 \(\deg g(x)=1\) 的情形，并且例 5.73 也可以看成是\hyperref[ex:white-5-72]{例 5.72} 的特例。因此从某种意义上说，这些关于结式和判别式的约定都是自然的。
+
+\BookEntry{例 5.74}{ex:white-5-74}
+设 \(f(x)=g(h(x))\)，其中 \(h(x)\) 是 \(m\) 次首一多项式，\(g(x)\) 是 \(n\) 次首一多项式，其根为 \(x_1,x_2,\cdots,x_n\)，求证：
+\[
+\Delta(f(x))=\Delta(g(x))^m\Delta(h(x)-x_1)\Delta(h(x)-x_2)\cdots\Delta(h(x)-x_n).
+\]
+\textbf{证法 1}\enspace 由假设 \(g(x)\) 的根为 \(x_1,x_2,\cdots,x_n\)，故有
+\[
+f(x)=g(h(x))=(h(x)-x_1)(h(x)-x_2)\cdots(h(x)-x_n).
+\]
+又设
+\[
+h(x)-x_i=(x-u_{i1})(x-u_{i2})\cdots(x-u_{im}),\quad 1\le i\le n,
+\]
+于是 \(u_{ij}\)（\(1\le i\le n,\ 1\le j\le m\)）就是 \(f(x)\) 的全部根。对二重足标引进序如下：\((i,j)<(k,l)\) 当且仅当 \(i<k\) 或 \(i=k,\ j<l\)。由题目条件可知 \(f(x)\) 是首一多项式，因此
+\[
+\Delta(f(x))=\prod_{(i,j)<(i',j')}(u_{ij}-u_{i'j'})^2.
+\]
+对上式乘积中的因子进行分类。第一类（第一个足标相同）：
+\[
+\Delta(h(x)-x_i)=\prod_{1\le j<j'\le m}(u_{ij}-u_{ij'})^2,
+\]
+因此
+\[
+\prod_{i=1}^n\Delta(h(x)-x_i)=\prod_{i=1}^n\prod_{1\le j<j'\le m}(u_{ij}-u_{ij'})^2.
+\]
+第二类（第一个足标不同）：注意到对固定的 \(i\)，\(u_{ij}\) 是 \(h(x)-x_i\) 的根，因此 \(h(u_{ij})=x_i\)。
+
+%% 来源：PDF 284 / 原印 274
+又
+\[
+\begin{aligned}
+h(u_{i1})-x_{i'}&=(u_{i1}-u_{i'1})(u_{i1}-u_{i'2})\cdots(u_{i1}-u_{i'm}),\quad i+1\le i'\le n;\\
+h(u_{i2})-x_{i'}&=(u_{i2}-u_{i'1})(u_{i2}-u_{i'2})\cdots(u_{i2}-u_{i'm}),\quad i+1\le i'\le n;\\
+&\qquad\cdots\cdots\cdots\cdots\\
+h(u_{im})-x_{i'}&=(u_{im}-u_{i'1})(u_{im}-u_{i'2})\cdots(u_{im}-u_{i'm}),\quad i+1\le i'\le n.
+\end{aligned}
+\]
+上述诸式之积等于
+\[
+(h(u_{i1})-x_{i'})(h(u_{i2})-x_{i'})\cdots(h(u_{im})-x_{i'})=(x_i-x_{i'})^m.
+\]
+因此
+\[
+\prod_{\substack{1\le i<i'\le n\\1\le j,j'\le m}}(u_{ij}-u_{i'j'})^2
+=\prod_{1\le i<i'\le n}(x_i-x_{i'})^{2m}=\Delta(g(x))^m.
+\]
+综上所述，便有
+\[
+\Delta(f(x))=\Delta(g(x))^m\Delta(h(x)-x_1)\Delta(h(x)-x_2)\cdots\Delta(h(x)-x_n).
+\]
+\textbf{证法 2}\enspace 由\hyperref[ex:white-5-69]{例 5.69}，我们有
+\[
+\begin{aligned}
+\Delta(f)&=(-1)^{\frac12mn(mn-1)}R(f,f'),\\
+R(f,f')&=R(g(h(x)),g'(h(x))h'(x))\\
+&=R(g(h(x)),g'(h(x)))R(g(h(x)),h'(x)),
+\end{aligned}
+\]
+\[
+\begin{aligned}
+R(g(h(x)),g'(h(x)))&=\prod_{i=1}^n\prod_{j=1}^m g'(h(u_{ij}))\\
+&=\prod_{i=1}^n g'(x_i)^m=(-1)^{\frac12mn(n-1)}\Delta(g(x))^m,
+\end{aligned}
+\]
+\[
+\begin{aligned}
+R(g(h(x)),h'(x))&=\prod_{i=1}^n\prod_{j=1}^m h'(u_{ij})\\
+&=(-1)^{\frac12mn(m-1)}\prod_{i=1}^n\Delta(h(x)-x_i).
+\end{aligned}
+\]
+
+%% 来源：PDF 285 / 原印 275（至 §5.11 前）
+\WhiteErrataSource{285}%
+因为
+\[
+\frac12mn(mn-1)-\frac12mn(n-1)-\frac12mn(m-1)=\frac12m(m-1)n(n-1)
+\]
+是一个偶数，因此结论成立。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.75}{ex:white-5-75}
+求参数曲线
+\(\begin{cases}x=2(t+1)/(t^2+1)\\y=t^2/(2t-1)\end{cases}\)
+的直角坐标方程。
+
+\textbf{解}\enspace 去分母得方程组
+\[
+\begin{cases}
+xt^2-2t+(x-2)=0,\\
+t^2-2yt+y=0.
+\end{cases}
+\]
+令
+\[
+\begin{cases}
+f(t)=xt^2-2t+(x-2),\\
+g(t)=t^2-2yt+y,
+\end{cases}
+\]
+由 \(t\) 决定的参数曲线上的一点相当于方程组有公共根，因此
+\[
+R(f,g)=\begin{vmatrix}
+x&-2&x-2&0\\
+0&x&-2&x-2\\
+1&-2y&y&0\\
+0&1&-2y&y
+\end{vmatrix}=0.
+\]
+求出行列式，并要求 \(g(t)\) 有实根，得到实参数曲线的直角坐标条件
+\[
+ 5x^2y^2-2x^2y-12xy^2+x^2-4x+12y+4=0,\qquad y(y-1)\ge0.
+\]
+事实上，\(g(t)\) 是首一二次式，结式为零等价于 \(f(t),g(t)\) 有公共复根，这也适用于 \(x=0\) 时 \(f(t)\) 降为一次式。由 \(y(y-1)\ge0\)，\(g(t)\) 的根均为实数，且 \(g(1/2)=1/4\)，故公共根是可代回原式的实参数。反之，原曲线上的点满足这两个条件。\(\mdlgwhtsquare\)

@@ -1,0 +1,149 @@
+% 原 PDF 519，原印 509。自 §9.4 标题起。
+\section{伴随}
+伴随是内积空间理论中最重要的概念之一。在处理有关伴随的问题时，除了运用直接验证法外，也常常采用矩阵方法。如果线性变换 $\varphi$ 在一组标准正交基下的表示矩阵为 $\symbfit{A}$，则其伴随 $\varphi^*$ 在同一组标准正交基下的表示矩阵为 $\symbfit{A}'$（欧氏空间）或 $\overline{\symbfit{A}}'$（酉空间）。这使我们能用矩阵来讨论有关问题，\hyperref[ex:9.23]{例 9.23}、\hyperref[ex:9.24]{例 9.24} 和\hyperref[ex:9.25]{例 9.25} 就是非常典型的例子。\hyperref[ex:9.28]{例 9.28} 是正规算子及其伴随的基本性质，它在后面有重要的用途。
+
+\BookEntry{例 9.23}{ex:9.23}
+设 $V$ 是有限维内积空间，$\varphi,\psi$ 是 $V$ 上的线性变换，$c$ 是常数，求证：
+\begin{enumerate}[label=(\arabic*)]
+\item $(\varphi+\psi)^*=\varphi^*+\psi^*$；
+\item $(c\varphi)^*=\bar c\varphi^*$；
+\item $(\varphi\psi)^*=\psi^*\varphi^*$；
+\item $(\varphi^*)^*=\varphi$；
+\item 若 $\varphi$ 可逆，则 $\varphi^*$ 也可逆，此时 $(\varphi^*)^{-1}=(\varphi^{-1})^*$。
+\end{enumerate}
+证法 1\quad 设 $\varphi,\psi$ 在 $V$ 的一组标准正交基下的表示矩阵为 $\symbfit{A},\symbfit{B}$，则 $\varphi^*,\psi^*$ 在同一组标准正交基下的表示矩阵为 $\overline{\symbfit{A}}',\overline{\symbfit{B}}'$。由线性变换和表示矩阵的一一对应，我们只要验证矩阵的共轭转置满足上述 5 条性质即可，而这些都是显然的。
+
+证法 2\quad 我们也可以直接用伴随的定义来证明，下面以 (3) 为例，其余的留给读者自行验证。对任意的 $\symbfit{\alpha},\symbfit{\beta}\in V$，有
+\[
+\begin{aligned}
+((\varphi\psi)(\symbfit{\alpha}),\symbfit{\beta})
+&=(\varphi(\psi(\symbfit{\alpha})),\symbfit{\beta})=(\psi(\symbfit{\alpha}),\varphi^*(\symbfit{\beta}))\\
+&=(\symbfit{\alpha},\psi^*(\varphi^*(\symbfit{\beta})))=(\symbfit{\alpha},(\psi^*\varphi^*)(\symbfit{\beta})),
+\end{aligned}
+\]
+由伴随的唯一性即得 $(\varphi\psi)^*=\psi^*\varphi^*$。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.24}{ex:9.24}
+设 $\varphi$ 是有限维内积空间 $V$ 上的线性变换，求证：若 $\varphi$ 的全体特征值为 $\lambda_1,\lambda_2,\dots,\lambda_n$，则 $\varphi^*$ 的全体特征值为 $\overline{\lambda_1},\overline{\lambda_2},\dots,\overline{\lambda_n}$。
+
+证明\quad 取 $V$ 的一组标准正交基，设 $\symbfit{A}$ 是 $\varphi$ 的表示矩阵，则无论 $V$ 是酉空间还是欧氏空间，$\varphi^*$ 的表示矩阵总可写为 $\overline{\symbfit{A}}'$。由假设
+\[
+|\lambda\symbfit{I}_n-\symbfit{A}|=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n),
+\]
+% 原 PDF 520，原印 510。
+令 $\lambda=\bar\mu$，则有
+\[
+\begin{aligned}
+|\lambda\symbfit{I}_n-\overline{\symbfit{A}}'|&=|\bar\mu\symbfit{I}_n-\overline{\symbfit{A}}|=\overline{|\mu\symbfit{I}_n-\symbfit{A}|}
+=\overline{(\mu-\lambda_1)(\mu-\lambda_2)\cdots(\mu-\lambda_n)}\\
+&=(\bar\mu-\overline{\lambda_1})(\bar\mu-\overline{\lambda_2})\cdots(\bar\mu-\overline{\lambda_n})\\
+&=(\lambda-\overline{\lambda_1})(\lambda-\overline{\lambda_2})\cdots(\lambda-\overline{\lambda_n}),
+\end{aligned}
+\]
+故结论成立。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.25}{ex:9.25}
+设 $\varphi$ 是有限维内积空间 $V$ 上的线性变换，$\varphi$ 的极小多项式为 $g(x)$，证明：$\varphi^*$ 的极小多项式为 $\bar g(x)$，这里 $\bar g(x)$ 的系数等于 $g(x)$ 系数的共轭。
+
+证明\quad 取 $V$ 的一组标准正交基，设 $\symbfit{A}$ 是 $\varphi$ 的表示矩阵，则无论 $V$ 是酉空间还是欧氏空间，$\varphi^*$ 的表示矩阵总可写为 $\overline{\symbfit{A}}'$。注意到 $g(\symbfit{A})=\symbfit{O}$ 当且仅当 $\bar g(\overline{\symbfit{A}}')=\symbfit{O}$，故结论成立。 $\mdlgwhtsquare$
+
+\hyperref[ex:9.26]{下面的例题}提供了处理内积空间中相关问题的归纳基础。
+
+\BookEntry{例 9.26}{ex:9.26}
+设 $\varphi$ 是内积空间 $V$ 上的线性变换，若 $U$ 是 $\varphi$ 的不变子空间，求证：$U^\perp$ 是 $\varphi^*$ 的不变子空间。
+
+证明\quad 任取 $\symbfit{\alpha}\in U$，$\symbfit{\beta}\in U^\perp$，由 $(\symbfit{\alpha},\varphi^*(\symbfit{\beta}))=(\varphi(\symbfit{\alpha}),\symbfit{\beta})=0$ 即得结论。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.27}{ex:9.27}
+设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的线性变换，求证：$\operatorname{Im}\varphi^*=(\operatorname{Ker}\varphi)^\perp$。
+
+证明\quad 由\hyperref[ex:9.18]{例 9.18} 可知，只要证明 $\operatorname{Ker}\varphi=(\operatorname{Im}\varphi^*)^\perp$ 即可。一方面，任取 $\symbfit{\alpha}\in\operatorname{Ker}\varphi$，则对任一 $\symbfit{\beta}\in V$ 有 $(\symbfit{\alpha},\varphi^*(\symbfit{\beta}))=(\varphi(\symbfit{\alpha}),\symbfit{\beta})=(\symbf{0},\symbfit{\beta})=0$，即 $\symbfit{\alpha}\in(\operatorname{Im}\varphi^*)^\perp$，于是 $\operatorname{Ker}\varphi\subseteq(\operatorname{Im}\varphi^*)^\perp$。另一方面，任取 $\symbfit{\alpha}\in(\operatorname{Im}\varphi^*)^\perp$，则对任一 $\symbfit{\beta}\in V$ 有 $0=(\symbfit{\alpha},\varphi^*(\symbfit{\beta}))=(\varphi(\symbfit{\alpha}),\symbfit{\beta})$，令 $\symbfit{\beta}=\varphi(\symbfit{\alpha})$ 或由\hyperref[ex:9.2]{例 9.2} 即得 $\varphi(\symbfit{\alpha})=\symbf{0}$，即 $\symbfit{\alpha}\in\operatorname{Ker}\varphi$，于是 $(\operatorname{Im}\varphi^*)^\perp\subseteq\operatorname{Ker}\varphi$，因此结论得证。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.28}{ex:9.28}
+设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的正规算子，$\symbfit{\alpha}$ 是 $V$ 中的非零向量，求证：$\symbfit{\alpha}$ 是 $\varphi$ 属于特征值 $\lambda$ 的特征向量的充要条件是 $\symbfit{\alpha}$ 是 $\varphi^*$ 属于特征值 $\bar\lambda$ 的特征向量。
+
+证明\quad 先证明对任意的 $\symbfit{\alpha}\in V$，有 $\lVert\varphi(\symbfit{\alpha})\rVert=\lVert\varphi^*(\symbfit{\alpha})\rVert$。因为 $\varphi$ 是正规算子，故
+\[
+\begin{aligned}
+\lVert\varphi(\symbfit{\alpha})\rVert^2
+&=(\varphi(\symbfit{\alpha}),\varphi(\symbfit{\alpha}))=(\symbfit{\alpha},\varphi^*\varphi(\symbfit{\alpha}))\\
+&=(\symbfit{\alpha},\varphi\varphi^*(\symbfit{\alpha}))=(\varphi^*(\symbfit{\alpha}),\varphi^*(\symbfit{\alpha}))=\lVert\varphi^*(\symbfit{\alpha})\rVert^2.
+\end{aligned}
+\]
+又因为 $(\lambda I-\varphi)^*=\bar\lambda I-\varphi^*$，且 $(\lambda I-\varphi)(\bar\lambda I-\varphi^*)=(\bar\lambda I-\varphi^*)(\lambda I-\varphi)$，所以 $\lambda I-\varphi$ 也是正规算子。于是
+\[
+\lVert(\lambda I-\varphi)(\symbfit{\alpha})\rVert=\lVert(\bar\lambda I-\varphi^*)(\symbfit{\alpha})\rVert
+\]
+% 原 PDF 521，原印 511。
+\WhiteErrataSource{521}%
+对任意的 $\symbfit{\alpha}$ 成立，从而 $(\lambda I-\varphi)(\symbfit{\alpha})=\symbf{0}$ 当且仅当 $(\bar\lambda I-\varphi^*)(\symbfit{\alpha})=\symbf{0}$。 $\mdlgwhtsquare$
+
+下面我们来看几个求伴随算子的具体例子。
+
+\BookEntry{例 9.29}{ex:9.29}
+设 $V$ 是由 $n$ 阶实矩阵全体构成的欧氏空间（取 Frobenius 内积），$V$ 上的线性变换 $\varphi$ 定义为 $\varphi(\symbfit{A})=\symbfit{P}\symbfit{A}\symbfit{Q}$，其中 $\symbfit{P},\symbfit{Q}\in V$。
+\begin{enumerate}[label=(\arabic*)]
+\item 求 $\varphi$ 的伴随 $\varphi^*$；
+\item 若 $\symbfit{P},\symbfit{Q}$ 都是可逆矩阵，求证：$\varphi$ 是正交算子的充要条件是 $\symbfit{P}'\symbfit{P}=c\symbfit{I}_n$，$\symbfit{Q}\symbfit{Q}'=c^{-1}\symbfit{I}_n$，其中 $c$ 是正实数；
+\item 若 $\symbfit{P},\symbfit{Q}$ 都是可逆矩阵，求证：$\varphi$ 是自伴随算子的充要条件是 $\symbfit{P}'=\varepsilon\symbfit{P}$，$\symbfit{Q}'=\varepsilon\symbfit{Q}$，其中同一个 $\varepsilon\in\{1,-1\}$；
+\item 若 $\symbfit{P},\symbfit{Q}$ 都是可逆矩阵，求证：$\varphi$ 是正规算子的充要条件是 $\symbfit{P},\symbfit{Q}$ 都是正规矩阵。
+\end{enumerate}
+
+解\quad (1) 对任意的 $\symbfit{A},\symbfit{B}\in V$，由迹的交换性可得
+\[
+(\varphi(\symbfit{A}),\symbfit{B})=\operatorname{tr}(\symbfit{P}\symbfit{A}\symbfit{Q}\symbfit{B}')=\operatorname{tr}(\symbfit{A}\symbfit{Q}\symbfit{B}'\symbfit{P})
+=\operatorname{tr}\bigl(\symbfit{A}(\symbfit{P}'\symbfit{B}\symbfit{Q}')'\bigr)=(\symbfit{A},\symbfit{P}'\symbfit{B}\symbfit{Q}').
+\]
+定义 $V$ 上的线性变换 $\psi$ 为 $\psi(\symbfit{B})=\symbfit{P}'\symbfit{B}\symbfit{Q}'$，则上式即为 $(\varphi(\symbfit{A}),\symbfit{B})=(\symbfit{A},\psi(\symbfit{B}))$。由伴随的唯一性即得 $\varphi^*=\psi$。
+
+(2) 若 $\varphi$ 是正交算子，即 $\varphi^*\varphi=I_V$，则由 (1) 可知，$\symbfit{P}'\symbfit{P}\symbfit{A}\symbfit{Q}\symbfit{Q}'=\symbfit{A}$ 对任意的 $\symbfit{A}\in V$ 成立。由 $\symbfit{Q}$ 的非异性可得 $\symbfit{P}'\symbfit{P}\symbfit{A}=\symbfit{A}(\symbfit{Q}\symbfit{Q}')^{-1}$ 对任意的 $\symbfit{A}\in V$ 成立。令 $\symbfit{A}=\symbfit{I}_n$ 可得 $\symbfit{P}'\symbfit{P}=(\symbfit{Q}\symbfit{Q}')^{-1}$，因此上式即言 $\symbfit{P}'\symbfit{P}$ 与任意的 $\symbfit{A}$ 均乘法可交换，于是存在实数 $c$，使得 $\symbfit{P}'\symbfit{P}=c\symbfit{I}_n$。又 $\symbfit{P}$ 可逆，故 $\symbfit{P}'\symbfit{P}$ 正定，从而 $c>0$，由此即得必要性。充分性显然成立。
+
+(3) 若 $\varphi$ 是自伴随算子，即 $\varphi^*=\varphi$，则由 (1) 可知，$\symbfit{P}'\symbfit{A}\symbfit{Q}'=\symbfit{P}\symbfit{A}\symbfit{Q}$ 对任意的 $\symbfit{A}\in V$ 成立。由 $\symbfit{P},\symbfit{Q}$ 的非异性可得 $\symbfit{P}^{-1}\symbfit{P}'\symbfit{A}=\symbfit{A}\symbfit{Q}(\symbfit{Q}')^{-1}$ 对任意的 $\symbfit{A}\in V$ 成立。令 $\symbfit{A}=\symbfit{I}_n$ 可得 $\symbfit{P}^{-1}\symbfit{P}'=\symbfit{Q}(\symbfit{Q}')^{-1}$，因此上式即言 $\symbfit{P}^{-1}\symbfit{P}'$ 与任意的 $\symbfit{A}$ 均乘法可交换，于是存在实数 $c$，使得 $\symbfit{P}^{-1}\symbfit{P}'=c\symbfit{I}_n$，即 $\symbfit{P}'=c\symbfit{P}$。此式转置后可得 $\symbfit{P}=c\symbfit{P}'=c^2\symbfit{P}$，又 $\symbfit{P}$ 可逆，故 $c^2=1$，从而 $c=\pm1$，由此即得必要性。充分性显然成立。
+
+(4) 若 $\varphi$ 是正规算子，即 $\varphi^*\varphi=\varphi\varphi^*$，则由 (1) 可知，$\symbfit{P}'\symbfit{P}\symbfit{A}\symbfit{Q}\symbfit{Q}'=\symbfit{P}\symbfit{P}'\symbfit{A}\symbfit{Q}'\symbfit{Q}$ 对任意的 $\symbfit{A}\in V$ 成立。由 $\symbfit{P},\symbfit{Q}$ 的非异性可得 $(\symbfit{P}\symbfit{P}')^{-1}\symbfit{P}'\symbfit{P}\symbfit{A}=\symbfit{A}\symbfit{Q}'\symbfit{Q}(\symbfit{Q}\symbfit{Q}')^{-1}$ 对任意的 $\symbfit{A}\in V$ 成立。令 $\symbfit{A}=\symbfit{I}_n$ 可得 $(\symbfit{P}\symbfit{P}')^{-1}\symbfit{P}'\symbfit{P}=\symbfit{Q}'\symbfit{Q}(\symbfit{Q}\symbfit{Q}')^{-1}$，因此上式即言 $(\symbfit{P}\symbfit{P}')^{-1}\symbfit{P}'\symbfit{P}$ 与任意的 $\symbfit{A}$ 均乘法可交换，于是存在实数 $c$，使得 $(\symbfit{P}\symbfit{P}')^{-1}\symbfit{P}'\symbfit{P}=c\symbfit{I}_n$，即 $\symbfit{P}'\symbfit{P}=c\symbfit{P}\symbfit{P}'$。上式两边同时取迹，由于 $\symbfit{P}$ 可逆，故 $\operatorname{tr}(\symbfit{P}'\symbfit{P})=\operatorname{tr}(\symbfit{P}\symbfit{P}')>0$，从而 $c=1$，由此即得必要性。充分性显然成立。 $\mdlgwhtsquare$
+
+% 原 PDF 522，原印 512。
+\WhiteErrataSource{522}%
+\BookEntry{第 2 章解答题 15}{ex:ch2-answer15-in-9.4}
+设 $\symbfit{A}=(a_{ij})$ 为 $n$ 阶方阵，定义函数 $f(\symbfit{A})=\sum_{i,j=1}^n a_{ij}^2$。设 $\symbfit{P}$ 为 $n$ 阶可逆矩阵，使得对任意的 $n$ 阶方阵 $\symbfit{A}$ 成立：$f(\symbfit{P}\symbfit{A}\symbfit{P}^{-1})=f(\symbfit{A})$。证明：存在非零常数 $c$，使得 $\symbfit{P}'\symbfit{P}=c\symbfit{I}_n$。
+
+证法 2\quad 我们把数域限定在实数域上，并取 $V=M_n(\mathbb R)$ 上的 Frobenius 内积，则 $f(\symbfit{A})=\sum_{i,j=1}^n a_{ij}^2=\lVert \symbfit{A}\rVert^2$。设 $\varphi(\symbfit{A})=\symbfit{P}\symbfit{A}\symbfit{P}^{-1}$ 为 $V$ 上的线性变换，则题目条件可改写为 $\lVert\varphi(\symbfit{A})\rVert=\lVert \symbfit{A}\rVert$ 对任意的 $\symbfit{A}\in V$ 成立，于是 $\varphi$ 是正交算子，从而由\hyperref[ex:9.29]{例 9.29} (2) 即得结论。 $\mdlgwhtsquare$
+
+\BookEntry{例 9.30}{ex:9.30}
+设 $V$ 是 $n$ 阶实对称矩阵构成的欧氏空间（取 Frobenius 内积）。
+\begin{enumerate}[label=(\arabic*)]
+\item 求出 $V$ 的一组标准正交基；
+\item 设 $\symbfit{T}$ 是一个 $n$ 阶实矩阵，$V$ 上的线性变换 $\varphi$ 定义为 $\varphi(\symbfit{A})=\symbfit{T}'\symbfit{A}\symbfit{T}$，求证：$\varphi$ 是自伴随算子的充要条件是 $\symbfit{T}$ 为对称矩阵或反对称矩阵。
+\end{enumerate}
+
+证明\quad (1) 记 $\symbfit{E}_{ij}$ 为 $n$ 阶基础矩阵，则容易验证下列矩阵构成了 $V$ 的一组标准正交基：
+\[
+\symbfit{E}_{ii}\ (1\le i\le n);\qquad \frac1{\sqrt2}(\symbfit{E}_{ij}+\symbfit{E}_{ji})\ (1\le i<j\le n).
+\]
+(2) 先证充分性。若 $\symbfit{T}$ 为对称矩阵或反对称矩阵，则由\hyperref[ex:9.29]{例 9.29} 可知，
+\[
+\varphi^*(\symbfit{A})=(\symbfit{T}')'\symbfit{A}\symbfit{T}'=\symbfit{T}\symbfit{A}\symbfit{T}'=\symbfit{T}'\symbfit{A}\symbfit{T}=\varphi(\symbfit{A})
+\]
+对任一 $\symbfit{A}\in V$ 成立，故 $\varphi=\varphi^*$ 是自伴随算子。
+
+再证必要性。若 $\varphi$ 是自伴随算子，则同上理由可得 $\symbfit{T}\symbfit{A}\symbfit{T}'=\symbfit{T}'\symbfit{A}\symbfit{T}$ 对任一 $\symbfit{A}\in V$ 成立。设 $\symbfit{T}=(t_{ij})$，令 $\symbfit{A}=\symbfit{E}_{ij}+\symbfit{E}_{ji}$ 代入上述等式可得
+\begin{equation}\label{eq:9.7}
+t_{ik}t_{jl}+t_{il}t_{jk}=t_{ki}t_{lj}+t_{li}t_{kj}
+\end{equation}
+对一切 $i,j,k,l$ 都成立。令 $k=l$，则可得
+\[
+t_{ik}t_{jk}=t_{ki}t_{kj}
+\]
+对一切 $i,j,k$ 都成立。进一步令 $i=j$，则可得 $t_{ik}^2=t_{ki}^2$ 对一切 $i,k$ 都成立，因此 $t_{ik}=t_{ki}$ 或 $t_{ik}=-t_{ki}$。假设有某对指标 \(i,k\)（允许 \(i=k\)）满足 $t_{ik}=t_{ki}\ne0$；又有某个 $t_{uv}=-t_{vu}\ne0$，则从 $t_{ik}t_{uk}=t_{ki}t_{ku}$ 可推出 $t_{uk}=t_{ku}$。这时若 $t_{uk}\ne0$，则从 $t_{uk}t_{uv}=t_{ku}t_{vu}$ 可推出 $t_{uv}=t_{vu}$，矛盾。若 $t_{uk}=0$，则在 (9.7) 式中令 $j=u,l=v$，仍可推出 $t_{uv}=t_{vu}$，依然矛盾。于是或者 $t_{ik}=t_{ki}$ 对一切 $i,k$ 成立，或者 $t_{ik}=-t_{ki}$ 对一切 $i,k$ 成立，即 $\symbfit{T}$ 或者是对称矩阵，或者是反对称矩阵。 $\mdlgwhtsquare$
+
+有限维内积空间上的线性算子必存在伴随算子，然而\hyperref[ex:9.31]{下面的例题}告诉我们，无限维内积空间上线性算子的伴随算子可能不存在。这一事实也反映了有限维内积空间与无限维内积空间之间的区别。
+% 原 PDF 523，原印 513。至 §9.5 标题前。
+\BookEntry{例 9.31}{ex:9.31}
+设 $U=\mathbb R[x]$，取\hyperref[ex:9.1]{例 9.1} (6) 中的内积。任取 $f(x),g(x)\in U$，若设某些系数为零，则可将它们都写成统一的形式：$f(x)=a_0+a_1x+\cdots+a_nx^n$，$g(x)=b_0+b_1x+\cdots+b_nx^n$。
+\begin{enumerate}[label=(\arabic*)]
+\item 线性变换 $\varphi$ 定义为 $\varphi(f(x))=a_1+a_2x+\cdots+a_nx^{n-1}$，试求 $\varphi$ 的伴随；
+\item 线性变换 $\varphi$ 定义为 $\varphi(f(x))=a_0+a_1(1+x)+a_2(1+x+x^2)+\cdots+a_n(\sum_{i=0}^n x^i)$，求证：$\varphi$ 的伴随不存在。
+\end{enumerate}
+证明\quad (1) 经简单的计算可知，$\varphi^*(g(x))=b_0x+b_1x^2+\cdots+b_{n-1}x^n+b_nx^{n+1}$。
+
+(2) 注意到 $(f(x),x^i)=a_i$，也就是说 $f(x)$ 和 $x^i$ 的内积就是 $f(x)$ 的 $x^i$ 项系数。用反证法来证明，设 $\varphi$ 的伴随算子 $\varphi^*$ 存在，我们来推出矛盾。对任意的 $n\ge m$，我们有 $(\varphi(x^n),x^m)=(1+x+\cdots+x^n,x^m)=1$，故 $(x^n,\varphi^*(x^m))=1$ 对任意给定的 $m$ 以及所有的 $n\ge m$ 都成立，这说明 $\varphi^*(x^m)$ 有无穷多个单项的系数不为零，这与 $\varphi^*(x^m)$ 是多项式相矛盾。因此 $\varphi$ 的伴随不存在。 $\mdlgwhtsquare$

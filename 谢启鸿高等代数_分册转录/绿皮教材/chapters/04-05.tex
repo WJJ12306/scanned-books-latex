@@ -1,0 +1,111 @@
+\section{不变子空间}
+\SourcePage{221}{205}
+设 $V$ 是数域 $\mathbb K$ 上的线性空间，$\varphi$ 是 $V$ 上的线性变换。现在我们来研究由 $\varphi$ 决定的一类子空间——不变子空间。不变子空间的理论对以后我们将要学习的相似标准型理论有重要的意义。
+
+\BookEntry{定义 4.5.1}{def:4.5.1}
+设 $\varphi$ 是线性空间 $V$ 上的线性变换，$U$ 是 $V$ 的子空间，若 $U$ 适合条件
+\[
+\varphi(U)\subseteq U,
+\]
+则称 $U$ 是 $\varphi$ 的不变子空间（或 $\varphi$-不变子空间）。这时把 $\varphi$ 的定义域限制在 $U$ 上，则 $\varphi$ 在 $U$ 上定义了一个线性变换，称为由 $\varphi$ 诱导出的线性变换，或称为 $\varphi$ 在 $U$ 上的限制，记为 $\varphi|_U$。
+
+线性空间 $V$ 上任一线性变换 $\varphi$ 的零子空间及全空间 $V$ 都是不变子空间。因此我们把零子空间及全空间 $V$ 称为平凡的 $\varphi$-不变子空间。
+
+\BookEntry{例 4.5.1}{ex:4.5.1}
+线性变换 $\varphi$ 的像与核都是 $\varphi$ 的不变子空间。
+
+\BookProof
+$\varphi(\operatorname{Im}\varphi)\subseteq\varphi(V)=\operatorname{Im}\varphi$，$\varphi(\operatorname{Ker}\varphi)=0\subseteq\operatorname{Ker}\varphi$。由此即得结论。\qedbook
+
+\BookEntry{例 4.5.2}{ex:4.5.2}
+Descartes 平面上绕原点的旋转，当旋转角 $\theta\ne k\pi$（$k$ 为整数）时，没有一维的不变子空间，因此没有非平凡的不变子空间。
+
+\BookEntry{例 4.5.3}{ex:4.5.3}
+设 $\varphi$ 是 $V$ 上的数乘变换，即存在底域中的常数 $k$，使 $\varphi(\alpha)=k\alpha$，则 $V$ 的任一子空间都是 $\varphi$ 的不变子空间。
+
+下面我们要讨论线性变换的不变子空间和该线性变换的表示矩阵之间的关系。
+
+\BookEntry{定理 4.5.1}{thm:4.5.1}
+设 $U$ 是 $V$ 上线性变换 $\varphi$ 的不变子空间，且设 $U$ 的基为 $\{e_1,\allowbreak e_2,\allowbreak\dots,\allowbreak e_r\}$。将 $\{e_1,\allowbreak e_2,\allowbreak\dots,\allowbreak e_r\}$ 扩充为 $V$ 的一组基 $\{e_1,e_2,\dots,e_r,e_{r+1},\dots,e_n\}$，则 $\varphi$ 在这组基下的表示矩阵具有下列形状：
+\begin{equation}\label{eq:4.5.1}
+\begin{pmatrix}
+a_{11}&\cdots&a_{r1}&a_{r+1,1}&\cdots&a_{n1}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+a_{1r}&\cdots&a_{rr}&a_{r+1,r}&\cdots&a_{nr}\\
+0&\cdots&0&a_{r+1,r+1}&\cdots&a_{n,r+1}\\
+\vdots&&\vdots&\vdots&&\vdots\\
+0&\cdots&0&a_{r+1,n}&\cdots&a_{nn}
+\end{pmatrix}.
+\end{equation}
+\SourcePage{222}{206}
+\BookProof
+由于 $\varphi(e_i)\in U$（$i=1,2,\dots,r$），因此
+\begin{align*}
+\varphi(e_1)&=a_{11}e_1+a_{12}e_2+\cdots+a_{1r}e_r,\\
+\varphi(e_2)&=a_{21}e_1+a_{22}e_2+\cdots+a_{2r}e_r,\\
+&\qquad\cdots\cdots\cdots\\
+\varphi(e_r)&=a_{r1}e_1+a_{r2}e_2+\cdots+a_{rr}e_r,
+\end{align*}
+即在 $\varphi(e_1),\dots,\varphi(e_r)$ 的表示式中，$e_{r+1},\dots,e_n$ 前的系数均为零，因此 $\varphi$ 的表示矩阵具有所要求的形状。\qedbook
+
+上述定理的逆命题也是成立的。即若 $V$ 有一组基 $\{e_1,\allowbreak e_2,\allowbreak\dots,\allowbreak e_n\}$，使得线性变换 $\varphi$ 在这组基下的表示矩阵是分块上三角阵 \eqref{eq:4.5.1}，则由基向量 $e_1,\dots,e_r$ 生成的子空间 $V_1$ 是 $\varphi$ 的不变子空间。事实上，由矩阵 \eqref{eq:4.5.1} 即知 $\varphi(e_i)\in V_1$（$i=1,\dots,r$）。因此 $\varphi(V_1)\subseteq V_1$。
+
+\BookEntry{推论 4.5.1}{cor:4.5.1}
+设 $V=V_1\oplus V_2$ 且 $V_1,V_2$ 都是线性变换 $\varphi$ 的不变子空间。又 $\{e_1,\allowbreak\dots,\allowbreak e_r\}$ 是 $V_1$ 的基，$\{e_{r+1},\allowbreak\dots,\allowbreak e_n\}$ 是 $V_2$ 的基，则 $\varphi$ 在基 $\{e_1,\allowbreak e_2,\allowbreak\dots,\allowbreak e_n\}$ 下的表示矩阵为分块对角阵
+\begin{equation}\label{eq:4.5.2}
+\begin{pmatrix}A_1&O\\O&A_2\end{pmatrix},
+\end{equation}
+其中 $A_1$ 为 $r$ 阶方阵，$A_2$ 为 $n-r$ 阶方阵。
+
+\BookProof
+类似定理 4.5.1 即可证明。\qedbook
+
+显然推论 4.5.1 还可进一步推广。设 $V=V_1\oplus V_2\oplus\cdots\oplus V_m$，其中每个 $V_i$ 都是线性变换 $\varphi$ 的不变子空间，那么在 $V$ 中存在一组基（这组基可由 $V_i$ 的基合并而成），使 $\varphi$ 在这组基下的表示矩阵为分块对角阵：
+\[
+\begin{pmatrix}
+A_1&&&\\
+&A_2&&\\
+&&\ddots&\\
+&&&A_m
+\end{pmatrix},
+\]
+其中 $A_i$ 是 $\varphi|_{V_i}$ 的表示矩阵，它是 $r_i$ 阶方阵，$r_i=\dim V_i$。
+
+如果 $n$ 维线性空间的线性变换 $\varphi$ 有足够小的不变子空间，比如有 $n$ 个一维不变子空间，其直和正好组成全空间，那么上式中的表示矩阵就是一个对角阵。
+
+\SourcePage{223}{207}
+\BookEntry{例 4.5.4}{ex:4.5.4}
+设 $V$ 是数域 $\mathbb K$ 上的三维空间，$\{e_1,e_2,e_3\}$ 是 $V$ 的基，$\varphi$ 是 $V$ 上的线性变换，它在这组基下的表示矩阵为
+\[
+\begin{pmatrix}3&1&-1\\2&2&-1\\2&2&0\end{pmatrix}.
+\]
+求证：由向量 $\{e_3,e_1+e_2+2e_3\}$ 生成的子空间 $U$ 是 $\varphi$ 的不变子空间。
+
+\BookProof
+$\varphi(e_3)$ 的坐标向量为
+\[
+\begin{pmatrix}3&1&-1\\2&2&-1\\2&2&0\end{pmatrix}
+\begin{pmatrix}0\\0\\1\end{pmatrix}
+=\begin{pmatrix}-1\\-1\\0\end{pmatrix}.
+\]
+容易求出向量组 $\{(-1,-1,0)', (0,0,1)', (1,1,2)'\}$ 的秩为 $2$，而 $U$ 显然是二维子空间，因此 $\varphi(e_3)\in U$。同理可证 $\varphi(e_1+e_2+2e_3)\in U$，故 $U$ 是 $\varphi$-不变子空间。\qedbook
+
+\ExerciseHeading{4.5}
+\begin{enumerate}
+\item 设线性空间 $V$ 上的线性变换 $\varphi$ 在一组基 $\{e_1,e_2,e_3,e_4\}$ 下的表示矩阵为
+\[
+A=\begin{pmatrix}1&0&2&-1\\0&1&4&-2\\2&-1&0&1\\2&-1&-1&2\end{pmatrix},
+\]
+求证：$U=L(e_1+2e_2,e_3+e_4,e_1+e_2)$ 和 $W=L(e_2+e_3+2e_4)$ 都是 $\varphi$ 的不变子空间。
+\item 设 $V_1,V_2$ 是 $V$ 上线性变换 $\varphi$ 的不变子空间，求证：$V_1+V_2$，$V_1\cap V_2$ 也是 $\varphi$ 的不变子空间。
+\item 设 $\varphi,\psi$ 都是线性空间 $V$ 上的线性变换且 $\varphi\psi=\psi\varphi$，求证：$\operatorname{Im}\varphi$ 及 $\operatorname{Ker}\varphi$ 都是 $\psi$ 的不变子空间。
+\item 设 $\varphi$ 是 $n$ 维线性空间 $V$ 上的自同构，若 $W$ 是 $\varphi$ 的不变子空间，求证：$W$ 也是 $\varphi^{-1}$ 的不变子空间。
+\item 设 $V$ 是次数小于 $n$ 的实系数多项式组成的线性空间，$D$ 是 $V$ 上的求导变换，求证：
+
+(1) $D$ 的任一 $r$（$1\le r\le n$）维不变子空间必是由 $\{1,x,\dots,x^{r-1}\}$ 生成的子空间；
+
+(2) 当 $n\ge2$ 时，$\operatorname{Im}D\cap\operatorname{Ker}D\ne0$ 且 $V\ne\operatorname{Im}D+\operatorname{Ker}D$。
+
+\SourcePage{224}{208}
+\item 设 $\varphi$ 是 $n$ 维线性空间 $V$ 上的线性变换，$\varphi$ 在 $V$ 的一组基下的表示矩阵为对角阵且主对角线上的元素互不相同，求 $\varphi$ 的所有不变子空间。
+\end{enumerate}

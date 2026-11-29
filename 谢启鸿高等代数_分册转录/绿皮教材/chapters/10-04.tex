@@ -1,0 +1,132 @@
+\section{交错型与辛几何}\label{sec:green:10.4}
+\SourcePage{474-10-04}{458}
+\BookEntry{定理 10.4.1}{thm:10.4.1} 设 $g$ 是 $n$ 维线性空间 $V$ 上的交错型，则存在 $V$ 的一组基
+\[
+ \{u_1,v_1,u_2,v_2,\cdots,u_r,v_r;w_1,\cdots,w_{n-2r}\},
+\]
+使 $g$ 在这组基下的表示矩阵为分块对角阵：
+\begin{equation}\label{eq:10.4.1}
+ \operatorname{diag}\{S,S,\cdots,S;0,\cdots,0\},
+\end{equation}
+其中共有 $r$ 个二阶方阵 $S$，$S$ 为如下形状：
+\[
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+
+\BookProof 不妨设 $g\ne0$。这时有 $u,v\in V$，使 $g(u,v)=a\ne0$。令 $u_1=a^{-1}u$，$v_1=v$，则 $g(u_1,v_1)=-g(v_1,u_1)=1$。又 $u_1,v_1$ 必线性无关，否则将有 $g(u_1,v_1)=0$。现设已选定 $u_1,v_1,\cdots,u_j,v_j$ 共 $2j$ 个线性无关的向量，适合
+\[
+ g(u_i,v_i)=1=-g(v_i,u_i),\quad i=1,\cdots,j;
+\]
+\[
+ g(u_i,y)=0,\quad y\in\{u_1,v_1,\cdots,u_j,v_j\}\setminus\{v_i\};
+\]
+\[
+ g(x,v_i)=0,\quad x\in\{u_1,v_1,\cdots,u_j,v_j\}\setminus\{u_i\}.
+\]
+
+\SourcePage{475}{459}
+设 $V_0$ 为由 $\{u_1,v_1,\cdots,u_j,v_j\}$ 生成的子空间，令
+\[
+ V_0^\perp=\{v\in V\mid g(v,V_0)=0\},
+\]
+注意到 $g$ 限制在 $V_0$ 上是非退化的，故由定理 10.3.2 得到 $V=V_0\oplus V_0^\perp$。若 $g$ 在 $V_0^\perp$ 上的限制为零，则定理已得证。若 $g$ 在 $V_0^\perp$ 上的限制不等于零，则可找到 $u_{j+1},v_{j+1}\in V_0^\perp$，使
+\[
+ g(u_{j+1},v_{j+1})=1=-g(v_{j+1},u_{j+1}).
+\]
+不断这样做下去，便可找到我们所需要的基。\qedbook
+
+\BookNote 上述定理也可以用矩阵方法证明，参考 § 8.1 习题 8。
+
+\BookEntry{推论 10.4.1}{cor:10.4.1} 数域 $\mathbb K$ 上的反对称阵的秩必为偶数，且它的行列式等于 $\mathbb K$ 中某个元素的平方。
+
+\BookEntry{推论 10.4.2}{cor:10.4.2} 数域 $\mathbb K$ 上的两个 $n$ 阶反对称阵合同的充分必要条件是它们具有相同的秩。
+
+\BookEntry{定义 10.4.1}{def:10.4.1} 设 $V$ 是 $\mathbb K$ 上的有限维线性空间，若 $V$ 上定义了一个非退化的交错型，则称 $V$ 是一个辛空间。
+
+由推论 10.4.1 知道辛空间的维数总是偶数，且由定理 10.4.1 可知任一 $n$ 维辛空间总有一组基 $\{u_1,v_1,u_2,v_2,\cdots,u_r,v_r\}$，使 $g$ 在这组基下的表示矩阵为分块对角阵：
+\[
+ \operatorname{diag}\{S,S,\cdots,S\},
+\]
+其中 $n=2r$，$S$ 为如下形状的二阶方阵：
+\[
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+我们称这样的基为 $V$ 的辛基。在辛基下，$g$ 的形式十分简单。设
+\begin{equation}\label{eq:10.4.2}
+ x=a_1u_1+b_1v_1+a_2u_2+b_2v_2+\cdots+a_ru_r+b_rv_r,
+\end{equation}
+\begin{equation}\label{eq:10.4.3}
+ y=a'_1u_1+b'_1v_1+a'_2u_2+b'_2v_2+\cdots+a'_ru_r+b'_rv_r,
+\end{equation}
+则
+\begin{equation}\label{eq:10.4.4}
+ g(x,y)=a_1b'_1-a'_1b_1+a_2b'_2-a'_2b_2+\cdots+a_rb'_r-a'_rb_r.
+\end{equation}
+
+\SourcePage{476}{460}
+\BookEntry{定义 10.4.2}{def:10.4.2} 设 $V$ 是一个辛空间，$\varphi$ 是 $V$ 上的非异线性变换，若
+\[
+ g(\varphi(x),\varphi(y))=g(x,y)
+\]
+对一切 $x,y\in V$ 成立，则 $\varphi$ 称为 $V$ 上的一个辛变换。
+
+辛变换有下列性质。
+
+\BookEntry{定理 10.4.2}{thm:10.4.2} 设 $V$ 是数域 $\mathbb K$ 上的辛空间，则
+
+(1) $V$ 上的线性变换 $\varphi$ 是辛变换的充分必要条件是 $\varphi$ 将辛基变为辛基；
+
+(2) 两个辛变换之积仍是辛变换；
+
+(3) 恒等变换是辛变换；
+
+(4) 辛变换的逆变换是辛变换。
+
+\BookProof (1) 必要性显然成立，下证充分性。设 $\varphi$ 将辛基变为辛基，则 $\varphi$ 是非异线性变换。设 $x,y$ 如 \eqref{eq:10.4.2} 式及 \eqref{eq:10.4.3} 式所示，又 $u'_i=\varphi(u_i)$，$v'_i=\varphi(v_i)$，则 $\{u'_1,v'_1,u'_2,v'_2,\cdots,u'_r,v'_r\}$ 构成 $V$ 的一组辛基，且
+\[
+\begin{aligned}
+ \varphi(x)&=a_1u'_1+b_1v'_1+a_2u'_2+b_2v'_2+\cdots+a_ru'_r+b_rv'_r,\\
+ \varphi(y)&=a'_1u'_1+b'_1v'_1+a'_2u'_2+b'_2v'_2+\cdots+a'_ru'_r+b'_rv'_r.
+\end{aligned}
+\]
+由 \eqref{eq:10.4.4} 式即知
+\[
+ g(\varphi(x),\varphi(y))=g(x,y).
+\]
+(2)、(3) 和 (4) 由辛变换的定义直接验证即得，下面以 (4) 为例。设 $\varphi^{-1}$ 是 $\varphi$ 的逆变换，则
+\[
+ g(\varphi^{-1}(x),\varphi^{-1}(y))
+ =g(\varphi(\varphi^{-1}(x)),\varphi(\varphi^{-1}(y)))=g(x,y),
+\]
+故 $\varphi^{-1}$ 也是辛变换。\qedbook
+
+辛空间上的几何学称为辛几何。辛几何近年来发展很快，并在数学、力学及其他学科中有重要的应用。
+
+\ExerciseHeading{10.4}
+\begin{enumerate}
+\item 设 $4$ 维辛空间 $(V,g)$ 在一组基 $\{e_1,e_2,e_3,e_4\}$ 下的表示矩阵为
+\[
+ A=\begin{pmatrix}
+ 0&2&-1&3\\
+ -2&0&4&-2\\
+ 1&-4&0&1\\
+ -3&2&-1&0
+ \end{pmatrix},
+\]
+
+\SourcePage{477}{461}
+求 $V$ 的一组辛基。
+\item 设 $V$ 是辛空间，$\varphi$ 是 $V$ 上的辛变换，$\varphi$ 在一组辛基下的表示矩阵称为辛矩阵。令
+\[
+ A=\operatorname{diag}\{S,S,\cdots,S\},
+\]
+其中有 $r$ 个 $S$ 且
+\[
+ S=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+求证：$n$（$n=2r$）阶方阵 $T$ 是辛矩阵的充分必要条件是
+\[
+ T'AT=A.
+\]
+\item 证明：辛变换的行列式的值等于 $1$ 或 $-1$。
+\end{enumerate}

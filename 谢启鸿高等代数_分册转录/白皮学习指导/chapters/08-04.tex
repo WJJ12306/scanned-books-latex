@@ -1,0 +1,150 @@
+% 源 PDF 第 458 页；原印第 448 页（自 §8.4 标题起）
+\section{合同标准型的应用}\label{sec:8.4}
+引进标准型的目的是为了简化问题的讨论。应用合同标准型（复相合标准型）可以简化二次型和对称矩阵（Hermite 型和 Hermite 矩阵）有关问题的讨论。其方法是先对标准型证明所需结论，若结论在合同（复相合）变换下不变，就可以过渡到一般的情形。这种做法和相抵标准型、相似标准型是完全类似的。
+
+\BookEntry{例 8.19}{ex:8.19} 求证：秩等于 $r$ 的对称矩阵 $\symbfit{A}$ 等于 $r$ 个秩等于 $1$ 的对称矩阵之和。
+
+证明\enspace 设 $\symbfit{C}$ 是可逆矩阵，使得
+\[
+\symbfit{C}'\symbfit{A}\symbfit{C}=\operatorname{diag}\{a_1,\cdots,a_r,0,\cdots,0\},
+\]
+其中 $a_i\ne0\,(1\le i\le r)$，则
+\[
+\symbfit{A}=(\symbfit{C}^{-1})'a_1\symbfit{E}_{11}\symbfit{C}^{-1}+\cdots+(\symbfit{C}^{-1})'a_r\symbfit{E}_{rr}\symbfit{C}^{-1},
+\]
+其中 $\symbfit{E}_{ii}$ 是第 $(i,\allowbreak{}i)$ 元素为 $1$，其余元素全为 $0$ 的基础矩阵，从而每个 $(\symbfit{C}^{-1})'a_i\symbfit{E}_{ii}\symbfit{C}^{-1}$ 都是秩等于 $1$ 的对称矩阵。$\mdlgwhtsquare$
+
+\BookEntry{例 8.20}{ex:8.20} 设 $\symbfit{A}$ 为 $n$ 阶复对称矩阵且秩等于 $r$，求证：$\symbfit{A}$ 可分解为 $\symbfit{A}=\symbfit{T}'\symbfit{T}$，其中 $\symbfit{T}$ 是秩等于 $r$ 的 $n$ 阶复矩阵。
+
+证明\enspace $\symbfit{A}$ 合同于对角矩阵，即存在可逆矩阵 $\symbfit{C}$，使得
+\[
+\symbfit{A}=\symbfit{C}'\operatorname{diag}\{c_1,\cdots,c_r,0,\cdots,0\}\symbfit{C},
+\]
+其中 $c_i\ne0\,(1\le i\le r)$。令 $d_i=\sqrt{c_i}$（取定一个平方根即可），
+\[
+\symbfit{D}=\operatorname{diag}\{d_1,\cdots,d_r,0,\cdots,0\},
+\]
+则 $\symbfit{A}=(\symbfit{D}\symbfit{C})'(\symbfit{D}\symbfit{C})$。令 $\symbfit{T}=\symbfit{D}\symbfit{C}$ 即得结论。$\mdlgwhtsquare$
+
+\BookEntry{例 8.21}{ex:8.21} 求证：任一 $n$ 阶复矩阵 $\symbfit{A}$ 都相似于一个复对称矩阵。
+
+证明\enspace 由\hyperref[ex:7.73]{例 7.73} 可得 $\symbfit{A}=\symbfit{B}\symbfit{C}$，其中 $\symbfit{B},\symbfit{C}$ 都是复对称矩阵，并且可以随意指定 $\symbfit{B},\symbfit{C}$ 中的一个为非异阵。不妨设 $\symbfit{C}$ 是非异阵，则由\hyperref[ex:8.20]{例 8.20} 可得 $\symbfit{C}=\symbfit{T}'\symbfit{T}$，其中 $\symbfit{T}$ 是非异复矩阵。于是 $\symbfit{A}=\symbfit{B}\symbfit{C}=\symbfit{B}\symbfit{T}'\symbfit{T}$ 相似于 $\symbfit{T}(\symbfit{B}\symbfit{T}'\symbfit{T})\symbfit{T}^{-1}=\symbfit{T}\symbfit{B}\symbfit{T}'$，这是一个复对称矩阵。$\mdlgwhtsquare$
+
+% 源 PDF 第 459 页；原印第 449 页
+\BookEntry{例 8.22}{ex:8.22} 设实二次型 $f$ 和 $g$ 的系数矩阵分别是 $\symbfit{A}$ 和 $\symbfit{A}^{-1}$，求证：$f$ 和 $g$ 有相同的正负惯性指数。
+
+证明\enspace 设 $\symbfit{C}'\symbfit{A}\symbfit{C}=\operatorname{diag}\{a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n\}$，则
+\[
+\symbfit{C}^{-1}\symbfit{A}^{-1}(\symbfit{C}^{-1})'=(\symbfit{C}'\symbfit{A}\symbfit{C})^{-1}=\operatorname{diag}\{a_1^{-1},a_2^{-1},\cdots,a_n^{-1}\}.
+\]
+因为 $a_i$ 和 $a_i^{-1}$ 有相同的正负性，所以 $\symbfit{A}$ 和 $\symbfit{A}^{-1}$ 有相同的正负惯性指数。$\mdlgwhtsquare$
+
+\BookEntry{例 8.23}{ex:8.23} 设 $f$ 是 $n$ 元实二次型，其系数矩阵 $\symbfit{A}$ 满足 $|\symbfit{A}|<0$，求证：必存在一组实数 $a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n$，使得
+\[
+f(a_1,a_2,\cdots,a_n)<0.
+\]
+
+证明\enspace 设 $\symbfit{C}$ 是可逆矩阵，使得 $\symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{B}$ 为对角矩阵。注意到 $|\symbfit{A}||\symbfit{C}|^2=|\symbfit{B}|$，故 $|\symbfit{B}|<0$。因为对调对角矩阵的主对角元后得到的矩阵和原矩阵合同，故不失一般性，可设 $\symbfit{B}$ 的主对角元前 $r$ 个为负，后 $n-r$ 个为正，于是 $r$ 必是奇数。作 $n$ 维列向量 $\symbfit{\alpha}=(1,\allowbreak{}\cdots,1,0,\allowbreak{}\cdots,0)'$，其中有 $r$ 个 $1$。又令 $(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)'=\symbfit{C}\symbfit{\alpha}$，则 $f(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)=(\symbfit{C}\symbfit{\alpha})'\symbfit{A}(\symbfit{C}\symbfit{\alpha})=\symbfit{\alpha}'\symbfit{B}\symbfit{\alpha}<0$。也可用反证法来证明，若结论不成立，则 $f$ 是半正定型，从而 $\symbfit{A}$ 是半正定阵，于是 $|\symbfit{A}|\ge0$，矛盾！$\mdlgwhtsquare$
+
+\BookEntry{例 8.24}{ex:8.24} 如果实二次型 $f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)$ 仅在 $x_1=x_2=\cdots=x_n=0$ 时为零，证明：$f$ 必是正定型或负定型。
+
+证明\enspace 设 $f$ 的正负惯性指数分别为 $p,\allowbreak{}q$，秩为 $r$，我们分情况来讨论。
+
+若 $f$ 是不定型，即 $p>0$ 且 $q>0$，则存在可逆线性变换 $\symbfit{x}=\symbfit{C}\symbfit{y}$，使得 $f$ 可化简为如下规范标准型：
+\[
+f=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2.
+\]
+取 $\symbfit{y}=(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)'$，其中 $b_1=b_{p+1}=1$，其他 $b_i$ 全为零，则 $\symbfit{x}=\symbfit{C}\symbfit{y}=(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)'$ 是一个非零列向量，但 $f(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)=0$，这与假设矛盾，所以 $f$ 不是不定型。
+
+若 $f$ 是半正定型，但非正定型，即 $p=r<n$，则存在可逆线性变换 $\symbfit{x}=\symbfit{C}\symbfit{y}$，使得 $f$ 可化简为如下规范标准型：
+\[
+f=y_1^2+\cdots+y_r^2.
+\]
+取 $\symbfit{y}=(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)'$，其中 $b_n=1$，其他 $b_i$ 全为零，则 $\symbfit{x}=\symbfit{C}\symbfit{y}=(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)'$ 是一个非零列向量，但 $f(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)=0$，这与假设矛盾，所以 $f$ 不是非正定型的半正定型。同理可证 $f$ 也不是非负定型的半负定型。
+
+综上所述，$f$ 必是正定型或负定型。$\mdlgwhtsquare$
+
+% 源 PDF 第 460 页；原印第 450 页
+\BookEntry{例 8.25}{ex:8.25} 设 $\symbfit{A}$ 为 $n$ 阶实对称矩阵，若 $\symbfit{A}$ 半正定，求证：$\symbfit{A}^*$ 也半正定。
+
+证明\enspace 因为 $\symbfit{A}$ 半正定，故存在非异阵 $\symbfit{C}$，使得
+\[
+\symbfit{C}'\symbfit{A}\symbfit{C}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}.
+\]
+若 $r=n$，则 $\symbfit{A}$ 是正定阵，上式两边同取伴随可得 $\symbfit{C}^*\symbfit{A}^*(\symbfit{C}^*)'=\symbfit{I}_n^*=\symbfit{I}_n$，故 $\symbfit{A}^*$ 也是正定阵。若 $r=n-1$，则上式两边同取伴随可得
+\[
+\symbfit{C}^*\symbfit{A}^*(\symbfit{C}^*)'=\begin{pmatrix}\symbfit{I}_{n-1}&\symbfit{O}\\\symbfit{O}&0\end{pmatrix}^{\!*}
+=\begin{pmatrix}\symbfit{O}&\symbfit{O}\\\symbfit{O}&1\end{pmatrix},
+\]
+因此 $\symbfit{A}^*$ 的正惯性指数为 $1$，秩也为 $1$，从而是半正定阵。若 $r<n-1$，则 $\symbfit{A}^*=\symbfit{O}$，结论自然成立。$\mdlgwhtsquare$
+
+\BookEntry{例 8.26}{ex:8.26} 设 $\symbfit{A}$ 为 $n$ 阶实对称矩阵，求证：
+
+(1) $\symbfit{A}$ 是正定阵的充要条件是存在 $n$ 阶非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。
+
+(2) $\symbfit{A}$ 是半正定阵的充要条件是存在 $n$ 阶实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。特别地，$|\symbfit{A}|=|\symbfit{C}|^2\ge0$。
+
+证明\enspace (1) 由 §§\,8.1.3 定理 4 可知，$\symbfit{A}$ 是正定阵当且仅当 $\symbfit{A}$ 合同于 $\symbfit{I}_n$，即存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{I}_n\symbfit{C}=\symbfit{C}'\symbfit{C}$。
+
+(2) 由 §§\,8.1.3 定理 4 可知，$\symbfit{A}$ 是半正定阵当且仅当 $\symbfit{A}$ 合同于 $\operatorname{diag}\{\symbfit{I}_r,\allowbreak{}\symbfit{O}\}$，即存在非异实矩阵 $\symbfit{B}$，使得 $\symbfit{A}=\symbfit{B}'\operatorname{diag}\{\symbfit{I}_r,\allowbreak{}\symbfit{O}\}\symbfit{B}$。令 $\symbfit{C}=\operatorname{diag}\{\symbfit{I}_r,\allowbreak{}\symbfit{O}\}\symbfit{B}$，则 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。反之，若 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，其中 $\symbfit{C}$ 是实矩阵，则对任一 $n$ 维实列向量 $\symbfit{\alpha}$，$\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=\symbfit{\alpha}'\symbfit{C}'\symbfit{C}\symbfit{\alpha}=(\symbfit{C}\symbfit{\alpha})'(\symbfit{C}\symbfit{\alpha})\ge0$，由定义可知 $\symbfit{A}$ 为半正定阵。$\mdlgwhtsquare$
+
+例 8.26 是正定阵和半正定阵的判定准则之一（参考 §\,8.7 和 §\,8.8），下面我们来看 4 个典型的应用。
+
+\BookEntry{例 8.27}{ex:8.27} 设 $\symbfit{A}$ 为 $n$ 阶正定实对称矩阵，$\symbfit{\alpha},\symbfit{\beta}$ 为 $n$ 维实列向量，证明：$\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}\ge 2\symbfit{\alpha}'\symbfit{\beta}$，且等号成立的充要条件是 $\symbfit{A}\symbfit{\alpha}=\symbfit{\beta}$。
+
+证明\enspace 由\hyperref[ex:8.26]{例 8.26} 可设 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，其中 $\symbfit{C}$ 为非异实矩阵，则 $\symbfit{A}^{-1}=\symbfit{C}^{-1}(\symbfit{C}')^{-1}$。再设 $\symbfit{C}\symbfit{\alpha}=(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)'$，$(\symbfit{C}')^{-1}\symbfit{\beta}=(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)'$ 为 $n$ 维实列向量，则
+\[
+\begin{aligned}
+\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}
+&=\symbfit{\alpha}'\symbfit{C}'\symbfit{C}\symbfit{\alpha}+\symbfit{\beta}'\symbfit{C}^{-1}(\symbfit{C}')^{-1}\symbfit{\beta}\\
+&=(\symbfit{C}\symbfit{\alpha})'(\symbfit{C}\symbfit{\alpha})+((\symbfit{C}')^{-1}\symbfit{\beta})'((\symbfit{C}')^{-1}\symbfit{\beta})\\
+&=\sum_{i=1}^n(a_i^2+b_i^2)\ge 2\sum_{i=1}^n a_ib_i
+=2(\symbfit{C}\symbfit{\alpha})'((\symbfit{C}')^{-1}\symbfit{\beta})=2\symbfit{\alpha}'\symbfit{\beta},
+\end{aligned}
+\]
+% 源 PDF 第 461 页；原印第 451 页
+等号成立的充要条件是 $a_i=b_i\,(1\le i\le n)$，即 $\symbfit{C}\symbfit{\alpha}=(\symbfit{C}')^{-1}\symbfit{\beta}$，也即 $\symbfit{A}\symbfit{\alpha}=\symbfit{\beta}$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.28}{ex:8.28} 设 $\symbfit{A}$ 为 $n$ 阶正定实对称矩阵，$\symbfit{\alpha},\symbfit{\beta}$ 为 $n$ 维实列向量，证明：$(\symbfit{\alpha}'\symbfit{\beta})^2\le (\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha})(\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta})$，且等号成立的充要条件是 $\symbfit{A}\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 成比例。
+
+证明\enspace 由\hyperref[ex:8.26]{例 8.26} 可设 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，其中 $\symbfit{C}$ 为非异实矩阵，则 $\symbfit{A}^{-1}=\symbfit{C}^{-1}(\symbfit{C}')^{-1}$。再设 $\symbfit{C}\symbfit{\alpha}=(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)'$，$(\symbfit{C}')^{-1}\symbfit{\beta}=(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)'$ 为 $n$ 维实列向量，则由 Cauchy-Schwarz 不等式（参考\hyperref[ex:2.63]{例 2.63}）可得
+\[
+\begin{aligned}
+(\symbfit{\alpha}'\symbfit{\beta})^2
+&=\bigl((\symbfit{C}\symbfit{\alpha})'((\symbfit{C}')^{-1}\symbfit{\beta})\bigr)^2
+=\left(\sum_{i=1}^n a_ib_i\right)^2
+\le\left(\sum_{i=1}^n a_i^2\right)\left(\sum_{i=1}^n b_i^2\right)\\
+&=\bigl((\symbfit{C}\symbfit{\alpha})'(\symbfit{C}\symbfit{\alpha})\bigr)
+\bigl(((\symbfit{C}')^{-1}\symbfit{\beta})'((\symbfit{C}')^{-1}\symbfit{\beta})\bigr)
+=(\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha})(\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}),
+\end{aligned}
+\]
+等号成立的充要条件是 $a_i$ 与 $b_i$ 对应成比例，即 $\symbfit{C}\symbfit{\alpha}$ 与 $(\symbfit{C}')^{-1}\symbfit{\beta}$ 成比例，也即 $\symbfit{A}\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 成比例。$\mdlgwhtsquare$
+
+正定（半正定）实对称矩阵的任一主子式都大于零（大于等于零），特别地，正定（半正定）实对称矩阵的迹大于零（大于等于零）。\hyperref[ex:8.29]{下面的例题}给出了正定性（半正定性）关于迹的判定。
+
+\BookEntry{例 8.29}{ex:8.29} 设 $\symbfit{A}$ 为 $n$ 阶实对称矩阵，证明：
+
+(1) 若 $\symbfit{A}$ 可逆，则 $\symbfit{A}$ 为正定阵的充要条件是对任意的 $n$ 阶正定实对称矩阵 $\symbfit{B}$，$\operatorname{tr}(\symbfit{A}\symbfit{B})>0$；
+
+(2) $\symbfit{A}$ 为半正定阵的充要条件是对任意的 $n$ 阶半正定实对称矩阵 $\symbfit{B}$，$\operatorname{tr}(\symbfit{A}\symbfit{B})\ge0$。
+
+证明\enspace (1) 先证必要性。由\hyperref[ex:8.26]{例 8.26} 可设 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，其中 $\symbfit{C}$ 为非异实矩阵，则由迹的交换性可得 $\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{C}'\symbfit{C}\symbfit{B})=\operatorname{tr}(\symbfit{C}\symbfit{B}\symbfit{C}')$。由 $\symbfit{B}$ 的正定性可知 $\symbfit{C}\symbfit{B}\symbfit{C}'$ 为正定阵，故 $\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{C}\symbfit{B}\symbfit{C}')>0$。
+
+再证充分性。用反证法，若可逆实对称矩阵 $\symbfit{A}$ 不正定，则存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\operatorname{diag}\{\symbfit{I}_p,\allowbreak{}-\symbfit{I}_q\}\symbfit{C}$，其中负惯性指数 $q>0$。令 $\symbfit{B}=\symbfit{C}^{-1}\operatorname{diag}\{\symbfit{I}_p,\allowbreak{}c\symbfit{I}_q\}(\symbfit{C}^{-1})'$，其中正数 $c>p/q$，则 $\symbfit{B}$ 是正定实对称矩阵，且
+\[
+\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}\bigl(\symbfit{C}'\operatorname{diag}\{\symbfit{I}_p,-c\symbfit{I}_q\}(\symbfit{C}')^{-1}\bigr)
+=\operatorname{tr}(\operatorname{diag}\{\symbfit{I}_p,-c\symbfit{I}_q\})=p-cq<0,
+\]
+这与假设矛盾！
+
+(2) 同理可证，细节留给读者完成。$\mdlgwhtsquare$
+
+\BookEntry{例 8.30}{ex:8.30} 设 $\symbfit{A},\symbfit{B}$ 都是 $n$ 阶半正定实对称阵，证明：$\symbfit{A}\symbfit{B}=\symbfit{O}$ 的充要条件是 $\operatorname{tr}(\symbfit{A}\symbfit{B})=0$。
+
+% 源 PDF 第 462 页；原印第 452 页（§8.5 标题前）
+证明\enspace 必要性显然，下证充分性。由\hyperref[ex:8.26]{例 8.26} 可设 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，$\symbfit{B}=\symbfit{D}\symbfit{D}'$，其中 $\symbfit{C},\symbfit{D}$ 是 $n$ 阶实矩阵，则由迹的交换性可得
+\[
+0=\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{C}'\symbfit{C}\symbfit{D}\symbfit{D}')=\operatorname{tr}(\symbfit{D}'\symbfit{C}'\symbfit{C}\symbfit{D})=\operatorname{tr}\bigl((\symbfit{C}\symbfit{D})'(\symbfit{C}\symbfit{D})\bigr),
+\]
+再由迹的正定性可知 $\symbfit{C}\symbfit{D}=\symbfit{O}$，于是 $\symbfit{A}\symbfit{B}=\symbfit{C}'(\symbfit{C}\symbfit{D})\symbfit{D}'=\symbfit{O}$。$\mdlgwhtsquare$

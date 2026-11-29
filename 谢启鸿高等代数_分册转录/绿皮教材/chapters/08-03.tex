@@ -1,0 +1,136 @@
+\section{惯性定理}\label{sec:green:8.3}
+\SourcePage{373-83}{357}
+在上两节里我们已经知道如何将一个数域上的二次型化为标准型，即只含平方项的二次型。在这一节里，我们将主要讨论实数域与复数域上的二次型。
+
+\par\medskip\noindent\textbf{一、实二次型}\par\smallskip
+我们已经知道，任意一个实对称阵 $A$ 必合同于一个对角阵：
+\[
+ C'AC=\operatorname{diag}\{d_1,d_2,\cdots,d_r,0,\cdots,0\},
+\]
+其中 $d_i\ne0$（$i=1,\cdots,r$）。注意到 $C$ 是可逆阵，故 $r=\operatorname r(C'AC)=\operatorname r(A)$，即秩 $r$ 是矩阵合同关系下的一个不变量。如同相似标准型一样，我们的目的是要找出实对称阵在合同关系下的全系不变量，即找出一组足以判断两个实对称阵是否合同的合同不变量。我们不妨设实对称阵已具有下列对角阵的形状：
+\[
+ A=\operatorname{diag}\{d_1,d_2,\cdots,d_r,0,\cdots,0\}.
+\]
+
+\SourcePage{374}{358}
+由引理 8.1.1 不难知道，任意调换 $A$ 的主对角线上的元素得到的矩阵仍与 $A$ 合同。因此我们可把零放在一起，把正项与负项放在一起，即可设 $d_1>0,\cdots,d_p>0$；$d_{p+1}<0,\cdots,d_r<0$。$A$ 所代表的二次型为
+\begin{equation}\label{eq:8.3.1}
+ f(x_1,x_2,\cdots,x_n)=d_1x_1^2+d_2x_2^2+\cdots+d_rx_r^2.
+\end{equation}
+令
+\[
+ \begin{cases}
+ y_1=\sqrt{d_1}x_1,\ \cdots,\ y_p=\sqrt{d_p}x_p;\\
+ y_{p+1}=\sqrt{-d_{p+1}}x_{p+1},\ \cdots,\ y_r=\sqrt{-d_r}x_r;\\
+ y_j=x_j\ (j=r+1,\cdots,n),
+ \end{cases}
+\]
+则 \eqref{eq:8.3.1} 式变为
+\begin{equation}\label{eq:8.3.2}
+ f=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2.
+\end{equation}
+这一事实等价于说 $A$ 合同于下列对角阵：
+\begin{equation}\label{eq:8.3.3}
+ \operatorname{diag}\{1,\cdots,1;-1,\cdots,-1;0,\cdots,0\},
+\end{equation}
+其中有 $p$ 个 $1$，$q$ 个 $-1$，$n-r$ 个零。
+
+现在我们要证明 \eqref{eq:8.3.2} 式中的数 $p$ 及 $q=r-p$ 是两个合同不变量。
+
+\BookEntry{定理 8.3.1}{thm:8.3.1} 设 $f(x_1,x_2,\cdots,x_n)$ 是一个 $n$ 元实二次型，且 $f$ 可化为两个标准型：
+\begin{gather*}
+ c_1y_1^2+\cdots+c_py_p^2-c_{p+1}y_{p+1}^2-\cdots-c_ry_r^2,\\
+ d_1z_1^2+\cdots+d_kz_k^2-d_{k+1}z_{k+1}^2-\cdots-d_rz_r^2,
+\end{gather*}
+其中 $c_i>0,d_i>0$，则必有 $p=k$。
+
+\BookProof 用反证法，设 $p>k$。由前面的说明不妨设 $c_i$ 及 $d_i$ 均为 $1$，因此
+\begin{equation}\label{eq:8.3.4}
+ y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_r^2
+ =z_1^2+\cdots+z_k^2-z_{k+1}^2-\cdots-z_r^2.
+\end{equation}
+又设
+\[ x=By,\quad x=Cz, \]
+其中
+\[
+ x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},\quad
+ y=\begin{pmatrix}y_1\\y_2\\\vdots\\y_n\end{pmatrix},\quad
+ z=\begin{pmatrix}z_1\\z_2\\\vdots\\z_n\end{pmatrix},
+\]
+\SourcePage{375}{359}
+于是 $z=C^{-1}By$。令
+\[
+ C^{-1}B=\begin{pmatrix}c_{11}&c_{12}&\cdots&c_{1n}\\c_{21}&c_{22}&\cdots&c_{2n}\\
+ \vdots&\vdots&&\vdots\\c_{n1}&c_{n2}&\cdots&c_{nn}\end{pmatrix},
+\]
+则
+\[
+ \begin{cases}
+ z_1=c_{11}y_1+c_{12}y_2+\cdots+c_{1n}y_n,\\
+ z_2=c_{21}y_1+c_{22}y_2+\cdots+c_{2n}y_n,\\
+ \qquad\cdots\cdots\cdots\\
+ z_n=c_{n1}y_1+c_{n2}y_2+\cdots+c_{nn}y_n.
+ \end{cases}
+\]
+因为 $p>k$，故齐次线性方程组
+\[
+ \begin{cases}
+ c_{11}y_1+c_{12}y_2+\cdots+c_{1n}y_n=0,\\
+ \qquad\cdots\cdots\cdots\\
+ c_{k1}y_1+c_{k2}y_2+\cdots+c_{kn}y_n=0,\\
+ y_{p+1}=0,\\
+ \qquad\cdots\cdots\cdots\\
+ y_n=0
+ \end{cases}
+\]
+必有非零解（$n$ 个未知数，$n-(p-k)$ 个方程式）。令其中一个非零解为 $y_1=a_1,\cdots,y_p=a_p,y_{p+1}=0,\cdots,y_n=0$，把这组解代入 \eqref{eq:8.3.4} 式左边得到
+\[
+ a_1^2+\cdots+a_p^2>0.
+\]
+但这时 $z_1=\cdots=z_k=0$，故 \eqref{eq:8.3.4} 式右边将小于等于零，引出了矛盾。同理可证 $p<k$ 也不可能。\qedbook
+
+定理 8.3.1 通常称为惯性定理，\eqref{eq:8.3.2} 式中的二次型称为 $f$ 的规范标准型。
+
+\BookEntry{定义 8.3.1}{def:8.3.1} 设 $f(x_1,x_2,\cdots,x_n)$ 是一个实二次型，若它能化为形如 \eqref{eq:8.3.2} 式的形状，则称 $r$ 是该二次型的秩，$p$ 是它的正惯性指数，$q=r-p$ 是它的负惯性指数，$s=p-q$ 称为 $f$ 的符号差。
+
+\SourcePage{376}{360}
+显然，若已知秩 $r$ 与符号差 $s$，则 $p=\frac12(r+s)$，$q=\frac12(r-s)$。事实上，在 $p,q,r,s$ 中只需知道其中两个数，其余两个数也就知道了。由于实对称阵与实二次型之间的等价关系，我们将实二次型的秩、惯性指数及符号差也称为相应的实对称阵的秩、惯性指数及符号差。
+
+\BookEntry{定理 8.3.2}{thm:8.3.2} 秩与符号差（或正负惯性指数）是实对称阵在合同关系下的全系不变量。
+
+\BookProof 由上面的定理知道，秩 $r$ 与符号差 $s$ 是实对称阵合同关系的不变量。反之，若 $n$ 阶实对称阵 $A,B$ 的秩都为 $r$，符号差都是 $s$，则它们都合同于
+\[
+ \operatorname{diag}\{1,\cdots,1;-1,\cdots,-1;0,\cdots,0\},
+\]
+其中有 $p=\frac12(r+s)$ 个 $1$，$q=\frac12(r-s)$ 个 $-1$ 及 $n-r$ 个零，因此 $A$ 与 $B$ 合同。对正负惯性指数的结论也同样成立。\qedbook
+
+\par\medskip\noindent\textbf{二、复二次型}\par\smallskip
+复二次型要比实二次型简单得多。因为复二次型
+\[
+ f(x_1,x_2,\cdots,x_n)=d_1x_1^2+d_2x_2^2+\cdots+d_rx_r^2
+\]
+必可化为
+\[
+ z_1^2+z_2^2+\cdots+z_r^2,
+\]
+其中 $z_i=\sqrt{d_i}x_i$（$i=1,2,\cdots,r$），$z_j=x_j$（$j=r+1,\cdots,n$）。所以复对称阵的合同关系只有一个全系不变量，那就是秩 $r$。
+
+\ExerciseHeading{8.3}
+\begin{enumerate}
+ \item 把互相合同的实对称阵作为一个类，问：$n$ 阶实对称阵共有多少个类？
+ \item 举例说明实对称阵 $A$ 和它的伴随阵 $A^*$ 未必合同。
+ \item 设实二次型 $f$ 和 $g$ 的相伴矩阵分别是 $A$ 和 $A^{-1}$，求证：$f$ 和 $g$ 有相同的正负惯性指数。
+ \item 设实二次型 $f$ 的相伴矩阵为 $A$，若 $\det A<0$，求证：必存在一组实数 $a_1,\allowbreak a_2,\allowbreak\cdots,\allowbreak a_n$，使 $f(a_1,a_2,\cdots,a_n)<0$。
+ \item 设 $A$ 是 $m\times n$ 实矩阵且 $\operatorname r(A)=r$，作 $n$ 元二次型 $f(x)=x'(A'A)x$，求证：$f$ 的秩等于 $r$。
+ \SourcePage{377}{361}
+ \item 设有 $n$ 元实二次型
+ \begin{align*}
+ f(x_1,x_2,\cdots,x_n)&=(x_1-a_1 x_2)^2+(x_2-a_2 x_3)^2+\cdots\\
+ &\quad+(x_{n-1}-a_{n-1}x_n)^2+(x_n-a_nx_1)^2,
+ \end{align*}
+ 其中 $a_i$ 都是实数，求证：$f$ 的正惯性指数大于等于 $n-1$，并确定 $a_i$ 适合什么条件时，$f$ 的正惯性指数等于 $n$。
+ \item 证明：一个秩大于 $1$ 的实二次型可以分解为两个实系数一次多项式之积的充分必要条件是它的秩等于 $2$ 且符号差等于零。
+ \item 设实二次型 $f(x_1,x_2,\cdots,x_n)=y_1^2+\cdots+y_k^2-y_{k+1}^2-\cdots-y_{k+s}^2$，其中 $y_i=a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n$（$i=1,2,\cdots,k+s$），求证：$f$ 的正惯性指数 $p\le k$，负惯性指数 $q\le s$。
+ \item 设分块实对称阵 $M=\begin{pmatrix}A&O\\O&B\end{pmatrix}$，求证：$M$ 的正惯性指数等于 $A,B$ 的正惯性指数之和，$M$ 的负惯性指数等于 $A,B$ 的负惯性指数之和。
+ \item 设 $A$ 是 $n$ 阶实可逆阵，$B=\begin{pmatrix}O&A\\A'&O\end{pmatrix}$，求矩阵 $B$ 的正负惯性指数。
+\end{enumerate}

@@ -1,0 +1,280 @@
+\BookStarSection{矩阵函数}\label{sec:green:7.8}
+\SourcePage{350-78}{334}
+在这一节里我们将要定义矩阵函数，如 $\mathrm e^A,\sin A,\cos A$ 等，方法是利用幂级数来定义这些函数。
+
+我们曾经遇到过矩阵多项式：
+\[
+ f(A)=a_m A^m+a_{m-1}A^{m-1}+\cdots+a_0 I.
+\]
+让 $A$ 在 $M_n(\mathbb C)$（即 $n$ 阶复矩阵集合）上变动，$f(A)$ 就成了矩阵函数（值也在 $M_n(\mathbb C)$ 中）。对矩阵多项式函数，可以用 Jordan 标准型来简化它的计算。设 $P$ 是非异阵，使
+\[
+ P^{-1}AP=J=\operatorname{diag}\{J_1,J_2,\cdots,J_k\}
+\]
+是 $A$ 的 Jordan 标准型，其中 $J_i$ 是 Jordan 块，则
+\[
+ J^m=\operatorname{diag}\{J_1^m,J_2^m,\cdots,J_k^m\}.
+\]
+又
+\[
+ A^m=(PJP^{-1})^m=PJ^mP^{-1},
+\]
+因此要计算 $f(A)$，只需计算出 $J_i^m$ 即可。设 $J_i$ 是特征值为 $\lambda_i$ 的 $r$ 阶 Jordan 块：
+\[
+ J_i=\begin{pmatrix}\lambda_i&1&&&\\&\lambda_i&1&&\\&&\ddots&\ddots&\\&&&\ddots&1\\&&&&\lambda_i\end{pmatrix},
+\]
+\SourcePage{351}{335}
+用数学归纳法不难证明
+\begin{equation}\label{eq:7.8.1}
+ J_i^m=\begin{pmatrix}
+ \lambda_i^m&C_m^1\lambda_i^{m-1}&C_m^2\lambda_i^{m-2}&\cdots&\cdots\\
+ &\lambda_i^m&C_m^1\lambda_i^{m-1}&\cdots&\cdots\\
+ &&\lambda_i^m&\cdots&\cdots\\
+ &&&\ddots&\vdots\\
+ &&&&\lambda_i^m
+ \end{pmatrix}.
+\end{equation}
+式中第 $j$ 条超对角线在 $j>m$ 时整条为零。其余各项中，零次幂按 $1$ 理解。
+若
+\[
+ f(x)=a_0+a_1x+\cdots+a_p x^p,
+\]
+则不难算出
+\begin{equation}\label{eq:7.8.2}
+ \begingroup\setlength{\arraycolsep}{3pt}
+ f(J_i)=\begin{pmatrix}
+ f(\lambda_i)&\frac{1}{1!}f'(\lambda_i)&\frac{1}{2!}f^{(2)}(\lambda_i)&\cdots&
+ \frac{1}{(r-1)!}f^{(r-1)}(\lambda_i)\\
+ &f(\lambda_i)&\frac{1}{1!}f'(\lambda_i)&\cdots&
+ \frac{1}{(r-2)!}f^{(r-2)}(\lambda_i)\\
+ &&f(\lambda_i)&\cdots&\frac{1}{(r-3)!}f^{(r-3)}(\lambda_i)\\
+ &&&\ddots&\vdots\\
+ &&&&f(\lambda_i)
+ \end{pmatrix}.
+ \endgroup
+\end{equation}
+再由
+\begin{align*}
+ f(A)&=f(PJP^{-1})=Pf(J)P^{-1}\\
+     &=Pf(\operatorname{diag}\{J_1,J_2,\cdots,J_k\})P^{-1}\\
+     &=P\operatorname{diag}\{f(J_1),f(J_2),\cdots,f(J_k)\}P^{-1},
+\end{align*}
+即可计算出 $f(A)$。
+
+现在引进 $n$ 阶复方阵幂级数的概念。首先要定义何为方阵幂级数的收敛？
+
+设有 $n$ 阶复方阵序列 $\{A_p\}$：
+\[
+ A_p=\begin{pmatrix}a_{11}^{(p)}&\cdots&a_{1n}^{(p)}\\\vdots&&\vdots\\a_{n1}^{(p)}&\cdots&a_{nn}^{(p)}\end{pmatrix},
+\]
+$B=(b_{ij})$ 是一个同阶方阵，若对每个 $(i,j)$，序列 $\{a_{ij}^{(p)}\}$ 均收敛于 $b_{ij}$，即
+\[
+ \lim_{p\to\infty}a_{ij}^{(p)}=b_{ij},
+\]
+\SourcePage{352}{336}
+则称矩阵序列 $\{A_p\}$ 收敛于 $B$，记为
+\[
+ \lim_{p\to\infty} A_p=B.
+\]
+否则称 $\{A_p\}$ 发散。设
+\[
+ f(z)=a_0+a_1z+a_2z^2+\cdots
+\]
+是一个幂级数，记
+\[
+ f_p(z)=a_0+a_1z+a_2z^2+\cdots+a_pz^p
+\]
+是其部分和。若矩阵序列 $\{f_p(A)\}$ 收敛于 $B$，则称矩阵级数
+\begin{equation}\label{eq:7.8.3}
+ f(A)=a_0 I+a_1 A+a_2 A^2+\cdots
+\end{equation}
+收敛，极限为 $B$，记为 $f(A)=B$。否则称 $f(A)$ 发散。用变量矩阵 $X$ 代替 $A$，便可定义矩阵幂级数
+\begin{equation}\label{eq:7.8.4}
+ f(X)=a_0 I+a_1 X+a_2 X^2+\cdots.
+\end{equation}
+
+\BookEntry{定理 7.8.1}{thm:7.8.1} 设 $f(z)=\sum_{i=0}^{\infty}a_i z^i$ 是复幂级数，则
+
+(1) 方阵幂级数 $f(X)$ 收敛的充分必要条件是对任一非异阵 $P$，$f(P^{-1}XP)$ 都收敛，这时
+\[
+ f(P^{-1}XP)=P^{-1}f(X)P;
+\]
+
+(2) 若 $X=\operatorname{diag}\{X_1,\cdots,X_k\}$，则 $f(X)$ 收敛的充分必要条件是 $f(X_1),\cdots,f(X_k)$ 都收敛，这时
+\[
+ f(X)=\operatorname{diag}\{f(X_1),\cdots,f(X_k)\};
+\]
+
+(3) 若 $f(z)$ 的收敛半径为 $r$，$J_0$ 是特征值为 $\lambda_0$ 的 $n$ 阶 Jordan 块
+\[
+ J_0=\begin{pmatrix}\lambda_0&1&&&\\&\lambda_0&1&&\\&&\ddots&\ddots&\\&&&\ddots&1\\&&&&\lambda_0\end{pmatrix},
+\]
+\SourcePage{353}{337}
+则当 $|\lambda_0|<r$ 时 $f(J_0)$ 收敛，且
+\[
+ \begingroup\setlength{\arraycolsep}{3pt}
+ f(J_0)=\begin{pmatrix}
+ f(\lambda_0)&\frac{1}{1!}f'(\lambda_0)&\frac{1}{2!}f^{(2)}(\lambda_0)&\cdots&
+ \frac{1}{(n-1)!}f^{(n-1)}(\lambda_0)\\
+ &f(\lambda_0)&\frac{1}{1!}f'(\lambda_0)&\cdots&\frac{1}{(n-2)!}f^{(n-2)}(\lambda_0)\\
+ &&f(\lambda_0)&\cdots&\frac{1}{(n-3)!}f^{(n-3)}(\lambda_0)\\
+ &&&\ddots&\vdots\\&&&&f(\lambda_0)
+ \end{pmatrix}.
+ \endgroup
+\]
+
+\BookProof 设 $f_p(z)=a_0+a_1z+a_2z^2+\cdots+a_p z^p$ 是 $f(z)$ 前 $p+1$ 项的部分和。
+
+(1) 注意到 $f_p(z)$ 是多项式，从而有
+\[
+ f_p(P^{-1}XP)=P^{-1}f_p(X)P.
+\]
+由于 $n$ 阶矩阵序列的收敛等价于 $n^2$ 个数值序列的收敛，故
+\begin{align*}
+ f(P^{-1}XP)&=\lim_{p\to\infty} f_p(P^{-1}XP)=\lim_{p\to\infty} P^{-1}f_p(X)P\\
+ &=P^{-1}\bigl(\lim_{p\to\infty} f_p(X)\bigr)P=P^{-1}f(X)P.
+\end{align*}
+
+(2) 注意到 $f_p(z)$ 是多项式，从而有
+\[
+ f_p(X)=f_p(\operatorname{diag}\{X_1,\cdots,X_k\})
+ =\operatorname{diag}\{f_p(X_1),\cdots,f_p(X_k)\}.
+\]
+由于分块矩阵序列的收敛等价于每个分块的矩阵序列的收敛，故
+\begin{align*}
+ f(X)&=\lim_{p\to\infty} f_p(X)=\lim_{p\to\infty}\operatorname{diag}\{f_p(X_1),\cdots,f_p(X_k)\}\\
+ &=\operatorname{diag}\{\lim_{p\to\infty}f_p(X_1),\cdots,\lim_{p\to\infty}f_p(X_k)\}\\
+ &=\operatorname{diag}\{f(X_1),\cdots,f(X_k)\}.
+\end{align*}
+
+(3) 由本节开始部分的计算可知
+\begin{equation}\label{eq:7.8.5}
+ \begingroup\setlength{\arraycolsep}{3pt}
+ f_p(J_0)=\begin{pmatrix}
+ f_p(\lambda_0)&\frac{1}{1!}f_p'(\lambda_0)&\frac{1}{2!}f_p^{(2)}(\lambda_0)&\cdots&
+ \frac{1}{(n-1)!}f_p^{(n-1)}(\lambda_0)\\
+ &f_p(\lambda_0)&\frac{1}{1!}f_p'(\lambda_0)&\cdots&\frac{1}{(n-2)!}f_p^{(n-2)}(\lambda_0)\\
+ &&f_p(\lambda_0)&\cdots&\frac{1}{(n-3)!}f_p^{(n-3)}(\lambda_0)\\
+ &&&\ddots&\vdots\\&&&&f_p(\lambda_0)
+ \end{pmatrix}.
+ \endgroup
+\end{equation}
+\SourcePage{354}{338}
+令 $p\to\infty$，由矩阵序列收敛与 $n^2$ 个数值序列收敛的等价性即得结论。\qedbook
+
+定理 7.8.1 使我们可以利用 Jordan 标准型来简化矩阵幂级数的计算以及矩阵幂级数收敛性的讨论。
+
+\BookEntry{定理 7.8.2}{thm:7.8.2} 设 $f(z)$ 是复幂级数，收敛半径为 $r$。设 $A$ 是 $n$ 阶复方阵，特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_n$，定义 $A$ 的谱半径
+\[
+ \rho(A)=\max_{1\le i\le n}|\lambda_i|.
+\]
+
+(1) 若 $\rho(A)<r$，则 $f(A)$ 收敛；
+
+(2) 若 $\rho(A)>r$，则 $f(A)$ 发散；
+
+(3) 若 $\rho(A)=r$，则 $f(A)$ 收敛的充分必要条件是：对每一模长等于 $r$ 的特征值 $\lambda_j$，若 $A$ 的属于 $\lambda_j$ 的初等因子中最高幂为 $n_j$ 次，则 $n_j$ 个数值级数
+\begin{equation}\label{eq:7.8.6}
+ f(\lambda_j),\;f'(\lambda_j),\;\cdots,\;f^{(n_j-1)}(\lambda_j)
+\end{equation}
+都收敛；
+
+(4) 若 $f(A)$ 收敛，则 $f(A)$ 的特征值为
+\[
+ f(\lambda_1),\;f(\lambda_2),\;\cdots,\;f(\lambda_n).
+\]
+
+\BookProof 设 $A$ 的 Jordan 标准型为 $J=\operatorname{diag}\{J_1,J_2,\cdots,J_k\}$。显然 $f(A)$ 的收敛性等价于所有 $f(J_i)$（$i=1,\cdots,k$）的收敛性。由上面的定理即知 (1) 成立。
+
+若某一个 $|\lambda_j|>r$，则 $f(\lambda_j)$ 发散，因此 $f(J_j)$ 发散，故 $f(A)$ 发散，这就证明了 (2)。
+
+当 $\rho(A)=r$ 时，对 $|\lambda_i|<r$ 的 $J_i$，$f(J_i)$ 收敛。对 $|\lambda_j|=r$ 的特征值 $\lambda_j$，注意到 $f(z)$ 的任意次导数的收敛半径仍为 $r$，又初等因子 $(\lambda-\lambda_j)^{n_j}$ 对应的 Jordan 块为 $n_j$ 阶，从 \eqref{eq:7.8.5} 式即可知道 $f(J_j)$ 的收敛性等价于 \eqref{eq:7.8.6} 式中 $n_j$ 个级数的收敛性。
+
+最后若 $f(A)$ 收敛，则 $f(A)$ 与 $f(J)$ 有相同的特征值，即为 $f(\lambda_1),f(\lambda_2),\cdots,f(\lambda_n)$。\qedbook
+
+由复分析知道：
+\begin{align*}
+ \mathrm e^z&=1+\frac{1}{1!}z+\frac{1}{2!}z^2+\frac{1}{3!}z^3+\cdots,\\
+ \sin z&=z-\frac{1}{3!}z^3+\frac{1}{5!}z^5-\frac{1}{7!}z^7+\cdots,\\
+ \cos z&=1-\frac{1}{2!}z^2+\frac{1}{4!}z^4-\frac{1}{6!}z^6+\cdots,
+\end{align*}
+\SourcePage{355}{339}
+\[
+ \ln(1+z)=z-\frac12z^2+\frac13z^3-\frac14z^4+\cdots.
+\]
+前 $3$ 个级数在整个复平面上收敛，而 $\ln(1+z)$ 的收敛半径为 $1$，于是对一切方阵，定义
+\begin{align*}
+ \mathrm e^A&=I+\frac{1}{1!}A+\frac{1}{2!}A^2+\frac{1}{3!}A^3+\cdots,\\
+ \sin A&=A-\frac{1}{3!}A^3+\frac{1}{5!}A^5-\frac{1}{7!}A^7+\cdots,\\
+ \cos A&=I-\frac{1}{2!}A^2+\frac{1}{4!}A^4-\frac{1}{6!}A^6+\cdots
+\end{align*}
+都有意义。若 $A$ 所有特征值的模长都小于 $1$，则
+\[
+ \ln(I+A)=A-\frac12 A^2+\frac13 A^3-\frac14 A^4+\cdots
+\]
+也有意义。同理还可以定义幂函数、双曲函数等。矩阵函数在分析数学中，比如在微分方程理论中有着重要的应用。
+
+在具体计算矩阵函数时必须注意不要随便套用数值函数的性质。比如在数值函数中，成立
+\[
+ \mathrm e^x\cdot\mathrm e^y=\mathrm e^{x+y},
+\]
+但一般来说对矩阵 $A,B$，下面的等式并不一定成立：
+\[
+ \mathrm e^A\cdot\mathrm e^B=\mathrm e^{A+B}.
+\]
+如对
+\[
+ A=\begin{pmatrix}1&1\\0&0\end{pmatrix},\quad
+ B=\begin{pmatrix}0&0\\1&1\end{pmatrix},
+\]
+读者可验证 $\mathrm e^A\cdot\mathrm e^B\ne\mathrm e^{A+B}$。但如果 $A$ 与 $B$ 乘法可交换，即 $AB=BA$，则 $\mathrm e^A\cdot\mathrm e^B=\mathrm e^{A+B}$ 必成立。我们把这一结论作为习题留给读者自己证明。
+
+我们举例来说明如何计算 $\mathrm e^{tA}$，其中 $t$ 是一个数值变量，$A$ 是一个 $n$ 阶复方阵。若令 $f(z)=\mathrm e^{tz}$，则由定理 7.8.1 即得 $f(A)=\mathrm e^{tA}$ 的计算结果。下面我们换一种方法来计算。先设 $J_i$ 是特征值为 $\lambda_i$ 的 $r$ 阶 Jordan 块，则
+\[
+ J_i=\lambda_i I+N,
+\]
+其中 $N$ 是 $r$ 阶幂零阵，即 $N^r=O$，于是
+\[
+ \mathrm e^N=I+N+\frac{1}{2!}N^2+\frac{1}{3!}N^3+\cdots+\frac{1}{(r-1)!}N^{r-1}.
+\]
+
+\SourcePage{356}{340}
+因为 $(\lambda_i I)N=N(\lambda_i I)$，故
+\begin{align*}
+ \mathrm e^{J_i}&=\mathrm e^{\lambda_i I+N}=\mathrm e^{\lambda_i I}\cdot\mathrm e^{N}
+ =\mathrm e^{\lambda_i}\cdot\mathrm e^N\\
+ &=\mathrm e^{\lambda_i}I+\mathrm e^{\lambda_i}N+\frac{1}{2!}\mathrm e^{\lambda_i}N^2
+   +\cdots+\frac{1}{(r-1)!}\mathrm e^{\lambda_i}N^{r-1}.
+\end{align*}
+同理
+\[
+ \mathrm e^{tJ_i}=\mathrm e^{t\lambda_i}\cdot\mathrm e^{tN}
+ =\mathrm e^{t\lambda_i}
+ \begin{pmatrix}
+ 1&t&\frac{1}{2!}t^2&\frac{1}{3!}t^3&\cdots&\frac{1}{(r-1)!}t^{r-1}\\
+ &1&t&\frac{1}{2!}t^2&\cdots&\frac{1}{(r-2)!}t^{r-2}\\
+ &&1&t&\cdots&\frac{1}{(r-3)!}t^{r-3}\\
+ &&&\ddots&\ddots&\vdots\\&&&&\ddots&t\\&&&&&1
+ \end{pmatrix}.
+\]
+现设 $P^{-1}AP=J=\operatorname{diag}\{J_1,\cdots,J_k\}$ 是 $A$ 的 Jordan 标准型，则
+\[
+ \mathrm e^{tA}=\mathrm e^{P(tJ)P^{-1}}=P\mathrm e^{tJ}P^{-1},
+ \qquad
+ \mathrm e^{tJ}=\begin{pmatrix}\mathrm e^{tJ_1}&&\\&\ddots&\\&&\mathrm e^{tJ_k}\end{pmatrix}.
+\]
+将 $\mathrm e^{tJ_i}$ 的式子代入上面的式子即可求出 $\mathrm e^{tA}$。
+
+\ExerciseHeading{7.8}
+\begin{enumerate}
+ \item 若 $n$ 阶矩阵 $A$ 和 $B$ 乘法可交换，求证：
+ \[ \mathrm e^A\cdot\mathrm e^B=\mathrm e^B\cdot\mathrm e^A. \]
+ \item 若 $n$ 阶矩阵 $A$ 和 $B$ 乘法可交换，求证：
+ \[ \mathrm e^A\cdot\mathrm e^B=\mathrm e^{A+B}. \]
+ \item 设 $A$ 是 $n$ 阶矩阵，求证：$\sin^2 A+\cos^2 A=I_n$。
+ \item 设 $A$ 是 $n$ 阶矩阵，求证：$\sin 2A=2\sin A\cos A$。
+ \SourcePage{357}{341}
+ \item 计算 $\sin(\mathrm e^{cI})$ 及 $\cos(\mathrm e^{cI})$，其中 $c$ 是非零常数。
+ \item 设 $A$ 是 $n$ 阶方阵，求 $\mathrm e^A$ 的行列式。
+ \item 求证：对任一 $n$ 阶方阵 $A$，$\mathrm e^A$ 总是非异阵。
+ \item 设 $A$ 是 $n$ 阶方阵，求 $\lim_{k\to\infty}A^k$ 存在的充分必要条件以及极限矩阵。
+\end{enumerate}

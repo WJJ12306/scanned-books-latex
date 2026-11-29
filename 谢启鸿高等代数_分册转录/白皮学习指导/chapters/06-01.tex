@@ -1,0 +1,109 @@
+%% 来源：PDF 297 / 原印 287
+\chapter{特征值}
+\section{基本概念}
+\subsection{特征值、特征向量及相关概念}
+
+\ItemHeading{1. 定义}
+设 \(\varphi\) 是数域 \(\mathbb F\) 上的线性空间 \(V\) 上的线性变换，若 \(\lambda_0\in\mathbb F\)，\(\symbf 0\ne\symbfit\alpha\in V\)，使得
+\[
+\varphi(\symbfit\alpha)=\lambda_0\symbfit\alpha,
+\]
+则称 \(\lambda_0\) 是线性变换 \(\varphi\) 的一个特征值，向量 \(\symbfit\alpha\) 称为 \(\varphi\) 的属于特征值 \(\lambda_0\) 的特征向量。
+
+\ItemHeading{2. 定义}
+设 \(\symbfit A\) 是数域 \(\mathbb F\) 上的 \(n\) 阶矩阵，若 \(\lambda_0\in\mathbb F\)，\(\symbf 0\ne\symbfit x\in\mathbb F^n\)，使得
+\[
+\symbfit A\symbfit x=\lambda_0\symbfit x,
+\]
+则称 \(\lambda_0\) 是矩阵 \(\symbfit A\) 的一个特征值，列向量 \(\symbfit x\) 称为 \(\symbfit A\) 的属于特征值 \(\lambda_0\) 的特征向量。
+
+\ItemHeading{3. 定义}
+设 \(\symbfit A\) 是数域 \(\mathbb F\) 上的 \(n\) 阶矩阵，多项式 \(f(\lambda)=|\lambda\symbfit I_n-\symbfit A|\) 称为 \(\symbfit A\) 的特征多项式。
+
+一个线性变换的特征多项式定义为它在线性空间任意一组基下的表示矩阵的特征多项式。
+
+\ItemHeading{4. 定义}
+设 \(\lambda_0\) 是线性空间 \(V\) 上的线性变换 \(\varphi\) 的特征值，令
+\[
+\begin{aligned}
+V_{\lambda_0}&=\{\symbfit\alpha\in V\mid\varphi(\symbfit\alpha)=\lambda_0\symbfit\alpha\}\\
+&=\{\symbfit\alpha\in V\mid\symbfit\alpha\text{ 是 }\varphi\text{ 的属于 }\lambda_0\text{ 的特征向量}\}\cup\{\symbf 0\},
+\end{aligned}
+\]
+则 \(V_{\lambda_0}\) 是 \(V\) 的子空间，称为 \(\varphi\) 的属于特征值 \(\lambda_0\) 的特征子空间。\(\dim V_{\lambda_0}\) 称为 \(\lambda_0\) 的几何重数或度数。
+
+%% 来源：PDF 298 / 原印 288
+设 \(\lambda_0\) 是 \(\mathbb F\) 上的 \(n\) 阶矩阵 \(\symbfit A\) 的特征值，令
+\[
+\begin{aligned}
+V_{\lambda_0}&=\{\symbfit x\in\mathbb F^n\mid\symbfit A\symbfit x=\lambda_0\symbfit x\}\\
+&=\{\symbfit x\in\mathbb F^n\mid\symbfit x\text{ 是 }\symbfit A\text{ 的属于 }\lambda_0\text{ 的特征向量}\}\cup\{\symbf 0\},
+\end{aligned}
+\]
+则 \(V_{\lambda_0}\) 是线性方程组 \((\lambda_0\symbfit I_n-\symbfit A)\symbfit x=\symbf 0\) 的解空间，从而是 \(\mathbb F^n\) 的子空间，称为 \(\symbfit A\) 的属于特征值 \(\lambda_0\) 的特征子空间。\(\dim V_{\lambda_0}=n-\mathrm r(\lambda_0\symbfit I_n-\symbfit A)\) 称为 \(\lambda_0\) 的几何重数或度数。
+
+\ItemHeading{5. 定义}
+设 \(\lambda_0\) 是 \(\varphi\)（或 \(\symbfit A\)）的 \(m\) 重特征值，即它是 \(\varphi\)（或 \(\symbfit A\)）的特征多项式的 \(m\) 重根，则称 \(m\) 为 \(\lambda_0\) 的代数重数或重数。此时若有 \(m=\dim V_{\lambda_0}\)，即 \(\lambda_0\) 的代数重数和几何重数相等，则称 \(\lambda_0\) 有完全的特征向量系。若对 \(\varphi\)（或 \(\symbfit A\)）的任一特征值，其代数重数和几何重数都相等，则称 \(\varphi\)（或 \(\symbfit A\)）有完全的特征向量系。
+
+\subsection{相似矩阵}
+\ItemHeading{1. 定理}
+相似的矩阵具有相同的特征多项式，从而具有相同的特征值（计重数）。
+
+\ItemHeading{2. 定理}
+\(n\) 阶矩阵 \(\symbfit A\) 的 \(n\) 个特征值之和等于矩阵 \(\symbfit A\) 的迹，即 \(\symbfit A\) 的主对角线上元素之和；\(n\) 阶矩阵 \(\symbfit A\) 的 \(n\) 个特征值之积等于矩阵 \(\symbfit A\) 的行列式值。
+
+\ItemHeading{3. 定理}
+设 \(\symbfit A\) 是数域 \(\mathbb F\) 上的 \(n\) 阶矩阵且其特征值全在 \(\mathbb F\) 中，则存在 \(\mathbb F\) 上的可逆矩阵 \(\symbfit P\)，使得 \(\symbfit P^{-1}\symbfit A\symbfit P\) 是上三角矩阵。特别地，任一复矩阵均复相似于一个上三角矩阵。
+
+\subsection{对角化}
+\ItemHeading{1. 定义}
+设 \(\varphi\) 是数域 \(\mathbb F\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，若存在 \(V\) 的一组基，使得 \(\varphi\) 在这组基下的表示矩阵是对角矩阵，则称 \(\varphi\) 可对角化。
+
+设 \(\symbfit A\) 是 \(\mathbb F\) 上的 \(n\) 阶矩阵，若存在 \(\mathbb F\) 上的可逆矩阵 \(\symbfit P\)，使得 \(\symbfit P^{-1}\symbfit A\symbfit P\) 是对角矩阵，则称 \(\symbfit A\) 在 \(\mathbb F\) 上可对角化。
+
+%% 来源：PDF 299 / 原印 289
+\ItemHeading{2. 定理}
+设 \(\lambda_1,\lambda_2,\dots,\lambda_k\) 是线性空间 \(V\) 上的线性变换 \(\varphi\) 的不同特征值，\(V_i\) 是特征值 \(\lambda_i\) 的特征子空间，则
+\[
+V_1+V_2+\cdots+V_k=V_1\oplus V_2\oplus\cdots\oplus V_k.
+\]
+
+\ItemHeading{3. 推论}
+线性变换 \(\varphi\) 的属于不同特征值的特征向量线性无关。
+
+\ItemHeading{4. 定理}
+设 \(\varphi\) 是数域 \(\mathbb F\) 上 \(n\) 维线性空间 \(V\) 上的线性变换（或 \(\symbfit A\) 是 \(\mathbb F\) 上的 \(n\) 阶矩阵），\(\varphi\)（或 \(\symbfit A\)）的特征值都在 \(\mathbb F\) 中。设 \(\lambda_1,\lambda_2,\dots,\lambda_k\) 是 \(\varphi\)（或 \(\symbfit A\)）的全体不同特征值，\(V_i\) 是特征值 \(\lambda_i\) 的特征子空间，则下列结论等价：
+
+(1) \(\varphi\) 可对角化（或 \(\symbfit A\) 在 \(\mathbb F\) 上可对角化）；
+
+(2) \(\varphi\)（或 \(\symbfit A\)）有 \(n\) 个线性无关的特征向量；
+
+(3) \(V=V_1\oplus V_2\oplus\cdots\oplus V_k\)（或 \(\mathbb F^n=V_1\oplus V_2\oplus\cdots\oplus V_k\)）；
+
+(4) \(\varphi\)（或 \(\symbfit A\)）有完全的特征向量系。
+
+\ItemHeading{5. 推论}
+设 \(\varphi\) 是数域 \(\mathbb F\) 上 \(n\) 维线性空间 \(V\) 上的线性变换（或 \(\symbfit A\) 是 \(\mathbb F\) 上的 \(n\) 阶矩阵），若 \(\varphi\)（或 \(\symbfit A\)）在 \(\mathbb F\) 中有 \(n\) 个不同的特征值，则 \(\varphi\) 可对角化（或 \(\symbfit A\) 在 \(\mathbb F\) 上可对角化）。
+
+\subsection{极小多项式}
+\ItemHeading{1. 定义}
+设 \(\symbfit A\) 是数域 \(\mathbb F\) 上的 \(n\) 阶矩阵，若 \(\symbfit A\) 适合 \(\mathbb F\) 上的首一多项式 \(m(x)\)，且 \(m(x)\) 是 \(\symbfit A\) 适合的 \(\mathbb F\) 上的非零多项式中次数最小者，则称 \(m(x)\) 是 \(\symbfit A\) 的极小多项式或最小多项式。同理可定义线性变换的极小多项式。
+
+一个矩阵或线性变换的极小多项式存在并且唯一。
+
+\ItemHeading{2. Cayley-Hamilton 定理}
+设 \(n\) 阶矩阵 \(\symbfit A\) 的特征多项式为 \(f(\lambda)\)，则 \(f(\symbfit A)=\symbfit O\)。对线性变换也有类似结论。
+
+%% 来源：PDF 300 / 原印 290
+\subsection{特征值的估计}
+\ItemHeading{1. 第一圆盘定理}
+设 \(\symbfit A=(a_{ij})\) 是 \(n\) 阶矩阵，则 \(\symbfit A\) 的特征值在复平面的下列圆盘中：
+\[
+|z-a_{ii}|\le R_i,\quad 1\le i\le n,
+\]
+其中 \(R_i=|a_{i1}|+\cdots+|a_{i,i-1}|+|a_{i,i+1}|+\cdots+|a_{in}|\)。
+
+\textbf{注}\enspace 该定理又称为 Gerschgorin 圆盘第一定理，即戈氏圆盘第一定理。上述圆盘称为戈氏圆盘。
+
+\ItemHeading{2. 第二圆盘定理}
+若 \(n\) 阶矩阵 \(\symbfit A\) 的 \(n\) 个戈氏圆盘分成若干个连通区域，其中某个连通区域恰含 \(k\) 个戈氏圆盘，则有且仅有 \(k\) 个特征值落在该连通区域内（若两个圆盘重合应计算重数，若特征值为重根也要计算重数）。

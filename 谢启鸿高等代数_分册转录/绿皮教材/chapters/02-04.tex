@@ -1,0 +1,366 @@
+\SourcePage{92-sec24}{76}
+\section{矩阵的初等变换与初等矩阵}
+
+\paragraph{一、Gauss 消去法与矩阵的初等变换}
+用 Gauss 消去法来解线性方程组是一种简便常用的方法，特别当未知数个数\SourcePage{93}{77}不太多时，人们乐意采用这种方法在计算机上解线性方程组。我们举例来说明这种方法。
+
+\BookEntry{例 2.4.1}{ex:2.4.1}用 Gauss 消去法求解下列线性方程组：
+\[\begin{cases}
+x_2+x_3=2,\\
+2x_1+3x_2+2x_3=5,\\
+3x_1+x_2-x_3=-1.
+\end{cases}\]
+\BookSolution 将上述方程组中的第一式与第二式对调得
+\[\begin{cases}
+2x_1+3x_2+2x_3=5,\\
+x_2+x_3=2,\\
+3x_1+x_2-x_3=-1.
+\end{cases}\]
+将得到的方程组的第一式乘以 \(-\dfrac32\) 加到第三式上：
+\[\begin{cases}
+2x_1+3x_2+2x_3=5,\\
+x_2+x_3=2,\\
+-\dfrac72x_2-4x_3=-\dfrac{17}{2}.
+\end{cases}\]
+将上面的第二式乘以 \(\dfrac72\) 加到第三式上：
+\[\begin{cases}
+2x_1+3x_2+2x_3=5,\\
+x_2+x_3=2,\\
+-\dfrac12x_3=-\dfrac32.
+\end{cases}\]
+将得到的第三式两边乘以 \(-2\)：
+\[\begin{cases}
+2x_1+3x_2+2x_3=5,\\
+x_2+x_3=2,\\
+x_3=3.
+\end{cases}\]
+将上面的最后一式分别乘以 \(-1,-2\) 加到第二式及第一式上：
+\[\begin{cases}
+2x_1+3x_2=-1,\\
+x_2=-1,\\
+x_3=3.
+\end{cases}\]
+\SourcePage{94}{78}
+最后将上面的第二式乘以 \(-3\) 加到第一式上，两边再乘以 \(\dfrac12\) 就得到方程组的解：
+\[\begin{cases}x_1=1,\\x_2=-1,\\x_3=3.\end{cases}\]
+
+上述求解过程可以用矩阵的变换来代替。将原方程组的系数及常数列排成一个矩阵，称为系数矩阵的增广矩阵，用 \(\widetilde{\BookA}\) 表示：
+\[
+\widetilde{\BookA}=\begin{pmatrix}0&1&1&2\\2&3&2&5\\3&1&-1&-1\end{pmatrix}.
+\]
+现在将求解过程用矩阵来描述如下。
+
+将 \(\widetilde{\BookA}\) 的第一行与第二行对换得
+\[\begin{pmatrix}2&3&2&5\\0&1&1&2\\3&1&-1&-1\end{pmatrix}.\]
+将上面矩阵的第一行乘以 \(-\dfrac32\) 加到第三行上：
+\[\begin{pmatrix}2&3&2&5\\0&1&1&2\\0&-\frac72&-4&-\frac{17}{2}\end{pmatrix}.\]
+将第二行乘以 \(\dfrac72\) 加到第三行上：
+\[\begin{pmatrix}2&3&2&5\\0&1&1&2\\0&0&-\frac12&-\frac32\end{pmatrix}.\]
+将第三行乘以 \(-2\) 得
+\[\begin{pmatrix}2&3&2&5\\0&1&1&2\\0&0&1&3\end{pmatrix}.\]
+\SourcePage{95}{79}
+将第三行乘以 \(-1\) 加到第二行上，将第三行乘以 \(-2\) 加到第一行上得
+\[\begin{pmatrix}2&3&0&-1\\0&1&0&-1\\0&0&1&3\end{pmatrix}.\]
+将第二行乘以 \(-3\) 加到第一行上，最后将第一行乘以 \(\dfrac12\)：
+\[\begin{pmatrix}1&0&0&1\\0&1&0&-1\\0&0&1&3\end{pmatrix}.\]
+
+从上面的分析可以看出，用 Gauss 消去法解线性方程组的过程可以归结为对矩阵的变换。这不仅简化了解方程组的过程，更重要的是为彻底弄清线性方程组解的理论提供了工具。对于系数矩阵可逆的方程组，我们把例中的 Gauss 消去法归结如下。一般方程组可跳过剩余主元候选全为零的列，再由增广矩阵的阶梯形判断解的情况，详见\hyperlink{section.3.10}{\S\,3.10}。
+
+第一步：将线性方程组写成标准形式并写出系数矩阵的增广矩阵 \(\widetilde{\BookA}\)。
+
+第二步：将 \(\widetilde{\BookA}\) 中某一行调到第一行，使第一行第一列的元素不为零。
+
+第三步：将得到的矩阵的第一行乘以某个数加到第二行上，消去第二行第一列的元素。重复这一方法，直到消去第一列除第一行以外的所有元素。
+
+第四步：重复上述步骤，使第二行第二列的元素不为零并消去第二列上其余元素。不断用这个方法，将系数矩阵变成对角阵。
+
+第五步：在每一行乘以某个非零数使系数矩阵变为单位阵，从而写出线性方程组的解。
+
+在上述步骤中，我们对矩阵施行了以下 3 种变换：
+
+(1) 两行对换；
+
+(2) 以某一非零数乘以某一行；
+
+(3) 以某一数乘以某一行后加到另一行上去。
+
+这 3 种变换并不改变线性方程组的解。也就是说，对应的新方程组与原方程组总是同解的。
+
+\BookEntry{定义 2.4.1}{def:2.4.1}下列 3 种矩阵变换分别称为矩阵的第一类、第二类、第三类初等行（列）变换：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 对调矩阵中某两行（列）的位置；
+\item 用一非零常数 \(c\) 乘以矩阵的某一行（列）；
+\SourcePage{96}{80}
+\item 将矩阵的某一行（列）乘以常数 \(c\) 后加到另一行（列）上去。
+\end{enumerate}
+上述 3 种变换统称为矩阵的初等变换。
+
+显而易见，我们在上面对方程组的增广矩阵实施了矩阵的初等行变换。
+
+\BookEntry{定义 2.4.2}{def:2.4.2}如果一个矩阵 \(\BookA\) 经过有限次初等变换后变成 \(\BookB\)，则称 \(\BookA\) 与 \(\BookB\) 是等价的，或 \(\BookA\) 与 \(\BookB\) 相抵，记为 \(\BookA\sim\BookB\)。
+
+用初等变换可以将一个矩阵化简到什么程度？下面的定理回答了这个问题。
+
+\BookEntry{定理 2.4.1}{thm:2.4.1}任一 \(m\times n\) 矩阵 \(\BookA=(a_{ij})_{m\times n}\) 必相抵于下列 \(m\times n\) 矩阵：
+\begin{equation}\label{eq:2.4.1}
+\BookB=\begin{pmatrix}
+1&\cdots&0&0&\cdots&0\\
+\vdots&&\vdots&\vdots&&\vdots\\
+0&\cdots&1&0&\cdots&0\\
+0&\cdots&0&0&\cdots&0\\
+\vdots&&\vdots&\vdots&&\vdots\\
+0&\cdots&0&0&\cdots&0
+\end{pmatrix},
+\end{equation}
+其中 \(\BookB\) 的前 \(r\) 行及前 \(r\) 列交点处有 \(r\) 个 \(1\)，其余元素皆为零。换言之，任一 \(m\times n\) 矩阵均与一个主对角线上元素等于 \(1\) 或 \(0\) 而其余元素均为 \(0\) 的 \(m\times n\) 矩阵相抵。
+
+\BookProof 若 \(\BookA=\symbfit O\)，则结论显然成立。现设 \(\BookA\ne\symbfit O\)，即 \(\BookA\) 至少有一个元素 \(a_{ij}\ne0\)。如果 \(a_{ij}\) 不在第 \((1,1)\) 位置，那么可将它所在的行与第一行对换，再将它所在的列与第一列对换就可将 \(a_{ij}\) 调至第 \((1,1)\) 位置。因此我们不妨设 \(a_{11}\ne0\)。接下去将第一行依次乘以 \(-a_{11}^{-1}a_{i1}\) 加到第 \(i\) 行上去（\(i=2,3,\ldots,m\)），于是第一列元素除 \(a_{11}\) 外都变成了零。再将第一列元素乘以 \(-a_{11}^{-1}a_{1j}\) 后加到第 \(j\) 列上去（\(j=2,3,\ldots,n\)），则第一行元素除了 \(a_{11}\) 外都变成零。再用 \(a_{11}^{-1}\) 乘以第一行，就得到第 \((1,1)\) 元素等于 \(1\) 而第一行及第一列其他元素都是零的矩阵，其形状如下：
+\[
+\begin{pmatrix}1&0&\cdots&0\\0&b_{22}&\cdots&b_{2n}\\
+\vdots&\vdots&&\vdots\\0&b_{m2}&\cdots&b_{mn}\end{pmatrix}.
+\]
+若还有余行、余列且右下余块非零，就在该余块中重复同样的操作，把一个非零元移到第 \((2,2)\) 位置，归一化后消去其所在行、列的其余元素。\SourcePage{97}{81}这一过程不改变已经处理的行和列。逐次处理右下余块，直到余块全零或没有余行、余列，便得到 \eqref{eq:2.4.1} 式的形状为止。\qedbook
+
+\BookNote 在这个定理中，对给定的矩阵 \(\BookA\)，无论进行怎样的初等变换，最后得到的对角形矩阵中的 \(r\) 总是不变的，这一事实可由\hyperref[thm:3.6.1]{定理 3.6.1} 得出。矩阵 \eqref{eq:2.4.1} 称为矩阵 \(\BookA\) 的相抵标准型。
+
+\BookEntry{例 2.4.2}{ex:2.4.2}用初等变换将下列矩阵化为相抵标准型：
+\[\begin{pmatrix}2&0&-1&3\\1&2&-2&4\\0&1&3&-1\end{pmatrix}.\]
+\BookSolution
+\[
+\begin{gathered}
+\begin{pmatrix}2&0&-1&3\\1&2&-2&4\\0&1&3&-1\end{pmatrix}
+\xrightarrow{R_1\leftrightarrow R_2}
+\begin{pmatrix}1&2&-2&4\\2&0&-1&3\\0&1&3&-1\end{pmatrix}\\
+\xrightarrow{R_2\gets R_2-2R_1}
+\begin{pmatrix}1&2&-2&4\\0&-4&3&-5\\0&1&3&-1\end{pmatrix}.
+\end{gathered}
+\]
+化到这一步接下去可将第一列分别乘以 \(-2\)、乘以 \(2\)、乘以 \(-4\) 后加到第二列、第三列、第四列上去，使第一行中除第 \((1,1)\) 元素外其余都等于零。但这时由于第一列除第一个元素外其余都为零，因此在整个过程中第二列、第三列、第四列的元素除处在第一行的元素外都不变，因此我们不必再写出具体过程而直接写出结果：
+\[
+\begin{pmatrix}1&2&-2&4\\0&-4&3&-5\\0&1&3&-1\end{pmatrix}
+\to\begin{pmatrix}1&0&0&0\\0&-4&3&-5\\0&1&3&-1\end{pmatrix}.
+\]
+接下去再继续进行初等变换：
+\[
+\begin{pmatrix}1&0&0&0\\0&-4&3&-5\\0&1&3&-1\end{pmatrix}
+\xrightarrow{R_2\leftrightarrow R_3}
+\begin{pmatrix}1&0&0&0\\0&1&3&-1\\0&-4&3&-5\end{pmatrix}.
+\]
+这一步是为了避免分数运算。
+\[
+\begin{pmatrix}1&0&0&0\\0&1&3&-1\\0&-4&3&-5\end{pmatrix}
+\xrightarrow{R_3\gets R_3+4R_2}
+\begin{pmatrix}1&0&0&0\\0&1&3&-1\\0&0&15&-9\end{pmatrix}
+\to
+\]
+\SourcePage{98}{82}
+\[
+\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&15&-9\end{pmatrix}
+\to\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&15&0\end{pmatrix}
+\to\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\end{pmatrix}.
+\]
+在进行初等变换时，有些步骤可并在一起以节省篇幅。
+
+我们在进行初等变换的过程中，通常需要同时用行变换和列变换，如果将初等变换仅限制为行变换，定理 2.4.1 还成立吗？
+
+考虑下面的 \(1\times3\) 矩阵：
+\[(0,1,2).\]
+显然，我们仅用初等行变换无论如何也不能将它化为标准型。但是我们可以用初等行变换将矩阵化为所谓的阶梯形（上阶梯形）。
+
+\BookEntry{定义 2.4.3}{def:2.4.3}设 \(\BookA=(a_{ij})_{m\times n}\) 为 \(m\times n\) 矩阵。对任意的 \(1\le i\le m\)，定义 \(k_i\) 如下：若 \(\BookA\) 的第 \(i\) 行元素全为零，则 \(k_i=+\infty\)；若 \(\BookA\) 的第 \(i\) 行元素不全为零，则 \(k_i\) 是第 \(i\) 行所有非零元素列指标的最小值。即若 \(k_i<+\infty\)，则 \(a_{ik_i}\) 是 \(\BookA\) 的第 \(i\) 行中从左至右第一个非零元素，\(a_{ik_i}\) 称为第 \(i\) 行的阶梯点。
+
+若存在 \(0\le r\le m\)，使得 \(k_1<k_2<\cdots<k_r,\ k_{r+1}=\cdots=k_m=+\infty\)，则称这样的矩阵 \(\BookA\) 为阶梯形矩阵。简单地说，若矩阵阶梯点的列指标随着行数严格递增，或者从图形上看非零元素全体构成一个阶梯，我们就称之为阶梯形矩阵。
+
+下面几个矩阵是阶梯形矩阵的例子（用双下划线标记阶梯点）：
+\begingroup
+\def\Pivot#1{\underline{\underline{#1}}}
+\[
+\begin{gathered}
+\begin{pmatrix}
+\Pivot{1}&2&-1&0&7&10\\0&0&\Pivot{1}&-2&2&0\\0&0&0&\Pivot{5}&-1&1\\0&0&0&0&0&\Pivot{-1}\\0&0&0&0&0&0
+\end{pmatrix},\quad
+\begin{pmatrix}
+\Pivot{-11}&20&-\sqrt2&5&7\\0&\Pivot{1}&1&-2&2\\0&0&0&\Pivot{5}&-1\\0&0&0&0&0
+\end{pmatrix},\\
+\begin{pmatrix}
+\Pivot{31}&21&-1&0&7&10\\0&0&\Pivot{1}&-2&2&0\\0&0&0&\Pivot{15}&1&0
+\end{pmatrix},\quad
+\begin{pmatrix}\Pivot{3}&2&-1\\0&0&\Pivot{1}\\0&0&0\\0&0&0\\0&0&0\end{pmatrix}.
+\end{gathered}
+\]
+\SourcePage{99}{83}
+下面几个矩阵不是阶梯形矩阵（用双下划线标记阶梯点）：
+\[
+\begin{gathered}
+\begin{pmatrix}
+\Pivot1&0&0&0&0&0\\\Pivot2&1&0&0&0&0\\\Pivot1&2&3&1&0&0\\\Pivot{-3}&-1&1&1&2&1
+\end{pmatrix},\quad
+\begin{pmatrix}\Pivot1&2&-1&0\\0&0&\Pivot1&-2\\0&0&\Pivot2&5\\0&0&0&\Pivot{-1}\end{pmatrix},\\
+\begin{pmatrix}
+\Pivot1&2&-1&0&7&10\\\Pivot{-1}&0&1&-2&2&0\\0&0&0&\Pivot5&-1&1\\0&0&0&0&0&0
+\end{pmatrix},\quad
+\begin{pmatrix}
+\Pivot1&2&-1&0&7&10\\0&0&\Pivot1&-2&2&0\\0&0&0&\Pivot5&-1&1\\0&0&0&0&0&\Pivot{-1}\\0&0&0&0&0&\Pivot2
+\end{pmatrix}.
+\end{gathered}
+\]
+\endgroup
+
+\BookEntry{定理 2.4.2}{thm:2.4.2}设 \(\BookA\) 是一个 \(m\times n\) 矩阵，则经过若干次初等行变换，\(\BookA\) 可以化为阶梯形矩阵。
+
+\BookProof 若 \(\BookA\) 的第一列元素全为零，则初等变换从第二列开始。现设 \(\BookA\) 的第一列元素不全为零，则用行对换将非零元素换到第 \((1,1)\) 位置，再用第三类初等行变换即可将第一列其余元素消为零。再看第二列，如果这时从第 \((2,2)\) 位置（包括第 \((2,2)\) 元素）以下全为零，则移至下一列。若否，用行对换将非零元素换到第 \((2,2)\) 位置，再用第三类初等行变换消去这一列第 \((2,2)\) 位置以下的元素。这样不断做下去，最后可以得到一个矩阵，其阶梯点的列指标随着行数严格递增，从而是阶梯形矩阵。\qedbook
+
+\BookEntry{例 2.4.3}{ex:2.4.3}用初等行变换化下列矩阵为阶梯形矩阵：
+\[\begin{pmatrix}0&2&-4\\-1&-4&5\\3&1&7\\0&5&-10\\2&3&0\end{pmatrix}.\]
+\BookSolution
+\[
+\begin{pmatrix}0&2&-4\\-1&-4&5\\3&1&7\\0&5&-10\\2&3&0\end{pmatrix}
+\xrightarrow{R_1\leftrightarrow R_2}
+\begin{pmatrix}-1&-4&5\\0&2&-4\\3&1&7\\0&5&-10\\2&3&0\end{pmatrix}
+\xrightarrow{\substack{R_3\gets R_3+3R_1\\R_5\gets R_5+2R_1}}
+\]
+\SourcePage{100}{84}
+\[
+\begin{pmatrix}-1&-4&5\\0&2&-4\\0&-11&22\\0&5&-10\\0&-5&10\end{pmatrix}
+\xrightarrow{\substack{R_3\gets R_3+\frac{11}{2}R_2\\R_4\gets R_4-\frac52R_2\\R_5\gets R_5+\frac52R_2}}
+\begin{pmatrix}-1&-4&5\\0&2&-4\\0&0&0\\0&0&0\\0&0&0\end{pmatrix}.
+\]
+
+\paragraph{二、初等矩阵}
+矩阵的初等变换能否通过矩阵的运算来实现？为此我们引进初等矩阵的概念。
+
+\BookEntry{定义 2.4.4}{def:2.4.4}对单位阵 \(\symbfit I_n\) 施以第一类、第二类、第三类初等变换后得到的矩阵分别称为第一类、第二类及第三类初等矩阵。
+
+3 类初等矩阵的形状如下。涉及两个指标的示意图按 \(i<j\) 排列。若 \(i>j\)，第三类矩阵的附加元素 \(c\) 仍在第 \(j\) 行第 \(i\) 列。
+
+\noindent\textbf{第一类初等矩阵}\enspace 第一类初等矩阵 \(\symbfit P_{ij}\) 表示将单位阵的第 \(i\) 行与第 \(j\) 行（第 \(i\) 列与第 \(j\) 列）对换后得到的矩阵：
+\[
+\symbfit P_{ij}=\begin{pmatrix}
+1\\&\ddots\\&&0&\cdots&1\\&&\vdots&&\vdots\\&&1&\cdots&0\\&&&&&\ddots\\&&&&&&1
+\end{pmatrix}.
+\]
+\noindent\textbf{第二类初等矩阵}\enspace 第二类初等矩阵 \(\symbfit P_i(c)\) 表示将常数 \(c\)（\(c\ne0\)）乘以单位阵的第 \(i\) 行（第 \(i\) 列）而得到的矩阵：
+\[
+\symbfit P_i(c)=\begin{pmatrix}1\\&\ddots\\&&c\\&&&\ddots\\&&&&1\end{pmatrix}.
+\]
+
+
+\noindent\textbf{第三类初等矩阵}\enspace 第三类初等矩阵 \(\symbfit T_{ij}(c)\) 表示将单位阵的第 \(i\) 行（第 \(j\) 列）乘\SourcePage{101}{85}以 \(c\) 后加到第 \(j\) 行（第 \(i\) 列）上得到的矩阵：
+\[
+\symbfit T_{ij}(c)=\begin{pmatrix}
+1\\&\ddots\\&&1&\cdots&0\\&&\vdots&&\vdots\\&&c&\cdots&1\\&&&&&\ddots\\&&&&&&1
+\end{pmatrix}.
+\]
+下面的定理揭示了初等变换与初等矩阵的密切联系。
+
+\BookEntry{定理 2.4.3}{thm:2.4.3}设 \(\BookA\) 是一个 \(m\times n\) 阵，则对 \(\BookA\) 作一次初等行变换后得到的矩阵等于用一个 \(m\) 阶相应的初等矩阵（即第一类初等变换相应于第一类初等矩阵，第二类初等变换相应于第二类初等矩阵，等等）左乘 \(\BookA\) 后得到的积。矩阵 \(\BookA\) 作一次初等列变换后得到的矩阵等于用一个 \(n\) 阶相应的初等矩阵右乘 \(\BookA\) 后所得到的积。
+
+\BookProof 我们只对初等行变换进行证明，对列的证明类似可得。设 \(\BookA=(a_{ij})_{m\times n}\)，由实际计算得
+\[
+\symbfit P_{ij}\BookA=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+\vdots&\vdots&&\vdots\\
+a_{j1}&a_{j2}&\cdots&a_{jn}\\
+\vdots&\vdots&&\vdots\\
+a_{i1}&a_{i2}&\cdots&a_{in}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix},
+\]
+这等于将 \(\BookA\) 的第 \(i\) 行与第 \(j\) 行对换。
+\[
+\symbfit P_i(c)\BookA=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+\vdots&\vdots&&\vdots\\
+ca_{i1}&ca_{i2}&\cdots&ca_{in}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix},
+\]
+\SourcePage{102}{86}
+这等于将 \(\BookA\) 的第 \(i\) 行乘以 \(c\)。而
+\[
+\symbfit T_{ij}(c)\BookA=\begin{pmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+\vdots&\vdots&&\vdots\\
+a_{i1}&a_{i2}&\cdots&a_{in}\\
+\vdots&\vdots&&\vdots\\
+ca_{i1}+a_{j1}&ca_{i2}+a_{j2}&\cdots&ca_{in}+a_{jn}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{pmatrix},
+\]
+这等于将 \(\BookA\) 的第 \(i\) 行乘以 \(c\) 后加到第 \(j\) 行上去。\qedbook
+
+\BookNote 我们通常用“行左列右”来表示定理中初等矩阵与初等变换的关系。
+
+\BookEntry{推论 2.4.1}{cor:2.4.1}初等矩阵都是非异阵且其逆阵仍是同类初等矩阵：
+\[
+\symbfit P_{ij}^{-1}=\symbfit P_{ij},\quad
+\symbfit P_i(c)^{-1}=\symbfit P_i\left(\frac1c\right),\quad
+\symbfit T_{ij}(c)^{-1}=\symbfit T_{ij}(-c).
+\]
+\BookProof 由定理立即可得。\qedbook
+
+\BookEntry{推论 2.4.2}{cor:2.4.2}非异阵经初等变换后仍是非异阵，奇异阵经初等变换后仍是奇异阵。
+
+\BookProof 因为初等矩阵都是可逆阵，可逆阵和可逆阵之积仍可逆，所以第一个结论成立。又设 \(\BookA\) 是奇异阵，\(\symbfit P\) 是初等矩阵，假设 \(\symbfit P\BookA\) 是非异阵，注意到 \(\symbfit P^{-1}\) 也是初等矩阵，故 \(\BookA=\symbfit P^{-1}(\symbfit P\BookA)\) 将是非异阵，矛盾，因此 \(\symbfit P\BookA\) 必是奇异阵。同理 \(\BookA\symbfit P\) 也是奇异阵。\qedbook
+
+\BookEntry{推论 2.4.3}{cor:2.4.3}3 类初等矩阵的行列式如下：
+\[
+|\symbfit P_{ij}|=-1,\quad |\symbfit P_i(c)|=c,\quad |\symbfit T_{ij}(c)|=1.
+\]
+\BookProof 因为单位阵的行列式等于 \(1\)，故交换单位阵两行而得到的矩阵 \(\symbfit P_{ij}\) 的行列式等于 \(-1\)。其余结论显然。\qedbook
+
+\BookEntry{定理 2.4.4}{thm:2.4.4}矩阵的相抵关系适合下列性质：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item \(\BookA\sim\BookA\)；
+\item 若 \(\BookA\sim\BookB\)，则 \(\BookB\sim\BookA\)；
+\item 若 \(\BookA\sim\BookB,\BookB\sim\symbfit C\)，则 \(\BookA\sim\symbfit C\)。
+\end{enumerate}
+\SourcePage{103}{87}
+\BookProof (1) 显然单位阵 \(\symbfit I\) 也是初等矩阵，而 \(\symbfit I\BookA=\BookA\) 表明 \(\BookA\sim\BookA\)。
+
+(2) 由 \(\BookA\sim\BookB\) 知存在初等矩阵 \(\symbfit P_1,\ldots,\symbfit P_m\) 以及初等矩阵 \(\symbfit Q_1,\ldots,\symbfit Q_k\)，使
+\[
+\symbfit P_m\cdots\symbfit P_1\BookA\symbfit Q_1\cdots\symbfit Q_k=\BookB.
+\]
+于是
+\[
+\symbfit P_1^{-1}\cdots\symbfit P_m^{-1}\BookB\symbfit Q_k^{-1}\cdots\symbfit Q_1^{-1}=\BookA.
+\]
+但是初等矩阵的逆阵仍是初等矩阵，因此 \(\BookB\sim\BookA\)。
+
+(3) 由 \(\BookA\sim\BookB,\BookB\sim\symbfit C\)，可设
+\[
+\BookB=\symbfit P_m\cdots\symbfit P_1\BookA\symbfit Q_1\cdots\symbfit Q_k,\quad
+\symbfit C=\symbfit S_s\cdots\symbfit S_1\BookB\symbfit T_1\cdots\symbfit T_t,
+\]
+其中 \(\symbfit P_i,\symbfit Q_i,\symbfit S_i,\symbfit T_i\) 都是初等矩阵。于是
+\[
+\symbfit C=\symbfit S_s\cdots\symbfit S_1\symbfit P_m\cdots\symbfit P_1\BookA
+\symbfit Q_1\cdots\symbfit Q_k\symbfit T_1\cdots\symbfit T_t.
+\]
+因此 \(\BookA\sim\symbfit C\)。\qedbook
+
+\ExerciseHeading{2.4}
+\begin{enumerate}
+\item 用初等变换将下列矩阵化为相抵标准型：
+\ExercisePair{1}{\begin{pmatrix}-1&0&1&2\\3&1&0&-1\\0&2&1&4\end{pmatrix};}
+{2}{\begin{pmatrix}1&2&3&4\\0&-1&0&-2\\1&1&3&2\\2&2&6&4\end{pmatrix}.}
+\item 用初等行变换将下列矩阵化为阶梯形矩阵：
+\ExercisePair{1}{\begin{pmatrix}1&2&3\\-1&0&1\\0&1&2\\2&2&4\end{pmatrix};}
+{2}{\begin{pmatrix}1&0&-1&2&3\\2&2&1&3&8\\3&4&4&5&11\\1&2&4&3&1\end{pmatrix}.}
+\item 判断下列矩阵是否有相同的相抵标准型：
+\[
+\begin{gathered}
+\text{(1)}\quad \begin{pmatrix}1&2&3\\2&4&6\\0&1&2\end{pmatrix},
+\begin{pmatrix}1&-1&5\\0&3&3\\0&2&2\end{pmatrix};\\
+\text{(2)}\quad \begin{pmatrix}-1&0&4\\3&0&-1\\0&1&-1\end{pmatrix},
+\begin{pmatrix}1&-1&5\\-1&4&-2\\0&3&3\end{pmatrix}.
+\end{gathered}
+\]
+\item 求证：\(n\) 阶方阵 \(\BookA\) 非异的充分必要条件是它和 \(\symbfit I_n\) 相抵。
+\item 求证：对任意的 \(m\times n\) 矩阵 \(\BookA\)，总存在 \(m\) 阶可逆阵 \(\symbfit P\) 和 \(n\) 阶可逆阵 \(\symbfit Q\)，使得 \(\symbfit P\BookA\symbfit Q\) 是相抵标准型。
+\end{enumerate}
+

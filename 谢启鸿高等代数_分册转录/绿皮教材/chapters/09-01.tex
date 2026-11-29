@@ -1,0 +1,271 @@
+\chapter{内积空间}\label{chap:green:09}
+\section{内积空间的概念}\label{sec:green:9.1}
+\SourcePage{389}{373}
+在解析几何中，我们已经知道，$\mathbb R^3$ 中任一向量可定义其“长度”，空间中任意两点之间可定义其距离。向量 $\symbfit{v}=(x_1,x_2,x_3)$ 的长度为
+\[
+ \|\symbfit{v}\|=\sqrt{x_1^2+x_2^2+x_3^2}.
+\]
+两点 $(x_1,x_2,x_3),(y_1,y_2,y_3)$ 之间的距离为
+\[
+ \sqrt{(x_1-y_1)^2+(x_2-y_2)^2+(x_3-y_3)^2},
+\]
+即这两点所代表的向量之差的长度。我们现在要把“长度”、“距离”的概念推广到一般的实线性空间与复线性空间上去。距离可看成是长度的派生概念，而长度又可看成是内积的派生概念。我们已经知道在 $\mathbb R^3$ 中，内积是这样定义的：若 $\symbfit{u}=(x_1,x_2,x_3),\symbfit{v}=(y_1,y_2,y_3)$，则 $\symbfit{u}$ 与 $\symbfit{v}$ 的内积（或点积）为
+\begin{equation}\label{eq:9.1.1}
+ \symbfit{u}\cdot\symbfit{v}=x_1y_1+x_2y_2+x_3y_3,
+\end{equation}
+从而 $\symbfit{u}$ 的长度为
+\[
+ \|\symbfit{u}\|=(\symbfit{u}\cdot\symbfit{u})^{1/2}.
+\]
+从 \eqref{eq:9.1.1} 式我们可看出 $\mathbb R^3$ 中的内积有下列性质。
+
+$\mathbb R^3$ \textbf{中向量内积的性质}
+
+(1) $\symbfit{u}\cdot\symbfit{v}=\symbfit{v}\cdot\symbfit{u}$；
+
+(2) $(\symbfit{u}+\symbfit{w})\cdot\symbfit{v}=\symbfit{u}\cdot\symbfit{v}+\symbfit{w}\cdot\symbfit{v}$；
+
+(3) $(c\symbfit{u})\cdot\symbfit{v}=c(\symbfit{u}\cdot\symbfit{v})$；
+
+(4) $\symbfit{u}\cdot\symbfit{u}\geq 0$，且 $\symbfit{u}\cdot\symbfit{u}=0$ 当且仅当 $\symbfit{u}=\symbfit{0}$，
+
+其中 $\symbfit{u},\symbfit{v},\symbfit{w}$ 是 $\mathbb R^3$ 中的任意向量，$c$ 是任一实数。
+
+根据上述 4 条性质，我们类似地定义一般线性空间上的内积。
+
+\SourcePage{390}{374}
+\BookEntry{定义 9.1.1}{def:9.1.1} 设 $V$ 是实数域上的线性空间，若存在某种规则，使对 $V$ 中任意一组有序向量 $\{\symbfit{\alpha},\symbfit{\beta}\}$，都惟一地对应一个实数，记为 $(\symbfit{\alpha},\symbfit{\beta})$，且适合如下规则：
+
+(1) $(\symbfit{\beta},\symbfit{\alpha})=(\symbfit{\alpha},\symbfit{\beta})$；
+
+(2) $(\symbfit{\alpha}+\symbfit{\beta},\symbfit{\gamma})=(\symbfit{\alpha},\symbfit{\gamma})+(\symbfit{\beta},\symbfit{\gamma})$；
+
+(3) $(c\symbfit{\alpha},\symbfit{\beta})=c(\symbfit{\alpha},\symbfit{\beta})$，$c$ 为任一实数；
+
+(4) $(\symbfit{\alpha},\symbfit{\alpha})\geq 0$ 且等号成立当且仅当 $\symbfit{\alpha}=\symbfit{0}$，
+
+则称在 $V$ 上定义了一个内积。实数 $(\symbfit{\alpha},\symbfit{\beta})$ 称为 $\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 的内积。线性空间 $V$ 称为实内积空间。有限维实内积空间称为 Euclid 空间，简称为欧氏空间。
+
+对复数域上的线性空间，我们也可以定义内积。
+
+\BookEntry{定义 9.1.2}{def:9.1.2} 设 $V$ 是复数域上的线性空间，若存在某种规则，使对 $V$ 中任意一组有序向量 $\{\symbfit{\alpha},\symbfit{\beta}\}$，都惟一地对应一个复数，记为 $(\symbfit{\alpha},\symbfit{\beta})$，且适合如下规则：
+
+(1) $(\symbfit{\beta},\symbfit{\alpha})=\overline{(\symbfit{\alpha},\symbfit{\beta})}$；
+
+(2) $(\symbfit{\alpha}+\symbfit{\beta},\symbfit{\gamma})=(\symbfit{\alpha},\symbfit{\gamma})+(\symbfit{\beta},\symbfit{\gamma})$；
+
+(3) $(c\symbfit{\alpha},\symbfit{\beta})=c(\symbfit{\alpha},\symbfit{\beta})$，$c$ 为任一复数；
+
+(4) $(\symbfit{\alpha},\symbfit{\alpha})\geq 0$ 且等号成立当且仅当 $\symbfit{\alpha}=\symbfit{0}$，
+
+则称在 $V$ 上定义了一个内积。复数 $(\symbfit{\alpha},\symbfit{\beta})$ 称为 $\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 的内积。线性空间 $V$ 称为复内积空间。有限维复内积空间称为酉空间。
+
+\BookNote 实内积空间的定义与复内积空间的定义是相容的。事实上，对一个实数 $a$，$\overline a=a$，故定义 9.1.1 中的 (1) 与定义 9.1.2 中的 (1) 是一致的。因此，我们经常将这两种空间统称为内积空间，在某些定理的叙述及证明中也不区分它们，而统一作为复内积空间来处理。但是，需要注意的是对复内积空间，定义 9.1.2 中的 (1), (3) 意味着：
+\[
+ (\symbfit{\alpha},c\symbfit{\beta})=\overline c(\symbfit{\alpha},\symbfit{\beta}).
+\]
+
+\BookEntry{例 9.1.1}{ex:9.1.1} 设 $\mathbb R_n$ 是 $n$ 维实列向量空间，$\symbfit{\alpha}=(x_1,x_2,\cdots,x_n)'$，$\symbfit{\beta}=(y_1,y_2,\cdots,y_n)'$，定义
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=x_1y_1+x_2y_2+\cdots+x_ny_n,
+\]
+则在此定义下 $\mathbb R_n$ 成为一个欧氏空间，上述内积称为 $\mathbb R_n$ 的标准内积。
+
+\BookEntry{例 9.1.2}{ex:9.1.2} 设 $\mathbb C_n$ 是 $n$ 维复列向量空间，$\symbfit{\alpha}=(x_1,x_2,\cdots,x_n)'$，$\symbfit{\beta}=(y_1,y_2,\cdots,y_n)'$，定义
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=x_1\overline y_1+x_2\overline y_2+\cdots+x_n\overline y_n,
+\]
+则在此定义下 $\mathbb C_n$ 成为一个酉空间，上述内积称为 $\mathbb C_n$ 的标准内积。
+
+\SourcePage{391}{375}
+\BookNote 对 $n$ 维实或复行向量空间，我们也可同样定义标准内积。
+
+\BookEntry{例 9.1.3}{ex:9.1.3} 设 $V=\mathbb R^2$ 为二维实行向量空间，若 $\symbfit{\alpha}=(x_1,x_2)$，$\symbfit{\beta}=(y_1,y_2)$，定义
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=x_1y_1-x_2y_1-x_1y_2+4x_2y_2,
+\]
+容易验证定义 9.1.1 中的 (1), (2), (3) 都成立。当 $\symbfit{\beta}=\symbfit{\alpha}$ 时，上式为
+\[
+ (\symbfit{\alpha},\symbfit{\alpha})=x_1^2-2x_1x_2+4x_2^2=(x_1-x_2)^2+3x_2^2,
+\]
+故 (4) 也成立。因此，$\mathbb R^2$ 在此内积下成为二维欧氏空间。
+
+\BookEntry{例 9.1.4}{ex:9.1.4} 设 $a<b$，$V$ 是由 $[a,b]$ 区间上连续函数全体构成的实线性空间，设 $f(t),g(t)\in V$，定义
+\[
+ (f,g)=\int_a^b f(t)g(t)\,\mathrm dt,
+\]
+则不难验证这是一个内积，于是 $V$ 成为内积空间。这是一个无限维实内积空间。
+
+\BookEntry{例 9.1.5}{ex:9.1.5} 设 $V$ 是 $n$ 维实列向量空间，$G$ 是 $n$ 阶正定实对称阵，对 $\symbfit{\alpha},\symbfit{\beta}\in V$，定义
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'G\symbfit{\beta},
+\]
+我们来证明 $V$ 在上式的定义下成为欧氏空间。定义 9.1.1 中的 (2), (3) 显然成立。对 (1)，注意到 $\symbfit{\alpha}'G\symbfit{\beta}$ 是实数，其转置仍是它自己，而 $G$ 是对称阵，故
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'G\symbfit{\beta}
+ =(\symbfit{\alpha}'G\symbfit{\beta})'=\symbfit{\beta}'G'\symbfit{\alpha}
+ =\symbfit{\beta}'G\symbfit{\alpha}=(\symbfit{\beta},\symbfit{\alpha}).
+\]
+又从 $G$ 是正定阵即可知道 (4) 成立。
+
+当 $G=I_n$ 为单位阵时，$V$ 上内积就是例 9.1.1 中的标准内积。对实列向量空间，标准内积可用矩阵乘法表示为
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'\symbfit{\beta}.
+\]
+对实行向量空间，标准内积也可表示为
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}\symbfit{\beta}'.
+\]
+对 $n$ 维复列向量空间 $U$，若有正定 Hermite 矩阵 $H$，也可定义 $U$ 上内积：
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'H\overline{\symbfit{\beta}}.
+\]
+
+\SourcePage{392}{376}
+当 $H=I_n$ 为单位阵时，$U$ 上内积就是例 9.1.2 中的标准内积。对复列向量空间，标准内积可用矩阵乘法表示为
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}'\overline{\symbfit{\beta}}.
+\]
+对复行向量空间，标准内积也可表示为
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=\symbfit{\alpha}\overline{\symbfit{\beta}}'.
+\]
+有了内积的概念，我们便可定义向量的长度（或称范数）了。
+
+\BookEntry{定义 9.1.3}{def:9.1.3} 设 $V$ 是实或复的内积空间，$\symbfit{\alpha}$ 是 $V$ 中的向量，定义 $\symbfit{\alpha}$ 的长度（或范数）为
+\[
+ \|\symbfit{\alpha}\|=(\symbfit{\alpha},\symbfit{\alpha})^{1/2},
+\]
+即实数 $(\symbfit{\alpha},\symbfit{\alpha})$ 的算术平方根。
+
+注意由规则 (4) 可知，$(\symbfit{\alpha},\symbfit{\alpha})$ 总是非负实数。从长度的定义知，$\|\symbfit{\alpha}\|=0$ 当且仅当 $\symbfit{\alpha}=\symbfit{0}$。当 $V=\mathbb R^n$ 且内积为标准内积时，若 $\symbfit{\alpha}=(x_1,x_2,\cdots,x_n)$，则
+\begin{equation}\label{eq:9.1.2}
+ \|\symbfit{\alpha}\|=\sqrt{x_1^2+x_2^2+\cdots+x_n^2}.
+\end{equation}
+利用范数可定义内积空间中两个向量的距离。设 $\symbfit{\alpha},\symbfit{\beta}\in V$，定义 $\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 的距离为
+\[
+ d(\symbfit{\alpha},\symbfit{\beta})=\|\symbfit{\alpha}-\symbfit{\beta}\|.
+\]
+显然 $d(\symbfit{\alpha},\symbfit{\beta})=d(\symbfit{\beta},\symbfit{\alpha})$。
+
+\BookEntry{定理 9.1.1}{thm:9.1.1} 设 $V$ 是实或复的内积空间，$\symbfit{\alpha},\symbfit{\beta}\in V$，$c$ 是 $V$ 的底域中的任一常数，则
+
+(1) $\|c\symbfit{\alpha}\|=|c|\|\symbfit{\alpha}\|$；
+
+(2) $|(\symbfit{\alpha},\symbfit{\beta})|\leq\|\symbfit{\alpha}\|\cdot\|\symbfit{\beta}\|$；
+
+(3) $\|\symbfit{\alpha}+\symbfit{\beta}\|\leq\|\symbfit{\alpha}\|+\|\symbfit{\beta}\|$。
+
+\BookProof (1) $\|c\symbfit{\alpha}\|^2=(c\symbfit{\alpha},c\symbfit{\alpha})=c\overline c(\symbfit{\alpha},\symbfit{\alpha})=|c|^2\|\symbfit{\alpha}\|^2$，故 $\|c\symbfit{\alpha}\|=|c|\|\symbfit{\alpha}\|$。
+
+(2) 若 $\symbfit{\alpha}=\symbfit{0}$，则 $(\symbfit{0},\symbfit{\beta})=(\symbfit{0}+\symbfit{0},\symbfit{\beta})=2(\symbfit{0},\symbfit{\beta})$，故 $(\symbfit{0},\symbfit{\beta})=0$，因此 (2) 成立。若 $\symbfit{\alpha}\ne\symbfit{0}$，令
+\[
+ \symbfit{v}=\symbfit{\beta}-\frac{(\symbfit{\beta},\symbfit{\alpha})}{\|\symbfit{\alpha}\|^2}\symbfit{\alpha},
+\]
+
+\SourcePage{393}{377}
+则 $(\symbfit{v},\symbfit{\alpha})=0$，且
+\[
+\begin{aligned}
+ 0\leq\|\symbfit{v}\|^2
+ &=\left(\symbfit{\beta}-\frac{(\symbfit{\beta},\symbfit{\alpha})}{\|\symbfit{\alpha}\|^2}\symbfit{\alpha},
+ \symbfit{\beta}-\frac{(\symbfit{\beta},\symbfit{\alpha})}{\|\symbfit{\alpha}\|^2}\symbfit{\alpha}\right)\\
+ &=(\symbfit{\beta},\symbfit{\beta})-\frac{(\symbfit{\beta},\symbfit{\alpha})}{\|\symbfit{\alpha}\|^2}(\symbfit{\alpha},\symbfit{\beta})\\
+ &=\|\symbfit{\beta}\|^2-\frac{|(\symbfit{\alpha},\symbfit{\beta})|^2}{\|\symbfit{\alpha}\|^2},
+\end{aligned}
+\]
+由此即可得 (2)。
+
+(3) 我们有
+\[
+\begin{aligned}
+ \|\symbfit{\alpha}+\symbfit{\beta}\|^2
+ &=(\symbfit{\alpha}+\symbfit{\beta},\symbfit{\alpha}+\symbfit{\beta})\\
+ &=\|\symbfit{\alpha}\|^2+(\symbfit{\alpha},\symbfit{\beta})+(\symbfit{\beta},\symbfit{\alpha})+\|\symbfit{\beta}\|^2\\
+ &=\|\symbfit{\alpha}\|^2+\|\symbfit{\beta}\|^2+(\symbfit{\alpha},\symbfit{\beta})+\overline{(\symbfit{\alpha},\symbfit{\beta})}.
+\end{aligned}
+\]
+由 (2) 得
+\[
+ |(\symbfit{\alpha},\symbfit{\beta})|\leq\|\symbfit{\alpha}\|\|\symbfit{\beta}\|,\qquad
+ |\overline{(\symbfit{\alpha},\symbfit{\beta})}|\leq\|\symbfit{\alpha}\|\|\symbfit{\beta}\|,
+\]
+故
+\[
+ \|\symbfit{\alpha}+\symbfit{\beta}\|^2\leq\|\symbfit{\alpha}\|^2+\|\symbfit{\beta}\|^2+
+ 2\|\symbfit{\alpha}\|\|\symbfit{\beta}\|=(\|\symbfit{\alpha}\|+\|\symbfit{\beta}\|)^2.\quad\qedbook
+\]
+
+\BookEntry{定义 9.1.4}{def:9.1.4} 当 $V$ 是实内积空间时，取非零向量 $\symbfit{\alpha},\symbfit{\beta}$ 的夹角 $\theta\in[0,\pi]$，其余弦为
+\begin{equation}\label{eq:9.1.3}
+ \cos\theta=\frac{(\symbfit{\alpha},\symbfit{\beta})}{\|\symbfit{\alpha}\|\|\symbfit{\beta}\|}.
+\end{equation}
+当 $V$ 是复内积空间时，取非零向量 $\symbfit{\alpha},\symbfit{\beta}$ 的夹角 $\theta\in[0,\pi/2]$，其余弦为
+\[
+ \cos\theta=\frac{|(\symbfit{\alpha},\symbfit{\beta})|}{\|\symbfit{\alpha}\|\|\symbfit{\beta}\|}.
+\]
+内积空间中两个向量 $\symbfit{\alpha},\symbfit{\beta}$ 若适合 $(\symbfit{\alpha},\symbfit{\beta})=0$，则称 $\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 垂直或正交，我们用记号 $\symbfit{\alpha}\perp\symbfit{\beta}$ 来表示。显然，零向量和任何向量都正交；若 $\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 正交，则 $\symbfit{\beta}$ 也与 $\symbfit{\alpha}$ 正交；两个非零向量 $\symbfit{\alpha},\symbfit{\beta}$ 正交时夹角为 $90^\circ$。
+
+定理 9.1.1 中的 (2) 通常称为 Cauchy-Schwarz 不等式，(3) 通常称为三角不等式。读者注意在 \eqref{eq:9.1.3} 式中要使 $\theta$ 有意义，必须保证 $|\cos\theta|\leq 1$，而这就是定理 9.1.1 中的 (2)。在定理 9.1.1 (3) 的证明中我们可看出：若 $\symbfit{\alpha}$ 与 $\symbfit{\beta}$ 正交，则 $(\symbfit{\alpha},\symbfit{\beta})=(\symbfit{\beta},\symbfit{\alpha})=0$，因此
+\begin{equation}\label{eq:9.1.4}
+ \|\symbfit{\alpha}+\symbfit{\beta}\|^2=\|\symbfit{\alpha}\|^2+\|\symbfit{\beta}\|^2.
+\end{equation}
+\SourcePage{394}{378}
+上式通常称为勾股定理，它是平面几何中勾股定理的推广。
+
+设 $V$ 是 $n$ 维实行向量空间，内积取标准内积，从定理 9.1.1 的 (2) 立即可得到下列 Cauchy 不等式：
+\[
+ (x_1y_1+x_2y_2+\cdots+x_ny_n)^2
+ \leq (x_1^2+x_2^2+\cdots+x_n^2)(y_1^2+y_2^2+\cdots+y_n^2).
+\]
+设 $V$ 是由 $[a,b]$ 区间上连续函数全体构成的实线性空间，内积如例 9.1.4，则从定理 9.1.1 的 (2) 可得下列 Schwarz 不等式：
+\[
+ \left(\int_a^b f(t)g(t)\,\mathrm dt\right)^2
+ \leq\int_a^b f(t)^2\,\mathrm dt\int_a^b g(t)^2\,\mathrm dt.
+\]
+
+\ExerciseHeading{9.1}
+\begin{enumerate}
+\item 设 $V$ 是内积空间，$\symbfit{\alpha}\in V$，若对任意的 $\symbfit{\beta}\in V$ 总有 $(\symbfit{\alpha},\symbfit{\beta})=0$，求证：$\symbfit{\alpha}=\symbfit{0}$。
+\item 设 $V$ 是 $n$ 维内积空间，$\{\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\}$ 是 $V$ 的一组基，若
+\[
+ (\symbfit{\alpha},\symbfit{e}_i)=(\symbfit{\beta},\symbfit{e}_i),\quad i=1,2,\cdots,n,
+\]
+求证：$\symbfit{\alpha}=\symbfit{\beta}$。
+\item 若 $(\ ,\ )_1,(\ ,\ )_2$ 是 $V$ 上的两个内积，证明：
+\[
+ (\symbfit{\alpha},\symbfit{\beta})=(\symbfit{\alpha},\symbfit{\beta})_1+(\symbfit{\alpha},\symbfit{\beta})_2
+\]
+定义了 $V$ 上的另一个内积。
+\item 取 $n$ 维行向量空间 $\mathbb R^n$ 上的标准内积，标准单位行向量 $\{\symbfit{e}_1,\symbfit{e}_2,\cdots,\symbfit{e}_n\}$ 构成 $\mathbb R^n$ 的一组基。求证：对任意的 $\symbfit{\alpha}\in\mathbb R^n$，有
+\[
+ \symbfit{\alpha}=(\symbfit{\alpha},\symbfit{e}_1)\symbfit{e}_1+(\symbfit{\alpha},\symbfit{e}_2)\symbfit{e}_2+\cdots+
+ (\symbfit{\alpha},\symbfit{e}_n)\symbfit{e}_n.
+\]
+\item 证明：在 $\mathbb R^2$（取标准内积）中存在一个非零线性变换 $\varphi$，使 $\varphi(\symbfit{\alpha})\perp\symbfit{\alpha}$ 对任一 $\symbfit{\alpha}\in\mathbb R^2$ 成立；但在 $\mathbb C^2$（取标准内积）中这样的非零线性变换不存在。
+\item 证明：在内积空间中平行四边形两对角线平方和等于四边平方和，即
+\[
+ \|\symbfit{\alpha}+\symbfit{\beta}\|^2+\|\symbfit{\alpha}-\symbfit{\beta}\|^2
+ =2\|\symbfit{\alpha}\|^2+2\|\symbfit{\beta}\|^2.
+\]
+\item 设 $V$ 是实系数多项式全体构成的实线性空间，对任意的实系数多项式
+\[
+ f(x)=a_0+a_1x+\cdots+a_nx^n,\qquad g(x)=b_0+b_1x+\cdots+b_mx^m,
+\]
+\SourcePage{395}{379}
+定义
+\[
+ (f,g)=\sum_{i,j}\frac{a_ib_j}{i+j+1},
+\]
+证明：$(f,g)$ 定义了 $V$ 上的内积。
+\item 证明：下列 $(A,B)$ 分别定义了 $n$ 阶实矩阵空间和 $n$ 阶复矩阵空间上的内积（称为 Frobenius 内积）：
+
+(1) 设 $V$ 为 $n$ 阶实矩阵空间，对任意的 $n$ 阶实矩阵 $A=(a_{ij}),B=(b_{ij})$，定义
+\[
+ (A,B)=\operatorname{tr}(AB')=\sum_{i=1}^n\sum_{j=1}^n a_{ij}b_{ij};
+\]
+(2) 设 $V$ 为 $n$ 阶复矩阵空间，对任意的 $n$ 阶复矩阵 $A=(a_{ij}),B=(b_{ij})$，定义
+\[
+ (A,B)=\operatorname{tr}(A\overline B')=\sum_{i=1}^n\sum_{j=1}^n a_{ij}\overline{b_{ij}}.
+\]
+\end{enumerate}

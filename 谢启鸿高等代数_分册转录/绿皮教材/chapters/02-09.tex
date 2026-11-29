@@ -1,0 +1,184 @@
+\SourcePage{127}{111}
+\ReviewHeading{二}
+
+\begin{enumerate}
+\item\label{review:2.1} \(n\) 维标准单位列向量是指下面 \(n\) 个 \(n\) 维列向量：
+\[
+e_1=\begin{pmatrix}1\\0\\\vdots\\0\end{pmatrix},\quad
+e_2=\begin{pmatrix}0\\1\\\vdots\\0\end{pmatrix},\quad\ldots,\quad
+e_n=\begin{pmatrix}0\\0\\\vdots\\1\end{pmatrix}.
+\]
+向量组 \(e_1',e_2',\ldots,e_n'\) 则被称为 \(n\) 维标准单位行向量。设 \(f_1,f_2,\ldots,f_m\) 是 \(m\) 维标准单位列向量。证明标准单位向量有下列基本性质：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 若 \(i\ne j\)，则 \(e_i'e_j=0\)，而 \(e_i'e_i=1\)；
+\item 若 \(\BookA =(a_{ij})\) 是 \(m\times n\) 矩阵，则 \(\BookA  e_i\) 是 \(\BookA \) 的第 \(i\) 个列向量，\(f_i'\BookA \) 是 \(\BookA \) 的第 \(i\) 个行向量；
+\item 若 \(\BookA =(a_{ij})\) 是 \(m\times n\) 矩阵，则 \(f_i'\BookA  e_j=a_{ij}\)（\(1\le i\le m,\ 1\le j\le n\)）；
+\item 设 \(\BookA ,\BookB \) 都是 \(m\times n\) 矩阵，则 \(\BookA =\BookB \) 当且仅当 \(\BookA  e_i=\BookB  e_i\)（\(1\le i\le n\)），也当且仅当 \(f_i'\BookA =f_i'\BookB \)（\(1\le i\le m\)）。
+\end{enumerate}
+\item \(n\) 阶基础矩阵（又称初级矩阵）是指 \(n^2\) 个 \(n\) 阶矩阵 \(\{\symbfit{E}_{ij},1\le i,j\le n\}\)。这里 \(\symbfit{E}_{ij}\) 是一个 \(n\) 阶矩阵，它的第 \((i,j)\) 元素等于 \(1\)，其他元素全为 \(0\)。基础矩阵也可以看成是标准单位向量的积：\(\symbfit{E}_{ij}=e_i e_j'\)。证明基础矩阵的下列性质：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 若 \(j\ne k\)，则 \(\symbfit{E}_{ij}\symbfit{E}_{kl}=\symbfit{O}\)；
+\item 若 \(j=k\)，则 \(\symbfit{E}_{ij}\symbfit{E}_{kl}=\symbfit{E}_{il}\)；
+\item 若 \(\BookA \) 是 \(n\) 阶矩阵且 \(\BookA =(a_{ij})\)，则 \(\BookA =\displaystyle\sum_{i,j=1}^n a_{ij}\symbfit{E}_{ij}\)；
+\item 若 \(\BookA \) 是 \(n\) 阶矩阵且 \(\BookA =(a_{ij})\)，则 \(\symbfit{E}_{ij}\BookA \) 的第 \(i\) 行是 \(\BookA \) 的第 \(j\) 行，\(\symbfit{E}_{ij}\BookA \) 的其他行全为零；
+\item 若 \(\BookA \) 是 \(n\) 阶矩阵且 \(\BookA =(a_{ij})\)，则 \(\BookA  \symbfit{E}_{ij}\) 的第 \(j\) 列是 \(\BookA \) 的第 \(i\) 列，\(\BookA  \symbfit{E}_{ij}\) 的其他列全为零；
+\item 若 \(\BookA \) 是 \(n\) 阶矩阵且 \(\BookA =(a_{ij})\)，则 \(\symbfit{E}_{ij}\BookA  \symbfit{E}_{kl}=a_{jk}\symbfit{E}_{il}\)。
+\end{enumerate}
+\item 设 \(\BookA \) 为 \(n\) 阶方阵，求证：\(\BookA \) 是反对称阵的充分必要条件是对任意的 \(n\) 维列向量 \(\symbfit\alpha\)，有
+\[\symbfit\alpha'\BookA \symbfit\alpha=0.\]
+\item 设 \(\BookA \) 是 \(n\) 阶上三角阵且主对角线上元素全为零，求证：\(\BookA ^n=\symbfit{O}\)。
+\item 若 \(\BookA ,\BookB \) 都是由非负实数组成的矩阵且 \(\BookA  \BookB \) 有一行全为零，求证：或者 \(\BookA \) 有一行全为零，或者 \(\BookB \) 有一行全为零。
+\item 设 \(\BookA \) 是二阶矩阵，若存在 \(n>2\)，使得 \(\BookA ^n=\symbfit{O}\)，求证：\(\BookA ^2=\symbfit{O}\)。
+
+\SourcePage{128}{112}
+\item 下列形状的矩阵称为循环矩阵：
+\[
+\begin{pmatrix}a_1&a_2&a_3&\cdots&a_n\\
+a_n&a_1&a_2&\cdots&a_{n-1}\\
+a_{n-1}&a_n&a_1&\cdots&a_{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1\end{pmatrix}.
+\]
+求证：同阶循环矩阵之积仍是循环矩阵。
+\item 设 \(n\) 阶方阵 \(\BookA \) 的每一行元素之和等于常数 \(c\)，求证：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 对任意的正整数 \(k\)，\(\BookA ^k\) 的每一行元素之和等于常数 \(c^k\)；
+\item 若 \(\BookA \) 为可逆阵，则 \(c\ne0\) 并且 \(\BookA ^{-1}\) 的每一行元素之和等于 \(c^{-1}\)。
+\end{enumerate}
+\item 设 \(\BookA \) 是奇数阶矩阵，满足 \(\BookA  \BookA '=\symbfit{I}_n\) 且 \(|\BookA |>0\)，求证：\(\symbfit{I}_n-\BookA \) 是奇异阵。
+\item 设 \(\BookA ,\BookB \) 为 \(n\) 阶可逆阵，满足 \(\BookA ^2=\BookB ^2\) 且 \(|\BookA |+|\BookB |=0\)，求证：\(\BookA +\BookB \) 是奇异阵。
+\item 设 \(\BookA ,\BookB ,\BookA  \BookB -\symbfit{I}_n\) 都是 \(n\) 阶可逆阵，证明：\(\BookA -\BookB ^{-1}\) 与 \((\BookA -\BookB ^{-1})^{-1}-\BookA ^{-1}\) 均可逆，并求它们的逆阵。
+\item 设 \(\BookA \) 为 \(m\times n\) 矩阵，\(\BookB \) 为 \(n\times m\) 矩阵，使得 \(\symbfit{I}_m+\BookA  \BookB \) 可逆，求证：\(\symbfit{I}_n+\BookB  \BookA \) 也可逆。
+\item 设 \(\BookA ,\BookB ,\BookA -\BookB \) 都是 \(n\) 阶可逆阵，证明：
+\[\BookB ^{-1}-\BookA ^{-1}=(\BookB +\BookB (\BookA -\BookB )^{-1}\BookB )^{-1}.\]
+\item 设 \(\BookA \) 是 \(n\) 阶可逆阵，\(\symbfit\alpha,\symbfit\beta\) 是 \(n\) 维列向量，且 \(1+\symbfit\beta'\BookA ^{-1}\symbfit\alpha\ne0\)。求证：
+\[
+(\BookA +\symbfit\alpha\symbfit\beta')^{-1}
+=\BookA ^{-1}-\frac{1}{1+\symbfit\beta'\BookA ^{-1}\symbfit\alpha}
+\BookA ^{-1}\symbfit\alpha\symbfit\beta'\BookA ^{-1}.
+\]
+注：上述公式称为 Sherman-Morrison（谢尔曼–莫里森）公式。
+\item 求证：\(n\) 阶方阵 \(\BookA \) 是奇异阵的充分必要条件是存在非零的 \(n\) 维列向量 \(\symbfit{x}\)，使得 \(\BookA  \symbfit{x}=\symbf{0}\)。
+\item 设 \(\BookA \) 为 \(n\) 阶实反对称阵，证明：\(\symbfit{I}_n-\BookA \) 是非异阵。
+\item 设 \(\BookA \) 为 \(n\) 阶可逆阵，求证：只用第三类初等变换就可以将 \(\BookA \) 化为如下形状：
+\[\operatorname{diag}\{1,1,\ldots,|\BookA |\}.\]
+\item 求证：任一 \(n\) 阶矩阵均可表示为形如 \(\symbfit{I}_n+a_{ij}\symbfit{E}_{ij}\) 这样的矩阵之积，其中 \(\symbfit{E}_{ij}\) 是 \(n\) 阶基础矩阵。
+
+\SourcePage{129}{113}
+\item 设 \(a_i\ne0\)（\(1\le i\le n\)）。判断下列 \(n\) 阶矩阵何时可逆，并在可逆时求逆阵：
+\[
+\BookA =\begin{pmatrix}1+a_1&1&1&\cdots&1\\
+1&1+a_2&1&\cdots&1\\
+1&1&1+a_3&\cdots&1\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&1+a_n\end{pmatrix}.
+\]
+\item 设 \(\BookA ,\BookB \) 为 \(n\) 阶矩阵，求证：\((\BookA  \BookB )^*=\BookB ^*\BookA ^*\)。
+\item 设 \(\BookA \) 为 \(n\) 阶矩阵，求证：\(|\BookA ^*|=|\BookA |^{n-1}\)。
+\item 设 \(\BookA \) 为 \(n\)（\(n>2\)）阶矩阵，求证：\((\BookA ^*)^*=|\BookA |^{n-2}\BookA \)。
+\item 设 \(\BookA \) 为 \(m\) 阶矩阵，\(\BookB \) 为 \(n\) 阶矩阵，求分块对角阵 \(\symbfit{C}\) 的伴随矩阵：
+\[\symbfit{C}=\begin{pmatrix}\BookA &\symbfit{O}\\\symbfit{O}&\BookB \end{pmatrix}.\]
+\item 已知 \(\BookA ^*=\begin{pmatrix}1&-2&1\\0&2&-2\\-1&2&1\end{pmatrix}\)，试求 \(\BookA \)。
+\item 设 \(n\) 阶矩阵
+\[
+\BookA =\begin{pmatrix}2&2&2&\cdots&2\\0&1&1&\cdots&1\\0&0&1&\cdots&1\\
+\vdots&\vdots&\vdots&&\vdots\\0&0&0&\cdots&1\end{pmatrix},
+\]
+试求 \(\displaystyle\sum_{i,j=1}^n A_{ij}\)，即 \(|\BookA |\) 的所有代数余子式之和。
+\item 设 \(\BookA =(a_{ij})\) 是 \(n\) 阶矩阵，则 \(\BookA \) 主对角线上元素之和
+\[a_{11}+a_{22}+\cdots+a_{nn}\]
+称为矩阵 \(\BookA \) 的迹，记为 \(\operatorname{tr}(\BookA )\)。设 \(\BookA ,\BookB \) 是 \(n\) 阶矩阵，\(k\) 是常数，求证：
+\ExercisePair{1}{\operatorname{tr}(\BookA +\BookB )=\operatorname{tr}(\BookA )+\operatorname{tr}(\BookB );}
+{2}{\operatorname{tr}(k\BookA )=k\operatorname{tr}(\BookA );}
+\ExercisePair{3}{\operatorname{tr}(\BookA ')=\operatorname{tr}(\BookA );}
+{4}{\operatorname{tr}(\BookA  \BookB )=\operatorname{tr}(\BookB  \BookA ).}
+\item 求证：不存在 \(n\) 阶矩阵 \(\BookA ,\BookB \)，使得 \(\BookA  \BookB -\BookB  \BookA =k\symbfit{I}_n\)（\(k\ne0\)）。
+\item 证明下列结论：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 若 \(\BookA \) 是 \(m\times n\) 实矩阵，则 \(\operatorname{tr}(\BookA  \BookA ')\ge0\)，等号成立的充分必要条件是 \(\BookA =\symbfit{O}\)；
+\item 若 \(\BookA \) 是 \(m\times n\) 复矩阵，则 \(\operatorname{tr}(\BookA \overline{\BookA '})\ge0\)，等号成立的充分必要条件是 \(\BookA =\symbfit{O}\)。
+\end{enumerate}
+
+\SourcePage{130}{114}
+\item 设 \(\BookA _i\)（\(i=1,2,\ldots,k\)）是实对称阵且 \(\BookA _1^2+\BookA _2^2+\cdots+\BookA _k^2=\symbfit{O}\)，证明：每个 \(\BookA _i=\symbfit{O}\)。
+\item 证明下列结论：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 设 \(n\) 阶实矩阵 \(\BookA \) 适合 \(\BookA '=-\BookA \)，如果存在同阶实矩阵 \(\BookB \)，使得 \(\BookA  \BookB =\BookB \)，则 \(\BookB =\symbfit{O}\)；
+\item 设 \(n\) 阶复矩阵 \(\BookA \) 适合 \(\overline{\BookA '}=-\BookA \)，如果存在同阶复矩阵 \(\BookB \)，使得 \(\BookA  \BookB =\BookB \)，则 \(\BookB =\symbfit{O}\)。
+\end{enumerate}
+\item 设 \(\BookA \) 为 \(n\) 阶实矩阵，求证：\(\operatorname{tr}(\BookA ^2)\le\operatorname{tr}(\BookA  \BookA ')\)，等号成立当且仅当 \(\BookA \) 是对称阵。
+\item 设 \(\BookA ,\BookB \) 是 \(n\) 阶矩阵，使得 \(\operatorname{tr}(\BookA  \BookB  \symbfit{C})=\operatorname{tr}(\symbfit{C} \BookB  \BookA )\) 对任意 \(n\) 阶矩阵 \(\symbfit{C}\) 成立，求证：\(\BookA  \BookB =\BookB  \BookA \)。
+\item 设 \(f\) 是数域 \(\mathbb F\) 上 \(n\) 阶矩阵集合到 \(\mathbb F\) 的一个映射，它满足下列条件：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 对任意的 \(n\) 阶矩阵 \(\BookA ,\BookB \)，\(f(\BookA +\BookB )=f(\BookA )+f(\BookB )\)；
+\item 对任意的 \(n\) 阶矩阵 \(\BookA \) 和 \(\mathbb F\) 中数 \(k\)，\(f(k\BookA )=kf(\BookA )\)；
+\item 对任意的 \(n\) 阶矩阵 \(\BookA ,\BookB \)，\(f(\BookA  \BookB )=f(\BookB  \BookA )\)；
+\item \(f(\symbfit{I}_n)=n\)。
+\end{enumerate}
+求证：\(f\) 就是迹，即 \(f(\BookA )=\operatorname{tr}(\BookA )\) 对一切 \(\mathbb F\) 上 \(n\) 阶矩阵 \(\BookA \) 成立。
+\item 计算矩阵 \(\BookA \) 的行列式的值：
+\[
+\BookA =\begin{pmatrix}
+\cos\theta&\cos2\theta&\cos3\theta&\cdots&\cos n\theta\\
+\cos n\theta&\cos\theta&\cos2\theta&\cdots&\cos(n-1)\theta\\
+\cos(n-1)\theta&\cos n\theta&\cos\theta&\cdots&\cos(n-2)\theta\\
+\vdots&\vdots&\vdots&&\vdots\\
+\cos2\theta&\cos3\theta&\cos4\theta&\cdots&\cos\theta\end{pmatrix}.
+\]
+\item 计算矩阵 \(\BookA \) 的行列式的值：
+\[
+\BookA =\begin{pmatrix}a_1&a_2&a_3&\cdots&a_n\\-a_n&a_1&a_2&\cdots&a_{n-1}\\
+-a_{n-1}&-a_n&a_1&\cdots&a_{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\-a_2&-a_3&-a_4&\cdots&a_1\end{pmatrix}.
+\]
+\item 计算矩阵 \(\BookA \) 的行列式的值：
+\[
+\BookA =\begin{pmatrix}a_1-b_1&a_1-b_2&\cdots&a_1-b_n\\a_2-b_1&a_2-b_2&\cdots&a_2-b_n\\
+\vdots&\vdots&&\vdots\\a_n-b_1&a_n-b_2&\cdots&a_n-b_n\end{pmatrix}.
+\]
+
+\SourcePage{131}{115}
+\item 设 \(n\ge3\)，证明下列矩阵是奇异阵：
+\[
+\BookA =\begin{pmatrix}\cos(\alpha_1-\beta_1)&\cos(\alpha_1-\beta_2)&\cdots&\cos(\alpha_1-\beta_n)\\
+\cos(\alpha_2-\beta_1)&\cos(\alpha_2-\beta_2)&\cdots&\cos(\alpha_2-\beta_n)\\
+\vdots&\vdots&&\vdots\\
+\cos(\alpha_n-\beta_1)&\cos(\alpha_n-\beta_2)&\cdots&\cos(\alpha_n-\beta_n)\end{pmatrix}.
+\]
+\item 计算矩阵 \(\BookA \) 的行列式的值，其中 \(a_i\ne0\)（\(1\le i\le n\)）：
+\[
+\BookA =\begin{pmatrix}0&a_1+a_2&\cdots&a_1+a_n\\a_2+a_1&0&\cdots&a_2+a_n\\
+\vdots&\vdots&&\vdots\\a_n+a_1&a_n+a_2&\cdots&0\end{pmatrix}.
+\]
+\item 设 \(\BookA ,\BookB ,\symbfit{C},\symbfit{D}\) 都是 \(n\) 阶矩阵，求证：
+\[
+\begin{aligned}
+|\symbfit{M}|&=\BookD{\BookA &\BookB &\symbfit{C}&\symbfit{D}\\\BookB &\BookA &\symbfit{D}&\symbfit{C}\\\symbfit{C}&\symbfit{D}&\BookA &\BookB \\\symbfit{D}&\symbfit{C}&\BookB &\BookA }\\
+&=|\BookA +\BookB +\symbfit{C}+\symbfit{D}||\BookA +\BookB -\symbfit{C}-\symbfit{D}|\\
+&\qquad{}\times |\BookA -\BookB +\symbfit{C}-\symbfit{D}||\BookA -\BookB -\symbfit{C}+\symbfit{D}|.
+\end{aligned}
+\]
+\item 设 \(\BookA ,\BookB \) 都是 \(n\) 阶矩阵，求证：
+\[
+\begin{aligned}
+|\BookA +\BookB |={}&|\BookA |+|\BookB |\\
+&+\sum_{1\le k\le n-1}
+\Biggl(\sum_{\substack{1\le i_1<i_2<\cdots<i_k\le n\\1\le j_1<j_2<\cdots<j_k\le n}}
+\BookA \begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}
+\widehat{\BookB }\begin{pmatrix}i_1&i_2&\cdots&i_k\\j_1&j_2&\cdots&j_k\end{pmatrix}\Biggr).
+\end{aligned}
+\]
+其中带帽记号表示 \(|\BookB|\) 中相应子式的代数余子式，见式 \eqref{eq:1.7.3}。
+\item 设 \(f\) 是数域 \(\mathbb F\) 上 \(n\) 阶矩阵集合到 \(\mathbb F\) 的一个映射，使得对任意的 \(n\) 阶方阵 \(\BookA \)，任意的指标 \(1\le i\le n\)，以及任意的常数 \(c\in\mathbb F\)，满足下列条件：
+\begin{enumerate}[label=(\arabic*),itemsep=0pt]
+\item 设 \(\BookA \) 的第 \(i\) 列是方阵 \(\BookB \) 和 \(\symbfit{C}\) 的第 \(i\) 列之和，且 \(\BookA \) 的其余列与 \(\BookB \) 和 \(\symbfit{C}\) 的对应列完全相同，则 \(f(\BookA )=f(\BookB )+f(\symbfit{C})\)；
+\item 将 \(\BookA \) 的第 \(i\) 列乘以常数 \(c\) 得到方阵 \(\BookB \)，则 \(f(\BookB )=cf(\BookA )\)；
+\item 对换 \(\BookA \) 的任意两列得到方阵 \(\BookB \)，则 \(f(\BookB )=-f(\BookA )\)；
+\item \(f(\symbfit{I}_n)=1\)。
+\end{enumerate}
+求证：\(f(\BookA )=|\BookA |\)。
+\item 设 \(\BookA \) 是一个 \(n\) 阶方阵，求证：存在一个正数 \(a\)，使得对任意的 \(0<t<a\)，矩阵 \(t\symbfit{I}_n+\BookA \) 都是非异阵。
+\item 设 \(\BookA ,\BookB ,\symbfit{C},\symbfit{D}\) 是 \(n\) 阶矩阵且 \(\BookA  \symbfit{C}=\symbfit{C} \BookA \)，求证：
+\[\BookD{\BookA &\BookB \\\symbfit{C}&\symbfit{D}}=|\BookA  \symbfit{D}-\symbfit{C} \BookB |.\]
+\end{enumerate}
+

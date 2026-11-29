@@ -1,0 +1,362 @@
+% 源 PDF 第 478 页；原印第 468 页（自 §8.8 标题起）
+% 延用第 3 章增广矩阵的双短划，供本章独立编译。
+\providecommand{\WhiteBookDash}{%
+  \vcenter{\offinterlineskip
+    \hrule width 0.4pt height 2.6pt
+    \kern 2.4pt
+    \hrule width 0.4pt height 2.6pt}}
+\section{半正定型和半正定阵}\label{sec:8.8}
+半正定型和半正定阵在教材 [1] 中讨论得比较少，主要原因是半正定型或半正定阵包含正定型或正定阵作为子集，所以半正定的判定和正定的判定之间有类似之处。不过它们之间仍然有很多差异，因此半正定型和半正定阵也是高等代数中的难点之一。首先，我们将半正定阵（半正定型类似）的判定准则列举如下。
+
+设 $\symbfit{A}$ 是 $n$ 阶实对称矩阵，则 $\symbfit{A}$ 是半正定阵的充要条件是以下条件之一：
+
+(1) $\symbfit{A}$ 合同于 $\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}$（参考 §§\,8.1.3 定理 4）；
+
+(2) 存在实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$（参考\hyperref[ex:8.26]{例 8.26} (2)）；
+
+(3) $\symbfit{A}$ 的所有主子式全大于等于零（参考\hyperref[ex:8.64]{例 8.64}）；
+
+(4) $\symbfit{A}$ 的所有特征值全大于等于零（参考 §\,9.7 的第 2 部分）。
+
+判定准则 (1) 和 (2) 在前面的例题中用过多次了，\hyperref[ex:8.62]{下面再来看一道例题}。
+
+\BookEntry{例 8.62}{ex:8.62} 设 $\symbfit{A},\symbfit{B}$ 都是 $n$ 阶半正定实对称矩阵，$c$ 是非负实数，求证：
+
+(1) $\symbfit{A}^*$，$\symbfit{A}+\symbfit{B}$，$c\symbfit{A}$ 都是半正定阵；
+
+(2) 若 $\symbfit{D}$ 是实矩阵，则 $\symbfit{D}'\symbfit{A}\symbfit{D}$ 也是半正定阵。
+
+证明\enspace (1) 因为 $\symbfit{A}$ 半正定，故存在实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，于是 $\symbfit{A}^*=\symbfit{C}^*(\symbfit{C}')^*=\symbfit{C}^*(\symbfit{C}^*)'$ 是半正定阵。对任一非零实列向量 $\symbfit{\alpha}$，有
+\[
+\symbfit{\alpha}'(\symbfit{A}+\symbfit{B})\symbfit{\alpha}
+=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\alpha}'\symbfit{B}\symbfit{\alpha}\ge0,\quad
+\symbfit{\alpha}'(c\symbfit{A})\symbfit{\alpha}=c\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\ge0,
+\]
+因此 $\symbfit{A}+\symbfit{B},c\symbfit{A}$ 都是半正定阵。
+
+(2) 采用 (1) 的记号，则 $\symbfit{D}'\symbfit{A}\symbfit{D}=\symbfit{D}'\symbfit{C}'\symbfit{C}\symbfit{D}=(\symbfit{C}\symbfit{D})'(\symbfit{C}\symbfit{D})$ 也是半正定阵。$\mdlgwhtsquare$
+
+下面分别阐述半正定阵的 $4$ 个重要性质及其应用。
+
+\textbf{性质 1（极限性质）}\quad 半正定阵是正定阵的极限。
+
+\BookEntry{例 8.63}{ex:8.63} $n$ 阶实对称矩阵 $\symbfit{A}$ 是半正定阵的充要条件是对任意的正实数 $t$，$\symbfit{A}+t\symbfit{I}_n$ 都是正定阵。
+
+% 源 PDF 第 479 页；原印第 469 页
+证明\enspace 先证必要性。对任一非零实列向量 $\symbfit{\alpha}$，有
+\[
+\symbfit{\alpha}'(\symbfit{A}+t\symbfit{I}_n)\symbfit{\alpha}
+=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+t\symbfit{\alpha}'\symbfit{\alpha}.
+\]
+因为 $\symbfit{A}$ 半正定，故 $\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\ge0$。又 $t>0$ 且 $\symbfit{\alpha}'\symbfit{\alpha}>0$，从而 $\symbfit{\alpha}'(\symbfit{A}+t\symbfit{I}_n)\symbfit{\alpha}>0$，因此 $\symbfit{A}+t\symbfit{I}_n$ 是正定阵。
+
+再证充分性。由假设对任一非零实列向量 $\symbfit{\alpha}$ 和正实数 $t$，有
+\[
+\symbfit{\alpha}'(\symbfit{A}+t\symbfit{I}_n)\symbfit{\alpha}
+=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+t\symbfit{\alpha}'\symbfit{\alpha}>0.
+\]
+令 $t\to0+$，上式两边同取极限可得 $\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\ge0$，即 $\symbfit{A}$ 是半正定阵。$\mdlgwhtsquare$
+
+例 8.63 告诉我们：半正定阵是一列正定阵的极限，称之为半正定阵的极限性质。因此我们可以利用极限性质和摄动法将半正定阵的问题转化成正定阵的问题来研究。
+
+\BookEntry{例 8.64}{ex:8.64} $n$ 阶实对称矩阵 $\symbfit{A}$ 是半正定阵的充要条件是 $\symbfit{A}$ 的所有主子式全大于等于零。
+
+证明\enspace 必要性由\hyperref[ex:8.3]{例 8.3} 和\hyperref[ex:8.26]{例 8.26} (2) 即得，下证充分性。由\hyperref[ex:1.46]{例 1.46} 可得
+\[
+|\symbfit{A}+t\symbfit{I}_n|=t^n+c_1t^{n-1}+\cdots+c_{n-1}t+c_n,
+\]
+其中 $c_i$ 是 $\symbfit{A}$ 的所有 $i$ 阶主子式之和。由假设可知 $c_i\ge0\,(1\le i\le n)$，故对任意的正实数 $t$，我们总有 $|\symbfit{A}+t\symbfit{I}_n|>0$。设 $\symbfit{A}_k\,(1\le k\le n)$ 是 $\symbfit{A}$ 的 $n$ 个顺序主子阵，则 $\symbfit{A}_k$ 的主子式也是 $\symbfit{A}$ 的主子式，从而 $\symbfit{A}_k$ 的所有主子式全大于等于零，根据上面的讨论可知，对任意的正实数 $t$，我们总有 $|\symbfit{A}_k+t\symbfit{I}_k|>0$。注意到 $|\symbfit{A}_k+t\symbfit{I}_k|\,(1\le k\le n)$ 是 $\symbfit{A}+t\symbfit{I}_n$ 的 $n$ 个顺序主子式，故由上面的讨论可知，对任意的正实数 $t$，$\symbfit{A}+t\symbfit{I}_n$ 都是正定阵，再由\hyperref[ex:8.63]{例 8.63} 即得 $\symbfit{A}$ 为半正定阵。$\mdlgwhtsquare$
+
+注\enspace 我们不能用顺序主子式的非负性来推出半正定性，这一点和正定阵不同。例如，矩阵 $\symbfit{A}=\operatorname{diag}\{1,0,\allowbreak{}-1\}$ 的顺序主子式都非负，但 $\symbfit{A}$ 却不是半正定阵。
+
+利用极限性质和摄动法还可以将关于正定阵的很多结果延拓到半正定阵的情形。我们来看下面几个延拓及其应用。
+
+\BookEntry{例 8.65}{ex:8.65} 设 $\symbfit{A}=(a_{ij})$，$\symbfit{B}=(b_{ij})$ 都是 $n$ 阶半正定实对称矩阵，求证：$\symbfit{A},\symbfit{B}$ 的 Hadamard 乘积 $\symbfit{H}=\symbfit{A}\circ \symbfit{B}=(a_{ij}b_{ij})$ 也是半正定阵。
+
+证法 1\enspace 设 $\symbfit{B}=\symbfit{C}'\symbfit{C}$，其中 $\symbfit{C}$ 为实矩阵，剩余的证明与\hyperref[ex:8.43]{例 8.43} 完全类似。
+
+证法 2\enspace 由于对任意的正实数 $t$，$\symbfit{A}+t\symbfit{I}_n$，$\symbfit{B}+t\symbfit{I}_n$ 都是正定阵，故由\hyperref[ex:8.43]{例 8.43} 可知 $(\symbfit{A}+t\symbfit{I}_n)\circ(\symbfit{B}+t\symbfit{I}_n)$ 为正定阵。令 $t\to0+$，即得 $\symbfit{A}\circ \symbfit{B}$ 为半正定阵。$\mdlgwhtsquare$
+
+% 源 PDF 第 480 页；原印第 470 页
+\BookEntry{例 8.29}{ex:8.8-repeat-8.29} 设 $\symbfit{A}$ 为 $n$ 阶实对称矩阵，证明：
+
+(1) 若 $\symbfit{A}$ 可逆，则 $\symbfit{A}$ 为正定阵的充要条件是对任意的 $n$ 阶正定实对称矩阵 $\symbfit{B}$，$\operatorname{tr}(\symbfit{A}\symbfit{B})>0$；
+
+(2) $\symbfit{A}$ 为半正定阵的充要条件是对任意的 $n$ 阶半正定实对称矩阵 $\symbfit{B}$，$\operatorname{tr}(\symbfit{A}\symbfit{B})\ge0$。
+
+证法 2\enspace (2) 先证必要性。设 $\symbfit{A}=(a_{ij})$，$\symbfit{B}=(b_{ij})$ 为半正定阵，则由\hyperref[ex:8.65]{例 8.65} 可知 $\symbfit{A}\circ \symbfit{B}=(a_{ij}b_{ij})$ 也为半正定阵，于是
+\[
+\operatorname{tr}(\symbfit{A}\symbfit{B})=\sum_{i,j=1}^n a_{ij}b_{ij}=\symbfit{\alpha}'(\symbfit{A}\circ \symbfit{B})\symbfit{\alpha}\ge0,
+\]
+其中 $\symbfit{\alpha}=(1,1,\allowbreak{}\cdots,1)'$。再证充分性。令 $\symbfit{x}=(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)'\in\mathbb{R}^n$，则 $\symbfit{B}=\symbfit{x}\symbfit{x}'=(x_ix_j)$ 为半正定阵，于是
+\[
+\operatorname{tr}(\symbfit{A}\symbfit{B})=\sum_{i,j=1}^n a_{ij}x_ix_j=\symbfit{x}'\symbfit{A}\symbfit{x}\ge0,
+\]
+由 $\symbfit{x}$ 的任意性即得 $\symbfit{A}$ 为半正定阵。
+
+(1) 的必要性与 (2) 的必要性的证明完全类似，下证充分性。对任意的半正定阵 $\symbfit{B}$ 和任意的正实数 $t$，$\symbfit{B}+t\symbfit{I}_n$ 为正定阵，从而 $\operatorname{tr}(\symbfit{A}(\symbfit{B}+t\symbfit{I}_n))>0$。令 $t\to0+$，可得 $\operatorname{tr}(\symbfit{A}\symbfit{B})\ge0$，于是由 (2) 的结论可知 $\symbfit{A}$ 为半正定阵，又 $\symbfit{A}$ 可逆，故 $\symbfit{A}$ 为正定阵。$\mdlgwhtsquare$
+
+\BookEntry{例 8.66}{ex:8.66} 设 $\symbfit{A}$ 是 $n$ 阶半正定实对称矩阵，$\symbfit{S}$ 是 $n$ 阶实反对称矩阵，求证：
+\[
+|\symbfit{A}+\symbfit{S}|\ge |\symbfit{A}|+|\symbfit{S}|\ge |\symbfit{A}|\ge0.
+\]
+
+证明\enspace 对任意的正实数 $t$，$\symbfit{A}+t\symbfit{I}_n$ 为正定阵，故由\hyperref[ex:8.45]{例 8.45} 可得
+\[
+|\symbfit{A}+t\symbfit{I}_n+\symbfit{S}|\ge |\symbfit{A}+t\symbfit{I}_n|+|\symbfit{S}|\ge |\symbfit{A}+t\symbfit{I}_n|>0,
+\]
+令 $t\to0+$，即得结论。$\mdlgwhtsquare$
+
+\BookEntry{例 8.67}{ex:8.67} 设 $\symbfit{M}$ 为 $n$ 阶实矩阵，若对任意的实列向量 $\symbfit{\alpha}$，总有 $\symbfit{\alpha}'\symbfit{M}\symbfit{\alpha}\ge0$，则称 $\symbfit{M}$ 是亚半正定阵。证明下列 $3$ 个结论等价：
+
+(1) $\symbfit{M}$ 是亚半正定阵；
+
+(2) $\symbfit{M}+\symbfit{M}'$ 是半正定阵；
+
+(3) $\symbfit{M}=\symbfit{A}+\symbfit{S}$，其中 $\symbfit{A}$ 是半正定实对称矩阵，$\symbfit{S}$ 是实反对称矩阵。
+
+证明\enspace 与\hyperref[ex:8.58]{例 8.58} 的证明完全类似，细节留给读者完成。$\mdlgwhtsquare$
+
+% 源 PDF 第 481 页；原印第 471 页
+由\hyperref[ex:8.66]{例 8.66} 可知，亚半正定阵 $\symbfit{M}$ 满足 $|\symbfit{M}|=|\symbfit{A}+\symbfit{S}|\ge0$。下面先给出这一不等式的一个应用，后面在\hyperref[ex:8.72]{例 8.72} 中，我们还会利用半正定阵的性质 3 给出上述不等式取严格不等号的充要条件。
+
+\BookEntry{例 8.23 的延拓}{ex:8.8-extension-8.23} 设 $f(\symbfit{x})=\symbfit{x}'\symbfit{A}\symbfit{x}$ 是 $n$ 元实二次型，$n$ 阶实矩阵 $\symbfit{A}$ 未必对称且 $|\symbfit{A}|<0$，求证：必存在一组实数 $a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n$，使得 $f(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)<0$。
+
+证明\enspace 用反证法证明。若对任意的 $\symbfit{x}\in\mathbb{R}^n$，$f(\symbfit{x})=\symbfit{x}'\symbfit{A}\symbfit{x}\ge0$，则 $\symbfit{A}$ 是亚半正定阵。由\hyperref[ex:8.66]{例 8.66} 和\hyperref[ex:8.67]{例 8.67} 可知 $|\symbfit{A}|\ge0$，这与假设矛盾。$\mdlgwhtsquare$
+
+\BookEntry{例 8.68}{ex:8.68} 设 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶半正定实对称阵，求证：$|\symbfit{A}|\le a_{11}a_{22}\cdots a_{nn}$，且等号成立当且仅当或者存在某个 $a_{ii}=0$ 或者 $\symbfit{A}$ 是对角阵。
+
+证明\enspace 对任意的正实数 $t$，$\symbfit{A}+t\symbfit{I}_n$ 为正定阵，故由\hyperref[ex:8.55]{例 8.55} 可得
+\[
+|\symbfit{A}+t\symbfit{I}_n|\le(a_{11}+t)(a_{22}+t)\cdots(a_{nn}+t),
+\]
+令 $t\to0+$，即得不等式。若 $\symbfit{A}$ 是非正定的半正定阵，则 $|\symbfit{A}|=0$，此时等号成立当且仅当存在某个 $a_{ii}=0$；若 $\symbfit{A}$ 是正定阵，则由\hyperref[ex:8.55]{例 8.55} 可知等号成立当且仅当 $\symbfit{A}$ 是对角阵。$\mdlgwhtsquare$
+
+\BookEntry{例 8.69}{ex:8.69} 设 $\symbfit{A},\symbfit{B}$ 都是 $n$ 阶半正定实对称阵，求证：$\dfrac1n\operatorname{tr}(\symbfit{A}\symbfit{B})\ge |\symbfit{A}|^{\frac1n}|\symbfit{B}|^{\frac1n}$，并求等号成立的充要条件。
+
+证明\enspace 设 $\symbfit{C}$ 为 $n$ 阶实矩阵，使得 $\symbfit{B}=\symbfit{C}'\symbfit{C}$，则 $\symbfit{C}\symbfit{A}\symbfit{C}'=(a_{ij})$ 仍为半正定阵。注意到 $\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{A}\symbfit{C}'\symbfit{C})=\operatorname{tr}(\symbfit{C}\symbfit{A}\symbfit{C}')=\sum\limits_{i=1}^n a_{ii}$，故由\hyperref[ex:8.68]{例 8.68} 和基本不等式可得
+\[
+\begin{aligned}
+|\symbfit{A}|^{\frac1n}|\symbfit{B}|^{\frac1n}&=|\symbfit{A}|^{\frac1n}|\symbfit{C}'\symbfit{C}|^{\frac1n}=|\symbfit{C}\symbfit{A}\symbfit{C}'|^{\frac1n}\\
+&\le(a_{11}a_{22}\cdots a_{nn})^{\frac1n}
+\le\frac1n\sum_{i=1}^n a_{ii}=\frac1n\operatorname{tr}(\symbfit{A}\symbfit{B}),
+\end{aligned}
+\]
+等号成立的充要条件是以下两种情形之一成立：
+
+(1) $a_{11}=a_{22}=\cdots=a_{nn}=0$，此时 $\operatorname{tr}(\symbfit{A}\symbfit{B})=0$，故由\hyperref[ex:8.30]{例 8.30} 可知 $\symbfit{A}\symbfit{B}=\symbfit{O}$；
+
+(2) $a_{11}=a_{22}=\cdots=a_{nn}=a>0$，此时 $\symbfit{C}\symbfit{A}\symbfit{C}'=a\symbfit{I}_n$，故 $\symbfit{A}\symbfit{B}=\symbfit{A}\symbfit{C}'\symbfit{C}=a\symbfit{I}_n$。
+
+综上所述，等号成立的充要条件是 $\symbfit{A}\symbfit{B}=k\symbfit{I}_n$，其中 $k\ge0$。$\mdlgwhtsquare$
+
+\textbf{性质 2}\quad 若主对角元为零，则同行同列的所有元素都为零。
+
+由\hyperref[ex:8.4]{例 8.4} 可知，正定阵 $\symbfit{A}$ 的主对角元全为正实数，并且绝对值最大的元素只在主对角线上。半正定阵当然没有这么好的性质，不过通过\hyperref[ex:8.70]{下面的例题}可以看出，若半正定阵的某个主对角元为零，则与之同行同列的所有元素都为零。这个性质可以看成正定阵上述性质的极限版本，是半正定阵的第二个重要性质。
+
+% 源 PDF 第 482 页；原印第 472 页
+\BookEntry{例 8.70}{ex:8.70} 设 $\symbfit{A}=(a_{ij})$ 为 $n$ 阶半正定实对称阵，求证：若 $a_{ii}=0$，则 $\symbfit{A}$ 的第 $i$ 行和第 $i$ 列的所有元素都等于零。
+
+证明\enspace 任取 $j\ne i$，考虑 $\symbfit{A}$ 的第 $i,\allowbreak{}j$ 行和列构成的主子式，由\hyperref[ex:8.64]{例 8.64} 可得
+\[
+\begin{vmatrix}a_{ii}&a_{ij}\\a_{ji}&a_{jj}\end{vmatrix}
+=a_{ii}a_{jj}-a_{ij}a_{ji}=-a_{ij}^2\ge0,
+\]
+从而 $a_{ij}=a_{ji}=0\,(j\ne i)$，结论得证。$\mdlgwhtsquare$
+
+\BookEntry{例 8.61}{ex:8.8-repeat-8.61} 设有实二次型 $f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)=\symbfit{x}'\symbfit{A}\symbfit{x}$，其中 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶正定实对称矩阵，求证：实二次型 $g(x_1,x_2,\cdots,x_n)=\begin{vmatrix}\symbfit{A}&\symbfit{x}\\\symbfit{x}'&0\end{vmatrix}$ 是负定型。
+
+证法 3\enspace 设 $\symbfit{\alpha}=(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)'$ 为实列向量，要证 $g$ 是负定型，等价地只要证明：若 $g(\symbfit{\alpha})\ge0$，则 $\symbfit{\alpha}=\mathbf{0}$ 即可。作 $n+1$ 变元二次型 $h(\symbfit{y})=\symbfit{y}'\symbfit{B}\symbfit{y}$，其中 $\symbfit{B}=\begin{pmatrix}\symbfit{A}&\symbfit{\alpha}\\\symbfit{\alpha}'&0\end{pmatrix}$，则 $|\symbfit{B}|=g(\symbfit{\alpha})\ge0$。又已知 $\symbfit{A}$ 正定，因此 $\symbfit{B}$ 的前 $n$ 个顺序主子式为正数。由\hyperref[ex:8.13]{例 8.13} 可知，$h$ 是半正定型，从而 $\symbfit{B}$ 是半正定阵。注意到 $\symbfit{B}$ 的第 $(n+1,\allowbreak{}n+1)$ 元素为零，故由\hyperref[ex:8.70]{例 8.70} 可知 $\symbfit{\alpha}=\mathbf{0}$。$\mdlgwhtsquare$
+
+\textbf{性质 3}\quad 若 $\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0$，则 $\symbfit{A}\symbfit{\alpha}=\mathbf{0}$。
+
+半正定阵的第三个重要性质是：若 $\symbfit{A}$ 为 $n$ 阶半正定阵，$\symbfit{\alpha}$ 为 $n$ 维实列向量，则由 $\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0$ 可以推出 $\symbfit{A}\symbfit{\alpha}=\mathbf{0}$。这是一个非常强的结论，可以处理很多关于半正定阵的问题。为了完整起见，我们在\hyperref[ex:8.71]{下面的例题}中证明一个充要条件。
+
+\BookEntry{例 8.71}{ex:8.71} 设 $\symbfit{A}$ 为 $n$ 阶实对称阵，求证：$\symbfit{A}$ 为半正定阵或半负定阵的充要条件是对任一满足 $\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0$ 的 $n$ 维实列向量 $\symbfit{\alpha}$，均有 $\symbfit{A}\symbfit{\alpha}=\mathbf{0}$。
+
+证明\enspace 先证必要性。若 $\symbfit{A}$ 是半正定阵，则存在实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，从而
+\[
+0=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}
+=\symbfit{\alpha}'\symbfit{C}'\symbfit{C}\symbfit{\alpha}=(\symbfit{C}\symbfit{\alpha})'(\symbfit{C}\symbfit{\alpha}),
+\]
+于是 $\symbfit{C}\symbfit{\alpha}=\mathbf{0}$，因此 $\symbfit{A}\symbfit{\alpha}=\symbfit{C}'(\symbfit{C}\symbfit{\alpha})=\mathbf{0}$。同理可证 $\symbfit{A}$ 是半负定阵的情形。
+
+再证充分性。用反证法，设 $\symbfit{A}$ 既不是半正定阵，也不是半负定阵，则 $\symbfit{A}$ 的正惯性指数 $p>0$，负惯性指数 $q>0$。设 $\symbfit{C}$ 是非异实矩阵，使得 $\symbfit{B}=\symbfit{C}'\symbfit{A}\symbfit{C}=\operatorname{diag}\{\symbfit{I}_p,\allowbreak{}-\symbfit{I}_q,\allowbreak{}\symbfit{O}\}$ 为 $\symbfit{A}$ 的合同标准型。令 $b_1=1$，$b_{p+1}=1$，其他 $b_i$ 全为零，则 $\symbfit{\beta}=(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)'$ 是非零列向量，并且满足 $\symbfit{\beta}'\symbfit{B}\symbfit{\beta}=0$，但 $\symbfit{B}\symbfit{\beta}\ne\mathbf{0}$，从而 $\symbfit{\alpha}=\symbfit{C}\symbfit{\beta}=(a_1,\allowbreak{}a_2,\allowbreak{}\cdots,\allowbreak{}a_n)'$ 也是非零列向量，并且满足 $\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0$，但 $\symbfit{A}\symbfit{\alpha}=\symbfit{A}\symbfit{C}\symbfit{\beta}=(\symbfit{C}')^{-1}\symbfit{B}\symbfit{\beta}\ne\mathbf{0}$，这就推出了矛盾。$\mdlgwhtsquare$
+
+% 源 PDF 第 483 页；原印第 473 页
+\BookEntry{例 8.27}{ex:8.8-repeat-8.27} 设 $\symbfit{A}$ 为 $n$ 阶正定实对称阵，$\symbfit{\alpha},\symbfit{\beta}$ 为 $n$ 维实列向量，证明：
+\[
+\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}\ge2\symbfit{\alpha}'\symbfit{\beta},
+\]
+且等号成立的充要条件是 $\symbfit{A}\symbfit{\alpha}=\symbfit{\beta}$。
+
+证法 2\enspace 将要证的不等式整理为
+\[
+\begin{pmatrix}\symbfit{\alpha}'&\symbfit{\beta}'\end{pmatrix}
+\begin{pmatrix}\symbfit{A}&-\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{A}^{-1}\end{pmatrix}
+\begin{pmatrix}\symbfit{\alpha}\\\symbfit{\beta}\end{pmatrix}\ge0,
+\]
+这等价于证明 $\begin{pmatrix}\symbfit{A}&-\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{A}^{-1}\end{pmatrix}$ 是半正定阵，而这就是\hyperref[ex:8.11]{例 8.11} 的结论。由\hyperref[ex:8.71]{例 8.71} 可知，上述不等式的等号成立当且仅当 $\begin{pmatrix}\symbfit{A}&-\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{A}^{-1}\end{pmatrix}\begin{pmatrix}\symbfit{\alpha}\\\symbfit{\beta}\end{pmatrix}=\mathbf{0}$，即当且仅当 $\symbfit{A}\symbfit{\alpha}=\symbfit{\beta}$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.72}{ex:8.72} 设 $\symbfit{A}$ 为 $n$ 阶半正定实对称阵，$\symbfit{S}$ 为 $n$ 阶实反对称矩阵，求证：
+
+(1) $\operatorname{r}(\symbfit{A}+\symbfit{S})=\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{S})$；
+
+(2) $|\symbfit{A}+\symbfit{S}|>0$ 成立的充要条件是 $\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{S})=n$。
+
+证明\enspace (1) 只要证明线性方程组 $\begin{pmatrix}\symbfit{A}\\\symbfit{S}\end{pmatrix}\symbfit{x}=\mathbf{0}$ 与 $(\symbfit{A}+\symbfit{S})\symbfit{x}=\mathbf{0}$ 同解即可。显然，$\begin{pmatrix}\symbfit{A}\\\symbfit{S}\end{pmatrix}\symbfit{x}=\mathbf{0}$ 的任一解都是 $(\symbfit{A}+\symbfit{S})\symbfit{x}=\mathbf{0}$ 的解。反之，任取 $(\symbfit{A}+\symbfit{S})\symbfit{x}=\mathbf{0}$ 的解 $\symbfit{x}=\symbfit{x}_0\in\mathbb{R}^n$，即 $(\symbfit{A}+\symbfit{S})\symbfit{x}_0=\mathbf{0}$，此等式左乘 $\symbfit{x}_0'$，由\hyperref[ex:2.5]{例 2.5} 可得
+\[
+0=\symbfit{x}_0'(\symbfit{A}+\symbfit{S})\symbfit{x}_0
+=\symbfit{x}_0'\symbfit{A}\symbfit{x}_0+\symbfit{x}_0'\symbfit{S}\symbfit{x}_0
+=\symbfit{x}_0'\symbfit{A}\symbfit{x}_0,
+\]
+再由\hyperref[ex:8.71]{例 8.71} 可知 $\symbfit{A}\symbfit{x}_0=\mathbf{0}$，从而 $\symbfit{S}\symbfit{x}_0=\mathbf{0}$，于是 $\symbfit{x}=\symbfit{x}_0$ 也是 $\begin{pmatrix}\symbfit{A}\\\symbfit{S}\end{pmatrix}\symbfit{x}=\mathbf{0}$ 的解。
+
+(2) 由\hyperref[ex:8.66]{例 8.66} 可知 $|\symbfit{A}+\symbfit{S}|\ge0$，故 $|\symbfit{A}+\symbfit{S}|>0$ 当且仅当 $\symbfit{A}+\symbfit{S}$ 非异，由 (1) 可知这也当且仅当 $\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{S})=\operatorname{r}(\symbfit{A}+\symbfit{S})=n$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.73}{ex:8.73} 设 $\symbfit{A},\symbfit{B}$ 为 $n$ 阶实对称矩阵，其中 $\symbfit{B}$ 半正定且满足 $|\symbfit{A}+\mathrm{i}\symbfit{B}|=0$，求证：存在非零实列向量 $\symbfit{\alpha}$，使得 $\symbfit{A}\symbfit{\alpha}=\symbfit{B}\symbfit{\alpha}=\mathbf{0}$。
+
+证明\enspace 由 $|\symbfit{A}+\mathrm{i}\symbfit{B}|=0$ 可知，存在非零复列向量 $\symbfit{\gamma}=\symbfit{\alpha}+\mathrm{i}\symbfit{\beta}$，其中 $\symbfit{\alpha},\symbfit{\beta}\in\mathbb{R}^n$，使得 $(\symbfit{A}+\mathrm{i}\symbfit{B})\symbfit{\gamma}=(\symbfit{A}+\mathrm{i}\symbfit{B})(\symbfit{\alpha}+\mathrm{i}\symbfit{\beta})=\mathbf{0}$。按实部和虚部整理后可得
+\begin{align}
+\symbfit{A}\symbfit{\alpha}-\symbfit{B}\symbfit{\beta}&=\mathbf{0},\label{eq:8.4}\\
+\symbfit{A}\symbfit{\beta}+\symbfit{B}\symbfit{\alpha}&=\mathbf{0}.\label{eq:8.5}
+\end{align}
+
+% 源 PDF 第 484 页；原印第 474 页
+将 (8.5) 式左乘 $\symbfit{\alpha}'$ 减去 (8.4) 式左乘 $\symbfit{\beta}'$，注意到 $\symbfit{\alpha}'\symbfit{A}\symbfit{\beta}=(\symbfit{\alpha}'\symbfit{A}\symbfit{\beta})'=\symbfit{\beta}'\symbfit{A}\symbfit{\alpha}$，故可得 $\symbfit{\alpha}'\symbfit{B}\symbfit{\alpha}+\symbfit{\beta}'\symbfit{B}\symbfit{\beta}=0$。由 $\symbfit{B}$ 的半正定性可得 $\symbfit{\alpha}'\symbfit{B}\symbfit{\alpha}=\symbfit{\beta}'\symbfit{B}\symbfit{\beta}=0$，再由\hyperref[ex:8.71]{例 8.71} 可得 $\symbfit{B}\symbfit{\alpha}=\symbfit{B}\symbfit{\beta}=\mathbf{0}$，从而 $\symbfit{A}\symbfit{\alpha}=\symbfit{A}\symbfit{\beta}=\mathbf{0}$。因为 $\symbfit{\gamma}\ne\mathbf{0}$，故 $\symbfit{\alpha},\symbfit{\beta}$ 中至少有一个是非零实列向量，从而结论得证。$\mdlgwhtsquare$
+
+利用半正定阵的性质 3，还可以简洁地求出半正定型的规范标准型。
+
+\BookEntry{例 8.74}{ex:8.74} 设 $\symbfit{A}$ 为 $n$ 阶半正定实对称阵，$f(\symbfit{x})=\symbfit{x}'\symbfit{A}\symbfit{x}$ 是相伴的半正定实二次型。设 $\operatorname{Ker}f(\symbfit{x})=\{\symbfit{\alpha}\in\mathbb{R}^n\mid f(\symbfit{\alpha})=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=0\}$ 作为实线性空间的维数等于 $d$，求证：$f(\symbfit{x})$ 的规范标准形为 $y_1^2+y_2^2+\cdots+y_{n-d}^2$。
+
+证明\enspace 由\hyperref[ex:8.71]{例 8.71} 可知 $\operatorname{Ker}f(\symbfit{x})$ 等于齐次线性方程组 $\symbfit{A}\symbfit{x}=\mathbf{0}$ 的解空间，故由 $\dim\operatorname{Ker}f(\symbfit{x})=d$ 和线性方程组的求解理论可知 $\operatorname{r}(\symbfit{A})=n-d$，于是半正定型 $f(\symbfit{x})$ 的正惯性指数等于 $n-d$，从而结论得证。$\mdlgwhtsquare$
+
+若实二次型 $f(\symbfit{x})$ 可通过配方（不要求是非异线性变换）变成完全平方和，则 $f(\symbfit{x})$ 必为半正定型。一般来说，$\operatorname{Ker}f(\symbfit{x})$ 及其维数比较容易求出，因此由例 8.74 便可快速得到 $f(\symbfit{x})$ 的规范标准型。我们来看两个典型的例子。
+
+\BookEntry{例 8.34}{ex:8.8-repeat-8.34} 化下列实二次型为标准型：
+\[
+f(x_1,x_2,\cdots,x_n)=\sum_{i=1}^n(x_i-s)^2,\quad s=\frac1n(x_1+x_2+\cdots+x_n).
+\]
+
+解法 3\enspace 显然 $f(\symbfit{x})$ 是半正定型，并且 $\operatorname{Ker}f(\symbfit{x})=\{(c,\allowbreak{}c,\allowbreak{}\cdots,\allowbreak{}c)\mid c\in\mathbb{R}\}$ 的维数等于 $1$，故由\hyperref[ex:8.74]{例 8.74} 可知 $f(\symbfit{x})$ 的规范标准型为 $y_1^2+y_2^2+\cdots+y_{n-1}^2$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.35}{ex:8.8-repeat-8.35} 化下列实二次型为标准型，其中 $a_i$ 都是实数：
+\[
+\begin{aligned}
+f(x_1,x_2,\cdots,x_n)&=(x_1-a_1x_2)^2+(x_2-a_2x_3)^2+\cdots\\
+&\quad+(x_{n-1}-a_{n-1}x_n)^2+(x_n-a_nx_1)^2.
+\end{aligned}
+\]
+
+解法 3\enspace 显然 $f(\symbfit{x})$ 是半正定型。当 $a_1a_2\cdots a_n\ne1$ 时，$\operatorname{Ker}f(\symbfit{x})=0$，故 $f(\symbfit{x})$ 的规范标准型为 $y_1^2+y_2^2+\cdots+y_n^2$；当 $a_1a_2\cdots a_n=1$ 时，$\operatorname{Ker}f(\symbfit{x})=\{(c,\allowbreak{}a_2\cdots a_nc,\allowbreak{}\cdots,\allowbreak{}a_nc)\mid c\in\mathbb{R}\}$ 的维数等于 $1$，故 $f(\symbfit{x})$ 的规范标准型为 $y_1^2+y_2^2+\cdots+y_{n-1}^2$。$\mdlgwhtsquare$
+
+\textbf{性质 4（主对角块占优）}\quad 主对角块可消去同行同列的其他块。
+
+半正定阵的第四个重要性质是：若实对称矩阵 $\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}$ 是半正定阵，则主对角块 $\symbfit{A},\symbfit{D}$ 占优，即利用 $\symbfit{A},\symbfit{D}$ 以及第三类分块初等变换可将非主对角块消去，从而得到分块对角矩阵。若 $\symbfit{M}$ 为正定阵，则 $\symbfit{A},\symbfit{D}$ 都是正定阵，从而上述性质显然
+% 源 PDF 第 485 页；原印第 475 页
+成立。若 $\symbfit{M}$ 为半正定阵，则由线性方程组的求解理论（参考\hyperref[ex:3.105]{例 3.105}）可知，上述性质等价于如下结论。
+
+\BookEntry{例 8.75}{ex:8.75} 设 $\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}$ 为半正定实对称矩阵，求证：$\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\operatorname{r}(\symbfit{A})$。
+
+证法 1\enspace 根据线性方程组的求解理论，要证明 $\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\operatorname{r}(\symbfit{A})$，只要证明线性方程组 $\begin{pmatrix}\symbfit{A}\\\symbfit{B}'\end{pmatrix}\symbfit{x}=\mathbf{0}$ 与 $\symbfit{A}\symbfit{x}=\mathbf{0}$ 同解即可。显然前面线性方程组的解是后面线性方程组的解，下面证明反之也成立。设 $\symbfit{A}\symbfit{x}_0=\mathbf{0}$，其中 $\symbfit{x}_0$ 是实列向量，则有
+\[
+\begin{pmatrix}\symbfit{x}_0'&\mathbf{0}\end{pmatrix}
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}
+\begin{pmatrix}\symbfit{x}_0\\\mathbf{0}\end{pmatrix}
+=\symbfit{x}_0'\symbfit{A}\symbfit{x}_0=0,
+\]
+由\hyperref[ex:8.71]{例 8.71} 可知 $\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}\begin{pmatrix}\symbfit{x}_0\\\mathbf{0}\end{pmatrix}=\mathbf{0}$，即有 $\begin{pmatrix}\symbfit{A}\\\symbfit{B}'\end{pmatrix}\symbfit{x}_0=\mathbf{0}$ 成立，从而结论得证。
+
+证法 2\enspace 由 $\symbfit{M}$ 的半正定性可得 $\symbfit{A}$ 的半正定性，因此存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{C}'\symbfit{A}\symbfit{C}=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix}$。考虑如下合同变换：
+\[
+\begin{pmatrix}\symbfit{C}'&\symbfit{O}\\\symbfit{O}&\symbfit{I}\end{pmatrix}
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}
+\begin{pmatrix}\symbfit{C}&\symbfit{O}\\\symbfit{O}&\symbfit{I}\end{pmatrix}
+=\begin{pmatrix}\symbfit{C}'\symbfit{A}\symbfit{C}&\symbfit{C}'\symbfit{B}\\\symbfit{B}'\symbfit{C}&\symbfit{D}\end{pmatrix}
+=\begin{pmatrix}\symbfit{I}_r&\symbfit{O}&\symbfit{B}_1\\\symbfit{O}&\symbfit{O}&\symbfit{B}_2\\\symbfit{B}_1'&\symbfit{B}_2'&\symbfit{D}\end{pmatrix},
+\]
+由\hyperref[ex:8.70]{例 8.70} 可知 $\symbfit{B}_2=\symbfit{O}$。对分块矩阵 $(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})$ 左乘 $\symbfit{C}'$，相当于实施初等行变换，再对左边的分块 $\symbfit{A}$ 右乘 $\symbfit{C}$，相当于实施初等列变换，注意到矩阵的秩在初等变换下不改变，故有
+\[
+\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\operatorname{r}(\symbfit{C}'\symbfit{A}\symbfit{C}\mathbin{\WhiteBookDash}\symbfit{C}'\symbfit{B})
+=\operatorname{r}\begin{pmatrix}\symbfit{I}_r&\symbfit{O}&\symbfit{B}_1\\\symbfit{O}&\symbfit{O}&\symbfit{O}\end{pmatrix}
+=r=\operatorname{r}(\symbfit{A}).\quad\mdlgwhtsquare
+\]
+
+注\enspace 半正定阵的性质 4（例 8.75）可看成是半正定阵的性质 2（\hyperref[ex:8.70]{例 8.70}）的推广。
+
+\BookEntry{例 8.76}{ex:8.76} 设 $\symbfit{A},\symbfit{B},\symbfit{A}-\symbfit{B}$ 都是 $n$ 阶半正定实对称矩阵，求证：$\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\operatorname{r}(\symbfit{A})$。
+
+证法 1\enspace 根据线性方程组的求解理论，要证明 $\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\operatorname{r}(\symbfit{A})$，只要证明线性方程组 $\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}\symbfit{x}=\mathbf{0}$ 与 $\symbfit{A}\symbfit{x}=\mathbf{0}$ 同解即可。显然前面线性方程组的解是后面线性方程组的解，下面证明反之也成立。设 $\symbfit{A}\symbfit{x}_0=\mathbf{0}$，其中 $\symbfit{x}_0$ 是实列向量，则将等式 $\symbfit{A}=(\symbfit{A}-\symbfit{B})+\symbfit{B}$ 的两边同时左乘 $\symbfit{x}_0'$，右乘 $\symbfit{x}_0$，可得
+\[
+0=\symbfit{x}_0'\symbfit{A}\symbfit{x}_0
+=\symbfit{x}_0'(\symbfit{A}-\symbfit{B})\symbfit{x}_0+\symbfit{x}_0'\symbfit{B}\symbfit{x}_0.
+\]
+
+% 源 PDF 第 486 页；原印第 476 页
+因为 $\symbfit{A}-\symbfit{B},\symbfit{B}$ 都是半正定阵，故 $\symbfit{x}_0'(\symbfit{A}-\symbfit{B})\symbfit{x}_0\ge0$，$\symbfit{x}_0'\symbfit{B}\symbfit{x}_0\ge0$，由上述等式可得 $\symbfit{x}_0'(\symbfit{A}-\symbfit{B})\symbfit{x}_0=\symbfit{x}_0'\symbfit{B}\symbfit{x}_0=0$，再由\hyperref[ex:8.71]{例 8.71} 可得 $\symbfit{B}\symbfit{x}_0=\mathbf{0}$，因此 $\symbfit{x}=\symbfit{x}_0$ 也是线性方程组 $\begin{pmatrix}\symbfit{A}\\\symbfit{B}\end{pmatrix}\symbfit{x}=\mathbf{0}$ 的解，结论得证。
+
+证法 2\enspace 考虑如下对称分块初等变换：
+\[
+\begin{pmatrix}\symbfit{A}-\symbfit{B}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}-\symbfit{B}&\symbfit{B}\\\symbfit{O}&\symbfit{B}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}&\symbfit{B}\end{pmatrix},
+\]
+因为 $\symbfit{A}-\symbfit{B},\symbfit{B}$ 都是半正定阵，故 $\begin{pmatrix}\symbfit{A}-\symbfit{B}&\symbfit{O}\\\symbfit{O}&\symbfit{B}\end{pmatrix}$ 也是半正定阵，从而 $\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}&\symbfit{B}\end{pmatrix}$ 也是半正定阵，由\hyperref[ex:8.75]{例 8.75} 即得结论。$\mdlgwhtsquare$
+
+\hyperref[ex:8.77]{下面的例题}给出了两个半正定实对称矩阵之和为正定阵的充要条件，读者可以和\hyperref[ex:8.72]{例 8.72} 进行对比。
+
+\BookEntry{例 8.77}{ex:8.77} 设 $\symbfit{A},\symbfit{B}$ 为 $n$ 阶半正定实对称阵，求证：
+
+(1) $\operatorname{r}(\symbfit{A}+\symbfit{B})=\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})$；
+
+(2) $\symbfit{A}+\symbfit{B}$ 是正定阵的充要条件是 $\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=n$。
+
+证明\enspace (1) 由\hyperref[ex:8.76]{例 8.76} 可知，$\operatorname{r}(\symbfit{A}+\symbfit{B})=\operatorname{r}(\symbfit{A}+\symbfit{B}\mathbin{\WhiteBookDash}\symbfit{B})=\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})$。
+
+(2) 注意到 $\symbfit{A}+\symbfit{B}$ 是半正定阵，故它是正定阵当且仅当它是非异阵，即 $\operatorname{r}(\symbfit{A}+\symbfit{B})=n$，再由 (1) 可知，这也当且仅当 $\operatorname{r}(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=n$。$\mdlgwhtsquare$
+
+利用半正定阵的性质 4，我们还可以得到类似于\hyperref[ex:8.12]{例 8.12} 的关于半正定阵的刻画。
+
+\BookEntry{例 8.78}{ex:8.78} 证明下列关于 $n$ 阶实对称矩阵 $\symbfit{A}=(a_{ij})$ 的命题等价：
+
+(1) $\symbfit{A}$ 是半正定阵；
+
+(2) 存在主对角元全等于 $1$ 的上三角矩阵 $\symbfit{B}$ 和主对角元全为非负实数的对角矩阵 $\symbfit{D}$，使得 $\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}$；
+
+(3) 存在主对角元全为非负实数的上三角矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。
+
+证明\enspace (1) $\Rightarrow$ (2)：只要证明存在主对角元全为 $1$ 的上三角矩阵 $\symbfit{T}$，使得 $\symbfit{T}'\symbfit{A}\symbfit{T}=\symbfit{D}$ 是半正定对角矩阵即可。因为一旦得证，$\symbfit{B}=\symbfit{T}^{-1}$ 也是主对角元全为 $1$ 的上三角矩阵，并且 $\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}$。对阶数 $n$ 进行归纳，当 $n=1$ 时结论显然成立。假设对 $n-1$ 阶半正定阵结论成立，现证明 $n$ 阶半正定阵的情形。设 $\symbfit{A}=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix}$，其中 $\symbfit{A}_{n-1}$ 是 $n-1$ 阶矩阵，$\symbfit{\alpha}$ 是 $n-1$ 维列向量。因为 $\symbfit{A}$ 半正定，所以 $\symbfit{A}_{n-1}$ 是 $n-1$
+% 源 PDF 第 487 页；原印第 477 页
+阶半正定阵，并且由\hyperref[ex:8.75]{例 8.75} 可得 $\operatorname{r}(\symbfit{A}_{n-1}\mathbin{\WhiteBookDash}\symbfit{\alpha})=\operatorname{r}(\symbfit{A}_{n-1})$，故由线性方程组的求解理论可知，存在 $n-1$ 维列向量 $\symbfit{\beta}$，使得 $\symbfit{A}_{n-1}\symbfit{\beta}=\symbfit{\alpha}$。考虑如下对称分块初等变换：
+\[
+\begin{aligned}
+&\begin{pmatrix}\symbfit{I}_{n-1}&\symbfit{O}\\-\symbfit{\beta}'&1\end{pmatrix}
+\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_{n-1}&-\symbfit{\beta}\\\symbfit{O}&1\end{pmatrix}\\
+&\qquad=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{O}\\\symbfit{O}&a_{nn}-\symbfit{\beta}'\symbfit{A}_{n-1}\symbfit{\beta}\end{pmatrix},
+\end{aligned}
+\]
+由 $\symbfit{A}$ 的半正定性可得 $a_{nn}-\symbfit{\beta}'\symbfit{A}_{n-1}\symbfit{\beta}\ge0$。再由归纳假设，存在主对角元全为 $1$ 的 $n-1$ 阶上三角矩阵 $\symbfit{T}_{n-1}$，使得 $\symbfit{T}_{n-1}'\symbfit{A}_{n-1}\symbfit{T}_{n-1}=\symbfit{D}_{n-1}$ 是 $n-1$ 阶半正定对角矩阵。令
+\[
+\symbfit{T}=\begin{pmatrix}\symbfit{I}_{n-1}&-\symbfit{\beta}\\\symbfit{O}&1\end{pmatrix}
+\begin{pmatrix}\symbfit{T}_{n-1}&\symbfit{O}\\\symbfit{O}&1\end{pmatrix},
+\]
+则 $\symbfit{T}$ 是一个主对角元全为 $1$ 的 $n$ 阶上三角矩阵，使得
+\[
+\symbfit{T}'\symbfit{A}\symbfit{T}=\begin{pmatrix}\symbfit{D}_{n-1}&\symbfit{O}\\\symbfit{O}&a_{nn}-\symbfit{\beta}'\symbfit{A}_{n-1}\symbfit{\beta}\end{pmatrix}
+\]
+是 $n$ 阶半正定对角矩阵。
+
+(2) $\Rightarrow$ (3)：设 $\symbfit{D}=\operatorname{diag}\{d_1,\allowbreak{}d_2,\allowbreak{}\cdots,\allowbreak{}d_n\}$，令 $s_i=\sqrt{d_i}\ge0$，
+\[
+\symbfit{S}=\operatorname{diag}\{s_1,s_2,\cdots,s_n\}.
+\]
+设 $\symbfit{C}=\symbfit{S}\symbfit{B}$，则 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。显然 $\symbfit{C}=\symbfit{S}\symbfit{B}$ 是主对角元全为非负实数的上三角矩阵。
+
+(3) $\Rightarrow$ (1)：由 $\symbfit{A}=\symbfit{C}'\symbfit{C}$ 可知 $\symbfit{A}$ 为半正定阵。$\mdlgwhtsquare$
+
+注\enspace (1) 若 $\symbfit{A}$ 是半正定阵，则一般来说，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$ 成立的主对角元全为非负实数的上三角矩阵 $\symbfit{C}$ 并不一定是唯一的，这一点和正定阵的情形不同。例如，$\symbfit{A}=\begin{pmatrix}0&0\\0&1\end{pmatrix}$，则 $\symbfit{C}_1=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 和 $\symbfit{C}_2=\begin{pmatrix}0&0\\0&1\end{pmatrix}$ 都是主对角元全为非负实数的上三角矩阵且 $\symbfit{A}=\symbfit{C}_1'\symbfit{C}_1=\symbfit{C}_2'\symbfit{C}_2$。我们还将在第 9 章用矩阵的 $QR$ 分解给出\hyperref[ex:8.12-8.78-in-9.3]{例 8.12} 和\hyperref[ex:8.12-8.78-in-9.3]{例 8.78} 的另一证明。
+
+(2) 我们还有例 8.78 中 (1) $\Rightarrow$ (2) 的另一证明。设 $\symbfit{A}=\begin{pmatrix}a_{11}&\symbfit{\alpha}'\\\symbfit{\alpha}&\symbfit{A}_{n-1}\end{pmatrix}$，可利用半正定阵的性质 2 对 $a_{11}$ 进行讨论，再由归纳法即得结论。证明细节留给读者完成。
+
+§\,8.7 和 §\,8.8 中正定和半正定实对称矩阵的很多性质和结论都可以平行地推广到正定和半正定 Hermite 矩阵上，这些推广对于复矩阵的研究非常重要。我们把这些推广的叙述和证明留给读者完成。

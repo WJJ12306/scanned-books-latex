@@ -1,0 +1,173 @@
+\section{线性映射的概念}
+\SourcePage{199}{183}
+读者已经学过映射的概念，我们现在来复习一下。所谓映射，是指从一个集合 $A$ 到另一个集合 $B$ 的对应 $\varphi:A\to B$。对 $A$ 中任一元素 $a$，均有唯一的元素 $b\in B$ 与之对应，记为 $b=\varphi(a)$。元素 $b$ 称为 $a$ 在 $\varphi$ 下的像，$a$ 称为元素 $b$ 的原像或逆像。$A$ 中元素在 $\varphi$ 下的像全体构成 $B$ 的一个子集，记为 $\varphi(A)$ 或 $\operatorname{Im}\varphi$。如果 $\operatorname{Im}\varphi=B$，即对 $B$ 中任一元素 $b$，在 $A$ 中均有元素 $a$，使 $b=\varphi(a)$，则称 $\varphi$ 是满映射或称 $\varphi$ 是映上的映射。如果映射 $\varphi$ 适合下列条件：若 $a\ne a'$，则 $\varphi(a)\ne\varphi(a')$，那么就称 $\varphi$ 是单映射。单映射的另外一个等价说法是从 $\varphi(a)=\varphi(a')$ 可推出 $a=a'$。如果 $\varphi$ 既是单映射又是满映射，则称 $\varphi$ 是双射。这时不仅对 $A$ 中的任一元素，有且仅有 $B$ 中的一个元素与之对应，而且对 $B$ 中的任一元素，有且仅有 $A$ 中的一个元素与之对应。因此，双射又称为一一对应。
+
+函数 $y=x^2$ 可以看成是实数集 $\mathbb R$ 到 $\mathbb R$ 的映射。这个映射不是单映射也不是满映射。因为 $-1\ne1$，但 $(-1)^2=1^2$。另一方面，$\mathbb R$ 中的元素 $-1$ 没有原像。这个函数的像为 $[0,+\infty)$。如果我们把 $y=x^2$ 看成是 $(-\infty,+\infty)\to[0,+\infty)$ 的映射，那么这是个映上的映射，但仍不是单映射。
+
+设 $M_n(\mathbb R)$ 是实数域 $\mathbb R$ 上的 $n$（$n>1$）阶方阵全体组成的集合，定义 $M_n(\mathbb R)\to\mathbb R$ 的映射为：$\varphi(A)=\det A$，则 $\varphi$ 是映射，且这是个映上的映射，但它不是单映射。事实上，对 $\mathbb R$ 中任意一个实数，均有无穷多个矩阵，其行列式的值等于这个实数。
+
+设 $y=x^3$ 是 $[0,1)$ 到 $[0,+\infty)$ 上的函数，这显然是一个映射且是一个单映射，但它不是满映射。
+
+Descartes 平面上的点到实数对之间的对应：
+\[
+\varphi:C\mapsto(a,b),
+\]
+其中点 $C$ 的横坐标为 $a$，纵坐标为 $b$。这是一个映射且是一个双射，即一一对应。
+
+若集合 $A$ 是集合 $B$ 的子集，作 $A\to B$ 的映射 $j$：
+\[
+j(a)=a,\quad a\in A,
+\]
+\SourcePage{200}{184}
+则 $j$ 是一个映射且显然是单映射。若 $A=B$，则 $j$ 是一个一一对应，这时映射 $j$ 实际上把 $A$ 中任一元素映射为自身，因此称为恒等映射，记为 $1_A$ 或 $I_A$。
+
+一个集合 $A$ 到自身的映射通常称为变换，比如 $y=x^2$ 可以看成是 $\mathbb R$ 自身的变换。
+
+集合 $A$ 到 $B$ 的两个映射 $f$ 与 $g$，若对任意的 $a\in A$，都有 $f(a)=g(a)$，则称它们相等，记为 $f=g$。
+
+若 $f$ 是集合 $A\to B$ 的映射，$g$ 是集合 $B\to C$ 的映射，定义映射 $g$ 与 $f$ 的复合 $g\circ f$ 为集合 $A\to C$ 的映射，且
+\[
+(g\circ f)(a)=g(f(a)),\quad a\in A.
+\]
+这里需要注意的是并非任意两个映射都有复合，只有当 $f$ 的像落在 $g$ 所定义的集合上时才可定义 $g$ 与 $f$ 的复合。如果 $A=B$，那么 $A$ 上的任意两个变换都可复合。
+
+若 $f$ 是 $A\to B$ 的映射，$g$ 是 $B\to C$ 的映射，$h$ 是 $C\to D$ 的映射，则 $h\circ(g\circ f)$ 及 $(h\circ g)\circ f$ 都是 $A\to D$ 的映射且对任意的 $a\in A$，有
+\begin{align*}
+((h\circ g)\circ f)(a)&=(h\circ g)(f(a))=h(g(f(a))),\\
+(h\circ(g\circ f))(a)&=h((g\circ f)(a))=h(g(f(a))),
+\end{align*}
+因此
+\begin{equation}\label{eq:4.1.1}
+(h\circ g)\circ f=h\circ(g\circ f).
+\end{equation}
+上式通常称为映射复合的结合律。正因为如此，我们写 $3$ 个（或 $3$ 个以上）映射的复合时常常略去括号，写为 $h\circ g\circ f$。通常复合号“$\circ$”也省略，即 $g\circ f$ 写为 $gf$。
+
+下面我们着重讨论一下双射。设 $f$ 是 $A\to B$ 的双射，我们定义 $B\to A$ 的映射 $g$ 如下：对任一 $b\in B$，取 $b$ 在 $f$ 下的原像记为 $a$，定义 $g(b)=a$。由于 $f$ 是双射，故对 $B$ 中的元素 $b$，有且仅有一个 $a$ 作为 $b$ 在 $f$ 下的原像。因此 $g$ 确是 $B\to A$ 的映射。不仅如此，显然 $g$ 也是一个双射，且
+\[
+gf=1_A,\quad fg=1_B.
+\]
+我们称 $g$ 是 $f$ 的逆映射，记为 $g=f^{-1}$。
+
+\BookEntry{命题 4.1.1}{prop:4.1.1}
+设 $f$ 是集合 $A\to B$ 的映射，如果存在 $B\to A$ 的映射 $g$，使
+\[
+gf=1_A,\quad fg=1_B,
+\]
+则 $f$ 是双射且 $g=f^{-1}$。
+
+\SourcePage{201}{185}
+\BookProof
+先证 $f$ 是单映射：若 $f(a_1)=f(a_2)$，则由 $gf(a_1)=1_A(a_1)=a_1$，$gf(a_2)=1_A(a_2)=a_2$，知 $a_1=a_2$，因此 $f$ 为单映射。
+
+又对 $B$ 中任一元素 $b$，$g(b)\in A$ 且 $fg(b)=1_B(b)=b$。因此 $g(b)$ 是 $b$ 在 $f$ 下的原像，即 $f$ 是映上的映射。\qedbook
+
+从命题 4.1.1 的证明中可看出，从 $gf=1_A$ 可推出 $f$ 是单映射，从 $fg=1_B$ 可推出 $f$ 是满映射。
+
+现在我们转而来考虑线性映射。
+
+\BookEntry{定义 4.1.1}{def:4.1.1}
+设 $\varphi$ 是数域 $\mathbb K$ 上线性空间 $V$ 到 $\mathbb K$ 上线性空间 $U$ 的映射，如果 $\varphi$ 适合下列条件：
+
+(1) $\varphi(\alpha+\beta)=\varphi(\alpha)+\varphi(\beta)$，$\alpha,\beta\in V$；
+
+(2) $\varphi(k\alpha)=k\varphi(\alpha)$，$k\in\mathbb K$，$\alpha\in V$，
+
+则称 $\varphi$ 是 $V\to U$ 的线性映射。$V$ 到自身的线性映射称为 $V$ 上的线性变换。若 $\varphi$ 作为映射是单的，则称 $\varphi$ 是单线性映射；若 $\varphi$ 作为映射是满的，则称 $\varphi$ 是满线性映射。若 $\varphi$ 是双射，则称 $\varphi$ 是线性同构，简称同构。若 $V=U$，则 $V$ 自身上的同构称为自同构。
+
+请读者注意，我们曾在第三章中定义了两个线性空间的同构，那个定义与现在的定义是相同的。
+
+\BookEntry{例 4.1.1}{ex:4.1.1}
+设 $V,U$ 是数域 $\mathbb K$ 上的线性空间，定义 $\varphi$ 为 $V\to U$ 的映射：对任意的 $\alpha\in V$，$\varphi(\alpha)=0$。显然 $\varphi$ 是一个线性映射，称为零映射，通常记为 $0$，但要注意这是一个映射。
+
+\BookEntry{例 4.1.2}{ex:4.1.2}
+设 $V$ 是 $\mathbb K$ 上的线性空间，显然 $V$ 到自身的恒等映射 $1_V$ 是 $V$ 上的线性变换，称为恒等变换，记为 $I_V$ 或 $\operatorname{Id}_V$，在不至于混淆的情形下，也简记为 $I$。
+
+\BookEntry{例 4.1.3}{ex:4.1.3}
+设 $V=\mathbb K_n$，$U=\mathbb K_m$ 分别是数域 $\mathbb K$ 上的 $n$ 维和 $m$ 维列向量空间，$A$ 是 $\mathbb K$ 上的 $m\times n$ 矩阵，定义 $V\to U$ 的映射 $\varphi$ 为
+\[
+\varphi(\alpha)=A\alpha.
+\]
+这个映射由矩阵乘法定义（$m\times n$ 矩阵乘以 $n$ 维列向量是一个 $m$ 维列向量），由矩阵乘法性质容易验证 $\varphi$ 是一个线性映射。
+
+\BookEntry{例 4.1.4}{ex:4.1.4}
+设 $\mathbb K^n$ 是 $\mathbb K$ 上 $n$ 维行向量空间，$\mathbb K_n$ 是 $\mathbb K$ 上 $n$ 维列向量空间，定%
+\SourcePage{202}{186}%
+义 $\mathbb K^n\to\mathbb K_n$ 的映射 $\varphi$：
+\[
+(a_1,a_2,\dots,a_n)\mapsto\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix},
+\]
+容易验证 $\varphi$ 是线性同构。
+
+\BookEntry{例 4.1.5}{ex:4.1.5}
+设 $V$ 是 $\mathbb K$ 上的线性空间，定义 $V$ 上的变换 $\varphi$：对任意的 $\alpha\in V$，有
+\[
+\varphi(\alpha)=k\alpha,
+\]
+其中 $k$ 是底域中的一个固定常数。容易验证 $\varphi$ 是 $V$ 上的线性变换，这个变换常称为纯量变换或数量变换。
+
+\BookEntry{例 4.1.6}{ex:4.1.6}
+设 $V$ 是区间 $[0,1]$ 上的实无穷次可微函数全体组成的实线性空间，定义 $\varphi$ 为求导变换
+\[
+\varphi(f(x))=\frac{\mathrm d}{\mathrm dx}f(x),
+\]
+由求导性质知 $\varphi$ 是 $V$ 上的线性变换。
+
+\BookEntry{命题 4.1.2}{prop:4.1.2}
+设 $\varphi$ 是 $V\to U$ 的线性映射，则
+
+(1) $\varphi(0)=0$；
+
+(2) $\varphi(k\alpha+l\beta)=k\varphi(\alpha)+l\varphi(\beta)$，$\alpha,\beta\in V$，$k,l\in\mathbb K$；
+
+(3) 若 $\varphi$ 是同构，则其逆映射 $\varphi^{-1}$ 也是线性映射，从而是 $U\to V$ 的同构。
+
+\BookProof
+(1) $\varphi(0)=\varphi(0\cdot\alpha)=0\cdot\varphi(\alpha)=0$。
+
+(2) $\varphi(k\alpha+l\beta)=\varphi(k\alpha)+\varphi(l\beta)=k\varphi(\alpha)+l\varphi(\beta)$。
+
+(3) 见\hyperref[thm:3.7.2]{第三章定理 3.7.2} 的证明。\qedbook
+
+\BookNote
+若 $V\to U$ 的一个映射 $\varphi$ 适合命题 4.1.2 中的 (2)，则 $\varphi$ 必是线性映射。读者不难自己验证这一点。
+
+最后需要提醒读者注意的是，在线性映射的定义中，要求 $V$ 与 $U$ 都是数域 $\mathbb K$ 上的线性空间，不同数域上线性空间之间的映射不是线性映射。
+
+\SourcePage{203}{187}
+\ExerciseHeading{4.1}
+\begin{enumerate}
+\item 判断下列映射是否是线性变换：
+
+(1) 设 $V$ 是 Descartes 平面，$\varphi$ 把平面上任一向量伸长 $n$ 倍（$n$ 是固定的自然数）；
+
+(2) 设 $V$ 是 Descartes 平面，$\varphi$ 把平面上任一向量逆时针转动 $60^\circ$，但其长度保持不变；
+
+(3) 设 $V$ 是 $[0,1]$ 区间上连续函数全体组成的实线性空间，$\varphi$ 是 $V$ 上的变换：对任意的 $f(x)\in V$，
+\[
+\varphi(f(x))=\int_0^x f(t)\,\mathrm dt\text{；}
+\]
+
+(4) 设 $V$ 是 Descartes 平面，$\varphi$ 为 $V$ 上的变换：
+\[
+\varphi(x,y)=(2x^2,y),\quad (x,y)\in V\text{；}
+\]
+
+(5) 设 $V$ 是 Descartes 平面，$(a,b)$ 是平面上固定的一点，$\varphi$ 是 $V$ 上的变换：
+\[
+\varphi(x,y)=(x+a,y+b),\quad (x,y)\in V.
+\]
+
+\item 证明：$\mathbb K_n$ 上的变换
+\[
+\varphi(\alpha)=A\alpha+\beta
+\]
+是线性变换的充分必要条件是 $\beta=0$。这里 $A$ 是一个 $n$ 阶矩阵，$\beta$ 是固定的 $n$ 维列向量，$\alpha$ 是 $\mathbb K_n$ 中任一向量。
+
+\item 设线性空间 $V=V_1\oplus V_2$，并且 $\varphi_1$ 及 $\varphi_2$ 分别是 $V_1,V_2$ 到 $U$ 的线性映射，证明：存在唯一的从 $V$ 到 $U$ 的线性映射 $\varphi$，当 $\varphi$ 限制在 $V_i$ 上时等于 $\varphi_i$（$i=1,2$）。
+
+\item 设 $V$ 是由几乎处处为零的无穷实数数列（即 $(a_0,a_1,a_2,\dots,a_n,\dots)$，其中只有有限多个 $a_i$ 不为零）组成的实向量空间，$\mathbb R[x]$ 是所有实系数多项式组成的实向量空间。定义 $\varphi$ 如下：
+\[
+\varphi(a_0,a_1,a_2,\dots,a_n,\dots)=a_0+a_1x+a_2x^2+\cdots+a_nx^n,
+\]
+其中 $n$ 可取为使 $a_s=0$（$s>n$）的任一非负整数。因此全零数列映为零多项式。求证：$\varphi$ 是线性同构。
+\end{enumerate}

@@ -1,0 +1,116 @@
+\section{伴随}\label{sec:green:9.3}
+\SourcePage{403-09-03}{387}
+在这一节里我们将考察内积空间中的线性变换，内积空间中的线性变换常常被称为线性算子。
+
+现设 $V$ 是 $n$ 维内积空间（不妨设之为酉空间），取 $V$ 的一组标准正交基 $\{e_1,e_2,\cdots,e_n\}$。假设 $\varphi$ 是 $V$ 上的线性变换，且它在这组基下的表示矩阵是
+\[
+ A=\begin{pmatrix}
+ a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\
+ \vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}
+ \end{pmatrix}.
+\]
+又设 $\alpha=a_1e_1+a_2e_2+\cdots+a_ne_n$，$\beta=b_1e_1+b_2e_2+\cdots+b_ne_n$。记 $x=(a_1,a_2,\cdots,a_n)'$，$y=(b_1,b_2,\cdots,b_n)'$ 分别是 $\alpha,\beta$ 的坐标向量，则
+\begin{equation}\label{eq:9.3.1}
+ (\varphi(\alpha),\beta)=(Ax)'\overline y=x'A'\overline y=x'\overline{(\overline A'y)}.
+\end{equation}
+\SourcePage{404}{388}
+记矩阵 $\overline A'$ 在 $V$ 上定义的线性变换为 $\psi$，即对任意的 $\beta=b_1e_1+b_2e_2+\cdots+b_ne_n$，定义 $\psi(\beta)=c_1e_1+c_2e_2+\cdots+c_ne_n$，其中
+\[
+ c_i=\overline a_{1i}b_1+\overline a_{2i}b_2+\cdots+\overline a_{ni}b_n\quad(i=1,2,\cdots,n),
+\]
+即 $\psi(\beta)$ 的坐标向量
+\[
+ \begin{pmatrix}c_1\\c_2\\\vdots\\c_n\end{pmatrix}
+ =\overline A'y=
+ \begin{pmatrix}
+ \overline a_{11}&\overline a_{21}&\cdots&\overline a_{n1}\\
+ \overline a_{12}&\overline a_{22}&\cdots&\overline a_{n2}\\
+ \vdots&\vdots&&\vdots\\
+ \overline a_{1n}&\overline a_{2n}&\cdots&\overline a_{nn}
+ \end{pmatrix}\begin{pmatrix}b_1\\b_2\\\vdots\\b_n\end{pmatrix}.
+\]
+于是 \eqref{eq:9.3.1} 式表明
+\[
+ (\varphi(\alpha),\beta)=(\alpha,\psi(\beta))
+\]
+对一切 $\alpha,\beta\in V$ 成立。
+
+读者很容易验证上述结论对欧氏空间也成立。
+
+\BookEntry{定义 9.3.1}{def:9.3.1} 设 $\varphi$ 是内积空间 $V$ 上的线性算子，若存在 $V$ 上的线性算子 $\varphi^*$，使等式
+\[
+ (\varphi(\alpha),\beta)=(\alpha,\varphi^*(\beta))
+\]
+对一切 $\alpha,\beta\in V$ 成立，则称 $\varphi^*$ 是 $\varphi$ 的伴随算子，简称为 $\varphi$ 的伴随。
+
+\BookEntry{定理 9.3.1}{thm:9.3.1} 设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的线性变换，则存在 $V$ 上惟一的线性变换 $\varphi^*$，使对一切 $\alpha,\beta\in V$，成立
+\begin{equation}\label{eq:9.3.2}
+ (\varphi(\alpha),\beta)=(\alpha,\varphi^*(\beta)).
+\end{equation}
+\BookProof 只需证明惟一性。若 $\varphi^\sharp$ 是 $V$ 上的线性变换且
+\[
+ (\varphi(\alpha),\beta)=(\alpha,\varphi^\sharp(\beta))
+\]
+对一切 $\alpha,\beta\in V$ 成立，则 $(\alpha,\varphi^\sharp(\beta))=(\alpha,\varphi^*(\beta))$ 对一切 $\alpha\in V$ 成立，即 $(\alpha,\varphi^\sharp(\beta)-\varphi^*(\beta))=0$ 对一切 $\alpha\in V$ 成立，特别，对 $\alpha=\varphi^\sharp(\beta)-\varphi^*(\beta)$ 也成立。由内积定义即知 $\varphi^\sharp(\beta)-\varphi^*(\beta)=\symbf{0}$，即 $\varphi^\sharp(\beta)=\varphi^*(\beta)$。而 $\beta$ 是任意的，故有 $\varphi^\sharp=\varphi^*$。\qedbook
+
+定理 9.3.1 表明，对有限维内积空间 $V$ 上的任一线性算子，它的伴随必存在且惟一。从本节开始的分析我们还知道，线性算子和它的伴随在同一组标准正交基下的表示矩阵有下面的关系。
+
+\SourcePage{405}{389}
+\BookEntry{定理 9.3.2}{thm:9.3.2} 设 $V$ 是 $n$ 维内积空间，$\{e_1,e_2,\cdots,e_n\}$ 是 $V$ 的一组标准正交基。若 $V$ 上的线性算子 $\varphi$ 在这组基下的表示矩阵为 $A$，则当 $V$ 是酉空间时，$\varphi^*$ 在同一组基下的表示矩阵为 $\overline A'$，即 $A$ 的共轭转置；当 $V$ 是欧氏空间时，$\varphi^*$ 的表示矩阵为 $A'$，即 $A$ 的转置。
+
+\BookProof 由伴随的惟一性知道本节一开始由 $\overline A'$ 定义的线性变换 $\psi$ 就是 $\varphi$ 的伴随，而 $\psi$ 的表示矩阵就是 $\overline A'$。\qedbook
+
+伴随算子有下列性质。
+
+\BookEntry{定理 9.3.3}{thm:9.3.3} 设 $V$ 是有限维内积空间，若 $\varphi$ 及 $\psi$ 是 $V$ 上的线性变换，$c$ 为常数，则
+
+(1) $(\varphi+\psi)^*=\varphi^*+\psi^*$；
+
+(2) $(c\varphi)^*=\overline c\varphi^*$；
+
+(3) $(\varphi\psi)^*=\psi^*\varphi^*$；
+
+(4) $(\varphi^*)^*=\varphi$。
+
+\BookProof 由矩阵和线性变换的一一对应关系及矩阵共轭转置的性质即得。\qedbook
+
+关于伴随的不变子空间和特征值有下面的结果。
+
+\BookEntry{命题 9.3.1}{prop:9.3.1} 设 $V$ 是 $n$ 维内积空间，$\varphi$ 是 $V$ 上的线性算子。
+
+(1) 若 $U$ 是 $\varphi$ 的不变子空间，则 $U^\perp$ 是 $\varphi^*$ 的不变子空间；
+
+(2) 若 $\varphi$ 的全体特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_n$，则 $\varphi^*$ 的全体特征值为 $\overline\lambda_1,\overline\lambda_2,\cdots,\overline\lambda_n$。
+
+\BookProof (1) 任取 $\alpha\in U,\beta\in U^\perp$，因为
+\[
+ (\alpha,\varphi^*(\beta))=(\varphi(\alpha),\beta)=0,
+\]
+所以 $U^\perp$ 是 $\varphi^*$ 的不变子空间。
+
+(2) 取 $V$ 的一组标准正交基，设 $\varphi$ 在这组基下的表示矩阵为 $A$，则无论 $V$ 是酉空间还是欧氏空间，$\varphi^*$ 的表示矩阵总可写为 $\overline A'$。由假设
+\[
+ |\lambda I_n-A|=(\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n),
+\]
+则容易验证
+\[
+ |\lambda I_n-\overline A'|=(\lambda-\overline\lambda_1)(\lambda-\overline\lambda_2)\cdots(\lambda-\overline\lambda_n),
+\]
+故结论成立。\qedbook
+
+\SourcePage{406}{390}
+\ExerciseHeading{9.3}
+\begin{enumerate}
+\item 设 $V$ 是二维复行向量空间（取标准内积），取标准单位行向量 $e_1=(1,0)$、$e_2=(0,1)$ 为基。设 $V$ 上的线性算子 $\varphi$ 满足：
+\[
+ \varphi(e_1)=(1,-2),\quad\varphi(e_2)=(\mathrm i,-1),
+\]
+求 $\varphi$ 及 $\varphi^*$ 在这组基下的表示矩阵。又若 $x=(x_1,x_2)$，求 $\varphi^*(x)$。
+\item 设 $V$ 是有限维内积空间，$\varphi$ 是 $V$ 上的线性算子，求证：$\operatorname{Im}\varphi^*=(\operatorname{Ker}\varphi)^\perp$。
+\item 设 $\varphi$ 是有限维内积空间 $V$ 上的线性算子，若 $\varphi$ 是线性自同构，求证：$\varphi^*$ 也是线性自同构且 $(\varphi^*)^{-1}=(\varphi^{-1})^*$。
+\item 设 $\alpha,\beta$ 是 $n$ 维酉空间 $V$ 中的两个向量，$V$ 上的变换 $\varphi$ 定义为 $\varphi(x)=(x,\alpha)\beta$，求证：$\varphi$ 是 $V$ 上的线性变换，并求 $\varphi^*$。若 $\alpha,\beta$ 是两个正交单位向量，将它们扩展为 $V$ 的一组标准正交基 $\{e_1=\alpha,e_2=\beta,e_3,\cdots,e_n\}$，求 $\varphi$ 和 $\varphi^*$ 在这组基下的表示矩阵。
+\item 设 $V$ 是由 $n$ 阶实矩阵全体构成的欧氏空间（取 Frobenius 内积），$T$ 是一个 $n$ 阶实矩阵，定义 $V$ 上的线性变换 $\varphi(A)=TA$，求 $\varphi$ 的伴随。
+\item 设向量 $x$ 既是线性算子 $\varphi$ 的属于特征值 $\lambda_1$ 的特征向量，又是 $\varphi^*$ 的属于特征值 $\lambda_2$ 的特征向量，证明：$\lambda_1=\overline\lambda_2$。
+\item 设 $\varphi$ 是酉空间 $V$ 上的线性算子，$\varphi$ 的极小多项式为 $g(x)$，证明：$\varphi^*$ 的极小多项式为 $\overline g(x)$，这里 $\overline g(x)$ 的系数等于 $g(x)$ 系数的共轭。
+\item 设 $\varphi$ 是有限维内积空间 $V$ 上的线性算子，$U$ 是 $V$ 的子空间。若 $U$ 既是 $\varphi$ 的不变子空间，又是 $\varphi^*$ 的不变子空间，求证：$(\varphi|_U)^*=\varphi^*|_U$。
+\end{enumerate}

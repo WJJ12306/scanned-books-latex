@@ -1,0 +1,94 @@
+%% 来源：PDF 261 / 原印 251（自 §5.5 起）
+\section{多项式函数与根}
+判别多项式有无重根的最常用方法是判别该多项式及其形式导数是否有公因式。下面是应用该方法的几个例子。
+
+\BookEntry{例 5.22}{ex:white-5-22}
+证明：数域 \(\mathbb F\) 上任意一个不可约多项式在复数域 \(\mathbb C\) 中无重根。
+
+\textbf{证明}\enspace 设 \(f(x)\) 是 \(\mathbb F\) 上的不可约多项式，因为 \(f(x)\) 不可能是 \(f'(x)\) 的因式，故 \((f(x),f'(x))=1\)，从而 \(f(x)\) 在 \(\mathbb C\) 中无重根。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.23}{ex:white-5-23}
+求证：\(a\) 是多项式 \(f(x)\) 的 \(k\) 重根的充要条件是：
+\[
+f(a)=f'(a)=\cdots=f^{(k-1)}(a)=0,\quad f^{(k)}(a)\ne0.
+\]
+
+%% 来源：PDF 262 / 原印 252
+\WhiteErrataSource{262}%
+\textbf{证明}\enspace 若 \(a\) 是 \(f(x)\) 的 \(k\) 重根，可设 \(f(x)=(x-a)^k g(x)\)，\(g(x)\) 不含因式 \(x-a\)。通过对 \(f(x)\) 求导可发现，\(x-a\) 可整除 \(f^{(j)}(x)\)（\(1\le j\le k-1\)）。因此
+\[
+f(a)=f'(a)=\cdots=f^{(k-1)}(a)=0.
+\]
+而 \(f^{(k)}(a)=k!g(a)\ne0\)，故必要性得证。
+
+反之，若 \(a\) 是 \(f(x)\) 的 \(m\) 重根，若 \(m>k\)，则由必要性的证明可知，将有 \(f^{(k)}(a)=0\)，这与已知矛盾。同样，若 \(m<k\)，则由必要性的证明可知，将有 \(f^{(m)}(a)\ne0\)，这也与已知矛盾，于是只能 \(m=k\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.24}{ex:white-5-24}
+设 \(\deg f(x)=n\ge1\)，若 \(f'(x)\mid f(x)\)，证明：\(f(x)\) 有 \(n\) 重根。
+
+\textbf{证法 1}\enspace 设 \(f(x)=\dfrac1n(x-a)f'(x)\)，现证明 \(a\) 是 \(f(x)\) 的 \(n\) 重根。假设 \(a\) 是 \(f(x)\) 的 \(k\) 重根，\(f(x)=(x-a)^kg(x)\)，\(k<n\) 且 \(g(x)\) 不含因式 \(x-a\)，则
+\[
+f'(x)=k(x-a)^{k-1}g(x)+(x-a)^kg'(x)=n(x-a)^{k-1}g(x).
+\]
+于是 \(g(x)\mid(x-a)g'(x)\)，而 \(g(x)\) 与 \(x-a\) 互素，故将有 \(g(x)\mid g'(x)\)。引出矛盾。
+
+\textbf{证法 2}\enspace 设 \(f(x)=\dfrac1n(x-a)f'(x)\)，则
+\[
+\frac{f(x)}{(f(x),f'(x))}=b(x-a),\quad b\ne0.
+\]
+由 \S\S\ 5.1.4 定理 5 可知，\(x-a\) 是 \(f(x)\) 仅有的不可约因式，因此 \(f(x)=b(x-a)^n\)。\(\mdlgwhtsquare\)
+
+一个一元 \(n\) 次多项式在所在的数域内最多只有 \(n\) 个根，利用这个命题可以证明一些有趣的结论，下面是 3 个例子。
+
+\BookEntry{例 5.25}{ex:white-5-25}
+设 \(f(x)\) 是数域 \(\mathbb F\) 上的多项式，若对 \(\mathbb F\) 中某个非零常数 \(a\)，有 \(f(x+a)=f(x)\)，求证：\(f(x)\) 必是常数多项式。
+
+\textbf{证明}\enspace 假设 \(f(x)\) 不是常数多项式，则 \(f(x)-f(a)\) 也不是常数多项式，但由 \(f(x+a)=f(x)\) 可知，\(ka\)（\(k\in\mathbb Z\)）是 \(f(x)-f(a)\) 的无穷多个根，矛盾。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.26}{ex:white-5-26}
+设 \(f(x)\) 是非常数多项式且 \(f(x)\) 可以整除 \(f(x^m)\)（\(m>1\)），求证：\(f(x)\) 的根只能是 0 或 1 的某个方根。
+
+\textbf{证明}\enspace 将 \(f(x)\) 看成是复数域上的多项式，则 \(f(x^m)=f(x)g(x)\)。假设 \(c\) 是 \(f(x)\) 的一个复根，即 \(f(c)=0\)，则 \(f(c^m)=0\)，即 \(c^m\) 也是 \(f(x)\) 的根。由此可知 \(c^{m^2},c^{m^3},\cdots\) 也都是 \(f(x)\) 的根。由于 \(f(x)\) 只有有限个不同的复根，故存在不同的正整数 \(k,t\)，使得 \(c^{m^k}=c^{m^t}\)。因此若 \(c\ne0\)，则必存在某个正整数 \(n\)，使得 \(c^n=1\)。\(\mdlgwhtsquare\)
+
+%% 来源：PDF 263 / 原印 253
+\BookEntry{例 5.27}{ex:white-5-27}
+求证：\(f(x)=\sin x\) 在实数域内不能表示为 \(x\) 的多项式。
+
+\textbf{证明}\enspace 注意到 \(f(x)=\sin x\) 在实数域内有无穷多个根，而任一非零多项式只能有有限个根，因此 \(f(x)=\sin x\) 在实数域内不能表示为 \(x\) 的多项式。\(\mdlgwhtsquare\)
+
+利用余数定理可以实现求根与判断整除性之间的相互转换，它常常使问题的解决变得简单。下面是 3 个典型的例子。
+
+\BookEntry{例 5.28}{ex:white-5-28}
+设 \(n\) 是奇数，求证：\((x+y)(y+z)(x+z)\) 可整除 \((x+y+z)^n-x^n-y^n-z^n\)。
+
+\textbf{证明}\enspace 将多项式 \((x+y+z)^n-x^n-y^n-z^n\) 看成是未定元 \(x\) 的多项式。当 \(x=-y\) 时，\((x+y+z)^n-x^n-y^n-z^n=0\)，因此 \(x+y\) 是 \((x+y+z)^n-x^n-y^n-z^n\) 的因式。同理 \(x+z,\ y+z\) 也是因式。又这 3 个因式互素，故 \((x+y)(y+z)(x+z)\) 可整除 \((x+y+z)^n-x^n-y^n-z^n\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.29}{ex:white-5-29}
+设 \(f(x)\) 是一个 \(n\) 次多项式，若当 \(k=0,1,\cdots,n\) 时有 \(f(k)=\dfrac{k}{k+1}\)，求 \(f(n+1)\)。
+
+\textbf{解}\enspace 令 \(g(x)=(x+1)f(x)-x\)，则 \(0,1,\cdots,n\) 是 \(g(x)\) 的根，因此
+\[
+g(x)=cx(x-1)(x-2)\cdots(x-n),
+\]
+即
+\[
+(x+1)f(x)-x=cx(x-1)(x-2)\cdots(x-n),
+\]
+其中 \(c\) 是一个常数。令 \(x=-1\)，可求出 \(c=\dfrac{(-1)^{n+1}}{(n+1)!}\)，从而
+\[
+f(x)=\frac1{x+1}\left(\frac{(-1)^{n+1}x(x-1)\cdots(x-n)}{(n+1)!}+x\right),
+\]
+故
+\[
+f(n+1)=\frac1{n+2}\bigl((-1)^{n+1}+n+1\bigr).
+\]
+当 \(n\) 是奇数时，\(f(n+1)=1\)；当 \(n\) 是偶数时，\(f(n+1)=\dfrac n{n+2}\)。\(\mdlgwhtsquare\)
+
+\BookEntry{例 5.30}{ex:white-5-30}
+设 \((x^4+x^3+x^2+x+1)\mid(x^3 f_1(x^5)+x^2 f_2(x^5)+xf_3(x^5)+f_4(x^5))\)，这里 \(f_i(x)\)（\(1\le i\le4\)）都是实系数多项式，求证：\(f_i(1)=0\)（\(1\le i\le4\)）。
+
+\textbf{证明}\enspace 设 \(\varepsilon_i\)（\(1\le i\le4\)）是 1 的五次虚根，由条件可得
+\[
+\varepsilon_i^3 f_1(1)+\varepsilon_i^2 f_2(1)+\varepsilon_i f_3(1)+f_4(1)=0\quad(1\le i\le4).
+\]
+这是一个由 4 个未知数、4 个方程式组成的线性方程组（将 \(f_i(1)\) 看成是未知数），其系数行列式是一个 Vandermonde 行列式，显然其值不等于零。因此 \(f_i(1)=0\)。\(\mdlgwhtsquare\)

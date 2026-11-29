@@ -1,0 +1,119 @@
+\section{不变因子}\label{sec:green:7.3}
+\SourcePage{323}{307}
+在上一节中我们证明了任一 $\lambda$-矩阵均相抵于一对角 $\lambda$-矩阵。因此，如果两个 $n$ 阶 $\lambda$-矩阵的法式相同，则它们必相抵。现在要问反过来的问题，即如果两个 $\lambda$-矩阵的法式不相同，是否它们必不相抵？假如我们能证明这一点，那么我们就找到了 $\lambda$-矩阵相抵关系的全系不变量，即 $r$ 个首一多项式序列：
+\begin{equation}\label{eq:7.3.1}
+ d_1(\lambda),d_2(\lambda),\cdots,d_r(\lambda)
+\end{equation}
+适合 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,\cdots,r-1$）。为了证明这一点，我们只要证明 \eqref{eq:7.3.1} 式中的多项式在相抵关系下具有不变性就可以了。为此，我们需引进行列式因子的概念。
+
+\BookEntry{定义 7.3.1}{def:7.3.1} 设 $A(\lambda)$ 是 $n$ 阶 $\lambda$-矩阵，$k$ 是小于等于 $n$ 的正整数。如果 $A(\lambda)$ 有一个 $k$ 阶子式不为零，则定义 $A(\lambda)$ 的 $k$ 阶行列式因子 $D_k(\lambda)$ 为 $A(\lambda)$ 的所有 $k$ 阶子式的最大公因式（首一多项式）。如果 $A(\lambda)$ 的所有 $k$ 阶子式都等于零，则定义 $A(\lambda)$ 的 $k$ 阶行列式因子 $D_k(\lambda)$ 为零。
+
+\BookEntry{例 7.3.1}{ex:7.3.1} 求下列矩阵的行列式因子：
+\[
+ A(\lambda)=\begin{pmatrix}
+ d_1(\lambda)&&&&&\\&\ddots&&&&\\&&d_r(\lambda)&&&\\&&&0&&\\&&&&\ddots&\\&&&&&0
+ \end{pmatrix},
+\]
+其中 $d_i(\lambda)$ 为非零首一多项式且 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,2,\cdots,r-1$）。
+
+\BookSolution $A(\lambda)$ 的非零行列式因子为
+\[
+ D_1(\lambda)=d_1(\lambda),\quad D_2(\lambda)=d_1(\lambda)d_2(\lambda),\quad
+ \cdots,\quad D_r(\lambda)=d_1(\lambda)d_2(\lambda)\cdots d_r(\lambda).
+\]
+
+\BookEntry{引理 7.3.1}{lem:7.3.1} 设 $D_1(\lambda),D_2(\lambda),\cdots,D_r(\lambda)$ 是 $A(\lambda)$ 的非零行列式因子，则
+\[
+ D_i(\lambda)\mid D_{i+1}(\lambda),\quad i=1,2,\cdots,r-1.
+\]
+
+\BookProof 设 $A_{i+1}$ 是 $A(\lambda)$ 的任一 $i+1$ 阶子式，即在 $A(\lambda)$ 中任意取出 $i+1$ 行及 $i+1$ 列组成的行列式。将这个行列式按某一行展开，则它的每一个展开项都是\SourcePage{324}{308}一个多项式与一个 $i$ 阶子式的乘积。由于 $D_i(\lambda)$ 是所有 $i$ 阶子式的公因子，因此 $D_i(\lambda)\mid A_{i+1}$。而 $D_{i+1}(\lambda)$ 是所有 $i+1$ 阶子式的最大公因子，因此 $D_i(\lambda)\mid D_{i+1}(\lambda)$ 对一切 $i=1,2,\cdots,r-1$ 成立。\qedbook
+
+\BookEntry{定义 7.3.2}{def:7.3.2} 设 $D_1(\lambda),D_2(\lambda),\cdots,D_r(\lambda)$ 是 $\lambda$-矩阵 $A(\lambda)$ 的非零行列式因子，则 $g_1(\lambda)=D_1(\lambda)$，$g_2(\lambda)=D_2(\lambda)/D_1(\lambda)$，$\cdots$，$g_r(\lambda)=D_r(\lambda)/D_{r-1}(\lambda)$ 称为 $A(\lambda)$ 的不变因子。
+
+例 7.3.1 中矩阵的不变因子为
+\[
+ d_1(\lambda),d_2(\lambda),\cdots,d_r(\lambda).
+\]
+
+\BookEntry{定理 7.3.1}{thm:7.3.1} 相抵的 $\lambda$-矩阵有相同的行列式因子，从而有相同的不变因子。
+
+\BookProof 我们只需证明行列式因子在三类初等变换下不改变就可以了。对第一类初等变换，交换 $\lambda$-矩阵 $A(\lambda)$ 的任意两行（列），显然 $A(\lambda)$ 的 $i$ 阶子式最多改变一个符号，因此行列式因子不改变。
+
+对第二类初等变换，$A(\lambda)$ 的 $i$ 阶子式与变换后矩阵的 $i$ 阶子式最多差一个非零常数，因此行列式因子也不改变。
+
+对第三类初等变换，记变换后的矩阵为 $B(\lambda)$，则 $B(\lambda)$ 与 $A(\lambda)$ 的 $i$ 阶子式可能出现以下 3 种情形：子式完全相同；$B(\lambda)$ 子式中的某一行（列）等于 $A(\lambda)$ 中相应子式的同一行（列）加上该子式中某一行（列）与某个多项式之积；$B(\lambda)$ 子式中的某一行（列）等于 $A(\lambda)$ 中相应子式的同一行（列）加上不在该子式中的某一行（列）与某个多项式之积。在前面两种情形，行列式的值不改变，因此不影响行列式因子。现在来讨论第三种情形。设 $B_i$ 为 $B(\lambda)$ 的 $i$ 阶子式，相应的 $A(\lambda)$ 的 $i$ 阶子式记为 $A_i$，则由行列式的性质得
+\begin{equation}\label{eq:7.3.2}
+ B_i=A_i+f(\lambda)\widetilde A_i,
+\end{equation}
+其中 $\widetilde A_i$ 由 $A(\lambda)$ 中的 $i$ 行与 $i$ 列组成，因此它与 $A(\lambda)$ 的某个 $i$ 阶子式最多差一个符号。$f(\lambda)$ 是乘以某一行（列）的那个多项式，于是 $A(\lambda)$ 的行列式因子 $D_i(\lambda)\mid A_i$，$D_i(\lambda)\mid\widetilde A_i$，故 $D_i(\lambda)\mid B_i$。这说明，$D_i(\lambda)$ 可整除 $B(\lambda)$ 的所有 $i$ 阶子式，因此 $D_i(\lambda)$ 可整除 $B(\lambda)$ 的 $i$ 阶行列式因子 $\widetilde D_i(\lambda)$。但 $B(\lambda)$ 也可用第三类初等变换变成 $A(\lambda)$，于是 $\widetilde D_i(\lambda)\mid D_i(\lambda)$。若所有 $i$ 阶子式在一个矩阵中为零，则由可逆的初等变换可知在另一个矩阵中也全为零。其余情形两个行列式因子非零且首一，故在两种情形下均有 $D_i(\lambda)=\widetilde D_i(\lambda)$。\qedbook
+
+\BookEntry{推论 7.3.1}{cor:7.3.1} 设 $n$ 阶 $\lambda$-矩阵 $A(\lambda)$ 的法式为
+\[
+ A=\operatorname{diag}\{d_1(\lambda),d_2(\lambda),\cdots,d_r(\lambda);0,\cdots,0\},
+\]
+\SourcePage{325}{309}
+其中 $d_i(\lambda)$ 是非零首一多项式且 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$i=1,2,\cdots,r-1$），则 $A(\lambda)$ 的不变因子为 $d_1(\lambda),d_2(\lambda),\cdots,d_r(\lambda)$。特别，法式和不变因子之间相互惟一确定。
+
+\BookProof 由定理 7.3.1，$A(\lambda)$ 与 $A$ 有相同的不变因子。再由例 7.3.1，$A$ 的不变因子为 $d_1(\lambda),d_2(\lambda),\cdots,d_r(\lambda)$，从而它们也是 $A(\lambda)$ 的不变因子。\qedbook
+
+\BookEntry{推论 7.3.2}{cor:7.3.2} 设 $A(\lambda),B(\lambda)$ 为 $n$ 阶 $\lambda$-矩阵，则 $A(\lambda)$ 与 $B(\lambda)$ 相抵当且仅当它们有相同的法式。
+
+\BookProof 若 $A(\lambda)$ 与 $B(\lambda)$ 有相同的法式，显然它们相抵。若 $A(\lambda)$ 与 $B(\lambda)$ 相抵，由定理 7.3.1 知 $A(\lambda)$ 与 $B(\lambda)$ 有相同的不变因子，从而有相同的法式。\qedbook
+
+\BookEntry{推论 7.3.3}{cor:7.3.3} $n$ 阶 $\lambda$-矩阵 $A(\lambda)$ 的法式与初等变换的选取无关。
+
+\BookProof 设 $A_1,A_2$ 是 $A(\lambda)$ 通过不同的初等变换得到的两个法式，则 $A_1$ 与 $A_2$ 相抵，由推论 7.3.2 可得 $A_1=A_2$。\qedbook
+
+\BookEntry{定理 7.3.2}{thm:7.3.2} 数域 $\mathbb K$ 上 $n$ 阶矩阵 $A$ 与 $B$ 相似的充分必要条件是它们的特征矩阵 $\lambda I-A$ 与 $\lambda I-B$ 具有相同的行列式因子或不变因子。
+
+\BookProof 显然不变因子与行列式因子之间相互惟一确定。再由定理 7.1.2、推论 7.3.1 及推论 7.3.2 即得结论。\qedbook
+
+以后特征矩阵 $\lambda I-A$ 的行列式因子和不变因子均简称为 $A$ 的行列式因子和不变因子。
+
+\BookEntry{推论 7.3.4}{cor:7.3.4} 设 $\mathbb F\subseteq\mathbb K$ 是两个数域，$A,B$ 是 $\mathbb F$ 上的两个矩阵，则 $A$ 与 $B$ 在 $\mathbb F$ 上相似的充分必要条件是它们在 $\mathbb K$ 上相似。
+
+\BookProof 若 $A$ 与 $B$ 在 $\mathbb F$ 上相似，由于 $\mathbb F\subseteq\mathbb K$，它们当然在 $\mathbb K$ 上也相似。反之，若 $A$ 与 $B$ 在 $\mathbb K$ 上相似，则 $\lambda I-A$ 与 $\lambda I-B$ 在 $\mathbb K$ 上有相同的不变因子，也就是说它们有相同的法式。由推论 7.3.3 可知，求法式与初等变换的选取无关。注意到 $\lambda I-A$ 与 $\lambda I-B$ 是数域 $\mathbb F$ 上的 $\lambda$-矩阵，故可用 $\mathbb F$ 上 $\lambda$-矩阵的初等变换就能将它们变成法式，其中只涉及 $\mathbb F$ 中数的加、减、乘、除运算以及 $\mathbb F$ 上的多项式的加、减、乘、数乘运算，最后得到法式中的不变因子 $d_i(\lambda)$ 仍是 $\mathbb F$ 上的多项式。这就是说存在在 $\mathbb F$ 上的可逆 $\lambda$-矩阵 $P(\lambda),Q(\lambda),M(\lambda),N(\lambda)$，使
+\begin{multline*}
+ P(\lambda)(\lambda I-A)Q(\lambda)=M(\lambda)(\lambda I-B)N(\lambda)\\
+ =\operatorname{diag}\{d_1(\lambda),\cdots,d_n(\lambda)\},
+\end{multline*}
+\SourcePage{326}{310}
+从而
+\[
+ M(\lambda)^{-1}P(\lambda)(\lambda I-A)Q(\lambda)N(\lambda)^{-1}=\lambda I-B,
+\]
+即 $\lambda I-A$ 与 $\lambda I-B$ 在 $\mathbb F$ 上相抵，由定理 7.1.2 可得 $A$ 与 $B$ 在 $\mathbb F$ 上相似。\qedbook
+
+推论 7.3.4 告诉我们：矩阵的相似关系在基域扩张下不变。事实上，推论 7.3.4 的证明过程也说明：矩阵的不变因子在基域扩张下也不变。
+
+\ExerciseHeading{7.3}
+\begin{enumerate}
+\item 求下列矩阵的行列式因子与不变因子：
+\[
+ (1)\ \begin{pmatrix}1&2&0\\0&2&0\\-2&-2&1\end{pmatrix};\quad
+ (2)\ \begin{pmatrix}4&5&-2\\-2&-2&1\\-1&-1&1\end{pmatrix};\quad
+ (3)\ \begin{pmatrix}3&1&-1\\2&2&-1\\2&2&0\end{pmatrix}.
+\]
+\item 判断下列矩阵是否相似：
+\begin{align*}
+ (1)&\quad\begin{pmatrix}1&1&0\\0&1&0\\0&0&-1\end{pmatrix},
+ \quad\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix};\\
+ (2)&\quad\begin{pmatrix}3&2&2\\2&3&2\\-4&-4&-3\end{pmatrix},
+ \quad\begin{pmatrix}0&1&1\\0&1&0\\-1&1&2\end{pmatrix};\\
+ (3)&\quad\begin{pmatrix}2&-1&2\\5&-3&3\\-1&0&-2\end{pmatrix},
+ \quad\begin{pmatrix}-3&1&1\\-3&0&2\\-2&1&0\end{pmatrix}.
+\end{align*}
+\item 求下列 $n$ 阶上三角阵的行列式因子和不变因子：
+\[
+ \begin{pmatrix}a&1&1&\cdots&1\\0&a&1&\cdots&1\\0&0&a&\cdots&1\\
+ \vdots&\vdots&\vdots&&\vdots\\0&0&0&\cdots&a\end{pmatrix}.
+\]
+\item 证明：任一 $n$ 阶方阵 $A$ 必与它的转置 $A'$ 相似。
+\item 设 $A$ 是 $n$ 阶方阵，证明以下三个结论等价：
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+\item $A=cI_n$，其中 $c$ 为常数；
+\item $A$ 的 $n-1$ 阶行列式因子是一个 $n-1$ 次多项式（约定 $D_0=1$）；
+\item $A$ 的不变因子组中无常数。
+\end{enumerate}
+\end{enumerate}

@@ -1,0 +1,422 @@
+% PDF 第 541 页，原印第 531 页，从 §9.7 节题起。
+\section{实对称矩阵的正交相似标准型}
+
+实对称矩阵的正交相似标准型是一个强有力的工具。设 \(\symbfit{A}\) 和 \(\symbfit{B}\) 正交相似，即存在正交矩阵 \(\symbfit{P}\)，使得 \(\symbfit{B}=\symbfit{P}'\symbfit{A}\symbfit{P}\)，由于 \(\symbfit{P}'=\symbfit{P}^{-1}\)，故 \(\symbfit{B}\) 和 \(\symbfit{A}\) 既合同又相似，因此利用正交相似标准型可以得到比一般的合同标准型更加深入的结果。下面分 4 个方面阐述相关的内容。
+
+% PDF 第 542 页，原印第 532 页。
+\ItemHeading{1. 实二次型值的估计以及实对称矩阵特征值的估计}
+
+\BookEntry{例 9.52}{ex:9.52}设 \(\symbfit{A}\) 是 \(n\) 阶实对称矩阵，其特征值为 \(\lambda_1\le\lambda_2\le\dots\le\lambda_n\)，求证：对任意的 \(n\) 维实列向量 \(\symbfit{\alpha}\)，均有
+\[
+ \lambda_1\symbfit{\alpha}'\symbfit{\alpha}\le\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\le\lambda_n\symbfit{\alpha}'\symbfit{\alpha},
+\]
+且前一个不等式等号成立的充要条件是 \(\symbfit{\alpha}\) 属于特征值 \(\lambda_1\) 的特征子空间，后一个不等式等号成立的充要条件是 \(\symbfit{\alpha}\) 属于特征值 \(\lambda_n\) 的特征子空间。
+
+证明\enspace 设 \(\symbfit{P}\) 为正交矩阵，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)。对任意的实列向量 \(\symbfit{\alpha}\)，设 \(\symbfit{\beta}=\symbfit{P}'\symbfit{\alpha}=(b_1,\allowbreak b_2,\allowbreak \dots,\allowbreak b_n)'\)，则
+\begin{align*}
+ \symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}&=\symbfit{\beta}'(\symbfit{P}'\symbfit{A}\symbfit{P})\symbfit{\beta}=\lambda_1b_1^2+\lambda_2b_2^2+\dots+\lambda_nb_n^2\\
+ &\le\lambda_nb_1^2+\lambda_nb_2^2+\dots+\lambda_nb_n^2
+ =\lambda_n\symbfit{\beta}'\symbfit{\beta}=\lambda_n(\symbfit{P}'\symbfit{\alpha})'(\symbfit{P}'\symbfit{\alpha})=\lambda_n\symbfit{\alpha}'\symbfit{\alpha},
+\end{align*}
+等号成立的充要条件是若 \(\lambda_i\ne\lambda_n\)，则 \(b_i=0\)，这也等价于 \(\symbfit{\alpha}\) 属于特征值 \(\lambda_n\) 的特征子空间。同理可证前一个不等式及其等号成立的充要条件。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 例 9.52 是\hyperref[ex:8.50]{例 8.50} 的推广，即利用实对称矩阵的正交相似标准型得到了实二次型取值的精确上下界。例 9.52 还可以推广到 Hermite 矩阵的情形，其证明只要将 \(\symbfit{\alpha}'\) 换成 \(\bar{\symbfit{\alpha}}'\) 即可。然而这种推广并不是平凡的，因为当我们处理一般的实矩阵时，不可避免地会遇到复特征值和复特征向量，此时若把实对称矩阵当作 Hermite 矩阵来处理，会使讨论变得更加简洁。这种技巧在第 8 章研究正定实对称矩阵时也用到过。
+
+\BookEntry{例 9.52（Hermite 矩阵版本）}{ex:9.52-hermite}设 \(\symbfit{A}\) 是 \(n\) 阶 Hermite 矩阵，其特征值为 \(\lambda_1\le\lambda_2\le\dots\le\lambda_n\)，求证：对任意的 \(n\) 维复列向量 \(\symbfit{\alpha}\)，均有
+\[
+ \lambda_1\bar{\symbfit{\alpha}}'\symbfit{\alpha}\le\bar{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha}\le\lambda_n\bar{\symbfit{\alpha}}'\symbfit{\alpha},
+\]
+且前一个不等式等号成立的充要条件是 \(\symbfit{\alpha}\) 属于特征值 \(\lambda_1\) 的特征子空间，后一个不等式等号成立的充要条件是 \(\symbfit{\alpha}\) 属于特征值 \(\lambda_n\) 的特征子空间。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+下面是应用\hyperref[ex:9.52]{例 9.52} 来估计矩阵特征值的几个典型例题。
+
+\BookEntry{例 9.53}{ex:9.53}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 是 \(n\) 阶实对称矩阵，其特征值分别为
+\[
+ \lambda_1\le\lambda_2\le\dots\le\lambda_n,\quad
+ \mu_1\le\mu_2\le\dots\le\mu_n.
+\]
+求证：\(\symbfit{A}+\symbfit{B}\) 的特征值全落在 \([\lambda_1+\mu_1,\allowbreak \lambda_n+\mu_n]\) 中。
+
+% PDF 第 543 页，原印第 533 页。
+证明\enspace 由\hyperref[ex:9.52]{例 9.52} 可知，对任意的 \(n\) 维实列向量 \(\symbfit{\alpha}\)，有 \(\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\le\lambda_n\symbfit{\alpha}'\symbfit{\alpha}\)，\(\symbfit{\alpha}'\symbfit{B}\symbfit{\alpha}\le\mu_n\symbfit{\alpha}'\symbfit{\alpha}\)。因为 \(\symbfit{A}+\symbfit{B}\) 仍是实对称矩阵，故其特征值全为实数。任取 \(\symbfit{A}+\symbfit{B}\) 的实特征值 \(\nu\) 及其特征向量 \(\symbfit{\beta}\)，则 \(\symbfit{\beta}'(\symbfit{A}+\symbfit{B})\symbfit{\beta}=\nu\symbfit{\beta}'\symbfit{\beta}\)。注意到
+\[
+ \symbfit{\beta}'(\symbfit{A}+\symbfit{B})\symbfit{\beta}=\symbfit{\beta}'\symbfit{A}\symbfit{\beta}+\symbfit{\beta}'\symbfit{B}\symbfit{\beta}
+ \le\lambda_n\symbfit{\beta}'\symbfit{\beta}+\mu_n\symbfit{\beta}'\symbfit{\beta}=(\lambda_n+\mu_n)\symbfit{\beta}'\symbfit{\beta},
+\]
+且 \(\symbfit{\beta}'\symbfit{\beta}>0\)，故 \(\nu\le\lambda_n+\mu_n\)。同理可证 \(\nu\ge\lambda_1+\mu_1\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.54}{ex:9.54}设 \(\lambda=a+b\mathrm{i}\) 是 \(n\) 阶实矩阵 \(\symbfit{A}\) 的特征值，实对称矩阵 \(\symbfit{A}+\symbfit{A}'\) 和 Hermite 矩阵 \(-\mathrm{i}(\symbfit{A}-\symbfit{A}')\) 的特征值分别为
+\[
+ \mu_1\le\mu_2\le\dots\le\mu_n,\quad
+ \nu_1\le\nu_2\le\dots\le\nu_n.
+\]
+求证：\(\mu_1\le2a\le\mu_n\)，\(\nu_1\le2b\le\nu_n\)。
+
+证明\enspace 设 \(\symbfit{\alpha}\) 是 \(\symbfit{A}\) 的属于特征值 \(\lambda=a+b\mathrm{i}\) 的特征向量，即有 \(\symbfit{A}\symbfit{\alpha}=\lambda\symbfit{\alpha}\)。将此式左乘 \(\bar{\symbfit{\alpha}}'\) 可得 \(\bar{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha}=\lambda\bar{\symbfit{\alpha}}'\symbfit{\alpha}\)；再将此式共轭转置可得 \(\bar{\symbfit{\alpha}}'\symbfit{A}'\symbfit{\alpha}=\bar\lambda\bar{\symbfit{\alpha}}'\symbfit{\alpha}\)；最后将上述两式相加以及相减再乘以 \(-\mathrm{i}\)，可分别得到
+\begin{align*}
+ \bar{\symbfit{\alpha}}'(\symbfit{A}+\symbfit{A}')\symbfit{\alpha}&=(\lambda+\bar\lambda)\bar{\symbfit{\alpha}}'\symbfit{\alpha}=2a\bar{\symbfit{\alpha}}'\symbfit{\alpha},\\
+ \bar{\symbfit{\alpha}}'\bigl(-\mathrm{i}(\symbfit{A}-\symbfit{A}')\bigr)\symbfit{\alpha}&=-\mathrm{i}(\lambda-\bar\lambda)\bar{\symbfit{\alpha}}'\symbfit{\alpha}=2b\bar{\symbfit{\alpha}}'\symbfit{\alpha}.
+\end{align*}
+注意到 \(\bar{\symbfit{\alpha}}'\symbfit{\alpha}>0\)，故由\hyperref[ex:9.52-hermite]{例 9.52}（Hermite 矩阵版本）即得结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.55}{ex:9.55}设 \(\symbfit{A}\) 是 \(n\) 阶实矩阵，\(\symbfit{A}'\symbfit{A}\) 的特征值为
+\[
+ \mu_1\le\mu_2\le\dots\le\mu_n.
+\]
+求证：若 \(\lambda\) 是 \(\symbfit{A}\) 的特征值，则
+\[
+ \sqrt{\mu_1}\le|\lambda|\le\sqrt{\mu_n}.
+\]
+证明\enspace 设 \(\symbfit{\alpha}\) 是 \(\symbfit{A}\) 的属于特征值 \(\lambda\) 的特征向量，即有 \(\symbfit{A}\symbfit{\alpha}=\lambda\symbfit{\alpha}\)，将此式共轭转置可得 \(\bar{\symbfit{\alpha}}'\symbfit{A}'=\bar\lambda\bar{\symbfit{\alpha}}'\)，再将上述两式乘在一起可得 \(\bar{\symbfit{\alpha}}'\symbfit{A}'\symbfit{A}\symbfit{\alpha}=|\lambda|^2\bar{\symbfit{\alpha}}'\symbfit{\alpha}\)，最后由\hyperref[ex:9.52-hermite]{例 9.52}（Hermite 矩阵版本）即得结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.56}{ex:9.56}设 \(\symbfit{A}_1,\allowbreak \dots,\allowbreak \symbfit{A}_k\) 是 \(n\) 阶实矩阵，\(\symbfit{A}_i'\symbfit{A}_i\) 的特征值为
+\[
+ \mu_{i1}\le\mu_{i2}\le\dots\le\mu_{in},\quad 1\le i\le k.
+\]
+求证：若 \(\lambda\) 是 \(\symbfit{A}_1\cdots \symbfit{A}_k\) 的特征值，则
+\[
+ \sqrt{\mu_{11}\cdots\mu_{k1}}\le|\lambda|\le\sqrt{\mu_{1n}\cdots\mu_{kn}}.
+\]
+
+% PDF 第 544 页，原印第 534 页。
+证明\enspace 设 \(\symbfit{\alpha}\) 是 \(\symbfit{A}_1\cdots \symbfit{A}_k\) 的属于特征值 \(\lambda\) 的特征向量，即有 \(\symbfit{A}_1\cdots \symbfit{A}_k\symbfit{\alpha}=\lambda\symbfit{\alpha}\)，将此式共轭转置可得 \(\bar{\symbfit{\alpha}}'\symbfit{A}_k'\cdots \symbfit{A}_1'=\bar\lambda\bar{\symbfit{\alpha}}'\)，再将上述两式乘在一起可得
+\[
+ \bar{\symbfit{\alpha}}'\symbfit{A}_k'\cdots \symbfit{A}_1'\symbfit{A}_1\cdots \symbfit{A}_k\symbfit{\alpha}=|\lambda|^2\bar{\symbfit{\alpha}}'\symbfit{\alpha},
+\]
+最后对 \(\symbfit{A}_i'\symbfit{A}_i\,(1\le i\le k)\) 应用\hyperref[ex:9.52-hermite]{例 9.52}（Hermite 矩阵版本）即得结论。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 读者可以自行写出\hyperref[ex:9.53]{例 9.53} 的 Hermite 矩阵版本，以及\hyperref[ex:9.54]{例 9.54}、\hyperref[ex:9.55]{例 9.55} 和例 9.56 的复矩阵版本，并证明它们。
+
+\BookEntry{例 9.57}{ex:9.57}设 \(n\) 阶复矩阵 \(\symbfit{M}\) 的全体特征值为 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\)，则 \(\symbfit{M}\) 的谱半径 \(\rho(\symbfit{M})\) 定义为 \(\rho(\symbfit{M})=\max_{1\le i\le n}|\lambda_i|\)。设 \(\symbfit{A},\allowbreak \symbfit{B},\allowbreak \symbfit{C}\) 为 \(n\) 阶实矩阵，使得 \(\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{C}\end{pmatrix}\) 为半正定实对称矩阵，证明：\(\rho(\symbfit{B})^2\le\rho(\symbfit{A})\rho(\symbfit{C})\)。
+
+证明\enspace 我们先来处理 \(\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{C}\end{pmatrix}\) 为正定实对称矩阵的情形。此时，\(\symbfit{A},\allowbreak \symbfit{C}\) 都是正定阵，设它们的全体特征值分别为
+\[
+ \lambda_1\le\lambda_2\le\dots\le\lambda_n,\quad
+ \nu_1\le\nu_2\le\dots\le\nu_n,
+\]
+则 \(\rho(\symbfit{A})=\lambda_n\)，\(\rho(\symbfit{C})=\nu_n\) 且 \(\symbfit{A}^{-1}\) 的全体特征值为 \(\lambda_n^{-1}\le\lambda_{n-1}^{-1}\le\dots\le\lambda_1^{-1}\)。考虑如下对称分块初等变换：
+\[
+ \begin{pmatrix}\symbfit{I}_n&\symbfit{O}\\-\symbfit{B}'\symbfit{A}^{-1}&\symbfit{I}_n\end{pmatrix}
+ \begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{C}\end{pmatrix}
+ \begin{pmatrix}\symbfit{I}_n&-\symbfit{A}^{-1}\symbfit{B}\\\symbfit{O}&\symbfit{I}_n\end{pmatrix}
+ =\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{C}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\end{pmatrix},
+\]
+由 \(\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{C}\end{pmatrix}\) 是正定阵可知，\(\symbfit{C}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\) 也是正定阵。任取 \(\symbfit{B}\) 的特征值 \(\mu\in\mathbb C\) 及其特征向量 \(\symbfit{\beta}\in\mathbb C^n\)，即有 \(\symbfit{B}\symbfit{\beta}=\mu\symbfit{\beta}\) 以及 \(\bar{\symbfit{\beta}}'\symbfit{B}'=\bar\mu\bar{\symbfit{\beta}}'\)。将 \(\symbfit{C}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\) 看成是正定 Hermite 矩阵，则有 \(\bar{\symbfit{\beta}}'(\symbfit{C}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B})\symbfit{\beta}>0\)，再由\hyperref[ex:9.52-hermite]{例 9.52}（Hermite 矩阵版本）可得
+\[
+ \nu_n\bar{\symbfit{\beta}}'\symbfit{\beta}\ge\bar{\symbfit{\beta}}'\symbfit{C}\symbfit{\beta}>\bar{\symbfit{\beta}}'\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\symbfit{\beta}
+ =|\mu|^2\bar{\symbfit{\beta}}'\symbfit{A}^{-1}\symbfit{\beta}\ge|\mu|^2\lambda_n^{-1}\bar{\symbfit{\beta}}'\symbfit{\beta}.
+\]
+注意到 \(\bar{\symbfit{\beta}}'\symbfit{\beta}>0\)，故 \(|\mu|^2<\lambda_n\nu_n\)，即 \(|\mu|^2<\rho(\symbfit{A})\rho(\symbfit{C})\)，于是 \(\rho(\symbfit{B})^2<\rho(\symbfit{A})\rho(\symbfit{C})\)。
+
+我们用摄动法来处理半正定的情形。对任意的正实数 \(t\)，\(\begin{pmatrix}\symbfit{A}+t\symbfit{I}_n&\symbfit{B}\\\symbfit{B}'&\symbfit{C}+t\symbfit{I}_n\end{pmatrix}\) 是正定阵，从而由正定情形的结论可知
+\[
+ \rho(\symbfit{B})^2<\rho(\symbfit{A}+t\symbfit{I}_n)\rho(\symbfit{C}+t\symbfit{I}_n)=(\rho(\symbfit{A})+t)(\rho(\symbfit{C})+t),
+\]
+令 \(t\to0+\) 即得 \(\rho(\symbfit{B})^2\le\rho(\symbfit{A})\rho(\symbfit{C})\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 545 页，原印第 535 页。
+\BookEntry{例 9.58}{ex:9.58}设 \(n\) 阶实对称矩阵 \(\symbfit{A}=(a_{ij})\) 为非负矩阵，即所有的元素 \(a_{ij}\ge0\)，且 \(\symbfit{A}\) 的全体特征值为 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\)，求证：存在某个特征值 \(\lambda_j=\rho(\symbfit{A})=\max_{1\le i\le n}|\lambda_i|\)，并可取到 \(\lambda_j\) 的某个特征向量 \(\symbfit{\beta}\) 为非负向量，即 \(\symbfit{\beta}\) 的所有元素都大于等于零。
+
+证明\enspace 任取一个特征值 \(\lambda_k\)，使得 \(|\lambda_k|=\max_{1\le i\le n}|\lambda_i|\)，并取 \(\lambda_k\) 的特征向量 \(\symbfit{\alpha}=(a_1,\allowbreak a_2,\allowbreak \dots,\allowbreak a_n)'\)，即有 \(\symbfit{A}\symbfit{\alpha}=\lambda_k\symbfit{\alpha}\)，于是 \(\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=\lambda_k\symbfit{\alpha}'\symbfit{\alpha}\)。以下不妨设 \(\lambda_1\le\lambda_2\le\dots\le\lambda_n\)，令 \(\symbfit{\beta}=(|a_1|,|a_2|,\allowbreak \dots,|a_n|)'\)，则 \(\symbfit{\beta}\) 是非负向量且 \(\symbfit{\beta}'\symbfit{\beta}=\sum_{i=1}^n a_i^2=\symbfit{\alpha}'\symbfit{\alpha}\)。注意到 \(a_{ij}\ge0\,(1\le i,\allowbreak j\le n)\)，故由\hyperref[ex:9.52]{例 9.52} 可得如下不等式：
+\begin{align*}
+ |\lambda_k|\symbfit{\alpha}'\symbfit{\alpha}
+ &=|\lambda_k\symbfit{\alpha}'\symbfit{\alpha}|=|\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}|
+ =\left|\sum_{i,j=1}^n a_{ij}a_ia_j\right|\\
+ &\le\sum_{i,j=1}^n a_{ij}|a_i||a_j|
+ =\symbfit{\beta}'\symbfit{A}\symbfit{\beta}\le\lambda_n\symbfit{\beta}'\symbfit{\beta}=\lambda_n\symbfit{\alpha}'\symbfit{\alpha},
+\end{align*}
+于是 \(\lambda_n\ge|\lambda_k|\ge0\)。再由假设可知 \(\lambda_n=|\lambda_k|=\max_{1\le i\le n}|\lambda_i|\)，因此上述不等式取等号。特别地，\(\symbfit{\beta}'\symbfit{A}\symbfit{\beta}=\lambda_n\symbfit{\beta}'\symbfit{\beta}\)，故由\hyperref[ex:9.52]{例 9.52} 中不等式取等号的充要条件可知，\(\symbfit{\beta}\) 就是属于特征值 \(\lambda_n\) 的非负特征向量。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\ItemHeading{2. 正定阵和半正定阵性质的研究}
+
+记号\enspace 设 \(\symbfit{A},\allowbreak \symbfit{B}\) 是实对称矩阵，我们用 \(\symbfit{A}>\symbfit{O}\) 表示 \(\symbfit{A}\) 是正定阵，\(\symbfit{A}\ge \symbfit{O}\) 表示 \(\symbfit{A}\) 是半正定阵。当 \(\symbfit{A}\) 和 \(\symbfit{B}\) 都是正定阵时，用 \(\symbfit{A}>\symbfit{B}\) 表示 \(\symbfit{A}-\symbfit{B}\) 是正定阵；当 \(\symbfit{A}\) 和 \(\symbfit{B}\) 都是半正定阵时，用 \(\symbfit{A}\ge \symbfit{B}\) 表示 \(\symbfit{A}-\symbfit{B}\) 是半正定阵。
+
+\BookEntry{例 9.59}{ex:9.59}求证：若 \(\symbfit{A}\) 是 \(n\) 阶正定实对称矩阵，则 \(\symbfit{A}+\symbfit{A}^{-1}\ge2\symbfit{I}_n\)。
+
+证法 1\enspace 设 \(\symbfit{P}\) 是正交矩阵，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，其中 \(\lambda_i>0\) 是 \(\symbfit{A}\) 的特征值，则
+\[
+ \symbfit{P}'\symbfit{A}^{-1}\symbfit{P}=\operatorname{diag}\{\lambda_1^{-1},\lambda_2^{-1},\dots,\lambda_n^{-1}\}.
+\]
+因为 \(\lambda_i+\lambda_i^{-1}\ge2\)，故 \(\symbfit{P}'\symbfit{A}\symbfit{P}+\symbfit{P}'\symbfit{A}^{-1}\symbfit{P}-2\symbfit{I}_n\) 是半正定阵，由此即得 \(\symbfit{A}+\symbfit{A}^{-1}\ge2\symbfit{I}_n\)。
+
+证法 2\enspace 注意到
+\[
+ \symbfit{A}+\symbfit{A}^{-1}-2\symbfit{I}_n=\begin{pmatrix}\symbfit{I}_n&\symbfit{I}_n\end{pmatrix}
+ \begin{pmatrix}\symbfit{A}&-\symbfit{I}_n\\-\symbfit{I}_n&\symbfit{A}^{-1}\end{pmatrix}
+ \begin{pmatrix}\symbfit{I}_n\\\symbfit{I}_n\end{pmatrix},
+\]
+故由\hyperref[ex:8.11]{例 8.11} 可知 \(\symbfit{A}+\symbfit{A}^{-1}\ge2\symbfit{I}_n\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+在第 8 章，我们用合同标准型给出了\hyperref[ex:8.27]{例 8.27} 和\hyperref[ex:8.28]{例 8.28} 的证明。在这里，我们也可以用正交相似标准型给出这两个例题的新证法。下面以\hyperref[ex:8.27]{例 8.27} 为例，\hyperref[ex:8.28]{例 8.28} 留给读者自己完成。
+
+% PDF 第 546 页，原印第 536 页。
+\BookEntry{例 8.27}{ex:8.27-again-9.7}设 \(\symbfit{A}\) 为 \(n\) 阶正定实对称矩阵，\(\symbfit{\alpha},\allowbreak \symbfit{\beta}\) 为 \(n\) 维实列向量，证明：\(\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}\ge2\symbfit{\alpha}'\symbfit{\beta}\)，且等号成立的充要条件是 \(\symbfit{A}\symbfit{\alpha}=\symbfit{\beta}\)。
+
+证法 3\enspace 设 \(\symbfit{P}\) 是正交矩阵，使得 \(\symbfit{A}=\symbfit{P}'\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\symbfit{P}\)，其中 \(\lambda_i>0\) 是 \(\symbfit{A}\) 的特征值，则
+\[
+ \symbfit{A}^{-1}=\symbfit{P}'\operatorname{diag}\{\lambda_1^{-1},\lambda_2^{-1},\dots,\lambda_n^{-1}\}\symbfit{P}.
+\]
+设 \(\symbfit{\Lambda}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，\(\symbfit{P}\symbfit{\alpha}=(a_1,\allowbreak a_2,\allowbreak \dots,\allowbreak a_n)'\)，\(\symbfit{P}\symbfit{\beta}=(b_1,\allowbreak b_2,\allowbreak \dots,\allowbreak b_n)'\)，则
+\begin{align*}
+ \symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\beta}'\symbfit{A}^{-1}\symbfit{\beta}
+ &=(\symbfit{P}\symbfit{\alpha})'\symbfit{\Lambda}(\symbfit{P}\symbfit{\alpha})+(\symbfit{P}\symbfit{\beta})'\symbfit{\Lambda}^{-1}(\symbfit{P}\symbfit{\beta})\\
+ &=(\lambda_1a_1^2+\lambda_1^{-1}b_1^2)+(\lambda_2a_2^2+\lambda_2^{-1}b_2^2)
+ +\dots+(\lambda_na_n^2+\lambda_n^{-1}b_n^2)\\
+ &\ge2a_1b_1+2a_2b_2+\dots+2a_nb_n=2(\symbfit{P}\symbfit{\alpha})'(\symbfit{P}\symbfit{\beta})=2\symbfit{\alpha}'\symbfit{\beta},
+\end{align*}
+等号成立当且仅当 \(\lambda_i a_i=b_i\,(1\le i\le n)\)，即 \(\symbfit{\Lambda}(\symbfit{P}\symbfit{\alpha})=(\symbfit{P}\symbfit{\beta})\)，也即 \((\symbfit{P}'\symbfit{\Lambda} \symbfit{P})\symbfit{\alpha}=\symbfit{\beta}\)，从而当且仅当 \(\symbfit{A}\symbfit{\alpha}=\symbfit{\beta}\) 成立。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.60}{ex:9.60}设 \(\symbfit{B}\) 是 \(n\) 阶半正定实对称矩阵，\(\mu_1,\allowbreak \mu_2,\allowbreak \dots,\allowbreak \mu_n\) 是 \(\symbfit{B}\) 的全体特征值，证明：对任意给定的正整数 \(k>1\)，存在一个只和 \(\mu_1,\allowbreak \mu_2,\allowbreak \dots,\allowbreak \mu_n\) 有关的实系数多项式 \(f(x)\)，满足：\(\symbfit{B}=f(\symbfit{B}^k)\)。
+
+证明\enspace 设 \(\symbfit{Q}\) 为正交矩阵，使得 \(\symbfit{Q}'\symbfit{B}\symbfit{Q}=\operatorname{diag}\{\mu_1,\allowbreak \mu_2,\allowbreak \dots,\allowbreak \mu_n\}\)，其中 \(\mu_i\ge0\)。设 \(\mu_{i_1},\allowbreak \mu_{i_2},\allowbreak \dots,\allowbreak \mu_{i_s}\) 是 \(\symbfit{B}\) 的全体不同特征值，\(\lambda_i=\mu_i^k\,(1\le i\le n)\)，则 \(\lambda_i\ge0\) 且 \(\lambda_{i_1},\allowbreak \lambda_{i_2},\allowbreak \dots,\allowbreak \lambda_{i_s}\) 两两互异。作 Lagrange 插值多项式（参考\hyperref[ex:4.11]{例 4.11}）：
+\[
+ f(x)=\sum_{j=1}^s\mu_{i_j}
+ \frac{(x-\lambda_{i_1})\cdots(x-\lambda_{i_{j-1}})(x-\lambda_{i_{j+1}})\cdots(x-\lambda_{i_s})}
+ {(\lambda_{i_j}-\lambda_{i_1})\cdots(\lambda_{i_j}-\lambda_{i_{j-1}})(\lambda_{i_j}-\lambda_{i_{j+1}})\cdots(\lambda_{i_j}-\lambda_{i_s})}.
+\]
+显然 \(f(\lambda_{i_j})=\mu_{i_j}\,(1\le j\le s)\)，从而 \(f(\lambda_i)=\mu_i\,(1\le i\le n)\)，于是
+\[
+ \operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\}
+ =\operatorname{diag}\{f(\lambda_1),f(\lambda_2),\dots,f(\lambda_n)\}
+ =f(\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}).
+\]
+因此
+\begin{align*}
+ \symbfit{B}&=\symbfit{Q}\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\}\symbfit{Q}'
+ =\symbfit{Q}f(\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\})\symbfit{Q}'\\
+ &=f(\symbfit{Q}\operatorname{diag}\{\lambda_1,\lambda_2,\dots,\lambda_n\}\symbfit{Q}')
+ =f((\symbfit{Q}\operatorname{diag}\{\mu_1,\mu_2,\dots,\mu_n\}\symbfit{Q}')^k)=f(\symbfit{B}^k).\ \mdlgwhtsquare
+\end{align*}
+
+\BookEntry{例 9.61}{ex:9.61}设 \(\symbfit{A}\) 是 \(n\) 阶半正定实对称矩阵，求证：对任意的正整数 \(k>1\)，必存在唯一的 \(n\) 阶半正定实对称矩阵 \(\symbfit{B}\)，使得 \(\symbfit{A}=\symbfit{B}^k\)。这样的半正定阵 \(\symbfit{B}\) 称为半正定阵 \(\symbfit{A}\) 的 \(k\) 次方根，记为 \(\symbfit{B}=\symbfit{A}^{\frac1k}\)。
+
+% PDF 第 547 页，原印第 537 页。
+证明\enspace 设 \(\symbfit{P}\) 是正交矩阵，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，其中 \(\lambda_i\ge0\) 是 \(\symbfit{A}\) 的特征值。令 \(\symbfit{B}=\symbfit{P}\operatorname{diag}\{\lambda_1^{\frac1k},\allowbreak \lambda_2^{\frac1k},\allowbreak \dots,\allowbreak \lambda_n^{\frac1k}\}\symbfit{P}'\)，则 \(\symbfit{B}\) 为半正定阵且 \(\symbfit{A}=\symbfit{B}^k\)，这就证明了 \(k\) 次方根的存在性。
+
+设 \(\symbfit{B}\) 是 \(\symbfit{A}\) 的 \(k\) 次方根，则对 \(\symbfit{B}\) 的任一特征值 \(\mu_i\)，\(\mu_i^k\) 是 \(\symbfit{A}\) 的特征值，即 \(\mu_i\) 是 \(\symbfit{A}\) 的某个特征值的非负 \(k\) 次方根。由\hyperref[ex:9.60]{例 9.60} 可知，存在一个只和 \(\symbfit{A}\) 的所有特征值的非负 \(k\) 次方根有关的实系数多项式 \(f(x)\)，使得 \(\symbfit{B}=f(\symbfit{B}^k)=f(\symbfit{A})\)。设 \(\symbfit{C}\) 是 \(\symbfit{A}\) 的另一个 \(k\) 次方根，则同上讨论也有 \(\symbfit{C}=f(\symbfit{A})\)，从而 \(\symbfit{B}=\symbfit{C}\)，这就证明了 \(k\) 次方根的唯一性。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+教材 [1] 是利用几何方法（谱分解的存在唯一性）给出半正定自伴随算子的 \(k\) 次方根的存在唯一性的，而上面我们用代数方法给出了另一证明。
+
+\BookEntry{例 9.62}{ex:9.62}若 \(\symbfit{A}\) 是半正定实对称矩阵，\(\symbfit{B}\) 是同阶实矩阵且 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：\(\symbfit{A}^{\frac12}\symbfit{B}=\symbfit{B}\symbfit{A}^{\frac12}\)。
+
+证明\enspace 由\hyperref[ex:9.60]{例 9.60} 可知，存在实系数多项式 \(f(x)\)，使得 \(\symbfit{A}^{\frac12}=f(\symbfit{A})\)，再由 \(\symbfit{A}\) 与 \(\symbfit{B}\) 乘法可交换可得 \(\symbfit{A}^{\frac12}\) 与 \(\symbfit{B}\) 乘法可交换。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+作为实对称矩阵正交相似标准型理论的推论，我们知道实对称矩阵 \(\symbfit{A}\) 是正定阵（半正定阵）当且仅当 \(\symbfit{A}\) 的所有特征值全大于零（全大于等于零）。下面两道例题都是这一判定准则的应用。
+
+\BookEntry{例 9.63}{ex:9.63}设 \(\symbfit{A}\) 为 \(n\) 阶实对称矩阵，求证：\(\symbfit{A}\) 为正定阵（半正定阵）的充要条件是
+\[
+ c_r=\sum_{1\le i_1<i_2<\dots<i_r\le n}
+ \symbfit{A}\begin{pmatrix} i_1&i_2&\dots&i_r\\i_1&i_2&\dots&i_r\end{pmatrix}>0\;(\ge0),
+ \quad 1\le r\le n.
+\]
+证明\enspace 由正定阵（半正定阵）的性质可知必要性成立，下证充分性。由\hyperref[ex:1.47]{例 1.47} 可知，\(\symbfit{A}\) 的特征多项式
+\[
+ f(\lambda)=|\lambda \symbfit{I}_n-\symbfit{A}|=\lambda^n-c_1\lambda^{n-1}+\dots+(-1)^{n-1}c_{n-1}\lambda+(-1)^nc_n,
+\]
+其中所有的 \(c_i>0\;(\ge0)\)。注意到 \(\symbfit{A}\) 的特征值，即 \(f(\lambda)\) 的根全是实数，故由\hyperref[ex:white-5-41]{例 5.41} (3) 可知，\(f(\lambda)\) 的根全大于零（全大于等于零），因此 \(\symbfit{A}\) 是正定阵（半正定阵）。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+若 \(\symbfit{A}\) 为半正定实对称矩阵，则存在实矩阵 \(\symbfit{C}\)，使得 \(\symbfit{A}=\symbfit{C}'\symbfit{C}\)。有了 \(k\) 次方根这一工具后，通常可以取 \(\symbfit{C}=\symbfit{A}^{\frac12}\)，这样往往可以有效地化简问题。这一技巧在后面一些例题中会经常用到。
+
+% PDF 第 548 页，原印第 538 页。
+\BookEntry{例 9.64}{ex:9.64}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶实对称矩阵，证明：
+
+(1) 若 \(\symbfit{A}\) 半正定或者 \(\symbfit{B}\) 半正定，则 \(\symbfit{A}\symbfit{B}\) 的特征值全是实数；
+
+(2) 若 \(\symbfit{A},\allowbreak \symbfit{B}\) 都半正定，则 \(\symbfit{A}\symbfit{B}\) 的特征值全是非负实数；
+
+(3) 若 \(\symbfit{A}\) 正定，则 \(\symbfit{B}\) 正定的充要条件是 \(\symbfit{A}\symbfit{B}\) 的特征值全是正实数。
+
+证明\enspace (1) 设 \(\symbfit{A}\) 半正定，则由\hyperref[ex:6.19]{例 6.19} 可知，\(\symbfit{A}\symbfit{B}=\symbfit{A}^{\frac12}\symbfit{A}^{\frac12}\symbfit{B}\) 与 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\) 有相同的特征值。注意到 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\) 仍是实对称矩阵，故其特征值全是实数，于是 \(\symbfit{A}\symbfit{B}\) 的特征值也全是实数。同理可证 \(\symbfit{B}\) 为半正定阵的情形。
+
+(2) 采用与 (1) 相同的讨论，注意到 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\) 仍是半正定阵，故其特征值全是非负实数，于是 \(\symbfit{A}\symbfit{B}\) 的特征值也全是非负实数。
+
+(3) 采用与 (1) 相同的讨论，注意到 \(\symbfit{A}^{\frac12}\) 是正定阵，故 \(\symbfit{A}\symbfit{B}\) 的特征值全是正实数当且仅当 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\) 的特征值全是正实数，这当且仅当 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\) 是正定阵，从而当且仅当 \(\symbfit{B}\) 是正定阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+下面几道例题都可以看成是例 9.64 及其证明方法的应用。
+
+\BookEntry{例 9.65}{ex:9.65}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是半正定实对称矩阵，其特征值分别为
+\[
+ \lambda_1\le\lambda_2\le\dots\le\lambda_n,\quad
+ \mu_1\le\mu_2\le\dots\le\mu_n.
+\]
+求证：\(\symbfit{A}\symbfit{B}\) 的特征值全落在 \([\lambda_1\mu_1,\allowbreak \lambda_n\mu_n]\) 中。
+
+证明\enspace 采用与\hyperref[ex:9.64]{例 9.64} (1) 相同的讨论，我们只要证明 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\) 的特征值全落在 \([\lambda_1\mu_1,\allowbreak \lambda_n\mu_n]\) 中即可。任取 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\) 的特征值 \(\nu\) 及其特征向量 \(\symbfit{\alpha}\)，即有 \(\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\symbfit{\alpha}=\nu\symbfit{\alpha}\)。此式两边左乘 \(\symbfit{\alpha}'\)，并由\hyperref[ex:9.52]{例 9.52} 可得
+\[
+ \nu\symbfit{\alpha}'\symbfit{\alpha}=(\symbfit{A}^{\frac12}\symbfit{\alpha})'\symbfit{B}(\symbfit{A}^{\frac12}\symbfit{\alpha})
+ \ge\mu_1(\symbfit{A}^{\frac12}\symbfit{\alpha})'(\symbfit{A}^{\frac12}\symbfit{\alpha})
+ =\mu_1\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\ge\lambda_1\mu_1\symbfit{\alpha}'\symbfit{\alpha},
+\]
+由此即得 \(\nu\ge\lambda_1\mu_1\)。同理可证 \(\nu\le\lambda_n\mu_n\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+下面两道例题已用合同标准型证明过，这里用正交相似标准型再证明一次。
+
+\BookEntry{例 8.29}{ex:8.29-again-9.7}设 \(\symbfit{A}\) 为 \(n\) 阶实对称矩阵，证明：
+
+(1) 若 \(\symbfit{A}\) 可逆，则 \(\symbfit{A}\) 为正定阵的充要条件是对任意的 \(n\) 阶正定实对称矩阵 \(\symbfit{B}\)，\(\operatorname{tr}(\symbfit{A}\symbfit{B})>0\)；
+
+(2) \(\symbfit{A}\) 为半正定阵的充要条件是对任意的 \(n\) 阶半正定实对称矩阵 \(\symbfit{B}\)，\(\operatorname{tr}(\symbfit{A}\symbfit{B})\ge0\)。
+
+证法 2\enspace (1) 先证必要性。若 \(\symbfit{A}\) 为正定阵，则由\hyperref[ex:9.64]{例 9.64} (3) 可知，\(\symbfit{A}\symbfit{B}\) 的特征值全大于零，从而 \(\operatorname{tr}(\symbfit{A}\symbfit{B})>0\)。再证充分性。用反证法，设 \(\symbfit{A}\) 不是正定阵，则由 \(\symbfit{A}\) 可逆知 \(\symbfit{A}\) 至少有一个特征值小于零，不妨设 \(\lambda_1<0\)。设 \(\symbfit{P}\) 为正交矩阵，使得
+% PDF 第 549 页，原印第 539 页。
+\(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)。令 \(\symbfit{B}=\symbfit{P}\operatorname{diag}\{\symbfit{N},1,\allowbreak \dots,1\}\symbfit{P}'\)，其中 \(\symbfit{N}\) 是充分大的正实数，则 \(\symbfit{B}\) 为正定阵，且
+\[
+ \operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}\bigl((\symbfit{P}'\symbfit{A}\symbfit{P})(\symbfit{P}'\symbfit{B}\symbfit{P})\bigr)
+ =\symbfit{N}\lambda_1+\lambda_2+\dots+\lambda_n<0,
+\]
+这与假设矛盾。因此 \(\symbfit{A}\) 必为正定阵。
+
+(2) 利用\hyperref[ex:9.64]{例 9.64} (2) 即可证明必要性，而充分性的证明与 (1) 完全类似。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 8.30}{ex:8.30-again-9.7}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶半正定实对称矩阵，证明：\(\symbfit{A}\symbfit{B}=\symbfit{O}\) 的充要条件是 \(\operatorname{tr}(\symbfit{A}\symbfit{B})=0\)。
+
+证法 2\enspace 必要性是显然的，下证充分性。注意到 \(0=\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12})\)，并且 \(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12}\) 为半正定阵，故 \(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12}\) 的主对角元或特征值全为零。由\hyperref[ex:8.70]{例 8.70} 或实对称矩阵的正交相似标准型可知
+\[
+ \symbfit{O}=\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12}=(\symbfit{A}^{\frac12}\symbfit{B}^{\frac12})'(\symbfit{A}^{\frac12}\symbfit{B}^{\frac12}),
+\]
+于是 \(\symbfit{A}^{\frac12}\symbfit{B}^{\frac12}=\symbfit{O}\)，从而 \(\symbfit{A}\symbfit{B}=\symbfit{A}^{\frac12}(\symbfit{A}^{\frac12}\symbfit{B}^{\frac12})\symbfit{B}^{\frac12}=\symbfit{O}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 8.69}{ex:8.69-again-9.7}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶半正定实对称矩阵，求证：\(\frac1n\operatorname{tr}(\symbfit{A}\symbfit{B})\ge|\symbfit{A}|^{\frac1n}|\symbfit{B}|^{\frac1n}\)，并求等号成立的充要条件。
+
+证法 2\enspace 注意到 \(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12}\) 仍为半正定阵，若设其特征值为 \(\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\)，则 \(\lambda_i\ge0\)，且 \(\operatorname{tr}(\symbfit{A}\symbfit{B})=\operatorname{tr}(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12})=\sum_{i=1}^n\lambda_i\)，故由基本不等式可得
+\[
+ |\symbfit{A}|^{\frac1n}|\symbfit{B}|^{\frac1n}=|\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12}|^{\frac1n}
+ =(\lambda_1\lambda_2\cdots\lambda_n)^{\frac1n}
+ \le\frac1n\sum_{i=1}^n\lambda_i=\frac1n\operatorname{tr}(\symbfit{A}\symbfit{B}),
+\]
+等号成立的充要条件是以下两种情形之一成立：
+
+(1) \(\lambda_1=\lambda_2=\dots=\lambda_n=0\)，此时 \(\operatorname{tr}(\symbfit{A}\symbfit{B})=0\)，故由\hyperref[ex:8.30]{例 8.30} 可知 \(\symbfit{A}\symbfit{B}=\symbfit{O}\)；
+
+(2) \(\lambda_1=\lambda_2=\dots=\lambda_n=a>0\)，此时 \(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{\frac12}=a\symbfit{I}_n\)，故 \(\symbfit{A}\symbfit{B}=a\symbfit{I}_n\)。
+
+综上所述，等号成立的充要条件是 \(\symbfit{A}\symbfit{B}=k\symbfit{I}_n\)，其中 \(k\ge0\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.66}{ex:9.66}设 \(\symbfit{A}\) 是 \(n\) 阶正定实对称矩阵，\(\symbfit{B}\) 是同阶实矩阵，使得 \(\symbfit{A}\symbfit{B}\) 是实对称矩阵。求证：\(\symbfit{A}\symbfit{B}\) 是正定阵的充要条件是 \(\symbfit{B}\) 的特征值全是正实数。
+
+证明\enspace 由 \(\symbfit{A}\) 正定可得 \(\symbfit{A}^{-1}\) 也正定，再由\hyperref[ex:9.64]{例 9.64} (3) 可知，\(\symbfit{A}\symbfit{B}\) 正定的充要条件是 \(\symbfit{A}^{-1}(\symbfit{A}\symbfit{B})=\symbfit{B}\) 的特征值全是正实数。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.67}{ex:9.67}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，求证：\(\symbfit{A}\symbfit{B}\) 是正定实对称矩阵的充要条件是 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)。
+
+% PDF 第 550 页，原印第 540 页。
+证明\enspace 由\hyperref[ex:9.64]{例 9.64} (3) 可知，\(\symbfit{A}\symbfit{B}\) 的特征值全大于零，因此 \(\symbfit{A}\symbfit{B}\) 是正定阵当且仅当它是实对称矩阵，即 \(\symbfit{A}\symbfit{B}=(\symbfit{A}\symbfit{B})'=\symbfit{B}\symbfit{A}\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{例 9.68}{ex:9.68}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶正定实对称矩阵，满足 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\)，求证：\(\symbfit{A}-\symbfit{B}\) 是正定阵的充要条件是 \(\symbfit{A}^2-\symbfit{B}^2\) 是正定阵。
+
+证明\enspace 由 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 可得 \(\symbfit{A}^2-\symbfit{B}^2=(\symbfit{A}+\symbfit{B})(\symbfit{A}-\symbfit{B})\)，其中 \(\symbfit{A}+\symbfit{B}\) 是正定阵。由\hyperref[ex:9.64]{例 9.64} (3) 可知，\(\symbfit{A}-\symbfit{B}\) 是正定阵当且仅当 \(\symbfit{A}^2-\symbfit{B}^2\) 的特征值全大于零，即当且仅当 \(\symbfit{A}^2-\symbfit{B}^2\) 为正定阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\ItemHeading{3. 利用正交相似标准型化简矩阵问题}
+
+当矩阵问题的条件和结论在正交相似变换下不改变时，可以将其中一个实对称矩阵化为正交相似标准型来处理，这一技巧与运用相抵、相似以及合同标准型的技巧是类似的。我们来看 4 道典型的例题。
+
+\BookEntry{例 9.69}{ex:9.69}设 \(\symbfit{A},\allowbreak \symbfit{C}\) 都是 \(n\) 阶正定实对称矩阵，求证：矩阵方程 \(\symbfit{A}\symbfit{X}+\symbfit{X}\symbfit{A}=\symbfit{C}\) 存在唯一解 \(\symbfit{B}\)，并且 \(\symbfit{B}\) 也是正定实对称矩阵。
+
+证明\enspace 设 \(\symbfit{P}\) 为正交矩阵，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，其中 \(\lambda_i>0\)。注意到问题的条件和结论在同时正交相似变换 \(\symbfit{A}\mapsto \symbfit{P}'\symbfit{A}\symbfit{P}\)，\(\symbfit{X}\mapsto \symbfit{P}'\symbfit{X}\symbfit{P}\)，\(\symbfit{C}\mapsto \symbfit{P}'\symbfit{C}\symbfit{P}\) 下不改变，故不妨从一开始就假设 \(\symbfit{A}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\) 为正交相似标准型。设 \(\symbfit{X}=(x_{ij})\)，\(\symbfit{C}=(c_{ij})\)，则矩阵方程 \(\symbfit{A}\symbfit{X}+\symbfit{X}\symbfit{A}=\symbfit{C}\) 等价于方程组 \((\lambda_i+\lambda_j)x_{ij}=c_{ij}\)，由此可唯一地解出 \(x_{ij}=\frac{c_{ij}}{\lambda_i+\lambda_j}\,(1\le i,\allowbreak j\le n)\)，从而矩阵方程有唯一解 \(\symbfit{B}=\left(\frac{c_{ij}}{\lambda_i+\lambda_j}\right)\)。显然 \(\symbfit{B}\) 是实对称矩阵，任取 \(\symbfit{B}\) 的特征值 \(\lambda\) 及其特征向量 \(\symbfit{\alpha}\)，将等式 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}=\symbfit{C}\) 左乘 \(\symbfit{\alpha}'\)，右乘 \(\symbfit{\alpha}\) 可得
+\[
+ \symbfit{\alpha}'\symbfit{A}(\symbfit{B}\symbfit{\alpha})+(\symbfit{B}\symbfit{\alpha})'\symbfit{A}\symbfit{\alpha}=\symbfit{\alpha}'\symbfit{C}\symbfit{\alpha},
+\]
+即有 \(2\lambda\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}=\symbfit{\alpha}'\symbfit{C}\symbfit{\alpha}\)，于是 \(\lambda=\frac{\symbfit{\alpha}'\symbfit{C}\symbfit{\alpha}}{2\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}}>0\)，因此 \(\symbfit{B}\) 为正定阵。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 本题还可以作如下推广：设 \(\symbfit{A}\) 为 \(n\) 阶亚正定阵，\(\symbfit{C}\) 为 \(n\) 阶正定（半正定）实对称矩阵，则矩阵方程 \(\symbfit{A}'\symbfit{X}+\symbfit{X}\symbfit{A}=\symbfit{C}\) 存在唯一解 \(\symbfit{B}\)，并且 \(\symbfit{B}\) 也是正定（半正定）实对称矩阵。矩阵方程解的存在唯一性可由\hyperref[ex:6.91]{例 6.91} 得到，正定（半正定）的证明类似于上面的讨论。另外，本题的逆命题并不成立，即若 \(\symbfit{A}\) 为正定阵，\(\symbfit{B}\) 为正定（半正定）阵，则 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}\) 不一定是正定（半正定）阵。例如，\(\symbfit{A}=\begin{pmatrix}1&1\\1&2\end{pmatrix}\)，\(\symbfit{B}=\begin{pmatrix}1&0\\0&\varepsilon\end{pmatrix}\)，其中 \(0\le\varepsilon\ll1\)。请读者自行验证具体的细节。
+
+% PDF 第 551 页，原印第 541 页。
+\BookEntry{例 9.70}{ex:9.70}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 是 \(n\) 阶实对称矩阵，满足 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}=\symbfit{O}\)，证明：若 \(\symbfit{A}\) 半正定，则存在正交矩阵 \(\symbfit{P}\)，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\dots,\lambda_r,0,\dots,0\},\quad
+ \symbfit{P}'\symbfit{B}\symbfit{P}=\operatorname{diag}\{0,\dots,0,\mu_{r+1},\dots,\mu_n\}.
+\]
+证明\enspace 由于 \(\symbfit{A}\) 半正定，故存在正交矩阵 \(\symbfit{Q}\)，使得 \(\symbfit{Q}'\symbfit{A}\symbfit{Q}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，其中 \(\lambda_i>0\,(1\le i\le r)\)，\(\lambda_{r+1}=\dots=\lambda_n=0\)。注意到问题的条件和结论在同时正交相似变换 \(\symbfit{A}\mapsto \symbfit{Q}'\symbfit{A}\symbfit{Q}\)，\(\symbfit{B}\mapsto \symbfit{Q}'\symbfit{B}\symbfit{Q}\) 下不改变，故不妨从一开始就假设 \(\symbfit{A}\) 为正交相似标准型 \(\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)。设 \(\symbfit{B}=(b_{ij})\)，则由 \(\symbfit{A}\symbfit{B}+\symbfit{B}\symbfit{A}=\symbfit{O}\) 可得 \((\lambda_i+\lambda_j)b_{ij}=0\)。当 \(i,\allowbreak j\) 至少有一个落在 \([1,\allowbreak r]\) 中时，有 \(\lambda_i+\lambda_j>0\)，从而 \(b_{ij}=0\)，于是 \(\symbfit{B}=\operatorname{diag}\{\symbfit{O},\allowbreak \symbfit{B}_{n-r}\}\)，其中 \(\symbfit{B}_{n-r}\) 是 \(\symbfit{B}\) 右下角的 \(n-r\) 阶主子阵。由于 \(\symbfit{B}_{n-r}\) 是一个实对称矩阵，故存在 \(n-r\) 阶正交矩阵 \(\symbfit{R}\)，使得 \(\symbfit{R}'\symbfit{B}_{n-r}\symbfit{R}=\operatorname{diag}\{\mu_{r+1},\allowbreak \dots,\allowbreak \mu_n\}\)。令 \(\symbfit{P}=\operatorname{diag}\{\symbfit{I}_r,\allowbreak \symbfit{R}\}\)，则 \(\symbfit{P}\) 是 \(n\) 阶正交矩阵，使得
+\[
+ \symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\dots,\lambda_r,0,\dots,0\},\quad
+ \symbfit{P}'\symbfit{B}\symbfit{P}=\operatorname{diag}\{0,\dots,0,\mu_{r+1},\dots,\mu_n\}.\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 9.71}{ex:9.71}设 \(\symbfit{A}\) 为 \(n\) 阶半正定实对称矩阵，\(\symbfit{S}\) 为 \(n\) 阶实反对称矩阵，满足 \(\symbfit{A}\symbfit{S}+\symbfit{S}\symbfit{A}=\symbfit{O}\)。证明：\(|\symbfit{A}+\symbfit{S}|>0\) 的充要条件是 \(\mathrm r(\symbfit{A})+\mathrm r(\symbfit{S})=n\)。
+
+证明\enspace 由于 \(\symbfit{A}\) 半正定，故存在正交矩阵 \(\symbfit{Q}\)，使得 \(\symbfit{Q}'\symbfit{A}\symbfit{Q}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)，其中 \(\lambda_i>0\,(1\le i\le r)\)，\(\lambda_{r+1}=\dots=\lambda_n=0\)。注意到问题的条件和结论在同时正交相似变换 \(\symbfit{A}\mapsto \symbfit{Q}'\symbfit{A}\symbfit{Q}\)，\(\symbfit{S}\mapsto \symbfit{Q}'\symbfit{S}\symbfit{Q}\) 下不改变，故不妨从一开始就假设 \(\symbfit{A}\) 为正交相似标准型 \(\operatorname{diag}\{\symbfit{\Lambda},\allowbreak \symbfit{O}\}\)，其中 \(\symbfit{\Lambda}=\operatorname{diag}\{\lambda_1,\allowbreak \dots,\allowbreak \lambda_r\}\)。设 \(\symbfit{S}=(b_{ij})\)，则由 \(\symbfit{A}\symbfit{S}+\symbfit{S}\symbfit{A}=\symbfit{O}\) 可得 \((\lambda_i+\lambda_j)b_{ij}=0\)。当 \(i,\allowbreak j\) 至少有一个落在 \([1,\allowbreak r]\) 中时，有 \(\lambda_i+\lambda_j>0\)，从而 \(b_{ij}=0\)，于是 \(\symbfit{S}=\operatorname{diag}\{\symbfit{O},\allowbreak \symbfit{S}_{n-r}\}\)，其中 \(\symbfit{S}_{n-r}\) 是 \(\symbfit{S}\) 右下角的 \(n-r\) 阶主子阵。注意到 \(\symbfit{S}_{n-r}\) 是一个实反对称矩阵，故由\hyperref[ex:8.17]{例 8.17} 可知 \(|\symbfit{S}_{n-r}|\ge0\)，从而
+\[
+ |\symbfit{A}+\symbfit{S}|=|\operatorname{diag}\{\symbfit{\Lambda},\symbfit{S}_{n-r}\}|=|\symbfit{\Lambda}|\cdot|\symbfit{S}_{n-r}|\ge0.
+\]
+因此，\(|\symbfit{A}+\symbfit{S}|>0\) 当且仅当 \(|\symbfit{S}_{n-r}|>0\)，即当且仅当 \(\mathrm r(\symbfit{S}_{n-r})=n-r\)，这也当且仅当 \(\mathrm r(\symbfit{A})+\mathrm r(\symbfit{S})=\mathrm r(\symbfit{\Lambda})+\mathrm r(\symbfit{S}_{n-r})=r+(n-r)=n\)。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\BookEntry{第 2 章解答题 11}{ex:2-answer-11-again-9.7}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 为 \(n\) 阶实对称矩阵，证明：\(\operatorname{tr}((\symbfit{A}\symbfit{B})^2)\le\operatorname{tr}(\symbfit{A}^2\symbfit{B}^2)\)，并求等号成立的充要条件。
+
+证法 2\enspace 设 \(\symbfit{P}\) 为正交矩阵，使得 \(\symbfit{P}'\symbfit{A}\symbfit{P}=\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)。注意到问题的条件和结论在同时正交相似变换 \(\symbfit{A}\mapsto \symbfit{P}'\symbfit{A}\symbfit{P}\)，\(\symbfit{B}\mapsto \symbfit{P}'\symbfit{B}\symbfit{P}\) 下不改变，故不妨从一开始就假设 \(\symbfit{A}\) 为正交相似标准型 \(\operatorname{diag}\{\lambda_1,\allowbreak \lambda_2,\allowbreak \dots,\allowbreak \lambda_n\}\)。设 \(\symbfit{B}=(b_{ij})\)，则经计算可知
+% PDF 第 552 页，原印第 542 页。
+\begin{align*}
+ \operatorname{tr}(\symbfit{A}^2\symbfit{B}^2)-\operatorname{tr}((\symbfit{A}\symbfit{B})^2)
+ &=\sum_{i,j=1}^n\lambda_i^2b_{ij}^2-\sum_{i,j=1}^n\lambda_i\lambda_jb_{ij}^2\\
+ &=\sum_{1\le i<j\le n}(\lambda_i^2+\lambda_j^2-2\lambda_i\lambda_j)b_{ij}^2
+ =\sum_{1\le i<j\le n}(\lambda_i-\lambda_j)^2b_{ij}^2\ge0,
+\end{align*}
+且等号成立当且仅当 \(\lambda_i b_{ij}=\lambda_j b_{ij}\,(1\le i<j\le n)\)，这也当且仅当 \(\lambda_i b_{ij}=\lambda_j b_{ij}\,(1\le i,\allowbreak j\le n)\)，即当且仅当 \(\symbfit{A}\symbfit{B}=\symbfit{B}\symbfit{A}\) 成立。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+\ItemHeading{4. 可对角化判定准则 7：相似于实对称矩阵}
+
+实对称矩阵正交相似于对角矩阵，从而可对角化。如果一个矩阵相似于某个实对称矩阵，那么这个矩阵必可对角化，这也是矩阵可对角化的判定准则 7（参考 §6.5）。我们来看 4 道典型的例题。
+
+\BookEntry{例 9.72}{ex:9.72}设 \(\symbfit{A}\) 是 \(n\) 阶实矩阵，\(\symbfit{B}\) 是 \(n\) 阶正定实对称矩阵，满足 \(\symbfit{A}'\symbfit{B}=\symbfit{B}\symbfit{A}\)，证明：\(\symbfit{A}\) 可对角化。
+
+证法 1\enspace 注意到 \(\symbfit{B}\) 正定，故由 \(\symbfit{A}'\symbfit{B}=\symbfit{B}\symbfit{A}\) 可得
+\[
+ \symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{-\frac12}=\symbfit{B}^{-\frac12}\symbfit{A}'\symbfit{B}^{\frac12}=(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{-\frac12})',
+\]
+即 \(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{-\frac12}\) 是实对称矩阵，又 \(\symbfit{A}\) 相似于 \(\symbfit{B}^{\frac12}\symbfit{A}\symbfit{B}^{-\frac12}\)，故 \(\symbfit{A}\) 可对角化。
+
+证法 2\enspace 设 \(\symbfit{V}=\mathbb R^n\)，取由正定阵 \(\symbfit{B}\) 定义的内积，\(\varphi\) 为由矩阵 \(\symbfit{A}\) 的乘法定义的线性变换。由条件 \(\symbfit{A}'\symbfit{B}=\symbfit{B}\symbfit{A}\) 经过简单的计算不难验证 \((\varphi(x),\allowbreak y)=(x,\varphi(y))\) 对任意的 \(x,\allowbreak y\in \symbfit{V}\) 成立，因此 \(\varphi\) 是 \(\symbfit{V}\) 上的自伴随算子，从而可对角化，于是 \(\symbfit{A}\) 也可对角化。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 若 \(\symbfit{B}\) 只是半正定阵，则例 9.72 的结论一般并不成立。例如，\(\symbfit{A}=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)，\(\symbfit{B}=\begin{pmatrix}0&0\\0&1\end{pmatrix}\)，则 \(\symbfit{A}'\symbfit{B}=\symbfit{B}\symbfit{A}=\symbfit{O}\)，但 \(\symbfit{A}\) 不可对角化。
+
+\BookEntry{例 9.73}{ex:9.73}设 \(\symbfit{A},\allowbreak \symbfit{B}\) 都是 \(n\) 阶半正定实对称矩阵，证明：\(\symbfit{A}\symbfit{B}\) 可对角化。
+
+证明\enspace 设 \(\symbfit{C}\) 为非异实矩阵，使得 \(\symbfit{C}'\symbfit{A}\symbfit{C}=\operatorname{diag}\{\symbfit{I}_r,\allowbreak \symbfit{O}\}\)，则 \(\symbfit{A}\symbfit{B}\) 相似于
+\[
+ \symbfit{C}'\symbfit{A}\symbfit{B}(\symbfit{C}')^{-1}=(\symbfit{C}'\symbfit{A}\symbfit{C})(\symbfit{C}^{-1}\symbfit{B}(\symbfit{C}^{-1})').
+\]
+注意到 \(\symbfit{C}^{-1}\symbfit{B}(\symbfit{C}^{-1})'\) 仍然是半正定阵，故不妨从一开始就假设 \(\symbfit{A}\) 是合同标准型
+\[ \operatorname{diag}\{\symbfit{I}_r,\symbfit{O}\}. \]
+
+设
+\[ \symbfit{B}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{B}_{21}&\symbfit{B}_{22}\end{pmatrix} \]
+为对应的分块，则 \(\symbfit{A}\symbfit{B}=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{O}&\symbfit{O}\end{pmatrix}\)。因%
+% PDF 第 553 页，原印第 543 页。
+\WhiteErrataSource{553}%
+为 \(\symbfit{B}\) 半正定，故由\hyperref[ex:8.75]{例 8.75} 可得 \(\mathrm r(\symbfit{B}_{11}\mathbin{\vdots} \symbfit{B}_{12})=\mathrm r(\symbfit{B}_{11})\)，于是存在实矩阵 \(\symbfit{M}\)，使得 \(\symbfit{B}_{12}=\symbfit{B}_{11}\symbfit{M}\)。考虑如下相似变换：
+\begin{align*}
+ \begin{pmatrix}\symbfit{I}&\symbfit{M}\\\symbfit{O}&\symbfit{I}\end{pmatrix}\symbfit{A}\symbfit{B}\begin{pmatrix}\symbfit{I}&-\symbfit{M}\\\symbfit{O}&\symbfit{I}\end{pmatrix}
+ &=\begin{pmatrix}\symbfit{I}&\symbfit{M}\\\symbfit{O}&\symbfit{I}\end{pmatrix}\begin{pmatrix}\symbfit{B}_{11}&\symbfit{B}_{12}\\\symbfit{O}&\symbfit{O}\end{pmatrix}
+ \begin{pmatrix}\symbfit{I}&-\symbfit{M}\\\symbfit{O}&\symbfit{I}\end{pmatrix}\\
+ &=\begin{pmatrix}\symbfit{B}_{11}&\symbfit{O}\\\symbfit{O}&\symbfit{O}\end{pmatrix},
+\end{align*}
+于是 \(\symbfit{A}\symbfit{B}\) 相似于 \(\operatorname{diag}\{\symbfit{B}_{11},\allowbreak \symbfit{O}\}\)，这是一个实对称矩阵，从而 \(\symbfit{A}\symbfit{B}\) 可对角化。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+注\enspace 由\hyperref[ex:9.64]{例 9.64} (2) 或上述证明中 \(\symbfit{B}_{11}\) 的半正定性可知，\(\symbfit{A}\symbfit{B}\) 相似于主对角元全大于等于零的对角矩阵。另外，若 \(\symbfit{A}\) 是正定阵，\(\symbfit{B}\) 是实对称矩阵，则 \(\symbfit{A}\symbfit{B}\) 也可对角化。事实上，\(\symbfit{A}\symbfit{B}\) 相似于 \(\symbfit{A}^{-\frac12}(\symbfit{A}\symbfit{B})\symbfit{A}^{\frac12}=\symbfit{A}^{\frac12}\symbfit{B}\symbfit{A}^{\frac12}\)，这是一个实对称矩阵，从而 \(\symbfit{A}\symbfit{B}\) 可对角化。又若 \(\symbfit{A}\) 是半正定阵，\(\symbfit{B}\) 是实对称矩阵，则 \(\symbfit{A}\symbfit{B}\) 一般不可对角化。例如，\(\symbfit{A}=\begin{pmatrix}1&0\\0&0\end{pmatrix}\)，\(\symbfit{B}=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，则 \(\symbfit{A}\symbfit{B}=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) 不可对角化。
+
+\BookEntry{例 9.74}{ex:9.74}设 \(n\) 阶实矩阵
+\[
+ \symbfit{A}=\begin{pmatrix}
+ a_{11}&a_{12}&&&\\
+ a_{21}&a_{22}&\ddots&&\\
+ &\ddots&\ddots&\ddots&\\
+ &&\ddots&a_{n-1,n-1}&a_{n-1,n}\\
+ &&&a_{n,n-1}&a_{nn}
+ \end{pmatrix},
+\]
+求证：若 \(a_{i,\allowbreak i+1}a_{i+1,\allowbreak i}\ge0\,(1\le i\le n-1)\)，则 \(\symbfit{A}\) 的特征值全为实数；若 \(a_{i,\allowbreak i+1}a_{i+1,\allowbreak i}>0\,(1\le i\le n-1)\)，则 \(\symbfit{A}\) 在实数域上可对角化。
+
+证明\enspace 在三对角矩阵 \(\symbfit{A}\) 中，若存在某个 \(a_{i,\allowbreak i+1}=0\) 或 \(a_{i+1,\allowbreak i}=0\)，则 \(|\lambda \symbfit{I}-\symbfit{A}|=|\lambda \symbfit{I}-\symbfit{A}_1||\lambda \symbfit{I}-\symbfit{A}_2|\)，其中 \(\symbfit{A}_1,\allowbreak \symbfit{A}_2\) 是满足相同条件的低阶三对角矩阵。不断这样做下去，故我们只要证明若 \(a_{i,\allowbreak i+1}a_{i+1,\allowbreak i}>0\,(1\le i\le n-1)\)，则 \(\symbfit{A}\) 在实数域上可对角化即可。考虑如下相似变换：将 \(\symbfit{A}\) 的第二行乘以 \(\sqrt{\frac{a_{12}}{a_{21}}}\)，再将第二列乘以 \(\sqrt{\frac{a_{21}}{a_{12}}}\)，这样第 \((1,2)\) 元素和第 \((2,1)\) 元素都变成了 \(\operatorname{sgn}(a_{12})\sqrt{a_{12}a_{21}}\)；第 \((1,1)\) 元素和第 \((2,2)\) 元素保持不变；第 \((2,3)\) 元素变为 \(a_{23}\sqrt{\frac{a_{12}}{a_{21}}}\)，第 \((3,2)\) 元素变为 \(a_{32}\sqrt{\frac{a_{21}}{a_{12}}}\)。一般地，令 \(d_{i+1}=\sqrt{\frac{a_{12}a_{23}\cdots a_{i,\allowbreak i+1}}{a_{21}a_{32}\cdots a_{i+1,\allowbreak i}}}\)，依次将第 \(i+1\) 行乘以 \(d_{i+1}\)，再将第 \(i+1\) 列乘以 \(d_{i+1}^{-1}\,(1\le i\le n-1)\)，最后可得到 \(\symbfit{A}\) 实相似于一个实对称矩阵，从而 \(\symbfit{A}\) 在实数域上可对角化。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)
+
+% PDF 第 554 页，原印第 544 页，至 §9.8 节题前。
+\WhiteErrataSource{554}%
+\BookEntry{例 6.65}{ex:6.65-again-9.7}设 \(a,\allowbreak b,\allowbreak c\) 为复数且 \(bc\ne0\)，证明下列 \(n\) 阶矩阵 \(\symbfit{A}\) 可对角化：
+\[
+ \symbfit{A}=\begin{pmatrix}
+ a&b&&&&\\
+ c&a&b&&&\\
+ &c&a&b&&\\
+ &&\ddots&\ddots&\ddots&\\
+ &&&c&a&b\\
+ &&&&c&a
+ \end{pmatrix}.
+\]
+证法 2\enspace 简记三对角矩阵 \(\symbfit{A}=T(a,\allowbreak b,\allowbreak c)\)，要证 \(\symbfit{A}\) 可对角化，只要证 \(\symbfit{A}-a\symbfit{I}_n\) 可对角化即可，故不妨设 \(a=0\)。由于 \(bc\ne0\)，选定其一个平方根 \(s\)（下文记为 \(\sqrt{bc}\)），令 \(d=b/s\)。依次将第 \(i+1\) 行乘以 \(d^i\)，再将第 \(i+1\) 列乘以 \(d^{-i}\,(1\le i\le n-1)\)，则可得到 \(\symbfit{A}\) 复相似于三对角矩阵 \(T(0,\sqrt{bc},\sqrt{bc})=\sqrt{bc}\cdot T(0,1,1)\)。因为三对角矩阵 \(T(0,1,1)\) 是实对称矩阵，故 \(\sqrt{bc}\cdot T(0,1,1)\) 可对角化，从而 \(\symbfit{A}\) 也可对角化。\nobreak\hspace{.25em}\(\mdlgwhtsquare\)

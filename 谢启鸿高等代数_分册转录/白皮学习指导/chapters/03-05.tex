@@ -1,0 +1,120 @@
+%% PDF 156 / 原印 146
+\section{基变换与过渡矩阵}
+\BookEntry{例 3.42}{ex:3.42}
+设 \(\{\symbfit{u}_1,\allowbreak \symbfit{u}_2,\allowbreak \cdots,\allowbreak \symbfit{u}_n\}\)，\(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\)，\(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 是向量空间 \(V\) 的 3 组基。若从 \(\symbfit{u}_1,\allowbreak \symbfit{u}_2,\allowbreak \cdots,\allowbreak \symbfit{u}_n\) 到 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 的过渡矩阵是 \(\symbfit{A}\)，从 \(\symbfit{u}_1,\allowbreak \symbfit{u}_2,\allowbreak \cdots,\allowbreak \symbfit{u}_n\) 到 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\) 的过渡矩阵是 \(\symbfit{B}\)，求从 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 到 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\) 的过渡矩阵。
+
+\par\textbf{解}\enspace 从 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 到 \(\symbfit{u}_1,\allowbreak \symbfit{u}_2,\allowbreak \cdots,\allowbreak \symbfit{u}_n\) 的过渡矩阵为 \(\symbfit{A}^{-1}\)，故从 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 到 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\) 的过渡矩阵为 \(\symbfit{A}^{-1}\symbfit{B}\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.43}{ex:3.43}
+在四维行向量空间中求从基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 到 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\) 的过渡矩阵，其中
+\[
+\begin{aligned}
+\symbfit{e}_1&=(1,1,0,1),\quad \symbfit{e}_2=(2,1,2,0),\quad \symbfit{e}_3=(1,1,0,0),\quad \symbfit{e}_4=(0,1,-1,-1),\\
+\symbfit{f}_1&=(1,0,0,1),\quad \symbfit{f}_2=(0,0,1,-1),\quad \symbfit{f}_3=(2,1,0,3),\quad \symbfit{f}_4=(-1,0,1,2).
+\end{aligned}
+\]
+\par\textbf{解}\enspace 这类题如用求解线性方程组的方法比较繁，可采用下列方法。
+
+设该向量空间的标准基为
+\[
+\symbfit{u}_1=(1,0,0,0),\quad\symbfit{u}_2=(0,1,0,0),\quad\symbfit{u}_3=(0,0,1,0),\quad\symbfit{u}_4=(0,0,0,1),
+\]
+则从 \(\symbfit{u}_1,\allowbreak \symbfit{u}_2,\allowbreak \symbfit{u}_3,\allowbreak \symbfit{u}_4\) 到 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{e}_3,\allowbreak \symbfit{e}_4\) 的过渡矩阵为
+\[
+\symbfit{A}=\begin{pmatrix}1&2&1&0\\1&1&1&1\\0&2&0&-1\\1&0&0&-1\end{pmatrix},
+\]
+从 \(\symbfit{u}_1,\allowbreak \symbfit{u}_2,\allowbreak \symbfit{u}_3,\allowbreak \symbfit{u}_4\) 到 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \symbfit{f}_3,\allowbreak \symbfit{f}_4\) 的过渡矩阵为
+\[
+\symbfit{B}=\begin{pmatrix}1&0&2&-1\\0&0&1&0\\0&1&0&1\\1&-1&3&2\end{pmatrix}.
+\]
+根据\hyperref[ex:3.43]{上例}，从基 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \symbfit{e}_3,\allowbreak \symbfit{e}_4\) 到 \(\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \symbfit{f}_3,\allowbreak \symbfit{f}_4\) 的过渡矩阵为 \(\symbfit{A}^{-1}\symbfit{B}\)。它可以用初等变换和求逆矩阵类似的方法直接求得（对矩阵 \((\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})\) 进行初等行变换，将 \(\symbfit{A}\) 化为单位矩阵，则右边一块就化为了 \(\symbfit{A}^{-1}\symbfit{B}\)）：
+%% PDF 157 / 原印 147
+\[
+(\symbfit{A}\mathbin{\WhiteBookDash}\symbfit{B})=\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cccc}1&2&1&0&1&0&2&-1\\1&1&1&1&0&0&1&0\\0&2&0&-1&0&1&0&1\\1&0&0&-1&1&-1&3&2\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cccc}1&2&1&0&1&0&2&-1\\0&-1&0&1&-1&0&-1&1\\0&2&0&-1&0&1&0&1\\0&-2&-1&-1&0&-1&1&3\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cccc}1&0&1&2&-1&0&0&1\\0&-1&0&1&-1&0&-1&1\\0&0&0&1&-2&1&-2&3\\0&0&-1&-3&2&-1&3&1\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cccc}1&0&0&-1&1&-1&3&2\\0&-1&0&1&-1&0&-1&1\\0&0&-1&-3&2&-1&3&1\\0&0&0&1&-2&1&-2&3\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cccc}1&0&0&0&-1&0&1&5\\0&-1&0&0&1&-1&1&-2\\0&0&-1&0&-4&2&-3&10\\0&0&0&1&-2&1&-2&3\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}cccc}1&0&0&0&-1&0&1&5\\0&1&0&0&-1&1&-1&2\\0&0&1&0&4&-2&3&-10\\0&0&0&1&-2&1&-2&3\end{array}\right).
+\]
+因此，所求之过渡矩阵为
+\[
+\begin{pmatrix}-1&0&1&5\\-1&1&-1&2\\4&-2&3&-10\\-2&1&-2&3\end{pmatrix}.\ \quad\mdlgwhtsquare
+\]
+
+%% PDF 158 / 原印 148
+\BookEntry{例 3.44}{ex:3.44}
+设 \(a\) 为常数，求向量 \(\symbfit{\alpha}=(a_1,\allowbreak a_2,\allowbreak \cdots,\allowbreak a_n)\) 在基
+\[
+\{\symbfit{f}_1=(a^{n-1},a^{n-2},\cdots,a,1),\ \symbfit{f}_2=(a^{n-2},a^{n-3},\cdots,1,0),\
+\cdots,\ \symbfit{f}_n=(1,0,\cdots,0,0)\}
+\]
+下的坐标。
+
+\par\textbf{解}\enspace 设 \(\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\) 是标准单位行向量，则从 \(\{\symbfit{e}_1,\allowbreak \symbfit{e}_2,\allowbreak \cdots,\allowbreak \symbfit{e}_n\}\) 到 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 的过渡矩阵是
+\[
+\symbfit{A}=\begin{pmatrix}a^{n-1}&a^{n-2}&\cdots&1\\a^{n-2}&a^{n-3}&\cdots&0\\\vdots&\vdots&&\vdots\\a&1&\cdots&0\\1&0&\cdots&0\end{pmatrix}.
+\]
+设 \(\symbfit{\alpha}\) 在 \(\{\symbfit{f}_1,\allowbreak \symbfit{f}_2,\allowbreak \cdots,\allowbreak \symbfit{f}_n\}\) 下的坐标向量为 \(\symbfit{x}=(x_1,\allowbreak x_2,\allowbreak \cdots,\allowbreak x_n)\)，则有 \(\symbfit{A}\symbfit{x}'=\symbfit{\alpha}'\)。这是一个非齐次线性方程组，可由初等行变换求出方程组的解：
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}a^{n-1}&a^{n-2}&\cdots&1&a_1\\a^{n-2}&a^{n-3}&\cdots&0&a_2\\\vdots&\vdots&&\vdots&\vdots\\a&1&\cdots&0&a_{n-1}\\1&0&\cdots&0&a_n\end{array}\right)\to
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}0&a^{n-2}&\cdots&1&a_1-a^{n-1}a_n\\0&a^{n-3}&\cdots&0&a_2-a^{n-2}a_n\\\vdots&\vdots&&\vdots&\vdots\\0&1&\cdots&0&a_{n-1}-aa_n\\1&0&\cdots&0&a_n\end{array}\right)\to
+\]
+\[
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}0&0&\cdots&1&a_1-aa_2\\0&0&\cdots&0&a_2-aa_3\\\vdots&\vdots&&\vdots&\vdots\\0&1&\cdots&0&a_{n-1}-aa_n\\1&0&\cdots&0&a_n\end{array}\right)\to
+\left(\begin{array}{cccc!{\ensuremath{\WhiteBookDash}}c}1&0&\cdots&0&a_n\\0&1&\cdots&0&a_{n-1}-aa_n\\\vdots&\vdots&&\vdots&\vdots\\0&0&\cdots&0&a_2-aa_3\\0&0&\cdots&1&a_1-aa_2\end{array}\right),
+\]
+因此 \(\symbfit{x}=(a_n,\allowbreak a_{n-1}-aa_n,\allowbreak \cdots,\allowbreak a_2-aa_3,\allowbreak a_1-aa_2)\)。 \(\mdlgwhtsquare\)
+
+\BookEntry{例 3.45}{ex:3.45}
+设 \(V\) 是次数不超过 \(n\) 的实系数多项式全体组成的线性空间，求从基 \(\{1,\allowbreak x,\allowbreak x^2,\allowbreak \cdots,\allowbreak x^n\}\) 到基 \(\{1,\allowbreak x-a,\allowbreak (x-a)^2,\allowbreak \cdots,\allowbreak (x-a)^n\}\) 的过渡矩阵，并以此证明多项式的 Taylor 公式：
+\[
+f(x)=f(a)+\frac{f'(a)}{1!}(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n,
+\]
+其中 \(f^{(n)}(x)\) 表示 \(f(x)\) 的 \(n\) 次导数。
+
+%% PDF 159 / 原印 149（§3.6 标题前）
+\par\textbf{解}\enspace 过渡矩阵（\(n+1\) 阶）容易求出为
+\[
+\symbfit{P}=\begin{pmatrix}
+1&-a&a^2&\cdots&(-1)^na^n\\
+0&1&-2a&\cdots&(-1)^{n-1}na^{n-1}\\
+0&0&1&\cdots&(-1)^{n-2}\dfrac{n(n-1)}{2!}a^{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&1
+\end{pmatrix}.
+\]
+注意 \(\symbfit{P}\) 的逆矩阵 \(\symbfit{P}^{-1}\) 可通过变换 \(x\to(x+a)\) 马上得到（不必用初等变换法求逆矩阵）：
+\[
+\symbfit{P}^{-1}=\begin{pmatrix}
+1&a&a^2&\cdots&a^n\\
+0&1&2a&\cdots&na^{n-1}\\
+0&0&1&\cdots&\dfrac{n(n-1)}{2!}a^{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&1
+\end{pmatrix}.
+\]
+设 \(f(x)=a_0+a_1x+a_2x^2+\cdots+a_nx^n\)，则 \(f(x)\) 在基 \(\{1,\allowbreak x-a,\allowbreak (x-a)^2,\allowbreak \cdots,\allowbreak (x-a)^n\}\) 下的坐标向量为
+\[
+\symbfit{P}^{-1}\begin{pmatrix}a_0\\a_1\\a_2\\\vdots\\a_n\end{pmatrix}
+=\begin{pmatrix}
+1&a&a^2&\cdots&a^n\\
+0&1&2a&\cdots&na^{n-1}\\
+0&0&1&\cdots&\dfrac{n(n-1)}{2!}a^{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&1
+\end{pmatrix}
+\begin{pmatrix}a_0\\a_1\\a_2\\\vdots\\a_n\end{pmatrix}
+=\begin{pmatrix} f(a)\\ \dfrac{f'(a)}{1!}\\ \vdots\\ \dfrac{f^{(n)}(a)}{n!}\end{pmatrix},
+\]
+由此即得结论。 \(\mdlgwhtsquare\)

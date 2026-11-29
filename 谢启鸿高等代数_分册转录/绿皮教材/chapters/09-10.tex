@@ -1,0 +1,234 @@
+\BookStarSection{最小二乘解}\label{sec:green:9.10}
+\SourcePage{446-09-10}{430}
+我们先来讨论一个几何问题。设在三维欧氏空间 $V$ 中有一个平面 $W$，平面外有一点 $C$，现在要求这一点到该平面的最短距离。为方便起见，不妨设这平面由 $V$ 的一组标准正交基 $\{e_1,e_2,e_3\}$ 中的两个向量 $e_1,e_2$ 张成（图 9.1）。
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.15]
+ \draw[->] (0,0) -- (0,2.9);
+ \draw[->] (0,0) -- (4.1,0);
+ \draw[->] (0,0) -- (-1.65,-1.65) node[right] {$W$};
+ \draw[->] (0,0) -- (-0.55,-0.55) node[right] {$e_1$};
+ \draw[->] (0,0) -- (0.8,0) node[below] {$e_2$};
+ \draw[->] (0,0) -- (0,0.8) node[left] {$e_3$};
+ \draw[->] (0,0) -- node[above] {$v$} (2.45,1.65) node[right] {$C$};
+ \draw[->] (0,0) -- node[below] {$u$} (2.45,-1.65) node[right] {$P$};
+ \draw[dashed] (2.45,1.65) -- node[right,pos=0.26] {$d$} (2.45,-1.65);
+ \node[left] at (0,0) {$O$};
+\end{tikzpicture}\\[3pt]
+\phantomsection\label{fig:9.1}\textbf{图 9.1}
+\end{center}
+
+\SourcePage{447}{431}
+$C$ 为向量 $v$ 的终点，则 $v$ 到平面 $W$ 的距离 $d$ 等于 $C$ 到垂足点 $P$ 的距离，即
+\[
+ d=\|v-u\|.
+\]
+因此只需求出 $u$，就可以求出 $d$ 来。由于 $u\in W$，故可设
+\[
+ u=\lambda_1e_1+\lambda_2e_2,
+\]
+由 $(v-u)\perp e_i$（$i=1,2$），得
+\[
+ (v-u,e_i)=0,\quad i=1,2.
+\]
+因此
+\[
+ \lambda_1=(u,e_1)=(v,e_1),\quad \lambda_2=(u,e_2)=(v,e_2),
+\]
+即
+\[
+ u=(v,e_1)e_1+(v,e_2)e_2.
+\]
+另一方面，
+\[
+ v=(v,e_1)e_1+(v,e_2)e_2+(v,e_3)e_3,
+\]
+即有
+\begin{equation}\label{eq:9.10.1}
+ d=|(v,e_3)|.
+\end{equation}
+我们称向量 $u$ 为向量 $v$ 在子空间 $W$ 上的正交投影向量。
+
+现在我们把问题提得更一般些。设 $V$ 是一个内积空间，$W$ 是 $V$ 的子空间（$W\ne V$），$v$ 是 $V$ 中的一个向量，现要在 $W$ 中找一个向量 $u$，使 $\|v-u\|$ 最小。如果这样的 $u$ 存在，则称 $u$ 是 $v$ 在 $W$ 中的正交投影向量，长度 $\|v-u\|$ 被称为 $v$ 到 $W$ 的距离。
+
+\BookEntry{定理 9.10.1}{thm:9.10.1} 设 $W$ 是有限维内积空间 $V$ 的子空间，$v\in V$，则
+
+(1) 在 $W$ 中存在唯一的向量 $u$，使 $\|v-u\|$ 最小且这时 $(v-u)\perp W$；
+
+(2) 若 $\{e_1,\cdots,e_m\}$ 是 $W$ 的标准正交基，又 $\{e_{m+1},\cdots,e_n\}$ 是 $W^\perp$ 的标准正交基，这样 $\{e_1,e_2,\cdots,e_n\}$ 就成为 $V$ 的一组标准正交基，则
+\[
+ u=(v,e_1)e_1+(v,e_2)e_2+\cdots+(v,e_m)e_m,
+\]
+\[
+ v-u=(v,e_{m+1})e_{m+1}+\cdots+(v,e_n)e_n,
+\]
+\begin{equation}\label{eq:9.10.2}
+ \|v-u\|=\left(|(v,e_{m+1})|^2+\cdots+|(v,e_n)|^2\right)^{\frac12}.
+\end{equation}
+
+\SourcePage{448}{432}
+\BookProof 设 $w$ 是 $W$ 中任一向量，要证明 $\|v-u\|\le\|v-w\|$。注意到这时 $v-w=(v-u)+(u-w)$，其中 $(v-u)\perp W$，$u-w\in W$。因此，由勾股定理有
+\[
+ \|v-w\|^2=\|v-u\|^2+\|u-w\|^2.
+\]
+若 $w\ne u$，则
+\[
+ \|v-w\|^2>\|v-u\|^2.
+\]
+这样我们不仅证明了 $\|v-u\|$ 的最小性，也证明了 $u$ 的唯一性。\qedbook
+
+现在我们举例来说明定理 9.10.1 在求最小二乘解方面的应用。在许多实际问题中我们经常会碰到所谓的“矛盾线性方程组”的求解问题。为说得更清楚一些，举一个简单的例子。
+
+在经济学中，个人的收入与消费之间存在着密切的关系。收入越多，消费水平也越高。收入较少，消费水平也较低。从一个社会整体来看，个人的平均收入与平均消费之间大致呈线性关系。若 $u$ 表示收入，$v$ 表示支出，则 $u,v$ 适合
+\begin{equation}\label{eq:9.10.3}
+ u=a+bv,
+\end{equation}
+其中 $a,b$ 是两个常数，需要根据具体的统计数据来确定。假设现在有一组统计数据表示 $3$ 年中每年的收入与消费情况（表 9.1），现要根据这一组统计数据求出 $a,b$。
+
+\begin{center}
+ \phantomsection\label{tab:9.1}\textbf{表 9.1}\qquad（单位：万元）\\[2pt]
+ \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}c|ccc}
+ \hline
+ 年&1&2&3\\
+ \hline
+ $u$&1.6&1.7&2.0\\
+ $v$&1.2&1.4&1.8\\
+ \hline
+ \end{tabular*}
+\end{center}
+
+将 $u,v$ 的值代入 \eqref{eq:9.10.3} 式得到一个两个未知数 $3$ 个方程式的线性方程组：
+\[
+ \begin{cases}
+ a+1.2b=1.6,\\
+ a+1.4b=1.7,\\
+ a+1.8b=2.0.
+ \end{cases}
+\]
+从第一、第二个方程式可求出 $a=1$，$b=0.5$，代入第三个方程式：
+\[
+ 1+1.8\times0.5=1.9\ne2.0,
+\]
+这说明上面的线性方程组无解。那么这样一来是不是说我们的问题就没有意义了呢？当然不是！事实上，收入与消费的关系通常极为复杂，我们把它当成线性关系
+
+\SourcePage{449}{433}
+只是一种近似的假设。另外，统计数据本身不可避免地会产生误差，也就是说统计表只是实际情况的近似反映。我们的目的是求出 $a,b$ 的值以供理论分析之用。既然统计数据有误差，就不可能也没有必要求出 $a,b$ 的精确解。此矛盾的出现并不意味着我们因此而束手无策了。我们可以对 $a,b$ 提出这样的要求：求出 $a$ 与 $b$，使得到的关系式 $u=a+bv$ 能尽可能好地符合实际情形。用数学语言来说就是求 $a,b$，使平方偏差
+\[
+ \bigl((a+1.2b)-1.6\bigr)^2+\bigl((a+1.4b)-1.7\bigr)^2+
+ \bigl((a+1.8b)-2.0\bigr)^2
+\]
+取最小值。这就是所谓的最小二乘问题。一般来说，为了使理论关系式更符合实际，通常要求统计数据多一点，即方程式的个数多一点。
+
+如何求“最小二乘解”？让我们来作一些理论上的分析。假设有下列矛盾线性方程组：
+\[
+\begin{cases}
+ a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+ a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+ \qquad\cdots\cdots\\
+ a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m,
+\end{cases}
+\]
+其中 $m>n$，它的系数矩阵记为 $A$。为方便，将上述线性方程组写为矩阵形式：
+\begin{equation}\label{eq:9.10.4}
+ Ax=\beta,
+\end{equation}
+其中
+\[
+ x=\begin{pmatrix}x_1\\x_2\\\vdots\\x_n\end{pmatrix},\quad
+ \beta=\begin{pmatrix}b_1\\b_2\\\vdots\\b_m\end{pmatrix}.
+\]
+现要求出 $x$，使
+\[
+ \sum_{i=1}^{m}\left(\sum_{j=1}^{n}a_{ij}x_j-b_i\right)^2
+\]
+取最小值。记
+\[
+ \alpha_1=\begin{pmatrix}a_{11}\\a_{21}\\\vdots\\a_{m1}\end{pmatrix},\quad
+ \alpha_2=\begin{pmatrix}a_{12}\\a_{22}\\\vdots\\a_{m2}\end{pmatrix},\quad
+ \cdots,\quad
+ \alpha_n=\begin{pmatrix}a_{1n}\\a_{2n}\\\vdots\\a_{mn}\end{pmatrix},
+\]
+
+\SourcePage{450}{434}
+考虑向量
+\[
+ x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n-\beta,
+\]
+这是一个 $m$ 维列向量，第 $i$ 个坐标为 $\sum_{j=1}^n a_{ij}x_j-b_i$。因此，若记 $V=\mathbb R_m$，内积取标准内积，则
+\[
+ \|(x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n)-\beta\|^2
+ =\sum_{i=1}^m\left(\sum_{j=1}^n a_{ij}x_j-b_i\right)^2.
+\]
+而
+\[
+ \|(x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n)-\beta\|
+ =\|Ax-\beta\|=\|\beta-Ax\|.
+\]
+当 $x_1,x_2,\cdots,x_n$ 变动时，$x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n$ 就是由 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 张成的 $V$ 的子空间，记为 $W$。要使 $\|\beta-Ax\|$ 取最小值，实际上就是要求 $\beta$ 到 $W$ 的距离。由定理 9.10.1 知道，只需取 $\beta$ 在 $W$ 上的正交投影向量 $\gamma$ 就可以了。于是求方程组 \eqref{eq:9.10.4} 的最小二乘解又归结为求下列线性方程组的解：
+\begin{equation}\label{eq:9.10.5}
+ Ax=\gamma.
+\end{equation}
+由定理 9.10.1 知道这样的解总是存在的。我们可以按照定理 9.10.1 中的办法先求 $W$ 的标准正交基，再扩展为 $V$ 的标准正交基，从而求出 $\gamma$，最后解线性方程组 \eqref{eq:9.10.5} 便可求出 $x$。但是这样做比较麻烦，我们希望能有一个比较简便的方法求出 $x$ 来。
+
+首先我们注意到在实际问题中，矩阵 $A$ 的秩通常都等于 $n$。因此，可设 $A$ 是列满秩阵，即 $\operatorname{r}(A)=n$。这也就是说，向量 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 线性无关，$W$ 是由 $\alpha_1,\alpha_2,\cdots,\alpha_n$ 张成的 $n$ 维子空间。设
+\begin{equation}\label{eq:9.10.6}
+ \gamma=x_1\alpha_1+x_2\alpha_2+\cdots+x_n\alpha_n,
+\end{equation}
+由定理 9.10.1 知道 $(\beta-\gamma)\perp W$，因此 $(\beta-\gamma)\perp\alpha_i$（$i=1,2,\cdots,n$），即 $((\beta-\gamma),\alpha_i)=0$，或者 $(\gamma,\alpha_i)=(\beta,\alpha_i)$。这样便有下列线性方程组：
+\[
+\begin{cases}
+ (\alpha_1,\alpha_1)x_1+(\alpha_2,\alpha_1)x_2+\cdots+(\alpha_n,\alpha_1)x_n=(\beta,\alpha_1),\\
+ (\alpha_1,\alpha_2)x_1+(\alpha_2,\alpha_2)x_2+\cdots+(\alpha_n,\alpha_2)x_n=(\beta,\alpha_2),\\
+ \qquad\qquad\cdots\cdots\\
+ (\alpha_1,\alpha_n)x_1+(\alpha_2,\alpha_n)x_2+\cdots+(\alpha_n,\alpha_n)x_n=(\beta,\alpha_n).
+\end{cases}
+\]
+
+\SourcePage{451}{435}
+若记 $A'$ 为 $A$ 的转置，则上面的方程组可写为矩阵形式：
+\[
+ A'Ax=A'\beta.
+\]
+由于 $A$ 的秩为 $n$，故 $A'A$ 的秩也是 $n$，即 $A'A$ 为 $n$ 阶非异阵，于是
+\[
+ x=(A'A)^{-1}A'\beta.
+\]
+这就是线性方程组 \eqref{eq:9.10.4} 的最小二乘解。
+
+下面我们来求前面例子中提出的线性方程组的最小二乘解：
+\[
+ \begin{cases}
+ a+1.2b=1.6,\\
+ a+1.4b=1.7,\\
+ a+1.8b=2.0.
+ \end{cases}
+\]
+这时
+\[
+ A=\begin{pmatrix}1&1.2\\1&1.4\\1&1.8\end{pmatrix},\quad
+ A'=\begin{pmatrix}1&1&1\\1.2&1.4&1.8\end{pmatrix},\quad
+ \beta=\begin{pmatrix}1.6\\1.7\\2.0\end{pmatrix}.
+\]
+不难看出 $A$ 的秩等于 $2$，并通过计算得
+\[
+ A'A=\begin{pmatrix}3&4.4\\4.4&6.64\end{pmatrix},\quad
+ (A'A)^{-1}=\frac1{0.56}\begin{pmatrix}6.64&-4.4\\-4.4&3\end{pmatrix},
+\]
+\[
+ A'\beta=\begin{pmatrix}5.3\\7.9\end{pmatrix},\quad
+ (A'A)^{-1}A'\beta=\frac1{0.56}\begin{pmatrix}0.432\\0.38\end{pmatrix}
+ \approx\begin{pmatrix}0.77\\0.68\end{pmatrix}.
+\]
+由此得最小二乘解（近似值）：
+\[
+ \begin{cases}a=0.77,\\b=0.68.\end{cases}
+\]
+因此，收入与消费的关系式为
+\[
+ u=0.77+0.68v.
+\]
+
+\ExerciseHeading{9.10}
+\begin{enumerate}
+\item 设 $A$ 为 $m\times n$ 实矩阵，求证：对任意的 $m$ 维实列向量 $\beta$，$n$ 元线性方程组 $A'Ax=A'\beta$ 一定有解。
+\end{enumerate}

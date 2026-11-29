@@ -1,0 +1,322 @@
+% PDF 023 / 原印 13
+\section{递推法与数学归纳法}
+\textbf{递推法}\enspace 按行或列展开行列式，比较原行列式和降阶后行列式的异同，找出递推关系。如降阶一次仍看不出关系，可再降一次试试。从递推式求通式往往需要一定的技巧，读者可细心体会之。
+
+\par\indent 注\enspace 为了方便从递推式求通式，我们可以递归地定义 \(n\,(n\ge0)\) 阶行列式的值。定义 \(0\) 阶行列式的值等于 \(1\)。假设 \(n-1\) 阶行列式的值已定义好，则 \(n\) 阶行列式 \(|\symbfit{A}|\) 的值定义为
+\[
+|\symbfit{A}|=a_{11}M_{11}-a_{21}M_{21}+\cdots+(-1)^{n+1}a_{n1}M_{n1},
+\]
+其中 \(M_{i1}\) 是第 \((i,1)\) 元 \(a_{i1}\) 的余子式。显然，\(1\) 阶行列式 \(|a_{11}|=a_{11}M_{11}=a_{11}\)。因此上述定义相容于 \S\S\ 1.1.1 中 \(n\,(n\ge1)\) 阶行列式值的递归定义，这也说明：\(0\) 阶行列式的值定义为 \(1\) 是合理的。
+
+\BookEntry{例 1.13}{ex:1.13}（三对角行列式）\enspace 求下列行列式的递推关系式（空白处均为 \(0\)）：
+\[
+D_n=\begin{vmatrix}
+a_1&b_1&&&&\\
+c_1&a_2&b_2&&&\\
+&c_2&a_3&\ddots&&\\
+&&\ddots&\ddots&\ddots&\\
+&&&\ddots&a_{n-1}&b_{n-1}\\
+&&&&c_{n-1}&a_n
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 当 \(n\ge2\) 时，注意到 \(a_n\) 的余子式是 \(D_{n-1}\)，\(b_{n-1}\) 的余子式中 \(c_{n-1}\) 的余子式是 \(D_{n-2}\)，故 \(D_n\) 按最后一列进行展开可得
+\[
+D_n=a_nD_{n-1}-b_{n-1}c_{n-1}D_{n-2}\,(n\ge2),\quad D_0=1,\quad D_1=a_1.\ \mdlgwhtsquare
+\]
+\par\indent 注\enspace 令 \(b_1=\cdots=b_{n-1}=1,\ c_1=\cdots=c_{n-1}=-1\)，则行列式 \(D_n\) 与连分数密切相关（参考解答题 8）。进一步，令 \(a_1=\cdots=a_n=1\)，则行列式 \(D_n\) 满足：
+\[
+D_n=D_{n-1}+D_{n-2}\,(n\ge2),\quad D_0=1,\quad D_1=1,
+\]
+这就是著名的 Fibonacci 数列。
+
+% PDF 024 / 原印 14
+\BookEntry{例 1.14}{ex:1.14}计算 \(n\) 阶行列式（\(bc\ne0\)）：
+\[
+D_n=\begin{vmatrix}
+a&b&&&&\\
+c&a&b&&&\\
+&c&a&b&&\\
+&&\ddots&\ddots&\ddots&\\
+&&&c&a&b\\
+&&&&c&a
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 由\hyperref[ex:1.13]{例 1.13} 可知递推式为 \(D_n=aD_{n-1}-bcD_{n-2}\,(n\ge2)\)。为方便后面计算通项，可由 \(D_0=1,\ D_1=a\) 解出 \(D_{-1}=0\)。令 \(a=\alpha+\beta,\ bc=\alpha\beta\)，则
+\[
+D_n-\alpha D_{n-1}=\beta(D_{n-1}-\alpha D_{n-2}),\quad
+D_n-\beta D_{n-1}=\alpha(D_{n-1}-\beta D_{n-2}).
+\]
+于是
+\[
+D_n-\alpha D_{n-1}=\beta^n,\quad D_n-\beta D_{n-1}=\alpha^n.
+\]
+因此，若 \(a^2\ne4bc\)（即 \(\alpha\ne\beta\)），则
+\[D_n=\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta};\]
+若 \(a^2=4bc\)（即 \(\alpha=\beta\)），则
+\[D_n=(n+1)\left(\frac a2\right)^n.\ \mdlgwhtsquare\]
+\par\indent 注\enspace 对由递推式决定的数列如何求其通项一般来说并不容易，如果在递推式中系数为常数，我们将有一个统一的方法来处理，参考\hyperref[ex:6.54]{例 6.54}。
+
+\BookEntry{例 1.15}{ex:1.15}求证：\(n\) 阶行列式
+\[
+|\symbfit{A}|=\begin{vmatrix}
+\cos x&1&0&0&\cdots&0&0&0\\
+1&2\cos x&1&0&\cdots&0&0&0\\
+0&1&2\cos x&1&\cdots&0&0&0\\
+\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\
+0&0&0&0&\cdots&1&2\cos x&1\\
+0&0&0&0&\cdots&0&1&2\cos x
+\end{vmatrix}=\cos nx.
+\]
+
+% PDF 025 / 原印 15
+\par\indent 证明\enspace 由行列式的性质 6，将 \(|\symbfit{A}|\) 的第一列进行拆分，可得
+\begin{align*}
+|\symbfit{A}|&=\begin{vmatrix}
+2\cos x&1&0&0&\cdots&0&0&0\\
+1&2\cos x&1&0&\cdots&0&0&0\\
+0&1&2\cos x&1&\cdots&0&0&0\\
+\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\
+0&0&0&0&\cdots&1&2\cos x&1\\
+0&0&0&0&\cdots&0&1&2\cos x
+\end{vmatrix}\\
+&\quad-\begin{vmatrix}
+\cos x&1&0&0&\cdots&0&0&0\\
+0&2\cos x&1&0&\cdots&0&0&0\\
+0&1&2\cos x&1&\cdots&0&0&0\\
+\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\
+0&0&0&0&\cdots&1&2\cos x&1\\
+0&0&0&0&\cdots&0&1&2\cos x
+\end{vmatrix}\\
+&=D_n-\cos xD_{n-1},
+\end{align*}
+其中 \(D_n\) 是形如\hyperref[ex:1.14]{例 1.14} 的行列式，其中 \(a=2\cos x,\ b=c=1\)。根据\hyperref[ex:1.14]{例 1.14} 的结论，可以事先解出：\(\alpha=\cos x+\mathrm i\sin x,\ \beta=\cos x-\mathrm i\sin x\)。
+
+若 \(x\ne k\pi\,(k\in\mathbb Z)\)，则 \(\alpha\ne\beta\)，从而
+\begin{align*}
+D_n&=\frac{\alpha^{n+1}-\beta^{n+1}}{\alpha-\beta}\\
+&=\frac{(\cos(n+1)x+\mathrm i\sin(n+1)x)-(\cos(n+1)x-\mathrm i\sin(n+1)x)}
+{(\cos x+\mathrm i\sin x)-(\cos x-\mathrm i\sin x)}\\
+&=\frac{\sin(n+1)x}{\sin x},\\
+|\symbfit{A}|&=D_n-\cos xD_{n-1}=\frac{\sin(n+1)x-\cos x\sin nx}{\sin x}\\
+&=\cos nx.
+\end{align*}
+若 \(x=k\pi\,(k\in\mathbb Z)\)，则 \(\alpha=\beta\)，从而
+\begin{align*}
+D_n&=(n+1)\left(\frac a2\right)^n=(n+1)(\cos x)^n=(n+1)(-1)^{kn},\\
+|\symbfit{A}|&=D_n-\cos xD_{n-1}=(n+1)(-1)^{kn}-(-1)^kn(-1)^{k(n-1)}\\
+&=(-1)^{kn}=\cos nx.\ \mdlgwhtsquare
+\end{align*}
+
+% PDF 026 / 原印 16
+\BookEntry{例 1.16}{ex:1.16}计算 \(n\) 阶行列式：
+\[
+D_n=\begin{vmatrix}
+x_1&y&y&\cdots&y&y\\
+z&x_2&y&\cdots&y&y\\
+z&z&x_3&\cdots&y&y\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+z&z&z&\cdots&x_{n-1}&y\\
+z&z&z&\cdots&z&x_n
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 对第 \(n\) 列进行拆分即可得到递推公式：
+\begingroup\setlength{\arraycolsep}{3pt}
+\begin{align*}
+D_n&=\begin{vmatrix}
+x_1&y&y&\cdots&y&y+0\\
+z&x_2&y&\cdots&y&y+0\\
+z&z&x_3&\cdots&y&y+0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+z&z&z&\cdots&x_{n-1}&y+0\\
+z&z&z&\cdots&z&y+x_n-y
+\end{vmatrix}\\
+&=\begin{vmatrix}
+x_1&y&y&\cdots&y&y\\
+z&x_2&y&\cdots&y&y\\
+z&z&x_3&\cdots&y&y\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+z&z&z&\cdots&x_{n-1}&y\\
+z&z&z&\cdots&z&y
+\end{vmatrix}+
+\begin{vmatrix}
+x_1&y&y&\cdots&y&0\\
+z&x_2&y&\cdots&y&0\\
+z&z&x_3&\cdots&y&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+z&z&z&\cdots&x_{n-1}&0\\
+z&z&z&\cdots&z&x_n-y
+\end{vmatrix}\\
+&=\begin{vmatrix}
+x_1-z&y-z&y-z&\cdots&y-z&0\\
+0&x_2-z&y-z&\cdots&y-z&0\\
+0&0&x_3-z&\cdots&y-z&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&x_{n-1}-z&0\\
+z&z&z&\cdots&z&y
+\end{vmatrix}+(x_n-y)D_{n-1}\\
+&=(x_n-y)D_{n-1}+y\prod_{i=1}^{n-1}(x_i-z).
+\end{align*}
+\endgroup
+同理（转置）有
+\[
+D_n=(x_n-z)D_{n-1}+z\prod_{i=1}^{n-1}(x_i-y).
+\]
+
+% PDF 027 / 原印 17
+若 \(y\ne z\)，解得
+\[
+D_n=\frac1{z-y}\left[z\prod_{i=1}^n(x_i-y)-y\prod_{i=1}^n(x_i-z)\right];
+\]
+若 \(y=z\)，由递推可得
+\[
+D_n=\prod_{i=1}^n(x_i-y)+y\sum_{i=1}^n\prod_{j\ne i}(x_j-y).\ \mdlgwhtsquare
+\]
+
+\BookEntry{例 1.17}{ex:1.17}求下列 \(n\) 阶行列式的值：
+\[
+D_n=\begin{vmatrix}
+1-a_1&a_2&0&0&\cdots&0&0\\
+-1&1-a_2&a_3&0&\cdots&0&0\\
+0&-1&1-a_3&a_4&\cdots&0&0\\
+\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&0&\cdots&-1&1-a_n
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 将所有行加到第一行上，再按第一行展开可得 \(D_n=-a_1D_{n-1}+1\)，这里 \(D_{n-i}\) 表示以 \(a_{i+1},\cdots,a_n\) 为未定元的 \(n-i\) 阶行列式。由递推不难得到
+\[
+D_n=1-a_1+a_1a_2-a_1a_2a_3+\cdots+(-1)^na_1a_2\cdots a_n.\ \mdlgwhtsquare
+\]
+\BookEntry{例 1.18}{ex:1.18}（Cauchy 行列式）\enspace 计算 \(n\) 阶行列式：
+\[
+|\symbfit{A}|=\begin{vmatrix}
+(a_1+b_1)^{-1}&(a_1+b_2)^{-1}&\cdots&(a_1+b_n)^{-1}\\
+(a_2+b_1)^{-1}&(a_2+b_2)^{-1}&\cdots&(a_2+b_n)^{-1}\\
+\vdots&\vdots&&\vdots\\
+(a_n+b_1)^{-1}&(a_n+b_2)^{-1}&\cdots&(a_n+b_n)^{-1}
+\end{vmatrix}.
+\]
+\par\indent 解\enspace 记 \(|\symbfit{A}|\) 为 \(D_n\)，我们来求 \(D_n\) 与 \(D_{n-1}\) 之间的递推公式。注意下面计算中的第一步是将行列式的前 \(n-1\) 列每列都减去第 \(n\) 列；第三步是将行列式的前 \(n-1\) 行每行都减去第 \(n\) 行；第二步和第四步都是提取公因式。
+
+% PDF 028 / 原印 18
+\begingroup
+\setlength{\arraycolsep}{3pt}
+\begin{align*}
+D_n&=\begin{vmatrix}
+\dfrac{1}{a_{1}+b_{1}}&\cdots&\dfrac{1}{a_{1}+b_{n-1}}&\dfrac{1}{a_{1}+b_{n}}\\
+\vdots&&\vdots&\vdots\\
+\dfrac{1}{a_{n-1}+b_{1}}&\cdots&\dfrac{1}{a_{n-1}+b_{n-1}}&\dfrac{1}{a_{n-1}+b_{n}}\\
+\dfrac{1}{a_{n}+b_{1}}&\cdots&\dfrac{1}{a_{n}+b_{n-1}}&\dfrac{1}{a_{n}+b_{n}}
+\end{vmatrix}\\
+&=\begin{vmatrix}
+\dfrac{b_{n}-b_{1}}{(a_{1}+b_{1})(a_{1}+b_{n})}&\cdots&\dfrac{b_{n}-b_{n-1}}{(a_{1}+b_{n-1})(a_{1}+b_{n})}&\dfrac{1}{a_{1}+b_{n}}\\
+\vdots&&\vdots&\vdots\\
+\dfrac{b_{n}-b_{1}}{(a_{n-1}+b_{1})(a_{n-1}+b_{n})}&\cdots&\dfrac{b_{n}-b_{n-1}}{(a_{n-1}+b_{n-1})(a_{n-1}+b_{n})}&\dfrac{1}{a_{n-1}+b_{n}}\\
+\dfrac{b_{n}-b_{1}}{(a_{n}+b_{1})(a_{n}+b_{n})}&\cdots&\dfrac{b_{n}-b_{n-1}}{(a_{n}+b_{n-1})(a_{n}+b_{n})}&\dfrac{1}{a_{n}+b_{n}}
+\end{vmatrix}\\
+&=\frac{\prod_{i=1}^{n-1}(b_n-b_i)}{\prod_{j=1}^{n}(a_j+b_n)}\cdot\begin{vmatrix}
+\dfrac{1}{a_{1}+b_{1}}&\cdots&\dfrac{1}{a_{1}+b_{n-1}}&1\\
+\vdots&&\vdots&\vdots\\
+\dfrac{1}{a_{n-1}+b_{1}}&\cdots&\dfrac{1}{a_{n-1}+b_{n-1}}&1\\
+\dfrac{1}{a_{n}+b_{1}}&\cdots&\dfrac{1}{a_{n}+b_{n-1}}&1
+\end{vmatrix}\\
+&=\frac{\prod_{i=1}^{n-1}(b_n-b_i)}{\prod_{j=1}^{n}(a_j+b_n)}\cdot\begin{vmatrix}
+\dfrac{a_{n}-a_{1}}{(a_{1}+b_{1})(a_{n}+b_{1})}&\cdots&\dfrac{a_{n}-a_{1}}{(a_{1}+b_{n-1})(a_{n}+b_{n-1})}&0\\
+\vdots&&\vdots&\vdots\\
+\dfrac{a_{n}-a_{n-1}}{(a_{n-1}+b_{1})(a_{n}+b_{1})}&\cdots&\dfrac{a_{n}-a_{n-1}}{(a_{n-1}+b_{n-1})(a_{n}+b_{n-1})}&0\\
+\dfrac{1}{a_{n}+b_{1}}&\cdots&\dfrac{1}{a_{n}+b_{n-1}}&1
+\end{vmatrix}\\
+&=\frac{\prod_{i=1}^{n-1}(a_n-a_i)(b_n-b_i)}{\prod_{j=1}^n(a_j+b_n)\prod_{k=1}^{n-1}(a_n+b_k)}\cdot\begin{vmatrix}
+\dfrac{1}{a_{1}+b_{1}}&\cdots&\dfrac{1}{a_{1}+b_{n-1}}\\
+\vdots&&\vdots&\\
+\dfrac{1}{a_{n-1}+b_{1}}&\cdots&\dfrac{1}{a_{n-1}+b_{n-1}}
+\end{vmatrix}\\
+&=\frac{\prod_{i=1}^{n-1}(a_n-a_i)(b_n-b_i)}{\prod_{j=1}^n(a_j+b_n)\prod_{k=1}^{n-1}(a_n+b_k)}\cdot D_{n-1}.
+\end{align*}
+\endgroup
+
+% PDF 029 / 原印 19
+\WhiteErrataSource{29}%
+不断递推下去即得
+\[
+|\symbfit{A}|=\prod_{1\le i<j\le n}(a_j-a_i)(b_j-b_i)\left/\prod_{i,j=1}^n(a_i+b_j)\right..\ \mdlgwhtsquare
+\]
+\textbf{数学归纳法}\enspace 本质上也是一种递推法，但须事先知道结论。因此有时可以先猜出结论，然后再归纳地证明它。
+
+\BookEntry{例 1.19}{ex:1.19}设 \(n\) 阶行列式
+\[
+A_n=\begin{vmatrix}
+a_0+a_1&a_1&0&0&\cdots&0&0\\
+a_1&a_1+a_2&a_2&0&\cdots&0&0\\
+0&a_2&a_2+a_3&a_3&\cdots&0&0\\
+\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&0&\cdots&a_{n-1}&a_{n-1}+a_n
+\end{vmatrix},
+\]
+求证：
+\[
+A_n=\sum_{i=0}^n\ \prod_{\substack{0\le j\le n\\j\ne i}} a_j.
+\]
+\par\indent 证明\enspace 对阶数 \(n\) 进行归纳，\(n=1,2\) 时结论显然成立。假设阶数小于 \(n\) 时结论成立，现证明 \(n\) 阶的情形。由\hyperref[ex:1.13]{例 1.13} 可知递推式为 \(A_n=(a_{n-1}+a_n)A_{n-1}-a_{n-1}^2A_{n-2}\)，记 \(P_k=\prod_{j=0}^k a_j\)，\(S_k=\sum_{i=0}^k\prod_{0\le j\le k,\ j\ne i}a_j\)。于是 \(S_k=P_{k-1}+a_kS_{k-1}\)。把归纳假设代入递推式，得 \(A_n=a_nS_{n-1}+a_{n-1}(S_{n-1}-a_{n-1}S_{n-2})=a_nS_{n-1}+P_{n-1}=S_n\)。\(\mdlgwhtsquare\)
+
+\par\indent 例 1.15 的证法 2\enspace 对阶数 \(n\) 进行归纳，\(n=1,2\) 时结论显然成立。假设阶数小于 \(n\) 时结论成立，现证明 \(n\) 阶的情形。由\hyperref[ex:1.13]{例 1.13} 可知递推式为 \(A_n=2\cos x A_{n-1}-A_{n-2}\)，将归纳假设代入上面的式子即得结论。\(\mdlgwhtsquare\)
+
+\par\indent 例 1.17 的解法 2\enspace 假设我们已经知道了结论，现对阶数 \(n\) 进行归纳，\(n=1,2\) 时结论显然成立。假设阶数小于 \(n\) 时结论成立，现证明 \(n\) 阶的情形。由\hyperref[ex:1.13]{例 1.13} 可知递推式为 \(D_n=(1-a_n)D_{n-1}+a_nD_{n-2}=D_{n-1}-a_n(D_{n-1}-D_{n-2})\)，这里 \(D_{n-i}\) 表示以 \(a_1,\cdots,a_{n-i}\) 为未定元的 \(n-i\) 阶行列式，将归纳假设代入上面的式子即得结论。\(\mdlgwhtsquare\)
+
+\BookEntry{例 1.20}{ex:1.20}设 \(n\,(n>2)\) 阶行列式 \(|\symbfit{A}|\) 的所有元素或为 \(1\) 或为 \(-1\)，求证：\(|\symbfit{A}|\) 的绝对值小于等于 \(\frac23n!\)。
+\par\indent 证明\enspace 对阶数 \(n\) 进行归纳。当 \(n=3\) 时，将 \(|\symbfit{A}|\) 的第一列中元素等于 \(-1\) 的行乘以 \(-1\)，\(|\symbfit{A}|\) 的绝对值不变，因此不妨设 \(|\symbfit{A}|\) 的第一列元素全是 \(1\)。用同样方法将 \(|\symbfit{A}|\)%
+% PDF 030 / 原印 20
+的第一行除 \((1,1)\) 元素外的元素全变成 \(-1\)。将第一列加到第二、第三列上，可得
+\[
+\operatorname{abs}(|\symbfit{A}|)=\operatorname{abs}\left(\begin{vmatrix}
+1&0&0\\
+1&a&b\\
+1&c&d
+\end{vmatrix}\right),
+\]
+其中 \(\operatorname{abs}\) 表示绝对值。由于 \(a,b,c,d\) 为 \(0\) 或 \(2\)，故 \(\operatorname{abs}(|\symbfit{A}|)=\operatorname{abs}(ad-bc)\le4=\frac23 3!\)。
+
+假设 \(n-1\) 阶时结论成立，现证 \(n\) 阶的情形。将 \(|\symbfit{A}|\) 按第一行展开：
+\[
+|\symbfit{A}|=a_{11}A_{11}+a_{12}A_{12}+\cdots+a_{1n}A_{1n}.
+\]
+因为 \(a_{1i}=\pm1\)，故
+\begin{align*}
+\operatorname{abs}(|\symbfit{A}|)&\le\operatorname{abs}(A_{11})+\operatorname{abs}(A_{12})+\cdots+\operatorname{abs}(A_{1n})\\
+&\le n\cdot\frac23(n-1)!=\frac23 n!.\ \mdlgwhtsquare
+\end{align*}
+\BookEntry{例 1.21}{ex:1.21}设 \(f_{ij}(t)\) 是可微函数，
+\[
+F(t)=\begin{vmatrix}
+f_{11}(t)&f_{12}(t)&\cdots&f_{1n}(t)\\
+f_{21}(t)&f_{22}(t)&\cdots&f_{2n}(t)\\
+\vdots&\vdots&&\vdots\\
+f_{n1}(t)&f_{n2}(t)&\cdots&f_{nn}(t)
+\end{vmatrix},
+\]
+求证：\(\dfrac{\mathrm d}{\mathrm dt}F(t)=\displaystyle\sum_{j=1}^nF_j(t)\)，其中
+\[
+F_j(t)=\begin{vmatrix}
+f_{11}(t)&f_{12}(t)&\cdots&\dfrac{\mathrm d}{\mathrm dt}f_{1j}(t)&\cdots&f_{1n}(t)\\
+f_{21}(t)&f_{22}(t)&\cdots&\dfrac{\mathrm d}{\mathrm dt}f_{2j}(t)&\cdots&f_{2n}(t)\\
+\vdots&\vdots&&\vdots&&\vdots\\
+f_{n1}(t)&f_{n2}(t)&\cdots&\dfrac{\mathrm d}{\mathrm dt}f_{nj}(t)&\cdots&f_{nn}(t)
+\end{vmatrix}.
+\]
+\par\indent 证明\enspace 对阶数 \(n\) 进行归纳，\(n=1\) 时显然成立。设结论对 \(n-1\) 阶行列式成立，现证 \(n\) 阶行列式的情形。将 \(F(t)\) 按第一列展开：
+\[
+F(t)=f_{11}(t)A_{11}(t)+f_{21}(t)A_{21}(t)+\cdots+f_{n1}(t)A_{n1}(t),
+\]
+
+% PDF 031 / 原印 21，§1.5 之前
+其中 \(A_{i1}(t)\) 是元素 \(f_{i1}(t)\) 的代数余子式。对上式两边求导数并记 \(A_{ij}^k(t)\) 为对 \(A_{ij}(t)\) 的第 \(k\) 列元素求导数后得到的行列式，则
+\begin{align*}
+\frac{\mathrm d}{\mathrm dt}F(t)
+&=\frac{\mathrm d}{\mathrm dt}\left(\sum_{i=1}^nf_{i1}(t)A_{i1}(t)\right)
+ =\sum_{i=1}^nf'_{i1}(t)A_{i1}(t)+\sum_{i=1}^nf_{i1}(t)A'_{i1}(t)\\
+&=F_1(t)+\sum_{i=1}^nf_{i1}(t)\left(\sum_{k=1}^{n-1}A_{i1}^k(t)\right)
+ =F_1(t)+\sum_{k=1}^{n-1}\sum_{i=1}^nf_{i1}(t)A_{i1}^k(t).
+\end{align*}
+由行列式的定义可知 \(\displaystyle\sum_{i=1}^n f_{i1}(t)A_{i1}^k(t)=F_{k+1}(t)\,(1\le k\le n-1)\)，故
+\[
+\frac{\mathrm d}{\mathrm dt}F(t)=F_1(t)+F_2(t)+\cdots+F_n(t).\ \mdlgwhtsquare
+\]

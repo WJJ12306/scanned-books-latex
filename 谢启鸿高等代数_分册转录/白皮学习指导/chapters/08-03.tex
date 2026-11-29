@@ -1,0 +1,151 @@
+% 源 PDF 第 453 页；原印第 443 页（自 §8.3 标题起）
+\section{归纳法的应用}\label{sec:8.3}
+数学归纳法是讨论二次型与相关矩阵问题的常用方法之一。注意到\hyperref[ex:8.7]{例 8.7} 的证明过程展示了这样一种方法，例如有一个分块对称矩阵 $\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{C}\\\symbfit{C}'&\symbfit{B}\end{pmatrix}$，其中 $\symbfit{A}$ 是可逆矩阵，则通过对称分块初等变换可用 $\symbfit{A}$ 同时消去 $\symbfit{C}$ 与 $\symbfit{C}'$，从而得到分块对角矩阵 $\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{B}-\symbfit{C}'\symbfit{A}^{-1}\symbfit{C}\end{pmatrix}$。此时矩阵 $\symbfit{A},\symbfit{B}-\symbfit{C}'\symbfit{A}^{-1}\symbfit{C}$ 的阶都比 $\symbfit{M}$ 的阶低，如果问题的条件和结论在合同关系下不改变，则上述过程就是运用归纳法的基础。事实上，正定阵的判定准则之一，即实对称矩阵 $\symbfit{A}$ 是正定阵的充要条件是 $\symbfit{A}$ 的顺序主子式全大于零，就是通过上述方法证明的。下面我们再来看几个典型的例题。
+
+\BookEntry{例 8.12}{ex:8.12} 证明下列关于 $n$ 阶实对称矩阵 $\symbfit{A}=(a_{ij})$ 的命题等价：
+
+(1) $\symbfit{A}$ 是正定阵；
+
+(2) 存在主对角元全等于 $1$ 的上三角矩阵 $\symbfit{B}$ 和主对角元全为正数的对角矩阵 $\symbfit{D}$，使得 $\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}$；
+
+(3) 存在主对角元全为正数的上三角矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。
+
+% 源 PDF 第 454 页；原印第 444 页
+证明\enspace (1) $\Rightarrow$ (2)：只要证明存在主对角元全为 $1$ 的上三角矩阵 $\symbfit{T}$，使得 $\symbfit{T}'\symbfit{A}\symbfit{T}=\symbfit{D}$ 是正定对角矩阵即可。因为一旦得证，$\symbfit{B}=\symbfit{T}^{-1}$ 也是主对角元全为 $1$ 的上三角矩阵，并且 $\symbfit{A}=\symbfit{B}'\symbfit{D}\symbfit{B}$。对阶数 $n$ 进行归纳，当 $n=1$ 时结论显然成立。假设对 $n-1$ 阶正定阵结论成立，现证明 $n$ 阶正定阵的情形。设 $\symbfit{A}=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix}$，其中 $\symbfit{A}_{n-1}$ 是 $n-1$ 阶矩阵，$\symbfit{\alpha}$ 是 $n-1$ 维列向量。因为 $\symbfit{A}$ 正定，所以 $\symbfit{A}_{n-1}$ 是 $n-1$ 阶正定阵，从而是可逆矩阵。考虑如下对称分块初等变换：
+\[
+\begin{aligned}
+&\begin{pmatrix}\symbfit{I}_{n-1}&\symbfit{O}\\-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}&1\end{pmatrix}
+\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix}
+\begin{pmatrix}\symbfit{I}_{n-1}&-\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\\\symbfit{O}&1\end{pmatrix}\\
+&\qquad=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{O}\\\symbfit{O}&a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\end{pmatrix},
+\end{aligned}
+\]
+由 $\symbfit{A}$ 的正定性可得 $a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}>0$。再由归纳假设，存在主对角元全为 $1$ 的 $n-1$ 阶上三角矩阵 $\symbfit{T}_{n-1}$，使得 $\symbfit{T}_{n-1}'\symbfit{A}_{n-1}\symbfit{T}_{n-1}=\symbfit{D}_{n-1}$ 是 $n-1$ 阶正定对角矩阵。令
+\[
+\symbfit{T}=\begin{pmatrix}\symbfit{I}_{n-1}&-\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\\\symbfit{O}&1\end{pmatrix}
+\begin{pmatrix}\symbfit{T}_{n-1}&\symbfit{O}\\\symbfit{O}&1\end{pmatrix},
+\]
+则 $\symbfit{T}$ 是一个主对角元全为 $1$ 的 $n$ 阶上三角矩阵，使得
+\[
+\symbfit{T}'\symbfit{A}\symbfit{T}=\begin{pmatrix}
+\symbfit{D}_{n-1}&\symbfit{O}\\\symbfit{O}&a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}
+\end{pmatrix}
+\]
+是 $n$ 阶正定对角矩阵。
+
+(2) $\Rightarrow$ (3)：由 (2) 可设 $\symbfit{D}=\operatorname{diag}\{d_1,\allowbreak{}d_2,\allowbreak{}\cdots,\allowbreak{}d_n\}$，令 $s_i=\sqrt{d_i}>0$，
+\[
+\symbfit{S}=\operatorname{diag}\{s_1,s_2,\cdots,s_n\}.
+\]
+设 $\symbfit{C}=\symbfit{S}\symbfit{B}$，则 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。显然 $\symbfit{C}=\symbfit{S}\symbfit{B}$ 是主对角元全为正数的上三角矩阵。
+
+(3) $\Rightarrow$ (1)：这时 $\symbfit{A}=\symbfit{C}'\symbfit{I}_n\symbfit{C}$，故 $\symbfit{A}$ 和 $\symbfit{I}_n$ 合同，从而 $\symbfit{A}$ 正定。$\mdlgwhtsquare$
+
+注\enspace 设 $\symbfit{C}=(c_{ij})$ 为主对角元全为正数的上三角矩阵，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，则 $c_{11}c_{1j}=a_{1j}$，从而 $c_{11}=\sqrt{a_{11}}>0$，$c_{1j}=\dfrac{a_{1j}}{\sqrt{a_{11}}}\ (2\le j\le n)$，即 $\symbfit{C}$ 的第一行元素被唯一确定。同理不断地讨论下去，可得这样的 $\symbfit{C}$ 存在并被正定阵 $\symbfit{A}$ 唯一确定。因为 $\symbfit{S}$ 是由 $\symbfit{C}$ 的主对角元构成的对角矩阵，故由 $\symbfit{C}$ 的唯一性可得 $\symbfit{S}$ 的唯一性，从而可得 $\symbfit{D}=\symbfit{S}^2$ 以及 $\symbfit{B}=\symbfit{S}^{-1}\symbfit{C}$ 的唯一性。因此，例 8.12 中关于正定阵 $\symbfit{A}$ 的两种分解 (2) 和 (3) 都是存在且唯一的，其中分解 (3) 通常称为正定阵 $\symbfit{A}$ 的 Cholesky 分解。另外，上述两种分解也有非常重要的几何意义，它们与 Gram-Schmidt 正交化方法密切相关，我们将在 §\,9.3 阐述相关的细节。
+
+% 源 PDF 第 455 页；原印第 445 页
+\BookEntry{例 8.13}{ex:8.13} 设 $f(\symbfit{x})=\symbfit{x}'\symbfit{A}\symbfit{x}$ 是实二次型，相伴矩阵 $\symbfit{A}$ 的前 $n-1$ 个顺序主子式 $P_1,\allowbreak{}\cdots,\allowbreak{}P_{n-1}$ 非零，求证：经过可逆线性变换 $f$ 可化为下列标准型：
+\[
+f=P_1y_1^2+\frac{P_2}{P_1}y_2^2+\cdots+\frac{P_n}{P_{n-1}}y_n^2,
+\]
+其中 $P_n=|\symbfit{A}|$。
+
+证明\enspace 对 $n$ 用归纳法。当 $n=1$ 时结论显然成立，假设结论对 $n-1$ 成立。设
+\[
+\symbfit{A}=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix},
+\]
+由于 $|\symbfit{A}_{n-1}|=P_{n-1}\ne0$，故可对 $\symbfit{A}$ 进行下列对称分块初等变换：
+\[
+\begin{aligned}
+\symbfit{A}&=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{O}&a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\end{pmatrix}\\
+&\to\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{O}\\\symbfit{O}&a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\end{pmatrix}=\symbfit{B},
+\end{aligned}
+\]
+显然这是一个合同变换。又因为第三类分块初等变换不改变行列式的值，故
+\[
+|\symbfit{A}|=|\symbfit{A}_{n-1}|(a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}),
+\]
+即
+\[
+a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}=\frac{P_n}{P_{n-1}}.
+\]
+由归纳假设，存在可逆矩阵 $\symbfit{M}$，使得
+\[
+\symbfit{M}'\symbfit{A}_{n-1}\symbfit{M}=\operatorname{diag}\left\{P_1,\frac{P_2}{P_1},\cdots,\frac{P_{n-1}}{P_{n-2}}\right\}.
+\]
+作矩阵 $\symbfit{C}=\begin{pmatrix}\symbfit{M}&\symbfit{O}\\\symbfit{O}&1\end{pmatrix}$，则
+\[
+\symbfit{C}'\symbfit{B}\symbfit{C}=\operatorname{diag}\left\{P_1,\frac{P_2}{P_1},\cdots,\frac{P_n}{P_{n-1}}\right\}.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 8.14}{ex:8.14} 设 $\symbfit{A}$ 为 $n$ 阶正定实对称矩阵且非主对角元都是负数，求证：$\symbfit{A}^{-1}$ 的每个元素都是正数。
+
+证明\enspace 对阶数 $n$ 进行归纳。当 $n=1$ 时结论显然成立，设结论对 $n-1$ 阶成立，现证明 $n$ 阶的情形。设 $\symbfit{A}=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix}$，其中 $\symbfit{A}_{n-1}$ 是 $\symbfit{A}$ 的第 $n-1$ 个顺序主%
+% 源 PDF 第 456 页；原印第 446 页
+子阵，从而 $\symbfit{A}_{n-1}$ 是 $n-1$ 阶正定实对称矩阵且非主对角元都是负数，故由归纳假设可知 $\symbfit{A}_{n-1}^{-1}$ 的每个元素都是正数。利用分块初等变换可求出
+\[
+\symbfit{A}^{-1}=\begin{pmatrix}
+\symbfit{A}_{n-1}^{-1}+d_n^{-1}\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}
+&-d_n^{-1}\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\\
+-d_n^{-1}\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}&d_n^{-1}
+\end{pmatrix},
+\]
+其中 $d_n=a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}=|\symbfit{A}|/|\symbfit{A}_{n-1}|>0$。注意到 $\symbfit{A}_{n-1}^{-1}$ 的每个元素都是正数，且 $\symbfit{\alpha}$ 的每个元素都是负数，故 $\symbfit{A}^{-1}$ 的每个元素都是正数。$\mdlgwhtsquare$
+
+\BookEntry{例 8.15}{ex:8.15} 设 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶正定实对称矩阵，其逆阵 $\symbfit{A}^{-1}=(b_{ij})$，求证：$a_{ii}b_{ii}\ge 1$，且等号成立当且仅当 $\symbfit{A}$ 的第 $i$ 行和列的所有元素除了 $a_{ii}$ 之外全为零。
+
+证明\enspace 对换 $\symbfit{A}$ 的第 $i,\allowbreak{}n$ 行和列，可将 $a_{ii}$ 换到第 $(n,\allowbreak{}n)$ 位置，这相当于合同变换 $P_{in}\symbfit{A}P_{in}$。此时 $(P_{in}\symbfit{A}P_{in})^{-1}=P_{in}\symbfit{A}^{-1}P_{in}$，即对换了 $\symbfit{A}^{-1}$ 的第 $i,\allowbreak{}n$ 行和列，$b_{ii}$ 也换到了第 $(n,\allowbreak{}n)$ 位置。因此不失一般性，只需证明 $a_{nn}b_{nn}\ge 1$，且等号成立当且仅当 $\symbfit{A}$ 的第 $n$ 行和列的所有元素除了 $a_{nn}$ 之外全为零即可。采用与\hyperref[ex:8.14]{例 8.14} 相同的记号和论证，可得 $b_{nn}=d_n^{-1}$，再由 $\symbfit{A}_{n-1}$ 的正定性可得
+\[
+b_{nn}^{-1}=d_n=a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\le a_{nn},
+\]
+即有 $a_{nn}b_{nn}\ge 1$，且等号成立当且仅当 $\symbfit{\alpha}=\mathbf{0}$。$\mdlgwhtsquare$
+
+下面是反对称矩阵的合同标准型，它可以用典型的归纳法来证明。
+
+\BookEntry{例 8.16}{ex:8.16} 设 $\symbfit{A}$ 是 $n$ 阶反对称矩阵，则 $\symbfit{A}$ 必合同于下列形状的分块矩阵：
+\begin{equation}\label{eq:8.2}
+\operatorname{diag}\{\symbfit{S},\cdots,\symbfit{S},0,\cdots,0\},
+\end{equation}
+其中 $\symbfit{S}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$。特别地，反对称矩阵 $\symbfit{A}$ 的秩必为偶数 $2r$，其中 $r$ 是 $\symbfit{S}$ 在 $\symbfit{A}$ 的上述合同标准型中的个数。
+
+证明\enspace 对阶数 $n$ 进行归纳。当 $n=0,1$ 时结论显然成立，假设结论对阶数小于 $n$ 的反对称矩阵成立。现有 $n$ 阶反对称矩阵 $\symbfit{A}$，若 $\symbfit{A}=\symbfit{O}$，结论已成立，故设 $\symbfit{A}\ne \symbfit{O}$。由于反对称矩阵的主对角元全为零，故可设 $\symbfit{A}$ 的第 $(i,\allowbreak{}j)$ 元素 $a_{ij}\ne0\,(i<j)$，此时 $\symbfit{A}$ 的第 $(j,\allowbreak{}i)$ 元素为 $-a_{ij}$。对换 $\symbfit{A}$ 的第一行与第 $i$ 行，再对换第一列与第 $i$ 列；对换第二行与第 $j$ 行，再对换第二列与第 $j$ 列；然后将第一行乘以 $\dfrac1{a_{ij}}$，第一列乘以 $\dfrac1{a_{ij}}$；最后得到 $\symbfit{A}$ 合同于下列形状的矩阵：
+\[
+\symbfit{M}=\begin{pmatrix}\symbfit{S}&\symbfit{B}\\-\symbfit{B}'&\symbfit{A}_{n-2}\end{pmatrix},
+\]
+% 源 PDF 第 457 页；原印第 447 页
+其中 $\symbfit{A}_{n-2}$ 是 $n-2$ 阶反对称矩阵。显然 $\symbfit{S}$ 是可逆矩阵，对 $\symbfit{M}$ 作下列对称分块初等变换：第一分块行左乘 $\symbfit{B}'\symbfit{S}^{-1}$ 加到第二分块行上，再将第一分块列右乘 $(\symbfit{B}'\symbfit{S}^{-1})'=-\symbfit{S}^{-1}\symbfit{B}$ 加到第二分块列上，于是 $\symbfit{A}$ 合同于下列矩阵：
+\[
+\symbfit{N}=\begin{pmatrix}\symbfit{S}&\symbfit{O}\\\symbfit{O}&\symbfit{A}_{n-2}+\symbfit{B}'\symbfit{S}^{-1}\symbfit{B}\end{pmatrix}.
+\]
+注意到 $\symbfit{A}_{n-2}+\symbfit{B}'\symbfit{S}^{-1}\symbfit{B}$ 是 $n-2$ 阶反对称矩阵，故由归纳假设它合同于 (8.2) 式形状的矩阵，因此分块对角矩阵 $\symbfit{N}$ 也合同于 (8.2) 式形状的矩阵，结论得证。$\mdlgwhtsquare$
+
+注\enspace 本例题给出了\hyperref[ex:3.88]{例 3.88} 的另一证明。注意到在本题的证明中，我们采用的是跨度为 $2$ 的数学归纳法，故在起始步骤时需要验证 $n=1,2$ 这两种情形，但我们不难发现 $n=2$ 情形的证明完全包含在归纳过程的证明中，因此可以用 $n=0,1$ 的情形作为起始步骤。需要注意的是，$n=0$ 并不意味着存在零阶矩阵，而只是说明归纳过程已经完全结束。后面遇到跨度为 $2$ 的数学归纳法，我们通常都采用上述约定。
+
+\BookEntry{例 8.17}{ex:8.17} 求证：$n$ 阶实反对称矩阵 $\symbfit{A}$ 的行列式值总是非负实数。
+
+证明\enspace 由\hyperref[ex:8.16]{例 8.16} 可知，存在非异实矩阵 $\symbfit{C}$，使得
+\[
+\symbfit{C}'\symbfit{A}\symbfit{C}=\operatorname{diag}\{\symbfit{S},\cdots,\symbfit{S},0,\cdots,0\},
+\]
+其中 $\symbfit{S}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$。若 $\symbfit{A}$ 是奇异阵，则 $|\symbfit{A}|=0$，结论显然成立。若 $\symbfit{A}$ 是非异阵，则由上式可得 $|\symbfit{A}|\cdot|\symbfit{C}|^2=|\symbfit{S}|^{\frac n2}=1$，从而 $|\symbfit{A}|>0$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.18}{ex:8.18} 设 $\symbfit{A}$ 为 $n$ 阶实反对称矩阵，求证：
+
+(1) $|\symbfit{I}_n+\symbfit{A}|\ge 1+|\symbfit{A}|$，且等号成立当且仅当 $n\le 2$ 或当 $n\ge 3$ 时，$\symbfit{A}=\symbfit{O}$。
+
+(2) $|\symbfit{I}_n+\symbfit{A}|\ge 1$，且等号成立当且仅当 $\symbfit{A}=\symbfit{O}$。
+
+证明\enspace (1) 由\hyperref[ex:1.46]{例 1.46} 可知
+\[
+|\symbfit{I}_n+\symbfit{A}|=|\symbfit{I}_n|+|\symbfit{A}|+
+\sum_{1\le k\le n-1}\left(\sum_{1\le i_1<i_2<\cdots<i_k\le n}
+\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_k\\i_1&i_2&\cdots&i_k\end{pmatrix}\right).
+\]
+注意到 $\symbfit{A}\begin{pmatrix}i_1&i_2&\cdots&i_k\\i_1&i_2&\cdots&i_k\end{pmatrix}$ 是 $k$ 阶实反对称行列式，故由\hyperref[ex:8.17]{例 8.17} 可知其值大于等于零，于是 $|\symbfit{I}_n+\symbfit{A}|\ge 1+|\symbfit{A}|$ 成立。当 $n\le 2$ 时，容易验证不等式的等号成立。当 $n\ge 3$ 时，若不等式的等号成立，则必有
+\[
+\symbfit{A}\begin{pmatrix}i&j\\i&j\end{pmatrix}=
+\begin{vmatrix}0&a_{ij}\\-a_{ij}&0\end{vmatrix}=a_{ij}^2=0,
+\]
+% 源 PDF 第 458 页；原印第 448 页（§8.4 标题前）
+即有 $a_{ij}=0\,(1\le i<j\le n)$，从而 $\symbfit{A}=\symbfit{O}$。(2) 同理可证，细节留给读者完成。$\mdlgwhtsquare$

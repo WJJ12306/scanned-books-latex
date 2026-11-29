@@ -1,0 +1,252 @@
+\SourcePage{37-4}{21}
+\section{行列式的展开和转置}
+
+行列式的定义通常称为行列式按第一列展开的展开式，那么行列式是否也可以按其他列展开呢？
+
+我们可以这样考虑（仍用上一节中的行列式 \(|\BookA|\)）：先交换第 \(r\) 列与第 \(r-1\) 列，再交换第 \(r-1\) 列与第 \(r-2\) 列，等等，经过 \(r-1\) 次这样的交换便可将 \(|\BookA|\) 的第 \(r\) 列换到第一列，再按定义展开行列式。记 \(|\BookB|\) 是经过这样变换以后的行列式，则
+\[
+\begin{aligned}
+(-1)^{r-1}|\BookA|=|\BookB|&=a_{1r}N_{11}-a_{2r}N_{21}+\cdots+(-1)^{n+1}a_{nr}N_{n1}\\
+&=a_{1r}M_{1r}-a_{2r}M_{2r}+\cdots+(-1)^{n+1}a_{nr}M_{nr},
+\end{aligned}
+\]
+\SourcePage{38}{22}
+\noindent 因此
+\begin{equation}\label{eq:1.4.1}
+|\BookA|=(-1)^{1+r}a_{1r}M_{1r}+(-1)^{2+r}a_{2r}M_{2r}+\cdots+(-1)^{n+r}a_{nr}M_{nr},
+\end{equation}
+上面 \(N_{i1},M_{ir}\) 分别表示 \(|\BookB|\) 及 \(|\BookA|\) 的余子式。利用代数余子式可将上式改写为
+\begin{equation}\label{eq:1.4.2}
+|\BookA|=a_{1r}A_{1r}+a_{2r}A_{2r}+\cdots+a_{nr}A_{nr},
+\end{equation}
+其中 \(A_{ir}=(-1)^{i+r}M_{ir}\) 是 \(|\BookA|\) 的代数余子式。
+
+\BookEntry{定理 1.4.1}{thm:1.4.1}设 \(|\BookA|\) 是 \(n\) 阶行列式，第 \(i\) 行第 \(j\) 列元素 \(a_{ij}\) 的代数余子式记为 \(A_{ij}\)，则对任意的 \(r\)（\(r=1,2,\ldots,n\)）有展开式：
+\begin{equation}\label{eq:1.4.3}
+|\BookA|=a_{1r}A_{1r}+a_{2r}A_{2r}+\cdots+a_{nr}A_{nr}.
+\end{equation}
+又对任意的 \(s\ne r\)，有
+\begin{equation}\label{eq:1.4.4}
+a_{1r}A_{1s}+a_{2r}A_{2s}+\cdots+a_{nr}A_{ns}=0.
+\end{equation}
+\BookProof 只需证明后一结论。注意下面的行列式，由于其第 \(r\) 列与第 \(s\) 列相同，其值应为零：
+\[
+\BookD{
+a_{11}&\cdots&a_{1r}&\cdots&a_{1r}&\cdots&a_{1n}\\
+a_{21}&\cdots&a_{2r}&\cdots&a_{2r}&\cdots&a_{2n}\\
+\vdots&&\vdots&&\vdots&&\vdots\\
+a_{n1}&\cdots&a_{nr}&\cdots&a_{nr}&\cdots&a_{nn}
+}=0.
+\]
+将这个行列式按第 \(s\) 列展开便有
+\[
+a_{1r}A_{1s}+a_{2r}A_{2s}+\cdots+a_{nr}A_{ns}=0.\ \qedbook
+\]
+
+定理 1.4.1 告诉我们行列式可以按任一列展开，那么是否也可以按任一行展开呢？我们先通过一个特例看看能否按第一行展开。
+
+\BookEntry{例 1.4.1}{ex:1.4.1}
+\[
+|\BookA|=\BookD{
+0&\cdots&0&a_{1s}&0&\cdots&0\\
+a_{21}&\cdots&a_{2,s-1}&a_{2s}&a_{2,s+1}&\cdots&a_{2n}\\
+\vdots&&\vdots&\vdots&\vdots&&\vdots\\
+a_{n1}&\cdots&a_{n,s-1}&a_{ns}&a_{n,s+1}&\cdots&a_{nn}
+}=a_{1s}A_{1s}.
+\]
+
+\SourcePage{39}{23}
+\BookProof 由定理 1.4.1 将上述行列式按第 \(s\) 列展开，得
+\[
+|\BookA|=a_{1s}A_{1s}+a_{2s}A_{2s}+\cdots+a_{ns}A_{ns}.
+\]
+除了 \(A_{1s}\) 外，\(A_{is}\)（\(i>1\)）中都有一行等于零，因此 \(A_{is}=0\)。此即 \(|\BookA|=a_{1s}A_{1s}\)。\qedbook
+
+\BookEntry{引理 1.4.1}{lem:1.4.1}若
+\begin{equation}\label{eq:1.4.5}
+|\BookA|=\BookD{
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+},
+\end{equation}
+则
+\[
+|\BookA|=a_{11}A_{11}+a_{12}A_{12}+\cdots+a_{1n}A_{1n}.
+\]
+\BookProof 由行列式的性质 6 及上面的结论得
+{\setlength{\arraycolsep}{3pt}
+\[
+\begin{aligned}
+|\BookA|&=\BookD{a_{11}&0&\cdots&0\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}
++\BookD{0&a_{12}&\cdots&0\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}\\
+&\quad+\cdots+\BookD{0&0&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}\\
+&=a_{11}A_{11}+a_{12}A_{12}+\cdots+a_{1n}A_{1n}.\ \qedbook
+\end{aligned}
+\]}
+
+\BookEntry{定理 1.4.2}{thm:1.4.2}设 \(|\BookA|\) 是如 \eqref{eq:1.4.5} 式所示的行列式，则对任意的 \(r\)（\(r=1,2,\ldots,n\)）有展开式：
+\begin{equation}\label{eq:1.4.6}
+|\BookA|=a_{r1}A_{r1}+a_{r2}A_{r2}+\cdots+a_{rn}A_{rn}.
+\end{equation}
+又对任意的 \(s\ne r\)，有
+\begin{equation}\label{eq:1.4.7}
+a_{r1}A_{s1}+a_{r2}A_{s2}+\cdots+a_{rn}A_{sn}=0.
+\end{equation}
+\BookProof 由引理 1.4.1 以及性质 4，采用与定理 1.4.1 的证明类似的方法即得。\qedbook
+
+\BookEntry{定义 1.4.1}{def:1.4.1}设 \(|\BookA|\) 是如 \eqref{eq:1.4.5} 式所示的行列式，令
+\[
+|\BookA'|=\BookD{a_{11}&a_{21}&\cdots&a_{n1}\\a_{12}&a_{22}&\cdots&a_{n2}\\\vdots&\vdots&&\vdots\\a_{1n}&a_{2n}&\cdots&a_{nn}},
+\]
+\SourcePage{40}{24}
+\noindent 即 \(|\BookA'|\) 的第一行为 \(|\BookA|\) 的第一列，\(|\BookA'|\) 的第二行为 \(|\BookA|\) 的第二列，\(\ldots\ldots\)，\(|\BookA'|\) 的第 \(n\) 行为 \(|\BookA|\) 的第 \(n\) 列，则称 \(|\BookA'|\) 是 \(|\BookA|\) 的转置。换言之，\(|\BookA'|\) 可由 \(|\BookA|\) 将行变成列、列变成行得到。
+
+我们现在来证明行列式的性质 8。
+
+\BookEntry{性质 8}{prop:1.4:8}行列式转置后的值不变，即 \(|\BookA'|=|\BookA|\)。
+
+\BookProof 对行列式的阶用数学归纳法。当 \(n=1\) 时显然成立。设 \(M_{ij}\) 及 \(N_{ij}\) 分别是 \(|\BookA|\) 及 \(|\BookA'|\) 的余子式，则 \(N_{ij}\) 等于 \(M_{ji}\) 的转置。由归纳假设，\(N_{ij}=M_{ji}\)。将 \(|\BookA'|\) 按第一行展开：
+\[
+\begin{aligned}
+|\BookA'|&=a_{11}N_{11}-a_{21}N_{12}+\cdots+(-1)^{n+1}a_{n1}N_{1n}\\
+&=a_{11}M_{11}-a_{21}M_{21}+\cdots+(-1)^{n+1}a_{n1}M_{n1}\\
+&=|\BookA|.\ \qedbook
+\end{aligned}
+\]
+
+现在我们的任务是利用行列式性质，求出 \(n\) 元线性方程组的公式解。设有 \(n\) 个未知数 \(n\) 个方程式的线性方程组
+\begin{equation}\label{eq:1.4.8}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hfill\cdots\cdots\cdots\cdots\hfill\mbox{}\\
+a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n.
+\end{cases}
+\end{equation}
+记方程组的系数行列式为
+\[
+|\BookA|=\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}.
+\]
+行列式
+{\setlength{\arraycolsep}{3pt}
+\[
+\begin{aligned}
+|\BookA_1|&=\BookD{b_1&a_{12}&\cdots&a_{1n}\\b_2&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\b_n&a_{n2}&\cdots&a_{nn}}\\
+&=\BookD{
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n&a_{12}&\cdots&a_{1n}\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n&a_{n2}&\cdots&a_{nn}}.
+\end{aligned}
+\]}
+
+
+\SourcePage{41}{25}
+\noindent 用 \(-x_2\) 乘以右边行列式的第二列加到第一列上，再用 \(-x_3\) 乘以第三列加到第一列上，\(\ldots\)，最后将 \(-x_n\) 乘以第 \(n\) 列加到第一列上，由行列式性质知道行列式的值不变，即
+\[
+|\BookA_1|=\BookD{a_{11}x_1&a_{12}&\cdots&a_{1n}\\a_{21}x_1&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}x_1&a_{n2}&\cdots&a_{nn}}
+=x_1\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}.
+\]
+若系数行列式 \(|\BookA|\ne0\)，则
+\[
+x_1=\frac{|\BookA_1|}{|\BookA|}=
+\frac{\BookD{b_1&a_{12}&\cdots&a_{1n}\\b_2&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\b_n&a_{n2}&\cdots&a_{nn}}}
+{\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}}.
+\]
+
+同理，通过计算
+\[
+|\BookA_2|=\BookD{a_{11}&b_1&\cdots&a_{1n}\\a_{21}&b_2&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&b_n&\cdots&a_{nn}}
+\]
+可得
+\[
+x_2=\frac{|\BookA_2|}{|\BookA|}=
+\frac{\BookD{a_{11}&b_1&\cdots&a_{1n}\\a_{21}&b_2&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&b_n&\cdots&a_{nn}}}
+{\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}}.
+\]
+
+\SourcePage{42}{26}
+\noindent 不断做下去，得
+\[
+x_n=\frac{|\BookA_n|}{|\BookA|}=
+\frac{\BookD{a_{11}&a_{12}&\cdots&b_1\\a_{21}&a_{22}&\cdots&b_2\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&b_n}}
+{\BookD{a_{11}&a_{12}&\cdots&a_{1n}\\a_{21}&a_{22}&\cdots&a_{2n}\\\vdots&\vdots&&\vdots\\a_{n1}&a_{n2}&\cdots&a_{nn}}}.
+\]
+上述结论通常称为 Cramer（克莱姆）法则，我们把它写成如下定理。
+
+\BookEntry{定理 1.4.3}{thm:1.4.3}（Cramer 法则）\enspace 设有线性方程组
+\begin{equation}\label{eq:1.4.9}
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\hfill\cdots\cdots\cdots\cdots\hfill\mbox{}\\
+a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n.
+\end{cases}
+\end{equation}
+记这个方程组的系数行列式为 \(|\BookA|\)，若 \(|\BookA|\ne0\)，则方程组有且仅有一组解：
+\begin{equation}\label{eq:1.4.10}
+x_1=\frac{|\BookA_1|}{|\BookA|},\quad x_2=\frac{|\BookA_2|}{|\BookA|},\quad\ldots,\quad x_n=\frac{|\BookA_n|}{|\BookA|},
+\end{equation}
+其中 \(|\BookA_j|\)（\(j=1,2,\ldots,n\)）是一个 \(n\) 阶行列式，它由 \(|\BookA|\) 去掉第 \(j\) 列换上方程组的常数项 \(b_1,b_2,\ldots,b_n\) 组成的列而成。
+
+\BookProof 前面的讨论说明，如果线性方程组 \eqref{eq:1.4.9} 有解，那么解一定是 \eqref{eq:1.4.10} 的形式，因此我们只要验证 \eqref{eq:1.4.10} 确实是线性方程组 \eqref{eq:1.4.9} 的解即可。
+
+将 \(|\BookA_j|\) 按第 \(j\) 列展开，得
+\[
+|\BookA_j|=b_1A_{1j}+b_2A_{2j}+\cdots+b_nA_{nj},
+\]
+从而
+\[
+x_j=\frac{|\BookA_j|}{|\BookA|}=\frac1{|\BookA|}(b_1A_{1j}+b_2A_{2j}+\cdots+b_nA_{nj}),\quad j=1,2,\ldots,n.
+\]
+
+\SourcePage{43}{27}
+\noindent 因此对任意的 \(1\le i\le n\)，由定理 1.4.2 可得
+\[
+\begin{aligned}
+&\quad a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n\\
+&=\frac{a_{i1}}{|\BookA|}(b_1A_{11}+b_2A_{21}+\cdots+b_nA_{n1})\\
+&\quad+\cdots+\frac{a_{in}}{|\BookA|}(b_1A_{1n}+b_2A_{2n}+\cdots+b_nA_{nn})\\
+&=\frac{b_1}{|\BookA|}(a_{i1}A_{11}+a_{i2}A_{12}+\cdots+a_{in}A_{1n})\\
+&\quad+\cdots+\frac{b_n}{|\BookA|}(a_{i1}A_{n1}+a_{i2}A_{n2}+\cdots+a_{in}A_{nn})\\
+&=\frac{b_1}{|\BookA|}\cdot0+\cdots+\frac{b_i}{|\BookA|}\cdot|\BookA|+\cdots+\frac{b_n}{|\BookA|}\cdot0=b_i,
+\end{aligned}
+\]
+即 \eqref{eq:1.4.10} 是线性方程组 \eqref{eq:1.4.9} 的解。\qedbook
+
+\BookNote 当系数行列式 \(|\BookA|=0\) 时，方程组的解比较复杂，我们将在\hyperlink{section.3.10}{第三章 \S\,3.10} 讨论这个问题。
+
+\ExerciseHeading{1.4}
+\begin{enumerate}
+\item 将下列行列式分别按第一行及第一列展开求值并比较其结果：
+\TwoExercises{\BookD{1&0&0\\2&7&3\\5&2&2}\text{；}}{\BookD{1&0&-5\\6&2&-1\\5&-11&6}\text{。}}
+\item 将下列行列式分别按第二行及第三列展开求值并比较其结果：
+\TwoExercises{\BookD{2&3&5\\1&2&0\\0&3&8}\text{；}}{\BookD{3&2&-2\\2&-1&3\\9&6&-7}\text{。}}
+\item 设 \(|\BookA|\) 是 \(n\) 阶行列式，若 \(|\BookA|\) 的第 \((i,j)\) 元素 \(a_{ij}\) 与第 \((j,i)\) 元素 \(a_{ji}\) 适合关系式：
+\[
+a_{ij}=-a_{ji},
+\]
+则称 \(|\BookA|\) 是一个反对称行列式。求证：当 \(n\) 是奇数时，\(n\) 阶反对称行列式的值等于零。
+\SourcePage{44}{28}
+\item 求证：\(n\) 阶行列式
+\[
+\BookD{0&0&\cdots&0&b_1\\0&0&\cdots&b_2&0\\\vdots&\vdots&&\vdots&\vdots\\0&b_{n-1}&\cdots&0&0\\b_n&0&\cdots&0&0}
+=(-1)^{\frac12n(n-1)}b_1b_2\cdots b_n.
+\]
+\item 求下列关于 \(x\) 的多项式中一次项的系数：
+\[
+f(x)=\BookD{2&x&-5&3\\1&2&3&4\\-1&0&-2&-3\\-1&7&-2&-2}.
+\]
+\item 用 Cramer 法则求下列线性方程组的解：
+\[
+\begin{cases}
+x_1+2x_2+3x_4=1,\\
+2x_1+5x_2-x_3+4x_4=2,\\
+3x_1+6x_2+x_3+10x_4=3,\\
+-x_1-2x_2-2x_4=4.
+\end{cases}
+\]
+\end{enumerate}
+

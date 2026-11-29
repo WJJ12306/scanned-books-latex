@@ -1,0 +1,163 @@
+% PDF 364 / 原印 354
+\chapter{相似标准型}
+\section{基本概念}
+\subsection{\texorpdfstring{$\lambda$}{λ}-矩阵及其法式}
+\ItemHeading{1. 多项式矩阵的定义}
+设 $\symbfit{A}(\lambda)=(a_{ij}(\lambda))$ 是一个 $m\times n$ 矩阵，它的元素 $a_{ij}(\lambda)$ 是数域 $\mathbb F$ 上以 $\lambda$ 为未定元的多项式，这样的矩阵被称为多项式矩阵或 $\lambda$-矩阵。
+\ItemHeading{2. $\lambda$-矩阵的初等变换和初等 $\lambda$-矩阵}
+对 $\lambda$-矩阵 $\symbfit{A}(\lambda)$ 施行的下列 3 种变换称为 $\lambda$-矩阵的初等变换：
+
+(1) 将 $\symbfit{A}(\lambda)$ 的两行（或两列）对换；
+
+(2) 将 $\symbfit{A}(\lambda)$ 的某一行（列）乘以非零常数 $c$；
+
+(3) 将 $\symbfit{A}(\lambda)$ 的某一行（列）乘以 $\mathbb F$ 上的某个多项式加到另外一行（列）上去。
+
+对单位矩阵施以 $\lambda$-矩阵的初等变换，得到的矩阵称为初等 $\lambda$-矩阵。
+\ItemHeading{3. $\lambda$-矩阵的相抵}
+设 $\symbfit{A}(\lambda)$ 和 $\symbfit{B}(\lambda)$ 都是 $\lambda$-矩阵，若经过有限次 $\lambda$-矩阵的初等变换可将 $\symbfit{A}(\lambda)$ 变为 $\symbfit{B}(\lambda)$，则称 $\symbfit{A}(\lambda)$ 和 $\symbfit{B}(\lambda)$ 等价或相抵。
+\ItemHeading{4. 可逆 $\lambda$-矩阵}
+设 $\symbfit{A}(\lambda)$ 和 $\symbfit{B}(\lambda)$ 都是 $\lambda$-矩阵，若 $\symbfit{A}(\lambda)\symbfit{B}(\lambda)=\symbfit{B}(\lambda)\symbfit{A}(\lambda)=\symbfit{I}_n$，则称 $\symbfit{A}(\lambda)$ 为可逆 $\lambda$-矩阵。
+\ItemHeading{5. 定理}
+两个 $n$ 阶数字矩阵 $\symbfit{A}$ 和 $\symbfit{B}$ 相似的充要条件是它们的特征矩阵 $\lambda\symbfit{I}_n-\symbfit{A}$ 和 $\lambda\symbfit{I}_n-\symbfit{B}$ 作为 $\lambda$-矩阵相抵。
+
+% PDF 365 / 原印 355
+\ItemHeading{6. 定理}
+设 $\symbfit{A}(\lambda)$ 是 $n$ 阶 $\lambda$-矩阵，则 $\symbfit{A}(\lambda)$ 相抵于下列对角矩阵：
+\begin{equation}\label{eq:7.1}
+\operatorname{diag}\{d_1(\lambda),d_2(\lambda),\cdots,d_r(\lambda),0,\cdots,0\},
+\end{equation}
+其中 $d_i(\lambda)$ 是非零首一多项式，且 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$1\le i\le r-1$）。特别地，若 $\symbfit{A}$ 是数字矩阵，则它的特征矩阵 $\lambda\symbfit{I}_n-\symbfit{A}$ 相抵于下列对角矩阵：
+\begin{equation}\label{eq:7.2}
+\operatorname{diag}\{1,\cdots,1,d_1(\lambda),\cdots,d_m(\lambda)\},
+\end{equation}
+其中 $d_i(\lambda)$ 是非常数首一多项式，且 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$1\le i\le m-1$）。
+
+\eqref{eq:7.1} 式称为 $\lambda$-矩阵 $\symbfit{A}(\lambda)$ 的法式；\eqref{eq:7.2} 式称为数字矩阵 $\symbfit{A}$ 的法式。
+
+\subsection{不变因子和有理标准型}
+\ItemHeading{1. 行列式因子}
+设 $\symbfit{A}(\lambda)$ 是 $n$ 阶 $\lambda$-矩阵，$k$ 是不超过 $n$ 的正整数。如果 $\symbfit{A}(\lambda)$ 有一个 $k$ 阶子式不为零，则定义 $\symbfit{A}(\lambda)$ 的 $k$ 阶行列式因子 $D_k(\lambda)$ 为 $\symbfit{A}(\lambda)$ 的所有 $k$ 阶子式的最大公因式（首一多项式）；如果 $\symbfit{A}(\lambda)$ 的所有 $k$ 阶子式全为零，则定义 $\symbfit{A}(\lambda)$ 的 $k$ 阶行列式因子 $D_k(\lambda)=0$。
+\ItemHeading{2. 不变因子}
+设 $n$ 阶 $\lambda$-矩阵 $\symbfit{A}(\lambda)$ 的非零行列式因子为\allowbreak $D_1(\lambda),D_2(\lambda),\cdots,D_r(\lambda)$，则必有\allowbreak $D_i(\lambda)\mid D_{i+1}(\lambda)$（$1\le i\le r-1$）。记 $d_1(\lambda)=D_1(\lambda)$，$d_2(\lambda)=D_2(\lambda)/D_1(\lambda)$，$\cdots$，$d_r(\lambda)=D_r(\lambda)/D_{r-1}(\lambda)$，多项式
+\[
+\{d_1(\lambda),d_2(\lambda),\cdots,d_r(\lambda)\}
+\]
+称为 $\symbfit{A}(\lambda)$ 的不变因子。
+
+对数字矩阵 $\symbfit{A}$，其不变因子定义为它的特征矩阵 $\lambda\symbfit{I}_n-\symbfit{A}$ 的不变因子。$\symbfit{A}$ 的不变因子就是 \eqref{eq:7.2} 式中的多项式 $\{1,\cdots,1,d_1(\lambda),\cdots,d_m(\lambda)\}$。
+\ItemHeading{3. 定理}
+设 $\symbfit{A},\symbfit{B}$ 是数域 $\mathbb F$ 上的 $n$ 阶矩阵，则 $\symbfit{A},\symbfit{B}$ 在 $\mathbb F$ 上相似的充要条件是它们有相同的行列式因子或有相同的不变因子。
+
+% PDF 366 / 原印 356
+\ItemHeading{4. 推论}
+设 $\symbfit{A},\symbfit{B}$ 是数域 $\mathbb F$ 上的 $n$ 阶矩阵，数域 $\mathbb K$ 包含数域 $\mathbb F$，则 $\symbfit{A},\symbfit{B}$ 在 $\mathbb F$ 上相似的充要条件是它们在 $\mathbb K$ 上相似。
+\ItemHeading{5. Frobenius 矩阵}
+下列形状的矩阵称为多项式 $f(x)=x^n+a_1x^{n-1}+\cdots+a_{n-1}x+a_n$ 的 Frobenius 块或 Frobenius 矩阵：
+\[
+\symbfit{F}(f(x))=
+\begin{pmatrix}
+0&1&0&\cdots&0\\
+0&0&1&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&1\\
+-a_n&-a_{n-1}&-a_{n-2}&\cdots&-a_1
+\end{pmatrix}.
+\]
+$\symbfit{F}(f(x))$ 是 $f(x)$ 的友阵 $\symbfit{C}(f(x))$ 的转置。
+\ItemHeading{6. 定理}
+设数域 $\mathbb F$ 上 $n$ 阶矩阵 $\symbfit{A}$ 的非常数不变因子为 $d_1(\lambda),d_2(\lambda),\cdots,d_k(\lambda)$，则 $\symbfit{A}$ 在 $\mathbb F$ 上相似于分块对角矩阵
+\begin{align}
+\symbfit{F}&=\operatorname{diag}\{\symbfit{F}(d_1(\lambda)),\symbfit{F}(d_2(\lambda)),\cdots,\symbfit{F}(d_k(\lambda))\},\label{eq:7.3}\\
+\symbfit{C}&=\operatorname{diag}\{\symbfit{C}(d_1(\lambda)),\symbfit{C}(d_2(\lambda)),\cdots,\symbfit{C}(d_k(\lambda))\}.\label{eq:7.4}
+\end{align}
+上述两个分块对角矩阵 $\symbfit{F},\symbfit{C}$ 互为转置，称为 $\symbfit{A}$ 的 Frobenius 标准型或有理标准型。
+\ItemHeading{7. 定理}
+设数域 $\mathbb F$ 上 $n$ 阶矩阵 $\symbfit{A}$ 的非常数不变因子为 $d_1(\lambda),d_2(\lambda),\cdots,d_k(\lambda)$，其中 $d_i(\lambda)\mid d_{i+1}(\lambda)$（$1\le i\le k-1$），则 $\symbfit{A}$ 的特征多项式是 $d_1(\lambda)d_2(\lambda)\cdots d_k(\lambda)$，极小多项式是 $d_k(\lambda)$。
+
+\subsection{初等因子和 Jordan 标准型}
+\ItemHeading{1. 初等因子}
+设数域 $\mathbb F$ 上 $n$ 阶矩阵 $\symbfit{A}$ 的非常数不变因子为 $d_1(\lambda),d_2(\lambda),\cdots,d_k(\lambda)$，在 $\mathbb F$ 上
+% PDF 367 / 原印 357
+将 $d_i(\lambda)$ 分解为不可约因子的积：
+\[
+\begin{aligned}
+d_1(\lambda)&=P_1(\lambda)^{e_{11}}P_2(\lambda)^{e_{12}}\cdots P_t(\lambda)^{e_{1t}},\\
+d_2(\lambda)&=P_1(\lambda)^{e_{21}}P_2(\lambda)^{e_{22}}\cdots P_t(\lambda)^{e_{2t}},\\
+&\qquad\cdots\cdots\\
+d_k(\lambda)&=P_1(\lambda)^{e_{k1}}P_2(\lambda)^{e_{k2}}\cdots P_t(\lambda)^{e_{kt}},
+\end{aligned}
+\]
+其中 $e_{ij}\ge0$。若上式中的 $e_{ij}>0$，则称多项式 $P_j(\lambda)^{e_{ij}}$ 为矩阵 $\symbfit{A}$ 的一个初等因子。$\symbfit{A}$ 的初等因子全体称为 $\symbfit{A}$ 的初等因子组。
+\ItemHeading{2. 定理}
+数域 $\mathbb F$ 上的两个 $n$ 阶矩阵相似的充要条件是它们有相同的初等因子组。
+\ItemHeading{3. 定理}
+设 $n$ 阶复矩阵 $\symbfit{A}$ 在复数域上的初等因子组为
+\[
+(\lambda-\lambda_1)^{r_1},\quad(\lambda-\lambda_2)^{r_2},\quad\cdots,\quad(\lambda-\lambda_k)^{r_k},
+\]
+则 $\symbfit{A}$ 相似于分块对角矩阵
+\begin{equation}\label{eq:7.5}
+\symbfit{J}=\operatorname{diag}\{\symbfit{J}_{r_1}(\lambda_1),\symbfit{J}_{r_2}(\lambda_2),\cdots,\symbfit{J}_{r_k}(\lambda_k)\},
+\end{equation}
+其中 $\symbfit{J}_{r_i}(\lambda_i)$ 是特征值为 $\lambda_i$ 的 $r_i$ 阶 Jordan 块，即
+\[
+\symbfit{J}_{r_i}(\lambda_i)=
+\begin{pmatrix}
+\lambda_i&1&&&\\
+&\lambda_i&1&&\\
+&&\ddots&\ddots&\\
+&&&\lambda_i&1\\
+&&&&\lambda_i
+\end{pmatrix}.
+\]
+\eqref{eq:7.5} 式中的分块对角矩阵 $\symbfit{J}$ 称为 $\symbfit{A}$ 的 Jordan 标准型。
+\ItemHeading{4. 定理}
+设 $\varphi$ 是 $n$ 维复线性空间 $V$ 上的线性变换，则必存在 $V$ 的一组基，使得 $\varphi$ 在这组基下的表示矩阵为 Jordan 标准型。
+\ItemHeading{5. 定理}
+设 $\symbfit{A}$ 是 $n$ 阶复矩阵（或 $\varphi$ 是 $n$ 维复线性空间 $V$ 上的线性变换），则以下 3 个结论等价：
+% PDF 368 / 原印 358
+
+(1) $\symbfit{A}$（或 $\varphi$）可对角化；
+
+(2) $\symbfit{A}$（或 $\varphi$）的极小多项式无重根；
+
+(3) $\symbfit{A}$（或 $\varphi$）的初等因子都是一次多项式。
+
+\subsection{矩阵函数}
+\ItemHeading{1. 矩阵序列的收敛}
+设有 $n$ 阶矩阵序列 $\{\symbfit{A}_k\}$：
+\[
+\symbfit{A}_k=\begin{pmatrix}
+a_{11}^{(k)}&\cdots&a_{1n}^{(k)}\\
+\vdots&&\vdots\\
+a_{n1}^{(k)}&\cdots&a_{nn}^{(k)}
+\end{pmatrix},
+\]
+$\symbfit{B}=(b_{ij})$ 也是一个 $n$ 阶矩阵。若对每个 $(i,j)$，都有 $\lim\limits_{k\to\infty}a_{ij}^{(k)}=b_{ij}$，则称矩阵序列 $\{\symbfit{A}_k\}$ 收敛于 $\symbfit{B}$，记为 $\lim\limits_{k\to\infty}\symbfit{A}_k=\symbfit{B}$。
+\ItemHeading{2. 矩阵幂级数}
+设 $f(z)=a_0+a_1z+a_2z^2+\cdots+a_nz^n+\cdots$ 是一个复幂级数，$f_k(z)$ 是其部分和。若矩阵序列 $\{f_k(\symbfit{A})\}$ 收敛于 $\symbfit{B}$，则称矩阵幂级数 $f(\symbfit{A})$ 收敛于 $\symbfit{B}$。
+\ItemHeading{3. 定理}
+设 $f(z)=a_0+a_1z+a_2z^2+\cdots+a_nz^n+\cdots$ 是一个复幂级数，则
+
+(1) 矩阵幂级数 $f(\symbfit{X})$ 收敛的充要条件是对任一可逆矩阵 $\symbfit{P}$，$f(\symbfit{P}^{-1}\symbfit{X}\symbfit{P})$ 收敛，这时
+\[
+f(\symbfit{P}^{-1}\symbfit{X}\symbfit{P})=\symbfit{P}^{-1}f(\symbfit{X})\symbfit{P};
+\]
+
+(2) 设 $\symbfit{X}=\operatorname{diag}\{\symbfit{X}_1,\cdots,\symbfit{X}_m\}$ 是分块对角矩阵，则矩阵幂级数 $f(\symbfit{X})$ 收敛的充要条件是 $f(\symbfit{X}_i)$（$1\le i\le m$）收敛，这时
+\[
+f(\symbfit{X})=\operatorname{diag}\{f(\symbfit{X}_1),\cdots,f(\symbfit{X}_m)\};
+\]
+
+(3) 设 $f(z)$ 的收敛半径为 $r$，$\symbfit{J}_n(\lambda_0)$ 是特征值为 $\lambda_0$ 的 $n$ 阶 Jordan 块，则当 $|\lambda_0|<r$ 时，$f(\symbfit{J}_n(\lambda_0))$ 收敛。
+\ItemHeading{4. 定理}
+设 $f(z)=a_0+a_1z+a_2z^2+\cdots+a_nz^n+\cdots$ 是一个复幂级数且其收敛半径为 $r$。
+% PDF 369 / 原印 359，上部
+设 $n$ 阶矩阵 $\symbfit{A}$ 的特征值为 $\lambda_1,\lambda_2,\cdots,\lambda_n$，$\symbfit{A}$ 的谱半径定义为 $\rho(\symbfit{A})=\max\limits_{1\le i\le n}|\lambda_i|$。
+
+(1) 若 $\rho(\symbfit{A})<r$，则 $f(\symbfit{A})$ 收敛；
+
+(2) 若 $\rho(\symbfit{A})>r$，则 $f(\symbfit{A})$ 发散；
+
+(3) 若 $f(\symbfit{A})$ 收敛，则 $f(\symbfit{A})$ 的特征值为 $f(\lambda_1),f(\lambda_2),\cdots,f(\lambda_n)$。

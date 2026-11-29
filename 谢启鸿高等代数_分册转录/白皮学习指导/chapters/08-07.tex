@@ -1,0 +1,274 @@
+% 源 PDF 第 470 页；原印第 460 页（自 §8.7 标题起）
+\section{正定型与正定阵}\label{sec:8.7}
+正定型与正定阵是本章最重要的内容之一，它们的判定及其应用也是高等代数中的难点之一。另外，读者还可以在一些后续专业课程中看到正定型与正定阵的诸多应用。首先，我们将正定阵（正定型类似）相关的判定准则列举如下。
+
+% 源 PDF 第 471 页；原印第 461 页
+设 $\symbfit{A}$ 是 $n$ 阶实对称矩阵，则 $\symbfit{A}$ 是正定阵的充要条件是以下条件之一：
+
+(1) $\symbfit{A}$ 合同于单位矩阵 $\symbfit{I}_n$（参考 §§\,8.1.3 定理 4）；
+
+(2) 存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$（参考\hyperref[ex:8.26]{例 8.26} (1)）；
+
+(3) $\symbfit{A}$ 的 $n$ 个顺序主子式全大于零（参考 §§\,8.1.3 定理 5）；
+
+(4) $\symbfit{A}$ 的所有主子式全大于零（参考\hyperref[ex:8.4]{例 8.4}）；
+
+(5) $\symbfit{A}$ 的所有特征值全大于零（参考 §\,9.7 的第 2 部分）。
+
+我们先来看判定准则 (1) 的一个重要应用。
+
+\BookEntry{例 8.45}{ex:8.45} 设 $\symbfit{A}$ 是 $n$ 阶正定实对称阵，$\symbfit{S}$ 是 $n$ 阶实反对称矩阵，求证：
+
+(1) $|\symbfit{A}+\symbfit{S}|\ge |\symbfit{A}|+|\symbfit{S}|$，且等号成立当且仅当 $n\le 2$ 或当 $n\ge3$ 时，$\symbfit{S}=\symbfit{O}$。
+
+(2) $|\symbfit{A}+\symbfit{S}|\ge |\symbfit{A}|$，且等号成立当且仅当 $\symbfit{S}=\symbfit{O}$。
+
+证明\enspace 设 $\symbfit{C}$ 为非异实矩阵，使得 $\symbfit{C}'\symbfit{A}\symbfit{C}=\symbfit{I}_n$。注意到问题的条件和结论在同时合同变换 $\symbfit{A}\mapsto \symbfit{C}'\symbfit{A}\symbfit{C}$，$\symbfit{S}\mapsto \symbfit{C}'\symbfit{S}\symbfit{C}$ 下不改变，故不妨从一开始就假设 $\symbfit{A}=\symbfit{I}_n$ 为合同标准型，从而由\hyperref[ex:8.18]{例 8.18} 即得结论。$\mdlgwhtsquare$
+
+\hyperref[ex:8.27]{例 8.27}、\hyperref[ex:8.28]{例 8.28} 和\hyperref[ex:8.29]{例 8.29} 都是判定准则 (2) 的应用，下面我们再来看两个例题。
+
+\BookEntry{例 8.46}{ex:8.46} 设 $\symbfit{A},\symbfit{B}$ 都是 $n$ 阶正定实对称阵，$c$ 是正实数，求证：
+
+(1) $\symbfit{A}^{-1}$，$\symbfit{A}^*$，$\symbfit{A}+\symbfit{B}$，$c\symbfit{A}$ 都是正定阵；
+
+(2) 若 $\symbfit{D}$ 是非异实矩阵，则 $\symbfit{D}'\symbfit{A}\symbfit{D}$ 是正定阵；
+
+(3) 若 $\symbfit{A}-\symbfit{B}$ 是正定阵，则 $\symbfit{B}^{-1}-\symbfit{A}^{-1}$ 也是正定阵。
+
+证明\enspace (1) 由已知存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$，从而 $\symbfit{A}^{-1}=(\symbfit{C}'\symbfit{C})^{-1}=\symbfit{C}^{-1}(\symbfit{C}')^{-1}=\symbfit{C}^{-1}(\symbfit{C}^{-1})'$，故 $\symbfit{A}^{-1}$ 是正定阵。又 $\symbfit{A}^*=(\symbfit{C}'\symbfit{C})^*=\symbfit{C}^*(\symbfit{C}')^*=\symbfit{C}^*(\symbfit{C}^*)'$，故 $\symbfit{A}^*$ 是正定阵。对任一非零实列向量 $\symbfit{\alpha}$，$\symbfit{\alpha}'(\symbfit{A}+\symbfit{B})\symbfit{\alpha}=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\alpha}'\symbfit{B}\symbfit{\alpha}>0$，从而 $\symbfit{A}+\symbfit{B}$ 是正定阵。注意到，若 $\symbfit{A}$ 是正定阵，即使 $\symbfit{B}$ 只是半正定阵，通过上述方法也能推出 $\symbfit{A}+\symbfit{B}$ 是正定阵。同理可证 $c\symbfit{A}$ 也是正定阵。
+
+(2) 由 (1) 相同的记号可得 $\symbfit{D}'\symbfit{A}\symbfit{D}=\symbfit{D}'\symbfit{C}'\symbfit{C}\symbfit{D}=(\symbfit{C}\symbfit{D})'(\symbfit{C}\symbfit{D})$，因为 $\symbfit{C}\symbfit{D}$ 是可逆矩阵，故 $\symbfit{D}'\symbfit{A}\symbfit{D}$ 是正定阵。
+
+(3) 由\hyperref[ex:2.26]{例 2.26} 可知 $\symbfit{B}^{-1}-\symbfit{A}^{-1}=\bigl(\symbfit{B}+\symbfit{B}(\symbfit{A}-\symbfit{B})^{-1}\symbfit{B}\bigr)^{-1}$，再由 (1) 和 (2) 即得 $\symbfit{B}^{-1}-\symbfit{A}^{-1}$ 是正定阵。$\mdlgwhtsquare$
+
+\BookEntry{例 8.47}{ex:8.47} 设 $\symbfit{A}$ 为 $n$ 阶正定实对称阵，$n$ 维实列向量 $\symbfit{\alpha},\symbfit{\beta}$ 满足 $\symbfit{\alpha}'\symbfit{\beta}>0$，求证：$\symbfit{H}=\symbfit{A}-\dfrac{\symbfit{A}\symbfit{\beta}\symbfit{\beta}'\symbfit{A}}{\symbfit{\beta}'\symbfit{A}\symbfit{\beta}}+\dfrac{\symbfit{\alpha}\symbfit{\alpha}'}{\symbfit{\alpha}'\symbfit{\beta}}$ 是正定阵。
+
+% 源 PDF 第 472 页；原印第 462 页
+证明\enspace 根据定义只要证明对任一实列向量 $\symbfit{x}$，均有 $\symbfit{x}'\symbfit{H}\symbfit{x}\ge0$，且等号成立当且仅当 $\symbfit{x}=\mathbf{0}$ 即可。一方面，由 $\symbfit{\alpha}'\symbfit{\beta}>0$ 可知，$\dfrac{\symbfit{x}'(\symbfit{\alpha}\symbfit{\alpha}')\symbfit{x}}{\symbfit{\alpha}'\symbfit{\beta}}=\dfrac{(\symbfit{\alpha}'\symbfit{x})^2}{\symbfit{\alpha}'\symbfit{\beta}}\ge0$，等号成立当且仅当 $\symbfit{\alpha}'\symbfit{x}=0$。另一方面，由 $\symbfit{A}$ 正定可知，存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{C}$。设 $\symbfit{C}\symbfit{\beta}=(b_1,\allowbreak{}b_2,\allowbreak{}\cdots,\allowbreak{}b_n)'$，$\symbfit{C}\symbfit{x}=(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)'$，则由 Cauchy-Schwarz 不等式可知
+\[
+\begin{aligned}
+\symbfit{x}'\symbfit{A}\symbfit{x}-\frac{\symbfit{x}'\symbfit{A}\symbfit{\beta}\symbfit{\beta}'\symbfit{A}\symbfit{x}}{\symbfit{\beta}'\symbfit{A}\symbfit{\beta}}
+&=(\symbfit{C}\symbfit{x})'(\symbfit{C}\symbfit{x})-
+\frac{(\symbfit{C}\symbfit{x})'(\symbfit{C}\symbfit{\beta})(\symbfit{C}\symbfit{\beta})'(\symbfit{C}\symbfit{x})}
+{(\symbfit{C}\symbfit{\beta})'(\symbfit{C}\symbfit{\beta})}\\
+&=\left(\sum_{i=1}^n b_i^2\right)^{-1}
+\left(\left(\sum_{i=1}^n b_i^2\right)\left(\sum_{i=1}^n x_i^2\right)
+-\left(\sum_{i=1}^n b_ix_i\right)^2\right)\ge0,
+\end{aligned}
+\]
+等号成立当且仅当 $b_i$ 与 $x_i$ 成比例，即存在实数 $k$，使得 $\symbfit{C}\symbfit{x}=k\symbfit{C}\symbfit{\beta}$，即 $\symbfit{x}=k\symbfit{\beta}$。由上述计算可得 $\symbfit{x}'\symbfit{H}\symbfit{x}\ge0$，且等号成立当且仅当 $\symbfit{\alpha}'\symbfit{x}=0$ 且 $\symbfit{x}=k\symbfit{\beta}$，再由 $\symbfit{\alpha}'\symbfit{\beta}>0$ 可得 $k=0$，从而 $\symbfit{x}=\mathbf{0}$，结论得证。$\mdlgwhtsquare$
+
+通过计算实对称矩阵 $\symbfit{A}$ 的顺序主子式来判定其正定性，判定准则 (3) 无论是从计算的层面看，还是从证明的层面看，都是一个行之有效的方法。我们来看几个典型的例题。
+
+\BookEntry{例 8.48}{ex:8.48} 求证：下列 $n$ 阶实对称矩阵 $\symbfit{A}=(a_{ij})$ 都是正定阵，其中
+\[
+\text{(1) } a_{ij}=\frac1{i+j};\qquad
+\text{(2) } a_{ij}=\frac1{i+j-1}.
+\]
+
+证明\enspace (1) 注意到 $\symbfit{A}$ 的 $n$ 个顺序主子式都是具有相同形状的 Cauchy 行列式，故要证明它们全大于零，只要证明 $\symbfit{A}$ 的行列式大于零即可。在\hyperref[ex:1.18]{例 1.18} 中，令 $a_i=b_i=i\,(1\le i\le n)$，可得 $|\symbfit{A}|=\dfrac{\prod\limits_{1\le i<j\le n}(j-i)^2}{\prod\limits_{i,\allowbreak{}j=1}^n(i+j)}>0$，因此 $\symbfit{A}$ 为正定阵。
+
+(2) 同理在\hyperref[ex:1.18]{例 1.18} 中，令 $a_i=b_i=i-\dfrac12\,(1\le i\le n)$，可得 $|\symbfit{A}|=\dfrac{\prod\limits_{1\le i<j\le n}(j-i)^2}{\prod\limits_{i,\allowbreak{}j=1}^n(i+j-1)}>0$，因此 $\symbfit{A}$ 为正定阵。$\mdlgwhtsquare$
+
+\BookEntry{例 8.49}{ex:8.49} 设 $\symbfit{A}$ 是 $n$ 阶实对称矩阵，求证：若 $\symbfit{A}$ 是主对角元全大于零的严格对角占优阵，则 $\symbfit{A}$ 是正定阵。
+
+证明\enspace 注意到 $\symbfit{A}$ 的 $n$ 个顺序主子阵仍然是主对角元全大于零的严格对角占优阵，故要证明 $\symbfit{A}$ 的 $n$ 个顺序主子式全大于零，只要证明 $\symbfit{A}$ 的行列式大于零即可，而这由\hyperref[ex:3.83]{例 3.83} 即得，因此 $\symbfit{A}$ 是正定阵。$\mdlgwhtsquare$
+
+% 源 PDF 第 473 页；原印第 463 页
+\BookEntry{例 8.50}{ex:8.50} 设 $\symbfit{A}$ 是 $n$ 阶实对称矩阵，求证：必存在正实数 $k$，使得对任一 $n$ 维实列向量 $\symbfit{\alpha}$，总有
+\[
+-k\symbfit{\alpha}'\symbfit{\alpha}\le\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}\le k\symbfit{\alpha}'\symbfit{\alpha}.
+\]
+
+证明\enspace 设 $\symbfit{A}=(a_{ij})$，我们总可以取到充分大的正实数 $k$，使得
+\[
+k\pm a_{ii}>\sum_{j=1,j\ne i}^n|a_{ij}|,\quad 1\le i\le n,
+\]
+即 $k\symbfit{I}_n\pm \symbfit{A}$ 是主对角元全大于零的严格对角占优阵，由\hyperref[ex:8.49]{例 8.49} 可得 $k\symbfit{I}_n\pm \symbfit{A}$ 为正定阵，从而对任一 $n$ 维实列向量 $\symbfit{\alpha}$，总有 $\symbfit{\alpha}'(k\symbfit{I}_n\pm \symbfit{A})\symbfit{\alpha}\ge0$，从而结论得证。$\mdlgwhtsquare$
+
+\BookEntry{例 8.51}{ex:8.51} 设 $\symbfit{\alpha},\symbfit{\beta}$ 为 $n$ 维非零实列向量，求证：$\symbfit{\alpha}'\symbfit{\beta}>0$ 成立的充要条件是存在 $n$ 阶正定实对称矩阵 $\symbfit{A}$，使得 $\symbfit{\alpha}=\symbfit{A}\symbfit{\beta}$。
+
+证明\enspace 先证充分性。若存在 $n$ 阶正定实对称矩阵 $\symbfit{A}$，使得 $\symbfit{\alpha}=\symbfit{A}\symbfit{\beta}$，则 $\symbfit{\alpha}'\symbfit{\beta}=(\symbfit{A}\symbfit{\beta})'\symbfit{\beta}=\symbfit{\beta}'\symbfit{A}\symbfit{\beta}>0$。下面用两种方法来证明必要性。
+
+证法 1\enspace 注意到问题的条件和结论在矩阵变换 $\symbfit{A}\mapsto \symbfit{C}'\symbfit{A}\symbfit{C}$，$\symbfit{\alpha}\mapsto \symbfit{C}'\symbfit{\alpha}$，$\symbfit{\beta}\mapsto \symbfit{C}^{-1}\symbfit{\beta}$ 下不改变，故不妨从一开始就假设 $\symbfit{\beta}=\symbfit{e}_n=(0,\allowbreak{}\cdots,0,1)'$（这等价于将原来的 $\symbfit{\beta}$ 放在非异阵 $\symbfit{C}$ 的最后一列），$\symbfit{\alpha}=(a_1,\allowbreak{}\cdots,\allowbreak{}a_{n-1},a_n)'$，则 $\symbfit{\alpha}'\symbfit{\beta}>0$ 等价于 $a_n>0$。设 $\symbfit{A}=\begin{pmatrix}t\symbfit{I}_{n-1}&\symbfit{\alpha}_{n-1}\\\symbfit{\alpha}_{n-1}'&a_n\end{pmatrix}$，其中 $\symbfit{\alpha}_{n-1}=(a_1,\allowbreak{}\cdots,\allowbreak{}a_{n-1})'$ 且 $t\gg0$，则由行列式的降阶公式可得
+\[
+\begin{aligned}
+|\symbfit{A}|&=|t\symbfit{I}_{n-1}|\bigl(a_n-\symbfit{\alpha}_{n-1}'(t\symbfit{I}_{n-1})^{-1}\symbfit{\alpha}_{n-1}\bigr)\\
+&=t^{n-2}(a_nt-a_1^2-\cdots-a_{n-1}^2)>0.
+\end{aligned}
+\]
+又 $\symbfit{A}$ 的前 $n-1$ 个顺序主子式都大于零，故 $\symbfit{A}$ 为正定阵且满足 $\symbfit{\alpha}=\symbfit{A}\symbfit{e}_n=\symbfit{A}\symbfit{\beta}$。
+
+证法 2\enspace 设 $\symbfit{A}=\symbfit{I}_n-\dfrac{\symbfit{\beta}\symbfit{\beta}'}{\symbfit{\beta}'\symbfit{\beta}}+\dfrac{\symbfit{\alpha}\symbfit{\alpha}'}{\symbfit{\alpha}'\symbfit{\beta}}$，则由\hyperref[ex:8.47]{例 8.47} 可知 $\symbfit{A}$ 为正定阵。不难验证 $\symbfit{A}\symbfit{\beta}=\symbfit{\alpha}$ 成立，故结论得证。$\mdlgwhtsquare$
+
+用线性方程组的求解理论来证明关于正定阵的某些命题是一个常见的技巧，我们来看下面两个典型的例题。
+
+\BookEntry{例 8.52}{ex:8.52} 设 $\symbfit{A},\symbfit{B}$ 是 $n$ 阶实矩阵，使得 $\symbfit{A}'\symbfit{B}'+\symbfit{B}\symbfit{A}$ 是正定阵，求证：$\symbfit{A},\symbfit{B}$ 都是非异阵。
+
+证明\enspace 用反证法证明。若 $\symbfit{A}$ 为奇异阵，则存在非零实列向量 $\symbfit{\alpha}$，使得 $\symbfit{A}\symbfit{\alpha}=\mathbf{0}$。将正定阵 $\symbfit{A}'\symbfit{B}'+\symbfit{B}\symbfit{A}$ 左乘 $\symbfit{\alpha}'$，右乘 $\symbfit{\alpha}$ 可得
+\[
+0<\symbfit{\alpha}'(\symbfit{A}'\symbfit{B}'+\symbfit{B}\symbfit{A})\symbfit{\alpha}
+=(\symbfit{A}\symbfit{\alpha})'(\symbfit{B}'\symbfit{\alpha})+(\symbfit{B}'\symbfit{\alpha})'(\symbfit{A}\symbfit{\alpha})=0,
+\]
+% 源 PDF 第 474 页；原印第 464 页
+这就导出了矛盾。同理可证 $\symbfit{B}$ 也是非异阵。$\mdlgwhtsquare$
+
+若 $\symbfit{A}$ 是正定实对称矩阵，则 $\symbfit{A}$ 合同于单位矩阵 $\symbfit{I}_n$，即存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=\symbfit{C}'\symbfit{I}_n\symbfit{C}$。因为 $\symbfit{C}$ 是实矩阵，故可把上式中的 $\symbfit{C}'$ 改写成 $\overline{\symbfit{C}}'$，从而 $\symbfit{A}$ 复相合于 $\symbfit{I}_n$，于是 $\symbfit{A}$ 也是正定 Hermite 矩阵。因此在处理实矩阵问题的过程中，如果遇到了复特征值和复特征向量，那么可以自然地把正定实对称矩阵看成是一种特殊的正定 Hermite 矩阵，从而其正定性可延拓到复数域上。下面是一个典型的例题。
+
+\BookEntry{例 8.53}{ex:8.53} 设 $\symbfit{A},\symbfit{B},\symbfit{C}$ 都是 $n$ 阶正定实对称阵，$g(t)=|t^2\symbfit{A}+t\symbfit{B}+\symbfit{C}|$ 是关于 $t$ 的多项式，求证：$g(t)$ 所有复根的实部都小于零。
+
+证明\enspace 任取 $g(t)$ 的一个复根 $t_0$，则 $|t_0^2\symbfit{A}+t_0\symbfit{B}+\symbfit{C}|=0$，故存在非零复列向量 $\symbfit{\alpha}$，使得 $(t_0^2\symbfit{A}+t_0\symbfit{B}+\symbfit{C})\symbfit{\alpha}=\mathbf{0}$。将上述等式左乘 $\overline{\symbfit{\alpha}}'$，可得
+\[
+(\overline{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha})t_0^2+
+(\overline{\symbfit{\alpha}}'\symbfit{B}\symbfit{\alpha})t_0+
+(\overline{\symbfit{\alpha}}'\symbfit{C}\symbfit{\alpha})=0.
+\]
+注意到 $\symbfit{A},\symbfit{B},\symbfit{C}$ 也是正定 Hermite 矩阵，故 $a=\overline{\symbfit{\alpha}}'\symbfit{A}\symbfit{\alpha}>0$，$b=\overline{\symbfit{\alpha}}'\symbfit{B}\symbfit{\alpha}>0$，$c=\overline{\symbfit{\alpha}}'\symbfit{C}\symbfit{\alpha}>0$，并且 $t_0$ 是二次方程 $at^2+bt+c=0$ 的根。若 $t_0$ 是实根，则 $t_0<0$，否则将由 $t_0\ge0$ 得到 $at_0^2+bt_0+c\ge c>0$，这就推出了矛盾。若 $t_0$ 是虚根，则 $t_0$ 的实部为 $-\dfrac{b}{2a}<0$，结论得证。$\mdlgwhtsquare$
+
+在前面的例题中，我们已经讨论过正定阵的许多性质，下面几个例题也是正定阵的性质及其应用。
+
+\BookEntry{例 8.54}{ex:8.54} 设 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶正定实对称矩阵，$P_{n-1}$ 是 $\symbfit{A}$ 的第 $n-1$ 个顺序主子式，求证：$|\symbfit{A}|\le a_{nn}P_{n-1}$。
+
+证明\enspace 设 $\symbfit{A}=\begin{pmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{pmatrix}$，用第三类分块初等变换求得
+\[
+\begin{aligned}
+|\symbfit{A}|&=\begin{vmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{\alpha}'&a_{nn}\end{vmatrix}
+=\begin{vmatrix}\symbfit{A}_{n-1}&\symbfit{\alpha}\\\symbfit{O}&a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\end{vmatrix}\\
+&=(a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha})|\symbfit{A}_{n-1}|.
+\end{aligned}
+\]
+因为 $\symbfit{A}$ 正定，所以 $\symbfit{A}_{n-1}$ 也正定，从而 $\symbfit{A}_{n-1}^{-1}$ 也正定，于是 $\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha}\ge0$。因此
+\[
+|\symbfit{A}|=(a_{nn}-\symbfit{\alpha}'\symbfit{A}_{n-1}^{-1}\symbfit{\alpha})|\symbfit{A}_{n-1}|
+\le a_{nn}|\symbfit{A}_{n-1}|=a_{nn}P_{n-1}.\quad\mdlgwhtsquare
+\]
+
+\BookEntry{例 8.55}{ex:8.55} 设 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶正定实对称矩阵，求证：$|\symbfit{A}|\le a_{11}a_{22}\cdots a_{nn}$，且等号成立当且仅当 $\symbfit{A}$ 是对角矩阵。
+
+% 源 PDF 第 475 页；原印第 465 页
+证明\enspace 由\hyperref[ex:8.54]{例 8.54} 可得 $|\symbfit{A}|\le a_{nn}P_{n-1}$，且等号成立当且仅当 $\symbfit{\alpha}=\mathbf{0}$。不断迭代下去，可得
+\[
+|\symbfit{A}|\le a_{nn}P_{n-1}\le a_{n-1,n-1}a_{nn}P_{n-2}\le\cdots\le a_{11}a_{22}\cdots a_{nn},
+\]
+且等号成立当且仅当 $\symbfit{A}$ 是对角矩阵。$\mdlgwhtsquare$
+
+\BookEntry{例 8.56}{ex:8.56} 设 $\symbfit{A},\symbfit{D}$ 是方阵，$\symbfit{M}=\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}$ 是正定实对称矩阵，求证：$|\symbfit{M}|\le |\symbfit{A}||\symbfit{D}|$，且等号成立当且仅当 $\symbfit{B}=\symbfit{O}$。
+
+证明\enspace 由 $\symbfit{M}$ 是正定阵可知，$\symbfit{A},\symbfit{D}$ 都是正定阵，从而存在非异实矩阵 $\symbfit{C}_1,\allowbreak{}\symbfit{C}_2$，使得 $\symbfit{C}_1'\symbfit{A}\symbfit{C}_1=\symbfit{I}_r$，$\symbfit{C}_2'\symbfit{D}\symbfit{C}_2=\symbfit{I}_{n-r}$。令 $\symbfit{C}=\operatorname{diag}\{\symbfit{C}_1,\allowbreak{}\symbfit{C}_2\}$，则
+\[
+\symbfit{C}'\symbfit{M}\symbfit{C}\doteq \begin{pmatrix}\symbfit{C}_1'\symbfit{A}\symbfit{C}_1&\symbfit{C}_1'\symbfit{B}\symbfit{C}_2\\\symbfit{C}_2'\symbfit{B}'\symbfit{C}_1&\symbfit{C}_2'\symbfit{D}\symbfit{C}_2\end{pmatrix}
+=\begin{pmatrix}\symbfit{I}_r&\symbfit{C}_1'\symbfit{B}\symbfit{C}_2\\\symbfit{C}_2'\symbfit{B}'\symbfit{C}_1&\symbfit{I}_{n-r}\end{pmatrix}
+\]
+仍是正定阵。由\hyperref[ex:8.55]{例 8.55} 可得 $|\symbfit{C}'\symbfit{M}\symbfit{C}|\le1$，且等号成立当且仅当 $\symbfit{C}_1'\symbfit{B}\symbfit{C}_2=\symbfit{O}$，即 $|\symbfit{M}|\le |\symbfit{C}|^{-2}=|\symbfit{C}_1|^{-2}|\symbfit{C}_2|^{-2}=|\symbfit{A}||\symbfit{D}|$，且等号成立当且仅当 $\symbfit{B}=\symbfit{O}$。$\mdlgwhtsquare$
+
+\BookEntry{例 8.57}{ex:8.57} 设 $\symbfit{A}$ 是 $n$ 阶实矩阵，$\symbfit{A}=(\symbfit{B},\symbfit{C})$ 是 $\symbfit{A}$ 的一个分块，其中 $\symbfit{B}$ 是 $\symbfit{A}$ 的前 $k$ 列组成的矩阵，$\symbfit{C}$ 是 $\symbfit{A}$ 的后 $n-k$ 列组成的矩阵。求证：
+\[
+|\symbfit{A}|^2\le |\symbfit{B}'\symbfit{B}||\symbfit{C}'\symbfit{C}|.
+\]
+
+证明\enspace 若 $\symbfit{A}$ 不是可逆矩阵，则 $|\symbfit{A}|=0$，而由定义容易验证 $\symbfit{B}'\symbfit{B},\symbfit{C}'\symbfit{C}$ 都是半正定阵，故由\hyperref[ex:8.26]{例 8.26} 可得 $|\symbfit{B}'\symbfit{B}|\ge0$，$|\symbfit{C}'\symbfit{C}|\ge0$，从而上式显然成立。现设 $\symbfit{A}$ 是可逆矩阵，则由\hyperref[ex:8.26]{例 8.26} 可知，$\symbfit{A}'\symbfit{A}=\begin{pmatrix}\symbfit{B}'\symbfit{B}&\symbfit{B}'\symbfit{C}\\\symbfit{C}'\symbfit{B}&\symbfit{C}'\symbfit{C}\end{pmatrix}$ 是正定阵，再由\hyperref[ex:8.56]{例 8.56} 即得结论。$\mdlgwhtsquare$
+
+注\enspace 在\hyperref[ex:8.56]{例 8.56} 的证明中，若考虑 $\symbfit{M}$ 的如下对称分块初等变换：
+\[
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{B}'&\symbfit{D}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}&\symbfit{B}\\\symbfit{O}&\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\end{pmatrix}\to
+\begin{pmatrix}\symbfit{A}&\symbfit{O}\\\symbfit{O}&\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}\end{pmatrix},
+\]
+则可得 $\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}$ 是正定阵。因为第三类分块初等变换不改变行列式的值，故可得 $|\symbfit{M}|=|\symbfit{A}||\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}|\le |\symbfit{A}||\symbfit{D}|$，即有 $|\symbfit{D}-\symbfit{B}'\symbfit{A}^{-1}\symbfit{B}|\le |\symbfit{D}|$。利用这一不等式不难证明：若 $\symbfit{A}$ 是 $n$ 阶正定实对称矩阵，$\symbfit{B}$ 是 $n$ 阶半正定实对称矩阵，则 $|\symbfit{A}+\symbfit{B}|\ge |\symbfit{A}|$。不过这并非是最佳的结果，更精确的结论应该是 $|\symbfit{A}+\symbfit{B}|\ge |\symbfit{A}|+|\symbfit{B}|$，等号成立当且仅当 $n=1$ 或当 $n\ge2$ 时，$\symbfit{B}=\symbfit{O}$。要证明这一结论，我们需要实对称矩阵的正交相似标准型理论，同时利用这一理论还能极大地改进和简化关于正定阵和半正定阵的许多结论及其证明。我们把这些留到 §\,9.8 详细阐述。
+
+% 源 PDF 第 476 页；原印第 466 页
+\BookEntry{例 8.58}{ex:8.58} 设 $\symbfit{M}$ 为 $n$ 阶实矩阵，若对任意的非零实列向量 $\symbfit{\alpha}$，总有 $\symbfit{\alpha}'\symbfit{M}\symbfit{\alpha}>0$，则称 $\symbfit{M}$ 是亚正定阵。证明下列 $3$ 个结论等价：
+
+(1) $\symbfit{M}$ 是亚正定阵；
+
+(2) $\symbfit{M}+\symbfit{M}'$ 是正定阵；
+
+(3) $\symbfit{M}=\symbfit{A}+\symbfit{S}$，其中 $\symbfit{A}$ 是正定实对称矩阵，$\symbfit{S}$ 是实反对称矩阵。
+
+证明\enspace (1) $\Rightarrow$ (2)：将 $\symbfit{\alpha}'\symbfit{M}\symbfit{\alpha}>0$ 转置后可得 $\symbfit{\alpha}'\symbfit{M}'\symbfit{\alpha}>0$，再将两式相加后可得 $\symbfit{\alpha}'(\symbfit{M}+\symbfit{M}')\symbfit{\alpha}>0$ 对任意的非零实列向量 $\symbfit{\alpha}$ 都成立，因此 $\symbfit{M}+\symbfit{M}'$ 是正定阵。
+
+(2) $\Rightarrow$ (3)：令 $\symbfit{A}=\dfrac12(\symbfit{M}+\symbfit{M}')$ 为 $\symbfit{M}$ 的对称化，$\symbfit{S}=\dfrac12(\symbfit{M}-\symbfit{M}')$ 为 $\symbfit{M}$ 的反对称化，则结论成立。
+
+(3) $\Rightarrow$ (1)：由\hyperref[ex:2.5]{例 2.5} 可知，对任意的非零实列向量 $\symbfit{\alpha}$，总有 $\symbfit{\alpha}'\symbfit{M}\symbfit{\alpha}=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}+\symbfit{\alpha}'\symbfit{S}\symbfit{\alpha}=\symbfit{\alpha}'\symbfit{A}\symbfit{\alpha}>0$，即 $\symbfit{M}$ 为亚正定阵。$\mdlgwhtsquare$
+
+注\enspace 第 6 章的解答题 3 告诉我们：亚正定阵 $\symbfit{M}$ 的特征值的实部都大于零，由此可得 $\symbfit{M}$ 的行列式值大于零。事实上，这一结论还可以由\hyperref[ex:8.45]{例 8.45} 得到，即 $|\symbfit{M}|=|\symbfit{A}+\symbfit{S}|\ge|\symbfit{A}|>0$。另外，这一结论还能给出\hyperref[ex:8.52]{例 8.52} 的证法 2，即由 $\symbfit{B}\symbfit{A}+(\symbfit{B}\symbfit{A})'$ 正定可知 $\symbfit{B}\symbfit{A}$ 亚正定，从而 $|\symbfit{B}\symbfit{A}|>0$，于是 $\symbfit{A},\symbfit{B}$ 都是非异阵。
+
+设 $f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)$ 是实二次型，$\symbfit{A}$ 是相伴的实对称矩阵，则容易看出 $f$ 是负定型或半负定型当且仅当 $-f$ 是正定型或半正定型，$\symbfit{A}$ 是负定阵或半负定阵当且仅当 $-\symbfit{A}$ 是正定阵或半正定阵，因此负定型或半负定型（负定阵或半负定阵）的问题通常都可以转化成正定型或半正定型（正定阵或半正定阵）的问题来研究。下面我们通过 $4$ 道例题来说明负定型和负定阵的判定及相关应用。
+
+\BookEntry{例 8.59}{ex:8.59} 设 $\symbfit{A}$ 是 $n$ 阶实对称矩阵，$P_1,\allowbreak{}P_2,\allowbreak{}\cdots,\allowbreak{}P_n$ 是 $\symbfit{A}$ 的 $n$ 个顺序主子式，求证 $\symbfit{A}$ 负定的充要条件是：
+\[
+P_1<0,\quad P_2>0,\quad\cdots,\quad(-1)^nP_n>0.
+\]
+
+证明\enspace $\symbfit{A}$ 负定当且仅当 $-\symbfit{A}$ 正定，由正定阵的顺序主子式判定法即得结论。$\mdlgwhtsquare$
+
+\BookEntry{例 8.60}{ex:8.60} 设 $\symbfit{A}$ 是 $n$ 阶负定实对称矩阵，求证：$\symbfit{A}^{-1}$ 也是负定阵；当 $n$ 为偶数时，$\symbfit{A}^*$ 是负定阵，当 $n$ 为奇数时，$\symbfit{A}^*$ 是正定阵。
+
+证明\enspace 因为 $\symbfit{A}$ 负定，故存在非异实矩阵 $\symbfit{C}$，使得 $\symbfit{A}=-\symbfit{C}'\symbfit{C}$，于是
+\[
+\symbfit{A}^{-1}=-\symbfit{C}^{-1}(\symbfit{C}')^{-1}=-\symbfit{C}^{-1}(\symbfit{C}^{-1})'
+\]
+也是负定阵；由\hyperref[ex:2.37]{例 2.37} 可得 $\symbfit{A}^*=(-1)^{n-1}\symbfit{C}^*(\symbfit{C}')^*=(-1)^{n-1}\symbfit{C}^*(\symbfit{C}^*)'$，故当 $n$ 为偶数时，$\symbfit{A}^*=-\symbfit{C}^*(\symbfit{C}^*)'$ 是负定阵；当 $n$ 为奇数时，$\symbfit{A}^*=\symbfit{C}^*(\symbfit{C}^*)'$ 是正定阵。$\mdlgwhtsquare$
+
+% 源 PDF 第 477 页；原印第 467 页
+\BookEntry{例 8.61}{ex:8.61} 设有实二次型 $f(x_1,\allowbreak{}x_2,\allowbreak{}\cdots,\allowbreak{}x_n)=\symbfit{x}'\symbfit{A}\symbfit{x}$，其中 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶正定实对称矩阵，求证下列实二次型是负定型：
+\[
+g(x_1,x_2,\cdots,x_n)=\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}&x_1\\
+a_{21}&a_{22}&\cdots&a_{2n}&x_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}&x_n\\
+x_1&x_2&\cdots&x_n&0
+\end{vmatrix}.
+\]
+
+证法 1\enspace 由\hyperref[ex:1.7]{例 1.7} 可得
+\[
+g(x_1,x_2,\cdots,x_n)=-\sum_{i=1}^n\sum_{j=1}^n A_{ij}x_ix_j=-\symbfit{x}'\symbfit{A}^*\symbfit{x},
+\]
+其中 $A_{ij}$ 是元素 $a_{ij}$ 的代数余子式，$\symbfit{A}^*$ 是 $\symbfit{A}$ 的伴随矩阵。因为 $\symbfit{A}$ 正定，故由\hyperref[ex:8.46]{例 8.46} 可知 $\symbfit{A}^*$ 也正定，从而 $g$ 为负定型。
+
+证法 2\enspace 因为 $\symbfit{A}$ 正定，所以 $|\symbfit{A}|>0$，故由降阶公式可得
+\[
+g(x_1,x_2,\cdots,x_n)=|\symbfit{A}|(0-\symbfit{x}'\symbfit{A}^{-1}\symbfit{x})
+=-|\symbfit{A}|(\symbfit{x}'\symbfit{A}^{-1}\symbfit{x}).
+\]
+再由\hyperref[ex:8.46]{例 8.46} 可知 $\symbfit{A}^{-1}$ 也正定，即 $\symbfit{x}'\symbfit{A}^{-1}\symbfit{x}$ 是正定型，从而 $g$ 为负定型。$\mdlgwhtsquare$
+
+\BookEntry{例 8.54}{ex:8.7-repeat-8.54} 设 $\symbfit{A}=(a_{ij})$ 是 $n$ 阶正定实对称矩阵，$P_{n-1}$ 是 $\symbfit{A}$ 的第 $n-1$ 个顺序主子式，求证：$|\symbfit{A}|\le a_{nn}P_{n-1}$。
+
+证法 2\enspace 由行列式性质，有
+\[
+\begin{aligned}
+|\symbfit{A}|&=\begin{vmatrix}
+a_{11}&\cdots&a_{1,n-1}&a_{1n}\\
+a_{21}&\cdots&a_{2,n-1}&a_{2n}\\
+\vdots&&\vdots&\vdots\\
+a_{n-1,1}&\cdots&a_{n-1,n-1}&a_{n-1,n}\\
+a_{n1}&\cdots&a_{n,n-1}&0
+\end{vmatrix}\\
+&\quad+\begin{vmatrix}
+a_{11}&\cdots&a_{1,n-1}&0\\
+a_{21}&\cdots&a_{2,n-1}&0\\
+\vdots&&\vdots&\vdots\\
+a_{n-1,1}&\cdots&a_{n-1,n-1}&0\\
+a_{n1}&\cdots&a_{n,n-1}&a_{nn}
+\end{vmatrix}.
+\end{aligned}
+\]
+令
+\[
+g(x_1,x_2,\cdots,x_{n-1})=\begin{vmatrix}
+a_{11}&\cdots&a_{1,n-1}&x_1\\
+a_{21}&\cdots&a_{2,n-1}&x_2\\
+\vdots&&\vdots&\vdots\\
+a_{n-1,1}&\cdots&a_{n-1,n-1}&x_{n-1}\\
+x_1&\cdots&x_{n-1}&0
+\end{vmatrix},
+\]
+% 源 PDF 第 478 页；原印第 468 页（§8.8 标题前）
+则
+\[
+|\symbfit{A}|=g(a_{1n},a_{2n},\cdots,a_{n-1,n})+a_{nn}P_{n-1}.
+\]
+因为 $\symbfit{A}$ 的第 $n-1$ 个顺序主子阵是正定阵，故由\hyperref[ex:8.61]{例 8.61} 可知 $g(a_{1n},a_{2n},\cdots,\allowbreak{}a_{n-1,\allowbreak{}n})\le0$，从而 $|\symbfit{A}|\le a_{nn}P_{n-1}$。$\mdlgwhtsquare$

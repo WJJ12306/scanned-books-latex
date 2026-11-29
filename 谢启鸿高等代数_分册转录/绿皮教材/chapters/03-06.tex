@@ -1,0 +1,348 @@
+\SourcePage{154}{138}
+\section{矩阵的秩}\label{sec:3.6}
+
+\BookEntry{定义 3.6.1}{def:3.6.1}设 \(\BookA\) 是 \(m\times n\) 矩阵，则 \(\BookA\) 的 \(m\) 个行向量的秩称为 \(\BookA\) 的行秩；\(\BookA\) 的 \(n\) 个列向量的秩称为 \(\BookA\) 的列秩。
+
+\BookNote 我们很快将证明矩阵的行秩等于它的列秩。
+
+在\hyperref[sec:3.5]{§ 3.5} 开始时，我们从线性方程组引出了向量组秩的概念。注意到交换线性方程组中的方程式，用非零常数乘以某一个方程式以及某个方程式乘以一个常数加到另外一个方程式上去，这 \(3\) 种变换并不改变线性方程组的同解性。因此我们有理由猜想：矩阵的行秩和列秩在初等变换下是不变的。
+
+\BookEntry{定理 3.6.1}{thm:3.6.1}矩阵的行秩与列秩在初等变换下不变。
+
+\BookProof 我们分两步走。第一步证明矩阵的行秩在初等行变换下不变，列秩在初等列变换下不变。第二步证明列秩在初等行变换下不变，行秩在初等列变换下不变。
+
+第一步，设 \(\BookA=(a_{ij})_{m\times n}\)，为简单起见将它写成行分块的形状：
+\[
+\BookA=\begin{pmatrix}\symbfit{\alpha}_1\\\symbfit{\alpha}_2\\\vdots\\\symbfit{\alpha}_m\end{pmatrix},
+\]
+其中 \(\symbfit{\alpha}_i=(a_{i1},a_{i2},\ldots,a_{in})\)（\(i=1,2,\ldots,m\)）是 \(\BookA\) 的第 \(i\) 个行向量。对换 \(\BookA\) 的任意两行并不改变 \(\BookA\) 的行向量组，因此也不改变 \(\BookA\) 的行秩。这表明 \(\BookA\) 的行秩在第一类初等行变换下不变。又若以一个非零常数 \(k\) 乘以 \(\BookA\) 的第 \(i\) 行，则 \(\BookA\) 变成
+\[
+\BookA_1=\begin{pmatrix}\symbfit{\alpha}_1\\\vdots\\k\symbfit{\alpha}_i\\\vdots\\\symbfit{\alpha}_m\end{pmatrix}.
+\]
+显然，\(\BookA_1\) 的 \(m\) 个行向量可用 \(\BookA\) 的 \(m\) 个行向量的线性组合来表示。反之 \(\BookA\) 的 \(m\) 个行向量也可用 \(\BookA_1\) 的行向量的线性组合来表示，因此 \(\BookA\) 的行秩与 \(\BookA_1\) 的行秩相%
+\SourcePage{155}{139}
+等。接下来再看第三类初等行变换。将矩阵 \(\BookA\) 的第 \(i\) 行乘以 \(k\) 后加到第 \(j\) 行上去，矩阵 \(\BookA\) 变成了下列矩阵：
+\[
+\BookA_2=\begin{pmatrix}\symbfit{\alpha}_1\\\vdots\\\symbfit{\alpha}_i\\\vdots\\k\symbfit{\alpha}_i+\symbfit{\alpha}_j\\\vdots\\\symbfit{\alpha}_m\end{pmatrix}.
+\]
+显然，\(\BookA_2\) 的行向量是 \(\BookA\) 的行向量的线性组合。反之，
+\[
+\symbfit{\alpha}_j=(-k)\symbfit{\alpha}_i+(k\symbfit{\alpha}_i+\symbfit{\alpha}_j).
+\]
+因此 \(\BookA\) 的行向量也是 \(\BookA_2\) 的行向量的线性组合，从而 \(\BookA\) 与 \(\BookA_2\) 的行秩相等。这就证明了 \(\BookA\) 的行秩在初等行变换下不变。同理，\(\BookA\) 的列秩在初等列变换下也不变。
+
+第二步，我们证明 \(\BookA\) 的列秩在初等行变换下不变。由于 \(\BookA\) 的初等行变换等价于用一个初等矩阵左乘以 \(\BookA\)，我们只需证明对任一初等矩阵 \(\symbfit{Q}\)，\(\symbfit{Q}\BookA\) 与 \(\BookA\) 的列秩相等就可以了。现把 \(\BookA\) 写成列分块的形状：
+\[
+\BookA=(\symbfit{\beta}_1,\symbfit{\beta}_2,\ldots,\symbfit{\beta}_n),
+\]
+其中 \(\symbfit{\beta}_j\) 是 \(\BookA\) 的第 \(j\) 个列向量。由分块矩阵的乘法得
+\[
+\symbfit{Q}\BookA=(\symbfit{Q}\symbfit{\beta}_1,\symbfit{Q}\symbfit{\beta}_2,\ldots,\symbfit{Q}\symbfit{\beta}_n).
+\]
+设 \(\BookA\) 的列向量的极大无关组为 \(\symbfit{\beta}_{j_1},\ldots,\symbfit{\beta}_{j_r}\)，现在我们证明 \(\{\symbfit{Q}\symbfit{\beta}_{j_1},\ldots,\symbfit{Q}\symbfit{\beta}_{j_r}\}\) 是 \(\symbfit{Q}\BookA\) 的列向量的极大无关组。
+
+先证明 \(\symbfit{Q}\symbfit{\beta}_{j_1},\ldots,\symbfit{Q}\symbfit{\beta}_{j_r}\) 线性无关。设有 \(\lambda_1,\lambda_2,\ldots,\lambda_r\in\mathbb K\)，使
+\[
+\lambda_1\symbfit{Q}\symbfit{\beta}_{j_1}+\lambda_2\symbfit{Q}\symbfit{\beta}_{j_2}+\cdots+\lambda_r\symbfit{Q}\symbfit{\beta}_{j_r}=\symbf{0},
+\]
+则
+\[
+\symbfit{Q}(\lambda_1\symbfit{\beta}_{j_1}+\lambda_2\symbfit{\beta}_{j_2}+\cdots+\lambda_r\symbfit{\beta}_{j_r})=\symbf{0}.
+\]
+但 \(\symbfit{Q}\) 是非异阵，在上式两边左乘 \(\symbfit{Q}^{-1}\) 即得
+\[
+\lambda_1\symbfit{\beta}_{j_1}+\lambda_2\symbfit{\beta}_{j_2}+\cdots+\lambda_r\symbfit{\beta}_{j_r}=\symbf{0}.
+\]
+
+\SourcePage{156}{140}
+再由 \(\symbfit{\beta}_{j_1},\ldots,\symbfit{\beta}_{j_r}\) 线性无关即得 \(\lambda_1=\cdots=\lambda_r=0\)。这就证明了 \(\symbfit{Q}\symbfit{\beta}_{j_1},\ldots,\symbfit{Q}\symbfit{\beta}_{j_r}\) 是一组线性无关的向量。
+
+再证明任一 \(\symbfit{Q}\symbfit{\beta}_j\) 均可表示为 \(\symbfit{Q}\symbfit{\beta}_{j_1},\ldots,\symbfit{Q}\symbfit{\beta}_{j_r}\) 的线性组合。由于 \(\symbfit{\beta}_{j_1},\ldots,\symbfit{\beta}_{j_r}\) 是 \(\BookA\) 的列向量的极大无关组，故
+\[
+\symbfit{\beta}_j=\mu_1\symbfit{\beta}_{j_1}+\mu_2\symbfit{\beta}_{j_2}+\cdots+\mu_r\symbfit{\beta}_{j_r}.
+\]
+上式两边左乘 \(\symbfit{Q}\) 即得
+\[
+\symbfit{Q}\symbfit{\beta}_j=\mu_1\symbfit{Q}\symbfit{\beta}_{j_1}+\mu_2\symbfit{Q}\symbfit{\beta}_{j_2}+\cdots+\mu_r\symbfit{Q}\symbfit{\beta}_{j_r}.
+\]
+由上面的论证知道 \(\BookA\) 与 \(\symbfit{Q}\BookA\) 的列向量的极大无关组都有相同个数的向量，因此 \(\BookA\) 与 \(\symbfit{Q}\BookA\) 的列秩相等。同理可证明 \(\BookA\) 的行秩在初等列变换下不变。\qedbook
+
+\BookEntry{推论 3.6.1}{cor:3.6.1}任一矩阵的行秩等于列秩。
+
+\BookProof 任一矩阵 \(\BookA\) 经初等变换后均可变成下列分块对角阵：
+\[
+\BookB=\begin{pmatrix}I_r&O\\O&O\end{pmatrix},
+\]
+其中 \(\BookB\) 是分块矩阵，\(I_r\) 为 \(r\) 阶单位阵。显然，\(\BookB\) 的行秩与列秩都等于 \(r\)，因此 \(\BookA\) 的行秩与列秩都等于 \(r\)。\qedbook
+
+\phantomsection\label{rank:3.6}
+有了这个推论，我们今后将矩阵的行秩与列秩统称为矩阵的秩。矩阵 \(\BookA\) 的秩用 \(\mathrm r(\BookA)\) 或 \(\operatorname{rank}(\BookA)\) 来表示。
+
+\BookEntry{推论 3.6.2}{cor:3.6.2}设 \(\BookA\) 是 \(m\times n\) 矩阵且 \(\BookA\) 的第 \(j_1,\ldots,\) 第 \(j_r\) 列向量是 \(\BookA\) 的列向量的极大无关组，则对任意的 \(m\) 阶非异阵 \(\symbfit{Q}\)，矩阵 \(\symbfit{Q}\BookA\) 的第 \(j_1,\ldots,\) 第 \(j_r\) 列向量也是 \(\symbfit{Q}\BookA\) 的列向量的极大无关组。
+
+\BookProof 非异阵 \(\symbfit{Q}\) 是若干个初等矩阵的乘积，由\hyperref[thm:3.6.1]{定理 3.6.1} 的证明即得结论。\qedbook
+
+\BookEntry{命题 3.6.1}{prop:3.6.1}设 \(\BookA\) 是阶梯形矩阵，则 \(\BookA\) 的秩等于其非零行的个数，且阶梯点所在的列向量是 \(\BookA\) 的列向量的极大无关组。
+
+\BookProof 设阶梯形矩阵 \(\BookA\) 有 \(r\) 个非零行，其阶梯点依次是 \(a_{1k_1},a_{2k_2},\ldots,a_{rk_r}\)：
+\[
+\BookA=\begin{pmatrix}
+0&\cdots&a_{1k_1}&\cdots&\cdots&\cdots&\cdots&\cdots\\
+0&\cdots&0&\cdots&a_{2k_2}&\cdots&\cdots&\cdots\\
+\vdots&&\vdots&&\vdots&&\vdots&\vdots\\
+0&\cdots&0&\cdots&0&\cdots&a_{rk_r}&\cdots\\
+&&&\multicolumn{2}{c}{\displaystyle O}&&&
+\end{pmatrix}.
+\]
+
+\SourcePage{157}{141}
+先用第三类初等列变换以及阶梯点上的元素依次消去同行的其他非零元素；再用第二类初等列变换将阶梯点上的元素全部变成 \(1\)；最后用列对换依次将 \(r\) 个阶梯点换到第 \((1,1),(2,2),\ldots,(r,r)\) 位置，从而得到相抵标准型：
+\[
+\begin{pmatrix}I_r&O\\O&O\end{pmatrix}.
+\]
+由\hyperref[thm:3.6.1]{定理 3.6.1} 可得 \(\mathrm r(\BookA)=r\)。
+
+对于第二个结论，将 \(r\) 个阶梯点所在的列向量取出，并成一个新的矩阵：
+\[
+\begin{pmatrix}
+a_{1k_1}&\cdots&\cdots&\cdots\\
+0&a_{2k_2}&\cdots&\cdots\\
+\vdots&\vdots&&\vdots\\
+0&0&\cdots&a_{rk_r}\\
+&\multicolumn{2}{c}{\displaystyle O}&
+\end{pmatrix}.
+\]
+利用同样的方法可将此矩阵化为相抵标准型：
+\[
+\begin{pmatrix}I_r\\O\end{pmatrix}.
+\]
+因此 \(r\) 个阶梯点所在的列向量组的秩等于 \(r\)，即为 \(\BookA\) 的列秩，从而阶梯点所在的列向量是 \(\BookA\) 的列向量的极大无关组。\qedbook
+
+由\hyperref[thm:3.6.1]{定理 3.6.1} 以及\hyperref[prop:3.6.1]{命题 3.6.1}，我们得到求一个矩阵秩的方法：用初等行变换将一个矩阵 \(\BookA\) 化为阶梯形矩阵 \(\BookB\)，则矩阵 \(\BookB\) 的非零行的个数就是矩阵 \(\BookA\) 的秩。
+
+\BookEntry{例 3.6.1}{ex:3.6.1}求下列矩阵的秩以及列向量的极大无关组：
+\[
+\BookA=\begin{pmatrix}1&2&3&4\\-1&-1&-1&-1\\1&3&5&7\end{pmatrix}.
+\]
+
+\BookSolution 通过初等行变换可将 \(\BookA\) 化为如下阶梯形矩阵：
+\[
+\begin{pmatrix}1&2&3&4\\-1&-1&-1&-1\\1&3&5&7\end{pmatrix}
+\to\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&1&2&3\end{pmatrix}
+\to\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&0&0\end{pmatrix}.
+\]
+因此 \(\BookA\) 的秩为 \(2\)。由\hyperref[prop:3.6.1]{命题 3.6.1} 和\hyperref[cor:3.6.2]{推论 3.6.2} 可得 \(\BookA\) 的第一列和第二列是其列向量的极大无关组。
+
+\SourcePage{158}{142}
+\BookEntry{推论 3.6.3}{cor:3.6.3}对任意一个秩为 \(r\) 的 \(m\times n\) 矩阵 \(\BookA\)，总存在 \(m\) 阶非异阵 \(P\) 和 \(n\) 阶非异阵 \(Q\)，使得
+\begin{equation}\tag{3.6.1}\label{eq:3.6.1}
+P\BookA Q=\begin{pmatrix}I_r&O\\O&O\end{pmatrix}.
+\end{equation}
+
+\BookProof 由\hyperref[cor:3.6.1]{推论 3.6.1} 的证明即得结论。\qedbook
+
+\BookEntry{推论 3.6.4}{cor:3.6.4}任一矩阵 \(\BookA\) 的转置 \(\BookA'\) 与 \(\BookA\) 有相同的秩。
+
+\BookProof 由\hyperref[cor:3.6.1]{推论 3.6.1} 即得结论。\qedbook
+
+\BookEntry{推论 3.6.5}{cor:3.6.5}任一矩阵与非异阵相乘，其秩不变。
+
+\BookProof 任一非异阵均可化为有限个初等矩阵的积，由此即得结论。\qedbook
+
+若 \(n\) 阶方阵 \(\BookA\) 的秩等于 \(n\)，则称 \(\BookA\) 为满秩阵。根据矩阵秩的定义，满秩条件等价于 \(\BookA\) 的 \(n\) 个行向量线性无关，也等价于 \(\BookA\) 的 \(n\) 个列向量线性无关。
+
+\BookEntry{推论 3.6.6}{cor:3.6.6}\(n\) 阶方阵 \(\BookA\) 为非异阵的充分必要条件是 \(\BookA\) 为满秩阵。
+
+\BookProof 若 \(\BookA\) 为非异阵，则由\hyperref[cor:3.6.5]{推论 3.6.5} 可得 \(\mathrm r(\BookA)=\mathrm r(\BookA I_n)=\mathrm r(I_n)=n\)，即 \(\BookA\) 为满秩阵。若 \(\BookA\) 为满秩阵，则由\hyperref[cor:3.6.3]{推论 3.6.3} 知 \(\BookA\) 经过初等变换可化为单位阵 \(I_n\)，从而 \(\BookA\) 为非异阵。\qedbook
+
+由这个推论，非异阵又称为满秩阵。
+
+\BookEntry{推论 3.6.7}{cor:3.6.7}两个 \(m\times n\) 矩阵等价的充分必要条件是它们具有相同的秩。
+
+\BookProof 设矩阵 \(\BookA,\BookB\) 秩都等于 \(r\)，则它们都等价于 \eqref{eq:3.6.1} 式的矩阵，因此 \(\BookA\) 和 \(\BookB\) 等价。反之，由于秩在初等变换下不变，从 \(\BookA,\BookB\) 等价可知它们的秩相同。\qedbook
+
+我们已经知道，一个 \(n\) 阶方阵秩等于 \(n\) 的充分必要条件是该矩阵的行列式不等于零。这个结论很容易被推广到秩为 \(r\) 的 \(m\times n\) 矩阵上。从\hyperref[cor:3.6.3]{推论 3.6.3} 中我们发现，在 \(P\BookA Q\)（它的秩等于 \(r\)）中，有一个 \(r\) 阶子行列式 \(\lvert I_r\rvert\) 其值不等于 \(0\)，而没有值不等于 \(0\) 的超过 \(r\) 阶的子行列式。这个结论对一般的矩阵还对吗？
+
+我们先解释一下子式的概念。设 \(\BookA=(a_{ij})\) 是一个 \(m\times n\) 矩阵。任取 \(\BookA\) 的 \(k\) 行与 \(k\) 列，位于这些行与这些列的交叉处的元素按原来的顺序构成一个 \(k\) 阶行列式，称为 \(\BookA\) 的一个 \(k\) 阶子式。
+
+例如，在矩阵
+\[
+\BookA=\begin{pmatrix}1&2&3&1&0\\-1&0&1&-2&4\\0&1&-3&5&7\end{pmatrix}
+\]
+\SourcePage{159}{143}
+中取第一行、第二行及第一列、第三列得到的二阶子式为
+\[
+\BookD{1&3\\-1&1},
+\]
+取第二行、第三行及第一列、第五列得到的二阶子式为
+\[
+\BookD{-1&4\\0&7}.
+\]
+
+\BookEntry{定理 3.6.2}{thm:3.6.2}设 \(m\times n\) 矩阵 \(\BookA=(a_{ij})\) 有一个 \(r\) 阶子式不等于零，且 \(\BookA\) 中任意 \(r+1\) 阶子式（如存在）都等于零，则 \(\mathrm r(\BookA)=r\)。反之，若 \(\mathrm r(\BookA)=r\)，则 \(\BookA\) 中必有一个 \(r\) 阶子式不等于零，而所有 \(r+1\) 阶子式都等于零。
+
+\BookProof 约定零阶子式的值为 \(1\)。\(r=0\) 时结论等价于所有矩阵元素均为零。以下设 \(r\ge1\)。若 \(\mathrm r(\BookA)=r\)，则 \(\BookA\) 中任意 \(r+1\) 行都线性相关，由\hyperref[sec:3.4]{§ 3.4} 习题 12 的结论知 \(\BookA\) 的任意 \(r+1\) 阶子式的行向量也线性相关，再由\hyperref[cor:3.6.6]{推论 3.6.6} 可知这些 \(r+1\) 阶子式的值均为零。再证明 \(\BookA\) 至少有一个 \(r\) 阶子式不等于零。因为 \(\BookA\) 的秩为 \(r\)，\(\BookA\) 中有 \(r\) 行线性无关。不失一般性，设为前 \(r\) 行。把这 \(r\) 行取出得到一个矩阵：
+\[
+\BookB=\begin{pmatrix}a_{11}&a_{12}&\cdots&a_{1n}\\\vdots&\vdots&&\vdots\\a_{r1}&a_{r2}&\cdots&a_{rn}\end{pmatrix}.
+\]
+显然 \(\mathrm r(\BookB)=r\)，因此 \(\BookB\) 有 \(r\) 列线性无关，同样不妨设为前 \(r\) 列，则由 \(\BookB\) 的前 \(r\) 列组成的行列式不等于零，即 \(\BookA\) 有一个 \(r\) 阶子式不等于零。
+
+反之，设 \(\BookA\) 有一个 \(r\) 阶子式不为零而 \(\BookA\) 的所有 \(r+1\) 阶子式全等于零。这时由 Laplace 定理可知，\(\BookA\) 的所有高于 \(r\) 阶的子式均等于零。设 \(\mathrm r(\BookA)=t\)，则由前面的论述可知 \(t\ge r\)，否则 \(\BookA\) 的所有 \(r\) 阶子式都为零。但 \(t\) 也不能大于 \(r\)，否则 \(\BookA\) 就要有一个大于 \(r\) 阶的子式不等于零而与假设矛盾，因此 \(t=r\)。\qedbook
+
+\BookEntry{例 3.6.2}{ex:3.6.2}设 \(C=\begin{pmatrix}\BookA&O\\O&\BookB\end{pmatrix}\)，求证：\(\mathrm r(C)=\mathrm r(\BookA)+\mathrm r(\BookB)\)。
+
+\BookProof 设 \(\BookA,\BookB\) 的秩分别为 \(r_1,r_2\)，则存在可逆阵 \(P_1,Q_1\) 和可逆阵 \(P_2,Q_2\)，使
+\[
+P_1\BookA Q_1=\begin{pmatrix}I_{r_1}&O\\O&O\end{pmatrix},\quad
+P_2\BookB Q_2=\begin{pmatrix}I_{r_2}&O\\O&O\end{pmatrix}.
+\]
+
+\SourcePage{160}{144}
+于是
+\[
+\begin{aligned}
+&\begin{pmatrix}P_1&O\\O&P_2\end{pmatrix}
+ \begin{pmatrix}\BookA&O\\O&\BookB\end{pmatrix}
+ \begin{pmatrix}Q_1&O\\O&Q_2\end{pmatrix}\\
+&\qquad=\begin{pmatrix}P_1\BookA Q_1&O\\O&P_2\BookB Q_2\end{pmatrix}
+=\begin{pmatrix}I_{r_1}&O&O&O\\O&O&O&O\\O&O&I_{r_2}&O\\O&O&O&O\end{pmatrix}.
+\end{aligned}
+\]
+因此 \(\mathrm r(C)=r_1+r_2\)。\qedbook
+
+\BookEntry{例 3.6.3}{ex:3.6.3}求证：\(\mathrm r(\BookA\BookB)\le\min\{\mathrm r(\BookA),\mathrm r(\BookB)\}\)。
+
+\BookProof 设 \(\BookA\) 是 \(m\times n\) 矩阵，\(\BookB\) 是 \(n\times s\) 矩阵。将矩阵 \(\BookB\) 按列分块，\(\BookB=(\symbfit{\beta}_1,\allowbreak\symbfit{\beta}_2,\ldots,\allowbreak\symbfit{\beta}_s)\)，则 \(\BookA\BookB=(\BookA\symbfit{\beta}_1,\BookA\symbfit{\beta}_2,\ldots,\BookA\symbfit{\beta}_s)\)。若 \(\BookB\) 的列向量的极大无关组为 \(\{\symbfit{\beta}_{j_1},\allowbreak\symbfit{\beta}_{j_2},\ldots,\allowbreak\symbfit{\beta}_{j_r}\}\)，则 \(\BookB\) 的任一列向量 \(\symbfit{\beta}_j\) 可用 \(\{\symbfit{\beta}_{j_1},\allowbreak\symbfit{\beta}_{j_2},\ldots,\allowbreak\symbfit{\beta}_{j_r}\}\) 线性表示。于是任一 \(\BookA\symbfit{\beta}_j\) 也可用 \(\{\BookA\symbfit{\beta}_{j_1},\BookA\symbfit{\beta}_{j_2},\ldots,\BookA\symbfit{\beta}_{j_r}\}\) 来线性表示。因此向量组 \(\{\BookA\symbfit{\beta}_1,\BookA\symbfit{\beta}_2,\ldots,\BookA\symbfit{\beta}_s\}\) 的秩不超过 \(r\)，即 \(\mathrm r(\BookA\BookB)\le\mathrm r(\BookB)\)。同理，对矩阵 \(\BookA\) 用行分块的方法可以证明 \(\mathrm r(\BookA\BookB)\le\mathrm r(\BookA)\)。\qedbook
+
+\BookEntry{例 3.6.4}{ex:3.6.4}求证：\(n\) 阶矩阵 \(\BookA\) 是幂等阵（即 \(\BookA^2=\BookA\)）的充分必要条件是
+\[
+\mathrm r(\BookA)+\mathrm r(I_n-\BookA)=n.
+\]
+
+\BookProof 在下列矩阵的分块初等变换中矩阵的秩保持不变：
+\[
+\begin{aligned}
+&\begin{pmatrix}\BookA&O\\O&I-\BookA\end{pmatrix}
+\to\begin{pmatrix}\BookA&\BookA\\O&I-\BookA\end{pmatrix}
+\to\begin{pmatrix}\BookA&\BookA\\\BookA&I\end{pmatrix}\\
+&\qquad\to\begin{pmatrix}\BookA-\BookA^2&\BookA\\O&I\end{pmatrix}
+\to\begin{pmatrix}\BookA-\BookA^2&O\\O&I\end{pmatrix}.
+\end{aligned}
+\]
+因此
+\[
+\mathrm r\begin{pmatrix}\BookA&O\\O&I-\BookA\end{pmatrix}
+=\mathrm r\begin{pmatrix}\BookA-\BookA^2&O\\O&I\end{pmatrix},
+\]
+即 \(\mathrm r(\BookA)+\mathrm r(I-\BookA)=\mathrm r(\BookA-\BookA^2)+n\)。由此即得结论。\qedbook
+
+对矩阵求秩的方法也可以用来求向量组的秩，方法是将向量组拼成一个矩阵，用初等变换求出矩阵的秩。由于矩阵的秩就是其行向量组或列向量组的秩，因此就得到了向量组的秩。我们也可以利用\hyperref[prop:3.6.1]{命题 3.6.1} 和\hyperref[cor:3.6.2]{推论 3.6.2} 来求向量组的极大无关组，注意此时应将向量组按列分块的方式拼成矩阵，并用初等行变换将矩阵变为阶梯形，这样就可以得到原向量组的极大无关组了。通常求向量组的秩和极大无关组可以同时进行。
+
+\SourcePage{161}{145}
+\BookEntry{例 3.6.5}{ex:3.6.5}求向量组的秩和极大无关组：
+\[
+\{(1,0,2),(2,-1,3),(3,-2,4),(4,-3,5)\}.
+\]
+
+\BookSolution 将上述向量按列分块的方式拼成矩阵：
+\[
+\begin{pmatrix}1&2&3&4\\0&-1&-2&-3\\2&3&4&5\end{pmatrix}.
+\]
+对上述矩阵进行初等行变换化为阶梯形矩阵：
+\[
+\begin{pmatrix}1&2&3&4\\0&-1&-2&-3\\2&3&4&5\end{pmatrix}
+\to\begin{pmatrix}1&2&3&4\\0&-1&-2&-3\\0&-1&-2&-3\end{pmatrix}
+\to\begin{pmatrix}1&2&3&4\\0&-1&-2&-3\\0&0&0&0\end{pmatrix}.
+\]
+得到矩阵的秩显然为 \(2\)，所以向量组的秩也等于 \(2\)。根据阶梯点所在的位置可知向量组的极大无关组为 \(\{(1,0,2),(2,-1,3)\}\)。
+
+要判断向量组是否线性相关，用定义来做将是一件很麻烦的事。现在我们可以用求矩阵的秩的方法来判断。具体来说，我们将要判断的向量组拼成一个矩阵，然后求出矩阵的秩。若矩阵的秩（实际上也是向量组的秩）等于向量的个数，则向量组线性无关；若秩小于向量的个数，则向量组线性相关。
+
+\BookEntry{例 3.6.6}{ex:3.6.6}判定下列向量组是否线性无关：
+\[
+\{(-1,3,1),(2,1,0),(1,4,1)\}.
+\]
+
+\BookSolution 将向量组拼成矩阵并用初等变换求秩：
+\[
+\begin{pmatrix}-1&3&1\\2&1&0\\1&4&1\end{pmatrix}
+\to\begin{pmatrix}-1&3&1\\0&7&2\\0&7&2\end{pmatrix}
+\to\begin{pmatrix}-1&3&1\\0&7&2\\0&0&0\end{pmatrix}.
+\]
+矩阵的秩等于 \(2\)，小于向量组中向量的个数，因此向量组线性相关。
+
+\BookNote 如果用向量组拼成的矩阵是一个方阵，则也可用行列式法来判断这个矩阵的秩是否等于向量组中向量的个数。比如计算出上面矩阵的行列式后我们发现它等于零，因此矩阵的秩小于 \(3\)，即向量组线性相关。
+
+\SourcePage{162}{146}
+\BookEntry{例 3.6.7}{ex:3.6.7}判断下列向量是否线性相关：
+\[
+(1,2,-1),\ (0,2,2),\ (2,1,3).
+\]
+
+\BookSolution 计算由这 \(3\) 个向量组成的矩阵的行列式
+\[
+\BookD{1&2&-1\\0&2&2\\2&1&3}=\BookD{1&2&-1\\0&2&2\\0&-3&5}=16\ne0.
+\]
+所以这 \(3\) 个向量线性无关。
+
+\ExerciseHeading{3.6}
+\begin{enumerate}
+\item 用初等变换法求下列矩阵的秩：
+\[
+\begin{gathered}
+\begin{pmatrix}1&2&0\\0&1&1\\-1&2&3\end{pmatrix}\ ;\quad
+\begin{pmatrix}1&2&3\\0&-1&-1\\3&4&7\end{pmatrix}\ ;\\
+\begin{pmatrix}1&2&3&4\\2&3&4&1\\3&4&1&2\\4&1&2&3\end{pmatrix}\ ;\quad
+\begin{pmatrix}-1&2&1&0\\1&-2&-1&0\\-1&0&1&1\\-2&0&2&2\end{pmatrix}.
+\end{gathered}
+\]
+\item 用矩阵的初等变换法求下列向量组的秩：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \((2,1,3,0,4),(-1,2,3,1,0),(3,-1,0,-1,4)\)；
+  \item \((1,2,3,4),(0,-1,2,3),(2,3,8,11),(2,3,6,8)\)。
+  \end{enumerate}
+\item 用矩阵的初等变换法判断下列向量组是否线性相关：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \((5,1,2),(-3,1,3),(2,2,3)\)；
+  \item \((1,2,3),(3,6,9),(2,1,1)\)；
+  \item \((1,-2,2,3),(-2,4,-1,3),(0,6,2,3)\)。
+  \end{enumerate}
+\item 已知向量组
+\[
+\{\symbfit{\alpha}_1=(1,2,3,4),\allowbreak \symbfit{\alpha}_2=(2,3,4,5),\allowbreak \symbfit{\alpha}_3=(3,4,5,6),\allowbreak \symbfit{\alpha}_4=(4,5,6,7)\}
+\]
+用矩阵的初等变换法求该向量组的一个极大无关组。
+\item 证明下列矩阵秩的公式：
+  \begin{enumerate}[label=(\arabic*)]
+  \item 若 \(k\ne0\)，则 \(\mathrm r(k\BookA)=\mathrm r(\BookA)\)；
+  \item \(\mathrm r\begin{pmatrix}\BookA&C\\O&\BookB\end{pmatrix}\ge\mathrm r(\BookA)+\mathrm r(\BookB)\)，
+  \(\mathrm r\begin{pmatrix}\BookA&O\\D&\BookB\end{pmatrix}\ge\mathrm r(\BookA)+\mathrm r(\BookB)\)；
+  \item \(\mathrm r(\BookA\mathrel{\vdots}\BookB)\le\mathrm r(\BookA)+\mathrm r(\BookB)\)，
+  \(\mathrm r\begin{pmatrix}\BookA\\\BookB\end{pmatrix}\le\mathrm r(\BookA)+\mathrm r(\BookB)\)；
+  \item \(\mathrm r(\BookA+\BookB)\le\mathrm r(\BookA)+\mathrm r(\BookB)\)，
+  \(\mathrm r(\BookA-\BookB)\le\mathrm r(\BookA)+\mathrm r(\BookB)\)；
+  \item \(\mathrm r(\BookA-\BookB)\ge\lvert\mathrm r(\BookA)-\mathrm r(\BookB)\rvert\)。
+  \end{enumerate}
+\item 证明：一个矩阵添加一行或一列，其秩不变或增加 \(1\)。
+\SourcePage{163}{147}
+\item 设 \(\BookA\) 是 \(m\times n\) 矩阵，\(\BookB\) 是 \(n\times t\) 矩阵，求证：
+\[
+\mathrm r(\BookA\BookB)\ge\mathrm r(\BookA)+\mathrm r(\BookB)-n.
+\]
+\item 求证：\(n\) 阶矩阵 \(\BookA\) 是对合阵（即 \(\BookA^2=I_n\)）的充分必要条件是
+\[
+\mathrm r(I_n+\BookA)+\mathrm r(I_n-\BookA)=n.
+\]
+\item 设 \(\BookA\) 是 \(n\) 阶矩阵，求证：\(\mathrm r(\BookA)+\mathrm r(I_n+\BookA)\ge n\)。
+\item 设 \(\BookA\) 是 \(m\times n\) 矩阵，求证：
+  \begin{enumerate}[label=(\arabic*)]
+  \item 若 \(\mathrm r(\BookA)=n\)，则必存在秩为 \(n\) 的 \(n\times m\) 矩阵 \(\BookB\)，使得 \(\BookB\BookA=I_n\)；
+  \item 若 \(\mathrm r(\BookA)=m\)，则必存在秩为 \(m\) 的 \(n\times m\) 矩阵 \(C\)，使得 \(\BookA C=I_m\)。
+  \end{enumerate}
+\item 设 \(m\times n\) 矩阵 \(\BookA\) 的秩为 \(r\)，证明：
+  \begin{enumerate}[label=(\arabic*)]
+  \item \(\BookA=\BookB C\)，其中 \(\BookB\) 是 \(m\times r\) 矩阵且 \(\mathrm r(\BookB)=r\)，\(C\) 是 \(r\times n\) 矩阵且 \(\mathrm r(C)=r\)，这种分解称为 \(\BookA\) 的满秩分解；
+  \item 若 \(\BookA\) 有两个满秩分解 \(\BookA=\BookB_1 C_1=\BookB_2 C_2\)，则存在 \(r\) 阶非异阵 \(P\)，使得
+\[\BookB_2=\BookB_1P,\qquad C_2=P^{-1}C_1.\]
+  \end{enumerate}
+\end{enumerate}
