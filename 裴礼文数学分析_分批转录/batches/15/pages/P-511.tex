@@ -1,0 +1,61 @@
+\SourcePage{511}{493}
+但  $\sum_{n=0}^{\infty} M \frac{(1-x)^n}{n!} = Me^{1-x}$  在全数轴上成立, 在  $[0, 1]$  上一致收敛, 所以  $\sum_{n=1}^{\infty} f_n(x)$  在  $[0, 1]$  上绝对一致收敛.
+
+2° (证明和满足微分方程.) 记原级数之和为
+
+\[
+\varphi(x) = \int_x^1 f(t) dt + \int_x^1 dt_1 \int_{t_1}^1 f(t_2) dt_2 + \cdots. \BookTag{5.3.21}{1}
+\]
+
+此式两端同时加  $f(x)$ , 再同时在  $[x, 1]$  上取积分得
+
+\[
+\int_x^1 f(t) dt + \int_x^1 \varphi(t) dt = \varphi(x). \BookTag{5.3.21}{2}
+\]
+
+由此求导得
+
+\[
+\varphi'(x) + \varphi(x) + f(x) = 0. \BookTag{5.3.21}{3}
+\]
+
+从式\BookLink{eq:5.3.21:2}{（2）}看出
+
+\[
+\varphi(1) = 0. \BookTag{5.3.21}{4}
+\]
+
+在条件\BookLink{eq:5.3.21:4}{（4）}下求解微分方程\BookLink{eq:5.3.21:3}{（3）}可得  $\varphi(x) = \int_x^1 f(y) e^{y-x} dy$ .
+
+未学过微分方程的读者可这样来求解: 设  $\varphi(x) = u(x) e^{-x}$ , 则代入式\BookLink{eq:5.3.21:3}{（3）}得  $u'(x) = -f(x) e^x$ , 所以
+
+\[
+u(x) = - \int_0^x f(t) e^t dt + C. \BookTag{5.3.21}{5}
+\]
+
+根据\BookLink{eq:5.3.21:4}{（4）}应有  $u(1) = 0$ , 故知  $C = \int_0^1 f(t) e^t dt$ . 代入\BookLink{eq:5.3.21:5}{（5）}得
+
+\[
+u(x) = - \int_0^x f(t) e^t dt + \int_0^1 f(t) e^t dt = \int_x^1 f(t) e^t dt = \int_x^1 f(y) e^y dy.
+\]
+
+因此
+
+\[
+\varphi(x) = e^{-x} \int_x^1 f(y) e^y dy = \int_x^1 f(y) e^{y-x} dy.
+\]
+
+\BookHeading{c. 利用 Abel 第二定理计算数项级数的和}
+
+\BookLead{要点} 根据 Abel 第二定理, 若要计算某收敛的数项级数  $\sum_{n=1}^{\infty} a_n$  的和, 我们只要设法求出幂级数  $\sum_{n=1}^{\infty} a_n x^n$  在  $(-1, 1)$  内的和函数  $S(x)$ , 然后令  $x \rightarrow 1^-$ , 取极限, 则  $\sum_{n=1}^{\infty} a_n = \lim_{x \rightarrow 1^-} S(x)$ . 而和函数  $S(x)$  可以通过逐项积分、逐项微分, 或方程法等方法求解.
+\BookExample*{5.3.22} 求数项级数  $\frac{1}{2} - \frac{1}{5} + \frac{1}{8} - \frac{1}{11} + \cdots$  的和.
+
+\BookLead{解} 级数 
+\[
+\frac{1}{2} - \frac{1}{5} + \frac{1}{8} - \frac{1}{11} + \cdots = \sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{3k-1}
+\]
+,
+
+ $\frac{1}{3k-1} \searrow 0$ . 根据 Leibniz 定理, 该级数收敛. 下面以  $S$  表示其和. 易知幂级数
+
+ $\sum_{k=1}^{\infty} \frac{(-1)^{k-1}}{3k-1} x^{3k-1}$  的收敛区间为  $(-1, 1]$ , 于是由 Abel 第二定理,  $S = \lim_{x \rightarrow 1-0} S(x)$ . 注意%

@@ -1,0 +1,42 @@
+\SourcePage{034}{16}
+数列 $\{a_n\}$ 存在极限 $\lim_{n \rightarrow \infty} a_n = a$ 的充分必要条件是：对任一自然数 $p$， 都有 $\lim_{n \rightarrow \infty} |a_{n+p} - a_n| = 0$。 (北京大学)
+
+\BookLead{答} 该命题不对， 例如 $a_n = \sqrt{n} (n = 1, 2, \dots)$， 虽然 $\forall p > 0$， $|a_{n+p} - a_n| = \frac{p}{\sqrt{n+p} + \sqrt{n}} \rightarrow 0$ (当 $n \rightarrow \infty$ 时), 但 $a_n = \sqrt{n} \rightarrow +\infty$ (当 $n \rightarrow \infty$ 时), 无有限极限(又如 $b_n = \ln n$ 亦可说明).
+
+\BookLead{注} 正确的说法是：数列 $\{a_n\}$ 有有限极限的充分必要条件是 $|a_{n+p}-a_n|\rightrightarrows 0$，当 $n \rightarrow \infty$ 时， 关于 $p \in \mathbb{N}$ 一致。
+
+意指： $\forall \varepsilon > 0$， $\exists N = N(\varepsilon) > 0$， 此 $N$ 只与 $\varepsilon$ 有关与 $p$ 的大小无关， 当 $n > N$ 时， 恒有
+\[
+|a_{n+p} - a_n| < \varepsilon \text{(对所有 } p \in \mathbb{N} \text{ 同时成立).}
+\]
+
+\BookHeading{三、否定形式及“ $\forall$ ”和“ $\exists$ ”的使用法则}
+
+\BookLead{要点} $x_n\nrightarrow A$ (当 $n \rightarrow \infty$ 时), 按定义指：
+\[
+\exists \varepsilon_0 > 0, \forall N > 0, \exists n_1 > N, \text{使得} |x_{n_1} - A| \geq \varepsilon_0
+\]
+\[
+\text{按 Cauchy 准则，$\{x_n\}$ 不收敛}\ \Longleftrightarrow \exists \varepsilon_0 > 0, \forall N > 0, \exists m_1, n_1 > N, \text{使得} |x_{m_1} - x_{n_1}| \geq \varepsilon_0
+\]
+\[
+(\xLeftrightarrow{\text{亦即}} \exists \varepsilon_0 > 0, \forall N > 0, \exists n_1 > N, \text{及} p_1 > 0, \text{使得} |x_{n_1+p_1} - x_{n_1}| \geq \varepsilon_0).
+\]
+
+\BookExample*{1.2.9} 证明 $\lim_{n \rightarrow \infty} \sin n$ 不存在。 (武汉大学)
+
+\BookLead{证 I} (用极限定义) 因为 $-1 \leq \sin n \leq 1$， 所以我们只要证明：任意 $A \in [-1, 1]$， $\lim_{n \rightarrow \infty} \sin n \neq A$ 即可。 不妨设 $A \in [0, 1]$ (对于 $[-1, 0]$ 的情况， 类似可证). 根据极限定义， 我们只要证明： $\exists \varepsilon_0 > 0, \forall N > 0, \exists n > N, \text{使得} |\sin n - A| \geq \varepsilon_0$。
+
+事实上， 可取 $\varepsilon_0 = \frac{\sqrt{2}}{2}$， 只需对正整数 $N$ 验证。令 $n=\left[\left(2N\pi - \frac{\pi}{2} \right) + \frac{\pi}{4} \right]$ (这里 $[\cdot]$ 表示取整数部分), 则 $n > N$， 且由
+\[
+\left( 2N\pi - \frac{\pi}{2} \right) - \frac{\pi}{4} < n < \left( 2N\pi - \frac{\pi}{2} \right) + \frac{\pi}{4}, \sin n < -\frac{\sqrt{2}}{2} ,
+\]
+
+知
+\[
+|\sin n - A| \geq \frac{\sqrt{2}}{2} .
+\]
+
+\BookLead{证 II} 根据 Cauchy 准则， 要证 $\lim_{n \rightarrow \infty} \sin n$ 不存在， 即要证明： $\exists \varepsilon_0 > 0, \forall N > 0, \exists n, m > N, \text{使得} |\sin n - \sin m| \geq \varepsilon_0$。
+
+取 $\varepsilon_0 = \frac{\sqrt{2}}{2}$， 只需对正整数 $N$ 验证。令 $n=\left[2N\pi + \frac{3}{4}\pi \right], m = [2N\pi + 2\pi]$ ( $[\cdot]$ 表示取整数部分), 则 $m > n > N$， 且 $2N\pi + \frac{\pi}{4} < n < 2N\pi + \frac{3}{4}\pi$， $2N\pi + \pi < m < 2N\pi + 2\pi$，

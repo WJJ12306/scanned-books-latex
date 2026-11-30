@@ -1,0 +1,69 @@
+\SourcePage{808}{790}
+\[
+\begin{aligned}
+ I &= \int_L \frac{\partial \ln r}{\partial \mathbf{n}} ds = \int_L \frac{y}{x^2 + y^2} dx - \frac{x}{x^2 + y^2} dy \\
+ &= \int_{EFD} \frac{y dx - x dy}{x^2 + y^2} = \frac{1}{\epsilon^2} \int_{EFD} y dx - x dy \\
+ &= -\frac{1}{\epsilon^2} \frac{1}{2} \pi \epsilon^2 = -\frac{\pi}{2}.
+ \end{aligned}
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.3.20:1}\textsuperscript{new}\textbf{练习}\quad 设  $f(x)$  在  $(-\infty, +\infty)$  上有连续的导函数,  $f(0) = 0$ , 且曲线积分
+
+\[
+\int_C (e^x + f(x)) y dx + f(x) dy
+\]
+
+与路线无关, 求  $\int_{(0,0)}^{(1,1)} (e^x + f(x)) y dx + f(x) dy$ . (中国科学技术大学)
+
+\hfill《$e$》
+
+\BookLead{提示} 利用  $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$  及条件  $f(0) = 0$ , 求出  $f(x) = xe^x$ .
+
+\BookLead{再提示} 由  $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$  知  $e^x + f(x) = f'(x)$ , 即
+
+\[
+1 + f(x) e^{-x} = f'(x) e^{-x},
+\]
+
+亦即  $1 = (f(x) e^{-x})'$ , 从而  $f(x) e^{-x} = x + C$ . 因  $f(0) = 0$ , 故  $C = 0$ , 有  $f(x) = xe^x$ . 因此
+
+\[
+\begin{aligned}
+ &\int_{(0,0)}^{(1,1)} (e^x + f(x)) y dx + f(x) dy \\
+ &= \int_{(0,0)}^{(1,1)} (e^x + xe^x) y dx + xe^x dy \\
+ &= \left( \int_{(0,0)}^{(1,0)} + \int_{(1,0)}^{(1,1)} \right) (e^x + xe^x) y dx + xe^x dy = 0 + \int_0^1 1 \cdot e^1 dy = e.
+ \end{aligned}
+\]
+
+下面我们讨论多连通的例子.
+
+\BookExample{7.3.21} 计算积分
+
+\[
+I = \int_L x \ln(x^2 + y^2 - 1) dx + y \ln(x^2 + y^2 - 1) dy,
+\]
+
+其中  $L$  是被积函数的定义域内从点  $(2,0)$  至  $(0,2)$  的逐段光滑曲线.
+
+\BookLead{解} 被积函数为  $P = x \ln(x^2 + y^2 - 1)$ ,  $Q = y \ln(x^2 + y^2 - 1)$ . 定义域为  $D = \{(x, y) \mid 1 < x^2 + y^2 < +\infty\}$ .  $P, Q$  在  $D$  内连续, 有连续偏导数, 且
+
+\[
+\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} = \frac{-2xy}{(x^2 + y^2 - 1)^2}. \BookTag{ex:7.3.21}{1}
+\]
+
+这里  $D$  为二连通区域,  $x^2 + y^2 \leq 1$  是唯一的洞, 如\BookLink{fig:7.3.11}{图 7.3.11}. 因为\BookLink{eq:ex:7.3.21:1}{式(1)}, 在围绕该洞任一路径上逆时针方向积分一周, 其值相等, 等于该洞的循环常数. 不妨取圆周  $C: x^2 + y^2 = 4$ , 得循环常数
+
+\[
+\begin{aligned}
+ \omega &= \oint_C x \ln(x^2 + y^2 - 1) dx + y \ln(x^2 + y^2 - 1) dy \\
+ &= \oint_C x \ln 3 dx + y \ln 3 dy
+ \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.11}
+\includegraphics[width=.32\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.11.pdf}\\
+{\small 图 7.3.11}
+\end{minipage}
+\end{center}

@@ -1,0 +1,66 @@
+\SourcePage{820}{802}
+\[
+\oint_L u \frac{\partial u}{\partial \mathbf{n}} \, ds = \oint_L u \frac{\partial u}{\partial x} \cos(\mathbf{n}, x) \, ds + u \frac{\partial u}{\partial y} \cos(\mathbf{n}, y) \, ds = \oint_L u \frac{\partial u}{\partial x} \, dy - u \frac{\partial u}{\partial y} \, dx.
+\]
+
+再应用 Green 公式即得\BookLink{eq:exercise:7.3.18:1}{式(1)}。
+
+\BookLead{证} 下证:调和函数被其边界值唯一确定( $u|_{\partial D}=0\Rightarrow u|_D=0$ )。为此设 $u|_{\partial D}=0$，用反证法证明  $\left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial u}{\partial y} \right)^2 = 0$  于  $D$ . 假设存在某点  $M \in D$ , 便得  $\left[ \left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial u}{\partial y} \right)^2 \right]_M \neq 0$ , 则以  $M$  为中心在  $D$  内作一充分小的圆域  $S_r$ , 便得
+
+\[
+\iint_D \left[ \left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial u}{\partial y} \right)^2 \right] \, dx \, dy \geq \iint_{S_r} \left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial u}{\partial y} \right)^2 \, dx \, dy > 0,
+\]
+
+与 $\Delta u=0$ 和 $u|_{\partial D}=0$ 代入\BookLink{eq:exercise:7.3.18:1}{式(1)}所得的积分为零矛盾. (参看\BookLink{exercise:7.3.14}{习题 7.3.14} 中的提示)这就证明了:在  $D$  内直到边界上
+
+\[
+\left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial u}{\partial y} \right)^2 = 0,
+\]
+
+从而  $u(x, y) = \text{常数}$ . 因此边界上  $u = 0$ , 则内部处处  $u = 0$ . 故任意两调和函数  $u$  与  $u_1$ , 若在边界上  $u = u_1$  ( $u - u_1 = 0$ ), 则在内部处处 ( $u - u_1 = 0$ ):  $u = u_1(x, y)$ . 即  $u$  被边界值唯一确定.
+
+\BookExercise[\ensuremath{\ast\ast}\,]{7.3.19} 证明平面上的 Green 第二公式（设 $u,v$ 有直到边界的二阶连续偏导数）：
+
+\[
+\iint_D \left| \begin{array}{cc} \Delta u & \Delta v \\ u & v \end{array} \right| \, dx \, dy = \oint_L \left| \begin{array}{cc} \frac{\partial u}{\partial \mathbf{n}} & \frac{\partial v}{\partial \mathbf{n}} \\ u & v \end{array} \right| \, ds, \BookTag{exercise:7.3.19}{1}
+\]
+
+其中  $L$  为光滑的封闭围线,  $D$  是  $L$  所围的有界区域,  $\frac{\partial}{\partial \mathbf{n}}$  是沿  $L$  外法线方向的方向导数.
+
+并由此证明:若  $u = u(x, y)$  为调和函数(即 $\Delta u=0$ )，则
+
+1)
+\[
+u(x, y) = \frac{1}{2\pi} \oint_L \left( u \frac{\partial \ln r}{\partial \mathbf{n}} - \ln r \frac{\partial u}{\partial \mathbf{n}} \right) \, ds, \BookTag{exercise:7.3.19}{2}
+\]
+
+其中  $r = \sqrt{(\xi - x)^2 + (\eta - y)^2}$  是  $(x, y)$  与  $L$  上动点  $(\xi, \eta)$  的距离,  $(x, y) \in D$  为任意内点;
+
+2)  $\forall (x, y) \in D$ , 以  $(x, y)$  为中心连同内部均在 $D$ 内的圆周  $C_r$  (半径为  $r$ ) 有
+
+\[
+u(x, y) = \frac{1}{2\pi r} \int_{C_r} u(\xi, \eta) \, ds. \BookTag{exercise:7.3.19}{3}
+\]
+
+\BookLead{提示} 例如设\BookLink{eq:exercise:7.3.19:1}{式(1)}右端的积分取逆时针方向, 利用\BookLink{exercise:7.3.18}{上题}方法把右端积分化为第二型曲线积分, 并且应用 Green 公式.
+
+\BookLead{证} 先证结论 1)。  $\forall (x_0, y_0) \in D$ , 易知:当  $(x, y) \neq (x_0, y_0)$  时, 函数
+
+\[
+v = \ln r = \ln \sqrt{(x - x_0)^2 + (y - y_0)^2}
+\]
+
+为调和函数. (事实上,
+
+\[
+\Delta v = \frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2} = \frac{1}{r^4} [(y - y_0)^2 - (x - x_0)^2] + \frac{1}{r^4} [(x - x_0)^2 - (y - y_0)^2] = 0.
+\]
+
+因此, 以  $(x_0, y_0)$  为中心, 挖去半径为  $\varepsilon > 0$  (充分小) 的圆域 $S_\varepsilon$，则在剩下的区域(记作  $D_1$ ), 对  $u, v$  可应用刚证的\BookLink{eq:exercise:7.3.19:1}{公式(1)}. 这时 $D_1$ 的外边界 $L^+$ 取逆时针方向，小圆边界 $C_\varepsilon^-$ 取顺时针方向，反向记为 $C_\varepsilon^+$。 根据\BookLink{eq:exercise:7.3.19:1}{式(1)}有(下面被省略的被积表达式为  $\left( u \frac{\partial \ln r}{\partial \mathbf{n}} - \ln r \frac{\partial u}{\partial \mathbf{n}} \right) \, ds$ )
+
+\[
+\oint_{L^++C_\varepsilon^-}\cdots
+=\oint_{\partial D_1^+}\cdots
+\stackrel{\text{\BookLink{eq:exercise:7.3.19:1}{式(1)}}}{=}
+-\iint_{D_1} \left| \begin{array}{cc} \Delta u & \Delta \ln r \\ u & \ln r \end{array} \right| \, dx \, dy = 0,
+\]

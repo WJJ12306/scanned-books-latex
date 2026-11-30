@@ -1,0 +1,53 @@
+\SourcePage{700}{682}
+\[
+g(\alpha, \beta) = \begin{cases} \frac{\pi}{2} (\operatorname{sgn} \alpha) (\operatorname{sgn} \beta) \ln \frac{(|\alpha|+|\beta|)^{|\alpha|+|\beta|}}{|\alpha|^{|\alpha|}|\beta|^{|\beta|}} & \alpha\beta \neq 0, \\ 0, & \alpha\beta = 0. \end{cases}
+\]
+
+\BookHeading{b. 通过建立微分方程求积分值}
+
+\BookExample*{7.1.37} 求  $g(\alpha) = \int_0^{+\infty} e^{-x^2} \cos 2\alpha x dx$  (已知  $g(0) = \frac{\sqrt{\pi}}{2}$ )。(复旦大学, 中山大学, 四川师范大学, 北京师范大学, 华中师范大学)
+
+\BookLead{解 I} 1° (验证积分号下求导条件.) 略.
+
+\[
+\begin{aligned} 2^\circ g'(\alpha) &= \int_0^{+\infty} (e^{-x^2} \cos 2\alpha x)'_\alpha dx = - \int_0^{+\infty} 2xe^{-x^2} \sin 2\alpha x dx \\
+&= e^{-x^2} \sin 2\alpha x \Big|_0^{+\infty} - 2\alpha \int_0^{+\infty} e^{-x^2} \cos 2\alpha x dx = -2\alpha g(\alpha),
+\end{aligned}
+\]
+
+即  $g'(\alpha) = -2\alpha g(\alpha)$ 。
+
+3° 解此微分方程, 注意  $g(0) = \frac{\sqrt{\pi}}{2}$ , 可得  $g(\alpha) = \frac{\sqrt{\pi}}{2} e^{-\alpha^2}$ 。
+
+\BookLead{解 II}
+
+\[
+\begin{aligned} \int_0^{+\infty} e^{-x^2} \cos 2xy dx &= \int_0^{+\infty} e^{-x^2} \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n)!} (2xy)^{2n} dx. \text{ 而} \\ \left| \frac{(-1)^n}{(2n)!} (2xy)^{2n} \right| &\leq \frac{(2xy)^{2n}}{(2n)!}, \quad \sum_{n=0}^{\infty} \frac{(2xy)^{2n}}{(2n)!} = \cosh 2xy = \frac{e^{2xy} + e^{-2xy}}{2} \text{ (收敛),}
+\end{aligned}
+\]
+
+所以对任意给定的 $A>0$，在 $|y|\le A$ 时，各部分和乘上 $e^{-x^2}$ 后由可积函数 $e^{-x^2}\cosh(2Ax)$ 控制，能逐项积分（参见\BookLink{ex:7.1.25}{例 7.1.25}）。如\BookLink{ex:7.1.34}{例 7.1.34}，已知有 $\int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt{\pi}}2$。
+
+\[
+\begin{aligned} \text{上式} &= \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n)!} (2y)^{2n} \int_0^{+\infty} e^{-x^2} x^{2n} dx \\
+&= \frac{\sqrt{\pi}}{2} + \sum_{n=1}^{\infty} \frac{(-1)^n}{(2n)!} (2y)^{2n} \cdot \frac{(2n-1)!!}{2^n} \cdot \frac{\sqrt{\pi}}{2} \text{ (见下面\BookLink{note:7.1.37:2}{附注 2})} \\
+&= \frac{\sqrt{\pi}}{2} \left[ 1 + \sum_{n=1}^{\infty} \frac{(-y^2)^n}{n!} \right] = \frac{\sqrt{\pi}}{2} e^{-y^2} \left( \text{因为} \frac{(2n-1)!!}{(2n)!} = \frac{1}{(2n)!!} = \frac{1}{2^n n!} \right).
+\end{aligned}
+\]
+
+\BookLead{附注 1}\label{note:7.1.37:1} 不难用数学归纳法证明, 该积分可在积分号下微分任意多次, 从而
+
+\[
+\int_0^{+\infty} x^{2k} e^{-x^2} \cos 2\alpha x dx = (-1)^k \frac{\sqrt{\pi}}{2^{2k+1}} \frac{d^{2k}}{d\alpha^{2k}} (e^{-\alpha^2}).
+\]
+
+\BookLead{附注 2}\label{note:7.1.37:2}
+\[
+ \int_0^{+\infty} e^{-x^2} x^{2n} dx = \frac{(2n-1)!!}{2^n} \frac{\sqrt{\pi}}{2}.
+\]
+
+(可先用分部积分建立递推公式:
+
+\[
+I_{2n-2} = \int_0^{+\infty} e^{-x^2} x^{2n-2} dx = \frac{1}{2n-1} \int_0^{+\infty} e^{-x^2} dx^{2n-1} = \frac{2}{2n-1} \int_0^{+\infty} e^{-x^2} x^{2n} dx = \frac{2}{2n-1} I_{2n}.
+\]

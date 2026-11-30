@@ -1,0 +1,92 @@
+\SourcePage{162}{144}
+\[
+\lim_{n \rightarrow \infty} \cos \frac{x}{2^n} \cos \frac{x}{2^{n-1}} \cdots \cos \frac{x}{2} = \frac{\sin x}{x}\quad(x\ne0).
+\]
+
+\BookLead{方法 II} 对 $x\ne0$，取 $n$ 充分大，使 $\sin(x/2^j)\ne0$（$j\geq n$）。反复应用倍角公式而不作中途除法，得
+\[
+\prod_{j=1}^n\cos(x/2^j)=\frac{\sin x}{2^n\sin(x/2^n)}.
+\]
+故
+\[
+f(x)=f\left(\frac{x}{2^n}\right) \frac{\sin x}{2^n \sin \frac{x}{2^n}} \rightarrow \frac{\sin x}{x} \text{ (当 } n \rightarrow \infty \text{ 时).}
+\]
+
+\BookExercise{2.4.2} 试用推归法重新证明\BookLink{ex:2.4.3}{例 2.4.3} 与\BookLink{ex:2.4.4}{例 2.4.4}.
+
+\BookExercise{2.4.3} 证明:在 $\mathbf{R}$ 上满足方程
+
+\[
+f(x+y) = f(x) + f(y) \quad (\forall x,y\in\mathbf R)
+\]
+
+的单调解恰为  $f(x) = ax$  (其中  $a$  为常数).
+
+\BookLead{提示} 参考\BookLink{ex:2.4.1}{例 2.4.1}, 注意:“连续”条件,这里换为了“单调”条件.
+
+\BookLead{再提示} 照样可推出  $f(cx) = cf(x)$ ,当  $c$  为有理数时已证明成立. 要证明对无理数也成立,可按  $f$  递增(或递减)两种情况分别讨论:例如,当  $f$  递增时,设  $x > 0$  ( $x < 0$  时类似可证) ( $x = 0$  时知  $f(0) = 0$ ,因此  $f(cx) = cf(x)$  当  $x = 0$  时明显成立),取递增的有理数序列  $\{c_n\}: c_n < c, c_n \nearrow c$ ,则  $\{f(c_n x)\} \nearrow$ ,且有上界  $f(cx)$ . 再在不等式  $f(c_n x)\leq f(cx)$  里取极限,得
+
+\begin{equation*}
+\lim_{n \rightarrow \infty} f(c_n x) = \lim_{n \rightarrow \infty} c_n f(x) = cf(x) \leq f(cx).
+\BookTag{exercise:2.4.3}{1}
+\end{equation*}
+
+同样,可取有理数列  $\{c'_n\}: c'_n > c, c'_n \searrow c$ ,可得
+
+\begin{equation*}
+cf(x) \geq f(cx).
+\BookTag{exercise:2.4.3}{2}
+\end{equation*}
+
+故
+
+\[
+cf(x) = f(cx) \quad (\forall c, x \in \mathbf{R}).
+\]
+
+ $f$  递减,类似可证. 于是  $f(x) = f(x \cdot 1) = xf(1) \stackrel{\text{记 } a = f(1)}{\equiv} ax$ .
+
+\BookExercise{2.4.4} 证明:若 $f(x)$ 在 $\mathbf{R}$ 上满足方程 $f(x+y) = f(x) + f(y)$ ,则如下三条件等价:
+
+1)  $f(x)$  在  $x = 0$  处连续; 2)  $f(x)$  在  $\mathbf{R}$  上连续; 3)  $\exists \delta > 0, f(x)$  在  $(-\delta, \delta)$  上有界.
+
+\BookLead{提示} 证明 1)  $\Rightarrow$  2)  $\Rightarrow$  3)  $\Rightarrow$  1) 即可(可参考\BookLink{ex:2.4.7}{例 2.4.7}).
+
+\BookLead{再提示}
+\begin{equation*}
+f(x+h)=f(x)+f(h)\overset{\text{令 }x=h=0}{\Longrightarrow} f(0)=0.
+\BookTag{exercise:2.4.4}{1}
+\end{equation*}
+
+\[
+(1) \Rightarrow 2)) f \text{ 在 } x = 0 \text{ 处连续} \Rightarrow \lim_{x \rightarrow 0} f(x) = f(0) \stackrel{\text{\BookLink{eq:exercise:2.4.4:1}{式（1）}}}{\equiv} 0
+\]
+\[
+\Rightarrow \forall x \in \mathbf{R}, \lim_{h \rightarrow 0} f(x+h) = \lim_{h \rightarrow 0} [f(x) + f(h)] = f(x) + \lim_{h \rightarrow 0} f(h) = f(x),
+\]
+
+即  $f(x)$  在  $\mathbf{R}$  上连续,条件 2) 成立.
+
+(2)  $\Rightarrow$  3))  $\mathbf{R}$  上连续  $\Rightarrow [-\delta, \delta]$  上连续  $\Rightarrow [-\delta, \delta]$  上有界  $\Rightarrow (-\delta, \delta)$  上有界.
+
+(3)  $\Rightarrow$  1)) (反证法) 若 1) 不成立,则  $\exists \varepsilon_0 > 0$ ,使得
+
+\begin{equation*}
+\forall n \in \mathbf{N}, \exists x_n: |x_n|<\frac{\delta}{n}, \text{但 } |f(x_n)| \geq \varepsilon_0.
+\BookTag{exercise:2.4.4}{2}
+\end{equation*}
+
+因此
+
+\[
+|f(nx_n)| = |f[x_n + (n-1)x_n]| \stackrel{\text{已知}}{\equiv} |f(x_n) + f[(n-1)x_n]|
+\]
+\[
+= |2f(x_n) + f[(n-2)x_n]| = \cdots = n |f(x_n)| \stackrel{\text{\BookLink{eq:exercise:2.4.4:2}{式（2）}}}{\geq}n\varepsilon_0 \rightarrow +\infty (n \rightarrow \infty).
+\]
+
+而 $|nx_n|<\delta$，这与已知条件“ $f$  在  $(-\delta, \delta)$  上有界”矛盾.
+
+\BookLead{注} 3)  $\Rightarrow$  1) 也可不用反证法,见\BookLink{ex:2.4.7}{例 2.4.7} 里的“分析”.
+
+\BookExercise{2.4.5} 证明:若  $f(x)$  在  $\mathbf{R}$  上连续,对任意  $x, y \in \mathbf{R}$ ,有  $f(x+y) = f(x) \cdot f(y)$ ,则  $f(x)$  在  $\mathbf{R}$  上可%

@@ -1,0 +1,58 @@
+\SourceBoundary{331}{313}
+\[
+1)\enspace f(1)=f\left(\frac14\right)=0;\qquad
+2)\enspace\int_{1/4}^1 f(t)\,\mathrm{d}t=\frac34f(1).
+\]
+试证：存在 $\xi\in(0,1)$，使得 $f''(\xi)=0$。（中国科学院）
+
+\BookLead{解 I} 在 $[\frac14,1]$ 上，对 $g(x)\equiv\int_{1/4}^x f(t)\,\mathrm{d}t-f(1)(x-\frac14)$ 应用 Rolle 定理，由 $g(\frac14)=g(1)=0$，存在 $\eta\in(\frac14,1)$，使得 $f(\eta)=f(1)=f(\frac14)=0$，所以 $f(x)$ 有三个零点。反复应用 Rolle 定理，可得 $f'(\xi_1)=f'(\xi_2)=0$，从而得 $f''(\xi)=0$。
+
+\BookLead{解 II} 如果在条件 2）里直接应用\BookLink{eq:sec:4.3:mean1:B}{第一积分中值定理（强化形式）}，能直接得到 $\eta\in(\frac14,1)$，使得 $f(\eta)=f(1)$，无须作辅助函数。然后同解 I，$f(\eta)=f(1)=0$，可得 $f'(\xi_1)=f'(\xi_2)=0$，从而可得 $f''(\xi)=0$。
+
+\BookHeading{\textsuperscript{new}\,六、第二积分中值定理}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.44}\textsuperscript{new}\,*\enspace*\,\textbf{例 4.3.44}\quad
+证明：（\textbf{第二积分中值定理}）
+
+1）在 $[a,b]$ 上，若 $f(x)$ 非负单调递减，$g(x)$ 可积，则存在 $\xi\in[a,b]$ 使得
+\begin{equation*}
+I=\int_a^b f(x)g(x)\,\mathrm{d}x=f(a)\int_a^\xi g(x)\,\mathrm{d}x;
+\BookTag{ex:4.3.44}{A}
+\end{equation*}
+
+2）在 $[a,b]$ 上，若 $f(x)$ 非负单调递增，$g(x)$ 可积，则存在 $\xi\in[a,b]$ 使得
+\begin{equation*}
+I=\int_a^b f(x)g(x)\,\mathrm{d}x=f(b)\int_\xi^b g(x)\,\mathrm{d}x;
+\BookTag{ex:4.3.44}{B}
+\end{equation*}
+
+3）在 $[a,b]$ 上，若 $f(x)$ 单调，$g(x)$ 可积，则存在 $\xi\in[a,b]$ 使得
+\begin{equation*}
+I=\int_a^b f(x)g(x)\,\mathrm{d}x=f(a)\int_a^\xi g(x)\,\mathrm{d}x+f(b)\int_\xi^b g(x)\,\mathrm{d}x.
+\BookTag{ex:4.3.44}{C}
+\end{equation*}
+\BookLink{eq:ex:4.3.44:A}{公式（A）}、\BookLink{eq:ex:4.3.44:B}{（B）}、\BookLink{eq:ex:4.3.44:C}{（C）}被统称为 Bonnet 公式（其中的单调性不要求是严格的）。
+
+\BookLead{证} 1）（证明\BookLink{eq:ex:4.3.44:A}{公式（A）}。）作分划 $a=x_0<x_1<x_2<\cdots<x_n=b$，于是
+\[
+I=\int_a^b f(x)g(x)\,\mathrm{d}x=\sum_{i=0}^{n-1}\int_{x_i}^{x_{i+1}}f(x)g(x)\,\mathrm{d}x.
+\]
+将 $f(x)$ 写为 $(f(x)-f(x_i))+f(x_i)$，则
+\begin{equation*}
+\begin{aligned}
+I&=\int_a^b f(x)g(x)\,\mathrm{d}x\\
+&=\sum_{i=0}^{n-1}\int_{x_i}^{x_{i+1}}(f(x)-f(x_i))g(x)\,\mathrm{d}x
++\sum_{i=0}^{n-1}\int_{x_i}^{x_{i+1}}f(x_i)g(x)\,\mathrm{d}x\\
+&\equiv I_1+I_2.
+\end{aligned}
+\BookTag{ex:4.3.44}{1}
+\end{equation*}
+在 $[a,b]$ 上 $g(x)$ 可积，可知 $g(x)$ 有界，存在 $L>0$，使得 $|g(x)|\leq L$（$\forall x\in[a,b]$）。又因 $f$ 不增，故
+\[
+0\leq\sum_i\omega_i^f\leq f(a)-f(b)\equiv R
+\]
+（这里 $\omega_i^f$ 表示 $f$ 在第 $i$ 个小区间上的振幅）。记 $\lambda=\max_i\Delta x_i$，$\Delta x_i=x_{i+1}-x_i$，得
+\[
+|I_1|\leq\sum_{i=0}^{n-1}\int_{x_i}^{x_{i+1}}|f(x)-f(x_i)|\,|g(x)|\,\mathrm{d}x
+\leq L\sum_{i=0}^{n-1}\omega_i^f\Delta x_i\leq LR\lambda\to0\quad(\lambda\to0).
+\]

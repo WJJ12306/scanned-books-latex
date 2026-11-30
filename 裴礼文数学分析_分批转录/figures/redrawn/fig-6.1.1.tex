@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.1mm,y=9.6mm]
+\coordinate (M0) at (2.79,2.25);
+\coordinate (M1) at (2.79,.84);
+\coordinate (M2) at (2.79,3.66);
+\draw[axis] (-.18,0) -- (5.80,0) node[right] {$x$};
+\draw[axis] (0,-.29) -- (0,4.51) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve] (.95,.84) rectangle (4.63,3.66);
+\draw[edge line] (.95,2.25)--(4.63,2.25) (M1)--(M2);
+\foreach \a/\b in {.95/2.79,2.79/4.63}{
+  \draw[edge line,decorate,decoration={brace,mirror,amplitude=2.9bp}]
+    (\a,.53) -- (\b,.53) node[midway,below=3.6bp] {$\delta$};
+}
+\foreach \a/\b in {.95/2.79,2.79/4.63}{
+  \draw[edge line,decorate,decoration={brace,amplitude=2.9bp}]
+   (\a,3.92) -- (\b,3.92) node[midway,above=3.5bp] {$\delta$};
+}
+\foreach \a/\b in {.84/2.25,2.25/3.66}{
+ \draw[edge line,decorate,decoration={brace,amplitude=3bp}]
+  (2.67,\a) -- (2.67,\b) node[midway,left=4.5bp] {$\delta_1$};
+}
+\node[below right] at (M0) {$M_0(x_0,y_0)$};
+\node[above right] at (M1) {$M_1$};
+\node[above right] at (M2) {$M_2$};
+\node[left] at (.95,.84) {$M_3$};
+\node[right] at (4.63,.84) {$M_4$};
+\node[left] at (.95,3.66) {$M_5$};
+\node[right] at (4.63,3.66) {$M_6$};
+\end{tikzpicture}
+\end{document}

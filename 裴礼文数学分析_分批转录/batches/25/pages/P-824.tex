@@ -1,0 +1,60 @@
+\SourcePage{824}{806}
+注意:这里的关键是第一步,选好恰当的投影(坐标)平面.若选取不当会增加计算上的困难.
+
+\BookExample{7.4.2} 计算积分  $I = \iint_S z dS$ , 其中  $S$  是曲面  $x^2 + z^2 = 2az$  ( $a > 0$ ) 被曲面  $z = \sqrt{x^2 + y^2}$  所截取的有限部分(如\BookLink{fig:7.4.2}{图 7.4.2})。
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.2}
+\includegraphics[width=.39\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.4.2.pdf}\\
+{\small 图 7.4.2}
+\end{minipage}
+\end{center}
+
+\BookLead{解 I} 曲面  $S$  关于  $yOz, zOx$  两个坐标平面对称, 在对称点上被积函数  $f(x, y, z) = z$  大小相等, 符号相同. 因此积分等于  $S$  在第一卦限里的部分  $S_1$  上积分的 4 倍. 在
+
+\[
+x^2 + z^2 = 2az, z = \sqrt{x^2 + y^2} \BookTag{ex:7.4.2}{1}
+\]
+
+中消去  $z$ , 可知  $S_1$  在 $xOy$ 平面上的投影区域为第一象限  $x, y$  轴与曲线  $2x^2 + y^2 = 2a \sqrt{x^2 + y^2}$  所围的区域  $\Delta$ . 这时曲面方程
+
+\[
+S: z = a + \sqrt{a^2 - x^2}.
+\]
+
+\[
+z'_x = -\frac{x}{\sqrt{a^2 - x^2}}, z'_y = 0, \sqrt{1 + (z'_x)^2 + (z'_y)^2} = \frac{a}{\sqrt{a^2 - x^2}}.
+\]
+
+因此
+
+\[
+I = 4 \iint_{\Delta} (a + \sqrt{a^2 - x^2}) \frac{a}{\sqrt{a^2 - x^2}} dx dy.
+\]
+
+引用极坐标,  $\Delta = \left\{ (r, \theta) \mid 0 \leq \theta \leq \frac{\pi}{2}, 0 \leq r \leq \frac{2a}{1 + \cos^2 \theta} \right\}$ , 故
+
+\[
+I = 4 \int_0^{\frac{\pi}{2}} d\theta \int_0^{\frac{2a}{1 + \cos^2 \theta}} \left( \frac{a^2 r}{\sqrt{a^2 - r^2 \cos^2 \theta}} + ar \right) dr = \frac{7}{2} \sqrt{2} \pi a^3.
+\]
+
+\BookLead{解 II} 将  $S_1$  向  $yOz$  平面投影, 投影区域(从\BookLink{eq:ex:7.4.2:1}{式(1)}中消去  $x$ , 可知)是  $yOz$  平面(第一象限)夹在
+
+\[
+2z^2 = 2az + y^2 \text{ (双曲线)} \text{ 与 } z = 2a
+\]
+
+之间的部分区域  $\Delta'$ .  $S_1$  的方程为  $x = \sqrt{2az - z^2}$ . 由此
+
+\[
+x'_y = 0, x'_z = \frac{a - z}{\sqrt{2az - z^2}}, \sqrt{1 + (x'_y)^2 + (x'_z)^2} = \frac{a}{\sqrt{2az - z^2}}.
+\]
+
+故
+
+\[
+\begin{aligned} I &= 4 \iint_{S_1} z\,dS = 4 \iint_{\Delta'} z \cdot \frac{a}{\sqrt{2az - z^2}}\,dy\,dz \\ &= 4a \int_a^{2a} dz \int_0^{\sqrt{2z^2 - 2az}} \frac{z}{\sqrt{2az - z^2}} dy \\ &= 4a \int_a^{2a} z \sqrt{\frac{2z - 2a}{2a - z}} dz \stackrel{\text{令 } \frac{z - a}{2a - z} = t^2}{=} \frac{7}{2} \sqrt{2} \pi a^3. \end{aligned}
+\]
+
+

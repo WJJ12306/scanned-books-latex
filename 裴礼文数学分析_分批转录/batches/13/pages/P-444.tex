@@ -1,0 +1,49 @@
+\SourcePage{444}{426}
+\BookLead{提示} 部分和  $S_n \leq \frac{1}{x_1} \sum_{k=1}^n (x_{k+1} - x_k)$ 。
+
+\BookExercise[\normalfont\BookCircled{※}\,]{5.1.11} \CJKunderwave{（Lobachevskiĭ 判别法）} 证明: 若  $a_n > 0$ ,  $a_n \searrow 0$ , 则  $\sum_{n=1}^{\infty} a_n$  与  $\sum_{m=1}^{\infty} p_m 2^{-m}$  (  $p_m=\max\{n\mid a_n\geq2^{-m}\}$，空集时规定 $p_m=0$） 同时敛散。
+
+\BookLead{提示} 注意:  $p_m = \max \{n \mid a_n \geq 2^{-m}\}$ ,  $\{a_n\}$  单调下降, 表明  $\{a_1, a_2, \dots, a_{p_m}\}$  的每项都大于等于  $2^{-m}$ ; 同时  $\{a_{p_m+1}, a_{p_m+2}, \dots\}$  的每项都小于  $2^{-m}$ 。由此, 只需证明两点:
+
+\BookCircled{①}  $\sum_{k=1}^{\infty} a_k$  与  $\sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  同时敛散; \BookCircled{②}  $\sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$ 与 $\sum_{m=1}^{\infty} p_m 2^{-m}$  同时敛散。
+
+\BookLead{证} 注意级数的敛散性与前面有限项无关. 正项级数的敛散性取决于部分和是否有界, 因此正项级数“部分和序列”与其“子列”同时敛散。
+
+1° (证\BookCircled{①}) i) (证明:  $\sum_{k=1}^{\infty} a_k$  收敛  $\Rightarrow \sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  收敛.) 根据  $p_m$  的定义, 知
+
+\[
+\sum_{k=p_{m-1}+1}^{p_m} a_k \geq \sum_{k=p_{m-1}+1}^{p_m} 2^{-m} = (p_m - p_{m-1}) 2^{-m} \quad (m = 2, 3, \dots).
+\]
+
+由此得
+
+\begin{equation}
+\sum_{k=p_1+1}^{p_N} a_k = \sum_{m=2}^N \sum_{k=p_{m-1}+1}^{p_m} a_k \geq \sum_{m=2}^N (p_m - p_{m-1}) 2^{-m} \geq 0.
+\BookTag{exercise:5.1.11}{1}
+\end{equation}
+
+又  $\sum_{k=1}^{\infty} a_k$  收敛, 而  $\left\{ \sum_{k=p_1+1}^{p_N} a_k \right\}_N$  是 $\left\{\sum_{k=p_1+1}^n a_k\right\}$ 沿 $n=p_N$ 的取值, 故  $\left\{ \sum_{k=p_1+1}^{p_N} a_k \right\}_N$  收敛, 由\BookLink{eq:exercise:5.1.11:1}{式（1）} 可知  $\sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  收敛。
+
+ii) (证明:  $\sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  收敛  $\Rightarrow \sum_{k=1}^{\infty} a_k$  收敛.) 由
+
+\[
+\sum_{k=p_{m-1}+1}^{p_m} a_k \leq \sum_{k=p_{m-1}+1}^{p_m} 2^{-m+1} = (p_m - p_{m-1}) 2^{-m+1},
+\]
+
+得
+
+\[
+\sum_{k=p_1+1}^{p_N} a_k = \sum_{m=2}^N \sum_{k=p_{m-1}+1}^{p_m} a_k \leq \sum_{m=2}^N (p_m - p_{m-1}) 2^{-m+1}.
+\]
+
+因此, 由  $\sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  收敛可知  $\left\{\sum_{k=p_1+1}^{p_N} a_k\right\}_N$ 有界，且 $p_N\to\infty$, 从而  $\sum_{k=1}^{\infty} a_k$  收敛。
+
+2° (证明\BookCircled{②}:  $\sum_{m=1}^{\infty} p_m 2^{-m}$  收敛  $\Leftrightarrow \sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  收敛.)
+
+( $\Rightarrow$ ) 由于  $\sum_{m=2}^N (p_m - p_{m-1}) 2^{-m+1} = 2 \sum_{m=2}^N p_m 2^{-m} - \sum_{m=2}^N p_{m-1} 2^{-(m-1)}$ , 自明。
+
+( $\Leftarrow$ ) 若  $\sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  收敛, 则由下式可知  $\sum_{m=2}^{\infty} p_m 2^{-m}$  也收敛:
+
+\[
+\begin{aligned} \sum_{m=2}^N p_m 2^{-m} &= \sum_{m=2}^N p_m (2-1) 2^{-m} = \left( \sum_{m=2}^N p_m 2^{-m+1} \right) - \left( \sum_{m=2}^N p_m 2^{-m} \right) \\ &= (p_2 2^{-1} + p_3 2^{-2} + \dots + p_N 2^{-N+1}) - \end{aligned}
+\]

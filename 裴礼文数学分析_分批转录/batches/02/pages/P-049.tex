@@ -1,0 +1,56 @@
+\SourcePage{049}{31}将 $k=n^2,n^2+1,\dots,(n+1)^2$ 诸不等式相加，可得
+\[
+2\sqrt{(n+1)^2+1}-2\sqrt{n^2}
+<\sum_{n^2}^{(n+1)^2}\frac1{\sqrt k}
+<2\sqrt{(n+1)^2}-2\sqrt{n^2-1},
+\]
+而左、右两端极限皆为 $2$。故 $\displaystyle\lim_{n\to\infty}x_n=\lim_{n\to\infty}\sum_{n^2}^{(n+1)^2}\frac1{\sqrt{k}}=2$。
+
+\BookLead{解法 II} $\displaystyle\sum_{n^2}^{(n+1)^2}\frac1{\sqrt k}$ 共有 $2n+2$ 项，最小项为
+$\displaystyle\frac1{\sqrt{(n+1)^2}}=\frac1{n+1}$，最大项为 $\frac1n$，因此
+\[
+\frac{2n+2}{n+1}\le\sum_{n^2}^{(n+1)^2}\frac1{\sqrt k}\le\frac{2n+2}{n},
+\]
+左、右两端极限皆为 $2$。故 $\displaystyle\lim_{n\to\infty}\sum_{n^2}^{(n+1)^2}\frac1{\sqrt k}=2$。
+
+3）因 $n^k<n^k+1\le(n+1)^k$，所以
+\[
+n^{-1}>(n^k+1)^{-\frac1k}\ge(n+1)^{-1}\quad(k=1,2,\dots,n).
+\]
+相加得 $\displaystyle\frac nn>\sum_{k=1}^n(n^k+1)^{-\frac1k}\ge\frac n{n+1}$。令 $n\to\infty$，取极限得
+$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n(n^k+1)^{-\frac1k}=1$。同理可得
+$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n(n^k-1)^{-\frac1k}=1$。从而 $\displaystyle\lim_{n\to\infty}x_n=2$。
+
+\phantomsection\label{part:1.3.10:4}4）$1\le(n!)^{\frac1{n^2}}\le(n^n)^{\frac1{n^2}}=n^{\frac1n}$。因为 $\displaystyle\lim_{n\to\infty}n^{\frac1n}=1$，
+故 $\displaystyle\lim_{n\to\infty}(n!)^{\frac1{n^2}}=1$。
+
+$\displaystyle\lim_{n\to\infty}n^{\frac1n}=1$ 可用\BookLink{ex:1.2.1}{例 1.2.1} 中 \BookLink{part:1.2.1:1}{1）}的方法证明，也可由两边夹法则得到。
+利用几何平均值小于算术平均值（见\BookLink{ex:1.1.7}{例 1.1.7}），
+\[
+\begin{aligned}
+1 &\le \sqrt[n]{n}=(\sqrt n\cdot\sqrt n\cdot1\cdot\ldots\cdot1)^{\frac1n}
+  \quad\text{（添入 $n-2$ 个 $1$）}\\
+  &\le \frac{\sqrt n+\sqrt n+1+\cdots+1}{n}
+   =\frac{2\sqrt n+n-2}{n}<1+\frac2{\sqrt n}\longrightarrow1\quad(n\to\infty).
+\end{aligned}
+\]
+（证明 $\displaystyle\lim_{n\to\infty}\sqrt[n]{n}=1$，用 \BookLink{sec:1.4}{§ 1.4} 介绍的 Stolz 公式更简便。）
+
+\phantomsection\label{part:1.3.10:5}5）\textbf{提示}\quad 利用\BookLink{ex:1.1.8}{例 1.1.8}的对数不等式，得
+$\displaystyle\frac1{n+1}\le\ln\left(1+\frac1n\right)\le\frac1n$，再用两边夹法则。
+
+\BookLead{再提示}
+\[
+\ln\left(1+\frac1{n+1}\right)+\cdots+\ln\left(1+\frac1{n+n}\right)
+\le x_n\le
+\ln\left(1+\frac1n\right)+\cdots+\ln\left(1+\frac1{n+n-1}\right),
+\]
+\[
+\begin{aligned}
+\text{左端}
+ &=\ln\left(\frac{n+2}{n+1}\cdot\frac{n+3}{n+2}\cdot\ldots
+              \cdot\frac{n+n}{n+n-1}\cdot\frac{n+n+1}{n+n}\right)\\
+ &=\ln\frac{2n+1}{n+1}\longrightarrow\ln2\quad(n\to\infty).
+\end{aligned}
+\]
+同理，右端 $=\ln\dfrac{2n}{n}\longrightarrow\ln2\ (n\to\infty)$。

@@ -1,0 +1,64 @@
+\SourcePage{248}{230}
+\[
+f(0)-f(-1)=f'(\xi)=f(f(\xi))>f(0)\qquad\text{（因为 $f(\xi)>0$）}.
+\]
+
+于是,  $f(-1) < 0$ , 与条件:  $f(x) > 0$  ( $\forall x \in \mathbf{R}$ ) 矛盾。
+
+\BookLead{证法 III} 由已知条件可知:  $f(x)$  有二阶(乃至任意阶的)导数, 且 $f''(x)=f'(f(x))f'(x)>0$ , 因此  $f(x)$  为严格凸函数(曲线严格在切线之上方)。特别地,  $f(0)$  在如下切线的上方(该切线是  $f(x)$  在点  $x = -1$  处的切线):
+
+\[
+y = f(-1) + f'(-1) \cdot [x - (-1)],
+\]
+
+即
+
+\[
+f(0) > f(-1) + f'(-1) \cdot [0 - (-1)] \overset{f'(x)=f(f(x))}{=} f(-1) + f(f(-1)),
+\]
+
+\[
+f(0) - f(-1) > f(f(-1)) > f(0) \text{ (因为 } f(-1) > 0\text{)。}
+\]
+
+由此得  $f(-1) < 0$ . 与“处处  $f(x) > 0$ ”矛盾!
+
+\BookLead{证法 IV} (未学积分的读者, 此段暂缓阅读。) 由  $f'(x) = f(f(x)) > 0$  可知  $f$  严  $\nearrow$ , 故  $f'(x) = f(f(x)) \overset{f(x)>0}{>} f(0)$ , 即  $f'(x) > f(0)$ . 两端同时积分,  $\int_{-1}^0 f'(x) dx > \int_{-1}^0 f(0) dx$ , 得  $f(0) - f(-1) > f(0)$ . 故  $f(-1) < 0$ . 这与“处处  $f(x) > 0$ ”矛盾。
+
+2) 若 1) 中的条件  $f(x) > 0$  改为  $f(x) \geq 0$ , 则问题只有唯一解, 即  $f(x) \equiv 0$ .
+
+事实上, 若  $f$  为零函数 ( $f(x) \equiv 0$ ), 则  $f$  满足一切条件, 显然它是问题的解, 剩下只需证明: 若 $f\not\equiv0$ 且 $f(x)\geq0$ , 则问题无解.
+
+由于 $f'(x)=f(f(x))\geq0$，函数 $f$ 单调不减。若 $f(0)>0$，则 $f'(x)\geq f(0)$，对 $[-2,0]$ 用 Lagrange 定理得 $f(-2)\leq-f(0)<0$，矛盾。因此 $f(0)=0$，且 $x\leq0$ 时 $f(x)=0$。任取 $T>0$，因 $f$ 连续可导，取常数 $M$ 使 $|f'|$ 在 $[0,f(T)]$ 上不超过 $M$。对 $0\leq x\leq T$，由 $f(0)=0$ 与中值定理得 $f'(x)=f(f(x))\leq Mf(x)$。故 $e^{-Mx}f(x)$ 在 $[0,T]$ 上单调不增，由其在 $0$ 处等于零且恒非负，得 $f(x)=0$。由 $T$ 任意，唯一解为 $f\equiv0$。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.4.15}\textsuperscript{new}\,\textbf{* * 例 3.4.15}\quad 已知函数  $f(x)$  在  $(-\infty, +\infty)$  内有二阶连续导数, 满足:
+
+\phantomsection\label{cond:ex:3.4.15:1}1) $\lim_{|x|\to\infty} (f(x) - |x|) = 0$ ; 2) 存在  $x_0$ , 使得  $f(x_0) \leq 0$ .
+
+证明:  $f''(x)$  在  $(-\infty, +\infty)$  内变号. (北京大学)
+
+\BookLead{证} 1°  $\lim_{|x|\to\infty} (f(x) - |x|) = 0$  表明:  $x \rightarrow +\infty$  时,  $f(x) \rightarrow +\infty$ , 且以  $y = x$  为渐近线;  $x \rightarrow -\infty$  时,  $f(x) \rightarrow +\infty$ , 且以  $y = -x$  为渐近线.
+
+2° (反证法) 若 $f''(x)$ 不变号，则 $f''\leq0$ 或 $f''\geq0$。如果 $f''\leq0$，凹性给出 $f(0)\geq\frac{f(-t)+f(t)}2$，而右端随 $t\to+\infty$ 趋于 $+\infty$，矛盾。因此只能 $f''(x)\geq0$ ,  $f'(x) \nearrow$ , 故  $f(x)$  为凸函数(凸向下). 已知:  $\exists x_0$  使得  $f(x_0) \leq 0$ . 下面分三种情况分别讨论: \BookCircled{①}  $x_0 > 0$ ; \BookCircled{②}  $x_0 < 0$ ; \BookCircled{③}  $x_0 = 0$ .
+
+\BookCircled{①} 若  $\exists x_0 > 0$ , 使得  $f(x_0) \leq 0$ , 那么  $f(x_0) \leq 0 < x_0$ . 此式表明: 在点  $x = x_0$  处, 曲线  $y = f(x)$  位于渐近线  $y = x$  的下方, 且竖直距离为
+
+\begin{equation*}
+\varepsilon_0 \stackrel{\text{记}}{=} x_0 - f(x_0) > 0.
+\BookTag{ex:3.4.15}{1}
+\end{equation*}
+
+因为  $\lim_{x \rightarrow +\infty} (f(x) - x) = 0$ ,  $\exists \Delta > 0$ , 当 $x_1>\max\{\Delta,x_0\}$  时, 有
+
+\begin{equation*}
+|f(x_1) - x_1| < \varepsilon_0 \overset{\text{\BookLink{eq:ex:3.4.15:1}{式（1）}}}{=} x_0 - f(x_0).
+\BookTag{ex:3.4.15}{2}
+\end{equation*}
+
+于是
+
+\[
+x_1 - f(x_1) \leq |f(x_1)-x_1|
+\overset{\text{\BookLink{eq:ex:3.4.15:2}{式（2）}}}{<}\varepsilon_0
+\overset{\text{\BookLink{eq:ex:3.4.15:1}{式（1）}}}{=} x_0 - f(x_0),
+\]

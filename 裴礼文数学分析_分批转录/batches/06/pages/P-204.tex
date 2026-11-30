@@ -1,0 +1,60 @@
+\SourcePage{204}{186}
+\BookLead{证} $\limsup_{x\to+\infty}|f(x)+f'(x)|=\lim_{t\to+\infty}\sup_{x>t} |f(x) + f'(x)| \leq M < +\infty$ .
+
+因此,对  $\varepsilon > 0$ ,  $\exists A>\max\{a,0\}$ , 当  $x > A$  时, 有
+
+\[
+-\varepsilon - M \leq f(x) + f'(x) \leq M + \varepsilon.
+\]
+
+对函数  $\mathrm e^x f(x)$ 和 $\mathrm e^x$  在  $[A, x]$  上应用 Cauchy 中值定理: 存在  $\xi_s \in (A, x)$  使得
+
+\begin{equation*}
+\frac{\mathrm e^x f(x) - e^A f(A)}{e^x - e^A} = f(\xi_s) + f'(\xi_s) \in[-M-\varepsilon,M+\varepsilon] (\xi_s \in (A, x)). 
+\BookTag{ex:3.2.33}{1}
+\end{equation*}
+
+另一方面, 利用上、下极限的已知公式(\BookLink{ex:1.7.2}{例 1.7.2}), 有
+
+\begin{equation*}
+\begin{aligned}
+\limsup_{x\to+\infty}\frac{\mathrm e^x f(x)-\mathrm e^A f(A)}{\mathrm e^x-\mathrm e^A}
+&=\limsup_{x\to+\infty}\frac{\mathrm e^x f(x)}{\mathrm e^x-\mathrm e^A}
++\underbrace{\lim_{x\to+\infty}\left(-\frac{\mathrm e^A f(A)}{\mathrm e^x-\mathrm e^A}\right)}_{0}\\
+&=\underbrace{\lim_{x\to+\infty}\frac{\mathrm e^x}{\mathrm e^x-\mathrm e^A}}_{1}
+\cdot\limsup_{x\to+\infty}f(x)=\limsup_{x\to+\infty}f(x).
+\end{aligned}
+\BookTag{ex:3.2.33}{2}
+\end{equation*}
+
+以上过程将  $f(x)$  改为  $-f(x)$  也有效, 即
+
+\[
+\limsup_{x\to+\infty}(-f(x))=\limsup_{x\to+\infty}\frac{\mathrm e^x(-f(x))-\mathrm e^A(-f(A))}{\mathrm e^x-\mathrm e^A}.
+\]
+
+于是,  由\BookLink{eq:ex:3.2.33:1}{式（1）}和\BookLink{eq:ex:3.2.33:2}{式（2）}得 $\limsup_{x\to+\infty}|f(x)|\le M+\varepsilon$ . 令  $\varepsilon \rightarrow 0$ , 有
+
+\[
+\lim_{t\to+\infty}\sup_{x>t}|f(x)|=\limsup_{x\to+\infty}|f(x)| \leq M < +\infty.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.34}\textsuperscript{new}\,*\,\textbf{例 3.2.34}\quad 1) 设  $F(x)$  在  $\mathbf{R} = (-\infty, +\infty)$  上可导, 若存在  $x_n \rightarrow +\infty$ ,  $y_n \rightarrow -\infty$ , 使得  $\lim_{n \rightarrow \infty} F(x_n) = \lim_{n \rightarrow \infty} F(y_n) = c \in \mathbf{R}$ . 证明: 存在  $\xi \in \mathbf{R}$ , 使得  $F'(\xi) = 0$ ;
+
+2) 设  $f(x), g(x)$  在  $\mathbf{R}$  上可导, 且  $f'(x) \neq 0, g'(x) \neq 0 (\forall x \in \mathbf{R})$ . 若  $x_n \rightarrow +\infty$ ,  $y_n \rightarrow -\infty$ ,  $x'_n \rightarrow +\infty$ ,  $y'_n \rightarrow -\infty$ , 使得
+
+\[
+\begin{aligned} \lim_{n \rightarrow \infty} f(x_n) &= B \in \mathbf{R}, \quad \lim_{n \rightarrow \infty} f(y_n) = A \in \mathbf{R}, \\ \lim_{n \rightarrow \infty} g(x'_n) &= b \in \mathbf{R}, \quad \lim_{n \rightarrow \infty} g(y'_n) = a \in \mathbf{R}. \end{aligned}
+\]
+
+试证: 存在  $\xi \in \mathbf{R}$ , 使得  $\frac{f'(\xi)}{g'(\xi)} = \frac{B-A}{b-a}$ . (华东师范大学)
+
+\BookLead{提示} 1) 可用反证法(注意导函数有介值性);
+
+2) 作辅助函数  $F(x) = f(x) - kg(x)$ , 其中  $k = \frac{B-A}{b-a}$ .
+
+\BookLead{再提示} 1) 假设  $\forall x \in \mathbf{R}, F'(x) \neq 0$ . 由导函数的介值性, 则  $F'(x)$  要么恒正要么恒负. 因此,  $F$  严格单调(严  $\nearrow$  或严  $\searrow$ ), 故  $\lim_{n \rightarrow \infty} F(x_n) \neq \lim_{n \rightarrow \infty} F(y_n)$ , 与已知条件矛盾.
+
+2) \textbf{分析} 为证存在  $\xi \in \mathbf{R}$ , 使得  $\frac{f'(\xi)}{g'(\xi)} = \frac{B-A}{b-a}\overset{\text{记}}{=}k$ , 那么  $f'(\xi)=kg'(\xi)$ , 亦即  $f'(\xi)-kg'(\xi)=0$ . 记  $F(x) = f(x) - kg(x)$ , 则问题转化为存在  $\xi \in \mathbf{R}$ , 使得  $F'(\xi) = 0$ .
+
+已知  $g'(x) \neq 0 (\forall x \in \mathbf{R})$ , 因导数有介值性, 故  $g'(x)$  不能变号, 即:  $g'(x)$  恒正或恒负, 因而 $g(x)$ 严格单调。严格单调函数在两端的极限不同，故 $a\ne b$，$k$ 有定义。 当  $x \rightarrow +\infty$  时,

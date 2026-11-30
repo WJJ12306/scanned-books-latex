@@ -1,0 +1,24 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.8mm,y=9.8mm]
+\coordinate (B) at (0,0);
+\coordinate (C) at (4.84,0);
+\coordinate (A) at (2.42,{2.42*sqrt(3)});
+\coordinate (P) at (2.64,.94);
+\coordinate (D) at ($(B)!(P)!(C)$);
+\coordinate (E) at ($(C)!(P)!(A)$);
+\coordinate (F) at ($(B)!(P)!(A)$);
+\draw[curve] (A) node[above] {$A$} -- (B) node[left] {$B$} -- (C) node[right] {$C$} -- cycle;
+\draw[edge line] (D) node[below] {$D$} -- (E) node[above right] {$E$}
+ -- (F) node[above left] {$F$} -- cycle;
+\draw[edge line] (P) node[above] {$P$} -- (D) node[midway,right] {$x$};
+\draw[edge line] (P) -- (E) node[midway,above] {$y$};
+\draw[edge line] (P) -- (F) node[midway,above] {$z$};
+\foreach \k/\l in {D/C,E/C,F/A}{
+ \coordinate (Q) at ($(\k)!3.1bp!(\l)$);
+ \coordinate (R) at ($(\k)!3.1bp!(P)$);
+ \draw[edge line] (Q) -- ($(Q)+(R)-(\k)$) -- (R);
+}
+\end{tikzpicture}
+\end{document}

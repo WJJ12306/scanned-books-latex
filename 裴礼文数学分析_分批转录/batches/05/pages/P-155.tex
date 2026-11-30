@@ -1,0 +1,51 @@
+\SourcePage{155}{137}
+$2^\circ$ 但是，取 $x_n=\frac1n$，$x'_n=-\frac1n$（$n\geq2$），则当 $n\to\infty$ 时，$|x_n-x'_n|=\frac2n\to0$，而 $|f(x_n)-f(x'_n)|\to2$。所以在 $(0,1)\cup(-1,0)$ 内，$f(x)$ 非一致连续。
+
+\BookExercise[\textsuperscript{new}\,]{2.2.26} 函数 $f(x)=\sin x^2$ 在 $(-\infty,+\infty)$ 上是否一致连续？说明理由。（南开大学）
+
+\BookLead{提示} 令 $x'_n=\sqrt{n\pi}$，$x''_n=\sqrt{n\pi+\frac\pi2}$，当 $n\to\infty$ 时，$|x'_n-x''_n|\to0$，但 $|\sin (x'_n)^2-\sin (x''_n)^2|=1$（非零）。
+
+\begin{BookSectionMark}{※}
+\section[\texorpdfstring{上、下半连续}{※ 上、下半连续}]{上、下半连续}\label{sec:2.3}
+\end{BookSectionMark}
+
+为了扩大眼界，本节对半连续函数作简短介绍，供有兴趣的读者阅读。想了解详情可查看本书第 1 或 2 版。运用前面已学过的知识和方法，从半连续的定义出发，建立跟连续函数平行的理论，没有原则性的困难。下面列举的结果，读者可作为练习，独立完成相关证明。
+
+\BookHeading{一、上、下半连续的定义及等价条件}
+
+\BookLead{定义} 设函数 $f(x)$ 在集合 $E$ 上有定义，$x_0\in E$ 为 $E$ 的一个聚点。
+
+1）若 $\forall\varepsilon>0$，$\exists\delta>0$，当 $x\in E$，$|x-x_0|<\delta$ 时，恒有 $f(x)<f(x_0)+\varepsilon$，则称 $f(x)$ \textbf{在 $x_0$ 处上半连续}。
+
+2）若 $\forall\varepsilon>0$，$\exists\delta>0$，当 $x\in E$，$|x-x_0|<\delta$ 时，恒有 $f(x)>f(x_0)-\varepsilon$，则称 $f(x)$ \textbf{在 $x_0$ 处下半连续}。
+
+（明显）若 $f(x)$ 在点 $x_0$ 连续，则 $f(x)$ 在点 $x_0$ 既上半连续，又下半连续。孤立点也按上述邻域定义处理，自动满足两种半连续性。
+
+\BookLead{例} Dirichlet 函数
+\[
+D(x)=\begin{cases}
+1,&\text{当 }x\text{ 为有理数时，}\\
+0,&\text{当 }x\text{ 为无理数时}
+\end{cases}
+\]
+在有理点处上半连续，但不下半连续；在无理点的情况恰恰相反。
+
+函数 $f(x)=xD(x)$，当 $x>0$ 时，跟 $D(x)$ 的结论一样；当 $x<0$ 时，跟 $D(x)$ 的结论相反；在 $x=0$ 处，$f(x)$ 连续（既上半连续，又下半连续）。
+
+Riemann 函数 $R(x)$（见 \BookLink{ex:3.1.1}{例 3.1.1}）在无理点处连续（既上半连续又下半连续），但在有理点处只上半连续不下半连续。
+
+\BookLead{定理 1（等价描述之一）}\phantomsection\label{thm:2.3:1} 设函数 $f(x)$ 在集合 $E$ 上有定义，$x_0\in E$ 为 $E$ 的一个聚点，则如下断言等价：
+
+i）$f(x)$ 在 $x_0$ 处上半连续；
+
+ii）$\varlimsup_{\substack{x\to x_0\\x\in E}}f(x)\leq f(x_0)$；
+
+iii）$\forall\{x_n\}\subset E$，若 $x_n\to x_0$，则 $\varlimsup_{n\to\infty}f(x_n)\leq f(x_0)$。
+
+\BookLead{定理 2（等价描述之二）}\phantomsection\label{thm:2.3:2} 设 $E$ 为闭集，$f(x)$ 在 $E$ 上有定义，则
+\[
+f(x)\text{ 在 }E\text{ 中上半连续}
+\quad\Leftrightarrow\quad
+\forall c\in(-\infty,+\infty),\ F(c)=\{x\in E\mid f(x)\geq c\}\text{ 为闭集。}
+\]
+该定理无须 $\varepsilon-\delta$ 语言，这为推广到点集拓扑作了准备。

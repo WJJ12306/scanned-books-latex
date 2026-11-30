@@ -1,0 +1,50 @@
+\SourcePage{707}{689}
+(国外赛题)
+
+\BookLead{解} (目标:从\BookLink{eq:ex:7.1.46:1}{(1)}推出\BookLink{eq:ex:7.1.46:2}{(2)}.)式\BookLink{eq:ex:7.1.46:1}{(1)}等价于:  $\forall a, b (a < b)$ , 有
+
+\[
+\int_a^b e^{-|t-x|} f(x) dx \leq 1. \BookTag{ex:7.1.46}{3}
+\]
+
+因此
+\[
+\int_a^b dt \int_a^b e^{-|t-x|} f(x) dx \leq b - a.\BookTag{ex:7.1.46}{4}
+\]
+
+但  $\int_a^b dt \int_a^b e^{-|t-x|} f(x) dx = \int_a^b f(x) \left( \int_a^b e^{-|t-x|} dt \right) dx$ ,
+
+其中  $\int_a^b e^{-|t-x|} dt = \int_a^x e^{t-x} dt + \int_x^b e^{x-t} dt = 2 - e^{a-x} - e^{x-b}$ .
+
+故式\BookLink{eq:ex:7.1.46:4}{(4)}可改写成
+
+\[
+\int_a^b f(x) (2 - e^{a-x} - e^{x-b}) dx \leq b - a, \BookTag{ex:7.1.46}{5}
+\]
+
+即
+\[
+\int_a^b f(x) dx \leq \frac{b-a}{2} + \frac{1}{2} \left[ \int_a^b e^{a-x} f(x) dx + \int_a^b e^{x-b} f(x) dx \right]. \BookTag{ex:7.1.46}{6}
+\]
+
+然而  $\int_a^b e^{a-x} f(x) dx = \int_a^b e^{-|a-x|} f(x) dx \leq \int_{-\infty}^{+\infty} e^{-|a-x|} f(x) dx \leq 1$ .
+
+同样,  $\int_a^b e^{x-b} f(x) dx \leq 1$ . 所以由式\BookLink{eq:ex:7.1.46:6}{(6)}可得式\BookLink{eq:ex:7.1.46:2}{(2)}. 证毕.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.1.47}\ensuremath{\ast\ast}\,\textbf{例 7.1.47}\quad 证明 Wallis 公式:  $\lim_{n \rightarrow \infty} \sqrt{2n+1} \frac{(2n-1)!!}{(2n)!!} = \sqrt{\frac{2}{\pi}}$ .
+
+\BookLead{证 I} (利用含参变量积分.)
+
+\[
+\sqrt{2n+1} \frac{(2n-1)!!}{(2n)!!} = \sqrt{2n+1} \frac{2}{\pi} \int_0^{\frac{\pi}{2}} \sin^{2n} x dx. \BookTag{ex:7.1.47:I}{1}
+\]
+
+在积分中令  $x = \operatorname{arccot} \frac{t}{\sqrt{n+1}}$ , 则  $t = \sqrt{n+1} \cot x$ , 且当  $x\to0^+$ 时 $t\to+\infty$ , 当  $x = \frac{\pi}{2}$  时 $t = 0$ ,  $dx = \frac{-1}{1 + \left( \frac{t}{\sqrt{n+1}} \right)^2} \frac{dt}{\sqrt{n+1}}$ . 于是, 式\BookLink{eq:ex:7.1.47:I:1}{(1)}变为
+
+\[
+\sqrt{2n+1} \frac{(2n-1)!!}{(2n)!!} = \frac{\sqrt{2n+1}}{\sqrt{n+1}} \cdot \frac{2}{\pi} \int_0^{+\infty} \left( 1 + \frac{t^2}{n+1} \right)^{-(n+1)} dt.
+\]
+
+故  $\lim_{n \rightarrow \infty} \sqrt{2n+1} \frac{(2n-1)!!}{(2n)!!} = \lim_{n \rightarrow \infty} \frac{2\sqrt{2}}{\pi} \int_0^{+\infty} \left( 1 + \frac{t^2}{n+1} \right)^{-(n+1)} dt$ .
+
+因  $\int_0^{+\infty} \left( 1 + \frac{t^2}{n} \right)^{-n} dt$  对 $n\in\mathbb N^+$ 一致收敛（由 Bernoulli 不等式，被积函数不超过 $1/(1+t^2)$）,  $\left( 1 + \frac{t^2}{n} \right)^{-n} \rightarrow e^{-t^2}$  关于  $t \in [0, +\infty)$  (当  $n \rightarrow \infty$  时), 故可在积分号下取极限. 所以

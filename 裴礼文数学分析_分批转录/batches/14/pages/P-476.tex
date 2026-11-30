@@ -1,0 +1,27 @@
+\SourceBoundary{476}{458}
+$(x_0-\delta,x_0+\delta)$ 内一致收敛\footnote{事实上，若记 $S(x)=\sum_{n=1}^{\infty}u_n(x)$，$x\in U_0(x_0)$，$S(x_0)=\sum_{n=1}^{\infty}c_n$。因在 $U_0(x_0)$ 上级数 $\sum_{n=1}^{\infty}u_n(x)$ 一致收敛，故 $\forall\,\varepsilon>0$，$\exists\,N_1>0$，当 $n>N_1$ 时，$\bigl|S(x)-\sum_{k=1}^n u_k(x)\bigr|<\varepsilon$（$x\in U_0(x_0)$）。又 $\sum_{n=1}^{\infty}c_n$ 收敛，对此 $\varepsilon>0$，$\exists\,N_2>0$，当 $n>N_2$ 时，$\bigl|S(x_0)-\sum_{k=1}^n u_k(x_0)\bigr|<\varepsilon$。取 $N=\max\{N_1,N_2\}$，则当 $n>N$ 时，恒有 $\bigl|S(x)-\sum_{k=1}^n u_k(x)\bigr|<\varepsilon$，$\forall\,x\in(x_0-\delta,x_0+\delta)$。}。从而由\BookLink{thm:5.2:continuity:2}{和函数连续定理}，可知 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $x_0$ 处连续，从而
+\[
+\lim_{x\to x_0}\sum_{n=1}^{\infty}u_n(x)=\sum_{n=1}^{\infty}u_n(x_0)
+=\sum_{n=1}^{\infty}c_n=\sum_{n=1}^{\infty}\lim_{x\to x_0}u_n(x).
+\]
+
+\BookExample{5.2.39} 假定函数 $u_n(x)$ 在区间 $(0,1)$ 内单调增加，并且 $u_n(x)\geq0$，$n=1,2,\dots$。又假定 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(0,1)$ 内逐点收敛，并且有上界，试证 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(0,1)$ 内一致收敛，并且
+\begin{equation}
+\lim_{x\to1^-}\sum_{n=1}^{\infty}u_n(x)
+=\sum_{n=1}^{\infty}\lim_{x\to1^-}u_n(x).
+\BookTag{5.2.39}{1}
+\end{equation}
+（厦门大学）
+
+\BookLead{证} 根据\BookLink{ex:5.2.38}{上例（逐项取极限的定理）}的单侧形式，要证明\BookLink{eq:5.2.39:1}{式（1）}，只要证明 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(0,1)$ 内一致收敛，并且极限 $\displaystyle\lim_{x\to1^-}u_n(x)$ 存在。
+
+$1^\circ$ 先来证明 $\displaystyle\lim_{x\to1^-}u_n(x)$ 存在。因已知 $u_n(x)\geq0$，又 $S(x)\equiv\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 收敛并且有上界，所以存在 $M\geq0$，使得 $u_n(x)\leq S(x)\leq M$，$\forall\,x\in(0,1)$。而 $u_n(x)$ 单调增加，故 $\displaystyle\lim_{x\to1^-}u_n(x)$ 存在。另外，若记 $\displaystyle\lim_{x\to1^-}u_n(x)=u_n(1)$，则在 $(0,1)$ 上有
+\begin{equation}
+0\leq u_n(x)\leq u_n(1)\quad(n=1,2,\dots).
+\BookTag{5.2.39}{2}
+\end{equation}
+$2^\circ$ 剩下只要证明 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(0,1)$ 内一致收敛。\BookLink{eq:5.2.39:2}{式（2）}表明只要证明级数 $\displaystyle\sum_{n=1}^{\infty}u_n(1)$ 收敛即可。因为 $\displaystyle\sum_{k=1}^n u_k(x)\leq S(x)\leq M$，令 $x\to1^-$ 取极限，得 $\displaystyle\sum_{k=1}^n u_k(1)\leq M$（$n=1,2,\dots$）。因 $u_k(1)\geq0$，故 $\displaystyle\sum_{n=1}^{\infty}u_n(1)$ 收敛。从而根据 \BookLink{test:5.2:M}{$M$ 判别法}，$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(0,1)$ 上一致收敛。证毕。
+
+\BookHeading{b.\quad 和函数的连续性}
+
+\BookLead{要点} 和函数连续的定理常以如下三种形式叙述：

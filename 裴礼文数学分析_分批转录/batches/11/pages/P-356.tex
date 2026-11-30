@@ -1,0 +1,67 @@
+\SourcePage{356}{338}
+
+\[
+\le\int_0^1\left(\frac{f(x)}S-1\right)\mathrm{d}x
+=\frac1S\int_0^1 f(x)\,\mathrm{d}x-1=0.
+\]
+证毕。
+
+\BookHeading{※ b. 平均值不等式的推广形式}
+
+\BookLead{定义 1} 设 $a_i\ge0$（$i=1,2,\dots,n$），记
+\[
+M_r(a)\equiv\left(\frac1n\sum_{i=1}^na_i^r\right)^{1/r}\quad(r>0),
+\]
+称 $M_r(a)$ 为 $a_1,\dots,a_n$ 的\textbf{$r$ 次幂平均}。它与算术平均值的关系是
+\[
+M_1(a)=\frac{a_1+a_2+\cdots+a_n}n\equiv A(a),\qquad
+M_r(a)=(A(a^r))^{1/r}.
+\]
+
+\BookLead{定义 2} （加权平均）$p_i>0$（$i=1,2,\dots,n$），记
+\[
+M_r(a,p)\equiv\left(\frac{\sum_{i=1}^n p_ia_i^r}{\sum_{i=1}^n p_i}\right)^{1/r},
+\qquad
+G(a,p)\equiv\left(\prod_{i=1}^n a_i^{p_i}\right)^{1/\sum_{i=1}^n p_i}
+=(a_1^{p_1}a_2^{p_2}\cdots a_n^{p_n})^{1/(p_1+\cdots+p_n)}.
+\]
+$M_r(a,p)$ 和 $G(a,p)$ 分别称为 $a_1,a_2,\dots,a_n$ 的\textbf{加权（$r$ 次幂）算术平均}和\textbf{加权几何平均}，$p_i$（$i=1,2,\dots,n$）称为\textbf{权数}。
+
+若令 $q_i=\frac{p_i}{p_1+\cdots+p_n}$，则 $\sum_{i=1}^nq_i=1$，这时
+\[
+M_r(a,q)\equiv\left(\sum_{i=1}^n q_ia_i^r\right)^{1/r},\qquad
+G(a,q)\equiv\prod_{i=1}^n a_i^{q_i}=a_1^{q_1}a_2^{q_2}\cdots a_n^{q_n}.
+\]
+将 $p_i$ 改成 $q_i$（$i=1,2,\dots,n$）称为权数的\textbf{标准化}。（为了简洁，以下我们将连加和连乘符号中的标号略去。）
+
+\phantomsection\label{lem:4.4:1}\BookLead{引理 1} 设 $r>0$，$a_1,a_2,\dots,a_n$ 不全相等，则 $M_r(a,q)>M_{r/2}(a,q)$。
+
+\BookLead{证}
+\[
+\begin{aligned}
+M_{r/2}(a,q)
+&=\left(\sum q_i a_i^{r/2}\right)^{2/r}
+=\left(\sum\sqrt{q_i}\sqrt{q_i}a_i^{r/2}\right)^{2/r}\\
+&\overset{\text{\BookLink{thm:4.4:1}{Cauchy 不等式}}}{<}
+\left(\sum q_i\sum q_i a_i^r\right)^{1/r}
+=\left(\sum q_i a_i^r\right)^{1/r}=M_r(a,q),
+\end{aligned}
+\]
+其中 $\sum q_i=1$，且 $q_i>0$ 与 $a_i$ 不全相等使 Cauchy 不等式严格。
+
+\phantomsection\label{lem:4.4:2}\BookLead{引理 2} $G(a,q)=\lim_{r\to0^+} M_r(a,q)$。
+
+\BookLead{证} 若 $a_i>0$（$i=1,2,\dots,n$），则 $a_i^r=e^{\ln a_i^r}=e^{r\ln a_i}=1+r\ln a_i+O(r^2)$。所以
+\[
+\begin{aligned}
+M_r(a,q)&=\left(\sum q_i a_i^r\right)^{1/r}
+=\exp\left[\frac1r\ln\sum q_i(1+r\ln a_i+O(r^2))\right]\\
+&=\exp\left[\frac1r\ln\left(1+r\sum q_i\ln a_i+O(r^2)\right)\right]
+\quad\left(\text{因为 }\sum q_i=1\right).
+\end{aligned}
+\]
+如此
+\[
+\lim_{r\to0^+}M_r(a,q)=\exp\left(\sum q_i\ln a_i\right)=\prod a_i^{q_i}=G(a,q).
+\]
+若有 $a_i=0$，则 $G(a,q)=0$，且 $\sum q_i a_i^r\to\sum_{a_i>0}q_i<1$，故 $M_r(a,q)\to0$。

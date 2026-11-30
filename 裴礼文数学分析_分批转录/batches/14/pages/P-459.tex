@@ -1,0 +1,42 @@
+\SourceBoundary{459}{441}
+法优越。如 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在区间 $I$ 上一致收敛的充要条件是：$\forall\,\varepsilon>0$，$\exists\,N>0$，当 $n>N$ 时，$\left|\displaystyle\sum_{k=n+1}^{n+p}u_k(x)\right|<\varepsilon$（$\forall\,x\in I$，$\forall\,p\in\mathbb N$）。
+
+$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 上非一致收敛的充要条件是：$\exists\,\varepsilon_0>0$，$\forall\,N>0$，$\exists\,n>N$，$\exists\,x\in I$，$\exists\,p\in\mathbb N$，使得 $\left|\displaystyle\sum_{k=n+1}^{n+p}u_k(x)\right|\geq\varepsilon_0$。
+
+特别，若通项 $u_n(x)$ 关于 $x\in I$ 不一致趋于 $0$（$n\to\infty$），则 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 非一致收敛。
+
+可见：“当 $n\to\infty$ 时，$u_n(x)\rightrightarrows0$（关于 $x\in I$）”是 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 中一致收敛的必要条件。因此，若找到 $\{x_n\}\subset I$ 使得 $\{u_n(x_n)\}\not\to0$（$n\to\infty$），则当 $n\to\infty$ 时 $u_n(x)$ 不一致趋于 $0$（关于 $x\in I$）。从而 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 中非一致收敛。
+
+\BookExample*{5.2.14} 设 $\{u_n(x)\}$ 为 $[a,b]$ 上的可导函数序列，且在 $[a,b]$ 上有
+\begin{equation}
+\left|\sum_{k=1}^n u_k'(x)\right|\leq C,
+\BookTag{5.2.14}{1}
+\end{equation}
+$C$ 是不依赖于 $x$ 和 $n$ 的正数。证明：若 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上收敛，则必为一致收敛。（华东师范大学）
+
+\BookLead{证 I} $1^\circ$ $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上收敛，所以，$\forall\,x_0\in[a,b]$，$\forall\,\varepsilon>0$，$\exists\,N=N(\varepsilon,x_0)>0$，当 $n>N$ 时，有
+\begin{equation}
+\left|\sum_{k=n+1}^{n+p}u_k(x_0)\right|<\frac{\varepsilon}2\quad(\forall\,p\in\mathbb N).
+\BookTag{5.2.14}{2}
+\end{equation}
+故
+\[
+\left|\sum_{k=n+1}^{n+p}u_k(x)\right|
+\leq\left|\sum_{k=n+1}^{n+p}u_k(x)-\sum_{k=n+1}^{n+p}u_k(x_0)\right|
++\left|\sum_{k=n+1}^{n+p}u_k(x_0)\right|.
+\]
+此式右端第一项中，对函数 $\displaystyle\sum_{k=n+1}^{n+p}u_k(x)$ 应用微分中值定理：
+\[
+\begin{aligned}
+\left|\sum_{k=n+1}^{n+p}u_k(x)\right|
+&\leq\left|\sum_{k=n+1}^{n+p}u_k'(\xi)(x-x_0)\right|
++\left|\sum_{k=n+1}^{n+p}u_k(x_0)\right|\quad(\xi\text{ 在 }x\text{ 与 }x_0\text{ 之间})\\
+&<2C|x-x_0|+\frac{\varepsilon}2.
+\end{aligned}
+\]
+取 $\delta=\dfrac{\varepsilon}{4C}$，则 $|x-x_0|<\delta$ 时，有
+\begin{equation}
+\left|\sum_{k=n+1}^{n+p}u_k(x)\right|<\varepsilon
+\quad(\forall\,p\in\mathbb N,\ \forall\,x\in(x_0-\delta,x_0+\delta)\cap[a,b]).
+\BookTag{5.2.14}{3}
+\end{equation}

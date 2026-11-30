@@ -1,0 +1,63 @@
+\SourceBoundary{742}{724}
+\[
+\begin{aligned}
+I&=\iint_D\frac{3x}{y^2+xy^3}\,dx\,dy
+=\iint_D\frac{3}{y^2(1+xy)/x}\,dx\,dy\\
+&=\iint_{D'}\frac{du\,dv}{v^2(1+u)}
+=\int_1^3\frac{du}{1+u}\int_1^3\frac{dv}{v^2}
+=\frac23\ln2.
+\end{aligned}
+\]
+
+\BookLead{注} 这里 $u=\text{常数}$ 与 $v=\text{常数}$ 是两组不同的圆锥曲线。$u=u_0$ 时，$xy=u_0$ 为双曲线，当 $u_0$ 从 1 变到 3 时，$xy=u_0$ 从 $xy=1$ 的位置扫过 $D$ 变到 $xy=3$ 的位置。同样，当 $v_0$ 从 1 变到 3 时，抛物线 $y^2=v_0 x$ 从 $y^2=x$ 扫过 $D$ 变到 $y^2=3x$ 的位置。这就是几何定限法。
+
+2）（如\BookLink{fig:7.2.15}{图 7.2.15}）作变换 $u=xy,\,v=\dfrac yx$，区域 $D$ 变为
+\[
+D'=\{(u,v)\mid1\leq u\leq2,\,1\leq v\leq4\},
+\]
+\[
+J^{-1}=\frac{\partial(u,v)}{\partial(x,y)}
+=\begin{vmatrix}y&x\\-\dfrac{y}{x^2}&\dfrac{1}{x}\end{vmatrix}
+=2\frac yx=2v,
+\]
+故
+\[
+K=\iint_D f(x,y)\,dx\,dy
+=\int_1^2du\int_1^4 f\left(\sqrt{\frac uv},\sqrt{uv}\right)\frac{dv}{2v}.
+\]
+特别地，若被积函数为单变量函数 $F(xy)$，则 $K=\ln2\cdot\int_1^2 F(u)\,du$。
+
+3）（如\BookLink{fig:7.2.16}{图 7.2.16}）令 $u=\sqrt{x}+\sqrt{y},\,v=\dfrac yx$，这时区域 $D$ 变为
+\[
+D'=\{(u,v)\mid1\leq u\leq2,\,0\leq v\leq1\},
+\]
+在 $D$ 的内部，
+\[
+J^{-1}=\frac{\partial(u,v)}{\partial(x,y)}
+=\begin{vmatrix}\dfrac1{2\sqrt{x}}&\dfrac1{2\sqrt{y}}\\-\dfrac{y}{x^2}&\dfrac1x\end{vmatrix}
+=\frac1{2x\sqrt{x}}+\frac{\sqrt{y}}{2x^2}=\frac{u}{2x^2},
+\]
+原积分
+\[
+L=\int_1^2 du\int_0^1\frac{u^4}{x^2}\cdot\frac{2x^2}{u}\,dv=\frac{15}{2}.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{.47\linewidth}
+\centering
+\phantomsection\label{fig:7.2.15}
+\includegraphics[width=.87\linewidth,height=.23\textheight,keepaspectratio]{figures/redrawn/fig-7.2.15.pdf}\\
+{\small 图 7.2.15}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{.47\linewidth}
+\centering
+\phantomsection\label{fig:7.2.16}
+\includegraphics[width=.87\linewidth,height=.23\textheight,keepaspectratio]{figures/redrawn/fig-7.2.16.pdf}\\
+{\small 图 7.2.16}
+\end{minipage}
+\end{minipage}
+\end{center}
+

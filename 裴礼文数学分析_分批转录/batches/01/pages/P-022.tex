@@ -1,0 +1,54 @@
+\SourcePage{022}{4}
+\BookLead{解} $\forall x\in(-T,0)$（目标：要用 $x$ 的像点 $y$ 表示 $x$），则 $x+T\in(0,T)$，$f(x)=f(x+T)=y$（像点已找到），因 $f^{-1}(x)$ 是 $f$ 在 $(0,T)$ 上的反函数，所以 $f^{-1}(y)=x+T$。即 $x=f^{-1}(y)-T$（目标已达到）。可见 $y=f^{-1}(x)-T$ 是 $f(x)$ 在 $(-T,0)$ 部分的反函数。
+
+\BookLead{注} 类似可证：设函数 $y=f(x)$ 有正周期 $T$，值域为 $G$，在 $[0,T)$ 上有反函数 $f^{-1}(y)\ (\forall y\in G)$。若 $m\in[kT,(k+1)T)$（其中 $k$ 为某整数），则 $f$ 在 $[m,m+T)$ 上也有反函数，并可用 $f^{-1}(y)$ 表示：
+\[
+x=\begin{cases}
+f^{-1}(y)+kT,& y\in\{y=f(x)\mid x\in[m,(k+1)T)\}\subset G,\\
+f^{-1}(y)+(k+1)T,& y\in\{y=f(x)\mid x\in[(k+1)T,m+T)\}\subset G.
+\end{cases}
+\]
+\BookLead{证} 因 $x\in[m,m+T)$，有 $x\ge m\ge kT$，$x$ 对 $(k+1)T$ 而言，分两种情况：
+
+i)（已有 $kT\le x$）当 $x<(k+1)T$ 时，$x-kT\in[0,T)$（对任意整数 $k$），
+\[
+f(x)=f(x-kT)=y\implies f^{-1}(y)=x-kT\implies x=f^{-1}(y)+kT.
+\]
+ii) 同理可得 $x=f^{-1}(y)+(k+1)T$，当 $(k+1)T\le x<m+T<(k+2)T$ 时（对任意整数 $k$）。
+
+\BookHeading{\BookPrintMark{☆} 二、几个常用的不等式}
+不等式是数学分析中的重要问题之一，今后还要进行专题讨论。这里先讲几个最常用的不等式（以下几章经常要用到）。
+
+\BookExample*{1.1.7} （平均值不等式）任意 $n$ 个非负实数的几何平均值小于或等于它们的算术平均值。即 $\forall a_i\ge 0\ (i=1,2,\ldots,n)$，恒有
+\begin{equation*}
+\sqrt[n]{a_1\cdot a_2\cdot \ldots\cdot a_n}\le \frac{a_1+a_2+\cdots+a_n}{n},
+\BookTag{1.1.7}{1}
+\end{equation*}
+且其中的等号当且仅当 $a_1=a_2=\cdots=a_n$ 时成立。
+
+该定理有许多巧妙的证明方法。这里采用反向归纳法。
+
+\BookLead{证} $1^\circ$（证明命题对一切 $n=2^k\ (k=1,2,\ldots)$ 成立。）首先，有
+\begin{equation*}
+\sqrt{a_1a_2}=\sqrt{\left(\frac{a_1+a_2}{2}\right)^2-\left(\frac{a_1-a_2}{2}\right)^2}\le \frac{a_1+a_2}{2}
+\BookTag{1.1.7}{2}
+\end{equation*}
+（等号当且仅当 $a_1=a_2$ 时成立）。
+
+其次，
+\[
+\sqrt[4]{a_1a_2a_3a_4}
+=\sqrt{\sqrt{a_1a_2}\sqrt{a_3a_4}}
+\le\frac{\left(\dfrac{a_1+a_2}{2}\right)+\left(\dfrac{a_3+a_4}{2}\right)}{2}
+=\frac{a_1+a_2+a_3+a_4}{4}
+\]
+（利用\BookLink{eq:1.1.7:2}{（2）}，等号当且仅当 $a_1=a_2=a_3=a_4$ 时成立）。
+
+类似，$\forall k\in\mathbf N$，重复上述方法 $k$ 次，
+\[
+\sqrt[2^k]{a_1a_2\cdots a_{2^k}}
+\le \sqrt[2^{k-1}]{\frac{a_1+a_2}{2}\frac{a_3+a_4}{2}\cdots\frac{a_{2^k-1}+a_{2^k}}{2}}
+\le\cdots\le \frac{a_1+a_2+\cdots+a_{2^k}}{2^k}
+\]
+（等号当且仅当 $a_1=a_2=\cdots=a_{2^k}$ 时成立）。
+

@@ -1,0 +1,71 @@
+\SourcePage{025}{7}
+\[
+\begin{aligned}
+I_{m,n}
+&=\frac{n-1}{m+1}I_{m+2,n-2}
+ =\frac{n-1}{m+1}\cdot\frac{n-3}{m+3}I_{m+4,n-4}=\cdots\\
+&=\frac{(n-1)(n-3)\cdots1}{(m+1)(m+3)\cdots(m+n-1)}I_{m+n}\\
+&=\begin{cases}
+\dfrac{(n-1)(n-3)\cdots1}{(m+1)(m+3)\cdots(m+n-1)}
+\dfrac{(m+n-1)!!}{(m+n)!!}\cdot\dfrac{\pi}{2}, & \text{当 }m\text{ 也为偶数时，}\\[5pt]
+\dfrac{(n-1)(n-3)\cdots1}{(m+1)(m+3)\cdots(m+n-1)}
+\dfrac{(m+n-1)!!}{(m+n)!!}, & \text{否则}
+\end{cases}\\
+&=\begin{cases}
+\dfrac{(m-1)!!\,(n-1)!!}{(m+n)!!}\cdot\dfrac{\pi}{2}, & \text{当 }m\text{ 也为偶数时，}\\[5pt]
+\dfrac{(m-1)!!\,(n-1)!!}{(m+n)!!}, & \text{否则}
+\end{cases}
+\end{aligned}
+\]
+\[
+\left(\text{因 }\frac{(n-1)(n-3)\cdots1}{(m+1)(m+3)\cdots(m+n-1)}
+=\frac{(m-1)!!\,(n-1)!!}{(m+n-1)!!}\right).
+\]
+
+\phantomsection\label{part:1.1.9:2}（2）当 $n$ 为奇数：$n=2k+1$（不论 $m$ 是偶数还是奇数）时，
+\[
+\begin{aligned}
+I_{m,n}
+&=\frac{n-1}{m+1}I_{m+2,n-2}
+ =\frac{n-1}{m+1}\cdot\frac{n-3}{m+3}I_{m+4,n-4}=\cdots\\
+&=\frac{(n-1)(n-3)\cdots2}{(m+1)(m+3)\cdots(m+n-2)}I_{m+n-1,1}.
+\end{aligned}
+\]
+
+注意其中
+\[
+I_{m+n-1,1}=\int_0^{\frac{\pi}{2}}\sin^{m+n-1}x\cos x\,\mathrm{d}x
+=\int_0^{\frac{\pi}{2}}\sin^{m+n-1}x\,\mathrm{d}\sin x
+=\int_0^1t^{m+n-1}\,\mathrm{d}t=\frac{1}{m+n}.
+\]
+
+代入上式得
+\[
+I_{m,n}=\frac{(n-1)(n-3)\cdots2}{(m+1)(m+3)\cdots(m+n-2)}
+\cdot\frac{1}{m+n}=\frac{(n-1)!!\,(m-1)!!}{(m+n)!!}.
+\]
+
+联合\BookLink{part:1.1.9:1}{（1）}和\BookLink{part:1.1.9:2}{（2）}即得欲证\BookLink{eq:1.1.9:b}{等式（b）}。
+
+\BookUnit{1.1}
+
+\BookExercise{1.1.1} 求复合函数表达式：
+
+1) 已知 $f(x)=\dfrac{x}{\sqrt{1+x^2}}$，设 $f_n(x)=f\{f[\cdots(f(x))\cdots]\}$（$n$ 个 $f$），求 $f_n(x)$；（南京邮电大学等）
+
+2) 设 $f(x)=\dfrac{x}{x-1}$，试证明 $f[f(f(x))]=f(x)$，并求 $f\left(\dfrac{1}{f(x)}\right)$（$x\ne0,x\ne1$）。（华中科技大学）
+
+\textbf{提示}\quad 1) 可用数学归纳法证明 $f_n(x)=\dfrac{x}{\sqrt{1+nx^2}}$；
+\quad 2) $f\left(\dfrac{1}{f(x)}\right)=1-x$。
+
+\BookExercise{1.1.2} 是否存在这样的函数，它在区间 $[0,1]$ 上每点取有限值，在此区间的任何点的任意邻域内无界。（上海师范大学）
+\[
+\text{\textbf{提示}}\quad f(x)=\begin{cases}
+n & \left(x=\dfrac{m}{n},\ m,n\text{ 为互质整数},\ n>0\right),\\
+0 & \text{（}x\text{ 为无理数）。}
+\end{cases}
+\]
+
+\BookExercise{1.1.3} 试说明能有无穷多个函数，其中每个函数 $f$，皆使 $f\circ f$ 为 $\mathbb{R}$ 上的恒等函数。
+
+

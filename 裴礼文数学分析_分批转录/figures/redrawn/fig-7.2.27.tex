@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-16.8mm,-5.675mm)},y={(21.7mm,-4.4mm)},z={(0mm,26.47mm)}]
+% Camera azimuth about 37.75 degrees, elevation about 15.2 degrees.
+% At z=h, x<=y^2/(2h). The parabola meets the section circle at x=1-h.
+\def\h{.55}
+\pgfmathsetmacro{\rad}{sqrt(1-\h*\h)}
+\pgfmathsetmacro{\alpha}{acos((1-\h)/\rad)}
+\pgfmathsetmacro{\ymax}{sqrt(2*\h*(1-\h))}
+\draw[guide] plot[domain=127.75:307.75,samples=75] ({cos(\x)},{sin(\x)},0);
+\draw[curve] plot[domain=-52.25:127.75,samples=75] ({cos(\x)},{sin(\x)},0);
+\draw[curve,x=27.44mm,y=27.44mm]
+ (1,0) arc[start angle=0,end angle=180,radius=1];
+\draw[guide] (0,0,0)--(1,0,0) (0,0,0)--(0,1,0) (0,0,0)--(0,0,.96);
+\draw[axis] (1,0,0)--(1.42,0,0) node[left] {$x$};
+\draw[axis] (0,1,0)--(0,1.39,0) node[right] {$y$};
+\draw[axis] (0,0,.96)--(0,0,1.33) node[left] {$z$};
+\draw[guide] (0,0,0)--(-.56,0,.56) (0,0,0)--(.54,0,.54);
+\draw[axis] (-.56,0,.56)--(-1,0,1) node[right] {$v$};
+
+\draw[guide] plot[domain=127.75:307.75,samples=52] ({\rad*cos(\x)},{\rad*sin(\x)},\h);
+\path[fill=black!23] plot[domain=\alpha:{360-\alpha},samples=85] ({\rad*cos(\x)},{\rad*sin(\x)},\h)
+ -- plot[domain={-\ymax}:\ymax,samples=44] ({\x*\x/(2*\h)},\x,\h) --cycle;
+\draw[edge line] plot[domain=-52.25:127.75,samples=65] ({\rad*cos(\x)},{\rad*sin(\x)},\h);
+\draw[curve] plot[domain={-\ymax}:\ymax,samples=46] ({\x*\x/(2*\h)},\x,\h);
+% Spherical cone trace: u=1/sqrt(2); v=cos(t)/sqrt(2); y=sin(t)/sqrt(2).
+\draw[guide] plot[domain=162:342,samples=68] ({(1-cos(\x))/2},{sin(\x)/sqrt(2)},{(1+cos(\x))/2});
+\draw[curve] plot[domain=-18:162,samples=68] ({(1-cos(\x))/2},{sin(\x)/sqrt(2)},{(1+cos(\x))/2});
+\draw[curve] (0,0,0)--(1,0,0);
+\draw[edge line] (.54,0,.54)--(.82,0,.82);
+\draw[axis] (.82,0,.82)--(1.28,0,1.28) node[left] {$u$};
+\node[below] at (1,0,0) {$1$};
+\node[below] at (0,1,0) {$1$};
+\node[below] at (0,0,0) {$O$};
+\node at (-.37,.24,\h) {$D_z$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,63 @@
+\SourceBoundary{181}{163}%
+充要条件. (数学一)
+
+\BookLead{提示} 
+\[
+F'_+(0) = f'_+(0) + \lim_{x \rightarrow 0^+} \frac{f(x) | \sin x |}{x} = f'(0) + f(0) ,
+\]
+
+\[
+F'_-(0) = f'_-(0) + \lim_{x \rightarrow 0^-} \frac{f(x) | \sin x |}{x} = f'(0) - f(0) .
+\]
+
+\BookExercise{3.1.16} 求  $f(x) = [x] \sin \pi x$  的单侧导数,并讨论可微性( $[x]$  表示不超过  $x$  的最大整数).
+
+《非整数上可导,  $f'(x) = \pi [x] \cos \pi x$ ;
+
+ $f'_+(k) = (-1)^k k\pi, f'_-(k) = (-1)^k (k-1)\pi,$  故整数点处不可导》
+
+\BookLead{提示} 非整数点处,  $[x]$  在充分小的邻域内保持为常数  $f'(x) = [x](\sin \pi x)' = \pi [x] \cos \pi x$ . 整数点处, 右导数情况亦如此.
+
+整数  $k$  处左导数(在  $k$  的左邻域内  $[x] = k-1$ )
+
+\[
+\begin{aligned} f'_-(k) &= \lim_{x \rightarrow k-0} \frac{[x] \sin \pi x - k \sin k\pi}{x - k} = \lim_{x \rightarrow k-0} \frac{(k-1) \sin \pi x}{x - k} = (k-1)(\sin \pi x)' \Big|_{x=k} \\ &= \pi(k-1) \cos k\pi = (-1)^k \pi(k-1) . \end{aligned}
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{3.1.17} 证明: 函数  $f(x) = \begin{cases} x^2\left|\cos\frac{\pi}{x}\right|,&x\ne0, \\ 0, & x = 0 \end{cases},$  在  $x=0$  的任何邻域内都有不可微点, 但在
+
+ $x=0$  处可微.
+
+\BookLead{提示}  $x_n = \left(2n + \frac{1}{2}\right)^{-1}$  处,  $f'_+(x_n) \neq f'_-(x_n) ,$  不可微。
+
+\BookLead{再提示} 由于 $\cos(\pi/x)$ 在 $x_n$ 右侧充分接近 $x_n$ 时为正，
+\[
+\begin{aligned} f'_+(x_n) &= \lim_{h \rightarrow 0^+} \frac{(x_n + h)^2 \left| \cos \frac{\pi}{x_n + h} \right| - 0}{h} = \lim_{h \rightarrow 0^+} \frac{(x_n + h)^2 \cos \frac{\pi}{x_n + h}}{h} \\ &= \lim_{h \rightarrow 0^+} \frac{(x_n + h)^2 \cos \frac{\pi}{x_n + h} - 0}{h} = \left( x^2 \cos \frac{\pi}{x} \right)' \Big|_{x_n} \\ &= \left( 2x_n \cos \frac{\pi}{x_n} + \pi \sin \frac{\pi}{x_n} \right) = \pi. \end{aligned}
+\]
+
+同理  $f'_-(x_n)=-\pi$ . 可见  $f$  在  $x_n$  处不可微. 因  $x_n \rightarrow 0$  (当  $n \rightarrow \infty$  时), 故在  $x=0$  的任何邻域内都有不可微点. 但用定义直接可证  $f$  在  $x=0$  处可导, 且  $f'(0) = 0$ .
+
+\BookExercise[*\,]{3.1.18} 证明: Чебышев 多项式
+
+\[
+T_m(x) = \frac{1}{2^{m-1}} \cos(m \arccos x), m = 0, 1, 2, \dots
+\]
+
+满足方程
+
+\[
+(1 - x^2) T_m''(x) - x T_m'(x) + m^2 T_m(x) = 0.
+\]
+
+\BookLead{提示} 可以应用复合函数微分法直接验证.
+
+\BookExercise[※\,]{3.1.19} 证明: Чебышев - Laguerre 多项式  $L_m(x) = e^x (x^m e^{-x})^{(m)} , m = 0, 1, 2, \dots$  满足方程
+
+\begin{equation*}
+x L_m''(x) + (1-x) L_m'(x) + m L_m(x)=0.
+\BookTag{exercise:3.1.19}{1}
+\end{equation*}
+
+\BookLead{提示} 可利用乘积求导的 Leibniz 公式, 写出多项式  $L_m(x)$  的具体表达式进行验证.
+
+\BookLead{再提示}  $L_m(x) = (-1)^m \sum_{k=0}^m (-1)^k C_m^k(x^m)^{(k)} ,$  代入\BookLink{eq:exercise:3.1.19:1}{方程（1）}, 验证系数为零. 如  $x^m$  项之系数:  $m - m = 0$  (不计公因子  $(-1)^m$ ),  $x^{m-1}$  项系数:  $-m^3 + m + m^3 - m^2 + m^2 - m = 0, \dots$ .

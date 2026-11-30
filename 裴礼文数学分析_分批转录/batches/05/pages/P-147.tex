@@ -1,0 +1,39 @@
+\SourcePage{147}{129}
+\[
+|f(x)|\leq a|x|+b.
+\]
+试证明之。（云南大学，南开大学）
+
+\BookLead{证} 因为 $f(x)$ 一致连续，所以 $\forall\varepsilon>0$，$\exists\delta>0$（可将定义中的距离界减半），当 $|x'-x''|\leq\delta$ 时，有 $|f(x')-f(x'')|<\varepsilon$。现将 $\varepsilon>0$，$\delta>0$ 固定。对任意 $x\in(-\infty,+\infty)$，可取 $n\in\mathbf Z$（整数集），使得 $x=n\delta+x_0$，其中 $x_0\in(-\delta,\delta)$。记 $s=\delta$（若 $n\geq0$），$s=-\delta$（若 $n<0$），则 $x=|n|s+x_0$。注意到 $f(x)$ 在 $[-\delta,\delta]$ 上有界，即 $\exists M>0$，使得 $|f(x)|\leq M$（$\forall x\in[-\delta,\delta]$）。因此
+\[
+f(x)=\sum_{k=1}^{|n|}\bigl(f(ks+x_0)-f[(k-1)s+x_0]\bigr)+f(x_0),
+\]
+\[
+|f(x)|\leq\sum_{k=1}^{|n|}|f(ks+x_0)-f[(k-1)s+x_0]|+|f(x_0)|
+\leq |n|\varepsilon+M.
+\]
+由 $x=n\delta+x_0$ 知 $\bigl|\frac{x-x_0}{\delta}\bigr|=|n|$，代入上式得
+\[
+|f(x)|\leq\frac{\varepsilon}{\delta}|x-x_0|+M
+\leq\frac{\varepsilon}{\delta}|x|+\left(M+\frac{\varepsilon}{\delta}|x_0|\right)
+\leq\frac{\varepsilon}{\delta}|x|+(M+\varepsilon).
+\]
+记 $\dfrac{\varepsilon}{\delta}=a$，$M+\varepsilon=b$，则 $a>0$，$b>0$，
+\[
+|f(x)|\leq a|x|+b\quad(\forall x\in(-\infty,+\infty)).
+\]
+此例说明，若 $f(x)$ 在 $(-\infty,+\infty)$ 上一致连续，则 $x\to\infty$ 时，$f(x)=O(x)$。
+
+下面我们来看一个使用一致连续性的例子。
+
+\BookExample{2.2.10} 设函数 $f(x)$ 在 $[0,+\infty)$ 上一致连续，且 $\forall x>0$ 有 $\lim_{n\to\infty}f(x+n)=0$（$n$ 为正整数）。试证 $\lim_{x\to+\infty}f(x)=0$。（南昌大学，上海师范大学）
+
+\BookLead{分析} 要证明 $\lim_{x\to+\infty}f(x)=0$，即要证明：$\forall\varepsilon>0$，$\exists\Delta>0$，当 $x>\Delta$ 时，有 $|f(x)|<\varepsilon$。
+
+已知 $\forall x>0$，有 $\lim_{n\to\infty}f(x+n)=0$。因此对区间 $(0,1]$ 上的每个点 $x\in(0,1]$，相应 $\exists N_x>0$，当 $n>N_x$ 时 $|f(x+n)|<\varepsilon$。可惜这样找得的 $N_x$（$x\in(0,1]$）共有无穷多个，无法保证其中有统一的上界。为此，将 $[0,1]$ 作 $k$ 等分，对每个分点 $x_i=\frac{i}{k}$（$i\in\{1,2,\dots,k\}$），相应 $\exists N_i>0$，使得当 $n>N_i$ 时，$|f(x_i+n)|<\varepsilon$。令 $N=\max\{N_1,N_2,\dots,N_k\}$，则当 $n>N$ 时，有 $|f(x_i+n)|<\varepsilon$（$i=1,2,\dots,k$）。如此我们虽未找到所需的 $\Delta>0$，但至少在 $[N,+\infty)$ 内的这些格点 $x_i+n$（$i=1,2,\dots,k$，$n$ 为大于 $N$ 的整数）上，有 $|f(x_i+n)|<\varepsilon$。注意到 $f(x)$ 在 $[0,+\infty)$ 上一致连续，因此把分划取得足够细，使得格点足够密，可使两格点之间的函数值与格点的函数值相差任意小。
+
+\BookLead{证} $1^\circ$ 因 $f(x)$ 在 $[0,+\infty)$ 上一致连续，故 $\forall\varepsilon>0$，$\exists\delta>0$，当 $|x'-x''|<\delta$（$x',x''>0$）时，有
+\begin{equation*}
+|f(x')-f(x'')|<\frac{\varepsilon}2.
+\BookTag{2.2.10}{1}
+\end{equation*}

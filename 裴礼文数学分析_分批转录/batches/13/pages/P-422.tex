@@ -1,0 +1,47 @@
+\SourcePage{422}{404}
+\BookLead{提示} 用数学归纳法或连锁消去法可证：
+
+\[
+0 \leq S_n = 1 - \frac{1}{(1 + a_1)(1 + a_2) \cdots (1 + a_n)} < 1.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.30}\textsuperscript{new}\,\BookCircled{☆}\,\textbf{例 5.1.30}\quad 假设  $a_n > 0$  ( $n = 1, 2, \dots$ ),  $S_n = \sum_{k=1}^n a_k$ , 试问: 级数  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$  与
+
+ $\sum_{k=1}^{\infty} a_k$  的敛散性之间有何关系? 给出证明. (南开大学)
+
+\BookLead{解} 1° 当  $\lambda = 1$  时, \CJKunderwave{两者同时敛散}. 因为
+
+\BookCircled{①} 若  $\sum_{k=1}^{\infty} a_k$  发散, 则由\BookLink{ex:5.1.12}{例 5.1.12} 知  $\sum_{n=1}^{\infty} \frac{a_n}{S_n}$  亦发散;
+\BookCircled{②} 若  $\sum_{k=1}^{\infty} a_k$  收敛, 因为  $0 < \frac{a_n}{S_n} \leq \frac{1}{S_1} a_n$ , 可知  $\sum_{n=1}^{\infty} \frac{a_n}{S_n}$  也收敛.
+
+2° 当  $\lambda > 1$  时, 不论  $\sum_{k=1}^{\infty} a_k$  是否收敛,  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$  \CJKunderwave{恒收敛}。 下面证明.
+
+\BookLead{证法 I}
+\begin{equation}
+0 < \frac{a_n}{S_n^\lambda} = \frac{S_n - S_{n-1}}{S_n^\lambda} = \int_{S_{n-1}}^{S_n} \frac{1}{S_n^\lambda}\,dx \overset{S_{n-1}\leq x\leq S_n}{\leq} \int_{S_{n-1}}^{S_n} \frac{1}{x^\lambda} dx \quad (n = 2, 3, \dots)
+\BookTag{5.1.30}{1}
+\end{equation}
+
+累加起来,  $\forall N > 2, 0 < \sum_{n=2}^N \frac{a_n}{S_n^\lambda} \leq \int_{a_1}^{+\infty} \frac{1}{x^\lambda} dx < +\infty$  ( $\lambda > 1$ ). 说明部分和有界, 故正项级数  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$  收敛.
+
+\BookLead{证法 II} (利用 Lagrange 定理.) 当  $\lambda > 1$  时,
+
+\[
+\frac{1}{1 - \lambda} \left( \frac{1}{S_n^{\lambda-1}} - \frac{1}{S_{n-1}^{\lambda-1}} \right) \overset{\text{Lagrange 定理}}{\underset{\exists\,\xi_n\in(S_{n-1},S_n)}{=}} \frac{1}{\xi_n^\lambda} (S_n - S_{n-1}) \geq \frac{S_n - S_{n-1}}{S_n^\lambda} = \frac{a_n}{S_n^\lambda}.
+\]
+
+因此
+
+\[
+\begin{aligned} 0 < \sum_{n=2}^N \frac{a_n}{S_n^\lambda} &\leq \frac{1}{1 - \lambda} \sum_{n=2}^N \left( \frac{1}{S_n^{\lambda-1}} - \frac{1}{S_{n-1}^{\lambda-1}} \right) \\ &= \frac{1}{1 - \lambda} \left( \frac{1}{S_N^{\lambda-1}} - \frac{1}{S_1^{\lambda-1}} \right) \\ &= \frac{1}{\lambda - 1} \left( \frac{1}{S_1^{\lambda-1}} - \frac{1}{S_N^{\lambda-1}} \right) \leq \frac{1}{\lambda - 1} \cdot \frac{1}{S_1^{\lambda-1}}, \quad(N\geq2). \end{aligned}
+\]
+
+此式说明部分和有界, 故正项级数  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$ 收敛。
+
+3° 当  $0 < \lambda < 1$  时, \CJKunderwave{两者同时敛散}. 这是因为
+
+\BookCircled{①} 若  $\sum_{k=1}^{\infty} a_k$  收敛于  $S$ , 则
+
+\[
+\begin{aligned} 0 < \sum_{n=2}^N \frac{a_n}{S_n^\lambda} &= \sum_{n=2}^N \frac{S_n - S_{n-1}}{S_n^\lambda} = \sum_{n=2}^N \frac{1}{S_n^\lambda} \int_{S_{n-1}}^{S_n} dx \\ &\leq \sum_{n=2}^N \int_{S_{n-1}}^{S_n} \frac{1}{x^\lambda} dx \\ &= \frac{1}{1 - \lambda} \sum_{n=2}^N \int_{S_{n-1}}^{S_n} d(x^{1-\lambda})\\ &\overset{0<\lambda<1}{=}\frac{1}{1-\lambda} (S_N^{1-\lambda} - a_1^{1-\lambda}) \leq \frac{S^{1-\lambda}}{1-\lambda}, \end{aligned}
+\]

@@ -1,0 +1,78 @@
+\SourcePage{258}{240}
+\[
+F'(x) = xf''(x) \begin{cases} > 0, & x > 0, \\ < 0, & x < 0. \end{cases}
+\]
+
+$F(0)=\min_{x\in\mathbf R}F(x)>0$，所以 $x\ne0$ 时
+$\left(\frac{f(x)}{x}\right)'=\frac{F(x)}{x^2}>0$，故 $\frac{f(x)}{x}$ 在两区间上分别严格递增。
+
+\par\medskip\noindent\phantomsection\label{exercise:ex:3.5.3:2}\BookLead{\textsuperscript{new}\,练习 2} 已知  $f(x)$  在  $[a, b]$  上有四阶导数, 且有点  $\beta \in (a, b)$  使得:  $f^{(3)}(\beta) = 0, f^{(4)}(\beta) \neq 0$ . 试证: 存在 $a<x_1<x_2<b$ , 使得
+
+\begin{equation*}
+f(x_1) - f(x_2) = f'(\beta)(x_1 - x_2).
+\BookTag{exercise:ex:3.5.3:2}{1}
+\end{equation*}
+
+(北京大学)
+
+\BookLead{提示} 当  $x_1 \neq x_2$  时, \BookLink{eq:exercise:ex:3.5.3:2:1}{式（1）}等价于:  $f$  在  $\beta$  点的切线斜率
+
+\[
+f'(\beta) = \frac{f(x_1) - f(x_2)}{x_1 - x_2}.
+\]
+
+ $f$ 在 $\beta$ 点的切线：$y=f'(\beta)(x-\beta)+f(\beta)$。 
+
+作辅助函数  $F(x): F(x) = f(x) - f'(\beta)(x - \beta) - f(\beta)$ .
+
+\BookLead{再提示} 显然  $F(x)$  也在  $[a, b]$  上有四阶导数(如\BookLink{fig:3.5.1}{图 3.5.1}):
+
+\[
+F(\beta) = F'(\beta) = 0, F''(\beta) = f''(\beta),
+\]
+
+\[
+F'''(\beta) = f'''(\beta) = 0, F^{(4)}(\beta) = f^{(4)}(\beta) \neq 0.
+\]
+
+利用 Taylor 公式得
+
+\[
+F(x)=\frac12F''(\beta)(x-\beta)^2
++\frac1{4!}F^{(4)}(\beta)(x-\beta)^4+o\bigl((x-\beta)^4\bigr).
+\]
+
+\begin{center}
+\begin{minipage}{.34\linewidth}
+\centering
+\phantomsection\label{fig:3.5.1}
+\includegraphics[width=\linewidth]{figures/redrawn/fig-3.5.1.pdf}\\
+图 3.5.1
+\end{minipage}
+\end{center}
+
+可见
+
+i) 若  $F''(\beta) = f''(\beta) > 0$  (而  $F(\beta) = F'(\beta) = 0$ ), 则  $F(x)$  在  $x = \beta$  处取严格极小值. (利用介值性) 在点  $x = \beta$  的左(右)邻域, 分别存在  $x_1$  (和  $x_2$ ), 使得  $F(x_1) = F(x_2)$ , 即
+
+\[
+f(x_1) - f'(\beta)(x_1 - \beta) - f(\beta) = f(x_2) - f'(\beta)(x_2 - \beta) - f(\beta),
+\]
+
+亦即  $f(x_1) - f(x_2) = f'(\beta)(x_1 - x_2)$ , \BookLink{eq:exercise:ex:3.5.3:2:1}{式（1）}获证.
+
+ii) 若  $F''(\beta) = f''(\beta) < 0$  (而  $F(\beta) = F'(\beta) = 0$ ), 则  $F(x)$  在  $x = \beta$  处取严格极大值, 同理可得\BookLink{eq:exercise:ex:3.5.3:2:1}{式（1）}.
+
+iii) 若  $F''(\beta) = f''(\beta) = 0$  (加之: 上面已有  $F'(\beta)=F'''(\beta)=0$ ), 且  $f^{(4)}(\beta) \neq 0$ , 所以不论  $F^{(4)}(\beta) = f^{(4)}(\beta) > 0$  (或  $< 0$ ), 知  $F(x)$  必在  $x = \beta$  处取极小值(或极大值), 同理可得到\BookLink{eq:exercise:ex:3.5.3:2:1}{式（1）}. (证毕.)
+
+\BookExample*{3.5.4} 证明: 函数  $f(x) = \left( \frac{2}{\pi} - 1 \right) \ln x - \ln 2 + \ln(1 + x)$  在  $(0, 1)$  内只有一个零点. (北京大学)
+
+\BookLead{证} 令
+\[
+f'(x)=\frac{(2/\pi)\bigl[x-(\pi/2-1)\bigr]}{x(1+x)}=0,
+\]
+得 $x=\frac{\pi}{2}-1$。由
+
+\[
+f'(x) \begin{cases} > 0, & \frac{\pi}{2} - 1 < x < 1, \\ = 0, & x = \frac{\pi}{2} - 1, \\ < 0, & 0 < x < \frac{\pi}{2} - 1, \end{cases}
+\]

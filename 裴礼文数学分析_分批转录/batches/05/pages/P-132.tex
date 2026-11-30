@@ -1,0 +1,59 @@
+\SourceBoundary{132}{114}京大学，浙江大学）
+
+\BookLead{提示} （不存在。）否则：$f$ 一对一 $\Rightarrow$ $f$ 严格单调 $\Rightarrow$ $f(f(x))$ 严 $\nearrow$，矛盾。
+
+\BookLead{再提示} $1^\circ$ 假设有 $f(f(x))=\mathrm e^{-x}\Rightarrow f(x)$ 应一对一（因 $\mathrm e^{-x}$ 是一对一的）。
+
+$2^\circ$ 既然 $f$ 一对一，因 $f$ 连续（有介值性），重复 \BookLink{ex:2.1.5}{例 2.1.5} 中的证明，知 $f$ 应严格单调（不然：在 $f$ 的图像上必存在上、下来回跳动的三点，利用介值性必有等值点，矛盾）。
+
+$3^\circ$ 既然 $f$ 应严格单调，则 $f(f(x))$ 严 $\nearrow$，与 $f(f(x))=\mathrm e^{-x}$ 矛盾（因为：若 $f$ 严 $\nearrow$，则 $x_1<x_2$ 时，有 $f(x_1)<f(x_2)$，从而 $f(f(x_1))<f(f(x_2))$，即 $f(f(x))$ 严 $\nearrow$；类似地：若 $f$ 严 $\searrow$，同样有 $f(f(x))$ 严 $\nearrow$）。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.18}\textsuperscript{new}\,*\enspace\textbf{例 2.1.18}\quad 设 $f\colon[0,1]\to\mathbf R$ 严格递增，且 $f([0,1])$ 是闭集，证明：$f$ 在 $[0,1]$ 上连续。（中国科学技术大学）
+
+\BookLead{提示} 证明 $f$ 在 $(0,1]$ 上处处左连续（类似可证 $[0,1)$ 上处处右连续）。
+
+\BookLead{证} $1^\circ$ $\forall x_0\in(0,1]$，$\forall\{x_n\}\subset[0,1]$，$x_n\xrightarrow{\text{递增}}x_0$，下面要证：$\lim_{n\to\infty}f(x_n)=f(x_0)$。因为 $f\nearrow$，知 $\{f(x_n)\}\nearrow$，且有上界 $f(x_0)$，由单调有界原理，$\lim_{n\to\infty}f(x_n)$ 存在，记作
+\begin{equation*}
+\lim_{n\to\infty}f(x_n)=A,
+\BookTag{2.1.18}{1}
+\end{equation*}
+且
+\begin{equation*}
+f(x_n)\leq A\leq f(x_0).
+\BookTag{2.1.18}{2}
+\end{equation*}
+$2^\circ$ 已知 $f([0,1])$ 是闭集（意指：含它的所有极限点）。\BookLink{eq:2.1.18:1}{式（1）}表明：$A$ 是序列 $\{f(x_n)\}\subset f([0,1])$ 的极限，由 $f([0,1])$ 是闭集知 $A\in f([0,1])$，即 $\exists a\in[0,1]$ 使得
+\begin{equation*}
+f(a)=A.
+\BookTag{2.1.18}{3}
+\end{equation*}
+由 \BookLink{eq:2.1.18:2}{式（2）} 知 $x_n\leq a\leq x_0$（$\forall n\in\mathbf N$），即 $0\leq x_0-a\leq x_0-x_n\to0$（$n\to\infty$），可得
+\begin{equation*}
+a=x_0.
+\BookTag{2.1.18}{4}
+\end{equation*}
+因此
+\begin{equation*}
+\lim_{n\to\infty}f(x_n)\overset{\text{\BookLink{eq:2.1.18:1}{(1)}}}=A
+\overset{\text{\BookLink{eq:2.1.18:3}{(3)}}}=f(a)
+\overset{\text{\BookLink{eq:2.1.18:4}{(4)}}}=f(x_0).
+\BookTag{2.1.18}{5}
+\end{equation*}
+根据 $x_0\in(0,1]$ 和 $\{x_n\}\subset[0,1]$ 的任意性，\BookLink{eq:2.1.18:5}{式（5）}表明：$f(x)$ 在 $(0,1]$ 上处处左连续（类似可证 $[0,1)$ 上处处右连续）。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.19}\textsuperscript{new}\,\textbf{例 2.1.19}\quad 设 $y=f(x)$ 是从区间 $[0,1]$ 映射到 $[0,1]$ 的函数，其图像
+\[
+E=\{(x,y)\mid y=f(x),\ x\in[0,1]\}
+\]
+是单位正方形 $[0,1]\times[0,1]$ 上的闭集，求证：$f$ 是连续函数。（中国科学技术大学）
+
+（尚无“二元函数”知识者，此题暂缓。）
+
+\BookLead{提示} 跟\BookLink{ex:2.1.18}{上题}比较，无单调条件；但多了有界条件，因而可用\BookLink{thm:1.8:4}{致密性定理}。
+
+\BookLead{证} （反证法）假设 $f$ 在某点 $x_0\in[0,1]$ 不连续，意味着 $\exists\varepsilon_0>0$，$\forall n\in\mathbf N$，$\delta_n=\frac{1}{n}>0$，$\exists x_n\in[0,1]$，虽然 $|x_n-x_0|<\delta_n=\frac1n$（即 $\exists\{x_n\}\to x_0$），但
+\begin{equation*}
+|f(x_n)-f(x_0)|\geq\varepsilon_0\quad(n=1,2,\dots).
+\BookTag{2.1.19}{1}
+\end{equation*}
+另一方面，根据\BookLink{thm:1.8:4}{致密性定理}，有界无穷序列 $\{f(x_n)\}_{n=1}^{\infty}\subset[0,1]$ 必有收敛子列。

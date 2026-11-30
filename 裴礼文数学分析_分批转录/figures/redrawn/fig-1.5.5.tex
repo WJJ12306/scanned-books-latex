@@ -1,0 +1,27 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=11mm,y=10mm]
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{.27*(#1-1.4)+.17*(#1-1.4)^2}}
+\pgfmathsetmacro{\xn}{4}
+\pgfmathsetmacro{\yn}{fx(\xn)}
+\pgfmathsetmacro{\slope}{.27+.34*(\xn-1.4)}
+\pgfmathsetmacro{\nextx}{\xn-\yn/\slope}
+\pgfmathsetmacro{\nexty}{fx(\nextx)}
+\draw[axis] (-.25,0) -- (4.68,0) node[right] {$x$};
+\draw[axis] (0,-.40) -- (0,2.65) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=.65:4.42,samples=72] plot (\x,{fx(\x)});
+\draw[guide] (\xn,0) -- (\xn,\yn) (\nextx,0) -- (\nextx,\nexty);
+\draw[edge line] (\nextx,0) -- (\xn,\yn);
+\draw[edge line] ({\nextx-\nexty/(.27+.34*(\nextx-1.4))},0) -- (\nextx,\nexty);
+\draw[edge line] (\nextx,0) ++(8bp,0) arc[start angle=0,end angle=46.33,radius=8bp];
+\node[above right] at (\nextx+.20,.055) {$\alpha$};
+\node[above left] at (1.4,0) {$c$};
+\node[below] at (\nextx,0) {$x_{n+1}$};
+\node[below] at (\xn,0) {$x_n$};
+\node[right] at (\xn,\yn) {$(x_n,f(x_n))$};
+\node[left] at (4.2,2.1) {$y=f(x)$};
+\fpoint{\xn,\yn}
+\end{tikzpicture}
+\end{document}

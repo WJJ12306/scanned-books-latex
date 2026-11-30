@@ -1,0 +1,80 @@
+\SourceBoundary{730}{712}
+$\dfrac{2\pi}{n}$，在 $x$ 走过此区间时，$u=nx$ 恰使 $\sin u$ 走完一个周期；$\xi_{ij}$ 和 $\eta_{ij}$ 分别是该小区间的两点。因此
+\[
+|f(\xi_{ij})-f(\eta_{ij})|\leq\omega'_{ij}. \BookTag{exercise:7.1.35}{8}
+\]
+（$\omega'_{ij}$ 表示 $f$ 在 $[x_{ij},x_{i,j+1}]$ 上的振幅。）因 $f$ 在 $[0,A_k]$ 上连续、可积，$\lim_{n\to\infty}\sum_{i=0}^{k-1}\sum_{j=0}^{n-1}\omega'_{ij}\dfrac{2\pi}{n}=0$，所以 $\forall\varepsilon>0,\ \exists N>0$，当 $n>N$ 时，有
+\[
+\frac{1}{\pi}\sum_{i=0}^{k-1}\sum_{j=0}^{n-1}\omega'_{ij}\frac{2\pi}{n}<\frac{\varepsilon}{2}. \BookTag{exercise:7.1.35}{9}
+\]
+故
+\[
+\begin{aligned}
+\left|\int_0^{A_k} f(x)\sin nx\,dx\right|
+&\overset{\text{式\BookLink{eq:exercise:7.1.35:7}{(7)}}}{\leq}
+\frac{1}{\pi}\sum_{i=0}^{k-1}\sum_{j=0}^{n-1}|f(\xi_{ij})-f(\eta_{ij})|\frac{2\pi}{n}\\
+&\overset{\text{式\BookLink{eq:exercise:7.1.35:8}{(8)}}}{\leq}
+\frac{1}{\pi}\sum_{i=0}^{k-1}\sum_{j=0}^{n-1}\omega'_{ij}\frac{2\pi}{n}
+\overset{\text{式\BookLink{eq:exercise:7.1.35:9}{(9)}}}{<}\frac{\varepsilon}{2}.
+\end{aligned}
+\BookTag{exercise:7.1.35}{10}
+\]
+（或记 $F_{ij}=f(c_{ij})$。由 $f$ 的单调性及 $\xi_{ij}\le c_{ij}\le\eta_{ij}$，$F_{ij}$ 介于两个取样值之间，故
+\[
+\begin{aligned}
+\left|\int_0^{A_k} f(x)\sin nx\,dx\right|
+&\leq \frac{1}{\pi}\sum_{i=0}^{k-1}\sum_{j=0}^{n-1}|f(\xi_{ij})-f(\eta_{ij})|\frac{2\pi}{n}\\
+&\leq \frac{1}{\pi}\sum_{i=0}^{k-1}\sum_{j=0}^{n-1}
+\bigl(|f(\xi_{ij})-F_{ij}|+|F_{ij}-f(\eta_{ij})|\bigr)\frac{2\pi}{n}
+<\frac{\varepsilon}{2}.
+\end{aligned}
+\]
+）
+总之，取正整数 $k$ 充分大，使得 $A_k=2k\pi>\Delta$，利用式\BookLink{eq:exercise:7.1.35:2}{(2)}得
+\[
+0\leq\left|\int_{A_k}^{+\infty} f(x)\sin nx\,dx\right|\leq\frac{\varepsilon}{2}\quad(\forall n\in\mathbb N). \BookTag{exercise:7.1.35}{11}
+\]
+于是
+\[
+\begin{aligned}
+\left|\int_0^{+\infty} f(x)\sin nx\,dx\right|
+&\leq\left|\int_0^{A_k} f(x)\sin nx\,dx\right|
++\left|\int_{A_k}^{+\infty} f(x)\sin nx\,dx\right|\\
+&\overset{\text{式\BookLink{eq:exercise:7.1.35:10}{(10)}、\BookLink{eq:exercise:7.1.35:11}{(11)}}}{<}
+\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\end{aligned}
+\]
+（这表明上题式\BookLink{eq:exercise:7.1.34:3}{(3)}已被直接证得。）
+
+\section{重积分}\label{sec:7.2}
+
+本节将讨论二重积分、三重积分、反常的二、三重积分及 $n$ 重积分中的有关问题。
+
+\BookHeading{\BookPrintMark{☆}\,一、二重积分}
+
+\BookLead{导读} 二重积分不仅是考研和赛题中“常客”，而且是计算三重积分、曲面积分的重要基础，本书各类读者务必多加注意。不过与以后各节相比，本节内容相对较易。
+
+下面我们来讨论二重积分定义的应用、可积性的证明，以及二重积分的计算。
+
+\BookHeading{a. 二重积分定义的应用}
+
+\BookLead{要点} 二重积分跟（一重）定积分一样，被定义为积分和的极限。因此利用定义，可将某些极限转化为二重积分。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.2.1}\ensuremath{\ast}\,\textbf{例 7.2.1}\quad
+设 $f(x,y)$ 于闭区域 $0\leq x\leq 1,\,0\leq y\leq 1$ 上（正常）可积，试证明：
+\[
+\lim_{n\to\infty}\prod_{\mu=1}^n\prod_{\nu=1}^n\left[1+\frac{1}{n^2}f\left(\frac{\mu}{n},\frac{\nu}{n}\right)\right]
+=e^{\int_0^1\int_0^1 f(x,y)\,dx\,dy}. \BookTag{ex:7.2.1}{1}
+\]
+（南京大学）
+
+\BookLead{分析} 因为
+\[
+\begin{aligned}
+\text{式\BookLink{eq:ex:7.2.1:1}{(1)}右端}
+&=e^{\lim_{n\to\infty}\sum_{\mu=1}^n\sum_{\nu=1}^n\frac1{n^2}f(\frac{\mu}{n},\frac{\nu}{n})},\\
+\text{式\BookLink{eq:ex:7.2.1:1}{(1)}左端}
+&=e^{\lim_{n\to\infty}\sum_{\mu=1}^n\sum_{\nu=1}^n\ln[1+\frac1{n^2}f(\frac{\mu}{n},\frac{\nu}{n})]},
+\end{aligned}
+\]
+

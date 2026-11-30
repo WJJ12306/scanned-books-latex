@@ -1,0 +1,70 @@
+\SourcePage{086}{68}
+\begin{equation*}
+0 < f'(x_n) = \frac{f(x_n)}{x_n - x_{n+1}} = \frac{f(x_n) - f(c)}{x_n - x_{n+1}} = \frac{f'(\xi_n)(x_n - c)}{x_n - x_{n+1}}
+\BookTag{1.5.16}{2}
+\end{equation*}
+
+ $(\xi_n$  在  $x_n$  与  $c$  之间). 此式表明:若能证明
+
+\begin{equation*}
+x_n > c \ (n = 2, 3, \cdots),
+\BookTag{1.5.16}{3}
+\end{equation*}
+
+则必有  $x_n > x_{n+1} \ (n = 2, 3, \cdots)$ ,从而  $x_n\searrow$  有下界,故有极限,记为  $A$ . 由\BookLink{eq:1.5.16:1}{式（1）}取极限,可知  $f(A) = 0$ ,  $A = c$ . 下面来证不等式\BookLink{eq:1.5.16:3}{（3）}. 事实上,利用微分中值定理,有
+
+\begin{equation*}
+\begin{aligned} x_{n+1} - c &\overset{\text{\BookLink{eq:1.5.16:1}{式（1）}}}{=} x_n - c - \frac{f(x_n) - f(c)}{f'(x_n)} = (x_n - c) \left[ 1 - \frac{f'(\eta_n)}{f'(x_n)} \right] \\ &= (x_n - c) \frac{f'(x_n) - f'(\eta_n)}{f'(x_n)} = (x_n - c) \cdot \frac{f''(\zeta_n)(x_n - \eta_n)}{f'(x_n)}, \end{aligned}
+\BookTag{1.5.16}{4}
+\end{equation*}
+
+其中  $\eta_n$  在  $x_n$  与  $c$  之间,  $\zeta_n$  在  $x_n$  与  $\eta_n$  之间. 因  $f', f'' > 0$ ,故可推知  $x_{n+1} > c$ (不论  $x_n > c$  或  $x_n < c$ ). 因此,若  $x_1 > c$ ,则一切  $x_n > c$ ;若  $x_1 < c$ ,则  $x_2, x_3, \cdots > c$ .
+
+由题设有 $x_2\leq b$。当 $c<x_n\leq b$ 时，由上述估计得 $c<x_{n+1}<x_n\leq b$，因此归纳的每一步都在 $[a,b]$ 内。
+
+最后若  $x_1 = c$ ,显然一切  $x_n = c$ ,亦有  $\lim_n x_n = c$ .
+
+\BookLead{注} 本例的几何意义是用切线法逼近求根. 因为  $f'(x_n) = \tan \alpha$ ,其中  $\alpha$  是曲线  $y = f(x)$  在  $(x_n, f(x_n))$  处的切线与  $x$  轴的夹角. 如\BookLink{fig:1.5.5}{图 1.5.5}，可知
+
+\[
+f(x_n) = (x_n - x_{n+1}) \cdot \tan \alpha = (x_n - x_{n+1})f'(x_n),
+\]
+
+这就是\BookLink{eq:1.5.16:1}{式（1）}.
+
+利用此式进行迭代可求  $f(x) = 0$  的根的近似值.
+
+\begin{center}
+\phantomsection\label{fig:1.5.5}
+\includegraphics[width=.34\textwidth]{figures/redrawn/fig-1.5.5.pdf}\par
+图 1.5.5
+\end{center}
+
+\BookHeading{\textmd{\BookCircled{※}}\,五、不动点方法的推广}
+
+设  $z = f(x, y)$  为二元函数,我们约定,将  $z = f(x, x)$  的不动点称为  $f$  的不动点(或二元不动点).
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.5.17}\BookCircled{※}\,\textbf{例 1.5.17}\quad 已知  $z = f(x, y)$  为  $x > 0, y > 0$  上定义的正连续函数,  $z$  分别对  $x$  和  $y$  单调递增,假若:(1) 存在点  $b$  是  $f(x, x)$  的不动点;(2) 当且仅当  $x > b$  时有  $x > f(x, x)$ . 令  $a_1 = f(a, a), a_2 = f(a_1, a) \ (a > 0)$ ,
+
+\begin{equation*}
+a_n = f(a_{n-1}, a_{n-2}) \ (n = 3, 4, \cdots),
+\BookTag{1.5.17}{1}
+\end{equation*}
+
+试证  $\{a_n\}$  单调有界、有极限,且其极限  $A$  是  $f$  的不动点.
+
+\BookLead{证} 只需证明  $\{a_n\}$  收敛. 因为这样就可在\BookLink{eq:1.5.17:1}{式（1）}中取极限,知  $A$  是  $f$  的不动点. 下面分两种情况进行讨论:
+
+$1^\circ$ 若  $a \leq a_1$ . 由  $f$  对  $x$  和  $y$  的单增性知  $a_2 = f(a_1, a) \geq f(a, a) = a_1$ , 进而  $a_3 = f(a_2,a_1)\geq f(a_1,a_1)\geq f(a_1,a) = a_2$ . 类似:若已推得  $a_{n-1} \geq a_{n-2}, a_n \geq a_{n-1}$ ,则
+
+\[
+a_{n+1} = f(a_n, a_{n-1}) \geq f(a_{n-1}, a_{n-2}) = a_n \ (n = 3, 4, \cdots),
+\]
+
+如此得  $\{a_n\} \nearrow$  (单调递增).
+
+又因  $a_1 = f(a, a) \geq a$ ,按已知条件,这时只能  $a \leq b$ (否则  $a > b$ ,按已知条件(2),应有  $a > f(a, a) = a_1$ ,产生矛盾),进而  $a_1 = f(a, a) \leq f(b, b) = b, a_2 = f(a_1, a) \leq f(b, a) \leq f(b, b) = b, \cdots$ ,用数学归纳法可得一切  $a_n \leq b$ . 总之  $\{a_n\}$  单调递增有上界. 故  $\{a_n\}$  收敛.
+
+$2^\circ$ 若  $a_1<a$，类似可证  $\{a_n\} \searrow$  有下界  $b$ ,  $\{a_n\}$  收敛.
+
+\BookLead{注} 按  $b$  的条件可知  $b$  是  $f$  的最大不动点,  $x > b$  时不可能再有不动点. 情况 2°时极限  $A \geq b$  是不动点,表明此时  $A = b$ .

@@ -1,0 +1,61 @@
+\SourcePage{185}{167}
+此问题可以推广到一般情况。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.5}*\,\textbf{例 3.2.5}\quad 设  $f(x)$  在  $[a, b]$  上有  $n$  阶连续导数, 且  $f(x) = 0$  在  $[a, b]$  上至少有  $n + 1$  个不同实根,
+
+\[
+P_n(x) = x^n + c_{n-1}x^{n-1} + c_{n-2}x^{n-2} + \cdots + c_1x + c_0
+\]
+
+是仅有实根的实系数多项式. 引入记号  $D^n = \frac{d^n}{dx^n}$ . 试证:
+
+\[
+P_n(D)f(x) \equiv (D^n + c_{n-1}D^{n-1} + c_{n-2}D^{n-2} + \cdots + c_1D + c_0)f(x)
+\]
+
+在  $[a, b]$  上至少有一个零点.
+
+\BookLead{分析} 设多项式  $P_n(x) = 0$  的 $n$ 个实根（按重数计）为  $\alpha_1, \alpha_2, \cdots, \alpha_n$ , 则由代数知识,  $P_n(x)$  可分解为
+
+\[
+P_n(x) = (x - \alpha_1)(x - \alpha_2) \cdots (x - \alpha_n).
+\]
+
+将  $(D - \alpha_1)(D - \alpha_2) \cdots (D - \alpha_n)$  展开即知
+
+\[
+P_n(D)f(x) = (D - \alpha_1)(D - \alpha_2) \cdots (D - \alpha_n)f(x).
+\]
+
+利用\BookLink{ex:3.2.4}{上例}的结果可知:在  $f(x) = 0$  的两个不同实根之间必有
+
+\[
+(D - \alpha_n)f(x) = f'(x) - \alpha_n f(x) = 0
+\]
+
+的一个实根. 但已知  $f(x) = 0$  有  $n + 1$  个不同实根, 故  $(D - \alpha_n)f(x) = 0$  至少有  $n$  个不同实根. 进而依次可知  $(D - \alpha_{n-1})(D - \alpha_n)f(x) = 0$  至少有  $n - 1$  个不同实根,  $\cdots$ ,  $P_n(D)f(x) = (D - \alpha_1)(D - \alpha_2) \cdots (D - \alpha_n)f(x) = 0$  至少有 1 个实根.
+
+试用数学归纳法写出简洁的证明.
+
+\BookHeading{b. 证明中值公式}
+
+\BookLead{要点} 构造不同的辅助函数, 应用 Rolle 定理, 可以导出不同的中值公式.
+
+\BookExample{3.2.6} 设  $f(x), g(x), h(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导, 试证存在  $\xi \in (a, b)$ , 使得
+
+\begin{equation*}
+\begin{vmatrix} f(a) & g(a) & h(a) \\ f(b) & g(b) & h(b) \\ f'(\xi) & g'(\xi) & h'(\xi) \end{vmatrix} = 0.
+\BookTag{ex:3.2.6}{1}
+\end{equation*}
+
+\BookLead{证} 记
+
+\[
+F(x) = \begin{vmatrix} f(a) & g(a) & h(a) \\ f(b) & g(b) & h(b) \\ f(x) & g(x) & h(x) \end{vmatrix},
+\]
+
+则  $F(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导,  $F(a) = F(b) = 0$ . 应用 Rolle 定理可知,  $\exists \xi \in (a, b)$ , 使得  $F'(\xi) = 0$ . 根据行列式性质,  $F'(\xi) = 0$ , 即是\BookLink{eq:ex:3.2.6:1}{式（1）}.
+
+\BookLead{注} 由本例可以推出 Cauchy 中值定理(只要令  $h(x) \equiv 1$ )和 Lagrange 定理(令  $h(x) \equiv 1, g(x) \equiv x$ ).
+
+\BookExample{3.2.7} 设  $f(x), g(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导,  $\forall x \in (a, b)$ ,  $g'(x) \neq 0$ , 试证:  $\exists \xi \in (a, b)$ , 使得  $\frac{f'(\xi)}{g'(\xi)} = \frac{f(\xi) - f(a)}{g(b) - g(\xi)}$ .

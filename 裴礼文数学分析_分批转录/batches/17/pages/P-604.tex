@@ -1,0 +1,75 @@
+\SourcePage{604}{586}
+\[
+x^2\frac{\partial^2z}{\partial x^2}-(x^2+y^2)\frac{\partial^2z}{\partial x\partial y}
++y^2\frac{\partial^2z}{\partial y^2}=0.
+\]
+（假设出现的二阶偏导数都连续。）（上海交通大学）
+
+\BookLead{提示} 可用\BookLink{ex:6.2.10}{例 6.2.10}中的方法。
+
+\BookLead{解}
+\[
+\frac{\partial}{\partial x}=\frac{\partial}{\partial u}-\frac1{x^2}\frac{\partial}{\partial v},
+\qquad
+\frac{\partial}{\partial y}=\frac{\partial}{\partial u}-\frac1{y^2}\frac{\partial}{\partial v}
+\]
+（其中 $z$ 被省略，成为算子），进而
+\[
+\begin{aligned}
+\frac{\partial^2}{\partial x^2}
+&=\frac{\partial^2}{\partial u^2}-\frac1{x^2}\frac{\partial^2}{\partial u\partial v}
++\frac2{x^3}\frac{\partial}{\partial v}
+-\frac1{x^2}\left(\frac{\partial^2}{\partial u\partial v}-\frac1{x^2}\frac{\partial^2}{\partial v^2}\right)\\
+&=\frac{\partial^2}{\partial u^2}-\frac2{x^2}\frac{\partial^2}{\partial u\partial v}
++\frac1{x^4}\frac{\partial^2}{\partial v^2}+\frac2{x^3}\frac{\partial}{\partial v},\\
+\frac{\partial^2}{\partial x\partial y}
+&=\frac{\partial^2}{\partial u^2}-\left(\frac1{x^2}+\frac1{y^2}\right)\frac{\partial^2}{\partial u\partial v}
++\frac1{x^2y^2}\frac{\partial^2}{\partial v^2},\\
+\frac{\partial^2}{\partial y^2}
+&=\frac{\partial^2}{\partial u^2}-\frac2{y^2}\frac{\partial^2}{\partial u\partial v}
++\frac1{y^4}\frac{\partial^2}{\partial v^2}+\frac2{y^3}\frac{\partial}{\partial v}.
+\end{aligned}
+\]
+因此
+\[
+\begin{aligned}
+&x^2\frac{\partial^2}{\partial x^2}-(x^2+y^2)\frac{\partial^2}{\partial x\partial y}
++y^2\frac{\partial^2}{\partial y^2}\\
+&=x^2\left(\frac{\partial^2}{\partial u^2}-\frac2{x^2}\frac{\partial^2}{\partial u\partial v}
++\frac1{x^4}\frac{\partial^2}{\partial v^2}+\frac2{x^3}\frac{\partial}{\partial v}\right)\\
+&\quad-(x^2+y^2)\left[\frac{\partial^2}{\partial u^2}-\left(\frac1{x^2}+\frac1{y^2}\right)
+\frac{\partial^2}{\partial u\partial v}+\frac1{x^2y^2}\frac{\partial^2}{\partial v^2}\right]\\
+&\quad+y^2\left(\frac{\partial^2}{\partial u^2}-\frac2{y^2}\frac{\partial^2}{\partial u\partial v}
++\frac1{y^4}\frac{\partial^2}{\partial v^2}+\frac2{y^3}\frac{\partial}{\partial v}\right)\\
+&=\left[\frac{(x^2+y^2)^2}{x^2y^2}-4\right]\frac{\partial^2}{\partial u\partial v}
++2\left(\frac1x+\frac1y\right)\frac{\partial}{\partial v}\\
+&=\left[\left(\frac{(x+y)^2-2xy}{xy}\right)^2-4\right]\frac{\partial^2}{\partial u\partial v}
++2v\frac{\partial}{\partial v}\\
+&=[(uv-2)^2-4]\frac{\partial^2}{\partial u\partial v}+2v\frac{\partial}{\partial v}
+=uv(uv-4)\frac{\partial^2}{\partial u\partial v}+2v\frac{\partial}{\partial v}.
+\end{aligned}
+\]
+故最后结果是 $uv(uv-4)\,\partial^2z/(\partial u\partial v)+2v\,\partial z/\partial v=0$。
+
+\BookExercise{6.2.15} 通过 $u=x-2\sqrt y$、$v=x+2\sqrt y$，变换方程
+\[
+\frac{\partial^2z}{\partial x^2}-y\frac{\partial^2z}{\partial y^2}
+=\frac12\frac{\partial z}{\partial y}\quad(y>0),
+\]
+假设所出现的偏导数都连续。（复旦大学）
+\[
+\left\langle\frac{\partial^2z}{\partial u\partial v}=0\right\rangle
+\]
+
+\BookLead{提示} 可用\BookLink{ex:6.2.10}{例 6.2.10}中的方法。
+
+\BookLead{注} 作为验证，用逆变换 $x=(u+v)/2$、$y=(v-u)^2/16$ 很快可将方程 $\partial^2z/(\partial u\partial v)=0$ 变回原方程。
+
+\BookExercise[\BookPrintMark{☆} ]{6.2.16} 设 $z=f(x,y)$ 是二次连续可微函数，又有关系式 $u=x+ay$、$v=x-ay$（$a$ 是不为零的常数）。证明：
+\[
+a^2\frac{\partial^2z}{\partial x^2}-\frac{\partial^2z}{\partial y^2}
+=4a^2\frac{\partial^2z}{\partial u\partial v}.
+\]
+（北京大学）
+
+\BookLead{提示} 可用逆变换 $x=(u+v)/2$、$y=(u-v)/(2a)$，将欲证的等式右端变换成左端；也可用%

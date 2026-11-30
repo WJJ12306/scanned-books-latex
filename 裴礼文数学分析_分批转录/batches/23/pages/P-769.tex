@@ -1,0 +1,53 @@
+\SourcePage{769}{751}
+所以原积分与积分  $\iint_{0 \leq y \leq 1} \frac{dx dy}{(1 + x^2 + y^2)^p}$  同时敛散. 而后者当  $p \leq 0$  时明显发散. 下面只需讨论  $p > 0$  的情况. 因  $0 \leq y \leq 1$  时,
+
+\[
+0 \leq \frac{1}{(2 + x^2)^p} \leq \frac{1}{(1 + x^2 + y^2)^p} \leq \frac{1}{(1 + x^2)^p},
+\]
+
+在  $[-A, A; 0, 1]$  上取积分, 并令  $A \rightarrow + \infty$ , 可知
+
+\[
+\int_{-\infty}^{+\infty} \frac{dx}{(2 + x^2)^p} \leq \iint_{0 \leq y \leq 1} \frac{dx dy}{(1 + x^2 + y^2)^p} \leq \int_{-\infty}^{+\infty} \frac{dx}{(1 + x^2)^p}.
+\]
+
+此式对于极限为有限数或  $+ \infty$  都是对的. 由此可知,  $p > \frac{1}{2}$  时积分收敛. 从左边看, 知  $p \leq \frac{1}{2}$  时积分发散. 总之, 原积分当且仅当  $p > \frac{1}{2}$  时收敛.
+
+\BookHeading{b. 对非负被积函数可用特殊方式切割取极限}
+
+\BookExample{7.2.28} 讨论积分  $I = \int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} \frac{dx dy}{(1 + |x|^p)(1 + |y|^q)}$  的敛散性.
+
+\BookLead{解} 因被积函数非负, 不妨用矩形方式割取, 然后取极限, 知
+
+\[
+\begin{aligned} & \int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} \frac{dx dy}{(1 + |x|^p)(1 + |y|^q)} \\ &= \int_{-\infty}^{+\infty} \frac{dx}{(1 + |x|^p)} \int_{-\infty}^{+\infty} \frac{dy}{(1 + |y|^q)} = 4 \int_0^{+\infty} \frac{dx}{1 + x^p} \cdot \int_0^{+\infty} \frac{dy}{1 + y^q}, \end{aligned}
+\]
+
+故当  $p, q > 1$  时收敛, 否则发散.
+
+\BookExample{7.2.29} 设  $D = \{(x, y) \mid |y| \leq x^2, x^2 + y^2 \leq 1\}$ , 证明积分  $I = \iint_D \frac{dx dy}{x^2 + y^2}$  收敛.
+
+\BookLead{证} 记  $D$  在第一象限的部分为  $D_1$ , 于是由对称性有  $I = 4 \iint_{D_1} \frac{dx dy}{x^2 + y^2}$ .
+
+ $y = x^2$  与  $x^2 + y^2 = 1$  的交点  $A$  (如\BookLink{fig:7.2.35}{图 7.2.35}) 的横坐标为  $x_0 = \sqrt{\frac{-1 + \sqrt{5}}{2}}$ . 记  $D'_1 = D_1 \cap \{x \leq x_0\}$ ,  $D''_1 = D_1 \cap \{x \geq x_0\}$ , 则敛散性取决于  $D'_1$  上的积分
+
+\[
+I'=\iint_{D'_1} \frac{dx dy}{x^2 + y^2}.
+\]
+因被积函数非负, 不妨以  $x = x_1$  的直线进行切割, 这时
+
+\[
+\begin{aligned}
+I' &= \lim_{x_1 \rightarrow 0^+} \int_{x_1}^{x_0} dx \int_0^{x^2} \frac{dy}{x^2 + y^2} \\
+&=\lim_{x_1\to0^+}\int_{x_1}^{x_0}\left( \frac{1}{x} \arctan \frac{y}{x} \Big|_0^{x^2} \right)dx
+\end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.35}
+\includegraphics[width=.39\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.2.35.pdf}\\
+{\small 图 7.2.35}
+\end{minipage}
+\end{center}

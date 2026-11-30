@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-11mm,-10mm)},y={(19mm,0mm)},z={(0mm,30mm)}]
+\coordinate (P) at (1.48,1.53,0);
+\coordinate (M) at (0,0,1);
+\draw[axis] (0,0,0)--(1.98,0,0) node[left] {$x$};
+\draw[axis] (0,0,0)--(0,2.27,0) node[right] {$y$};
+\draw[axis] (0,0,0)--(0,0,1.28) node[left] {$z$};
+\draw[guide] (0,1.53,0)--(P)--(1.48,0,0) (M)--(P);
+\draw[curve,->] (M)--($(M)!.48!(P)$);
+\fpoint{M}\fpoint{P}
+\node[left] at (M) {$1$};
+\node[below] at (P) {$(x,y)$};
+\node[above left] at (0,0,0) {$O$};
+\end{tikzpicture}
+\end{document}

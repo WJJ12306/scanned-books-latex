@@ -1,0 +1,61 @@
+\SourcePage{599}{581}
+\[
+\begin{aligned}
+|f(\mathbf x)-f(\mathbf0)|
+&\leq |f(x_1,x_2,\dots,x_n)-f(0,x_2,\dots,x_n)|\\
+&\quad+|f(0,x_2,\dots,x_n)-f(0,0,x_3,\dots,x_n)|+\cdots\\
+&\quad+|f(0,0,\dots,0,x_n)-f(\mathbf0)|\\
+&=\sum_{k=1}^n|f_{x_k}'(\boldsymbol\xi_{(k)})x_k|,
+\end{aligned}\BookTag{6.2.18-exercise}{2}
+\]
+其中 $\boldsymbol\xi_{(k)}=(\underbrace{0,\dots,0}_{k-1\text{ 个}},\xi_k,x_{k+1},\dots,x_n)$，$\xi_k$ 介于 $0$ 与 $x_k$ 之间；当 $x_k=0$ 时，对应项为零。
+
+\BookLead{再提示} 要证 $f$ 在 $\mathbf0$ 处可微，即要证
+\[
+\lim_{\mathbf x\to\mathbf0}\frac{\Delta f(\mathbf0)-\sum_{k=1}^n f_{x_k}'(\mathbf0)\Delta x_k}{|\mathbf x-\mathbf0|}=0
+\quad\left(|\mathbf x|=\sqrt{x_1^2+\cdots+x_n^2}\right).
+\]
+事实上，由式\BookLink{eq:6.2.18-exercise:1}{（1）}、\BookLink{eq:6.2.18-exercise:2}{（2）}，
+\[
+\begin{aligned}
+\left|\frac{f(\mathbf x)-f(\mathbf0)-\sum_{k=1}^n f_{x_k}'(\mathbf0)x_k}{|\mathbf x|}\right|
+&=\frac{|f(\mathbf x)-f(\mathbf0)|}{|\mathbf x|}
+\leq\frac{\sum_{k=1}^n|f_{x_k}'(\boldsymbol\xi_{(k)})x_k|}{|\mathbf x|}\\
+&\leq\sum_{k=1}^n |f_{x_k}'(\boldsymbol\xi_{(k)})|\longrightarrow0,
+\end{aligned}
+\]
+因为 $\mathbf x\to\mathbf0$ 时各 $\boldsymbol\xi_{(k)}\to\mathbf0$。
+
+\BookExample*{6.2.19} 设 1）$x=\varphi(s,t)$ 及 $y=\psi(s,t)$ 在区域 $D$ 内可微，且 $(s,t)\in D$ 时，$(x,y)=(\varphi(s,t),\psi(s,t))\in E$（区域）；
+
+2）函数 $z=f(x,y)$ 在区域 $E$ 内可微。
+
+试证 $z=f(\varphi(s,t),\psi(s,t))$ 在 $D$ 内可微，且 $dz=f_x'\,dx+f_y'\,dy$。
+
+\BookLead{证} 记 $\mathbf P=(s,t)$ 为 $D$ 内任意一点，$\mathbf Q=(x,y)=(\varphi(s,t),\psi(s,t))$。由已知条件有
+\[
+\Delta z=f_x'(\mathbf Q)\Delta x+f_y'(\mathbf Q)\Delta y+\varepsilon\rho,\BookTag{6.2.19}{1}
+\]
+其中 $\rho=\sqrt{\Delta x^2+\Delta y^2}$，当 $\rho\to0$ 时 $\varepsilon\to0$。
+\[
+\Delta x=\varphi_s'(\mathbf P)\Delta s+\varphi_t'(\mathbf P)\Delta t+\varepsilon_1\rho_1,\BookTag{6.2.19}{2}
+\]
+其中 $\rho_1=\sqrt{\Delta s^2+\Delta t^2}$，当 $\rho_1\to0$ 时 $\varepsilon_1\to0$。
+\[
+\Delta y=\psi_s'(\mathbf P)\Delta s+\psi_t'(\mathbf P)\Delta t+\varepsilon_2\rho_1,\BookTag{6.2.19}{3}
+\]
+其中 $\rho_1$ 同上，当 $\rho_1\to0$ 时 $\varepsilon_2\to0$。将式\BookLink{eq:6.2.19:2}{（2）}、\BookLink{eq:6.2.19:3}{（3）}代入\BookLink{eq:6.2.19:1}{（1）}得
+\[
+\begin{aligned}
+\Delta z&=[f_x'(\mathbf Q)\varphi_s'(\mathbf P)+f_y'(\mathbf Q)\psi_s'(\mathbf P)]\Delta s\\
+&\quad+[f_x'(\mathbf Q)\varphi_t'(\mathbf P)+f_y'(\mathbf Q)\psi_t'(\mathbf P)]\Delta t\\
+&\quad+\varepsilon\rho+f_x'(\mathbf Q)\varepsilon_1\rho_1+f_y'(\mathbf Q)\varepsilon_2\rho_1.
+\end{aligned}\BookTag{6.2.19}{4}
+\]
+要证明 $f(\varphi(s,t),\psi(s,t))$ 在 $\mathbf P=(s,t)$ 处可微，即要证明式\BookLink{eq:6.2.19:4}{（4）}里有
+\[
+\frac{\varepsilon\rho+f_x'(\mathbf Q)\varepsilon_1\rho_1+f_y'(\mathbf Q)\varepsilon_2\rho_1}{\rho_1}
+=\varepsilon\frac{\rho}{\rho_1}+f_x'(\mathbf Q)\varepsilon_1+f_y'(\mathbf Q)\varepsilon_2\to0
+\quad(\rho_1\to0).\BookTag{6.2.19}{5}
+\]
+因 $\rho_1\to0$ 时 $\varepsilon_1\to0$，$\varepsilon_2\to0$，故式\BookLink{eq:6.2.19:5}{（5）}中后两项的和趋于零。

@@ -1,0 +1,59 @@
+\SourcePage{345}{327}
+
+\BookExercise{4.3.28} 设 $f(x)$ 在 $[a,b]$ 上连续。试证：$f(x)$ 为凸的充分必要条件是
+\[
+f(x)\le\frac1{2h}\int_{-h}^{h} f(x+t)\,\mathrm{d}t,\qquad h>0,\quad [x-h,x+h]\subseteq[a,b].
+\]
+\BookLead{证} （必要性）
+\[
+\begin{aligned}
+\frac1{2h}\int_{-h}^{h} f(x+t)\,\mathrm{d}t
+&=\frac1{2h}\left(\int_0^h f(x+t)\,\mathrm{d}t+\int_{-h}^0 f(x+t)\,\mathrm{d}t\right)\\
+&=\frac1h\int_0^h\frac{f(x+t)+f(x-t)}2\,\mathrm{d}t
+\overset{\text{凸性}}{\ge}\frac{f(x)}h\int_0^h\mathrm{d}t=f(x).
+\end{aligned}
+\]
+（充分性）若 $f$ 非凸，则在某个区间 $[u,v]\subseteq[a,b]$ 内有一点 $x_0$，使 $f(x_0)$ 超过 $f$ 在两端点的弦 $\ell(x_0)$。取充分小的 $\varepsilon>0$，使 $g(x)=f(x)-\ell(x)+\varepsilon x^2$ 在 $x_0$ 处的值大于两个端点值。由连续性，$g$ 在某内点 $c$ 取得最大值。取 $h>0$ 使 $[c-h,c+h]\subseteq[u,v]$，则
+\[
+\frac1{2h}\int_{-h}^h f(c+t)\,\mathrm{d}t-f(c)
+\le\frac1{2h}\int_{-h}^h[\ell(c+t)-\ell(c)-\varepsilon((c+t)^2-c^2)]\,\mathrm{d}t
+=-\frac{\varepsilon h^2}3<0,
+\]
+和已知条件矛盾。故 $f$ 为 $[a,b]$ 上的凸函数。
+
+\BookExercise[\textsuperscript{new}\,]{4.3.29} 设 $f(x)$ 在 $[0,2]$ 上可积，且 $\int_0^2 f(x)\,\mathrm{d}x=0$。求证：存在 $a\in[0,1]$，使得 $\int_a^{a+1} f(x)\,\mathrm{d}x=0$。（南开大学）
+
+\BookLead{提示} 一方面，$f(x)$ 在 $[0,2]$ 上可积，可得 $F(x)=\int_x^{x+1}f(t)\,\mathrm{d}t$ 在 $[0,1]$ 上连续，有介值性。
+
+另一方面，$F(0)+F(1)=\int_0^2f(x)\,\mathrm{d}x=0$，表明 $F(0)$ 与 $F(1)$ 异号或同时为零，故 $F(x)$ 在 $[0,1]$ 里有零点，即 $\exists\,\alpha\in[0,1]$，使得 $F(\alpha)=\int_\alpha^{\alpha+1}f(x)\,\mathrm{d}x=0$。结论获证。
+
+\BookExercise[\textsuperscript{new}\,*\,]{4.3.30} 设 $(0,+\infty)$ 内 $f(x)$ 可导，$\sqrt{x}f'(x)$ 有界。
+
+1）证明：$f(x)$ 在 $(0,+\infty)$ 内一致连续；
+
+2）证明：极限 $f(0^+)=\lim_{x\to0^+}f(x)$ 存在，$\lim_{x\to+\infty}f(x)$ 未必存在；
+
+3）将 $\sqrt{x}f'(x)$ 有界的条件改为：$\lim_{x\to+\infty}\sqrt{x}f(x)$ 和 $\lim_{x\to0^+}\sqrt{x}f(x)$ 都存在，那么 $f(x)$ 是否仍在 $(0,+\infty)$ 内一致连续？说明理由。（华中师范大学）
+
+\BookLead{证} 1）\textbf{证法 I}\quad 已知 $\exists M>0$，使得 $|\sqrt{x}f'(x)|\le M$。由导数符号知，$f(x)+2M\sqrt{x}$ 递增，$f(x)-2M\sqrt{x}$ 递减。$\forall\,x_1,x_2\in(0,+\infty)$（$x_1<x_2$），则有
+\begin{equation}
+|f(x_2)-f(x_1)|\le2M(\sqrt{x_2}-\sqrt{x_1})\le2M\sqrt{x_2-x_1}.
+\BookTag{exercise:4.3.30}{1}
+\end{equation}
+（最后一个不等式，通过平方、移项，立即可证。）$\forall\,\varepsilon>0$，根据式\BookLink{eq:exercise:4.3.30:1}{（1）}，取 $\delta=(\frac{\varepsilon}{2M})^2$，则 $\forall\,x_2>x_1>0$，当 $|x_2-x_1|<\delta$ 时，有 $|f(x_2)-f(x_1)|\le2M\sqrt{x_2-x_1}<2M\frac{\varepsilon}{2M}=\varepsilon$。证毕。
+
+\BookLead{证法 II} 利用 Cauchy 微分中值定理：
+\[
+\left|\frac{f(x_2)-f(x_1)}{\sqrt{x_2}-\sqrt{x_1}}\right|
+=\left|\frac{f'(\xi)}{\dfrac1{2\sqrt\xi}}\right|\le2M\quad(M\text{ 定义同证法 I}).
+\]
+同样可得式\BookLink{eq:exercise:4.3.30:1}{（1）}。
+
+\BookLead{注} 下面的方法只能证明 $f(x)$ 在 $(0,+\infty)$ 的任意内闭区间 $[\alpha,+\infty)$ 上一致连续，未能证明 $f(x)$ 在 $(0,+\infty)$ 上一致连续。
+
+（利用 Lagrange 定理。）$\forall\,\alpha,x_1,x_2:0<\alpha\le x_1<x_2$，有
+\[
+|f(x_2)-f(x_1)|\overset{x_1<\xi<x_2}{=}|f'(\xi)(x_2-x_1)|
+\le\left|\frac1{\sqrt\alpha}\sqrt{\xi}f'(\xi)\right||x_2-x_1|
+\le\frac M{\sqrt\alpha}|x_2-x_1|.
+\]

@@ -1,0 +1,22 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=24mm,y=24mm]
+% Radius r=sqrt(2)a meets the circle at (a,+/-a).
+\fill[black!25] (1,-1) arc[start angle=-90,end angle=90,radius=1]
+ arc[start angle=45,end angle=-45,radius={sqrt(2)}] -- cycle;
+\draw[edge line] (0,0) arc[start angle=180,end angle=270,radius=1];
+\draw[curve] (1,-1) arc[start angle=-90,end angle=180,radius=1] -- cycle;
+\draw[curve] (1,1) arc[start angle=45,end angle=-45,radius={sqrt(2)}];
+\draw[guide] (0,1)--(1,1)--(1,-1)--(0,-1);
+\draw[axis] (-.16,0)--(2.4,0) node[below] {$x$};
+\draw[axis] (0,-1.12)--(0,1.31) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\ytick{1}{a}\ytick{-1}{-a}\xtick{1}{a}\xtick{2}{2a}
+\draw[edge line] (.4,0) arc[start angle=0,end angle=-45,radius=.4];
+\node at (.62,-.25) {$-\frac{\pi}{4}$};
+\draw[guide,->] (-45:.83) arc[start angle=-45,end angle={acos(.83/2)},radius=.83];
+\node at (1.04,.49) {$D_1$};
+\node at (1.69,.34) {$D_2$};
+\end{tikzpicture}
+\end{document}

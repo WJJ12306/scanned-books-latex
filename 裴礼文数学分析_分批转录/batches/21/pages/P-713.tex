@@ -1,0 +1,70 @@
+\SourcePage{713}{695}
+\[
+\Gamma(t) \zeta(t) = \Gamma(t) \sum_{n=1}^{\infty} \frac{1}{n^t} = \sum_{n=1}^{\infty} \frac{1}{n^t} \int_0^{+\infty} e^{-u} u^{t-1} du
+\]
+
+\[
+\overset{\text{令 } u = ny}{=} \sum_{n=1}^{\infty} \int_0^{+\infty} e^{-ny} y^{t-1} dy. \BookTag{ex:7.1.53}{2}
+\]
+
+为了证明等式\BookLink{eq:ex:7.1.53:1}{(1)},应将左端的积分也写成级数形式.
+
+\[
+I \equiv \int_1^{+\infty} \frac{(\ln x)^{t-1}}{x(x-1)} dx = \int_1^{+\infty} \frac{(\ln x)^{t-1}}{e^{\ln x} - 1} d(\ln x)
+\]
+
+\[
+\overset{\text{令 } y = \ln x}{=} \int_0^{+\infty} \frac{y^{t-1}}{e^y - 1} dy = \int_0^{+\infty} \sum_{n=1}^{\infty} e^{-ny} y^{t-1} dy. \BookTag{ex:7.1.53}{3}
+\]
+
+3° 比较式\BookLink{eq:ex:7.1.53:2}{(2)}和\BookLink{eq:ex:7.1.53:3}{(3)},可见问题归结为是否可以逐项积分. 事实上,因为  $\sum_{n=1}^{\infty} e^{-ny} y^{t-1}$  关于  $y \in [\varepsilon, A]$  一致收敛( $A > \varepsilon > 0$ ), 故  $\forall t > 1$ ,
+
+\[
+\int_0^{+\infty} \sum_{n=1}^{\infty} e^{-ny} y^{t-1} dy = \lim_{\substack{A \rightarrow +\infty \\ \varepsilon \rightarrow 0}} \int_{\varepsilon}^A \sum_{n=1}^{\infty} e^{-ny} y^{t-1} dy = \lim_{\substack{A \rightarrow +\infty \\ \varepsilon \rightarrow 0}} \sum_{n=1}^{\infty} \int_{\varepsilon}^A e^{-ny} y^{t-1} dy. \BookTag{ex:7.1.53}{4}
+\]
+
+又因
+
+\[
+\left| \int_{\varepsilon}^A e^{-ny} y^{t-1} dy \right| \leq \int_0^{+\infty} e^{-ny} y^{t-1} dy \overset{\text{令 } ny = u}{=} \frac{1}{n^t} \int_0^{+\infty} e^{-u} u^{t-1} du = \frac{1}{n^t} \Gamma(t) \quad (\forall A > 0),
+\]
+
+而  $\sum_{n=1}^{\infty} \frac{1}{n^t} \Gamma(t) = \Gamma(t) \sum_{n=1}^{\infty} \frac{1}{n^t}$  收敛, 所以级数  $\sum_{n=1}^{\infty} \int_{\varepsilon}^A e^{-ny} y^{t-1} dy$  对参数 $(\varepsilon,A)$（$0<\varepsilon<A$）一致收敛。
+
+故式\BookLink{eq:ex:7.1.53:4}{(4)}可逐项取极限. 于是
+
+\[
+\int_0^{+\infty} \sum_{n=1}^{\infty} e^{-ny} y^{t-1} dy = \sum_{n=1}^{\infty} \lim_{A\to+\infty}\int_0^A e^{-ny} y^{t-1} dy = \sum_{n=1}^{\infty} \int_0^{+\infty} e^{-ny} y^{t-1} dy.
+\]
+
+问题证毕.
+
+\BookExample{7.1.54} 利用
+
+\[
+\frac{1}{x^m} = \frac{1}{\Gamma(m)} \int_0^{+\infty} t^{m-1} e^{-xt} dt \quad (x > 0) \BookTag{ex:7.1.54}{1}
+\]
+
+求积分
+
+\[
+\int_0^{+\infty} \frac{\cos \alpha x}{x^m} dx \quad (0 < m < 1,\ \alpha\ne0).
+\]
+
+我们先说明一下式\BookLink{eq:ex:7.1.54:1}{(1)}. 事实上,
+
+\[
+\frac{\Gamma(m)}{x^m} = \frac{1}{x^m} \int_0^{+\infty} u^{m-1} e^{-u} du = \int_0^{+\infty} \left( \frac{u}{x} \right)^{m-1} e^{-x \cdot \frac{u}{x}} d\frac{u}{x} \overset{\text{令 }t=\frac{u}{x}}{=} \int_0^{+\infty} t^{m-1} e^{-xt} dt,
+\]
+
+所以式\BookLink{eq:ex:7.1.54:1}{(1)}成立.
+
+\BookLead{解} 利用式\BookLink{eq:ex:7.1.54:1}{(1)},
+
+\[
+\int_0^{+\infty} \frac{\cos \alpha x}{x^m} dx = \frac{1}{\Gamma(m)} \int_0^{+\infty} \cos \alpha x dx \int_0^{+\infty} t^{m-1} e^{-xt} dt
+\]
+
+\[
+= \frac{1}{\Gamma(m)} \int_0^{+\infty} t^{m-1} dt \int_0^{+\infty} e^{-xt} \cos \alpha x dx \BookTag{ex:7.1.54}{2}
+\]

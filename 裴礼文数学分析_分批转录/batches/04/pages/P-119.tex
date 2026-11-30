@@ -1,0 +1,33 @@
+\SourceBoundary{119}{101}时），每个 $[a_n,b_n]$ 皆不能用 $\{\Delta\}$ 的有限子集所覆盖。
+
+利用区间套定理，可知存在一点 $\xi$ 为 $[a_n,b_n]$ 的唯一公共点，则 $\xi$ 点处产生矛盾：因为 $\xi\in[a,b]$，所以存在一开区间 $\Delta_1=(\alpha,\beta)\in\{\Delta\}$，使得 $\alpha<\xi<\beta$，但由于 $\lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=\xi$，所以 $n$ 充分大时有
+\[
+\alpha<a_n\leq\xi\leq b_n<\beta,
+\]
+这表明 $[a_n,b_n]$ 已被 $\Delta_1=(\alpha,\beta)\in\{\Delta\}$ 所覆盖。与 $[a_n,b_n]$ 的本性矛盾。
+
+同理可用\BookLink{thm:1.8:1}{定理 1—5} 证明，所不同之处分别只是 $\xi$ 为 $\{a_n\}$ 的上确界、极限、$\{a_n\}$ 的某子列的极限、$\{a_n\}\cup\{b_n\}$ 之聚点（端点集有限时同\BookLink{ex:1.8.2}{例 1.8.2}）。
+
+实数的 $8$ 个基本定理，在理论上非常有用，这里只是开个头，以后各章节还将反复用到它们。如\BookLink{ex:4.2.5}{例 4.2.5}、\BookLink{ex:4.2.11}{例 4.2.11}、\BookLink{ex:5.2.14}{例 5.2.14}、\BookLink{ex:5.2.27}{例 5.2.27} 等。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.8.5}\textsuperscript{new}\,\textbf{例 1.8.5}\quad \BookLink{thm:1.8:8}{Dedekind 分割定理}与前面 \BookLink{thm:1.8:1}{7 大定理}彼此互证。
+
+\BookLead{证} \textbf{（一）利用 Dedekind 分割定理证明前 6 大定理。}
+
+$1^\circ$（证明确界定理。）设非空集合 $E$ 有上界，将全体上界作为 $A'$，其他数作为 $A$，则 $A\mid A'$ 组成一 Dedekind 分割，分割点就是集合 $E$ 的上确界。（下确界类似可证。）
+
+$2^\circ$（证明单调有界原理。）设 $\{x_n\}\nearrow$ 有上界，将全体上界作为 $A'$，其他数作为 $A$，则 $A\mid A'$ 组成一 Dedekind 分割，分割点 $\xi$ 就是 $\{x_n\}$ 的极限。（单减情况类似可证。）
+
+$3^\circ$（证明 Cauchy 准则。）设 $\{x_n\}$ 自收敛（意指：$\forall\varepsilon>0,\,\exists N>0$，当 $m,n>N$ 时，有 $|x_m-x_n|<\varepsilon$）。因 $\{x_n\}$ 有界，对每一实数 $x$，若 $[x,+\infty)$ 内最多只含 $\{x_n\}$ 的有限项，则将 $x$ 归入 $A'$；其余的 $x$ 归入 $A$。则 $A\mid A'$ 组成一 Dedekind 分割。记其分割点为 $\xi$，不论 $\xi\in A$（或 $A'$），容易证明：对任意正整数 $k$，当 $n$ 充分大时，有 $|\xi-x_n|<1/k$，即 $\lim_{n\to\infty}x_n=\xi$。
+
+$4^\circ$（证明致密性原理。）对有界序列 $\{x_n\}$，分割方法同 $3^\circ$。此时容易证明：对任意正整数 $k$，有无穷多项满足 $|\xi-x_n|<1/k$，依次取 $n_k>n_{k-1}$，亦即存在收敛子列 $\{x_{n_k}\}$ 以分割点 $\xi$ 为极限。
+
+$5^\circ$（证明聚点原理。）设 $E$ 是有界无穷点集，对每一实数 $x$，若 $[x,+\infty)\cap E$ 有限，则将 $x$ 归入 $A'$，其余的 $x$ 归入 $A$，则 $A\mid A'$ 组成一 Dedekind 分割，其分割点 $\xi$ 必是 $E$ 的聚点。
+
+$6^\circ$（证明闭区间套定理。）设 $\{[a_n,b_n]\}$ 是 $[a,b]$ 的闭区间套。对每一实数 $x$，若 $[x,+\infty)$ 不含任何 $a_n$，则将 $x$ 归入 $A'$，其余的 $x$ 归入 $A$，则 $A\mid A'$ 组成一 Dedekind 分割。所有 $a_n$ 均在 $A$ 内，而每个大于 $b_n$ 的数都在 $A'$ 内，故分割点 $\xi$ 在每个 $[a_n,b_n]$ 内。因区间长度趋零，$\xi$ 为唯一公共点。
+
+\textbf{（二）前面\BookLink{thm:1.8:1}{定理 1 至 6}分别推证 Dedekind 定理。}
+
+$1^\circ$（用确界定理证明 Dedekind 定理。）（反证法）假若 Dedekind 定理不成立，那么存在一 Dedekind 分割 $A\mid A'$ 满足\BookLink{thm:1.8:8}{定理 8} 中的条件 \BookCircled{①} 和 \BookCircled{②}，但 $A$ 中无最大值，且 $A'$ 无最小值。令 $E=A$，则 $A'$ 是 $E$ 的上界集，那么集合 $E(=A)$ 有上界，但无上确界（即无最小上界）。跟确界定理矛盾。
+
+$2^\circ$ 类似地可用反证法和\BookLink{thm:1.8:2}{定理 2 至 6}证明 Dedekind 定理。

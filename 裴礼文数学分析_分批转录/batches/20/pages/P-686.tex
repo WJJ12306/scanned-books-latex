@@ -1,0 +1,45 @@
+\SourcePage{686}{668}
+\[
+\left| \int_a^A g(x, y) \, dx \right| \leq M \quad (\forall A \geq a, \forall y \in I);
+\]
+
+ii')  $h(x, y)$  当  $y$  固定时, 对  $x$  单调, 当  $x \rightarrow +\infty$  时,  $h(x,y)\rightrightarrows0$  (关于  $y \in I$ ), 则亦能断言  $\int_a^{+\infty} f(x, y) \, dx$  对  $y \in I$  一致收敛(Dirichlet 判别法).
+
+对无界函数的反常积分, 有类似的结论.
+
+\BookExample*{7.1.22} 试证积分  $\int_0^{+\infty} \frac{\cos x^2}{x^p} \, dx$  在  $|p| \leq p_0 < 1$  上一致收敛.
+
+\BookLead{证}
+\[
+ \int_0^{+\infty} \frac{\cos x^2}{x^p} \, dx = \int_0^1 \frac{\cos x^2}{x^p} \, dx + \int_1^{+\infty} \frac{\cos x^2}{x^p} \, dx = I_1 + I_2.
+\]
+
+对于  $I_1 = \int_0^1 \frac{\cos x^2}{x^p} \, dx$ , 因
+
+\[
+\left| \frac{\cos x^2}{x^p} \right| \leq \frac{1}{x^p} \leq \frac{1}{x^{p_0}} \quad (0 < x \leq 1, p \leq p_0 < 1),
+\]
+
+且  $\int_0^1 \frac{1}{x^{p_0}} \, dx$  收敛, 故由  $M$  判别法,  $I_1$  在  $p \leq p_0 < 1$  上一致收敛.
+
+对于  $I_2 = \int_1^{+\infty} \frac{\cos x^2}{x^p} \, dx$ , 令  $x = \sqrt{t}$ ,  $dx = \frac{dt}{2\sqrt{t}}$ ,  $I_2 = \int_1^{+\infty} \cos t \cdot \frac{1}{2t^{\frac{p}{2} + \frac{1}{2}}} \, dt$ , 其中
+
+\[
+\left| \int_1^A \cos t \, dt \right| = |\sin A - \sin 1| \leq 2 \quad (\text{一致有界}).
+\]
+
+ $\frac{1}{2t^{\frac{p}{2} + \frac{1}{2}}}$  对  $t$  单调, 且  $\frac{1}{2t^{\frac{p}{2}+\frac{1}{2}}}\rightrightarrows0$  ( $p \geq -p_0 > -1$ ) ( $t \rightarrow +\infty$ ). (因为  $0 \leq \frac{1}{t^{\frac{p}{2} + \frac{1}{2}}} \leq \frac{1}{t^{-\frac{p_0}{2} + \frac{1}{2}}} = \frac{1}{t^{\frac{1-p_0}{2}}} \rightarrow 0$  ( $t \rightarrow +\infty$ ).) 故由\BookLink{test:7.1:Dirichlet}{Dirichlet 判别法},  $I_2$  关于  $p \geq -p_0 > -1$  一致收敛. 总之,
+
+原积分在  $|p| \leq p_0 < 1$  上一致收敛.
+
+\BookExample{7.1.23} 设函数  $f(x)$  在  $x > 0$  时连续, 积分  $\int_0^{+\infty} x^\alpha f(x)\,dx$ 在  $\alpha = a, \alpha = b (a < b)$  时收敛, 试证该积分对  $\alpha \in [a, b]$  一致收敛. (河北师范大学, 北京师范大学)
+
+\BookLead{提示}  $I = \int_0^1 \underbrace{x^{\alpha-a}}_{\text{作为 } h} \cdot \underbrace{x^a f(x)}_{\text{作为 } g} \, dx + \int_1^{+\infty} \underbrace{x^{\alpha-b}}_{\text{作为 } h} \cdot \underbrace{x^b f(x)}_{\text{作为 } g} \, dx$ . 利用\BookLink{test:7.1:Abel}{Abel 判别法}。
+
+\BookExample*{7.1.24} 证明:  $\int_0^{+\infty} \frac{\sin 2x}{x + \alpha} e^{-\alpha x} \, dx$  对  $\alpha \in [0, b] (b > 0)$  一致收敛.
+
+\BookLead{证} 因为  $e^{-\alpha x}$  对  $x$  单调, 且  $|e^{-\alpha x}| \leq 1$  ( $\forall \alpha\geq0, \forall x > 0$ ) (一致有界). 因此根据\BookLink{test:7.1:Abel}{Abel 定理}, 要证明该积分在  $[0, b]$  上一致收敛, 只要能证明积分  $\int_0^{+\infty} \frac{\sin 2x}{x + \alpha} \, dx$  对  $\alpha \in [0, b]$  一致收敛即可。在 $x=0$ 附近，由 $|\sin 2x|/(x+\alpha)\leq 2$（$x>0,\alpha\geq0$）可知小端一致可积（$\alpha=0$ 时在 $x=0$ 作连续延拓）。再看大端：
+
+\[
+1) \forall A > 0, \left| \int_0^A \sin 2x \, dx \right| = \frac{1}{2} |1 - \cos 2A| \leq 1 \quad (\text{一致有界}).
+\]

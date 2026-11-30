@@ -1,0 +1,84 @@
+\SourcePage{649}{631}
+\[
+\begin{aligned} xdu + ydv &= xf_{xx}'' dx + xf_{xy}'' dy + yf_{yx}'' dx + yf_{yy}'' dy\\ &= (xf_{xx}'' + yf_{yx}'') dx + (xf_{xy}'' + yf_{yy}'') dy \\ &= (xf_x' + yf_y' - f)'_x dx + (xf_x' + yf_y' - f)'_y dy. \end{aligned}
+\]
+
+可见取局部反解 $x=x(u,v),y=y(u,v)$ 后，若令  $g=xf_x'+yf_y'-f$ , 则得式\BookLink{eq:6.4.7:7}{(7)}, 从而式\BookLink{eq:6.4.7:4}{(4)}、\BookLink{eq:6.4.7:5}{(5)}成立. 另一方面, 对于方程
+
+\[
+F \equiv u - f_x'(x, y) = 0,
+\]
+
+\[
+G \equiv v - f_y'(x, y) = 0,
+\]
+
+作为  $u, v, x, y$  的函数, 因为  $F, G$  连续, 有连续偏导数,
+
+\[
+\begin{vmatrix} F_x' & F_y' \\ G_x' & G_y' \end{vmatrix} = f_{xx}'' f_{yy}'' - f_{xy}''^2 \neq 0.
+\]
+
+故局部逆变换\BookLink{eq:6.4.7:4}{(4)}、\BookLink{eq:6.4.7:5}{(5)}存在且唯一, 从而\BookLink{eq:6.4.7:6}{(6)}存在且唯一.
+
+\BookNewExample{6.4.8} 设
+
+1)  $F(x, y, z)$  在  $\mathbf{R}^3$  上连续,  $F$  是三次齐次函数, 即  $\forall t \in \mathbf{R}$ ,
+
+\[
+F(tx, ty, tz) = t^3 F(x, y, z) \quad (\forall (x, y, z) \in \mathbf{R}^3); \BookTag{6.4.8}{1}
+\]
+
+2)  $F$  有连续偏导数, 且
+
+\[
+F_z'(x,y,z)\ne0 \quad((x,y,z)\ne(0,0,0)); \BookTag{6.4.8}{2}
+\]
+
+3)  $z = f(x, y)$  是方程  $F(x, y, z) = 0$  所确定的隐函数, 且  $f$  可微.
+
+试证:  $z = f(x, y)$  是一次齐次函数. (华中师范大学)
+
+\BookLead{证} 1° 因  $z = f(x, y)$  是方程  $F(x, y, z) = 0$  确定的隐函数, 故  $(x, y, z) = (x, y, f(x, y))$  必满足方程, 即有
+
+\[
+F(x, y, f(x, y)) = 0. \BookTag{6.4.8}{3}
+\]
+
+2° 对固定的 $(x,y)\ne(0,0)$，由 $F_z'$ 连续且不为零，$F(x,y,z)$ 关于 $z$ 严格单调。对 $(x,y)=(0,0)$，齐次性给出 $F(0,0,z)=z^3 F(0,0,1)$，其中 $F(0,0,1)\ne0$（由 $F_z'(0,0,1)\ne0$）。因此在原点对应的竖直线上也严格单调，且 $f(0,0)=0$。由此，给定的隐函数在 $\mathbf R^2$ 上必唯一。
+
+3° (证明  $z = f(x, y)$  是一次齐次函数.) 即  $\forall t \in \mathbf{R}$ ,
+
+\[
+f(tx, ty) = tf(x, y) \quad (\forall (x, y) \in \mathbf{R}^2).
+\]
+
+根据式\BookLink{eq:6.4.8:1}{(1)}和\BookLink{eq:6.4.8:3}{(3)}:
+
+\[
+F(tx, ty, tf(x, y)) \stackrel{\text{式\BookLink{eq:6.4.8:1}{(1)}}}{=} t^3 F(x, y, f(x, y)) \stackrel{\text{式\BookLink{eq:6.4.8:3}{(3)}}}{=} 0. \BookTag{6.4.8}{4}
+\]
+
+在式\BookLink{eq:6.4.8:3}{(3)}里:  $\forall t \in \mathbf{R}$ , 用  $(tx, ty)$  替代  $(x, y)$ , 则得
+
+\[
+F(tx, ty, f(tx, ty)) = 0. \BookTag{6.4.8}{5}
+\]
+
+\BookLink{eq:6.4.8:4}{(4)}减\BookLink{eq:6.4.8:5}{(5)}得  $F(tx, ty, tf(x, y)) - F(tx, ty, f(tx, ty)) = 0$ .
+
+当 $t=0$ 或 $(x,y)=(0,0)$ 时，结论由 $f(0,0)=0$ 立即得到。其余情形，两项的末变量若相等，等式已成立，否则对左端应用 Lagrange 定理：
+
+\[
+F_z'(tx, ty, \xi) [tf(x, y) - f(tx, ty)] = 0, \BookTag{6.4.8}{6}
+\]
+
+其中  $\xi$  在  $z_1 = tf(x, y)$ ,  $z_2 = f(tx, ty)$  之间, 且(据式\BookLink{eq:6.4.8:2}{(2)})  $F_z'(tx, ty, \xi) \neq 0$ . 故
+
+\[
+tf(x, y) = f(tx, ty) \quad (\forall t \in \mathbf{R}).
+\]
+
+即  $z = f(x, y)$  是一次齐次函数. (证毕.)
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.4.9}\textsuperscript{new}\,\textbf{＊例 6.4.9}\quad  $T: D \rightarrow \mathbf{R}^2$  是给定的映射, 其中  $D \subset \mathbf{R}^2$  是一个凸区域. 当 $\boldsymbol x\in D$

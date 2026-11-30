@@ -1,0 +1,11 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=56mm,y=10mm]
+\draw[axis] (-.09,0) -- (1.21,0) node[right] {$x$};
+\foreach \x/\i/\value in {0/0/0,1/1/1,.5/2/{\frac12},.75/3/{\frac34},.625/4/{\frac58}}{
+  \draw[edge line] (\x,0) -- ++(0,2.1bp) node[above] {$x_\i$};
+  \node[below] at (\x,0) {$\value$};
+}
+\end{tikzpicture}
+\end{document}

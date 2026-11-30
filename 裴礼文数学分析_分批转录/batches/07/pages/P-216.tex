@@ -1,0 +1,70 @@
+\SourceBoundary{216}{198}
+及余项形式. 根据需要, $x_0$ 一般应选在有特点的地方, 例如使某 $f^{(i)}(x_0) = 0$ 的地方等.
+
+\BookHeading{一、证明中值公式}
+
+\BookExample{3.3.1} 设 $f(x)$ 在 $[a, b]$ 上三次可导, 试证: $\exists c \in (a, b)$ , 使得
+
+\begin{equation*}
+f(b) = f(a) + f'\left(\frac{a+b}{2}\right)(b-a) + \frac{1}{24}f'''(c)(b-a)^3.
+\BookTag{ex:3.3.1}{1}
+\end{equation*}
+
+\BookLead{证} （待定常数法）\footnote{参看\BookLink{ex:3.2.9}{例 3.2.9}。}设 $k$ 为使下式成立的实数:
+
+\begin{equation*}
+f(b) - f(a) - f'\left(\frac{a+b}{2}\right)(b-a) - \frac{1}{24}k(b-a)^3 = 0.
+\BookTag{ex:3.3.1}{2}
+\end{equation*}
+
+这时, 我们的问题归为证明: $\exists c \in (a, b)$ , 使得
+
+\begin{equation*}
+k = f'''(c).
+\BookTag{ex:3.3.1}{3}
+\end{equation*}
+
+令
+\begin{equation*}
+g(x) = f(x) - f(a) - f'\left(\frac{a+x}{2}\right)(x-a) - \frac{k}{24}(x-a)^3.
+\BookTag{ex:3.3.1}{4}
+\end{equation*}
+
+则 $g(a) = g(b) = 0$ .
+
+根据 Rolle 定理, $\exists \xi \in (a, b)$ , 使得 $g'(\xi) = 0$ , 由\BookLink{eq:ex:3.3.1:4}{式（4）}, 即
+
+\begin{equation*}
+f'(\xi) - f'\left(\frac{a+\xi}{2}\right) - f''\left(\frac{a+\xi}{2}\right)\frac{\xi-a}{2} - \frac{k}{8}(\xi-a)^2 = 0.
+\BookTag{ex:3.3.1}{5}
+\end{equation*}
+
+这是关于 $k$ 的方程, 注意到 $f'(\xi)$ 在点 $\frac{a+\xi}{2}$ 处的 Taylor 公式:
+
+\begin{equation*}
+f'(\xi) = f'\left(\frac{a+\xi}{2}\right) + f''\left(\frac{a+\xi}{2}\right)\frac{(\xi-a)}{2} + \frac{1}{2}f'''(c)\left(\frac{\xi-a}{2}\right)^2,
+\BookTag{ex:3.3.1}{6}
+\end{equation*}
+
+其中 $c \in (a, b)$ . 比较\BookLink{eq:ex:3.3.1:5}{（5）}、\BookLink{eq:ex:3.3.1:6}{（6）}可得\BookLink{eq:ex:3.3.1:3}{式（3）}. 证毕.
+
+\BookExample*{3.3.2} 设 $f(x)$ 在 $[a, b]$ 上有二阶导数. 试证: $\exists c \in (a, b)$ , 使得
+
+\begin{equation*}
+\int_a^b f(x) dx = (b-a)f\left(\frac{a+b}{2}\right) + \frac{1}{24}f''(c)(b-a)^3.
+\BookTag{ex:3.3.2}{1}
+\end{equation*}
+
+(西安电子科技大学, 西安理工大学, 东北大学)
+
+\BookLead{证 I} 对函数 $F(x) = \int_a^x f(t) dt$ 利用\BookLink{ex:3.3.1}{上例}结果，或重复\BookLink{ex:3.3.1}{上例}的证明即得.
+
+\BookLead{证 II} 将函数 $F(x) = \int_a^x f(t) dt$ 在点 $x_0 = \frac{a+b}{2}$ 处按 Taylor 公式展开, 记 $h = \frac{b-a}{2}$ , 则
+
+\[
+F(x_0 + h) = F(x_0) + f(x_0)h + \frac{1}{2}f'(x_0)h^2 + \frac{1}{6}f''(\xi)h^3,
+\]
+
+\[
+F(x_0 - h) = F(x_0) - f(x_0)h + \frac{1}{2}f'(x_0)h^2 - \frac{1}{6}f''(\eta)h^3,
+\]

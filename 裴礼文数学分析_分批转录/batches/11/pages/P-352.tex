@@ -1,0 +1,72 @@
+\SourcePage{352}{334}
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.4.1:1}\textbf{练习}\quad
+1）设 $f(x)$ 在 $[a,b]$ 上连续，证明不等式
+$\left(\int_a^b f(x)\,\mathrm{d}x\right)^2\le(b-a)\int_a^b f^2(x)\,\mathrm{d}x$；（北京大学）
+
+\par\BookFirstLine\phantomsection\label{exercise:4.4.1:2}
+2）设 $h(x)$ 是 $[a,b]$ 上的正值连续函数，求证
+$\int_a^b h(t)\,\mathrm{d}t\cdot\int_a^b\frac1{h(t)}\,\mathrm{d}t\ge(b-a)^2$；（中国科学院，哈尔滨工业大学）
+
+\par\BookFirstLine\phantomsection\label{exercise:4.4.1:3}\textsuperscript{new}\,
+3）设实数函数 $f(x)$ 及一阶导函数在 $[a,b]$ 上连续，$f(a)=0$，试证：
+\[
+\begin{aligned}
+\mathrm{i})\ &\max_{x\in[a,b]}f(x)\le\sqrt{b-a}\sqrt{\int_a^b|f'(t)|^2\,\mathrm{d}t};\\
+\mathrm{ii})\ &\int_a^b f^2(t)\,\mathrm{d}t\le\frac12(b-a)^2\int_a^b|f'(t)|^2\,\mathrm{d}t.
+\end{aligned}
+\]
+（中国科学院）
+
+\par\BookFirstLine\phantomsection\label{exercise:4.4.1:4}\textsuperscript{new}\,
+4）设 $f(x)$ 在 $[0,1]$ 上连续，且 $\int_0^1 f(x)\,\mathrm{d}x=1$。试证
+$\int_0^1(1+x^2)f^2(x)\,\mathrm{d}x\ge\frac4\pi$。
+
+\BookLead{提示} 1）对 $\left(\int_a^b1\cdot f(x)\,\mathrm{d}x\right)^2$ 用 \BookLink{thm:4.4:2}{Schwarz 不等式}。
+
+2）$(b-a)^2=\left(\int_a^b\sqrt{h(t)}\cdot\frac1{\sqrt{h(t)}}\,\mathrm{d}t\right)^2$。有时需要对积分作适当变形，才能用 Schwarz 不等式。
+
+3）i）因 $f$ 在 $[a,b]$ 上达最大，故 $\exists\,x_0\in[a,b]$ 使得
+\[
+\max_{x\in[a,b]}f(x)=f(x_0)\overset{f(a)=0}{=}\int_a^{x_0}f'(t)\,\mathrm{d}t
+=\int_a^{x_0}1\cdot f'(t)\,\mathrm{d}t.
+\]
+再用 Schwarz 不等式可得。
+
+ii）
+\[
+\begin{aligned}
+f^2(x)&=\left(\int_a^x f'(t)\,\mathrm{d}t\right)^2\quad\text{（应用 Schwarz 不等式）}\\
+&\le\int_a^x(f'(t))^2\,\mathrm{d}t\cdot\int_a^x(1)^2\,\mathrm{d}t
+\le(x-a)\int_a^b(f'(t))^2\,\mathrm{d}t.
+\end{aligned}
+\]
+两端同时积分可得。
+
+4）
+\[
+\begin{aligned}
+1&=\left(\int_0^1 f(x)\,\mathrm{d}x\right)^2
+=\left[\int_0^1\frac1{\sqrt{1+x^2}}(\sqrt{1+x^2}f(x))\,\mathrm{d}x\right]^2
+\quad\text{（应用 Schwarz 不等式）}\\
+&\le\int_0^1\left(\frac1{\sqrt{1+x^2}}\right)^2\mathrm{d}x\cdot\int_0^1(\sqrt{1+x^2}f(x))^2\,\mathrm{d}x\\
+&=\frac\pi4\int_0^1(1+x^2)(f(x))^2\,\mathrm{d}x.
+\end{aligned}
+\]
+
+\BookExample*{4.4.2} 设函数 $g(x)$ 在 $[0,a]$ 上连续可微，$g(0)=0$，试证：
+\begin{equation}
+\int_0^a|g(x)g'(x)|\,\mathrm{d}x\le\frac a2\int_0^a|g'(x)|^2\,\mathrm{d}x,
+\BookTag{ex:4.4.2}{1}
+\end{equation}
+其中等号当且仅当 $g(x)=cx$（$c$ 为常数）时成立。（北京师范大学）
+
+\BookLead{证} $1^\circ$ 记 $f(x)=\int_0^x|g'(t)|\,\mathrm{d}t$（$0\le x\le a$），则 $f'(x)=|g'(x)|$，由 $g(0)=0$ 知
+\[
+|g(x)|=|g(x)-g(0)|=\left|\int_0^xg'(t)\,\mathrm{d}t\right|
+\le\int_0^x|g'(t)|\,\mathrm{d}t=f(x),
+\]
+因此
+\[
+\int_0^a|g(x)g'(x)|\,\mathrm{d}x\le\int_0^a f(x)f'(x)\,\mathrm{d}x=\int_0^a f(x)\,\mathrm{d}f(x)
+\]

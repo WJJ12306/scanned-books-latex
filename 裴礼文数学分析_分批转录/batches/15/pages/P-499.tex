@@ -1,0 +1,47 @@
+\SourcePage{499}{481}
+\BookLead{提示} $\forall \varepsilon: 0 < \varepsilon < \frac{\pi}{2}$ , 在  $[0, \varepsilon]$  上级数收敛, 且可逐项求导。
+
+\[
+\lim_{x \rightarrow 0^+} x^{-1} (f(x) - f(0)) = f'_x(0) = \sum_{n=0}^{\infty} (2^{-2n} \cos 2^n x)' \Big|_{x=0} = 0.
+\]
+
+\begin{BookSectionMark}{☆}
+\section[\texorpdfstring{幂级数}{☆ 幂级数}]{幂级数}\label{sec:5.3}
+\end{BookSectionMark}
+
+\BookLead{导读} 幂级数不仅具有重大的理论意义, 而且有着广泛的实用价值. 因而理工科各专业对该内容极为重视, 既是教学重点也是各类考试的重点。
+
+\BookHeading{一、幂级数的收敛半径与收敛范围}
+
+\BookHeading{a. 公式法}
+
+\BookLead{要点} $\sum_{n=1}^{\infty} a_n x^n$  的收敛半径  $R$  可按如下公式计算:
+
+\[
+\text{i)}\quad R=\frac{1}{\varlimsup_{n\to\infty}\sqrt[n]{|a_n|}};\BookTag{5.3-radius}{A}
+\]
+
+ii) 特别若  $\lim_{n \rightarrow \infty} \sqrt[n]{|a_n|}$  存在或为  $+ \infty$ , 则
+
+\[
+R = \frac{1}{\lim_{n \rightarrow \infty} \sqrt[n]{|a_n|}}; \BookTag{5.3-radius}{B}
+\]
+
+iii) 若  $\lim_{n \rightarrow \infty} \left| \frac{a_n}{a_{n+1}} \right|$  存在或为  $+ \infty$ , 则
+
+\[
+R = \lim_{n \rightarrow \infty} \frac{|a_n|}{|a_{n+1}|}. \BookTag{5.3-radius}{C}
+\]
+
+(约定: 在式\BookLink{eq:5.3-radius:A}{（A）}和\BookLink{eq:5.3-radius:B}{（B）}中, 当分母 = 0 时,  $R = + \infty$ ; 当分母 =  $+ \infty$  时,  $R = 0$ .)
+
+必须注意的是, 在求收敛区间时, 务必要检验区间端点的敛散性. 对于广义幂级数, 可以化为一般幂级数处理, 如
+\BookExample{5.3.1} 求级数  $\sum_{n=1}^{\infty} \left( \sin \frac{1}{3n} \right) (x^2 + x + 1)^n$  的收敛区间。
+
+\BookLead{解} (这是广义幂级数, 令  $t = x^2 + x + 1$ , 即化为  $t$  的幂级数  $\sum_{n=1}^{\infty} \left( \sin \frac{1}{3n} \right) t^n$ .) 利用公式\BookLink{eq:5.3-radius:C}{（C）},
+
+\[
+R = \lim_{n \rightarrow \infty} \frac{\sin \frac{1}{3n}}{\sin \frac{1}{3(n+1)}} \overset{\text{等价代换}}{=} \lim_{n \rightarrow \infty} \frac{\frac{1}{3n}}{\frac{1}{3(n+1)}} = 1.
+\]
+
+当  $t = 1$  时, 级数  $\sum_{n=1}^{\infty} \sin \frac{1}{3n}$  发散; 当  $t = -1$  时, 级数  $\sum_{n=1}^{\infty} (-1)^n \sin \frac{1}{3n}$  收敛. 故原级数%

@@ -1,0 +1,50 @@
+\SourcePage{431}{413}
+再利用条件 1)，可证： $n > N$  时，有  $|na_n| < \epsilon$ 。
+
+\BookLead{再提示} 因  $a_n \leq 100a_{n+1}$ ， $a_n \leq 100a_{n+2}$ ， $\cdots$ ， $a_n \leq 100a_{2n}$ ，故  $|na_n| \leq \left| 100 \sum_{k=n+1}^{2n} a_k \right| \stackrel{\text{\BookLink{eq:5.1.39.ex1:1}{式（1）}}}{<} 100 \frac{\epsilon}{100} = \epsilon$ 。
+
+\BookExample{5.1.40} 设正项级数  $\sum_{n=1}^{\infty} a_n$  收敛，试证： $\lim_{n \rightarrow \infty} \frac{\sum_{k=1}^n ka_k}{n} = 0$ 。
+
+\BookLead{证} 记  $S = \sum_{n=1}^{\infty} a_n$ ， $S_n = \sum_{k=1}^n a_k$ ，则  $S_n \rightarrow S$  (当  $n \rightarrow \infty$  时)。利用 Abel 变换， $\sum_{k=1}^n ka_k = nS_n - \sum_{k=1}^{n-1} S_k$ ，从而
+
+\[
+\lim_{n \rightarrow \infty} \frac{\sum_{k=1}^n ka_k}{n} \overset{\text{\BookLink{ex:5.1.35}{Abel 变换}}}{=} \lim_{n \rightarrow \infty} \left( S_n - \frac{S_1 + S_2 + \cdots + S_{n-1}}{n} \right) = S - S = 0.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.40:1}\textsuperscript{new}\,\textbf{练习}\quad 设正项级数  $\sum_{n=1}^{\infty} a_n$  收敛，求证： $\lim_{n \rightarrow \infty} \frac{n^2}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}} = 0$ 。(北京大学)
+
+\BookLead{证} 利用已知不等式(见\BookLink{ex:3.4.8}{例 3.4.8})，
+
+\[
+0 \leq \frac{n}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}} \leq \sqrt[n]{a_1 a_2 \cdots a_n} \leq \frac{a_1 + a_2 + \cdots + a_n}{n}.
+\]
+
+以  $n$  同乘各项，得
+
+\begin{equation}
+0 < \frac{n^2}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}} \leq n \sqrt[n]{a_1 a_2 \cdots a_n} \leq n \frac{a_1 + a_2 + \cdots + a_n}{n}
+\BookTag{5.1.40.ex1}{1}
+\end{equation}
+
+\BookLink{eq:5.1.40.ex1:1}{式（1）}右边的不等式，对每个  $k$ ，用  $ka_k$  替代  $a_k$  ( $k = 1, 2, \cdots, n$ )，再同乘  $\frac{1}{\sqrt[n]{n!}}$  得
+
+\begin{equation}
+0 < \frac{n^2}{\frac{1}{a_1} + \frac{1}{a_2} + \cdots + \frac{1}{a_n}} \leq \frac{n}{\sqrt[n]{n!}} \sqrt[n]{(a_1)(2a_2) \cdots (na_n)} \leq \frac{n}{\sqrt[n]{n!}} \frac{a_1 + 2a_2 + \cdots + na_n}{n}
+\BookTag{5.1.40.ex1}{2}
+\end{equation}
+
+其中
+
+\[
+\lim_{n \rightarrow \infty} \frac{a_1 + 2a_2 + \cdots + na_n}{n} = \lim_{n \rightarrow \infty} \frac{\sum_{k=1}^n ka_k}{n} \overset{\text{\BookLink{ex:5.1.40}{例 5.1.40}}}{=} 0.
+\]
+
+而  $\lim_{n \rightarrow \infty} \frac{n}{\sqrt[n]{n!}} = e$  (见\BookLink{ex:1.3.14}{例 1.3.14} 的 \BookLink{part:1.3.14:4}{4）})。根据\BookLink{eq:5.1.40.ex1:2}{式（2）}，利用求极限的两边夹法则，待证的极限为零。
+
+\BookExample{5.1.41} 试证：若  $\sum_{n=1}^{\infty} a_n$  收敛， $a_n > 0$ ， $\{a_n - a_{n+1}\} \searrow$ ，则  $a_n \searrow 0$ ，且
+
+\[
+\lim_{n \rightarrow \infty} \left( \frac{1}{a_{n+1}} - \frac{1}{a_n} \right) = +\infty.
+\]
+
+\BookLead{证} 1° 因  $\{a_n - a_{n+1}\} \searrow$ ，且  $a_n - a_{n+1} \rightarrow 0$  (因  $\sum a_n$  收敛，知  $a_n \rightarrow 0$ )，故  $a_n - a_{n+1} \geq 0$ ，即  $a_n \geq a_{n+1}$ ，因此  $a_n \searrow 0$ 。

@@ -1,0 +1,52 @@
+\SourcePage{358}{340}
+
+\[
+\exp\left(\int_a^b q(x)\ln f(x)\,\mathrm{d}x\right)
+\le\left(\int_a^b q(x) f^r(x)\,\mathrm{d}x\right)^{1/r}.
+\]
+（$r>0$，包括 $r=1$ 的情况。）
+
+\BookLead{证} $\forall\,r>0$，由 \BookLink{thm:4.4:2}{Schwarz 不等式}，
+\[
+\begin{aligned}
+M_{r/2}(f)&=\left(\int_a^b q(x)f^{r/2}(x)\,\mathrm{d}x\right)^{2/r}\\
+&=\left(\int_a^b \sqrt{q(x)}\cdot\sqrt{q(x)}f^{r/2}(x)\,\mathrm{d}x\right)^{2/r}\\
+&\le\left(\int_a^b q(x)\,\mathrm{d}x\cdot\int_a^b q(x)f^r(x)\,\mathrm{d}x\right)^{1/r}\\
+&=\left(\int_a^b q(x)f^r(x)\,\mathrm{d}x\right)^{1/r}=M_r(f).
+\end{aligned}
+\]
+再令 $S=\int_a^b q(x)f^r(x)\,\mathrm{d}x>0$。与\BookLink{ex:4.4.5}{例 4.4.5} 的证 II 同理，由 $\ln u\le u-1$ 和 $\int_a^b q(x)\,\mathrm{d}x=1$ 得
+\[
+r\ln G(f)-\ln S
+=\int_a^b q(x)\ln\frac{f^r(x)}S\,\mathrm{d}x
+\le\int_a^b q(x)\left(\frac{f^r(x)}S-1\right)\mathrm{d}x=0.
+\]
+故 $M_r(f)\ge G(f)$。$r=1$ 时，$A(f)\ge G(f)$。由于 $q(x)>0$，等号当且仅当 $f$ 几乎处处为同一常数时成立。若 $f$ 连续，等价于 $f$ 在整个区间上恒为该常数。
+
+\BookHeading{* 三、Hölder 不等式}
+
+\BookHeading{a. 基本形式}
+
+\phantomsection\label{thm:4.4:6}\BookLead{定理 6} （Hölder 不等式）设 $a_i,b_i\ge0$（$i=1,2,\dots,n$），$k,k'$ 为实数，$\frac1k+\frac1{k'}=1$。
+
+当 $k>1$（从而 $k'>1$）时，
+\begin{equation}
+\sum_{i=1}^n a_ib_i\le
+\left(\sum_{i=1}^na_i^k\right)^{1/k}\cdot\left(\sum_{i=1}^nb_i^{k'}\right)^{1/k'};
+\BookTag{thm:4.4:6}{1}
+\end{equation}
+当 $k<1$、$k\ne0$（从而 $k'<1$）时，要求负指数所对应的底数均为正，此时
+\begin{equation}
+\sum_{i=1}^n a_ib_i\ge
+\left(\sum_{i=1}^na_i^k\right)^{1/k}\cdot\left(\sum_{i=1}^nb_i^{k'}\right)^{1/k'},
+\BookTag{thm:4.4:6}{2}
+\end{equation}
+其中等号当且仅当 $(a_i^k)$ 与 $(b_i^{k'})$ 线性相关（即存在不全为零的 $\alpha,\beta$ 使 $\alpha a_i^k=\beta b_i^{k'}$，$i=1,2,\dots,n$）时成立。
+
+\BookLead{证} $1^\circ$ 当 $k>1$ 时，$k'=\frac1{1-1/k}>1$。（下文中的 $\sum$ 的上、下标跟式\BookLink{eq:thm:4.4:6:1}{（1）}相同，省略。）若其中一列全为零，则等号显然成立。否则，
+\[
+\frac{\sum a_ib_i}{(\sum a_i^k)^{1/k}(\sum b_i^{k'})^{1/k'}}
+=\sum_i\left(\frac{a_i^k}{\sum a_i^k}\right)^{1/k}
+\left(\frac{b_i^{k'}}{\sum b_i^{k'}}\right)^{1/k'}
+\quad\text{（应用\BookLink{thm:4.4:4}{定理 4}）}
+\]

@@ -1,0 +1,50 @@
+\SourceBoundary{098}{80}终 $>c$；另一方面 $x_n+y_n$ 常 $<c$，矛盾）。取 $\varepsilon=c-(a+b)>0$，由 $\varliminf_{n\to\infty}(x_n+y_n)=\lambda>c$ 知，$\exists N_1>0$，当 $n>N_1$ 时，
+\begin{equation*}
+x_n+y_n>c.
+\BookTag{1.6.1}{2}
+\end{equation*}
+又由 $\varliminf_{n\to\infty}x_n=a$ 知：$\forall M>0$，$\exists n>M$ 使得 $x_n<a+\dfrac{\varepsilon}{2}$；由 $\varlimsup_{n\to\infty}y_n=b$ 知：$\exists N_2>0$，当 $n>N_2$ 时 $y_n<b+\dfrac{\varepsilon}{2}$。因此 $\forall M>\max\{N_1,N_2\}$，$\exists n>M$ 使得
+\begin{equation*}
+x_n+y_n<a+b+\varepsilon=c.
+\BookTag{1.6.1}{3}
+\end{equation*}
+\BookLink{eq:1.6.1:2}{（2）}、\BookLink{eq:1.6.1:3}{（3）}两式矛盾。证毕。
+
+\BookExample*{1.6.2} 证明：若 $a_n>0$（$n=1,2,\dots$），则
+\[
+\varlimsup_{n\to\infty}\sqrt[n]{a_n}\leq\varlimsup_{n\to\infty}\frac{a_{n+1}}{a_n}.
+\]
+（同济大学）
+
+\BookLead{证} 设
+\begin{equation*}
+\alpha=\varlimsup_{n\to\infty}\frac{a_{n+1}}{a_n}.
+\BookTag{1.6.2}{1}
+\end{equation*}
+若 $\alpha=+\infty$，不等式自明。只要证明 $0\leq\alpha<+\infty$ 的情况。要证 $\varlimsup_{n\to\infty}\sqrt[n]{a_n}\leq\alpha$，只要证明 $\forall\varepsilon>0$，有 $\varlimsup_{n\to\infty}\sqrt[n]{a_n}\leq\alpha+\varepsilon$。由\BookLink{eq:1.6.2:1}{式（1）}，$\forall\varepsilon>0$，$\exists N>0$，当 $i\geq N$ 时，
+\begin{equation*}
+\frac{a_{i+1}}{a_i}<\alpha+\varepsilon.
+\BookTag{1.6.2}{2}
+\end{equation*}
+任取 $n>N$，\BookLink{eq:1.6.2:2}{上式}中令 $i=N,N+1,\dots,n-2,n-1$，将所得的 $n-N$ 个不等式相乘，得
+\[
+\frac{a_{N+1}}{a_N}\frac{a_{N+2}}{a_{N+1}}\cdots\frac{a_{n-1}}{a_{n-2}}\frac{a_n}{a_{n-1}}
+<(\alpha+\varepsilon)^{n-N}.
+\]
+此即
+\[
+a_n<a_N(\alpha+\varepsilon)^{-N}\cdot(\alpha+\varepsilon)^n=M(\alpha+\varepsilon)^n,
+\]
+其中 $M\equiv a_N(\alpha+\varepsilon)^{-N}$。从而 $\sqrt[n]{a_n}<\sqrt[n]{M}(\alpha+\varepsilon)$。令 $n\to\infty$，取上极限得
+\[
+\varlimsup_{n\to\infty}\sqrt[n]{a_n}\leq\varlimsup_{n\to\infty}\sqrt[n]{M}(\alpha+\varepsilon)=\alpha+\varepsilon.
+\]
+由 $\varepsilon>0$ 的任意性，即得欲证的不等式。
+
+\BookExample{1.6.3} 证明：对任意正数序列 $\{x_n\}$，有
+\[
+\varlimsup_{n\to\infty}n\left(\frac{1+x_{n+1}}{x_n}-1\right)\geq 1,
+\]
+并举例说明右端数 $1$ 是最佳估计（即把右端 $1$ 改换成任意比 $1$ 大的数，不等式不再成立）。
+
+\BookLead{证} $1^\circ$（用反证法证明不等式。）设 $\varlimsup_{n\to\infty}n\left(\dfrac{1+x_{n+1}}{x_n}-1\right)<1$，则 $\exists N>0$，当 $n\geq{}$%

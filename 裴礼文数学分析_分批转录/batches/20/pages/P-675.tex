@@ -1,0 +1,71 @@
+\SourcePage{675}{657}
+\[
+\left( \int_{\varphi(y)}^{\psi(y)} f(x, y) \, dx \right)'_y = \int_{\varphi(y)}^{\psi(y)} f_y'(x, y) \, dx + f(\psi(y), y) \psi'(y) - f(\varphi(y), y) \varphi'(y).
+\]
+
+3) 若  $f(x, y)$  在  $[a, b; c, d]$  上连续, 则
+
+\[
+\int_c^d dy \int_a^b f(x, y) \, dx = \int_a^b dx \int_c^d f(x, y) \, dy.
+\]
+
+\BookExample*{7.1.4} 设  $F(y) = \int_a^b f(x) |y - x| \, dx$ , 其中  $a < b$ , 而  $f(x)$  为可微函数, 求  $F''(y)$ . (湖北大学)
+
+\BookLead{解} 当  $y \in (a, b)$  时,
+
+\[
+F(y) = \int_a^b f(x) |y - x| \, dx = \int_a^y f(x) (y - x) \, dx + \int_y^b f(x) (x - y) \, dx.
+\]
+
+于是,  $F'(y) = \int_a^y f(x) \, dx - \int_y^b f(x) \, dx$ ,  $F''(y) = f(y) + f(y) = 2f(y)$ .
+
+当  $y > b$  时,  $F(y) = \int_a^b f(x) (y - x) \, dx$ ,  $F'(y) = \int_a^b f(x) \, dx$ ,  $F''(y) = 0$ .
+
+同理,  $y < a$  时,  $F''(y) = 0$ . 因此
+
+\[
+F''(y) = \begin{cases}
+2f(y), & a<y<b,\\
+0, & y<a\text{ 或 }y>b.
+\end{cases}
+\]
+
+在 $y=a$ 处，$F'$ 的左、右导数分别为 $0$ 与 $2f(a)$，故 $F''(a)$ 存在当且仅当 $f(a)=0$，此时 $F''(a)=0$。同理，$F''(b)$ 存在当且仅当 $f(b)=0$，此时 $F''(b)=0$。
+
+\BookLead{\textsuperscript{new}\,练习 1}\label{exercise:ex:7.1.4:1} 设  $f(x)$ 在 $[a,b]$（$0\in[a,b]$）上严格递增, 有连续导数,  $f(0) = 0$ ,  $f^{-1}$  表示  $f$  的反函数. 求证:
+
+\[
+\int_0^{f(x)} (x - f^{-1}(u)) \, du = \int_0^x f(t) \, dt. \text{ (华东师范大学)}
+\]
+
+\BookLead{提示} 可证原式两端关于 $x$ 的导数相等，即左端等于右端加常数 $C$。令 $x=0$，两端均为 $0$，故 $C=0$。
+
+\BookLead{再提示} $(\text{右端})'$ 等于  $\left( \int_0^x f(t) \, dt \right)'_x = f(x)$。
+
+\[
+\begin{aligned} \text{(左端)'} &= \left[ \int_0^{f(x)} (x - f^{-1}(u)) \, du \right]'_x \\ &= \int_0^{f(x)} (x - f^{-1}(u))'_x \, du + [x - f^{-1}(f(x))] f'(x) = f(x). \end{aligned}
+\]
+
+\[
+\begin{aligned} \text{（或）(左端)'} &= \left[ \int_0^{f(x)} (x - f^{-1}(u)) \, du \right]'_x = \left[ \int_0^{f(x)} x \, du - \int_0^{f(x)} f^{-1}(u) \, du \right]'_x, \\ &= [xf(x)]' - f^{-1}(f(x)) f'(x) = f(x) + xf'(x) - xf'(x) = f(x). \end{aligned}
+\]
+
+总之，$(\text{左端})'=(\text{右端})'$。故
+
+\[
+\int_0^{f(x)} (x - f^{-1}(u)) \, du = \int_0^x f(t) \, dt + C \text{ (} C \text{ 是任意常数).}
+\]
+
+令  $x = 0$  (注意  $f(0) = 0$ ), 知  $C = 0$ . 欲证的等式获证.
+
+\BookLead{\textsuperscript{new}\,练习 2}\label{exercise:ex:7.1.4:2} 设  $(t, x) \in [0, T) \times [a, b]$ ,  $u(t, x) \geq 0$ , 有二阶连续偏导数, 对  $t$  是凸函数, 且满足:
+
+\[
+\phantomsection\label{cond:7.1.4:2:1}\text{1)}\quad \frac{\partial u(t, x)}{\partial t} = \frac{\partial^2 u(t, x)}{\partial x^2} - u(t, x), \forall (t, x) \in [0, T) \times [a, b];
+\]
+
+\[
+\phantomsection\label{cond:7.1.4:2:2}\text{2)}\quad \frac{\partial u(t, a)}{\partial x} = \frac{\partial u(t, b)}{\partial x} = 0, \forall t \in [0, T).
+\]
+
+

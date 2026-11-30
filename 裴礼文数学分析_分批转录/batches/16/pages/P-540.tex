@@ -1,0 +1,63 @@
+\SourceBoundary{540}{522}
+之和的 Fourier 级数等于它们的 Fourier 级数之和(同类项合并)。
+
+(3) 由 Fourier 级数的定义及正弦、余弦函数系的正交性易知, 三角多项式  $\frac{a_0}{2} + \sum_{k=1}^n (a_k \cos kx + b_k \sin kx)$  的 Fourier 级数是它本身。
+
+(4) 若  $f(x)$  在  $[-\pi, \pi]$  上正常可积, 或有奇点但绝对可积, 有如下的 Fourier 级数:  $f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)$ , 则不论此级数是否收敛, 若收敛, 也不管是否收敛于  $f(x)$ , 恒可逐项积分:
+
+\[
+\int_0^x \left( f(t) - \frac{a_0}{2} \right) dt = \sum_{n=1}^{\infty} \int_0^x (a_n \cos nt + b_n \sin nt) dt, x \in [-\pi, \pi],
+\]
+
+并且此式必是函数  $\varphi(x) \equiv \int_0^x \left( f(t) - \frac{a_0}{2} \right) dt$  在  $[-\pi, \pi]$  上的 Fourier 展开式。
+
+\par\noindent\phantomsection\label{property:5.4:termwise-derivative}（5）若  $f(x)$  连续、分段光滑,  $f(\pi) = f(-\pi)$ , 有 Fourier 展开式:
+
+\[
+f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx), x \in [-\pi, \pi].
+\]
+
+则逐项求导之后, 便得到  $f'(x)$  的 Fourier 级数
+
+\[
+f'(x) \sim \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)'.
+\]
+
+若附加  $f'(x)$  分段光滑的条件, 则  $f'$  的 Fourier 级数收敛于
+
+\[
+\frac{f'(x+0) + f'(x-0)}{2}, \quad x \in (-\pi, \pi).
+\]
+
+若再加上  $f'(x)$  连续的条件, 则得  $f'(x)$  的 Fourier 展开式:
+
+\[
+f'(x) = \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)', x \in (-\pi, \pi).
+\]
+
+若  $f'(-\pi) = f'(\pi)$ , 则此展开式对于  $\pm\pi$  也成立。
+
+\BookExample*{5.4.7} 设  $f(x) = \pi - x, x \in (0, \pi)$ 。
+
+1) 将  $f(x)$  展开为正弦级数;
+2) 写出和函数的表达式, 绘出和函数图形;
+3) 该级数在  $(0, \pi)$  内是否一致收敛。(厦门大学)
+
+\BookLead{解} 1) 将  $f(x)$  作奇延拓到  $[-\pi, 0]$  上, 求延拓后的函数在  $[-\pi, \pi]$  上的 Fourier 级数. 这时
+
+\[
+a_n = 0 \quad (n = 0, 1, 2, \dots),
+\]
+
+\[
+\begin{aligned}
+b_n &= \frac{2}{\pi} \int_0^\pi (\pi - x) \sin nx dx \\
+&= -\frac{2}{n\pi} (\pi - x) \cos nx \Big|_0^\pi - \frac{2}{n\pi} \int_0^\pi \cos nx\,dx = \frac{2}{n}.
+\end{aligned}
+\]
+
+因延拓后的函数分段光滑, 根据收敛定理,
+
+\[
+f(x) = \sum_{n=1}^{\infty} \frac{2}{n} \sin nx, \text{当 } x \in (0, \pi) \text{ 时.}
+\]

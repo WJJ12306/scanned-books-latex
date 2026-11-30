@@ -1,0 +1,28 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=6.4mm,y=6.4mm]
+\draw[axis] (-5.85,0) -- (5.86,0) node[right] {$x$};
+% The y-axis is also the left-hand vertical asymptote.
+\draw[axis] (0,-.38) -- (0,6.55) node[above] {$y$};
+\draw[asymptote] (-5.55,4.55) -- (-.84,-.16);
+\draw[asymptote] (-1,0) -- (5.43,6.43);
+\draw[curve,domain=-5.55:-2,samples=84] plot (\x,{-(\x+2)*exp(-1/\x)});
+\draw[curve,domain=-2:-.758,samples=100] plot (\x,{(\x+2)*exp(-1/\x)});
+\draw[curve] (.13,{2.13*exp(-1/.13)}) -- (.15,{2.15*exp(-1/.15)});
+\draw[curve,domain=.15:5.43,samples=130] plot (\x,{(\x+2)*exp(-1/\x)});
+\draw[guide] ({2/3},0) -- ({2/3},{(2+2/3)*exp(-1.5)});
+\fpoint{-2,0}
+\fopen{0,0}
+\xtick{-2}{-2}
+\node[below=3bp] at (-1,0) {$-1$};
+\draw[edge line] (0,1) -- ++(2bp,0);
+\node[above left] at (0,1) {$1$};
+\node[below=1bp] at ({2/3},0) {$\frac23$};
+\node[below left=1bp] at (0,0) {$O$};
+\node[above right] at (-5.15,4.15) {$y=-x-1$};
+\node[above,rotate=45] at (3.95,4.95) {$y=x+1$};
+\node[below left] at (-3.37,1.64) {$y=f(x)$};
+\node[below right] at (3.45,4.08) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

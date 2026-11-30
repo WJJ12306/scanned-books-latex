@@ -1,0 +1,61 @@
+\SourcePage{821}{803}
+如此
+\[
+\oint_{L^+}\cdots = \oint_{C_\varepsilon^+}\cdots = \oint_{C_\varepsilon^+} u \frac{\partial \ln r}{\partial \mathbf{n}} ds - \oint_{C_\varepsilon^+} \ln r \frac{\partial u}{\partial \mathbf{n}} ds \stackrel{\text{记}}{=} I_1-I_2. \BookTag{exercise:7.3.19}{4}
+\]
+
+利用 Green 公式,
+
+\[
+I_2 = \oint_{C_\varepsilon} \ln r \frac{\partial u}{\partial \mathbf{n}} ds = \ln \varepsilon \oint_{C_\varepsilon} \left[ \frac{\partial u}{\partial x} \cos(\mathbf{n}, x) + \frac{\partial u}{\partial y} \cos(\mathbf{n}, y) \right] ds = \ln \varepsilon \iint_{S_\varepsilon} \Delta u dx dy = 0. \BookTag{exercise:7.3.19}{5}
+\]
+
+注意在  $C_\varepsilon$  上,  $\left. \frac{\partial \ln r}{\partial \mathbf{n}} \right|_{r=\varepsilon} = \left. \frac{\partial \ln r}{\partial r} \right|_{r=\varepsilon} = \left. \frac{1}{r} \right|_{r=\varepsilon} = \frac{1}{\varepsilon}$ , 因此
+
+\[
+I_1 = \oint_{C_\varepsilon^+} u \frac{\partial \ln r}{\partial \mathbf{n}} ds = \frac{1}{\varepsilon} \oint_{C_\varepsilon} u ds. \BookTag{exercise:7.3.19}{6}
+\]
+
+\BookLink{eq:exercise:7.3.19:5}{(5)}、\BookLink{eq:exercise:7.3.19:6}{(6)}代入\BookLink{eq:exercise:7.3.19:4}{(4)}并应用中值定理,可知
+
+\[
+\frac{1}{2\pi} \oint_L \left( u \frac{\partial \ln r}{\partial \mathbf{n}} - \ln r \frac{\partial u}{\partial \mathbf{n}} \right) ds = \frac{1}{2\pi \varepsilon} \oint_{C_\varepsilon} u ds = \frac{1}{2\pi \varepsilon} u(Q) \oint_{C_\varepsilon} ds = u(Q) \quad (\text{其中 } Q \text{ 是 } C_\varepsilon \text{ 上某一点}).
+\]
+
+令  $\varepsilon \rightarrow 0$ , 得  $u(Q) \rightarrow u(x_0, y_0)$ . 于是证得 1) 对任意  $(x_0, y_0)$  成立.
+
+最后在\BookLink{eq:exercise:7.3.19:2}{式(2)}中令  $L = C_r$ , 注意在  $C_r$  上  $\frac{\partial \ln r}{\partial \mathbf{n}} = \frac{1}{r}$ ,  $\oint_{C_r} \ln r \frac{\partial u}{\partial \mathbf{n}} ds = \ln r \oint_{C_r} \frac{\partial u}{\partial \mathbf{n}} ds = 0$ , 便得\BookLink{eq:exercise:7.3.19:3}{式(3)}.
+
+\BookExercise{7.3.20} 试证:若  $f(u)$  为连续函数,且  $C$  为逐段光滑的封闭围线,则
+
+\[
+\oint_C f(x^2 + y^2) (x dx + y dy) = 0.
+\]
+
+(湖南大学)
+
+\BookLead{提示}  $\frac{1}{2} \int_a^{x^2+y^2} f(t) dt$  是  $f(x^2 + y^2) (x dx + y dy)$  的原函数.
+
+\BookExercise{7.3.21} 试求  $\frac{(x^2 + 2xy + 5y^2) dx + (x^2 - 2xy + y^2) dy}{(x + y)^3}$  的原函数.
+
+\BookLead{提示} 直接能写出原函数的部分先写出(原函数),不能直接写出原函数的部分,可通过曲线积分来计算.
+
+\BookLead{再提示} 1° 原式 =  $\frac{(x + y)^2 dx + (x + y)^2 dy}{(x + y)^3} + \frac{4y^2 dx - 4xy dy}{(x + y)^3} \stackrel{\text{记}}{=} H_1 + H_2$ ,
+
+其中  $H_1 = \frac{d(x + y)}{x + y} = d \ln|x+y|$ . 故  $H_1$  的原函数  $u_1 = \ln|x+y| + C$ .
+
+2° (剩下部分) 记  $P = \frac{4y^2}{(x + y)^3}$ ,  $Q = \frac{-4xy}{(x + y)^3}$  (不难验证:  $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$ ).
+
+ $H_2$  的原函数（在 $x+y>0$ 且 $y>0$ 时，可沿 $(0,1)\rightarrow(0,y)\rightarrow(x,y)$ 计算积分）
+
+\[
+u_2 = \int_{(0,1)}^{(0,y)} \frac{4y^2 dx - 4xy dy}{(x + y)^3} + \int_{(0,y)}^{(x,y)} \frac{4y^2 dx - 4xy dy}{(x + y)^3} = 0 + \frac{2x^2 + 4xy}{(x + y)^2}.
+\]
+
+3° 所求的原函数:  $u = u_1 + u_2 = \ln|x+y| + \frac{2x^2 + 4xy}{(x + y)^2} + C$。对所得式求偏导可验证它在 $x+y\ne 0$ 上成立，两个半平面可各取任意积分常数 $C$。
+
+\BookLead{注} $H_2$  的原函数,当起点选得不同时,答案也会不同.例如在 $x+y>0$ 且 $x>0$ 时，若以 $(1,0)$  为起点,沿  $(1, 0) \rightarrow (x, 0) \rightarrow (x, y)$  求积分,则
+
+\[
+\begin{aligned} u_2 &= \int_{(1,0)}^{(x,0)} \frac{4y^2 dx - 4xy dy}{(x + y)^3} + \int_{(x,0)}^{(x,y)} \frac{4y^2 dx - 4xy dy}{(x + y)^3} = 0 - 4x \int_0^y \frac{t\,dt}{(x+t)^3} \\ &= 2x \int_0^y t\,d\frac{1}{(x+t)^2} = 2x \left[ \frac{y}{(x + y)^2} - \int_0^y \frac{dt}{(x+t)^2} \right] \end{aligned}
+\]

@@ -1,0 +1,45 @@
+\SourcePage{572}{554}
+（ii）设 $x_0\in(a,b)$ 取定，对任意 $y\in[c,d]$，有 $\lim_{x\to x_0}f(x,y)\overset{\text{存在}}=g(y)$。以下重极限均在 $x\ne x_0$ 的点上取。
+
+试证：如下两论断等价：
+
+（A）重极限 $\lim_{\substack{x\to x_0\\y\to y_0}}f(x,y)=g(y_0)$ 对于任意 $y_0\in[c,d]$ 成立；
+
+（B）当 $x\to x_0$ 时，$f(x,y)\to g(y)$ 关于 $y\in[c,d]$ 一致。
+
+当两论断都成立时，$g(y)$ 在 $[c,d]$ 上一致连续。（北京大学）
+
+\BookLead{证} $1^\circ$（（A）$\Rightarrow$（B）.）已知 $\lim_{\substack{x\to x_0\\y\to y_0}}f(x,y)=g(y_0)$ 对任意 $y_0\in[c,d]$ 成立。因此，对每个 $y_0\in[c,d]$，$\forall\varepsilon>0$，$\exists\delta=\delta_{y_0}>0$，当 $0<|x-x_0|<\delta$、$|y-y_0|<\delta$（即 $y\in U(y_0,\delta)$）时，有
+\[
+|f(x,y)-g(y_0)|<\varepsilon. \BookTag{6.1.16}{1}
+\]
+在此式中，将 $y\in U(y_0,\delta)\cap[c,d]$ 固定，令 $x\to x_0$，则得
+\[
+|g(y)-g(y_0)|\leq\varepsilon. \BookTag{6.1.16}{2}
+\]
+此式表明，$g$ 在 $[c,d]$ 上连续，从而一致连续（Cantor 定理）。
+
+如此，开邻域 $U(y_0,\delta_{y_0})$（$y_0\in[c,d]$）组成 $[c,d]$ 的开覆盖。根据有限覆盖定理，可选取有限子覆盖 $U(y_k,\delta_{y_k})$（$k=1,2,\dots,m$）。取 $\overline{\delta}=\min_{1\leq k\leq m}\delta_{y_k}$。当 $0<|x-x_0|<\overline{\delta}$ 时，对每个 $y\in[c,d]$，取使 $y\in U(y_k,\delta_{y_k})$ 的 $k$，由式\BookLink{eq:6.1.16:1}{（1）}和\BookLink{eq:6.1.16:2}{（2）}有
+\[
+|f(x,y)-g(y)|\leq|f(x,y)-g(y_k)|+|g(y_k)-g(y)|<2\varepsilon.
+\]
+
+$2^\circ$（（B）$\Rightarrow$（A）.）已知当 $x\to x_0$ 时，$f(x,y)\to g(y)$ 关于 $y\in[c,d]$ 一致。因此，$\forall\varepsilon>0$，$\exists\delta_{\text{横向}}>0$（横向指 $x$ 的变化范围），当 $x\in(a,b)$、$0<|x-x_0|<\delta_{\text{横向}}$ 时，就有
+\[
+|f(x,y)-g(y)|<\varepsilon\quad(\forall y\in[c,d]). \BookTag{6.1.16}{3}
+\]
+任意取定 $y_0\in[c,d]$。由条件（i），$x$ 固定时 $f(x,y)$ 对 $y$ 连续。因此在式\BookLink{eq:6.1.16:3}{（3）}中，固定 $x=x_1$（$0<|x_1-x_0|<\delta_{\text{横向}}$），则对于上述任意 $\varepsilon>0$，存在 $\delta_{x_1}>0$，当 $|y-y_0|<\delta_{x_1}$ 时，有 $|f(x_1,y)-f(x_1,y_0)|<\varepsilon$。于是
+\[
+\begin{aligned}
+&|g(y)-g(y_0)|\\
+&\quad\leq|g(y)-f(x_1,y)|+|f(x_1,y)-f(x_1,y_0)|+|f(x_1,y_0)-g(y_0)|<3\varepsilon.
+\end{aligned}
+\]
+这说明 $g$ 在 $[c,d]$ 上连续，从而一致连续（Cantor 定理）。故 $\forall\varepsilon>0$，$\exists\delta_{\text{竖向}}>0$（竖向指 $y$ 的变化范围），当 $y,y_0\in[c,d]$、$|y-y_0|<\delta_{\text{竖向}}$ 时，有
+\[
+|g(y)-g(y_0)|<\varepsilon. \BookTag{6.1.16}{4}
+\]
+取 $\delta=\min\{\delta_{\text{横向}},\delta_{\text{竖向}}\}$，则当 $0<|x-x_0|<\delta$ 且 $|y-y_0|<\delta$ 时，由\BookLink{eq:6.1.16:3}{（3）}、\BookLink{eq:6.1.16:4}{（4）}得
+\[
+|f(x,y)-g(y_0)|\leq|f(x,y)-g(y)|+|g(y)-g(y_0)|<2\varepsilon,
+\]

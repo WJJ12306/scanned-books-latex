@@ -1,0 +1,48 @@
+\SourcePage{567}{549}
+将  $x, y$  固定, 上式对一切  $z \in E$  成立, 因而有
+
+\[
+\rho(x, E) \leq \rho(x, y) + \inf_{z\in E}\rho(y,z) = \rho(x, y) + \rho(y, E).
+\]
+
+\BookExample{6.1.3} 设  $A, B \subseteq \mathbf{R}^m, x \in \mathbf{R}^m$ , 试证:  $\rho(A, B) \leq \rho(x, A) + \rho(x, B)$ .
+
+\BookLead{提示} 对  $x \in \mathbf{R}^m, y \in A, z \in B$ , 应用距离的三角不等式  $\rho(y, z) \leq \rho(x, y) + \rho(x, z)$ .
+
+\BookHeading{c. 利用开集、闭集的定义}
+
+\BookExample{6.1.4} 若  $E \subseteq \mathbf{R}^m$  为闭集, 试证  $x \in E$  的充要条件是  $\rho(x, E) = 0$ .
+
+\BookLead{证} 必要性明显, 只证明充分性. 若  $\rho(x, E) = 0$ , 即  $\inf_{y\in E}\rho(x,y) = 0$ , 由确界定义知:  $\exists y_n \in E$ , 使得  $|y_n - x| \rightarrow 0$  (当  $n \rightarrow \infty$  时). 如此，$x$ 属于 $E$ 的闭包，故 $x\in\overline E=E$ . 证毕.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.1.5}\ensuremath{\star\star}\,\textbf{例 6.1.5}\quad 设  $E \subseteq \mathbf{R}^m, r > 0$  为常数,
+
+\[
+A \equiv \{x \mid x \in \mathbf{R}^m, \rho(x, E) < r\}, B = \{x \mid x \in \mathbf{R}^m, \rho(x, E) \leq r\}.
+\]
+
+试证: 1)  $A$  为开集; 2)  $B$  为闭集.
+
+\BookLead{证} 利用\BookLink{ex:6.1.2}{例 6.1.2} 的结果, 易知  $\forall x, y \in \mathbf{R}^m$ , 有
+
+\[
+|\rho(x, E) - \rho(y, E)| \leq \rho(x, y).
+\]
+
+从而可知  $f(x) = \rho(x, E)$  是  $x$  的连续函数(更确切地说是一致连续函数, 见\BookLink{ex:6.1.29}{例 6.1.29}). 由此易知,  $A$  为开集,  $B$  为闭集(见\BookLink{ex:6.1.25}{例 6.1.25}).
+
+\BookHeading{d. 利用边界的定义与聚点性质}
+
+\BookExample*{6.1.6} 设  $E \subseteq \mathbf{R}^m$ , 试证  $E$  的边界  $\partial E$  为闭集.
+
+\BookLead{证} 设  $x_0$  为  $\partial E$  的任一聚点, 我们要证明  $x_0 \in \partial E$ . 为此我们要证  $x_0$  的任一  $\delta$  邻域  $U(x_0, \delta) = \{x \mid |x - x_0| < \delta\}$  里既含有  $E$  的点, 也含有不是  $E$  的点. 根据聚点定义, 至少  $\exists x_1 \in U_0(x_0, \delta) \cap \partial E$ . (这里  $U_0(x_0, \delta)$  表示  $x_0$  的空心邻域  $U_0(x_0, \delta) = \{x \mid 0 < |x - x_0| < \delta\}$ .)
+
+因为  $x_1 \in U_0(x_0, \delta)$ , 只要取  $\delta_1 = \min \{|x_0 - x_1|, \delta - |x_0 - x_1|\}$ , 则  $x_1$  的邻域  $U(x_1, \delta_1) \subseteq U(x_0, \delta)$ .
+
+又因  $x_1 \in \partial E$ , 所以  $U(x_1, \delta_1)$  中既含有  $E$  中的点. 又含有不是  $E$  的点. 由于  $U(x_1, \delta_1) \subseteq U(x_0, \delta)$ , 所以  $U(x_0, \delta)$  中既含有  $E$  中的点, 也含有不是  $E$  中的点. 由  $\delta > 0$  的任意性, 这就证明了  $x_0$  是  $E$  的边界点, 故  $x_0 \in \partial E$ . 证毕.
+
+\BookExample*{6.1.7} 设  $E \subseteq \mathbf{R}^m$ , 试证  $\partial \overline{E} \subseteq \partial E$ .
+
+\BookLead{证} 设  $x_0 \in \partial \overline{E}$ , 我们要证明  $x_0 \in \partial E$ , 即要证明  $x_0$  为  $E$  的边界点; 亦即要证明  $\forall \delta > 0$ , 在  $U(x_0, \delta)$  中既有  $E$  的点也有不是  $E$  的点. 因  $x_0 \in \partial \overline{E}$ , 所以  $U(x_0, \delta)$  中既有  $\overline{E}$  中的点, 又含有不是  $\overline{E}$  中的点. 设  $x_1 \in U(x_0, \delta) \cap \overline{E}, x_2 \in U(x_0, \delta) \setminus \overline{E}$ .
+
+若  $x_1 \in E$ , 则说明  $U(x_0, \delta)$  中有  $E$  的点; 若  $x_1 \in \overline{E} \setminus E$ , 则  $x_1$  为  $E$  的聚点. 仿\BookLink{ex:6.1.6}{上例}证法, 可知存在邻域  $U(x_1, \delta_1) \subseteq U(x_0, \delta)$ , 因  $x_1$  为  $E$  的聚点, 故  $U(x_1,\delta_1)$  中有  $E$  中的点, 从而知  $U(x_0, \delta)$  中有  $E$  的点.

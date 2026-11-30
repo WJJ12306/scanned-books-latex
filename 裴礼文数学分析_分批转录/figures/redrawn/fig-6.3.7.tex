@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.2mm,y=9.2mm]
+\coordinate (O) at (0,0);
+\coordinate (A) at (1.8,1.8);
+\coordinate (B) at (-1.15,-2.35);
+\draw[edge line] (-2.75,0) -- (2.53,0) node[below left] {界面};
+\draw[edge line] (0,-2.66) -- (0,2.65) node[left] {法线};
+\draw[guide] (0,1.8) -- (A) -- (1.8,0) (-1.15,0) -- (B) -- (0,-2.35);
+\draw[curve] (A) -- (O) -- (B);
+\draw[axis] ($(A)!.52!(O)$) -- ($(A)!.76!(O)$);
+\draw[axis] ($(O)!.32!(B)$) -- ($(O)!.57!(B)$);
+\draw[edge line] (0,.61) arc[start angle=90,end angle=45,radius=.61];
+\draw[edge line] (0,-.67) arc[start angle=270,end angle=244,radius=.67];
+\node[above right] at (.055,.68) {$\alpha$};
+\node[below left] at (0,-.69) {$\beta$};
+\node[above] at (.9,1.8) {$x$};
+\node[right] at (1.8,.92) {$a$};
+\node[left] at (-1.15,-1.21) {$b$};
+\node[below] at (-.575,-2.35) {$l-x$};
+\fpoint{A}
+\fpoint{B}
+\node[right] at (A) {$A$};
+\node[below left] at (B) {$B$};
+\node[below right] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

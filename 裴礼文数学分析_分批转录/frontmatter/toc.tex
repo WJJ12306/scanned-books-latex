@@ -1,0 +1,50 @@
+% 原印目录页面的版式。数据与链接目标由构建正文.py 写入 build/toc.tex。
+\newcommand{\BookTocStart}{%
+  \clearpage
+  \begingroup
+  \edef\BookTocFirstFolio{\number\value{page}}%
+  \let\BookTocPreviousPage\thepage%
+  \pagenumbering{Roman}%
+  \pagestyle{fancy}%
+  \markboth{目录}{目录}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\parindent}{0pt}%
+  \fontsize{11}{12.7}\selectfont}
+\newcommand{\BookTocEnd}{%
+  \clearpage
+  \addtocounter{page}{\numexpr\BookTocFirstFolio-1\relax}%
+  \global\let\thepage\BookTocPreviousPage
+  \endgroup}
+\newcommand{\BookTocPage}[1]{%
+  \clearpage
+  \SourcePage{#1}{0}%
+  \ifnum#1=10\relax
+    \thispagestyle{empty}%
+    \pdfbookmark[0]{目录}{front-contents}%
+    \vspace*{9mm}%
+    {\centering\bfseries\zihao{2}目\qquad 录\par}%
+    \vspace{11mm}%
+  \fi}
+\newcommand{\BookTocRow}[4]{%
+  \par
+  \if C#1%
+    \vspace{3mm}\noindent{\bfseries\BookTocLabel{#2}{#3}{#4}}\par\vspace{1.3mm}%
+  \else
+    \if S#1\noindent\hspace*{1.5em}{\bfseries\BookTocLabel{#2}{#3}{#4}}%
+    \else\noindent\hspace*{3.1em}%
+      \if U#1\BookTocLabel{#2}{#3}{#4}\else\BookTocNamed{#2}{#3}{#4}\fi
+    \fi\par
+  \fi}
+\newcommand{\BookTocFiller}{\unskip\,\nobreak\dotfill\,\nobreak}
+\newcommand{\BookTocLabel}[3]{%
+  \ifcsname r@#1\endcsname
+    \hyperref[#1]{#2\BookTocFiller #3}%
+  \else
+    #2\BookTocFiller #3%
+  \fi}
+\newcommand{\BookTocNamed}[3]{\hyperlink{#1}{#2\BookTocFiller #3}}
+\newcommand{\BookTocItem}[2]{\mbox{\hyperlink{#1}{#2}}}
+\newcommand{\BookTocInline}[1]{%
+  \par{\raggedright\hangindent=5em\noindent\hspace*{5em}#1\par}}
+\providecommand{\BookTocData}{build/toc.tex}
+\InputIfFileExists{\BookTocData}{}{\tableofcontents}

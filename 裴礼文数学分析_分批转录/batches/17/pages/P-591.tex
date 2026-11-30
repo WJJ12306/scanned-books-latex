@@ -1,0 +1,52 @@
+\SourcePage{591}{573}
+\BookHeading{三、偏导数转化为极限}
+
+\BookLead{要点} 利用偏导数的定义，有些关于偏导数的问题可转化为相应的极限问题。
+
+\BookExample{6.2.8} 设 $f_x', f_y', f_{yx}''$ 在 $(x_0,y_0)$ 的某邻域内存在，$f_{yx}''$ 在点 $(x_0,y_0)$ 处连续。证明 $f_{xy}''(x_0,y_0)$ 存在，且 $f_{xy}''(x_0,y_0)=f_{yx}''(x_0,y_0)$。
+
+\BookLead{证} $1^\circ$（将混合偏导数转化为累次极限。）根据偏导数定义，若 $f_{xy}''$ 存在，则
+\[
+\begin{aligned}
+f_{xy}''(x_0,y_0)&=\lim_{\Delta y\to0}\frac{f_x'(x_0,y_0+\Delta y)-f_x'(x_0,y_0)}{\Delta y}\\
+&=\lim_{\Delta y\to0}\frac1{\Delta y}\left[
+\lim_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0+\Delta y)}{\Delta x}\right.\\
+&\hspace{8em}\left.-\lim_{\Delta x\to0}\frac{f(x_0+\Delta x,y_0)-f(x_0,y_0)}{\Delta x}\right]\\
+&=\lim_{\Delta y\to0}\lim_{\Delta x\to0}\frac{W}{\Delta x\Delta y},
+\end{aligned}
+\]
+其中 $W=f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0+\Delta y)-f(x_0+\Delta x,y_0)+f(x_0,y_0)$。
+同理可证 $f_{yx}''(x_0,y_0)=\lim_{\Delta x\to0}\lim_{\Delta y\to0}W/(\Delta x\Delta y)$。
+
+$2^\circ$（证明全面极限 $\lim_{(\Delta x,\Delta y)\to(0,0)}W/(\Delta x\Delta y)$ 存在，且等于 $f_{yx}''(x_0,y_0)$。）令
+\[
+\psi(y)=f(x_0+\Delta x,y)-f(x_0,y).
+\]
+应用两次微分中值定理，
+\[
+\begin{aligned}
+\frac{W}{\Delta x\Delta y}
+&=\frac{\psi(y_0+\Delta y)-\psi(y_0)}{\Delta x\Delta y}
+=\frac{\psi'(y_0+\theta_1\Delta y)}{\Delta x}\quad(0<\theta_1<1)\\
+&=\frac{f_y'(x_0+\Delta x,y_0+\theta_1\Delta y)-f_y'(x_0,y_0+\theta_1\Delta y)}{\Delta x}\\
+&=f_{yx}''(x_0+\theta\Delta x,y_0+\theta_1\Delta y)\quad(0<\theta<1).
+\end{aligned}
+\]
+因 $f_{yx}''$ 在 $(x_0,y_0)$ 处连续，故
+\[
+\lim_{(\Delta x,\Delta y)\to(0,0)}\frac{W}{\Delta x\Delta y}
+=\lim_{(\Delta x,\Delta y)\to(0,0)}f_{yx}''(x_0+\theta\Delta x,y_0+\theta_1\Delta y)
+=f_{yx}''(x_0,y_0).
+\]
+
+$3^\circ$ 因 $f_x',f_y'$ 在 $(x_0,y_0)$ 的邻域内存在，对充分小的非零 $\Delta y$，$\lim_{\Delta x\to0}W/\Delta x$ 存在。由累次极限定理（或见前节的\BookLink{exercise:6.1.10}{习题 6.1.10}的提示（4）及再提示），累次极限存在，故
+\[
+f_{xy}''(x_0,y_0)=\lim_{\Delta y\to0}\lim_{\Delta x\to0}\frac{W}{\Delta x\Delta y}
+=\lim_{(\Delta x,\Delta y)\to(0,0)}\frac{W}{\Delta x\Delta y}=f_{yx}''(x_0,y_0).
+\]
+
+\BookHeading{\BookPrintMark{☆} 四、对微分方程作变量替换}
+
+\BookHeading{a. 对自变量作变量替换}
+
+\BookLead{要点} 完成这种替换的关键在于：通过新旧自变量的关系，求出相应导数的关系，再代入方程。

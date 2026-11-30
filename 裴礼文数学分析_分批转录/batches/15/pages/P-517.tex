@@ -1,0 +1,40 @@
+\SourcePage{517}{499}
+因  $\int_0^1 \ln x \, dx = -1$  及  $\frac{x^2}{1-x^2} \ln x = \sum_{n=1}^{\infty} x^{2n} \ln x$ , 故
+
+\[
+\text{上式} = -1 + \int_0^1 \sum_{n=1}^{\infty} x^{2n} \ln x \, dx.
+\]
+
+重复\BookLink{ex:5.2.52}{例 5.2.52} 的证明,可知级数  $\sum_{n=1}^{\infty} x^{2n} \ln x$  虽然在  $[0, 1]$  上不一致收敛,但仍可以在  $[0, 1]$  上逐项积分,因此
+
+\[
+\begin{aligned} \text{上式} &= -1 + \sum_{n=1}^{\infty} \int_0^1 x^{2n} \ln x \, dx = -1 - \sum_{n=1}^{\infty} \frac{1}{(2n+1)^2} \\&=- \sum_{n=0}^{\infty} \frac{1}{(2n+1)^2} \\ &= - \left[ \sum_{n=0}^{\infty} \frac{1}{(2n+1)^2} + \sum_{n=1}^{\infty} \frac{1}{(2n)^2} \right] + \frac{1}{2^2} \sum_{n=1}^{\infty} \frac{1}{n^2} \\ &= - \sum_{n=1}^{\infty} \frac{1}{n^2} + \frac{1}{2^2} \sum_{n=1}^{\infty} \frac{1}{n^2} = -\frac{\pi^2}{6} + \frac{\pi^2}{24} = -\frac{\pi^2}{8}. \end{aligned}
+\]
+
+\BookLead{解 II} (利用内闭一致收敛,逐项积分,再取极限.)  $\forall \alpha, \beta: 0 < \alpha < \frac{1}{2} < \beta < 1$ , 因级数  $\sum_{n=0}^{\infty} x^{2n} = \frac{1}{1-x^2}$  在  $[\alpha, \beta]$  上一致收敛,可知级数  $\sum_{n=0}^{\infty} x^{2n} \ln x = \frac{\ln x}{1-x^2}$  亦在  $[\alpha, \beta]$  上一致收敛. 因此
+
+\[
+\int_{\alpha}^{\beta} \frac{\ln x}{1-x^2} \, dx = \sum_{n=0}^{\infty} \int_{\alpha}^{\beta} x^{2n} \ln x \, dx. \BookTag{5.3.28}{1}
+\]
+
+但
+
+\[
+\left| \int_{\alpha}^{\beta} x^{2n} \ln x \, dx \right| \leq \left| \int_0^1 x^{2n} \ln x \, dx \right| = \frac{1}{(2n+1)^2}.
+\]
+
+所以式\BookLink{eq:5.3.28:1}{（1）}右端的级数关于  $\alpha, \beta \in (0, 1)$  一致收敛. 故
+
+\[
+\begin{aligned} \int_0^1 \frac{\ln x}{1-x^2} \, dx &= \lim_{\substack{\alpha \rightarrow 0^+ \\ \beta \rightarrow 1^-}} \int_{\alpha}^{\beta} \frac{\ln x}{1-x^2} \, dx\\&=\lim_{\substack{\alpha \rightarrow 0^+ \\ \beta \rightarrow 1^-}} \sum_{n=0}^{\infty} \int_{\alpha}^{\beta} x^{2n} \ln x \, dx\\&=\sum_{n=0}^{\infty}\lim_{\substack{\alpha \rightarrow 0^+ \\ \beta \rightarrow 1^-}} \int_{\alpha}^{\beta} x^{2n} \ln x \, dx \\ &= \sum_{n=0}^{\infty} \int_0^1 x^{2n} \ln x \, dx = \sum_{n=0}^{\infty} \frac{-1}{(2n+1)^2} = -\frac{\pi^2}{8}. \end{aligned}
+\]
+
+\BookExample*{5.3.29} 若  $f(x) = \sum_{n=0}^{+\infty} a_n x^n \ (a_n > 0, n = 0, 1, 2, \dots)$  的收敛半径为  $+\infty$ , 且  $\sum_{n=0}^{\infty} a_n n!$  收敛, 则  $\int_0^{+\infty} e^{-x} f(x) \, dx$  也收敛, 且  $\int_0^{+\infty} e^{-x} f(x) \, dx = \sum_{n=0}^{+\infty} a_n n!$ . (东北师范大学)
+
+\begin{align*}
+\text{证}\quad\int_0^{+\infty} e^{-x} f(x) \, dx &= \int_0^{+\infty} (e^{-x} \sum_{n=0}^{+\infty} a_n x^n) \, dx\\&=\lim_{A \rightarrow +\infty} \int_0^A \left[ \sum_{n=0}^{+\infty} (a_n x^n e^{-x}) \right] \, dx \\ &= \lim_{A \rightarrow +\infty} \sum_{n=0}^{+\infty} a_n \left( \int_0^A x^n e^{-x} \, dx \right) \BookTag{5.3.29}{1}
+\end{align*}
+
+\[
+= \sum_{n=0}^{+\infty} a_n \lim_{A \rightarrow +\infty} \int_0^A x^n e^{-x} \, dx \BookTag{5.3.29}{2}
+\]

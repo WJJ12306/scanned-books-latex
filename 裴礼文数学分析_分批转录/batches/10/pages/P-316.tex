@@ -1,0 +1,70 @@
+\SourcePage{316}{298}
+于是 $0\leq\left|\frac1x\int_0^x(C-f(t))\,\mathrm{d}t\right|<\frac\epsilon2+\frac\epsilon2=\epsilon$。若 $C=\pm\infty$，对后段 $[A,x]$ 使用任意实数作下界或上界，即可得相应结论。
+
+\BookLead{\BookPrintMark{☆}\,注} 若 $f(x)$ 连续，则 $F(x)\equiv\int_a^x f(t)\,\mathrm{d}t$ 可导，且 $F'(x)=f(x)$。
+
+若 $f(x)$ 在任一有限区间上可积，只能断言 $F(x)$ 连续，不能断言 $F(x)$ 一定可导。因此这里（包括\BookLink{ex:4.3.21}{上例}）不能直接应用 L'Hospital 法则。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.22}*\,\textbf{例 4.3.22}\quad
+设 $f(x)$ 为 $n$ 次多项式，且
+\begin{equation*}
+\int_0^1 x^k f(x)\,\mathrm{d}x=0\quad(k=1,2,\ldots,n).
+\BookTag{ex:4.3.22}{1}
+\end{equation*}
+试证：
+\[
+\begin{aligned}
+1)\;&f(0)=(n+1)^2\int_0^1 f(x)\,\mathrm{d}x;\\
+2)\;&\int_0^1 f^2(x)\,\mathrm{d}x=\left[(n+1)\int_0^1 f(x)\,\mathrm{d}x\right]^2.
+\end{aligned}
+\]
+（东北师范大学）
+
+\BookLead{证} 既然 $f(x)$ 为 $n$ 次多项式，不妨设
+\begin{equation*}
+f(x)=a_0+a_1x+\cdots+a_n x^n.
+\BookTag{ex:4.3.22}{2}
+\end{equation*}
+于是
+\begin{equation*}
+f(0)=a_0.
+\BookTag{ex:4.3.22}{3}
+\end{equation*}
+利用已知\BookLink{eq:ex:4.3.22:1}{条件（1）}，得
+\begin{equation*}
+\int_0^1 f^2(x)\,\mathrm{d}x=\int_0^1(a_0+a_1x+\cdots+a_n x^n) f(x)\,\mathrm{d}x
+=a_0\int_0^1 f(x)\,\mathrm{d}x.
+\BookTag{ex:4.3.22}{4}
+\end{equation*}
+可见，只要证明了
+\begin{equation*}
+a_0=(n+1)^2\int_0^1 f(x)\,\mathrm{d}x,
+\BookTag{ex:4.3.22}{5}
+\end{equation*}
+代入\BookLink{eq:ex:4.3.22:3}{式（3）}、\BookLink{eq:ex:4.3.22:4}{（4）}，即得结论 1）与 2）。下面我们来证明\BookLink{eq:ex:4.3.22:5}{式（5）}。
+
+由\BookLink{eq:ex:4.3.22:2}{式（2）}，对 $k>-1$，
+\begin{equation*}
+\begin{aligned}
+\int_0^1 x^k f(x)\,\mathrm{d}x
+&=\frac{a_0}{k+1}+\frac{a_1}{k+2}+\cdots+\frac{a_n}{n+k+1}\quad\text{（通分后）}\\
+&=\frac{Q(k)}{(k+1)(k+2)\cdots(k+n+1)},
+\end{aligned}
+\BookTag{ex:4.3.22}{6}
+\end{equation*}
+其中 $Q(k)$ 是关于 $k$ 的次数至多为 $n$ 的多项式。根据\BookLink{eq:ex:4.3.22:1}{式（1）}、\BookLink{eq:ex:4.3.22:6}{（6）}知 $Q(k)=0$（$k=1,2,\ldots,n$）。因此
+\begin{equation*}
+Q(k)=c(k-1)(k-2)\cdots(k-n)\quad\text{（其中 }c\text{ 为某一常数）}.
+\BookTag{ex:4.3.22}{7}
+\end{equation*}
+将\BookLink{eq:ex:4.3.22:7}{（7）}代入\BookLink{eq:ex:4.3.22:6}{（6）}的后一等式，同乘 $k+1$，再令 $k\to-1^+$，则得
+\begin{equation*}
+a_0=(-1)^n(n+1)c;
+\BookTag{ex:4.3.22}{8}
+\end{equation*}
+将\BookLink{eq:ex:4.3.22:7}{（7）}代入\BookLink{eq:ex:4.3.22:6}{（6）}，并令 $k=0$，可得
+\begin{equation*}
+\int_0^1 f(x)\,\mathrm{d}x=\frac{(-1)^n}{n+1}c.
+\BookTag{ex:4.3.22}{9}
+\end{equation*}
+在\BookLink{eq:ex:4.3.22:8}{（8）}、\BookLink{eq:ex:4.3.22:9}{（9）}中消去 $c$，即得 $a_0=(n+1)^2\int_0^1 f(x)\,\mathrm{d}x$。证毕。

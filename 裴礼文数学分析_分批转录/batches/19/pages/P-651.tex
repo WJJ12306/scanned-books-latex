@@ -1,0 +1,35 @@
+\SourcePage{651}{633}%
+连续,有连续一阶偏导数,  $W(P) = (u(x, y), v(x, y))$  是  $D\to\mathbf R^2$ 的映射. 问：对  $D$  上任意两个不同的点  $P_1(x_1, y_1)$  和  $P_2(x_2, y_2)$ , 若  $W(P_1) = W(P_2)$ , 其中  $W(P_i) = (u(x_i, y_i), v(x_i, y_i)) (i = 1, 2)$ , 则在  $P_1, P_2$  之间是否必存在点  $P_\xi$ , 使得 Jacobi 行列式:
+
+\[
+\left. \frac{\partial(u, v)}{\partial(x, y)} \right|_{P_\xi}=0\text{？（北京大学）}
+\]
+
+\BookLead{辨析} 一般不能。取 $D=\mathbf R^2$，$W(x,y)=(e^x\cos y,e^x\sin y)$。令 $P_1=(0,0)$，$P_2=(0,2\pi)$，则 $W(P_1)=W(P_2)=(1,0)$，而
+\[
+\frac{\partial(u,v)}{\partial(x,y)}
+=\begin{vmatrix}e^x\cos y&-e^x\sin y\\ e^x\sin y&e^x\cos y\end{vmatrix}
+=e^{2x}>0.
+\]
+原解沿线段令 $P(t)=P_1+t(P_2-P_1)$，并构造向量值辅助函数 $t[W(P(1))-W(P(0))]-W(P(t))$。两分量各自可用 Rolle 定理，但得到的中间点可能不同，不能推出存在共同的 $\xi$ 使 $\dfrac{d}{dt}W(P(t))\big|_{t=\xi}=0$，故不能据此断言 Jacobi 行列式在该线段上为零。
+
+\BookHeading{※ 二、函数相关}
+
+这里只列出定义和两个重要定理, 如欲了解更多具体内容, 请查看本书第 2 版.
+
+\BookLead{定义} 设函数  $\begin{cases} y_1 = y_1(x_1, \dots, x_n), \\ \dots\dots\dots \\ y_m = y_m(x_1, \dots, x_n) \end{cases}$  (简记作  $\mathbf{y} = \mathbf{y}(\mathbf{x})$ )
+
+在  $\mathbf{x}_0 = (x_{01}, \dots, x_{0n})$  的某邻域内有定义, 又设  $\mathbf{y}(\mathbf{x}_0) = \mathbf{y}_0 = (y_{01}, \dots, y_{0m})$ , 则当且仅当存在函数  $F(y_1, \dots, y_m)$  在  $\mathbf{y}_0$  的任意邻域里不恒为零, 使得
+
+\[
+F(y_1(x_1, \dots, x_n), \dots, y_m(x_1, \dots, x_n)) = 0
+\]
+
+在  $\mathbf{x}_0$  的邻域里成立时,  $y_1, \dots, y_m$  称为在  $\mathbf{x}_0$  处函数相关; 否则称为函数无关. 当且仅当在区域 $D \subseteq \mathbf{R}^n$  内处处函数相关时, 称为在  $D$  内函数相关; 当且仅当在  $D$  内处处函数无关时, 才称在  $D$  内函数无关.
+
+\BookLead{定理 2}\label{thm:6.4:2} 若 $y_1,\dots,y_m$ 在 $\mathbf x_0$ 的某邻域内有连续的一阶偏导数，且 Jacobi 矩阵
+\[
+\frac{\partial(y_1,\dots,y_m)}{\partial(x_1,\dots,x_n)}
+=\left(\frac{\partial y_i}{\partial x_j}\right)_{\substack{i=1,\dots,m\\ j=1,\dots,n}}
+\]
+在点 $\mathbf x_0=(x_{01},\dots,x_{0n})$ 处的秩 $r=m$，则 $y_1,\dots,y_m$ 在 $\mathbf x_0$ 处函数无关。

@@ -1,0 +1,45 @@
+\SourcePage{764}{746}
+对于  $V_3$ , 宜采用柱面坐标, 向  $xOy$  平面投影, 投影区域(在大球面方程令  $z=0$  可得)  $D$  为  $x^2 + y^2 \leq 8$ , 即  $r \leq 2\sqrt{2}$ . 故
+
+\[
+\begin{aligned} \iiint_{V_3} (x^2 + y^2) dV &= \iint_{r \leq 2\sqrt{2}} r dr d\theta \int_{1-\sqrt{9-r^2}}^0 r^2 dz = \int_0^{2\pi} d\theta \int_0^{2\sqrt{2}} r^3 \cdot (-1) (1 - \sqrt{9-r^2}) dr \\ &= \left( 124 - \frac{2}{5} \times 3^5 + \frac{2}{5} \right) \pi. \end{aligned} \BookTag{ex:7.2.22}{4}
+\]
+
+将\BookLink{eq:ex:7.2.22:2}{(2)}、\BookLink{eq:ex:7.2.22:3}{(3)}、\BookLink{eq:ex:7.2.22:4}{(4)}之结果代入\BookLink{eq:ex:7.2.22:1}{(1)}, 得 原积分 =  $\iiint_V (x^2 + y^2) dV = \frac{256}{3} \pi$ .
+
+\BookHeading{三重积分的应用}
+
+\BookLead{要点} 分布在空间的某一物理量, 若它是连续分布的, 具有可加性, 且在每个局部该量的大小与体积成正比, 则该量的总和可用三重积分来计算. 方法可用“元素法”. 即在给定区域里任取一点作为代表点, 在此点处取一任意小的体积元素(称为代表元素), 求出该元素对应的量值, 然后进行积分(加起来).
+
+若该物理量是向量(如力), 则应先求出代表元素所对应的向量的分量; 然后作三重积分(加起来), 求出和向量的相应分量; 最后通过分量表示和向量即可.
+
+元素法的简单应用是求区域( $V$ )的体积:  $V = \iiint_{(V)} dx dy dz$ . (人们有时也用同一字母既表示区域, 又表示它的体积.)
+
+\BookExample{7.2.23} 求给定曲面所围之体积:
+
+\noindent\phantomsection\label{ex:7.2.23:1}1）曲面  $(x^2 + y^2)^2 + z^4 = y$  所围的体积; (南开大学)
+
+\noindent\phantomsection\label{ex:7.2.23:2}\BookPrintMark{☆}\,2）闭曲面  $\left( \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} \right)^2 =\frac{x}{h}$（$a,b,c,h>0$）所围的体积; (东北师范大学)
+
+\noindent\phantomsection\label{ex:7.2.23:3}3）曲面  $\left( \frac{x}{a} \right)^{\frac{2}{5}} + \left( \frac{y}{b} \right)^{\frac{2}{5}} + \left( \frac{z}{c} \right)^{\frac{2}{5}} =1$（$a,b,c>0$）所围的空间区域的体积; (延边大学)
+
+\noindent\phantomsection\label{ex:7.2.23:4}4）$(x^2 + y^2 + z^2)^2 = a^2(x^2 + y^2 - z^2)$  ( $a > 0$ ) 所围的体积.
+
+\BookLead{解} 1) 图形位于  $y \geq 0$  的四个卦限内, 由对称性, 所求体积等于第一卦限部分的4倍. 引用球坐标
+
+\[
+x = r \sin \varphi \cos \theta, \quad y = r \sin \varphi \sin \theta, \quad z = r \cos \varphi,
+\]
+
+曲面方程可写为  $r = \sqrt[3]{\frac{\sin \varphi \sin \theta}{\sin^4 \varphi + \cos^4 \varphi}}$ . 因此
+
+\[
+\begin{aligned}
+V &=4 \int_0^{\frac{\pi}{2}} d\theta \int_0^{\frac{\pi}{2}} d\varphi \int_0^{\sqrt[3]{\frac{\sin \varphi \sin \theta}{\sin^4 \varphi + \cos^4 \varphi}}} r^2\sin\varphi\,dr\\
+&=\frac43 \int_0^{\frac{\pi}{2}} \sin \theta d\theta \int_0^{\frac{\pi}{2}} \frac{\sin^2 \varphi}{\sin^4 \varphi + \cos^4 \varphi} d\varphi\\
+&\overset{t=\tan\varphi}{=}\frac43\int_0^{+\infty}\frac{t^2}{1+t^4}\,dt
+=\frac{\pi\sqrt2}{3}.
+\end{aligned}
+\]
+
+最后的等式可见\BookLink{ex:4.5.1}{例 4.5.1} 的式\BookLink{eq:ex:4.5.1:2}{(2)}及其续算. 或根据 B 函数的变形知\par\nobreak

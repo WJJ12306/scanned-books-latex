@@ -1,0 +1,72 @@
+\SourcePage{704}{686}
+\[
+\begin{aligned}
+D &= \{(x, y) \mid 0 \leq x < +\infty, ax^2 \leq y \leq bx^2\} \\
+&= \{(x, y) \mid 0 \leq y < +\infty, \sqrt{\frac{y}{b}} \leq x \leq \sqrt{\frac{y}{a}}\},
+\end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.1.1}
+\includegraphics[width=.25\linewidth]{figures/redrawn/fig-7.1.1.pdf}\\
+{\small 图 7.1.1}
+\end{minipage}
+\end{center}
+
+如\BookLink{fig:7.1.1}{图 7.1.1}。原点 $(0,0)$ 是被积函数的奇点，但靠近原点时，先对 $x$ 积分所得的函数仅有 $y^{-1/2}$ 阶的可积奇性。该反常二重积分收敛. 事实上,
+
+\[
+\begin{aligned}
+I &= \int_0^{+\infty} dy \int_{\sqrt{\frac{y}{b}}}^{\sqrt{\frac{y}{a}}} \frac{e^{-y}}{x^2} dx = \int_0^{+\infty} e^{-y} \frac{(\sqrt{b} - \sqrt{a})}{\sqrt{y}} dy \\
+&\overset{\text{令 }u=\sqrt{y}}{=} 2(\sqrt{b} - \sqrt{a}) \int_0^{+\infty} e^{-u^2} du = (\sqrt{b} - \sqrt{a}) \sqrt{\pi}.
+\end{aligned}
+\]
+
+该结果虽然是在  $b > a > 0$  的条件下求出的,但若  $a = b$ ,显然结果仍成立. 至于  $a > b > 0$  的情况,只要从积分号下提取因子  $(-1)$ ,可知上述结果仍被保持.
+
+本例的主要目的在于介绍级数解法.
+
+\BookLead{解 V（级数解法）}不妨设  $b > a > 0$ .
+
+\[
+\begin{aligned}
+\frac{e^{-ax^2} - e^{-bx^2}}{x^2} &= e^{-bx^2} \frac{e^{(b-a)x^2} - 1}{x^2} = \sum_{n=1}^{\infty} \frac{1}{n!} e^{-bx^2} (b-a)^n x^{2n-2} \\
+&\overset{\text{令 }n=k+1}{=} \sum_{k=0}^{\infty} \frac{1}{(k+1)!} e^{-bx^2} (b-a)^{k+1} x^{2k}.
+\end{aligned}
+\]
+
+故
+\[
+I = \int_0^{+\infty} \frac{e^{-ax^2} - e^{-bx^2}}{x^2} dx = \sum_{k=0}^{\infty} \frac{(b-a)^{k+1}}{(k+1)!} \int_0^{+\infty} e^{-bx^2} x^{2k} dx. \BookTag{ex:7.1.41}{1}
+\]
+
+注意到  $k = 0$  时,
+
+\[
+\int_0^{+\infty} e^{-bx^2} dx = \frac{1}{\sqrt{b}} \frac{\sqrt{\pi}}{2}. \BookTag{ex:7.1.41}{2}
+\]
+
+式\BookLink{eq:ex:7.1.41:2}{(2)}两端对 $b$ 求导并约去负号（每个 $b>0$ 的邻域内，可用常数倍的 $x^2e^{-(b/2)x^2}$ 控制导数），得
+
+\[
+\int_0^{+\infty} e^{-bx^2} x^2 dx = \frac{\sqrt{\pi}}{2} \cdot \frac{1}{2} \frac{1}{b^{\frac{3}{2}}}.
+\]
+
+这是式\BookLink{eq:ex:7.1.41:1}{(1)}中  $k = 1$  项的积分. 继续对  $b$  求导可得  $k = 2$  项的积分. 用数学归纳法可证式\BookLink{eq:ex:7.1.41:1}{(1)}中第  $k$  项的积分
+
+\[
+\int_0^{+\infty} e^{-bx^2} x^{2k} dx = \frac{\sqrt{\pi}}{2} \frac{1}{2} \frac{3}{2} \cdots \frac{2k-1}{2} \frac{1}{b^{\frac{2k+1}{2}}}.
+\]
+
+因此式\BookLink{eq:ex:7.1.41:1}{(1)}变为
+
+\[
+\begin{aligned}
+I &= -b^{\frac{1}{2}} \sqrt{\pi} \sum_{k=0}^{\infty} \frac{\frac{1}{2} \left( \frac{1}{2} - 1 \right) \left( \frac{1}{2} - 2 \right) \cdots \left( \frac{1}{2} - k \right)}{(k+1)!} \left( \frac{a-b}{b} \right)^{k+1} \\
+&= -b^{\frac{1}{2}} \sqrt{\pi} \left[ \left( 1 + \frac{a-b}{b} \right)^{\frac{1}{2}} - 1 \right] = \sqrt{\pi} (\sqrt{b} - \sqrt{a}).
+\end{aligned}
+\]
+
+式\BookLink{eq:ex:7.1.41:1}{(1)}逐项取积分是合理的. 这是因为  $\forall A > 0, [0, A]$  上的积分可逐项取. 而逐项

@@ -1,0 +1,47 @@
+\SourcePage{723}{705}
+\[
+\begin{aligned}
+&\leq \left| \int_0^A [f(t) \sin(xt) - f(t) \sin(x_0 t)] dt \right| + \left| \int_A^{+\infty} f(t) \sin(xt) dt \right| + \left| \int_A^{+\infty} f(t) \sin(x_0 t) dt \right| \\
+&\leq M \int_0^A |\sin(xt) - \sin(x_0 t)| dt + \frac{\epsilon}{3} + \frac{\epsilon}{3} \quad (\text{设 } |f(t)| \leq M \text{ 于 } [0, A] \text{ 上}) \\
+&\leq M \cdot A^2 |x - x_0| + \frac{\epsilon}{3} + \frac{\epsilon}{3} \quad (\text{至此再将 } A \text{ 固定}) \\
+&\leq \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon \quad (\text{只要取 } \delta = \frac{\epsilon}{3MA^2}, \text{则当 } |x - x_0| < \delta \text{ 时成立}),
+\end{aligned}
+\]
+
+可见  $\int_0^{+\infty} f(t) \sin(xt) dt$  在每个 $|x|\ge\eta$ 的集合上一致连续，从而在 $x\ne0$ 处连续。$x=0$ 处的连续性则不能保证。例如，取 $f(t)=1$（$0\le t\le1$），$f(t)=1/t$（$t>1$）。当 $x\to0^+$ 时，$\int_0^1\sin(xt)\,dt$ 趋于零，而
+\[
+\int_1^{+\infty}\frac{\sin(xt)}t\,dt=\int_x^{+\infty}\frac{\sin u}{u}\,du\longrightarrow\frac\pi2
+\]
+（见\BookLink{ex:7.1.38}{例 7.1.38}），但 $\varphi(0)=0$。
+
+\BookExercise{7.1.17} 求  $\int_0^{+\infty} \frac{1 - e^{-\alpha x}}{xe^x} dx$  ( $\alpha > -1$ ). (上海师范大学)
+
+\BookLead{提示} 该积分记作  $I(\alpha)$ , 利用积分号下求导, 可证  $I'(\alpha) = \frac{1}{1 + \alpha}$ ; 又因  $I(0) = 0$ , 故  $I(\alpha) = \ln(1 + \alpha)$ 。
+
+\BookLead{再提示}  $x=0$ 是可去间断点，令 $f(0,\alpha)=\alpha$。 记  $f(x, \alpha) \equiv \frac{1 - e^{-\alpha x}}{xe^x}$ , 易知  $x^2 \cdot f(x, \alpha) \rightarrow 0$  ( $x \rightarrow +\infty$ ), 故原积分收敛.  $f$  及  $f'_\alpha = e^{-(\alpha+1)x}$  在  $(x, \alpha) \in [0, +\infty; -1, +\infty)$  上连续.  $\forall \alpha > -1$ , 只要取  $\alpha_0: \alpha \geq \alpha_0 > -1$ , 则
+
+\[
+f'_\alpha = \frac{1}{e^{(\alpha+1)x}} \le \frac{1}{e^{(\alpha_0+1)x}} \quad (\alpha_0 + 1 > 0).
+\]
+
+而  $\int_0^{+\infty} \frac{dx}{e^{(\alpha_0+1)x}}$  收敛, 故  $\int_0^{+\infty} f'_\alpha(x, \alpha) dx = \int_0^{+\infty} \frac{dx}{e^{(\alpha+1)x}} = \frac{1}{1 + \alpha}$  — 致收敛(关于  $\alpha \geq \alpha_0$ ). 因此可在积分号下求导。
+
+\BookExercise{7.1.18} 证明:  $F(x) = \int_e^{+\infty} \frac{\cos t}{t^x} dt$  在区间  $(1, +\infty)$  上连续可微. (厦门大学)
+
+\BookLead{提示}  $\int_e^{+\infty} \left( \frac{\cos t}{t^x} \right)' dt$  在  $(1, +\infty)$  上内闭一致收敛。
+
+\BookLead{再提示} 被积函数  $f(t, x) = \frac{\cos t}{t^x}$  及  $f'_x = -\frac{\cos t \ln t}{t^x}$  连续,  $\left| \int_e^A(-\cos t)\,dt \right| \leq 2$  (一致有界).
+
+\[
+\left( \frac{\ln t}{t^x} \right)' = \frac{1 - x(\ln t)}{t^{x+1}} < 0 \quad (x > 1, t > e).
+\]
+
+又  $\forall a > 1$ , 当  $x \geq a$  时, 有  $\left| \frac{\ln t}{t^x} \right| \leq \frac{\ln t}{t^a} \rightarrow 0$  ( $t \rightarrow +\infty$ ). 因此  $\frac{\ln t}{t^x}$  对  $t$  单调, 且  $\frac{\ln t}{t^x} \rightrightarrows0(t \rightarrow +\infty)$  关于  $x \geq a$ . 根据 \BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}, 知  $\int_e^{+\infty} f'_x(t,x) dt$  在  $(1, +\infty)$  上内闭一致收敛. 故结论成立。
+
+\BookExercise{7.1.19} 设  $f(x) = \left( \int_0^x e^{-t^2} dt \right)^2$ ,  $g(x) = \int_0^1 \frac{e^{-x^2(1+t^2)}}{1+t^2} dt$ . 试证:
+
+1)  $f(x) + g(x) \equiv C$  (常数), 并确定此常数;
+
+2)  $\int_0^{+\infty} e^{-t^2} dt = \frac{\sqrt{\pi}}{2}$ . (河南师范大学, 天津大学)
+
+\BookLead{提示} 1) 由  $(f(x) + g(x))' = 0$  知,  $f(x) + g(x) \equiv C$  (常数), 加之  $f(0) + g(0) = \frac{\pi}{4}$ , 故  $C = \frac{\pi}{4}$ . (检验一下自己看过的题会不会做.)

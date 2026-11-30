@@ -1,0 +1,71 @@
+\SourcePage{618}{600}
+\BookLead{\textsuperscript{new}练习 2}\label{exercise:ex:6.3.11:2} 设  $u_1, u_2, \dots, u_n \geq 0$ , 若  $u_1 u_2 \dots u_n = 1$ , 则
+
+\[
+u_1 + u_2 + \dots + u_n \geq n, \BookTag{6.3.11-exercise2}{1}
+\]
+
+式\BookLink{eq:6.3.11-exercise2:1}{(1)}中的等号当且仅当  $|u_k|$  彼此相等时才成立. 试证:该命题与\BookLink{eq:6.3.11-exercise1:1}{平均值不等式}等价.
+
+\BookHeading{c. 求函数在闭区域上的最大最小值}
+
+\BookLead{要点} 求函数在闭区域上的最大最小值,一般方法是:先求函数在区域内部的极大极小值,以及边界上的(条件)极大极小值,然后进行比较. 或者,直接将全部可疑点的值进行比较,最大者为最大值,最小者为最小值.
+
+\BookExample{6.3.12} 试求  $f(x, y) = ax^2 + 2bxy + cy^2$  在  $x^2 + y^2 \leq 1$  上的最大最小值(设  $b^2 - ac > 0, a, b, c > 0$ ).
+
+\BookLead{解} 1° 先求函数在区域内部  $x^2 + y^2 < 1$  的可疑点,令  $f'_x=f'_y = 0$ , 得
+
+\[
+\begin{cases} ax + by = 0, \\ bx + cy = 0. \end{cases}
+\]
+
+因为  $\begin{vmatrix} a & b \\ b & c \end{vmatrix} = ac - b^2 \neq 0$ , 故只有唯一解  $(0, 0)$ ,  $f(0, 0) = 0$ .
+
+2° (再求边界  $x^2 + y^2 = 1$  上的可疑点.) 设
+
+\[
+L = ax^2 + 2bxy + cy^2 - \lambda(x^2 + y^2 - 1).
+\]
+
+令  $L'_x=L'_y = 0$ , 得方程
+
+\begin{align}
+(a-\lambda)x+by&=0,\BookTag{6.3.12}{1}\\
+bx+(c-\lambda)y&=0.\BookTag{6.3.12}{2}
+\end{align}
+
+因在  $x^2 + y^2 = 1$  上  $(x, y) \neq (0, 0)$ , 要此方程有非零解, 必须
+
+\[
+\begin{vmatrix} a - \lambda & b \\ b & c - \lambda \end{vmatrix} = 0,
+\]
+
+得
+
+\[
+\lambda_{1,2} = \frac{a + c \pm \sqrt{(a - c)^2 + 4b^2}}{2}.
+\]
+
+将式\BookLink{eq:6.3.12:1}{(1)}乘  $x$ , 式\BookLink{eq:6.3.12:2}{(2)}乘  $y$ , 相加得(注意  $x^2 + y^2 = 1$ )
+
+\[
+f(x, y) = ax^2 + 2bxy + cy^2 = \lambda_{1,2}.
+\]
+
+3° 将上面求出的可疑值进行比较, 得函数在  $x^2 + y^2 \leq 1$  上的最大、最小值为
+
+\[
+\max f(x,y) = \max \{0, \lambda_1, \lambda_2\} = \frac{a + c + \sqrt{(a - c)^2 + 4b^2}}{2},
+\]
+
+\[
+\min f(x,y) = \min \{0, \lambda_1, \lambda_2\} = \frac{a + c - \sqrt{(a - c)^2 + 4b^2}}{2}.
+\]
+
+\BookExample{6.3.13} 确定  $f(x, y) = 4x + xy^2 + y^2$  在圆域  $x^2 + y^2 \leq 1$  上的最大值和最小值. (四川大学)
+
+\BookLead{解} 因  $f'_x(x,y) = 4 + y^2 > 0$ , 故在圆内无极值. 最大、最小值均在圆周  $x^2 + y^2 = 1$  上达到. 这时
+
+\[
+f(x, y) = 4x + xy^2 + y^2 = 1 + 5x - x^2 - x^3 \equiv \varphi(x).
+\]

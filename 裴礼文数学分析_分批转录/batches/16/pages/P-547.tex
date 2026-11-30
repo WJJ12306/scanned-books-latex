@@ -1,0 +1,46 @@
+\[
+a_1 = \frac{2\beta^2}{1 - \beta^2}. \BookTag{5.4.15}{5}
+\]
+\SourcePage{547}{529}
+
+由式\BookLink{eq:5.4.15:3}{（3）}、\BookLink{eq:5.4.15:4}{（4）}、\BookLink{eq:5.4.15:5}{（5）}可得  $a_n = \frac{2\beta^{n+1}}{1 - \beta^2}$ ,  $n = 0, 1, 2, \dots$  故
+
+\[
+f(x) \sim \frac{\beta}{1 - \beta^2} + \frac{2\beta}{1 - \beta^2} \sum_{n=1}^{\infty} \beta^n \cos nx \quad (-\infty < x < +\infty).
+\]
+
+上面级数一致收敛，由 Fourier 系数的唯一性，其和等于连续延拓后的 $f(x)$，故为  $f(x)$  的 Fourier 展开式,“  $\sim$ ”可改写成“  $=$ ”。
+
+\BookLead{解 II} (复数解法) 若  $z$  为复数,令  $\operatorname{Im} z$  表示  $z$  的虚部. 于是
+
+\[
+\begin{aligned} f(x) &= \frac{1}{\sin x} \sum_{n=1}^{\infty} \beta^n \sin nx = \frac{1}{\sin x} \operatorname{Im}\left[\sum_{n=1}^{\infty} (\beta e^{ix})^n \right] \\ &= \frac{1}{\sin x} \operatorname{Im}\left(\frac{\beta e^{ix}}{1-\beta e^{ix}}\right)\\
+ &=\frac{\beta}{\sin x} \frac{\operatorname{Im} [e^{ix} (1 - \beta e^{-ix})]}{(1 - \beta e^{ix}) (1 - \beta e^{-ix})} = \frac{\beta}{(1 - \beta e^{ix}) (1 - \beta e^{-ix})} \\ &= \frac{1 - \beta e^{ix} + 1 - \beta e^{-ix} - (1 - \beta e^{ix} - \beta e^{-ix} + \beta^2)}{(1 - \beta e^{ix}) (1 - \beta e^{-ix})} \cdot \frac{\beta}{1 - \beta^2} \\ &= \frac{\beta}{1 - \beta^2} \left( \frac{1}{1 - \beta e^{-ix}} + \frac{1}{1 - \beta e^{ix}} - 1 \right)\\
+ &=\frac{\beta}{1-\beta^2}\left[\sum_{n=0}^{\infty} \beta^n (e^{-inx} + e^{inx}) - 1 \right] \\ &= \frac{\beta}{1 - \beta^2} + \frac{2\beta}{1 - \beta^2} \sum_{n=1}^{\infty} \beta^n \cos nx. \end{aligned}
+\]
+
+因上面级数在  $[-\pi, \pi]$  上一致收敛,故为 Fourier 展开式。
+
+\BookLead{注} 本题如直接用系数公式计算积分,也可以做出,但十分麻烦。
+
+\BookExample{5.4.16} 求  $f(x) \equiv \frac{q \sin x}{1 - 2q \cos x + q^2}$  ( $|q| < 1$ ) 的 Fourier 展开式。
+
+\BookLead{解} (复数解法) 令  $z=e^{ix}$，$\bar z=e^{-ix}$ , 则
+
+\[
+\sin x = \frac{1}{2i} (z-\bar z), \quad \cos x = \frac{1}{2} (z + \bar{z}).
+\]
+
+于是
+
+\[
+\begin{aligned} f(x) &= \frac{1}{2i} \left( \frac{1}{1 - qz} - \frac{1}{1 - q\bar{z}} \right) = \frac{1}{2i} \left[ \sum_{n=0}^{\infty} (qz)^n - \sum_{n=0}^{\infty} (q\bar z)^n \right] \\ &= \sum_{n=0}^{\infty} \frac{z^n-\bar z^n}{2i} \cdot q^n = \sum_{n=0}^{\infty} q^n \sin nx \quad (-\infty < x < +\infty). \end{aligned}
+\]
+
+\BookExample{5.4.17} 求  $f(x) = \ln(1 - 2q \cos x + q^2)$  ( $|q| < 1$ ) 的 Fourier 展开式,并计算积分  $\int_0^\pi \ln(1 - 2\alpha \cos x + \alpha^2) dx$  ( $-\infty < \alpha < +\infty$ ).
+
+\BookLead{提示} 可用复数解法,或先求  $f'(x)$  的 Fourier 级数(利用\BookLink{ex:5.4.16}{上题}结果),然后逐项积分. 最后,  $\int_0^\pi \ln(1 - 2\alpha \cos x + \alpha^2) dx = \begin{cases} 0, & |\alpha| \leq 1, \\ 2\pi \ln |\alpha|, & |\alpha| > 1. \end{cases}$ 
+
+\BookHeading{四、综合性问题}
+
+\BookExample{5.4.18} 设  $f(x)$  在  $[a, b]$  上可积,试用 Fourier 展开式证明:

@@ -1,0 +1,65 @@
+\SourcePage{167}{149}
+因此
+
+\[
+\sum_{k=1}^n f\left(\frac{k}{n^2}\right) = \sum_{k=1}^n \frac{k}{n^2} (A + o(1)) = \frac{n+1}{2n} (A + o(1)) \quad (n \rightarrow \infty).
+\]
+
+取极限得
+
+\[
+\lim_{n \rightarrow \infty} \sum_{k=1}^n f\left(\frac{k}{n^2}\right) = \frac{A}{2}.
+\]
+
+\BookLead{注} 补充条件，有另解，见\BookLink{ex:3.3.20}{例 3.3.20}。
+
+2）因 $R(x)$ 在 $(0,1)$ 的有理点不连续（\BookLink{ex:2.1.1}{例 2.1.1}），故在这些点不可微。在端点 $0,1$，分别沿有理数列 $1/n,1-1/n$ 得到差商 $1,-1$（$n\ge2$），沿无理数列得到差商 $0$，故单侧导数不存在。现只需证明无理点的情况。
+
+设  $x_0 \in (0, 1)$  为任一无理点,则  $x$  沿无理点的点列  $\{x_n\}$  趋向  $x_0$  时,
+
+\[
+\lim_{n \rightarrow \infty} \frac{R(x_n) - R(x_0)}{x_n - x_0} = \lim_{n \rightarrow \infty} \frac{0}{x_n - x_0} = 0.
+\]
+
+现只要证明沿某个有理点的点列  $\{x'_n\}$  趋向  $x_0$  时,对应的差商不能趋于零即可。
+
+因  $x_0$  为无理数,可用无限不循环小数表示,  $x_0 = 0. \alpha_1 \alpha_2 \cdots \alpha_n \cdots$ . 截取前  $n$  位小数,令  $x'_n = 0. \alpha_1 \alpha_2 \cdots \alpha_n$ ,则  $\{x'_n\}$  是趋向  $x_0$  的有理数列. 注意  $\{\alpha_i\}_{i=1}^{\infty}$  有无穷多项不为零! 记第一个不为零的下标为  $N$ ,按  $R(x)$  的定义,当  $n > N$  时,有  $R(x'_n) = R(0. \alpha_1 \alpha_2 \cdots \alpha_n) \geq \frac{1}{10^n}$ . 故
+
+\[
+\left| \frac{R(x'_n) - R(x_0)}{x'_n - x_0} \right| = \frac{R(0. \alpha_1 \alpha_2 \cdots \alpha_n)}{0.00 \cdots 0 \alpha_{n+1} \alpha_{n+2} \cdots} \geq 1.
+\]
+
+即差商 $\frac{R(x'_n)-R(x_0)}{x'_n-x_0}$ 不可能趋于 $0$。证毕。
+
+\BookLead{\textsuperscript{new}\,练习} 假设函数  $h(x)$  为处处不可导的连续函数（\textbf{注} 此种函数有经典范例，见\BookLink{ex:5.2.49}{例 5.2.49}）,以此为基础构造连续函数  $f(x)$ ,使  $f(x)$  仅仅在两点可导,并说明理由.(浙江大学)
+
+\BookLead{提示} 例如,  $f(x)=(x-a)(x-b)h(x)$（$a\ne b$）。(可用导数定义和连续函数的运算性质说明.)
+
+\BookExample{3.1.2} 证明:  $f(x) = |x|^3$  在  $x=0$  处的三阶导数  $f'''(0)$  不存在.
+
+\BookLead{证} $f(x) = |x|^3 = \operatorname{sgn} x \cdot x^3$ , 因此
+
+\[
+f'(x) = 3\operatorname{sgn} x \cdot x^2 = 3x |x| \quad (x \neq 0 \text{ 时}),
+\]
+
+\[
+f'(0) = \lim_{x \rightarrow 0} \frac{f(x) - f(0)}{x - 0} = \lim_{x \rightarrow 0} \frac{\operatorname{sgn} x \cdot x^3}{x} = 0.
+\]
+
+\[
+f''(x) = (3\operatorname{sgn} x \cdot x^2)' = 6 \cdot \operatorname{sgn} x \cdot x = 6 |x| \quad (x \neq 0 \text{ 时}),
+\]
+
+\[
+f''(0) = \lim_{x \rightarrow 0} \frac{f'(x) - f'(0)}{x - 0} = \lim_{x \rightarrow 0} \frac{3x |x|}{x} = 0.
+\]
+
+\[
+f'''_+(0) = \lim_{x \rightarrow 0^+} \frac{f''(x) - f''(0)}{x - 0} = \lim_{x \rightarrow 0^+} \frac{6\operatorname{sgn} x \cdot x}{x} = 6,
+\]
+
+而  $f'''_-(0)=-6$，所以 $f'''(0)$  不存在.
+
+\BookExample{3.1.3} 设  $p(x) = x, q(x) = 1-x, f(x)$  为多项式,  $f(x) \geq p(x), f(x) \geq q(x)$   
+( $\forall x \in (-\infty, +\infty)$ ), 试证:  $f\left(\frac{1}{2}\right) > \frac{1}{2}$ .

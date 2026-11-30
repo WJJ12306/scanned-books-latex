@@ -1,0 +1,47 @@
+\SourcePage{284}{266}
+知原式等价于
+
+\begin{equation}
+\lim_{n \rightarrow \infty} \sum_{i=1}^n\left[\ln\left(1+f(x_{in})\frac{b-a}{n}\right)-f(x_{in})\frac{b-a}{n}\right] = 0.
+\BookTag{exercise:4.1.10}{2}
+\end{equation}
+
+因  $f(x)$  在  $[a, b]$  上可积, 故  $f(x)$  有界:  $\exists M > 0$ , 使得  $|f(x)| \leq M$ . 因此当  $n > 2M(b-a)$  时, 有  $\left| f(x_{in}) \frac{b-a}{n} \right| < \frac{1}{2}$ . 故在已知的不等式  $|\ln(1+x) - x| \leq 2x^2 \left( |x| < \frac{1}{2} \right)$  中, 可令  $x = f(x_{in}) \frac{b-a}{n}$ , 得
+
+\[
+\begin{aligned} & \left| \sum_{i=1}^n \left[ \ln \left( 1 + f(x_{in}) \frac{b-a}{n} \right) - f(x_{in}) \frac{b-a}{n} \right] \right| \\ & \leq 2 \sum_{i=1}^n \left( |f(x_{in})| \frac{b-a}{n} \right)^2 = \frac{2(b-a)}{n} \cdot \sum_{i=1}^n (f(x_{in}))^2 \frac{b-a}{n} \\ & \xrightarrow{n \rightarrow \infty} 0 \cdot \int_a^b f^2(x) dx = 0. \end{aligned}
+\]
+
+(因  $f$  可积  $\Rightarrow f^2$  亦可积) \BookLink{eq:exercise:4.1.10:2}{式（2）}获证, \BookLink{eq:exercise:4.1.10:1}{式（1）}成立. 如此,
+
+\[
+\lim_{n \rightarrow \infty} \prod_{i=1}^n \left( 1 + f(x_{in}) \frac{b-a}{n} \right) = \lim_{n \rightarrow \infty} e^{\ln \prod_{i=1}^n \left( 1 + f(x_{in}) \frac{b-a}{n} \right)} = e^{\lim_{n \rightarrow \infty} \sum_{i=1}^n f(x_{in}) \frac{b-a}{n}} = e^{\int_a^b f(x) dx}.
+\]
+
+\BookExercise[{\mdseries\BookSymbolFont ☆}\,]{4.1.11}设  $f(x)$  是在  $[-1, 1]$  上可积, 在  $x=0$  处连续的函数. 记
+
+\[
+\varphi_n(x) = \begin{cases} (1-x)^n, & 0 \leq x \leq 1, \\ e^{nx}, & -1 \leq x \leq 0, \end{cases}
+\]
+
+证明:  $\lim_{n \rightarrow \infty} \frac{n}{2} \int_{-1}^1 f(x) \varphi_n(x) dx = f(0)$ . (浙江大学)
+
+\BookLead{提示}参看\BookLink{ex:4.1.5}{例 4.1.5}(用拟合法).
+
+\begin{BookSectionMark}{**}
+\section[\texorpdfstring{定积分的可积性}{** 定积分的可积性}]{定积分的可积性}\label{sec:4.2}
+\end{BookSectionMark}
+
+\BookLead{导读}本节内容是数学院系该课程难点之一,难度较大,其他院系学生可从略. 数学院系学生以正文为主,习题部分可作机动.
+
+本节主要讨论如何证明一个函数在给定区间上是否可积的问题. 因为关于这一部分的知识各书上写法不尽相同,为了与读者取得共同语言,首先我们对基本内容作一概述.
+
+\BookHeading{Riemann 积分的定义}
+
+函数  $f(x)$  在  $[a, b]$  上可积是指:当区间  $[a, b]$  的分划无限加细时,积分和  $\sum_{i=1}^n f(\xi_i) \Delta x_i$  有确定的极限. 详细地说:若对  $[a, b]$  的任一分划
+
+\[
+T: a = x_0 < x_1 < \cdots < x_n = b
+\]
+
+及任意  $\xi_i \in [x_{i-1}, x_i] (i = 1, 2, \cdots, n)$  作积分和  $\sum_{i=1}^n f(\xi_i) \Delta x_i$ , 当  $\lambda = \max_{1 \leq i \leq n} \Delta x_i = \max_{1 \leq i \leq n} (x_i - x_{i-1}) \rightarrow 0$  时,极限

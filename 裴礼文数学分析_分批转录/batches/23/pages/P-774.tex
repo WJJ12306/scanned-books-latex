@@ -1,0 +1,87 @@
+\SourcePage{774}{756}
+\[
+\begin{aligned}
+&= \int_0^{+\infty} dx \int_0^x x^{-\frac{3}{2}} e^{y-x} dy = \int_0^{+\infty} x^{-\frac{3}{2}} (1 - e^{-x}) dx \\
+&= -2 \int_0^{+\infty} (1 - e^{-x}) dx^{-\frac{1}{2}} \\
+&= -2(1 - e^{-x}) x^{-\frac{1}{2}} \Big|_{0^+}^{+\infty} + 2 \int_0^{+\infty} x^{-\frac{1}{2}} e^{-x} dx.
+\end{aligned}
+\]
+
+注意：
+\[
+\lim_{x \rightarrow 0^+} \frac{1 - e^{-x}}{\sqrt{x}} = \lim_{x \rightarrow 0^+} \frac{1-[1-x+O(x^2)]}{\sqrt{x}} = 0
+\]
+，
+
+\[
+\lim_{x \rightarrow +\infty} \frac{1 - e^{-x}}{\sqrt{x}} = 0
+\]
+
+\[
+\int_0^{+\infty} x^{-\frac{1}{2}} e^{-x} dx = \Gamma\left(\frac{1}{2}\right) = \sqrt{\pi} ,
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.38}
+\includegraphics[width=.34\linewidth,height=.19\textheight,keepaspectratio]{figures/redrawn/fig-7.2.38.pdf}\\
+{\small 图 7.2.38}
+\end{minipage}
+\end{center}
+
+知
+
+\[
+I = 2 \sqrt{\pi} .
+\]
+
+\BookExample{7.2.38}  $xOy$  平面上按面密度  $\mu = \frac{M}{\sqrt{x^2 + y^2 + 1}}$ 
+
+( $M$  为常数) 分布着质量, 在  $(0, 0, 1)$  处有单位质点, 求平面对此单位质点的引力。
+
+\BookLead{解} (元素法) 如\BookLink{fig:7.2.39}{图 7.2.39}, 在  $xOy$  平面上任意一点  $(x, y)$  处作面积元素  $d\sigma$ , 对应的质量为
+
+\[
+\mu d\sigma = \frac{M}{\sqrt{x^2 + y^2 + 1}} d\sigma .
+\]
+
+它对单位质点的引力的大小为
+
+\[
+G \frac{1}{(\sqrt{x^2 + y^2 + 1})^2} \cdot \frac{M}{\sqrt{x^2 + y^2 + 1}} d\sigma .
+\]
+
+该引力在 $z$ 轴上的投影大小为
+
+\[
+G \frac{1}{(\sqrt{x^2 + y^2 + 1})^2} \cdot \frac{M}{\sqrt{x^2 + y^2 + 1}} d\sigma \cdot \frac{1}{\sqrt{x^2 + y^2 + 1}} = G \frac{M}{(x^2 + y^2 + 1)^2} d\sigma ,
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.39}
+\includegraphics[width=.33\linewidth,height=.2\textheight,keepaspectratio]{figures/redrawn/fig-7.2.39.pdf}\\
+{\small 图 7.2.39}
+\end{minipage}
+\end{center}
+
+故
+\[
+F_z = - \iint_{\mathbb R^2} G \cdot \frac{M}{(x^2 + y^2 + 1)^2} dx dy .
+\]
+
+因为被积函数为正, 可用中心在原点的圆周割取, 积分(化为极坐标), 取极限：
+
+\[
+F_z = -GM \lim_{A \rightarrow +\infty} \int_0^{2\pi} d\theta \int_0^A \frac{r}{(r^2 + 1)^2} dr = -2\pi GM \lim_{A \rightarrow +\infty} \left( -\frac{1}{2} \frac{1}{r^2 + 1} \Big|_0^A \right) = -G\pi M .
+\]
+
+由对称性,  $F_x = F_y = 0$ ,  $F_z=-G\pi M$ , 负号表示作用力垂直向下。
+
+\BookLead{注} 若不问条件, 随意化为累次积分, 可能导致错误. 例如容易验证
+
+\[
+\int_1^{+\infty} dy \int_1^{+\infty} \frac{x^2 - y^2}{(x^2 + y^2)^2} dx = \frac{\pi}{4} ,
+\]

@@ -1,0 +1,73 @@
+\SourcePage{486}{468}
+2）
+\begin{equation}
+\sum_{n=0}^{\infty}\int_0^1\frac{(-x\ln x)^n}{n!}\,dx
+=\sum_{n=0}^{\infty}\frac{(-1)^n}{n!}\int_0^1x^n\ln^nx\,dx
+=\sum_{n=1}^{\infty}\frac1{n^n}.
+\BookTag{exercise:ex:5.2.51:1}{2}
+\end{equation}
+
+\BookLead{证} $1^\circ$ （证明可逐项求积分。）因为在 $(0,1)$ 上，$f(x)\equiv x\ln x<0$，$f(1)=0$，应用 L'Hospital 法则，易知 $f(0^+)=0$。因此只要令 $f(0)=0$，则 $f(x)$ 在 $[0,1]$ 上连续，从而有界（记界为 $M$）。（或由 $f'(x)=\ln x+1=0$ 得 $(0,1)$ 内唯一可疑点 $x=e^{-1}$，而区间端点上 $f(0)=f(1)=0$。所以 $|f(x)|\leq|f(e^{-1})|\overset{\text{记}}{=}M$，于 $[0,1]$ 上。）
+
+由此知：
+\[
+\left|\frac{(-x\ln x)^n}{n!}\right|=\left|\frac1{n!}(-f(x))^n\right|\leq\frac{M^n}{n!}.
+\]
+而级数 $\displaystyle\sum_{n=0}^{\infty}\frac{M^n}{n!}$ 收敛，故被积级数 $\displaystyle\sum_{n=0}^{\infty}\frac{(-x\ln x)^n}{n!}$ 在 $[0,1]$ 上一致收敛，可逐项求积分。\BookLink{eq:exercise:ex:5.2.51:1:1}{等式（1）}成立。
+
+$2^\circ$ （利用分部积分。）对 $n\geq1$，
+\[
+\begin{aligned}
+\int_0^1(x\ln x)^n\,dx
+&=\int_0^1x^n\ln^nx\,dx=\frac1{n+1}\int_0^1\ln^nx\,d(x^{n+1})\\
+&=\left.\frac{x^{n+1}\ln^nx}{n+1}\right|_0^1
+-\frac n{n+1}\int_0^1x^n\ln^{n-1}x\,dx
+=\frac{(-1)\cdot n}{n+1}\int_0^1x^n\ln^{n-1}x\,dx\\
+&=\dots=\frac{(-1)^n n!}{(n+1)^n}\int_0^1x^n\,dx
+=\frac{(-1)^n n!}{(n+1)^{n+1}},
+\end{aligned}
+\]
+末式在 $n=0$ 时直接成立，说明\BookLink{eq:exercise:ex:5.2.51:1:2}{式（2）}成立。于是
+\[
+\int_0^1\frac1{x^x}\,dx
+=\sum_{n=0}^{\infty}\int_0^1\frac1{n!}(-x\ln x)^n\,dx
+=\sum_{n=0}^{\infty}\frac{(-1)^n}{n!}\cdot\frac{(-1)^n n!}{(n+1)^{n+1}}
+=\sum_{n=1}^{\infty}\frac1{n^n}.
+\]
+
+\BookLead{\textsuperscript{new}\,练习 2}\phantomsection\label{exercise:ex:5.2.51:2} 设 $\{f_n(x)\}$ 是定义在 $[-1,1]$ 上的连续函数序列，在原点附近一致有界，若 $\forall\,\delta:\ 1>\delta>0$，$f_n(x)$ 在 $[-1,-\delta]\cup[\delta,1]$ 上一致收敛于零，且函数 $g(x)$ 在 $[-1,1]$ 上连续，$g(0)=0$，求证：
+\begin{equation}
+\lim_{n\to\infty}\int_{-1}^1 f_n(x)g(x)\,dx=g(0).
+\BookTag{exercise:ex:5.2.51:2}{1}
+\end{equation}
+
+\BookLead{提示} 1）在原点附近 $g$ 能任意小，$\{f_n\}$ 一致有界，故 $f_ng$ 在原点邻域内的积分可任意小。
+
+2）其他地方 $g$ 保持有界而 $\{f_n\}$ 一致趋向零，故其他地方 $f_ng$ 的积分也可任意小。
+
+\BookLead{证} $1^\circ$ $\{f_n(x)\}$ 在原点附近一致有界，意即：$\exists\,M>0$ 及 $\delta_1>0$ 使得
+\begin{equation}
+|f_n(x)|\leq M\quad(\forall\,x\in(-\delta_1,\delta_1),\ \forall\,n\in\mathbb N).
+\BookTag{exercise:ex:5.2.51:2}{2}
+\end{equation}
+又 $g(x)$ 连续，且 $g(0)=0$，故 $\forall\,\varepsilon>0$（$\varepsilon<1$），可取 $0<\delta_2<\frac12$，当 $|x|<\delta_2$ 时有 $|g(x)-g(0)|<\frac{\varepsilon}{2M}$，从而
+\begin{equation}
+|g(x)|=|g(x)-g(0)|<\frac{\varepsilon}{4M\delta_2}.
+\BookTag{exercise:ex:5.2.51:2}{3}
+\end{equation}
+取 $\delta=\min\{\delta_1,\delta_2\}$，则
+\begin{equation}
+\left|\int_{-1}^{1}f_n(x)g(x)\,dx\right|
+\leq\left|\int_{-\delta}^{\delta}f_n(x)g(x)\,dx\right|
++\left|\left(\int_{-1}^{-\delta}+\int_\delta^1\right)f_n(x)g(x)\,dx\right|
+\overset{\text{记}}{=}I+J.
+\BookTag{exercise:ex:5.2.51:2}{4}
+\end{equation}
+利用\BookLink{eq:exercise:ex:5.2.51:2:2}{式（2）}和\BookLink{eq:exercise:ex:5.2.51:2:3}{（3）}：
+\begin{equation}
+I=\left|\int_{-\delta}^{\delta}f_n(x)g(x)\,dx\right|
+\leq\int_{-\delta}^{\delta}|f_n(x)|\,|g(x)|\,dx
+\leq M\cdot\frac{\varepsilon}{4M\delta}\cdot2\delta=\frac{\varepsilon}2.
+\BookTag{exercise:ex:5.2.51:2}{5}
+\end{equation}
+$2^\circ$ 函数 $g(x)$ 在 $[-1,1]$ 连续，故有界，即存在 $M_1>0$，使得 $|g(x)|<M_1$。于是%

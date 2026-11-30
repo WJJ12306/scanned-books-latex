@@ -1,0 +1,51 @@
+\SourcePage{553}{535}
+\[
+< \frac{\varepsilon}{2} \frac{(2n)!!}{2\pi(2n-1)!!} \int_0^\pi \cos^{2n} \frac{u}{2} du < \frac{\varepsilon}{2}. \BookTag{5.4.25}{2}
+\]
+
+因为  $f(x)$  是连续周期函数, 所以存在常数  $M$  使得处处有  $|\varphi(x, u)| \leq M$ . 因而
+
+\[
+\begin{aligned} & \frac{(2n)!!}{2\pi(2n-1)!!} \left| \int_\delta^\pi \varphi(x, u) \cos^{2n} \frac{u}{2} du \right| \\ & \leq M \frac{(2n)!!}{2\pi(2n-1)!!} \int_\delta^\pi \cos^{2n} \frac{u}{2} du \quad \left( \text{令 } v = \frac{u}{2} \right) \\ & = M \frac{(2n)!!}{2\pi(2n-1)!!} \cdot 2 \int_{\frac{\delta}{2}}^{\frac{\pi}{2}} \cos^{2n}v\,dv\leq \pi M \frac{(2n)!!}{2\pi(2n-1)!!} \cos^{2n} \frac{\delta}{2}. \end{aligned} \BookTag{5.4.25}{3}
+\]
+
+记  $q = \cos \frac{\delta}{2}$ , 因  $0 < \delta < \pi$ , 所以  $0 < q < 1$ ,  $\sum_{n=1}^{\infty} \frac{(2n)!!}{(2n-1)!!} q^{2n}$  收敛,
+
+\[
+\frac{(2n)!!}{(2n-1)!!} q^{2n} \rightarrow 0 \quad (n \rightarrow \infty).
+\]
+
+故对  $\varepsilon > 0$ ,  $\exists N > 0$ , 当  $n > N$  时,
+
+\[
+\pi M \frac{(2n)!!}{2\pi(2n-1)!!} \cos^{2n} \frac{\delta}{2} < \frac{\varepsilon}{2}. \BookTag{5.4.25}{4}
+\]
+
+最后由\BookLink{eq:5.4.25:1}{（1）}、\BookLink{eq:5.4.25:2}{（2）}、\BookLink{eq:5.4.25:3}{（3）}、\BookLink{eq:5.4.25:4}{（4）}得
+
+\[
+\begin{aligned} & |V_n(x) - f(x)| \\ &\leq \frac{(2n)!!}{2\pi(2n-1)!!} \left| \int_0^\delta \varphi(x, u) \cos^{2n} \frac{u}{2} du \right|\\
+ &\quad+ \frac{(2n)!!}{2\pi(2n-1)!!} \left| \int_\delta^\pi \varphi(x, u) \cos^{2n} \frac{u}{2} du \right| \\ & < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon. \end{aligned}
+\]
+
+即  $V_n(x)\rightrightarrows f(x)$  (当  $n \rightarrow \infty$  时) 于  $[-\pi, \pi]$  上.
+
+\BookExample*{5.4.26} 设  $f(x)$  在  $[0, \pi]$  上有连续导数, 且  $f'(x)$  在  $[0, \pi]$  上分段光滑,  $\int_0^\pi f(x) dx = 0$ , 试证:  $\int_0^\pi f'^2(x) dx \geq \int_0^\pi f^2(x) dx$ .
+
+\BookLead{证} 将  $f(x)$  偶延拓到  $[-\pi, 0]$  上, 由已知条件, 延拓后的函数能在  $[-\pi, \pi]$  展开为 Fourier 级数,  $a_0 = 0, b_n = 0$ , 其逐项微分所得级数为导函数的 Fourier 级数:
+
+\[
+f(x) = \sum_{n=1}^{\infty} a_n \cos nx, x\in[0,\pi],\qquad f'(x) = - \sum_{n=1}^{\infty} na_n\sin nx,\quad x\in(0,\pi),
+\]
+
+两者均为 Fourier 展开式. 利用\BookLink{eq:5.4.21:1}{Parseval 等式}知  $\frac{2}{\pi} \int_0^\pi f^2(x) dx = \sum_{n=1}^{\infty} a_n^2$ ,
+
+\[
+\frac{2}{\pi} \int_0^\pi f'^2(x) dx = \sum_{n=1}^{\infty} n^2 a_n^2 \geq \sum_{n=1}^{\infty} a_n^2 = \frac{2}{\pi} \int_0^\pi f^2(x) dx,
+\]
+
+故
+
+\[
+\int_0^\pi f'^2(x) dx \geq \int_0^\pi f^2(x) dx.
+\]

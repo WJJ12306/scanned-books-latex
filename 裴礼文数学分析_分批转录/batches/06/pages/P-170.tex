@@ -1,0 +1,56 @@
+\SourceBoundary{170}{152}
+$\exists \delta > 0$ , 当  $0<|x| < \delta$  时, 有
+
+\[
+A - \frac{\epsilon}{2} < \frac{f(2x) - f(x)}{x} < A + \frac{\epsilon}{2}.
+\]
+
+特别, 取  $x_k = \frac{x}{2^k}$  ( $k \in \mathbf N$ ), 上式亦成立. 故有
+
+\[
+\frac{1}{2^k} \left( A - \frac{\epsilon}{2} \right) < \frac{f\left(\frac{x}{2^{k-1}}\right) - f\left(\frac{x}{2^k}\right)}{x} < \frac{1}{2^k} \left( A + \frac{\epsilon}{2} \right),
+\]
+
+ $k = 1, 2, \dots, n$ . 将此  $n$  式相加, 注意
+
+\[
+\sum_{k=1}^n \left[ f\left(\frac{x}{2^{k-1}}\right) - f\left(\frac{x}{2^k}\right) \right] = f(x) - f\left(\frac{x}{2^n}\right) = f(x) - f(x_n), \quad \sum_{k=1}^n \frac{1}{2^k} = 1 - \frac{1}{2^n},
+\]
+
+有
+
+\[
+\left(1 - \frac{1}{2^n}\right) \left( A - \frac{\epsilon}{2} \right) < \frac{f(x) - f(x_n)}{x} < \left(1 - \frac{1}{2^n}\right) \left( A + \frac{\epsilon}{2} \right).
+\]
+
+再令  $n \rightarrow \infty$ , 取极限, 这时  $x_n = \frac{x}{2^n} \rightarrow 0$ , 而  $f$  在 0 处连续,  $\lim_{n \rightarrow \infty} f(x_n) = f(0)$ , 故
+
+\[
+A - \frac{\epsilon}{2} \leq \frac{f(x) - f(0)}{x} \leq A + \frac{\epsilon}{2}.
+\]
+
+亦即  $\left| \frac{f(x) - f(0)}{x} - A \right| \leq \frac{\epsilon}{2} < \epsilon$ ,  $f'(0)$  存在且  $f'(0) = A$ .
+
+\BookExample{3.1.8} 设  $f(x)$  在  $[a, b]$  上可微, 试证:  $f'(x)$  在  $[a, b]$  上连续的充要条件是  $f(x)$  在  $[a, b]$  上一致可微, 即:  $\forall \epsilon > 0, \exists \delta > 0$ , 当 $0<|h|<\delta$ 且 $x,x+h\in[a,b]$ 时，有
+
+\[
+\left| \frac{f(x+h) - f(x)}{h} - f'(x) \right| < \epsilon
+\]
+
+对一切  $x \in [a, b]$  成立. (北京师范大学)
+
+\BookLead{证} 1° (必要性) 因  $f'(x)$  在  $[a, b]$  上连续, 故一致连续, 即  $\forall \epsilon > 0, \exists \delta > 0$ , 当  $x', x'' \in [a, b]$ ,  $|x' - x''| < \delta$  时, 便有  $|f'(x') - f'(x'')| < \epsilon$ . 由此当  $0 < |h| < \delta$  时,  对 $x,x+h\in[a,b]$，有
+
+\[
+\left| \frac{f(x+h) - f(x)}{h} - f'(x) \right| = |f'(\xi) - f'(x)| \quad (\xi \text{ 在 } x \text{ 与 } x+h \text{ 之间})
+< \epsilon.
+\]
+
+2° (充分性) 已知  $\forall \epsilon > 0, \exists \delta > 0$ , 当  $0 < |h| < \delta$  时,  对 $x,x+h\in[a,b]$，$\left| \frac{f(x+h) - f(x)}{h} - f'(x) \right| < \epsilon$ . 因此,  $\forall x_0 \in [a, b]$ , 当  $0 < |h| < \delta$  时, 只要  $x_0 + h \in [a, b]$ , 便有
+
+\[
+\begin{aligned}
+&|f'(x_0+h)-f'(x_0)|\\
+&=\left|f'(x_0+h)-\frac{f(x_0+h)-f(x_0)}{h}+\frac{f(x_0+h)-f(x_0)}{h}-f'(x_0)\right|
+\end{aligned}
+\]

@@ -1,0 +1,56 @@
+\SourcePage{046}{28}
+在\BookLink{ex:1.2.11}{例 1.2.11}中我们看到以 Euler 常数命名的经典极限
+$\displaystyle\lim_{n\to\infty}\left(1+\frac12+\cdots+\frac1n-\ln n\right)=C$ 存在。
+下面两例介绍如何用 Euler 常数求极限。
+
+\BookExample*{1.3.5} 求 $\displaystyle\lim_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}\right)$。
+
+\BookLead{解}
+\[
+\begin{aligned}
+\text{原式}
+&=\lim_{n\to\infty}\left[\left(1+\frac12+\cdots+\frac1{2n}\right)
+                    -\left(1+\frac12+\cdots+\frac1n\right)\right]\\
+&=\lim_{n\to\infty}[(\ln 2n+C+\alpha_{2n})-(\ln n+C+\alpha_n)]\\
+&=\lim_{n\to\infty}(\ln 2+\alpha_{2n}-\alpha_n)=\ln 2
+\end{aligned}
+\]
+（$C$ 为 Euler 常数，$\alpha_{2n},\alpha_n\to0\ (n\to\infty)$）。
+
+\BookExample{1.3.6} 试借助 Stirling 公式
+\[
+n!=\sqrt{2\pi n}\,n^n e^{-n+\frac{\theta_n}{12n}},\quad 0\le\theta_n\le1
+\]
+求极限
+\[
+\lim_{n\to\infty}\sqrt{n}\prod_{i=1}^n
+\frac{e^{1-\frac1i}}{\left(1+\frac1i\right)^i}.
+\]
+
+\BookLead{解}
+\[
+\begin{aligned}
+\sqrt n\prod_{i=1}^n\frac{e^{1-\frac1i}}{(1+\frac1i)^i}
+&=\sqrt n\frac{e^{n-(1+\frac12+\cdots+\frac1n)}}{(\frac21)(\frac32)^2(\frac43)^3\cdots(\frac{n+1}{n})^n}\\
+&=\frac{\sqrt n\,n!\,e^{n-(1+\frac12+\cdots+\frac1n)}}{(n+1)^n}
+ =\frac{n\sqrt{2\pi}\,e^{\frac{\theta_n}{12n}}}{(1+\frac1n)^n e^{1+\frac12+\cdots+\frac1n}}\\
+&=\frac{\sqrt{2\pi}}{(1+\frac1n)^n}\,e^{\frac{\theta_n}{12n}-C-\alpha_n}
+ \longrightarrow \sqrt{2\pi}\,e^{-(1+C)}\quad\text{（当 $n\to\infty$ 时）}
+\end{aligned}
+\]
+（其中 $C$ 为 Euler 常数）。
+
+\BookHeading{三、利用变量替换求极限}
+
+\BookLead{要点} 为了将未知的极限化简，或转化为已知的极限，可根据极限式的特点，适当引入新变量，以替换原有的变量，使原来的极限过程，转化为新的极限过程。
+
+\BookExample*{1.3.7} 若 $\displaystyle\lim_{n\to\infty}x_n=a$，$\displaystyle\lim_{n\to\infty}y_n=b$，试证
+\[
+\lim_{n\to\infty}\frac{x_1y_n+x_2y_{n-1}+\cdots+x_ny_1}{n}=ab.
+\]
+（中国科学院）
+
+\BookLead{解} 令 $x_n=a+\alpha_n$，$y_n=b+\beta_n$，则 $n\to\infty$ 时，$\alpha_n,\beta_n\to0$。于是
+\[
+\frac{x_1y_n+x_2y_{n-1}+\cdots+x_ny_1}{n}
+\]

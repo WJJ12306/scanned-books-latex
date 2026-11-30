@@ -1,0 +1,39 @@
+\SourcePage{663}{645}
+\BookLead{\textsuperscript{new}练习}\label{exercise:ex:6.5.2:1} 若  $f(x, y) = \begin{cases} \frac{x^2 y}{x^4 + y^2}, & x^2 + y^2 \neq 0, \\ 0, & x^2 + y^2 = 0 \end{cases}$ , 在点  $(x_0, y_0)$  沿任意方向的方向导数都存在, 问
+
+ $f(x, y)$  在点  $(x_0, y_0)$  连续吗? 回答并说明理由. (华东师范大学)
+
+\BookLead{提示}  $f(x, y)$  在原点  $(0, 0)$  沿任意方向的方向导数都存在, 但  $f$  在此点并不连续. 如令:  $y = kx^2$ , 当  $x \rightarrow 0$  时,  $f(x, y) = \frac{x^2 y}{x^4 + y^2} \Big|_{y=kx^2} \rightarrow \frac{k}{1 + k^2}$  (不同路径极限不同).
+
+\BookExample{6.5.3} 求  $f(x, y, z) = x^2 + y^2 + z^2$  在椭球面  $\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$  上的点  $P(x_0, y_0, z_0)$  的外法线方向的导数.
+
+\BookLead{解} 法向量为  $\mathbf{n} = \left( \frac{2x_0}{a^2}, \frac{2y_0}{b^2}, \frac{2z_0}{c^2} \right)$ , 单位法向量为 $\widehat{\mathbf n} = \frac{1}{|\mathbf{n}|} \left( \frac{2x_0}{a^2}, \frac{2y_0}{b^2}, \frac{2z_0}{c^2} \right)$ , 朝外,
+
+其中  $|\mathbf{n}| = 2 \sqrt{\frac{x_0^2}{a^4} + \frac{y_0^2}{b^4} + \frac{z_0^2}{c^4}} = 2\mu$ . 因此
+
+\[
+\begin{aligned}\left.\frac{\partial f}{\partial\widehat{\mathbf n}}\right|_P&=\operatorname{\mathbf{grad}}_{\widehat{\mathbf n}}f = (2x_0, 2y_0, 2z_0) \cdot \left( \frac{x_0}{a^2 \mu}, \frac{y_0}{b^2 \mu}, \frac{z_0}{c^2 \mu} \right)\\ &= \frac{2}{\sqrt{\frac{x_0^2}{a^4} + \frac{y_0^2}{b^4} + \frac{z_0^2}{c^4}}}.\end{aligned}
+\]
+
+\BookExample{6.5.4} 设  $f(x, y)$  在点  $P(x_0, y_0)$  处可微,  $\mathbf{l}_1, \mathbf{l}_2, \dots, \mathbf{l}_n$  为 $P$ 处给定的 $n$ 个单位向量（$n\ge2$）, 相邻两向量夹角为  $\frac{2\pi}{n}$ , 证明:
+
+\[
+\sum_{i=1}^n \frac{\partial f(x_0, y_0)}{\partial l_i} = 0. \BookTag{6.5.4}{1}
+\]
+
+\BookLead{证} 在  $\mathbf{R}^2$  中利用公式\BookLink{eq:sec:6.5:B}{(B)},
+
+\[
+\begin{aligned} \sum_{i=1}^n \frac{\partial f(x_0, y_0)}{\partial l_i} &= \sum_{i=1}^n [f_x'(x_0, y_0) \cos(l_i, x) + f_y'(x_0, y_0) \cos(l_i, y)] \\ &= f_x'(x_0, y_0) \sum_{i=1}^n \cos(l_i, x) + f_y'(x_0, y_0) \sum_{i=1}^n \cos(l_i, y). \end{aligned}\BookTag{6.5.4}{2}
+\]
+
+不妨设在点  $P(x_0, y_0)$  处  $x$  轴沿逆时针方向转动遇到的第一个向量为  $\mathbf{l}_1$ . 记  $\mathbf{l}_1$  与  $x$  轴的夹角为  $\alpha$ , 则  $\mathbf{l}_1, \mathbf{l}_2, \dots, \mathbf{l}_n$  与  $x$  轴的夹角顺次为
+
+\[
+\alpha, \alpha + \frac{2\pi}{n}, \dots, \alpha + (n-1) \frac{2\pi}{n},
+\]
+
+因此
+\[
+\begin{aligned}\sum_{i=1}^n \cos(l_i, x) &=\sum_{i=0}^{n-1}\cos\left(\alpha+i\frac{2\pi}{n}\right) \\ &= \frac{1}{2 \sin \frac{\pi}{n}} \sum_{i=0}^{n-1} 2 \cos \left( \alpha + i \frac{2\pi}{n} \right) \sin \frac{\pi}{n} \\ &= \frac{1}{2 \sin \frac{\pi}{n}} \sum_{i=0}^{n-1} \left\{ \sin \left[ \alpha + (2i+1)\frac{\pi}{n} \right] - \sin \left[ \alpha + (2i-1)\frac{\pi}{n} \right] \right\} \\ &= 0. \end{aligned}\BookTag{6.5.4}{3}
+\]

@@ -1,0 +1,68 @@
+\SourcePage{289}{271}
+设  $T: a = x_0 < x_1 < \cdots < x_n = b$  是  $[a, b]$  的任一分划, 记
+
+\[
+m_i^g = \inf_{x_{i-1} \leq x \leq x_i} g(x), M_i^g = \sup_{x_{i-1} \leq x \leq x_i} g(x),
+\]
+
+则
+
+\[
+\omega_i^g = M_i^g - m_i^g.
+\]
+
+设  $x \in [x_{i-1}, x_i]$  为任意一点,  $x + \Delta x \in [x_{i-1}, x_i]$ , 则由\BookLink{eq:ex:4.2.6:1}{（1）},
+
+\[
+\frac{\Delta f}{\Delta x} = \frac{f(x + \Delta x) - f(x)}{\Delta x} = \frac{1}{\Delta x} \int_x^{x+\Delta x}g(t)\,dt.
+\]
+
+注意到  $m_i^g \leq g(x) \leq M_i^g$ , 所以  $m_i^g \leq \frac{\Delta f}{\Delta x} \leq M_i^g$ . 令  $\Delta x \rightarrow 0$  取极限, 得
+
+\[
+m_i^g \leq f'(x) \leq M_i^g, \forall x \in [x_{i-1}, x_i].
+\]
+
+因此,  $f'(x)$  在  $[x_{i-1}, x_i]$  上的振幅
+
+\[
+\omega_i^{f'} = \sup_{x_{i-1} \leq x \leq x_i} f'(x) - \inf_{x_{i-1} \leq x \leq x_i} f'(x) \leq M_i^g - m_i^g = \omega_i^g,
+\]
+
+故
+
+\[
+0 \leq \sum \omega_i^{f'} \Delta x_i \leq \sum \omega_i^g \Delta x_i.
+\]
+
+因  $g$  在  $[a, b]$  上可积,  $\lim_{\lambda \rightarrow 0} \sum \omega_i^g \Delta x_i = 0$ , 故  $\lim_{\lambda \rightarrow 0} \sum \omega_i^{f'} \Delta x_i = 0$ , 因此  $f'(x)$  在  $[a, b]$  上可积.
+
+\BookLead{注}关于充分性, 下面的证法是错误的: 将\BookLink{eq:ex:4.2.6:1}{式（1）}对  $x$  求导, 得  $f'(x) = g(x)$ , 由  $g(x)$  可积知  $f'(x)$  可积. 错误是  $g(x)$  未必连续, 从而  $\left( \int_a^x g(t) dt \right)' = g(x)$  未必成立.
+
+上述方法以\BookLink{method:4.2:III}{方法 III} 应用最广. 下面我们用它来证 Riemann 函数的可积性及\BookLink{ex:4.2.8}{定理 3}.
+
+\BookExample{4.2.7} 证明 Riemann 函数  $R(x)$  在  $[0, 1]$  上可积:
+
+\[
+R(x) = \begin{cases} \frac{1}{q}, & x = \frac{p}{q} (p, q \text{ 为正整数, } \frac{p}{q} \text{ 为既约真分数}), \\ 0, & x\text{ 为无理数或 }x=0,1. \end{cases}
+\]
+
+\BookLead{证} $\forall \varepsilon > 0, [0, 1]$  上使得  $R(x) \geq \frac{\varepsilon}{2}$  的点最多只有有限个. 事实上, 要  $\frac{1}{q} \geq \frac{\varepsilon}{2}$ , 即要  $q \leq \frac{2}{\varepsilon}$ , 因此使  $R(x)\ge\frac{\varepsilon}{2}$  的点  $x = \frac{p}{q} (0<p<q\le\frac2\varepsilon)$  最多只有有限个, 记为  $k$  个.
+
+作分划之后, 令
+
+\[
+\sum \omega_i \Delta x_i = \sum' \omega_i \Delta x_i + \sum'' \omega_i \Delta x_i,
+\]
+
+其中 $\sum'$ 表示含有上述那种例外点的小区间对应项的和，$\sum''$ 是其余各项的和,
+
+$\sum''$ 中每项  $\omega_i \le \frac{\varepsilon}{2}$ . 因此
+
+\[
+\sum '' \omega_i \Delta x_i \le \frac{\varepsilon}{2}\sum '' \Delta x_i \leq \frac{\varepsilon}{2} \cdot 1 = \frac{\varepsilon}{2}.
+\]
+
+在 $\sum'$ 中, 因这种项最多只有  $2k$  个, 故  $\sum ' \omega_i \Delta x_i \leq \sum ' \Delta x_i \leq 2k\lambda$ . 要  $2k\lambda < \frac{\varepsilon}{2}$ , 只要取
+
+ $\delta = \frac{\varepsilon}{4\max\{1,k\}}$ , 则  $\lambda < \delta$  时,

@@ -1,0 +1,73 @@
+\SourcePage{194}{176}
+因此  $\lim_{n \rightarrow \infty} f'(x_n) = 0$ .
+
+\BookLead{\textsuperscript{new}\,练习 2} 设函数  $f(x)$  在  $[0, 1]$  上连续, 在  $(0, 1)$  内可导, 且  $\exists M > 0$  使得
+
+\begin{equation*}
+|xf'(x) - f(x)| \leq x^2 M.
+\BookTag{ex:3.2.20:practice:2}{1}
+\end{equation*}
+
+试证: 1)  $\frac{f(x)}{x}$ 在 $(0,1]$  上一致连续; 2) 极限  $\lim_{x \rightarrow 0^+} \frac{f(x)}{x}$  存在. (华中师范大学)
+
+\BookLead{提示} 记  $F(x) = \frac{f(x)}{x}$ , 则  $|F'(x)| \overset{\text{\BookLink{eq:ex:3.2.20:practice:2:1}{式（1）}}}{\leq} M$ . 对  $F(x)$  应用 Lagrange 公式, 可知  $F(x) = \frac{f(x)}{x}$  满足 Lipschitz 条件. 故  $\frac{f(x)}{x}$ 在 $(0,1]$  上一致连续. 根据 Cauchy 准则,  $\lim_{x \rightarrow 0^+} \frac{f(x)}{x}$  存在(见\BookLink{ex:2.2.6}{例 2.2.6}).
+
+\BookLead{\textsuperscript{new}\,练习 3} 设  $f(x)$  在  $[a, + \infty)$  上可导, 且  $f'(x) \geq c > 0$  ( $c$  为常数). 试证:
+
+1)  $\lim_{x \rightarrow + \infty} f(x) = + \infty$ ; 2)  $f(x)$  在  $[a, + \infty)$  上有最小值. (南开大学)
+
+\BookLead{提示} 1) 任意取定  $x_0 > a$ , 那么当  $x_0 < x$  时, 有  $\xi_x \in (x_0, x)$  使得
+
+\begin{equation*}
+f(x) = f(x_0) + f'(\xi_x)(x - x_0) \geq f(x_0) + c(x - x_0) \rightarrow + \infty (x \rightarrow + \infty).
+\BookTag{ex:3.2.20:practice:3}{1}
+\end{equation*}
+
+2) 记  $m=\min\{f(x):x\in[a,a+1]\}$ , 由\BookLink{eq:ex:3.2.20:practice:3:1}{式（1）},  可取 $\Delta>a+1$ , 使得  $x > \Delta$  时, 恒有  $f(x) > m$ . 这时  $f(x)$  在  $[a, \Delta]$  上有最小值, 也就是  $f(x)$  在  $[a, + \infty)$  上有最小值.
+
+\BookLead{\textsuperscript{new}\,*\,练习 4} 设  $f(x)$  在区间  $(0, 1]$  上有连续导数, 且  $\lim_{x \rightarrow 0^+} \sqrt{x} f'(x) = 0$ , 试证:  $f(x)$  在  $(0, 1]$  上一致连续. (仿华中科技大学)
+
+\BookLead{证 I} 已知  $f(x)$  在区间  $(0, 1]$  上可导, 当然连续, 因此要证明  $f(x)$  在  $(0, 1]$  上一致连续, 只需证明极限  $\lim_{x \rightarrow 0^+} f(x)$  存在（\BookLink{ex:2.2.6}{例 2.2.6}）. 根据 Cauchy 准则, 只需证明:  $\forall \varepsilon > 0$ ,  $\exists \delta: 0 < \delta < 1$ , 当  $0 < x_1 < x_2 < \delta$  时, 有
+
+\begin{equation*}
+|f(x_1) - f(x_2)| < \varepsilon.
+\BookTag{ex:3.2.20:practice:4}{1}
+\end{equation*}
+
+根据题设,  $\lim_{x \rightarrow 0^+} \sqrt{x} f'(x) = 0$ , 即  $\forall \varepsilon > 0$ ,  $\exists \delta_1 \in (0, 1)$ , 当  $0 < x < \delta_1$  时, 有
+
+\begin{equation*}
+2\sqrt{x} |f'(x)| < \varepsilon.
+\BookTag{ex:3.2.20:practice:4}{2}
+\end{equation*}
+
+在  $(0, \delta_1)$  内任取两点  $x_1, x_2: 0 < x_1 < x_2 < \delta_1$ , 令  $x = t^2$ . 记  $t_1 = \sqrt{x_1}, t_2 = \sqrt{x_2}$ , 则\BookLink{eq:ex:3.2.20:practice:4:1}{式（1）} 左端
+
+\begin{equation*}
+|f(x_1) - f(x_2)| = |f(t_1^2) - f(t_2^2)|.
+\BookTag{ex:3.2.20:practice:4}{3}
+\end{equation*}
+
+应用 Lagrange 定理,  $\exists \xi \in (t_1, t_2) \subset (0, 1)$ , 使得
+
+\begin{equation*}
+\begin{aligned}
+|f(x_1)-f(x_2)|&=|2\xi f'(\xi^2)|\,|t_1-t_2|
+\overset{|t_1-t_2|<1}{\leq}2\xi|f'(\xi^2)|\\
+&\overset{\sqrt\eta=\xi}{=}2\sqrt\eta|f'(\eta)|
+\overset{\text{\BookLink{eq:ex:3.2.20:practice:4:2}{式（2）}}}{<}\varepsilon.
+\end{aligned}
+\BookTag{ex:3.2.20:practice:4}{4}
+\end{equation*}
+
+可见, 只要先用\BookLink{eq:ex:3.2.20:practice:4:2}{式（2）} 找出  $\delta_1$ , 然后取 $\delta=\delta_1$，此时 $\eta=\xi^2\in(x_1,x_2)\subset(0,\delta_1)$ , \BookLink{eq:ex:3.2.20:practice:4:1}{式（1）} 就成立. 表明  $\lim_{x \rightarrow 0^+} f(x)$  存在, 故  $f(x)$  在  $(0, 1]$  上一致连续.
+
+\BookLead{证 II} 记  $F(t) = f(t^2)$ , 则
+
+\[
+F'(t) = (f(t^2))' = f'(t^2) \cdot 2t \xrightarrow{\text{令 } t = \sqrt{x}} f'(x) \cdot 2\sqrt{x} \rightarrow 0 \text{ (当 } x \rightarrow 0^+ \text{ 时).}
+\]
+
+可见  $F'(t) = 2tf'(t^2)$  不仅在  $(0, 1]$  上连续, 而且在原点有右极限, 故  $F'(t)$  在  $(0, 1]$  上有界, 说明  $F(t)$  在  $(0, 1]$  上满足 Lipschitz 条件, 从而  $F(t)$  在  $(0, 1]$  上一致连续(见\BookLink{source:143}{例 2.2.1 前的要点}).
+
+另一方面:  $t = \sqrt{x}$  在  $(0, 1]$  上连续, 由 Cantor 定理知  $t = \sqrt{x}$  在  $[0, 1]$  (当然在  $(0, 1]$ ) 上一致连续. 于是复合函数  $f(x) = F(\sqrt{x})$  也在  $(0, 1]$  上一致连续.

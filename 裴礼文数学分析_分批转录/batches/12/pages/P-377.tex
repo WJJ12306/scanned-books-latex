@@ -1,0 +1,38 @@
+\SourceBoundary{377}{359}
+外,  $\lim_{x \rightarrow +\infty} \frac{\ln f(x)}{\ln x} = -\lambda$ . 试证:若  $\lambda > 1$ , 则  $\int_1^{+\infty} f(x) dx$  收敛. (华东师范大学)
+
+\BookLead{证} (用比较判别法.) 因  $\lim_{x \rightarrow +\infty} \frac{\ln f(x)}{\ln x} = -\lambda$ , 所以  $\forall \epsilon > 0$ ,  $\exists A > 1$ , 当  $x > A$  时有  $\frac{\ln f(x)}{\ln x} < -\lambda + \epsilon$ , 即  $\ln f(x) < (-\lambda + \epsilon) \ln x = \ln x^{-\lambda + \epsilon}$ . 所以
+
+\[
+0 < f(x) < \frac{1}{x^{\lambda - \epsilon}} \quad (\text{当 } x > A \text{ 时}).
+\]
+
+因  $\lambda > 1$ , 故可取  $0 < \epsilon < \lambda - 1$ , 于是  $\lambda - \epsilon > 1$ . 根据比较判别法, 积分  $\int_1^{+\infty} f(x) dx$  收敛.
+
+\BookExample{4.5.14} 设  $f(x)$  在  $(-\infty, +\infty)$  上有定义,  $f(x) > 0$ , 且在任意有限区间  $[-A, B]$  ( $A, B > 0$ ) 上可积; 又有定数  $M$ , 使得  $\int_{-\infty}^{+\infty} f(x) e^{-\frac{|x|}{k}} dx < M$  对任意  $k > 0$  成立. 试证明  $\int_{-\infty}^{+\infty} f(x) dx$  收敛. (新疆大学)
+
+\BookLead{证} 要证明  $\int_{-\infty}^{+\infty} f(x) dx$  收敛, 因  $f(x) > 0$ , 只要证明积分  $\int_{-A}^B f(x) dx$  对  $A$ ,  $B(A, B > 0)$  保持有界. 已知  $\exists M > 0$ , 使得
+
+\[
+\int_{-\infty}^{+\infty} f(x) e^{-\frac{|x|}{k}} dx \leq M \quad (\forall k > 0).
+\]
+
+ $\forall A, B > 0$ , 记  $C = \max \{A, B\}$ , 取  $k > C$ , 则
+
+\[
+\begin{aligned}0 &\leq \int_{-A}^B f(x) dx \leq \int_{-A}^B f(x) e^{\frac{C-|x|}{k}} dx \\ &= e^{\frac{C}{k}} \int_{-A}^B f(x) e^{-\frac{|x|}{k}} dx \leq e^{\frac{C}{k}} \cdot M \leq 3M.\end{aligned}
+\]
+
+故  $\int_{-\infty}^{+\infty} f(x) dx$  收敛.
+
+\BookExample{4.5.15} 设函数  $f(x)$  在半开半闭区间  $(0, 1]$  里连续, 且  $\lim_{x \rightarrow 0^+} f(x) = +\infty$ . 对任何正整数  $N$ , 定义  $f_N(x) = \min \{f(x), N\}$ , 证明: 反常积分  $\int_0^1 f(x) dx$  收敛的充要条件是
+
+ $\lim_{N \rightarrow +\infty} \int_0^1 f_N(x) dx$  存在. (厦门大学)
+
+\BookLead{证} $1^\circ$ 充分性. 因  $\lim_{x \rightarrow 0^+} f(x) = +\infty$ , 故  $\exists \delta > 0$ , 当  $x \in (0, \delta)$  时,  $f(x) > 0$ . 故对  $\int_0^1 f(x) dx$  的敛散性, 可用非负函数的判别法进行判定. 下面我们来证明: 当  $0 < \alpha < \delta$  时,  $\int_{\alpha}^1 f(x) dx$  保持有上界.
+
+事实上, 因为  $f(x)$  在  $[\alpha, 1]$  上连续, 所以  $\exists M > 0$ , 使得  $f(x) \leq M \quad (x \in [\alpha, 1])$ . 因而  $N > M$  时,  $[\alpha, 1]$  上恒有  $f_N(x) = \min \{f(x), N\} = f(x)$ , 从而
+
+\[
+\int_{\alpha}^1 f(x) dx = \int_{\alpha}^1 f_N(x) dx \leq \int_0^1 f_N(x) dx.
+\]

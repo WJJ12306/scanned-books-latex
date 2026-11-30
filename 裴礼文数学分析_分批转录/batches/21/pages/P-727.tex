@@ -1,0 +1,85 @@
+\SourcePage{727}{709}
+因此  $Q(x) = \frac{1}{x} - Q''(x)$  (即  $Q(x)$  满足微分方程)。
+
+\[
+\begin{aligned} \text{(或) } Q''(x) &= \int_0^{+\infty} \frac{2\sin t}{(t+x)^3} dt = - \int_0^{+\infty} \sin t\,d\frac{1}{(t+x)^2} = \int_0^{+\infty} \frac{\cos t dt}{(t+x)^2} \\
+&= - \int_0^{+\infty} \cos t\,d\frac{1}{t+x} = \frac{1}{x} - Q(x) \text{ (即 } Q(x) \text{ 满足微分方程).}
+\end{aligned}
+\]
+
+\BookLead{再提示} 既然  $P(x), Q(x)$  都满足方程, 则  $W(x) \overset{\text{记}}{=} P(x) - Q(x)$  满足齐次方程:
+
+\[
+y'' + y = 0. \BookTag{exercise:7.1.27}{3}
+\]
+
+(利用微分方程知识) 设  $y=e^{rx}$ , 代入式\BookLink{eq:exercise:7.1.27:3}{(3)}得  $e^{rx}(r^2 + 1) = 0, r = \pm \sqrt{-1} = \pm i$ 。
+
+\[
+y_{1,2} = e^{\pm ix} = \cos x \pm i \sin x.
+\]
+
+得
+
+\[
+\cos x = \frac{y_1 + y_2}{2}, \sin x = \frac{y_1 - y_2}{2i}
+\]
+
+是齐次方程两个特解. 因此齐次方程的通解为  $y = C_1 \cos x + C_2 \sin x$ 。
+
+令
+
+\[
+W(x) = C_1 \cos x + C_2 \sin x, \BookTag{exercise:7.1.27}{4}
+\]
+
+注意：$P$ 由优函数 $1/(1+t^2)$ 在 $x=0$ 处连续。$Q$ 的小端有 $|\sin t/(t+x)|\le1$，大端由 Dirichlet 判别法关于 $x\ge0$ 一致收敛，因而 $Q$ 也在 $x=0$ 处连续。于是
+
+\[
+W(x) \Big|_{x=0^+} = P(0^+) - Q(0^+) = \int_0^{+\infty} \frac{dt}{1+t^2} - \int_0^{+\infty} \frac{\sin t dt}{t} \overset{\text{\BookLink{ex:7.1.38}{例 7.1.38}}}{=} \frac{\pi}{2} - \frac{\pi}{2} = 0. \BookTag{exercise:7.1.27}{5}
+\]
+
+\[
+|P(x)| = \left| \int_0^{+\infty} \frac{e^{-tx}}{1+t^2} dt \right| \leq \int_0^{+\infty} e^{-tx} dt = \frac{1}{x} \rightarrow 0 (x \rightarrow +\infty). \BookTag{exercise:7.1.27}{6}
+\]
+
+\[
+\text{由式\BookLink{eq:exercise:7.1.27:2}{(2)},} \quad Q(x) = \frac{1}{x} - \int_0^{+\infty} \frac{\cos t dt}{(t+x)^2} \rightarrow 0 (x \rightarrow +\infty). \BookTag{exercise:7.1.27}{7}
+\]
+
+\[
+\text{因为} \left| \int_0^{+\infty} \frac{\cos t dt}{(t+x)^2} \right| \leq \int_0^{+\infty} \frac{dt}{(t+x)^2} \overset{t+x=u}{=}\int_x^{+\infty}\frac{du}{u^2} \rightarrow 0 (x \rightarrow +\infty), \text{ 所以}
+\]
+
+\[
+W(+\infty) = P(+\infty) - Q(+\infty) \overset{\text{式}\BookLink{eq:exercise:7.1.27:6}{(6)}\text{、}\BookLink{eq:exercise:7.1.27:7}{(7)}}{=} 0 - 0 = 0. \BookTag{exercise:7.1.27}{8}
+\]
+
+式\BookLink{eq:exercise:7.1.27:5}{(5)}代入式\BookLink{eq:exercise:7.1.27:4}{(4)}得  $C_1 = 0$ . 进而  $C_2 = 0$  (否则  $W(+\infty) = C_2 \sin x \Big|_{x,+\infty}$  无极限, 但  $W(+\infty) = 0$ , 矛盾). 回到\BookLink{eq:exercise:7.1.27:4}{(4)}, 可见  $W(x) \equiv 0$ , 即  $P(x) \equiv Q(x)$ 。
+
+\BookExercise{7.1.28} 求证:
+
+\[
+1) \int_0^{+\infty}e^{-x^2}\cos(2xy)\,dx=\frac{\sqrt\pi}{2}e^{-y^2}; \quad 2) \int_0^{\frac{\pi}{2}} \ln \frac{1+k\sin\theta}{1-k\sin\theta} \cdot \frac{d\theta}{\sin\theta} = \pi \arcsin k \quad (|k| < 1).
+\]
+
+\BookLead{提示} 1) 看\BookLink{ex:7.1.37}{例 7.1.37}. 2) 看\BookLink{ex:7.1.8}{例 7.1.8}。
+
+\BookExercise{7.1.29} 计算积分
+\[
+I = \int_{-\frac{\pi}{4}}^{\frac{\pi}{4}} \left( \frac{\cos \varphi + \sin \varphi}{\cos \varphi - \sin \varphi} \right)^{\cos 2\alpha}\,d\varphi,\quad 0<\cos^2\alpha<1.\qquad\left\{ \frac{\pi}{2 \sin(\pi \cos^2 \alpha)} \right\}
+\]
+
+\BookLead{提示} 先令  $x = \tan \varphi$ , 再令  $u = \frac{1}{2} \frac{(1+x)^2}{1+x^2}$ , 则  $I = \frac{1}{2} B(\cos^2 \alpha, 1 - \cos^2 \alpha)$ 。
+
+\BookExercise{7.1.30} 计算 A. J. Fresnel 积分
+
+\[
+1) \int_0^{+\infty} \sin x^2 dx; \quad \frac{1}{2} \sqrt{\frac{\pi}{2}}
+\]
+
+\[
+2) \int_0^{+\infty} \cos x^2 dx. \quad \frac{1}{2} \sqrt{\frac{\pi}{2}}
+\]
+
+\BookLead{提示} 先令  $x^2 = t$ , 再利用  $\frac{1}{\sqrt{t}} = \frac{2}{\sqrt{\pi}} \int_0^{+\infty} e^{-tu^2} du$ 。

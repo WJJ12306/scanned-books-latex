@@ -1,0 +1,76 @@
+\SourcePage{253}{235}
+\BookHeading{凸函数}
+
+\BookExercise{3.4.19} 证明:1) 两凸函数之和仍为凸函数;
+
+2) 两递增非负凸函数之积仍为凸函数.
+
+\BookLead{提示} 直接用\BookLink{def:3.4:convex:1}{定义 1}可得。
+
+2) 欲证
+
+\begin{equation*}
+(f \cdot g)(\lambda x_1 + (1 - \lambda)x_2) \leq \lambda(f \cdot g)(x_1) + (1 - \lambda)(f \cdot g)(x_2),
+\BookTag{exercise:3.4.19}{1}
+\end{equation*}
+
+而
+
+\begin{equation*}
+\begin{aligned} \text{\BookLink{eq:exercise:3.4.19:1}{式（1）}左端} &= f(\lambda x_1 + (1 - \lambda)x_2) \cdot g(\lambda x_1 + (1 - \lambda)x_2) \\ &\leq [\lambda f(x_1) + (1 - \lambda)f(x_2)] \cdot [\lambda g(x_1) + (1 - \lambda)g(x_2)] \\ &= \lambda^2 f(x_1)g(x_1) + (1 - \lambda)^2 f(x_2)g(x_2) + \\ &\quad \lambda(1 - \lambda)[f(x_1)g(x_2) + f(x_2)g(x_1)]. \end{aligned}
+\BookTag{exercise:3.4.19}{2}
+\end{equation*}
+
+\BookLead{再提示} \BookLink{eq:exercise:3.4.19:1}{式（1）}右端 - \BookLink{eq:exercise:3.4.19:2}{式（2）}右端 =  $\lambda(1 - \lambda)[f(x_1) - f(x_2)][g(x_1) - g(x_2)] \geq 0$ .
+
+\BookExercise[\BookPrintMark{☆}\,]{3.4.20} 设  $0 < \alpha < 1, x, y \geq 0$ , 证明:  $x^\alpha y^{1-\alpha} \leq \alpha x + (1 - \alpha)y$ . (华中科技大学)
+
+\BookLead{提示}  $x = 0$  或  $y = 0$  时结论自明;  $x, y > 0$  时,
+
+原式  $\Leftrightarrow \alpha \ln x + (1 - \alpha) \ln y \leq \ln [\alpha x + (1 - \alpha)y] \Leftrightarrow \ln x$  为凹函数.
+
+因  $(\ln x)'' = -\frac{1}{x^2} < 0$ , 利用\BookLink{cor:3.4:convex:5}{定理 5 的推论}之对偶结论,结果自明.
+
+\BookExercise{3.4.21} 设  $f(x)$  在  $[a, b]$  上连续, 且  $\forall x_1, x_2 \in [a, b], 0 \leq \lambda \leq 1$ , 有  $f[\lambda x_1 + (1 - \lambda)x_2] \geq \lambda f(x_1) + (1 - \lambda)f(x_2)$ , 试证:对任何  $T \in (0, b - a)$ , 必存在  $x_0 \in (a, b)$ , 使  $x_0 + T \in [a, b]$ ,
+
+\begin{equation*}
+\frac{f(x_0 + T) - f(x_0)}{T} = \frac{f(b) - f(a)}{b - a}.
+\BookTag{exercise:3.4.21}{1}
+\end{equation*}
+
+即在  $[a, b]$  上曲线  $y = f(x)$  对任意 $T\in(0,b-a)$，都存在一条水平跨度为 $T$ 且平行于端点弦的弦。 (广西大学)
+
+\BookLead{提示}  $f$  为凹函数, 利用\BookLink{thm:3.4:convex:3}{定理 3 的 ii) 和 iii)}之对偶结论(注意凸函数改为凹函数时,不等号反向),可知函数
+
+\[
+g(x) = \frac{f(x + T) - f(x)}{(x + T) - x} - \frac{f(b) - f(a)}{b - a} \begin{cases} \geq 0, & \text{当 } x = a \text{ 时,} \\ \leq 0, & \text{当 } x = b - T \text{ 时.} \end{cases}
+\]
+
+若 $g(a)>0$，由连续函数的介值性可取 $x_0\in(a,b-T]$ 满足\BookLink{eq:exercise:3.4.21:1}{式（1）}。若 $g(a)=0$，端点连线经过内点 $(a+T,f(a+T))$。用 $h$ 表示 $f$ 减去端点弦的线性函数，则 $h\geq0$，且 $h(a)=h(a+T)=h(b)=0$。将 $a+T$ 表示为任一异于它的内点与另一侧端点的凸组合，由凹性得该内点处 $h=0$。所以 $f$ 在 $[a,b]$ 上为仿射函数，这时任取 $x_0\in(a,b-T]$ 即满足\BookLink{eq:exercise:3.4.21:1}{式（1）}。
+
+\BookExercise[\BookPrintMark{☆}\,]{3.4.22} 设  $f(x)$  在  $[a, b]$  上满足  $f''(x) > 0$ , 试证:对于  $[a, b]$  上任意两个不同的点  $x_1, x_2$ , 有
+
+\begin{equation*}
+\frac{1}{2}[f(x_1) + f(x_2)] > f\left(\frac{x_1 + x_2}{2}\right).
+\BookTag{exercise:3.4.22}{1}
+\end{equation*}
+
+(陕西师范大学,天津大学等)
+
+\BookLead{提示}  $f''(x) > 0 \Rightarrow f(x)$  严格凸  $\Rightarrow$  \BookLink{eq:exercise:3.4.22:1}{式（1）}成立.
+
+或不妨设  $x_1 < x_2$ , 记  $x_0 = \frac{x_1 + x_2}{2}, h = x_2 - x_0 = x_0 - x_1$ , 则
+
+\[
+f(x_i) = f(x_0) + f'(x_0)(-1)^i h + \frac{1}{2}f''(\xi_i)h^2 \quad (i = 1, 2),
+\]
+
+两式相加可得\BookLink{eq:exercise:3.4.22:1}{（1）}.
+
+\BookExercise{3.4.23} 设  $f(x)$  是区间  $I$  上的严格凹函数, 即
+
+\[
+f(\lambda x_0 + (1 - \lambda)x_1) > \lambda f(x_0) + (1 - \lambda)f(x_1), \forall x_0,x_1\in I,\ x_0\ne x_1,\ \forall\lambda \in (0, 1).
+\]
+
+试证:若  $f$  有极大值  $f(x_0)$ , 则  $f(x_0)$  必为  $f$  在  $I$  上的严格最大值, 即  $\forall x\in I,\ x\ne x_0$，有 $f(x)<f(x_0)$ . 因而  $f$

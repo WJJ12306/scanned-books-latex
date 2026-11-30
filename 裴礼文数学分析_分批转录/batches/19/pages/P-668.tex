@@ -1,0 +1,45 @@
+\SourcePage{668}{650}
+\[
+\begin{aligned}
+&|\varphi(t,\alpha)-\varphi(t,\alpha_0)|\\
+&\le \frac1t\left|f(t\cos\alpha,t\sin\alpha)-f(t\cos\alpha_0,t\sin\alpha_0)\right|\\
+&\quad+|A|\,|\cos\alpha-\cos\alpha_0|+|B|\,|\sin\alpha-\sin\alpha_0|\\
+&\le (M+|A|)|\cos\alpha-\cos\alpha_0|+(M+|B|)|\sin\alpha-\sin\alpha_0| \\
+& \leq (2M + |A| + |B|) |\alpha - \alpha_0| = L |\alpha - \alpha_0|,
+\end{aligned}
+\]
+
+其中  $L = 2M + |A| + |B|$  为常数.  $\forall \varepsilon > 0$ , 取  $n > \frac{4\pi L}{\varepsilon}$  (这时  $\frac{2\pi}{n} < \frac{\varepsilon}{2L}$ ), 令  $\alpha_k = k \frac{2\pi}{n}$  ( $k = 0, 1, 2, \dots, n-1$ ), 由  $1^\circ$  知, 对每个  $\alpha_k \exists \delta_k > 0$ , 使得  $0<t< \delta_k$  时有  $|\varphi(t, \alpha_k)| < \frac{\varepsilon}{2}$ . 令  $\delta = \min\{\delta_0,\dots,\delta_{n-1}\}$ , 则当  $0<t< \delta$  时,  $\forall \alpha \in [0, 2\pi]$ , 必  $\exists k \in \{0, 1, \dots, n-1\}$  使得  $k \frac{2\pi}{n} \leq\alpha\leq(k+1) \frac{2\pi}{n}$ . 从而  $|\alpha - \alpha_k|\leq \frac{2\pi}{n} < \frac{\varepsilon}{2L}$ . 因此
+
+\[
+\begin{aligned}
+|\varphi(t, \alpha)| & \leq |\varphi(t, \alpha) - \varphi(t, \alpha_k)| + |\varphi(t,\alpha_k)|\\ &\leq L |\alpha - \alpha_k| + |\varphi(t, \alpha_k)| \\
+& < L \frac{2\pi}{n} + \frac{\varepsilon}{2} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon \quad (\forall \alpha \in [0, 2\pi]).
+\end{aligned}
+\]
+
+这就证明了  $\lim_{t\to0^+} \varphi(t, \alpha) = 0$  关于  $\alpha \in [0, 2\pi]$  一致. 因而  $\lim_{(x,y) \rightarrow (0,0)} F(x,y) = 0$ .  $f$  在  $(0, 0)$  处可微. 证毕.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.5.11}\textsuperscript{new}\,\textbf{＊例 6.5.11}\quad 设函数  $f(x, y)$  在定义域的某点  $(x_0, y_0)$  上存在非零方向导数, 且沿三个不同方向的方向导数相等. 证明:  $f(x, y)$  在  $(x_0, y_0)$  处不可微. (北京大学)
+
+\BookLead{提示} (反证法) 如果  $f(x, y)$  在该点  $(x_0, y_0)$  可微, 则存在偏导数
+
+\[
+f'_x(x_0, y_0) \stackrel{\text{记}}{=} A, \quad f'_y(x_0, y_0) \stackrel{\text{记}}{=} B,
+\]
+
+且  $df(x_0, y_0) = f'_x(x_0, y_0) dx + f'_y(x_0, y_0) dy = A dx + B dy$ .
+
+\BookLead{证 I} 按题设, 存在三个不同方向:  $\mathbf{e}_i = (\cos \theta_i, \sin \theta_i)$  ( $i = 1, 2, 3$ ), 且
+
+\[
+\frac{\partial f(x_0, y_0)}{\partial \mathbf{e}_i} = A \cos \theta_i + B \sin \theta_i=C. \BookTag{6.5.11}{1}
+\]
+
+( $A$  和  $B$  不可能同时为 0, 否则  $f(x, y)$  在  $(x_0, y_0)$  处方向导数全为 0, 与题设矛盾.) 故  $A^2 + B^2 \neq 0$ ,
+
+\[
+A \cos \theta_i + B \sin \theta_i =\sqrt{A^2+B^2}\left( \frac{A}{\sqrt{A^2 + B^2}} \cos \theta_i + \frac{B}{\sqrt{A^2 + B^2}} \sin \theta_i \right)=C,
+\]
+
+记  $\frac{A}{\sqrt{A^2 + B^2}} = \cos \theta$ , 则  $\frac{B}{\sqrt{A^2 + B^2}} = \sin \theta$ . 代入上式得  $\cos(\theta - \theta_i) = \frac{C}{\sqrt{A^2 + B^2}}$  ( $i = 1, 2, 3$ ). 此式表明，在单位圆上需有三个不同的角 $\theta_i$（按模 $2\pi$ 计）取同一余弦值 $\cos(\theta-\theta_i)$，但任何给定余弦值在一周内至多取到两次。故 $f(x,y)$ 在点 $(x_0,y_0)$ 处不可微。

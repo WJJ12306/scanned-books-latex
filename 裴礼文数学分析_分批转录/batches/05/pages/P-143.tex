@@ -1,0 +1,48 @@
+\SourcePage{143}{125}
+特别，若 $f$ 在 $I$ 上存在有界导函数，则 $f$ 在 $I$ 满足 Lipschitz 条件。
+
+\BookExample{2.2.1} 设 $f(x)=\dfrac{x+2}{x+1}\sin\dfrac1x$，$a>0$ 为任一正常数，试证：$f(x)$ 在 $(0,a)$ 内非一致连续，在 $[a,+\infty)$ 上一致连续。（兰州大学）
+
+\BookLead{证} $1^\circ$ 证明 $f$ 在 $[a,+\infty)$ 上一致连续。
+
+\BookLead{方法 I} 证明 $f$ 在 $[a,+\infty)$ 上满足 Lipschitz 条件。$\forall x',x''\in[a,+\infty)$，
+\[
+\begin{aligned}
+|f(x')-f(x'')|
+&\leq\left|\frac{x'+2}{x'+1}\sin\frac1{x'}-\frac{x''+2}{x''+1}\sin\frac1{x'}\right|\\
+&\quad+\left|\frac{x''+2}{x''+1}\sin\frac1{x'}-\frac{x''+2}{x''+1}\sin\frac1{x''}\right|\\
+&\leq\left|\frac{x'+2}{x'+1}-\frac{x''+2}{x''+1}\right|
+ +\frac{x''+2}{x''+1}\cdot2
+ \left|\cos\frac{\frac1{x'}+\frac1{x''}}2\right|
+ \left|\sin\frac{\frac1{x'}-\frac1{x''}}2\right|\\
+&\leq\frac{|x''-x'|}{(x'+1)(x''+1)}
+ +\left(1+\frac1{x''+1}\right)\cdot2\cdot
+ \frac{\left|\frac1{x'}-\frac1{x''}\right|}{2}\\
+&\leq\left[\frac1{(a+1)^2}+\frac{a+2}{a^2(a+1)}\right]|x'-x''|
+ \equiv L|x'-x''|,
+\end{aligned}
+\]
+从而 $\forall\varepsilon>0$，$\exists\delta=\frac{\varepsilon}{L}$，当 $|x'-x''|<\frac{\varepsilon}{L}$ 时，$|f(x')-f(x'')|<\varepsilon$。
+
+\BookLead{方法 II} 证明 $f'(x)$ 在 $[a,+\infty)$ 上有界。略。
+
+$2^\circ$ 证明 $f$ 在 $(0,a)$ 内非一致连续。
+
+取 $x'_n=\dfrac1{2n\pi+\frac\pi2}$，$x''_n=\dfrac1{2n\pi-\frac\pi2}$（$n=1,2,\dots$），则 $n$ 充分大时，$x'_n,x''_n\in(0,a)$，且
+\[
+|x'_n-x''_n|=\frac{\pi}{4n^2\pi^2-\frac{\pi^2}{4}}\to0\quad\text{（当 }n\to\infty\text{ 时）。}
+\]
+但
+\[
+|f(x'_n)-f(x''_n)|=
+\left|\frac{4n\pi+\pi+1}{2n\pi+\frac\pi2+1}
++\frac{4n\pi-\pi+1}{2n\pi-\frac\pi2+1}\right|>2.
+\]
+故 $f$ 在 $(0,a)$ 内非一致连续。
+
+\BookExample{2.2.2} 证明：$f(x)=\dfrac1x$ 在 $(0,1)$，$g(x)=x^2$ 在 $(1,+\infty)$ 内非一致连续。
+
+\BookLead{证} 取 $n\geq2$。$\left|\dfrac1n-\dfrac1{n+1}\right|\to0$（$n\to\infty$），但 $\left|\dfrac1{\frac1n}-\dfrac1{\frac1{n+1}}\right|\equiv1$。
+\[
+|\sqrt{n+1}-\sqrt n|=\frac1{\sqrt{n+1}+\sqrt n}\to0,
+\]

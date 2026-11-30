@@ -1,0 +1,75 @@
+\SourcePage{339}{321}
+
+\[
+I_2=\int_c^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
+<\left(\frac\pi2\right)^4\int_c^{\pi/2}t\cdot\frac1{t^4}\,\mathrm{d}t
+=\frac{\pi^4}{32c^2}-\frac{\pi^2}8.
+\]
+因此
+\begin{equation}
+0<\int_0^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
+=I_1+I_2<\frac{n^4c^2}2+\frac{\pi^4}{32c^2}-\frac{\pi^2}8.
+\BookTag{exercise:4.3.9}{1}
+\end{equation}
+“不等式 $\frac12(u^2+v^2)\ge uv$ 当且仅当 $u=v$ 时才变为等号”，应用到上式右端：
+\begin{equation}
+\frac{n^4c^2}2+\frac{\pi^4}{32c^2}
+=\frac12\left[(n^2c)^2+\left(\frac{\pi^2}{4c}\right)^2\right]\ge n^2\frac{\pi^2}4,
+\BookTag{exercise:4.3.9}{2}
+\end{equation}
+当且仅当 $n^2c=\frac{\pi^2}{4c}$，亦即 $c=\frac\pi{2n}$ 时，式\BookLink{eq:exercise:4.3.9:2}{（2）}的“$\ge$”才变成“$=$”，式\BookLink{eq:exercise:4.3.9:1}{（1）}右端达最小：
+\[
+\min_{0<c<\pi/2}\left(\frac{n^4c^2}2+\frac{\pi^4}{32c^2}-\frac{\pi^2}8\right)
+=\left.\left(\frac{n^4c^2}2+\frac{\pi^4}{32c^2}-\frac{\pi^2}8\right)\right|_{c=\pi/(2n)}
+=\frac{n^2\pi^2}4-\frac{\pi^2}8.
+\]
+因此
+\[
+0<\int_0^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
+=I_1+I_2\le\frac{n^2\pi^2}4-\frac{\pi^2}8<\frac{n^2\pi^2}4.
+\]
+\BookLead{评} 证 II 实际给出了“更精准一点”的估计，因此题目可改为求证下式成立：
+\[
+\int_0^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t\le\frac{n^2\pi^2}4-\frac{\pi^2}8.
+\]
+但原题也有优点：结论简洁，易于证明。
+
+\BookExercise[*\,]{4.3.10} 对自然数 $n\ge2$，证明：$\frac1\pi\int_0^{\pi/2}\left|\frac{\sin(2n+1)t}{\sin t}\right|\,\mathrm{d}t<\frac{2+\ln n}2$。
+
+\BookLead{证} （此证由张卫提供，作者：Hansschwar Ekpof 等。）
+
+$1^\circ$
+\begin{equation}
+\begin{aligned}
+\text{原式左端}&=\frac1\pi\int_0^{\pi/2}\frac{|\sin(2n+1)x|}{\sin x}\,\mathrm{d}x\\
+&=\frac1\pi\int_0^{\pi/2}\left(\frac1{\sin x}-\frac1x\right)|\sin(2n+1)x|\,\mathrm{d}x
++\frac1\pi\int_0^{\pi/2}\frac{|\sin(2n+1)x|}{x}\,\mathrm{d}x\\
+&\overset{\text{记}}{=}I_1+I_2.
+\end{aligned}
+\BookTag{exercise:4.3.10}{1}
+\end{equation}
+（下面放大 $I_1+I_2$ 并证明放大后还小于等于原式右端。）
+
+$2^\circ$ （放大 $I_1$）在 $[0,\frac\pi2]$ 上（零点处连续延拓）：
+$f(x)\overset{\text{记}}{=}(\frac1{\sin x}-\frac1x)\nearrow$（因 $f'\ge0$）。故
+\begin{equation}
+I_1\le f\left(\frac\pi2\right)\frac1\pi\int_0^{\pi/2}|\sin(2n+1)x|\,\mathrm{d}x
+\le f\left(\frac\pi2\right)\frac12=\frac12-\frac1\pi.
+\BookTag{exercise:4.3.10}{2}
+\end{equation}
+
+$3^\circ$ （将 $I_2$ 放大。）
+\begin{equation*}
+\begin{aligned}
+I_2&=\frac1\pi\int_0^{\pi/2}\frac{|\sin(2n+1)x|}{x}\,\mathrm{d}x
+\overset{t=(2n+1)x}{=}\frac1\pi\int_0^{(2n+1)\pi/2}\frac{|\sin t|}{t}\,\mathrm{d}t\\
+&=\frac1\pi\int_0^{\pi/2}\frac{\sin t}{t}\,\mathrm{d}t
+ +\frac1\pi\sum_{k=1}^{2n}\int_{k\pi/2}^{(k+1)\pi/2}\frac{|\sin t|}{t}\,\mathrm{d}t
+ \quad\text{（第二项分母 $t$ 取下限）}\\
+&<\frac12+\frac1\pi\sum_{k=1}^{2n}\int_{k\pi/2}^{(k+1)\pi/2}\frac{|\sin t|}{k\pi/2}\,\mathrm{d}t
+ \quad\left(\text{利用 }\int_{k\pi/2}^{(k+1)\pi/2}|\sin t|\,\mathrm{d}t=1\right)\\
+&=\frac12+\frac2{\pi^2}\sum_{k=1}^{2n}\frac1k
+ \quad\left(\text{以下利用 }\frac1k\le\int_{k-1}^k\frac{\mathrm{d}t}{t}\right)\\
+&\le\frac12+\frac2{\pi^2}+\frac2{\pi^2}\sum_{k=2}^{2n}\int_{k-1}^k\frac{\mathrm{d}t}{t}
+\end{aligned}
+\end{equation*}

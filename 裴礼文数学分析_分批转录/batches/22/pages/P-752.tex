@@ -1,0 +1,49 @@
+\SourcePage{752}{734}
+\[
+{}=f(\xi,\eta)\leq\max_D f=f(x_2,y_2)\overset{\text{记}}=M. \BookTag{ex:7.2.13}{3}
+\]
+3°（证明：$m=f(\xi,\eta)<M$ 不会发生。）因为：假若 $m=f(\xi,\eta)<M$，则由连续函数的介值性及 $D$ 的内部在 $D$ 中稠密，可在 $D$ 的内部取 $(x_0,y_0)$，使得
+\[
+f(x_1,y_1)=m=f(\xi,\eta)<f(x_0,y_0)<M=f(x_2,y_2), \BookTag{ex:7.2.13}{4}
+\]
+再由 $f$ 连续的保号性知，存在 $(x_0,y_0)$ 的邻域 $U(x_0,y_0)\subset D$，使得
+\[
+m=f(\xi,\eta)<f(x,y)<M\quad(\forall(x,y)\in U(x_0,y_0)).
+\]
+故
+\[
+\iint_{U(x_0,y_0)}[f(x,y)-f(\xi,\eta)]\,dx\,dy>0. \BookTag{ex:7.2.13}{5}
+\]
+因此
+\[
+\begin{aligned}
+0&\overset{\text{式\BookLink{eq:ex:7.2.13:2}{(2)}}}{=}\iint_D f(x,y)\,dx\,dy-f(\xi,\eta)\\
+&=\iint_D\underbrace{[f(x,y)-f(\xi,\eta)]}_{\text{当 }m=f(\xi,\eta)\text{ 时，值非负}}\,dx\,dy
+\quad\text{（因为 }U(x_0,y_0)\subset D\text{）}\\
+&\geq\iint_{U(x_0,y_0)}[f(x,y)-f(\xi,\eta)]\,dx\,dy
+\overset{\text{式\BookLink{eq:ex:7.2.13:5}{(5)}}}{>}0,
+\end{aligned}
+\BookTag{ex:7.2.13}{6}
+\]
+亦即 $0>0$，矛盾。
+
+4° 同理可证，$m<f(\xi,\eta)=M$ 亦不可能。
+
+5° 以上说明：$(\xi,\eta),(x_1,y_1)$ 和 $(x_2,y_2)$ 是 $D=[0,1]\times[0,1]$ 上三个不同点。（易证：在 $D$ 内可作出无穷多条联结 $(x_1,y_1)$ 和 $(x_2,y_2)$ 的折线 $L_k$（途中两两不相交），在每一条折线 $L_k$ 上至少存在一点 $Q_k=(\xi_k,\eta_k)$，使得 $f(\xi_k,\eta_k)=f(\xi,\eta)$（$k=1,2,\dots$）。）
+
+事实上：联结最值点 $P_1=(x_1,y_1)$ 和 $P_2=(x_2,y_2)$，在 $\overline{P_1P_2}$ 的中垂线上，有无穷多点 $B_k\in D$。折线 $L_k\overset{\text{记}}=P_1 B_k P_2$，能作出无穷多条，中途不相交。让点 $(x,y)$ 从 $P_1$ 出发沿 $L_k$ 移动，以移动的距离作参数 $t$，那么 $f(x(t),y(t))$ 是 $t$ 的连续函数。用 $\ell_k$ 表示 $L_k$ 的长度，则
+\[
+f(x_1,y_1)=f(x(0),y(0))=m<f(\xi,\eta)<M=f(x(\ell_k),y(\ell_k))=f(x_2,y_2).
+\]
+根据连续函数的介值性，每个 $L_k$ 上能至少找出一点 $Q_k=(x(t_k),y(t_k))$，记为 $(\xi_k,\eta_k)$（都异于端点），使得 $f(\xi_k,\eta_k)=f(\xi,\eta)$（$k=1,2,\dots$）。因途中 $L_k$ 互不相交，故 $Q_k=(\xi_k,\eta_k)$（$k=1,2,3,\dots$）互不相同，有无穷多点满足式\BookLink{eq:ex:7.2.13:1}{(1)}。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.2.14}\ensuremath{\ast}\,\textbf{例 7.2.14}\quad
+设 $a>0$，$f(x,y)\geq0$ 在 $D:x^2+y^2\leq a^2$ 上有连续的一阶偏导数，边界上取值为零。证明：
+\[
+\left|\iint_D f(x,y)\,dx\,dy\right|
+\leq\frac13\cdot\pi a^3\max_{(x,y)\in D}
+\sqrt{\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2}.
+\]
+
+\BookLead{证} 记 $M=\max_{(x,y)\in D}\sqrt{(f_x')^2+(f_y')^2}$。对 $(x,y)\in D$，由原点向 $(x,y)$ 引射线（若 $(x,y)=(0,0)$，则任取一个方向），对应地在圆周上有一交点 $(x_0,y_0)$。利用 Taylor 公式及 Schwarz 不等式有下式成立，其中 $P$ 为%
+

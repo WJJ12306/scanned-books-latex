@@ -1,0 +1,55 @@
+\SourcePage{747}{729}
+2）$\displaystyle K=\int_{-\pi/4}^{\pi/2}d\theta\int_0^{2a\cos\theta}f(r\cos\theta,r\sin\theta)r\,dr$，表明 $\theta\in[-\frac\pi4,\frac\pi2]$ 时，射线从原点穿入，再从 $r=2a\cos\theta$ 曲线穿出。穿出线化为直角坐标，即为
+\[
+x^2+y^2=2ax, \BookTag{ex:7.2.9:2}{1}
+\]
+或
+\[
+(x-a)^2+y^2=a^2, \BookTag{ex:7.2.9:2}{2}
+\]
+亦即以 $(a,0)$ 为中心，以 $a$ 为半径的圆，如\BookLink{fig:7.2.22}{图 7.2.22}。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.22}
+\includegraphics[width=.33\linewidth]{figures/redrawn/fig-7.2.22.pdf}\\
+{\small 图 7.2.22}
+\end{minipage}
+\end{center}
+
+$\theta=-\frac\pi4$ 与 $r=2a\cos\theta$ 在 $r>0$ 的交点为 $(r,\theta)=(\sqrt2 a,-\frac\pi4)$，积分区域（记作 $D$）上 $r$ 的最大值为 $2a$。作为 $r$-型区域，应利用曲线 $r=\sqrt2 a$ 将区域划分为 $0\leq r\leq\sqrt2 a$ 与 $\sqrt2 a\leq r\leq2a$ 两部分，$D=D_1\cup D_2$：
+\[
+\begin{aligned}
+D_1&=\left\{(r,\theta)\mid 0\leq r\leq\sqrt2 a,\,-\frac\pi4\leq\theta\leq\arccos\frac{r}{2a}\right\},\\
+D_2&=\left\{(r,\theta)\mid\sqrt2 a\leq r\leq2a,\,-\arccos\frac r{2a}\leq\theta\leq\arccos\frac r{2a}\right\}.
+\end{aligned}
+\]
+故
+\[
+\begin{aligned}
+K&=\int_0^{\sqrt2 a}r\,dr\int_{-\pi/4}^{\arccos(r/2a)}f(r\cos\theta,r\sin\theta)\,d\theta\\
+&\quad+\int_{\sqrt2 a}^{2a}r\,dr\int_{-\arccos(r/2a)}^{\arccos(r/2a)}f(r\cos\theta,r\sin\theta)\,d\theta.
+\end{aligned}
+\]
+化为直角坐标，只要注意到圆的方程，由式\BookLink{eq:ex:7.2.9:2:2}{(2)}可得 $x=a\pm\sqrt{a^2-y^2}$（取“$+$”为右半圆，“$-$”为左半圆）；或由式\BookLink{eq:ex:7.2.9:2:1}{(1)}可得 $y=\pm\sqrt{2ax-x^2}$（取“$+$”为上半圆，“$-$”为下半圆）。故化为直角坐标时：
+\[
+\begin{aligned}
+K&=\int_0^a dy\int_{a-\sqrt{a^2-y^2}}^{a+\sqrt{a^2-y^2}}f(x,y)\,dx
++\int_{-a}^0dy\int_{-y}^{a+\sqrt{a^2-y^2}}f(x,y)\,dx\\
+&=\int_0^a dx\int_{-x}^{\sqrt{2ax-x^2}}f(x,y)\,dy
++\int_a^{2a}dx\int_{-\sqrt{2ax-x^2}}^{\sqrt{2ax-x^2}}f(x,y)\,dy.
+\end{aligned}
+\]
+
+\BookLead{注} 极坐标的极点不一定非选在原点不可，如下面本例\BookLink{part:ex:7.2.9:3}{第 3）小题}，宜将极点选为 $(\frac12,\frac12)$。
+
+\noindent\phantomsection\label{part:ex:7.2.9:3}3）利用配方法，易知边界曲线 $x^2+y^2=x+y$ 可写为
+\[
+\left(x-\frac12\right)^2+\left(y-\frac12\right)^2=\left(\frac1{\sqrt2}\right)^2.
+\]
+因此宜选点 $(\frac12,\frac12)$ 作为极点，极轴与 $x$ 轴平行，方向一致。这时，$x=\frac12+r\cos\theta,\,y=\frac12+r\sin\theta$。积分区域，用极点作射线的方法可知
+\[
+D=\left\{(r,\theta)\mid 0\leq\theta\leq2\pi,\,0\leq r\leq\frac1{\sqrt2}\right\},\quad J\overset{\text{仍}}{=}r.
+\]
+

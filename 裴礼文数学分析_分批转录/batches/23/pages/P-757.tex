@@ -1,0 +1,55 @@
+\SourcePage{757}{739}
+2) 对于积分  $I = \iiint_V f(x, y, z) dx dy dz$ , 选好变量替换  $x = x(u, v, w)$ ,  $y = y(u, v, w)$ ,  $z = z(u, v, w)$  之后, 可用下面几何定限法找出变换后的区域:
+
+\[
+V' = \{(u, v, w) \mid a \leq u \leq b, v_1(u) \leq v \leq v_2(u), w_1(u, v) \leq w \leq w_2(u, v) \}.
+\]
+
+则
+
+\[
+I = \int_a^b du \int_{v_1(u)}^{v_2(u)} dv \int_{w_1(u, v)}^{w_2(u, v)} f(x(u, v, w), y(u, v, w), z(u, v, w)) |J|\,dw. \BookTag{sec:7.2:change}{A}
+\]
+
+这里  $J$  为 Jacobi 行列式,  $J = \frac{\partial(x, y, z)}{\partial(u, v, w)}$ .
+
+3) 几何定限法. 若  $u = u_0$  所得的坐标曲面(如\BookLink{fig:7.2.28}{图 7.2.28})
+
+\[
+\pi: \begin{cases} x = x(u_0, v, w), \\ y = y(u_0, v, w), \\ z = z(u_0, v, w) \end{cases}
+\]
+
+随  $u_0$  连续变动时连续变动, 且当  $u_0$  从  $a$  连续增大到  $b$  时,  $\pi$  恰好扫过积分区域  $V$ . 这就表明  $V$  上的  $u$  坐标有关系  $a \leq u \leq b$  ( $b, a$  分别为外层积分的上、下限).
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.28}
+\includegraphics[width=.48\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.2.28.pdf}\\
+{\small 图 7.2.28}
+\end{minipage}
+\end{center}
+
+设  $u \in (a, b)$  为任意固定值, 在  $u$  对应的坐标曲面  $\pi$  上, 每固定  $v$ , 决定一曲线
+
+\[
+L: x = x(u, v, w), y = y(u, v, w), z = z(u, v, w)
+\]
+
+(其中  $u, v$  已固定,  $L$  是以  $w$  作参数的曲线). 当  $v$  固定不同的值, 则对应不同的曲线  $L, L$  随  $v$  变动而在  $\pi$  上连续变动. 若
+
+\BookCircled{①}  $v$  从  $v_1 = v_1(u)$  连续增大到  $v_2 = v_2(u)$  时,  $L$  恰好扫过  $\pi$  在  $V$  上截下的截口区域  $\Delta_u$  (如\BookLink{fig:7.2.28}{图 7.2.28}).
+
+\BookCircled{②}  $L$  上的点  $(x, y, z)$  在  $w = w_1(u, v)$  穿入截口区域  $\Delta_u$ , 在  $w = w_2(u, v)$  穿出截口区域  $\Delta_u$ , 那么表明  $V$  对应的区域为
+
+\[
+V' = \{(u, v, w) \mid a \leq u \leq b, v_1(u) \leq v \leq v_2(u), w_1(u, v) \leq w \leq w_2(u, v) \}.
+\]
+
+从而可以实现变换和定限, 如式\BookLink{eq:sec:7.2:change:A}{(A)}.
+
+下面重新计算\BookLink{ex:7.2.16}{例 7.2.16}.
+
+\BookExample*{7.2.18} 计算  $I = \iiint_V \frac{dV}{\rho^2}$ , 其中  $\rho$  是点  $(x, y, z)$  到  $x$  轴的距离, 即  $\rho^2 = y^2 + z^2$ ;  $V$  为一棱台, 其六个顶点为  $A(0, 0, 1)$ ,  $B(0, 1, 1)$ ,  $C(1, 1, 1)$ ,  $D(0, 0, 2)$ ,  $E(0, 2, 2)$ ,  $F(2, 2, 2)$ . (北京师范大学)
+
+\BookLead{分析} 从被积函数考虑, 宜选取新变量  $\rho, \rho^2 = y^2 + z^2$ . 当  $\rho$  固定时, 它代表一个以  $x$  轴为对称轴的无穷圆柱面.

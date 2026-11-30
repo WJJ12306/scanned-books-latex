@@ -1,0 +1,76 @@
+\SourcePage{367}{349}
+
+\BookLead{证} 若 $a=0$ 或 $b=0$，结论显然。否则，因 $f$ 和 $f^{-1}$ 递增，$f(a)=\max_{0\le x\le a}f(x)$，$f^{-1}(b)=\max_{0\le x\le b}f^{-1}(x)$。利用 \BookLink{thm:4.4:12}{Young 不等式}，得
+\[
+ab\le\int_0^a f(x)\,\mathrm{d}x+\int_0^b f^{-1}(x)\,\mathrm{d}x\le af(a)+bf^{-1}(b).
+\]
+
+\BookExercise{4.4.10} （Чебышев 定理）若 $\forall\,i,j$，有 $(a_i-a_j)(b_i-b_j)\ge0$，则 $a_i,b_i$ 称为拟序的。若恒有相反的不等式，则称之为反序的。试证：$a_i,b_i$ 拟序时，
+\[
+\left(\sum_{i=1}^n a_i\right)\left(\sum_{i=1}^n b_i\right)\le n\sum_{i=1}^n a_ib_i,
+\]
+$a_i,b_i$ 反序时此不等式反向。等号当且仅当 $a_1=a_2=\cdots=a_n$ 或 $b_1=b_2=\cdots=b_n$ 时成立。
+
+\BookLead{注} 当两差 $(a_i-a_j)$ 与 $(b_i-b_j)$ 均非零时，拟序意指两差同号，反序指两差异号；任一差为零时，乘积为零。
+
+\BookLead{证 I} 证（原式）右端减左端等于 $\frac12\sum_{i=1}^n\sum_{j=1}^n(a_i-a_j)(b_i-b_j)$，该和在拟序时非负，在反序时非正。事实上，
+\[
+\begin{aligned}
+\text{（原式）右端}
+&=n\sum_{i=1}^n a_ib_i=\sum_{i=1}^n na_ib_i
+=\sum_{i=1}^n\sum_{j=1}^n a_ib_i\quad\left(\text{或 }=\sum_{i=1}^n\sum_{j=1}^n a_jb_j\right),\\
+\text{（原式）左端}
+&=\sum_{i=1}^n a_i\sum_{j=1}^n b_j=\sum_{i=1}^n\sum_{j=1}^n a_ib_j.
+\end{aligned}
+\]
+因此
+\[
+\text{右端}-\text{左端}=\sum_{i=1}^n\sum_{j=1}^n a_ib_i-\sum_{i=1}^n\sum_{j=1}^n a_ib_j
+=\sum_{i=1}^n\sum_{j=1}^n(a_ib_i-a_ib_j),
+\]
+或交换左端双重和的求和指标，得
+\[
+\text{右端}-\text{左端}=\sum_{i=1}^n\sum_{j=1}^n a_jb_j-\sum_{i=1}^n\sum_{j=1}^n a_jb_i
+=\sum_{i=1}^n\sum_{j=1}^n(a_jb_j-a_jb_i).
+\]
+两式相加除以 $2$，得
+\[
+\begin{aligned}
+\text{右端}-\text{左端}
+&=\frac12\sum_{i=1}^n\sum_{j=1}^n(a_ib_i-a_ib_j+a_jb_j-a_jb_i)\\
+&=\frac12\sum_{i=1}^n\sum_{j=1}^n(a_i-a_j)(b_i-b_j)
+\quad\begin{cases}\ge0&\text{（拟序时）},\\\le0&\text{（反序时）}.\end{cases}
+\end{aligned}
+\]
+
+\BookLead{证 II} （用数学归纳法，只证“拟序”情况，“反序”类似。）
+
+$1^\circ$ $n=1$ 时平凡；当 $n=2$ 时也明显，因为
+\[
+\text{右端}-\text{左端}=2(a_1b_1+a_2b_2)-(a_1+a_2)(b_1+b_2)
+=(a_2-a_1)(b_2-b_1)\ge0.
+\]
+
+$2^\circ$ 设 $n=k$ 时命题成立：
+\begin{equation}
+k\sum_{j=1}^k a_jb_j-\sum_{j=1}^k a_j\sum_{j=1}^k b_j\ge0.
+\BookTag{exercise:4.4.10}{1}
+\end{equation}
+要证 $n=k+1$ 时也成立：
+\begin{equation}
+(k+1)\sum_{j=1}^{k+1}a_jb_j-\sum_{j=1}^{k+1}a_j\sum_{j=1}^{k+1}b_j\ge0.
+\BookTag{exercise:4.4.10}{2}
+\end{equation}
+实际上，
+\[
+\begin{aligned}
+\text{式\BookLink{eq:exercise:4.4.10:2}{（2）}左端}
+&=(k+1)\left(\sum_{j=1}^k a_jb_j+a_{k+1}b_{k+1}\right)
+-\left(\sum_{j=1}^k a_j+a_{k+1}\right)\left(\sum_{j=1}^k b_j+b_{k+1}\right)\\
+&=\left(\underline{k\sum_{j=1}^k a_jb_j}+ka_{k+1}b_{k+1}
++\sum_{j=1}^k a_jb_j+\underline{a_{k+1}b_{k+1}}\right)\\
+&\quad-\left(\underline{\sum_{j=1}^k a_j\sum_{j=1}^k b_j}
++b_{k+1}\sum_{j=1}^ka_j+a_{k+1}\sum_{j=1}^kb_j+\underline{a_{k+1}b_{k+1}}\right).
+\end{aligned}
+\]
+利用式\BookLink{eq:exercise:4.4.10:1}{（1）}，继续得

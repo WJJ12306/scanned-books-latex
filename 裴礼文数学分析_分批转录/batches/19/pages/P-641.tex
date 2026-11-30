@@ -1,0 +1,52 @@
+\SourcePage{641}{623}%
+到达界面下方的点  $B$ . 假设  $A, B$  与界面的距离分别为  $a$  和  $b$ , 两点之间的水平距离为  $l$ . 问:  $x$  为多少时, 光线从  $A$  至  $B$  所花的时间才最节省. 亦即: 求  $x_0$ , 使得
+
+\[
+\begin{aligned}T(x_0) &= \left( \frac{AO}{v_1} + \frac{OB}{v_2} \right) \Big|_{x_0} = \left( \frac{\sqrt{x^2 + a^2}}{v_1} + \frac{\sqrt{(l-x)^2 + b^2}}{v_2} \right) \Big|_{x=x_0}\\&= \min_{0 \leq x \leq l} T(x).\end{aligned} \BookTag{exercise:6.3.37}{1}
+\]
+
+进而证明: (折射) 费时最短的路径, 正好是折射定律指示的路径。非正入射时，有
+
+\[
+\frac{\sin \alpha}{\sin \beta} = \frac{v_1}{v_2} = \text{常数}. \BookTag{exercise:6.3.37}{2}
+\]
+
+\BookLead{解} 令 $T'(x)=0$，得
+\[ \frac{x}{v_1 \sqrt{x^2 + a^2}} - \frac{l-x}{v_2 \sqrt{(l-x)^2 + b^2}} = 0,
+\]
+
+即 $\dfrac{\sin\alpha}{v_1}=\dfrac{\sin\beta}{v_2}$。若 $l=0$，则 $x_0=0$，此等式两端均为零。若 $l>0$，可写作  $\frac{\sin \alpha}{\sin \beta} = \frac{v_1}{v_2} = \text{常数}$ . 此即式\BookLink{eq:exercise:6.3.37:2}{(2)}.
+
+由式\BookLink{eq:exercise:6.3.37:1}{(1)} 知  $T(x)$  连续, 当  $x$  在  $[0, l]$  外时, 离开端点越远, 耗时将会越长, 趋向无穷大, 无最大值点只有最小值点。若 $l>0$，由 $T'(0)<0<T'(l)$ 及 $T''(x)>0$（对上式的两个根式分别求二阶导）知，区间内恰有一个驻点，故此时路径最短， 折射定律\BookLink{eq:exercise:6.3.37:2}{(2)} 获证.
+
+\begin{BookSectionMark}{**}
+\section[\texorpdfstring{隐函数存在定理及函数相关}{** 隐函数存在定理及函数相关}]{隐函数存在定理及函数相关}\label{sec:6.4}
+\end{BookSectionMark}
+
+\BookLead{导读} 该节理论性较强, 难度较大. 在数学分析中应用不像一致收敛那样广泛, 考题相对较少. 此次修订, 函数相关内容从略, 需要可查原书第一、二版.
+
+\BookHeading{* 一、隐函数存在定理}
+
+\BookHeading{a. 一个方程的情况}
+
+\BookLead{要点} 对方程  $F(x, y) = 0$  而言(多元的情况  $\boldsymbol{x}=(x_1,x_2,\dots,x_n)$ ), 隐函数存在定理告诉我们只要验证了条件:
+
+1)  $F(P_0) = 0, F'_y(P_0) \neq 0$ , 其中点  $P_0$  坐标为  $(x_0, y_0)$  (多元情况  $\boldsymbol{x}_0=(x_{01},x_{02},\dots,x_{0n}), F(P) = F(x_1, x_2, \dots, x_n, y)$ );
+
+2)  $F(x, y)$  及  $F'_y(x, y)$  在  $P_0$  的某邻域里连续, 则可断言方程  $F(x, y) = 0$  在  $P_0$  的邻域里确定了唯一的隐函数.
+
+具体来说, 即存在  $\delta, \eta > 0$  及函数  $y = y(x)$  满足:
+
+1)  $y_0 = y(x_0)$ ;
+
+2)  $F(x, y(x)) \equiv 0, |y(x) - y_0| < \delta, x \in U(x_0, \eta)$ , 其中  $U(x_0, \eta) = \{x: |x - x_0| < \eta\}$ ;
+
+3) 满足条件 1)、2) 的函数  $y(x)$  是唯一的;
+
+4)  $y = y(x)$  在  $U(x_0, \eta)$  内连续.
+
+若附加条件  $F'_x(x, y)$  (多元的情况指  $F'_{x_i}(x, y), i = 1, 2, \dots, n$ ) 在  $(x_0, y_0)$  的邻域里连续, 则还能断言  $y'(x)$  存在, 且
+
+\[
+y'_x = -\frac{F'_x(x, y)}{F'_y(x, y)} \cdot \left( \text{多元的情况为 } y'_{x_i} = -\frac{F'_{x_i}(x, y)}{F'_y(x, y)}, i = 1, 2, \dots, n. \right)
+\]

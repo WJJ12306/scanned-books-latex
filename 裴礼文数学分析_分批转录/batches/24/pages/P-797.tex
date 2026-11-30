@@ -1,0 +1,62 @@
+\SourcePage{797}{779}
+从而由  $\lim_{\substack{x \rightarrow \infty \\ y \rightarrow \infty}} u(x, y) = 0$ , 可知  $\oint_L f(\xi, \eta) \, ds = 0$ . 反之由  $\oint_L f(\xi, \eta) \, ds = 0$ , 可知  $\lim_{\substack{x \rightarrow \infty\\y\rightarrow\infty}} u(x, y) = 0$ . 问题获证. 要证明\BookLink{eq:ex:7.3.7:2}{式(2)}, 我们先设法证明当  $x \rightarrow \infty, y \rightarrow \infty$  时,
+
+\[
+\left| f(\xi, \eta) \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} \right| \rightrightarrows 0 \text{ (关于 } (\xi, \eta) \in L \text{).}
+\]
+
+因为有界闭集上的连续函数必有界, 故存在  $M > 0$  使得  $|f(\xi, \eta)| \leq M \ ((\xi, \eta) \in L)$ .
+
+\[
+\left| f(\xi, \eta) \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} \right| \leq M \left| \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} \right|. \BookTag{ex:7.3.7}{3}
+\]
+
+令  $x = \rho \cos \varphi, y = \rho \sin \varphi, \xi = r \cos \theta, \eta = r \sin \theta$ , 则
+
+\[
+\begin{aligned} \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} &= \ln \frac{\rho^2}{\rho^2 + r^2 - 2r\rho \cos(\theta - \varphi)} \\ &= -\ln \left[ 1 + \left( \frac{r}{\rho} \right)^2 - \frac{2r}{\rho} \cos(\theta - \varphi) \right]. \end{aligned}
+\]
+
+记  $r_0 = \max_{(\xi,\eta)\in L}\sqrt{\xi^2+\eta^2}$ , 当  $x \rightarrow \infty, y \rightarrow \infty$  时,  $\rho \rightarrow + \infty$ , 从而
+
+\[
+\left| \left( \frac{r}{\rho} \right)^2 - 2 \frac{r}{\rho} \cos(\theta - \varphi) \right| \leq \left( \frac{r}{\rho} \right)^2 + \frac{2r}{\rho} \leq \left( \frac{r_0}{\rho} \right)^2 + \frac{2r_0}{\rho} \rightarrow 0.
+\]
+
+由此易知  $x \rightarrow \infty, y \rightarrow \infty$  时有
+
+\[
+\ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} = -\ln \left[ 1 + \left( \frac{r}{\rho} \right)^2 - \frac{2r}{\rho} \cos(\theta - \varphi) \right] \rightrightarrows 0
+\]
+
+关于  $(\xi, \eta) \in L$ . 于是  $\forall \varepsilon > 0, \exists \Delta > 0$ , 使得  $|x| > \Delta, |y| > \Delta$  时有
+
+\[
+\left| \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} \right| < \frac{\varepsilon}{lM} \quad (\forall (\xi, \eta) \in L),
+\]
+
+其中  $l$  表示曲线  $L$  的长度. 利用\BookLink{eq:ex:7.3.7:3}{式(3)},
+
+\[
+\begin{aligned} &\left| \oint_L f(\xi, \eta) \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} \, ds \right| \\ &\leq \oint_L \left| f(\xi, \eta) \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} \right| \, ds \leq \frac{\varepsilon}{l} \oint_L \, ds = \varepsilon. \text{ (证毕.)} \end{aligned}
+\]
+
+(以曲线斜率作参数.)
+
+对于平面曲线  $L$ , 若过原点的直线与该曲线只有一个交点, 则可采用此直线的斜率作为参数. 求出直线  $y = tx$  与  $L$  的交点的坐标  $x = x(t), y = y(t)$ , 便可得到曲线的参数方程.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.3.8}\ensuremath{\ast}\,\textbf{例 7.3.8}\quad 计算第二型曲线积分
+
+\[
+I = \int_{L^+} x \, dy - y \, dx, \BookTag{ex:7.3.8}{1}
+\]
+
+其中
+
+\[
+L^+ : x^{2n+1} + y^{2n+1} = ax^n y^n \quad (x \geq 0, y \geq 0) \BookTag{ex:7.3.8}{2}
+\]
+
+取逆时针方向，其中 $a>0$，$n$ 为正整数。
+
+\BookLead{分析} 令  $y = tx$ , 代入\BookLink{eq:ex:7.3.8:2}{(2)}, 这时每个  $t \in (0, + \infty)$  有唯一的非零解:

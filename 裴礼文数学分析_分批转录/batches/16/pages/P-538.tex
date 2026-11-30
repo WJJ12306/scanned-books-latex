@@ -1,0 +1,51 @@
+\SourcePage{538}{520}
+\[
+\begin{aligned}
+ |a_n| &= \left| \frac{1}{2\pi} \int_{-\pi}^{\pi} \frac{1}{2n} \sum_{k=-n+1}^n (-1)^k \left[ f\left(x + \frac{k}{n}\pi\right) - f\left(x + \frac{k-1}{n}\pi\right) \right] \cos nx dx \right| \\
+ &\leq \frac{1}{4n\pi} \int_{-\pi}^{\pi} \sum_{k=-n+1}^n \left| f\left(x + \frac{k}{n}\pi\right) - f\left(x + \frac{k-1}{n}\pi\right) \right| |\cos nx| dx \\
+ &\leq \frac{1}{4n\pi} \cdot \bigvee_{-\pi}^{\pi} f \cdot \int_{-\pi}^{\pi} |\cos nx| dx \leq \frac{1}{2n} \bigvee_{-\pi}^{\pi} f.
+ \end{aligned} \BookTag{5.4.6}{2}
+\]
+
+（其中  $\bigvee_{-\pi}^{\pi} f = \sup \left\{ \sum_{i=1}^n |f(x_i) - f(x_{i-1})| \mid -\pi = x_0 < x_1 < \cdots < x_n = \pi \right\}$  表示  $f$  在  $[-\pi, \pi]$  上的全变差. 因  $f(x)$  有界, 且分段单调, 故  $\bigvee_{-\pi}^{\pi} f < +\infty$ .）式\BookLink{eq:5.4.6:2}{（2）}表明  $a_n = O\left(\frac{1}{n}\right)$ . 同理可证  $b_n = O\left(\frac{1}{n}\right)$ .
+
+\BookLead{证 II} （借助于 Stieltjes 积分）。
+
+\[
+\begin{aligned}
+ a_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx dx = \frac{1}{n\pi} \int_{-\pi}^{\pi} f(x)\,d(\sin nx) \\
+ &= \frac{1}{n\pi} f(x) \sin nx \Big|_{-\pi}^{\pi} - \frac{1}{n\pi} \int_{-\pi}^{\pi} \sin nx\,df(x){}^{\text{\BookCircled{①}}} \\
+ &= -\frac{1}{n\pi} \int_{-\pi}^{\pi} \sin nx df(x).
+ \end{aligned} \BookTag{5.4.6}{3}
+\]
+
+因此,
+
+\[
+|a_n| \leq \frac{1}{n\pi} \left| \int_{-\pi}^{\pi} \sin nx df(x) \right| \leq \frac{1}{n\pi} \max_{-\pi \leq x \leq \pi} |\sin nx| \cdot \bigvee_{-\pi}^{\pi} f \overset{\text{\BookCircled{②}}}{\leq} \frac{1}{n\pi} \cdot \bigvee_{-\pi}^{\pi} f,
+\]
+
+所以  $a_n = O\left(\frac{1}{n}\right)$ . 同理可证  $b_n = O\left(\frac{1}{n}\right)$ .
+
+\par\smallskip{\small
+\noindent\BookCircled{①} 对于 Stieltjes 积分, 分部积分公式亦成立. 设  $-\pi = x_0 < x_1 < \cdots < x_k = \pi$  为任一分划, 则
+
+\[
+\begin{aligned}
+ \sum_{i=0}^{k-1} f(\xi_i) \Delta \sin nx_i &= \sum_{i=0}^{k-1} f(\xi_i) (\sin nx_{i+1} - \sin nx_i)\\
+ &=\sum_{i=1}^k f(\xi_{i-1}) \sin nx_i - \sum_{i=0}^{k-1} f(\xi_i) \sin nx_i \\
+ &= f(\xi_{k-1}) \sin n\pi + \sum_{i=1}^{k-1} [f(\xi_i) - f(\xi_{i-1})] \sin nx_i - f(\xi_0) \sin n(-\pi),
+ \end{aligned}
+\]
+
+其中  $x_i \leq \xi_i \leq x_{i+1}$ . 令  $\lambda = \max_{0 \leq i \leq k-1} |x_{i+1} - x_i| \rightarrow 0$ , 取极限, 即得式\BookLink{eq:5.4.6:3}{（3）}。
+
+\[
+\begin{aligned}
+ \text{\BookCircled{②} 因 } & \left| \sum_i \sin n\xi_i \Delta f(x_i) \right| \leq \max_{-\pi \leq x \leq \pi} |\sin nx| \cdot \sum_i |f(x_{i+1}) - f(x_i)| \\
+ & \leq \max_{-\pi \leq x \leq \pi} |\sin nx| \cdot \bigvee_{-\pi}^{\pi} f.
+ \end{aligned}
+\]
+
+令  $\lambda = \max |x_{i+1} - x_i| \rightarrow 0$  取极限, 得  $\left| \int_{-\pi}^{\pi} \sin nx df(x) \right| \leq \max_{-\pi \leq x \leq \pi} |\sin nx| \cdot \bigvee_{-\pi}^{\pi} f$ 。
+\par}

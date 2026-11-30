@@ -1,0 +1,58 @@
+\SourcePage{693}{675}
+\[
+\left| \int_a^{a+h} \left( \frac{f(x)}{\sqrt{|x-\alpha|}} - \frac{f(x)}{\sqrt{|x-a|}} \right) dx \right| < \varepsilon.
+\]
+
+事实上
+
+\[
+\begin{aligned} & \left| \int_a^{a+h} \left( \frac{f(x)}{\sqrt{|x-\alpha|}} - \frac{f(x)}{\sqrt{|x-a|}} \right) dx \right| \\ & \leq M \left( \int_a^{a+h} \frac{dx}{\sqrt{|x-\alpha|}} + \int_a^{a+h} \frac{dx}{\sqrt{|x-a|}} \right), \end{aligned} \BookTag{ex:7.1.29}{2}
+\]
+
+而
+
+\[
+\int_a^{a+h} \frac{dx}{\sqrt{|x-\alpha|}}\overset{t=x-\alpha}{=} \int_{a-\alpha}^{a+h-\alpha} \frac{dt}{\sqrt{|t|}}.
+\]
+
+取  $\delta < h$ , 当  $|\alpha - a| < \delta < h$  时,  $-h < a - \alpha, a + h - \alpha < 2h$ , 由  $\int_{-1}^1 \frac{dt}{\sqrt{|t|}}$  收敛知
+
+\[
+\int_{a-\alpha}^{a+h-\alpha} \frac{dt}{\sqrt{|t|}} \leq \int_{-h}^{2h} \frac{dt}{\sqrt{|t|}} < \frac{\varepsilon}{2M} \quad (\text{当 } h \text{ 充分小时}). \BookTag{ex:7.1.29}{3}
+\]
+
+此时作类似分析知, 式\BookLink{eq:ex:7.1.29:2}{(2)}中第二个积分有
+
+\[
+\int_a^{a+h} \frac{dx}{\sqrt{|x-a|}}\overset{t=x-a}{=}\int_0^h \frac{dt}{\sqrt{|t|}} < \frac{\varepsilon}{2M}. \BookTag{ex:7.1.29}{4}
+\]
+
+将式\BookLink{eq:ex:7.1.29:3}{(3)}、\BookLink{eq:ex:7.1.29:4}{(4)}代入式\BookLink{eq:ex:7.1.29:2}{(2)}, 即得  $|\alpha - a| < \delta < h$  ( $h$  充分小时) 时有
+
+\[
+\left|\int_a^{a+h} \left( \frac{f(x)}{\sqrt{|x-\alpha|}} - \frac{f(x)}{\sqrt{|x-a|}} \right)\,dx\right|<\frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+在上述估计中用 $\varepsilon/2$ 作为误差限，先选 $h$ 使近端的差小于 $\varepsilon/2$。固定 $h$ 后，由远端积分的连续性把 $\delta$ 取得充分小，使远端的差也小于 $\varepsilon/2$，故 $g$ 在 $a$ 处连续。
+
+类似可证  $\alpha_0 = b$  的情况.
+
+3° 当  $\alpha_0 \in (a, b)$  时, 只需把  $[a, b]$  剖分为  $[a, \alpha_0]$  与  $[\alpha_0, b]$ , 即转化为  $\alpha_0$  为端点的情况, 由 2° 即得.
+
+\BookHeading{\BookPrintMark{☆}\,四、含参变量反常积分积分号下求导与积分号下求积分}
+
+\BookHeading{a. 积分号下求导}
+
+\BookLead{要点}\label{thm:7.1:improper-derivative} 根据积分号下求导的 Leibniz 法则, 要对含参变量的反常积分
+
+\[
+g(y) = \int_a^{+\infty} f(x, y) dx
+\]
+
+实现积分号下求导:  $g'(y) = \int_a^{+\infty} f'_y(x, y) dx$ , 只需检验如下条件(假设  $I$  为某个区间):
+
+i)  $f(x, y), f'_y(x, y)$  在  $a \leq x < +\infty, y \in I$  上连续;
+
+ii)  $\int_a^{+\infty} f(x, y) dx$  在  $y \in I$  上收敛;
+
+iii)  $\int_a^{+\infty} f'_y(x, y) dx$  对  $y \in I$  一致收敛(若  $I$  为开区间或半开半闭区间, 不论有限

@@ -1,0 +1,36 @@
+\SourcePage{477}{459}
+\BookLead{定理 1}\phantomsection\label{thm:5.2:continuity:1} 若 $u_n(x)$ 在区间 $I$ 上连续（$n=1,2,\dots$），$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 上一致收敛，则 $S(x)\equiv\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 上连续。
+
+\BookLead{定理 2}\phantomsection\label{thm:5.2:continuity:2} 若 $u_n(x)$ 在 $x=x_0$ 处连续（$n=1,2,\dots$），$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $x_0$ 的某个邻域里一致收敛，则 $S(x)\equiv\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $x=x_0$ 处连续。
+
+\BookLead{定理 3}\phantomsection\label{thm:5.2:continuity:3} 若 $u_n(x)$ 在 $(a,b)$ 内连续（$n=1,2,\dots$），$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(a,b)$ 内内闭一致收敛（意指在 $(a,b)$ 内的任一闭区间上分别一致收敛），则 $S(x)\equiv\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(a,b)$ 内连续。
+
+下面我们将看到，以上三定理在使用时各有好处。如
+
+\BookExample{5.2.40} 证明：$\displaystyle\sum_{n=-\infty}^{+\infty}\frac1{(n-x)^2}$ 当 $x$ 不是整数时收敛，周期为 $1$，并且当 $x$ 不是整数时和函数连续。
+
+\BookLead{证} 因
+\begin{equation}
+\sum_{n=-\infty}^{+\infty}\frac1{(n-x)^2}=
+\sum_{n=0}^{+\infty}\frac1{(n-x)^2}+
+\sum_{n=1}^{+\infty}\frac1{(-n-x)^2}.
+\BookTag{5.2.40}{1}
+\end{equation}
+给定 $x\notin\mathbb Z$，当 $n\to+\infty$ 时，$\dfrac1{(n-x)^2}\sim\dfrac1{n^2}$，$\dfrac1{(-n-x)^2}\sim\dfrac1{n^2}$，故\BookLink{eq:5.2.40:1}{式（1）}的级数收敛。又
+\[
+\begin{aligned}
+f(x+1)&\equiv\sum_{n=-\infty}^{+\infty}\frac1{[n-(x+1)]^2}
+=\sum_{n=-\infty}^{+\infty}\frac1{(n-1-x)^2}\qquad(\text{令 }n-1=k)\\
+&=\sum_{k=-\infty}^{+\infty}\frac1{(k-x)^2}\equiv f(x)\quad(x\notin\mathbb Z),
+\end{aligned}
+\]
+所以和函数 $f(x)$ 以 $1$ 为周期，其连续性只需在 $(0,1)$ 内证明。由于在 $(0,1)$ 内，
+\[
+\frac1{(n-x)^2}\leq\frac1{(n-1)^2}\quad(n\geq2),\qquad
+\frac1{(-n-x)^2}=\frac1{(n+x)^2}\leq\frac1{n^2}\quad(n\geq1),
+\]
+所以\BookLink{eq:5.2.40:1}{式（1）}的两个级数在 $(0,1)$ 内均一致收敛（第一个级数的 $n=0,1$ 两项不影响其尾和）。由\BookLink{thm:5.2:continuity:1}{定理 1}，$f(x)$ 在 $(0,1)$ 内连续。证毕。
+
+\BookExample{5.2.41} 设 $u_n(x)$ 在 $[a,b]$ 上连续（$n=1,2,\dots$），$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(a,b)$ 内一致收敛，求证 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上一致连续。（北京师范大学）
+
+\BookLead{证} 由于 $u_n(x)$ 在 $[a,b]$ 上连续，$\displaystyle\lim_{x\to a^+}u_n(x)=u_n(a)$，$\displaystyle\lim_{x\to b^-}u_n(x)=u_n(b)$，又因 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(a,b)$ 内一致收敛，利用逐项取极限定理的单侧形式（或重复\BookLink{ex:5.2.38}{例 5.2.38}的证明），可%

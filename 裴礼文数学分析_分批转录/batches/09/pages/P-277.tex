@@ -1,0 +1,46 @@
+\SourcePage{277}{259}
+\[
+\begin{aligned}
+& \lim_{n \rightarrow \infty} \int_a^b f(x) g(nx) dx \\
+&= \lim_{n \rightarrow \infty} \int_a^b f(x) [g^+(nx) - g^-(nx)] dx \\
+&= \lim_{n \rightarrow \infty} \int_a^b f(x) g^+(nx) dx - \lim_{n \rightarrow \infty} \int_a^b f(x) g^-(nx) dx \\&\qquad\text{（根据\BookLink{ex:4.1.9}{例 4.1.9}，因 }g^+(x)\ge0,\ g^-(x)\ge0\text{）} \\
+&= \frac{1}{T} \int_0^T g^+(x) dx \int_a^b f(x) dx - \frac{1}{T} \int_0^T g^-(x)\,dx\int_a^b f(x) dx \\
+&= \frac{1}{T} \int_0^T [g^+(x) - g^-(x)] dx \cdot \int_a^b f(x) dx \\
+&= \frac{1}{T} \int_0^T g(x) dx \cdot \int_a^b f(x) dx.
+\end{aligned}
+\]
+
+\BookLead{\textsuperscript{new}\,练习}设函数  $f(x)$  在区间  $[0, 1]$  上有一阶连续导数, 且  $f(0) = f(1)$ ,  $g(x)$ 是周期为 1 的连续函数，且 $\int_0^1 g(t)\,dt=0$。记  $a_n = \int_0^1 f(x) g(nx) dx$ , 求证:  $\lim_{n \rightarrow \infty} na_n = 0$ . (北京大学)
+
+\BookLead{注意} 根据 Riemann 引理（\BookLink{ex:4.1.10}{例 4.1.10}）, 知  $\lim_{n \rightarrow \infty} a_n = 0$ . 但该题不仅要证明  $a_n$  是无穷小量, 还要证明比  $\frac{1}{n}$  高阶.
+
+\BookLead{提示}由题设可知:  $G(x)=\int_0^x g(t)\,dt$  以 1 为周期, 且  $G'(x) = g(x)$  连续.
+
+\BookLead{再提示}$na_n = \int_0^1 f(x) g(nx) d(nx) = \int_0^1 f(x) dG(nx)$ 
+
+\[
+= \left.f(x)G(nx)\right|_0^1- \int_0^1 f'(x) G(nx) dx = - \int_0^1 f'(x) G(nx) dx.
+\]
+再利用\BookLink{ex:4.1.10}{Riemann 引理}, 当  $n \rightarrow \infty$  时,
+
+\[
+\int_0^1 f'(x) G(nx) dx \rightarrow \int_0^1 G(x)\,dx\cdot \int_0^1 f'(x) dx = \int_0^1 G(x) \cdot [f(1) - f(0)] dx = 0.
+\]
+
+本章 \BookLink{sec:4.5}{§4.5} 的\BookLink{ex:4.5.32}{例 4.5.32}将 \BookLink{ex:4.1.10}{Riemann 引理}推广到反常积分。
+
+前面我们利用积分和来求极限. 不仅如此,有时我们还可借助可积的充要条件来求极限.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.1.11}$\star\star$\,\textbf{例 4.1.11}\quad 设  $f(x)$  在  $[a, b]$  上可积, 在 $[a,b]$ 外保持有界，并在包含 $[a,b]$ 的某个开区间上局部可积。 试证: 函数  $f(x)$  具有积分连续性, 即  $\lim_{h \rightarrow 0} \int_a^b |f(x+h) - f(x)| dx = 0$ .
+
+\BookLead{分析} 问题在于证明:  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $|h| < \delta$  时, 有
+
+\[
+\int_a^b |f(x+h) - f(x)| dx < \varepsilon.
+\]
+
+为了利用可积性, 将  $[a, b]$  作一分划, 例如令  $x_i = a + i \frac{b-a}{n}$ , 将其  $n$  等分, 这时小区间长度为  $\frac{b-a}{n}$ ,
+
+\[
+\int_a^b |f(x+h) - f(x)| dx = \sum_{i=1}^n \int_{x_{i-1}}^{x_i} |f(x+h) - f(x)| dx.
+\]

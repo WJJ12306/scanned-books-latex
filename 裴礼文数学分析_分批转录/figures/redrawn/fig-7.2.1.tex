@@ -1,0 +1,18 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=7mm,y=6.7mm]
+\fill[hatch] (4,4) rectangle (5,5);
+\draw[curve] (1,1) rectangle (7,7);
+\foreach \j in {2,...,6}{\draw[guide] (\j,1)--(\j,7) (1,\j)--(7,\j);}
+\foreach \j in {1,4,5,7}{\draw[guide] (\j,0)--(\j,1) (0,\j)--(1,\j);}
+\draw[axis] (-.45,0)--(7.7,0) node[below] {$x$};
+\draw[axis] (0,-.35)--(0,8) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\foreach \p/\l in {1/a,4/{x_{i-1}},5/{x_i},7/b}{\node[below] at (\p,0) {$\l$};}
+\foreach \p/\l in {1/c,4/{y_{j-1}},5/{y_j},7/d}{\node[left] at (0,\p) {$\l$};}
+\fpoint{4,4}\fpoint{5,5}
+\node[below right,fill=white] at (4,4) {$(x_{i-1},y_{j-1})$};
+\node[above right,fill=white] at (5,5) {$(x_i,y_j)$};
+\end{tikzpicture}
+\end{document}

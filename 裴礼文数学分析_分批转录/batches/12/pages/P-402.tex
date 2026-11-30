@@ -1,0 +1,52 @@
+\SourcePage{402}{384}
+\BookExercise{4.5.11} 设  $f(x)$  是  $0 \leq x < +\infty$  上的非负连续函数, 并且满足
+
+1）在 $0\le x<+\infty$ 上存在有界导数 $f'(x)$；2）  $\int_0^{+\infty} f(x) dx < +\infty$ .
+
+求证  $\lim_{x \rightarrow +\infty} f(x) = 0$ . (山东大学)
+
+\BookLead{提示} 可参看\BookLink{ex:4.5.24}{例 4.5.24}. (注意导数有界必一致连续)
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{4.5.12}  $f(x)$  在  $[a, +\infty)$  上连续且  $\int_a^{+\infty} f(x) dx$  收敛, 问能否断定:  $\exists x_n \rightarrow +\infty$ , 使  $\lim_{n \rightarrow \infty} f(x_n) = 0$ ? 为什么? (南开大学)
+
+\BookLead{提示} 能. 1) 若  $f(x)$  无穷次变号或无穷次达到零,  $\forall A > 0$ , 在  $[A, +\infty)$  内仍如此, 则明显. 2) 否则, 不妨假设  $\exists A > 0$ , 使  $x > A$  时恒有  $f(x) > 0$  (恒有  $f(x) < 0$  可类似证明). 于是,  $\forall n\in\mathbb{N}^*$ ,  $\exists x_n > \max\{n, A\}$ , 使得  $f(x_n) < \frac{1}{n}$ .
+
+\BookExercise{4.5.13} 设  $f(x)$  在任一有限区间  $[0, a]$  ( $a > 0$ ) 上正常可积, 在  $[0, +\infty)$  上绝对可积, 证明：
+\[
+\lim_{n\to\infty}\int_0^{+\infty}f(x)|\sin nx|\,\mathrm{d}x=\frac2\pi\int_0^{+\infty}f(x)\,\mathrm{d}x.
+\]
+（南京大学）
+
+\BookLead{提示} 可参看\BookLink{ex:4.5.32}{例 4.5.32}.
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{4.5.14} 若函数  $p(t)$  在  $[0, +\infty)$  连续, 且当  $t \rightarrow +\infty$  时,  $p(t)=o(t^N)$  ( $N$  为正整数). 又  $\lambda < 0$ , 证明: 当  $t \rightarrow \infty$  时  $\int_t^{+\infty} p(\tau) e^{\lambda\tau} d\tau = o(t^{N+1}) e^{\lambda t}$ . (北京师范大学)
+
+\BookLead{提示} 可参看\BookLink{ex:4.5.30}{例 4.5.30}.
+
+\BookExercise{4.5.15}  $\{C_n^k\}_{k=0}^n$  为二项式系数,  $A_n, G_n$  分别表示它们的算术平均值与几何平均值. 试证:
+
+\[
+\lim_{n \rightarrow \infty} \sqrt[n]{A_n} = 2, \quad \lim_{n \rightarrow \infty} \sqrt[n]{G_n} = \sqrt{e}.
+\]
+
+\BookLead{提示} \[
+A_n = \frac{1}{n+1} (C_n^0 + C_n^1 + \cdots + C_n^{n-1} + C_n^n) = \frac{1}{n+1} (1+1)^n = \frac{1}{n+1} 2^n,
+\]
+
+
+\begin{equation}
+G_n = \left( \prod_{k=0}^n C_n^k \right)^{\frac{1}{n+1}} = e^{\frac{1}{n+1} \sum_{k=0}^n \ln C_n^k},
+\BookTag{exercise:4.5.15}{1}
+\end{equation}
+
+再应用 Stolz 公式和\BookLink{ex:4.5.37}{例 4.5.37}中的积分和极限。
+
+\BookLead{证}
+\[
+\lim_{n \rightarrow \infty} \sqrt[n]{A_n} = \lim_{n \rightarrow \infty} \sqrt[n]{\frac{2^n}{n+1}} = 2.
+\]
+ 下证  $\lim_{n \rightarrow \infty} \sqrt[n]{G_n} = \sqrt{e}$ .
+
+\[
+\begin{aligned} \lim_{n \rightarrow \infty} \frac{1}{n(n+1)} \sum_{k=0}^n \ln C_n^k & \overset{\text{Stolz 公式}}{=} \lim_{n \rightarrow \infty} \frac{1}{2n} \left( \sum_{k=0}^n \ln C_n^k - \sum_{k=0}^{n-1} \ln C_{n-1}^k \right) \\ &= \lim_{n \rightarrow \infty} \frac{1}{2n} \left( \sum_{k=1}^{n-1} \ln C_n^k - \sum_{k=1}^{n-2} \ln C_{n-1}^k \right) \\ &\quad (\text{因为 }\ln C_n^0 = \ln C_n^n = \ln C_{n-1}^{n-1} = 0) \\ &= \lim_{n \rightarrow \infty} \frac{1}{2n} \left[ \left( \sum_{k=1}^{n-2} \ln \frac{C_n^k}{C_{n-1}^k} \right) + \ln C_n^{n-1} \right] \\ &= \lim_{n \rightarrow \infty} \frac{1}{2n} \left[ \sum_{k=1}^{n-2} \ln \left( \frac{n}{n-k} \right) + \ln n \right] \\ &\quad (\text{因为 }C_n^k = \frac{n!}{k!(n-k)!}, C_n^{n-1} = C_n^1 = n) \\ &= \lim_{n \rightarrow \infty} \frac{1}{2} \left( - \frac{1}{n} \sum_{k=1}^{n-1} \ln \frac{n-k}{n} \right) = - \frac{1}{2} \int_0^1 \ln(1-x) dx = \frac{1}{2}. \end{aligned}
+\]

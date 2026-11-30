@@ -1,0 +1,18 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=22mm,y=22mm]
+\path[region] (-1,0) -- plot[domain=-1:0,samples=38] (\x,{\x*\x+\x}) --cycle;
+\draw[curve] (-1,0)--(1,2) -- plot[domain=1:-1,samples=52] (\x,{\x*\x+\x});
+\draw[guide] (1,0)--(1,2)--(0,2);
+\draw[axis] (-1.38,0)--(1.72,0) node[below] {$x$};
+\draw[axis] (0,-.26)--(0,2.38) node[left] {$y$};
+\node[below right] at (0,0) {$O$};
+\xtick{-1}{-1}\xtick{1}{1}\ytick{2}{2}
+\fpoint{1,2} \node[right] at (1,2) {$(1,2)$};
+\node at (-.25,.33) {$D_1$};
+\node[below] at (-.53,-.25) {$D_2$};
+\node[above left,rotate=27] at (-.47,.54) {$y=x+1$};
+\node[right] at (.56,.87) {$y=x^2+x$};
+\end{tikzpicture}
+\end{document}

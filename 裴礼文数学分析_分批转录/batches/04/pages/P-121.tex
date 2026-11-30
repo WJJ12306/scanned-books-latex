@@ -1,0 +1,41 @@
+\SourceBoundary{121}{103}$\alpha<\beta$，则与 $A\cup A'=\mathbb R$ 矛盾；若 $\alpha=\beta$，则与 $A\cap A'=\varnothing$ 矛盾；若 $\alpha>\beta$，则与（$A$ 中之数）$<$（$A'$ 中之数）矛盾。
+
+其次，用有限覆盖定理证明情况 iv）也不会发生。（反证法）假设 $A$ 无最大值，且 $A'$ 无最小值（看有什么矛盾）。
+
+取 $a\in A,\,b\in A'$，则 $\forall x\in[a,b]$：若 $x\in A$，（因 $A$ 无最大值）当 $r_x>0$ 充分小时 $x+r_x$ 也应属于 $A$。于是小开区间 $(x-r_x,x+r_x)\subset A$；同理，因 $A'$ 无最小值，若 $x\in A'$，当 $r_x>0$ 充分小时 $x-r_x$ 也应属于 $A'$，从而应有 $(x-r_x,x+r_x)\subset A'$。可见 $[a,b]$ 上每点可找到如此的小区间，全体 $\{(x-r_x,x+r_x)\}_{x\in[a,b]}$ 便组成 $[a,b]$ 上的一组开覆盖。利用有限覆盖定理，应存在有限子覆盖。去掉冗余区间后按左端点排序，和\BookLink{ex:1.8.4}{例 1.8.4} 一样，相邻两个小开区间必有公共点，故相邻的小区间要么只含 $A$ 之成员，要么只含 $A'$ 之成员。于是这个有限子覆盖，要么全是 $A$ 之成员，要么全是 $A'$ 之成员。这与最初的选择（$a\in A,\,b\in A'$）矛盾。这就证明了情况 iv）不可能发生。Dedekind 定理获证。
+
+\BookHeading{数列的极限点和数集的聚点}
+
+\BookHeading{要点 1}
+
+$\xi$ 是数列 $\{x_n\}$ 的一个极限点
+
+$\overset{\text{定义 1}}{\Longleftrightarrow}\forall\varepsilon>0$，在 $\xi$ 的邻域 $U(\xi,\varepsilon)\overset{\text{意即}}{=}(\xi-\varepsilon,\xi+\varepsilon)$ 里含有 $\{x_n\}$ 中无穷多项
+
+$\overset{\text{定义 2}}{\Longleftrightarrow}$ $\xi$ 是 $\{x_n\}$ 中某子列 $\{x_{n_k}\}$ 的极限（即 $\exists$ 子列 $\{x_{n_k}\}$，使得 $\lim_{k\to\infty}x_{n_k}=\xi$）
+
+$\Longleftrightarrow$ $\forall\varepsilon>0$，$\forall N$，在 $\xi$ 的邻域 $U(\xi,\varepsilon)$ 里总含有至少一项 $x_n$，其中 $n>N$。
+
+（只需证明充分性。）取 $n_1$ 使 $x_{n_1}\in U(\xi,1)$，再取 $n_2>n_1$ 使 $x_{n_2}\in U(\xi,1/2)$。如此一步一步地取 $n_k>n_{k-1}$，使 $x_{n_k}\in U(\xi,1/k)$，即得子列 $\{x_{n_k}\}$ 收敛于 $\xi$。（证毕。）
+
+$\xi$ 不是数列 $\{x_n\}$ 的极限点
+
+$\Longleftrightarrow$ $\exists\varepsilon_0>0,\,\exists N$，$\xi$ 的邻域 $U(\xi,\varepsilon_0)$ 里不含任何 $n>N$ 的项 $x_n$
+
+$\Longleftrightarrow$ 当 $\varepsilon>0$ 充分小时，在 $\xi$ 的邻域 $U(\xi,\varepsilon)$ 里，最多只含 $\{x_n\}$ 中有限多项。
+
+\BookLead{推论} 有界数列 $\{x_n\}$ 收敛 $\Longleftrightarrow$ $\{x_n\}$ 只有唯一的极限点。它也是该数列的极限。
+
+\BookHeading{要点 2}
+
+$\xi$ 是数集（亦“点集”）$E$ 的聚点
+
+$\overset{\text{定义 1}}{\Longleftrightarrow}\forall\varepsilon>0$，在 $\xi$ 的邻域 $U(\xi,\varepsilon)$ 里含有 $E$ 的无穷多个不同的点
+
+$\overset{\text{定义 2}}{\Longleftrightarrow}$ 从 $E$ 中可挑选（两两不同的）无穷数列 $\{x_n\}\subset E$，使得 $\lim_{n\to\infty}x_n=\xi$
+
+$\Longleftrightarrow$ $\forall\varepsilon>0$，在 $\xi$ 的空心邻域 $\dot U(\xi,\varepsilon)$ 里，至少含 $E$ 的一个实数
+
+$\Longleftrightarrow$ $\forall\varepsilon>0$，在 $\xi$ 的邻域 $U(\xi,\varepsilon)$ 里，至少含有 $E$ 中（异于 $\xi$ 的）一个实数。
+
+若数列 $\{x_n\}$ 中有无穷多项取同一数值 $\xi$，则 $\xi$ 当然是 $\{x_n\}$ 的极限点。若将此种情况称为是\textbf{平凡的}，那么%

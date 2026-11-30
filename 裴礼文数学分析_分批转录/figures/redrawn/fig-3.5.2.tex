@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+\def\h{5.4}
+\def\R{2.25}
+\def\r{1.5}
+\draw[guide] (-\R,0) arc[start angle=180,end angle=0,x radius=\R,y radius=.64];
+\draw[curve] (-\R,0) arc[start angle=180,end angle=360,x radius=\R,y radius=.64];
+\draw[curve] (-\R,0) -- (0,\h) -- (\R,0);
+\draw[guide] (-\R,0) -- (\R,0) (0,0) -- (0,\h);
+\draw[guide] (0,\r) circle[radius=\r];
+\draw[edge line] (0,\r) -- ({\r*cos(22.62)},{\r+\r*sin(22.62)}) node[midway,above] {$r$};
+\draw[edge line] (0,\h-.88) arc[start angle=-90,end angle=-67.38,radius=.88];
+\node at (.23,4.19) {$\theta$};
+\node[left] at (0,2.42) {$h$};
+\node[below] at (0,0) {$O$};
+\node[below] at (1.13,0) {$R$};
+\end{tikzpicture}
+\end{document}

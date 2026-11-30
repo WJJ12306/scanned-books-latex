@@ -1,0 +1,52 @@
+\SourcePage{535}{517}
+\[
+= - \int_{-1}^1 u^{(n-1)}(x) X_m'(x) dx = \cdots = (-1)^n \int_{-1}^1 u(x) X_m^{(n)}(x) dx = 0.
+\]
+
+(因为  $X_m(x)$  是  $m$  次多项式,  $n > m$ , 可知  $X_m^{(n)}(x) \equiv 0$ .) 这就证明  $\{X_n(x)\}$  有正交性. 用类似的方法可求出  $\int_{-1}^1 X_n^2(x) dx = \frac{2}{2n+1}$ .
+
+\BookExample*{5.4.2} 设序列  $\{y_n(x)\}$  满足方程
+
+\[
+\frac{d}{dx} \left[ p(x) \frac{dy_n}{dx} \right] + \lambda_n y_n = 0 \quad (\forall x \in [a, b]) \quad (n = 1, 2, \cdots) \BookTag{5.4.2}{1}
+\]
+
+(其中  $n \neq m$  时  $\lambda_n \neq \lambda_m$ ) 及边界条件  $y_n(a) = y_n(b) = 0$ . 试证  $\{y_n(x)\}$  在  $[a, b]$  上为正交系.
+
+\BookLead{证} 由\BookLink{eq:5.4.2:1}{（1）},  $\lambda_n y_n = - \frac{d}{dx} \left[ p(x) \frac{dy_n}{dx} \right]$ , 于是
+
+\[
+\begin{aligned} \lambda_n \int_a^b y_n y_m dx &= \int_a^b \lambda_n y_n y_m dx = - \int_a^b \left\{ \frac{d}{dx} \left[ p(x) \frac{dy_n}{dx} \right] \right\} \cdot y_m dx \\ &= -p(x) \frac{dy_n}{dx} \cdot y_m \Big|_a^b + \int_a^b p(x) \frac{dy_n}{dx} \frac{dy_m}{dx} dx = \int_a^b p(x) \frac{dy_n}{dx} \frac{dy_m}{dx} dx. \end{aligned}\BookTag{5.4.2}{2}
+\]
+
+注意此式积分号下的  $y_n, y_m$  地位是平等的,将  $m, n$  互换得
+
+\[
+\lambda_m \int_a^b y_n y_m dx = \int_a^b p(x) \frac{dy_n}{dx} \frac{dy_m}{dx} dx. \BookTag{5.4.2}{3}
+\]
+
+\BookLink{eq:5.4.2:2}{（2）}$-$\BookLink{eq:5.4.2:3}{（3）} 得  $(\lambda_n - \lambda_m) \int_a^b y_n y_m dx = 0$ ,
+
+故  $\int_a^b y_n y_m dx = 0$  (当  $n \neq m$  时). 证毕
+
+\BookExample*{5.4.3} 设  $0 < \lambda_1 < \lambda_2 < \cdots < \lambda_n < \cdots$  满足
+
+\[
+\sigma \sin \sqrt{\lambda_n} l + \sqrt{\lambda_n} \cos \sqrt{\lambda_n} l = 0 \quad (\sigma > 0),
+\]
+
+求证:  $\{y_n(x)\}=\{\sin\sqrt{\lambda_n}x\}$  在  $[0, l]$  上为正交系,并求  $\int_0^l y_n^2(x) dx$  (用  $\sigma, \lambda_n, l$  表示).
+
+\BookLead{提示} 利用三角公式计算积分  $\int_0^l y_m(x) y_n(x) dx (m \neq n)$  及  $\int_0^l y_n^2(x) dx$ , 并对结果应用题设的关系式.
+
+\BookHeading{二、Fourier 系数}
+
+\BookLead{要点} 若  $f(x)$  以  $2\pi$  为周期,在区间  $[-\pi, \pi]$  上可积,则
+
+\[
+\begin{aligned} a_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx dx, \quad n = 0, 1, 2, \cdots, \\ b_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin nx dx, \quad n = 1, 2, \cdots \end{aligned}
+\]
+
+称为  $f(x)$  的 \textbf{Fourier 系数}。  $\frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos nx + b_n \sin nx)$  称为  $f(x)$  在  $[-\pi, \pi]$  上的 \textbf{Fourier 级数}。 由此易知 Fourier 系数有如下性质.
+
+1) 若  $f_1(x), f_2(x)$  的 Fourier 系数为  $a_n^{(1)}, b_n^{(1)}$  与  $a_n^{(2)}, b_n^{(2)}$ , 则函数  $f(x) =$

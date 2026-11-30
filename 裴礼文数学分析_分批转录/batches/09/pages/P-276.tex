@@ -1,0 +1,59 @@
+\SourceBoundary{276}{258}
+$[A, B] = [-mT, mT] \supset [a, b]$ . 这时  $[A, B]$  相当  $g(nx)$  的  $2mn$  个周期. 令
+
+\[
+F(x) = \begin{cases} f(x), & x \in [a, b], \\ 0, & x \in [A, B] \setminus [a, b], \end{cases}
+\]
+
+于是  $F(x)$  在  $[A, B]$  上可积, 且
+
+\[
+I_n \equiv \int_a^b f(x) g(nx) dx = \int_A^B F(x) g(nx) dx.
+\]
+
+将  $[A,B]$ 作 $2mn$ 等分, 作分划  $A = x_0 < x_1 < \cdots < x_{2mn} = B$ . 每个小区间恰是  $g(nx)$  的一个周期, 小区间长度等于  $\frac{T}{n}$ . 于是
+
+\[
+I_n = \int_A^B F(x) g(nx) dx = \sum_{i=1}^{2mn} \int_{x_{i-1}}^{x_i} F(x) g(nx) dx.
+\]
+
+注意到  $g(x) \geq 0$ , 按第一积分中值估计（若权函数积分为零，任取该范围内的 $c_i$），得
+
+\[
+I_n = \sum_{i=1}^{2mn} c_i \int_{x_{i-1}}^{x_i} g(nx) dx,
+\]
+
+其中  $c_i : m_i \equiv \inf_{x_{i-1} \leq x \leq x_i} F(x) \leq c_i \leq M_i \equiv \sup_{x_{i-1} \leq x \leq x_i} F(x)$ . 因  $[x_{i-1}, x_i]$  是  $g(nx)$  的一个周期, 令  $nx = t$ , 则
+
+\[
+\int_{x_{i-1}}^{x_i} g(nx) dx = \int_0^{\frac{T}{n}} g(nx) dx = \frac{1}{n} \int_0^T g(t) dt.
+\]
+
+代入上式, 得
+
+\[
+I_n = \frac{1}{T} \int_0^T g(x) dx \cdot \sum_{i=1}^{2mn} c_i \frac{T}{n}.
+\]
+
+注意: 
+\[
+\sum_{i=1}^{2mn} m_i \frac{T}{n} \leq \sum_{i=1}^{2mn} c_i \frac{T}{n} \leq \sum_{i=1}^{2mn} M_i \frac{T}{n}.
+\]
+
+其左、右两端分别为  $F(x)$  在  $[A, B]$  上的 Darboux 和. 故
+
+\[
+\lim_{n \rightarrow \infty} I_n = \frac{1}{T} \int_0^T g(x) dx \cdot \int_A^B F(x) dx = \frac{1}{T} \int_0^T g(x) dx \cdot \int_a^b f(x) dx.
+\]
+
+\BookExample*{4.1.10} 证明 Riemann 引理: 若  $f(x)$  在  $[a, b]$  上可积,  $g(x)$  以  $T$  为周期, 在  $[0, T]$  上可积, 则  $\lim_{n \rightarrow \infty} \int_a^b f(x) g(nx) dx = \frac{1}{T} \int_0^T g(x) dx \int_a^b f(x) dx$ .
+
+\BookLead{注}与\BookLink{ex:4.1.9}{上例}不同之处在于去掉了条件  $g(x) \geq 0$ , 不能用\BookLink{ex:4.1.9}{上例}的方法直接证明本例. 但欲证的极限式关于  $g$  有可加性, 利用这一点, 我们可以通过取函数正部和负部的方法化为非负的情况.
+
+\BookLead{证}定义
+
+\[
+g^+(x) = \begin{cases} g(x), & g(x) \geq 0, \\ 0, & g(x) < 0, \end{cases} \quad g^-(x) = \begin{cases} -g(x), & g(x) \leq 0, \\ 0, & g(x) > 0. \end{cases}
+\]
+
+ $g^+(x), g^-(x)$  分别称为  $g(x)$  的正部、负部.  $g(x)$  以  $T$  为周期, 在  $[0, T]$  上可积, 故  $g^+(x), g^-(x)$  也如此, 且  $g(x) = g^+(x) - g^-(x)$ . 因而

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,every node/.append style={font=\fontsize{11.5}{18}\selectfont},x={(27mm,-12mm)},y={(14mm,17.5mm)},z={(0mm,32mm)}]
+% a=1 for drawing. Fix a representative z=h. Section vertices in order:
+% (h,h,h), (a,h,h), (a,a,h).
+\def\h{.48}
+\coordinate (O) at (0,0,0);
+\coordinate (X) at (1,0,0);
+\coordinate (Y) at (0,1,0);
+\coordinate (Z) at (0,0,1);
+\coordinate (XY) at (1,1,0);
+\coordinate (XZ) at (1,0,1);
+\coordinate (YZ) at (0,1,1);
+\coordinate (XYZ) at (1,1,1);
+\draw[guide] (Y)--(YZ) (X)--(XZ) (XY)--(XYZ) (X)--(XY)--(Y)--(O) (Y)--(Z);
+\draw[edge line] (Z)--(XZ)--(XYZ)--(YZ)--cycle;
+\draw[curve] (O)--(X)--(XY)--cycle (O)--(XYZ)--(X) (XY)--(XYZ);
+\draw[region,curve] (\h,\h,\h)--(1,\h,\h)--(1,1,\h)--cycle;
+\draw[guide] (\h,\h,\h)--(\h,\h,0) (1,\h,\h)--(1,\h,0) (1,1,\h)--(1,1,0);
+\draw[axis] (X)--(1.35,0,0) node[below] {$x$};
+\draw[axis] (O)--(0,2.13,0) node[above left] {$y$};
+\draw[axis] (O)--(0,0,1.37) node[left] {$z$};
+\node[below left] at (O) {$O$};
+\node[below] at (X) {$a$};
+\node[left] at (Z) {$a$};
+\node[above right] at (XYZ) {$(a,a,a)$};
+\node[right] at (1,1,\h) {$D_z$};
+\end{tikzpicture}
+\end{document}

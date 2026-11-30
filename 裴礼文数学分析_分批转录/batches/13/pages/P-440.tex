@@ -1,0 +1,74 @@
+\SourcePage{440}{422}
+\BookLead{证} 因为  $f(x) \searrow$ , 所以
+
+\[
+\sum_{k=1}^{\infty} f(n+k) \geq \sum_{k=1}^{\infty} \int_{n+k}^{n+k+1} f(x) \, dx \geq \sum_{k=1}^{\infty} f(n+k+1),
+\]
+
+即
+
+\[
+R_n \geq \int_{n+1}^{+\infty} f(x) \, dx \geq R_n - f(n+1).
+\]
+
+移项即得欲证的\BookLink{eq:5.1.53:1}{不等式（1）}。
+
+\BookLead{注} 若  $f(x)$  严格递减, 则\BookLink{eq:5.1.53:1}{式（1）}中等号可以去掉(成严格的不等式).
+
+\BookExample*{5.1.54} 试证:
+
+\begin{equation}
+\frac{1}{n \ln n} - \sum_{k=n}^{\infty} \frac{1}{k^2 \ln k} \sim \frac{1}{n (\ln n)^2} \quad (\text{当 } n \rightarrow \infty \text{ 时})
+\BookTag{5.1.54}{1}
+\end{equation}
+
+(浙江大学)
+
+\BookLead{证} (考虑对应的反常积分.) 因为  $f(x) = \frac{1}{x^2 \ln x} > 0$  ( $x > 1$ ), 且  $f(x) \searrow$ , 应用\BookLink{ex:5.1.53}{上题}结果,
+
+\begin{equation}
+\int_n^{+\infty} \frac{1}{x^2 \ln x} \, dx \leq \sum_{k=n}^{\infty} \frac{1}{k^2 \ln k} \leq \frac{1}{n^2 \ln n} + \int_n^{+\infty} \frac{dx}{x^2 \ln x}
+\BookTag{5.1.54}{2}
+\end{equation}
+
+反复利用分部积分法,
+
+\begin{equation}
+\begin{aligned}
+\int_n^{+\infty} \frac{dx}{x^2 \ln x} &= \frac{1}{n \ln n} - \int_n^{+\infty} \frac{dx}{x^2 (\ln x)^2} \\ &= \frac{1}{n \ln n} - \frac{1}{n (\ln n)^2} + 2 \int_n^{+\infty} \frac{dx}{x^2 (\ln x)^3}
+\end{aligned}
+\BookTag{5.1.54}{3}
+\end{equation}
+
+对于右端积分有估计:  $0 \leq \int_n^{+\infty} \frac{dx}{x^2 (\ln x)^3} \leq \frac{1}{(\ln n)^3} \int_n^{+\infty} \frac{dx}{x^2} = \frac{1}{n (\ln n)^3}$ . 故\BookLink{eq:5.1.54:3}{式（3）}成为
+
+\[
+\int_n^{+\infty} \frac{dx}{x^2 \ln x} = \frac{1}{n \ln n} - \frac{1}{n (\ln n)^2} + \frac{2\theta_n}{n (\ln n)^3} \quad (0 < \theta_n < 1).
+\]
+
+代入\BookLink{eq:5.1.54:2}{式（2）}，便得\BookLink{eq:5.1.54:1}{式（1）}.
+
+\BookHeading{c. 反常积分作为级数的极限}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.55}\BookCircled{☆}\,\textbf{例 5.1.55}\quad 设单调函数  $f(x)$  在  $x \geq 0$  有定义, 并且反常积分  $\int_0^{+\infty} f(x) \, dx$  存在，试证明
+\[
+\lim_{h\to0^+}h[f(h)+f(2h)+\cdots]=\int_0^{+\infty}f(x)\,dx.
+\]
+（华中师范大学，郑州大学）
+
+\BookLead{证} 例如  $f(x) \nearrow$ ,  $\forall h > 0$ , 有
+
+\[
+\begin{aligned}
+&\int_0^{+\infty} f(x) \, dx = \sum_{k=1}^{\infty} \int_{(k-1)h}^{kh} f(x) \, dx\\
+&\leq \sum_{k=1}^{\infty} h f(kh) \leq \sum_{k=1}^{\infty} \int_{kh}^{(k+1)h} f(x) \, dx = \int_h^{+\infty} f(x) \, dx.
+\end{aligned}
+\]
+
+令  $h \rightarrow 0^+$  取极限, 得  $\lim_{h \rightarrow 0^+} h \sum_{k=1}^{\infty} f(kh) = \lim_{h \rightarrow 0^+} \sum_{k=1}^{\infty} h f(kh) = \int_0^{+\infty} f(x) \, dx$ .
+
+若  $f(x) \searrow$ , 类似可证(或考虑  $-f(x)$ ).
+
+\BookExample*{5.1.56} 计算  $\lim_{t \rightarrow 1^-} (1-t) \left( \frac{t}{1+t} + \frac{t^2}{1+t^2} + \cdots + \frac{t^n}{1+t^n} + \cdots \right)$ . (国外赛题)
+
+\BookLead{解} (关键要把级数的通项写成  $f(nh)$  的形式.)

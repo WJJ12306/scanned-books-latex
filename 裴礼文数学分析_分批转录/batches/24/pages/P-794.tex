@@ -1,0 +1,56 @@
+\SourcePage{794}{776}
+\[
+L: x = x(t), y = y(t), z = z(t) (\alpha \leq t \leq \beta),
+\]
+
+则
+
+\[
+\int_L f(x, y, z) \, ds = \int_{\alpha}^{\beta} f(x(t), y(t), z(t)) \sqrt{x'^2(t) + y'^2(t) + z'^2(t)} \, dt. \BookTag{sec:7.3:param}{A}
+\]
+
+若  $t = t_0, t = T$  分别对应  $L^+$  的起点与终点, 则
+
+\[
+\begin{aligned} & \int_{L^+} P(x, y, z) \, dx + Q(x, y, z) \, dy + R(x, y, z) \, dz \\ &= \int_{t_0}^T [P(x(t), y(t), z(t)) x'(t) + Q(x(t), y(t), z(t)) y'(t) + \\ & \quad R(x(t), y(t), z(t)) z'(t)] \, dt. \end{aligned} \BookTag{sec:7.3:param}{B}
+\]
+
+值得注意的是, \BookLink{eq:sec:7.3:param:A}{公式(A)}中, 积分上、下限  $\beta, \alpha$  分别是参数的最大、最小值( $\alpha \leq \beta$ ). 而\BookLink{eq:sec:7.3:param:B}{公式(B)}中, 积分是从  $L^+$  的起点  $t = t_0$  积到终点  $t = T$  ( $t_0$  不一定比  $T$  小).
+
+为了写出  $L$  的参数形式, 不少情况下采用极坐标或广义极坐标.
+
+\BookExample*{7.3.4} 计算曲线积分  $\int_L y \, dx + z \, dy + x \, dz$ , 其中  $L$  是曲线
+
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1, \quad \frac{x}{a} + \frac{z}{c} = 1, \quad x \geq 0, \quad y \geq 0, \quad z \geq 0 \BookTag{ex:7.3.4}{1}
+\]
+
+( $a > 0, b > 0, c > 0$  为常数) 从点  $(a, 0, 0)$  到  $(0, 0, c)$ . (复旦大学)
+
+\BookLead{解 I} (利用坐标平面上的投影椭圆.) 在\BookLink{eq:ex:7.3.4:1}{式(1)}中消去  $z$ , 得
+
+\[
+\frac{\left(x - \frac{a}{2}\right)^2}{\left(\frac{a}{2}\right)^2} + \frac{y^2}{\left(\frac{b}{\sqrt{2}}\right)^2} = 1.
+\]
+
+这是  $xOy$  平面上, 以  $\left(\frac{a}{2}, 0\right)$  为中心, 以  $\frac{a}{2}, \frac{b}{\sqrt{2}}$  为半轴的上半椭圆, 如\BookLink{fig:7.3.3}{图 7.3.3}. 从而可改写为参数方程
+
+\[
+x = \frac{a}{2} + \frac{a}{2} \cos \theta, \quad y = \frac{b}{\sqrt{2}} \sin \theta.
+\]
+
+代入  $\frac{x}{a} + \frac{z}{c} = 1$  得  $z = \frac{c}{2} - \frac{c}{2} \cos \theta$ . 因  $x, y, z \geq 0$ , 故  $0 \leq \theta \leq \pi$ .
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.3}
+\includegraphics[width=.34\linewidth,height=.18\textheight,keepaspectratio]{figures/redrawn/fig-7.3.3.pdf}\\
+{\small 图 7.3.3}
+\end{minipage}
+\end{center}
+
+\[
+\begin{aligned} & \int_{L^+} y \, dx + z \, dy + x \, dz \\ &= \int_0^\pi \left[\vphantom{\frac b2}\right. -\frac{b}{\sqrt{2}} \sin \theta \frac{a}{2} \sin \theta + \left( \frac{c}{2} - \frac{c}{2} \cos \theta \right) \frac{b}{\sqrt{2}} \cos \theta {}\\ &\qquad\left.{}+ \left( \frac{a}{2} + \frac{a}{2} \cos \theta \right) \frac{c}{2} \sin \theta \right] d\theta \\ &= -\frac{ab}{\sqrt{2}} \int_0^{\frac{\pi}{2}} \sin^2 \theta \, d\theta - \frac{bc}{\sqrt{2}} \int_0^{\frac{\pi}{2}} \cos^2 \theta \, d\theta + \frac{ac}{2} \int_0^{\frac{\pi}{2}} \sin \theta \, d\theta \\ &= \frac{ac}{2} - \frac{\pi b}{4\sqrt{2}} (a + c). \end{aligned}
+\]
+
+\BookLead{解 II} (在截平面上引用极坐标.) 令  $x = a\tilde{x}, y = b\tilde{y}, z = c\tilde{z}$ , 则  $L$  变成

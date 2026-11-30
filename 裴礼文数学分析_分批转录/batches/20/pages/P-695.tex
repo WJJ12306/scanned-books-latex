@@ -1,0 +1,56 @@
+\SourceBoundary{695}{677}%
+收敛.
+
+\[
+\text{2°}\quad \int_0^{+\infty} \left( \frac{\arctan \alpha x \cdot \arctan \beta x}{x^2} \right)'_\alpha\,dx = \int_0^{+\infty} \frac{\arctan \beta x dx}{x(1 + \alpha^2 x^2)}, \BookTag{ex:7.1.31}{2}
+\]
+
+\[
+\left| \frac{\arctan \beta x}{x(1 + \alpha^2 x^2)} \right| \leq \frac{\pi}{2x(1 + \alpha_0^2 x^2)}, \quad \alpha \geq \alpha_0 > 0.
+\]
+
+而  $\int_1^{+\infty} \frac{\pi}{2x(1 + \alpha_0^2 x^2)} dx$  收敛, 所以积分\BookLink{eq:ex:7.1.31:2}{(2)}对  $\alpha$  在  $\alpha > 0$  上内闭一致收敛( $x = 0$  不是奇点).
+
+3° 被积函数以及对参数  $\alpha$  的导数在  $x > 0, \alpha > 0$  上连续( $x = 0$  为可去间断点). 总之符合积分号下求导的全部条件, 因此
+
+\[
+g'_\alpha(\alpha, \beta) = \int_0^{+\infty} \frac{\arctan \beta x}{x(1 + \alpha^2 x^2)} dx. \BookTag{ex:7.1.31}{3}
+\]
+
+以 $1/(1+\alpha_0^2x^2)$（$\alpha\geq\alpha_0>0$）作混合偏导被积函数的优函数，类似可证式\BookLink{eq:ex:7.1.31:3}{(3)}可在积分号下对  $\beta$  求导, 所以
+
+\[
+g''_{\alpha\beta}(\alpha, \beta) = \int_0^{+\infty} \frac{dx}{(1 + \alpha^2 x^2)(1 + \beta^2 x^2)} \BookTag{ex:7.1.31}{4}
+\]
+
+\[
+= \frac{1}{\alpha^2 - \beta^2} \int_0^{+\infty} \left( \frac{\alpha^2}{1 + \alpha^2 x^2} - \frac{\beta^2}{1 + \beta^2 x^2} \right) dx \quad (\text{当 } \alpha \neq \beta \text{ 时})
+\]
+
+\[
+= \frac{\pi}{2(\alpha + \beta)}.
+\]
+
+最后的结果  $g''_{\alpha\beta}(\alpha, \beta) = \frac{\pi}{2(\alpha + \beta)}$  对  $\alpha, \beta > 0$  恒成立. 这是因为积分\BookLink{eq:ex:7.1.31:4}{(4)}在  $\alpha, \beta > 0$  上内闭一致收敛,  $g''_{\alpha\beta}$  在  $\alpha, \beta > 0$  上有连续性, 从  $\alpha \neq \beta$  的结果取极限, 可知  $\alpha = \beta$  时亦成立.
+
+下例说明积分号下求导的一项应用.
+
+\BookExample*{7.1.32} 设  $F(x) = e^{\frac{x^2}{2}} \int_x^{+\infty} e^{-\frac{t^2}{2}} dt$  ( $x \in [0, +\infty)$ ), 试证:
+
+1)  $\lim_{x \rightarrow +\infty} F(x) = 0$ ; 2)  $F(x)$  在  $[0, +\infty)$  内单调递减. (上海师范大学)
+
+\BookLead{证} 1) 应用 L'Hospital 法则,
+
+\[
+\lim_{x \rightarrow +\infty} F(x) = \lim_{x \rightarrow +\infty} \frac{\int_x^{+\infty} e^{-\frac{t^2}{2}} dt}{e^{-\frac{x^2}{2}}} = \lim_{x \rightarrow +\infty} \frac{-e^{-\frac{x^2}{2}}}{-xe^{\frac{x^2}{2}}} = \lim_{x \rightarrow +\infty} \frac{1}{x} = 0.
+\]
+
+\[
+\text{2)}\quad F'(x) = xe^{-\frac{x^2}{2}} \int_x^{+\infty} e^{-\frac{t^2}{2}} dt - e^{\frac{x^2}{2}} e^{-\frac{x^2}{2}} = \int_x^{+\infty} xe^{\frac{x^2-t^2}{2}} dt - 1
+\]
+
+\[
+< \int_x^{+\infty} te^{\frac{x^2-t^2}{2}} dt - 1 = -e^{\frac{x^2-t^2}{2}} \Big|_x^{+\infty} - 1 = 0.
+\]
+
+故  $F(x)$ 严格递减 .

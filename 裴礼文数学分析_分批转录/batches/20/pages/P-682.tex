@@ -1,0 +1,45 @@
+\SourcePage{682}{664}
+对于  $\int_{-\infty}^b f(x, y) dx$  以及无界函数的反常积分,有类似的结论.
+
+\BookExample{7.1.14} 若  $0 \leq f(x, y) \leq g(x, y) (\forall x \geq a, \forall y \in I)$，两函数对每个 $y\in I$ 都在有限积分区间上可积，且 $\int_a^{+\infty} g(x, y) dx$  对  $y \in I$  一致收敛, 则  $\int_a^{+\infty} f(x, y) dx$  亦对  $y \in I$  一致收敛.
+
+\BookLead{证}  $\forall \varepsilon > 0, \exists A_0 > a$ , 使得  $\forall A'' > A' > A_0$ , 有
+
+\[
+0 \leq \int_{A'}^{A''} g(x, y) dx < \varepsilon \quad (\forall y \in I).
+\]
+
+从而  $0 \leq \int_{A'}^{A''} f(x, y) dx \leq \int_{A'}^{A''} g(x, y) dx < \varepsilon \quad (\forall y \in I).$ 
+
+所以,  $\int_a^{+\infty} f(x, y) dx$  在  $I$  上一致收敛.
+
+判断一致收敛的  $M$  判别法、Abel 判别法及 Dirichlet 判别法,也都是根据 Cauchy 准则证明出来的. 下面我们着重讨论非一致收敛的证明.
+
+\BookExample*{7.1.15} 设  $f(x, y)$  在 $a\leq x<+\infty,\ c\leq y\leq d$ 上连续（$c<d$），  $\forall y \in [c, d)$ ,  $\int_a^{+\infty} f(x, y) dx$  收敛, 但  $y = d$  时积分发散. 求证:  $\int_a^{+\infty} f(x, y) dx$  在  $y \in [c, d)$  上非一致收敛. (北京航空航天大学)
+
+\BookLead{证} 目的在于证明:  $\exists \varepsilon_0 > 0, \forall A_0 > a, \exists A'' > A' > A_0$  及  $y \in [c, d)$ , 使得
+
+\[
+\left| \int_{A'}^{A''} f(x, y) dx \right| \geq \varepsilon_0. \BookTag{ex:7.1.15}{1}
+\]
+
+因为  $\left| \int_{A'}^{A''} f(x, y) dx \right| = \left| \int_{A'}^{A''} (f(x, y) - f(x, d)) dx + \int_{A'}^{A''} f(x, d) dx \right|$ 
+
+\[
+\geq \left| \left| \int_{A'}^{A''} f(x, d) dx \right| - \left| \int_{A'}^{A''} (f(x, y) - f(x, d)) dx \right| \right|,
+\]
+因此,若能证明
+
+\[
+\left| \int_{A'}^{A''} f(x, d) dx \right| \geq 2\varepsilon_0, \quad \left| \int_{A'}^{A''} (f(x, y) - f(x, d)) dx \right| < \varepsilon_0, \BookTag{ex:7.1.15}{2}
+\]
+
+则式\BookLink{eq:ex:7.1.15:1}{(1)}即可得到。剩下问题在于证明\BookLink{eq:ex:7.1.15:2}{(2)}。
+
+1° 因  $\int_a^{+\infty} f(x, d) dx$  发散, 故  $\exists \varepsilon_0 > 0, \forall A_0 > a, \exists A'' > A' > A_0$  使得
+
+\[
+\left| \int_{A'}^{A''} f(x, d) dx \right| \geq 2\varepsilon_0.
+\]
+
+2° 但  $f(x, y)$  在  $a \leq x < + \infty, c \leq y \leq d$  上连续,从而在有界闭区域  $A' \leq x \leq A'', c \leq y \leq d$  上一致连续. 于是对  $\varepsilon_0 > 0, \exists \delta > 0$ , 当  $|x' - x''| < \delta, |y' - y''| < \delta, x', x'' \in [A', A''], y', y'' \in [c,d]$  时, 有

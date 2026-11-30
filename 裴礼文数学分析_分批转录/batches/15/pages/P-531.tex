@@ -1,0 +1,40 @@
+\SourcePage{531}{513}
+\BookExercise[\BookPrintMark{☆}\,]{5.3.5} 求极限  $\lim_{n \rightarrow \infty} \sum_{k=1}^n \frac{k+2}{k! + (k+1)! + (k+2)!}$ . (四川师范大学)
+
+\BookLead{提示} \[
+\frac{k+2}{k! + (k+1)! + (k+2)!} = \frac{1}{(k+1)!} - \frac{1}{(k+2)!},
+\]
+
+\[
+\text{原极限} = \left[ \sum_{k=1}^{\infty} \frac{x^{k+1}}{(k+1)!} - \sum_{k=1}^{\infty} \frac{x^{k+2}}{(k+2)!} \right] \Big|_{x=1} = \frac{x^2}{2} \Big|_{x=1} = \frac{1}{2}.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{5.3.6} 设序列  $\{a_n\}_{n=1}^{\infty}$ ,  $\{b_n\}_{n=1}^{\infty}$  满足:  $a_n > 0$ , 级数  $\sum_{n=1}^{\infty} a_n x^n$  当  $|x| < 1$  时收敛, 当  $x=1$  时发散, 又  $\lim_{n \rightarrow \infty} \frac{b_n}{a_n} = A$  ( $0 \leq A < +\infty$ ), 证明:  $\lim_{x \rightarrow 1^-} \frac{\sum_{n=1}^{\infty} b_n x^n}{\sum_{n=1}^{\infty} a_n x^n} = A$ . (南京大学)
+
+\BookLead{证} \[
+\left| \frac{\sum_{k=1}^n b_k x^k}{\sum_{k=1}^n a_k x^k} - A \right| = \left| \frac{\sum_{k=1}^n a_k \left( \frac{b_k}{a_k} - A \right) x^k}{\sum_{k=1}^n a_k x^k} \right|. \BookTag{5.3.6-exercise}{1}
+\]
+
+ $\forall \varepsilon > 0$ ,  $\exists N > 0$ , 当 $k>N$ 时  $\left| \frac{b_k}{a_k} - A \right| < \frac{\varepsilon}{2}$ ,
+
+\[
+\text{式\BookLink{eq:5.3.6-exercise:1}{（1）}左端} \leq \frac{\sum_{k=1}^N (|b_k| + a_k A)}{\sum_{k=1}^n a_k x^k} + \frac{\varepsilon}{2}. \BookTag{5.3.6-exercise}{2}
+\]
+
+又因  $\sum_{k=1}^{\infty} a_k = +\infty$ ,  $\exists N_1 > N$ , 使得  $\frac{\sum_{k=1}^N(|b_k|+a_k A)}{\sum_{k=1}^{N_1}a_k} < \frac{\varepsilon}{4}$ ,
+
+\[
+\text{式\BookLink{eq:5.3.6-exercise:2}{（2）}右端} < \frac{\varepsilon}{4} \cdot \frac{\sum_{k=1}^{N_1} a_k}{\sum_{k=1}^{N_1} a_k x^k} \cdot \frac{\sum_{k=1}^{N_1} a_k x^k}{\sum_{k=1}^n a_k x^k} + \frac{\varepsilon}{2}. \BookTag{5.3.6-exercise}{3}
+\]
+
+因 $\frac{\sum_{k=1}^{N_1}a_k}{\sum_{k=1}^{N_1}a_kx^k}\to1$（$x\to1^-$），故存在 $\delta>0$，当 $0<1-x<\delta$ 时，该商小于 $2$。在 $n>N_1$ 时，式\BookLink{eq:5.3.6-exercise:3}{（3）}的第二个商不超过 $1$，于是式\BookLink{eq:5.3.6-exercise:1}{（1）}左端小于 $\varepsilon$。由 $b_k/a_k$ 有界，分子幂级数在 $|x|<1$ 绝对收敛。固定这样的 $x$ 令 $n\to\infty$，无限级数的商与 $A$ 之差的绝对值不超过 $\varepsilon$。证毕。
+
+\BookExercise[※\,]{5.3.7} 设  $v_n=a\sqrt{\frac{n-1}{n+1}}\,v_{n-1}$ ,  $n = 2, 3, \dots$ ,  $|a| < 1$ ,
+
+\[
+x_{n+1} = x_n + c v_n^2, n = 1, 2, \dots, c > 0.
+\]
+
+求  $\lim_{n \rightarrow \infty} x_n$ .
+
+\textbf{思想方法} 写出  $x_n$  的通项式, 进行递推, 变成级数形式求和.

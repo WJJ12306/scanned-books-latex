@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=21mm,y=27mm]
+\draw[axis] (-.14,0) -- (5.68,0) node[right] {$x$};
+\draw[axis] (0,-.32) -- (0,1.25) node[above] {$y$};
+\draw[guide] (0,1) node[left] {$1$} -- (5.39,1);
+\node[below left] at (0,0) {$O$};
+\foreach \n/\l/\r in {1/{\frac12}/{\frac32},2/{\frac74}/{\frac94},3/{\frac{23}8}/{\frac{25}8}}{
+ \pgfmathsetmacro{\rad}{2^(-\n)}
+ \draw[curve] ({\n-\rad},0) -- (\n,1) -- ({\n+\rad},0);
+ \node[below] at (\n,0) {$\n$};
+ \node[below=7bp] at ({\n-\rad},0) {$\l$};
+ \node[below=7bp] at ({\n+\rad},0) {$\r$};
+}
+\node[above] at (3.88,0) {$\cdots$};
+% The generic nth spike is widened for readability, as in the printed schematic.
+\draw[curve] (4.92,0) -- (5.02,1) -- (5.12,0);
+\node[below] at (5.02,0) {$n$};
+\draw[edge line] (4.92,0) -- ++(-15bp,-10bp) node[below] {$n-\frac1{2^n}$};
+\draw[edge line] (5.12,0) -- ++(15bp,-10bp) node[below] {$n+\frac1{2^n}$};
+\end{tikzpicture}
+\end{document}

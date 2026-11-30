@@ -1,0 +1,21 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10.5mm,y=10mm]
+\draw[axis] (-.45,0) -- (6.85,0) node[right] {$x$};
+\draw[axis] (0,-.55) -- (0,4.6) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[edge line] (0,0) -- (6.5,4.2);
+\draw[curve] (1.1,1.65) -- (2.7,.96) -- (3.34,2.44) -- (4.6,2.27) -- (5.06,2.78) -- (6,3.31);
+\foreach \x/\y/\i in {1.1/1.65/1,2.7/.96/2,5.06/2.78/n,6/3.31/{n+1}}{
+  \draw[guide] (\x,0) -- (\x,\y) -- (0,\y);
+  \node[below] at (\x,0) {$x_{\i}$};
+  \node[left] at (0,\y) {$y_{\i}$};
+  \fpoint{\x,\y}
+}
+\node[above] at (1.1,1.65) {$M_1(x_1,y_1)$};
+\node[right] at (2.7,.96) {$M_2(x_2,y_2)$};
+\node[below right] at (5.06,2.78) {$M_n$};
+\node[above right] at (6,3.31) {$M_{n+1}$};
+\end{tikzpicture}
+\end{document}

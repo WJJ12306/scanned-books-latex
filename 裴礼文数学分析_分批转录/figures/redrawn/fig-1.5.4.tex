@@ -1,0 +1,34 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=53mm,y=45mm]
+\coordinate (A1) at (1,0);
+\coordinate (A2) at (1,.5);
+\coordinate (A3) at ({2/3},.5);
+\coordinate (A4) at ({2/3},.6);
+\coordinate (fixed) at (.618034,.618034);
+\draw[axis] (-.04,0) -- (1.17,0) node[right] {$x$};
+\draw[axis] (0,-.06) -- (0,1.13) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[guide] (0,0) -- (.98,.98) node[right] {$y=x$};
+\draw[curve,domain=0:1.08,samples=65] plot (\x,{1/(1+\x)});
+\draw[curve,domain=.475:.97,samples=60] plot (\x,{1/\x-1});
+\draw[guide] (.5,.5) -- (.5,0) (.6,.6) -- (.6,0)
+ (A3) -- ({2/3},0) (fixed) -- (.618034,0);
+\draw[axis] (A1) -- (A2);
+\draw[axis] (A2) -- (A3);
+\draw[axis] (A3) -- (A4);
+\node[above right] at (A1) {$A_1$};
+\node[above right] at (A2) {$A_2$};
+\node[below right] at (A3) {$A_3$};
+\node[above right] at (A4) {$A_4$};
+\node[above] at (.64,.65) {$A^*$};
+\node[below] at (.5,0) {$a_2$};
+\node[below] at (.664,0) {$a_3$};
+\node[below] at (1,0) {$a_1$};
+\draw[edge line] (.6,0) -- ++(-2bp,-10bp) node[below] {$a_4$};
+\draw[edge line] (.618034,0) -- ++(5bp,-10bp) node[below] {$x^*$};
+\node[above] at (.24,.91) {$y=f(x)$};
+\node[right] at (.54,.98) {$y=g(x)$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,70 @@
+\SourcePage{617}{599}
+\[
+\begin{aligned} &= 12(dx^2 + dy^2 + dz^2) + 4(dx^2 + 2dxdy + dy^2) + 4dx^2 + 4dy^2 \\ &= 12(dx^2 + dy^2 + dz^2) + 4dz^2 + 4dx^2 + 4dy^2 > 0. \end{aligned}
+\]
+
+故  $f$  在  $P_1 = (1, 1, 1)$  处取极小值. 其余各点利用对称性可得.
+
+\BookLead{练习 1}\label{exercise:ex:6.3.11:1} 应用 Lagrange 乘数法证明:“平均值不等式”(见\BookLink{ex:1.1.7}{例 1.1.7}),亦即:设  $a_k \geq 0 (k = 1, 2, \dots, n)$ ,则有
+
+\[
+\sqrt[n]{a_1 \cdot a_2 \cdot \dots \cdot a_n} \leq \frac{a_1 + a_2 + \dots + a_n}{n}, \BookTag{6.3.11-exercise1}{1}
+\]
+
+其中等号成立的充分必要条件是  $a_1 = a_2 = \dots = a_n$ .
+
+\BookLead{注} 我们知道:平面上的矩形,若:长 + 宽 = 定数,则当且仅当“长 = 宽”时,其面积最大.同样地,在  $\mathbf{R}^3$  上的长方体,若:长 + 宽 + 高 = 定数,则当且仅当“长 = 宽 = 高”时,其体积最大.推广到  $\mathbf{R}^n$  上的长方体的体积,就是上述( $n$  元)平均值不等式\BookLink{eq:6.3.11-exercise1:1}{(1)}.
+
+\BookLead{证} 在  $n$  维空间  $\mathbf{R}^n$  里,给定了  $n$  个数  $a_k \geq 0 (k = 1, 2, \dots, n)$ ,记
+
+\[
+a = a_1 + a_2 + \dots + a_n \BookTag{6.3.11-exercise1}{2}
+\]
+
+(称为约束条件),则边长分别为  $a_k \geq 0 (k = 1, 2, \dots, n)$  的长方体的体积:
+
+\[
+V \stackrel{\text{i.e.}}{=} f(a_1, a_2, \dots, a_n) = a_1 \cdot a_2 \cdot \dots \cdot a_n. \BookTag{6.3.11-exercise1}{3}
+\]
+
+(称为目标函数.)那么,当且仅当  $a_1 = a_2 = \dots = a_n$  时,其  $V$  值达到最大:
+
+\[
+V_{\max} = \left( \frac{a}{n} \right)^n = \left( \frac{a_1 + a_2 + \dots + a_n}{n} \right)^n.
+\]
+
+从而在一般情况下,应为
+
+\[
+0 \leq a_1 \cdot a_2 \cdot \dots \cdot a_n \leq \left( \frac{\sum_{k=1}^n a_k}{n} \right)^n,
+\]
+
+亦即有不等式\BookLink{eq:6.3.11-exercise1:1}{(1)}成立.
+
+（现应用 Lagrange 乘数法证明。）当 $a=0$ 时，各 $a_k=0$，结论成立。设 $a>0$。非负变量满足式\BookLink{eq:6.3.11-exercise1:2}{(2)} 构成紧集，故乘积取得最大值。边界上只要有一个变量为零，乘积即为零，而等分点的乘积为正。因此最大值点的每个变量都为正，可用 Lagrange 乘数法。设
+
+\[
+L = a_1 \cdot a_2 \cdot \dots \cdot a_n + \lambda \left( \sum_{k=1}^n a_k - a \right)
+\]
+
+(称为 Lagrange 函数).令
+
+\[
+L'_{a_k} = \prod_{i \neq k} a_i + \lambda = 0 (k = 1, 2, \dots, n), \BookTag{6.3.11-exercise1}{4}
+\]
+
+此式共计  $n$  个方程,第  $k$  个方程乘  $a_k$（$k=1,2,\dots,n$），然后累加起来(注意到式\BookLink{eq:6.3.11-exercise1:2}{(2)}),得  $n \prod_{i=1}^n a_i +$ 
+
+ $\lambda a = 0$ . 因此有  $\lambda = - \frac{n}{a} \prod_{i=1}^n a_i$ . 代回式\BookLink{eq:6.3.11-exercise1:4}{(4)},则得
+
+\[
+\prod_{i \neq k} a_i + \left( - \frac{n}{a} \prod_{i=1}^n a_i \right) = 0,
+\]
+
+亦即
+
+\[
+a_k = \frac{a}{n} = \frac{\sum_{k=1}^n a_k}{n} (k = 1, 2, \dots, n).
+\]
+
+由于最大值存在且只有这一内点候选，当且仅当各 $a_k$ 相等时体积 $V$ 达到最大。一般情况如式\BookLink{eq:6.3.11-exercise1:1}{(1)}所示。

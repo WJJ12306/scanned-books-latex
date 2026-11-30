@@ -1,0 +1,60 @@
+\SourceBoundary{823}{805}
+用直角坐标公式或参数方程公式);3)化为第二型曲面积分;4)用 Gauss 公式. 这里先讨论 1) 和 2), 3) 和 4) 留在后面讨论。
+
+\BookHeading{a. 利用对称性}
+
+\BookLead{要点} 跟第一型曲线积分类似,若积分曲面  $S$  可以分成对称的两部分:  $S = S_1 + S_2$ , 在对称点上被积函数的绝对值相等, 则
+
+\[
+\iint_S f(P) \, dS = \begin{cases} 0, & \text{对称点上 } f(P) \text{ 取相反的符号,} \\ 2 \iint_{S_1} f(P) \, dS, & \text{对称点上 } f(P) \text{ 的符号相同.} \end{cases}
+\]
+
+所谓  $S$  的两部分  $S_1$  与  $S_2$  对称, 可以是关于点对称, 也可以是关于平面对称。
+
+\BookExample{7.4.1} 设  $f(z)$  为奇函数, 试求积分
+
+\[
+I = \iint_S f(z) \, dS, \quad J = \iint_S f^2(z) \, dS, \quad K = \iint_S yf^2(z) \, dS,
+\]
+
+其中  $S$  为锥面  $z^2 = 2xy$  位于球面  $x^2 + y^2 + z^2 = a^2$  内的部分。
+
+\BookLead{解} 作\BookLink{ex:7.2.17}{例 7.2.17} 类似的讨论知  $z^2 = 2xy$  是以原点为顶的双叶锥面, 对称轴是  $xOy$  平面上 1、3 象限的分角线(如\BookLink{fig:7.4.1}{图 7.4.1})。我们看到  $S$  关于  $xOy$  平面上、下对称, 在对称点上  $f(z)$  的大小相等、符号相反, 因此积分  $I = \iint_S f(z) \, dS = 0$ 。
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.1}
+\includegraphics[width=.34\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.1.pdf}\\
+{\small 图 7.4.1}
+\end{minipage}
+\end{center}
+
+又曲面 $S$ 关于原点对称，例如其在 1、3 卦限内的部分分别与在 7、5 卦限内的部分配对, 在对称点上  $yf^2(z)$  的大小相等、符号相反, 所以积分
+
+\[
+K = \iint_S yf^2(z) \, dS = 0.
+\]
+
+除了上、下对称, 原点对称之外,  $S$  还关于  $y = x$  平面(前后)对称. 在对称点上  $f^2(z)$  大小相等、符号相同. 因此
+
+\[
+J = 8 \iint_{S_1} f^2(z) \, dS,
+\]
+
+其中  $S_1$  表示  $S$  位于第一卦限内夹于  $y = 0$  与  $y = x$  之间的部分。
+
+\BookHeading{b. 利用公式计算第一型曲面积分}
+
+\BookHeading{1) 利用直角坐标方程的公式}
+
+\BookLead{要点} \BookCircled{①} 选取适当的坐标平面, 例如  $xOy$  平面, 使之便于求曲面  $S$  的投影区域  $\Delta$ 。
+
+\BookCircled{②} 写出相应的直角坐标方程, 例如  $S: z = z(x, y), (x, y) \in \Delta$ 。
+
+\BookCircled{③} 求出偏导数, 例如  $z'_x, z'_y$ , 代入公式计算二重积分:
+
+\[
+I = \iint_S f(x, y, z) \, dS = \iint_\Delta f(x, y, z(x, y)) \sqrt{1 + (z'_x)^2 + (z'_y)^2} \, dx \, dy. \BookTag{sec:7.4:first-surface}{A}
+\]
+
+

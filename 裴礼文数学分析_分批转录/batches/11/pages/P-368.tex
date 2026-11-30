@@ -1,0 +1,58 @@
+\SourcePage{368}{350}
+
+\[
+\begin{aligned}
+&\ge\left(\sum_{j=1}^ka_{k+1}b_{k+1}+\sum_{j=1}^ka_jb_j\right)
+-\left(\sum_{j=1}^k a_jb_{k+1}+\sum_{j=1}^k a_{k+1}b_j\right)\\
+&=\sum_{j=1}^k(a_{k+1}-a_j)(b_{k+1}-b_j)\ge0
+\quad\text{（因为拟序，每项及其和均非负）}.
+\end{aligned}
+\]
+反序的情况只要将不等号反向，推理仍有效。
+
+$3^\circ$ （证明等号成立的充要条件是 $a_1=a_2=\cdots=a_n$ 或 $b_1=b_2=\cdots=b_n$。）
+
+已证：拟序时，原不等式可转化为 $\sum_{i=1}^n\sum_{j=1}^n(a_i-a_j)(b_i-b_j)\ge0$。可见上述条件直接使不等式成为等式。充分性明显，只需证明必要性。
+
+若不等式成为等式（即每项非负，其和也为零），则每项必为零：$(a_i-a_j)(b_i-b_j)=0$（$\forall\,i,j$）。
+
+如果 $a_i-a_j,b_i-b_j$ 统统为零，问题已明。若有一个差不为零，例如 $a_i-a_j\ne0$，则可推出 $b_1=b_2=\cdots=b_n$。事实上，由 $(a_i-a_j)(b_i-b_j)=0$、$a_i-a_j\ne0$，知 $b_i=b_j$。对其他每个下标 $k\ne i,j$ 也应有 $b_k=b_i=b_j$，否则由 $b_k-b_j\ne0$ 和 $(a_k-a_j)(b_k-b_j)=0$ 可得 $a_k=a_j$；由 $b_k-b_i\ne0$ 和 $(a_k-a_i)(b_k-b_i)=0$ 可得 $a_k=a_i$。如此 $a_i=a_j$ 与 $a_i-a_j\ne0$ 矛盾。
+
+同理，若有某个 $b_i-b_j\ne0$，则得 $a_1=a_2=\cdots=a_n$。（必要性获证。）（反序情况类似可证。）
+
+\BookExercise[\textsuperscript{new}\,]{4.4.11} （\BookLink{exercise:4.4.10}{上题}的积分形式）假设函数 $f(x)$ 和 $g(x)$ 都在 $[a,b]$（$a<b$）上可积，且 $f$ 和 $g$ 为拟序的（即同为递增或同为递减），那么有如下不等式成立：
+\[
+\int_a^b f(x)\,\mathrm{d}x\cdot\int_a^b g(x)\,\mathrm{d}x
+\le(b-a)\int_a^b f(x)g(x)\,\mathrm{d}x.
+\]
+若 $f$ 和 $g$ 为反序的（即其一递增，另一递减），则该不等式反向。
+
+\BookLead{提示} 例如：作积分和时，将 $[a,b]$ $n$ 等分，每个小区间的 $\xi_i$ 都统一取右端点（或左端点），不等式两端都如此操作。写出积分和后，根据\BookLink{exercise:4.4.10}{上题}有不等式成立。然后令 $n\to\infty$，取极限即得欲求的积分不等式。（也可先证明积分形式，再利用阶梯函数得出离散形式。）
+
+\BookLead{注} 不等式
+\[
+\sum_{i=1}^na_i\sum_{i=1}^nb_i\le n\sum_{i=1}^n a_ib_i,\qquad
+\int_a^b f(x)\,\mathrm{d}x\cdot\int_a^b g(x)\,\mathrm{d}x
+\le(b-a)\int_a^b f(x)g(x)\,\mathrm{d}x
+\]
+可分别改写为均值形式：
+\[
+\frac1n\sum_{i=1}^n a_i\cdot\frac1n\sum_{i=1}^n b_i\le\frac1n\sum_{i=1}^n a_ib_i
+\quad\text{和}\quad
+\frac1{b-a}\int_a^b f(x)\,\mathrm{d}x\cdot\frac1{b-a}\int_a^b g(x)\,\mathrm{d}x
+\le\frac1{b-a}\int_a^b f(x)g(x)\,\mathrm{d}x.
+\]
+（可称为：“均值的乘积”不大于“乘积的均值”。）
+
+\BookExercise[\textsuperscript{new}\,]{4.4.12} （Чебышев 定理（级数形式的推广））设 $q_i>0$（$i=1,2,\dots,n$）满足 $\sum_{i=1}^nq_i=1$（$q_i$ 称为权数），则当 $a_i,b_i$ 为拟序时，有不等式：
+\begin{equation}
+\sum_{i=1}^n q_ia_i\cdot\sum_{i=1}^n q_ib_i\le \sum_{i=1}^n q_ia_ib_i.
+\BookTag{exercise:4.4.12}{1}
+\end{equation}
+或等价地：对 $p_i>0$（$i=1,2,\dots,n$），有
+\begin{equation}
+\sum_{i=1}^n p_ia_i\cdot\sum_{i=1}^n p_ib_i\le
+\left(\sum_{i=1}^n p_i\right)\sum_{i=1}^n p_ia_ib_i.
+\BookTag{exercise:4.4.12}{2}
+\end{equation}
+\BookLead{注} 在式\BookLink{eq:exercise:4.4.12:2}{（2）}里，若 $\sum_{i=1}^n p_i=1$，就回到式\BookLink{eq:exercise:4.4.12:1}{（1）}，因此式\BookLink{eq:exercise:4.4.12:1}{（1）}可看成式\BookLink{eq:exercise:4.4.12:2}{（2）}的特例。反之，在式\BookLink{eq:exercise:4.4.12:1}{（1）}中令 $q_i=\frac{p_i}{\sum_{i=1}^n p_i}$，再将两端同乘 $\left(\sum_{i=1}^n p_i\right)^2$，即得式\BookLink{eq:exercise:4.4.12:2}{（2）}。

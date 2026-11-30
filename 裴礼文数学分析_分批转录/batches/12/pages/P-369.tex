@@ -1,0 +1,65 @@
+\SourcePage{369}{351}
+另外,当  $a_i$  与  $b_i$  反序时:以上各式（式\BookLink{eq:exercise:4.4.12:1}{（1）}、\BookLink{eq:exercise:4.4.12:2}{（2）}）中的“ $\leq$ ”应改为“ $\geq$ ”。
+
+\BookExercise[\textsuperscript{new}\,]{4.4.13} （Чебышев 定理（积分形式的推广））设函数 $p(x)>0$ 和 $f,g$ 满足条件：$p,f,g$ 都在 $[a,b]$ 可积，$f,g$ 同增（或同减），则有如下积分不等式成立：
+
+\begin{equation}
+\int_a^b p(x)f(x) \, dx \cdot \int_a^b p(x)g(x) \, dx \leq \int_a^b p(x) \, dx \int_a^b p(x)f(x)g(x) \, dx.
+\BookTag{exercise:4.4.13}{1}
+\end{equation}
+
+\BookLead{证} (参考 \BookLink{exercise:4.4.10}{4.4.10 题}的证 I, 用类似方法证明式\BookLink{eq:exercise:4.4.13:1}{（1）}。)
+
+\begin{equation}
+\text{（式\BookLink{eq:exercise:4.4.13:1}{（1）}）右端} = \int_a^b p(x) \, dx \int_a^b p(y)f(y)g(y) \, dy
+\BookTag{exercise:4.4.13}{2}
+\end{equation}
+
+\begin{equation}
+\text{或} \quad \text{（式\BookLink{eq:exercise:4.4.13:1}{（1）}）右端} = \int_a^b p(y) \, dy \int_a^b p(x)f(x)g(x) \, dx,
+\BookTag{exercise:4.4.13}{2'}
+\end{equation}
+
+\begin{equation}
+\text{（式\BookLink{eq:exercise:4.4.13:1}{（1）}）左端} = \int_a^b p(x)f(x) \, dx \cdot \int_a^b p(y)g(y) \, dy
+\BookTag{exercise:4.4.13}{3}
+\end{equation}
+
+\begin{equation}
+\text{或} \quad \text{（式\BookLink{eq:exercise:4.4.13:1}{（1）}）左端} = \int_a^b p(y)f(y) \, dy \cdot \int_a^b p(x)g(x) \, dx.
+\BookTag{exercise:4.4.13}{3'}
+\end{equation}
+
+\BookLink{eq:exercise:4.4.13:2}{（2）} $-$ \BookLink{eq:exercise:4.4.13:3}{（3）} 得
+
+\begin{equation}
+\begin{aligned} \text{右端} - \text{左端} &= \int_a^b p(x) \, dx \int_a^b p(y)f(y)g(y) \, dy - \int_a^b p(x)f(x) \, dx \cdot \int_a^b p(y)g(y) \, dy \\ &= \int_a^b \int_a^b [p(x)p(y)f(y)g(y) - p(x)f(x)p(y)g(y)] \, dx \, dy \\ &= \int_a^b \int_a^b [p(x)p(y)g(y)(f(y) - f(x))] \, dx \, dy. \end{aligned}
+\BookTag{exercise:4.4.13}{4}
+\end{equation}
+
+\BookLink{eq:exercise:4.4.13:2'}{（2'）} $-$ \BookLink{eq:exercise:4.4.13:3'}{（3'）} 得
+
+\begin{equation}
+\text{右端} - \text{左端} = \int_a^b \int_a^b [p(x)p(y)g(x)(f(x) - f(y))] \, dx \, dy.
+\BookTag{exercise:4.4.13}{5}
+\end{equation}
+
+ [\BookLink{eq:exercise:4.4.13:4}{（4）} $+$ \BookLink{eq:exercise:4.4.13:5}{（5）}] $\div 2$  得
+
+\[
+\text{右端} - \text{左端} = \frac{1}{2} \int_a^b \int_a^b [p(x)p(y)(f(x) - f(y)) \cdot (g(x) - g(y))] \, dx \, dy \geq 0.
+\]
+
+式\BookLink{eq:exercise:4.4.13:1}{（1）} 证毕。
+
+\section{反常积分}\label{sec:4.5}
+
+\BookLead{导读} (一元)反常积分是各类考试的热点之一。非数学院系学生可只侧重于计算。
+
+本节内容包括:反常积分的计算,收敛性的判定,反常积分的极限,无穷限反常积分敛散性与无穷远处的状态,反常积分作为“积分和”的极限。
+
+\BookHeading{{\normalfont\BookCircled{☆}} 一、反常积分的计算}
+
+\BookHeading{a. 三大基本方法}
+
+Newton-Leibniz 公式,变量替换法,分部积分法,是计算反常积分的三大基本方法。

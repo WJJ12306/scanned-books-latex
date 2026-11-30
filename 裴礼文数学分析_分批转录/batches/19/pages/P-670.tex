@@ -1,0 +1,58 @@
+\SourcePage{670}{652}
+\[
+P(t) = (x(t), y(t)) = (x_0 + t(x_1 - x_0), y_0 + t(y_1 - y_0)),
+\]
+
+\[
+F(t) = f(x(t), y(t)) = f(x_0 + t(x_1 - x_0), y_0 + t(y_1 - y_0)),
+\]
+
+\[
+F(0) = f(x_0, y_0), F(1) = f(x_1, y_1), F(-1) = f(x_2, y_2).
+\]
+
+因 $F'(0)=l\,\dfrac{\partial f(P_0)}{\partial\mathbf l}$，原不等式等价于
+
+\[
+\left| \frac{F(1) - F(-1)}{2} - F'(0) \right| \leq \frac{\sqrt2}{3}Ml^3.\BookTag{6.5.12}{1}
+\]
+
+利用二阶 Taylor 公式的积分形式，
+\[
+\begin{aligned}
+F(1)&=F(0)+F'(0)+\tfrac12 F''(0)+R_+,\\
+F(-1)&=F(0)-F'(0)+\tfrac12 F''(0)+R_-,\\
+R_\pm&=\int_0^1(1-s)\bigl[F''(\pm s)-F''(0)\bigr]\,ds.
+\end{aligned}
+\]
+上两式相减可得
+\[
+\left|\frac{F(1)-F(-1)}2-F'(0)\right|
+=\left|\frac{R_+-R_-}{2}\right|
+\le\frac{\sqrt2}{3}Ml^3.\BookTag{6.5.12}{2}
+\]
+
+补证式\BookLink{eq:6.5.12:2}{(2)}中的界。记 $\mathbf l=(\cos\alpha,\cos\beta)$。三阶偏导数有界，由一元中值定理沿坐标轴逐次估计，各二阶偏导数在局部小矩形内均连续。按单元练习 \BookLink{exercise:6.5.3}{6.5.3} 的方向微分公式，
+\[
+\frac{\partial f(x, y)}{\partial\mathbf l} = f_x' \cos \alpha + f_y' \cos \beta = \left( \frac{\partial}{\partial x} \cos \alpha + \frac{\partial}{\partial y} \cos \beta \right) f.
+\]
+
+\[
+\frac{\partial^2 f(x, y)}{\partial\mathbf l^2} = \left( \frac{\partial}{\partial x} \cos \alpha + \frac{\partial}{\partial y} \cos \beta \right)^2 f(x, y) = f_{xx}'' \cos^2 \alpha + 2f_{xy}'' \cos \alpha \cos \beta + f_{yy}'' \cos^2 \beta.
+\]
+
+设 $H$ 为 $f$ 的任一二阶偏导数。对相邻的 $s,t$，可在含 $P(s),P(t)$ 的小矩形内沿两坐标轴用中值定理，得到
+\[
+|H(P(s))-H(P(t))|
+\le Ml\bigl(|\cos\alpha|+|\cos\beta|\bigr)|s-t|.
+\]
+将较长的参数区间分段，同一界仍成立。又由 $F''(t)=l^2\dfrac{\partial^2 f}{\partial\mathbf l^2}(P(t))$，得
+\[
+\begin{aligned}
+|F''(s)-F''(t)|
+&\le Ml^3\bigl(|\cos\alpha|+|\cos\beta|\bigr)^3|s-t|\\
+&\le 2\sqrt2\,Ml^3 |s-t|.
+\end{aligned}
+\]
+积分余项满足 $|R_\pm|\le 2\sqrt2\,Ml^3\int_0^1(1-s)s\,ds
+=\frac{\sqrt2}{3}Ml^3$，故式\BookLink{eq:6.5.12:2}{(2)}中最后的不等式成立。若三阶偏导数连续，也可把 $R_+$、$R_-$ 分别写成 $\tfrac16 F^{\prime\prime\prime}(\xi)$、$-\tfrac16 F^{\prime\prime\prime}(\eta)$（$0<\xi<1$、$-1<\eta<0$），再由方向微分算子三次展开的同一绝对值界得到。

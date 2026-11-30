@@ -1,0 +1,46 @@
+\SourcePage{425}{407}
+同时敛散.
+
+若  $p > 1, 0 < q \leq 1$  或  $q > 1, 0 < p \leq 1$ , 级数  $\sum_{n=1}^{\infty} \frac{1}{(2n-1)^p}, \sum_{n=1}^{\infty} \frac{1}{(2n)^q}$  一收敛一发散, 故原级数发散.
+
+若  $0 < p < q \leq 1$ , 则  $\frac{1}{(2n-1)^p} - \frac{1}{(2n)^q} > 0$ , 且与  $\frac{1}{(2n-1)^p}$  同阶 ( $n \rightarrow \infty$ ), 故级数\BookLink{eq:5.1.33:2}{（2）}发散，从而\BookLink{eq:5.1.33:1}{（1）}发散.
+
+同理可证, 若  $0 < q < p \leq 1$ , 则原级数发散.
+
+\BookExample{5.1.34} 研究级数  $\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^{p+\frac{1}{n}}}$  的绝对收敛与条件收敛性. (辽宁大学)
+
+\BookLead{解} 1° 当  $p \leq 0$  时, 通项  $\not\rightarrow 0$  ( $n \rightarrow \infty$ ), 原级数发散.
+
+2° 当  $p > 1$  时, 因  $\frac{1}{n^{p+\frac{1}{n}}} \leq \frac{1}{n^p}$ , 故原级数绝对收敛.
+
+3° 当  $0 < p \leq 1$  时,  $\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^p}$  收敛,  $\frac{1}{n^{\frac{1}{n}}}$ 从 $n\geq3$ 起单调有界, 应用 Abel 判别法知原级数收敛. 因为  $\left| \frac{(-1)^{n-1}}{n^{p+\frac{1}{n}}} \right| / \frac{1}{n^p} \rightarrow 1$  ( $n \rightarrow \infty$ ), 故原级数条件收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.34:1}\textsuperscript{new}\,\textbf{练习 1}\quad 设  $f(x)$  在区间  $[-1, 1]$  上有二阶连续导数, 且  $\lim_{x \rightarrow 0} \frac{f(x)}{x} = 0$ . 证明: 数项级数  $\sum_{n=1}^{\infty} f\left(\frac{1}{n}\right)$  绝对收敛. (华中科技大学)
+
+\BookLead{证} (利用 Taylor 公式.)
+
+\[
+\lim_{x \rightarrow 0} \frac{f(x)}{x} = 0 \Rightarrow \lim_{x \rightarrow 0} f(x) = 0 \Rightarrow f(0) = 0 \Rightarrow f'(0) = \lim_{x \rightarrow 0} \frac{f(x) - 0}{x - 0} = 0.
+\]
+
+因  $f''(x)$  在  $[-1, 1]$  上连续, 故  $\exists M > 0$ , 使得  $|f''(x)| \leq M, \forall x \in [-1, 1]$ . 因此
+
+\[
+\left| f\left(\frac{1}{n}\right) \right| \overset{\text{Taylor 公式}}{\underset{0<\xi<1/n}{=}} \left| f(0) + f'(0) \left(\frac{1}{n}\right) + \frac{f''(\xi)}{2!} \left(\frac{1}{n}\right)^2 \right| \leq \frac{M}{2} \frac{1}{n^2},
+\]
+
+故  $\sum_{n=1}^{\infty} f\left(\frac{1}{n}\right)$  绝对收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.34:2}\textsuperscript{new}\,\textbf{练习 2}\quad 设  $x_1 = \frac{1}{2}, x_{n+1} = \frac{1}{2} - \frac{x_n^2}{2}$  ( $n = 1, 2, \dots$ ).
+
+1) 试证极限  $\lim_{n \rightarrow \infty} x_n = A$  存在, 有限;
+
+2) 证明级数  $\sum_{n=1}^{\infty} (x_n - A)$  绝对收敛. (华中师范大学)
+
+\BookLead{证} 1) 由  $0 < x_n \leq \frac{1}{2}$  ( $\forall n \in \mathbb{N}$ ) 可知  $|x_n + x_{n-1}| \leq 1$ , 故
+
+\[
+|x_{n+1} - x_n| = \frac{1}{2} |(x_n^2 - x_{n-1}^2)| \leq \frac{1}{2} |x_n - x_{n-1}|.
+\]
+
+(由压缩映象原理知  $\{x_n\}$ 收敛.) 从递推式取极限得  $A = \frac{1}{2} - \frac{A^2}{2}$ , 解得  $A = \sqrt{2} - 1$ .

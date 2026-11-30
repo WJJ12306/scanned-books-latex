@@ -1,0 +1,42 @@
+\SourcePage{508}{490}
+\[
+\begin{aligned}
+f(x) &= \left( -x - \frac{x^2}{2} - \frac{x^3}{3} - \cdots \right)^2 \\
+&= \sum_{n=1}^{\infty} \left( \frac{1}{1} \cdot \frac{1}{n} + \frac{1}{2} \cdot \frac{1}{n-1} + \frac{1}{3} \cdot \frac{1}{n-2} + \cdots + \frac{1}{n} \cdot \frac{1}{1} \right) x^{n+1} \\
+&= \sum_{n=1}^{\infty} \left[ \sum_{k=1}^n \frac{1}{k(n+1-k)} \right] x^{n+1}\\&= \sum_{n=1}^{\infty} \frac{1}{n+1} \left\{ \sum_{k=1}^n \frac{k + [(n+1) - k]}{k \cdot (n+1-k)} \right\} x^{n+1} \\
+&= \sum_{n=1}^{\infty} \frac{1}{n+1} \left[ \sum_{k=1}^n \left( \frac{1}{n+1-k} + \frac{1}{k} \right) \right] x^{n+1}\\&= 2 \sum_{n=1}^{\infty} \frac{1}{n+1} \left( \sum_{k=1}^n \frac{1}{k} \right) x^{n+1} \\
+&= 2 \sum_{n=1}^{\infty} \left( 1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n} \right) \cdot \frac{x^{n+1}}{n+1}.
+\end{aligned}
+\]
+
+由于 $H_n/(n+1)$（$H_n=\sum_{k=1}^n1/k$）从 $n=2$ 起递减且趋于零，右端在 $x=-1$ 处交错收敛，由 Abel 定理知上面的展开式在 $[-1,1)$ 内成立。
+
+\BookLead{解} II 先求导数  $f'(x) = -\frac{2\ln(1-x)}{1-x}$  的展开式。
+\BookExample{5.3.17} 求  $f(x) = \frac{1}{e}(1+x)^{\frac{1}{x}}$  按  $x$  的幂的展开式至三次项。
+
+\BookLead{解} (利用幂级数的复合。)
+
+\[
+\begin{aligned}
+f(x) &= \frac{1}{e}(1+x)^{\frac{1}{x}} = e^{\frac{1}{x}\ln(1+x) - 1} = e^{\frac{1}{x} \sum_{n=1}^{\infty} (-1)^{n-1} \frac{x^n}{n} - 1}\\&= e^{-\frac{x}{2} + \frac{x^2}{3} - \frac{x^3}{4} + \cdots} \\
+&= 1 + \left( -\frac{x}{2} + \frac{x^2}{3} - \frac{x^3}{4} + \cdots \right) + \frac{1}{2} \left( -\frac{x}{2} + \frac{x^2}{3} - \cdots \right)^2\\&\quad + \frac{1}{6} \left( -\frac{x}{2} + \cdots \right)^3 \\
+&= 1 - \frac{1}{2}x + \frac{11}{24}x^2 - \frac{7}{16}x^3 + \cdots \quad (|x| < 1).
+\end{aligned}
+\]
+
+\BookHeading{三、求和问题}
+
+\BookHeading{a. 利用逐项求导与逐项求积分}
+
+\BookLead{要点} 利用逐项求导或逐项积分,将级数化为已知的展式求和。
+
+\BookNewExample{5.3.18} 设  $|x| < 1$ , 试求级数  $\sum_{n=0}^{\infty} \frac{(-1)^n x^{n+2}}{(n+1)(n+2)}$  之和. (安徽大学,中国科学技术大学)
+
+\[
+\begin{aligned}
+\text{解 I 原式} &= \sum_{n=0}^{\infty} \frac{(-1)^n x^{n+2}}{(n+1)(n+2)}\\&=\sum_{n=0}^{\infty} (-1)^n \left( \frac{1}{n+1} - \frac{1}{n+2} \right) x^{n+2} \\
+&= \sum_{n=0}^{\infty} \frac{(-1)^n x^{n+2}}{n+1} + \sum_{n=0}^{\infty} \frac{(-1)^{n+1} x^{n+2}}{n+2} \\
+&= x \sum_{k=1}^{\infty} \frac{(-1)^{k-1} x^k}{k} + \sum_{k=2}^{\infty} \frac{(-1)^{k-1} x^k}{k} \\
+&= x \ln(1+x) + \ln(1+x) - x \quad (|x| < 1).
+\end{aligned}
+\]

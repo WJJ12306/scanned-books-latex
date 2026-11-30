@@ -1,0 +1,66 @@
+\SourcePage{718}{700}
+\[
+\begin{aligned}
+&= \frac{1}{\pi} \int_0^\pi d\varphi \int_0^x t \sin(\varphi - t \sin \varphi) d(t \sin \varphi) \\
+&= \frac{1}{\pi} \int_0^\pi d\varphi \int_0^x t \sin(\varphi - t \sin \varphi) d(t \sin \varphi - \varphi) \\
+&= \frac{1}{\pi} \int_0^\pi d\varphi \int_0^x t d[\cos(\varphi - t \sin \varphi)] \quad (\text{分部积分}) \\
+&= \frac{1}{\pi} \int_0^\pi [t \cdot \cos(\varphi - t \sin \varphi)] \bigg|_0^x\,d\varphi - \frac{1}{\pi} \int_0^\pi d\varphi \int_0^x \cos(\varphi - t \sin \varphi) dt \\
+&= \frac{1}{\pi} \int_0^\pi x \cos(\varphi - x \sin \varphi) d\varphi - I_3 = x J_1(x) - I_3.
+\end{aligned}
+\]
+
+\BookLead{注} 作为基本功的训练,本题是优秀学生的一道难得的好题。
+
+\BookHeading{含参变量的反常积分}
+
+\BookExercise{7.1.5} 证明积分  $\int_0^{+\infty} x \sin(x^3 - \lambda x) dx$  是  $\lambda$  的连续函数。
+
+\BookLead{提示} 利用差角公式把被积函数展开成两项,然后用\BookLink{ex:7.1.19}{例 7.1.19} 中的方法(分部积分)。
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.6} 证明:  $\int_0^{+\infty} e^{-tu^2} \sin t du$  在  $t \in [0, +\infty)$  上一致收敛.(武汉大学)
+
+\BookLead{证} (用定义.) 要证:  $\forall \varepsilon > 0, \exists A_1 > 0,$  使得  $A > A_1$  时,有
+
+\[
+\left| \int_A^{+\infty} e^{-tu^2} \sin t du \right| < \varepsilon \quad (\forall t \in [0, +\infty)). \BookTag{exercise:7.1.6}{1}
+\]
+
+因 $t>0$ 时
+\[
+\left|\int_A^{+\infty}e^{-tu^2}\sin t\,du\right|
+\overset{v=\sqrt t\,u}{=}
+\left|\frac{\sin t}{\sqrt t}\right|\int_{A\sqrt t}^{+\infty}e^{-v^2}\,dv
+\le\sqrt t\int_0^{+\infty}e^{-v^2}\,dv
+=\sqrt t\,\frac{\sqrt\pi}{2},
+\]
+且 $t=0$ 时尾积分为零，可见当  $0 < t < t_0 \equiv \frac{4\varepsilon^2}{\pi}$  时,式\BookLink{eq:exercise:7.1.6:1}{(1)}自动成立.当  $t \in [t_0, +\infty)$  时,
+
+\[
+\left| \int_A^{+\infty} e^{-tu^2} \sin t du \right| = \left| \frac{\sin t}{\sqrt{t}} \right| \cdot \int_{A\sqrt t}^{+\infty}e^{-v^2}\,dv \leq \frac{1}{\sqrt{t_0}} \int_{A\sqrt{t_0}}^{+\infty}e^{-v^2}\,dv. \BookTag{exercise:7.1.6}{2}
+\]
+
+因  $\int_0^{+\infty}e^{-v^2}\,dv$  收敛,对  $\sqrt{t_0} \varepsilon, \exists A_0 > 0,$  当  $A > A_0$  时,有  $0 < \int_A^{+\infty}e^{-v^2}\,dv < \sqrt{t_0} \varepsilon$ . 于是,令  $A_1 = \frac{A_0}{\sqrt{t_0}},$  则  $A > A_1$ 
+
+时,  $\sqrt{t_0} A > A_0,$  从而式\BookLink{eq:exercise:7.1.6:2}{(2)}  $< \frac{1}{\sqrt{t_0}} \cdot \sqrt{t_0} \varepsilon = \varepsilon$  (  $\forall t \in [0, +\infty)$  ). 式\BookLink{eq:exercise:7.1.6:1}{(1)} 获证.
+
+\BookExercise{7.1.7} 证明:
+
+1) 积分  $\int_0^{+\infty} \alpha e^{-\alpha x} dx$  在  $(0 <) a \leq \alpha \leq b$  上一致收敛,在  $\alpha > 0$  上非一致收敛;
+
+2) 积分  $\int_0^1 \frac{\sin \alpha x}{\sqrt{|x-\alpha|}} dx$  在  $0 \leq \alpha \leq 1$  上一致收敛.
+
+\BookLead{提示} 1)
+\[
+\int_A^{+\infty}\alpha e^{-\alpha x}\,dx
+=\int_A^{+\infty}e^{-\alpha x}\,d(\alpha x)
+\overset{t=\alpha x}{=}\int_{\alpha A}^{+\infty}e^{-t}\,dt=e^{-\alpha A}.
+\]
+当 $A\to+\infty$ 时，此量在任意 $[a,b]$（$0<a\le b$）上一致趋于零；但对所有 $\alpha>0$，其上确界恒为 $1$，故非一致收敛。
+
+2)  $\int_0^1 \frac{\sin \alpha x}{\sqrt{|x-\alpha|}} dx = \int_0^\alpha \frac{\sin \alpha x}{\sqrt{\alpha-x}} dx + \int_\alpha^1 \frac{\sin \alpha x}{\sqrt{x-\alpha}} dx \overset{\text{记}}{=} I_1 + I_2.$ 
+
+ $I_1$  以  $x = \alpha$  为奇点,  $0 \leq \alpha \leq 1,$ 
+
+\[
+\left| \int_{\max\{0,\alpha-\eta\}}^\alpha \frac{\sin \alpha x}{\sqrt{\alpha-x}} dx \right| \leq \int_{\max\{0,\alpha-\eta\}}^\alpha \frac{dx}{\sqrt{\alpha-x}} \le 2\sqrt{\eta} \rightarrow 0 \quad (\text{当 } \eta \rightarrow 0 \text{ 时}),
+\]

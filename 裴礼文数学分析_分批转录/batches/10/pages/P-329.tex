@@ -1,0 +1,52 @@
+\SourcePage{329}{311}
+亦即
+\begin{equation*}
+\int_a^b(M-f(x))g(x)\,\mathrm{d}x=0.
+\BookTag{ex:4.3.42}{4}
+\end{equation*}
+因 $(M-f(x))g(x)\geq0$，对任意 $[x',x'']\subset[a,b]$，恒有
+\begin{equation*}
+\int_a^b(M-f(x))g(x)\,\mathrm{d}x
+\geq\int_{x'}^{x''}(M-f(x))g(x)\,\mathrm{d}x.
+\BookTag{ex:4.3.42}{5}
+\end{equation*}
+由于 $g(x)$ 可积，$g(x)$ 在 $[a,b]$ 上的 Darboux 下和有极限：
+\[
+\lim_{\lambda\to0}\sum_{i=1}^n m_i\Delta x_i=\int_a^b g(x)\,\mathrm{d}x\equiv G>0
+\quad\text{（$\lambda$ 是最大小区间的长度）}.
+\]
+因此，当分划足够细密时，有
+\begin{equation*}
+\sum_{i=1}^n m_i\Delta x_i\geq\frac G2.
+\BookTag{ex:4.3.42}{6}
+\end{equation*}
+从而至少有一个小区间（设为第 $k$ 个小区间 $[x_{k-1},x_k]$）使得对应的
+\begin{equation*}
+m_k\geq\frac{G}{2(b-a)}.
+\BookTag{ex:4.3.42}{7}
+\end{equation*}
+（一定存在。否则，对每个 $m_i<\frac{G}{2(b-a)}$，有 $\sum_{i=1}^n m_i\Delta x_i<\frac{G}{2(b-a)}\sum_{i=1}^n\Delta x_i=\frac G2$，与\BookLink{eq:ex:4.3.42:6}{式（6）}矛盾。）用小区间 $[x_{k-1},x_k]$ 取代\BookLink{eq:ex:4.3.42:5}{式（5）}里的 $[x',x'']$，则由\BookLink{eq:ex:4.3.42:4}{式（4）}和\BookLink{eq:ex:4.3.42:5}{（5）}，
+\[
+\begin{aligned}
+0=\int_a^b(M-f(x))g(x)\,\mathrm{d}x
+&\geq\int_{x_{k-1}}^{x_k}(M-f(x))g(x)\,\mathrm{d}x\\
+&\geq\int_{x_{k-1}}^{x_k}(M-f(x))m_k\,\mathrm{d}x\geq0.
+\end{aligned}
+\]
+此式说明 $\int_{x_{k-1}}^{x_k}[M-f(x)]m_k\,\mathrm{d}x=0$。因为 $f$ 连续且 $m_k>0$，故对任意 $x\in[x_{k-1},x_k]$，有 $f(x)\equiv M=\mu$。即任取该小区间的内点作 $\xi$，均使 $f(\xi)=\mu$，满足\BookLink{eq:ex:4.3.42:3}{式（3）}，\BookLink{eq:sec:4.3:mean1:C}{公式（C）}获证。
+
+iv）当 $m=\mu<M$ 时，类似 iii）可证。
+
+\BookLead{注 1} $f(x)$ 在 $[a,b]$ 上可积，则 $f(x)$ 有界，从而有上、下确界 $(M,m)$。若 $f(x)$ 还有介值性，那么虽然不能断言 $f(x)$ 有最大、最小值，但能断言 $f(x)$ 取尽 $m$ 和 $M$ 之间的一切中间值。因此，从\BookLink{eq:sec:4.3:mean1:A}{公式（A）}和\BookLink{eq:sec:4.3:mean1:C}{（C）}的证明看出，以介值性替代连续性，第一积分中值定理仍成立。具体地，若加权平均达到上或下确界，则上述证明给出一个小区间，其中 $g$ 有正下界，且 $\int(M-f)=0$ 或 $\int(f-m)=0$；在该小区间的内部再取任一非退化的闭子区间，非负函数在其上的积分仍为零。由\BookLink{ex:4.3.2}{例 4.3.2}，被积函数必在此闭子区间的某点为零。由导函数具有介值性，导函数若在 $[a,b]$ 上可积，就能在 $[a,b]$ 上应用第一积分中值定理（参看\BookLink{ex:4.3.20}{例 4.3.20}中对介值性的运用）。如果 $f(x)$ 没有介值性，通常只可写作
+\[
+\int_a^b f(t)\,\mathrm{d}t=\mu(b-a),\qquad
+\inf_{a\leq x\leq b}f(x)\leq\mu\leq\sup_{a\leq x\leq b}f(x).
+\]
+
+\BookLead{注 2} 跟\BookLink{eq:sec:4.3:mean1:A}{公式（A）}不同，强化后的\BookLink{eq:sec:4.3:mean1:B}{公式（B）}强调 $\xi$ 一定落在区间内部（是内点，不是端点）。这一改进有时成为问题的关键，十分重要，如\BookLink{exercise:4.3:mean1:2}{下例的练习 2}。
+
+\BookNewExample{4.3.43} 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上可微，且满足
+\begin{equation*}
+f(1)-2\int_0^{1/2}xf(x)\,\mathrm{d}x=0.
+\BookTag{ex:4.3.43}{1}
+\end{equation*}

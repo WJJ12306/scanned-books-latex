@@ -1,0 +1,58 @@
+\SourcePage{060}{42}将诸式相加，（注意到
+$\displaystyle\sum_{k=0}^n\left[f\left(\frac x{2^k}\right)-f\left(\frac x{2^{k+1}}\right)\right]=f(x)-f\left(\frac x{2^{n+1}}\right)$）得
+\[
+-\frac{\varepsilon}3\sum_{k=0}^n\frac1{2^k}|x|
+<f(x)-f\left(\frac x{2^{n+1}}\right)
+<\frac{\varepsilon}3\sum_{k=0}^n\frac1{2^k}|x|.
+\]
+令 $n\to\infty$，取极限得 $-\dfrac{2\varepsilon}3|x|\le f(x)\le\dfrac{2\varepsilon}3|x|$（因 $\displaystyle\sum_{k=0}^{\infty}\frac1{2^k}=2$），故 $\left|\dfrac{f(x)}x\right|\le\dfrac{2\varepsilon}3<\varepsilon$。
+
+表明：$\displaystyle\lim_{x\to0}\frac{f(x)}x=0$。
+
+\BookLead{注} 此法应用较广，如：\BookLink{ex:2.1.11}{例 2.1.11}，\BookLink{ex:2.4.1}{例 2.4.1}，
+\BookLink{ex:2.4.2}{例 2.4.2}，\BookLink{ex:3.1.7}{例 3.1.7}。
+
+\BookLink{ex:1.7.4}{例 1.7.4} 对本题有更简洁的证法。
+
+无穷大阶次比较链（宜熟记）：
+\[
+\fbox{$\displaystyle
+\ln\ln n\ll\ln n\overset{0<\alpha<1}{\ll}n^\alpha
+\overset{k\in\mathbb N}{\le}n^k\overset{a>1}{\ll}a^n\ll n!\ll n^n
+\quad(n\to\infty).$}
+\]
+
+\BookExample*{1.3.24} 设当 $n\to\infty$ 时 $A_n,B_n$ 为无穷大量，若用 $A_n\ll B_n$ 表示无穷大量 $B_n$ 的阶高于 $A_n$ 的阶，即 $\displaystyle\lim_{n\to\infty}\frac{A_n}{B_n}=0$。试证：当 $n\to\infty$ 时，无穷大量有如上面框中所示的关系。
+
+\BookLead{证} 1\ensuremath{^\circ} $\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}=0$ 明显，因
+$\displaystyle0<\frac{n!}{n^n}\le\frac1n\longrightarrow0$（当 $n\to\infty$ 时）。
+
+2\ensuremath{^\circ} 证明 $\displaystyle\lim_{n\to\infty}\frac{a^n}{n!}=0$。
+记 $n_0=[a]$（不超过 $a$ 的最大整数），则当 $n>n_0$ 时，
+$0<\frac a{n_0+1},\dots,\frac a{n-1}<1$，
+\[
+0<\frac{a^n}{n!}=\frac a1\cdot\frac a2\cdot\frac a3\cdot\ldots\cdot\frac a{n_0}
+ \cdot\frac a{n_0+1}\cdot\ldots\cdot\frac a{n-1}\cdot\frac an
+ \le a^{n_0}\cdot\frac an\longrightarrow0\quad(n\to\infty).
+\]
+
+3\ensuremath{^\circ} $\displaystyle\lim_{n\to\infty}\frac{n^k}{a^n}
+=\lim_{x\to+\infty}\frac{x^k}{a^x}\overset{\text{L'Hospital 法则}}{=}
+\lim_{x\to+\infty}\frac{kx^{k-1}}{a^x\ln a}=\cdots$。
+
+应用 $k$ 次 L'Hospital 法则，上式 $=\displaystyle\lim_{x\to+\infty}\frac{k!}{a^x(\ln a)^k}=0$。
+
+4\ensuremath{^\circ} $\displaystyle\lim_{n\to\infty}\frac{n^\alpha}{n^k}=\lim_{n\to\infty}\frac1{n^{k-\alpha}}=0$。
+
+5\ensuremath{^\circ} $\displaystyle\lim_{n\to\infty}\frac{\ln n}{n^\alpha}=\lim_{x\to+\infty}\frac{\ln x}{x^\alpha}$。
+令 $\ln x=y$，$x=e^y$，于是
+\[
+\text{上式}=\lim_{y\to+\infty}\frac y{e^{\alpha y}}
+\overset{\text{L'Hospital 法则}}{=}\lim_{y\to+\infty}\frac1{\alpha e^{\alpha y}}=0.
+\]
+
+6\ensuremath{^\circ} $\displaystyle\lim_{n\to\infty}\frac{\ln\ln n}{\ln n}
+=\lim_{x\to+\infty}\frac{\ln\ln x}{\ln x}$。令 $\ln x=y$，则
+上式 $=\displaystyle\lim_{y\to+\infty}\frac{\ln y}{y}=0$。
+
+极限问题是数学分析的基本问题之一。它贯穿着整个数学分析。为了不打乱本书的体系，本章只对极限的基本问题进行讨论，以后各章再分别讨论在微分学、积分%

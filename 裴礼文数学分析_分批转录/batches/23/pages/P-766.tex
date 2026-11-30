@@ -1,0 +1,42 @@
+\SourcePage{766}{748}
+\[
+\begin{aligned}
+F_z &= \iiint_V km\mu \frac{z}{(x^2 + y^2 + z^2)^{\frac{3}{2}}} dV \\ &\overset{\text{引用柱面坐标}}{=} km\mu \int_0^{2\pi} d\theta \int_2^3 r dr \int_0^4 \frac{z}{(r^2 + z^2)^{\frac{3}{2}}} dz =4(\sqrt5-2)\pi km\mu.
+\end{aligned}
+\]
+
+因该物体前、后对称,左、右对称,对称点上的元素对原点处质点的引力大小相等,在  $x$  轴的投影符号相反,相互抵消,故合力的  $x$  分量为零.  $y$  分量亦如此. 即  $F_x=F_y=0$ . 故合力的大小为
+
+\[
+F = F_z = 4(\sqrt{5} - 2) \pi km\mu \quad (\text{方向朝上}).
+\]
+
+\BookHeading{综合性问题}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.2.25}\ensuremath{\ast\ast}\,\textbf{例 7.2.25}\quad 设  $\sum_{i,j=1}^3 a_{ij}x_i x_j$  表示变量  $(x_1, x_2, x_3)$  的二次型,其系数矩阵  $A = (a_{ij})$  为对称正定的,证明椭球面  $S: \sum_{i,j=1}^3 a_{ij}x_i x_j = 1$  所包围的体积等于  $\frac{4\pi}{3} (\det A)^{-\frac{1}{2}}$ ,  $\det A$  表示  $A$  的行列式. (吉林大学)
+
+\BookLead{证 I} 因二次型  $\sum_{i,j=1}^3 a_{ij}x_i x_j$  的矩阵  $A$  是实对称正定矩阵,必有正的特征值  $\lambda_i > 0$  ( $\det A = \lambda_1 \lambda_2 \lambda_3 > 0$ ) 及一组相应的规范正交特征向量  $X_i$  ( $i = 1, 2, 3$ ), 这时  $Q = (X_1, X_2, X_3)$  是正交矩阵,在变换  $\begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = Q \begin{pmatrix} \xi_1 \\ \xi_2 \\ \xi_3 \end{pmatrix}$  之下,上述二次型被转化为标准形  $\sum_{i=1}^3 \lambda_i \xi_i^2$ , 且  $|\det Q| = 1$ ,
+
+即该变换下微元体积不发生伸缩变化,Jacobi 行列式
+
+\[
+|J| = \left| \frac{\partial(x_1, x_2, x_3)}{\partial(\xi_1, \xi_2, \xi_3)} \right| = |\det Q| = 1.
+\]
+
+\[
+V = \iiint_{\sum_{i,j=1}^3 a_{ij}x_i x_j \leq 1} dx_1 dx_2 dx_3 = \iiint_{\sum_{i=1}^3 \lambda_i \xi_i^2 \leq 1} |\det Q| d\xi_1 d\xi_2 d\xi_3 = \iiint_{\sum_{i=1}^3 \lambda_i \xi_i^2 \leq 1} d\xi_1 d\xi_2 d\xi_3.
+\]
+
+再令  $\xi_i = \frac{\eta_i}{\sqrt{\lambda_i}}$ , 则  $\frac{\partial(\xi_1, \xi_2, \xi_3)}{\partial(\eta_1, \eta_2, \eta_3)} = \frac{1}{\sqrt{\lambda_1 \lambda_2 \lambda_3}}$ ,  $\sum_{i=1}^3 \lambda_i \xi_i^2 = \sum_{i=1}^3 \eta_i^2 \leq 1$ . 因此
+
+\[
+V = \iiint_{\sum_{i=1}^3 \eta_i^2 \leq 1} \frac{1}{\sqrt{\lambda_1 \lambda_2 \lambda_3}} d\eta_1 d\eta_2 d\eta_3 = \frac{1}{\sqrt{\det A}} \iiint_{\sum_{i=1}^3 \eta_i^2 \leq 1} d\eta_1 d\eta_2 d\eta_3 = \frac{4}{3} \pi (\det A)^{-\frac{1}{2}}.
+\]
+
+\BookLead{证 II} 或简而言之. 由  $A$  正定知,存在可逆矩阵  $P$ , 使得
+
+\[
+P^T A P = E \equiv \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\]
+
+这时在变换  $x = P\eta$  之下,二次型表示曲面  $S$ :

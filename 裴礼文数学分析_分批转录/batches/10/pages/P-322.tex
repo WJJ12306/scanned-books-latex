@@ -1,0 +1,67 @@
+\SourcePage{322}{304}
+所以 $\varphi(x_0)\leq\frac{\int_a^b p(x)\varphi(f(x))\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}$。等号成立当且仅当在 $p(x)>0$ 的每一点有 $f(x)=x_0$。证毕。
+
+\BookHeading{各种技巧的灵活应用}
+
+单调性的妙用
+
+\BookExample*{4.3.31} 设函数 $f(x)\geq0$，在 $[0,1]$ 上连续且严格递减，$0<\alpha<\beta<1$，试证：
+\[
+\int_0^\alpha f(x)\,\mathrm{d}x
+\geq\frac{\alpha}{\beta-\alpha}\int_\alpha^\beta f(x)\,\mathrm{d}x
+>\frac{\alpha}{\beta}\int_\alpha^\beta f(x)\,\mathrm{d}x.
+\]
+
+\BookLead{证} 在 $[0,\alpha]$ 上 $f(x)\geq f(\alpha)$，故
+\[
+\begin{aligned}
+\frac1\alpha\int_0^\alpha f(x)\,\mathrm{d}x
+&\geq\frac1\alpha\int_0^\alpha f(\alpha)\,\mathrm{d}x
+=f(\alpha)\geq\frac1{\beta-\alpha}\int_\alpha^\beta f(x)\,\mathrm{d}x\\
+&>\frac1\beta\int_\alpha^\beta f(x)\,\mathrm{d}x,
+\end{aligned}
+\]
+末一严格不等式由 $f(x)>f(1)\geq0$（$\alpha\leq x\leq\beta$）得到。待证不等式得证。
+
+利用对称性
+
+\BookExample*{4.3.32} 设 $f(x)$ 为 $[a,b]$ 上的连续递增函数，则成立不等式：
+\begin{equation*}
+\int_a^b xf(x)\,\mathrm{d}x\geq\frac{a+b}{2}\int_a^b f(x)\,\mathrm{d}x.
+\BookTag{ex:4.3.32}{1}
+\end{equation*}
+（上海交通大学）
+
+\BookLead{证} \BookLink{eq:ex:4.3.32:1}{（1）式}等价于
+\begin{equation*}
+\int_a^b(x-c)f(x)\,\mathrm{d}x\geq0,
+\BookTag{ex:4.3.32}{2}
+\end{equation*}
+其中 $c=\frac{a+b}2$ 为 $[a,b]$ 的中点，注意 $g(x)=x-c$ 关于 $x=c$ 有点对称性，记 $h=\frac{b-a}2$，令 $x-c=t$，则
+\begin{equation*}
+\int_a^b(x-c)f(x)\,\mathrm{d}x=\int_{-h}^h tf(c+t)\,\mathrm{d}t
+=\left(\int_0^h+\int_{-h}^0\right)tf(c+t)\,\mathrm{d}t,
+\BookTag{ex:4.3.32}{3}
+\end{equation*}
+其中
+\[
+\begin{aligned}
+\int_{-h}^0 tf(c+t)\,\mathrm{d}t
+&\overset{\text{令 }\tau=-t}{=}
+\int_h^0(-\tau)f(c-\tau)\,\mathrm{d}(-\tau)
+=-\int_0^h\tau f(c-\tau)\,\mathrm{d}\tau\\
+&\overset{\text{将 }\tau\text{ 仍记作 }t}{=}-\int_0^h t f(c-t)\,\mathrm{d}t.
+\end{aligned}
+\]
+于是
+\[
+\left(\int_0^h+\int_{-h}^0\right)tf(c+t)\,\mathrm{d}t
+=\int_0^h t[f(c+t)-f(c-t)]\,\mathrm{d}t\geq0.
+\]
+（因 $f$ 递增，两对称点上 $f(c+t)-f(c-t)\geq0$。）
+
+求导变成微分方程
+
+\BookExample*{4.3.33} 设 $f(x)$ 在 $[0,+\infty)$ 上可微，且满足 $\int_0^x f(t)\,\mathrm{d}t=\frac x3\int_0^x f(t)\,\mathrm{d}t$，$x>0$，求 $f(x)$。（北京大学）
+
+\BookLead{解} 原式表明当 $x>0$、$x\ne3$ 时，$\int_0^x f(t)\,\mathrm{d}t=0$。因 $\int_0^x f(t)\,\mathrm{d}t$ 关于 $x$ 连续，故在

@@ -1,0 +1,39 @@
+\SourcePage{522}{504}
+\[
+f(x) = \begin{cases} e^{-x^{-2}} \sin \frac{\pi}{x}, & x \neq 0, \\ 0, & x = 0. \end{cases}
+\]
+\BookExample*{5.3.36} 设  $f(x) = \sum_{n=1}^{\infty} \frac{x^n}{n^2} (0 \leq x \leq 1)$ . 求证:当  $0 < x < 1$  时,有
+
+\[
+f(x) + f(1-x) + \ln x \ln(1-x) = \frac{\pi^2}{6}. \BookTag{5.3.36}{1}
+\]
+
+(北京航空航天大学)
+
+\BookLead{证} $f(x) = \sum_{n=1}^{\infty} \frac{x^n}{n^2}$  的收敛半径  $R = \lim_{n \rightarrow \infty} \sqrt[n]{n^2} = 1$ .  $x = 1$  时,  $f(1) = \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$ . 级数在  $(0, 1)$  内可逐项微分,  $f(x)$  有连续导数. 因此,
+
+\[
+\begin{aligned} & [f(x) + f(1-x) + \ln x \ln(1-x)]' \\ &= f'(x) - f'(1-x) + \frac{\ln(1-x)}{x} + \frac{\ln x}{x-1} \\ &= \sum_{n=1}^{\infty} \frac{x^{n-1}}{n} - \sum_{n=1}^{\infty} \frac{(1-x)^{n-1}}{n} - \sum_{n=1}^{\infty} \frac{x^{n-1}}{n} + \sum_{n=1}^{\infty} \frac{(-1)^{n-1} (x-1)^{n-1}}{n} = 0. \end{aligned}
+\]
+
+于是  $f(x) + f(1-x) + \ln x \ln(1-x) \equiv C, x \in (0, 1)$ .
+
+令  $x \rightarrow 0^+$ , 取极限知  $C = f(1) = \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$ , 等式得证.
+\BookExample*{5.3.37} 证明 Tauber 定理:设在  $-1 < x < 1$  上,有  $f(x) = \sum_{n=0}^{\infty} a_n x^n$ ,  $\lim_{n\to\infty}na_n=0$ . 若  $\lim_{x \rightarrow 1-0} f(x) = S$ , 则  $\sum_{n=0}^{\infty} a_n$  收敛且其和为  $S$ . (吉林大学)
+
+\BookLead{分析} 用加一项、减一项的办法,得
+
+\[
+\begin{aligned} \left| \sum_{k=0}^n a_k - S \right| &= \left|\sum_{k=0}^n a_k-\sum_{k=0}^n a_kx^k
+-\sum_{k=n+1}^{\infty}a_kx^k+f(x)-S\right| \\ &\leq \left| \sum_{k=0}^n a_k (1-x^k) \right| + \left| \sum_{k=n+1}^{\infty} a_k x^k \right| + \left| \sum_{k=0}^{\infty} a_k x^k - S \right|. \end{aligned}\BookTag{5.3.37}{1}
+\]
+
+因此问题在于证明: $n$  充分大, $x$  充分接近 1 时右端三项都能任意小.
+
+\BookLead{证} 由  $\lim_{n \rightarrow \infty} n a_n = 0$ , 知  $\lim_{n\to\infty}n|a_n|=0$ , 从而  $\lim_{n \rightarrow \infty} \frac{\sum_{k=0}^n k|a_k|}{n} = 0$ . 又因  $\lim_{x \rightarrow 1-0} f(x) = S$ , 所以  $\left| f\left(1 - \frac{1}{n}\right) - S \right| \rightarrow 0$  (当  $n \rightarrow \infty$  时). 故  $\forall \varepsilon > 0$ ,  $\exists N > 0$ , 使得  $n > N$  时,有
+
+\[
+0 \leq \frac{\sum_{k=0}^n k|a_k|}{n} < \frac{\varepsilon}{3}, \quad n|a_n| < \frac{\varepsilon}{3}, \quad \left| f\left(1 - \frac{1}{n}\right) - S \right| < \frac{\varepsilon}{3}.
+\]
+
+利用式\BookLink{eq:5.3.37:1}{（1）}，得

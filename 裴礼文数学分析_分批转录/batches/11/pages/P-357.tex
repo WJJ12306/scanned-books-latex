@@ -1,0 +1,66 @@
+\SourcePage{357}{339}
+
+利用这两个引理，立即可得平均值不等式的推广形式。
+
+\phantomsection\label{thm:4.4:4}\BookLead{定理 4} 设 $a_1,a_2,\dots,a_n$ 不全相等，则有 $G(a,q)<M_1(a,q)$，即
+\[
+a_1^{q_1}a_2^{q_2}\cdots a_n^{q_n}<q_1a_1+\cdots+q_na_n\quad(q_i>0,\ \sum q_i=1),
+\]
+亦即
+\[
+(a_1^{p_1}a_2^{p_2}\cdots a_n^{p_n})^{1/(p_1+\cdots+p_n)}
+<\frac{p_1a_1+p_2a_2+\cdots+p_na_n}{p_1+p_2+\cdots+p_n},
+\]
+只有 $a_1,a_2,\dots,a_n$ 全相等时“$<$”才成为“$=$”。
+
+\BookLead{证} 由\BookLink{lem:4.4:1}{引理 1} 知
+\[
+M_1(a,q)>M_{1/2}(a,q)>M_{1/2^2}(a,q)>\cdots>M_{1/2^k}(a,q)
+\ge\lim_{r\to0^+}M_r(a,q)\quad(k\ge1).
+\]
+又由\BookLink{lem:4.4:2}{引理 2} 知 $\lim_{r\to0^+}M_r(a,q)=G(a,q)$，故 $G(a,q)<M_1(a,q)$。
+
+显然，若 $q_1=q_2=\cdots=q_n=\frac1n$，则回到\BookLink{thm:4.4:3}{定理 3}。可见\BookLink{thm:4.4:4}{定理 4} 是\BookLink{thm:4.4:3}{定理 3} 的推广。
+
+\BookHeading{※ c. 平均值不等式的积分形式}
+
+\BookLead{定义 3} 设函数 $f(x)$ 及 $p(x)>0$ 在 $[a,b]$（$a<b$）上有定义，且下面所出现的积分有意义。记
+\[
+A(f)=\frac{\int_a^b p(x)f(x)\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x},\qquad
+M_r(f)=\left(\frac{\int_a^b p(x)f^r(x)\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}\right)^{1/r}
+\quad(r>0,\ f(x)\ge0).
+\]
+若 $f(x)>0$，记
+\[
+G(f)=\exp\left(\frac{\int_a^b p(x)\ln f(x)\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}\right).
+\]
+它们分别为 $f(x)$ 的\textbf{加权算术平均}、\textbf{加权（$r$ 次幂）算术平均}和\textbf{加权几何平均}，其中 $p(x)>0$ 称为\textbf{权函数}。
+
+若用 $q(x)=\frac{p(x)}{\int_a^b p(x)\,\mathrm{d}x}$ 取代 $p(x)$，则 $\int_a^b q(x)\,\mathrm{d}x=1$，$q(x)$ 称为 $p(x)$ 的\textbf{标准化}。
+
+\BookLead{注} 由上述定义，明显可看出：
+
+1）$\ln G(f)=A(\ln f)$（当 $f(x)>0$ 时）。
+
+2）若 $\alpha,\beta$ 为常数，则 $A(\alpha f\pm\beta g)=\alpha A(f)\pm\beta A(g)$。
+
+3）$M_r(f)=[A(f^r)]^{1/r}$，$A(f)=M_1(f)$。
+
+4）$G(f)$ 是加权几何平均 $G(a,p)$：
+\[
+\left(\prod_{i=1}^n a_i^{p_i}\right)^{1/(p_1+\cdots+p_n)}
+=\exp\left[\ln\left(\prod_{i=1}^n a_i^{p_i}\right)^{1/\sum p_i}\right]
+=\exp\left(\frac{\sum p_i\ln a_i}{\sum p_i}\right)
+\]
+的积分形式。
+
+5）若 $p(x)\equiv1$，则
+\[
+\begin{aligned}
+A(f)&=\frac1{b-a}\int_a^b f(x)\,\mathrm{d}x,\qquad
+M_r(f)=\left(\frac1{b-a}\int_a^b f^r(x)\,\mathrm{d}x\right)^{1/r},\\
+G(f)&=\exp\left(\frac1{b-a}\int_a^b\ln f(x)\,\mathrm{d}x\right).
+\end{aligned}
+\]
+
+\phantomsection\label{thm:4.4:5}\BookLead{定理 5} （平均值不等式的积分形式）设 $r>0$，$f(x)>0$，所涉及的积分有意义，则 $G(f)\le A(f)$，$G(f)\le M_r(f)$，即

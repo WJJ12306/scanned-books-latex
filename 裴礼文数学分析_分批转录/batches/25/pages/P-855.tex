@@ -1,0 +1,44 @@
+\SourcePage{855}{837}
+\BookHeading{参考答案}
+
+1) 假设  $\Omega$  是以  $z$  轴作中轴的有界旋转体被平面  $z=0$  切下的上半部分,  $\Omega$  的体积为  $V$ , 边界光滑或分片光滑(记为  $S, S^+$  表示外侧), 试证:
+
+\[
+V = \BookSurfaceOint_{S^+} x^2 y z^2 \, dy dz - x y^2 z^2 \, dz dx + z(1 + x y z) \, dx dy.
+\]
+
+2) 设  $f(x, y, z)$  为  $n$  ( $n \geq 1$ ) 次齐次函数:  $\forall t \in \mathbf{R}$ , 有
+
+\[
+f(tx, ty, tz) = t^n f(x, y, z) \quad (\forall (x, y, z) \in \mathbf{R}^3). \BookTag{exercise:7.4.15}{1}
+\]
+
+试证: 若  $f$  有连续二阶偏导数, 对任意球面  $S$  有
+
+\[
+\iint_S f(x, y, z) \, dS = 0, \BookTag{exercise:7.4.15}{2}
+\]
+
+则 
+\[
+\Delta f = 0 \quad \left( \text{即} \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} + \frac{\partial^2 f}{\partial z^2} = 0, \forall (x, y, z) \in \mathbf{R}^3 \right). \BookTag{exercise:7.4.15}{3}
+\]
+
+\BookLead{证} 1) 应用 Gauss 公式,
+
+\[
+\BookSurfaceOint_{S^+} x^2 y z^2 \, dy dz - x y^2 z^2 \, dz dx + z(1 + x y z) \, dx dy = \iiint_\Omega (1 + 2xyz) \, dV = \iiint_\Omega dV + 2 \iiint_\Omega xyz \, dV = V.
+\]
+
+(由对称性知  $\iiint_\Omega xyz \, dV = 0$ .) (作为练习, 读者将原题的被积函数也一般化.)
+
+2) 任取 $M_0(x_0,y_0,z_0)$，记 $S_R$ 为以 $M_0$ 为中心、半径为 $R>0$ 的球面。由\BookLink{eq:exercise:7.4.15:2}{式(2)}与 $f$ 的连续性，
+\[
+|f(M_0)|=\left|\frac{1}{4\pi R^2}\iint_{S_R}\bigl(f(M_0)-f(M)\bigr)\,dS\right|
+\leq \max_{M\in S_R}|f(M_0)-f(M)|\longrightarrow0\quad(R\to0).
+\]
+因此 $f\equiv0$，从而\BookLink{eq:exercise:7.4.15:3}{式(3)}成立。证毕。
+
+\BookLead{注} 以上题目进一步凸现了 Gauss 公式的意义和作用.
+
+\BookExercise[\ensuremath{\ast}\,]{7.4.16} 设  $V$  为光滑曲面  $S$  所围的有界区域.  $u, v$  在  $V + S$  上有直到二阶连续偏导数. 记  $\Delta u \equiv \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}$ ,  $n$  表示  $S$  外法线方向, 试证:

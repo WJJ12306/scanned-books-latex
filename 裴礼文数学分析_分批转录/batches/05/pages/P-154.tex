@@ -1,0 +1,56 @@
+\SourcePage{154}{136}
+$3a\searrow\frac32 a$；在 $(0,+\infty)$ 上 $y'_x<0$，$y(x)\searrow$，连续，端点有有限极限。故一致连续。以上默认了 $a>0$。$a<0$ 可类似讨论。
+
+\BookExercise{2.2.20} 设 $f(x)$ 在 $[c,+\infty)$ 上连续，且当 $x\to+\infty$ 时，$f(x)$ 有渐近线 $y=ax+b$，试证 $f(x)$ 在 $[c,+\infty)$ 上一致连续。
+
+\BookLead{提示} 利用 \BookLink{ex:2.2.8}{例 2.2.8} 的方法或直接利用结果。
+
+\BookExercise{2.2.21} 设函数 $f(x)$ 在 $[a,+\infty)$ 上连续，且 $\lim_{x\to+\infty}[f(x)-cx-d]=0$（$c,d$ 为常数），求证 $f(x)$ 在 $[a,+\infty)$ 上一致连续。（北京师范大学）
+
+\BookExercise[{\BookPrintMark{☆}\,}]{2.2.22} 证明：
+\[
+f(x)=\begin{cases}
+|x|\left(2+\sin\frac1x\right),&\text{当 }x\ne0\text{ 时，}\\
+0,&\text{当 }x=0\text{ 时}
+\end{cases}
+\]
+在 $\mathbf R$ 上一致连续。
+
+\BookLead{提示} $f(x)$ 在 $\mathbf R$ 上连续，且 $\lim_{x\to+\infty}[f(x)-2x-1]=0$，$\lim_{x\to-\infty}[f(x)+2x+1]=0$，即 $x\to+\infty$ 时有渐近线 $y=2x+1$，$x\to-\infty$ 时有渐近线 $y=-2x-1$。故由 \BookLink{ex:2.2.8}{例 2.2.8} 与 \BookLink{exercise:2.2.3}{练习 2.2.3} 的拼接估计，$f(x)$ 在 $\mathbf R$ 上一致连续。
+
+\BookExercise[*\enspace]{2.2.23} 设函数 $f(x)$ 在 $[a,b]$ 上连续，求证：存在一函数 $\psi$ 在 $[0,+\infty)$ 上具有下述性质：
+
+1）$\psi$ 在 $[0,+\infty)$ 内单调不减，且当 $t\geq b-a$ 时，$\psi(t)=$ 常数；
+
+2）对任意 $x',x''\in[a,b]$，有 $|f(x')-f(x'')|\leq\psi(|x'-x''|)$；
+
+3）$\lim_{t\to0^+}\psi(t)=0$。（北京师范大学）
+
+\BookLead{提示} 令 $\psi(t)=\sup_{\substack{x',x''\in[a,b]\\|x'-x''|\leq t}}|f(x')-f(x'')|$，则 1）、2）、3）明显（参见 \BookLink{ex:2.2.11}{例 2.2.11}）。
+
+\BookExercise[\textsuperscript{new}\,*\enspace]{2.2.24} 设 $f\colon[0,+\infty)\to[0,+\infty)$ 是一致连续函数，$\alpha\in(0,1]$，求证：$g(x)=f^\alpha(x)$ 也在 $[0,+\infty)$ 上一致连续。（中国科学技术大学）
+
+\BookLead{提示} 设 $0<t\leq1$，$0<\alpha\leq1$，则 $t^\alpha$ 随 $\alpha$ 增大而减小，即 $1\geq t^\alpha\geq t>0$，从而
+\[
+1-t^\alpha\leq1-t\leq(1-t)^\alpha.
+\]
+在 $1-t^\alpha\leq(1-t)^\alpha$ 中，令 $t=\frac vu$（$u\geq v>0$），可得
+\begin{equation*}
+|u^\alpha-v^\alpha|\leq|u-v|^\alpha,\quad \alpha\in(0,1],\quad\forall u,v\geq0.
+\BookTag{exercise:2.2.24}{1}
+\end{equation*}
+其中 $v>u$ 时交换两数，任一数为零时直接成立。
+
+\BookLead{再提示} 因 $f(x)$ 一致连续，$\forall\varepsilon>0$，$\exists\delta>0$，$\forall x_1,x_2\geq0$，当 $|x_1-x_2|<\delta$ 时，有
+\[
+|f(x_1)-f(x_2)|<\varepsilon^{1/\alpha}.
+\]
+利用 \BookLink{eq:exercise:2.2.24:1}{不等式（1）}，有
+\[
+|[f(x_1)]^\alpha-[f(x_2)]^\alpha|\leq|f(x_1)-f(x_2)|^\alpha<\varepsilon.
+\]
+故 $g(x)=f^\alpha(x)$ 也在 $[0,+\infty)$ 上一致连续。证毕。
+
+\BookExercise[\textsuperscript{new}\,]{2.2.25} 试证：函数 $f(x)=\dfrac{|\sin x|}{x}$ 在 $(0,1)$ 和 $(-1,0)$ 内分别是一致连续的，但在 $(0,1)\cup(-1,0)$ 内不一致连续。（浙江大学）
+
+\BookLead{提示} $1^\circ$ 因 $\lim_{x\to0^+}\frac{|\sin x|}{x}=1$，$\lim_{x\to1^-}\frac{|\sin x|}{x}=\sin1$，补充 $f(0)=1$，$f(1)=\sin1$，则 $f(x)$ 在 $[0,1]$ 上连续。再利用 Cantor 定理，$f(x)=\dfrac{|\sin x|}{x}$ 在 $[0,1]$ 上（从而也在 $(0,1)$ 内）一致连续。类似地，$f(x)$ 在 $(-1,0)$ 内也一致连续。

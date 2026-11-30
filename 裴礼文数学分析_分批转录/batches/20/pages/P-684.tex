@@ -1,0 +1,45 @@
+\SourcePage{684}{666}
+\[
+\begin{aligned}
+\left|\int_{A'}^{A''}\frac{\sin t}{t^{2-\alpha}}\,dt\right|
+&\geq\frac{\sqrt{2}}2\int_{A'}^{A''}\frac{dt}{t^{2-\alpha}}
+\geq\left.\frac{\sqrt{2}\pi}{4}\frac{1}{t^{2-\alpha}}\right|_{t=A''}\\
+&=\frac{\sqrt{2}\pi}{4\left(2n\pi+\frac{3\pi}{4}\right)^{2-\alpha}}
+\to\frac{\sqrt{2}}4\pi>0\quad(\text{当 }\alpha\to 2^-\text{ 时}).
+\end{aligned}
+\]
+
+故原积分在  $0 < \alpha < 2$  上非一致收敛(虽然用 Dirichlet 判别法容易证明它收敛).
+
+\BookHeading{c. 用 $M$ 判别法判断}
+
+\BookLead{要点}\label{point:7.1:improper-M} 使用  $M$  判别法, 关键在于将被积函数的绝对值  $|f(x, y)|$  放大, 以找出函数  $M(x)$ (优函数), 使得  $|f(x, y)| \leq M(x)$  ( $\forall x \geq a, \forall y \in I$ ), 且  $\int_a^{+\infty} M(x) dx$  收敛, 则  $\int_a^{+\infty} f(x, y) dx$  在  $I$  上绝对一致收敛.
+
+无界函数的反常积分也有类似结论.
+
+\BookExample{7.1.18} 判断  $\int_0^1 (1 + x + x^2 + \cdots + x^n) \left( \ln \frac{1}{x} \right)^{\frac{1}{2}} dx$  ( $n = 1, 2, \cdots$ ) 是否一致收敛.
+
+\BookLead{解}  $x = 0$  为奇点,  $\left| (1 + x + x^2 + \cdots + x^n) \left( \ln \frac{1}{x} \right)^{\frac{1}{2}} \right| \leq \frac{1}{1-x} \left( \ln \frac{1}{x} \right)^{\frac{1}{2}}$ . 而
+
+\[
+\lim_{x \rightarrow 0} x^{\frac{1}{2}} \cdot \frac{1}{1-x} \left( \ln \frac{1}{x} \right)^{\frac{1}{2}} = \lim_{x \rightarrow 0} \frac{1}{1-x} \cdot \frac{\left( \ln \frac{1}{x} \right)^{\frac{1}{2}}}{\left( \frac{1}{x} \right)^{\frac{1}{2}}} = 1 \cdot 0 = 0.
+\]
+
+又 $\ln(1/x)\sim 1-x$（$x\to 1^-$），故优函数在 $1$ 附近与 $(1-x)^{-1/2}$ 等价。故积分 $\int_0^1 \frac{1}{1-x} \left( \ln \frac{1}{x} \right)^{\frac{1}{2}} dx$  收敛. 从而原积分对  $n = 1, 2, \cdots$  一致收敛.
+
+\BookExample{7.1.19} 判断  $\int_0^{+\infty} x \sin x^4 \cos \alpha x dx$  对  $\alpha \in [a, b]$  (有限区间) 是否一致收敛.
+
+\BookLead{解} 利用分部积分法,
+
+\[
+\begin{aligned}
+ &\int_A^{+\infty} x \sin x^4 \cos \alpha x dx \\
+ &= - \frac{\cos \alpha x \cos x^4}{4x^2} \Big|_A^{+\infty} - \int_A^{+\infty} \frac{\alpha \sin \alpha x \cos x^4}{4x^2} dx - \int_A^{+\infty} \frac{\cos \alpha x \cos x^4}{2x^3} dx.
+ \end{aligned}
+\]
+
+利用  $M$  判别法, 知等式右端新出现的两积分关于  $\alpha \in [a, b]$  一致收敛, 故等式右端三项 $\rightrightarrows 0$ (当  $A \rightarrow +\infty$  时), 因此原积分在  $[a, b]$  上一致收敛.
+
+下面看一个有无穷多个奇点的例子.
+
+\BookExample{7.1.20} 证明:  $I(\alpha) = \int_0^{+\infty} \frac{e^{-x}}{|\sin x|^\alpha} dx$  对  $\alpha \in [0, b]$  (其中  $0 < b < 1$ ) 一致收敛.

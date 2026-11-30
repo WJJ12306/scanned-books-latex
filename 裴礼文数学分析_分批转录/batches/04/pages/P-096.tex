@@ -1,0 +1,51 @@
+\SourcePage{096}{78}
+已知条件 $\Rightarrow\{a_n\}$ 单减有界（$a_n\searrow,\,0<a_n<1$）$\Rightarrow\lim_{n\to\infty}a_n=a$ 存在 $\Rightarrow a=a(1-a)\Rightarrow a=0\Rightarrow\lim_{n\to\infty}na_n=\lim_{n\to\infty}\dfrac{n}{1/a_n}$ 是 $\dfrac{\infty}{\infty}$ 型（用 Stolz 公式）$\Rightarrow\lim_{n\to\infty}na_n=1$。
+
+\BookLead{再提示}
+\[
+\begin{aligned}
+\lim_{n\to\infty}na_n
+&=\lim_{n\to\infty}\frac{n}{1/a_n}
+ \overset{\text{Stolz 公式}}{=}\lim_{n\to\infty}
+ \frac{n-(n-1)}{1/a_n-1/a_{n-1}}
+ =\lim_{n\to\infty}\frac{a_na_{n-1}}{a_{n-1}-a_n}\\
+&\overset{a_{n-1}-a_n=a_{n-1}^2}{=}\lim_{n\to\infty}\frac{a_n}{a_{n-1}}
+ =\lim_{n\to\infty}(1-a_{n-1})=1.
+\end{aligned}
+\]
+
+\BookExercise[*]{1.5.24} 设 $S_1=\ln a,\,a>1$，$S_n=\sum_{k=1}^{n-1}\ln(a-S_k)$（$n=2,3,\dots$），求 $\lim_{n\to\infty}S_n$。
+
+\BookLead{提示} 可用\BookLink{ex:1.5.3}{例 1.5.3} 方法，$S_{n+1}-S_n=\ln(a-S_n)$，不动点为 $a-1$。
+
+\BookExercise[*]{1.5.25} 设 $x_1>0,\,x_{n+1}=\ln(1+x_n)$，证明：$x_n\to0$ 且 $x_n\sim\dfrac{2}{n}$（当 $n\to\infty$ 时）。
+
+\BookLead{提示} 第二问可用 Stolz 公式证明。
+
+\BookExercise[*]{1.5.26} 设 $a_1=1,\,a_k=k(a_{k-1}+1)$，试计算：$\lim_{n\to\infty}\prod_{k=1}^n\left(1+\dfrac1{a_k}\right)$。（国外赛题）
+
+\BookLead{提示} $\displaystyle\prod_{k=1}^n\left(1+\frac1{a_k}\right)
+=\frac1{n!}+\frac1{(n-1)!}+\dots+\frac11\to\mathrm e$（当 $n\to\infty$ 时）。
+
+\BookExercise[*]{1.5.27} 设正项级数 $\sum_{n=1}^{\infty}a_n$ 收敛，数列 $\{y_n\}$（$n=1,2,\dots$）由下式确定：
+\[
+y_1=1,\quad 2y_{n+1}=y_n+\sqrt{y_n^2+a_n}\quad(n=1,2,\dots),
+\]
+证明：$\{y_n\}$（$n=1,2,\dots$）是递增的收敛数列。（福建师范大学）
+
+\BookLead{提示} $\displaystyle 2y_{n+1}-2y_n=\frac{a_n}{\sqrt{y_n^2+a_n}+y_n}>0\Rightarrow y_n\nearrow$。
+
+已知条件 $\xRightarrow{\text{数学归纳法}}y_n\geq 1\Rightarrow y_{n+1}-y_n<\dfrac{a_n}{4}\Rightarrow y_n<\dfrac14\sum_{n=1}^{\infty}a_n+y_1$。
+
+\begin{BookSectionMark}{**}
+\section[\texorpdfstring{序列的上、下极限}{** 序列的上、下极限}]{序列的上、下极限}\label{sec:1.6}
+\end{BookSectionMark}
+\BookLead{导读} 本节主要适合数学院系学生，非数学院系学生从略。就考研而言，不能算热点。
+
+本节讨论序列上、下极限的有关问题。序列上、下极限，通常可用 $\varepsilon-N$ 语言、子列和确界极限等方式描述。现在我们来讨论这些描述方式，以及它们的应用。
+
+\BookHeading{一、利用 $\varepsilon-N$ 语言描述上、下极限}
+
+\BookLead{要点} 序列 $\{x_n\}$ 的上、下极限可用 $\varepsilon-N$ 语言来描述如下：数 $\mu=\varlimsup_{n\to\infty}x_n$ 意指如下两条件成立：
+
+a）$\forall\varepsilon>0$，$x_n$ 终 $<\mu+\varepsilon$（即 $\forall\varepsilon>0$，$\exists N>0$ 当 $n>N$ 时，恒有 $x_n<\mu+\varepsilon$）（此条等%

@@ -1,0 +1,65 @@
+\SourcePage{450}{432}
+\begin{equation}
+\begin{aligned}
+|u^2(x_2)-u^2(x_1)| &= \left| \int_{x_1}^{x_2} d(u^2(x)) \right| = \left| \int_{x_1}^{x_2} 2u(x) u'(x) dx \right|\\
+&\overset{\text{\BookLink{eq:exercise:5.1.31:1}{式（1）}}}{\leq} \int_{x_1}^{x_2} (|u(x)|^2 + |u'(x)|^2) dx.
+\end{aligned}
+\BookTag{exercise:5.1.31}{2}
+\end{equation}
+
+\BookLead{再提示} 2) 因题设:  $\int_0^{+\infty} (|u(x)|^2 + |u'(x)|^2) dx$  收敛, 根据 Cauchy 准则,  $\forall \varepsilon > 0, \exists A > 0,$  当  $x_2 > x_1 > A$  时有  $\int_{x_1}^{x_2} (|u(x)|^2 + |u'(x)|^2) dx < \varepsilon$ . 因此
+
+\[
+|u^2(x_2) - u^2(x_1)| \overset{\text{\BookLink{eq:exercise:5.1.31:2}{式（2）}}}{\leq}\int_{x_1}^{x_2} (|u(x)|^2 + |u'(x)|^2) dx < \varepsilon.
+\]
+
+再由 Cauchy 准则的充分性, 即知  $\lim_{x \rightarrow +\infty} u^2(x)$  存在. 结合 1) 的子列，知此极限为零。在\BookLink{eq:exercise:5.1.31:2}{式（2）}中固定 $x_1=x$，令 $x_2\to+\infty$，得 $|u(x)|^2\leq\int_x^{+\infty}(|u(t)|^2+|u'(t)|^2)\,dt\leq M$。因此可取 $C=1$，使得
+\[
+\sup_{0 \leq x < +\infty} |u(x)| \leq CM^{\frac{1}{2}} = C \left[ \int_0^{+\infty} (|u(x)|^2 + |u'(x)|^2) dx \right]^{\frac{1}{2}}.
+\]
+
+\BookExercise[\textsuperscript{new}\,**\,]{5.1.32} 设  $a_1 = a > 0, a_2 = b > 0,$ 
+
+\begin{equation}
+a_{n+2} = 2 + \frac{1}{a_{n+1}^2} + \frac{1}{a_n^2}.
+\BookTag{exercise:5.1.32}{1}
+\end{equation}
+
+试证：$\{a_n\}$  收敛. (华东师范大学)
+
+\BookLead{提示} 1° 由\BookLink{eq:exercise:5.1.32:1}{式（1）}知:  $\forall k \geq 3,$  有  $a_k > 2.$  因此当  $n \geq 5$  时,  $2 < a_n \leq \frac{5}{2}.$  故  $\forall m, n \geq 5,$  由
+
+\begin{equation}
+|a_m - a_n| < \frac{5}{2} - 2 = \frac{1}{2}
+\BookTag{exercise:5.1.32}{2}
+\end{equation}
+
+及
+
+\begin{equation}
+0 < \frac{a_{n-1} + a_{n-3}}{a_{n-1}^2 a_{n-3}^2} < \frac{5}{2^4}
+\BookTag{exercise:5.1.32}{3}
+\end{equation}
+
+知(当  $n \geq 8$  时)
+
+\begin{equation}
+\begin{aligned}
+|a_n-a_{n-1}| &= \left|\frac{1}{a_{n-1}^2} + \frac{1}{a_{n-2}^2} - \left( \frac{1}{a_{n-2}^2} + \frac{1}{a_{n-3}^2} \right) \right| \\
+&= \left| \frac{1}{a_{n-1}^2} - \frac{1}{a_{n-3}^2} \right| \\ &= \frac{a_{n-1} + a_{n-3}}{a_{n-1}^2 a_{n-3}^2} |a_{n-1} - a_{n-3}| \overset{\text{\BookLink{eq:exercise:5.1.32:2}{式（2）}、\BookLink{eq:exercise:5.1.32:3}{（3）}}}{<}\frac{5}{2^5}.
+\end{aligned}
+\BookTag{exercise:5.1.32}{4}
+\end{equation}
+
+当 $n\geq10$ 时，记 $d_n=|a_n-a_{n-1}|$。由\BookLink{eq:exercise:5.1.32:3}{式（3）}与三角不等式，
+\[
+d_n\leq\frac{5}{2^4}(d_{n-1}+d_{n-2})
+\leq\frac58\max\{d_{n-1},d_{n-2}\}.
+\]
+置 $q=5/8$，$B=\max\{1,d_8,d_9\}$。对 $k\geq0$ 归纳可知
+\[
+d_{2k+8}\leq Bq^k,\qquad d_{2k+9}\leq Bq^k.
+\]
+于是 $0\leq\sum_{j=8}^n d_j\leq 2B\sum_{k=0}^{\infty}q^k<+\infty$。
+故 $\sum_{j=8}^{\infty}(a_j-a_{j-1})$ 绝对收敛，从而
+$a_n=a_7+\sum_{j=8}^n(a_j-a_{j-1})$ 收敛。证毕。

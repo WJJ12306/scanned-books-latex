@@ -1,0 +1,15 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=9mm]
+\draw[axis] (-.3,0) -- (6.03,0);
+\foreach \x/\l in {.45/a,2.95/{\frac{a+b}{2}},5.45/b}{
+  \draw[edge line] (\x,0) -- ++(0,1.7bp);
+  \node[below] at (\x,0) {$\l$};
+}
+\foreach \a/\b in {.45/2.95,2.95/5.45}{
+  \draw[edge line,decorate,decoration={brace,amplitude=3.5bp}]
+    (\a,.12) -- (\b,.12) node[midway,above=5bp] {$\frac{b-a}{2}$};
+}
+\end{tikzpicture}
+\end{document}

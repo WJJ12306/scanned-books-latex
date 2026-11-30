@@ -1,0 +1,39 @@
+\SourceBoundary{028}{10}是要根据 $\varepsilon$ 找 $N$。一般有三种方法：
+
+1) (\textbf{等价代换法}求最小的 $N$ ) $\forall \varepsilon > 0$， 将绝对值不等式 $|x_n - A| < \varepsilon$ 作等价代换(解不等式), 解出 $n > N(\varepsilon)$ ( $N(\varepsilon)$ 是含 $\varepsilon$ 的一个表达式), 然后令 $N = N(\varepsilon)$， 则 $n > N$ 时， 有 $|x_n - A| < \varepsilon$。
+
+2) (\textbf{放大法}) 有时 $|x_n - A| < \varepsilon$ 很难解出 $n$， 只好将表达式 $|x_n - A|$ 简化、放大， 使之成为 $n$ 的一个新函数(记作 $H(n)$ ): $|x_n - A| \leq H(n)$。于是， 要 $|x_n - A| < \varepsilon$， 只要 $H(n) < \varepsilon$ 即可。解不等式 $H(n) < \varepsilon$， 求得 $n > N(\varepsilon)$， 于是令 $N = N(\varepsilon)$， 则当 $n > N$ 时， 有 $|x_n - A| < \varepsilon$。
+
+3) (\textbf{分步法}) 有时 $|x_n - A|$ 特别复杂， 无法进行放大简化。只有假定 $n$ 已足够大， 例如已大过某个数 $N_1$， 我们发现当 $n > N_1$ 时， $|x_n - A|$ 可简化、放大成 $H(n)$， 即 $|x_n - A| \leq H(n)$， 于是解不等式 $H(n) < \varepsilon$， 求得 $n > N(\varepsilon)$， 则令 $N = \max \{N_1, N(\varepsilon)\}$， 当 $n > N$ 时， 有 $|x_n - A| < \varepsilon$。
+
+对函数极限 $\lim_{x \rightarrow a} f(x) = A$ 有类似的 $\varepsilon - \delta$ 方法。
+
+\BookExample*{1.2.1} \phantomsection\label{part:1.2.1:1}1) 用 $\varepsilon - N$ 方法证明 $\lim_{n \rightarrow \infty} \sqrt[n]{n+1} = 1$； (山东大学)
+
+\phantomsection\label{part:1.2.1:2}2) 设 $\lim_{n \rightarrow \infty} x_n = A$ (有限数), 试证： $\lim_{n \rightarrow \infty} \frac{x_1 + x_2 + \cdots + x_n}{n} = A$； (湖北大学， 中国地质大学)
+
+\textsuperscript{new}3) 设 $\{a_n\}$ 是一数列( $a_n \neq 0$ ), 满足 $a_n \rightarrow 0$ (当 $n \rightarrow \infty$ 时)。定义数集
+\[
+P = \{ka_i \mid k \in \mathbf{Z}, i \in \mathbf{N}\} \quad (\mathbf{Z} = \{0, \pm 1, \pm 2, \cdots\}, \mathbf{N} = \{1, 2, 3, \cdots\}).
+\]
+
+试证： 对任何实数 $b$， 存在数列 $\{b_n\} \subset P$， 使得 $\lim_{n \rightarrow \infty} b_n = b$。(南开大学)
+
+\BookLead{证} 1) (放大法) $\forall \varepsilon > 0$， 要 $|\sqrt[n]{n+1} - 1| < \varepsilon$ (此式解出 $n$ 有困难), 记 $\alpha = \sqrt[n]{n+1} - 1$ (设法寻找不等式将 $\alpha$ 放大), 此式可改写成
+\[
+1 + n = (1 + \alpha)^n \stackrel{\text{展开}}{=} 1 + n\alpha + \frac{n(n-1)}{2}\alpha^2 + \cdots + \alpha^n \geq \frac{n(n-1)}{2}\alpha^2,
+\]
+
+得
+\[
+0 < \alpha < \sqrt{\frac{2(n+1)}{n(n-1)}} \stackrel{\text{[当 } 2n-2 > 0\text{]}}{\leqslant} \sqrt{\frac{2(n+1) + 2n-2}{n(n-1)}} = \frac{2}{\sqrt{n-1}} \quad (\text{当 } n > 1 \text{ 时}).
+\]
+
+至此要 $|\alpha| < \varepsilon$， 只要 $\frac{2}{\sqrt{n-1}} < \varepsilon$， 即 $n > \frac{4}{\varepsilon^2} + 1$。 故令 $N = \frac{4}{\varepsilon^2} + 1$， 则 $n > N$ 时有 $|\sqrt[n]{n+1} - 1| = |\alpha| < \varepsilon$。
+
+2) (分步法) 当 $A$ 为有限数时，
+\[
+\left| \frac{x_1 + x_2 + \cdots + x_n}{n} - A \right| \leq \frac{|x_1 - A| + |x_2 - A| + \cdots + |x_n - A|}{n}.
+\]
+
+因 $\lim_{n \rightarrow \infty} x_n = A$， 故 $\forall \varepsilon > 0$， $\exists N_1\in\mathbf N$， $n > N_1$ 时， $|x_n - A| < \frac{\varepsilon}{2}$。 从而

@@ -1,0 +1,49 @@
+\SourceBoundary{301}{283}
+\[
+\int_a^b f(x)\,\mathrm{d}x=\lim_{\lambda\to0}\sum_{i=1}^n f(\xi_i)\Delta x_i\geq0.
+\]
+
+（现用反证法证明这里的等号不可能发生。）设 $\int_a^b f(x)\,\mathrm{d}x=0$，则对于 $f(x)$ 的上 Darboux 和，有 $\lim_{\lambda\to0}\sum_{i=1}^n M_i\Delta x_i=0$。从而 $\forall\varepsilon_1>0$，存在分划 $T$ 使得
+\[
+\sum_{i=1}^n M_i\Delta x_i<\varepsilon_1(b-a).
+\]
+由此至少存在一个 $M_i<\varepsilon_1$，否则每个 $M_i\geq\varepsilon_1$，应有 $\sum_{i=1}^n M_i\Delta x_i\geq\varepsilon_1\sum_i\Delta x_i=\varepsilon_1(b-a)$，与上式矛盾。
+
+将 $M_i<\varepsilon_1$ 的这个小区间记为 $[a_1,b_1]$，于是 $f(x)$ 在 $[a_1,b_1]$ 上可积，且由非负性知该区间上的积分也为零。选定趋于零的正数列 $(\varepsilon_n)$。把 $[a_1,b_1]$ 取作上面的 $[a,b]$，重复上述推理，可得到 $[a_2,b_2]\subset[a_1,b_1]$，使得
+\[
+\sup_{a_2\leq x\leq b_2} f(x)\leq\varepsilon_2.
+\]
+如此无限进行下去，可以得到一串区间
+\[
+[a,b]\supset[a_1,b_1]\supset[a_2,b_2]\supset\cdots\supset[a_n,b_n]\supset[a_{n+1},b_{n+1}]\supset\cdots,
+\]
+使得每个 $[a_n,b_n]$ 上：
+\[
+\sup_{a_n\leq x\leq b_n} f(x)\leq\varepsilon_n\quad(n=1,2,\ldots).
+\]
+根据非空闭区间套的公共点性质，存在 $\xi\in[a_n,b_n]$（$n=1,2,\ldots$），从而
+\[
+0\leq f(\xi)\leq\varepsilon_n\quad(n=1,2,\ldots).
+\]
+令 $\varepsilon_n\to0$，可知 $f(\xi)=0$。与已知条件 $f(x)>0$ 矛盾。
+
+\BookLead{证 II} 利用\BookLink{ex:4.2.11}{例 4.2.11} 的结论即得。
+
+\BookHeading{b. 利用变形求估计及积分估计的应用}
+
+\BookLead{要点} 若 $f(x)$ 在 $[a,b]$ 上可积，一般来说我们可以通过各种变形来对积分 $\int_a^b f(x)\,\mathrm{d}x$ 之值进行估计。例如用变量替换、分部积分、中值公式、Taylor 公式等，使积分变成易于估计的形式。另外，被积函数放大、缩小，区间放大和缩小也是获得估计的重要方法。
+
+\BookHeading{利用变量替换进行变形}
+
+\BookExample{4.3.3} 证明 $\int_0^{\sqrt{2\pi}}\sin x^2\,\mathrm{d}x>0$。（国外赛题）
+
+\BookLead{证} 令 $x^2=y$，作变换
+\[
+\begin{aligned}
+I&\equiv\int_0^{\sqrt{2\pi}}\sin x^2\,\mathrm{d}x
+=\frac12\int_0^{2\pi}\frac{\sin y}{\sqrt y}\,\mathrm{d}y\\
+&=\frac12\int_0^\pi\frac{\sin y}{\sqrt y}\,\mathrm{d}y
++\frac12\int_\pi^{2\pi}\frac{\sin y}{\sqrt y}\,\mathrm{d}y=I_1+I_2.
+\end{aligned}
+\]
+在 $I_2$ 中作变换 $z=y-\pi$，

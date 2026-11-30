@@ -1,0 +1,62 @@
+\SourcePage{629}{611}
+\[
+\left( \begin{array}{c|c} A_s & C^{\mathsf T} \\ \hline C & O \end{array} \right) \begin{pmatrix} x \\ \lambda \end{pmatrix} = \begin{pmatrix} -B \\ D \end{pmatrix}.
+\]
+
+此即为极值点应满足的条件. 记  $H = \left( \begin{array}{c|c} A_s & C^{\mathsf T} \\ \hline C & O \end{array} \right)$ , 若  $H^{-1}$  存在, 则
+
+\[
+\begin{pmatrix} x \\ \lambda \end{pmatrix} = H^{-1} \begin{pmatrix} -B \\ D \end{pmatrix}.
+\]
+
+\BookNewExample{6.3.26} 设  $P_0$  是椭球面  $S: \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1$  外一点, 而  $P_1 \in S$ . 若  $|\overline{P_1 P_0}| = \max_{P \in S} |\overline{PP_0}|$ , 求证: 直线  $P_1 P_0$  是  $S$  在点  $P_1$  处的法线. (华东师范大学)
+
+\BookLead{证} $1^\circ$ 令 
+\[
+L = (x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2 + \lambda \left( \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} - 1 \right)
+\]
+
+由  $\frac{\partial L}{\partial x} = \frac{\partial L}{\partial y} = \frac{\partial L}{\partial z} = 0$ , 可得极值的必要条件:
+
+\[
+(x - x_0, y - y_0, z - z_0) = -\lambda \left( \frac{x}{a^2}, \frac{y}{b^2}, \frac{z}{c^2} \right). \BookTag{6.3.26}{1}
+\]
+
+因  $|\overline{PP_0}| = \sqrt{(x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2}$  在  $S$  上连续,  $S$  是有界闭集, 故  $|\overline{PP_0}|$  在  $S$  上有最值 ( $|\overline{P_1 P_0}|^2$  亦然). 因此, 最远点  $P_1(x_1, y_1, z_1)$  应满足式\BookLink{eq:6.3.26:1}{(1)}, 即有
+
+\[
+(x_1 - x_0, y_1 - y_0, z_1 - z_0) = -\lambda \left( \frac{x_1}{a^2}, \frac{y_1}{b^2}, \frac{z_1}{c^2} \right). \BookTag{6.3.26}{2}
+\]
+
+2°  $S: F(x, y, z) = \frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} - 1 = 0$ ,  $F'_x, F'_y, F'_z$  是  $S$  的法线方向数. 故法向量:
+
+ $(F'_x, F'_y, F'_z) \mid_{P_1} = 2 \left( \frac{x_1}{a^2}, \frac{y_1}{b^2}, \frac{z_1}{c^2} \right)$ ,  $S$  在  $P_1$  处的法线
+
+\[
+(x,y,z)=(x_1,y_1,z_1)+t\left(\frac{x_1}{a^2},\frac{y_1}{b^2},\frac{z_1}{c^2}\right),\quad t\in\mathbf R. \BookTag{6.3.26}{3}
+\]
+
+式\BookLink{eq:6.3.26:2}{(2)}表明:  $P_0(x_0, y_0, z_0)$  满足法线方程\BookLink{eq:6.3.26:3}{(3)}. 可见直线  $P_0 P_1$  是  $S$  在  $P_1$  点的法线. 证毕.
+
+\BookLead{\textsuperscript{new}练习}\label{exercise:ex:6.3.26:1} 设  $F(x, y, z)$  是定义在开区域  $D$  上有连续偏导数的三元函数, 且
+
+\[
+F_x^2(x, y, z) + F_y^2(x, y, z) + F_z^2(x, y, z) \neq 0, \forall (x, y, z) \in D. \BookTag{6.3.26-exercise}{1}
+\]
+
+ $S$  是由  $F(x, y, z) = 0$  定义的封闭光滑曲面,  $P_1, P_2 \in S$  是  $S$  上相隔距离最远的两点. 试证:  $S$  在点  $P_1, P_2$  处的两切平面相互平行且与  $P_1, P_2$  连线垂直. (华东师范大学)
+
+\BookLead{提示} 设  $P_1$  与  $P_2$  的坐标为  $(x_1, y_1, z_1), (x_2, y_2, z_2)$ . 取
+
+\[
+L = (x_1 - x_2)^2 + (y_1 - y_2)^2 + (z_1 - z_2)^2 + \lambda F(x_1, y_1, z_1) - \mu F(x_2, y_2, z_2).
+\]
+
+令  $L'_{x_k}=L'_{y_k}=L'_{z_k} = 0$  ( $k = 1, 2$ ), 得最远两点  $P_1, P_2$  必满足方程:
+
+\[
+(x_1 - x_2, y_1 - y_2, z_1 - z_2) =-\frac{\lambda}{2}\left.\nabla F\right|_{P_1}
+=-\frac{\mu}{2}\left.\nabla F\right|_{P_2}. \BookTag{6.3.26-exercise}{2}
+\]
+
+因  $F(x, y, z) = 0$  是曲面  $S$  的方程, 故  $F_x \mid_{P_k}, F_y \mid_{P_k}, F_z \mid_{P_k}$  是曲面  $S$  在点  $P_k$  ( $k = 1, 2$ ) 法线的方向%

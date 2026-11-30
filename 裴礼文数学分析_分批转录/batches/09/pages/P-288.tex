@@ -1,0 +1,49 @@
+\SourceBoundary{288}{270}
+$|f(x)|$  在  $[a, b]$  上亦可积）。
+
+下面是应用这些方法的例题。
+
+\BookExample{4.2.4} 设  $f(x)$  是 $[a,b]$ 上的有界变差函数（意指 $f(x)$ 在 $[a,b]$ 上的全变差
+\[
+M=\sup_T\left\{\sum_{i=1}^n|f(x_i)-f(x_{i-1})|\right\}<+\infty
+\]
+），试证  $f(x)$  在  $[a, b]$  上可积。
+
+\BookLead{提示}证明对任意分划  $T$  而言, 有  $\sum_{i=1}^n \omega_i \leq M$ , 从而应用\BookLink{method:4.2:I}{方法 I}。
+
+\BookExample{4.2.5} 设  $f(x)$  在  $[a, b]$  上每一点处的极限存在并皆为零, 试证:  $f(x)$  在  $[a, b]$  上可积, 且  $\int_a^b f(x) dx = 0$ 。
+
+\BookLead{证}设  $x_0 \in [a, b]$  为任意一点, 因  $\lim_{x \rightarrow x_0} f(x) = 0, \forall \varepsilon_1 > 0, \exists \delta_{x_0} > 0$ , 当  $x \in (x_0 - \delta_{x_0}, x_0 + \delta_{x_0})$  时, 有
+
+\begin{equation}
+|f(x)| < \varepsilon_1 (x \neq x_0)
+\BookTag{ex:4.2.5}{1}
+\end{equation}
+
+如此,  $\{(x_0 - \delta_{x_0}, x_0 + \delta_{x_0})\}$  组成了区间  $[a, b]$  的一个开覆盖。由\BookLink{thm:1.8:7}{有限覆盖定理}, 其中存在有限子覆盖  $\{(x_i - \delta_{x_i}, x_i + \delta_{x_i})\}_{i=1}^k$ 。至此, 我们证明了:除有限个点  $x_1, x_2, \dots, x_k$  之外, 恒有
+
+\begin{equation}
+|f(x)| < \varepsilon_1 (x \neq x_1, x_2, \dots, x_k)
+\BookTag{ex:4.2.5}{2}
+\end{equation}
+
+至此, 容易用\BookLink{method:4.2:III}{方法 III} 及\BookLink{ex:4.2.3}{定理 $1'$} 证明  $f$  在  $[a, b]$  上可积。事实上,  $\forall \varepsilon > 0$ , 令  $\varepsilon_1 = \frac{\varepsilon}{4(b-a)}$ , 如上有\BookLink{eq:ex:4.2.5:2}{式（2）}成立。取  $M > \max\{|f(x_1)|,|f(x_2)|,\dots,|f(x_k)|,\varepsilon_1\}$ , 作一分划  $T$ , 使得含  $x_1, x_2, \dots, x_k$  的各小区间之总长  $\sum' \Delta x_i < \frac{\varepsilon}{4M}$ , 则
+
+\[
+\sum \omega_i \Delta x_i = \sum' \omega_i \Delta x_i + \sum'' \omega_i \Delta x_i < 2M \frac{\varepsilon}{4M} + 2\varepsilon_1 \cdot (b-a) = \varepsilon.
+\]
+
+(其中  $\sum'$  表示含  $x_1, x_2, \dots, x_k$  的各小区间对应项之和;  $\sum''$  是其余各项之和。)  $f$  可积性获证。既然可积, 点  $\xi_i$  不论怎样选, 积分和的极限都相同。如上, 每次只要  $\xi_i$  选得与\BookLink{eq:ex:4.2.5:2}{式（2）}中的  $x_1, x_2, \dots, x_k$  不同, 易证积分和的极限为零。
+
+另外, 利用“每个  $\varepsilon > 0$ , 最多只有有限个点使得  $|f(x)|$  不小于  $\varepsilon$ ”, 我们也可直接证明  $\lim_{\lambda \rightarrow 0} \sum_{i=1}^n f(\xi_i) \Delta x_i = 0$ 。
+
+下面是应用\BookLink{method:4.2:IV}{方法 IV} 的例子。
+
+\BookExample{4.2.6} 设  $f(x)$  在  $[a, b]$  上可微, 试证  $f'(x)$  在  $[a, b]$  上可积的充要条件是: 存在可积函数  $g(x)$  使得
+
+\begin{equation}
+f(x) = f(a) + \int_a^x g(t)\,dt.
+\BookTag{ex:4.2.6}{1}
+\end{equation}
+
+\BookLead{证}必要性只要令  $g(x) = f'(x)$  即可得到, 这里只证充分性(我们证明: 对任一分划而言, 在小区间上  $f'(x)$  的振幅小于或等于  $g$  的振幅:  $\omega_i^{f'}\leq\omega_i^g$ )。

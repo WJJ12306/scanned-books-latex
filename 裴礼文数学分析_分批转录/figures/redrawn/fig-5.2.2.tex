@@ -1,0 +1,34 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=23mm,y=27mm]
+\begin{scope}
+\draw[axis] (-2.19,0) -- (2.26,0) node[right] {$x$};
+\draw[axis] (0,-.15) -- (0,.86) node[above] {$y$};
+\foreach \k in {-2,-1,0,1}{
+ \draw[curve] (\k,0) -- ({\k+.5},.5) -- ({\k+1},0);
+}
+\foreach \x/\l in {-2/{-2},-1.5/{-\frac32},-1/{-1},-.5/{-\frac12},
+ .5/{\frac12},1/1,1.5/{\frac32},2/2}{
+ \node[below] at (\x,0) {$\l$};
+}
+\node[below left] at (0,0) {$O$};
+\ytick{.5}{\frac12}
+\node[above] at (1.52,.57) {$y=u_0(x)$};
+\node at (0,-.57) {(a)};
+\end{scope}
+\begin{scope}[yshift=-51mm]
+\draw[axis] (-2.19,0) -- (2.26,0) node[right] {$x$};
+\draw[axis] (0,-.15) -- (0,.63) node[above] {$y$};
+\foreach \k in {-8,...,7}{
+ \draw[curve] ({\k/4},0) -- ({\k/4+.125},.125) -- ({(\k+1)/4},0);
+}
+\foreach \x in {-2,-1,1,2}{\node[below] at (\x,0) {$\x$};}
+\node[below left] at (0,0) {$O$};
+\draw[guide] (-.28,.125) -- (0,.125);
+\node[above left] at (0,.125) {$\frac18$};
+\node[above] at (1.52,.235) {$y=u_1(x)$};
+\node at (0,-.40) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

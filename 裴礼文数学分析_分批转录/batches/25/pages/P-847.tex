@@ -1,0 +1,61 @@
+\SourcePage{847}{829}
+\[
+z'^2 = [-(x+y)]'^2 = (-\sqrt{2}\xi')^2 = 2\xi'^2.
+\]
+
+\[
+\text{故} \quad ds = \sqrt{x'^2(\theta) + y'^2(\theta) + z'^2(\theta)} d\theta = \sqrt{3\xi'^2(\theta) + \eta'^2(\theta)} d\theta \stackrel{\text{式\BookLink{eq:ex:7.4.28:7}{(7)}}}{=} 3d\theta. \BookTag{ex:7.4.28}{9}
+\]
+
+\[
+\text{因此} \quad I = \oint_c xy ds \stackrel{\text{式\BookLink{eq:ex:7.4.28:8}{(8)}、\BookLink{eq:ex:7.4.28:9}{(9)}}}{=} \int_0^{2\pi} \frac{1}{2} (3\cos^2\theta - 9\sin^2\theta) \cdot 3d\theta = -9\pi.
+\]
+
+\BookUnit{7.4}
+
+\BookHeading{曲面积分的计算}
+
+\BookExercise{7.4.1} 计算  $I = \iint_S (x^2 + y^2) dS$ , 其中  $S$  是  $xOy$  平面上方的抛物面  $z = 2 - (x^2 + y^2)$  (如\BookLink{fig:7.4.9}{图 7.4.9}). (上海师范大学)
+
+ \hfill $\left\langle \frac{149}{30}\pi \right\rangle$ 
+
+\BookLead{提示} 
+\[
+I = \iint_{(x^2+y^2) \leq 2} (x^2 + y^2) \cdot \sqrt{1+4(x^2+y^2)} dx dy = 2\pi \int_0^{\sqrt{2}} r^3 \sqrt{1+4r^2} dr.
+\]
+
+\begin{center}
+\begin{minipage}{.46\linewidth}\centering
+\phantomsection\label{fig:7.4.9}
+\includegraphics[height=.205\textheight,keepaspectratio]{figures/redrawn/fig-7.4.9.pdf}\\
+{\small 图 7.4.9}
+\end{minipage}\hfill
+\begin{minipage}{.46\linewidth}\centering
+\phantomsection\label{fig:7.4.10}
+\includegraphics[height=.205\textheight,keepaspectratio]{figures/redrawn/fig-7.4.10.pdf}\\
+{\small 图 7.4.10}
+\end{minipage}
+\end{center}
+
+\BookExercise[\BookPrintMark{☆}\,]{7.4.2} 已知椭圆抛物面  $\Sigma_1: z = 1 + x^2 + 2y^2$ ,  $\Sigma_2: z = 2(x^2 + 3y^2)$ , 计算  $\Sigma_1$  被  $\Sigma_2$  截下部分的曲面积(如\BookLink{fig:7.4.10}{图 7.4.10}). (华东师范大学)
+
+ \hfill $\left\langle \frac{\pi}{12}(5\sqrt5-1) \right\rangle$ 
+
+\BookLead{提示} 由  $\Sigma_1$  知,  $dS = \sqrt{1+(z'_x)^2+(z'_y)^2} dx dy = \sqrt{1 + 4x^2 + 16y^2} dx dy$ .
+
+ $\Sigma_1, \Sigma_2$  之方程联立消去  $z$ , 得  $x^2 + 4y^2 = 1$ .
+
+\BookLead{再提示}
+\[
+S = \iint_S dS = \iint_{x^2+4y^2\leq1} \sqrt{1+4x^2+16y^2} dx dy.
+\]
+
+\[
+\text{令} \ x = r\cos\theta, y = \frac{1}{2}r\sin\theta, \text{则} \ J = \left| \begin{array}{cc} \cos\theta & -r\sin\theta \\ \frac{1}{2}\sin\theta & \frac{1}{2}r\cos\theta \end{array} \right| = \frac{r}{2}.
+\]
+
+\[
+S = \frac{1}{2} \int_0^{2\pi} d\theta \int_0^1 r \sqrt{1+4r^2} dr = \frac{\pi}{12} (5\sqrt{5} - 1).
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.4.3} 计算  $I = \iint_S \mathbf{a} \cdot \mathbf{n} dS$ , 其中  $\mathbf{a} = (xy, -x^2, x+z)$ ,  $S$  为平面  $2x + 2y + z = 6$  包含在第一卦限的部分,  $\mathbf{n}$  是  $S$  的指向上方的单位法向量. (南京化工学院)

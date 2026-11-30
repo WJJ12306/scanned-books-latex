@@ -1,0 +1,55 @@
+\SourcePage{837}{819}
+\[
+V=\{(x,y,z)\mid 3x^2+y^2+3z^2\leq1,\ z\geq0\}.
+\]
+
+因在  $\Delta$  上  $z \equiv 0$ , 积分为零, 故补这一块不改变积分值的大小. 但现在能应用 Gauss 公式:
+
+\[
+I = \iint_{\Sigma+\Delta} (zxu + zyv + 2z^2w) dS \stackrel{\text{Gauss 公式}}{\equiv} \iiint_V 6z\,dV. \BookTag{exercise:ex:7.4.17:1}{1}
+\]
+
+启用椭球坐标  $x = \frac{1}{\sqrt{3}}r\sin\varphi\cos\theta, y = r\sin\varphi\sin\theta, z = \frac{1}{\sqrt{3}}r\cos\varphi, 0 \leq r \leq 1, 0 \leq \theta \leq 2\pi, 0 \leq \varphi \leq \frac{\pi}{2}$ . 此时,
+
+\[
+J = \frac{1}{3}r^2\sin\varphi. \text{ 由\BookLink{eq:exercise:ex:7.4.17:1:1}{式(1)}得 } I = \frac{6}{3\sqrt{3}} \int_0^1 r^3 dr \int_0^{2\pi} d\theta \int_0^{\frac{\pi}{2}} \cos\varphi\sin\varphi d\varphi = \frac{\sqrt{3}\pi}{6}.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.4.17:2}\textsuperscript{new}\textbf{练习 2}\quad  $xOz$  平面上抛物线  $3x^2 + z = 1$  ( $0 \leq x \leq \frac{1}{\sqrt{3}}, z \geq 0$ ) 绕  $z$  轴旋转得曲面  $\Omega$ . 用  $(u, v, w)$  表示点  $(x, y, z) \in \Omega$  处外法线的方向余弦,  $\Sigma$  表示  $\Omega(x, z \geq 0)$  部分外侧. 试计算曲面积分
+
+\[
+I = \iint_{\Sigma} z(xu + yv + 2zw) dS.
+\]
+
+\BookLead{提示} 此时所取曲面部分为  $3x^2 + z + 3y^2 = 1$  ( $x \geq 0, z \geq 0$ ). 这次需补两块:  $\Delta_1$  和  $\Delta_2$  (在  $\Delta_1$  上  $z \equiv 0$ , 在  $\Delta_2$  上  $x \equiv 0$ ), 才构成封闭图形, 应用 Gauss 公式.
+
+在  $\Delta_1$  上  $z \equiv 0$ , 因此积分为 0:  $\iint_{\Delta_1} z(xu + yv + 2zw) dS = 0$ ; 在  $\Delta_2$  上,  $x \equiv 0$ , 且法向量与  $y$  轴(与  $z$  轴)都垂直, 因此  $v = w = 0$ , 故积分  $\iint_{\Delta_2} z(xu + yv + 2zw) dS = 0$ .
+
+用 Gauss 公式之后, 采用柱面坐标:  $(x, y, z) = (r\cos\theta, r\sin\theta, z), J = r$ . 于是
+
+\[
+\begin{aligned} I &\stackrel{\text{Gauss 公式}}{\equiv} \iiint_{\substack{3x^2+3y^2+z\leq1\\ x\geq0,\ z\geq0}}6z\,dV = 6 \int_0^1 z dz \iint_{\substack{r^2\leq(1-z)/3\\-\pi/2\leq\theta\leq\pi/2}} r dr d\theta \\ &= 6 \int_0^1 z dz \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} d\theta \int_0^{\frac{\sqrt{1-z}}{\sqrt{3}}} r dr = \pi \int_0^1 z(1-z) dz = \frac{\pi}{6}. \end{aligned}
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.4.17:3}\textsuperscript{new}\textbf{练习 3}\quad 设  $V$  是不含原点的有界闭区域, 其体积也记为  $V$ , 其边界为光滑的简单闭曲面  $\Sigma, \Sigma$  的单位外法向量为  $\mathbf{n}$ , 径向量  $\mathbf{r} = (x, y, z)$ ;  $f(x)$  在  $[0, +\infty)$  上有连续导数, 且满足微分方程
+
+\[
+f'(t)+\frac{2}{t}f(t)-1=0\quad(t>0),\qquad \BookTag{exercise:ex:7.4.17:3}{1}
+\]
+
+计算曲面积分  $I = \iint_{\Sigma} (f(\sqrt{x^2 + y^2 + z^2}) \cos(\mathbf{r}, \mathbf{n})) dS$ . (仿华中科技大学)
+
+\BookLead{提示} 记  $\mathbf{n} = (\cos\alpha, \cos\beta, \cos\gamma)$ , 则
+
+\[
+\cos(\mathbf{r}, \mathbf{n}) = \frac{x\cos\alpha + y\cos\beta + z\cos\gamma}{\sqrt{x^2 + y^2 + z^2}}.
+\]
+
+代入积分  $I$ , 再应用 Gauss 公式. (注意:  $r = \sqrt{x^2 + y^2 + z^2}, r'_x = \frac{x}{r}, r'_y = \frac{y}{r}, r'_z = \frac{z}{r}$ .)
+
+\BookLead{再提示}  $I = \iint_{\Sigma} f(r) \left( \frac{x}{r} \cos\alpha + \frac{y}{r} \cos\beta + \frac{z}{r} \cos\gamma \right) dS$ 
+
+\[
+\begin{aligned} &\stackrel{\text{Gauss 公式}}{\equiv} \iiint_V \left[ \frac{\partial}{\partial x} \left( f(r) \frac{x}{r} \right) + \frac{\partial}{\partial y} \left( f(r) \frac{y}{r} \right) + \frac{\partial}{\partial z} \left( f(r) \frac{z}{r} \right) \right] dV \\ &= \iiint_V\left(f'(r)+\frac2r f(r)\right)\,dV
+\stackrel{\text{\BookLink{eq:exercise:ex:7.4.17:3:1}{式(1)}}}{=} V. \end{aligned}
+\]

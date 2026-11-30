@@ -1,0 +1,71 @@
+\SourceBoundary{569}{551}
+数的极限;6) 若事先能看出极限值,可用  $\epsilon - \delta$  方法进行证明.
+
+\BookExample*{6.1.10} 1) 求 
+\[
+\lim_{\substack{x \rightarrow \infty \\ y \rightarrow \infty}} \frac{|x| + |y|}{x^2 + y^2};
+\]
+2) 求  $\lim_{\substack{x \rightarrow 0 \\ y \rightarrow 0}} (x^2 + y^2)^{x^2 y^2}$ ; 3) 求  $\lim_{\substack{x \rightarrow \infty \\ y \rightarrow \infty}} \frac{x^2 + y^2}{x^4 + y^4}$ ;
+
+\textsuperscript{new}4） 设  $f'(0) = k$ , 试证明  $\lim_{\substack{a \rightarrow 0^- \\ b \rightarrow 0^+}} \frac{f(b) - f(a)}{b-a}=k$。（浙江大学）
+
+\BookLead{解} 1）
+
+\[
+0 \leq \frac{|x| + |y|}{x^2 + y^2} = \frac{|x|}{x^2 + y^2} + \frac{|y|}{x^2 + y^2}
+\]
+  
+ $\leq \frac{|x|}{x^2} + \frac{|y|}{y^2} = \frac{1}{|x|} + \frac{1}{|y|} \rightarrow 0$ .
+
+2) 先求取对数之后的极限:
+
+\[
+\lim_{\substack{x \rightarrow 0 \\ y \rightarrow 0}} \ln\bigl[(x^2+y^2)^{x^2y^2}\bigr] = \lim_{\substack{x \rightarrow 0 \\ y \rightarrow 0}} \frac{x^2 y^2}{x^2 + y^2} (x^2 + y^2) \ln(x^2 + y^2) .
+\]
+
+因为
+
+\[
+0 \leq \frac{x^2 y^2}{x^2 + y^2} \leq \frac{(x^2 + y^2)^2}{x^2 + y^2} = x^2 + y^2 \rightarrow 0 ,
+\]
+
+\[
+\lim_{\substack{x \rightarrow 0 \\ y \rightarrow 0}} (x^2 + y^2) \ln(x^2 + y^2) \overset{t=x^2+y^2}{=} \lim_{t\to0^+} t \ln t = 0 ,
+\]
+
+故
+
+\[\text{原极限}=e^0=1.\]
+
+3）\textbf{提示} 可用极坐标或直接应用不等式.
+
+4) \textbf{提示} (用拟合法.) 
+\[
+k = \frac{b}{b - a} \cdot k - \frac{a}{b - a} \cdot k,
+\]
+
+
+\[
+\frac{f(b) - f(a)}{b - a} = \frac{b}{b - a} \cdot \frac{f(b) - f(0)}{b - 0} - \frac{a}{b - a} \cdot \frac{f(a) - f(0)}{a - 0} .
+\]
+
+\BookLead{再提示} $a < 0 < b$ , 得  $\left| \frac{a}{b - a} \right| < 1$ ,  $\left| \frac{b}{b - a} \right| < 1$ .
+
+\[
+\begin{aligned} \left| \frac{f(b) - f(a)}{b - a} - k \right| &\leq \left| \frac{b}{b - a} \right| \cdot \left| \frac{f(b) - f(0)}{b - 0} - k \right| + \left| \frac{a}{b - a} \right| \cdot \left| \frac{f(a) - f(0)}{a - 0} - k \right| \\ &\leq \left| \frac{f(b) - f(0)}{b - 0} - k \right| + \left| \frac{f(a) - f(0)}{a - 0} - k \right| \rightarrow 0 \quad(a\to0^-,\, b\to0^+). \end{aligned}
+\]
+
+\BookHeading{b. 证明二元极限不存在}
+
+\BookLead{要点} 根据全面极限与特殊路径极限的关系,证明二元极限不存在. 通常方法是:1) 证明径向路径的极限与辐角(或斜率)有关;2) 证明某个特殊路径的极限不存在;3) 证明两个特殊极限存在但不相等;4) 若二元函数在该点某空心邻域里连续,而两累次极限存在不相等,则该点全面极限不存在.
+
+\BookExample*{6.1.11} 证明下列函数在  $(0, 0)$  处全面极限不存在:
+
+\[
+\begin{alignedat}{2}
+1)&\quad f_1(x,y)=\frac{xy}{x^2+y^2};
+ &\qquad 2)&\quad f_2(x,y)=\frac{xy}{x+y};\\
+3)&\quad f_3(x,y)=\frac{x^6y^8}{(x^2+y^4)^5};
+ &\qquad 4)&\quad f_4(x,y)=\frac{x^3-y^3}{x^3+y^3}.
+\end{alignedat}
+\]

@@ -1,0 +1,78 @@
+\[
+I = \oint_{L^+} x dy - y dx = 2 \iint_{(\alpha x + \beta y)^2 + (\gamma x + \delta y)^2 \leq 1} dx dy.
+\]
+\SourcePage{801}{783}
+
+又令  $u = \alpha x + \beta y, v = \gamma x + \delta y$ , 作变换, 则
+
+\[
+I = 2 \iint_{u^2 + v^2 \leq 1} |J|\,du\,dv,
+\]
+
+其中
+
+\[
+J = \frac{\partial(x, y)}{\partial(u, v)} = \frac{1}{\frac{\partial(u, v)}{\partial(x, y)}} = \frac{1}{\alpha\delta - \beta\gamma}.
+\]
+
+因此
+
+\[
+I = \frac{2}{|\alpha\delta - \beta\gamma|} \iint_{u^2 + v^2 \leq 1} du dv = \frac{2\pi}{|\alpha\delta - \beta\gamma|}.
+\]
+
+\BookLead{解 II} (利用参数方程化为定积分.) 作变换
+
+\[
+u = \alpha x + \beta y, v = \gamma x + \delta y. \BookTag{ex:7.3.12}{1}
+\]
+
+这时椭圆
+
+\[
+L: (\alpha x + \beta y)^2 + (\gamma x + \delta y)^2 = 1
+\]
+
+变成圆
+
+\[
+C: u^2 + v^2 = 1.
+\]
+
+因而可写成参数式  $u = \cos \theta, v = \sin \theta$ . 故
+
+\[
+\alpha x + \beta y = \cos \theta, \gamma x + \delta y = \sin \theta
+\]
+
+或
+
+\[
+x = \frac{1}{\alpha\delta - \beta\gamma} (\delta \cos \theta - \beta \sin \theta), y = \frac{1}{\alpha\delta - \beta\gamma} (\alpha \sin \theta - \gamma \cos \theta).
+\]
+
+另外，\BookLink{eq:ex:7.3.12:1}{(1)} 的 Jacobi 行列式  $J = \frac{\partial(u, v)}{\partial(x, y)} = \alpha\delta - \beta\gamma \neq 0, L^+$  取逆时针方向, 故当  $J = \alpha\delta - \beta\gamma > 0$  时,  $C$  与  $L^+$  同向, 对应  $\theta$  从 0 变到  $2\pi$ , 所以
+
+\[
+\begin{aligned} I &= \int_0^{2\pi} \frac{1}{(\alpha\delta - \beta\gamma)^2} [ (\delta \cos \theta - \beta \sin \theta) (\alpha \sin \theta - \gamma \cos \theta)' - \\ &\quad (\alpha \sin \theta - \gamma \cos \theta) (\delta \cos \theta - \beta \sin \theta)' ] d\theta \\ &= \frac{1}{(\alpha\delta - \beta\gamma)^2} \int_0^{2\pi} (\alpha\delta - \beta\gamma) d\theta = \frac{2\pi}{\alpha\delta - \beta\gamma}. \end{aligned}
+\]
+
+当  $J = \alpha\delta - \beta\gamma < 0$  时,  $C$  与  $L^+$  反向,  $\theta$  从  $2\pi$  变为 0. 故  $I = -\frac{2\pi}{\alpha\delta - \beta\gamma}$ . 总之有
+
+\[
+I = \frac{2\pi}{|\alpha\delta - \beta\gamma|}.
+\]
+
+\BookExample{7.3.13} 计算曲线积分
+
+\[
+I = \oint_C \frac{e^y}{x^2 + y^2} [ (x \sin x + y \cos x) dx + (y \sin x - x \cos x) dy ],
+\]
+
+其中  $C: x^2 + y^2 = 1$ , 积分沿逆时针方向进行.
+
+\BookLead{解} 以原点为中心,  $r$  为半径 ( $0 < r < 1$ ) 作一小圆  $C_r$ . 将  $C_r$  与  $C$  之间的区域记作  $D$ , 记 $C^+$、$C_r^+$ 为各自的逆时针方向，$C_r^-$ 为顺时针方向。在 $D$ 上应用 Green 公式，
+
+\[
+I = \left( \int_{C^+ + C_r^-} + \int_{C_r^+} \right) \frac{e^y}{x^2 + y^2} [ (x \sin x + y \cos x) dx + (y \sin x - x \cos x) dy ]
+\]

@@ -1,0 +1,62 @@
+\SourcePage{696}{678}
+\BookLead{\textsuperscript{new}\,练习 1}\label{exercise:ex:7.1.32:1} 试证:含参变量  $x$  的无穷积分
+
+\[
+f(x) = \int_1^{+\infty} \frac{\arctan(tx)}{t^\alpha} dt \quad (\alpha > 1) \BookTag{exercise:ex:7.1.32:1}{1}
+\]
+
+定义了  $(0, +\infty)$  内的一个可微函数,且满足
+
+\[
+xf'(x) - (\alpha - 1)f(x) + \arctan x = 0. \BookTag{exercise:ex:7.1.32:1}{2}
+\]
+
+(中国科学技术大学)
+
+\BookLead{提示} (用  $M$  判别法.) 原积分\BookLink{eq:exercise:ex:7.1.32:1:1}{(1)}对  $x \in (0, +\infty)$  一致收敛;积分号下求导后,内闭一致收敛.
+
+\BookLead{再提示} 由
+\[
+\left|\frac{\arctan(tx)}{t^\alpha}\right|\leq\frac{\pi}{2t^\alpha}
+\qquad(x>0,\ t>1),
+\]
+及 $\frac{\pi}{2}\int_1^{+\infty}t^{-\alpha}\,dt$ 在 $\alpha>1$ 时收敛，知积分\BookLink{eq:exercise:ex:7.1.32:1:1}{(1)}对 $x\in(0,+\infty)$ 一致收敛。被积函数求导后：
+
+\[
+\left[ \frac{\arctan(tx)}{t^\alpha} \right]'_x = \frac{1}{t^{\alpha-1} [1 + (tx)^2]} \leq \frac{1}{t^{\alpha-1} [1 + (bt)^2]} \quad (\text{因 } x \geq b>0) \quad (\alpha > 1).
+\]
+
+而  $\int_1^{+\infty} \frac{1}{t^{\alpha-1} [1 + (bt)^2]} dt < +\infty$ , 表明  $\forall b>0$ ,积分号下求导后的积分对  $x \geq b$  一致收敛.
+
+于是对  $x \in [b, +\infty)$ ,满足积分号下求导的三项条件,故
+
+\[
+\begin{aligned}
+f'(x)
+&=\int_1^{+\infty}\left[\frac{\arctan(tx)}{t^\alpha}\right]'_x\,dt
+\overset{u=tx}{=}\frac1x\int_x^{+\infty}\left(\frac{x}{u}\right)^{\alpha-1}\,d(\arctan u)\\
+&\overset{\text{分部积分}}{=}
+x^{\alpha-2}\left.\frac{\arctan u}{u^{\alpha-1}}\right|_x^{+\infty}
+-x^{\alpha-2}\int_x^{+\infty}\arctan u\,d\left(\frac1{u^{\alpha-1}}\right)\\
+&=-\frac{\arctan x}{x}
++(\alpha-1)x^{\alpha-2}\int_1^{+\infty}\frac{\arctan(tx)}{t^\alpha x^\alpha}x\,dt\\
+&\overset{\text{式}\BookLink{eq:exercise:ex:7.1.32:1:1}{(1)}}{=}
+\frac1x[-\arctan x+(\alpha-1)f(x)].
+\end{aligned}
+\]
+
+此式两边同乘  $x$ ,再移项,即得(欲证的)式\BookLink{eq:exercise:ex:7.1.32:1:2}{(2)}。
+
+\BookLead{\textsuperscript{new}\,\BookPrintMark{☆}\,练习 2}\label{exercise:ex:7.1.32:2} 设  $f(x)$  有连续导数,反常积分  $\int_0^{+\infty} xf(x) dx$  与  $\int_0^{+\infty} \frac{f(x)}{x} dx$  都收敛,证明:  $I(t) = \int_0^{+\infty} x^tf(x) dx$  在  $(-1, 1)$  内有定义,且有连续的导函数. (北京大学)
+
+(极好的“达标题”.)
+
+\BookLead{证} 1° (先证:  $\forall [\alpha, \beta] \subset (-1, 1), \int_0^{+\infty} x^tf(x) dx$  在  $[\alpha, \beta]$  上一致收敛.)
+
+\[
+I(t) = \int_0^{+\infty} x^tf(x) dx = \int_0^1 x^{t+1} \frac{f(x)}{x} dx + \int_1^{+\infty} x^{t-1} \cdot xf(x) dx \stackrel{\text{i.e.}}{=} I_1 + I_2.
+\]
+
+ $I_1$ :以  $x = 0$  为奇点. 当  $0 < x < 1, t \geq \alpha > -1$  时,固定  $t, x^{t+1}$  对  $x$  单调,且  $0 \leq x^{t+1} < 1$ ,说明  $x^{t+1}$  一致有界. 又已知  $\int_0^1 \frac{f(x)}{x} dx$  收敛(关于  $t$  一致),利用\BookLink{test:7.1:Abel}{Abel 判别法},知  $I_1$  一致收敛(关于  $t \geq \alpha$ ).
+
+ $I_2$ :以  $x=+\infty$  为奇点. 当  $x > 1, t \leq \beta < 1$  时,固定  $t, x^{t-1}$  对  $x$  单调,且  $0 < x^{t-1}\leq\frac{1}{x^{1-\beta}} \leq 1$ (说明一致有界). 又因  $\int_0^{+\infty} xf(x) dx$  收敛(关于  $t$  一致),利用\BookLink{test:7.1:Abel}{Abel 判别法},知  $I_2$  一致收敛(关于  $t \leq \beta < 1$ ).

@@ -1,0 +1,51 @@
+\SourceBoundary{705}{687}\ignorespaces
+积分之后所得(关于  $A$  的)级数,以式\BookLink{eq:ex:7.1.41:1}{(1)}右端的收敛级数为优级数,所以它关于  $A \in (0, + \infty)$  一致收敛,故可令  $A \rightarrow + \infty$ , 逐项取极限得式\BookLink{eq:ex:7.1.41:1}{(1)}(参看下例 \BookLink{ex:7.1.42}{例 7.1.42}).
+
+\BookExample{7.1.42} 若  $f(x) = \sum_{n=0}^{\infty} a_n x^n$  ( $a_n > 0, n = 0, 1, \dots$ ) 的收敛半径为  $+ \infty$ , 且  $\sum_{n=0}^{\infty} a_n n!$  收敛, 则  $\int_0^{+\infty} e^{-x} f(x) dx$  也收敛, 且
+
+\[
+\int_0^{+\infty} e^{-x} f(x) dx = \sum_{n=0}^{\infty} a_n n!. \BookTag{ex:7.1.42}{1}
+\]
+
+(东北师范大学)
+
+\BookLead{解} 因为  $f(x) = \sum_{n=0}^{\infty} a_n x^n$ , 所以
+
+\[
+\int_0^{+\infty} e^{-x} f(x) dx = \lim_{A \rightarrow + \infty} \int_0^A e^{-x} \sum_{n=0}^{\infty} a_n x^n dx. \BookTag{ex:7.1.42}{2}
+\]
+
+因级数收敛半径为  $+ \infty$ , 且因  $e^{-x}$  有界( $e^{-x} \leq 1$ ), 故在  $[0, A]$  上可逐项积分, 继而
+
+\[
+\int_0^{+\infty} e^{-x} f(x) dx = \lim_{A \rightarrow + \infty} \sum_{n=0}^{\infty} a_n \int_0^A x^n e^{-x} dx. \BookTag{ex:7.1.42}{3}
+\]
+
+因  $|a_n \int_0^A x^n e^{-x} dx| \leq a_n \int_0^{+\infty} x^n e^{-x} dx = a_n n!$ , 且已知  $\sum_{n=0}^{\infty} a_n n!$  收敛, 因此\BookLink{eq:ex:7.1.42:3}{(3)}中级数对  $A \in (0, + \infty)$  一致收敛, 式\BookLink{eq:ex:7.1.42:3}{(3)}可逐项取极限, 于是
+
+\[
+\int_0^{+\infty} e^{-x} f(x) dx = \sum_{n=0}^{\infty} a_n \lim_{A \rightarrow + \infty} \int_0^A x^n e^{-x} dx = \sum_{n=0}^{\infty} a_n n!.
+\]
+
+\BookExample*{7.1.43} 求  $f(x) = \int_0^{\frac{\pi}{2}} \ln(1 - x^2 \cos^2 \theta) d\theta$  ( $|x| < 1$ ). (华中师范大学)
+
+\BookLead{解 I} (用积分号下求导.)  $f'(x) = \frac{\pi}{x} \left(1 - \frac{1}{\sqrt{1-x^2}}\right)$（$x\ne0$，另有 $f'(0)=0$） ,  $f(0) = 0$ , 所以
+
+\[
+f(x) = \pi \ln \frac{1 + \sqrt{1-x^2}}{2} \quad (|x| < 1).
+\]
+
+\BookLead{解 II} (级数解法)
+
+\[
+\begin{aligned} f(x) &= \int_0^{\frac{\pi}{2}} \ln(1 - x^2 \cos^2 \theta) d\theta = - \int_0^{\frac{\pi}{2}} \sum_{n=1}^{\infty} \frac{x^{2n}}{n} \cos^{2n} \theta d\theta \\
+&= - \sum_{n=1}^{\infty} \frac{x^{2n}}{n} \int_0^{\frac{\pi}{2}} \cos^{2n} \theta d\theta \\
+&= - \sum_{n=1}^{\infty} \frac{x^{2n}}{n} \cdot \frac{(2n-1)!!}{(2n)!!} \cdot \frac{\pi}{2} = - \frac{\pi}{2} \sum_{n=1}^{\infty} \frac{(2n-1)!!}{n \cdot (2n)!!} x^{2n}.
+\end{aligned}
+\]
+
+\BookLead{注} 比较两结果, 可得  $\ln(1 + \sqrt{1-x^2})$  的 Maclaurin 展开式以及在  $x=0$  处各阶导数的值.
+
+\BookLead{\textsuperscript{new}\,练习}\label{exercise:ex:7.1.43:1} 设实数  $\lambda$ ,  $|\lambda| < 1$ , 求  $f(\lambda) = \int_0^{\pi} \ln(1 + \lambda \cos x) dx$ . (浙江大学)
+
+\BookLead{提示}  $f(\lambda) = \int_0^{\pi} \ln(1 + \lambda \cos x) dx = \int_0^{\frac{\pi}{2}} \ln(1 + \lambda \cos x) dx + \int_{\frac{\pi}{2}}^{\pi} \ln(1 + \lambda \cos x) dx$ .

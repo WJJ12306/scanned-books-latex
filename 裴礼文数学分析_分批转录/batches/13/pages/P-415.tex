@@ -1,0 +1,48 @@
+\SourcePage{415}{397}
+2° 当  $\alpha \leq 0$  时,  $\frac{\ln n}{n^{\alpha+1}} = \frac{\ln n}{n^{\alpha}} \cdot \frac{1}{n} \geq \frac{1}{n}$（$n\geq3$）。因  $\sum \frac{1}{n}$  发散, 故  $\sum_{n=1}^{\infty} \frac{\sqrt[n]{n}-1}{n^{\alpha}}$  发散.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.17:3}\textsuperscript{new}\,\BookCircled{☆}\,\textbf{练习 3}\quad 若正项级数  $\sum_{n=1}^{\infty} a_n$  收敛, 求证:
+
+1)  $\sum_{n=1}^{\infty} a_n^p$  收敛 ( $p > 1$ ); 2)  $\sum_{n=1}^{\infty} \frac{\sqrt[k]{a_n}}{n}$  收敛 ( $2 < k \in \mathbb{N}$ ). (南开大学)
+
+\BookLead{提示} 1)  $\sum_{n=1}^{\infty} a_n$  收敛, 可知  $a_n$  为无穷小 ( $n \rightarrow \infty$ ), 故对  $0 < a_n < 1$  ( $n$  充分大), 当  $p > 1$  时, 有  $0 < a_n^p < a_n$ .
+
+2) 用  $k$  个正数的均值不等式.
+
+\BookLead{再提示} 2)  $\frac{\sqrt[k]{a_n}}{n} = \sqrt[k]{a_n\cdot
+\underbrace{\left[\frac1{n^{k/(k-1)}}\right]\cdots
+\left[\frac1{n^{k/(k-1)}}\right]}_{(k-1)\text{ 个因子}}}$（用均值不等式）
+\[
+\leq \frac{1}{k} \left\{ a_n + \underbrace{\left[ \frac{1}{n^{k/(k-1)}} \right] + \cdots + \left[ \frac{1}{n^{k/(k-1)}} \right]}_{(k-1) \text{ 项}} \right\} = \frac{1}{k} \left[ a_n + \frac{k-1}{n^{k/(k-1)}} \right].
+\]
+而级数  $\frac{1}{k} \sum_{n=1}^{\infty} \left[ a_n + \frac{k-1}{n^{k/(k-1)}} \right]$  收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.17:4}\textsuperscript{new}\,\BookCircled{☆}\,\textbf{练习 4}\quad 判断级数  $\sum_{n=1}^{\infty} \left[ e - \left( 1 + \frac{1}{1!} + \frac{1}{2!} + \cdots + \frac{1}{n!} \right) \right]$  的敛散性. (南开大学)
+
+\BookLead{提示}  $0 < e - \left( 1 + \frac{1}{1!} + \frac{1}{2!} + \cdots + \frac{1}{n!} \right) = R_n(x) \mid_{x=1} $（$e^x$ 在 $x=0$ 处展开并在 $x=1$ 取值）
+\[
+= \frac{e^{\xi}}{(n+1)!} \stackrel{0 < \xi < 1}{\leq} \frac{e}{(n+1)!},
+\]
+而  $\sum_{n=1}^{\infty} \frac{e}{(n+1)!}$  收敛.
+
+\BookExample{5.1.18} 设  $0 < p_1 < p_2 < \cdots < p_n < \cdots$ , 求证:  $\sum_{n=1}^{\infty} \frac{1}{p_n}$  收敛的充要条件为如下级数收敛:  $\sum_{n=1}^{\infty} \frac{n}{p_1 + p_2 + \cdots + p_n}$ .
+
+\BookLead{提示} 当  $n \geq 2$  时,
+
+\[
+p_1 + \cdots + p_n \geq p_{\lfloor \frac{n}{2} \rfloor} + p_{\lfloor \frac{n}{2} \rfloor + 1} + \cdots + p_n \geq \left[ \frac{n}{2} \right] p_{\lfloor \frac{n}{2} \rfloor} \geq \frac{n}{4} p_{\lfloor \frac{n}{2} \rfloor} > 0,
+\]
+
+\[
+0 \leq \frac{1}{p_n} \leq \frac{n}{p_1 + p_2 + \cdots + p_n} \leq \frac{4}{p_{\lfloor \frac{n}{2} \rfloor}},
+\]
+
+并注意
+
+\[
+\sum_{n=2}^{\infty} \frac{1}{p_{\lfloor \frac{n}{2} \rfloor}} = \frac{1}{p_1} + \frac{1}{p_1} + \frac{1}{p_2} + \frac{1}{p_2} + \cdots.
+\]
+
+\BookExample{5.1.19} 设  $a_n > 0 \searrow$ , 试证  $\sum_{n=1}^{\infty} a_n$  与  $\sum_{n=0}^{\infty} 2^n a_{2^n}$  同时敛散.
+
+\BookLead{证} 因为对正项级数, 任意加括号不改变敛散性, 因此由

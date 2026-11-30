@@ -1,0 +1,22 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,every node/.append style={font=\fontsize{10.5}{18}\selectfont},x=28mm,y=28mm]
+\pgfmathsetmacro{\xzero}{sqrt((sqrt(5)-1)/2)}
+\pgfmathsetmacro{\az}{acos(\xzero)}
+\fill[black!27] (1,0) arc[start angle=0,end angle=\az,radius=1] -- (\xzero,0)--cycle;
+\draw[curve] (0,0) circle[radius=1];
+\draw[curve] plot[domain=-1.15:1.15,samples=65] (\x,{\x*\x});
+\draw[curve] plot[domain=-1.15:1.15,samples=65] (\x,{-\x*\x});
+\draw[guide] (\xzero,0)--(\xzero,{\xzero^2}) (.36,0)--(.36,.1296);
+\draw[axis] (-1.39,0)--(1.42,0) node[below] {$x$};
+\draw[axis] (0,-1.32)--(0,1.36) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\ytick{1}{1}\xtick{.36}{x_1}\xtick{\xzero}{x_0}\xtick{1}{1}
+\fpoint{\xzero,{\xzero^2}}
+\node[right] at (\xzero,{\xzero^2}) {$A$};
+\node[above right] at (.46,.07) {$D_1$};
+\node[above left] at (-.42,1.24) {$x^2+y^2=1$};
+\node[above right] at (.68,1.07) {$y=x^2$};
+\end{tikzpicture}
+\end{document}

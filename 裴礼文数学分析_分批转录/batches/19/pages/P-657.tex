@@ -1,0 +1,76 @@
+\SourcePage{657}{639}
+上式又等于
+\[
+ \frac{-1}{(bx + cy + e)^3} \bigl[(ax^2+2bxy+cy^2+2dx+2ey)(ac-b^2)+ae^2-2bed+cd^2\bigr]
+\]
+
+利用原始方程,得
+
+\[
+y'' = \frac{-1}{(bx + cy + e)^3} [ (-f)(ac - b^2) + ae^2 - 2bed + cd^2 ] = \frac{\Delta}{(bx + cy + e)^3}.
+\]
+
+原始方程可写为
+
+\[
+cy^2 + 2bxy + 2ey = -(ax^2 + 2dx + f). \BookTag{exercise:6.4.15}{4}
+\]
+
+利用式\BookLink{eq:exercise:6.4.15:4}{(4)},可将 $(y'')^{-\frac{2}{3}}$ 写成 $x$ 的至多二次的多项式(如下):
+
+\[
+\begin{aligned} (y'')^{-\frac{2}{3}} &= \Delta^{-\frac{2}{3}}(bx + cy + e)^2 = \Delta^{-\frac{2}{3}} [ b^2x^2 + \underline{c^2y^2} + e^2 + 2(\underline{bx \cdot cy + cy \cdot e} + ebx) ] \\ &= \Delta^{-\frac{2}{3}} [ b^2x^2 + e^2 + 2ebx + c(\underline{cy^2 + 2bxy + 2ey}) ] \\ &\overset{\text{式\BookLink{eq:exercise:6.4.15:4}{(4)}}}{\equiv} \Delta^{-\frac{2}{3}} [ b^2x^2 + e^2 + 2bex - c(\underline{ax^2 + 2dx + f}) ]. \end{aligned}
+\]
+
+该式是 $x$ 的至多二次的多项式.可见: $(y'')^{-\frac{2}{3}}$ 对 $x$ 的三阶导数必为0.证毕.
+
+\BookLead{注} 每次求导之后,其变量仍然满足原方程,常常可用原方程化简计算结果.若忘记这一点,有些题目很难得到欲求的结果,本题很典型.
+
+\BookExercise{6.4.16} 设  $e^{\frac{u}{x}} \cos \frac{v}{y} = \frac{x}{\sqrt{2}}, \quad e^{\frac{u}{x}} \sin \frac{v}{y} = \frac{y}{\sqrt{2}}.$ 
+
+求 $du, dv, d^2u$ 和 $d^2v$ 在 $x=1,\ y=1,\ u=0,\ v=\pi/4$ 时的表达式.
+
+\[
+\left\langle\begin{gathered} du = \frac{dx + dy}{2}, dv=\tfrac12(dy-dx)+\tfrac{\pi}{4}dy,\\ d^2u=(dx)^2,\ d^2v=\tfrac12(dy-dx)^2\end{gathered}\right\rangle
+\]
+
+\BookLead{提示} (小窍门:动手之前,先想想算式能不能简化;微分之后不忙整理,代入数字变简单后再整理;若分母能去掉,尽量先去分母.)这里先将算式化简:
+
+\[
+\text{两式平方和:} \quad e^{\frac{2u}{x}} = \frac{x^2 + y^2}{2}. \BookTag{exercise:6.4.16}{1}
+\]
+
+\[
+\text{两式相除:} \quad \tan \frac{v}{y} = \frac{y}{x}. \BookTag{exercise:6.4.16}{2}
+\]
+
+\BookLead{再提示} 1° 对式\BookLink{eq:exercise:6.4.16:1}{(1)}微分：
+\[
+ e^{\frac{2u}{x}} \left( 2 \frac{x du - u dx}{x^2} \right) = x dx + y dy. \BookTag{exercise:6.4.16}{3}
+\]
+
+在式\BookLink{eq:exercise:6.4.16:3}{(3)}中令 $x = y = 1, u = 0$ ,得
+
+\[
+\underline{\underline{du \mid_{x=y=1, u=0} = \frac{dx + dy}{2}}}. \BookTag{exercise:6.4.16}{4}
+\]
+
+(下面求二阶微分, $d^2u$ .)将式\BookLink{eq:exercise:6.4.16:3}{(3)}写为
+
+\[
+2e^{\frac{2u}{x}}(xdu - u dx) = x^3 dx + x^2 y dy,
+\]
+
+对此式两端同时求微分,得
+
+\[
+2e^{\frac{2u}{x}} \left[ \frac{2(x du - u dx)^2}{x^2} + x d^2u \right] = 3x^2(dx)^2 + 2xy dx dy + x^2(dy)^2.
+\]
+
+代入 $x = y = 1, u = 0$ ,并注意式\BookLink{eq:exercise:6.4.16:4}{(4)},得 $\underline{\underline{d^2u \mid_{x=y=1, u=0} = (dx)^2}}.$ 
+
+2° 由式\BookLink{eq:exercise:6.4.16:2}{(2)} $\tan(v/y)=y/x$，得
+\[
+ \frac{1}{\cos^2 \frac{v}{y}} \frac{y dv - v dy}{y^2} = \frac{x dy - y dx}{x^2},
+\]
+即

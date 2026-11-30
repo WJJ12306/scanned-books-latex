@@ -1,0 +1,37 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.4mm,y=9.8mm]
+\def\eps{.46}
+\def\step{.78}
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{3.05/(#1+.28)^.83}}
+\foreach \shift/\p in {0/a,75/b}{
+ \begin{scope}[xshift=\shift mm]
+ \draw[axis] (-.53,0) -- (6.31,0) node[right] {$x$};
+ \draw[axis] (0,-.16) -- (0,4.65) node[above] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \def\casea{a}
+ \foreach \i in {0,...,6}{
+  \pgfmathsetmacro{\xx}{\eps+\i*\step}
+  \ifx\p\casea \def\leftedge{\xx}\def\rightedge{\xx+\step}
+  \else \def\leftedge{\xx-\step}\def\rightedge{\xx}\fi
+  \path[hatch] ({\leftedge},0) rectangle ({\rightedge},{fx(\xx)});
+  \draw[edge line] ({\leftedge},0) rectangle ({\rightedge},{fx(\xx)});
+ }
+ \draw[curve,domain=.25:5.46,samples=71] plot (\x,{fx(\x)});
+ \node[above right] at (2.68,{fx(2.68)}) {$y=f(x)$};
+ \node[below] at (\eps,0) {$\varepsilon_n$};
+ \draw[edge line] ({\eps+\step},0) -- ++(0,-7bp)
+ node[below] {$\varepsilon_n+\frac1n$};
+ \node[below=6bp] at ({\eps+6*\step},0) {$\varepsilon_n+\frac{n-1}n$};
+ \ifx\p\casea
+  \node[below] at ({7*\step},0) {$1$};
+ \else
+  \draw[edge line] ({\eps-\step},0) -- ++(-2bp,-9bp)
+    node[below] {$\varepsilon_n-\frac1n$};
+ \fi
+ \node at (2.93,-1.37) {(\p)};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

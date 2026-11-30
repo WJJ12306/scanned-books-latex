@@ -1,0 +1,52 @@
+\SourcePage{122}{104}
+$\xi$ 是 $\{x_n\}$ 的（非平凡）极限点
+
+$\Longleftrightarrow$ $\forall\varepsilon>0$，在 $\xi$ 的空心邻域 $\dot U(\xi,\varepsilon)$ 里含有 $\{x_n\}$ 中至少一项
+
+$\Longleftrightarrow$ $\forall\varepsilon>0$，在 $\xi$ 的邻域 $U(\xi,\varepsilon)$ 里含有 $\{x_n\}$ 中（异于 $\xi$）至少一项。
+
+这里，非平凡是指可以取各项均异于 $\xi$ 的子列收敛到 $\xi$。
+
+\BookLead{注} 数列是一串实数，按编码有前后次序之分，数集是一堆数，各数之间没有先后之分，也未必是可数集，因而未必能排成数列。反之，数列 $\{x_n\}$ 如果不管它的编码，它就是一数集。数值相等的项（不管多少个）都看成集合里的一个数。
+
+常数数列（各项相等，等于某一实数），如 $x_n=8$（$n=1,2,\dots$），作为集合，就只是一个孤立点 $\{8\}$。
+
+对给定数集中的点，孤立点的定义与聚点恰好相反。建议读者（利用 $\varepsilon$ 邻域）严格写出孤立点的定义。
+
+例如，数列 $\{x_n\}$：$x_n=(-1)^n$（$n=1,2,\dots$），将它看作集合，它是两点集：$\{-1,1\}$，而且 $-1$ 和 $1$ 都是 $\{x_n\}$ 的（平凡）极限点。
+
+请注意，一个数列的全体极限点未必是可数集。例如：$[0,1]$ 的每个点都是如下数列的极限点，而以后学了“实变函数”就知道：$[0,1]$ 是不可数集：
+\[
+\frac12,\frac13,\frac23,\frac14,\frac24,\frac34,\frac15,\frac25,\frac35,\frac45,\frac16,\dots
+\]
+（此数列由 $(0,1)$ 中全部有理数组成）。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.8.6}\textsuperscript{new}\,\textbf{例 1.8.6}\quad 证明：若 $M$ 是由数列 $\{x_n\}$ 的极限点构成的集合，则 $M$ 的聚点必是 $\{x_n\}$ 的极限点。
+
+\BookLead{证} 设 $\xi$ 是 $M$ 的聚点，则 $\forall\varepsilon>0$，存在 $m_\xi\in M$（$m_\xi\ne\xi$），使得
+\begin{equation*}
+m_\xi\in\left(\xi-\frac{\varepsilon}{2},\xi+\frac{\varepsilon}{2}\right).
+\BookTag{1.8.6}{1}
+\end{equation*}
+既然 $m_\xi\in M$（$m_\xi\ne\xi$），说明 $m_\xi$ 是 $\{x_n\}$ 的极限点，因此存在无穷多项 $x_{n_k}$ 使得
+\begin{equation*}
+x_{n_k}\in\left(m_\xi-\frac{\varepsilon}{2},m_\xi+\frac{\varepsilon}{2}\right).
+\BookTag{1.8.6}{2}
+\end{equation*}
+根据\BookLink{eq:1.8.6:1}{式（1）}和\BookLink{eq:1.8.6:2}{式（2）}，得
+\[
+|x_{n_k}-\xi|\leq |x_{n_k}-m_\xi|+|m_\xi-\xi|
+<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+表明 $x_{n_k}\in(\xi-\varepsilon,\xi+\varepsilon)=U(\xi,\varepsilon)$（$k=1,2,\dots$）。故 $\xi$ 是 $\{x_n\}$ 的极限点。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:1.8.6:1}\textsuperscript{new}\,\textbf{练习}\quad
+是否存在数列 $\{x_n\}$，其极限点的集合为 $M=\left\{1,\dfrac12,\dfrac13,\dots\right\}$，说明理由。（北京大学）
+
+\BookLead{提示} 不存在。因为 $\lim_{n\to\infty}\dfrac1n=0$，说明 $0$ 是 $M=\left\{1,\dfrac12,\dfrac13,\dots\right\}$ 的一个聚点。而 $M$ 是 $\{x_n\}$ 的极限点组成的集合，根据\BookLink{ex:1.8.6}{已有结论}：“极限点构成的集合的聚点仍是 $\{x_n\}$ 的极限点”。因此“$0$”应是 $\{x_n\}$ 的极限点，应当属于 $M$。但所给的 $M$ 不含 $0$，矛盾。故此种 $\{x_n\}$ 不存在！
+
+\BookLead{注} 同理，若要求数列极限点的集合是：
+\[
+\left\{\frac12,\frac13,\frac23,\frac14,\frac24,\frac34,\frac15,\frac25,\frac35,\frac45,\frac16,\dots\right\},
+\]
+则这种数列也不存在。

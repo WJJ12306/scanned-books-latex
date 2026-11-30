@@ -1,0 +1,44 @@
+\SourcePage{479}{461}
+\BookLead{证} $\forall\,q:\ 0<q<1$，考虑内闭区间 $[-q,q]\subset(-1,1)$。因
+\[
+\left|\left(x+\frac1n\right)^n\right|\leq\left(|x|+\frac1n\right)^n
+\leq\left(q+\frac1n\right)^n\quad(\forall\,x\in[-q,q]),
+\]
+且 $\displaystyle\sum_{n=1}^{\infty}\left(q+\frac1n\right)^n$ 收敛（因为 $\sqrt[n]{\left(q+\frac1n\right)^n}\to q<1$（$n\to\infty$）），所以 $\displaystyle\sum_{n=1}^{\infty}\left(x+\frac1n\right)^n$ 在 $[-q,q]$ 上一致收敛。由 $q$ 的任意性，由\BookLink{thm:5.2:continuity:3}{定理 3}可知 $f(x)=\displaystyle\sum_{n=1}^{\infty}\left(x+\frac1n\right)^n$ 在 $(-1,1)$ 内连续。
+
+\BookLead{注} 该级数在 $(-1,1)$ 内收敛，但非一致收敛。因此本例不能直接使用\BookLink{thm:5.2:continuity:1}{定理 1}。
+
+和函数连续性定理还可用于推断非一致收敛。如
+
+\BookExample*{5.2.44} 证明：$\displaystyle\sum_{n=1}^{\infty}\dfrac{x}{(1+x^2)^n}$ 在 $(0,+\infty)$ 内非一致收敛。
+
+\BookLead{证} 当 $x=0$ 时，级数和为 $0$；当 $x\ne0$ 时，级数是等比级数。所以
+\[
+S(x)=\sum_{n=1}^{\infty}\frac{x}{(1+x^2)^n}
+=\begin{cases}
+0,&\text{当 }x=0\text{ 时，}\\
+\dfrac1x,&\text{当 }x\ne0\text{ 时。}
+\end{cases}
+\]
+$S(x)$ 在 $x=0$ 处间断，因此该级数在 $[0,+\infty)$ 上不一致收敛（\BookLink{thm:5.2:continuity:1}{定理 1}），进而在 $(0,+\infty)$ 内也不一致收敛（因为：假若在 $(0,+\infty)$ 内一致收敛，加之级数在 $x=0$ 处收敛，便可推知级数在 $[0,+\infty)$ 上一致收敛，矛盾）。
+
+\Needspace{5\baselineskip}
+\BookHeading{c.\quad 和函数的可微性与逐项求导}\phantomsection\label{thm:5.2:derivative}
+
+\BookLead{要点} 若要证明 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在区间 $I$ 上可微，且可逐项求导，即在 $I$ 上，
+$\left(\displaystyle\sum_{n=1}^{\infty}u_n(x)\right)'=\displaystyle\sum_{n=1}^{\infty}u_n'(x)$，只要证明如下三条即可：
+
+1）级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 上收敛（或者只要验证在 $I$ 上至少有一个收敛点）；
+
+2）$u_n(x)$ 在 $I$ 上有连续导数（$n=1,2,\dots$）；
+
+3）$\displaystyle\sum_{n=1}^{\infty}u_n'(x)$ 在 $I$ 上一致收敛（或在 $I$ 的任一内闭区间上一致收敛）。
+
+（对于函数序列，有类似叙述。）
+
+\BookExample*{5.2.45} 证明：$f(x)=\displaystyle\sum_{n=1}^{\infty}ne^{-nx}$ 在 $(0,+\infty)$ 内收敛，但不一致收敛，而和函数在 $(0,+\infty)$ 内无穷次可微。
+
+\BookLead{证 I} $1^\circ$ $\forall\,x\in(0,+\infty)$，因 $n^2\cdot ne^{-nx}\to0$（$n\to\infty$），所以 $\displaystyle\sum_{n=1}^{\infty}ne^{-nx}$ 收敛。
+
+$2^\circ$ $\forall\,n\in\mathbb N$，因 $ne^{-nx}\to n\ne0$（$x\to0^+$），所以在 $(0,+\infty)$ 上，级数通项 $ne^{-nx}$ 不一致趋于 $0$（$n\to\infty$）。从而 $\displaystyle\sum_{n=1}^{\infty}ne^{-nx}$ 在 $(0,+\infty)$ 内非一致收敛。
+\par

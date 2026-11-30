@@ -1,0 +1,42 @@
+\SourcePage{571}{553}
+\BookLead{证} 条件 1） 表明:  $\forall \theta \in [0, 2\pi]$ ,  $\forall \varepsilon > 0$ ,  $\exists \delta = \delta(\theta, \varepsilon) > 0$ , 当  $0 < r < \delta$  时, 有  $|f(x, y)| < \varepsilon$ . (注意: 这里的  $\delta$  不仅依赖  $\varepsilon$ , 还依赖  $\theta$ , 而  $\theta \in [0, 2\pi]$  有无穷多个选择, 因此未必存在最小的  $\delta > 0$ . 必须求助条件 2). )
+
+在条件 2) 里: 记  $(x, y) = (r\cos \alpha, r\sin \alpha)$ ,  $(x_0, y_0) = (r\cos \beta, r\sin \beta)$ ,  $r > 0$ , 则
+
+\[
+\left| \arctan \frac{x_0y - xy_0}{xx_0 + yy_0} \right| = \left| \arctan \frac{\sin(\alpha - \beta)}{\cos(\alpha - \beta)} \right| =|\alpha-\beta| \quad (|\alpha-\beta|<\pi/2),
+\]
+
+这里  $\alpha, \beta$  分别是点  $(x, y)$   $(x_0, y_0)$  的辐角. 于是由条件 2) 知:  $\forall \varepsilon > 0$ ,  可取 $\delta_0=\min\{\pi/2,\varepsilon/(2M)\}>0$ , 当  $|\alpha - \beta| < \delta_0$  时, 有
+
+\[
+|f(x, y) - f(x_0, y_0)| \leq M \left| \arctan \frac{x_0y - xy_0}{xx_0 + yy_0} \right| = M |\alpha - \beta| < M \frac{\varepsilon}{2M} = \frac{\varepsilon}{2}. \BookTag{6.1.15}{1}
+\]
+
+(称原点出发的射线为经线, (原点为圆心的)同心圆为纬线, 那么条件 1) 表明:“在同一条经线上的任一点  $(x, y)$ , 当其向径  $r$  充分小时, 对应的函数值就能任意小; 条件 2) 表明:“在同一纬线上的两点, 若它们辐角之差充分小, 则对应的函数值相差也能任意小. ”)
+
+现从原点出发, 画出  $n$  条射线, 将平面  $\mathbf{R}^2$  均匀分为  $n$  个相等的扇形. 取  $n$  充分大, 使得每个扇形的辐角  $\gamma$  足够小, 以至于  $\gamma=2\pi/n<\delta_0$，即取 $n>2\pi/\delta_0$ . 此时, 平面  $\mathbf{R}^2$  被等分成  $n$  个扇形, 第  $i$  号射线  $\ell_i$  的辐角记为“ $i\gamma$ ”, 第  $i$  个扇形里的任意点  $(x, y) = (r\cos \alpha, r\sin \alpha)$ , 辐角  $\alpha$  满足:  $(i-1)\gamma < \alpha \leq i\gamma$  ( $i = 1, 2, \dots, n$ ). 根据条件 1), 在  $\ell_i$  上,  $\forall \varepsilon > 0$ ,  $\exists \delta_i > 0$ , 当  $r < \delta_i$  时, 有
+
+\[
+|f(x_i, y_i)| = |f(r\cos \alpha_i, r\sin \alpha_i)| < \frac{\varepsilon}{2}, \quad (x_i, y_i) \in \ell_i \quad (i=1,2,\dots,n). \BookTag{6.1.15}{2}
+\]
+
+令  $\delta = \min\{\delta_i\mid i=1,2,\dots,n\}$ , 则  $(x, y) = (r\cos \alpha, r\sin \alpha) \in \mathbf{R}^2$  (必落在某个扇形里, 例如在第  $i$  个(扇形)里) 与射线  $\ell_i$  上向径为  $r$  的点  $(x_i, y_i) = (r\cos \alpha_i, r\sin \alpha_i)$  的辐角差:  $|\alpha - \alpha_i| \leq \gamma = \frac{2\pi}{n}$ . 因此当  $r < \delta$  时, （由式\BookLink{eq:6.1.15:1}{（1）}和\BookLink{eq:6.1.15:2}{（2）}） 有
+
+\[
+|f(x, y)| \leq |f(x, y) - f(x_i, y_i)| + |f(x_i, y_i)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+ $\lim_{r \rightarrow 0} f(x, y) = 0$  获证.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:6.1.15:1}\textbf{\BookPrintMark{☆} 练习}\quad 设点  $M(x, y)$  沿任意路径趋向  $M_0(x_0, y_0)$  时, 函数  $f(x, y)$  的极限恒为  $A$ , 试证
+
+\[
+\lim_{M\to M_0} f(x, y) = A.
+\]
+
+\BookLead{证} （反证法）若  $f(x,y)\not\to A$（当  $x \rightarrow x_0$ ,  $y \rightarrow y_0$  时), 则  $\exists \varepsilon_0 > 0$  及点列  $\{M_n\}$  ( $M_n \rightarrow M_0$ , 当  $n \rightarrow \infty$  时) 使得  $|f(M_n) - A| \geq \varepsilon_0$  ( $n = 1, 2, \dots$ ). 如此顺序用直线段将 $M_1,M_2,M_3,\dots$ 连成折线 $L$（若某段经过 $M_0$，便在该段附近稍作绕行） , 则  $M$  沿  $L$  趋向  $M_0$  时,  $f(x,y)\not\to A$，与已知条件矛盾.
+
+\BookNewExample{6.1.16} 已知函数  $f(x, y)$  定义在  $D = (a, b) \times [c, d]$  上, 且
+
+(i)  $x$  固定时, 对  $y$  连续;

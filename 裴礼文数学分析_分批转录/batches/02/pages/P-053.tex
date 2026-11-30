@@ -1,0 +1,60 @@
+\SourcePage{053}{35}
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:1.3.12:2}%
+\textsuperscript{new}\,\textbf{练习 2}\quad
+若 $f'(0)=0$，$f''(0)=1$，$f''(x)$ 在 $x=0$ 处连续，求
+$\displaystyle\lim_{x\to0}\frac{f(x)-f(\ln(1+x))}{x^3}$。（浙江大学）
+
+\BookLead{解}
+\[
+\begin{aligned}
+\lim_{x\to0}\frac{f(x)-f(\ln(1+x))}{x^3}
+&\overset{\text{L'Hospital 法则}}{=}\lim_{x\to0}\frac{f'(x)-f'(\ln(1+x))/(1+x)}{3x^2}\\
+&=\lim_{x\to0}\frac{xf'(x)}{3x^2(1+x)}
+  +\lim_{x\to0}\frac{f'(x)-f'(\ln(1+x))}{3x^2(1+x)}\\
+&\overset{\text{记}}{=}I_1+I_2.
+\end{aligned}
+\]
+注意到
+\[
+\lim_{x\to0}\frac{f'(x)}x\overset{f'(0)=0}{=}
+\lim_{x\to0}\frac{f'(x)-f'(0)}x=f''(0)\overset{\text{已知}}{=}1,
+\]
+知
+\[
+I_1=\lim_{x\to0}\frac{xf'(x)}{3x^2(1+x)}=\frac13.
+\]
+对 $I_2$ 的分子，利用 Lagrange 定理。存在 $\xi:\ln(1+x)<\xi<x<1$，使得
+\[
+\begin{aligned}
+I_2&=\lim_{x\to0}\frac{f'(x)-f'(\ln(1+x))}{3x^2(1+x)}
+ \overset{\text{Lagrange 定理}}{=}\lim_{x\to0}\frac{f''(\xi)[x-\ln(1+x)]}{3x^2(1+x)}\\
+&=\lim_{x\to0}\frac{f''(\xi)\left[x-\left(x-\frac12 x^2+o(x^2)\right)\right]}{3x^2(1+x)}
+ =\frac16.
+\end{aligned}
+\]
+（最后是因 $x\to0$ 时，$\xi\to0$，故 $f''(\xi)\to f''(0)=1$。）于是原极限
+\[
+\lim_{x\to0}\frac{f(x)-f(\ln(1+x))}{x^3}=I_1+I_2=\frac13+\frac16=\frac12.
+\]
+
+\BookHeading{\BookPrintMark{☆}\,b. 利用 Taylor 公式求极限}
+
+这是另一个十分有效的求极限的方法。
+
+\BookExample{1.3.13} 求下列极限：
+
+1）$\displaystyle\lim_{x\to0}\frac{\frac{x^2}2+1-\sqrt{1+x^2}}{(\cos x-e^{x^2})\sin x^2}$；（华中科技大学）
+
+2）$\displaystyle\lim_{x\to0^+}\frac{e^x-1-x}{\sqrt{1-x}-\cos\sqrt{x}}$；（华中师范大学）
+
+3）$\displaystyle\lim_{n\to\infty}n\left[e-\left(1+\frac1n\right)^n\right]$（要求不用 L'Hospital 法则）；（北京大学）
+
+4）$\displaystyle\lim_{n\to\infty}\left[\frac{f\left(a+\frac1n\right)}{f(a)}\right]^n$（其中函数 $f(x)$ 在点 $a$ 可导，且 $f(a)\ne0$）；（清华大学，南开大学，北京大学）
+
+*\,5）$\displaystyle\lim_{n\to\infty}n\sin(2\pi n!e)$。\hfill《$2\pi$》
+
+\BookLead{解} 1）
+\[
+\text{原式}=\lim_{x\to0}\frac{\frac18x^4+o(x^4)}{\big(-\frac32x^2-\frac{11}{24}x^4+o(x^4)\big)(x^2+o(x^4))}
+=-\frac1{12}.
+\]

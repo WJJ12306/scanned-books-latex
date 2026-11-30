@@ -1,0 +1,25 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=12.5mm,y=12.5mm]
+% Boundary circle of excluded disk; the dashed path joins A,B,C in the domain.
+\path[region] (0,0) circle[radius=1];
+\draw[axis] (-1.38,0)--(2.6,0) node[right] {$x$};
+\draw[axis] (0,-1.25)--(0,2.46) node[above] {$y$};
+\draw[curve] (0,0) circle[radius=1];
+\draw[guide] (2,0)--(2,2)--(0,2);
+\fpoint{2,0}\fpoint{2,2}\fpoint{0,2}
+\node[below right] at (2,0) {$A(2,0)$};
+\node[above right] at (2,2) {$B(2,2)$};
+\node[above right] at (0,2) {$C(0,2)$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{document}

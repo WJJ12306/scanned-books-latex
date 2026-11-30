@@ -1,0 +1,53 @@
+\SourcePage{543}{525}
+\[
+\frac{1}{2} |\sin x| = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_{2n} \cos 2nx,
+\]
+
+其中  $a_{2n} = \frac{4}{\pi} \int_0^{\frac{\pi}{2}} \frac{1}{2} \sin x \cos 2nx dx = -\frac{2}{(4n^2 - 1) \pi}$ .
+
+所以  $f(x) = \frac{\sin x}{2} + \frac{1}{\pi} + \frac{2}{\pi} \sum_{n=1}^{\infty} \frac{\cos 2nx}{1 - 4n^2} \quad (-\pi\le x\le \pi)$ .
+
+\BookExample*{5.4.11} 1) 将周期为  $2\pi$  的函数  $f(x) = \frac{1}{4}x(2\pi - x) , x \in [0, 2\pi]$  展开为 Fourier 级数, 并由此求出  $\sum_{n=1}^{\infty} \frac{1}{n^2}$ ;
+
+2) 通过 Fourier 级数的逐项积分求出  $\sum_{n=1}^{\infty} \frac{1}{n^4}$ . (复旦大学)
+
+\BookLead{解} 1) 
+\[
+a_0 = \frac{1}{\pi} \int_0^{2\pi} \frac{1}{4}x(2\pi - x) dx = \frac{1}{3} \pi^2,
+\]
+
+\[
+a_n = \frac{1}{\pi} \int_0^{2\pi} \frac{1}{4}x(2\pi - x) \cos nx dx = -\frac{1}{n^2} ,
+\]
+
+\[
+b_n = \frac{1}{\pi} \int_0^{2\pi} \frac{1}{4}x(2\pi - x) \sin nx dx = 0 \quad (n = 1, 2, \dots) ,
+\]
+
+且  $f(x) = \frac{1}{4}x(2\pi - x)$  在  $[0, 2\pi]$  上处处可导,  $f(0+0) = f(2\pi-0)$ , 根据收敛定理, 有
+
+\[
+\frac{1}{4}x(2\pi - x) = \frac{1}{6} \pi^2 - \sum_{n=1}^{\infty} \frac{1}{n^2} \cos nx \quad (x \in [0, 2\pi]). \BookTag{5.4.11}{1}
+\]
+
+令  $x=0$ , 可得  $\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$ . (此结果多次被用到.)
+
+2) 将\BookLink{eq:5.4.11:1}{（1）}中常数项移至左端, 根据 Fourier 级数逐项积分的定理, 有
+
+\[
+\int_0^x \left[ \frac{1}{4}t(2\pi - t) - \frac{1}{6} \pi^2 \right] dt = - \sum_{n=1}^{\infty} \frac{1}{n^2} \int_0^x \cos nt\,dt ,
+\]
+
+即  $\frac{1}{6} \pi^2 x - \frac{1}{4} \pi x^2 + \frac{x^3}{12} = \sum_{n=1}^{\infty} \frac{1}{n^3} \sin nx$ .
+
+此式为左端函数的 Fourier 展开式.
+
+同理继续逐项积分两次, 得
+
+\[
+-\frac{1}{36} \pi^2 x^3 + \frac{1}{48} \pi x^4 - \frac{x^5}{240} = \sum_{n=1}^{\infty} \frac{1}{n^4} \left( \frac{\sin nx}{n} - x \right) , x \in [0, 2\pi] .
+\]
+
+令  $x=2\pi$ , 可得  $\sum_{n=1}^{\infty} \frac{1}{n^4} = \frac{1}{90} \pi^4$ .
+
+\BookExample{5.4.12} 设  $f(x)$  是以  $2\pi$  为周期的连续偶函数, 它的 Fourier 级数为  $f(x) \sim \frac{a_0}{2}$

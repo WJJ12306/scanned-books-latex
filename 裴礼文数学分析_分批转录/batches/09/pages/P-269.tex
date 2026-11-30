@@ -1,0 +1,47 @@
+\SourcePage{269}{251}
+\noindent（南开大学）
+
+\BookLead{提示}
+\begin{equation}
+a_n\overset{\text{记}}{=}\frac1n\sum_{k=1}^n(-1)^{k+1}f\left(\frac{k}{n}\right).
+\BookTag{ex:4.1.1:practice}{2}
+\end{equation}
+（\BookLink{eq:ex:4.1.1:practice:2}{式（2）}比\BookLink{eq:ex:4.1.1:practice:1}{（1）}多一项 $\frac{(-1)^{n+1}}n f(\frac nn)$），但 $\lim_{n\to\infty}\frac{(-1)^{n+1}}n f(\frac nn)=0$，故“原问题”等价于证明 $\lim_{n\to\infty}a_n=0$。
+
+\BookLead{证 I}
+\[
+a_n=\begin{cases}
+\displaystyle\frac1n\sum_{k=1}^n f\left(\frac{k}{n}\right)-\frac2n\sum_{k=1}^m f\left(\frac{2k}{n}\right),& n=2m,\\
+\displaystyle\frac1n\sum_{k=1}^n f\left(\frac{k}{n}\right)-\frac2n\sum_{k=1}^m f\left(\frac{2k}{n}\right),& n=2m+1.
+\end{cases}
+\]
+（\textbf{注}　意思是
+\[
+\begin{aligned}
+b_1-b_2+b_3-b_4&=(b_1+b_2+b_3+b_4)-2(b_2+b_4),\\
+b_1-b_2+b_3-b_4+b_5&=(b_1+b_2+b_3+b_4+b_5)-2(b_2+b_4).
+\end{aligned}
+\]
+）
+注意到 $\frac1n\sum_{k=1}^n f(\frac{k}{n})\to\int_0^1 f(x)\,dx\overset{\text{记}}{=} I$（当 $n\to\infty$ 时）。
+
+$\frac2n\sum_{k=1}^m f(\frac{2k}{n})$ 的构造是：先将 $[0,1]$ 作 $n$ 等分，然后从左至右每两个小区间合并成为一个新的小区间，新小区间长度为 $\frac2n$，$\xi_k$ 取（第 $k$ 个新小区间的）右端点 $\frac{2k}{n}$。若 $n=2m$，这就是 $\int_0^1 f(x)\,dx$ 的一个积分和；若 $n=2m+1$，补上末段对应的 $\frac1n f(1)$ 即成为一个积分和。故 $\frac2n\sum_{k=1}^m f(\frac{2k}{n})\to I$，至此有 $\lim_{n\to\infty}a_n=I-I=0$。
+
+\BookLead{证 II}在 $[0,1]$ 上，$f(x)$ 连续，可积。根据可积的充要条件，分划的最大区间长度趋于零时，$\sum_i \omega_i\Delta x_i\to0$（其中 $\omega_i$ 是 $f$ 在第 $i$ 个小区间上的振幅）。
+
+在\BookLink{eq:ex:4.1.1:practice:2}{式（2）}中将 $a_n$ 相邻正、负两项合并，则
+\[
+\left|\frac1n f\left(\frac{2k-1}{n}\right)-\frac1n f\left(\frac{2k}{n}\right)\right|
+\le\frac{\omega_k}{n},
+\]
+其中 $\omega_k$ 取在端点为 $(2k-2)/n,2k/n$ 的区间上。由证 I 所用的分划，
+\[
+\begin{aligned}
+|a_{2m}|&\le \frac12\sum_{k=1}^m\omega_k\frac{2}{2m}\longrightarrow0,\\
+|a_{2m+1}|&\le\frac12\sum_{k=1}^m\omega_k\frac{2}{2m+1}
++\frac{|f(1)|}{2m+1}\longrightarrow0.
+\end{aligned}
+\]
+于是，$\lim_{n\to\infty}a_n=0$（见\BookLink{ex:1.2.13}{例 1.2.13}）。\BookLink{eq:ex:4.1.1:practice:1}{式（1）}获证。
+
+作为练习：试利用一致连续，通过 $\varepsilon$-$\delta$、$\varepsilon$-$N$ 方法证明上述结论。

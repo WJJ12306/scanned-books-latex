@@ -1,0 +1,46 @@
+\SourceBoundary{577}{559}
+一满足时,  $f(x, y)$  全面连续:
+
+1)  $f(x, y)$  对  $x$  连续关于  $y$  一致(即  $\forall x_0, \forall \varepsilon > 0, \exists \delta = \delta(\varepsilon, x_0) > 0$ (与  $y$  无关), 当  $|x - x_0| < \delta$  时, 对一切  $y$  恒有  $|f(x, y) - f(x_0, y)| < \varepsilon$ );
+
+2)  $f(x, y)$  对  $y$  连续关于  $x$  一致;
+
+3) 特别, 若对其中一个变量满足 Lipschitz 条件(例如对  $y$  满足 Lipschitz 条件, 即  $\exists L > 0$ , 使得  $\forall y_1, y_2, x$ , 有  $|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|$ );
+
+4) 设所考虑的范围是某个有界闭区域  $D$ , 而  $f$  在包含 $D$ 的某个开区域 $G$ 上有定义且分别连续, 且在  $G$  上对变量  $x$  或  $y$  满足局部 Lipschitz 条件(例如对  $y$  满足局部 Lipschitz 条件, 即  $\forall (x_0, y_0) \in G$ , 存在邻域  $U \subset G$  及  $L > 0$  使得  $\forall (x, y_1), (x, y_2) \in U$ , 有  $|f(x, y_1) - f(x, y_2)| \leq L|y_1 - y_2|$ ).
+
+\BookLead{证} 1） $\forall (x_0, y_0), \forall \varepsilon > 0, \exists \delta_1 = \delta_1(\varepsilon, x_0) > 0$ (与  $y$  无关), 当  $|x - x_0| < \delta_1$  时, 对一切  $y$  有  $|f(x, y) - f(x_0, y)| < \frac{\varepsilon}{2}$ . 又因  $(x_0, y_0)$  处  $f(x_0, y)$  对  $y$  连续, 故对此  $\varepsilon > 0$ ,  $\exists \delta_2 > 0$  使得  $|y - y_0| < \delta_2$  时, 有  $|f(x_0, y) - f(x_0, y_0)| < \frac{\varepsilon}{2}$ .
+
+取  $\delta = \min\{\delta_1, \delta_2\}$ , 则  $|x - x_0| < \delta, |y - y_0| < \delta$  时, 有
+
+\[
+\begin{aligned} |f(x, y) - f(x_0, y_0)| &\leq |f(x, y) - f(x_0, y)| + |f(x_0, y) - f(x_0, y_0)| \\ &< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon. \end{aligned}
+\]
+
+由  $(x_0, y_0)$  的任意性, 就证明了  $f$  的连续性.
+
+2) 类似 1).
+
+3) 可从 Lipschitz 条件导出条件 1) 或 2).
+
+4）以对 $y$ 局部满足 Lipschitz 条件为例。在 $(x_0,y_0)$ 的一个充分小的矩形邻域内，对 $y$ 的连续关于 $x$ 一致。与该邻域内对 $x$ 的连续合用，按 2）的证明即得全面连续。
+
+\BookExample{6.1.24} 设函数  $f(x, y)$  在原点附近有定义, 令
+
+\[
+F(r, \theta) = f(r \cos \theta, r \sin \theta) \quad (r \geq 0, 0 \leq \theta < 2\pi).
+\]
+
+如果  $F(r, \theta)$  满足如下条件:
+
+1)  $\forall\theta\in[0,2\pi)$，$F(r,\theta)$  对  $r$  连续;
+
+2) 对任意  $\varepsilon > 0$ , 存在  $\delta > 0$ , 当  $|\theta - \theta'| < \delta$  时, 有  $|F(r, \theta) - F(r, \theta')| < \varepsilon$ , 对于  $r$  一致成立.
+
+证明: 函数  $f(x, y)$  在原点  $(0, 0)$  处连续. (上海交通大学)
+
+\BookLead{提示} 参见\BookLink{ex:6.1.15}{例 6.1.15}.
+
+\BookHeading{c. 连续性的等价描述}
+
+\BookLead{要点} 连续性除用  $\varepsilon - \delta$  语言描述之外, 还可等价地用邻域、序列、开集、闭集等不同的方式进行描述.

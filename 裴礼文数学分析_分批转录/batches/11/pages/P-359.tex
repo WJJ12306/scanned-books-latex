@@ -1,0 +1,53 @@
+\SourcePage{359}{341}
+
+\[
+\begin{aligned}
+&\le\sum_i\left[\frac1k\left(\frac{a_i^k}{\sum a_i^k}\right)
++\frac1{k'}\left(\frac{b_i^{k'}}{\sum b_i^{k'}}\right)\right]\\
+&=\frac1k\sum\frac{a_i^k}{\sum a_i^k}+\frac1{k'}\sum\frac{b_i^{k'}}{\sum b_i^{k'}}
+=\frac1k+\frac1{k'}=1,
+\end{aligned}
+\]
+“$\le$”中的等号当且仅当 $\frac{a_i^k}{\sum a_i^k}=\frac{b_i^{k'}}{\sum b_i^{k'}}$（$i=1,2,\dots,n$）时成立。
+
+$2^\circ$ 先设 $0<k<1$，于是 $k'<0$ 且各 $b_i>0$。若所有 $a_i=0$，等号显然成立。否则，由 $\frac1k+\frac1{k'}=1$ 得 $k'(1-k)+k=0$，故
+\[
+\sum a_i^k=\sum a_i^k b_i^{k+k'(1-k)}
+=\sum(a_ib_i)^k(b_i^{k'})^{1-k}.
+\]
+利用刚证得的式\BookLink{eq:thm:4.4:6:1}{（1）}，把 $(a_ib_i)^k$、$(b_i^{k'})^{1-k}$、$\frac1k$、$\frac1{1-k}$ 分别看作式\BookLink{eq:thm:4.4:6:1}{（1）}中的 $a_i,b_i,k,k'$，则得
+$\sum a_i^k\le(\sum a_ib_i)^k(\sum b_i^{k'})^{1-k}$，故
+\[
+(\sum a_i^k)^{1/k}\le\sum a_ib_i\cdot(\sum b_i^{k'})^{(1-k)/k}
+=\sum a_ib_i\cdot(\sum b_i^{k'})^{-1/k'}.
+\]
+即 $\sum a_ib_i\ge(\sum a_i^k)^{1/k}(\sum b_i^{k'})^{1/k'}$，等号当且仅当两个幂序列线性相关。当 $k<0$ 时，$0<k'<1$，交换两列及指数即可应用上面的证明。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.4.6}\textsuperscript{new}\,\textbf{例 4.4.6}\quad
+设 $\{a_i\}$（$i=1,2,\dots,2n$）是 $2n$ 个不等于 $1$ 的正实数，满足 $\prod_{i=1}^{2n}a_i=1$；又设 $\alpha>0$，$\beta=\alpha+1$。问 $\sum_{i=1}^{2n}a_i^\alpha$ 与 $\sum_{i=1}^{2n}a_i^\beta$ 哪个较大？如何证明？（中国科学技术大学）
+
+\BookLead{提示} 以 $a_1=2,a_2=\frac12$ 及 $\alpha=1,\beta=2$ 为例，猜想应为：$\sum_{i=1}^{2n}a_i^\alpha\le\sum_{i=1}^{2n}a_i^\beta$。可利用本节\BookLink{thm:4.4:6}{定理 6（Hölder 不等式）}，因 $\frac\alpha\beta+\frac1\beta=1$，设 $\frac1k=\frac\alpha\beta$，$\frac1{k'}=\frac1\beta$。
+
+\BookLead{证} 根据 Hölder 不等式，
+\[
+\begin{aligned}
+\sum_{i=1}^{2n}a_i^\alpha
+&=\sum_{i=1}^{2n}(a_i^\alpha\cdot1)
+\le\left(\sum_{i=1}^{2n}(a_i^\alpha)^{\beta/\alpha}\right)^{\alpha/\beta}
+\left(\sum_{i=1}^{2n}1^\beta\right)^{1/\beta}\\
+&=\left(\sum_{i=1}^{2n}a_i^\beta\right)^{\alpha/\beta}(2n)^{1/\beta}\\
+&=\left(\sum_{i=1}^{2n}a_i^\beta\right)^{\alpha/\beta}
+\left(2n\sqrt[2n]{\prod_{i=1}^{2n}a_i^\beta}\right)^{1/\beta}
+\quad\text{（因已知 $\prod_{i=1}^{2n}a_i=1$）}.
+\end{aligned}
+\]
+利用平均值不等式（见\BookLink{ex:1.1.7}{例 1.1.7}），有 $\sqrt[2n]{\prod_{i=1}^{2n}a_i^\beta}\le\frac{\sum_{i=1}^{2n}a_i^\beta}{2n}$，故
+\[
+\sum_{i=1}^{2n}a_i^\alpha
+\le\left(\sum_{i=1}^{2n}a_i^\beta\right)^{\alpha/\beta}
+\left(2n\cdot\frac{\sum_{i=1}^{2n}a_i^\beta}{2n}\right)^{1/\beta}
+=\left(\sum_{i=1}^{2n}a_i^\beta\right)^{(\alpha+1)/\beta}=\sum_{i=1}^{2n}a_i^\beta.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.4.6:1}\textsuperscript{new}\,\textbf{练习}\quad
+设 $a,b,c,d$ 是 4 个不等于 1 的正实数，满足 $abcd=1$，问如下两数哪个较大：

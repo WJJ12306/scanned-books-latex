@@ -1,0 +1,22 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+\draw[axis] (-.12,0) -- (7.10,0) node[right] {$x$};
+\draw[axis] (0,-.15) -- (0,2.85) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[edge line] (0,.55) node[left] {$f(a)$} -- (.73,.55) -- (.73,0);
+\draw[edge line] (0,1.23) node[left] {$\mu$} -- (5.75,1.23) -- (5.75,0)
+ (2.62,1.23) -- (2.62,0);
+\draw[edge line] (0,2.20) node[left] {$f(b)$} -- (6.15,2.20) -- (6.15,0);
+\draw[curve] (.73,.55) .. controls (.90,.86) and (1.10,1.23) .. (1.42,1.23)
+ .. controls (1.75,1.23) and (2.03,.62) .. (2.39,.92)
+ .. controls (2.50,1.01) and (2.54,1.02) .. (2.62,1.23)
+ .. controls (2.92,2.18) and (3.13,1.23) .. (3.75,1.23)
+ .. controls (4.28,1.23) and (4.55,2.02) .. (5.02,2.02)
+ .. controls (5.19,2.02) and (5.44,1.23) .. (5.75,1.23)
+ .. controls (5.91,1.23) and (6.04,1.80) .. (6.15,2.20);
+\foreach \x/\l in {.73/a,2.62/c,5.75/{c'},6.15/b}{\node[below] at (\x,0) {$\l$};}
+\node[above] at (3.88,1.56) {$y=f(x)$};
+\end{tikzpicture}
+\end{document}

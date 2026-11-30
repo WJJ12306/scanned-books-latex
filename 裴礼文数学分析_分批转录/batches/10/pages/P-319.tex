@@ -1,0 +1,63 @@
+\SourcePage{319}{301}
+假若每个区间的长度 $\beta_i-\alpha_i<\frac qn$，则这些区间的总长度
+\[
+\sum_{i=1}^n(\beta_i-\alpha_i)<n\cdot\frac qn=q,
+\]
+与\BookLink{eq:ex:4.3.25:3}{式（3）}矛盾。因此，存在 $[\alpha_i,\beta_i]$ 使得 $\beta_i-\alpha_i\geq\frac qn$。
+
+\BookHeading{凸函数的积分性质}
+
+\BookExample{4.3.26} （Hadamard 定理）设 $f(x)$ 是 $[a,b]$ 上连续的凸函数。试证：对任意 $x_1,x_2\in[a,b]$，$x_1<x_2$，有
+\[
+f\left(\frac{x_1+x_2}{2}\right)
+\leq\frac1{x_2-x_1}\int_{x_1}^{x_2}f(t)\,\mathrm{d}t
+\leq\frac{f(x_1)+f(x_2)}2.
+\]
+（中南大学）
+
+\BookLead{证} 令 $t=x_1+\lambda(x_2-x_1)$，$\lambda\in(0,1)$，则
+\begin{equation*}
+\frac1{x_2-x_1}\int_{x_1}^{x_2}f(t)\,\mathrm{d}t
+=\int_0^1 f[x_1+\lambda(x_2-x_1)]\,\mathrm{d}\lambda.
+\BookTag{ex:4.3.26}{1}
+\end{equation*}
+同理，令 $t=x_2-\lambda(x_2-x_1)$，亦有
+\[
+\frac1{x_2-x_1}\int_{x_1}^{x_2}f(t)\,\mathrm{d}t
+=\int_0^1 f[x_2-\lambda(x_2-x_1)]\,\mathrm{d}\lambda.
+\]
+从而
+\begin{equation*}
+\begin{aligned}
+&\frac1{x_2-x_1}\int_{x_1}^{x_2}f(t)\,\mathrm{d}t\\
+&=\frac12\int_0^1\{f[x_1+\lambda(x_2-x_1)]+f[x_2-\lambda(x_2-x_1)]\}\,\mathrm{d}\lambda.
+\end{aligned}
+\BookTag{ex:4.3.26}{2}
+\end{equation*}
+注意 $x_1+\lambda(x_2-x_1)$ 与 $x_2-\lambda(x_2-x_1)$ 关于中点 $\frac{x_1+x_2}{2}$ 对称。由于 $f(x)$ 是凸函数，
+\[
+\frac12\{f[x_1+\lambda(x_2-x_1)]+f[x_2-\lambda(x_2-x_1)]\}
+\geq f\left(\frac{x_1+x_2}{2}\right).
+\]
+故由\BookLink{eq:ex:4.3.26:2}{（2）}得
+\[
+\frac1{x_2-x_1}\int_{x_1}^{x_2}f(t)\,\mathrm{d}t\geq f\left(\frac{x_1+x_2}{2}\right).
+\]
+另外，由\BookLink{eq:ex:4.3.26:1}{（1）}，应用 $f(x)$ 的凸性，
+\[
+\begin{aligned}
+\frac1{x_2-x_1}\int_{x_1}^{x_2}f(t)\,\mathrm{d}t
+&=\int_0^1 f[\lambda x_2+(1-\lambda)x_1]\,\mathrm{d}\lambda
+\leq\int_0^1[\lambda f(x_2)+(1-\lambda)f(x_1)]\,\mathrm{d}\lambda\\
+&=f(x_2)\cdot\left.\frac{\lambda^2}{2}\right|_0^1
++f(x_1)\cdot\left.\left[-\frac{(1-\lambda)^2}{2}\right]\right|_0^1
+=\frac{f(x_1)+f(x_2)}2.
+\end{aligned}
+\]
+
+\BookExample{4.3.27} 设 $f(x)$ 是 $[0,+\infty)$ 上的凸函数，求证
+\begin{equation*}
+F(x)=\frac1x\int_0^x f(t)\,\mathrm{d}t
+\BookTag{ex:4.3.27}{1}
+\end{equation*}
+为 $(0,+\infty)$ 上的凸函数。

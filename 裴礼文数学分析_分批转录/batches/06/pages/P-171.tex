@@ -1,0 +1,48 @@
+\SourcePage{171}{153}
+\[
+\leq \left| f'(x_0 + h) - \frac{f(x_0 + h - h) - f(x_0 + h)}{-h} \right| + \left| \frac{f(x_0 + h) - f(x_0)}{h} - f'(x_0) \right| < 2\epsilon.
+\]
+
+所以  $f'(x)$  在  $x_0$  处连续. 由  $x_0$  的任意性, 知  $f'(x)$  在  $[a, b]$  上连续.
+
+\BookHeading{\BookPrintMark{☆}\,二、高阶导数与 Leibniz 公式}
+
+\BookHeading{a. 先拆项再求导}
+
+\BookLead{要点} 有些式子不易直接求高阶导数, 当拆项以后, 变成易于求高阶导数的一些基本形式之和, 便立即可以直接求导. 基本形式主要有
+
+\[
+\begin{aligned} (x^k)^{(n)} &= k(k-1) \cdots (k-n+1) x^{k-n} \quad (n \leq k), \\ (\mathrm e^x)^{(n)} &= \mathrm e^x, \quad (a^x)^{(n)} = a^x (\ln a)^n, \\ (\ln x)^{(n)} &= (-1)^{n-1} (n-1)! x^{-n}, \\ (\sin x)^{(n)} &= \sin \left( x + \frac{n\pi}{2} \right), \quad (\cos x)^{(n)} = \cos \left( x + \frac{n\pi}{2} \right). \end{aligned}
+\]
+
+并特别注意  $[f(ax+b)]^{(n)} = a^n f^{(n)}(ax+b)$ , 因子  $a^n$  不要漏掉.
+
+\BookExample{3.1.9} 计算  $y^{(n)}$ , 设
+
+(1)  $y = \sin^6 x + \cos^6 x$ ; (中南大学)
+
+(2)  $y = \sin ax \sin bx$ ;
+
+(3)  $y = \frac{x^2 + x + 1}{x^2 - 5x + 6}$ .
+
+\BookLead{提示} (1)  $y = \left( \frac{1 - \cos 2x}{2} \right)^3 + \left( \frac{1 + \cos 2x}{2} \right)^3 = \frac{5}{8} + \frac{3}{8} \cos 4x$ .
+
+(2) 先积化和差.
+
+(3) 先分项,  $y = 1 - \frac{7}{x-2} + \frac{13}{x-3}$ .
+
+\BookHeading{b. 直接使用 Leibniz 公式}
+
+\BookLead{要点} 把要求导的函数写成两项相乘, 然后直接应用 Leibniz 公式
+
+\[
+(u \cdot v)^{(n)} = \sum_{k=0}^n C_n^k u^{(k)} v^{(n-k)}.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.1.10}*\,\textbf{例 3.1.10}\quad 设  $f_1(x)$ ,  $f_2(x)$  在  $x_0$  及其附近有定义, 在  $x_0$  处有直到  $n$  阶导数, 记  $N(f) = \sum_{k=0}^n \frac{1}{k!} |f^{(k)}(x_0)|$ . 试证明:  $N(f_1 f_2) \leq N(f_1) N(f_2)$ . (北京大学)
+
+\BookLead{证} 按  $N$  的定义,
+
+\[
+\begin{aligned} N(f_1 f_2) &= \sum_{k=0}^n \frac{1}{k!} |(f_1 f_2)^{(k)}(x_0)| \text{ (用 Leibniz 公式)} \\ &\leq \sum_{k=0}^n \frac{1}{k!} \sum_{j=0}^k C_k^j |f_1^{(j)}(x_0)| |f_2^{(k-j)}(x_0)| \left( \text{注意 } C_k^j = \frac{k!}{j!(k-j)!} \right) \\ &= \sum_{k=0}^n \sum_{j=0}^k \frac{1}{j!(k-j)!} |f_1^{(j)}(x_0)| |f_2^{(k-j)}(x_0)| \end{aligned}
+\]

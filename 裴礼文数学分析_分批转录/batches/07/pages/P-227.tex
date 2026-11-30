@@ -1,0 +1,64 @@
+\SourcePage{227}{209}
+\[
+f'(x) = f'(0) + f''(\eta)x = f''(\eta)x.
+\]
+
+从而
+\begin{equation*}
+|f(x)| + |f'(x)| = \left| \frac{1}{2}f''(\xi)x^2 \right| + |f''(\eta)x|.
+\BookTag{ex:3.3.16}{2}
+\end{equation*}
+
+今限制 $x \in \left[ -\frac{1}{4}, \frac{1}{4} \right]$ , 则 $|f(x)| + |f'(x)|$ 在 $\left[ -\frac{1}{4}, \frac{1}{4} \right]$ 上连续有界, $\exists x_0 \in \left[ -\frac{1}{4}, \frac{1}{4} \right]$ , 使得
+
+\[
+|f(x_0)| + |f'(x_0)| = \max_{-\frac{1}{4} \leq x \leq \frac{1}{4}} \{ |f(x)| + |f'(x)| \} = M.
+\]
+
+我们只要证明 $M=0$ 即可。若 $x_0=0$，则 $M=0$；以下设 $x_0\neq0$。事实上，
+
+\[
+\begin{aligned} M &= |f(x_0)| + |f'(x_0)| \overset{\text{\BookLink{eq:ex:3.3.16:2}{式（2）}}}{=} \left| \frac{1}{2}f''(\xi_0)x_0^2 \right| + |f''(\eta_0)x_0| \\ &\leq \frac{1}{4} (|f''(\xi_0)| + |f''(\eta_0)|) \\ &\leq \frac{1}{4} (|f'(\xi_0)| + |f(\xi_0)| + |f'(\eta_0)| + |f(\eta_0)|) \\ &\leq \frac{1}{4} \cdot 2M = \frac{1}{2}M, \end{aligned}
+\]
+
+即 $0 \leq M \leq \frac{1}{2}M$ . 所以 $M = 0$ , 在 $\left[ -\frac{1}{4}, \frac{1}{4} \right]$ 上 $f(x) \equiv 0$ , 证毕.
+
+\BookHeading{八、Taylor 展开的唯一性问题}
+
+\BookExample*{3.3.17} 设 $f(x)$ 有连续的 $n$ 阶导数, $f(x)$ 在 $x = x_0$ 处有展开式:
+
+\begin{equation*}
+f(x) = a_0 + a_1(x - x_0) + a_2(x - x_0)^2 + \cdots + a_n(x - x_0)^n + R_n(x),
+\BookTag{ex:3.3.17}{1}
+\end{equation*}
+
+且余项 $R_n(x)$ 满足
+
+\begin{equation*}
+\lim_{x \rightarrow x_0} \frac{R_n(x)}{(x - x_0)^n} = 0,
+\BookTag{ex:3.3.17}{2}
+\end{equation*}
+
+则必有
+
+\begin{equation*}
+a_k = \frac{f^{(k)}(x_0)}{k!} \quad (k = 0, 1, 2, \cdots, n),
+\BookTag{ex:3.3.17}{3}
+\end{equation*}
+
+其中 $f^{(0)}(x) \equiv f(x)$ .
+
+\BookLead{证} 根据 Taylor 公式, $f(x)$ 在 $x = x_0$ 处可展开成
+
+\begin{equation*}
+f(x) = \sum_{i=0}^n \frac{f^{(i)}(x_0)}{i!} (x - x_0)^i + o((x - x_0)^n).
+\BookTag{ex:3.3.17}{4}
+\end{equation*}
+
+\BookLink{eq:ex:3.3.17:1}{式（1）}与\BookLink{eq:ex:3.3.17:4}{式（4）}联立可得
+
+\[
+\sum_{i=0}^n a_i (x - x_0)^i + R_n(x) = \sum_{i=0}^n \frac{f^{(i)}(x_0)}{i!} (x - x_0)^i + o((x - x_0)^n).
+\]
+
+此式令 $x \rightarrow x_0$ , 取极限得 $a_0 = f(x_0)$ . 两边消去首项, 再同时除以 $(x - x_0)$ , 然后令

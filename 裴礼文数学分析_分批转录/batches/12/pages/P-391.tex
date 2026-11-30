@@ -1,0 +1,55 @@
+\SourceBoundary{391}{373}
+证:当  $x \rightarrow +\infty$  时,  $\psi(x) \sim \frac{c}{x^\alpha}$ , 并求  $c$  之值.
+
+\BookLead{提示} $x$  充分大时,  $x^\alpha \int_x^{+\infty} \frac{1-\varepsilon}{t^{1+\alpha}} dt \leq x^\alpha \int_x^{+\infty} \frac{\varphi(t) dt}{t^{1+\alpha}} \leq x^\alpha \int_x^{+\infty} \frac{1+\varepsilon}{t^{1+\alpha}} dt$ .
+
+或直接对  $\lim_{x \rightarrow +\infty} \frac{\psi(x)}{x^{-\alpha}}$  用 L'Hospital 法则.
+
+\BookHeading{（利用分部积分法）}
+
+\BookExample{4.5.35} 设  $\varphi(x) = \int_0^x \cos \frac{1}{t} dt$ , 求  $\varphi'(0)$ .
+
+\BookLead{解}
+\begin{equation}
+\varphi'(0)=\lim_{x\to0}\frac{\varphi(x)-\varphi(0)}{x}
+=\lim_{x\to0}\frac{\int_0^x\cos(1/t)\,\mathrm{d}t}{x}.
+\BookTag{ex:4.5.35}{1}
+\end{equation}
+
+先取 $x>0$。令 $u=1/t$，并分部积分，有
+\[
+\begin{aligned}
+\int_0^x\cos(1/t)\,\mathrm{d}t
+&=\int_{1/x}^{+\infty}\frac{\cos u}{u^2}\,\mathrm{d}u\\
+&=\left.\frac{\sin u}{u^2}\right|_{1/x}^{+\infty}
++\int_{1/x}^{+\infty}\frac{2\sin u}{u^3}\,\mathrm{d}u\\
+&=-x^2\sin(1/x)+\int_{1/x}^{+\infty}\frac{2\sin u}{u^3}\,\mathrm{d}u.
+\end{aligned}
+\]
+故
+\[
+\left|\frac{\int_0^x\cos(1/t)\,\mathrm{d}t}{x}\right|
+\le x|\sin(1/x)|+\frac1x\int_{1/x}^{+\infty}\frac{2}{u^3}\,\mathrm{d}u
+=x|\sin(1/x)|+x\to0.
+\]
+被积函数为偶函数，故该差商也是偶函数，两侧极限相同。
+
+所以  $\varphi'(0) = 0$ .
+
+\BookLead{注} 本例式\BookLink{eq:ex:4.5.35:1}{（1）}中的极限若尝试用 L'Hospital 法则，求导后所得极限  $\lim_{x \rightarrow 0} \cos \frac{1}{x}$  反而不存在. 注意这并不矛盾,因为 L'Hospital 法则是在分子、分母求导之后所得极限存在时得到的. 当求导后的极限不存在时,原式仍可能有极限,本例就是如此. 所以求导后极限不存在,只能说明此时 L'Hospital 法则失效,不能说明原式无极限.
+
+\BookExample{4.5.36} 设  $\rho(t)$  为全数轴的连续函数:
+
+1) 
+\[
+\rho(t) = 0, |t| \geq 1;
+\]
+ 2)  $\int_{-\infty}^{+\infty} \rho(t) dt = 0;$  3)  $\int_{-\infty}^{+\infty} t \rho(t) dt = 1$ .
+
+又设  $f(x)$  是全数轴可微函数,证明:  $\lim_{\lambda \rightarrow 0^+} \int_{-\infty}^{\infty} \frac{1}{\lambda^2} \rho\left(\frac{t-x}{\lambda}\right) f(t) dt = f'(x)$ .
+
+\BookLead{提示} 用拟合法归结为  $\lim_{\lambda \rightarrow 0^+} \int_{-\infty}^{+\infty} u \rho(u) \left[ \frac{f(x+\lambda u) - f(x)}{\lambda u} - f'(x) \right] du = 0$ .
+
+\BookHeading{五、反常积分作为“积分和”的极限}
+
+我们知道,反常积分不能像正常积分那样定义为积分和的极限. 本段我们将看

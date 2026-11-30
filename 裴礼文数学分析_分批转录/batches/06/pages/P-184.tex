@@ -1,0 +1,41 @@
+\SourcePage{184}{166}
+则  $f'''(\xi) = 3$  等价于  $F'''(\xi) = 0$ . (转化为求 $F'''$  的零点问题) 适当挑选待定系数  $a, b, c$ , 使  $F(x)$  有足够多的零点, 就可确保 $F'''$  至少存在一个零点.
+
+\BookLead{再提示} 1) 在\BookLink{eq:ex:3.2.1:practice:2:1}{式（1）}里令  $x = 0$ , 知当  $c = -f(0)$  时,  $F(0) = 0$ .
+
+2) 因  $f(-1) = 0$ ,  $f(1) = 1$ , \BookLink{eq:ex:3.2.1:practice:2:1}{式（1）}中令  $a = f(0) - \frac{1}{2}$ ,  $b = 0$ , 可使  $F(-1) = F(1) = 0$ . 至此  $F$  已有三个零点:  $-1, 0, 1$ . 利用 Rolle 定理, 可找出  $F'$  的两个(互异)零点, 分别在  $(-1, 0)$  和  $(0, 1)$  内.
+
+3) 对\BookLink{eq:ex:3.2.1:practice:2:1}{式（1）}求导, 题设有  $f'(0) = 0$ , 已令  $b = 0$ , 故  $F'(0) = 0$ , 于是  $F'$  有三个(互异)零点.
+
+4) 利用 Rolle 定理, 可找出  $F''$  的两个(互异)零点, 在这两个零点之间,  $\exists \xi \in (-1, 1)$ , 使得  $F'''(\xi) = 0$ , 亦即  $f'''(\xi) = 3$ .
+
+\BookExample{3.2.2} 若  $P_n(x) = a_0 x^n + a_1 x^{n-1} + \cdots + a_{n-1} x + a_n (a_0 \neq 0)$  为实系数多项式, 且  $P_n(x) = 0$  的一切根皆为实数, 试证:  $P'_n(x) = 0, P''_n(x) = 0, \cdots, P_n^{(n-1)}(x) = 0$  也仅有实根.
+
+\BookLead{证} 设
+
+\begin{equation*}
+P_n(x)=a_0(x-\alpha_1)^{k_1}\cdots(x-\alpha_m)^{k_m},
+\BookTag{ex:3.2.2}{1}
+\end{equation*}
+
+其中  $\alpha_1 < \alpha_2 < \cdots < \alpha_m$  分别为  $P_n(x) = 0$  的  $k_1, k_2, \cdots, k_m$  重根,  $k_1 + k_2 + \cdots + k_m = n$ . 由 Rolle 定理, 在相邻两异根之间, 存在  $P'_n(x) = 0$  的一个根. 因此,  $P'_n(x) = 0$  在  $P_n(x) = 0$  的  $m$  个根的间隙里至少有 $m-1$ 个根. 又从\BookLink{eq:ex:3.2.2:1}{式（1）}可知, 当  $\alpha_i$  是  $k_i > 1$  重根时, 则  $\alpha_i$  必是  $P'_n(x) = 0$  的  $k_i - 1$  重根. 因此,  $P'_n(x) = 0$  至少有 $(m - 1) + (k_1 - 1) + (k_2 - 1) + \cdots + (k_m - 1) = k_1 + k_2 + \cdots + k_m - 1 = n - 1$  个根. 但  $P'_n(x)$  是  $n - 1$  次多项式, 故  $P'_n(x) = 0$  也仅有  $n - 1$  个根. 所以  $P'_n(x) = 0$  的根全为实的. 反复这样做  $n - 1$  次, 知  $P'_n(x) = 0, \cdots, P_n^{(n-1)}(x) = 0$  的根都是实的.
+
+\BookExample{3.2.3} 证明: Legendre 多项式  $P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} [(x^2 - 1)^n]$  的一切零点在  $(-1, 1)$  内.
+
+\BookLead{证}  $f(x) = (x^2 - 1)^n = (x + 1)^n (x - 1)^n$  为  $2n$  次多项式,  $x = \pm 1$  分别为  $f(x) = 0$  的  $n$  重根. 跟\BookLink{ex:3.2.2}{上例}同样的道理知,  $f'(x) = 0$  以  $x = \pm 1$  为  $n - 1$  重根, 且  $\exists \xi_1^{(1)} \in (-1, 1)$  为单根; 进而  $f''(x) = 0$  以  $x = \pm 1$  为  $n - 2$  重根, 且  $\exists \xi_1^{(2)}, \xi_2^{(2)} \in (-1, 1)$  为单根; 反复  $n$  次, 可知  $f^{(n)}(x) = 0$  不再以  $x = \pm 1$  为根, 在  $(-1, 1)$  有  $n$  个互异实根, 但
+
+\[
+P_n(x) = \frac{1}{2^n n!} \frac{d^n}{dx^n} [(x^2 - 1)^n] = \frac{1}{2^n n!} f^{(n)}(x)
+\]
+
+为  $n$  次多项式, 只有  $n$  个零点, 所以  $P_n(x)$  的一切根在  $(-1, 1)$  内.
+
+\BookExample{3.2.4} 设  $f(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导,  $f(a) = f(b) = 0$ , 试证:  $\forall \alpha \in \mathbb{R}$ ,  $\exists \xi \in (a, b)$  使得  $\alpha f(\xi) = f'(\xi)$ . (广西师范大学)
+
+\BookLead{分析} 要  $\alpha f(\xi) = f'(\xi)$ , 即要  $f'(\xi) - \alpha f(\xi) = 0$ , 亦即要  $\xi$  为函数  $f'(x) - \alpha f(x)$  的零点. 注意到
+
+\[
+[f(x) e^{-\alpha x}]' = [f'(x) - \alpha f(x)] e^{-\alpha x}.
+\]
+
+因此, 只要对函数  $F(x) = f(x) e^{-\alpha x}$  检验 Rolle 定理条件. 但这是明显满足的.

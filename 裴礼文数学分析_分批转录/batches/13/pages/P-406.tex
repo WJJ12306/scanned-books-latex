@@ -1,0 +1,57 @@
+\SourcePage{406}{388}
+因此 $\displaystyle\sum_{n=0}^{\infty}\frac{x^{2^n}}{1-x^{2^{n+1}}}
+=\lim_{n\to\infty}\left(\frac1{1-x}-\frac1{1-x^{2^{n+1}}}\right)=\frac{x}{1-x}$。
+
+\BookExample{5.1.4} 求如下级数之和：
+\[
+1)\ \sum_{k=1}^{\infty}\arctan\frac1{2k^2};\qquad
+2)\ \sum_{k=2}^{\infty}\arctan\frac2{4k^2-4k+1}.
+\]
+\BookLead{提示} 利用公式
+\[
+\begin{aligned}
+\arctan x-\arctan y&=\arctan\frac{x-y}{1+xy}\quad(1+xy>0),\\
+\arctan\frac1{2k^2}&=\arctan\frac1{2k-1}-\arctan\frac1{2k+1}.
+\end{aligned}
+\]
+这种连锁消去法，还可以是多项相消，如
+
+\BookExample{5.1.5} 计算 $\sum_{n=1}^{\infty}(\sqrt n-2\sqrt{n+1}+\sqrt{n+2})$。
+
+\BookLead{解}
+\[
+\begin{aligned}
+S_n&=(1-2\sqrt2+\sqrt3)+(\sqrt2-2\sqrt3+\sqrt4)+\\
+&\quad(\sqrt3-2\sqrt4+\sqrt5)+(\sqrt4-2\sqrt5+\sqrt6)+\cdots+\\
+&\quad(\sqrt{n-2}-2\sqrt{n-1}+\sqrt n)+(\sqrt{n-1}-2\sqrt n+\sqrt{n+1})+\\
+&\quad(\sqrt n-2\sqrt{n+1}+\sqrt{n+2})\\
+&=1-\sqrt2-\sqrt{n+1}+\sqrt{n+2}
+=1-\sqrt2+\frac1{\sqrt{n+1}+\sqrt{n+2}}\\
+&\longrightarrow 1-\sqrt2\quad(\text{当 }n\to\infty\text{ 时}).
+\end{aligned}
+\]
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.5:1}\textbf{练习}\quad 计算 $\sum_{n=1}^{\infty}\dfrac1{n(n+1)(n+2)}$。\hfill $\dfrac14$
+
+\BookLead{提示} （参看\BookLink{ex:4.5.6}{例 4.5.6} 里的拆分法）
+$S_n=\dfrac12\sum_{k=1}^n\left(\dfrac1k-\dfrac2{k+1}+\dfrac1{k+2}\right)$。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.6}\textsuperscript{new}\,\textbf{例 5.1.6}\quad
+已知级数 $\sum_{n=1}^{\infty}a_n=A$，$\lim_{n\to\infty}na_n=0$，求级数之和 $\sum_{n=1}^{\infty}n(a_n-a_{n+1})$。（华东师范大学）
+
+\BookLead{解}
+\[
+\begin{aligned}
+\sum_{k=1}^n k(a_k-a_{k+1})
+&=(a_1-a_2)+2(a_2-a_3)+3(a_3-a_4)+\cdots+\\
+&\quad(n-1)(a_{n-1}-a_n)+n(a_n-a_{n+1})\\
+&=\sum_{i=1}^n a_i-na_{n+1}\longrightarrow A+0=A\quad(n\to\infty).
+\end{aligned}
+\]
+\BookHeading{c. 方程式法}
+\BookLead{要点} 建立 $S_n$ 的方程式，从而求出 $S_n$。
+
+\BookExample{5.1.7} 计算 $q\cos\alpha+q^2\cos2\alpha+\cdots+q^n\cos n\alpha+\cdots\quad(|q|<1)$。
+
+\BookLead{解} 记 $S_n=q\cos\alpha+q^2\cos2\alpha+\cdots+q^n\cos n\alpha=\sum_{k=1}^n q^k\cos k\alpha$。
+
+两边同乘 $2q\cos\alpha$，得

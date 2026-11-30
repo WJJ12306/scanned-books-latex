@@ -1,0 +1,44 @@
+\SourcePage{381}{363}
+\[
+\left| \frac{\sin\left(x + \frac{1}{x}\right)}{x^\alpha} \right| \geq \frac{\sin^2\left(x + \frac{1}{x}\right)}{x^\alpha} = \frac{1}{2x^\alpha} - \frac{1}{2x^\alpha} \cos 2\left(x + \frac{1}{x}\right).
+\]
+
+当  $0 < \alpha \leq 1$  时, 此不等式右端第 1 项  $\frac{1}{2x^\alpha}$  在  $[1, +\infty)$  上的积分发散; 第 2 项  $\frac{1}{2x^\alpha} \cos 2\left(x + \frac{1}{x}\right)$  在  $[1, +\infty)$  上的积分收敛(证法与 ii) 类似). 因而正值函数  $\frac{\sin^2\left(x + \frac{1}{x}\right)}{x^\alpha}$  在  $[1, +\infty)$  上的积分发散. 从而  $\left| \frac{\sin\left(x + \frac{1}{x}\right)}{x^\alpha} \right|$  在  $[0, +\infty)$  上的积分发散, 故  $I$  当  $0 < \alpha \leq 1$  时非绝对收敛.
+
+类似可证当  $1 < \alpha < 2$  时也非绝对收敛.
+
+总结 i), ii), iii), 积分  $I$  当且仅当  $\alpha \in (0, 2)$  时才条件收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.20}\BookCircled{☆}\,\textbf{例 4.5.20}\quad\ignorespaces 设  $f(x)$  在  $(a, +\infty)$  内可微,  $f'(x)$  可积, 且当  $x \rightarrow +\infty$  时,  $f(x) \searrow 0$ ; 又积分  $\int_a^{+\infty} f(x) dx$  收敛. 试证:  $\int_a^{+\infty} xf'(x) dx$  收敛. (辽宁师范大学, 北京大学, 哈尔滨工业大学)
+
+\BookLead{证} 先对有限上限 $R$ 积分。
+
+\[
+\int_a^R xf'(x)\,\mathrm{d}x = \int_a^R x\,\mathrm{d}f(x) = xf(x)\Big|_{a+}^R-\int_a^R f(x)\,\mathrm{d}x.
+\]
+
+已知  $\int_a^{+\infty} f(x) dx$  收敛, 故  $\int_a^{+\infty} xf'(x) dx$  收敛与否取决于极限  $\lim_{x \rightarrow +\infty} xf(x)$  是否存在.
+
+因为  $\int_a^{+\infty} f(x) dx$  收敛, 利用 Cauchy 准则, 知:  $\forall \varepsilon > 0, \exists A > 0,$  当  $x > A$  时, 有  $\int_x^{2x} f(t) dt < \frac{\varepsilon}{2}$ . 因  $f(x) \searrow 0, \left[ \frac{x}{2}, x \right]$  上  $f$  的最小值为  $f(x)$ , 所以当  $x > 2A$  时,
+
+\[
+0 \leq xf(x) = 2f(x) \int_{\frac{x}{2}}^x dt \leq 2 \int_{\frac{x}{2}}^x f(t) dt < \varepsilon.
+\]
+
+表明存在极限  $\lim_{x \rightarrow +\infty} xf(x) = 0$ . 证毕.
+
+\BookExample{4.5.21} 设  $f(x) > 0 \searrow$ , 试证:  $\int_a^{+\infty} f(x) dx$  与  $\int_a^{+\infty} f(x) \sin^2 x dx$  同时敛散.
+
+\BookLead{证} 因  $f(x) > 0 \searrow$ , 故  $f(x) \searrow 0$  或  $f(x) \searrow A (> 0)$ .
+
+$1^\circ$ 若  $f(x) \searrow 0$ , 则由 Dirichlet 判别法知，$\int_a^{+\infty} f(x) \cos 2x dx$  收敛, 从而由有限上限下的等式
+
+\[
+\int_a^R f(x) \sin^2 x dx = \int_a^R f(x) \frac{1 - \cos 2x}{2} dx = \frac{1}{2} \int_a^R f(x) dx - \frac{1}{2} \int_a^R f(x) \cos 2x dx
+\]
+
+令 $R\to+\infty$ 可知，$\int_a^{+\infty} f(x) \sin^2 x dx$  与  $\int_a^{+\infty} f(x) dx$  同时敛散.
+
+$2^\circ$ 若  $f(x) \searrow A (> 0)$ , 则易证两积分发散. 总之两积分同时敛散.
+
+\BookExample{4.5.22} 讨论如下积分的敛散性:

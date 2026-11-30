@@ -1,0 +1,54 @@
+\SourcePage{314}{296}
+\BookLead{注} 上面是用积分法证明，对偶地还可用微分法证明，如用\BookLink{ex:3.4.3}{例 3.4.3} 中的方法。
+
+\BookHeading{三、另一些问题}
+
+以上我们讨论了关于定积分的几类较典型的问题。但是问题是多种多样、错综复杂的，不是几种类型所能概括的。本段主要讨论一些灵活多变、带综合性的问题，以作上述内容的补充。
+
+\BookExample{4.3.20} 设函数 $f(x)$ 二次可微，证明在 $(a,b)$ 内存在一点 $\xi$，使得
+\begin{equation*}
+f''(\xi)=\frac{24}{(b-a)^3}\int_a^b\left(f(x)-f\left(\frac{a+b}{2}\right)\right)\,\mathrm{d}x.
+\BookTag{ex:4.3.20}{1}
+\end{equation*}
+
+\BookLead{证} 记 $x_0=\frac{a+b}{2}$，将被积函数在 $x=x_0$ 处按 Taylor 公式展开，
+\begin{equation*}
+f(x)-f(x_0)=(x-x_0)f'(x_0)+\frac{(x-x_0)^2}{2}f''(\eta),
+\BookTag{ex:4.3.20}{2}
+\end{equation*}
+其中 $\eta$ 在 $x_0$ 与 $x$ 之间。在区间 $[a,b]$ 上取积分，注意\BookLink{eq:ex:4.3.20:2}{式（2）}右端第一项的积分为零。因此
+\begin{equation*}
+\int_a^b(f(x)-f(x_0))\,\mathrm{d}x
+=\frac12\int_a^b(x-x_0)^2 f''(\eta)\,\mathrm{d}x.
+\BookTag{ex:4.3.20}{3}
+\end{equation*}
+这里的乘积 $(x-x_0)^2f''(\eta)$ 由\BookLink{eq:ex:4.3.20:2}{式（2）}等于连续的 Taylor 余项的两倍，在 $x_0$ 处以零补值。设其积分除以权重积分 $\int_a^b(x-x_0)^2\,\mathrm{d}x$ 为 $m$。若 $m$ 不是 $f''$ 在 $(a,b)$ 内的值，由导数的介值性（\BookLink{ex:3.2.24}{例 3.2.24}），$f''$ 必在该区间内恒大于 $m$ 或恒小于 $m$。于是连续函数 $(x-x_0)^2(f''(\eta)-m)$ 在 $x\ne x_0$ 时严格同号，其积分不能为零，与 $m$ 的定义矛盾。故存在 $\xi\in(a,b)$，使得
+\[
+\int_a^b(x-x_0)^2f''(\eta)\,\mathrm{d}x
+=f''(\xi)\int_a^b(x-x_0)^2\,\mathrm{d}x=\frac{(b-a)^3}{12}f''(\xi).
+\]
+代入\BookLink{eq:ex:4.3.20:3}{式（3）}即得欲证\BookLink{eq:ex:4.3.20:1}{式（1）}。
+
+\BookExample*{4.3.21} 设 $f(x)$ 在 $(0,+\infty)$ 中单调不减，且 $\forall A>0$，$f(x)$ 在 $[0,A]$ 上可积。试证：
+\[
+\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm{d}t=C
+\quad\text{的充要条件是}\quad
+\lim_{x\to+\infty}f(x)=C.
+\]
+（其中 $C$ 为有限数或 $+\infty$）。（武汉大学）
+
+\BookLead{证} $1^\circ$（充分性）\textbf{方法 I（拟合法）} 当 $C$ 有限，因 $\lim_{x\to+\infty}\frac1x\int_0^x C\,\mathrm{d}t=C$，因此只要证明
+\begin{equation*}
+\lim_{x\to+\infty}\frac1x\int_0^x(f(t)-C)\,\mathrm{d}t=0.
+\BookTag{ex:4.3.21}{1}
+\end{equation*}
+根据已知条件，$\lim_{x\to+\infty}f(x)=C$ 且 $f$ 单调不减，因此 $\forall\epsilon>0$，存在 $A>0$，当 $x>A$ 时，有
+\[
+0\leq C-f(x)<\frac{\epsilon}{2}.
+\]
+于是
+\[
+0\leq\frac1x\int_0^x(C-f(t))\,\mathrm{d}t
+\leq\frac1x\int_0^A(C-f(t))\,\mathrm{d}t+\frac{\epsilon}{2x}\int_A^x\,\mathrm{d}t.
+\]
+将 $A$ 固定，令 $x\to+\infty$，当 $x$ 充分大时，就有 $\frac1x\int_0^A(C-f(t))\,\mathrm{d}t<\frac{\epsilon}{2}$。于是

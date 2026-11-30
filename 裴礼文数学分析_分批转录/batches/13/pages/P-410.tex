@@ -1,0 +1,34 @@
+\SourcePage{410}{392}
+\BookLead{证} 取  $\varepsilon_0 = \frac{1}{2} > 0$ , 则  $\forall n \in \mathbb{N}$ , 取  $p = n$  时, 恒有
+
+\[
+\left| \sum_{k=n+1}^{2n} \frac{1}{k} \right| \geq \frac{n}{2n} = \frac{1}{2} = \varepsilon_0 > 0,
+\]
+
+故  $\sum_{n=1}^{\infty} \frac{1}{n}$  发散.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.12}\BookCircled{☆}\,\textbf{例 5.1.12}\quad 设  $a_n > 0$ ,  $S_n = a_1 + a_2 + \cdots + a_n$ , 级数  $\sum_{n=1}^{\infty} a_n = \infty$ . 试证  $\sum_{n=1}^{\infty} \frac{a_n}{S_n}$  发散. (武汉大学)
+
+\BookLead{证} 因  $a_n > 0$ ,  $S_n \nearrow$ , 所以
+
+\[
+\sum_{k=n+1}^{n+p} \frac{a_k}{S_k} \geq \frac{\sum_{k=n+1}^{n+p} a_k}{S_{n+p}} = \frac{S_{n+p} - S_n}{S_{n+p}} = 1 - \frac{S_n}{S_{n+p}}.
+\]
+
+因为  $S_n \rightarrow +\infty$ , 故  $\forall n$ , 当  $p \in \mathbb{N}$  充分大时, 有  $\frac{S_n}{S_{n+p}} < \frac{1}{2}$ , 从而  $\sum_{k=n+1}^{n+p} \frac{a_k}{S_k} \geq 1 - \frac{1}{2} = \frac{1}{2}$ . 所以  $\sum_{n=1}^{\infty} \frac{a_n}{S_n}$  发散.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.13}\BookCircled{☆}\,\textbf{例 5.1.13}\quad 如果  $\lim_{n \rightarrow \infty} a_{n+1} = 0$ ,  $\lim_{n \rightarrow \infty} (a_{n+1} + a_{n+2}) = 0$ ,  $\cdots$ ,  $\lim_{n \rightarrow \infty} (a_{n+1} + a_{n+2} + \cdots + a_{n+p}) = 0$ , 试问级数  $\sum_{n=1}^{\infty} a_n$  是否一定收敛? (“是”或“不一定”, 要说明理由.) (华中科技大学)
+
+\BookLead{解} 不一定. 例如上面\BookLink{ex:5.1.11}{例 5.1.11}:  $\sum_{n=1}^{\infty} \frac{1}{n}$ , 虽然  $\forall p \in \mathbb{N}$ ,  $0 < \frac{1}{n+1} + \cdots + \frac{1}{n+p} \leq \frac{p}{n+1} \rightarrow 0$  ( $n \rightarrow \infty$ ), 但  $\sum_{n=1}^{\infty} \frac{1}{n}$  发散.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.14}\BookCircled{☆}\,\textbf{例 5.1.14}\quad 证明: 级数  $\sum_{n=1}^{\infty} a_n$  收敛的充分必要条件是: 对于任意的正整数序列  $p_1, p_2, \cdots, p_k, \cdots$  及自然数的任意子列  $\{n_k\}$ , 皆有
+
+\[
+\lim_{k \rightarrow \infty} (a_{n_k+1} + a_{n_k+2} + \cdots + a_{n_k+p_k}) = 0.
+\]
+
+(中山大学)
+
+\BookLead{证} 1° 必要性. 因为  $\sum_{n=1}^{\infty} a_n$  收敛, 所以  $\forall \varepsilon > 0$   $\exists N > 0$ , 当  $n > N$  时,  $\left| \sum_{k=n+1}^{n+p} a_k \right| < \varepsilon$  ( $\forall p \in \mathbb{N}$ ) 成立. 由  $n_k \geq k$  知, 当  $k > N$  时, 有  $|a_{n_k+1} + \cdots + a_{n_k+p_k}| < \varepsilon$ . 故  $\lim_{k \rightarrow \infty} (a_{n_k+1} + \cdots + a_{n_k+p_k}) = 0$ .
+
+2° 充分性. (反证法) 若  $\sum_{n=1}^{\infty} a_n$  发散, 则  $\exists \varepsilon_0 > 0$ ,  $\forall N > 0$ ,  $\exists n > N$  及  $p \in \mathbb{N}$  使得  $|a_{n+1} + \cdots + a_{n+p}| \geq \varepsilon_0$ . 特别地

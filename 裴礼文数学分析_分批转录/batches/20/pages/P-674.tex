@@ -1,0 +1,49 @@
+\SourcePage{674}{656}
+\[
+\begin{aligned}
+\lim_{n \rightarrow \infty} \int_0^1 \frac{dx}{1 + \left(1 + \frac{x}{n}\right)^n}
+&= \int_0^1 \lim_{n \rightarrow \infty} \frac{dx}{1 + \left(1 + \frac{x}{n}\right)^n}\\
+&= \int_0^1 \frac{dx}{1 + e^x}
+= \left.\ln\frac{e^x}{1+e^x}\right|_0^1
+= \ln \frac{2e}{1 + e}.
+\end{aligned}
+\]
+
+\BookLead{解 II} (利用连续性守恒. 考虑相应的函数极限:  $\lim_{y \rightarrow 0^+} \int_0^1 \frac{dx}{1 + (1 + xy)^{\frac{1}{y}}} .$ )
+
+令 
+\[
+f(x, y) = \begin{cases} \frac{1}{1 + (1 + xy)^{\frac{1}{y}}}, & 0 \leq x \leq 1, 0 < y \leq 1, \\ \frac{1}{1 + e^x}, & 0 \leq x \leq 1, y = 0, \end{cases}
+\]
+
+则  $f(x, y)$  在  $[0, 1; 0, 1]$  上连续. 由连续性守恒定理,  $g(y) = \int_0^1 f(x, y) dx$  在  $0 \leq y \leq 1$  上连续. 于是
+
+\[
+\begin{aligned} \lim_{n \rightarrow \infty} \int_0^1 \frac{dx}{1 + \left(1 + \frac{x}{n}\right)^n} &= \lim_{y \rightarrow 0^+} \int_0^1 \frac{dx}{1 + (1 + xy)^{\frac{1}{y}}} = \lim_{y \rightarrow 0^+} \int_0^1 f(x, y) dx \\ &= \int_0^1 f(x, 0) dx = \int_0^1 \frac{dx}{1 + e^x} = \ln \frac{2e}{1 + e} . \end{aligned}
+\]
+
+\BookExample{7.1.2} 若 1)  $\{f_n(x) \}_{n=1}^{\infty}$  是  $[a, b]$  上等度连续的连续函数序列; 2)  $n \rightarrow \infty$  时  $f_n(x) \rightarrow f(x)$ , 则  $f$  在  $[a, b]$  上连续, 且  $\lim_{n \rightarrow \infty} \int_a^b f_n(x) dx = \int_a^b \lim_{n \rightarrow \infty} f_n(x) dx = \int_a^b f(x) dx$ .
+
+\BookLead{证} 利用\BookLink{ex:5.2.31}{例 5.2.31}及\BookLink{ex:5.2.33}{例 5.2.33} 的证法(或结论), 可知: 在条件 1)、2) 之下, 立即可得  $f(x)$  在  $[a, b]$  上连续, 且  $f_n(x) \rightrightarrows f(x)$  关于  $x \in [a, b]$  (当  $n \rightarrow \infty$  时). 进而由本段\BookLink{point:7.1:proper-limit}{要点 1)} 中的已知结论知, 可在积分号下取极限, 欲证等式成立.
+
+\BookExample{7.1.3} 设  $f(x) > 0$  在  $[0, 1]$  上连续, 研究  $g(y) = \int_0^1 \frac{yf(x)}{x^2 + y^2} dx$  的连续性。对 $y=0$，被积函数可在 $x=0$ 处补为 $0$，故 $g(0)=0$。
+
+\BookLead{提示} 当 $y\ne0$ 时，由连续性守恒知 $g$ 在该处连续。对 $y>0$，记  $m = \min_{0 \leq x \leq 1} f(x)$ , 则  $g(y) \geq m \int_0^1 \frac{y}{x^2 + y^2} dx = m \arctan \frac{1}{y}$ ,
+
+\[
+\liminf_{y \rightarrow 0^+} g(y) \geq \frac{m\pi}{2} > 0 = g(0) .
+\]
+
+\BookHeading{b. 积分号下求导与积分号下求积分}
+
+\BookLead{要点} 要实现积分号下求导或积分号下求积分(包括变限的情况), 关键在于检验有关条件.
+
+1) 若  $f(x, y)$ ,  $f'_y(x, y)$  在  $a \leq x \leq b, y \in I$  上连续, 则
+
+\[
+\left( \int_a^b f(x, y) dx \right)'_y = \int_a^b f'_y(x, y) dx .
+\]
+
+(这里  $I$  可以是开、闭、半开半闭、有穷或无穷区间.)
+
+2) 若  $a = \varphi(y)$ ,  $b = \psi(y)$  在  $[c, d]$  上连续, 可导;  $f(x, y)$  及  $f'_y(x, y)$  在包含  $D = \{(x, y) \mid c \leq y \leq d, \varphi(y) \leq x \leq \psi(y)\}$  的某个区域  $\Delta$  内连续. 则

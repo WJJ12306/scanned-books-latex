@@ -1,0 +1,38 @@
+\SourcePage{383}{365}
+\[
+\int_0^{+\infty} \sin x^2 dx = \int_0^{+\infty} \frac{\sin t}{2\sqrt{t}} dt \quad (x = \sqrt{t})
+\]
+
+收敛,但  $\sin x^2 \nrightarrow 0$  (当  $x \rightarrow +\infty$  时).
+
+2)  $\int_a^{+\infty} f(x) dx$  收敛,并且  $f(x) \geq 0$ ,仍不能断言  $f(x) \rightarrow 0$  ( $x \rightarrow +\infty$ ). 例如
+
+\[
+f(x) = \begin{cases} \frac{1}{1+x^2}, & x \neq \text{整数,} \\ 1, & x = \text{整数.} \end{cases}
+\]
+
+3)  $\int_a^{+\infty} f(x) dx$  收敛,  $f(x) \geq 0$ ,  $f(x)$  连续,还可能  $f(x) \nrightarrow 0$  ( $x \rightarrow +\infty$ ). 例如:  $n = 1, 2, \dots$ ,
+
+\[
+f(x) = \begin{cases} 1, & x = n, \\ 0, & x = n \pm \frac{1}{2^n}, \\ \text{直线段,} & x \in \left[ n - \frac{1}{2^n}, n \right] \text{ 或 } x \in \left[ n, n + \frac{1}{2^n} \right], \\ 0, & \text{其余,} \end{cases}
+\]
+
+如\BookLink{fig:4.5.1}{图 4.5.1}，此函数可以简单表示为
+
+\[
+f(x) = \begin{cases} 1 - 2^n \mid x - n \mid, & x \in \left[ n - \frac{1}{2^n}, n + \frac{1}{2^n} \right] (n = 1, 2, \dots), \\ 0, & \text{其余.} \end{cases}
+\]
+
+此时  $\int_0^{+\infty} f(x) dx = \sum_{n=1}^{\infty} \frac{1}{2} \cdot \frac{2}{2^n} \cdot 1 = \sum_{n=1}^{\infty} \frac{1}{2^n} = 1$ ,
+
+收敛,  $f(x) \geq 0$ , 连续,但  $f(x) \nrightarrow 0$  (当  $x \rightarrow +\infty$  时).
+
+\begin{center}
+\phantomsection\label{fig:4.5.1}
+\includegraphics[width=.74\linewidth]{figures/redrawn/fig-4.5.1.pdf}\par
+图 4.5.1
+\end{center}
+
+4) 上述条件将  $f(x) \geq 0$  改为  $f(x) > 0$ , 依然不能肯定  $f(x) \rightarrow 0$  ( $x \rightarrow +\infty$ ). 这时只要考虑函数  $f(x) = \max \left\{ \frac{1}{1+x^2}, \varphi(x) \right\}$ , 其中  $\varphi(x)$  按 3) 中的  $f(x)$  同样的方式定义.
+
+5) 若  $f(x)$  单调,  $\int_a^{+\infty} f(x) dx$  收敛, 则  $\lim_{x \rightarrow +\infty} f(x) = 0$ . (自证)

@@ -1,0 +1,42 @@
+\SourcePage{310}{292}
+\[
+\begin{aligned}
+&=\cdots\\
+&=1-e^{-100}\left(1+\frac{100}{1!}+\cdots+\frac{100^{99}}{99!}+\frac{100^{100}}{100!}\right)\\
+&\quad+1-e^{-100}\left(1+\frac{100}{1!}+\cdots+\frac{100^{99}}{99!}\right)+\cdots\\
+&\quad+1-e^{-100}\left(1+\frac{100}{1!}\right)+1-e^{-100}\\
+&>101-e^{-100}\cdot\frac{102}{2}\left(1+\frac{100}{1!}+\cdots+\frac{100^{101}}{101!}\right)
+>101-51=50.
+\end{aligned}
+\]
+证毕\footnote{这是因为 $1<\frac{100}{1!}<\frac{100^2}{2!}<\cdots<\frac{100^{99}}{99!}=\frac{100^{100}}{100!}$。为使写法简单，记 $a_i=\frac{100^i}{i!}$，在如下 $102$ 阶方阵里：
+\[
+\begin{pmatrix}
+a_0&a_1&\cdots&a_{100}&a_{101}\\
+a_0&a_1&\cdots&a_{100}&a_{101}\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_0&a_1&\cdots&a_{100}&a_{101}\\
+a_0&a_1&\cdots&a_{100}&a_{101}
+\end{pmatrix},
+\]
+左上方三角形中 $a_i$ 出现 $101-i$ 次（$0\leq i\leq100$），其余部分中出现 $i+1$ 次，并有 $102$ 个 $a_{101}$。前两部分按 $i$ 与 $100-i$ 配对，因 $a_0,\ldots,a_{100}$ 不减，其余部分的总和严格大于左上三角形。因此左上三角形元素之和小于全体元素之和的一半。方阵全体元素之和为 $102\left(1+\frac{100}{1!}+\cdots+\frac{100^{101}}{101!}\right)$。（杜乃林）}。
+
+\BookHeading{\BookPrintMark{☆}\,二、积分不等式}
+
+我们把联系两个以上的定积分的不等式，称为积分不等式。关于积分不等式，有不少著名的结果，我们将在\BookLink{sec:4.4}{下节}讨论。这里只介绍证明积分不等式的若干基本方法。
+
+\BookHeading{a. 用微分学的方法证明积分不等式}
+
+\BookExample*{4.3.12} 设 $f(x)$ 在 $[0,1]$ 上可微，且当 $x\in(0,1)$ 时，$0<f'(x)<1$，$f(0)=0$。试证：$\left(\int_0^1 f(x)\,\mathrm{d}x\right)^2>\int_0^1 f^3(x)\,\mathrm{d}x$。（上海交通大学）
+
+\BookLead{证 I} 问题在于证明 $\left(\int_0^1 f(x)\,\mathrm{d}x\right)^2-\int_0^1 f^3(x)\,\mathrm{d}x>0$。令
+\[
+F(x)=\left(\int_0^x f(t)\,\mathrm{d}t\right)^2-\int_0^x f^3(t)\,\mathrm{d}t.
+\]
+因 $F(0)=0$，故只要证明在 $(0,1)$ 内有 $F'(x)>0$。事实上，
+\begin{equation*}
+F'(x)=2f(x)\int_0^x f(t)\,\mathrm{d}t-f^3(x)
+=f(x)\left(2\int_0^x f(t)\,\mathrm{d}t-f^2(x)\right).
+\BookTag{ex:4.3.12}{1}
+\end{equation*}
+已知 $f(0)=0$，$0<f'(x)<1$（$x\in(0,1)$），故当 $x\in(0,1)$ 时，$f(x)>0$。（以下证\BookLink{eq:ex:4.3.12:1}{式（1）}中另一因子大于零。）记 $g(x)=2\int_0^x f(t)\,\mathrm{d}t-f^2(x)$，则 $g(0)=0$，

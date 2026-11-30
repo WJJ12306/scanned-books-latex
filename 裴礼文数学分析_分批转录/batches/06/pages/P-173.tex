@@ -1,0 +1,60 @@
+\SourcePage{173}{155}
+\[
+f^{(n-1)}(x) = p\left(\frac{1}{x}\right) \mathrm e^{-1/x^2}(x \neq 0),
+\]
+
+其中  $p\left(\frac{1}{x}\right)$  表示关于  $\frac{1}{x}$  的某个多项式。因此
+
+\[
+f^{(n)}(0) = \lim_{x \rightarrow 0} \frac{p\left(\frac{1}{x}\right) \mathrm e^{-1/x^2} - 0}{x - 0} \overset{y=1/x}{=} \lim_{|y|\to\infty}\frac{yp(y)}{\mathrm e^{y^2}} = 0.
+\]
+
+\BookExample{3.1.14} 已知  $f(x)$  有  $n$  阶导数 ( $n$  为某奇数)，且
+
+\[
+g(x) = |x - a|^n f(x).
+\]
+
+试证： $f(a) = 0$  时,  $g(x)$  在  $x = a$  处有  $n$  阶导数;  $f(a) \neq 0$  时,  $g(x)$  在  $x = a$  处无  $n$  阶导数。
+
+\BookLead{提示} 因  $n$  为奇数, 当  $x \neq a$  时,
+
+\[
+g(x) = (x - a)^n f(x) \operatorname{sgn}(x - a).
+\]
+
+利用 Leibniz 公式可直接求出  $g(x)$  的 1 至  $n$  阶导数。进而按导数定义顺次可知: 当  $f(a) = 0$  时,  $g(x)$  在  $x = a$  处 1 至  $n - 1$  阶导数为零,  $n$  阶导数存在; 当  $f(a) \neq 0$  时,  $g^{(n)}(a)$  不存在。
+
+\BookExample{3.1.15} 设
+
+\[
+f(x) = \begin{cases} x^n \sin(\ln |x|), & x \neq 0, \\ 0, & x = 0 \end{cases} \quad (n \text{ 为自然数}),
+\]
+
+求证:  $f(x)$  在  $x = 0$  处有  $n - 1$  阶导数, 而无  $n$  阶导数。
+
+\BookLead{提示} 易证
+
+\[
+\frac{d^m}{dx^m} [\sin(\ln |x|)] = \frac{1}{x^m} \sum_{k=1}^m a_k \sin\left(\ln |x| + k \frac{\pi}{2}\right),
+\]
+
+其中  $a_k$  ( $k = 1, 2, \dots, m$ ) 为某些常数。
+
+\BookExample{3.1.16} 设  $u_1(x), u_2(x), \dots, u_k(x)$  都是  $x$  的  $n$  次可微函数。试证:
+
+\[
+(u_1 u_2 \dots u_k)^{(n)} = \sum_{r_1 + r_2 + \dots + r_k = n} \frac{n!}{r_1! r_2! \dots r_k!} u_1^{(r_1)} \dots u_k^{(r_k)}.
+\]
+
+\BookLead{证} 当  $k = 2$  时, 这是熟知的 Leibniz 公式。设  $k \leq m$  时公式已成立, 来证  $k = m + 1$  时成立。
+
+记  $u = u_1 u_2 \dots u_m$ , 则
+
+\[
+\begin{aligned} (u_1 u_2 \dots u_m u_{m+1})^{(n)} &= (u \cdot u_{m+1})^{(n)} = \sum_{r+r_{m+1} = n} \frac{n!}{r! r_{m+1}!} u^{(r)} u_{m+1}^{(r_{m+1})} \\ &= \sum_{r+r_{m+1} = n} \frac{n!}{r! r_{m+1}!} \left( \sum_{r_1 + \dots + r_m = r} \frac{r!}{r_1! \dots r_m!} u_1^{(r_1)} \dots u_m^{(r_m)} \right) u_{m+1}^{(r_{m+1})} \\ &= \sum_{r_1 + r_2 + \dots + r_{m+1} = n} \frac{n!}{r_1!r_2!\cdots r_m!r_{m+1}!}u_1^{(r_1)} u_2^{(r_2)} \dots u_{m+1}^{(r_{m+1})}. \end{aligned}
+\]
+
+\BookHeading{d. 用递推公式求导}
+
+\BookLead{要点} 当高阶导数无法直接求出时, 可考虑先求出导数的递推公式。方法是先求前几阶的导数关系, 然后设法将等式作适当处理, 使两端同时求导时能得到一般的%

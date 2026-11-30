@@ -1,0 +1,64 @@
+\SourcePage{426}{408}
+2) 对  $\sum_{n=1}^{\infty} |x_n - A|$  应用 D'Alembert 判别法。若有某项 $x_n=A$，以后各项均为 $A$，结论即得。否则
+
+\[
+\frac{|x_{n+1} - A|}{|x_n - A|} = \frac{\left| \frac{1}{2} - \frac{x_n^2}{2} - \left( \frac{1}{2} - \frac{A^2}{2} \right) \right|}{|x_n - A|} = \frac{1}{2} \frac{|x_n^2 - A^2|}{|x_n - A|} = \frac{1}{2} |x_n + A| \rightarrow |A| < 1 \ (n \rightarrow \infty).
+\]
+
+故  $\sum_{n=1}^{\infty} (x_n - A)$  绝对收敛获证。
+
+\BookHeading{d. Abel 变换}
+
+\BookLead{要点} 所谓 Abel 变换, 就是借助于  $A_n = \sum_{k=1}^n a_k$ , 将和式  $\sum_{k=n+1}^m a_k b_k$  或  $\sum_{k=1}^m a_k b_k$  进行改写. 下面将相关公式列为\BookLink{ex:5.1.35}{例 5.1.35}, 以便后面引用和查询。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.35}\textsuperscript{new}\,\textbf{例 5.1.35}\quad 试证 Abel 变换公式：
+
+1）
+\begin{equation}
+\sum_{k=n+1}^m a_k b_k = -A_n b_{n+1} + \sum_{k=n+1}^{m-1} A_k (b_k - b_{k+1}) + A_m b_m.
+\BookTag{5.1.35}{A}
+\end{equation}
+
+若  $|A_n| \leq M \ (\forall n \in \mathbb{N}), m > n \geq 1, b_n \leq 0, \nearrow ( \text{或} b_n \geq 0, \searrow),$  则
+
+\begin{equation}
+\left| \sum_{k=n+1}^m a_k b_k \right| \leq 2M |b_{n+1}|.
+\BookTag{5.1.35}{B}
+\end{equation}
+
+若只知道  $b_n$  单调, 则
+
+\begin{equation}
+\left| \sum_{k=n+1}^m a_k b_k \right| \leq 2M (|b_{n+1}| + |b_m|).
+\BookTag{5.1.35}{C}
+\end{equation}
+
+2) 对  $\sum_{k=1}^n a_k b_k$ , 有
+
+\begin{equation}
+\sum_{k=1}^n a_k b_k = A_1 b_1 + \sum_{k=2}^n (A_k - A_{k-1}) b_k.
+\tag{\ensuremath{A_1}}\label{eq:5.1.35:A_1}
+\end{equation}
+将右端重新合并，可写成 $\displaystyle\sum_{k=1}^{n-1}A_k(b_k-b_{k+1})+A_nb_n$。
+
+若  $\forall n \in \mathbb{N}, |A_n| \leq M$ , 且  $b_n \geq 0, \searrow ( \text{或} b_n \leq 0, \nearrow),$  则
+
+\begin{equation}
+\left| \sum_{k=1}^n a_k b_k \right| \leq M |b_1|.
+\tag{\ensuremath{B_1}}\label{eq:5.1.35:B_1}
+\end{equation}
+
+若只知道  $b_n$  单调, 则
+
+\begin{equation}
+\left| \sum_{k=1}^n a_k b_k \right| \leq M (|b_1| + 2|b_n|).
+\tag{\ensuremath{C_1}}\label{eq:5.1.35:C_1}
+\end{equation}
+
+3) 由此直接得出 Abel 判别法和 Dirichlet 判别法。
+
+\BookLead{证} 1) ( $m > n \geq 1$ ) 用  $A_n = \sum_{k=1}^n a_k$  代入得
+
+\[
+\begin{aligned} \sum_{k=n+1}^m a_k b_k &= \sum_{k=n+1}^m (A_k - A_{k-1}) b_k \\ &= \underline{A_{n+1} b_{n+1}} - A_n b_{n+1} + \underline{\underline{A_{n+2} b_{n+2}}} - \underline{A_{n+1} b_{n+2}} \\ &\quad + A_{n+3} b_{n+3} - \underline{\underline{A_{n+2} b_{n+3}}} + \cdots + \\ &\quad A_{m-2} b_{m-2} - A_{m-3} b_{m-2} + A_{m-1} b_{m-1} - A_{m-2} b_{m-1} + A_m b_m - A_{m-1} b_m, \end{aligned}
+\]

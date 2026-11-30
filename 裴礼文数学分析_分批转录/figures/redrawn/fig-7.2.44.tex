@@ -1,0 +1,22 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(25mm,0mm)},y={(0mm,23mm)},z={(-11mm,-11mm)}]
+% z=0 projection is bounded by x=0, y=x, x+y=1.
+\draw[guide] plot[domain=180:360,samples=54] ({cos(\x)},0,{sin(\x)});
+\draw[curve] plot[domain=0:180,samples=54] ({cos(\x)},0,{sin(\x)});
+\draw[curve] (-1,0,0)--(0,1,0)--(1,0,0) (0,1,0)--(0,0,1);
+\draw[region,curve] (0,0,0)--(0,1,0)--(.5,.5,0)--cycle;
+\draw[edge line] (.5,.5,0)--(.77,.77,0);
+\draw[guide] (.5,0,0)--(.5,.5,0) (-1,0,0)--(1,0,0) (0,0,0)--(0,0,1);
+\draw[edge line] (-1.34,0,0)--(-1,0,0);
+\draw[axis] (1,0,0)--(1.4,0,0) node[below] {$x$};
+\draw[axis] (0,1,0)--(0,1.34,0) node[left] {$y$};
+\draw[axis] (0,0,1)--(0,0,1.64) node[left] {$z$};
+\xtick{-1}{-1}\xtick{1}{1}\xtick{.5}{\frac12}\ytick{1}{1}
+\node[below right] at (0,0,0) {$O$};
+\node[right] at (.73,.73,0) {$y=x$};
+\node[right] at (.72,.28,0) {$x+y=1$};
+\node at (.14,.50,0) {$D$};
+\end{tikzpicture}
+\end{document}

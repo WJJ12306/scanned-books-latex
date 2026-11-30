@@ -1,0 +1,16 @@
+\input{preamble.tex}
+\InputIfFileExists{build/body-mode.tex}{}{}
+\ifdefined\BookPartialBody
+  \renewcommand{\BookLink}[2]{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else#2\fi}
+\fi
+\begin{document}
+\frontmatter
+\IfFileExists{frontmatter/content.tex}{\input{frontmatter/content.tex}}{}
+\ifdefined\BookPartialBody\else
+  \IfFileExists{frontmatter/errata.tex}{\input{frontmatter/errata.tex}}{}
+\fi
+\InputIfFileExists{frontmatter/toc.tex}{}{\tableofcontents}
+\mainmatter
+\input{build/body.tex}
+\end{document}
+

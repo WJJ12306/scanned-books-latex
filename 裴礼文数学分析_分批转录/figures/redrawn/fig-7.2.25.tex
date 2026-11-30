@@ -1,0 +1,48 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+\begin{scope}
+\draw[axis] (0,0)--(-1.05,-1.8) node[below] {$x$};
+\draw[axis] (-.48,0)--(4.73,0) node[right] {$y$};
+\draw[axis] (0,0)--(0,2.92) node[left] {$z$};
+\node[below left] at (0,0) {$O$};
+\draw[region,curve] (2.06,-.89) ellipse[x radius=1.63,y radius=.42];
+\draw[guide] (.43,-.89)--(.43,.91) (3.69,-.89)--(3.69,.91);
+\draw[fill=white,curve] (.43,.9)
+ ..controls (.92,2.52) and (1.29,1.63)..(2.13,1.68)
+ ..controls (2.98,1.65) and (3.17,2.47)..(3.69,.9)
+ arc[start angle=0,end angle=-180,x radius=1.63,y radius=.42]--cycle;
+\draw[guide] (.43,.9) arc[start angle=180,end angle=0,x radius=1.63,y radius=.42];
+\draw[guide] (2.5,-.96)--(2.5,.52);
+\draw[edge line,->] (2.5,.52)--(2.5,1.68);
+\fpoint{2.5,-.96}
+\node[right] at (2.5,-.96) {$(x,y)$};
+\node at (1.91,-.89) {$D$};
+\node at (1.95,1.16) {$V$};
+\node at (2,-2.18) {(a)};
+\end{scope}
+\begin{scope}[xshift=72mm]
+\draw[axis] (0,0)--(-1.17,-1.81) node[below] {$x$};
+\draw[axis] (-.27,0)--(4.44,0) node[right] {$y$};
+\draw[axis] (0,0)--(0,4.12) node[left] {$z$};
+\node[below left] at (0,0) {$O$};
+\draw[region,curve] (1.22,.68)
+ ..controls (1.3,1.14) and (1.59,1.6)..(1.50,1.9)
+ ..controls (1.42,2.24) and (.94,2.85)..(1.19,3.31)
+ ..controls (1.52,3.94) and (2.6,3.94)..(2.93,3.31)
+ ..controls (3.18,2.85) and (2.70,2.24)..(2.62,1.9)
+ ..controls (2.53,1.60) and (2.82,1.14)..(2.90,.68)
+ arc[start angle=0,end angle=-180,x radius=.84,y radius=.25] --cycle;
+\draw[guide] (1.22,.68) arc[start angle=180,end angle=0,x radius=.84,y radius=.25];
+\draw[fill=black!25,edge line] (2.06,2.91) ellipse[x radius=.93,y radius=.235];
+\draw[guide] (0,.43)--(2.06,.43) (0,2.91)--(1.13,2.91) (0,3.78)--(2.06,3.78);
+\node[left] at (0,.43) {$a$};
+\node[left] at (0,2.91) {$z$};
+\node[left] at (0,3.78) {$b$};
+\node at (2.06,2.91) {$D_z$};
+\node at (2.06,2.29) {$V$};
+\node at (1.98,-2.18) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

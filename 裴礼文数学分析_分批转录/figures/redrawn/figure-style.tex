@@ -1,0 +1,22 @@
+% Shared monochrome styles for independently cropped book figures.
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{arrows.meta,calc,patterns.meta,decorations.pathreplacing}
+\tikzset{
+  book figure/.style={line cap=round,line join=round,
+    every node/.style={font=\fontsize{9}{11}\selectfont,inner sep=1.2bp},
+    >={Stealth[length=2.1mm,width=1.25mm]}},
+  axis/.style={->,line width=.42bp},
+  curve/.style={line width=.76bp},
+  edge line/.style={line width=.56bp},
+  guide/.style={line width=.42bp,dash pattern=on 2.1bp off 1.6bp},
+  asymptote/.style={line width=.47bp,dash pattern=on 3.5bp off 1.9bp},
+  region/.style={fill=black!12},
+  hatch/.style={pattern={Lines[angle=45,distance=2.7bp,line width=.36bp]}},
+  dependency/.style={->,line width=.48bp,>={Stealth[length=1.1mm,width=.77mm]}},
+}
+\newcommand{\fpoint}[1]{\fill (#1) circle[radius=1.25bp];}
+\newcommand{\fopen}[1]{\draw[fill=white,line width=.55bp] (#1) circle[radius=1.55bp];}
+\newcommand{\xtick}[2]{\draw[edge line] (#1,0) ++(0,1.2bp) -- ++(0,-2.4bp)
+  node[below] {$#2$};}
+\newcommand{\ytick}[2]{\draw[edge line] (0,#1) ++(1.2bp,0) -- ++(-2.4bp,0)
+  node[left] {$#2$};}

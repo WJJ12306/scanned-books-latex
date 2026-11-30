@@ -1,0 +1,46 @@
+\SourcePage{578}{560}
+\BookExample{6.1.25} 设 $f(M)$ 在区域 $D$ 内定义{\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{“区域”意指开区域，即其内每一点皆为内点。}}, 则如下诸条件等价:
+
+1)  $f(M)$  在  $D$  内连续 (即:  $\forall M_0 (x_1^0, \dots, x_n^0) \in D, \forall \varepsilon > 0, \exists \delta > 0$ , 使得当  $|x_i - x_i^0| < \delta (i = 1, 2, \dots, n)$  时, 有  $|f(M) - f(M_0)| < \varepsilon$ );
+
+1')  $\forall M_0 \in D, \forall \varepsilon > 0, \exists \delta > 0$ , 使得当  $|M - M_0| < \delta$  时, 有
+
+\[
+|f(M) - f(M_0)| < \varepsilon,
+\]
+
+这里  $|M - M_0| = \sqrt{(x_1 - x_1^0)^2 + \dots + (x_n - x_n^0)^2}$ ;
+
+1'')  $\forall M_0 \in D, \forall U\in\mathcal N(f(M_0)),\quad\exists V\in\mathcal N(M_0)$  使得  $f(V \cap D) \subseteq U$ , 这里  $\mathcal N(M_0)$  表示  $\mathbf{R}^n$  中点  $M_0$  的全体邻域组成的集合.  $U\in\mathcal N(M_0)$  表示  $U$  为  $M_0$  的一个邻域,  $\mathcal N(f(M_0))$  表示值域空间  $\mathbf{R}$  中像点  $f(M_0)$  的邻域集;
+
+2)  $\forall \alpha \in \mathbf{R}$ , 集合  $E = \{M \mid f(M) > \alpha\}$  与  $F = \{M \mid f(M) < \alpha\}$  皆为开集;
+
+2')  $\forall \alpha < \beta, G = \{M \mid \alpha < f(M) < \beta\}$  恒为开集;
+
+3)  $\forall \alpha \in \mathbf{R}, E = \{M \mid f(M) \geq \alpha\}$  与  $F = \{M \mid f(M) \leq \alpha\}$  皆为 $D$ 中的相对闭集;
+
+4) 若  $M_n \in D$ , 当  $n \rightarrow \infty$  时  $M_n \rightarrow M_0 \in D$ , 则必有  $f(M_n) \rightarrow f(M_0)$ .
+
+\BookLead{证} 与一元情况类似. 下面只就 1), 2), 2') 的等价性进行证明, 其余留给读者.
+
+(1)  $\Rightarrow$  2). ) 设  $M_0 \in E$ , 即  $f(M_0) > \alpha$ , 根据连续函数保号性, 知  $\exists \delta > 0$ , 使得  $|M - M_0| < \delta$  时有  $f(M) > \alpha$ . 即  $M_0$  的邻域  $\{M \mid |M - M_0| < \delta\} \subset E$ . 所以  $E$  为开集. 同理可证  $F$  为开集.
+
+(2)  $\Rightarrow$  2'). ) 因  $\forall \alpha < \beta, \{M \mid \alpha < f(M) < \beta\} = \{M \mid f(M) > \alpha\} \cap \{M \mid f(M) < \beta\}$ , 故  $\{M \mid \alpha < f(M) < \beta\}$  亦为开集.
+
+(2')  $\Rightarrow$  1). )  $\forall M_0 \in D$ , 令  $\alpha = f(M_0) - \varepsilon, \beta = f(M_0) + \varepsilon$ , 则  $M_0 \in G = \{M \mid \alpha < f(M) < \beta\}$ . 因  $G$  为开集, 故存在  $M_0$  的邻域  $V$ , 使得  $M_0 \in V \subset G$ . 即当  $M \in V$  时, 有  $f(M_0) - \varepsilon < f(M) < f(M_0) + \varepsilon$ , 亦即  $|f(M) - f(M_0)| < \varepsilon$ .
+
+\BookLead{注} 条件 2') 实际就是: 任意开区间  $(\alpha, \beta) \subset \mathbf{R}$  的逆像  $f^{-1}[(\alpha, \beta)] = \{M \mid \alpha < f(M) < \beta\}$  恒为开集.
+
+上述结论很容易推广到向量函数的情况. 由此我们看到拓扑学中连续性概念的渊源.
+
+\BookHeading{d. 连续函数性质的应用}
+
+\BookHeading{i）有界性的应用}
+
+\BookExample*{6.1.26} 设
+
+1)  $\varphi(x)$  在  $(x_0 - \delta, x_0) (\delta > 0)$  上具有连续的导数, 并存在  $x_n \in (x_0 - \delta, x_0) (n = 1, 2, \dots)$ , 使得  $x_n \rightarrow x_0, \varphi(x_n) \rightarrow y_0$  (当  $n \rightarrow \infty$  时);
+
+2)  $f(x, y)$  在有界闭区域  $G$  上连续. 当  $(x_0, y_0) \in G$ , 且  $x \in (x_0 - \delta, x_0)$  时, 有  $(x, \varphi(x)) \in G, \varphi'(x)=f(x,\varphi(x))$ .
+
+

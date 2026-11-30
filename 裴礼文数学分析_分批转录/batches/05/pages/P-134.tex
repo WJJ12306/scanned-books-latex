@@ -1,0 +1,54 @@
+\SourceBoundary{134}{116}任一个非退化区间，即 $\forall A<B$，$f([a,b])\ne[A,B]$。与 \BookLink{part:2.1.21:1}{$1^\circ$} 矛盾。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.22}\textsuperscript{new}\,\textbf{例 2.1.22}\quad 设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，$n$ 为奇数。若 $\lim_{x\to+\infty}\frac{f(x)}{x^n}=\lim_{x\to-\infty}\frac{f(x)}{x^n}=1$，试证：方程 $f(x)+x^n=0$ 有实根。（浙江大学）
+
+\BookLead{提示} 因 $f(x)+x^n$ 连续，只需证明 $f(x)+x^n$ 变号，方程就有实根。已知
+\[
+\lim_{|x|\to+\infty}\frac{f(x)+x^n}{x^n}=1+1>1,
+\]
+且 $n$ 为奇数，则
+\[
+f(x)+x^n\begin{cases}
+\geq x^n>0 & \text{（充分大 }M>0\text{，当 }x>M\text{ 时），}\\
+<x^n<0 & \text{（充分大 }M>0\text{，当 }x<-M\text{ 时）。}
+\end{cases}
+\]
+故 $\exists x_0\in\mathbf R$ 使得 $f(x_0)+x_0^n=0$。问题获证。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.23}\textsuperscript{new}\,\textbf{例 2.1.23}\quad 设 $f\colon\mathbf R\to\mathbf R$ 是连续函数，$f(x)$ 无不动点，记
+\[
+f^n=f\circ f\circ\cdots\circ f\text{（为 }f(x)\text{ 的 }n\text{ 次复合），}
+\]
+试证：$\forall x_0\in\mathbf R$，数列 $x_n=f^n(x_0)$（$n=1,2,\dots$）无界。（华东师范大学）
+
+\BookLead{证} $f(x)$ 连续，无不动点，则迭代数列必然单调。这是因为：若 $f(x)$ 无不动点，则 $F(x)\overset{\text{记}}=x-f(x)$ 无零点。根据连续有介值性，$F(x)$ 不变号。即
+\[
+\begin{cases}
+\text{要么恒负（即恒有 }x<f(x)\text{，于是 }x_0<x_1<x_2<\cdots,\,x_n\nearrow\text{），}\\
+\text{要么恒正（即恒有 }x>f(x)\text{，于是 }x_0>x_1>x_2>\cdots,\,x_n\searrow\text{）。}
+\end{cases}
+\]
+总之，$\{x_n\}$ 保持单调。故 $\{x_n\}$ 不可能有界，否则利用单调有界原理知
+\[
+\lim_{n\to\infty}x_n\overset{\text{存在}}=\alpha\in\mathbf R.
+\]
+对式 $f(x_{n-1})=x_n$ 两端同时取极限，得不动点 $\alpha$：$\alpha=f(\alpha)$，矛盾。证毕。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.24}\textsuperscript{new}\,*\enspace\textbf{例 2.1.24（定理）}\quad $f$ 是 $[a,b]\to[a,b]$ 的连续函数，设 $x_1\in[a,b]$，$x_{n+1}=f(x_n)$，$\forall n\in\mathbf N$，证明：$\{x_n\}$ 收敛的充分必要条件是
+\begin{equation*}
+\lim_{n\to\infty}(x_{n+1}-x_n)=0.
+\BookTag{2.1.24}{1}
+\end{equation*}
+（源自《美国数学月刊》）
+
+\BookLead{证} 根据 Cauchy 准则，\BookLink{eq:2.1.24:1}{式（1）} 的必要性明显。只需证明充分性。充分性的证明其实也不难，需明确三点：
+
+$1^\circ$ 所谓某点是序列 $\{x_n\}$ 的极限点，意指：它是 $\{x_n\}$ 的某子列的极限。
+
+$2^\circ$ 根据致密性原理：“有界无穷序列 $\{x_n\}$ 必有极限点”。
+
+\phantomsection\label{part:2.1.24:3}$3^\circ$ 对有界数列 $\{x_n\}$，$\lim_{n\to\infty}x_n=\alpha\Leftrightarrow\alpha$ 是 $\{x_n\}$ 的唯一极限点。
+
+（事实上，若 $\{x_n\}$ 收敛于 $\alpha$，则 $\{x_n\}$ 的任何子列都以 $\alpha$ 为极限。因此，收敛数列只有唯一极限点。反之，若 $\{x_n\}$ 只有唯一极限点 $\alpha$，则 $\{x_n\}$ 必以 $\alpha$ 为极限。这因为：倘若 $\{x_n\}$ 不以 $\alpha$ 为极限，则 $\alpha$ 有某邻域，在其外必有 $\{x_n\}$ 的无穷多项 $\{x_{n_k}\}$，根据致密性原理，$\{x_{n_k}\}$ 至少另有一个极限点 $\beta\ne\alpha$，与极限点唯一矛盾。）
+
+（下面（用反证法）证明 \BookLink{eq:2.1.24:1}{式（1）} 的充分性。）

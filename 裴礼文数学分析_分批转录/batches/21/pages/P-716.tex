@@ -1,0 +1,68 @@
+\SourceBoundary{716}{698}\ignorespaces$\alpha<a$ 时，有
+\[
+ I'(\alpha) = \frac{\varphi(0)}{\sqrt{\alpha}} + \int_0^\alpha \frac{\varphi'(x)}{\sqrt{\alpha-x}} dx.
+\]
+
+\BookLead{提示} 令  $x = \alpha t$ , 变换之后再在积分号下求导. 并用分部积分法变形.
+
+\BookLead{再提示} 
+\[
+I'(\alpha) = \frac{1}{2\sqrt{\alpha}} \int_0^1 \frac{\varphi(\alpha t)}{\sqrt{1-t}} dt + \sqrt{\alpha} \int_0^1 \frac{t\varphi'(\alpha t)}{\sqrt{1-t}} dt \overset{\text{记}}{=} J_1(\alpha) + J_2(\alpha),
+\]
+
+其中
+
+\[
+\begin{gathered}
+J_1(\alpha) = -\frac{1}{\sqrt{\alpha}} \int_0^1 \varphi(\alpha t) d\sqrt{1-t} = \frac{1}{\sqrt{\alpha}} \varphi(0) + \frac{1}{\alpha} \int_0^\alpha \sqrt{\alpha-x} \varphi'(x) dx,\\ J_2(\alpha) = \int_0^\alpha \frac{x\varphi'(x)}{\alpha\sqrt{\alpha-x}} dx.
+\end{gathered}
+\]
+
+故 
+\[
+I'(\alpha) = \frac{1}{\sqrt{\alpha}} \varphi(0) + \int_0^\alpha \left( \frac{\sqrt{\alpha-x}}{\alpha} + \frac{x}{\alpha\sqrt{\alpha-x}} \right) \varphi'(x) dx
+\]
+ 为所求.
+
+\BookExercise{7.1.2} 求线性函数  $a + bx$ , 在区间  $[1, 3]$  上用它近似代替函数  $f(x) = x^2$ , 能使得
+
+\[
+\int_1^3 (a + bx - x^2)^2 dx = \min.
+\]
+
+\BookLead{提示} 记  $F(a, b) = \int_1^3 (a + bx - x^2)^2 dx$ , 令  $F'_a = F'_b = 0$ , 可得  $a = -\frac{11}{3}, b = 4$ .
+
+\BookLead{注} 这是最小二乘法的一个简单应用. 它体现了最小二乘法的思想和做法.
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.3} 计算积分:
+
+\[
+\begin{alignedat}{2}
+1)\quad &\int_0^{\pi/2}\ln(a^2\sin^2x+b^2\cos^2x)\,dx,\quad a,b\ne0;
+&\qquad &\pi\ln\frac{|a|+|b|}{2}\\
+2)\quad &\int_0^\pi\ln(1-2\alpha\cos x+\alpha^2)\,dx;
+&&\begin{cases}0,&|\alpha|\le1,\\2\pi\ln|\alpha|,&|\alpha|>1;\end{cases}\\
+3)\quad &\int_0^{\pi/2}\frac{\arctan(\alpha\tan x)}{\tan x}\,dx;
+&&\frac{\pi}{2}(\operatorname{sgn}\alpha)\ln(1+|\alpha|)\\
+4)\quad &\int_0^1\sin\left(\ln\frac1x\right)\frac{x^b-x^a}{\ln x}\,dx,\quad a,b>0;
+&&\arctan\frac{b-a}{1+(a+1)(b+1)}\\
+5)\quad &\int_0^\alpha\arctan\sqrt{\frac{\alpha-x}{\alpha+x}}\,dx\quad(\alpha>0).
+&&\tfrac12\alpha
+\end{alignedat}
+\]
+
+(北京科技大学)
+
+\BookLead{提示} 可参看\BookLink{ex:7.1.5}{例 7.1.5}—\BookLink{ex:7.1.9}{7.1.9}.
+
+\BookLead{再提示} 1) 用  $I(a, b)$  表示原积分, 当  $a > 0, b > 0$  时, 在积分号下求导:  $I'_a(a, b) = \frac{\pi}{a+b} (a, b > 0)$ . 由此知  $I(a, b) = \pi \ln(a+b) + C(b)$ . 但  $a = b$  时有  $I(b, b) = \pi \ln b$ , 故得  $C(b) = \pi \ln \frac{1}{2}, I(a, b) = \pi \ln \frac{a+b}{2} (a, b > 0)$ . 因为原式对  $a, b$  而言都是偶函数, 故知  $I(a, b) = \pi \ln \frac{|a| + |b|}{2}, \forall a, b \neq 0$ .
+
+2) 用  $I(\alpha)$  表示原积分, 在积分号下求导可得
+
+当  $|\alpha| < 1$  时,  $I'(\alpha) = 0$ , 但  $I(0) = 0$ , 故  $I(\alpha) \equiv 0$ ;
+
+当  $|\alpha| > 1$  时, 在括号里提取因子  $\alpha^2$ , 剩下部分便可化为  $|\alpha| < 1$  的情况, 故得  $I(\alpha) = 2\pi \ln |\alpha|$ ;
+
+最后考虑  $\alpha = \pm 1$  的情况, 可利用\BookLink{ex:4.5.7}{例 4.5.7} 的结果.
+
+3)  $I(\alpha)$  表示原积分, 因为它是  $\alpha$  的奇函数, 故只需求出  $\alpha > 0$  之值, 当  $\alpha > 0$  时,

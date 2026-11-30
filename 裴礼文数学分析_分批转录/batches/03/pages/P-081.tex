@@ -1,0 +1,43 @@
+\SourcePage{081}{63}
+\BookHeading{二、写出通项求极限}
+
+\BookLead{要点} 对递推序列,有时可以通过递推关系写出数列的通项表达式,从而可以应用前几节的方法求极限.
+
+\BookExample*{1.5.9} 设  $x_0 = 0, x_1 = 1, x_{n+1} = \frac{x_n + x_{n-1}}{2}, \text{求} \lim_{n \rightarrow \infty} x_n.$  (浙江大学)
+
+\BookLead{注} 虽然可以证明此数列是压缩的,  $\{x_n\}$  收敛,但在递推公式里取极限,无法求出极限值. 但每项是前两项的算术平均值,因此从\BookLink{fig:1.5.2}{图 1.5.2} 可以看出:  $x_1 = 1, x_2 = 1 - \frac{1}{2}, x_3 = 1 - \frac{1}{2} + \frac{1}{4}, x_4 = 1 - \frac{1}{2} + \frac{1}{4} - \frac{1}{8}, \dots$ . 很容易写出  $x_n$  的表达式.
+
+\begin{center}
+\phantomsection\label{fig:1.5.2}
+\includegraphics[width=.42\textwidth]{figures/redrawn/fig-1.5.2.pdf}\par
+图 1.5.2
+\end{center}
+
+\BookLead{解} $\displaystyle x_{n+1} - x_n = \frac{x_n + x_{n-1}}{2} - x_n = -\frac{x_n - x_{n-1}}{2}$。
+
+反复应用此结果,
+
+\[
+x_{n+1} - x_n = \left(-\frac{1}{2}\right)^n (x_1 - x_0) = \frac{(-1)^n}{2^n} \quad (n = 1, 2, \dots).
+\]
+
+于是
+
+\[
+\begin{aligned} x_{n+1} &= (x_{n+1} - x_n) + (x_n - x_{n-1}) + \dots + (x_1 - x_0) + x_0 \\ &= \left(-\frac{1}{2}\right)^n + \left(-\frac{1}{2}\right)^{n-1} + \dots + 1 \\ &= \frac{1 - \left(-\frac{1}{2}\right)^{n+1}}{1 - \left(-\frac{1}{2}\right)} \rightarrow \frac{2}{3} \quad (n \rightarrow \infty). \end{aligned}
+\]
+
+\BookExample{1.5.10} 设  $a_1^{(0)}, a_2^{(0)}, a_3^{(0)}$  为三角形各边的长, 令
+
+\begin{equation*}
+\left. \begin{aligned} a_1^{(k)} &= \frac{1}{2} (a_2^{(k-1)} + a_3^{(k-1)}), \\ a_2^{(k)} &= \frac{1}{2} (a_1^{(k-1)} + a_3^{(k-1)}), \\ a_3^{(k)} &= \frac{1}{2} (a_1^{(k-1)} + a_2^{(k-1)}), \end{aligned} \right\}
+\BookTag{1.5.10}{1}
+\end{equation*}
+
+证明:  $\lim_{k \rightarrow \infty} a_i^{(k)} = \frac{a_1^{(0)} + a_2^{(0)} + a_3^{(0)}}{3} \quad (i = 1, 2, 3).$  (南京大学)
+
+\BookLead{证} (分别求  $a_i^{(k)} (i = 1, 2, 3)$  的表达式.) 由\BookLink{eq:1.5.10:1}{式（1）}知
+
+\[
+a_1^{(k)} + a_2^{(k)} + a_3^{(k)} = a_1^{(k-1)} + a_2^{(k-1)} + a_3^{(k-1)} = \dots = a_1^{(0)} + a_2^{(0)} + a_3^{(0)} \stackrel{\text{记}}{=} l.
+\]

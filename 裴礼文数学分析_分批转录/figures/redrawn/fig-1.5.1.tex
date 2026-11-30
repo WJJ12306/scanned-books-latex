@@ -1,0 +1,32 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=9.5mm]
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{4-.1*(#1-.55)-.072*(#1-.55)^2}}
+\pgfmathdeclarefunction{gx}{1}{\pgfmathparse{(#1+fx(#1))/2}}
+\pgfmathsetmacro{\xa}{1.00}
+\pgfmathsetmacro{\xb}{gx(\xa)}
+\pgfmathsetmacro{\xc}{gx(\xb)}
+\pgfmathsetmacro{\xd}{gx(\xc)}
+\pgfmathsetmacro{\fixed}{.55+(-1.1+sqrt(1.1^2+4*.072*3.45))/(2*.072)}
+\draw[axis] (-.1,0) -- (6.02,0) node[right] {$x$};
+\draw[axis] (0,-.07) -- (0,5.82) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[guide] (.55,0) |- (0,.55) (.55,.55) rectangle (5.55,5.55)
+  (5.55,.55) -- (5.55,0) (.55,5.55) -- (0,5.55);
+\draw[guide] (0,0) -- (5.55,5.55);
+\node[rotate=44,above] at (4.48,4.48) {$y=x$};
+\draw[curve,domain=.55:5.55,samples=60] plot (\x,{fx(\x)});
+\draw[curve,domain=.55:5.55,samples=60] plot (\x,{gx(\x)});
+\draw[guide] (\xa,0) |- (\xb,\xb) (\xb,0) |- (\xc,\xc) (\xc,0) |- (\xd,\xd)
+  (\fixed,0) -- (\fixed,\fixed);
+\foreach \x/\name in {.55/a,{\xa}/x_1,{\xb}/x_2,{\xc}/x_3,5.55/b}{
+  \node[below] at (\x,0) {$\name$};
+}
+\draw[edge line] (\fixed,0) -- ++(0,-8bp) node[below] {$x^*$};
+\node[left] at (0,.55) {$a$};
+\node[left] at (0,5.55) {$b$};
+\node[above] at (1.63,3.93) {$y=f(x)$};
+\node[below right] at (3.77,3.33) {$y=\frac12(x+f(x))$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,47 @@
+$\frac{-x^2 e^{-\alpha x}}{x^2 + 1}$\SourceBoundary{720}{702}  在  $(0, + \infty; 0, + \infty)$  上连续.  $\forall \alpha > 0$ , 取闭区间  $[\alpha_1, \alpha_2]: 0 < \alpha_1 < \alpha < \alpha_2$ . 在  $[\alpha_1, \alpha_2]$  上: 可证求导后的积分一致收敛(下面补证). 故可在积分号下求导:
+
+\[
+\begin{aligned} I'(\alpha) &= \int_0^{+\infty} \left( \frac{x e^{-\alpha x}}{x^2 + 1} \right)'_\alpha\,dx = - \int_0^{+\infty} \frac{x^2 e^{-\alpha x}}{x^2 + 1} dx \\
+&= - \int_0^{+\infty} e^{-\alpha x} dx + \int_0^{+\infty} \frac{e^{-\alpha x}}{x^2 + 1} dx \quad (\text{一致收敛性下面补证}) \\
+&= - \frac{1}{\alpha} + g(\alpha),
+\end{aligned}
+\]
+
+其中  $g(\alpha) \equiv \int_0^{+\infty} \frac{e^{-\alpha x}}{x^2+1} dx$ . 于是  $I(\alpha) = h(\alpha) - \ln \alpha + C$  ( $\alpha > 0$ ), 其中  $h(\alpha) \equiv \int_0^{\alpha} g(x) dx$ , 在  $[0, 1]$  上有界. 故
+
+(式\BookLink{eq:exercise:7.1.10:1}{(1)}右端第一项) =  $\alpha I(\alpha) = \alpha h(\alpha) - \alpha \ln \alpha + \alpha C \rightarrow 0$  (当  $\alpha \rightarrow 0^+$  时).
+
+一致收敛性补证如下:
+
+1)  $\left| \frac{e^{-\alpha x}}{x^2 + 1} \right| \leq \frac{1}{x^2 + 1}$ ,  $\int_0^{+\infty} \frac{1}{x^2 + 1} dx$  收敛, 故  $\int_0^{+\infty} \frac{e^{-\alpha x}}{x^2 + 1} dx$  一致收敛于  $\alpha \geq 0$ .
+2) 当 $\alpha\in[\alpha_1,\alpha_2]$ 且 $A\to+\infty$ 时，
+\[
+\left|\int_A^{+\infty}e^{-\alpha x}\,dx\right|
+=\frac1\alpha\int_{\alpha A}^{+\infty}e^{-t}\,dt
+=\frac1\alpha e^{-\alpha A}
+\le\frac1{\alpha_1}e^{-\alpha_1 A}\longrightarrow0,
+\]
+所以 $\int_0^{+\infty}e^{-\alpha x}\,dx$ 在 $[\alpha_1,\alpha_2]$ 上一致收敛。
+
+\BookExercise{7.1.11} 证明:  $F(p) = \int_0^{\pi} \frac{\sin x}{x^p (\pi - x)^{2-p}} dx$  在  $(0, 2)$  内连续. (北京师范大学)
+
+\BookLead{提示}  $F(p) = \int_0^{\frac{\pi}{2}} \frac{\sin x}{x^p (\pi - x)^{2-p}} dx + \int_{\frac{\pi}{2}}^{\pi} \frac{\sin x}{x^p (\pi - x)^{2-p}} dx = I_1 + I_2$ .
+
+ $I_1, I_2$  在  $(0, 2)$  上内闭一致收敛(可用  \BookLink{point:7.1:improper-M}{$M$ 判别法}).
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.12} 证明函数  $F(x) = \int_0^{+\infty} \frac{\sin x t}{1 + t^2} dt$  在区间  $[0, + \infty)$  上连续, 在  $(0, + \infty)$  内有连续导数. (厦门大学)
+
+\BookLead{提示} 可用  \BookLink{point:7.1:improper-M}{$M$ 判别法}证明一致收敛. 用 \BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}证明被积函数对  $x$  求导之后的函数之积分在  $(0, + \infty)$  上内闭一致收敛.
+
+\BookLead{再提示} 1°  $\left| \frac{\sin x t}{1 + t^2} \right| \leq \frac{1}{1 + t^2}$ , 由  $\int_0^{+\infty} \frac{dt}{1 + t^2}$  收敛知  $\int_0^{+\infty} \frac{\sin xt}{1+t^2}\,dt$  在  $[0, + \infty)$  上一致收敛, 且  $F(x)$  在  $[0, + \infty)$  上连续.
+
+\[
+2^\circ \quad \left( \frac{\sin x t}{1 + t^2} \right)'_x = \frac{t \cos x t}{1 + t^2} = \frac{t}{1 + t^2} \cdot \cos x t, \BookTag{exercise:7.1.12}{1}
+\]
+
+ $\forall [a, b]: 0 < a \leq x \leq b$ , 满足 Dirichlet 条件:
+
+i)  $\left| \int_0^A\cos(xt)\,dt \right| = \left| \frac{\sin A x}{x} \right| \leq \frac{1}{x} \leq \frac{1}{a}$  (一致有界).
+ii)  $\left( \frac{t}{1 + t^2} \right)' = \frac{1 - t^2}{(1 + t^2)^2} = \frac{(1 - t)(1 + t)}{(1 + t^2)^2} < 0$  (当  $t > 1$  时),
+
+故当  $t > 1$  时  $\frac{t}{1 + t^2} \searrow$ , 且  $\frac{t}{1 + t^2} \rightarrow 0$  (当  $t \rightarrow + \infty$ ). 因此,  $\int_0^{+\infty} \left( \frac{\sin x t}{1 + t^2} \right)'_x\,dt$  一致收敛,  $F(x)$  可在积分号%

@@ -1,0 +1,61 @@
+\SourceBoundary{233}{215}
+的幂函数写出此时的等价无穷小。
+
+\BookLead{提示} 用 Taylor 公式展开到  $x^3$  次项。
+
+\BookLead{解}
+\[
+e^x = \sum_{k=0}^3 \frac{1}{k!} x^k + o(x^3),
+\]
+
+\[
+\begin{aligned} \frac{1+ax}{1+bx} &= \frac{1+bx+(a-b)x}{1+bx} = 1+(a-b)x \left[ \sum_{k=0}^2 (-bx)^k + o(x^2) \right] \\ &= 1+(a-b) \sum_{k=0}^2 (-1)^k b^k x^{k+1} + o(x^3), \end{aligned}
+\]
+
+\[
+e^x - \frac{1+ax}{1+bx} = [1-(a-b)]x + \left[ \frac{1}{2} + (a-b)b \right] x^2 + \left( \frac{1}{3!} - ab^2 + b^3 \right) x^3 + o(x^3).
+\]
+
+令  $x$  的一、二次项系数为零，解得  $a = \frac{1}{2}$ ,  $b = -\frac{1}{2}$ 。此时
+
+\[
+e^x - \frac{1+ax}{1+bx} = -\frac{1}{12}x^3 + o(x^3) \sim -\frac{1}{12}x^3 \text{ (当 } x \rightarrow 0 \text{ 时).}
+\]
+
+\BookExercise[\textsuperscript{new}\,*\,]{3.3.11} 设函数  $f(x)$  在  $[a, b]$  上有连续导数，在开区间  $(a, b)$  内二阶可导，且  $f'\left(\frac{a+b}{2}\right) = 0$ ，证明存在  $\xi \in (a, b)$ ，使得
+
+\begin{equation*}
+|f''(\xi)| \geq \frac{4}{(b-a)^2} |f(b) - f(a)|.
+\BookTag{exercise:3.3.11}{1}
+\end{equation*}
+
+(南开大学)
+
+\BookLead{提示} 可参考\BookLink{ex:3.3.6}{例 3.3.6} 的证明方法。
+
+\BookLead{注} 下一章\BookLink{exercise:4.3.33}{习题 4.3.33} 对该题有进一步讨论。\BookLink{ex:3.3.6}{例 3.3.6} 和\BookLink{exercise:4.3.7}{习题 4.3.7} 是类似问题。
+
+\section{不等式与凸函数}\label{sec:3.4}
+
+不等式是数学分析中经常遇到而又比较困难的问题之一。本节我们将用微分方法讨论不等式，以及与不等式密切相关的凸函数问题。在积分学里，我们将重新回到这些问题上来。请参看 \BookLink{sec:4.3}{§4.3}, \BookLink{sec:4.4}{§4.4}。
+
+\BookHeading{\BookPrintMark{☆}\,一、不等式}
+
+\BookHeading{a. 利用单调性证明不等式}
+
+\BookLead{要点} 若  $f'(x) \geq 0$  (或  $f'(x) > 0$ )，则当  $x_1 < x_2$  时，有  $f(x_1) \leq f(x_2)$  (或  $f(x_1) < f(x_2)$ )。由此可获得不等式。
+
+\BookExample{3.4.1} 证明：
+\[
+\frac{|a+b|}{1+|a+b|} \leq \frac{|a|}{1+|a|} + \frac{|b|}{1+|b|}.
+\]
+
+\BookLead{证} 记  $f(x) = \frac{x}{1+x}$ ，则  $f'(x) = \frac{1}{(1+x)^2} > 0$ ,  $f(x) = \frac{x}{1+x} \nearrow$ 。于是，由
+
+\[
+|a+b| \leq |a| + |b| 
+\]
+知
+\[
+\frac{|a+b|}{1+|a+b|} \leq \frac{|a| + |b|}{1+|a| + |b|} = \frac{|a|}{1+|a| + |b|} + \frac{|b|}{1+|a| + |b|}
+\]

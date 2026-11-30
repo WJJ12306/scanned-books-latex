@@ -1,0 +1,59 @@
+\SourcePage{655}{637}
+\[
+\frac{\partial(y_1, y_2, \dots, y_n)}{\partial(x_1, x_2, \dots, x_n)} = (-1)^n \frac{\partial(F_1, F_2, \dots, F_n)}{\partial(x_1, x_2, \dots, x_n)} / \frac{\partial(F_1, F_2, \dots, F_n)}{\partial(y_1, y_2, \dots, y_n)}.
+\]
+
+\BookExercise{6.4.13} 设  $(x_1, x_2, \dots, x_n)$  与  $(r, \theta_1, \dots, \theta_{n-1})$  为  $\mathbf{R}^n$  中的直角坐标与球坐标：
+
+\[
+\begin{aligned} x_1 &= r \cos \theta_1, \\ x_2 &= r \sin \theta_1 \cos \theta_2, \\ x_3 &= r \sin \theta_1 \sin \theta_2 \cos \theta_3, \\ &\dots\dots\dots \\ x_{n-1} &= r \sin \theta_1 \sin \theta_2 \cdots \sin \theta_{n-2} \cos \theta_{n-1}, \\ x_n &= r \sin \theta_1 \cdots \sin \theta_{n-1}. \end{aligned}
+\]
+
+1) 证明：
+
+\[
+\begin{aligned} F_1 &\equiv r^2 - (x_1^2 + x_2^2 + \cdots + x_n^2) = 0, \\ F_2 &\equiv r^2 \sin^2 \theta_1 - (x_2^2 + \cdots + x_n^2) = 0, \\ &\dots\dots\dots \\ F_n &\equiv r^2 \sin^2 \theta_1 \cdots \sin^2 \theta_{n-1} - x_n^2 = 0; \end{aligned}
+\]
+
+2) 利用上题（\BookLink{exercise:6.4.12}{6.4.12}）最后结果计算 Jacobi 行列式  $\frac{\partial(x_1, x_2, \dots, x_n)}{\partial(r, \theta_1, \dots, \theta_{n-1})}$ 。
+
+\BookLead{提示} 1)  $F_n = 0$  明显; 再顺次证明： $F_{n-1} = 0, F_{n-2} = 0, \dots$ , 直至最后  $F_1 = 0$ 。
+
+2) 应用上题（\BookLink{exercise:6.4.12}{6.4.12}）结论 2)：
+
+\[
+\frac{\partial(x_1, x_2, \dots, x_n)}{\partial(r, \theta_1, \dots, \theta_{n-1})} = (-1)^n \frac{\partial(F_1, F_2, \dots, F_n)}{\partial(r, \theta_1, \dots, \theta_{n-1})} / \frac{\partial(F_1, F_2, \dots, F_n)}{\partial(x_1, x_2, \dots, x_n)},
+\]
+
+而  $\dfrac{\partial(F_1,\ldots,F_n)}{\partial(r,\theta_1,\ldots,\theta_{n-1})}$ 为
+\[
+2^n r^{2n-1}\sin^{2n-3}\theta_1\sin^{2n-5}\theta_2\cdots\sin^3\theta_{n-2}\sin\theta_{n-1}\cos\theta_1\cdots\cos\theta_{n-1}.
+\]
+
+(注意: 这里  $F_k$  ( $k = 1, 2, \dots, n$ ) 对  $r, \theta_1, \dots, \theta_{n-1}$  求导时,  $F_k$  中的  $x_1, x_2, \dots, x_n$  被固定; 同样地, 下面  $F_k$  对  $x_1, x_2, \dots, x_n$  求导时,  $r, \theta_1, \dots, \theta_{n-1}$  也被固定。)
+
+\[
+\begin{aligned} \frac{\partial(F_1, F_2, \dots, F_n)}{\partial(x_1, x_2, \dots, x_n)} &= (-1)^n 2^n x_1 x_2 \cdots x_n \\ &= (-1)^n 2^n r^n \sin^{n-1} \theta_1 \sin^{n-2} \theta_2 \cdots \sin \theta_{n-1}\\ &\qquad{}\times\cos\theta_1 \cos \theta_2 \cdots \cos \theta_{n-1}. \end{aligned}
+\]
+
+当 $x_1x_2\cdots x_n\ne0$ 时约去公因子，所以  $\frac{\partial(x_1, x_2, \dots, x_n)}{\partial(r, \theta_1, \dots, \theta_{n-1})} = r^{n-1} \sin^{n-2} \theta_1 \sin^{n-3} \theta_2 \cdots \sin\theta_{n-2}$。由连续性，此式也成立于 $x_1x_2\cdots x_n=0$ 的参数点。
+
+\BookExercise{6.4.14} 设  $\varphi(x, y)$  为  $\mathbf{R}^2$  中有二阶连续偏导数的二次齐次函数:  $\varphi(tx, ty) = t^2 \varphi(x, y)$ 。
+
+1) 证明:  $\varphi'_x=x\varphi''_{xx}+y\varphi''_{yx}$，$\varphi'_y=x\varphi''_{xy}+y\varphi''_{yy}$ ;
+
+2) 设  $\begin{vmatrix} \varphi''_{xx} & \varphi''_{xy} \\ \varphi''_{yx} & \varphi''_{yy} \end{vmatrix} \neq 0$ , 证明: 令  $u = \varphi'_x(x, y), v = \varphi'_y(x, y)$  时, 函数  $\varphi(x, y)$  可变成  $\psi(u, v)$  的
+
+形式;
+
+3) 证明:  $\psi'_u = x, \psi'_v = y$ ;
+
+4) 试将此结果推广到  $\mathbf{R}^n$  空间。
+
+\BookLead{提示} 1) 恒等式  $\varphi(tx, ty) = t^2 \varphi(x, y)$  对  $t$  求导得
+
+\[
+x\varphi'_x(tx, ty) + y\varphi'_y(tx, ty) = 2t\varphi(x,y).
+\]
+
+令  $t = 1$ , 仍是  $(x, y)$  的恒等式. 再对  $x$  求偏导, 即得

@@ -1,0 +1,52 @@
+\SourcePage{386}{368}
+\[
+\lim_{x \rightarrow +\infty} xf(x) \ln x = 0.
+\]
+
+\BookLead{证} 由 $xf(x)$ 单调下降及反常积分收敛可知 $xf(x)\ge0$（若在某个正点取负值，则右侧有 $f(t)\le-c/t$，其中 $c>0$，积分发散）。取 $x>\max\{1,a^2\}$，则
+
+\[
+\begin{aligned}
+\int_{\sqrt{x}}^x f(t)\,\mathrm{d}t
+&=\int_{\sqrt{x}}^x tf(t)\frac{\mathrm{d}t}{t}
+\ge xf(x)\int_{\sqrt{x}}^x \frac{\mathrm{d}t}{t}\\
+&=\tfrac12 xf(x)\ln x\ge0.
+\end{aligned}
+\]
+
+根据 Cauchy 准则，当  $x \rightarrow +\infty$  时， $\int_{\sqrt{x}}^x f(t) dt \rightarrow 0$ . 所以， $\lim_{x \rightarrow +\infty} xf(x) \ln x = 0$ .
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.5.27:1}\textsuperscript{new}\,\textbf{练习}\quad 若  $\int_a^{+\infty} f(x) dx$  收敛， $\frac{f(x)}{x}$  在  $[a, +\infty)$  上单调下降（ $a > 0$ ）。求证： $\lim_{x \rightarrow +\infty} xf(x) = 0$ .（南开大学）
+
+\BookLead{提示} 先证  $f(x) \geq 0$ ，再利用  $\int_{\frac{x}{2}}^x f(t) dt \geq \frac{f(x)}{x} \int_{\frac{x}{2}}^x t dt = \frac{3}{8} xf(x) \geq 0$ .
+
+\BookLead{再提示} $1^\circ$（用反证法证  $f(x) \geq 0$ .）若  $\exists x_0 > a > 0$  使得  $f(x_0) < 0$ ，则
+
+\[
+\begin{aligned} \int_{x_0}^A f(x) dx &\stackrel{\text{令 }x=tx_0}{=} x_0 \int_1^{A/x_0} \frac{f(tx_0)}{tx_0} \cdot tx_0 dt \quad (\text{因为在 } [a, +\infty) \text{ 上 } \frac{f(x)}{x} \searrow ) \\ &\leq x_0 \int_1^{A/x_0} \frac{f(x_0)}{x_0} \cdot tx_0 dt = x_0 f(x_0) \int_1^{A/x_0} t dt \rightarrow -\infty (A \rightarrow +\infty) , \end{aligned}
+\]
+
+与  $\int_a^{+\infty} f(x) dx$  收敛矛盾. 所以只能  $f(x) \geq 0$ .
+
+$2^\circ$ 由  $\frac{f(x)}{x} \searrow$  知：充分大的 $x$ 满足
+
+\[
+\int_{\frac{x}{2}}^x f(t) dt = \int_{\frac{x}{2}}^x \frac{f(t)}{t} \cdot t dt \geq \int_{\frac{x}{2}}^x \frac{f(x)}{x} \cdot t dt = \frac{3}{8} xf(x) \geq 0.
+\]
+
+而  $\int_a^{+\infty} f(x) dx$  收敛，由 Cauchy 准则，知  $\int_{\frac{x}{2}}^x f(t) dt \rightarrow 0$  （ $x \rightarrow +\infty$ ）. 故  $\lim_{x \rightarrow +\infty} xf(x) = 0$ .
+
+\BookHeading{四、反常积分的极限}
+
+\BookLead{要点} 反常积分作为某参数的函数，可以提出求极限的问题，这种问题，原则上还是应用\BookLink{ch:1}{第一章}介绍的求极限的各种方法，不同的是现在要充分利用反常积分的定义以及各种性质. 至于在积分号下取极限，要用到含参变量反常积分的理论，这方面的内容，我们移到含参变量反常积分里叙述，见第七章\BookLink{ex:7.1.25}{例 7.1.25} 等.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.28}\BookCircled{☆}\,\textbf{例 4.5.28}\quad\ignorespaces 设  $f(x)$  对一切  $b$  （ $0 < b < +\infty$ ）在  $[0, b]$  上可积，且  $\lim_{x \rightarrow +\infty} f(x) = \alpha$ ，证明：
+
+\begin{equation}
+\lim_{t \rightarrow 0^+} t \int_0^{+\infty} e^{-tx} f(x) dx = \alpha.
+\BookTag{ex:4.5.28}{1}
+\end{equation}
+
+（中山大学）
+
+\BookLead{证} I （拟合法）注意到  $t>0$  时， $\int_0^{+\infty} te^{-tx} dx = 1$ . 故我们可把  $\alpha$  改写成  $\alpha =$

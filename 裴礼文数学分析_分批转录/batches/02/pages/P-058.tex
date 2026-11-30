@@ -1,0 +1,61 @@
+\SourceBoundary{058}{40}$(n+1)T$。当 $x\ge T$ 时，$n\ge1$，从而有
+\[
+\frac1{(n+1)T}\int_0^{nT}f(t)\,dt
+\le\frac1x\int_0^xf(t)\,dt
+\le\frac1{nT}\int_0^{(n+1)T}f(t)\,dt.
+\]
+\[
+\text{上式左端}=\frac n{n+1}\cdot\frac1T\int_0^T f(t)\,dt
+\longrightarrow\frac1T\int_0^T f(t)\,dt\equiv I\quad\text{（当 $n\to+\infty$ 时）}.
+\]
+类似，上式右端 $=\dfrac{n+1}n\cdot\dfrac1T\int_0^T f(t)\,dt\longrightarrow I$，
+故 $\dfrac1x\int_0^x f(t)\,dt\longrightarrow I$。
+
+2\ensuremath{^\circ} （一般情况）令 $g(x)=f(x)-m$（周期连续函数必有界，$m$ 表示其下界），这时 $g(x)\ge0$，应用\BookLink{sol:1.3.20:II:1}{1°}之结果：
+\[
+\begin{aligned}
+\frac1x\int_0^x f(t)\,dt
+ &=\frac1x\int_0^x(g(t)+m)\,dt=\frac1x\int_0^xg(t)\,dt+m\\
+ &\xrightarrow{\text{由 \BookLink{sol:1.3.20:II:1}{1°}}}
+ \frac1T\int_0^Tg(t)\,dt+m=\frac1T\int_0^Tf(t)\,dt\quad\text{（当 $x\to+\infty$ 时）}.
+\end{aligned}
+\]
+
+\BookHeading{$e^x$ 的妙用}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.3.21}\textbf{* 例 1.3.21}\quad
+设 $f'(x)$ 在 $[0,+\infty)$ 上连续且 $\displaystyle\lim_{x\to+\infty}[f(x)+f'(x)]=0$，证明 $\displaystyle\lim_{x\to+\infty}f(x)=0$。（昆明理工大学）
+
+\BookLead{证 I} $(e^tf(t))'=e^t(f(t)+f'(t))$。在此式两端取积分 $\int_a^x\cdots\,dt$，移项，再同乘 $\dfrac1{e^x}$，得
+\[
+f(x)=\frac{e^a f(a)}{e^x}+\frac1{e^x}\int_a^x e^t(f(t)+f'(t))\,dt.
+\]
+于是
+\begin{equation*}
+|f(x)|\le\frac{e^a|f(a)|}{e^x}+\frac1{e^x}\int_a^x e^t|f(t)+f'(t)|\,dt.
+\BookTag{1.3.21}{1}
+\end{equation*}
+根据已知条件：$\forall\varepsilon>0$，取充分大的 $a>0$，当 $x>a$ 时，有
+$|f(x)+f'(x)|<\dfrac{\varepsilon}{2}$。
+再将 $a$ 固定，令 $x$ 进一步变大，可使 $\dfrac{e^a|f(a)|}{e^x}<\dfrac{\varepsilon}2$，
+由\BookLink{eq:1.3.21:1}{式（1）}可知 $|f(x)|<\dfrac{\varepsilon}2+\dfrac{\varepsilon}2=\varepsilon$。
+即 $\displaystyle\lim_{x\to+\infty}f(x)=0$。
+
+\BookLead{证 II} （利用强化的 L'Hospital 法则——见\BookLink{ex:3.2.30}{例 3.2.30}及其\BookLink{note:3.2.30:2}{注 2°}。）
+\[
+\begin{aligned}
+\lim_{x\to+\infty} f(x)
+ &=\lim_{x\to+\infty}\frac{e^x f(x)}{e^x}
+ \overset{\text{强化的 L'Hospital}}{=}
+ \lim_{x\to+\infty}\frac{(e^x f(x))'}{(e^x)'}\\
+ &=\lim_{x\to+\infty}(f(x)+f'(x))=0.
+\end{aligned}
+\]
+
+\BookHeading{$e^{-x}$ 的妙用}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.3.22}\textbf{* 例 1.3.22}\quad
+设 $f(x)$ 在实轴上有界，且连续可微，并满足
+\[
+|f(x)-f'(x)|\le1\quad(-\infty<x<+\infty),
+\]

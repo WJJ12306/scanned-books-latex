@@ -1,0 +1,51 @@
+\SourcePage{521}{503}
+\BookLead{证} (利用 Stirling 公式:  $n! = \sqrt{2\pi n} n^n e^{-n+\frac{\theta_n}{12n}} (0 < \theta_n < 1)$ .)
+
+\[
+\frac{2^\nu \cdot \nu!}{\nu^\nu} = \frac{2^\nu}{\nu^\nu} \sqrt{2\pi\nu}\,\nu^\nu e^{-\nu + \frac{\theta_\nu}{12\nu}} = \frac{\sqrt{2\pi\nu} e^{\frac{\theta_\nu}{12\nu}}}{\left(\frac{e}{2}\right)^\nu} \rightarrow 0 \ (\nu \rightarrow \infty).
+\]
+
+所以
+
+\[
+\begin{aligned} & \lim_{\nu \rightarrow \infty} \frac{\nu^\nu}{2^\nu \cdot \nu!} \left[ f^{(n)}(0) - f^{(n)}\left(\frac{2^\nu \cdot \nu!}{\nu^\nu}\right) \right] \quad \left( \text{令 } h = \frac{2^\nu \nu!}{\nu^\nu} \right) \\ &= \lim_{h \rightarrow 0} \frac{f^{(n)}(0) - f^{(n)}(h)}{h} = -f^{(n+1)}(0) = -a_{n+1}(n+1)!. \end{aligned}
+\]
+
+因该幂级数在  $(-1, 1)$  内收敛, 逐项微分  $n+1$  次后, 令  $x=0$ , 可知  $f^{(n+1)}(0) = a_{n+1} \cdot (n+1)!$ .
+\BookExample*{5.3.35} 设  $f(x)$  在  $(-\infty, +\infty)$  上无穷次可微并且满足:
+
+1) 存在  $M > 0$ , 使得  $|f^{(k)}(x)| \leq M \ (\forall x \in (-\infty, +\infty), k=0, 1, 2, \dots)$ ;
+
+2)  $f\left(\frac{1}{2^n}\right) = 0 \ (n = 1, 2, \dots)$ .
+
+证明: 在  $(-\infty, +\infty)$  上  $f(x) \equiv 0$ . (广西大学)
+
+\BookLead{证} 1° 因为各阶导数一致有界, 所以  $(-\infty, +\infty)$  内处处有
+
+\[
+f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} x^n. \BookTag{5.3.35}{1}
+\]
+
+\[
+\left( \text{因 } |R_n(x)| = \left| \frac{f^{(n+1)}(\xi)}{(n+1)!} x^{n+1} \right| \leq \frac{M}{(n+1)!} |x|^{n+1} \rightarrow 0 \ (n \rightarrow \infty) \right).
+\]
+
+2° 由  $f\left(\frac{1}{2^n}\right) = 0 \ (n = 1, 2, \dots)$  知,  $f(0) = \lim_{n \rightarrow \infty} f\left(\frac{1}{2^n}\right) = 0$ ,
+
+\[
+f'(0) = \lim_{n \rightarrow \infty} \frac{f\left(\frac{1}{2^n}\right) - f(0)}{\frac{1}{2^n}} = 0.
+\]
+
+根据 Rolle 定理,  $\exists \xi_i^{(1)}: \frac{1}{2} > \xi_1^{(1)} > \frac{1}{2^2} > \xi_2^{(1)} > \frac{1}{2^3} > \dots > \frac{1}{2^n} > \xi_n^{(1)} > \frac{1}{2^{n+1}} > \dots$ , 使得  $f'(\xi_i^{(1)}) = 0$ , 从而  $\xi_n^{(1)} \rightarrow 0 \ (n \rightarrow \infty)$ ,
+
+\[
+f''(0) = \lim_{n \rightarrow \infty} \frac{f'(\xi_n^{(1)}) - f'(0)}{\xi_n^{(1)}} = 0.
+\]
+
+类似可证, 若  $f^{(k)}(x)$  在  $\xi_1^{(k)} > \xi_2^{(k)} > \dots > \xi_n^{(k)} > \dots \ (\xi_n^{(k)} \rightarrow 0)$  处有  $f^{(k)}(\xi_n^{(k)}) = 0$ , 且  $f^{(k)}(0) = 0$ , 便可推出  $f^{(k+1)}(x)$  亦然. 于是  $n = 0, 1, 2, \dots$  时恒有  $f^{(n)}(0) = 0$ , 从而
+
+\[
+f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(0)}{n!} x^n \equiv 0 \ (-\infty < x < +\infty).
+\]
+
+\BookLead{注} 条件 1) (各阶导数一致有界) 不可缺少, 否则命题可以不成立. 如

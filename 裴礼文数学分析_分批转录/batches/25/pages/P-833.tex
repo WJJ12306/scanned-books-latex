@@ -1,0 +1,58 @@
+\SourcePage{833}{815}
+代入\BookLink{eq:ex:7.4.12:1}{式(1)}得  $z = c + \sqrt{R^2 - r^2}$ . 此时,  $A = \frac{\partial(y, z)}{\partial(r, \theta)} = \frac{r^2 \cos \theta}{\sqrt{R^2 - r^2}}$ , 故
+
+\[
+\iint_{S^+} x^2 dy dz = \int_0^{2\pi} d\theta \int_0^R (a + r \cos \theta)^2 \frac{r^2 \cos \theta}{\sqrt{R^2 - r^2}} dr = \frac{4}{3} a \pi R^3.
+\]
+
+从而
+
+\[
+I = \frac{4}{3} (a + b) \pi R^3.
+\]
+
+\BookHeading{c. 利用两种曲面积分的关系解题}
+
+\BookLead{要点} 两种曲面积分有关系
+
+\[
+\iint_{S^+} P dy dz + Q dz dx + R dx dy = \iint_S (P \cos \alpha + Q \cos \beta + R \cos \gamma) dS,
+\]
+
+其中  $\cos \alpha, \cos \beta, \cos \gamma$  为  $S^+$  的法线的方向余弦. 利用此关系可将两种积分相互转化. 特别是用它可将第一型曲面积分化为第二型求解.
+
+\BookExample{7.4.13} 求  $\iint_S z^2 \cos \gamma dS$ , 其中  $S$  为上半球面  $x^2 + y^2 + z^2 = 1 (z \geq 0)$ ,  $\gamma$  是球面外法线方向与  $z$  轴的夹角.
+
+\BookLead{解} 将第一型曲面积分化为第二型,  $S^+$  表示上半球面的外侧, 这时法线与  $z$  轴成锐角, 元素投影为正, 故
+
+\[
+\begin{aligned} \iint_S z^2 \cos \gamma dS &= \iint_{S^+} z^2 dx dy = \iint_{x^2 + y^2 \leq 1} (1 - x^2 - y^2) dx dy \\ &= \int_0^{2\pi} d\theta \int_0^1 (1 - r^2) r dr = \frac{\pi}{2}. \end{aligned}
+\]
+
+\providecommand{\BookSurfaceOintAux}[2]{\ooalign{\hfil$#1\iint$\hfil\cr\hidewidth$#1\circ$\hidewidth\cr}}
+\providecommand{\BookSurfaceOint}{\mathop{\mathpalette\BookSurfaceOintAux\relax}}
+\BookHeading{三、Gauss 公式}
+
+Gauss 公式在  $\mathbf{R}^3$  中给出了空间区域  $V$  上的三重积分与边界上的曲面积分的关系.
+
+\phantomsection\label{thm:7.4:gauss}\BookLead{定理 1}(Gauss 公式) 设
+
+1)  $V$  为  $\mathbf{R}^3$  内有界闭区域(可以为多连通);
+
+2)  $V$  的边界是光滑或分片光滑的曲面  $S$ ;
+
+3)  $P(x, y, z), Q(x, y, z), R(x, y, z)$  在  $V$  内直到边界  $S$  上连续且有连续偏导数,
+
+则
+
+\[
+\BookSurfaceOint_{S_{\text{外}}} P dy dz + Q dz dx + R dx dy = \iiint_V \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right) dx dy dz \BookTag{sec:7.4:gauss}{A}
+\]
+
+\[
+\text{或} \quad \BookSurfaceOint_S (P \cos \alpha + Q \cos \beta + R \cos \gamma) dS = \iiint_V \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right) dx dy dz, \BookTag{sec:7.4:gauss}{B}
+\]
+
+其中  $S_{\text{外}}$  表示曲面  $S$  的外侧(多连通时,洞壁上  $V$  的外法线自然是指向洞内),  $\cos \alpha$ ,  $\cos \beta$ ,  $\cos \gamma$  是  $S$  外法线的方向余弦.
+
+由 Gauss 公式知,  $V$  的体积

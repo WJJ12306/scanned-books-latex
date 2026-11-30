@@ -1,0 +1,62 @@
+\SourcePage{548}{530}
+\[
+\lim_{n \rightarrow \infty} \int_a^b f(x) |\sin nx| \, dx = \frac{2}{\pi} \int_a^b f(x) \, dx.
+\]
+
+\BookLead{方法} 先将  $|\sin nx|$  展开成(一致收敛的)Fourier 级数,逐项乘  $f(x)$ ,再逐项积分,逐项取极限. 利用一般书中的 Riemann 引理{\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{若 $f(x)$ 在 $[a,b]$ 上可积，或无界但绝对可积，则
+$\lim_{p\to+\infty}\int_a^b f(x)\sin px\,dx=0$，
+$\lim_{p\to+\infty}\int_a^b f(x)\cos px\,dx=0$。}}，便知极限为  $\frac{2}{\pi} \int_a^b f(x) \, dx$ .
+
+\BookLead{证} 1°  $|\sin x|$  有一致收敛的 Fourier 展开式:
+
+\[
+|\sin x| = \frac{2}{\pi} - \frac{4}{\pi} \sum_{k=1}^{\infty} \frac{\cos 2kx}{(2k)^2 - 1}, x \in (-\infty, +\infty).
+\]
+
+因此
+\[
+|\sin nx|=\frac2\pi-\frac4\pi\sum_{k=1}^{\infty}\frac{\cos 2knx}{4k^2-1},
+\qquad x\in\mathbb R.\BookTag{5.4.18}{1}
+\]
+
+2° 用有界函数遍乘一致收敛级数的各项,所得级数仍一致收敛. 故
+
+\[
+f(x)|\sin nx|= \frac{2}{\pi} f(x) - \frac{4}{\pi} \sum_{k=1}^{\infty} f(x) \frac{\cos 2knx}{4k^2-1},\qquad x\in[a,b]
+\]
+
+一致收敛,可逐项积分:
+
+\[
+\int_a^b f(x) |\sin nx| \, dx = \frac{2}{\pi} \int_a^b f(x) \, dx - \frac{4}{\pi} \sum_{k=1}^{\infty} \int_a^b \frac{f(x) \cos 2knx}{4k^2 - 1} \, dx. \BookTag{5.4.18}{2}
+\]
+
+3° 设  $|f(x)| \leq M$  ( $\forall x \in [a, b]$ ), 级数\BookLink{eq:5.4.18:2}{（2）}的通项
+
+\[
+\left| \int_a^b \frac{f(x) \cos 2knx}{4k^2 - 1} \, dx \right| \leq \frac{M \cdot (b - a)}{4k^2 - 1},
+\]
+
+且  $\sum_{k=1}^{\infty} \frac{M(b - a)}{4k^2 - 1}$  收敛,因而级数\BookLink{eq:5.4.18:2}{（2）}一致收敛(关于  $n$ ).
+
+4° 在级数\BookLink{eq:5.4.18:2}{（2）}中,令  $n \rightarrow \infty$ ,逐项取极限,并利用 Riemann 引理,得
+
+\[
+\begin{aligned} \lim_{n \rightarrow \infty} \int_a^b f(x) |\sin nx| \, dx &= \frac{2}{\pi} \int_a^b f(x) \, dx - \frac{4}{\pi} \sum_{k=1}^{\infty} \lim_{n \rightarrow \infty} \frac{\int_a^b f(x)\cos 2knx\,dx}{4k^2-1} \\ &= \frac{2}{\pi} \int_a^b f(x) \, dx. \end{aligned}
+\]
+
+\BookLead{注} 请跟\BookLink{ex:4.1.9}{例 4.1.9}及\BookLink{ex:4.1.10}{例 4.1.10} 进行比较.
+
+由 Fourier 展开式可得到别的展开式. 如
+
+\BookExample{5.4.19} 已知  $f(x) = \cos \alpha x$  ( $\alpha \neq \text{整数}$ ) 在  $(-\pi, \pi)$  内的 Fourier 展开式为
+
+\[
+\cos \alpha x = \frac{2}{\pi} \sin \alpha \pi \left[ \frac{1}{2\alpha} + \sum_{n=1}^{\infty} (-1)^n \frac{\alpha \cos nx}{\alpha^2 - n^2} \right], \BookTag{5.4.19}{1}
+\]
+
+试证下列展开式成立:
+
+\[
+\frac{1}{\sin x} = \frac{1}{x} + \sum_{n=1}^{\infty} (-1)^n \frac{2x}{x^2 - n^2 \pi^2}, \BookTag{5.4.19}{2}
+\]

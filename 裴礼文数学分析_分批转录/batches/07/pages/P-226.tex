@@ -1,0 +1,72 @@
+\SourcePage{226}{208}
+因 $\theta_1, \theta_2, \theta(h) \in (0, 1)$ , 利用 $f^{(n)}(x)$ 的连续性, 由此可得 $\lim_{h \rightarrow 0} \theta(h) = \sqrt[n-1]{\frac{1}{n}}$ .
+
+\BookExample{3.3.14} 设
+
+\[
+f(x+h) = f(x) + hf'(x) + \cdots + \frac{h^n}{n!} f^{(n)}(x+\theta \cdot h) \quad (0 < \theta < 1),
+\]
+
+且 $f^{(n+1)}(x) \neq 0$ , 证明 $\lim_{h \rightarrow 0} \theta = \frac{1}{n+1}$ .
+
+\BookLead{提示}
+\[
+\begin{aligned}
+f(x+h) &=f(x)+hf'(x)+\cdots+\frac{h^n}{n!}f^{(n)}(x)\\
+&\quad+\frac{h^{n+1}}{(n+1)!}f^{(n+1)}(x)+o(h^{n+1}).
+\end{aligned}
+\]
+从而有
+\[
+\theta h\,\frac{f^{(n)}(x+\theta h)-f^{(n)}(x)}{\theta h}
+=\frac{h}{n+1}f^{(n+1)}(x)+o(h).
+\]
+
+\BookHeading{七、函数方程中的应用}
+
+\BookExample{3.3.15} 设 $f(x)$ 在 $(-\infty, +\infty)$ 内有连续三阶导数, 且满足方程:
+
+\begin{equation*}
+f(x+h) = f(x) + hf'(x+\theta h), \quad 0 < \theta < 1 \quad (\theta \text{ 与 } h \text{ 无关}).
+\BookTag{ex:3.3.15}{1}
+\end{equation*}
+
+试证: $f(x)$ 是次数至多为二的多项式.
+
+\BookLead{证} 问题在于证明 $f'''(x)\equiv0$。固定 $x$。 为此将\BookLink{eq:ex:3.3.15:1}{式（1）}对 $h$ 求导, 注意 $\theta$ 与 $h$ 无关, 有
+
+\begin{equation*}
+f'(x+h) = f'(x+\theta h) + \theta h f''(x+\theta h).
+\BookTag{ex:3.3.15}{2}
+\end{equation*}
+
+从而 $\frac{f'(x+h) - f'(x) + f'(x) - f'(x+\theta h)}{h} = \theta f''(x+\theta h)$ . 令 $h \rightarrow 0$ 取极限, 得
+
+\[
+f''(x) - \theta f''(x) = \theta f''(x), \quad f''(x) = 2\theta f''(x).
+\]
+
+若 $f''(x)\neq0$，则 $\theta=\frac12$，\BookLink{eq:ex:3.3.15:2}{式（2）}给出
+
+\[
+f'(x+h) = f'\left(x + \frac{1}{2}h\right) + \frac{1}{2}hf''\left(x + \frac{1}{2}h\right).
+\]
+
+此式两端同时对 $h$ 求导, 减去 $f''(x)$ , 除以 $h$ , 然后令 $h \rightarrow 0$ , 取极限得 $f'''(x)=0$。在 $\{x:f''(x)=0\}$ 的内部，也有 $f'''(x)=0$；其余零点可用 $f''\ne0$ 的点逼近，由 $f'''$ 的连续性仍有 $f'''(x)=0$。故 $f$ 为次数至多为二的多项式。
+
+在一定条件下证明某函数 $f(x) \equiv 0$ 的问题, 我们称之为\CJKunderwave{归零问题}. 因此\BookLink{ex:3.3.15}{上例}实际上是 $f'', f'''$ 的归零问题. \BookLink{ex:3.2.18}{例 3.2.18}也是归零问题, 下面让我们再看一例.
+
+\BookExample{3.3.16} 已知函数 $f(x)$ 在区间 $(-1, 1)$ 内有二阶导数, 且 $f(0) = f'(0) = 0$ ,
+
+\begin{equation*}
+|f''(x)| \leq |f(x)| + |f'(x)|.
+\BookTag{ex:3.3.16}{1}
+\end{equation*}
+
+试证: $\exists \delta > 0$ , 使得 $(-\delta, \delta)$ 内 $f(x) \equiv 0$ . (武汉大学赛题)
+
+\BookLead{证} 为了证明 $f(x)$ 在 $x = 0$ 的邻域内恒为零. 我们将\BookLink{eq:ex:3.3.16:1}{式（1）}右端的 $f(x)$ , $f'(x)$ 在 $x = 0$ 处按 Taylor 公式展开. 注意到 $f(0) = f'(0) = 0$ , 有
+
+\[
+f(x) = f(0) + f'(0)x + \frac{f''(\xi)}{2}x^2 = \frac{1}{2}f''(\xi)x^2,
+\]

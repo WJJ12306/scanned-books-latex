@@ -1,0 +1,46 @@
+\SourcePage{129}{111}
+\[
+\begin{aligned}
+&=f(x)-\max\{f(x),n\}-\min\{f(x),-n\} &&\text{（利用 \BookLink{part:2.1.8:1}{1）}）}\\
+&=f(x)-\frac{n+f(x)+|f(x)-n|}{2}-\frac{-n+f(x)-|n+f(x)|}{2}\\
+&=\frac{|n+f(x)|-|n-f(x)|}{2}.
+\end{aligned}
+\]
+以上由连续函数的运算性质，即知它们连续。\BookLink{part:2.1.8:3}{3）}的充分性留作练习。
+
+\BookExample{2.1.9} 设 $f(x)$ 在 $(a,b)$ 上至多只有第一类间断点，且 $\forall x,y\in(a,b)$，
+\begin{equation*}
+f\left(\frac{x+y}{2}\right)\leq\frac{f(x)+f(y)}{2},
+\BookTag{2.1.9}{1}
+\end{equation*}
+求证：$f(x)$ 在 $(a,b)$ 上连续。
+
+\BookLead{提示} 在 \BookLink{eq:2.1.9:1}{式（1）} 中，令 $y>x=x_0$，$y\to x_0$ 取极限；令 $y<x=x_0$，$y\to x_0$ 取极限；最后令 $x=x_0+h$，$y=x_0-h$，$h\to0^+$ 取极限。
+
+\BookLead{思考} 本节开始介绍的证明连续的五种方法，在以上 9 道例题中是如何应用的？
+
+\BookHeading{二、连续性的应用}
+
+上段我们主要讨论如何由给定的条件，证明函数连续。现在我们要讨论相反的问题：假定所讨论的函数连续，证明在某些条件下，有什么结果；或者构造适当的函数，把别的问题转化为连续函数的问题。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.10}*\enspace\textbf{例 2.1.10}\quad 证明：（非常数的）连续周期函数必有最小正周期。（南开大学，南京大学）
+
+\BookLead{分析} 若有最小正周期 $T_0$，那么 $T_0$ 便是所有正周期的下确界。反之，若能证明全体正周期的下确界仍为一个正周期，则这个正周期自然是最小正周期。因此我们的问题只要证明如下三点即可：$1^\circ$ $\inf\{f\text{ 的正周期}\}=T_0$ 存在；$2^\circ$ $f(x+T_0)=f(x)$；$3^\circ$ $T_0>0$。
+
+\BookLead{证} $1^\circ$ 因为集合 $\{f\text{ 的正周期}\}$ 有下界 $0$，根据\BookLink{thm:1.8:1}{确界存在定理}，$\inf\{f\text{ 的正周期}\}=T_0$ 存在。
+
+$2^\circ$ 证明 $f(x+T_0)=f(x)$。根据确界性质，$\exists T_n\in\{f\text{ 的正周期}\}$（$n=1,2,\dots$），使 $T_n\to T_0$（$n\to\infty$）。如此，$\forall x\in\mathbf R$，有
+\[
+f(x+T_0)=f\left(x+\lim_{n\to\infty}T_n\right)
+=\lim_{n\to\infty}f(x+T_n)=f(x),
+\]
+此式表明，若 $T_0>0$，则 $T_0$ 是 $f$ 的周期。
+
+$3^\circ$ 因 $T_n>0$，$T_n\to T_0$（$n\to\infty$），所以 $T_0\geq0$。假若 $T_0=0$，则 $T_n\to0$（$n\to\infty$），$f$ 的周期网点（指等于周期整数倍的点）在实轴 $\mathbf R$ 上稠密。从而，$\forall x\in\mathbf R$，$\exists\{x_n\}\to x$（其中 $\{x_n\}$ 是由一些周期网点所组成的序列）。于是
+\[
+f(x)=f\left(\lim_{n\to\infty}x_n\right)=\lim_{n\to\infty}f(x_n)
+=\lim_{n\to\infty}f(0+x_n)=f(0),
+\]
+即 $f(x)\equiv f(0)$（常数），矛盾。故 $T_0>0$。
+
+\BookLead{注} 关于周期的几点补充：

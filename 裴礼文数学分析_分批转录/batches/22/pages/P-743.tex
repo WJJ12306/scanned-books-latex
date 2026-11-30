@@ -1,0 +1,47 @@
+\SourcePage{743}{725}
+\BookExample{7.2.8} 计算重积分：
+
+1）$\displaystyle I=\iint_D\frac{x^2-y^2}{\sqrt{x+y+3}}\,dx\,dy$，其中 $D=\{(x,y)\mid |x|+|y|\leq1\}$；
+
+2）$\displaystyle L=\iint_D\frac{(x+y)\ln\left(1+\frac yx\right)}{\sqrt{1-x-y}}\,dx\,dy$，其中 $D=\{(x,y)\mid 0\leq y\leq x,\,\frac34\leq x+y\leq1\}$；（清华大学）
+
+3）$\displaystyle K=\iint_D|\sin(x-y)|\,dx\,dy$，其中 $D=\{(x,y)\mid0\leq x\leq y\leq2\pi\}$。
+
+\BookLead{解} 1）（如\BookLink{fig:7.2.17}{图 7.2.17}）$\displaystyle I=\iint_D\frac{(x+y)(x-y)}{\sqrt{(x+y)+3}}\,dx\,dy$。令 $u=x+y,\,v=x-y$，则
+\[
+\begin{aligned}
+D&=\{(x,y)\mid-1\leq x+y\leq1,\,-1\leq x-y\leq1\},\\
+D'&=\{(u,v)\mid-1\leq u\leq1,\,-1\leq v\leq1\},
+\end{aligned}
+\]
+\[
+J^{-1}=\frac{\partial(u,v)}{\partial(x,y)}=
+\begin{vmatrix}1&1\\1&-1\end{vmatrix}=-2,\qquad J=-\frac12.
+\]
+所以
+\[
+I=\frac12\int_{-1}^1\frac{u\,du}{\sqrt{u+3}}\int_{-1}^1 v\,dv=0.
+\]
+\BookLead{注} 由轮换对称性可知 $\displaystyle\iint_D\frac{x^2}{\sqrt{x+y+3}}\,dx\,dy=\iint_D\frac{y^2}{\sqrt{x+y+3}}\,dx\,dy$。因此可以直接看出原积分为零。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{.47\linewidth}
+\centering
+\phantomsection\label{fig:7.2.17}
+\includegraphics[width=.87\linewidth,height=.23\textheight,keepaspectratio]{figures/redrawn/fig-7.2.17.pdf}\\
+{\small 图 7.2.17}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{.47\linewidth}
+\centering
+\phantomsection\label{fig:7.2.18}
+\includegraphics[width=.87\linewidth,height=.23\textheight,keepaspectratio]{figures/redrawn/fig-7.2.18.pdf}\\
+{\small 图 7.2.18}
+\end{minipage}
+\end{minipage}
+\end{center}
+
+2）（如\BookLink{fig:7.2.18}{图 7.2.18}）令 $u=x+y,\,v=\dfrac yx$（$u\equiv\text{常数}$ 是斜率为 $-1$ 的直线，$v\equiv\text{常数}$ 是过原点的直线），$D'=\{(u,v)\mid\frac34\leq u\leq1,\,0\leq v\leq1\}$，$J=\dfrac{u}{(1+v)^2}$。%
+

@@ -1,0 +1,46 @@
+\SourcePage{501}{483}
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.3.5}\(\star\star\)\enspace\textbf{例 5.3.5}\quad 求级数  $\sum_{n=9}^{\infty} \frac{\left(1 + 2\cos \frac{n\pi}{4}\right)^n}{n\ln n} x^n$  的收敛范围。
+
+\BookLead{解}
+\[
+\begin{aligned}
+R^{-1}
+&=\varlimsup_{n\to\infty}\sqrt[n]{\frac{|1+2\cos(n\pi/4)|^n}{n\ln n}}
+=\varlimsup_{n\to\infty}\frac{|1+2\cos(n\pi/4)|}{\sqrt[n]{n\ln n}}\\
+&=\lim_{k\to\infty}\frac{3}{\sqrt[8k]{8k\ln(8k)}}=\lim_{n\to\infty}\frac3{\sqrt[n]{n\ln n}}.
+\end{aligned}
+\]
+
+注意到  $1 \leq \sqrt[n]{n\ln n} \leq \sqrt[n]{n^2} = (\sqrt[n]{n})^2 \rightarrow 1$  (当  $n \rightarrow \infty$  时), 所以  $R = \frac{1}{3}$ . 即在  $\left(-\frac{1}{3}, \frac{1}{3}\right)$  内原级数收敛. (下面考虑区间端点.)
+
+在两个端点处，该级数的通项都趋向零,因此将相邻 8 项逐次地括在一起,组成的级数与原级数同时敛散,且和值不变. 故原级数可视为 8 个级数之和,即
+
+\[
+\begin{aligned}\text{原级数}&=\sum_{k=1}^{\infty} \sum_{r=1}^8 \frac{\left[1 + 2\cos \frac{(8k+r)\pi}{4}\right]^{8k+r}}{(8k+r) \ln(8k+r)} x^{8k+r}\\&=\sum_{r=1}^8 \sum_{k=1}^{\infty} \frac{\left(1 + 2\cos \frac{8k+r}{4}\pi\right)^{8k+r}}{(8k+r) \ln(8k+r)} x^{8k+r}.\end{aligned}
+\]
+
+我们不难证明,不论  $x = \frac{1}{3}$  或  $x = -\frac{1}{3}$ , 其中第 8 个级数( $r = 8$ )发散,其余 7 个级数都收敛,因而级数在端点处不收敛. 故收敛范围仍为  $\left(-\frac{1}{3}, \frac{1}{3}\right)$ . 事实上,例如  $x = \frac{1}{3}$ , 这时第 8 个级数为
+
+\[
+\sum_{k=1}^{\infty} \frac{1}{(8k+8) \ln(8k+8)} = \sum_{k=2}^{\infty} \frac{1}{8k\ln(8k)},
+\]
+
+其通项与  $\sum \frac{1}{k\ln k}$  的通项同阶,故此级数发散. 其余 7 个级数为
+
+\[
+\sum_{k=1}^{\infty} \frac{1}{(8k+r) \ln(8k+r)} \left( \frac{1 + 2\cos \frac{8k+r}{4}\pi}{3} \right)^{8k+r} \quad (r = 1, 2, \dots, 7), \BookTag{5.3.5}{1}
+\]
+
+利用 Dirichlet 判别法,易知它们都收敛. (因为  $\frac{1}{(8k+r) \ln(8k+r)} \searrow 0$  ( $k \rightarrow \infty$ ), 且
+
+\[
+\left| \sum_{k=1}^n \left( \frac{1 + 2\cos \frac{8k+r}{4}\pi}{3} \right)^{8k+r} \right| \leq \sum_{k=1}^{\infty} \left( \frac{1+\sqrt{2}}{3} \right)^k = \frac{1+\sqrt{2}}{2-\sqrt{2}} \quad (\forall n \in \mathbb{N})
+\]
+
+(部分和有界),故式\BookLink{eq:5.3.5:1}{（1）}中 7 个级数都收敛.)
+
+对于  $x = -\frac{1}{3}$  的情况,类似可证.
+
+\BookHeading{b. 缺项幂级数的收敛范围}
+
+\BookLead{要点} 对缺项幂级数(如下例),我们可通过补项,或利用\BookLink{sec:5.2}{上节一般函数项级数}的方法处理.

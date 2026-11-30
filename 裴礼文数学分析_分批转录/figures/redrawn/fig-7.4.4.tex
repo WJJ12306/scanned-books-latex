@@ -1,0 +1,28 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-14mm,-7mm)},y={(17mm,-6mm)},z={(0mm,18mm)}]
+% Octahedron |x|+|y|+|z|=1; viewing direction proportional to (126,119,203).
+\coordinate (A) at (1,0,0);\coordinate (B) at (0,1,0);
+\coordinate (C) at (-1,0,0);\coordinate (D) at (0,-1,0);
+\coordinate (T) at (0,0,1);\coordinate (U) at (0,0,-1);
+\draw[axis] (A)--(1.49,0,0) node[left] {$x$};
+\draw[axis] (B)--(0,1.35,0) node[right] {$y$};
+\draw[axis] (T)--(0,0,1.44) node[above] {$z$};
+\draw[edge line] (C)--(-1.25,0,0) (D)--(0,-1.27,0) (U)--(0,0,-1.21);
+\draw[guide] (A)--(C) (B)--(D) (T)--(U) (C)--(D) (C)--(U) (D)--(U);
+\draw[curve] (A)--(B)--(C)--(T)--(D)--cycle (A)--(T)--(B)
+ (A)--(U)--(B);
+\node[below] at (0,0,0) {$O$};
+\node[below left] at (A) {$1$};\node[below right] at (B) {$1$};
+\node[above left] at (T) {$1$};\node[below right] at (U) {$-1$};
+\end{tikzpicture}
+\end{document}

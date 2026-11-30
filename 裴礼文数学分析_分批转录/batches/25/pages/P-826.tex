@@ -1,0 +1,52 @@
+\SourcePage{826}{808}
+\BookExample{7.4.4} 计算锥面  $z = \sqrt{2xy}$  ( $x \geq 0, y \geq 0$ ) 位于球面  $x^2 + y^2 + z^2 = a^2$  内部分的面积  $S$ 。
+
+\BookLead{提示}  $S = \iint_S dS = \frac{\sqrt{2}}{2} \iint_{\substack{x+y \leq a \\ x \geq 0, y \geq 0}} \left( \sqrt{\frac{y}{x}} + \sqrt{\frac{x}{y}} \right) dx dy$ 
+
+\[
+= \sqrt{2} \iint_{\substack{x+y \leq a \\ x \geq 0, y \geq 0}} \sqrt{\frac{x}{y}} dx dy = \frac{\sqrt{2}}{4} \pi a^2.
+\]
+
+向坐标平面投影不总是方便的,必要时需作新的坐标系,向新坐标平面投影。
+
+\BookExample*{7.4.5} 计算曲面积分  $F(t) = \iint_{x+y+z=t} f(x, y, z) dS$ , 其中
+
+\[
+f(x, y, z) = \begin{cases} 1 - x^2 - y^2 - z^2, & x^2 + y^2 + z^2 \leq 1, \\ 0, & x^2 + y^2 + z^2 > 1. \end{cases}
+\]
+
+(上海交通大学)
+
+\BookLead{解} 根据  $f(x, y, z)$  的定义,
+
+\[
+F(t) = \iint_S (1 - x^2 - y^2 - z^2) dS,
+\]
+
+其中  $S$  为  $x + y + z = t$  被  $x^2 + y^2 + z^2 \leq 1$  截取的部分. 作坐标旋转, 令  $w = \frac{x + y + z}{\sqrt{3}}$ , 并在  $w = 0$  的平面上任意取定两正交轴, 使  $Ouvw$  仍为右手系, 并使  $x^2 + y^2 + z^2 = u^2 + v^2 + w^2$ . 于是  $F(t) = \iint_{S'} (1 - u^2 - v^2 - w^2) dS$ , 其中  $S'$  为  $w = \frac{t}{\sqrt{3}}$  被  $u^2 + v^2 + w^2 \leq 1$  截下的部分. 它在  $uOv$  平面上的投影区域为  $\Delta: u^2 + v^2 \leq 1 - \frac{t^2}{3}$  ( $|t| \leq \sqrt{3}$ ). 故
+
+\[
+\begin{aligned} F(t) &= \iint_{\Delta} \left( 1 - u^2 - v^2 - \frac{t^2}{3} \right) du\,dv \\ &= \int_0^{2\pi} d\theta \int_0^{\sqrt{1-\frac{t^2}{3}}} \left( 1 - \frac{t^2}{3} - r^2 \right) r\,dr\\
+&= \frac{\pi}{18}(3-t^2)^2 \quad (|t|\leq\sqrt{3}).
+\end{aligned}
+\]
+
+当  $|t| > \sqrt{3}$  时,  $F(t) \equiv 0$  (此时 $f(x,y,z)$ 在积分平面上恒为零).
+
+\BookHeading{2) 利用参数方程的公式}
+
+\BookLead{要点} 若积分曲面  $S$  可用参数方程给出:
+
+\[
+x = x(u, v), y = y(u, v), z = z(u, v), (u, v) \in \Delta
+\]
+
+(有连续偏导数), 则我们可以求出
+
+\[
+A = \frac{\partial(y, z)}{\partial(u, v)}, B = \frac{\partial(z, x)}{\partial(u, v)}, C = \frac{\partial(x, y)}{\partial(u, v)}
+\]
+
+或  $E = (x'_u)^2 + (y'_u)^2 + (z'_u)^2, G = (x'_v)^2+(y'_v)^2+(z'_v)^2,\ F=x'_u x'_v+y'_u y'_v+z'_u z'_v$ .
+
+把曲面积分化为二重积分:

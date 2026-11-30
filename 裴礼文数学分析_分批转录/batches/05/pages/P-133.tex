@@ -1,0 +1,40 @@
+\SourcePage{133}{115}
+即存在子列 $\{f(x_{n_k})\}\subset\{f(x_n)\}$，使得 $\lim_{k\to\infty} f(x_{n_k})\overset{\text{存在}}=y_0$。而 $\lim_{k\to\infty}x_{n_k}\overset{\text{已知}}=x_0$，说明 $(x_0,y_0)$ 是 $E$ 中序列 $\{(x_{n_k},f(x_{n_k}))\}$ 的极限。$E$ 是闭集（包含它的所有极限点），故
+\[
+(x_0,y_0)\in E=\{(x,y)\mid y=f(x),\,x\in[0,1]\}\subset[0,1]\times[0,1].
+\]
+这表明 $y_0\overset{\text{应}}=f(x_0)$。于是
+\begin{equation*}
+\lim_{k\to\infty}f(x_{n_k})=y_0=f(x_0).
+\BookTag{2.1.19}{2}
+\end{equation*}
+注意 $\{(x_{n_k},f(x_{n_k}))\}$ 是 $\{(x_n,f(x_n))\}$ 的子列，应满足 \BookLink{eq:2.1.19:1}{式（1）}，故 $\lim_{k\to\infty}f(x_{n_k})\ne f(x_0)$，与 \BookLink{eq:2.1.19:2}{式（2）} 矛盾。连续性获证。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.20}\textsuperscript{new}\,\textbf{例 2.1.20}\quad 设 $f(x)$ 在 $[a,b]$ 上连续，且 $f(a)=f(b)$，证明：$\forall n\in\mathbf N$，$\exists\xi\in[a,b-\frac{b-a}{n}]$，使得 $f\bigl(\xi+\frac{b-a}{n}\bigr)=f(\xi)$。（四川大学）
+
+\BookLead{提示} 若存在某 $n\in\mathbf N$，使得对应的 $\xi$ 不存在，那么函数 $F(x)\overset{\text{记}}=f\bigl(x+\frac{b-a}{n}\bigr)-f(x)$ 在 $[a,b-\frac{b-a}{n}]$ 上没有零点，又因 $F$ 连续，故不能变号。因此
+\[
+f(b)=f(a)+\sum_{k=1}^n[f(x_k)-f(x_{k-1})]>f(a)\text{（或 }<f(a)\text{），}
+\]
+其中 $x_k=a+k\frac{b-a}{n}$。这与 $f(a)=f(b)$ 矛盾。证毕。
+
+\BookNewExample{2.1.21} 是否存在 $[a,b]$（$a<b$）上的连续函数：在有理点上取值为无理数，在无理点上为有理数？请作出判断并说明理由。（南开大学）
+
+\textbf{“势”的简介：}一区间里的有理数和无理数都是无穷多个，无法再按有限个数的方式比较。作为“数目，个数”的推广，数学家引入了“势”的概念：两个集合如果能建立一一对应关系，则称它们具有对等的“\textbf{势}”。能跟自然数一一对应的集合称为可数无限集，有限集和可数无限集统称为至多可数集，其他集合称为不可数集。结果发现：全体有理数是可数无限集，全体无理数是不可数集。
+
+任意有限个至多可数集之并仍是至多可数集，至多可数个至多可数集的并还是至多可数集。
+
+全体实数的“势”称为连续统的势，与任何（非退化的）区间 $I$（不论有限无限，闭或开）的“势”是对等的，也与 $I$ 中无理数集的“势”对等。跟连续统的势相比，有理数的势似乎小得可以忽略不计。
+
+\BookLead{解答} （根据上面的理念）题中的连续函数不可能存在！原因是
+
+\phantomsection\label{part:2.1.21:1}$1^\circ$ 在有限闭区间 $[a,b]$ 上的连续函数，必达最大、最小值，并有介值性。因此 $f$ 的像点填满某个闭区间，即 $\exists[A,B]$ 使得 $f([a,b])=[A,B]$。又由有理点与无理点的像不同，$f$ 非常数，故 $A<B$。
+
+$2^\circ$ 函数 $f$ 可以是多对一或一对一。（非一对多！）因此，像点的势不会超过像源的势。按题设：
+\begin{align*}
+f([a,b]\cap\mathbf Q)&\subset\mathbf R\setminus\mathbf Q
+&&\text{（因为像源是可数集，故像点至多可数），}\\
+f([a,b]\setminus\mathbf Q)&\subset\mathbf Q
+&&\text{（有理数是可数集）。}
+\end{align*}
+两个至多可数集的并仍至多可数。故 $f$ 的全体像点 $f([a,b])$ 至多可数，不可能填满%

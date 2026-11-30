@@ -1,0 +1,51 @@
+\SourcePage{066}{48}$\exists N>0$，当 $n>N$ 时，有
+$\dfrac{y_n-y_{n-1}}{x_n-x_{n-1}}>1$，即 $n>N$ 时，
+\begin{equation*}
+y_n-y_{n-1}>x_n-x_{n-1}>0.
+\BookTag{thm:1.4:1}{4}
+\end{equation*}
+所以当 $n>N$ 时，$y_n$ 严 $\nearrow$。在\BookLink{eq:thm:1.4:1:4}{式（4）}中令 $n=N+1,N+2,\dots,k$，然后相加，可知
+\[
+y_k-y_N>x_k-x_N.
+\]
+令 $k\to\infty$，知 $y_k\to+\infty$。证毕。
+
+3\ensuremath{^\circ} （极限为 $-\infty$ 的情况）只要令 $y_n=-z_n$，即可转化为\BookLink{sol:thm:1.4:1:2}{2°}中的情况。
+
+\BookLead{注} $\displaystyle\lim_{n\to\infty}\frac{y_n-y_{n-1}}{x_n-x_{n-1}}=\infty$，
+一般推不出 $\displaystyle\lim_{n\to\infty}\frac{y_n}{x_n}=\infty$（此处 $\infty$ 表示绝对值趋于 $+\infty$）。
+如令 $x_n=n$，$\{y_n\}=\{0,2^2,0,4^2,0,6^2,\dots\}$。
+这时虽然 $\displaystyle\lim_{n\to\infty}\frac{y_n-y_{n-1}}{x_n-x_{n-1}}=\infty$，但
+\[
+\left\{\frac{y_n}{x_n}\right\}=\{0,2,0,4,0,6,\dots\}\not\to\infty.
+\]
+
+\phantomsection\label{thm:1.4:2}
+\BookLead{定理 2（$\dfrac00$ 型 Stolz 公式）}
+设 $n\to\infty$ 时 $y_n\to0$，$x_n$ 严 $\searrow0$（严格单调下降趋向零）。
+
+若 $\displaystyle\lim_{n\to\infty}\frac{y_n-y_{n-1}}{x_n-x_{n-1}}=a$，
+则 $\displaystyle\lim_{n\to\infty}\frac{y_n}{x_n}=a$（其中 $a$ 为有限数、$+\infty$ 或 $-\infty$）。
+
+\BookLead{注} 由证明看出，\BookLink{thm:1.4:1}{定理 1}其名为 $\dfrac{\infty}{\infty}$ 型，其实只要求分母 $x_n\nearrow+\infty$（严格单调上升趋向无穷大），至于分子 $y_n$ 是否趋向无穷大，无关紧要。
+\BookLink{thm:1.4:2}{定理 2}则是名副其实的 $\dfrac00$ 型，因为定理条件要求分子、分母都以 $0$ 为极限。
+
+Stolz 公式对于求序列的极限十分有用。\BookLink{ex:1.2.1}{例 1.2.1} 中 \BookLink{part:1.2.1:2}{2）}，如果应用 Stolz 公式，变得非常明显。
+因 $\displaystyle\lim_{n\to\infty}x_n=A$，所以 $\displaystyle\lim_{n\to\infty}\frac{x_1+x_2+\cdots+x_n}n=\lim_{n\to\infty}\frac{x_n}1=A$。又如
+
+\BookExample{1.4.1} 证明：$\displaystyle\lim_{n\to\infty}\frac{1^p+2^p+\cdots+n^p}{n^{p+1}}=\frac1{p+1}$（$p$ 为自然数）。
+
+\BookLead{证}
+\[
+\begin{aligned}
+\lim_{n\to\infty}\frac{1^p+2^p+\cdots+n^p}{n^{p+1}}
+ &=\lim_{n\to\infty}\frac{(n+1)^p}{(n+1)^{p+1}-n^{p+1}}\\
+ &=\lim_{n\to\infty}\frac{(1+n)^p}{(p+1)n^p+\frac{(p+1)p}2n^{p-1}+\cdots+1}\\
+ &=\frac1{p+1}.
+\end{aligned}
+\]
+Stolz 公式必要时可以重复使用。
+
+\BookExample{1.4.2} 设 $\displaystyle S_n=\frac{\sum_{k=0}^n\ln C_n^k}{n^2}$
+（其中 $\displaystyle C_n^k=\frac{n(n-1)\cdots(n-k+1)}{1\cdot2\cdot\ldots\cdot k}$），
+求 $\displaystyle\lim_{n\to\infty}S_n$。

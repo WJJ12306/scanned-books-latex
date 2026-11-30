@@ -1,0 +1,41 @@
+\SourcePage{758}{740}
+如\BookLink{fig:7.2.29}{图 7.2.29}, 我们看到,将  $xOz$  平面  $x \geq 0$  的部分,绕  $Oz$  轴旋转  $\frac{\pi}{4}$  就到界面  $ACFD$  所在位置,再旋转  $\frac{\pi}{4}$  到  $ABED$  所在位置. 因此我们取此转角  $\theta$  作为另一新变量,即令  $\tan \theta = \frac{y}{x}$ .
+
+类似地,考虑取  $\tan \varphi = \frac{z}{y}$ . 这时对积分区域  $V$ , 相应地有  $\frac{\pi}{4} \leq \theta \leq \frac{\pi}{2}$ ,  $\frac{\pi}{4} \leq \varphi \leq \frac{\pi}{2}$ , 当  $\theta, \varphi$  取定之后,仅让  $\rho$  变化,是一条自原点出发的射线,它从界面  $ABC$  穿入  $V$ ,从  $DEF$  穿出  $V$ . 而  $ABC$  上  $z = 1$ , 由此
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.29}
+\includegraphics[width=.32\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.2.29.pdf}\\
+{\small 图 7.2.29}
+\end{minipage}
+\end{center}
+
+\[
+\rho^2 = y^2 + z^2 = y^2 + 1, \quad \tan \varphi = \frac{z}{y} = \frac{1}{y}.
+\]
+
+所以,在  $ABC$  上  $\rho = \csc \varphi$ .
+
+同理可知,在  $DEF$  上  $\rho = 2\csc \varphi$ .
+
+故  $V$  对应的区域是  $V' = \left\{ (\rho, \theta, \varphi) \mid \frac{\pi}{4} \leq \theta \leq \frac{\pi}{2}, \frac{\pi}{4} \leq \varphi \leq \frac{\pi}{2}, \csc \varphi \leq \rho \leq 2\csc \varphi \right\}$ .
+
+\BookLead{解} 令  $\rho^2 = y^2 + z^2$ ,  $\tan \theta = \frac{y}{x}$ ,  $\tan \varphi = \frac{z}{y}$ , 即
+
+\[
+\rho = \sqrt{y^2 + z^2}, \quad \theta = \arctan \frac{y}{x}, \quad \varphi = \arctan \frac{z}{y}.
+\]
+
+此时
+
+\[
+J^{-1} = \begin{vmatrix} 0 & \frac{y}{\sqrt{y^2 + z^2}} & \frac{z}{\sqrt{y^2 + z^2}} \\ \frac{-y}{x^2 + y^2} & \frac{x}{x^2 + y^2} & 0 \\ 0 & -\frac{z}{y^2 + z^2} & \frac{y}{y^2 + z^2} \end{vmatrix} = \frac{y}{(x^2 + y^2) \sqrt{y^2 + z^2}} = \frac{\tan^2 \theta}{(1 + \tan^2 \theta) \rho^2 \cos \varphi}.
+\]
+
+ $V$  上有  $\frac{\pi}{4} \leq \theta \leq \frac{\pi}{2}$ ,  $\frac{\pi}{4} \leq \varphi \leq \frac{\pi}{2}$ ,  $\csc \varphi \leq \rho \leq 2\csc \varphi$ . 故
+
+\[
+\begin{aligned} I &= \iiint_V \frac{dV}{\rho^2} = \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} d\theta \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} d\varphi \int_{\csc \varphi}^{2\csc \varphi} \frac{1}{\rho^2} |J| d\rho \\ &= \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} d\theta \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} d\varphi \int_{\csc \varphi}^{2\csc \varphi} \cos \varphi \cdot \left( 1 + \frac{1}{\tan^2 \theta} \right) d\rho \\ &= \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \left( 1 + \frac{1}{\tan^2 \theta} \right) d\theta \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \cos \varphi \cdot \csc \varphi d\varphi = \frac{1}{2} \ln 2. \end{aligned}
+\]

@@ -1,0 +1,39 @@
+\SourceBoundary{478}{460}
+知级数在 $x=a$、$x=b$ 处收敛。于是，$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上一致收敛\footnote{可用\BookLink{ex:5.2.38}{例 5.2.38}脚注中的办法类似证明。}。根据和函数连续性定理（\BookLink{thm:5.2:continuity:1}{定理 1}）知，$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上连续。再由 Cantor 定理，$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上一致连续。
+
+\BookLead{\textsuperscript{new}\,\BookPrintMark{☆}\,练习}\phantomsection\label{exercise:ex:5.2.41:1} 设函数项级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在开区间 $(a,b)$ 内满足：
+
+1）对每个 $n\geq1$，$u_n(x)$ 一致连续；\quad
+2）$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 一致收敛于 $S(x)$。
+
+试证：$S(x)$ 在 $(a,b)$ 内一致连续。（华中科技大学）
+
+\BookLead{证} 由于 $u_n(x)$ 在 $(a,b)$ 上一致连续，（再根据\BookLink{ex:2.2.6}{例 2.2.6}）知 $u_n(x)$ 在两端点有内侧极限，故能补充 $u_n(x)$ 在端点的定义，可使 $u_n(x)$ 在 $[a,b]$ 上连续，（根据 Cantor 定理）知 $u_n(x)$ 在 $[a,b]$ 上一致连续。（借助一致 Cauchy 准则，对有限片段和取端点极限）可得到 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在端点收敛。因此，$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上一致收敛。根据\BookLink{thm:5.2:continuity:1}{一致收敛保连续性定理}，可知和函数在 $[a,b]$ 上连续。（利用 Cantor 定理）从而和函数在 $[a,b]$ 上一致连续，即 $S(x)$ 在 $(a,b)$ 内一致连续。
+
+\BookLead{注} 本题表明：任意有限区间 $I$（不论是否为闭）一致收敛能保持一致连续性。
+
+\BookExample*{5.2.42} 设 $\{x_n\}$ 是 $(0,1)$ 内的一个序列：$0<x_n<1$，且 $x_i\ne x_j$（$i\ne j$）。试讨论函数 $f(x)=\displaystyle\sum_{n=1}^{\infty}\dfrac{\operatorname{sgn}(x-x_n)}{2^n}$ 在 $(0,1)$ 内的连续性，其中
+\[
+\operatorname{sgn}x=
+\begin{cases}
+1,&x>0,\\
+0,&x=0,\\
+-1,&x<0.
+\end{cases}
+\]
+（北京大学）
+
+\BookLead{解} $1^\circ$ 因 $\left|\dfrac{\operatorname{sgn}(x-x_n)}{2^n}\right|\leq\dfrac1{2^n}$，$\forall\,x\in(0,1)$，且 $\displaystyle\sum_{n=1}^{\infty}2^{-n}$ 收敛，所以 $\displaystyle\sum_{n=1}^{\infty}\dfrac{\operatorname{sgn}(x-x_n)}{2^n}$ 在 $(0,1)$ 内一致收敛。
+
+$2^\circ$ 设 $x_0\ne x_n$（$n=1,2,\dots$）为 $(0,1)$ 内任意一点，则通项 $u_n(x)=\dfrac{\operatorname{sgn}(x-x_n)}{2^n}$ 在 $x=x_0$ 处连续，由 $1^\circ$ 并应用和函数连续\BookLink{thm:5.2:continuity:2}{定理 2}，知 $f(x)$ 在 $x=x_0$ 处连续。
+
+$3^\circ$ 设 $x_k$ 是 $\{x_n\}$ 中任意一点，因
+\[
+f(x)=\sum_{n\ne k}\frac{\operatorname{sgn}(x-x_n)}{2^n}
++\frac{\operatorname{sgn}(x-x_k)}{2^k},
+\]
+右边第一项在 $x=x_k$ 处连续，第二项在 $x=x_k$ 处间断，因此 $f(x)$ 在 $x=x_k$ 处间断。
+
+\BookLead{注} $\{x_n\}$ 可以在 $(0,1)$ 内稠密，因此在证明 $x\ne x_n$ 处连续时，无法用\BookLink{thm:5.2:continuity:1}{定理 1}，只能用\BookLink{thm:5.2:continuity:2}{定理 2}。
+
+\BookExample*{5.2.43} 证明：$f(x)=\displaystyle\sum_{n=1}^{\infty}\left(x+\frac1n\right)^n$ 在 $(-1,1)$ 内连续。

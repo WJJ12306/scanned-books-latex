@@ -1,0 +1,76 @@
+\SourcePage{593}{575}
+\[
+\begin{aligned}
+r^2z_{rr}''+z_{\theta\theta}''
+&=r^2(z_{xx}''+z_{yy}'')-rz_x'\cos\theta-rz_y'\sin\theta\\
+&=r^2(z_{xx}''+z_{yy}'')-rz_r'.
+\end{aligned}
+\]
+末一步用了式\BookLink{eq:6.2.9:1}{（1）}。再同除以 $r^2$，移项，即得式\BookLink{eq:6.2.9:4}{（4）}。
+
+\BookLink{ex:6.2.9}{上例}把新变量理解为自变量，把原来的自变量理解为中间变量；有时也可以反过来。
+
+\BookExample*{6.2.10} 设
+\[
+\frac{\partial^2 W}{\partial x^2}+\frac{\partial^2 W}{\partial y^2}=0,\BookTag{6.2.10}{1}
+\]
+\[
+u=x^2-y^2,\qquad v=2xy.\BookTag{6.2.10}{2}
+\]
+试用关系\BookLink{eq:6.2.10:2}{（2）}，将\BookLink{eq:6.2.10:1}{（1）}变成关于 $u,v$ 的方程。（南京理工大学，北京工业大学）
+
+\BookLead{解} 将依赖关系看成
+\raisebox{-.45\height}{\includegraphics[width=.085\textwidth]{figures/redrawn/dep-6.2.10.pdf}}，于是
+\[
+\frac{\partial W}{\partial x}=\frac{\partial W}{\partial u}\frac{\partial u}{\partial x}
++\frac{\partial W}{\partial v}\frac{\partial v}{\partial x}
+=2x\frac{\partial W}{\partial u}+2y\frac{\partial W}{\partial v}.
+\]
+可见
+\[
+\frac{\partial}{\partial x}=2x\frac{\partial}{\partial u}+2y\frac{\partial}{\partial v}.
+\]
+因此
+\[
+\begin{aligned}
+W_{xx}&=\frac{\partial}{\partial x}(W_x)
+=\frac{\partial}{\partial x}(2xW_u+2yW_v)\\
+&=2W_u+2x\frac{\partial W_u}{\partial x}+2y\frac{\partial W_v}{\partial x},
+\end{aligned}
+\]
+其中
+\[
+\frac{\partial W_u}{\partial x}
+=2x\frac{\partial W_u}{\partial u}+2y\frac{\partial W_u}{\partial v}
+=2xW_{uu}+2yW_{uv}.
+\]
+同理，
+\[
+\frac{\partial W_v}{\partial x}=2xW_{vu}+2yW_{vv}.
+\]
+故
+\[
+W_{xx}=2W_u+4x^2W_{uu}+4xyW_{uv}+4xyW_{vu}+4y^2W_{vv}.
+\]
+类似可得
+\[
+W_{yy}=-2W_u+4y^2W_{uu}-4xyW_{uv}-4xyW_{vu}+4x^2W_{vv}.
+\]
+两式相加得
+\[
+W_{xx}+W_{yy}=(4x^2+4y^2)(W_{uu}+W_{vv}).
+\]
+故在 $x^2+y^2>0$ 处，原方程转化为
+\[
+\frac{\partial^2 W}{\partial u^2}+\frac{\partial^2 W}{\partial v^2}=0.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:6.2.10:1}\textsuperscript{new}\,\textbf{练习}\quad 设函数 $z=z(u,v)$ 有连续二阶导数，并且变换 $u=x+2y$，$v=x+ay$ 能将方程 $2z_{xx}+z_{xy}-z_{yy}=0$ 变为 $z_{uv}=0$。
+
+1）求 $a$；2）求出微分方程的解。（武汉大学，中国科学技术大学）
+
+\BookLead{解} 1）$z=z(u,v)=z(x+2y,x+ay)$，故 $z_x=z_u+z_v$，于是
+\[
+z_{xx}=z_{uu}+2z_{uv}+z_{vv},\qquad
+z_{xy}=2z_{uu}+(a+2)z_{uv}+az_{vv}.
+\]

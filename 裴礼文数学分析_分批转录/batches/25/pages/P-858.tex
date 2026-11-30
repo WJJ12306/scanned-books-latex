@@ -1,0 +1,52 @@
+\SourcePage{858}{840}
+\[
+\stackrel{\text{轮换对称性}}{=}-3 \iint_{\Sigma^+} dx dy = -3 \iint_{\Delta} dx dy,
+\]
+
+其中 $\Delta$ 是  $\Sigma^+$  在  $xOy$  平面的投影区域:  $x^2 + y^2 + xy \leq \frac{a^2}{2}$ . 令  $x = \frac{\xi - \eta}{\sqrt{2}}, y = \frac{\xi + \eta}{\sqrt{2}}$ , 则  $J = \begin{vmatrix} \frac{1}{\sqrt{2}} & \frac{-1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} & \frac{1}{\sqrt{2}} \end{vmatrix}=1$，且 $\Delta' = \{ (\xi, \eta) \mid 3\xi^2 + \eta^2 \leq a^2 \}$。故
+\[
+I = -3 \cdot S_{\Delta} = -3 \cdot \frac{1}{\sqrt{3}} a^2 \pi = -\sqrt{3} a^2 \pi.
+\]
+
+\BookLead{解 II} 
+\[
+\Sigma^+: F \equiv x + y + z = 0, (F'_1, F'_2, F'_3) = (1, 1, 1)
+\]
+,
+
+\[
+(\cos \alpha, \cos \beta, \cos \gamma) = \left( \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}} \right).
+\]
+
+故 
+\[
+I = \iint_{\Sigma^+} \begin{vmatrix} \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} & \frac{1}{\sqrt{3}} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ y & z & x \end{vmatrix} dS = \iint_{\Sigma^+} 3 \cdot (-1) \cdot \frac{1}{\sqrt{3}} dS = -\sqrt{3} \iint_{\Sigma^+} dS = -\sqrt{3} S_{\Sigma} = -\sqrt{3} \pi a^2.
+\]
+
+\BookLead{解 III} 如解 I，$L$ 的方程消去  $z: x^2 + y^2 + xy = \frac{a^2}{2}$ . 令  $x = \frac{\xi - \eta}{\sqrt{2}}, y = \frac{\xi + \eta}{\sqrt{2}}$ , 化为  $3\xi^2 + \eta^2 = a^2$ . 引用广义极坐标:  $\xi = \frac{a}{\sqrt{3}} \cos \theta, \eta = a \sin \theta$ , 得
+
+\[
+x = \frac{a}{\sqrt{2}} \left( \frac{1}{\sqrt{3}} \cos \theta - \sin \theta \right), y = \frac{a}{\sqrt{2}} \left( \frac{1}{\sqrt{3}} \cos \theta + \sin \theta \right), z = -x - y = \frac{a}{\sqrt{2}} \left( -\frac{2}{\sqrt{3}} \cos \theta \right).
+\]
+
+代入得
+
+\[
+\begin{aligned} I &= \frac{a^2}{2} \int_0^{2\pi} \left[ \left( \frac{1}{\sqrt{3}} \cos \theta + \sin \theta \right) \left( -\frac{1}{\sqrt{3}} \sin \theta - \cos \theta \right) + \right. \\ &\quad \left. \left( -\frac{2}{\sqrt{3}} \cos \theta \right) \left( -\frac{1}{\sqrt{3}} \sin \theta + \cos \theta \right)\right. \\ &\quad \left.{}+\left( \frac{1}{\sqrt{3}} \cos \theta - \sin \theta \right) \frac{2}{\sqrt{3}} \sin \theta \right] d\theta \\ &= -\sqrt{3} \pi a^2. \end{aligned}
+\]
+
+\BookExercise{7.4.22} 设  $L$  是平面  $x \cos \alpha + y \cos \beta + z \cos \gamma - p = 0$  上逐段光滑的封闭曲线,  $L$  所围面积为  $S$ ,  $(\cos \alpha, \cos \beta, \cos \gamma)$  是平面法线的方向余弦,  $L^+$  与法线成右手系. 试计算积分
+
+\[
+I = \oint_{L^+} \begin{vmatrix} dx & dy & dz \\ \cos \alpha & \cos \beta & \cos \gamma \\ x & y & z \end{vmatrix}.
+\]
+
+\BookLead{提示} 应用 Stokes 公式后,  $I = 2 \iint_S (\cos^2 \alpha + \cos^2 \beta + \cos^2 \gamma) dS = 2S$ . (单位法向量的数量积  $\cos^2 \alpha + \cos^2 \beta + \cos^2 \gamma = \mathbf{n}_1 \cdot \mathbf{n}_1 = 1$ .)
+
+\BookExercise[\BookPrintMark{☆}\,]{7.4.23} 设  $L$  为空间某封闭光滑曲线,  $P, Q, R$  为空间中具有一阶连续偏导数的函数, 证明:
+
+\[
+\left| \oint_{L^+} P dx + Q dy + R dz \right| \leq \max_{(x, y, z) \in S} \sqrt{\left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right)^2 + \left( \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} \right)^2 + \left( \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} \right)^2} \cdot S,
+\]
+
+其中  $S$  表示  $L$  上展开的(以  $L$  为边界的)某可定向分片光滑曲面，同时也用它表示曲面的面积.

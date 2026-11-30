@@ -1,0 +1,62 @@
+\SourcePage{084}{66}
+\BookExample{1.5.13} 设  $\{a_n\}$  为 Fibonacci 数列, 即  $a_1 = 1, a_2 = 1, a_{n+2} = a_{n+1} + a_n (n = 1, 2, \dots)$ . 记  $x_n = \frac{a_{n+1}}{a_n}$ , 求  $\lim_{n \rightarrow \infty} x_n$ . (华中师范大学)
+
+\BookLead{解} 由已知条件知  $\frac{a_{n+2}}{a_{n+1}} = 1 + \frac{a_n}{a_{n+1}}$ , 即  $x_{n+1} = 1 + \frac{1}{x_n}$ . 令  $y_n = \frac{1}{x_n}$ , 此即
+
+\[
+y_{n+1} = \frac{1}{1 + y_n},
+\]
+且  $y_1 = \frac{1}{x_1} = \frac{a_1}{a_2} = 1$ . 这就是本节\BookLink{ex:1.5.4}{例 1.5.4}. 故  $\lim_{n \rightarrow \infty} y_n = 0.618\dots$ ,
+
+\[
+\lim_{n \rightarrow \infty} x_n = \lim_{n \rightarrow \infty} \frac{1}{y_n} = \lim_{n \rightarrow \infty} (1 + y_n) = 1.618\dots.
+\]
+
+\BookExample{1.5.14} 证明数列
+
+\[
+2, 2 + \frac{1}{2}, 2 + \frac{1}{2 + \frac{1}{2}}, \dots
+\]
+
+收敛, 并求其极限. (华中科技大学)
+
+\BookLead{解} 从数列特征可以看出, 相邻两项的关系是
+
+\begin{equation*}
+x_{n+1} = 2 + \frac{1}{x_n}.
+\BookTag{1.5.14}{1}
+\end{equation*}
+
+因此, 设  $\{x_n\}$  收敛, 则极限  $A$  满足方程  $A = 2 + \frac{1}{A}$ , 考虑到  $x_n > 0$ , 所以  $A = 1 + \sqrt{2}$ . 要证明  $\{x_n\}$  以  $A$  为极限, 亦即
+
+\begin{equation*}
+x_n = A + \alpha_n = 1 + \sqrt{2} + \alpha_n.
+\BookTag{1.5.14}{2}
+\end{equation*}
+
+将\BookLink{eq:1.5.14:2}{式（2）}代入\BookLink{eq:1.5.14:1}{式（1）}得
+
+\begin{equation*}
+\alpha_{n+1} = \frac{(1 - \sqrt{2}) \alpha_n}{1 + \sqrt{2} + \alpha_n}.
+\BookTag{1.5.14}{3}
+\end{equation*}
+
+至此, 我们已将满足\BookLink{eq:1.5.14:1}{式（1）}的数列  $\{x_n\} \rightarrow A$  的问题, 化为满足\BookLink{eq:1.5.14:3}{式（3）}的数列  $\{\alpha_n\} \rightarrow 0$  的问题. 事实上,
+
+\[
+\alpha_1 = x_1 - A = 1 - \sqrt{2}, \quad |\alpha_1| < \frac{1}{2},
+\]
+
+应用数学归纳法, 由\BookLink{eq:1.5.14:3}{式（3）}易证  $|\alpha_n| < \frac{1}{2^n}$ . 故
+
+\[
+\lim_{n \rightarrow \infty} x_n = \lim_{n \rightarrow \infty} (1 + \sqrt{2} + \alpha_n) = 1 + \sqrt{2}.
+\]
+
+\BookLead{另解} 因  $x_n \geq 2 ( \forall n \in \mathbb{N} )$ ,
+
+\[
+|x_{n+1} - x_n| = \left| \frac{1}{x_n} - \frac{1}{x_{n-1}} \right| = \frac{|x_{n-1} - x_n|}{|x_n x_{n-1}|} \leq \frac{1}{4} |x_n - x_{n-1}|,
+\]
+
+故  $\{x_n\}$  收敛, 极限  $A: A = 2 + \frac{1}{A}$ , 得  $A = 1 + \sqrt{2}$ .

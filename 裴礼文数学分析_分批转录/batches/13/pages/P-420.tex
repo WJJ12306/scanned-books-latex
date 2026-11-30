@@ -1,0 +1,66 @@
+\SourcePage{420}{402}
+\begin{equation}
+\int_{e^{x_{n-1}}}^{e^{x_n}} f(t) dt > \int_{x_{n-1}}^{x_n} f(x) dx
+\BookTag{5.1.25}{3}
+\end{equation}
+
+由此可见,若取序列  $\{x_n\}$  如下:
+
+\[
+x_1=A+1,\quad x_2=e^{x_1},\quad x_3=e^{x_2}, \cdots, x_n = e^{x_{n-1}}, x_{n+1} = e^{x_n}, \cdots.
+\]
+
+将积分变量  $t$  仍写成  $x$ ,则\BookLink{eq:5.1.25:3}{式（3）}可改写成
+
+\begin{equation}
+\int_{x_n}^{x_{n+1}} f(x) dx > \int_{x_{n-1}}^{x_n} f(x) dx \quad (n = 2, 3, \cdots)
+\BookTag{5.1.25}{4}
+\end{equation}
+
+于是
+\[
+\int_{x_1}^{x_n} f(x)\,dx=\sum_{k=2}^n\int_{x_{k-1}}^{x_k} f(x)\,dx
+\geq(n-1)\int_{x_1}^{x_2}f(x)\,dx\longrightarrow+\infty\quad(n\to\infty).
+\]
+
+所以  $\lambda > 1$  时,  $\sum_{n=1}^{\infty} f(n)$  发散.
+
+2° 若  $\lambda < 1$ ,取实数  $q: \lambda < q < 1$ . 由已知\BookLink{eq:5.1.25:1}{条件（1）},对  $q$  而言,  $\exists A > 1$ ,使得  $x > A$  时,有  $\frac{e^x f(e^x)}{f(x)} < q$ ,即  $e^x f(e^x) < q f(x)$ . 仍从 $x_1=A+1$ 起按上面的方法取 $\{x_n\}$，可得
+
+\[
+\begin{aligned}
+\int_{x_1}^{x_n}f(x)\,dx&=\sum_{k=2}^n\int_{x_{k-1}}^{x_k} f(x)\,dx\\
+&\leq\sum_{k=2}^n q^{k-2}\int_{x_1}^{x_2}f(x)\,dx
+<\frac{\int_{x_1}^{x_2}f(x)\,dx}{1-q}<+\infty,
+\end{aligned}
+\]
+
+故  $\int_1^{+\infty} f(x) dx$  收敛,从而  $\sum_{n=1}^{\infty} f(n)$  收敛.
+
+\BookHeading{利用部分和有界}
+
+\BookExample{5.1.26} 设  $\sum_{n=1}^{\infty} a_n$  为正项级数,满足:
+
+\[
+1) \sum_{k=1}^n (a_k - a_n) \text{ 对 } n \text{ 有界;} \quad 2) a_n \searrow 0.
+\]
+
+试证级数  $\sum_{n=1}^{\infty} a_n$  收敛.
+
+\BookLead{证} 要证明正项级数  $\sum_{n=1}^{\infty} a_n$  收敛,只要证明  $\exists M > 0$ ,使得  $\forall n \in \mathbb{N}$  有  $\sum_{k=1}^n a_k \leq M$ .
+
+已知  $\sum_{k=1}^n (a_k - a_n)$  有界,所以  $\exists M > 0$ ,使得
+
+\begin{equation}
+\sum_{k=1}^n (a_k - a_n) \leq M \quad (\forall n \in \mathbb{N})
+\BookTag{5.1.26}{1}
+\end{equation}
+
+现任意固定一个  $n \in \mathbb{N}$ ,取  $m > n$ ,于是利用条件 2) 及\BookLink{eq:5.1.26:1}{式（1）}得
+
+\begin{equation}
+\sum_{k=1}^n a_k - n a_m = \sum_{k=1}^n (a_k - a_m) \leq \sum_{k=1}^m (a_k - a_m) \leq M
+\BookTag{5.1.26}{2}
+\end{equation}
+
+此式对任意  $m > n$  皆成立. 令  $m \rightarrow \infty$ , 因  $n a_m \rightarrow 0$ ,故\BookLink{eq:5.1.26:2}{式（2）}成为  $\sum_{k=1}^n a_k \leq M$ . 由  $n$  的任意性,知  $\sum_{k=1}^{\infty} a_k$  收敛.

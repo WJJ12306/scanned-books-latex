@@ -1,0 +1,59 @@
+\SourcePage{285}{267}
+\begin{equation}
+I = \lim_{\lambda \rightarrow 0} \sum_{i=1}^n f(\xi_i) \Delta x_i
+\BookTag{sec:4.2}{A}
+\end{equation}
+
+存在,则称 $f(x)$ 在 $[a, b]$ 上可积. 其中\BookLink{eq:sec:4.2:A}{式（A）}用 $\varepsilon - \delta$ 表述,即 $\forall \varepsilon > 0, \exists \delta > 0$ ,当 $\lambda < \delta$ 时,有
+
+\begin{equation}
+\left| I - \sum_{i=1}^n f(\xi_i) \Delta x_i \right| < \varepsilon
+\BookTag{sec:4.2}{B}
+\end{equation}
+
+直接应用定义判断可积性要克服两重困难:一是分划 $T$ 的任意性,二是 $\xi_i \in [x_{i-1},x_i]$ 选取的任意性. 为了使问题简化,引入 Darboux 和的概念。以下讨论 Darboux 和及可积准则时，设 $f$ 在 $[a,b]$ 上有界。记
+
+\[
+m_i = \inf_{x_{i-1} \leq x \leq x_i} f(x), M_i = \sup_{x_{i-1} \leq x \leq x_i} f(x),
+\]
+
+则
+
+\[
+\bar{S} \equiv \bar{S}(T) = \sum_{i=1}^n M_i \Delta x_i \text{ 与 } \underline{S} \equiv \underline{S}(T) = \sum_{i=1}^n m_i \Delta x_i
+\]
+
+分别称为 $f$ 的 Darboux 上和与 Darboux 下和\footnote{或称上 Darboux 和与下 Darboux 和。}.
+
+关于 Darboux 和有如下五条重要性质:
+
+\par\noindent\phantomsection\label{darboux:4.2:1}（1）对于任意分划 $T$ 及 $\xi_i$ 的任意选法,恒有
+
+\[
+\underline{S}(T) \leq \sum_{i=1}^n f(\xi_i) \Delta x_i \leq \bar{S}(T).
+\]
+
+\par\noindent\phantomsection\label{darboux:4.2:2}（2）当分划加细时, Darboux 下和不会减小, Darboux 上和不会增大,即 $\underline{S}(T)\nearrow,\ \bar{S}(T)\searrow$  (当细分时).
+
+\par\noindent\phantomsection\label{darboux:4.2:3}（3）对任意两分划 $T$ 与 $T'$ ,恒有 $\underline{S}(T) \leq \bar{S}(T')$ .
+
+\par\noindent\phantomsection\label{darboux:4.2:4}（4） $I^0 \equiv \inf_T \bar{S}(T)$  称为 $f(x)$ 在 $[a, b]$ 的上积分, $I_0 \equiv \sup_T \underline{S}(T)$  称为 $f(x)$ 在 $[a, b]$ 的下积分. 上、下积分与 Darboux 和有关系: $\underline{S} \leq I_0 \leq I^0 \leq \bar{S}$ .
+
+\par\noindent\phantomsection\label{darboux:4.2:5}（5） $\lim_{\lambda \rightarrow 0} \underline{S}(T) = I_0, \lim_{\lambda \rightarrow 0} \bar{S}(T) = I^0$ .
+
+在此基础上,我们获得如下可积充要条件.
+
+\phantomsection\label{thm:4.2:1}\BookLead{定理 1}  $f(x)$  在 $[a, b]$  上可积的充要条件是
+
+\begin{equation}
+\lim_{\lambda \rightarrow 0} \sum_{i=1}^n \omega_i \Delta x_i = 0
+\BookTag{sec:4.2}{C}
+\end{equation}
+
+其中 $\omega_i = M_i - m_i$  为 $f(x)$  在 $[x_{i-1}, x_i]$  上的振幅. \BookLink{eq:sec:4.2:C}{式（C）}用 $\varepsilon - \delta$ 表述,即 $\forall \varepsilon > 0, \exists \delta > 0$ ,当 $\lambda < \delta$ 时, $0 \leq \sum \omega_i \Delta x_i < \varepsilon$ .
+
+由此,利用 Darboux 和的性质\BookLink{darboux:4.2:4}{（4）}、\BookLink{darboux:4.2:5}{（5）},直接可看出有
+
+\phantomsection\label{thm:4.2:2}\BookLead{定理 2}  $f(x)$  在 $[a, b]$  上可积的充要条件是 $I_0 = I^0$ .
+
+下面讨论如何证明可积性问题.

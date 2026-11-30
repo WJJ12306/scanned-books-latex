@@ -1,0 +1,43 @@
+\SourcePage{724}{706}
+\BookLead{再提示}  $f'(x) = 2e^{-x^2} \int_0^x e^{-t^2} dt \overset{\text{记}}{=} J$ ,
+
+\[
+g'(x) = -2e^{-x^2} \int_0^1 e^{-x^2 t^2} x dt \stackrel{\text{令 } xt = u}{=} -2e^{-x^2} \int_0^x e^{-u^2} du = -J.
+\]
+
+因此,  $(f(x) + g(x))' = 0$ . (详见\BookLink{ex:7.1.44}{例 7.1.44}.)
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.20} 已知  $\int_0^{+\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2}$ , 试计算积分  $I(\alpha) = \int_0^{+\infty} e^{-(x-\frac{\alpha}{x})^2} dx$  ( $\alpha > 0$ ). (广西师范大学)
+
+\BookLead{提示} 令  $u = \frac{\alpha}{x}$ , 作变换.
+
+\BookLead{再提示}  $I(\alpha) = \int_0^{+\infty} \frac{\alpha}{u^2} e^{-(u-\frac{\alpha}{u})^2} du \stackrel{u \text{ 改为 } x}{=} \int_0^{+\infty} e^{-(x-\frac{\alpha}{x})^2} \frac{\alpha}{x^2} dx$ , 与原式相加得
+
+\[
+\begin{aligned} 2I(\alpha) &= \int_0^{+\infty} e^{-(x-\frac{\alpha}{x})^2} \left(1 + \frac{\alpha}{x^2}\right) dx = \int_0^{+\infty} e^{-(x-\frac{\alpha}{x})^2} d\left(x - \frac{\alpha}{x}\right) \quad \left(\text{令 } v = x - \frac{\alpha}{x}\right) \\
+&= \int_{-\infty}^{+\infty} e^{-v^2}\,dv \stackrel{\text{偶性}}{=} 2 \int_0^{+\infty} e^{-v^2}\,dv = 2 \cdot \frac{\sqrt{\pi}}{2} = \sqrt{\pi}.
+\end{aligned}
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.21} 求积分  $I(\alpha) = \int_0^{+\infty} \frac{e^{-x^2} - e^{-\alpha x^2}}{x} dx$  ( $\alpha > 0$ ) 之值. (山东大学, 西安电子科技大学).
+
+\BookLead{提示} 可用积分号下求积分.
+
+\BookLead{再提示}  $I(\alpha) = \int_0^{+\infty} \left.\left(-\frac{e^{-tx^2}}{x}\right)\right|_1^\alpha dx = \int_0^{+\infty} x \left(\int_1^\alpha e^{-tx^2} dt\right) dx$   
+ $= \int_1^\alpha \left(\int_0^{+\infty} x e^{-tx^2} dx\right) dt = \int_1^\alpha \frac{1}{2t} dt = \frac{1}{2} \ln \alpha$ .
+
+积分号下求积分是合理的, 因为  $xe^{-tx^2}$  连续, 且  $0 \leq \int_A^{+\infty} x e^{-tx^2} dx \leq \frac{e^{-\alpha_0 A^2}}{2\alpha_0} \rightarrow 0$ ,  $\forall t \geq \alpha_0$  ( $0 < \alpha_0 < \min\{1, \alpha\}$ ), 当  $A \rightarrow +\infty$  时.
+
+\BookExercise[\ensuremath{\ast}\,]{7.1.22} 设  $h_k = \int_a^b x^k h(x) dx$ , 其中  $h(x) > 0$ , 且连续. 令
+
+\[
+Q_n(x) = \begin{vmatrix} h_0 & h_1 & \cdots & h_n \\ h_1 & h_2 & \cdots & h_{n+1} \\ \vdots & \vdots & & \vdots \\ h_{n-1} & h_n & \cdots & h_{2n-1} \\ 1 & x & \cdots & x^n \end{vmatrix},
+\]
+
+求证:  $\int_a^b x^k h(x) Q_n(x) dx = 0$  ( $k = 0, 1, 2, \cdots, n-1$ ). (北京航空航天大学)
+
+\BookLead{提示} 将行列式  $Q_n(x)$  按最后一行展开, 代入积分.
+
+\BookLead{再提示}  $\int_a^b x^k h(x) Q_n(x) dx = \int_a^b x^k h(x) (1 \cdot A_{n+1,1} + x A_{n+1,2} + \cdots + x^n \cdot A_{n+1,n+1}) dx$   
+ $= \sum_{i=1}^{n+1} A_{n+1,i} \cdot \int_a^b x^{k+i-1} h(x) dx$   
+ $= \sum_{i=1}^{n+1} A_{n+1,i} \cdot h_{k+i-1} = Q_n^*(x) ,$

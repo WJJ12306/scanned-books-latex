@@ -1,0 +1,54 @@
+\SourcePage{872}{854}
+$3^\circ$  张在封闭曲线 $L$ 上的光滑曲面 $S$（各曲面的取向与 $L$ 相容） , 面积分  $\iint_S A_x\,dy\,dz+A_y\,dz\,dx+A_z\,dx\,dy$  只与  $L$  有关, 与  $S$  的形状无关.
+
+\phantomsection\label{def:7.5:2}\BookLead{定义 2} 过封闭曲线上的每一点作场  $\mathbf A$  的向量线(切线与  $\mathbf A$  的方向一致的曲线), 这些向量线所构成的曲面称为\textbf{向量管}.
+
+\phantomsection\label{thm:7.5:3}\BookLead{定理 3} 管量场中, 通过同一向量管的各个横断面（按管线的同一方向取向）上的流量相等.
+
+如\BookLink{fig:7.5.3}{图 7.5.3},  $S_1, S_2$  是任意两个横断面, 则流量
+
+\[
+\iint_{S_1} A_n \, dS = \iint_{S_2} A_n \, dS \text{ (此积分值称为向量管的强度).}
+\]
+
+\begin{center}
+\begin{minipage}{0.31\linewidth}
+\centering\phantomsection\label{fig:7.5.3}
+\includegraphics[width=\linewidth]{figures/redrawn/fig-7.5.3.pdf}\par
+图 7.5.3
+\end{minipage}
+\end{center}
+
+\phantomsection\label{thm:7.5:4}\BookLead{定理 4} 若存在有连续二阶偏导数的向量场  $\mathbf B$  使得  $\mathbf A = \operatorname{rot} \mathbf B$ , 则  $\mathbf A$  为管量场( $\mathbf B$  称为  $\mathbf A$  的向量位). 若  $\mathbf B_1$  是  $\mathbf A$  的某一个向量位, 则  $\mathbf B_1 + \operatorname{\mathbf{grad}} u$  必仍是  $\mathbf A$  的向量位(其中  $u = u(M)$ 是任意一个有连续二阶偏导数的函数)。若场所在区域按曲面连通，则 $\mathbf A$ 的全体光滑向量位都具有这种形式(即:这时任一别的光滑向量位  $\mathbf B$ , 必存在相应的函数  $u$ , 使得  $\mathbf B = \mathbf B_1 + \operatorname{\mathbf{grad}} u$ ).
+
+\BookHeading{有势场的判断与势的计算}\phantomsection\label{method:7.5:potential}
+
+\BookLead{要点} 根据\BookLink{thm:7.5:1}{定理 1}，当场所在区域按曲面连通时, 要判断  $\mathbf A$  是否为有势场, 只需检验条件:
+
+\[
+\frac{\partial A_y}{\partial x} = \frac{\partial A_x}{\partial y}, \quad \frac{\partial A_z}{\partial y} = \frac{\partial A_y}{\partial z}, \quad \frac{\partial A_x}{\partial z} = \frac{\partial A_z}{\partial x}.
+\]
+
+若此条件在场内处处成立, 则  $\mathbf A$  为有势场, 否则不是. 另一种方法是求势函数, 求出了势函数, 自然是有势场. 计算势函数, 可用 \BookLink{sec:7.3}{§ 7.3} 中的方法, 或将  $\mathbf A \cdot d\mathbf r$  化为  $du$  的形式, 则  $u$  即为势函数.
+
+\BookExample{7.5.14} 证明场  $\mathbf A = f(r) \mathbf{r}$  (其中  $f(r)$  是单值的连续函数) 为有势场, 并求该场的势.
+
+\BookLead{解}
+\[
+\begin{aligned} \mathbf A \cdot d\mathbf r &= f(r) \mathbf{r} \cdot d\mathbf r = f(r) (x \, dx + y \, dy + z \, dz) = f(r) \frac{1}{2} d(x^2 + y^2 + z^2) \\ &= \frac{1}{2} f(r)\,d(r^2) = f(r) r\,dr = d \int_{r_0}^r tf(t) dt. \end{aligned}
+\]
+
+所以  $\mathbf A$  为有势场,  $u = \int_{r_0}^r tf(t) dt$  为  $\mathbf A$  的势.
+
+\BookExample{7.5.15} 在空间  $n$  个不同的点上, 各有质量为  $m_i$  ( $i = 1, 2, \dots, n$ ) 的质点. 试求该质点系产生的引力场的势.
+
+\BookLead{提示}
+\[
+\mathbf A \cdot d\mathbf r = - \sum_{i=1}^n \frac{m_i}{r_i^3} \mathbf{r}_i \cdot d\mathbf r = d \left( \sum_{i=1}^n \frac{m_i}{r_i} \right).
+\]
+
+\BookExample{7.5.16} 设变力  $\mathbf A(M)$  的方向总指向原点, 大小只依赖于距离  $r = OM$ , 且为  $r$  的连续函数, 试求  $\mathbf A$  的势.
+
+\BookLead{提示}  $\mathbf A$  的方向为  $-\frac{\mathbf r}{r}$ , 大小为  $r$  的连续函数, 设之为  $\varphi(r)$ . 于是,  $\mathbf A = -\varphi(r) \frac{\mathbf{r}}{r}$ .
+
+

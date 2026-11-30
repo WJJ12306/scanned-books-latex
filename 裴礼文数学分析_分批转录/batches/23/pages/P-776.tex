@@ -1,0 +1,68 @@
+\SourcePage{776}{758}
+\BookHeading{计算}
+
+\BookLead{1）化为累次积分}
+
+若  $V = \{(x_1, \cdots, x_n) \mid a_i \leq x_i \leq b_i, i = 1, 2, \cdots, n\}$ , 则
+
+\[
+\iint_V \cdots \int f(x_1, \cdots, x_n) \, dx_1 \cdots dx_n = \int_{a_1}^{b_1} dx_1 \int_{a_2}^{b_2} dx_2 \cdots \int_{a_n}^{b_n} f(x_1, \cdots, x_n) \, dx_n. \BookTag{sec:7.2:multiple}{a}
+\]
+
+若
+
+\[
+\begin{aligned}
+V &=\{(x_1,\ldots,x_n) \mid a_1 \leq x_1 \leq b_1, a_2(x_1) \leq x_2 \leq b_2(x_1), \cdots,\\
+&\qquad a_n(x_1,\ldots,x_{n-1})\leq x_n \leq b_n(x_1, \cdots, x_{n-1})\},
+\end{aligned}
+\BookTag{sec:7.2:multiple}{b}
+\]
+
+则
+
+\[
+\iint_V \cdots \int f(x_1, \cdots, x_n) \, dv = \int_{a_1}^{b_1} dx_1 \int_{a_2(x_1)}^{b_2(x_1)} dx_2 \cdots \int_{a_n(x_1, \cdots, x_{n-1})}^{b_n(x_1, \cdots, x_{n-1})} f(x_1, \cdots, x_n) \, dx_n. \BookTag{sec:7.2:multiple}{c}
+\]
+
+\Needspace{5\baselineskip}
+\BookLead{2）换元}
+
+若  $x_i = x_i(u_1, \cdots, u_n) (i = 1, 2, \cdots, n)$ , 将  $(u_1, \cdots, u_n)$  空间里的区域  $V'$ , 双方单值一一对应地变换到  $(x_1, \cdots, x_n)$  空间里的区域  $V$  上, 若此  $n$  个函数有连续偏导数, 且 Jacobi 行列式  $J = \frac{\partial(x_1, \cdots, x_n)}{\partial(u_1, \cdots, u_n)} \neq 0$ . 则
+
+\[
+\begin{aligned}
+\iint_V\cdots\int f(x_1,\ldots,x_n)\,dx_1\cdots dx_n
+={}&\iint_{V'}\cdots\int f\bigl(x_1(u_1,\ldots,u_n),\ldots,\\
+&\qquad\qquad x_n(u_1,\ldots,u_n)\bigr)|J|\,du_1\cdots du_n.
+\end{aligned}
+\BookTag{sec:7.2:multiple}{d}
+\]
+
+对于常用的球坐标
+
+\[
+\left. \begin{array}{l} x_1 = r \cos \varphi_1, \\ x_2 = r \sin \varphi_1 \cos \varphi_2, \\ x_3 = r \sin \varphi_1 \sin \varphi_2 \cos \varphi_3, \\ \vdots\\ x_{n-1} = r \sin \varphi_1 \sin \varphi_2 \cdots \sin \varphi_{n-2} \cos \varphi_{n-1}, \\ x_n = r \sin \varphi_1 \cdots \sin \varphi_{n-2} \sin \varphi_{n-1}, \end{array} \right\} \BookTag{sec:7.2:multiple}{e}
+\]
+
+就整个空间  $\mathbf{R}^n$  而论,  $r$  与  $\varphi_i (i = 1, \cdots, n-1)$  的变化范围是
+
+\[
+0 \leq r < +\infty, 0 \leq \varphi_1 \leq \pi, \cdots, 0 \leq \varphi_{n-2} \leq \pi, 0 \leq \varphi_{n-1} \leq 2\pi.
+\]
+
+Jacobi 行列式是  $J = r^{n-1} \sin^{n-2} \varphi_1 \sin^{n-3} \varphi_2 \cdots \sin^2 \varphi_{n-3} \sin \varphi_{n-2}$ .
+
+\BookHeading{a. 化为累次积分}
+
+\BookLead{要点} 利用公式\BookLink{eq:sec:7.2:multiple:c}{(c)}将  $n$  重积分化为累次积分, 关键在于把积分区域写成\BookLink{eq:sec:7.2:multiple:b}{(b)}的形式, 其中  $[a_1, b_1]$  是  $V$  上变量  $x_1$  的变化范围;  $[a_2(x_1), b_2(x_1)]$  是  $x_1 \in [a_1, b_1]$  给定时,  $V$  上变量  $x_2$  的变化范围;  $\cdots$ ;  $[a_n(x_1, \cdots, x_{n-1}), b_n(x_1, \cdots, x_{n-1})]$  是  $x_1, \cdots, x_{n-1}$  给定时,  $V$  上  $x_n$  的变化范围.
+
+\BookExample{7.2.39} 设 $n\geq2$，  $a_1, \cdots, a_n > 0$ , 又
+
+\[
+S_n(a_1, \cdots, a_n) = \left\{ (x_1, \cdots, x_n) \mid \frac{|x_i|}{a_i} + \frac{|x_n|}{a_n} \leq 1, i = 1, 2, \cdots, n-1 \right\},
+\]
+
+计算  $S_n(a_1, \cdots, a_n)$  的体积. (中国科学技术大学)
+
+\BookLead{分析} 1) 如\BookLink{fig:7.2.40}{图 7.2.40}, 从条件  $\frac{|x_i|}{a_i} + \frac{|x_n|}{a_n} \leq 1 (i = 1, 2, \cdots, n-1)$  看出,  $S_n$  具有对称性. 故只要求出  $x_i \geq 0 (i = 1, \cdots, n)$  部分的体积, 再  $2^n$  倍之即得.

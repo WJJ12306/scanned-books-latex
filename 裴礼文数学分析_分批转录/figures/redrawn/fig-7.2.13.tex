@@ -1,0 +1,31 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=11mm,y=11mm]
+% Representative curvilinear coordinates y=v, x=u+c(v).
+% The dotted extension is the same u=u_1 curve as the directed line.
+\pgfmathdeclarefunction{bend}{1}{\pgfmathparse{.21*(#1)^2-.85*(#1)}}
+\pgfmathdeclarefunction{lower}{1}{\pgfmathparse{.62+.19*(#1-2.6)^2}}
+\pgfmathdeclarefunction{upper}{1}{\pgfmathparse{3.20+.22*cos(100*(#1-1.0))+.18*(#1-2.6)}}
+\def\ua{1.66}
+\def\ub{5.18}
+\def\um{3.24}
+\draw[axis] (-.26,0)--(5.85,0) node[below] {$x$};
+\draw[axis] (0,-.29)--(0,3.86) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\foreach \u in {1.66,2.19,2.71,3.24,3.88,4.52,5.18}{
+ \draw[edge line,black!62] plot[domain=.09:3.55,samples=32] ({\u+bend(\x)},\x);
+}
+\draw[curve] plot[domain=\ua:\ub,samples=35] ({\x+bend(lower(\x))},{lower(\x)})
+ -- plot[domain={lower(\ub)}:{upper(\ub)},samples=34] ({\ub+bend(\x)},\x)
+ -- plot[domain=\ub:\ua,samples=35] ({\x+bend(upper(\x))},{upper(\x)})
+ -- plot[domain={upper(\ua)}:{lower(\ua)},samples=34] ({\ua+bend(\x)},\x) -- cycle;
+\draw[curve,->] plot[domain={lower(\um)-.20}:{upper(\um)+.18},samples=38] ({\um+bend(\x)},\x);
+\node[above] at (1.83,3.35) {$v=\psi(u)$};
+\node[below] at (3.76,.63) {$v=\varphi(u)$};
+\node[right,fill=white,inner sep=.6bp] at (2.40,2.04) {$u=u_1$};
+\node[below left] at (1.05,.78) {$u=a$};
+\node[above right] at (4.74,3.35) {$u=b$};
+\node at (1.80,1.56) {$D$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=19mm,y=19mm]
+% Meridional section through O,A,P; |OP|=r, |OA|=q, |AP|=rho.
+\coordinate (P) at (-.78,.626);
+\coordinate (A) at (0,.57);
+\draw[axis] (0,-.12)--(0,1.34) node[above] {$z$};
+\draw[axis] (0,0)--(1.32,0) node[right] {$y$};
+\draw[axis] (0,0)--(-1.09,-1.04) node[left] {$x$};
+\draw[curve] (0,0) circle[radius=1];
+\draw[edge line] (0,0)--(P)--(A);
+\fpoint{P}\fpoint{A}
+\node[left] at (P) {$P$};\node[right] at (A) {$A$};
+\node[below] at (0,0) {$O$};
+\node[above] at (-.43,.60) {$\rho$};
+\node[below left] at (-.38,.30) {$r$};
+\node[right] at (0,.28) {$q$};
+\draw[fine] (90:.22) arc(90:141.25:.22);
+\end{tikzpicture}
+\end{document}

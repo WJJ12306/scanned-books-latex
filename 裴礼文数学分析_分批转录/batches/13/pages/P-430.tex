@@ -1,0 +1,56 @@
+\SourcePage{430}{412}
+\[
+\overset{\text{根据导数定义}}{\underset{n\to\infty}{\longrightarrow}}\quad\frac{(e^x)' \Big|_{x=0}}{[(1+x)^e]' \Big|_{x=0}} \cdot 1 = \frac{1}{e}.
+\]
+
+而  $\frac{e^{A_{n-1}}}{A_{n-1}^e} \rightarrow e(n \rightarrow \infty)$ , 故  $\lim_{n \rightarrow \infty} \frac{e^{A_n} - e^{A_{n-1}}}{A_n^e - A_{n-1}^e} = 1$ .
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.37}\BookCircled{☆}\,\textbf{例 5.1.37}\quad 设  $x_n = 1 + \frac{1}{\sqrt{2}} + \cdots + \frac{1}{\sqrt{n}} - 2\sqrt{n}$ , 试证  $\lim_{n \rightarrow \infty} x_n$  存在.
+
+\BookLead{证} 因为  $x_n = \sum_{k=1}^n (x_k - x_{k-1})$  (记  $x_0 = 0$ ) 是  $\sum_{k=1}^{\infty} (x_k - x_{k-1})$  的部分和, 而
+
+\[
+x_k - x_{k-1} = \frac{1}{\sqrt{k}} - 2(\sqrt{k} - \sqrt{k-1}) = \frac{1}{\sqrt{k}} - \frac{2}{\sqrt{k} + \sqrt{k-1}} = -\frac{1}{\sqrt{k}(\sqrt{k} + \sqrt{k-1})^2} = O\left(\frac{1}{k^{3/2}}\right),
+\]
+
+所以  $\sum (x_k - x_{k-1})$  收敛,  $\lim_{n \rightarrow \infty} x_n$  存在.
+
+\BookExample{5.1.38} 求极限  $\lim_{n \rightarrow \infty} \left( \frac{1}{p^{n+1}} + \frac{1}{p^{n+2}} + \cdots + \frac{1}{p^{2n}} \right) (p > 1)$ .
+
+\BookLead{提示} 考虑级数  $\sum_{n=1}^{\infty} \frac{1}{p^n}$ , 利用 Cauchy 准则.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.39}\BookCircled{☆}\,\textbf{例 5.1.39}\quad 设级数  $\sum_{n=1}^{\infty} a_n$  收敛,  $a_n > 0$ ,  $a_n \searrow$ . 试证  $\lim_{n \rightarrow \infty} na_n = 0$ .
+
+\BookLead{证} (要证明  $\lim_{n \rightarrow \infty} na_n = 0$ , 即  $\forall \varepsilon > 0$ , 要证  $\exists N > 0$ , 使得  $n > N$  时, 有  $0 \leq na_n < \varepsilon$ .) 因  $\sum_{n=1}^{\infty} a_n (a_n > 0)$  收敛, 根据 Cauchy 准则,  $\forall \varepsilon > 0$ ,  $\exists N > 0$ ,  $n > N$  时,
+
+\begin{equation}
+0 < a_{N+1} + a_{N+2} + \cdots + a_n < \frac{\varepsilon}{2}.
+\BookTag{5.1.39}{1}
+\end{equation}
+
+但  $a_n \searrow$ , 故  $(n-N)a_n \leq a_{N+1} + \cdots + a_n < \frac{\varepsilon}{2}$ .
+
+特别, 令  $n = 2N$ , 得  $(2N-N)a_{2N} < \frac{\varepsilon}{2}$ . 故当  $n > 2N$  时,
+
+\[
+na_n = (n-N)a_n + (2N-N)a_n \leq (n-N)a_n + (2N-N)a_{2N} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+故  $\lim_{n \rightarrow \infty} na_n = 0$ .
+
+\BookLead{注} 本例说明递减正项级数要收敛, 其通项必须是比  $\frac{1}{n}$  高阶的无穷小量, 但注意此条件并不充分.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.39:1}\textsuperscript{new}\,\textbf{练习}\quad 设数列  $\{a_n\}$  满足条件:
+
+\[
+1) 0 < a_k \leq 100a_n (k<n\leq 2k); \quad 2) \sum_{n=1}^{\infty} a_n \text{ 收敛.}
+\]
+
+求证:  $\lim_{n \rightarrow \infty} na_n = 0$ . (华东师范大学)
+
+\BookLead{提示} 利用 Cauchy 准则, 由条件 2) 知,  $\forall \varepsilon > 0$ ,  $\exists N \in \mathbb{N}$ ,  $\forall n > N$ , 有
+
+\begin{equation}
+0 < \sum_{k=n+1}^{2n} a_k < \frac{\varepsilon}{100}.
+\BookTag{5.1.39.ex1}{1}
+\end{equation}

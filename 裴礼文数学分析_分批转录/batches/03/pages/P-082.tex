@@ -1,0 +1,65 @@
+\SourcePage{082}{64}
+\[
+\begin{aligned} a_1^{(k)} &= \frac{1}{2} (a_2^{(k-1)} + a_3^{(k-1)}) \\ &= \frac{1}{2} \left[ \frac{1}{2} (a_1^{(k-2)} + a_3^{(k-2)}) + \frac{1}{2} (a_1^{(k-2)} + a_2^{(k-2)}) \right] \\ &= \frac{l}{4} + \frac{1}{4} a_1^{(k-2)}. \end{aligned}
+\]
+
+\[
+\text{由此 } a_1^{(2k)} = \frac{l}{4} + \frac{l}{4^2} + \cdots + \frac{l}{4^k} + \frac{a_1^{(0)}}{4^k} = \frac{\frac{l}{4} - \frac{l}{4^{k+1}}}{1 - \frac{1}{4}} + \frac{a_1^{(0)}}{4^k} \rightarrow \frac{l}{3} \ (k \rightarrow \infty).
+\]
+
+同理，$a_2^{(2k)} \rightarrow \frac{l}{3}, a_3^{(2k)} \rightarrow \frac{l}{3} \ (k \rightarrow \infty).$。故
+\[
+a_1^{(2k+1)} = \frac{1}{2} (a_2^{(2k)} + a_3^{(2k)}) \rightarrow \frac{l}{3} \ (k \rightarrow \infty)..
+\]
+
+同理，$a_2^{(2k+1)} \rightarrow \frac{l}{3}, a_3^{(2k+1)} \rightarrow \frac{l}{3} \ (k \rightarrow \infty)$。故
+
+\[
+\lim_{k \rightarrow \infty} a_i^{(k)} = \frac{l}{3} = \frac{a_1^{(0)} + a_2^{(0)} + a_3^{(0)}}{3}.
+\]
+
+通项并不总是轻而易举地能写出来,有时需要引入适当的参量.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.5.11}\BookCircled{※}\,\textbf{例 1.5.11}\quad 设  $k > 0, l > 0, a_1, a_2$  为已知常数,  $a_1^2 + a_2^2 \neq 0$ , 数列  $\{a_n\}$  由关系
+
+\begin{equation*}
+a_{n+1} = ka_n + la_{n-1}
+\BookTag{1.5.11}{1}
+\end{equation*}
+
+给出,试求  $\lim_{n \rightarrow \infty} \frac{a_n}{a_{n-1}}$ .
+
+\BookLead{解} (我们先看看,假若  $\lim_{n \rightarrow \infty} \frac{a_n}{a_{n-1}}$  存在,其值应为什么?)在\BookLink{eq:1.5.11:1}{递推公式（1）}中除以  $a_{n-1}$ ,得
+
+\begin{equation*}
+\frac{a_{n+1}}{a_n} \cdot \frac{a_n}{a_{n-1}} = k \frac{a_n}{a_{n-1}} + l.
+\BookTag{1.5.11}{2}
+\end{equation*}
+
+设  $\left\{ \frac{a_n}{a_{n-1}} \right\}$  收敛,记  $X = \lim_{n \rightarrow \infty} \frac{a_n}{a_{n-1}}$ ,则由\BookLink{eq:1.5.11:2}{（2）}得
+
+\begin{equation*}
+X^2 = kX + l,
+\BookTag{1.5.11}{3}
+\end{equation*}
+
+解得
+
+\[
+X_{1,2}=\begin{cases}
+\dfrac{k+\sqrt{k^2+4l}}2\overset{\text{记}}=\alpha,\\[0.35em]
+\dfrac{k-\sqrt{k^2+4l}}2\overset{\text{记}}=\beta.
+\end{cases}
+\]
+
+显然  $\left| \frac{\beta}{\alpha} \right| < 1$ . (至此证明了:若所求的极限存在,则极限值必为  $\alpha$  或  $\beta$ . 为了证实该极限存在,自然希望把  $\frac{a_n}{a_{n-1}}$  表示成  $\alpha, \beta$  的函数,为此我们把递推公式里的  $k, l$  变换成  $\alpha, \beta$ .)利用韦达定理,由\BookLink{eq:1.5.11:3}{式（3）},
+
+\[
+k = \alpha + \beta, \ l = -\alpha\beta.
+\]
+
+代入\BookLink{eq:1.5.11:1}{递推公式（1）}得
+
+\[
+a_{n+1} - \alpha a_n = \beta(a_n - \alpha a_{n-1}), \ a_{n+1} - \beta a_n = \alpha(a_n - \beta a_{n-1}) \ (n = 2, 3, \cdots),
+\]

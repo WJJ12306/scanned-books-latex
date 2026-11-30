@@ -1,0 +1,58 @@
+\SourcePage{232}{214}
+\[
+\leq M \left[ \left( \frac{1}{2} - x \right) + x \right]^2 = \frac{M}{4} < \frac{M}{2}.
+\]
+
+类似可证 $x \in \left[ \frac{1}{2}, 1 \right]$ 的情况。
+
+\BookExercise[*\,]{3.3.9} 设函数 $f(x), g(x), p(x)$ 有连续二阶导数, 试求
+
+\[
+\lim_{h \rightarrow 0} \frac{1}{h^3} \begin{vmatrix} f(x) & g(x) & p(x) \\ f(x+h) & g(x+h) & p(x+h) \\ f(x+2h) & g(x+2h) & p(x+2h) \end{vmatrix}.
+\]
+
+(华中师范大学)
+
+\BookLead{提示} $f(x+h) = f(x) + f'(x)h + \frac{f''(\xi_1)}{2}h^2 \stackrel{\text{记}}{=} f_0 + f_1h+f_2h^2,$
+
+\[
+f(x+2h) = f(x) + f'(x)2h + \frac{f''(\xi_2)}{2}4h^2 \stackrel{\text{记}}{=} f_0 + f_1 2h + f_3 h^2.
+\]
+
+对 $g, p$ 有类似展开, 代入原行列式, 化简, 提取公因子, 利用乘法分配律进行分解. 将极限符号引入行列式内。
+
+\BookLead{再提示} 将原式里的行列式记为 $H$ , 则
+
+\[
+H = \begin{vmatrix} f_0 & g_0 & p_0 \\ f_0 + f_1 h + f_2 h^2 & g_0 + g_1 h + g_2 h^2 & p_0 + p_1 h + p_2 h^2 \\ f_0 + f_1 2h + f_3 h^2 & g_0 + g_1 2h + g_3 h^2 & p_0 + p_1 2h + p_3 h^2 \end{vmatrix},
+\]
+
+在第二行里分别减去第一行的对应元素, 第三行也如此, 然后提取公因数. 得
+
+\[
+\begin{aligned} H &= h^2 \begin{vmatrix} f_0 & g_0 & p_0 \\ f_1 + f_2 h & g_1 + g_2 h & p_1 + p_2 h \\ 2f_1 + f_3 h & 2g_1 + g_3 h & 2p_1 + p_3 h \end{vmatrix} \quad (\text{分解}) \\ &= 2h^3 \begin{vmatrix} f_0 & g_0 & p_0 \\ f_2 & g_2 & p_2 \\ f_1 & g_1 & p_1 \end{vmatrix} + h^3 \begin{vmatrix} f_0 & g_0 & p_0 \\ f_1 & g_1 & p_1 \\ f_3 & g_3 & p_3 \end{vmatrix} \\ &\quad+ h^4 \begin{vmatrix} f_0 & g_0 & p_0 \\ f_2 & g_2 & p_2 \\ f_3 & g_3 & p_3 \end{vmatrix} \end{aligned}
+\]
+
+(为零的一项未写出). 注意这里
+
+\[
+f_2 = \frac{1}{2}f''(\xi_1) \rightarrow \frac{1}{2}f''(x) \quad (\text{当 } h \rightarrow 0 \text{ 时}) \quad (\xi_1 \text{ 介于 } x \text{ 与 } x+h \text{ 之间}),
+\]
+
+\[
+f_3 = \frac{4}{2}f''(\xi_2) \rightarrow 2f''(x) \quad (\text{当 } h \rightarrow 0 \text{ 时}) \quad (\xi_2 \text{ 在 } x \text{ 与 } x+2h \text{ 之间}).
+\]
+
+同理，当 $h\to0$ 时，
+\[
+g_2\to\tfrac12g''(x),\quad g_3\to2g''(x),\quad
+p_2\to\tfrac12p''(x),\quad p_3\to2p''(x).
+\]
+（$g,p$ 的中间点分别记作 $\zeta_i,\eta_i$（$i=1,2$），以区别于 $\xi_i$（$i=1,2$）。）
+
+最后可知
+\[
+\text{原式}= \lim_{h \rightarrow 0} \frac{1}{h^3} H = \begin{vmatrix} f(x) & g(x) & p(x) \\ f'(x) & g'(x) & p'(x) \\ f''(x) & g''(x) & p''(x) \end{vmatrix}.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{3.3.10} 若要使 $x \rightarrow 0$ 时 $e^x - \frac{1+ax}{1+bx}$ 为尽可能高阶的无穷小量, 问数 $a, b$ 应取什么值? 用 $x$

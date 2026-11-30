@@ -1,0 +1,58 @@
+\SourcePage{414}{396}
+\[
+0 < \frac{1}{(1+2x)\ln(1+2x)} < \frac{1+2x}{2x} \frac{1}{(1+2x)\ln(1+2x)}
+\]
+
+知  $\int_2^{+\infty} \frac{1}{2x\ln(1+2x)} dx$  发散. 再由 Cauchy 积分判别法,  $\sum_{n=2}^{\infty} \frac{1}{2n\ln(1+2n)}$  发散.
+
+于是,利用比较判别法,由\BookLink{eq:5.1.17:1}{不等式（1）}知:  $\sum_{n=1}^{\infty} \frac{1}{n^{1+\frac{1}{n}}}$  发散.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.17:1}\textsuperscript{new}\,\textbf{练习 1}\quad 设  $\{a_n\},\{b_n\}$  是各项均为正的数列,满足:
+
+\begin{equation}
+\lim_{n \rightarrow \infty} \frac{b_n}{n} = 0
+\BookTag{5.1.17.ex1}{1}
+\end{equation}
+
+及
+
+\begin{equation}
+\lim_{n \rightarrow \infty} b_n \left( \frac{a_n}{a_{n+1}} - 1 \right) = \lambda > 0.
+\BookTag{5.1.17.ex1}{2}
+\end{equation}
+
+求证:级数  $\sum_{n=1}^{\infty} a_n$  收敛.(中国科学技术大学)
+
+\BookLead{提示} 利用\BookLink{eq:5.1.17.ex1:1}{条件（1）}和\BookLink{eq:5.1.17.ex1:2}{（2）},  $\lim_{n \rightarrow \infty} n \left( \frac{a_n}{a_{n+1}} - 1 \right) = \lim_{n \rightarrow \infty} \frac{b_n \left( \frac{a_n}{a_{n+1}} - 1 \right)}{\frac{b_n}{n}} = +\infty$ . 因此当 $n$ 充分大时有
+
+\[
+\frac{a_n}{a_{n-1}} \leq \left( \frac{n-1}{n} \right)^2, \quad \frac{a_{n+1}}{a_n} \leq \left( \frac{n}{n+1} \right)^2.
+\]
+
+\BookLead{证} 将充分大的 $N$ 固定,则  $\forall n > N$ ,有
+
+\[
+\begin{aligned} a_n &= \frac{a_n}{a_{n-1}} \cdot \frac{a_{n-1}}{a_{n-2}} \cdot \cdots \cdot \frac{a_{N+2}}{a_{N+1}} \cdot \frac{a_{N+1}}{a_N} \cdot a_N \\ &\leq \left( \frac{n-1}{n} \cdot \frac{n-2}{n-1} \cdot \cdots \cdot \frac{N+1}{N+2} \cdot \frac{N}{N+1} \right)^2 a_N = \frac{N^2 a_N}{n^2}. \end{aligned}
+\]
+
+(利用比较判别法)由  $a_N N^2 \sum_{n=N+1}^{\infty} \frac{1}{n^2}$  收敛知  $\sum_{n=N+1}^{\infty} a_n$  收敛,从而  $\sum_{n=1}^{\infty} a_n$  也收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.17:2}\textsuperscript{new}\,\BookCircled{☆}\,\textbf{练习 2}\quad 证明:级数  $\sum_{n=1}^{\infty} \frac{\sqrt[n]{n}-1}{n^\alpha}$  当  $\alpha > 0$  时收敛,当  $\alpha \leq 0$  时发散.(南开大学)
+
+\BookLead{提示} (当  $n \rightarrow \infty$  时)作为无穷小量:  $\sqrt[n]{n}-1$  与  $\ln[1+(\sqrt[n]{n}-1)] = \frac{\ln n}{n}$  等价,从而  $\frac{\sqrt[n]{n}-1}{n^\alpha}$  与  $\frac{\ln n}{n^{\alpha+1}}$  等价.
+
+\BookLead{证}  $1^\circ$  当  $\alpha > 0$  时,
+
+\begin{equation}
+\lim_{n \rightarrow \infty} \frac{\ln n}{n^{\frac{\alpha}{2}}} = \lim_{x \rightarrow \infty} \frac{\ln x}{x^{\frac{\alpha}{2}}} \overset{\text{L'Hospital 法则}}{=} \lim_{x \rightarrow \infty} \frac{1}{x^{\frac{\alpha}{2}}} \cdot \frac{2}{\alpha} = 0.
+\BookTag{5.1.17.ex2}{1}
+\end{equation}
+
+因此
+
+\begin{equation}
+\begin{aligned} &\lim_{n \rightarrow \infty} \frac{\frac{\sqrt[n]{n}-1}{n^\alpha}}{\frac{1}{n^{\frac{\alpha}{2}+1}}} \overset{\text{作等价代换}}{=} \lim_{n \rightarrow \infty} \frac{\frac{\ln n}{n^{\alpha+1}}}{\frac{1}{n^{\frac{\alpha}{2}+1}}} \\ &= \lim_{n \rightarrow \infty} \frac{\ln n}{n^{\frac{\alpha}{2}}} \stackrel{\text{\BookLink{eq:5.1.17.ex2:1}{式（1）}}}{=} 0. \end{aligned}
+\BookTag{5.1.17.ex2}{2}
+\end{equation}
+
+\BookLink{eq:5.1.17.ex2:2}{式（2）}说明  $\frac{\sqrt[n]{n}-1}{n^\alpha}$  是比  $\frac{1}{n^{\frac{\alpha}{2}+1}}$  高阶的无穷小量.而已知  $\sum_{n=1}^{\infty} \frac{1}{n^{\frac{\alpha}{2}+1}}$  收敛,故  $\sum_{n=1}^{\infty} \frac{\sqrt[n]{n}-1}{n^\alpha}$  收敛.

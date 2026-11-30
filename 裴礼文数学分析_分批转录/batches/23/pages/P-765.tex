@@ -1,0 +1,60 @@
+\[
+\begin{aligned}
+\int_0^{+\infty}\frac{t^2}{1+t^4}\,dt & = \frac{1}{4} \int_0^{+\infty} \frac{dt^4}{t(1+t^4)} \overset{u=t^4}{=}\frac14\int_0^{+\infty}\frac{du}{u^{1/4}(1+u)}\\
+&=\frac14 B\left(\frac{1}{4}, \frac{3}{4}\right) = \frac{1}{4} \frac{\pi}{\sin \frac{\pi}{4}} = \frac{\sqrt2}4\pi.
+\end{aligned}
+\]
+\SourcePage{765}{747}
+
+2) 引用广义球坐标  $x=ar\sin\varphi\cos\theta, y = br \sin \varphi \sin \theta, z = cr \cos \varphi,$  则  $J = abcr^2 \sin \varphi, r^3 = \frac{a}{h} \sin \varphi \cos \theta,$  故
+
+\[
+V = 4 \int_0^{\frac{\pi}{2}} d\theta \int_0^{\frac{\pi}{2}} d\varphi \int_0^{\sqrt[3]{\frac{a}{h}\sin\varphi \cos \theta}} abcr^2 \sin \varphi dr = \frac{\pi a^2 bc}{3h}.
+\]
+
+3）\textbf{提示} (作变换) 令  $x = aX^5, y = bY^5, z = cZ^5,$  再将  $X, Y, Z$  化为球坐标.
+
+\BookLead{再提示}
+\[
+J_1=\begin{vmatrix}5aX^4&0&0\\0&5bY^4&0\\0&0&5cZ^4\end{vmatrix}=5^3abcX^4Y^4Z^4.
+\]
+再令 $X=r\sin\varphi\cos\theta$，$Y=r\sin\varphi\sin\theta$，$Z=r\cos\varphi$，则 $J_2=r^2\sin\varphi$。于是体积
+
+\[
+\begin{aligned}
+|V| &= 8 \cdot 5^3 abc \iiint_{X^2+Y^2+Z^2 \leq 1; X, Y, Z \geq 0} X^4 Y^4 Z^4 dX\,dY\,dZ\\
+&=8 \cdot 5^3 abc \int_0^1 r^{14} dr \int_0^{\frac{\pi}{2}} \cos^4 \theta \sin^4 \theta d\theta \int_0^{\frac{\pi}{2}} \sin^9 \varphi \cos^4 \varphi d\varphi\\
+&=8 \cdot 5^3 abc \cdot \frac{1}{15} \cdot \frac{3!! \cdot 3!!}{8!!} \cdot \frac{\pi}{2} \cdot \frac{8!! \cdot 3!!}{13!!} = \frac{20}{3003}abc\pi.
+\end{aligned}
+\]
+
+4）\textbf{提示} 引用球坐标, 方程化为  $r = a \sqrt{-\cos 2\varphi},$ 
+
+\[
+V = 8 \int_0^{\frac{\pi}{2}} d\theta \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} d\varphi \int_0^{a \sqrt{-\cos 2\varphi}} r^2 \sin \varphi dr = \frac{\pi^2 a^3}{4 \sqrt{2}}.
+\]
+
+\BookExample*{7.2.24} 已知圆柱壳
+
+\[
+V: 4 \leq x^2 + y^2 \leq 9, 0 \leq z \leq 4
+\]
+
+密度均匀为  $\mu,$  求它对位于原点处质量为  $m$  的质点的引力 (如\BookLink{fig:7.2.33}{图 7.2.33}). (北京航空航天大学)
+
+\BookLead{解} 在  $V$  内任取一点  $(x, y, z)$  (作代表点), 在此处取一任意小的体积元素  $dV.$  该点到原点的距离为  $r = \sqrt{x^2 + y^2 + z^2}.$  元素对应的质量为  $\mu dV.$  根据牛顿万有引力公式, 它对原点处(质量为  $m$  的)质点之引力的  $z$  分量:
+
+\[
+\frac{km \cdot \mu dV}{(\sqrt{x^2 + y^2 + z^2})^2} \cdot \cos \theta = km\mu \frac{dV}{(\sqrt{x^2 + y^2 + z^2})^2} \cdot \frac{z}{\sqrt{x^2 + y^2 + z^2}}.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.33}
+\includegraphics[width=.32\linewidth,height=.23\textheight,keepaspectratio]{figures/redrawn/fig-7.2.33.pdf}\\
+{\small 图 7.2.33}
+\end{minipage}
+\end{center}
+
+因此，合力的 $z$ 分量

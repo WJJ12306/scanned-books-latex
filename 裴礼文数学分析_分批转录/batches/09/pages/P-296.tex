@@ -1,0 +1,76 @@
+\SourcePage{296}{278}
+\[
+T_{n\text{等分}}:\ a=d_0<d_1<\cdots<d_{n-1}<d_n=b,\quad d_i-d_{i-1}=\frac{b-a}{n}.
+\]
+
+根据条件(iii):  $\forall \varepsilon > 0, \exists N > 0,$  当  $n > N$  时,
+
+\[
+\sum_{i=1}^n \omega'_i \frac{b-a}{n} < \frac{\varepsilon}{2} \text{ (} \omega'_i \text{ 表示 } f \text{ 在 } [d_{i-1}, d_i] \text{ 上的振幅)。}
+\]
+
+现固定这样的 $n\ge2$, 对  $[a, b]$  作任意分划  $T$ (充分细分), 使得  $\lambda_T < \min \left\{ \frac{b-a}{n}, \frac{\varepsilon}{4(n-1)M} \right\}$  于是  $T$  的每个小区间内部最多只含  $T_n$  等分的一个等分点  $(d_i)$ (否则  $\lambda_T \geq \frac{b-a}{n}$ , 矛盾)。如此,  $T$  的小区间分为两类: 第一类是内部含有  $T_n$  等分的某一等分点的小区间; 第二类是内部不含等分点的小区间, 整个小区间落入某个  $[d_{i-1}, d_i]$ 。
+
+因为  $T_n$  等分只有  $n-1$  个分点,  $T$  的第一类小区间最多只有  $n-1$  个; 其余(第二类)小区间分别属于  $T_n$  等分的某个  $[d_{i-1}, d_i]$ , 将同属  $[d_{i-1}, d_i]$  的小区间归为第  $i$  组。记 $T$ 的小区间为 $[x_{j-1},x_j]$（$j=1,\dots,k$）。若它属于第 $i$ 组，则在该区间上的振幅 $\omega_j\le \omega'_i$，因为振幅随范围增大而增大。因此
+\[
+\begin{aligned}
+\sum_{\text{第 }i\text{ 组}}\omega_j(x_j-x_{j-1})
+&\le\sum_{\text{第 }i\text{ 组}}\omega'_i(x_j-x_{j-1})\\
+&=\omega'_i\sum_{\text{第 }i\text{ 组}}(x_j-x_{j-1})
+\le\omega'_i(d_i-d_{i-1})=\omega'_i\frac{b-a}{n}.
+\end{aligned}
+\]
+故
+\[
+\sum_{\text{第二类}}\omega_j(x_j-x_{j-1})
+=\sum_{i=1}^{n}\left[\sum_{\text{第 }i\text{ 组}}\omega_j(x_j-x_{j-1})\right]
+\le\sum_{i=1}^n\omega'_i\frac{b-a}{n}<\frac{\varepsilon}{2}.
+\]
+另外，由\BookLink{eq:ex:4.2.15:2}{式（2）}，第一类小区间上有
+\[
+\sum_{\text{第一类}}\omega_j(x_j-x_{j-1})
+\le 2M(n-1)\lambda_T
+<2M(n-1)\frac{\varepsilon}{4(n-1)M}=\frac{\varepsilon}{2}.
+\]
+因此，对\BookLink{eq:ex:4.2.15:1}{分划 $T$} 有
+\[
+\begin{aligned}
+\sum_{j=1}^{k}\omega_j(x_j-x_{j-1})
+&=\sum_{\text{第一类}}\omega_j(x_j-x_{j-1})
++\sum_{\text{第二类}}\omega_j(x_j-x_{j-1})\\
+&<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\end{aligned}
+\]
+
+根据本节\BookLink{thm:4.2:1}{定理 1},  $f(x)$  在  $[a, b]$  上可积. 如此,
+
+\[
+\int_a^b f(x) dx = \lim_{\lambda_T\to0}\sum_{j=1}^{k} f(\xi_j)\Delta x_j = \lim_{n \rightarrow \infty} \sum_{i=1}^n f(\xi_i) \frac{b-a}{n} = I.
+\]
+
+\BookHeading{积分定义简化之二：}
+
+——取消  $\xi_i$  选法的任意性( $\xi_i$  只取端点), 保留分划的任意性.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.2.16}\textsuperscript{new}\,※\textbf{例 4.2.16}\quad(积分的等价定义(二)) 函数  $f(x)$  在  $[a, b]$  上积分存在且等于  $I$  的充要条件是: 在  $[a, b]$  上, 任取分划
+
+\begin{equation}
+T: a = x_0 < x_1 < \cdots < x_n = b
+\BookTag{ex:4.2.16}{1}
+\end{equation}
+
+作积分和
+
+\begin{equation}
+\sum_{i=1}^n f(\xi_i) (x_i - x_{i-1})
+\BookTag{ex:4.2.16}{2}
+\end{equation}
+
+这里  $\xi_i$  可各自任选一个端点( $\xi_i = x_i$  或  $x_{i-1}$ )。记  $\lambda = \max_{i=1, \dots, n} |x_i - x_{i-1}|$ , 则极限  $\lim_{\lambda \rightarrow 0} \sum_{i=1}^n f(\xi_i) (x_i - x_{i-1}) \stackrel{\text{存在}}{=} I$ 。
+
+更精细地说, 即  $\forall \varepsilon > 0, \exists \delta > 0,$  当  $\lambda < \delta$  时, 有
+
+\begin{equation}
+\left| \sum_{i=1}^n f(\xi_i) (x_i - x_{i-1}) - I \right| < \varepsilon
+\BookTag{ex:4.2.16}{3}
+\end{equation}

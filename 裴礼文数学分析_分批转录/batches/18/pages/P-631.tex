@@ -1,0 +1,56 @@
+\SourcePage{631}{613}
+根据三角形的余弦定理:  $a^2 = b^2 + c^2 - 2bc\cos x$ , 得  $36 = 16 + 9 - 24\cos x$ , 解得  $\cos x = -\frac{11}{24}$ . 同理可得  $\cos y = \frac{29}{36}$ ,  $\cos z = \frac{43}{48}$ . 于是
+
+\[
+u = 2\cos x + 3\cos y + 4\cos z = 2 \times \left(-\frac{11}{24}\right) + 3 \times \frac{29}{36} + 4 \times \frac{43}{48} = \frac{61}{12} \BookTag{6.3.28}{1}
+\]
+
+(这是  $D$  内唯一可疑值).
+
+平面  $\Sigma$  在三坐标轴上的截距都为  $\pi$ .  $\Sigma$  与  $xOy$  的交线 ( $z = 0$ ,  $x + y = \pi$ ) 上,
+
+\[
+u = 2\cos x + 3\cos(\pi - x) + 4 = 4 - \cos x \quad (0 \leq x \leq \pi),
+\]
+
+因此最小值为 3, 最大值为 5. 同样可求出  $u$  在另外两条边上的最小、最大值分别为 1, 5 和 1, 3. 因此,  $u$  在边界上的最小、最大值分别为 1 和 5.
+
+而在  $D$  内只有唯一可疑值  $\frac{61}{12}$  (见式\BookLink{eq:6.3.28:1}{(1)}), 知函数  $u = 2\cos x + 3\cos y + 4\cos z$  在  $D$  上最大值为  $\frac{61}{12} \approx 5.083$ , 最小值为 1.
+
+\BookNewExample{6.3.29} 设  $D$  是  $\mathbf{R}^3$  中的有界闭区域,  $f$  在  $D$  上连续且有偏导数. 证明: 如果在  $D$  上有  $f'_x + f'_y + f'_z = f$ ,  $f|_{\partial D} = 0$  ( $\partial D$  表示  $D$  的边界), 则  $f$  在  $D$  上恒等于 0. (中国科学技术大学)
+
+\BookLead{提示} 在有界闭区域上连续, 必有最大、最小值点(统称为最值点, 统一记作  $p_k$ ).
+
+若最值点  $p_k$  是内点, 则  $p_k$  也是  $f$  的极值点. 故  $f'_x(p_k) = f'_y(p_k) = f'_z(p_k) = 0$ . 从而  $f(p_k) = f'_x(p_k) + f'_y(p_k) + f'_z(p_k) = 0$ .
+
+若  $p_k \in \partial D$ , 因已知  $f|_{\partial D} = 0$ , 故也有  $f(p_k) = 0$ .
+
+因此,  $f$  在  $D$  上, 既有最大值点, 也有最小值点;但在所有最值点上:  $f(p_k) = 0$ , 故  $f \equiv 0$  ( $D$  上).
+
+\BookUnit{6.3}
+
+\BookHeading{多元 Taylor 公式（此类考研试题相对较少）}
+
+\BookExercise{6.3.1} 写出函数  $f(x,y)=y^{2^x}$  在点  $(1, 1)$  附近的 Taylor 公式(写出二阶项, 余项形式可不具体写出). (兰州大学) 
+\[
+\text{《}\,1+2(y-1)+2\ln2(x-1)(y-1)+(y-1)^2+o(\rho^2)\,\text{》}
+\]
+
+\BookLead{提示} (可直接使用公式计算.)
+
+\[
+\begin{aligned}
+f(x,y)&=f(x_0,y_0)+\left(h \frac{\partial}{\partial x} + k \frac{\partial}{\partial y}\right) f(x_0,y_0)\\
+&\quad+\frac{1}{2!}\left(h \frac{\partial}{\partial x} + k \frac{\partial}{\partial y}\right)^2 f(x_0,y_0)+o(\rho^2),
+\end{aligned}
+\]
+
+其中  $h = x - x_0$ ,  $k = y - y_0$ ,  $\rho^2 = h^2 + k^2$ , 这里  $f(x,y)=y^{2^x}$ ,  $(x_0, y_0) = (1, 1)$  (本题目的是考公式与计算能力).
+
+\BookExercise{6.3.2} 求  $f(x, y) = e^x \cos y$  在  $(0, 0)$  点带 Peano 余项的 Taylor 展开式至四阶项. (北京大学)
+
+\[
+1 + x + \frac{1}{2}(x^2 - y^2) + \frac{1}{6}x^3 - \frac{1}{2}xy^2 + \frac{1}{24}x^4 - \frac{1}{4}x^2y^2 + \frac{1}{24}y^4 + o(\rho^4)
+\]
+
+\BookLead{提示} 利用  $e^x$  和  $\cos y$  的展开式相乘;或直接用公式计算.

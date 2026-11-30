@@ -1,0 +1,32 @@
+\SourcePage{376}{358}
+10) 用分部积分法或变量替换法变成别的形式,看是否能判定它的敛散性.
+
+11) 用级数方法判定积分的敛散性(见\BookLink{ch:5}{第五章}).
+
+12) 用运算性质判断敛散性,例如
+
+若  $\int_a^{+\infty} f(x) dx, \int_a^{+\infty} g(x) dx$  收敛,则  $\int_a^{+\infty} (f(x) \pm g(x)) dx$  也收敛.
+
+若  $\int_a^{+\infty} f(x) dx$  收敛,  $\int_a^{+\infty} g(x) dx$  发散,则  $\int_a^{+\infty} (f(x) \pm g(x)) dx$  发散.
+
+13) 对于无界函数的反常积分,以上各条都有类似结论,只是 1) 要特别注意. 对于无界函数的反常积分而言,此条应是  $x$  趋向奇点时,  $f(x)$  为无穷大量. 非负函数的情况:若无穷大量的阶数  $\lambda < 1$ ,则积分收敛;若阶数  $\lambda \geq 1$ ,则积分发散.
+
+\BookExample{4.5.12} 讨论  $\int_0^\pi \frac{\sin^{\alpha-1} x dx}{|1 + k \cos x|^\alpha}$  的敛散性.
+
+\BookLead{解} $1^\circ$ 若  $|k| < 1$ ,则积分以 0 与  $\pi$  为待考察的点,当  $x \rightarrow 0^+$  时,  $\frac{\sin^{\alpha-1} x}{|1 + k \cos x|^\alpha}$  与  $\frac{1}{x^{1-\alpha}}$  同阶;当  $x \rightarrow \pi^-$  时.  $\frac{\sin^{\alpha-1} x}{|1 + k \cos x|^\alpha}$  与  $\frac{1}{(\pi - x)^{1-\alpha}}$  同阶. 故当且仅当  $\alpha > 0$  时,积分收敛.
+
+$2^\circ$ 若  $k = 1$ ,则积分仍以 0,  $\pi$  为待考察的点. 当  $x \rightarrow 0^+$  时,与 $1^\circ$ 中情况一样,收敛要求  $\alpha > 0$ . 对于奇点  $\pi$ ,将  $\cos x$  在点  $\pi$  展开,可知  $|1 + \cos x| = |-1 - \cos x|$  与  $(\pi - x)^2$  同阶;而  $\sin x = \sin(\pi - x)$  与  $(\pi - x)$  同阶,因此当  $x \rightarrow \pi^-$  时,  $\frac{\sin^{\alpha-1} x}{|1 + \cos x|^\alpha}$  与  $\frac{1}{(\pi - x)^{2\alpha+1-\alpha}} = \frac{1}{(\pi - x)^{1+\alpha}}$  同阶. 故对于奇点  $\pi$ ,要求  $\alpha < 0$ . 可见  $k = 1$  时,0,  $\pi$  两个端点不能同时收敛. 故积分发散.
+
+$3^\circ$ 若  $k > 1$ ,记  $\theta = \arccos\left(-\frac{1}{k}\right)$ ,则积分以 0,  $\theta$ ,  $\pi$  为待考察的点. 对 0,  $\pi$ , 与 $1^\circ$ 中情况一样,收敛要求  $\alpha > 0$ . 对于奇点  $\theta$ ,将  $\cos x$  在  $x = \theta$  处展开,可知  $1 + k \cos x = -k\left(-\frac{1}{k} - \cos x\right) = -k(\cos \theta - \cos x)$  的绝对值与 $|x-\theta|$ 同阶,因此  $\frac{\sin^{\alpha-1} x}{|1 + k \cos x|^\alpha}$  与  $\frac{1}{|x - \theta|^\alpha}$  同阶,收敛要求  $\alpha < 1$ . 故  $k > 1$  时,积分当且仅当  $0 < \alpha < 1$  时收敛.
+
+$4^\circ$ 当积分作变换  $y = \pi - x$  时,知
+
+\[
+\int_0^\pi \frac{\sin^{\alpha-1} x}{|1 + k \cos x|^\alpha} dx = \int_0^\pi \frac{\sin^{\alpha-1} x}{|1 - k \cos x|^\alpha} dx,
+\]
+
+即表明该积分关于  $k$  对称(是  $k$  的偶函数).
+
+总结上述结果知:积分当且仅当  $|k| < 1$ 且 $\alpha > 0$，或  $|k| > 1$  且  $0 < \alpha < 1$  时收敛.
+
+\BookExample{4.5.13} 设  $f(x)$  在  $[1, +\infty)$  上连续,对任意  $x \in [1, +\infty)$ ,有  $f(x) > 0$ . 另

@@ -1,0 +1,46 @@
+\SourcePage{437}{419}
+对  $n = m_1 + 1, k = 2, \exists m_2 \geq m_1 + 1,$  使得  $\sum_{i=m_1+1}^{m_2} |a_i| \geq 2$ ;
+
+\noindent$\cdots$
+
+由此我们得到  $0 = m_0 < m_1 < \cdots < m_n < \cdots,$  使得  $\sum_{i=m_{n-1}+1}^{m_n} |a_i| \geq n$  ( $n = 1, 2, \cdots$ ).
+
+取  $x_i = \frac{\text{sgn}(a_i)}{n}$  (当  $m_{n-1} < i \leq m_n$  时,  $m_0 = 0$ ),
+
+则不论  $N > 0$  怎么大, 只要  $n - 1 > N,$  恒有  $m_n>m_{n-1}\geq n-1>N,$  “片段”
+
+\[
+\sum_{i=m_{n-1}+1}^{m_n} a_i x_i = \sum_{i=m_{n-1}+1}^{m_n} \frac{|a_i|}{n} \geq 1.
+\]
+
+此即说明  $\exists x_n \rightarrow 0$  (当  $n \rightarrow \infty$  时), 使得  $\sum_{n=1}^{\infty} a_n x_n$  发散, 与已知条件矛盾.
+
+\BookHeading{{\normalfont\BookCircled{☆}}\,五、数项级数与反常积分的关系}
+
+\BookHeading{a. 关于收敛性}
+
+\BookLead{要点} 设  $a = A_0 < A_1 < A_2 < \cdots < A_n < \cdots, A_n \rightarrow \infty$  (当  $n \rightarrow \infty$  时) 为任意给定的序列,  $f(x)>0$ 且在每个有限区间 $[a,A]$ 上可积，  则  $\int_a^{+\infty} f(x) dx$  与  $\sum_{n=1}^{\infty} \int_{A_{n-1}}^{A_n} f(x) dx$  同时敛散, 并且收敛时, 两者大小相等.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.50}\BookCircled{☆}\,\textbf{例 5.1.50}\quad 讨论  $\int_0^{+\infty} \frac{dx}{1 + x^\alpha |\sin x|^\beta}$  的收敛性, 其中  $\alpha > \beta > 1.$  (复旦大学)
+
+\BookLead{证} (注意到  $|\sin x|$  的周期为  $\pi,$  我们取  $A_n = n\pi.$ )
+
+\[
+\begin{aligned} \int_0^{+\infty} \frac{dx}{1 + x^\alpha |\sin x|^\beta} &= \sum_{n=0}^{\infty} \int_{n\pi}^{(n+1)\pi} \frac{dx}{1 + x^\alpha |\sin x|^\beta} \\ &\overset{x=n\pi+t}{=} \sum_{n=0}^{\infty} \int_0^\pi \frac{dt}{1 + (n\pi + t)^\alpha \sin^\beta t} \\ &= \sum_{n=0}^{\infty} \left[ \int_0^{\frac{\pi}{2}} \frac{dt}{1 + (n\pi + t)^\alpha \sin^\beta t} + \int_{\frac{\pi}{2}}^\pi \frac{dt}{1 + (n\pi + t)^\alpha \sin^\beta t} \right] \\ &= \sum_{n=0}^{\infty} I_n + \sum_{n=0}^{\infty} J_n. \end{aligned}
+\]
+
+我们来证右边两级数收敛. 其中
+
+\[
+I_n = \int_0^{\frac{\pi}{2}} \frac{dt}{1 + (n\pi + t)^\alpha \sin^\beta t} \leq \int_0^{\frac{\pi}{2}} \frac{dt}{1 + n^\alpha \cdot b^\beta t^\beta}.
+\]
+
+这是因为  $t \in [0, \frac{\pi}{2}]$  时  $\sin t \geq \frac{2}{\pi} t,$  所以
+
+\[
+\begin{aligned}
+(n\pi + t)^\alpha \sin^\beta t&\geq (n\pi)^\alpha \left( \frac{2}{\pi} t \right)^\beta = n^\alpha t^\beta \frac{\pi^\alpha}{\pi^\beta} 2^\beta \\ &= n^\alpha t^\beta b^\beta \quad \left( \text{此处记 } b^\beta = \frac{\pi^\alpha}{\pi^\beta} 2^\beta \right).
+\end{aligned}
+\]
+
+于是

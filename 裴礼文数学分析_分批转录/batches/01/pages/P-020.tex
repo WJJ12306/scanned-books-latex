@@ -1,0 +1,60 @@
+\SourcePage{020}{2}
+定义函数 $f\colon\mathbf R\to\mathbf R$，$g\colon\mathbf R\to\mathbf R$ 时，则 $f$ 不能在整个 $\mathbf R$ 上定义，$g$ 不是单射。但作为函数 $f\colon[0,+\infty)\to[0,+\infty)$，$g\colon[0,+\infty)\to[0,+\infty)$，两者都是双射，且互为反函数。
+
+\BookHeading{b. 关于奇函数和偶函数}
+（设 $\ell$ 为有限数或 $+\infty$）在 $(-\ell,\ell)$ 上定义的函数 $f$ 为偶函数，意指
+\[
+\forall x\in(-\ell,\ell),\quad \text{有 } f(-x)=f(x);
+\]
+$g$ 为奇函数，指：
+\[
+\forall x\in(-\ell,\ell),\quad \text{有 } g(-x)=-g(x).
+\]
+\BookExample{1.1.2} 若 $f$ 是 $(-\ell,\ell)$ 上的奇函数，并且有反函数 $f^{-1}$，则 $f^{-1}$ 也是奇函数。
+
+\BookLead{证} 因 $\forall x\in f$ 的值域，有 $f(f^{-1}(-x))=-x$，于是
+\[
+\begin{gathered}
+x=-f(f^{-1}(-x))=f(-f^{-1}(-x)),\\
+f^{-1}(x)=f^{-1}(f(-f^{-1}(-x)))=-f^{-1}(-x).
+\end{gathered}
+\]
+即表明 $f^{-1}$ 是奇函数。
+
+\BookExample{1.1.3} 若 $f^{-1}$ 为 $f$ 的反函数，$y=f^{-1}(-x)$ 是 $y=f(-x)$ 的反函数，试证 $f$ 是奇函数。
+
+\BookLead{证 I} $y=f^{-1}(-x)$ 实为 $f^{-1}$ 与 $g(x)\equiv-x$ 的复合函数。即
+\begin{equation*}
+f^{-1}(-x)=f^{-1}(g(x))=(f^{-1}\circ g)(x).
+\BookTag{1.1.3}{1}
+\end{equation*}
+同理
+\begin{equation*}
+f(-x)=f(g(x))=(f\circ g)(x).
+\BookTag{1.1.3}{2}
+\end{equation*}
+按题设条件，$f^{-1}\circ g$ 与 $f\circ g$ 互为反函数，因此
+\begin{equation*}
+f\circ g=(f^{-1}\circ g)^{-1}=g^{-1}\circ f,
+\BookTag{1.1.3}{3}
+\end{equation*}
+即 $\forall x\in(-\ell,\ell)$，有
+\[
+f(-x)\overset{\BookLink{eq:1.1.3:2}{(2)}}{=}(f\circ g)(x)
+\overset{\BookLink{eq:1.1.3:3}{(3)}}{=}(g^{-1}\circ f)(x)=-f(x).
+\]
+所以 $f$ 是奇函数。
+
+\BookLead{证 II} 由 $y=f^{-1}(-x)$ 可得 $f(y)=-x$，即 $x=-f(y)$。这表明，像点 $y=f^{-1}(-x)$ 的原像是 $x=-f(y)$。即 $y=-f(x)$ 是 $y=f^{-1}(-x)$ 的反函数。但题中告诉我们 $y=f^{-1}(-x)$ 是 $y=f(-x)$ 的反函数，故应有 $f(-x)=-f(x)$，$\forall x\in(-\ell,\ell)$，因此 $f$ 是奇函数。
+
+\BookLead{证 III} 已知 $y=f^{-1}(-x)$ 是 $y=f(-x)$ 的反函数，表明 $y=f(-x)\iff x=f^{-1}(-y)$。因此 $\forall x\in(-\ell,\ell)$，有 $f(x)=f(f^{-1}(-y))=-y=-f(-x)$。所以 $f$ 为奇函数。
+
+\BookLead{注} 用类似方法也可先证明 $f^{-1}$ 是奇函数，然后利用\BookLink{ex:1.1.2}{例 1.1.2} 的结果，推知 $f$ 是奇函数。
+
+\BookExample*{1.1.4} 试证：任一对称区间 $(-\ell,\ell)$ 上的任一函数 $f(x)$，总可以表示成一偶函数 $H(x)$ 与一奇函数 $G(x)$ 的和，而且此种表示法是唯一的。（合肥工业大学）
+
+\BookLead{分析} 假设已找到如此的奇、偶函数 $G(x),H(x)$，使得 $f(x)=H(x)+G(x)$，用 $-x$ 替代其中的 $x$，有
+\[
+f(-x)=H(x)-G(x).
+\]
+如此我们看到，不仅 $f(x)$ 是它们的和，而且 $f(-x)$ 是它们的差。由算术中的和差问%

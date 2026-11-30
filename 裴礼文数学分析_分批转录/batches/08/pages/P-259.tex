@@ -1,0 +1,61 @@
+\SourcePage{259}{241}
+知  $x = \frac{\pi}{2} - 1$  既是极小值点也是  $(0, 1)$  内最小值点, 故  $f\left(\frac{\pi}{2} - 1\right) < f(1 - 0) = 0$ . 在  $\left(\frac{\pi}{2} - 1, 1\right)$  上  $f'(x) > 0$ ,  $f$  严  $\nearrow$ ,  $f(0^+) = +\infty > 0$ ; 在  $\left(0, \frac{\pi}{2} - 1\right)$  上  $f'(x) < 0$ ,  $f$  严  $\searrow$ . 因此,  $f(x)$  在  $\left(0, \frac{\pi}{2} - 1\right)$  内有唯一零点, 在  $\left[\frac{\pi}{2} - 1, 1\right)$  上无零点. 故  $f(x)$  在  $(0, 1)$  只有一个零点.
+
+\BookExample*{3.5.5} 设  $f(x) = 1 - x + \frac{x^2}{2} - \frac{x^3}{3} + \cdots + (-1)^n \frac{x^n}{n}$ , 证明: 方程  $f(x) = 0$  当  $n$  为奇数时, 恰有一实根; 当  $n$  为偶数时, 无实根. (昆明理工大学)
+
+\BookLead{证}
+\[
+f(x) = \sum_{i=1}^n (-1)^i \frac{x^i}{i} + 1
+\]
+,
+
+\[
+f'(x) = \sum_{i=1}^n (-1)^i x^{i-1} = \begin{cases} \frac{-1 + (-1)^n x^n}{1 + x}, & \text{当 } x \neq -1 \text{ 时,} \\ -n, & \text{当 } x = -1 \text{ 时.} \end{cases}
+\]
+
+1° 当  $n = 2k + 1$  时,  $f'(x) < 0$ ,  $f$  严  $\searrow$ , 又  $f(-\infty) = +\infty$ ,  $f(+\infty) = -\infty$ , 故  $f(x)$  有唯一实根.
+
+2° 当 $n=2k$ 时,  $f'(x) \begin{cases} > 0, & \text{当 } x > 1 \text{ 时,} \\ = 0, & \text{当 } x = 1 \text{ 时,} \\ < 0, & \text{当 } x < 1 \text{ 时.} \end{cases}$  故  $f(1) = \min_{\mathbf{R}} f(x)$ .
+
+\[
+f(1)=1+\sum_{i=1}^{2k}\frac{(-1)^i}{i}
+=(1-1)+\sum_{j=1}^{k-1}\left(\frac1{2j}-\frac1{2j+1}\right)+\frac1{2k}>0,
+\]
+
+故  $\forall x \in \mathbf{R}$ ,  $f(x) \geq f(1) > 0$ ,  $f$  无实根.
+
+\BookExample*{3.5.6} 已知小球半径为  $r$ , 求其外切圆锥的最小体积. (华中师范大学)
+
+\BookLead{解 I} 如\BookLink{fig:3.5.2}{图 3.5.2}, 记圆锥底圆半径为  $R$ , 圆锥高为 $h>2r$ , 圆锥中轴线与母线夹角为  $\theta$ , 则
+
+\[
+\frac{R}{h} = \tan \theta = \frac{r}{\sqrt{(h-r)^2 - r^2}} = \frac{r}{\sqrt{h^2 - 2rh}}, R^2 = \frac{r^2 h}{h - 2r}.
+\]
+
+\begin{center}
+\begin{minipage}{.27\linewidth}
+\centering
+\phantomsection\label{fig:3.5.2}
+\includegraphics[width=\linewidth]{figures/redrawn/fig-3.5.2.pdf}\\
+图 3.5.2
+\end{minipage}
+\end{center}
+
+故圆锥体积 
+\[
+V = \frac{1}{3} \pi R^2 \cdot h = \frac{\pi r^2}{3} \cdot \frac{h^2}{h-2r}.
+\]
+
+令 
+\[
+\left(\frac{h^2}{h - 2r}\right)' = \frac{h(h - 4r)}{(h - 2r)^2} =0,
+\]
+得  $h = 0$ ,  $h = 4r$ . 0 不合题意,
+
+故  $h = 4r$ .
+
+\[
+V' = \frac{\pi r^2}{3} \cdot \frac{h(h - 4r)}{(h - 2r)^2},
+\]
+
+在 $2r<h<4r$ 时为负，在 $h>4r$ 时为正，故

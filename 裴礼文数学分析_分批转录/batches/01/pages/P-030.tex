@@ -1,0 +1,39 @@
+\SourcePage{030}{12}
+\BookExample*{1.2.4} 按极限定义 ( $\varepsilon - \delta$ 法) 证明： $\lim_{x \rightarrow 1} \sqrt{\frac{7}{16x^2 - 9}} = 1$。 (南开大学)
+
+\BookLead{证} 因
+\[
+\left| \sqrt{\frac{7}{16x^2 - 9}} - 1 \right| = \left| \frac{\frac{7}{16x^2 - 9} - 1}{\sqrt{\frac{7}{16x^2 - 9}} + 1} \right| \leq \left| \frac{7}{16x^2 - 9} - 1 \right| = \frac{16|1+x||1-x|}{|(4x+3)(4x-3)|}.
+\]
+
+用分步法寻找 $\delta$， 并不要求一步到位， 可以逐步缩小搜寻范围。 例如本题， 因 $x \rightarrow 1$， 若要简化分子， 可先设 $|x-1| < 1$， 即 $0 < x < 2$， 则
+\[
+\text{上式右端} \leq \frac{16 \cdot 3|1-x|}{3 \cdot 4|x-\frac{3}{4}|} \left( \text{在 } U(1, 1) \cap \left( \frac{3}{4}, +\infty \right) \text{ 成立} \right).
+\]
+
+进一步设 $|x-1| < \frac{1}{8}$， 即 $1 - \frac{1}{8} < x < 1 + \frac{1}{8}$， 于是
+\[
+\text{上式右端} \leq 32|1-x| \left( \text{在 } U\left(1, \frac{1}{8}\right) \text{ 内成立} \right).
+\]
+
+故 $\forall \varepsilon > 0$， 取 $\delta = \min\left\{\frac{\varepsilon}{32}, \frac{1}{8}\right\}$， 则当 $|x-1| < \delta$ 时就有 $\left| \sqrt{\frac{7}{16x^2 - 9}} - 1 \right| < \varepsilon$。
+
+\BookLead{注} 分步法的优越性在于操作上有较大的灵活性、自主性和多样性。 由 $\varepsilon$ 找相应的 $\delta(\varepsilon)$， 并不要求一步到位。 各人可根据自己的意愿， 分步求得。 由任给的 $\varepsilon > 0$ 最后求得的 $\delta(\varepsilon)$ 是否能证明 $\lim_{x \rightarrow a} f(x) = A$ 呢? 唯一的标准就看： 当 $0<|x-a|<\delta(\varepsilon)$ 时， 是否恒有 $|f(x) - A| < \varepsilon$ 成立。 “是”就对， “否”则错。 阅卷老师应允许考生有不同的解法， 和由此得到的不同的 $\delta(\varepsilon)$。
+
+\BookHeading{b. 拟合法}
+
+为了证明 $\lim_{n \rightarrow \infty} x_n = A$， 关键问题在于证明 $|x_n - A|$ 能任意小。 为此， 一般来说应尽可能将 $x_n$ 的表达式化简。 值得注意的是， 有时 $x_n$ 虽然不能简化， 反倒是可以把 $A$ 变复杂， 写成与 $x_n$ 相类似的形式(我们把这种方法称为“拟合法”). 如：
+
+\BookExample*{1.2.5} 设 $x \rightarrow 0$ 时， $f(x) \sim x$， $x_n = \sum_{i=1}^n f\left(\frac{2i-1}{n^2}a\right)$。 试证 $\lim_{n \rightarrow \infty} x_n = a$ ( $a > 0$ ).
+
+\BookLead{证} 我们注意到 $a = \sum_{i=1}^n \frac{2i-1}{n^2}a$， 从而
+\begin{equation*}
+|x_n - a| = \left| \sum_{i=1}^n f\left(\frac{2i-1}{n^2}a\right) - \sum_{i=1}^n \frac{2i-1}{n^2}a \right| \leq \sum_{i=1}^n \left| f\left(\frac{2i-1}{n^2}a\right) - \frac{2i-1}{n^2}a \right|.
+\BookTag{1.2.5}{1}
+\end{equation*}
+
+若我们能证明： $\forall \varepsilon > 0$， $n$ 充分大时，
+\begin{equation*}
+\left| f\left(\frac{2i-1}{n^2}a\right) - \frac{2i-1}{n^2}a \right| < \frac{2i-1}{n^2} \varepsilon \quad (i = 1, 2, \dots, n),
+\BookTag{1.2.5}{2}
+\end{equation*}

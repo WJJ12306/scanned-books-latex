@@ -1,0 +1,56 @@
+\SourcePage{857}{839}
+\[
+I = \iint_{\Sigma} \begin{vmatrix} \cos \alpha & \cos \beta & \cos \gamma \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ z-y & x-z & y-x \end{vmatrix} dS = 3 \cdot \frac{2}{\sqrt{3}} \iint_{\Sigma} dS = 3 \cdot \frac{2}{\sqrt{3}} S_{\triangle ABC} = 3a^2.
+\]
+
+\BookExercise{7.4.20} 计算积分  $I = \oint_{L^+} (y^2 + z^2) dx + (x^2 + z^2) dy + (x^2 + y^2) dz$ , 其中  $L$  是曲面  $x^2 + y^2 + z^2 = 4x$ 和柱面 $x^2+y^2=2x$  的交线  $z \geq 0$  的部分, 积分方向从原点进入第一卦限. (清华大学)
+
+\BookLead{提示} 用 Stokes 公式转化为第一型曲面积分, 并用对称性.
+
+\BookLead{解 I} 如\BookLink{fig:7.4.21}{图 7.4.21},  $S$  表示大球面上方  $L$  所围的部分(上侧), 即
+
+\[
+S: F = (x-2)^2 + y^2 + z^2 - 4 = 0.
+\]
+
+法向量:  $\frac{1}{2} (F'_1, F'_2, F'_3) = (x-2, y, z)$ .
+
+单位法向量:  $\mathbf{n}_1 = (\cos \alpha, \cos \beta, \cos \gamma) = \left( \frac{x-2}{2}, \frac{y}{2}, \frac{z}{2} \right)$ .
+
+\[
+\begin{aligned} I &= - \iint_S \begin{vmatrix} \frac{x-2}{2} & \frac{y}{2} & \frac{z}{2} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ y^2 + z^2 & z^2 + x^2 & x^2 + y^2 \end{vmatrix} dS \\ &= - \iint_S \big[(y-z)(x-2)+(z-x)y+(x-y)z\big]\,dS = 2 \iint_S (y-z) dS \\ &\stackrel{\text{对称性}}{=} 2 \iint_S -z dS = -2 \iint_{(x-1)^2+y^2\leq1} z \cdot \frac{1}{z/2} dx dy = -4 \cdot \pi \cdot 1^2 = -4\pi. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.21}
+\includegraphics[width=.30\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.21.pdf}\\
+{\small 图 7.4.21}
+\end{minipage}
+\end{center}
+
+\BookLead{解 II} (利用对称性、极坐标化为定积分.) 因曲线  $L$  关于  $xOz$  平面对称, 且在对称点上被积函数的值相等, 而  $dx$  符号相反, 故  $\oint_{L^+} (y^2 + z^2) dx = 0$ . 类似地,  $\oint_{L^+} (x^2 + y^2) dz = 0$ . 因此有  $I = \oint_{L^+} (z^2 + x^2) dy$ . 但  $L$  上  $x^2 + y^2 = 2x$ ,  $r = 2\cos \theta$ ,  $x = 2\cos^2 \theta$ ;  $z^2 = 2x = 4\cos^2 \theta$ , 得  $z = 2\cos \theta$ ; 由  $y^2 = 2x - x^2 = 4\cos^2 \theta \sin^2 \theta$ , 得  $y = 2\sin \theta \cos \theta$ . 故
+
+\[
+I = - \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} [(4\cos^2 \theta + 4\cos^4 \theta) \cdot 2(\cos^2 \theta - \sin^2 \theta)] d\theta = -4\pi.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.4.21} 计算积分  $I = \oint_{L^+} y dx + z dy + x dz$ , 其中  $L^+$  为圆周  $x^2 + y^2 + z^2 = a^2$  ( $a > 0$ ),  $x + y + z = 0$ , 从  $z$  轴 +  $\infty$  处看为逆时针方向.
+
+\BookLead{提示} 可用 Stokes 公式化为第一(或第二)型曲面积分, 也可用参数方程化为定积分.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.22}
+\includegraphics[width=.30\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.22.pdf}\\
+{\small 图 7.4.22}
+\end{minipage}
+\end{center}
+
+\BookLead{解 I} 如\BookLink{fig:7.4.22}{图 7.4.22},  $\Sigma^+$  表示  $L$  所围平面圆(上侧).
+
+\[
+I = \iint_{\Sigma^+} \begin{vmatrix} dy dz & dz dx & dx dy \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ y & z & x \end{vmatrix} = \iint_{\Sigma^+} -dy dz - dz dx - dx dy
+\]
+
+

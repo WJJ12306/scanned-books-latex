@@ -1,0 +1,63 @@
+\SourcePage{712}{694}
+\BookExample{7.1.52} 求 
+\[
+I = \int_0^\pi \left( \frac{\sin \varphi}{1 + \cos \varphi} \right)^{\alpha-1} \frac{d\varphi}{1 + k \cos \varphi}
+\]
+ （$0<k<1$）。积分在 $0<\alpha<2$ 时收敛，其他实数 $\alpha$ 的情形发散。
+
+\BookLead{解} 由半角公式,  $\tan \frac{\varphi}{2} = \frac{\sin \varphi}{1 + \cos \varphi}$ , 令  $t = \tan \frac{\varphi}{2}$ , 则
+
+\[
+\left( \frac{\sin \varphi}{1 + \cos \varphi} \right)^{\alpha-1} = t^{\alpha-1}, \quad \cos \varphi = \frac{1-t^2}{1+t^2}, \quad d\varphi = \frac{2dt}{1+t^2}.
+\]
+
+故
+\[
+\begin{aligned}
+I&=\int_0^{+\infty} t^{\alpha-1}
+\frac{1}{1+k\frac{1-t^2}{1+t^2}}\cdot\frac{2}{1+t^2}\,dt
+=2\int_0^{+\infty}\frac{t^{\alpha-1}}{(1+k)+(1-k)t^2}\,dt\\
+&=\frac{2}{1+k}\left(\sqrt{\frac{1+k}{1-k}}\right)^\alpha
+\int_0^{+\infty}\frac{\bigl(\sqrt{\frac{1-k}{1+k}}\,t\bigr)^{\alpha-1}}
+{1+\bigl(\sqrt{\frac{1-k}{1+k}}\,t\bigr)^2}\,d\!\left(\sqrt{\frac{1-k}{1+k}}\,t\right).
+\end{aligned}\BookTag{ex:7.1.52}{1}
+\]
+
+令  $\sqrt{\frac{1-k}{1+k}} t = \tan \frac{\theta}{2}$ , 则
+
+\[
+I = \frac{1}{1+k} \left( \sqrt{\frac{1+k}{1-k}} \right)^\alpha \int_0^\pi \tan^{\alpha-1} \frac{\theta}{2} d\theta. \BookTag{ex:7.1.52}{2}
+\]
+
+令  $u = \frac{\theta}{2}$ , 则
+
+\[
+\begin{aligned}
+&\int_0^\pi \tan^{\alpha-1} \frac{\theta}{2} d\theta = 2 \int_0^{\frac{\pi}{2}} \tan^{\alpha-1} u du \\ &= 2 \int_0^{\frac{\pi}{2}} \sin^{2 \cdot \frac{\alpha}{2}-1} u \cos^{2(1-\frac{\alpha}{2})-1} u du\\
+&= B\left(\frac{\alpha}{2}, 1 - \frac{\alpha}{2}\right) = \frac{\pi}{\sin \frac{\alpha}{2} \pi}.
+\end{aligned}\BookTag{ex:7.1.52}{3}
+\]
+
+因此
+
+\[
+I = \frac{1}{1+k} \left( \sqrt{\frac{1+k}{1-k}} \right)^\alpha \frac{\pi}{\sin \frac{\alpha}{2} \pi}.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.1.53}\ensuremath{\ast}\,\textbf{例 7.1.53}\quad\ignorespaces 设  $t > 1$ , 证明:
+
+\[
+\int_1^{+\infty} \frac{(\ln x)^{t-1}}{x(x-1)} dx = \Gamma(t) \zeta(t), \BookTag{ex:7.1.53}{1}
+\]
+
+其中  $\Gamma(t)$  为  $\Gamma$  函数,  $\zeta(t) = \sum_{n=1}^{\infty} \frac{1}{n^t}$  (为 Riemann  $\zeta$  函数). (中国科学技术大学)
+
+\BookLead{证}  $1^\circ$  当  $x \rightarrow 1^+$  时,
+
+\[
+\frac{(\ln x)^{t-1}}{x(x-1)} = \frac{\{\ln[1 + (x-1)]\}^{t-1}}{x(x-1)} \sim \frac{1}{(x-1)^{2-t}} \quad (t > 1).
+\]
+
+又当  $x \rightarrow +\infty$  时,  $x^{\frac{3}{2}} \cdot \frac{(\ln x)^{t-1}}{x(x-1)} \rightarrow 0$ . 因此, 式\BookLink{eq:ex:7.1.53:1}{(1)}左端积分收敛.
+
+ $2^\circ$  式\BookLink{eq:ex:7.1.53:1}{(1)}右端为

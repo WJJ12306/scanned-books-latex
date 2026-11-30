@@ -1,0 +1,64 @@
+\SourcePage{364}{346}
+
+\[
+\begin{aligned}
+&=\int_{x_0}^a f(x)\,\mathrm{d}x+
+\left(\int_0^{x_0}f(x)\,\mathrm{d}x+\int_0^{f(x_0)}f^{-1}(y)\,\mathrm{d}y\right)
+\quad(\text{因 }b=f(x_0))\\
+&> f(x_0)(a-x_0)+x_0f(x_0)
+\quad\text{（应用式\BookLink{eq:thm:4.4:12:2}{（2）}及严格递增性）}\\
+&=af(x_0)=ab.
+\end{aligned}
+\]
+$4^\circ$ $b>f(a)$ 时，交换 $f$ 与 $f^{-1}$ 及 $a,b$，此时 $a<f^{-1}(b)$，由 $3^\circ$ 的论证同样得到严格不等式。
+
+$5^\circ$ 联系 $2^\circ$、$3^\circ$、$4^\circ$ 可知式\BookLink{eq:thm:4.4:12:1}{（1）}成立，当且仅当 $f(a)=b$ 时等号成立。
+
+\BookExample{4.4.8} 证明：当 $a,b\ge1$ 时，不等式 $ab\le e^{a-1}+b\ln b$ 成立。（安徽大学）
+
+\BookLead{提示} $f(x)=e^x-1$ 严格递增、连续，$f^{-1}(y)=\ln(1+y)$。当 $a,b>1$ 时，应用 \BookLink{thm:4.4:12}{Young 不等式}，得
+\[
+(a-1)(b-1)\le\int_0^{a-1} f(x)\,\mathrm{d}x+\int_0^{b-1}f^{-1}(y)\,\mathrm{d}y,
+\]
+即得欲证不等式。若 $a=1$ 或 $b=1$，可由连续性取极限得到。
+
+\BookExample{4.4.9} 设 $a,b>0$，$p>1$，$\frac1p+\frac1q=1$，试证：$ab\le\frac{a^p}p+\frac{b^q}q$。
+
+\BookLead{证 I} 因为 $p>1$，故 $f(x)=x^{p-1}$ 在 $[0,+\infty)$ 上严格递增、连续。其反函数 $f^{-1}(y)=y^{1/(p-1)}=y^{q-1}$，$y\ge0$（$\frac1{p-1}=q-1$）。应用 \BookLink{thm:4.4:12}{Young 不等式}，有
+\[
+ab\le\int_0^a f(x)\,\mathrm{d}x+\int_0^b f^{-1}(y)\,\mathrm{d}y=\frac{a^p}p+\frac{b^q}q.
+\]
+
+\BookLead{证 II} 令 $f(x)=\frac{x^p}p+\frac{b^q}q-bx$（$x>0$），则
+\[
+f'(x)=x^{p-1}-b\begin{cases}
+>0,&\text{当 }x>b^{1/(p-1)}\text{ 时},\\
+<0,&\text{当 }x<b^{1/(p-1)}\text{ 时}.
+\end{cases}
+\]
+所以 $f(x)$ 在 $x=b^{1/(p-1)}$ 处最小，但 $f(b^{1/(p-1)})=0$，故 $f(a)\ge0$。
+
+\BookLead{注} \BookLink{ex:4.4.9}{例 4.4.9} 的不等式有时也被称为 Young 不等式，常用于缩放，如\BookLink{exercise:5.1.22:2}{例 5.1.22 的练习 2}。
+
+\BookUnit{4.4}
+
+\BookExercise{4.4.1} 证明：$0.83<\int_0^1\frac{\mathrm{d}x}{\sqrt{1+x^4}}<0.95$。
+
+\BookLead{提示} 将区间 $[0,1]$ 六等分。被积函数 $h(x)=1/\sqrt{1+x^4}$ 递减，故 Darboux 下、上和分别为
+\[
+L=\frac16\sum_{i=1}^6h(i/6),\qquad U=\frac16\sum_{i=0}^5h(i/6).
+\]
+直接平方比较可得，$h(1/6),\ldots,h(1)$ 分别落在下列区间内：
+\[
+\begin{gathered}
+(.9996,.9997),\quad(.9938,.9939),\quad(.9701,.9702),\\
+(.9138,.9139),\quad(.8213,.8214),\quad(.7071,.7072).
+\end{gathered}
+\]
+于是 $L>0.9009>0.83$，$U<0.95$。
+
+\BookExercise{4.4.2} 设 $f(x)$ 在 $[a,b]$ 上有连续导数，$f(a)=0$。试证：
+$M^2\le(b-a)\int_a^b f'^2(x)\,\mathrm{d}x$，其中 $M=\max_{a\le x\le b}|f(x)|$。
+
+\BookLead{提示} 利用 \BookLink{thm:4.4:2}{Schwarz 不等式}：
+$f^2(x)=\left(\int_a^x f'(t)\,\mathrm{d}t\right)^2\le(x-a)\int_a^x(f'(t))^2\,\mathrm{d}t$，然后两端同时取最大值。

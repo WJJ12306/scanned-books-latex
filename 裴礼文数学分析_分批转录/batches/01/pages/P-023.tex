@@ -1,0 +1,56 @@
+\SourcePage{023}{5}
+
+$2^\circ$ 记 $A=\dfrac{a_1+a_2+\cdots+a_n}{n}$，则 $nA=a_1+a_2+\cdots+a_n$。假设不等式对 $n+1$ 成立，则
+\[
+A=\frac{nA+A}{n+1}=\frac{a_1+a_2+\cdots+a_n+A}{n+1}\ge\sqrt[n+1]{a_1a_2\cdots a_nA},
+\]
+若 $A=0$，则各 $a_i=0$，等号成立。若 $A>0$，由 $A^{n+1}\ge a_1a_2\cdots a_nA$ 得 $A^n\ge a_1a_2\cdots a_n$，$A\ge(a_1a_2\cdots a_n)^{\frac1n}$。这表明不等式对 $n$ 成立。跟 $n+1$ 时一样，等号当且仅当 $a_1=a_2=\cdots=a_n$ 时成立。
+
+\BookLead{注} 学过条件极值的读者，还可用 Lagrange 乘数法证明这里的“平均值不等式”（见\BookLink{exercise:ex:6.3.11:1}{例 6.3.11 的练习 1}）。
+
+\BookExample*{1.1.8} （对数不等式）
+\begin{equation*}
+\frac{x}{1+x}\le\ln(1+x)\le x\quad\text{（当 $x>-1$ 时）},
+\BookTag{1.1.8}{1}
+\end{equation*}
+等号当且仅当 $x=0$ 时成立。
+
+\BookLead{证} （证明用到导数知识，尚未学过导数的读者可暂缓阅读。）
+
+当 $x\ne0$ 时，\BookLink{eq:1.1.8:1}{式（1）}右端的不等式等价于要证明：$f(x)\overset{\text{记}}{=}x-\ln(1+x)>0$。根据 Lagrange 公式：
+\[
+f(x)=f(0)+f'(\xi)\cdot x=\frac{\xi x}{1+\xi}>0,
+\]
+其中 $\xi$：$0<\xi<x$（当 $x>0$ 时），$x<\xi<0$（当 $-1<x<0$ 时）。\BookLink{eq:1.1.8:1}{式（1）}右端获证。
+
+类似可证 $g(x)=\ln(1+x)-\dfrac{x}{1+x}>0$（$x\ne0$）。$x=0$ 的情况明显。
+
+\BookLead{\BookPrintMark{☆} 注} 在\BookLink{eq:1.1.8:1}{（1）式}中令 $x=\dfrac1n$，可得重要不等式
+\begin{equation*}
+\frac{1}{1+n}<\ln\left(1+\frac1n\right)<\frac1n\quad(n=1,2,\ldots).
+\BookTag{1.1.8}{2}
+\end{equation*}
+利用此不等式易证经典极限 $\displaystyle\lim_{n\to\infty}\left(1+\frac12+\cdots+\frac1n-\ln n\right)$ 存在（见\BookLink{ex:1.2.11}{例 1.2.11}）。
+
+\BookLead{练习} 试证 $\dfrac2\pi x\le\sin x\le x$（当 $0<x<\dfrac\pi2$ 时）。
+
+\BookLead{提示} 考虑 $f(x)=\dfrac{\sin x}{x}$，$f'<0$，$f\searrow$，$f\left(\dfrac\pi2\right)<f(x)<f(+0)$ \quad$\left(0<x<\dfrac\pi2\right)$。
+
+更多不等式请看\BookLink{sec:3.4}{§3.4} 和\BookLink{sec:4.4}{§4.4}。
+
+\BookHeading{三、Wallis 公式}
+\BookNewExample{1.1.9} （Wallis 公式）整数 $n$（$n\ge 1$）的双阶乘 $n!!$ 定义为
+\[
+n!!=\begin{cases}
+2\cdot4\cdots(n-2)\cdot n,&\text{当 $n$ 为偶数时，}\\
+1\cdot3\cdot5\cdots(n-2)\cdot n,&\text{当 $n$ 为奇数时。}
+\end{cases}
+\]
+\begin{equation*}
+I_n=\int_0^{\frac\pi2}\sin^n x\,dx=\int_0^{\frac\pi2}\cos^n x\,dx
+=\begin{cases}
+\dfrac{(n-1)!!}{n!!}\cdot\dfrac\pi2,&\text{当 $n$ 为偶数时，}\\[6pt]
+\dfrac{(n-1)!!}{n!!},&\text{当 $n$ 为奇数时。}
+\end{cases}
+\BookTag{1.1.9}{a}
+\end{equation*}

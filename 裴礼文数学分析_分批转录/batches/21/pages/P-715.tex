@@ -1,0 +1,73 @@
+\SourcePage{715}{697}
+\BookLead{解} 
+\[
+\int_0^{+\infty} \frac{x^{m-1}}{1+x^n} dx = \frac{\pi}{n \sin \frac{m\pi}{n}}.
+\]
+
+\BookExample{7.1.59} 计算积分 
+\[
+I = \int_0^{+\infty} \frac{x^{p-1} \ln x}{1+x} dx
+\]
+ ( $0 < p < 1$ ).
+
+\BookLead{解} 
+\[
+I = \int_0^{+\infty} \frac{\partial}{\partial p} \left( \frac{x^{p-1}}{1+x} \right) dx = \frac{\partial}{\partial p} \int_0^{+\infty} \frac{x^{p-1}}{1+x} dx = \frac{\partial}{\partial p} B(p, 1-p)
+\]
+  
+ $= \frac{\partial}{\partial p} \frac{\pi}{\sin p\pi} = - \frac{\pi^2 \cos p\pi}{\sin^2 p\pi}$ .
+
+读者不难验证求导与积分交换次序是合理的.
+
+\BookExample{7.1.60} 计算积分 
+\[
+I = \int_0^{+\infty} \frac{x^{p-1} - x^{q-1}}{(1+x) \ln x} dx
+\]
+ ( $0 < p, q < 1$ ).
+
+\BookLead{解} 
+\[
+\frac{\partial}{\partial p} I = \int_0^{+\infty} \frac{\partial}{\partial p} \left[ \frac{x^{p-1} - x^{q-1}}{(1+x) \ln x} \right] dx = \int_0^{+\infty} \frac{x^{p-1}}{1+x} dx = B(p, 1-p) = \frac{\pi}{\sin p\pi},
+\]
+
+由此 
+\[
+I(p) = \ln \left| \tan \frac{p\pi}{2} \right| + C(q).
+\]
+
+因为当  $p = q$  时  $I = 0$ , 所以  $C(q) = - \ln \left| \tan \frac{q\pi}{2} \right|$ . 因此
+
+\[
+I = \ln \left| \frac{\tan(p\pi/2)}{\tan(q\pi/2)} \right|.
+\]
+
+(此处略去了积分号下求导条件的检验. 读者还可用积分号下求积分的方法来计算本例.)
+
+\BookExample{7.1.61} 计算积分:1) 
+\[
+I \equiv \int_0^1 \ln \Gamma(x) dx
+\]
+; 2)  $\int_0^1 (\ln \Gamma(x)) \sin \pi x dx$ .
+
+\BookLead{解} 1) 令  $x = 1-t$ , 作变换, 仍把积分变量写作  $x$ , 则得  $I = \int_0^1 \ln \Gamma(1-x) dx$ . 两端同时加  $I = \int_0^1 \ln \Gamma(x) dx$ , 得
+
+\[
+2I = \int_0^1 \ln [\Gamma(x) \Gamma(1-x)] dx = \int_0^1 \ln \frac{\pi}{\sin \pi x} dx \quad\text{（\BookLink{gamma:7.1:reflection}{余元公式}）}
+\]
+
+\[
+= \ln \pi - \int_0^1 \ln \sin \pi x dx = \ln \pi - \frac{1}{\pi} \int_0^\pi \ln \sin t dt = \ln 2\pi \quad\text{（见\BookLink{ex:4.5.7}{例 4.5.7}）。}
+\]
+
+所以  $I = \ln \sqrt{2\pi}$ .
+
+2) 
+\[
+\int_0^1 (\ln \Gamma(x)) \sin \pi x dx = \frac{1}{\pi} \left( 1 + \ln \frac{\pi}{2} \right).
+\]
+
+\BookUnit{7.1}
+
+\BookHeading{含参变量的正常积分}
+
+\BookExercise{7.1.1} 设  $I(\alpha) = \int_0^\alpha \frac{\varphi(x) dx}{\sqrt{\alpha-x}}$ , 其中函数  $\varphi(x)$  及其导数  $\varphi'(x)$  在  $0\le x\le a$ 上连续。证明：当 $0<$%

@@ -1,0 +1,53 @@
+\SourcePage{702}{684}
+\[
+f(x, \alpha) = \begin{cases} e^{-\alpha x} \frac{\sin \beta x}{x}, & x \neq 0, \\ \beta, & x = 0, \end{cases}
+\]
+
+则  $g(\alpha) = \int_0^{+\infty} f(x, \alpha) dx$ , 且  $f(x, \alpha)$  在  $x \geq 0, \alpha \geq 0$  上连续. 如此我们证明了  $g(\alpha)$  在  $\alpha \geq 0$  上连续. 在 \BookLink{eq:ex:7.1.38:4}{(4)} 中令  $\alpha \rightarrow 0^+$ , 可得  $\int_0^{+\infty} \frac{\sin \beta x}{x} dx = g(0) = g(0^+) = \frac{\pi}{2}$  ( $\beta > 0$ ). 因  $\sin x$  为奇函数, 所以  $\int_0^{+\infty} \frac{\sin \beta x}{x} dx = \frac{\pi}{2} \operatorname{sgn} \beta$  ( $-\infty < \beta < +\infty$ ).
+
+其次, 也可把 \BookLink{eq:ex:7.1.38:1}{(1)} 中的积分看成  $\beta$  的函数, 在积分号下对  $\beta$  求导进行计算(留作练习).
+
+\BookHeading{d. 利用反常积分定义及变量替换}
+
+\BookExample*{7.1.39} 设  $f(x)$  在  $[0, +\infty)$  上连续,  $\int_A^{+\infty} \frac{f(z)}{z} dz$  ( $A > 0$ ) 存在, 试求积分（G. Froullani）
+\[
+\int_0^{+\infty}\frac{f(ax)-f(bx)}{x}\,dx\quad(a,b>0).
+\]
+ (大连理工大学)
+
+\BookLead{分析} 积分  $\int_0^{+\infty} \frac{f(ax) - f(bx)}{x} dx$  有两个奇点:  $x = +\infty$  及  $x = 0$ . 因  $\int_A^{+\infty} \frac{f(z)}{z} dz$  存在, 我们只需考虑奇点  $x = 0$ . 换句话说, 我们的任务在于求极限
+
+\[
+\lim_{A \rightarrow 0^+} \int_A^{+\infty} \frac{f(ax) - f(bx)}{x} dx.
+\]
+
+为此, 我们将积分拆开, 分别作变换, 将积分变形:
+
+\[
+\begin{aligned} \int_A^{+\infty} \frac{f(ax) - f(bx)}{x} dx &= \int_A^{+\infty} \frac{f(ax)}{x} dx - \int_A^{+\infty} \frac{f(bx)}{x} dx \\
+&= \int_{aA}^{+\infty} \frac{f(z)}{z} dz - \int_{bA}^{+\infty} \frac{f(z)}{z} dz \\
+&= \int_{aA}^{bA} \frac{f(z)}{z} dz = \int_a^b \frac{f(Ax)}{x} dx.
+\end{aligned} \BookTag{ex:7.1.39}{1}
+\]
+
+ $\frac{f(Ax)}{x}$  作为二元函数, 在  $A \geq 0, x \in [a, b]$  (或  $[b, a]$ ) 上连续. 由\BookLink{point:7.1:proper-limit}{连续守恒定理},
+
+\[
+\lim_{A \rightarrow 0} \int_a^b \frac{f(Ax)}{x} dx = f(0) \int_a^b \frac{dx}{x} = f(0) \ln \frac{b}{a}.
+\]
+
+故 原积分  $= \lim_{A \rightarrow 0} \int_A^{+\infty} \frac{f(ax) - f(bx)}{x} dx = f(0) \ln \frac{b}{a}$  ( $a, b > 0$ ).
+
+\BookLead{注} 式 \BookLink{eq:ex:7.1.39:1}{(1)} 中的积分亦可利用积分中值定理:
+
+\[
+\int_{aA}^{bA} \frac{f(z)}{z} dz = f(\xi) \int_{aA}^{bA} \frac{1}{z} dz = f(\xi) \ln \frac{b}{a} \rightarrow f(0) \ln \frac{b}{a} \quad (A \rightarrow 0^+),
+\]
+
+其中  $\xi$  在  $aA$  与  $bA$  之间.
+
+\BookExample{7.1.40} 设  $f(x)$  在  $[0, +\infty)$  上连续, 且  $\lim_{x \rightarrow +\infty} f(x) = k$ , 试证:
+
+\[
+\int_0^{+\infty} \frac{f(ax) - f(bx)}{x} dx = (f(0) - k) \ln \frac{b}{a} \quad (a > 0, b > 0).
+\]

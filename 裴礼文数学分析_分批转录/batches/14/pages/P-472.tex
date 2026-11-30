@@ -1,0 +1,40 @@
+\SourceBoundary{472}{454}
+有 $|f_n(x_\lambda)-f(x_\lambda)|<\frac{\varepsilon}{3}$。由于 $\{f_n\}$ 等度连续，从而 $f$ 连续（见\BookLink{ex:5.2.31}{例 5.2.31}）。故对此 $\varepsilon>0$，$\exists\,\delta_\lambda>0$，当 $|x-x_\lambda|<\delta_\lambda$ 时，有
+\[
+|f_n(x)-f_n(x_\lambda)|<\frac{\varepsilon}{3},\qquad
+|f(x)-f(x_\lambda)|<\frac{\varepsilon}{3}.
+\]
+于是
+\[
+\begin{aligned}
+|f_n(x)-f(x)|&\leq |f_n(x)-f_n(x_\lambda)|
++|f_n(x_\lambda)-f(x_\lambda)|+|f(x_\lambda)-f(x)|\\
+&<\frac{\varepsilon}{3}+\frac{\varepsilon}{3}+\frac{\varepsilon}{3}=\varepsilon.
+\end{aligned}
+\]
+这时 $\{(x_\lambda-\delta_\lambda,x_\lambda+\delta_\lambda)\mid x_\lambda\in[a,b]\}$ 组成 $[a,b]$ 的一个开覆盖。根据有限覆盖定理，其中存在有限子覆盖，记之为 $\{(x_i-\delta_i,x_i+\delta_i)\mid i=1,2,\dots,r\}$。取 $N=\max\{N_1,N_2,\dots,N_r\}$，则 $n>N$ 时，$\forall\,x\in[a,b]$，$\exists\,i\in\{1,2,\dots,r\}$ 使得 $x\in(x_i-\delta_i,x_i+\delta_i)$，从而有 $|f_n(x)-f(x)|<\varepsilon$。这就证明了：在 $[a,b]$ 上，$f_n(x)\rightrightarrows f(x)$（$n\to\infty$）。
+
+\BookLead{证 II} 由 $\{f_n(x)\}$ 在 $[a,b]$ 上等度连续，知 $f(x)$ 在 $[a,b]$ 上一致连续。因而 $\forall\,\varepsilon>0$，$\exists\,\delta>0$，当 $x',x''\in[a,b]$，$|x'-x''|<\delta$ 时，有
+\[
+|f_n(x')-f_n(x'')|<\frac{\varepsilon}3,\qquad
+|f(x')-f(x'')|<\frac{\varepsilon}3.
+\]
+今将 $[a,b]$ 作 $k$ 等分，使每个小区间的长度小于 $\delta$（这是可以办到的，只要令 $\frac{b-a}k<\delta$，即 $k>\frac{b-a}\delta$ 便可）。记 $k$ 等分的各分点为 $a=a_0<a_1<\dots<a_k=b$，因为 $f_n(a_i)\to f(a_i)$（$n\to\infty$），所以对上述 $\varepsilon>0$，$\exists\,N_i>0$ 使得 $n>N_i$ 时，有 $|f_n(a_i)-f(a_i)|<\frac{\varepsilon}3$（$i=1,2,\dots,k$）。令 $N=\max\{N_1,N_2,\dots,N_k\}$，则当 $n>N$ 时，$\forall\,x\in[a,b]$，$\exists\,a_i$（$i\in\{1,2,\dots,k\}$）使得 $|a_i-x|<\delta$，
+\[
+\begin{aligned}
+|f_n(x)-f(x)|&\leq|f_n(x)-f_n(a_i)|+|f_n(a_i)-f(a_i)|+|f(a_i)-f(x)|\\
+&<\frac{\varepsilon}3+\frac{\varepsilon}3+\frac{\varepsilon}3=\varepsilon.
+\end{aligned}
+\]
+这就证明了：在 $[a,b]$ 上，$f_n(x)\rightrightarrows f(x)$（$n\to\infty$）。
+
+\BookLead{注} 条件“$f_n(x)$ 收敛（$n\to\infty$）”只需在 $[a,b]$ 上某个稠密子集 $\{a_i\}$ 上成立即可。此时先在每个 $x\in[a,b]$ 附近取稠密子集中的一点，利用等度连续和该点的 Cauchy 性，即得 $\{f_n(x)\}$ 收敛。再用本例可知，$f_n$ 一致收敛于该稠密子集上极限函数的唯一连续延拓。
+
+\BookLead{\textsuperscript{new}\,练习}\phantomsection\label{exercise:ex:5.2.33:1} 设 $\{f_n(x)\}$ 是 $[a,b]$ 上定义的函数序列，满足：
+
+1）$\forall\,x_0\in[a,b]$，$\{f_n(x_0)\}$ 有界；\quad
+2）$\{f_n(x)\}$ 在 $[a,b]$ 上等度连续。
+
+试证：存在子列 $\{f_{n_k}(x)\}$ 在 $[a,b]$ 上一致收敛。（南开大学）
+
+\BookLead{提示} 设 $\{a_n\}$ 是 $[a,b]$ 上全体有理数组成的数列。根据条件 1），对于 $a_1$，数列 $\{f_n(a_1)\}$ 有界。可应用致密性原理，采用\BookLink{ex:5.2.30}{例 5.2.30}中的方法，从子列里找子列，最后取对角线元素，可作出 $\{f_n(x)\}$ 的子列 $\{f_{n_k}(x)\}$，使之在 $\{a_n\}$ 的每点都收敛。

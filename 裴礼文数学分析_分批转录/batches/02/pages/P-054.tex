@@ -1,0 +1,58 @@
+\SourcePage{054}{36}
+2）
+\[
+\text{原式}=\lim_{x\to0^+}\frac{\frac12x^2+o(x^2)}{-\left(\frac18+\frac1{24}\right)x^2+o(x^2)}
+=-3.
+\]
+
+3）注意到 $(1+x)^{\frac1x}=e^{\frac{\ln(1+x)}x}
+=e^{\frac{x-x^2/2+o(x^2)}x}=e^{1-\frac x2+o(x)}$，故
+\[
+\text{原式}=\lim_{x\to0}\frac{e-(1+x)^{\frac1x}}x
+=e\lim_{x\to0}\frac{1-e^{-\frac x2+o(x)}}x=\frac e2.
+\]
+
+4）
+\[
+\text{原式}=\lim_{n\to\infty}\left[\frac{f(a)+f'(a)\cdot\frac1n+o\left(\frac1n\right)}{f(a)}\right]^n
+=e^{\frac{f'(a)}{f(a)}}.
+\]
+
+*\,5）用 Taylor 公式，$\exists\theta_n:\ 0<\theta_n<1$，使得
+\[
+e=e^x\big|_{x=1}=\sum_{k=0}^n\frac1{k!}+\frac1{(n+1)!}+\frac{e^{\theta_n}}{(n+2)!}.
+\]
+\[
+\begin{aligned}
+\text{原式}
+&=\lim_{n\to\infty}n\sin\left\{2\pi n!\left[\sum_{k=0}^n\frac1{k!}+\frac1{(n+1)!}
+      +\frac{e^{\theta_n}}{(n+2)!}\right]\right\}\\
+&=\lim_{n\to\infty}n\sin\left[\frac{2\pi}{n+1}+\frac{2\pi e^{\theta_n}}{(n+1)(n+2)}\right]
+ \quad\left(\text{注意：}n!\sum_{k=0}^n\frac1{k!}\text{ 是正整数}\right).
+\end{aligned}
+\]
+其中 $\alpha_n\overset{\text{记}}{=}\dfrac{2\pi}{n+1}+\dfrac{2\pi e^{\theta_n}}{(n+1)(n+2)}\longrightarrow0$
+（当 $n\to\infty$ 时）（因 $1<e^{\theta_n}<e$）。于是
+\[
+\begin{aligned}
+\text{原式}
+&=\lim_{n\to\infty}\left(n\cdot\frac{\sin\alpha_n}{\alpha_n}\cdot\alpha_n\right)
+ =\lim_{n\to\infty}n\cdot\alpha_n\\
+&=\lim_{n\to\infty}\left[\frac{2\pi n}{n+1}+\frac n{(n+1)(n+2)}\cdot2\pi e^{\theta_n}\right]=2\pi.
+\end{aligned}
+\]
+
+\BookHeading{\BookPrintMark{☆}\,c. 利用积分定义求极限}
+
+\BookExample{1.3.14} 求下列极限：
+
+1）$\displaystyle\lim_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{n+n}\right)$；（中国科学院，中国科学技术大学等）
+
+2）$\displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{(n+1)\cdots(n+n)}}n$；（华中师范大学）
+
+3）$\displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{n(n+1)\cdots(2n-1)}}n$；（北京大学）
+
+4）$\displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{n!}}n$；（中国地质大学）
+
+5）$\displaystyle\lim_{n\to\infty}\left(\frac{\sin\frac\pi n}{n+\frac1n}
++\frac{\sin\frac{2\pi}{n}}{n+\frac2n}+\cdots+\frac{\sin\pi}{n+1}\right)$。（北京大学）

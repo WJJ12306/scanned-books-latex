@@ -1,0 +1,62 @@
+\SourcePage{584}{566}
+\textbf{提示} 可对线段  $P_0P_1$  进行二等分法,在  $P_0P_1$  上找出  $S$  的界点。
+
+\textbf{再提示}  $P_0$  为内点,  $P_1$  为外点,  $P_0P_1$  二等分, 若中点为  $S$  的界点, 则问题已解决; 否则两半之中, 至少有一半其两端点为一内(点)、一外(点)。将此半段再二等分。照此办理, 每次二等分后, 中点若为界点则问题已解决, 否则继续再分。把  $P_0P_1$  所在的直线看成是数轴, 这就构成了数轴上的区间套  $\{[A_n, B_n]\}$ ,  $A_n, B_n$  分别为  $S$  的内点和外点,  $\{[A_n, B_n]\}$  有唯一的公共点  $\xi \in [A_n, B_n]$  ( $n = 1, 2, \dots$ ), 这里  $A_1 = P_0, B_1 = P_1$ ;  $|\xi - A_n|, |\xi - B_n| \leq |B_n - A_n| = \frac{1}{2^{n-1}} |P_1 - P_0| \rightarrow 0$  (当  $n \rightarrow \infty$  时)。 $\forall \varepsilon > 0, \exists N > 0$ , 当  $n > N$  时  $A_n, B_n \in U(\xi, \varepsilon)$ 。即  $\xi$  的任一  $\varepsilon$  邻域里既有  $S$  的内点又有  $S$  的外点, 故  $\xi$  是  $S$  的边界点。
+
+\BookHeading{\BookPrintMark{☆} 多元极限}
+
+\BookExercise[\BookPrintMark{☆} ]{6.1.8} 求极限
+
+1) 
+\[
+\lim_{\substack{x \rightarrow +\infty \\ y \rightarrow +\infty}} (x^2 + y^2) e^{-(x+y)}
+\]
+ (北京航空航天大学);
+
+2) 
+\[
+\lim_{\substack{x \rightarrow 0 \\ y \rightarrow 0}} \frac{xy}{\sqrt{x+y+1} - 1}
+\]
+ (若极限不存在, 说明理由); (西北轻工业学院)
+
+3) 
+\[
+\lim_{(x,y) \rightarrow (0,0)} \frac{\arctan(x^3 + y^3)}{x^2 + y^2}.
+\]
+
+
+\textbf{提示} 1) 原式 = 
+\[
+\lim_{\substack{x \rightarrow +\infty \\ y \rightarrow +\infty}} \left( \frac{x^2}{e^x} \cdot \frac{1}{e^y} + \frac{y^2}{e^y}\cdot\frac1{e^x} \right) = 0.
+\]
+
+
+2) 若原式极限存在, 则  $\frac{xy}{x+y} = \frac{xy}{\sqrt{x+y+1} - 1} \cdot \frac{1}{\sqrt{x+y+1} + 1}$  的极限也应存在, 但用特殊路径法(\BookLink{ex:6.1.11}{例 6.1.11}中 2）)已知该极限不存在, 矛盾。
+
+3) 原式 = 
+\[
+\lim_{(x,y)\to(0,0)}
+\left[\frac{\arctan(x^3+y^3)}{x^3+y^3}\cdot\frac{x^3+y^3}{x^2+y^2}\right]=1\cdot0=0,
+\]
+其中第一因子在 $x^3+y^3=0$ 时按连续延拓取 $1$。
+\BookExercise[\BookPrintMark{☆} ]{6.1.9} 设  $f(x, y) = \begin{cases} x \sin \frac{1}{y} + y \sin \frac{1}{x}, & xy \neq 0, \\ 0, & xy = 0, \end{cases}$  试讨论下面三种极限:
+
+1) 
+\[
+\lim_{(x,y) \rightarrow (0,0)} f(x, y);
+\]
+2)  $\lim_{x \rightarrow 0} \lim_{y \rightarrow 0} f(x, y)$ ; 3)  $\lim_{y \rightarrow 0} \lim_{x \rightarrow 0} f(x, y)$ 。(南京工业大学)
+
+\textbf{提示} 1)  $0 \leq |f(x, y)| \leq |x| + |y| \rightarrow 0$ 。
+
+2)、3) 内层极限不存在, 从而累次极限不存在。
+
+\BookExercise[\BookPrintMark{☆} ]{6.1.10} 设  $f(x, y)$  为二元函数, 在  $(x_0, y_0)$  附近有定义, 试讨论二重极限  $\lim_{\substack{x \rightarrow x_0 \\ y \rightarrow y_0}} f(x, y)$  与累次极限  $\lim_{x \rightarrow x_0} \lim_{y \rightarrow y_0} f(x, y)$  之间的关系。(浙江大学)
+
+\textbf{提示} (1) \BookLink{exercise:6.1.9}{上题}已证明二重极限存在, 两个累次极限可以不存在。
+
+(2) \BookLink{ex:6.1.11}{例 6.1.11}中 4） 表明: 两个累次极限存在可以不相等。
+
+(3) \BookLink{ex:6.1.11}{例 6.1.11}中 1） 至 4) 还表明: 二重极限不存在, 两个累次极限仍可能存在。这时两个累次极限可以相等(如 1)、2)、3)) 也可以不等(如 4))。
+
+(4) 若  $\lim_{\substack{x \rightarrow x_0 \\ y \rightarrow y_0}} f(x, y) \overset{\text{存在}}{=} A$ , 且  $\lim_{x \rightarrow x_0} \lim_{y \rightarrow y_0} f(x, y)$  的内层极限  $\lim_{y \rightarrow y_0} f(x, y)$  在  $x_0$  的某个  $\delta_1$  邻域里存在 ( $\delta_1 > 0$ ), 则  $\lim_{x \rightarrow x_0} \lim_{y \rightarrow y_0} f(x, y) \stackrel{\text{存在}}{=} A$ 。(另一累次极限亦然。)

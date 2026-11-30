@@ -1,0 +1,25 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=22mm,y=22mm]
+% Astroid with the rotation axis y=x and the perpendicular through P.
+\draw[axis] (-1.26,0)--(1.43,0) node[right] {$x$};
+\draw[axis] (0,-1.23)--(0,1.34) node[above] {$y$};
+\draw[curve] plot[domain=0:360,samples=145] ({cos(\x)^3},{sin(\x)^3});
+\draw[edge line] (-.73,-.73)--(.83,.83) node[right] {$y=x$};
+\draw[guide] (-.72,.72)--(.74,-.74);
+\fpoint{1,0}\fpoint{.35355,.35355}\fpoint{.35355,-.35355}
+\node[below] at (1,0) {$a$};\node[above right] at (1,0) {$Q$};
+\node[left] at (-1,0) {$-a$};\node[left] at (0,1) {$a$};
+\node[left] at (0,-1) {$-a$};\node[below left] at (0,0) {$O$};
+\node[right] at (.35355,.35355) {$R$};\node[below right] at (.35355,-.35355) {$P$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\SourcePage{746}{728}
+\BookExample{7.2.9} 积分变换与计算：
+
+\BookPrintMark{☆}1）试将积分 $\displaystyle I=\iint_{\substack{0\leq x\leq1\\0\leq y\leq1}}f(x,y)\,dx\,dy$ 化为极坐标形式；
+
+\BookPrintMark{☆}2）设 $a>0$，试将积分 $\displaystyle K=\int_{-\pi/4}^{\pi/2}d\theta\int_0^{2a\cos\theta}f(r\cos\theta,r\sin\theta)r\,dr$ 交换积分顺序，再将它化为直角坐标系，写出先对 $x$ 再对 $y$ 以及先对 $y$ 再对 $x$ 的两个累次积分；（上海交通大学）
+
+3）试计算积分 $\displaystyle L=\iint_D(x+y)\,dx\,dy$，$D$ 是由曲线 $x^2+y^2=x+y$ 所围成的区域。（华中科技大学）
+
+\BookLead{解} 1）如\BookLink{fig:7.2.21}{图 7.2.21}，积分区域可分成 $D_1,D_2$ 两部分：$D\equiv[0,1]\times[0,1]=D_1\cup D_2$，当 $0\leq\theta\leq\frac{\pi}{4}$ 时，每个 $\theta$ 所对应的射线从原点穿入 $D_1$，从 $x=1$ 穿出 $D_1$。$x=1$ 改用极坐标表示即：$r=\dfrac1{\cos\theta}$。因此
+\[
+D_1=\left\{(r,\theta)\mid 0\leq\theta\leq\frac\pi4,\,0\leq r\leq\frac1{\cos\theta}\right\}.
+\]
+同理
+\[
+D_2=\left\{(r,\theta)\mid \frac\pi4\leq\theta\leq\frac\pi2,\,0\leq r\leq\frac1{\sin\theta}\right\}.
+\]
+于是
+\[
+\begin{aligned}
+I&=\iint_{\substack{0\leq x\leq1\\0\leq y\leq1}} f(x,y)\,dx\,dy\\
+&=\int_0^{\pi/4}d\theta\int_0^{1/\cos\theta}f(r\cos\theta,r\sin\theta)r\,dr
++\int_{\pi/4}^{\pi/2}d\theta\int_0^{1/\sin\theta}f(r\cos\theta,r\sin\theta)r\,dr.
+\end{aligned}
+\]
+类似有
+\[
+\begin{aligned}
+I&=\int_0^1r\,dr\int_0^{\pi/2}f(r\cos\theta,r\sin\theta)\,d\theta\\
+&\quad+\int_1^{\sqrt2}r\,dr\int_{\arccos(1/r)}^{\arcsin(1/r)}f(r\cos\theta,r\sin\theta)\,d\theta.
+\end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.21}
+\includegraphics[width=.76\linewidth]{figures/redrawn/fig-7.2.21.pdf}\\
+{\small 图 7.2.21}
+\end{minipage}
+\end{center}
+

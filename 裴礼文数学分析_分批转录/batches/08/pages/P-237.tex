@@ -1,0 +1,46 @@
+\SourcePage{237}{219}
+对于递减或严格递减,也有类似结论. 利用这一原理可以证明一些不等式.
+
+\BookExample{3.4.6} 证明:当  $x > 0, t \leq x$  时,  $e^{-t} - \left(1 - \frac{t}{x}\right)^x \geq 0$ . (吉林大学)
+
+\BookLead{证} 当  $t = 0$  或  $t = x$  时, 不等式自明. 只需证明  $x > 0, t < x, t \neq 0$  的情况. 为此, 只需证明当  $x \nearrow +\infty$  时,  $f(x) \equiv \left(1 - \frac{t}{x}\right)^x \nearrow e^{-t}$  即可. 事实上:
+
+1° 当  $x > 0, t \neq 0, t < x$  时,
+
+\[
+\begin{aligned} [\ln f(x)]' &= \left[\ln\left(1-\frac{t}{x}\right)^x\right]'_x
+ = \left[x\ln\left(1-\frac{t}{x}\right)\right]'_x \\ &= \ln(x-t) - \ln x + \frac{t}{x-t} \text{ (应用 Lagrange 公式)} \\ &= \frac{-t}{\xi} + \frac{t}{x-t} \\[-2pt]
+&\qquad \text{（$0<t<x$ 时 $0<x-t<\xi<x$，$t<0$ 时 $0<x<\xi<x-t$）} \\ &\geq \frac{-t}{x-t} + \frac{t}{x-t} = 0. \end{aligned}
+\]
+
+2°  $\lim_{x \rightarrow +\infty} \left(1 - \frac{t}{x}\right)^x = \lim_{x \rightarrow +\infty} \left[ \left(1 - \frac{t}{x}\right)^{-\frac{x}{t}} \right]^{-t} = e^{-t}$ . 故  $x \nearrow +\infty$  时,  $\left(1 - \frac{t}{x}\right)^x \nearrow e^{-t}$ . 证毕.
+
+\BookExample*{3.4.7} 证明:集合  $A \equiv \left\{ \alpha \mid \forall x > 0, \left(1 + \frac{1}{x}\right)^{x+\alpha} > e \right\}$  有最小值,并求最小值. (北京师范大学)
+
+\BookLead{证} 1° 不等式  $\left(1 + \frac{1}{x}\right)^{x+\alpha} > e$  等价于  $(x+\alpha) \ln\left(1 + \frac{1}{x}\right) > 1$ ,亦即
+
+\[
+\alpha > \frac{1}{\ln\left(1 + \frac{1}{x}\right)} - x \text{ (} \forall x > 0 \text{).}
+\]
+
+所以 $\alpha\in A$ 等价于 $\alpha$ 严格大于
+$f(x)\equiv\frac{1}{\ln\left(1+\frac{1}{x}\right)}-x$ 在 $x>0$ 上的每一个值。若 $f$ 的上确界有限且未取到，则
+\[
+\min A=\sup_{x>0}f(x).
+\]
+
+2° 由\BookLink{ex:3.4.2}{例 3.4.2} 中 \BookLink{sol:3.4.2:1}{1)} 的严格不等式可知
+
+\[
+f'(x) = \frac{1}{\ln^2\left(1 + \frac{1}{x}\right)} \frac{1}{x(1+x)} - 1 > 0,
+\]
+
+所以 $f(x)$ 严格递增，若有有限的上确界则必不取到，且
+
+\[
+\sup_{x > 0} f(x) = \lim_{x \rightarrow +\infty} f(x).
+\]
+
+3° \[
+f(x) = \frac{1}{\ln\left(1 + \frac{1}{x}\right)} - x = x \left[ \frac{1}{x \ln\left(1 + \frac{1}{x}\right)} - 1 \right]
+\]

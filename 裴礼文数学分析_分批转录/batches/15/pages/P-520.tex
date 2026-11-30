@@ -1,0 +1,55 @@
+\SourcePage{520}{502}
+\BookLead{提示} \[
+\frac{\pi}{6} = \left.\arctan x\right|_{x=\frac{1}{\sqrt{3}}} = \left.\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{2n-1}}{2n-1}\right|_{x=\frac{1}{\sqrt{3}}}.
+\]
+
+利用 Leibniz 级数的余和估计： $|r_n| \leq |a_{n+1}| = \frac{1}{3^{n+1/2}} \cdot \frac{1}{2n+1}$ . 这里 $r_n$ 是 $\pi/6$ 的余和。要使 $\pi$ 的误差小于 $10^{-3}$，只需 $\frac{6}{3^{n+1/2}(2n+1)}<10^{-3}$，取 $n=6$ 即可。此时 $6\sum_{k=1}^6(-1)^{k-1}3^{-(k-1/2)}/(2k-1)\approx 3.141309$，取三位小数为 $3.141$，加上舍入误差 $0.000309$ 后总误差仍小于 $10^{-3}$。
+
+\BookHeading{五、综合性问题}
+\BookExample*{5.3.33} 设  $S(x) = \sum_{n=1}^{\infty} e^{-n} \sin n^2 x (-\infty < x < +\infty)$ . 试证：
+
+1）  $S(x)$  在全数轴  $\mathbf{R}$  上可任意次微分；
+2）  $S(x)$  的 Maclaurin 级数当  $x \neq 0$  时发散. (武汉大学)
+
+\BookLead{证} $\forall k \geq 0, \forall x \in \mathbf{R}$ , 有
+\[
+\left|e^{-n}n^{2k}\sin(n^2x+k\pi/2)\right|\le e^{-n}n^{2k},
+\]
+而 $\sum_{n=1}^\infty e^{-n}n^{2k}$ 收敛。 因此  $\sum_{n=1}^{\infty} e^{-n} n^{2k} \sin\left(n^2 x + k \frac{\pi}{2}\right)$  在  $\mathbf{R}$  上一致收敛, 由此不难用数学归纳法证明结论 1), 且
+
+\[
+S^{(k)}(x) = \sum_{n=1}^{\infty} e^{-n} n^{2k} \sin\left(n^2 x + k \frac{\pi}{2}\right) (x \in \mathbf{R}). \BookTag{5.3.33}{1}
+\]
+
+下面只就结论 2) 进行证明. 根据式\BookLink{eq:5.3.33:1}{（1）},
+
+\[
+S^{(0)}(0) = S(0) = 0, S^{(2k)}(0) = 0 (k = 1, 2, \dots),
+\]
+
+\[
+S^{(2k+1)}(0) = (-1)^k \sum_{n=1}^{\infty} e^{-n} n^{2(2k+1)} (k = 0, 1, 2, \dots).
+\]
+
+故  $S(x)$  的 Maclaurin 级数为
+
+\[
+\sum_{k=0}^{\infty} \frac{S^{(k)}(0)}{k!} x^k = \sum_{k=0}^{\infty} \frac{1}{(2k+1)!} \left[ (-1)^k \sum_{n=1}^{\infty} e^{-n} n^{2(2k+1)} \right] x^{2k+1}.
+\]
+
+要证明  $x \neq 0$  时发散, 若能证明通项  $\not\rightarrow 0$  即可.
+
+事实上,  $\forall x \neq 0$ , 其通项  $u_k(x)$ :
+
+\[
+\begin{aligned} |u_k(x)| &= \frac{1}{(2k+1)!} \sum_{n=1}^{\infty} e^{-n} n^{2(2k+1)} |x|^{2k+1} \\ &\geq \frac{1}{(2k+1)!} e^{-(2k+1)} (2k+1)^{2(2k+1)} |x|^{2k+1} \\ &\geq e^{-(2k+1)} (2k+1)^{2k+1} |x|^{2k+1}. \end{aligned}
+\]
+
+当  $k > \left| \frac{e}{2x} \right|$  时, 有  $|x| > \frac{e}{2k}$ , 因此  $|u_k(x)| \geq e^{-(2k+1)} (2k+1)^{2k+1} \left( \frac{e}{2k} \right)^{2k+1} \geq 1$ . 证毕.
+
+\BookExample*{5.3.34} 设幂级数  $f(x) = a_0 + a_1 x + \dots + a_n x^n + \dots$  在  $x = 1$  处收敛, 试求极限
+\[
+\lim_{\nu\to\infty}\frac{\nu^\nu}{2^\nu\nu!}
+\left[f^{(n)}(0)-f^{(n)}\!\left(\frac{2^\nu\nu!}{\nu^\nu}\right)\right],
+\]
+其中  $\nu$  为自然数. (吉林大学)

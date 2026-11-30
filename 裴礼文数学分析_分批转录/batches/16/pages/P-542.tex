@@ -1,0 +1,71 @@
+\SourcePage{542}{524}
+\[
+= \frac{1}{\pi} \sum_{k=1}^{\infty} a_k \left[ \frac{(-1)^{n+k+1} + 1}{n+k} + \frac{(-1)^{n-k+1} + 1}{n-k} \right],
+\]
+
+其中右端方括号里的两个分式的分子：
+
+\[
+(-1)^{n+k+1} + 1 = (-1)^{n-k+1} + 1 = 0 \text{ (当 } n, k \text{ 奇偶性相同时),}
+\]
+
+\[
+(-1)^{n+k+1} + 1 = (-1)^{n-k+1} + 1 = 2 \text{ (当 } n, k \text{ 奇偶性相反时).}
+\]
+
+故 
+\[
+\begin{aligned}
+ B_n &= \frac{2}{\pi} \sum_{i=0}^{\infty} a_{2i+1} \left( \frac{1}{n+2i+1} + \frac{1}{n-2i-1} \right) && (n\text{ 为偶数})\\
+ &= \frac{4}{\pi} \sum_{i=0}^{\infty} \frac{n}{n^2 - (2i+1)^2} a_{2i+1};\\
+ B_n &= \frac{2}{\pi} \sum_{i=1}^{\infty} a_{2i} \left( \frac{1}{n+2i} + \frac{1}{n-2i} \right) && (n\text{ 为奇数})\\
+ &= \frac{4}{\pi} \sum_{i=1}^{\infty} \frac{n}{n^2 - 4i^2} a_{2i}.
+ \end{aligned}
+\]
+
+为了计算简便,有时可以更换区间求展开式。
+
+\BookExample*{5.4.8} 试将 
+\[
+f(x) = \begin{cases} 1-x, & 0 \leq x \leq 2, \\ x-3, & 2 < x \leq 4 \end{cases}
+\]
+
+在  $[0, 4]$  上展开为余弦级数,并证明:  $\sum_{n=0}^{\infty} \frac{1}{(2n+1)^2} = \frac{\pi^2}{8}$ 。
+
+\BookLead{解} 将  $f(x)$  作偶延拓到  $[-4, 0)$  上,由\BookLink{fig:5.4.2}{图 5.4.2}易知,求延拓后函数的 Fourier 级数,最小周期实为 4. 因此我们只要在  $[-2, 2]$  上求展开式即可. 这时
+
+\[
+b_n = 0 \ (n = 1, 2, \dots),
+\]
+
+\[
+a_0 = \frac{2}{2} \int_0^2 (1-x) \, dx = 0,
+\]
+
+\[
+a_n = \frac{2}{2} \int_0^2 (1-x) \cos \frac{n\pi x}{2} \, dx = -\frac{4}{n^2 \pi^2} [(-1)^n - 1]
+\]
+
+\[
+= \begin{cases} 0, & n \text{ 为偶数,} \\ \frac{8}{n^2 \pi^2}, & n \text{ 为奇数.} \end{cases}
+\]
+
+\begin{center}
+\phantomsection\label{fig:5.4.2}
+\includegraphics[width=0.31\linewidth]{figures/redrawn/fig-5.4.2.pdf}\\
+\textbf{图 5.4.2}
+\end{center}
+
+故  $f(x) = \frac{8}{\pi^2} \sum_{n=0}^{\infty} \frac{1}{(2n+1)^2} \cos \frac{(2n+1)\pi x}{2}, x \in [0, 4]$ 。
+
+在此式里令  $x=0$ , 即得  $\sum_{n=0}^{\infty} \frac{1}{(2n+1)^2} = \frac{\pi^2}{8}$ 。
+
+\BookExample*{5.4.9} 求  $f(x) = \begin{cases} x, & 0 \leq x < 1, \\ 2-x, & 1 \leq x \leq 2 \end{cases}$  在  $[0, 2]$  上的 Fourier 展开式。
+
+\BookLead{提示} 求  $|x|$  在  $(-1, 1)$  内的 Fourier 级数。
+
+\BookExample*{5.4.10} 求  $f(x) = \begin{cases} 0, & -\pi \leq x \leq 0, \\ \sin x, & 0 < x \leq \pi \end{cases}$  在  $[-\pi, \pi]$  上的 Fourier 展开式。
+
+\textbf{解} 将  $f(x)$  改写成  $f(x) = \frac{\sin x + |\sin x|}{2}$ 。
+
+ $\frac{1}{2} |\sin x|$  为偶函数,且在  $[0, \pi]$  上满足 $|\sin(\pi-x)|=|\sin x|$ , 因此

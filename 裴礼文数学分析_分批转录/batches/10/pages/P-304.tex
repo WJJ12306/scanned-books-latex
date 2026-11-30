@@ -1,0 +1,68 @@
+\SourceBoundary{304}{286}
+$\int_2^4 f(x)\,\mathrm{d}x$。（华中师范大学）
+
+\BookLead{提示} $\int_2^4 f(x)\,\mathrm{d}x=\int_2^3 f(x)\,\mathrm{d}x+\int_3^4 f(x)\,\mathrm{d}x=I+J$。记 $M=\max_{2\leq x\leq4}|f'(x)|$。由 Lagrange 定理，$f(x)-f(2)\leq M(x-2)$，且 $f(x)-f(4)\leq M(4-x)$，故
+\[
+I=\int_2^3[f(x)-f(2)]\,\mathrm{d}x\leq\frac12M,\qquad
+J=\int_3^4[f(x)-f(4)]\,\mathrm{d}x\leq\frac12M.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:scale:2}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{练习 2}\quad
+已知 $f(x)$ 在 $[0,1]$ 上有直到二阶的连续导数，试证：
+\begin{equation*}
+\max_{x\in[0,1]}|f'(x)|\leq|f(1)-f(0)|+\int_0^1|f''(x)|\,\mathrm{d}x.
+\BookTag{exercise:4.3:scale:2}{1}
+\end{equation*}
+（华中科技大学）
+
+\BookLead{证} $1^\circ$ 因 $f'(x)$ 连续，存在 $\eta\in[0,1]$，使得
+\begin{equation*}
+|f'(\eta)|=\max_{x\in[0,1]}|f'(x)|.
+\BookTag{exercise:4.3:scale:2}{2}
+\end{equation*}
+$2^\circ$ 应用 Lagrange 定理，存在 $\xi\in(0,1)$，使得
+\begin{equation*}
+f(1)-f(0)=f'(\xi)(1-0)=f'(\xi).
+\BookTag{exercise:4.3:scale:2}{3}
+\end{equation*}
+$3^\circ$ 对任意 $0\leq\alpha\leq\beta\leq1$，恒有
+\[
+\begin{aligned}
+\int_0^1 |f''(x)|\,\mathrm{d}x
+&\geq\int_\alpha^\beta|f''(x)|\,\mathrm{d}x
+\geq\left|\int_\alpha^\beta f''(x)\,\mathrm{d}x\right|\\
+&=|f'(\beta)-f'(\alpha)|\geq\bigl||f'(\beta)|-|f'(\alpha)|\bigr|.
+\end{aligned}
+\]
+取 $\alpha=\min\{\eta,\xi\}$、$\beta=\max\{\eta,\xi\}$，由\BookLink{eq:exercise:4.3:scale:2:2}{式（2）} 和\BookLink{eq:exercise:4.3:scale:2:3}{（3）} 得右端等于 $\max_{x\in[0,1]}|f'(x)|-|f(1)-f(0)|$。移项即得\BookLink{eq:exercise:4.3:scale:2:1}{式（1）}。证毕。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:scale:3}\textsuperscript{new}\,*\,\textbf{练习 3}\quad
+已知 $f(x)$ 在 $[0,1]$ 上有二阶连续导数，且 $f(1)=f(0)=0$。试证：
+\begin{equation*}
+\int_0^1|f'(x)|\,\mathrm{d}x\leq\int_0^1|f''(x)|\,\mathrm{d}x+2\int_0^1|f(x)|\,\mathrm{d}x.
+\BookTag{exercise:4.3:scale:3}{1}
+\end{equation*}
+
+\BookLead{证} $1^\circ$ 由积分中值定理和 $f'$ 的连续性，
+\begin{equation*}
+\int_0^1|f'(x)|\,\mathrm{d}x=|f'(\xi)|
+\leq\max_{x\in[0,1]}|f'(x)|=|f'(x_0)|,\qquad \xi,x_0\in[0,1].
+\BookTag{exercise:4.3:scale:3}{2}
+\end{equation*}
+$2^\circ$ 由积分中值定理，存在 $\eta\in[0,1]$，使得 $2\int_0^1|f(x)|\,\mathrm{d}x=2|f(\eta)|$。若 $\eta\in[0,1/2]$，取 $\zeta=1$；若 $\eta\in(1/2,1]$，取 $\zeta=0$。再由 Lagrange 定理，存在 $\eta$ 与 $\zeta$ 之间的 $\alpha$，使得
+\begin{equation*}
+2\int_0^1|f(x)|\,\mathrm{d}x=2|f(\eta)-f(\zeta)|
+=2|f'(\alpha)(\eta-\zeta)|\geq|f'(\alpha)|.
+\BookTag{exercise:4.3:scale:3}{3}
+\end{equation*}
+$3^\circ$ 因 $x_0,\alpha\in[0,1]$，故
+\begin{equation*}
+\int_0^1|f''(x)|\,\mathrm{d}x\geq\left|\int_\alpha^{x_0} f''(x)\,\mathrm{d}x\right|
+=|f'(x_0)-f'(\alpha)|.
+\BookTag{exercise:4.3:scale:3}{4}
+\end{equation*}
+于是由\BookLink{eq:exercise:4.3:scale:3:2}{式（2）} 得
+\begin{gather*}
+\int_0^1|f'(x)|\,\mathrm{d}x\leq|f'(x_0)|\leq|f'(x_0)-f'(\alpha)|+|f'(\alpha)|.
+\end{gather*}
+再由\BookLink{eq:exercise:4.3:scale:3:4}{式（4）} 和\BookLink{eq:exercise:4.3:scale:3:3}{（3）} 即得\BookLink{eq:exercise:4.3:scale:3:1}{式（1）}。

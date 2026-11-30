@@ -1,0 +1,71 @@
+\SourcePage{024}{6}
+在下式中 $m,n$ 为非负整数，约定 $0!!=(-1)!!=1$。
+\begin{equation*}
+I_{m,n}=\int_0^{\frac{\pi}{2}}\sin^m x\cos^n x\,\mathrm{d}x
+=\begin{cases}
+\dfrac{(m-1)!!(n-1)!!}{(m+n)!!}\cdot\dfrac{\pi}{2}, & \text{当 }m,n\text{ 都为偶数时，}\\[4pt]
+\dfrac{(m-1)!!(n-1)!!}{(m+n)!!}, & \text{否则。}
+\end{cases}
+\BookTag{1.1.9}{b}
+\end{equation*}
+
+（之所以列出此公式，因为以后用得实在太多。记住\BookLink{eq:1.1.9:b}{公式（b）}，\BookLink{eq:1.1.9:a}{公式（a）}就好记了。）
+\[
+\begin{aligned}
+\text{\textbf{证}}\quad 1^\circ\ (n\ge2)\quad I_n
+&=\int_0^{\frac{\pi}{2}}\sin^n x\,\mathrm{d}x
+=-\int_0^{\frac{\pi}{2}}\sin^{n-1}x\,\mathrm{d}\cos x
+\quad\text{（利用分部积分）}\\
+&=-\left.\sin^{n-1}x\cos x\right|_{x=0}^{\frac{\pi}{2}}
+ +(n-1)\int_0^{\frac{\pi}{2}}\sin^{n-2}x\cos^2 x\,\mathrm{d}x\\
+&=(n-1)\int_0^{\frac{\pi}{2}}\sin^{n-2}x\,\mathrm{d}x
+ -(n-1)\int_0^{\frac{\pi}{2}}\sin^n x\,\mathrm{d}x\\
+&=(n-1)I_{n-2}-(n-1)I_n.
+\end{aligned}
+\]
+
+合并后得递推公式：$I_n=\dfrac{n-1}{n}I_{n-2}$。
+
+用递推公式进行迭代：$I_n=\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}I_{n-4}=\cdots$。
+
+当 $n$ 为偶数时，
+\[
+I_n=\frac{n-1}{n}\cdot\frac{n-3}{n-2}\cdot\cdots\cdot\frac34
+\cdot\int_0^{\frac{\pi}{2}}\sin^2 x\,\mathrm{d}x
+=\frac{(n-1)!!}{n!!}\cdot\frac{\pi}{2}.
+\]
+\[
+\left(\text{这是因为 }\int_0^{\frac{\pi}{2}}\sin^2 x\,\mathrm{d}x
+=\int_0^{\frac{\pi}{2}}\frac{1-\cos 2x}{2}\,\mathrm{d}x
+\overset{\text{令 }2x=t}{=}\frac{\pi}{4}-\frac14\int_0^\pi\cos t\,\mathrm{d}t
+=\frac{\pi}{4}.\right)
+\]
+
+当 $n$ 为奇数时，$I_n=\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdot\cdots\cdot\dfrac23
+\cdot\displaystyle\int_0^{\frac{\pi}{2}}\sin x\,\mathrm{d}x=\dfrac{(n-1)!!}{n!!}$。
+\[
+2^\circ\quad \int_0^{\frac{\pi}{2}}\cos^n x\,\mathrm{d}x
+\overset{\text{令 }t=\frac{\pi}{2}-x}{=}-\int_{\frac{\pi}{2}}^0\sin^n t\,\mathrm{d}t
+=\int_0^{\frac{\pi}{2}}\sin^n t\,\mathrm{d}t
+\overset{t\text{ 改为 }x}{=}\int_0^{\frac{\pi}{2}}\sin^n x\,\mathrm{d}x.
+\]
+\[
+\begin{aligned}
+3^\circ\ (n\ge2)\quad I_{m,n}
+&=\int_0^{\frac{\pi}{2}}\sin^m x\cos^n x\,\mathrm{d}x
+ =\int_0^{\frac{\pi}{2}}\sin^m x\cos^{n-1}x\,\mathrm{d}\sin x\\
+&=\left.\sin^m x\cos^{n-1}x\sin x\right|_0^{\frac{\pi}{2}}
+ -\int_0^{\frac{\pi}{2}}\sin x\,\mathrm{d}(\sin^m x\cos^{n-1}x)\\
+&=-m\int_0^{\frac{\pi}{2}}\sin^m x\cos^n x\,\mathrm{d}x
+ +(n-1)\int_0^{\frac{\pi}{2}}\sin^{m+2}x\cos^{n-2}x\,\mathrm{d}x\\
+&=-mI_{m,n}+(n-1)I_{m+2,n-2}.
+\end{aligned}
+\]
+
+将第一项移到左端合并，再同除以 $(m+1)$，得
+\[
+I_{m,n}=\frac{n-1}{m+1}I_{m+2,n-2}\text{（以此进行迭代）。}
+\]
+
+\phantomsection\label{part:1.1.9:1}（1）当 $n$ 为偶数：$n=2k$ 时，
+

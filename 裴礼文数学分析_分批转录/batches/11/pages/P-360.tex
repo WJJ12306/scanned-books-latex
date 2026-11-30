@@ -1,0 +1,57 @@
+\SourcePage{360}{342}
+
+\[
+S=a^{2010}+b^{2010}+c^{2010}+d^{2010},\qquad
+R=a^{2011}+b^{2011}+c^{2011}+d^{2011},
+\]
+说明理由。（中国科学技术大学）
+\begin{flushright}
+$\langle S\le R\rangle$
+\end{flushright}
+
+\BookHeading{b. Hölder 不等式的积分形式}
+
+\phantomsection\label{thm:4.4:7}\BookLead{定理 7} 设 $f(x),g(x)\ge0$ 于 $[a,b]$（$a<b$），并使得所讨论的积分有意义。$k,k'\ne0,1$ 为共轭实数（即 $\frac1k+\frac1{k'}=1$），则
+\begin{equation}
+k>1\text{ 时，}\quad\int_a^b f(x)g(x)\,\mathrm{d}x\le
+\left(\int_a^b f^k(x)\,\mathrm{d}x\right)^{1/k}
+\left(\int_a^b g^{k'}(x)\,\mathrm{d}x\right)^{1/k'};
+\BookTag{thm:4.4:7}{1}
+\end{equation}
+\begin{equation}
+k<1\text{ 时，}\quad\int_a^b f(x)g(x)\,\mathrm{d}x\ge
+\left(\int_a^b f^k(x)\,\mathrm{d}x\right)^{1/k}
+\left(\int_a^b g^{k'}(x)\,\mathrm{d}x\right)^{1/k'}.
+\BookTag{thm:4.4:7}{2}
+\end{equation}
+在式\BookLink{eq:thm:4.4:7:2}{（2）}中，负指数所对应的底数须为正。若 $f(x),g(x)$ 连续，则其中等号当且仅当 $f^k(x)$ 与 $g^{k'}(x)$ 成比例（即存在不全为零的 $\alpha,\beta$，使 $\alpha f^k(x)\equiv\beta g^{k'}(x)$，$\forall\,x\in[a,b]$）时成立。
+
+证明与\BookLink{thm:4.4:6}{定理 6} 类似，将求和改为积分。正向证明中对归一化后的被积函数逐点应用\BookLink{thm:4.4:4}{定理 4}，等号结论在连续情形由非负连续差的积分为零推出。反向证明则应用刚证得的积分正向式，若 $k<0$，交换两函数与指数。
+
+对 Riemann 可积的情形，不等式\BookLink{eq:thm:4.4:7:1}{（1）}、\BookLink{eq:thm:4.4:7:2}{（2）}亦可应用积分和的极限，从\BookLink{thm:4.4:6}{定理 6} 推得。
+
+\BookExample{4.4.7} 试证明：$\int_0^\pi xa^{\sin x}\,\mathrm{d}x\cdot\int_0^{\pi/2}a^{-\cos x}\,\mathrm{d}x\ge\frac{\pi^3}4$（$a>0$）。（广西大学）
+
+\BookLead{证} 令 $x=t+\frac\pi2$，由 $ta^{\cos t}$ 为奇函数，$\int_0^\pi xa^{\sin x}\,\mathrm{d}x=\pi\int_0^{\pi/2}a^{\cos t}\,\mathrm{d}t$。于是原式左端
+\[
+\begin{aligned}
+&\int_0^\pi xa^{\sin x}\,\mathrm{d}x\cdot\int_0^{\pi/2}a^{-\cos x}\,\mathrm{d}x
+=\pi\int_0^{\pi/2}a^{\cos x}\,\mathrm{d}x\cdot\int_0^{\pi/2}a^{-\cos x}\,\mathrm{d}x\\
+&\quad\overset{\text{应用\BookLink{thm:4.4:7}{定理 7}}}{\ge}
+\pi\left(\int_0^{\pi/2}a^{\frac{\cos x}2-\frac{\cos x}2}\,\mathrm{d}x\right)^2
+=\pi\cdot\frac{\pi^2}4=\frac{\pi^3}4.
+\end{aligned}
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.4.7:1}\textsuperscript{new}\,\textbf{练习}\quad
+设 $f(x)$ 在 $[a,b]$（$a<b$）上连续，且 $\min_{x\in[a,b]}f(x)=1$。试证：$\lim_{n\to\infty}\left[\int_a^b\frac{\mathrm{d}x}{(f(x))^n}\right]^{1/n}=1$。（浙江大学）
+
+\BookLead{证} 因连续性，$\exists\,x_0\in[a,b]$，使得 $f(x_0)=\min f(x)=1$。暂设 $x_0$ 为内点，则 $\forall\,\varepsilon>0$，$\exists\,\delta>0$，当 $x\in U=(x_0-\delta,x_0+\delta)\subset[a,b]$ 时，有 $1\le f(x)\le1+\varepsilon$，从而
+\[
+(b-a)^{1/n}\ge\left[\int_a^b\frac{\mathrm{d}x}{(f(x))^n}\right]^{1/n}
+\ge\left[\int_U\frac{\mathrm{d}x}{(f(x))^n}\right]^{1/n}
+\ge\frac{(2\delta)^{1/n}}{1+\varepsilon}.
+\]
+记 $I_n=\left[\int_a^b\frac{\mathrm{d}x}{(f(x))^n}\right]^{1/n}$。令 $n\to\infty$，得
+$1\ge\limsup_{n\to\infty}I_n\ge\liminf_{n\to\infty}I_n\ge\frac1{1+\varepsilon}$。
+由 $\varepsilon>0$ 的任意性，欲证的等式成立。（若 $x_0=a$ 或 $x_0=b$，上述推理保持有效，只需将双侧邻域改为单侧邻域，$(2\delta)^{1/n}$ 改为 $\delta^{1/n}$ 即可。）

@@ -1,0 +1,56 @@
+\SourcePage{725}{707}
+其中  $A_{ij}$  表示第  $i$  行第  $j$  列的元素的代数余子式,  $Q_n^*(x)$  是将  $Q_n(x)$  中最后一行换为  $Q_n(x)$  第  $k+1$  行  $(h_k, h_{k+1}, \dots, h_{k+n})$ , 换句话说, 新行列式  $Q_n^*(x)$  中最后一行与第  $k+1$  行对应元素完全相同. 故  $Q_n^*(x) = 0$  (这里  $k=0, 1, 2, \dots, n-1$ ). 证毕.
+
+\BookExercise[\ensuremath{\ast\star}\,]{7.1.23} 设  $f_n(x) = \sum_{i=0}^{n-1} \frac{1}{n} f\left(x + \frac{i}{n}\right)$ , 其中  $f(x) = \int_0^{+\infty} \frac{t^2}{1+t^x} dt$ . 证明:  $f_n(x) (n = 1, 2, \dots)$ 
+
+在  $[4, A] (A > 4)$  上一致收敛. (西北大学)
+
+\BookLead{提示} 只要证明了  $f(x)$  有有界导数 ( $\exists M > 0: |f'(x)| \leq M$ ), 则有
+
+\[
+f_n(x) = \sum_{i=0}^{n-1} \frac{1}{n} f\left(x + \frac{i}{n}\right) \rightrightarrows F(x)\overset{\text{记}}{=} \int_x^{x+1} f(t) dt \ (n \rightarrow \infty) \text{ 关于 } x \in [4, A].
+\]
+
+\BookLead{再提示} 1° 当  $t > 1$  时,  $0 \leq \frac{t^2}{1+t^x} \leq \frac{t^2}{1+t^4}$ ,  $\int_1^{+\infty} \frac{t^2}{1+t^4} dt$  收敛 ( $x \geq 4$ ), 从而  $f$  的积分式收敛. 又
+
+\[
+\left| \left( \frac{t^2}{1+t^x} \right)'_x \right| = \left| \frac{-t^2t^x\ln t}{(1+t^x)^2} \right| \leq \frac{t^2 \ln t}{1+t^4}, \quad (x, t) \in [4, +\infty) \times [1, +\infty),
+\]
+
+在 $0<t\le1$ 上，偏导的绝对值不超过 $t^2|\ln t|$。令 $M=\int_0^1t^2|\ln t|\,dt+\int_1^{+\infty}\frac{t^2\ln t}{1+t^4}\,dt<+\infty$, 故  $\int_0^{+\infty} \left( \frac{t^2}{1+t^x} \right)'_x dt$  在  $x \geq 4$  上一致收敛, 且
+
+\[
+|f'(x)| = \left| \int_0^{+\infty} \left( \frac{t^2}{1+t^x} \right)'_x\,dt \right| \leq M \quad (\forall x \geq 4) \text{ (} f'(x) \text{ 有界性获证).}
+\]
+
+2°  $F(x) \equiv \int_x^{x+1} f(t) dt = \sum_{i=0}^{n-1} \int_{x+\frac{i}{n}}^{x+\frac{i+1}{n}} f(t) dt$  (用积分中值定理)
+
+\[
+= \sum_{i=0}^{n-1} f\left(x + \frac{i}{n} + \frac{\theta_i}{n}\right) \cdot \frac{1}{n}, \quad 0 \leq \theta_i \leq 1,
+\]
+
+因此
+
+\[
+\begin{aligned} |f_n(x) - F(x)| &= \left| \sum_{i=0}^{n-1} \frac{1}{n} \left[ f\left(x + \frac{i}{n}\right) - f\left(x + \frac{i}{n} + \frac{\theta_i}{n}\right) \right] \right| \text{ (再用微分中值定理)} \\
+&= \left| \sum_{i=0}^{n-1} \frac{1}{n} f'\left(x + \frac{i}{n} + \frac{\bar{\theta}_i}{n}\right) \cdot \frac{\theta_i}{n} \right| \quad (0 \leq \bar{\theta}_i \leq \theta_i \leq 1) \\
+&\leq M \sum_{i=0}^{n-1} \frac{1}{n^2} = \frac{M}{n} \rightarrow 0 \ (n \rightarrow \infty), x \in [4, A].
+\end{aligned}
+\]
+
+ $f_n(x)$ 在  $[4, A]$  上一致收敛获证.
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.24} 利用  $\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}$  计算积分  $\int_0^{+\infty} \frac{x dx}{1+e^x}$ .
+
+\BookLead{提示} 原式  $= \int_0^{+\infty} x \frac{e^{-x}}{1+e^{-x}} dx = \int_0^{+\infty} x \sum_{n=1}^{\infty} (-1)^{n+1} e^{-nx} dx$ 
+
+\[
+= \int_0^{+\infty} \sum_{n=1}^{\infty} (-1)^{n+1} x e^{-nx} dx = \sum_{n=1}^{\infty} \int_0^{+\infty} (-1)^{n+1} x e^{-nx} dx
+\]
+
+\[
+= \sum_{n=1}^{\infty} \frac{(-1)^{n+1}}{n^2} = \sum_{n=1}^{\infty} \frac{1}{n^2} - 2 \sum_{n=1}^{\infty} \frac{1}{(2n)^2} = \frac{1}{2} \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{12}.
+\]
+要证明逐项积分的合理, 可先证  $\int_0^A \sum_{n=1}^{\infty} (-1)^{n+1} x e^{-nx} dx$  可逐项积分（交错级数的余项由 $xe^{-Nx}\le1/(eN)$ 一致控制），然后因各项积分的绝对值均不超过 $1/n^2$，令  $A \rightarrow +\infty$ , 可逐项取极限.
+
+\BookExercise[\textsuperscript{new}\,]{7.1.25} 设任意  $a > 0, f(x)$  在  $[0, a]$  上 Riemann 可积, 且  $\lim_{x \rightarrow +\infty} f(x) = C$ , 证明:

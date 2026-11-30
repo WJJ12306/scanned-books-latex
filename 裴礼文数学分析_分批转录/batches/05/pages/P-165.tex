@@ -1,0 +1,69 @@
+\SourcePage{165}{147}
+（其中 $a$ 为常数）。
+
+\BookLead{提示} \textbf{方法 I}\quad 令 $f(x)=2g(x)$ 代入，则 $g$ 可利用 \BookLink{ex:2.4.8}{例 2.4.8} 的分析。
+
+\BookLead{方法 II} 使用 \BookLink{ex:2.4.8}{例 2.4.8} 的方法，转化为微分方程。
+
+\BookLead{再提示} （使用方法 II 时）在原式里令 $x=y=0$，可得 $f(0)=0$。于是
+\[
+\begin{aligned}
+\frac{f(x+h)-f(x)}h
+&\overset{\text{已知方程}}=\frac1h\left(\frac{f(x)+f(h)}{1-f(x)f(h)}-f(x)\right)\\
+&\overset{f(0)=0}=\frac{f(h)-f(0)}h\cdot\frac{1+f^2(x)}{1-f(x)f(h)}.
+\end{aligned}
+\]
+再令 $h\to0$，取极限（记 $f'(0)=a$），则上式变为 $\frac{\mathrm d}{\mathrm dx}f(x)=a(1+f^2(x))$，亦即
+\[
+\frac{\mathrm df(x)}{1+f^2(x)}=a\,\mathrm dx.
+\]
+求积分得 $\arctan f(x)=ax+c$。又因 $f(0)=0$，知 $c=0$。对全实轴上的解，$\arctan f$ 有界，故 $a=0$，$f\equiv0$。局部则得 $f(x)=\tan ax$。
+
+\BookExercise{2.4.11} 设 $f(x)$ 在任何有界闭区间上 Riemann 可积，且在 $\mathbf R$ 上处处满足方程
+\[
+f(x+y)=f(x)+f(y)\quad(\forall x,y\in\mathbf R).
+\]
+试证
+\[
+f(x)=ax\quad\text{（其中 }a\text{ 为常数）。}
+\]
+
+\BookLead{提示} 因 $\forall\delta>0$，$f(x)$ 在 $[-\delta,\delta]$ 上 Riemann 可积，必在 $(-\delta,\delta)$ 有界。应用 \BookLink{exercise:2.4.4}{习题 2.4.4}，知 $f(x)$ 在 $\mathbf R$ 上连续，因此 $f(x)$ 满足 \BookLink{ex:2.4.1}{例 2.4.1} 的条件。
+
+\BookExercise[\textsuperscript{new}\,]{2.4.12} 设 $f$ 是实数轴上的可微函数，对任意 $x,y\in\mathbf R$，满足
+\begin{equation*}
+f(x+y)=\frac{f(x)+f(y)}{1+f(x)f(y)},
+\BookTag{exercise:2.4.12}{1}
+\end{equation*}
+$f'(0)=a\ne0$，求 $f(x)$ 的表达式。（中国科学院）
+
+\begin{flushright}\textbf{《$\tanh(ax)$》}\end{flushright}
+
+\BookLead{提示} 在 \BookLink{eq:exercise:2.4.12:1}{式（1）} 中令 $x=y=0$，可得 $f(0)\in\{0,1,-1\}$。若 $f(0)=\pm1$，令 $y=0$，因分母非零即得 $f(x)\equiv f(0)$，与 $f'(0)=a\ne0$ 矛盾。因此 $f(0)=0$。再利用 \BookLink{ex:2.4.8}{例 2.4.8} 的做法（转化为微分方程）。
+
+\BookLead{再提示}
+\[
+\begin{aligned}
+\frac{f(x+h)-f(x)}h
+&\overset{\text{\BookLink{eq:exercise:2.4.12:1}{式（1）}}}=
+\frac1h\left(\frac{f(x)+f(h)}{1+f(x)f(h)}-f(x)\right)\\
+&\overset{f(0)=0}=\frac{f(h)-f(0)}h\cdot\frac{1-f^2(x)}{1+f(x)f(h)}.
+\end{aligned}
+\]
+令 $h\to0$，由 $f'(0)=a$ 得
+\begin{equation*}
+f'(x)=a[1-f^2(x)].
+\BookTag{exercise:2.4.12}{2}
+\end{equation*}
+记 $y=f(x)$，\BookLink{eq:exercise:2.4.12:2}{式（2）} 变为 $\frac{\mathrm dy}{\mathrm dx}=a(1-y)(1+y)$。在 $|y|<1$ 的含 $0$ 区间内，亦即
+\[
+\frac12\left(\frac1{1-y}+\frac1{1+y}\right)\mathrm dy=a\,\mathrm dx.
+\]
+积分得 $\frac12\ln\frac{1+y}{1-y}=ax+C$。因 $x=0$ 时，$y=0$，所以 $C=0$。
+
+{\setlength{\jot}{3pt}\[
+\left(\text{\textbf{注}}\quad \ln\frac{1+y}{1-y}=2ax
+\Rightarrow\frac{1+y}{1-y}=\mathrm e^{2ax}
+\Rightarrow y=\frac{\mathrm e^{2ax}-1}{1+\mathrm e^{2ax}}.\right)
+\]}
+该函数在全实轴满足初值问题。由微分方程右端关于 $y$ 局部 Lipschitz，解唯一，故结论在 $\mathbf R$ 上成立。

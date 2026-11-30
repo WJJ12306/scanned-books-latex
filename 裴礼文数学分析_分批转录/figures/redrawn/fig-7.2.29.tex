@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-6mm,-7mm)},y={(15mm,0mm)},z={(0mm,18mm)}]
+\foreach \p/\pos in {A/{0,0,1},B/{0,1,1},C/{1,1,1},D/{0,0,2},E/{0,2,2},F/{2,2,2}}{\coordinate (\p) at (\pos);}
+\draw[axis] (0,0,0)--(1.52,0,0) node[left] {$x$};
+\draw[axis] (0,0,0)--(0,2.3,0) node[below right] {$y$};
+\draw[axis] (0,0,0)--(0,0,2.48) node[left] {$z$};
+\draw[guide] (A)--(B);
+\draw[curve] (A)--(C)--(B)--(E)--(D)--(F)--(E) (C)--(F);
+\draw[edge line] (0,0,0)--(C) (0,0,0)--(B) (0,0,0)--(1.35,1.35,0);
+% Mark theta in xOy, phi in yOz using their actual 3D planes.
+\draw[edge line] plot[domain=0:45,samples=20] ({.78*cos(\x)},{.78*sin(\x)},0);
+\draw[edge line] plot[domain=0:45,samples=20] (0,{.54*cos(\x)},{.54*sin(\x)});
+\node[below] at (.81,.43,0) {$\frac{\pi}{4}$};
+\node[right] at (0,.54,.21) {$\frac{\pi}{4}$};
+\node[below left] at (0,0,0) {$O$};
+\foreach \p/\s in {A/above left,B/right,C/left,D/above left,E/right,F/above}{\node[\s] at (\p) {$\p$};}
+\end{tikzpicture}
+\end{document}

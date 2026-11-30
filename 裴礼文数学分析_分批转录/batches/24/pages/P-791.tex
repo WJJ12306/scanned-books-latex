@@ -1,0 +1,62 @@
+\SourcePage{791}{773}
+故
+
+\[
+I_{n=2} = \frac{1}{2^2 \cdot 2} \int_0^a (a^2 - z^2)^2 f(z) dz.
+\]
+
+当 $n=1$ 时，交换两次积分的次序可直接验证公式。
+
+然后，(作为数学归纳法的第二步)若命题对 $n$ 成立，推出对 $n+1$ 也成立。
+
+\BookLead{再提示}
+\[
+\begin{aligned} I_{n+1} &= \int_0^x x_1 dx_1 \int_0^{x_1} x_2 dx_2 \cdots \int_0^{x_{n-1}} x_n dx_n \int_0^{x_n} x_{n+1} dx_{n+1} \int_0^{x_{n+1}} f(x_{n+2}) dx_{n+2} \\ &= \int_0^x x_1 dx_1 \int_0^{x_1} x_2 dx_2 \cdots \int_0^{x_{n-1}} x_n dx_n \int_0^{x_n} \left( x_{n+1} \int_0^{x_{n+1}} f(x_{n+2}) dx_{n+2} \right) dx_{n+1}. \end{aligned}
+\]
+
+命题假设对  $n$  已成立,则
+
+\[
+\begin{aligned} I_{n+1} &= \frac{1}{2^n n!} \int_0^x (x^2 - y^2)^n \left( y \int_0^y f(z) dz \right) dy \\ &= \frac{1}{2^n n!} \int_0^x \left[ \frac{-1}{2(n+1)} \int_0^y f(z) dz \right] d(x^2 - y^2)^{n+1} \quad(\text{分部积分}) \\ &= \frac{-1}{2^{n+1} (n+1)!} \left[\left( \int_0^y f(z) dz \right) (x^2 - y^2)^{n+1}\right]_0^x \\ &\quad + \frac{1}{2^{n+1} (n+1)!} \int_0^x (x^2 - y^2)^{n+1} d\left( \int_0^y f(z) dz \right) \\ &= \frac{1}{2^{n+1} (n+1)!} \int_0^x (x^2 - y^2)^{n+1} f(y) dy, \end{aligned}
+\]
+
+即对  $n+1$  仍成立.
+
+\BookExercise{7.2.31} 证明：
+\[
+ \int_0^t dt_1 \int_0^{t_1} dt_2 \cdots \int_0^{t_{n-1}} f(t_1) f(t_2) \cdots f(t_n) dt_n = \frac{1}{n!} \left( \int_0^t f(\tau) d\tau \right)^n.
+\]
+
+\BookLead{提示} $n=1$  时明显成立. 来证  $n=2$  时成立:
+
+\[
+I_{n=2} = \int_0^t dt_1 \int_0^{t_1} f(t_1) f(t_2) dt_2 = \int_0^t f(t_1) dt_1 \int_0^{t_1} f(t_2) dt_2.
+\]
+
+注意:  $f(t_1) = \left( \int_0^{t_1} f(t_2) dt_2 \right)'_{t_1}$ , 故
+
+\[
+\begin{aligned} I_{n=2} &= \int_0^t \left( \int_0^{t_1} f(t_2) dt_2 \right)'_{t_1} \cdot \left( \int_0^{t_1} f(t_2) dt_2 \right) dt_1 \\ &= \frac{1}{2} \int_0^t d\left( \int_0^{t_1} f(t_2) dt_2 \right)^2 = \frac{1}{2} \left( \int_0^t f(\tau) d\tau \right)^2. \end{aligned}
+\]
+
+此式表明  $n=2$  时命题成立. 然后,(作为数学归纳法的第二步)若命题对  $n$  成立,推出对  $n+1$  也成立.
+
+\BookExercise{7.2.32} 设  $f(x)$  是  $[a, b]$  上连续函数,  $f_{kn} \equiv f\left(a + \frac{k}{n}(b-a)\right)$ ,  $\delta_n = \frac{b-a}{n}$ . 将  $\prod_{k=1}^n (1 + f_{kn} \delta_n)$  展开成  $\delta_n$  的  $n$  次多项式, 证明当  $p$  取定值时, 令  $n$  趋向无穷, 含有  $\delta_n^p$  的项收敛于
+
+\[
+\mathop{\int\!\cdots\!\int}\limits_{a \leq x_1 \leq x_2 \leq \cdots \leq x_p \leq b} f(x_1) \cdots f(x_p) dx_1 \cdots dx_p = \frac{1}{p!} \left( \int_a^b f(x) dx \right)^p.
+\]
+
+\BookLead{提示} 将  $\prod_{k=1}^n (1 + f_{kn} \delta_n)$  展开为  $\delta_n$  的  $n$  次多项式, 则含  $\delta_n^p$  的项之和为
+
+\[
+\delta_n^p \mathop{\sum\cdots\sum}\limits_{1 \leq r_1 < r_2 < \cdots < r_p \leq n} f_{r_1 n} f_{r_2 n} \cdots f_{r_p n},
+\]
+
+并利用\BookLink{exercise:7.2.31}{上题}。
+
+\begin{BookSectionMark}{☆}
+\section[\texorpdfstring{曲线积分与 Green 公式}{☆ 曲线积分与 Green 公式}]{曲线积分与 Green 公式}\label{sec:7.3}
+\end{BookSectionMark}
+
+\BookLead{导读} 曲线积分在实践中有广泛应用,也是各类考试的重要内容,宜重点关注

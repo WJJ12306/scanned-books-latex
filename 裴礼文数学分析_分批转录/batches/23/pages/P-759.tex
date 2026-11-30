@@ -1,0 +1,52 @@
+\SourcePage{759}{741}
+\BookExample{7.2.19} 计算积分：
+
+\noindent\phantomsection\label{ex:7.2.19:1}1）$I = \iiint_V (y - z) \arctan z dx dy dz$ , 其中  $V$  是由曲面  $x^2 + \frac{1}{2}(y - z)^2 = R^2$ ,  $z = 0$  及  $z = h$  所围成之立体; (北京师范大学)
+
+\noindent\phantomsection\label{ex:7.2.19:2}\BookPrintMark{☆}\,2）$K = \iiint_V \cos(ax + by + cz) dx dy dz$ , 其中  $a, b, c$  是不全为 0 的常数,  $V: x^2 + y^2 + z^2 \leq 1$ . (南开大学)
+
+\BookLead{解} 1） 令  $x = u, y - z = \sqrt{2}v, z = w$ , 即  $x = u, y = \sqrt{2}v + w, z = w$ . 于是
+
+\[
+J = \begin{vmatrix} 1 & 0 & 0 \\ 0 & \sqrt{2} & 1 \\ 0 & 0 & 1 \end{vmatrix} = \sqrt{2}, \quad V'=\{(u,v,w)\mid0\leq w\leq h,\ u^2+v^2\leq R^2\}.
+\]
+
+从而
+
+\[
+I = \int_0^h dw \iint_{u^2 + v^2 \leq R^2} \sqrt2\,v\arctan w \cdot \sqrt{2} du dv = 2 \int_0^h \arctan w dw \iint_{u^2 + v^2 \leq R^2} v du dv = 0.
+\]
+
+(由对称性, 我们可以直接看出  $\iint_{u^2 + v^2 \leq R^2} v du dv = 0$ .)
+
+2) 作坐标系的旋转变换. 将  $xOy$  旋转到平面  $ax + by + cz = 0$  的位置上. 即令  $\zeta = \frac{ax + by + cz}{\sqrt{a^2 + b^2 + c^2}}$ , 这时  $x$  轴与  $y$  轴被旋转到  $\zeta = 0$  的平面内, 把它们记为  $\xi$  轴与  $\eta$  轴, 根据解析几何知识, 这时
+
+\[
+|J| = 1, \quad V'=\{(\xi,\eta,\zeta)\mid\xi^2+\eta^2+\zeta^2\leq1\},
+\]
+
+记  $\mu \equiv \sqrt{a^2 + b^2 + c^2}$ , 则
+
+\[
+K = \iiint_V \cos(ax + by + cz)\,dx\,dy\,dz = \iiint_{V'} \cos(\mu \zeta) d\xi d\eta d\zeta.
+\]
+
+引用柱面坐标  $\xi = r \cos \theta, \eta = r \sin \theta, \zeta = \zeta$ , 这时
+
+\[
+\{(r,\theta,\zeta)\mid -1\leq\zeta\leq1,\ 0\leq\theta\leq2\pi,\ 0\leq r\leq\sqrt{1-\zeta^2}\},
+\]
+
+\[
+\begin{aligned}
+K &= \int_{-1}^1 \cos(\mu \zeta) d\zeta \int_0^{2\pi} d\theta \int_0^{\sqrt{1 - \zeta^2}} r\,dr\\
+&= 2\pi \int_0^1 (1 - \zeta^2) \cos(\mu \zeta)\,d\zeta
+=\frac{4\pi}{\mu^2}\left(\frac{\sin\mu}{\mu}-\cos\mu\right).
+\end{aligned}
+\]
+
+\BookLead{\textsuperscript{new}\,练习}\phantomsection\label{exercise:ex:7.2.19:1}设 $F(a,b,c)=\iiint_V f(ax + by + cz) dx dy dz$ , 其中  $V: x^2 + y^2 + z^2 \leq 1$ . 试证: 球面  $S: x^2 + y^2 + z^2 = 1$  是  $F(a, b, c)$  的等值面, 并求其值. (华中师范大学)
+
+\BookLead{提示} 参看\BookLink{ex:7.2.19}{例 7.2.19} 第 \BookLink{ex:7.2.19:2}{2）}小题。
+
+\BookLead{再提示} 令  $\zeta = \frac{ax + by + cz}{\sqrt{a^2 + b^2 + c^2}}$ ,

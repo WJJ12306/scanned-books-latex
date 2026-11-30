@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-14.7mm,-10mm)},y={(18.6mm,-7.9mm)},z={(0mm,29mm)}]
+% First octant volume with 0<=z<=r², r<=1; guides at z=1.
+\draw[axis] (0,0,0)--(1.42,0,0) node[below left] {$x$};
+\draw[axis] (0,0,0)--(0,1.49,0) node[right] {$y$};
+\draw[axis] (0,0,0)--(0,0,1.43) node[above] {$z$};
+\draw[guide] (1,0,1)--(0,0,1)--(0,1,1);
+\draw[curve] plot[domain=0:1,samples=33] (\x,0,{\x*\x})
+ plot[domain=0:1,samples=33] (0,\x,{\x*\x});
+\draw[curve] plot[domain=0:90,samples=50] ({cos(\x)},{sin(\x)},1);
+\draw[curve] plot[domain=0:90,samples=50] ({cos(\x)},{sin(\x)},0);
+\draw[curve] (1,0,0)--(1,0,1) (0,1,0)--(0,1,1);
+\node[below] at (0,0,0) {$O$};
+\node[above left] at (0,0,1) {$1$};
+\node[below left] at (1,0,0) {$1$};\node[below right] at (0,1,0) {$1$};
+\node[right] at (0,1.06,.43) {$z=x^2+y^2$};
+\node[below right] at (.79,.62,0) {$x^2+y^2=1$};
+\end{tikzpicture}
+\end{document}

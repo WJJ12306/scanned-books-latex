@@ -1,0 +1,56 @@
+\SourcePage{128}{110}
+由 $x_0\in f^{-1}(O)$，知 $y_0=f(x_0)\in O$。既然 $O$ 为开集，所以 $\exists\varepsilon>0$，使得
+\begin{equation*}
+(f(x_0)-\varepsilon,f(x_0)+\varepsilon)=(y_0-\varepsilon,y_0+\varepsilon)\subset O.
+\BookTag{2.1.6}{2}
+\end{equation*}
+由于 $f$ 连续，对 $y_0$ 的邻域 $(y_0-\varepsilon,y_0+\varepsilon)$，$\exists\delta>0$，使得
+\[
+f((x_0-\delta,x_0+\delta))\subset(y_0-\varepsilon,y_0+\varepsilon)\subset O,
+\]
+从而 $(x_0-\delta,x_0+\delta)\subset f^{-1}((y_0-\varepsilon,y_0+\varepsilon))\subset f^{-1}(O)$，故 $f^{-1}(O)$ 为开集。
+
+$2^\circ$（$\Leftarrow$）已知任何开集的逆像仍为开集，故 $\forall x_0\in X$，$\forall\varepsilon>0$，（设 $y_0=f(x_0)$）$(y_0-\varepsilon,y_0+\varepsilon)$ 的逆像 $f^{-1}((y_0-\varepsilon,y_0+\varepsilon))$ 为开集。由此对于 $x_0\in f^{-1}((y_0-\varepsilon,y_0+\varepsilon))$，$\exists\delta>0$，使得 $(x_0-\delta,x_0+\delta)\subset f^{-1}((y_0-\varepsilon,y_0+\varepsilon))$。故
+\[
+f((x_0-\delta,x_0+\delta))\subset (y_0-\varepsilon,y_0+\varepsilon)
+=(f(x_0)-\varepsilon,f(x_0)+\varepsilon),
+\]
+所以 $f$ 连续。
+
+\BookLead{评述} 该定理具有重大意义，因为它实际上给出了连续性的另一种新的定义方式，这种方式可以摆脱 $\varepsilon-\delta$，利用邻域、开集的工具，建立抽象空间里的连续映射理论。这正是后来点集拓扑学的思想渊源。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.7}*\enspace\textbf{例 2.1.7}\quad 设 $f(x)$ 在 $(-\infty,+\infty)$ 上有定义，证明：$f(x)$ 连续 $\Leftrightarrow\forall c\in(-\infty,+\infty)$，集合 $\{x\mid f(x)>c\}$ 与 $\{x\mid f(x)<c\}$ 为开集。
+
+\BookLead{提示} 必要性可利用连续函数保号性证明。（充分性）$\forall x_0\in(-\infty,+\infty)$，$\forall\varepsilon>0$，$x_0$ 属于两个开集 $\{x\mid f(x)>f(x_0)-\varepsilon\}$ 与 $\{x\mid f(x)<f(x_0)+\varepsilon\}$ 的交集。
+
+下面我们来讲几个利用运算性质的例题。
+
+\BookExample*{2.1.8} \phantomsection\label{part:2.1.8:1}1）证明：若函数 $f(x),g(x)$ 连续，则函数 $\varphi(x)=\min\{f(x),g(x)\}$，$\psi(x)=\max\{f(x),g(x)\}$ 亦连续；
+
+\phantomsection\label{part:2.1.8:2}2）设 $f_1(x),f_2(x),f_3(x)$ 在 $[a,b]$ 上连续，令函数 $f$ 的值 $f(x)$ 等于三值 $f_1(x),f_2(x),f_3(x)$ 中介于其他两值之间的那个值，证明 $f$ 在 $[a,b]$ 上连续；（西安电子科技大学）
+
+\phantomsection\label{part:2.1.8:3}3）令
+\[
+u_n(x)=\begin{cases}
+-n,&\text{当 }x\leq -n\text{ 时，}\\
+x,&\text{当 }-n<x\leq n\text{ 时，}\\
+n,&\text{当 }x>n\text{ 时，}
+\end{cases}
+\]
+$f(x)$ 为实函数，试证明：$f(x)$ 连续的充要条件是 $g_n(x)=u_n[f(x)]$ 对任意固定的 $n$，都是 $x$ 的连续函数。（四川大学）
+
+\BookLead{证} 1）$\varphi(x)=\dfrac{f(x)+g(x)-|f(x)-g(x)|}{2}$，
+\[
+\psi(x)=\frac{f(x)+g(x)+|f(x)-g(x)|}{2}.
+\]
+
+2）$\begin{aligned}[t] f(x)={}&f_1(x)+f_2(x)+f_3(x)-\max\{f_1(x),f_2(x),f_3(x)\}\\
+&-\min\{f_1(x),f_2(x),f_3(x)\}.\end{aligned}$
+
+3）
+\[
+\begin{aligned}
+g_n(x)&=u_n[f(x)] &&\text{（利用 \BookLink{part:2.1.8:2}{2）}）}\\
+&=-n+f(x)+n-\max\{-n,f(x),n\}-\min\{-n,f(x),n\}
+\end{aligned}
+\]

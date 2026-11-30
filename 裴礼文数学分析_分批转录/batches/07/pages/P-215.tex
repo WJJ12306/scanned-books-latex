@@ -1,0 +1,63 @@
+\SourcePage{215}{197}
+\begin{equation*}
+\frac{f(\beta)-f(\alpha)}{\beta-\alpha}<k<0.
+\BookTag{exercise:3.2.36}{2}
+\end{equation*}
+作辅助函数
+\begin{equation*}
+F(x)=f(x)-f(\alpha)-k(x-\alpha).
+\BookTag{exercise:3.2.36}{3}
+\end{equation*}
+则 $F(\alpha)=0$，由\BookLink{eq:exercise:3.2.36:2}{式（2）}知 $F(\beta)<0$。取 $\mu$ 使 $F(\alpha)>\mu>F(\beta)$，作集合
+\[
+E=\{x\mid x\in[\alpha,\beta],\ \forall t\in[\alpha,x],\ F(t)\geq\mu\}.
+\]
+明显 $\alpha\in E\subset[\alpha,\beta]$，故 $E$ 非空、有界。记 $c=\sup E$，由连续性知 $\alpha<c<\beta$。（如\BookLink{exercise:3.2.35}{上题}所叙）可取充分小的数列 $\{h_n\}$，$h_n>0$，$h_n\searrow0$，使得
+\begin{equation*}
+F(c+h_n)-F(c-h_n)<0.
+\BookTag{exercise:3.2.36}{4}
+\end{equation*}
+
+2° 根据\BookLink{eq:exercise:3.2.36:3}{式（3）}，$F_{\mathrm F}^{[\prime]}(c)=f_{\mathrm F}^{[\prime]}(c)-k$。由\BookLink{eq:exercise:3.2.36:4}{式（4）}知
+\[
+F_{\mathrm F}^{[\prime]}(c)=\liminf_{t\to0^+}\frac{F(c+t)-F(c-t)}{2t}
+\leq\liminf_{n\to\infty}\frac{F(c+h_n)-F(c-h_n)}{2h_n}\leq0.
+\]
+其中分子 $F(c+h_n)-F(c-h_n)=f(c+h_n)-f(c-h_n)-2kh_n$。故
+\[
+\liminf_{h\to0^+}\frac{f(c+h)-f(c-h)}{2h}=F_{\mathrm F}^{[\prime]}(c)+k\leq k<0.
+\]
+与\BookLink{eq:exercise:3.2.36:1}{式（1）}矛盾。证毕。
+
+\begin{center}
+\fbox{\begin{tabular}{@{}ll@{}}
+\textbf{小结} & 若 $f'(x)\geq0$，则函数 $f(x)$ 单调不减；\\
+可放松为 & 若 $f^{[\prime]}(x)\geq0$，则函数 $f(x)$ 单调不减；\\
+进一步放松为 & 若 $f_{\mathrm F}^{[\prime]}(x)\geq0$，则函数 $f(x)$ 单调不减。
+\end{tabular}}
+\end{center}
+
+\begin{BookSectionMark}{☆}
+\section[\texorpdfstring{Taylor 公式}{☆ Taylor 公式}]{Taylor 公式}\label{sec:3.3}
+\end{BookSectionMark}
+
+本节主要讨论带 Lagrange 余项与带 Peano 余项的 Taylor 公式在解题中的若干应用.
+
+\BookLead{要点} 1° (Taylor 公式) 若 $f^{(n)}(x)$ 在 $[a, b]$ 上连续, $f^{(n+1)}(x)$ 在 $(a, b)$ 内存在, 则 $\forall x\neq x_0,\ x,x_0\in[a,b]$ , $\exists \xi$ 位于 $x$ 与 $x_0$ 之间, 使得下式成立:
+
+\begin{equation*}
+f(x) = f(x_0) + f'(x_0)(x - x_0) + \cdots + \frac{1}{n!} f^{(n)}(x_0) (x - x_0)^n + R_n(x),
+\BookTag{sec:3.3:taylor}{1}
+\end{equation*}
+
+其中 $R_n(x) = \frac{1}{(n+1)!} f^{(n+1)}(\xi) (x - x_0)^{n+1}$ 为 Lagrange 余项.
+
+若 $f(x)$ 在 $x_0$ 处有 $n$ 阶导数 $f^{(n)}(x_0)$ , 则在 $x_0$ 邻域内 Taylor 公式\BookLink{eq:sec:3.3:taylor:1}{（1）} 成立, 其中
+
+\[
+R_n(x) = o((x - x_0)^n) \text{ (当 } x \rightarrow x_0 \text{ 时)}
+\]
+
+为 Peano 余项.
+
+2° 若把 $x_0$ 看成定点, $x$ 看成动点, 则式\BookLink{eq:sec:3.3:taylor:1}{（1）} 通过定点 $x_0$ 处的函数值 $f(x_0)$ 及导数值 $f'(x_0)$ , $\cdots$ , $f^{(n)}(x_0)$ 表示动点 $x$ 处的函数值 $f(x)$ . 当问题涉及二阶以上的导数时, 通常可考虑用 Taylor 公式求解. 这里关键在于选取函数 $f$ 、点 $x_0$ 、展开的阶次 $n$ 以

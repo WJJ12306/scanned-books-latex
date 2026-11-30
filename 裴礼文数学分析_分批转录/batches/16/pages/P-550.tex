@@ -1,0 +1,59 @@
+\SourcePage{550}{532}
+\CJKunderwave{成立,其中  $a_n, b_n$  是  $f(x)$  在  $[-\pi, \pi]$  上的 Fourier 系数.} 另外\BookLink{eq:5.4.20:3}{式（3）}表明当采用 Fourier 系数时,  $\delta_n = \hat{\delta}_n \searrow$  (当  $n$  增大时), 利用这一点, 容易证明新的结论.
+
+\BookExample{5.4.21} 设  $f(x)$  在  $[-\pi, \pi]$  上连续, 则有 Parseval 等式成立(用  $a_n, b_n$  表示  $f(x)$  在  $[-\pi, \pi]$  上的 Fourier 系数):
+
+\[
+\text{\CJKunderwave{$\displaystyle \frac{1}{\pi} \int_{-\pi}^{\pi} f^2(x) dx = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2).$}}\BookTag{5.4.21}{1}
+\]
+
+\BookLead{证} 先设 $f(-\pi)=f(\pi)$。根据 Weierstrass 逼近定理,  $\forall \varepsilon > 0$ , 存在三角多项式 $T_N(x)$ , 使得
+
+\[
+|f(x) - T_N(x)| < \varepsilon^{\frac{1}{2}} \quad (\forall x \in [-\pi, \pi]).
+\]
+
+从而
+
+\[
+\delta_N = \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(x) - T_N(x)|^2 dx < \varepsilon.
+\]
+
+根据\BookLink{ex:5.4.20}{上例}，  $T_N(x)$  的系数采用 Fourier 系数时,  $\delta_n$  达到最小, 且这时的  $\delta_n = \hat{\delta}_n$ . 取上例\BookLink{eq:5.4.20:3}{式（3）}的形式, 当  $n$  增大时,  $\hat{\delta}_n \searrow$ . 故  $n \geq N$  时, 有
+
+\[
+0 \leq \frac{1}{2\pi} \int_{-\pi}^{\pi} f^2(x) dx - \frac{1}{2} \left[ \frac{a_0^2}{2} + \sum_{k=1}^n (a_k^2 + b_k^2) \right] < \varepsilon.
+\]
+
+式\BookLink{eq:5.4.21:1}{（1）}获证。若 $f(-\pi)\ne f(\pi)$，可在宽度趋零的端点小区间内将 $f$ 线性接至共同端值 $0$，其余处保持 $f$，得到连续周期函数 $f_j$，且 $\|f_j-f\|_2\to0$。先选 $f_j$ 再作三角多项式逼近，可使均方误差任意小，故同一论证适用。
+
+\BookLead{注} 可以证明，\CJKunderwave{只要  $f(x)$  在  $[-\pi, \pi]$  上正常可积, 或者  $[-\pi, \pi]$  上有奇点, 但  $f(x)$  平方可积, 则 Parseval 等式仍保持成立.}
+
+下面讨论 \textbf{Parseval 等式的若干应用.}
+
+\BookExample{5.4.22} 试利用 Parseval 等式证明:
+
+1) 若  $f$  与  $g$  在  $[-\pi, \pi]$  上符合 Parseval 等式的条件, 它们的 Fourier 系数分别为  $a_n, b_n$  与  $\alpha_n, \beta_n$ , 试证:  $\frac{1}{\pi} \int_{-\pi}^{\pi} f(x) g(x) dx = \frac{a_0 \alpha_0}{2} + \sum_{n=1}^{\infty} (a_n \alpha_n + b_n \beta_n)$ .
+
+2) \CJKunderwave{就  $[-\pi, \pi]$  上全体连续函数而言, 三角函数系}
+
+\[
+\text{\CJKunderwave{$\{1,\cos x,\sin x,\dots,\cos nx,\sin nx,\dots\}$}}
+\]
+
+\CJKunderwave{为完全的. 即:  $[-\pi, \pi]$  上任意连续函数  $f(x)$ , 若与三角函数系的每个元正交, 则  $f(x) \equiv 0$  于  $[-\pi, \pi]$  上.}
+
+\BookLead{证} 1) 写出  $f(x) + g(x)$  与  $f(x) - g(x)$  的 Parseval 等式, 相减即得.
+
+2) 由已知条件可知  $a_n = b_n = 0$ , 从而利用 Parseval 等式, 知  $\int_{-\pi}^{\pi} f^2(x) dx = 0$ . 因  $f(x)$  连续, 故  $f(x) \equiv 0$ .
+
+\BookExample{5.4.23} 设函数  $f(x)$  在区间  $[0, 2\pi]$  上可积,  $\varphi(x)$  在  $[0, 2\pi]$  上连续, 且在  $(0, 2\pi)$  内可展开为它的 Fourier 级数:
+
+\[
+\varphi(x) = \frac{a_0}{2} + \sum_{k=1}^{\infty} (a_k \cos kx + b_k \sin kx), x \in (0, 2\pi).
+\]
+
+试证：
+\[
+f(x) \varphi(x) = \frac{a_0}{2} f(x) + \sum_{k=1}^{\infty} (a_k f(x) \cos kx + b_k f(x) \sin kx)\BookTag{5.4.23}{1}
+\]

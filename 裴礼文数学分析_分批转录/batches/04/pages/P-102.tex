@@ -1,0 +1,69 @@
+\SourcePage{102}{84}
+则 $\{x_n\}$ 收敛。
+
+\BookLead{证} 为了证明 $\{x_n\}$ 收敛，只要证明
+\begin{equation*}
+\varliminf_{n\to\infty}x_n=\varlimsup_{n\to\infty}x_n.
+\BookTag{1.6.7}{2}
+\end{equation*}
+为此，我们设法构造序列 $\{y_n\}$，使得从\BookLink{eq:1.6.7:1}{式（1）}可推出\BookLink{eq:1.6.7:2}{式（2）}。首先，在 $\{x_n\}$ 中有子列 $\{x_{n_k}\}$，使得
+\begin{equation*}
+\lim_{k\to\infty}x_{n_k}=\varliminf_{n\to\infty}x_n.
+\BookTag{1.6.7}{3}
+\end{equation*}
+如此，作序列 $\{y_n\}$ 如下：
+\[
+y_n=\begin{cases}
+1,&\text{当 } n=n_k\text{ 时，}\\
+0,&\text{当 } n\notin\{n_k:k\geq1\}\text{ 时。}
+\end{cases}
+\]
+这时，$\varlimsup_{n\to\infty}y_n=1$，且
+\[
+x_n\cdot y_n=\begin{cases}
+x_{n_k},&\text{当 } n=n_k\text{ 时，}\\
+0,&\text{当 } n\notin\{n_k:k\geq1\}\text{ 时，}
+\end{cases}
+\]
+因此，$\varlimsup_{n\to\infty}x_ny_n=\varlimsup_{k\to\infty}x_{n_k}$。故\BookLink{eq:1.6.7:1}{式（1）}成为
+\begin{equation*}
+\varlimsup_{k\to\infty}x_{n_k}=\varlimsup_{n\to\infty}x_n.
+\BookTag{1.6.7}{4}
+\end{equation*}
+注意到
+\begin{equation*}
+\varlimsup_{k\to\infty}x_{n_k}=\lim_{k\to\infty}x_{n_k}=\varliminf_{n\to\infty}x_n,
+\BookTag{1.6.7}{5}
+\end{equation*}
+\BookLink{eq:1.6.7:5}{式（5）}和\BookLink{eq:1.6.7:4}{式（4）}联立便得欲证之\BookLink{eq:1.6.7:2}{式（2）}。从而 $\{x_n\}$ 收敛获证。
+
+\BookExample{1.6.8} 设 $\{x_n\}$ 满足条件
+\begin{equation*}
+x_{m+n}\leq x_m+x_n\quad(m,n=1,2,\dots),
+\BookTag{1.6.8}{1}
+\end{equation*}
+试证
+\[
+\lim_{n\to\infty}\frac{x_n}{n}=\inf_n\frac{x_n}{n}
+\quad\text{（允许为 }-\infty\text{）}.
+\]
+
+\BookLead{分析} 为了搞清\BookLink{eq:1.6.8:1}{式（1）}的意义，便于想象，暂时不妨设 $m=10$，这时任一 $x_n$，例如，$x_{11}=x_{10+1}\leq x_{10}+x_1$，$x_{22}=x_{20+2}\leq2x_{10}+x_2$，$\dots$。一般地，任何自然数 $n$ 总可以写成
+\begin{equation*}
+n=k\cdot10+r\quad(r=0,1,2,\dots,9),
+\BookTag{1.6.8}{2}
+\end{equation*}
+从而有（约定 $x_0=0$）
+\begin{equation*}
+x_n\leq kx_{10}+x_r,
+\BookTag{1.6.8}{3}
+\end{equation*}
+这里 $k=\dfrac{n-r}{10}\to+\infty$（当 $n\to\infty$ 时）。由\BookLink{eq:1.6.8:3}{式（3）}知
+\[
+\inf_n\frac{x_n}{n}\leq\frac{x_n}{n}\leq\frac{kx_{10}}{n}+\frac{x_r}{n}.
+\]
+此式对一切 $n$ 成立（$\inf_n\dfrac{x_n}{n}$ 为常数），令 $n\to\infty$，取上、下极限，注意 $\dfrac{k}{n}\to\dfrac1{10}$（当 $n\to\infty$ 时），有
+\[
+\inf_n\frac{x_n}{n}\leq\varliminf_{n\to\infty}\frac{x_n}{n}
+\leq\varlimsup_{n\to\infty}\frac{x_n}{n}\leq\frac{x_{10}}{10}.
+\]

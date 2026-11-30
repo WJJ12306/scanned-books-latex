@@ -1,0 +1,46 @@
+\SourcePage{032}{14}
+\phantomsection\label{exercise:ex:1.2.5:2}\BookLead{练习 2} 设 $\lim_{n \rightarrow \infty} a_n = a$， 试证
+\[
+\lim_{n \rightarrow \infty} \frac{1}{2^n} (a_0 + C_n^1 a_1 + C_n^2 a_2 + \cdots + C_n^k a_k + \cdots + a_n) = a.
+\]
+
+\BookLead{证} (拟合法) 因 $1 = \frac{(1+1)^n}{2^n} = \frac{1}{2^n} \sum_{k=0}^n C_n^k$， 故 $a = \frac{1}{2^n} \sum_{k=0}^n C_n^k a$，
+\[
+\left| \frac{1}{2^n} \sum_{k=0}^n C_n^k a_k - a \right| \leq \sum_{k=0}^n \frac{C_n^k}{2^n} |\alpha_k|,
+\]
+
+其中 $\alpha_k = a_k - a \rightarrow 0$ (当 $k \rightarrow +\infty$ 时). $\exists M > 0$， $|\alpha_k| \leq M(k = 0, 1, 2, \cdots)$， $\forall \varepsilon > 0$， $\exists k_0 > 0$， 当 $k\ge k_0$ 时， $|\alpha_k| < \frac{\varepsilon}{2}$，
+\[
+\text{上式} \leq \sum_{k=0}^{k_0-1} \frac{n^k}{2^n} \cdot M + \frac{1}{2^n} \sum_{k=k_0}^n C_n^k \cdot \frac{\varepsilon}{2} \leq \frac{Mk_0 n^{k_0}}{2^n} + \frac{\varepsilon}{2}.
+\]
+
+因 $\frac{Mk_0 n^{k_0}}{2^n} \rightarrow 0$ (当 $n \rightarrow \infty$ 时), $\exists N > k_0 > 0$， 使 $n > N$ 时， $\frac{Mk_0 n^{k_0}}{2^n} < \frac{\varepsilon}{2}$。 从而
+\[
+\text{上式} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+\phantomsection\label{exercise:ex:1.2.5:3}\BookLead{* 练习 3} 若将 $\frac{C_n^k}{2^n}$ 改为一般的实数 $\alpha_{n,k}$， $\forall n \in \mathbb{N}: k = 0, 1, 2, \cdots, n$， 问 $\alpha_{n,k}$ 应满足什么条件， 该命题仍然成立? 即当 $\lim_{n \rightarrow \infty} a_n = a$ 时， 有 $\lim_{n \rightarrow \infty} \sum_{k=0}^n \alpha_{n,k} a_k = a$。
+
+\BookHeading{c. 用邻域描述极限}
+
+\BookLead{要点} 用 $U(a, \varepsilon)$ 表示 $(a - \varepsilon, a + \varepsilon)$， 并称之为点 $a$ 的 $\varepsilon$-\CJKunderwave{邻域}。 那么
+\begin{equation*}
+\lim_{n \rightarrow \infty} a_n = a \Leftrightarrow \forall \varepsilon > 0, \exists N > 0, \forall n > N: a_n \in U(a, \varepsilon).
+\BookTag{1.2.c}{A}
+\end{equation*}
+\begin{equation*}
+\lim_{n \rightarrow \infty} a_n = a \Leftrightarrow \forall \varepsilon > 0, \text{只有有限个} n \in \mathbb{N}, \text{使得} a_n \notin U(a, \varepsilon),
+\BookTag{1.2.c}{B}
+\end{equation*}
+
+亦即： $\forall \varepsilon > 0$， 在 $(a - \varepsilon, a + \varepsilon)$ 外， 仅有有限项。
+
+\BookNewExample{1.2.6} 设 $f: \mathbb{N} \rightarrow \mathbb{N}_1$， $n = f(m)$ （$\mathbf N$ 和 $\mathbf N_1$ 都是全体自然数组成的空间）, 且 $\forall n \in \mathbb{N}_1: f^{-1}(n)$ 为有限集。 试证： 若 $\lim_{n \rightarrow \infty} a_n \overset{\text{存在}}{=} a$， 则 $\lim_{m \rightarrow \infty} a_{f(m)} \overset{\text{存在}}{=} a$。 (中国科学技术大学)
+
+\BookLead{释题} 作为映射， $n = f(m)$， “每个 $m$ 必有且仅有一个 $n$ 与之对应”, 此外， \BookCircled{①} 可以有多个不同的 $m$ 与同一个 $n$ 相对应， \BookCircled{②} 甚至有无穷多个不同的 $m$ 与同一个 $n$ 相对应。
+
+题设： $f^{-1}(n)$ 为有限集。 意指： 第\BookCircled{②}种情况不发生。 因此题意是： 若 $\lim_{n \rightarrow \infty} a_n \overset{\text{存在}}{=} a$， 且情况\BookCircled{②}不发生， 试证： $\lim_{m \rightarrow \infty} a_{f(m)} \overset{\text{存在}}{=} a$。
+
+\BookLead{证 I} (利用极限的等价描述\BookLink{eq:1.2.c:B}{（B）}.) 已知 $\lim_{n \rightarrow \infty} a_n \overset{\text{存在}}{=} a$， (利用\BookLink{eq:1.2.c:B}{（B）}的必要性) 即 $\forall \varepsilon > 0$， 在 $a$ 的 $\varepsilon$ 邻域外最多有 $a_n$ 的有限项， 记作 $\{a_{n_j}\}_{j=1}^k=\{a_{n_1},a_{n_2},\ldots,a_{n_k}\}$。
+
+又每个 $n_j$ 对应的 $\{m\mid n_j=f(m)\}$ 皆为有限集， 它们的并： $E=\bigcup_{j=1}^k\{m\mid n_j=f(m)\}$%

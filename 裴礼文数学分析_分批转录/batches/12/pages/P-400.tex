@@ -1,0 +1,46 @@
+\SourcePage{400}{382}
+\BookLead{提示} 可令  $x = \sin t$ , 参看\BookLink{ex:4.5.7}{例 4.5.7}.
+
+\BookExercise{4.5.5} 计算：
+\[
+ \int_0^{\frac{\pi}{2}} \frac{\sin((2k-1)x)}{\sin x} dx. \quad \left\langle\frac{\pi}{2}\right\rangle
+\]
+
+\BookLead{提示} \[
+\frac{\sin((2k-1)x)}{\sin x} = 1 + 2 \sum_{i=1}^{k-1} \cos 2ix.
+\]
+
+\BookExercise{4.5.6} 证明：
+\[
+ \int_0^{+\infty} f \left[ \left( Ax - \frac{B}{x} \right)^2 \right] dx = \frac{1}{A} \int_0^{+\infty} f(y^2) dy.
+\]
+（假设其中的积分存在，且 $A,B>0$。）
+
+\BookLead{提示} 在原式左端积分  $\int_0^{+\infty} f \left[ \left( Ax - \frac{B}{x} \right)^2 \right] dx$  中令  $x = \frac{y + \sqrt{y^2 + 4AB}}{2A}$ , 即  $y = Ax - \frac{B}{x}$  (参看\BookLink{ex:4.5.2}{例 4.5.2}), 可得
+
+\[
+\begin{aligned} \text{左端} &= \frac{1}{2A} \int_{-\infty}^{+\infty} f(y^2) \cdot \left( 1 + \frac{y}{\sqrt{y^2 + 4AB}} \right) dy \\ &=\frac1{2A}\int_{-\infty}^{+\infty}f(y^2)\,\mathrm{d}y \\ &= \text{右端 (因为 } f(y^2) \text{ 为偶函数).} \end{aligned}
+\]
+
+上式先以 $[-R,R]$ 截断，奇函数项积分为零，再令 $R\to+\infty$。两端反常积分存在，故这一截断给出其积分值。
+
+\BookLead{另证} 左端  $\equiv \int_0^{+\infty} f \left[ \left( Ax - \frac{B}{x} \right)^2 \right] dx$ 
+
+\[
+\begin{aligned} &\stackrel{\text{令 } t = \frac{B}{Ax}}{\equiv} \int_{+\infty}^0 f \left[ \left( \frac{B}{t} - At \right)^2 \right] \left( - \frac{B}{At^2} \right) dt \\ &= \int_0^{+\infty} f \left[ \left( At - \frac{B}{t} \right)^2 \right] \frac{B}{At^2} dt \overset{\text{记}}{=} I \\ &= \frac{\text{左端} + I}{2} = \frac{1}{2} \int_0^{+\infty} f \left[ \left( At - \frac{B}{t} \right)^2 \right] \left( 1 + \frac{B}{At^2} \right) dt \\ &= \frac{1}{2A} \int_0^{+\infty} f \left[ \left( At - \frac{B}{t} \right)^2 \right] d \left( At - \frac{B}{t} \right) \\ &\stackrel{\text{令 } y = At - \frac{B}{t}}{\equiv} \frac{1}{2A} \int_{-\infty}^{+\infty} f(y^2) dy = \text{右端 (因为 } f(y^2) \text{ 是偶函数).} \end{aligned}
+\]
+
+\BookLead{注} 能应用该等式的函数确定存在, 例如  $f(x) = \frac{1}{x+1}, f(x) = e^{-x}$ , 等等.
+
+\BookExercise{4.5.7} 研究下列积分的敛散性:
+
+\[
+1) \int_{-\infty}^{+\infty} x^n e^{-(x^2 + \frac{1}{x^2})} dx \text{ (} n \text{ 为自然数);} \quad 2) \int_0^{+\infty} \sin^2 \left[ \pi \left( x + \frac{1}{x} \right) \right] dx.
+\]
+
+\BookLead{提示} 1) (该积分收敛) 因被积函数  $f(x) = x^n e^{-(x^2 + \frac{1}{x^2})}$ , 只要补充定义  $f(0) = 0$ , 就在零点连续(故不是奇点); 在上、下限  $\pm \infty$  处, 只要注意到: 当  $|x|$  充分大时, 有  $\left| x^{n+2} e^{-(x^2 + \frac{1}{x^2})} \right| \cdot \frac{1}{x^2} \leq \frac{1}{x^2}$ , 用  $M$  判别法, 即知收敛;
+
+\[
+2) \text{ (根据 Cauchy 准则: 若对任意 } k, \text{ 有 } \int_{k\pi + \frac{\pi}{4}}^{k\pi + \frac{3\pi}{4}} f(x) dx \geq \varepsilon_0, \text{ 则 } \int_a^{+\infty} f(x) dx \text{ 发散.} \text{)}
+\]
+

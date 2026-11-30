@@ -1,0 +1,45 @@
+\SourcePage{423}{405}
+说明部分和有界, 故  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$  收敛.
+
+\BookCircled{②} 若  $\sum_{k=1}^{\infty} a_k$  发散, 因为
+
+\[
+\sum_{n=1}^{N} \frac{a_n}{S_n^\lambda} \geq \frac{1}{S_N^\lambda} \sum_{n=1}^N a_n = \frac{1}{S_N^\lambda} S_N = S_N^{1-\lambda} \xrightarrow{0 < \lambda < 1} + \infty (N \rightarrow \infty),
+\]
+
+故  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$  发散.
+
+4° 若  $\lambda = 0$ , 则  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda} = \sum_{k=1}^{\infty} a_k$（二者归一，当然同时敛散).
+
+5° 若  $\lambda < 0$ , 则 $\sum_{k=1}^\infty a_k$ 与  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda} = \sum_{n=1}^{\infty} a_n S_n^{-\lambda}$  \CJKunderwave{同时敛散}。因为
+
+\BookCircled{①} 若  $\sum_{k=1}^{\infty} a_k$  收敛, 则  $S_n = \sum_{k=1}^n a_k$  有界:  $\exists M > 0, \forall n > 0: 0 < S_n < M$ . 因此
+
+\[
+0 < \sum_{n=1}^N a_n S_n^{-\lambda} \leq \sum_{n=1}^N a_n M^{-\lambda} = M^{-\lambda} \sum_{n=1}^N a_n = M^{-\lambda} S_N \leq M^{-\lambda} S,
+\]
+
+即  $\sum_{n=1}^N a_n S_n^{-\lambda}$  有界, 可知  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$  收敛.
+
+\BookCircled{②} 若 $\sum_{k=1}^{\infty}a_k$ 发散, 则当  $n$  充分大时,  $S_n > 1, S_n^{-\lambda} > 1 (-\lambda > 0)$。取充分大的 $n_0$，则
+\[
+\sum_{n=n_0}^N \frac{a_n}{S_n^\lambda} = \sum_{n=n_0}^N a_n S_n^{-\lambda} \geq \sum_{n=n_0}^N a_n \rightarrow + \infty (N \rightarrow \infty).
+\]
+
+因此  $\sum_{n=1}^{\infty} \frac{a_n}{S_n^\lambda}$  发散.
+
+\BookHeading{c. 变号级数敛散性的判断}
+
+\BookLead{要点} 设  $\sum a_n$  为变号级数, 判断  $\sum a_n$  的敛散性, 通常方法是
+
+1) 对  $\sum |a_n|$  应用 D'Alembert 判别法或根式判别法, 若  $\sum |a_n|$  收敛, 则  $\sum a_n$  绝对收敛. 用这两种判别法时, 若由判别式直接判定通项模最终不减或不小于 $1$，则意味着  $a_n \not\rightarrow 0 (n \rightarrow \infty)$ , 从而  $\sum a_n$  亦发散.
+
+2) 应用 Leibniz 定理: 若  $a_n \geq 0, a_n \searrow 0$ , 则  $\sum_{n=1}^{\infty} (-1)^{n-1} a_n$  收敛.
+
+3) 应用 Abel 判别法或 Dirichlet 判别法.
+
+\textbf{Abel 判别法:} 若  $\sum_{n=1}^{\infty} a_n$  收敛,  $\{b_n\}$  单调有界, 则  $\sum_{n=1}^{\infty} a_n b_n$  收敛.
+
+\textbf{Dirichlet 判别法:} 若  $\left\{\sum_{k=1}^n a_k\right\}$  有界,  $b_n \nearrow 0$  (或  $b_n \searrow 0$ ), 则  $\sum_{n=1}^{\infty} a_n b_n$  收敛.
+
+4) 应用 Cauchy 准则(或兼用 Abel 变换等). 另外注意, 证明条件收敛时, 必须同时证明两点: 一是  $\sum a_n$  收敛, 二是  $\sum |a_n|$  发散.

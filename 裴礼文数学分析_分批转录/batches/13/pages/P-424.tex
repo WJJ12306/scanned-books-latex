@@ -1,0 +1,54 @@
+\SourcePage{424}{406}
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.31}\BookCircled{☆}\,\textbf{例 5.1.31}\quad 证明级数
+
+\[
+1 - \frac{1}{3} \left( 1 + \frac{1}{2} \right) + \frac{1}{5} \left( 1 + \frac{1}{2} + \frac{1}{3} \right) - \frac{1}{7} \left( 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} \right) + \cdots
+\]
+
+是收敛的.(上海师范大学)
+
+\BookLead{证} 因为
+
+\[
+\begin{aligned} |a_n| &= \frac{1}{2n-1} \left( 1 + \frac{1}{2} + \cdots + \frac{1}{n} \right) = \frac{(2n-1)+2}{(2n-1)(2n+1)} \left( 1 + \frac{1}{2} + \cdots + \frac{1}{n} \right) \\ &= \frac{1}{2n+1} \left[ \left( 1 + \frac{2}{2n-1} \right) \left( 1 + \frac{1}{2} + \cdots + \frac{1}{n} \right) \right] \\ &> \frac{1}{2n+1} \left( 1 + \frac{1}{2} + \cdots + \frac{1}{n} + \frac{1}{n+1} \right) \\ &= |a_{n+1}| \quad (n = 1, 2, \cdots). \end{aligned}
+\]
+
+即  $|a_n| \searrow$ . 又
+
+\[
+|a_n| = \frac{1}{2n-1} \left( 1 + \frac{1}{2} + \cdots + \frac{1}{n} \right) = \frac{1}{2n-1} (C + \ln n + \varepsilon_n) \rightarrow 0 \quad (n \rightarrow \infty),
+\]
+
+其中 $C$ 为 Euler 常数,故原级数收敛(Leibniz 定理).
+
+\BookExample{5.1.32} 证明  $\sum_{n=1}^{\infty} \frac{(-1)^{\lfloor \sqrt{n} \rfloor}}{n}$  收敛(方括号表示取整数部分).
+
+\BookLead{提示} 将级数中相邻并且符号相同的项合并为一项,组成一新的交错级数:
+
+\[
+\sum_{n=1}^{\infty} (-1)^n \left[ \frac{1}{n^2} + \frac{1}{n^2+1} + \cdots + \frac{1}{(n+1)^2-1} \right].
+\]
+
+注意到方括号内共有  $2n+1$  项,其中前  $n$  项之和与后  $n+1$  项之和,均不小于  $\frac1{n+1}$ 且不大于 $\frac1n$，且后半块的两端不取等,因此  $\frac{2}{n+1} < \frac{1}{n^2} + \frac{1}{n^2+1} + \cdots + \frac{1}{(n+1)^2-1} < \frac{2}{n}$ . 由相邻块的界可知括号内块和严格递减趋于零，故新级数为 Leibniz 级数,故收敛. 原级数的任一部分和总是夹在新级数某相邻的两部分和之间,所以原级数也收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.32:1}\textbf{练习}\quad 有兴趣的读者不妨类似讨论级数  $\sum_{n=1}^{\infty} \frac1n(-1)^{\lfloor\sqrt[3]{n}\rfloor}$  的敛散性.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.33}\BookCircled{☆}\,\textbf{例 5.1.33}\quad 讨论级数
+
+\begin{equation}
+\sum_{n=1}^{\infty} a_n = \frac{1}{1^p} - \frac{1}{2^q} + \frac{1}{3^p} - \frac{1}{4^q} + \cdots + \frac{1}{(2n-1)^p} - \frac{1}{(2n)^q} + \cdots
+\BookTag{5.1.33}{1}
+\end{equation}
+
+( $p > 0, q > 0$ ) 的绝对收敛与条件收敛性.(复旦大学)
+
+\BookLead{解} 1° 若  $p, q > 1$ , 则  $\sum_{n=1}^{\infty} a_n$  绝对收敛(因为例如  $p > q$ , 则  $\sum_{n=1}^{\infty} |a_n|$  以  $\sum_{n=1}^{\infty} \frac{1}{n^q}$  ( $q > 1$ ) 为优级数).
+
+2° 若  $0 < p = q \leq 1$ , 应用 Leibniz 定理知级数收敛,且条件收敛.
+
+3° 当  $p, q > 0$  时(此时通项  $\rightarrow 0$ ), 原级数\BookLink{eq:5.1.33:1}{（1）}跟级数
+
+\begin{equation}
+\sum_{n=1}^{\infty} \left[ \frac{1}{(2n-1)^p} - \frac{1}{(2n)^q} \right]
+\BookTag{5.1.33}{2}
+\end{equation}

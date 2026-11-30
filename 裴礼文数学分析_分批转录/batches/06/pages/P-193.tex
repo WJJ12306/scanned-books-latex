@@ -1,0 +1,72 @@
+\SourceBoundary{193}{175}%
+（$f(x_0)<0$ 类似可证）。记 $x_1=\inf\{x\in[0,x_0):\text{在 }(x,x_0)\text{ 上 }f>0\}$ , 由连续函数局部保号性, 只能  $f(x_1) = 0, (x_1, x_0)$  内  $f(x) > 0$ . 令
+
+\begin{equation*}
+g(x) = \ln f(x) \text{ (当 } x \in (x_1, x_0) \text{ 时),}
+\BookTag{ex:3.2.18}{1}
+\end{equation*}
+
+则 
+\[
+|g'(x)| = \left| \frac{f'(x)}{f(x)} \right| \leq A.
+\]
+
+由 Lagrange 定理，$g(x)$ 在有限区间  $(x_1, x_0)$  上有界. 但  $\lim_{x \rightarrow x_1^+} f(x) = f(x_1) = 0$ . 由\BookLink{eq:ex:3.2.18:1}{（1）} 知  $\lim_{x \rightarrow x_1^+} g(x) = -\infty$ . 矛盾.
+
+\BookLead{练习} 设  $f(x), g(x)$  在  $[a, b]$  上连续,  $g(x)$  在  $(a, b)$  内可微, 且  $g(a) = 0$ . 若有实数  $\lambda \neq 0$ , 使得
+
+\begin{equation*}
+|g(x) \cdot f(x) + \lambda g'(x)| \leq |g(x)|, \quad x \in (a, b)
+\BookTag{ex:3.2.18:practice}{1}
+\end{equation*}
+
+成立, 试证:  $g(x) \equiv 0$ . (浙江大学)
+
+\BookLead{提示} 可利用\BookLink{ex:3.2.18}{上例}.
+
+\BookExample{3.2.19} 设  $[0, a]$  上  $|f''(x)| \leq M$ ,  $f(x)$  在  $(0, a)$  内取最大值, 试证
+
+\[
+|f'(0)| + |f'(a)| \leq Ma.
+\]
+
+\BookLead{提示} 对  $f'(x)$  应用 Lagrange 定理(0 次 Taylor 展开式), 将  $f'(0), f'(a)$  在  $f(x)$  的最大值点处展开.
+
+\BookExample{3.2.20} 证明: 若函数  $f(x)$  在  $(0, +\infty)$  内可微, 且  $\lim_{x \rightarrow +\infty} f'(x) = 0$ , 则
+
+\[
+\lim_{x \rightarrow +\infty} \frac{f(x)}{x} = 0.
+\]
+
+\BookLead{证} 要证  $\lim_{x \rightarrow +\infty} \frac{f(x)}{x} = 0$ , 即要证:  $\forall \varepsilon > 0, \exists \Delta > 0$ , 使得  $x > \Delta$  时有
+
+\begin{equation*}
+\left| \frac{f(x)}{x} \right| < \varepsilon.
+\BookTag{ex:3.2.20}{1}
+\end{equation*}
+
+已知  $\lim_{x \rightarrow +\infty} f'(x) = 0$ . 所以对此  $\varepsilon > 0, \exists A > 0$ , 当  $x > A$  时有
+
+\begin{equation*}
+|f'(x)| < \frac{\varepsilon}{2}.
+\BookTag{ex:3.2.20}{2}
+\end{equation*}
+
+由 Lagrange 定理, 对  $x > A, \exists \xi: A < \xi < x$  使得  $f(x) = f(A) + f'(\xi)(x - A)$ . 故
+
+\begin{equation*}
+\left| \frac{f(x)}{x} \right| \leq \left| \frac{f(A)}{x} \right| + |f'(\xi)| \cdot \frac{x - A}{x} < \frac{|f(A)|}{x} + \frac{\varepsilon}{2}.
+\BookTag{ex:3.2.20}{3}
+\end{equation*}
+
+但  $x \rightarrow +\infty$  时  $\frac{|f(A)|}{x} \rightarrow 0$ . 可见要\BookLink{eq:ex:3.2.20:1}{式（1）} 成立, 只要取  $\Delta = \max \left\{ A, \frac{2|f(A)|}{\varepsilon} \right\}$ , 则当  $x > \Delta$  时, 从\BookLink{eq:ex:3.2.20:3}{（3）}可推得\BookLink{eq:ex:3.2.20:1}{（1）} 成立.
+
+\BookLead{注} 本例如应用 L'Hospital 法则(\BookLink{ex:3.2.30}{例 3.2.30}), 结果十分明显.
+
+\BookLead{\textsuperscript{new}\,练习 1} 已知函数  $f(x)$  在  $[a, +\infty)$  上有界、可导, 试证: 在  $[a, +\infty)$  上存在数列  $\{x_n\} \rightarrow +\infty$ , 使得  $\lim_{n \rightarrow \infty} f'(x_n) = 0$ . (南开大学)
+
+\BookLead{提示} 利用 Lagrange 定理,  $\exists x_n \in (n, 2n)$ , 使得
+
+\[
+|f'(x_n)| = \frac{|f(2n) - f(n)|}{n} \leq \frac{2M}{n} \quad (n\in\mathbf N,\ n>\max\{a,0\}) \text{ (} M \text{ 代表 } f(x) \text{ 的界).}
+\]

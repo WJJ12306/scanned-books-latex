@@ -1,0 +1,32 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=17mm,y=15.2mm]
+% Curve A->C, left-hand normal points into the region containing O.
+\draw[axis] (-.2,0)--(2.47,0) node[right] {$x$};
+\draw[axis] (0,-.26)--(0,2.78) node[above] {$y$};
+\draw[guide] (1,0)--(1,2)--(0,2);
+\draw[curve] (1,0)
+ .. controls (1.64,.25) and (1.86,.575) .. (1.05,.86)
+ .. controls (.68,.99) and (.61,1.16) .. (.79,1.43)
+ .. controls (1.12,1.925) and (1.98,2.12) .. (1.55,2.61)
+ .. controls (1.26,2.93) and (.5,2.65) .. (0,2);
+\draw[vector] (1.05,.86)--(.55,1.036) node[above] {$\mathbf t$};
+\draw[vector] (1.05,.86)--(.89,.35) node[left] {$\mathbf n$};
+\draw[edge line,direction=.54] (.28,0) arc[start angle=0,end angle=90,radius=.28];
+\node[above right] at (.28,.2) {$\Gamma$};
+\node[below left] at (0,0) {$O$};
+\node[left] at (0,.28) {$D$};\node[below] at (.28,0) {$E$};
+\node[left] at (0,2) {$2$};\node[below] at (1,0) {$1$};
+\node[below right] at (0,2) {$C$}; \node[above] at (1,2) {$B$};
+\node[above left] at (1,0) {$A$};\node[right] at (1.68,2.43) {$L$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,50 @@
+\SourcePage{234}{216}
+\[
+\leq \frac{|a|}{1+|a|} + \frac{|b|}{1+|b|}.
+\]
+
+\BookHeading{b. 利用微分中值定理证明不等式}
+
+\BookLead{要点} 1° 若  $f(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导, 则
+
+\[
+f(x) = f(a) + f'(\xi)(x-a) \quad (\xi \in (a, b)).
+\]
+
+故当  $f(a) = 0$ ,  $(a, b)$  内  $f'(x) > 0$  时, 有  $f(x) > 0$  ( $\forall x \in (a, b]$ ).
+
+2° 在上述条件下, 有
+
+\[
+\frac{f(b) - f(a)}{b - a} = f'(\xi), \text{ 其中 } a < \xi < b.
+\]
+
+若 $f'(x)$ 严格递增，且 $f'(a), f'(b)$ 存在（端点取单侧导数），则  $f'(a) < \frac{f(b) - f(a)}{b - a} < f'(b)$ .
+
+以上原理, 在证明不等式时经常采用.
+
+\BookExample*{3.4.2} 1) 证明: 当  $0 < x < 1$  时, 有  $x - \frac{1}{x} < 2\ln x$ ;
+
+2) 设  $f(x)$  在  $(0, +\infty)$  内单调下降、可微, 如果当  $x \in (0, +\infty)$  时,  $0 < f(x) < |f'(x)|$  成立, 则当  $0 < x < 1$  时, 必有  $xf(x) > \frac{1}{x}f\left(\frac{1}{x}\right)$ ; (北京大学)
+
+3) 证明: 当  $s > 0$  时,  $\frac{n^{s+1}}{s+1} < 1^s + 2^s + \cdots + n^s < \frac{(n+1)^{s+1}}{s+1}$ ; (武汉理工大学)
+
+\textsuperscript{new}\,4) 若  $\lambda = \sum_{k=1}^n \frac{1}{k}$ , 证明  $e^\lambda > n+1$ . (中国科学院)
+
+\BookLead{证} \phantomsection\label{sol:3.4.2:1}1) 只需证明  $f(x) \equiv x - \frac{1}{x} - 2\ln x < 0$ . 事实上,  $f(1) = 0$ . 而当  $0 < x < 1$  时,  $f'(x) = 1 + \frac{1}{x^2} - \frac{2}{x} = \frac{(x-1)^2}{x^2} > 0$ . 因此,  $f(x) < 0$  (当  $0 < x < 1$  时).
+
+\BookLead{注} 从证明看到, 该不等式对于  $x > 1$ , 有  $f(x) > 0$  成立. 若令  $x = \sqrt{t}$ , 以上两不等式还可统一写成  $\frac{\ln t}{t-1} \leq \frac{1}{\sqrt{t}}$  ( $t > 0, t \neq 1$ ). 这曾是一道国外赛题.
+
+2) 目标在于证明  $(0, 1)$  内
+
+\[
+\frac{f(1/x)}{f(x)} < x^2 \text{ 或 } \ln \frac{f(1/x)}{f(x)} < \ln x^2 = 2\ln x.
+\]
+
+事实上, 因  $f \searrow$ ,  $f'(x) < 0$ , 有  $f'(x) = -|f'(x)|$ ,
+
+\[
+\ln \frac{f(1/x)}{f(x)} = \ln f(1/x) - \ln f(x) \overset{\text{Lagrange 定理}}{=} \frac{f'(\xi)}{f(\xi)} \left( \frac{1}{x} - x \right).
+\]
+
+注意到  $0 < f(x) < |f'(x)| = -f'(x)$ ,  $\frac{f'(x)}{f(x)} < -1$ ,  $\frac{1}{x} - x > 0$  ( $0 < x < 1$ ), 再利用题 \BookLink{sol:3.4.2:1}{1)} 的结果, 知  $\ln \frac{f(1/x)}{f(x)} < x - \frac{1}{x} < 2\ln x$ . 证毕.

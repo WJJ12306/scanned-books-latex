@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+% 中文。Unit cylinder; cap and bottom are supplemental surfaces, z=3 and z=0.
+\path[fill=black!9] (0,3.65) ellipse[x radius=1,y radius=.33];
+\draw[axis] (0,3.65)--(0,4.52) node[above] {$z$};
+\draw[axis] (.99,0)--(2.05,0) node[right] {$y$};
+\draw[axis] (-.54,-.38)--(-1.7,-1.17) node[left] {$x$};
+\draw[guide] (0,0)--(0,3.65) (0,0)--(1,0) (0,0)--(-.54,-.38);
+\draw[curve] (0,3.65) ellipse[x radius=1,y radius=.33];
+\draw[guide] (1,0) arc[start angle=0,end angle=180,x radius=1,y radius=.33];
+\draw[curve] (-1,0) arc[start angle=180,end angle=360,x radius=1,y radius=.33];
+\draw[curve] (-1,0)--(-1,3.65) (1,0)--(1,3.65);
+\draw[edge line] (.72,3.84)--(1.35,4.08) node[right] {盖};
+\node[right] at (1,2.13) {$\Sigma$};\node at (.32,1.7) {$V$};
+\node[below right] at (0,0) {$O$};\node[above right] at (0,3.65) {$3$};
+\node[below right] at (1,0) {$1$};\node[below left] at (-.54,-.38) {$1$};
+\node[right] at (.0,-.67) {$x^2+y^2=1$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,50 @@
+\SourcePage{678}{660}
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.1.8}\textbf{* 例 7.1.8}\quad 计算积分 
+\[
+I(a) = \int_0^{\frac{\pi}{2}} \left( \ln \frac{1 + a \cos x}{1 - a \cos x} \right) \frac{dx}{\cos x}
+\]
+ ( $|a| < 1$ ).
+
+\BookLead{解 I} (利用积分号下求导.) 我们首先看到若能在积分号下求导,则问题很容易解决. 因为
+
+\[
+\begin{aligned}
+I'(a)
+&=\int_0^{\pi/2}\left(\ln\frac{1+a\cos x}{1-a\cos x}\right)'_a\frac{dx}{\cos x}
+=\int_0^{\pi/2}\frac{2}{1-a^2\cos^2 x}\,dx\\
+&\overset{t=\tan x}{=} \int_0^{+\infty}\frac{2\,dt}{(1-a^2)+t^2}
+=\left.\frac{2}{\sqrt{1-a^2}}\arctan\frac{t}{\sqrt{1-a^2}}\right|_0^{+\infty}
+=\frac{\pi}{\sqrt{1-a^2}}.
+\end{aligned}
+\BookTag{ex:7.1.8}{1}
+\]
+
+从 0 至  $a$  积分此式,即得  $I(a) = \pi \operatorname{arcsin} a$ .
+
+可见问题在于使被积函数变得符合积分号下求导的条件. 因为  $|a| < 1$ , 故  $1 - a \cos x > 0, 1 + a \cos x > 0, \frac{1 + a \cos x}{1 - a \cos x} > 0$ . 从而  $f(x, a) = \left( \ln \frac{1 + a \cos x}{1 - a \cos x} \right) \frac{1}{\cos x}$  在  $0 \leq x < \frac{\pi}{2}, -1 < a < 1$  上连续. 又因  $\forall a_0: |a_0| < 1$ ,
+
+\[
+\begin{aligned}
+&\lim_{\substack{x\to(\pi/2)^-\\a\to a_0}}
+  \left(\ln\frac{1+a\cos x}{1-a\cos x}\right)\frac{1}{\cos x}\\
+&\quad=\lim_{\substack{x\to(\pi/2)^-\\a\to a_0}}
+  \ln\left(1+\frac{2a\cos x}{1-a\cos x}\right)\frac{1}{\cos x}\\
+&\quad=\lim_{\substack{x\to(\pi/2)^-\\a\to a_0}}
+  \frac{2a\cos x}{1-a\cos x}\frac{1}{\cos x}=2a_0.
+\end{aligned}
+\]
+
+故若补充定义  $f\left(\frac{\pi}{2}, a\right) = 2a$ , 易知  $f(x, a)$  在  $0 \leq x \leq \frac{\pi}{2}, -1 < a < 1$  上连续. 另外, 当  $|a| < 1$  时,  $f_a'(x, a) = \frac{2}{1 - a^2 \cos^2 x} \rightarrow 2$  (当  $x \rightarrow \left(\frac{\pi}{2}\right)^-, a \rightarrow a_0$  时), 且  $f_a'\left(\frac{\pi}{2}, a\right) = 2$ . 易知如上补充定义后,  $f_a'(x, a)$  亦在  $0 \leq x \leq \frac{\pi}{2}, -1 < a < 1$  上连续. 总之, 补充定义之后, 积分值不变, 但变得可以在积分号下求导, 式\BookLink{eq:ex:7.1.8:1}{(1)}成立.
+
+\BookLead{解 II} (利用积分号下取积分.) 已知  $\int \frac{dx}{1 - x^2} = \frac{1}{2} \ln \frac{1 + x}{1 - x} + C$ , 从而
+
+\[
+\frac{1}{\cos x} \ln \frac{1 + a \cos x}{1 - a \cos x} = 2a \int_0^1 \frac{dy}{1 - (a^2 \cos^2 x) y^2} \left( 0 \leq x < \frac{\pi}{2}, |a| < 1 \right).
+\]
+
+故
+
+\[
+\begin{aligned} &\int_0^{\frac{\pi}{2}} \frac{1}{\cos x} \ln \frac{1 + a \cos x}{1 - a \cos x} dx \\ &= 2a \int_0^{\frac{\pi}{2}} dx \int_0^1 \frac{dy}{1 - (a^2 \cos^2 x) y^2} = 2a \int_0^1 dy \int_0^{\frac{\pi}{2}} \frac{dx}{1 - (a^2 \cos^2 x) y^2} \\ &\stackrel{\text{令 } t = \tan x}{=} a \int_0^1 \frac{\pi dy}{\sqrt{1 - a^2 y^2}} = \pi \operatorname{arcsin} (ay) \Big|_0^1 = \pi \operatorname{arcsin} a. \end{aligned}
+\]
+

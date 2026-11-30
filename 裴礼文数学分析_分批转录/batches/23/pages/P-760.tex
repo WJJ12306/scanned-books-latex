@@ -1,0 +1,81 @@
+\SourcePage{760}{742}
+\[
+\begin{aligned}
+ F(a, b, c) &= \iiint_V f(ax + by + cz) dx dy dz = \int_{-1}^1 f(\zeta \sqrt{a^2 + b^2 + c^2}) d\zeta \int_0^{2\pi} d\theta \int_0^{\sqrt{1-\zeta^2}} r dr \\
+ &= \pi \int_{-1}^1 f(\zeta \sqrt{a^2 + b^2 + c^2}) (1 - \zeta^2) d\zeta = \text{常数} \text{ (当 } \sqrt{a^2 + b^2 + c^2} = \text{(常数) 时).}
+ \end{aligned}
+\]
+
+因此,当  $(a, b, c) \in S$  (单位球面) 时,其值为
+
+\[
+F(a, b, c) \equiv \pi \int_{-1}^1 f(\zeta) (1 - \zeta^2) d\zeta = \text{定值.}
+\]
+
+可见  $S$  是  $F(a, b, c)$  的等值面. (实际上,以原点为中心的各个同心球面,各分别为一个等值面.)
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.2.20}\ensuremath{\ast}\,\textbf{例 7.2.20}\quad  $I = \iiint_{\Omega} \left( \frac{1}{yz} \frac{\partial F}{\partial x} + \frac{1}{xz} \frac{\partial F}{\partial y} + \frac{1}{xy} \frac{\partial F}{\partial z} \right) dx dy dz$ , 其中  $\Omega: 1 \leq yz \leq 2, 1 \leq xz \leq 2, 1 \leq xy \leq 2$ , 试将积分作下面的变换:  $u = yz, v = xz, w = xy$ , 要求变换后积分出现  $u, v, w$  和  $F$  关于  $u, v, w$  的偏导数 (假设  $F$  有连续的一阶偏导数). (北京大学)
+
+\BookLead{解} 令 $u=yz,\ v=xz,\ w=xy$。由于 $u,v,w>0$，$x,y,z$ 或全正，或全负。将 $\Omega$ 分为 $\Omega_+$ 与 $\Omega_-$，相应积分记为 $I_+$ 与 $I_-$。先在正分支上计算，则
+
+\[
+J^{-1} = \begin{vmatrix} 0 & z & y \\ z & 0 & x \\ y & x & 0 \end{vmatrix} = 2xyz = 2\sqrt{uvw}.
+\]
+
+(下面来看积分号下的微分式在变换下如何变形.) 因
+
+\[
+uvw = x^2 y^2 z^2, \quad x = \frac{\sqrt{uvw}}{u}, \quad y = \frac{\sqrt{uvw}}{v}, \quad z = \frac{\sqrt{uvw}}{w},
+\]
+
+可知  $x'_u = -\frac{\sqrt{uvw}}{2u^2}, \quad y'_u = \frac{\sqrt{uvw}}{2uv}, \quad z'_u = \frac{\sqrt{uvw}}{2uw}$ . 故
+
+\[
+2uF'_u = 2u(F'_x \cdot x'_u + F'_y \cdot y'_u + F'_z \cdot z'_u) = (-u^{-1}F'_x + v^{-1}F'_y + w^{-1}F'_z) \sqrt{uvw},
+\]
+
+由轮换对称性可知
+
+\[
+2vF'_v = (u^{-1}F'_x - v^{-1}F'_y + w^{-1}F'_z) \sqrt{uvw},
+\]
+
+\[
+2wF'_w = (u^{-1}F'_x + v^{-1}F'_y - w^{-1}F'_z) \sqrt{uvw},
+\]
+
+以上三式相加得
+
+\[
+2(uF'_u + vF'_v + wF'_w) = (u^{-1}F'_x + v^{-1}F'_y + w^{-1}F'_z) \sqrt{uvw}.
+\]
+
+因此,原积分号下的微分式
+
+\[
+u^{-1}F'_x + v^{-1}F'_y + w^{-1}F'_z = \frac{2}{\sqrt{uvw}} (uF'_u + vF'_v + wF'_w).
+\]
+
+原积分
+
+\[
+\begin{aligned}
+ I_+ &= \iiint_{\Omega'} \frac{2}{\sqrt{uvw}} (uF'_u + vF'_v + wF'_w) \cdot \frac{1}{2\sqrt{uvw}} du dv dw \\
+ &= \int_1^2 du \int_1^2 dv \int_1^2 \left( \frac{1}{vw} F'_u + \frac{1}{uw} F'_v + \frac{1}{uv} F'_w \right) dw.
+ \end{aligned}
+\]
+
+负分支上的逆映射为 $(x,y,z)=-\sqrt{uvw}(1/u,1/v,1/w)$，Jacobi 行列式绝对值与正分支相同。记 $f_-(u,v,w)=F(-\sqrt{uvw}/u,-\sqrt{uvw}/v,-\sqrt{uvw}/w)$，由于链式法则中 $x,y,z$ 对 $u,v,w$ 的偏导均反号，得
+\[
+I_-=-\int_1^2 du\int_1^2 dv\int_1^2
+\left(\frac{(f_-)'_u}{vw}+\frac{(f_-)'_v}{uw}+\frac{(f_-)'_w}{uv}\right)dw.
+\]
+因此 $I=I_++I_-$。
+
+\BookLead{提问} 在正分支的积分中，
+\[
+\int_1^2 du \int_1^2 dv \int_1^2 \frac{1}{uv} F'_w dw = \int_1^2 \frac{1}{u} du \int_1^2 \frac{1}{v} dv \int_1^2 F'_w dw = (\ln 2)^2 (F(2) - F(1))
+\]
+, 对吗?
+
+\BookLead{答} 不对，因 $F'_w=[F(x(u,v,w),y(u,v,w),z(u,v,w))]'_w$，它还依赖于 $(u,v)$ 的%

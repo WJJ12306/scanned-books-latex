@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+% Scaled principal section of an ellipsoid. The normal in the drawing plane
+% has direction -23 degrees, r has direction 13 degrees; OQ is normal to the plane.
+\coordinate (O) at (-1.62,.03);
+\coordinate (P) at (.71,.568);
+\coordinate (Q) at ($(O)+({337}:{2.391*cos(36)})$);
+\path[fill=black!7] ($(Q)+(-.62,-.19)+(67:2.05)$)
+ --($(Q)+(.60,.19)+(67:2.05)$)
+ --($(Q)+(.60,.19)+(247:1.39)$)
+ --($(Q)+(-.62,-.19)+(247:1.39)$)--cycle;
+% The ellipse uses conjugate radii OP and (0.6056,1.4268), the latter
+% parallel to the tangent at P. The displayed plane contains P and Q.
+\draw[edge line] ($(Q)+(-.62,-.19)+(67:2.05)$)
+ --($(Q)+(.60,.19)+(67:2.05)$)
+ --($(Q)+(.60,.19)+(247:1.39)$)
+ --($(Q)+(-.62,-.19)+(247:1.39)$)--cycle;
+\draw[guide] plot[domain=0:180,samples=74]
+ ({-1.62+2.33*cos(\x)+.6056*sin(\x)},{.03+.538*cos(\x)+1.4268*sin(\x)});
+\draw[curve] plot[domain=180:360,samples=74]
+ ({-1.62+2.33*cos(\x)+.6056*sin(\x)},{.03+.538*cos(\x)+1.4268*sin(\x)});
+\draw[edge line] ($(P)+(247:1.19)$)--($(Q)+(67:1.90)$);
+\draw[vector] (O)--(P)--++(13:1.65) node[right] {$\mathbf r$};
+\draw[vector] (P)--++(337:1.66) node[right] {$\mathbf n$};
+\draw[edge line] (O)--(Q);
+\draw[fine] ($(Q)+(157:.18)$)--++(67:.18)--++(337:.18);
+\draw[fine] ($(O)+(337:.43)$) arc(337:373:.43);
+\draw[fine] ($(P)+(337:.58)$) arc(337:373:.58);
+\fpoint{O}\fpoint{P}\fpoint{Q}
+\node[above left] at (O) {$(0,0,0)$};
+\node[below] at ($(O)!.47!(Q)$) {$\rho$};
+\node at ($(O)+(355:.67)$) {$\alpha$};
+\node at ($(P)+(355:.79)$) {$\alpha$};
+\end{tikzpicture}
+\end{document}

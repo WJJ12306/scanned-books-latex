@@ -1,0 +1,74 @@
+\SourceBoundary{326}{308}
+得欲证的\BookLink{eq:ex:4.3.40:1}{不等式（1）}。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.41}\textsuperscript{new}\,*\enspace*\,\textbf{例 4.3.41}\quad
+设 $f(x),g(x),\varphi(x)$ 均为 $[a,b]$ 上的连续函数，且 $g(x)$ 单调递增，$\varphi(x)\geq0$，若对于任意 $x\in[a,b]$（$a>0$），有
+\begin{equation*}
+f(x)\leq g(x)+\int_a^x\varphi(t)f(t)\,\mathrm{d}t.
+\BookTag{ex:4.3.41}{1}
+\end{equation*}
+试证：对于任意 $x\in[a,b]$，有
+\begin{equation*}
+f(x)\leq g(x)e^{\int_a^x\varphi(s)\,\mathrm{d}s}.
+\BookTag{ex:4.3.41}{2}
+\end{equation*}
+（浙江大学）
+
+\BookLead{证} $1^\circ$ 将\BookLink{eq:ex:4.3.41:1}{式（1）}两边同乘以 $\varphi(x)$（$\varphi(x)\geq0$），变形得
+\[
+g(x)\varphi(x)\geq\varphi(x)f(x)-\varphi(x)\int_a^x\varphi(t)f(t)\,\mathrm{d}t.
+\]
+令 $F(x)=\int_a^x\varphi(t)f(t)\,\mathrm{d}t$，则 $F'(x)=\varphi(x)f(x)$，上式可写为
+\[
+g(x)\varphi(x)\geq F'(x)-\varphi(x)F(x).
+\]
+两边同乘 $e^{-\int_a^x\varphi(s)\,\mathrm{d}s}$ 得
+\begin{equation*}
+\begin{aligned}
+g(x)\varphi(x)e^{-\int_a^x\varphi(s)\,\mathrm{d}s}
+&\geq F'(x)e^{-\int_a^x\varphi(s)\,\mathrm{d}s}
+-\varphi(x)e^{-\int_a^x\varphi(s)\,\mathrm{d}s}F(x)\\
+&=\left(e^{-\int_a^x\varphi(s)\,\mathrm{d}s}F(x)\right)'.
+\end{aligned}
+\BookTag{ex:4.3.41}{3}
+\end{equation*}
+两端 $x$ 改成 $t$，同时求积分得（注意到 $F(a)=0$）
+\begin{equation*}
+\int_a^x g(t)\varphi(t)e^{-\int_a^t\varphi(s)\,\mathrm{d}s}\,\mathrm{d}t
+\geq e^{-\int_a^x\varphi(s)\,\mathrm{d}s}F(x).
+\BookTag{ex:4.3.41}{4}
+\end{equation*}
+因 $g$ 单调递增，故 $t<x$ 时 $g(t)\leq g(x)$，而 $\varphi(t)e^{-\int_a^t\varphi(s)\,\mathrm{d}s}\geq0$，所以由\BookLink{eq:ex:4.3.41:4}{式（4）}，
+\[
+\begin{aligned}
+g(x)\int_a^x\varphi(t)e^{-\int_a^t\varphi(s)\,\mathrm{d}s}\,\mathrm{d}t
+&\geq\int_a^x g(t)\varphi(t)e^{-\int_a^t\varphi(s)\,\mathrm{d}s}\,\mathrm{d}t\\
+&\geq e^{-\int_a^x\varphi(s)\,\mathrm{d}s}F(x),
+\end{aligned}
+\]
+即
+\begin{equation*}
+g(x)\int_a^x\varphi(t)e^{-\int_a^t\varphi(s)\,\mathrm{d}s}\,\mathrm{d}t
+\geq e^{-\int_a^x\varphi(s)\,\mathrm{d}s}F(x).
+\BookTag{ex:4.3.41}{5}
+\end{equation*}
+两边同乘 $e^{\int_a^x\varphi(s)\,\mathrm{d}s}$（并注意到当 $a\leq t\leq x$ 时，$e^{\int_a^x\varphi(s)\,\mathrm{d}s}\cdot e^{-\int_a^t\varphi(s)\,\mathrm{d}s}=e^{\int_t^x\varphi(s)\,\mathrm{d}s}$），知
+\[
+\begin{aligned}
+e^{\int_a^x\varphi(s)\,\mathrm{d}s}\cdot g(x)\int_a^x\varphi(t)e^{-\int_a^t\varphi(s)\,\mathrm{d}s}\,\mathrm{d}t
+&=g(x)\int_a^x\varphi(t)e^{\int_t^x\varphi(s)\,\mathrm{d}s}\,\mathrm{d}t\\
+&=-g(x)\int_a^x\left(e^{\int_t^x\varphi(s)\,\mathrm{d}s}\right)'_t\,\mathrm{d}t\\
+&=-g(x)+g(x)e^{\int_a^x\varphi(s)\,\mathrm{d}s}.
+\end{aligned}
+\]
+因此，\BookLink{eq:ex:4.3.41:5}{式（5）}变为
+\begin{equation*}
+-g(x)+g(x)e^{\int_a^x\varphi(s)\,\mathrm{d}s}\geq F(x).
+\BookTag{ex:4.3.41}{6}
+\end{equation*}
+于是由\BookLink{eq:ex:4.3.41:1}{式（1）}和\BookLink{eq:ex:4.3.41:6}{式（6）}知 $f(x)\leq g(x)+F(x)\leq g(x)e^{\int_a^x\varphi(s)\,\mathrm{d}s}$，\BookLink{eq:ex:4.3.41:2}{式（2）}获证。
+
+\BookLead{点评} 该题技巧性高，极富挑战性。张祖锦的解法十分精巧，编写时基本上采用了他的思路。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:variable:1}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{练习 1}\quad
+求积分的极限：$\lim_{x\to+\infty}x^m\int_0^{1/x}\sin t^2\,\mathrm{d}t$（其中 $m$ 为任意整数）。（南开大学）

@@ -1,0 +1,58 @@
+\SourcePage{607}{589}%
+微，导出 $z=f(x,y)g(x,y)$ 在 $(x_0,y_0)$ 处可微。
+
+\BookLead{再提示}
+\[
+\begin{aligned}
+z_x'(x_0,y_0)
+&=\lim_{x\to x_0}\frac{f(x,y_0)g(x,y_0)-0}{x-x_0}\\
+&=\lim_{x\to x_0} f(x,y_0)\left(\frac{g(x,y_0)-0}{x-x_0}\right)\\
+&=Ag_x'(x_0,y_0).
+\end{aligned}
+\]
+同理 $z_y'(x_0,y_0)=Ag_y'(x_0,y_0)$。这时有 $\Delta z=f(x,y)g(x,y)=(A+\alpha)g(x,y)$，其中 $\alpha\to0$（当 $\rho\to0$ 时）。于是
+\[
+\begin{aligned}
+&\frac1\rho[\Delta z-z_x'(x_0,y_0)\Delta x-z_y'(x_0,y_0)\Delta y]\\
+&=\frac1\rho[(A+\alpha)g(x,y)-Ag_x'(x_0,y_0)\Delta x-Ag_y'(x_0,y_0)\Delta y]\\
+&=\frac A\rho[g(x,y)-g_x'(x_0,y_0)\Delta x-g_y'(x_0,y_0)\Delta y]
+  +\frac\alpha\rho g(x,y)\longrightarrow0\quad(\text{当 }\rho\to0\text{ 时}).
+\end{aligned}
+\]
+由 $g$ 在 $(x_0,y_0)$ 处可微，第一项 $\to0$；由 $|g(x,y)|\leq M\rho$ 知第二项 $\to0$（当 $\rho\to0$ 时）。故 $z=f(x,y)g(x,y)$ 在 $(x_0,y_0)$ 处可微。
+
+\BookExercise[\BookPrintMark{☆} ]{6.2.24} 设 $f_x',f_y'$ 在 $(x_0,y_0)$ 的某个邻域里存在，在 $(x_0,y_0)$ 的某个空心邻域里 $f_{xy}''$ 存在，且 $\lim_{(x,y)\to(x_0,y_0)} f_{xy}''(x,y)$ 存在，试证：$f_{xy}''$ 在 $(x_0,y_0)$ 处连续，$f_{yx}''(x_0,y_0)$ 存在，且 $f_{yx}''(x_0,y_0)=f_{xy}''(x_0,y_0)$。
+
+\BookLead{提示} 根据\BookLink{ex:6.2.8}{例 6.2.8}，只需两混合偏导数 $f_{yx}'',f_{xy}''$ 其中一个在 $(x_0,y_0)$ 处连续即可。因已知
+\[
+\lim_{(x,y)\to(x_0,y_0)} f_{xy}''(x,y)\overset{\text{存在}}{=}A,
+\]
+故只需证明 $f_{xy}''(x_0,y_0)$ 存在，且等于 $A$。
+
+\BookLead{再提示} 先证 $f_x'(x_0,y)$ 在 $y=y_0$ 处连续。由已知极限，存在充分小的矩形邻域，使其中除中心外 $|f_{xy}''|\leq M$。对邻域内 $x\ne x_0$，由 Lagrange 微分中值定理有 $|f_x'(x,y)-f_x'(x,y_0)|\leq M|y-y_0|$。对 $x\mapsto f(x,y)-f(x,y_0)$ 再用中值定理，取从 $x_0$ 到 $x_0+h$ 的差商并令 $h\to0$，即得 $|f_x'(x_0,y)-f_x'(x_0,y_0)|\leq M|y-y_0|$。于是可对 $f_x'(x_0,\cdot)$ 在 $y_0$ 与 $y$ 之间用 Lagrange 微分中值定理，取介于二者之间的 $\xi$，使
+\[
+f_x'(x_0,y)-f_x'(x_0,y_0)=f_{xy}''(x_0,\xi)(y-y_0).
+\]
+因此
+\[
+f_{xy}''(x_0,y_0)=\lim_{y\to y_0}\frac{f_x'(x_0,y)-f_x'(x_0,y_0)}{y-y_0}
+=\lim_{\xi\to y_0}f_{xy}''(x_0,\xi)=A.
+\]
+
+\section{多元 Taylor 公式·凸函数·几何应用·极值}\label{sec:6.3}
+
+\BookLead{导读} 本节中的\CJKunderwave{几何应用}与\CJKunderwave{极值}两部分是各类考试热点，适合各类读者。多元 Taylor 公式及凸函数主要适合数学院系学生，非数学院系学生不作太多要求。
+
+\BookHeading{＊一、多元 Taylor 公式}
+
+这里只讨论 Taylor 公式的唯一性及 Taylor 公式的某些应用。求初等函数的展开，一般不感觉困难，此处从略。
+
+\BookExample{6.3.1}（Taylor 公式的唯一性） 假设 $f(x,y)$ 具有 $n+1$ 阶连续偏导数，若用某种方法得到展开式
+\[
+f(x,y)=\sum_{i+j=0}^{n}A_{ij}(x-x_0)^i(y-y_0)^j+o(\rho^n),\BookTag{6.3.1}{1}
+\]
+其中 $\rho=\sqrt{(x-x_0)^2+(y-y_0)^2}$，则必有
+\[
+A_{ij}=\frac{C_{i+j}^i}{(i+j)!}\left.\frac{\partial^{i+j}}{\partial x^i\partial y^j}f(x,y)\right|_{(x_0,y_0)}
+=\frac1{i!\,j!}\frac{\partial^{i+j}}{\partial x^i\partial y^j}f(x_0,y_0).
+\]

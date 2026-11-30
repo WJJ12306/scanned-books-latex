@@ -1,0 +1,46 @@
+\SourcePage{814}{796}
+\[
+\frac{(2x - a)^2}{a^2} + \frac{(2z)^2}{a^2 + b^2} = 1.
+\]
+
+令  $\frac{2x - a}{a} = r \cos \theta$ ,  $\frac{2z}{\sqrt{a^2 + b^2}} = r \sin \theta$ , 代入可知  $r = 1$ . 于是
+
+\[
+x = \frac{a}{2} (1 + \cos \theta), z = \frac{\sqrt{a^2 + b^2}}{2} \sin \theta.
+\]
+
+进而 $y = \frac{b}{2}(1-\cos\theta)$。由 $z>0$ 取 $0<\theta<\pi$。
+
+\[
+x'(\theta) = -\frac{a}{2} \sin \theta, x'^2(\theta) = \frac{a^2}{4} \sin^2 \theta.
+\]
+
+类似有  $y'^2(\theta) = \frac{b^2}{4} \sin^2 \theta, z'^2(\theta) = \frac{1}{4} (a^2 + b^2) \cos^2 \theta$ . 因此
+
+\[
+ds = \sqrt{x'^2(\theta) + y'^2(\theta) + z'^2(\theta)} d\theta = \frac{1}{2} \sqrt{a^2 + b^2} d\theta.
+\]
+
+\[
+\begin{aligned} \text{(原积分)} I &= \int_0^\pi \left[ \frac{1}{4} \sin^2 \theta + \frac{\sqrt{2}}{4} \sin \theta \cdot (1 + \cos \theta) + \frac{\sqrt{2}}{4} \sin \theta (1 - \cos \theta) \right] \cdot \frac{\sqrt{a^2 + b^2}}{2}\,d\theta \\ &= \frac{1}{16}\sqrt{a^2+b^2}(\pi+8\sqrt2). \end{aligned}
+\]
+
+\BookExercise{7.3.5} 计算圆柱面  $x^2 + y^2 = Rx$（$R>0$）被曲面  $x^2 + y^2 + z^2 = R^2$  所截部分的面积.
+
+\BookLead{提示} 可参看\BookLink{exercise:7.3.3}{练习 7.3.3}中的\BookLink{fig:7.3.13}{图 7.3.13},其中(a)为投影情况,(b)图描述了上半部分的情况.因上下对称,前后对称,只需求出第一卦限内的部分乘 4 即可.利用元素法,柱面面积可表示为第一型曲线积分.
+
+\BookLead{再提示} 第一卦限的部分在  $xOy$  平面上的投影为  $x^2 + y^2 = Rx$  的上半圆.在此半圆上任取一点  $(x, y)$ ,作弧长元素  $ds$ ,上半柱面截下的部分对应一无限狭窄的长条矩形,面积  $z ds = \sqrt{R^2 - x^2 - y^2} ds$ . 因而整个面积:  $S = 4 \int_C \sqrt{R^2 - x^2 - y^2} ds$ , 其中  $C$  为  $x^2 + y^2 = Rx$  之上半圆. 取点  $\left(\frac{R}{2}, 0\right)$  作极点,引入极坐标  $x = \frac{R}{2} \cos \theta + \frac{R}{2}$ ,  $y = \frac{R}{2} \sin \theta$ . 于是
+
+\[
+S = 4 \int_0^{\pi} \sqrt{R^2 - Rx} \cdot \frac{R}{2} d\theta = 4R^2 \cdot \frac{1}{2} \int_0^{\pi} \sqrt{\frac{1 - \cos \theta}{2}} d\theta = 4R^2 \int_0^{\pi} \sin \frac{\theta}{2} d\frac{\theta}{2} = 4R^2.
+\]
+
+\BookExercise{7.3.6} 设在力场  $\mathbf{F} = (x + 2y + 4, 4x - 2y, 3x + z)$  中有质量为 $M$ 的质点沿椭圆  $C: (3x + 2y - 5)^2 + (x - y + 1)^2 = a^2$ ,  $z = 4(a > 0)$  移动一周(从  $z$  轴 +  $\infty$  点看去,为逆时针方向),试求力  $\mathbf{F}$  所做的功.(南京航空航天大学)
+
+\BookLead{提示}  $W = \int_{C^+} (x + 2y + 4) dx + (4x - 2y) dy + (3x + z) dz$ ,在  $C$  上  $z = 4$ ,第三项  $dz = 0$ ,只剩前两项.
+
+\BookLead{再提示}  $W \stackrel{\text{Green 公式}}{=}\iint_D (4 - 2) dx dy$ ,其中  $D$  为  $(3x + 2y - 5)^2 + (x - y + 1)^2 \leq a^2$ . 令  $\xi = 3x + 2y - 5$ ,  $\eta = x - y + 1$ , 则  $|J| = \frac{1}{5}$ ,  $W = 2 \iint_{\xi^2 + \eta^2 \leq a^2} \frac{1}{5} d\xi d\eta = \frac{2}{5} \pi a^2$ .
+
+\BookExercise{7.3.7} 计算双纽线  $(x^2 + y^2)^2 = a^2(x^2 - y^2)$  所围的面积 ( $a > 0$ ).
+
+\BookLead{提示} \BookLink{ex:7.3.11}{例 7.3.11}前之“要点”中\BookLink{eq:sec:7.3:green:B}{公式(B)}四种算法均可.

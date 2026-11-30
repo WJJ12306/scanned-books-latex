@@ -1,0 +1,58 @@
+\SourcePage{810}{792}
+\[
+\int_{(0,0)}^{(z,1)} 3x^2 y dx + (x^3 + C(y)) dy = \int_{(0,0)}^{(1,z)} 3x^2 y dx + (x^3 + C(y)) dy. \BookTag{exercise:ex:7.3.22:1}{3}
+\]
+
+左端:采用折线路径: $(0,0) \rightarrow (z,0) \rightarrow (z,1)$ . 在 $(0,0) \rightarrow (z,0)$  上: $y \equiv 0, dy = 0$ , 积分为 0; 在 $(z,0) \rightarrow (z,1)$  上: $x \equiv z, dx = 0$ . 故
+
+\[
+\begin{aligned} \text{\BookLink{eq:exercise:ex:7.3.22:1:3}{式(3)} 左端} &= \left( \int_{(0,0)}^{(z,0)} + \int_{(z,0)}^{(z,1)} \right) [3x^2 y dx + (x^3 + C(y)) dy] \\ &= 0 + \int_0^1 [z^3 + C(y)] dy = z^3 + \int_0^1 C(y) dy. \end{aligned}
+\]
+
+类似地,\BookLink{eq:exercise:ex:7.3.22:1:3}{式(3)} 右端 =  $\int_0^z (1^3 + C(y)) dy = z + \int_0^z C(y) dy$ .
+
+故\BookLink{eq:exercise:ex:7.3.22:1:3}{式(3)} 变为
+
+\[
+z^3 + \int_0^1 C(y) dy = z + \int_0^z C(y) dy.
+\]
+
+由\BookLink{eq:exercise:ex:7.3.22:1:2}{式(2)}知  $C(y)$  连续,故上式可对  $z$  求导,解得  $C(z) = 3z^2 - 1$ . 代回\BookLink{eq:exercise:ex:7.3.22:1:2}{(2)}得
+
+\[
+Q(x, y) = x^3 + C(y) = x^3 + 3y^2 - 1 \ (\forall (x, y) \in \mathbf{R}^2).
+\]
+
+\BookLead{注} 不难验证:答案满足积分与路径无关的条件以及等\BookLink{eq:exercise:ex:7.3.22:1:1}{式(1)}.
+
+\BookHeading{b. 利用原函数求积分}
+
+\BookExample{7.3.23} 计算积分  $I = \int_{L^+} \frac{(1 + \sqrt{x^2 + y^2}) (x dx + y dy)}{x^2 + y^2}$ , 其中  $L^+$  是不通过原点,从点  $A(1, 0)$ , 到  $B(0, 2)$  的分段光滑曲线.
+
+\BookLead{解 I} 因为
+
+\[
+\begin{aligned} & \frac{(1 + \sqrt{x^2 + y^2}) (x dx + y dy)}{x^2 + y^2} \\ &= \left( \frac{1}{x^2 + y^2} + \frac{1}{\sqrt{x^2 + y^2}} \right) \frac{1}{2} d(x^2 + y^2) \\ &= \frac{1}{2} \frac{d(x^2 + y^2)}{x^2 + y^2} + \frac{1}{2} \frac{d(x^2 + y^2)}{\sqrt{x^2 + y^2}} \\ &= d \ln(x^2 + y^2)^{\frac{1}{2}} + d \sqrt{x^2 + y^2} = d(\sqrt{x^2 + y^2} + \ln \sqrt{x^2 + y^2}), \end{aligned}
+\]
+
+即  $u = \sqrt{x^2 + y^2} + \ln \sqrt{x^2 + y^2}$  是原函数,故积分与路径无关.
+
+\[
+I = u(B) - u(A) = (\sqrt{x^2 + y^2} + \ln \sqrt{x^2 + y^2}) \Big|_{(1,0)}^{(0,2)} = 1 + \ln 2.
+\]
+
+\BookLead{解 II} 设  $du = \frac{(1 + \sqrt{x^2 + y^2}) (x dx + y dy)}{x^2 + y^2}$ , 即
+
+\[
+\frac{\partial u}{\partial x} = \frac{1 + \sqrt{x^2 + y^2}}{x^2 + y^2} x, \BookTag{ex:7.3.23}{1}
+\]
+
+\[
+\frac{\partial u}{\partial y} = \frac{1 + \sqrt{x^2 + y^2}}{x^2 + y^2} y. \BookTag{ex:7.3.23}{2}
+\]
+
+由\BookLink{eq:ex:7.3.23:1}{(1)}知
+
+\[
+u(x, y) = \int \frac{1 + \sqrt{x^2 + y^2}}{x^2 + y^2} x dx = \ln \sqrt{x^2 + y^2} + \sqrt{x^2 + y^2} + C(y). \BookTag{ex:7.3.23}{3}
+\]

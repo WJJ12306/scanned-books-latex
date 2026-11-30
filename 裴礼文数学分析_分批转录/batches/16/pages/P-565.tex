@@ -1,0 +1,50 @@
+\SourcePage{565}{547}
+\BookExercise[※\,]{5.4.18} 设  $T_n(x)$  为  $n$  阶三角多项式:  $T_n(x) \equiv \frac{\alpha_0}{2} + \sum_{k=1}^n (\alpha_k \cos kx + \beta_k \sin kx)$ . 试证:
+
+1)  $\max_{-\pi \leq x \leq \pi} |T_n'(x)| \leq n^2 \max_{-\pi \leq x \leq \pi} |T_n(x)|$  ( $n > 1$ ), 当  $\alpha_0 \geq 0$  时, 对  $n = 1$  也成立;
+2) 若  $\alpha_{n-1} = 1$ , 则  $\max_{-\pi \leq x \leq \pi} |T_n(x)| \geq \frac{\pi}{4}$  ( $n > 1$ ).
+
+\BookLead{提示} 1) 可应用 Cauchy 不等式. 2) 可考虑积分  $\int_{-\pi}^{\pi} T_n(x) \cos(n-1)x dx$ .
+
+\BookLead{证} 1)  $|T_n'(x)| = \left| \sum_{k=1}^n k(-\alpha_k \sin kx + \beta_k \cos kx) \right| \leq n \sum_{k=1}^n (|\alpha_k| |\sin kx| + |\beta_k| |\cos kx|)$ .
+
+可用多种方法证明下面的不等式, 例如应用 Cauchy 不等式:
+
+\[
+|\alpha_k| |\sin kx| + |\beta_k| |\cos kx| \leq (\alpha_k^2 + \beta_k^2)^{\frac{1}{2}} (\sin^2 kx + \cos^2 kx)^{\frac{1}{2}} = (\alpha_k^2 + \beta_k^2)^{\frac{1}{2}} \cdot 1.
+\]
+
+\[
+\begin{aligned} |T_n'(x)| &\leq n \sum_{k=1}^n 1 \cdot (\alpha_k^2 + \beta_k^2)^{\frac{1}{2}} \stackrel{\text{Cauchy 不等式}}{\leq} n \sqrt{n} \left[ \sum_{k=1}^n (\alpha_k^2 + \beta_k^2) \right]^{\frac{1}{2}} \\ &\leq n \sqrt{n} \left[ \frac{\alpha_0^2}{2} + \sum_{k=1}^n (\alpha_k^2 + \beta_k^2) \right]^{\frac{1}{2}} \leq n \sqrt{n} \left( \frac{1}{\pi} \int_{-\pi}^{\pi} T_n^2(x) dx \right)^{\frac{1}{2}} \\ &\leq n \sqrt{n} \max_{-\pi \leq x \leq \pi} |T_n(x)| \cdot \sqrt{2}. \end{aligned}
+\]
+
+当  $n \geq 2$  时,  $|T_n'(x)| \leq n^2 \max_{-\pi \leq x \leq \pi} |T_n(x)|$  ( $\forall x \in [-\pi, \pi]$ ).
+
+因此, 当  $n \geq 2$  时, 有  $\max_{-\pi \leq x \leq \pi} |T_n'(x)| \leq n^2 \max_{-\pi \leq x \leq \pi} |T_n(x)|$ .
+
+当  $n = 1$  时, 可直接验证: 当  $\alpha_0 \geq 0$  时, 不等式成立. 若 $\alpha_1=\beta_1=0$，导数恒为零。否则记 $r=\sqrt{\alpha_1^2+\beta_1^2}$，取 $\sin\theta_1=\alpha_1/r,\ \cos\theta_1=\beta_1/r$。于是
+\[
+T_1'(x)=-\alpha_1\sin x+\beta_1\cos x
+=r\left(-\frac{\alpha_1}{r}\sin x+\frac{\beta_1}{r}\cos x\right)
+=r\cos(x+\theta_1).
+\]
+
+\[
+T_1(x) = \frac{\alpha_0}{2} + \alpha_1 \cos x + \beta_1 \sin x = \frac{\alpha_0}{2} + \sqrt{\alpha_1^2 + \beta_1^2} \sin(x + \theta_1).
+\]
+
+所以当  $\alpha_0 \geq 0$  时,  $\max_{-\pi \leq x \leq \pi} |T_1'(x)| = \sqrt{\alpha_1^2 + \beta_1^2} \leq \left| \frac{\alpha_0}{2} \right| + \sqrt{\alpha_1^2 + \beta_1^2} = \max_{-\pi \leq x \leq \pi} |T_1(x)|$ .
+
+2) 设  $n > 1$ , 因已知  $\alpha_{n-1} = 1$ , 那么
+
+\[
+\begin{aligned} 1 &= \alpha_{n-1} = \frac{1}{\pi} \int_{-\pi}^{\pi} T_n(x) \cos(n-1)x dx \leq \frac{1}{\pi} \int_{-\pi}^{\pi} |T_n(x)| |\cos(n-1)x| dx \\ &\leq \max_{-\pi \leq x \leq \pi} |T_n(x)| \cdot \frac{1}{\pi} \int_{-\pi}^{\pi} |\cos(n-1)x| dx \overset{\text{见下}}{=} \max_{-\pi \leq x \leq \pi} |T_n(x)| \cdot \frac{4}{\pi}. \end{aligned}\BookTag{5.4.18-exercise}{1}
+\]
+
+(因为其中:
+
+\[
+\begin{aligned} \int_{-\pi}^{\pi} |\cos(n-1)x| dx &= \frac{1}{n-1} \int_{-(n-1)\pi}^{(n-1)\pi} |\cos t| dt = \frac{2}{n-1} \int_0^{(n-1)\pi} |\cos t| dt \\ &\overset{|\cos t|\text{ 的周期为 }\pi}{=}2 \int_0^{\pi} |\cos t| dt = 4. \end{aligned}
+\]
+
+因此, 式\BookLink{eq:5.4.18-exercise:1}{（1）}最后的等号成立. ) 结论 2) 获证.

@@ -1,0 +1,61 @@
+\SourcePage{563}{545}
+4) 若  $f(x)$  是以  $2\pi$  为周期的连续函数, 则当  $n \rightarrow \infty$  时  $\sigma_n(x) \rightrightarrows f(x)$  于  $[-\pi, \pi]$  上。
+
+\BookLead{证} 1) 
+\[
+2\sin \frac{x}{2} \sum_{k=0}^{n-1} \sin\left(k + \frac{1}{2}\right)x = \sum_{k=0}^{n-1} [\cos kx - \cos(k+1)x] = 1 - \cos nx = 2\sin^2 \frac{nx}{2}.
+\]
+
+所以 
+\[
+\sum_{k=0}^{n-1} D_k(x) = \frac{\sum_{k=0}^{n-1} \sin\left(k + \frac{1}{2}\right)x}{2\sin \frac{x}{2}} = \frac{\sin^2 \frac{nx}{2}}{2\sin^2 \frac{x}{2}}. \BookTag{5.4.16-exercise}{1}
+\]
+
+2)
+\[
+\begin{aligned}
+&\frac{1}{2n\pi} \int_{-\pi}^{\pi} \left( \frac{\sin \frac{nx}{2}}{\sin \frac{x}{2}} \right)^2 dx \stackrel{\text{\BookLink{eq:5.4.16-exercise:1}{式（1）}}}{=} \frac{1}{2n\pi} \int_{-\pi}^{\pi} 2\sum_{k=0}^{n-1} D_k(x)\,dx\\
+ &=\frac{1}{2n\pi} \sum_{k=0}^{n-1} \int_{-\pi}^{\pi} 2D_k(x)\,dx\\
+ &= \frac{1}{2n\pi} \sum_{k=0}^{n-1} \int_{-\pi}^{\pi} 2 \left( \frac{1}{2} + \sum_{i=1}^k \cos ix \right) dx=1.
+\end{aligned}\BookTag{5.4.16-exercise}{2}
+\]
+
+3) 
+\[
+\forall \delta: 0 < \delta < \pi, \frac{1}{n\pi} \int_{\delta}^{\pi} \left( \frac{\sin \frac{nx}{2}}{\sin \frac{x}{2}} \right)^2 dx \stackrel{\text{分子放大}}{\leq} \frac{1}{n\pi} \frac{\pi - \delta}{\sin^2 \frac{\delta}{2}} \rightarrow 0 \ (n \rightarrow \infty) . \BookTag{5.4.16-exercise}{3}
+\]
+
+4)  $S_n(x) = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t) \frac{\sin\left(n + \frac{1}{2}\right)t}{2\sin \frac{t}{2}} dt = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t) D_n(t) dt,$ 
+
+\[
+\sigma_n(x) = \frac{1}{n} \sum_{k=0}^{n-1} S_k(x) = \frac{1}{n\pi} \sum_{k=0}^{n-1} \int_{-\pi}^{\pi} f(x+t) D_k(t) dt = \frac{1}{n\pi} \int_{-\pi}^{\pi} f(x+t) \sum_{k=0}^{n-1} D_k(t) dt
+\]
+\[
+\stackrel{\text{\BookLink{eq:5.4.16-exercise:1}{式（1）}}}{=} \frac{1}{2n\pi} \int_{-\pi}^{\pi} f(x+t) \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt. \BookTag{5.4.16-exercise}{4}
+\]
+
+另一方面, (利用拟合法的思想) 由\BookLink{eq:5.4.16-exercise:2}{式（2）}两端同乘  $f(x)$ , 可得
+
+\[
+f(x) = \frac{1}{2n\pi} \int_{-\pi}^{\pi} f(x) \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt. \BookTag{5.4.16-exercise}{5}
+\]
+
+\BookLink{eq:5.4.16-exercise:4}{（4）}、\BookLink{eq:5.4.16-exercise:5}{（5）} 两式相减得
+
+\[
+\sigma_n(x) - f(x) = \frac{1}{2n\pi} \int_{-\pi}^{\pi} [f(x+t) - f(x)] \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt. \BookTag{5.4.16-exercise}{6}
+\]
+
+因为 $f(x)$ 连续且有周期 $2\pi$, 知(有界):  $\exists M > 0$ , 当  $x \in [-\pi, \pi]$  时, 恒有
+
+\[
+|f(x)| \leq M. \BookTag{5.4.16-exercise}{7}
+\]
+
+根据 Cantor 定理，$f$ 在 $[-2\pi,2\pi]$ 一致连续. 故  $\forall \varepsilon > 0, \exists \delta: \pi > \delta > 0$ , 当  $|t| < \delta$  时, 只要 $x\in[-\pi,\pi]$ , 则恒有
+
+\[
+|f(x+t) - f(x)| \leq \frac{\varepsilon}{3}. \BookTag{5.4.16-exercise}{8}
+\]
+
+为了证明: (当  $n \rightarrow \infty$  时)  $\sigma_n(x) \rightrightarrows f(x)$ , 只需证明:  $\forall \varepsilon > 0, \exists N > 0$ , 当  $n > N$  时,

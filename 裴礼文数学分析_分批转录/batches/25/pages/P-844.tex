@@ -1,0 +1,63 @@
+\SourcePage{844}{826}
+其中  $f, g$  是有二阶连续偏导数的函数,  $\cos \alpha, \cos \beta, \cos \gamma$  为  $S$  上单位法向量的方向余弦( $C$  的方向与  $S$  的法线方向成右手系).(同济大学)
+
+\BookLead{提示} 原式左端利用\BookLink{eq:sec:7.4:stokes:A}{Stokes 公式}, 代入后行列式按第一行展开, 可得三项:
+
+\[
+\begin{vmatrix} \cos \alpha & \cos \beta & \cos \gamma \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} = \begin{vmatrix} \cos \alpha & \cos \beta & \cos \gamma \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ f \frac{\partial g}{\partial x} & f \frac{\partial g}{\partial y} & f \frac{\partial g}{\partial z} \end{vmatrix} = I_1 + I_2 + I_3,
+\]
+
+其中
+
+\[
+\begin{aligned} I_1 &= \cos \alpha \left[ \frac{\partial}{\partial y} \left( f \frac{\partial g}{\partial z} \right) - \frac{\partial}{\partial z} \left( f \frac{\partial g}{\partial y} \right) \right] \\ &= \cos \alpha \left( \frac{\partial f}{\partial y} \cdot \frac{\partial g}{\partial z} + f \cdot \frac{\partial^2 g}{\partial y \partial z} - \frac{\partial f}{\partial z} \cdot \frac{\partial g}{\partial y} - f \cdot \frac{\partial^2 g}{\partial z \partial y} \right) \\ &= \cos \alpha \left( \frac{\partial f}{\partial y} \cdot \frac{\partial g}{\partial z} - \frac{\partial f}{\partial z} \cdot \frac{\partial g}{\partial y} \right) = \cos \alpha \begin{vmatrix} \frac{\partial f}{\partial y} & \frac{\partial f}{\partial z} \\ \frac{\partial g}{\partial y} & \frac{\partial g}{\partial z} \end{vmatrix}. \end{aligned}
+\]
+
+同理写出另外两项. 原式右端按第三行展开, 得证.
+
+\BookExample{7.4.26} 计算曲线积分
+
+\[
+I = \int_{L^+} (x^2 - yz) \, dx + (y^2 - xz) \, dy + (z^2 - xy) \, dz,
+\]
+
+其中  $L^+$  是从点  $A(1, 0, 0)$  至  $B(1, 0, 2)$  的光滑曲线.
+
+\BookLead{解} (利用积分与路径无关.) 这里  $P = x^2 - yz, Q = y^2 - xz, R = z^2 - xy,$  满足积分与路径无关的条件:
+
+\[
+\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} = -z, \quad \frac{\partial R}{\partial y} = \frac{\partial Q}{\partial z} = -x, \quad \frac{\partial P}{\partial z} = \frac{\partial R}{\partial x} = -y.
+\]
+
+积分与路径无关. 取  $\overline{AB}$  作为积分路径, 故  $I = \int_0^2 z^2 \, dz = \frac{8}{3}$ . (因为  $\overline{AB}$ 上：$x\equiv1,\ y\equiv0$ , 因此  $dx \equiv dy \equiv 0$ ).
+
+\Needspace{5\baselineskip}\BookNewExample{7.4.27} 求曲线积分:
+
+\[
+I = \int_L (y - z) \, dx + (z - x) \, dy + (x - y) \, dz, \BookTag{ex:7.4.27}{1}
+\]
+
+这里曲线  $L$  是两球面:
+
+\[
+x^2 + y^2 + z^2 = 1 \BookTag{ex:7.4.27}{2}
+\]
+
+与 
+\[
+(x - 1)^2 + (y - 1)^2 + (z - 1)^2 = 4 \BookTag{ex:7.4.27}{3}
+\]
+
+的交线, 积分方向从  $z$  轴正向看为逆时针.(北京大学)
+
+\BookLead{解 I} (用 Stokes 公式.) \BookLink{eq:ex:7.4.27:3}{式(3)}改写为
+
+\[
+(x^2 - 2x + 1) + (y^2 - 2y + 1) + (z^2 - 2z + 1) = 4. \BookTag{ex:7.4.27}{4}
+\]
+
+\BookLink{eq:ex:7.4.27:2}{式(2)}代入\BookLink{eq:ex:7.4.27:4}{(4)}得
+
+\[
+x + y + z = 0. \BookTag{ex:7.4.27}{5}
+\]

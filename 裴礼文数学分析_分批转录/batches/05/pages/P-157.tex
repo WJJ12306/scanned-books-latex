@@ -1,0 +1,90 @@
+\SourcePage{157}{139}
+\BookHeading{一、问题的提出}
+
+若  $f(x) = ax$ , 则
+
+\[
+f(x+y) = a(x+y) = ax + ay = f(x) + f(y) \quad (\forall x, y \in \mathbf{R}).
+\]
+
+这就是说,一次齐次函数  $f(x) = ax$  满足函数方程
+
+\begin{equation*}
+f(x+y) = f(x) + f(y) \quad (\forall x, y \in \mathbf{R}).
+\BookTag{2.4.I}{A}
+\end{equation*}
+
+同样,容易验证函数  $f(x) = a^x$  ( $a > 0$ ),  $g(x) = \log_a x$  （$a>0$，$a\ne1$），$h(x) = x^a$ ,  $i(x) = \cos ax$  与  $j(x) = \text{ch} ax$  分别满足方程:
+
+\begin{equation*}
+f(x+y) = f(x) \cdot f(y) \quad (\forall x, y \in \mathbf{R}),
+\BookTag{2.4.I}{B}
+\end{equation*}
+
+\begin{equation*}
+f(x \cdot y) = f(x) + f(y) \quad (\forall x, y > 0),
+\BookTag{2.4.I}{C}
+\end{equation*}
+
+\begin{equation*}
+f(x \cdot y) = f(x) \cdot f(y) \quad (\forall x, y > 0),
+\BookTag{2.4.I}{D}
+\end{equation*}
+
+\begin{equation*}
+f(x+y) + f(x-y) = 2f(x)f(y) \quad (\forall x, y \in \mathbf{R}).
+\BookTag{2.4.I}{E}
+\end{equation*}
+
+而函数  $f(x)=\cos ax$ 与 $g(x)=\sin ax$  满足联立方程组
+
+\begin{equation*}
+\begin{cases} f(x+y) = f(x)f(y) - g(x)g(y), \\ g(x+y) = f(x)g(y) + f(y)g(x) \end{cases} \quad (\forall x, y \in \mathbf{R}).
+\BookTag{2.4.I}{F}
+\end{equation*}
+
+现在我们要提出相反的问题:满足这些方程,是否仅是上述这些函数? 下面将看到,若对求解的范围作连续等条件的限制,可刻画连续解，其中还可能有零解及其他常值解；否则不一定。
+
+值得注意的是,此问题的解法颇有启发性,耐人寻味. 上述五个方程,首先为 Cauchy 所研究,并给出了连续解.
+
+\BookHeading{二、求解函数方程}
+
+\BookHeading{a. 推归法}
+
+\BookLead{要点} 为了求解函数方程,我们可以从函数方程出发,由最简单的情况入手,一步一步地推导,边推导边归纳,逐步达到所希望的结果.
+
+\BookExample{2.4.1} 函数方程\BookLink{eq:2.4.I:A}{（A）}:
+
+\[
+f(x+y) = f(x) + f(y) \quad (\forall x, y \in \mathbf{R})
+\]
+
+在  $x=0$  处连续的解恰为  $f(x) = ax$  (其中  $a$  为常数).
+
+\BookLead{证} $1^\circ$ (首先证明:  $\forall c \in (-\infty, +\infty)$ ,  $f(cx)=cf(x)$ .)
+
+\[
+f(2x) = f(x+x) \stackrel{\text{\BookLink{eq:2.4.I:A}{式（A）}}}{\equiv} f(x) + f(x) = 2f(x), \dots;
+\]
+
+若  $f[(n-1)x] = (n-1)f(x)$ , 则
+
+\[
+\begin{aligned} f(nx) &= f[(n-1)x+x] \stackrel{\text{\BookLink{eq:2.4.I:A}{式（A）}}}{\equiv} f[(n-1)x] + f(x) \\ &= (n-1)f(x) + f(x) = nf(x). \end{aligned}
+\]
+
+至此证明了:
+
+\begin{equation*}
+f(nx) = nf(x) \quad (\forall n \in \mathbf{N}).
+\BookTag{2.4.1}{1}
+\end{equation*}
+
+在此式中用  $\frac{x}{n}$  代换  $x$ , 则得  $f(x) = nf\left(\frac{x}{n}\right)$ ,
+
+\begin{equation*}
+f\left(\frac{1}{n}x\right) = \frac{1}{n}f(x) \quad (\forall n \in \mathbf{N}).
+\BookTag{2.4.1}{2}
+\end{equation*}
+
+应用\BookLink{eq:2.4.1:1}{式（1）}和\BookLink{eq:2.4.1:2}{（2）}可得

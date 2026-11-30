@@ -1,0 +1,53 @@
+\SourcePage{554}{536}
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.4.26:1}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{练习}\quad 设  $f(x)$  在  $\mathbf{R}$  上有连续导数, 有周期  $\ell (> 0)$ ,  $\text{且 } \int_0^\ell f(x) \, dx = 0$ . 试利用 Fourier 级数展开式证明:
+
+\[
+\int_0^\ell |f'(x)|^2 \, dx \geq \frac{4\pi^2}{\ell^2} \int_0^\ell |f(x)|^2 \, dx. \BookTag{5.4.26-exercise}{1}
+\]
+
+其中等号成立当且仅当  $f(x) = a_1 \cos \frac{2\pi x}{\ell} + b_1 \sin \frac{2\pi x}{\ell}$ . (浙江大学)
+
+\BookLead{提示} 
+\[
+f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \left( a_n \cos \frac{2n\pi x}{\ell} + b_n \sin \frac{2n\pi x}{\ell} \right)
+\]
+,
+
+\[
+f'(x) \sim \sum_{n=1}^{\infty} \left( a'_n \cos \frac{2n\pi x}{\ell} + b'_n \sin \frac{2n\pi x}{\ell} \right)
+\]
+
+其中
+\[
+a'_0 = 0,\quad a'_n = \frac{2\pi}{\ell} n b_n,\quad b'_n = -\frac{2\pi}{\ell} n a_n \ (n = 1, 2, \dots).\BookTag{5.4.26-exercise}{2}
+\]
+
+再对  $f(x)$ ,  $f'(x)$  分别利用 Parseval 等式, 可推出(欲证的)不等式\BookLink{eq:5.4.26-exercise:1}{（1）}.
+
+\BookLead{证} (证明等式\BookLink{eq:5.4.26-exercise:2}{（2）}.)
+
+\[
+\begin{aligned} a_n &= \frac{2}{\ell} \int_0^\ell f(x) \cos \frac{2n\pi x}{\ell} \, dx \ (\text{利用分部积分}) \\ &= -\frac{\ell}{2n\pi} \cdot \frac{2}{\ell} \int_0^\ell f'(x) \sin \frac{2n\pi x}{\ell} \, dx \equiv -\frac{\ell}{2n\pi} b'_n \ (n = 1, 2, \dots). \end{aligned}
+\]
+
+同理, 有  $b_n = \frac{\ell}{2n\pi} a'_n \ (n = 1, 2, \dots)$ ,  $a'_0=\frac{2}{\ell} \int_0^\ell f'(x) \, dx = 0$  (因周期为  $\ell$ :  $f(\ell) - f(0) = 0$ ).
+
+检查前面的 Parseval 等式的推导过程, 将  $(2\pi)$  改为  $\ell$ , 保持有效(半周期  $\pi$  对应  $\frac{\ell}{2}$ ). 应用 Parseval 等式:
+
+\[
+\frac{2}{\ell} \int_0^\ell f^2(x) \, dx = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2) \stackrel{a_0 = 0}{\equiv} \sum_{n=1}^{\infty} (a_n^2 + b_n^2).\BookTag{5.4.26-exercise}{3}
+\]
+
+\[
+\begin{aligned}
+\frac{2}{\ell} \int_0^\ell |f'(x)|^2 \, dx &= \sum_{n=1}^{\infty} [(a'_n)^2 + (b'_n)^2] \stackrel{\text{\BookLink{eq:5.4.26-exercise:2}{式（2）}}}{\equiv} \sum_{n=1}^{\infty} \left[ \left(\frac{2n\pi}{\ell}b_n\right)^2+\left(-\frac{2n\pi}{\ell}a_n\right)^2 \right] \\ &= \frac{4\pi^2}{\ell^2} \sum_{n=1}^{\infty} (n^2 a_n^2 + n^2 b_n^2) \geq \frac{4\pi^2}{\ell^2} \sum_{n=1}^{\infty} (a_n^2 + b_n^2) \\ &\stackrel{\text{\BookLink{eq:5.4.26-exercise:3}{式（3）}}}{\equiv} \frac{4\pi^2}{\ell^2} \left( \frac{2}{\ell} \int_0^\ell f^2(x) \, dx \right).
+\end{aligned}
+\]
+
+不等式\BookLink{eq:5.4.26-exercise:1}{（1）}获证. 此式明显看出, “ $\geq$ ”变成“ $=$ ”的充分必要条件是:(当  $n \geq 2$  时)  $a_n = b_n = 0$ (否则为“ $>$ ”). 亦即:等号成立的充分必要条件是:  $f(x) = a_1 \cos \frac{2\pi x}{\ell} + b_1 \sin \frac{2\pi x}{\ell}$ .
+
+\BookHeading{关于 Fourier 级数的一致收敛问题}
+
+因为 Fourier 级数如果一致收敛, 其和函数必在  $\mathbf{R}$  上连续. 故以  $2\pi$  为周期的函数要想在  $\mathbf{R}$  上展开成一致收敛的 Fourier 级数, \CJKunderwave{必要条件}是它在全数轴上连续. 若  $f(x)$  仅在  $[-\pi, \pi]$  上给出, 则  $f(x)$  必须在  $[-\pi, \pi]$  上连续, 而且  $f(-\pi) = f(\pi)$ . 下例给出该问题的一个\CJKunderwave{充分条件}.
+
+\BookExample*{5.4.27} 证明:若  $f(x)$  是周期为  $2\pi$  的连续函数, 在  $[-\pi, \pi]$  上分段光滑, 则  $f(x)$  的 Fourier 级数一致收敛于  $f(x)$ .

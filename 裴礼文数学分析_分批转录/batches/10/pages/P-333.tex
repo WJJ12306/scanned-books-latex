@@ -1,0 +1,54 @@
+\SourceBoundary{333}{315}
+\[
+\begin{aligned}
+\int_a^b f(x)g(x)\,\mathrm{d}x
+&\overset{\text{令 }x=b-t}{=}\int_0^{b-a} f(b-t)g(b-t)\,\mathrm{d}t\\
+&=f(b)\int_0^{\xi_1}g(b-t)\,\mathrm{d}t
+=-f(b)\int_b^{b-\xi_1}g(x)\,\mathrm{d}x\\
+&=f(b)\int_\xi^b g(x)\,\mathrm{d}x.
+\end{aligned}
+\]
+其中 $\xi_1\in[0,b-a]$ 由\BookLink{eq:ex:4.3.44:A}{式（A）}给出，$\xi=b-\xi_1\in[a,b]$。\BookLink{eq:ex:4.3.44:B}{公式（B）}获证。
+
+3）（证明\BookLink{eq:ex:4.3.44:C}{公式（C）}。）当 $f(x)$ 单调时，现设为递减（递增的情况类似可证）。令 $F(x)=f(x)-f(b)$，则 $F(x)\geq0$，满足\BookLink{eq:ex:4.3.44:A}{公式（A）}的条件。应用\BookLink{eq:ex:4.3.44:A}{公式（A）}，得到 $\xi\in[a,b]$ 使
+\[
+\begin{aligned}
+\int_a^b f(x)g(x)\,\mathrm{d}x-f(b)\int_a^b g(x)\,\mathrm{d}x
+&=\int_a^b F(x)g(x)\,\mathrm{d}x=F(a)\int_a^\xi g(x)\,\mathrm{d}x\\
+&=f(a)\int_a^\xi g(x)\,\mathrm{d}x-f(b)\int_a^\xi g(x)\,\mathrm{d}x.
+\end{aligned}
+\]
+移项即得\BookLink{eq:ex:4.3.44:C}{公式（C）}：
+\[
+\begin{aligned}
+\int_a^b f(x)g(x)\,\mathrm{d}x
+&=f(a)\int_a^\xi g(x)\,\mathrm{d}x+f(b)\left(\int_a^b g(x)\,\mathrm{d}x-\int_a^\xi g(x)\,\mathrm{d}x\right)\\
+&=f(a)\int_a^\xi g(x)\,\mathrm{d}x+f(b)\int_\xi^b g(x)\,\mathrm{d}x.
+\end{aligned}
+\]
+
+\BookLead{注 1} \BookLink{eq:ex:4.3.44:A}{公式（A）}中的 $f(a)$ 可改写为 $f(a+0)$ 或比 $f(a+0)$ 大的任意常数 $A$，即存在 $\xi\in[a,b]$，使得
+\begin{equation*}
+I=\int_a^b f(x)g(x)\,\mathrm{d}x=A\int_a^\xi g(x)\,\mathrm{d}x
+\quad\text{（$\xi$ 的大小依赖于 $A$ 的选取）}.
+\BookTag{ex:4.3.44}{A'}
+\end{equation*}
+（因为 $f(x)$ 单减，在端点 $a$ 处存在右极限 $f(a+0)$。当将 $f(a)$ 改为 $f(a+0)$ 或比 $f(a+0)$ 大的某数 $A$ 时，不改变 $f$ 的单调性，也不改变积分，因此定理仍成立。）
+
+\BookLead{注 2} 同理，\BookLink{eq:ex:4.3.44:B}{公式（B）}中的 $f(b)$ 可以改换为 $f(b-0)$，或比 $f(b-0)$ 大的任一常数 $B$。
+
+\BookLead{注 3} \BookLink{eq:ex:4.3.44:C}{公式（C）}不要求 $f(x)$ 非负，这给应用带来很大方便。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.45}\textsuperscript{new}\,\textbf{例 4.3.45}\quad
+证明：若 $f(x)$ 在 $[0,1]$ 上严格单调下降，则
+
+1）存在 $\theta\in(0,1)$，使得 $\int_0^1 f(x)\,\mathrm{d}x=\theta f(0)+(1-\theta)f(1)$；
+
+2）任给 $c>f(0)$，存在 $\theta\in(0,1)$，使得 $\int_0^1 f(x)\,\mathrm{d}x=\theta c+(1-\theta)f(1)$。
+
+\BookLead{提示} 取 $g(x)=1$，应用 Bonnet \BookLink{eq:ex:4.3.44:C}{公式（C）}。严格单调性保证积分严格介于 $f(1)$ 和 $f(0)$ 之间，故第一问的系数在 $(0,1)$ 内；第二问以 $c$ 代替 $f(0)$，由同样的严格夹逼取系数即可。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.46}\textsuperscript{new}\,\textbf{例 4.3.46}\quad
+设 $f:[a,b]\to[0,1]$ 可导，$f'(x)$ 在 $[a,b]$ 上单调下降，$f'(b)>0$。求证：$\int_a^b\cos f(x)\,\mathrm{d}x\leq\frac2{f'(b)}$。（浙江大学）
+
+\BookLead{证 I} 对 $\left|\int_a^b\cos f(x)\,\mathrm{d}x\right|$ 作换元，

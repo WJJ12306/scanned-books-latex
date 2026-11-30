@@ -1,0 +1,43 @@
+\SourceBoundary{395}{377}
+$f_{M_1}(x) = f(x)$ ,
+
+\[
+0 \leq \int_{\eta}^{\eta_1} f(x) \, dx = \int_{\eta}^{\eta_1} f_{M_1}(x) \, dx \leq \int_0^{\eta_1} f_{M_1}(x) \, dx \leq \varphi(\eta_1).
+\]
+
+即  $\int_{\eta}^{\eta_1} f(x) \, dx$  关于  $\eta \in (0, \eta_1)$  有界. 故  $\int_0^{\eta_1} f(x) \, dx$  收敛. 证毕.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.41}\BookCircled{☆}\,\textbf{例 4.5.41}\quad\ignorespaces 设  $f(x)$  在每个有限区间  $[a, b]$  上可积, 并且  $\lim_{x \rightarrow +\infty} f(x) = A$ ,  $\lim_{x \rightarrow -\infty} f(x) = B$  存在. 求证:对任何一个实数  $a > 0$ ,  $\int_{-\infty}^{+\infty} [f(x+a) - f(x)] \, dx$  存在,并求出它的值.(同济大学)
+
+\BookLead{解} 问题在于:证明极限  $\lim_{\substack{\alpha \rightarrow -\infty \\ \beta \rightarrow +\infty}} \int_{\alpha}^{\beta} [f(x+a) - f(x)] \, dx$  存在,并求其值. 事实上,
+
+\[
+\begin{aligned} \int_{\alpha}^{\beta} [f(x+a) - f(x)] \, dx &= \int_{\alpha}^{\beta} f(x+a) \, dx - \int_{\alpha}^{\beta} f(x) \, dx \quad (\text{令 } x+a = t) \\ &= \int_{\alpha+a}^{\beta+a} f(t) \, dt - \int_{\alpha}^{\beta} f(x) \, dx = \int_{\alpha+a}^{\beta+a} f(x) \, dx - \int_{\alpha}^{\beta} f(x) \, dx \\ &= \int_{\beta}^{\beta+a} f(x) \, dx - \int_{\alpha}^{\alpha+a} f(x) \, dx \\ &= \int_{\beta}^{\beta+a} [A + (f(x) - A)] \, dx - \int_{\alpha}^{\alpha+a} [B + (f(x) - B)] \, dx \\ &= Aa - Ba + \int_{\beta}^{\beta+a} (f(x) - A) \, dx - \int_{\alpha}^{\alpha+a} (f(x) - B) \, dx. \end{aligned}
+\]
+
+利用已知条件  $\lim_{x \rightarrow +\infty} f(x) = A$ ,  $\lim_{x \rightarrow -\infty} f(x) = B$ , 易知上式右端后两项当  $\alpha \rightarrow -\infty$ ,  $\beta \rightarrow +\infty$  时极限为零. 故  $\lim_{\substack{\alpha \rightarrow -\infty \\ \beta \rightarrow +\infty}} \int_{\alpha}^{\beta} [f(x+a) - f(x)] \, dx = a(A - B)$ .
+
+\BookExample{4.5.42} 设  $f(x)$  在  $[0, 1]$  上有连续导数, 且
+
+\[
+|f'(x)| \leq \frac{M}{(1-x)^{1-\alpha}} \quad(0\le x<1,\quad 0<\alpha\le1).
+\]
+
+求证:  $f(x)$  在  $[0, 1]$  上满足条件  $|f(x_2) - f(x_1)| \leq \frac{M}{\alpha} |x_2 - x_1|^{\alpha}$ .
+
+\BookLead{证}
+\[
+\begin{aligned} |f(x_2) - f(x_1)| &= \left| \int_{x_1}^{x_2} f'(x) \, dx \right| \leq \left| \int_{x_1}^{x_2} |f'(x)| \, dx \right| \\ &\leq \left| \int_{x_1}^{x_2} \frac{M}{(1-x)^{1-\alpha}} \, dx \right| = \frac{M}{\alpha} |(1-x_2)^{\alpha} - (1-x_1)^{\alpha}|. \end{aligned}
+\]
+
+因  $\forall x, y$ , 有  $|x+y|^{\alpha} \leq |x|^{\alpha} + |y|^{\alpha}$ , 可知  $\forall x, y$ , 有
+
+\[
+\bigl||x|^\alpha-|y|^\alpha\bigr| \leq |x-y|^{\alpha},
+\]
+
+故
+
+\[
+|f(x_2) - f(x_1)| \leq \frac{M}{\alpha} |x_2 - x_1|^{\alpha}.
+\]

@@ -1,0 +1,57 @@
+\SourcePage{366}{348}
+
+\begin{equation}
+\begin{aligned}
+&\overset{\text{因 }F(a)=0}{=}\frac12F^2(c)
+=\frac12\left(\int_a^c|f'(x)|\cdot1\,\mathrm{d}x\right)^2
+\quad\text{（应用 Schwarz 不等式）}\\
+&\le\frac{b-a}4\int_a^c f'^2(x)\,\mathrm{d}x.
+\end{aligned}
+\BookTag{exercise:4.4.6}{1}
+\end{equation}
+同理，因 $f(b)=0$，有
+\begin{equation}
+I_2=\int_c^b|f(x)f'(x)|\,\mathrm{d}x\le\frac{b-a}4\int_c^b f'^2(x)\,\mathrm{d}x.
+\BookTag{exercise:4.4.6}{2}
+\end{equation}
+因此
+\[
+\int_a^b|f(x)f'(x)|\,\mathrm{d}x=I_1+I_2\le\frac{b-a}4\int_a^b f'^2(x)\,\mathrm{d}x.
+\]
+
+$2^\circ$ （为什么 $\frac{b-a}4$ 不能再小？）作折线函数
+\[
+f_1(x)=\begin{cases}
+x-a,&a\le x\le c,\\
+b-x,&c<x\le b,
+\end{cases}
+\]
+它在 $[a,b]$ 上连续，满足 $f_1(a)=f_1(b)=0$，且使原不等式左、右两端都等于 $\frac{(b-a)^2}{4}$（积分中尖点处导数值任意指定）。$f_1(x)$ 仅在 $x=c$ 处无导数。记 $h=(b-a)/2$，取 $0<\delta<h$，将 $|x-c|<\delta$ 内的 $f_1(x)=h-|x-c|$ 换成 $h-\frac{\delta^2+(x-c)^2}{2\delta}$。所得 $f_\delta$ 连续可微，端点仍为零，两侧单调且最高点为 $h-\delta/2$。由微积分基本定理，$\int_a^b|f_\delta f_\delta'|=(h-\delta/2)^2$，而 $\int_a^b(f_\delta')^2=2(h-\delta)+2\delta/3$。两者的比趋于 $h/2=(b-a)/4$，因此该常数不能再小。
+
+\BookExercise{4.4.7} 若 $u_1,u_2,\dots,u_n\ge0$，$u_1\cdot u_2\cdots u_n=1$，则有 $u_1+u_2+\cdots+u_n\ge n$。试证明这一结论，并由它导出\BookLink{thm:4.4:3}{定理 3（平均值不等式）}。
+
+\BookLead{证} $1^\circ$ 本节\BookLink{thm:4.4:4}{定理 4} 指出：若 $p_i>0$，$a_i\ge0$（$i=1,2,\dots,n$），则有
+\[
+(a_1^{p_1}\cdot a_2^{p_2}\cdots a_n^{p_n})^{1/(p_1+p_2+\cdots+p_n)}
+\le\frac{p_1a_1+p_2a_2+\cdots+p_na_n}{p_1+p_2+\cdots+p_n}.
+\]
+令 $a_i=u_i>0$，并取 $p_i=1$（$i=1,2,\dots,n$），应用上式得
+\[
+1\overset{\text{已知}}{=}(u_1\cdot u_2\cdots u_n)^{1/n}\le\frac1n(u_1+u_2+\cdots+u_n).
+\]
+故 $u_1+u_2+\cdots+u_n\ge n$。本命题成立。
+
+$2^\circ$ 反之，若本命题成立，即：“若正数之积 $u_1\cdot u_2\cdots u_n=1$，则 $u_1+u_2+\cdots+u_n\ge n$。”
+
+因此，对任意 $a_i>0$（$i=1,2,\dots,n$），令 $u_i=\frac{a_i}{\sqrt[n]{a_1a_2\cdots a_n}}$（$i=1,2,\dots,n$），则 $u_i$ 满足条件 $u_1\cdot u_2\cdots u_n=1$。应用本命题，得 $u_1+u_2+\cdots+u_n\ge n$，故
+\[
+\frac1n\sum_{i=1}^n a_i\ge\sqrt[n]{a_1a_2\cdots a_n}.
+\]
+若任一 $a_i=0$，右端为零，不等式仍成立。（即平均值不等式获证。）
+
+\BookExercise[\BookPrintMark{☆}\,]{4.4.8} 设 $x_1,x_2,\dots,x_n$ 是正数，且 $n\ge1$。证明：
+$\sqrt[n]{x_1x_2\cdots x_n}\ge\frac1{\frac1n(\frac1{x_1}+\frac1{x_2}+\cdots+\frac1{x_n})}$。（中山大学）
+
+\BookLead{提示} 参看\BookLink{ex:3.4.8}{例 3.4.8}。
+
+\BookExercise{4.4.9} 设 $f(x)$ 在 $[0,+\infty)$ 上连续且严格递增，$f(0)=0$，$a,b\ge0$，且 $b$ 属于 $f$ 的值域。试证 $ab\le af(a)+bf^{-1}(b)$。

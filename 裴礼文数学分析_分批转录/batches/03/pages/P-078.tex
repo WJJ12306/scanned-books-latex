@@ -1,0 +1,55 @@
+\SourcePage{078}{60}
+因  $x_n > 0$ , 负数不合题意, 故  $A = 0.618\cdots$ .
+
+我们来研究  $x_n$  的分布情况.
+
+若  $x_n < A$ , 则  $x_{n+1} = \frac{1}{1+x_n} > \frac{1}{1+A} = A$ ; 若  $x_n > A$ , 则  $x_{n+1} = \frac{1}{1+x_n} < \frac{1}{1+A} = A$ . 即  $x_n$  在  $A$  的左右来回跳动. 而  $x_1 = 1 > 0.618\cdots$ , 故知
+
+\begin{equation*}
+x_1, x_3, x_5, \cdots, x_{2n+1}, \cdots > A, x_2, x_4, x_6, \cdots, x_{2n}, \cdots < A.
+\BookTag{1.5.4}{1}
+\end{equation*}
+
+若  $\{x_n\}$  收敛于  $A$ , 则  $\{x_{2n}\}, \{x_{2n+1}\}$  亦然. 因此我们猜想: 是否  $\{x_{2n}\}$  在  $A$  左端  $\nearrow A$ ,  $\{x_{2n+1}\}$  在  $A$  右端  $\searrow A$ ? 为此我们来考察  $x_{n+2} - x_n$  的符号:
+
+\begin{equation*}
+x_{n+2} - x_n = \frac{1}{1+x_{n+1}} - x_n = \frac{1}{1+\frac{1}{1+x_n}} - x_n = \frac{1-x_n-x_n^2}{2+x_n}.
+\BookTag{1.5.4}{2}
+\end{equation*}
+
+而  $1-x-x^2=0$  的两根为  $x_{1,2} = \frac{-1 \pm \sqrt{5}}{2} = \begin{cases} 0.618\cdots, \\ -1.618\cdots, \end{cases}$  故  $1-x-x^2 = (1.618\cdots + x)\cdot(0.618\cdots - x)$ . \BookLink{eq:1.5.4:2}{式（2）}变为
+
+\begin{equation*}
+x_{n+2} - x_n = \frac{(1.618\cdots + x_n)(0.618\cdots - x_n)}{2+x_n} \begin{cases} > 0 & (\text{若 } x_n < 0.618\cdots = A), \\ < 0 & (\text{若 } x_n > 0.618\cdots = A). \end{cases}
+\BookTag{1.5.4}{3}
+\end{equation*}
+
+\BookLink{eq:1.5.4:1}{式（1）}和\BookLink{eq:1.5.4:3}{式（3）}表明,  $\{x_{2n}\} \nearrow$  以  $A$  为上界,  $\{x_{2n+1}\} \searrow$  以  $A$  为下界, 因此两子列收敛. 记
+
+ $\lim_{n \rightarrow \infty} x_{2n} = \alpha, \lim_{n \rightarrow \infty} x_{2n+1} = \beta,$  在式  $x_{2n} = \frac{1}{1+x_{2n-1}}$  及  $x_{2n+1} = \frac{1}{1+x_{2n}}$  里取极限得
+
+\[
+\alpha = \frac{1}{1+\beta}, \beta = \frac{1}{1+\alpha}.
+\]
+
+由此解得  $\alpha = \beta = A = 0.618\cdots$ . 既然  $\{x_{2n}\}$  与  $\{x_{2n+1}\}$  有相同极限, 由\BookLink{ex:1.2.13}{例 1.2.13} 知  $\lim_{n \rightarrow \infty} x_n = A = 0.618\cdots$ .
+
+\BookLead{解} (利用导数.) 设  $f(x) = \frac{1}{1+x}, F(x) = f(f(x)) = \frac{1+x}{2+x},$ 
+
+\[
+F'(x) = (f(f(x)))' = \left(\frac{1+x}{2+x}\right)' = \frac{1}{(2+x)^2} > 0, x_{n+1} = F(x_{n-1}).
+\]
+
+ $x_{2n+3} - x_{2n+1} = F'(\xi)(x_{2n+1} - x_{2n-1})(\xi \text{ 在 } x_{2n-1} \text{ 与 } x_{2n+1} \text{ 之间}).$ 
+
+此式表明  $x_{2n+3} - x_{2n+1}$  与  $x_{2n+1} - x_{2n-1}$  同号 ( $n = 1, 2, \cdots$ ). 又因  $x_3 = F(x_1) = \frac{2}{3} < x_1 = 1$ , 递推知  $\{x_{2n+1}\} \searrow$ , 又明显有下界 0, 故  $\{x_{2n+1}\}$  收敛.
+
+同理可知  $\{x_{2n}\} \nearrow$ , 明显有上界 1, 故  $\{x_{2n}\}$  也收敛.  $\{x_{2n}\}$ 与 $\{x_{2n+1}\}$ 都收敛，由前面所得的极限方程 $\alpha(1+\beta)=\beta(1+\alpha)=1$ 可知两者同极限，故 $\{x_n\}$ 收敛(\BookLink{ex:1.2.13}{例 1.2.13}). 在递推里取极限, 得极限
+
+\[
+A = \frac{1}{1+A}, A = 0.618\cdots \text{ (负数不合题意).}
+\]
+
+\BookLead{小结} 至此我们实际已得如下结论:
+
+(不动点方法之二) 设数列  $\{x_n\}$  由  $x_{n+1} = f(x_n)$  给出, 递推下去取值范围不超过  $I$ ,

@@ -1,0 +1,66 @@
+\SourcePage{336}{318}
+
+\begin{equation}
+x-\frac{x^3}6+\frac{x^5}{120}\le x-\frac{x^3}{3\pi}.
+\BookTag{exercise:4.3.1}{1}
+\end{equation}
+但此式等价于
+\begin{equation}
+\pi\left(\frac12-\frac{x^2}{40}\right)\ge1.
+\BookTag{exercise:4.3.1}{2}
+\end{equation}
+而由 $0<x\le\frac\pi2<2$ 可得 $x^2<4$，即 $\frac{x^2}{40}<\frac1{10}$，故
+$\pi\left(\frac12-\frac{x^2}{40}\right)>\pi\frac{5-1}{10}>1$。式\BookLink{eq:exercise:4.3.1:2}{（2）}获证。原不等式成立。
+
+\BookExercise[\textsuperscript{new}\,\BookPrintMark{☆}\,]{4.3.2}
+设 $m,n\ge0$ 为整数，求积分 $I(m,n)=\int_0^1x^m(1-x)^n\,\mathrm{d}x$。（中国科学院）
+\begin{flushright}
+$\left\langle\frac{m!\,n!}{(m+n+1)!}\right\rangle$
+\end{flushright}
+\BookLead{提示} 建立递推公式。若 $n\ge1$，
+\[
+\begin{aligned}
+I(m,n)&=\int_0^1(1-x)^n\,\mathrm{d}\frac{x^{m+1}}{m+1}\\
+&\overset{\text{分部积分}}{=}\frac{n}{m+1}I(m+1,n-1)
+=\cdots=\frac{n!}{(m+n)\cdots(m+1)}I(m+n,0),
+\end{aligned}
+\]
+因 $I(m+n,0)=\frac1{m+n+1}$，故 $I(m,n)=\frac{m!\,n!}{(m+n)!}\cdot\frac1{m+n+1}
+=\frac{m!\,n!}{(m+n+1)!}$。$n=0$ 时同一结果由直接积分得到。
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.3} 求证：$f(x)=\int_0^x(t-t^2)\sin^{2n}t\,\mathrm{d}t$（$n$ 为正整数）在 $x\ge0$ 上的最大值不超过 $\frac{1}{(2n+2)(2n+3)}$。（西北大学）
+
+\BookLead{提示}
+\[
+f'(x)\begin{cases}
+>0,&0<x<1,\\
+=0,&x=1,\\
+\le0,&x>1
+\end{cases}
+\qquad\Rightarrow\quad f(x)\le\max_{x\ge0}f(x)=f(1).
+\]
+由 $0\le\sin t\le t$（$0\le t\le1$），有 $f(1)\le\int_0^1(t-t^2)t^{2n}\,\mathrm{d}t=\frac{1}{(2n+2)(2n+3)}$。
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.4} 把满足下述条件 1）和 2）的实函数 $f$ 的全体记作 $F$：
+
+1）$f(x)$ 在闭区间 $[0,1]$ 上连续，并且非负；\quad 2）$f(0)=0$，$f(1)=1$。
+
+试证：$\inf_{f\in F}\int_0^1f(x)\,\mathrm{d}x=0$，但不存在 $\varphi\in F$，使得 $\int_0^1\varphi(x)\,\mathrm{d}x=0$。（厦门大学）
+
+\BookLead{提示} $\forall f\in F$，有 $\int_0^1 f(x)\,\mathrm{d}x\ge0$，又 $\exists f_n\in F$（如 $f_n(x)=x^n$），使得 $\lim_{n\to\infty}\int_0^1x^n\,\mathrm{d}x=0$（用\BookLink{ex:4.1.4}{例 4.1.4} 中 1）的方法明显成立），故 $\inf_{f\in F}\int_0^1 f(x)\,\mathrm{d}x=0$。但 $\forall\varphi\in F$，由连续非负、$\varphi(1)=1$，易证 $\int_0^1\varphi(x)\,\mathrm{d}x>0$。
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.5} 若 $f'(x)$ 在 $[0,2\pi]$ 上连续，且 $f'(x)\ge0$，则对任意正整数 $n$，有
+\[
+\left|\int_0^{2\pi}f(x)\sin nx\,\mathrm{d}x\right|\le\frac{2[f(2\pi)-f(0)]}{n}.
+\]
+（东北师范大学）
+
+\BookLead{提示}
+\[
+\begin{aligned}
+\left|\int_0^{2\pi}f(x)\sin nx\,\mathrm{d}x\right|
+&=\left|\frac1n\int_0^{2\pi} f(x)\,\mathrm{d}(\cos nx)\right|\\
+&\le\frac{f(2\pi)-f(0)}n+\frac1n\left|\int_0^{2\pi}f'(x)\cos nx\,\mathrm{d}x\right|
+\le\frac{2[f(2\pi)-f(0)]}{n}.
+\end{aligned}
+\]

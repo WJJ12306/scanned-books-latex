@@ -1,0 +1,34 @@
+\SourceBoundary{436}{418}
+$|a_n^3| \leq |a_n|$ . 可见级数  $\sum_{n=1}^{\infty} a_n$  不能绝对收敛,只能是条件收敛. 这表明级数  $\sum_{n=1}^{\infty} a_n$  之所以收敛,不仅是因为  $a_n \rightarrow 0$  的速度,而且是因为项际间的相互抵消. 因此我们应构造这样一个变号收敛级数  $\sum_{n=1}^{\infty} a_n$ ,它本身项际间能相互抵消,但变为级数  $\sum_{n=1}^{\infty} a_n^3$  时项际间抵消不了,从而  $\sum_{n=1}^{\infty} a_n^3$  发散.
+
+\BookLead{解} 令
+
+\[
+\begin{aligned}
+\sum_{n=1}^{\infty} a_n&=1 - 1 + \frac{1}{\sqrt[3]{2}} - \frac{1}{2\sqrt[3]{2}} - \frac{1}{2\sqrt[3]{2}}\\ &\quad + \frac{1}{\sqrt[3]{3}} - \frac{1}{3\sqrt[3]{3}} - \frac{1}{3\sqrt[3]{3}} - \frac{1}{3\sqrt[3]{3}} + \cdots \\ &\quad + \frac{1}{\sqrt[3]{k}} - \underbrace{\frac1{k\sqrt[3]k}+\cdots+\frac1{k\sqrt[3]k}}_{k\text{ 项}} + \cdots.
+\end{aligned}
+\]
+
+因为  $\frac{1}{\sqrt[3]{k}} - \underbrace{\frac1{k\sqrt[3]k}+\cdots+\frac1{k\sqrt[3]k}}_{k\text{ 项}} = 0$  ( $k = 1, 2, \cdots$ ), 且该块中的任意部分和与块首前的和之差不超过 $1/\sqrt[3]{k}$，可见 $S = \lim_{n \rightarrow \infty} S_n = 0$ , 此级数收敛. 但是
+
+\[
+\sum_{n=1}^{\infty} a_n^3 = 1 - 1 + \frac{1}{2} - \frac{1}{2^3 \cdot 2} - \frac{1}{2^3 \cdot 2} + \cdots + \frac{1}{k} - \underbrace{\frac{1}{k^3 \cdot k} - \cdots - \frac{1}{k^3 \cdot k}}_{k\text{项}} + \cdots
+\]
+
+发散(因为部分和的子列
+
+\[
+S_{n_k} = 1 + \frac{1}{2} + \cdots + \frac{1}{k} - 1 - \frac{1}{2^3} - \cdots - \frac{1}{k^3} \rightarrow + \infty \quad (n_k = 2 + 3 + \cdots + (k+1), k \geq 2)).
+\]
+
+本例说明由级数  $\sum a_n$  收敛一般来说不能推出级数  $\sum a_n^3$  收敛.
+
+有些正面结论,改换问题的提法之后,可用构造反例的方法证明.
+
+\BookExample{5.1.49} 证明:  $\forall \{x_n\} \rightarrow 0 (n \rightarrow \infty)$ , 有  $\sum_{n=1}^{\infty} a_n x_n$  收敛, 则  $\sum_{n=1}^{\infty} a_n$  绝对收敛.
+
+\BookLead{分析} 问题等价于:若  $\sum_{n=1}^{\infty} |a_n|$  发散,则至少存在一个序列  $\{x_n\} \rightarrow 0 (n \rightarrow \infty)$ , 使得级数  $\sum_{n=1}^{\infty} a_n x_n$  发散. 如此,问题归结为从条件  $\sum_{n=1}^{\infty} |a_n| = + \infty$  出发,构造所需的序列  $\{x_n\}$  的问题.
+
+\BookLead{证} (反证法) 若  $\sum_{n=1}^{\infty} |a_n| = + \infty$ , 则  $\forall n \geq 1, \forall k \in \mathbb{N}, \exists m \in \mathbb{N} (m \geq n)$ , 使得  $\sum_{i=n}^m |a_i| \geq k$ . 如此
+
+对  $n = 1, k = 1, \exists m_1 \in \mathbb{N}$ , 使得  $\sum_{i=1}^{m_1} |a_i| \geq 1$ ;

@@ -1,0 +1,48 @@
+\SourceBoundary{387}{369}
+$\int_0^{+\infty} \alpha t e^{-tx} dx$ . 于是
+
+\[
+\left| t \int_0^{+\infty} e^{-tx} f(x) dx - \alpha \right| = \left| \int_0^{+\infty} t e^{-tx} (f(x) - \alpha) dx \right| \leq \int_0^{+\infty} t e^{-tx} |f(x) - \alpha| dx.
+\]
+
+(我们来证明右端积分,当  $t$  充分接近  $0^+$  时,能任意小.) 因  $\lim_{x \rightarrow +\infty} f(x) = \alpha$ ,所以  $\forall \varepsilon > 0$ ,  $\exists \Delta > 0$ ,当  $x > \Delta$  时,有  $|f(x) - \alpha| < \frac{\varepsilon}{2}$ . 取  $A = \Delta$ ,于是
+
+\[
+\begin{aligned} \int_0^{+\infty} t e^{-tx} |f(x) - \alpha| dx &= \int_0^A t e^{-tx} |f(x) - \alpha| dx + \int_A^{+\infty} t e^{-tx} |f(x) - \alpha| dx \\ &\leq \int_0^A t e^{-tx} (|f(x)| + |\alpha|) dx + \frac{\varepsilon}{2} \int_A^{+\infty} t e^{-tx} dx \\ &\leq M \int_0^A t e^{-tx} dx + \frac{\varepsilon}{2} = M(1 - e^{-tA}) + \frac{\varepsilon}{2}. \end{aligned}
+\]
+
+(因  $f(x)$  在  $[0, A]$  上有界,所以  $\exists M > 0$ ,使得  $|f(x)| + |\alpha| \leq M$ .) 因当  $t \rightarrow 0^+$  时,  $1 - e^{-tA} \rightarrow 0$ ,所以对  $\varepsilon > 0$ ,  $\exists \delta > 0$ ,使得当  $0 < t < \delta$  时,有  $M(1 - e^{-tA}) < \frac{\varepsilon}{2}$ ,故
+
+\[
+\int_0^{+\infty} t e^{-tx} |f(x) - \alpha| dx < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+\BookLead{证} II (利用上、下极限.) 要证明式\BookLink{eq:ex:4.5.28:1}{（1）},只要证明:  $\forall \varepsilon > 0$ ,有
+
+\begin{equation}
+\limsup_{t \rightarrow 0^+} t \int_0^{+\infty} e^{-tx} f(x) dx \leq \alpha + \varepsilon
+\BookTag{ex:4.5.28}{2}
+\end{equation}
+
+及
+
+\begin{equation}
+\liminf_{t\rightarrow0^+}t\int_0^{+\infty}e^{-tx}f(x)\,\mathrm{d}x\geq \alpha - \varepsilon.
+\BookTag{ex:4.5.28}{3}
+\end{equation}
+
+因为  $\lim_{x \rightarrow +\infty} f(x) = \alpha$ ,所以  $\forall \varepsilon > 0$ ,  $\exists A > 0$ ,使当  $x > A$  时,  $\alpha - \varepsilon < f(x) < \alpha + \varepsilon$ . 故
+
+\[
+\begin{aligned} t \int_0^{+\infty} e^{-tx} f(x) dx &= t \int_0^A e^{-tx} f(x) dx + \int_A^{+\infty} t e^{-tx} f(x) dx \\ &< t \int_0^A e^{-tx} f(x) dx + (\alpha + \varepsilon) \int_A^{+\infty} t e^{-tx} dx \\ &\leq M(1 - e^{-tA}) + (\alpha + \varepsilon) e^{-tA}. \end{aligned}
+\]
+
+(因  $f(x)$  在  $[0, A]$  上有界,即  $\exists M > 0$ ,使得  $x \in [0, A]$  时,有  $f(x) \leq M$ .) 令  $t \rightarrow 0^+$ ,在不等式两边同时取极限,得
+
+\[
+\limsup_{t \rightarrow 0^+} t \int_0^{+\infty} e^{-tx} f(x) dx \leq \lim_{t \rightarrow 0^+} [M(1 - e^{-tA}) + (\alpha + \varepsilon) e^{-tA}] = \alpha + \varepsilon.
+\]
+
+这便证明了式\BookLink{eq:ex:4.5.28:2}{（2）}. 类似可证式\BookLink{eq:ex:4.5.28:3}{（3）}.
+
+\BookExample{4.5.29} 求极限  $\lim_{x \rightarrow 0^+} x^\alpha \int_x^1 \frac{f(t)}{t^{\alpha+1}} dt$ ,其中  $\alpha > 0$ ,  $f(x)$  为闭区间  $[0, 1]$  上的连续

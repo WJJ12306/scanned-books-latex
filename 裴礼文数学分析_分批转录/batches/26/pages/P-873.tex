@@ -1,0 +1,52 @@
+\SourcePage{873}{855}
+记 $f(r)=-\frac1r\varphi(r)$，则 $\mathbf A=f(r)\mathbf r$，从而化为\BookLink{ex:7.5.14}{例 7.5.14}。
+
+\BookExample{7.5.17} 设 $\mathbf A=yf(xy)\mathbf i+xg(xy)\mathbf j$ 是平面有势场，试求函数 $g(t)-f(t)$ 的表达式及 $\mathbf A$ 的势。
+
+\BookLead{解} 因 $\mathbf A$ 为平面有势场，故 $\dfrac{\partial[xg(xy)]}{\partial x}-\dfrac{\partial[yf(xy)]}{\partial y}=0$，即
+\[
+g(xy)+xyg'(xy)-[f(xy)+xyf'(xy)]=0.
+\]
+记 $xy=t$，$G=g-f$，则上式即为 $G+tG'=0$，也就是 $(tG)'=0$。若 $t$ 在不含 $0$ 的区间上，则 $G(t)=g(t)-f(t)=C/t$，从而
+\[
+\mathbf A=yf(xy)\mathbf i+x\left(f(xy)+\frac{C}{xy}\right)\mathbf j.
+\]
+$\mathbf A$ 的势可利用线积分求原函数得出。例如在 $x,y>0$ 且积分路径落在场内时，
+\[
+\begin{aligned}
+u(x,y)&=\int_{(1,1)}^{(x,y)}yf(xy)\,dx+x\left[f(xy)+\frac{C}{xy}\right]dy\\
+&=\int_1^y\left[f(s)+\frac Cs\right]ds+\int_1^x yf(sy)\,ds
+=C\ln|y|+\int_1^{xy}f(t)\,dt.
+\end{aligned}
+\]
+一般地，在 $xy$ 所在的不含零区间内选基准点 $t_0$，则 $u(x,y)=C\ln|y|+\int_{t_0}^{xy}f(t)\,dt$，直接求导可验，$y<0$ 时也成立。若 $f,g$ 在含零的区间可微，则由 $(tG)'=0$ 得 $G=0$，势函数取 $\int_0^{xy}f(t)\,dt$。
+ 
+\BookNewExample{7.5.18} 设  $\mathbf F = \left(a - \frac{1}{y} + \frac{y}{z}, \frac{x}{z} + \frac{bx}{y^2}, -\frac{cxy}{z^2}\right)$ , 其中  $a, b, c$  为常数.
+
+1) 问  $a, b, c$  为何值时  $\mathbf F$  为有势场?
+
+2) 当  $\mathbf F$  为有势场时, 求出势函数. (中国科学技术大学)
+
+\BookLead{解} 1)（如\BookLink{method:7.5:potential}{本段要点}所述。）自然定义域 $yz\ne0$ 的每个连通分支都是凸域。 要  $\mathbf F \equiv (F_x, F_y, F_z)$  为有势场, 需且仅需如下三等式成立:
+
+\[
+\frac{\partial F_y}{\partial x} = \frac{\partial F_x}{\partial y}, \quad \frac{\partial F_z}{\partial y} = \frac{\partial F_y}{\partial z}, \quad \frac{\partial F_x}{\partial z} = \frac{\partial F_z}{\partial x}.
+\]
+
+因  $\frac{\partial F_y}{\partial x} = \frac{\partial F_x}{\partial y}$ , 故  $\left(a-\frac1y+\frac yz\right)'_y=\left(\frac xz+\frac{bx}{y^2}\right)'_x$ , 得  $b = 1$ .
+
+类似地, 由  $\frac{\partial F_z}{\partial y} = \frac{\partial F_y}{\partial z}$  和  $\frac{\partial F_x}{\partial z} = \frac{\partial F_z}{\partial x}$  得  $c = 1$ . 故当  $a$  任意,  $b = c = 1$  时,  $\mathbf F$  为有势场.
+
+2) 若  $\mathbf F$  为有势场, 即  $\mathbf F = \operatorname{\mathbf{grad}} u$  ( $u$  被称为  $\mathbf F$  的“势”). 要求
+
+\[
+\frac{\partial u}{\partial x} = a - \frac{1}{y} + \frac{y}{z}, \quad \frac{\partial u}{\partial y} = \frac{x}{z} + \frac{x}{y^2}, \quad \frac{\partial u}{\partial z} = -\frac{xy}{z^2}.
+\]
+
+解第一式, 得
+
+\[
+u = \left(a - \frac{1}{y} + \frac{y}{z}\right)x + \varphi(y, z).
+\]
+
+代入第二、三式, 得  $\varphi'_y(y,z) = \varphi'_z(y, z) = 0$ . 故在每个连通分支上 $\varphi(y,z)=C$ . 因此,  $\mathbf F$  的势函数

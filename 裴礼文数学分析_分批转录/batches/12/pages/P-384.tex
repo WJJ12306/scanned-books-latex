@@ -1,0 +1,37 @@
+\SourcePage{384}{366}
+6) 若  $f(x)$  在  $[a, + \infty)$  上一致连续(或更强些, 设  $f(x)$  有有界导数), 则可由  $\int_a^{+\infty} f(x) dx$  收敛推出  $\lim_{x \rightarrow + \infty} f(x) = 0$ .
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.24}\BookCircled{☆}\,\textbf{例 4.5.24}\quad\ignorespaces 试证明: 若  $f(x)$  在  $[a, + \infty)$  上一致连续, 且反常积分  $\int_a^{+\infty} f(x) dx$  收敛, 则  $\lim_{x \rightarrow + \infty} f(x) = 0$ . (武汉大学)
+
+\BookLead{证}（反证法） 若当  $x \rightarrow + \infty$  时,  $f(x) \nrightarrow 0$ , 则  $\exists \varepsilon_0 > 0$ , 使得  $\forall A > 0$ ,  $\exists x_1 > A: |f(x_1)| \geq \varepsilon_0$ . 又因为  $f(x)$  在  $[a, + \infty)$  上一致连续, 对  $\frac{\varepsilon_0}{2} > 0$ ,  $\exists \delta > 0$ , 当  $|x'-x''|\le\delta$  时, 有  $|f(x') - f(x'')| < \frac{\varepsilon_0}{2}$ . 故当  $x \in [x_1, x_1 + \delta]$  时, 有
+
+\begin{equation}
+|f(x)| \geq ||f(x_1)| - |f(x_1) - f(x)|| > \frac{\varepsilon_0}{2},
+\BookTag{ex:4.5.24}{1}
+\end{equation}
+
+并且  $f(x)$  与  $f(x_1)$  同号(因为不然的话,  $|f(x) - f(x_1)| > \varepsilon_0$ , 产生矛盾). 若  $f(x_1) > 0$ , 则  $f(x) > 0$ . 从而由式\BookLink{eq:ex:4.5.24:1}{（1）}知  $f(x) > \frac{\varepsilon_0}{2}$ , 故
+
+\[
+\left| \int_{x_1}^{x_1+\delta} f(x) dx \right| \geq \frac{\varepsilon_0}{2} \int_{x_1}^{x_1+\delta} dx = \frac{\varepsilon_0}{2} \delta.
+\]
+
+同理, 若  $f(x_1) < 0$ , 亦有  $\left| \int_{x_1}^{x_1+\delta} f(x) dx \right| \geq \frac{\varepsilon_0}{2} \delta$ . 这就证明了: 对  $\frac{\varepsilon_0}{2} \delta > 0$ ,  $\forall A$ ,  $\exists x_1 + \delta > x_1 > A$ , 使得  $\left| \int_{x_1}^{x_1+\delta} f(x) dx \right| \geq \frac{\varepsilon_0}{2} \delta$ . 根据 Cauchy 准则, 此即表明  $\int_a^{+\infty} f(x) dx$  发散, 矛盾. 证毕.
+
+以上关于“ $\int_a^{+\infty} f(x) dx$  收敛得出  $f(x) \rightarrow 0(x \rightarrow + \infty)$ ”的讨论并没有完, 如下例.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.25}\BookCircled{☆}\,\textbf{例 4.5.25}\quad\ignorespaces 证明: 若  $f(x)$  连续可微, 积分  $\int_a^{+\infty} f(x) dx$  和  $\int_a^{+\infty} f'(x) dx$  都收敛, 则当  $x \rightarrow + \infty$  时, 有  $f(x) \rightarrow 0$ . (新疆大学)
+
+\BookLead{证 I} 要证明  $x \rightarrow + \infty$  时  $f(x)$  有极限, 根据 Heine 定理, 我们只要证明  $\forall\{x_n\} \rightarrow + \infty$ , 恒有  $\{f(x_n)\}$ 收敛. 事实上, 已知积分  $\int_a^{+\infty} f'(x) dx$  收敛, 根据 Cauchy 准则,  $\forall \varepsilon > 0$ ,  $\exists A > a$ , 以致  $\forall x_1, x_2 > A$ , 恒有
+
+\[
+\left| \int_{x_1}^{x_2} f'(x) dx \right| = |f(x_2) - f(x_1)| < \varepsilon.
+\]
+
+如此  $\forall\{x_n\} \rightarrow + \infty$ ,  $\exists N > 0$ , 当  $n, m > N$  时, 有  $x_n, x_m > A$ , 从而
+
+\[
+\left| \int_{x_n}^{x_m} f'(x) dx \right| = |f(x_n) - f(x_m)| < \varepsilon.
+\]
+
+这即表明  $\{f(x_n)\}$ 收敛. 故由 Heine 定理, 极限  $\lim_{x \rightarrow + \infty} f(x) = \alpha$  存在.

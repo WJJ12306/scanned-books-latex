@@ -1,0 +1,74 @@
+\SourcePage{866}{848}
+亦或 $\nabla\cdot(\mathbf A\times\mathbf B)=\mathbf B\cdot(\nabla\times\mathbf A)-\mathbf A\cdot(\nabla\times\mathbf B)$；
+
+\par\phantomsection\label{form:7.5:18}18) $\operatorname{rot}(\mathbf A\times\mathbf B)=\nabla\times(\mathbf A\times\mathbf B)=\mathbf A\operatorname{div}\mathbf B-\mathbf B\operatorname{div}\mathbf A+(\mathbf B\cdot\nabla)\mathbf A-(\mathbf A\cdot\nabla)\mathbf B$，
+
+亦或 $\nabla\times(\mathbf A\times\mathbf B)=\mathbf A(\nabla\cdot\mathbf B)-\mathbf B(\nabla\cdot\mathbf A)+(\mathbf B\cdot\nabla)\mathbf A-(\mathbf A\cdot\nabla)\mathbf B$；
+
+\par\phantomsection\label{form:7.5:19}19) $\operatorname{div}(\operatorname{\mathbf{grad}}u)=\Delta u=\dfrac{\partial^2u}{\partial x^2}+\dfrac{\partial^2u}{\partial y^2}+\dfrac{\partial^2u}{\partial z^2}$，
+
+亦或 $\nabla\cdot(\nabla u)=\Delta u=\dfrac{\partial^2u}{\partial x^2}+\dfrac{\partial^2u}{\partial y^2}+\dfrac{\partial^2u}{\partial z^2}$；
+
+\par\phantomsection\label{form:7.5:20}20) $\operatorname{rot}(\operatorname{\mathbf{grad}}u)=\mathbf 0$（零向量），亦或 $\nabla\times(\nabla u)=\mathbf 0$；
+
+\par\phantomsection\label{form:7.5:21}21) $\operatorname{div}(\operatorname{rot}\mathbf A)=0$，亦或 $\nabla\cdot(\nabla\times\mathbf A)=0$；
+
+\par\phantomsection\label{form:7.5:22}22) $\operatorname{\mathbf{grad}}(\operatorname{div}\mathbf A)=\operatorname{rot}(\operatorname{rot}\mathbf A)+\Delta\mathbf A$，亦或 $\nabla(\nabla\cdot\mathbf A)=\nabla\times(\nabla\times\mathbf A)+\Delta\mathbf A$；
+
+\par\phantomsection\label{form:7.5:23}23) $\operatorname{rot}(\operatorname{rot}\mathbf A)=\operatorname{\mathbf{grad}}(\operatorname{div}\mathbf A)-\Delta\mathbf A$，亦或 $\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\Delta\mathbf A$。
+
+\BookLead{注} 其中
+\[
+\begin{aligned}
+(\mathbf B\cdot\nabla)\mathbf A&=\left(B_x\frac{\partial}{\partial x}+B_y\frac{\partial}{\partial y}+B_z\frac{\partial}{\partial z}\right)\mathbf A,\\
+(\mathbf A\cdot\nabla)\mathbf B&=\left(A_x\frac{\partial}{\partial x}+A_y\frac{\partial}{\partial y}+A_z\frac{\partial}{\partial z}\right)\mathbf B.
+\end{aligned}
+\]
+
+\BookExample{7.5.5} 设 $\mathbf C$ 为常向量，试证 $\nabla(\mathbf C\times\mathbf r)^2=2\mathbf C^2\mathbf r-2(\mathbf C\cdot\mathbf r)\mathbf C$。
+
+\BookLead{证} 利用向量的已知公式 $(\mathbf a\times\mathbf b)^2=\mathbf a^2\mathbf b^2-(\mathbf a\cdot\mathbf b)^2$ 及上述\BookLink{form:7.5:2}{公式 2)}，有
+\[
+\nabla(\mathbf C\times\mathbf r)^2=\nabla(\mathbf C^2r^2)-\nabla(\mathbf C\cdot\mathbf r)^2.
+\]
+再利用上述\BookLink{form:7.5:5}{公式 5)}和\BookLink{form:7.5:7}{7)}，进而
+\[
+\text{上式}=\mathbf C^2\,2r\frac{\mathbf r}{r}-2(\mathbf C\cdot\mathbf r)\nabla(\mathbf C\cdot\mathbf r)
+=2\mathbf C^2\mathbf r-2(\mathbf C\cdot\mathbf r)\mathbf C.
+\]
+
+\BookExample{7.5.6} 设 $\operatorname{div}[\operatorname{\mathbf{grad}}f(r)]=0$，求 $f(r)$。
+
+\BookLead{解}
+\[
+\begin{aligned}
+\operatorname{div}[\operatorname{\mathbf{grad}}f(r)]
+&\stackrel{\text{\BookLink{form:7.5:7}{公式 7)}}}{\equiv}\operatorname{div}\left[f'(r)\frac{\mathbf r}{r}\right]
+\stackrel{\text{\BookLink{form:7.5:10}{公式 10)}}}{\equiv}
+\frac{f'(r)}r\operatorname{div}\mathbf r+\operatorname{\mathbf{grad}}\frac{f'(r)}r\cdot\mathbf r\\
+&\stackrel{\text{\BookLink{form:7.5:7}{公式 7)}和\BookLink{form:7.5:11}{11)}}}{=}
+3\frac{f'(r)}r+\left[\frac{f''(r)}r-\frac{f'(r)}{r^2}\right]\frac{\mathbf r}{r}\cdot\mathbf r\\
+&= f''(r)+2\frac{f'(r)}r=0.
+\end{aligned}
+\]
+解微分方程，可得
+\[
+f(r)=\frac{C}{r}+C_0.
+\]
+
+\BookExample{7.5.7} 设 $F_1,F_2$ 为旋转椭球面的两焦点，$P$ 为椭球面上任意一点，试证 $PF_1,PF_2$ 与 $P$ 点的切平面成等角（如\BookLink{fig:7.5.1}{图 7.5.1}）。
+
+\begin{center}
+\begin{minipage}{0.32\linewidth}
+\centering\phantomsection\label{fig:7.5.1}
+\includegraphics[width=\linewidth]{figures/redrawn/fig-7.5.1.pdf}\par
+图 7.5.1
+\end{minipage}
+\end{center}
+
+\BookLead{证} 记
+\[
+\mathbf r_1=\overrightarrow{F_1P},\quad\mathbf r_2=\overrightarrow{F_2P},\qquad
+r_1=|\mathbf r_1|,\quad r_2=|\mathbf r_2|,
+\]
+则 $f(P)=r_1+r_2$ 为一数量场。椭球面为 $r_1+r_2=2C$（$C$ 为常数），它是 $f(P)$ 的等量面。$f$ 在 $P$ 点的梯度 $\operatorname{\mathbf{grad}}f(P)$ 与椭球在 $P$ 点的外法线方向重合，即 $\mathbf n=\operatorname{\mathbf{grad}}f(P)$。因此要证

@@ -1,0 +1,53 @@
+
+\[
+\begin{aligned}
+&=\left.\frac12 f^2(x)\right|_0^a=\frac12\left(\int_0^a|g'(t)|\,\mathrm{d}t\right)^2\\
+&=\frac12\left(\int_0^a1\cdot|g'(t)|\,\mathrm{d}t\right)^2
+\quad\text{（应用 \BookLink{thm:4.4:2}{Schwarz 不等式}）}\\
+&\le\frac12\int_0^a1^2\,\mathrm{d}x\cdot\int_0^a|g'(t)|^2\,\mathrm{d}t
+=\frac a2\int_0^a g'^2(t)\,\mathrm{d}t.
+\end{aligned}
+\]
+\SourcePage{353}{335}
+式\BookLink{eq:ex:4.4.2:1}{（1）}获证。
+
+$2^\circ$ 当 $g=cx$ 时，式\BookLink{eq:ex:4.4.2:1}{（1）}明显成立。只需证明必要性。如上已证
+\[
+\int_0^a|g(x)g'(x)|\,\mathrm{d}x
+\le\frac12\left(\int_0^a|g'(t)|\,\mathrm{d}t\right)^2\le\frac a2\int_0^a g'^2(t)\,\mathrm{d}t.
+\]
+若式\BookLink{eq:ex:4.4.2:1}{（1）}中等号成立，则
+\begin{equation}
+\left(\int_0^a|g'(t)|\,\mathrm{d}t\right)^2=a\int_0^a g'^2(t)\,\mathrm{d}t.
+\BookTag{ex:4.4.2}{2}
+\end{equation}
+记 $A=\int_0^a g'^2(t)\,\mathrm{d}t$，$B=\int_0^a|g'(t)|\,\mathrm{d}t$。若 $A\ne0$，式\BookLink{eq:ex:4.4.2:2}{（2）}相当于方程
+\begin{equation}
+\int_0^a(1+\lambda|g'(x)|)^2\,\mathrm{d}x=A\lambda^2+2B\lambda+a=0
+\BookTag{ex:4.4.2}{3}
+\end{equation}
+的判别式 $\Delta=0$，因而方程\BookLink{eq:ex:4.4.2:3}{（3）}有唯一根：
+\begin{equation}
+\lambda_0=-\frac BA\quad(A\ne0).
+\BookTag{ex:4.4.2}{4}
+\end{equation}
+因 $g'(x)$ 在 $[0,a]$ 上连续，将\BookLink{eq:ex:4.4.2:4}{（4）}代入\BookLink{eq:ex:4.4.2:3}{（3）}，由
+$\int_0^a(1-\frac BA|g'(x)|)^2\,\mathrm{d}x=0$ 可得 $B|g'(x)|=A$。
+
+当 $A\ne0$ 时，$B$ 也不为零，故 $|g'(x)|=A/B>0$。由连续性知 $g'$ 在整个区间符号固定，故 $g(x)=\pm\frac ABx+c_1$。又由于 $g(0)=0$，$c_1=0$，所以 $g(x)=cx$（$c=\pm A/B$ 为常数）。
+
+最后，假若 $A=0$，即 $\int_0^a g'^2(x)\,\mathrm{d}x=0$，由 $g'$ 连续知 $g'(x)\equiv0$（在 $[0,a]$ 上）。从而 $g(x)=c_2$，但 $g(0)=0$，所以 $g(x)\equiv0$，属于 $g(x)=cx$ 中 $c=0$ 的特殊情况。总之，不论 $A$ 是否为零，当式\BookLink{eq:ex:4.4.2:1}{（1）}等号成立时，$g(x)=cx$（$c$ 为常数）。必要性获证。
+
+\BookLead{注} 对任意区间 $[a,b]$，若 $g'$ 连续，$g(a)=0$，则有
+\[
+\int_a^b|g(x)g'(x)|\,\mathrm{d}x\le\frac{b-a}2\int_a^b(g'(x))^2\,\mathrm{d}x,
+\]
+其中等号当且仅当 $g(x)=c(x-a)$ 时成立（$c$ 为常数）。
+
+\BookExample*{4.4.3} 假设函数 $f(x)$ 在闭区间 $[a,b]$（$b>a$）上有连续 $n$ 阶导数 $f^{(n)}(x)$，并且 $f^{(k)}(a)=0$，$k=0,1,\dots,n-1$。求证：
+\begin{equation}
+\left[\int_a^b(f^{(k)}(x))^2\,\mathrm{d}x\right]^{1/2}
+\le\left(\frac12\right)^{(m-k)/2}(b-a)^{m-k}
+\left[\int_a^b(f^{(m)}(x))^2\,\mathrm{d}x\right]^{1/2},
+\BookTag{ex:4.4.3}{1}
+\end{equation}

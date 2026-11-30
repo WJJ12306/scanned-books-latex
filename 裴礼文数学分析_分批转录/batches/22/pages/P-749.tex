@@ -1,0 +1,64 @@
+\SourceBoundary{749}{731}
+区域；
+
+\BookPrintMark{☆}4）$\displaystyle M=\iint_{x^2+y^2\leq1}\left|\frac{x+y}{\sqrt2}-x^2-y^2\right|dx\,dy$。
+
+\BookLead{解} 1）化为极坐标时，区域 $D$ 可以表示为
+\[
+D=\left\{(r,\theta)\ \middle|\ 
+\begin{aligned}
+&\tfrac14\cos\theta\leq r\leq\tfrac12\cos\theta,\\
+&\tfrac14\sin\theta\leq r\leq\tfrac12\sin\theta
+\end{aligned}
+\right\},
+\]
+它表示如\BookLink{fig:7.2.23}{图 7.2.23} 中四个圆在第一象限所围之部分（如\BookLink{fig:7.2.23}{图 7.2.23} 中阴影部分）。由于积分区域及被积函数都关于直线 $y=x$ 对称，故只要计算 $0\leq\theta\leq\frac\pi4$ 内之部分，再 2 倍之即可。在圆 $r=\frac12\sin\theta$ 与圆 $r=\frac14\cos\theta$ 之交点 $A$ 上 $\theta=\arctan\frac12$。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.23}
+\includegraphics[width=.39\linewidth]{figures/redrawn/fig-7.2.23.pdf}\\
+{\small 图 7.2.23}
+\end{minipage}
+\end{center}
+
+所以
+\[
+\begin{aligned}
+\iint_D\frac1{xy}\,dx\,dy
+&=2\int_{\arctan(1/2)}^{\pi/4}d\theta
+ \int_{\frac14\cos\theta}^{\frac12\sin\theta}\frac{r\,dr}{r\cos\theta\cdot r\sin\theta}\\
+&=2\int_{\arctan(1/2)}^{\pi/4}\frac1{\sin\theta\cos\theta}
+ \ln\frac{\frac12\sin\theta}{\frac14\cos\theta}\,d\theta\\
+&=2\int_{\arctan(1/2)}^{\pi/4}\frac{\ln(2\tan\theta)}{\tan\theta}\,d(\tan\theta)
+=\ln^22.
+\end{aligned}
+\]
+
+2）由对称性知关于 $x$ 的奇次项积分为零。作变换 $u=1-y,\,v=x$ 后化为极坐标，则
+\[
+\text{原式}
+=2\int_0^{\pi/4}d\theta\int_1^{\sqrt2}r^3dr
++2\int_{\pi/4}^{\pi/3}d\theta\int_1^{2\cos\theta}r^3dr
+=\frac7{12}\pi+\frac78\sqrt3-2.
+\]
+
+3）\textbf{提示}\quad 令 $x+y=u,\,\frac yx=v$（这时坐标曲线为斜率等于 $-1$ 的直线族，及过原点的直线束），$D'=\{(u,v)\mid0\leq u\leq1,\,0\leq v\leq1\}$，$J=\dfrac{u}{(1+v)^2}$。
+
+4）因
+\[
+f(x,y)\overset{\text{记}}{=}\frac{x+y}{\sqrt2}-x^2-y^2
+=\frac14-\left(x-\frac1{2\sqrt2}\right)^2-\left(y-\frac1{2\sqrt2}\right)^2,
+\]
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.24}
+\includegraphics[width=.46\linewidth]{figures/redrawn/fig-7.2.24.pdf}\\
+{\small 图 7.2.24}
+\end{minipage}
+\end{center}
+
+故单位圆盘 $\Omega:x^2+y^2\leq1$ 被分成两部分%
+

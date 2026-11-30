@@ -1,0 +1,27 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+% 中文。Unit tangent at P is directed along the indicated motion.
+\draw[guide,->] (0,0)--(3.55,0) node[right] {$x$};
+\draw[guide,->] (0,0)--(0,2.68) node[above] {$y$};
+\draw[curve,direction=.67] (-.53,-1.13) .. controls (-.55,-.55) and (-.25,-.25) .. (0,0)
+ .. controls (.63,.63) and (2.31,1.02) .. (3.24,1.17) node[right] {$L^+$};
+\draw[vector] (0,0)--(2.15,2.15) node[right] {$t$};
+\draw[edge line,->] (1.49,0) arc[start angle=0,end angle=45,radius=1.49];
+\draw[edge line,->] (0,1.08) arc[start angle=90,end angle=45,radius=1.08];
+\node at (1.71,.45) {$(t,x)$};
+\node at (.47,1.28) {$(t,y)$};
+\fpoint{0,0}
+\node[below right] at (0,0) {$(x,y)$};
+\node[right] at (-.45,-.83) {动点};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,48 @@
+\SourcePage{692}{674}
+\[
+2 \int_{-\infty}^{-A} |f(x)| \, dx + 2 \int_A^{+\infty} |f(x)| \, dx < \frac{\epsilon}{2}. \BookTag{ex:7.1.28}{2}
+\]
+
+再将 $A$ 固定。若 $\int_{-\infty}^{+\infty}|f(x)|\,dx=0$，则 $g\equiv 0$，结论成立；否则取  $\delta = \frac{\epsilon}{2A \int_{-\infty}^{+\infty} |f(x)| \, dx}$ , 则当  $|\alpha_2 - \alpha_1| < \delta$  时, 式\BookLink{eq:ex:7.1.28:1}{(1)}最后一项
+
+\[
+A |\alpha_2 - \alpha_1| \int_{-A}^A |f(x)| \, dx < \frac{\epsilon}{2}. \BookTag{ex:7.1.28}{3}
+\]
+
+于是, 由式\BookLink{eq:ex:7.1.28:1}{(1)}、\BookLink{eq:ex:7.1.28:2}{(2)}、\BookLink{eq:ex:7.1.28:3}{(3)}知  $|g(\alpha_2) - g(\alpha_1)| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon$ . 证毕.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.1.29}\textbf{* 例 7.1.29}\quad 设  $f(x)$  在  $[a, b]$  上有界且 Riemann 可积，试证  $g(\alpha) = \int_a^b \frac{f(x)}{\sqrt{|x-\alpha|}} \, dx$  在全数轴上连续.
+
+\BookLead{分析} 用\BookLink{ex:7.1.12}{例 7.1.12} 的证法易知该积分在  $[a, b]$  上的一致收敛性. 虽然如此, 我们并不能应用\BookLink{thm:7.1:continuity}{连续守恒定理}, 因为这里  $f(x)$  未必连续.
+
+下面分三种情况进行讨论: 因  $f(x)$  有界, 可设  $|f(x)| \leq M (\forall x \in [a, b])$ .
+
+1° (证明  $g$  在  $[a, b]$  外连续.) 设  $\alpha_0 \notin [a, b]$ , 当  $\alpha$  充分接近  $\alpha_0$  时,  $\alpha \notin [a, b]$ , 因而下式中的积分均为正常积分.
+
+\[
+\begin{aligned} |g(\alpha) - g(\alpha_0)| &= \left| \int_a^b \left( \frac{f(x)}{\sqrt{|x-\alpha|}} - \frac{f(x)}{\sqrt{|x-\alpha_0|}} \right) \, dx \right| \\ &\leq M \int_a^b \left| \frac{1}{\sqrt{|x-\alpha|}} - \frac{1}{\sqrt{|x-\alpha_0|}} \right| \, dx \rightarrow 0 \quad (\text{当 } \alpha \rightarrow \alpha_0 \text{ 时}) \end{aligned}
+\]
+
+(因右端的被积函数连续), 故这时  $g$  在  $\alpha_0$  处连续.
+
+2° (证明  $g$  在区间端点  $a$  和  $b$  处连续.) 设  $\alpha_0 = a$ , 这时可取  $h > 0$  充分小, 使得  $a < a + h < b$ . 于是当  $|\alpha - a| < h$  时,  $\alpha \notin [a + h, b]$ , 于是下式中  $[a + h, b]$  上的积分已属于 1° 中已讨论的情况.
+
+\[
+g(\alpha) = \int_a^b \frac{f(x)}{\sqrt{|x-\alpha|}} \, dx = \int_a^{a+h} \frac{f(x)}{\sqrt{|x-\alpha|}} \, dx + \int_{a+h}^b \frac{f(x)}{\sqrt{|x-\alpha|}} \, dx = I_1 + I_2,
+\]
+
+由 1° 知
+
+\[
+I_2 = \int_{a+h}^b \frac{f(x)}{\sqrt{|x-\alpha|}} \, dx \rightarrow \int_{a+h}^b \frac{f(x)}{\sqrt{|x-a|}} \, dx \quad (\text{当 } \alpha \rightarrow a \text{ 时}).
+\]
+
+给定误差限后，先选充分小的 $h$ 控制 $I_1$ 的差，再固定 $h$，用上式控制 $I_2$ 的差。小区间上所比较的两个积分为
+
+\[
+I_1 = \int_a^{a+h} \frac{f(x)}{\sqrt{|x-\alpha|}}\,dx
+\qquad\text{与}\qquad \int_a^{a+h} \frac{f(x)}{\sqrt{|x-a|}} \, dx.
+\BookTag{ex:7.1.29}{1}
+\]
+
+因  $\frac{|f(x)|}{\sqrt{|x-a|}} \leq \frac{M}{\sqrt{|x-a|}}$ , 而  $\int_a^{a+h} \frac{dx}{\sqrt{|x-a|}}$  收敛 ( $a$  为奇点), 故式\BookLink{eq:ex:7.1.29:1}{(1)}中右边的积分  $\int_a^{a+h} \frac{f(x)}{\sqrt{|x-a|}} \, dx$  也收敛. 为控制两积分之差，需证明：给定  $\forall \epsilon > 0$ ,  $\exists \delta > 0$ , 当  $|\alpha - a| < \delta$  时, 有

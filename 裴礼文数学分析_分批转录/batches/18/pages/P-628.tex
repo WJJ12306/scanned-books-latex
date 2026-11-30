@@ -1,0 +1,69 @@
+\SourcePage{628}{610}
+\[
+k_A = -\frac{F'_x(x_A, y_A)}{F'_y(x_A, y_A)} = -\frac{x_A - x_B}{y_A - y_B}. \BookTag{6.3.23}{3}
+\]
+
+同理, 点  $B$  的切线斜率
+
+\[
+k_B = -\frac{x_B - x_A}{y_B - y_A}. \BookTag{6.3.23}{4}
+\]
+
+比较\BookLink{eq:6.3.23:3}{(3)}、\BookLink{eq:6.3.23:4}{(4)}, 知  $A, B$  两点的切线相互平行.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.3.24}\textbf{＊＊例 6.3.24}\quad 若  $x^0 = (x_1^0, x_2^0, \dots, x_n^0)$  是函数
+
+\[
+f(x_1, x_2, \dots, x_n) = \sum_{i,j=1}^n a_{ij} x_i x_j \quad (a_{ij} = a_{ji})
+\]
+
+在  $x_1^2 + x_2^2 + \dots + x_n^2 = 1$  上的极值点,
+
+\[
+A = \begin{pmatrix} a_{11} & \dots & a_{1n} \\ \vdots & & \vdots \\ a_{n1} & \dots & a_{nn} \end{pmatrix}.
+\]
+
+试证  $Ax^0 = 0$  或者  $x^0$  是  $A$  的特征向量. (兰州大学)
+
+\BookLead{证} 设 
+\[
+L(x_1, x_2, \dots, x_n) = \sum_{i,j=1}^n a_{ij} x_i x_j - \lambda(x_1^2 + \dots + x_n^2 - 1),
+\]
+
+则  $x^0 = (x_1^0, x_2^0, \dots, x_n^0)$  应满足方程  $\frac{\partial L}{\partial x_i} = 0$ , 即
+
+\[
+a_{i1} x_1 + a_{i2} x_2 + \dots + a_{in} x_n - \lambda x_i = 0 \quad (i = 1, 2, \dots, n),
+\]
+
+亦即
+
+\[
+A \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix} = \lambda \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}.
+\]
+
+故
+
+\[
+Ax^0 = \lambda x^0.
+\]
+
+这说明  $x^0$  或为方程  $Ax^0 = 0$  的根(当  $\lambda = 0$  时), 或为矩阵  $A$  的特征向量(当  $\lambda \neq 0$  时).
+
+下面考虑  $\mathbf{R}^n$  中二次函数在  $m$  个超平面的交集上的极值问题.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.3.25}\textbf{{\mdseries\BookSymbolFont ※}例 6.3.25}\quad 函数为  $f(x) = \frac{1}{2} x^T Ax + B^T x, x \in \mathbf{R}^n$ , 约束方程为
+
+\[
+Cx = D. \BookTag{6.3.25}{1}
+\]
+
+求  $f$  的极值点应满足的条件, 其中  $A$  为  $n \times n$  方阵,  $B$  为  $n$  维向量,  $C$  为  $m \times n$  矩阵( $m < n$ ),  $D$  为  $m$  维向量.
+
+\BookLead{解} 令 $A_s=(A+A^{\mathsf T})/2$，则 $x^{\mathsf T}Ax=x^{\mathsf T}A_sx$。设 $L=\frac12 x^{\mathsf T}A_sx+B^{\mathsf T}x+\lambda^{\mathsf T}(Cx-D)$，$\lambda=(\lambda_1,\dots,\lambda_m)^{\mathsf T}$。在可行的极值点，目标函数梯度垂直于 $\ker C$，因此在 $C^{\mathsf T}$ 的像中，故有乘子使 $\nabla_xL=0$。由此
+
+\[
+A_sx+C^{\mathsf T}\lambda = -B.
+\]
+
+与式\BookLink{eq:6.3.25:1}{(1)}联立, 即为

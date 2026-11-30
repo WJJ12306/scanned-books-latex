@@ -1,0 +1,77 @@
+\SourcePage{498}{480}
+\BookExercise[\BookPrintMark{☆}\,]{5.2.27} 设
+\begin{equation}
+y_{n+1}(x)=\psi(x)+\varphi(y_n(x))\quad(x\in\mathbb R),
+\BookTag{exercise:5.2.27}{1}
+\end{equation}
+其中 $\psi(x)$ 是连续有界函数，$y_0(x)=y_0$，$\psi(x_0)=y_0-\varphi(y_0)$，$\varphi$ 满足 Lipschitz 条件：
+\begin{equation}
+|\varphi(y')-\varphi(y'')|\leq\alpha|y'-y''|\quad(0<\alpha<1).
+\BookTag{exercise:5.2.27}{2}
+\end{equation}
+试证：
+
+1）$\{y_n(x)\}$ 在 $\mathbb R$ 上一致收敛；
+
+2）记 $y(x)=\displaystyle\lim_{n\to+\infty}y_n(x)$，则 $y(x)$ 连续，且 $y(x_0)=y_0$；
+
+3）若 $\psi(x)$ 一致连续，则 $y(x)$ 也一致连续。（武汉大学）
+
+\BookLead{证} 1）由\BookLink{eq:exercise:5.2.27:1}{式（1）}、\BookLink{eq:exercise:5.2.27:2}{（2）}知
+\begin{equation}
+\begin{aligned}
+|y_{n+1}(x)-y_n(x)|&=|\varphi(y_n(x))-\varphi(y_{n-1}(x))|\\
+&\leq\alpha|y_n(x)-y_{n-1}(x)|\quad(0<\alpha<1,\ n\geq1),
+\end{aligned}
+\BookTag{exercise:5.2.27}{3}
+\end{equation}
+这表明\BookLink{eq:exercise:5.2.27:1}{（1）}的迭代在每个 $x$ 处是压缩映像。$y(x)=\displaystyle\lim_{n\to\infty}y_n(x)$ 存在，且
+\begin{equation}
+y(x)=\sum_{k=0}^{\infty}\bigl(y_{k+1}(x)-y_k(x)\bigr)+y_0.
+\BookTag{exercise:5.2.27}{4}
+\end{equation}
+反复用\BookLink{eq:exercise:5.2.27:3}{式（3）}递推，知
+\[
+|y_{n+1}(x)-y_n(x)|\leq\alpha^n|y_1(x)-y_0|\leq\alpha^n M.
+\]
+（因 $y_1(x)-y_0=\psi(x)+\varphi(y_0)-y_0$ 连续有界，取 $M$ 使 $|y_1(x)-y_0|\leq M$。）对 $0<\alpha<1$，$\displaystyle\sum_{n=0}^{\infty}\alpha^n M$ 收敛，故\BookLink{eq:exercise:5.2.27:4}{（4）}一致收敛，$y_n(x)\rightrightarrows y(x)$ 于 $\mathbb R$ 上。
+
+2）在\BookLink{eq:exercise:5.2.27:1}{（1）式}令 $n\to\infty$，取极限得
+\begin{equation}
+y(x)=\psi(x)+\varphi(y(x)).
+\BookTag{exercise:5.2.27}{5}
+\end{equation}
+于是有 $y(x_0)=\psi(x_0)+\varphi(y(x_0))$。而已知 $y_0=\psi(x_0)+\varphi(y_0)$，相减得
+\[
+|y(x_0)-y_0|=|\varphi(y(x_0))-\varphi(y_0)|
+\leq\alpha|y(x_0)-y_0|\quad(0<\alpha<1),
+\]
+故 $y(x_0)=y_0$。根据\BookLink{thm:5.2:continuity:1}{保连续性定理}知 $y(x)$ 连续。
+
+3）由\BookLink{eq:exercise:5.2.27:5}{（5）式}知 $\forall\,x',x''\in\mathbb R$，有
+\[
+\begin{aligned}
+|y(x')-y(x'')|&=|\psi(x')-\psi(x'')+\varphi(y(x'))-\varphi(y(x''))|\\
+&\leq|\psi(x')-\psi(x'')|+\alpha|y(x')-y(x'')|,
+\end{aligned}
+\]
+即
+\[
+|y(x')-y(x'')|\leq\frac1{1-\alpha}|\psi(x')-\psi(x'')|.
+\]
+故由 $\psi$ 一致连续，可直接推得 $y(x)$ 一致连续。
+
+\BookExercise{5.2.28} 设 $f(x)$ 在 $(-\infty,+\infty)$ 上有任意阶导数 $f^{(n)}(x)$，且任意区间 $[a,b]$ 上 $f^{(n)}(x)\rightrightarrows\phi(x)$（当 $n\to+\infty$ 时），求证：$\phi(x)=ce^x$（其中 $c$ 为常数）。（北京大学）
+
+\BookLead{提示} 由\BookLink{thm:5.2:derivative}{逐项求导定理的函数序列形式}，
+\[
+\frac{d\phi(x)}{dx}=\lim_{n\to+\infty}\frac d{dx}f^{(n)}(x)=\phi(x).
+\]
+
+\BookExercise{5.2.29} 设 $f(x)=\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}\dfrac{e^{-nx}}n$，求 1）$f$ 的连续范围；2）$f$ 的可导范围。（北京大学）
+
+\BookLead{提示} 1）在 $x\geq0$ 内闭一致收敛（Abel）；当 $x<0$ 时，通项不趋于 $0$。
+
+2）逐项求导后，对所有 $a>0$，$[a,+\infty)$ 上有优级数 $\displaystyle\sum_{n=1}^{\infty}e^{-na}$。在 $x>0$ 上，$f(x)=\ln(1+e^{-x})$，由 $x=0$ 处的连续性，这一表达式也适用于 $x=0$，因此在 $0$ 处有右导数 $-\frac12$。
+
+\BookExercise[\BookPrintMark{☆}\,]{5.2.30} 设 $f(x)=\displaystyle\sum_{n=0}^{\infty}2^{-2n}\cos 2^n x$，求 $\displaystyle\lim_{x\to0^+}x^{-1}(f(x)-f(0))$。（北京师范大学）

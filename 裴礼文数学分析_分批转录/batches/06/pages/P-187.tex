@@ -1,0 +1,49 @@
+\SourceBoundary{187}{169}%
+性质).(华东师范大学)
+
+\BookLead{分析} 任意取一点  $x \in (a, b)$ , 要证明  $f(x) < f(a) = f(b)$ . 如\BookLink{fig:3.2.1}{图 3.2.1} 作弦  $AC, BC$ . 应用 Lagrange 定理,  $\exists \xi \in (a, x) , \eta \in (x, b) ,$  使得导数  $f'(\xi) , f'(\eta)$  分别等于弦  $AC, BC$  的斜率. 但因  $f' \nearrow ,$  所以  $f'(\xi) < f'(\eta) ,$  这就得到(弦  $AC$  的斜率)  $<$ (弦  $BC$  的斜率):
+
+\[
+\frac{f(x) - f(a)}{x - a} < \frac{f(b) - f(x)}{b - x} .
+\]
+
+\begin{center}
+\phantomsection\label{fig:3.2.1}
+\includegraphics[width=.34\linewidth]{figures/redrawn/fig-3.2.1.pdf}\par
+图 3.2.1
+\end{center}
+这便得到关于函数值的不等式. 注意到  $f(a) = f(b) ,$  移项即得  $f(x) < f(a) = f(b) .$ 
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.11}*\,\textbf{例 3.2.11}\quad 若函数  $f(x)$  在  $(a, b)$  内可微, 且  $\lim_{x\to a^+}|f(x)|=+\infty ,$  试证  $\limsup_{x\to a^+}|f'(x)|=+\infty .$ 
+
+\BookLead{分析} 要证  $\limsup_{x\to a^+}|f'(x)|=+\infty ,$  只要证明存在序列  $\{\xi_n \} \rightarrow a^+ ,$  使得  $\lim_{n \rightarrow \infty} |f'(\xi_n)| = + \infty .$  利用 Lagrange 定理, 只要找到一串弦, 从右侧趋向  $a ,$  使弦的斜率的绝对值趋向  $\infty$  即可.
+
+\BookLead{证} 取有限的 $l>0$ 使 $a+l<b$，记 $c_n=a+\frac{l}{n}$，  则当  $n \rightarrow \infty$  时,  $c_n \rightarrow a^+ .$ 
+
+由于  $\lim_{x\to a^+}|f(x)|=+\infty ,$  可取  $x_1 \in (a, c_1) ,$  使得  $x_1$  与  $a$  充分接近, 以致  $|f(x_1) - f(c_1)| > l .$  从而应用 Lagrange 定理,  $\exists \xi_1 \in (x_1, c_1) ,$  使得
+
+\[
+|f'(\xi_1)| = \left| \frac{f(x_1) - f(c_1)}{x_1 - c_1} \right| > \frac{|f(x_1) - f(c_1)|}{l} > 1 .
+\]
+
+同理, 对于任意给定的  $n \in \mathbb{N} ,$   $\exists x_n \in (a, c_n) ,$  使得  $x_n$  与  $a$  充分接近, 以致  $|f(x_n) - f(c_n)| > nl .$  从而  $\exists \xi_n \in (x_n, c_n) ,$  使得
+
+\[
+|f'(\xi_n)| = \left| \frac{f(x_n) - f(c_n)}{x_n - c_n} \right| > \frac{|f(x_n) - f(c_n)|}{l} > n .
+\]
+
+如此, 我们得到序列  $\{\xi_n\} : a < x_n < \xi_n < c_n \rightarrow a ,$   $|f'(\xi_n)| \geq n \rightarrow \infty ,$  故  $\limsup_{x\to a^+}|f'(x)|=+\infty .$ 
+
+\BookLead{注}  $f(x)$  可微,  $\lim_{x\to a^+}|f(x)|=+\infty ,$  一般不能推出  $\lim_{x\to a^+}|f'(x)|=+\infty .$  读者不妨考虑函数  $f(x) = \frac{1}{x} + \cos \frac{1}{x}$  当  $x \rightarrow 0^+$  时的情况.
+
+下面让我们来看一个更有趣的例子.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.12}*\,\textbf{例 3.2.12}\quad 设  $f(x)$  在区间  $[0, 1]$  上可微,  $f(0) = 0 , f(1) = 1 , k_1, k_2, \cdots, k_n$  为  $n$  个正数. 证明在区间  $[0, 1]$  上存在一组互不相等的数  $x_1, x_2, \cdots, x_n ,$  使得
+
+\[
+\sum_{i=1}^n \frac{k_i}{f'(x_i)} = \sum_{i=1}^n k_i .
+\]
+
+(中国科学技术大学)
+
+\textbf{分析} (将等式变形.) 记右端  $\sum_{i=1}^n k_i = m .$  用此常数同除等式两端, 得

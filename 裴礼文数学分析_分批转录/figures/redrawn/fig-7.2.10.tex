@@ -1,0 +1,18 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=29mm,y=29mm]
+\draw[curve] (0,0) rectangle (2,2);
+\draw[curve] (0,1)--(1,0) (0,2)--(2,0) (1,2)--(2,1);
+\draw[axis] (-.12,0)--(2.42,0) node[below] {$x$};
+\draw[axis] (0,-.12)--(0,2.35) node[left] {$y$};
+\xtick{1}{1}\xtick{2}{2}\ytick{1}{1}\ytick{2}{2}
+\node[below left] at (0,0) {$O$};
+\foreach \p/\l/\s in {{1,0}/A/above right,{0,1}/B/above right,{.11,1.98}/C/below right,{1.98,.11}/D/above left,{2,1}/E/right,{1,2}/F/above,{2,2}/G/above right}
+ {\node[\s] at (\p) {$\l$};}
+\node at (.31,.31) {$0$};
+\node at (.78,.78) {$1$};
+\node at (1.27,1.27) {$2$};
+\node at (1.68,1.68) {$3$};
+\end{tikzpicture}
+\end{document}

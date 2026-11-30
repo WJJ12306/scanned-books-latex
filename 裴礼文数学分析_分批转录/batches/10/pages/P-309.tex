@@ -1,0 +1,50 @@
+\SourceBoundary{309}{291}
+\[
+\int_0^{\pi/2}f(x)\sin x\,\mathrm{d}x=\int_0^{\pi/2}f(x)\cos x\,\mathrm{d}x=0.
+\]
+试证：$f(x)$ 在 $\left(0,\frac\pi2\right)$ 内至少有两个零（值）点。
+
+\BookLead{证} $1^\circ$ 若 $f(x)$ 在 $\left(0,\frac\pi2\right)$ 无零点，因 $f(x)$ 连续，$f(x)$ 在 $\left(0,\frac\pi2\right)$ 恒保持同号，例如 $f(x)>0$（或 $f(x)<0$），则得估计
+\[
+\int_0^{\pi/2} f(x)\sin x\,\mathrm{d}x>0\quad\text{（或 }<0\text{）},
+\]
+与已知条件矛盾。可见 $\left(0,\frac\pi2\right)$ 中至少有一个零点 $x_0$。
+
+$2^\circ$ 若 $f(x)$ 除 $x_0$ 外在 $\left(0,\frac\pi2\right)$ 内再无零点，则 $f(x)$ 在 $(0,x_0)$ 与 $\left(x_0,\frac\pi2\right)$ 内分别保持不变号。若 $f$ 在此二区间符号相异，则 $f(x)\sin(x-x_0)$ 在这两个区间同号，
+\[
+\int_0^{\pi/2} f(x)\sin(x-x_0)\,\mathrm{d}x>0\quad\text{（或 }<0\text{）}.
+\]
+但由已知条件
+\[
+\int_0^{\pi/2}f(x)\sin(x-x_0)\,\mathrm{d}x
+=\cos x_0\int_0^{\pi/2}f(x)\sin x\,\mathrm{d}x
+-\sin x_0\int_0^{\pi/2}f(x)\cos x\,\mathrm{d}x=0,
+\]
+矛盾。若 $f$ 在两区间上符号相同，则 $f(x)\cos(x-x_0)$ 在这两个区间同号，同样可推出矛盾。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.11}*\enspace\BookPrintMark{☆}\,\textbf{例 4.3.11}\quad 证明方程
+\[
+\int_0^x e^{-t}\left(1+\frac{t}{1!}+\frac{t^2}{2!}+\cdots+\frac{t^{100}}{100!}\right)\,\mathrm{d}t=50
+\]
+在开区间 $(50,100)$ 内有根 $\alpha$。（国外赛题）
+
+\BookLead{证} 作为上限 $x$ 的函数，
+\[
+F(x)=\int_0^x e^{-t}\left(1+\frac{t}{1!}+\frac{t^2}{2!}+\cdots+\frac{t^{100}}{100!}\right)\,\mathrm{d}t
+\]
+连续。只要证明了 $F(50)<50$、$F(100)>50$，则由连续函数介值定理，知存在 $\alpha\in(50,100)$ 使得 $F(\alpha)=50$。因为 $t>0$ 时，
+\[
+e^{-t}\left(1+\frac{t}{1!}+\frac{t^2}{2!}+\cdots+\frac{t^{100}}{100!}\right)<1,
+\]
+故 $F(50)<50$ 明显。剩下的只要证明估计式 $F(100)>50$。
+
+反复使用分部积分法：
+\[
+\begin{aligned}
+F(100)
+&=\int_0^{100}e^{-t}\left(1+\frac{t}{1!}+\cdots+\frac{t^{100}}{100!}\right)\,\mathrm{d}t
+=-\int_0^{100}\left(1+\frac{t}{1!}+\cdots+\frac{t^{100}}{100!}\right)\,\mathrm{d}e^{-t}\\
+&=1-e^{-100}\left(1+\frac{100}{1!}+\cdots+\frac{100^{100}}{100!}\right)
++\int_0^{100}e^{-t}\left(1+\frac{t}{1!}+\cdots+\frac{t^{99}}{99!}\right)\,\mathrm{d}t
+\end{aligned}
+\]

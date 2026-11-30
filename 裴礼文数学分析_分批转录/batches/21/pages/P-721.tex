@@ -1,0 +1,63 @@
+\SourceBoundary{721}{703}\ignorespaces
+下求导,且由\BookLink{eq:exercise:7.1.12:1}{(1)}中被积函数的连续性知导函数  $F'(x)$  在  $(0, +\infty)$  内连续.
+
+\BookExercise{7.1.13} 设  $\varphi(x), f(x)$  是连续函数,且  $\exists R > 0$ ,当  $|x| \geq R$  时,  $\varphi(x) = 0$ , 证明:
+
+1) 当  $n \rightarrow \infty$  时,有  $\varphi(x)f\left(\frac{x}{n}\right) \rightrightarrows \varphi(x)f(0), -\infty < x < +\infty$ ;
+2) 若还有  $\int_{-\infty}^{+\infty} \varphi(t) dt = 1$ ,则  $\lim_{n \rightarrow \infty} n \int_{-\infty}^{+\infty} \varphi(nx)f(x) dx = f(0)$ . (武汉大学)
+
+\BookLead{提示} 1) 因  $\varphi(x) \equiv 0$  (当  $|x| \geq R$  时),故只需证明:  $n \rightarrow \infty$  时,  $\varphi(x)f\left(\frac{x}{n}\right) \rightrightarrows \varphi(x)f(0)$  于  $[-R, R]$  上.
+
+2) 注意
+\[
+\begin{aligned}
+n\int_{-\infty}^{+\infty}\varphi(nx)f(x)\,dx
+&\overset{nx=t}{=}\int_{-\infty}^{+\infty}\varphi(t)f(t/n)\,dt
+=\int_{-R}^{R}\varphi(t)f(t/n)\,dt\\
+&\xrightarrow{n\to\infty}\int_{-R}^{R}\varphi(t)f(0)\,dt=f(0).
+\end{aligned}
+\]
+
+\BookLead{再提示} 1)  $\varphi$  在  $[-R, R]$  上连续,知  $\exists M > 0$ ,使  $|\varphi(x)| \leq M$  在  $[-R, R]$  上,从而也在  $(-\infty, +\infty)$  上成立.又因  $f$  在  $t = 0$  处连续,故  $\forall \epsilon > 0, \exists \delta > 0$ ,当  $|t| < \delta$  时,有
+
+\[
+|f(0) - f(t)| < \frac{\epsilon}{M}. \BookTag{exercise:7.1.13}{1}
+\]
+
+取  $N = \frac{R}{\delta}$ ,则  $n > N, |x| \leq R$  时,有  $|\varphi(x)f(0) - \varphi(x)f\left(\frac{x}{n}\right)| \leq M \left|f(0) - f\left(\frac{x}{n}\right)\right| < \epsilon$ .
+
+2) 只需在式\BookLink{eq:exercise:7.1.13:1}{(1)}中将  $M$  换为  $M \cdot 2R$ ,则  $n > N$  时有
+
+\[
+\left|n \int_{-\infty}^{+\infty} \varphi(nx)f(x) dx - f(0)\right| \leq \int_{-R}^R\left|\varphi(t)f\left(\frac{t}{n}\right)-\varphi(t)f(0)\right|\,dt \leq M \int_{-R}^R \left|f\left(\frac{t}{n}\right) - f(0)\right| dt < \epsilon.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.14} 设对任意自然数  $n, f_n(x)$  在  $[a, +\infty)$  上连续,且反常积分  $\int_a^{+\infty} f_n(x) dx$  关于  $n$  一致收敛;对任意  $M > a$ ,在  $[a, M]$  上有  $f_n(x) \rightrightarrows f(x) (n \rightarrow \infty)$ ,证明:
+
+1) 反常积分  $\int_a^{+\infty} f(x) dx$  收敛; 2)  $\lim_{n \rightarrow \infty} \int_a^{+\infty} f_n(x) dx = \int_a^{+\infty} f(x) dx$ . (武汉大学)
+
+\BookLead{提示} 1) 可用 \BookLink{point:7.1:improper-cauchy}{Cauchy 准则},2) 用结论 1).
+
+\BookLead{再提示} 1° 要证  $\int_a^{+\infty} f(x) dx$  收敛,根据 \BookLink{point:7.1:improper-cauchy}{Cauchy 准则},即要证明:  $\forall \epsilon > 0, \exists A_0 > a$ ,当  $A_0 < A_1 < A_2$  时,有
+
+\[
+\left| \int_{A_1}^{A_2} f(x) dx \right| < \epsilon. \BookTag{exercise:7.1.14}{1}
+\]
+
+已知  $\int_a^{+\infty} f_n(x) dx$  对  $n$  一致收敛,故对此  $\epsilon > 0, \exists A_0 > a$ ,当  $A_0 < A' < A''$  时,有
+
+\[
+\left| \int_{A'}^{A''} f_n(x) dx \right| < \frac{\epsilon}{2} \quad (\forall A', A'': A_0 < A' < A''). \BookTag{exercise:7.1.14}{2}
+\]
+
+下面证明如此找到的  $A_0 > a$  满足上面所提的要求.即:  $\forall A_1, A_2$ ,若  $A_0 < A_1 < A_2$ ,则应有式\BookLink{eq:exercise:7.1.14:1}{(1)}成立.事实上,这时取  $M = A_2$ ,由  $f_n(x)\rightrightarrows f(x)$ 的条件,可知  $\exists n \in \mathbb{N}$ ,使得
+
+\[
+|f_n(x) - f(x)| < \frac{\epsilon}{2(A_2 - A_1)}. \BookTag{exercise:7.1.14}{3}
+\]
+
+于是
+
+\[
+\left| \int_{A_1}^{A_2} f(x) dx \right| = \left| \int_{A_1}^{A_2} (f(x) - f_n(x)) dx + \int_{A_1}^{A_2} f_n(x) dx \right|
+\]

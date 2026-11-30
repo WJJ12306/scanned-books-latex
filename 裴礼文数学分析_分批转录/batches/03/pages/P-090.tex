@@ -1,0 +1,57 @@
+\SourcePage{090}{72}
+亦即  $x_{n-1} < x_n < x_{n+1}$ , 因此  $x_n\nearrow$。）
+
+$2^\circ$ 根据单调有界原理, 令  $\lim_{n \rightarrow \infty} x_n\overset{\text{存在}}=a$ . 在  $x_{n+1} = \sqrt{x_n} + \frac{x_{n-1}}{2}$  里取极限, 得  $a = \sqrt{a} + \frac{a}{2}$ ,  $a = 4$ .
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.5.22}\textsuperscript{new}\,\textbf{* 例 1.5.22}\quad 设  $0 < a_1, b_1 < 1$ , 当  $n \geq 2$  时,
+
+\begin{equation*}
+a_n = \frac{1 + b_{n-1}^2}{2}, \quad b_n = a_{n-1} - \frac{a_{n-1}^2}{2}.
+\BookTag{1.5.22}{1}
+\end{equation*}
+
+试证  $\{a_n\}, \{b_n\}$  收敛, 并求它们的极限.
+
+\BookLead{解 I} $1^\circ$ 由\BookLink{eq:1.5.22:1}{式（1）}知 $(0,1)$ 中的初值递推后仍在 $(0,1)$ 内。当 $n\geq2$ 时，
+
+\[
+\begin{aligned} a_n &= \frac{1 + b_{n-1}^2}{2} \geq \frac{1}{2}, \quad 0 < b_n = a_{n-1} - \frac{a_{n-1}^2}{2} = \frac{1}{2} - \frac{(a_{n-1} - 1)^2}{2} \leq \frac{1}{2}, \\ \Rightarrow \frac{1}{2} &\leq a_{n+1} = \frac{1 + b_n^2}{2} \leq \frac{5}{8}, \quad \frac{1}{2} \geq b_{n+1} = \frac{1}{2} - \frac{(a_n - 1)^2}{2} \geq \frac{3}{8}. \end{aligned}
+\]
+
+可见, 当  $n \geq 3$  时,
+
+\begin{equation*}
+\frac{1}{2} \leq a_n \leq \frac{5}{8}, \quad \frac{1}{2} \geq b_n \geq \frac{3}{8}.
+\BookTag{1.5.22}{2}
+\end{equation*}
+
+$2^\circ$ 若  $\{a_n\}, \{b_n\}$  收敛, 极限分别记为  $a$  和  $b$ . 在\BookLink{eq:1.5.22:1}{式（1）}里取极限, 得
+
+\begin{equation*}
+a = \frac{1 + b^2}{2}
+\BookTag{1.5.22}{3}
+\end{equation*}
+
+\begin{equation*}
+b = a - \frac{a^2}{2}
+\BookTag{1.5.22}{4}
+\end{equation*}
+
+\BookLink{eq:1.5.22:4}{式（4）}改写为  $\frac{a^2}{2} = a-b\overset{\text{\BookLink{eq:1.5.22:3}{式（3）}}}=\frac{1+b^2-2b}{2} = \frac{(1 - b)^2}{2}$ , 故  $a = 1 - b$  ( $a = -(1 - b)$  舍去). 代入\BookLink{eq:1.5.22:3}{式（3）}, 解得  $b = -1 \pm \sqrt{2}$ . 由\BookLink{eq:1.5.22:2}{式（2）}可知  $a \geq \frac{1}{2}$ ,  $b \geq \frac{3}{8}$ , 故
+
+\begin{equation*}
+b = \sqrt{2} - 1, \quad a = 2 - \sqrt{2}.
+\BookTag{1.5.22}{5}
+\end{equation*}
+
+这说明  $\{a_n\}, \{b_n\}$  如果收敛, 那么极限必是此二数.
+
+至此, 只需验证 ( $n \rightarrow \infty$ ):  $|a_n - a| \rightarrow 0$  和  $|b_n - b| \rightarrow 0$ .
+
+$3^\circ$ 当 $n\geq3$ 时，利用\BookLink{eq:1.5.22:1}{式（1）}至\BookLink{eq:1.5.22:5}{式（5）}：
+
+\[
+\begin{aligned} |a_n - a| &= \frac{1}{2} |b_{n-1}^2 - b^2| = \frac{1}{2} |b_{n-1} + b| |b_{n-1} - b| \leq \frac{1}{2} |b_{n-1} - b|, \\ |b_n - b| &= |a_{n-1} - a - \frac{a_{n-1}^2 - a^2}{2}| = |a_{n-1} - a| \left| \frac{2 - (a_{n-1} + a)}{2} \right| \\ &\leq \frac{1}{2} |a_{n-1} - a| \quad (\text{因 } |2 - (a_{n-1} + a)| \leq 1), \end{aligned}
+\]
+
+两式迭代得（$n\geq4$）

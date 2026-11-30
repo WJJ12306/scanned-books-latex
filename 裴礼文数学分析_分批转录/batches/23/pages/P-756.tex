@@ -1,0 +1,61 @@
+\SourcePage{756}{738}
+\BookLead{解} (截面法) (化为  $1 + 2$ ) 利用对称性,
+
+\[
+\begin{aligned}
+ I &= \iiint_V |y| \, dV = 2 \iiint_{V\cap\{y\geq0\}} y \, dV = 2 \int_0^1 dz \iint_{D_z\cap\{y\geq0\}} y \, dx \, dy \\
+ &= 2 \int_0^1 dz \int_0^{\sqrt{1-z^2}} r \, dr \int_{\arccos \frac{-z+\sqrt{z^2+r^2}}{r}}^{\pi} r \sin \theta \, d\theta \\
+ &= 2 \int_0^1 dz \int_0^{\sqrt{1-z^2}} (-zr + r \sqrt{z^2 + r^2} + r^2) \, dr \\
+ &= \frac{1}{8} (2 + \pi).
+ \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.27}
+\includegraphics[width=.43\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.2.27.pdf}\\
+{\small 图 7.2.27}
+\end{minipage}
+\end{center}
+
+\BookLead{练习 1}\phantomsection\label{exercise:ex:7.2.17:1} 设  $\Omega$  由  $z = x^2 + y^2$ ,  $z = 0$ ,  $xy = 1$ ,  $xy = 2$ ,  $y = 3x$ ,  $y = 4x$  在第一卦限所围成，求积分  $I = \iiint_{\Omega} x^2 y^2 z \, dx \, dy \, dz$ . (北京师范大学)
+
+\BookLead{提示} 可用投影法向  $xOy$  平面投影, 化为  $2 + 1$  形式.
+
+\BookLead{再提示}  $\Omega = \{(x, y, z) \mid 0 \leq z \leq x^2 + y^2, (x, y) \in D\}$ , 其中投影区域  $D$  由曲线  $xy = 1$ ,  $xy = 2$ ;  $y = 3x$ ,  $y = 4x$  在第一象限所围成。
+
+\[
+I = \iint_D x^2 y^2 \, dx \, dy \int_0^{x^2+y^2} z \, dz = \frac{1}{2} \iint_D x^2 y^2 (x^2 + y^2)^2 \, dx \, dy,
+\]
+
+然后可利用\BookLink{ex:7.2.7}{例 7.2.7} 中 2） 的方法, 令  $u = xy$ ,  $v = \frac{y}{x}$ , 作变换:
+
+\[
+I = \frac{1}{2} \iint_{\substack{1 \leq u \leq 2 \\ 3 \leq v \leq 4}} u^2 \left( uv + \frac{u}{v} \right)^2 \cdot \frac{1}{2v} \, du \, dv = \frac{31 \ 465}{5 \ 760} + \frac{31}{10} \ln \frac{4}{3}.
+\]
+
+\BookLead{练习 2}\phantomsection\label{exercise:ex:7.2.17:2} 求区域  $V: 0 \leq x \leq 1$ ,  $0 \leq y \leq x$ ,  $x + y \leq z \leq e^{x+y}$  的体积. (山东大学)
+
+\BookLead{提示} 宜将  $V$  向  $xOy$  平面投影, 化为  $2 + 1$ .
+
+\BookLead{再提示}
+\[
+V=\iiint_V dV=\int_0^1 dx\int_0^x dy\int_{x+y}^{e^{x+y}} dz = \frac{1}{2} e(e - 2).
+\]
+
+\BookLead{练习 3}\phantomsection\label{exercise:ex:7.2.17:3} 求积分  $I = \iiint_V (x+y+z) \, dx \, dy \, dz$  的值, 其中  $V$  是由平面  $x + y + z = 1$  以及三个坐标平面所围成的区域. (北京大学)
+
+\BookLead{提示} 宜用垂直  $z$  轴的平面去作截面, 截面区域为直角三角形. 注意: 当字母  $x, y, z$  轮换时, 被积函数与积分区域都有轮换对称性.
+
+\BookLead{再提示}  $V = \{(x, y, z) \mid 0 \leq z \leq 1, (x, y) \in D_z\}$ , 其中  $D_z = \{(x, y) \mid x \geq 0, y \geq 0, x + y \leq 1 - z\}$ , 故
+
+\[
+I = 3 \int_0^1 z \, dz \iint_{D_z} dx \, dy = 3 \int_0^1 \frac{1}{2} (1 - z)^2 \cdot z \, dz = \frac{1}{8}
+\]
+
+(这里  $\iint_{D_z} dx \, dy$  是等腰直角三角形(腰长  $1 - z$ ) 的面积)。
+
+\BookHeading{b. 三重积分换元}
+
+\BookLead{要点} 1） 跟二重积分一样, 三重积分选取替换变量的原则是使被积函数化简, 使区域变得易于定限. 两者兼顾, 照顾主要的.

@@ -1,0 +1,43 @@
+\SourceBoundary{807}{789}
+积分  $\int_A^B P dx + Q dy$  与路径无关. 因此, 我们可取方便的路径(如用平行于坐标轴的折线路径等)来计算此积分. 特别,若区域内能求出原函数  $u = u(x, y)$ , 则恒有(不论区域为单连通或多连通)
+
+\[
+\int_A^B P dx + Q dy = u(B) - u(A) \text{ (积分与路径无关).}
+\]
+
+\BookExample*{7.3.20} 设  $L$  表示平面上一条自身不相交的光滑曲线,其起点在  $(1, 0)$ , 终点在  $(0, 2)$ . 除起终点外,  $L$  全部落在第一象限. 计算积分  $\int_L \frac{\partial \ln r}{\partial \mathbf{n}} ds$ , 这里  $\frac{\partial}{\partial \mathbf{n}}$  表示沿  $L$  的法线方向取导数, 法线指向原点所在的那一侧;  $r$  表示  $L$  上的动点到原点的距离,  $ds$  表示  $L$  的弧长微分. (厦门大学)
+
+\BookLead{解 I} 这里  $(\mathbf{n}, x) = \pi - (t, y)$ ,  $(\mathbf{n}, y) = (t, x)$ , 因此有
+
+\[
+\begin{aligned} \int_L \frac{\partial \ln r}{\partial \mathbf{n}} ds &= \int_L \left[ \frac{\partial \ln r}{\partial x} \cos(\mathbf{n}, x) + \frac{\partial \ln r}{\partial y} \cos(\mathbf{n}, y) \right] ds \\ &= \int_L \left[ - \frac{\partial \ln r}{\partial x} \cos(t, y) + \frac{\partial \ln r}{\partial y} \cos(t, x) \right] ds \\ &= \int_L \frac{\partial \ln r}{\partial y} dx - \frac{\partial \ln r}{\partial x} dy. \end{aligned} \BookTag{ex:7.3.20}{1}
+\]
+
+因为
+\[
+P \equiv \frac{\partial \ln r}{\partial y} = \frac{\partial}{\partial y} \ln \sqrt{x^2 + y^2} = \frac{1}{2} \frac{\partial}{\partial y} \ln(x^2 + y^2) = \frac{y}{x^2 + y^2}, \BookTag{ex:7.3.20}{2}
+\]
+
+\[
+Q \equiv - \frac{\partial \ln r}{\partial x} = - \frac{x}{x^2 + y^2} \BookTag{ex:7.3.20}{3}
+\]
+
+在包含这些路径的半平面 $x+y>0$ 内连续, 有连续的偏导数, 且  $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} = \frac{x^2 - y^2}{(x^2 + y^2)^2}$ . 因此积分与路径无关.
+
+可取平行于坐标轴的折线路径  $ABC$  进行积分. 于是由 \BookLink{eq:ex:7.3.20:1}{(1)}、\BookLink{eq:ex:7.3.20:2}{(2)} 和 \BookLink{eq:ex:7.3.20:3}{(3)},
+
+\[
+\begin{aligned} \int_L \frac{\partial \ln r}{\partial \mathbf{n}} ds &= \int_L \frac{y}{x^2 + y^2} dx - \frac{x}{x^2 + y^2} dy = \int_{AB+BC} \frac{y}{x^2 + y^2} dx - \frac{x}{x^2 + y^2} dy \\ &= \int_0^2 - \frac{1}{1+y^2} dy + \int_1^0 \frac{2}{x^2+4} dx = -\arctan 2 - \arctan \frac{1}{2} = -\frac{\pi}{2}. \end{aligned} \BookTag{ex:7.3.20}{4}
+\]
+
+\BookLead{解 II}  $\ln r$  在第一象限为调和函数, 如\BookLink{ex:7.3.19}{例 7.3.19} 所述,  $\frac{\partial \ln r}{\partial \mathbf{n}}$  在连同其内部都避开原点的任意封闭逐段光滑曲线上的积分为零. 因此积分与路径无关, \BookLink{eq:ex:7.3.20:4}{式(4)}有效.
+
+\BookLead{解 III} 以原点为中心, 以  $\epsilon > 0$  为半径, 在第一象限内作小圆弧  $\Gamma$  与  $x, y$  轴交于点  $E, D$ (如\BookLink{fig:7.3.10}{图 7.3.10}). 取  $\epsilon$  充分小使  $\Gamma$  与  $L$  不相交. 应用 Green 公式, 可知  $ALCD\Gamma EA$  上的积分为零. 又因  $CD, EA$  上的积分也为零, 故  $L$  上的积分等于沿 $\Gamma$ 从 $E$ 到 $D$ 的积分
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.10}
+\includegraphics[width=.28\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.10.pdf}\\
+{\small 图 7.3.10}
+\end{minipage}
+\end{center}

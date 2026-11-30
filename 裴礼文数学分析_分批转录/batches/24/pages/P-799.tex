@@ -1,0 +1,48 @@
+\SourcePage{799}{781}
+\BookExample{7.3.10} 举例说明对第二型曲线积分“积分中值定理不再成立”。
+
+\BookLead{解} 如果积分中值定理成立,应该是：若  $f(P)$  在  $L$  上连续,则存在点  $P^* \in L$ , 使得
+
+\[
+\int_{L^+} f(P) \, dx = f(P^*) \int_{L^+} dx. \BookTag{ex:7.3.10}{1}
+\]
+
+设  $L$  为圆周,由对称性知  $\int_{L^+} dx = 0$ ,从而\BookLink{eq:ex:7.3.10:1}{式(1)}右端对一切  $f$  恒为零. 但是若  $f(P) = f(x, y) = y$ ,  $L^+$  为  $x^2 + y^2 = 2y$  (方向逆时针), 则
+
+\[
+\int_{L^+} f(P) \, dx = \int_{L^+} y \, dx = -\pi \neq 0.
+\]
+
+可见此时\BookLink{eq:ex:7.3.10:1}{式(1)}不可能成立.
+
+\BookHeading{二、Green 公式}
+
+\BookLead{要点} Green 公式给出了平面上有限条逐段光滑封闭曲线上的线积分与它们所包围区域上的二重积分的关系:
+
+\[
+\int_{L^+} P \, dx + Q \, dy = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx \, dy, \BookTag{sec:7.3:green}{A}
+\]
+
+这里  $L^+$  表示沿  $L$  的正向取积分. 正向指前进时  $D$  保持在左边的方向,当  $D$  为单连通区域时,即是逆时针方向;当  $D$  为多连通区域时,外边界为逆时针方向,内边界为顺时针方向.  $P, Q$  要求在区域  $D$  内直到边界  $L$  上连续,并有连续偏导数. 由此可得  $D$  的面积公式:
+
+\[
+S = \iint_D dx \, dy = \int_{L^+} x \, dy = - \int_{L^+} y \, dx = \frac{1}{2} \int_{L^+} x \, dy - y \, dx. \BookTag{sec:7.3:green}{B}
+\]
+
+\BookHeading{a. 计算封闭曲线上的线积分}
+
+在很多情况下,利用 Green 公式可以把封闭曲线\footnote[1]{我们约定封闭曲线(闭围路)均指：除起点与终点重合之外，曲线本身不相交。即曲线上的点 $(x,y)=(\varphi(t),\psi(t))$，当 $\alpha<t_1,t_2<\beta$ 且 $t_1\ne t_2$ 时，恒有 $(\varphi(t_1),\psi(t_1))\ne(\varphi(t_2),\psi(t_2))$。}上的线积分化为二重积分来计算.
+
+\BookExample*{7.3.11} 计算  $\oint_{C^+} \frac{x dy - y dx}{4x^2 + y^2}$ ,  $C$  为以  $(1, 0)$  为圆心,以  $R$  为半径的圆周 ( $R \neq 1$ ), 设  $C^+$  表示其上的方向为逆时针方向.
+
+\BookLead{分析}  $1^\circ$  若  $R < 1$ , 则满足 Green 公式的全部条件. 注意
+
+\[
+\frac{\partial}{\partial x} \left( \frac{x}{4x^2 + y^2} \right) = \frac{y^2 - 4x^2}{(4x^2 + y^2)^2} = \frac{\partial}{\partial y} \left( - \frac{y}{4x^2 + y^2} \right) \quad ((x, y) \neq (0, 0)). \BookTag{ex:7.3.11}{1}
+\]
+
+因此
+
+\[
+\oint_{C^+} \frac{x dy - y dx}{4x^2 + y^2} = \iint_{(x-1)^2 + y^2 \leq R^2} 0 \, dx \, dy = 0.
+\]

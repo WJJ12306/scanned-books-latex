@@ -1,0 +1,41 @@
+\SourceBoundary{140}{122}天大学）
+
+\begin{flushright}
+$\left\langle
+\begin{gathered}
+g(y)=\begin{cases}
+y,&0\leq y<1,\\
+k,&k\leq y<k+1,\quad k=1,2,\dots,
+\end{cases}\\
+y=2,3,\dots\text{ 时右连续、左不连续，}[0,+\infty)\text{ 上其余处处连续}
+\end{gathered}
+\right\rangle$
+\end{flushright}
+
+\BookExercise[*\enspace]{2.1.20} 设 $f(x)$ 在 $[0,1]$ 上定义，并且有界，$a,b>1$ 为两常数，当 $0\leq x\leq\frac1a$ 时，有 $f(ax)=bf(x)$，试证 $f$ 在 $x=0$ 处右连续。
+
+\BookLead{提示} 在 $f(ax)=bf(x)$ 中令 $x=0$，得 $f(0)=0$。因此只要证明 $\lim_{x\to0^+}f(x)=0$ 即可。
+
+\BookLead{再提示} 因 $0\leq x\leq\frac1a$ 时，有 $f(ax)=bf(x)$，即 $f(x)=\frac{f(ax)}b$，因此 $\forall n\in\mathbf N$（自然数），$0\leq x\leq\frac1{a^n}$ 时，有 $f(x)=\frac{f(ax)}b=\cdots=\frac{f(a^nx)}{b^n}$，
+\[
+|f(x)|=\frac{|f(a^nx)|}{b^n}\leq\frac{M}{b^n}
+\]
+（因 $f$ 有界，即 $\exists M>0$，使 $|f(x)|\leq M$）。故 $\forall\varepsilon>0$，取定 $N$（充分大）可使 $\frac{M}{b^N}<\varepsilon$，然后令 $\delta=\frac1{a^N}$，则当 $0\leq x\leq\delta=\frac1{a^N}$ 时，有 $|f(x)|\leq\frac{M}{b^N}<\varepsilon$。即 $\lim_{x\to0^+}f(x)=0=f(0)$。
+
+\BookExercise[**\enspace]{2.1.21} 设 $y=f(x)$ 为 $X\to Y$ 的连续函数，$F$ 为 $Y$ 轴上的闭集，试证 $f^{-1}(F)$ 为 $X$ 轴上的闭集。
+
+\BookLead{证} 要证 $f^{-1}(F)$ 为 $X$ 轴上的闭集，即要证 $f^{-1}(F)$ 包含它的一切聚点。设 $x_0$ 是 $f^{-1}(F)$ 的任一聚点（可取 $x_n\in f^{-1}(F)\setminus\{x_0\}$ 且 $x_n\to x_0$），来证 $x_0\in f^{-1}(F)$。事实上：$x_n\in f^{-1}(F)\Rightarrow f(x_n)\in F$，因 $f$ 连续，$\lim_{n\to\infty}f(x_n)=f(x_0)$。因 $F$ 为闭集，$f(x_0)\in F\Rightarrow x_0\in f^{-1}(F)$。由 $x_0$ 的任意性，知 $f^{-1}(F)$ 为 $X$ 轴上的闭集。
+
+\BookExercise[*\enspace]{2.1.22} 函数 $f,g$ 在 $[a,b]$ 上连续，$f$ 单调，$x_n\in[a,b]$ 使得 $g(x_n)=f(x_{n+1})$（$n=1,2,\dots$），证明：$\exists x_0\in[a,b]$，使得 $f(x_0)=g(x_0)$。
+
+\BookLead{证} $1^\circ$ 若有 $g(x_n)=f(x_n)$，则该点即所求。若 $\exists n$ 使得 $g(x_n)-f(x_n)$ 与 $g(x_{n+1})-f(x_{n+1})$ 异号，则由连续函数介值性，知 $\exists x_0\in[a,b]$，使得 $g(x_0)=f(x_0)$。
+
+$2^\circ$ 否则 $\{g(x_n)-f(x_n)\}$ 保持同号。例如恒正，则 $f(x_{n+1})-f(x_n)=g(x_n)-f(x_n)>0$（$n=1,2,\dots$），表明 $\{f(x_n)\}\nearrow$。由 $f$ 的单调性，知 $\{x_n\}$ 单调，且有界于 $a,b$。故 $\{x_n\}$ 收敛于某点 $x_0$。在 $g(x_n)=f(x_{n+1})$ 中取极限，由 $f,g$ 的连续性得 $g(x_0)=f(x_0)$。
+
+\BookLead{注} 有界无穷数列必有收敛子列，因此在 $\{x_n\}$ 中能找出收敛子列 $x_{n_k}\to x_0$（某极限点）。似乎可以删去 $f$ 的单调性条件。但这种方法得到的子列，其邻项不能保证具有关系 $g(x_{n_k})=f(x_{n_{k+1}})$。不过，删去单调性后，$2^\circ$ 中单调有界的 $\{f(x_n)\}$ 仍收敛，故 $g(x_n)-f(x_n)=f(x_{n+1})-f(x_n)\to0$。沿收敛子列取极限，仍得 $g(x_0)=f(x_0)$。
+
+\BookExercise[*\enspace]{2.1.23} 设 $f(x)$ 在 $(a,+\infty)$ 内连续、有界，试证：$\forall T$，$\exists x_n\to+\infty$ 使得 $\lim_{n\to\infty}[f(x_n+T)-f(x_n)]=0$。
+
+\BookLead{证} $T=0$ 时显然。若 $T<0$，先对 $-T$ 得到 $y_n\to+\infty$，再取 $x_n=y_n-T$，则 $f(x_n+T)-f(x_n)=-[f(y_n-T)-f(y_n)]\to0$。下设 $T>0$。
+
+（记 $g(x)\equiv f(x+T)-f(x)$，来找 $x_n\to+\infty$ 使得 $g(x_n)\to0$。）事实上，若 $x\nearrow+\infty$ 时，$g(x)$ 有任意大的零点或无穷次变号，则问题明显。只需证明 $x$ 充分大后 $g(x)$ 保持不变号（例如恒有 $g(x)>0$）的情况即可。

@@ -1,0 +1,41 @@
+\SourceBoundary{494}{476}
+一致收敛。（北京师范大学）
+
+\BookLead{提示} 用有限覆盖定理 $\Rightarrow$ 部分和的导数一致有界 $\xRightarrow{\text{\BookLink{ex:5.2.32}{例 5.2.32}}}$ 等度连续 $\xRightarrow{\text{\BookLink{ex:5.2.33}{例 5.2.33}}}$ 一致收敛。
+
+\BookExercise[{\mdseries\BookCircled{※}}\,]{5.2.10} 设 $b_1\geq b_2\geq\dots\geq b_n\geq\dots\geq0$，试证：级数 $\displaystyle\sum_{n=1}^{\infty}b_n\sin nx$ 在任意区间上一致收敛的充要条件是 $n\to\infty$ 时 $nb_n\to0$。
+
+\BookLead{证} $1^\circ$ （必要性）已知 $\displaystyle\sum_{k=1}^{\infty}b_k\sin kx$ 在 $(-\infty,+\infty)$ 上一致收敛，（应用 Cauchy 准则）$\forall\,\varepsilon>0$，$\exists\,N>0$，$\forall\,n>N$，有 $\left|\sum_{k=n+1}^{2n}b_k\sin kx\right|<\frac{\sqrt2}4\varepsilon$，$x\in(-\infty,+\infty)$。对此 $n$，取 $x=\dfrac{\pi}{4n}$，则
+\[
+\frac{\sqrt2}4\varepsilon>\sum_{k=n+1}^{2n}b_k\sin\left(k\frac{\pi}{4n}\right)
+\geq nb_{2n}\sin\frac\pi4=2nb_{2n}\frac{\sqrt2}4.
+\]
+可见 $\displaystyle\lim_{n\to\infty}2nb_{2n}=0$。
+
+又因 $b_{2n+1}\leq b_{2n}$，有 $\displaystyle\lim_{n\to\infty}(2n+1)b_{2n+1}=0$。故 $\displaystyle\lim_{n\to\infty}nb_n=0$ 获证。
+
+$2^\circ$ （充分性）因为 $\sin kx$ 是以 $2\pi$ 为周期的奇函数，只要证明 $\displaystyle\sum_{k=1}^{\infty}b_k\sin kx$ 在 $[0,\pi]$ 上一致收敛，则它在任意区间上都一致收敛。又由 $b_n\geq0$ 单调递减，$\displaystyle\lim_{n\to\infty}nb_n=0$，可知 $\{b_n\}$ 单调下降趋向 $0$（关于 $x$ 一致）。而已知 $\left|\sum_{k=1}^{n}\sin kx\right|\leq1/|\sin\frac x2|$（见\BookLink{eq:5.2.26:1}{例 5.2.26 式（1）}的推导），因此，当 $\frac\pi2\leq x\leq\pi$ 时，有 $\left|\sum_{k=1}^n\sin kx\right|\leq1/|\sin\frac x2|\leq\sqrt2$。利用 Dirichlet 判别法，知 $\displaystyle\sum_{k=1}^{\infty}b_k\sin kx$ 在 $\bigl[\frac\pi2,\pi\bigr]$ 上一致收敛。
+
+（剩下只需证明：原级数在 $\bigl[0,\frac\pi2\bigr)$ 内一致收敛。）根据 Cauchy 准则，只要证明：$\forall\,\varepsilon>0$，$\exists\,N>0$，$\forall\,m>n>N$，$\forall\,x\in\bigl[0,\frac\pi2\bigr)$，有
+\begin{equation}
+\left|\sum_{k=n+1}^m b_k\sin kx\right|<\varepsilon.
+\BookTag{exercise:5.2.10}{1}
+\end{equation}
+为此，记
+\begin{equation}
+\beta_n=\sup\{kb_k\mid k\geq n\}.
+\BookTag{exercise:5.2.10}{2}
+\end{equation}
+则由 $\displaystyle\lim_{n\to\infty}nb_n=0$ 知 $\displaystyle\lim_{n\to\infty}\beta_n=0$。因此，$\forall\,\varepsilon>0$，$\exists\,N\geq2$，当 $n>N$ 时，有 $\beta_n<\dfrac{\varepsilon}{2\pi}$，即
+\begin{equation}
+\pi\beta_n<\frac{\varepsilon}2<\varepsilon.
+\BookTag{exercise:5.2.10}{3}
+\end{equation}
+（下面用 Cauchy 准则来证原级数一致收敛。）为此，将 $\bigl[0,\frac\pi2\bigr)$ 分成三个区间，证明\BookLink{eq:exercise:5.2.10:3}{式（3）}里的 $N$ 能作为收敛准则所需要的 $N$，分别适用于三区间。$\forall\,m>n>N$，令
+\[
+\left[0,\frac\pi2\right)=\left[0,\frac\pi m\right)\cup
+\left[\frac\pi m,\frac\pi n\right)\cup\left[\frac\pi n,\frac\pi2\right),
+\]
+则
+
+\BookCircled{①} 当 $x\in\bigl[0,\frac\pi m\bigr)$ 时，$0\leq mx<\pi$，

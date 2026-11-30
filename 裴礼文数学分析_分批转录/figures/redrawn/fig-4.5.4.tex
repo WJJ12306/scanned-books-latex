@@ -1,0 +1,26 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=14mm,y=42mm]
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{1/(1+#1)^2}}
+\coordinate (A) at (0,1);
+\coordinate (B) at (1.52,{fx(1.52)});
+\coordinate (C) at (4.74,{fx(1.52)});
+\coordinate (D) at (5.60,{fx(5.60)});
+\draw[axis] (-.17,0) -- (6.0,0) node[right] {$x$};
+\draw[axis] (0,-.055) -- (0,1.14) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=0:5.86,samples=85] plot (\x,{fx(\x)});
+\draw[edge line] (A) -- (.51,1) -- (.68,{fx(.68)}) --
+ (1.18,{fx(.68)}) -- (B) -- (C) -- (D);
+\draw[guide] (B) -- (1.52,0) (C) -- (4.74,0) (D) -- (5.60,0);
+\node[left] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\node[above] at (C) {$C$};
+\node[above right] at (D) {$D$};
+\node[below] at (1.52,0) {$x_n$};
+\node[below] at (4.59,0) {$x'_{n+1}$};
+\node[below] at (5.65,0) {$x_{n+1}$};
+\node[right] at (2.08,.288) {$y=\dfrac1{(1+x)^2}$};
+\end{tikzpicture}
+\end{document}

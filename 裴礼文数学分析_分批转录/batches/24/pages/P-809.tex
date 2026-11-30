@@ -1,0 +1,61 @@
+\SourcePage{809}{791}
+\[
+= \ln 3 \int_0^{2\pi} [2 \cos \theta (-2 \sin \theta) + 4 \sin \theta \cos \theta] d\theta = 0. \BookTag{ex:7.3.21}{2}
+\]
+
+\BookLink{eq:ex:7.3.21:1}{(1)}、\BookLink{eq:ex:7.3.21:2}{(2)}表明积分与路径无关. 采用平行于坐标轴的折线路径
+
+\[
+ABC: (2, 0) \rightarrow (2, 2) \rightarrow (0, 2),
+\]
+
+得
+
+\[
+I = \int_0^2 y \ln(3 + y^2) dy + \int_2^0 x \ln(3 + x^2) dx = 0.
+\]
+
+下例虽是多连通区域,但积分路径没有绕洞回转,可以不计算循环常数.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.3.22}\ensuremath{\ast}\,\textbf{例 7.3.22}\quad 计算积分
+
+\[
+I = \int_{L^+} \frac{(x + y) dx - (x - y) dy}{x^2 + y^2}, \BookTag{ex:7.3.22}{1}
+\]
+
+其中  $L^+$  是从点  $A(-1, 0)$  到  $B(1, 0)$  的一条不通过原点的光滑曲线,它的方程是  $y = f(x) \ (-1 \leq x \leq 1)$ . (南开大学)
+
+\BookLead{分析} 这里 
+\[
+P(x, y) = \frac{x + y}{x^2 + y^2}, Q(x, y) = \frac{y - x}{x^2 + y^2}, \BookTag{ex:7.3.22}{2}
+\]
+
+定义域  $D$  是全平面除去原点(原点为洞).  $P, Q$  在  $D$  内连续,有连续偏导数,且
+
+\[
+\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} = \frac{x^2 - y^2 - 2xy}{(x^2 + y^2)^2}. \BookTag{ex:7.3.22}{3}
+\]
+
+按常规做法,应计算循环常数,但本题积分曲线  $L$  的方程为  $y = f(x) \ (-1 \leq x \leq 1)$ . 它与平行于  $y$  轴的直线最多只有一个交点,因此  $L$  不绕原点(洞)回转. 又因  $L$  不过原点,故  $f(0) > 0$  (或  $f(0) < 0$ ). 即  $L$  在原点的上方(或下方)穿过  $y$  轴. 若  $f(0) > 0$ ,则  $L$  上的积分等于沿单位圆  $C: x^2 + y^2 = 1$  上半圆周从  $A$  到  $B$  的积分(事实上,挖去  $y$  轴的负半轴,  $D$  便是单连通区域,从而由 \BookLink{eq:ex:7.3.22:3}{(3)} 知积分与路径无关, $L$  与  $C$  上的积分相等). 因此
+
+\[
+\begin{aligned} I &= \int_{ACB} \frac{(x + y) dx - (x - y) dy}{x^2 + y^2} \\ &= \int_{\pi}^0 [(\cos \theta + \sin \theta) (-\sin \theta) - (\cos \theta - \sin \theta) \cos \theta] d\theta = \pi. \end{aligned}
+\]
+
+类似,当  $f(0) < 0$  时,有  $I = -\pi$ . 因此  $I = \begin{cases} \pi, & \text{当} f(0) > 0 \text{ 时,} \\ -\pi, & \text{当} f(0) < 0 \text{ 时.} \end{cases}$ 
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.3.22:1}\textsuperscript{new}\BookPrintMark{☆}\,\textbf{练习}\quad 设  $Q(x, y)$  有连续的一阶偏导数,积分  $\int_L 3x^2 y dx + Q dy$  之值完全取决于  $L$  的起点与终点,且对任何实数  $z$ ,有
+
+\[
+\int_{(0,0)}^{(z,1)} 3x^2 y dx + Q dy = \int_{(0,0)}^{(1,z)} 3x^2 y dx + Q dy, \BookTag{exercise:ex:7.3.22:1}{1}
+\]
+
+求函数  $Q(x, y)$ . (华中科技大学)
+
+\BookLead{提示} 因积分与路径无关,  $\frac{\partial Q(x, y)}{\partial x} = \frac{\partial P(x, y)}{\partial y} = \frac{\partial(3x^2 y)}{\partial y} = 3x^2$ , 故
+
+\[
+Q(x, y) = x^3 + C(y). \BookTag{exercise:ex:7.3.22:1}{2}
+\]
+
+\BookLead{再提示} 为了求出  $C(y)$ ,将\BookLink{eq:exercise:ex:7.3.22:1:2}{式(2)}代入\BookLink{eq:exercise:ex:7.3.22:1:1}{式(1)},得

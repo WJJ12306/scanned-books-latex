@@ -1,0 +1,65 @@
+\SourcePage{073}{55}
+\BookLead{提示} 2）通分之后再用 Stolz 公式。
+
+\BookExercise[\textsuperscript{new}\,]{1.4.9} 设 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{1}{k^2}=m$，求极限 $\displaystyle\lim_{n\to\infty}n^2\left(m-\sum_{k=1}^n\frac{1}{k^2}-\frac1n\right)$。\hfill $\left\langle-\dfrac12\right\rangle$
+
+\BookLead{提示} 用 $\dfrac00$ 型 Stolz 公式：原极限
+$\displaystyle=\lim_{n\to\infty}\frac{-\frac1{n^2}+\frac1{n(n-1)}}{\frac{-2n+1}{n^2(n-1)^2}}=-\frac12$。
+
+\BookLead{注} 这里 $\displaystyle m=\lim_{n\to\infty}\sum_{k=1}^n\frac1{k^2}=\frac{\pi^2}{6}$（见\BookLink{ex:5.4.11}{例 5.4.11}）。
+
+请思考一下：条件“$\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac1{k^2}=m$”用在何处？
+
+\begin{BookSectionMark}{☆}
+\section[\texorpdfstring{递推形式的极限}{☆ 递推形式的极限}]{递推形式的极限}\label{sec:1.5}
+\end{BookSectionMark}
+
+有些数列，常常是利用递推的形式给出。如何计算这类数列的极限，是本节的中心问题。
+
+此类问题在各类考试中比较常见，应多加注意。
+
+\BookHeading{\BookPrintMark{☆}\,一、利用存在性求极限}
+
+\BookLead{要点} 假若用某种方法证明了递推数列的极限存在，且递推公式两端可以取极限并按极限运算法则化简，便可得极限值 $A$ 应满足的方程。解此方程，可结合数列的性质求极限值 $A$。
+
+证明数列的极限存在，常采用两种方法：
+
+\noindent 1）利用单调有界原理。
+
+若 $x_n\nearrow$ 有上界，或 $x_n\searrow$ 有下界，则 $\{x_n\}$ 收敛。
+
+判断单调性，通常方法是
+\[
+\text{\BookCircled{①}}\quad
+\forall n\in\mathbf N:\ x_{n+1}-x_n
+\begin{cases}
+\geq0,&\text{则 }x_n\nearrow,\\
+\leq0,&\text{则 }x_n\searrow.
+\end{cases}
+\]
+\[
+\text{\BookCircled{②}}\quad
+\text{若各 }x_n>0,\ \forall n\in\mathbf N:\ \frac{x_{n+1}}{x_n}
+\begin{cases}
+\geq1,&\text{则 }x_n\nearrow,\\
+\leq1,&\text{则 }x_n\searrow.
+\end{cases}
+\]
+
+\noindent\BookCircled{③}\ 若 $x_{n+1}=f(x_n)$，$f'(x)\geq0$，则
+\[
+\text{当 }x_1\leq x_2\text{ 时，}x_n\nearrow
+\text{；当 }x_1\geq x_2\text{ 时，}x_n\searrow
+\]
+（这是根据 $x_{n+1}-x_n=f(x_n)-f(x_{n-1})=f'(\xi_n)(x_n-x_{n-1})$，利用数学归纳法得到的）。
+
+此外，数学归纳法以及常用的不等式都是证明单调、有界的重要工具。
+
+\noindent 2）利用“压缩映像”原理。
+
+\BookLead{定理} $1^\circ$ 对于任一数列 $\{x_n\}$ 而言，若存在常数 $r$，使得 $\forall n\in\mathbf N$，恒有
+\begin{equation*}
+|x_{n+1}-x_n|\leq r|x_n-x_{n-1}|,\quad 0<r<1,
+\BookTag{1.5.I}{A}
+\end{equation*}
+则数列 $\{x_n\}$ 收敛。

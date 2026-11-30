@@ -1,0 +1,43 @@
+\SourcePage{490}{472}
+所以
+\[
+\omega_i^f\equiv\sup_{x_i',x_i''\in[x_{i-1},x_i]}|f(x_i')-f(x_i'')|
+\leq\frac{\varepsilon}{2(b-a)}+\omega_i.
+\]
+因此
+\[
+\sum_{i=1}^{k}\omega_i^f\Delta x_i
+\leq\frac{\varepsilon}{2(b-a)}\sum_{i=1}^{k}\Delta x_i+\sum_{i=1}^{k}\omega_i\Delta x_i
+<\frac{\varepsilon}2+\frac{\varepsilon}2=\varepsilon.
+\]
+证毕。
+
+\BookHeading{三、一致逼近问题}
+
+\BookLead{定理（Weierstrass 多项式逼近定理）}\phantomsection\label{thm:5.2:approximation}
+有界闭区间 $[a,b]$ 上的连续函数 $f(x)$ 可用多项式一致逼近，即存在多项式序列 $\{P_n(x)\}$（其中 $P_n$ 的次数不超过 $n$），使得 $n\to\infty$ 时 $P_n(x)\rightrightarrows f(x)$（在 $[a,b]$ 上关于 $x$ 一致），亦即：$\forall\,\varepsilon>0$，$\exists\,N>0$，使得当 $n>N$ 时，有 $|f(x)-P_n(x)|<\varepsilon$（$\forall\,x\in[a,b]$）。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.2.56}\textsuperscript{new}\,\textbf{例 5.2.56}\quad 设 $f(x)$ 在 $[0,1]$ 上连续，且 $\displaystyle\int_0^1 f(x)x^n\,dx=0$（$n=0,1,2,\dots$），证：$f(x)\equiv0$。（中国科学技术大学）
+
+\BookLead{证 I} 由 $f$ 在 $[0,1]$ 上连续，可得 $f(x)$ 在 $[0,1]$ 上必有界：$\exists\,M>0$，$|f(x)|\leq M$（$\forall\,x\in[0,1]$）。根据\BookLink{thm:5.2:approximation}{多项式逼近定理}，对任意 $\varepsilon>0$，存在多项式 $P(x)=\displaystyle\sum_{k=0}^{n}a_kx^k$，使得 $\forall\,x\in[0,1]$，恒有 $|f(x)-P(x)|<\dfrac{\varepsilon}{M}$。
+
+因对每个 $n=0,1,2,\dots$ 都有 $\displaystyle\int_0^1 f(x)x^n\,dx=0$，知 $\displaystyle\int_0^1 f(x)P(x)\,dx=0$。故
+\[
+\begin{aligned}
+0\leq\int_0^1 f^2(x)\,dx
+&=\left|\int_0^1f(x)(f(x)-P(x))\,dx+\int_0^1 f(x)P(x)\,dx\right|\\
+&\leq\int_0^1|f(x)(f(x)-P(x))|\,dx\leq M\cdot\frac{\varepsilon}{M}=\varepsilon.
+\end{aligned}
+\]
+由 $\varepsilon$ 的任意性，可知 $\displaystyle\int_0^1 f^2(x)\,dx=0$，$f(x)\equiv0$。
+
+\BookLead{证 II} 根据\BookLink{thm:5.2:approximation}{多项式逼近定理}，存在 $P_n(x)\rightrightarrows f(x)$（当 $n\to\infty$ 时，关于 $x\in[0,1]$ 一致）。因 $f$ 有界，故 $f(x)P_n(x)\rightrightarrows f^2(x)$（当 $n\to\infty$ 时，关于 $x\in[0,1]$ 一致）。从而可在积分号下取极限：
+\[
+0\leq\int_0^1 f^2(x)\,dx=\int_0^1\lim_{n\to\infty}f(x)P_n(x)\,dx
+=\lim_{n\to\infty}\int_0^1 f(x)P_n(x)\,dx=0,
+\]
+得 $\displaystyle\int_0^1 f^2(x)\,dx=0$，$f(x)\equiv0$。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.2.57}\textsuperscript{new}\,\textbf{例 5.2.57}\quad 若实系数多项式序列 $\{P_n(x)\}$ 在 $\mathbb R$ 上一致收敛于函数 $f(x)$。试证：$f(x)$ 必是多项式函数。（华东师范大学，北京大学）
+
+\BookLead{证} 因已知 $n\to\infty$ 时，$P_n(x)\rightrightarrows f(x)$（关于 $x\in\mathbb R$ 一致）。由 Cauchy 准则：对任意 $\varepsilon>0$，%

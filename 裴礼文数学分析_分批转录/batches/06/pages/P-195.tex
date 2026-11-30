@@ -1,0 +1,50 @@
+\SourcePage{195}{177}
+\BookExample*{3.2.21} 设  $\varphi(x) = \int_0^x \frac{\ln(1-t)}{t} dt$  在  $-1 < x < 1$  有意义, 证明:  $\varphi(x) + \varphi(-x) = \frac{1}{2} \varphi(x^2)$ . (北京航空航天大学)
+
+\BookLead{证} 问题等价于要证明函数
+
+\[
+f(x) \equiv \varphi(x) + \varphi(-x) - \frac{1}{2} \varphi(x^2) \equiv 0.
+\]
+
+事实上,  $f'(x)=\varphi'(x)-\varphi'(-x)-x\varphi'(x^2)$。被积函数在零点连续延拓为 $-1$，故 $\varphi'(0)=-1$，$f'(0)=0$。当 $x\ne0$ 时，$\varphi'(x)=\frac{\ln(1-x)}{x}$，故
+
+\[
+f'(x) = \frac{\ln(1-x)}{x} + \frac{\ln(1+x)}{x} - \frac{\ln(1-x^2)}{x^2} \cdot x = 0.
+\]
+
+因此,  $f(x) \equiv c$ . 但由  $\varphi(0) = 0$  知  $f(0) = 0$ , 所以  $c = 0$ ,  $f(x) \equiv 0$ .
+
+\BookHeading{三、导数的两大特性}
+
+导数有如下两个重要特性: 1° 导数无第一类间断点; 2° 导数的介值性. 下面具体介绍这两个特性的含义、证明和应用.
+
+\BookHeading{a. 导数无第一类间断点}
+
+\BookExample*{3.2.22} (导数无第一类间断点) 设函数  $f(x)$  在  $(a, b)$  内处处有导数  $f'(x)$ , 证明  $(a, b)$  中的点或者为  $f'(x)$  的连续点, 或者为  $f'(x)$  的第二类间断点. (南京大学)
+
+\BookLead{证} 因为  $f(x)$  在  $(a, b)$  内处处可导, 所以  $\forall x_0 \in (a, b)$ ,
+
+\begin{equation*}
+\begin{aligned} f'(x_0) = f'_+(x_0) &= \lim_{x \rightarrow x_0^+} \frac{f(x) - f(x_0)}{x - x_0} \text{ (应用 Lagrange 定理)} \\ &= \lim_{x \rightarrow x_0^+} \frac{f'(\xi)(x - x_0)}{x - x_0} = \lim_{x \rightarrow x_0^+} f'(\xi) \text{ (} x_0 < \xi < x \text{).} \end{aligned}
+\BookTag{ex:3.2.22}{1}
+\end{equation*}
+
+故  $f'(x)$  在  $x_0$  处有右极限时, 必有
+
+\begin{equation*}
+f'(x_0) = \lim_{\xi \rightarrow x_0^+} f'(\xi) = f'(x_0 + 0).
+\BookTag{ex:3.2.22}{2}
+\end{equation*}
+
+同理可证, 若  $f'(x)$  在  $x_0$  处有左极限, 则有  $f'(x_0) = f'(x_0 - 0)$ .
+
+因此在  $(a, b)$  内任一点处, 除非至少有一侧  $f'(x)$  无极限(这时  $f'(x)$  为第二类间断), 不然  $f'(x)$  在此处连续, 即  $f'(x_0 - 0) = f'(x_0) = f'(x_0 + 0)$ .
+
+\BookLead{注} $1^\circ$ 所谓导数无第一类间断点, 是在\CJKunderdot{导数处处存在}的前提下讲的. 例如  $f(x) = |x|$ , 当  $x > 0$  时  $f'(x) = 1$ ; 当  $x < 0$  时  $f'(x) = -1$ ;  $x = 0$  处便是第一类间断点. 这与我们的结论不矛盾, 因  $f(x)$  在  $x = 0$  处不可导.
+
+2° 从\BookLink{eq:ex:3.2.22:1}{式（1）}到\BookLink{eq:ex:3.2.22:2}{式（2）}, 用到复合函数求极限的知识.
+
+\BookHeading{复合函数的极限}
+
+\BookLead{命题} 设  $y = f(u)$ ,  $u = g(x)$  可以组成复合函数, 已知  $\lim_{x \rightarrow x_0} g(x) = u_0$ ,  $\lim_{u \rightarrow u_0} f(u) = A$ , 若%

@@ -1,0 +1,56 @@
+\SourcePage{710}{692}
+\BookHeading{B 函数(第一型 Euler 积分)}
+
+\BookLead{定义}  $B(p, q) \equiv \int_0^1 x^{p-1} (1-x)^{q-1} dx$  ( $p, q > 0$ ).
+
+基本变形:
+
+\[
+B(p, q) = 2 \int_0^{\frac{\pi}{2}} \cos^{2p-1} \theta \sin^{2q-1} \theta d\theta \quad (\text{令 } x = \cos^2 \theta),
+\]
+
+\[
+B(p, q) = \int_0^{+\infty} \frac{u^{p-1}}{(1+u)^{p+q}} du \quad (\text{令 } x = \frac{u}{1+u}).
+\]
+
+进而将此积分拆成  $[0, 1], [1, +\infty)$  两段积分, 后者作变换  $u = \frac{1}{t}$ , 仍把  $t$  写成  $u$ , 则
+
+有
+\[
+B(p, q) = \int_0^1 \frac{u^{p-1} + u^{q-1}}{(1+u)^{p+q}} du.
+\]
+
+\BookHeading{性质}
+
+1)  $\forall [p_1, p_2; q_1, q_2] \subset (0, +\infty; 0, +\infty)$ , 该积分在  $[p_1, p_2; q_1, q_2]$  上一致收敛.  $B(p, q)$  在  $(0, +\infty; 0, +\infty)$  上连续, 有连续的各阶偏导数.
+
+2) (对称性)  $B(p, q) = B(q, p)$ .
+
+3) (递推公式)  $B(p, q) = \frac{q-1}{p+q-1} B(p, q-1) = \frac{p-1}{p+q-1} B(p-1, q)$。含 $B(p,q-1)$ 的等式要求 $q>1$，含 $B(p-1,q)$ 的等式要求 $p>1$。
+
+特别, 对正整数  $m, n$ , 有  $B(m, n) = \frac{(n-1)! (m-1)!}{(m+n-1)!}$ .
+
+4) (余元公式)  $B(p, 1-p) = \frac{\pi}{\sin p\pi}$  ( $0 < p < 1$ ).
+
+特别,  $B\left(\frac{1}{2}, \frac{1}{2}\right) = \pi$ .
+
+5)（\phantomsection\label{beta:7.1:dirichlet}Dirichlet 公式）  $B(p, q) = \frac{\Gamma(p) \Gamma(q)}{\Gamma(p+q)}$ .
+
+\BookHeading{b. Euler 积分的相互转换}
+
+Euler 积分的许多性质, 实际上是 Euler 积分的相互关系, 利用这些关系可以进行各种转换.
+
+\BookExample{7.1.49} 证明:  $B\left(\frac{1}{3}, \frac{1}{2}\right) = \frac{\sqrt{3}}{2\pi} \frac{\left[\Gamma\left(\frac{1}{3}\right)\right]^3}{\sqrt[3]{2}}$ .
+
+\BookLead{证}
+\[
+\begin{aligned}
+B\left(\tfrac13,\tfrac12\right)
+&\overset{\text{\BookLink{beta:7.1:dirichlet}{Dirichlet 公式}}}{=}
+\frac{\Gamma(\tfrac13)\Gamma(\tfrac12)}{\Gamma(\tfrac13+\tfrac12)}\\
+&\overset{\Gamma(\tfrac12)=\sqrt\pi}{=}
+\sqrt\pi\,\frac{[\Gamma(\tfrac13)]^2}{\Gamma(\tfrac13+\tfrac12)\Gamma(\tfrac13)}.
+\end{aligned}
+\]
+
+利用\BookLink{gamma:7.1:duplication}{倍元公式}:  $\Gamma\left(\frac{2}{3}\right) = \frac{2^{\frac{2}{3}-1}}{\sqrt{\pi}} \Gamma\left(\frac{1}{3}\right) \Gamma\left(\frac{1}{3} + \frac{1}{2}\right)$ , 因此,  $B\left(\frac{1}{3}, \frac{1}{2}\right) = \frac{\left[\Gamma\left(\frac{1}{3}\right)\right]^2}{2^{\frac{1}{3}} \Gamma\left(\frac{2}{3}\right)}$ . 利用

@@ -1,0 +1,48 @@
+\SourceBoundary{197}{179}%
+面证明  $f''$ 不会不变号).
+
+若 $f''$ 已有零点，结论成立。否则 $f''$ 不变号，例如  $f''(x) > 0$  ( $f''(x) < 0$  类似可证), 则  $f'(x)$  严  $\nearrow$ . 由严格单调性可取 $x_0$ 使得  $f'(x_0) \neq 0$ , 假如  $f'(x_0) > 0$ , 则当  $x > x_0$ , 并令  $x \rightarrow + \infty$  时,
+
+\[
+f(x) = f(x_0) + f'(\xi)(x - x_0) > f(x_0) + f'(x_0)(x - x_0) \rightarrow + \infty.
+\]
+
+若  $f'(x_0) < 0$ , 则当  $x < x_0$ , 并令  $x \rightarrow - \infty$  时,
+
+\[
+f(x) = f(x_0) + f'(\xi)(x - x_0) > f(x_0) + f'(x_0)(x - x_0) \rightarrow + \infty.
+\]
+
+与  $f(x)$  有界矛盾.
+
+\BookLead{证 II} 若  $\exists a, b (a \neq b)$ , 使得  $f'(a) = f'(b)$ , 则由 Rolle 定理,  $\exists x_0$  位于  $a, b$  之间, 使得  $f''(x_0) = 0$ . 现证明相反的情况不可能. 事实上, 若  $\forall a, b (a \neq b)$ , 恒有  $f'(a) \neq f'(b)$ , 则由此易证  $f'(x)$  严格单调. (因为不然的话, 必存在  $x_1 < x_2 < x_3$  使得
+
+\[
+f'(x_1) < f'(x_2) > f'(x_3) \text{ 或 } f'(x_1) > f'(x_2) < f'(x_3).
+\]
+
+由  $f'(x)$  的介值性, 便知:  $\exists a \in (x_1, x_2)$ ,  $b \in (x_2, x_3)$  使得  $f'(a) = f'(b)$ . 与前提矛盾. ) 重复证 I 中后半部分, 推知  $f(x)$  无界, 与题设矛盾. 证毕.
+
+\BookLead{注} 证 I 是利用导数的介值性来证明  $f''(x)$  有零点, 虽然题中并未假定  $f''(x)$  连续.
+
+\BookLead{\textsuperscript{new}\,练习 1} 设函数  $f$  在  $(0, 1)$  上有界、可导, 但  $\lim_{x \rightarrow 0^+} f(x)$  不存在, 试证存在数列  $x_n \rightarrow 0^+ (n \rightarrow \infty)$ , 使得  $\lim_{n \rightarrow \infty} f'(x_n) = 0$ . (北京大学)
+
+\BookLead{提示} 1) 在  $x \rightarrow 0^+$  过程里,  $f'(x)$  无穷多次变号(否则:当  $x$  充分接近  $0^+$  后,  $f'(x)$  非负（或非正），那么 $f$ 单调, 加之  $f$  有界, 因此  $\lim_{x \rightarrow 0^+} f(x)$  存在, 矛盾).
+
+2) 因为  $f'$  有介值性,  $f'(x)$  无穷多次变号, 故  $f'(x)$  有零点, 其零点组成的数列  $\{x_n\}$ 满足题中的要求.
+
+\BookLead{\textsuperscript{new}\,练习 2} 设  $f(x)$  在  $[a, b]$  上可导, 试证:假若无  $(\alpha, \beta) \subset [a, b]$  使得  $f'(x)$  在  $(\alpha, \beta)$  上有界, 则每个  $x \in [a, b]$  都必是  $f'(x)$  的第二类间断点.
+
+\BookLead{证}  $\forall x \in (a, b)$ ,  $\left\{ \left[ x - \frac{1}{n}, x + \frac{1}{n} \right] \right\} (n = 1, 2, \dots)$  能构成一闭区间套, 且  $x$  是它们的唯一公共点. 而当  $n$  充分大时,  $\left( x - \frac{1}{n}, x + \frac{1}{n} \right) \subset [a, b]$ . 按假设,  $f'(x)$  在  $\left( x - \frac{1}{n}, x + \frac{1}{n} \right) \subset [a, b]$  上无界, 因此  $\exists x_n \in \left( x - \frac{1}{n}, x + \frac{1}{n} \right)$  使得  $|f'(x_n)| > n$ . 即  $\lim_{n \rightarrow \infty} x_n = x$ , 但  $\lim_{n \rightarrow \infty} |f'(x_n)| = + \infty$ . 可见每个  $x \in (a, b)$  皆是  $f'(x)$  的第二类间断点. 端点  $a$  和  $b$  同样如此.
+
+\BookLead{练习 3} 如下论断是否成立:若  $f(x)$  在  $[a, b]$  上可导, 则必存在  $(\alpha, \beta) \subset [a, b]$ , 使得  $f'(x)$  在  $(\alpha, \beta)$  上有界(即上题的情况不会发生). (若回答是, 给出证明;否, 给出反例.) (作为互动题.)
+
+\BookHeading{四、Cauchy 中值定理及 L'Hospital 法则}
+
+\BookHeading{a. 推导中值公式}
+
+\BookLead{要点} Cauchy 中值定理:若  $F(x)$ ,  $G(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导,  $G'(x) \neq 0$ , 则  $\exists \xi \in (a, b)$ , 使得
+
+\[
+\frac{F(b) - F(a)}{G(b) - G(a)} = \frac{F'(\xi)}{G'(\xi)}.
+\]

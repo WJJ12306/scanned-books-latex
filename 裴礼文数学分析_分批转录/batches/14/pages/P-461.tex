@@ -1,0 +1,45 @@
+\SourcePage{461}{443}
+\[
+\begin{aligned}
+&=\left|S_1(f_{n+1}-f_{n+2})+\dots+S_{p-1}(f_{n+p-1}-f_{n+p})+S_pf_{n+p}\right|\\
+&\leq |S_1|\,|f_{n+1}-f_{n+2}|+\dots+|S_{p-1}|\,|f_{n+p-1}-f_{n+p}|+|S_p|\,|f_{n+p}|\\
+&\leq \varepsilon\left(\sum_{k=n+1}^{n+p-1}|f_k-f_{k+1}|+|f_{n+p}|\right).
+\end{aligned}
+\]
+因为 $\displaystyle\sum_{k=n+1}^{n+p-1}|f_k-f_{k+1}|\leq\sum_{k=0}^{n+p-1}|f_k-f_{k+1}|\leq M$（条件 ii）），故
+\[
+\begin{aligned}
+|f_{n+p}|&=|f_0-f_0+f_1-f_1+\dots+f_{n+p-1}-f_{n+p-1}+f_{n+p}|\\
+&\leq|f_0|+|f_0-f_1|+\dots+|f_{n+p-1}-f_{n+p}|\leq2M.
+\end{aligned}
+\]
+所以，$\left|\sum_{k=n+1}^{n+p}b_kf_k(x)\right|\leq\varepsilon\cdot3M$（$\forall\,p\in\mathbb N$）。故 $\displaystyle\sum_{k=0}^{\infty}b_kf_k(x)$ 在 $I$ 上一致收敛。
+
+\BookHeading{用 Cauchy 准则证明非一致收敛}
+
+\BookExample*{5.2.16} 求证：级数 $\dfrac{\sin x}{1}+\dfrac{\sin 2x}{2}+\dots+\dfrac{\sin nx}{n}+\dots$ 在 $x=0$ 的邻域内非一致收敛。
+
+\BookLead{分析} 我们的目标是证明每个标号 $n$ 之后均有“片段” $\geq\varepsilon$（某个事先指定的正数）。片段 $\displaystyle\sum_{k=n+1}^{n+p}\frac{\sin kx}{k}$ 的麻烦在于每项有因子 $\sin kx$，否则 $\displaystyle\sum_{k=n+1}^{n+p}\frac1k$ 是调和级数 $\displaystyle\sum_{n=1}^{\infty}\frac1n$ 的片段，例如取 $p=n$，则片段 $\displaystyle\sum_{k=n+1}^{2n}\frac1k\geq n\cdot\frac1{2n}=\frac12$。
+
+另一方面，我们看到函数 $\sin x$ 在 $\bigl[\frac\pi4,\frac\pi2\bigr]$ 上恒大于等于 $\sin\frac\pi4$，因此我们只要保持使 $kx\in\bigl[\frac\pi4,\frac\pi2\bigr]$，那么
+\[
+\sum_{k=n+1}^{2n}\frac{\sin kx}{k}\geq\sin\frac\pi4\cdot\sum_{k=n+1}^{2n}\frac1k\geq\frac12\sin\frac\pi4.
+\]
+如此，我们想到取 $x=x_n=\dfrac{\pi}{4n}$，从而 $\forall\,n\in\mathbb N$ 有
+\[
+\left|\sum_{k=n+1}^{2n}\frac1k\sin kx_n\right|
+=\left|\sum_{k=n+1}^{2n}\frac{\sin\bigl(k\cdot\frac{\pi}{4n}\bigr)}{k}\right|.
+\]
+这是因为 $n+1\leq k\leq2n$，所以
+\[
+\frac\pi4<(n+1)\frac{\pi}{4n}\leq k\cdot\frac{\pi}{4n}\leq2n\frac{\pi}{4n}=\frac\pi2,
+\]
+即 $k\cdot\frac{\pi}{4n}\in\bigl[\frac\pi4,\frac\pi2\bigr]$。故对 $\varepsilon_0=\frac14\sqrt2$，$\forall\,n$，有片段
+\[
+\left|\sum_{k=n+1}^{2n}\frac{\sin kx_n}{k}\right|
+\geq\sum_{k=n+1}^{2n}\frac1k\sin\frac\pi4
+\geq\frac12\sin\frac\pi4=\frac14\sqrt2=\varepsilon_0,
+\]
+而 $x_n\to0$，所以级数非一致收敛。简洁的证明请读者写出。
+
+\BookExample{5.2.17} 证明：$\displaystyle\sum_{n=1}^{\infty}\frac1n\left[e^x-\left(1+\frac{x}{n}\right)^n\right]$ 在 $(0,+\infty)$ 上非一致收敛。（北京大学）

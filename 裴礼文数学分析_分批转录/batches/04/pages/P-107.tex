@@ -1,0 +1,46 @@
+\SourcePage{107}{89}
+\[
+x_n=\begin{cases}
+\dfrac12x_{n-1}&\text{（当 }n\text{ 为偶数时），}\\[3pt]
+\dfrac{1+x_{n-1}}2&\text{（当 }n\text{ 为奇数时）}
+\end{cases}
+\]
+可能有多少个聚点？（国外赛题）
+
+\BookExercise{1.6.10} 证明：若序列 $\{x_n\}$（$n=1,2,\dots$）有界且 $\lim_{n\to\infty}(x_{n+1}-x_n)=0$，则此序列的聚点之集合是区间 $[l,L]$，其中 $l=\varliminf_{n\to\infty}x_n$，$L=\varlimsup_{n\to\infty}x_n$。
+
+\begin{BookSectionMark}{**}
+\section[\texorpdfstring{函数的上、下极限}{** 函数的上、下极限}]{函数的上、下极限}\label{sec:1.7}
+\end{BookSectionMark}
+
+本节可供数学院系学生选择阅读。
+
+作为极限的一种推广，\BookLink{sec:1.6}{上节}我们讨论了序列的上、下极限。平行地，我们还可建立起函数的上、下极限。本节我们对函数的上、下极限的定义作等价描述，并对其主要性质进行介绍。
+
+\BookHeading{一、函数上、下极限的定义及等价描述}
+
+为了引进函数的上、下极限，我们先来定义函数的子极限。
+
+\BookLead{定义 1}\phantomsection\label{def:1.7:1} 设 $x_0$ 为集合 $E$ 的一个聚点\begingroup
+\renewcommand{\thefootnote}{\BookCircled{①}}%
+\footnote{即：至少存在一个序列 $\{x_n\}$，$x_n\in E$，$x_n\ne x_0$，使得当 $n\to\infty$ 时，$x_n\to x_0$。注意，$E$ 的聚点不一定属于 $E$。}\endgroup，
+函数 $f$ 在集合 $E$ 上有定义。数 $\alpha$ 称为 $f(x)$ 在 $x_0$ 处的\textbf{子极限}（或\textbf{部分极限}），当且仅当 $\exists x_n\in E\ (x_n\ne x_0)$（$n=1,2,\dots$）使得 $x_n\to x_0$，且 $f(x_n)\to\alpha$（当 $n\to\infty$ 时）。
+
+\BookLead{例如} 1）函数 $f(x)=\sin\dfrac1x$ 在 $E=\{x\mid x\ne0\}$ 上有定义，此时 $\forall y\in[-1,1]$ 都是此函数在 $x=0$ 处的子极限；
+
+2）当 $x\to0$ 时，$f(x)=\dfrac1{x^2}\left|\sin\dfrac1x\right|$ 的图像在 $y=\dfrac1{x^2}$ 与 $y=0$ 之间无限次振动，故 $x\to0$ 时，任何 $\alpha\geq0$ 都是 $f(x)$ 在 $x=0$ 处的子极限；
+
+3）Dirichlet 函数
+\[
+D(x)=\begin{cases}
+1,&\text{当 }x\text{ 为有理数时，}\\
+0,&\text{当 }x\text{ 为无理数时；}
+\end{cases}
+\]
+在任意点 $x$ 处，$\alpha=0,1$ 都是 $D(x)$ 的子极限。
+
+现在介绍上、下极限的定义。
+
+\BookLead{定义 2}\phantomsection\label{def:1.7:2} 设 $f(x)$ 在集合 $E$ 上有定义，$x_0$ 是 $E$ 的一个聚点，当且仅当数 $A$ 为 $f(x)$ 在 $x_0$ 处所有子极限的最大者时，$A$ 称为 $f(x)$ 在 $x_0$ 处的\textbf{上极限}，记作 $A=\varlimsup_{x\to x_0}f(x)$。
+
+当且仅当 $f(x)$ 在 $x_0$ 附近无上界（即：$\forall\delta>0$，$\forall M>0$，$\exists x\in E$，$0<|x-x_0|<\delta$，使%

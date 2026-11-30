@@ -1,0 +1,55 @@
+\SourcePage{175}{157}
+(试用\BookLink{ex:3.1.17}{例 3.1.17}的方法重解此题,进行比较.)
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.1.20}\textsuperscript{new}\,\textbf{例 3.1.20}\quad 设函数 $f(x)$ 在 $(-1, 1)$ 上无穷次可微,  $f(0) = 1$ ,  $|f'(0)| \leq 2$ . 若函数 $g(x) = \frac{f'(x)}{f(x)}$ , 有
+
+\begin{equation*}
+|g^{(n)}(0)| \leq 2 \cdot (n!).
+\BookTag{ex:3.1.20}{1}
+\end{equation*}
+
+试证: 对所有  $n \in \mathbb{N}$ , 皆有
+
+\begin{equation*}
+|f^{(n)}(0)| \leq (n+1)!.
+\BookTag{ex:3.1.20}{2}
+\end{equation*}
+
+(北京大学)
+
+\BookLead{提示} 对  $f'(x) = f(x)g(x)$  两端同时求  $n$  阶导数. (可用 Leibniz 公式和数学归纳法证明\BookLink{eq:ex:3.1.20:2}{式（2）}. 因  $n = 1, 2$  自明, 只需证明: 若  $n = 1$  至  $n = m$  结论都成立, 则  $n = m + 1$  也成立.）
+
+\BookLead{再提示}
+
+\[
+\begin{aligned} |f^{(m+1)}(0)| &= |(f'(x))^{(m)}||_{x=0} \\ &= |(f(x)g(x))^{(m)}||_{x=0} \quad (\text{用 Leibniz 公式}) \\ &= \left| \sum_{k=0}^m C_m^k g^{(k)}(x) f^{(m-k)}(x) \right|_{x=0} \\ &\overset{\text{\BookLink{eq:ex:3.1.20:1}{式（1）}、\BookLink{eq:ex:3.1.20:2}{（2）}}}{\leq}\sum_{k=0}^m\frac{m!}{k!(m-k)!} 2 \cdot k!(m+1-k)! \\ &= 2 \cdot m! \sum_{k=0}^m (m+1-k) \\ &= 2 \cdot m! \frac{(m+1)(m+2)}{2} = (m+2)!. \end{aligned}
+\]
+
+\Needspace{8\baselineskip}
+\BookNewExample{3.1.21} 设
+
+\begin{equation*}
+u = \begin{vmatrix} 1 & 1 & 1 & \cdots & 1 \\ x_1 & x_2 & x_3 & \cdots & x_n \\ x_1^2 & x_2^2 & x_3^2 & \cdots & x_n^2 \\ \vdots & \vdots & \vdots & & \vdots \\ x_1^{n-1} & x_2^{n-1} & x_3^{n-1} & \cdots & x_n^{n-1} \end{vmatrix},
+\BookTag{ex:3.1.21}{1}
+\end{equation*}
+
+求证:  $\sum_{j=1}^n x_j \frac{\partial u}{\partial x_j} = \frac{n(n-1)}{2} u$ . (南开大学)
+
+\BookLead{证} (按第  $j$  列展开)  $u = A_{1j} + x_j A_{2j} + \cdots + x_j^{n-1} A_{nj}$  (其中代数余子式  $A_{ij}$  里不含  $x_j$ ), 因此
+
+\[
+x_j \frac{\partial u}{\partial x_j} = x_j A_{2j} + 2x_j^2 A_{3j} + \cdots + (n-1)x_j^{n-1} A_{nj}, \quad j = 1, 2, \cdots, n.
+\]
+
+从而
+
+\begin{equation*}
+\sum_{j=1}^n x_j \frac{\partial u}{\partial x_j} = \sum_{j=1}^n x_j A_{2j} + 2 \sum_{j=1}^n x_j^2 A_{3j} + \cdots + (n-1) \sum_{j=1}^n x_j^{n-1} A_{nj}.
+\BookTag{ex:3.1.21}{2}
+\end{equation*}
+
+注意, 将\BookLink{eq:ex:3.1.21:1}{式（1）}按第  $i$  行展开( $i = 2, 3, \cdots, n$ ), 则有
+
+\[
+\sum_{j=1}^n x_j A_{2j} = \sum_{j=1}^n x_j^2 A_{3j} = \cdots = \sum_{j=1}^n x_j^{n-1} A_{nj} = u.
+\]

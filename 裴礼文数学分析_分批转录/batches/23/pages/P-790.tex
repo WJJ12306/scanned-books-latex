@@ -1,0 +1,91 @@
+\SourcePage{790}{772}
+\[
+\begin{aligned}
+ &= 8 \int_{\frac{1}{\sqrt{2}}}^1 \left( -\frac{\ln r}{r} - \frac{1}{r} + 1 \right) dr = -8 \frac{(\ln r)^2}{2} \Big|_{\frac{1}{\sqrt{2}}}^1 + 8 \int_{\frac{1}{\sqrt{2}}}^1 \left( -\frac{1}{r} + 1 \right) dr \\
+ &= 4(-\ln \sqrt{2})^2 + 8 \left( -\frac{\ln 2}{2} - \frac{\sqrt{2}}{2} + 1 \right) = \ln^2 2 - 4 \ln 2 - 4 \sqrt{2} + 8.
+ \end{aligned}
+\]
+
+于是
+
+\[
+I = J_1 + J_2 = 4 \ln 2 - 8 + 4 \sqrt{2} + \ln^2 2 - 4 \ln 2 - 4 \sqrt{2} + 8 = \ln^2 2.
+\]
+
+\BookExercise{7.2.28} 证明： $\left( \int_0^x e^{-u^2} du \right)^2 = \frac{\pi}{4} - \int_0^1 \frac{e^{-x^2(1+t^2)}}{t^2+1} dt$ , 并由此求  $\int_0^{+\infty} e^{-x^2}\,dx$ . (四川大学)
+
+\BookLead{提示} $F(x)\coloneqq \left( \int_0^x e^{-u^2} du \right)^2 - \frac{\pi}{4} + \int_0^1 \frac{e^{-x^2(1+t^2)}}{t^2+1} dt$ . 原方程可改写为  $F(x) = 0$ .
+
+不难验证： $F'(x) = 0$ , 且  $F(0) = 0$ , 因此  $F(x) \equiv 0$ , 等式成立. 继而, 令  $x \rightarrow +\infty$ , 取极限可得欲求之结果.
+
+\BookLead{再提示} $1^\circ$
+\[
+\begin{aligned}
+ F'(x) &\equiv 2e^{-x^2} \int_0^x e^{-u^2} du - 2x \int_0^1 e^{-x^2(1+t^2)} dt \\
+ &= 2e^{-x^2} \int_0^x e^{-u^2} du - 2e^{-x^2} \int_0^x e^{-s^2}\,ds \equiv 0.
+ \end{aligned}
+\]
+
+因此  $F(x) \equiv$  常数  $\equiv F(0) = 0$ , 原式成立.
+
+$2^\circ$ 因
+\[
+ \left| \int_0^1 \frac{e^{-x^2(1+t^2)}}{t^2+1} dt \right| \leq e^{-x^2} \int_0^1 \frac{1}{t^2+1} dt \rightarrow 0 \quad (x \rightarrow +\infty),
+\]
+
+故由原式可得
+
+\[
+\int_0^{+\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2}.
+\]
+
+\BookExercise{7.2.29} 用二重积分计算  $\int_0^{+\infty} e^{-x^2}\,dx$ . (南开大学, 辽宁大学)
+
+\BookLead{提示}
+\[
+\left(\int_0^A e^{-x^2} dx \right)^2 = \int_0^A e^{-x^2} dx \cdot \int_0^A e^{-y^2}\,dy = \int_0^A \int_0^A e^{-(x^2+y^2)} dx dy.
+\]
+
+\BookLead{再提示}
+\[
+ \int_0^{\frac{\pi}{2}} d\theta \int_0^A e^{-r^2} r\,dr \leq \int_0^A\int_0^A e^{-(x^2+y^2)} dx dy \leq \int_0^{\frac{\pi}{2}} d\theta \int_0^{\sqrt2 A} e^{-r^2} r\,dr. 
+\]
+因
+
+\[
+\lim_{A \rightarrow +\infty} \int_0^{\frac{\pi}{2}} d\theta \int_0^{\sqrt2 A} e^{-r^2} r\,dr = \lim_{A \rightarrow +\infty} \int_0^{\frac{\pi}{2}} d\theta \int_0^A e^{-r^2} r\,dr = \frac\pi4,
+\]
+
+由两边夹法则知  $\lim_{A\to+\infty} \left( \int_0^A e^{-x^2} dx \right)^2 = \lim_{A \rightarrow +\infty} \int_0^A \int_0^A e^{-(x^2+y^2)} dx dy = \frac{\pi}{4}$ . 故  $\int_0^{+\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2}$ .
+
+\BookExercise{7.2.30} 证明： $\int_0^x x_1\,dx_1\int_0^{x_1}x_2 dx_2 \cdots \int_0^{x_{n-1}} x_n dx_n \int_0^{x_n}f(x_{n+1}) dx_{n+1} = \frac{1}{2^n n!} \int_0^x(x^2-y^2)^n f(y) dy$ .
+
+\BookLead{提示} 以  $n = 2$  的情况为例: 将积分外层上限记为 $a$，等式左端可改写为
+
+\[
+I_{n=2}=\int_0^a x\,dx\int_0^x y\,dy\int_0^y f(z)\,dz
+=\iiint_D xy f(z)\,dx\,dy\,dz,
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.49}
+\includegraphics[width=.33\linewidth,height=.18\textheight,keepaspectratio]{figures/redrawn/fig-7.2.49.pdf}\\
+{\small 图 7.2.49}
+\end{minipage}
+\end{center}
+
+其中 $D = \{(x, y, z) \mid 0 \leq x \leq a, 0 \leq y \leq x, 0 \leq z \leq y\}$  (如\BookLink{fig:7.2.49}{图 7.2.49}).
+
+从而
+
+\[
+I_{n=2} = \int_0^a f(z) dz \int_z^a y\,dy\int_y^a x dx = \int_0^a f(z) dz \int_z^a \frac{1}{2} (a^2 - y^2) y dy,
+\]
+
+其中
+
+\[
+\int_z^a \frac{1}{2} (a^2 - y^2) y dy = - \int_z^a \frac{1}{2^2} (a^2 - y^2) d(a^2 - y^2) = - \frac{1}{2^3} \int_z^a d(a^2 - y^2)^2 = \frac{1}{2^3} (a^2 - z^2)^2.
+\]

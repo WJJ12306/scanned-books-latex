@@ -1,0 +1,62 @@
+\SourceBoundary{740}{722}
+\[
+\begin{aligned}
+J&=\iint_D x(1+yf(x^2+y^2))\,dx\,dy\\
+&=\iint_{D_1}x(1+yf(x^2+y^2))\,dx\,dy
++\iint_{D_2}xyf(x^2+y^2)\,dx\,dy+\iint_{D_2}x\,dx\,dy\\
+&\overset{\text{记}}{=}I_1+I_2+I_3,
+\end{aligned}
+\]
+其中 $I_1$ 的被积函数 $x(1+yf(x^2+y^2))$ 是 $x$ 的奇函数（$D_1$ 左、右对称），$I_2$ 的被积函数 $xyf(x^2+y^2)$ 是 $y$ 的奇函数（$D_2$ 上、下对称）。因此 $I_1=I_2=0$，$J=I_3=2\int_{-1}^{0}x\,dx\int_0^{|x|^3}dy=-\dfrac25$。
+
+\BookExample{7.2.6} 设 $f(x,y)$ 是 $\mathbb R^2$ 上的连续函数，试交换累次积分 $\displaystyle\int_{-1}^1 dx\int_{x^2+x}^{x+1} f(x,y)\,dy$ 的积分次序。（北京大学）
+
+\BookLead{解} $D=\{(x,y)\mid-1\leq x\leq1,\,x^2+x\leq y\leq x+1\}$。如\BookLink{fig:7.2.12}{图 7.2.12}，将 $D$ 中 $y\geq0$ 的部分记作 $D_1$，$y\leq0$ 的部分记作 $D_2$，则
+\[
+\text{原积分}=\iint_{D_1}f(x,y)\,dx\,dy+\iint_{D_2}f(x,y)\,dx\,dy.
+\]
+\BookLead{注} $y=x+1$ 与 $y=x^2+x$ 联立可求出交点 $(-1,0),(1,2)$。由 $y=x^2+x=(x+\dfrac12)^2-\dfrac14$，知
+\[
+y_{\min}=-\frac14.
+\]
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.12}
+\includegraphics[width=.35\linewidth]{figures/redrawn/fig-7.2.12.pdf}\\
+{\small 图 7.2.12}
+\end{minipage}
+\end{center}
+
+得
+\[
+\begin{aligned}
+D_1&=\left\{(x,y)\mid 0\leq y\leq2,\ y-1\leq x\leq-\frac12+\sqrt{y+\frac14}\right\},\\
+D_2&=\left\{(x,y)\mid-\frac14\leq y\leq0,\ -\frac12-\sqrt{y+\frac14}\leq x\leq-\frac12+\sqrt{y+\frac14}\right\}.
+\end{aligned}
+\]
+故
+\[
+\text{原式}
+=\int_0^2dy\int_{y-1}^{-\frac12+\sqrt{y+\frac14}}f(x,y)\,dx
++\int_{-\frac14}^0dy\int_{-\frac12-\sqrt{y+\frac14}}^{-\frac12+\sqrt{y+\frac14}}f(x,y)\,dx.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.2.6:1}\textbf{练习}\quad
+求
+\[
+I=\int_1^2 dx\int_{\sqrt{x}}^x\sin\frac{\pi x}{2y}\,dy
++\int_2^4 dx\int_{\sqrt{x}}^2\sin\frac{\pi x}{2y}\,dy.
+\]
+\noindent（天津大学）\hfill $\dfrac4{\pi^2}\left(1+\dfrac2\pi\right)$
+
+\BookHeading{作变量替换}
+
+\BookLead{要点} 1）选取变量替换的原则是使得被积函数简化，积分区域变得易于定限。一般来说应两者兼顾，当两者矛盾时，应优先考虑较困难的。
+
+2）对于积分 $I=\iint_D f(x,y)\,dx\,dy$，作变换 $x=x(u,v),\,y=y(u,v)$，关键在于找出变换后的区域
+\[
+D'=\{(u,v)\mid a\leq u\leq b,\,\varphi(u)\leq v\leq\psi(u)\}. \BookTag{sec:7.2:substitution}{A}
+\]
+完成此步，若此变换满足换元定理的条件，则%
+

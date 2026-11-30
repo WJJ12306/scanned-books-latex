@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=12mm,y=12mm]
+% Rolling circle example R/r=2; theta=43 degrees, BPC subtends 2 theta.
+\def\th{43}
+\coordinate (P) at (\th:3);
+\coordinate (B) at (\th:2);
+\coordinate (C) at ($(P)+({180+3*\th}:1)$);
+\draw[curve] (0,0) circle[radius=2];
+\draw[edge line] (3,0) circle[radius=1] (P) circle[radius=1];
+\draw[axis] (0,0)--(4.55,0) node[right] {$x$};
+\draw[edge line] (0,0)--(P)--(C);
+\draw[guide] (P)--++(-2.37,0);
+\draw[edge line] (.64,0) arc(0:\th:.64);
+\draw[edge line] ($(P)+(180:.7)$) arc(180:{180+\th}:.7);
+\draw[edge line] ($(P)+({180+\th}:.65)$) arc({180+\th}:{180+3*\th}:.65);
+\draw[curve,->] (11:2) arc(11:27:2);
+\foreach \p in {P,B,C}{\fpoint{\p}}
+\fpoint{0,0}\fpoint{3,0}\fpoint{2,0}
+\node[below] at (0,0) {$O$};\node[below] at (3,0) {$P_0$};
+\node[below left] at (2,0) {$A$};\node[below] at (B) {$B$};
+\node[right] at (C) {$C$};\node[above] at (P) {$P$};
+\node at (.89,.34) {$\theta$};
+\node at (1.04,1.84) {$\theta$};
+\node at (2.17,1.16) {$n\theta$};
+\node[below] at (1.04,0) {$R$};
+\node at (2.73,1.79) {$r$};
+\end{tikzpicture}
+\end{document}

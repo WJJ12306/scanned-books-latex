@@ -1,0 +1,25 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+% Illustrative path A to B with its chord closing the signed area.
+\path[region] (0,0) .. controls (.75,-.63) and (.94,.04) .. (1.62,.01)
+  .. controls (3.42,-.04) and (2.61,1.41) .. (3.37,1.98)
+  .. controls (3.85,2.26) and (3.75,2.78) .. (3.39,2.74) --cycle;
+\draw[curve,direction=.52] (0,0) .. controls (.75,-.63) and (.94,.04) .. (1.62,.01)
+  .. controls (3.42,-.04) and (2.61,1.41) .. (3.37,1.98)
+  .. controls (3.85,2.26) and (3.75,2.78) .. (3.39,2.74);
+\draw[edge line] (3.39,2.74)--(0,0);
+\node[left] at (0,0) {$A$};
+\node[above] at (3.39,2.74) {$B$};
+\node[right] at (2.78,.53) {$m$};
+\end{tikzpicture}
+\end{document}

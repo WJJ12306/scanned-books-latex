@@ -1,0 +1,79 @@
+\SourceBoundary{334}{316}
+令 $y=f(x)$，$g=f^{-1}$，$\mathrm{d}x=g'(y)\,\mathrm{d}y$，得
+\begin{equation*}
+\left|\int_a^b\cos f(x)\,\mathrm{d}x\right|
+=\left|\int_A^B\cos y\cdot g'(y)\,\mathrm{d}y\right|\quad(A=f(a),\ B=f(b)).
+\BookTag{ex:4.3.46}{1}
+\end{equation*}
+因 $f'(x)$ 不增，$f'(x)\geq f'(b)>0$，知 $g'(y)=1/f'(g(y))>0$ 且单调不减。应用第二积分中值定理的\BookLink{eq:ex:4.3.44:B}{公式（B）}，存在 $\xi\in[A,B]$ 使得
+\[
+\left|\int_A^B\cos y\cdot g'(y)\,\mathrm{d}y\right|
+=\left|g'(B)\int_\xi^B\cos y\,\mathrm{d}y\right|
+=\left|\frac{\sin B-\sin\xi}{f'(b)}\right|\leq\frac2{f'(b)}.
+\]
+
+\BookLead{证 II} 令 $x=f^{-1}(y)$，则
+\[
+\int_a^b\cos f(x)\,\mathrm{d}x
+=\int_{f(a)}^{f(b)}\cos y\cdot\frac1{f'(x)}\,\mathrm{d}y\quad(x=f^{-1}(y)).
+\]
+而 $y=f(x)\in[0,1]$，$\cos y\geq0$ 不变号。$f'$ 单调且具有导数的介值性，因而连续，可用第一积分中值定理。存在 $y_1\in[f(a),f(b)]$，$a\leq f^{-1}(y_1)\leq b$，使得
+\[
+\begin{aligned}
+\int_{f(a)}^{f(b)}\cos y\frac1{f'(x)}\,\mathrm{d}y
+&=\frac1{f'(f^{-1}(y_1))}\int_{f(a)}^{f(b)}\cos y\,\mathrm{d}y
+\leq\frac2{f'(b)}.
+\end{aligned}
+\]
+（这是因为 $0\leq\int_{f(a)}^{f(b)}\cos y\,\mathrm{d}y\leq|\sin f(b)|+|\sin f(a)|\leq2$。）证毕。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:bonnet:1}\textsuperscript{new}\,\textbf{练习 1}\quad
+设 $x>0$、$c>0$，试证：$\left|\int_x^{x+c}\sin t^2\,\mathrm{d}t\right|<\frac1x$。（华中师范大学）
+
+\BookLead{证 I} （先给出非严格上界。）令 $u=t^2$，在 $[x^2,(x+c)^2]$（$x>0$、$c>0$）上，$\frac1{\sqrt u}>0$ 且递减。由第二积分中值定理，存在 $\xi\in[x^2,(x+c)^2]$，使得
+\[
+\begin{aligned}
+\left|\int_x^{x+c}\sin t^2\,\mathrm{d}t\right|
+&=\left|\frac12\int_{x^2}^{(x+c)^2}\frac{\sin u}{\sqrt u}\,\mathrm{d}u\right|
+=\left|\frac1{2x}\int_{x^2}^\xi\sin u\,\mathrm{d}u\right|\\
+&=\frac1{2x}|\cos x^2-\cos\xi|\leq\frac1x.
+\end{aligned}
+\]
+
+\BookLead{证 II} 令 $t=\sqrt u$，有
+\[
+\begin{aligned}
+\int_x^{x+c}\sin t^2\,\mathrm{d}t
+&=\frac12\int_{x^2}^{(x+c)^2}\frac{\sin u}{\sqrt u}\,\mathrm{d}u
+=-\frac12\int_{x^2}^{(x+c)^2}\frac1{\sqrt u}\,\mathrm{d}(\cos u)\\
+&=\frac{\cos(x^2)}{2|x|}-\frac{\cos((x+c)^2)}{2|x+c|}
+-\frac14\int_{x^2}^{(x+c)^2}\frac{\cos u}{\sqrt{u^3}}\,\mathrm{d}u.
+\end{aligned}
+\]
+因 $c>0$，在该积分区间内 $|\cos u|<1$ 在某个非退化子区间上成立，故
+\[
+\left|\int_x^{x+c}\sin t^2\,\mathrm{d}t\right|
+<\frac1{2x}+\frac1{2(x+c)}+\frac14\int_{x^2}^{(x+c)^2}\frac1{\sqrt{u^3}}\,\mathrm{d}u
+=\frac1x.
+\]
+（其中 $\frac14\int_{x^2}^{(x+c)^2}\frac1{\sqrt{u^3}}\,\mathrm{d}u
+=\frac12\int_{x^2}^{(x+c)^2}\frac1u\,\mathrm{d}\sqrt u
+=\frac1{2x}-\frac1{2(x+c)}$。）
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:bonnet:2}\textsuperscript{new}\,\textbf{练习 2}\quad
+设 $e^2<a<b$，求证：$\int_a^b\frac{\mathrm{d}x}{\ln x}<\frac{2b}{\ln b}$。（北京大学）
+
+\BookLead{提示} 方法 I：利用第二积分中值定理。方法 II：常数变量化（张卫建议）。
+
+\BookLead{证 I} 令 $u=\sqrt x$，则 $\int_a^b\frac{\mathrm{d}x}{\ln x}=\int_{\sqrt a}^{\sqrt b}\frac{u}{\ln u}\,\mathrm{d}u$。由于
+\[
+\left(\frac{u}{\ln u}\right)'=\frac{\ln u-1}{(\ln u)^2}>0\quad(u>\mathrm e),
+\]
+$u/\ln u$ 单调递增。应用 Bonnet \BookLink{eq:ex:4.3.44:B}{公式（B）}，存在 $\xi\in[\sqrt a,\sqrt b]$，使
+\[
+\int_{\sqrt a}^{\sqrt b}\frac{u}{\ln u}\,\mathrm{d}u
+=\frac{\sqrt b}{\ln\sqrt b}\int_\xi^{\sqrt b}\mathrm{d}u
+=\frac{2\sqrt b}{\ln b}(\sqrt b-\xi)<\frac{2b}{\ln b}.
+\]
+
+\BookLead{证 II} （将常数 $b$ 视为变量（$b>a$））求证关于 $b$ 的不等式：

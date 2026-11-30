@@ -1,0 +1,34 @@
+\SourcePage{680}{662}
+\BookHeading{a. 利用定义判断}
+
+\BookLead{要点}\label{point:7.1:improper-uniform-definition} 1) 若  $\int_a^{+\infty} f(x, y) \, dx$  对  $y \in I$  逐点收敛, 要证明  $\int_a^{+\infty} f(x, y) \, dx$  在  $I$  上一致收敛, 根据定义即要证明:  $\int_A^{+\infty} f(x, y) \, dx \rightrightarrows 0$  于  $I$  上(当  $A \rightarrow +\infty$  时), 即:  $\forall \varepsilon > 0, \exists A_0 > 0,$  当  $A > A_0$  时有  $\left| \int_A^{+\infty} f(x, y) \, dx \right| < \varepsilon$  ( $\forall y \in I$ ).
+
+2) 由此可见, 要证  $\int_a^{+\infty} f(x, y) \, dx$  对  $y \in I$  非一致收敛, 即要证明:  $\exists \varepsilon_0 > 0, \forall A_0 > a, \exists A_1 > A_0$  及  $y_1 \in I,$  使得  $\left| \int_{A_1}^{+\infty} f(x, y_1) \, dx \right| \geq \varepsilon_0.$ 
+
+特别, 若  $\exists y_0 \in I$ (或 $y_0$ 为 $I$ 的端点，允许无穷端点), 使得  $\forall A > a,$  有  $\lim_{y \rightarrow y_0} \int_A^{+\infty} f(x, y) \, dx = B \neq 0,$  则  $\int_a^{+\infty} f(x, y) \, dx$  在  $y \in I$  上非一致收敛(如\BookLink{ex:7.1.11}{例 7.1.11}).
+
+对于  $\int_{-\infty}^b f(x, y) \, dx$  以及无界函数的反常积分, 有类似结论.
+
+\BookExample*{7.1.10} 证明:  $\int_0^{+\infty} x e^{-\alpha x} \, dx$  在  $0 < \alpha_0 \leq \alpha < +\infty$  上一致收敛, 但在  $0 < \alpha < +\infty$  内不一致收敛.(南开大学)
+
+\BookLead{证} 1° 因为
+
+\[
+\begin{aligned}
+0 &\leq\left|\int_A^{+\infty}xe^{-\alpha x}\,dx\right|=\int_A^{+\infty}xe^{-\alpha x}\,dx\qquad(A>0)\\
+&\overset{\alpha x=t}{=}\frac{1}{\alpha^2}\int_{\alpha A}^{+\infty}te^{-t}\,dt
+=\left.-\frac{te^{-t}}{\alpha^2}\right|_{\alpha A}^{+\infty}
+-\left.\frac{e^{-t}}{\alpha^2}\right|_{\alpha A}^{+\infty}\\
+&=\frac{A}{\alpha}e^{-\alpha A}+\frac{e^{-\alpha A}}{\alpha^2}
+\leq\frac{Ae^{-\alpha_0 A}}{\alpha_0}+\frac{e^{-\alpha_0 A}}{\alpha_0^2}
+\longrightarrow 0\quad(A\to+\infty).
+\end{aligned}
+\]
+
+所以  $\left| \int_A^{+\infty} x e^{-\alpha x} \, dx \right|$  关于  $\alpha \in [\alpha_0, +\infty)$  一致趋于 $0$（$A\to+\infty$）。故  $\int_0^{+\infty} x e^{-\alpha x} \, dx$  在  $(0 <) \alpha_0 \leq \alpha < +\infty$  上一致收敛.
+
+2° 同上,  $\forall A > 0,$  有  $\int_A^{+\infty} x e^{-\alpha x} \, dx = \frac{1}{\alpha} A e^{-\alpha A} + \frac{1}{\alpha^2} e^{-\alpha A}.$  固定  $A,$  令  $\alpha \rightarrow 0^+, \frac{1}{\alpha} A e^{-\alpha A} + \frac{1}{\alpha^2} e^{-\alpha A} \rightarrow +\infty,$  故原积分在  $0 < \alpha < +\infty$  上非一致收敛.
+
+\BookExample{7.1.11} 证明:  $\int_{-\infty}^{+\infty} e^{-(x-\alpha)^2} \, dx$  在  $a \leq \alpha \leq b$  上一致收敛, 在  $-\infty < \alpha < +\infty$  上非一致收敛.
+
+\BookLead{提示}  $\int_0^{+\infty} e^{-(x-\alpha)^2} \, dx, \int_{-\infty}^0 e^{-(x-\alpha)^2} \, dx$  分别在  $\alpha \leq b$  及  $\alpha \geq a$  上一致收敛. 但

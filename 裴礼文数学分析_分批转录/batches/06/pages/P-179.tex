@@ -1,0 +1,52 @@
+\SourcePage{179}{161}
+\[
+F''(x) = \begin{cases} \frac{x^2 f''(x) - 4xf'(x) + 6f(x)}{x^4}, & 0 < x \leq 1, \\ \frac{f^{(4)}(0)}{12}, & x = 0, \end{cases}
+\]
+
+且能验证  $\lim_{x \rightarrow 0^+} F''(x) = F''(0)$ . 从而  $F(x)$  在  $[0, 1]$  上二次连续可微.
+
+\BookLead{注} 要保证  $F(x)$  在原点右连续, 条件 $f(0)=f'(0)=0$ 是必要的:
+
+\[
+\lim_{x \rightarrow 0^+} F(x) = \lim_{x \rightarrow 0^+} \frac{f(x)}{x^2} \overset{\text{Taylor 公式}}{=} \lim_{x \rightarrow 0^+} \frac{f(0) + f'(0)x + \frac{1}{2}f''(0)x^2 + o(x^2)}{x^2} =F(0).
+\]
+
+\BookExercise{3.1.6} 设函数  $f(x)$  在区间  $[a, b]$  上满足
+
+\[
+|f(x) - f(y)| \leq M |x - y|^\alpha, \quad \forall x, y \in [a, b],
+\]
+
+其中  $M > 0, \alpha > 1$  为常数, 证明:  $f(x)$  在  $[a, b]$  上恒为常数.
+
+\BookLead{提示} $0\le \left| \frac{f(x) - f(y)}{x - y} \right| \leq M |x - y|^{\alpha-1} \rightarrow 0 (x \rightarrow y) \Rightarrow f'(x) \equiv 0 \Rightarrow f(x) \equiv \text{常数}.$ 
+
+\BookExercise[\BookPrintMark{☆}\,]{3.1.7} 设  $f(0) = 0$ , 则  $f(x)$  在点  $x = 0$  可导的充要条件为  $\lim_{h \rightarrow 0} \frac{1}{h} f(1 - e^h)$  存在. (数学一)
+
+\BookLead{提示} $\lim_{h \rightarrow 0} \frac{f(1 - e^h) - f(0)}{h} \overset{1-\mathrm e^h=x}{=}\lim_{x\to0} \frac{f(x) - f(0)}{x} \cdot \frac{x}{\ln(1 - x)}.$ 
+
+\BookLead{注} 不妨尝试对该题作一小小的推广.
+
+设 $x=g(h)$ 是零点的两个邻域之间的连续双射，$g(0)=0$，且 $\lim_{x\to0}\frac{x}{g^{-1}(x)}$ 存在、有限且非零(例如  $x = 1 - e^h$ ), 那么对任一函数  $f(x)$ , 若  $f(0) = 0$ , 则  $f$  在  $x = 0$  处可导的充要条件是:  $\lim_{h \rightarrow 0} \frac{1}{h} f(g(h))$  存在.
+
+\BookExercise[\BookPrintMark{☆}\,]{3.1.8} 设  $f(x)$  在  $x_0$  的某邻域内有定义.
+
+1) 若  $f(x)$  在  $x_0$  处可导, 试证:  $\lim_{h \rightarrow 0} \frac{f(x_0 + h) - f(x_0 - h)}{2h} = f'(x_0)$ ;
+
+2) 反之, 若上式左端之极限存在, 是否能推出  $f'(x_0)$  存在? 若结论成立, 请证明; 不成立请给出反例. (哈尔滨工业大学)
+
+\BookLead{提示} 1） 左端极限 =  $\frac{1}{2} \lim_{h \rightarrow 0} \frac{f(x_0 + h) - f(x_0)}{h} + \frac{1}{2} \lim_{h \rightarrow 0} \frac{f(x_0 - h) - f(x_0)}{-h}$ .
+
+2) 不能! 任何以  $x = x_0$  为对称轴的函数左端极限均存在且极限为 0, 但例如函数  $y = |x - x_0|$ , 在  $x_0$  处就不可导.
+
+\BookExercise[\BookPrintMark{☆}\,]{3.1.9} 在什么条件下, 函数
+
+\[
+f(x) = \begin{cases} x^n \sin \frac{1}{x}, & x \neq 0, \\ 0, & x = 0 \end{cases} \quad (n \text{ 为自然数})
+\]
+
+1） 在点  $x = 0$  处连续; 《 $n > 0$ 》
+2） 在点  $x = 0$  处可导; 《 $n > 1$ 》
+3） 在点  $x = 0$  处导函数连续. (中国科学院) 《 $n > 2$ 》
+
+\BookLead{提示} 1） 利用  $0 \leq |x^n \sin \frac{1}{x}| \leq |x|^n \rightarrow 0 (n > 0) (x \rightarrow 0)$ .

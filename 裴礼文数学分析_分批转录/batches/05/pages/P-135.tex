@@ -1,0 +1,44 @@
+\SourcePage{135}{117}
+设 $\{x_n\}$ 不收敛，如 \BookLink{part:2.1.24:3}{$3^\circ$} 所述：$\{x_n\}$ 至少有两个不同的极限点，记作 $\alpha_1$ 和 $\alpha_2$，且 $\alpha_1<\alpha_2$。
+
+对 $\alpha_1$ 和 $\alpha_2$，各作一微小邻域 $U(\alpha_1,\varepsilon)$ 和 $U(\alpha_2,\varepsilon)$，使得两邻域无公共点。既然 $\alpha_1$ 和 $\alpha_2$ 都是 $\{x_n\}$ 的极限点，因此对任意 $N>0$（不论多么大），总 $\exists n_k>N$，使得 $x_{n_k}\in U(\alpha_1,\varepsilon)$；同理，又能找到更大的 $n_{k+1}>n_k$，使得 $x_{n_{k+1}}\in U(\alpha_2,\varepsilon)$，继而找到 $n_{k+2}>n_{k+1}$，使得 $x_{n_{k+2}}\in U(\alpha_1,\varepsilon)$，$\dots$。总之，$\{x_n\}$ 会不停地在两邻域来回摆动。
+
+（i）（下面证明：$\alpha_1$ 和 $\alpha_2$ 之间的每点 $\eta$ 都必是 $\{x_n\}$ 的极限点。）设 $\eta\in(\alpha_1,\alpha_2)$ 是 $\alpha_1$ 和 $\alpha_2$ 之间的任意一点，$\forall\varepsilon>0$，作邻域 $U(\eta,\varepsilon)$。如上所述：$\{x_n\}$ 在 $\alpha_1$ 和 $\alpha_2$ 之间来回摆动，每趟 $\{x_n\}$ 都要经过 $\eta$ 附近。但 \BookLink{eq:2.1.24:1}{$\lim_{n\to\infty}(x_{n+1}-x_n)=0$}，说明 $\{x_n\}$ 前进的步幅无限变小。当步幅小于 $\varepsilon$ 时，每次从 $\eta$ 一侧跨到另一侧，至少有一点落入 $U(\eta,\varepsilon)$ 中。无穷次摆动，$U(\eta,\varepsilon)$ 里将含有 $\{x_n\}$ 的无穷多项，由 $\varepsilon>0$ 的任意性，说明 $\eta$ 是 $\{x_n\}$ 的极限点。再由 $\eta$（$\eta\in(\alpha_1,\alpha_2)$）的任意性，说明：$\alpha_1$ 和 $\alpha_2$ 之间的每一点都是 $\{x_n\}$ 的极限点。
+
+（ii）（证明：$\alpha_1$ 和 $\alpha_2$ 之间的每一点 $\eta$ 都是 $f$ 的不动点。）上面已证 $\eta$ 是极限点，因此存在子列 $\{x_{n_k}\}\to\eta$（当 $k\to\infty$ 时）。由于 \BookLink{eq:2.1.24:1}{$\lim_{n\to\infty}(x_{n+1}-x_n)=0$}，
+\[
+|x_{n_k+1}-\eta|\leq|x_{n_k+1}-x_{n_k}|+|x_{n_k}-\eta|\to0,
+\]
+知
+\[
+\{x_{n_k+1}\}\to\eta.
+\]
+于是，在等式 $f(x_{n_k})=x_{n_k+1}$ 里令 $k\to\infty$，取极限得 $f(\eta)=\eta$。
+
+这就证明了：$\alpha_1$ 和 $\alpha_2$ 之间的每一点 $\eta$ 都是 $f$ 的不动点。
+
+既然区间 $(\alpha_1,\alpha_2)$ 上每点都是不动点，那么 $\{x_n\}$ 第一次落入区间 $(\alpha_1,\alpha_2)$，就不能再动，与无穷次来回摆动相矛盾。故 $\{x_n\}$ 收敛。证毕。
+
+\BookLead{注} 该命题虽然将收敛条件作了大幅度的弱化，但适应面较窄，只针对有限闭区间里的递推数列，且递推公式连续才成立。因为该定理尚未列入教材，考生千万慎用。
+
+\BookUnit{2.1}
+
+\BookExercise{2.1.1} 研究函数 $f(x)=\lim_{n\to\infty}\dfrac{x^n-1}{x^n+1}$ 的连续性。（成都科技大学）
+
+\begin{flushright}\textbf{《$1$ 和 $-1$ 为第一类间断点，其余处处连续》}\end{flushright}
+
+\BookLead{提示}
+\[
+f(x)=\begin{cases}
+1,&|x|>1,\\
+0,&x=1,\\
+-1,&|x|<1,\\
+\text{无意义，}&x=-1.
+\end{cases}
+\]
+
+\BookExercise{2.1.2} 设 $f(x)=\begin{cases}
+\dfrac{\ln(1+x)}{x},&x>0,\\
+0,&x=0,\\
+\dfrac{\sqrt{1+x}-\sqrt{1-x}}{x},&-1\leq x<0.
+\end{cases}$ 试研究 $f(x)$ 在 $x=0$ 点的连续性。（燕山大%

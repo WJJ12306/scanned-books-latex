@@ -1,0 +1,65 @@
+\SourcePage{580}{562}
+设这一参数化为 $P:(0,2\pi)\to K\setminus\{F(c)\}$。函数 $F^{-1}\circ P$ 连续，且其值域为 $[a,b]\setminus\{c\}$。取分别映到 $a$ 和 $b$ 的两个参数，由介值定理，在这两个参数之间应有一点映到 $c$，矛盾。证毕。
+
+\BookHeading{iii）确界技术及有关原理}
+
+\BookLead{要点} 1) 若  $f(M) \leq B \ (\forall M \in J)$ , 则  $\sup_J f(M) \leq B$ ;
+
+2) 若  $f(M) \geq A \ (\forall M \in J)$ , 则  $\inf_J f(M) \geq A$ ;
+
+3) 若  $f(M) \leq g(M) \ (\forall M \in J)$ , 则
+
+\[
+\sup_J f(M) \leq \sup_J g(M), \quad \inf_J f(M) \leq \inf_J g(M);
+\]
+
+4) 有界闭区域上的连续函数, 必达上、下确界.
+
+\BookExample*{6.1.28} 设二元函数  $f(x, y)$  在正方形区域  $[0, 1] \times [0, 1]$  上连续, 记  $J = [0, 1]$ .
+
+1) 试比较  $\inf_{y \in J} \sup_{x \in J} f(x, y)$  与  $\sup_{x \in J} \inf_{y \in J} f(x, y)$  的大小并证明之;
+
+2) 给出并证明使等式
+
+\[
+\inf_{y \in J} \sup_{x \in J} f(x, y) = \sup_{x \in J} \inf_{y\in J}f(x,y).\BookTag{6.1.28}{1}
+\]
+
+成立的(你认为最好的)充分条件.(浙江大学)
+
+\BookLead{证} $1^\circ$ 对任意固定的  $y \in J$ , 有
+
+\[
+\sup_{x \in J} f(x, y) \geq f(x, y) \geq \inf_{y \in J} f(x, y) \quad(\forall x\in J).\BookTag{6.1.28}{2}
+\]
+
+所以 $\sup_{x\in J} f(x,y)\geq\sup_{x\in J}\inf_{y\in J} f(x,y)$。由 $y$ 的任意性知
+\[
+\inf_{y\in J}\sup_{x\in J} f(x,y)\geq\sup_{x\in J}\inf_{y\in J} f(x,y).
+\]
+
+$2^\circ$ 若  $f(x, y) \equiv$  常数, 则等式\BookLink{eq:6.1.28:1}{（1）}明显成立. 但这种情况太平凡. 一种简单而有意义的条件是  $f(x, y)$  关于其中某一变量单调. 下面以  $f(x, y)$  对变量  $x$  单增进行证明.
+
+上面已证明了式\BookLink{eq:6.1.28:1}{（1）}的(左端)  $\geq$ (右端), 现证(左端)  $\leq$ (右端). 因  $f(x, y)$  对  $x$  单调增加, 所以固定  $y \in J$ , 有  $\sup_{x \in J} f(x, y) = f(1, y)$ . 由于  $f(1, y)$  关于  $y$  在区间  $J = [0, 1]$  上连续, 因此  $\exists y_0 \in J$  使得
+
+\[
+f(1, y_0) = \inf_{y \in J} f(1, y) = \inf_{y \in J} \sup_{x \in J} f(x, y) = \text{左端,}
+\]
+
+但  $f(1, y_0) = \inf_{y \in J} f(1, y) \leq \sup_{x \in J} [\inf_{y \in J} f(x, y)] = \text{右端,}$  故(左端)  $\leq$ (右端).
+
+\BookHeading{e. 一致连续性}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.1.29}＊\BookPrintMark{☆}\,\textbf{例 6.1.29}\quad 设  $\mathbf{R}^n$  为  $n$  维欧氏空间,  $A$  是  $\mathbf{R}^n$  的非空子集, 定义  $x$  到  $A$  的距离为  $f_A(x) \equiv \inf_{y \in A} \rho(x, y) \equiv \rho(x, A)$ . 证明  $f_A(x)$  是  $\mathbf{R}^n$  上的一致连续函数.(南京大学)
+
+\BookLead{证} $\forall x_1, x_2 \in \mathbf{R}^n, \forall y \in A$ , 有  $\rho(x_1, y) \leq \rho(x_1, x_2) + \rho(x_2, y)$ . 由此
+
+\[
+\inf_{y \in A} \rho(x_1, y) \leq \rho(x_1, x_2) + \rho(x_2, y) \ (\forall y \in A).
+\]
+
+从而
+
+\[
+\inf_{y \in A} \rho(x_1, y) \leq \rho(x_1, x_2) + \inf_{y \in A} \rho(x_2, y).
+\]

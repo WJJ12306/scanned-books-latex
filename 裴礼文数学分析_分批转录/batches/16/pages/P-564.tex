@@ -1,0 +1,40 @@
+\SourcePage{564}{546}
+\[
+\left| \frac{1}{2n\pi} \int_{-\pi}^{\pi} [f(x+t) - f(x)] \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt \right| < \varepsilon (\forall x \in [-\pi, \pi]). \BookTag{5.4.16-exercise}{9}
+\]
+
+为此,将式\BookLink{eq:5.4.16-exercise:6}{（6）}右端的积分拆为三段:
+
+\[
+\begin{aligned}
+ \sigma_n(x)-f(x)&=\left( \frac{1}{2n\pi} \int_{-\pi}^{-\delta} + \frac{1}{2n\pi} \int_{-\delta}^{\delta} + \frac{1}{2n\pi} \int_{\delta}^{\pi} \right) [f(x+t) - f(x)] \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt\\
+ &=I_1+I_2+I_3.
+ \end{aligned}
+\]
+
+那么
+
+\[
+\begin{aligned} |I_2| &= \left| \frac{1}{2n\pi} \int_{-\delta}^{\delta} [f(x+t) - f(x)] \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt\right|\\
+ &\leq\frac{1}{2n\pi} \int_{-\delta}^{\delta} |f(x+t) - f(x)| \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt \\ &\stackrel{\text{\BookLink{eq:5.4.16-exercise:8}{式（8）}}}{\leq} \frac{\varepsilon}{3} \cdot \frac{1}{2n\pi} \int_{-\delta}^{\delta} \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt\\
+ &\leq\frac{\varepsilon}{3}\frac{1}{2n\pi}\int_{-\pi}^{\pi} \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt = \frac{\varepsilon}{3}\quad\text{（利用\BookLink{eq:5.4.16-exercise:2}{（2）}）}, \\ |I_3| &= \left| \frac{1}{2n\pi} \int_{\delta}^{\pi} [f(x+t) - f(x)] \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt \right| \\ &\stackrel{\text{\BookLink{eq:5.4.16-exercise:7}{式（7）}}}{\leq} \frac{M}{n\pi} \int_{\delta}^{\pi} \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt \rightarrow 0 (n \rightarrow \infty) \text{（利用\BookLink{eq:5.4.16-exercise:3}{（3）}）}. \end{aligned}
+\]
+
+故对上面的  $\varepsilon > 0$ ,  $\exists N > 0$ , 当  $n > N$  时, 能使得  $|I_3|<\frac{\varepsilon}{3}$ .
+
+而
+
+\[
+\begin{aligned} |I_1| &= \left| \frac{1}{2n\pi} \int_{-\pi}^{-\delta} [f(x+t) - f(x)] \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt \right| \\ &\leq \frac{M}{n\pi} \int_{-\pi}^{-\delta} \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt \stackrel{\text{偶性}}{\equiv} \frac{M}{n\pi} \int_{\delta}^{\pi} \left( \frac{\sin \frac{nt}{2}}{\sin \frac{t}{2}} \right)^2 dt \overset{\text{同上}}{<} \frac{\varepsilon}{3}. \end{aligned}
+\]
+
+因此式\BookLink{eq:5.4.16-exercise:9}{（9）}成立:  $|\sigma_n(x) - f(x)| \leq |I_1| + |I_2| + |I_3|<\frac{\varepsilon}{3}+ \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$ . 一致收敛获证.
+
+\BookExercise[※\,]{5.4.17} 设  $f(x)$  是以  $2\pi$  为周期的连续函数,  $S_n(x)$  是  $f(x)$  的 Fourier 级数的部分和,
+
+ $g_n(x) \equiv \int_{-\pi}^{\pi} \frac{\cos(x-u)}{\sqrt{1+\sin^2(x+u)}} S_n(u) du$ . 试证:
+
+1) 存在与  $x, n$  无关的数  $K$ , 使得  $|g_n(x)| \leq K$  ( $x \in [-\pi, \pi]$ );
+2) 当  $n \rightarrow \infty$  时,  $g_n(x) \rightrightarrows \int_{-\pi}^{\pi} \frac{\cos(x-u)}{\sqrt{1+\sin^2(x+u)}} f(u) du$  于  $[-\pi, \pi]$  上.
+
+\BookLead{提示} 利用 Schwarz 不等式及\BookLink{eq:5.4.21:1}{Parseval 等式}.

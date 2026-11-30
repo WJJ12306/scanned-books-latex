@@ -1,0 +1,71 @@
+\SourcePage{603}{585}
+在 $u\ne0$ 处满足 $W=u^3W\bigl(1,v/u,w/u\bigr)$。（西北师范大学）
+
+\BookLead{提示}
+\[
+W\left(1,\frac vu,\frac wu\right)=
+\begin{vmatrix}
+1&v/u&w/u\\
+0&(v/u)'&(w/u)'\\
+0&(v/u)''&(w/u)''
+\end{vmatrix}
+=\frac1{u^3}W(u,v,w).
+\]
+（最后等号两端都等于 $(A_{31}u''+A_{32}v''+A_{33}w'')/u^3$，$A_{ij}$ 是 $W(u,v,w)$ 中的代数余子式。）
+
+\BookExercise[\BookPrintMark{☆} ]{6.2.12} 设 $x=f(u,v)$，$y=g(u,v)$，$w=w(x,y)$，这三个函数有二阶连续偏导数，满足
+
+i）$\partial f/\partial u=\partial g/\partial v$，$\partial f/\partial v=-\partial g/\partial u$；
+
+ii）$\partial^2w/\partial x^2+\partial^2w/\partial y^2=0$。试证：
+\[
+1)\quad \frac{\partial^2(fg)}{\partial u^2}+\frac{\partial^2(fg)}{\partial v^2}=0;
+\]
+\[
+2)\quad w(x,y)=w(f(u,v),g(u,v))\text{ 满足 }\frac{\partial^2w}{\partial u^2}+\frac{\partial^2w}{\partial v^2}=0.
+\]
+（北京大学）
+
+\BookLead{提示} 1）$(f\cdot g)_u'=f_u'g+fg_u'=g_v'g+g_u'f$，
+\[
+(f\cdot g)_{uu}''=g_{vu}''g+g_v'g_u'+g_{uu}''f+g_u'g_v'.
+\]
+类似可求 $(f\cdot g)_{vv}''$。并注意 $g_{uu}''=-f_{vu}''$，$g_{vu}''=f_{uu}''$。（原式中的 $g_{u^2}''$ 是 $g_{uu}''$ 的简写。）
+
+2）注意使用对称性。
+
+\BookLead{再提示}
+\[
+\frac{\partial^2w}{\partial u^2}=w_{xx}''(x_u')^2+2w_{xy}''x_u'y_u'
++w_x'x_{uu}''+w_{yy}''(y_u')^2+w_y'y_{uu}''.
+\]
+将 $u$ 换成 $v$ 照样成立，故
+\[
+\begin{aligned}
+\frac{\partial^2w}{\partial u^2}+\frac{\partial^2w}{\partial v^2}
+&=w_{xx}''\bigl((x_u')^2+(x_v')^2\bigr)+2w_{xy}''[x_u'y_u'+x_v'y_v']\\
+&\quad+w_{yy}''\bigl((y_u')^2+(y_v')^2\bigr)
++w_x'[x_{uu}''+x_{vv}'']+w_y'[y_{uu}''+y_{vv}''].
+\end{aligned}
+\]
+注意由已知条件 i），上式三个方括号为零，两圆括号相等。因此
+\[
+\text{上式}=(w_{xx}''+w_{yy}'')\bigl((x_u')^2+(x_v')^2\bigr)
+\overset{\text{ii）}}=0.
+\]
+
+\BookLead{注} 事实上，结论 2）证明之后，结论 1）自然成立，因为结论 1）中的 $fg$ 是 $w=xy$、$x=f(u,v)$、$y=g(u,v)$ 的特殊情况。
+
+\BookExercise[\BookPrintMark{☆} ]{6.2.13} 设 $u(x,y)$ 有连续的二阶偏导数，$F(s,t)$ 有连续的一阶偏导数，且满足 $F(u_x',u_y')=0$，$(F_s')^2+(F_t')^2\ne0$。证明 $u_{xx}''u_{yy}''-(u_{xy}'')^2=0$。（华东师范大学）
+
+\BookLead{提示} 题意表明，作为 $x,y$ 的函数，$s=u_x'(x,y)$、$t=u_y'(x,y)$，代入 $F(s,t)$ 后恒为零，即 $F(u_x'(x,y),u_y'(x,y))\equiv0$。
+
+\BookLead{再提示} 该式对 $x$ 求导得 $F_s'u_{xx}''+F_t'u_{yx}''=0$，对 $y$ 求导得 $F_s'u_{xy}''+F_t'u_{yy}''=0$。已知 $(F_s')^2+(F_t')^2\ne0$，表明这组关于 $F_s',F_t'$ 的一次齐次线性方程有非零解，故系数行列式应为零，即
+\[
+u_{xx}''u_{yy}''-(u_{xy}'')^2
+=\begin{vmatrix}u_{xx}''&u_{yx}''\\u_{xy}''&u_{yy}''\end{vmatrix}=0.
+\]
+
+\BookHeading{变换微分方程（或微分式）}
+
+\BookExercise{6.2.14} 设 $u=x+y$，$v=1/x+1/y$。在 $xy\ne0$、$x^2\ne y^2$ 的区域内，试用 $u,v$ 作新自变量变换方程

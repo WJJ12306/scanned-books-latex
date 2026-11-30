@@ -1,0 +1,66 @@
+\SourcePage{044}{26}
+\[
+\begin{aligned}
+x_n &= \cos\frac{x}{2}\cos\frac{x}{2^2}\cos\frac{x}{2^3}\cdots\cos\frac{x}{2^n}
+     = \frac{\sin x}{2^n\sin\frac{x}{2^n}}\\
+    &= \frac{\sin x}{x}\cdot\frac{\frac{x}{2^n}}{\sin\frac{x}{2^n}}
+     \longrightarrow\frac{\sin x}{x}\quad\text{（当 $n\to\infty$ 时）（$x\ne0$）}.
+\end{aligned}
+\]
+
+2）乘 $\displaystyle\frac{1-\frac12}{1-\frac12}$，再对分子反复应用公式 $(a+b)(a-b)=a^2-b^2$。
+\[
+x_n=\left(1+\frac12\right)\left(1+\frac1{2^2}\right)\cdots\left(1+\frac1{2^{2^n}}\right)
+=\frac{1-\left(\dfrac1{2^{2^n}}\right)^2}{1-\frac12}
+\longrightarrow2\quad\text{（当 $n\to\infty$ 时）}.
+\]
+
+\[
+\begin{aligned}
+\text{3）}\quad x_n
+  &=\sum_{i=1}^n\frac1{\sqrt{1^3+2^3+\cdots+i^3}}
+   =\sum_{i=1}^n\frac1{\sqrt{(1+2+\cdots+i)^2}}
+   =\sum_{i=1}^n\frac1{\frac12i(i+1)}\\
+  &=2\sum_{i=1}^n\left(\frac1i-\frac1{i+1}\right)
+   =2\left(1-\frac1{n+1}\right)\longrightarrow2\quad\text{（当 $n\to\infty$ 时）}.
+\end{aligned}
+\]
+
+\[
+\begin{aligned}
+\text{4）}\quad x_n
+  &=\sum_{i=1}^n\frac1{i(i+1)(i+2)}
+   =\sum_{i=1}^n\left[\frac1{2i}-\frac1{i+1}+\frac1{2(i+2)}\right]\\
+  &=\frac14-\frac1{n+1}+\frac1{2(n+1)}+\frac1{2(n+2)}
+   \longrightarrow\frac14\quad\text{（当 $n\to\infty$ 时）}.
+\end{aligned}
+\]
+
+\BookHeading{二、利用已知极限}
+
+\BookLead{要点} （以极限 $\displaystyle\lim_{x\to0}(1+x)^{\frac1x}=e$ 为例进行说明。）
+
+\phantomsection\label{part:1.3.II:1}1）若 $f(x)>0$，$\lim_{x\to a}f(x)=b>0$，$\lim_{x\to a}g(x)=c$，则
+\[
+\lim_{x\to a}f(x)^{g(x)}=b^c.
+\]
+（因为 $\displaystyle\lim_{x\to a}f(x)^{g(x)}=\lim_{x\to a}e^{g(x)\ln f(x)}
+=e^{\lim_{x\to a}g(x)\ln f(x)}=e^{c\ln b}=b^c$。）
+
+\phantomsection\label{part:1.3.II:2}2）若 $\lim_{x\to a}f(x)=0$，$\lim_{x\to a}g(x)=+\infty$，$\lim_{x\to a}f(x)g(x)=\alpha$，则
+\[
+\lim_{x\to a}(1+f(x))^{g(x)}=e^\alpha.
+\]
+（因为
+\[
+\lim_{x\to a}(1+f(x))^{g(x)}
+=\lim_{x\to a}\left[(1+f(x))^{\frac1{f(x)}}\right]^{f(x)g(x)}
+\overset{\text{根据\BookLink{part:1.3.II:1}{1）}}}{=}e^\alpha.
+\]
+其中方括号内的底数在 $f(x)=0$ 时按连续延拓取 $e$。）
+
+\BookExample*{1.3.3} 1）求 $\displaystyle\lim_{n\to\infty}\left(\frac{\sqrt[n]{a}+\sqrt[n]{b}}{2}\right)^n
+\quad(a\ge0,b\ge0)$；（西安电子科技大学）
+
+2）已知 $a_1,a_2,\dots,a_n>0\ (n\ge2)$，且
+$f(x)=\left(\dfrac{a_1^x+a_2^x+\cdots+a_n^x}{n}\right)^{\frac1x}$，求 $\displaystyle\lim_{x\to0}f(x)$；（华%

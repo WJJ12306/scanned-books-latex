@@ -1,0 +1,52 @@
+\SourceBoundary{287}{269}
+$T_k$  及  $\xi_i^{(k)} \in [x_{i-1}, x_i]$ , 虽然对应的  $\lambda_k < \frac{1}{k}$ , 但
+
+\[
+\left| I - \sum_{i=1}^{n_k} f(\xi_i^{(k)}) \Delta x_i \right| \geq \varepsilon_0.
+\]
+
+如此, 我们得到一个分划序列  $\{T_k\}$ , 虽然  $\lambda_k \rightarrow 0$ , 但 $\sum_{i=1}^{n_k}f(\xi_i^{(k)})\Delta x_i$ 不趋于 $I$ , 与已知条件矛盾.
+
+\BookHeading{二、利用定理证明可积性}
+
+\BookHeading{a.\quad 利用\BookLink{thm:4.2:2}{定理 2}证明可积性}
+
+\BookLead{要点}要证明  $f(x)$  在  $[a, b]$  上可积, 按\BookLink{thm:4.2:2}{定理 2}, 只要证明  $f(x)$  在  $[a, b]$  的上、下积分相等, 即  $I_0 = I^0$ .
+
+\BookExample{4.2.3}（定理 $1'$）  $f(x)$  在  $[a, b]$  上可积的充要条件是:  $\forall \varepsilon > 0$ , 存在分划  $T$  使得  $\sum_{i=1}^n \omega_i \Delta x_i < \varepsilon$ .
+
+\BookLead{证}根据\BookLink{thm:4.2:1}{定理 1}, 必要性明显, 只要证明充分性.
+
+已知  $\forall \varepsilon > 0$ , 存在分划  $T$  使得  $0 \le \bar{S}(T) - \underline{S}(T) = \sum_{i=1}^n \omega_i \Delta x_i < \varepsilon$ . 由 Darboux 和性质\BookLink{darboux:4.2:4}{（4）}:  $\underline{S}(T) \leq I_0 \leq I^0 \leq \bar{S}(T)$ , 故
+
+\[
+0 \leq I^0 - I_0 \leq \bar{S}(T) - \underline{S}(T) < \varepsilon.
+\]
+
+由  $\varepsilon > 0$  的任意性, 知  $I^0 = I_0$ , 所以  $f(x)$  在  $[a, b]$  上可积.
+
+(请注意\BookLink{thm:4.2:1}{定理 1}和本题（定理 $1'$） 的差别.)
+
+\BookHeading{b.\quad 利用\BookLink{thm:4.2:1}{定理 1}与\BookLink{ex:4.2.3}{定理 $1'$}证明可积性}
+
+\BookLead{要点}利用\BookLink{thm:4.2:1}{定理 1}与定理 $1'$（\BookLink{ex:4.2.3}{例 4.2.3}） 证明可积性, 关键在于证明当  $\lambda$  充分小时  $\sum \omega_i \Delta x_i$  能小于任意事先指定的正数  $\varepsilon$ :  $\sum \omega_i \Delta x_i < \varepsilon$ .
+
+\par\noindent\phantomsection\label{method:4.2:I}\BookLead{方法 I} 若  $\sum_{i=1}^n \omega_i$  有界, 可以利用  $\sum \omega_i \Delta x_i \leq \lambda \sum \omega_i$ . (如证明单调函数的可积性.)
+
+\par\noindent\phantomsection\label{method:4.2:II}\BookLead{方法 II} 证明  $\omega_i < \varepsilon (i = 1, 2, \dots, n)$ , 从而
+
+\[
+\sum \omega_i \Delta x_i < \varepsilon \sum \Delta x_i = \varepsilon(b-a).
+\]
+
+(如证明连续函数的可积性.)
+
+\par\noindent\phantomsection\label{method:4.2:III}\BookLead{方法 III} 利用  $\sum \omega_i \Delta x_i = \sum' \omega_i \Delta x_i + \sum'' \omega_i \Delta x_i$ ,
+
+\[
+\sum' \text{中, } \omega_i < \frac{\varepsilon}{2(b-a)};
+\]
+
+ $\sum'' \text{中, } \sum'' \Delta x_i < \frac{\varepsilon}{2\Omega}$ , 其中  $\Omega = \sup_{x \in [a, b]} f(x) - \inf_{x \in [a, b]} f(x)$  是 $f$ 的全振幅（$\Omega=0$ 时函数为常数）。
+
+\par\noindent\phantomsection\label{method:4.2:IV}\BookLead{方法 IV} 利用  $\omega_i^f \leq \omega_i^g$  (其中  $\omega_i^f$  与  $\omega_i^g$  分别表示函数  $f$  与  $g$  在第  $i$  个小区间上的振幅), 从  $g$  的可积性推出  $f$  的可积性 （例如：  $f(x)$  在  $[a, b]$  上可积, 用此法可证

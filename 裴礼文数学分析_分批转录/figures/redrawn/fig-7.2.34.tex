@@ -1,0 +1,32 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-7mm,-9mm)},y={(18mm,0mm)},z={(0mm,18mm)}]
+% x_0=.8, t=2 for this view. The left projected vertex is (x_0,x_0,0).
+\coordinate (A) at (.8,.8,.8);
+\coordinate (B) at (2,.8,.8);
+\coordinate (C) at (2,.8,2);
+\coordinate (D) at (2,2,2);
+\coordinate (Ap) at (.8,.8,0);
+\coordinate (Bp) at (2,.8,0);
+\coordinate (Dp) at (2,2,0);
+\draw[region,edge line] (Ap)--(Bp)--(Dp)--cycle;
+\draw[guide] (A)--(Ap) (B)--(Bp) (D)--(Dp) (0,0,0)--(Ap)
+ (.8,0,0)--(Ap) (2,0,0)--(Bp);
+\draw[curve] (A)--(B)--(C)--(D)--(A) (B)--(D);
+\draw[guide] (A)--(C);
+\draw[axis] (0,0,0)--(2.65,0,0) node[left] {$x$};
+\draw[axis] (0,0,0)--(0,1.76,0) node[above] {$y$};
+\draw[axis] (0,0,0)--(0,0,1.77) node[left] {$z$};
+\node[above left] at (0,0,0) {$O$};
+\node[left] at (.8,0,0) {$x_0$};
+\node[left] at (2,0,0) {$t$};
+\fpoint{A}
+\node[below right,fill=white,inner sep=.5bp] at (A) {$(x_0,x_0,x_0)$};
+\node[left] at (B) {$(t,x_0,x_0)$};
+\node[above left] at (C) {$(t,x_0,t)$};
+\node[above right] at (D) {$(t,t,t)$};
+\node[below] at (Bp) {$(t,x_0,0)$};
+\node[below] at (Dp) {$(t,t,0)$};
+\end{tikzpicture}
+\end{document}

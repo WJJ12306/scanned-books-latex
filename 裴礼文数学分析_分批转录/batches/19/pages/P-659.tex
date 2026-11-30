@@ -1,0 +1,64 @@
+\SourcePage{659}{641}
+\BookExercise{6.4.19}  $f_1(x), \dots, f_n(x)$  是定义在  $[a, b]$  上的连续函数, 证明:  $f_1(x), \dots, f_n(x)$  线性无关的充分条件是行列式  $\det(\alpha_{ij}) \neq 0$ , 其中  $\alpha_{ij} = \int_a^b f_i(x) f_j(x) dx$ .
+
+\BookLead{提示} 要证明:“若  $\det(\alpha_{ij}) \neq 0$ , 则  $\{f_i(x)\}_{i=1}^n$  在  $[a, b]$  上线性无关.”
+
+\BookLead{反证法}:“假设  $\{f_i(x)\}_{i=1}^n$  在  $[a, b]$  上线性相关, 则必导致  $\det(\alpha_{ij}) = 0$ .”
+
+\BookLead{再提示} 若  $\{f_i(x)\}_{i=1}^n$  线性相关, 意即:存在不全为 0 的实数  $\{b_i\}_{i=1}^n$  使得
+
+\[
+\sum_{i=1}^n b_i f_i(x) = 0 (\forall x \in [a, b]). \BookTag{exercise:6.4.19}{1}
+\]
+
+于是  $\sum_{i=1}^n b_i f_i(x) f_j(x) = 0 (\forall x \in [a, b]) (j = 1, 2, \dots, n)$ .
+
+进而有
+\[
+\sum_{i=1}^n b_i\int_a^b f_i(x)f_j(x)\,dx=0\quad(j=1,2,\dots,n).\BookTag{exercise:6.4.19}{2}
+\]
+此即有不全为 0 的  $\{b_i\}_{i=1}^n$  满足式\BookLink{eq:exercise:6.4.19:2}{(2)}, 说明:齐次线性方程组\BookLink{eq:exercise:6.4.19:2}{(2)} 有非零解, 故系数行列式应为零：
+\[
+\det\left(\int_a^b f_i(x)f_j(x)\,dx\right)_{n\times n}=0,
+\]
+与已知矛盾。
+
+\BookExercise{6.4.20} 证明:若一元函数组  $\varphi_1(x), \varphi_2(x), \dots, \varphi_n(x)$  在区间  $(a, b)$  线性相关, 则(出现的各阶导数都存在)
+
+\[
+\begin{vmatrix} \varphi_1(x) & \varphi_2(x) & \dots & \varphi_n(x) \\ \varphi_1'(x) & \varphi_2'(x) & \dots & \varphi_n'(x) \\ \vdots & \vdots & & \vdots \\ \varphi_1^{(n-1)}(x) & \varphi_2^{(n-1)}(x) & \dots & \varphi_n^{(n-1)}(x) \end{vmatrix} = 0 \quad (x \in (a, b)).
+\]
+
+\BookLead{提示} 可用上题（\BookLink{exercise:6.4.19}{6.4.19}）类似的方法.
+
+\BookLead{再提示} 如果  $\{\varphi_k(x)\}_{k=1}^n$  线性相关, 则存在不全为零的常数组  $\{a_k\}_{k=1}^n$  使得  $\sum_{k=1}^n a_k \varphi_k(x) \equiv 0$ . 两端同时对  $x$  求 1 至  $(n-1)$  阶导数, 得  $n$  个关于  $\{a_k\}_{k=1}^n$  的一次齐次线性方程组:
+
+\[
+\begin{gathered}
+\sum_{k=1}^n a_k\varphi_k(x)\equiv0,\qquad
+\sum_{k=1}^n a_k\varphi_k'(x)\equiv0,\qquad
+\sum_{k=1}^n a_k\varphi_k''(x)\equiv0,\\
+\cdots\cdots\cdots\\
+\sum_{k=1}^n a_k\varphi_k^{(n-1)}(x)\equiv0.
+\end{gathered}
+\]
+
+因  $\{a_k\}_{k=1}^n$  (不全为 0) 满足方程组, 说明该方程组有非零解, (根据代数方程的理论) 其系数行列式应为零. 即欲求的等式成立.
+
+\BookExercise{6.4.21} 证明:  $x = r \cos \theta \cos \varphi, y = r \cos \theta \sin \varphi, z = r \sin \theta$  在 $r\ne0$ 且 $\cos\theta\ne0$ 处函数独立（即函数无关）。
+
+\BookLead{提示} (利用\BookLink{thm:6.4:2}{定理 2}.) 因此时 Jacobi 行列式:  $|J| = \left| \frac{\partial(x, y, z)}{\partial(r, \theta, \varphi)} \right| = |r^2 \cos \theta| \neq 0$ , 故函数独立.
+
+\BookExercise{6.4.22} 讨论下列函数的相关性:
+
+\[
+1) \frac{x-y}{x-z}, \frac{y-z}{y-x}, \frac{z-x}{z-y}; \quad 2) \frac{x}{1-x-y-z}, \frac{y}{1-x-y-z}, \frac{z}{1-x-y-z}.
+\]
+
+\BookLead{提示} (利用\BookLink{thm:6.4:2}{定理 2}.)
+
+1) 函数相关。设三函数依次为 $u,v,w$，则 $uvw=-1$。其 Jacobian 的三行成比例：
+
+\[
+J = \begin{vmatrix} \frac{y-z}{(x-z)^2} & \frac{z-x}{(x-z)^2} & \frac{x-y}{(x-z)^2} \\ \frac{y-z}{(y-x)^2} & \frac{z-x}{(y-x)^2} & \frac{x-y}{(y-x)^2} \\ \frac{y-z}{(z-y)^2} & \frac{z-x}{(z-y)^2} & \frac{x-y}{(z-y)^2} \end{vmatrix} =0.
+\]

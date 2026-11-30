@@ -1,0 +1,48 @@
+\SourcePage{864}{846}
+\[
+= \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 0 & 0 & \omega \\ -\omega y & \omega x & 0 \end{vmatrix} = (-\omega^2 x, -\omega^2 y, 0).
+\]
+
+由此 
+\[
+\operatorname{rot} \mathbf{V} = \nabla \times \mathbf{V} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ -\omega y & \omega x & 0 \end{vmatrix} = (0, 0, 2\omega) = 2\boldsymbol{\omega}.
+\]
+
+\[
+\operatorname{div} \mathbf{V} = \nabla \cdot \mathbf{V} = \left( \frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z} \right)\cdot(-\omega y,\omega x,0) = 0.
+\]
+
+类似可得
+
+\[
+\operatorname{rot} \mathbf{W} = \mathbf{0}, \operatorname{div} \mathbf{W} = -2\omega^2.
+\]
+
+\BookExample{7.5.4} 设  $\mathbf{A} = (A_x, A_y, A_z), \mathbf{B} = (B_x, B_y, B_z)$  为两光滑场. 试证：
+
+\[
+\begin{aligned}\operatorname{\mathbf{grad}}(\mathbf{A} \cdot \mathbf{B}) &= \mathbf{B} \times (\operatorname{rot} \mathbf{A}) + \mathbf{A} \times (\operatorname{rot} \mathbf{B}) \\
+&\quad+(\mathbf{B}\cdot\nabla)\mathbf{A}+(\mathbf{A}\cdot\nabla)\mathbf{B}.\end{aligned} \BookTag{ex:7.5.4}{1}
+\]
+
+\BookLead{证} \BookLink{eq:ex:7.5.4:1}{式(1)}即为
+
+\[
+\begin{aligned} & \left( \mathbf{i} \frac{\partial}{\partial x} + \mathbf{j} \frac{\partial}{\partial y} + \mathbf{k} \frac{\partial}{\partial z} \right) (A_x B_x + A_y B_y + A_z B_z) \\ &= \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ B_x & B_y & B_z \\ \operatorname{rot}_x \mathbf{A} & \operatorname{rot}_y \mathbf{A} & \operatorname{rot}_z \mathbf{A} \end{vmatrix} + \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ A_x & A_y & A_z \\ \operatorname{rot}_x \mathbf{B} & \operatorname{rot}_y \mathbf{B} & \operatorname{rot}_z \mathbf{B} \end{vmatrix} \\ &\quad + \left( B_x \frac{\partial}{\partial x} + B_y \frac{\partial}{\partial y} + B_z \frac{\partial}{\partial z} \right) (A_x \mathbf{i} + A_y \mathbf{j} + A_z \mathbf{k}) \\ &\quad + \left( A_x \frac{\partial}{\partial x} + A_y \frac{\partial}{\partial y} + A_z \frac{\partial}{\partial z} \right) (B_x \mathbf{i} + B_y \mathbf{j} + B_z \mathbf{k}). \end{aligned}
+\]
+
+就  $i$  分量而论, 此式即为
+
+\[
+\begin{aligned} \frac{\partial}{\partial x} (A_x B_x + A_y B_y + A_z B_z) &= \begin{vmatrix} B_y & B_z \\ \frac{\partial A_x}{\partial z} - \frac{\partial A_z}{\partial x} & \frac{\partial A_y}{\partial x} - \frac{\partial A_x}{\partial y} \end{vmatrix}\\ &\quad+\begin{vmatrix} A_y & A_z \\ \frac{\partial B_x}{\partial z} - \frac{\partial B_z}{\partial x} & \frac{\partial B_y}{\partial x} - \frac{\partial B_x}{\partial y} \end{vmatrix} \\ &\quad + B_x \frac{\partial A_x}{\partial x} + B_y \frac{\partial A_x}{\partial y} + B_z \frac{\partial A_x}{\partial z} \\ &\quad + A_x \frac{\partial B_x}{\partial x} + A_y \frac{\partial B_x}{\partial y} + A_z \frac{\partial B_x}{\partial z}. \end{aligned}
+\]
+
+利用微分法则, 易知此式成立. 同理可验证  $j, k$  分量的情况.
+
+\BookHeading{二、梯度、散度、旋度的基本公式及其应用}
+
+利用上段的方法, 我们可以证明如下的基本公式(假定出现的导数皆存在、连续):
+
+\[
+\text{\textbf{Hamilton 算符}} \quad \nabla \equiv \left( \frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z} \right) = \mathbf{i} \frac{\partial}{\partial x} + \mathbf{j} \frac{\partial}{\partial y} + \mathbf{k} \frac{\partial}{\partial z}.
+\]

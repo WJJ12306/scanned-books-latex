@@ -1,0 +1,42 @@
+\SourcePage{151}{133}
+\[
+< \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon.
+\]
+
+上述估计对 $E$ 中任意满足同一距离条件的两点成立，故延拓在整个 $E$ 上一致连续。若另一连续延拓在 $E_1$ 上等于 $f_1$，则沿 $E_1$ 中趋于任一点的序列取极限，由 \BookLink{eq:2.2.12:1}{式（1）} 知两延拓相同。问题证毕。
+
+\BookUnit{2.2}
+
+\BookExercise[{\BookPrintMark{☆}\,}]{2.2.1} 设  $f$  是区间  $I$  上的实函数, 试证如下三条件有逻辑关系: 1)  $\Rightarrow$  2)  $\Rightarrow$  3).
+
+1)  $f$  在  $I$  上可导且导函数有界, 即:  $\exists M > 0$  使得  $|f'(x)| \leq M (\forall x \in I)$ ;
+
+2） $f$  在  $I$  上满足 Lipschitz 条件, 即:  $\exists L > 0$  使得  $|f(x') - f(x'')| \leq L |x' - x''| (\forall x', x'' \in I)$ ;
+
+3） $f$  在  $I$  上一致连续.
+
+\BookLead{提示} (1)  $\Rightarrow$  2)) 用 Lagrange 中值公式, 取  $L = M$ ; (2)  $\Rightarrow$  3)) 取  $\delta = \frac{\epsilon}{L}$ .
+
+\BookExercise[{\BookPrintMark{☆}\,}]{2.2.2} 设  $f(x)$  在区间  $I$  上有定义. 为了检验  $f$  在  $I$  上是否一致连续, 今设计如下的实验: 取一根内空直径为  $\epsilon$  的圆形直管 ( $\epsilon > 0$ ), 截取长度为  $\delta$  的一段 ( $\delta > 0$ ), 将直管中轴与  $x$  轴平行放好, 然后让  $y = f(x)$  的曲线平移从管内穿过. 若不论  $\epsilon > 0$  多么小, 只要事先将直管长度  $\delta > 0$  取定足够短, 曲线就能平移穿过此管, 整个穿越过程  $\delta$  无须改变, 那么  $f$  就在  $I$  上一致连续; 否则就是非一致连续. 问这种理解正确吗? (注 一致性主要体现在“整个穿越过程  $\delta$  无须改变”上!) 《正确》
+
+\BookExercise[{\BookPrintMark{☆}\,}]{2.2.3} 函数  $f(x)$  在  $[a, b]$  上一致连续, 又在  $[b, c]$  上一致连续,  $a < b < c$ . 用定义证明:  $f(x)$  在  $[a, c]$  上一致连续. (北京大学)
+
+\BookLead{提示}  $\forall \epsilon > 0$ , 在  $[a, b], [b, c]$  上分别找到  $\delta_i > 0 (i = 1, 2)$ , 使得  $x'_1, x''_1 \in [a, b]$  或  $x'_2, x''_2 \in [b, c]$  时, 只要  $|x'_i - x''_i| < \delta_i (i = 1, 2)$ , 则  $|f(x'_i) - f(x''_i)| < \frac{\epsilon}{2}$ . 从而  $|x'-x''|<\delta=\min\{\delta_1,\delta_2\}$ , 即令  $x', x''$  分居  $[a, b], [b, c]$  中时, 也有
+
+\[
+|f(x') - f(x'')| \leq |f(x') - f(b)| + |f(b) - f(x'')| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+
+\BookExercise{2.2.4} 设  $f(x)$  在  $[0, +\infty)$  上满足 Lipschitz 条件, 证明  $f(x^\alpha) (0 < \alpha < 1 \text{ 为常数})$  在  $[0, +\infty)$  上一致连续. (武汉大学)
+
+\BookLead{提示} 内层函数  $g(x) = x^\alpha$  在  $[0, 1]$  上连续, 因而在  $[0, 1]$  上一致连续; 在  $[1, +\infty)$  上其导数有界, 从而  $g$  在  $[1, +\infty)$  上也一致连续. 故  $g$  在  $[0, +\infty)$  上一致连续（由\BookLink{exercise:2.2.3}{上题}）. 外层函数满足 Lipschitz 条件, 所以也一致连续. 从而复合函数  $f(x^\alpha)$  也一致连续（\BookLink{ex:2.2.5}{例 2.2.5}）.
+
+\BookExercise{2.2.5} 证明:  $y = \sin \sqrt{x}$  在  $(0, +\infty)$  上一致连续. (武汉大学)
+
+\BookLead{提示} 由 Cantor 定理可知,  $\sin \sqrt{x}$  在  $[0, 1]$  上一致连续; 又因  $\sin \sqrt{x}$  在  $[1,+\infty)$  上导数有界, 从而满足 Lipschitz 条件, 知  $\sin \sqrt{x}$  在  $[1,+\infty)$  上一致连续. 于是,  $\forall\epsilon>0$ , 在  $[0, 1]$  和  $[1,+\infty)$  上分别能找到  $\delta_1$  和  $\delta_2$ , 再令 $\delta=\min\{\delta_1,\delta_2,1\}$，对分居两侧的点用 \BookLink{exercise:2.2.3}{练习 2.2.3} 的估计，就知  $\sin \sqrt{x}$  在  $(0, +\infty)$  上一致连续.
+
+\BookLead{另证} 利用“和差化积公式”, 就可以用  $\epsilon - \delta$  方法证明  $\sin \sqrt{x}$  在  $(0, +\infty)$  上一致连续.
+
+\BookExercise[\textsuperscript{new}\,\BookPrintMark{☆}\,]{2.2.6} 请回答: 函数  $f(x) = \sin x^2$  在  $(-\infty, +\infty)$  上是否一致连续? 说明理由. (南开大学) 《否》
+
+\BookLead{提示} 令  $x'_n = \sqrt{n\pi}$ ,  $x''_n = \sqrt{n\pi + \frac{\pi}{2}}$ . 当  $n \rightarrow \infty$  时,  $|x'_n - x''_n| \rightarrow 0$ , 但  $|\sin (x'_n)^2 - \sin (x''_n)^2| = 1$ , 不趋于 0.

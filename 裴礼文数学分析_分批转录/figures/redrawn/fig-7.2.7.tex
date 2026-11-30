@@ -1,0 +1,21 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=53mm,y=48mm]
+\fill[black!27] (0,0) rectangle (.25,1);
+\path[region] (.25,0)--(.25,1) -- plot[domain=.25:1,samples=55] (\x,{.25/\x}) -- (1,0)--cycle;
+\draw[curve] (0,0) rectangle (1,1);
+\draw[curve] plot[domain=.25:1,samples=55] (\x,{.25/\x});
+\draw[guide] (.25,0)--(.25,1);
+\draw[axis] (-.12,0)--(1.23,0) node[below] {$x$};
+\draw[axis] (0,-.07)--(0,1.21) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\xtick{.25}{\frac14}\xtick{1}{1}\ytick{.25}{\frac14}\ytick{1}{1}
+\node[above] at (.25,1) {$A$};
+\node[above right] at (1,1) {$(1,1)$};
+\node at (.78,.78) {$D_1$};
+\node at (.52,.26) {$D_2$};
+\node at (.125,.55) {$D_3$};
+\node[above right] at (.47,.54) {$xy=\frac14$};
+\end{tikzpicture}
+\end{document}

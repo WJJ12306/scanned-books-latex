@@ -1,0 +1,67 @@
+\SourcePage{626}{608}
+$h(x, y, z) = a_{11}x^2 + a_{22}y^2 + a_{33}z^2 + 2a_{12}xy + 2a_{13}xz + 2a_{23}yz$  (是连续函数),  
+ $h(x, y, z)$  在有界闭集  $D = \{(x, y, z) \mid x^2 + y^2 + z^2 = 1\}$ , 上必有最大值。
+
+2° (用 Lagrange 乘数法, 求函数  $h$  的条件极值.) 设
+
+\[
+L = a_{11}x^2 + a_{22}y^2 + a_{33}z^2 + 2a_{12}xy + 2a_{13}xz + 2a_{23}yz - \lambda(x^2 + y^2 + z^2 - 1).
+\]
+
+求  $L$  对  $x, y, z$  的偏导数, 并令之为零, 得
+
+\[
+(a_{11} - \lambda)x + a_{12}y + a_{13}z = 0, \BookTag{6.3.21-exercise}{1}
+\]
+
+\[
+a_{12}x + (a_{22} - \lambda)y + a_{23}z = 0, \BookTag{6.3.21-exercise}{2}
+\]
+
+\[
+a_{13}x + a_{23}y + (a_{33} - \lambda)z = 0. \BookTag{6.3.21-exercise}{3}
+\]
+
+式\BookLink{eq:6.3.21-exercise:1}{(1)}、\BookLink{eq:6.3.21-exercise:2}{(2)}、\BookLink{eq:6.3.21-exercise:3}{(3)}分别乘  $x, y, z$ , 再将三式相加, 可得(注意  $x^2 + y^2 + z^2 = 1$ , 且  $A$  为对称方阵)
+
+\[
+\lambda = a_{11}x^2 + a_{22}y^2 + a_{33}z^2 + 2a_{12}xy + 2a_{13}xz + 2a_{23}yz = h(x, y, z). \BookTag{6.3.21-exercise}{4}
+\]
+
+另一方面, 既然  $h$  在单位球面 $D$  上有最大值点, 其坐标  $x, y, z$  就不会同时为零, 那么齐次方程组\BookLink{eq:6.3.21-exercise:1}{(1)}、\BookLink{eq:6.3.21-exercise:2}{(2)}、\BookLink{eq:6.3.21-exercise:3}{(3)}应有非零解, 故(方程组的)系数行列式应为零, 即
+
+\[
+\begin{vmatrix} a_{11} - \lambda & a_{12} & a_{13} \\ a_{21} & a_{22} - \lambda & a_{23} \\ a_{31} & a_{32} & a_{33} - \lambda \end{vmatrix} = 0. \BookTag{6.3.21-exercise}{5}
+\]
+
+此式左端是矩阵  $A$  的特征多项式, 而  $\lambda$  是矩阵  $A$  的特征值. 式\BookLink{eq:6.3.21-exercise:4}{(4)}表明极值点上  $h = \lambda$。反过来，任一特征值都有单位特征向量，其上的函数值即该特征值。所以 $\max_{(x, y, z) \in D} h(x, y, z) = \max_{k=1,2,3} \lambda_k$  (是矩阵  $A$  的最大特征值). 证毕.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.3.22}\textbf{＊例 6.3.22}\quad 试求平面  $\alpha x+\beta y+\gamma z=0$（$\gamma\ne0$）与圆柱面  $\frac{x^2}{A^2} + \frac{y^2}{B^2} = 1$  ( $A, B > 0$ ) 相交所成椭圆的面积.
+
+\BookLead{解 I} (用极值方法.) 要计算椭圆的面积  $S = \pi ab$ , 只需算出椭圆的半轴  $a$  与  $b$ . 现在来说, 也就是要求  $\rho = \sqrt{x^2 + y^2 + z^2}$  在条件  $\alpha x + \beta y + \gamma z = 0$  及  $\frac{x^2}{A^2} + \frac{y^2}{B^2} = 1$  之下的极值. 以  $\rho^2$  替换  $\rho$ , 取
+
+\[
+L = x^2 + y^2 + z^2 + 2\lambda(\alpha x + \beta y + \gamma z) - \mu\left(\frac{x^2}{A^2} + \frac{y^2}{B^2} - 1\right).
+\]
+
+令  $L'_x = L'_y = L'_z = 0$ , 得
+
+\[
+x\left(1 - \mu \frac{1}{A^2}\right) + \lambda\alpha = 0, \BookTag{6.3.22}{1}
+\]
+
+\[
+y\left(1 - \mu \frac{1}{B^2}\right) + \lambda\beta = 0, \BookTag{6.3.22}{2}
+\]
+
+\[
+z + \lambda\gamma = 0, \BookTag{6.3.22}{3}
+\]
+
+\[
+\alpha x + \beta y + \gamma z = 0, \BookTag{6.3.22}{4}
+\]
+
+\[
+\frac{x^2}{A^2} + \frac{y^2}{B^2} = 1. \BookTag{6.3.22}{5}
+\]

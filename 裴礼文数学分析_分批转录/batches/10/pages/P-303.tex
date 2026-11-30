@@ -1,0 +1,68 @@
+\SourcePage{303}{285}
+令 $t=\sin^2\theta$，
+\[
+\begin{aligned}
+\int_0^1 t^n(1-t)^n\,\mathrm{d}t
+&=2\int_0^{\pi/2}\sin^{2n+1}\theta\cos^{2n+1}\theta\,\mathrm{d}\theta
+\quad\text{（利用 Wallis 公式）}\\
+&=2\cdot\frac{(2n)!!(2n)!!}{[2(2n+1)]!!}
+=2\frac{2^n\cdot n!\cdot2^n\cdot n!}{2^{2n+1}\cdot(2n+1)!}
+=\frac{(n!)^2}{(2n+1)!}.
+\end{aligned}
+\]
+或
+\[
+\int_0^1 t^n(1-t)^n\,\mathrm{d}t
+=B(n+1,n+1)
+=\frac{\Gamma(n+1)\Gamma(n+1)}{\Gamma(2n+2)}
+=\frac{(n!)^2}{(2n+1)!}.
+\]
+总之，
+\[
+\left|\int_a^b f(x)\,\mathrm{d}x\right|\leq\frac{(n!)^2M}{(2n)!(2n+1)!}(b-a)^{2n+1}.
+\]
+
+\BookHeading{利用缩放被积函数或积分区间进行变形}
+
+\BookExample*{4.3.5} $f(x)$ 在 $[0,1]$ 上有连续二阶导数，$f(0)=f(1)=0$，$f(x)\ne0$（当 $x\in(0,1)$ 时），试证：
+\begin{equation*}
+\int_0^1\left|\frac{f''(x)}{f(x)}\right|\,\mathrm{d}x\geq4.
+\BookTag{ex:4.3.5}{1}
+\end{equation*}
+（四川大学）
+
+\BookLead{证} 左端按非负函数的反常积分理解，允许取值 $+\infty$。因 $(0,1)$ 内 $f(x)\ne0$，故 $f(x)$ 在 $(0,1)$ 内恒正或恒负（否则由介值性，必有零点在 $(0,1)$ 内，与 $f(x)\ne0$ 矛盾）。不妨设 $f(x)>0$（$<0$ 的情况类似可证）。因 $f(x)$ 在 $[0,1]$ 上连续，且 $f(0)=f(1)=0$，故存在 $c\in(0,1)$，使得 $f(c)=\max_{0\leq x\leq1} f(x)$。于是对任意 $0<a<b<1$，有
+\begin{equation*}
+\begin{aligned}
+\int_0^1\left|\frac{f''(x)}{f(x)}\right|\,\mathrm{d}x
+&\geq\int_0^1\left|\frac{f''(x)}{f(c)}\right|\,\mathrm{d}x
+=\frac{1}{f(c)}\int_0^1|f''(x)|\,\mathrm{d}x
+\geq\frac{1}{f(c)}\int_a^b|f''(x)|\,\mathrm{d}x\\
+&\geq\frac{1}{f(c)}\left|\int_a^b f''(x)\,\mathrm{d}x\right|
+=\frac{1}{f(c)}|f'(b)-f'(a)|.
+\end{aligned}
+\BookTag{ex:4.3.5}{2}
+\end{equation*}
+（下面我们来恰当地选取 $a,b$，得到所需的估计。）注意到 $f(0)=f(1)=0$，应用 Lagrange 公式，存在 $\xi\in(0,c)$，使得
+\begin{equation*}
+f'(\xi)=\frac{f(c)-f(0)}{c-0}=\frac{f(c)}{c};
+\BookTag{ex:4.3.5}{3}
+\end{equation*}
+存在 $\eta\in(c,1)$，使得
+\begin{equation*}
+f'(\eta)=\frac{f(1)-f(c)}{1-c}=\frac{f(c)}{c-1}.
+\BookTag{ex:4.3.5}{4}
+\end{equation*}
+在\BookLink{eq:ex:4.3.5:2}{式（2）} 中令 $a=\xi,b=\eta$，将\BookLink{eq:ex:4.3.5:3}{（3）} 和\BookLink{eq:ex:4.3.5:4}{（4）} 代入，注意到
+\[
+\sqrt{c(1-c)}\leq\frac{c+(1-c)}{2}=\frac12,
+\]
+得
+\[
+\int_0^1\left|\frac{f''(x)}{f(x)}\right|\,\mathrm{d}x
+\geq\frac1{f(c)}|f'(\eta)-f'(\xi)|=\frac1{c(1-c)}\geq4.
+\]
+\BookLink{eq:ex:4.3.5:1}{式（1）} 获证。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:scale:1}\textsuperscript{new}\,\textbf{练习 1}\quad
+设函数 $f(x)$ 在 $[2,4]$ 上有连续的一阶导数，且 $f(2)=f(4)=0$。试证：$\max_{2\leq x\leq4}|f'(x)|\geq{}$

@@ -1,0 +1,64 @@
+\SourcePage{619}{601}
+令  $\varphi'_x = 5 - 2x - 3x^2 = (5 + 3x)(1 - x) = 0$ ,  
+ 根据  $\varphi'_x$  的符号, 可知在  $[-1, 1]$  上,  $\varphi(x)$  在  $x = -1$  处达最小值,  $x = 1$  处达到最大值.  
+ 从而  $\max f = f(1, 0) = 4$ ,  $\min f = f(-1, 0) = -4$ .
+
+\BookHeading{d. 用极值证明不等式}
+
+\BookHeading{i) 用自由极值证明不等式}
+
+\BookLead{要点} 若求得  $f$  在区域  $D$  上的最大、最小值分别等于  $B$  和  $A$ , 那么我们实际上获得了不等式  $A \leq f(P) \leq B$  ( $P \in D$ ).
+
+反之, 要证明关于函数  $f, g$  的不等式  $f(P) \leq g(P)$  ( $P \in D$ ), 只需证明函数  $\psi(P) \equiv f(P) - g(P)$  在  $D$  上的最大值(或上确界)  $B \leq 0$ , 或  $\varphi(P) \equiv g(P) - f(P)$  的最小值(或下确界)  $A \geq 0$ .
+
+\BookExample{6.3.14} 证明:  $t \geq 1, s \geq 0$  时, 下面的不等式成立:  $ts \leq t \ln t - t + e^s$ . (武汉大学赛题)
+
+\BookLead{证} 如\BookLink{fig:6.3.3}{图 6.3.3}，我们只要证明函数
+
+\[
+\varphi(s, t) = t \ln t - t + e^s - ts
+\]
+
+在  $D = \{(s, t) \mid s \geq 0, t \geq 1\}$  上有最小值 0. 固定  $t \geq 1$ , 令  $\varphi'_s(s, t) = -t + e^s = 0$ , 得  $s = \ln t$  (即  $t = e^s$ ), 且
+
+\[
+\varphi'_s(s, t) < 0 \quad (\text{当 } 0 \leq s < \ln t \text{ 时}),
+\]
+
+\[
+\varphi'_s(s, t) > 0 \quad (\text{当 } \ln t < s \text{ 时}).
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:6.3.3}
+\includegraphics[width=.25\textwidth]{figures/redrawn/fig-6.3.3.pdf}\\
+图 6.3.3
+\end{minipage}
+\end{center}
+
+可见  $\varphi(s, t)$  的最小值只能在曲线  $t = e^s$  上达到. 但  $\varphi(s,e^s)=se^s-e^s + e^s - e^s s = 0$ , 故在  $D$  上  $\varphi(s, t) \geq 0$ , 证毕.
+
+\BookExample{6.3.15} 求证：$f(x,y)=yx^y(1-x)<e^{-1}$，$0<x<1$，$0<y<+\infty$。（吉林大学）
+
+\BookLead{方法} 固定 $x$，对 $y$ 求最大值，再对所得上界估计。
+
+\BookLead{证} 有
+\[
+f_y'(x,y)=x^y(1-x)+yx^y(1-x)\ln x=x^y(1-x)(1+y\ln x).
+\]
+固定 $0<x<1$，令 $f_y'=0$，得 $y_*=-1/\ln x$，即
+\[
+x^{y_*}=e^{-1}.\BookTag{6.3.15}{1}
+\]
+由 $f_y'$ 在 $y_*$ 两侧先正后负，$y_*$ 给出固定 $x$ 时的最大值。由式\BookLink{eq:6.3.15:1}{(1)}，
+\[
+f(x,y)\leq f(x,y_*)=e^{-1}\frac{1-x}{-\ln x}<e^{-1},
+\]
+最后一步用到 $-\ln x=\int_x^1 dt/t>1-x$。当 $x\to1^-$ 且 $y=y_*$ 时，$f(x,y_*)\to e^{-1}$，故 $e^{-1}$ 是上确界。证毕。
+
+\BookHeading{ii) 利用条件极值证明不等式}
+
+\BookLead{要点} 若求得  $u = f(P)$  在条件  $\varphi(P) = a$  之下的最大值为  $B(a)$ , 那么我们就获得了不等式  $f(P) \leq B(\varphi(P))$ .
+
+\BookExample*{6.3.16} 求  $x > 0, y > 0, z > 0$  时函数  $f(x, y, z) = \ln x + 2 \ln y + 3 \ln z$  在球面

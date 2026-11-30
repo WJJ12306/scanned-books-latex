@@ -1,0 +1,65 @@
+\SourcePage{449}{431}
+\BookExercise{5.1.27} 求 
+\[
+\lim_{t \rightarrow +\infty} \left( \frac{1}{t} + \frac{2t}{t^2 + 1^2} + \frac{2t}{t^2 + 2^2} + \cdots + \frac{2t}{t^2 + n^2} + \cdots \right)
+\]
+\noindent\hfill $\langle\pi\rangle$
+
+\BookLead{提示} 可参看\BookLink{ex:5.1.55}{例 5.1.55} 和\BookLink{ex:5.1.56}{例 5.1.56}.
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{5.1.28} 设  $k > 0, a > 0$ , 证明：
+
+1) 
+\[
+\int_a^{+\infty} \frac{\sin 2n\pi x dx}{x^k}
+\]
+ 收敛; 2)  $\sum_{n=1}^{\infty} \frac{1}{n} \int_a^{+\infty} \frac{\sin 2n\pi x dx}{x^k}$  收敛. (上海交通大学)
+
+\BookLead{提示} 1) 可用反常积分的 Dirichlet 判别法. 2) 可先用第二中值定理.
+
+\BookLead{再提示} 1) 当  $x \nearrow +\infty$  时  $\frac{1}{x^k} \searrow 0$ , 而  $\left| \int_a^A \sin 2n\pi x dx \right| \leq \frac{1}{n\pi}$  (  $\forall A > a$  ), 故原积分收敛.
+
+2) 
+\[
+\left| \int_a^A \frac{\sin 2n\pi x}{x^k} dx \right| = \left| \frac{1}{a^k} \int_a^\ell \sin 2n\pi x dx + \frac{1}{A^k} \int_\ell^A \sin 2n\pi x dx \right| \leq \frac{1}{n\pi a^k} + \frac{1}{n\pi A^k}\quad(a\leq\ell\leq A).
+\]
+
+不等式两边同时取极限 （$A\to+\infty$）, 知  $\sum_{n=1}^{\infty} \frac{1}{n} \left| \int_a^{+\infty} \frac{\sin 2n\pi x}{x^k} dx \right| \leq \frac{1}{\pi a^k} \sum_{n=1}^{\infty} \frac{1}{n^2} < +\infty$ .
+
+\BookExercise[\normalfont*\,]{5.1.29} 证明:  $\lim_{n \rightarrow \infty} \left\{ \sum_{k=2}^n \frac{1}{k \ln k} - \ln \ln n \right\}$  存在(有限). (北京师范大学)
+
+\BookLead{提示} 可参看\BookLink{ex:5.1.54}{例 5.1.54}。
+
+\BookExercise[\textsuperscript{new}\,\normalfont\BookCircled{☆}\,]{5.1.30} 已知  $a_n > 0$ , 级数  $\sum_{n=1}^{\infty} \frac{1}{a_n}$  发散, 试证: 级数  $\sum_{n=1}^{\infty} \frac{1}{a_n + 1}$  亦发散. (中国科学院)
+
+\BookLead{提示} (反证法) 若  $\sum_{n=1}^{\infty} \frac{1}{a_n + 1}$  收敛, 则  $n \rightarrow \infty$  时,  $\frac{1}{a_n + 1} \rightarrow 0$ , 即  $a_n + 1 \rightarrow +\infty$ , 得  $a_n \rightarrow +\infty$ . 故
+
+\[
+\frac{\frac{1}{a_n}}{\frac{1}{a_n + 1}} = \frac{a_n + 1}{a_n} = 1 + \frac{1}{a_n} \rightarrow 1.
+\]
+
+因此,  $\forall \varepsilon > 0, \exists N > 0$ , 当  $n > N$  时:  $0 < \frac{1}{a_n} < (1 + \varepsilon) \frac{1}{a_n + 1}$ . 于是  $\sum_{n=1}^{\infty} \frac{1}{a_n}$  也收敛. 与题设矛盾.
+
+\BookExercise[\textsuperscript{new}\,\normalfont*\,]{5.1.31} 设  $u(x)$  在  $[0, +\infty)$  上有连续导数, 且
+
+\[
+\int_0^{+\infty} (|u(x)|^2 + |u'(x)|^2) dx = M < +\infty.
+\]
+
+试证: 1)  $\exists \{x_n\}_{n=1}^\infty \subset [0, +\infty)$  使得  $\{x_n\}_{n=1}^\infty \rightarrow +\infty$ ,  $\lim_{n \rightarrow \infty} u(x_n) = 0$ ;
+
+2) $\exists C>0$，使得  $\sup_{x\in[0,+\infty)}|u(x)| \leq C \left[ \int_0^{+\infty} (|u(x)|^2 + |u'(x)|^2) dx \right]^{\frac{1}{2}}$ . (华中师范大学)
+
+\BookLead{提示} 1)  $\forall k, \exists x_k \in [k, k+1]$ , 使得  $\int_k^{k+1} u^2(x) dx = \overset{\text{积分中值定理}}{=}u^2(x_k)$ , 故
+
+\[
+\sum_{k=0}^n |u(x_k)|^2 = \sum_{k=0}^n \int_k^{k+1} |u(x)|^2 dx \leq \int_0^{+\infty} |u(x)|^2 dx \leq M.
+\]
+
+因此  $\sum_{k=0}^{\infty} |u(x_k)|^2$  收敛,  $\lim_{k \rightarrow +\infty} |u(x_k)| = 0$ .
+
+2) (利用均值不等式) 
+\begin{equation}
+|u(x)u'(x)| \leq \frac{|u(x)|^2 + |u'(x)|^2}{2}.
+\BookTag{exercise:5.1.31}{1}
+\end{equation}

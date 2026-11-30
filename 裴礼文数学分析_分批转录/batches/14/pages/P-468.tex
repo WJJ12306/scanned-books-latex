@@ -1,0 +1,19 @@
+\SourceBoundary{468}{450}
+范大学，南京大学）
+
+\BookLead{证 I} （从正面证明。）（已知 $u_n(x)\geq0$（$n=1,2,\dots$），$\displaystyle\sum_{n=1}^{\infty}u_n(x)=f(x)$，因此 $\forall\,x\in[a,b]$，$S_n(x)=\displaystyle\sum_{k=1}^n u_k(x)\nearrow f(x)$（$n\to\infty$）。$r_n(x)\equiv f(x)-S_n(x)\searrow0$。我们要证明 $S_n(x)\rightrightarrows f(x)$（$n\to\infty$）在 $[a,b]$ 上，只需证明 $r_n(x)\rightrightarrows0$（$n\to\infty$）于 $[a,b]$。因此问题在于对任意 $\varepsilon>0$，找到 $N>0$，使得当 $n>N$ 时，$|r_n(x)|<\varepsilon$（$\forall\,x\in[a,b]$）。我们的做法是先在局部里找到 $N$，然后在整体上找出 $N$。）
+
+已知 $r_n(x)\searrow0$，所以 $\forall\,n\in\mathbb N$，$\forall\,x\in[a,b]$，有 $r_n(x)\geq0$，且 $\forall\,x_0\in[a,b]$，$\forall\,\varepsilon>0$，存在正整数 $N(x_0,\varepsilon)$，当 $n\geq N(x_0,\varepsilon)$ 时，有 $0\leq r_n(x_0)<\varepsilon$。将 $n$ 固定，令 $n=N_0=N(x_0,\varepsilon)$，因为 $r_{N_0}(x)\equiv f(x)-S_{N_0}(x)$ 在 $[a,b]$ 上连续，既然 $r_{N_0}(x_0)<\varepsilon$，所以 $\exists\,\delta_0>0$，当 $x\in(x_0-\delta_0,x_0+\delta_0)\cap[a,b]$ 时，$r_{N_0}(x)<\varepsilon$，从而当 $n>N_0$ 时，由单调性有 $r_n(x)\leq r_{N_0}(x)<\varepsilon$，即 $|r_n(x)|<\varepsilon$。
+
+（至此，我们虽然在整个 $[a,b]$ 上未能找到公共的 $N>0$，使得 $n>N$ 时，$|r_n(x)|<\varepsilon$ 在 $[a,b]$ 上同时成立，但我们已能在任一点 $x_0\in[a,b]$ 的某个相对邻域里找到一个相应的 $N_0$，使得 $n>N_0$ 时，在此邻域里恒有 $|r_n(x)|<\varepsilon$。剩下的问题是从局部转化为整体。这就要用到有限覆盖定理。）
+
+如上所述，对每个点 $x_\lambda\in[a,b]$，可找到相应的邻域 $(x_\lambda-\delta_\lambda,x_\lambda+\delta_\lambda)$ 及对应的 $N_\lambda$，使得 $n>N_\lambda$ 时，对 $x\in(x_\lambda-\delta_\lambda,x_\lambda+\delta_\lambda)\cap[a,b]$ 恒有 $|r_n(x)|<\varepsilon$。如此，$\{(x_\lambda-\delta_\lambda,x_\lambda+\delta_\lambda):x_\lambda\in[a,b]\}$ 构成了 $[a,b]$ 的一个开覆盖，从而必存在有限子覆盖。不妨记它们为 $\{(x_1-\delta_1,x_1+\delta_1),\dots,(x_r-\delta_r,x_r+\delta_r)\}$，于是 $\forall\,x\in[a,b]$，总 $\exists\,i\in\{1,2,\dots,r\}$ 使得 $x\in(x_i-\delta_i,x_i+\delta_i)$，取 $N=\max\{N_1,N_2,\dots,N_r\}$，那么当 $n>N$ 时，恒有 $|r_n(x)|<\varepsilon$。证毕。
+
+\BookLead{证 II}\phantomsection\label{proof:5.2.27:II} （反证法）若在 $[a,b]$ 上非一致收敛，则 $\exists\,\varepsilon_0>0$，使得 $\forall\,N>0$，$\exists\,n>N$，$\exists\,x\in[a,b]$ 使得 $|r_n(x)|\geq\varepsilon_0$。取 $N=1$，知 $\exists\,n_1>1$，$\exists\,x_1\in[a,b]$，使得 $|r_{n_1}(x_1)|\geq\varepsilon_0$；令 $N=n_1$，知 $\exists\,n_2>n_1$，$\exists\,x_2\in[a,b]$，使得 $|r_{n_2}(x_2)|\geq\varepsilon_0$；如此下去，我们得到 $\{n\}$ 的子列 $n_1<n_2<\dots<n_k<\dots$，使得
+\begin{equation}
+|r_{n_k}(x_k)|\geq\varepsilon_0\quad(k=1,2,\dots).
+\BookTag{5.2.27}{1}
+\end{equation}
+利用致密性原理（即 Bolzano-Weierstrass 定理），在有界数列 $\{x_k\}$ 里，存在收敛子列 $\{x_{k_j}\}\to x_0\in[a,b]$（当 $j\to\infty$ 时）。因 $|r_n(x)|$ 单调递减（关于 $n$），所以 $\forall\,m\in\mathbb N$，当 $n_{k_j}>m$ 时，有 $|r_m(x_{k_j})|\geq|r_{n_{k_j}}(x_{k_j})|\overset{\text{\BookLink{eq:5.2.27:1}{式（1）}}}{\geq}\varepsilon_0$。由于 $r_m(x)\equiv f(x)-S_m(x)$ 连续，所以当 $j\to\infty$ 时，在 $|r_m(x_{k_j})|\geq\varepsilon_0$ 里取极限，知 $|r_m(x_0)|\geq\varepsilon_0$（$\forall\,m\in\mathbb N$），与 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上收敛矛盾。证毕。
+
+\BookLead{注} Dini 定理条件 $u_n(x)\geq0$（$n=1,2,\dots$）改变为：“固定 $x$ 时，各 $u_n(x)$ 保持同%

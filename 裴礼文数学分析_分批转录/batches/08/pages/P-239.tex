@@ -1,0 +1,44 @@
+\SourceBoundary{239}{221}%
+句话说,曲线在弦  $AB$  以下. 对曲线上任意两点  $A, B$  都是如此. 因此, 凸函数意味着函数图形向下凸.
+
+现代数学多数采用这种定义. 本书也一律采用此定义. 除此定义之外,还有其他形式的定义.
+
+\phantomsection\label{def:3.4:convex:2}\BookLead{定义 2} 设  $f(x)$  在区间  $I$  上有定义,  $f(x)$  称为  $I$  上的凸函数, 当且仅当  $\forall x_1, x_2 \in I$ , 有
+
+\begin{equation*}
+f\left(\frac{x_1 + x_2}{2}\right) \leq \frac{f(x_1) + f(x_2)}{2}.
+\BookTag{sec:3.4:convex}{B}
+\end{equation*}
+
+在 $x_1\ne x_2$ 时，\BookLink{eq:sec:3.4:convex:B}{式（B）}中的“ $\leq$ ”改为“ $<$ ”便是严格凸的定义.
+
+\phantomsection\label{def:3.4:convex:3}\BookLead{定义 3} 设  $f(x)$  在区间  $I$  上有定义,  $f(x)$  称为凸函数, 当且仅当  $\forall x_1, x_2, \dots, x_n \in I$ , 有
+
+\begin{equation*}
+f\left(\frac{x_1 + x_2 + \dots + x_n}{n}\right) \leq \frac{f(x_1) + f(x_2) + \dots + f(x_n)}{n}.
+\BookTag{sec:3.4:convex}{C}
+\end{equation*}
+
+在 $x_1,\ldots,x_n$ 不全相等时，\BookLink{eq:sec:3.4:convex:C}{式（C）}中的“ $\leq$ ”改为“ $<$ ”便是严格凸的定义.
+
+\phantomsection\label{def:3.4:convex:4}\BookLead{定义 4} 设 $f(x)$ 在区间 $I$ 上有定义且在内部可导，当且仅当在每个内点处曲线  $y = f(x)$  的切线恒保持在曲线以下, 称  $f(x)$  为凸函数. 若除切点之外, 切线严格保持在曲线的下方, 则称  $f(x)$  为严格凸的.
+
+下面我们将要证明\BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3} 是等价的. 当  $f(x)$  连续时\BookLink{def:3.4:convex:1}{定义 1}、\BookLink{def:3.4:convex:2}{2}、\BookLink{def:3.4:convex:3}{3} 等价, 当  $f(x)$  处处可导时, \BookLink{def:3.4:convex:1}{定义 1}、\BookLink{def:3.4:convex:2}{2}、\BookLink{def:3.4:convex:3}{3}、\BookLink{def:3.4:convex:4}{4} 都等价(见\BookLink{cor:3.4:convex:4:1}{定理 4 的推论 1}).
+
+\phantomsection\label{thm:3.4:convex:1}\BookLead{定理 1} \BookLink{def:3.4:convex:2}{定义 2} 与\BookLink{def:3.4:convex:3}{定义 3} 等价.
+
+\BookLead{注} \BookLink{def:3.4:convex:3}{定义 3}  $\Rightarrow$  \BookLink{def:3.4:convex:2}{定义 2} 明显. 只要证明: \BookLink{def:3.4:convex:2}{定义 2}  $\Rightarrow$  \BookLink{def:3.4:convex:3}{定义 3}. 应用通常的数学归纳法, 有一定的困难. 这里采用反向归纳法, 其要点是:(1) 证明命题对于自然数的某个子列成立(本定理证明\BookLink{eq:sec:3.4:convex:C}{式（C）}对于  $n = 2^k$  ( $k = 1, 2, \dots$ ) 皆成立);(2) 证明命题当  $n = k + 1$  成立时, 必然对  $n = k$  成立.
+
+\BookLead{证} 1° 由\BookLink{eq:sec:3.4:convex:B}{式（B）}知\BookLink{eq:sec:3.4:convex:C}{式（C）}当  $n = 2$  时成立. 现证  $n = 4$  时\BookLink{eq:sec:3.4:convex:C}{式（C）}成立. 事实上,  $\forall x_1, x_2, x_3, x_4 \in I$ , 由\BookLink{eq:sec:3.4:convex:B}{式（B）}, 有
+
+\[
+\begin{aligned} f\left(\frac{x_1 + x_2 + x_3 + x_4}{4}\right) &= f\left(\frac{\frac{x_1 + x_2}{2} + \frac{x_3 + x_4}{2}}{2}\right) \\ &\leq \frac{f\left(\frac{x_1 + x_2}{2}\right) + f\left(\frac{x_3 + x_4}{2}\right)}{2} \\ &\leq \frac{f(x_1) + f(x_2) + f(x_3) + f(x_4)}{4}. \end{aligned}
+\]
+
+此即\BookLink{eq:sec:3.4:convex:C}{式（C）}对  $n = 4$  成立. 一般来说, 对任一自然数  $k$ , 重复上面的方法, 分 $k$ 层应用\BookLink{eq:sec:3.4:convex:B}{式（B）}, 可知
+
+\[
+f\left(\frac{x_1 + x_2 + \dots + x_{2^k}}{2^k}\right) \leq \frac{f(x_1) + f(x_2) + \dots + f(x_{2^k})}{2^k}.
+\]
+
+这说明\BookLink{eq:sec:3.4:convex:C}{式（C）}对一切  $n = 2^k$  皆成立.

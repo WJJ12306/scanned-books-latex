@@ -1,0 +1,30 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-15mm,-7mm)},y={(17mm,-5mm)},z={(0mm,19mm)}]
+% Square pyramid: visible facets are ABC, ACD and AEB for this view.
+\coordinate (A) at (0,0,2);\coordinate (B) at (1,0,0);
+\coordinate (C) at (0,1,0);\coordinate (D) at (-1,0,0);
+\coordinate (E) at (0,-1,0);
+\draw[axis] (B)--(1.52,0,0) node[left] {$x$};
+\draw[axis] (C)--(0,1.48,0) node[right] {$y$};
+\draw[axis] (A)--(0,0,2.5) node[above] {$z$};
+\draw[edge line] (D)--(-1.25,0,0) (E)--(0,-1.23,0);
+\draw[guide] (B)--(D) (C)--(E) (0,0,0)--(A) (D)--(E);
+\draw[curve] (E)--(B)--(C)--(D)--(A)--cycle (B)--(A)--(C);
+\node[below,yshift=-2bp] at (B) {$B$};\node[below,yshift=-2bp] at (C) {$C$};
+\node[above] at (D) {$D$};\node[above] at (E) {$E$};
+\node[above right] at (A) {$A$};\node[above left] at (A) {$2$};
+\node[below] at (0,0,0) {$O$};
+\node[left] at (.79,0,0) {$1$};\node[right] at (0,.84,0) {$1$};
+\node[right] at (-1.17,0,0) {$-1$};\node[left] at (0,-1.1,0) {$-1$};
+\end{tikzpicture}
+\end{document}

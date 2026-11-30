@@ -1,0 +1,63 @@
+\SourcePage{798}{780}
+\[
+x = \frac{at^n}{1 + t^{2n+1}} > 0, \quad y = tx = \frac{at^{n+1}}{1 + t^{2n+1}} > 0. \BookTag{ex:7.3.8}{3}
+\]
+
+当  $t$  从 0 变到  $+\infty$  时, 直线  $y = tx$  按逆时针方向扫过第一象限, 它与  $L$  的交点从原点出发逆时针方向绕行  $L$  一周回到原点. 这说明  $L^+$  对应  $t$  从 0 到  $+\infty$ . 又因
+
+\[
+xdy - ydx = xd(tx) - (tx)dx = x^2 dt = \left( \frac{at^n}{1 + t^{2n+1}} \right)^2 dt,
+\]
+
+\[
+\text{故}\quad I = \int_{L^+} xdy - ydx = \int_0^{+\infty} x^2 dt = \int_0^{+\infty} \frac{a^2 t^{2n}}{(1 + t^{2n+1})^2} dt = \frac{a^2}{2n+1}.
+\]
+
+\BookLead{注} \BookLink{eq:ex:7.3.8:3}{式(3)}也可用极坐标得到. 将  $x = r\cos \theta, y = r\sin \theta$  代入\BookLink{eq:ex:7.3.8:2}{(2)}, 可得
+
+\[
+r = \frac{a \cos^n \theta \sin^n \theta}{\cos^{2n+1} \theta + \sin^{2n+1} \theta},
+\]
+
+由此 
+\[
+x = r \cos \theta = \frac{a \cos^{n+1} \theta \sin^n \theta}{\cos^{2n+1} \theta + \sin^{2n+1} \theta} = \frac{a \tan^n \theta}{1 + \tan^{2n+1} \theta}.
+\]
+
+令  $t = \tan \theta$ , 则 
+\[
+x = \frac{at^n}{1 + t^{2n+1}}.
+\]
+
+类似地, 有 
+\[
+y = \frac{at^{n+1}}{1 + t^{2n+1}}.
+\]
+
+\BookHeading{c. 曲线积分的性质}
+
+\BookLead{要点} 第一型曲线积分跟重积分(包括定积分)有完全类似的性质(包括用等式表示的性质, 用不等式表示的性质以及中值定理等). 但第二型曲线积分中，相应的不等式性质一般不成立. 由此推出的积分中值定理也不再成立.
+
+\BookExample*{7.3.9} 设  $P, Q, R$  在  $L$  上连续,  $L$  为光滑弧段, 弧长为  $l$ , 试证:
+
+\[
+\left| \int_L Pdx + Qdy + Rdz \right| \leq Ml,
+\]
+
+其中 
+\[
+M = \max_{(x,y,z)\in L} \{ \sqrt{P^2 + Q^2 + R^2} \}.
+\]
+
+\BookLead{证}
+\[
+\begin{aligned} & \left| \int_L Pdx + Qdy + Rdz \right| \\ &= \left| \int_L (P \cos \alpha + Q \cos \beta + R \cos \gamma) ds \right| \\ &\leq \int_L |P \cos \alpha + Q \cos \beta + R \cos \gamma| ds. \end{aligned} \BookTag{ex:7.3.9}{1}
+\]
+
+应用 Cauchy 不等式,
+
+\[
+\begin{aligned} & |P \cos \alpha + Q \cos \beta + R \cos \gamma| \\ &\leq (P^2 + Q^2 + R^2)^{\frac{1}{2}} (\cos^2 \alpha + \cos^2 \beta + \cos^2 \gamma)^{\frac{1}{2}} \\ &\leq \sqrt{P^2 + Q^2 + R^2} \leq \max_{(x,y,z)\in L} \{ \sqrt{P^2 + Q^2 + R^2} \} \equiv M. \end{aligned}
+\]
+
+故\BookLink{eq:ex:7.3.9:1}{式(1)}右端 $\leq M\int_L ds=Ml$。

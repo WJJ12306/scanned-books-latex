@@ -1,0 +1,68 @@
+\SourcePage{101}{83}
+\BookLead{证} 以 1）中第一个不等式为例，进行详细证明。
+
+任意固定 $n$，则 $\forall k\geq n$，有
+\[
+\inf_{j\geq n}x_j\leq x_k,\quad \inf_{j\geq n}y_j\leq y_k.
+\]
+因 $x_n\geq0,\,y_n\geq0$（$n=1,2,\dots$），故 $\inf_{j\geq n}x_j\geq0,\,\inf_{j\geq n}y_j\geq0$。于是由上式可知
+\[
+\bigl(\inf_{j\geq n}x_j\bigr)\cdot\bigl(\inf_{j\geq n}y_j\bigr)\leq x_ky_k.
+\]
+此式左端为常数，右端 $k\geq n$ 是任意的，因此有
+\[
+\bigl(\inf_{j\geq n}x_j\bigr)\cdot\bigl(\inf_{j\geq n}y_j\bigr)\leq\inf_{k\geq n}x_ky_k.
+\]
+由于该式对一切 $n$ 成立，令 $n\to\infty$，取极限得
+\[
+\lim_{n\to\infty}\inf_{k\geq n}x_k\cdot
+\lim_{n\to\infty}\inf_{k\geq n}y_k
+\leq\lim_{n\to\infty}\inf_{k\geq n}x_ky_k,
+\]
+此即
+\[
+\varliminf_{n\to\infty}x_n\cdot\varliminf_{n\to\infty}y_n
+\leq\varliminf_{n\to\infty}x_ny_n.
+\]
+类似地，若 $\varlimsup_{n\to\infty}y_n$ 有限，利用
+$\inf_{j\geq n}x_jy_j\leq x_ky_k\leq x_k\sup_{j\geq n}y_j$（$\forall k\geq n$），对充分大的 $n$ 得
+\[
+\inf_{k\geq n}x_ky_k\leq\bigl(\inf_{k\geq n}x_k\bigr)\bigl(\sup_{k\geq n}y_k\bigr),
+\]
+即得后一不等式。若 $\varlimsup_{n\to\infty}y_n=+\infty$，右端为 $+\infty$，不等式自明。
+
+\BookHeading{四、利用上、下极限研究序列的极限}
+
+\BookLead{要点} 任一序列 $\{x_n\}$ 收敛的充要条件是
+\[
+\varlimsup_{n\to\infty}x_n=\varliminf_{n\to\infty}x_n\in\mathbb R,
+\]
+且此时
+\[
+\lim_{n\to\infty}x_n=\varlimsup_{n\to\infty}x_n=\varliminf_{n\to\infty}x_n.
+\]
+因此我们可利用序列的上、下极限来研究序列的收敛性，并求极限的值。
+
+\BookExample{1.6.6} 设 $x_n>0$（$n=1,2,\dots$），试证：若 $\lim_{n\to\infty}\dfrac{x_{n+1}}{x_n}=l$（有限数），则 $\lim_{n\to\infty}\sqrt[n]{x_n}=l$。
+
+\BookLead{证} 若 $l=0$，由\BookLink{ex:1.6.2}{例 1.6.2}，$\varlimsup_{n\to\infty}\sqrt[n]{x_n}\leq0$，又 $\sqrt[n]{x_n}>0$，故结论成立。以下设 $l>0$。$\forall\varepsilon>0$（取 $\varepsilon<l$），由 $\lim_{n\to\infty}\dfrac{x_{n+1}}{x_n}=l$，$\exists N>0$，当 $k\geq N$ 时有
+\[
+l-\varepsilon<\frac{x_{k+1}}{x_k}<l+\varepsilon\quad(k=N,N+1,\dots).
+\]
+设 $n>N$。将 $k=N,N+1,\dots,n-1$ 各式相乘，并开 $n$ 次方，得
+\[
+\sqrt[n]{x_N}(l-\varepsilon)^{\frac{n-N}{n}}
+<\sqrt[n]{x_n}<\sqrt[n]{x_N}(l+\varepsilon)^{\frac{n-N}{n}}.
+\]
+在此式中令 $n\to\infty$，取上、下极限，注意 $\sqrt[n]{x_N}\to1$，得
+\[
+l-\varepsilon\leq\varliminf_{n\to\infty}\sqrt[n]{x_n}
+\leq\varlimsup_{n\to\infty}\sqrt[n]{x_n}\leq l+\varepsilon.
+\]
+因 $\varepsilon>0$ 的任意性，可知 $\varliminf_{n\to\infty}\sqrt[n]{x_n}=\varlimsup_{n\to\infty}\sqrt[n]{x_n}=l$，故 $\{\sqrt[n]{x_n}\}$ 收敛，且 $\lim_{n\to\infty}\sqrt[n]{x_n}=l$。
+
+\BookExample{1.6.7} 证明：若 $\{x_n\}$ 为非负有界序列，且对任意使右端有定义的 $\{y_n\}$ 有
+\begin{equation*}
+\varlimsup_{n\to\infty}(x_ny_n)=\varlimsup_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n,
+\BookTag{1.6.7}{1}
+\end{equation*}

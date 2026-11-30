@@ -1,0 +1,39 @@
+\SourcePage{300}{282}
+\section{有关积分的几类典型问题}\label{sec:4.3}
+
+\BookHeading{一、积分值估计}
+
+有些函数虽然可积，但原函数不能用初等函数的有限形式表达。或说这种函数的积分“积不出”，无法应用 Newton-Leibniz 公式计算，只能用其他方法对积分值进行估计或近似计算。另一种情况是，被积函数没有明确给出，只知道它的结构或某些性质，希望对积分值给出某种估计。
+
+\BookHeading{* a. 利用 Darboux 和估计积分值}
+
+\BookLead{要点} 若 $\underline{S}=\sum_{i=1}^n m_i\Delta x_i$，$\bar{S}=\sum_{i=1}^n M_i\Delta x_i$ 分别表示积分 $I=\int_a^b f(x)\,\mathrm{d}x$ 的下、上 Darboux 和，那么积分存在时，有估计 $\underline{S}\leq\int_a^b f(x)\,\mathrm{d}x\leq\bar{S}$。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.1}*\,\textbf{例 4.3.1}\quad 求 $A,B$，使得 $A\leq\int_0^1\sqrt{1+x^4}\,\mathrm{d}x\leq B$，要求 $B-A\leq0.1$。（首都师范大学）
+
+\BookLead{注} Чебышев 定理告诉我们，当 $\alpha,\beta,\gamma$ 均为有理数且 $\beta\ne0$ 时，二项微分式的不定积分 $\int x^\alpha(1+x^\beta)^\gamma\,\mathrm{d}x$ 除以下三种情况可以用初等函数表示之外，其余情况积不出：
+
+（i）$\gamma$ 为整数；（ii）$\gamma$ 不是整数，但 $\frac{\alpha+1}{\beta}$ 为整数；（iii）$\gamma$ 与 $\frac{\alpha+1}{\beta}$ 均不是整数，但 $\frac{\alpha+1}{\beta}+\gamma$ 为整数。现在 $\alpha=0,\beta=4,\gamma=\frac12$，不属于这三种情况，因此该积分积不出。但 $\sqrt{1+x^4}$ 连续，积分有意义。下面我们用 Darboux 和对积分进行估计。
+
+\BookLead{解} 将区间 $[0,1]$ 作 $n$ 等分，利用 $\sqrt{1+x^4}$ 的单调性，每个小区间的右、左端点分别达到上、下确界，因此
+\[
+\begin{aligned}
+\underline{S}_n &= \frac1n\sum_{i=1}^n\sqrt{1+\left(\frac{i-1}{n}\right)^4}
+\leq \int_0^1\sqrt{1+x^4}\,\mathrm{d}x\\
+&\leq \frac1n\sum_{i=1}^n\sqrt{1+\left(\frac{i}{n}\right)^4}=\bar{S}_n,
+\end{aligned}
+\]
+这时 $\bar{S}_n-\underline{S}_n=\frac1n(\sqrt2-1)$。要使 $\bar{S}_n-\underline{S}_n<0.1$，只要取 $n=5$，于是
+\[
+\begin{aligned}
+A&=\frac15\sum_{i=1}^5\sqrt{1+\left(\frac{i-1}{5}\right)^4}\approx1.052722,\\
+B&=\frac15\sum_{i=1}^5\sqrt{1+\left(\frac{i}{5}\right)^4}\approx1.135565.
+\end{aligned}
+\]
+若用三位小数作为上下界，可取 $A=1.052$、$B=1.136$。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.2}*\,\textbf{例 4.3.2}\quad 若 $f(x)$ 在 $[a,b]$（$a<b$）上可积，$f(x)>0$，试证：$\int_a^b f(x)\,\mathrm{d}x>0$。
+
+（该结论很重要，经常用到。）
+
+\BookLead{证 I} $f(x)>0$，$\sum_{i=1}^n f(\xi_i)\Delta x_i>0$，因而由可积性知

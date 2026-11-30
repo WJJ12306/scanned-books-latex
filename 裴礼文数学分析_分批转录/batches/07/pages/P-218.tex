@@ -1,0 +1,57 @@
+\SourcePage{218}{200}
+试证 $f''(x) \geq 0$ . (北京师范大学)
+
+\BookLead{证}
+\[
+f(x \pm h) = f(x) \pm f'(x)h + \frac{1}{2}f''(x)h^2 + o(h^2)
+.
+\]
+
+两式相加,并除以 $h^2$ , 注意\BookLink{eq:ex:3.3.4:1}{（1）}, 有 $f''(x) + o(1) \geq 0$ . 令 $h \rightarrow 0$ , 取极限得 $f''(x) \geq 0$ .
+
+\BookHeading{三、用 Taylor 公式作导数的中值估计}
+
+\BookExample{3.3.5} 设 $f(x)$ 二次可微, 且 $f(0) = f(1) = 0$ , $\max_{0 \leq x \leq 1} f(x) = 2$ , 试证 $\inf_{0 \leq x \leq 1} f''(x) \leq -16$ .
+
+\BookLead{证} 因 $f(x)$ 在 $[0, 1]$ 上连续, 有最大、最小值. 又因 $\max_{0 \leq x \leq 1} f(x) = 2$ , $f(0) = f(1) = 0$ , 故最大值在 $(0, 1)$ 内部达到. 所以, $\exists x_0 \in (0, 1)$ 使得 $f(x_0) = \max_{0 \leq x \leq 1} f(x)$ , 于是 $f(x_0)$ 为极大值. 由 Fermat 定理, 有 $f'(x_0) = 0$ .
+
+在 $x = x_0$ 处按 Taylor 公式展开, $\exists \xi, \eta \in (0, 1)$ 使得
+
+\[
+0 = f(0) = f(x_0) + \frac{1}{2}f''(\xi)(0 - x_0)^2 = 2 + \frac{1}{2}f''(\xi)x_0^2,
+\]
+
+\[
+0 = f(1) = f(x_0) + \frac{1}{2}f''(\eta)(1 - x_0)^2 = 2 + \frac{1}{2}f''(\eta)(1 - x_0)^2.
+\]
+
+因此, $\inf_{0 \leq x \leq 1} f''(x) \leq \min \{f''(\xi), f''(\eta)\} = \min \left\{ -\frac{4}{x_0^2}, -\frac{4}{(1 - x_0)^2} \right\}$ . 而
+
+\[
+x_0 \in \left[\frac12,1\right) \text{ 时, } \min \left\{ -\frac{4}{x_0^2}, -\frac{4}{(1 - x_0)^2} \right\} = -\frac{4}{(1 - x_0)^2} \leq -16;
+\]
+
+\[
+x_0\in\left(0,\frac12\right] \text{ 时, } \min \left\{ -\frac{4}{x_0^2}, -\frac{4}{(1 - x_0)^2} \right\} = -\frac{4}{x_0^2} \leq -16,
+\]
+
+所以 $\inf_{0 \leq x \leq 1} f''(x) \leq -16$ .
+
+读者试证:若 $f(x)$ 在 $[0, 1]$ 上有二阶导数, $f(0) = f(1) = 0$ , $\min_{0 \leq x \leq 1} f(x) = -1$ , 则 $\sup_{0 \leq x \leq 1} f''(x) \geq 8$ .
+
+\BookLead{\textsuperscript{new}\,练习} 已知 $f(x)$ 在 $[0, 1]$ 二阶可导, 且 $f(0) = 0, f(1) = 3$ , $\min_{x \in [0, 1]} f(x) = -1$ . 求证:存在一点 $c \in (0, 1)$ , 满足 $f''(c) \geq 18$ . (南开大学)
+
+\BookLead{提示} 用\BookLink{ex:3.3.5}{例 3.3.5}的方法.
+
+\BookLead{再提示} 必存在 $x_0 \in (0, 1)$ , 使得 $f(x_0) = \min_{x \in [0, 1]} f(x) = -1$ , 且 $x_0$ 是极值点, 有 $f'(x_0) = 0$ .
+
+若 $x_0 \in \left(0, \frac{1}{3}\right)$ , 用 Taylor 公式: $\exists \xi \in (0, x_0)$ , 使得
+
+\[
+\begin{aligned}
+0 &= f(0) = f(x_0) + f'(x_0)(0 - x_0) + \frac{1}{2}f''(\xi)(0 - x_0)^2 \\
+&= -1 + \frac{1}{2}f''(\xi)x_0^2 \leq -1 + \frac{1}{18}f''(\xi)\quad\text{（因 $x_0<\frac13$，且 $f''(\xi)>0$）。}
+\end{aligned}
+\]
+
+即有 $c = \xi$ , 使得 $f''(c) \geq 18$ .

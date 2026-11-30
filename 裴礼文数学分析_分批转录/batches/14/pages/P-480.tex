@@ -1,0 +1,49 @@
+\SourcePage{480}{462}
+$3^\circ$ 因为级数在 $(0,+\infty)$ 内收敛，$(ne^{-nx})'=-n^2e^{-nx}$ 连续，$-\displaystyle\sum_{n=1}^{\infty}n^2e^{-nx}$ 在 $(0,+\infty)$ 内内闭一致收敛（因 $\forall\,\varepsilon>0$，有 $0<n^2e^{-nx}\leq n^2e^{-n\varepsilon}$（$x\in[\varepsilon,+\infty)$），而级数 $\displaystyle\sum_{n=1}^{\infty}n^2e^{-n\varepsilon}$ 收敛），故 $f(x)$ 可微，且
+\[
+f'(x)=\left(\sum_{n=1}^{\infty}u_n(x)\right)'=\sum_{n=1}^{\infty}u_n'(x),\quad x\in(0,+\infty).
+\]
+一般而言，若已有
+\begin{equation}
+f^{(k)}(x)=(-1)^k\sum_{n=1}^{\infty}n^{k+1}e^{-nx},
+\BookTag{5.2.45}{1}
+\end{equation}
+则通过类似方法可证 $f^{(k)}(x)$ 可导，且可逐项求导得到。这就证明了 $f(x)$ 任意次可微。\BookLink{eq:5.2.45:1}{式（1）}对任意 $k\in\mathbb N$ 成立。
+
+\BookLead{证 II} 级数在 $(0,+\infty)$ 内收敛，但不一致收敛，证法同证 I。现证 $f(x)$ 无穷次可微。
+\[
+\begin{aligned}
+f(x)&=e^{-x}+2e^{-2x}+3e^{-3x}+\cdots+ne^{-nx}+(n+1)e^{-(n+1)x}+\cdots,\\
+e^{-x}f(x)&=e^{-2x}+2e^{-3x}+\cdots+(n-1)e^{-nx}+ne^{-(n+1)x}+\cdots.
+\end{aligned}
+\]
+所以 $(1-e^{-x})f(x)=f(x)-e^{-x}f(x)=\displaystyle\sum_{n=1}^{\infty}e^{-nx}=\dfrac{e^{-x}}{1-e^{-x}}$。
+
+故 $f(x)$ 在 $(0,+\infty)$ 内任意次可微。
+
+\BookLead{\textsuperscript{new}\,\BookPrintMark{☆}\,练习}\phantomsection\label{exercise:ex:5.2.45:1} 设 $f(x)=\displaystyle\sum_{n=1}^{\infty}ne^{-n}\cos nx$，$x\in[0,2\pi]$。试证：在 $[0,2\pi]$ 上：
+
+1）$f(x)$ 连续；\quad
+2）$f(x)$ 有连续导数；\quad
+3）$\displaystyle\max_{0\leq x\leq2\pi}|f(x)|=\dfrac e{(1-e)^2}$。（华东师范大学）
+
+\BookLead{提示} 1）（当 $x>1$ 时）$(xe^{-x})'=(1-x)e^{-x}<0$，故 $xe^{-x}$ 单调递减，能用 Cauchy 积分判别法。由 $\displaystyle\int_1^{+\infty}xe^{-x}\,dx$ 收敛，知 $\displaystyle\sum_{n=1}^{\infty}ne^{-n}$ 收敛。又因 $ne^{-n}|\cos nx|\leq ne^{-n}$，由 \BookLink{test:5.2:M}{$M$ 判别法}知，$\displaystyle\sum_{n=1}^{\infty}ne^{-n}\cos nx$ 一致收敛。
+
+2）类似地，可验证满足\BookLink{thm:5.2:derivative}{逐项求导}的条件，知 $f(x)$ 有连续导数。
+
+3）由 $|f(x)|\leq\displaystyle\sum_{n=1}^{\infty}ne^{-n}|\cos nx|
+\leq\sum_{n=1}^{\infty}ne^{-n}|\cos(n\cdot0)|=f(0)$（$\forall\,x\in[0,2\pi]$），知
+\[
+\max_{0\leq x\leq2\pi}|f(x)|=f(0)=\sum_{n=1}^{\infty}ne^{-n}
+=\left.x\left(\sum_{n=1}^{\infty}x^n\right)'\right|_{x=e^{-1}}
+=\left.x\left(\frac{x}{1-x}\right)'\right|_{x=e^{-1}}
+=\frac e{(1-e)^2}.
+\]
+
+\BookExample{5.2.46} 证明 Riemann $\zeta$ 函数 $\zeta(x)=\displaystyle\sum_{n=1}^{\infty}\dfrac1{n^x}$ 在 $(1,+\infty)$ 内连续，并有各阶连续导数。（北京大学）
+
+\BookLead{提示} 可在 $(1,+\infty)$ 的内闭区间上应用数学归纳法进行证明。
+
+\BookLead{\textsuperscript{new}\,练习}\phantomsection\label{exercise:ex:5.2.46:1} 试证：函数 $\zeta(x)=\displaystyle\sum_{n=1}^{\infty}\dfrac1{n^x}$ 在 $(1,+\infty)$ 内连续，但非一致连续。（浙江大学）
+
+\BookLead{提示} “若在区间 $(1,+\infty)$ 上能找到收敛序列 $\{x_n\}$，使得 $\zeta(x_n)\to+\infty$，则 $\zeta(x)$ 在 $(1,+\infty)$%

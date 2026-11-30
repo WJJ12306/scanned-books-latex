@@ -1,0 +1,66 @@
+\SourcePage{283}{265}
+\[
+\int_{x_{i-1}}^{x_i} f'(\eta_i) (x - \eta_i) dx = f'(\eta_i) \int_{x_{i-1}}^{x_i} (x - \eta_i) dx = 0,
+\]
+
+第二个积分中，$\xi_i(x)$ 是 Taylor 余项所取的中间点。被积乘积等于 $f(x)-f(\eta_i)-f'(\eta_i)(x-\eta_i)$，为连续函数。对权函数 $(x-\eta_i)^2/2$ 按\BookLink{ex:4.1.8}{例 4.1.8}的积分中值论证，有
+
+\[
+\begin{aligned}
+\int_{x_{i-1}}^{x_i} f''(\xi_i(x))\frac{(x-\eta_i)^2}{2}\,dx
+&= f''(\zeta_i)\int_{x_{i-1}}^{x_i}\frac{(x-\eta_i)^2}{2}\,dx\\
+&=\frac{f''(\zeta_i)}{24n^3}(b-a)^3,\qquad \zeta_i\in[x_{i-1},x_i].
+\end{aligned}
+\]
+
+所以
+
+\[
+\begin{aligned} n^2 B_n &= \frac{(b - a)^2}{24} \sum_{i=1}^n f''(\zeta_i) \frac{b - a}{n} \xrightarrow{n \rightarrow \infty} \frac{(b - a)^2}{24} \int_a^b f''(x) dx \\ &= \frac{(b - a)^2}{24} [f'(b) - f'(a)]. \end{aligned}
+\]
+
+\BookExercise[※]{4.1.9}设
+
+\[
+A_n = \frac{1}{n+1} + \frac{1}{n+2} + \cdots + \frac{1}{2n}, \quad B_n = \frac{2}{2n+1} + \frac{2}{2n+3} + \cdots + \frac{2}{4n-1}.
+\]
+
+试证：
+
+\[
+\lim_{n \rightarrow \infty} n(\ln 2 - A_n) = \frac{1}{4}, \quad \lim_{n \rightarrow \infty} n^2(\ln 2 - B_n) = \frac{1}{32}.
+\]
+
+\BookLead{提示}两小题分别是\BookLink{ex:4.1.8}{例 4.1.8}和\BookLink{exercise:4.1.8}{习题 4.1.8} 的特例。现在函数是  $f(x) = \frac{1}{1+x}$ , 区间是  $[a, b] = [0, 1]$ ,  $\ln 2 = \int_0^1 \frac{1}{1+x} dx$ .
+
+\BookLead{再提示}
+\[
+\begin{aligned} \lim_{n\to\infty}n(\ln2-A_n) &= \lim_{n\to\infty}n\left(\int_0^1\frac{dx}{1+x} - \sum_{i=1}^n \frac{1}{1 + \frac{i}{n}} \frac{1}{n} \right) \\ &\stackrel{\text{\BookLink{ex:4.1.8}{例 4.1.8}}}{=} - \frac{1}{2} \frac{1}{1+x} \Big|_0^1 = \frac{1}{4}, \\ \lim_{n \rightarrow \infty} n^2(\ln 2 - B_n) &= \lim_{n \rightarrow \infty} n^2 \left( \int_0^1 \frac{dx}{1+x} - \sum_{i=1}^n \frac{1}{1 + \frac{2i-1}{2n}} \cdot \frac{1}{n} \right) \\ &\stackrel{\text{\BookLink{exercise:4.1.8}{习题 4.1.8}}}{=} \frac{1}{24} \cdot \frac{-1}{(1+x)^2} \Big|_0^1 = \frac{1}{32}. \end{aligned}
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{4.1.10}设  $f(x)$  在  $[a, b]$  上可积, 记  $f_{in} = f\left(a + i \frac{b-a}{n}\right)$ . 试利用不等式
+
+\[
+|\ln(1+x) - x| \leq 2x^2 \quad \left( \text{当} |x| < \frac{1}{2} \text{ 时} \right)
+\]
+
+证明：
+
+\[
+\lim_{n \rightarrow \infty} \left( 1 + f_{1n} \frac{b-a}{n} \right) \left( 1 + f_{2n} \frac{b-a}{n} \right) \cdots \left( 1 + f_{nn} \frac{b-a}{n} \right) = e^{\int_a^b f(x) dx}.
+\]
+
+\BookLead{提示}记  $x_{in} = a + i \frac{b-a}{n} (i = 0, 1, 2, \cdots, n)$  (原式取对数, 将连乘变为连加).
+
+\BookLead{证}因 $f$ 有界，充分大的 $n$ 使以下乘积的各因子均为正。原式两端同时取对数, 知原式等价于
+
+\begin{equation}
+\lim_{n \rightarrow \infty} \ln \prod_{i=1}^n \left( 1 + f(x_{in}) \frac{b-a}{n} \right) = \int_a^b f(x) dx = \lim_{n \rightarrow \infty} \sum_{i=1}^n f(x_{in}) \frac{b-a}{n}.
+\BookTag{exercise:4.1.10}{1}
+\end{equation}
+
+注意到
+
+\[
+\ln \prod_{i=1}^n \left( 1 + f(x_{in}) \frac{b-a}{n} \right) = \sum_{i=1}^n \ln\left( 1 + f(x_{in}) \frac{b-a}{n} \right).
+\]

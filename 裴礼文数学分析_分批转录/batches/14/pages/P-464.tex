@@ -1,0 +1,42 @@
+\SourcePage{464}{446}
+\BookLead{提示} 可利用\BookLink{ex:3.4.5}{例 3.4.5}中的不等式。如设 $|a|,|b|\leq M$，则当 $n$ 充分大时，
+\[
+0\leq\frac1n\left[e^x-\left(1+\frac{x}{n}\right)^n\right]
+\leq\frac{x^2}{n^2}e^x\leq\frac{M^2}{n^2}e^M.
+\]
+
+\BookHeading{利用 Taylor 公式等进行变形后放大}
+
+\BookExample*{5.2.21} 设一元函数 $f$ 在 $x=0$ 的邻域里有二阶连续导数，$f(0)=0$，$0<f'(0)<1$。函数 $f_n$ 是 $f$ 的 $n$ 次复合，证明级数 $\displaystyle\sum_{n=1}^{\infty}f_n(x)$ 在 $x=0$ 的邻域里一致收敛。（中国科学技术大学）
+
+\BookLead{分析} 因为 $f$ 在 $x=0$ 的邻域内有二阶连续导数，当 $\delta>0$ 充分小时，在 $[-\delta,\delta]$ 上 $f''(x)$ 连续，且对于 $x\ne0$，
+\[
+f(x)=f(0)+f'(0)x+\frac1{2!}f''(\xi)x^2=f'(0)x+\frac1{2!}f''(\xi)x^2
+\quad(|\xi|<|x|\leq\delta).
+\]
+既然 $f''(x)$ 在 $[-\delta,\delta]$ 上连续，所以 $\exists\,M>0$，使得 $|f''(x)|\leq M$。于是
+\begin{equation}
+|f(x)|\leq |x|\left(f'(0)+\frac12M\delta\right)\equiv q\cdot|x|.
+\BookTag{5.2.21}{1}
+\end{equation}
+（这里记 $f'(0)+\frac12M\delta=q$。）若 $q<1$，$f$ 将该邻域映入自身，重复使用得
+\begin{equation}
+\begin{aligned}
+|f_2(x)|&=|f(f(x))|\leq q|f(x)|\leq q\cdot q|x|=q^2|x|\leq q^2\delta,\\
+|f_n(x)|&\leq q|f_{n-1}(x)|\leq\dots\leq q^n|x|\leq q^n\delta.
+\end{aligned}
+\BookTag{5.2.21}{2}
+\end{equation}
+为使级数 $\displaystyle\sum_{n=1}^{\infty}q^n\delta$ 收敛，必须使得正数 $q=f'(0)+\frac12M\delta<1$。但 $0<f'(0)<1$，故只要从\BookLink{eq:5.2.21:1}{式（1）}开始把邻域进一步缩小，取 $\delta_1<\delta$，用 $\delta_1$ 代替 $\delta$ 使得 $\frac12M\delta_1<1-f'(0)$（即 $\delta_1<\frac2M(1-f'(0))$），则 $q_1=f'(0)+\frac12M\delta_1<1$。从而\BookLink{eq:5.2.21:2}{式（2）}成为 $|f_n(x)|\leq q_1^n\delta_1$（当 $|x|<\delta_1<\delta$ 时），可知 $\displaystyle\sum_{n=1}^{\infty}f_n(x)$ 在 $x=0$ 的邻域里一致收敛（简洁的证明请读者写出）。
+
+\BookExample{5.2.22} 证明 $\displaystyle\sum_{n=1}^{\infty}x^2e^{-nx}$ 在 $(0,+\infty)$ 内一致收敛。（西南大学）
+
+\BookLead{提示}
+\[
+x^2e^{-nx}=\frac{x^2}{1+nx+\frac{n^2x^2}2+\dots}
+<\frac{x^2}{\frac{n^2x^2}2}=\frac2{n^2}.
+\]
+
+\BookHeading{2）Abel 判别法与 Dirichlet 判别法}
+
+\BookLead{要点} 根据 Abel 判别法与 Dirichlet 判别法，要证明级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 一致收敛，关键是将通项写成两个因子相乘，使之符合判别法的条件。即令 $u_n(x)=a_n(x)\cdot b_n(x)$，%

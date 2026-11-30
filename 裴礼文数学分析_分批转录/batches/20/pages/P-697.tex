@@ -1,0 +1,59 @@
+\SourcePage{697}{679}
+故  $I(t)$  在  $[\alpha, \beta]$  上有定义, 且连续. 由  $[\alpha, \beta] \subset (-1, 1)$  的任意性, 知  $I(t)$  在  $(-1, 1)$  内连续.
+
+2° (证:能在积分号下求导.)
+
+\[
+\begin{aligned}
+\int_0^{+\infty}\frac{\partial}{\partial t}[x^tf(x)]\,dx
+&=\int_0^{+\infty}x^t\ln x\,f(x)\,dx\\
+&=\int_0^1x^{t+1}\ln x\,\frac{f(x)}{x}\,dx
++\int_1^{+\infty}x^{t-1}\ln x\,xf(x)\,dx
+\overset{\text{记}}{=}I_3+I_4.
+\end{aligned}
+\BookTag{exercise:ex:7.1.32:2}{1}
+\]
+
+任一内闭区间  $[\alpha, \beta] \subset (-1, 1)$ , 当  $t \in [\alpha, \beta]$  时, 积分一致收敛. 事实上,  $I_3$  以 0 为奇点.
+
+1)  $\int_0^1 x^t \ln x f(x) dx = \int_0^1 x^{t+1} \ln x \cdot \frac{f(x)}{x} dx$ , 其中  $\int_0^1 \frac{f(x)}{x} dx$  收敛(关于 $t$ 一致 ), 当  $0 < x < 1$ , 固定  $t \in [\alpha, \beta] \subset (-1, 1)$ , 则  $t > -1, 1 + t > 0$ . 在 $0<x<e^{-1/(1+\alpha)}$ 时，
+
+\[
+(x^{t+1}\ln x)'_x = x^t [(1+t) \ln x + 1] < 0,
+\]
+
+所以 $x^{t+1}\ln x$ 在这个与 $t$ 无关的端区间上对 $x$ 单减. 当  $x \rightarrow 0^+$  时,  $0 < |x^{t+1} \ln x| \leq x^{1+\alpha} |\ln x| \rightarrow 0$ , 故  $x^{t+1} \ln x$  (关于  $t$ ) 一致有界. 又  $\int_0^1 \frac{f(x)}{x} dx$  收敛(关于 $t$ 一致 ), 因此由\BookLink{test:7.1:Abel}{Abel 判别法}可知  $I_3$  一致收敛.
+
+(此处也可应用\BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}, 因为  $x^{t+1} \ln x$  在上述端区间上对 $x$ 单减，且当  $x \rightarrow 0^+$  时一致趋向 0. 而  $\int_0^1 \frac{f(x)}{x} dx$  收敛,  $\int_A^1\frac{f(x)}{x} dx$  当然(关于  $t$ )一致有界(当  $A \rightarrow 0^+$  时).)
+
+2) 类似可证 $I_4$ 一致收敛。事实上，当 $x>e^{1/(1-\beta)}$ 时，$(x^{t-1}\ln x)'_x=x^{t-2}[(t-1)\ln x+1]<0$，且 $0\leq x^{t-1}\ln x\leq x^{\beta-1}\ln x\to0$。因此可对大端使用同一判别法。
+
+于是  $I(t)$  可在积分号下求导, 且求导后的函数也连续, 故  $I(t)$  有连续导数.
+
+\BookHeading{b. 积分号下求积分}
+
+\BookLead{要点}\label{thm:7.1:improper-exchange} 要对含参变量的反常积分  $g(y) = \int_a^{+\infty} f(x, y) dx$  实现积分号下求积分, 只需验证条件:
+
+i)  $f(x, y)$  在  $a \leq x < +\infty, c \leq y \leq d$  上连续;
+
+ii)  $\int_a^{+\infty} f(x, y) dx$  对  $y \in [c, d]$  一致收敛,
+
+则 
+\[
+\int_c^d dy \int_a^{+\infty} f(x, y) dx = \int_a^{+\infty} dx \int_c^d f(x, y) dy.
+\]
+
+另外, 若
+
+i)  $f(x, y)$  在  $x \geq a, y \geq c$  上连续;
+
+ii)  $\int_a^{+\infty} f(x, y) dx$  在  $y \in [c, +\infty)$  上内闭一致收敛,  $\int_c^{+\infty} f(x, y) dy$  对  $x$  在  $[a, +\infty)$  上也内闭一致收敛;
+
+iii)  $\int_c^{+\infty} dy \int_a^{+\infty} |f(x, y)| dx$  及  $\int_a^{+\infty} dx \int_c^{+\infty} |f(x, y)| dy$  至少有一个收敛,
+
+则 
+\[
+\int_c^{+\infty} dy \int_a^{+\infty} f(x, y) dx = \int_a^{+\infty} dx \int_c^{+\infty} f(x, y) dy.
+\]
+
+\BookExample{7.1.33} 计算积分  $I = \int_0^{+\infty} \frac{e^{-ax} - e^{-bx}}{x} \cos mx dx, a, b > 0$ .

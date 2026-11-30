@@ -1,0 +1,80 @@
+\SourceBoundary{079}{61}$f(x)$  在  $I$  上有  $f'(x) < 0$  ( $f$  严减). 若 $f$ 有不动点 $x^*$，当 $x_1\ne x^*$ 时，则  $\{x_{2n}\}, \{x_{2n+1}\}$  分别在  $x^*$  之两侧. 这时  $F(x) = f(f(x))$  是它们的递推函数, 且  $F'(x) = f'(f(x)) \cdot f'(x) > 0$  ( $F(x)$ 严增). 因此, 我们可按\BookLink{ex:1.5.3}{例 1.5.3} 的不动点方法对  $\{x_{2n}\}$  与  $\{x_{2n+1}\}$  分别进行处理.
+
+以上我们讨论了已知递推公式, 证明它收敛. 现在来看一个反问题.
+
+\BookExample{1.5.5} 已知数列  $\{u_n\}$  由关系  $u_1 = b$ ,
+
+\begin{equation*}
+u_{n+1} = u_n^2 + (1 - 2a)u_n + a^2 \quad (n \geq 1)
+\BookTag{1.5.5}{1}
+\end{equation*}
+
+给出, 问当且仅当  $a, b$  是什么数时, 数列  $\{u_n\}$  收敛? 其极限等于什么?
+
+\BookLead{分析} 我们首先考察: 若  $\{u_n\}$  收敛,  $a, b$  应满足什么条件. 从\BookLink{eq:1.5.5:1}{式（1）} 知, 若  $\lim_{n \rightarrow \infty} u_n = A$ , 则  $A = A^2 + (1 - 2a)A + a^2$ , 从而  $A = a$ . 又按\BookLink{eq:1.5.5:1}{式（1）},
+
+\[
+u_{n+1} = u_n + (u_n - a)^2 \geq u_n \quad (n \geq 1),
+\]
+
+因此  $\{u_n\} \nearrow A$ . 故一切  $u_n \leq A = a$ . 从而
+
+\begin{equation*}
+u_n^2 + (1 - 2a)u_n + a^2 - a \leq 0,
+\BookTag{1.5.5}{2}
+\end{equation*}
+
+但  $x^2 + (1 - 2a)x + a^2 - a = 0$  的两根为  $(a - 1)$  与  $a, x^2$  的系数  $> 0$ , 故\BookLink{eq:1.5.5:2}{式（2）} 当且仅当
+
+\begin{equation*}
+u_n \in [a - 1, a]
+\BookTag{1.5.5}{3}
+\end{equation*}
+
+时成立.  $u_1 = b$ , 这样我们知要极限存在必须
+
+\begin{equation*}
+a - 1 \leq b \leq a.
+\BookTag{1.5.5}{4}
+\end{equation*}
+
+反之, 假如\BookLink{eq:1.5.5:4}{式（4）} 成立, 按二次三项式的性质应有
+
+\[
+u_2 = u_1^2 + (1 - 2a)u_1 + a^2 \in [a - 1, a].
+\]
+
+如此递推, 用数学归纳法可得
+
+\[
+a - 1 \leq u_1 \leq u_2 \leq \cdots \leq u_n \leq u_{n+1} \leq \cdots \leq a,
+\]
+
+ $\{u_n\} \nearrow$  有上界. 故由\BookLink{eq:1.5.5:1}{式（1）} 取极限, 可得  $\lim_{n \rightarrow \infty} u_n = a$ .
+
+下面着重讨论压缩映像的应用.
+
+\BookExample*{1.5.6} 证明: 若  $f(x)$  在区间  $I = [a - r, a + r]$  上可微,
+
+\begin{equation*}
+|f'(x)| \leq \alpha < 1 \text{ 且 } |f(a) - a| \leq (1 - \alpha)r.
+\BookTag{1.5.6}{1}
+\end{equation*}
+
+任取  $x_0 \in I$ , 令  $x_1 = f(x_0), x_2 = f(x_1), \cdots, x_n = f(x_{n-1}), \cdots$ , 则  $\lim_{n \rightarrow \infty} x_n = x^*, x^*$  为方程  $x = f(x)$  的根 (即  $x^*$  为  $f$  的不动点).
+
+\BookLead{证} 已知  $x_0 \in I$ , 今设  $x_n \in I$ , 则
+
+\[
+\begin{aligned} |x_{n+1} - a| &= |f(x_n) - f(a) + f(a) - a| \\ &\leq |f'(\xi)| |x_n - a| + |f(a) - a| \quad (\xi \text{ 在 } x_n \text{ 与 } a \text{ 之间}) \\ &\overset{\text{\BookLink{eq:1.5.6:1}{式（1）}}}{\leq} \alpha r + (1 - \alpha)r = r, \end{aligned}
+\]
+
+即  $x_{n+1} \in I$ . 这就证明了:一切  $x_n \in I$ .
+
+应用微分中值定理,  $\exists \xi$  在 $x_{n-1}$ 与 $x_n$ 之间（若两者相等，差分估计直接成立） (从而  $\xi \in I$ ):
+
+\[
+\begin{aligned} |x_{n+1} - x_n| &= |f(x_n) - f(x_{n-1})| = |f'(\xi)(x_n - x_{n-1})| \\ &\leq \alpha |x_n - x_{n-1}| \quad (0\leq\alpha<1). \end{aligned}
+\]
+
+这表明  $x_n = f(x_{n-1})$  是压缩映像, 所以  $\{x_n\}$  收敛. 因  $f$  连续, 在  $x_n = f(x_{n-1})$  里取极限,

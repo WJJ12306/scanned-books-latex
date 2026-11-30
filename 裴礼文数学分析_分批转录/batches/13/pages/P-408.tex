@@ -1,0 +1,32 @@
+\SourcePage{408}{390}
+\[
+= \frac{1}{2} \lim_{n \rightarrow \infty} [ (\ln(2n) + C + \varepsilon_{2n}) - (\ln n + C + \varepsilon_n) ] = \frac{1}{2} \ln 2.
+\]
+
+\BookExample*{5.1.9} 将级数  $1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - \cdots$  的各项重新安排,使先依次出现  $p$  个正项,再出现  $q$  个负项,然后如此交替,试证新级数的和为  $\ln 2 + \frac{1}{2} \ln \frac{p}{q}$ .
+
+\BookLead{证} 因为通项趋向零,根据上述子列求和法,对新级数我们只要求子列  $\{S_{(p+q)n}\}_{n=1}^{\infty}$  的极限也就够了. 新级数前  $(p+q)n$  项的和
+
+\[
+\begin{aligned} S_{(p+q)n} &= 1 + \frac{1}{3} + \cdots + \frac{1}{2p-1} - \frac{1}{2} - \frac{1}{4} - \cdots - \frac{1}{2q} + \\ &\quad \frac{1}{2p+1} + \frac{1}{2p+3} + \cdots + \frac{1}{4p-1} - \frac{1}{2q+2} - \frac{1}{2q+4} - \cdots - \\ &\quad \frac{1}{4q} + \cdots + \frac{1}{2np-(2p-1)} + \frac{1}{2np-(2p-3)} + \cdots + \\ &\quad \frac{1}{2np-1} - \frac{1}{2nq-(2q-2)} - \frac{1}{2nq-(2q-4)} - \cdots - \frac{1}{2nq} \\ &= 1 + \frac{1}{3} + \frac{1}{5} + \cdots + \frac{1}{2np-1} - \frac{1}{2} - \frac{1}{4} - \cdots - \frac{1}{2nq} \\ &\quad (\text{正项与正项放在一起,负项与负项放在一起}) \\ &= 1 + \frac{1}{2} + \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \cdots + \frac{1}{2np} - \\ &\quad \left( \frac{1}{2} + \frac{1}{4} + \cdots + \frac{1}{2np} \right) - \frac{1}{2} - \frac{1}{4} - \cdots - \frac{1}{2nq} \quad (\text{凑成调和级数形式}) \\ &= 1 + \frac{1}{2} + \cdots + \frac{1}{2np} - \frac{1}{2} \left( 1 + \frac{1}{2} + \cdots + \frac{1}{np} \right) - \frac{1}{2} \left( 1 + \frac{1}{2} + \cdots + \frac{1}{nq} \right). \end{aligned}
+\]
+
+注意对于调和级数,有公式
+
+\[
+1 + \frac{1}{2} + \cdots + \frac{1}{n} = C + \ln n + \varepsilon_n,
+\]
+
+其中 $C$ 为 Euler 常数,  $\varepsilon_n \rightarrow 0$  (当  $n \rightarrow \infty$  时), 故
+
+\[
+\begin{aligned} S_{(p+q)n} &= C + \ln(2np) + \varepsilon_{2np} - \frac{1}{2} [ C + \ln(np) + \varepsilon_{np} ] \\ &\quad - \frac{1}{2} [ C + \ln(nq) + \varepsilon_{nq} ] \\ &\rightarrow \ln 2 + \frac{1}{2} \ln \frac{p}{q} \quad (n \rightarrow \infty). \end{aligned}
+\]
+
+\BookHeading{e. 先求 $S'_n(x)$ 的紧缩形式}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.10}\BookCircled{☆}\,\textbf{例 5.1.10}\quad 设  $x \in [0, \pi]$ , 试求级数  $\sum_{n=1}^{\infty} \frac{\sin nx}{n}$  的和函数.
+
+\BookLead{解} 若  $x = 0$  或  $\pi$ , 显然级数和为 0.
+
+现设  $0 < x \leq \pi$ . 记  $S_n(x) = \sum_{k=1}^n \frac{\sin kx}{k}$ , 则

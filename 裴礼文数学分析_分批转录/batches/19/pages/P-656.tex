@@ -1,0 +1,100 @@
+\SourcePage{656}{638}
+\[
+\varphi'_x=x\varphi''_{xx}+y\varphi''_{yx}.\BookTag{exercise:6.4.14}{1}
+\]
+
+类似地,有
+
+\[
+\varphi'_y=x\varphi''_{xy}+y\varphi''_{yy}.\BookTag{exercise:6.4.14}{2}
+\]
+
+2)  $u = \varphi'_x(x,y) \overset{\text{记}}{=} f(x, y), v = \varphi'_y(x,y) \overset{\text{记}}{=} g(x, y),$  则  $\left| \frac{\partial(f, g)}{\partial(x, y)} \right| \neq 0$ . 根据方程隐函数存在定理, 存在反函数:  $x = x(u, v), y = y(u, v)$ . 因此
+
+\[
+\varphi(x, y) = \varphi(x(u, v), y(u, v)) \overset{\text{记}}{=} \psi(u, v).
+\]
+
+3) 将反函数代入原式  $\begin{cases} u = \varphi'_x(x(u,v), y(u, v)), \\ v = \varphi'_y(x(u,v), y(u, v)), \end{cases}$  是关于  $u, v$  的(两个)恒等式. 固定  $v$ , 对  $u$  求偏导, 得到关于  $x'_u$  和  $y'_u$  的方程组:
+
+\begin{align}
+1&=\varphi''_{xx}x'_u+\varphi''_{xy}y'_u,\BookTag{exercise:6.4.14}{3}\\
+0&=\varphi''_{yx}x'_u+\varphi''_{yy}y'_u.\BookTag{exercise:6.4.14}{4}
+\end{align}
+
+$x\times\BookLink{eq:exercise:6.4.14:3}{(3)}+y\times\BookLink{eq:exercise:6.4.14:4}{(4)}$ 得
+\[
+\begin{aligned}
+x&=(x\varphi''_{xx}+y\varphi''_{yx})x'_u+(x\varphi''_{xy}+y\varphi''_{yy})y'_u\\
+&\overset{\text{式\BookLink{eq:exercise:6.4.14:1}{(1)}、\BookLink{eq:exercise:6.4.14:2}{(2)}}}{=}\varphi'_x x'_u+\varphi'_y y'_u.
+\end{aligned}
+\]
+
+于是
+
+\[
+\psi'_u(u, v) = \frac{\partial}{\partial u} \varphi(x(u, v), y(u, v)) = \varphi'_x x'_u+\varphi'_y y'_u = x.
+\]
+
+类似可证:
+
+\[
+\psi'_v(u, v) = y.
+\]
+
+4) (推广到多元) 设  $\varphi(x_1, x_2, \dots, x_n)$  是  $\mathbf{R}^n$  中有直到二阶连续偏导数的二次齐次函数:
+
+\[
+\varphi(tx_1, tx_2, \dots, tx_n) = t^2 \varphi(x_1, x_2, \dots, x_n),
+\]
+
+则
+
+\[
+\varphi'_{x_i} = \sum_{j=1}^n x_j (\varphi'_{x_i})'_{x_j} \quad (i = 1, 2, \dots, n).
+\]
+
+若  $\left| \frac{\partial(\varphi'_{x_1}, \varphi'_{x_2}, \dots, \varphi'_{x_n})}{\partial(x_1, x_2, \dots, x_n)} \right| \neq 0,$  则  $u_i = \varphi'_{x_i}(x_1, x_2, \dots, x_n) \quad (i = 1, 2, \dots, n)$  有反函数:
+
+\[
+x_i = x_i(u_1, u_2, \dots, u_n) \quad (i = 1, 2, \dots, n).
+\]
+
+将  $\varphi(x_1, x_2, \dots, x_n) = \varphi(x_1(u_1, u_2, \dots, u_n), \dots, x_n(u_1, u_2, \dots, u_n))$  记为  $\psi(u_1, u_2, \dots, u_n),$  则有
+
+\[
+\psi'_{u_i}(u_1, u_2, \dots, u_n) = x_i \quad (i = 1, 2, \dots, n).
+\]
+
+\BookExercise{6.4.15} 设  $\Delta = \begin{vmatrix} a & b & d \\ b & c & e \\ d & e & f \end{vmatrix} \neq 0$ . 证明: 对于二次曲线  $ax^2 + 2bxy + cy^2 + 2dx + 2ey + f = 0,$ 
+
+在 $bx+cy+e\ne0$ 的点附近把 $y$ 视为 $x$ 的函数，有如下等式成立：  $\frac{d^3}{dx^3} [(y'')^{-\frac{2}{3}}] = 0.$ 
+
+\BookLead{提示} 已知  $\Delta \neq 0,$  用隐函数微分法: 将  $y$  看成原方程定义的(关于  $x$  的)函数(代回方程, 则方程变成恒等式), 对  $x$  求导, 再除以 2(以消掉公因子 2), 得
+
+\[
+ax + by + bxy' + cyy' + d + ey' = 0. \BookTag{exercise:6.4.15}{1}
+\]
+
+得
+
+\[
+y' = -\frac{ax + by + d}{bx + cy + e}. \BookTag{exercise:6.4.15}{2}
+\]
+
+在式\BookLink{eq:exercise:6.4.15:1}{(1)}中再对  $x$  求一次导数, 得
+
+\[
+a + 2by' + cy'^2 + (bx + cy + e)y'' = 0. \BookTag{exercise:6.4.15}{3}
+\]
+
+解出  $y'',$  并用\BookLink{eq:exercise:6.4.15:2}{(2)}代入  $y'$ :
+
+\[
+y'' = \frac{-1}{(bx + cy + e)^3} \bigl[
+\begin{aligned}[t]
+&a(bx+cy+e)^2-2b(ax+by+d)(bx+cy+e)\\
+&+c(ax+by+d)^2
+\end{aligned}
+\bigr]
+\]

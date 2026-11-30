@@ -1,0 +1,39 @@
+\chapter{多元积分学}\label{ch:7}
+\SourcePage{673}{655}
+
+\section{含参变量积分}\label{sec:7.1}
+
+\BookLead{导读} 含参变量积分,跟函数项级数一样,是表达函数、研究函数的重要工具,也是各类考试的重点之一,而且难度较大. 非数学院系考生应侧重于积分计算. 涉及一致收敛的证明,可不作太多要求. 但数学院系的学生则既要善于计算又要会严格论证.
+
+\BookHeading{一、含参变量的正常积分}
+
+\BookHeading{a. 积分号下取极限与连续性守恒}
+
+\BookLead{要点} 我们已知：
+\phantomsection\label{point:7.1:proper-limit}
+
+1) 只要每个 $f_n(x)$ 在 $[a, b]$ 上连续,且当 $n \rightarrow \infty$ 时 $f_n(x) \rightrightarrows f(x)$ 于 $[a, b]$ 上,则 $f(x)$ 在 $[a, b]$ 上连续,且可在积分号下取极限,即
+
+\[
+\lim_{n \rightarrow \infty} \int_a^b f_n(x) \, dx = \int_a^b \lim_{n \rightarrow \infty} f_n(x) \, dx = \int_a^b f(x) \, dx.
+\]
+
+2) 若 $f(x, y)$ 在 $[a, b; y_0 - \delta, y_0 + \delta] \ (\delta > 0)$ 上连续. (或者只要 $f(x, y)$ 在 $y = y_0$ 处关于 $x \in [a, b]$ 一致连续,即:  $\forall \epsilon > 0, \exists \delta(y_0, \epsilon) > 0$ , 当  $|y - y_0| < \delta$  时,
+
+\[
+|f(x, y) - f(x, y_0)| < \epsilon \ (\forall x \in [a, b]).\text{）}
+\]
+
+则可在积分号下取极限:  $\lim_{y \rightarrow y_0} \int_a^b f(x, y) \, dx = \int_a^b \lim_{y \rightarrow y_0} f(x, y) \, dx = \int_a^b f(x, y_0) \, dx.$ 
+
+3) (连续性守恒) 若 $f(x, y)$ 在 $a \leq x \leq b, y \in I$ 上连续,则 $g(y) = \int_a^b f(x, y) \, dx$ 在 $I$ 上连续(这里 $I$ 可以是开的、闭的、半开半闭的,有穷或无穷区间).
+
+由1)、2) 可见,要在积分号下取极限,关键在于证明一致收敛或相应的连续性.
+
+\BookExample*{7.1.1} 求极限  $\lim_{n \rightarrow \infty} \int_0^1 \frac{dx}{1 + \left(1 + \frac{x}{n}\right)^n}$ .
+
+\BookLead{解 I} (利用一致收敛.) 闭区间上连续函数的单调序列以连续函数为极限:
+
+ $f_n(x) \equiv \frac{1}{1 + \left(1 + \frac{x}{n}\right)^n} \rightarrow \frac{1}{1 + e^x}$  于  $[0, 1]$  上 (当  $n \rightarrow \infty$  时). 由 Dini 定理知,  $f_n(x)\rightrightarrows\frac{1}{1+e^x}$  于  $[0, 1]$ . 故可在积分号下取极限:
+
+

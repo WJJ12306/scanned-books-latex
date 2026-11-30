@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=42mm,y=42mm]
+\begin{scope}
+\fill[black!23] (0,0)--(1,1)--(0,1)--cycle;
+\draw[curve] (0,0) rectangle (1,1);
+\draw[curve] (0,0)--(1,1);
+\draw[axis] (-.07,0)--(1.22,0) node[below] {$x$};
+\draw[axis] (0,-.06)--(0,1.2) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\xtick{1}{1}\ytick{1}{1}
+\draw[guide,->] (0,0)--(1,.28);
+\draw[guide,->] (0,0)--(1,.64);
+\draw[edge line] (.22,0) arc[start angle=0,end angle=45,radius=.22];
+\node at (.34,.15) {$\frac{\pi}{4}$};
+\node at (.73,.145) {$D_1$};
+\node at (.26,.68) {$D_2$};
+\node[above right] at (1,1) {$(1,1)$};
+\node[above] at (.52,1.03) {$r=\frac1{\sin\theta}$（穿出线）};
+\node[rotate=90,above] at (1.21,.49) {$r=\frac1{\cos\theta}$（穿出线）};
+\node at (.53,-.30) {(a)};
+\end{scope}
+\begin{scope}[xshift=73mm]
+\fill[black!23] (1,0) arc[start angle=0,end angle=90,radius=1] --(1,1)--cycle;
+\draw[curve] (0,0) rectangle (1,1);
+\draw[curve] (1,0) arc[start angle=0,end angle=90,radius=1];
+\draw[axis] (-.06,0)--(1.19,0) node[below] {$x$};
+\draw[axis] (0,-.06)--(0,1.19) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\xtick{1}{1}\ytick{1}{1}
+\foreach \rad in {.33,.58,.82}{\draw[guide,->] (\rad,0) arc[start angle=0,end angle=90,radius=\rad];}
+\draw[guide,->] (1,.43) arc[start angle={atan(.43)},end angle={90-atan(.43)},radius={sqrt(1+.43^2)}];
+\node[above] at (.51,1.04) {$\theta_2(r)=\arcsin\frac1r$（穿出线）};
+\node[rotate=90,above] at (1.23,.5) {$\theta_1(r)=\arccos\frac1r$（穿入线）};
+\node[rotate=90,above] at (-.05,.55) {$\theta=\frac{\pi}{2}$（穿出线）};
+\node[below] at (.49,-.06) {$\theta=0$（穿入线）};
+\node[above right] at (1,1) {$(1,1)$};
+\node at (.29,.43) {$D_1$};
+\node[fill=white,inner sep=.5bp] at (.77,.705) {$r=1$};
+\node at (.5,-.30) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

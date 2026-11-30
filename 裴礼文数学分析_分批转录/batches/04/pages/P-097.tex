@@ -1,0 +1,42 @@
+\SourceBoundary{097}{79}价于：$\forall c>\mu$，$x_n$ 终 $<c$）；
+
+b）$\forall\varepsilon>0$，$x_n$ 常 $>\mu-\varepsilon$（即 $\forall\varepsilon>0$，$\forall N>0$，$\exists n>N$，使得 $x_n>\mu-\varepsilon$）（此条等价于：$\forall c<\mu$，$x_n$ 常 $>c$）。
+
+同样，$\lambda=\varliminf_{n\to\infty}x_n$ 意指：
+
+a）$'$ $\forall\varepsilon>0$，$x_n$ 终 $>\lambda-\varepsilon$；
+
+b）$'$ $\forall\varepsilon>0$，$x_n$ 常 $<\lambda+\varepsilon$。
+
+另外，当且仅当 $\{x_n\}$ 无上界时，规定 $\varlimsup_{n\to\infty}x_n=+\infty$；当且仅当 $\lim_{n\to\infty}x_n=+\infty$ 时，规定 $\varliminf_{n\to\infty}x_n=\varlimsup_{n\to\infty}x_n=+\infty$；当且仅当 $\{x_n\}$ 无下界时，规定 $\varliminf_{n\to\infty}x_n=-\infty$；当且仅当 $\lim_{n\to\infty}x_n=-\infty$ 时，规定 $\varlimsup_{n\to\infty}x_n=\varliminf_{n\to\infty}x_n=-\infty$。
+
+利用这些容易证明上、下极限的不等式和估计式。
+
+\BookExample{1.6.1} 证明：当不发生 $(\pm\infty)+(\mp\infty)$ 情况时如下不等式成立：
+\[
+\varliminf_{n\to\infty}x_n+\varliminf_{n\to\infty}y_n
+\leq\varliminf_{n\to\infty}(x_n+y_n)
+\leq\varliminf_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n.
+\]
+
+\BookLead{证} $1^\circ$（证明第一个不等式。）若 $\varliminf_{n\to\infty}x_n=-\infty$（或 $\varliminf_{n\to\infty}y_n=-\infty$），在不发生 $(\pm\infty)+(\mp\infty)$ 的情况下，左端 $\varliminf_{n\to\infty}x_n+\varliminf_{n\to\infty}y_n=-\infty$，不等式自明。若 $\varliminf_{n\to\infty}x_n=+\infty$，自然 $\lim_{n\to\infty}x_n=+\infty$。在要求不发生 $(\pm\infty)+(\mp\infty)$ 的情况下，此时应有 $\varliminf_{n\to\infty}y_n>-\infty$，因此 $y_n$ 有下界，从而 $\lim_{n\to\infty}(x_n+y_n)=+\infty$，$\varliminf_{n\to\infty}(x_n+y_n)=+\infty$，左边不等式自明。同理，$\varliminf_{n\to\infty}y_n=+\infty$ 也如此。剩下只要证明 $\{x_n\}$ 与 $\{y_n\}$ 的下极限均为有限值的情况。设
+\begin{equation*}
+\alpha=\varliminf_{n\to\infty}x_n,\quad \beta=\varliminf_{n\to\infty}y_n.
+\BookTag{1.6.1}{1}
+\end{equation*}
+现证 $\varliminf_{n\to\infty}(x_n+y_n)\geq\alpha+\beta$。为此只要证明：$\forall\varepsilon>0$ 有 $\varliminf_{n\to\infty}(x_n+y_n)\geq\alpha+\beta-\varepsilon$ 即可。事实上由\BookLink{eq:1.6.1:1}{式（1）}，$\forall\varepsilon>0$，
+\[
+\begin{aligned}
+&\exists N_1>0,\quad \text{当 }n>N_1\text{ 时，}\quad x_n\geq\alpha-\frac{\varepsilon}{2},\\
+&\exists N_2>0,\quad \text{当 }n>N_2\text{ 时，}\quad y_n\geq\beta-\frac{\varepsilon}{2}.
+\end{aligned}
+\]
+因此，取 $N=\max\{N_1,N_2\}$，则当 $n>N$ 时，$x_n+y_n\geq\alpha+\beta-\varepsilon$。故
+\[
+\varliminf_{n\to\infty}(x_n+y_n)\geq\alpha+\beta-\varepsilon.
+\]
+由 $\varepsilon>0$ 的任意性，即知 $\varliminf_{n\to\infty}(x_n+y_n)\geq\alpha+\beta$。
+
+$2^\circ$（证明后一不等式。）右端有无穷项的情况，证法与 $1^\circ$ 类似。下证右端两项均为有限值的情况。
+
+设 $\varliminf_{n\to\infty}(x_n+y_n)=\lambda$，$\varliminf_{n\to\infty}x_n=a$，$\varlimsup_{n\to\infty}y_n=b$，现证 $\lambda\leq a+b$。（用反证法。）设 $\lambda>a+b$，在 $\lambda$ 与 $a+b$ 之间任取实数 $c$（当 $\lambda$ 有限时，例如中点 $c=\dfrac{a+b+\lambda}{2}$）（我们来证明，一方面 $x_n+y_n$%

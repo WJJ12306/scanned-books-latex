@@ -1,0 +1,49 @@
+\SourcePage{290}{272}
+\[\sum \omega_i \Delta x_i = \sum' \omega_i \Delta x_i + \sum'' \omega_i \Delta x_i < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+
+\BookExample{4.2.8}（定理 3）  $f(x)$  在  $[a, b]$  上可积的充要条件是  $\forall \epsilon > 0, \forall \sigma > 0$ , 存在分划  $T$ , 使得振幅  $\omega_i \geq \epsilon$  的那些小区间  $[x_{i-1}, x_i]$  的长度之和  $\sum_{\omega_i \geq \epsilon} \Delta x_i < \sigma$ .
+
+(通俗地说, 即是振幅不能任意小的那些小区间之总长可以任意小.)
+
+\BookLead{证}$1^\circ$ 必要性。 目的在于证明:  $\forall \epsilon > 0, \forall \sigma > 0$ , 有分划  $T$ , 使得  $\sum_{\omega_i \geq \epsilon} \Delta x_i < \sigma$ . 因为
+
+\[
+\epsilon \sum_{\omega_i \geq \epsilon} \Delta x_i \leq \sum_{\omega_i \geq \epsilon} \omega_i \Delta x_i \leq \sum_{i=1}^n \omega_i \Delta x_i,
+\]
+
+可见只要  $\sum_{i=1}^n \omega_i \Delta x_i < \epsilon \sigma$ , 与上式联立即得  $\epsilon \sum_{\omega_i \geq \epsilon} \Delta x_i < \epsilon \sigma$ , 从而  $\sum_{\omega_i \geq \epsilon} \Delta x_i < \sigma$ .
+
+因为已知  $f(x)$  在  $[a, b]$  上可积, 所以,  $\forall \epsilon > 0, \forall \sigma > 0$ , 存在  $T$ (分划) 使得  $\sum_{i=1}^n \omega_i \Delta x_i < \epsilon \sigma$ . 这样必要性获证.
+
+$2^\circ$ 充分性。 要证  $f(x)$  在  $[a, b]$  上可积, 即:  $\forall \epsilon > 0$ , 要找分划  $T$ , 使得
+
+\begin{equation}
+\sum_{i=1}^n \omega_i \Delta x_i < \epsilon
+\BookTag{ex:4.2.8}{1}
+\end{equation}
+
+但已知:  $\forall \epsilon_1 > 0, \forall \sigma > 0, \exists T$  使得  $\sum_{\omega_i \geq \epsilon_1} \Delta x_i < \sigma$ , 从而
+
+\begin{equation}
+\begin{aligned} \sum_{i=1}^n \omega_i \Delta x_i &= \sum_{\omega_i \geq \epsilon_1} \omega_i \Delta x_i + \sum_{\omega_i < \epsilon_1} \omega_i \Delta x_i \\ &\leq \Omega \sum_{\omega_i \geq \epsilon_1} \Delta x_i + \epsilon_1 \sum_{\omega_i < \epsilon_1} \Delta x_i \\ &\leq \Omega \cdot \sigma + \epsilon_1(b - a), \end{aligned}
+\BookTag{ex:4.2.8}{2}
+\end{equation}
+
+其中  $\Omega = M - m = \sup_{a \leq x \leq b} f(x) - \inf_{a \leq x \leq b} f(x)$  为  $f(x)$  在  $[a, b]$  上的全振幅(因此  $\omega_i \leq \Omega$ ).
+
+若 $\Omega=0$，$f$ 为常函数，结论显然。以下设 $\Omega>0$。可见要\BookLink{eq:ex:4.2.8:1}{式（1）}成立, 只要事先取  $\epsilon_1 = \frac{\epsilon}{2(b - a)}, \sigma = \frac{\epsilon}{2\Omega}$ , 则\BookLink{eq:ex:4.2.8:2}{式（2）}表明
+
+\[
+\sum_{i=1}^n \omega_i \Delta x_i < \Omega\cdot\sigma+\epsilon_1(b-a)=\epsilon.
+\]
+
+故这时的  $T$  即为所求.
+
+\BookHeading{c.\quad 利用\BookLink{ex:4.2.8}{定理 3}证明可积性}
+
+\BookLead{要点}要证一函数  $f(x)$  在  $[a, b]$  上可积, 此法的关键在于, 对任意的  $\epsilon > 0$  和  $\sigma > 0$ , 找一分划  $T$ , 使得  $\sum_{\omega_i \geq \epsilon} \Delta x_i < \sigma$ .
+
+\BookExample{4.2.9} 设  $y = f(u)$  在  $[A, B]$  上连续,  $u = \varphi(x)$  在  $[a, b]$  上可积; 当  $x \in [a, b]$  时,  $A \leq \varphi(x) \leq B$ . 试证  $F(x) \equiv f(\varphi(x))$  在  $[a, b]$  上可积.
+
+\BookLead{证}因为  $f(u)$  在  $[A, B]$  上连续, 所以在  $[A, B]$  上一致连续:  $\forall \epsilon > 0, \exists \delta > 0$ , 当  $u', u'' \in [A, B]$ ,  $|u' - u''| < \delta$  时, 有

@@ -1,0 +1,54 @@
+\SourcePage{706}{688}
+在右端第二个积分中令  $x = \pi - t$ , 变换后积分变量仍改用  $x$ , 再与第一个积分合并,
+
+\[
+\text{上式} = \int_0^{\frac{\pi}{2}} \ln(1 - \lambda^2 \cos^2 x) dx = \pi \ln \frac{1 + \sqrt{1 - \lambda^2}}{2}\quad\text{（见\BookLink{ex:7.1.43}{例 7.1.43}）。}
+\]
+
+\BookHeading{e. 利用别的积分}
+
+我们知道,利用分析和代数的各种手段,将要求的积分化为已知的积分或易求积分,这是计算积分的根本方法. 下面看
+
+\BookExample*{7.1.44} 试利用积分  $\varphi(x) = \int_0^1 \frac{e^{-x^2(1+u^2)}}{1+u^2} du$  计算积分  $I = \int_0^{+\infty} e^{-x^2} dx$ . (河南师范大学)
+
+\BookLead{解} 令  $f(x) = \left( \int_0^x e^{-t^2} dt \right)^2$ , 作变换  $t = xu$ , 易验证  $\varphi'(x) = -f'(x) \ (x \geq 0)$ .
+
+从而
+
+\[
+f(x) + \varphi(x) = C.
+\]
+
+取  $x = 0$ , 知  $C = \frac{\pi}{4}$ . 于是,  $f(x) = \frac{\pi}{4} - \varphi(x)$ ,
+
+\[
+I^2 = \lim_{x \rightarrow +\infty} f(x) = \frac{\pi}{4} - \lim_{x \rightarrow +\infty} \varphi(x). \BookTag{ex:7.1.44}{1}
+\]
+
+注意到  $0 \leq \frac{e^{-x^2(1+u^2)}}{1+u^2} \leq e^{-x^2} \rightarrow 0 \ (x \rightarrow +\infty)$ , 所以当  $x \rightarrow +\infty$  时,  $\frac{e^{-x^2(1+u^2)}}{1+u^2} \rightarrow 0$  (关于  $u \in [0, 1]$ ),  $\varphi(x)$  可以在积分号下求极限:
+
+\[
+\lim_{x \rightarrow +\infty} \varphi(x) = \lim_{x \rightarrow +\infty} \int_0^1 \frac{e^{-x^2(1+u^2)}}{1+u^2} du = \int_0^1 \lim_{x \rightarrow +\infty} \frac{e^{-x^2(1+u^2)}}{1+u^2} du = 0.
+\]
+
+代入式\BookLink{eq:ex:7.1.44:1}{(1)}知  $I = \int_0^{+\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2}$ .
+
+学了二重积分的读者, 请解下题.
+
+\BookExample{7.1.45} 试求  $\lim_{u \rightarrow +\infty} \frac{1}{2\pi} \int_0^u dz \iint_D \frac{\sin(z \sqrt{x^2 + y^2})}{\sqrt{x^2 + y^2}} dx dy$ , 其中  $D : 1 \leq x^2 + y^2 \leq 4$ . (南昌大学)
+
+\BookLead{提示}  $\frac{1}{2\pi} \iint_D \frac{\sin(z \sqrt{x^2 + y^2})}{\sqrt{x^2 + y^2}} dx dy = \frac{\cos z - \cos 2z}{z}$ , 利用\BookLink{ex:7.1.39}{例 7.1.39}.
+
+\BookHeading{六、综合性例题}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.1.46}\ensuremath{\ast}\,\textbf{例 7.1.46}\quad\ignorespaces 函数  $f(x)$  在整个数轴上连续并且  $f(x) > 0$ , 已知对所有的  $t$ ,
+
+\[
+\int_{-\infty}^{+\infty} e^{-|t-x|} f(x) dx \leq 1. \BookTag{ex:7.1.46}{1}
+\]
+
+证明:  $\forall a, b \ (a < b)$ ,
+
+\[
+\int_a^b f(x) dx \leq \frac{b-a}{2} + 1. \BookTag{ex:7.1.46}{2}
+\]

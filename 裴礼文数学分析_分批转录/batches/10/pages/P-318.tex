@@ -1,0 +1,69 @@
+\SourceBoundary{318}{300}
+\[
+\operatorname{Det}(a_{ij})=
+\begin{vmatrix}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{n1}&a_{n2}&\cdots&a_{nn}
+\end{vmatrix}=0.
+\]
+
+\BookLead{证} 若 $f_1(x),f_2(x),\ldots,f_n(x)$ 线性相关，则按定义，存在不全为零的 $c_1,c_2,\ldots,c_n$，使得
+\begin{equation*}
+g(x)\equiv\sum_{i=1}^n c_i f_i(x)\equiv0\quad(\forall x\in[a,b]).
+\BookTag{ex:4.3.24}{1}
+\end{equation*}
+由此
+\begin{equation*}
+\int_a^b g(x)f_j(x)\,\mathrm{d}x
+=\sum_{i=1}^n c_i\int_a^b f_i(x)f_j(x)\,\mathrm{d}x
+=\sum_{i=1}^n a_{ij}c_i=0\quad(j=1,2,\ldots,n),
+\BookTag{ex:4.3.24}{2}
+\end{equation*}
+即关于 $c_i$（$i=1,2,\ldots,n$）的\BookLink{eq:ex:4.3.24:2}{方程组（2）}有非零解，故系数行列式
+\begin{equation*}
+\operatorname{Det}(a_{ij})=0.
+\BookTag{ex:4.3.24}{3}
+\end{equation*}
+反之，若\BookLink{eq:ex:4.3.24:3}{（3）}成立，则存在不全为零的 $c_1,c_2,\ldots,c_n$ 使得\BookLink{eq:ex:4.3.24:2}{式（2）}成立，从而
+\[
+\int_a^b g^2(x)\,\mathrm{d}x
+=\int_a^b g(x)\sum_{j=1}^n c_jf_j(x)\,\mathrm{d}x
+=\sum_{j=1}^n c_j\int_a^b g(x)f_j(x)\,\mathrm{d}x=0.
+\]
+由 Cauchy--Schwarz 不等式知对任一可积 $h$ 有 $\int_a^b g(x)h(x)\,\mathrm{d}x=0$，再由\BookLink{exercise:4.2.6}{练习 4.2.6} 知连续的 $g(x)\equiv\sum_{i=1}^n c_i f_i(x)\equiv0$（$\forall x\in[a,b]$）。因此 $f_1(x),f_2(x),\ldots,f_n(x)$ 在 $[a,b]$ 上线性相关。
+
+利用特征函数的积分表示区间的长度。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.25}*\enspace*\,\textbf{例 4.3.25}\quad
+设 $[\alpha_i,\beta_i]$（$i=1,2,\ldots,n$）为 $[0,1]$ 上 $n$ 个区间，且 $[0,1]$ 上每个点至少属于这些区间里的 $q$ 个。证明这些区间里至少有一个，其长度 $\geq\frac qn$。
+
+\BookLead{证} 用 $f_i(x)$ 表示第 $i$ 个区间 $[\alpha_i,\beta_i]$ 的特征函数。即
+\[
+f_i(x)=\begin{cases}
+1,&\text{当 }x\in[\alpha_i,\beta_i]\text{ 时，}\\
+0,&\text{当 }x\notin[\alpha_i,\beta_i]\text{ 时，}
+\end{cases}
+\]
+则 $\int_0^1 f_i(x)\,\mathrm{d}x=\beta_i-\alpha_i$（第 $i$ 个区间的长度），且函数 $f(x)\equiv\sum_{i=1}^n f_i(x)=k$（当 $x$ 属于 $[\alpha_i,\beta_i]$（$i=1,2,\ldots,n$）中的 $k$ 个时）。于是已知条件可表达为
+\begin{equation*}
+f(x)=k\geq q.
+\BookTag{ex:4.3.25}{1}
+\end{equation*}
+此外，
+\begin{equation*}
+\begin{aligned}
+\int_0^1 f(x)\,\mathrm{d}x
+&=\int_0^1\sum_{i=1}^n f_i(x)\,\mathrm{d}x
+=\sum_{i=1}^n\int_0^1 f_i(x)\,\mathrm{d}x\\
+&=\sum_{i=1}^n\int_{\alpha_i}^{\beta_i}\mathrm{d}x
+=\sum_{i=1}^n(\beta_i-\alpha_i)
+\end{aligned}
+\BookTag{ex:4.3.25}{2}
+\end{equation*}
+为区间 $\{[\alpha_i,\beta_i]\}_{i=1}^n$ 的总长度。由\BookLink{eq:ex:4.3.25:1}{式（1）}知总长度
+\begin{equation*}
+\sum_{i=1}^n(\beta_i-\alpha_i)=\int_0^1 f(x)\,\mathrm{d}x\geq q.
+\BookTag{ex:4.3.25}{3}
+\end{equation*}

@@ -1,0 +1,40 @@
+\SourcePage{374}{356}
+当  $x \rightarrow 0^+$  时,  $x^{-\lambda}$  比  $\ln \sin x$  高阶, 所以  $\int_0^{\frac{\pi}{2}} \ln \sin x \, dx$  收敛.
+
+\BookLead{再提示}
+\[
+\begin{aligned} I &= \int_0^{\frac{\pi}{2}} \ln \sin x \, dx \overset{\text{令 }x=2t}{=} \int_0^{\frac{\pi}{4}} 2 \ln \sin 2t \, dt \\ &= 2 \ln 2 \cdot \frac{\pi}{4} + 2 \int_0^{\frac{\pi}{4}} \ln \sin t \, dt + 2 \int_0^{\frac{\pi}{4}} \ln \cos t \, dt \\ &= \frac{\pi}{2} \ln 2 + 2 \int_0^{\frac{\pi}{4}} \ln \sin t \, dt + 2 \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \ln \sin u \, du \quad \left( \text{这里} u = \frac{\pi}{2} - t \right) \\ &= \frac{\pi}{2} \ln 2 + 2I, \end{aligned}
+\]
+
+解方程得  $I = -\frac{\pi}{2} \ln 2$ .
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.8}\BookCircled{☆}\,\textbf{例 4.5.8}\quad\ignorespaces 计算积分  $\int_0^{+\infty} \frac{\ln x}{1+x^2} \, dx$ . (北京航空航天大学)
+
+\BookLead{解 I}
+\[
+\begin{aligned} \int_0^{+\infty} \frac{\ln x}{1+x^2} \, dx &= \int_0^1 \frac{\ln x}{1+x^2} \, dx + \int_1^{+\infty} \frac{\ln x}{1+x^2} \, dx \\[-0.3ex] &\quad\left(\text{第二个积分中令 } x=\frac1t\right) \\ &= \int_0^1 \frac{\ln x}{1+x^2} \, dx + \int_1^0 \frac{\ln t}{1+t^2} \, dt = 0. \end{aligned}
+\]
+
+\BookLead{解 II} 令  $x = \frac{1}{t}$ ,
+
+\[
+I = \int_0^{+\infty} \frac{\ln x}{1+x^2} \, dx = \int_{+\infty}^0 \frac{\ln \frac{1}{t}}{1+\frac{1}{t^2}} \cdot \left( -\frac{1}{t^2} \right) dt = - \int_0^{+\infty} \frac{\ln t}{1+t^2} dt = -I,
+\]
+
+故  $I = 0$ .
+
+\BookExample{4.5.9} 证明:  $\int_0^{+\infty} \frac{dx}{(1+x^2)(1+x^\alpha)}$  与  $\alpha$  无关. (国外赛题)
+
+\BookLead{提示}
+\[
+\begin{aligned} & \int_0^{+\infty} \frac{dx}{(1+x^2)(1+x^\alpha)} \\ &= \int_0^1 \frac{dx}{(1+x^2)(1+x^\alpha)} + \int_1^{+\infty} \frac{dx}{(1+x^2)(1+x^\alpha)} \\ &= \int_1^{+\infty} \frac{dx}{1+x^2}. \end{aligned}
+\]
+
+\BookExample{4.5.10} 求  $\max_{0 \leq s \leq 1} \int_0^1 |\ln|s-t|| dt$ .
+
+\BookLead{解}
+\[
+\begin{aligned} I &= \int_0^1 |\ln|s-t|| dt = - \int_0^s \ln(s-t) dt - \int_s^1 \ln(t-s) dt \\ &= 1 - s \ln s - (1-s) \ln(1-s), \\ I'_s &= \ln \left( \frac{1}{s} - 1 \right). \end{aligned}
+\]
+
+令  $I'_s = 0$ , 得  $s = \frac{1}{2}$ .

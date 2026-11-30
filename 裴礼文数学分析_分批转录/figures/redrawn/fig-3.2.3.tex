@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=9mm]
+\begin{scope}
+\draw[axis] (-.35,0) -- (5.42,0) node[right] {$x$};
+\draw[axis] (0,-1.12) -- (0,2.27) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=.45:4.77,samples=65] plot (\x,{.37*(\x-.45)*(4.77-\x)});
+\coordinate (P) at (2.52,{.37*(2.52-.45)*(4.77-2.52)});
+\draw[edge line] (.45,0) -- (P);
+\draw[guide] (P) -- (2.52,0) (1.485,0) -- (1.485,{.37*(1.485-.45)*(4.77-1.485)});
+\draw[edge line] (1.04,{.37*(1.485-.45)*(4.77-1.485)+.37*(.45+4.77-2*1.485)*(1.04-1.485)}) -- (1.92,{.37*(1.485-.45)*(4.77-1.485)+.37*(.45+4.77-2*1.485)*(1.92-1.485)});
+\node[above] at (P) {$F(x_0)>0$};
+\foreach \x/\l in {.45/a,1.485/\xi,2.52/x_0,4.77/b}{\node[below] at (\x,0) {$\l$};}
+\node at (2.50,-2.17) {(a)};
+\end{scope}
+\begin{scope}[xshift=62mm]
+\draw[axis] (-.35,0) -- (5.42,0) node[right] {$x$};
+\draw[axis] (0,-1.85) -- (0,2.27) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=.45:4.77,samples=65] plot (\x,{-.32*(\x-.45)*(4.77-\x)});
+\coordinate (P) at (2.36,{-.32*(2.36-.45)*(4.77-2.36)});
+\draw[edge line] (P) -- (4.77,0);
+\draw[guide] (P) -- (2.36,0)
+ (3.565,0) -- (3.565,{-.32*(3.565-.45)*(4.77-3.565)});
+\draw[edge line] (3.13,{-.32*(3.565-.45)*(4.77-3.565)-.32*(.45+4.77-2*3.565)*(3.13-3.565)}) -- (4.0,{-.32*(3.565-.45)*(4.77-3.565)-.32*(.45+4.77-2*3.565)*(4.0-3.565)});
+\node[below] at (P) {$F(x_0)<0$};
+\foreach \x/\l in {.45/a,2.36/x_0,3.565/\xi,4.77/b}{\node[above] at (\x,0) {$\l$};}
+\node at (2.50,-2.17) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

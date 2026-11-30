@@ -1,0 +1,22 @@
+\SourceBoundary{455}{437}
+要条件是：对任意趋于 $a$ 的数列 $\{x_n\}$（$x_n\ne a$），有 $f(x_n,y)\rightrightarrows\varphi(y)$（关于 $y\in I$）（$n\to\infty$）。（郑州大学）
+
+\BookLead{证} $1^\circ$ 必要性。（对 $x_n\to a$（$x_n\ne a$），要证明 $n\to\infty$ 时 $f(x_n,y)\rightrightarrows\varphi(y)$（关于 $y\in I$）。即要 $\forall\,\varepsilon>0$，找 $N>0$，使得 $n>N$ 时，有 $|f(x_n,y)-\varphi(y)|<\varepsilon$（$\forall\,y\in I$）。）因已知 $x\to a$ 时 $f(x,y)\rightrightarrows\varphi(y)$（关于 $y\in I$），所以 $\forall\,\varepsilon>0$，$\exists\,\delta>0$，当 $0<|x-a|<\delta$ 时，有 $|f(x,y)-\varphi(y)|<\varepsilon$（$\forall\,y\in I$）。既然 $x_n\ne a$ 且 $x_n\to a$（当 $n\to\infty$ 时），所以对此 $\delta>0$，$\exists\,N>0$，当 $n>N$ 时，有 $0<|x_n-a|<\delta$，从而 $|f(x_n,y)-\varphi(y)|<\varepsilon$（$\forall\,y\in I$）。此即 $f(x_n,y)\rightrightarrows\varphi(y)$（$y\in I$，$n\to\infty$）。
+
+$2^\circ$ 充分性。假设 $x\to a$ 时 $f(x,y)$ 不一致收敛于 $\varphi(y)$（关于 $y\in I$），则 $\exists\,\varepsilon_0>0$，使得 $\forall\,\frac1n>0$，$\exists\,x_n\left(0<|x_n-a|<\frac1n\right)$ 及 $y_n\in I$ 满足 $|f(x_n,y_n)-\varphi(y_n)|\geq\varepsilon_0$。如此我们得到 $x_n\to a$，$x_n\ne a$，但 $f(x_n,y)$ 不一致收敛于 $\varphi(y)$（于 $I$ 上），与已知条件矛盾。
+
+\BookExample*{5.2.5} 证明：若 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在区间 $I$ 上收敛，则 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 上一致收敛的充要条件是：对任意点列 $\{x_n\}\subset I$，有 $\displaystyle\lim_{n\to\infty}r_n(x_n)=0$（其中 $r_n(x)=\displaystyle\sum_{k=n+1}^{\infty}u_k(x)$ 为级数余和）。
+
+证法与\BookLink{ex:5.2.4}{上题}类似，留给读者，并请写出函数序列的相应结果。
+
+\BookLead{注} 本题的充分性的否定形式为：若 $\exists\,\{x_n\}\subset I$ 使得 $r_n(x_n)\not\to0$（$n\to\infty$），则 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 上非一致收敛。
+
+作为该例的一个应用，可见\BookLink{proof:5.2.27:II}{例 5.2.27 之证 II}。
+
+\BookHeading{放大法}
+
+如前所述，放大法在于把级数的余和 $r_n(x)=S(x)-S_n(x)$ 的绝对值进行适当放大，使得在区间 $I$ 上 $|r_n(x)|=|S(x)-S_n(x)|\leq\alpha_n$（$\alpha_n$ 与 $x$ 无关），且 $\alpha_n\to0$（$n\to\infty$），则该级数在所论区间上一致收敛。
+
+实现放大有很多技巧，下面各例分别是通过已知的不等式，求极值，利用已知的余项估计，递推放大等典型方法来实现的。如下例是利用 Cauchy 不等式进行放大。
+
+\BookExample{5.2.6} 若 $f_n(x)$ 在 $[a,b]$ 上可积，$n=1,2,\dots$，且 $f(x)$ 与 $g(x)$ 在 $[a,b]$ 上都可积，$\displaystyle\lim_{n\to\infty}\int_a^b|f_n(x)-f(x)|^2\,dx=0$，设 $h(x)=\displaystyle\int_a^x f(t)g(t)\,dt$，$h_n(x)=\displaystyle\int_a^x f_n(t)g(t)\,dt$，则在 $[a,b]$ 上 $h_n(x)$ 一致收敛于 $h(x)$。（东北师范大学）

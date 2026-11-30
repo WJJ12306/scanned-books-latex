@@ -1,0 +1,47 @@
+\SourcePage{519}{501}
+\[
+= \sum_{n=0}^{\infty} \left[ \frac{(2n-1)!!}{(2n)!!} \right] \frac{\pi}{\alpha^{2n+1}}.
+\]
+
+总之, 
+\[
+\sum_{n=0}^{\infty} \frac{1}{\alpha^{2n+1}} \int_{-1}^1 \frac{x^{2n}}{\sqrt{1-x^2}} dx = \sum_{n=0}^{\infty} \frac{1}{\alpha^{2n+1}} \left[ \frac{(2n-1)!!}{(2n)!!} \pi \right].
+\]
+
+比较  $\alpha$  同次幂的系数, 便得欲证的等式.
+
+现补充证明等式\BookLink{eq:5.3.30:2}{（2）}的合理性. 因级数  $\sum_{n=0}^{\infty} \left( \frac{x}{\alpha} \right)^n \frac{1}{\sqrt{1-x^2}}$  关于  $x$  在  $(-1, 1)$  内闭一致收敛. 所以  $\forall [a, b] \subset (-1, 1)$ , 在  $[a, b]$  上可逐项取积分:
+
+\[
+\int_a^b \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \frac{x^n}{\sqrt{1-x^2}} dx = \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \int_a^b \frac{x^n}{\sqrt{1-x^2}} dx.
+\]
+
+又  $\sum_{n=0}^{\infty} \frac{1}{\alpha^n}$  收敛(自然关于  $a, b \in [-1, 1]$  一致),
+
+\[
+\left| \int_a^b \frac{x^n}{\sqrt{1-x^2}} dx \right| \leq \int_{-1}^1 \frac{|x|^n}{\sqrt{1-x^2}} dx \leq \int_{-1}^1 \frac{dx}{\sqrt{1-x^2}} = \pi \quad (a, b \in [-1, 1], n \in \mathbf{N}),
+\]
+
+即对于  $a, b \in [-1, 1], n \in \mathbf{N}$  一致有界. 故以 $\pi\sum_{n=0}^\infty \alpha^{-n}$ 为控制级数，由 Weierstrass 判别法, 级数  $\sum_{n=0}^{\infty} \frac{1}{\alpha^n} \int_a^b \frac{x^n}{\sqrt{1-x^2}} dx$ 
+
+关于  $a, b \in [-1, 1]$  一致收敛, 从而可逐项取极限:
+
+\[
+\begin{aligned} & \int_{-1}^1 \left( \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \frac{x^n}{\sqrt{1-x^2}} \right) dx \\ &= \lim_{\substack{a\to-1^+\\b\to1^-}} \int_a^b \left( \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \frac{x^n}{\sqrt{1-x^2}} \right) dx\\&=\lim_{\substack{a\to-1^+\\b\to1^-}} \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \int_a^b \frac{x^n}{\sqrt{1-x^2}} dx \\ &= \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \lim_{\substack{a\to-1^+\\b\to1^-}} \int_a^b \frac{x^n}{\sqrt{1-x^2}} dx = \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \int_{-1}^1 \frac{x^n}{\sqrt{1-x^2}} dx. \end{aligned}
+\]
+
+证毕.
+
+\BookHeading{b. 证明不等式}
+
+幂级数是表达函数的重要工具, 因此也可应用于证明不等式. 如
+\BookExample*{5.3.31} 证明不等式  $e^x + e^{-x} \leq 2e^{\frac{x^2}{2}}, x \in (-\infty, +\infty)$ . (中山大学)
+
+\BookLead{证} 因  $e^x + e^{-x} = 2 \operatorname{ch} x = 2 \sum_{n=0}^{\infty} \frac{x^{2n}}{(2n)!}, 2e^{\frac{x^2}{2}} = 2 \sum_{n=0}^{\infty} \frac{x^{2n}}{(2n)!!},$ 
+
+而  $\frac{x^{2n}}{(2n)!} \leq \frac{x^{2n}}{(2n)!!},$  故  $e^x + e^{-x} \leq 2e^{\frac{x^2}{2}}.$ 
+
+\BookHeading{c. 近似计算}
+
+幂级数常常用于近似计算. 如
+\BookExample*{5.3.32} 求  $\pi$  的近似值, 计算到小数点后第三位(误差不超过  $10^{-3}$ ). (安徽大学)

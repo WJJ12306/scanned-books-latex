@@ -1,0 +1,57 @@
+\SourcePage{341}{323}
+
+1）$F(x)$ 对任何 $x$ 有连续导数；
+
+2）在任意闭区间 $[a,b]$ 上，当 $\delta$ 足够小时，可使 $F(x)$ 与 $f(x)$ 一致逼近（即任给 $\varepsilon>0$，对一切 $x\in[a,b]$，均有 $|F(x)-f(x)|<\varepsilon$）。（华东师范大学）
+
+\BookLead{提示} 1）令 $u=x+t$，知 $F(x)=\frac1{2\delta}\int_{x-\delta}^{x+\delta} f(u)\,\mathrm{d}u$。又因 $f$ 连续，故 $F'(x)=\frac1{2\delta}[f(x+\delta)-f(x-\delta)]$ 也连续。
+
+2）由 $f$ 连续知，$f$ 在 $[a-1,b+1]$ 上一致连续，故 $\forall\varepsilon>0$，存在 $\delta_0\in(0,1]$，当 $|\xi|<\delta_0$、$x\in[a,b]$ 时，有 $|f(x+\xi)-f(x)|<\varepsilon$。取 $0<\delta<\delta_0$，由积分中值定理，对某个 $\xi\in[-\delta,\delta]$ 有
+\[
+|F(x)-f(x)|=\left|\frac1{2\delta}\int_{-\delta}^{\delta}f(x+t)\,\mathrm{d}t-f(x)\right|
+=|f(x+\xi)-f(x)|<\varepsilon.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.15} $[a,b]$ 上的连续函数序列 $\varphi_1,\varphi_2,\dots,\varphi_n,\dots$ 满足 $\int_a^b\varphi_n^2(x)\,\mathrm{d}x=1$，证明：存在自然数 $N$ 及定数 $c_1,c_2,\dots,c_N$，使
+\[
+\sum_{k=1}^N c_k^2=1,\qquad
+\max_{x\in[a,b]}\left|\sum_{k=1}^N c_k\varphi_k(x)\right|>100.
+\]
+（扬州师范学院）
+
+\BookLead{提示} 可对 $\int_a^b[\varphi_1^2(x)+\cdots+\varphi_N^2(x)]\,\mathrm{d}x=N$ 应用积分中值定理。
+
+\BookLead{再提示} 因 $\exists\,\xi\in[a,b]$，使得 $\sum_{i=1}^N\varphi_i^2(\xi)=\frac N{b-a}$。取 $N>100^2(b-a)$，令 $c_i=\sqrt{\frac{b-a}N}\varphi_i(\xi)$（$i=1,2,\dots,N$），则 $\sum_{i=1}^Nc_i^2=1$ 且 $\sum_{i=1}^Nc_i\varphi_i(\xi)>100$。
+
+\BookExercise{4.3.16} 按牛顿二项式展开及代换 $x=\sin t$ 两种方法计算积分 $\int_0^1(1-x^2)^n\,\mathrm{d}x$（$n$ 为正整数）。并由此说明：
+\[
+1-\frac{C_n^1}3+\frac{C_n^2}5-\frac{C_n^3}7+\cdots+
+\frac{(-1)^{n-1}}{2n-1}C_n^{n-1}+\frac{(-1)^n}{2n+1}
+=\frac{(2n)!!}{(2n+1)!!}.
+\]
+
+\BookExercise{4.3.17} 设在 $(0,\frac\pi2)$ 内连续函数 $f(x)>0$，且满足 $f^2(x)=\int_0^x f(t)\frac{\tan t}{\sqrt{1+2\tan^2t}}\,\mathrm{d}t$，求 $f(x)$ 的初等函数表达式。（复旦大学）
+
+\BookLead{提示} 两端同时对 $x$ 求导。
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.18} 设 $\lim_{x\to0}\frac1{bx-\sin x}\int_0^x\frac{t^2}{\sqrt{a+t^2}}\,\mathrm{d}t=1$，试求正常数 $a$ 与 $b$。（华中师范大学）
+
+\begin{flushright}
+$\langle a=4,\ b=1\rangle$
+\end{flushright}
+
+\BookLead{提示} 可用 $\frac00$ 型 L'Hospital 法则。
+
+\BookLead{再提示}
+\[
+1=\text{原极限}\overset{\text{L'Hospital 法则}}{=}
+\lim_{x\to0}\frac{\dfrac{x^2}{\sqrt{a+x^2}}}{b-\cos x}
+=\begin{cases}
+0,&b\ne1\text{（矛盾）},\\
+\displaystyle\lim_{x\to0}\frac{\dfrac{x^2}{\sqrt{a+x^2}}}{\tfrac12x^2}
+=\dfrac2{\sqrt a},&b=1.
+\end{cases}
+\]
+故 $\sqrt a=2,\ a=4,\ b=1$。
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.19} 求 $\lim_{x\to+\infty}\int_x^{x+2}t\left(\sin\frac3t\right)f(t)\,\mathrm{d}t$，其中 $f(x)$ 可微，且已知 $\lim_{t\to+\infty}f(t)=1$。（中国科学技术%

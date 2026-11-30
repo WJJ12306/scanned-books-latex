@@ -1,0 +1,38 @@
+\SourceBoundary{323}{305}
+$[0,+\infty)$ 上 $\int_0^x f(t)\,\mathrm{d}t\equiv0$。由 $f$ 连续，直接对这个恒等式求导得 $f(x)\equiv0$。零函数满足原式，因此即为所求。
+
+巧用极值原理
+
+\BookExample*{4.3.34} 设 $f(x)$ 在 $\mathbf R$ 上连续，又 $\varphi(x)=f(x)\int_0^x f(t)\,\mathrm{d}t$ 单调递减，证明：$f(x)\equiv0$，$x\in\mathbf R$。（上海交通大学）
+
+\BookLead{证} 已知
+\[
+\varphi(x)=f(x)\int_0^x f(t)\,\mathrm{d}t
+=\left[\frac12\left(\int_0^x f(t)\,\mathrm{d}t\right)^2\right]'
+\]
+单调不增，且 $\varphi(0)=0$。故函数 $F(x)=\frac12\left(\int_0^x f(t)\,\mathrm{d}t\right)^2$ 的导数满足
+\[
+F'(x)\begin{cases}
+\geq0,&\text{当 }x<0\text{ 时，}\\
+=0,&\text{当 }x=0\text{ 时，}\\
+\leq0,&\text{当 }x>0\text{ 时。}
+\end{cases}
+\]
+由此 $F(x)$ 在 $x=0$ 处取最大值，即 $0\leq F(x)\leq F(0)=0$。因此，$\int_0^x f(t)\,\mathrm{d}t\equiv0$。
+
+因 $f(x)$ 连续，故 $f(x)=\left(\int_0^x f(t)\,\mathrm{d}t\right)'=0$（$\forall x\in\mathbf R$）。
+
+被积函数零点问题
+
+\BookExample*{4.3.35} 设 $f(x)$ 在 $[a,b]$ 上连续，且 $\int_a^b f(x)\,\mathrm{d}x=0$，$\int_a^b xf(x)\,\mathrm{d}x=0$。证明：至少存在两点 $x_1,x_2\in(a,b)$，使得 $f(x_1)=f(x_2)=0$。（湖北大学）
+
+\BookLead{证} $1^\circ$（利用 Rolle 定理）记 $F(x)=\int_a^x f(t)\,\mathrm{d}t$，则有 $F(a)=F(b)=0$，因此存在 $x_1\in(a,b)$，使得 $f(x_1)=F'(x_1)=0$。
+
+$2^\circ$ 假若 $x\in(a,b)$ 且 $x\ne x_1$ 时 $f(x)>0$，则 $F'(x)>0$（$x\ne x_1$），分别在 $(a,x_1)$ 和 $(x_1,b)$ 上严格递增，故 $0=F(a)<F(x_1)<F(b)=0$，矛盾。类似可证 $f(x)<0$ 对所有这样的 $x$ 也不可能。
+
+$3^\circ$ 有 $2^\circ$ 的结论，就可断言 $f(x)$ 必有第二个零点，因为不然的话，$f(x)$ 在 $(a,x_1)$ 和 $(x_1,b)$ 内均不能变号，且 $x_1$ 的两侧只能异号，从而 $(x-x_1)f(x)$ 在 $x_1$ 两侧保持同号，于是
+\[
+0\ne\int_a^b(x-x_1)f(x)\,\mathrm{d}x
+=\int_a^b xf(x)\,\mathrm{d}x-x_1\int_a^b f(x)\,\mathrm{d}x=0,
+\]
+矛盾。

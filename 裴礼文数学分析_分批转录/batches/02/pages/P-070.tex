@@ -1,0 +1,57 @@
+\SourcePage{070}{52}
+\[
+\frac{f(x+nT)-f(x+(n-1)T)}{g(x+nT)-g(x+(n-1)T)}>2M.
+\]
+由此
+\[
+\begin{aligned}
+f(x+nT)&>f(x+(n-1)T)+2M[g(x+nT)-g(x+(n-1)T)]
+ \quad\text{（反复使用此式）}\\
+&>f(x+(n-2)T)+2M[g(x+(n-1)T)-g(x+(n-2)T)]\\
+&\quad+2M[g(x+nT)-g(x+(n-1)T)]\\
+&>\cdots\\
+&>f(x)+2M[g(x+T)-g(x)]+\cdots+2M[g(x+nT)-g(x+(n-1)T)]\\
+&=f(x)+2M[g(x+nT)-g(x)].
+\end{aligned}
+\]
+两边同时除以 $g(x+nT)$，
+\[
+\frac{f(x+nT)}{g(x+nT)}>2M+\frac{f(x)-2Mg(x)}{g(x+nT)}.
+\]
+注意到 $f(x)-2Mg(x)$ 在 $[A,A+T]$ 上有界，而 $g(x+nT)\to+\infty$，
+所以存在正整数 $N$，$n\ge N$ 时，对 $x\in[A,A+T]$ 均有
+$\dfrac{f(x)-2Mg(x)}{g(x+nT)}>-M$，于是
+\[
+\frac{f(x+nT)}{g(x+nT)}>2M-M=M.
+\]
+因 $\forall y>A+NT$，存在整数 $n\ge N$ 及 $x\in[A,A+T]$，使得 $y=x+nT$。故
+\[
+\frac{f(y)}{g(y)}=\frac{f(x+nT)}{g(x+nT)}>M.
+\]
+此即表明
+\[
+\lim_{x\to+\infty}\frac{f(x)}{g(x)}=+\infty.
+\]
+
+3\ensuremath{^\circ} $l=-\infty$ 的情况，可考虑 $-f(x)$ 化为\BookLink{sol:thm:1.4:1p:2}{2°}的情况。
+
+对 $\dfrac00$ 型的 Stolz 公式，有类似的推广。
+
+\phantomsection\label{thm:1.4:2p}
+\BookLead{定理 $2'$（$\dfrac00$ 型）} 设 $T>0$，且
+
+1）$0<g(x+T)<g(x)\ (\forall x\ge a)$；
+
+2）$\displaystyle\lim_{x\to+\infty} f(x)=\lim_{x\to+\infty}g(x)=0$；
+
+3）$\displaystyle\lim_{x\to+\infty}\frac{f(x+T)-f(x)}{g(x+T)-g(x)}=l$，
+
+则 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)}=l$（其中 $l$ 为有限数，或 $+\infty$，或 $-\infty$）。
+
+有些问题，用上述定理可变得十分容易。如
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.4.5}\textbf{* 例 1.4.5}\quad
+（Cauchy 定理）若 $f$ 在 $(a,+\infty)$ 内有定义，且内闭有界（即 $\forall[\alpha,\beta]\subset(a,+\infty)$，$f$ 在 $[\alpha,\beta]$ 上有界），则
+
+1）若右端极限存在（有限或有符号的无穷），则左端极限存在，且
+$\displaystyle\lim_{x\to+\infty}\frac{f(x)}x=\lim_{x\to+\infty}[f(x+1)-f(x)]$；

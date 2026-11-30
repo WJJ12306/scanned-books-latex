@@ -1,0 +1,58 @@
+\SourcePage{313}{295}
+\[
+I_1=\int_a^c(c-x)f(x)\,\mathrm{d}x
+\overset{\text{令 }c-x=t}{=}-\int_h^0tf(c-t)\,\mathrm{d}t
+=\int_0^h tf(c-t)\,\mathrm{d}t\quad\left(h=\frac{b-a}{2}\right),
+\]
+\[
+I_2=\int_c^b(c-x)f(x)\,\mathrm{d}x
+\overset{\text{令 }x-c=t}{=}\int_0^h-tf(t+c)\,\mathrm{d}t.
+\]
+故 $I=I_1+I_2=\int_0^h t[f(c-t)-f(c+t)]\,\mathrm{d}t\leq0$（因 $f$ 递增）。
+
+\BookLink{eq:exercise:4.3:monotone:2:2}{式（2）}获证，亦即\BookLink{eq:exercise:4.3:monotone:2:1}{式（1）}成立。
+
+\BookExample{4.3.16} 设 $a,b>0$，$f(x)\geq0$，且 $f(x)$ 在 $[a,b]$ 上可积，$\int_a^b xf(x)\,\mathrm{d}x=0$。试证：
+\[
+\int_a^b x^2f(x)\,\mathrm{d}x\leq ab\int_a^b f(x)\,\mathrm{d}x.
+\]
+\BookLead{提示} $\int_a^b [(x+a)(b-x)]f(x)\,\mathrm{d}x\geq0$。
+
+\BookExample{4.3.17} 设 $f(x)$ 与 $g(x)$ 在 $[a,b]$ 上可积且为\emph{拟序}的，即对任意 $x_1,x_2\in[a,b]$，有
+\begin{equation*}
+(f(x_1)-f(x_2))(g(x_1)-g(x_2))\geq0.
+\BookTag{ex:4.3.17}{1}
+\end{equation*}
+试证：
+\begin{equation*}
+\int_a^b f(x)\,\mathrm{d}x\int_a^b g(x)\,\mathrm{d}x
+\leq(b-a)\int_a^b f(x)g(x)\,\mathrm{d}x.
+\BookTag{ex:4.3.17}{2}
+\end{equation*}
+
+\BookLead{提示} 在\BookLink{eq:ex:4.3.17:1}{式（1）}里先对 $x_1$ 于 $[a,b]$ 上取积分，然后对 $x_2$ 在 $[a,b]$ 上取积分。
+
+\BookLead{注} 若将\BookLink{eq:ex:4.3.17:1}{式（1）}里的不等号反向，则 $f,g$ 称为\emph{反序}的。若 $f,g$ 反序，则\BookLink{eq:ex:4.3.17:2}{式（2）}不等号反向。
+
+该题是著名的 Чебышев 定理的积分形式。其级数形式见下一节\BookLink{exercise:4.4.10}{习题 4.4.10}。
+
+\BookExample{4.3.18} 设 $f'(x)$ 在 $[a,b]$ 上连续。试证
+\[
+\max_{a\leq x\leq b}|f(x)|\leq\left|\frac1{b-a}\int_a^b f(x)\,\mathrm{d}x\right|+\int_a^b|f'(x)|\,\mathrm{d}x.
+\]
+\BookLead{提示} 存在 $\xi,x_0\in[a,b]$ 使得 $|f(\xi)|=\left|\frac1{b-a}\int_a^b f(x)\,\mathrm{d}x\right|$，
+\[
+\max_{a\leq x\leq b}|f(x)|=|f(x_0)|=\left|\int_\xi^{x_0} f'(t)\,\mathrm{d}t+f(\xi)\right|.
+\]
+
+\BookHeading{c. 在不等式两端取变限积分证明新的不等式}
+
+\BookExample*{4.3.19} 证明：$x>0$ 时，$x-\frac{x^3}{6}<\sin x<x-\frac{x^3}{6}+\frac{x^5}{120}$。（吉林大学）
+
+\BookLead{证} 已知 $\cos x\leq1$（$x>0$，只有 $x=2n\pi$ 时等号才成立）。在此式两端同时取 $[0,x]$ 上的积分，得 $\sin x<x$（$x>0$）。
+
+再次取 $[0,x]$ 上的积分，得 $1-\cos x<\frac{x^2}{2}$（$x>0$）。
+
+第三次取 $[0,x]$ 上的积分，得 $x-\sin x<\frac{x^3}{6}$，即 $x-\frac{x^3}{6}<\sin x$（$x>0$）。
+
+继续在 $[0,x]$ 上积分两次，可得 $\sin x<x-\frac{x^3}{6}+\frac{x^5}{120}$。证毕。

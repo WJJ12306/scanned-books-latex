@@ -1,0 +1,70 @@
+\SourcePage{294}{276}
+由\BookLink{eq:ex:4.2.14:2}{式（2）}，对任意分划  $T: a = x_0 < x_1 < \cdots < x_n = b$ , 当  $\lambda = \max(x_i - x_{i-1}) < \delta$  时, 有
+
+\[
+\left| \sum_{i=1}^n f(\xi_{1i})\Delta x_i-\sum_{i=1}^n f(\xi_{2i})\Delta x_i \right| = \left| \sum_{i=1}^n [f(\xi_{1i}) - f(\xi_{2i})] \Delta x_i \right| < \frac{\epsilon}{2}.
+\]
+
+取上确界
+
+\[
+\omega_i = \sup\bigl\{|f(\xi_{1i})-f(\xi_{2i})|:\ \xi_{1i},\xi_{2i}\in[x_{i-1},x_i]\bigr\},
+\]
+
+则由上式知
+
+\[
+\sum_{i=1}^n \omega_i \Delta x_i \leq \frac{\epsilon}{2} < \epsilon.
+\]
+
+根据\BookLink{thm:4.2:1}{定理 1} 的充要条件, 知:  $f(x)$  在  $[a, b]$  上可积,  $\lim_{\lambda(\Delta) \rightarrow 0} \sum f(\xi_i) \Delta x_i$  收敛.
+
+\BookLead{\textsuperscript{new}\,练习} 设  $f(x)$  在  $[0, a]$  上二次可导,  $f(0) = f'(0) = f'(a) = 0$ ,  $f(a) = 1$ , 且  $\forall x \in [0, a]$  有  $|f''(x)|\le1$ ;
+
+\[
+g(x) = \begin{cases} x, & 0 \leq x \leq \frac{a}{2}, \\ a-x, & \frac{a}{2} < x \leq a. \end{cases}
+\]
+
+试证:
+
+1） $[0, a]$  上,  $f'(x) \leq g(x)$ ;
+2） $\exists x_0 \in [0, a]$ , 使得  $f'(x_0) < g(x_0)$ ;
+3） $a > 2$ . (南开大学)
+
+\BookLead{证}1）对 $0<x\le a/2$，应用 Lagrange 定理，
+\[
+f'(x)=f'(x)-f'(0)=f''(\xi)x\le x=g(x)
+\quad(0<\xi<x).
+\]
+同理，对 $a/2\le x<a$，
+\[
+f'(x)=f'(x)-f'(a)=-f''(\eta)(a-x)\le a-x=g(x)
+\quad(x<\eta<a).
+\]
+两端点直接由题设验证。
+
+2) 若结论不成立, 则  $f'(x) = g(x)$ , 推得  $f''\left(\frac{a}{2}\right)$  不存在, 矛盾.
+
+3) 根据 1) 和 2),  $f'(x)$  和  $g(x)$  符合\BookLink{ex:4.2.12:note:2}{例 4.2.12 注 2）} 的条件, 因此
+
+\[
+1=\left.f(x)\right|_0^a=\int_0^a f'(x)\,dx<\int_0^a g(x)\,dx
+=\left.\frac{x^2}{2}\right|_0^{a/2}
+-\left.\frac{(a-x)^2}{2}\right|_{a/2}^a=\frac{a^2}{4}.
+\]
+
+因  $a$  为正, 由此即得:  $a > 2$ . (证毕.)
+
+\BookHeading{\textsuperscript{new}\,※附：积分定义的简化}
+
+\BookLead{引言} 众所周知, 两三角形, 边、角分别相等, 共有 6 个等式, 但判断两三角形全等, 一般只需 3 个即可 (工作量减少一半). 定积分的定义有两个任意性:“分划  $T$  任意”“ $\xi_i$  的选法任意”. 能否只用一个任意性? 回答是肯定的.
+
+\BookHeading{积分定义简化之一：}
+
+——取消分划的任意性 (只用“等分法”), 保留  $\xi_i$  选法的任意性.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.2.15}\textsuperscript{new}\,※\textbf{例 4.2.15}\quad (积分的等价定义(一)) 如下三条等价:
+
+(i) (按原定义)  $f(x)$  在  $[a, b]$  上可积, 且  $\int_a^b f(x) dx = I$ ; (含两个任意性)
+
+(ii) (按等分定义) 将 $[a,b]$ 作 $n$ 等分,  $d_i = a + i \frac{b-a}{n} (i = 1, 2, \cdots, n)$ , 任取  $\xi_i \in [d_{i-1}, d_i]$ , 作积分和:  $\sum_{i=1}^n f(\xi_i) \frac{b-a}{n}$ , 则

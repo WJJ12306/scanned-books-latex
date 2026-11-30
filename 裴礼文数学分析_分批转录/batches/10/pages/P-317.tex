@@ -1,0 +1,67 @@
+\SourcePage{317}{299}
+\BookHeading{用积分解函数方程}
+
+\BookExample{4.3.23} 设 $f(x)$ 在任意有限区间上可积且满足方程
+\begin{equation*}
+f(x+y)=f(x)+f(y).
+\BookTag{ex:4.3.23}{1}
+\end{equation*}
+试证：$f(x)=ax$，其中 $a=f(1)$。
+
+\BookLead{证} 要证 $f(x)=ax$，当 $x\ne0$ 时即要证 $\frac{f(x)}x\equiv\text{常数}$，或对任意 $x,y\ne0$，有 $\frac{f(x)}x=\frac{f(y)}y$，亦即
+\begin{equation*}
+f(x)y=xf(y).
+\BookTag{ex:4.3.23}{2}
+\end{equation*}
+为此在已知方程 $f(t+y)=f(t)+f(y)$ 两边对 $t$ 取积分：
+\begin{equation*}
+\int_0^x f(t+y)\,\mathrm{d}t=\int_0^x f(t)\,\mathrm{d}t+f(y)\cdot x.
+\BookTag{ex:4.3.23}{3}
+\end{equation*}
+但
+\[
+\int_0^x f(t+y)\,\mathrm{d}t=\int_y^{x+y} f(u)\,\mathrm{d}u
+=\int_0^{x+y}f(t)\,\mathrm{d}t-\int_0^y f(t)\,\mathrm{d}t,
+\]
+故由\BookLink{eq:ex:4.3.23:3}{式（3）}知
+\[
+xf(y)=\int_0^{x+y}f(t)\,\mathrm{d}t-\int_0^y f(t)\,\mathrm{d}t-\int_0^x f(t)\,\mathrm{d}t.
+\]
+此式右端 $x,y$ 以对称的形式出现，$x,y$ 互换知 $xf(y)=yf(x)$，从而
+\begin{equation*}
+f(x)=ax\quad\text{（当 }x\ne0\text{ 时）}.
+\BookTag{ex:4.3.23}{4}
+\end{equation*}
+在\BookLink{eq:ex:4.3.23:1}{（1）}中令 $x=0,y=1$，得 $f(0)=0$。可见\BookLink{eq:ex:4.3.23:4}{式（4）}对于 $x=0$ 也成立。最后，在\BookLink{eq:ex:4.3.23:4}{（4）}中令 $x=1$，可得 $a=f(1)$。证毕。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:trapezoid}\textsuperscript{new}\,\textbf{练习}\quad
+设 $f(x)$ 在 $[a,b]$ 上可积，且对任意 $a\leq\alpha<\beta\leq b$，有
+\[
+\frac1{\beta-\alpha}\int_\alpha^\beta f(t)\,\mathrm{d}t=\frac{f(\beta)+f(\alpha)}2
+\]
+（任一内闭区间：积分均值等于端点值的平均）。求证：$f(x)=kx+c$（其中 $k,c$ 为常数）。
+
+\BookLead{提示} （$\forall x\in[a,b]$）根据已知条件可写出如下两式（两式相加即得），端点处的空区间恒等式也成立：
+\[
+\int_a^x f(t)\,\mathrm{d}t=\frac{x-a}2[f(a)+f(x)],\qquad
+\int_x^b f(t)\,\mathrm{d}t=\frac{b-x}2[f(x)+f(b)].
+\]
+\[
+f(x)=kx+c,\quad\text{其中 }k=\frac{f(b)-f(a)}{b-a},\quad
+c=\frac{af(a)-bf(b)}{b-a}+\frac2{b-a}\int_a^b f(t)\,\mathrm{d}t.
+\]
+
+函数线性相关的充要条件。
+
+\BookLead{定义} 设 $f_1(x),f_2(x),\ldots,f_n(x)$ 在 $[a,b]$ 上有定义。那么，当且仅当存在不全为零的常数 $c_1,c_2,\ldots,c_n$，使得
+\[
+\sum_{i=1}^n c_i f_i(x)\equiv0\quad(\forall x\in[a,b])
+\]
+成立时，函数 $f_1(x),f_2(x),\ldots,f_n(x)$ 称为在 $[a,b]$ 上\textbf{线性相关}，否则称为\textbf{线性无关}。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.24}*\enspace*\,\textbf{例 4.3.24}\quad
+设 $f_1(x),f_2(x),\ldots,f_n(x)$ 在 $[a,b]$ 上连续，记
+\[
+a_{ij}=\int_a^b f_i(x)f_j(x)\,\mathrm{d}x\quad(i,j=1,2,\ldots,n),
+\]
+试证：函数 $f_1(x),f_2(x),\ldots,f_n(x)$ 在 $[a,b]$ 上线性相关的充要条件是行列式

@@ -1,0 +1,59 @@
+\SourcePage{787}{769}
+\BookLead{再提示} $V = \iiint_V dx dy dz = \int_{-b}^b dz \iint_{D_z} dy dx$ , 其中
+
+\[
+\iint_{D_z} dy\,dx=\text{圆环 } D_z \text{ 的面积} = \pi r_2^2 - \pi r_1^2,
+\]
+
+\[
+r_2 = \text{大圆半径} = a + \sqrt{b^2 - z^2}, \quad r_1 = \text{小圆半径} = a - \sqrt{b^2 - z^2}.
+\]
+
+故 
+\[
+V = \pi \int_{-b}^b [(a + \sqrt{b^2 - z^2})^2 - (a - \sqrt{b^2 - z^2})^2] dz = 4a\pi \int_{-b}^b \sqrt{b^2 - z^2} dz
+\]
+
+\[
+\overset{z=b\sin\theta}{=} 8a\pi b^2 \int_0^{\frac{\pi}{2}} \cos^2 \theta d\theta = 4a\pi b^2 \int_0^{\frac{\pi}{2}} (1 + \cos 2\theta) d\theta = 2ab^2 \pi^2.
+\]
+
+\BookLead{解} 在  $xOz$  平面上, 在圆  $(x - a)^2 + z^2 \leq b^2$  内任一点  $(x, z)$  处取任意小的面积元素  $d\sigma$ , 绕  $z$  轴旋转所得旋转体体积为  $2\pi x d\sigma$ . 故此圆的旋转体体积
+
+\[
+V = \iint_{(x-a)^2 + z^2 \leq b^2} 2\pi x d\sigma = 2\pi \int_0^{2\pi} d\theta \int_0^b (a + r \cos \theta) r dr \quad (x = a + r \cos \theta, z = r \sin \theta)
+\]
+
+\[
+= 2ab^2 \pi^2.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.22} 底半径为  $a$ , 高为  $H$  的无盖圆柱容器, 倾斜地支放在桌面上, 其轴线与桌面成  $45^\circ$  角, 试就  $a, H$  的不同情况, 求容器的最大贮水量. (北京大学)
+
+\BookLead{提示} （如\BookLink{fig:7.2.46}{图 7.2.46}） 可取圆柱底面中心作原点, 对称轴作  $z$  轴, 斜朝上与桌面法线成  $45^\circ$  角,  令 $x$ 轴平行于桌面，$y$ 轴沿桌面向上法线在圆柱底面上的投影方向。 这时容器的最高水位水平面方程可写为  $z + y = H - a$ .
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.46}
+\includegraphics[width=.79\linewidth,height=.24\textheight,keepaspectratio]{figures/redrawn/fig-7.2.46.pdf}\\
+{\small 图 7.2.46}
+\end{minipage}
+\end{center}
+
+\BookLead{再提示} （1） 当  $H \geq 2a$  时, 最大贮水量(取柱面坐标)
+
+\[
+V = \int_0^{2\pi} d\theta \int_0^a r dr \int_0^{H-a-r \cos \theta} dz = \pi a^2 (H - a).
+\]
+
+(2) 当  $H < 2a$  时, (用直角坐标, 采用投影法或截面法) 最大贮水量
+
+\[
+\begin{aligned}
+V &=2\int_{-a}^{H-a} dy \int_0^{\sqrt{a^2-y^2}} dx \int_0^{H-a-y} dz\\
+&=2\int_{-a}^{H-a} \sqrt{a^2-y^2} (H - a - y) dy\\
+&=2(H-a) \int_{-a}^{H-a} \sqrt{a^2-y^2} dy + \int_{-a}^{H-a} \sqrt{a^2-y^2} d(a^2-y^2)\\
+&=a^2(H - a) \left( \sin^{-1} \frac{H-a}{a} + \frac{\pi}{2} \right) + (H - a)^2 \sqrt{2Ha - H^2} + \frac{2}{3} (2Ha - H^2)^{3/2}.
+\end{aligned}
+\]

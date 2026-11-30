@@ -1,0 +1,77 @@
+\SourcePage{327}{309}
+\[
+\left\langle 0\ (m=1,2\text{ 或 }m\leq0),\ \frac13\ (m=3),\
++\infty\ (m>3)\right\rangle
+\]
+
+\BookLead{提示}
+\[
+\begin{aligned}
+\lim_{x\to+\infty}x^m\int_0^{1/x}\sin t^2\,\mathrm{d}t
+&=\lim_{u\downarrow0}\frac{\int_0^u\sin t^2\,\mathrm{d}t}{u^m}\\
+&\overset{\text{L'Hospital 法则}}{=}
+\lim_{u\downarrow0}\frac{\sin u^2}{m u^{m-1}}
+=\lim_{u\downarrow0}\frac1m u^{3-m}\quad(m=1,2,3).
+\end{aligned}
+\]
+由 $m=3$ 时的极限 $\frac13$ 知积分等价于 $\frac13u^3$，再乘 $u^{-m}$ 即得其余各情形。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:variable:2}\textbf{练习 2}\quad
+设 $f(x)=\int_x^{x^2}(1+\frac1{2t})^t\sin\frac1{\sqrt{t}}\,\mathrm{d}t$（$x>0$），求 $\lim_{n\to\infty}f(n)\sin\frac1n$。（福建师范大学）
+
+\BookLead{提示} 先求相应的函数极限，再取 $x=n$。由 $\sin(1/x)\sim1/x$，
+\[
+\begin{aligned}
+\lim_{x\to+\infty}\frac{f(x)}x
+&=\lim_{x\to+\infty}\frac1x\int_x^{x^2}\left(1+\frac1{2t}\right)^t\sin\frac1{\sqrt{t}}\,\mathrm{d}t\\
+&\overset{\text{L'Hospital 法则}}{=}
+\lim_{x\to+\infty}\left[2x\left(1+\frac1{2x^2}\right)^{x^2}\sin\frac1{\sqrt{x^2}}
+-\left(1+\frac1{2x}\right)^x\sin\frac1{\sqrt{x}}\right]\\
+&=2e^{1/2}.
+\end{aligned}
+\]
+故 $\lim_{n\to\infty}f(n)\sin\frac1n=2e^{1/2}$。
+
+\BookHeading{\textsuperscript{new}\,\BookPrintMark{☆}\,五、（第一）积分中值定理}
+
+注意：因为一般不讲第二积分中值定理，因此说积分中值定理，就是指第一积分中值定理。
+
+\BookFirstLine（\textbf{第一积分中值定理}）设 $f(x)$ 是 $[a,b]$ 上的连续函数，$a<b$，则存在 $\xi\in[a,b]$ 使得
+\begin{equation*}
+f(\xi)=\frac1{b-a}\int_a^b f(x)\,\mathrm{d}x,
+\BookTag{sec:4.3:mean1}{A}
+\end{equation*}
+亦即
+\[
+\int_a^b f(x)\,\mathrm{d}x=f(\xi)\int_a^b\mathrm{d}x=f(\xi)(b-a)
+\quad(m\leq f(\xi)\leq M),
+\]
+其中 $m$、$M$ 为 $f$ 在 $[a,b]$ 上的最小值、最大值。
+
+\noindent（强化形式）存在 $\xi\in(a,b)$ 使得
+\begin{equation*}
+f(\xi)=\frac1{b-a}\int_a^b f(x)\,\mathrm{d}x,
+\BookTag{sec:4.3:mean1}{B}
+\end{equation*}
+亦即
+\[
+\int_a^b f(x)\,\mathrm{d}x=f(\xi)\int_a^b\mathrm{d}x=f(\xi)(b-a).
+\]
+若 $f$ 不恒为常数，此时 $m<f(\xi)<M$。
+
+\noindent（推广形式）设 $f(x)$ 在 $[a,b]$ 上连续，$g(x)$ 在 $[a,b]$ 上可积，且不变号，则存在 $\xi\in(a,b)$ 使得
+\begin{equation*}
+\int_a^b f(x)g(x)\,\mathrm{d}x=f(\xi)\int_a^b g(x)\,\mathrm{d}x.
+\BookTag{sec:4.3:mean1}{C}
+\end{equation*}
+注意：当 $g(x)\equiv1$ 时，回到\BookLink{eq:sec:4.3:mean1:B}{式（B）}的情况。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.42}\textsuperscript{new}\,*\enspace*\,\textbf{例 4.3.42}\quad
+证明（第一）积分中值定理：\BookLink{eq:sec:4.3:mean1:A}{公式（A）}、\BookLink{eq:sec:4.3:mean1:B}{（B）}、\BookLink{eq:sec:4.3:mean1:C}{（C）}。
+
+\BookLead{证} $1^\circ$ 回顾\BookLink{eq:sec:4.3:mean1:A}{公式（A）}的证明：因 $f(x)$ 连续，故 $f(x)$ 有最大值和最小值（记为 $M$ 和 $m$），
+\begin{equation*}
+m=\frac1{b-a}\int_a^b m\,\mathrm{d}x\leq\frac1{b-a}\int_a^b f(x)\,\mathrm{d}x
+\leq\frac1{b-a}\int_a^b M\,\mathrm{d}x=M,
+\BookTag{ex:4.3.42}{1}
+\end{equation*}

@@ -1,0 +1,58 @@
+\SourcePage{325}{307}
+2）在区间 $I$ 上，若函数 $f$ 在积分所涉及的区间连续，$\psi(x)$ 和 $\varphi(x)$ 可导，则 $F(x)\equiv\int_{\varphi(x)}^{\psi(x)} f(t)\,\mathrm{d}t$ 在 $I$ 上也可导，且 $F'(x)=f(\psi(x))\cdot\psi'(x)-f(\varphi(x))\cdot\varphi'(x)$（$x\in I$）。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.39}\textsuperscript{new}\,\textbf{例 4.3.39}\quad
+设 $f(x)=\int_x^{x^2}\frac1t\ln\frac{t-1}{32}\,\mathrm{d}t$（$x\in(1,+\infty)$）。问函数 $f(x)$ 在何处取最小值？（中国科学技术大学）
+
+\BookLead{解}
+\[
+\begin{aligned}
+f'(x)&=2x\cdot\frac1{x^2}\ln\frac{x^2-1}{32}
+-\frac1x\ln\frac{x-1}{32}
+=\frac1x\ln\frac{(x-1)(x+1)^2}{32}\\
+&=\frac1x\ln\left[1+\frac{(x-3)(x^2+4x+11)}{32}\right]\quad(x>1).
+\end{aligned}
+\]
+令 $f'(x)=0$，得唯一驻点 $x=3$，并且当从左到右穿过 $x=3$ 时，$f'(x)$ 由负变为正，故 $f(3)$ 是 $f$ 的最小值：$f_{\min}=\int_3^9\frac1t\ln\frac{t-1}{32}\,\mathrm{d}t$。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.3.40}\textsuperscript{new}\,*\,\textbf{例 4.3.40}\quad
+设 $f(x)$ 在 $[0,+\infty)$ 上二阶可导，$f(x)\leq f''(x)$，且 $f(0)\geq0$、$f'(0)\geq0$。求证：在 $[0,+\infty)$ 上，
+\begin{equation*}
+f(x)\geq f(0)+f'(0)x.
+\BookTag{ex:4.3.40}{1}
+\end{equation*}
+（中国科学技术大学）
+
+\BookLead{证} 已知 $f(x)\leq f''(x)$，故函数 $f'(x)-\int_0^x f(u_1)\,\mathrm{d}u_1$ 的导数非负，从而
+\[
+\int_0^x f(u_1)\,\mathrm{d}u_1\leq f'(x)-f'(0).
+\]
+再积分一次，得
+\[
+\int_0^x\left(\int_0^u f(u_1)\,\mathrm{d}u_1\right)\mathrm{d}u
+\leq\int_0^x[f'(u)-f'(0)]\,\mathrm{d}u=f(x)-f(0)-f'(0)x,
+\]
+亦即
+\begin{equation*}
+f(x)\geq f(0)+f'(0)x+\int_0^x\mathrm{d}u\int_0^u f(u_1)\,\mathrm{d}u_1.
+\BookTag{ex:4.3.40}{2}
+\end{equation*}
+又因 $f(0)\geq0$、$f'(0)\geq0$，故
+\begin{equation*}
+f(x)\geq\int_0^x\mathrm{d}u\int_0^u f(u_1)\,\mathrm{d}u_1\quad(x\geq0).
+\BookTag{ex:4.3.40}{3}
+\end{equation*}
+将\BookLink{eq:ex:4.3.40:3}{式（3）}代入\BookLink{eq:ex:4.3.40:2}{式（2）}右端的积分，反复迭代，每次增加两层积分，得到
+\begin{equation*}
+f(x)\geq f(0)+f'(0)x+G_{2n}(x),\qquad n\geq1.
+\BookTag{ex:4.3.40}{4}
+\end{equation*}
+其中 $G_j$ 为 $f$ 的 $j$ 重积分，可递归记为
+\[
+G_0(x)=f(x),\qquad G_j(x)=\int_0^x G_{j-1}(u)\,\mathrm{d}u\quad(j\geq1).
+\]
+由此 $G_j(0)=G'_j(0)=\cdots=G_j^{(j-1)}(0)=0$，且 $G_j^{(j)}=f$。应用 Taylor 公式，对 $x>0$ 存在 $\xi\in(0,x)$ 使 $G_j(x)=\frac{f(\xi)}{j!}x^j$。记 $M(x)=\max_{0\leq t\leq x}|f(t)|$，则
+\[
+|G_{2n}(x)|\leq\frac{M(x)x^{2n}}{(2n)!}\to0\quad(n\to\infty).
+\]
+因此在\BookLink{eq:ex:4.3.40:4}{式（4）}里令 $n\to\infty$，取极限，可

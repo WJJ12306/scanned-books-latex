@@ -1,0 +1,67 @@
+\SourcePage{610}{592}
+其中  $\mathbf{x} = (x_1, x_2, \dots, x_n)$ ,  $\mathbf{y} = (y_1, y_2, \dots, y_n)$ ,  $\nabla f(\mathbf{x}) = \left( \frac{\partial f}{\partial x_1}, \frac{\partial f}{\partial x_2}, \dots, \frac{\partial f}{\partial x_n} \right)$ ,
+
+\[
+(\mathbf{y} - \mathbf{x}) \nabla f(\mathbf{x}) = \frac{\partial f}{\partial x_1}(y_1 - x_1) + \frac{\partial f}{\partial x_2}(y_2 - x_2) + \dots + \frac{\partial f}{\partial x_n}(y_n - x_n). \BookTag{6.3-thm1}{2}
+\]
+
+\BookLead{证} $1^\circ$（必要性） 由于  $f$  在  $D$  上为凸函数. 故  $\forall \mathbf{x}, \mathbf{y} \in D, \forall \lambda \in [0, 1]$ , 有
+
+\[
+f[\lambda \mathbf{y} + (1 - \lambda) \mathbf{x}] \leq \lambda f(\mathbf{y}) + (1 - \lambda) f(\mathbf{x}),
+\]
+
+即
+
+\[
+f[\mathbf{x} + \lambda(\mathbf{y} - \mathbf{x})] - f(\mathbf{x}) \leq \lambda f(\mathbf{y}) - \lambda f(\mathbf{x}). \BookTag{6.3-thm1}{3}
+\]
+
+因  $f$  有连续的一阶导数, 故  $f$  可微:
+
+\[
+\begin{aligned}
+&f[\mathbf{x}+\lambda(\mathbf{y}-\mathbf{x})]-f(\mathbf{x})\\
+&=\left( \frac{\partial}{\partial x_1} f(\mathbf{x}) \right) \lambda(y_1 - x_1) + \dots + \left( \frac{\partial}{\partial x_n} f(\mathbf{x}) \right) \lambda(y_n - x_n)\\
+&\quad+\varepsilon_1 \lambda(y_1 - x_1) + \dots + \varepsilon_n \lambda(y_n - x_n),
+\end{aligned}\BookTag{6.3-thm1}{4}
+\]
+
+其中  $\varepsilon_1, \dots, \varepsilon_n \rightarrow 0$  (当  $\lambda \rightarrow 0$  时). 将式\BookLink{eq:6.3-thm1:4}{(4)}代入式\BookLink{eq:6.3-thm1:3}{(3)}, 令  $\lambda \neq 0$ , 以  $\lambda$  同除式\BookLink{eq:6.3-thm1:3}{(3)}两端, 再令  $\lambda \rightarrow 0$ , 得
+
+\[
+\left( \frac{\partial}{\partial x_1} f(\mathbf{x}) \right) (y_1 - x_1) + \dots + \left( \frac{\partial}{\partial x_n} f(\mathbf{x}) \right) (y_n - x_n) \leq f(\mathbf{y}) - f(\mathbf{x}).
+\]
+
+注意到式\BookLink{eq:6.3-thm1:2}{(2)}, 此式左端即为  $(\mathbf{y} - \mathbf{x}) \nabla f(\mathbf{x})$ . 故式\BookLink{eq:6.3-thm1:1}{(1)}得证.
+
+$2^\circ$（充分性）  $\forall \mathbf{x}, \mathbf{y} \in D, \forall \lambda \in [0, 1]$ , 记  $\mathbf{z} = \lambda \mathbf{x} + (1 - \lambda) \mathbf{y} \in D$ , 按已知条件,
+
+\[
+f(\mathbf{x}) \geq f(\mathbf{z}) + (\mathbf{x} - \mathbf{z}) \nabla f(\mathbf{z}), \BookTag{6.3-thm1}{5}
+\]
+
+\[
+f(\mathbf{y}) \geq f(\mathbf{z}) + (\mathbf{y} - \mathbf{z}) \nabla f(\mathbf{z}). \BookTag{6.3-thm1}{6}
+\]
+
+将\BookLink{eq:6.3-thm1:5}{(5)}、\BookLink{eq:6.3-thm1:6}{(6)}分别乘  $\lambda$  与  $(1 - \lambda)$ , 然后相加, 得
+
+\[
+\begin{aligned} & \lambda f(\mathbf{x}) + (1 - \lambda) f(\mathbf{y}) \\ & \geq \lambda f(\mathbf{z}) + (1 - \lambda) f(\mathbf{z}) + [\lambda(\mathbf{x} - \mathbf{z}) + (1 - \lambda)(\mathbf{y} - \mathbf{z})] \nabla f(\mathbf{z}) \\ & = f(\mathbf{z}) + \{[\lambda \mathbf{x} + (1 - \lambda) \mathbf{y}] - \mathbf{z}\} \nabla f(\mathbf{z}) = f(\mathbf{z}) + (\mathbf{z} - \mathbf{z}) \nabla f(\mathbf{z}) \\ & = f(\mathbf{z}) = f[\lambda \mathbf{x} + (1 - \lambda) \mathbf{y}], \end{aligned}
+\]
+
+即  $f[\lambda \mathbf{x} + (1 - \lambda) \mathbf{y}] \leq \lambda f(\mathbf{x}) + (1 - \lambda) f(\mathbf{y})$ . 这就证明了  $f$  为凸函数.
+
+\BookLead{定理 2}\label{thm:6.3:2} 设  $D \subseteq \mathbf{R}^n$  为凸区域,  $f(\mathbf{x}) = f(x_1, \dots, x_n)$  在  $D$  上定义, 有连续的二阶偏导数, 证明  $f(\mathbf{x})$  在  $D$  上为凸函数的充要条件是 Hesse 矩阵  $\left( \frac{\partial^2 f}{\partial x_i \partial x_j} \right)_{i,j=1}^n$  在  $D$  上为半正定的. (浙江大学)
+
+\BookLead{证} $1^\circ$（充分性）  $\forall \mathbf{x}, \mathbf{y} \in D$ , 根据 Taylor 公式,  $\exists \xi = \mathbf{x} + \theta(\mathbf{y} - \mathbf{x})$  ( $0 < \theta < 1$ ), 使得
+
+\[
+\begin{aligned}
+f(\mathbf{y})&=f(\mathbf{x})+(\mathbf{y}-\mathbf{x})\nabla f(\mathbf{x})\\
+&\quad+\frac{1}{2!}\left[ (y_1 - x_1) \frac{\partial}{\partial x_1} + \dots + (y_n - x_n) \frac{\partial}{\partial x_n} \right]^2 f(\xi).
+\end{aligned}\BookTag{6.3-thm2}{1}
+\]
+
+注意到

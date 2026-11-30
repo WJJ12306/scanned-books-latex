@@ -1,0 +1,50 @@
+\SourcePage{669}{651}
+\BookLead{证 II} 三个方向的方向导数相等,即
+
+\[
+\begin{cases} A\cos \theta_1 + B\sin \theta_1 - C = 0, &\text{(a)} \\ A\cos \theta_2 + B\sin \theta_2 - C = 0, &\text{(b)} \\ A\cos \theta_3 + B\sin \theta_3 - C = 0. &\text{(c)} \end{cases} \BookTag{6.5.11}{2}
+\]
+
+此式看作  $(A, B, C)$  的三元一次线性齐次方程组,它只有零解的充要条件是
+
+\[
+\begin{vmatrix} \cos \theta_1 & \sin \theta_1 & 1 \\ \cos \theta_2 & \sin \theta_2 & 1 \\ \cos \theta_3 & \sin \theta_3 & 1 \end{vmatrix} \neq 0. \BookTag{6.5.11}{3}
+\]
+
+单位圆上的三个不同向量中，必有两个不平行。重排后可设 $\mathbf e_2,\mathbf e_3$ 不平行。于是 $\mathbf e_1=\alpha\mathbf e_2+\beta\mathbf e_3$，即
+\[
+\cos\theta_1=\alpha\cos\theta_2+\beta\cos\theta_3,\quad
+\sin\theta_1=\alpha\sin\theta_2+\beta\sin\theta_3.\BookTag{6.5.11}{4}
+\]
+若 $\alpha\beta=0$，由于三个向量单位且互异，非零系数必为 $-1$，所以 $\alpha+\beta\ne1$。若 $\alpha\beta\ne0$，
+两式先平方,再相加得
+
+\[
+\begin{aligned} 1 &= \alpha^2 + \beta^2 + 2\alpha\beta(\cos \theta_2 \cos \theta_3 + \sin \theta_2 \sin \theta_3) \\ &= \alpha^2 + \beta^2 + 2\alpha\beta \cos(\theta_2 - \theta_3) \neq (\alpha + \beta)^2 \quad (\text{因为 } \theta_2 \neq \theta_3). \end{aligned}
+\]
+
+因此,  $\alpha + \beta \neq 1$ . 式\BookLink{eq:6.5.11:3}{(3)} 的行列式
+
+\[
+\begin{vmatrix} \cos \theta_1 & \sin \theta_1 & 1 \\ \cos \theta_2 & \sin \theta_2 & 1 \\ \cos \theta_3 & \sin \theta_3 & 1 \end{vmatrix} \stackrel{\text{式\BookLink{eq:6.5.11:4}{(4)}}}{=} \begin{vmatrix} \alpha \cos \theta_2 + \beta \cos \theta_3 & \alpha \sin \theta_2 + \beta \sin \theta_3 & 1 \\ \cos \theta_2 & \sin \theta_2 & 1 \\ \cos \theta_3 & \sin \theta_3 & 1 \end{vmatrix}
+\]
+
+第二、三行分别乘 $-\alpha,-\beta$ 后加到第一行，得
+
+\[
+= \begin{vmatrix} 0 & 0 & 1 - \alpha - \beta \\ \cos \theta_2 & \sin \theta_2 & 1 \\ \cos \theta_3 & \sin \theta_3 & 1 \end{vmatrix} = (1 - \alpha - \beta) \sin(\theta_3 - \theta_2) \neq 0.
+\]
+
+由此可知式\BookLink{eq:6.5.11:3}{(3)}成立，故式\BookLink{eq:6.5.11:2}{(2)} 只有零解 $(A,B,C)=(0,0,0)$，与存在非零方向导数矛盾，故  $f(x, y)$  在点  $(x_0, y_0)$  处不可微.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.5.12}\textsuperscript{new}\,\textbf{＊例 6.5.12}\quad 设  $f(x, y)$  在  $P_0 \in \mathbf{R}^2$  的邻域  $U(P_0)$  内存在三阶偏导数,并且所有三阶偏导数的绝对值不超过常数  $M > 0$ . 另设  $P_1, P_2$  是 $U(P_0)$ 内的两点，线段 $[P_1,P_2]$ 也包含于 $U(P_0)$，且两点关于  $P_0$  对称,  $P_1$  与  $P_0$  的距离为  $l > 0$ , 记 $\mathbf l=\overrightarrow{P_0P_1}/l$ 为单位向量 , 证明:
+
+\[
+\left| \frac{f(P_1) - f(P_2)}{2l} - \frac{\partial f(P_0)}{\partial\mathbf l} \right| \leq \frac{\sqrt{2}}{3} Ml^2.
+\]
+
+(南开大学)
+
+\BookLead{提示} 取  $P_0$  作原点,以  $l$  的方向作为数轴的正向,  $l$  作为长度单位,坐标记作  $t$ , 则  $P_0, P_1, P_2$  的坐标分别是  $t = 0, t = 1, t = -1$ . 当  $P_1, P_2$  被选定之后, 函数  $f$  的值只与  $t$  有关,  $f(x(t), y(t))$  可看成单变量  $t$  的函数, 记作  $F(t) = f(x(t), y(t))$ .
+
+记  $P_i$  的坐标为  $(x_i, y_i)$  ( $i = 0, 1, 2$ ),  线段 $[P_1,P_2]$ 上的点  $P$  满足:

@@ -1,0 +1,37 @@
+\SourceBoundary{469}{451}
+号（当 $x$ 变化时 $u_n(x)$ 可以变号）”时，结论仍然成立。此时 $x$ 固定，令 $n\nearrow\infty$，仍有 $|r_n(x)|\searrow0$；上述证明适当修改后，依然有效。
+
+\BookExample*{5.2.28} 在区间 $[0,1]$ 上：
+
+1）证明函数序列 $\left(1+\frac xn\right)^n$（$n=1,2,\dots$）一致收敛；
+
+2）证明函数序列 $f_n(x)=\dfrac1{e^{x/n}+\left(1+\frac xn\right)^n}$（$n=1,2,\dots$）一致收敛；
+
+3）求出极限 $\displaystyle\lim_{n\to\infty}\int_0^1\dfrac{dx}{e^{x/n}+\left(1+\frac xn\right)^n}$。（武汉大学）
+
+\BookLead{证} 1）\textbf{证 I}\quad 当 $n\to\infty$ 时，$\left(1+\frac xn\right)^n\nearrow e^x$，且全都在 $[0,1]$ 上连续，故由 \BookLink{ex:5.2.27}{Dini 定理}知 $\left(1+\frac xn\right)^n\rightrightarrows e^x$。
+
+\BookLead{证 II} 由 $\left[e^x-\left(1+\frac xn\right)^n\right]'=e^x-\left(1+\frac xn\right)^{n-1}\geq0$，知 $e^x-\left(1+\frac xn\right)^n$ 关于 $x$ 单调递增，故当 $x\in[0,1]$ 时，
+\[
+0\leq e^x-\left(1+\frac xn\right)^n\leq e-\left(1+\frac1n\right)^n\to0\quad(n\to\infty).
+\]
+所以在 $[0,1]$ 上，$\left(1+\frac xn\right)^n\rightrightarrows e^x$（$n\to\infty$）。
+
+2）由于当 $x\in[0,1]$ 时，
+\[
+\begin{aligned}
+\left|\frac1{1+e^x}-\frac1{e^{x/n}+\left(1+\frac xn\right)^n}\right|
+&=\left|\frac{e^{x/n}+\left(1+\frac xn\right)^n-1-e^x}
+{(1+e^x)\left[e^{x/n}+\left(1+\frac xn\right)^n\right]}\right|\\
+&\leq\left|\left(1+\frac xn\right)^n-e^x\right|+|e^{x/n}-1|\\
+&\leq e^x-\left(1+\frac xn\right)^n+e^{1/n}-1\rightrightarrows0\quad(n\to\infty),
+\end{aligned}
+\]
+因此，在 $[0,1]$ 上，$\dfrac1{e^{x/n}+\left(1+\frac xn\right)^n}\rightrightarrows\dfrac1{1+e^x}$（当 $n\to\infty$ 时）。
+
+3）由 2）知，可在积分号下取极限：
+\[
+\lim_{n\to\infty}\int_0^1\frac{dx}{e^{x/n}+\left(1+\frac xn\right)^n}
+=\int_0^1\frac{dx}{1+e^x}=\int_1^e\frac{du}{u(1+u)}
+=1+\ln\frac2{1+e}\quad(u=e^x).
+\]

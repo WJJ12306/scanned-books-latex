@@ -1,0 +1,22 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+\def\rad{3.77}
+\def\ang{-61.5}
+\pgfmathsetmacro{\r}{\rad*cos(\ang)}
+\pgfmathsetmacro{\h}{-\rad*sin(\ang)}
+\coordinate (V) at (0,\h);
+\draw[curve] (-\r,0) -- (V) -- (\r,0);
+\draw[curve] (-\r,0) arc[start angle=180,end angle=360,x radius=\r,y radius=.83];
+\draw[guide] (-\r,0) arc[start angle=180,end angle=0,x radius=\r,y radius=.83];
+\draw[guide] (-\r,0) -- (\r,0) (V) -- (0,0);
+\draw[edge line] (\r,0) arc[start angle=\ang,end angle=17,radius=\rad] -- (V);
+\draw[axis] ($(V)+(\ang:.73)$) arc[start angle=\ang,end angle=17,radius=.73];
+\node[right] at ($(V)+(-25:.76)$) {$\alpha$};
+\node[right] at ($(V)+(\ang:1.88)$) {$R$};
+\node[below] at (0,0) {$O$};
+\node[below] at (-.83,0) {$r$};
+\node[below] at (.83,0) {$r$};
+\end{tikzpicture}
+\end{document}

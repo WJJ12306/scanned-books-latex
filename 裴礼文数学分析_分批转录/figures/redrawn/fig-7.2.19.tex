@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=11mm,y=11mm]
+\begin{scope}
+\draw[fill=black!25,edge line] (0,2)--(0,4)--(2,4)--cycle;
+\draw[curve] (0,0)--(4,4)--(0,4)--cycle;
+\draw[guide] (2,0)--(2,4) (4,0)--(4,4);
+\draw[axis] (-.12,0)--(4.62,0) node[below] {$x$};
+\draw[axis] (0,-.1)--(0,4.57) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\xtick{2}{\pi}\xtick{4}{2\pi}\ytick{2}{\pi}\ytick{4}{2\pi}
+\node[above right] at (0,4) {$B$};
+\node[above right] at (4,4) {$A$};
+\node[above left,rotate=39] at (1.19,1.14) {$y=x$};
+\node at (1.28,2.42) {$D_1$};
+\node at (.56,3.58) {$D_2$};
+\node at (2,-.75) {(a)};
+\end{scope}
+\begin{scope}[xshift=63mm]
+\draw[fill=black!25,edge line] (2,0)--(2,2)--(4,0)--cycle;
+\draw[curve] (0,0)--(0,4)--(4,0)--cycle;
+\draw[axis] (-.12,0)--(4.7,0) node[below] {$u$};
+\draw[axis] (0,-.1)--(0,4.57) node[left] {$v$};
+\node[below left] at (0,0) {$O$};
+\xtick{2}{\pi}\xtick{4}{2\pi}\ytick{4}{2\pi}
+\node[above right,rotate=-40] at (2,2) {$u+v=2\pi$};
+\node at (1.06,1.39) {$D'_1$};
+\node at (2.58,.52) {$D'_2$};
+\node at (2,-.75) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

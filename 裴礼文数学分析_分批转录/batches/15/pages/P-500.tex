@@ -1,0 +1,35 @@
+\SourceBoundary{500}{482}
+当且仅当  $-1 \leq x^2 + x + 1 < 1$  时收敛. 解不等式知收敛区间为  $(-1, 0)$ .
+\BookExample*{5.3.2} 讨论级数  $1 + \frac{1}{2x\sqrt{2}} + \frac{1}{4x^2\sqrt{3}} + \frac{1}{8x^3\sqrt{4}} + \frac{1}{16x^4\sqrt{5}} + \cdots + \frac{1}{2^n x^n \sqrt{n+1}} + \cdots$  的收敛性, 求出它的收敛区域与一致收敛区域. (北京师范大学)
+
+\BookLead{解} 该级数 =  $\sum_{n=0}^{\infty} \frac{1}{\sqrt{n+1}} \left( \frac{1}{2x} \right)^n \overset{\text{令 }t=\frac1{2x}}{=} \sum_{n=0}^\infty \frac{t^n}{\sqrt{n+1}}$ . 对  $t$  而言,
+
+\[
+R = \lim_{n \rightarrow \infty} \frac{a_{n-1}}{a_n} = \lim_{n \rightarrow \infty} \frac{\sqrt{n+1}}{\sqrt{n}} = 1.
+\]
+
+当  $t = 1$  时, 级数  $\sum_{n=1}^{\infty} \frac{1}{\sqrt{n+1}}$  发散; 当  $t = -1$  时, 级数  $\sum_{n=1}^{\infty} \frac{(-1)^n}{\sqrt{n+1}}$  收敛. 故原级数在  $\left\{ x \mid -1 \leq \frac{1}{2x} < 1 \right\} = \left\{ x \mid x > \frac{1}{2} \text{ 或 } x \leq -\frac{1}{2} \right\}$  内收敛, 在 $(-\infty,-\frac12]$ 上由交错级数余项估计一致收敛，在任意 $[\frac12+\delta,+\infty)$（$\delta>0$）上由几何级数控制一致收敛；在从右侧趋近端点 $\frac12$ 的集合上，有限尾和可任意接近在 $t=1$ 处的有限尾和，故由一致 Cauchy 准则知不一致收敛。
+\BookExample{5.3.3} 求级数  $\sum_{n=1}^{\infty} \frac{1^n + 2^n + \cdots + 50^n}{n^2} \left( \frac{1-x}{1+x} \right)^n$  的收敛区间.
+
+\BookLead{解} (利用公式\BookLink{eq:5.3-radius:B}{（B）}). 由于
+
+\[
+1 \leq \sqrt[n]{\left( \frac{1}{50} \right)^n + \left( \frac{2}{50} \right)^n + \cdots + \left( \frac{49}{50} \right)^n + 1} \leq \sqrt[n]{50} \rightarrow 1 \text{ 及 } \sqrt[n]{n} \rightarrow 1 \ (n \rightarrow \infty).
+\]
+
+因此  $\lim_{n \rightarrow \infty} \sqrt[n]{\frac{1^n + 2^n + \cdots + 50^n}{n^2}} = \lim_{n \rightarrow \infty} \frac{50}{(\sqrt[n]{n})^2} \cdot \sqrt[n]{\left( \frac{1}{50} \right)^n + \left( \frac{2}{50} \right)^n + \cdots + 1} = 50.$ 
+
+又因  $\sum_{n=1}^{\infty} \frac{1^n + 2^n + \cdots + 50^n}{n^2} \left( \frac{1}{50} \right)^n$  收敛, 故  $\sum_{n=1}^{\infty} \frac{1^n + 2^n + \cdots + 50^n}{n^2} t^n$  在  $\left[ -\frac{1}{50}, \frac{1}{50} \right]$  上收敛. 解不等式  $-\frac{1}{50} \leq \frac{1-x}{1+x} \leq \frac{1}{50}$ , 得原级数收敛区间为  $\left[ \frac{49}{51}, \frac{51}{49} \right]$ .
+\BookExample*{5.3.4} 设  $a_n \geq 0$ ,  $\sum_{n=1}^{\infty} a_n$ 收敛且其和大于零,  $b_m = \sum_{n=1}^{\infty} \left( 1 + \frac{1}{n^m} \right)^n a_n$ . 试证: 级数  $\sum_{m=1}^{\infty} b_m x^m$  的收敛半径  $R$  满足不等式:  $\frac{1}{e} \leq R \leq 1$ .
+
+\BookLead{证} 因为
+
+\[
+\sqrt[m]{\sum_{n=1}^{\infty} a_n} \leq \sqrt[m]{\sum_{n=1}^{\infty} \left( 1 + \frac{1}{n^m} \right)^n a_n} = \sqrt[m]{b_m} \leq \sqrt[m]{e^m} \sqrt[m]{\sum_{n=1}^{\infty} a_n} = e \cdot \sqrt[m]{\sum_{n=1}^{\infty} a_n},
+\]
+
+(注意到  $\lim_{m \rightarrow \infty} \sqrt[m]{\sum_{n=1}^{\infty} a_n} = 1$ ) 所以  $1 \leq \overline{\lim_{m \rightarrow \infty} \sqrt[m]{b_m}} \leq e$ . 从而对于收敛半径  $R$ , 有  $\frac{1}{e} \leq R \leq 1$ .
+
+(公式\BookLink{eq:5.3-radius:A}{（A）}.)
+
+不要以为讨论端点是件容易的事. 请看

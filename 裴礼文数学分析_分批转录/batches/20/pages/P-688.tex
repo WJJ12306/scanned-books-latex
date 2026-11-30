@@ -1,0 +1,40 @@
+\SourcePage{688}{670}
+2) 表明 $\{f_n(x)\}$  在区间  $[0, +\infty)$  上内闭一致收敛于  $f(x)$ . 最后, 在不等式  $|f_n(x)| \leq g(x)$  里取极限, 知  $|f(x)| \leq g(x)$ , 从而由比较判别法, 知  $\int_0^{+\infty} f(x) dx$  收敛. 利用\BookLink{thm:7.1:limit:1}{定理 1}， 欲证的等式成立.
+
+\BookLead{证 II} 利用证明定理时所使用的  $\epsilon - N$  方法.
+
+\BookLead{分析} 问题在于证明:  $\forall \epsilon > 0, n$  充分大时,
+
+\[
+\left| \int_0^{+\infty} f_n(x) dx - \int_0^{+\infty} f(x) dx \right| < \epsilon.
+\]
+
+改写
+
+\[
+\begin{aligned} \text{上式左端} &= \left| \int_0^A (f_n(x) - f(x)) dx + \int_A^{+\infty} f_n(x) dx - \int_A^{+\infty} f(x) dx \right| \\ &\leq \int_0^A |f_n(x) - f(x)| dx + \int_A^{+\infty} |f_n(x)| dx + \int_A^{+\infty} |f(x)| dx \\ &\leq \int_0^A |f_n(x) - f(x)| dx + \int_A^{+\infty} g(x) dx + \int_A^{+\infty} g(x) dx. \end{aligned}
+\]
+
+可见, 我们只要证明  $\int_0^A |f_n(x) - f(x)| dx < \frac{\epsilon}{3}$ ,  $\int_A^{+\infty} g(x) dx < \frac{\epsilon}{3}$  即可.
+
+事实上,  $\int_0^{+\infty} g(x) dx$  收敛, 故  $A$  充分大时,  $0 \leq \int_A^{+\infty} g(x) dx < \frac{\epsilon}{3}$ . 此后将  $A$  固定, 因已知  $[0, A]$  上  $f_n(x)\rightrightarrows f(x)$ . 所以  $\exists N > 0, n > N$  时,  $|f_n(x) - f(x)| < \frac{\epsilon}{3A}$ , 因而
+
+\[
+\int_0^A |f_n(x) - f(x)| dx < \frac{\epsilon}{3A} \int_0^A dx = \frac{\epsilon}{3}.
+\]
+
+\BookLead{\BookPrintMark{☆}\,练习}\label{exercise:ex:7.1.25:1} 求极限  $\lim_{\alpha\rightarrow0^+} \int_0^{+\infty} \frac{\sin 2x}{x + \alpha} e^{-\alpha x} dx$ . (吉林大学)
+
+\BookLead{提示}（利用\BookLink{thm:7.1:limit:2}{定理 2}。）记 $f(x,\alpha)=\frac{\sin 2x}{x+\alpha}e^{-\alpha x}$。对每个固定 $\eta>0$，$f$ 在 $\eta\leq x<+\infty,\ 0\leq\alpha\leq\delta$ 上连续，且由\BookLink{ex:7.1.24}{例 7.1.24}知其积分关于 $\alpha$ 一致收敛。故在 $[\eta,+\infty)$ 上可在积分号下取极限。又 $|f(x,\alpha)|\leq 2$（$x>0,\alpha\geq0$），故 $[0,\eta]$ 上的积分绝对值不超过 $2\eta$。令 $\eta\to0^+$，得到原极限为 $\int_0^{+\infty}\frac{\sin2x}{x}\,dx=\frac{\pi}{2}$（见\BookLink{ex:7.1.38}{例 7.1.38}）。
+
+下例为我们提供了一个“用反常积分求解级数问题”的范例. 同时也是本段\BookLink{thm:7.1:limit:2}{定理 2}的应用.
+
+\BookExample*{7.1.26} 试证极限
+
+\[
+\lim_{p \rightarrow 0^+} \left( \frac{1}{p+1} \sum_{n=1}^{\infty} \frac{1}{n^{1+p}} - \frac{1}{p} \right) = C - 1, \BookTag{ex:7.1.26}{1}
+\]
+
+其中  $C$  是欧拉常数(见\BookLink{ex:1.2.11}{例 1.2.11}). (仿北京师范大学)
+
+\BookLead{分析} 做过\BookLink{exercise:5.1.25}{习题 5.1.25}和\BookLink{exercise:5.1.26}{5.1.26} 的读者不难看出, 该题中的级数可写成反常积分. 问题是, 能否在积分号下取极限?

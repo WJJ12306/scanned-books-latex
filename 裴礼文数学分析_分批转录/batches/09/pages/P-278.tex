@@ -1,0 +1,64 @@
+\SourcePage{278}{260}
+若令  $|h| < \frac{b-a}{n}$ , 则点  $(x+h)$  要么位于  $x$  所在的 (第  $i$  个) 小区间上, 从而  $|f(x+h) - f(x)| \le \omega_i$  ( $\omega_i$  为第  $i$  个小区间上  $f$  的振幅); 要么  $(x+h)$  在相邻的一个区间上, 例如, 当  $h > 0$  时有
+
+\[
+|f(x+h) - f(x)| \leq |f(x+h) - f(x_i)| + |f(x_i) - f(x)| \leq \omega_{i+1} + \omega_i;
+\]
+
+当  $h < 0$  时有
+
+\[
+|f(x+h) - f(x)| \leq |f(x+h) - f(x_{i-1})| + |f(x_{i-1}) - f(x)| \leq \omega_{i-1} + \omega_i.
+\]
+
+总之有  $|f(x+h) - f(x)| \leq \omega_{i-1} + \omega_i + \omega_{i+1}$ . 对固定的 $h$，最多只有一端会越出 $[a,b]$，将相应的 $\omega_0$ 或 $\omega_{n+1}$ 看成 $2M$，另一项记作零 ( $M$  表示  $f$  的界:  $|f(x)| \leq M(\forall x)$ ). 于是
+
+\[
+\sum_{i=1}^n \int_{x_{i-1}}^{x_i} |f(x+h) - f(x)| \, dx \leq 3 \sum_{i=1}^n \omega_i \Delta x_i + 2M \frac{b-a}{n} \left( \Delta x_i = \frac{b-a}{n} \right).
+\]
+
+由于  $f$  在  $[a, b]$  上可积,  $\forall \varepsilon > 0$ , 当初只要把  $n$  取得足够大, 使得
+
+\[
+\sum_{i=1}^n \omega_i \Delta x_i < \frac{\varepsilon}{6}, 2M \frac{b-a}{n} < \frac{\varepsilon}{2}.
+\]
+
+取  $\delta < \frac{b-a}{n}$ , 则当  $|h| < \delta$  时, 便恒有
+
+\[
+0 \leq \int_a^b |f(x+h) - f(x)| \, dx \leq 3 \sum_{i=1}^n \omega_i \Delta x_i + 2M \frac{b-a}{n} < \varepsilon.
+\]
+
+在求积分的极限时, 也经常用到 L' Hospital 法则. 如
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.1.12}{\BookSymbolFont ☆}\,\textbf{例 4.1.12}\quad\ignorespaces 设  $f(x)$  在  $[A, B]$  上连续,  $A < a < b < B$ . 试证:
+
+\[
+\lim_{h \rightarrow 0} \int_a^b \frac{f(x+h) - f(x)}{h} \, dx = f(b) - f(a).
+\]
+
+\BookLead{证}
+\[
+\begin{aligned} \lim_{h \rightarrow 0} \int_a^b \frac{f(x+h) - f(x)}{h} \, dx &= \lim_{h \rightarrow 0} \frac{1}{h} \left[ \int_a^b f(x+h) \, dx - \int_a^b f(x) \, dx \right] \\ &= \lim_{h \rightarrow 0} \frac{1}{h} \left[ \int_{a+h}^{b+h} f(t) \, dt - \int_a^b f(x) \, dx \right]. \end{aligned}
+\]
+
+用  $\frac{0}{0}$  型 L' Hospital 法则, 上式 =  $\lim_{h \rightarrow 0} [f(b+h) - f(a+h)] = f(b) - f(a)$ . 证毕.
+
+\BookLead{\textsuperscript{new}\,练习}已知  $f(x)$  在  $x=0$  处连续可导, 且  $f(0) = 0, f'(0) = 5$ , 求极限:  $\lim_{x \rightarrow 0} \frac{1}{x} \int_0^1 f(xt) \, dt$ . (浙江大学)
+
+\BookLead{解 I}
+\[
+\begin{aligned} \lim_{x \rightarrow 0} \frac{1}{x} \int_0^1 f(xt) \, dt &\stackrel{\text{令 } u = xt}{\equiv} \lim_{x \rightarrow 0} \frac{\int_0^x f(u) \, du}{x^2} \\ &\overset{\text{L' Hospital 法则}}{=} \lim_{x\to0}\frac{f(x)}{2x}\\ &= \frac{1}{2} \lim_{x \rightarrow 0} \frac{f(x) - f(0)}{x} = \frac{1}{2} f'(0) = \frac{5}{2}. \end{aligned}
+\]
+
+\BookLead{解 II}对  $f(x)$  应用 Taylor 公式, 在  $x=0$  处展开:
+
+\[
+f(xt) = f(0) + f'(0)xt + o(xt) = 5xt + o(xt).
+\]
+
+因此
+
+\[
+\lim_{x \rightarrow 0} \frac{1}{x} \int_0^1 f(xt) \, dt = \lim_{x \rightarrow 0} \frac{1}{x} \int_0^1 [5xt + o(xt)] \, dt = \frac{5}{2}.
+\]

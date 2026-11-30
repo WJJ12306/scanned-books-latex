@@ -1,0 +1,67 @@
+\SourcePage{337}{319}
+
+\BookExercise{4.3.6} $f(x)$ 在 $[a,b]$ 上可导，$f'(x)\searrow$，$|f'(x)|\ge m>0$，试证：$\left|\int_a^b\cos f(x)\,\mathrm{d}x\right|\le\frac2m$。
+
+\BookLead{提示} 因 $y=f(x)$ 严格单调，有反函数 $g(y)=f^{-1}(y)$，且 $g'(y)=\frac1{f'(x)}\big|_{x=g(y)}$。导数有介值性，既然 $|f'(x)|\ge m>0$，说明只有两种可能：$f'(x)\ge m>0$ 恒成立，或 $f'(x)\le-m<0$ 恒成立。
+
+\BookLead{再提示}
+\begin{equation}
+\left|\int_a^b\cos f(x)\,\mathrm{d}x\right|
+\overset{y=f(x),\,g=f^{-1}}{=}
+\left|\int_A^B\cos y\cdot g'(y)\,\mathrm{d}y\right|\quad(A=f(a),\ B=f(b)).
+\BookTag{exercise:4.3.6}{1}
+\end{equation}
+
+$1^\circ$ 当 $f'(x)\ge m>0$ 时，$g'(y)>0$。因 $g'(y)=\frac1{f'(x)}\big|_{x=g(y)}$，故由 $f'(x)\searrow$ 知 $g'(y)\nearrow$。应用\BookLink{ex:4.3.44}{第二积分中值定理}：
+\[
+\left|\int_A^B\cos y\cdot g'(y)\,\mathrm{d}y\right|
+=\left|g'(B)\int_\xi^B\cos y\,\mathrm{d}y\right|
+=\left|\frac{\sin B-\sin\xi}{f'(b)}\right|\le\frac2m.
+\]
+
+$2^\circ$ 当 $-f'(x)\ge m>0$ 时，因 $\cos x$ 是偶函数，
+$\left|\int_a^b\cos f(x)\,\mathrm{d}x\right|=\left|\int_a^b\cos(-f(x))\,\mathrm{d}x\right|$。
+此时令 $F(x)=-f(x)$，则 $F'(x)=-f'(x)\ge m>0$。令 $g=F^{-1}$，$A=F(a)$，$B=F(b)$，则 $g'(y)=\frac1{-f'(x)}\big|_{x=g(y)}\searrow$。同样可应用\BookLink{ex:4.3.44}{第二积分中值定理}：
+\[
+\left|\int_A^B\cos y\cdot g'(y)\,\mathrm{d}y\right|
+=\left|g'(A)\int_A^\xi\cos y\,\mathrm{d}y\right|
+=\left|\frac{\sin\xi-\sin A}{-f'(a)}\right|\le\frac2m.
+\]
+
+说明：下面的 \BookLink{exercise:4.3.7}{4.3.7}，\BookLink{exercise:4.3.9}{4.3.9}，\BookLink{exercise:4.3.10}{4.3.10} 三题，曾在“博士数学论坛”（现为“博士数学家园”）上引起热烈讨论，出现不少精美的解法，令人赞赏，下面希望尽量弘扬他们的思想方法写出解答。
+
+\BookExercise[*\,]{4.3.7} $f$ 不恒为零，在 $[a,b]$ 上连续、$(a,b)$ 内可导，$f(a)=f(b)=0$。证明：至少存在一点 $\xi\in(a,b)$，使得
+\begin{equation}
+|f'(\xi)|>\frac4{(b-a)^2}\int_a^b|f(x)|\,\mathrm{d}x.
+\BookTag{exercise:4.3.7}{1}
+\end{equation}
+\BookLead{证} 假设结论不成立，即 $\forall\xi\in(a,b)$，有
+\begin{equation}
+|f'(\xi)|\le\frac4{(b-a)^2}\int_a^b|f(x)|\,\mathrm{d}x\overset{\text{记}}{=}k\quad(k\ge0\text{ 为常数}).
+\BookTag{exercise:4.3.7}{2}
+\end{equation}
+（由此推出矛盾）将区间 $[a,b]$ 的中点记为 $c$，即 $c=\frac{a+b}2$，则
+\begin{equation}
+\int_a^b|f(t)|\,\mathrm{d}t=\int_a^c|f(t)|\,\mathrm{d}t+\int_c^b|f(t)|\,\mathrm{d}t.
+\BookTag{exercise:4.3.7}{3}
+\end{equation}
+应用 Lagrange 定理，当 $x\in(a,c]$ 时，
+\begin{equation}
+|f(x)|=|f(x)-f(a)|\overset{\exists\,\xi_1\in(a,x)}{=}|f'(\xi_1)(x-a)|
+\overset{\text{\BookLink{eq:exercise:4.3.7:2}{式（2）}}}{\le}k(x-a),
+\BookTag{exercise:4.3.7}{4}
+\end{equation}
+$x=a$ 时上式首尾也相等。同理，对 $x\in[c,b]$，有
+\begin{equation}
+|f(x)|\le k(b-x).
+\BookTag{exercise:4.3.7}{5}
+\end{equation}
+将\BookLink{eq:exercise:4.3.7:4}{（4）}、\BookLink{eq:exercise:4.3.7:5}{（5）}代入\BookLink{eq:exercise:4.3.7:3}{（3）}，得
+\begin{equation}
+\begin{aligned}
+\int_a^b|f(t)|\,\mathrm{d}t&\le\int_a^c k(t-a)\,\mathrm{d}t+\int_c^b k(b-t)\,\mathrm{d}t
+=\frac k2[(c-a)^2+(b-c)^2]\\
+&=\frac{k(b-a)^2}4\overset{\text{\BookLink{eq:exercise:4.3.7:2}{式（2）}}}{=}\int_a^b|f(t)|\,\mathrm{d}t.
+\end{aligned}
+\BookTag{exercise:4.3.7}{6}
+\end{equation}

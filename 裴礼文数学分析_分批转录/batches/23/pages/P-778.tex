@@ -1,0 +1,66 @@
+\SourcePage{778}{760}
+\[
+\begin{aligned}
+&=\int_0^{\frac{\pi}{2}} d\theta \int_0^{\frac{\pi}{2}} d\varphi \iint_{\substack{r^2 + \rho^2 \leq 1 \\ r \geq 0, \rho \geq 0}} \sqrt{\frac{1 - r^2 - \rho^2}{1 + r^2 + \rho^2}} r\rho\,dr\,d\rho\\
+&=\frac{\pi^2}{16}\left(1-\frac{\pi}{4}\right).
+\end{aligned}
+\]
+
+(这里
+
+\[
+\begin{aligned} \iint_{\substack{r^2 + \rho^2 \leq 1 \\ r \geq 0, \rho \geq 0}} \sqrt{\frac{1 - r^2 - \rho^2}{1 + r^2 + \rho^2}} r\rho\,dr\,d\rho &\overset{\substack{r=s\cos t\\\rho=s\sin t}}{=}\int_0^{\frac{\pi}{2}} dt \int_0^1 \sqrt{\frac{1 - s^2}{1 + s^2}} s^3 \sin t \cos t ds \\ &= \int_0^{\frac{\pi}{2}} \sin t \cos t dt \int_0^1 \sqrt{\frac{1 - s^2}{1 + s^2}} s^3 ds = \frac{1}{4} \left( 1 - \frac{\pi}{4} \right).
+\end{aligned}
+\]
+）
+
+\BookExample{7.2.41} 计算积分  $I = \iiiint_D e^{(Ax, x)} dx_1 dx_2 dx_3 dx_4$ , 其中  $(Ax, x) = \sum_{i,j=1}^4 a_{ij}x_i x_j$  是正定二次型，$A$ 是其实对称系数矩阵，$D$  是区域  $(Ax, x) \leq 1$ . (国外赛题)
+
+\BookLead{解} (用正交变换.) 由代数关于二次型的知识, 存在正交变换, 使得二次型化为标准形:  $(Ax, x) = \sum_{i,j=1}^4 a_{ij}x_i x_j =\sum_{i=1}^4\lambda_i\xi_i^2$（在积分域内不超过 1） , 这里  $|J| = 1$ . 于是原积分
+
+\[
+\begin{aligned}
+I &= \iiiint_{\substack{\sum_{i,j=1}^4 a_{ij}x_i x_j \leq 1}} \exp \left( \sum_{i,j=1}^4 a_{ij} x_i x_j \right) dx_1\,dx_2\,dx_3\,dx_4\\
+&=\iiiint_{\sum_{i=1}^4 \lambda_i \xi_i^2 \leq 1} \exp \left( \sum_{i=1}^4 \lambda_i \xi_i^2 \right) d\xi_1\,d\xi_2\,d\xi_3\,d\xi_4.
+\end{aligned}
+\]
+
+由于  $A$  正定, 所以  $\lambda_i > 0 (i = 1, \dots, 4)$ . 再作变换  $\xi_i = \frac{\eta_i}{\sqrt{\lambda_i}}$ , 则
+
+\[
+\sum_{i=1}^4 \lambda_i \xi_i^2 = \sum_{i=1}^4 \eta_i^2 \leq 1, |J| = \frac{1}{\sqrt{\lambda_1 \lambda_2 \lambda_3 \lambda_4}} = \frac{1}{\sqrt{\det A}} ,
+\]
+
+所以 
+\[
+I = \frac{1}{\sqrt{\det A}} \iiiint_{\sum_{i=1}^4 \eta_i^2 \leq 1} \exp \left( \sum_{i=1}^4 \eta_i^2 \right) d\eta_1 d\eta_2 d\eta_3 d\eta_4 = \frac{\pi^2}{\sqrt{\det A}} .
+\]
+
+(最后的等式可用\BookLink{ex:7.2.40}{上例}中的方法得到.)
+
+\BookExample{7.2.42} (相似变换) 相似比为  $a$  的相似变换
+
+\[
+x_1 = au_1, \dots, x_n = au_n \quad (a > 0)
+\]
+
+将  $(u_1, \dots, u_n)$  空间的区域  $V_n(1)$  变为  $(x_1, \dots, x_n)$  空间的  $V_n(a)$ , 试证  $V_n(a)$  的体积  $v_n(a)$  与  $V_n(1)$  的体积  $v_n(1)$  有关:  $v_n(a) = a^n v_n(1)$ .
+
+\BookLead{证}
+\[
+v_n(a) = \int_{V_n(a)}\cdots\int dx_1 \cdots dx_n = \int_{V_n(1)}\cdots\int |J| du_1 \cdots du_n = a^n \int_{V_n(1)}\cdots\int du_1 \cdots du_n = a^n v_n(1) .
+\]
+
+\BookHeading{c. 递推与降维}
+
+人们处理问题的重要手段之一是将问题进行转化. 上述变量替换就是转化积分的一种方法, 它将复杂的  $n$  重积分化为较简单的  $n$  重积分. 这种转化只改变积分的形式, 不改变维数, 可说是一种横向变形. 下面介绍一种纵向变形, 即将高维积分向低维积分转化.
+
+\BookLead{要点} 为了计算  $n$  重积分(或  $n$  次累次积分), 我们可设法按维数建立积分的递推公式, 即找出不同维数相应积分的关系;然后重复使用此种关系, 求出积分值.
+
+\BookExample{7.2.43} 试求截距为  $a$  的  $n$  维单纯形
+
+\[
+\Delta_n(a) = \{ (x_1, \dots, x_n) \mid x_1 \geq 0, x_2 \geq 0, \dots, x_n \geq 0, x_1 + \dots + x_n \leq a (a > 0) \} \BookTag{ex:7.2.43}{1}
+\]
+
+的体积  $v_n(a)$ .

@@ -1,0 +1,46 @@
+\SourcePage{869}{851}
+\BookExample{7.5.11} 计算曲面积分  $\iint_S \operatorname{rot} \mathbf{F} \cdot \mathbf{n} dS$ , 其中  $\mathbf{F} = (x - z, x^3 - yz, -3xy^2)$ ,  $S$  为半球面:  $z = \sqrt{4 - x^2 - y^2}$ ,  $\mathbf{n}$  为  $S$  上侧的单位向量. (新疆大学)
+
+\BookLead{解 I} (应用 \BookLink{eq:sec:7.4:stokes:A}{Stokes 公式}.) 曲面  $S$  的边界曲线为  $L: z = 0, x^2 + y^2 = 4$ , 即  $z = 0, x = 2\cos \theta, y = 2\sin \theta$  ( $0 \leq \theta \leq 2\pi$ ). 因此
+
+\[
+\begin{aligned} \iint_S \operatorname{rot} \mathbf{F} \cdot \mathbf{n} dS &= \oint_L \mathbf{F}\cdot d\mathbf r \quad (\text{注意 } L \text{ 上 } z = 0, dz = 0) \\ &= \oint_L F_x dx + F_y dy = \oint_L x dx + x^3 dy \\ &= \int_0^{2\pi} 2\cos \theta d(2\cos \theta) + (2\cos \theta)^3 d(2\sin \theta) = 12\pi. \end{aligned}
+\]
+
+\BookLead{解 II} (补一块后用 \BookLink{eq:sec:7.4:gauss:A}{Gauss 公式}.) 记  $S_1$  为  $z = 0$  上  $x^2 + y^2 \leq 4$  的部分, 则
+
+\[
+\begin{aligned} \iint_S \operatorname{rot} \mathbf{F} \cdot \mathbf{n} dS &= \iint_{S+S_1\text{ 下}} \operatorname{rot} \mathbf{F} \cdot \mathbf{n} dS + \iint_{S_1\text{ 上}} \operatorname{rot} \mathbf{F} \cdot \mathbf{n} dS \\
+&= \iiint_V \operatorname{div}(\operatorname{rot} \mathbf{F}) dV + 3 \iint_{x^2+y^2 \leq 4} x^2 dx dy \\ &= \iiint_V 0 dV + 3 \cdot 4 \int_0^{\frac{\pi}{2}} \cos^2 \theta d\theta \int_0^2 r^3 dr = 12\pi. \end{aligned}
+\]
+
+\BookExample{7.5.12} 设  $V$  为  $\mathbf{R}^3$  中一有界闭区域, 其边界  $\Sigma$  为光滑曲面, 试证:
+
+\[
+\iiint_V \frac{dV}{r} = \frac{1}{2} \iint_{\Sigma} \nabla r \cdot \mathbf{n} dS, \BookTag{ex:7.5.12}{1}
+\]
+
+其中  $r = \sqrt{x^2 + y^2 + z^2}$ ,  $\mathbf{n}$  为  $\Sigma$  的单位外法向量.
+
+\BookLead{证}  $1^\circ$  设原点在  $V$  之外. 容易验证  $\operatorname{div} \nabla r = 2 \frac{1}{r}$ . 直接应用 \BookLink{eq:sec:7.4:gauss:A}{Gauss 公式}, 可得\BookLink{eq:ex:7.5.12:1}{式(1)}.
+
+ $2^\circ$  设原点为  $V$  的内点. 此时\BookLink{eq:ex:7.5.12:1}{式(1)} 左端为反常三重积分, 但由 Cauchy 判别法可知它收敛. 今以原点为中心, 以充分小的  $\epsilon$  为半径作一小球面  $\Gamma_\epsilon$ , 使得  $\Gamma_\epsilon$  完全落在  $V$  内. 记  $\Gamma_\epsilon$  所包围的球体为  $V_\epsilon$ , 则要证明\BookLink{eq:ex:7.5.12:1}{式(1)}, 就是要证明
+
+\[
+\lim_{\epsilon \rightarrow 0^+} \iiint_{V-V_\epsilon} \frac{dV}{r} = \frac{1}{2} \iint_{\Sigma} \nabla r \cdot \mathbf{n} dS. \BookTag{ex:7.5.12}{2}
+\]
+
+此时  $V - V_\epsilon$  已不再包含原点, 可以使用  $1^\circ$  中的结果. 于是
+
+\[
+\begin{aligned}\iiint_{V-V_\epsilon} \frac{dV}{r} &= \frac{1}{2} \iint_{\Sigma+\Gamma_\epsilon} \nabla r \cdot \mathbf{n} dS \\
+&= \frac{1}{2} \iint_{\Sigma} \nabla r \cdot \mathbf{n} dS + \frac{1}{2} \iint_{\Gamma_\epsilon} \nabla r \cdot \mathbf{n} dS \stackrel{\text{记}}{=} I_1 + I_2.\end{aligned}
+\]
+
+要证明\BookLink{eq:ex:7.5.12:2}{式(2)}, 只要证明  $I_2 \rightarrow 0$  (当  $\epsilon \rightarrow 0^+$  时). 事实上 (作为  $V - V_\epsilon$  边界的外法线, 在  $\Gamma_\epsilon$  上指向小球内部):
+
+\[
+\begin{aligned} I_2 &= \frac{1}{2} \iint_{\Gamma_\epsilon} \nabla r \cdot \mathbf{n} dS = \frac{1}{2} \iint_{\Gamma_\epsilon} \frac{\mathbf{r}}{r} \cdot \mathbf{n} dS \\
+&= \frac{1}{2\epsilon} \iint_{\Gamma_\epsilon} \mathbf{r} \cdot \mathbf{n} dS = -\frac{1}{2\epsilon} \iiint_{V_\epsilon} \operatorname{div} \mathbf{r} dV \\ &= -\frac{1}{2\epsilon} \iiint_{V_\epsilon} 3dV = -\frac{1}{2\epsilon} \cdot 3 \cdot \frac{4}{3} \pi \epsilon^3 = -2\pi \epsilon^2 \rightarrow 0 \quad (\epsilon \rightarrow 0^+). \end{aligned}
+\]
+

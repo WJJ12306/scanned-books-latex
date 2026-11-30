@@ -1,0 +1,37 @@
+\SourcePage{754}{736}
+\BookHeading{\BookPrintMark{☆}\,二、三重积分}
+
+\BookLead{导读} 三重积分在各类考试中也屡屡出现,除直接出题之外,有时也通过曲面积分以及 Gauss 公式连带考三重积分. 本段主要讲三重积分的计算及应用,各类读者均需关注.
+
+\BookHeading{a. 三重积分化为累次积分}
+
+\BookLead{要点} 将三重积分化为累次积分通常采用如下两种方法:
+
+1) （\textbf{投影法}） 化为二重积分里套定积分( $3 = 2 + 1$ ). 以向  $xOy$  平面投影为例:若积分区域  $V$ (如\BookLink{fig:7.2.25}{图 7.2.25(a)}) 在  $xOy$  平面上有投影区域  $D$ , 且  $\forall (x_0, y_0) \in D$ , 过点  $(x_0, y_0)$  的竖直线  $\{(x_0, y_0, z)\mid z\in\mathbf R\}$  从  $V$  的下界面  $z = z_1(x_0, y_0)$  穿入  $V$ , 从上界面  $z = z_2(x_0, y_0)$  穿出  $V$ , 则表明
+
+\[
+V = \{(x, y, z) \mid (x, y) \in D, z_1(x, y) \leq z \leq z_2(x, y)\},
+\]
+
+于是
+
+\[
+\iiint_V f(x, y, z) dV = \iint_D dx dy \int_{z_1(x, y)}^{z_2(x, y)} f(x, y, z) dz.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.25}
+\includegraphics[width=.76\linewidth,height=.27\textheight,keepaspectratio]{figures/redrawn/fig-7.2.25.pdf}\\
+{\small 图 7.2.25}
+\end{minipage}
+\end{center}
+
+2) （\textbf{截面法}） 化为定积分里套二重积分( $3 = 1 + 2$ ). 以  $z$  轴为例:若积分区域  $V$  (如\BookLink{fig:7.2.25}{图 7.2.25(b)}) 被垂直于  $z$  轴的平面截取的截口为  $D_z$  (当  $a \leq z \leq b$  时), 这表明:  $V = \{(x, y, z) \mid a \leq z \leq b, (x, y) \in D_z\}$ , 于是
+
+\[
+\iiint_V f(x, y, z) dV = \int_a^b dz \iint_{D_z} f(x, y, z) dx dy.
+\]
+
+\BookExample*{7.2.16} 计算积分  $I = \iiint_V \frac{dV}{\rho^2}$ , 其中  $\rho$  是点  $(x, y, z)$  到  $x$  轴的距离, 即  $\rho^2 = y^2 + z^2$ ,  $V$  为一棱台, 其六个顶点为  $A(0, 0, 1), B(0, 1, 1), C(1, 1, 1), D(0, 0, 2), E(0,{}$%

@@ -1,0 +1,49 @@
+\SourceBoundary{389}{371}
+$\varphi(x) > 0$ , 此即  $\left| \int_a^x f(t) dt \right| < \epsilon \int_a^x \varphi(t) dt$ .
+
+已知当  $x \rightarrow + \infty$  时,  $f(x) = o(\varphi(x))$ . 所以  $\exists A > a$ , 使得当  $x > A$  时, 有  $|f(x)| < \frac{\epsilon}{2} \varphi(x)$ . 于是
+
+\begin{equation}
+\begin{aligned} \left| \int_a^x f(t) dt \right| &\leq \left| \int_a^A f(t) dt \right| + \int_A^x |f(t)| dt \\ &\leq \left| \int_a^A f(t) dt \right| + \frac{\epsilon}{2} \int_A^x \varphi(t) dt \\ &\leq \left| \int_a^A f(t) dt \right| + \frac{\epsilon}{2} \int_a^x \varphi(t) dt. \end{aligned}
+\BookTag{ex:4.5.30}{2}
+\end{equation}
+
+又因  $\int_a^{+\infty} \varphi(t) dt$  发散, 故  $x$  充分大时, 能使  $\int_a^x \varphi(t) dt > \frac{2}{\epsilon} \left| \int_a^A f(t) dt \right|$ , 亦即  $\left| \int_a^A f(t) dt \right| < \frac{\epsilon}{2} \int_a^x \varphi(t) dt$ . 所以  $\left| \int_a^x f(t) dt \right| \leq \epsilon \int_a^x \varphi(t) dt$ . 证毕.
+
+\BookHeading{（利用已知的极限）}
+
+\BookExample{4.5.31} 设  $k > 0$ ,  $a < \xi < b$ , 证明当  $n \rightarrow + \infty$  时,  $\int_a^b e^{-kn(x-\xi)^2} dx \sim \sqrt{\frac{\pi}{kn}}$ .
+
+(已知  $\int_{-\infty}^{+\infty} e^{-t^2} dt = \sqrt{\pi}$ .)
+
+\BookLead{证} 问题等价于要证  $\lim_{n \rightarrow + \infty} \sqrt{\frac{kn}{\pi}} \int_a^b e^{-kn(x-\xi)^2} dx = 1$ .
+
+令  $\sqrt{kn}(x-\xi) = t$ , 作变换, 则  $x = \xi + \frac{t}{\sqrt{kn}}$ ,  $dx = \frac{1}{\sqrt{kn}} dt$ , 于是上述极限成为
+
+\[
+\lim_{n \rightarrow + \infty} \sqrt{\frac{kn}{\pi}} \int_a^b e^{-kn(x-\xi)^2} dx = \lim_{n \rightarrow + \infty} \frac{1}{\sqrt{\pi}} \int_{\sqrt{kn}(a-\xi)}^{\sqrt{kn}(b-\xi)} e^{-t^2} dt = \frac{1}{\sqrt{\pi}} \int_{-\infty}^{+\infty} e^{-t^2} dt = 1.
+\]
+
+(因为  $a - \xi < 0$ ,  $b - \xi > 0$ , 当  $n \rightarrow + \infty$  时, 上限  $\sqrt{kn}(b - \xi) \rightarrow + \infty$ , 下限  $\sqrt{kn}(a - \xi) \rightarrow -\infty$ .)
+
+\BookHeading{（利用正常积分现有结果）}
+
+\BookExample{4.5.32}(Riemann 定理) 设  $f(x)$  在  $[a, + \infty)$  上绝对可积,  $g(x)$  是周期为  $T$  的函数, 在  $[0, T]$  上正常可积, 则
+
+\begin{equation}
+\lim_{n \rightarrow \infty} \int_a^{+\infty} f(x) g(nx) dx = \frac{1}{T} \int_0^T g(x) dx \int_a^{+\infty} f(x) dx.
+\BookTag{ex:4.5.32}{1}
+\end{equation}
+
+\BookLead{分析} 要证明式\BookLink{eq:ex:4.5.32:1}{（1）}, 即要证明  $n$  充分大时,
+
+\begin{equation}
+\left| \int_a^{+\infty} f(x) g(nx) dx - \frac{1}{T} \int_0^T g(x) dx \int_a^{+\infty} f(x) dx \right|
+\BookTag{ex:4.5.32}{2}
+\end{equation}
+
+能任意小. 用关系  $\int_a^{+\infty} \cdots = \int_a^A \cdots + \int_A^{+\infty} \cdots$  将积分拆开, 再放大:
+
+\[
+\left| \int_a^{+\infty} f(x) g(nx) dx - \frac{1}{T} \int_0^T g(x) dx \int_a^{+\infty} f(x) dx \right|
+\]

@@ -1,0 +1,57 @@
+\SourcePage{701}{683}
+(再反复递推) 
+\[
+I_{2n} = \frac{2n-1}{2} I_{2n-2} = \frac{2n-1}{2} \frac{2n-3}{2} I_{2n-4} = \cdots = \frac{(2n-1)!!}{2^n} I_0 = \frac{(2n-1)!!}{2^n} \frac{\sqrt{\pi}}{2}.\text{）}
+\]
+
+\BookHeading{c. 引入收敛因子法}
+
+有时不能在积分号下求导,但引入“收敛因子”之后,可以进行积分号下求导.
+
+\BookExample*{7.1.38} 计算 Dirichlet 积分  $\int_0^{+\infty} \frac{\sin \beta x}{x} dx$ .
+
+\BookLead{分析} 用\BookLink{test:7.1:Dirichlet}{Dirichlet 判别法},易知该积分收敛;但积分号下求导之后，积分
+\[
+\int_0^{+\infty}\left(\frac{\sin\beta x}{x}\right)'_\beta\,dx = \int_0^{+\infty} \cos\beta x\,dx
+\]
+发散。 不满足积分号下求导的条件. 为此,我们粗略的想法是引入收敛因子  $e^{-\alpha x}$ ,考虑积分
+
+\[
+g(\alpha) = \int_0^{+\infty} e^{-\alpha x} \frac{\sin \beta x}{x} dx. \BookTag{ex:7.1.38}{1}
+\]
+
+若真能计算出  $g(\alpha)$ ,则原积分等于  $g(0)$ . 这里收敛因子  $e^{-\alpha x}$  的作用在于大大改善了收敛性. 不仅积分本身收敛,而且积分号下求导之后,所得积分也内闭一致收敛. 于是可使用积分号下求导的方法来计算积分.
+
+\BookLead{解} $1^\circ$
+\[
+\int_0^{+\infty} \left( e^{-\alpha x} \frac{\sin \beta x}{x} \right)'_\alpha\,dx = - \int_0^{+\infty} e^{-\alpha x} \sin \beta x dx, \BookTag{ex:7.1.38}{2}
+\] 
+
+\[
+|e^{-\alpha x} \sin \beta x| \leq e^{-\alpha x} \leq e^{-\alpha_0 x} \quad (\alpha \geq \alpha_0 > 0),
+\]
+
+且  $\int_0^{+\infty} e^{-\alpha_0 x} dx$  收敛,所以积分\BookLink{eq:ex:7.1.38:2}{(2)}在  $\alpha > 0$  上内闭一致收敛. 其他条件明显,所以
+
+\[
+g'(\alpha) = \int_0^{+\infty} \left( e^{-\alpha x} \frac{\sin \beta x}{x} \right)'_\alpha\,dx = - \int_0^{+\infty} e^{-\alpha x} \sin \beta x dx = - \frac{\beta}{\alpha^2 + \beta^2} \quad (\alpha, \beta > 0).
+\]
+
+由此 
+\[
+g(\alpha) = -\arctan \frac{\alpha}{\beta} + C \quad (\alpha, \beta > 0). \BookTag{ex:7.1.38}{3}
+\]
+
+因  $\beta > 0$  时,
+
+\[
+|g(\alpha)| = \left| \int_0^{+\infty} e^{-\alpha x} \frac{\sin \beta x}{x} dx \right| \leq \beta \int_0^{+\infty} e^{-\alpha x} dx = \frac{\beta}{\alpha} \rightarrow 0 \quad (\alpha \rightarrow +\infty).
+\]
+
+故在式\BookLink{eq:ex:7.1.38:3}{(3)}里令  $\alpha \rightarrow +\infty$ ,取极限可得  $C = \frac{\pi}{2}$ . 于是
+
+\[
+g(\alpha) = \frac{\pi}{2} - \arctan \frac{\alpha}{\beta} \quad (\alpha, \beta > 0). \BookTag{ex:7.1.38}{4}
+\]
+
+ $2^\circ$  我们的目的是求  $g(0)$ ,若证明了  $g(\alpha)$  在  $\alpha \geq 0$  上连续,则  $g(0) = \lim_{\alpha \rightarrow 0^+} g(\alpha)$ . 根据\BookLink{thm:7.1:continuity}{连续守恒定理},只要证明  $g(\alpha)$  在  $\alpha \geq 0$  上一致收敛,且被积函数在  $x \geq 0, \alpha \geq 0$  上连续. 事实上,因为  $\int_0^{+\infty} \frac{\sin \beta x}{x} dx$  收敛,自然关于  $\alpha \geq 0$  一致.  $e^{-\alpha x}$  对  $x$  单调,且  $|e^{-\alpha x}| \leq 1$  一致有界. 由\BookLink{test:7.1:Abel}{Abel 判别法},知  $g(\alpha) = \int_0^{+\infty} e^{-\alpha x} \frac{\sin \beta x}{x} dx$  在  $\alpha \geq 0$  一致收敛. 若令

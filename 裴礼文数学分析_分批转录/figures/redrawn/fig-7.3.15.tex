@@ -1,0 +1,24 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=26mm,y=26mm]
+% Bernoulli lemniscate, r²=a²cos(2 theta), with both branches through O.
+\draw[axis] (-1.18,0)--(1.25,0) node[right] {$x$};
+\draw[axis] (0,-.54)--(0,.61) node[above] {$y$};
+\foreach \s in {1,-1}{
+  \draw[curve] plot[domain=-45:45,samples=105,variable=\t]
+   ({\s*sqrt(max(0,cos(2*\t)))*cos(\t)},{sqrt(max(0,cos(2*\t)))*sin(\t)});
+}
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$a$};
+\node[above right] at (.07,.32) {$(x^2+y^2)^2=a^2(x^2-y^2)$};
+\end{tikzpicture}
+\end{document}

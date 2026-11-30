@@ -1,0 +1,16 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.6mm,y=9.3mm]
+\draw[axis] (-.23,0) -- (5.13,0) node[right] {$x$};
+\draw[axis] (0,-.27) -- (0,4.75) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[edge line] (0,2.58) node[left] {$y_0$} -- (4.98,2.58);
+\draw[guide] (4.13,0) -- (4.13,2.58);
+\node[below] at (4.13,0) {$x_0$};
+% Parameterized samples become closer to x0 while their heights keep oscillating.
+\draw[curve,domain=0:5.47,samples=191,variable=\t]
+ plot ({4.13-3.2*exp(-.64*\t)},{2.58+1.24*cos(360*\t)});
+\node[above right] at (3.58,3.88) {$\cdots$};
+\end{tikzpicture}
+\end{document}

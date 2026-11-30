@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=23mm,y=23mm]
+\pgfmathsetmacro{\c}{1/(2*sqrt(2))}
+\path[fill=black!22,even odd rule] (0,0) circle[radius=1] (\c,\c) circle[radius=.5];
+\draw[curve] (0,0) circle[radius=1] (\c,\c) circle[radius=.5];
+\draw[axis] (-1.32,0)--(1.53,0) node[below] {$x$};
+\draw[axis] (0,-1.21)--(0,1.24) node[left] {$y$};
+\xtick{-1}{-1}\xtick{1}{1}\ytick{-1}{-1}\ytick{1}{1}
+\node at (.39,.61) {$\Omega_1$};
+\node at (-.48,-.50) {$\Omega_2$};
+\fpoint{\c,\c}
+\draw[edge line] (\c,\c)--(1.03,.54) node[right] {$\left(\frac1{2\sqrt2},\frac1{2\sqrt2}\right)$};
+\draw[edge line] (.67,.75)--(.98,1.13)
+ node[right] {$\left(x-\frac1{2\sqrt2}\right)^2+\left(y-\frac1{2\sqrt2}\right)^2=\frac14$};
+\node[below right] at (.56,-.83) {$x^2+y^2=1$};
+\end{tikzpicture}
+\end{document}

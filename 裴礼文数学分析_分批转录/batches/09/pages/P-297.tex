@@ -1,0 +1,68 @@
+\SourcePage{297}{279}
+\BookLead{注}可见新定义简化许多,必要性明显成立,下面只证充分性。
+
+\BookLead{分析} (充分性)要证明:  $f(x)$  在  $[a, b]$  上可积且积分等于  $I$ 。
+
+根据\BookLink{ex:4.2.15}{积分的等价定义（一）},只需证明:  $\forall \varepsilon > 0, \exists N > 0,$  当  $n > N$  时,将  $[a,b]$ 作 $n$ 等分,作分划:
+
+\[
+T_{n \text{ 等分}}: a = d_0 < d_1 < d_2 < \cdots < d_{n-1} < d_n = b, d_i - d_{i-1} = \frac{b-a}{n}.
+\]
+
+则有
+
+\begin{equation}
+\left| \sum_{i=1}^n f(\xi_i) \frac{b-a}{n} - I \right| < \varepsilon ( \forall \xi_i \in [d_{i-1}, d_i] )
+\BookTag{ex:4.2.16}{4}
+\end{equation}
+
+(如果将\BookLink{ex:4.2.15}{等价定义（一）}的条件简称为“等分+任选”,定义(二)的条件简称为“任分+ $\xi_i$ 取端点”,那么现在的任务就是由后者导出前者。)
+
+已知:  $\forall \varepsilon > 0,$  能找到  $\delta > 0,$  当  $\lambda < \delta$  时\BookLink{eq:ex:4.2.16:3}{式（3）}成立。因此只要取  $N > \frac{b-a}{\delta},$  则当  $n > N$  时,就有
+
+\[
+\lambda_{\text{等分}} = \max_{i=1, \cdots, n} |d_i - d_{i-1}| = \frac{b-a}{n} < \frac{b-a}{N} < \delta.
+\]
+
+假若其中的  $\xi_i$  刚好都取在端点(即  $\xi_i = d_{i-1}$  或  $= d_i$ ),那么此时\BookLink{eq:ex:4.2.16:3}{式（3）}直接导出\BookLink{eq:ex:4.2.16:4}{式（4）},问题自明。但  $\xi_i \in [d_{i-1}, d_i]$  是任取的,  $\xi_i$  很可能不在端点上。
+
+如果  $\xi_i$  不是端点( $d_{i-1} < \xi_i < d_i$ ),也有办法:可将  $\xi_i$  作为新分点,将  $[d_{i-1}, d_i]$  分为左、右两半:  $[d_{i-1}, \xi_i]$  和  $[\xi_i, d_i]$  (凡不是端点的  $\xi_i$ ,统统都这样处理),如此得一新分划,记作  $T_{\text{新}}$ :
+
+i) 对  $T_{\text{新}}$  而言,每个  $\xi_i$  都取端点;
+
+ii) 增加分点意味着分划更细密,故  $\lambda_{\text{新}}\le\lambda_{\text{等分}} = \frac{b-a}{n} < \delta$ ;
+
+iii) 注意,当一小区间一剖为二时,两个小区间之和就是原来的小区间,且
+
+\[
+f(\xi_i) (\xi_i - d_{i-1}) + f(\xi_i) (d_i - \xi_i) = f(\xi_i) (d_i - d_{i-1}).
+\]
+
+故  $T_{n \text{ 等分}}$  的积分和里,若用  $\sum'$  表示  $\xi_i$  原本选于端点的那些项之和,  $\sum''$  表示原本  $\xi_i$  不是端点(需要一剖为二的)的那些项之和,那么\BookLink{eq:ex:4.2.16:4}{式（4）}中的积分和:
+
+\begin{equation}
+\sum_{i=1}^n f(\xi_i) \frac{b-a}{n} = \sum' f(\xi_i) \frac{b-a}{n} + \sum'' [f(\xi_i) (\xi_i - d_{i-1}) + f(\xi_i) (d_i - \xi_i)]
+\BookTag{ex:4.2.16}{5}
+\end{equation}
+
+右端是新分划的积分和( $\lambda_{\text{新}} < \delta,$  且  $\xi_i$  都在端点),符合\BookLink{eq:ex:4.2.16:3}{式（3）}的要求。因此
+
+\begin{equation}
+\left| \left[ \sum' f(\xi_i) \frac{b-a}{n} + \sum''\bigl[f(\xi_i)(\xi_i-d_{i-1})+f(\xi_i)(d_i-\xi_i)\bigr] \right] - I \right| < \varepsilon
+\BookTag{ex:4.2.16}{6}
+\end{equation}
+
+\BookLink{eq:ex:4.2.16:5}{式（5）}左端的积分和  $\sum_{i=1}^n f(\xi_i) \frac{b-a}{n}$  是分划  $T_{n \text{ 等分}}$  (将  $[a,b]$ 作 $n$ 等分)的积分和,其中  $\xi_i \in [d_{i-1}, d_i]$  是任意的。由\BookLink{eq:ex:4.2.16:5}{式（5）}和\BookLink{eq:ex:4.2.16:6}{（6）}知
+
+\begin{equation}
+\left| \sum_{i=1}^n f(\xi_i) \frac{b-a}{n} - I \right| < \varepsilon
+\BookTag{ex:4.2.16}{7}
+\end{equation}
+
+(此式说明在“等分+任选”条件下有\BookLink{eq:ex:4.2.16:7}{式（7）}成立。)
+
+根据\BookLink{ex:4.2.15}{等价定义（一）}的充分性,知  $f(x)$  在  $[a, b]$  上可积,且积分等于  $I$ . 证毕。
+
+\BookLead{注}1） 这里是用\BookLink{ex:4.2.15}{等价定义（一）}的充分性来证明的。实际上也可直接用积分定义来证明(留作练习)。
+
+2) 原积分定义有两个任意性,判断可积性比较困难,采用新定义,确实方便很多;但是,假若已知函数可积,那么两个任意性反而会给我们带来很多好处。巧妙地作分划和选  $\xi_i$ ,常可得到极

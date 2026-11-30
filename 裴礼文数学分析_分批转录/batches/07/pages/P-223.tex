@@ -1,0 +1,60 @@
+\SourcePage{223}{205}
+\begin{equation*}
+\varphi'(x) = \frac{1}{h} [\varphi(x+h) - \varphi(x)] - \frac{1}{2} \varphi''(\xi) h.
+\BookTag{ex:3.3.11}{1}
+\end{equation*}
+
+记 $A = \lim_{x \rightarrow +\infty} \varphi(x)$ . 因 $\varphi''$ 有界, 所以 $\exists M > 0$ , 使得 $|\varphi''(x)| \leq M (\forall x \geq 0)$ . 故由\BookLink{eq:ex:3.3.11:1}{（1）}知
+
+\begin{equation*}
+|\varphi'(x)| \leq \frac{1}{h} (|\varphi(x+h) - A| + |A - \varphi(x)|) + \frac{1}{2} M h.
+\BookTag{ex:3.3.11}{2}
+\end{equation*}
+
+ $\forall \epsilon > 0$ , 首先可取 $h > 0$ 充分小, 使得 $\frac{1}{2} M h < \frac{\epsilon}{2}$ . 然后将 $h$ 固定, 因 $\lim_{x \rightarrow +\infty} \varphi(x) = A$ , 所以 $\exists \Delta > 0$ , 当 $x > \Delta$ 时,
+
+\[
+\frac{1}{h} (|\varphi(x+h) - A| + |A - \varphi(x)|) < \frac{\epsilon}{2}.
+\]
+
+从而由式\BookLink{eq:ex:3.3.11:2}{（2）} 即得 $|\varphi'(x)| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon$ .
+
+\BookLead{\textsuperscript{new}\,证 II} 1° 因 $\varphi''$ 有界, $\exists M > 0$ : $|\varphi''(x)| \leq M (\forall x \geq0)$ . 因此, $\forall \epsilon > 0$ , $\exists \delta = \frac{\epsilon}{2(M+1)} > 0$ , $\forall x_1 > x \geq 0$ , 当 $x_1 - x \leq \delta$ 时, 有
+
+\begin{equation*}
+|\varphi'(x_1) - \varphi'(x)| \underset{\exists \xi\in(x,x_1)}{\overset{\text{Lagrange 定理}}{=}} |\varphi''(\xi) (x_1 - x)| \leq \frac{M\epsilon}{2(M+1)} < \frac{\epsilon}{2}.
+\BookTag{ex:3.3.11}{3}
+\end{equation*}
+
+2° 已知 $\lim_{x \rightarrow +\infty}\varphi(x)$ 存在, 根据 Cauchy 准则, 对上述 $\epsilon > 0$ , $\exists \Delta > 0$ , 使得 $\forall x_1 > x > \Delta$ , 有 $|\varphi(x_1) - \varphi(x)| < \frac{\epsilon^2}{4(M+1)}$ . 特别令 $x_1 = x + \frac{\epsilon}{2(M+1)}$ , 也有
+
+\[
+\begin{aligned} &\left| \varphi'(\xi_x) \frac{\epsilon}{2(M+1)} \right| \overset{\text{Lagrange 定理}}{=} \left| \varphi(x) - \varphi\left(x + \frac{\epsilon}{2(M+1)}\right) \right| \\ &< \frac{\epsilon^2}{4(M+1)} \left( x < \xi_x < x + \frac{\epsilon}{2(M+1)} \right). \end{aligned}
+\]
+
+因此
+\begin{equation*}
+|\varphi'(\xi_x)| < \frac{\epsilon}{2} \left( x < \xi_x < x + \frac{\epsilon}{2(M+1)} \right).
+\BookTag{ex:3.3.11}{4}
+\end{equation*}
+
+因 $|x - \xi_x| < \frac{\epsilon}{2(M+1)} = \delta$ , 根据式\BookLink{eq:ex:3.3.11:3}{（3）} 得
+
+\begin{equation*}
+|\varphi'(x) - \varphi'(\xi_x)| < \frac{\epsilon}{2}.
+\BookTag{ex:3.3.11}{5}
+\end{equation*}
+
+至此, 利用式\BookLink{eq:ex:3.3.11:4}{（4）} 和\BookLink{eq:ex:3.3.11:5}{（5）} , 则
+
+\[
+|\varphi'(x)| \leq |\varphi'(x) - \varphi'(\xi_x)| + |\varphi'(\xi_x)| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+
+ $\lim_{x \rightarrow +\infty} \varphi'(x) = 0$ 获证.
+
+\BookLead{注} 1) 此问题在博士数学论坛(现为“博士数学家园”)上曾经进行过深入讨论, 此证 II 采用了张祖锦提出的证法, 并稍微做了点改进.
+
+2) 学过反常积分的读者, 可直接证明如下命题(未学者请暂缓).
+
+\BookLead{\textsuperscript{new}\,*\,练习}\phantomsection\label{exercise:sec:3.3:after:3.3.11} 若 $g(x)$ 在 $[0, +\infty)$ 上一致连续, 且反常积分 $\int_0^{+\infty} g(t) dt$ 收敛, 则 $\lim_{x \rightarrow +\infty} g(x) = 0$ .

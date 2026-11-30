@@ -1,0 +1,63 @@
+\SourcePage{085}{67}
+\BookHeading{\textmd{\BookCircled{※}}\,四、图解法}
+
+上面几种解法都是分析解法,论证严谨,思想性强,但不够直观. 下面提出一种图解法,可给人以整体观念,做到一目了然. 有些问题,此法可帮助我们看出  $\{a_n\}$  的变化情况.
+
+\BookLead{要点} 设  $y = f(x)$  为严格单调的连续函数,  $a_1$  已给定且  $a_n = f(a_{n-1})$ . 为求  $\lim_{n \rightarrow \infty} a_n$ , 在  $xOy$  平面上作出函数  $y = f(x)$  及其反函数  $y = g(x)$  的图像, 如\BookLink{fig:1.5.3}{图 1.5.3} 在  $x$  轴上取点  $A_1$ , 使横坐标为  $x = a_1$ , 过  $A_1$  作竖直线, 与  $y = f(x)$  的图像交于点  $A_2$ , 则  $A_2$  的纵坐标  $y = f(a_1) = a_2$ ; 过  $A_2$  作水平直线与  $y = g(x)$  的图像交于点  $A_3$ , 则  $A_3$  的横坐标
+
+\[
+x = g^{-1}(y) \Big|_{y=a_2} = f(a_2) = a_3.
+\]
+
+过  $A_3$  作竖直线与  $y = f(x)$  的图像交于点  $A_4, \dots$ ; 如此无限进行下去. 例如\BookLink{fig:1.5.3}{图 1.5.3} 所示的情况, 点  $A_n$  的极限位置  $A^*$  是  $y = f(x), y = g(x)$  (及  $y = x$ ) 的交点,  $A^*$  的坐标
+
+\[
+x^* = f(x^*)
+\]
+
+便是  $\{a_n\}$  的极限.
+
+\begin{center}
+\phantomsection\label{fig:1.5.3}
+\includegraphics[width=.39\textwidth]{figures/redrawn/fig-1.5.3.pdf}\par
+图 1.5.3
+\end{center}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.5.15}\BookCircled{※}\,\textbf{例 1.5.15}\quad 设  $y = f(x) = \frac{1}{1+x}, a_1 = 1, a_{n+1} = f(a_n), \text{求} \lim_{n \rightarrow \infty} a_n.$ 
+
+按此法在  $x$  轴上得
+
+\[
+a_1 > a_3 > a_5 > \dots > a_{2n+1} > \dots > x^*,
+\]
+
+在  $y$  轴上得
+
+\[
+a_2 < a_4 < \dots < a_{2n} < \dots < x^*,
+\]
+
+极限满足方程  $x^* = \frac{1}{1+x^*},$ 
+
+\[
+x^* = \frac{-1 + \sqrt{5}}{2} = 0.618\cdots.
+\]
+
+\BookLink{fig:1.5.4}{图 1.5.4} 就是按本题作出的. 从图上不难看出, 当  $a_1$  取  $x > x^*$  的任意一值时, 所得结果与  $a_1 = 1$  的情况相同,  $\{a_{2n}\} \nearrow x^*, \{a_{2n+1}\} \searrow x^*.$  当  $0<a_1<x^*$  时, 情况是  $\{a_{2n}\} \searrow x^*, \{a_{2n+1}\} \nearrow x^*.$  当  $a_1 = x^*$  时, 一切  $a_n = x^*.$ 
+
+\begin{center}
+\phantomsection\label{fig:1.5.4}
+\includegraphics[width=.39\textwidth]{figures/redrawn/fig-1.5.4.pdf}\par
+图 1.5.4
+\end{center}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.5.16}\textbf{* 例 1.5.16}\quad(切线法逼近求根) 设  $f(x)$  在  $[a, b]$  上二次可微, 且  $f(a) \cdot f(b) < 0, f'(x) > 0, f''(x) > 0, \forall x \in [a, b].$  证明:
+
+\begin{equation*}
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, x_1\in[a,b],\ x_1-\frac{f(x_1)}{f'(x_1)}\leq b, n = 1, 2, \dots
+\BookTag{1.5.16}{1}
+\end{equation*}
+
+有极限, 且此极限为方程  $f(x) = 0$  之根. (中国科学技术大学)
+
+\BookLead{证} 因  $f$  在  $[a, b]$  两端点异号,  $[a, b]$  上  $f'(x) > 0$ , 故  $f(x) = 0$  在  $(a, b)$  内存在唯一的根  $c$ :  $f(c) = 0.$  (下面的目标证明  $\lim_{n \rightarrow \infty} x_n = c.$ ) 当 $x_n\ne c$ 时，$x_n-x_{n+1}=f(x_n)/f'(x_n)\ne0$，可改写\BookLink{eq:1.5.16:1}{式（1）}：

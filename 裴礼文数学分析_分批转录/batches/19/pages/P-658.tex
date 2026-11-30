@@ -1,0 +1,75 @@
+\SourcePage{658}{640}
+\[
+x^2(y\mathrm{d}v - v\mathrm{d}y) = y^2 \cos^2 \frac{v}{y} (x\mathrm{d}y - y\mathrm{d}x). \BookTag{exercise:6.4.16}{5}
+\]
+
+记 $P=(x,y,u,v)=(1,1,0,\pi/4)$。在式\BookLink{eq:exercise:6.4.16:5}{(5)}中代入 $P$，利用 $\cos^2(\pi/4)=1/2$，得
+\[
+\underline{\left.dv\right|_P=\frac{dy-dx}{2}+\frac{\pi}{4}dy}.\BookTag{exercise:6.4.16}{6}
+\]
+
+为求二阶微分，分别对式\BookLink{eq:exercise:6.4.16:5}{(5)}两端求微分，再代入 $P$。左端给出
+\[
+\begin{aligned}
+\left.d[x^2(y\,dv-v\,dy)]\right|_P
+ &=\left.[2x\,dx(y\,dv-v\,dy)+x^2y\,d^2v]\right|_P\\
+ &=dx(dy-dx)+d^2v.
+\end{aligned}\BookTag{exercise:6.4.16}{7}
+\]
+右端给出
+\[
+\begin{aligned}
+&\left.d\left[y^2\cos^2\left(\frac vy\right)(x\,dy-y\,dx)\right]\right|_P\\
+&=\left.\left[2y\,dy\cos^2\left(\frac vy\right)
+ -y^2\sin\left(\frac{2v}{y}\right)\frac{y\,dv-v\,dy}{y^2}\right](x\,dy-y\,dx)\right|_P\\
+&=dy(dy-dx)-\tfrac12(dy-dx)^2.
+\end{aligned}\BookTag{exercise:6.4.16}{8}
+\]
+令式\BookLink{eq:exercise:6.4.16:7}{(7)}与式\BookLink{eq:exercise:6.4.16:8}{(8)}相等，整理得
+\[
+\underline{\left.d^2v\right|_P=\frac12(dy-dx)^2}.
+\]
+
+\BookExercise{6.4.17} 函数  $u = u(x)$  由方程组  $u = f(x, y, z), g(x, y, z) = 0, h(x, y, z) = 0$  定义, 设所涉函数有连续的一阶偏导数，且 $J=\dfrac{\partial(g,h)}{\partial(y,z)}\ne0$，求 $\dfrac{du}{dx}$。
+
+\[
+\left\langle\begin{gathered}
+\frac{du}{dx}=f'_x+f'_y\frac{dy}{dx}+f'_z\frac{dz}{dx},\qquad y'_x=\frac KJ,\quad z'_x=\frac LJ,\\
+J=\frac{\partial(g,h)}{\partial(y,z)},\quad
+K=\frac{\partial(g,h)}{\partial(z,x)},\quad L=\frac{\partial(g,h)}{\partial(x,y)}
+\end{gathered}\right\rangle
+\]
+
+\BookLead{提示} 因  $u = u(x)$  是复合函数:  $u = f(x, y(x), z(x)), y = y(x), z = z(x)$ , 其中出现的  $\frac{\mathrm{d}y}{\mathrm{d}x}$  和  $\frac{\mathrm{d}z}{\mathrm{d}x}$  即从后两个方程对  $x$  求导解得。
+
+\BookLead{再提示} 1° 对  $u = f(x, y(x), z(x))$  求导, 得
+
+\[
+\frac{\mathrm{d}u}{\mathrm{d}x} = f'_x + f'_y y'_x + f'_z z'_x. \BookTag{exercise:6.4.17}{1}
+\]
+
+2° （对后两式求导。）
+\[
+g'_x+g'_y y'_x+g'_z z'_x=0,\quad h'_x+h'_y y'_x+h'_z z'_x=0.\BookTag{exercise:6.4.17}{2}
+\]
+记
+\[
+J=\begin{vmatrix}g'_y&g'_z\\h'_y&h'_z\end{vmatrix}=\frac{\partial(g,h)}{\partial(y,z)},\quad
+K=\begin{vmatrix}g'_z&g'_x\\h'_z&h'_x\end{vmatrix}=\frac{\partial(g,h)}{\partial(z,x)},\quad
+L=\begin{vmatrix}g'_x&g'_y\\h'_x&h'_y\end{vmatrix}=\frac{\partial(g,h)}{\partial(x,y)}.
+\]
+解方程组\BookLink{eq:exercise:6.4.17:2}{(2)}, 可得
+
+\[
+y'_x = \frac{K}{J}, \quad z'_x = \frac{L}{J}. \BookTag{exercise:6.4.17}{3}
+\]
+
+以式\BookLink{eq:exercise:6.4.17:3}{(3)}代入\BookLink{eq:exercise:6.4.17:1}{(1)}:
+
+\[
+\frac{\mathrm{d}u}{\mathrm{d}x} = f'_x + \frac{K}{J} f'_y + \frac{L}{J} f'_z
+\]
+
+\BookExercise{6.4.18} 设一对一变换  $T: \begin{cases} x = x(u, v), \\ y = y(u, v) \end{cases}$  在  $D$  上具有连续的偏导数  $x'_u, x'_v, y'_u, y'_v$ , 且行列式
+
+ $\frac{\partial(x, y)}{\partial(u, v)} \neq 0$ , 则  $T$  将  $uv$  平面上由分段光滑闭曲线围成的闭区域  $D$  变为  $xy$  平面上相应闭区域  $D'$ , 且其边界也是分段光滑的闭曲线。(陕西师范大学)

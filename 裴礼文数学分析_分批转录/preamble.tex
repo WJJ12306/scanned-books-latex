@@ -1,0 +1,78 @@
+\documentclass[UTF8,fontset=fandol,11pt,a4paper,twoside,openany]{ctexbook}
+\usepackage[papersize={222mm,297mm},textwidth=172mm,top=19mm,bottom=19mm,headheight=15pt]{geometry}
+\usepackage{mathtools,amssymb,graphicx,enumitem,needspace,xeCJKfntef,fancyhdr,emptypage}
+\setmainfont{Times New Roman}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{2em}
+\setcounter{tocdepth}{1}
+\newcommand{\BookFirstLine}{\noindent\hspace*{\parindent}}
+\newcommand{\SourcePage}[2]{\ifvmode\phantomsection\else\vadjust pre{\phantomsection\label{source:#1}}\fi\ifvmode\label{source:#1}\fi\ignorespaces}
+\newcommand{\SourceBoundary}[2]{\vadjust pre{\phantomsection\label{source:#1}\nobreak}}
+\NewDocumentCommand{\BookExample}{s m}{\par\medskip\BookFirstLine\phantomsection\label{ex:#2}\IfBooleanT{#1}{\BookPrintMark{☆}\,}\textbf{例 #2}\quad\ignorespaces}
+\newcommand{\BookExercise}[2][]{\par\medskip\BookFirstLine\phantomsection\label{exercise:#2}\textbf{#1#2}\quad\ignorespaces}
+\newcommand{\BookHeading}[1]{\par\medskip\BookFirstLine\textbf{#1}\par\nobreak\smallskip}
+\newcommand{\BookLead}[1]{\par\BookFirstLine\textbf{#1}\quad\ignorespaces}
+\newcommand{\BookLink}[2]{\hyperref[#1]{#2}}
+\newcommand{\BookPendingLink}[2]{#2}
+\newcommand{\BookTag}[2]{\tag{#2}\label{eq:#1:#2}}
+
+\newcommand{\BookNewExample}[1]{\par\medskip\BookFirstLine\phantomsection\label{ex:#1}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{例 #1}\quad\ignorespaces}
+\newcommand{\BookUnit}[1]{\par\Needspace{5\baselineskip}\begin{center}\phantomsection\label{unit:#1}{\fontspec{Segoe UI Symbol}✍}\enspace\textbf{单元练习 #1}\end{center}}
+
+\ctexset{
+  section = {
+    name = {§\, ,},
+    format = \centering\Large\bfseries,
+  },
+}
+
+% 章首页与普通页采用原书的页眉规则，正文自然分页。
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\thepage\enspace\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\nouppercase{\rightmark}\enspace\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\renewcommand{\chaptermark}[1]{\markboth{第\zhnumber{\arabic{chapter}}章\enspace #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{§\,\thesection\enspace #1}}
+\newfontfamily\BookSymbolFont{Segoe UI Symbol}
+\newcommand{\BookCircled}[1]{{\BookSymbolFont #1}}
+
+
+% 印本的节难度记号排在 § 之前，页眉采用相同次序。
+\newcommand{\BookPrintMark}[1]{{\mdseries\BookCircled{#1}}}
+\newenvironment{BookSectionMark}[1]{%
+  \ctexset{section/name={\BookPrintMark{#1}\enspace §\, ,}}%
+  \renewcommand{\sectionmark}[1]{%
+    \markright{\BookPrintMark{#1}\enspace §\,\thesection\enspace ##1}}%
+}{}
+
+% 依据原书扫描的正文版心。卷首和目录沿用各自的字号、行距及版心宽度。
+\newcommand{\BookBodyLayout}{%
+  \newgeometry{inner=23mm,outer=25mm,top=23mm,bottom=14mm,headheight=15pt,headsep=17pt}%
+  \setlength{\emergencystretch}{4em}%
+  \ctexset{
+    chapter = {
+      format = \centering\bfseries\fontsize{22bp}{29bp}\selectfont,
+      aftername = \hspace{1.15em},
+      beforeskip = 15bp,
+      afterskip = 47bp,
+    },
+    section = {
+      format = \centering\bfseries\fontsize{15bp}{21bp}\selectfont,
+      titleformat = \ziju{0.18},
+      aftername = \hspace{1.15em},
+      beforeskip = 21bp plus 3bp minus 2bp,
+      afterskip = 20bp plus 2bp,
+    },
+  }%
+  \fancyhead[LE]{\footnotesize\bfseries\thepage\enspace\nouppercase{\leftmark}}%
+  \fancyhead[RO]{\footnotesize\bfseries\nouppercase{\rightmark}\enspace\thepage}%
+}
+\AddToHook{cmd/mainmatter/after}{\BookBodyLayout}

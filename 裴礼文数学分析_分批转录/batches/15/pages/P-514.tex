@@ -1,0 +1,48 @@
+\SourcePage{514}{496}
+\[
+= \lim_{n \rightarrow \infty} \sum_{k=1}^n (a_k - a_{k-1}) = \lim_{n \rightarrow \infty} a_n = a.
+\]
+
+式\BookLink{eq:5.3.23:1}{（1）}获证.
+
+幂级数在收敛区间内:绝对收敛,可以相乘,能逐项积分.所以,  $\forall x: 0 \leq x < 1$ ,
+
+\[
+\begin{aligned} F(x) &\stackrel{\text{记}}{=} \int_0^x \frac{1}{1-t} \cdot f(t) dt\\&=\int_0^x\left(\sum_{n=1}^{\infty} t^{n-1} \cdot \sum_{n=1}^{\infty} a_n t^n \right) dt \\ &\stackrel{R \geq 1}{=} \int_0^x \sum_{n=1}^{\infty} (a_1 + a_2 + \cdots + a_n) t^n dt \\ &\stackrel{\text{逐项积分}}{=} \sum_{n=1}^{\infty} \frac{a_1 + a_2 + \cdots + a_n}{n+1} x^{n+1} \stackrel{\text{记}}{=} \sum_{n=1}^{\infty} A_n x^{n+1}, \end{aligned}
+\]
+
+其中系数  $A_n = \frac{a_1 + a_2 + \cdots + a_n}{n+1} = \frac{a_1 + a_2 + \cdots + a_n}{n} \cdot \frac{n}{n+1} \xrightarrow[n\to\infty]{\text{\BookLink{ex:1.2.1}{例 1.2.1}}} a\cdot 1 = a$ . 说明
+
+ $F(x) = \sum_{n=1}^{\infty} A_n x^{n+1}$  符合式\BookLink{eq:5.3.23:1}{（1）}的条件,应用式\BookLink{eq:5.3.23:1}{（1）},即得式\BookLink{eq:5.3.23:2}{（2）}. 证毕.
+
+\BookExample*{5.3.24} 求级数  $1 + \sum_{n=1}^{\infty} (-1)^n \frac{(2n-1)!!}{(2n)!!}$  的值.
+
+\BookLead{解} (考虑  $1 + \sum_{n=1}^{\infty} \frac{(2n-1)!!}{(2n)!!} x^n$  在  $x = -1$  的情况.)
+
+1° (原级数收敛.) 因  $\frac{(2n-1)!!}{(2n)!!} \searrow$ , 又
+
+\[
+\sqrt{1 \cdot 3} < \frac{1+3}{2} = 2, \sqrt{3 \cdot 5} < \frac{3+5}{2} = 4, \cdots, \sqrt{(2n-1)(2n+1)} < 2n,
+\]
+
+\[
+\begin{aligned} 0 < \frac{(2n-1)!!}{(2n)!!} &= \frac{\sqrt{1 \cdot 3} \sqrt{3 \cdot 5} \cdots \sqrt{(2n-1)(2n+1)}}{2 \cdot 4 \cdot \cdots \cdot 2n} \cdot \frac{1}{\sqrt{2n+1}} \\ &\leq \frac{1}{\sqrt{2n+1}} \rightarrow 0 \ (n \rightarrow \infty), \end{aligned}
+\]
+
+根据 Leibniz 定理,原级数收敛.
+
+2° 幂级数  $1 + \sum_{n=1}^{\infty} \frac{(2n-1)!!}{(2n)!!} x^n$  的收敛半径为 1,这是因为
+
+\[
+R = \lim_{n \rightarrow \infty} \frac{a_{n-1}}{a_n} = \lim_{n \rightarrow \infty} \frac{2n}{2n-1} = 1.
+\]
+
+由此知该幂级数在  $(-1, 1)$  内收敛.
+
+3° (计算幂级数的和  $f(x) = 1 + \sum_{n=1}^{\infty} \frac{(2n-1)!!}{(2n)!!} x^n$ .) 因为
+
+\[
+f(x) = 1 + \frac{1}{2}x + \frac{1 \cdot 3}{2 \cdot 4}x^2 + \frac{1 \cdot 3 \cdot 5}{2 \cdot 4 \cdot 6}x^3 + \cdots + \frac{1 \cdot 3 \cdot 5 \cdot \cdots \cdot (2n-1)}{2 \cdot 4 \cdot 6 \cdot \cdots \cdot (2n)} x^n + \cdots,
+\]
+
+所以  $f'(x) = \frac{1}{2} + \frac{1 \cdot 3}{2 \cdot 4} \cdot 2x + \frac{1 \cdot 3 \cdot 5}{2 \cdot 4 \cdot 6} \cdot 3x^2+\cdots{}+$%

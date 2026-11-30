@@ -1,0 +1,64 @@
+\SourcePage{648}{630}
+\[
+z = \frac{f'(t)}{\varphi'(t)}, \quad t \in (-1, 1). \BookTag{6.4.6}{3}
+\]
+
+令  $s = 0$ , 恰变成曲线  $C: x = f(t), y = \varphi(t), z = \frac{f'(t)}{\varphi'(t)}, t \in (-1, 1)$ , 故  $C \subset E$ . 为了证明  $E$  中与  $C$  充分邻近的点组成一张连续曲面  $z = z(x, y)$ , 我们只要证明: 当  $|s|$  充分小时, 方程\BookLink{eq:6.4.6:1}{(1)},\BookLink{eq:6.4.6:2}{(2)}即
+
+\[
+F \equiv x - s^2 - \frac{f'(t)}{\varphi'(t)}s - f(t) = 0, \BookTag{6.4.6}{4}
+\]
+
+\[
+G \equiv y - 2s - \varphi(t) = 0 \BookTag{6.4.6}{5}
+\]
+
+确定了唯一的单值连续函数  $t = t(x, y)$ , 代入\BookLink{eq:6.4.6:3}{(3)}即得  $z$  作为  $x, y$  的函数. 可见问题归结为对\BookLink{eq:6.4.6:4}{(4)}、\BookLink{eq:6.4.6:5}{(5)}验证隐函数存在定理的条件.
+
+事实上, 任取  $t_0 \in (-1, 1)$ , 对应曲线  $C$  上一点  $(x_0, y_0, z_0): x_0 = f(t_0), y_0 = \varphi(t_0), z_0 = \frac{f'(t_0)}{\varphi'(t_0)}$ . 当  $(x, y, s, t)$  取点  $P_0(x_0, y_0, 0, t_0)$  时, 方程\BookLink{eq:6.4.6:4}{(4)}、\BookLink{eq:6.4.6:5}{(5)}满足, 且
+
+\[
+\begin{aligned} \begin{vmatrix} F'_s & F'_t \\ G'_s & G'_t \end{vmatrix}|_{P_0} &= \begin{vmatrix} -2s - \frac{f'(t)}{\varphi'(t)} & - \frac{f''(t)\varphi'(t) - \varphi''(t)f'(t)}{\varphi'^2}s - f'(t) \\ -2 & -\varphi'(t) \end{vmatrix}|_{P_0} \\ &= \begin{vmatrix} -\frac{f'(t_0)}{\varphi'(t_0)} & -f'(t_0) \\ -2 & -\varphi'(t_0) \end{vmatrix}\\ & = f'(t_0) - 2f'(t_0) = -f'(t_0) \neq 0. \end{aligned}
+\]
+
+于是由  $F, G$  连续并有连续偏导数, 便知\BookLink{eq:6.4.6:4}{(4)}、\BookLink{eq:6.4.6:5}{(5)}在  $P_0$  的邻域里确定了唯一且连续的隐函数  $t = t(x, y)$ . 再由  $t_0$  的任意性, 这样就证明了 $E$ 在 $C$ 的每一点附近都给出一个局部连续曲面  $z = z(x, y)$ .
+
+\BookExample{6.4.7} 设  $f(x, y)$  存在二阶连续偏导数, 且  $f''_{xx}f''_{yy}-(f''_{xy})^2 \neq 0$ , 证明变换
+
+\[
+u = f'_x(x, y), \BookTag{6.4.7}{1}
+\]
+
+\[
+v = f'_y(x, y), \BookTag{6.4.7}{2}
+\]
+
+\[
+w = -z + xf'_x(x, y) + yf'_y(x, y) \BookTag{6.4.7}{3}
+\]
+
+存在唯一的局部逆变换：
+
+\[
+x = g'_u(u, v), \BookTag{6.4.7}{4}
+\]
+
+\[
+y = g'_v(u, v), \BookTag{6.4.7}{5}
+\]
+
+\[
+z = -w + ug'_u(u, v) + vg'_v(u, v). \BookTag{6.4.7}{6}
+\]
+
+(华中师范大学)
+
+\BookLead{分析} 关键在于证明有式\BookLink{eq:6.4.7:4}{(4)}、\BookLink{eq:6.4.7:5}{(5)}, 因为将\BookLink{eq:6.4.7:4}{(4)}、\BookLink{eq:6.4.7:5}{(5)}代入\BookLink{eq:6.4.7:3}{(3)}, 即可得式\BookLink{eq:6.4.7:6}{(6)}.
+
+欲证有\BookLink{eq:6.4.7:4}{(4)}、\BookLink{eq:6.4.7:5}{(5)}, 等价于求证存在函数  $g$  使得
+
+\[
+dg = xdu + ydv. \BookTag{6.4.7}{7}
+\]
+
+根据式\BookLink{eq:6.4.7:1}{(1)}、\BookLink{eq:6.4.7:2}{(2)}, 有\par

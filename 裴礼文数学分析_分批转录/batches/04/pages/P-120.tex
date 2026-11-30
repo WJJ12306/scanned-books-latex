@@ -1,0 +1,25 @@
+\SourcePage{120}{102}
+\BookHeading{**（三）\CJKunderwave{有限覆盖定理与 Dedekind 定理进行互证}。}
+
+$1^\circ$（用\BookLink{thm:1.8:8}{Dedekind 定理}证明\BookLink{thm:1.8:7}{有限覆盖定理}。）设 $[a,b]$ 是有限闭区间，且 $a<b$（单点区间显然成立）。$\mathfrak S$ 是无穷多个小开区间组成之集合，这些小开区间的并能覆盖 $[a,b]$（简称 $\mathfrak S$ 是 $[a,b]$ 的一个无穷覆盖）。我们的任务是要证明从 $\mathfrak S$ 中能找出有限子覆盖，即要证明：不论这些小区间多么小，从 $\mathfrak S$ 中总能找出有限个小区间，它们仍能覆盖 $[a,b]$。
+
+（反证法）假设有限覆盖定理不成立，即在 $[a,b]$ 的覆盖中找不出有限子覆盖。要推翻此假设必须找出矛盾。为此我们来构造 Dedekind 分割 $A\mid A'$。以 $[a,b]$ 为初始操作区间，将其二等分。既然 $[a,b]$ 无有限子覆盖，那么它的左、右两半至少有一半是无有限子覆盖的。下面分两种情况进行讨论：\BookCircled{①} 当左半区间无有限子覆盖时（不管右半区间有限子覆盖是否存在），就保留左半区间作下一操作区间；\BookCircled{②} 当左半区间有有限子覆盖时，则右半区间必无有限子覆盖，就保留右半区间作下一操作区间。按此规则，不停地操作下去。每次操作，操作区间总是无有限子覆盖的区间。每操作一次，其长度缩短一半，故其长度 $h_n$：
+\[
+h_n=\frac{b-a}{2^n}\to0\quad\text{（当 }n\to\infty\text{ 时）}.
+\]
+
+记第 $n$ 次操作后保留的闭区间为 $[\ell_n,r_n]$（$\ell_0=a,\,r_0=b$），令 $A=\bigcup_{n\geq0}(-\infty,\ell_n]$，$A'=\mathbb R\setminus A$。在此过程中，操作区间左边总在 $A$ 内，右边总在 $A'$ 内；$a\in A,\,b\in A'$，所以 $A\mid A'$ 构成一 Dedekind 分割。分割点 $\xi$ 在每个操作区间内（可以是端点）。于是我们看到：一方面，$\xi$ 总属于操作区间，而操作区间永远是无有限子覆盖区间。但是，$\xi\in[a,b]$，而 $[a,b]$ 被 $\mathfrak S$ 覆盖，因此存在 $(c-r,c+r)\in\mathfrak S$ 覆盖 $\xi$。$\xi$ 到此区间较近端点的距离为 $r-|\xi-c|>0$。此距离与操作无关（总保持不变）。当操作区间长度 $h_n<\dfrac{r-|\xi-c|}{2}$ 时，（无有限子覆盖的）操作区间却整个地被此小开区间 $(c-r,c+r)\in\mathfrak S$ 覆盖。矛盾！\CJKunderwave{有限覆盖定理获证}。
+
+$2^\circ$ 用\BookLink{thm:1.8:7}{有限覆盖定理}证明\BookLink{thm:1.8:8}{Dedekind 定理}。设全体实数被分划为非空的 $A,A'$ 两组，$A,A'$ 组成一个 Dedekind 分割 $A\mid A'$。即 $\mathbb R=A\cup A',\,A\cap A'=\varnothing$，且 $\forall x\in A,\,x'\in A'$，恒有 $x<x'$。要证明 Dedekind 定理，就是要证明：每个 Dedekind 分割 $A\mid A'$，确定存在某 $\xi\in\mathbb R$，使得
+
+i）要么 $\xi\in A$，$\xi$ 是 $A$ 的最大值，此时 $A'$ 无最小值；
+
+ii）要么 $\xi\in A'$，$\xi$ 是 $A'$ 的最小值，此时 $A$ 无最大值。
+
+这等价于说下面两种（反面）情况皆不会发生：
+
+iii）$A$ 有最大值，且 $A'$ 有最小值；\qquad iv）$A$ 无最大值，且 $A'$ 无最小值。
+
+亦等价于说：实数是连续的，对每个分割 $A\mid A'$，都必确定唯一实数 $\xi$ 作为分割点。
+
+首先，证明情况 iii）不会发生。（反证法）假设 $\alpha=\max A,\,\beta=\min A'$，那么：若%

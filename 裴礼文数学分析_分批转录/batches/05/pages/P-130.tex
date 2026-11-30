@@ -1,0 +1,53 @@
+\SourcePage{130}{112}
+$1^\circ$ 若 $T$ 和 $T_1$ 是函数 $f$ 的周期，则对任意整数 $m,n$，只要 $mT\pm nT_1\ne0$，它仍是 $f$ 的周期。
+
+\phantomsection\label{part:2.1.10:2}$2^\circ$ 若 $f$（$\ne$ 常数）是连续函数，有最小正周期 $T_0$（\BookLink{ex:2.1.10}{例 2.1.10}），那么，$\forall T\in\{f\text{ 的正周期}\}$，必 $\exists n\in\mathbf N$ 使得 $T=nT_0$。
+
+（因为：若该论断不成立，则存在正周期 $T>T_0$，$\forall n\in\mathbf N$，$T\ne nT_0$，$\exists n\in\mathbf N$，使得 $nT_0<T<(n+1)T_0$，因而，$T_0>T-nT_0>0$。至此，我们找到比 $T_0$ 还小的正周期：$T-nT_0$，跟“$T_0$ 为最小正周期”矛盾。）
+
+$3^\circ$ 设 $f$（$\ne$ 常数）是连续函数，有周期 $T>0$。若 $\alpha T$ 也是 $f$ 的周期，则 $\alpha$ 最多是有理数。（不可能是无理数！）
+
+（因为：若 $\alpha T$ 是 $f$ 的周期，则由 \BookLink{part:2.1.10:2}{$2^\circ$} 应用于 $|\alpha|T$，有 $m\in\mathbf Z$，使得 $\alpha T=mT_0$；有 $n\in\mathbf N$ 使得 $T=nT_0$。可见 $\alpha nT_0=mT_0$，$\alpha=\frac{m}{n}$ 为有理数。）
+
+\BookExample*{2.1.11} 设 $f(x)$ 对 $(-\infty,+\infty)$ 内一切 $x$ 有
+\begin{equation*}
+f(x^2)=f(x),
+\BookTag{2.1.11}{1}
+\end{equation*}
+且 $f(x)$ 在 $x=0,x=1$ 处连续，证明 $f(x)$ 在 $(-\infty,+\infty)$ 为常数。（华东师范大学）
+
+\BookLead{证} $1^\circ$ 设 $x>0$，由 \BookLink{eq:2.1.11:1}{式（1）}，
+\[
+f(x)=f(x^{\frac12})=f(x^{\frac14})=\cdots=f(x^{\frac{1}{2^n}})=\cdots,
+\]
+因此
+\[
+f(x)=\lim_{n\to\infty}f(x^{\frac{1}{2^n}})=f\left(\lim_{n\to\infty}x^{\frac{1}{2^n}}\right)=f(1).
+\]
+
+$2^\circ$ 当 $x<0$ 时，$f(x)=f(x^2)=f(1)$。
+
+$3^\circ$ 当 $x=0$ 时，$f(0)=\lim_{x\to0}f(x)=f(1)$。
+
+故 $f(x)\equiv f(1)$（常数）。
+
+上面两例都是利用连续函数的定义，$\lim_{x\to x_0}f(x)=f(x_0)=f(\lim_{x\to x_0}x)$。下例是利用连续函数的性质。
+
+\BookExample{2.1.12} 设 $f\colon[0,1]\to[0,1]$ 为连续函数，$f(0)=0$，$f(1)=1$，$f(f(x))=x$，试证 $f(x)=x$。
+
+\BookLead{分析} $1^\circ$ 要证 $f(x)=x$，只需证 $f(x)\nearrow$。实际上，若证明了 $f(x)\nearrow$，利用 $f(f(x))=x$，立即可证 $f(x)=x$。因 $\forall x\in[0,1]$，要么 $f(x)\geq x$，要么 $f(x)\leq x$。由 $f(x)\nearrow$ 知
+
+$f(x)\geq x$ 时，有 $x=f(f(x))\geq f(x)$；$f(x)\leq x$ 时，有 $x=f(f(x))\leq f(x)$。
+
+故总有 $f(x)=x$。问题归纳为证明 $f(x)\nearrow$。
+
+$2^\circ$ \BookLink{ex:2.1.5}{例 2.1.5} 告诉我们，有介值性与一对一性就可得到单调性；再利用 $f(0)=0$，$f(1)=1$，便可得 $f(x)\nearrow$。剩下问题在于证明 $f$ 为一对一的。事实上，$\forall x_1,x_2\in[0,1]$，若 $f(x_1)=f(x_2)$，则利用条件 $f(f(x))=x$ 可知
+\[
+x_1=f(f(x_1))=f(f(x_2))=x_2,
+\]
+故 $f$ 为一对一的。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:2.1.12:1}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{练习}\quad 设 $f$ 是从 $\mathbf R$ 到 $\mathbf R$ 的一对一连续映射，有不动点，满足：
+\[
+f(2x-f(x))=x,\quad\forall x\in\mathbf R.
+\]

@@ -1,0 +1,70 @@
+\SourcePage{782}{764}
+\BookLead{再提示}
+\[
+S = \iint_D dx dy = \iint_{u^2+v^2 \leq 1} \frac{1}{|a_1 b_2 - a_2 b_1|} du dv = \frac{\pi}{|a_1 b_2 - a_2 b_1|}.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.5} 设  $f$  为连续函数, 求证:
+
+\[
+\iint_D f(x-y) dx dy = \int_{-A}^A f(\xi) (A - |\xi|) d\xi,
+\]
+
+其中  $D: |x| \leq \frac{A}{2}, |y| \leq \frac{A}{2}$  （$A>0$ 为常数）. (北京航空航天大学)
+
+\BookLead{提示} (如\BookLink{fig:7.2.42}{图 7.2.42}) 可令  $\xi = x - y, \eta = x + y$ , 即  $x = \frac{\xi + \eta}{2}, y = \frac{\eta - \xi}{2}$ , 这时  $J = \frac{1}{2}$ 。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.42}
+\includegraphics[width=.3\linewidth,height=.19\textheight,keepaspectratio]{figures/redrawn/fig-7.2.42.pdf}\\
+{\small 图 7.2.42}
+\end{minipage}
+\end{center}
+
+\BookLead{再提示} 这时  $|x| \leq \frac{A}{2}, |y| \leq \frac{A}{2}$  等价于  $-A \leq \xi + \eta \leq A, -A \leq \eta - \xi \leq A$ , 故  $D$  变为  $\xi\eta$  平面上的
+
+\[
+\begin{aligned}
+D'&=\{(\xi,\eta)\mid|\xi|+|\eta|\leq A\}\\
+&=\{(\xi,\eta)\mid-A\leq\xi\leq A,\ |\xi|-A\leq\eta\leq A-|\xi|\},
+\end{aligned}
+\]
+
+因此(原式) 左端 =  $\iint_{D'} f(\xi) \cdot \frac{1}{2} d\xi d\eta = \frac{1}{2} \int_{-A}^A f(\xi) d\xi \int_{|\xi|-A}^{A-|\xi|} d\eta$  = 右端。
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.6} 设  $f(x)$  在  $[0, 1]$  上连续, 证明:
+
+\[
+\iint_{\triangle OAB} f(1-y)f(x) dx dy = \frac{1}{2} \left[ \int_0^1 f(x) dx \right]^2,
+\]
+
+其中  $\triangle OAB$  为  $O(0,0), A(0,1), B(1,0)$  为顶点的三角形区域(如\BookLink{fig:7.2.43}{图 7.2.43})。
+
+\BookLead{提示} 可从等式左端往右端证, 也可从右端往左端证。
+
+\BookLead{再提示} (左端往右端) 令  $u = 1 - x, v = 1 - y$  (即关于点  $(\frac{1}{2}, \frac{1}{2})$  作点对称变换), 则  $J = 1$ ,
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.43}
+\includegraphics[width=.31\linewidth,height=.19\textheight,keepaspectratio]{figures/redrawn/fig-7.2.43.pdf}\\
+{\small 图 7.2.43}
+\end{minipage}
+\end{center}
+
+\[
+\begin{aligned} \text{左端} &= \iint_{\triangle OAB} f(1-y)f(x) dx dy = \iint_{\triangle CBA} f(v)f(1-u) du dv \\ &= \iint_{\triangle CBA} f(1-y)f(x) dx dy \quad (\text{与字母无关}) \\ &= \frac{1}{2} \iint_{[0,1]\times[0,1]} f(1-y)f(x) dx dy \quad (\text{两等量等于和之半}) \\ &= \frac{1}{2} \int_0^1 f(x) dx \int_0^1 f(1-y) dy = \text{右端}. \end{aligned}
+\]
+
+(右端往左端)。
+
+\[
+2 \cdot \text{右端} = \left[ \int_0^1 f(x) dx \right]^2 = \int_0^1 f(x) dx \cdot \int_0^1 f(u) du
+\]
+
+\[
+\overset{u=1-y}{=} \int_0^1 f(x) dx \int_0^1 f(1-y) dy = \iint_{\substack{0 \leq x \leq 1 \\ 0 \leq y \leq 1}} f(x)f(1-y) dx dy
+\]

@@ -1,0 +1,48 @@
+\SourcePage{722}{704}
+\[
+\leqslant \int_{A_1}^{A_2} |f(x) - f_n(x)| dx + \left|\int_{A_1}^{A_2} f_n(x)\,dx\right|\overset{\text{式}\BookLink{eq:exercise:7.1.14:2}{(2)}\text{、}\BookLink{eq:exercise:7.1.14:3}{(3)}}{<} \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+
+结论 1) 获证.
+
+2° 利用已知条件及结论 1), 易知  $\forall \epsilon > 0$ ,  $\exists A_0 > a$ , 使得  $\left| \int_{A_0}^{+\infty} f_n(x) dx \right| < \frac{\epsilon}{3}$ ,  $\left| \int_{A_0}^{+\infty} f(x) dx \right| < \frac{\epsilon}{3}$ . 再令已知条件中的  $M = A_0$ , 由  $f_n\rightrightarrows f$  之条件, 知  $\exists N > 0$ , 当  $n > N$  时有  $|f_n(x) - f(x)| < \frac{\epsilon}{3(A_0 - a)}$ , 从而  $\left| \int_a^{A_0} (f_n(x) - f(x)) dx \right| < \frac{\epsilon}{3}$ . 故得
+
+\[
+\begin{aligned} & \left| \int_a^{+\infty} (f_n(x) - f(x)) dx \right| \\
+& \leqslant \int_a^{A_0} |f_n(x) - f(x)| dx + \left| \int_{A_0}^{+\infty} f_n(x) dx \right| + \left| \int_{A_0}^{+\infty} f(x) dx \right| \leqslant \frac{\epsilon}{3} + \frac{\epsilon}{3} + \frac{\epsilon}{3} = \epsilon.
+\end{aligned}
+\]
+结论 2) 获证.
+
+\BookExercise{7.1.15} 设  $f_n(x) = \frac{x}{1 + n^3 x^3}, x \in [0, +\infty)$ . 证明:
+
+1)  $f_n(x)\rightrightarrows0$  关于  $x \in [0, +\infty) (n \rightarrow \infty)$ ; 2)  $\lim_{n \rightarrow \infty} \int_0^{+\infty} f_n(x) dx = 0$ . (武汉大学)
+
+\BookLead{提示} 1) 可证明  $|f_n(x) - 0| \leqslant \frac{1}{n} \rightarrow 0$ .
+
+2) 由\BookLink{exercise:7.1.14}{练习 7.1.14}，只需补证  $\int_0^{+\infty} f_n(x) dx$  关于  $n$  一致收敛, 就可在积分号下取极限.
+
+\BookLead{再提示} 1) $x=0$ 时 $f_n(x)=0$。在 $x>0$ 时，$|f_n(x)-0|= \frac{x}{1 + n^3 x^3} = \frac{x}{1 + nx} \cdot \frac{1}{(1 - nx)^2 + nx} \leqslant \frac{x}{1 + nx} \cdot \frac{1}{nx} < \frac{1}{n} \rightarrow 0$ ,
+
+故 1) 获证.
+
+2) 对 $x\ge1$，$|f_n(x)|= \frac{x}{1 + n^3 x^3} \leqslant \frac{1}{x^2}$ . 而  $\int_1^{+\infty} \frac{1}{x^2} dx$  收敛, 故  $\int_1^{+\infty} f_n(x) dx$  对  $n$  一致收敛, 从而  $\int_0^{+\infty} f_n(x) dx$  亦然.
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.16} 已知:  $\forall A > 0$ ,  $f(x)$  在  $[0, A]$  上可积, 且在  $[0, +\infty)$  上绝对可积. 试证:
+
+1)  $\varphi(x) = \int_0^{+\infty} f(t) \sin(xt) dt$  连续;
+
+2) 若将绝对可积条件去掉, 设  $f(x)$  在某  $0 < a \leqslant x < +\infty$  上单调, 且  $\lim_{t \rightarrow +\infty} f(t) = 0$ . 问  $\varphi(x)$  是否还连续, 给出证明. (湘潭大学)
+
+\BookLead{提示} 1) 可参看\BookLink{ex:7.1.28}{例 7.1.28}. 2) 可应用 \BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}.
+
+\BookLead{再提示} 2) 对任意固定的 $\eta>0$，当 $|x|\ge\eta$ 时，
+\[
+\left|\int_a^A\sin(xt)\,dt\right|
+=\frac{|\cos(xa)-\cos(xA)|}{|x|}
+\le\frac2\eta.
+\]
+又因 $f(t)$ 在 $[a,+\infty)$ 上单调且趋于零，由\BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}，$\int_a^{+\infty}f(t)\sin(xt)\,dt$ 关于 $|x|\ge\eta$ 一致收敛。故 $A>a$ 充分大时，对于 $|x|,|x_0|\ge\eta$，下式右端的两个尾项均小于 $\epsilon/3$：
+\[
+\left|\int_0^{+\infty}[f(t)\sin(xt)-f(t)\sin(x_0t)]\,dt\right|
+\]

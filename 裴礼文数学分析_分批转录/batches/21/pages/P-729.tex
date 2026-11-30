@@ -1,0 +1,60 @@
+\SourcePage{729}{711}
+\[
+\left| \int_0^{+\infty} f(x) \sin nx dx \right| \leq \left| \int_0^A f(x) \sin nx dx \right| + \left| \int_A^{+\infty} f(x) \sin nx dx \right| \stackrel{\text{\BookLink{eq:exercise:7.1.34:2}{(2)}, \BookLink{eq:exercise:7.1.34:4}{(4)}}}{<} \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+
+故式\BookLink{eq:exercise:7.1.34:1}{(1)}成立。
+
+\BookLead{注} 假若本题不是要求会应用 Riemann 引理,而是要求掌握它的证明方法,如(题目)规定不许采用 Riemann 引理,您怎么证呢?
+
+\BookExercise[\textsuperscript{new}\,\ensuremath{\ast\ast}\,]{7.1.35} 已知  $f(x)$  是  $[0, +\infty)$  上的单调连续函数,且  $\lim_{x \rightarrow +\infty} f(x) = 0$ , 试(不应用 Riemann 引理)直接证明:
+
+\[
+\lim_{n \rightarrow +\infty} \int_0^{+\infty} f(x) \sin nx dx = 0. \BookTag{exercise:7.1.35}{1}
+\]
+
+\BookLead{证} (重复上题 \BookLink{exercise:7.1.34}{7.1.34} 的 1°的内容) 知  $\int_0^{+\infty} f(x) \sin nx dx$  (关于  $n$ ) 一致收敛. 因此,  $\forall \epsilon > 0, \exists \Delta > 0$ , 当  $A > \Delta$  时, 有
+
+\[
+0 \leq \left| \int_A^{+\infty} f(x) \sin nx dx \right| \leq \frac{\epsilon}{2} \quad (\forall n \in \mathbb{N}). \BookTag{exercise:7.1.35}{2}
+\]
+
+(注意:取一个充分大的正整数  $k > 0$ ,使得  $A_k \overset{\text{记}}{=} 2k\pi > \Delta$ ,那么上题式\BookLink{eq:exercise:7.1.34:2}{(2)}仍然成立. 剩下的任务是:(不利用 Riemann 引理)直接证明上题式\BookLink{eq:exercise:7.1.34:3}{(3)}成立.)
+
+将  $[0, A_k] = [0, 2k\pi] k$  等分,作分划,记作:  $0 = x_0 < x_1 < x_2 < \cdots < x_k = A_k$ ,此时每个小区间长度为  $2\pi$ .
+
+\[
+\int_0^{A_k} f(x) \sin nx dx = \sum_{i=0}^{k-1} \int_{x_i}^{x_{i+1}} f(x) \sin nx dx \overset{\text{令 }u=nx}{=} \sum_{i=0}^{k-1} \frac{1}{n} \int_{nx_i}^{nx_{i+1}} f\left(\frac{u}{n}\right) \sin u du. \BookTag{exercise:7.1.35}{3}
+\]
+
+注意:变换后每个小区间扩大  $n$  倍, $\sin u$  在每个  $[nx_i, nx_{i+1}]$  里振动  $n$  次,走过  $n$  个周期. 将  $[x_i, x_{i+1}]$  进一步作  $n$  等分:
+
+\[
+x_i = x_{i0} < x_{i1} < x_{i2} < \cdots < x_{in}=x_{i+1}, \quad x_{i,j+1} - x_{ij} = \frac{2\pi}{n}.
+\]
+
+并用  $c_{ij}$  表示  $[x_{ij}, x_{i,j+1}]$  的中点:  $c_{ij} = \frac{x_{ij} + x_{i,j+1}}{2}$ ,那么  在 $[x_{ij},c_{ij}]$ 上 $\sin(nx)\ge0$，在 $[c_{ij},x_{i,j+1}]$ 上 $\sin(nx)\le0$；换元到 $u=nx$ 后对应 $\sin u$ 的前、后半周期 . 在半周期里, $\sin u$  保持不变号,因此可以应用第一积分中值定理:
+
+\[
+\int_{x_i}^{x_{i+1}} f(x) \sin nx dx = \frac{1}{n} \left[ \sum_{j=0}^{n-1} \left( f(\xi_{ij}) \int_{nx_{ij}}^{nc_{ij}} \sin u du + f(\eta_{ij}) \int_{nc_{ij}}^{nx_{i,j+1}} \sin u du \right) \right] \BookTag{exercise:7.1.35}{4}
+\]
+
+( $\xi_{ij} \in [x_{ij}, c_{ij}]$ ,  $\eta_{ij} \in [c_{ij}, x_{i,j+1}]$ ). 注意到
+
+\[
+\int_{nx_{ij}}^{nc_{ij}} \sin u du = 2, \quad \int_{nc_{ij}}^{nx_{i,j+1}} \sin u du = -2. \BookTag{exercise:7.1.35}{5}
+\]
+
+式\BookLink{eq:exercise:7.1.35:5}{(5)}代入式\BookLink{eq:exercise:7.1.35:4}{(4)}:
+
+\[
+\int_{x_i}^{x_{i+1}} f(x) \sin nx dx = \frac{2}{n} \left( \sum_{j=0}^{n-1} (f(\xi_{ij}) - f(\eta_{ij})) \right) = \frac{1}{\pi} \cdot \sum_{j=0}^{n-1} (f(\xi_{ij}) - f(\eta_{ij})) \frac{2\pi}{n}. \BookTag{exercise:7.1.35}{6}
+\]
+
+式\BookLink{eq:exercise:7.1.35:6}{(6)}代入式\BookLink{eq:exercise:7.1.35:3}{(3)}:
+
+\[
+\int_0^{A_k} f(x) \sin nx dx = \sum_{i=0}^{k-1} \int_{x_i}^{x_{i+1}} f(x) \sin nx dx = \frac{1}{\pi} \sum_{i=0}^{k-1} \sum_{j=0}^{n-1} (f(\xi_{ij}) - f(\eta_{ij})) \frac{2\pi}{n}. \BookTag{exercise:7.1.35}{7}
+\]
+
+其中  $\sum_{i=0}^{k-1} \sum_{j=0}^{n-1} (f(\xi_{ij}) - f(\eta_{ij})) \frac{2\pi}{n}$  是把 $[0,A_k]=[0,2k\pi]$ 等分成 $kn$ 个小区间所得的和。每个小区间的长度为%

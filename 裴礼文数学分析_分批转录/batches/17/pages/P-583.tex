@@ -1,0 +1,52 @@
+\SourcePage{583}{565}
+二次型式\BookLink{eq:6.1.33-exercise:1}{（1）}可改写为乘法形式：
+\[
+\sum_{k,j=1}^n\frac{\partial f_k}{\partial x_j}(\mathbf x_\xi)\Delta x_k\Delta x_j
+=(\Delta\mathbf x)^{\mathsf T}J\Delta\mathbf x=0,\BookTag{6.1.33-exercise}{2}
+\]
+其中 $J=DT(\mathbf x_\xi)$ 是 Jacobi 矩阵。和\BookLink{ex:6.1.33}{例 6.1.33}的式\BookLink{eq:6.1.33:3}{（3）}一样，式\BookLink{eq:6.1.33-exercise:2}{（2）}不能由 $J$ 可逆推出 $\Delta\mathbf x=0$。对 $n\geq2$，把本例反例与其余 $n-2$ 个坐标上的恒等映射合用，所得映射仍非单射。$n=1$ 时，导数连续且不为零，由 Lagrange 定理可知映射为单射。
+
+\BookUnit{6.1}
+
+\BookHeading{＊$m$ 维欧氏空间}
+
+\BookExercise[]{6.1.1} 设  $l \in \mathbf{R}^m$ ,  $|l| = 1$ ,  $\theta_i$  表示  $l$  与坐标向量  $e_i$  ( $i = 1, 2, \dots, m$ ) 的夹角, 试证：
+
+\[
+l = (\cos \theta_1, \cos \theta_2, \dots, \cos \theta_m).
+\]
+
+\BookExercise[]{6.1.2}  $x, y \in \mathbf{R}^m$ ,  $\theta$  表示  $x, y$  的夹角, 试证：
+
+1）余弦公式:  $|x - y|^2 = |x|^2 + |y|^2 - 2|x||y| \cos \theta$ ;
+2）勾股弦定理：$x$ 与 $y$ 正交时,  $|x + y|^2 = |x|^2 + |y|^2$ .
+
+\BookExercise[]{6.1.3}  $G_1, G_2 \subseteq \mathbf{R}^m$  是任意两开集,  $G_1 \cap G_2 = \emptyset$ , 试证:  $G_1 \cap \overline{G_2} = \emptyset$ .
+
+\textbf{提示} 若  $G_1 \cap \overline{G_2} \neq \emptyset$ , 则  $\exists x \in G_1, x \notin G_2$ , 但  $x \in \overline{G_2}$ .
+
+\textbf{再提示} 于是  $x \in \partial G_2$ , 进而  $\exists \delta > 0$ , 使得  $U_0(x, \delta) \subseteq G_1$ , 但  $U_0(x, \delta)$  内含有属于  $G_2$  中的点:  $x_1 \in G_1 \cap G_2$ . 矛盾.
+
+\BookExercise[]{6.1.4} 设  $E \subseteq \mathbf{R}^m$  为任意集合,  $E'$  表示  $E$  的全体聚点组成的集合, 称为  $E$  的导集, 试证  $E'$  为闭集.
+
+\textbf{提示} 只需证明  $\forall x \in \overline{E'}$  ( $\overline{E'}$  是导集  $E'$  的闭包),  $\exists x_n^* \in E$  ( $n = 1, 2, \dots$ ), 使得 $x_n^*\ne x$ 且 $x_n^*\to x$ 即可.
+
+\textbf{再提示} 若 $x\in E'$，结论已成立。以下设 $x\in\overline{E'}\setminus E'$，则存在彼此不等的  $y_n \in E'$  ( $n = 1, 2, \dots$ ) 使得  $y_n \rightarrow x$  ( $n \rightarrow \infty$ ). 又由  $y_n \in E'$  知  $\exists x_n^* \in E$ , 使得  $0<|x_n^*-y_n|<\min\{2^{-n},|y_n-x|/2\}$ . 于是  $|x_n^* - x| \leq |x_n^* - y_n| + |y_n - x| \leq \frac{1}{2^n} + |y_n - x| \rightarrow 0$  (当  $n \rightarrow \infty$  时).
+
+\BookExercise[]{6.1.5} 设  $A, B \subseteq \mathbf{R}^m$  为开集,  $A \cap B = \emptyset$ . 试证:  $\partial(A \cup B) = \partial A \cup \partial B$ .
+
+\textbf{提示} i)  $x \in \partial(A \cup B)$ , 知存在互异的  $x_n \in A \cup B$ ,  $x_n \rightarrow x$  故  $A, B$  中至少有一个含  $\{x_n\}$  的无穷多项; 又存在 $y_n\notin A\cup B$（允许取常值 $x$） ,  $y_n \rightarrow x$ , 而  $y_n \notin A$ , 且  $y_n \notin B$ . 所以  $x \in \partial A$  或  $x \in \partial B$ , 从而  $x \in \partial A \cup \partial B$ .
+
+ii)  $x \in \partial A \cup \partial B$ , 即  $x \in \partial A$  或  $x \in \partial B$ , 从而  $x$  不可能是  $A \cup B$  之内点(因  $A, B$  为开集, 且  $A \cap B = \emptyset$ ),  $x$  也不可能是  $A \cup B$  的外点(否则与  $x \in \partial A$  或  $x \in \partial B$  矛盾). 因此,  $x \in \partial(A \cup B)$ .
+
+\BookExercise[]{6.1.6} 设  $A, B \subseteq \mathbf{R}^m$  为有界闭集,  $A \cap B = \emptyset$ , 试证:  $\exists$  开集  $W, V$ , 使得  $A \subseteq W, B \subseteq V$ , 且  $W \cap V = \emptyset$ .
+
+\textbf{提示} 记  $d=\rho(A,B)\equiv\inf_{x\in A,\,y\in B}|x-y|>0$（先设 $A,B$ 皆非空；否则取空集和全空间即可） ,
+
+\[
+W \equiv \left\{ x \mid x \in \mathbf{R}^m, \rho(x, A) < \frac{d}{3} \right\}, \quad V \equiv \left\{ x \mid x \in \mathbf{R}^m, \rho(x, B) < \frac{d}{3} \right\}
+\]
+
+即可(参见\BookLink{ex:6.1.4}{例 6.1.4}和\BookLink{ex:6.1.5}{6.1.5}).
+
+\BookExercise[\BookPrintMark{☆} ]{6.1.7} 设  $S \subseteq \mathbf{R}^2$ ,  $P_0(x_0, y_0)$  为  $S$  的内点,  $P_1(x_1, y_1)$  为  $S$  的外点. 证明: 直线段  $P_0 P_1$  必与  $S$  的边界  $\partial S$  至少有一交点. (华东师范大学)

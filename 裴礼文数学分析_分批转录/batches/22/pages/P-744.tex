@@ -1,0 +1,54 @@
+\SourceBoundary{744}{726}
+\[
+L=\int_{3/4}^1\frac{u^2}{\sqrt{1-u}}\,du\int_0^1\frac{\ln(1+v)}{(1+v)^2}\,dv
+=\frac{203}{480}(1-\ln2).
+\]
+
+3）积分区域如\BookLink{fig:7.2.19}{图 7.2.19(a)} 的 $\triangle OAB$，被积函数
+\[
+|\sin(x-y)|=
+\begin{cases}
+\sin(y-x),&0\leq y-x\leq\pi,\ (x,y)\in D_1\text{（梯形区域）},\\
+\sin(x-y),&\pi\leq y-x\leq2\pi,\ (x,y)\in D_2\text{（小三角形区域）},
+\end{cases}
+\]
+故原积分
+\[
+K=\iint_{D_1}\sin(y-x)\,dx\,dy+\iint_{D_2}\sin(x-y)\,dx\,dy.
+\]
+令
+$\begin{cases}u=y-x,\\v=x,\end{cases}$
+即
+$\begin{cases}x=v,\\y=u+v,\end{cases}$
+$J=\dfrac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}0&1\\1&1\end{vmatrix}=-1$。
+这时 $D_1,D_2$ 分别变为
+\[
+\begin{aligned}
+D_1'&=\{(u,v)\mid 0\leq u\leq\pi,\,0\leq v\leq2\pi-u\}\quad\text{（\BookLink{note:ex:7.2.8:3}{见附注}）},\\
+D_2'&=\{(u,v)\mid\pi\leq u\leq2\pi,\,0\leq v\leq2\pi-u\}.
+\end{aligned}
+\]
+因此
+\[
+K=\int_0^\pi du\int_0^{2\pi-u}\sin u\,dv
+-\int_\pi^{2\pi}du\int_0^{2\pi-u}\sin u\,dv=3\pi+\pi=4\pi.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.19}
+\includegraphics[width=.66\linewidth]{figures/redrawn/fig-7.2.19.pdf}\\
+{\small 图 7.2.19}
+\end{minipage}
+\end{center}
+
+\BookLead{\phantomsection\label{note:ex:7.2.8:3}附注} 这里 $u=C$（常数）在 $xOy$ 平面上是倾角为 $45^\circ$ 的直线族。$u=0$ 是分角线 $y=x$，当 $C$ 从 $0\nearrow\pi$ 时，该直线扫过 $D_1$；当 $C$ 从 $\pi\nearrow2\pi$ 时，该直线扫过 $D_2$。若让 $u$ 固定在 $[0,\pi]$ 上，该直线与 $D_1$ 有交点，从 $x=0$ 线上穿入，从 $y=2\pi$ 线上穿出。对应地，在 $uOv$ 平面上，即是 $u=C$ 的竖直线，从 $v=0$ 线上穿入 $D_1'$，从 $u+v=2\pi$ 线上穿出 $D_1'$，如\BookLink{fig:7.2.19}{图 7.2.19(b)}。对 $D_2$ 有类似的描述。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.2.8:1}\textbf{练习}\quad 计算如下积分：
+
+1）$\displaystyle I=\iint_D e^{\frac y{x+y}}\,dx\,dy$，其中 $D=\{(x,y)\mid x+y\leq1,\,x\geq0,\,y\geq0\}$；（湖北大学，中南矿冶学院）
+\begin{flushright}$\dfrac12(e-1)$\end{flushright}
+
+2）$\displaystyle K=\iint_D(x+y)\operatorname{sgn}(x-y)\,dx\,dy$，其中 $D=\{(x,y)\mid0\leq x\leq1,\,0\leq y\leq1\}$；（北京航空航天大学）\hfill $\langle0\rangle$
+

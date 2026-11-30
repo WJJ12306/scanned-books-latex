@@ -1,0 +1,41 @@
+\SourcePage{169}{151}
+\BookLead{证} 若  $f(x) \equiv \text{常数}$ , 则  $f'_+(x) \equiv 0$ , 问题自明. 现设  $f(x) \neq \text{常数}$ . 为了证明  $\exists \xi \in (a, b)$ , 使  $f'_+(\xi) = 0$ , 只要证明  $\exists \alpha, \beta \in (a, b)$ , 使  $f'_+(\alpha) \leq 0$ ,  $f'_+(\beta) \geq 0$ , 那么由  $f'_+(x)$  的连续性, 便知存在  $\xi$  使  $f'_+(\xi) = 0$ . 事实上, 要找这样的  $\alpha, \beta$ , 只要找最大(小)值点即可. 因  $f(x)$  在  $[a, b]$  上连续, 故在  $[a, b]$  上必达最大、最小值. 而  $f(a) = f(b)$ , 所以最大、最小值至少有一个在内部达到. 设  $\alpha \in (a, b)$  是  $f$  的最大值点(内部达最小值类似讨论), 于是
+
+\[
+f'_+(\alpha) = \lim_{x \rightarrow \alpha^+} \frac{f(x) - f(\alpha)}{x - \alpha} \leq 0.
+\]
+
+任取一点  $c: a < c < \alpha$ , 因  $f$  在  $[c, \alpha]$  上连续,  $f$  在  $[c, \alpha]$  上也必有一点  $\beta < \alpha$  达到最小值. 于是
+
+\[
+f'_+(\beta) = \lim_{x \rightarrow \beta^+} \frac{f(x) - f(\beta)}{x - \beta} \geq 0.
+\]
+
+如此我们即达到了目的.
+
+\BookExample*{3.1.6} 设  $f(x)$  在  $x = x_0$  处可微,  $\alpha_n < x_0 < \beta_n (n = 1, 2, \dots)$ ,  $\lim_{n \rightarrow \infty} \alpha_n = \lim_{n \rightarrow \infty} \beta_n = x_0$ , 证明:  $\lim_{n \rightarrow \infty} \frac{f(\beta_n) - f(\alpha_n)}{\beta_n - \alpha_n} = f'(x_0)$ . (湖北大学)
+
+\BookLead{证} 首先, 容易看到
+
+\begin{equation*}
+\begin{aligned} \frac{f(\beta_n) - f(\alpha_n)}{\beta_n - \alpha_n} &= \frac{f(\beta_n) - f(x_0) + f(x_0) - f(\alpha_n)}{\beta_n - \alpha_n} \\ &= \frac{\beta_n - x_0}{\beta_n - \alpha_n} \frac{f(\beta_n) - f(x_0)}{\beta_n - x_0} - \frac{\alpha_n - x_0}{\beta_n - \alpha_n} \frac{f(\alpha_n) - f(x_0)}{\alpha_n - x_0}. \end{aligned}
+\BookTag{ex:3.1.6}{1}
+\end{equation*}
+
+若记  $\lambda_n = \frac{\beta_n - x_0}{\beta_n - \alpha_n}$ , 则  $\frac{x_0 - \alpha_n}{\beta_n - \alpha_n} = 1 - \lambda_n$ , 且  $0 < \lambda_n < 1$ ,  $0 < 1 - \lambda_n < 1$ , \BookLink{eq:ex:3.1.6:1}{式（1）}可改写成
+
+\[
+\frac{f(\beta_n) - f(\alpha_n)}{\beta_n - \alpha_n} = \lambda_n \frac{f(\beta_n) - f(x_0)}{\beta_n - x_0} + (1 - \lambda_n) \frac{f(\alpha_n) - f(x_0)}{\alpha_n - x_0}.
+\]
+
+但  $f'(x_0) = \lambda_n f'(x_0) + (1 - \lambda_n) f'(x_0)$ , 故易知  $\forall \varepsilon > 0$ ,  $\exists N > 0$ , 当  $n > N$  时,
+
+\[
+\begin{aligned} & \left| \frac{f(\beta_n) - f(\alpha_n)}{\beta_n - \alpha_n} - f'(x_0) \right| \\ & \leq \lambda_n \left| \frac{f(\beta_n) - f(x_0)}{\beta_n - x_0} - f'(x_0) \right| + (1 - \lambda_n) \left| \frac{f(\alpha_n) - f(x_0)}{\alpha_n - x_0} - f'(x_0) \right| \\ & < \lambda_n \varepsilon + (1 - \lambda_n) \varepsilon = \varepsilon. \end{aligned}
+\]
+
+原极限获证.
+
+\BookExample*{3.1.7} 设函数  $f(x)$  在  $x = 0$  处连续, 并且  $\lim_{x \rightarrow 0} \frac{f(2x) - f(x)}{x} = A$ , 求证:  $f'(0)$ 存在, 并且  $f'(0) = A$ . (中国科学院)
+
+\BookLead{证} (目标在于证  $\lim_{x \rightarrow 0} \frac{f(x) - f(0)}{x} = A$ .) 因已知  $\lim_{x \rightarrow 0} \frac{f(2x) - f(x)}{x} = A$ , 即  $\forall \varepsilon > 0$ ,

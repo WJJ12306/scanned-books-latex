@@ -1,0 +1,59 @@
+\SourceBoundary{200}{182}%
+，  $\exists \xi$  使得
+
+\[
+\frac{F(x_2) - F(x_1)}{G(x_2) - G(x_1)} = \frac{F'(\xi)}{G'(\xi)} \quad (\xi \text{ 在 } x_1 \text{ 与 } x_2 \text{ 之间}).
+\]
+
+即 Cauchy 中值公式给出了函数差分比与导数比的一种关系. 利用  $\xi$  在  $x_1$  与  $x_2$  之间, 我们能求解不少问题(虽然  $\xi$  在  $x_1, x_2$  之间什么位置不能肯定).
+
+作为一个典型例子, 我们来看  $\frac{\infty}{\infty}$  型 L' Hospital 法则的证明.
+
+\BookExample*{3.2.30} 设  $f(x), g(x)$  在  $(a, b)$  内可微, 且  $\forall x \in (a, b), g'(x) \neq 0$ , 当  $x \rightarrow a^+$  时  $g(x) \rightarrow \infty$ , 且  $\lim_{x \rightarrow a^+} \frac{f'(x)}{g'(x)} = A$  （有限数或无符号 $\infty$，后者指绝对值趋于 $+\infty$）, 证明:  $\lim_{x \rightarrow a^+} \frac{f(x)}{g(x)} = A$ .
+
+\BookLead{分析} 已知  $\lim_{x \rightarrow a^+} \frac{f'(x)}{g'(x)} = A$ , 因此保持取  $a < x < x_1$ , 应用 Cauchy 中值定理, 然后令  $x_1 \rightarrow a^+$ , 知函数差分比
+
+\begin{equation*}
+\frac{f(x) - f(x_1)}{g(x) - g(x_1)} = \frac{f'(\xi)}{g'(\xi)} \rightarrow A \quad (\text{当 } x_1 \rightarrow a^+ \text{ 时}).
+\BookTag{ex:3.2.30}{1}
+\end{equation*}
+
+剩下的问题在于根据  $g(x) \rightarrow \infty$  (当  $x \rightarrow a^+$  时), 由差分比  $\frac{f(x) - f(x_1)}{g(x) - g(x_1)} \rightarrow A$ , 推出  $\frac{f(x)}{g(x)} \rightarrow A$  (当  $x \rightarrow a^+$  时).
+
+事实上,  $f(x)$  可以改写成
+
+\[
+f(x) = \frac{f(x) - f(x_1)}{g(x) - g(x_1)} (g(x) - g(x_1)) + f(x_1),
+\]
+
+因此
+
+\begin{equation*}
+\frac{f(x)}{g(x)} = \frac{f(x) - f(x_1)}{g(x) - g(x_1)} \left(1 - \frac{g(x_1)}{g(x)}\right) + \frac{f(x_1)}{g(x)}.
+\BookTag{ex:3.2.30}{2}
+\end{equation*}
+
+1° 若  $A = \text{有限数}$ . 由\BookLink{eq:ex:3.2.30:2}{（2）}可得
+
+\begin{equation*}
+\frac{f(x)}{g(x)} - A = \left( \frac{f(x) - f(x_1)}{g(x) - g(x_1)} - A \right) \left(1 - \frac{g(x_1)}{g(x)}\right) + \frac{f(x_1) - Ag(x_1)}{g(x)}.
+\BookTag{ex:3.2.30}{3}
+\end{equation*}
+
+保持  $a < x < x_1$ , 令  $x_1 \rightarrow a^+$ , 则  $\forall \epsilon > 0, \exists \delta_1 > 0$ , 使得当  $a < x < x_1 < a + \delta_1$  时, 有
+
+\[
+\left| \frac{f(x) - f(x_1)}{g(x) - g(x_1)} - A \right| < \frac{\epsilon}{4}.
+\]
+
+再将  $x_1$  固定, 令  $x$  继续趋向  $a^+$ . 根据  $g(x) \rightarrow \infty$  (当  $x \rightarrow a^+$  时), 知  $\exists \delta > 0$  ( $\delta < x_1 - a$ ), 使得  $a<x<a+\delta$  时, 有
+
+\[
+\left| \frac{g(x_1)}{g(x)} \right| < 1, \quad \left| \frac{f(x_1) - Ag(x_1)}{g(x)} \right| < \frac{\epsilon}{2}.
+\]
+
+于是由\BookLink{eq:ex:3.2.30:3}{（3）},
+
+\[
+\left| \frac{f(x)}{g(x)} - A \right| \leq \left| \frac{f(x) - f(x_1)}{g(x) - g(x_1)} - A \right| \left( 1 + \left| \frac{g(x_1)}{g(x)} \right| \right) + \left| \frac{f(x_1) - Ag(x_1)}{g(x)} \right|
+\]

@@ -1,0 +1,40 @@
+\SourcePage{460}{442}
+至此，虽然\BookLink{eq:5.2.14:3}{式（3）}不在整个区间 $[a,b]$ 上同时成立，但在 $x_0$ 的邻域 $(x_0-\delta,x_0+\delta)$ 与 $[a,b]$ 的交集上成立。
+
+$2^\circ$ （注意到 $x_0\in[a,b]$ 是任意的。于是，对 $[a,b]$ 上每一点，都采用上述步骤。）$\forall\,x_\lambda\in[a,b]$，$\exists\,N(\varepsilon,x_\lambda)>0$，当 $n>N(\varepsilon,x_\lambda)$、$x\in(x_\lambda-\delta,x_\lambda+\delta)\cap[a,b]$ 时有 $\left|\sum_{k=n+1}^{n+p}u_k(x)\right|<\varepsilon$（$\forall\,p\in\mathbb N$）。如此，$\{(x_\lambda-\delta,x_\lambda+\delta):x_\lambda\in[a,b]\}$ 组成了 $[a,b]$ 上的一个开覆盖，由有限覆盖定理，其中存在有限子覆盖。不妨设之为 $\{(x_i-\delta,x_i+\delta)\}_{i=1}^r$。令 $N=\max_{1\leq i\leq r}\{N(\varepsilon,x_i)\}$，则当 $n>N$ 时，$\forall\,x\in[a,b]$，有 $\left|\sum_{k=n+1}^{n+p}u_k(x)\right|<\varepsilon$（$\forall\,p\in\mathbb N$）。
+
+\BookLead{证 II} $\forall\,\varepsilon>0$，取 $m$ 充分大，将 $[a,b]$ 作 $m$ 等分，使分得的每个小区间长度 $\delta<\dfrac{\varepsilon}{4C}$。顺次以 $x_1,x_2,\dots,x_m$ 表示各小区间的中点。因 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 收敛，对 $\varepsilon>0$，$\exists\,N_i=N(\varepsilon,x_i)$，当 $n>N_i$ 时有
+\begin{equation}
+\left|\sum_{k=n+1}^{n+p}u_k(x_i)\right|<\frac{\varepsilon}{2}\quad(\forall\,p\in\mathbb N).
+\BookTag{5.2.14}{4}
+\end{equation}
+令 $N=\max\{N_1,N_2,\dots,N_m\}$。当 $n>N$ 时，对任意 $x\in[a,b]$（不妨设 $x$ 位于第 $i$ 个小区间，$i\in\{1,2,\dots,m\}$），由微分中值定理及\BookLink{eq:5.2.14:1}{式（1）}、\BookLink{eq:5.2.14:4}{（4）}，有
+\[
+\begin{aligned}
+\left|\sum_{k=n+1}^{n+p}u_k(x)\right|
+&\leq\left|\sum_{k=n+1}^{n+p}u_k(x_i)\right|
++\left|\sum_{k=n+1}^{n+p}(u_k(x)-u_k(x_i))\right|\\
+&<\frac{\varepsilon}{2}+2C|x-x_i|
+\leq\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\end{aligned}
+\]
+
+上面我们看到使用 Cauchy 准则证明一致收敛，十分重要的问题是将“片段” $\displaystyle\sum_{k=n+1}^{n+p}u_k(x)$ 进行变形。作为这种变形的一个重要方法是 \BookLink{ex:5.1.35}{Abel 变换}。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.2.15}\ensuremath{\ast}\,\textbf{例 5.2.15}\quad 设函数序列 $f_0(x),f_1(x),\dots$ 在区间 $I$ 上有定义，且满足
+\[
+\text{i） }|f_0(x)|\leq M;\quad
+\text{ii） }\sum_{n=0}^m|f_n(x)-f_{n+1}(x)|\leq M,\quad m=0,1,2,\dots,
+\]
+其中 $M$ 是常数。
+
+试证：如果级数 $\displaystyle\sum_{n=0}^{\infty}b_n$ 收敛，则级数 $\displaystyle\sum_{n=0}^{\infty}b_nf_n(x)$ 必在区间 $I$ 上一致收敛。（吉林大学）
+
+\BookLead{证} 因 $\displaystyle\sum_{n=0}^{\infty}b_n$ 收敛，故 $\forall\,\varepsilon>0$，$\exists\,N>0$，当 $n>N$ 时，$\left|\sum_{k=n+1}^{n+p}b_k\right|<\varepsilon$（$\forall\,p\in\mathbb N$）。
+
+记 $S_i=\displaystyle\sum_{k=n+1}^{n+i}b_k$，于是 $|S_i|<\varepsilon$（$i=1,2,\dots$）。故
+\[
+\left|\sum_{k=n+1}^{n+p}b_k f_k(x)\right|
+\overset{\text{仿用 \BookLink{ex:5.1.35}{Abel 变换}}}{=}
+\left|S_1f_{n+1}+(S_2-S_1)f_{n+2}+\dots+(S_p-S_{p-1})f_{n+p}\right|
+\]

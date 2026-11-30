@@ -1,0 +1,51 @@
+\SourcePage{332}{314}
+令 $G(x)=\int_a^x g(t)\,\mathrm{d}t$，则 $\int_{x_i}^{x_{i+1}}g(t)\,\mathrm{d}t=G(x_{i+1})-G(x_i)$，$G(x_0)=G(a)=0$。于是
+\begin{equation*}
+\begin{aligned}
+I_2&=\sum_{i=0}^{n-1}f(x_i)(G(x_{i+1})-G(x_i))\\
+&\overset{\text{Abel 变换}}{=}\sum_{i=1}^{n-1}G(x_i)(f(x_{i-1})-f(x_i))+G(x_n)f(x_{n-1}).
+\end{aligned}
+\BookTag{ex:4.3.44}{2}
+\end{equation*}
+（\textbf{注} Abel 变换是一种和式的变形方法。本书多次要用到它，这里是第一次，可能要多次才能熟练掌握。下面我们来具体推导一次。为了简洁，令 $f_i=f(x_i)$，$G_i=G(x_i)$，那么 $G_0=G(x_0)=G(a)=0$。于是
+\[
+\begin{aligned}
+I_2&=\sum_{i=0}^{n-1}f_i(G_{i+1}-G_i)\\
+&=f_0G_1-f_0G_0+f_1G_2-f_1G_1+f_2G_3-f_2G_2+\cdots\\
+&\quad+f_{n-3}G_{n-2}-f_{n-3}G_{n-3}
++f_{n-2}G_{n-1}-f_{n-2}G_{n-2}+f_{n-1}G_n-f_{n-1}G_{n-1}\\
+&=-f_0G_0+(f_0G_1-f_1G_1)+(f_1G_2-f_2G_2)+\cdots\\
+&\quad+(f_{n-2}G_{n-1}-f_{n-1}G_{n-1})+f_{n-1}G_n\\
+&=\sum_{i=1}^{n-1}G_i(f_{i-1}-f_i)+G_n f_{n-1}\\
+&=\sum_{i=1}^{n-1}G(x_i)(f(x_{i-1})-f(x_i))+G(x_n)f(x_{n-1}),
+\end{aligned}
+\]
+此即\BookLink{eq:ex:4.3.44:2}{式（2）}。）
+
+因为 $f$ 单减非负，若 $f(a)=0$，则 $f(x)\equiv0$，\BookLink{eq:ex:4.3.44:A}{公式（A）}自然成立。因此，下面默认 $f(a)\ne0$。因 $g(x)$ 可积，可知 $G(x)=\int_a^x g(t)\,\mathrm{d}t$ 连续，故在 $[a,b]$ 上 $G(x)$ 有最大值 $M$ 和最小值 $m$：
+\begin{equation*}
+m\leq G_i\leq M\quad(i=0,1,2,\ldots,n).
+\BookTag{ex:4.3.44}{3}
+\end{equation*}
+已知 $f(x)\geq0$ 单减，故 $f_{i-1}-f_i\geq0$。由\BookLink{eq:ex:4.3.44:3}{（3）}得
+\[
+m(f_{i-1}-f_i)\leq G_i(f_{i-1}-f_i)\leq M(f_{i-1}-f_i)
+\quad(i=1,2,\ldots,n),
+\]
+并用 $f_{n-1}\geq0$ 与\BookLink{eq:ex:4.3.44:2}{（2）}，得
+\[
+mf(a)=m\left[\sum_{i=1}^{n-1}(f_{i-1}-f_i)+f_{n-1}\right]
+\leq I_2\leq M\left[\sum_{i=1}^{n-1}(f_{i-1}-f_i)+f_{n-1}\right]=Mf(a),
+\]
+亦即
+\begin{equation*}
+m\leq\frac{I_2}{f(a)}\leq M.
+\BookTag{ex:4.3.44}{4}
+\end{equation*}
+令网格宽度 $\lambda\to0$。由\BookLink{eq:ex:4.3.44:1}{式（1）}和 $I_1\to0$，有 $I_2\to I$。因此从\BookLink{eq:ex:4.3.44:4}{（4）}得 $m\leq I/f(a)\leq M$。而 $G(x)=\int_a^x g(t)\,\mathrm{d}t$ 连续，有介值性，故存在 $\xi\in[a,b]$ 使得
+\[
+G(\xi)=\int_a^\xi g(t)\,\mathrm{d}t=\frac I{f(a)}.
+\]
+两边同乘 $f(a)$ 即得\BookLink{eq:ex:4.3.44:A}{公式（A）}。证毕。
+
+2）（证明\BookLink{eq:ex:4.3.44:B}{公式（B）}。）现知 $f(x)\geq0$ 单调递增，令 $x=b-t$，则 $f(b-t)\geq0$ 单减，符合\BookLink{eq:ex:4.3.44:A}{公式（A）}的条件。故

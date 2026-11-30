@@ -1,0 +1,60 @@
+\SourcePage{201}{183}
+\[
+\leq \frac{\epsilon}{4} \cdot 2 + \frac{\epsilon}{2} = \epsilon.
+\]
+
+2° 若  $A = \infty$ , 则  $x$  充分接近  $a^+$  时  $f'(x) \neq 0$ . 并且对  $M = 1$ ,  $\exists \delta > 0$ , 当  $a < x < x_1 < a + \delta$  时, 有
+
+\[
+\left| \frac{f(x) - f(x_1)}{g(x) - g(x_1)} \right| = \left| \frac{f'(\xi)}{g'(\xi)} \right| > 1 \ (x < \xi < x_1),
+\]
+
+从而
+
+\[
+|f(x) - f(x_1)| > |g(x) - g(x_1)| \geq |g(x)| - |g(x_1)|
+\]
+
+\[
+\rightarrow + \infty \ (x_1 \text{ 固定且令 } x \rightarrow a^+).
+\]
+
+可见  $|f(x)| \rightarrow + \infty$ ,  $f(x) \rightarrow \infty$  (当  $x \rightarrow a^+$  时).
+
+由此可利用 1° 中结果, 由  $\lim_{x \rightarrow a^+} \frac{g'(x)}{f'(x)} = 0$  得出  $\lim_{x \rightarrow a^+} \frac{g(x)}{f(x)} = 0$ , 从而  $\lim_{x \rightarrow a^+} \frac{f(x)}{g(x)} = \infty$ .
+
+\BookLead{注} $1^\circ$ 这里是  $x \rightarrow a^+$  的情况,  $x \rightarrow a^-$  的情况以及  $x \rightarrow + \infty$ ,  $x \rightarrow - \infty$  的情况亦有类似的结论和证法. 当左、右两侧假设均成立且导数比极限同为 $A$ 时，可知  $x \rightarrow a$  时结论也成立.
+
+\phantomsection\label{note:3.2.30:2}2° 本例虽称为  $\frac{\infty}{\infty}$  型的 L' Hospital 法则, 实际上对于  $\lim \frac{f(x)}{g(x)}$ , 条件只要求分母  $g(x) \rightarrow \infty$ , 并不一定要求分子  $f(x) \rightarrow \infty$ . 这一点与  $\frac{0}{0}$  型的 L' Hospital 法则不同.
+
+关于 L' Hospital 法则的应用另见\BookLink{ex:1.3.12}{例 1.3.12}.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.31}*\,\textbf{例 3.2.31}\quad 设  $f(x)$  在  $(-\infty, + \infty)$  上连续可导, 且
+
+\[
+\sup_{-\infty < x < + \infty} |e^{-x^2} f'(x)| < + \infty,
+\]
+
+证明:  $\sup_{-\infty < x < + \infty} |xe^{-x^2} f(x)| < + \infty$ . (北京大学).
+
+\BookLead{注} 任意函数  $F(x)$ , 条件  $\sup_{-\infty < x < + \infty} |F(x)| < + \infty$  等价于  $F(x)$  在  $(-\infty, + \infty)$  上有界. 因此问题等价于已知函数  $e^{-x^2} f'(x)$  有界, 证明  $xe^{-x^2} f(x)$  有界.
+
+\BookLead{证} 因为  $xe^{-x^2} f(x)$  在  $[-1, 1]$  上连续, 所以在  $[-1, 1]$  上有界, 剩下只要证明在  $(1, + \infty)$  与  $(-\infty, -1)$  上有界. 以  $(1, + \infty)$  为例进行证明,  $(-\infty, -1)$  的情况类似. 设  $x > 1$  为任意数, 则
+
+\begin{equation*}
+\begin{aligned}
+\left| \frac{xf(x)}{e^{x^2}} \right| &= \left| \frac{xf(x) - f(1)}{e^{x^2}} + \frac{f(1)}{e^{x^2}} \right| \leq \left| \frac{xf(x) - 1 \cdot f(1)}{e^{x^2} - \mathrm e^{1^2}} \right| + \frac{|f(1)|}{e}\\
+&= \left| \frac{(xf(x))'}{(e^{x^2})'} \right|_{x=\xi} + \frac{|f(1)|}{e} \quad (1<\xi<x),
+\end{aligned}
+\BookTag{ex:3.2.31}{1}
+\end{equation*}
+
+其中右端第一项
+
+\[
+\left| \frac{(xf(x))'}{(e^{x^2})'} \right|_{x=\xi} \leq \frac{1}{2} |e^{-\xi^2} f'(\xi)| + \frac{1}{2} \left| e^{-\xi^2} \frac{f(\xi) - f(0)}{\xi - 0} \right| + \frac{1}{2} \left| \frac{f(0)}{\xi e^{\xi^2}} \right|
+\]
+
+\[
+\leq \frac{1}{2} |e^{-\xi^2} f'(\xi)| + \frac{1}{2} |e^{-\xi^2} f'(\eta)| + \frac{1}{2} \left| \frac{e^{-\xi^2}}{\xi} f(0) \right|
+\]

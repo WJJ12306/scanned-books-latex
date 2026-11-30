@@ -1,0 +1,51 @@
+\SourcePage{067}{49}
+\BookLead{解} 因 $n^2\nearrow+\infty$，应用\BookLink{thm:1.4:1}{Stolz 公式}，
+\[
+\begin{aligned}
+\lim_{n\to\infty}S_n
+ &=\lim_{n\to\infty}\frac{\sum_{k=0}^{n+1}\ln C_{n+1}^k-\sum_{k=0}^n\ln C_n^k}{(n+1)^2-n^2}\\
+ &=\lim_{n\to\infty}\frac{\sum_{k=0}^n\ln\frac{C_{n+1}^k}{C_n^k}+\ln C_{n+1}^{n+1}}{2n+1}\\
+ &=\lim_{n\to\infty}\frac{\sum_{k=0}^n\ln\frac{n+1}{n-k+1}}{2n+1}\\
+ &=\lim_{n\to\infty}\frac{(n+1)\ln(n+1)-\sum_{k=1}^{n+1}\ln k}{2n+1}
+ \quad\text{（再次使用\BookLink{thm:1.4:1}{Stolz 公式}）}\\
+ &=\lim_{n\to\infty}\frac{(n+1)\ln(n+1)-n\ln n-\ln(n+1)}{(2n+1)-(2n-1)}\\
+ &=\lim_{n\to\infty}\frac{\ln\left(\frac{n+1}n\right)^n}2=\frac12.
+\end{aligned}
+\]
+有时问题经过处理之后，方能应用 Stolz 公式。
+
+\BookExample{1.4.3} 设 $\displaystyle\lim_{n\to\infty}n(A_n-A_{n-1})=0$。
+试证：极限 $\displaystyle\lim_{n\to\infty}\frac{A_1+A_2+\cdots+A_n}n$ 存在时，
+\[
+\lim_{n\to\infty}A_n=\lim_{n\to\infty}\frac{A_1+A_2+\cdots+A_n}n.
+\]
+
+\BookLead{证} 因 $\displaystyle A_n=\left(A_n-\frac{A_1+\cdots+A_n}n\right)+\frac{A_1+\cdots+A_n}n$，
+只需证明第一项趋于零。
+为了利用 $\displaystyle\lim_{n\to\infty}n(A_n-A_{n-1})=0$，
+特令 $a_1=A_1$，$a_2=A_2-A_1$，$\dots$，$a_n=A_n-A_{n-1}$，$\dots$，
+则知 $\displaystyle\lim_{n\to\infty}na_n=0$，且
+\[
+A_n=(A_n-A_{n-1})+(A_{n-1}-A_{n-2})+\cdots+(A_2-A_1)+A_1
+=a_n+a_{n-1}+\cdots+a_1.
+\]
+于是
+\[
+\begin{aligned}
+&\lim_{n\to\infty}\left(A_n-\frac{A_1+\cdots+A_n}n\right)\\
+&\quad=\lim_{n\to\infty}\left[(a_1+\cdots+a_n)-\frac{a_1+(a_1+a_2)+\cdots+(a_1+\cdots+a_n)}n\right]\\
+&\quad=\lim_{n\to\infty}\frac{a_2+2a_3+\cdots+(n-1)a_n}n
+\quad\text{（应用\BookLink{thm:1.4:1}{Stolz 公式}）}\\
+&\quad=\lim_{n\to\infty}\frac{(n-1)a_n}{n-(n-1)}
+=\lim_{n\to\infty}\frac{n-1}n\cdot n\cdot a_n=0.
+\end{aligned}
+\]
+
+\BookExample{1.4.4} 求
+\[
+\lim_{n\to\infty}\left(\frac2{2^2-1}\right)^{\frac1{2^{n-1}}}
+\left(\frac{2^2}{2^3-1}\right)^{\frac1{2^{n-2}}}
+\cdots\left(\frac{2^{n-1}}{2^n-1}\right)^{\frac12}.
+\]
+
+\BookLead{解} 先取对数，再求极限。

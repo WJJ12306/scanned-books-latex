@@ -1,0 +1,41 @@
+\SourcePage{475}{457}
+所以
+\[
+|g_n(x)|\leq|g_n(x)-g(x)|+|g(x)|\leq2+M_2\quad(\forall\,x\in I,\ n>N).
+\]
+$g_1(x),g_2(x),\dots,g_N(x)$ 分别有界，因此 $\exists\,G_i$ 使得 $|g_i(x)|\leq G_i$（$i=1,2,\dots,N$）。最后，令 $M=\max\{1+M_1,2+M_2,G_1,\dots,G_N\}$，则
+\[
+|f(x)|\leq M,\quad|g_n(x)|\leq M\quad(\forall\,x\in I,\ \forall\,n\in\mathbb N).
+\]
+问题得证。
+
+\BookHeading{二、一致收敛级数的性质}
+
+\BookHeading{a.\quad 关于逐项取极限}
+
+\BookExample{5.2.38} （逐项取极限定理）设级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $x_0$ 的某个空心邻域 $U_0(x_0)=\{x\mid0<|x-x_0|<\delta\}$ 里一致收敛，$\displaystyle\lim_{x\to x_0}u_n(x)=c_n$，则 $\displaystyle\sum_{n=1}^{\infty}c_n$ 收敛，且
+\begin{equation}
+\lim_{x\to x_0}\sum_{n=1}^{\infty}u_n(x)
+=\sum_{n=1}^{\infty}\lim_{x\to x_0}u_n(x)=\sum_{n=1}^{\infty}c_n.
+\BookTag{5.2.38}{1}
+\end{equation}
+（西安电子科技大学）
+
+\BookLead{证 I} $1^\circ$ 因 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $U_0(x_0)$ 内一致收敛，所以 $\forall\,\varepsilon>0$，$\exists\,N>0$，当 $n>N$ 时，$\forall\,p\in\mathbb N$，有 $\left|\sum_{k=n+1}^{n+p}u_k(x)\right|<\varepsilon$，$\forall\,x\in U_0(x_0)$。令 $x\to x_0$，取极限得 $\left|\sum_{k=n+1}^{n+p}c_k\right|\leq\varepsilon$。由 Cauchy 准则，级数 $\displaystyle\sum_{n=1}^{\infty}c_n=c$ 收敛（$c$ 为某个常数）。
+
+$2^\circ$ 由 $S(x)\equiv\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 一致收敛及 $c=\displaystyle\sum_{n=1}^{\infty}c_n$ 的收敛性，易知 $\forall\,\varepsilon>0$，$\exists\,n\in\mathbb N$，使得
+\[
+|S(x)-S_n(x)|<\frac{\varepsilon}3\quad(x\in U_0(x_0)),\qquad
+\left|c-\sum_{k=1}^n c_k\right|<\frac{\varepsilon}3.
+\]
+其中 $S_n(x)=\displaystyle\sum_{k=1}^n u_k(x)$。将 $n$ 固定，因 $S_n(x)=\displaystyle\sum_{k=1}^n u_k(x)\to\sum_{k=1}^n c_k$（当 $x\to x_0$ 时），故对 $\varepsilon>0$，在 $U_0(x_0)$ 内，当 $|x-x_0|$ 充分小时，$\left|S_n(x)-\sum_{k=1}^n c_k\right|<\frac{\varepsilon}3$。从而
+\[
+\begin{aligned}
+|S(x)-c|&\leq|S(x)-S_n(x)|+\left|S_n(x)-\sum_{k=1}^n c_k\right|
++\left|\sum_{k=1}^n c_k-c\right|\\
+&<\frac{\varepsilon}3+\frac{\varepsilon}3+\frac{\varepsilon}3=\varepsilon.
+\end{aligned}
+\]
+即\BookLink{eq:5.2.38:1}{式（1）}成立。
+
+\BookLead{证 II} 关于 $\displaystyle\sum_{n=1}^{\infty}c_n$ 的收敛性同上证明，现证明可逐项取极限。在 $x_0$ 处补充定义，令 $u_n(x_0)=c_n$（$n=1,2,\dots$），则 $u_n(x)$ 在 $x_0$ 处连续，并且 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $x_0$ 的邻域%

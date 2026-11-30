@@ -1,0 +1,44 @@
+\SourcePage{421}{403}
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.27}\BookCircled{☆}\,\textbf{例 5.1.27}\quad 若  $\sum_{n=1}^{\infty} a_n$  收敛, 且  $a_n > 0$ , 则当  $p > \frac{1}{2}$  时,  $\sum_{n=1}^{\infty} \frac{\sqrt{a_n}}{n^p}$  收敛. (东北师范大学, 郑州大学)
+
+\BookLead{提示} 应用 Cauchy 不等式:
+
+\[
+\sum_{k=1}^n \frac{\sqrt{a_k}}{k^p} \leq \left( \sum_{k=1}^n a_k \right)^{\frac{1}{2}} \left( \sum_{k=1}^n \frac{1}{k^{2p}} \right)^{\frac{1}{2}}
+\]
+
+或不等式
+
+\[
+\frac{\sqrt{a_n}}{n^p} \leq \frac{1}{2} \left( a_n + \frac{1}{n^{2p}} \right).
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.28}\BookCircled{☆}\,\textbf{例 5.1.28}\quad 设  $\{a_n\}$  ( $n \geq 1$ ) 是正实数序列. 证明: 若级数  $\sum_{n=1}^{\infty} \frac{1}{a_n}$  收敛, 则级数  $\sum_{n=1}^{\infty} \frac{n^2}{(a_1 + a_2 + \cdots + a_n)^2} a_n$  也收敛. (中南大学)
+
+\BookLead{证} 我们希望证明部分和  $S_n = \sum_{k=1}^n \frac{k^2}{(a_1 + \cdots + a_k)^2} a_k$  有界. 记  $A_n = a_1 + \cdots + a_n$  ( $n \geq 1$ ),  $A_0 = 0$ , 于是
+
+\[
+\begin{aligned} S_n &= \sum_{k=1}^n \frac{k^2}{A_k^2} (A_k - A_{k-1}) \leq \frac{1}{a_1} + \sum_{k=2}^n \frac{k^2}{A_k A_{k-1}} (A_k - A_{k-1}) \\ &= \frac{1}{a_1} + \sum_{k=2}^n \frac{k^2}{A_{k-1}} - \sum_{k=2}^n \frac{k^2}{A_k} \\ &= \frac{1}{a_1} + \sum_{k=1}^{n-1} \frac{(k+1)^2}{A_k} - \sum_{k=2}^n \frac{k^2}{A_k} \\ &= \frac{1}{a_1} + 2 \sum_{k=2}^{n-1} \frac{k}{A_k} + \sum_{k=2}^{n-1} \frac{1}{A_k} + \frac{4}{A_1} - \frac{n^2}{A_n} \\ &\leq \frac{5}{a_1} + 2 \sum_{k=1}^n \frac{k}{A_k} + \sum_{k=1}^n \frac{1}{a_k}. \end{aligned}
+\]
+
+右端第二项用 Cauchy 不等式放大:
+
+\[
+\begin{aligned} \sum_{k=1}^n \frac{k}{A_k} &= \sum_{k=1}^n \frac{k}{A_k} \sqrt{a_k} \cdot \frac{1}{\sqrt{a_k}} \\ &\leq \left[ \sum_{k=1}^n \left( \frac{k}{A_k} \sqrt{a_k} \right)^2 \right]^{\frac{1}{2}} \left[ \sum_{k=1}^n \left( \frac{1}{\sqrt{a_k}} \right)^2 \right]^{\frac{1}{2}} \\ &= \left( \sum_{k=1}^n \frac{k^2}{A_k^2} a_k \cdot \sum_{k=1}^n \frac{1}{a_k} \right)^{\frac{1}{2}} = \left( S_n \cdot \sum_{k=1}^n \frac{1}{a_k} \right)^{\frac{1}{2}}, \end{aligned}
+\]
+
+得
+
+\[
+S_n \leq \frac{5}{a_1} + 2 \left( S_n \cdot \sum_{k=1}^n \frac{1}{a_k} \right)^{\frac{1}{2}} + \sum_{k=1}^n \frac{1}{a_k}.
+\]
+
+这是关于  $S_n$  的不等式, 解此不等式得
+
+\[
+\sqrt{S_n} \leq \sqrt{\sum_{k=1}^n \frac{1}{a_k}} + \sqrt{\frac{5}{a_1} + 2 \sum_{k=1}^n \frac{1}{a_k}}.
+\]
+
+因为  $\sum_{k=1}^{\infty} \frac{1}{a_k}$  收敛, 可知  $S_n$  有界, 原级数收敛.
+
+\BookExample{5.1.29} 设  $a_n > 0$ , 试证如下级数收敛:  $\sum_{n=1}^{\infty} \frac{a_n}{(1+a_1)(1+a_2)\cdots(1+a_n)}.$

@@ -1,0 +1,58 @@
+\SourcePage{047}{29}
+\begin{equation*}
+\begin{aligned}
+&=\frac{(a+\alpha_1)(b+\beta_n)+(a+\alpha_2)(b+\beta_{n-1})+\cdots+(a+\alpha_n)(b+\beta_1)}{n}\\
+&=ab+a\frac{\beta_1+\beta_2+\cdots+\beta_n}{n}+b\frac{\alpha_1+\alpha_2+\cdots+\alpha_n}{n}\\
+&\qquad{}+\frac{\alpha_1\beta_n+\alpha_2\beta_{n-1}+\cdots+\alpha_n\beta_1}{n}.
+\end{aligned}
+\BookTag{1.3.7}{1}
+\end{equation*}
+
+根据\BookLink{ex:1.2.1}{例 1.2.1}，$n\to\infty$ 时第二、三项趋向零。现证第四项极限亦为零。事实上，因 $\alpha_n\to0$（当 $n\to\infty$ 时），故 $\{|\alpha_n|\}$ 有界，即 $\exists M>0$，使得 $|\alpha_n|\le M\ (\forall n\in\mathbb N)$。故
+\[
+0\le\left|\frac{\alpha_1\beta_n+\alpha_2\beta_{n-1}+\cdots+\alpha_n\beta_1}{n}\right|
+\le M\frac{|\beta_n|+|\beta_{n-1}|+\cdots+|\beta_1|}{n}\longrightarrow0.
+\]
+从而\BookLink{eq:1.3.7:1}{（1）式}以 $ab$ 为极限。
+
+\BookLead{注} 1）本例亦可使用\BookLink{ex:1.2.1}{例 1.2.1} 的 \BookLink{part:1.2.1:2}{2）}中的方法证明。
+
+2）本例的变换具有一般性，常常用这种变换可将一般情况归结为特殊情况。如本例原来是已知 $\lim_{n\to\infty}x_n=a$，$\lim_{n\to\infty}y_n=b$，求证
+$\displaystyle\lim_{n\to\infty}\frac{x_1y_n+\cdots+x_ny_1}{n}=ab$。变换后，归结为已知 $\lim_{n\to\infty}\alpha_n=0$，$\lim_{n\to\infty}\beta_n=0$，求证
+$\displaystyle\lim_{n\to\infty}\frac{\alpha_1\beta_n+\cdots+\alpha_n\beta_1}{n}=0$。
+
+\BookHeading{四、两边夹法则}
+
+\BookLead{要点} 当极限不易直接求出时，可考虑将求极限的变量，作适当的放大和缩小，使放大、缩小所得的新变量易于求极限，且两者的极限值相同，则原极限存在，且等于此公共值。
+
+\BookExample*{1.3.8} 求 $\displaystyle\lim_{x\to0}x\left[\frac1x\right]$
+（$\left[\frac1x\right]$ 表示不大于 $\frac1x$ 的最大整数）。
+
+\BookLead{解} $\displaystyle\frac1x-1<\left[\frac1x\right]\le\frac1x\quad(x\ne0)$，由此
+\[
+\begin{array}{ll}
+\text{当 $x>0$ 时，}& 1-x<x\left[\dfrac1x\right]\le1;\\[4pt]
+\text{当 $x<0$ 时，}& 1-x>x\left[\dfrac1x\right]\ge1.
+\end{array}
+\]
+故
+\[
+\lim_{x\to0}x\left[\frac1x\right]=1.
+\]
+
+\BookExample{1.3.9} 已知 $a_i>0\ (i=1,2,\dots,n)$，试计算
+\[
+\lim_{p\to+\infty}\left[\left(\sum_{i=1}^n a_i^p\right)^{\frac1p}
++\left(\sum_{i=1}^n a_i^{-p}\right)^{\frac1p}\right].
+\]
+（湘潭大学）
+
+\BookLead{解} 记 $a=\min\{a_1,a_2,\dots,a_n\}$，$A=\max\{a_1,a_2,\dots,a_n\}$，则
+\[
+(A^p)^{\frac1p}+(a^{-p})^{\frac1p}
+\le \left(\sum_{i=1}^n a_i^p\right)^{\frac1p}+\left(\sum_{i=1}^n a_i^{-p}\right)^{\frac1p}
+\le(nA^p)^{\frac1p}+(na^{-p})^{\frac1p},
+\]
+当 $p\to+\infty$ 时，左、右两端有相同极限 $A+a^{-1}$，故原极限存在，且等于 $A+a^{-1}$。
+
+在连加或连乘的极限里，可通过各项（或各因子）的放大、缩小，来获得所需的不等式。

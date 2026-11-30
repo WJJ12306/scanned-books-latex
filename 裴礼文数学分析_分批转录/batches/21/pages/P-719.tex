@@ -1,0 +1,63 @@
+\SourcePage{719}{701}
+故  $I_1$  在  $[0, 1]$  上一致收敛. 对  $I_2$ , 同理有  $\left| \int_{\alpha}^{\min\{1,\alpha+\eta\}} \frac{\sin \alpha x}{\sqrt{x-\alpha}} dx \right| \rightarrow 0$  (当  $\eta \rightarrow 0$  时) 于  $\alpha \in [0, 1]$  上. 故结论成立.
+
+\BookExercise{7.1.8}  $f(x)$  在  $[0, +\infty)$  上可积,  $x=0, +\infty$  为奇点, 证明:
+
+\[
+\lim_{\alpha \rightarrow 0^+} \int_0^{+\infty} e^{-\alpha x} f(x) dx = \int_0^{+\infty} f(x) dx.
+\]
+
+(东北大学)
+
+\BookLead{提示} 可利用 \BookLink{test:7.1:Abel}{Abel 判别法}.
+
+\BookLead{再提示}  $\int_0^{+\infty} e^{-\alpha x} f(x) dx = \int_0^1 e^{-\alpha x} f(x) dx + \int_1^{+\infty} e^{-\alpha x} f(x) dx \overset{\text{记}}{=} I_1 + I_2$ .
+
+ $f(x)$  的积分收敛(关于  $\alpha$  一致).  $e^{-\alpha x}$  固定  $\alpha$  后对  $x$  单调,  $|e^{-\alpha x}| \leq 1$  一致有界. 用 \BookLink{test:7.1:Abel}{Abel 判别法}可知  $I_1, I_2$  都一致收敛(关于  $\alpha \in (0, +\infty)$ ), 可在积分号下取极限.
+
+\BookExercise[\ensuremath{\ast}\,]{7.1.9}  $f(x)$  在  $[0, +\infty)$  上连续,  $\int_0^{+\infty} \varphi(x) dx$  绝对收敛, 证明:
+
+\[
+\lim_{n \rightarrow \infty} \int_0^{\sqrt n} f\left(\frac{x}{n}\right) \varphi(x) dx = f(0) \int_0^{+\infty} \varphi(x) dx.
+\]
+
+(南昌大学)
+
+\BookLead{提示}
+\[
+\begin{aligned}
+&\left|\int_0^{\sqrt n}f(x/n)\varphi(x)\,dx-f(0)\int_0^{+\infty}\varphi(x)\,dx\right|\\
+&\le\int_0^{\sqrt n}|f(x/n)-f(0)|\,|\varphi(x)|\,dx
++|f(0)|\int_{\sqrt n}^{+\infty}|\varphi(x)|\,dx.
+\end{aligned}\BookTag{exercise:7.1.9}{1}
+\]
+
+\BookLead{再提示} 记  $M = \int_0^{+\infty} \left| \varphi(x) \right| dx$ . 若 $M=0$ 则结论显然。设 $M>0$。因 $f$ 在  $x=0$  处右连续,  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 即当  $0 < x < \delta$  时, 有  $|f(x) - f(0)| < \frac{\varepsilon}{2M}$ . 当  $x \in [0, \sqrt{n}]$  时,  $0 < \frac{x}{n} \leq \frac{\sqrt{n}}{n} = \frac{1}{\sqrt{n}}$ , 故当  $n > \frac{1}{\delta^2}$  时,  $0 < \frac{x}{n} < \delta$ . 式 \BookLink{eq:exercise:7.1.9:1}{(1)} 右端
+
+\[
+(\text{第一项}) \leq \frac{\varepsilon}{2M} \int_0^{\sqrt n} \left| \varphi(x) \right| dx \leq \frac{\varepsilon}{2M} \int_0^{+\infty} \left| \varphi(x) \right| dx = \frac{\varepsilon}{2}.
+\]
+
+又由 $\int_0^{+\infty} \left| \varphi(x) \right| dx$  收敛知,  $\exists A_0 > 0$ , 当  $A > A_0$  时,  $\int_A^{+\infty} \left| \varphi(x) \right| dx < \frac{\varepsilon}{2(1+|f(0)|)}$ , 因此  $n > A_0^2 (\sqrt{n} > A_0)$  时, 式 \BookLink{eq:exercise:7.1.9:1}{(1)} 右端
+
+\[
+(\text{第二项}) = \left| f(0) \right| \int_{\sqrt{n}}^{+\infty} \left| \varphi(x) \right| dx \leq \left| f(0) \right| \cdot \frac{\varepsilon}{2(1+|f(0)|)} \le \frac{\varepsilon}{2}.
+\]
+
+故  $\forall \varepsilon > 0$ , 取  $N = \max\left\{A_0^2, \frac{1}{\delta^2}\right\}$ , 当  $n > N$  时, 有 式 \BookLink{eq:exercise:7.1.9:1}{(1)}  $\leq \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon$ .
+
+\BookExercise[\BookPrintMark{☆}\,]{7.1.10} 证明:  $\lim_{\alpha \rightarrow 0^+} \int_0^{+\infty} \frac{\alpha x + 1}{x^2 + 1} e^{-\alpha x} dx = \frac{\pi}{2}$ . (吉林大学)
+
+\BookLead{提示}
+\[
+\text{左端}=\lim_{\alpha\to0^+}\int_0^{+\infty}\frac{\alpha xe^{-\alpha x}}{x^2+1}\,dx
++\lim_{\alpha\to0^+}\int_0^{+\infty}\frac{e^{-\alpha x}}{x^2+1}\,dx
+\quad\bigl(\overset{?}{=}0+\tfrac{\pi}{2}\bigr).
+\BookTag{exercise:7.1.10}{1}
+\]
+
+\BookLead{再提示} 式 \BookLink{eq:exercise:7.1.10:1}{(1)} 右端第二项可用 \BookLink{test:7.1:Abel}{Abel 判别法}, 一致收敛, 可在积分号下取极限, 易知等于  $\frac{\pi}{2}$ .
+
+下面只需证明第一项极限为零.
+
+记  $I(\alpha) = \int_0^{+\infty} \frac{1}{x^2 + 1} \cdot x e^{-\alpha x} dx$ , 利用 \BookLink{test:7.1:Abel}{Abel 判别法}, 易证  $\forall \alpha > 0$ , 该积分收敛.  $\frac{x e^{-\alpha x}}{x^2 + 1}$  及  $\left( \frac{x e^{-\alpha x}}{x^2 + 1} \right)'_\alpha=$%

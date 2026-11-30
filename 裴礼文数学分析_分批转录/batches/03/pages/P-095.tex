@@ -1,0 +1,72 @@
+其中\SourceBoundary{095}{77}  $0 < q < 1$ , 证明:当  $\{b_n\}$  有界时,  $\{a_n\}$  有界. (清华大学)
+
+\BookLead{提示} 可递推写出通项.
+
+\BookLead{再提示} （1）
+\[
+\begin{aligned}
+|b_n|&\leq M,\qquad
+a_{n+1}=\sum_{k=0}^{n-1}(-1)^kq^k b_{n-k}+(-1)^nq^na_1,\\
+|a_{n+1}|&\leq M(1+q+q^2+\cdots+q^{n-1})+q|a_1|\\
+&\leq\frac{M}{1-q}+q|a_1|,
+\end{aligned}
+\]
+故 $\{a_n\}$ 有界。
+
+\BookExercise{1.5.18} 设  $x_0 = 1, x_1 = e, x_{n+1} = \sqrt{x_n x_{n-1}} (n \geq 1)$ , 求极限  $\lim_{n \rightarrow \infty} x_n$ .
+
+\BookLead{提示} 取对数作变量替换.
+
+\BookExercise[\BookPrintMark{☆}\,]{1.5.19} 设  $a_{n+1} = a_n+a_n^{-1}\ (n\geq1), a_1 = 1$ , 证明:
+
+1）$\displaystyle\lim_{n\to\infty}a_n=+\infty$；\qquad 2）$\displaystyle\sum_{n=1}^{\infty}a_n^{-1}=+\infty$。（中国科学院）
+
+\BookLead{提示} 1)  $a_n>1\ (n\geq2)$，$a_n\nearrow$ , 且不可能有上界;
+
+2) 
+\[
+\sum_{k=1}^n a_k^{-1} = \sum_{k=1}^n (a_{k+1} - a_k) = a_{n+1} - a_1 \rightarrow +\infty
+\]
+ (当  $n \rightarrow \infty$  时).
+
+\BookExercise[\BookPrintMark{☆}\,]{1.5.20} 设连续函数  $f(x)$  在  $[1, +\infty)$  上是正的, 单调递减的, 且  $d_n = \sum_{k=1}^n f(k) - \int_1^n f(x) dx$ . 证明: 数列  $d_1, d_2, \dots$  收敛. (清华大学)
+
+\BookLead{提示} $d_{n+1} - d_n \leq 0, d_n \geq 0$  (可用积分的性质或用积分中值定理).
+
+\BookExercise{1.5.21} 已知  $a_1 = \alpha, b_1 = \beta (\alpha > \beta)$ ,
+
+\[
+a_{n+1} = \frac{a_n + b_n}{2}, b_{n+1} = \frac{a_{n+1} + b_n}{2} (n = 1, 2, \dots),
+\]
+
+证明  $\lim_{n \rightarrow \infty} a_n$  及  $\lim_{n \rightarrow \infty} b_n$  存在且相等, 并求出极限值. (内蒙古大学)
+
+\BookLead{提示} 消去  $b_n$  可得  $a_{n+1} - a_n = \frac{1}{4} (a_n - a_{n-1})$ .
+
+\BookLead{再提示} 
+\[
+\begin{aligned}
+&\lim_{n \rightarrow \infty} a_n = \lim_{n \rightarrow \infty} \left[ a_1 + \sum_{k=1}^{n-1} \frac{1}{4^{k-1}} (a_2 - a_1) \right] = \frac{\alpha + 2\beta}{3},\\
+&\lim_{n \rightarrow \infty} b_n = \lim_{n \rightarrow \infty} (2a_{n+1} - a_n) = \lim_{n \rightarrow \infty} a_n.
+\end{aligned}
+\]
+
+\BookExercise[*\,]{1.5.22} 证明: 数列
+
+\[
+x_0 > 0, x_{n+1} = \frac{x_n (x_n^2 + 3a)}{3x_n^2 + a} (a \geq 0)
+\]
+
+的极限存在, 并求其极限. (国外赛题)
+
+\BookLead{提示} 可用\BookLink{ex:1.5.3}{例 1.5.3} 的方法(不动点方法).
+
+\BookLead{再提示} 若 $a=0$，递推式为 $x_{n+1}=x_n/3$，故极限为 $0$。以下设 $a>0$。令 $f(x)=\dfrac{x(x^2+3a)}{3x^2+a}$，则 $f'(x)=\dfrac{3(x^2-a)^2}{(3x^2+a)^2}\geq0$，在 $x>0$ 上仅 $x=\sqrt a$ 处为零，故 $f$ 严增，且 $x=\sqrt a$ 是不动点。
+
+$1^\circ$ 若  $x_0 \leq \sqrt{a}$ , 则  $x_1 = f(x_0) \leq f(\sqrt{a}) = \sqrt{a}$ , 进而可知一切  $x_n \leq \sqrt{a}$ . 又  $2a \geq 2x_0^2 \Rightarrow 3a - a \geq 3x_0^2 - x_0^2 \Rightarrow 3a + x_0^2 \geq 3x_0^2 + a \Rightarrow x_0 \leq \frac{x_0(3a + x_0^2)}{3x_0^2 + a} = x_1$ , 进而利用  $f \nearrow$  递推出  $x_n \nearrow$ . 于是  $x_n \nearrow$  有上界  $\sqrt{a}$ , 故有极限, 记为  $A$ .
+
+$2^\circ$ 若  $x_0>\sqrt a$，类似处理，此时 $x_n\searrow$ 且以 $\sqrt a$ 为下界。两种情况下由 $A=f(A)$ 和 $A>0$ 可得 $A=\sqrt a$。
+
+\BookExercise[\textsuperscript{new}\,]{1.5.23} 设  $0 < a_1 < 1, a_{n+1} = a_n (1 - a_n) (\forall n \in \mathbb{N})$ . 证明:  $\lim_{n \rightarrow \infty} na_n = 1$ . (浙江大学)
+
+\BookLead{提示} 借助数学归纳法。

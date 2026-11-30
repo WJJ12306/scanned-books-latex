@@ -1,0 +1,43 @@
+\SourcePage{029}{11}
+\[
+\text{上式} \leq \frac{|x_1 - A| + \cdots + |x_{N_1} - A|}{n} + \frac{n - N_1}{n} \cdot \frac{\varepsilon}{2}.
+\]
+
+注意这里 $|x_1 - A| + \cdots + |x_{N_1} - A|$ 已为定数，因而 $\exists N_2 > 0$， 当 $n > N_2$ 时，
+\[
+\frac{|x_1 - A| + \cdots + |x_{N_1} - A|}{n} < \frac{\varepsilon}{2}.
+\]
+
+于是令 $N = \max \{N_1, N_2\}$， 则 $n > N$ 时，
+\[
+\left| \frac{x_1 + \cdots + x_n}{n} - A \right| < \frac{\varepsilon}{2} + \frac{n - N_1}{n} \cdot \frac{\varepsilon}{2} < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+\phantomsection\label{part:1.2.1:3:1}3) 1\ensuremath{^\circ} 因对每个 $a_n$， 集合 $\{ka_n : k \in \mathbf{Z}\}$ 组成一格点集： 格点间距为 $|a_n|$。 对任何实数 $b$， 总存在某个 $k \in \mathbf{Z}$， 使得 $|b - ka_n| \leq |a_n|$。
+
+2\ensuremath{^\circ} 因 $\lim_{n \rightarrow \infty} |a_n| = 0$， 故 $\forall \varepsilon_m = \frac{1}{m} > 0$， $\exists n_m \in \mathbf{N}$， 使得 $0 < |a_{n_m}| < \varepsilon_m$。
+
+如 \BookLink{part:1.2.1:3:1}{1\ensuremath{^\circ}} 所述， $\exists k_m \in \mathbf{Z}, k_m a_{n_m} \in P$， 使得 $|b - k_m a_{n_m}| \leq |a_{n_m}| < \varepsilon_m$。
+
+对每个 $\varepsilon_m > 0$， 把对应找出的 $k_m a_{n_m}$ 记为 $b_m$， 令 $\varepsilon_m \rightarrow 0 (m \rightarrow \infty)$， 则 $b_m \rightarrow b$， 其中 $\{b_m\} \subset P$ 便是欲求数列。
+
+\BookLead{注} 1\ensuremath{^\circ} 本例\BookLink{part:1.2.1:2}{第 2）小题}对于 $A = +\infty$ 或 $A = -\infty$ 结论仍成立， 留作练习。 当 $A = \infty$（即 $|x_n|\to+\infty$）时命题结论不再成立。 例如，数列 $0,1,-1,2,-2,\ldots$。
+
+2\ensuremath{^\circ} \BookLink{part:1.2.1:2}{第 2）小题}表明 $\{x_n\}$ 收敛， 则前 $n$ 项的算术平均值必也收敛， 且极限值不变。 此结论以后常用。 另外， 此题用 Stolz(施托尔茨)公式证明会变得十分简洁(见 \BookLink{sec:1.4}{§1.4}).
+\BookExample{1.2.2} 证明： 若 $p_k > 0 (k = 1, 2, \dots)$ 且 $\lim_{n \rightarrow \infty} \frac{p_n}{p_1 + p_2 + \cdots + p_n} = 0$， $\lim_{n \rightarrow \infty} a_n = a$， 则
+\[
+\lim_{n \rightarrow \infty} \frac{p_1 a_n + p_2 a_{n-1} + \cdots + p_n a_1}{p_1 + p_2 + \cdots + p_n} = a. \text{。（东北师范大学）}
+\]
+
+\BookLead{提示} 因 $\{a_n\}$ 有界， $\exists M > 0$， 使得
+\[
+\begin{aligned} & \left| \frac{p_1 a_n + p_2 a_{n-1} + \cdots + p_n a_1}{p_1 + p_2 + \cdots + p_n} - a \right| \\ & \leq \frac{1}{p_1 + p_2 + \cdots + p_n} (p_1 |a_n - a| + p_2 |a_{n-1} - a| + \cdots + \\ & \quad p_{n-N} |a_{N+1} - a| + p_{n-N+1} M + \cdots + p_n M). \end{aligned}
+\]
+\BookExample{1.2.3} 设实数列 $\{x_n\}$ 满足 $x_n - x_{n-2} \rightarrow 0 (n \rightarrow \infty)$， 证明： $\lim_{n \rightarrow \infty} \frac{x_n - x_{n-1}}{n} = 0$。 (四川大学)
+
+\BookLead{提示} 记 $y_n = |x_n - x_{n-1}|$， 则 $|x_n - x_{n-2}| \geq |y_n - y_{n-1}|$。
+\[
+\left| \frac{x_n - x_{n-1}}{n} \right| = \frac{y_n}{n} \leq \frac{|y_n - y_{n-1}| + |y_{n-1} - y_{n-2}| + \cdots + |y_{N+1} - y_N|}{n} + \frac{y_N}{n}.
+\]
+
+以上各例， 都是数列的极限。 对于函数极限， 有类似的 $\varepsilon - \delta$ 方法。

@@ -1,0 +1,57 @@
+\SourcePage{874}{856}
+\[
+u=\left(a-\frac1y+\frac yz\right)x+C.
+\]
+
+\BookExample{7.5.19} 设 $\mathbf A$ 为有势场，关于原点球对称，除原点外，处处有 $\operatorname{div}\mathbf A=0$。原点处有强度为常数 $e$ 的源头（单位时间从原点涌出的流体量为 $e$），试证 $\mathbf A=\dfrac{e}{4\pi r^3}\mathbf r$（当 $r>0$ 时）。
+
+\BookLead{证} 因为 $\mathbf A$ 为有势场，故存在 $u=u(M)$，使得 $\mathbf A=\operatorname{\mathbf{grad}}u$。场关于原点球对称，因此 $\mathbf A$ 沿径向，$u$ 在每个以原点为中心的球面上为常数，所以 $u$ 为 $r$ 的函数。因此
+\[
+\mathbf A=\operatorname{\mathbf{grad}}u=\operatorname{\mathbf{grad}}u(r)=u'(r)\frac{\mathbf r}r.\BookTag{ex:7.5.19}{1}
+\]
+又因 $\operatorname{div}\mathbf A=0$（除原点外），故通过任何未围住原点且不经过原点的封闭曲面的流量为零：
+\[
+\BookSurfaceOint_S\mathbf A\cdot d\mathbf S=\iiint_V\operatorname{div}\mathbf A\,dV=0.
+\]
+从而任何两个包围原点且不经过原点的封闭光滑曲面向外的流量相等。若一曲面包在另一曲面之内（如\BookLink{fig:7.5.4}{图 7.5.4}），将 $S_1,S_2$ 之间的区域记为 $V$，则
+\[
+\iint_{S_1+S_2^-}\mathbf A\cdot d\mathbf S=\iiint_V\operatorname{div}\mathbf A\,dV=0,
+\]
+其中 $S_2^-$ 表示在 $S_2$ 上法线朝内的一侧。故 $\iint_{S_1}\mathbf A\cdot d\mathbf S=\iint_{S_2}\mathbf A\cdot d\mathbf S$（两边均取外侧）。一般地，可将两个曲面分别与内部同一个以原点为中心的充分小的球面比较。
+
+\begin{center}
+\begin{minipage}{0.25\linewidth}
+\centering\phantomsection\label{fig:7.5.4}
+\includegraphics[width=\linewidth]{figures/redrawn/fig-7.5.4.pdf}\par
+图 7.5.4
+\end{minipage}
+\end{center}
+
+用 $S_r$ 表示以原点为中心、半径为 $r$ 的球面，外法向量为 $\mathbf n=\frac{\mathbf r}r$，则 $\forall r>0$，有
+\[
+\iint_{S_r}\mathbf A\cdot d\mathbf S=\iint_{S_\epsilon}\mathbf A\cdot d\mathbf S=e.
+\]
+（其中 $\epsilon>0$ 为充分小的正数。）如此，用\BookLink{eq:ex:7.5.19:1}{式(1)}代入，有
+\[
+\begin{aligned}
+e&=\iint_{S_r}u'(r)\frac{\mathbf r}r\cdot\mathbf n\,dS
+=\iint_{S_r}u'(r)\frac{\mathbf r}r\cdot\frac{\mathbf r}r\,dS\\
+&=u'(r)\iint_{S_r}dS=u'(r)\,4\pi r^2.
+\end{aligned}
+\]
+所以
+\[
+u'(r)=\frac{e}{4\pi r^2},
+\qquad
+\mathbf A=u'(r)\frac{\mathbf r}r=\frac{e}{4\pi r^3}\mathbf r\quad(\text{当 }r>0\text{ 时}).
+\]
+
+\BookUnit{7.5}
+
+\BookExercise{7.5.1} 试证本节场论\BookLink{form:7.5:10}{公式 10)}、\BookLink{form:7.5:14}{14)}、\BookLink{form:7.5:19}{19)}、\BookLink{form:7.5:20}{20)}、\BookLink{form:7.5:21}{21)}、\BookLink{form:7.5:23}{23)}。
+
+\BookExercise{7.5.2} 设 $\mathbf A,\mathbf B$ 为常向量，试求 $\mathbf B\cdot\nabla\left(\mathbf A\cdot\nabla\left(\frac1r\right)\right)$。
+
+\BookExercise{7.5.3} 设 $\nabla\cdot(f(r)\mathbf r)=0$，求 $f(r)$。
+
+\BookExercise{7.5.4} 设 $\mathbf B=-\nabla\varphi$，$\mathbf C$ 为常向量，$\Delta\varphi=0$，试证：

@@ -1,0 +1,55 @@
+\SourcePage{238}{220}
+\[
+\begin{aligned}
+&= x \left[ \frac{1}{x \left( \frac{1}{x} - \frac{1}{2x^2} + o\left( \frac{1}{x^2} \right) \right)} - 1 \right] = x \left[ \frac{1}{1 - \frac{1}{2x} + o\left( \frac{1}{x} \right)} - 1 \right] \\
+&= x \left[ 1 + \frac{1}{2x} + o\left( \frac{1}{x} \right) - 1 \right] = \frac{1}{2} + o(1) \rightarrow \frac{1}{2} \quad (\text{当 } x \rightarrow + \infty \text{ 时}).
+\end{aligned}
+\]
+
+总之,  $A$  有最小值,  $\min A = \frac{1}{2}$ .
+
+\BookHeading{二、凸函数}
+
+凸函数是一重要的概念. 它在许多学科里有着重要的应用. 在研究生入学考试题中, 也时有涉及. 考虑目前多数教材的情况, 本段拟对凸函数最基本的内容作一概述, 主要包括: 凸函数几种不同的定义及它们的关系; 凸函数各种等价描述; 凸函数的性质及应用等.
+
+\BookHeading{a. 凸函数的几种定义以及它们的关系}
+
+凸函数有几种不同的定义.
+
+\phantomsection\label{def:3.4:convex:1}\BookLead{\BookPrintMark{☆}\,定义 1} 设  $f(x)$  在区间  $I$  上有定义,  $f(x)$  在  $I$  上称为\textbf{凸函数}, 当且仅当  $\forall x_1, x_2 \in I, \forall \lambda \in (0, 1)$ , 有
+
+\begin{equation*}
+f(\lambda x_1 + (1 - \lambda)x_2) \leq \lambda f(x_1) + (1 - \lambda)f(x_2).
+\BookTag{sec:3.4:convex}{A}
+\end{equation*}
+
+若将\BookLink{eq:sec:3.4:convex:A}{式（A）}中的“$\leq$”改成“$\geq$”，便得到\textbf{凹函数}的定义。在 $x_1\ne x_2$ 时要求“$<$”或“$>$”，分别得到\textbf{严格凸函数}与\textbf{严格凹函数}的定义。由于凸与凹是对偶的概念. 对一个有什么结论, 对另一个亦有相应结论. 今后, 只对凸函数进行论述.
+
+\BookLead{几何意义} 设  $x_1 < x_2$ , 因为  $\lambda \in (0, 1)$ , 所以
+
+\[
+x \equiv \lambda x_1 + (1 - \lambda)x_2 < \lambda x_2 + (1 - \lambda)x_2 = x_2.
+\]
+
+同理可证  $x > x_1$ . 因此  $x \in (x_1, x_2)$ , 且当  $\lambda$  从 0 连续变化到 1 时  $x$  也从  $x_2$  连续变化到  $x_1$ . 我们联结曲线  $y = f(x) (x \in I)$  上两点  $A(x_1, f(x_1)), B(x_2, f(x_2))$ , 作弦  $AB$  (如\BookLink{fig:3.4.1}{图 3.4.1}), 则  $AB$  的方程为
+
+\[
+y-f(x_2)=\frac{x-x_2}{x_1-x_2}\bigl(f(x_1)-f(x_2)\bigr).
+\]
+
+将此式的比值 $\frac{x-x_2}{x_1-x_2}$ 记为  $\lambda$ , 则可得  $AB$  的参数方程:
+
+\[
+\begin{cases} y = \lambda f(x_1) + (1 - \lambda)f(x_2), \\ x = \lambda x_1 + (1 - \lambda)x_2. \end{cases}
+\]
+
+\begin{center}
+\begin{minipage}{.42\linewidth}
+\centering
+\phantomsection\label{fig:3.4.1}
+\includegraphics[width=\linewidth]{figures/redrawn/fig-3.4.1.pdf}\\
+图 3.4.1
+\end{minipage}
+\end{center}
+
+这表明: 在点  $x = \lambda x_1 + (1 - \lambda)x_2$  处, 弦  $AB$  的高度为  $y = \lambda f(x_1) + (1 - \lambda)f(x_2)$ . 可见, \BookLink{eq:sec:3.4:convex:A}{不等式（A）}说明在  $(x_1, x_2)$  内每点  $x$  处, 曲线  $y = f(x)$  的高度不超过弦  $AB$  的高度. 换%

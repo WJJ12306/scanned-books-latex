@@ -1,0 +1,68 @@
+\SourcePage{249}{231}
+即  $x_1 - x_0 < f(x_1) - f(x_0)$ . 故  $\exists \xi_1 \in (x_0,x_1)$  使得
+
+\[
+f'(\xi_1) \overset{\text{Lagrange 定理}}{=} \frac{f(x_1) - f(x_0)}{x_1 - x_0} > 1.
+\]
+
+记  $k = f'(\xi_1)$ , 则  $y(x) = k(x - \xi_1) + f(\xi_1)$  是  $f(x)$  在  $x = \xi_1$  处的切线. 根据凸函数性质（见\BookLink{cor:3.4:convex:4:1}{定理 4 的推论 1}）, 曲线  $f(x)$  总在切线上方, 故
+
+\begin{equation*}
+f(x) \geq k(x - \xi_1) + f(\xi_1).
+\BookTag{ex:3.4.15}{3}
+\end{equation*}
+
+由此得
+
+\[
+f(x) - x \geq (k - 1)x - k\xi_1 + f(\xi_1) \rightarrow +\infty (x \rightarrow +\infty).
+\]
+
+与已知条件 \BookLink{cond:ex:3.4.15:1}{1)} 矛盾.
+
+(注 \BookLink{eq:ex:3.4.15:3}{式（3）}也可利用 Taylor 公式得到: 因  $f''(\eta) \geq 0, f'(\xi_1) = k$ , 故
+
+\[
+f(x) = f(\xi_1) + f'(\xi_1)(x - \xi_1) + \frac{f''(\eta)}{2}(x - \xi_1)^2 \geq k(x - \xi_1) + f(\xi_1).
+\]
+）
+
+\BookCircled{②} 若  $\exists x_0 < 0$ , 使得  $f(x_0) \leq 0$ , 类似可证: 当  $x \rightarrow -\infty$  时, 也与条件 \BookLink{cond:ex:3.4.15:1}{1)} 矛盾.
+
+\BookCircled{③} 若  $\exists x_0 = 0$ , 使得  $f(x_0) \leq 0$ .
+
+i) 当  $f(x_0) < 0$  时, 记  $\varepsilon_0 = x_0 - f(x_0) > 0$ , 用\BookCircled{①}的方法, 推出与条件 \BookLink{cond:ex:3.4.15:1}{1)} 矛盾.
+
+ii) 如果 $f(x_0)=f(0)=0$，则 $f(x)\equiv|x|$ 不会发生，否则 $f$ 在 $x=0$ 处不可导。于是存在 $x_1\ne0$ 使 $f(x_1)\ne|x_1|$。必要时用 $f(-x)$ 替换 $f(x)$，可设 $x_1>0$。
+
+若 $f(x_1)<x_1$，照\BookCircled{①}的论证，用正距离 $x_1-f(x_1)>0$ 即可导出矛盾。
+
+若 $f(x_1)>x_1$，因 $f(0)=0$，在 $[0,x_1]$ 上应用 Lagrange 定理得到 $\xi_1\in(0,x_1)$ 使 $f'(\xi_1)>1$，再用\BookLink{eq:ex:3.4.15:3}{式（3）}的切线估计或 Taylor 公式导出矛盾。
+
+总之,  $f''(x)$  不变号是错的. 证毕.
+
+\BookLead{注} 若 $f''$ 在某点两侧的邻域内分别保持相反的符号，便可判定该点为拐点。本题的结论是 $f''$ 在全区间内取到正值和负值。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.4.16}\textsuperscript{new}\,\textbf{* * 例 3.4.16}\quad 设  $f(x)$  和  $g(x)$  在区间  $(a, b)$  内有定义, 且  $\forall x, x_0 \in (a, b)$  有
+\begin{equation*}
+f(x)-f(x_0)\geq g(x_0)(x-x_0).
+\BookTag{ex:3.4.16}{1}
+\end{equation*}
+
+试证: 任何  $x_0 \in (a, b)$ ,  $f(x)$  在  $x_0$  处连续, 并有左、右单侧导数. (南开大学)
+
+\BookLead{证 I} 若记  $k = g(x_0)$  则\BookLink{eq:ex:3.4.16:1}{式（1）}可变为
+
+\[
+f(x) \geq k(x - x_0) + f(x_0) \quad (\forall x, x_0 \in (a, b)).
+\]
+
+由本节\BookLink{thm:3.4:convex:4}{定理 4} 知,  $f(x)$  是  $(a, b)$  上的凸函数. 又由本节\BookLink{cor:3.4:convex:3:4}{定理 3 的推论 4} 知, 凸函数  $f(x)$  在每点左、右单侧导数都存在, 且  $f'_-(x) \leq f'_+(x)$  (虽然可以不相等, 但能断言单侧导数存在). 对  $\forall x \in (a, b)$ ,  $f(x)$  左、右都连续, 因此  $f(x)$  在  $(a, b)$  内处处连续.
+
+\BookLead{证 II} 由\BookLink{eq:ex:3.4.16:1}{式（1）}得
+
+\[
+g(x_3) \geq \frac{f(x_3) - f(x_2)}{x_3 - x_2} \geq g(x_2) \geq \frac{f(x_2) - f(x_1)}{x_2 - x_1} \geq g(x_1) \quad (\forall x_1 < x_2 < x_3).
+\]
+
+用分数的和比不等式:  当 $b,d>0$ 时，$\frac{a}{b}\geq\frac{c}{d}\Rightarrow\frac{a}{b}\geq\frac{a+c}{b+d}\geq\frac{c}{d}$ , 得

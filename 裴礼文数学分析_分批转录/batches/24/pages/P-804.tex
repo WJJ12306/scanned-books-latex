@@ -1,0 +1,80 @@
+\SourcePage{804}{786}
+\BookLead{解}  $L^+$  表示  $L$  上逆时针方向, 切线方向与  $L^+$  一致 (如\BookLink{fig:7.3.8}{图 7.3.8}). 从  $\mathbf{n}$  逆时针旋转  $\frac{\pi}{2}$  到  $\mathbf{t}$ , 跟  $x$  轴到  $y$  轴的情况一样. 由此, 从图上易看出
+
+\[
+(\mathbf{n}, x) = (\mathbf{t}, y), \quad (\mathbf{n}, y) = \pi - (\mathbf{t}, x),
+\]
+
+故
+
+\[
+\cos(\mathbf{n}, x) \, ds = \cos(\mathbf{t}, y) \, ds = dy,
+\]
+
+\[
+\cos(\mathbf{n}, y) \, ds = -\cos(\mathbf{t}, x) \, ds = -dx.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.8}
+\includegraphics[width=.33\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.8.pdf}\\
+{\small 图 7.3.8}
+\end{minipage}
+\end{center}
+
+因此
+
+\[
+I = \oint_L [x \cos(\mathbf{n}, x) + y \cos(\mathbf{n}, y)] \, ds = \oint_{L^+} x \, dy - y \, dx = 2S,
+\]
+
+其中  $S$  表示  $L$  所围的面积.
+
+\BookExample{7.3.16} 设  $L$  为平面上逐段光滑的闭围线,  $D$  是  $L$  所包围的区域.  $u = u(x, y)$  在  $D$  内直到边界  $L$  有二阶连续偏导数. 试证:
+
+\[
+\oint_L \frac{\partial u}{\partial \mathbf{n}} \, ds = \iint_D \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) dx \, dy,
+\]
+
+其中 $\mathbf{n}$ 为 $L$ 的单位外法向量.
+
+\BookLead{提示} 
+\[
+\frac{\partial u}{\partial \mathbf{n}} = \frac{\partial u}{\partial x} \cos(\mathbf{n}, x) + \frac{\partial u}{\partial y} \cos(\mathbf{n}, y)
+\]
+, 从而  $\frac{\partial u}{\partial \mathbf{n}} \, ds = \frac{\partial u}{\partial x} \, dy - \frac{\partial u}{\partial y} \, dx$ .
+
+\BookHeading{d. 由积分性质导出微分性质}
+
+\BookLead{要点} 若已知函数的某种积分性质, 利用 Green 公式、积分中值定理, 以无限收缩取极限等方法, 常可导出函数相应的微分性质.
+
+\BookExample{7.3.17} 设  $\mathbf{F}(x, y) = P(x, y) \mathbf{i} + Q(x, y) \mathbf{j}$  在开区域  $D$  内处处连续可微, 在任一连同其内部都包含于 $D$ 的圆周 $C$ 上, 有
+
+\[
+\oint_C \mathbf{F} \cdot \mathbf{n} \, ds = 0, \BookTag{ex:7.3.17}{1}
+\]
+
+其中  $\mathbf{n}$  是圆周的单位外法向量. 试证在  $D$  内恒有
+
+\[
+\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} = 0. \BookTag{ex:7.3.17}{2}
+\]
+
+\BookLead{证} 因为  $\mathbf{n}$  为单位外法向量, 所以
+
+\[
+\mathbf{n} = \cos(\mathbf{n}, x) \mathbf{i} + \cos(\mathbf{n}, y) \mathbf{j},
+\]
+
+\[
+\mathbf{F} \cdot \mathbf{n} = P(x, y) \cos(\mathbf{n}, x) + Q(x, y) \cos(\mathbf{n}, y),
+\]
+
+因此  $\oint_C \mathbf{F} \cdot \mathbf{n} \, ds = \oint_C [P(x, y) \cos(\mathbf{n}, x) + Q(x, y) \cos(\mathbf{n}, y)] \, ds$ .
+
+如前两例（\BookLink{ex:7.3.15}{7.3.15}、\BookLink{ex:7.3.16}{7.3.16}）所述,  $\cos(\mathbf{n}, x) \, ds = dy$ ,  $\cos(\mathbf{n}, y) \, ds = -dx$ , 故
+
+\[
+0 = \oint_C \mathbf{F} \cdot \mathbf{n} \, ds = \oint_C -Q(x, y) \, dx + P(x, y) \, dy
+\]

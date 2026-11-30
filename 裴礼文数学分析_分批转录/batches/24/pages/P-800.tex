@@ -1,0 +1,64 @@
+\SourcePage{800}{782}
+$2^\circ$ 当  $R > 1$  时,  $C$  内包含原点  $(0, 0)$ , 而函数
+
+\[
+P(x, y) = \frac{-y}{4x^2 + y^2}, \quad Q = \frac{x}{4x^2 + y^2}
+\]
+
+在原点无意义, 故此时不能直接应用 Green 公式. 为此, 我们在  $C$  内用一易于计算积分的简单围线将原点挖去 (如\BookLink{fig:7.3.4}{图 7.3.4}). 例如, 取  $\epsilon > 0$  充分小, 使得椭圆
+
+\[
+\Gamma_\epsilon: 4x^2 + y^2 = \epsilon^2 \BookTag{ex:7.3.11}{2}
+\]
+
+在  $C$  之内部. 记  $C$  与  $\Gamma_\epsilon$  所围的区域为  $D$ , 则
+
+\[
+\int_{C^+ + \Gamma_\epsilon^+} \frac{x dy - y dx}{4x^2 + y^2} = \iint_D 0 dx dy = 0,
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.4}
+\includegraphics[width=.30\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.4.pdf}\\
+{\small 图 7.3.4}
+\end{minipage}
+\end{center}
+
+这里  $\Gamma_\epsilon^+$  表示在 $\Gamma_\epsilon$ 上取顺时针方向 (下面用  $\Gamma_\epsilon^-$  表示取逆时针方向). 由此
+
+\[
+\begin{aligned} \int_{C^+} \frac{x dy - y dx}{4x^2 + y^2} &= \int_{C^+ + \Gamma_\epsilon^+} \frac{x dy - y dx}{4x^2 + y^2} + \int_{\Gamma_\epsilon^-} \frac{x dy - y dx}{4x^2 + y^2} \\ &= \int_{\Gamma_\epsilon^-} \frac{x dy - y dx}{4x^2 + y^2} \\ &\stackrel{\text{\BookLink{eq:ex:7.3.11:2}{式(2)}}}{=} \frac{1}{\epsilon^2} \int_{\Gamma_\epsilon^-} x dy - y dx = \frac{1}{\epsilon^2} 2 \left( \pi \frac{1}{2} \epsilon^2 \right) = \pi. \end{aligned}
+\]
+
+(这里  $\frac{1}{2} \int_{\Gamma_\epsilon^-} x dy - y dx =$  椭圆的面积 =  $\pi \frac{1}{2} \epsilon^2$ .)
+
+\BookLead{注} 1) 不难看出, 若  $C$  改为不过原点的任意逐段光滑的围线, 则本题的解法与结果仍保持有效.
+
+2) 同理可以算出  $\oint_{C^+} \frac{x dy - y dx}{x^2 + y^2} = \begin{cases} 0, & C \text{ 不包含原点,} \\ 2\pi, & C \text{ 包含原点.} \end{cases}$ 
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.3.11:1}\textsuperscript{new}\textbf{练习}\quad 计算曲线积分  $I = \int_{C^+} \frac{(x - y) dx + (x + 4y) dy}{x^2 + 4y^2}$ , 其中  $C^+: x^2 + y^2 = 1$  取逆时针方向.
+
+(华中科技大学)
+
+\hfill《$\pi$》
+
+\BookLead{提示} 因在原点以外有 $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$ , 原点在圆  $C^+$  内, 则  $C^+$  上的积分等于在椭圆  $L^+: x^2 + 4y^2 = 1$  上的积分.
+
+\BookLead{再提示}
+\[
+\begin{aligned}
+I &\stackrel{\text{因 }x^2+4y^2=1}{=} \int_{L^+}(x-y)\,dx+(x+4y)\,dy\\
+  &\stackrel{x=\cos\theta,\,y=\frac12\sin\theta}{=} \frac12\int_0^{2\pi}d\theta=\pi.
+\end{aligned}
+\]
+
+或
+
+\[
+\begin{aligned} I &= \int_{L^+} (x - y) dx + (x + 4y) dy \stackrel{\text{Green 公式}}{=} \iint_{x^2+4y^2 \leq 1} 2 dx dy \\ &= \pi (\text{椭圆 } x^2 + 4y^2 \leq 1 \text{ 的面积的 } 2 \text{ 倍}). \end{aligned}
+\]
+
+\BookExample*{7.3.12} 计算积分  $I = \oint_{L^+} \frac{x dy - y dx}{[(\alpha x + \beta y)^2 + (\gamma x + \delta y)^2]^\alpha}$  ( $\alpha \delta - \beta \gamma \neq 0$ ), 其中  $L^+$  为椭圆  $(\alpha x + \beta y)^2 + (\gamma x + \delta y)^2 = 1$ , 取逆时针方向.
+
+\BookLead{解 I} (利用 Green 公式.)  $L$  上  $(\alpha x + \beta y)^2 + (\gamma x + \delta y)^2 = 1$ , 因此

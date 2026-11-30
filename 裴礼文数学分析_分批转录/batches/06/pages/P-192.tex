@@ -1,0 +1,57 @@
+\SourcePage{192}{174}
+再在  $[\xi_1, \xi_2]$  上用 Rolle 定理。
+
+\BookHeading{c. 作为函数的变形}
+
+\BookLead{要点} 若  $f(x)$  在  $[a, b]$  上连续,  $(a, b)$  内可微, 则对 $x,x_0\in[a,b]$ 且 $x\ne x_0$，有
+
+\[
+f(x) = f(x_0) + f'(\xi)(x - x_0) \quad (\xi \text{ 在 } x \text{ 与 } x_0 \text{ 之间}).
+\]
+
+这可视为函数  $f(x)$  的一种变形, 它给出了函数与导数的一种关系. 我们可以用它来研究函数的性质. 此式相当于  $f(x)$  的 Taylor 展开式至 0 次项。
+
+\BookExample*{3.2.18} 设  $f(x)$  在  $[0, +\infty)$  上可微,  $f(0) = 0$ , 并设有实数  $A > 0$ , 使得  $|f'(x)| \leq A |f(x)|$  在  $[0, +\infty)$  上成立, 试证明在  $[0, +\infty)$  上  $f(x) \equiv 0$ . (广西大学)
+
+\BookLead{证 I} 因  $f(x)$  在  $[0, +\infty)$  上可微,  $f(0) = 0$ , 利用 Lagrange 定理,
+
+\[
+|f(x)| = |f(0) + f'(\xi_1)(x - 0)| = |f'(\xi_1)x| \leq A |f(\xi_1)| x.
+\]
+
+当限制  $x \in \left(0, \frac{1}{2A}\right]$  时, 则得
+
+\[
+|f(x)| \leq \frac{1}{2} |f(\xi_1)|, \quad 0 < \xi_1 < x.
+\]
+
+重复使用此式可得
+
+\[
+|f(x)| \leq \frac{1}{2} |f(\xi_1)| \leq \frac{1}{4} |f(\xi_2)| \leq \cdots \leq \frac{1}{2^n} |f(\xi_n)|,
+\]
+
+这里  $0 < \xi_n < \xi_{n-1} < \cdots < \xi_1 < x \leq \frac{1}{2A}$ .
+
+由  $f(x)$  的连续性,  $\exists M > 0$ , 使得在  $\left[0, \frac{1}{2A}\right]$  上  $|f(x)| \leq M$ . 故
+
+\[
+|f(x)| \leq \frac{M}{2^n} \quad (n = 1, 2, \cdots).
+\]
+
+从而在  $\left[0, \frac{1}{2A}\right]$  上  $f(x) \equiv 0$ . 用数学归纳法, 可证在一切  $\left[\frac{i-1}{2A}, \frac{i}{2A}\right] (i = 1, 2, \cdots)$  上恒有  $f(x) \equiv 0$ . 所以  $[0, +\infty)$  上  $f(x) \equiv 0$ .
+
+\BookLead{证 II} 因  $|f(x)|$  在  $\left[0, \frac{1}{2A}\right]$  上连续, 故  $\exists x_1 \in \left[0, \frac{1}{2A}\right]$  使得
+
+\[
+|f(x_1)| = \max_{0 \leq x \leq \frac{1}{2A}} |f(x)| = M.
+\]
+
+若 $x_1=0$，则 $M=|f(0)|=0$。若 $x_1>0$，则由 Lagrange 定理，
+\[
+\begin{aligned} M &= |f(x_1)| = |f(0) + f'(\xi)(x_1 - 0)| = |f'(\xi)x_1| \\ &\leq A |f(\xi)| \cdot x_1 \leq \frac{1}{2} |f(\xi)| \leq \frac{1}{2} M. \end{aligned}
+\]
+
+所以  $M = 0$ ,  $f(x) \equiv 0$  (于  $\left[0, \frac{1}{2A}\right]$  上). 以下同证 I.
+
+\BookLead{证 III} (反证法) 若 $f(x)\not\equiv0$ , 则  $\exists x_0 \in (0, +\infty)$ , 使得  $f(x_0) \neq 0$ , 不妨设 $f(x_0)>0$%

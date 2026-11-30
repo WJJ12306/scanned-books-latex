@@ -1,0 +1,35 @@
+\SourcePage{574}{556}
+\[
+F(x, y) = \int_a^x f(s) \, ds \cdot \int_c^y g(t) \, dt \quad (a \leq x \leq b, c \leq y \leq d).
+\]
+
+试用“ $\varepsilon - \delta$ ”方法证明  $F(x, y)$  在  $D = \{(x, y) \mid a \leq x \leq b, c \leq y \leq d\}$  内连续. (大连理工大学)
+
+\BookLead{证} 因 $f(x),g(y)$  分别在  $[a, b], [c, d]$  上连续, 故  $\exists M > 0$ , 使得  $|f(x)| \leq M, |g(y)| \leq M$  (当  $a \leq x \leq b, c \leq y \leq d$  时). 于是
+
+\[
+\begin{aligned} |F(x, y) - F(x_0, y_0)| &= \left| \int_a^x f(s) \, ds \cdot \int_c^y g(t) \, dt - \int_a^{x_0} f(s) \, ds \cdot \int_c^{y_0} g(t) \, dt \right| \\ &\leq \left| \int_a^x f(s) \, ds \cdot \int_c^y g(t) \, dt - \int_a^{x_0} f(s) \, ds \cdot \int_c^y g(t) \, dt \right| + \\ &\quad \left| \int_a^{x_0} f(s) \, ds \cdot \int_c^y g(t) \, dt - \int_a^{x_0} f(s) \, ds \cdot \int_c^{y_0} g(t) \, dt \right| \\ &= \left| \int_{x_0}^x f(s) \, ds \right| \cdot \left| \int_c^y g(t) \, dt \right| + \left| \int_a^{x_0} f(s) \, ds \right| \cdot \left| \int_{y_0}^y g(t) \, dt \right| \\ &\leq \int_{\min(x,x_0)}^{\max(x,x_0)} |f(s)|\,ds\cdot\int_c^d|g(t)|\,dt\\
+&\quad+\int_a^b|f(s)|\,ds\cdot\int_{\min(y,y_0)}^{\max(y,y_0)}|g(t)|\,dt \\ &\leq M^2(d - c) |x - x_0| + M^2(b - a) |y - y_0|. \end{aligned}
+\]
+
+记  $\Delta = \max\{b - a, d - c\}$ , 于是,  $\forall (x_0, y_0) \in D, \forall \varepsilon > 0$ , 取  $\delta = \frac{\varepsilon}{2M^2\Delta} > 0$ , 当  $|x - x_0| < \delta, |y - y_0| < \delta, (x, y) \in D$  时, 恒有  $|F(x, y) - F(x_0, y_0)| < \varepsilon$ . 证毕.
+
+应当指出的是, 如果未限定用  $\varepsilon - \delta$  方法证明, 本题用连续函数运算性质做更快. 因为  $\int_a^x f(s) \, ds$  与  $\int_c^y g(t) \, dt$  分别为  $x$  与  $y$  的一元连续函数, 看作二元函数自然也连续. 用连续函数的乘法定理, 便知  $F(x, y)$  连续.
+
+\BookExample*{6.1.19} 设  $u = f(x, y, z)$  在闭立方体  $D[a, b; a, b; a, b]$  上连续, 试证  $g(x, y) = \max_{a \leq z \leq b} f(x, y, z)$  在正方形  $[a, b; a, b] \subset \mathbf{R}^2$  上连续.
+
+\BookLead{提示} (或作为引理) 先证明: 若  $f(x, y)$  在  $D \equiv [a, b] \times [c, d]$  上连续, 则  $g(y) = \max_{x \in [a, b]} f(x, y)$  在  $[c, d]$  上连续.
+
+\BookLead{证} 因 $f(x,y,z)$ 在 $D$  上连续, 故在  $D$  上一致连续. 于是,  $\forall \varepsilon > 0, \exists \delta > 0, D$  上当  $|x - x'| < \delta, |y - y'| < \delta, |z - z'| < \delta$  时恒有  $|f(x, y, z) - f(x', y', z')| < \varepsilon$ . 特别, 当  $|x - x_0| < \delta, |y - y_0| < \delta$  时, 有  $|f(x, y, z) - f(x_0, y_0, z)| < \varepsilon$  ( $\forall z \in [a, b]$ ). 即
+
+\[
+f(x_0, y_0, z) - \varepsilon < f(x, y, z) < f(x_0, y_0, z) + \varepsilon.
+\]
+
+固定  $x, y$ , 让  $z$  在  $[a, b]$  上变化, 取最大值, 可得
+
+\[
+f(x_0, y_0, z) - \varepsilon < f(x, y, z) < g(x_0, y_0) + \varepsilon, \forall z \in [a, b].
+\]
+
+此不等式中间一项取成最大值  $\max_{a \leq z \leq b} f(x, y, z)$  时, 上式仍成立, 得

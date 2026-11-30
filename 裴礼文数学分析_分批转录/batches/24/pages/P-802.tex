@@ -1,0 +1,49 @@
+\SourcePage{802}{784}
+\[
+= \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx dy + \int_{C_r^+} \frac{e^y(x \sin x + y \cos x)}{x^2 + y^2} dx + \frac{e^y(y \sin x - x \cos x)}{x^2 + y^2} dy,
+\]
+
+其中 
+\[
+\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = \frac{\partial}{\partial x} \left[ \frac{e^y(y \sin x - x \cos x)}{x^2 + y^2} \right] - \frac{\partial}{\partial y} \left[ \frac{e^y(x \sin x + y \cos x)}{x^2 + y^2} \right] = 0.
+\]
+
+后一积分变为极坐标  $x = r \cos \theta, y = r \sin \theta$  计算, 则
+
+\[
+\begin{aligned} I &= \int_0^{2\pi} \frac{1}{r^2} e^{r \sin \theta} \bigl\{ [r \cos \theta \sin(r \cos \theta) + r \sin \theta \cos(r \cos \theta)] (-r \sin \theta) + \\ &\quad [r \sin \theta \sin(r \cos \theta) - r \cos \theta \cos(r \cos \theta)] r \cos \theta \bigr\}\,d\theta \\ &= - \int_0^{2\pi} e^{r \sin \theta} \cos(r \cos \theta) d\theta \quad (\text{任意} 0 < r < 1). \end{aligned}
+\]
+
+令  $r \rightarrow 0$  取极限, 知  $I = - \int_0^{2\pi} d\theta = -2\pi.$ 
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.3.13:1}\textsuperscript{new}\textbf{练习 1}\quad 利用 Green 公式重新证明\BookLink{ex:7.1.5}{例 7.1.5}
+
+\BookLead{提示} 该例要求证明:  $F(r) \coloneqq \int_0^{2\pi} e^{r \cos \theta} \cos(r \sin \theta) d\theta \equiv 2\pi.$  事实上,
+
+\[
+\begin{aligned} F'(r) &= \int_0^{2\pi} (e^{r \cos \theta} \cos(r \sin \theta))'_r\,d\theta \\ &= \int_0^{2\pi} (e^{r \cos \theta} \cos(r \sin \theta) \cos \theta - e^{r \cos \theta} \sin(r \sin \theta) \sin \theta) d\theta. \\ &= \frac{1}{r} \int_0^{2\pi} (e^{r \cos \theta} \cos(r \sin \theta) r \cos \theta - e^{r \cos \theta} \sin(r \sin \theta) r \sin \theta) d\theta \\ &= \frac{1}{r} \int_c (e^x \sin(y) dx + e^x \cos(y) dy) \quad (\text{因} x = r \cos \theta, y = r \sin \theta) \\ &\stackrel{\text{Green 公式}}{=} 0, \end{aligned}
+\]
+
+其中  $c$  为  $x^2 + y^2 = r^2$  (圆周曲线).
+
+既然  $\forall r > 0$ , 皆有  $F'(r) = 0$ . 所以,  $F(r) = C$  (常数) ( $\forall r > 0$ ). 故
+
+\[
+\begin{aligned} F(r) &= C = \lim_{r \rightarrow 0^+} F(r) = \lim_{r \rightarrow 0^+} \int_0^{2\pi} e^{r \cos \theta} \cos(r \sin \theta) d\theta \\ &= \int_0^{2\pi} \lim_{r \rightarrow 0^+} e^{r \cos \theta} \cos(r \sin \theta) d\theta = 2\pi. \end{aligned}
+\]
+
+(请注意, 其实\BookLink{ex:7.3.13}{例 7.3.13} 已经从另一条路得到本题之结果.)
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.3.13:2}\textsuperscript{new}\textbf{练习 2}\quad 设  $D$  为由两条直线  $y = x, y = 4x$  和两条双曲线  $xy = 1, xy = 4$  在第一象限所围成的区域,  $F(x)$  是具有连续导数的一元函数.  $F'(x) = f(x)$ , 试证:
+
+\[
+\int_{\partial D} \frac{F(xy)}{y} dy = (\ln 2) \cdot \int_1^4 f(u) du, \BookTag{exercise:ex:7.3.13:2}{1}
+\]
+
+其中  $\partial D$  是区域  $D$  的边界, 方向为逆时针. (华中科技大学)
+
+\BookLead{证} 如\BookLink{fig:7.3.5}{图 7.3.5}, 应用 Green 公式,
+
+\[
+\begin{aligned} \text{\BookLink{eq:exercise:ex:7.3.13:2:1}{式(1)}左端} &= \iint_D F'(xy) dx dy \\ &= \int_{\frac{1}{2}}^1 dx \int_{\frac{1}{x}}^{4x} F'(xy) dy + \int_1^2 dx \int_x^{4/x} F'(xy) dy \\ &= \int_{\frac{1}{2}}^1 \frac{F(4x^2) - F(1)}{x} dx + \int_1^2 \frac{F(4) - F(x^2)}{x} dx \\ &= \left[ \int_{\frac{1}{2}}^1 \frac{F((2x)^2)}{2x} d(2x) - F(1) \int_{\frac{1}{2}}^1 \frac{dx}{x} \right] + \end{aligned}
+\]

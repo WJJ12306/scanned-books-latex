@@ -1,0 +1,71 @@
+\SourcePage{244}{226}
+即
+\begin{equation*}
+f(x)-\lambda f(x_1)-(1-\lambda)f(x_2)\leq0.
+\BookTag{thm:3.4:convex:5}{1}
+\end{equation*}
+
+注意  $f(x) = \lambda f(x) + (1 - \lambda)f(x)$ , \BookLink{eq:thm:3.4:convex:5:1}{式（1）}等价于
+
+\begin{equation*}
+\lambda [f(x) - f(x_1)] + (1 - \lambda) [f(x) - f(x_2)] \leq 0.
+\BookTag{thm:3.4:convex:5}{2}
+\end{equation*}
+
+应用 Lagrange 定理,  $\exists \xi, \eta: x_1 < \xi < x < \eta < x_2$ , 使得
+
+\[
+\begin{aligned}
+&\lambda[f(x)-f(x_1)]+(1-\lambda)[f(x)-f(x_2)]\\
+&\qquad=\lambda f'(\xi)(x-x_1)+(1-\lambda)f'(\eta)(x-x_2).
+\end{aligned}
+\]
+
+但  $x - x_1 = [\lambda x_1 + (1 - \lambda)x_2] - x_1 = (1 - \lambda)(x_2 - x_1)$ ,
+
+\[
+x - x_2 = [\lambda x_1 + (1 - \lambda)x_2] - x_2 = \lambda(x_1 - x_2),
+\]
+
+故\BookLink{eq:thm:3.4:convex:5:2}{式（2）}左端
+
+\begin{equation*}
+\begin{aligned} & \lambda [f(x) - f(x_1)] + (1 - \lambda) [f(x) - f(x_2)] \\ &= \lambda f'(\xi) (1 - \lambda) (x_2 - x_1) + (1 - \lambda) f'(\eta) \lambda (x_1 - x_2) \\ &= \lambda (1 - \lambda) (x_2 - x_1) [f'(\xi) - f'(\eta)]. \end{aligned}
+\BookTag{thm:3.4:convex:5}{3}
+\end{equation*}
+
+按已知条件  $f'(x) \nearrow$ , 得  $f'(\xi) \leq f'(\eta)$ . 从而上式  $\leq 0$ , \BookLink{eq:thm:3.4:convex:5:2}{式（2）}获证.
+
+2° (必要性) 根据\BookLink{cor:3.4:convex:3:4}{定理 3 的推论 4},  $f'_+(x)$  在  $I^\circ$  内为递增的. 因  $f'(x)$  存在, 故  $f'(x) = f'_+(x)$  亦在  $I^\circ$  内为递增的. 若  $I$  有右端点  $b$ , 按已知条件,  $f$  在  $b$  点有左导数,  $\forall x \in I^\circ$ , 易知
+
+\[
+f'(x) = f'_+(x) \leq \frac{f(x) - f(b)}{x - b} \leq f'_-(b) = f'(b).
+\]
+
+同理, 若  $I$  有左端点  $a$ , 则  $f'(a) \leq f'(x)$ . 如此我们证明了:  $f'(x)$  在  $I$  为递增的(不论  $I$  为有限无限, 开或闭, 或半开半闭).
+
+\phantomsection\label{cor:3.4:convex:5}\BookLead{\BookPrintMark{☆}\,推论} 若  $f(x)$  在区间  $I$  上有二阶导数, 则  $f(x)$  在  $I$  上为凸函数的充要条件是  $f''(x) \geq 0$ .
+
+从该定理上述证明过程中可以看出, 若  $f(x)$  在区间  $I$  上可导, 则  $f(x)$  在  $I$  上为严格凸函数的充要条件是  $f'(x)$  在  $I$  上严格递增. 从而若  $f(x)$  在  $I$  上有二阶导数, 则  $f$  为严格凸的充分条件是  $f''(x) > 0$ . 等价的充要条件是:  $f''(x) \geq 0$ , 且 $f''(x)$ 在任何正长度的子区间上都不恒为零 (即曲线  $y = f(x)$  的斜率  $\nearrow$ , 且不含直线段).
+
+\phantomsection\label{thm:3.4:convex:6}\BookLead{定理 6} 若  $f(x)$  在  $I$  上有定义, 则以下三条件等价:
+
+i)  $f(x)$  在  $I$  上为凸函数;
+
+ii)  $\forall q_i \geq 0: q_1 + q_2 + \cdots + q_n = 1, \forall x_1, x_2, \cdots, x_n \in I$ , 有
+
+\[
+f(q_1 x_1 + q_2 x_2 + \cdots + q_n x_n) \leq q_1 f(x_1) + q_2 f(x_2) + \cdots + q_n f(x_n);
+\]
+
+iii)  $\forall p_i \geq 0 (i = 1, 2, \cdots, n)$  不全为零,  $\forall x_1, x_2, \cdots, x_n \in I$ , 有
+
+\[
+f\left(\frac{p_1 x_1 + p_2 x_2 + \cdots + p_n x_n}{p_1 + p_2 + \cdots + p_n}\right) \leq \frac{p_1 f(x_1) + p_2 f(x_2) + \cdots + p_n f(x_n)}{p_1 + p_2 + \cdots + p_n}.
+\]
+
+\BookLead{证} ii) $\Rightarrow$ i), 只要令  $n = 2$  即得.
+
+i)  $\Rightarrow$  ii), 用数学归纳法.
+
+ii) $\Leftrightarrow$ iii) 明显.

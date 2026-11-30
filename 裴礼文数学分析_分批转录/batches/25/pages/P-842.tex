@@ -1,0 +1,36 @@
+\SourcePage{842}{824}
+\BookLead{提示} 参考\BookLink{ex:7.3.18}{例 7.3.18}.
+
+\BookExample{7.4.23} 函数  $u = u(x, y, z)$  在区域  $V$  内有直到二阶的连续偏导数, 试证:  对任意封闭光滑曲面 $S$，只要其所围闭区域包含于 $V$，就有积分 $\BookSurfaceOint_S \frac{\partial u}{\partial \mathbf{n}} dS = 0$  成立的充要条件是  $u$  为  $V$  内的调和函数 (即  $V$  内恒有  $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2} = 0$ )。
+
+\BookLead{提示} 因  $\frac{\partial u}{\partial \mathbf{n}} = \frac{\partial u}{\partial x} \cos(\mathbf{n}, x) + \frac{\partial u}{\partial y} \cos(\mathbf{n}, y) + \frac{\partial u}{\partial z} \cos(\mathbf{n}, z)$ ,
+
+故充分性直接可由 Gauss 公式得到, 必要性用反证法可得.
+
+\BookHeading{四、Stokes 公式}
+
+Stokes 公式建立了空间曲面积分与其边界上的曲线积分的关系.
+
+\phantomsection\label{thm:7.4:stokes}\BookLead{定理 2}(Stokes 公式) 设
+
+1)  $S$  是  $\mathbf{R}^3$  中的可定向分片光滑曲面;
+
+2)  $S$  的边界是有限条封闭逐段光滑曲线  $L$ ;
+
+3) 函数  $P, Q, R$  在曲面  $S$  及其附近有定义, 在  $S$  直到  $L$  上有连续的偏导数,
+
+则
+
+\[
+\begin{aligned} \int_{L^+} P dx + Q dy + R dz &= \iint_{S^+} \begin{vmatrix} \cos \alpha & \cos \beta & \cos \gamma \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} dS \\ &= \iint_S \begin{vmatrix} dy dz & dz dx & dx dy \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix}, \end{aligned} \BookTag{sec:7.4:stokes}{A}
+\]
+
+其中  $S^+$  与  $L^+$  呈右手系(即站在  $S^+$  的法线上看  $L^+$  为逆时针方向),  $\cos \alpha, \cos \beta, \cos \gamma$  为  $S^+$  的法线方向余弦. \BookLink{eq:sec:7.4:stokes:A}{式(A)}中的行列式约定按第一行展开.
+
+利用 Stokes 公式, 可得到空间曲线积分与路径无关的充要条件.
+
+\phantomsection\label{thm:7.4:path}\BookLead{定理 3} 设 $V$ 是空间中按曲线连通的区域，并且 $V$ 内任一简单分段光滑闭曲线都能张成完全位于 $V$ 内的可定向分片光滑曲面,  $P, Q, R$  为  $V$  内有连续偏导数的函数, 则以下四条件等价:
+
+1)  $\forall M_0, M_1 \in V$ , 从  $M_0$  至  $M_1$  的线积分  $\int_{M_0}^{M_1} P dx + Q dy + R dz$  只与  $M_0, M_1$  有关, 与路径无关.
+
+2)  $V$  内任何闭路  $L$  上的积分  $\oint_L P dx + Q dy + R dz = 0$ .

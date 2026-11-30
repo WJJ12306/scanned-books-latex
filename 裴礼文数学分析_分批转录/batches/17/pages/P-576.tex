@@ -1,0 +1,64 @@
+\SourcePage{576}{558}
+\BookHeading{b. 全面连续与按单变量连续的关系}
+
+\BookLead{要点} 全面连续必按各单变量连续,反之按各单变量连续,不一定全面连续,只有补充某种条件之后,才能保证全面连续.
+
+\BookExample{6.1.21}
+\[
+f(x,y) = \begin{cases} \frac{xy}{x^2 + y^2}, & \text{当 } x^2 + y^2 \neq 0 \text{ 时,} \\ 0, & \text{当 } x^2 + y^2 = 0 \text{ 时} \end{cases}
+\]
+在 $(0,0)$ 处关于单变量 $x$ 与 $y$ 都是连续的,但在  $(0, 0)$  处不全面连续.
+
+\BookExample*{6.1.22} 若  $f(x, y)$  分别是单变量  $x$  及  $y$  的连续函数,又对其中一个变量是单调的,试证  $f(x, y)$  是二元连续函数. (陕西师范大学)
+
+\BookLead{分析} 假设  $f(x, y)$  对  $y$  单调增加,关于  $x, y$  分别连续.  $M_0(x_0, y_0)$  是任意一点,要证明  $f(x, y)$  在  $M_0(x_0, y_0)$  处连续,即要对任意  $\epsilon > 0$ ,找相应的邻域  $U$ ,使得  $(x, y) \in U$  时,有  $|f(x, y) - f(x_0, y_0)| < \epsilon$ .
+
+如\BookLink{fig:6.1.1}{图 6.1.1},因  $f(x, y)$  对  $y$  连续. 故  $\delta_1 > 0$  充分小时,有
+
+\[
+|f(M_1) - f(M_0)| < \frac{\epsilon}{2}, \quad |f(M_2) - f(M_0)| < \frac{\epsilon}{2},
+\]
+
+这里  $M_1(x_0, y_0 - \delta_1), M_2(x_0, y_0 + \delta_1)$ . 又因  $f$  对  $x$  连续,所以  $\delta > 0$  充分小时,若  $M \in \overline{M_3 M_4}$ ,有
+
+\[
+|f(M) - f(M_1)| < \frac{\epsilon}{2};
+\]
+
+若  $M \in \overline{M_5 M_6}$ ,有  $|f(M) - f(M_2)| < \frac{\epsilon}{2}$ .
+
+至此在  $M_0(x_0, y_0)$  的方形邻域:矩形  $M_3 M_4 M_6 M_5$  内恒有
+
+\[
+|f(x, y) - f(x_0, y_0)| < \epsilon.
+\]
+
+原因是  $f(x, y)$  对  $y$  单调,  $f(x, y)$  夹于  $f(x, y_0 - \delta_1)$  和  $f(x, y_0 + \delta_1)$  之间. 例如  $f(x, y)$  单调增加,则
+
+\begin{center}
+\phantomsection\label{fig:6.1.1}
+\includegraphics[width=.33\textwidth]{figures/redrawn/fig-6.1.1.pdf}\\
+图 6.1.1
+\end{center}
+
+\[
+f(x, y) \leq f(x, y_0 + \delta_1) < f(x_0, y_0 + \delta_1) + \frac{\epsilon}{2}
+\]
+
+\[
+< \left( f(x_0, y_0) + \frac{\epsilon}{2} \right) + \frac{\epsilon}{2} = f(x_0, y_0) + \epsilon.
+\]
+
+又
+
+\[
+f(x, y) \geq f(x, y_0 - \delta_1) > f(x_0, y_0 - \delta_1) - \frac{\epsilon}{2}
+\]
+
+\[
+> \left( f(x_0, y_0) - \frac{\epsilon}{2} \right) - \frac{\epsilon}{2} = f(x_0, y_0) - \epsilon,
+\]
+
+总之  $f(x_0, y_0) - \epsilon < f(x, y) < f(x_0, y_0) + \epsilon$ , 即  $|f(x, y) - f(x_0, y_0)| < \epsilon$ .
+
+\BookExample*{6.1.23} 在所讨论区域上设  $f(x, y)$  分别对  $x$  和  $y$  连续,试证在下列条件之

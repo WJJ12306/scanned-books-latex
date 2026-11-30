@@ -1,0 +1,64 @@
+\SourcePage{609}{591}
+\[
+\begin{aligned}
+|f(P)-f(P_1)|
+&=\left|\sum_{i=1}^n\frac{\partial f}{\partial x_i}(P^*)(x_i-x_{1i})\right|\\
+&\leq\sum_{i=1}^n\left|\frac{\partial f}{\partial x_i}(P^*)\right||x_i-x_{1i}|
+\leq Mn\rho(P,P_1),
+\end{aligned}
+\]
+这里 $P$ 和 $P_1$ 分别为 $P(x_1,x_2,\dots,x_n)$ 和 $P_1(x_{11},x_{12},\dots,x_{1n})$。令 $L=Mn$，则得式\BookLink{eq:6.3.2:1}{(1)}。
+
+由本例可知，在有界凸区域上函数 $f$ 的一阶偏导数连续有界，则 $f$ 在此区域上一致连续。
+
+\BookExample*{6.3.3} 设 $F(x,y,z)$ 在 $\mathbf R^3$ 中有连续的一阶偏导数 $\dfrac{\partial F}{\partial x},\dfrac{\partial F}{\partial y},\dfrac{\partial F}{\partial z}$，并满足
+\[
+y\frac{\partial F}{\partial x}-x\frac{\partial F}{\partial y}+\frac{\partial F}{\partial z}\geq\alpha>0,\quad\forall(x,y,z)\in\mathbf R^3,
+\]
+其中 $\alpha$ 为常数。试证明：当 $(x,y,z)$ 沿着曲线 $\Gamma:x=-\cos t,\ y=\sin t,\ z=t,\ t\geq0$ 趋向无穷远时，$F(x,y,z)\to+\infty$。（北京大学）
+
+\BookLead{方法} 利用推导多元 Taylor 公式的方法，对函数 $\Phi(t)=F(-\cos t,\sin t,t)$ 应用一元 Taylor 公式：$\Phi(t)=\Phi(0)+\Phi'(\tau)t$。
+
+\BookLead{证} 对曲线 $\Gamma$ 上的点 $(x,y,z)=(-\cos t,\sin t,t)\in\Gamma$，有
+\[
+F(x,y,z)=F(-\cos t,\sin t,t)=F(-1,0,0)+[F(-\cos t,\sin t,t)]'\big|_{t=\tau}\cdot t.
+\]
+记 $\beta=F(-1,0,0)$，$\tau$ 对应的点为 $\mathbf Q:\mathbf Q=(-\cos\tau,\sin\tau,\tau)=(\xi,\eta,\zeta)$，则
+\[
+\begin{aligned}
+[F(-\cos t,\sin t,t)]'\big|_{t=\tau}
+&=\sin\tau\cdot\left.\frac{\partial F}{\partial x}\right|_{\mathbf Q}
++\cos\tau\left.\frac{\partial F}{\partial y}\right|_{\mathbf Q}
++\left.\frac{\partial F}{\partial z}\right|_{\mathbf Q}\\
+&=\eta\left.\frac{\partial F}{\partial x}\right|_{\mathbf Q}
+-\xi\left.\frac{\partial F}{\partial y}\right|_{\mathbf Q}
++\left.\frac{\partial F}{\partial z}\right|_{\mathbf Q}\geq\alpha>0.
+\end{aligned}
+\]
+于是有 $F(x,y,z)\geq\beta+\alpha t\to+\infty$（当 $t\to+\infty$ 时）。证毕。
+
+\BookHeading{二、凸函数}
+
+作为 Taylor 公式的一个应用，我们来研究凸函数。
+
+\BookLead{定义} 区域 $D\subseteq\mathbf R^n$ 称为凸的，当且仅当 $\forall x,y\in D$，$\forall\lambda\in[0,1]$，有
+\[
+\lambda x+(1-\lambda)y\in D.
+\]
+$y=f(x)$ 称为凸区域 $D$ 上的凸函数，当且仅当 $\forall x,y\in D$，$\forall\lambda\in[0,1]$，有
+\[
+f[\lambda x+(1-\lambda)y]\leq\lambda f(x)+(1-\lambda)f(y)
+\]
+（若当 $x\ne y$ 且 $0<\lambda<1$ 时“$\leq$”可换成“$<$”，则 $f$ 称为严格凸的）。
+
+其几何意义如\BookLink{fig:6.3.1}{图 6.3.1} 所示。
+\begin{center}
+\phantomsection\label{fig:6.3.1}
+\includegraphics[width=.30\textwidth]{figures/redrawn/fig-6.3.1.pdf}\\
+图 6.3.1
+\end{center}
+
+\BookLead{定理 1}\label{thm:6.3:1} 设 $f$ 在凸区域 $D$ 上定义并且有连续的一阶偏导数，则 $f$ 在 $D$ 内为凸函数的充要条件是：$\forall x,y\in D$，有
+\[
+f(y)\geq f(x)+(y-x)\nabla f(x),\BookTag{6.3-thm1}{1}
+\]

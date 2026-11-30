@@ -1,0 +1,58 @@
+\SourcePage{772}{754}
+\BookHeading{d. 用某种方式切割,极限不存在,以证积分发散}
+
+\BookExample{7.2.34} 判断积分收敛性: 
+\[
+I = \iint_{x+y \geq 1} \frac{\sin x \sin y}{(x+y)^p} dx\,dy.
+\]
+
+\BookLead{证} 作线性变换：  $x+y = u, x-y = v$ , 即  $x = \frac{u+v}{2}, y = \frac{u-v}{2}, |J| = \frac{1}{2}$ .
+
+这时  $\sin x \sin y = \frac{1}{2} [\cos(x-y) - \cos(x+y)] = \frac{\cos v - \cos u}{2}$ . 于是
+
+\[
+I = \iint_{x+y \geq 1} \frac{\sin x \sin y}{(x+y)^p} dx dy = \frac{1}{4} \iint_{u \geq 1} \frac{\cos v - \cos u}{u^p} du dv.
+\]
+
+割取矩形  $[1, A; -n\pi, n\pi]$  计算部分积分
+
+\[
+\begin{aligned} I &= \lim_{A \rightarrow +\infty, n \rightarrow +\infty} \frac{1}{4} \int_1^A du \int_{-n\pi}^{n\pi} \frac{\cos v - \cos u}{u^p} dv \\ &= -\frac{1}{4} \lim_{A \rightarrow +\infty, n \rightarrow +\infty} 2n\pi \int_1^A \frac{\cos u}{u^p} du \qquad\text{（若此极限存在）}. \end{aligned}
+\]
+
+对任意 $p\in\mathbf R$，函数 $J_p(A)=\int_1^A u^{-p}\cos u\,du$ 在任一尾区间内都不恒为零，因为其导数为 $A^{-p}\cos A$。可取 $A_j\to+\infty$ 使 $J_p(A_j)\ne0$，再取整数 $n_j\ge j$ 使 $n_j|J_p(A_j)|\ge j$。于是沿这些矩形的部分积分绝对值无界，故原积分发散。
+
+\BookHeading{e. Cauchy 判别法的利用}
+
+\BookExample{7.2.35} 设  $0 < \alpha < 4$ , 记  $r = \sqrt{x^2 + y^2 + z^2}$ , 试证积分
+
+\[
+I = \iiint_{\mathbf{R}^3} \frac{|x| + |y| + |z|}{e^{r^{\alpha}} - 1} dx dy dz
+\]
+
+收敛, 且其值为  $6\pi \int_0^{+\infty} \frac{r^3}{e^{r^{\alpha}} - 1} dr$ . (北京师范大学)
+
+\BookLead{证}
+\[
+I = \iiint_{r \leq 1} \frac{|x| + |y| + |z|}{e^{r^{\alpha}} - 1} dx dy dz + \iiint_{r\geq1} \frac{|x| + |y| + |z|}{e^{r^{\alpha}} - 1} dx dy dz \equiv I_1+I_2.
+\]
+
+因为  $|x|, |y|, |z| \leq \sqrt{x^2 + y^2 + z^2} = r, e^{r^{\alpha}} = 1 + r^{\alpha} + \frac{1}{2}r^{2\alpha} + \cdots$ , 在奇点  $(0, 0, 0)$  附近, 有
+
+ $|f(x, y, z)| = \frac{|x| + |y| + |z|}{e^{r^{\alpha}} - 1} \leq \frac{3r}{r^{\alpha}} = \frac{3}{r^{\alpha-1}}$ , 且其中  $\alpha - 1 < 3$ , 由 Cauchy 判别法, 区域
+
+ $r \leq 1$  上的积分  $I_1$  收敛. 又因  $r > 1$  充分大时,  $e^{r^{\alpha}} - 1 \geq \frac{1}{2}e^{r^{\alpha}}$ , 所以
+
+\[
+r^4 \cdot |f(x, y, z)| = r^4 \cdot \frac{|x| + |y| + |z|}{e^{r^{\alpha}} - 1} \leq \frac{3r^5}{\tfrac12 e^{r^\alpha}} \rightarrow 0 \text{ (当 } r \rightarrow +\infty \text{ 时).}
+\]
+
+故由 Cauchy 判别法, 区域  $r \geq 1$  上的积分  $I_2$  亦收敛. 如此原积分  $I$  收敛性得证.
+
+因被积函数非负, 可取半径为  $\epsilon, A$  的两个同心球面截取球壳, 积分(使用球坐标)
+
+\[
+\begin{aligned} I &= \lim_{\substack{\epsilon \rightarrow 0^+ \\ A \rightarrow +\infty}} \int_{\epsilon}^A dr \int_0^{\pi} d\varphi \int_0^{2\pi}
+\frac{|\sin\varphi\cos\theta|+|\sin\varphi\sin\theta|+|\cos\varphi|}
+{e^{r^\alpha}-1}\,r^3\sin\varphi\,d\theta \\ &= 6\pi \int_0^{+\infty} \frac{r^3}{e^{r^{\alpha}} - 1} dr. \end{aligned}
+\]

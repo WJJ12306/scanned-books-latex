@@ -1,0 +1,38 @@
+\SourcePage{683}{665}
+\[
+|f(x', y') - f(x'', y'')| < \frac{\epsilon_0}{A'' - A'},
+\]
+
+从而取 $y\in[c,d)$ 且 $|y-d|<\delta$ 时, 有  $|f(x, y) - f(x, d)| < \frac{\epsilon_0}{A'' - A'},$ 
+
+\[
+\left| \int_{A'}^{A''} (f(x, y) - f(x, d)) \, dx \right| < \epsilon_0.
+\]
+
+证毕.
+
+\BookLead{注} Cauchy 准则的优越性在于不必考虑充分后的无穷区间  $[A, +\infty)$ , 而只需考虑充分后的有限区间  $[A', A'']$ , 从而使难度大大减小. 如
+
+\BookExample{7.1.16} 试证:  $\int_0^{+\infty} \frac{x \sin \alpha x}{\alpha(1+x^2)} \, dx$  在  $0 < \alpha < +\infty$  上非一致收敛.
+
+\BookLead{分析} 因  $\sin \alpha x$  无穷多次变号, 要估计  $\int_A^{+\infty} \frac{x \sin \alpha x}{\alpha(1+x^2)} \, dx \geq \epsilon_0$  ( $\epsilon_0$  为某一事先指定的正数) 是困难的。但利用\BookLink{point:7.1:improper-cauchy}{Cauchy 准则}, 要证明积分非一致收敛只要证明: 不论  $A_0 > 0$  多么大, 总可选取  $A'' > A' > A_0$  及  $\alpha > 0$ , 使得  $\left| \int_{A'}^{A''} \frac{x \sin \alpha x}{\alpha(1+x^2)} \, dx \right| \geq \epsilon_0$  (其中  $\epsilon_0 > 0$  是某一事先指定的正数). 事实上, 若将被积函数改写成
+
+\[
+\frac{x \sin \alpha x}{\alpha(1+x^2)} = \frac{x^2}{1+x^2} \cdot \frac{\sin \alpha x}{\alpha x},
+\]
+
+我们可以看到, 当  $x \nearrow +\infty$  时,  $\frac{x^2}{1+x^2} \nearrow 1$ . 因而不论  $A_0$  多么大, 只要  $A' > A_0$  充分大, 可使  $x > A'$  时有  $\frac{x^2}{1+x^2} \geq \frac{1}{2}$ . 今取  $A'' = A' + 1$ , 当  $x \in [A', A'']$  时, 随着  $\alpha \searrow 0$  有  $\frac{\sin \alpha x}{\alpha x}\to 1$ 一致成立 .
+
+因此只要把  $\alpha > 0$  取得充分小总可使  $\frac{\sin \alpha x}{\alpha x} \geq \frac{1}{2}${\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{此处重要之点在于用到区间 $[A',A'']$ 是有限的，正说明 Cauchy 准则的优越性。}}。于是
+
+\[
+\frac{x \sin \alpha x}{\alpha(1+x^2)} = \frac{x^2}{1+x^2} \cdot \frac{\sin \alpha x}{\alpha x} \geq \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{4} (= \epsilon_0).
+\]
+
+故  $\left| \int_{A'}^{A''} \frac{x \sin \alpha x}{\alpha(1+x^2)} \, dx \right| \geq \frac{1}{4}$ . 问题获证.
+
+下面是无界函数反常积分的例子.
+
+\BookExample{7.1.17} 试证:  $\int_0^1 \frac{1}{x^\alpha} \sin \frac{1}{x} \, dx$  在  $0 < \alpha < 2$  上非一致收敛.
+
+\BookLead{证} 令  $x = \frac{1}{t}$ , 则  $\int_0^1 \frac{1}{x^\alpha} \sin \frac{1}{x} \, dx = \int_1^{+\infty} \frac{1}{t^{2-\alpha}} \sin t \, dt$ . 不论正整数  $n$  多么大, 当  $t \in [A', A''] \equiv \left[ 2n\pi + \frac{\pi}{4}, 2n\pi + \frac{3\pi}{4} \right]$  时, 恒有  $\sin t \geq \frac{\sqrt{2}}{2}$ , 因此

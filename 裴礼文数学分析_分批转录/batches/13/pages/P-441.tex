@@ -1,0 +1,56 @@
+\SourcePage{441}{423}
+\[
+\begin{aligned}
+ \text{原式} &= \lim_{t \rightarrow 1^-} (1-t) \sum_{n=1}^{\infty} \frac{t^n}{1+t^n} \\ &= \lim_{t \rightarrow 1^-} (1-e^{\ln t}) \sum_{n=1}^{\infty} \frac{e^{n\ln t}}{1+e^{n\ln t}} \\
+ &\overset{h=-\ln t}{=}\lim_{h\to0^+} \frac{1-e^{-h}}{h} \cdot h \sum_{n=1}^{\infty} \frac{e^{-nh}}{1+e^{-nh}} \\
+ &= \lim_{h \rightarrow 0^+} \frac{1-e^{-h}}{h} \cdot \lim_{h \rightarrow 0^+} h \sum_{n=1}^{\infty} \frac{e^{-nh}}{1+e^{-nh}} \\ &= 1 \cdot \int_0^{+\infty} \frac{e^{-x}}{1+e^{-x}} dx = \ln 2.
+ \end{aligned}
+\]
+
+这里  $f(x) = \frac{e^{-x}}{1+e^{-x}}$  单调, 符合\BookLink{ex:5.1.55}{上例}的条件。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.57}\textsuperscript{new}\,\textbf{例 5.1.57}\quad 假设  $a_k > 0, b_n > 0$  ( $n, k \in \mathbb{N}$ ),  $\lim_{n \rightarrow \infty} a_n = a, \sum_{n=1}^{\infty} b_n = 1$ . 证明:
+
+\begin{equation}
+\lim_{n \rightarrow \infty} \sum_{k=1}^n b_{n-k+1} a_k = a
+\BookTag{5.1.57}{1}
+\end{equation}
+
+\BookLead{证} 因  $1 = \sum_{n=1}^{\infty} b_n$ , 故  $a = \lim_{n \rightarrow \infty} \sum_{k=1}^n b_k a = \lim_{n \rightarrow \infty} \sum_{k=1}^n b_{n-k+1} a$ . 于是, 要证\BookLink{eq:5.1.57:1}{式（1）} 即要证明:
+
+\[
+\lim_{n \rightarrow \infty} \sum_{k=1}^n b_{n-k+1} (a_k - a) = 0,
+\]
+
+即  $\forall \varepsilon > 0, \exists N > 0$ , 当  $n > N$  时, 有
+
+\begin{equation}
+\left| \sum_{k=1}^n b_{n-k+1} (a_k - a) \right| < \varepsilon
+\BookTag{5.1.57}{2}
+\end{equation}
+
+(证明\BookLink{eq:5.1.57:2}{式（2）}.)  $1^\circ \{ |a_k - a| \}$  收敛, 必有上界 $M>0$：$ |a_k - a| \leq M$  ( $\forall k \in \mathbb{N}$ ).
+
+因为  $\lim_{n \rightarrow \infty} \sum_{k=1}^n b_{n-k+1} = \lim_{n \rightarrow \infty} \sum_{k=1}^n b_k = 1$ , (根据 Cauchy 准则)  $\forall \varepsilon > 0, \exists N_1 > 0$ , 当  $n > m \geq N_1$  时, 有
+
+\begin{equation}
+0 < \sum_{k=m+1}^n b_k = \sum_{k=1}^{n-m} b_{n-k+1} < \frac{\varepsilon}{2M}
+\BookTag{5.1.57}{3}
+\end{equation}
+
+ $2^\circ$  因  $\lim_{k \rightarrow \infty} a_k = a$ , 故  $\varepsilon > 0, \exists N_2 > 0, k \geq N_2$  时, 有  $|a_k - a| < \frac{\varepsilon}{2}$ . 令  $N = \max \{ N_1, N_2 \}$ , 则取定 $m>N$，当 $n>m+N$ 时, 有
+
+\[
+\begin{aligned}
+ \left| \sum_{k=1}^n b_{n-k+1} (a_k - a) \right| &\leq \sum_{k=1}^{n-m} b_{n-k+1} |a_k - a| + \sum_{k=n-m+1}^n b_{n-k+1} |a_k - a| \\
+ &\leq M \sum_{k=1}^{n-m} b_{n-k+1} + \frac{\varepsilon}{2} \sum_{k=n-m+1}^n b_{n-k+1} \stackrel{\text{\BookLink{eq:5.1.57:3}{式（3）}}}{<} M \frac{\varepsilon}{2M} + \frac{\varepsilon}{2} = \varepsilon.
+ \end{aligned}
+\]
+
+表明\BookLink{eq:5.1.57:2}{式（2）}成立, \BookLink{eq:5.1.57:1}{式（1）}获证.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.57:1}\textsuperscript{new}\,\textbf{练习}\quad 证明极限  $\lim_{n \rightarrow \infty} \sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \left[ \ln \left( 1 + \frac{1}{2^{k+1}-1} \right) \right] = 0$ .
+
+(此极限作为已知条件, 被\BookLink{exercise:4.1.6}{习题 4.1.6} 引用.)
+
+\BookLead{证 I} 直接引用\BookLink{ex:5.1.57}{例 5.1.57}.

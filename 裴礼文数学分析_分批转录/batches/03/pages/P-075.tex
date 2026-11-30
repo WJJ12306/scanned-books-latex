@@ -1,0 +1,66 @@
+\SourcePage{075}{57}
+\BookLead{证 IV}
+\[
+\begin{aligned}
+x_n&=\sqrt{2x_{n-1}}=\sqrt{2\sqrt{2x_{n-2}}}=\sqrt{2\sqrt{2\sqrt{\cdots\sqrt2}}}\\
+&=2^{\frac12+\frac1{2^2}+\cdots+\frac1{2^n}}
+=2^{1-\frac1{2^n}}\to2\ (n\to\infty)\quad\text{（写出通项求极限）。}
+\end{aligned}
+\]
+
+\phantomsection\label{exercise:ex:1.5.1:1}\BookLead{\textsuperscript{new}\,练习 1} 设 $\{x_n\}$ 为非负数列，$0\leq x_{n+1}\leq x_n+\dfrac1{n^2}\ (n=1,2,\dots)$。试证 $\{x_n\}$ 收敛。（中国科学技术大学）
+
+\BookLead{提示} （当 $n\geq2$ 时）因为
+\[
+\begin{aligned}
+&0\leq x_{n+1}\leq x_n+\frac1{n^2}\leq x_n+\frac1{n(n-1)}=x_n+\frac1{n-1}-\frac1n\\
+\Rightarrow{}&0\leq x_{n+1}+\frac1n\leq x_n+\frac1{n-1}\\
+\Rightarrow{}&\left\{x_n+\frac1{n-1}\right\}\text{递减且有下界 }0
+\Rightarrow\left\{x_n+\frac1{n-1}\right\}\text{收敛}\\
+\Rightarrow{}&x_n=\left(x_n+\frac1{n-1}\right)-\frac1{n-1}\quad\text{（两收敛数列之差），}
+\end{aligned}
+\]
+故 $\{x_n\}$ 收敛。
+
+\BookLead{问} 本题利用了 $\left\{\dfrac1{n^2}\right\}$ 的特点和放大拆分技巧，使得证明特别简单，若将 $\left\{\dfrac1{n^2}\right\}$ 换成任意收敛数列，命题是否能成立？如何证明？
+
+\phantomsection\label{exercise:ex:1.5.1:2}\BookLead{\textsuperscript{new}\,\BookPrintMark{☆}\,练习 2} 设 $0\leq x_{n+1}\leq x_n+y_n\ (\forall n\in\mathbf N)$，且 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n y_k<+\infty$。试证 $\{x_n\}$ 收敛。（中国科学技术大学）
+
+\BookLead{证} 因 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n y_k$ 为有限值，根据 Cauchy 准则，$\forall\varepsilon>0$，$\exists N\geq2$，当 $n\geq N$ 时，有
+\begin{equation*}
+\left|\sum_{k=n}^{n+p}y_k\right|
+=\left|\sum_{k=1}^{n+p}y_k-\sum_{k=1}^{n-1}y_k\right|<\varepsilon\quad(\forall p\geq0).
+\BookTag{exercise:ex:1.5.1:2}{1}
+\end{equation*}
+
+因 $n\geq2$ 时恒有 $x_n\geq0$，故 $\displaystyle\inf_{k\geq n}x_k=\alpha_n\geq0$。由下确界的定义，$\forall\varepsilon>0$，$\exists n_1\geq n$，使得
+\begin{equation*}
+\alpha_n\leq x_{n_1}<\alpha_n+\varepsilon.
+\BookTag{exercise:ex:1.5.1:2}{2}
+\end{equation*}
+
+根据已知条件：$x_{n+1}\leq x_n+y_n$，有
+\[
+x_{n_1+k+1}-x_{n_1+k}\leq y_{n_1+k}\quad(k=0,1,2,\dots,p).
+\]
+诸式累加，得
+\begin{equation*}
+x_{n_1+p+1}-x_{n_1}\leq\sum_{k=0}^p y_{n_1+k}=\sum_{k=n_1}^{n_1+p}y_k<\varepsilon
+\quad(\forall p\geq0).
+\BookTag{exercise:ex:1.5.1:2}{3}
+\end{equation*}
+
+\noindent 1）若 $x_{n_1+p+1}\leq x_{n_1}$，则 $0\leq\alpha_n\leq x_{n_1+p+1}\leq x_{n_1}\mathrel{\overset{\text{\BookLink{eq:exercise:ex:1.5.1:2:2}{式（2）}}}{\leq}}\alpha_n+\varepsilon$，知 $|x_{n_1+p+1}-x_{n_1}|<\varepsilon$。
+
+\noindent 2）若 $x_{n_1}<x_{n_1+p+1}$，则由\BookLink{eq:exercise:ex:1.5.1:2:3}{式（3）}：$\displaystyle0<x_{n_1+p+1}-x_{n_1}\leq\sum_{k=n_1}^{n_1+p}y_k<\varepsilon$。
+
+总之数列 $\{x_n\}$ 符合 Cauchy 准则条件，故 $\{x_n\}$ 收敛。
+
+\BookLead{注} 上题（\BookLink{exercise:ex:1.5.1:1}{练习 1}）显然是本题的特例。
+
+\phantomsection\label{exercise:ex:1.5.1:3}\BookLead{\textsuperscript{new}\,\BookPrintMark{☆}\,练习 3} 设数列 $\{a_n\}$ 满足条件：$a_n>0\ (n=1,2,\dots)$，且
+\begin{equation*}
+\lim_{n\to\infty}\frac{a_n}{a_{n+2}+a_{n+4}}=0.
+\BookTag{exercise:ex:1.5.1:3}{1}
+\end{equation*}
+试证 $\{a_n\}$ 无界。（华东师范大学）

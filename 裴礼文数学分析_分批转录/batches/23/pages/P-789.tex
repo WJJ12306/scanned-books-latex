@@ -1,0 +1,99 @@
+\SourcePage{789}{771}
+\BookExercise{7.2.26} 计算 
+\[
+\iint_D \frac{dx dy}{\sqrt{1 - \left(\frac{x^2}{a^2} + \frac{y^2}{b^2}\right)^2}}
+\]
+, 其中 $D:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\leq1$（$a,b>0$） . (武汉大学)
+
+\BookLead{提示} 令 $x=ar\cos\theta$，$y=br\sin\theta$，则
+\[
+\text{原式}=ab\int_0^{2\pi}d\theta\int_0^1\frac{r}{\sqrt{1-r^4}}\,dr
+=\pi ab\int_0^1\frac{ds}{\sqrt{1-s^2}}=\frac{\pi^2ab}{2}
+\quad(s=r^2).
+\]
+
+\BookExercise{7.2.27} 求积分 
+\[
+I = \iint_{|x|+|y| \leq 1} \frac{\bigl||x|-|y|\bigr|}{x^2+y^2} \cdot \ln \frac{|x|+|y|}{\sqrt{x^2+y^2}} dx dy
+\]
+.
+
+\BookLead{提示} 1° 因为被积函数左、右对称,且上、下对称,积分等于第一象限里积分的 4 倍. 因此
+
+(原积分) 
+\[
+I = 4 \iint_{x+y \leq 1, x \geq 0, y \geq 0} \frac{|x-y|}{x^2+y^2} \cdot \ln \frac{x+y}{\sqrt{x^2+y^2}} dx dy
+\]
+.
+
+被积函数当  $x, y$  互换时, 保持不变, 说明它关于直线  $y = x$  对称. 因此
+
+\[
+\begin{aligned}
+I &=8\iint_D \frac{x-y}{x^2+y^2} \cdot \ln \frac{x+y}{\sqrt{x^2+y^2}} dx dy \\
+&\overset{\text{换为极坐标}}{=}8\iint_D (\cos \theta - \sin \theta) \ln(\cos \theta +\sin\theta)\,dr\,d\theta,
+\end{aligned}
+\]
+
+其中  $D = \{(x, y) | x+y \leq 1, 0 \leq y \leq x\}$ .
+
+2° 注意在上边界  $x+y=1$  上:  $r(\cos \theta + \sin \theta) = 1$ , 即
+
+\[
+r = \frac{1}{\sin \theta + \cos \theta} \text{ 或 } \cos \theta + \sin \theta = \frac{1}{r}. \BookTag{exercise:7.2.27}{1}
+\]
+
+\[
+D = D_1 + D_2
+\]
+
+如\BookLink{fig:7.2.48}{图 7.2.48}, 其中
+
+\[
+D_1 = \left\{ (r, \theta) \mid 0 \leq r \leq \frac{1}{\sqrt{2}}, 0 \leq \theta \leq \frac{\pi}{4} \right\},
+\]
+
+\[
+D_2 = \left\{ (r, \theta) \mid \frac{1}{\sqrt{2}} \leq r \leq 1, 0 \leq \theta \leq \theta_1(r) \right\},
+\]
+
+ $\theta_1(r)$  暂不求出.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.48}
+\includegraphics[width=.36\linewidth,height=.18\textheight,keepaspectratio]{figures/redrawn/fig-7.2.48.pdf}\\
+{\small 图 7.2.48}
+\end{minipage}
+\end{center}
+
+\[
+\begin{aligned} I &= 8 \iint_{D_1\cup D_2} (\cos \theta - \sin \theta) \ln(\cos \theta + \sin \theta) dr d\theta \\ &= 8 \iint_{D_1} (\cos \theta - \sin \theta) \ln(\cos \theta + \sin \theta) dr\,d\theta\\
+&\quad+8\iint_{D_2} (\cos \theta - \sin \theta) \ln(\cos \theta + \sin \theta) dr d\theta \\ &\overset{\text{记}}{=} J_1 + J_2, \end{aligned} \BookTag{exercise:7.2.27}{2}
+\]
+
+其中 
+\[
+J_1 = 8 \iint_{D_1} (\cos \theta - \sin \theta) \ln(\cos \theta + \sin \theta) dr d\theta = 8 \int_0^{\frac{1}{\sqrt{2}}} dr \int_0^{\frac{\pi}{4}} (\cos \theta - \sin \theta) \ln(\cos \theta + \sin \theta) d\theta
+\]
+,
+
+令  $u = \cos \theta + \sin \theta$ , 则
+
+\[
+\begin{aligned}
+J_1 &=8\int_0^{\frac{1}{\sqrt{2}}} dr \int_1^{\sqrt{2}} \ln u du = 4\sqrt{2} \left( u \ln u \mid_1^{\sqrt{2}} - \int_1^{\sqrt{2}} du \right)\\
+&=4\sqrt2\left(\frac{\sqrt2\ln2}{2} - \sqrt{2} + 1 \right) = 4 \ln 2 - 8 + 4\sqrt2,
+\end{aligned}
+\]
+
+\[
+J_2 = 8 \iint_{D_2} (\cos \theta - \sin \theta) \ln(\cos \theta + \sin \theta) dr d\theta = 8 \int_{\frac{1}{\sqrt{2}}}^1 dr \int_0^{\theta_1(r)} (\cos \theta - \sin \theta) \ln(\cos \theta + \sin \theta) d\theta.
+\]
+
+令  $u = \cos \theta + \sin \theta$ , 利用式\BookLink{eq:exercise:7.2.27:1}{(1)} 知在边界上:  $u = \cos \theta + \sin \theta = \frac{1}{r}$ ,
+
+\[
+J_2 = 8 \int_{\frac{1}{\sqrt{2}}}^1 dr \int_1^{\frac{1}{r}} \ln u du = 8 \int_{\frac{1}{\sqrt{2}}}^1 \left( u \ln u \mid_1^{\frac{1}{r}} - \int_1^{\frac{1}{r}} du \right) dr
+\]

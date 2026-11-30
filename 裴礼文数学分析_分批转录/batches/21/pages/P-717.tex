@@ -1,0 +1,55 @@
+\SourcePage{717}{699}
+\[
+\begin{aligned}
+ I'(\alpha) &= \int_0^{\frac{\pi}{2}} \frac{1}{1 + \alpha^2 \tan^2 x} dx \overset{t=\tan x}{=} \int_0^{+\infty} \frac{dt}{(1 + \alpha^2 t^2)(1 + t^2)} \\
+ &= \frac{1}{\alpha^2 - 1} \int_0^{+\infty} \left( \frac{1}{t^2 + \frac{1}{\alpha^2}} - \frac{1}{t^2 + 1} \right) dt = \frac{\pi}{2} \frac{1}{1 + \alpha}.
+ \end{aligned}
+\]
+
+上式的部分分式分解用于 $\alpha\ne1$；$\alpha=1$ 时直接积分得 $\pi/4$，与所得公式一致。故当 $\alpha>0$ 时,  $I(\alpha) = \frac{\pi}{2} \ln(1 + \alpha) + C$ , 但是当  $\alpha = 0$  时明显有  $I(0) = 0$ , 故  $I(\alpha) = \frac{\pi}{2} \ln(1 + \alpha)$  ( $\alpha \geq 0$ ). 因  $I(\alpha)$  为奇函数, 所以  $I(\alpha) = \frac{\pi}{2} (\operatorname{sgn} \alpha) \ln(1 + |\alpha|)$  ( $\forall \alpha \in \mathbf{R}$ ).
+
+\BookLead{注} 原积分之被积函数在  $x = 0$  处为可去间断, 个别点之值不影响积分值大小, 补充定义即可连续. 又由 $|\arctan u|\le|u|$，被积函数的绝对值不超过 $|\alpha|$，因此 $I(\alpha)$ 在  $\alpha = 0$  处连续,  $0 = I(0) = I(0^+) = \frac{\pi}{2} \ln(1 + \alpha) \Big|_{\alpha=0^+} + C$ , 可得  $C = 0$ .
+
+4) 原积分 =  $\int_0^1 \left[ \sin\left(\ln \frac{1}{x}\right) \right] \int_a^b x^y dy dx$ . 注意:  $\sin\left(\ln \frac{1}{x}\right) \cdot x^y$  当  $x \rightarrow 0^+$  时为可去间断, 补充定义即可连续, 因此它是  $[0, 1; a, b]$  上二元连续函数. 积分可以交换次序(在积分号下取积分):
+
+\[
+\text{原积分} = \int_a^b dy \int_0^1 \sin\left(\ln \frac{1}{x}\right) x^y dx \overset{\text{令 }x=e^{-t}}{=} \int_a^b \frac{dy}{1 + (1+y)^2} = \arctan \frac{b-a}{1 + (a+1)(b+1)}.
+\]
+
+5) 利用求导公式(见\BookLink{ex:7.1.4}{例 7.1.4}前的\BookLink{source:674}{要点 2)}, 可知
+
+\[
+\begin{aligned}
+ I'(\alpha) &= \frac{1}{2\alpha} \int_0^\alpha \frac{x dx}{\sqrt{\alpha^2 - x^2}} = -\frac{1}{4\alpha} \int_0^\alpha \frac{1}{\sqrt{\alpha^2 - x^2}} d(\alpha^2 - x^2) = -\frac{1}{2\alpha} \sqrt{\alpha^2 - x^2} \Big|_0^\alpha = \frac{1}{2}, \\
+ I(\alpha) &= \frac{1}{2} \alpha + C \quad (\alpha > 0).
+ \end{aligned}
+\]
+
+又因  $0 \leq I(\alpha) \leq \alpha \cdot \arctan \sqrt{\frac{\alpha}{\alpha}} = \frac{\pi}{4} \alpha \rightarrow 0$  ( $\alpha \rightarrow 0^+$ ), 故  $C = 0$ ,  $I(\alpha) = \frac{1}{2} \alpha$  ( $\alpha > 0$ ).
+
+\BookExercise[\ensuremath{\ast}\,]{7.1.4}  $J_n(x) = \frac{1}{\pi} \int_0^\pi \cos(n\varphi - x \sin \varphi) d\varphi$  为  $n$  阶 Bessel 函数, 试证:
+
+\[
+\int_0^x tJ_0(t)\,dt=xJ_1(x).
+\]
+
+\BookLead{提示}  $\int_0^x tJ_0(t) dt = \frac{1}{\pi} \int_0^x t dt \int_0^\pi \cos(-t \sin \varphi) d\varphi = \frac{1}{\pi} \int_0^x t dt \int_0^\pi \cos[(\varphi - t \sin \varphi) - \varphi] d\varphi$ .
+
+然后利用余弦差角公式展开成两项.
+
+\BookLead{再提示}  $\int_0^x t J_0(t) dt = I_1 + I_2$ , 其中
+
+\[
+\begin{aligned}
+ I_1 &= \frac{1}{\pi} \int_0^x t dt \int_0^\pi \cos(\varphi - t \sin \varphi) \cos \varphi d\varphi \\
+&= \frac{1}{\pi} \int_0^x dt \int_0^\pi \cos(\varphi - t \sin \varphi) d[(t \sin \varphi - \varphi) + \varphi] \\
+ &= -\frac{1}{\pi} \int_0^x dt \int_0^\pi \cos(\varphi - t \sin \varphi) d(\varphi - t \sin \varphi) + \frac{1}{\pi} \int_0^x dt \int_0^\pi \cos(\varphi - t \sin \varphi) d\varphi \\
+ &= -\frac{1}{\pi} \int_0^x [\sin(\varphi - t \sin \varphi)] \Big|_0^\pi dt + I_3 = I_3,
+ \end{aligned}
+\]
+
+这里  $I_3 \equiv \frac{1}{\pi} \int_0^x dt \int_0^\pi \cos(\varphi - t \sin \varphi) d\varphi$ ,
+
+\[
+I_2 = \frac{1}{\pi} \int_0^x t\,dt \int_0^\pi \sin(\varphi - t \sin \varphi) \sin \varphi d\varphi = \frac{1}{\pi} \int_0^\pi d\varphi \int_0^x t \sin(\varphi - t \sin \varphi) \sin \varphi dt
+\]

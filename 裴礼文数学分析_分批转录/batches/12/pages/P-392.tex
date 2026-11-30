@@ -1,0 +1,48 @@
+\SourceBoundary{392}{374}
+到,对于单调无界反常积分,我们可以用类似于积分和的和式来逼近。
+
+\BookExample{4.5.37} 设  $f(x)$  在  $(0, 1)$  上单调,  $x = 0, 1$  为奇点,  $\int_0^1 f(x) \, dx$  存在, 证明:
+
+\[
+\lim_{n \rightarrow \infty} \frac{f\left(\frac{1}{n}\right) + f\left(\frac{2}{n}\right) + \cdots + f\left(\frac{n-1}{n}\right)}{n} = \int_0^1 f(x) \, dx.
+\]
+
+\BookLead{证} 若  $f(x) \nearrow$ , 则有
+
+\begin{equation}
+\int_0^{1-\frac{1}{n}} f(x) \, dx \leq \frac{f\left(\frac{1}{n}\right) + f\left(\frac{2}{n}\right) + \cdots + f\left(\frac{n-1}{n}\right)}{n} \leq \int_{\frac{1}{n}}^1 f(x) \, dx.
+\BookTag{ex:4.5.37}{1}
+\end{equation}
+
+(\BookLink{fig:4.5.2}{图 4.5.2}中阴影部分的面积（一般情形取带符号面积） =  $\frac{1}{n} \left[ f\left(\frac{1}{n}\right) + f\left(\frac{2}{n}\right) + \cdots + f\left(\frac{n-1}{n}\right) \right]$ .) 在式\BookLink{eq:ex:4.5.37:1}{（1）} 中令  $n \rightarrow \infty$ , 取极限, 即得所需的等式。
+
+若  $f(x) \searrow$ , 替换  $f(x)$ , 可以考虑函数  $-f(x)$ 。
+
+\begin{center}
+\phantomsection\label{fig:4.5.2}
+\includegraphics[width=.80\linewidth]{figures/redrawn/fig-4.5.2.pdf}\par
+图 4.5.2
+\end{center}
+
+\BookLead{注} $1^\circ$  单调性条件可减弱为只在奇点某邻域内单调。
+
+ $2^\circ$  本例的结论,可推广到更一般的情况。
+
+若  $f(x)$  在  $(0, 1)$  内单调,  $0, 1$  为奇点, 反常积分  $\int_0^1 f(x) \, dx$  收敛,  $\varphi(x)$  在  $[0, 1]$  上正常可积, 则
+
+\[
+\lim_{n \rightarrow \infty} \frac{1}{n} \sum_{i=1}^{n-1} \varphi\left(\frac{i}{n}\right) f\left(\frac{i}{n}\right) = \int_0^1 \varphi(x) f(x) \, dx.
+\]
+\BookExample{4.5.38} 设  $f(x)$  单调,  $x = 0$  为奇点,  $\int_0^1 f(x) \, dx$  收敛, 证明:
+
+\[
+\lim_{n \rightarrow \infty} \frac{1}{n} \sum_{i=0}^{n-1} f\left(\varepsilon_n + \frac{i}{n}\right) = \int_0^1 f(x) \, dx \left( \frac{\theta}{n} < \varepsilon_n < \frac{1}{n} \right),
+\]
+
+其中  $\theta \in (0, 1)$  为常数。
+
+\BookLead{证} 设  $f(x) \searrow$  (否则考虑  $-f(x)$ ）。加一常数不影响极限等式，因为积分和与积分均增加同一常数。由于右端点为常点，递减的 $f$ 有下界，可设 $f\ge0$。利用两边夹法则, 在不等式
+
+\[
+\int_{\varepsilon_n}^{\varepsilon_n + \frac{n-1}{n}} f(x) \, dx \leq \frac{1}{n} \sum_{i=0}^{n-1} f\left(\varepsilon_n + \frac{i}{n}\right) \leq \frac{1}{\theta} \int_0^{\varepsilon_n} f(x) \, dx + \int_{\varepsilon_n}^1 f(x) \, dx
+\]

@@ -1,0 +1,62 @@
+\SourcePage{590}{572}
+\BookLead{证 I} 已知若 $z=f(x,y)$，$x=a+th$，$y=b+tk$（$a,b,h,k$ 为常数），则
+\[
+\frac{d^m z}{dt^m}=\left(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\right)^m f(x,y).
+\]
+利用此法则，在 $f(tx,ty)=t^n f(x,y)$ 两端同时对 $t$ 求 $m$ 阶导数，再令 $t=1$，即得式\BookLink{eq:6.2.7:1}{（1）}。
+
+\BookLead{证 II} 由\BookLink{ex:6.2.6}{上例}知，式\BookLink{eq:6.2.7:1}{（1）}对 $m=1$ 已成立。现只要证明：若它对 $m=k$ 成立，则必对 $m=k+1$ 也成立。事实上，将 $m=k$ 时的式\BookLink{eq:6.2.7:1}{（1）}应用于 $(tx,ty)$，得
+\[
+\begin{aligned}
+\sum_{i=0}^k\binom ki (tx)^i(ty)^{k-i}
+ \left.\frac{\partial^k f}{\partial x^i\partial y^{k-i}}\right|_{(tx,ty)}
+&=n(n-1)\cdots(n-k+1)f(tx,ty)\\
+&=n(n-1)\cdots(n-k+1)t^nf(x,y).
+\end{aligned}
+\]
+两端同时除以 $t^k$ 得
+\[
+\sum_{i=0}^k\binom ki x^iy^{k-i}
+\left.\frac{\partial^k f}{\partial x^i\partial y^{k-i}}\right|_{(tx,ty)}
+=n(n-1)\cdots(n-k+1)t^{n-k}f(x,y).\BookTag{6.2.7}{2}
+\]
+两边同时对 $t$ 求导，根据复合函数求导法则，
+\[
+\begin{aligned}
+\frac{d}{dt}\left(\left.\frac{\partial^k f}{\partial x^i\partial y^{k-i}}\right|_{(tx,ty)}\right)
+&=x\left.\frac{\partial^{k+1} f}{\partial x^{i+1}\partial y^{k-i}}\right|_{(tx,ty)}
++y\left.\frac{\partial^{k+1} f}{\partial x^i\partial y^{k+1-i}}\right|_{(tx,ty)}.
+\end{aligned}
+\]
+故式\BookLink{eq:6.2.7:2}{（2）}左端的导数为
+\[
+\begin{aligned}
+&\sum_{i=0}^k\binom ki\left(x^{i+1}y^{k-i}
+\left.\frac{\partial^{k+1} f}{\partial x^{i+1}\partial y^{k-i}}\right|_{(tx,ty)}
++x^iy^{k+1-i}\left.\frac{\partial^{k+1} f}{\partial x^i\partial y^{k+1-i}}\right|_{(tx,ty)}\right)\\
+&=\sum_{j=1}^{k+1}\binom k{j-1}x^jy^{k+1-j}
+\left.\frac{\partial^{k+1} f}{\partial x^j\partial y^{k+1-j}}\right|_{(tx,ty)}
++\sum_{i=0}^k\binom ki x^iy^{k+1-i}
+\left.\frac{\partial^{k+1} f}{\partial x^i\partial y^{k+1-i}}\right|_{(tx,ty)}\\
+&=\sum_{i=0}^{k+1}\binom{k+1}{i}x^iy^{k+1-i}
+\left.\frac{\partial^{k+1} f}{\partial x^i\partial y^{k+1-i}}\right|_{(tx,ty)} .
+\end{aligned}
+\]
+第二行第一项令 $j=i+1$，末行则把 $j$ 再记作 $i$，并用 $\binom{k}{i-1}+\binom{k}{i}=\binom{k+1}{i}$ 合并对应项。故式\BookLink{eq:6.2.7:2}{（2）}对 $t$ 求导后得
+\[
+\sum_{i=0}^{k+1}\binom{k+1}{i} x^i y^{k+1-i}
+\left.\frac{\partial^{k+1} f}{\partial x^i\partial y^{k+1-i}}\right|_{(tx,ty)}
+=n(n-1)\cdots(n-k)t^{n-k-1}f(x,y).
+\]
+在此式中令 $t=1$，即得 $m=k+1$ 时的式\BookLink{eq:6.2.7:1}{（1）}。
+
+\BookLead{注} 若 $f=f(x_1,\dots,x_n)$ 为 $n$ 元 $k$ 次齐次 $m$ 阶可微函数，类似地有
+\[
+\left.\left(\sum_{i=1}^{n}x_i\frac{\partial}{\partial X_i}\right)^m f(\mathbf X)\right|_{\mathbf X=\mathbf x}
+=k(k-1)\cdots(k-m+1)f(\mathbf x).
+\]
+其中左端的固定系数展开为
+\[
+\sum_{r_1+\cdots+r_n=m}\frac{m!}{r_1!\cdots r_n!}x_1^{r_1}\cdots x_n^{r_n}
+\frac{\partial^m f}{\partial x_1^{r_1}\cdots\partial x_n^{r_n}}(\mathbf x).
+\]

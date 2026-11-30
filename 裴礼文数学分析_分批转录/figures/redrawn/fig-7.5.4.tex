@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+% Schematic section of the two nested closed surfaces enclosing the origin.
+\draw[curve] (-1.81,.18) .. controls (-1.83,1.02) and (-.78,1.3) .. (.03,1.68)
+ .. controls (.95,2.08) and (1.34,1.81) .. (1.47,1.14)
+ .. controls (1.64,.63) and (2.23,.3) .. (2.2,-.38)
+ .. controls (2.16,-1.21) and (1.07,-1.6) .. (.28,-1.58)
+ .. controls (-.92,-1.58) and (-1.72,-.64) .. (-1.81,.18) --cycle;
+\draw[curve] (-.83,.08) .. controls (-.83,.62) and (-.38,1.01) .. (.15,1.01)
+ .. controls (.55,1.05) and (.48,.52) .. (.72,.4)
+ .. controls (1.11,.17) and (1.28,-.19) .. (1.19,-.49)
+ .. controls (.97,-1) and (-.28,-.92) .. (-.64,-.49)
+ .. controls (-.81,-.28) and (-.86,-.13) .. (-.83,.08) --cycle;
+\fpoint{0,0}
+\node[above left] at (0,0) {$O$};
+\node[right] at (2.01,.49) {$S_1$};
+\node[right] at (1.00,.24) {$S_2$};
+\end{tikzpicture}
+\end{document}

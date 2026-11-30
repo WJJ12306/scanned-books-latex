@@ -1,0 +1,53 @@
+\SourcePage{274}{256}
+\[
+\begin{aligned}
+ & \geq \frac{\int_0^{\delta_1} (f(x))^{n+1} dx}{\int_0^1 (f(x))^n dx} \geq (1 - \varepsilon) \frac{\int_0^{\delta_1} (f(x))^n dx}{\int_0^{\delta_1} (f(x))^n dx + \int_{\delta_1}^1 (f(x))^n dx} \\
+ & = (1 - \varepsilon) \frac{1}{1 + \int_{\delta_1}^1 (f(x))^n dx / \int_0^{\delta_1} (f(x))^n dx} \xrightarrow{\text{\BookLink{ex:4.1.6:item:1}{式（1）}}} (1 - \varepsilon) (n \rightarrow \infty).
+ \end{aligned}
+\]
+
+由  $\varepsilon > 0$  的任意性知  $\lim_{n \rightarrow \infty} \frac{\int_0^{\delta} (f(x))^{n+1} dx}{\int_0^1 (f(x))^n dx} = 1$ .
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.1.7}{\BookSymbolFont ☆}\,\textbf{例 4.1.7}\quad\ignorespaces 设  $f(x) \geq 0, g(x) > 0$ , 两函数在  $[a, b]$  上连续, 求证:
+
+\[
+\lim_{n \rightarrow \infty} \left[ \int_a^b (f(x))^n g(x) dx \right]^{\frac{1}{n}} = \max_{a \leq x \leq b} f(x).
+\]
+
+(南京大学)
+
+\BookLead{解}因  $f(x)$  在  $[a, b]$  上连续, 所以在  $[a, b]$  上达到最大值. 即存在  $x_0 \in [a, b]$ , 使得  $f(x_0) = \max_{a \leq x \leq b} f(x) \overset{\text{记}}{=} M$ . 于是
+
+\[
+\begin{aligned}
+ \left[ \int_a^b (f(x))^n g(x) dx \right]^{\frac{1}{n}} & \leq \left( \int_a^b M^n g(x) dx \right)^{\frac{1}{n}} \\
+ & = M \left( \int_a^b g(x) dx \right)^{\frac{1}{n}} \rightarrow M (n \rightarrow \infty).
+ \end{aligned}
+\]
+
+又由于  $f$  在  $x_0$  处连续,  若 $M=0$，结论显然。以下对 $0<\varepsilon<M$，$\exists [\alpha,\beta]\subset[a,b]\ (\alpha<\beta)$ , 使得  $f(x) > M - \varepsilon (x \in [\alpha, \beta])$ , 故
+
+\[
+\begin{aligned}
+ \left[ \int_a^b (f(x))^n g(x) dx \right]^{\frac{1}{n}} & \geq \left( \int_\alpha^\beta (f(x))^n g(x) dx \right)^{\frac{1}{n}} \geq (M - \varepsilon) \left( \int_\alpha^\beta g(x) dx \right)^{\frac{1}{n}} \\
+ & \rightarrow (M - \varepsilon) (n \rightarrow \infty).
+ \end{aligned}
+\]
+
+由  $\varepsilon > 0$  的任意性, 知  $\lim_{n \rightarrow \infty} \left[ \int_a^b (f(x))^n g(x) dx \right]^{\frac{1}{n}} = M = \max_{a \leq x \leq b} f(x)$ .
+
+下两例将问题转化为积分和的极限.
+
+\BookExample*{4.1.8}设  $f(x)$  在  $[a, b]$  上可导,  $f'(x)$  在  $[a, b]$  上可积.  $\forall n \in \mathbb{N}$ , 记  $A_n = \sum_{i=1}^n f\left(a + i \frac{b-a}{n}\right) \frac{b-a}{n} - \int_a^b f(x) dx$ , 试证:  $\lim_{n \rightarrow \infty} nA_n = \frac{b-a}{2} (f(b) - f(a))$ .
+
+\BookLead{解 I}转化为  $f'(x)$  的积分和.
+
+1° 令  $x_i = a + i \frac{b-a}{n}$ , 则
+
+\begin{equation}
+\begin{aligned}
+ nA_n & = n \left( \sum_{i=1}^n f(x_i) \frac{b-a}{n} - \sum_{i=1}^n \int_{x_{i-1}}^{x_i} f(x) dx \right) = n \sum_{i=1}^n \int_{x_{i-1}}^{x_i} (f(x_i) - f(x)) dx \\
+ & = n \sum_{i=1}^n \int_{x_{i-1}}^{x_i} f'(\eta_i) (x_i - x) dx \bigl(\eta_i=\eta_i(x)\in(x,x_i),\ x<x_i\bigr).
+ \end{aligned}
+\BookTag{ex:4.1.8}{1}
+\end{equation}

@@ -1,0 +1,63 @@
+\SourcePage{818}{800}
+\BookExercise[\ensuremath{\ast}\,]{7.3.16} 证明积分  $\oint_L \cos(l, \mathbf{n}) \, ds = 0$ , 其中  $L$  为逐段光滑的封闭曲线,  $l$  为任意给定的方向,  $\mathbf{n}$  是  $L$  的外法线方向.
+
+\BookLead{提示} 可参看\BookLink{ex:7.3.15}{例 7.3.15} 的解法及其\BookLink{fig:7.3.8}{插图}.
+
+\BookLead{证 I} 因第一型曲线积分与积分方向的选取无关, 不妨假定方向为逆时针方向. 向量  $\mathbf{n}, l$  上的单位向量分别记作  $\mathbf{n}_1, l_1$ , 则  $\mathbf{n}_1 = (\cos(\mathbf{n}, x), \cos(\mathbf{n}, y))$ ,  $l_1 = (\cos(l, x), \cos(l, y))$ , 故
+
+\[
+\cos(l, \mathbf{n}) = l_1 \cdot \mathbf{n}_1 = \cos(l, x) \cos(\mathbf{n}, x) + \cos(l, y) \cos(\mathbf{n}, y).
+\]
+
+\[
+\text{原积分} = \oint_{L^+} [\cos(l, x) \cos(\mathbf{n}, x) + \cos(l, y) \cos(\mathbf{n}, y)] \, ds
+\]
+
+\[
+= \oint_{L^+} \cos(l, x) \, dy - \cos(l, y) \, dx = \iint_D 0 \, dx \, dy = 0.
+\]
+
+(因  $l$  为固定的方向, 与  $(x, y)$  无关, 故  $\cos(l, x) , \cos(l, y)$  为常值函数, 导数为零.)
+
+\BookLead{证 II} 若积分选用顺时针(即负)方向, 最后结果不变. 如\BookLink{fig:7.3.17}{图 7.3.17}:  $\angle 1 = \angle 2$  (同为  $\angle 3$  的余角), 且  $\angle 3 = \angle 4 = \angle 5$ . 因此夹角  $(\mathbf{n}, x) (= \angle 2)$  与  $(t, y)$  互补,
+
+\[
+(\mathbf{n}, y) = \angle 3 = \angle 4 = \angle 5 = (t, x).
+\]
+
+于是
+\[
+\begin{aligned}
+\text{原积分}&=\oint_L \cos(l, \mathbf{n}) \, ds = \oint_L \mathbf{l}_1 \cdot \mathbf{n}_1 \, ds\\
+&= \oint_{L^-} [\cos(l, x) \cos(\mathbf{n}, x) + \cos(l, y) \cos(\mathbf{n}, y)]\,ds\\
+&= \oint_{L^-} [-\cos(l, x) \cos(t, y) + \cos(l, y) \cos(t, x)]\,ds\\
+&= \oint_{L^-} -\cos(l, x) \, dy + \cos(l, y)\,dx\\
+&= \oint_{L^+} \cos(l, x) \, dy - \cos(l, y) \, dx = \iint_D 0\,dx\,dy=0.
+\end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.17}
+\includegraphics[width=.30\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.17.pdf}\\
+{\small 图 7.3.17}
+\end{minipage}
+\end{center}
+
+\BookLead{证 III} 由于方向  $l$  和曲线  $L$  给定之后, 该积分值就已被确定, 不仅与积分方向无关, 也与坐标选取无关. 为了方便计算, 不妨令  $x$  轴与  $l$  的方向一致, 取逆时针方向, 则
+
+\[
+\cos(l, \mathbf{n}) = \cos(x, \mathbf{n}) = \cos(\mathbf{n}, x) = \cos(t, y).
+\]
+
+\[
+\text{原积分} = \oint_{L^+} \cos(t, y) \, ds = \oint_{L^+} dy = \iint_D 0 \, dx \, dy = 0,
+\]
+
+以上  $D$  表示  $L$  所围区域. 因  $L$  为封闭曲线, 用定义亦知  $\oint_L dy = 0$ .
+
+\BookExercise[\ensuremath{\ast}\,]{7.3.17} 计算 Gauss 积分  $G(x, y) = \oint_L \frac{\cos(\mathbf{r}, \mathbf{n})}{r} \, ds$ , 其中  $r = \sqrt{(\xi - x)^2 + (\eta - y)^2}$  为向量  $\mathbf{r}$  的长度, 此向量是联结点  $A(x, y)$  和封闭光滑曲线  $L$  上的动点  $M(\xi, \eta)$  而得的向量.  $(\mathbf{r}, \mathbf{n})$  为向量  $\mathbf{r}$  与曲线上  $M$  点处外法向量  $\mathbf{n}$  所成的夹角.
+
+\BookLead{提示} 可考虑坐标平移, 把原点平移到点  $A$ , 并写出积分的具体表达式.
+
+\BookLead{解} 任意取定一点  $(x_0, y_0)$ , 来计算 Gauss 积分在  $(x_0, y_0)$  处的值. 将坐标原点平移至  $(x_0, y_0)$ , 即令  $u = \xi - x_0, v = \eta - y_0$ , 则  $r = \sqrt{u^2 + v^2}, A(x_0, y_0)$  到  $M(\xi, \eta)$  的向量  $\mathbf{r} = \overrightarrow{AM} = (\xi - x_0, \eta - y_0) = (u, v)$ .  $\mathbf{r}$  上的单位向量  $\mathbf{r}_1 = \left( \frac{u}{r}, \frac{v}{r} \right)$ .

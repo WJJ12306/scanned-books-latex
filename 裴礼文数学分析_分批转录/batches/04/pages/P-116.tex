@@ -1,0 +1,26 @@
+\SourcePage{116}{98}
+\BookLead{定理 7（有限覆盖定理）}\phantomsection\label{thm:1.8:7} 闭区间上的任一开覆盖必存在有限子覆盖。详细地说：设 $\{\Delta\}$ 是一组开区间，若 $\forall x\in[a,b],\,\exists\Delta_x\in\{\Delta\}$，使得 $x\in\Delta_x$，则称 $\{\Delta\}$ 为闭区间 $[a,b]$ 的一个\textbf{开覆盖}。定理指出，$[a,b]$ 的任一开覆盖 $\{\Delta\}$ 中，必存在有限子集 $\{\Delta_1,\Delta_2,\dots,\Delta_r\}\subset\{\Delta\}$，$\{\Delta_1,\Delta_2,\dots,\Delta_r\}$ 仍为 $[a,b]$ 的一个开覆盖（称之为有限子覆盖）。
+
+\BookLead{定理 8（Dedekind 分割定理）}\phantomsection\label{thm:1.8:8} 若将实数分为上、下（非空的）两组：$A'$ 和 $A$，使得 \BookCircled{①} 每个实数必在，且仅在两组之一；\BookCircled{②} 上组 $A'$ 中的每个数必大于下组 $A$ 中的每个数，则称 $A$ 和 $A'$ 组成一 Dedekind 分割，记作 $A\mid A'$。每个 $A\mid A'$ 确定唯一的实数 $\xi$。下面称它为分割点。
+
+Dedekind 定理指出，此时
+
+1）要么 $\xi\in A$，则下组 $A$ 中有最大值 $\xi$，而上组 $A'$ 中无最小值；
+
+2）要么 $\xi\in A'$，则下组 $A$ 中无最大值，而上组 $A'$ 中有最小值 $\xi$。
+
+（该定理非常直观，意即：在数轴任何地方，用法平面去截，必截得唯一的实数 $\xi$（表明：实轴连续，无空缺）。该实数 $\xi$ 将数轴分成 $A\mid A'$ 两半，要么 $\xi\in A$，要么 $\xi\in A'$。）
+
+以上八大定理彼此等价，两两均可互证。它们揭示了实数的一项根本特性，称之为完备性（或连续性）。
+
+\BookLink{thm:1.8:1}{定理 1—6} 属于同一类型，它们都指出，在某一条件下，便有某种“点”存在。这种点分别是：确界（点）（\BookLink{thm:1.8:1}{定理 1}）、极限点（\BookLink{thm:1.8:2}{定理 2} 与\BookLink{thm:1.8:3}{定理 3}）、某子列的收敛点（\BookLink{thm:1.8:4}{定理 4}）、某聚点（\BookLink{thm:1.8:5}{定理 5}）、公共点（\BookLink{thm:1.8:6}{定理 6}）。\BookLink{thm:1.8:7}{定理 7} 属于另一种类型。不论用前六个定理来分别证明\BookLink{thm:1.8:7}{定理 7}，还是用\BookLink{thm:1.8:7}{定理 7} 分别推出前六个定理，都可用反证法完成。而前六个定理，可以直接互推。
+
+\BookExample*{1.8.1} 用\BookLink{thm:1.8:6}{区间套定理}证明\BookLink{thm:1.8:1}{定理 1—5}。
+
+\BookLead{证} 都可用二等分方法证明。
+
+$1^\circ$（证明确界定理。）设 $M$ 为集合 $E\subset\mathbb R$ 的上界（即 $\forall x\in E$，有 $x\leq M$），来证 $\exists\xi=\sup E\in\mathbb R$。若 $E$ 有最大值，则最大值即为上确界。现设 $E$ 无最大值。任取一 $x_0\in E$，将 $[x_0,M]$ 二等分，若右半区间含有 $E$ 中的点，则记右半区间为 $[a_1,b_1]$，否则就记左半区间为 $[a_1,b_1]$；然后将 $[a_1,b_1]$ 再二等分，用同样的方法选记 $[a_2,b_2]$；如此无限下去，我们便得一区间套 $\{[a_n,b_n]\}$，$a_n\nearrow,\,b_n\searrow,\,b_n-a_n=\dfrac1{2^n}(M-x_0)\to0$（当 $n\to\infty$ 时）。由区间套定理，可知存在唯一公共点 $\xi\in[a_n,b_n]$（$n=1,2,\dots$）。不难证明 $\xi$ 正是 $E$ 的上确界。
+
+$2^\circ$（证明单调有界原理。）设 $x_n\nearrow$，且 $x_n\leq M$（$n=1,2,\dots$），用上面同样方法剖分区间 $[x_1,M]$，可类似得区间套和公共点 $\xi$，这时易证 $\lim_{n\to\infty}x_n=\xi$。
+
+$3^\circ$（证明 Cauchy 准则的充分性。）只要注意到基本序列必有界：$m\leq x_n\leq M$（$n=1,2,\dots$），然后对 $[m,M]$ 进行二等分，选含 $\{x_n\}$ 无穷多项的“半区间”作为 $[a_1,b_1]$。如此无限剖分下去，得区间套和公共点 $\xi$，可从各区间中依次选项得到趋于 $\xi$ 的子列。因原序列是基本序列，便有 $\lim_{n\to\infty}x_n=\xi$。

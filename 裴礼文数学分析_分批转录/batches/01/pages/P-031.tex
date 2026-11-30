@@ -1,0 +1,32 @@
+\SourcePage{031}{13}
+则 \BookLink{eq:1.2.5:1}{式（1）}右端 $\leqslant \sum_{i=1}^n \frac{2i-1}{n^2} \varepsilon = \varepsilon$。
+
+问题获证。 要证明\BookLink{eq:1.2.5:2}{式（2）},亦即要证明
+\begin{equation*}
+\left| \frac{f\left(\frac{2i-1}{n^2}a\right)}{\frac{2i-1}{n^2}a} - 1 \right| < \frac{\varepsilon}{a}.
+\BookTag{1.2.5}{3}
+\end{equation*}
+
+事实上，因为 $f(x) \sim x(x \rightarrow 0)$， 因此 $\forall \varepsilon > 0$， $\exists \delta > 0$， 当 $0 < |x| < \delta$ 时， 有
+\begin{equation*}
+\left| \frac{f(x)}{x} - 1 \right| < \frac{\varepsilon}{a}.
+\BookTag{1.2.5}{4}
+\end{equation*}
+
+于是，令 $N = \frac{2a}{\delta}$， 则 $n > N$ 时， $0 < \frac{2i-1}{n^2} a < \delta$ ( $i = 1, 2, \dots, n$ ). 从而按\BookLink{eq:1.2.5:4}{式（4）}有\BookLink{eq:1.2.5:3}{式（3）}成立。
+
+\BookLead{注} 1\ensuremath{^\circ} 当 $x \rightarrow 0$ 时， 函数 $\sin x, \tan x, \arcsin x, \arctan x, e^x - 1, \ln(1+x)$ 都与 $x$ 等价。 因此用这些函数的任一个作为本例中的 $f(x)$， 结论都成立。 特别， $f(x) = \sin x$ 时， 该命题可如下证明：
+\[
+\begin{aligned} \sum_{i=1}^n \sin \frac{2i-1}{n^2} a &= \frac{1}{2 \sin \frac{a}{n^2}} \sum_{i=1}^n 2 \sin \frac{2i-1}{n^2} a \sin \frac{a}{n^2} \\ &= \frac{1}{2 \sin \frac{a}{n^2}} \sum_{i=1}^n \left( \cos \frac{2i-2}{n^2} a - \cos \frac{2i}{n^2} a \right) \\ &= \frac{1}{2 \sin \frac{a}{n^2}} \left( 1 - \cos \frac{2}{n} a \right) = \frac{1}{\sin \frac{a}{n^2}} \sin^2 \frac{a}{n} \\ &= \frac{\frac{a}{n^2}}{\sin \frac{a}{n^2}} \cdot \frac{\left( \sin \frac{a}{n} \right)^2}{\left( \frac{a}{n} \right)^2} \cdot a \rightarrow a \ (n \rightarrow \infty). \end{aligned}
+\]
+
+这也可作为该例的一个验证。
+
+2\ensuremath{^\circ} 拟合法的思想实质，是将单位 1 作适当的分解。 本例实质上是利用 $1 = \sum_{i=1}^n \frac{2i-1}{n^2}$， 从而有 $a = \sum_{i=1}^n \frac{2i-1}{n^2} a$。 分析数学利用这种拟合法，解决了不少重大问题。 本书也时常用到此法，如\BookLink{ex:4.1.5}{例 4.1.5}、\BookLink{ex:4.5.28}{例 4.5.28}、\BookLink{ex:5.3.41}{例 5.3.41} 等。
+
+\phantomsection\label{exercise:ex:1.2.5:1}\textbf{练习 1} 证明：
+\[
+1) \lim_{n \rightarrow \infty} \prod_{i=1}^n \left( 1 + \frac{2i-1}{n^2} a^2 \right) = e^{a^2}; \quad 2) \lim_{n \rightarrow \infty} \prod_{i=1}^{n+1} \cos \frac{\sqrt{2i-1}}{n} a^2 = e^{-\frac{a^4}{2}}.
+\]
+
+\BookLead{提示} 取对数将连乘化为连加，然后利用\BookLink{ex:1.2.5}{上例}结果(或方法).

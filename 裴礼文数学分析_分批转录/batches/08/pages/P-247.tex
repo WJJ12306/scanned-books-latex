@@ -1,0 +1,52 @@
+\SourcePage{247}{229}
+$U\equiv(\xi-\epsilon,\xi+\epsilon)\subset(x_1,x_2)$，使得在 $U$ 上恒有 $f(x)>0$，从而按已知条件 $f''(x)>0$，$f$ 在 $U$ 上严格凸。任取 $\xi_1\in U$ 且 $\xi_1\ne\xi$，记其关于 $\xi$ 的对称点为 $\xi_2$。由 $\xi$ 为最大值点和严格凸性可知
+
+\[
+f(\xi)
+=f\left(\frac{\xi_1+\xi_2}{2}\right)
+<\frac{f(\xi_1)+f(\xi_2)}{2}\leq f(\xi).
+\]
+
+与凸性矛盾.
+
+对于  $(x_1, x_2)$  内部达到负的最小值, 可以类似证明.
+
+\BookExample{3.4.13} 设  $f(x)$  在区间  $(a, b)$  内为凸函数, 并且有界, 试证极限  $\lim_{x \rightarrow a^+} f(x)$  与  $\lim_{x \rightarrow b^-} f(x)$  存在.
+
+\BookLead{证} 设当  $x \in (a, b)$  时  $f(x) \leq M, x > x_1 > x_0$  为  $(a, b)$  内任意三点. 根据  $f(x)$  的凸性, 当  $x \nearrow$  时,  $\frac{f(x) - f(x_0)}{x - x_0} \nearrow$ .
+
+又因为
+
+\[
+\frac{f(x) - f(x_0)}{x - x_0} \leq \frac{M - f(x_0)}{x_1 - x_0} \quad (\forall x > x_1 > x_0),
+\]
+
+根据单调有界原理, 有极限  $\lim_{x \rightarrow b^-} \frac{f(x) - f(x_0)}{x - x_0} = A$ . 从而
+
+\[
+\lim_{x \rightarrow b^-} f(x) = \lim_{x \rightarrow b^-} \left[ (x - x_0) \cdot \frac{f(x) - f(x_0)}{x - x_0} + f(x_0) \right] = A(b - x_0) + f(x_0)
+\]
+
+亦存在. 类似可证  $\lim_{x \rightarrow a^+} f(x)$  存在.
+
+关于凸函数的习题见本节\BookLink{exercise:3.4.19}{习题 3.4.19} 至 \BookLink{exercise:3.4.23}{3.4.23}. 关于凸函数的积分性质, 见下章\BookLink{ex:4.3.26}{例 4.3.26} 至 \BookLink{ex:4.3.30}{例 4.3.30} 以及\BookLink{exercise:4.3.26}{习题 4.3.26} 至 \BookLink{exercise:4.3.28}{习题 4.3.28}.
+
+\BookNewExample{3.4.14} 1) 是否存在  $\mathbf{R} \rightarrow \mathbf{R}$  的连续可导函数  $f$ , 满足:  $f(x) > 0$  且  $f'(x) = f(f(x))$ ? (北京大学, 华中师范大学)
+
+2) 若  $f(x) > 0$  改为  $f(x) \geq 0$ , 结论如何? (华中师范大学)
+
+\BookLead{解} 1) 不存在! 下面证之.
+
+\BookLead{证法 I}（修订）设存在所求的函数 $f$。对 $y\geq0$ 定义
+$G(y)=\int_0^y \frac{\mathrm dt}{f(t)}$。因为 $f(x)>0$，
+\[
+(G(f(x)))'=\frac{f'(x)}{f(f(x))}=1.
+\]
+因此
+\begin{equation*}
+G(f(x))=x+G(f(0))\qquad(x\in\mathbf R).
+\BookTag{ex:3.4.14}{1}
+\end{equation*}
+左边为正，而右边在 $x<-G(f(0))$ 时为负，与\BookLink{eq:ex:3.4.14:1}{式（1）}矛盾，故不存在这样的 $f$。
+
+\BookLead{证法 II} (反证法) 假设  $\forall x \in \mathbf{R}, f(x) > 0$  且  $f'(x) = f(f(x)) > 0$ , 则  $f(x)$  严格递增. 于是利用 Lagrange 定理, 存在  $\xi \in (-1, 0)$  使得

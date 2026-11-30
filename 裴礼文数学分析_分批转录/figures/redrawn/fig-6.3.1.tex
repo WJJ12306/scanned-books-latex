@@ -1,0 +1,29 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=8.4mm,y=8.1mm]
+\coordinate (X) at (-1.65,0);
+\coordinate (Y) at (1.75,0);
+\coordinate (Z) at (-.12,0);
+\coordinate (FX) at (-1.65,2.38);
+\coordinate (FY) at (1.75,3.88);
+\coordinate (FZ) at (-.12,2.40);
+\coordinate (Q) at ($(FX)!.45!(FY)$);
+\draw[edge line] (0,0) ellipse[x radius=3.06,y radius=.81];
+\draw[edge line] (X) -- (Y);
+\draw[guide] (X) -- (FX) (Y) -- (FY) (Z) -- (Q);
+\draw[edge line] (FX) -- (FY);
+\draw[curve] (FX) .. controls (-1.25,2.12) and (-.63,2.17) .. (FZ)
+ .. controls (.59,2.72) and (1.39,3.41) .. (FY);
+\fpoint{FZ}
+\fpoint{Q}
+\node[left] at (-2.48,0) {$D$};
+\node[left] at (FX) {$f(x)$};
+\node[right] at (FY) {$f(y)$};
+\node at (-.35,4.17) {$\lambda f(x)+(1-\lambda)f(y)$};
+\node[below right,fill=white,inner sep=.65bp] at (-.06,2.31) {$f[\lambda x+(1-\lambda)y]$};
+\node[left] at (X) {$x$};
+\node[right] at (Y) {$y$};
+\node[below=1.0bp] at (Z) {$\lambda x+(1-\lambda)y$};
+\end{tikzpicture}
+\end{document}

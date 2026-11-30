@@ -1,0 +1,74 @@
+\SourcePage{770}{752}
+\[
+= \lim_{x_1 \rightarrow 0^+} \int_{x_1}^{x_0} \frac{\arctan x}{x} dx = \int_0^{x_0} \frac{\arctan x}{x} dx.
+\]
+
+因当  $x \rightarrow 0^+$  时  $\frac{\arctan x}{x} \rightarrow 1$ , 故右端积分为正常积分. 这就证明原积分  $I$  收敛.
+
+\BookLead{注} 本例之结果与\BookLink{sec:7.2:improper-test}{要点 5）} 中最后论断不矛盾, 因为现在角形区域的角度为零 ( $y = x^2$  与  $x$  轴相切).
+
+\BookExample{7.2.30} 设  $D = \{(x, y) \mid 0 \leq x \leq 1, 0 \leq y \leq 1\}$ . 判断并证明如下积分的收敛性:
+
+\[
+I = \iint_D \frac{x-y}{(x+y)^3} dx dy. \text{ (云南大学)}
+\]
+
+\BookLead{解} 令  $x + y = u, x - y = v$ , 即  $x = \frac{u+v}{2}, y = \frac{u-v}{2}$  （作线性变换）. 这时  $|J| = \frac{1}{2}, D' = \{(u, v) \mid 0 \leq u+v \leq 2, 0 \leq u-v \leq 2\}$ , 如\BookLink{fig:7.2.36}{图 7.2.36}. 于是
+
+\[
+I=\iint_D\frac{x-y}{(x+y)^3} dx dy = \frac{1}{2} \iint_{D'} \frac{v}{u^3} du dv.
+\]
+
+因被积函数取绝对值之后不改变收敛性. 故只需考虑积分
+
+\[
+\iint_{D'} \left| \frac{v}{u^3} \right|\,du\,dv = 2 \iint_{\substack{D'\\v\geq0}} \frac{v}{u^3} du dv.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.36}
+\includegraphics[width=.32\linewidth,height=.2\textheight,keepaspectratio]{figures/redrawn/fig-7.2.36.pdf}\\
+{\small 图 7.2.36}
+\end{minipage}
+\end{center}
+
+ $(0,0)$  是唯一的奇点, 收敛性只与奇点附近的值有关. 只需考虑  $u \leq 1$  部分的积分:
+
+\[
+\iint_{\substack{D'\\v\geq0,\ u\leq1}} \frac{v}{u^3} du dv = \lim_{\varepsilon \rightarrow 0^+} \int_{\varepsilon}^1 du \int_0^u \frac{v}{u^3} dv = \lim_{\varepsilon \rightarrow 0^+} \frac{1}{2} \int_{\varepsilon}^1 \frac{1}{u} du = \lim_{\varepsilon \rightarrow 0^+} -\frac{1}{2} \ln \varepsilon = + \infty.
+\]
+
+故原积分发散.
+
+\BookExample{7.2.31} 讨论如下积分的收敛性(如\BookLink{fig:7.2.37}{图 7.2.37}):
+
+\[
+I = \iint_{|x|+|y| \geq 1} \frac{dx dy}{|x|^p + |y|^q} \quad (p > 0, q > 0).
+\]
+
+\BookLead{解} 
+\[
+I = 4 \iint_{\substack{x+y \geq 1 \\ x \geq 0, y \geq 0}} \frac{dx dy}{x^p + y^q}
+\]
+
+与积分 
+\[
+I' = \iint_{\substack{x \geq 0, y \geq 0 \\ x^p + y^q \geq 1}} \frac{dx dy}{x^p + y^q}
+\]
+
+的收敛性相同。两积分域在某个有界区域外相同，在各自域内也都避开原点。令
+
+\[
+x = (r \cos \theta)^{\frac{2}{p}}, y = (r \sin \theta)^{\frac{2}{q}},
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.37}
+\includegraphics[width=.37\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.2.37.pdf}\\
+{\small 图 7.2.37}
+\end{minipage}
+\end{center}

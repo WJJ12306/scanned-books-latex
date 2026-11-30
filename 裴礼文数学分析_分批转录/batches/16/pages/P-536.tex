@@ -1,0 +1,44 @@
+\SourceBoundary{536}{518}
+$\alpha f_1(x) \pm \beta f_2(x)$  的 Fourier 系数为
+
+\[
+a_n = \alpha a_n^{(1)} \pm \beta a_n^{(2)} \quad (n = 0, 1, 2, \dots),
+\]
+
+\[
+b_n = \alpha b_n^{(1)} \pm \beta b_n^{(2)} \quad (n = 1, 2, \dots).
+\]
+
+\par\noindent\phantomsection\label{property:5.4:derivative}2) 若 $f(x)$  在  $[-\pi, \pi]$  上连续, 分段光滑,  $a_n, b_n$  是  $f(x)$  的 Fourier 系数, 利用分部积分法, 易知  $f'(x)$  的 Fourier 系数(用  $a'_n, b'_n$  表示):
+
+\[
+\begin{gathered}
+ b'_n=-na_n\quad(n=1,2,\dots),\\
+ \text{当 } f(-\pi)=f(\pi)\text{ 时，}\quad a'_0=0,\quad a'_n=nb_n\quad(n=1,2,\dots).
+ \end{gathered}
+\]
+
+3) 若  $f(x)$  在  $[-\pi, \pi]$  上分段连续,  $a_n, b_n$  是它的 Fourier 系数, 则不难验证,  $F(x) \equiv \int_0^x \left( f(t) - \frac{a_0}{2} \right) dt$  的 Fourier 系数(用  $A_n, B_n$  表示):
+
+\[
+A_n = -\frac{b_n}{n}, B_n = \frac{a_n}{n} \quad (n = 1, 2, \dots), A_0 = 2 \sum_{n=1}^{\infty} \frac{b_n}{n}.
+\]
+
+下面我们再来证明一些性质.
+
+\BookExample{5.4.4} 1) 设  $f(x)$  以  $2\pi$  为周期, 在  $(0, 2\pi)$  内有界, 试证:若  $f(x) \searrow$ , 则系数  $b_n \geq 0$ ; 若  $f(x) \nearrow$ , 则  $b_n \leq 0$  ( $n = 1, 2, \dots$ );
+
+2) 设  $f(x)$  在  $(0, 2\pi)$  内  $f'(x)$  有界, 试证:若  $f'(x) \nearrow$ , 则  $a_n \geq 0$ ; 若  $f'(x) \searrow$ , 则  $a_n \leq 0$  ( $n = 1, 2, \dots$ );
+
+3) 设  $f(x)$  在  $(0, 2\pi)$  上可积, 试证:若  $F(x) \equiv \int_0^x \left( f(t) - \frac{a_0}{2} \right) dt \searrow$ , 则  $f$  的系数  $a_n \geq 0$ ; 若  $F(x) \nearrow$ , 则  $a_n \leq 0$  ( $n = 1, 2, \dots$ ).
+
+\BookLead{证} 1) 将 $[0,2\pi]$ 作 $n$ 等分, 则
+
+\[
+\begin{aligned} b_n &= \frac{1}{\pi} \int_0^{2\pi} f(x) \sin nx dx = \frac{1}{\pi} \sum_{i=1}^n \int_{(i-1) \frac{2\pi}{n}}^{i \frac{2\pi}{n}} f(x) \sin nx dx \\ &= \frac{1}{\pi} \sum_{i=1}^n \left[ \int_{(i-1) \frac{2\pi}{n}}^{(i-\frac{1}{2}) \frac{2\pi}{n}} f(x) \sin nx dx + \int_{(i-\frac{1}{2}) \frac{2\pi}{n}}^{i \frac{2\pi}{n}} f(x) \sin nx dx \right] \\ &= \frac{1}{\pi} \sum_{i=1}^n \Biggl[ \int_{(i-1) \frac{2\pi}{n}}^{(i-\frac{1}{2}) \frac{2\pi}{n}} f(x) \sin nx dx\\
+ &\qquad\qquad {}- \int_{(i-1) \frac{2\pi}{n}}^{(i-\frac{1}{2}) \frac{2\pi}{n}} f\left(t + \frac{\pi}{n}\right) \sin nt\,dt\Biggr]\quad \left(t=x-\frac{\pi}{n}\right) \\ &= \frac{1}{\pi} \sum_{i=1}^n \int_{(i-1) \frac{2\pi}{n}}^{(i-\frac{1}{2}) \frac{2\pi}{n}} \left[ f(x) - f\left(x + \frac{\pi}{n}\right) \right] \sin nx dx \geq 0. \end{aligned}
+\]
+
+(这是因为  $f(x) \searrow, f(x) - f\left(x + \frac{\pi}{n}\right) \geq 0$ ; 又因在  $\left[(i-1) \frac{2\pi}{n}, \left(i-\frac{1}{2}\right) \frac{2\pi}{n}\right]$  上  $\sin nx \geq 0$ .)
+
+2) 与 3) 可利用要点 2) 和 3) 的关系得到.

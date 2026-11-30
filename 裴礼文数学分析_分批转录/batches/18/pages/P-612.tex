@@ -1,0 +1,63 @@
+\SourcePage{612}{594}%
+间曲线切线与法平面、空间曲面的法线与切平面的方程，和解决与之有关的问题。
+
+\BookExample{6.3.4} 求 $x=r\cos\varphi,y=r\sin\varphi,z=r\cot\alpha$ 在点 $M_0(\varphi_0,r_0)$ 处的切面与法线（其中 $\alpha$ 为常数，$\sin\alpha\ne0$，$r_0\ne0$）。
+
+\BookLead{解} $r=r_0$ 对应的曲线为 $x=r_0\cos\varphi,y=r_0\sin\varphi,z=r_0\cot\alpha$。它在 $M_0$ 的切向量为 $\boldsymbol{\tau}_1=r_0(-\sin\varphi_0,\cos\varphi_0,0)$。类似可得 $\varphi=\varphi_0$ 曲线在 $M_0$ 的切向量 $\boldsymbol{\tau}_2=(\cos\varphi_0,\sin\varphi_0,\cot\alpha)$。从而曲面在 $M_0$ 的法向量为
+\[
+\mathbf n=\boldsymbol{\tau}_1\times\boldsymbol{\tau}_2
+=r_0(\cos\varphi_0\cot\alpha,\sin\varphi_0\cot\alpha,-1).
+\]
+由此可得切平面为
+\[
+(x\cos\varphi_0+y\sin\varphi_0)\cot\alpha-z=0.
+\]
+当 $\cos\alpha\ne0$ 时，等价地写作 $x\cos\varphi_0+y\sin\varphi_0-z\tan\alpha=0$。法线为
+\[
+(x,y,z)=(r_0\cos\varphi_0,r_0\sin\varphi_0,r_0\cot\alpha)
++s(\cos\varphi_0\cot\alpha,\sin\varphi_0\cot\alpha,-1),\quad s\in\mathbf R.
+\]
+当下列分母都不为零时，也可写成
+\[
+\frac{x-r_0\cos\varphi_0}{\cos\varphi_0}
+=\frac{y-r_0\sin\varphi_0}{\sin\varphi_0}
+=\frac{z-r_0\cot\alpha}{-\tan\alpha}.
+\]
+
+\BookExample*{6.3.5} 证明：若 $F(u,v)$ 有连续偏导数，则曲面 $S:F(nx-lz,ny-mz)=0$ 上任一正则点的切平面都平行于方向向量为 $(l,m,n)\ne(0,0,0)$ 的直线 $L$（当各方向数非零时，$L:\dfrac{x}{l}=\dfrac{y}{m}=\dfrac{z}{n}$）。（东北师范大学）
+
+\BookLead{证} 曲面 $S$ 上任一正则点 $(x_0,y_0,z_0)$ 的法向量与切平面分别为
+\[
+\mathbf n=(nF_u',nF_v',-lF_u'-mF_v'),
+\]
+\[
+nF_u'\cdot(x-x_0)+nF_v'\cdot(y-y_0)-(lF_u'+mF_v')\cdot(z-z_0)=0.
+\]
+直线 $L$ 的方向数为 $(l,m,n)$，
+\[
+\mathbf n\cdot(l,m,n)=l\cdot nF_u'+m\cdot nF_v'+n(-lF_u'-mF_v')=0.
+\]
+因此该直线的方向向量与 $\mathbf n$ 垂直，故 $L$ 平行于该切平面，或包含在该切平面内。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.3.6}\textbf{＊例 6.3.6}\quad
+设 $D$ 为凸的有界闭区域，曲面的方程为 $z=f(x,y)$，$(x,y)\in D$。$f(x,y)$ 在 $D$ 上有连续的一阶偏导数及有界的二阶偏导数。今用 $\varphi=\varphi(P_1,P)$ 表示曲面在 $P(x,y)\in D$，$P_1(x_1,y_1)\in D$ 两点法线之间夹角。试证：当 $P$ 与 $P_1$ 充分接近时，$\varphi(P_1,P)$ 满足 А. М. Ляпунов（Lyapunov）不等式：
+\[
+\varphi(P_1,P)\leq c\rho(P_1,P),\quad P_1,P\in D,
+\]
+其中 $c$ 为常数，$\rho(P_1,P)$ 表示 $P_1$ 与 $P$ 之间的距离。
+
+\BookLead{分析} 我们只要证明 $\varphi\leq\dfrac{\pi}{2}\sin\varphi\leq c\rho(P_1,P)$ 即可。已知 $0\leq\varphi\leq\dfrac{\pi}{2}$ 时，第一个不等式成立（$\left(0,\dfrac\pi2\right)$ 内 $\dfrac{\sin x}{x}\searrow\dfrac{2}{\pi}$）。现只需证明第二个不等式。
+
+\BookLead{证} 法向量为 $\mathbf n(P)=(f_x'(P),f_y'(P),-1)$，$\mathbf n(P_1)=(f_x'(P_1),f_y'(P_1),-1)$。可见 $|\mathbf n(P)|\geq1$，$|\mathbf n(P_1)|\geq1$。故
+\[
+\begin{aligned}
+\sin^2\varphi
+&=\frac{|\mathbf n(P_1)\times\mathbf n(P)|^2}{|\mathbf n(P_1)|^2|\mathbf n(P)|^2}
+\leq|\mathbf n(P_1)\times\mathbf n(P)|^2\\
+&=\left|\begin{vmatrix}
+\mathbf i&\mathbf j&\mathbf k\\
+f_x'(P_1)&f_y'(P_1)&-1\\
+f_x'(P)&f_y'(P)&-1
+\end{vmatrix}\right|^2
+\end{aligned}
+\]

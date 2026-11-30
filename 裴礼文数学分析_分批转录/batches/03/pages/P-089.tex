@@ -1,0 +1,48 @@
+\SourcePage{089}{71}
+\[
+\frac{0 + a_2 + a_4 + \cdots + a_{2n}}{(0+1) + (2+3) + \cdots + (2n+2n+1)}.
+\]
+
+\BookHeading{七、递推极限的直接法}
+
+\BookLead{要点} 递推数列如果有极限，且递推公式满足相应的极限运算法则，在递推公式里两端同时求极限,可得到关于极限值的方程式. 因此，只需逐一检验:该数列是否趋向此方程的实根? ——是,则数列收敛,并且此实根就是所求的极限(值);否则数列发散.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.5.21}\textsuperscript{new}\,\textbf{例 1.5.21}\quad 设  $x_0 \in \left(1, \frac{3}{2}\right), x_1 = x_0^2, x_{n+1} = \sqrt{x_n} + \frac{x_{n-1}}{2}, n = 1, 2, \cdots,$  求证数列  $\{x_n\}$  收敛,并求极限. (中国科学技术大学)
+
+\BookLead{思想} 假设  $\lim_{n\to\infty}x_n\overset{\text{存在}}=a,$  在原式里取极限得  $a = \sqrt{a} + \frac{a}{2} $。 解方程得  $a = 4$  和  $a = 0 $。 但  $\forall n: x_n \geq 1,$  故  $a \neq 0 $。 只需验证是否有:  $\lim_{n \rightarrow \infty} |x_n - 4| = 0 $。
+
+\BookLead{解 I} 记 $e_n=|x_n-4|$。由 $x_0,x_1>1$ 及递推式，归纳得 $x_n\geq1$。因此对 $n\geq2$，
+\[
+\begin{aligned}
+e_n
+&=\left|\sqrt{x_{n-1}}+\frac{x_{n-2}}2-4\right|\\
+&\leq\bigl|\sqrt{x_{n-1}}-2\bigr|+\frac{|x_{n-2}-4|}2\\
+&=\frac{|x_{n-1}-4|}{\sqrt{x_{n-1}}+2}+\frac{|x_{n-2}-4|}2
+\leq\frac13 e_{n-1}+\frac12 e_{n-2}.
+\end{aligned}
+\]
+令 $M=\max\{e_{n-1},e_{n-2}\}$，则 $e_n\leq\frac56 M$，且
+$e_{n+1}\leq\frac13e_n+\frac12e_{n-1}\leq\frac56 M$。
+每两步迭代这一估计，得
+\[
+\max\{e_{2k},e_{2k+1}\}\leq\left(\frac56\right)^k\max\{e_0,e_1\}\to0,
+\]
+故 $x_n\to4$。
+
+\BookLead{解 II} $1^\circ$ 用数学归纳法可证:  $1 < x_n < 4,$  且  $\{x_n\}\nearrow$。
+
+(事实上:已有:  $1 < x_0, x_1 < 4$ ; 若  $1 < x_{n-1}, x_n < 4,$  则
+
+\[
+x_{n+1} = \sqrt{x_n} + \frac{x_{n-1}}{2} > \sqrt{1} + \frac{1}{2} > 1, x_{n+1} = \sqrt{x_n} + \frac{x_{n-1}}{2} < \sqrt{4} + \frac{4}{2} = 4
+\]
+
+因此,  $1<x_n<4$，$\{x_n\}$ 有界。
+
+另一方面,由  $1 < x_0 < x_0^2 = x_1$  知:  $\frac{x_2}{x_1} = \frac{\sqrt{x_1} + \frac{x_0}{2}}{x_1} = \frac{3}{2x_0}\overset{x_0<3/2}{>}1,$  故  $x_1 < x_2 $ 
+
+设已证  $x_{n-2} < x_{n-1} < x_n,$  则有
+
+\[
+x_{n+1} - x_n = \left( \sqrt{x_n} + \frac{x_{n-1}}{2} \right) - \left( \sqrt{x_{n-1}} + \frac{x_{n-2}}{2} \right) = (\sqrt{x_n} - \sqrt{x_{n-1}}) + \left( \frac{x_{n-1}}{2} - \frac{x_{n-2}}{2} \right) > 0,
+\]

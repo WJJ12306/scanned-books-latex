@@ -1,0 +1,51 @@
+\SourcePage{552}{534}
+令  $\varphi(x) = \pi - x$ , 可得  $\alpha_n = 0, \beta_n = \frac{2}{n}$ , 这便得到式\BookLink{eq:5.4.24:1}{（1）}。
+
+\BookExample{5.4.25} 设  $f(x)$  是以  $2\pi$  为周期的连续函数,
+
+\[
+V_n(x) \equiv \frac{(2n)!!}{2\pi(2n-1)!!} \int_{-\pi}^{\pi} f(t) \cos^{2n} \frac{t-x}{2} dt,
+\]
+
+证明:  $V_n(x) \rightrightarrows f(x)$  (当  $n \rightarrow \infty$  时) 于  $[-\pi, \pi]$  上.
+
+\BookLead{方法} 与收敛定理的证法类似.
+
+\BookLead{证} 令  $t - x = u$ , 则
+
+\[
+\begin{aligned} V_n(x) &= \frac{(2n)!!}{2\pi(2n-1)!!} \int_{-\pi-x}^{\pi-x} f(x+u) \cos^{2n} \frac{u}{2} du \\ &= \frac{(2n)!!}{2\pi(2n-1)!!} \int_{-\pi}^{\pi} f(x+u) \cos^{2n} \frac{u}{2} du \\ &= \frac{(2n)!!}{2\pi(2n-1)!!} \int_0^{\pi} [f(x+u) + f(x-u)] \cos^{2n} \frac{u}{2} du. \end{aligned}
+\]
+
+利用 Wallis 公式或分部积分可得  $\int_0^{\pi} \cos^{2n} \frac{x}{2} dx = \frac{(2n-1)!!}{(2n)!!} \pi$ . 因此有单位分解： 
+
+\[
+1=\frac{(2n)!!}{\pi(2n-1)!!} \int_0^{\pi} \cos^{2n} \frac{u}{2} du,
+\]
+
+故
+\[
+f(x) = \frac{(2n)!!}{2\pi(2n-1)!!} \int_0^{\pi} 2f(x) \cos^{2n} \frac{u}{2} du,
+\]
+
+从而
+
+\[
+\begin{aligned} &|V_n(x) - f(x)| \\ &= \frac{(2n)!!}{2\pi(2n-1)!!} \left| \int_0^{\pi} [f(x+u) + f(x-u) - 2f(x)] \cos^{2n} \frac{u}{2} du \right|. \end{aligned}\BookTag{5.4.25}{1}
+\]
+
+记  $\varphi(x, u) \equiv f(x+u) + f(x-u) - 2f(x)$ . 因  $f(x)$  在  $[-2\pi,2\pi]$  上连续, 所以一致连续.
+
+故  $\forall \varepsilon > 0, \exists \delta > 0$  ( $\delta < \pi$ ), 使得当  $|x' - x''| < \delta$  时有  $|f(x') - f(x'')| < \frac{\varepsilon}{4}$ . 于是当
+
+ $x\in[-\pi,\pi], 0 < |u| < \delta$  时, 有
+
+\[
+|\varphi(x, u)| \leq |f(x+u) - f(x)| + |f(x-u) - f(x)| < \frac{\varepsilon}{2}.
+\]
+
+由此
+
+\[
+\begin{aligned} &\frac{(2n)!!}{2\pi(2n-1)!!} \left| \int_0^{\delta} \varphi(x, u) \cos^{2n} \frac{u}{2} du \right| \\ &\leq \frac{(2n)!!}{2\pi(2n-1)!!} \int_0^{\delta} |\varphi(x, u)| \cos^{2n} \frac{u}{2} du < \frac{\varepsilon}{2} \frac{(2n)!!}{2\pi(2n-1)!!} \int_0^{\delta} \cos^{2n} \frac{u}{2} du \end{aligned}
+\]

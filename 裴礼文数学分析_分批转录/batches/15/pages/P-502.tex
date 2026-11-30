@@ -1,0 +1,61 @@
+\SourcePage{502}{484}
+\BookExample{5.3.6} 求级数  $\sum_{n=1}^{\infty} n^{n^2} x^{n^3}$  的收敛范围。
+
+\BookLead{解 I} 根据级数添加若干值为 0 的项,不影响级数的敛散性及和的值,我们可令
+
+\[
+a_k = \begin{cases} n^{n^2}, & \text{当 } k = n^3 \text{ 时,} \\ 0, & \text{当 } k \neq n^3 \text{ 时} \end{cases} \quad (k = 1, 2, \dots).
+\]
+
+如此
+
+\[
+\sum_{n=1}^{\infty} n^{n^2} x^{n^3} = \sum_{k=1}^{\infty} a_k x^k,
+\]
+
+这时
+
+\[
+R^{-1} = \varlimsup_{k\to\infty}\sqrt[k]{|a_k|} = \lim_{n \rightarrow \infty} \sqrt[n^3]{n^{n^2}} = \lim_{n \rightarrow \infty} \sqrt[n]{n} = 1.
+\]
+
+又因  $x = \pm 1$  时,原级数之通项  $(\pm 1)^{n^3} n^{n^2} \not\rightarrow 0$  ( $n \rightarrow \infty$ ),故该级数收敛范围为  $(-1, 1)$ 。
+
+\BookLead{解 II} 将原级数看作函数项级数,用根式判别法. 因
+
+\[
+\lim_{n \rightarrow \infty} \sqrt[n]{|n^{n^2} x^{n^3}|} = \begin{cases} +\infty, & \text{当 } |x| \geq 1 \text{ 时,} \\ 0, & \text{当 } |x| < 1 \text{ 时,} \end{cases}
+\]
+
+所以收敛范围为  $(-1, 1)$ .  $|x| < 1$  时的极限可由如下不等式看出:
+
+\[
+0 \leq \sqrt[n]{|n^{n^2} x^{n^3}|} = \left(n|x|^n\right)^n \leq \left( \frac{1}{2} \right)^n \quad (\text{当 } n \text{ 充分大时成立}).
+\]
+\BookExample{5.3.7} 求  $\sum_{n=1}^{\infty} \frac{x^{n^2}}{2^n}$  的收敛范围。
+
+\BookLead{解} 将原级数看作函数项级数,
+
+\[
+\lim_{n \rightarrow \infty} \sqrt[n]{|u_n|} = \lim_{n \rightarrow \infty} \sqrt[n]{\frac{|x^{n^2}|}{2^n}} = \lim_{n \rightarrow \infty} \frac{|x|^n}{2} = \begin{cases} 0, & |x| < 1, \\ \frac{1}{2}, & x = \pm 1, \\ +\infty, & |x| > 1. \end{cases}
+\]
+
+按根式判别法的极限形式,可知原级数的收敛范围为  $[-1, 1]$ 。
+
+\BookHeading{c. 利用收敛半径求极限}
+
+\BookExample*{5.3.8} 设数列  $\{a_n\}$  满足条件  $\varlimsup_{n\to\infty}\sqrt[n]{|a_n|} = 1$ , 记其部分和为  $S_n = \sum_{k=0}^n a_k$ , 试证  $\varlimsup_{n\to\infty}\sqrt[n]{|S_n|} = 1$ 。
+
+\BookLead{分析} 我们的问题等价于已知级数  $\sum_{n=0}^{\infty} a_n x^n$  的收敛半径  $R = 1$ , 求证级数
+
+\[
+\sum_{n=0}^{\infty} S_n x^n = \sum_{n=0}^{\infty} (a_0 + a_1 + \dots + a_n) x^n
+\]
+
+的收敛半径  $R_1 = 1$ . 换句话说要证明  $R_1 = R$ . 我们看到
+
+1° 根据级数乘法知,当  $|x| < 1$  时,
+
+\[
+\sum_{n=0}^{\infty} x^n \cdot \sum_{n=0}^{\infty} a_n x^n = \sum_{n=0}^{\infty} (a_0 + a_1 + \dots + a_n) x^n = \sum_{n=0}^{\infty} S_n x^n.\BookTag{5.3.8}{1}
+\]

@@ -1,0 +1,54 @@
+\SourcePage{650}{632}%
+时,  $T(\boldsymbol x)$  在  $D$  上有连续的二阶偏导数, 且  $T(\boldsymbol x)$  的 Jacobi 矩阵  $JT(\boldsymbol x)$  是正定的. 试证  $T: D \rightarrow \mathbf{R}^2$  为单射. (北京大学)
+
+\BookLead{提示} 记  $T$  为:  $(x, y) \rightarrow (u, v) = (f(x, y), g(x, y))$ , 其中  $(x,y)\in D \subset \mathbf{R}^2$ ,  $(u, v) \in \mathbf{R}^2$ .  $T$  为单射, 意即: “若  $P_0 \neq P_1$ , 则  $T(P_0) \neq T(P_1)$ .” 或等价地: “若  $T(P_0) = T(P_1)$ , 则  $P_0 = P_1$ .”
+
+\BookLead{证} (反证法) 假设  $D$  中有两个不同的点  $P_0(x_0, y_0), P_1(x_1, y_1)$ , 但  $T(P_0) = T(P_1)$ . 即
+
+\[
+u_0 = f(x_0, y_0) = f(x_1, y_1) = u_1, \quad v_0 = g(x_0, y_0) = g(x_1, y_1) = v_1. \BookTag{6.4.9}{1}
+\]
+
+1° 因  $D$  为凸域, 所连线段  $\overline{P_0 P_1} \subset D$ .  $\overline{P_0 P_1}$  的方程可写为
+
+\[
+\begin{cases} x = x_0 + \lambda(x_1 - x_0), \\ y = y_0 + \lambda(y_1 - y_0), \end{cases} \quad \lambda \in [0, 1].
+\]
+
+ $\lambda = 0$  对应  $P_0(x_0, y_0) \rightarrow T(P_0) = (u_0, v_0)$ .
+
+ $\lambda = 1$  对应  $P_1(x_1, y_1) \rightarrow T(P_1) = (u_1, v_1) \overset{\text{式\BookLink{eq:6.4.9:1}{(1)}}}{=} (u_0, v_0) = T(P_0)$ .
+
+ $\lambda \in (0, 1)$  对应  $P_\lambda(x_0 + \lambda(x_1 - x_0), y_0 + \lambda(y_1 - y_0)) \rightarrow T(P_\lambda) \overset{\text{记}}{=} (u_\lambda, v_\lambda)$ .
+
+作辅助函数:
+
+\[
+\begin{aligned} F(\lambda) &= (x_1 - x_0)f(P_\lambda) + (y_1 - y_0)g(P_\lambda) \\ &= (x_1 - x_0)f[x_0 + \lambda(x_1 - x_0), y_0 + \lambda(y_1 - y_0)] + \\ &\quad (y_1 - y_0)g[x_0 + \lambda(x_1 - x_0), y_0 + \lambda(y_1 - y_0)]. \end{aligned} \BookTag{6.4.9}{2}
+\]
+
+因为  $D$  为凸域, 故线段  $\overline{P_0 P_1} \subset D$ ,  $P_\lambda \in \overline{P_0 P_1} \subset D$  ( $\lambda \in [0, 1]$ ). 式\BookLink{eq:6.4.9:2}{(2)}表明:  $F(\lambda)$  是  $[0, 1]$  上一元函数, 且
+
+\[
+F(0) = (x_1 - x_0)f(x_0, y_0) + (y_1 - y_0)g(x_0, y_0) = (x_1 - x_0)u_0 + (y_1 - y_0)v_0,
+\]
+
+\[
+F(1) = (x_1 - x_0)f(x_1, y_1) + (y_1 - y_0)g(x_1, y_1) = (x_1 - x_0)u_1 + (y_1 - y_0)v_1.
+\]
+
+又从式\BookLink{eq:6.4.9:1}{(1)}看出:  $F(0) = F(1)$ , 可见  $F(\lambda)$  在  $[0, 1]$  上满足 Lagrange 定理条件. 故  $\exists \xi \in (0, 1)$ , 使得  $F'(\xi) = 0$ . 利用式\BookLink{eq:6.4.9:2}{(2)}, 求导得
+
+\[
+\begin{aligned} &(x_1 - x_0)[f_x'(P_\xi)(x_1 - x_0) + f_y'(P_\xi)(y_1 - y_0)] + \\ &(y_1 - y_0)[g_x'(P_\xi)(x_1 - x_0) + g_y'(P_\xi)(y_1 - y_0)] = 0, \end{aligned} \BookTag{6.4.9}{3}
+\]
+
+其中  $P_\xi(x_0 + \xi(x_1 - x_0), y_0 + \xi(y_1 - y_0)) \in \overline{P_0 P_1} \subset D$ . 借助矩阵乘法, 式\BookLink{eq:6.4.9:3}{(3)}可写为如下二次型:
+
+\[
+((x_1 - x_0), (y_1 - y_0)) \begin{pmatrix} f_x'(P_\xi) & f_y'(P_\xi) \\ g_x'(P_\xi) & g_y'(P_\xi) \end{pmatrix} \begin{pmatrix} x_1 - x_0 \\ y_1 - y_0 \end{pmatrix} = 0,
+\]
+
+其中  $P_0, P_1 \in D$  是两不同之点, 故  $(x_1 - x_0)$  和  $(y_1 - y_0)$  不同时为 0. 因此，非零向量 $(x_1-x_0,y_1-y_0)$ 使上述二次型为零，这与 Jacobi 矩阵正定矛盾。（证毕。）
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.4.10}\textsuperscript{new}\,\textbf{例 6.4.10}\quad 假设:  $D \subset \mathbf{R}^2$  是凸区域, 函数  $u = u(x, y), v = v(x, y)$  在区域  $D$  上

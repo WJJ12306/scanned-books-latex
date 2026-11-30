@@ -1,0 +1,55 @@
+\SourcePage{069}{51}
+记
+\begin{equation*}
+\alpha_n\equiv\frac{f(x+nT)-f(x+(n-1)T)}{g(x+nT)-g(x+(n-1)T)}-l,
+\BookTag{thm:1.4:1p}{4}
+\end{equation*}
+则
+\[
+\begin{aligned}
+&f(x+nT)\\
+&=f(x+(n-1)T)+[g(x+nT)-g(x+(n-1)T)](\alpha_n+l)
+\quad\text{（反复使用此式）}\\
+&=f(x+(n-2)T)+[g(x+(n-1)T)-g(x+(n-2)T)](\alpha_{n-1}+l)\\
+&\quad+[g(x+nT)-g(x+(n-1)T)](\alpha_n+l)\\
+&=\cdots\\
+&=f(x+T)+[g(x+2T)-g(x+T)](\alpha_2+l)+[g(x+3T)-g(x+2T)](\alpha_3+l)\\
+&\quad+\cdots+[g(x+nT)-g(x+(n-1)T)](\alpha_n+l)\\
+&=f(x+T)+\alpha_2[g(x+2T)-g(x+T)]+\cdots\\
+&\quad+\alpha_n[g(x+nT)-g(x+(n-1)T)]+l[g(x+nT)-g(x+T)],
+\end{aligned}
+\]
+再除以 $g(x+nT)$，减去 $l$，得
+\[
+\begin{aligned}
+&\left|\frac{f(x+nT)}{g(x+nT)}-l\right|\\
+&\le\left|\frac{f(x+T)-lg(x+T)}{g(x+nT)}\right|
+  +\frac1{|g(x+nT)|}\bigl[|\alpha_2||g(x+2T)-g(x+T)|+\cdots\\
+&\hspace{9em}+|\alpha_n||g(x+nT)-g(x+(n-1)T)|\bigr].
+\end{aligned}
+\]
+由\BookLink{eq:thm:1.4:1p:2}{式（2）}知 $|\alpha_k|<\dfrac{\varepsilon}2\ (k=1,2,\dots,n)$，注意定理条件 1），
+\[
+\begin{aligned}
+\text{上式右端}
+&\le\left|\frac{f(x+T)-lg(x+T)}{g(x+nT)}\right|
++\frac{\varepsilon}2\left|\frac{g(x+nT)-g(x+T)}{g(x+nT)}\right|\\
+&\le\left|\frac{f(x+T)-lg(x+T)}{g(x+nT)}\right|+\frac{\varepsilon}2.
+\end{aligned}
+\]
+按条件，$f(x+T)-lg(x+T)$ 在 $[A,A+T]$ 上有界，即 $\exists M>0$，使得 $|f(x+T)-lg(x+T)|\le M$。
+
+于是
+\[
+\text{上式右端}\le\frac M{|g(x+nT)|}+\frac{\varepsilon}2.
+\]
+但 $g(x)\to+\infty\ (x\to+\infty)$，故 $\exists N>0$，当 $n>N$ 时有 $\dfrac M{|g(x+nT)|}<\dfrac{\varepsilon}2$（对 $x\in[A,A+T]$ 一致）。所以
+\[
+\left|\frac{f(x+nT)}{g(x+nT)}-l\right|<\frac{\varepsilon}2+\frac{\varepsilon}2=\varepsilon.
+\]
+
+\phantomsection\label{sol:thm:1.4:1p:2}2\ensuremath{^\circ} 因 $\displaystyle\lim_{x\to+\infty}g(x)=+\infty$，
+$\displaystyle\lim_{x\to+\infty}\frac{f(x+T)-f(x)}{g(x+T)-g(x)}=+\infty$，
+故 $\forall M>0$，可取 $A>a$，当 $x\ge A$ 时，$g(x)>0$，
+$\dfrac{f(x+T)-f(x)}{g(x+T)-g(x)}>2M$。
+从而 $\forall n\in\mathbb N$，有

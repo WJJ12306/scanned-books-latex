@@ -1,0 +1,75 @@
+\SourcePage{733}{715}
+（其中 $\lambda=\max_{i=1,2,\dots,n}|\Delta x_i|$，$\Lambda=\max_{\substack{i=1,2,\dots,n\\j=1,2,\dots,m}}\{|\Delta x_i|,|\Delta y_j|\}$）。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.2.2:2}\textsuperscript{new}\,\ensuremath{\ast}\,\textbf{练习 2}\quad
+设 $f(x)$ 是 $\mathbb{R}$ 上的有界连续函数，$h>0$，
+\[
+g(x)=\frac{1}{h^2}\int_{-\frac h2}^{\frac h2}\int_{-\frac h2}^{\frac h2} f(x+u+v)\,du\,dv.
+\]
+试证：$g(x)$ 有二阶连续导数，且
+\[
+\|g-f\|\leq\omega_2(f,g),
+\]
+其中
+\[
+\begin{aligned}
+\|g-f\|&=\sup_{-\infty<x<+\infty}|g(x)-f(x)|,\\
+\omega_2(f,g)&=\sup_{\substack{-\infty<x<+\infty\\0<\xi^*<h}}
+|f(x+\xi^*)+f(x-\xi^*)-2f(x)|.
+\end{aligned}
+\]
+
+\BookLead{证} 1°
+\[
+g(x)\overset{\text{令 }t=x+u+v}{=}
+\frac{1}{h^2}\int_{-\frac h2}^{\frac h2}dv\int_{x+v-\frac h2}^{x+v+\frac h2}f(t)\,dt
+\overset{\text{令 }s=x+v}{=}
+\frac{1}{h^2}\int_{x-\frac h2}^{x+\frac h2}ds\int_{s-\frac h2}^{s+\frac h2}f(t)\,dt,
+\]
+\[
+\begin{aligned}
+g'(x)&=\frac{1}{h^2}\left[
+\int_{(x+\frac h2)-\frac h2}^{(x+\frac h2)+\frac h2}f(t)\,dt
+-\int_{(x-\frac h2)-\frac h2}^{(x-\frac h2)+\frac h2}f(t)\,dt\right]\\
+&=\frac{1}{h^2}\left(\int_x^{x+h}f(t)\,dt-\int_{x-h}^{x}f(t)\,dt\right),\\
+g''(x)&=\frac{1}{h^2}[f(x+h)+f(x-h)-2f(x)].
+\end{aligned}
+\]
+$g(x)$ 有连续二阶导数获证。
+
+2° 注意：
+$\dfrac{1}{h^2}\int_{-\frac h2}^{\frac h2}\int_{-\frac h2}^{\frac h2}\,du\,dv=1$，
+因此，$f(x)=\dfrac{1}{h^2}\int_{-\frac h2}^{\frac h2}\int_{-\frac h2}^{\frac h2}f(x)\,du\,dv$，
+\[
+g(x)-f(x)=\frac{1}{h^2}\int_{-\frac h2}^{\frac h2}\int_{-\frac h2}^{\frac h2}(f(x+u+v)-f(x))\,du\,dv.
+\]
+（类似上题）令 $u=\frac{\xi+\eta}{2},\,v=\frac{\xi-\eta}{2}$（$u+v=\xi,\,u-v=\eta$），
+\[
+|J|=\left|\frac{\partial(u,v)}{\partial(\xi,\eta)}\right|=\left|-\frac12\right|=\frac12.
+\]
+于是，$-\frac h2\leq u\leq\frac h2,\,-\frac h2\leq v\leq\frac h2\ \overset{\text{对应}}{\longleftrightarrow}-h\leq\xi\pm\eta\leq h$，积分区域（如\BookLink{fig:7.2.2}{图 7.2.2}）：
+\[
+\begin{gathered}
+\{(\xi,\eta)\mid -h\leq\eta\leq0,\,-h-\eta\leq\xi\leq h+\eta\}\ \cup\\
+\{(\xi,\eta)\mid 0\leq\eta\leq h,\,-h+\eta\leq\xi\leq h-\eta\}.
+\end{gathered}
+\]
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.2}
+\includegraphics[width=.28\linewidth]{figures/redrawn/fig-7.2.2.pdf}\\
+{\small 图 7.2.2}
+\end{minipage}
+\end{center}
+故
+\[
+\begin{aligned}
+g(x)-f(x)
+&=\frac{1}{2h^2}\int_{-h}^0d\eta\int_{-h-\eta}^{h+\eta}(f(x+\xi)-f(x))\,d\xi\\
+&\quad+\frac{1}{2h^2}\int_0^h d\eta\int_{-h+\eta}^{h-\eta}(f(x+\xi)-f(x))\,d\xi\\
+&=I_1+I_2,
+\end{aligned}
+\]
+其中%
+

@@ -1,0 +1,74 @@
+\SourcePage{587}{569}
+本书各类读者;第五段主要针对数学院系学生。
+
+\BookHeading{\BookPrintMark{☆} 一、偏导数的计算}
+
+\BookLead{要点}
+\[
+f_x'(a,b) = \left[ \frac{d}{dx} f(x, b) \right]_{x=a}.
+\]
+
+
+若  $f$  在  $(a, b)$  与  $(a, b)$  的附近用不同的初等函数给出, 则需用定义通过极限来计算。
+
+\BookExample{6.2.1} 设 
+\[
+f(x, y) = \begin{cases} xy \frac{x^2 - y^2}{x^2 + y^2}, & (x, y) \neq (0, 0), \\ 0, & (x, y) = (0, 0), \end{cases}
+\]
+
+试求  $f_{xy}''(0,0)$ 与 $f_{yx}''(0,0)$ 。(北京师范大学)
+
+\BookLead{解}
+\[
+f'_x(x, y) = \begin{cases} y \frac{x^4 + 4x^2y^2 - y^4}{(x^2 + y^2)^2}, & (x, y) \neq (0, 0), \\ 0, & (x, y) = (0, 0). \end{cases}
+\]
+
+由此 
+\[
+f'_x(0, y) = \begin{cases} -y, & y \neq 0, \\ 0, & y = 0 \end{cases} = -y.
+\]
+
+
+所以  $f_{xy}''(0,0)=[f_x'(0,y)]_y'|_{y=0}=-1$ 。类似可得  $f_{yx}''(0,0)=1$ 。
+
+\BookLead{注} 该例说明混合偏导数一般来说与求导次序有关。
+
+\BookHeading{\BookPrintMark{☆} 二、复合函数微分法（链式法则）}
+
+\BookExample{6.2.2} 设  $u(x, y)$  的所有二阶偏导数都连续,  $\frac{\partial^2 u}{\partial x^2} - \frac{\partial^2 u}{\partial y^2} = 0$ 。
+
+\[
+u(x, 2x) = x, \quad u'_x(x, 2x) = x^2.
+\]
+
+试求  $u''_{xx}(x, 2x)$ ,  $u''_{xy}(x, 2x)$ ,  $u''_{yy}(x, 2x)$ 。(南开大学)
+
+\BookLead{解} 已知  $u(x, 2x) = x$ , 对  $x$  求导, 可得  $u'_x(x, 2x) + u'_y(x, 2x) \cdot 2 = 1$ 。
+
+已知  $u'_x(x, 2x) = x^2$ , 因此有  $u'_y(x, 2x) = \frac{1-x^2}{2}$ 。此式对  $x$  求导得
+
+\[
+u_{yx}''(x,2x)+2u_{yy}''(x,2x)=-x.\BookTag{6.2.2}{1}
+\]
+
+ $u'_x(x, 2x) = x^2$  对  $x$  求导得
+
+\[
+u_{xx}''(x,2x)+2u_{xy}''(x,2x)=2x.\BookTag{6.2.2}{2}
+\]
+
+\BookLink{eq:6.2.2:1}{（1）}、\BookLink{eq:6.2.2:2}{（2）}与已知关系 $u_{xx}''-u_{yy}''=0$ 联立，注意到二阶偏导数连续，故 $u_{xy}''=u_{yx}''$ , 得
+
+\[
+u''_{xx}(x, 2x) = u''_{yy}(x, 2x) = -\frac{4}{3}x, \quad u''_{xy}(x, 2x) = u''_{yx}(x, 2x) = \frac{5}{3}x.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:6.2.2:1}\textsuperscript{new}\,\textbf{练习}\quad 已知 $f(x,y)$ 有二阶连续偏导数，且在所讨论的不含 $0$ 的开区间内，
+
+\[
+f(x, x^2) = x^2, \quad f'_x(x, x^2) = 4x, \quad f_{xx}''(x,x^2)=2x^2 f_{yy}''(x,x^2).
+\]
+
+计算  $4f_y'(x,x^2)-f_{xx}''(x,x^2)+x^2f_{yy}''(x,x^2)$  之值。
+
+\BookLead{解} （因  $f''$  连续)  $f(x, x^2) = x^2$  同时对  $x$  求导, 得

@@ -1,0 +1,28 @@
+\SourcePage{643}{625}
+$(x, y) = (x, f(\sin x - 2))$ 时）。根据隐函数存在定理,  $F(x, y) = 0$  确定唯一隐函数  $y = f(\sin x - 2)$ , 此函数连续而且可微。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.4.2}\textsuperscript{new}\,\textbf{例 6.4.2}\quad 记  $F(x, y) = \sum_{n=1}^{\infty} nye^{-n(x+y)}$ , 是否存在  $a > 0$  和唯一的函数  $h(x)$ :  $h(x)$  在  $(1 - a, 1 + a)$  上可导, 且  $h(1) = 0$ , 使得  $F(x, h(x)) = 0$ 。(北京大学)
+
+题意是:用级数定义的函数  $F(x, y) = \sum_{n=1}^{\infty} nye^{-n(x+y)}$  在点  $p(1, 0)$  的邻域里, 方程  $F(x, y) = 0$  是否能唯一确定可导的隐函数  $y = h(x)$  满足  $h(1) = 0$ ,  $F(x, h(x)) = 0$ 。因此, 任务是检验隐函数存在定理的条件是否能满足。
+
+\BookLead{解} 1° (零值函数满足方程.) 当  $y = 0$  时,  $\sum_{n=1}^{\infty} nye^{-n(x+y)} \equiv 0$ . 故点  $p(1, 0)$  满足方程:  $F(1, 0) = 0$ . 另外, 零值函数  $y = h(x) \equiv 0$  显然处处满足方程  $F(x, h(x)) \equiv 0$ , 且  $h(1) = 0$ . (因此存在性已被证明, 下面只需证明唯一性.)
+
+2° (证明和函数  $F(x, y)$  连续.) 因通项连续, 只需证明“ $\sum_{n=1}^{\infty} nye^{-n(x+y)}$  在点  $p(1, 0)$  的某邻域里一致收敛”. 事实上, 取  $0 < \alpha < \frac{1}{2}$ , 在点  $p(1, 0)$  的邻域:  $U(p, \alpha) = \{(x, y) \mid |x - 1| < \alpha, |y| < \alpha\}$  里,  $x + y > 1 - 2\alpha > 0$ , 因此, 通项的绝对值:
+
+\[
+\begin{aligned} |nye^{-n(x+y)}| &\leq |n\alpha e^{-n(1-2\alpha)}| = \frac{n\alpha}{\sum_{k=0}^{\infty} \frac{n^k(1-2\alpha)^k}{k!}} \text{ (分母中, } k \neq 3 \text{ 的项删除)} \\ &\leq \frac{6\alpha}{n^2(1-2\alpha)^3} \text{ (} \forall (x, y) \in U(p, \alpha) \text{).} \end{aligned}
+\]
+
+而  $\sum_{n=1}^{\infty} \frac{6\alpha}{n^2(1-2\alpha)^3}$  收敛, 所以  $\sum_{n=1}^{\infty} nye^{-n(x+y)}$  在邻域  $U(p, \alpha)$  里一致收敛.  $F(x, y)$  连续.
+
+3° 类似地, 逐项求导后的级数也在  $U(p, \alpha)$  里一致收敛, 因此可以逐项求导(实际上可逐项求导任意多次), 且
+
+\[
+F'_y(1, 0) = \sum_{n=1}^{\infty} [ne^{-n(x+y)} - n^2ye^{-n(x+y)}] \Big|_{x=1, y=0} = \sum_{n=1}^{\infty} ne^{-n} > 0.
+\]
+
+隐函数存在定理的条件全部满足, 将 $\alpha$ 取得充分小，则由 $F'_y$ 的连续性知，在邻域 $U(p,\alpha)$ 里 $F(x,y)$ 对 $y$ 严格递增, 只能有唯一的隐函数(也就是前面指出的零函数):  $y = h(x) \equiv 0$  ( $1 - \alpha < x < 1 + \alpha$ ).
+
+\BookLead{练习}\label{exercise:ex:6.4.2:1} 设函数  $f(x, y)$  及其一阶偏导数在  $(0, 1)$  附近存在, 连续, 且  $f'_y(0, 1) \neq 0$ , 又  $f(0, 1) = 0$ , 证明:  $f\left(x, \int_0^t \sin x\,dx\right) = 0$  在点  $\left(0, \frac{\pi}{2}\right)$  附近确定一单值函数  $t = \varphi(x)$ , 并求  $\varphi'(0)$ . (南京大学)
+
+\BookLead{提示} 验证  $F(x, t) = f\left(x, \int_0^t \sin \tau d\tau\right) = f(x, 1 - \cos t)$  在点  $(x, t) = \left(0, \frac{\pi}{2}\right)$  的邻域里满足隐函数存在定理的条件.

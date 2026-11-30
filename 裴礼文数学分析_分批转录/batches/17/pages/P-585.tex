@@ -1,0 +1,56 @@
+\SourcePage{585}{567}
+\BookLead{再提示} (证(4)) 因  $\forall \varepsilon > 0, \exists \delta > 0,$  (取  $\delta < \delta_1$ ), 当  $|x - x_0| < \delta, |y - y_0| < \delta$  时,
+
+\[
+A - \varepsilon < f(x, y) < A + \varepsilon,
+\]
+
+在此不等式里令  $y \rightarrow y_0$  取极限, 记  $\lim_{y\to y_0}f(x,y)=g(x)$ , 得
+
+\[
+A - \varepsilon \leq g(x) \leq A + \varepsilon \quad (\forall x: |x - x_0| < \delta),
+\]
+
+此即表明  $A = \lim_{x\to x_0}g(x)=\lim_{x\to x_0}\lim_{y\to y_0} f(x, y)$ . 证毕.
+
+\BookHeading{＊多元连续函数}
+
+\BookExercise[]{6.1.11} 设  $f(x, y)$  在  $G = \{(x, y) : x^2 + y^2 < 1\}$  上有定义, 若 1)  $f(x, 0)$  在点  $x = 0$  处连续; 2)  $f_y'(x,y)$ 在  $G$  上有界, 证明  $f(x, y)$  在  $(0, 0)$  处连续. (北京大学)
+
+\BookLead{提示} 可参看\BookLink{ex:6.1.23}{例 6.1.23}. 并注意由条件 2) 可推出  $f(x, y)$  对  $y$  满足 Lipschitz 条件, 关于  $x$  一致.
+
+\BookLead{再提示} 由条件 1) 知:  $\forall \varepsilon > 0, \exists \delta_1 > 0$ , 当  $|x| < \delta_1$  时,  $|f(x, 0) - f(0, 0)| < \frac{\varepsilon}{2}$ .
+
+由条件 2) 知:  $\exists M > 0$ , 使  $|f_y'(x,y)| \leq M, (x, y) \in G$ ,
+
+\[
+|f(x, y) - f(x, 0)| = |f_y'(x,\xi)| |y - 0| \leq M |y|.
+\]
+
+取  $\delta = \min\left\{\frac{\varepsilon}{2M}, \delta_1\right\}$ , 则当  $|x| < \delta, |y| < \delta$  时, 有
+
+\[
+|f(x, y) - f(0, 0)| \leq |f(x, y) - f(x, 0)| + |f(x, 0) - f(0, 0)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+\BookExercise[]{6.1.12} 设  $f(x, y)$  在有界闭区域  $D \subseteq \mathbb{R}^2$  上连续, 试证：任取值域 $f(D)$ 内的数列 $\{u_n\}_{n=1}^{\infty}$，存在收敛子列 $\{u_{n_k}\}$  及点  $(x_0, y_0) \in D$ , 使得  $\lim_{k \rightarrow \infty} u_{n_k} = f(x_0, y_0)$ . (华中师范大学)
+
+\BookLead{提示} $\forall u_n, \exists (x_n, y_n) \in D$ , 使  $f(x_n, y_n) = u_n$ , 再利用致密性原理.
+
+\BookLead{再提示} 点列 $\{(x_n,y_n)\}$ 有收敛子列 $\{(x_{n_k},y_{n_k})\}$ , 记  $\lim_{k \rightarrow \infty} (x_{n_k}, y_{n_k}) = (x_0, y_0) \in D$ , 则由  $f$  的连续性知  $u_{n_k} = f(x_{n_k}, y_{n_k}) \rightarrow f(x_0, y_0)$  (当  $k \rightarrow \infty$  时).
+
+\BookExercise[\BookPrintMark{☆} ]{6.1.13} 设  $f(x, y)$  在矩形  $D: -a \leq x \leq a, -b \leq y \leq b (a > 0, b > 0)$  上分别是  $x$  和  $y$  的连续函数, 而且  $f(0, 0) = 0$ . 试证: 若当  $x$  固定时,  $f(x, y)$  是  $y$  的严格递减函数, 则存在  $\delta > 0$ , 使对每个  $x \in (-\delta, \delta)$  有  $y \in (-b, b)$  满足  $f(x, y) = 0$ . (西南大学)
+
+\BookLead{提示} 参看\BookLink{ex:6.1.22}{例 6.1.22}.
+
+\BookLead{再提示} 因 $f(0,0)=0$ 且 $f(0,y)$ 严格递减，得 $f(0,b)<0<f(0,-b)$。由关于 $x$ 的连续性，存在 $\delta\in(0,a)$，使 $-\delta<x<\delta$ 时 $f(x,b)<0<f(x,-b)$。再由关于 $y$ 的连续性，可取 $y\in(-b,b)$ 使 $f(x,y)=0$。 
+
+\BookExercise[\BookPrintMark{☆} ]{6.1.14} 设  $u = f(x, y, z)$  在闭立方体  $a \leq x \leq b, a \leq y \leq b, a \leq z \leq b$  上连续, 令  $\varphi(x) = \max_{a\leq y\leq b}\min_{a\leq z\leq b} f(x, y, z)$ , 试证:  $\varphi(x)$  在  $[a, b]$  上连续. (辽宁师范大学)
+
+\BookLead{提示} 参看\BookLink{ex:6.1.19}{例 6.1.19}.
+
+\BookLead{再提示} $f(x, y, z)$  在  $[a, b; a, b; a, b]$  上连续可用类似于\BookLink{ex:6.1.19}{例 6.1.19} 的方法:  $g(x, y) = \min_{a\leq z\leq b} f(x, y, z)$  在  $[a, b; a, b]$  上连续, 故  $\varphi(x) = \max_{a\leq y\leq b}g(x, y)$  在  $[a, b]$  上连续.
+
+\BookExercise[]{6.1.15} 设  $f(x)$  在  $\mathbb{R}^n$  上连续,  $x \neq \theta$  ( $\mathbb{R}^n$  中的原点) 时,  $f(x) > 0$ , 且  $\forall x \in \mathbb{R}^n$  及  $c > 0$  有  $f(cx) = cf(x)$ . 试证  $\exists a, b > 0$ , 使得  $a |x| \leq f(x) \leq b |x|$  ( $\forall x \in \mathbb{R}^n$ ).
+
+\BookLead{提示} 利用  $f$  在单位球面上达到最大、最小值.

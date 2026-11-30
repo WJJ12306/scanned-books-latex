@@ -1,0 +1,76 @@
+\SourcePage{815}{797}
+\BookLead{再提示} 图形关于坐标轴对称(如\BookLink{fig:7.3.15}{图 7.3.15}),只要计算第一象限再乘 4 即可。
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.15}
+\includegraphics[width=.36\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.15.pdf}\\
+{\small 图 7.3.15}
+\end{minipage}
+\end{center}
+
+\BookLead{解 I} 引用极坐标得  $r^2 = a^2 \cos 2\theta$ , 因此第一象限  $\theta$  的变化范围为  $\left[0, \frac{\pi}{4}\right]$ . 这时
+
+\[
+x = r \cos \theta = a \cos \theta \sqrt{\cos 2\theta}, y = r \sin \theta = a \sin \theta \sqrt{\cos 2\theta}.
+\]
+
+代入\BookLink{eq:sec:7.3:green:B}{公式(B)}:
+
+\[
+S = 4 \cdot \frac{1}{2} \int_0^{\frac{\pi}{4}} [x(\theta) y'(\theta) - y(\theta) x'(\theta)] d\theta = 2 \int_0^{\frac{\pi}{4}} a^2 \cos 2\theta d\theta = a^2.
+\]
+
+\BookLead{解 II} 令  $y = tx$  (以斜率为参数), 这时  $x^2(1+t^2)^2 = a^2(1-t^2)$ ,
+
+\[
+x = \frac{a \sqrt{1-t^2}}{1+t^2},
+\]
+
+第一象限  $t$  的变化范围为  $0 \leq t \leq 1$ ,
+
+\[
+xdy - ydx = x(t)[x(t) + tx'(t)] dt - tx(t) \cdot x'(t) dt = (x(t))^2 dt.
+\]
+
+因此
+
+\[
+S = 4 \cdot \frac{1}{2} \int_0^1 a^2 \frac{1-t^2}{(1+t^2)^2} dt \stackrel{\text{令 }t=\tan\theta}{=} 2a^2 \int_0^{\frac{\pi}{4}} \cos 2\theta d\theta = a^2.
+\]
+
+\BookLead{解 III} 利用二重积分，记第一象限内所围区域为 $D_1$，其边界曲线  $r = a \sqrt{\cos 2\theta}$ ,  $0 \leq \theta \leq \frac{\pi}{4}$ .
+
+\[
+S = 4 \iint_{D_1} dx dy = 4 \int_0^{\frac{\pi}{4}} d\theta \int_0^{a \sqrt{\cos 2\theta}} r dr = 4 \cdot \frac{1}{2} \int_0^{\frac{\pi}{4}} a^2 \cos 2\theta d\theta = a^2.
+\]
+
+\BookExercise[\ensuremath{\ast}\,]{7.3.8} 一个半径为  $r$  的圆, 沿着半径为  $R$  的定圆之圆周外滚动(而不滑动)时, 由动圆上一点所描绘出来的曲线称为外摆线. 假定比值  $\frac{R}{r} = n$  是整数 ( $n \geq 1$ ), 求外摆线所围的面积.
+
+\BookLead{提示} 可用向量法求出外摆线的参数方程, 再用\BookLink{ex:7.3.11}{例 7.3.11}前之要点\BookLink{eq:sec:7.3:green:B}{公式(B)}求解.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.16}
+\includegraphics[width=.41\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.16.pdf}\\
+{\small 图 7.3.16}
+\end{minipage}
+\end{center}
+
+\BookLead{解} 以大圆中心为原点, 让正  $x$  轴过起始切点  $A$ , 设小圆(半径  $r$ )绕大圆(半径  $R$ )逆时针滚动. 注意滚动时切点始终在两圆连心线上. 并且, 如\BookLink{fig:7.3.16}{图 7.3.16}，当小圆圆心从点  $P_0$  移动到点  $P$  时, 滚过的弧段  $\widehat{AB} = \widehat{BC}$ , 因而若同长两弧所对的圆心角  $\angle AOB \coloneqq \theta$ , 则  $\angle BPC = n\theta$ . 小圆半径向量  $\overrightarrow{P_0A}$  此时实际旋转角度为  $\theta + n\theta = (n+1)\theta$ .  $\overrightarrow{P_0A}$  起始辐角为  $\pi$ , 旋转到  $\overrightarrow{PC}$  位置时辐角为  $\pi + (n+1)\theta$ . 故向量
+
+\[
+\overrightarrow{OP} = ((R+r) \cos \theta, (R+r) \sin \theta) = ((n+1)r \cos \theta, (n+1)r \sin \theta),
+\]
+
+\[
+\overrightarrow{PC} = (r \cos(\pi + (n+1)\theta), r \sin(\pi + (n+1)\theta)) = (-r \cos(n+1)\theta, -r \sin(n+1)\theta).
+\]
+
+因此点  $C(x, y)$  的径向量
+
+\[
+(x, y) = \overrightarrow{OC} = \overrightarrow{OP} + \overrightarrow{PC} = ((n+1)r \cos \theta - r \cos(n+1)\theta, (n+1)r \sin \theta - r \sin(n+1)\theta).
+\]
+
+故外摆线参数方程为  $(0 \leq \theta \leq 2\pi)$  ( $r, n$  为已知常数)

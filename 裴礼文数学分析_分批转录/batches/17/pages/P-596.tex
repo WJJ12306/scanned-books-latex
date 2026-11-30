@@ -1,0 +1,74 @@
+\SourcePage{596}{578}
+\[
+a_1^2 + b_1^2 + c_1^2 = a_2^2 + b_2^2 + c_2^2 = a_3^2 + b_3^2 + c_3^2 = 1,
+\]
+
+\[
+a_1 a_2 + b_1 b_2 + c_1 c_2 = a_2 a_3 + b_2 b_3 + c_2 c_3 = a_3 a_1 + b_3 b_1 + c_3 c_1 = 0
+\]
+
+时,恒有
+
+\[
+(f_u')^2+(f_v')^2+(f_w')^2=(f_x')^2+(f_y')^2+(f_z')^2, \quad f_{uu}'' + f_{vv}'' + f_{ww}'' = f_{xx}'' + f_{yy}'' + f_{zz}''.
+\]
+
+反之，若第一式对所有二阶连续可微的 $f$ 恒成立，取任意线性函数 $f=px+qy+rz$，比较所得关于 $p,q,r$ 的二次式系数，即得上述六个条件。因而这些条件也是必要的。
+
+\BookHeading{＊五、多元函数的可微性}
+
+\BookLead{要点}  $\mathbf{R}^n$  中,  $f$  在点  $\mathbf{P}_0$  处可微, 等价于  $f$  在  $\mathbf{P}_0$  的某邻域里, 满足如下(相互等价的)任一等式:
+
+\[
+\text{i) } \Delta f(\mathbf{P}_0) \equiv f(\mathbf{P}) - f(\mathbf{P}_0) = \sum_{i=1}^n f'_{x_i}(\mathbf{P}_0) \Delta x_i + \sum_{i=1}^n \epsilon_i \Delta x_i,
+\]
+
+其中  $\epsilon_i \rightarrow 0$  (当  $\Delta x_1, \dots, \Delta x_n \rightarrow 0$  时). 这里  $\mathbf{P} - \mathbf{P}_0 = (\Delta x_1, \Delta x_2, \dots, \Delta x_n)$ .
+
+\[
+\text{ii) } \Delta f(\mathbf{P}_0) \equiv f(\mathbf{P}) - f(\mathbf{P}_0) = \sum_{i=1}^n f'_{x_i}(\mathbf{P}_0) \Delta x_i + \epsilon \cdot \rho,
+\]
+
+其中  $\epsilon \rightarrow 0$  (当  $\rho \rightarrow 0$  时),  $\rho = \sqrt{\sum_{i=1}^n \Delta x_i^2}$ .
+
+\[
+\text{iii) } \Delta f(\mathbf{P}_0) \equiv f(\mathbf{P}) - f(\mathbf{P}_0) = \sum_{i=1}^n f'_{x_i}(\mathbf{P}_0) \Delta x_i + o(\rho).
+\]
+
+\BookPrintMark{☆} 以二元函数为例,要证明  $f$  在  $(x_0, y_0)$  处可微,通常方法有两种.
+
+其一是根据上述条件 ii)、iii),若
+
+\[
+\lim_{\substack{\Delta x \rightarrow 0 \\ \Delta y \rightarrow 0}} \frac{\Delta f - f'_x(x_0, y_0) \Delta x - f'_y(x_0, y_0) \Delta y}{\sqrt{\Delta x^2 + \Delta y^2}} =0,\BookTag{6.2:differentiability}{A}
+\]
+
+则  $f$  在  $(x_0, y_0)$  处可微. 否则不可微.
+
+方法二是证明  $f$  在  $(x_0, y_0)$  的邻域里有
+
+\[
+f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0) = f'_x(x_0, y_0) \Delta x + f'_y(x_0, y_0) \Delta y + \epsilon_1 \Delta x + \epsilon_2 \Delta y,
+\]
+
+其中  $\epsilon_1, \epsilon_2 \rightarrow 0$  (当  $\Delta x, \Delta y \rightarrow 0$  时),否则不可微.
+
+\BookExample{6.2.15} 设  $f(x, y) = \varphi(|xy|)$ , 其中  $\varphi(0) = 0$ , 且在  $u = 0$  附近满足  $|\varphi(u)| \leq u^2$ , 试证  $f(x, y)$  在  $(0, 0)$  处可微. (中国科学院)
+
+\BookLead{证}
+\[
+f'_x(0,0) = \lim_{x \rightarrow 0} \frac{\varphi(|x \cdot 0|) - \varphi(0)}{x} = 0. \text{ 同理, } f'_y(0, 0) = 0.
+\]
+
+\[
+\begin{aligned}
+\left|\frac{f(x,y)-f(0,0)-f_x'(0,0)x-f_y'(0,0)y}{\sqrt{x^2+y^2}}\right|
+&=\left|\frac{\varphi(|xy|)}{\sqrt{x^2+y^2}}\right|\\
+&\leq\frac{|xy|^2}{\sqrt{x^2+y^2}}\leq|xy|^{3/2}\longrightarrow0
+\quad((x,y)\to(0,0)).
+\end{aligned}
+\]
+
+因此  $f$  在  $(0, 0)$  处可微.
+
+\BookExample{6.2.16} 证明: 函数  $f(x, y) = \begin{cases} \frac{xy}{\sqrt{x^2 + y^2}}, & x^2 + y^2 \neq 0, \\ 0, & x^2 + y^2 = 0 \end{cases}$ , 在  $\mathbf{R}^2$  上连续, 且  $f'_x$ ,

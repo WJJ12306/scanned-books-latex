@@ -1,0 +1,53 @@
+\SourcePage{579}{561}
+试证:  $\lim_{x\to x_0^-}\varphi(x) = y_0$ . (山东大学)
+
+\BookLead{分析} 若 $\varphi(x)\not\to y_0$  (当  $x \rightarrow x_0^-$  时), 那么由条件 1), 当  $x \rightarrow x_0^-$  时,  $\varphi(x)$  只能无限振动, 如\BookLink{fig:6.1.2}{图 6.1.2} 所示.  $x$  充分接近  $x_0^-$  时,  $\varphi'(x)$  无界, 从而  $f(x, \varphi(x)) = \varphi'(x)$  亦无界, 与  $f(x, y)$  在  $G$  上连续相矛盾(因为在有界闭区域上连续必有界).
+
+\BookLead{证} （反证法）设 $\varphi(x)\not\to y_0$  (当  $x \rightarrow x_0^-$  时), 则  $\exists \varepsilon_0 > 0$  及数列:  $x'_n\in(x_0-\delta,x_0), x'_n \rightarrow x_0^-$  (当  $n \rightarrow \infty$  时), 使得
+
+\[
+|\varphi(x'_n)-y_0|\geq\varepsilon_0. \BookTag{6.1.26}{1}
+\]
+
+\begin{center}
+\phantomsection\label{fig:6.1.2}
+\includegraphics[width=.29\textwidth]{figures/redrawn/fig-6.1.2.pdf}\\
+图 6.1.2
+\end{center}
+
+另一方面, 已知  $x_n \rightarrow x_0, \varphi(x_n) \rightarrow y_0$  (当  $n \rightarrow \infty$  时), 所以  $\forall K \in \mathbb{N}, \exists N_1 > 0$ , 使得  $n > N_1$  时,  $|x_n - x_0| < \frac{1}{K}$ ,
+
+\[
+|\varphi(x_n) - y_0| < \frac{\varepsilon_0}{2}.\BookTag{6.1.26}{2}
+\]
+
+由  $x'_n \rightarrow x_0$  (当  $n \rightarrow \infty$  时) 知:  $\exists N_2 > 0, n > N_2$  时,  $|x'_n - x_0| < \frac{1}{K}$ . 取  $N = \max \{N_1, N_2\}$ , 则当  $n > N$  时有
+
+\[
+|x'_n - x_0| < \frac{1}{K}, \quad |x_n - x_0| < \frac{1}{K}.\BookTag{6.1.26}{3}
+\]
+
+于是由式\BookLink{eq:6.1.26:1}{（1）}和\BookLink{eq:6.1.26:2}{（2）}, 有
+
+\[
+|\varphi(x'_n) - \varphi(x_n)| \geq ||\varphi(x'_n) - y_0| - |y_0 - \varphi(x_n)|| > \varepsilon_0 - \frac{\varepsilon_0}{2} = \frac{\varepsilon_0}{2}.\BookTag{6.1.26}{4}
+\]
+
+由式\BookLink{eq:6.1.26:3}{（3）}有
+\[
+|x_n-x'_n|\leq|x_n-x_0|+|x_0-x'_n|<\frac2K.\BookTag{6.1.26}{5}
+\]
+
+对于  $\frac{1}{K}$ , 将如此的  $n$  固定, 利用微分中值定理,  $\exists \xi_{n_k}$  于  $x_n, x'_n$  之间, 使得  $\varphi(x'_n) - \varphi(x_n) = \varphi'(\xi_{n_k})(x'_n - x_n)$ . 从而由\BookLink{eq:6.1.26:4}{（4）}和\BookLink{eq:6.1.26:5}{（5）},
+
+\[
+|\varphi'(\xi_{n_k})| = \left| \frac{\varphi(x'_n) - \varphi(x_n)}{x'_n - x_n} \right| \geq \frac{\varepsilon_0/2}{2/K} = \frac{K\varepsilon_0}{4}.
+\]
+
+已知  $f(x, \varphi(x)) = \varphi'(x)$ , 根据  $K$  的任意性, 如此我们证明了  $\varphi'(x) = f(x, \varphi(x))$  无界. 与  $f$  在有界闭区域  $G$  上连续必有界矛盾.
+
+\BookHeading{ii）介值定理的应用}
+
+\BookExample{6.1.27} 证明: 不存在由闭区间到圆周上的一对一连续对应.
+
+\BookLead{证} （反证法）设 $K$ 是一个圆周，假设有连续双射 $F:[a,b]\to K$（$a<b$）。由于 $[a,b]$ 紧而 $K$ 是 Hausdorff 空间，$F^{-1}$ 连续。取 $c\in(a,b)$，自 $F(c)$ 起在圆周上量取辐角，则 $K\setminus\{F(c)\}$ 可由 $(0,2\pi)$ 连续参数化。

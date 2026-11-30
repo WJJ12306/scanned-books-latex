@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9mm,y=9mm]
+% Outer sphere: radius 3, centre z=1. Inner sphere: radius 2, centre z=2.
+% The horizontal equator of V2 and the z=0 cut of V1 are ellipses in the view.
+\draw[guide] ({-sqrt(8)},0) arc[start angle=180,end angle=0,x radius={sqrt(8)},y radius=.96];
+\draw[guide] (-2,2) arc[start angle=180,end angle=0,x radius=2,y radius=.68];
+\draw[curve] ({-sqrt(8)},0) arc[start angle=180,end angle=360,x radius={sqrt(8)},y radius=.96];
+\draw[curve] (-2,2) arc[start angle=180,end angle=360,x radius=2,y radius=.68];
+\draw[curve] (0,1) circle[radius=3] (0,2) circle[radius=2];
+\draw[edge line] (-3.54,0)--({-sqrt(8)},0) (0,-2.4)--(0,0);
+\draw[guide] ({-sqrt(8)},0)--({sqrt(8)},0) (0,0)--(0,4) (0,0)--(-1.14,-1.13);
+\draw[axis] ({sqrt(8)},0)--(3.9,0) node[right] {$y$};
+\draw[axis] (0,4)--(0,4.66) node[left] {$z$};
+\draw[axis] (-1.14,-1.13)--(-2.56,-2.48) node[left] {$x$};
+\node[below right] at (0,0) {$O$};
+\foreach \k in {1,...,4}{\fpoint{0,\k}\node[left] at (0,\k) {$\k$};}
+\node at (2.52,1.21) {$V_1$};
+\node at (1.02,2.38) {$V_2$};
+\node at (.86,-1.43) {$V_3$};
+\end{tikzpicture}
+\end{document}

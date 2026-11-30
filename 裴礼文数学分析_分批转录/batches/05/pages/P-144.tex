@@ -1,0 +1,39 @@
+\SourcePage{144}{126}
+但 $|(\sqrt{n+1})^2-(\sqrt n)^2|\equiv1$。故 $f$ 在 $(0,1)$，$g$ 在 $(1,+\infty)$ 内都非一致连续。
+
+\BookExample*{2.2.3} 证明：$f(x)$ 在区间 $I$ 上一致连续的充要条件是：对 $I$ 上任意两数列 $\{x_n\}$，$\{x'_n\}$，只要 $x_n-x'_n\to0$，就有 $f(x_n)-f(x'_n)\to0$（$n\to\infty$）。（华中科技大学）
+
+\BookLead{证} $1^\circ$（必要性）因 $f$ 一致连续，所以 $\forall\varepsilon>0$，$\exists\delta>0$，当 $x,x'\in I$，$|x-x'|<\delta$ 时，有
+\begin{equation*}
+|f(x)-f(x')|<\varepsilon.
+\BookTag{2.2.3}{1}
+\end{equation*}
+但 $x_n-x'_n\to0$（当 $n\to\infty$ 时），故对 $\delta>0$，$\exists N>0$，当 $n>N$ 时，$|x_n-x'_n|<\delta$，从而由 \BookLink{eq:2.2.3:1}{式（1）}，$|f(x_n)-f(x'_n)|<\varepsilon$。即
+\[
+f(x_n)-f(x'_n)\to0\quad\text{（当 }n\to\infty\text{ 时）。}
+\]
+
+$2^\circ$（充分性）若 $f$ 在 $I$ 上非一致连续，则 $\exists\varepsilon_0>0$，$\forall n\in\mathbf N$，$\exists x_n,x'_n\in I$，虽然 $|x_n-x'_n|<\frac1n$，但 $|f(x_n)-f(x'_n)|\geq\varepsilon_0$。可见 $x_n-x'_n\to0$，但 $f(x_n)-f(x'_n)\not\to0$（当 $n\to\infty$ 时），矛盾。
+
+\BookExample*{2.2.4} 设 $I$ 为有限区间，$f(x)$ 在 $I$ 上有定义，试证：$f(x)$ 在 $I$ 上一致连续的充要条件是 $f$ 把 Cauchy 序列映射为 Cauchy 序列{\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{Cauchy 序列又称基本序列，或自收敛序列，意指所讨论的序列 $\{a_n\}$ 满足 Cauchy 条件：$\forall\varepsilon>0$，$\exists N>0$，$m,n>N$ 时 $|a_m-a_n|<\varepsilon$。}}（即当 $\{x_n\}$ 为 Cauchy 序列时，$\{f(x_n)\}$ 亦为 Cauchy 序列）。（北京师范大学，西北师范大学，河南师范大学）
+
+\BookLead{证} $1^\circ$（必要性）已知 $\forall\varepsilon>0$，$\exists\delta>0$，当 $x',x''\in I$，$|x'-x''|<\delta$ 时，有
+\begin{equation*}
+|f(x')-f(x'')|<\varepsilon.
+\BookTag{2.2.4}{1}
+\end{equation*}
+设 $\{x_n\}$ 为 Cauchy 序列，则对此 $\delta>0$，$\exists N>0$，当 $n,m>N$ 时，有 $|x_n-x_m|<\delta$，从而由 \BookLink{eq:2.2.4:1}{式（1）}，
+\[
+|f(x_n)-f(x_m)|<\varepsilon,
+\]
+所以 $\{f(x_n)\}$ 亦为 Cauchy 序列。
+
+$2^\circ$（充分性）若 $f(x)$ 在 $I$ 上非一致连续，则 $\exists\varepsilon_0>0$，$\forall n\in\mathbf N$，取 $\delta_n=\frac1n>0$，$\exists x_n,x'_n\in I$：虽然 $|x_n-x'_n|<\frac1n$，但
+\begin{equation*}
+|f(x_n)-f(x'_n)|\geq\varepsilon_0\quad(n=1,2,\dots).
+\BookTag{2.2.4}{2}
+\end{equation*}
+注意到 $I$ 为有限区间，$x_n\in I$（$n=1,2,\dots$），因此 $\{x_n\}$ 中存在收敛子列 $\{x_{n_k}\}$。因为 $|x_n-x'_n|\to0$（当 $n\to\infty$ 时），故 $\{x'_n\}$ 中相应的子列 $\{x'_{n_k}\}$ 也收敛于相同的极限。从而穿插之后，序列
+\[
+x_{n_1},x'_{n_1},x_{n_2},x'_{n_2},\dots,x_{n_k},x'_{n_k},\dots
+\]

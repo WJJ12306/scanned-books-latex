@@ -1,0 +1,46 @@
+\SourcePage{270}{252}
+\par 按定积分的定义，不一定要将区间 $n$ 等分，只要最长的小区间长度趋于零即可。下面看一个非 $n$ 等分的例子。
+
+\BookExample*{4.1.2}求极限
+\[
+\lim_{n\to\infty}(b^{1/n}-1)\sum_{i=0}^{n-1} b^{i/n}\sin b^{(2i+1)/(2n)}\quad(b>1).
+\]
+\BookLead{解}原式
+\[
+=\lim_{n\to\infty}\sum_{i=0}^{n-1}(\sin b^{(2i+1)/(2n)})(b^{(i+1)/n}-b^{i/n}).
+\]
+这里的和式，可看成函数 $\sin x$ 在 $[1,b]$ 上按分划
+\[
+1=b^{0/n}<b^{1/n}<b^{2/n}<\cdots<b^{n/n}=b
+\]
+所作的积分和。其中 $\Delta x_i=b^{(i+1)/n}-b^{i/n}$ 为小区间 $[b^{i/n},b^{(i+1)/n}]$ 的长度。最大区间长度 $\lambda:\,0\le\lambda=\max_{0\le i\le n-1}\Delta x_i\le b(b^{1/n}-1)\to0$。$\xi_i=b^{(2i+1)/(2n)}\in[b^{i/n},b^{(i+1)/n}]$ 为小区间两端点的比例中项。因此
+\[
+\text{原极限}=\int_1^b\sin x\,dx=\cos1-\cos b.
+\]
+
+\BookExample*{4.1.3}证明：
+\[
+\lim_{n\to\infty}\prod_{i=0}^{n-1}\left(2+\cos i\frac{\pi}{n}\right)^{\pi/n}
+=\left(\frac{\sqrt3+2}{2}\right)^\pi.
+\]
+\BookLead{提示}先取对数。积分可用分部积分法及变量替换 $\pi-x=t$ 求解。（“博士数学论坛”（现为“博士数学家园”）对此题有详细讨论。）
+
+\BookHeading{二、积分的极限}
+\BookLead{要点}当极限的表达式里含有定积分时，我们把这种极限称为积分的极限。对这种极限，以前讨论的各种方法原则上都是适用的，所不同的，这里需要充分运用积分的各种特性和运算法则，有时也可转化为某函数的积分和或 Darboux 和的极限，从而转化为新的定积分。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.1.4}{\BookSymbolFont ☆}\,\textbf{例 4.1.4}\quad\ignorespaces 求极限：
+
+1）$\lim_{n\to\infty}\int_0^{\pi/2}\sin^n x\,dx$；（兰州大学）\qquad
+2）$\lim_{n\to\infty}\int_0^1\frac{x^n}{1+\sqrt{x}}\,dx$。
+
+\BookLead{解}1）$\forall\,\varepsilon>0$（不妨设 $0<\varepsilon<\frac{\pi}{2}$），
+\[
+\begin{aligned}
+0&\le \int_0^{\pi/2}\sin^n x\,dx
+=\int_0^{\pi/2-\varepsilon/2}\sin^n x\,dx
++\int_{\pi/2-\varepsilon/2}^{\pi/2}\sin^n x\,dx\\
+&\le\int_0^{\pi/2-\varepsilon/2}\sin^n\left(\frac{\pi}{2}-\frac{\varepsilon}{2}\right)\,dx
++\int_{\pi/2-\varepsilon/2}^{\pi/2}1\,dx\\
+&\le\left(\frac\pi2-\frac\varepsilon2\right)\sin^n\left(\frac\pi2-\frac\varepsilon2\right)+\frac\varepsilon2.
+\end{aligned}
+\]

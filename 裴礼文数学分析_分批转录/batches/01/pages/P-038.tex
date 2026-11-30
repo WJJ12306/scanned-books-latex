@@ -1,0 +1,35 @@
+\SourcePage{038}{20}
+\BookExample*{1.2.13} 试证： $\lim_{n \rightarrow \infty} x_n = a \iff \lim_{n \rightarrow \infty} x_{2n} = a, \lim_{n \rightarrow \infty} x_{2n+1} = a$。
+
+\BookLead{证} 只需证明充分性。 按已知条件， $\forall \varepsilon > 0, \exists N_1 > 0,$ 当 $n > N_1$ 时 $|x_{2n} - a| < \varepsilon$。 又 $\exists N_2 > 0,$ 当 $n > N_2$ 时 $|x_{2n+1} - a| < \varepsilon$。 于是， 令 $N = \max \{2N_1, 2N_2 + 1\},$ 则 $n > N$ 时恒有 $|x_n - a| < \varepsilon$。 故 $\lim_{n \rightarrow \infty} x_n = a$。
+
+请读者将此结果推广到 $k$ 个子列的情况。
+\BookExample{1.2.14} 设函数 $f(x)$ 在点 $x_0$ 的邻域 $I$ (点 $x_0$ 可能例外) 内有定义。 试证： 如果对于任意的点列 $\{x_n\}$， 这里 $x_n \in I, x_n \rightarrow x_0 (n \rightarrow \infty), 0 < |x_{n+1} - x_0| < |x_n - x_0|$， 都有 $\lim_{n \rightarrow \infty} f(x_n) = A$， 那么 $\lim_{x \rightarrow x_0} f(x) = A$。 (武汉大学)
+
+\BookLead{证} (反证法) 若 $f(x) \not\rightarrow A$ (当 $x \rightarrow x_0$ 时), 即 $\exists \varepsilon_0 > 0, \forall \delta > 0, \exists x_\delta \in I,$ 虽然 $0 < |x_\delta - x_0| < \delta$， 但
+\[
+|f(x_\delta) - A| \geq \varepsilon_0.
+\]
+
+如此， 若令 $\delta_1 = 1$， 则 $\exists x_1 \in I, 0 < |x_1 - x_0| < \delta_1, |f(x_1) - A| \geq \varepsilon_0$； 令 $\delta_2 = \min \left\{ \frac{1}{2}, |x_1 - x_0| \right\}, \exists x_2 \in I, 0 < |x_2 - x_0| < \delta_2, |f(x_2) - A| \geq \varepsilon_0$； 令 $\delta_3 = \min \left\{ \frac{1}{3}, |x_2 - x_0| \right\}, \dots$； 如此无限进行下去， 可得一点列 $\{x_n\}, x_n \in I, x_n \rightarrow x_0 (n \rightarrow \infty), 0 < |x_{n+1} - x_0| < |x_n - x_0|$， 但
+\[
+|f(x_n) - A| \geq \varepsilon_0.
+\]
+
+与已知条件矛盾。
+\BookExample{1.2.15} 证明从任一数列 $\{x_n\}$ 中必可选出一个 (不一定严格) 单调的子列。 (武汉大学， 上海师范大学)
+
+\BookLead{证} (我们来证明： 如果 $\{x_n\}$ 不存在递增子列， 则必存在严格递减的子列.) 假若 $\{x_n\}$ 中存在 (不一定严格的) 递增子列 $\{x_{n_k}\}$， 则问题已被解决。 若 $\{x_n\}$ 中无递增子列， 那么 $\exists n_1 > 0$， 使得 $\forall n > n_1$， 恒有 $x_n < x_{n_1}$。 同样在 $\{x_n\}_{n > n_1}$ 中也无递增子列。 于是又 $\exists n_2 > n_1$， 使得 $\forall n > n_2$， 恒有 $x_n < x_{n_2} < x_{n_1}$。 如此无限进行下去， 我们便可找到一严格递减的子列 $\{x_{n_k}\}$。
+
+数列与其子列的关系， 是读者关注的问题之一， 请看下面的练习 \BookLink{exercise:1.2.8}{1.2.8}、\BookLink{exercise:1.2.9}{1.2.9}、\BookLink{exercise:1.2.10}{1.2.10}.
+
+\BookHeading{六、极限的运算性质}
+
+\BookLead{要点} 若 $\{x_n\},\{y_n\}$ 都有有限极限， 则 $\{x_n \circledast y_n\}$ 亦有极限， 且
+\[
+\lim_{n \rightarrow \infty} (x_n \circledast y_n) = \lim_{n \rightarrow \infty} x_n \circledast \lim_{n \rightarrow \infty} y_n,
+\]
+
+其中 $\circledast \in\{+,-,\times,\div\}$ (除法要求分母非零且分母的极限非零).
+
+\BookLead{注} 1\ensuremath{^\circ} 对指数运算亦成立。 若 $x_n > 0, n = 1, 2, \dots,$ 且 $\lim_{n\to\infty}x_n=a>0,\ \lim_{n\to\infty}y_n=b$，则%

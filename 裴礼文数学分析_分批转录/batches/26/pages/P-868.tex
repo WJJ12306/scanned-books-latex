@@ -1,0 +1,61 @@
+\SourcePage{868}{850}
+\[
+\begin{aligned}
+&=\iiint_V\operatorname{div}(u\nabla v-v\nabla u)\,dV\\
+&\stackrel{\text{\BookLink{form:7.5:9}{公式 9)}、\BookLink{form:7.5:10}{10)}}}{=}
+\iiint_V\big[(\nabla u\cdot\nabla v+u\operatorname{div}\nabla v)-(\nabla v\cdot\nabla u+v\operatorname{div}\nabla u)\big]\,dV\\
+&=\iiint_V(u\nabla^2v-v\nabla^2u)\,dV\quad
+(\text{因为 }\operatorname{div}\nabla u=\nabla\cdot(\nabla u)=\Delta u=\nabla^2u).
+\end{aligned}
+\]
+
+\BookExample{7.5.10} $u,v,\Sigma,V$ 如\BookLink{ex:7.5.9}{上例}所设，试证向量场 $\mathbf A=\operatorname{\mathbf{grad}}u\times\operatorname{\mathbf{grad}}v$ 通过 $V$ 内任一光滑封闭曲面上的流量为零。
+
+\BookLead{证} 若封闭曲面 $S$ 所包围的区域 $W$ 含于 $V$，则流量
+\[
+\begin{aligned}
+Q&=\BookSurfaceOint_S\mathbf A\cdot\mathbf n\,dS
+=\iiint_W\operatorname{div}\mathbf A\,dV
+=\iiint_W\operatorname{div}(\operatorname{\mathbf{grad}}u\times\operatorname{\mathbf{grad}}v)\,dV\\
+&\stackrel{\text{\BookLink{form:7.5:17}{公式 17)}}}{=}
+\iiint_W\big[\operatorname{\mathbf{grad}}v\cdot\operatorname{rot}(\operatorname{\mathbf{grad}}u)
+-\operatorname{\mathbf{grad}}u\cdot\operatorname{rot}(\operatorname{\mathbf{grad}}v)\big]\,dV\\
+&\stackrel{\text{\BookLink{form:7.5:20}{公式 20)}}}{=}
+\iiint_W(\operatorname{\mathbf{grad}}v\cdot\mathbf 0-\operatorname{\mathbf{grad}}u\cdot\mathbf 0)\,dV=0.
+\end{aligned}
+\]
+一般地，由\BookLink{form:7.5:14}{公式 14)}和\BookLink{form:7.5:20}{公式 20)}知 $\mathbf A=\operatorname{rot}(u\operatorname{\mathbf{grad}}v)$。封闭曲面 $S$ 无边界，由\BookLink{eq:sec:7.4:stokes:A}{Stokes 公式}即得流量为零。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.5.10:1}\textsuperscript{new}\,\ensuremath{\ast}\,\textbf{练习}\quad
+记 $\Omega=\{P\in\mathbf R^3\mid |P|\leq1\}$，设 $\mathbf V\colon\mathbf R^3\to\mathbf R^3$，$\mathbf V=(V_1,V_2,V_3)$ 是 $C^1$ 向量场（$V_1,V_2$ 和 $V_3$ 都有连续偏导数）。$\mathbf V$ 在 $\mathbf R^3\setminus\Omega$ 恒为 $\mathbf 0$，且 $\dfrac{\partial V_1}{\partial x}+\dfrac{\partial V_2}{\partial y}+\dfrac{\partial V_3}{\partial z}=0$。
+
+1) 设  $f: \mathbf{R}^3 \rightarrow \mathbf{R}$  是  $C^1$  函数, 求  $\iiint_\Omega \nabla f \cdot \mathbf V dx dy dz$ ;
+
+2) 求  $\iiint_\Omega V_1 dx dy dz$ . (北京大学)
+
+\BookLead{证} 1)
+\[
+\begin{aligned}
+\iiint_\Omega \nabla f \cdot \mathbf V dx dy dz &= \iiint_\Omega (f'_x,f'_y,f'_z) \cdot (V_1, V_2, V_3) dx dy dz \\
+&= \iiint_\Omega (f'_x V_1 + f'_y V_2 + f'_z V_3) dx dy dz.
+\end{aligned}
+\]
+
+根据题设条件, 应有  $f \cdot \left( \frac{\partial V_1}{\partial x} + \frac{\partial V_2}{\partial y} + \frac{\partial V_3}{\partial z} \right) = 0$ , 将其代入被积函数, 可知
+
+\[
+\begin{aligned}
+\text{上式} &= \iiint_\Omega \left( f'_x V_1 + f \cdot \frac{\partial V_1}{\partial x} + f'_y V_2 + f \cdot \frac{\partial V_2}{\partial y} + f'_z V_3 + f \cdot \frac{\partial V_3}{\partial z} \right) dx dy dz \\
+&= \iiint_\Omega \left( \frac{\partial}{\partial x}(fV_1) + \frac{\partial}{\partial y}(fV_2) + \frac{\partial}{\partial z}(fV_3) \right) dx dy dz \\
+&\stackrel{\text{\BookLink{eq:sec:7.4:gauss:A}{Gauss 公式}}}{=}\BookSurfaceOint_{\partial\Omega} f V_1 dy dz + f V_2 dz dx + f V_3 dx dy = 0.
+\end{aligned}
+\]
+
+(因为  $V_1, V_2, V_3$  有连续偏导数, 且在  $\Omega$  之外为 0, 所以它们在其边界  $\partial\Omega$  上也为 0, 即  $V_1 = V_2 = V_3 = 0$ .)
+
+2) 第 1) 小题里已得到任一有连续偏导数的  $f(x, y, z)$ , 皆有  $\iiint_\Omega \nabla f \cdot \mathbf V dx dy dz = 0$ . 令  $f(x, y, z) = x$ , 则  $\nabla f = (1, 0, 0)$ ,  $\nabla f \cdot \mathbf V = (1, 0, 0) \cdot (V_1, V_2, V_3) = V_1$ . 故
+
+\[
+\iiint_\Omega V_1 dx dy dz = \iiint_\Omega (\nabla f \cdot \mathbf V) dx dy dz = 0.
+\]
+

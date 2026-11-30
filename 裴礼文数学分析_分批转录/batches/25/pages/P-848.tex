@@ -1,0 +1,55 @@
+\SourcePage{848}{830}
+\BookLead{提示}  $F \equiv 2x + 2y + z - 6 = 0$ ,  $(F'_x, F'_y, F'_z) = (2, 2, 1)$ ,  $n = \left( \frac{2}{3}, \frac{2}{3}, \frac{1}{3} \right)$ ,  $a \cdot n = \frac{2}{3}xy - \frac{2}{3}x^2 + \frac{1}{3}(x + z)$ .
+
+\BookLead{再提示}  $z = 6 - 2x - 2y$ ,  $\sqrt{1+(z'_x)^2+(z'_y)^2} = 3$ .
+
+\[
+I = \iint_{\substack{0 \leq x \leq 3 \\ 0 \leq y \leq 3-x}} \left[ \frac{2}{3}xy - \frac{2}{3}x^2 + \frac{1}{3}(x + 6 - 2x - 2y) \right] \cdot 3dxdy = \frac{27}{4}.
+\]
+
+(该积分表示  $a$  穿过曲面  $S$  的“通量”.)
+
+\BookExercise[\BookPrintMark{☆}\,]{7.4.4} 试求曲面积分  $F(t) = \iint_{x^2+y^2+z^2=t^2} f(x, y, z) dS$   $(-\infty < t < +\infty)$  之值, 其中  $f(x, y, z) = \begin{cases} x^2 + y^2, & z \geq \sqrt{x^2 + y^2}, \\ 0, & z < \sqrt{x^2 + y^2}. \end{cases}$  (山东大学)
+
+\BookLead{提示} 用柱面坐标.  $f=r^2$ 的分支是 $z\geq r$（即 $z\geq0$ 且 $z^2\geq r^2=x^2+y^2$）.
+
+\BookLead{再提示}  $t=0$ 时积分为零。若 $t\ne0$，只须在球面 $x^2+y^2+z^2=t^2$ 的上侧球冠 $z\geq0,\ x^2+y^2\leq t^2/2$ 上积分。故
+
+\[
+\begin{aligned} F(t) &= \iint_{\substack{x^2+y^2+z^2=t^2 \\ z\geq0,\ x^2+y^2 \leq \frac{t^2}{2}}} (x^2 + y^2) dS = \iint_{x^2+y^2 \leq \frac{t^2}{2}} (x^2 + y^2) \frac{|t|}{\sqrt{t^2 - x^2 - y^2}} dxdy \\ &= 2\pi \int_0^{\frac{|t|}{\sqrt2}} r^2 \cdot \frac{|t|}{\sqrt{t^2 - r^2}} \cdot r dr = \frac{1}{6} (8 - 5\sqrt{2}) \pi t^4. \end{aligned}
+\]
+
+\BookExercise{7.4.5} 计算  $I = \iint_S (xy + yz + zx) dS$ , 其中  $S$  是曲面  $z = \sqrt{x^2 + y^2}$  被曲面  $x^2 + y^2 = 2x$  所割下的部分 (如\BookLink{fig:7.4.11}{图 7.4.11}). (南京工业大学)
+
+\BookLead{提示} 曲面  $S$  及被积函数  $xy + yz$  关于  $xOz$  平面对称, 对称点上  $xy + yz$  的大小相等、符号相反, 积分为零.
+
+\BookLead{再提示}
+\[
+\begin{aligned} I &= \iint_S zx dS = \iint_{x^2+y^2 \leq 2x} x \sqrt{x^2 + y^2} \cdot \sqrt{2} dx dy \\ &= 2\sqrt{2} \int_0^{\frac{\pi}{2}} d\theta \int_0^{2\cos \theta} r^3 \cos \theta dr = \frac{64}{15} \sqrt{2}. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.11}
+\includegraphics[width=.32\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.4.11.pdf}\\
+{\small 图 7.4.11}
+\end{minipage}
+\end{center}
+
+\BookExercise[\ensuremath{\ast}\,]{7.4.6} 设曲面  $S$  的极坐标方程为  $r = r(\varphi, \theta)$   $((\varphi, \theta) \in \Delta)$ ,  $r(\varphi, \theta)$  有连续偏导数. 试证  $S$  的面积
+
+\[
+S = \iint_\Delta \sqrt{\left[ r^2 + \left( \frac{\partial r}{\partial \varphi} \right)^2 \right] \sin^2 \varphi + \left( \frac{\partial r}{\partial \theta} \right)^2} r d\varphi d\theta,
+\]
+
+并由此计算曲面  $(x^2 + y^2 + z^2)^2 = 2a^2 xy$   $(a > 0)$  的面积 (如\BookLink{fig:7.4.12}{图 7.4.12}).
+
+\textbf{提示} 引入球坐标写出  $S$  的参数方程, 然后利用\BookLink{ex:7.4.6}{例 7.4.6} 和\BookLink{ex:7.4.7}{例 7.4.7} (及相关“要点”) 中的方法.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.12}
+\includegraphics[width=.38\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.12.pdf}\\
+{\small 图 7.4.12}
+\end{minipage}
+\end{center}

@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(10mm,-6.3mm)},y={(14mm,4.2mm)},z={(0mm,22mm)}]
+% n=3 representative. Intercepts of the base axes lie at edge midpoints.
+\foreach \p/\pos in {T/{0,0,1},B/{0,0,-1},L/{-1,-1,0},R/{1,1,0},N/{-1,1,0},F/{1,-1,0}}{\coordinate (\p) at (\pos);}
+\draw[guide] (L)--(N)--(R) (T)--(N)--(B) (T)--(B)
+ (-1.55,0,0)--(1,0,0) (0,-1.38,0)--(0,1,0);
+\draw[curve] (L)--(T)--(R)--(B)--cycle (L)--(F)--(R) (T)--(F)--(B);
+\draw[axis] (T)--(0,0,1.51) node[left] {$x_n$};
+\draw[axis] (1,0,0)--(2.04,0,0) node[right] {$x_1$};
+\draw[axis] (0,1,0)--(0,1.78,0) node[right] {$x_2$};
+\node[above left] at (T) {$a_n$};
+\node[above right] at (0,0,0) {$O$};
+\fpoint{1,0,0}\fpoint{0,1,0}
+\node[below left] at (1,0,0) {$a_1$};
+\node[above] at (0,1,0) {$a_2$};
+\end{tikzpicture}
+\end{document}

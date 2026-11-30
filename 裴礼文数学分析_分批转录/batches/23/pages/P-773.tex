@@ -1,0 +1,63 @@
+\SourcePage{773}{755}
+\BookHeading{f. Cauchy 准则的利用}
+
+\BookExample{7.2.36} 用  $D_{ab}$  表示平面上满足不等式  $a^2 < x^2 + y^2 \leq b^2$  的点  $(x, y)$  的全体所成的圆环, 假定  $f(x, y)$  在  $D_{01}$  里连续。给定 $0<b\leq1$，证明：
+
+\noindent\phantomsection\label{ex:7.2.36:1}1）  $\lim_{a \rightarrow 0^+} \iint_{D_{ab}} f(x, y) \, dx dy$  存在的充要条件是  $\lim_{b \rightarrow 0^+} \lim_{a \rightarrow 0^+} \iint_{D_{ab}} f(x, y) \, dx dy = 0$ ;
+\noindent\phantomsection\label{ex:7.2.36:2}2） 假定存在正数  $C$  和  $\varepsilon$ , 使得  $|f(x, y)| < C(x^2 + y^2)^{-1+\varepsilon}$ , 那么  $\lim_{a \rightarrow 0^+} \iint_{D_{ab}} f(x, y) \, dx dy$
+
+存在. (厦门大学)
+
+\BookLead{证} 1） 必要性. 已知  $I(b) \equiv \lim_{a \rightarrow 0^+} \iint_{D_{ab}} f(x, y) \, dx dy$  存在, 要证  $\lim_{b \rightarrow 0^+} I(b) = 0$ , 即要证:  $\forall \varepsilon > 0, \exists \delta > 0$ , 当  $0 < b < \delta$  时, 有
+
+\[
+|I(b)| < \varepsilon. \BookTag{ex:7.2.36}{1}
+\]
+
+固定一个外半径 $b_0\in(0,1]$。根据 Cauchy 准则，由 $\lim_{a\to0^+}\iint_{D_{ab_0}} f(x, y) \, dx\,dy$ 的存在性知  $\forall \varepsilon > 0, \exists \delta > 0$ , 当  $0 < a_1<a_2<\delta\leq b_0$  时, 有
+
+\[
+\left| \iint_{D_{a_1b_0}} f(x, y) \, dx dy - \iint_{D_{a_2b_0}} f(x, y) \, dx dy \right| < \frac{\varepsilon}{2}.
+\]
+
+即
+
+\[
+\left| \iint_{D_{a_1a_2}} f(x, y) \, dx dy \right| < \frac{\varepsilon}{2}.
+\]
+
+此式中,  $a_1, a_2$  分别改记为  $a, b$ . 令  $a \rightarrow 0$ , 取极限则得
+
+\[
+|I(b)| = \left| \lim_{a \rightarrow 0^+} \iint_{D_{ab}} f(x, y) \, dx dy \right|\leq\frac{\varepsilon}{2}<\varepsilon.
+\]
+
+此即式\BookLink{eq:ex:7.2.36:1}{(1)}, 必要性获证.
+
+\textbf{充分性。} 已知
+\[
+\lim_{b\to0^+}\lim_{a\to0^+}\iint_{D_{ab}}f(x,y)\,dx\,dy=0,
+\]
+这说明充分小的  $b_1 > 0$ , 有  $\lim_{a \rightarrow 0^+} \iint_{D_{ab_1}} f(x, y) \, dx dy$  存在. 由此,  $\forall b\in(0,1]$ , 取充分小的  $b_1, 0 < b_1 < b$ , 则
+
+\[
+\begin{aligned}
+\lim_{a\to0^+}\iint_{D_{ab}}f(x,y)\,dx\,dy
+&= \lim_{a \rightarrow 0^+} \left( \iint_{D_{ab_1}} f \, dx dy + \iint_{D_{b_1b}} f \, dx dy \right)\\
+&=\lim_{a\to0^+}\iint_{D_{ab_1}} f\,dx\,dy+\iint_{D_{b_1b}} f\,dx\,dy
+\end{aligned}
+\]
+
+存在.
+
+2) 利用 Cauchy 判别法即得(略).
+
+\BookHeading{g. 二重、三重反常积分的计算}
+
+\BookExample{7.2.37} 计算反常积分  $\iint_D x^{-\frac{3}{2}} e^{y-x} \, dx dy$ , 其中  $D: y \geq 0, x \geq y$ . (云南大学)
+
+\BookLead{解} 被积函数非负, 不妨用平行于  $y$  轴的直线截取(如\BookLink{fig:7.2.38}{图 7.2.38}),
+
+\[
+I = \iint_D x^{-\frac{3}{2}} e^{y-x} \, dx dy = \lim_{\substack{\varepsilon\to0^+\\A\to+\infty}}\int_\varepsilon^A dx \int_0^x x^{-\frac{3}{2}} e^{y-x} \, dy
+\]

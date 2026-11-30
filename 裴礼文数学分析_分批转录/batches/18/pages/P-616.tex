@@ -1,0 +1,64 @@
+\SourcePage{616}{598}%
+值），若目标函数与约束在该点邻域内二阶连续可微，且对每个满足下述约束的非零增量有 $d^2L(P_0)>0$（$<0$），则 $f$ 在此点 $P_0$ 取条件极小（大）值，其中
+
+\[
+\begin{aligned}
+d^2L(P_0)&=\left( \frac{\partial}{\partial x_1} dx_1 + \frac{\partial}{\partial x_2} dx_2 + \cdots + \frac{\partial}{\partial x_n} dx_n \right)^2 L(P_0)\\
+&=\sum_{k,j=1}^n L''_{x_k x_j}(P_0)\,dx_k\,dx_j,
+\end{aligned}
+\]
+
+ $dx_i$  ( $i = 1, 2, \cdots, n$ ) 应满足方程  $\sum_{i=1}^n \frac{\partial \varphi_j}{\partial x_i}(P_0) dx_i = 0$  ( $j = 1, 2, \cdots, m$ )。
+
+\BookExample*{6.3.11} 求函数  $f(x, y, z) = x^4 + y^4 + z^4$  在条件  $xyz = 1$  下的极值. 该极值是极大值还是极小值? 为什么? (厦门大学)
+
+\BookLead{解 I}
+
+\[
+L = x^4 + y^4 + z^4 + \lambda(xyz - 1).
+\]
+
+\begin{align}
+L'_x&=4x^3+\lambda yz=0,\BookTag{6.3.11}{1}\\
+L'_y&=4y^3+\lambda xz=0,\BookTag{6.3.11}{2}\\
+L'_z&=4z^3+\lambda xy=0,\BookTag{6.3.11}{3}\\
+xyz&=1.\BookTag{6.3.11}{4}
+\end{align}
+
+解此方程组,得四解:
+
+\[
+(1, 1, 1), (-1, -1, 1), (-1, 1, -1), (1, -1, -1).
+\]
+
+在这些点上  $f(x, y, z) = 3$ . 这些点均为极小值点. 因为对称性,只要证明其中一个. 例如,  $P_1 = (1, 1, 1)$ . 考虑第一卦限. 因为在曲面  $xyz = 1$  上,  $f(x, y, z) = x^4 + y^4 + \frac{1}{x^4 y^4}$ . 在  $xOy$  平面上, 以  $x = \frac{1}{4}, x = 2, y = \frac{1}{4}, y = 2$  四条平行于坐标轴的直线围一矩形  $ABCD$ (如\BookLink{fig:6.3.2}{图 6.3.2}),在矩形边界上  $f$  的三项中至少有一项不小于 16,故
+
+\[
+f\left(x, y, \frac{1}{xy}\right) \geq 16 > 3 = f(P_1).
+\]
+
+\begin{center}
+\phantomsection\label{fig:6.3.2}
+\includegraphics[width=.31\textwidth]{figures/redrawn/fig-6.3.2.pdf}\\
+图 6.3.2
+\end{center}
+
+此函数在闭矩形上连续，故取得最小值。由上式，该矩形上的最小值只能在内部达到，但内部只有一个稳定点  $(1, 1)$ ,故  $(1, 1)$  是  $f\left(x, y, \frac{1}{xy}\right)$  的极小值点. 换句话说,  $f(x, y, z)$  在条件  $xyz = 1$  下在点  $(1, 1, 1)$  处取极小值.
+
+\BookLead{解 II} 利用上述方法求出稳定点后,可用二阶微分来判断. 如点  $P_1 = (1, 1, 1)$ , 由式\BookLink{eq:6.3.11:1}{(1)}得  $\lambda = -4$ . 从而  $L$  的二阶偏导数在点  $P_1$  处的值为
+
+\[
+L''_{xx} = L''_{yy} = L''_{zz} = 12, L''_{xy} = L''_{yz} = L''_{zx} = \lambda = -4.
+\]
+
+因此
+
+\[
+d^2 L(P_1) = 12(dx^2 + dy^2 + dz^2) - 8(dx dy + dy dz + dz dx).
+\]
+
+在 $P_1$ 处由 $xyz=1$ 知 $dz=-dx-dy$ . 代入上式可得
+
+\[
+d^2 L(P_1) = 12(dx^2 + dy^2 + dz^2) - 8[dx dy + (dy + dx)(-dx - dy)]
+\]

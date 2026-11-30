@@ -1,0 +1,66 @@
+\SourcePage{589}{571}
+同理可得 $\dfrac{\partial u}{\partial x}=f'(z)z_x'=\dfrac{f'(z)}{1-y\varphi'(z)}$。
+
+与\BookLink{eq:6.2.5:3}{（3）}比较知
+\[
+\frac{\partial u}{\partial y}=\varphi(z)\frac{\partial u}{\partial x}.\BookTag{6.2.5}{4}
+\]
+这就是\BookLink{eq:6.2.5:2}{（2）}当 $n=1$ 时的情况。
+
+现假定式\BookLink{eq:6.2.5:2}{（2）}对 $n-1$ 的情况成立，来证明对 $n$ 的情况也成立。事实上，
+\[
+\begin{aligned}
+\text{式\BookLink{eq:6.2.5:2}{（2）}左端}
+&=\frac{\partial}{\partial y}\frac{\partial^{n-1}u}{\partial y^{n-1}}
+=\frac{\partial}{\partial y}\frac{\partial^{n-2}}{\partial x^{n-2}}\left[(\varphi(z))^{n-1}\frac{\partial u}{\partial x}\right]\\
+&=\frac{\partial^{n-2}}{\partial x^{n-2}}\frac{\partial}{\partial y}\left[(\varphi(z))^{n-1}\frac{\partial u}{\partial x}\right]\\
+&=\frac{\partial^{n-2}}{\partial x^{n-2}}\left[(n-1)(\varphi(z))^{n-2}\varphi'(z)\frac{\partial z}{\partial y}\frac{\partial u}{\partial x}
++(\varphi(z))^{n-1}\frac{\partial^2u}{\partial x\partial y}\right],
+\end{aligned}\BookTag{6.2.5}{5}
+\]
+\[
+\begin{aligned}
+\text{式\BookLink{eq:6.2.5:2}{（2）}右端}
+&=\frac{\partial^{n-1}}{\partial x^{n-1}}\left[(\varphi(z))^n\frac{\partial u}{\partial x}\right]
+=\frac{\partial^{n-1}}{\partial x^{n-1}}\left[(\varphi(z))^{n-1}\frac{\partial u}{\partial y}\right]\quad\text{（利用式\BookLink{eq:6.2.5:4}{（4）}）}\\
+&=\frac{\partial^{n-2}}{\partial x^{n-2}}\left[(n-1)(\varphi(z))^{n-2}\varphi'(z)\frac{\partial z}{\partial x}\frac{\partial u}{\partial y}
++(\varphi(z))^{n-1}\frac{\partial^2u}{\partial x\partial y}\right].
+\end{aligned}\BookTag{6.2.5}{6}
+\]
+由于 $z_y'=\varphi(z)z_x'$ 及式\BookLink{eq:6.2.5:4}{（4）}，有
+$\dfrac{\partial z}{\partial y}\dfrac{\partial u}{\partial x}=\dfrac{\partial z}{\partial x}\dfrac{\partial u}{\partial y}$，
+故\BookLink{eq:6.2.5:5}{（5）}、\BookLink{eq:6.2.5:6}{（6）}两式右端相等，式\BookLink{eq:6.2.5:2}{（2）}获证。
+
+\BookExample*{6.2.6} 若 $z=f(x,y)$ 满足
+\[
+f(tx,ty)=t^k f(x,y)\quad(t>0),\BookTag{6.2.6}{1}
+\]
+则称 $f(x,y)$ 为 $k$ 次齐次函数。试证下述关于齐次函数的 Euler 定理：设 $f(x,y)$ 可微，且定义域包含各点的正射线，则它为 $k$ 次齐次函数的充要条件是
+\[
+xf_x'(x,y)+yf_y'(x,y)=kf(x,y).\BookTag{6.2.6}{2}
+\]
+\BookLead{证} 必要性。式\BookLink{eq:6.2.6:1}{（1）}对 $t$ 求导，再令 $t=1$ 即得\BookLink{eq:6.2.6:2}{（2）}。
+
+\textbf{充分性。}\BookLead{方法一} 要证 $t>0$ 时\BookLink{eq:6.2.6:1}{（1）}成立，即要证 $\varphi(t)\equiv f(tx,ty)/t^k=f(x,y)$。因 $\varphi(1)=f(x,y)$，因此只要证明 $\varphi'(t)\equiv0$ 即可。利用复合函数微分法及式\BookLink{eq:6.2.6:2}{（2）}，这是明显的。
+
+\BookLead{方法二} （按必要性的证法倒退回去。）在式\BookLink{eq:6.2.6:2}{（2）}中分别用 $tx,ty$ 代替自变量 $x,y$，得
+\[
+txf_x'(tx,ty)+tyf_y'(tx,ty)=kf(tx,ty).\BookTag{6.2.6}{3}
+\]
+记 $\varphi(t)=f(tx,ty)$，则\BookLink{eq:6.2.6:3}{（3）}为
+\[
+t\varphi'(t)=k\varphi(t),\quad\text{且}\quad\varphi(1)=f(x,y).
+\]
+由此解微分方程，即得式\BookLink{eq:6.2.6:1}{（1）}。
+
+\BookExample*{6.2.7} 设 $f(x,y)$ 为 $n$ 次齐次函数，且 $m$ 次可微，证明：
+\[
+\sum_{j=0}^{m}\binom mj x^{m-j}y^j
+\frac{\partial^m f}{\partial x^{m-j}\partial y^j}
+=n(n-1)\cdots(n-m+1)f.\BookTag{6.2.7}{1}
+\]
+左端也可记作 $\bigl[(x\partial_X+y\partial_Y)^m f(X,Y)\bigr]_{(X,Y)=(x,y)}$，求导时 $x,y$ 固定。
+
+\BookLead{方法一} 直接在 $f(tx,ty)=t^n f(x,y)$ 两端同时对 $t$ 求 $m$ 阶导数，然后令 $t=1$。
+
+\BookLead{方法二} 利用数学归纳法。

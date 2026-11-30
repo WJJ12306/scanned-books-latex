@@ -1,0 +1,52 @@
+\SourcePage{667}{649}
+式\BookLink{eq:6.5.9:4}{(4)}、\BookLink{eq:6.5.9:5}{(5)}、\BookLink{eq:6.5.9:6}{(6)}平方后相加,在等式两端约去公因子,得
+
+\[
+4 = \left[ \frac{x^2}{(a^2 + u)^2} + \frac{y^2}{(b^2 + u)^2} + \frac{z^2}{(c^2 + u)^2} \right] ((u'_x)^2 + (u'_y)^2 + (u'_z)^2). \BookTag{6.5.9}{7}
+\]
+
+式\BookLink{eq:6.5.9:4}{(4)}、\BookLink{eq:6.5.9:5}{(5)}、\BookLink{eq:6.5.9:6}{(6)}分别乘  $x, y, z$  后相加,注意式\BookLink{eq:6.5.9:1}{(1)},有
+
+\[
+2 = \left[ \frac{x^2}{(a^2 + u)^2} + \frac{y^2}{(b^2 + u)^2} + \frac{z^2}{(c^2 + u)^2} \right] (xu'_x + yu'_y + zu'_z). \BookTag{6.5.9}{8}
+\]
+
+将式\BookLink{eq:6.5.9:7}{(7)}、\BookLink{eq:6.5.9:8}{(8)}联立,即得\BookLink{eq:6.5.9:3}{(3)},从而式\BookLink{eq:6.5.9:2}{(2)}获证.
+
+\BookExample{6.5.10} 假设函数  $f(x, y)$  在原点  $(0, 0)$  的某邻域  $U$  内有定义,并满足如下的条件:
+
+1) 在原点,它沿任意方向  $l = (\cos \alpha, \sin \alpha) (0 \leq \alpha < 2\pi)$  的方向导数存在,且  $\frac{\partial f}{\partial l} = A \cos \alpha + B \sin \alpha$ ,其中  $A, B$  是两个常数;
+
+2) 存在常数  $M > 0$ ,使得对  $U$  中任何两点  $(x_1, y_1)$  与  $(x_2, y_2)$  成立不等式
+
+\[
+|f(x_1, y_1) - f(x_2, y_2)| \leq M(|x_1 - x_2| + |y_1 - y_2|).
+\]
+
+试证:  $f(x, y)$  在原点可微,且  $df(0, 0) = A dx + B dy$ . (武汉大学)
+
+\BookLead{分析} 当  $\alpha = 0$  时,向量  $l = (\cos 0, \sin 0) = (1, 0)$  代表  $x$  轴正向单位向量. 因此  $\frac{\partial f(0, 0)}{\partial x} = \frac{\partial f}{\partial l} \Big|_{\alpha=0} = A$ . 同理有  $\frac{\partial f(0, 0)}{\partial y} = B$ . 由此可见,只要证明了  $f$  在原点可微,则  $df(0, 0) = A dx + B dy$  明显成立.
+
+为了证明  $f$  在原点可微,按定义,即要证明
+
+\[
+F(x, y) \equiv \frac{f(x, y) - f(0, 0) - Ax - By}{\sqrt{x^2 + y^2}} \rightarrow 0 \text{ (当 } x \rightarrow 0, y \rightarrow 0 \text{ 时).}
+\]
+
+令  $x=t\cos\alpha,\ y=t\sin\alpha$（取 $t>0$） ,作变换,记  $\varphi(t, \alpha) \equiv F(t \cos \alpha, t \sin \alpha)$ ,于是问题等价于要证明  $\lim_{t\to0^+} \varphi(t, \alpha) = 0$  (关于  $\alpha \in [0, 2\pi]$  一致). 为此,我们只需证明:
+
+\[
+1^\circ \quad \forall \alpha \in [0, 2\pi], \lim_{t\to0^+} \varphi(t, \alpha) = 0;
+\]
+
+\[
+2^\circ \quad \exists L > 0, \text{使得} \forall \alpha, \alpha_0 \in [0, 2\pi], |\varphi(t, \alpha) - \varphi(t, \alpha_0)| \leq L |\alpha - \alpha_0|.
+\]
+
+\BookLead{证} 1° 由已知条件,对于  $l = (\cos \alpha, \sin \alpha) (0 \leq \alpha \leq 2\pi)$ ,  $\frac{\partial f}{\partial l} = A \cos \alpha + B \sin \alpha$ , 因此  $\forall \alpha \in [0, 2\pi]$ ,
+
+\[
+\begin{aligned} \lim_{t\to0^+} \varphi(t, \alpha) &= \lim_{t\to0^+} \frac{1}{t} [f(t \cos \alpha, t \sin \alpha) - f(0, 0) - At \cos \alpha - Bt \sin \alpha] \\ &= \lim_{t\to0^+} \left[ \frac{f(t \cos \alpha, t \sin \alpha) - f(0, 0)}{t} - (A \cos \alpha + B \sin \alpha) \right] = 0. \end{aligned}
+\]
+
+2° 根据 $\varphi(t,\alpha)$ 的定义与条件 2)，将两个差商相减并约去 $f(0,0)$，得

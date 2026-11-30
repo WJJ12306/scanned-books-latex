@@ -1,0 +1,43 @@
+\SourcePage{644}{626}
+\BookExample{6.4.3} 设函数  $f(x, y)$  在点  $(x_0, y_0)$  邻近二次连续可微, 且  $f'_x(x_0, y_0) = 0$ ,  $f''_{xx}(x_0, y_0) > 0$ .
+
+1) 试证存在  $y_0$  的  $\delta$  邻域  $U(y_0, \delta)$ , 使对任何  $y \in U(y_0, \delta)$ , 能求得  $f(x, y)$  关于  $x$  的一个极小值  $g(y)$ ;
+
+2) 试证  $g'(y_0) = f'_y(x_0, y_0)$ . (复旦大学)
+
+\BookLead{证} 对于给定的  $y$ , 要求  $f(x, y)$  关于  $x$  的极小值, 按求极值的步骤, 应对  $y$  找出  $x$  使得  $f'_x(x, y) = 0$ . 即要求找方程  $f'_x(x, y) = 0$  的隐函数  $x = x(y)$ , 使得  $f'_x(x(y), y) = 0$ .
+
+已知  $f(x, y)$  在  $(x_0, y_0)$  邻近二次连续可微,  $f'_x(x_0, y_0) = 0$ ,  $f''_{xx}(x_0, y_0) > 0$ . 因此方程  $f'_x(x, y) = 0$  满足隐函数存在定理的条件. 在  $(x_0, y_0)$  的某个邻域里方程  $f'_x(x, y) = 0$  确定唯一的单值可微函数  $x = x(y)$  使得  $x_0 = x(y_0)$ ,  $f'_x(x(y), y) \equiv 0$  (当  $y$  属于  $y_0$  的某个  $\delta$  邻域  $U(y_0, \delta)$  时). 又因  $f''_{xx}(x_0, y_0) > 0$ , 故上述邻域充分小时,  $f''_{xx}(x(y), y) > 0$ . 于是  $f(x, y)$  关于  $x$  在  $(x(y), y)$  处取极小值, 记之为  $g(y) = f(x(y), y)$ .
+
+最后, 我们来证  $g'(y_0) = f'_y(x_0, y_0)$ . 事实上
+
+\[
+\begin{aligned} g'(y_0) &= \lim_{\Delta y \rightarrow 0} \frac{g(y_0 + \Delta y) - g(y_0)}{\Delta y} \\[-2pt]&\quad(\text{因 } f \text{ 在 }(x_0,y_0)\text{ 处可微})\\ &= \lim_{\Delta y \rightarrow 0} \frac{1}{\Delta y} \{ f'_x(x_0, y_0) [x(y_0 + \Delta y) - x(y_0)] + \\ &\quad f'_y(x_0, y_0) \Delta y + \varepsilon_1 [x(y_0 + \Delta y) - x(y_0)] + \varepsilon_2 \Delta y \}, \end{aligned}
+\]
+
+这里  $\varepsilon_1, \varepsilon_2 \rightarrow 0$  (当  $\Delta y \rightarrow 0$  时).
+
+已知  $f'_x(x_0, y_0) = 0$ , 且  $\lim_{\Delta y \rightarrow 0} \frac{1}{\Delta y} [x(y_0 + \Delta y) - x(y_0)] = x'_y(y_0)$ . 因此,  $g'(y_0) = f'_y(x_0, y_0)$ .
+
+\BookExample{6.4.4} 证明:对方程  $\psi(x) - y - \varphi(y) = 0$  而言, 若
+
+1)  $\psi(x_0) - y_0 - \varphi(y_0) = 0$ ;
+2)  $\psi(x)$  在  $x_0$  的邻域  $I = \{x \mid |x - x_0| < r\}$  内连续;
+3)  $\varphi(y)$  在  $y_0$  的邻域  $J = \{y \mid |y - y_0| \leq \delta\}$  上满足 Lipschitz 条件:  $\exists \alpha: 0 < \alpha < 1$ ,  $\forall y_1, y_2 \in J$ , 有
+
+\[
+|\varphi(y_2) - \varphi(y_1)| \leq \alpha |y_2 - y_1|. \BookTag{6.4.4}{1}
+\]
+
+则存在隐函数  $y = y(x)$  及数  $\eta > 0$ , 使得
+
+i)  $y_0 = y(x_0)$ ;
+ii)  $|y(x) - y_0| \leq \delta, \psi(x) - y(x) - \varphi(y(x)) \equiv 0$  (当  $|x - x_0| < \eta$  时);
+iii) 满足条件 i) 与 ii) 的函数是唯一的;
+iv)  $y = y(x)$  连续.
+
+\BookLead{证} (迭代法) 因  $\psi$  在  $x_0$  处连续, 所以对  $(1 - \alpha) \delta > 0$ ,  $\exists \eta > 0$  ( $\eta < r$ ), 使得  $|x - x_0| < \eta$  时, 有
+
+\[
+|\psi(x) - \psi(x_0)| < (1 - \alpha) \delta. \BookTag{6.4.4}{2}
+\]

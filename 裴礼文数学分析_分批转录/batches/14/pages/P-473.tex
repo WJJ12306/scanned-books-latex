@@ -1,0 +1,39 @@
+\SourcePage{473}{455}
+\BookLead{证} （利用等度连续，证明 $\{f_{n_k}(x)\}$ 在无理点上也收敛。）因 $\{f_n(x)\}$ 等度连续：$\forall\,\varepsilon>0$，$\exists\,\delta>0$，$x',x''\in[a,b]$，$|x'-x''|<\delta$，有
+\[
+|f_n(x')-f_n(x'')|<\frac{\varepsilon}3\quad(\forall\,n>0).
+\]
+因此，对于上面作出的子列也有 $|f_{n_k}(x')-f_{n_k}(x'')|<\frac{\varepsilon}3$（$\forall\,k>0$）。设 $x_0$ 是 $[a,b]$ 上任一无理点，根据有理点的稠密性，可取有理点 $x_r$，使得 $|x_r-x_0|<\delta$。于是
+\[
+|f_{n_k}(x_r)-f_{n_k}(x_0)|<\frac{\varepsilon}3,\quad
+|f_{n_{k+p}}(x_r)-f_{n_{k+p}}(x_0)|<\frac{\varepsilon}3.
+\]
+又因 $\{f_{n_k}(x)\}$ 在 $x_r$ 收敛，（利用 Cauchy 准则必要性）$\exists\,N>0$，当 $k>N$ 时，$|f_{n_k}(x_r)-f_{n_{k+p}}(x_r)|<\frac{\varepsilon}3$（$\forall\,p\in\mathbb N$）。所以
+\[
+\begin{aligned}
+&|f_{n_k}(x_0)-f_{n_{k+p}}(x_0)|\\
+&\quad\leq |f_{n_k}(x_0)-f_{n_k}(x_r)|+|f_{n_k}(x_r)-f_{n_{k+p}}(x_r)|
++|f_{n_{k+p}}(x_r)-f_{n_{k+p}}(x_0)|\\
+&\quad<\frac{\varepsilon}3+\frac{\varepsilon}3+\frac{\varepsilon}3=\varepsilon
+\quad(\forall\,p\in\mathbb N).
+\end{aligned}
+\]
+（根据 Cauchy 准则充分性）$\{f_{n_k}(x_0)\}$ 收敛。由无理点 $x_0\in[a,b]$ 的任意性，$\{f_{n_k}(x)\}$ 在无理点上都收敛。
+
+以上证明了：$\{f_{n_k}(x)\}$ 在 $[a,b]$ 上逐点收敛，再加上等度连续性，根据\BookLink{ex:5.2.33}{例 5.2.33}（或重复证法），可知 $\{f_{n_k}(x)\}$ 在 $[a,b]$ 上一致收敛。
+
+作为\BookLink{ex:5.2.33}{例 5.2.33}的逆命题：
+
+\BookExample*{5.2.34} 设 $f_n(x)$（$n=1,2,\dots$）在闭区间 $[a,b]$ 上连续，且当 $n\to\infty$ 时，$f_n(x)\rightrightarrows f(x)$ 于 $[a,b]$，试证 $\{f_n(x)\}$ 等度连续。（郑州大学）
+
+\BookLead{证} 因 $[a,b]$ 上 $f_n(x)$ 连续，且 $f_n(x)\rightrightarrows f(x)$（当 $n\to\infty$ 时），故 $f(x)$ 连续，从而在 $[a,b]$ 上一致连续：$\forall\,\varepsilon>0$，$\exists\,\delta_0>0$，当 $x',x''\in[a,b]$，$|x'-x''|<\delta_0$ 时，有 $|f(x')-f(x'')|<\frac{\varepsilon}3$。由一致收敛性，对此 $\varepsilon>0$，$\exists\,N>0$，当 $n>N$ 时，有 $|f_n(x)-f(x)|<\frac{\varepsilon}3$（$\forall\,x\in[a,b]$）。如此
+\[
+\begin{aligned}
+|f_n(x')-f_n(x'')|
+&\leq |f_n(x')-f(x')|+|f(x')-f(x'')|+|f(x'')-f_n(x'')|\\
+&<\frac{\varepsilon}3+\frac{\varepsilon}3+\frac{\varepsilon}3=\varepsilon.
+\end{aligned}
+\]
+\noindent\footnote{注意，我们不能由此说 $\{f_n(x)\}$（$n>N$）在 $[a,b]$ 上等度连续，因为这里 $N$ 与 $\varepsilon$ 有关。}对剩下的 $f_1(x),f_2(x),\dots,f_N(x)$ 应用 Cantor 定理知，对每个 $f_i$（$i=1,2,\dots,N$），$\exists\,\delta_i>0$（$i=1,2,\dots,N$），当 $x',x''\in[a,b]$，$|x'-x''|<\delta_i$ 时，有 $|f_i(x')-f_i(x'')|<\varepsilon$。如此令 $\delta=\min\{\delta_0,\delta_1,\dots,\delta_N\}$，当 $x',x''\in[a,b]$，$|x'-x''|<\delta$ 时，对一切 $n\in\mathbb N$，恒有 $|f_n(x')-f_n(x'')|<\varepsilon$。证毕。
+
+\BookExample{5.2.35} 可微函数序列 $\{f_n(x)\}$ 在 $[a,b]$ 上收敛，且 $\exists\,M>0$，使 $|f_n'(x)|\leq M$（$n=1,2,\dots,\ x\in[a,b]$），试证 $\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛。（上海交通大学）

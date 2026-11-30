@@ -1,0 +1,44 @@
+\[
+\left| \int_1^A \sin t dt \right| = | - \cos A + \cos 1 | \leq 2 \text{(有界).}
+\]
+\SourcePage{380}{362}
+
+由 Dirichlet 判别法,  $I_2$  收敛, 且由  $|t^\mu \sin t| \geq t^\mu \sin^2 t = \frac{t^\mu}{2} - \frac{t^\mu \cos 2t}{2}$ , 知  $I_2$  非绝对收敛.
+
+iii) 当  $\mu \geq 0$  (即  $\frac{\alpha + 1}{\beta} \geq 1$ ) 时，因 $\forall k\in\mathbb{N}^*$ , 有
+
+\[
+\left| \int_{2k\pi}^{(2k+1)\pi} t^\mu \sin t dt \right| \geq \int_0^\pi \sin t dt = 2,
+\]
+
+所以  $I_2$  发散.
+
+总之，当 $\beta\ne0$ 时，原积分当  $-1 < \frac{\alpha + 1}{\beta} < 0$  时, 绝对收敛; 当  $0 \leq \frac{\alpha + 1}{\beta} < 1$  时, 条件收敛; 其他情况发散.
+
+\BookExample{4.5.19} 讨论  $I = \int_0^{+\infty} \frac{\sin\left(x + \frac{1}{x}\right)}{x^\alpha} dx$  的绝对收敛性与条件收敛性.
+
+\BookLead{证} 积分  $I$  的反常点为 0 和  $+\infty$ . 将  $I$  拆成两项:
+
+\[
+I = \int_0^{+\infty} \frac{\sin\left(x + \frac{1}{x}\right)}{x^\alpha} dx = \int_0^1 \frac{\sin\left(x + \frac{1}{x}\right)}{x^\alpha} dx + \int_1^{+\infty} \frac{\sin\left(x + \frac{1}{x}\right)}{x^\alpha} dx = I_1 + I_2.
+\]
+
+i) 显然当  $\alpha \leq 0$  时  $I_2$  发散. 作变换  $x = \frac{1}{t}$ , 易知  $\alpha \geq 2$  时  $I_1$  发散.
+
+ii) 考虑  $0 < \alpha < 2$  的情况, 将积分  $I$  写成
+
+\[
+\begin{aligned} I &= \int_0^{+\infty} \frac{\left(1 - \frac{1}{x^2}\right) \sin\left(x + \frac{1}{x}\right)}{x^\alpha \left(1 - \frac{1}{x^2}\right)} dx \\ &= \left( \int_0^1 + \int_1^{+\infty} \right) \frac{\left(1 - \frac{1}{x^2}\right) \sin\left(x + \frac{1}{x}\right)}{x^\alpha \left(1 - \frac{1}{x^2}\right)} dx \\ &= I_3 + I_4, \end{aligned}
+\]
+
+其中
+
+\[
+\begin{aligned} \left| \int_1^A \left(1 - \frac{1}{x^2}\right) \sin\left(x + \frac{1}{x}\right) dx \right| &= \left| \int_1^A \sin\left(x + \frac{1}{x}\right) d\left(x + \frac{1}{x}\right) \right| \\ &= \left| \cos 2 - \cos\left(A + \frac{1}{A}\right) \right| \leq 2, \end{aligned}
+\]
+
+关于  $A > 1$  有界。在 $x=1$ 处按原被积函数连续延拓，判别时可从 $x=2$ 算起。且  $x \nearrow +\infty$  时,  $\frac{1}{x^\alpha(1-1/x^2)}=\frac{1}{x^\alpha - \frac{1}{x^{2-\alpha}}} \searrow 0$ . 由 Dirichlet 判别法知,  $I_4$  当
+
+ $0 < \alpha < 2$  时收敛. 作变换  $x = \frac{1}{t}$ , 类似可知  $I_3$  也收敛. 故  $I$  在  $(0, 2)$  内收敛.
+
+iii) 证明  $I$  对  $\alpha \in (0, 2)$  非绝对收敛.

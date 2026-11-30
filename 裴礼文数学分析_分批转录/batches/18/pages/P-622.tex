@@ -1,0 +1,56 @@
+\SourcePage{622}{604}
+\BookLead{解法 II} \BookLink{ex:6.3.16}{例 6.3.16}中的不等式,当且仅当  $6a = 3b = 2c$  时,等号才成立,应用到这里:由  $1 = xy^2z^3$  得
+
+\[
+1 = x^2y^4z^6 = 108 \left( x^2 \cdot \frac{y^2}{2} \cdot \frac{y^2}{2} \cdot \frac{z^2}{3} \cdot \frac{z^2}{3} \cdot \frac{z^2}{3} \right) \leq 108 \left( \frac{x^2 + y^2 + z^2}{6} \right)^6. \BookTag{6.3.16-exercise}{1}
+\]
+
+当“ $\leq$ ”变为“ $=$ ”号时,右端的值取最小,等于 1. 因此得
+
+\[
+\inf_{(x,y,z) \in S} \sqrt{x^2 + y^2 + z^2} = \sqrt[12]{\frac{6^6}{108}} = \sqrt[12]{2 \times 6^3} = \sqrt[12]{432}.
+\]
+
+不等式\BookLink{eq:6.3.16-exercise:1}{(1)}变成等式的充分必要条件是:  $x^2 = \frac{y^2}{2} = \frac{z^2}{3}$ .
+
+先在第一卦限计算。因 $xy^2z^3=1$，故 $x^2y^4z^6 = 1$ , 即  $x^2(2x^2)^2(3x^2)^3 = 1$ , 解得  $x = \frac{1}{\sqrt[12]{108}}$ . 从而 $y=\sqrt2x$ ,  $z = \sqrt{3}x$ . 由对称性，$S$ 距离原点最近之四点是:  
+\[
+\left(\frac{1}{\sqrt[12]{108}},\ \pm\frac{\sqrt{2}}{\sqrt[12]{108}},\ \frac{\sqrt{3}}{\sqrt[12]{108}}\right),\qquad
+\left(-\frac{1}{\sqrt[12]{108}},\ \pm\frac{\sqrt{2}}{\sqrt[12]{108}},\ -\frac{\sqrt{3}}{\sqrt[12]{108}}\right).
+\] (不难验证: 它们满足  $S$  的方程, 且至原点的距离为  $\sqrt[12]{432} = \inf_{(x,y,z) \in S} \sqrt{x^2 + y^2 + z^2}$ .)
+
+\BookHeading{e. 极值应用问题}
+
+\BookLead{要点} 求解极值应用题,关键在于选取适当的变量,使之能方便地表示目标函数以及约束条件.
+
+\BookExample*{6.3.17} 将长度为  $l>0$ 的铁丝分为三段,用此三段分别作成圆、正方形、等边三角形,问采用何种分法,才能使这三个图形的面积之和最小. (可以利用以下结论: 二元二次函数  $F(x, y) = ax^2 + bxy + cy^2 + dx + ey + f$  的极大(小)值,必为其最大(小)值.)(南开大学)
+
+\BookLead{解}  $1^\circ$  为了便于表达周长之和与总面积,我们不妨取  $x, y, z$  分别表示圆之半径、正方形的边长、等边三角形的边长. 于是总面积
+
+\[
+S = \pi x^2 + y^2 + \frac{\sqrt{3}}{4}z^2 \quad (\text{目标函数}) \BookTag{6.3.17}{1}
+\]
+
+应满足方程
+
+\[
+2\pi x + 4y + 3z = l \quad (\text{约束条件}). \BookTag{6.3.17}{2}
+\]
+
+Lagrange 函数  $L = \pi x^2 + y^2 + \frac{\sqrt{3}}{4}z^2 - \lambda(2\pi x + 4y + 3z - l)$ .
+
+令
+
+\[
+\begin{cases} L'_x = 2\pi x - 2\pi\lambda = 0, \\ L'_y = 2y - 4\lambda = 0, \\ L'_z = \frac{\sqrt{3}}{2}z - 3\lambda = 0, \end{cases}
+\]
+
+得
+
+\[
+x = \lambda, y = 2\lambda, z = \frac{6}{\sqrt{3}}\lambda.
+\]
+
+这时铁丝三段长度的比为  $2\pi x : 4y : 3z = 2\pi\lambda : 8\lambda : 6\sqrt{3}\lambda = \pi : 4 : 3\sqrt{3}$ .
+
+ $2^\circ$  (判断)将\BookLink{eq:6.3.17:2}{(2)}代入\BookLink{eq:6.3.17:1}{(1)},得

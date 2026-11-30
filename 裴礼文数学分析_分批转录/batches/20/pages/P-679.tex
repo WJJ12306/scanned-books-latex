@@ -1,0 +1,34 @@
+\SourcePage{679}{661}
+有时积分中并无参数,为了计算积分,可以恰当地引入参数. 如
+
+\BookExample*{7.1.9} 计算积分  $I = \int_0^1 \frac{\ln(1+x)}{1+x^2} dx$ . (武汉大学)
+
+\BookLead{解 I} (因积分的困难在于有对数,但对数函数求导后,立即变为有理函数,便于积分,故此) 令  $I(\alpha) = \int_0^1 \frac{\ln(1+\alpha x)}{1+x^2} dx$ , 则  $I = I(1), I(0) = 0$ , 且  $f(x, \alpha) = \frac{\ln(1+\alpha x)}{1+x^2}, f'_\alpha(x, \alpha) = \frac{x}{(1+x^2)(1+\alpha x)}$  在  $[0, 1; 0, 1]$  上连续, 满足积分号下求导数的条件. 故
+
+\[
+I'(\alpha) = \int_0^1 \frac{x}{(1+x^2)(1+\alpha x)} dx = \frac{1}{1+\alpha^2} \left[ -\ln(1+\alpha) + \frac{1}{2} \ln 2 + \frac{\pi\alpha}{4} \right].
+\]
+
+在  $[0, 1]$  上积分此式, 得
+
+\[
+\begin{aligned} \int_0^1 I'(\alpha) d\alpha &= - \int_0^1 \frac{\ln(1+\alpha)}{1+\alpha^2} d\alpha + \frac{1}{2} \ln 2 \left.\arctan\alpha\right|_0^1+\left.\frac{\pi}{8}\ln(1+\alpha^2)\right|_0^1 \\ &= \frac{\pi}{4} \ln 2 - I(1). \end{aligned}
+\]
+
+但  $\int_0^1 I'(\alpha) d\alpha = I(1) - I(0) = I(1)$ , 故  $I \equiv I(1) = \frac{\pi}{8} \ln 2$ .
+
+\BookLead{解 II} (作为验证,我们可将此积分直接积分出来.)
+
+\[
+\begin{aligned} I &= \int_0^1 \frac{\ln(1+x)}{1+x^2} dx = \int_0^1 \ln(1+x) d(\arctan x) \\ &\overset{x=\tan\theta}{=} \int_0^{\frac{\pi}{4}} \ln(1+\tan \theta) d\theta \\ &= \int_0^{\frac{\pi}{4}} [\ln(\cos \theta + \sin \theta) - \ln \cos \theta] d\theta \\ &= \int_0^{\frac{\pi}{4}} [\ln\left(\sqrt{2}\cos\left(\frac{\pi}{4}-\theta\right)\right)] d\theta - \int_0^{\frac{\pi}{4}} \ln \cos \theta d\theta. \end{aligned}
+\]
+
+在右端第一个积分中令  $\frac{\pi}{4} - \theta = \varphi$ ,
+
+\[
+I = \frac{\pi}{8} \ln 2 + \int_0^{\frac{\pi}{4}} \ln \cos \varphi d\varphi - \int_0^{\frac{\pi}{4}} \ln \cos \theta d\theta = \frac{\pi}{8} \ln 2.
+\]
+
+\BookHeading{* 二、判断含参变量反常积分的一致收敛性}
+
+为了研究含参变量反常积分所表达的函数,重要的问题是判断它的一致收敛性. 本段主要是讨论判断一致收敛的基本方法. 它们是: a. 利用定义判断; b. 利用 Cauchy 准则判断; c. 利用  $M$  判别法; d. 利用 Abel 与 Dirichlet 判别法.

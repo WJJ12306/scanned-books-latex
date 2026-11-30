@@ -1,0 +1,74 @@
+\SourcePage{104}{86}
+$1^\circ$ 若 $\varlimsup_{n\to\infty}y_n>0$，则 $\{y_n\}$ 中有无穷多项大于零。作新序列
+\[
+y_n^+=\max\{y_n,0\}=\begin{cases}
+y_n,&\text{当 }y_n>0\text{ 时，}\\
+0,&\text{当 }y_n\leq0\text{ 时，}
+\end{cases}
+\]
+则 $y_n^+\geq0$，且 $\varlimsup_{n\to\infty}y_n=\varlimsup_{n\to\infty}y_n^+$。对 $\{x_n\}$、$\{y_n^+\}$ 应用\BookLink{ex:1.6.5}{例 1.6.5} 中 2）的不等式有
+\[
+\varliminf_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n^+
+\leq\varlimsup_{n\to\infty}x_ny_n^+
+\leq\varlimsup_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n^+.
+\]
+因 $\{x_n\}$ 收敛，$\varliminf_{n\to\infty}x_n=\varlimsup_{n\to\infty}x_n=\lim_{n\to\infty}x_n$，故上式表明
+\[
+\varlimsup_{n\to\infty}x_ny_n^+
+=\lim_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n^+
+=\lim_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n,
+\]
+但（因 $x_n\geq0$，且 $y_n$ 有无穷多项大于零）
+\[
+\varlimsup_{n\to\infty}x_ny_n^+
+=\varlimsup_{n\to\infty}(x_ny_n)^+
+=\varlimsup_{n\to\infty}x_ny_n,
+\]
+所以
+\[
+\varlimsup_{n\to\infty}x_ny_n=\lim_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n.
+\]
+
+$2^\circ$ 若 $\varlimsup_{n\to\infty}y_n=-\infty$，在限制条件下，$\lim_{n\to\infty}x_n>0$，因此 $n$ 充分大时，$x_n$ 大于其极限的一半。这时等式明显成立。
+
+$3^\circ$ 若 $-\infty<\varlimsup_{n\to\infty}y_n\leq0$，可取充分大的正常数 $c>0$，使得 $\varlimsup_{n\to\infty}(y_n+c)>0$，如此应用 $1^\circ$ 中的结果，$\varlimsup_{n\to\infty}x_n(y_n+c)=\lim_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}(y_n+c)$。再根据 1）中的结果，此即
+\[
+\varlimsup_{n\to\infty}x_ny_n+\lim_{n\to\infty}x_n\cdot c
+=\lim_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n+\lim_{n\to\infty}x_n\cdot c,
+\]
+从而 $\varlimsup_{n\to\infty}x_ny_n=\lim_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n$。证毕。
+
+\BookLead{注} 该命题中的条件：$\{x_n\}$ 收敛很重要，否则结论可以不成立，例如：设 $x_n=(-1)^n$，$y_n=(-1)^{n+1}$，则 $\varlimsup_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n=1+1=2$，但 $\varlimsup_{n\to\infty}(x_n+y_n)=0$，两者不相等。
+\[
+\text{同样，}\varliminf_{n\to\infty}x_n+\varliminf_{n\to\infty}y_n
+=-1-1=-2\ne\varliminf_{n\to\infty}(x_n+y_n)=0.
+\]
+乘法类似：取 $x_n=\dfrac{3+(-1)^n}{2}$，$y_n=\dfrac{3-(-1)^n}{2}$，则
+\[
+\begin{aligned}
+\varlimsup_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n
+&=2\times2=4\ne\varlimsup_{n\to\infty}x_ny_n=2,\\
+\varliminf_{n\to\infty}x_n\cdot\varliminf_{n\to\infty}y_n
+&=1\times1=1\ne\varliminf_{n\to\infty}x_ny_n=2.
+\end{aligned}
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:1.6.9:1}\textsuperscript{new}\,\textbf{练习 1}\quad
+设 $\{a_n\}$ 和 $\{b_n\}$ 都是有界数列，存在 $\lim_{n\to\infty}b_n=b$，且有
+\begin{equation*}
+a_{n+1}+2a_n=b_n,
+\BookTag{1.6.9.ex1}{1}
+\end{equation*}
+求证：$\lim_{n\to\infty}a_n$ 也存在。（北京大学）
+
+\BookLead{证} 由\BookLink{eq:1.6.9.ex1:1}{式（1）}，有
+\begin{align*}
+a_{n+2}&=b_{n+1}+2(-a_{n+1}),\BookTag{1.6.9.ex1}{2}\\
+-a_{n+1}&=-b_n+2a_n.\BookTag{1.6.9.ex1}{3}
+\end{align*}
+利用\BookLink{ex:1.6.9}{例 1.6.9}，得
+\[
+\varlimsup_{n\to\infty}a_n
+=\varlimsup_{n\to\infty}a_{n+2}
+\overset{\text{\BookLink{eq:1.6.9.ex1:2}{式（2）}}}{=}b+2\varlimsup_{n\to\infty}(-a_{n+1})
+\]

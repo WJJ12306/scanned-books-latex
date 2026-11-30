@@ -1,0 +1,46 @@
+\SourcePage{829}{811}
+\BookExample{7.4.9} 试证： $\left| \iint_S f(mx + ny + pz) dS \right| \leq 2\pi M$ , 其中  $m^2 + n^2 + p^2 = 1$ ,  $m, n, p$  为常数.  $f(t)$  在  $|t| \leq 1$  时为连续可微函数,  $f(-1) = f(1) = 0$ ,  $M = \max_{-1 \leq t \leq 1} \{ |f'(t)| \}$ ,  $S$  表示半径为 1, 中心在原点的球面. (东北大学)
+
+\BookLead{提示} 应用\BookLink{eq:ex:7.4.7:1}{Poisson 公式}, 并注意
+
+\[
+\int_{-1}^1 f(u) du = uf(u) \Big|_{-1}^1 - \int_{-1}^1 uf'(u) du = - \int_{-1}^1 uf'(u) du
+\]
+
+从而
+
+\[
+\left| \int_{-1}^1 f(u) du \right| \leq M.
+\]
+
+\BookExample{7.4.10} 试求  $x^2 + y^2 + z^2 = R^2$  ( $R > 0$ ) 在锥面  $\sqrt{x^2 + y^2} = z \tan \alpha$  ( $0 < \alpha < \frac{\pi}{2}$ ) 内的面积.
+
+\BookLead{提示} 用球面坐标,  $dS = \sqrt{EG - F^2} d\varphi d\theta = R^2 \sin \varphi d\varphi d\theta$ ,
+
+\[
+S = \iint_S dS = \int_0^{2\pi} d\theta \int_0^\alpha R^2 \sin \varphi d\varphi = 2\pi R^2 (1 - \cos \alpha).
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.4.10:1}\textsuperscript{new}\BookPrintMark{☆}\,\textbf{练习}\quad 设  $\Sigma$  是球面:  $x^2 + y^2 + z^2 = 1$ ,  $A$  是  $\Sigma$  内的一点,  $A$  到原点的距离为  $q$  ( $0 < q < 1$ ).  $\rho$  表示点  $A$  到动点  $P(x, y, z) \in \Sigma$  (球面) 的距离, 求  $I = \iint_\Sigma \frac{dS}{\rho^2}$ . (华中科技大学)
+
+\BookLead{提示} 利用三角形余弦公式:  $\rho^2 = r^2 + q^2 - 2rq \cos \varphi$ , 注意:  $dS = r^2 \sin \varphi d\theta d\varphi$ .
+
+\BookLead{再提示} 取  $\overrightarrow{OA}$  方向, 作  $OZ$  轴. 采用球坐标 ( $r = 1$ ),  $\varphi \stackrel{\text{记}}{=} \angle AOP$ . (如\BookLink{fig:7.4.3}{图 7.4.3}) 在  $\triangle AOP$  中应用余弦定理:  $\rho^2 = 1 + q^2 - 2q \cos \varphi$ , 故
+
+\[
+\begin{aligned} I &= \iint_\Sigma \frac{dS}{\rho^2} = \int_0^{2\pi} d\theta \int_0^\pi \frac{\sin \varphi}{1 + q^2 - 2q \cos \varphi} d\varphi \\ &= 2\pi \cdot \frac{1}{2q} \int_0^\pi \frac{1}{1 + q^2 - 2q \cos \varphi} d(1 + q^2 - 2q \cos \varphi) \\ &= \frac{\pi}{q} \int_{(1-q)^2}^{(1+q)^2} \frac{du}{u} = \frac{2\pi}{q} \ln \frac{1+q}{1-q}. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.3}
+\includegraphics[width=.29\linewidth,height=.19\textheight,keepaspectratio]{figures/redrawn/fig-7.4.3.pdf}\\
+{\small 图 7.4.3}
+\end{minipage}
+\end{center}
+
+\BookHeading{二、第二型曲面积分的计算}
+
+计算第二型曲面积分通常的方法有: 1) 利用对称性; 2) 利用公式化为二重积分; 3) 利用 Gauss 公式化为三重积分. 这里先讨论 1) 和 2) , 把 3) 放在下一段讨论.
+
+在计算第二型曲面积分时, 至关重要的是符号规则. 就积分  $\iint_{S^+} f(x, y, z) dx dy$  而言, 当曲面  $S^+$  侧上动点的法线方向与  $z$  轴正向成锐角时, 面积元素  $dS$  在  $xOy$  平面上的投影  $dx dy$  算作正; 成钝角时算作负. 对于积分  $\iint_{S^+} f(x, y, z) dy dz$ ,  $\iint_{S^+} f(x, y, z) dz dx$ , 有类似的规定:  $dy dz$ ,  $dz dx$  的符号分别按法线与  $x$  轴正向、 $y$  轴正向的夹角来确定.

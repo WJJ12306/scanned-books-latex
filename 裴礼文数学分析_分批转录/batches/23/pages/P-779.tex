@@ -1,0 +1,71 @@
+\SourcePage{779}{761}
+\BookLead{分析} 如\BookLink{ex:7.2.42}{上例}所述,若作相似变换  $x_1 = au_1, \dots, x_n = au_n$ , 则  $\Delta_n(a)$  变成
+
+\[
+\Delta_n(1) = \{(u_1, \dots, u_n) \mid u_1 \geq 0, \dots, u_n \geq 0, u_1 + \dots + u_n \leq 1\}. \BookTag{ex:7.2.43}{2}
+\]
+
+这时
+
+\[
+v_n(a) = \int_{\Delta_n(a)} \cdots \int dx_1 \cdots dx_n = a^n \int_{\Delta_n(1)} \cdots \int du_1 \cdots du_n = a^n v_n(1). \BookTag{ex:7.2.43}{3}
+\]
+
+可见我们的问题归于计算  $v_n(1)$ 。
+
+从式\BookLink{eq:ex:7.2.43:2}{(2)}知,给定  $u_n \in [0, 1]$  时,截得  $n-1$  维单纯形
+
+\[
+\Delta_{n-1}(1-u_n) = \{(u_1, \dots, u_{n-1}) \mid u_1 \geq 0, \dots, u_{n-1} \geq 0, u_1 + \dots + u_{n-1} \leq 1-u_n\}.
+\]
+
+它的体积为  $v_{n-1}(1-u_n)$ ,因此
+
+\[
+\begin{aligned} v_n(1) &= \int_{\substack{u_1 + \dots + u_n \leq 1 \\ u_1 \geq 0, \dots, u_n \geq 0}} \cdots \int du_1 \cdots du_n = \int_0^1 du_n \int_{\substack{u_1 + \dots + u_{n-1} \leq 1-u_n \\ u_1 \geq 0, \dots, u_{n-1} \geq 0}} \cdots \int du_1 \cdots du_{n-1} \\ &= \int_0^1 v_{n-1}(1-u_n) du_n \overset{\text{式\BookLink{eq:ex:7.2.43:3}{(3)}}}{=} \int_0^1 (1-u_n)^{n-1} v_{n-1}(1) du_n \\ &= v_{n-1}(1) \int_0^1 (1-u_n)^{n-1} du_n = \frac{1}{n} v_{n-1}(1). \end{aligned}
+\]
+
+这便是欲求的递推公式.反复使用此式,
+
+\[
+v_n(1) = \frac{1}{n} v_{n-1}(1) = \frac{1}{n(n-1)} v_{n-2}(1) = \cdots = \frac{1}{n(n-1) \cdot \cdots \cdot 2} v_1(1) = \frac{1}{n!}.
+\]
+
+代入式\BookLink{eq:ex:7.2.43:3}{(3)}得
+
+\[
+v_n(a) = \frac{a^n}{n!}.
+\]
+
+类似可以计算
+
+\BookExample{7.2.44} 求  $n$  维球体  $x_1^2 + x_2^2 + \cdots + x_n^2 \leq r^2$  的体积  $v_n(r)$ 。
+
+\BookLead{解}
+\[ v_{2m}(r) = \frac{\pi^m}{m!} r^{2m}, \quad v_{2m+1}(r) = \frac{2(2\pi)^m}{(2m+1)!!} r^{2m+1}.
+\]
+
+数学归纳法,也是一种递推法,可资利用。
+
+\BookExample{7.2.45} 设  $f(x)$  在  $[a, b]$  上连续,试证:  $\forall x \in (a, b)$ , 有
+
+\[
+\int_a^x dx_1 \int_a^{x_1}dx_2 \cdots \int_a^{x_n} f(x_{n+1}) dx_{n+1} = \frac{1}{n!} \int_a^x(x-y)^n f(y) dy \quad (n=1, 2, \dots).
+\]
+
+(大连理工大学)
+
+\BookLead{证 I} (数学归纳法)  $n=1$  时,只要将左端(二重的)累次积分变成另一种次序的(二重)累次积分即知等式成立. 假设  $n=k-1$  时成立,来证  $n=k$  时亦成立. 事实上,
+
+\[
+\begin{aligned} & \int_a^x dx_1 \left( \int_a^{x_1}dx_2 \cdots \int_a^{x_k} f(x_{k+1}) dx_{k+1} \right) \\ &= \int_a^x\left[ \frac{1}{(k-1)!} \int_a^{x_1}(x_1-y)^{k-1} f(y) dy \right] dx_1 \\ &= \frac{1}{(k-1)!} \iint_D (x_1-y)^{k-1} f(y) dy dx_1 \quad \text{（}D\text{ 如\BookLink{fig:7.2.41}{图 7.2.41}所示）} \\ &= \frac{1}{(k-1)!} \int_a^x dy\int_y^x(x_1-y)^{k-1} f(y) dx_1 = \frac{1}{k!} \int_a^x(x-y)^k f(y) dy. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.41}
+\includegraphics[width=.32\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.2.41.pdf}\\
+{\small 图 7.2.41}
+\end{minipage}
+\end{center}

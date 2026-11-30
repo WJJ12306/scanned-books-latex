@@ -1,0 +1,61 @@
+\SourcePage{036}{18}
+因此，只要取 $\varepsilon_0 = \frac{1}{2}$， 则 $\forall N > 0, n > N, \exists p > 0$， 使得 $|S_{n+p} - S_n| \geq \frac{1}{2} = \varepsilon_0$。 故 $\{S_n\}$ 发散。
+
+\phantomsection\label{exercise:ex:1.2.10:1}\BookLead{\textsuperscript{new} 练习 1} 设数列 $\{x_n\}$ 满足： 当 $n < m$ 时， 有 $|x_n - x_m| > \frac{1}{n}$。 证明： $\{x_n\}$ 无界。 (北京大学)
+
+\BookLead{提示} 根据已知条件，取 $x_n$ 的邻域 $\left(x_n-\frac1{2n},x_n+\frac1{2n}\right)$。当 $m>n$ 时，两邻域的半径之和 $\frac1{2n}+\frac1{2m}<\frac1n<|x_n-x_m|$，所以这些邻域两两不交。由\BookLink{ex:1.2.10}{例 1.2.10}，其长度之和 $\sum_{k=1}^n\frac1k$ 随 $n$ 无界，因此 $\{x_n\}$ 不可能有界。
+
+\phantomsection\label{exercise:ex:1.2.10:2}\BookLead{\textsuperscript{new} * 练习 2} 下述结论是否成立： 数列 $\{a_n\}$ 收敛的充分必要条件是 $\forall p$ (自然数),
+\begin{equation*}
+\lim_{n \rightarrow \infty} |a_{n+p} - a_n| = 0.
+\BookTag{exercise:ex:1.2.10:2}{1}
+\end{equation*}
+
+(北京大学)
+
+\BookLead{解答} 1\ensuremath{^\circ}（\BookLink{eq:exercise:ex:1.2.10:2:1}{条件（1）}不是充分条件。） 例如序列：
+\[
+\{a_n\} = \left\{1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n}\right\},
+\]
+
+ $\forall p \in \mathbb{N}$， 有
+\[
+|a_{n+p} - a_n| = \frac{1}{n+1} + \cdots + \frac{1}{n+p} \leq \frac{p}{n+1} \rightarrow 0 (n \rightarrow \infty).
+\]
+
+说明\BookLink{eq:exercise:ex:1.2.10:2:1}{条件（1）}成立。 但\BookLink{ex:1.2.10}{例 1.2.10} 已证明此数列发散。
+
+2\ensuremath{^\circ}（\BookLink{eq:exercise:ex:1.2.10:2:1}{条件（1）}是必要条件。） 若 $\{a_n\}$ 收敛， 根据 Cauchy 准则， $\forall \varepsilon > 0, \exists N > 0$， 当 $n > N$ 时， 有
+\begin{equation*}
+|a_{n+p} - a_n| < \varepsilon, \forall p \in \mathbb{N}.
+\BookTag{exercise:ex:1.2.10:2}{2}
+\end{equation*}
+
+可见\BookLink{eq:exercise:ex:1.2.10:2:1}{条件（1）}成立。 总之， \BookLink{eq:exercise:ex:1.2.10:2:1}{式（1）}是 $\{a_n\}$ 收敛的必要条件， 而非充分条件。
+
+\BookLead{注} \BookLink{eq:exercise:ex:1.2.10:2:1}{条件（1）}是根据给定的 $p$ 找出对应的 $N$， 故由此找出的 $N$ 与 $p$ 有关系， 一般应记为 $N_p$。 当且仅当对每个 $\varepsilon>0$，能把各 $N_p$ 选为有共同上界的正整数，从而取 $N=\max_p N_p$ 时， \BookLink{eq:exercise:ex:1.2.10:2:1}{条件（1）}才等价于 Cauchy 准则， 即满足\BookLink{eq:exercise:ex:1.2.10:2:2}{条件（2）}.
+
+\BookHeading{四、利用单调有界原理证明极限存在}
+
+我们知道：
+\[
+\{x_n\} \text{ 收敛} \Rightarrow \{x_n\} \text{ 有界,}
+\]
+
+但逆命题不成立。
+
+但是有单调性条件， 情况大不一样。
+
+\BookLead{要点} 单调有界原理：
+\[
+\{x_n\} \nearrow, \text{有上界} \Rightarrow \lim_{n \rightarrow \infty} x_n \overset{\text{存在}}{=} \sup_n \{x_n\}
+\]
+
+或
+\[
+\{x_n\} \searrow, \text{有下界} \Rightarrow \lim_{n \rightarrow \infty} x_n \overset{\text{存在}}{=} \inf_n \{x_n\}
+\]
+
+(单调不必是严格的).
+
+对函数极限有类似结论。

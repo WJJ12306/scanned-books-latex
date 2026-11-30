@@ -1,0 +1,55 @@
+\SourcePage{685}{667}
+\BookLead{证}
+\[
+ I(\alpha) = \int_0^{+\infty} \frac{e^{-x}}{|\sin x|^\alpha} dx = \sum_{n=0}^{\infty} \int_{n\pi}^{(n+1)\pi} \frac{e^{-x}}{|\sin x|^\alpha} dx.
+\]
+
+令  $x=t+n\pi$ , 则
+
+\[
+\begin{aligned} I(\alpha) &= \sum_{n=0}^{\infty} e^{-n\pi} \int_0^{\pi} \frac{e^{-t}}{\sin^{\alpha} t} dt = \frac{1}{1 - e^{-\pi}} \int_0^{\pi} \frac{e^{-t} dt}{\sin^{\alpha} t} \\ &= \frac{1}{1 - e^{-\pi}} \left( \int_0^{\frac{\pi}{2}} \frac{e^{-t}}{\sin^{\alpha} t} dt + \int_{\frac{\pi}{2}}^{\pi} \frac{e^{-t}}{\sin^{\alpha} t} dt \right). \end{aligned}
+\]
+
+右端两积分分别以  $0, \pi$  为奇点, 都以  $\frac{1}{\sin^b t}$  作优函数. 因此它们在  $[0, b]$  上一致收敛.
+
+此外，整周期尾部对于 $\alpha\in[0,b]$ 由
+\[
+\sum_{n=N}^{\infty}e^{-n\pi}\int_0^\pi\frac{dt}{\sin^b t}\longrightarrow0
+\qquad(N\to\infty)
+\]
+一致控制，任意截断点的尾部亦可用这一几何尾和控制。故 $I(\alpha)$ 一致收敛。证毕。
+
+\BookLead{注} 值得注意的是, 用  $M$  判别法得到的结论是绝对一致收敛, 但并不是所有绝对一致收敛的积分都能用  $M$  判别法来判断. 如
+
+\BookExample{7.1.21} 积分  $\int_1^{+\infty} e^{-\frac{1}{\alpha^2}(x-\frac{1}{\alpha})^2} dx$  在  $0 < \alpha < 1$  上虽然绝对一致收敛, 但并不能用  $M$  判别法进行判断.
+
+\BookLead{证} 在\BookLink{ex:7.1.13}{例 7.1.13}中, 我们已证明了该积分一致收敛. 因被积函数为正, 故也绝对一致收敛. 现在只需证明它没有优函数  $M(x)$ . 事实上, 假若
+
+\[
+e^{-\frac{1}{\alpha^2}(x-\frac{1}{\alpha})^2} \leq M(x) \quad (\forall x \geq 1, \forall \alpha \in (0, 1)),
+\]
+
+那么对任意  $x > 1$ , 只要取  $\alpha = \frac{1}{x} \in (0, 1)$ , 便知  $M(x) \geq e^{-\frac{1}{\alpha^2}(x-\frac{1}{\alpha})^2} = 1$  ( $\forall x > 1$ ). 故
+
+ $\int_1^{+\infty} M(x) dx$  发散. 所以无优函数.
+
+\BookLead{注}  $M$  判别法使用比较方便, 但适用面较窄. 特别, 若所讨论积分本身一致收敛, 但被积函数取绝对值之后非一致收敛(这种情况称为条件一致收敛)时, 显然  $M$  判别法对于这种情况是无能为力的. 只有借助下面的判别法.
+
+\BookHeading{d. Abel 判别法与 Dirichlet 判别法}
+
+\BookLead{要点} 该法的关键在于把被积函数恰当地拆成两因子相乘:
+
+\[
+f(x, y) = g(x, y)h(x, y),
+\]
+
+\phantomsection\label{test:7.1:Abel}使得 $g,h$ 满足（Abel）条件：
+
+i)  $\int_a^{+\infty} g(x, y) dx$  对  $y \in I$  一致收敛;
+ii)  $h(x, y)$  当  $y$  固定时, 对  $x$  单调, 且一致有界, 即  $\exists M > 0$ , 使得  $|h(x, y)| \leq M$  ( $\forall x \geq a, \forall y \in I$ ),
+
+则积分  $\int_a^{+\infty} f(x, y) dx$  在  $I$  上一致收敛(Abel 判别法).
+
+或者, (将条件 i) 减弱, 将条件 ii) 加强) 使 $g,h$ 满足\phantomsection\label{test:7.1:Dirichlet}（Dirichlet）条件：
+
+i')  $\int_a^A g(x, y) dx$  一致有界. 即:  $\exists M > 0$ , 使得

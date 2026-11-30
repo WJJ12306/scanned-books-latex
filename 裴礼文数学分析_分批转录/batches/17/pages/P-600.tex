@@ -1,0 +1,63 @@
+\SourcePage{600}{582}
+（现只需证明式\BookLink{eq:6.2.19:5}{（5）}中  $\varepsilon \frac{\rho}{\rho_1} \rightarrow 0$ )。由式\BookLink{eq:6.2.19:2}{（2）}、\BookLink{eq:6.2.19:3}{（3）}知当  $\rho_1 \rightarrow 0$  时,  $\Delta x, \Delta y \rightarrow 0$ , 从而  $\rho = \sqrt{\Delta x^2 + \Delta y^2} \rightarrow 0$ , 进而  $\varepsilon \rightarrow 0$ 。(如此, 只要证明了  $\frac{\rho}{\rho_1}$  有界, 则  $\varepsilon \frac{\rho}{\rho_1} \rightarrow 0$ 。) 事实上, 由\BookLink{eq:6.2.19:2}{（2）}、\BookLink{eq:6.2.19:3}{（3）}知
+
+\[
+\begin{aligned} \left| \frac{\Delta x}{\rho_1} \right| &\leq |\varphi'_s(\mathbf{P})| + |\varphi'_t(\mathbf P)| + 1 \text{ (当 } \rho_1 \text{ 充分小时),} \\ \left| \frac{\Delta y}{\rho_1} \right| &\leq |\psi'_s(\mathbf{P})| + |\psi'_t(\mathbf P)| + 1 \text{ (当 } \rho_1 \text{ 充分小时).} \end{aligned}
+\]
+
+所以  $\left| \frac{\rho}{\rho_1} \right| = \frac{\sqrt{\Delta x^2 + \Delta y^2}}{\rho_1} = \sqrt{\left( \frac{\Delta x}{\rho_1} \right)^2 + \left( \frac{\Delta y}{\rho_1} \right)^2}$  有界. 式\BookLink{eq:6.2.19:5}{（5）}证毕. 即
+
+\[
+\varepsilon \rho + f'_x(\mathbf{Q}) \varepsilon_1 \rho_1 + f'_y(\mathbf{Q}) \varepsilon_2 \rho_1 = o(\rho_1).
+\]
+
+于是式\BookLink{eq:6.2.19:4}{（4）}表明  $z = f(\varphi(s, t), \psi(s, t))$  在  $(s, t) \in D$  处可微, 且
+
+\[
+\begin{aligned}
+dz&=[f_x'(\mathbf Q)\varphi_s'(\mathbf P)+f_y'(\mathbf Q)\psi_s'(\mathbf P)]\,ds\\
+&\quad+[f_x'(\mathbf Q)\varphi_t'(\mathbf P)+f_y'(\mathbf Q)\psi_t'(\mathbf P)]\,dt\\
+&=f_x'(\mathbf Q)\bigl[\varphi_s'(\mathbf P)\,ds+\varphi_t'(\mathbf P)\,dt\bigr]\\
+&\quad+f_y'(\mathbf Q)\bigl[\psi_s'(\mathbf P)\,ds+\psi_t'(\mathbf P)\,dt\bigr]\\
+&=f_x'(\mathbf Q)\,dx+f_y'(\mathbf Q)\,dy.
+\end{aligned}
+\]
+
+证毕.
+
+ $f$  在  $(x_0, y_0)$  处可微, 意味着  $f$  在  $(x_0, y_0)$  附近与一个一次函数近似, 只相差一个高阶无穷小量(相对  $\rho = \sqrt{(x - x_0)^2 + (y - y_0)^2}$  而言).
+
+\[
+f(x, y) = f(x_0, y_0) + f'_x(x_0, y_0) (x - x_0) + f'_y(x_0, y_0) (y - y_0) + o(\rho).
+\]
+
+因此, 利用此式可将  $f(x, y)$  变形.
+
+\BookExample*{6.2.20} 设  $f'_x, f'_y$  在  $(x_0, y_0)$  的某个邻域里存在, 且在点  $(x_0, y_0)$  处可微, 证明:  $f_{xy}''(x_0,y_0)=f_{yx}''(x_0,y_0)$ .
+
+\BookLead{分析} 从\BookLink{ex:6.2.8}{例 6.2.8}已看到，$f_{xy}''(x_0,y_0)$ 与 $f_{yx}''(x_0,y_0)$  是函数
+
+\[
+\begin{aligned}
+\frac{W}{\Delta x\Delta y}&=\frac1{\Delta x\Delta y}\bigl[f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0+\Delta y)\\
+&\hspace{8em}-f(x_0+\Delta x,y_0)+f(x_0,y_0)\bigr]
+\end{aligned}\BookTag{6.2.20}{1}
+\]
+
+的两个累次极限. 我们利用  $f'_x, f'_y$  在  $(x_0, y_0)$  处的可微性, 将证明  $\frac{W}{\Delta x \Delta y}$  改写成
+
+\[
+\frac{W}{\Delta x \Delta y} = f_{yx}''(x_0,y_0)+\varepsilon_1 + \varepsilon_2 \theta \frac{\Delta y}{\Delta x} - \varepsilon_3 \theta \frac{\Delta y}{\Delta x},\BookTag{6.2.20}{2}
+\]
+
+和
+
+\[
+\frac{W}{\Delta x \Delta y} = f_{xy}''(x_0,y_0)+\varepsilon_4 + \varepsilon_5\theta_1\frac{\Delta x}{\Delta y}-\varepsilon_6\theta_1\frac{\Delta x}{\Delta y}.\BookTag{6.2.20}{3}
+\]
+
+两者对充分小的  $\Delta x, \Delta y$  同时成立, 且当  $\Delta x, \Delta y \rightarrow 0$  时,  $\varepsilon_i \rightarrow 0 (i = 1, 2, \dots, 6)$ . 于是令  $\Delta x = \Delta y \rightarrow 0$ , 可得
+
+\[
+f_{yx}''(x_0,y_0)=f_{xy}''(x_0,y_0).\BookTag{6.2.20}{4}
+\]

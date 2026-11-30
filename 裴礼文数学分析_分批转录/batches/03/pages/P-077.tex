@@ -1,0 +1,48 @@
+\SourcePage{077}{59}
+$3^\circ$ 若  $x_1 = x^*$ , 则对一切  $n, x_n = x^*$ , 结论自明。
+
+最后, 假若  $0 < f'(x) < 1 (\forall x \in I)$ , 可直接验证\BookLink{eq:1.5.3:*}{式（*）} 条件成立. 如: 对函数  $F(x) \equiv x - f(x)$  应用微分中值定理(注意到  $F(x^*) = 0, F'(x) > 0$ ), 知  $\exists \xi$  在 $x^*$ 与 $x$ 之间（$x\ne x^*$ 时）， 使得
+
+\[
+x - f(x) \equiv F(x) = F(x^*) + F'(\xi)(x - x^*) = F'(\xi)(x - x^*),
+\]
+
+可见当 $x\ne x^*$ 时，$(x-f(x))(x-x^*)>0$ . 即\BookLink{eq:1.5.3:*}{式（*）} 条件严格成立, 故  $\lim_{n \rightarrow \infty} x_n = x^*$ .
+
+\phantomsection\label{exercise:ex:1.5.3:1}\BookLead{练习} 设  $x_1 > 0, x_{n+1} = \frac{c(1+x_n)}{c+x_n} (c > 1 \text{ 为常数})$ , 求  $\lim_{n \rightarrow \infty} x_n$ . (云南大学, 南京航空航天大学, 武汉大学, 华中师范大学等)
+
+\BookLead{解 I} (用单调有界原理.) $1^\circ$ 若  $x_1 = \sqrt{c}$ , 则  $x_n = \sqrt{c} (\forall n \in \mathbb{N}), \lim_{n \rightarrow \infty} x_n = \sqrt{c}$ .
+
+$2^\circ$ 若  $x_1 > \sqrt{c}$ , 因  $f(x) \equiv \frac{c(1+x)}{c+x} = c - \frac{c(c-1)}{c+x} \text{ 严}\nearrow$ , 故  $\forall n \in \mathbb{N}: x_n > \sqrt{c} \Rightarrow x_{n+1} = \frac{c(1+x_n)}{c+x_n} = f(x_n) > f(\sqrt{c}) = \sqrt{c}$ . 因而由  $x_1 > \sqrt{c}$  可推知一切  $x_n > \sqrt{c}$ . 又因  $x_{n+1} - x_n = \frac{c - x_n^2}{c + x_n} < 0$ , 知  $x_n \text{ 严}\searrow$ . 故  $\{x_n\}$  收敛.
+
+同理可证, 当  $0 < x_1 < \sqrt{c}$  时, 一切  $x_n < \sqrt{c}, x_n \text{ 严}\nearrow$ . 总之  $\{x_n\}$  单调有界, 极限存在, 在  $x_{n+1} = \frac{c(1+x_n)}{c+x_n}$  中取极限, 可得  $\lim_{n \rightarrow \infty} x_n = \sqrt{c}$ .
+
+\BookLead{解 II} (用压缩映像原理.) 因  $x_n > 0$ , 且  $x > 0$  时,  $f'(x) = \left[ \frac{c(1+x)}{c+x} \right]' = \frac{c(c-1)}{(c+x)^2} > 0$ , 又由  $c > 1$  知
+
+\[
+0 < f'(x) = \frac{c(c-1)}{(c+x)^2} \leq \frac{c(c-1)}{c^2} = 1 - \frac{1}{c} < 1 (\forall x > 0),
+\]
+
+故  $x_{n+1} = f(x_n)$  为压缩映像,  $\{x_n\}$  收敛, 同上,  $\lim_{n \rightarrow \infty} x_n = \sqrt{c}$ .
+
+\BookLead{解 III} (利用不动点方法.) 显然对一切  $x_n > 0$ , 令  $f(x) \equiv \frac{c(1+x)}{c+x} = x$ , 知不动点  $x^* = \sqrt{c}$ . 而  $f \nearrow$  且
+
+\[
+\left[ x - \frac{c(1+x)}{c+x} \right] (x - \sqrt{c}) = \frac{cx + x^2 - c - cx}{c + x} (x - \sqrt{c}) = \frac{x + \sqrt{c}}{c + x} (x - \sqrt{c})^2>0\quad(x>0,\ x\ne\sqrt c),
+\]
+
+表明\BookLink{eq:1.5.3:*}{式（*）} 条件严格成立, 根据不动点方法原理知,  $\lim_{n \rightarrow \infty} x_n = \sqrt{c}$ .
+
+\BookLead{注} $1^\circ$ 递推函数 $f$ 严增 , 保证了  $x_n$  位于不动点  $x^*$  的同一侧(如:  $x^* < x_n \Rightarrow x^* = f(x^*) < f(x_n) = x_{n+1}$ ).
+
+再加上\BookLink{eq:1.5.3:*}{式（*）}:  $(x - f(x))(x - x^*) >0\ (x\in I\setminus\{x^*\})$ , 意味着  $x_n$  向  $x^*$  步步靠近(如: 若  $x^* < x_n$ , 则  $x_n > f(x_n) = x_{n+1}$ , 又如上所述,  $f \nearrow, x^* < x_n \Rightarrow x^* < x_{n+1}$ , 故有  $x^* < x_{n+1} < x_n, \forall n \in \mathbb{N}$ ).
+
+$2^\circ$ \BookLink{ex:1.5.3}{例 1.5.3} 的不动点方法对部分难题相当有效, 请参看\BookLink{unit:1.5}{本节末的习题}.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.5.4}\textbf{* 例 1.5.4}\quad 设  $x_1 = 1, x_2 = \frac{1}{2}, x_{n+1} = \frac{1}{1+x_n}$ , 求  $\lim_{n \rightarrow \infty} x_n$ .
+
+\BookLead{分析} 假设极限存在, 且值为  $A$ , 则  $A = \frac{1}{1+A}, A^2 + A - 1 = 0$ ,
+
+\[
+A = \frac{-1 \pm \sqrt{5}}{2} = \begin{cases} 0.618\cdots, \\ -1.618\cdots. \end{cases}
+\]

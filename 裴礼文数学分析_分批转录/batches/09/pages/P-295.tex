@@ -1,0 +1,68 @@
+\SourcePage{295}{277}
+\[
+\lim_{n \rightarrow \infty} \sum_{i=1}^n f(\xi_i) \frac{b-a}{n} \stackrel{\text{存在}}{=} I
+\]
+
+(其中  $I$  的大小与  $\xi_i$  的选取无关)(只含一个任意性);
+
+(iii) (可积的充要条件)将  $[a,b]$ 作 $n$ 等分,用  $M_i$  和  $m_i$  分别表示  $f(x)$  在第  $i$  个小区间上的“上、下确界”,则当  $n \rightarrow \infty$  时,相应的上、下 Darboux 和:  $\sum_{i=1}^n M_i \frac{b-a}{n}, \sum_{i=1}^n m_i \frac{b-a}{n}$  有有限的极限,且都等于  $I$ . 即
+
+\[
+\lim_{n \rightarrow \infty} \sum_{i=1}^n M_i \frac{b-a}{n} = \lim_{n \rightarrow \infty} \sum_{i=1}^n m_i \frac{b-a}{n} = I.
+\]
+
+记  $\omega'_i = M_i - m_i$ , 则有  $\lim_{n \rightarrow \infty} \sum_{i=1}^n \omega'_i \frac{b-a}{n} = \lim_{n \rightarrow \infty} \sum_{i=1}^n (M_i - m_i) \frac{b-a}{n} = 0$ .
+
+\BookLead{证}(证(i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) $\Rightarrow$ (i))
+
+1° ((i) $\Rightarrow$ (ii)) 无须证明,因对任意分划成立,等分当然也成立.
+
+2° ((ii) $\Rightarrow$ (iii)) 已知  $\lim_{n \rightarrow \infty} \sum_{i=1}^n f(\xi_i) \frac{b-a}{n} \stackrel{\text{存在}}{=} I$ , 因此,  $\forall \varepsilon > 0, \exists N > 0$ , 当 $n>N$ 时，对任意取样点均有
+
+\[
+\left| \sum_{i=1}^n f(\xi_i) \frac{b-a}{n} - I \right| < \frac{\varepsilon}{2}.
+\]
+
+此时 $f(x)$ 在 $[a,b]$ 上有界。否则固定任一 $n>N$ 的等分，其中至少有一格上的 $f$ 无界。固定其他取样点，再在该格变动取样点，便与上式矛盾。 因此小区间上的上、下确界  $M_i$  和  $m_i$  都应是有限数. 利用确界定义, 在第  $i$  个小区间中存在  $\xi_i$  使得  $0 \leq M_i - f(\xi_i) < \frac{\varepsilon}{2(b-a)}$  ( $i = 1, 2, \dots, n$ ). 于是
+
+\[
+\left| \sum_{i=1}^n M_i \frac{b-a}{n} - I \right| \leq \frac{b-a}{n} \left| \sum_{i=1}^n (M_i - f(\xi_i)) \right| + \left| \sum_{i=1}^n f(\xi_i) \frac{b-a}{n} - I \right| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon,
+\]
+
+表明  $\lim_{n \rightarrow \infty} \sum_{i=1}^n M_i \frac{b-a}{n} = I$ .
+
+同理可证
+
+\[
+\lim_{n \rightarrow \infty} \sum_{i=1}^n m_i \frac{b-a}{n} = I.
+\]
+
+进而有
+
+\[
+\lim_{n \rightarrow \infty} \sum_{i=1}^n \omega'_i \frac{b-a}{n} = \lim_{n \rightarrow \infty} \sum_{i=1}^n (M_i - m_i) \frac{b-a}{n} = 0.
+\]
+
+3° ((iii) $\Rightarrow$ (i)) 要证明  $f(x)$  在  $[a, b]$  上可积. (利用本节\BookLink{thm:4.2:1}{定理 1}) 只需证明:任意分划
+
+\begin{equation}
+T: a = x_0 < x_1 < \dots < x_k = b
+\BookTag{ex:4.2.15}{1}
+\end{equation}
+
+当  $\lambda = \max_{i=1, \dots, k} |x_i - x_{i-1}| \rightarrow 0$  时, 有
+
+\[
+\lim_{\lambda \rightarrow 0} \sum_{i=1}^k \omega_i (x_i - x_{i-1}) = 0,
+\]
+
+其中  $\omega_i$  是函数  $f(x)$  在  $[x_{i-1}, x_i]$  上的振幅,  $\omega_i = M_i - m_i$  (这里的  $M_i, m_i$  分别表示  $f(x)$  在  $[x_{i-1}, x_i]$  上的上、下确界).
+
+现在条件(iii)成立, 说明  $f(x)$  有界, 即  $\exists M > 0$ , 使得  $|f(x)| \leq M (\forall x \in [a, b])$ . 因此
+
+\begin{equation}
+0 \leq \omega_i = M_i - m_i \leq |M_i| + |m_i| \leq 2M
+\BookTag{ex:4.2.15}{2}
+\end{equation}
+
+在  $[a, b]$  内部插入  $n-1$  个“等分点”, 将  $[a, b]$  进行  $n$  等分:

@@ -1,0 +1,51 @@
+\SourcePage{076}{58}
+\BookLead{证} 由\BookLink{eq:exercise:ex:1.5.1:3:1}{式（1）},  $\lim_{n \rightarrow \infty} \frac{a_{n+2} + a_{n+4}}{a_n} = +\infty$ , 即  $\exists N > 0$ , 当  $n > N$  时,  
+\begin{equation*}
+\frac{a_{n+2} + a_{n+4}}{a_n} > 4.
+\BookTag{exercise:ex:1.5.1:3}{2}
+\end{equation*}
+
+用反证法. 假设  $\{a_n\}$  有界, 有界必有上确界, 记 $0<\alpha=\sup_{n>N}a_n$，则对 $n>N$ 有 $0<a_n\leq\alpha$。 由\BookLink{eq:exercise:ex:1.5.1:3:2}{式（2）},  $4a_n < a_{n+2} + a_{n+4} \leq 2\alpha$ , 亦即  
+ $2a_n \leq \alpha$ .
+
+再对此式左端对 $n>N$ 取上确界, 得  $2\alpha \leq \alpha$ , (而  $\alpha > 0$ ) 导致  $2 \leq 1$ , 谬误!  $\{a_n\}$  只能无界.
+
+\BookExample*{1.5.2} 设  $\alpha > 0$ , 取  $x_1 > \alpha^{\frac{1}{p}}$ , 用递推公式
+
+\[
+x_{n+1} = \frac{p-1}{p}x_n + \frac{\alpha}{p}x_n^{-p+1}
+\]
+
+来确定  $x_2, x_3, \dots$ , 试证:  $\lim_{n \rightarrow \infty} x_n = \alpha^{\frac{1}{p}}$  (其中  $p \geq 2$  为正整数). (北京师范大学, 武汉大学)
+
+\BookLead{提示} 利用“算术平均值  $\geq$  几何平均值”:
+
+\[
+x_{n+1} = \frac{(p-1)x_n + \alpha x_n^{-p+1}}{p} \geq \sqrt[p]{\alpha}.
+\]
+
+考察  $x_{n+1} - x_n$ , 易证  $x_n$  单调下降趋于  $\sqrt[p]{\alpha}$ .
+
+以上的做法是: 先证明  $x_{n+1} = f(x_n)$  所给数列单调有界, 然后取极限, 指明极限是方程  $x = f(x)$  的根. 下例将看到: 有时先求出方程式  $x = f(x)$  的根反而有利于单调有界的证明.
+
+\BookExample*{1.5.3}(不动点方法) 已知数列  $\{x_n\}$  在区间  $I$  上由  $x_{n+1} = f(x_n)$  ( $n = 1, 2, \dots$ ) 给出,  $f$  是  $I$  上连续增函数, 若  $f$  在  $I$  上有不动点  $x^*$  (即  $x^* = f(x^*)$ ) 满足  
+\begin{equation*}
+(x_1 - f(x_1))(x_1 - x^*) \geq 0, 
+\BookTag{1.5.3}{*}
+\end{equation*}
+  
+则此时数列  $\{x_n\}$  必收敛, 且极限  $A$  满足  $A = f(A)$ .
+
+若 \BookLink{eq:1.5.3:*}{式（*）}“ $\geq$ ”改为“ $>$ ”后对任意 $x_1\in I\setminus\{x^*\}$ 成立, 则意味着  $x^*$  是唯一不动点, 并且  $A = x^*$ .
+
+\textbf{特别}, 在已有不动点 $x^*$ 的前提下，若 $f$ 可导, 且  $0 < f'(x) < 1$  ( $x \in I$ ), 则  $f$  严增, 且不等式\BookLink{eq:1.5.3:*}{（*）} (“ $\geq$ ”可改为“ $>$ ”) 会自动满足 （对任意 $x_1\in I\setminus\{x^*\}$）。这时 $x^*$ 是 $f$ 的唯一不动点, 从而  $A = x^*$ .
+
+\BookLead{证} 分三种情况进行讨论:
+
+$1^\circ$ 若  $x_1 > x^*$ , 则  $x_2 = f(x_1) \geq f(x^*) = x^*$ , 一般地, 若已证到  $x_n \geq x^*$ , 则  $x_{n+1} = f(x_n) \geq f(x^*) = x^*$ , 根据数学归纳法, 这就证明了对一切  $n: x_n \geq x^*$  (即  $x^*$  是  $x_n$  之下界).
+
+另一方面, 由\BookLink{eq:1.5.3:*}{式（*）} 条件, 已有  $x_2 = f(x_1) \leq x_1$ , 由  $f\nearrow$  知  $x_3 = f(x_2) \leq f(x_1) = x_2, \dots$ . 一般地, 若已证到  $x_n \leq x_{n-1}$ , 由  $f\nearrow$  知  $x_{n+1} = f(x_n) \leq f(x_{n-1}) = x_n$ , 这就证明了  $x_n \searrow$ . 再由单调有界原理, 知  $\{x_n\}$  收敛.
+
+在  $x_{n+1} = f(x_n)$  中取极限, 因  $f(x)$  连续, 且 $A\in[x^*,x_1]\subseteq I$，可知 $\{x_n\}$ 的极限 $A$ 适合方程  $A = f(A)$ .
+
+$2^\circ$  $x_1 < x^*$  的情况, 类似可证.

@@ -1,0 +1,32 @@
+\begin{BookSectionMark}{*}
+\section[\texorpdfstring{函数项级数}{* 函数项级数}]{函数项级数}\label{sec:5.2}
+\end{BookSectionMark}
+\SourcePage{451}{433}
+
+所谓函数项级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在某区间 $I$ 上收敛，是指它逐点收敛。意即：对每一固定点 $x\in I$，作为数项级数，$\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 总是收敛的。因此对收敛性，可用\BookLink{sec:5.1}{上节数项级数}的各种判别法进行判断。本节的任务，主要讨论一致收敛性的判断及其应用。
+
+\BookLead{导读} 函数项级数（及序列）一致收敛问题是数学院系学生的难点、重点，也是各类考试的热点，非数学院系的学生从略。
+
+\BookHeading{一、一致收敛性的判断}
+
+证明一致收敛性一般有如下几种方法：a）利用定义；b）利用 Cauchy 准则；c）利用常用的几个判别法；d）利用一致有界与等度连续。下面我们对这些分别进行介绍和讨论。
+
+\BookHeading{a.\quad 利用定义证明一致收敛性}
+
+\BookLead{要点} $1^\circ$ $\varepsilon$-$N$ 方法。
+
+i）要用定义证明 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在区间 $I$ 上一致收敛，应首先设法求出和函数 $S(x)=\displaystyle\sum_{n=1}^{\infty}u_n(x)$，写出部分和 $S_n(x)=\displaystyle\sum_{k=1}^{n}u_k(x)$，然后对任意给定的 $\varepsilon>0$，找出与 $x$ 无关的 $N=N(\varepsilon)$，使得 $n>N$ 时有 $|S(x)-S_n(x)|<\varepsilon$。
+
+ii）当 $n\to\infty$ 时 $S_n(x)$ 关于 $x\in I$ 不一致收敛于 $S(x)$，等价于：$\exists\,\varepsilon_0>0$，$\forall\,N>0$，$\exists\,n>N$，$\exists\,x_N\in I$，使得 $|S(x_N)-S_n(x_N)|\geq\varepsilon_0$。
+
+亦等价于：$\exists\,\varepsilon_0>0$，存在严格递增的正整数列 $\{n_j\}$ 和 $\{x_j\}\subset I$，使得对每个 $j$ 有 $|S(x_j)-S_{n_j}(x_j)|\geq\varepsilon_0$。
+
+特别来讲，若发现有 $x_0\in I$，或为 $I$ 的端点，并有 $\varepsilon_0>0$，使得对充分大的 $n$，均有 $\displaystyle\limsup_{x\to x_0,\ x\in I}|S(x)-S_n(x)|\geq\varepsilon_0$，则在区间 $I$ 上 $S_n(x)$ 不一致收敛于 $S(x)$（当 $n\to\infty$ 时）。
+
+$2^\circ$ “放大法”：若 $\forall\,n$，$\exists\,\alpha_n>0$，使得 $|S(x)-S_n(x)|\leq\alpha_n$（$\forall\,x\in I$），且 $n\to\infty$ 时 $\alpha_n\to0$，则当 $n\to\infty$ 时，$S_n(x)\rightrightarrows S(x)$（于 $I$ 上）。
+
+$3^\circ$ 确界法。当 $n\to\infty$ 时，$S_n(x)\rightrightarrows S(x)$ 等价于 $\displaystyle\lim_{n\to\infty}\sup_{x\in I}|S(x)-S_n(x)|=0$。
+
+\BookHeading{$\varepsilon$-$N$ 方法}
+
+\BookExample*{5.2.1} $f(x)$ 是 $(-\infty,+\infty)$ 上的连续函数，$f_n(x)=\displaystyle\sum_{k=0}^{n-1}\frac1n f\left(x+\frac{k}{n}\right)$，证%

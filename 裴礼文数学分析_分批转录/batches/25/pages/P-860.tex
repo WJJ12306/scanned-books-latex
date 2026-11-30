@@ -1,0 +1,85 @@
+\SourcePage{860}{842}
+\BookLead{证} 1) 应用 Gauss 公式, 原曲面积分( $V$  表示  $S$  包围的区域):
+
+\[
+\begin{aligned}
+I={}&\iiint_V\bigl(-2u''_{xx}u'_z-2u'_xu''_{zx}-2u''_{yy}u'_z-2u'_yu''_{zy}
+     +2u'_xu''_{xz}+2u'_yu''_{yz}+2u'_zu''_{zz}\bigr)\,dV\\
+={}&\iiint_V2u'_z(-u''_{xx}-u''_{yy}+u''_{zz})\,dV
+\stackrel{\text{\BookLink{eq:exercise:7.4.25:1}{式(1)}}}{=}0.
+\end{aligned}
+\]
+
+2) 在  $S_1$  和  $S_2$  上:  $dy dz = dz dx = 0$ ; 在  $xOy$  平面上,  $u \equiv 0$  (所以 $u'_x\equiv u'_y\equiv0$ ), 且  $u_z' \equiv 0$ . 故
+
+i) 当  $S = S_1$  时:  $I = \iint_{S_1} -2u'_xu'_z\,dy\,dz-2u'_yu'_z\,dz\,dx + ((u'_x)^2+(u'_y)^2+(u'_z)^2) dx dy = 0$ .
+
+ii) 当  $S = S_2$  时:  $I = \iint_{S_2^+} ((u'_x)^2+(u'_y)^2+(u'_z)^2) dx dy \geq 0$  ( $S_2^+$  表示  $S_2$  的上侧).
+
+iii) 当  $S = A^+$  时:  $F \stackrel{\text{记}}{=} -2u'_xu'_z\,dy\,dz-2u'_yu'_z\,dz\,dx + ((u'_x)^2+(u'_y)^2+(u'_z)^2) dx dy$ .
+
+锥面  $A$  外侧可看成: 锥体  $V_0$  外表面减去底面  $\Sigma_0$  (下侧). 根据已证的 1):  $\iint_{V_0 \text{ 外表面}} F = 0$ , 故
+
+\[
+I = \iint_{A^+} F = \iint_{V_0\text{ 外表面}} F - \iint_{\Sigma_0 \text{ 下侧}} F = - \iint_{\Sigma_0 \text{ 下侧}} F = \iint_{\Sigma_0 \text{ 上侧}} F \stackrel{\text{(ii)}}{\geq} 0.
+\]
+
+iv) 用平面  $z = t$  截锥体  $V_0$ , 在  $V_0$  上所得截面记为  $\Sigma_t$ . 记
+
+\[
+E(t) = \iint_{\Sigma_t \text{ 上侧}} ((u'_x)^2+(u'_y)^2+(u'_z)^2) dx dy, \BookTag{exercise:7.4.25}{2}
+\]
+
+则  $\Sigma_0$  上侧的积分
+
+\[
+\iint_{\Sigma_0 \text{ 上侧}} ((u'_x)^2+(u'_y)^2+(u'_z)^2) dx dy = E(0) \stackrel{\text{i)}{=}} 0. \BookTag{exercise:7.4.25}{3}
+\]
+
+(下面来证当  $0 \leq t \leq a$  时,  $E'(t) \leq 0$  (即  $E(t)$  为减函数), 进而  $E(t) \equiv 0$ .) 为了方便,
+
+\[
+(u'_x)^2+(u'_y)^2+(u'_z)^2 \stackrel{\text{记}}{=}w(x, y, z). \BookTag{exercise:7.4.25}{4}
+\]
+
+其中  $(x, y, z)$  替换为柱面坐标:  $x = r \cos \theta$ ,  $y = r \sin \theta$ ,  $z = t$ , 则截面
+
+\[
+\Sigma_t = \{(x, y, z) \mid 0 \leq \sqrt{x^2 + y^2} \leq a - t, z = t\} = \{(r, \theta, z) \mid 0 \leq r \leq a - t, 0 \leq \theta \leq 2\pi, z = t\}.
+\]
+
+对\BookLink{eq:exercise:7.4.25:2}{式(2)}求导得
+
+\[
+E'(t) = \frac{d}{dt} \iint_{\Sigma_t \text{ 上侧}} ((u'_x)^2+(u'_y)^2+(u'_z)^2) dx dy \stackrel{\text{\BookLink{eq:exercise:7.4.25:4}{式(4)}}}{=} \frac{d}{dt} \int_0^{a-t} r dr \int_0^{2\pi} w(r \cos \theta, r \sin \theta, t) d\theta
+\]
+
+\[
+= - \int_0^{2\pi} w [ (a - t) \cos \theta, (a - t) \sin \theta, t ] (a - t) d\theta + \int_0^{a-t} r dr \int_0^{2\pi} [ w(r \cos \theta, r \sin \theta, t) ]'_t\,d\theta
+\]
+
+\[
+\stackrel{\text{记}}{=}A+B
+\]
+
+(用  $\partial \Sigma_t$  表示截面  $\Sigma_t$  的边界(圆),  $\partial \Sigma_t \subset A$ , 因此  $\partial \Sigma_t$  上  $u_z' = 0$ ) ( $0 \leq t \leq a$ ). 上式中
+
+\[
+A = - \int_0^{2\pi} w [ (a - t) \cos \theta, (a - t) \sin \theta, t ] (a - t) d\theta \stackrel{\text{\BookLink{eq:exercise:7.4.25:4}{式(4)}}}{=} - \oint_{\partial \Sigma_t} ((u'_x)^2+(u'_y)^2+(u'_z)^2) ds \leq 0,
+\]
+
+$B=\iint_{\Sigma_t}\partial_z\big((u'_x)^2+(u'_y)^2+(u'_z)^2\big)\,dx\,dy$，其被积函数为
+\[
+\begin{aligned}
+\partial_z\big((u'_x)^2+(u'_y)^2+(u'_z)^2\big)
+&=2u'_xu''_{xz}+2u'_yu''_{yz}+2u'_zu''_{zz}\\
+&\stackrel{\text{\BookLink{eq:exercise:7.4.25:1}{式(1)}}}{=}
+2\big[u'_xu''_{xz}+u'_yu''_{yz}+u'_z(u''_{xx}+u''_{yy})\big]\\
+&=2\big[(u'_xu'_z)'_x+(u'_yu'_z)'_y\big].
+\end{aligned}
+\]
+
+故
+\[
+B=2\iint_{\Sigma_t}\big[(u'_xu'_z)'_x-(-u'_yu'_z)'_y\big]\,dx\,dy
+\]

@@ -1,0 +1,65 @@
+\SourcePage{305}{287}
+\BookLead{小结} 要证不等式“$A\leq B$”，常采用缩放法，即将小者 $A$（简化）适当放大，将大者 $B$（简化）适当缩小，使得
+\[
+A\leq(\text{简化放大后的小者 }A_{\text{放}})
+\overset{\text{较易证明}}{\leq}
+(\text{简化缩小后的大者 }B_{\text{缩}})\leq B.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:scale:4}\textsuperscript{new}\,*\,\textbf{练习 4}\quad
+已知 $f(x)$ 在 $[0,1]$ 上有直到二阶的连续导数。求证：
+\begin{equation*}
+\int_0^1|f'(x)|\,\mathrm{d}x\leq\int_0^1|f''(x)|\,\mathrm{d}x+8\int_0^1|f(x)|\,\mathrm{d}x.
+\BookTag{exercise:4.3:scale:4}{1}
+\end{equation*}
+（华中科技大学）
+
+\BookLead{证} 对任意 $\alpha\in(0,\frac14)$、$\beta\in(\frac34,1)$，根据 Lagrange 定理，存在 $\xi\in(\alpha,\beta)$，使得
+\begin{equation*}
+|f'(\xi)|=\left|\frac{f(\beta)-f(\alpha)}{\beta-\alpha}\right|
+\leq2|f(\beta)-f(\alpha)|\leq2|f(\alpha)|+2|f(\beta)|.
+\BookTag{exercise:4.3:scale:4}{2}
+\end{equation*}
+利用积分的 Newton-Leibniz 公式，$\forall x\in[0,1]$，有
+\[
+|f'(x)|=\left|\int_\xi^x f''(t)\,\mathrm{d}t+f'(\xi)\right|
+\leq\left|\int_\xi^x|f''(t)|\,\mathrm{d}t\right|+|f'(\xi)|.
+\]
+再用\BookLink{eq:exercise:4.3:scale:4:2}{（2）} 代入，得
+\begin{equation*}
+|f'(x)|\leq\int_0^1|f''(t)|\,\mathrm{d}t+2|f(\alpha)|+2|f(\beta)|.
+\BookTag{exercise:4.3:scale:4}{3}
+\end{equation*}
+注意到此式里 $x,\alpha,\beta$ 已相互独立，在\BookLink{eq:exercise:4.3:scale:4:3}{式（3）} 两端同时取积分 $\int_0^{1/4}(\cdot)\,\mathrm{d}\alpha$，再取积分 $\int_{3/4}^1(\cdot)\,\mathrm{d}\beta$，可得
+\[
+\begin{aligned}
+\frac1{16}|f'(x)|
+&\leq\frac1{16}\int_0^1|f''(t)|\,\mathrm{d}t
++\frac12\int_0^{1/4}|f(\alpha)|\,\mathrm{d}\alpha+\frac12\int_{3/4}^1|f(\beta)|\,\mathrm{d}\beta\\
+&\leq\frac1{16}\int_0^1|f''(t)|\,\mathrm{d}t+\frac12\int_0^1|f(t)|\,\mathrm{d}t.
+\end{aligned}
+\]
+故 $|f'(x)|\leq\int_0^1|f''(t)|\,\mathrm{d}t+8\int_0^1|f(t)|\,\mathrm{d}t$。
+
+再在 $[0,1]$ 上对 $x$ 求积分，即得\BookLink{eq:exercise:4.3:scale:4:1}{式（1）}：
+\[
+\int_0^1|f'(x)|\,\mathrm{d}x\leq\int_0^1|f''(x)|\,\mathrm{d}x+8\int_0^1|f(x)|\,\mathrm{d}x.
+\]
+
+\BookLead{说明} 作为名校考研压轴题，张卫发现并推荐了他和网友的解法，此处采用，并略作改进。
+
+跟\BookLink{exercise:4.3:scale:3}{上题} 相比，本题减少了条件 $f(1)=f(0)=0$，但也付出了一定的代价。因为若将\BookLink{eq:exercise:4.3:scale:4:1}{式（1）} 看作对积分 $\int_0^1|f'(x)|\,\mathrm{d}x$ 的估计，则新结论相对较弱（系数原为 2，现为 8）。
+
+\BookHeading{利用微分中值公式或 Taylor 公式对被积函数进行变形}
+
+\BookExample*{4.3.6} 设 $f(x)$ 在 $[a,b]$ 上二次连续可微，$f\left(\frac{a+b}{2}\right)=0$，试证：
+\[
+\left|\int_a^b f(x)\,\mathrm{d}x\right|\leq\frac{M(b-a)^3}{24},
+\]
+其中 $M=\sup_{a\leq x\leq b}|f''(x)|$。（中山大学）
+
+\BookLead{证} 将 $f(x)$ 在 $x=\frac{a+b}{2}$ 处用 Taylor 公式展开，注意到 $f\left(\frac{a+b}{2}\right)=0$，有
+\[
+f(x)=f'\left(\frac{a+b}{2}\right)\left(x-\frac{a+b}{2}\right)
++\frac1{2!}f''(\xi)\left(x-\frac{a+b}{2}\right)^2.
+\]

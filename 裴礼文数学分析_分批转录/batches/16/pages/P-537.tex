@@ -1,0 +1,67 @@
+\SourcePage{537}{519}
+\BookExample{5.4.5} 设  $f(x)$  是以  $2\pi$  为周期的函数, 满足  $\alpha$  阶 Hölder 条件(亦称  $\alpha$  阶的 Lipschitz 条件):
+
+\[
+|f(x) - f(y)| \leq L |x - y|^\alpha \quad (0 < \alpha \leq 1).
+\]
+
+证明:  $a_n = O\left(\frac{1}{n^\alpha}\right), b_n = O\left(\frac{1}{n^\alpha}\right)$  (当  $n \rightarrow \infty$  时).
+
+\BookLead{证}
+\[
+a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx\,dx \BookTag{5.4.5}{1}
+\]
+
+\[
+= \frac{1}{\pi} \int_{-\pi-\frac{\pi}{n}}^{\pi-\frac{\pi}{n}} f\left(t + \frac{\pi}{n}\right) \cos(nt + \pi) dt \quad \left(x = t + \frac{\pi}{n}\right)
+\]
+
+\[
+= -\frac{1}{\pi} \int_{-\pi}^{\pi} f\left(t + \frac{\pi}{n}\right) \cos nt dt
+\]
+
+\[
+= -\frac{1}{\pi} \int_{-\pi}^{\pi} f\left(x + \frac{\pi}{n}\right) \cos nx dx. \BookTag{5.4.5}{2}
+\]
+
+\BookLink{eq:5.4.5:1}{（1）}、\BookLink{eq:5.4.5:2}{（2）} 平均得  $a_n = \frac{1}{2\pi} \int_{-\pi}^{\pi} \left[f(x) - f\left(x + \frac{\pi}{n}\right)\right] \cos nx dx$ ,
+
+\[
+|a_n| \leq \frac{1}{2\pi} \int_{-\pi}^{\pi} \left|f(x) - f\left(x + \frac{\pi}{n}\right)\right| |\cos nx| dx
+\]
+
+\[
+\leq \frac{1}{2\pi} L \cdot \left(\frac{\pi}{n}\right)^\alpha \int_{-\pi}^{\pi} |\cos nx| dx \leq L \cdot \left(\frac{\pi}{n}\right)^\alpha.
+\]
+
+因此  $|a_n| = O\left(\frac{1}{n^\alpha}\right)$ . 类似可证  $|b_n| = O\left(\frac{1}{n^\alpha}\right)$ .
+
+\BookExample{5.4.6} 设  $f(x)$  有界, 周期为  $2\pi$ , 并在  $(-\pi, \pi)$  内逐段单调, 试证  $a_n = O\left(\frac{1}{n}\right), b_n = O\left(\frac{1}{n}\right)$  (当  $n \rightarrow \infty$  时).
+
+\BookLead{证 I} 
+\[
+a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx dx
+\]
+ (令  $x = t + \frac{k}{n}\pi$ )
+
+\[
+= \frac{(-1)^k}{\pi} \int_{-\pi}^{\pi} f\left(x + \frac{k\pi}{n}\right) \cos nx dx \quad (k = -n+1, \dots, 0, 1, \dots, n).
+\]
+
+同理, 
+\[
+a_n = \frac{(-1)^{k-1}}{\pi} \int_{-\pi}^{\pi} f\left(x + \frac{k-1}{n}\pi\right) \cos nx dx
+\]
+.
+
+两式平均得
+
+\[
+a_n = \frac{(-1)^k}{2\pi} \int_{-\pi}^{\pi} \left[f\left(x + \frac{k}{n}\pi\right) - f\left(x + \frac{k-1}{n}\pi\right)\right] \cos nx dx
+\]
+
+\[
+\hfill(k=-n+1,\dots,0,1,2,\dots,n).\BookTag{5.4.6}{1}
+\]
+
+\BookLink{eq:5.4.6:1}{（1）} 中的  $2n$  个式子相加求平均, 得

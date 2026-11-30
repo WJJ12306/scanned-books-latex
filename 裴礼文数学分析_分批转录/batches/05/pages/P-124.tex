@@ -1,0 +1,44 @@
+\chapter{一元函数的连续性}\label{ch:2}
+\SourcePage{124}{106}
+本章我们主要讨论连续性的证明，连续性的应用，一致连续和函数方程等方面的内容。
+
+\begin{BookSectionMark}{*}
+\section[\texorpdfstring{连续性的证明与应用}{* 连续性的证明与应用}]{连续性的证明与应用}\label{sec:2.1}
+\end{BookSectionMark}
+\BookLead{注} $\varepsilon-\delta$ 方法是数学院系学生的重点，非数学院系学生不作太高要求。
+
+\BookHeading{* 一、连续性的证明}
+\BookLead{要点} 要证明一个函数 $f$ 在某区间 $I$ 上连续，只要在区间里任意取定一点 $x_0\in I$，证明
+\[
+\lim_{x\to x_0,\;x\in I}f(x)=f(x_0).
+\]
+为此，我们可以
+
+1）利用定义，证明：$\forall\varepsilon>0$，$\exists\delta>0$，当 $x\in I$ 且 $|x-x_0|<\delta$ 时，有 $|f(x)-f(x_0)|<\varepsilon$；
+
+2）利用左、右极限，证明：$f(x_0+0)=f(x_0)=f(x_0-0)$（在端点只取区间内一侧）；
+
+3）利用序列语言，证明：$\forall\{x_n\}\subset I$，若 $x_n\to x_0$，则 $f(x_n)\to f(x_0)$；
+
+4）利用邻域语言，证明：$\forall\varepsilon>0$，$\exists\delta>0$，使得 $f((x_0-\delta,x_0+\delta)\cap I)\subset(f(x_0)-\varepsilon,f(x_0)+\varepsilon)$；
+
+5）利用连续函数的运算性质：连续函数与连续函数经过有限次 $+,-,\cdot,\div$（除法要求除数不为零），复合（内层函数的值域在外层函数的定义域内），仍然是连续的。
+
+\BookExample*{2.1.1} 证明 Riemann 函数
+\[
+R(x)=\begin{cases}
+\dfrac{1}{q}, & x=\dfrac{p}{q}\text{ 为既约分数，} q>0,\\
+0, & x\text{ 为无理数}
+\end{cases}
+\]
+在无理点上连续，在有理点上间断。（浙江大学）
+
+\BookLead{证} $1^\circ$ 设 $x_0$ 为有理点，$x_0=\frac{p}{q}$（为既约分数），$q>0$，则 $R(x_0)=\frac{1}{q}>0$。由无理点的稠密性，存在无理点列 $\{x_n\}\to x_0$（当 $n\to\infty$ 时），但
+\[
+|R(x_n)-R(x_0)|=\left|0-\frac{1}{q}\right|=\frac{1}{q}>0\quad(\forall n\in\mathbf N),
+\]
+即 $R(x_n)\not\to R(x_0)$。故 $R(x)$ 在有理点不连续。
+
+$2^\circ$（证明在无理点上连续。）设 $x_0\in[0,1]$ 为无理点，则 $R(x_0)=0$。
+
+首先，我们从 $R(x)$ 的定义可以看出，$\forall\varepsilon>0$，$R(x)\geq\varepsilon$ 的点 $x$，在 $[0,1]$ 上最多只%

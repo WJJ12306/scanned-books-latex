@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=24mm,y=12.5mm]
+\pgfmathsetmacro{\p}{.72}
+\pgfmathsetmacro{\yp}{\p^2-1}
+\pgfmathsetmacro{\yn}{-\p^2-1}
+\pgfmathsetmacro{\xm}{-\yn/(2*\p)}
+\draw[axis] (-.32,0) -- (1.8,0) node[right] {$x$};
+\draw[axis] (0,-1.83) -- (0,1.58) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=0:1.50,samples=50] plot (\x,{\x*\x-1});
+\draw[edge line] (0,\yn) -- (1.49,{1.49*2*\p+\yn});
+\ytick{-1}{-1}
+\draw[edge line] (1,0) -- ++(0,-2bp) node[below left] {$1$};
+\fopen{0,-1}
+\fpoint{\p,\yp}
+\node[below right] at (\p,\yp) {$P$};
+\node[below right] at (\xm,0) {$M$};
+\node[below right] at (0,\yn) {$N$};
+\node[right] at (1.48,1.08) {$y=x^2-1$};
+\end{tikzpicture}
+\end{document}

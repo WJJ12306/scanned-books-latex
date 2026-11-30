@@ -1,0 +1,53 @@
+\SourcePage{164}{146}
+$2^\circ$ 由 \BookLink{eq:exercise:2.4.8:1}{式（1）}、\BookLink{eq:exercise:2.4.8:2}{（2）} 取 $y=-x$，得 $[f(x)+\mathrm i g(x)][f(-x)+\mathrm i g(-x)]=1$。再用 \BookLink{eq:exercise:2.4.8:3}{式（3）}，知 $f(-x)+\mathrm i g(-x)=f(x)-\mathrm i g(x)$，即
+\begin{equation*}
+f(-x)=f(x)\quad(\forall x\in\mathbf R).
+\BookTag{exercise:2.4.8}{4}
+\end{equation*}
+（表明 $f$ 是偶函数。）同理，有
+\begin{equation*}
+g(-x)=-g(x)\quad(\forall x\in\mathbf R).
+\BookTag{exercise:2.4.8}{5}
+\end{equation*}
+（表明 $g$ 是奇函数。）将 \BookLink{eq:exercise:2.4.8:4}{式（4）}、\BookLink{eq:exercise:2.4.8:5}{（5）} 代入 \BookLink{eq:exercise:2.4.8:1}{式（1）}，得函数 $f(x)$ 满足 \BookLink{ex:2.4.2}{例 2.4.2} 的条件：
+\[
+f(x+y)+f(x-y)=2f(x)f(y)\quad(\forall x,y\in\mathbf R).
+\]
+故由 \BookLink{ex:2.4.2}{例 2.4.2} 及 $|f|\leq1$ 得 $f(x)=\cos ax$。若 $a=0$，\BookLink{eq:exercise:2.4.8:3}{式（3）} 给出 $g\equiv0$。否则取 $x_0=\pi/(2a)$。由 \BookLink{eq:exercise:2.4.8:3}{式（3）}，$g(x_0)=\pm1$；由 \BookLink{eq:exercise:2.4.8:1}{式（1）}，$-g(x)g(x_0)=f(x+x_0)=-\sin ax$，故 $g(x)=g(x_0)\sin ax$，符号对所有 $x$ 固定。
+
+\BookLead{证法 II（直接法）} 沿用证法 I 中的 \BookLink{eq:exercise:2.4.8:3}{式（3）}。令 $h=f+\mathrm i g$，则 $|h|=1$。由连续性和 $h(0)=1$，取充分小的 $x_0>0$，使 $0\leq t\leq x_0$ 时 $h(t)$ 的辐角可唯一取在 $(-\pi/4,\pi/4)$，记 $h(x_0)=\mathrm e^{\mathrm i\theta}$。于是 $f(x_0)=\cos\theta$，$g(x_0)=\sin\theta$（这里 $\theta$ 带符号）。
+
+在 \BookLink{eq:exercise:2.4.8:1}{式（1）} 和 \BookLink{eq:exercise:2.4.8:2}{（2）} 里令 $x=y=x_0$，再利用上式，可得
+\begin{equation*}
+f(2x_0)=f^2(x_0)-g^2(x_0)=\cos2\theta,\qquad
+g(2x_0)=2f(x_0)g(x_0)=\sin2\theta.
+\BookTag{exercise:2.4.8}{6}
+\end{equation*}
+（数学归纳法）设已证得 $f(nx_0)=\cos(n\theta)$，$g(nx_0)=\sin(n\theta)$，那么利用 \BookLink{eq:exercise:2.4.8:1}{式（1）} 可得
+\[
+\begin{aligned}
+f((n+1)x_0)&=f(nx_0+x_0)=f(nx_0)f(x_0)-g(nx_0)g(x_0)\\
+&=\cos(n\theta)\cos\theta-\sin(n\theta)\sin\theta=\cos((n+1)\theta).
+\end{aligned}
+\]
+同理，利用 \BookLink{eq:exercise:2.4.8:2}{式（2）} 可得 $g((n+1)x_0)=\sin((n+1)\theta)$。
+
+对 $j\geq1$，由 $h(x_0/2^j)^2=h(x_0/2^{j-1})$ 和所取辐角范围，逐次取唯一位于该范围的平方根，得 $h(x_0/2^j)=\mathrm e^{\mathrm i\theta/2^j}$。于是先对正二进分数 $c$ 证明 $h(cx_0)=\mathrm e^{\mathrm i c\theta}$，再由连续性推广至 $c\geq0$，由 \BookLink{eq:exercise:2.4.8:4}{式（4）}、\BookLink{eq:exercise:2.4.8:5}{（5）} 推广至负 $c$。故
+\[
+f(cx_0)=\cos(c\theta),\qquad g(cx_0)=\sin(c\theta).
+\]
+将 $cx_0$ 记为 $x$，则 $c\theta=ax$（其中 $a=\theta/x_0$ 为常数）。最后得 $f(x)=\cos ax$，$g(x)=\sin ax$。$a$ 为任意实参数。
+
+（以下各题需要“导数”以及“一阶常微分方程”的知识，未学过的读者请暂缓。）
+
+\BookExercise{2.4.9} 设 $f(x)$ 为恒不等于零，且在 $x=0$ 处可导的函数。若 $f(x)$ 在 $\mathbf R$ 上满足方程 $f(x+y)=f(x)f(y)$（$\forall x,y\in\mathbf R$），试证 $f(x)$ 在 $\mathbf R$ 上处处可导，并求 $f(x)$。
+
+\BookLead{提示} 参考 \BookLink{ex:2.4.3}{例 2.4.3}。
+
+\BookLead{再提示} $f(x)$ 满足 \BookLink{ex:2.4.3}{例 2.4.3} 的 \BookLink{eq:2.4.I:B}{式（B）}，故 $f(x)>0$。可取合法的对数底 $b>0$、$b\ne1$，得
+\[
+\log_b f(x+y)=\log_b f(x)+\log_b f(y)\quad(\forall x,y\in\mathbf R).
+\]
+又已知 $f(x)$ 在 $x=0$ 处可导，故 $f(x)$ 在 $x=0$ 处连续，因此 $\log_b f(x)$ 在 $x=0$ 处连续。由 \BookLink{exercise:2.4.4}{习题 2.4.4}，$\log_b f(x)$ 在 $\mathbf R$ 上连续，且符合 \BookLink{ex:2.4.1}{例 2.4.1} 条件，得 $f(x)=b^{cx}\overset{\text{令 }a=b^c}=a^x$，故 $f(x)$ 在 $\mathbf R$ 上处处可导。
+
+\BookExercise{2.4.10} 证明：满足方程 $f(x+y)=\dfrac{f(x)+f(y)}{1-f(x)f(y)}$（$\forall x,y\in\mathbf R$）的唯一全实轴可导解是 $f(x)\equiv0$。含 $0$ 的局部解形式为 $f(x)=\tan ax$

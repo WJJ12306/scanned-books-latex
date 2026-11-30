@@ -1,0 +1,56 @@
+\SourcePage{320}{302}
+\BookLead{证} $f(x)$ 为 $[0,+\infty)$ 上的凸函数，因此它在 $(0,+\infty)$ 内连续（\BookLink{cor:3.4:convex:3:5}{§3.4 定理 3 的推论 5}），$f(x)$ 在 $[0,x]$ 上有界（当 $x\geq0$ 时，见\BookLink{ex:3.4.9}{例 3.4.9}）。由此知\BookLink{eq:ex:4.3.27:1}{积分（1）}有意义。注意到，对任意 $x>0$，令 $u=\frac tx$ 时，
+\begin{equation*}
+F(x)=\frac1x\int_0^x f(t)\,\mathrm{d}t
+=\int_0^x f\left(x\cdot\frac tx\right)\,\mathrm{d}\frac tx
+=\int_0^1 f(xu)\,\mathrm{d}u.
+\BookTag{ex:4.3.27}{2}
+\end{equation*}
+则对任意 $\lambda\in(0,1)$、$x_1,x_2>0$，由\BookLink{eq:ex:4.3.27:2}{（2）}恒有
+\[
+\begin{aligned}
+F[\lambda x_1+(1-\lambda)x_2]
+&=\int_0^1 f\{[\lambda x_1+(1-\lambda)x_2]u\}\,\mathrm{d}u\\
+&=\int_0^1 f[\lambda x_1u+(1-\lambda)x_2u]\,\mathrm{d}u\\
+&\leq\int_0^1[\lambda f(x_1u)+(1-\lambda)f(x_2u)]\,\mathrm{d}u
+\qquad\text{（由 }f\text{ 的凸性）}\\
+&=\lambda F(x_1)+(1-\lambda)F(x_2),
+\end{aligned}
+\]
+所以 $F$ 是 $(0,+\infty)$ 上的凸函数。
+
+\BookExample{4.3.28} 设函数 $g(x)$ 在 $[a,b]$ 上递增，试证：对任意 $c\in(a,b)$，函数 $f(x)=\int_c^x g(u)\,\mathrm{d}u$ 为凸函数。
+
+\BookLead{证} 因 $g(x)$ 递增，积分有意义，且对任意 $a\leq x_1<x_2<x_3\leq b$，
+\[
+\begin{aligned}
+\frac{f(x_2)-f(x_1)}{x_2-x_1}
+&=\frac1{x_2-x_1}\int_{x_1}^{x_2}g(u)\,\mathrm{d}u\leq g(x_2)\\
+&\leq\frac1{x_3-x_2}\int_{x_2}^{x_3}g(u)\,\mathrm{d}u
+=\frac{f(x_3)-f(x_2)}{x_3-x_2}.
+\end{aligned}
+\]
+由\BookLink{thm:3.4:convex:3}{§3.4 定理 3}，知 $f(x)$ 为凸函数。
+
+\BookExample{4.3.29} 设 $f(x)$ 为 $[a,b]$ 上的凸函数，试证：对任意 $c,x\in(a,b)$ 有
+\begin{equation*}
+f(x)-f(c)=\int_c^x f'_-(t)\,\mathrm{d}t=\int_c^x f'_+(t)\,\mathrm{d}t.
+\BookTag{ex:4.3.29}{1}
+\end{equation*}
+
+\BookLead{证} 因 $f$ 为凸函数，由\BookLink{cor:3.4:convex:3:4}{§3.4 定理 3 的推论 4}，$f'_-(t)$、$f'_+(t)$ 存在且单调不减（$t\in(a,b)$），故\BookLink{eq:ex:4.3.29:1}{式（1）}中的积分有意义。不妨设 $c<x$；$x<c$ 时交换两端，$c=x$ 时各项为零。对 $[c,x]$ 任作一分划 $c=x_0<x_1<x_2<\cdots<x_n=x$，有
+\begin{equation*}
+f(x)-f(c)=\sum_{i=1}^n[f(x_i)-f(x_{i-1})].
+\BookTag{ex:4.3.29}{2}
+\end{equation*}
+但参看\BookLink{thm:3.4:convex:4}{§3.4 定理 4}（用该定理的证法），有
+\[
+f'_+(x_{i-1})\leq\frac{f(x_i)-f(x_{i-1})}{x_i-x_{i-1}}\leq f'_-(x_i).
+\]
+又因 $f'_-(t)\leq f'_+(t)$，对 $f'_-$、$f'_+$ 中的任何一个，取左端点的函数值均给出下界，取右端点的函数值均给出上界。
+以左导数为例，于是由\BookLink{eq:ex:4.3.29:2}{式（2）}知
+\[
+\sum_{i=1}^n f'_-(x_{i-1})(x_i-x_{i-1})
+\leq f(x)-f(c)\leq\sum_{i=1}^n f'_-(x_i)(x_i-x_{i-1}).
+\]
+将分划无限分细，令 $\lambda=\max_i(x_i-x_{i-1})\to0$，取极限可知

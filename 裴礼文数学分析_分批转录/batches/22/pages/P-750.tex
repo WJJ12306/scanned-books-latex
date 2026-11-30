@@ -1,0 +1,57 @@
+\SourceBoundary{750}{732}
+（如\BookLink{fig:7.2.24}{图 7.2.24}）：$\Omega_1=\{(x,y)\mid f(x,y)\geq0\}$，$\Omega_2=\Omega\setminus\Omega_1$。因此
+\[
+\begin{aligned}
+M&=\iint_\Omega |f|\,dx\,dy=\iint_{\Omega_1}f\,dx\,dy-\iint_{\Omega_2}f\,dx\,dy\\
+&=2\iint_{\Omega_1}f\,dx\,dy-\iint_{\Omega_1\cup\Omega_2}f\,dx\,dy
+=2\iint_{\Omega_1}f\,dx\,dy-\iint_\Omega f\,dx\,dy\\
+&\equiv I_1-I_2,
+\end{aligned}
+\]
+其中
+\[
+\begin{aligned}
+I_1&=2\iint_{\Omega_1}f\,dx\,dy\\
+&=2\iint_{\Omega_1}\left[\frac14-\left(x-\frac1{2\sqrt2}\right)^2
+-\left(y-\frac1{2\sqrt2}\right)^2\right]dx\,dy\\
+&\hspace{2em}\left(\text{令 }x-\frac1{2\sqrt2}=r\cos\varphi,\ y-\frac1{2\sqrt2}=r\sin\varphi\right)\\
+&=2\int_0^{2\pi}d\varphi\int_0^{1/2}\left(\frac14-r^2\right)r\,dr
+=4\pi\left(\frac1{32}-\frac1{64}\right)=\frac\pi{16},\\
+I_2&=\iint_{x^2+y^2\leq1}\left(\frac{x+y}{\sqrt2}-x^2-y^2\right)dx\,dy.
+\end{aligned}
+\]
+由对称性知第一项积分为零。故用极坐标，
+\[
+I_2=-\iint_{x^2+y^2\leq1}(x^2+y^2)\,dx\,dy
+=-\int_0^{2\pi}d\theta\int_0^1r^3dr=-\frac\pi2.
+\]
+从而
+\[
+M=I_1-I_2=\frac\pi{16}+\frac\pi2=\frac{9\pi}{16}.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.2.11}\ensuremath{\ast}\,\textbf{例 7.2.11}\quad
+设坐标平面上有一周长为 $2\pi l$ 的椭圆 $\Gamma$，在其上选定一点作为计算弧长 $s$ 的起点，以逆时针方向作为计算弧长的方向，这时 $\Gamma$ 有参数方程
+\[
+\begin{cases}x=f(s),\\y=\varphi(s)\end{cases}
+\quad(0\leq s\leq2\pi l).
+\]
+取点 $(f(s),\varphi(s))$ 处的正向切线与 $x$ 轴正向的方向角 $\theta(s)$，并沿椭圆按弧长连续选取。现记 $D$ 为 $\Gamma$ 的外部区域内与 $\Gamma$ 的距离小于 $l$ 的点所构成的区域。
+
+（1）如果用 $t$ 表示 $D$ 内一点 $(x,y)$ 到 $\Gamma$ 的距离，试将 $x,y$ 表示成 $s,t$ 的函数：
+\[
+\begin{cases}x=x(s,t),\\y=y(s,t)\end{cases}
+\quad(0\leq s\leq2\pi l,\ 0<t<l);
+\]
+
+（2）用计算验证区域 $D$ 的面积为 $3\pi l^2$。（武汉大学）
+
+\BookLead{解} 点 $(f(s),\varphi(s))$ 处的外法线方向角为 $\theta(s)-\dfrac\pi2$。每个外点在椭圆所围的闭凸域上有唯一最近点，该点位于 $\Gamma$，且连线沿外法线。因此 $D$ 内任意一点的坐标可用 $s,t$ 表示为
+\[
+\begin{aligned}
+x&=f(s)+t\cos\left(\theta(s)-\frac\pi2\right)=f(s)+t\sin\theta(s),\\
+y&=\varphi(s)+t\sin\left(\theta(s)-\frac\pi2\right)=\varphi(s)-t\cos\theta(s)
+\quad (0<t<l,\ 0\leq s<2\pi l).
+\end{aligned}
+\]
+

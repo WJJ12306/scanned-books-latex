@@ -1,0 +1,46 @@
+\SourcePage{608}{590}
+（多元的情况有类似结论。）
+
+\BookLead{证} 已知 $f(x,y)$ 有 $n+1$ 阶连续偏导数，故 $f(x,y)$ 的 Taylor 公式成立：
+\[
+f(x,y)=\sum_{i+j=0}^{n}\frac{C_{i+j}^i}{(i+j)!}
+\left(\frac{\partial^{i+j}}{\partial x^i\partial y^j}f(x_0,y_0)\right)
+(x-x_0)^i(y-y_0)^j+o(\rho^n).\BookTag{6.3.1}{2}
+\]
+式\BookLink{eq:6.3.1:1}{(1)}减式\BookLink{eq:6.3.1:2}{(2)}，便得 $0$ 函数的展开式：
+\[
+0=\sum_{i+j=0}^{n}B_{ij}(x-x_0)^i(y-y_0)^j+o(\rho^n),\BookTag{6.3.1}{3}
+\]
+其中 $B_{ij}=A_{ij}-\dfrac{C_{i+j}^i}{(i+j)!}\dfrac{\partial^{i+j}}{\partial x^i\partial y^j}f(x_0,y_0)$。因此，我们只要由式\BookLink{eq:6.3.1:3}{(3)}推出 $B_{ij}=0$（$i+j=0,1,\dots,n$）即可。作变量替换 $\xi=x-x_0,\eta=y-y_0$。对于新变量 $(\xi,\eta)$，式\BookLink{eq:6.3.1:3}{(3)}变成
+\[
+0=\sum_{i+j=0}^{n} B_{ij}\xi^i\eta^j+o(\rho^n)\quad(\rho=\sqrt{\xi^2+\eta^2}).
+\]
+为了照顾习惯，仍把 $(\xi,\eta)$ 记作 $(x,y)$。于是问题化为由式
+\[
+0=\sum_{i+j=0}^{n}B_{ij}x^iy^j+o(\rho^n)\quad(\rho=\sqrt{x^2+y^2})\BookTag{6.3.1}{4}
+\]
+证明 $B_{ij}=0$（$i+j=0,1,2,\dots,n$；$i,j$ 为非负整数）。
+
+首先，在式\BookLink{eq:6.3.1:4}{(4)}中，令 $\rho\to0$，便得 $B_{00}=0$。然后令 $y=\alpha x$，则式\BookLink{eq:6.3.1:4}{(4)}变成
+\[
+\sum_{i+j=1}^{n}\alpha^j B_{ij}x^{i+j}+o(x^n)=0.\BookTag{6.3.1}{5}
+\]
+设 $x\ne0$，用 $x$ 除此式，令 $x\to0$，得 $B_{10}+\alpha B_{01}=0$。因 $\alpha$ 为任意实数，故知 $B_{10}=B_{01}=0$。式\BookLink{eq:6.3.1:5}{(5)}成为
+\[
+\sum_{i+j=2}^{n}\alpha^j B_{ij}x^{i+j}+o(x^n)=0.\BookTag{6.3.1}{6}
+\]
+同样，式\BookLink{eq:6.3.1:6}{(6)}除以 $x^2$，令 $x\to0$，得 $B_{20}+\alpha B_{11}+\alpha^2 B_{02}=0$。由 $\alpha$ 的任意性，可知 $B_{20}=B_{11}=B_{02}=0$。从而式\BookLink{eq:6.3.1:6}{(6)}变成
+\[
+\sum_{i+j=3}^{n}\alpha^j B_{ij}x^{i+j}+o(x^n)=0.
+\]
+如此继续下去，可得一切 $B_{ij}=0$（$i+j=0,1,2,\dots,n$）。证毕。
+
+\BookLead{注} 有了唯一性，求 Taylor 公式展开式，不一定要用求导数的方法，只要余项是 $\rho^n$ 的高级无穷小量，所得的展开式必是 Taylor 公式的展开式（见本节后面的有关练习）。
+
+下面两例说明 Taylor 公式的某些应用。
+
+\BookExample{6.3.2} 设 $D\subseteq\mathbf R^n$ 为凸的有界闭区域，$f(P)$ 在 $D$ 上有连续的一阶偏导数。试证：$f(P)$ 在 $D$ 上满足 Lipschitz 条件。即：$\exists L>0$，$\forall P,P_1\in D$，有
+\[
+|f(P)-f(P_1)|\leq L|P-P_1|.\BookTag{6.3.2}{1}
+\]
+\BookLead{证} 根据已知条件可知：$\exists M>0$，使得 $|f_{x_i}'(P)|\leq M$，$\forall P\in D$，$i=1,2,\dots,n$。因 $D$ 为凸区域，由 Taylor 公式，$\forall P,P_1\in D$，$\exists P^*\in\overline{PP_1}\subset D$，使得

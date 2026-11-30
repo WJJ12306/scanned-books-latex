@@ -1,0 +1,51 @@
+\SourcePage{575}{557}
+$f(x_0, y_0, z) - \epsilon < g(x, y) < g(x_0, y_0) + \epsilon, \forall z \in [a, b]$ .
+
+最后令左边第一项取最大值,得
+
+\[
+g(x_0,y_0)-\epsilon < g(x, y) < g(x_0, y_0) + \epsilon.
+\]
+
+即  $|x - x_0| < \delta, |y - y_0| < \delta$  时,  $|g(x, y) - g(x_0, y_0)| < \epsilon$ .
+
+至此实际已证明了:  $g(x, y)$  不仅在  $[a, b; a, b]$  上连续, 而且一致连续.
+
+\BookHeading{向量函数连续性问题}
+
+\BookLead{要点} 设  $(u, v) = F(x, y) = (f(x, y), g(x, y))$  是  $\mathbf{R}^2 \rightarrow \mathbf{R}^2$  的函数. 要证明  $F$  在  $(x_0, y_0)$  处连续(即当  $(x, y) \rightarrow (x_0, y_0)$  时, 有  $(f(x, y), g(x, y)) \rightarrow (f(x_0, y_0), g(x_0, y_0))$ ), 等价于要证明  $f(x, y), g(x, y)$  都在  $(x_0, y_0)$  处连续, 也等价于要证明当  $r = \sqrt{(x - x_0)^2 + (y - y_0)^2} \rightarrow 0$  时  $\sqrt{(u - u_0)^2 + (v - v_0)^2} \rightarrow 0$ . 至于  $\mathbf{R}^n$  到  $\mathbf{R}^m$  的映射, 情况类似.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.1.20}{\BookSymbolFont ※}\,\textbf{例 6.1.20}\quad 讨论如下向量函数的连续性: 设  $(u, v) = F(x, y) = (f(x, y), g(x, y))$ , 其中
+
+\[
+u = f(x, y) = \begin{cases} \frac{x}{(x^2+y^2)^{\alpha}} \ln(|x| + |y|), & \text{当 } x^2 + y^2 \neq 0 \text{ 时,} \\ 0, & \text{当 } x^2 + y^2 = 0 \text{ 时,} \end{cases}
+\]
+
+\[
+v = g(x, y) = \begin{cases} \frac{y}{(x^2+y^2)^{\alpha}} \ln(|x| + |y|), & \text{当 } x^2 + y^2 \neq 0 \text{ 时,} \\ 0, & \text{当 } x^2 + y^2 = 0 \text{ 时.} \end{cases}
+\]
+
+\BookLead{解} 显然  $f(x, y), g(x, y)$  当  $x^2 + y^2 \neq 0$  时连续, 因此  $(x, y) \neq (0, 0)$  时  $F$  连续. 下面只研究  $(0, 0)$  点的情况. 因为
+
+\[
+\begin{aligned} u^2 + v^2 &= \frac{x^2 + y^2}{(x^2 + y^2)^{2\alpha}} \ln^2(|x| + |y|) \quad (x^2 + y^2 \neq 0) \\ &= (x^2 + y^2)^{1-2\alpha} \ln^2(|x| + |y|) \\ &\quad \longrightarrow\begin{cases} 0, & \text{当 } \alpha < \frac{1}{2} \text{ 时,} \\ +\infty, & \text{当 } \alpha \geq \frac{1}{2} \text{ 时} \end{cases} \quad (\text{当 } r^2 = x^2 + y^2 \rightarrow 0 \text{ 时}). \end{aligned}\BookTag{6.1.20}{1}
+\]
+
+故当且仅当  $\alpha < \frac{1}{2}$  时  $F$  在  $(0, 0)$  点连续. 下面对式\BookLink{eq:6.1.20:1}{（1）} 中的极限进行补充证明.
+
+当  $\alpha \geq \frac{1}{2}$  (即  $1 - 2\alpha \leq 0$ ) 时, 显然极限为  $+\infty$ . 现设  $\alpha < \frac{1}{2}$ , 记  $\mu = 1 - 2\alpha$ , 则  $\mu > 0$ ,
+
+\[
+(x^2 + y^2)^{1-2\alpha} \ln^2(|x| + |y|) = \frac{(x^2 + y^2)^\mu}{(|x| + |y|)^{2\mu}} \cdot (|x| + |y|)^{2\mu} \ln^2(|x| + |y|),
+\]
+
+这时 
+\[
+0 \leq \frac{(x^2 + y^2)^\mu}{(|x| + |y|)^{2\mu}} = \frac{(x^2 + y^2)^\mu}{(x^2 + 2|x||y| + y^2)^\mu} \leq \frac{(x^2 + y^2)^\mu}{(x^2 + y^2)^\mu} = 1,
+\]
+
+但  $(|x| + |y|)^{2\mu} \ln^2(|x| + |y|) \rightarrow 0$ , 所以
+
+\[
+(x^2 + y^2)^{1-2\alpha} \ln^2(|x| + |y|) \rightarrow 0 \quad (\text{当 } r \rightarrow 0 \text{ 时}).
+\]

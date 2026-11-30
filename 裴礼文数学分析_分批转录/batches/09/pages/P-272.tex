@@ -1,0 +1,56 @@
+\SourcePage{272}{254}
+\BookLead{证 II}(拟合法) 因  $\lim_{h \rightarrow 0^+} \int_0^1 \frac{h}{h^2 + x^2} dx = \frac{\pi}{2}$ , 故极限值可改写为
+
+\[
+\frac{\pi}{2} f(0) = \lim_{h \rightarrow 0^+} \int_0^1 \frac{h}{h^2 + x^2} f(0) dx.
+\]
+
+问题归结为证明:  $\lim_{h \rightarrow 0^+} \int_0^1 \frac{h}{h^2 + x^2} [f(x) - f(0)] dx = 0$ . 但是
+
+\[
+\int_0^1 \frac{h}{h^2 + x^2} [f(x) - f(0)] dx = \left( \int_0^\delta + \int_\delta^1 \right) \frac{h}{h^2 + x^2} [f(x) - f(0)] dx.
+\]
+
+因为  $f(x)$  在  $x = 0$  处连续, 所以  $\forall \epsilon > 0$ , 当  $\delta > 0$  充分小时, 在  $[0, \delta]$  上,  $|f(x) - f(0)| < \frac{\epsilon}{\pi}$ . 从而
+
+\[
+\begin{aligned} & \left| \int_0^\delta \frac{h}{h^2 + x^2} [f(x) - f(0)] dx \right| \\ & \leq \int_0^\delta \frac{h |f(x) - f(0)|}{h^2 + x^2} dx \leq \frac{\epsilon}{\pi} \cdot \int_0^\delta \frac{h}{h^2 + x^2} dx \\ & = \frac{\epsilon}{\pi} \arctan \frac{\delta}{h} \leq \frac{\epsilon}{\pi} \cdot \frac{\pi}{2} = \frac{\epsilon}{2}. \end{aligned}
+\]
+
+再将  $\delta$  固定, 这时第二个积分
+
+\[
+\left| \int_\delta^1 \frac{h}{h^2 + x^2} [f(x) - f(0)] dx \right| \leq h \int_\delta^1 \frac{1}{x^2}|f(x)-f(0)|\,dx\le hM_0,\quad M_0=1+\int_\delta^1\frac{|f(x)-f(0)|}{x^2}\,dx.
+\]
+
+故当  $0 < h < \frac{\epsilon}{2M_0}$  时,  $\left| \int_0^1 \frac{h}{h^2 + x^2} [f(x) - f(0)] dx \right| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon$ . 证毕.
+
+\BookLead{证 III}
+\[ \int_0^1 \frac{hf(x)}{h^2 + x^2} dx = \int_0^1 \frac{h(f(x) - f(0))}{h^2 + x^2} dx + f(0) \int_0^1 \frac{h dx}{h^2 + x^2} = I_1 + I_2.
+\]
+
+然后证明  $I_1 \rightarrow 0, I_2 \rightarrow \frac{\pi}{2} f(0)$ .
+
+\BookLead{练习 1}设  $f$  为连续函数, 证明:  $\lim_{n \rightarrow \infty} \frac{2}{\pi} \int_0^1 \frac{n}{n^2 x^2 + 1} f(x) dx = f(0)$ . (武汉大学, 复旦大学)
+
+\BookLead{\textsuperscript{new}\,练习 2}设  $f(x)$  在  $[a, b]$  上可积, 在  $x = b$  处左连续, 求证:
+
+\[
+\lim_{n \rightarrow \infty} \frac{n+1}{(b-a)^{n+1}} \int_a^b (x-a)^n f(x) dx = f(b).
+\]
+
+(浙江大学)
+
+\BookLead{提示}(拟合法) 由  $\frac{n+1}{(b-a)^{n+1}} \int_a^b (x-a)^n dx = 1$ , 知
+
+\[
+f(b) = \frac{n+1}{(b-a)^{n+1}} \int_a^b (x-a)^n f(b) dx.
+\]
+
+于是
+
+\[
+\frac{n+1}{(b-a)^{n+1}} \int_a^b (x-a)^n f(x) dx - f(b) = \frac{n+1}{(b-a)^{n+1}} \int_a^b (x-a)^n [f(x) - f(b)] dx.
+\]
+
+\BookLead{再提示}因  $f(x)$  在  $x = b$  处左连续, 故  $\forall \epsilon > 0 (\epsilon < 1)$ ,  $\exists \delta > 0$ , 当  $b - \delta < x < b$  时, 有

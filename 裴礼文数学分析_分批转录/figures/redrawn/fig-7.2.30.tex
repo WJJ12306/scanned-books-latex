@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=24mm,y=24mm]
+% Signed horizontal coordinate in the axial section; cylindrical r=|x|.
+\path[region] (-1,1) plot[domain=-1:1,samples=65] (\x,{\x*\x}) -- (0,0)--cycle;
+\draw[curve] (-1,1)--(0,0)--(1,1);
+\draw[curve] plot[domain=-1:1,samples=65] (\x,{\x*\x});
+\draw[guide] (-1,0)--(-1,1)--(1,1)--(1,0);
+\draw[axis] (-1.25,0)--(1.29,0) node[below] {$x$};
+\draw[axis] (0,-.17)--(0,1.29) node[left] {$z$};
+\xtick{-1}{-1}\xtick{1}{1}\ytick{1}{1}
+\node[below left] at (0,0) {$O$};
+\node[above left] at (.63,.63) {$z=|x|$};
+\node[right,fill=white,inner sep=.7bp] at (1.04,.68) {$z=x^2$};
+\end{tikzpicture}
+\end{document}

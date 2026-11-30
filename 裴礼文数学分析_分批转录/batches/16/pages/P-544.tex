@@ -1,0 +1,49 @@
+\SourceBoundary{544}{526}
+$+\sum_{n=1}^{\infty} a_n \cos nx$ . 求证：
+
+1) 函数  $H(x) = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t)f(t) dt$  是以  $2\pi$  为周期的连续偶函数, 它的 Fourier 级数是  $H(x) \sim \frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2 \cos nx$ ;
+
+2)  $\frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2 \cos nx$  一致收敛于  $H(x)$ . (同济大学)
+
+\BookLead{证} 1)  $\forall x_0 \in (-\infty, +\infty)$ ,  $f(x+t)f(t)$  作为二元函数在  $x_0 - 1 \leq x \leq x_0 + 1$ ,  $-\pi \leq t \leq \pi$  上连续, 所以  $H(x) = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t)f(t) dt$  在  $x_0$  处连续, 即  $H(x)$  在  $(-\infty, +\infty)$  内处处连续. 又因
+
+\[
+\begin{aligned} H(-x) &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(-x+t)f(t) dt \overset{u=-x+t}{=}\frac{1}{\pi}\int_{-x-\pi}^{-x+\pi} f(u)f(u+x) du \\ &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(u+x)f(u) du = H(x) \quad (\forall x \in \mathbf{R}), \end{aligned}
+\]
+
+所以 $H(x)$ 为偶函数。由 $f$ 的周期性，$H(x+2\pi)=H(x)$。 用  $a'_n, b'_n$  表示  $H(x)$  的 Fourier 系数, 则
+
+\[
+b'_n = 0 (n = 1, 2, \dots), \quad a'_0 = \frac{1}{\pi} \int_{-\pi}^{\pi} H(x) dx = \frac{1}{\pi} \int_{-\pi}^{\pi} \left( \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t)f(t) dt \right) dx.
+\]
+
+因  $f(x+t)f(t)$  作为二元函数, 在  $-\pi \leq x \leq \pi$ ,  $-\pi \leq t \leq \pi$  上连续, 积分可以交换次序. 因此令  $u = x + t$ , 则
+
+\[
+\frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t) dx = \frac{1}{\pi} \int_{-\pi+t}^{\pi+t} f(u) du = \frac{1}{\pi} \int_{-\pi}^{\pi} f(u) du = a_0,
+\]
+
+于是
+
+\[
+a'_0 = \frac{1}{\pi} \int_{-\pi}^{\pi} a_0 f(t) dt = a_0 \cdot \frac{1}{\pi} \int_{-\pi}^{\pi} f(t) dt = a_0^2,
+\]
+
+\[
+\begin{aligned} a'_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} H(x) \cos nx dx = \frac{1}{\pi} \int_{-\pi}^{\pi} \left( \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t)f(t) dt \right) \cos nx\,dx \\
+ &= \frac{1}{\pi} \int_{-\pi}^{\pi} \left( \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t) \cos nx dx \right) f(t) dt. \end{aligned}
+\]
+
+令  $x+t = u$ , 则
+
+\[
+\begin{aligned} & \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t) \cos nx dx \\ &= \frac{1}{\pi} \int_{-\pi+t}^{\pi+t} f(u) \cos n(u-t) du \\ &= \left( \frac{1}{\pi} \int_{-\pi}^{\pi} f(u) \cos nu du \right) \cos nt \\
+ &\quad+ \left( \frac{1}{\pi} \int_{-\pi}^{\pi} f(u) \sin nu du \right) \sin nt \\
+ &=a_n\cos nt. \end{aligned}
+\]
+
+于是
+
+\[
+a'_n = \frac{1}{\pi} \int_{-\pi}^{\pi} a_n f(t) \cos nt dt = a_n^2 \quad (n = 1, 2, \dots).
+\]

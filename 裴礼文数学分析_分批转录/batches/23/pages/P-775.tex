@@ -1,0 +1,50 @@
+\SourcePage{775}{757}
+但在 $D=[1,+\infty)\times(1,+\infty)$ 上的二重积分
+\[
+\iint_D\frac{x^2-y^2}{(x^2+y^2)^2}\,dx\,dy
+\]
+发散。这是因为该积分与其被积函数的绝对值的二重积分同时敛散，而
+
+\[
+\iint_D \left| \frac{x^2 - y^2}{(x^2 + y^2)^2} \right| dx dy = 2 \iint_{D_1} \frac{x^2 - y^2}{(x^2 + y^2)^2} dx dy \text{ (} D_1 \text{ 为 } D \text{ 中 } y \leq x \text{ 之部分),}
+\]
+
+\[
+\frac{x^2 - y^2}{(x^2 + y^2)^2} \geq \frac{x^2 - y^2}{4x^4} \geq 0 \text{ (在 } D_1 \text{ 上),}
+\]
+
+\[
+\iint_{D_1} \frac{x^2 - y^2}{4x^4} dx dy = \lim_{A \rightarrow +\infty} \int_1^A dx \int_1^x \frac{x^2 - y^2}{4x^4} dy = +\infty.
+\]
+
+\BookLead{\textsuperscript{new}\,练习 1}\phantomsection\label{exercise:ex:7.2.38:1} 设地球是半径为  $R$  的圆球,地面上空至地球中心距离为  $r(r \geq R)$  处的空气密度  $\rho(r) = \rho_0 e^{k(1-\frac{r}{R})}$  ( $\rho_0$  和  $k$  为正常数). 试求地面上空大气总质量. (中国科学技术大学)
+
+\BookLead{提示}  $V = \{(r, \theta, \varphi) \mid R \leq r < +\infty, 0 \leq \theta \leq 2\pi, 0 \leq \varphi \leq \pi\}$ ,
+
+\[
+\text{(大气总质量) } M = \iiint_V \rho_0 e^{k(1-\frac{r}{R})} r^2 \sin \varphi dr d\theta d\varphi.
+\]
+
+\BookLead{再提示}
+\[
+\begin{aligned}
+M &= \rho_0 \int_R^{+\infty} e^{k(1-\frac{r}{R})} r^2 dr \int_0^{2\pi} d\theta \int_0^\pi \sin \varphi d\varphi \\ &= 4\pi \rho_0 e^k \left( \frac{R}{k} \right)^3 \int_R^{+\infty} e^{-\frac{k}{R}r} \left( \frac{k}{R}r \right)^2 d\left( \frac{k}{R}r \right) \text{ (令 } t = \frac{k}{R}r \text{)} \\ &= 4\pi \rho_0 e^k \left( \frac{R}{k} \right)^3 \int_k^{+\infty} e^{-t} t^2 dt = 4\pi \rho_0 R^3 \left( \frac{1}{k} + \frac{2}{k^2} + \frac{2}{k^3} \right). \end{aligned}
+\]
+
+\BookLead{\textsuperscript{new}\,练习 2}\phantomsection\label{exercise:ex:7.2.38:2} 设  $f(x, y)$  是  $\mathbf{R}^2$  上的连续函数,试作一个无界区域  $D$ ,使  $f(x, y)$  在  $D$  上的反常积分收敛. (北京大学)
+
+\BookLead{提示} 例如,取  $D = \{(x, y) \mid n \leq x \leq n+1, -c_n \leq y \leq c_n, n = 1, 2, \dots\}$ . 记  $M_n=\max\{1,\ \max_{(x,y)\in[n,n+1]\times[-1,1]}|f(x,y)|\}$ ,令  $0 < c_n < \min \left\{ \frac{1}{2^n M_n}, 1 \right\}$ ,则
+
+\[
+\iint_D |f(x, y)| dx dy \leq \sum_{n=1}^{+\infty} \int_n^{n+1} dx \int_{-c_n}^{c_n} M_n dy \leq 2 \sum_{n=1}^{+\infty} \frac{1}{2^n} < +\infty.
+\]
+
+\BookHeading{{\mdseries\BookCircled{※}}四、$n$ 重积分}
+
+\BookLead{定义} (与二重、三重积分类似)若  $f$  为有界闭区域  $V \subset \mathbf{R}^n$  上的有界函数,当下面的极限存在，且与分割和取点无关时，将该极限定义为 $f$ 在 $V$ 上的积分：
+
+\[
+\iint_V\cdots\int f(x_1, x_2, \dots, x_n) dx_1 dx_2 \cdots dx_n = \lim_{\lambda \rightarrow 0} \sum_{i=1}^m f(\xi_1^i, \xi_2^i, \dots, \xi_n^i) \Delta V_i, \BookTag{sec:7.2:multiple}{A}
+\]
+
+其中  $\lambda = \max_{1 \leq i \leq m} d_i$  (而  $d_i$ 是 $\Delta V_i$ 的直径,  $\Delta V_i$  既表示  $V$  所分割的小区域,也表示它的体积.

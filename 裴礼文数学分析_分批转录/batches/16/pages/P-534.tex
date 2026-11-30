@@ -1,0 +1,58 @@
+\SourcePage{534}{516}
+\BookLead{证} 1) 收敛半径  $> 0$ , 则函数  $S(x) = \sum_{n=1}^{\infty} a_n x^n$  在  $x = 0$  处连续, 故
+
+\[
+\lim_{x \rightarrow 0} \sum_{n=1}^{\infty} a_n x^n = \sum_{n=1}^{\infty} a_n x^n \Big|_{x=0} = 0.
+\]
+
+2) 当  $a_1 > 0$  时 ( $a_1 < 0$  时类似可证), 在 $0$ 点附近且 $x\ne0$ 时，$\sum_{n=1}^{\infty} a_n x^n$ 与 $a_1x$ 同号。 因此  $a_1 > 0$  时: 对充分小的  $\delta > 0$ , 当  $x \in (0, \delta)$  时,  $\left| \sum_{n=1}^{\infty} a_n x^n \right| = \sum_{n=1}^{\infty} a_n x^n = a_1 x + a_2 x^2 + o(x^2)$ . 根据已知条件,  $\sum_{n=1}^{\infty} a_n x^n \geq a_1 x - 2x^2, x \in (0, \delta)$ . 因此
+
+\[
+a_2 x^2 + o(x^2) \geq -2x^2, a_2 + o(1) \geq -2.
+\]
+
+令  $x \rightarrow 0^+$ , 得
+
+\[
+a_2 \geq -2. \BookTag{5.3.15-exercise}{1}
+\]
+
+同理, 当  $x \in (-\delta, 0)$  时,
+
+\[
+\left| \sum_{n=1}^{\infty} a_n x^n \right| = -[a_1 x + a_2 x^2 + o(x^2)] \stackrel{\text{已知条件}}{\geq} -a_1 x - 2x^2, x \in (-\delta, 0).
+\]
+
+故  $-a_2 - o(1) \geq -2$ , 即  $a_2 + o(1) \leq 2$ . 令  $x \rightarrow 0^-$ , 得  $a_2 \leq 2$ .
+
+联系\BookLink{eq:5.3.15-exercise:1}{（1）}, 得  $|a_2| \leq 2$ .
+
+\section{Fourier 级数}\label{sec:5.4}
+
+\BookLead{导读} Fourier 级数是函数项级数的一种特殊形式. 它是研究和表示周期函数的有力工具. 本节我们将围绕展开与收敛问题进行讨论.
+
+Fourier 级数相当重要. 可能由于计算过长, 考题相对较少.
+
+\BookHeading{一、正交系}
+
+\BookLead{要点} 要证明  $\{\varphi_n(x)\}$  在  $[a, b]$  上正交, 即要证明
+
+\[
+\int_a^b \varphi_n(x) \varphi_m(x) dx = 0 \quad (\text{当 } m \neq n \text{ 时}).
+\]
+
+\BookExample*{5.4.1} 试证明 Legendre 多项式
+
+\[
+X_n(x) = \frac{1}{2^n n!} \frac{d^n(x^2 - 1)^n}{dx^n} = \frac{1}{(2n)!!} \frac{d^n(x^2 - 1)^n}{dx^n}
+\]
+
+在  $[-1, 1]$  上为正交的, 并求  $\int_{-1}^1 X_n^2(x) dx$  之值.
+
+\BookLead{证} 记  $u = u(x) = (x^2 - 1)^n = (x - 1)^n (x + 1)^n$ ,
+
+则  $u, u', u'', \dots, u^{(n-1)}$  当  $x = \pm 1$  时为 0, 且  $X_n(x) = \frac{1}{(2n)!!} u^{(n)}$  为  $x$  的  $n$  次多项式. 设  $m < n$ , 则  $X_m(x)$  为  $m$  次多项式. 反复应用分部积分法 ( $n$  次), 有
+
+\[
+\begin{aligned} (2n)!! \int_{-1}^1 X_n(x) X_m(x) dx &= \int_{-1}^1 u^{(n)}(x) X_m(x) dx = \int_{-1}^1 X_m(x) du^{(n-1)}(x) \\ &= X_m(x) u^{(n-1)}(x) \Big|_{-1}^1 - \int_{-1}^1 u^{(n-1)}(x) X_m'(x) dx \end{aligned}
+\]

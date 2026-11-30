@@ -1,0 +1,33 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=20mm,y=20mm]
+% Unit circle, traversed counterclockwise. Project equal arc elements onto x.
+\draw[axis] (-1.35,0)--(1.36,0) node[right] {$x$};
+\draw[axis] (0,-1.27)--(0,1.28) node[above] {$y$};
+\draw[curve] (0,0) circle[radius=1];
+\foreach \u in {-.66,-.44,.44,.66}{
+  \pgfmathsetmacro{\h}{sqrt(1-\u*\u)}
+  \draw[guide] (\u,-\h)--(\u,\h);
+}
+\foreach \u in {-.55,.55}{
+  \draw[dependency] ({\u+.11},.09)--({\u-.11},.09);
+  \draw[dependency] ({\u-.11},-.09)--({\u+.11},-.09);
+}
+\node[above left] at (-.66,.08) {$dx$};
+\node[below left] at (-.66,-.08) {$dx$};
+\node[above right] at (.66,.08) {$dx$};
+\node[below right] at (.66,-.08) {$dx$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,->] (63:1) arc(63:82:1);
+\draw[curve,->] (243:1) arc(243:262:1);
+\end{tikzpicture}
+\end{document}

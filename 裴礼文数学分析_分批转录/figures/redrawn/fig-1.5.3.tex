@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=12mm,y=11.5mm]
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{3.12-.25*#1-.10*(#1)^2}}
+\pgfmathdeclarefunction{gx}{1}{\pgfmathparse{(-.25+sqrt(.25^2+.4*(3.12-#1)))/.2}}
+\pgfmathsetmacro{\aone}{4.2}
+\pgfmathsetmacro{\atwo}{fx(\aone)}
+\pgfmathsetmacro{\athree}{fx(\atwo)}
+\pgfmathsetmacro{\afour}{fx(\athree)}
+\pgfmathsetmacro{\afive}{fx(\afour)}
+\pgfmathsetmacro{\asix}{fx(\afive)}
+\pgfmathsetmacro{\fixed}{(-1.25+sqrt(1.25^2+.4*3.12))/.2}
+\draw[axis] (-.36,0) -- (4.85,0) node[right] {$x$};
+\draw[axis] (0,-.23) -- (0,4.65) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[guide] (0,0) -- (3.5,3.5) node[right] {$y=x$};
+\draw[curve,domain=0:4.38,samples=65] plot (\x,{fx(\x)});
+\draw[curve,domain=0:3.10,samples=65] plot (\x,{gx(\x)});
+\coordinate (A1) at (\aone,0);
+\coordinate (A2) at (\aone,\atwo);
+\coordinate (A3) at (\athree,\atwo);
+\coordinate (A4) at (\athree,\afour);
+\coordinate (A5) at (\afive,\afour);
+\coordinate (A6) at (\afive,\asix);
+\foreach \a/\b in {1/2,2/3,3/4,4/5,5/6}{\draw[axis] (A\a)--(A\b);}
+\draw[guide] (0,\atwo) -- (A3) (\atwo,\atwo) -- (\atwo,0)
+ (0,\afour) -- (A5) (\afour,\afour) -- (\afour,0)
+ (0,\asix) -- (A6) (\asix,\asix) -- (\asix,0)
+ (A3) -- (\athree,0) (A5) -- (\afive,0) (\fixed,\fixed)--(\fixed,0);
+\foreach \x/\i in {{\aone}/1,{\atwo}/2,{\athree}/3,{\afour}/4,{\afive}/5,{\asix}/6}{
+  \node[below] at (\x,0) {$a_\i$};
+}
+\draw[edge line] (\fixed,0) -- ++(0,-7bp) node[below] {$x^*$};
+\draw[edge line] (\fixed,\fixed) -- ++(-4.5bp,1.4bp) node[left] {$A^*$};
+\node[above right=1bp] at (A1) {$A_1$};
+\node[above right] at (A2) {$A_2$};
+\node[below left] at (A3) {$A_3$};
+\node[above right] at (A4) {$A_4$};
+\node[below left] at (A5) {$A_5$};
+\node[above right] at (A6) {$A_6$};
+\node[below left] at (1.03,2.84) {$y=f(x)$};
+\node[above right] at (1,3.53) {$y=g(x)$};
+\end{tikzpicture}
+\end{document}

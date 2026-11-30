@@ -1,0 +1,32 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=13mm,y=13mm]
+% Circles are representative. The common chord endpoints are calculated from
+% R=1.62, r=.77 and the distance between centers d=R. C'_r lies inside L.
+\def\R{1.62}
+\def\rs{.77}
+\pgfmathsetmacro{\a}{2*asin(\rs/(2*\R))}
+\pgfmathsetmacro{\b}{acos(\rs/(2*\R))}
+\begin{scope}[rotate=30]
+\coordinate (A) at (-\R,0);
+\draw[edge line] (0,0) circle[radius=\R] (A) circle[radius=\rs];
+\draw[curve,dash pattern=on 0pt off 2.65mm,line width=1.65bp]
+ ({180+\a}:\R) arc({180+\a}:{540-\a}:\R);
+\draw[curve,dash pattern=on 0pt off 2.2mm,line width=1.65bp]
+ ($(A)+(-\b:\rs)$) arc(-\b:\b:\rs);
+\fpoint{A}
+\end{scope}
+\node[below left] at (A) {$(x_0,y_0)$};
+\node at (.02,.93) {$L'_r$};\node[right] at (1.62,.22) {$L$};
+\node at (-.35,-.53) {$C'_r$};\node[below] at (-1.4,-1.61) {$C_r$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,51 @@
+\SourcePage{346}{328}
+
+（$M$ 定义同证法 I。）所以，$\forall\,\varepsilon>0$，取 $\delta=\frac{\varepsilon\sqrt\alpha}{M}$，可使得 $\forall\,x_1,x_2\in[\alpha,+\infty)$，当 $|x_2-x_1|<\delta$ 时，有 $|f(x_2)-f(x_1)|\le\frac M{\sqrt\alpha}|x_2-x_1|<\varepsilon$。
+
+2）已证 $f(x)$ 在 $(0,+\infty)$ 上一致连续。如\BookLink{ex:2.2.6}{例 2.2.6} 所证，极限 $\lim_{x\to0^+}f(x)$ 存在。
+
+当 $x\to+\infty$ 时，极限可以存在也可以不存在。例如：
+\[
+f_1(x)\equiv A\text{（常数）},\qquad f_2(x)=\sin\sqrt{x}.
+\]
+这里 $f_1,f_2$ 都满足题中的条件，极限 $\lim_{x\to+\infty}f_1(x)=A$（存在），而 $\lim_{x\to+\infty}f_2(x)$ 不存在。
+
+3）不能说：“若 $\lim_{x\to+\infty}\sqrt{x}f(x)$ 和 $\lim_{x\to0^+}\sqrt{x}f(x)$ 都存在，则 $f(x)$ 在 $(0,+\infty)$ 上一致连续”。例如，$f_1(x)=\sin\frac1x$，这时
+$\lim_{x\to+\infty}\sqrt{x}f_1(x)=\lim_{x\to0^+}\sqrt{x}f_1(x)=0$ 都存在，但 $f_1(x)=\sin\frac1x$ 在 $(0,+\infty)$ 内不一致连续。因为如令 $x_n=(2n\pi)^{-1}$，$x'_n=(2n\pi+\frac\pi2)^{-1}$，当 $n\to+\infty$ 时，虽然 $|x_n-x'_n|\to0$，但 $|f_1(x_n)-f_1(x'_n)|=1$（不趋向 $0$）。所以非一致连续（见\BookLink{ex:2.2.3}{例 2.2.3}）。
+
+\BookExercise[\textsuperscript{new}\,*\,*\,]{4.3.31} 若函数 $f(x)$ 在区间 $[0,1]$ 上 Riemann 可积，并且对 $[0,1]$ 中任意有限个两两不相交的闭区间序列 $[a_i,b_i]$，都有 $\left|\sum_i\int_{a_i}^{b_i} f(x)\,\mathrm{d}x\right|\le1$。求证：$\int_0^1|f(x)|\,\mathrm{d}x\le2$。（北京大学）
+
+\BookLead{证} 作
+\[
+f_+(x)=\begin{cases}f(x),& f(x)>0,\\0,&f(x)\le0,\end{cases}\quad
+f_-(x)=\begin{cases}0,&f(x)>0,\\-f(x),&f(x)\le0,\end{cases}
+\]
+则 $f(x)=f_+(x)-f_-(x)$，$|f(x)|=f_+(x)+f_-(x)$。
+
+因 $f(x)$ 可积，知 $|f(x)|,f_+(x),f_-(x)$ 也都可积（因 $\omega^{|f|},\omega^{f_+},\omega^{f_-}$ 都 $\le\omega^f$）。对 $[0,1]$ 作分划：$0=x_0<x_1<x_2<\cdots<x_n=1$，记 $\lambda=\max_{k=0,\dots,n-1}\Delta x_k=\max_{k=0,\dots,n-1}(x_{k+1}-x_k)$。由可积性：$\forall\,\varepsilon>0$，$\exists\,\delta_1>0$，当 $\lambda<\delta_1$ 时，有
+\begin{equation}
+\left|\int_0^1f_+(x)\,\mathrm{d}x-\sum_{k=0}^{n-1}f_+(\xi_k)\Delta x_k\right|<\frac\varepsilon4.
+\BookTag{exercise:4.3.31}{1}
+\end{equation}
+同理，$\forall\,\varepsilon>0$，$\exists\,\delta_2>0$，当 $\lambda<\delta_2$ 时，有
+\begin{equation}
+\left|\int_0^1f_-(x)\,\mathrm{d}x-\sum_{k=0}^{n-1}f_-(\eta_k)\Delta x_k\right|<\frac\varepsilon4.
+\BookTag{exercise:4.3.31}{2}
+\end{equation}
+另外，对 $f(x)$，$\exists\,\delta_3>0$，当 $\lambda<\delta_3$ 时，有
+\begin{equation}
+\sum_{k=0}^{n-1}\omega_k^f\Delta x_k<\frac\varepsilon4,
+\BookTag{exercise:4.3.31}{3}
+\end{equation}
+其中 $\omega_k^f$ 表示 $f(x)$ 在 $[x_k,x_{k+1}]$ 上的振幅。现令 $\delta=\min\{\delta_1,\delta_2,\delta_3\}$，（对三者）作统一的分划，使得当 $\lambda<\delta$ 时，式\BookLink{eq:exercise:4.3.31:1}{（1）}、\BookLink{eq:exercise:4.3.31:2}{（2）}和\BookLink{eq:exercise:4.3.31:3}{（3）}同时成立。
+
+定义两个指标集：$I=\{k\mid f_+(\xi_k)>0\}$ 和 $J=\{k\mid f_-(\eta_k)>0\}$。记 $\mu_k=\frac1{\Delta x_k}\int_{x_k}^{x_{k+1}}f(x)\,\mathrm{d}x$，那么
+\[
+\begin{aligned}
+\sum_{k=0}^{n-1}f_+(\xi_k)\Delta x_k
+&=\sum_{k\in I}f_+(\xi_k)\Delta x_k=\sum_{k\in I}f(\xi_k)\Delta x_k\\
+&=\sum_{k\in I}\left(f(\xi_k)\Delta x_k-\int_{x_k}^{x_{k+1}}f(x)\,\mathrm{d}x\right)
++\sum_{k\in I}\int_{x_k}^{x_{k+1}}f(x)\,\mathrm{d}x\\
+&=\sum_{k\in I}(f(\xi_k)-\mu_k)\Delta x_k+\sum_{k\in I}\int_{x_k}^{x_{k+1}}f(x)\,\mathrm{d}x.
+\end{aligned}
+\]

@@ -1,0 +1,56 @@
+\SourcePage{681}{663}
+$\forall A > 0$ , 极限  $\lim_{\alpha \rightarrow +\infty} \int_A^{+\infty} e^{-(x-\alpha)^2} dx = \sqrt{\pi} \neq 0$ .
+
+\BookExample{7.1.12} 设  $0 < m < 1$ ,  $f(x)$  在  $[0, 1]$  上有界且 Riemann 可积，试证:  $\int_0^1 \frac{f(\alpha x)}{|x-\alpha|^m} dx$  关于  $\alpha \in [0, 1]$  一致收敛.
+
+\BookLead{证} 因  $f$  在  $[0, 1]$  上有界, 故  $\exists M > 0$ , 使得  $|f(x)| \leq M$ . 而
+
+\[
+\int_0^1 \frac{f(\alpha x)}{|x-\alpha|^m} dx = \int_0^\alpha \frac{f(\alpha x)}{(\alpha-x)^m} dx + \int_\alpha^1 \frac{f(\alpha x)}{(x-\alpha)^m} dx
+\]
+
+以 $x=\alpha$ 为奇点。空的单侧积分按 $0$ 计。当  $\varepsilon \rightarrow 0^+$  时,
+
+\[
+\begin{aligned}
+\left|\int_{\max(0,\alpha-\varepsilon)}^\alpha
+\frac{f(\alpha x)}{(\alpha-x)^m}\,dx\right|
+&\leq M\int_{\max(0,\alpha-\varepsilon)}^\alpha\frac{dx}{(\alpha-x)^m}
+\leq\frac{M}{1-m}\varepsilon^{1-m}\to0,\\
+\left|\int_\alpha^{\min(1,\alpha+\varepsilon)}
+\frac{f(\alpha x)}{(x-\alpha)^m}\,dx\right|
+&\leq M\int_\alpha^{\min(1,\alpha+\varepsilon)}\frac{dx}{(x-\alpha)^m}
+\leq\frac{M}{1-m}\varepsilon^{1-m}\to0.
+\end{aligned}
+\]
+
+因此原积分关于  $\alpha \in [0, 1]$  一致收敛.
+
+由  $\varepsilon$  寻找所需要的  $A_0$ , 有时要分段考虑.
+
+\BookExample*{7.1.13} 证明:  $\int_1^{+\infty} e^{-\frac{1}{\alpha^2}(x-\frac{1}{\alpha})^2} dx$  在  $0 < \alpha < 1$  上一致收敛.
+
+\BookLead{分析} 问题在于:  $\forall \varepsilon > 0$ , 找  $A_0 > 1$ , 使得  $A > A_0$  时有  $\left| \int_A^{+\infty} e^{-\frac{1}{\alpha^2}(x-\frac{1}{\alpha})^2} dx \right| < \varepsilon$ . 因
+
+\[
+\begin{aligned}
+\left|\int_A^{+\infty}e^{-\frac{1}{\alpha^2}(x-\frac{1}{\alpha})^2}\,dx\right|
+&=\int_A^{+\infty}e^{-\frac{1}{\alpha^2}(x-\frac{1}{\alpha})^2}\,dx\\
+&\overset{u=\frac{1}{\alpha}(x-\frac{1}{\alpha})}{=}
+\alpha\int_{\frac{1}{\alpha}(A-\frac{1}{\alpha})}^{+\infty}e^{-u^2}\,du.
+\end{aligned}
+\BookTag{ex:7.1.13}{1}
+\]
+
+但  $\alpha \int_{\frac{1}{\alpha}(A-\frac{1}{\alpha})}^{+\infty} e^{-u^2} du \leq \alpha \int_{-\infty}^{+\infty} e^{-u^2} du = \alpha \sqrt{\pi}$ . 故对于  $\alpha \in \left(0, \frac{\varepsilon}{\sqrt{\pi}}\right)$ , 对任意  $A > 1$ , \BookLink{eq:ex:7.1.13:1}{式（1）}中的积分小于 $\varepsilon$  已成立, 剩下的问题只在于找  $A_0 > 1$  (充分大), 使得  $A > A_0$  时, 对一切  $\alpha \in \left[\frac{\varepsilon}{\sqrt{\pi}}, 1\right)$ , 有  $\alpha \int_{\frac{1}{\alpha}(A-\frac{1}{\alpha})}^{+\infty} e^{-u^2} du < \varepsilon$ . 由于被积函数  $e^{-u^2} > 0$ , 当  $\frac{\varepsilon}{\sqrt{\pi}} \leq \alpha < 1$  且 $A>\max(1,\sqrt{\pi}/\varepsilon)$ 时，有
+\[
+\alpha \int_{\frac{1}{\alpha}(A-\frac{1}{\alpha})}^{+\infty} e^{-u^2} du \leq \int_{A-\frac{\sqrt{\pi}}{\varepsilon}}^{+\infty} e^{-u^2} du. \BookTag{ex:7.1.13}{2}
+\]
+
+由  $\int_0^{+\infty} e^{-u^2} du$  的收敛性知:  $\forall \varepsilon > 0$ ,  $\exists A_0 > \max(1,\sqrt{\pi}/\varepsilon)$ ,  $A > A_0$  时,  $\int_{A-\frac{\sqrt{\pi}}{\varepsilon}}^{+\infty} e^{-u^2} du < \varepsilon$ . 结论获证.
+
+\BookHeading{b. 用 Cauchy 准则判断}
+
+\BookLead{要点}\label{point:7.1:improper-cauchy} 根据 Cauchy 准则, 要证明  $\int_a^{+\infty} f(x, y) dx$  关于  $y$  在  $I$  上一致收敛, 即要证明:  $\forall \varepsilon > 0$ ,  $\exists A_0 > a$ , 当  $A'' > A' > A_0$  时, 有  $\left| \int_{A'}^{A''} f(x, y) dx \right| < \varepsilon$  ( $\forall y \in I$ ).
+
+要证明  $\int_a^{+\infty} f(x, y) dx$  在  $I$  上非一致收敛, 即要证明:  $\exists \varepsilon_0 > 0$ ,  $\forall A_0 > a$ ,  $\exists A'' > A' > A_0$ , 及  $y_1 \in I$  使得  $\left| \int_{A'}^{A''} f(x, y_1) dx \right| \geq \varepsilon_0$ .

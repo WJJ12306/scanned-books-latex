@@ -1,0 +1,47 @@
+\SourcePage{445}{427}
+\begin{equation}
+\begin{aligned}
+&\quad (p_2 2^{-2} + p_3 2^{-3} + \cdots + p_{N-1} 2^{-N+1} + p_N 2^{-N}) \text{ (按 } 2^{-m} \text{ 的幂次合并同类项)}\\
+&= p_2 2^{-1} + \sum_{m=3}^{N} (p_m - p_{m-1}) 2^{-m+1} + p_N 2^{-N}.
+\end{aligned}
+\BookTag{exercise:5.1.11}{2}
+\end{equation}
+
+注意
+
+\[
+\begin{aligned}
+&p_N 2^{-N} \leq p_N 2^{-(N-1)} \leq (p_N - p_{N-1}) 2^{-(N-1)} + p_{N-1} 2^{-(N-1)} \\ &\leq (p_N - p_{N-1}) 2^{-(N-1)} + (p_{N-1} - p_{N-2}) 2^{-(N-2)} + p_{N-2} 2^{-(N-2)} \\ &\leq \cdots \leq \sum_{m=2}^N (p_m - p_{m-1}) 2^{-(m-1)} + p_1 2^{-1}.
+\end{aligned}
+\]
+
+故从\BookLink{eq:exercise:5.1.11:2}{式（2）}可看出:若  $\sum_{m=2}^{\infty} (p_m - p_{m-1}) 2^{-m+1}$  收敛,则  $\sum_{m=2}^{\infty} p_m 2^{-m}$  收敛. 证毕.
+
+\BookExercise{5.1.12} 设  $0 < x_1 < \pi, x_n = \sin x_{n-1} (n = 2, 3, \cdots)$ , 证明:级数  $\sum_{n=1}^{\infty} x_n^p$  当  $p > 2$  时收敛,当  $p \leq 2$  时发散.(吉林大学).
+
+\BookLead{提示} 参看\BookLink{ex:1.5.19}{例 1.5.19},  $x_n^2 \sim \frac{3}{n}$ .
+
+\BookExercise[\normalfont*\,]{5.1.13} 证明级数  $1 + \frac{1}{2} - \frac{1}{3} + \frac{1}{4} + \frac{1}{5} - \frac{1}{6} + \cdots$  发散.
+
+\BookLead{提示} 可用 Cauchy 准则:  $|S_{6n} - S_{3n}| \geq \frac{1}{3} \left( \frac{1}{n+1} + \frac{1}{n+2} + \cdots + \frac{1}{2n} \right) \geq \frac{1}{6}$ .
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{5.1.14} 设  $a_n \neq 0 (n = 1, 2, \cdots)$  且  $\lim_{n \rightarrow \infty} a_n = a (a \neq 0)$ , 求证:级数  $\sum_{n=1}^{\infty} |a_{n+1} - a_n|$  与  $\sum_{n=1}^{\infty} \left| \frac{1}{a_{n+1}} - \frac{1}{a_n} \right|$  同时收敛或同时发散.(上海交通大学)
+
+\BookLead{提示}  $\exists m, M: 0 < m < M$ , 使得  $m \leq |a_n| \leq M$ ,
+
+\[
+\frac{1}{M^2} |a_{n+1} - a_n| \leq \left| \frac{1}{a_{n+1}} - \frac{1}{a_n} \right| \leq \frac{1}{m^2} |a_{n+1} - a_n|.
+\]
+
+\BookExercise{5.1.15} 设  $\varphi(x)$  是  $(-\infty, +\infty)$  上的连续周期函数,周期为 1, 且  $\int_0^1 \varphi(x) dx = 0, f(x)$  在  $[0, 1]$  上可微, 且有连续的一阶导数,  $a_n = \int_0^1 f(x) \varphi(nx) dx, n = 1, 2, \cdots$ . 证明:级数  $\sum_{n=1}^{\infty} a_n^2$  收敛.(华东师范大学)
+
+\BookLead{提示} 可令  $\Phi(x)=\int_0^x \varphi(t) dt$ , 用分部积分,  $a_n = -\frac{1}{n} \int_0^1 \Phi(nx) f'(x) dx$ , 从而  $|a_n^2| \leq \frac{M}{n^2} (M \text{ 为常数})$ .
+
+\BookExercise{5.1.16} 设  $f(x)$  于  $[1, +\infty)$  上可导,  $f'(x)$  单调递增, 且  $f(x) \rightarrow A (x \rightarrow +\infty)$ , 证明  $\sum_{n=2}^{\infty} f'(n)$  收敛.
+
+\BookLead{提示} 由  $f(n) - f(n-1) \leq f'(n) \leq f(n+1) - f(n)$ , 可知  $f'(n) \nearrow 0, f'(n) \leq 0, \sum -f'(n)$  以  $\sum [f(n-1) - f(n)]$  为优级数.
+
+\BookExercise{5.1.17} 设  $a_n > 0 (n = 1, 2, \cdots)$  且  $\sum_{n=1}^{\infty} a_n$  收敛,  $r_n = \sum_{k=n}^{\infty} a_k$ . 试证:
+
+1)  $\sum_{n=1}^{\infty} \frac{a_n}{r_n}$  发散;
+2)  $\sum_{n=1}^{\infty} \frac{a_n}{\sqrt{r_n}}$  收敛.

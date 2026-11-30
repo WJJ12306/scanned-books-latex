@@ -1,0 +1,48 @@
+\SourceBoundary{388}{370}
+函数.
+
+\BookLead{证 I} （应用 L' Hospital 法则。） 
+\[
+\lim_{x \rightarrow 0^+} x^\alpha \int_x^1 \frac{f(t)}{t^{\alpha+1}} dt = \lim_{x \rightarrow 0^+} \frac{\int_x^1 \frac{f(t)}{t^{\alpha+1}} dt}{\frac{1}{x^\alpha}}.
+\]
+ 因  $x \rightarrow 0$  时
+
+ $\frac{1}{x^\alpha} \rightarrow +\infty$ , 使用 L' Hospital 法则,
+
+\[
+\text{上式} = \lim_{x \rightarrow 0^+} \frac{-\frac{f(x)}{x^{\alpha+1}}}{-\alpha \frac{1}{x^{\alpha+1}}} = \lim_{x \rightarrow 0^+} \frac{f(x)}{\alpha} = \frac{f(0)}{\alpha}.
+\]
+
+\BookLead{证 II} 
+\begin{equation}
+x^\alpha \int_x^1 \frac{f(t)}{t^{\alpha+1}} dt = x^\alpha \int_x^1 \frac{f(t) - f(0)}{t^{\alpha+1}} dt + x^\alpha \int_x^1 \frac{f(0)}{t^{\alpha+1}} dt.
+\BookTag{ex:4.5.29}{1}
+\end{equation}
+
+我们来证明右端第一项的极限为 0, 第二项的极限为  $\frac{f(0)}{\alpha}$ .
+
+因  $f(x)$  在  $x = 0$  处连续, 所以  $\forall \varepsilon > 0, \exists \delta > 0 (\delta < 1)$ , 当  $0 < x < \delta$  时, 有  $|f(x) - f(0)| < \frac{\varepsilon\alpha}{2}$ . 故
+
+\[
+\begin{aligned} \text{（式\BookLink{eq:ex:4.5.29:1}{（1）}右端第一项的绝对值）}\\ & \left| x^\alpha \int_x^1 \frac{f(t) - f(0)}{t^{\alpha+1}} dt \right| \\ & \leq \left| x^\alpha \int_x^\delta \frac{f(t) - f(0)}{t^{\alpha+1}} dt \right| + \left| x^\alpha \int_\delta^1 \frac{f(t) - f(0)}{t^{\alpha+1}} dt \right| \\ & \leq x^\alpha \int_x^\delta \frac{|f(t) - f(0)|}{t^{\alpha+1}} dt + x^\alpha M \\ & \leq \frac{\varepsilon \cdot \alpha}{2} \cdot \frac{1}{\alpha} \left( 1 - \frac{x^\alpha}{\delta^\alpha} \right) + x^\alpha M \\ & \leq \frac{\varepsilon}{2} + x^\alpha M < \varepsilon \quad (\text{当 } x > 0 \text{ 充分小时}). \end{aligned}
+\]
+
+这里 $M=\left|\int_\delta^1\frac{f(t)-f(0)}{t^{\alpha+1}}\,\mathrm{d}t\right|$。
+
+（式\BookLink{eq:ex:4.5.29:1}{（1）}右端第二项） 
+\[
+x^\alpha \int_x^1 \frac{f(0)}{t^{\alpha+1}} dt = x^\alpha f(0) \left( \frac{1}{\alpha x^\alpha} - \frac{1}{\alpha} \right) \longrightarrow \frac{f(0)}{\alpha} (x \rightarrow 0^+).
+\]
+
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.30}\BookCircled{☆}\,\textbf{例 4.5.30}\quad\ignorespaces 设当  $x > a$  时,  $\varphi(x) > 0, f(x), \varphi(x)$  在任何有限区间  $[a, b]$  上可积,  $\int_a^{+\infty} \varphi(t) dt$  发散, 当  $x \rightarrow +\infty$  时,  $f(x) = o(\varphi(x))$ , 证明:
+
+\begin{equation}
+\int_a^x f(t)\,\mathrm{d}t=o\left(\int_a^x\varphi(t)\,\mathrm{d}t\right)\qquad (x\to+\infty).
+\BookTag{ex:4.5.30}{1}
+\end{equation}
+
+(清华大学)
+
+\BookLead{证} 要证明式\BookLink{eq:ex:4.5.30:1}{（1）}, 即要证明: 
+$\forall\varepsilon>0,\ \exists\Delta>0$， 当  $x > \Delta$  时,  $\left| \frac{\int_a^x f(t) dt}{\int_a^x \varphi(t) dt} \right| < \varepsilon$。因

@@ -1,0 +1,61 @@
+\SourcePage{126}{108}
+\BookLead{证} $1^\circ$ 因 $\mathrm e^{-f(x)}\nearrow$，所以 $x>x_0$ 时，有 $\mathrm e^{-f(x)}\geq\mathrm e^{-f(x_0)}$，$\mathrm e^{f(x_0)}\geq\mathrm e^{f(x)}$，
+\begin{equation*}
+f(x_0)\geq f(x).
+\BookTag{2.1.3}{1}
+\end{equation*}
+此即表明 $f(x)\searrow$。所以 $\forall x_0$，$f(x_0^+)$，$f(x_0^-)$ 存在。
+
+$2^\circ$ 由 $\mathrm e^x f(x)\nearrow$ 知：$x>x_0$ 时 $\mathrm e^x f(x)\geq\mathrm e^{x_0}f(x_0)$。令 $x\to x_0^+$，得 $\mathrm e^{x_0}f(x_0^+)\geq\mathrm e^{x_0}f(x_0)$，
+\begin{equation*}
+f(x_0^+)\geq f(x_0).
+\BookTag{2.1.3}{2}
+\end{equation*}
+$3^\circ$ 在 \BookLink{eq:2.1.3:1}{式（1）} 中，令 $x\to x_0^+$，得
+\begin{equation*}
+f(x_0)\geq f(x_0^+).
+\BookTag{2.1.3}{3}
+\end{equation*}
+\BookLink{eq:2.1.3:2}{式（2）} 和 \BookLink{eq:2.1.3:3}{（3）} 表明 $f(x_0)=f(x_0^+)$。类似可证 $f(x_0^-)=f(x_0)$。从而 $f(x)$ 在 $x_0$ 处连续。由 $x_0$ 的任意性，知 $f(x)$ 在 $(0,1)$ 内处处连续。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.4}*\enspace\textbf{例 2.1.4}\quad 设 $f(x)$ 在 $(-\infty,+\infty)$ 内有定义，且
+
+i）具有介值性（即：若 $x_1<x_2$，$f(x_1)<\mu<f(x_2)$ 或 $f(x_2)<\mu<f(x_1)$，则 $\exists\xi\in(x_1,x_2)$，使得 $f(\xi)=\mu$）；
+
+\phantomsection\label{cond:2.1.4:ii}ii）对任意有理数 $r$，集合 $\{x:f(x)=r\}$ 为闭集。
+
+试证：$f(x)$ 在 $(-\infty,+\infty)$ 上连续。
+
+\BookLead{证} （反证法）若 $f$ 在某一点 $x_0$ 处不连续，则 $\exists\varepsilon_0>0$，使得 $\forall n\in\mathbf N$，$\exists x_n$，虽然 $|x_n-x_0|<\frac{1}{n}$，但 $|f(x_n)-f(x_0)|\geq\varepsilon_0$。即 $\{x_n\}\to x_0$，但 $\{f(x_n)\}$ 在 $(f(x_0)-\varepsilon_0,f(x_0)+\varepsilon_0)$ 之外。从而在 $(f(x_0)-\varepsilon_0,f(x_0)+\varepsilon_0)$ 之外至少一侧（例如右侧）含有 $\{f(x_n)\}$ 的无穷多项（如 \BookLink{fig:2.1.1}{图 2.1.1} 所示）：
+\[
+f(x_{n_k})\geq f(x_0)+\varepsilon_0\quad(k=1,2,\dots).
+\]
+\begin{center}
+\phantomsection\label{fig:2.1.1}
+\includegraphics[width=.42\textwidth]{figures/redrawn/fig-2.1.1.pdf}\par
+图 2.1.1
+\end{center}
+
+在 $(f(x_0),f(x_0)+\varepsilon_0)$ 内任取一有理数 $r$：
+\[
+f(x_0)<r<f(x_0)+\varepsilon_0\leq f(x_{n_k}).
+\]
+由介值性条件，对每一个 $x_{n_k}$，存在 $\xi_k$ 位于 $x_0$ 与 $x_{n_k}$ 之间，使得 $f(\xi_k)=r$（$k=1,2,\dots$）。因为 $x_{n_k}\to x_0$，所以 $\xi_k\to x_0$（当 $k\to\infty$ 时）。这表明 $x_0$ 是 $\{x:f(x)=r\}$ 的一个聚点。由已知 \BookLink{cond:2.1.4:ii}{条件（2）}，知 $x_0\in\{x\mid f(x)=r\}$，即 $f(x_0)=r$，与 $f(x_0)<r$ 矛盾，证毕。
+
+\BookExample{2.1.5} 设函数 $y=f(x)$ 在 $(a,b)$ 内有定义，具有介值性，并且是一对一的（即若 $x_1\ne x_2$，则必有 $f(x_1)\ne f(x_2)$）。试证：
+
+1）$f(x)$ 是严格单调的，值域为某个开区间 $J$；
+
+2）$f^{-1}(y)$ 在 $J$ 内单调，而且也有介值性；
+
+3）$f(x)$，$f^{-1}(y)$ 连续。
+
+\BookLead{证} 1）由 $f$ 是一对一的，假若 $f$ 不严格单调，则必 $\exists x_1<x_2<x_3$ 使得
+\[
+f(x_1)<f(x_2),\quad f(x_2)>f(x_3)
+\]
+或
+\[
+f(x_1)>f(x_2),\quad f(x_2)<f(x_3).
+\]
+下面只就前一种情况进行讨论，后一种情况类似可证。

@@ -1,0 +1,42 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=23mm,y=23mm]
+\pgfmathsetmacro{\m}{1/sqrt(8)}
+\begin{scope}
+\draw[axis] (-1.29,0) -- (1.35,0) node[right] {$x$};
+\draw[axis] (0,-1.15) -- (0,1.23) node[above] {$y$};
+\path[region] (0,0) rectangle (\m,\m);
+\path[hatch] (0,0) rectangle (\m,\m);
+\draw[edge line] (0,0) rectangle (\m,\m);
+\draw[curve,domain=0:360,samples=121,variable=\t] plot ({cos(\t)^3},{sin(\t)^3});
+\draw[edge line] (0,0) -- (.72,.72) node[above right] {$y=x$};
+\fpoint{\m,\m}
+\node[above right] at (\m,\m) {$M$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (-1,0) {$-a$};
+\node[below] at (1,0) {$a$};
+\node[left] at (0,1) {$a$};
+\node[left] at (0,-1) {$-a$};
+\node at (0,-1.43) {(a)};
+\end{scope}
+\begin{scope}[xshift=58mm]
+\draw[axis] (-.16,0) -- (1.45,0) node[right] {$x$};
+\draw[axis] (0,-.14) -- (0,1.23) node[above] {$y$};
+\draw[edge line] (0,1) -- (1,0);
+\draw[curve,domain=0:90,samples=65,variable=\t] plot ({cos(\t)^3},{sin(\t)^3});
+\draw[edge line] (0,0) -- (.66,.66) node[right] {$y=x$};
+\draw[guide] (\m,0) |- (0,\m);
+\fpoint{\m,\m}
+\node[above] at (\m,\m) {$M$};
+\node[below left] at (0,0) {$O$};
+\node[below] at (1,0) {$a$};
+\node[left] at (0,1) {$a$};
+\node[below] at (\m,0) {$\frac{a}{\sqrt8}$};
+\node[left] at (0,\m) {$\frac{a}{\sqrt8}$};
+\draw[edge line] (.095,.56) -- (.36,.91)
+ node[above right,inner sep=.6bp] {$x^{2/3}+y^{2/3}=a^{2/3}$};
+\node at (.5,-1.43) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

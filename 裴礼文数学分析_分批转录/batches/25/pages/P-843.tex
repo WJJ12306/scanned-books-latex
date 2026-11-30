@@ -1,0 +1,48 @@
+\SourcePage{843}{825}
+3)  $V$  内处处有  $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$ ,  $\frac{\partial R}{\partial y} = \frac{\partial Q}{\partial z}$ ,  $\frac{\partial P}{\partial z} = \frac{\partial R}{\partial x}$ 。
+
+4) 存在函数  $U(x, y, z)$ , 使得  $dU = Pdx + Qdy + Rdz$  ( $U$  称为  $Pdx + Qdy + Rdz$  的原函数, 这时  $Pdx + Qdy + Rdz$  称为恰当微分)。
+
+下面利用这些结论来计算空间曲线积分。
+
+\BookExample*{7.4.24} 计算线积分  $I = \oint_{L^+} xdy - ydx$ , 其中  $L^+$  为上半球面  $x^2 + y^2 + z^2 = 1$  ( $z \geq 0$ ) 与柱面  $x^2 + y^2 = x$  的交线. 从  $z$  轴正向往下看,  $L$  正向取逆时针方向。
+
+\BookLead{解 I} (把球面位于柱内的部分看成是  $L$  上所张的曲面, 用\BookLink{eq:sec:7.4:stokes:A}{Stokes 公式}.) 如\BookLink{fig:7.4.8}{图 7.4.8}, 用  $S^+$  表示上半球面在柱面  $x^2 + y^2 = x$  (即  $\left(x - \frac{1}{2}\right)^2 + y^2 = \left(\frac{1}{2}\right)^2$ ) 内的部分之上侧, 则  $S^+$  与  $L^+$  成右手系。
+
+\[
+\begin{aligned} I &= \iint_{S^+} \left[ \frac{\partial x}{\partial x} - \frac{\partial}{\partial y} (-y) \right] dx dy = 2 \iint_{S^+} dx dy \\ &= 2 \iint_{\left(x - \frac{1}{2}\right)^2 + y^2 \leq \frac{1}{4}} dx dy = 2 \cdot \pi \left( \frac{1}{2} \right)^2 = \frac{\pi}{2}. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.8}
+\includegraphics[width=.31\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.8.pdf}\\
+{\small 图 7.4.8}
+\end{minipage}
+\end{center}
+
+\BookLead{解 II} (将柱面夹在上半球面与  $xOy$  平面之间的部分(记为  $\Gamma$ ), 以及  $xOy$  平面位于柱面内的部分(记为  $\Delta$ )看成是曲线  $L$  上所张的分片光滑曲面.)
+
+\[
+I = \oint_{L^+} xdy - ydx = \iint_{\Gamma + \Delta} \left[ \frac{\partial x}{\partial x} - \frac{\partial}{\partial y} (-y) \right] dx dy.
+\]
+
+注意  $\Gamma$  在  $xOy$  平面的投影面积为零, 因此  $\Gamma$  上积分为零.  $\Delta$  上的法线朝上(与  $L^+$  成右手系). 因此  $I = 2 \iint_{\Delta} dx dy = 2\pi \left( \frac{1}{2} \right)^2 = \frac{\pi}{2}$ 。
+
+\BookLead{解 III} (不用 Stokes 公式, 直接引用参数方程化为定积分.)
+
+\[
+L^+ : x = \frac{1}{2} + \frac{1}{2} \cos \theta, y = \frac{1}{2} \sin \theta, z = \frac{1}{\sqrt{2}} \sqrt{1 - \cos \theta}.
+\]
+
+\[
+\begin{aligned} I &= \oint_{L^+} xdy - ydx = \int_0^{2\pi} \left[ \left( \frac{1}{2} + \frac{1}{2} \cos \theta \right) \frac{1}{2} \cos \theta + \frac{1}{4} \sin^2 \theta \right] d\theta \\ &= \int_0^{2\pi} \frac{1}{4} \cos \theta d\theta + \frac{1}{4} \int_0^{2\pi} d\theta = \frac{1}{4} 2\pi = \frac{\pi}{2}. \end{aligned}
+\]
+
+\BookExample{7.4.25} 设  $C$  为光滑曲面  $S$  的边界, 求证:
+
+\[
+\oint_C f \frac{\partial g}{\partial x} dx + f \frac{\partial g}{\partial y} dy + f \frac{\partial g}{\partial z} dz = \iint_S \begin{vmatrix} \frac{\partial f}{\partial x} & \frac{\partial f}{\partial y} & \frac{\partial f}{\partial z} \\ \frac{\partial g}{\partial x} & \frac{\partial g}{\partial y} & \frac{\partial g}{\partial z}\\
+\cos\alpha & \cos\beta & \cos\gamma
+\end{vmatrix} dS,
+\]

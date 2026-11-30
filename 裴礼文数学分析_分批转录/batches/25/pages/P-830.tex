@@ -1,0 +1,52 @@
+\SourcePage{830}{812}
+\BookHeading{a. 利用对称性}
+
+\BookLead{要点} 以积分  $\iint_{S^+} f(x, y, z) \, dx \, dy$  为例, 若曲面  $S$  可分成对称的两部分  $S_1, S_2$  ( $S = S_1 + S_2$ )。在对称点上  $|f|$  的值相等, 则
+
+\[
+\iint_{S^+} f \, dx \, dy = \iint_{S_1^+ + S_2^+} f \, dx \, dy = \begin{cases} 0, & \text{对称点上 } f \, dx \, dy \text{ 符号相反,} \\ 2 \iint_{S_1^+} f \, dx \, dy, & \text{对称点上 } f \, dx \, dy \text{ 的符号相同.} \end{cases}
+\]
+
+对于积分  $\iint_{S^+} f \, dy \, dz, \iint_{S^+} f \, dz \, dx$ , 有类似的结论。
+
+\BookExample{7.4.11} 设  $f(t)$  为奇函数,  $S^+$  为  $|x| + |y| + |z| = 1$  的外侧, 试利用对称性求出或简化下列积分:
+
+\[
+\begin{aligned} I &= \iint_{S^+} dx \, dy + dy \, dz + dz \, dx, \quad J = \iint_{S^+} f^2(z) \, dx \, dy, \\ K &= \iint_{S^+} x f^2(z) \, dx \, dy, \quad L = \iint_{S^+} f(z) \, dx \, dy, \\ M &= \iint_{S^+} (x + 2y + 3z) f(x + y + z) \, dx \, dy.\end{aligned}
+\]
+
+\BookLead{解}  $S$  关于  $xOy$  平面上、下对称(如\BookLink{fig:7.4.4}{图 7.4.4}),  $z > 0$  部分外法线方向与  $z$  轴成锐角,  $z < 0$  部分外法线方向与  $z$  轴成钝角. 故
+
+\[
+dx \, dy, \quad f^2(z) \, dx \, dy, \quad x f^2(z) \, dx \, dy
+\]
+
+都在上、下对称点上异号, 因此它们的积分为 0。
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.4}
+\includegraphics[width=.32\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.4.pdf}\\
+{\small 图 7.4.4}
+\end{minipage}
+\end{center}
+
+同理, 由  $S$  关于  $yOz, zOx$  平面的对称性, 可知  $\iint_{S^+} dy \, dz = \iint_{S^+} dz \, dx = 0$ . 所以,  $I = J = K = 0$ .
+
+由于  $S$  对三个坐标平面都有对称性, 对称点上  $f(z) \, dx \, dy$  的大小相等符号相同, 故
+
+
+
+\[
+L = \iint_{S^+} f(z) \, dx \, dy = 8 \iint_{S_1^+} f(z) \, dx \, dy,
+\]
+
+其中  $S_1^+$  是  $S^+$  在第一卦限的部分。
+
+最后由于  $S$  还关于原点对称, 且  $x, y, z$  同时反号时  $(x + 2y + 3z) f(x + y + z)$  不变, 而  $dx \, dy$  在对称点上反号, 故积分  $M = 0$ 。
+
+\BookHeading{b. 用公式化第二型曲面积分为二重积分}
+
+\BookHeading{1) 直角坐标公式}
+
+\BookLead{要点} 以积分  $\iint_{S^+} f(x, y, z) \, dx \, dy$  为例, 计算方法是: 1) 求出  $S$  在  $xOy$  平面上的投影区域  $\Delta$ . 2) 写出  $S$  的方程  $z = z(x, y)$ . 3) 将积分化为二重积分

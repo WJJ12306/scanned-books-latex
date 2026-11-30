@@ -1,0 +1,54 @@
+\SourcePage{549}{531}
+\[
+\cot x = \frac{1}{x} + \sum_{n=1}^{\infty} \left( \frac{1}{x-n\pi} + \frac{1}{x+n\pi} \right), \BookTag{5.4.19}{3}
+\]
+
+\[
+\tan x = - \sum_{n=1}^{\infty} \left( \frac{1}{x - \frac{2n+1}{2}\pi} + \frac{1}{x + \frac{2n-1}{2}\pi} \right) - \frac{2}{2x-\pi}. \BookTag{5.4.19}{4}
+\]
+
+以上各式在相应三角函数有定义处成立。
+
+\BookLead{解} 将式\BookLink{eq:5.4.19:1}{（1）}改写成
+
+\[
+\frac{\pi}{2} \frac{\cos \alpha x}{\sin \alpha \pi} = \frac{1}{2\alpha} + \sum_{n=1}^{\infty} (-1)^n \frac{\alpha \cos nx}{\alpha^2 - n^2}, \BookTag{5.4.19}{5}
+\]
+
+令  $x=0$ , 再把  $\alpha\pi$  改写成  $x$ , 即可得式\BookLink{eq:5.4.19:2}{（2）}。
+
+原展开式右端余弦项系数为 $O(n^{-2})$，故由闭区间一致收敛和连续性可延至端点。在式\BookLink{eq:5.4.19:5}{（5）}中令  $x=\pi$ , 再将  $\alpha\pi$  改写成  $x$ , 便可得式\BookLink{eq:5.4.19:3}{（3）}。最后, 利用  $\tan x = -\cot\left(x - \frac{\pi}{2}\right)$  可得式\BookLink{eq:5.4.19:4}{（4）}。解毕。
+
+下例表明,在均方意义下,采用 Fourier 系数,可使三角多项式逼近达到最佳。
+
+\BookExample*{5.4.20} 假设函数  $f(x)$  在闭区间  $[-\pi, \pi]$  上可积,  $T_n(x)$  为三角多项式:
+
+\[
+T_n(x) = \frac{\alpha_0}{2} + \sum_{k=1}^n (\alpha_k \cos kx + \beta_k \sin kx), \BookTag{5.4.20}{1}
+\]
+
+试求系数  $\alpha_k, \beta_k$  使均方误差
+
+\[
+\delta_n \equiv \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(x) - T_n(x)|^2 dx \BookTag{5.4.20}{2}
+\]
+
+最小. (中山大学, 中国人民大学)
+
+\BookLead{解} 将式\BookLink{eq:5.4.20:1}{（1）}代入\BookLink{eq:5.4.20:2}{（2）}, 乘开并利用三角函数的正交性, 可得
+
+\[
+\begin{aligned} 0 \leq \delta_n &= \frac{1}{2\pi} \int_{-\pi}^{\pi} |f(x) - T_n(x)|^2 dx \\ &= \frac{1}{2\pi} \int_{-\pi}^{\pi} \left[ f(x) - \frac{\alpha_0}{2} - \sum_{k=1}^n (\alpha_k \cos kx + \beta_k \sin kx) \right]^2 dx \\ &= \frac{1}{2\pi} \int_{-\pi}^{\pi} f^2(x) dx - \frac{1}{2} \left[ \frac{a_0^2}{2} + \sum_{k=1}^n (a_k^2 + b_k^2) \right] + \\ &\quad \frac{1}{2} \left[ \frac{1}{2} (\alpha_0 - a_0)^2 + \sum_{k=1}^n \bigl((\alpha_k-a_k)^2+(\beta_k-b_k)^2\bigr)\right], \end{aligned}
+\]
+
+其中  $a_k, b_k$  是  $f$  的 Fourier 系数. 可见当  $\alpha_k = a_k$  ( $k=0,1,\ldots,n$ ),  $\beta_k = b_k$  ( $k=1,\ldots,n$ ) 时  $\delta_n$  最小, 此时
+
+\[
+\delta_n = \hat{\delta}_n = \frac{1}{2\pi} \int_{-\pi}^{\pi} f^2(x) dx - \frac{1}{2} \left[ \frac{a_0^2}{2} + \sum_{k=1}^n (a_k^2 + b_k^2) \right]. \BookTag{5.4.20}{3}
+\]
+
+\par\noindent\phantomsection\label{note:5.4.20:bessel}\BookLead{注} 根据  $\delta_n$  的定义式\BookLink{eq:5.4.20:2}{（2）}, 恒有  $\delta_n \geq 0$ . 因此利用本例的结果, 我们实际也证明了: \CJKunderwave{若  $f(x)$  在  $[-\pi, \pi]$  上可积, 则 Bessel 不等式}
+
+\[
+\text{\CJKunderwave{$\displaystyle \frac{1}{\pi} \int_{-\pi}^{\pi} f^2(x) dx \geq \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2)$}}
+\]

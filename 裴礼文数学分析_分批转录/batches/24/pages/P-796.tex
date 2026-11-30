@@ -1,0 +1,46 @@
+\SourcePage{796}{778}
+\BookLead{解} 采用极坐标
+
+\[
+L: \xi = R\cos \theta, \eta = R\sin \theta, 0 \leq \theta \leq 2\pi.
+\]
+
+为了使被积函数简化,设  $x = \rho_0 \cos \theta_0, y = \rho_0 \sin \theta_0$ . 则
+
+\[
+r = \sqrt{(\xi - x)^2 + (\eta - y)^2} = \sqrt{R^2 - 2R\rho_0 \cos(\theta - \theta_0) + \rho_0^2}, \, ds = R d\theta.
+\]
+
+故
+
+\[
+\begin{aligned} u(x, y) &= \int_0^{2\pi} \mu \ln \frac{1}{\sqrt{R^2 - 2R\rho_0 \cos(\theta - \theta_0) + \rho_0^2}} R d\theta \quad (\text{令 } \varphi = \theta - \theta_0) \\ &= -\frac{R\mu}{2} \int_{-\theta_0}^{2\pi - \theta_0} \ln(R^2 - 2R\rho_0 \cos \varphi + \rho_0^2) d\varphi \\ &= -\frac{R\mu}{2} \int_0^{2\pi} \ln(R^2 - 2R\rho_0 \cos \varphi + \rho_0^2) d\varphi \\ &= -R\mu \int_0^\pi \ln\left\{ R^2 \left[ 1 - 2\frac{\rho_0}{R} \cos \varphi + \left(\frac{\rho_0}{R}\right)^2 \right]\right\} d\varphi \quad (\text{记 } a = \frac{\rho_0}{R}) \\ &= -2\pi\mu R \ln R - \mu R \int_0^\pi \ln(1 - 2a \cos \varphi + a^2) d\varphi \\ &= \begin{cases} -2\pi\mu R \ln R, & \text{当 } x^2 + y^2 = \rho_0^2 \leq R^2 \text{ 时,} \\ -2\pi\mu R \ln \sqrt{x^2 + y^2}, & \text{当 } x^2 + y^2 = \rho_0^2 > R^2 \text{ 时.} \end{cases} \end{aligned}
+\]
+
+(最后的等式见 §7.1 \BookLink{exercise:7.1.3}{练习 7.1.3} 的 2).)
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.3.7}\ensuremath{\ast\ast}\,\textbf{例 7.3.7}\quad 设  $f(x, y)$  连续,  $L$  是一封闭的逐段光滑曲线, 试证:
+
+\[
+u(x, y) = \oint_L f(\xi, \eta) \ln \left( \frac{1}{\sqrt{(\xi - x)^2 + (\eta - y)^2}} \right) ds \BookTag{ex:7.3.7}{1}
+\]
+
+当  $x \rightarrow \infty, y \rightarrow \infty$  时极限为零的充要条件是  $\oint_L f(\xi, \eta) ds = 0$ .
+
+\BookLead{证} 根据  $u(x, y)$  的定义\BookLink{eq:ex:7.3.7:1}{式(1)}, 首先我们看到
+
+\[
+\begin{aligned} u(x, y) + \ln \sqrt{x^2 + y^2} \oint_L f(\xi, \eta) ds \\ &= \oint_L f(\xi, \eta) \ln \frac{1}{\sqrt{(\xi - x)^2 + (\eta - y)^2}} ds \\ &\quad + \oint_L f(\xi, \eta) \ln \sqrt{x^2 + y^2} ds \\ &= \oint_L f(\xi, \eta) \ln \frac{\sqrt{x^2 + y^2}}{\sqrt{(\xi - x)^2 + (\eta - y)^2}} ds \\ &= \frac{1}{2} \oint_L f(\xi, \eta) \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} ds. \end{aligned}
+\]
+
+由此可知,若能证明
+
+\[
+\lim_{\substack{x \rightarrow \infty \\ y \rightarrow \infty}} \oint_L f(\xi, \eta) \ln \frac{x^2 + y^2}{(\xi - x)^2 + (\eta - y)^2} ds = 0, \BookTag{ex:7.3.7}{2}
+\]
+
+则
+
+\[
+\lim_{\substack{x \rightarrow \infty \\ y \rightarrow \infty}} \left( u(x, y) + \ln \sqrt{x^2 + y^2} \oint_L f(\xi, \eta) ds \right) = 0,
+\]

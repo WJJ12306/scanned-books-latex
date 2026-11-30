@@ -1,0 +1,54 @@
+\SourcePage{594}{576}
+由 $z_y=2z_u+az_v$，得 $z_{yy}=4z_{uu}+4az_{uv}+a^2z_{vv}$。因此原算符化为
+\[
+\begin{aligned}
+2z_{xx}+z_{xy}-z_{yy}
+&=(6-3a)z_{uv}+(2+a-a^2)z_{vv}\\
+&=(2-a)\bigl(3z_{uv}+(1+a)z_{vv}\bigr).
+\end{aligned}
+\]
+使 $z_{vv}$ 的系数为零，得 $a=-1$ 或 $a=2$。但 $a=2$ 时 $u=x+2y=v$，整个 $xOy$ 平面变成 $u=v$ 的一条直线，变换不可逆。故 $a=-1$，此时原方程确实化为 $z_{uv}=0$。
+
+2）由 $z_{uv}=0$ 得 $z_u=f(u)$，
+\[
+z=\int f(u)\,du+G(v)=F(u)+G(v)=F(x+2y)+G(x-y),
+\]
+其中 $F$ 和 $G$ 为任意二阶连续可微函数（不难验证答案的正确性）。
+
+\BookHeading{b. 自变量与因变量都变化的变量替换}
+
+\BookLead{要点} 当自变量与因变量都变化时，要对微分方程作变量替换，可使用如下方法：先将原来的因变量写成新的因变量的函数，从而原来的函数可看成以新变量为中间变量的复合函数。应用复合函数微分法，求出原导数与新导数（新因变量对新自变量的导数）的关系，代入原方程，化为新函数、新变量的方程。
+
+\BookExample*{6.2.11} $z$ 为 $x,y$ 的可微函数，试将方程
+\[
+x^2\frac{\partial z}{\partial x}+y^2\frac{\partial z}{\partial y}=z^2\BookTag{6.2.11}{1}
+\]
+变成 $w=w(u,v)$ 的方程。假设在变换有定义且 $u\ne0$ 的区域内，
+\[
+x=u,\qquad y=\frac{u}{1+uv},\qquad z=\frac{u}{1+uw}.\BookTag{6.2.11}{2}
+\]
+（河北师范大学，湖南大学）
+
+\par\Needspace{7\baselineskip}
+\BookLead{解} 已知 $z=x/(1+xw)$，$w=w(u,v)$，$u=x$，$v=1/y-1/x$，即变量的依赖关系为
+\begin{center}
+\includegraphics[width=.105\textwidth]{figures/redrawn/dep-6.2.11.pdf}
+\end{center}
+利用复合函数微分法，
+\[
+\frac{\partial z}{\partial x}
+=\frac{1-x^2\frac{\partial w}{\partial u}-\frac{\partial w}{\partial v}}{(1+xw)^2},
+\qquad
+\frac{\partial z}{\partial y}
+=\frac{(1+xv)^2}{(1+xw)^2}\frac{\partial w}{\partial v}.
+\]
+将此结果及式\BookLink{eq:6.2.11:2}{（2）}代入原方程\BookLink{eq:6.2.11:1}{（1）}，即得 $\partial w/\partial u=0$。
+
+\BookExample{6.2.12} 取 $\mu,\nu$ 为新自变量及 $w=w(\mu,\nu)$ 为新函数，变换方程
+\[
+\frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial x\partial y}+\frac{\partial z}{\partial x}=z.\BookTag{6.2.12}{1}
+\]
+设
+\[
+\mu=\frac{x+y}{2},\qquad\nu=\frac{x-y}{2},\qquad w=ze^y.\BookTag{6.2.12}{2}
+\]

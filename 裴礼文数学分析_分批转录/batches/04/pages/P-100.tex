@@ -1,0 +1,88 @@
+\SourcePage{100}{82}
+\[
+\lim_{k\to\infty}y_{n_k}=\varlimsup_{n\to\infty}y_n.
+\]
+注意到 $\varliminf_{n\to\infty}x_n\leq\varliminf_{k\to\infty}x_{n_k}$，得
+\begin{equation*}
+\varliminf_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n
+\leq\varliminf_{k\to\infty}x_{n_k}+\lim_{k\to\infty}y_{n_k}.
+\BookTag{1.6.4}{2}
+\end{equation*}
+在 $\{x_{n_k}\}$ 中存在子列 $\{x_{n_{k_j}}\}$，使得 $\lim_{j\to\infty}x_{n_{k_j}}=\varliminf_{k\to\infty}x_{n_k}$。由\BookLink{eq:1.6.4:2}{式（2）}，
+\[
+\begin{aligned}
+\varliminf_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n
+&\leq\lim_{j\to\infty}x_{n_{k_j}}+\lim_{j\to\infty}y_{n_{k_j}}\\
+&=\lim_{j\to\infty}(x_{n_{k_j}}+y_{n_{k_j}})
+\leq\varlimsup_{n\to\infty}(x_n+y_n).
+\end{aligned}
+\]
+
+$2^\circ$（证明\BookLink{eq:1.6.4:1}{式（1）}中第二个不等式。）$\exists\{x_{n_k}+y_{n_k}\}\subset\{x_n+y_n\}$ 使
+\begin{equation*}
+\lim_{k\to\infty}(x_{n_k}+y_{n_k})=\varlimsup_{n\to\infty}(x_n+y_n).
+\BookTag{1.6.4}{3}
+\end{equation*}
+这时
+\begin{equation*}
+\varlimsup_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n
+\geq\varlimsup_{k\to\infty}x_{n_k}+\varlimsup_{k\to\infty}y_{n_k}.
+\BookTag{1.6.4}{4}
+\end{equation*}
+在 $\{x_{n_k}\}$ 中存在子列 $\{x_{n_{k_j}}\}$ 使得 $\lim_{j\to\infty}x_{n_{k_j}}=\varlimsup_{k\to\infty}x_{n_k}$，从而\BookLink{eq:1.6.4:4}{式（4）}右端
+\begin{equation*}
+\varlimsup_{k\to\infty}x_{n_k}+\varlimsup_{k\to\infty}y_{n_k}
+\geq\lim_{j\to\infty}x_{n_{k_j}}+\varlimsup_{j\to\infty}y_{n_{k_j}}.
+\BookTag{1.6.4}{5}
+\end{equation*}
+在 $\{y_{n_{k_j}}\}$ 中存在子列 $\{y_{n_{k_{j_i}}}\}$ 使得 $\lim_{i\to\infty}y_{n_{k_{j_i}}}=\varlimsup_{j\to\infty}y_{n_{k_j}}$，于是\BookLink{eq:1.6.4:5}{式（5）}右端
+\begin{equation*}
+\begin{aligned}
+\lim_{j\to\infty}x_{n_{k_j}}+\varlimsup_{j\to\infty}y_{n_{k_j}}
+&=\lim_{i\to\infty}x_{n_{k_{j_i}}}+\lim_{i\to\infty}y_{n_{k_{j_i}}}\\
+&=\lim_{i\to\infty}(x_{n_{k_{j_i}}}+y_{n_{k_{j_i}}})\\
+&=\lim_{k\to\infty}(x_{n_k}+y_{n_k})
+=\varlimsup_{n\to\infty}(x_n+y_n)\quad\text{（用\BookLink{eq:1.6.4:3}{式（3）}）}.
+\end{aligned}
+\BookTag{1.6.4}{6}
+\end{equation*}
+联系不等式\BookLink{eq:1.6.4:4}{（4）}、\BookLink{eq:1.6.4:5}{（5）}、\BookLink{eq:1.6.4:6}{（6）}，即得
+\begin{equation*}
+\varlimsup_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n
+\geq\varlimsup_{n\to\infty}(x_n+y_n).
+\BookTag{1.6.4}{7}
+\end{equation*}
+
+\BookLead{注} 不等式\BookLink{eq:1.6.4:7}{（7）}可以是严格的，即
+\[
+\varlimsup_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n
+>\varlimsup_{n\to\infty}(x_n+y_n)\quad\text{（能发生）}.
+\]
+例如：$x_n=(-1)^na$，$y_n=(-1)^{n+1}a$（$a>0$）。这时\BookLink{eq:1.6.4:7}{式（7）}：
+\[
+\text{左端}=\varlimsup_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n
+=2a>0=\varlimsup_{n\to\infty}(x_n+y_n)=\text{右端}.
+\]
+
+\BookHeading{三、利用确界的极限描述上、下极限}
+
+\BookLead{要点} 序列的上、下极限，可利用确界的极限来描述：
+\[
+\begin{aligned}
+\varlimsup_{n\to\infty}x_n&=\lim_{n\to\infty}\sup_{k\geq n}x_k
+=\inf_n\sup_{k\geq n}x_k,\\
+\varliminf_{n\to\infty}x_n&=\lim_{n\to\infty}\inf_{k\geq n}x_k
+=\sup_n\inf_{k\geq n}x_k
+\end{aligned}
+\]
+（式中 $k\geq n$ 改换成 $k>n$，不影响等式成立）。利用这种描述，关于上、下极限的不等式，可以通过建立确界的不等式，取极限得到。
+
+\BookExample{1.6.5} 设 $x_n\geq0,\,y_n\geq0$（$n=1,2,\dots$），试证下列不等式（各极限乘积不出现 $0\cdot(+\infty)$）：
+\[
+\begin{aligned}
+1)\quad \varliminf_{n\to\infty}x_n\cdot\varliminf_{n\to\infty}y_n
+&\leq\varliminf_{n\to\infty}x_ny_n\leq\varliminf_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n;\\
+2)\quad \varliminf_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n
+&\leq\varlimsup_{n\to\infty}x_ny_n\leq\varlimsup_{n\to\infty}x_n\cdot\varlimsup_{n\to\infty}y_n.
+\end{aligned}
+\]

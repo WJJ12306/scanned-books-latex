@@ -1,0 +1,52 @@
+\SourcePage{142}{124}
+\[
+f(x)\geq m>0\quad(x\in[a,b]).
+\]
+（浙江大学）
+
+\BookLead{提示} 1）参看 \BookLink{ex:1.8.4}{例 1.8.4}。
+
+2）（因 $f(x)>0$，连续函数有保号性。）对每个 $x_i\in[a,b]$，$\exists\delta_i>0$，使得当 $[a,b]$ 中的 $x\in(x_i-\delta_i,x_i+\delta_i)$ 时，就有 $f(x)\geq\frac{f(x_i)}{2}>0$。于是，开区间组成的集合
+\[
+\{(x_i-\delta_i,x_i+\delta_i)\}_{x_i\in[a,b]}
+\]
+构成了 $[a,b]$ 的一个覆盖。根据\BookLink{thm:1.8:7}{有限覆盖定理}，从中能挑出有限子覆盖（记为）$(x_i-\delta_i,x_i+\delta_i)$，$i=1,2,\dots,N$。如此，$\forall x\in[a,b]\subset\bigcup_{i=1}^N(x_i-\delta_i,x_i+\delta_i)$，有
+\[
+f(x)\geq\min_{1\leq i\leq N}\left\{\frac{f(x_i)}2\right\}\overset{\text{记}}=m>0.
+\]
+
+\begin{BookSectionMark}{*}
+\section[\texorpdfstring{一致连续性}{* 一致连续性}]{一致连续性}\label{sec:2.2}
+\end{BookSectionMark}
+
+\BookLead{导读} 一致连续性是数学院系学生的重点内容，非数学院系学生不作要求。
+
+本节主要讨论如何利用一致连续性的定义及其否定形式，来证明函数一致连续与非一致连续。其次，讨论一致连续与连续的关系。最后介绍连续模数及一致连续函数的延拓问题。
+
+关于上、下半连续的内容，本书只对基本概念和结论作一综述，有需要的读者可参考本书第 2 版。
+
+\BookHeading{一、利用一致连续的定义及其否定形式证题}
+
+\BookLead{要点} 设 $f(x)$ 在区间 $I$ 上有定义（$I$ 为开、闭、半开半闭，有限或无限区间）。所谓 $f(x)$ 在 $I$ 上一致连续，意指：$\forall\varepsilon>0$，$\exists\delta>0$，当 $x',x''\in I$，$|x'-x''|<\delta$ 时，有
+\[
+|f(x')-f(x'')|<\varepsilon.
+\]
+如此，
+\[
+\begin{aligned}
+&f(x)\text{ 在 }I\text{ 上非一致连续}\\
+\Leftrightarrow{}&
+\exists\varepsilon_0>0,\ \forall\delta>0,\ \exists x'_\delta,x''_\delta\in I:\\
+&\qquad \text{虽然 }|x'_\delta-x''_\delta|<\delta,\quad\text{但是 }|f(x'_\delta)-f(x''_\delta)|\geq\varepsilon_0\\
+\Leftrightarrow{}&
+\exists\varepsilon_0>0,\ \forall n\in\mathbf N,\ \exists x'_n,x''_n\in I:\\
+&\qquad \text{虽然 }|x'_n-x''_n|<\frac1n,\quad\text{但是 }|f(x'_n)-f(x''_n)|\geq\varepsilon_0.
+\end{aligned}
+\]
+特别，若 $\exists\varepsilon_0>0$，$\exists x'_n,x''_n\in I$（$n=1,2,\dots$），虽然 $\lim_{n\to\infty}x'_n=\lim_{n\to\infty}x''_n=a$，但是 $|f(x'_n)-f(x''_n)|\geq\varepsilon_0$（$n=1,2,\dots$），则可断定 $f$ 在 $I$ 上非一致连续。
+
+用定义证明 $f$ 在 $I$ 上一致连续，通常的方法是设法证明 $f$ 在 $I$ 满足 Lipschitz 条件：
+\[
+|f(x')-f(x'')|\leq L|x'-x''|,\qquad\forall x',x''\in I,
+\]
+其中 $L>0$ 为某一常数。此条件成立必一致连续。

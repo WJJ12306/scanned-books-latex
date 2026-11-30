@@ -1,0 +1,62 @@
+\SourcePage{172}{154}
+\[
+\begin{aligned} &\leq \sum_{j=0}^n \frac{1}{j!} |f_1^{(j)}(x_0)| \cdot \sum_{k=0}^n \frac{1}{k!} |f_2^{(k)}(x_0)| \\ &= N(f_1) \cdot N(f_2). \end{aligned}
+\]
+
+此式(第三行)  $\leq$ (第四行)是因为:第四行乘开后共有  $(n+1)^2$  项,可排成一方阵,而第三行仅是此方阵左上方三角形内各项之和。
+
+\BookExample*{3.1.11} 试证
+
+\[
+(a^2 + b^2)^{\frac{n}{2}} e^{ax} \sin(bx + n\varphi) = \sum_{i=0}^n C_n^i a^{n-i} b^i e^{ax} \sin\left(bx + \frac{\pi}{2}i\right),
+\]
+
+其中 $a>0$，$\varphi=\arctan\frac{b}{a}$ 。
+
+\BookLead{证} 令  $f(x) = e^{ax} \sin bx$ , 则
+
+\[
+f'(x) = e^{ax} (a \sin bx + b \cos bx) = e^{ax} (a^2 + b^2)^{\frac{1}{2}} \sin(bx + \varphi) \left( \varphi = \arctan \frac{b}{a} \right).
+\]
+
+反复这么做,得
+
+\begin{equation*}
+f^{(n)}(x) = (a^2+b^2)^{n/2}\mathrm e^{ax}\sin(bx+n\varphi).
+\BookTag{ex:3.1.11}{1}
+\end{equation*}
+
+另一方面,直接使用 Leibniz 公式,
+
+\begin{equation*}
+f^{(n)}(x) = \sum_{i=0}^n C_n^i a^{n-i}b^i\mathrm e^{ax}\sin\left(bx+\frac{\pi}{2}i\right).
+\BookTag{ex:3.1.11}{2}
+\end{equation*}
+
+比较\BookLink{eq:ex:3.1.11:1}{式（1）}和\BookLink{eq:ex:3.1.11:2}{（2）},即得所求的等式。
+
+\BookHeading{c. 用数学归纳法求高阶导数}
+
+\BookLead{要点} 当高阶导数不能一次求出时,可先求出前几阶导数,总结归纳,找出规律,然后用数学归纳法加以证明。
+
+\BookExample*{3.1.12} 证明:  $(x^{n-1} e^{\frac{1}{x}})^{(n)} = \frac{(-1)^n}{x^{n+1}} e^{\frac{1}{x}}$ . (同济大学)
+
+\BookLead{证} 当  $n=1,2$  时,可直接验证其成立。
+
+设当  $n=k-1$  和  $n=k$  时欲证等式成立,下证  $n=k+1$  时也成立. 事实上,  $(x^k e^{\frac{1}{x}})^{(k+1)} = [(x^k e^{\frac{1}{x}})']^{(k)} = (kx^{k-1} e^{\frac{1}{x}} - x^{k-2} e^{\frac{1}{x}})^{(k)} = k(x^{k-1} e^{\frac{1}{x}})^{(k)} - [(x^{k-2} e^{\frac{1}{x}})^{(k-1)}]'$ . 再利用  $n=k$  与  $n=k-1$  时的已有结果,代入整理,即可证得。
+
+\BookExample*{3.1.13} 证明:若函数
+
+\[
+f(x) = \begin{cases} e^{-\frac{1}{x^2}}, & x \neq 0, \\ 0, & x = 0, \end{cases}
+\]
+
+则在  $x=0$  处  $f^{(n)}(0) = 0$  ( $n=1,2,\dots$ ). (浙江大学)
+
+\BookLead{证}
+\[
+f'(0)=\lim_{x\to0}\frac{\mathrm e^{-1/x^2}-0}{x-0}
+=\lim_{x\to0}\frac{1/x}{\mathrm e^{1/x^2}}
+\overset{y=1/x}{=}\lim_{|y|\to\infty}\frac{y}{\mathrm e^{y^2}}=0.
+\]
+设 $f^{(n-1)}(0)=0$，易证

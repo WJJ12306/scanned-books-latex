@@ -1,0 +1,64 @@
+\SourcePage{831}{813}
+\[
+\iint_{S^+} f(x, y, z) \, dx \, dy = \pm \iint_{\Delta} f(x, y, z(x, y)) \, dx \, dy. \BookTag{sec:7.4:second-surface}{A}
+\]
+
+若  $S^+$  的法线与  $z$  轴成锐角, 取“+”号; 若成钝角, 则取负号; 若一部分区域上成锐角, 另一部分上成钝角, 则应分区域积分. 对  $\iint_{S^+} f \, dy \, dz$ ,  $\iint_{S^+} f \, dz \, dx$  有类似公式和法则.
+
+\BookHeading{2) 参数方程的情况}
+
+若  $S$  可用参数方程表示:
+
+\[
+x = x(u, v), y = y(u, v), z = z(u, v), (u, v) \in \Delta.
+\]
+
+则应先计算 Jacobi 行列式:
+
+\[
+A = \frac{\partial(y, z)}{\partial(u, v)}, \quad B = \frac{\partial(z, x)}{\partial(u, v)}, \quad C = \frac{\partial(x, y)}{\partial(u, v)}.
+\]
+
+然后代入公式:
+
+\[
+\begin{cases} \iint_{S^+} P(x, y, z) \, dy \, dz = \pm \iint_{\Delta} P(x(u, v), y(u, v), z(u, v)) \, A \, du \, dv , \\ \iint_{S^+} Q(x, y, z) \, dz \, dx = \pm \iint_{\Delta} Q(x(u, v), y(u, v), z(u, v)) \, B \, du \, dv , \\ \iint_{S^+} R(x, y, z) \, dx \, dy = \pm \iint_{\Delta} R(x(u, v), y(u, v), z(u, v)) \, C \, du \, dv . \end{cases} \BookTag{sec:7.4:second-surface}{B}
+\]
+
+其中“ $\pm$ ”这样来取定: 当  $S^+$  的法向量  $\mathbf{n}$  与切向量  $\boldsymbol{\tau}_u = (x'_u, y'_u, z'_u)$ ,  $\boldsymbol{\tau}_v = (x'_v, y'_v, z'_v)$  成右手系时取“+”, 成左手系时取“-”. 这里假设  $x(u, v), y(u, v), z(u, v)$  有连续偏导数, 矩阵  $\begin{pmatrix} x'_u & y'_u & z'_u \\ x'_v & y'_v & z'_v \end{pmatrix}$  的秩为 2.  $P, Q, R$  连续.
+
+\BookExample*{7.4.12} 设  $S^+$  为
+
+\[
+z - c = \sqrt{R^2 - (x - a)^2 - (y - b)^2} \BookTag{ex:7.4.12}{1}
+\]
+
+的上侧, 试计算积分
+
+\[
+I = \iint_{S^+} x^2 \, dy \, dz + y^2 \, dz \, dx + (x - a) \, y \, z \, dx \, dy. \BookTag{ex:7.4.12}{2}
+\]
+
+\BookLead{解 I} (利用对称性与\BookLink{eq:sec:7.4:second-surface:A}{公式(A)}.) 这里  $S^+$  是以点  $O'(a, b, c)$  为中心,  $R$  为半径的上半球面的外侧(如\BookLink{fig:7.4.5}{图 7.4.5}).  $S$  关于平面  $x = a$  前后对称. \BookLink{eq:ex:7.4.12:2}{式(2)}右端第三项  $(x - a) \, y \, z \, dx \, dy$  在对称点上大小相等、符号相反. 故此项积分
+
+\[
+\iint_{S^+} (x - a) \, y \, z \, dx \, dy = 0. \BookTag{ex:7.4.12}{3}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.5}
+\includegraphics[width=.27\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.5.pdf}\\
+{\small 图 7.4.5}
+\end{minipage}
+\end{center}
+
+注意  $x^2$  在此半球面上, 并非前后对称, 但
+
+\[
+x^2 = (x - a)^2 + 2a (x - a) + a^2. \BookTag{ex:7.4.12}{4}
+\]
+
+由前后对称性, 可知
+
+

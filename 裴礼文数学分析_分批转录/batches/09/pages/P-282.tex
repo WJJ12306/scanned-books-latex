@@ -1,0 +1,73 @@
+\SourcePage{282}{264}
+\[
+\Leftrightarrow \lim_{n \rightarrow \infty} \sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \ln \frac{2^k}{2^{k+1} - 1} - \ln \frac{1}{2} = 0
+\]
+
+\[
+\Leftrightarrow \lim_{n \rightarrow \infty} \sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \left( \ln \frac{2^k}{2^{k+1} - 1} - \ln \frac{1}{2} \right) =0.
+\]
+这里用到
+\[
+\ln\frac12=\lim_{n\to\infty}\sum_{i=1}^{n-2}\frac{1}{2^i}\ln\frac12
+=\lim_{n\to\infty}\sum_{k=1}^{n-2}\frac{1}{2^{n-1-k}}\ln\frac12.
+\]
+
+\[
+\Leftrightarrow \lim_{n \rightarrow \infty} \sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \left[ \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \right] = 0,
+\]
+
+所以\BookLink{eq:exercise:4.1.6:5}{式（5）}成立。
+
+再在\BookLink{eq:exercise:4.1.6:4}{式（4）}里令  $n \rightarrow \infty$ , 取极限可得
+
+\[
+\frac{1}{2}(x - \delta) \leq \liminf_{n\to\infty} f_n(x) \leq \limsup_{n\to\infty} f_n(x) \leq \frac{1}{2}x.
+\]
+
+对 $x>0$，令 $\delta\downarrow0$，得  $\lim_{n \rightarrow \infty} f_n(x) = \frac{x}{2}$ . 而 $f_n(0)=0$（$n\ge1$），故结论对 $x=0$ 也成立。证毕。
+
+\BookLead{注}本题是道经典题目,通常是应用 Toeplitz 定理来证明的. 现行教材并未提及 Toeplitz 定理,因此这里希望回避 Toeplitz 定理直接证出. 此外(为了化解难度)将一问改成了三小题.
+
+\BookExercise[{\mdseries\BookSymbolFont ☆}\,]{4.1.7}设  $f(x), g(x)$  在  $[a, b]$  上连续,  $f(x) > 0, g(x) > 0$ , 求  $\lim_{p \rightarrow \infty} \left( \int_a^b g(x) f^p(x) \, dx \right)^{\frac{1}{p^2}}$ .
+
+\BookLead{提示}参看\BookLink{ex:4.1.7}{例 4.1.7}.
+
+\BookExercise[※]{4.1.8}设  $f(x)$  在  $[a, b]$  上二次可微,且  $f''(x)$  在  $[a, b]$  上可积, 记
+
+\[
+B_n = \int_a^b f(x) \, dx - \frac{b - a}{n} \sum_{i=1}^n f\left[ a + (2i - 1) \frac{b - a}{2n} \right].
+\]
+
+试证:
+
+\[
+\lim_{n \rightarrow \infty} n^2 B_n = \frac{(b - a)^2}{24} [f'(b) - f'(a)].
+\]
+
+\BookLead{提示}跟\BookLink{ex:4.1.8}{例 4.1.8} 不同的是:将区间  $[a,b]$ 作 $n$ 等分,则小区间  $[x_{i-1}, x_i]$  的端点为  $x_i = a + i \frac{b - a}{n}$ , 中点为  $\eta_i = a + (2i - 1) \frac{b - a}{2n}$ . 题中的
+
+\begin{equation}
+B_n = \int_a^b f(x) \, dx - \frac{b - a}{n} \sum_{i=1}^n f(\eta_i)
+\BookTag{exercise:4.1.8}{1}
+\end{equation}
+
+积分
+
+\begin{equation}
+\int_a^b f(x) \, dx = \sum_{i=1}^n \int_{x_{i-1}}^{x_i} f(x) \, dx
+\BookTag{exercise:4.1.8}{2}
+\end{equation}
+
+将  $f(x)$  在  $\eta_i$  点按 Taylor 公式展开:
+
+\begin{equation}
+f(x) = f(\eta_i) + f'(\eta_i)(x - \eta_i) + f''(\xi_i) \frac{(x - \eta_i)^2}{2}
+\BookTag{exercise:4.1.8}{3}
+\end{equation}
+
+\BookLead{再提示}
+\[
+\begin{aligned} n^2 B_n &\overset{\text{\BookLink{eq:exercise:4.1.8:1}{（1）}、\BookLink{eq:exercise:4.1.8:2}{（2）}}}{=} n^2 \sum_{i=1}^n\left(\int_{x_{i-1}}^{x_i} f(x)\,dx-\int_{x_{i-1}}^{x_i}f(\eta_i)\,dx\right) \\ &= n^2 \sum_{i=1}^n \int_{x_{i-1}}^{x_i} [f(x) - f(\eta_i)] \, dx \\ &\overset{\text{\BookLink{eq:exercise:4.1.8:3}{（3）}}}{=} n^2 \sum_{i=1}^n \int_{x_{i-1}}^{x_i} \left[ f'(\eta_i)(x - \eta_i) + f''(\xi_i) \frac{(x - \eta_i)^2}{2} \right] \, dx, \end{aligned}
+\]
+
+其中第一个积分

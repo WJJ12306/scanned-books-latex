@@ -1,0 +1,59 @@
+\SourcePage{213}{195}
+按\BookLink{eq:exercise:3.2.33:1}{式（1）}，
+\[
+\begin{aligned}
+\Delta_h^{n+1}f(x)
+&=\sum_{k=0}^n(-1)^kC_n^k f(x+(n+1-2k)h)\\
+&\quad-\sum_{k=0}^n(-1)^kC_n^k f(x+(n-1-2k)h)\\
+&=C_n^0 f(x+(n+1)h)\\
+&\quad+\sum_{k=1}^n(-1)^k(C_n^k+C_n^{k-1})f(x+(n+1-2k)h)\\
+&\quad+(-1)^{n+1}C_n^n f(x-(n+1)h)\\
+&=\sum_{k=0}^{n+1}(-1)^k C_{n+1}^k f(x+(n+1-2k)h).
+\end{aligned}
+\]
+所以 $f^{[n+1]}(x)$（若存在）就是上式除以 $(2h)^{n+1}$ 后当 $h\to0^+$ 的极限。
+
+为了证明题设的极限值，令 $x=0$，并把 $f(t)$ 写成在 $0$ 处的 Taylor 多项式加余项 $o(t^n)$。固定 $n$ 时各 $t=(n-2k)h$，故余项经加权求和后是 $o(h^n)$。对次数低于 $n$ 的项，作 $n$ 次对称差后为零；对 $t^n$，每作一次对称差，首项系数就乘以当时次数与 $2h$，并降一次幂。因此 $\Delta_h^n(t^n)=n!(2h)^n$。除以 $(2h)^n$ 后取极限即得 $f^{(n)}(0)$。
+
+\BookExercise[※\,]{3.2.34} （Schwarz 定理）若 $f(x)$ 在 $[a,b]$ 上连续，$f(x)$ 的广义二阶导数
+\[
+f^{[2]}(x)=\lim_{h\to0^+}\frac{f(x+2h)-2f(x)+f(x-2h)}{4h^2}
+\]
+存在，且恒为零（对 $x\in(a,b)$）。试证：$f(x)$ 是一次线性函数，可写为
+\[
+f(x)=\alpha x+\beta,
+\]
+其中 $\alpha,\beta$ 为常数。（浙江大学）
+
+\BookLead{\textsuperscript{new}\,证} （经典传统证法）作两辅助函数
+\begin{equation*}
+F_\pm(x)=\pm[f(x)-g(x)]+\epsilon(x-a)(x-b)\quad(\epsilon>0),
+\BookTag{exercise:3.2.34}{1}
+\end{equation*}
+其中 $g(x)=\frac{f(b)-f(a)}{b-a}(x-a)+f(a)$（过两端点的直线）。
+
+1° 已知在 $(a,b)$ 上 $f^{[2]}(x)\equiv0$，因此
+\[
+(f-g)^{[2]}(x)=f^{[2]}(x)-g^{[2]}(x)
+=0-\left[\frac{f(b)-f(a)}{b-a}(x-a)+f(a)\right]''=0.
+\]
+故
+\begin{equation*}
+F_\pm^{[2]}(x)=\pm(f-g)^{[2]}(x)+[\epsilon(x-a)(x-b)]''=2\epsilon>0.
+\BookTag{exercise:3.2.34}{2}
+\end{equation*}
+2° $F_\pm(x)=\pm[f(x)-g(x)]+\epsilon(x-a)(x-b)$ 在端点 $x=a,x=b$ 处为零，为连续函数。
+
+(i) 若 $F_+(x)$ 在 $(a,b)$ 有正值，必有正的最大值点 $x_0\in(a,b)$，$F_+(x_0)\geq F_+(x_0\pm2h)$（$h>0$ 充分小）。故
+\[
+F_+^{[2]}(x_0)=\lim_{h\to0^+}\frac{F_+(x_0+2h)-2F_+(x_0)+F_+(x_0-2h)}{4h^2}\leq0,
+\]
+跟\BookLink{eq:exercise:3.2.34:2}{式（2）}矛盾！故 $F_+(x)$ 没有正值。
+
+(ii) 若 $F_-(x)$ 在 $(a,b)$ 有正值，同理在其正的最大值点 $x_0$ 有 $F_-(x_0)\geq F_-(x_0\pm2h)$，于是
+\[
+F_-^{[2]}(x_0)=\lim_{h\to0^+}\frac{F_-(x_0+2h)-2F_-(x_0)+F_-(x_0-2h)}{4h^2}\leq0,
+\]
+也跟\BookLink{eq:exercise:3.2.34:2}{式（2）}矛盾！故 $F_-(x)$ 没有正值。
+
+总之，由\BookLink{eq:exercise:3.2.34:1}{式（1）}得 $|f(x)-g(x)|\leq\epsilon(x-a)(b-x)$。令 $\epsilon\to0^+$，便有 $f(x)\equiv g(x)$（为一次线性函数，亦即过端点的直线），因此

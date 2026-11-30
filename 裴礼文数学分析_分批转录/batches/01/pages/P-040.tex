@@ -1,0 +1,44 @@
+\SourceBoundary{040}{22}则当 $n > N_1$ 时有
+\[
+\left| \frac{a_1 + 2a_2 + \cdots + na_n}{1 + 2 + \cdots + n} \right| \leq \frac{MN_1(N_1 + 1)}{n(n + 1)} + \frac{\varepsilon}{2}.
+\]
+
+因 $\frac{MN_1(N_1 + 1)}{n(n + 1)} \rightarrow 0$ ( $n \rightarrow \infty$ ), $\exists N > N_1, n > N$ 时， $\frac{MN_1(N_1 + 1)}{n(n + 1)} < \frac{\varepsilon}{2}$。 即 $n > N$ 时， $|x_n| < \varepsilon$。
+
+当 $a \neq 0$ 时， 可令 $b_n = a_n - a$， 则 $\lim_{n \rightarrow \infty} b_n = 0$， 可应用上面结果。
+\BookExercise{1.2.4} 设 $x_n = \sum_{k=2}^n \frac{\cos k}{k(k - 1)}$， 试证 $\{x_n\}$ 收敛。
+
+\BookLead{提示} 可利用 Cauchy 准则。
+\BookExercise{1.2.5} $\{a_n\}, n = 1, 2, \cdots$ 是一个数列。 试证：若
+\[
+\lim_{n \rightarrow \infty} \frac{a_1 + a_2 + \cdots + a_n}{n} = a \text{ (为有限数),}
+\]
+
+则 $\lim_{n \rightarrow \infty} \frac{a_n}{n} = 0$。 (首都师范大学)
+
+\BookLead{提示} 注意 $\frac{a_n}{n} = \frac{a_1 + a_2 + \cdots + a_n}{n} - \frac{a_1 + a_2 + \cdots + a_{n-1}}{n-1} \cdot \frac{n-1}{n}$， 利用极限的四则运算性质可得。
+\BookExercise{1.2.6} 设 $a_n > 0$ ( $n = 1, 2, \cdots$ ) 且 $\exists C > 0, m < n$ 时有 $a_n \leq Ca_m$。 已知 $\{a_n\}$ 中存在子列 $\{a_{n_k}\}$ 使得 $\lim_{k \rightarrow \infty} a_{n_k} = 0$， 试证 $\lim_{n \rightarrow \infty} a_n = 0$。 (武汉大学)
+
+\BookLead{提示} $\forall \varepsilon > 0$， 由 $\lim_{k \rightarrow \infty} a_{n_k} = 0$， $\exists N_1$， 当 $k \geq N_1$ 时， 有 $0 < a_{n_k} < \frac{\varepsilon}{C}$。 再取 $N = n_{N_1}$， 则当 $n > N$ 时， 有 $0 < a_n < \varepsilon$。
+
+\BookExercise[\BookPrintMark{☆}]{1.2.7} 设 $x_n = 1 + \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{3}} + \cdots + \frac{1}{\sqrt{n}}$， 求证 $\{x_n\}$ 发散。
+
+\BookLead{提示} (用 Cauchy 准则否定形式) 注意
+\[
+|x_{2n} - x_n| = \frac{1}{\sqrt{n+1}} + \frac{1}{\sqrt{n+2}} + \cdots + \frac{1}{\sqrt{2n}} > \sqrt{\frac{n}{2}},
+\]
+
+可取 $\varepsilon_0 = 1$， 则 $\forall N > 0$， 令 $n > \max\{N, 2\}, m = 2n$， 则 $|x_m - x_n| \geq \varepsilon_0$。
+\BookExercise{1.2.8} 判断题： 设 $\{a_n\}$ 是一个数列， 若在任一子列 $\{a_{n_k}\}$ 中均存在收敛子列 $\{a_{n_{k_r}}\}$， 则 $\{a_n\}$ 必为收敛数列。 (北京大学)
+
+\BookLead{提示} 不对， 例如数列 $0, 1, 0, 1, \cdots$。
+
+\BookExercise[\BookPrintMark{☆}]{1.2.9} 设 $\{a_n\}$ 为单调递增数列， $\{a_{n_k}\} \subset \{a_n\}$ 为其一个子列， 若 $\lim_{k \rightarrow \infty} a_{n_k} = a$， 试证 $\lim_{n \rightarrow \infty} a_n = a$。 (华中师范大学)
+
+\BookLead{证} 由单增性， 可知 $\lim_{k \rightarrow \infty} a_{n_k} = a = \sup_k\{a_{n_k}\}$， 故 $\forall \varepsilon > 0$， $\exists k_0$， 使得 $a - \varepsilon < a_{n_{k_0}} \leq a$。 取 $N = n_{k_0}$， 则 $\forall n > N$， 可找到一个 $n_k > n$， 于是 $a - \varepsilon < a_{n_{k_0}} \leq a_n \leq a_{n_k} \leq a < a + \varepsilon$， 从而 $|a_n - a| < \varepsilon$。
+
+\BookExercise[\BookPrintMark{☆}]{1.2.10} 设 $\{x_n\}$ 是一个无界数列， 但非无穷大量， 证明： 存在两个子列， 一个是无穷大量， 另一个是收敛子列。 (哈尔滨工业大学)
+
+\BookLead{证} 1\ensuremath{^\circ} 由无界性， $\exists x_{n_1}: |x_{n_1}| > 1$， 进而 $\exists n_2>n_1:\ |x_{n_2}| > \max\{2, |x_{n_1}|\}$， 反复使用无界性， 如此得 $\{x_{n_k}\}: |x_{n_k}| > \max\{k, |x_{n_{k-1}}|\}, k = 2, 3, \cdots,\ \{x_{n_k}\}$ 为无穷大量。
+
+2\ensuremath{^\circ} 因 $|x_n|\nrightarrow+\infty$， 故 $\exists M > 0, \forall N_k > 0, \exists n_k > N_k$， 使得 $|x_{n_k}| \leq M$。 于是对 $k = 1, \exists n_1 > 1$，使%

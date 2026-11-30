@@ -1,0 +1,57 @@
+\SourcePage{205}{187}
+\[
+b = \lim_{n \rightarrow \infty} g(x'_n) = \lim_{x \rightarrow +\infty} g(x) = \lim_{n \rightarrow \infty} g(x_n).
+\]
+
+故  $F(x_n) = f(x_n) - kg(x_n) \rightarrow B - kb = B - \frac{B-A}{b-a}b = \frac{Ab-Ba}{b-a} = c$ .
+
+当 $x\to-\infty$  时, 同理有
+
+\[
+F(y_n) = f(y_n) - kg(y_n) \rightarrow A - ka = A - \frac{B-A}{b-a}a = \frac{Ab-Ba}{b-a} = c.
+\]
+
+可见,  $F(x) = f(x) - kg(x)$  满足\BookLink{ex:3.2.34}{第 1）小题}的条件. 因此, 存在  $\xi \in \mathbf{R}$ , 使得  $F'(\xi) = 0$ .
+
+亦即  $\frac{f'(\xi)}{g'(\xi)} = \frac{B-A}{b-a}$ . 结论 2) 成立.
+
+\BookLead{另证} 如上所述, 因为导数有介值性, 已知  $g'(x) \neq 0$ , 则  $g'(x)$  不变号,  $g(x)$  严格单调,  $\lim_{x \rightarrow +\infty} g(x)$  以有限数或无穷大作为极限. 但已知存在  $x'_n \rightarrow +\infty : \lim_{n \rightarrow \infty} g(x'_n) = b$ , 因此,  $\lim_{x \rightarrow +\infty} g(x) = \lim_{n \rightarrow \infty} g(x'_n) = b$ . 同理, 因为  $f'(x) \neq 0$ , 故对  $f(x)$  也有类似的结论.
+
+至此, 在  $(-\frac{\pi}{2}, \frac{\pi}{2})$  内对  $f(\tan x)$  和  $g(\tan x)$  可应用 Cauchy 中值定理. 因为: 若
+
+\[
+f(\tan x) \Big|_{x = \frac{\pi}{2}} = \lim_{x\to(\pi/2)^-} f(\tan x) = B \quad \text{和} \quad f(\tan x) \Big|_{x = -\frac{\pi}{2}} = \lim_{x\to(-\pi/2)^+} f(\tan x) = A,
+\]
+
+\[
+g(\tan x) \Big|_{x = \frac{\pi}{2}} = \lim_{x\to(\pi/2)^-} g(\tan x) = b \quad \text{和} \quad g(\tan x) \Big|_{x = -\frac{\pi}{2}} = \lim_{x\to(-\pi/2)^+} g(\tan x) = a,
+\]
+
+则  $f(\tan x)$  和  $g(\tan x)$  在  $[-\frac{\pi}{2}, \frac{\pi}{2}]$  上连续, 在  $(-\frac{\pi}{2}, \frac{\pi}{2})$  内可导, 并能应用 Cauchy 中值定理.
+
+如此, 可直接得到: 存在  $\xi = \tan \eta \in \mathbf{R}$ , 使得
+
+\[
+\frac{f'(\xi)}{g'(\xi)} = \frac{f'(\tan \eta)}{g'(\tan \eta)} = \frac{\bigl[f(\tan x)\bigr]_{x=-\pi/2}^{x=\pi/2}}{\bigl[g(\tan x)\bigr]_{x=-\pi/2}^{x=\pi/2}} = \frac{B-A}{b-a}.
+\]
+
+\BookHeading{※附：导数的推广——广义导数}\phantomsection\label{sec:3.2:symmetric}
+
+\BookLead{要点\quad 定义 1}  $\Delta_h f(x) = f(x+h) - f(x-h)$  称为  $f(x)$  在点  $x$  处的\CJKunderwave{\textbf{对称差}}。如下极限（若存在）称为  $f(x)$  在点  $x$  处的\CJKunderwave{\textbf{广义导数}}或\CJKunderwave{\textbf{对称导数}}，记作
+
+\begin{equation*}
+f^{[\prime]}(x) = \lim_{h \rightarrow 0^+} \frac{\Delta_h f(x)}{2h} = \lim_{h \rightarrow 0^+} \frac{f(x+h) - f(x-h)}{2h}. 
+\BookTag{sec:3.2:symmetric}{1}
+\end{equation*}
+
+\BookLead{推论 1} 若  $f(x)$  在点  $x$  处可导, 则  $f(x)$  在点  $x$  处有广义导数, 且它们的值相等:
+
+\[
+f^{[\prime]}(x) = \lim_{h \rightarrow 0^+} \frac{1}{2} \left[ \frac{f(x+h) - f(x)}{h} + \frac{f(x-h) - f(x)}{-h} \right] = f'(x).
+\]
+
+逆定理不成立, 因为:  $f^{[\prime]}(x)$ 只与 $f$ 的对称差有关, 与中心点的值无关. 广义可导未必真可导, 例如,
+
+\[
+f(x) = \begin{cases} x \sin \frac{1}{x}, & x \neq 0, \\ 0, & x = 0 \end{cases} \quad \text{或} \quad f(x) = |x|,
+\]

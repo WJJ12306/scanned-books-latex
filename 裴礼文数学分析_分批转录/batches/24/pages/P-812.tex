@@ -1,0 +1,42 @@
+\SourcePage{812}{794}
+\[
+= \frac{1}{2\sqrt{2}} \arctan \frac{3x - y}{2\sqrt{2}y} + C \quad (y > 0).
+\]
+
+\BookHeading{旋转面积的计算}
+
+\BookLead{要点} 1) 设直线  $L$  为:  $ax + by + c = 0$ , 则  $L$  外一点  $(x_0, y_0)$  到  $L$  的距离
+
+\[
+d = \frac{|ax_0 + by_0 + c|}{\sqrt{a^2 + b^2}}.
+\]
+
+2) 设在直线 $L$ 外的逐段光滑曲线  $C$  为:  $x = x(t), y = y(t), t \in [\alpha, \beta]$ , 则曲线  $C$  上每点  $(x(t), y(t))$  到  $L$  距离为  $\frac{|ax(t) + by(t) + c|}{\sqrt{a^2 + b^2}}$ . 在点  $(x(t), y(t))$  处的微分弧段为  $ds$  (以  $L$  为旋转轴),  $ds$  的旋转面积为  $2\pi \frac{|ax(t) + by(t) + c|}{\sqrt{a^2 + b^2}} ds$ . 通过积分(累加起来), 就是曲线  $C$  (绕直线  $L$ ) 旋转的总面积（若曲面有重叠，积分按生成次数计）:
+
+\[
+S = 2\pi \int_{\alpha}^{\beta} \frac{|ax(t) + by(t) + c|}{\sqrt{a^2 + b^2}} ds. \BookTag{sec:7.3:rotation}{A}
+\]
+
+\BookNewExample{7.3.25} 求曲线  $C: x = a\cos^3 t, y = a\sin^3 t$  ( $a > 0$ ) 绕直线  $y = x$  旋转所成曲面的面积. (中国科学院)
+
+\BookLead{解} (此曲线常被称为星形线, 如\BookLink{fig:7.3.12}{图 7.3.12}) 图像有对称性, (欲求的) 总面积等于(曲线  $C$  上)  $PQ, QR$  两段旋转面积的 2 倍.
+
+曲线  $C$  上: 点  $(x(t), y(t)) = (a\cos^3 t, a\sin^3 t)$  处的微分弧段:
+
+\[
+\begin{aligned} ds &= \sqrt{x'^2(t) + y'^2(t)} dt \\ &= \sqrt{(-3a\cos^2 t \sin t)^2 + (3a\sin^2 t \cos t)^2} dt \\ &= 3a |\cos t \sin t| dt. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.12}
+\includegraphics[width=.33\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.12.pdf}\\
+{\small 图 7.3.12}
+\end{minipage}
+\end{center}
+
+在弧段  $PQ, QR$  上:  $-\frac{\pi}{4} \leq t \leq \frac{\pi}{4}$ . 据上面要点 2) 的\BookLink{eq:sec:7.3:rotation:A}{公式(A)}(其中的  $L: ax + by + c = 0$ , 这里是:  $x - y = 0$ , 亦即  $a = 1, b = -1, c = 0$ ),  $C$  绕  $x - y = 0$  的旋转总面积为
+
+\[
+\begin{aligned} S &= 2 \times 2\pi \int_{-\frac{\pi}{4}}^{\frac{\pi}{4}} \frac{|x(t) - y(t)|}{\sqrt{1^2 + 1^2}} \sqrt{x'^2(t) + y'^2(t)} dt \\ &= 4\pi \cdot 3a^2 \cdot \frac{1}{\sqrt{2}} \int_{-\frac{\pi}{4}}^{\frac{\pi}{4}} (\cos^3 t - \sin^3 t) \cdot |\sin t \cos t| dt \\ &\quad \left(\text{其中 } \int_{-\frac{\pi}{4}}^{\frac{\pi}{4}} \sin^3 t \cdot |\sin t \cos t| dt = 0 \right) \\ &= 12\sqrt{2}\pi a^2 \int_0^{\frac{\pi}{4}} (\cos t)^4 \sin t dt = \frac{3}{5}(4\sqrt{2} - 1)\pi a^2. \end{aligned}
+\]

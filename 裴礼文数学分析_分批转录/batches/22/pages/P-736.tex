@@ -1,0 +1,68 @@
+\SourceBoundary{736}{718}
+的投影区间为 $[0,2a]$。
+
+当 $y\equiv y_0\in[a,2a]$ 时，对应直线是水平直线，穿入点 $x=\dfrac{y_0^2}{2a}$，穿出点 $x=2a$。
+
+当 $y\equiv y_0\in[0,a]$ 时，对应的水平线从 $x=\dfrac{y_0^2}{2a}$ 处穿入，从 $(x-a)^2+y^2=a^2$ 的左半圆穿出，穿出点 $x=a-\sqrt{a^2-y_0^2}$；当 $x$ 继续增大时，动点继续右移，又从 $(x-a)^2+y^2=a^2$ 的右半圆再次穿入 $D$ 区域，此处 $x=a+\sqrt{a^2-y_0^2}$，最后动点从 $x=2a$ 处穿出。
+
+\BookLead{解}
+\[
+\begin{aligned}
+\text{原式}
+&=\iint_D f(x,y)\,dx\,dy\\
+&=\iint_{D_1}f(x,y)\,dx\,dy+\iint_{D_2}f(x,y)\,dx\,dy
++\iint_{D_3}f(x,y)\,dx\,dy\\
+&=\int_a^{2a}dy\int_{\frac{y^2}{2a}}^{2a}f(x,y)\,dx
+ +\int_0^a dy\int_{\frac{y^2}{2a}}^{a-\sqrt{a^2-y^2}}f(x,y)\,dx\\
+&\quad+\int_0^a dy\int_{a+\sqrt{a^2-y^2}}^{2a}f(x,y)\,dx.
+\end{aligned}
+\]
+
+\BookExample{7.2.4} 设 $f(x,y)$ 是二元连续函数，$a<b$，$D$ 是 $y=a$、$y=x$、$x=b$ 所围成的区域，证明：
+\[
+\begin{aligned}
+\iint_D f(x,y)\,dx\,dy&=\int_a^b dx\int_a^x f(x,y)\,dy\\
+&=\int_a^b dy\int_y^b f(x,y)\,dx.
+\end{aligned}
+\BookTag{ex:7.2.4}{1}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.5}
+\includegraphics[width=.28\linewidth]{figures/redrawn/fig-7.2.5.pdf}\\
+{\small 图 7.2.5}
+\end{minipage}
+\end{center}
+
+\BookLead{解} 如\BookLink{fig:7.2.5}{图 7.2.5}，因
+\[
+D=\{(x,y)\mid a\leq x\leq b,\,a\leq y\leq x\},
+\]
+这表明该区域是 $x$-型区域，可利用要点中公式\BookLink{eq:sec:7.2:iterated:B}{(B)}，知欲证的第一个等式成立。
+
+同理，$D$ 又是 $y$-型区域：$D=\{(x,y)\mid a\leq y\leq b,\,y\leq x\leq b\}$，故
+\[
+\iint_D f(x,y)\,dx\,dy\overset{\text{公式\BookLink{eq:sec:7.2:iterated:D}{(D)}}}{=}\int_a^b dy\int_y^b f(x,y)\,dx.
+\]
+
+\BookLead{注} 式\BookLink{eq:ex:7.2.4:1}{(1)}给出了一个重要的\CJKunderdot{累次积分换序公式}，时常用。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.2.4:1}\BookPrintMark{☆}\,\textbf{练习 1}\quad
+证明：
+\[
+\int_a^b dx\int_a^x (x-y)^{n-2}f(y)\,dy=\frac1{n-1}\int_a^b(b-y)^{n-1}f(y)\,dy,
+\]
+其中 $n$ 为大于 1 的正整数。（天津大学）
+
+\BookLead{提示} 利用\BookLink{ex:7.2.4}{例 7.2.4} 中的累次积分换序公式\BookLink{eq:ex:7.2.4:1}{(1)}。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.2.4:2}\BookPrintMark{☆}\,\textbf{练习 2}\quad
+求积分 $\displaystyle\int_0^1dy\int_1^y(e^{-x^2}+e^x\sin x)\,dx$。（中国人民大学）
+\hfill $\dfrac12 e^{-1}-\dfrac12 e\sin1$
+
+\BookLead{提示} 利用\BookLink{ex:7.2.4}{例 7.2.4} 中的累次积分换序公式。
+
+\BookLead{再提示} 原式 $=-\displaystyle\int_0^1dy\int_y^1(e^{-x^2}+e^x\sin x)\,dx$%
+

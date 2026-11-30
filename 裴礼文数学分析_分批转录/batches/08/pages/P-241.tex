@@ -1,0 +1,81 @@
+\SourcePage{241}{223}
+若  $\lambda \in (0, 1)$  为无理数, 则  $\exists$  有理数  $\lambda_n \in (0, 1) (n = 1, 2, \dots)$  使得  $\lambda_n \rightarrow \lambda$  (当  $n \rightarrow \infty$  时), 从而由  $f(x)$  的连续性,
+
+\[
+\begin{aligned}
+f(\lambda x_1 + (1-\lambda)x_2)
+ &=f\left(\lim_{n\to\infty}(\lambda_n x_1+(1-\lambda_n)x_2)\right)\\
+ &=\lim_{n\to\infty} f(\lambda_n x_1+(1-\lambda_n)x_2).
+\end{aligned}
+\]
+
+对于有理数  $\lambda_n \in (0, 1)$ , 上面已证明有
+
+\[
+f(\lambda_n x_1 + (1 - \lambda_n)x_2) \leq \lambda_n f(x_1) + (1 - \lambda_n)f(x_2).
+\]
+
+此式中令  $n \rightarrow \infty$ , 取极限, 联系上式, 有
+
+\[
+f(\lambda x_1 + (1 - \lambda)x_2) \leq \lambda f(x_1) + (1 - \lambda)f(x_2),
+\]
+
+即\BookLink{eq:sec:3.4:convex:A}{式（A）}对任意无理数  $\lambda \in (0, 1)$  也成立. 这就证明了\BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3} 蕴涵\BookLink{def:3.4:convex:1}{定义 1}.
+
+\BookLead{注} 上述证明里看到从\BookLink{def:3.4:convex:1}{定义 1}  $\Rightarrow$  \BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3} 无须连续性, 上述由\BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3} 反推\BookLink{def:3.4:convex:1}{定义 1} 的证明用到了连续性. 可见\BookLink{def:3.4:convex:1}{定义 1} 强于\BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3}.
+
+\BookHeading{b. 凸函数的等价描述}
+
+\phantomsection\label{thm:3.4:convex:3}\BookLead{定理 3} 如\BookLink{fig:3.4.2}{图 3.4.2}, 设  $f(x)$  在区间  $I$  上有定义, 则以下条件等价(其中各不等式要求  $\forall x_1, x_2, x_3 \in I, x_1 < x_2 < x_3$  保持成立):
+
+i)  $f(x)$  在  $I$  上为凸函数;
+
+\[
+\text{ii) } \frac{f(x_2) - f(x_1)}{x_2 - x_1} \leq \frac{f(x_3) - f(x_1)}{x_3 - x_1};
+\]
+
+\[
+\text{iii) } \frac{f(x_3) - f(x_1)}{x_3 - x_1} \leq \frac{f(x_3) - f(x_2)}{x_3 - x_2};
+\]
+
+\[
+\text{iv) } \frac{f(x_2) - f(x_1)}{x_2 - x_1} \leq \frac{f(x_3) - f(x_2)}{x_3 - x_2};
+\]
+
+v) 曲线  $y = f(x)$  上三点  $A(x_1, f(x_1)), B(x_2, f(x_2)), C(x_3, f(x_3))$  所围的有向面积
+\[
+\frac{1}{2} \begin{vmatrix} 1 & x_1 & f(x_1) \\ 1 & x_2 & f(x_2) \\ 1 & x_3 & f(x_3) \end{vmatrix} \geq 0.
+\]
+
+(对于严格凸函数, 有类似结论, 将 ii)–iv) 中的“$\leq$”改为“$<$”，v) 中的“$\geq$”改为“$>$”。)
+
+\begin{center}
+\begin{minipage}{.37\linewidth}
+\centering
+\phantomsection\label{fig:3.4.2}
+\includegraphics[width=\linewidth]{figures/redrawn/fig-3.4.2.pdf}\\
+图 3.4.2
+\end{minipage}
+\end{center}
+
+\BookLead{证} 1° (证明 i) 与 ii) 等价. ) 对  $I$  中任意  $x_1 < x_3$ , 根据凸函数定义, 条件 i) 等价于
+
+\begin{equation*}
+f(\lambda x_3+(1-\lambda)x_1)\leq\lambda f(x_3)+(1-\lambda)f(x_1)
+\qquad(0<\lambda<1).
+\BookTag{thm:3.4:convex:3}{1}
+\end{equation*}
+
+另一方面, 将条件 ii) 中的不等式乘  $(x_2 - x_1)$ , 移项变形, 可知它等价于
+
+\begin{equation*}
+f(x_2) \leq \frac{x_2 - x_1}{x_3 - x_1} f(x_3) + \frac{x_3 - x_2}{x_3 - x_1} f(x_1).
+\BookTag{thm:3.4:convex:3}{2}
+\end{equation*}
+
+可见,  $\forall x_2 \in (x_1, x_3)$ , 令  $\lambda = \frac{x_2 - x_1}{x_3 - x_1}$ , 则  $1 - \lambda = \frac{x_3 - x_2}{x_3 - x_1}$ ,
+
+\[
+\lambda x_3 + (1 - \lambda)x_1 = \frac{x_2 - x_1}{x_3 - x_1} x_3 + \frac{x_3 - x_2}{x_3 - x_1} x_1 = x_2.
+\]

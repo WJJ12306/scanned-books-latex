@@ -1,0 +1,56 @@
+\SourcePage{439}{421}
+\BookLead{证} 
+\[
+\left| x \sin \frac{1}{x^2} - \frac{1}{x} \cos \frac{1}{x^2} \right| \geq \frac{1}{x} \left| \cos \frac{1}{x^2} \right| - x \left| \sin \frac{1}{x^2} \right| \geq \frac{1}{x} \left| \cos \frac{1}{x^2} \right| - x.
+\]
+
+右端第二项的积分  $\int_0^1 x dx = \frac{1}{2}$ , 右端第一项的积分
+
+\[
+\begin{aligned} \int_0^1 \frac{1}{x} \left| \cos \frac{1}{x^2} \right| dx &\geq \sum_{k=1}^{\infty} \int_{1/\sqrt{(2k+1/3)\pi}}^{1/\sqrt{(2k-1/3)\pi}} \frac{1}{x} \left| \cos \frac{1}{x^2} \right|\,dx \\ &\quad\left(\text{注意在右端积分区间上 } \left|\cos\frac1{x^2}\right|\geq\frac12 \right) \\ &\geq \frac{1}{4} \sum_{k=1}^{\infty} \ln \frac{2k+1/3}{2k-1/3} = \frac{1}{4} \sum_{k=1}^{\infty} \ln \left( 1 + \frac{2}{6k-1} \right) = + \infty, \end{aligned}
+\]
+
+这是因为  $k \rightarrow \infty$  时  $\ln \left( 1 + \frac{2}{6k-1} \right) \sim \frac{2}{6k-1}$ . 故所证积分发散.
+
+上述原理不仅可用于判断收敛,还能用于和值的计算与估计.
+
+\BookHeading{b. “和”值的计算与估计}
+
+\BookExample*{5.1.52} 求  $\int_E e^{-\frac{x}{2}} \frac{|\sin x - \cos x|}{\sqrt{\sin x}} dx$ , 其中  $E$  为区间  $(0, + \infty)$  中使被积表达式有意义的一切  $x$  值所成之集合.
+
+\BookLead{解}  $E = \{x > 0 \mid \sin x > 0\} = \{x > 0 \mid 2k\pi < x < (2k+1)\pi,\ k=0,1,2,\ldots\}.$ 
+
+\[
+\begin{aligned} \int_E e^{-\frac{x}{2}} \frac{|\sin x - \cos x|}{\sqrt{\sin x}} dx &= \sum_{k=0}^{\infty} \int_{2k\pi}^{(2k+1)\pi} e^{-\frac{x}{2}} \frac{|\sin x - \cos x|}{\sqrt{\sin x}} dx \\ &\stackrel{\text{令 } t = x - 2k\pi}{=} \sum_{k=0}^{\infty} \int_0^{\pi} e^{-\frac{t}{2} - k\pi} \frac{|\sin t - \cos t|}{\sqrt{\sin t}} dt. \end{aligned}
+\]
+
+(这里的积分以  $2k\pi, (2k+1)\pi$  为奇点,但在奇点附近仅是  $\frac{1}{2}$  阶的无穷大,故此等积分皆收敛.) 因
+
+\[
+\sin t-\cos t=\sqrt2\sin \left( t - \frac{\pi}{4} \right)
+\quad\begin{cases}
+>0,&t\in \left( \frac{\pi}{4}, \pi \right),,\\
+<0,&t\in \left[ 0, \frac{\pi}{4} \right).
+\end{cases}
+\]
+
+所以只要把  $[0, \pi]$  上的积分拆成两段,绝对值符号便可换掉. 而
+
+\[
+\int e^{-\frac{t}{2}} \frac{\sin t - \cos t}{\sqrt{\sin t}} dt = -2e^{-\frac{t}{2}} \sqrt{\sin t} + C,
+\]
+
+故
+
+\[
+\int_E e^{-\frac{x}{2}} \frac{|\sin x - \cos x|}{\sqrt{\sin x}} dx = \sum_{k=0}^{\infty} e^{-k\pi} (2\sqrt[4]{8}e^{-\frac{\pi}{8}}) = \frac{2\sqrt[4]{8}e^{-\frac{\pi}{8}}}{1 - e^{-\pi}}.
+\]
+
+\BookExample*{5.1.53} 若  $f(x) > 0, f(x) \searrow$ ,  $\sum_{n=1}^{\infty} f(n)$  收敛, 试证对其余和  $R_n = \sum_{k=n+1}^{\infty} f(k)$ 
+
+有估计式:
+
+\begin{equation}
+\int_{n+1}^{+\infty} f(x) dx \leq R_n \leq f(n+1) + \int_{n+1}^{+\infty} f(x) dx.
+\BookTag{5.1.53}{1}
+\end{equation}

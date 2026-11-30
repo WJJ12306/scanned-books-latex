@@ -1,0 +1,43 @@
+\SourcePage{324}{306}
+\BookHeading{对数导数的妙用}
+
+用积分解决微分学的问题。
+
+\BookExample*{4.3.36} 已知 $f(x)$ 在 $(2,+\infty)$ 内可导，$f(x)>0$，在 $2$ 处有有限右极限，且 $\frac{\mathrm{d}}{\mathrm{d}x}(xf(x))\leq-kf(x)$，$k$ 为常数，试证在此区间上 $f(x)\leq Ax^{-(k+1)}$，其中 $A$ 为与 $x$ 无关的常数。（兰州大学）
+
+\BookLead{提示} 利用对数导数公式：当 $f(x)>0$ 时，有 $(\ln|f(x)|)'=\frac{f'(x)}{f(x)}$。
+
+\BookLead{再提示} $f(x)+xf'(x)\leq-kf(x)\Rightarrow \frac{f'(x)}{f(x)}\leq-\frac{k+1}{x}$。因此 $\ln f(x)+(k+1)\ln x$ 不增。对 $2<u<x$，
+\[
+\ln\frac{f(x)}{f(u)}
+\leq(k+1)\ln\frac ux=\ln\left(\frac ux\right)^{k+1}.
+\]
+所以 $x^{k+1}f(x)\leq u^{k+1}f(u)$。令 $u\downarrow2$，得 $f(x)\leq Ax^{-(k+1)}$，其中 $A=2^{k+1}f(2+)$。
+
+\BookExample*{4.3.37} 设 $f(x)$ 在 $(0,+\infty)$ 内连续可微，在 $0$ 处连续且 $f(0)=1$，当 $x>0$ 时 $f(x)>|f'(x)|$。证明：当 $x>0$ 时，$e^x>f(x)$。（中国科学院）
+
+\BookLead{证} 当 $x>0$ 时，$(\ln f(x))'=\frac{f'(x)}{f(x)}<1$，且其绝对值小于 $1$。由 $f(0)=1$ 和连续性，先从 $u>0$ 积到 $x$，再令 $u\downarrow0$，得
+\[
+\ln f(x)=\int_0^x(\ln f(t))'\,\mathrm{d}t<x.
+\]
+因此，$f(x)<e^x$。
+
+\BookHeading{定积分的实际应用}
+
+\BookNewExample{4.3.38} 设 $f:[0,1]\to[0,1]$ 有连续二阶导数，$f(0)=f(1)=0$，$f''(x)<0$。曲线 $L=\{(x,f(x))\mid x\in[0,1]\}$ 的弧长记为 $\ell$，试证：$\ell<3$。（北京大学）
+
+\BookLead{提示} 弧长公式：$\ell=\int_0^1\sqrt{1+f'^2(x)}\,\mathrm{d}x$。因为在 $[0,1]$ 上 $f''(x)<0$，故 $f'(x)$ 严格递减，$f(x)$ 严格凸向上。加之 $f:[0,1]\to[0,1]$、$f(0)=f(1)=0$，说明 $f(x)$ 是单峰函数，有唯一最大值点 $c\in(0,1)$，使 $0<f(c)\leq1$。
+
+\BookLead{再提示} 因 $\sqrt{1+(f'(x))^2}\leq1+|f'(x)|$，且当 $f'(x)\ne0$ 时为严格不等式（直角三角形两直角边之和大于斜边）。又有 $f'(x)$ 严格递减，仅在 $c$ 处为 $0$，故
+\[
+\begin{aligned}
+\ell=\int_0^1\sqrt{1+f'^2(x)}\,\mathrm{d}x
+&<\int_0^1(1+|f'(x)|)\,\mathrm{d}x\\
+&=\int_0^c(1+f'(x))\,\mathrm{d}x+\int_c^1(1-f'(x))\,\mathrm{d}x
+=1+2f(c)\leq3.
+\end{aligned}
+\]
+
+\BookHeading{\textsuperscript{new}\,\BookPrintMark{☆}\,四、积分作为上下限的函数}
+
+\BookLead{要点} 1）若函数 $f$ 在 $[a,b]$ 上可积，则 $F(x)\equiv\int_a^x f(t)\,\mathrm{d}t$ 在 $[a,b]$ 上连续。

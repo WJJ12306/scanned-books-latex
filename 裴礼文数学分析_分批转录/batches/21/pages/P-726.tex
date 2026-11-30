@@ -1,0 +1,73 @@
+\SourcePage{726}{708}
+\[
+\lim_{t \rightarrow 0^+} t \int_0^{+\infty} e^{-tx}f(x) \, dx = C.
+\]
+
+(南开大学)
+
+\BookLead{提示} (拟合法(参看\BookLink{ex:4.1.5}{例 4.1.5}))
+
+\[
+\begin{aligned}
+\left|t\int_0^{+\infty}e^{-tx}f(x)\,dx-C\right|
+&=\left|t\int_0^{+\infty}e^{-tx}(f(x)-C)\,dx\right|\\
+&\le t\int_0^{+\infty}e^{-tx}|f(x)-C|\,dx\\
+&=t\int_0^A e^{-tx}|f(x)-C|\,dx+t\int_A^{+\infty}e^{-tx}|f(x)-C|\,dx
+\overset{\text{记}}{=} I_1+I_2.
+\end{aligned}
+\]
+
+\BookLead{再提示} 因 $\lim_{x\to+\infty}f(x)=C$，对任意 $\varepsilon>0$，存在 $A>0$，当 $x\ge A$ 时 $|f(x)-C|<\varepsilon/2$。于是
+\[
+I_2\le\frac{\varepsilon}{2}t\int_A^{+\infty}e^{-tx}\,dx
+=\frac{\varepsilon}{2}e^{-tA}<\frac{\varepsilon}{2}.
+\]
+固定 $A$。令 $K=\int_0^A|f(x)-C|\,dx<+\infty$，当 $0<t<\varepsilon/[2(1+K)]$ 时，
+\[
+I_1\le t\int_0^A|f(x)-C|\,dx<\frac{\varepsilon}{2}.
+\]
+
+\BookExercise{7.1.26} 已知  $f(x) = \int_0^{+\infty} \frac{e^{-xt^2}}{1+t^2} dt \ (x > 0),$  证明:
+
+\[
+f(x) - f'(x) = \frac{1}{\sqrt{x}} \int_0^{+\infty} e^{-u^2} \, du.
+\]
+
+\BookLead{提示}  $\forall \alpha > 0, \frac{e^{-xt^2}}{1+t^2}$  和  $\left| \left( \frac{e^{-xt^2}}{1+t^2} \right)'_x \right| = \frac{t^2e^{-xt^2}}{1+t^2}$  都以  $M(t) \equiv e^{-u^2}$  为优函数 ( $x > \alpha > 0$ ),
+
+\[
+f(x) - f'(x) = \int_0^{+\infty} \frac{1 - (-t^2)}{1+t^2} e^{-xt^2}\,dt\overset{u=\sqrt{x}\,t}{=} \frac{1}{\sqrt{x}} \int_0^{+\infty} e^{-u^2} \, du.
+\]
+
+\BookExercise{7.1.27} 设  $P(x) = \int_0^{+\infty} \frac{e^{-tx}}{1+t^2} dt \ (x \geq 0),$   $Q(x) = \int_0^{+\infty} \frac{\sin t}{t+x} dt \ (x \geq 0),$ 
+
+求证:  $P, Q$  都满足方程  $\frac{d^2 y}{dx^2} + y = \frac{1}{x} \ (x > 0),$  从而  $P \equiv Q.$ 
+
+\BookLead{提示}  $1^\circ$  记  $f(x, t) = \frac{e^{-tx}}{1+t^2},$  则在每个 $x\ge a>0$ 上，$f,f'_x,f''_{xx}$ 的绝对值都不超过 $e^{-at}(1+t+t^2)/(1+t^2)$，该优函数可积，故 $P$ 在 $(0,+\infty)$ 内二次可导, 且
+
+\[
+P''(x) + P(x) = \int_0^{+\infty} \left[ \frac{(-t)^2}{1+t^2} e^{-tx} + \frac{1}{1+t^2} e^{-tx} \right] dt = \frac{1}{x} \text{ (说明 } P(x) \text{ 满足方程).}
+\]
+
+ $2^\circ$  记  $g(x, t) = \frac{\sin t}{t+x},$  此时:  $(g,g'_x,g''_{xx}) = \left( \frac{\sin t}{t+x}, -\frac{\sin t}{(t+x)^2}, \frac{2\sin t}{(t+x)^3} \right),$。
+
+这些积分在任意 $x\ge a>0$ 上一致收敛。第一项的大端用\BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}，另两项的大端用绝对值估计；小端的分母均远离零。故可在积分号下求导两次，
+
+\[
+Q''(x) = \int_0^{+\infty} \frac{2\sin t}{(t+x)^3} dt. \BookTag{exercise:7.1.27}{1}
+\]
+
+于是
+\[
+Q(x)=\int_0^{+\infty}\frac{\sin t}{t+x}\,dt
+=-\int_0^{+\infty}\frac{d(\cos t)}{t+x}
+\overset{\text{分部积分}}{=}\frac1x-\int_0^{+\infty}\frac{\cos t}{(t+x)^2}\,dt.
+\BookTag{exercise:7.1.27}{2}
+\]
+其中
+\[
+\int_0^{+\infty}\frac{\cos t}{(t+x)^2}\,dt
+=\int_0^{+\infty}\frac{d(\sin t)}{(t+x)^2}
+\overset{\text{分部积分}}{=}\int_0^{+\infty}\frac{2\sin t}{(t+x)^3}\,dt
+\overset{\text{式}\BookLink{eq:exercise:7.1.27:1}{(1)}}{=}Q''(x).
+\]

@@ -1,0 +1,42 @@
+\SourcePage{385}{367}
+现在来证  $\alpha = 0$ 。
+
+若  $\alpha > 0$ , 则由保号性,  $\exists \Delta > 0$ , 当  $x > \Delta$  时, 有  $f(x) > \frac{\alpha}{2} > 0$ , 从而  $A > \Delta$  时,
+
+\[
+\int_A^{2A} f(x) \, dx \geq \frac{\alpha}{2} A \longrightarrow +\infty \text{ (当 } A \rightarrow +\infty \text{ 时).}
+\]
+
+这与  $\int_a^{+\infty} f(x) \, dx$  收敛矛盾。
+
+同理可论  $\alpha < 0$  也不可能. 故  $\lim_{x \rightarrow +\infty} f(x) = \alpha = 0$ 。
+
+\BookLead{证} II (反证法) $1^\circ$ 若 $x\to+\infty$ 时 $f(x)\nrightarrow0$ , 则  $\exists \varepsilon_0 > 0$  及  $x_n \rightarrow +\infty$ , 使得  $|f(x_n)| > \varepsilon_0$ , 设 $\{f(x_n)\}$ 中有无穷多项为正(无穷多项为负, 类似可证), 则可将负项去掉. 若把 $\{x_n\}$  看成是剩下的点列, 于是  $f(x_n) > \varepsilon_0$  ( $n = 1, 2, \dots$ ).
+
+$2^\circ$ 因  $\int_a^{+\infty} f(x) \, dx$  收敛, 可知  $\exists \{x'_m\} \rightarrow +\infty$  使得  $f(x'_m) < \frac{\varepsilon_0}{2}$  ( $m = 1, 2, \dots$ ) (因为不然的话,  $\exists \Delta > 0$ , 当  $x > \Delta$  时, 恒有  $f(x) \geq \frac{\varepsilon_0}{2}$ , 于是当  $A > \Delta$  时,
+
+\[
+\int_A^{2A} f(x) \, dx \geq \frac{\varepsilon_0}{2} A \rightarrow +\infty \text{ (当 } A \rightarrow +\infty \text{ 时),}
+\]
+
+与  $\int_a^{+\infty} f(x) \, dx$  收敛矛盾。
+
+$3^\circ$ 于此,  $\forall n, m$ , 有
+
+\[
+\left| \int_{x'_m}^{x_n} f'(x) \, dx \right| = |f(x_n) - f(x'_m)| \geq \frac{\varepsilon_0}{2} > 0,
+\]
+
+与  $\int_a^{+\infty} f'(x) \, dx$  收敛矛盾。
+
+当函数单调时, 问题常常变得很简单, 结果一般更深入, 如下例, 不仅得出  $f(x) \rightarrow 0$  (当  $x \rightarrow +\infty$  时), 而且对“阶”作了估计。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.26}\BookCircled{☆}\,\textbf{例 4.5.26}\quad\ignorespaces 设  $[a, +\infty)$  上  $f(x) \searrow$ , 且  $\int_a^{+\infty} f(x) \, dx$  收敛, 试证:  $\lim_{x \rightarrow +\infty} xf(x) = 0$ 。
+
+(内蒙古大学)
+
+\BookLead{证} 首先, 我们有  $f(x) \geq 0$ . 因为, 若存在某个  $x_1$  使得  $f(x_1) < 0$ , 则当  $x > x_1$  时, 恒有  $f(x)\le f(x_1)<0$ , 从而  $\int_a^{+\infty} f(x) \, dx$  发散, 与已知条件矛盾。
+
+其次, 由  $\int_a^{+\infty} f(x) \, dx$  收敛, 知  $\forall \varepsilon > 0$ ,  $\exists A > a$ , 当  $A'' > A' > A$  时, 有  $\int_{A'}^{A''} f(x) \, dx < \frac{\varepsilon}{2}$ . 故  $\forall x > 2A$ , 有  $0 \leq xf(x) \leq 2 \int_{\frac{x}{2}}^x f(t) \, dt < \varepsilon$ . 此即  $\lim_{x \rightarrow +\infty} xf(x) = 0$ 。
+
+\BookExample{4.5.27} 设  $\int_a^{+\infty} f(x) \, dx$  收敛,  $xf(x)$  在  $[a, +\infty)$  上单调下降, 求证

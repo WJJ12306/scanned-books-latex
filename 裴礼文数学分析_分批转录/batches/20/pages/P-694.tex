@@ -1,0 +1,53 @@
+\SourceBoundary{694}{676}%
+或无穷,此条件可放松为  $\int_a^{+\infty} f'_y(x,y) dx$  关于  $y$  在  $I$  上内闭一致收敛）。
+
+\[
+\text{则} \quad g'(y) = \left( \int_a^{+\infty} f(x, y) dx \right)' = \int_a^{+\infty} f'_y(x,y)\,dx \quad (\forall y \in I).
+\]
+
+若补充条件:当  $y \in I$  时,函数  $\varphi(y) \geq a$ ,连续可导,则
+
+\[
+\left( \int_{\varphi(y)}^{+\infty} f(x, y) dx \right)' = \int_{\varphi(y)}^{+\infty} f'_y(x,y) dx - f(\varphi(y), y) \varphi'(y) \quad (\forall y \in I).
+\]
+
+对于无界反常积分,有类似结论。
+
+\BookExample{7.1.30} 求  $g'(\alpha)$ ,设  $g(\alpha) = \int_1^{+\infty} \frac{\arctan \alpha x}{x^2 \sqrt{x^2 - 1}} dx$ 。
+
+\BookLead{解} 奇点为  $x = 1$  与  $x = +\infty$ 。
+
+1° 在  $x = 1$  的邻域内,被积函数与  $\frac{1}{\sqrt{x^2 - 1}} = \frac{1}{\sqrt{(x-1)(x+1)}}$  同阶（$\alpha\ne0$）；在  $x = +\infty$  的邻域里,被积函数与  $\frac{1}{x^3}$  同阶（$\alpha\ne0$）。$\alpha=0$ 时被积函数恒为零。因此原积分  $g(\alpha)$  收敛。
+
+\[
+\text{2°}\quad \int_1^{+\infty} \left( \frac{\arctan \alpha x}{x^2 \sqrt{x^2 - 1}} \right)'_\alpha\,dx = \int_1^{+\infty} \frac{dx}{x \sqrt{x^2 - 1} (1 + \alpha^2 x^2)}, \BookTag{ex:7.1.30}{1}
+\]
+
+而  $\left| \frac{1}{x \sqrt{x^2 - 1} (1 + \alpha^2 x^2)} \right| \leq \frac{1}{x \sqrt{x^2 - 1}}, \forall \alpha \in (-\infty, +\infty),$ 
+
+且  $\int_1^{+\infty} \frac{1}{x \sqrt{x^2 - 1}} dx$  收敛,故积分\BookLink{eq:ex:7.1.30:1}{(1)}关于  $\alpha \in (-\infty, +\infty)$  一致收敛。
+
+3° 被积函数以及它对参数的导数的连续性明显,因此
+
+\[
+\begin{aligned}
+g'(\alpha)
+&=\int_1^{+\infty}\frac{dx}{x\sqrt{x^2-1}(1+\alpha^2x^2)}
+\overset{x=\sec t}{=}\int_0^{\pi/2}\frac{dt}{1+\alpha^2\sec^2t}\\
+&\overset{u=\tan t}{=}\int_0^{+\infty}\frac{1}{1+\alpha^2(1+u^2)}\frac{du}{1+u^2}\\
+&=\int_0^{+\infty}\left(\frac1{1+u^2}-\frac{\alpha^2}{1+\alpha^2+\alpha^2u^2}\right)du
+=\frac{\pi}{2}\left(1-\frac{|\alpha|}{\sqrt{1+\alpha^2}}\right).
+\end{aligned}
+\]
+
+\BookExample{7.1.31} 求  $g''_{\alpha\beta}(\alpha, \beta)$ ,设  $g(\alpha, \beta) = \int_0^{+\infty} \frac{\arctan \alpha x \cdot \arctan \beta x}{x^2} dx \quad (\alpha > 0, \beta > 0)$ 。
+
+\BookLead{解} (证明可在积分号下对  $\alpha$  求导。)
+
+1° 因为  $x \rightarrow 0$  时,  $\arctan x \sim x$ ,所以
+
+\[
+\lim_{x \rightarrow 0^+} \frac{\arctan \alpha x \cdot \arctan \beta x}{x^2} = \alpha \beta. \BookTag{ex:7.1.31}{1}
+\]
+
+故  $x = 0$  不是奇点. 而在  $x = +\infty$  的邻域内,  $\left| \frac{\arctan \alpha x \cdot \arctan \beta x}{x^2} \right| \leq \frac{\pi^2}{4x^2}$ , 因此原积分%

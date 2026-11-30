@@ -1,0 +1,66 @@
+\SourcePage{492}{474}
+\[
+|F_n(x)-f'(x)|=\left|n\left[f\left(x+\frac1n\right)-f(x)\right]-f'(x)\right|
+=|f'(\xi_n)-f'(x)|<\varepsilon,
+\]
+表明\BookLink{eq:5.2.58:1}{式（1）}成立。所以当 $n\to\infty$ 时，$F_n(x)\rightrightarrows f'(x)$（在 $I$ 上关于 $x$ 一致）。故 $\{F_n(x)\}$ 在 $I$ 上一致收敛。
+
+2）否！（作反例，可使 $f$ 和 $f'$ 在端点附近变得无界。）
+
+反例：令 $f(x)=\frac1x$（$x\in(0,+\infty)$），并取 $I=(0,1)$，
+\[
+\lim_{n\to\infty}F_n(x)=\lim_{n\to\infty}n\left[f\left(x+\frac1n\right)-f(x)\right]
+=f'(x)=\left(\frac1x\right)'=-\frac1{x^2}.
+\]
+若取 $\varepsilon_0=\frac12$，$\forall\,n>1$，令 $x_n=\frac1n$，则 $f(x_n)=n$，$f(x_n+\frac1n)=\frac n2$，且
+\[
+f'(x_n)=-\frac1{x_n^2}=-n^2,\quad
+F_n(x_n)=n\left[f\left(x_n+\frac1n\right)-f(x_n)\right]
+=n\left(\frac n2-n\right)=-\frac{n^2}2.
+\]
+因此 $|F_n(x_n)-f'(x_n)|=\left|-\frac{n^2}2+n^2\right|=\frac{n^2}2>\varepsilon_0$。
+
+这说明\BookLink{eq:5.2.58:1}{式（1）}不成立。此反例说明：当有界闭区间改为有界开区间时，原结论不再成立。
+
+\BookUnit{5.2}
+
+\BookExercise{5.2.1} 1）设
+
+\quad i）$f_n(x)$ 在 $[a,b]$ 上连续，$n=1,2,\dots$；
+
+\quad ii）$\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛于 $f(x)$；
+
+\quad iii）在 $[a,b]$ 上 $f_n(x)\leq f(x)$，$n=1,2,\dots$，
+
+试证 $e^{f_n(x)}$ 在 $[a,b]$ 上一致收敛于 $e^{f(x)}$；
+
+2）若将 1）中条件 iii）去掉，则 $\{e^{f_n(x)}\}$ 是否还一致收敛？试证明你的结论。（河北师范大学）
+
+\BookLead{提示} 2）$\exists\,M>0$，使 $|f(x)|\leq M$，从而 $n$ 充分大时，
+\[
+|f_n(x)|\leq|f(x)|+|f_n(x)-f(x)|\leq M+1,\quad
+0\leq|e^{f(x)}-e^{f_n(x)}|\leq e^{M+1}|f_n(x)-f(x)|.
+\]
+或者用 $e^y$ 在 $[-M-1,M+1]$ 上一致连续，由 $\varepsilon>0$ 找 $\delta>0$，再根据 $f_n\rightrightarrows f$，由 $\delta>0$ 找 $N_0$。
+
+\BookExercise{5.2.2} 设 $f_n(x)=\displaystyle\sum_{k=1}^{n}\frac1n\cos\left(x+\frac kn\right)$，$n=1,2,\dots$，证明在 $(-\infty,+\infty)$ 上 $\{f_n(x)\}$ 一致收敛。（兰州大学）
+
+\BookLead{提示} 可参看\BookLink{ex:5.2.1}{例 5.2.1}。
+
+\BookExercise[\ensuremath{\ast}\,]{5.2.3} 设
+\[
+f_n(x)=\frac{\int_0^x(1-t^2)^n\,dt}{\int_0^1(1-t^2)^n\,dt},\quad
+g_n(x)=\int_0^x f_n(t)\,dt,
+\]
+试证：
+
+1）当 $n\to\infty$ 时，
+\[
+f_n(x)\rightrightarrows
+\begin{cases}
+-1,&-1\leq x\leq-\varepsilon,\\
+1,&\varepsilon\leq x\leq1
+\end{cases}
+\quad(0<\varepsilon<1);
+\]
+2）$g_n(x)\rightrightarrows|x|$ 关于 $x\in[-1,1]$，当 $n\to\infty$ 时。

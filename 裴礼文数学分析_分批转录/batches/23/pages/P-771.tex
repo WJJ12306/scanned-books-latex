@@ -1,0 +1,64 @@
+\SourcePage{771}{753}
+这时
+
+\[
+J = \frac{4}{pq} r^{\frac{2}{p} + \frac{2}{q} - 1} \sin^{\frac{2}{q} - 1} \theta \cos^{\frac{2}{p} - 1} \theta.
+\]
+
+用  $x^p + y^q = r^2$  来割取有界闭区域, 计算积分, 然后令  $r \rightarrow +\infty$ , 取极限可知
+
+\[
+\begin{aligned}
+I' &= \frac{4}{pq} \int_0^{\frac{\pi}{2}} \sin^{\frac{2}{q} - 1} \theta \cos^{\frac{2}{p} - 1} \theta d\theta \cdot \int_1^{+\infty} r^{\frac{2}{p} + \frac{2}{q} - 3} dr\\
+&=\frac{2}{pq}B\left(\frac{1}{p}, \frac{1}{q}\right) \int_1^{+\infty} \frac{1}{r^{3 - \frac{2}{p} - \frac{2}{q}}} dr.
+\end{aligned}
+\]
+
+最后的积分当  $3 - \frac{2}{p} - \frac{2}{q} > 1$  时收敛, 当  $3 - \frac{2}{p} - \frac{2}{q} \leq 1$  时发散. 故原积分  $I$  当且仅当
+
+ $\frac{1}{p} + \frac{1}{q} < 1$  时收敛.
+
+下面看一个有奇曲面的例子.
+
+\BookExample{7.2.32} 讨论下列积分的收敛性: 
+\[
+I = \iiint_{x^2+y^2+z^2 \leq 1} \frac{dx dy dz}{(1-x^2-y^2-z^2)^p}. 
+\]
+
+\BookLead{解} 当 $p\leq0$ 时，被积函数在球面上可连续延拓，积分收敛。当 $p>0$ 时，奇点集为单位球面 $x^2+y^2+z^2=1$。计算 $x^2+y^2+z^2\leq R^2$（$0<R<1$）内的积分（化为球坐标），然后令 $R\to1^-$ , 取极限可知
+
+\[
+\begin{aligned}
+I &= \int_0^{2\pi} d\theta \int_0^\pi \sin \varphi d\varphi \cdot \int_0^1 \frac{r^2 dr}{(1-r^2)^p} = 4\pi \int_0^1 \frac{r^2 dr}{(1-r^2)^p}\\
+&\overset{r=\sin t}{=}4\pi\int_0^{\pi/2}\sin^2 t\cos^{1-2p}t\,dt.
+\end{aligned}
+\]
+
+当 $p<1$ 时，该式等于 $2\pi B\left(\frac32,1-p\right)$。因此原积分当  $1-p > 0$  (即  $p < 1$ ) 时收敛, 否则发散.
+
+\BookHeading{c. （变号函数）用不同方式切割，极限不同，以证明发散}
+
+\BookExample{7.2.33} 证明 
+\[
+\iint_{\mathbb{R}^2} \sin(x^2 + y^2) dx dy
+\]
+ 不收敛.
+
+\BookLead{证} 不难验证, 用圆  $x^2 + y^2 = 2n\pi$  切割, 取积分, 令  $n \rightarrow +\infty$  取极限, 与用正方形  $|x| \leq n, |y| \leq n$  切割, 取积分, 令  $n \rightarrow +\infty$  取极限所得极限值不同. 事实上,
+
+\[
+\iint_{x^2+y^2\leq2n\pi} \sin(x^2 + y^2) dx dy = \int_0^{2\pi} d\theta \int_0^{\sqrt{2n\pi}} r \sin r^2 dr = \pi(1 - \cos 2n\pi) = 0,
+\]
+
+当  $n \rightarrow +\infty$  时极限为零. 但
+
+\[
+\begin{aligned}
+\iint_{|x|\leq n,\,|y|\leq n} \sin(x^2 + y^2) dx\,dy
+&=4\left(\int_0^n \sin x^2 dx \int_0^n \cos y^2 dy + \int_0^n \sin y^2 dy \int_0^n \cos x^2 dx\right)\\
+&=8 \int_0^n \sin x^2 dx \int_0^n \cos x^2 dx \rightarrow 8 \int_0^{+\infty} \sin x^2 dx \int_0^{+\infty} \cos x^2\,dx\\
+&=8\left(\frac{1}{2} \sqrt{\frac{\pi}{2}}\right)^2=\pi,
+\end{aligned}
+\]
+
+所以原积分发散(最后两积分可参看上节\BookLink{exercise:7.1.30}{练习 7.1.30} 及提示).

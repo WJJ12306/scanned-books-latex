@@ -1,0 +1,52 @@
+\SourcePage{573}{555}
+亦即  $\lim_{\substack{x \rightarrow x_0 \\ y \rightarrow y_0}} f(x, y) \overset{\text{存在}}{=} g(y_0)$ . 证毕.
+
+\BookHeading{d. 累次极限交换次序问题}
+
+\BookExample*{6.1.17}  $\Omega$  为  $\mathbb{R}^2$  中的开集,  $(x_0, y_0) \in \Omega$ ,  $f(x, y)$  为  $\Omega$  上的函数, 且
+
+1）对每个使 $(x,y_0)\in\Omega$ 的 $x$，存在 $\lim_{y\to y_0}f(x,y)=g(x)$；
+2）$\lim_{x\to x_0} f(x, y) = h(y)$ , 关于  $(x, y) \in \Omega$  中的  $y$  一致.
+
+试证：
+\[
+\lim_{x\to x_0}\lim_{y\to y_0}f(x,y)=\lim_{y\to y_0}\lim_{x\to x_0}f(x,y). \BookTag{6.1.17}{1}
+\]
+
+(辽宁大学)
+
+\BookLead{方法} 为了证明等式\BookLink{eq:6.1.17:1}{（1）}, 只要证明等式左端的累次极限  $\lim_{x \rightarrow x_0} \lim_{y \rightarrow y_0} f(x, y) = \lim_{x \rightarrow x_0} g(x) = A$  存在, 且右端的函数  $h(y) \equiv \lim_{x \rightarrow x_0} f(x, y)$  当  $y \rightarrow y_0$  时趋向  $A$ .
+
+\BookLead{证} $1^\circ$ (证明  $\lim_{x \rightarrow x_0} g(x)$  存在.) 因  $(x_0, y_0) \in \Omega$  ( $\Omega$  为开集), 所以  $\exists \delta_1 > 0$ , 使得  $\{(x,y)\mid |x-x_0|<\delta_1,\ |y-y_0|<\delta_1\}\subseteq\Omega$ . 由条件 2),  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$  ( $\delta < \delta_1$ ), 当  $0 < |x' - x_0| < \delta$ ,  $0 < |x'' - x_0| < \delta$  时, 有
+
+\[
+|f(x', y) - f(x'', y)| < \varepsilon \quad \quad(\forall y\in\{y\mid |y-y_0|<\delta\}).
+\]
+
+令  $y \rightarrow y_0$  取极限, (据条件 1)) 得  $|g(x') - g(x'')| \leq \varepsilon$ . 根据 Cauchy 准则, 知  $\lim_{x \rightarrow x_0} g(x)$  存在. 即等式\BookLink{eq:6.1.17:1}{（1）} 左端极限存在. 记之为  $A$ .
+
+$2^\circ$（证明 $\lim_{y\to y_0} h(y)=A$ .)  $\forall \varepsilon > 0$ , 由
+
+\[
+|h(y) - A| \leq |h(y) - f(x, y)| + |f(x, y) - g(x)| +|g(x)-A|,\BookTag{6.1.17}{2}
+\]
+
+利用条件 2) 及 1° 之结论, 可取  $x$  与  $x_0$  充分接近使得
+
+\[
+|h(y) - f(x, y)| < \frac{\varepsilon}{3}, \quad |g(x) - A| < \frac{\varepsilon}{3}.
+\]
+
+将  $x$  固定, 由条件 1),  $\exists \delta > 0$ , 使得  $0<|y-y_0|<\delta$ 时，$|f(x,y)-g(x)| < \frac{\varepsilon}{3}$ . 于是由式\BookLink{eq:6.1.17:2}{（2）} 知  $|h(y) - A| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$ . 证毕.
+
+\BookHeading{＊三、多元连续函数}
+
+\BookLead{导读} 本段主要针对数学院系的学生.
+
+\BookHeading{a. 连续性的证明}
+
+\BookLead{要点} 要证明  $f(x, y)$  在  $(x_0, y_0)$  处连续, 即要:  $\forall \varepsilon > 0$ , 找  $\delta > 0$ , 使得  $|x - x_0| < \delta$ ,  $|y - y_0| < \delta$  时, 恒有  $|f(x, y) - f(x_0, y_0)| < \varepsilon$ ;
+
+或等价地, 当  $\sqrt{(x - x_0)^2 + (y - y_0)^2} < \delta$  时, 有  $|f(x, y) - f(x_0, y_0)| < \varepsilon$ .
+
+\BookExample*{6.1.18} 设  $f(x)$  及  $g(y)$  分别在区间  $[a, b]$ ,  $[c, d]$  上连续, 定义

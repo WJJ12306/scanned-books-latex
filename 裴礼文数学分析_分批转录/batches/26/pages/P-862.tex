@@ -1,0 +1,61 @@
+\SourcePage{862}{844}
+\[
+(\text{梯度}) \operatorname{\mathbf{grad}} u \equiv \nabla u \equiv \left( \frac{\partial u}{\partial x}, \frac{\partial u}{\partial y}, \frac{\partial u}{\partial z} \right) \equiv \frac{\partial u}{\partial x} \mathbf{i} + \frac{\partial u}{\partial y} \mathbf{j} + \frac{\partial u}{\partial z} \mathbf{k},
+\]
+
+\[
+(\text{散度}) \operatorname{div} \mathbf{A} \equiv \nabla \cdot \mathbf{A} \equiv \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z},
+\]
+
+\[
+\begin{aligned} (\text{旋度}) \operatorname{rot} \mathbf{A} \equiv \nabla \times \mathbf{A} &= \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} \\ &= \left( \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}, \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}, \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) \\ &= \left( \frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z} \right) \mathbf{i} + \left( \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x} \right) \mathbf{j} + \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) \mathbf{k}. \end{aligned}
+\]
+
+利用这些定义,我们可以直接推证关于它们的各种公式和求它们的值.
+
+\BookHeading{a. 数量等式}
+
+\BookExample{7.5.1} 设  $\mathbf{a} = a_x(x, y, z) \mathbf{i} + a_y(x, y, z) \mathbf{j} + a_z(x, y, z)\mathbf k$ ,
+
+\[
+\mathbf{b} = b_x(x, y, z) \mathbf{i} + b_y(x, y, z) \mathbf{j} + b_z(x, y, z) \mathbf{k},
+\]
+
+试证:
+
+\[
+(\mathbf{b} \cdot \nabla) \varphi \mathbf{a} = \mathbf{a} (\mathbf{b} \cdot \nabla \varphi) + \varphi (\mathbf{b} \cdot \nabla) \mathbf{a},
+\]
+
+其中  $a_x, a_y, a_z, b_x, b_y, b_z$  及  $\varphi$  都是  $(x, y, z)$  的可微函数. (安徽大学)
+
+\BookLead{解}  $(\mathbf{b} \cdot \nabla) \varphi \mathbf{a}$ 
+
+\[
+\begin{aligned} &= \left( b_x \frac{\partial}{\partial x} + b_y \frac{\partial}{\partial y} + b_z \frac{\partial}{\partial z} \right) (\varphi a_x \mathbf{i} + \varphi a_y \mathbf{j} + \varphi a_z\mathbf k) \\ &= \left( b_x \frac{\partial \varphi a_x}{\partial x} + b_y \frac{\partial \varphi a_x}{\partial y} + b_z \frac{\partial \varphi a_x}{\partial z} \right) \mathbf{i} \\ &\quad + \left( b_x \frac{\partial \varphi a_y}{\partial x} + b_y \frac{\partial \varphi a_y}{\partial y} + b_z \frac{\partial \varphi a_y}{\partial z} \right) \mathbf{j} \\ &\quad + \left( b_x \frac{\partial \varphi a_z}{\partial x} + b_y \frac{\partial \varphi a_z}{\partial y} + b_z \frac{\partial \varphi a_z}{\partial z} \right) \mathbf{k} \\ &= (\mathbf{b} \cdot \nabla \varphi) (a_x \mathbf{i} + a_y \mathbf{j} + a_z\mathbf k) \\ &\quad + \varphi [(\mathbf{b} \cdot \nabla a_x) \mathbf{i} + (\mathbf{b} \cdot \nabla a_y) \mathbf{j} + (\mathbf{b} \cdot \nabla a_z)\mathbf k] \\ &= (\mathbf{b} \cdot \nabla \varphi) \mathbf{a} + \varphi (\mathbf{b} \cdot \nabla) \mathbf{a}. \end{aligned}
+\]
+
+\BookHeading{b. 向量等式}
+
+\BookExample{7.5.2} 证明:当  $|\mathbf{a}|^2 \equiv \text{常数}$  时,有
+
+\[
+(\mathbf{a} \cdot \nabla) \mathbf{a} = -\mathbf{a} \times \operatorname{rot} \mathbf{a}. \BookTag{ex:7.5.2}{1}
+\]
+
+\BookLead{证}  $|\mathbf{a}|^2 \equiv \text{常数}$ , 即有
+
+\[
+a_x^2 + a_y^2 + a_z^2 \equiv C \quad (\text{常数}).
+\]
+
+此式两端同时对  $x, y, z$  分别求导可得
+
+\[
+a_x \frac{\partial a_x}{\partial x} + a_y \frac{\partial a_y}{\partial x} + a_z \frac{\partial a_z}{\partial x} = 0, \BookTag{ex:7.5.2}{2}
+\]
+
+\[
+a_x \frac{\partial a_x}{\partial y} + a_y \frac{\partial a_y}{\partial y} + a_z \frac{\partial a_z}{\partial y} = 0, \BookTag{ex:7.5.2}{3}
+\]
+

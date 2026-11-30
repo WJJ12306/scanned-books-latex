@@ -1,0 +1,44 @@
+\SourcePage{378}{360}
+令  $N \rightarrow +\infty$ , 取极限得  $\int_\alpha^1 f(x) dx \leq \lim_{N \rightarrow +\infty} \int_0^1 f_N(x) dx < +\infty$ . 令 $\alpha\to0^+$，由上述上界可知 $\int_0^1 f(x) dx$  收敛.
+
+$2^\circ$ 必要性. 只要注意到  $f_N(x)$  对  $N$  递增, 且  $f_N(x) \leq f(x)$ , 立刻可用单调有界原理证得  $\lim_{N \rightarrow +\infty} \int_0^1 f_N(x) dx$  存在.
+
+下面讨论在奇点附近无穷次变号的例子.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.16}\BookCircled{☆}\,\textbf{例 4.5.16}\quad\ignorespaces 证明积分  $\int_0^1 \left( x \sin \frac{1}{x^2} - \frac{1}{x} \cos \frac{1}{x^2} \right) dx$  有意义.
+
+\BookLead{证 I} $1^\circ$ 对  $\int_0^1 x \sin \frac{1}{x^2} dx$ , 因当  $x \rightarrow 0$  时  $x \sin \frac{1}{x^2} \rightarrow 0$ , 故该积分为正常积分,  $x \sin \frac{1}{x^2}$  只要补充在  $x = 0$  处为 0, 则在  $[0, 1]$  上连续, 所以该积分有意义.
+
+$2^\circ$ 考虑第二项的积分. 首先
+
+\[
+\begin{aligned}
+\int_0^1\frac1{x^2}\cos\frac1{x^2}\,\mathrm{d}x
+&=-\int_0^1\cos\frac1{x^2}\,\mathrm{d}\frac1x
+ \overset{\text{令 }u=1/x}{=}\int_1^{+\infty}\cos(u^2)\,\mathrm{d}u\\
+&\overset{\text{令 }u=\sqrt t}{=}\int_1^{+\infty}\cos t\,\mathrm{d}\sqrt t
+ =\frac12\int_1^{+\infty}\frac{\cos t}{\sqrt t}\,\mathrm{d}t,\\
+\left|\int_0^A\cos t\,\mathrm{d}t\right|&\le 2,\qquad \frac1{\sqrt t}\searrow0,
+\end{aligned}
+\]
+
+根据 Dirichlet 判别法, 此积分收敛.
+
+其次, 原积分第二项  $\int_0^1 \frac{1}{x} \cos \frac{1}{x^2} dx = \int_0^1 x \cdot \frac{1}{x^2} \cos \frac{1}{x^2} dx. \int_0^1 \frac{1}{x^2} \cos \frac{1}{x^2} dx$  收敛, 因子  $x$  单调有界. 故由 Abel 判别法, 此积分收敛. 总之原积分有意义.
+
+\BookLead{证 I}I  $\int_0^1 \left( x \sin \frac{1}{x^2} - \frac{1}{x} \cos \frac{1}{x^2} \right) dx = \frac{1}{2} x^2 \sin \frac{1}{x^2} \Big|_{0^+}^1 = \frac{1}{2} \sin 1$ ,
+
+故该积分有意义.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.17}\BookCircled{☆}\,\textbf{例 4.5.17}\quad\ignorespaces 积分  $\int_0^{+\infty} \left[ \left( 1 - \frac{\sin x}{x} \right)^{-\frac{1}{3}} - 1 \right] dx$  是否收敛? 是否绝对收敛? 证明所述结论. (北京大学)
+
+\BookLead{解}
+\[
+\begin{aligned} & \int_0^{+\infty} \left[ \left( 1 - \frac{\sin x}{x} \right)^{-\frac{1}{3}} - 1 \right] dx \\ &= \int_0^1 \left( 1 - \frac{\sin x}{x} \right)^{-\frac{1}{3}} dx - \int_0^1 dx + \int_1^{+\infty} \left[ \left( 1 - \frac{\sin x}{x} \right)^{-\frac{1}{3}} - 1 \right] dx, \end{aligned}
+\]
+
+其中  $\int_0^1 \left( 1 - \frac{\sin x}{x} \right)^{-\frac{1}{3}} dx$  以  $x = 0$  为奇点,
+
+\[
+\left( 1 - \frac{\sin x}{x} \right)^{-\frac{1}{3}} = \left[ \frac{1}{3!} x^2 + o(x^2) \right]^{-\frac{1}{3}}
+\]

@@ -1,0 +1,60 @@
+\SourcePage{245}{227}
+以上全部结论,对于凹函数都有对偶结论,只要将函数值的不等式反向即得.
+
+\BookHeading{c. 凸函数的性质及应用}
+
+利用凸性,很容易获得一些不等式.
+
+\BookExample*{3.4.8} 设  $x_i > 0$  ( $i = 1, 2, \dots, n$ ), 证明:
+
+\[
+\frac{n}{\frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n}} \leq \sqrt[n]{x_1 x_2 \dots x_n} \leq \frac{x_1 + x_2 + \dots + x_n}{n},
+\]
+
+其中等号当且仅当  $x_i$  全部相等时成立.
+
+\BookLead{提示} 原式第二个不等式是 $\{x_i\}_{i=1}^n$ 的\BookLink{ex:1.1.7}{均值不等式}. 第一个不等号的两端同时取对数,可变为
+
+\[
+-\ln \frac{\frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_n}}{n} \leq \frac{1}{n} \left( -\ln \frac{1}{x_1} - \ln \frac{1}{x_2} - \dots - \ln \frac{1}{x_n} \right).
+\]
+
+从而由函数  $f(x) = -\ln x$  在  $(0, +\infty)$  上的(严格)凸性可得;右边的不等式可直接由  $g(x) = \ln x$  在  $(0, +\infty)$  上的(严格)凹性得到.
+
+\BookExample{3.4.9} 设函数  $f(x)$  在区间  $I$  为凸函数,试证:  $f(x)$  在  $I$  的任一闭子区间上有界.(华中师范大学)
+
+\BookLead{证} 设  $[a, b] \subset I$  为任一闭子区间。$a=b$ 时结论显然，以下设 $a<b$。
+
+1°(证明  $f(x)$  在  $[a, b]$  上有上界.)  $\forall x \in [a, b]$ , 取  $\lambda = \frac{x-a}{b-a} \in [0, 1]$ , 则  $x = \lambda b + (1-\lambda)a$ . 因  $f$  为凸函数,所以
+
+\[
+\begin{aligned}
+f(x)&=f[\lambda b+(1-\lambda)a]\\
+&\leq\lambda f(b)+(1-\lambda)f(a)\leq\lambda M+(1-\lambda)M=M,
+\end{aligned}
+\]
+
+其中  $M = \max\{f(a), f(b)\}$ . 即在  $[a, b]$  上有上界  $M$ .
+
+2°(证明  $f(x)$  在  $[a, b]$  上有下界.) 记  $c = \frac{a+b}{2}$  为  $a, b$  的中点,则  $\forall x \in [a, b]$ , 有关于  $c$  的对称点  $x'$ . 因  $f$  为凸函数,所以
+
+\[
+f(c) \leq \frac{f(x) + f(x')}{2} \leq \frac{1}{2}f(x) + \frac{1}{2}M,
+\]
+
+从而  $f(x) \geq 2f(c) - M \stackrel{\text{记}}{=} m$ . 即  $m$  为  $f(x)$  在  $[a, b]$  上的下界.
+
+\BookExample{3.4.10} 设  $f(x)$  为区间  $(a, b)$  内的凸函数,试证:  $f(x)$  在任一内闭区间  $[\alpha, \beta] \subset (a, b)$  上满足 Lipschitz 条件.
+
+\BookLead{证} 要证明  $f(x)$  在  $[\alpha, \beta]$  上满足 Lipschitz 条件,即要证明:  $\exists L > 0$ , 使得  $\forall x_1, x_2 \in [\alpha, \beta]$ , 有
+
+\begin{equation*}
+|f(x_1) - f(x_2)| \leq L |x_1 - x_2|.
+\BookTag{ex:3.4.10}{1}
+\end{equation*}
+
+因为  $[\alpha, \beta] \subset (a, b)$ , 故可取  $h > 0$  充分小,使得  $[\alpha - h, \beta + h] \subset (a, b)$ . 于是  $\forall x_1, x_2 \in [\alpha, \beta]$ , 若  $x_1 < x_2$ , 取  $x_3 = x_2 + h$ , 根据  $f$  的凸性,
+
+\[
+\frac{f(x_2) - f(x_1)}{x_2 - x_1} \leq \frac{f(x_3) - f(x_2)}{x_3 - x_2} \leq \frac{M - m}{h}
+\]

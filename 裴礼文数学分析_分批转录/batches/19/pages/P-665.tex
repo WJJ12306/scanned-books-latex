@@ -1,0 +1,69 @@
+\SourcePage{665}{647}
+\[
+\nabla f = \operatorname{\mathbf{grad}} f = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z} \right) = \frac{\partial f}{\partial x} \mathbf{i} + \frac{\partial f}{\partial y} \mathbf{j} + \frac{\partial f}{\partial z} \mathbf{k},
+\]
+
+其中  $\nabla$  为 Hamilton 算符,  $\mathbf{i}, \mathbf{j}, \mathbf{k}$  分别表示  $x, y, z$  轴上的单位向量。
+
+梯度是向量, 因此关于它的运算, 要遵从向量的运算法则。
+
+\BookExample{6.5.7} 设  $u = f(x, y), x = r \cos \theta, y=r\sin\theta$。在 $r>0$ 时，求证：
+
+\[
+\nabla u = \frac{\partial u}{\partial r} \mathbf{r}_0 + \frac{1}{r} \frac{\partial u}{\partial\theta} \boldsymbol{\theta}_0,
+\]
+
+其中  $\mathbf{r}_0$  和  $\boldsymbol{\theta}_0$  分别是径向与圆周方向的单位向量（如\BookLink{fig:6.5.1}{图 6.5.1}）。这里右端的偏导数取自复合函数 $u(r,\theta)=f(r\cos\theta,r\sin\theta)$。
+
+\begin{center}
+\phantomsection\label{fig:6.5.1}
+\includegraphics[width=.31\textwidth]{figures/redrawn/fig-6.5.1.pdf}\\
+图 6.5.1
+\end{center}
+
+
+\BookLead{证} 按向量的分解原理,
+
+\[
+\nabla u = (\nabla u \cdot \mathbf{r}_0) \mathbf{r}_0 + (\nabla u \cdot \boldsymbol{\theta}_0) \boldsymbol{\theta}_0.
+\]
+
+因  $\mathbf{r}_0 = (\cos \theta, \sin \theta), \boldsymbol{\theta}_0 = \left( \cos\left(\theta + \frac{\pi}{2}\right), \cos \theta \right), \nabla u = \left( \frac{\partial u}{\partial x}, \frac{\partial u}{\partial y} \right),$  故
+
+\[
+\nabla u \cdot \mathbf{r}_0 = \frac{\partial u}{\partial x} \cos \theta + \frac{\partial u}{\partial y} \sin \theta = \frac{\partial u}{\partial r},
+\]
+
+\[
+\begin{aligned}\nabla u \cdot \boldsymbol{\theta}_0 &= \frac{\partial u}{\partial x} \cos\left(\theta + \frac{\pi}{2}\right) + \frac{\partial u}{\partial y} \cos \theta \\ &= \frac{1}{r} \left[ \frac{\partial u}{\partial x} (-r \sin \theta) + \frac{\partial u}{\partial y} r \cos \theta \right] = \frac{1}{r} \frac{\partial u}{\partial\theta}.\end{aligned}
+\]
+
+从而
+
+\[
+\nabla u = \frac{\partial u}{\partial r} \mathbf{r}_0 + \frac{1}{r} \frac{\partial u}{\partial\theta} \boldsymbol{\theta}_0.
+\]
+
+梯度的等式是向量的等式，请看\BookLink{ex:6.5.8}{例 6.5.8}。
+
+\BookExample{6.5.8} 在直角坐标系  $xOy$  中引入变换
+
+\[
+x = x(u, v), y = y(u, v), \BookTag{6.5.8}{1}
+\]
+
+并将坐标系中任一点的位置向量记为  $\mathbf{r} = \mathbf{r}(u, v)$ 。若变换式中函数  $x, y$  连续可微, Jacobi 行列式  $\frac{\partial(x, y)}{\partial(u, v)} \neq 0,$  且  $\frac{\partial \mathbf{r}}{\partial u}$  与  $\frac{\partial \mathbf{r}}{\partial v}$  垂直, 试证:对任何可微函数  $F(u, v),$  其关于直角坐标 $(x,y)$ 的梯度可表示为
+
+\[
+\operatorname{\mathbf{grad}} F = \frac{1}{H_u^2} \frac{\partial F}{\partial u} \frac{\partial \mathbf{r}}{\partial u} + \frac{1}{H_v^2} \frac{\partial F}{\partial v} \frac{\partial \mathbf{r}}{\partial v}, \BookTag{6.5.8}{2}
+\]
+
+其中  $H_u = \left| \frac{\partial \mathbf{r}}{\partial u} \right|, H_v = \left| \frac{\partial \mathbf{r}}{\partial v} \right|$ . (复旦大学)
+
+\BookLead{分析} 这是一个兼有梯度计算与变量替换的问题. 式\BookLink{eq:6.5.8:2}{(2)}为向量等式. 因  $\mathbf{r} = x(u, v) \mathbf{i} + y(u, v) \mathbf{j},$  得
+
+\[
+\frac{\partial \mathbf{r}}{\partial u} = x'_u \mathbf{i} + y'_u \mathbf{j}, \quad \frac{\partial \mathbf{r}}{\partial v} = x'_v \mathbf{i} + y'_v \mathbf{j}, \quad H_u^2 = (x'_u)^2 + (y'_u)^2, \quad H_v^2 = (x'_v)^2 + (y'_v)^2.
+\]
+
+故要证明式\BookLink{eq:6.5.8:2}{(2)}, 等价于要证明

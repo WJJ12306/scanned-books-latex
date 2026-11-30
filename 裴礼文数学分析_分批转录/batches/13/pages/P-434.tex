@@ -1,0 +1,51 @@
+\SourcePage{434}{416}
+\begin{equation}
+0 < a_k < \beta - \alpha
+\BookTag{5.1.44}{1}
+\end{equation}
+
+取一  $n_0 > N$ , 对  $S_{n_0}$ , 可取充分大的正整数  $m$ , 使得  $S_{n_0} < m + \alpha$ . 因为  $S_n \rightarrow + \infty$ , 所以  $\exists n_1 > n_0 > N$ , 使得  $S_{n_1} > m + \beta (> m + \alpha > S_{n_0})$ . 于是必  $\exists n: n_0 < n < n_1$  使得  $S_n \in (m + \alpha, m + \beta)$ ,  $S_n - [S_n] \in (\alpha, \beta)$  (因为不然的话, 必存在某个  $k > N$ , 使得  $S_{k-1}\leq m+\alpha$，$S_k\geq m+\beta$ , 从而  $a_k = S_k - S_{k-1} \geq \beta-\alpha$，与\BookLink{eq:5.1.44:1}{式（1）} 矛盾.). 证毕.
+
+最后(不作重点)我们介绍一个有趣的应用.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.45}\BookCircled{※}\,\textbf{例 5.1.45}\quad 试在  $[0, 1]$  上构造一个函数, 使之在  $[0, 1]$  上单调, 在有理点上间断, 在无理点上连续.
+
+\BookLead{解}  $1^\circ$   $(0, 1)$  内全体有理点, 可排成一个序列:
+
+\begin{equation}
+\{x_n\}_{n=1}^\infty = \left\{ \frac{1}{2}, \frac{1}{3}, \frac{2}{3}, \frac{1}{4}, \frac{3}{4}, \frac{1}{5}, \frac{2}{5}, \frac{3}{5}, \frac{4}{5}, \dots \right\}
+\BookTag{5.1.45}{1}
+\end{equation}
+
+设
+
+\begin{equation}
+\sum_{n=1}^{\infty} c_n = c_1 + c_2 + c_3 + c_4 + c_5 + c_6 + \dots
+\BookTag{5.1.45}{2}
+\end{equation}
+
+是某一个正项收敛级数,  $c_n > 0 (n = 1, 2, \dots)$ .  $\forall x \in (0, 1)$ , 定义  $f(x) = \sum_{x_n<x} c_n$ . (“ $\sum_{x_n<x} \dots$ ”表示只对  $x_n < x$  的那些指标  $n$  求和。）另取 $f(0)=-1$、$f(1)=1+\sum_{n=1}^\infty c_n$。在两个端点的一侧极限分别为 $0$、$\sum_{n=1}^\infty c_n$，故两个端点也间断。
+
+ $2^\circ$   $f(x)$  是递增的. 因为  $x' < x''$  时,  $f(x') = \sum_{x_n < x'} c_n < \sum_{x_n < x''} c_n = f(x'')$ .
+
+ $3^\circ$  有理点上间断. 因为对任意有理点  $\frac{n}{m} \in (0, 1)$ , 必对应\BookLink{eq:5.1.45:1}{式（1）}中某项  $x_{n_0}$ , 于是  $f\left(\frac{n}{m} + 0\right) - f\left(\frac{n}{m} - 0\right) \geq c_{n_0} > 0$ . 因为  $\forall \varepsilon > 0$ ,  $f\left(\frac{n}{m} + \varepsilon\right)$  中必含项  $c_{n_0}$ ,  $f\left(\frac{n}{m} - \varepsilon\right)$  必不含项  $c_{n_0}$ .
+
+ $4^\circ$  无理点上连续. 因为  $\sum_{n=1}^{\infty} c_n$  收敛, 所以  $\forall \varepsilon > 0$ ,  $\exists N>0$，使得 $0<\sum_{k=N+1}^{\infty} c_k < \varepsilon$ . 在\BookLink{eq:5.1.45:1}{式（1）}中,  $x_1, x_2, \dots, x_N$  只有有限项. 如此, 对任一无理数  $x_0 \in (0, 1)$ ,  $\exists \delta > 0$  (充分小), 使得  $|x_i - x_0| \geq \delta (i = 1, 2, \dots, N)$ . 从而当  $|x - x_0| < \delta$  时,
+
+\[
+\begin{aligned}
+|f(x) - f(x_0)|&=\left| \sum_{x_n < x} c_n - \sum_{x_n < x_0} c_n \right| \\ &\leq \sum_{\min(x,x_0)\leq x_n<\max(x,x_0)} c_n \leq \sum_{|x_n - x_0| < \delta} c_n \leq \sum_{k=N+1}^{\infty} c_k < \varepsilon.
+\end{aligned}
+\]
+
+所以  $f(x)$  在  $x_0$  处连续. 由  $x_0$  的任意性, 知  $f(x)$  在  $(0, 1)$  中一切无理点上都连续.
+
+\BookHeading{四、级数问题的若干反例}
+
+\BookExample{5.1.46} 试写出一正项级数  $\sum_{n=1}^{\infty} a_n$ , 使得
+
+\[
+1) \sum_{n=1}^{\infty} a_n \text{ 收敛;} \quad 2) a_n \neq o\left(\frac{1}{n}\right). \text{ (国外赛题)}
+\]
+
+\BookLead{分析} 我们知道级数  $\sum_{n=1}^{\infty} \frac{1}{n^2}$  满足条件 1), 不满足条件 2). 而  $\sum_{n=1}^{\infty} \frac{1}{n}$  满足条件 2), 不满足条件 1). 现把两者结合起来. 我们看到, 若把  $\sum_{n=1}^{\infty} \frac{1}{n^2}$  中一部分项里的  $\frac{1}{n^2}$  换成

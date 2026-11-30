@@ -1,0 +1,55 @@
+\SourcePage{442}{424}
+\BookLead{证 II} 因  $\sum_{k=1}^{\infty} \frac{1}{2^k} = 1$  收敛, (根据 Cauchy 准则)  $\forall \varepsilon > 0, \exists N_1 > 0$  使得当  $n-2 > m > N_1$  时, 有
+
+\begin{equation}
+\sum_{k=m}^{n-2} \frac{1}{2^k} < \frac{\varepsilon}{2 \ln 2}
+\BookTag{5.1.57.ex1}{1}
+\end{equation}
+
+另由  $\lim_{k \rightarrow \infty} \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) = 0$  知:对上述  $\varepsilon > 0, \exists N_2 > 0,$  当  $k > N_2$  时, 有
+
+\begin{equation}
+\ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \leq \frac{\varepsilon}{2}
+\BookTag{5.1.57.ex1}{2}
+\end{equation}
+
+令  $N = \max \{N_1, N_2\},$  取定 $m>N$，当 $n>m+N+2$ 时,
+
+\begin{equation}
+\begin{aligned}
+\sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \\ &= \sum_{k=1}^{n-m-1} \frac{1}{2^{n-1-k}} \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \\ &\quad + \sum_{k=n-m}^{n-2} \frac{1}{2^{n-1-k}} \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \overset{\text{记}}{=} I_1 + I_2
+\end{aligned}
+\BookTag{5.1.57.ex1}{3}
+\end{equation}
+
+其中
+
+\[
+\begin{aligned} I_1 &= \sum_{k=1}^{n-m-1} \frac{1}{2^{n-1-k}} \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \leq \ln 2 \sum_{k=1}^{n-m-1} \frac{1}{2^{n-1-k}} \\ &= \ln 2 \sum_{k=m}^{n-2} \frac{1}{2^k} \stackrel{\text{\BookLink{eq:5.1.57.ex1:1}{式（1）}}}{\leq} \ln 2 \cdot \frac{\varepsilon}{2 \ln 2} = \frac{\varepsilon}{2}, \\ I_2 &= \sum_{k=n-m}^{n-2} \frac{1}{2^{n-1-k}} \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \stackrel{\text{\BookLink{eq:5.1.57.ex1:2}{式（2）}}}{\leq} \frac{\varepsilon}{2} \sum_{k=n-m}^{n-2} \frac{1}{2^{n-1-k}} \\ &< \frac{\varepsilon}{2} \sum_{k=1}^{\infty} \frac{1}{2^k} = \frac{\varepsilon}{2}. \end{aligned}
+\]
+
+代回\BookLink{eq:5.1.57.ex1:3}{式（3）}, 得  $\sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) = I_1 + I_2 < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.$  (证毕.)
+
+\BookUnit{5.1}
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{5.1.1} 设  $k, i, j$  都是自然数, 且  $k = i + j$ , 试求级数  $\sum_{n=1}^{\infty} \frac{1}{(kn - i)(kn + j)}$  的和.
+
+\BookLead{提示} 通项  $= \frac{1}{k} \left( \frac{1}{kn - i} - \frac{1}{kn + j} \right)$  (连锁消去法).
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{5.1.2} 设  $\{a_n\}$  为等差数列,  $a_{n+1} - a_n = d > 0$  ( $n = 1, 2, \dots$ ),  $m$ 为一正整数，并设各项 $a_n\ne0$，计算
+
+\[
+S = \sum_{n=1}^{\infty} \frac{1}{a_n \cdot a_{n+1} \cdot \dots \cdot a_{n+m}}. \quad \left\langle \frac{1}{md \cdot a_1 \cdot a_2 \cdot \dots \cdot a_m} \right\rangle
+\]
+
+\BookLead{提示} 类似上题, 先对通项使用拆分法, 然后, 再用连锁消去法. 通项  $= \frac{1}{md} \left( \frac{a_{n+m} - a_n}{a_n \cdot a_{n+1} \cdot \dots \cdot a_{n+m}} \right)$ .
+
+\BookLead{再提示}  $\sum_{n=1}^{\infty} \frac{1}{a_n \cdot a_{n+1} \cdot \dots \cdot a_{n+m}}$ 
+
+\[
+\begin{aligned} &= \frac{1}{md} \sum_{n=1}^{\infty} \frac{a_{n+m} - a_n}{a_n \cdot a_{n+1} \cdot \dots \cdot a_{n+m}} \\ &= \lim_{N \rightarrow \infty} \frac{1}{md} \sum_{n=1}^N \left( \frac{1}{a_n \cdot a_{n+1} \cdot \dots \cdot a_{n+m-1}} - \frac{1}{a_{n+1} \cdot \dots \cdot a_{n+m}} \right) \\ &= \lim_{N \rightarrow \infty} \frac{1}{md} \left( \frac{1}{a_1 \cdot a_2 \cdot \dots \cdot a_m} - \frac{1}{a_{N+1} \cdot \dots \cdot a_{N+m}} \right) = \frac{1}{md} \frac{1}{a_1 \cdot a_2 \cdot \dots \cdot a_m}. \end{aligned}
+\]
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{5.1.3} 证明级数  $1 + \frac{1}{\sqrt{3}} - \frac{1}{\sqrt{2}} + \frac{1}{\sqrt{5}} + \frac{1}{\sqrt{7}} - \frac{1}{\sqrt{4}} + \frac{1}{\sqrt{9}} + \frac{1}{\sqrt{11}} - \frac{1}{\sqrt{6}} + \dots$  发散到  $+\infty$ . (吉林大学)
+
+\BookLead{提示}  $S_{3n} = \sum_{k=1}^n \left( \frac{1}{\sqrt{4k-3}} + \frac{1}{\sqrt{4k-1}} - \frac{1}{\sqrt{2k}} \right) \rightarrow +\infty$  (当  $n \rightarrow \infty$  时).

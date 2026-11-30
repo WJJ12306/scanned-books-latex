@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=8.4mm,y=8.0mm]
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{.78+.51*#1+.112*(#1-.74)*(#1-2.65)*(#1-5.68)}}
+\draw[axis] (-.32,0) -- (6.38,0) node[right] {$x$};
+\draw[axis] (0,-.61) -- (0,4.23) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=.74:5.68,samples=75] plot (\x,{fx(\x)});
+\draw[edge line] (.74,{fx(.74)}) -- (5.68,{fx(5.68)});
+\foreach \x/\l in {.74/a,1.58511/\xi_1,2.65/c,4.46155/\xi_2,5.68/b}{
+ \draw[guide] (\x,0) -- (\x,{fx(\x)});
+ \node[below] at (\x,0) {$\l$};
+}
+\node[below right] at (.74,{fx(.74)}) {$M$};
+\node[above] at (2.65,{fx(2.65)}) {$R$};
+\node[above] at (5.68,{fx(5.68)}) {$P$};
+\end{tikzpicture}
+\end{document}

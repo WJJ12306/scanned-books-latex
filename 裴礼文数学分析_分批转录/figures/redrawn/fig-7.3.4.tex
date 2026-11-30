@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.4mm,y=9.4mm]
+% Illustrative R=2.2; 4x²+y²=epsilon², drawn with epsilon=.64.
+\draw[axis] (-1.55,0)--(3.72,0) node[right] {$x$};
+\draw[axis] (0,-2.4)--(0,2.51) node[above] {$y$};
+\draw[curve,direction=.13] (1,0) circle[radius=2.2];
+\draw[curve,direction=.78] plot[domain=0:-360,samples=80] ({.32*cos(\x)},{.64*sin(\x)});
+\node[above right] at (2.55,1.55) {$C$};
+\node[above right] at (.17,.48) {$\Gamma_\epsilon$};
+\node[below left] at (0,0) {$O$};
+\xtick{1}{1}
+\end{tikzpicture}
+\end{document}

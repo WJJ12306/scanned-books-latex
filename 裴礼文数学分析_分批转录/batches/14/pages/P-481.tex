@@ -1,0 +1,41 @@
+上非一致连续”\SourceBoundary{481}{463}。因为：一方面，当 $n,m$ 充分大时，$|x_n-x_m|$ 可以任意小；但另一方面，利用 $\zeta(x_n)\to+\infty$，固定一个充分大的 $n$，将 $m>n$ 取得足够大时，可使得 $|\zeta(x_n)-\zeta(x_m)|$ 任意大，与一致连续相矛盾。
+
+\BookLead{证} 令 $s_n=\displaystyle\sum_{k=1}^n\frac1k$，则 $\displaystyle\lim_{n\to\infty}s_n=+\infty$（\BookLink{ex:1.2.10}{例 1.2.10}）。
+
+因 $\displaystyle\lim_{x\to1^+}\sum_{k=1}^n\frac1{k^x}=\sum_{k=1}^n\frac1k=s_n$，故可取 $x_n\in\left(1,1+\frac1n\right)$，使得 $s_n-1<\displaystyle\sum_{k=1}^n\frac1{k^{x_n}}<s_n+1$。如此，一方面，$\{x_n\}$ 收敛；另一方面，$\zeta(x_n)=\displaystyle\sum_{k=1}^{\infty}\frac1{k^{x_n}}>\sum_{k=1}^{n}\frac1{k^{x_n}}>s_n-1\to+\infty$（$n\to\infty$）。如提示所述，这表明函数 $\zeta(x)$ 在 $(1,+\infty)$ 内非一致连续。
+
+\BookExample*{5.2.47} 设 $f(x)$ 在 $(-\infty,+\infty)$ 内有任意阶导数，级数
+\[
+\begin{aligned}
+&\cdots+f^{(n)}(x)+\cdots+f''(x)+f'(x)+f(x)+\int_0^x f(t_1)\,dt_1\\
+&\quad+\int_0^x dt_2\int_0^{t_2}f(t_1)\,dt_1+\cdots
++\int_0^x dt_n\int_0^{t_n}dt_{n-1}\cdots\int_0^{t_2}f(t_1)\,dt_1+\cdots
+\end{aligned}
+\]
+按两个方向在 $(-\infty,+\infty)$ 内一致收敛。试求级数的和函数 $F(x)$。（同济大学）
+
+\BookLead{解} $f(x)$ 有各阶导数，自然各阶导数都连续。该级数逐项求导之后的级数仍是它自己，因而一致收敛，满足\BookLink{thm:5.2:derivative}{逐项求导三条件}，所以 $F'(x)=F(x)$。于是 $\bigl(e^{-x}F(x)\bigr)'=0$，即
+\[
+F(x)=C_1e^x\quad(\text{其中 }C_1\text{ 为常数}),
+\]
+令 $x=0$，知 $C_1=f(0)+f'(0)+\cdots+f^{(n)}(0)+\cdots$。
+
+\BookLead{注} 逐项求导定理中的条件只是充分的，有时条件不满足，还可利用导数定义证明和函数的可微性。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.2.48}\ensuremath{\ast}\,\textbf{例 5.2.48}\quad 设 $\{a_n\}$ 是将区间 $[0,1]$ 上全体有理点各列一次所得的数列，$u_n(x)$ 在 $[0,1]$ 上一致地满足 Lipschitz 条件，即：$\exists\,L>0$，使得 $\forall\,x_1,x_2\in[0,1]$，有
+\begin{equation}
+|u_n(x_1)-u_n(x_2)|\leq L|x_1-x_2|\quad(\forall\,n\in\mathbb N).
+\BookTag{5.2.48}{1}
+\end{equation}
+又设 $u_n(0)=0$，$u_n(x)$ 只在 $a_n$ 处无导数（$n=1,2,\dots$），在 $[0,1]$ 其他地方有导数（端点处指单侧导数）。试证：$f(x)=\displaystyle\sum_{n=1}^{\infty}\dfrac{u_n(x)}{2^n}$ 在 $[0,1]$ 上连续；在 $[0,1]$ 的有理点上不可导，无理点上可导，且导数
+\[
+f'(x)=\sum_{n=1}^{\infty}\frac{u_n'(x)}{2^n}.
+\]
+注意，由于有理点的稠密性，本题不能使用逐项求导的定理。
+
+\BookLead{证} $1^\circ$ 由\BookLink{eq:5.2.48:1}{式（1）}可知 $u_n(x)$ 在 $[0,1]$ 上连续且等度连续，现证它们一致有界。事实上，$\forall\,x\in[0,1]$，
+\[
+|u_n(x)|\leq|u_n(x)-u_n(0)|+|u_n(0)|
+\leq L|x-0|+0\leq L\quad(\forall\,n\in\mathbb N).
+\]
+$2^\circ$ 由于 $\left|\dfrac{u_n(x)}{2^n}\right|\leq\dfrac{L}{2^n}$，且 $\displaystyle\sum_{n=1}^{\infty}\dfrac{L}{2^n}$ 收敛，所以级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{u_n(x)}{2^n}$ 在 $[0,1]$ 上一致收敛，%

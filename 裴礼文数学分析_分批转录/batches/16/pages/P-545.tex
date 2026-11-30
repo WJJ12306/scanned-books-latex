@@ -1,0 +1,42 @@
+\SourcePage{545}{527}
+故  $H(x) \sim \frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2 \cos nx$ 。
+
+2) 因  $f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n \cos nx$ , 由 Bessel 不等式 （见\BookLink{note:5.4.20:bessel}{例 5.4.20 之注}） 知  $\frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2$  收敛, 于是由  $|a_n^2 \cos nx| \leq a_n^2$ ,  $\forall x \in \mathbf{R}$  知级数  $\frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2 \cos nx$  在  $(-\infty, +\infty)$  内一致收敛. 记和函数为  $S(x)$ , 如此  $S(x)$  连续, 且  $S(x) = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2 \cos nx$  是  $S(x)$  的 Fourier 级数. 即  $H(x), S(x)$  两连续函数有相同的 Fourier 级数, 因此  $H(x) \equiv S(x)$ , 即  $\frac{a_0^2}{2} + \sum_{n=1}^{\infty} a_n^2 \cos nx \xrightarrow{\text{一致收敛}} H(x)$ 。
+
+\BookHeading{b. 求 Fourier 展开式的一些其他方法}
+
+\BookExample*{5.4.13} 已知  $f(x) = x$  在  $(-\pi, \pi)$  上的 Fourier 展开式为
+
+\[
+x = \sum_{n=1}^{\infty} \frac{2(-1)^{n-1}}{n} \sin nx, \quad |x| < \pi. \BookTag{5.4.13}{1}
+\]
+
+试求函数  $\varphi(x) = x \sin x$  在  $[-\pi, \pi]$  上的 Fourier 展开式。
+
+\BookLead{解} 利用三角公式，由\BookLink{eq:5.4.13:1}{（1）}得
+
+\[
+\begin{aligned} x \sin x &= \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n} 2 \sin nx \sin x \\ &= 1 - \frac{\cos x}{2} + 2 \sum_{n=2}^{\infty} \frac{(-1)^{n-1}}{n^2 - 1} \cos nx \quad (|x| < \pi). \end{aligned}
+\]
+
+所得级数的余弦系数为 $O(n^{-2})$，所以它在 $[-\pi,\pi]$ 上一致收敛，且和函数连续。因而在 $x=\pm\pi$ 时仍等于 $x\sin x$。在 $[-\pi,\pi]$ 上逐项积分可验证各项系数，故为 Fourier 展开式。
+
+值得注意的是:上例使用的方法,具有普遍性. 我们有
+
+\BookExample{5.4.14} 设  $f(x)$  有如下的 Fourier 级数:
+
+\[
+f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n \cos nx+b_n\sin nx).
+\]
+
+试证:将级数逐项乘以  $\sin x$ , 可得  $f(x) \sin x$  的 Fourier 级数:
+
+\[
+f(x) \sin x \sim \frac{b_1}{2} + \sum_{n=1}^{\infty} \left( \frac{b_{n+1} - b_{n-1}}{2} \cos nx + \frac{a_{n-1} - a_{n+1}}{2} \sin nx \right).
+\]
+
+\BookLead{证} 逐项乘  $\sin x$  之后, 利用三角公式可得
+
+\[
+\begin{aligned} & \frac{a_0}{2} \sin x + \sum_{n=1}^{\infty} a_n \frac{1}{2} [\sin(n+1)x - \sin(n-1)x] + \\ & \sum_{n=1}^{\infty} b_n \frac{1}{2} [\cos(n-1)x - \cos(n+1)x] \\ &= \frac{a_0}{2} \sin x + \frac{1}{2} \sum_{n=2}^{\infty} a_{n-1} \sin nx - \frac{1}{2} \sum_{n=1}^{\infty} a_{n+1} \sin nx - \end{aligned}
+\]

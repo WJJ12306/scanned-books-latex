@@ -1,0 +1,47 @@
+\SourcePage{390}{372}
+\[
+\begin{aligned}
+&\leq \left| \int_a^A f(x) g(nx) dx - \frac{1}{T} \int_0^T g(x) dx \int_a^A f(x) dx \right| + \\
+&\quad \left| \int_A^{+\infty} f(x) g(nx) dx \right| + \frac{1}{T} \left| \int_0^T g(x) dx \right| \left| \int_A^{+\infty} f(x) dx \right| \\
+&\leq \left| \int_a^A f(x) g(nx) dx - \frac{1}{T} \int_0^T g(x) dx \int_a^A f(x) dx \right| + \\
+&\quad M \int_A^{+\infty} |f(x)| dx + \frac{1}{T} \left| \int_0^T g(x) dx \right| \int_A^{+\infty} |f(x)| dx.
+\end{aligned}
+\]
+
+(因  $g(x)$  有界,  $\exists M > 0$  使得  $|g(x)| \leq M$ .) 由于  $f(x)$  绝对可积, 故当  $A$  充分大时, 可使上式第二、三项任意小. 然后, 将  $A$  固定, 令  $n$  充分大, 因该命题对于正常积分已成立(见\BookLink{ex:4.1.10}{例 4.1.10}), 故当  $n$  充分大时, 第一项亦可任意小. 命题获证.
+
+请读者写出简明严格的证明.
+
+\BookExample{4.5.33} 设  $\varphi(x)$  为有界周期函数, 周期为  $T$ , 且  $\frac{1}{T} \int_0^T \varphi(x) dx = C$ , 试证:
+
+\begin{equation}
+\lim_{n \rightarrow \infty} n \int_n^{+\infty} \frac{\varphi(t)}{t^2} dt = C.
+\BookTag{ex:4.5.33}{1}
+\end{equation}
+
+\BookLead{证} I (利用\BookLink{ex:4.5.32}{上例}结果.)
+
+\[
+\begin{aligned}
+n \int_n^{+\infty} \frac{\varphi(t)}{t^2} dt &= \int_n^{+\infty} \frac{\varphi\left(n \cdot \frac{t}{n}\right) d\left(\frac{t}{n}\right)}{\left(\frac{t}{n}\right)^2} \overset{\text{令 }u=t/n}{=}\int_1^{+\infty} \frac{1}{u^2} \varphi(nu) du \\
+&\rightarrow \frac{1}{T} \int_0^T \varphi(x) dx \int_1^{+\infty} \frac{du}{u^2} = C \quad (\text{当 } n \rightarrow \infty \text{ 时}).
+\end{aligned}
+\]
+
+\BookLead{证} II (利用积分第二中值定理: 若  $f(x)$  在  $[a, b]$  上可积,  $g(x)$  单调减小, 且  $g(b) \geq 0$ , 则  $\exists \xi \in [a, b]$  使得  $\int_a^b f(x) g(x) dx = g(a+0) \int_a^\xi f(x) dx$ .)
+
+注意到  $n \int_n^{+\infty} \frac{dt}{t^2} = 1$ , 知  $C = n \int_n^{+\infty} \frac{Cdt}{t^2}$ . 故只要证明  $\lim_{n \rightarrow \infty} n \int_n^{+\infty} \frac{\varphi(t) - C}{t^2} dt = 0$ .
+
+根据已知条件,  $\int_n^A (\varphi(t) - C) dt$  对 $n,A$ 有统一上界（周期积分为零，只剩一个不满周期的积分），即  $\exists M > 0$  使得  $\left| \int_n^A (\varphi(t) - C) dt \right| \leq M$ .
+
+于是利用第二中值定理,
+
+\[
+\left| n \int_n^A \frac{\varphi(t) - C}{t^2} dt \right| = n \cdot \frac{1}{n^2} \left| \int_n^\xi (\varphi(t) - C) dt \right| \leq \frac{M}{n} \quad (\forall A > n),
+\]
+
+从而  $\left| n \int_n^{+\infty} \frac{\varphi(t) - C}{t^2} dt \right| \leq \frac{M}{n}$ . 此式对每个固定的  $n$  都成立, 令  $n \rightarrow +\infty$ , 取极限, 知式\BookLink{eq:ex:4.5.33:1}{（1）}成立.
+
+\BookHeading{（利用两边夹法则）}
+
+\BookExample{4.5.34} 设  $\varphi(x)$  连续,  $\lim_{x \rightarrow +\infty} \varphi(x) = 1$ , 记  $\psi(x) = \int_x^{+\infty} \frac{\varphi(t) dt}{t^{1+\alpha}} \quad (\alpha > 0)$ . 求

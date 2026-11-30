@@ -1,0 +1,55 @@
+\SourcePage{225}{207}
+\[
+= \frac{1}{1! 2! \cdots (k-1)!} \cdot \begin{vmatrix} 1 & 1 & 1 & \cdots & 1 \\ 1 & 2 & 2^2 & \cdots & 2^{k-1} \\ 1 & 3 & 3^2 & \cdots & 3^{k-1} \\ \vdots & \vdots & \vdots & & \vdots \\ 1 & k & k^2 & \cdots & k^{k-1} \end{vmatrix} = 1.
+\]
+
+(其中后一行列式是著名的 Vandermonde 行列式, 它的值为 $1! 2! \cdots (k-1)!$ .) 故从\BookLink{eq:ex:3.3.12:2}{方程组（2）}, 可把 $f'(x), f''(x), \cdots, f^{(k-1)}(x)$ 写成 $f(x+m)$ ( $m = 1, 2, \cdots, k$ ) 与 $f^{(k)}(\xi_m)$ ( $m = 1, 2, \cdots, k$ ) 的线性组合. 至此, 我们只要证明 $\lim_{x \rightarrow +\infty} x^\alpha f(x+m) = \lim_{x \rightarrow +\infty} x^\alpha f^{(k)}(\xi_m) = 0$ ( $m = 1, 2, \cdots, k$ ) 即可. 事实上, 设 $x \leq t \leq x+k$ , 则
+
+\[
+\begin{aligned} \lim_{x \rightarrow +\infty} x^\alpha f^{(i)}(t) &= \lim_{x \rightarrow +\infty} \left( \frac{x}{t} \right)^\alpha t^\alpha f^{(i)}(t) = \lim_{x \rightarrow +\infty} \left( \frac{x}{t} \right)^\alpha \cdot \lim_{t\to+\infty}t^\alpha f^{(i)}(t) \\ &= 1 \cdot 0 = 0 (i = 0, k). \end{aligned}
+\]
+
+在此式中令 $t = x+m, i=0$ 和 $t = \xi_m, i=k$ , 则得
+
+\[
+\lim_{x \rightarrow +\infty} x^\alpha f(x+m) = \lim_{x \rightarrow +\infty} x^\alpha f^{(k)}(\xi_m) = 0 (m = 1, 2, \cdots, k).
+\]
+
+证毕.
+
+\BookHeading{六、中值点的极限}
+
+\par\medskip\BookFirstLine *\,\phantomsection\label{ex:3.3.13}\textbf{例 3.3.13}\quad 设 $n\geq2$，且
+
+1) $f(x)$ 在 $(x_0 - \delta, x_0 + \delta)$ 内是 $n$ 阶连续可微函数, 此处 $\delta > 0$ ;
+2) 当 $k = 2, 3, \cdots, (n-1)$ 时, 有 $f^{(k)}(x_0) = 0$ , 但是 $f^{(n)}(x_0) \neq 0$ ;
+3) 当 $0 \neq |h| < \delta$ 时, 有
+
+\begin{equation*}
+\frac{f(x_0+h) - f(x_0)}{h} = f'(x_0 + h \cdot \theta(h)) (0 < \theta(h) < 1).
+\BookTag{ex:3.3.13}{1}
+\end{equation*}
+
+证明: $\lim_{h \rightarrow 0} \theta(h) = \sqrt[n-1]{\frac1n}$ . (西安电子科技大学)
+
+\BookLead{证} 我们要设法从\BookLink{eq:ex:3.3.13:1}{式（1）}中解出 $\theta(h)$ . 为此, 我们将\BookLink{eq:ex:3.3.13:1}{式（1）}左端的 $f(x_0+h)$ 及右端的 $f'(x_0+h \cdot \theta(h))$ 在 $x_0$ 处展开. 注意条件 2), 知 $\exists \theta_1, \theta_2 \in (0, 1)$ 使得
+
+\[
+f(x_0+h) = f(x_0) + hf'(x_0) + \frac{h^n}{n!} f^{(n)}(x_0 + \theta_1 h),
+\]
+
+\[
+f'(x_0+h\theta(h)) = f'(x_0) + \frac{h^{n-1} \cdot (\theta(h))^{n-1}}{(n-1)!} f^{(n)}(x_0 + \theta_2 h\theta(h)).
+\]
+
+于是, \BookLink{eq:ex:3.3.13:1}{式（1）}变成
+
+\[
+f'(x_0) + \frac{h^{n-1}}{n!} f^{(n)}(x_0 + \theta_1 h) = f'(x_0) + \frac{h^{n-1} \cdot (\theta(h))^{n-1}}{(n-1)!} f^{(n)}(x_0 + \theta_2 h \cdot \theta(h)),
+\]
+
+从而
+
+\[
+\theta(h) = \sqrt[n-1]{\frac{f^{(n)}(x_0 + \theta_1 h)}{n \cdot f^{(n)}(x_0 + \theta_2 h\theta(h))}}.
+\]

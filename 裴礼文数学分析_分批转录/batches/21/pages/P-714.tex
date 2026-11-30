@@ -1,0 +1,50 @@
+\SourcePage{714}{696}
+\[
+\begin{aligned}
+ &= \frac{1}{\Gamma(m)} \int_0^{+\infty} t^{m-1} \frac{t}{\alpha^2 + t^2} dt \overset{t=\alpha\tan u}{=}\frac{\alpha^{m-1}}{\Gamma(m)} \int_0^{\frac{\pi}{2}} \tan^m u \, du \\
+ &= \frac{1}{\Gamma(m)} \cdot \frac{\pi \alpha^{m-1}}{2 \cos \frac{m\pi}{2}} \quad (\alpha > 0).
+ \end{aligned}
+\]
+
+说明式\BookLink{eq:ex:7.1.54:2}{(2)}的换序：先截断 $x$ 至 $[0,R]$，绝对值的二重积分不超过 $\Gamma(m)\int_0^R x^{-m}\,dx$，故可以换序。再令 $R\to+\infty$，内积分 $\int_0^R e^{-tx}\cos(\alpha x)\,dx$ 的绝对值不超过 $\min\{2/|\alpha|,1/t\}$。乘以 $t^{m-1}$ 后可积，故可取极限。最后一步等式可重复\BookLink{ex:7.1.52}{例 7.1.52}中式\BookLink{eq:ex:7.1.52:3}{(3)}的步骤得到。被积函数对 $\alpha$ 为偶函数，$\alpha<0$ 时只须将结果中的 $\alpha$ 换为 $|\alpha|$。
+
+\BookExample{7.1.55} 已知  $0 \leq h < 1$ , 正整数  $n \geq 3$ . 证明：
+
+\[
+\int_0^h (1-t^2)^{\frac{n-3}{2}} dt \geq \frac{\sqrt{\pi}}{2} \frac{\Gamma\left(\frac{n-1}{2}\right)}{\Gamma\left(\frac{n}{2}\right)} h.
+\]
+
+(中国科学技术大学)
+
+\BookLead{解} $h=0$ 时等式成立。设 $h>0$。
+\[
+\begin{aligned}
+ & \int_0^h (1-t^2)^{\frac{n-3}{2}} dt \overset{t=hu}{=}\int_0^1 h(1-h^2 u^2)^{\frac{n-3}{2}} du \\
+ & \geq h \int_0^1 (1-u^2)^{\frac{n-3}{2}} du \quad (\text{再表示成 Euler 积分}) \\
+ &\overset{u=\sin\theta}{=}h\int_0^{\frac{\pi}{2}} \cos^{n-3} \theta \cos \theta d\theta \\
+ & = \frac{h}{2} B\left(\frac{1}{2}, \frac{n-1}{2}\right) = \frac{\sqrt{\pi}}{2} \frac{\Gamma\left(\frac{n-1}{2}\right)}{\Gamma\left(\frac{n}{2}\right)} h.
+ \end{aligned}
+\]
+
+\BookExample{7.1.56} 证明： $\lim_{n \rightarrow \infty} \int_0^{+\infty} e^{-x^n} dx = 1$ .
+
+\BookLead{证}
+\[
+\begin{aligned}
+ &\int_0^{+\infty} e^{-x^n} dx = \int_0^{+\infty} \frac{1}{n} t^{\frac{1}{n}-1} e^{-t} dt = \frac{1}{n} \Gamma\left(\frac{1}{n}\right) \\
+ & = \Gamma\left(\frac{1}{n} + 1\right) \rightarrow \Gamma(1) = 1 \quad (\text{当 } n \rightarrow \infty \text{ 时}) \quad (\text{因 } \Gamma(t) \text{ 连续}).
+ \end{aligned}
+\]
+
+\BookHeading{d. 余元公式的利用}
+
+ $\Gamma$ 函数和 B 函数都有余元公式,其突出特点是把含 Euler 积分的式子写成了初等函数,这在一般情况下是办不到的. 上面已见到了它们的应用,下面举例进一步说明它们的用途.
+
+\BookExample{7.1.57} 计算积分  $I = \int_0^1 \frac{dx}{\sqrt[n]{1-x^n}} \quad (n>1)$。当 $0<n\le1$ 时，积分发散。
+
+\BookLead{解} 令 $x^n=t$，则
+\[
+I = \frac{1}{n} \int_0^1 t^{\frac{1-n}{n}} (1-t)^{-\frac{1}{n}} dt = \frac{1}{n} B\left(\frac{1}{n}, 1 - \frac{1}{n}\right) = \frac{\pi}{n \sin \frac{\pi}{n}}.
+\]
+
+\BookExample{7.1.58} 计算积分  $\int_0^{+\infty} \frac{x^{m-1}}{1+x^n} dx \quad (n > m > 0)$ .

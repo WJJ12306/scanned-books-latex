@@ -1,0 +1,38 @@
+\SourceBoundary{397}{379}
+$\int_0^{+\infty} f(x) dx$  和  $\int_0^{+\infty} g(x) dx$  发散. 如果定义:  $h(x) = \min\{g(x), f(x)\}, x \in [0, +\infty)$ . 问  $\int_0^{+\infty} h(x) dx$  是否一定发散?为什么?(北京大学)
+
+\BookLead{提示} (否!) 因为  $\int_0^{+\infty} \frac{1}{(1+x)^2} dx$  收敛, 只要构造两个非负、连续、递减函数  $g$  和  $f$ , 使得  $\int_0^{+\infty} f(x) dx$  和  $\int_0^{+\infty} g(x) dx$  发散, 且  $h(x) = \min\{g(x), f(x)\} = \frac{1}{(1+x)^2}$ , 就可作为反例, 说明命题不成立.
+
+\BookLead{再提示} 如\BookLink{fig:4.5.4}{图 4.5.4}所示, 作阶梯函数, 让  $f(x), g(x)$  同时从点  $A$  出发, 一个走折线另一个走曲线, 每下一步台阶, 两者交换一次(即:走折线改走曲线, 走曲线改走折线). 这样下去, 直到  $+\infty$ . 让每步台阶的下方图形面积大于某一固定的正数  $\epsilon_0 > 0$ .
+
+例如取  $\epsilon_0 = \frac{1}{2}$ , 只需台面足够宽(即  $BC$  足够长），总能使（线段 $BC$）下方图形面积大于 $\epsilon_0=\frac12$。
+
+\begin{center}
+\phantomsection\label{fig:4.5.4}
+\includegraphics[width=.50\linewidth]{figures/redrawn/fig-4.5.4.pdf}\par
+图 4.5.4
+\end{center}
+
+以  $BCD$  作为一步台阶的代表, 如点
+
+\[
+B\left(x_n, \frac{1}{(1+x_n)^2}\right), C\left(x'_{n+1}, \frac{1}{(1+x_n)^2}\right), D\left(x_{n+1}, \frac{1}{(1+x_{n+1})^2}\right) (n = 1, 2, \dots).
+\]
+
+当  $x_n$  确定后, 令  $x'_{n+1} > \frac{1}{2}(1+x_n)^2 + x_n$ , 则  $BC$  下方图形的面积:
+
+\[
+\int_{x_n}^{x'_{n+1}} \frac{1}{(1+x_n)^2} dx = (x'_{n+1} - x_n) \frac{1}{(1+x_n)^2} \geq \frac{1}{2}.
+\]
+
+然后取  $x_{n+1} = x'_{n+1} + m$  ( $m > 0$ ) ( $n = 1, 2, \dots$ ), 在 $(x'_{n+1},x_{n+1})$ 段以直线连接。由于 $1/(1+x)^2$ 为凸函数，斜段始终在曲线上方，折线连续且非增。 于是,  $\forall A > 0$ ,  $\int_A^{+\infty} f(x) dx > \frac{1}{2}$ ; 同样,  $\int_A^{+\infty} g(x) dx > \frac{1}{2}$ . 故  $\int_0^{+\infty} f(x) dx$  和  $\int_0^{+\infty} g(x) dx$  发散. 但是,  $\int_0^{+\infty} \min\{f(x), g(x)\} dx = \int_0^{+\infty} \frac{dx}{(1+x)^2}$  收敛.
+
+这就说明:若  $\int_0^{+\infty} f(x) dx$  和  $\int_0^{+\infty} g(x) dx$  发散, 不能保证  $\int_0^{+\infty} \min\{g(x), f(x)\} dx$  一定发散.
+
+\BookLead{点评} 此题曾引起网友们的广泛关注, 大家的表达方式虽然不同, 但本质上惊人地一致. 如果您学过级数, 不妨考虑将本题离散化, 写出级数的相应结果.
+
+\BookNewExample{4.5.46} 假设  $f(x) > 0$ , 积分  $\int_1^{+\infty} f(x) dx$  收敛. 试证:  $\int_1^{+\infty} (f(x))^{1-\frac{1}{x}} dx$  收敛.
+
+\BookLead{提示} 利用\BookLink{ex:4.4.9}{例 4.4.9}的不等式进行放大, 使放大后的积分收敛.
+
+\BookLead{再提示}  $\forall b > 0$ ,

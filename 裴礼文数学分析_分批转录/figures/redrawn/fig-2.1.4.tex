@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9mm,y=8.2mm]
+\coordinate (A) at (1.38,1.25);
+\coordinate (B) at (5.24,2.18);
+\coordinate (C) at (3.52,3.62);
+\draw[axis] (-.25,0) -- (6.77,0) node[right] {$x$};
+\draw[axis] (0,-.28) -- (0,5.08) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[edge line] (0,4.55) node[left] {$F$} -- (5.96,4.55) -- (5.96,0);
+\path[region] (A) -- (2.61,{1.25+(2.61-1.38)*2.37/2.14}) --
+ (2.61,{1.25+(2.61-1.38)*.93/3.86}) -- cycle;
+\path[hatch] (A) -- (2.61,{1.25+(2.61-1.38)*2.37/2.14}) --
+ (2.61,{1.25+(2.61-1.38)*.93/3.86}) -- cycle;
+\draw[curve] (A) node[left] {$A$} -- (B) node[right] {$B$} -- (C) node[above right] {$C$} -- cycle;
+\draw[axis] (.54,1.55) -- (.54,3.15) node[right] {$\mathbf Z$};
+\foreach \x/\y/\labeltext in {1.38/1.25/a,2.61/2.612/x,3.02/3.066/{x'},3.35/3.432/{x''},5.24/2.18/b}{
+ \draw[guide] (\x,0) -- (\x,\y);
+ \node[below] at (\x,0) {$\labeltext$};
+}
+\end{tikzpicture}
+\end{document}

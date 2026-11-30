@@ -1,0 +1,48 @@
+\SourceBoundary{051}{33}$a_{n_0}\le a$（因 $\forall n,\ a_n>0$）。故
+\begin{equation*}
+0<a-\varepsilon<a_{n_0}=(a_{n_0}^n)^{\frac1n}
+\overset{\text{当 $n>n_0$ 时}}{<}\left(\sum_{k=1}^n a_k^n\right)^{\frac1n}
+\le(na^n)^{\frac1n}=a\sqrt[n]n.
+\BookTag{exercise:ex:1.3.11:1}{1}
+\end{equation*}
+另由 $1=\sqrt[n]1<\sqrt[n]n<\sqrt[n]{n+1}
+\xrightarrow{\text{\BookLink{ex:1.2.1}{例 1.2.1}}}1$，或由\BookLink{ex:1.3.10}{例 1.3.10} 中 \BookLink{part:1.3.10:4}{4）}的方法，知 $\lim_{n\to\infty}\sqrt[n]n=1$。
+因此在\BookLink{eq:exercise:ex:1.3.11:1:1}{式（1）}中令 $n\to\infty$，得
+\[
+a-\varepsilon\le\liminf_{n\to\infty}\left(\sum_{k=1}^n a_k^n\right)^{\frac1n}
+\le\limsup_{n\to\infty}\left(\sum_{k=1}^n a_k^n\right)^{\frac1n}\le a.
+\]
+由 $\varepsilon>0$ 的任意性，欲证的等式成立（见\BookLink{ex:1.3.11}{例 1.3.11}及前后文）。证毕。
+
+\BookHeading{\BookPrintMark{☆}\,六、求极限其他常用方法}
+
+求极限是各类考试的热点问题之一。虽然这部分考题一般不难，但多数具有综合性，用到后面所学知识。为了方便考生阅读，这里拟用部分考研真题，展示其中几种常用方法。目的是方便学完一元微积分的读者归总复习。刚开始学习微积分的读者，下面这段内容，宜暂缓阅读。
+
+\BookHeading{a. L'Hospital 法则}
+
+\BookLead{要点} 1）求七种不定型的极限时，可先化为 $\frac00$ 型或 $\frac{\infty}{\infty}$ 型，再检验 L'Hospital 法则的条件。关于分母趋于无穷大的推广见下文\BookLink{part:1.3.VI.a:4}{4）}。
+
+2）一旦用 L'Hospital 法则算不出结果，不等于极限不存在。例如 $\displaystyle\lim_{x\to\pm\infty}\frac{x+\sin x}{x+\cos x}=1$，就是如此。这是因为 L'Hospital 法则只是充分条件，不是必要条件；
+
+3）L'Hospital 法则是求不定型极限最常用的方法。而且几种常用的等价关系，也变得十分明显易记。
+如 $x\to0$ 时，
+\[
+\begin{aligned}
+x&\sim\sin x\sim\tan x\sim\arcsin x\sim\arctan x\sim\ln(1+x)\\
+ &\sim\frac{a^x-1}{\ln a}\sim\frac{(1+x)^\mu-1}{\mu}\quad(a>0,\ a\ne1,\ \mu\ne0),
+\end{aligned}
+\]
+以及 $\frac12x^2\sim(1-\cos x)$ 等皆如此。
+
+\phantomsection\label{part:1.3.VI.a:4}4）使用 $\frac{\infty}{\infty}$ 型的 L'Hospital 法则时，在可导、分母导数不为零且导数比的极限存在（包括有符号的无穷极限）等条件下，只需检验分母趋向无穷大，分子可以不趋向无穷大。证明可见\BookLink{ex:3.2.30}{例 3.2.30}。
+
+\BookExample{1.3.12} 求下列极限：
+
+1）$\displaystyle\lim_{x\to0}\left[\frac1{\ln(1+x)}-\frac1x\right]$；（华东师范大学）
+
+2）$\displaystyle\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{\frac1{1-\cos x}}$；（北京大学）
+
+3）$\displaystyle\lim_{x\to\frac\pi4}\frac{\sec^2x-2\tan x}{1+\cos4x}$；（太原理工大学）
+
+4）$\displaystyle\lim_{x\to+\infty}
+\frac{\left(\int_0^x e^{t^2}\,dt\right)^2}{\int_0^x e^{2t^2}\,dt}$；（华中师范大学）

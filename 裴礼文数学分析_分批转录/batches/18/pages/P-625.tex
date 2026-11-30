@@ -1,0 +1,58 @@
+\SourcePage{625}{607}
+的三个特征值的平方根的倒数. (北京航空航天大学)
+
+\BookLead{方法} 求  $u = x^2 + y^2 + z^2$  在条件\BookLink{eq:6.3.21:1}{(1)}下的稳定点,以求出  $\rho = \sqrt{x^2 + y^2 + z^2}$  的极值. 技巧是:回避求出稳定点,而从稳定点满足的方程中直接解出  $\rho = \sqrt{x^2 + y^2 + z^2}$ .
+
+\BookLead{解} 因为  $\rho = \sqrt{x^2 + y^2 + z^2}$  与  $u = x^2 + y^2 + z^2$  有相同的极值点. 记
+
+\[
+L = x^2 + y^2 + z^2 - \frac{1}{\lambda} (ax^2 + by^2 + cz^2 + 2exy + 2fyz + 2gzx - 1).
+\]
+
+令  $L'_x = L'_y = L'_z = 0$ , 得方程组
+
+\begin{align}
+(a-\lambda)x+ey+gz&=0,\BookTag{6.3.21}{3}\\
+ex+(b-\lambda)y+fz&=0,\BookTag{6.3.21}{4}\\
+gx+fy+(c-\lambda)z&=0.\BookTag{6.3.21}{5}
+\end{align}
+
+此方程组有非零解必须系数行列式为零, 故
+
+\[
+\begin{vmatrix} a - \lambda & e & g \\ e & b - \lambda & f \\ g & f & c - \lambda \end{vmatrix} = 0. \BookTag{6.3.21}{6}
+\]
+
+这是  $\lambda$  的三次方程式. 因为椭球面是有心的非退化二次曲面, 故
+
+\[
+\begin{vmatrix} a & e & g \\ e & b & f \\ g & f & c \end{vmatrix} \neq 0.
+\]
+
+矩阵\BookLink{eq:6.3.21:2}{(2)}为实对称矩阵，故方程\BookLink{eq:6.3.21:6}{(6)}有三个实根 $\lambda_1,\lambda_2,\lambda_3$（计重数）。\footnote{可参看陈鹗的《解析几何讲义》§ 66.2 及 § 71.3。} 它们是矩阵的特征值。若存在负特征值，由于椭球面非空，还须有正特征值，此时在相应的两个特征向量张成的平面上，方程\BookLink{eq:6.3.21:1}{(1)}将给出无界双曲线，与椭球面有界矛盾。故三个特征值均为正。取三个正交单位特征向量作坐标轴，椭球面成为 $\lambda_1 u^2+\lambda_2 v^2+\lambda_3 w^2=1$。沿各轴的端点又满足方程\BookLink{eq:6.3.21:3}{(3)}、\BookLink{eq:6.3.21:4}{(4)}、\BookLink{eq:6.3.21:5}{(5)}。三式分别乘 $x,y,z$ 后相加，则
+
+\[
+\lambda_i (x^2 + y^2 + z^2) = ax^2 + by^2 + cz^2 + 2exy + 2fyz + 2gzx = 1.
+\]
+
+从而
+
+\[
+x^2 + y^2 + z^2 = \frac{1}{\lambda_i},
+\]
+
+\[
+\rho = \sqrt{x^2 + y^2 + z^2} = \frac{1}{\sqrt{\lambda_i}} \quad (i = 1, 2, 3).
+\]
+
+这就证明了半轴之长等于矩阵\BookLink{eq:6.3.21:2}{(2)}的特征值的平方根的倒数.
+
+\BookLead{\textsuperscript{new}＊练习}\label{exercise:ex:6.3.21:1} 设  $A$  为三阶实对称方阵, 定义函数:
+
+\[
+h(x, y, z) = (x, y, z) A \begin{pmatrix} x \\ y \\ z \end{pmatrix},
+\]
+
+求证:  $h(x, y, z)$  在条件  $x^2 + y^2 + z^2 = 1$  下的最大值是矩阵  $A$  的最大特征值. (南开大学)
+
+\BookLead{证} 1° 记  $A = (a_{ij}) = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}$ , 则

@@ -1,0 +1,72 @@
+\SourcePage{203}{185}
+\begin{equation*}
+\begin{aligned}
+ & \stackrel{\text{L' Hospital 法则}}{=} \lim_{x \rightarrow +\infty} \{ [f(x) - f'(x) + f''(x)] + [f(x) - f'(x) + f''(x)]' \} \\
+ &= \lim_{x \rightarrow +\infty} [f(x)+f'''(x)],
+ \end{aligned}
+\BookTag{ex:3.2.32:practice:3}{1}
+\end{equation*}
+
+极限存在. 再利用\BookLink{ex:3.2.32}{例 3.2.32}, 得
+
+\begin{equation*}
+\lim_{x \rightarrow +\infty} [f'(x)-f''(x)+f'''(x)] = 0.
+\BookTag{ex:3.2.32:practice:3}{2}
+\end{equation*}
+
+故
+
+\begin{equation*}
+\lim_{x \rightarrow +\infty} [f'(x) - f''(x)] =-\lim_{x\to+\infty}f'''(x).
+\BookTag{ex:3.2.32:practice:3}{3}
+\end{equation*}
+
+2° 对  $f'(x) - \frac{1}{p}f''(x)$  利用 1° 中的方法, 则  $p,q>0$ ,
+
+\[
+\begin{aligned}
+ & \lim_{x \rightarrow +\infty} \left[ f'(x) - \frac{1}{p}f''(x) \right] \\
+ &= \lim_{x \rightarrow +\infty} \frac{e^{qx}}{e^{qx}} \left[ f'(x) - \frac{1}{p}f''(x) \right] \quad (\text{L' Hospital 法则}) \\
+ &= \lim_{x \rightarrow +\infty} \left\{ \left[ f'(x) - \frac{1}{p}f''(x) \right] + \frac{1}{q} \left[ f'(x) - \frac{1}{p}f''(x) \right]' \right\} \\
+ &= \lim_{x \rightarrow +\infty} \left[ f'(x) + \left( \frac{1}{q} - \frac{1}{p} \right) f''(x) - \frac{1}{pq}f'''(x) \right].
+ \end{aligned}
+\]
+
+(令  $pq = 1, p - q = -1$ , 即  $p, (-q)$  是方程  $x^2 + x - 1 = 0$  的根:  $p = \frac{\sqrt{5} - 1}{2}, q = \frac{\sqrt{5} + 1}{2}$ ) (\BookLink{ex:1.1.9}{例 1.1.9} 有类似的做法).) 即
+
+\begin{equation*}
+\begin{aligned}
+ \lim_{x \rightarrow +\infty} \left[ f'(x) - \frac{1}{p}f''(x) \right] &= \lim_{x \rightarrow +\infty} [f'(x) - f''(x) - f'''(x)] \\
+ &\overset{\text{\BookLink{eq:ex:3.2.32:practice:3:3}{式（3）}}}{=} -2\lim_{x\to+\infty}f'''(x) \quad (\text{存在}).
+ \end{aligned}
+\BookTag{ex:3.2.32:practice:3}{4}
+\end{equation*}
+
+再利用\BookLink{ex:3.2.32:practice:2}{练习 2}, 得
+
+\[
+\lim_{x \rightarrow +\infty} \left[ f'(x) - \frac{1}{p}f''(x) \right]' = \lim_{x \rightarrow +\infty} \left[ f''(x) - \frac{1}{p}f'''(x) \right] \overset{\text{存在}}{=} 0,
+\]
+
+故
+
+\begin{equation*}
+\lim_{x \rightarrow +\infty} f''(x) \overset{\text{存在且有限}}{=}\lim_{x\to+\infty}\tfrac1p f'''(x).
+\BookTag{ex:3.2.32:practice:3}{5}
+\end{equation*}
+
+结合\BookLink{eq:ex:3.2.32:practice:3:3}{式（3）}知  $\lim_{x \rightarrow +\infty} f'(x)$  也存在. 于是,  $\lim_{x \rightarrow +\infty} [f'(x) + f''(x)]$  存在.
+
+再由
+
+\[
+\lim_{x \rightarrow +\infty} f'(x) = \lim_{x \rightarrow +\infty} \frac{e^x}{e^x} f'(x) = \lim_{x \rightarrow +\infty} [f'(x) + f''(x)]
+\]
+
+存在，利用\BookLink{ex:3.2.32}{例 3.2.32} 得  $\lim_{x \rightarrow +\infty} f''(x) = 0$ . 由\BookLink{eq:ex:3.2.32:practice:3:5}{式（5）}得  $\lim_{x \rightarrow +\infty} f'''(x) = 0$ . 回到\BookLink{eq:ex:3.2.32:practice:3:3}{式（3）}, 知  $\lim_{x \rightarrow +\infty} f'(x) = 0$ . 证毕.
+
+\BookLead{注} \BookLink{ex:3.2.32:practice:3}{练习 3} 采用了学者张祖锦和“龙凤呈祥”在网上发布的思想方法, 谢谢两位老师.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.33}\textsuperscript{new}\,*\,\textbf{例 3.2.33}\quad  $f(x)$  在  $[a, +\infty)$  上连续可微,  $\lim_{t\to+\infty}\sup_{x>t} |f(x) + f'(x)| \leq M < +\infty$ . 求证:  $\lim_{t\to+\infty}\sup_{x>t} |f(x)| \leq M < +\infty$ . (中国科学技术大学)
+
+\BookLead{注} 看起来, 本题似乎可用\BookLink{ex:3.2.32}{上例}的方法同样处理, 实际上这里是上极限, 不是普通极限, 不能像上面那样应用 L' Hospital 法则. 但是, L' Hospital 法则是从 Cauchy 中值定理推得的, 本题是否可借助于 Cauchy 中值定理?

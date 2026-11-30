@@ -1,0 +1,70 @@
+\SourcePage{819}{801}
+动点  $M$  处外法向量  $\mathbf{n}$  的单位向量
+
+\[
+\mathbf{n}_1 = (\cos(\mathbf{n}, x), \cos(\mathbf{n}, y)) = (\cos(\mathbf{n}, u), \cos(\mathbf{n}, v)).
+\]
+
+因此  $\cos(\mathbf{r}, \mathbf{n}) = \mathbf{r}_1 \cdot \mathbf{n}_1 = \frac{u \cos(\mathbf{n}, u)}{r} + \frac{v \cos(\mathbf{n}, v)}{r}$ 。
+
+如\BookLink{fig:7.3.18}{图 7.3.18} 所示, 动点处外法向量  $\mathbf{n}$ , 切向量  $\mathbf{t}$  跟  $u, v$  方向夹角有如下关系(设  $L^+$  逆时针):  $(\mathbf{n}, u) = (\mathbf{t}, v)$ ,  $(\mathbf{n}, v)$  与  $(\mathbf{t}, u)$  互补. 因此
+
+\[
+\cos(\mathbf{n}, u) \, ds = \cos(\mathbf{t}, v) \, ds = dv,
+\]
+
+\[
+\cos(\mathbf{n}, v) \, ds = \cos(\pi - (\mathbf{t}, u)) \, ds = -\cos(\mathbf{t}, u) \, ds = -du,
+\]
+
+\[
+G(x_0, y_0) = \oint_L \frac{\cos(\mathbf{r}, \mathbf{n})}{r} \, ds = \oint_L \frac{u \cos(\mathbf{n}, u) + v \cos(\mathbf{n}, v)}{r^2} \, ds = \oint_{L^+} \frac{u \, dv - v \, du}{u^2 + v^2}.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.18}
+\includegraphics[width=.34\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.18.pdf}\\
+{\small 图 7.3.18}
+\end{minipage}
+\end{center}
+
+至此, 所谓 Gauss 积分, 实际上就是\BookLink{ex:7.3.11}{例 7.3.11} 注 2) 中已讨论过的积分. 重复相应讨论知
+
+\[
+G(x_0, y_0) = \begin{cases} 0, & \text{当 } L \text{ 不包围点 } (x_0, y_0) \text{ 时,} \\ 2\pi, & \text{当 } L \text{ 包围点 } (x_0, y_0) \text{ 时} \end{cases}
+\]
+
+(原因是  $P = -\frac{v}{u^2 + v^2}$ ,  $Q = \frac{u}{u^2 + v^2}$ , 除  $(u, v) = (0, 0)$  外处处有连续的偏导数, 且  $\frac{\partial Q}{\partial u} = \frac{\partial P}{\partial v}$ . 故  $L$  内不含点  $(u, v) = (0, 0)$  (即  $(x_0, y_0)$ ) 时, 积分为 0; 包含  $(x_0, y_0)$  时积分等于循环常数, 可用单位圆轻易算出其值为  $2\pi \cdot 1^2 = 2\pi$ ).
+
+\BookLead{※注} （$(x_0,y_0)$ 在 $L$ 上的情况）  这时为反常积分, 传统的做法是以  $(x_0, y_0)$  为中心, 作半径为  $r$  (充分小) 的圆  $C_r$  (将反常点挖掉, 如\BookLink{fig:7.3.19}{图 7.3.19}). 计算曲线  $L$  剩下部分  $L'_r$  上的积分, 再令小圆半径  $r \rightarrow 0$ , 取极限. 因  $L$  为光滑曲线, 局部越小越趋向直线段, 故小圆被  $L$  切成两部分, 也越来越趋向两个半圆, 其中与  $L'_r$  同侧的“半圆”  $C'_r$  与  $L'_r$  组成以 $(L'_r)^+$ 接小圆顺时针部分 $(C'_r)^-$ 的闭路，不包围点  $(x_0, y_0)$  ，所以积分为零. 故  $(C'_r)^+$  上的积分等于  $(L'_r)^+$  上的积分. 而  $(C'_r)^+$  上积分趋向于  $\pi$ , 因此
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.19}
+\includegraphics[width=.27\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.19.pdf}\\
+{\small 图 7.3.19}
+\end{minipage}
+\end{center}
+
+\[
+\int_{(L'_r)^++(C'_r)^-}\!\cdots=0
+\ \Longrightarrow\ 
+\int_{(L'_r)^+}\!\cdots+\int_{(C'_r)^-}\!\cdots=0
+\ \Longrightarrow\
+\int_{(L'_r)^+}\!\cdots=\int_{(C'_r)^+}\!\cdots\longrightarrow\pi\quad(r\to0).
+\]
+
+故  $(x_0, y_0) \in L$  时,  $G(x_0, y_0) = \lim_{r \rightarrow 0} \int_{(L'_r)^+}\cdots=\pi$  (其中“ $\cdots$ ”表示被积表达式  $\frac{u \, dv - v \, du}{u^2 + v^2}$ ).
+
+\BookExercise[\BookPrintMark{☆}\,]{7.3.18} 证明: 若  $u(x, y)$  有二阶连续偏导数, 则
+
+\[
+\iint_D \left[ \left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial u}{\partial y} \right)^2 \right] dx dy = - \iint_D u \Delta u dx dy + \oint_L u \frac{\partial u}{\partial \mathbf{n}} \, ds, \BookTag{exercise:7.3.18}{1}
+\]
+
+式中光滑曲线  $L$  包围有界区域  $D$ ,  $\frac{\partial u}{\partial \mathbf{n}}$  为沿  $L$  的外法线方向的导函数,  $\Delta u \equiv \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}$ . (延边大学, 西安电子科技大学)
+
+$\ast$ 试由此进而证明: 在  $D \cup L$  上的调和函数  $u = u(x, y)$  (即:  $u$  在  $D$  内直到边界  $L$  上满足  $\Delta u \equiv \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$ ) 单值地被它在边界  $L$  上的数值所确定. (华中师范大学)
+
+\BookLead{提示} $\frac{\partial u}{\partial \mathbf{n}} = \frac{\partial u}{\partial x} \cos(\mathbf{n}, x) + \frac{\partial u}{\partial y} \cos(\mathbf{n}, y)$ . 因此

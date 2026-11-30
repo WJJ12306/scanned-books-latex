@@ -1,0 +1,68 @@
+\SourcePage{601}{583}
+可见，问题归结为证明\BookLink{eq:6.2.20:2}{（2）}、\BookLink{eq:6.2.20:3}{（3）}成立。为此将 $\Delta x,\Delta y$ 取得足够小，引入辅助函数
+\[
+\varphi(y)=f(x_0+\Delta x,y)-f(x_0,y),\BookTag{6.2.20}{5}
+\]
+式\BookLink{eq:6.2.20:1}{（1）}可改写成
+\[
+\begin{aligned}
+\frac{W}{\Delta x\Delta y}
+&=\frac{\varphi(y_0+\Delta y)-\varphi(y_0)}{\Delta x\Delta y}
+=\frac{\varphi'(y_0+\theta\Delta y)}{\Delta x}\\
+&=\frac{f_y'(x_0+\Delta x,y_0+\theta\Delta y)-f_y'(x_0,y_0+\theta\Delta y)}{\Delta x},
+\end{aligned}\BookTag{6.2.20}{6}
+\]
+其中 $0<\theta<1$。因 $f_y'$ 在 $(x_0,y_0)$ 处可微，
+\[
+\begin{aligned}
+&f_y'(x_0+\Delta x,y_0+\theta\Delta y)\\
+&=f_y'(x_0,y_0)+f_{yx}''(x_0,y_0)\Delta x
++f_{yy}''(x_0,y_0)\theta\Delta y+\varepsilon_1\Delta x+\varepsilon_2\theta\Delta y,
+\end{aligned}\BookTag{6.2.20}{7}
+\]
+其中当 $(\Delta x,\Delta y)\to(0,0)$ 时 $\varepsilon_1,\varepsilon_2\to0$。
+\[
+f_y'(x_0,y_0+\theta\Delta y)=f_y'(x_0,y_0)+f_{yy}''(x_0,y_0)\theta\Delta y
++\varepsilon_3\theta\Delta y,\BookTag{6.2.20}{8}
+\]
+其中当 $\Delta y\to0$ 时 $\varepsilon_3\to0$。将\BookLink{eq:6.2.20:7}{（7）}、\BookLink{eq:6.2.20:8}{（8）}代入\BookLink{eq:6.2.20:6}{（6）}即得\BookLink{eq:6.2.20:2}{（2）}。类似可得\BookLink{eq:6.2.20:3}{（3）}。
+
+\BookUnit{6.2}
+
+\BookHeading{\BookPrintMark{☆} 偏导数的计算}
+
+（此类试题甚多，虽然多半属于“送分题”，但计算复杂，函数关系如果未弄清楚，也容易出错丢分。）
+
+\BookExercise{6.2.1} 设 $u=f(r,r\cos\theta)$ 有二阶连续偏导数，求 $\partial u/\partial r$、$\partial u/\partial\theta$、$\partial^2u/(\partial r\,\partial\theta)$。（复旦大学）
+\[
+\bigl\langle f_1'+\cos\theta\,f_2',\ -r\sin\theta\,f_2',\
+-r\sin\theta\,f_{21}''-\sin\theta\,f_2'-r\sin\theta\cos\theta\,f_{22}''\bigr\rangle
+\]
+
+\BookExercise{6.2.2} 设 $u=f(x-y,y-z,z-x)$，假设 $f$ 对其中变量有直到二阶的连续偏导数，求 $\partial^2u/\partial x^2$ 及 $\partial^2u/(\partial y\,\partial z)$。（上海交通大学）
+\[
+\bigl\langle f_{11}''-2f_{13}''+f_{33}'',\ f_{23}''-f_{22}''-f_{13}''+f_{12}''\bigr\rangle
+\]
+
+\BookExercise{6.2.3} 设 $u=xyz e^{x+y+z}$，求 $\partial^{p+q+r}u/(\partial x^p\partial y^q\partial z^r)$。（北京航空航天大学）
+\[
+\bigl\langle (x+p)(y+q)(z+r)e^{x+y+z}\bigr\rangle
+\]
+
+\BookExercise{6.2.4} 设 $f$ 为可微函数，$u=f(x^2+y^2+z^2)$，另有方程 $3x+2y^2+z^3=6xyz$。试对以下两种情况分别求 $\partial u/\partial x$ 在点 $P_0(1,1,1)$ 处的值。
+
+1）由方程确定了隐函数 $z=z(x,y)$；
+\[
+\left\langle\left.\frac{\partial u}{\partial x}\right|_{P_0}=0\right\rangle
+\]
+2）由方程确定了隐函数 $y=y(x,z)$。（华中师范大学）
+\[
+\left\langle\left.\frac{\partial u}{\partial x}\right|_{P_0}=-f'(3)\right\rangle
+\]
+
+\BookExercise{6.2.5} 设 $z=f(x,y)$，$u=x+ay$，$v=x-ay$，$a$ 为非零常数，$z$ 关于 $u,v$ 具有二阶连续偏导数，求 $\partial^2z/(\partial u\,\partial v)$。（厦门大学）
+\[
+\left\langle\frac14 f_{xx}''-\frac{1}{4a^2}f_{yy}''\right\rangle
+\]
+
+\BookExercise{6.2.6} 设函数 $u(x)$ 由方程组 $u=f(x,y)$，$g(x,y,z)=0$，$h(x,z)=0$ 所确定，且 $\partial h/\partial z\ne0$，$\partial g/\partial y\ne0$，

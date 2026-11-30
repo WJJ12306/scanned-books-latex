@@ -1,0 +1,35 @@
+\SourcePage{471}{453}
+最后用上表的对角线元素组成一个子列 $\{f_{nn}(x)\}$，即 $f_{11}(x),f_{22}(x),f_{33}(x),\dots,f_{nn}(x),\dots$。易知此子列在点 $a_i$（$i=1,2,\dots$）处收敛。事实上，$\forall\,a_i$（$i\in\{1,2,\dots\}$），已知\BookLink{eq:5.2.30:1}{（1）}中第 $i$ 个子列在 $a_i$ 处收敛，而 $f_{ii}(x),f_{i+1,i+1}(x),\dots$ 是第 $i$ 个子列的子列，故 $\{f_{nn}(x)\}$ 在 $a_i$ 点收敛。由此知 $\{f_{nn}(x)\}$ 在 $\{a_1,a_2,\dots,a_n,\dots\}$ 上收敛。
+
+\BookHeading{等度连续}
+
+\BookLead{定义} 设 $\mathfrak M$ 是区间 $I$ 上定义的函数族，所谓族 $\mathfrak M$ 上的函数在 $I$ 上\textbf{等度连续}，是指：$\forall\,\varepsilon>0$，$\exists\,\delta>0$，当 $x_1,x_2\in I$ 且 $|x_1-x_2|<\delta$ 时，有
+\[
+|f(x_1)-f(x_2)|<\varepsilon\quad(\forall\,f\in\mathfrak M).
+\]
+特别，$I$ 上定义的函数序列 $\{f_n(x)\}$ 在 $I$ 上\textbf{等度连续}，是指：$\forall\,\varepsilon>0$，$\exists\,\delta>0$，当 $x_1,x_2\in I$ 且 $|x_1-x_2|<\delta$ 时，有
+\[
+|f_n(x_1)-f_n(x_2)|<\varepsilon\quad(\forall\,n\in\mathbb N).
+\]
+显然，若 $\mathfrak M$ 是有限族（即由有限个函数组成），且 $I$ 为有界闭区间，那么 $\mathfrak M$ 中每个函数连续，就必然等度连续。下面会看到，若 $\mathfrak M$ 为无穷族，$\mathfrak M$ 中每个成员连续，$\mathfrak M$ 不见得是等度连续的。
+
+\BookExample{5.2.31} 证明：若序列 $\{f_n(x)\}$ 在 $I$ 上等度连续，且 $\displaystyle\lim_{n\to\infty}f_n(x)=f(x)$（$x\in I$），那么 $f(x)$ 在 $I$ 上一致连续。
+
+\BookLead{证} 因 $\{f_n(x)\}$ 等度连续，所以 $\forall\,\varepsilon>0$，$\exists\,\delta>0$，当 $x_1,x_2\in I$，$|x_1-x_2|<\delta$ 时，有 $|f_n(x_1)-f_n(x_2)|<\frac{\varepsilon}{2}$。令 $n\to\infty$，取极限可得 $|f(x_1)-f(x_2)|\leq\frac{\varepsilon}{2}<\varepsilon$。此即表明 $f(x)$ 在 $I$ 上一致连续。
+
+该例结果表明，若 $\displaystyle\lim_{n\to\infty}f_n(x)=f(x)$，而 $f(x)$ 不一致连续，则 $\{f_n(x)\}$ 不可能等度连续。例如：$\{x^n\}$ 在 $[0,1]$ 上正是如此。
+
+\BookExample{5.2.32} 若 $\mathfrak M$ 是区间 $I$ 上定义的函数族，$\forall\,f\in\mathfrak M$ 皆在 $I$ 上可微，且 $\{f'(x)\mid f\in\mathfrak M\}$ 在 $I$ 上一致有界，那么 $\mathfrak M$ 在 $I$ 上等度连续。
+
+\BookLead{证} 因 $\{f'(x)\mid f\in\mathfrak M\}$ 一致有界，故 $\exists\,M>0$ 使得 $|f'(x)|\leq M$（$\forall\,x\in I,\ \forall\,f\in\mathfrak M$）。于是 $\forall\,\varepsilon>0$，取 $\delta=\frac{\varepsilon}{M}$，则当 $x_1,x_2\in I$ 且 $|x_1-x_2|<\delta$ 时，恒有
+\[
+|f(x_1)-f(x_2)|=|f'(\xi)(x_1-x_2)|\leq M|x_1-x_2|
+<M\cdot\frac{\varepsilon}{M}=\varepsilon\quad(\forall\,f\in\mathfrak M),
+\]
+即 $\mathfrak M$ 在 $I$ 上等度连续。
+
+\BookExample*{5.2.33} 设函数序列 $\{f_n(x)\}$ 在区间 $[a,b]$ 上为等度连续的。试证：若在 $[a,b]$ 上 $f_n(x)\to f(x)$（$n\to\infty$），则 $f_n(x)\rightrightarrows f(x)$ 在 $[a,b]$ 上（$n\to\infty$）。
+
+\BookLead{证 I} （$\forall\,\varepsilon>0$，先对每个 $x_\lambda\in[a,b]$ 找 $\delta_\lambda>0$，使得当 $|x-x_\lambda|<\delta_\lambda$ 时，$|f(x)-f(x_\lambda)|<\varepsilon$，然后应用有限覆盖定理。）
+
+$\forall\,x_\lambda\in[a,b]$，因 $\displaystyle\lim_{n\to\infty}f_n(x_\lambda)=f(x_\lambda)$，所以 $\forall\,\varepsilon>0$，$\exists\,N_\lambda=N(\varepsilon,x_\lambda)$，当 $n>N_\lambda$ 时%

@@ -1,0 +1,52 @@
+\SourcePage{419}{401}
+注意:当  $m$  换为更大的整数时,此式保持成立,因此得  $\beta_m - \varepsilon \leq \alpha_n (\beta_m \overset{\text{表示}}{=} \sup_{k \geq m} |\alpha_k|)$ . 再将  $n(> N_1)$  固定,令  $m \rightarrow \infty$ ,取极限,得  $\alpha - \varepsilon \leq \alpha_n$ . 联系\BookLink{eq:5.1.22.ex4:3}{式（3）},当  $n > \max\{N,N_1\}$  时,有
+
+\[
+\alpha - \varepsilon \leq \alpha_n \leq \sup_{k \geq n} |\alpha_k| = \beta_n \overset{\text{\BookLink{eq:5.1.22.ex4:3}{式（3）}}}{<} \alpha + \varepsilon,
+\]
+
+即  $|\alpha - \alpha_n| \leq \varepsilon$ ,亦即  $\lim_{n \rightarrow \infty} \alpha_n = \alpha$ . 证毕.
+
+\BookHeading{利用 D'Alembert 判别法}
+
+\BookExample{5.1.23} 试证如下级数收敛:
+
+\[
+\sqrt{2 - \sqrt{2}} + \sqrt{2 - \sqrt{2 + \sqrt{2}}} + \sqrt{2 - \sqrt{2 + \sqrt{2 + \sqrt{2}}}} + \cdots.
+\]
+
+\BookLead{证} 记  $A_1 = \sqrt{2}, A_2 = \sqrt{2 + \sqrt{2}}, A_3 = \sqrt{2+\sqrt{2+\sqrt2}},\cdots$ ,则易知  $A_n \rightarrow 2(n \rightarrow \infty)$ .
+
+\[
+\lim_{n \rightarrow \infty} \frac{a_{n+1}}{a_n} = \lim_{n \rightarrow \infty} \frac{\sqrt{2 - \sqrt{2 + A_n}}}{\sqrt{2 - A_n}} = \lim_{x\to2^-} \frac{\sqrt{2 - \sqrt{2 + x}}}{\sqrt{2 - x}} = \sqrt{\lim_{x\to2^-} \frac{2 - \sqrt{2 + x}}{2 - x}} \stackrel{\text{L' Hospital 法则}}{=} \frac{1}{2} < 1,
+\]
+
+利用 D'Alembert 判别法,知级数收敛.
+
+\BookExample{5.1.24} 级数  $\sum_{n=1}^{\infty} u_n^{-1}$  收敛吗? 这里  $u_1 = 1, u_2 = 2, u_n = u_{n-2} + u_{n-1} (n \geq 3)$ .
+
+(国外赛题)
+
+\BookLead{提示} (D'Alembert 判别法)由数学归纳法易得  $\frac{u_{n+1}^{-1}}{u_n^{-1}} = \frac{u_n}{u_{n+1}} \leq \frac{2}{3} < 1$ ,故收敛.
+
+\BookExample{5.1.25} 证明:若  $f(x)$  为单调减少的正值函数,又设
+
+\begin{equation}
+\lim_{x \rightarrow +\infty} \frac{e^x f(e^x)}{f(x)} = \lambda
+\BookTag{5.1.25}{1}
+\end{equation}
+
+则  $\lambda < 1$  时级数  $\sum_{n=1}^{\infty} f(n)$  收敛,  $\lambda > 1$  时级数  $\sum_{n=1}^{\infty} f(n)$  发散.
+
+\BookLead{分析} 因  $f(x) > 0$ ,  $\searrow$ , 根据 Cauchy 积分判别法,  $\sum_{n=1}^{\infty} f(n)$  与积分  $\int_1^{+\infty} f(x) dx$  同时敛散. 要考察正值函数的反常积分  $\int_1^{+\infty} f(x) dx$  的敛散性,只需要取一序列  $x_1 < x_2 < \cdots < x_n < \cdots$ ,使  $x_n \rightarrow +\infty$ ,看极限  $\lim_{n \rightarrow +\infty} \int_1^{x_n} f(x) dx$  是否存在.
+
+\BookLead{证} 已知  $\lim_{x \rightarrow +\infty} \frac{e^x f(e^x)}{f(x)} = \lambda$ .
+
+1° 若  $\lambda > 1$ ,则  $\exists A > 1$ ,使得  $x > A$  时,  $\frac{e^x f(e^x)}{f(x)} > 1$ ,即  $e^x f(e^x) > f(x)$ . 从而只要 $A<x_{n-1} < x_n$ ,有
+
+\begin{equation}
+\int_{x_{n-1}}^{x_n} e^x f(e^x) dx > \int_{x_{n-1}}^{x_n} f(x) dx
+\BookTag{5.1.25}{2}
+\end{equation}
+
+(因  $f(x)$  单调,积分有意义.) 左端积分作变量替换,令  $e^x = t$ ,于是\BookLink{eq:5.1.25:2}{（2）}成为

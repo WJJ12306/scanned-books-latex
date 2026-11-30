@@ -1,0 +1,71 @@
+\SourcePage{856}{838}
+\[
+\iiint_V v \Delta u \, dx \, dy \, dz = - \iiint_V \left( \frac{\partial u}{\partial x} \frac{\partial v}{\partial x} + \frac{\partial u}{\partial y} \frac{\partial v}{\partial y} + \frac{\partial u}{\partial z} \frac{\partial v}{\partial z} \right) dx \, dy \, dz + \iint_S v \frac{\partial u}{\partial \mathbf{n}} \, dS.
+\]
+
+并由此证明,若  $u$  在  $V$  内为调和函数 ( $\Delta u = 0$  于  $V$  内),则  $u$  被它在边界  $S$  上的值唯一确定。
+
+\BookLead{提示} 参看上节\BookLink{exercise:7.3.18}{练习 7.3.18} 及其提示、再提示。
+
+\BookExercise[\ensuremath{\ast}\,]{7.4.17} 证明空间第二 Green 公式:
+
+\[
+\iiint_V \left| \begin{array}{cc} \Delta u & \Delta v \\ u & v \end{array} \right| dx \, dy \, dz = \iint_S \left| \begin{array}{cc} \frac{\partial u}{\partial \mathbf{n}} & \frac{\partial v}{\partial \mathbf{n}} \\ u & v \end{array} \right| dS,
+\]
+
+式中  $V$  为曲面  $S$  所围的区域,  $\mathbf{n}$  是曲面  $S$  的外法向量, 函数  $u = u(x, y, z), v = v(x, y, z)$  为  $V + S$  上有直到二阶连续偏导数的函数。
+
+进而证明,若  $u = u(x, y, z)$  为  $V$  内之调和函数,则
+
+1)
+\[
+u(x, y, z) = \frac{1}{4\pi} \iint_S \left[ u \frac{\cos(\mathbf{r},\mathbf{n})}{r^2} + \frac{1}{r} \frac{\partial u}{\partial \mathbf{n}} \right] dS.
+\]
+
+其中 $\mathbf r=(\xi-x,\eta-y,\zeta-z)$，$r=|\mathbf r|$，$(x,y,z)\in V$  为内点,  $\mathbf{n}$  为  $S$  在  $(\xi, \eta, \zeta)$  点的单位外法向量;
+
+2)  $\forall (x, y, z) \in V$ , 以及  $V$  内以  $(x, y, z)$  为中心,  $R$  为半径的任意球面  $S$ , 有
+
+\[
+u(x, y, z) = \frac{1}{4\pi R^2} \iint_S u(\xi, \eta, \zeta) \, dS.
+\]
+
+\BookLead{提示} 可参看上节\BookLink{exercise:7.3.19}{练习 7.3.19}。
+
+\BookExercise{7.4.18} 设  $S$  为光滑或分片光滑的封闭曲面,  $P, Q, R$  在  $S$  所包围的区域  $V$  内(直到边界)连续, 有连续的偏导数, 证明:
+
+\[
+\iint_S \left| \begin{array}{ccc} \cos \alpha & \cos \beta & \cos \gamma \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ P & Q & R \end{array} \right| dS = 0,
+\]
+
+其中  $\cos \alpha, \cos \beta, \cos \gamma$  为  $S$  的法向量的方向余弦。
+
+\BookLead{提示} 对封闭曲面应用\BookLink{eq:sec:7.4:stokes:A}{Stokes 公式}。因为边界为空，左端等于零。 
+
+\BookHeading{Stokes 公式的应用}
+
+\BookExercise[\BookPrintMark{☆}\,]{7.4.19} 试计算积分  $I = \oint_{L^+} (z - y) \, dx + (x - z) \, dy + (y - x) \, dz$ , 其中  $L^+$  是从  $A(a, 0, 0)$  经  $B(0, a, 0)$  到  $C(0, 0, a)$  再回到  $A(a, 0, 0)$  的三角形。
+
+\BookLead{解 I} 如\BookLink{fig:7.4.20}{图 7.4.20},  $\Sigma^+$  表示  $\triangle ABC$  所围平面块之上侧, 则
+
+\[
+I = \iint_{\Sigma^+} \left| \begin{array}{ccc} dy \, dz & dz \, dx & dx \, dy \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ z - y & x - z & y - x \end{array} \right| = 2 \iint_{\Sigma^+} dy \, dz + dz \, dx + dx \, dy
+\]
+
+\[
+\xrightarrow{\text{轮换对称性}} 2 \cdot 3 \iint_{\triangle OAB} dx \, dy = 3a^2.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.20}
+\includegraphics[width=.31\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.4.20.pdf}\\
+{\small 图 7.4.20}
+\end{minipage}
+\end{center}
+
+\BookLead{解 II}  $\Sigma: F \equiv x + y + z - a = 0, (F'_x, F'_y, F'_z) = (1, 1, 1)$ . 因此
+
+法线的方向余弦 ( $\cos \alpha, \cos \beta, \cos \gamma$ ) =  $\left( \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}} \right)$ ,
+
+

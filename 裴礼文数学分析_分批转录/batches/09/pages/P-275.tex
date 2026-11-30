@@ -1,0 +1,46 @@
+\SourcePage{275}{257}
+2° 因  $(x_i - x)$  不变号, 导函数有介值性, 因此应用积分第一中值定理\footnote{第一积分中值定理的证明，实际上只用到被积函数的可积性与介值性。此处 $f'$ 具备这两个条件。}, 不难知道:  $\exists \xi_i \in [x_{i-1}, x_i]$  使得
+
+\[
+\int_{x_{i-1}}^{x_i} f'(\eta_i) (x_i - x) \, dx = f'(\xi_i) \int_{x_{i-1}}^{x_i} (x_i - x) \, dx.
+\]
+
+实际被积乘积 $f'(\eta_i(x))(x_i-x)=f(x_i)-f(x)$ 连续，其加权平均在 $f'$ 的下确界与上确界之间。若达到任一界，因连续的非负差函数积分为零，对任一 $x<x_i$ 均取得该界。严格在两界之间时，介值性给出所需的点。
+
+于是\BookLink{eq:ex:4.1.8:1}{式（1）}成为
+
+\[
+\begin{aligned} nA_n &= n \sum_{i=1}^n f'(\xi_i) \int_{x_{i-1}}^{x_i} (x_i - x) \, dx = \frac{n}{2} \sum_{i=1}^n f'(\xi_i) (x_i - x_{i-1})^2 \\ &= \frac{n}{2} \cdot \frac{b-a}{n} \sum_{i=1}^n f'(\xi_i) (x_i - x_{i-1}) \\ &\rightarrow \frac{b-a}{2} \int_a^b f'(x) \, dx = \frac{b-a}{2} (f(b) - f(a)) \quad (n \rightarrow \infty). \end{aligned}
+\]
+
+\BookLead{证 II}利用两边夹法则及  $f'$  的 Darboux 和  $\lim_{\lambda \rightarrow 0} \sum_{i=1}^n m_i \Delta x_i = \lim_{\lambda \rightarrow 0} \sum_{i=1}^n M_i \Delta x_i = \int_a^b f'(x) \, dx$ . 令  $x_i = a + i \frac{b-a}{n}$ , 将  $[a,b]$ 作 $n$ 等分, 作分划, 如上有\BookLink{eq:ex:4.1.8:1}{式（1）}. 记
+
+\[
+m_i = \inf_{x_{i-1} \leq x \leq x_i} f'(x), M_i = \sup_{x_{i-1} \leq x \leq x_i} f'(x) \quad (i = 1, 2, \dots, n),
+\]
+
+则
+
+\[
+m_i (x_i - x) \leq f'(\eta_i) (x_i - x) \leq M_i (x_i - x),
+\]
+
+\[
+\begin{aligned} m_i \int_{x_{i-1}}^{x_i} (x_i - x) \, dx &\leq \int_{x_{i-1}}^{x_i} f'(\eta_i) (x_i - x) \, dx \leq M_i \int_{x_{i-1}}^{x_i} (x_i - x) \, dx, \\ \frac{m_i}{2} (x_i - x_{i-1})^2 &\leq \int_{x_{i-1}}^{x_i} f'(\eta_i) (x_i - x) \, dx \leq \frac{M_i}{2} (x_i - x_{i-1})^2. \end{aligned}
+\]
+
+注意  $x_i - x_{i-1} = \frac{b-a}{n}$ , 上式代入\BookLink{eq:ex:4.1.8:1}{式（1）}得
+
+\[
+\frac{1}{2} (b-a) \sum_{i=1}^n m_i \frac{b-a}{n} \leq nA_n \leq \frac{b-a}{2} \sum_{i=1}^n M_i \frac{b-a}{n},
+\]
+
+其中  $\sum_{i=1}^n m_i \frac{b-a}{n}$ ,  $\sum_{i=1}^n M_i \frac{b-a}{n}$  为  $f'(x)$  的 Darboux 和. 令  $n \rightarrow \infty$ , 取极限知
+
+\[
+\lim_{n \rightarrow \infty} nA_n = \frac{b-a}{2} \int_a^b f'(x) \, dx = \frac{b-a}{2} [f(b) - f(a)].
+\]
+
+\BookExample*{4.1.9} 设  $f(x)$  在  $[a, b]$  上可积,  $g(x) \geq 0$ ,  $g$  是以  $T > 0$  为周期的函数, 在  $[0, T]$  上可积, 试证  $\lim_{n \rightarrow \infty} \int_a^b f(x) g(nx) \, dx = \frac{1}{T} \int_0^T g(x) \, dx \int_a^b f(x) \, dx$ .
+
+\BookLead{证}因  $g(x)$  以  $T$  为周期, 因此  $g(nx)$  以  $\frac{T}{n}$  为周期, 当  $n$  充分大时,  $[a, b]$  含有  $g(nx)$  的多个周期. 为了把区间变成  $\frac{T}{n}$  的整倍数, 取足够大的正整数  $m$ , 使得

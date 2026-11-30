@@ -1,0 +1,44 @@
+\SourcePage{745}{727}
+3）$\displaystyle L=\iint_D e^{\frac{x-y}{x+y}}\,dx\,dy$，其中 $D$ 是 $x=0,\,y=0,\,x+y=1$ 所围的有界闭区域。（浙江大学）
+\begin{flushright}$\left\langle\dfrac14(e-e^{-1})\right\rangle$\end{flushright}
+
+\BookHeading{极坐标变换}
+
+众所周知，最基本最常用的变换是极坐标变换，若取原点作极点，$x$ 轴正向作极轴，则 $x=r\cos\theta,\,y=r\sin\theta$。这时的 Jacobi 行列式为 $r$，面积元素由 $dx\,dy$ 变成了 $r\,dr\,d\theta$。$r$ 是动点 $(x,y)$ 的径向量的长度，$r=\sqrt{x^2+y^2}$；$\theta$ 表示径向量转角，即从极轴（$x$ 轴正向）开始计算旋转，到指定点径向量的旋转角度，逆时针方向为正，顺时针方向为负。
+
+$\theta=\text{常数}$，是从极点出发的射线；$r=\text{常数}$，是以极点为中心、半径为 $r$ 的圆。
+
+\BookHeading{定限问题}
+
+\BookLead{要点} 所谓 $\theta$-型区域，指积分区域 $D$ 为
+\[
+D=\{(r,\theta)\mid \theta_1\leq\theta\leq\theta_2,\,
+r_1(\theta)\leq r\leq r_2(\theta)\}
+\]
+（如\BookLink{fig:7.2.20}{图 7.2.20(a)}），这时原积分
+\[
+\iint_D f(x,y)\,dx\,dy=\int_{\theta_1}^{\theta_2}d\theta
+\int_{r_1(\theta)}^{r_2(\theta)}f(r\cos\theta,r\sin\theta)r\,dr.
+\]
+类似地，所谓 $r$-型区域 $D$，指
+\[
+D=\{(r,\theta)\mid r_1\leq r\leq r_2,\,
+\theta_1(r)\leq\theta\leq\theta_2(r)\}
+\]
+（如\BookLink{fig:7.2.20}{图 7.2.20(b)}）。这时积分
+\[
+\iint_D f(x,y)\,dx\,dy=\int_{r_1}^{r_2}r\,dr
+\int_{\theta_1(r)}^{\theta_2(r)}f(r\cos\theta,r\sin\theta)\,d\theta.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.20}
+\includegraphics[width=.72\linewidth]{figures/redrawn/fig-7.2.20.pdf}\\
+{\small 图 7.2.20}
+\end{minipage}
+\end{center}
+
+$\theta$-型区域的特征是：对每个介于 $\theta_1$ 和 $\theta_2$ 之间的极角，射线上属于 $D$ 的径向坐标构成一个闭区间（可退化为一点）。$\theta_1$ 是区域各点 $\theta$ 的最小值，$\theta_2$ 是其最大值。当 $\theta$ 固定在 $[\theta_1,\theta_2]$ 某个值时，对应的射线从 $r=r_1(\theta)$ 曲线穿入 $D$，从 $r=r_2(\theta)$ 线穿出 $D$。因此，$r=r_1(\theta),\,r=r_2(\theta)$ 分别称为穿入（曲）线、穿出（曲）线。对 $r$-型区域也有类似的描述。
+

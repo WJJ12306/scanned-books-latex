@@ -1,0 +1,74 @@
+\SourcePage{666}{648}
+\[
+\operatorname{\mathbf{grad}}  F = F'_u \frac{x'_u\,\mathbf i + y'_u\,\mathbf j}{(x'_u)^2 + (y'_u)^2} + F'_v \frac{x'_v\,\mathbf i + y'_v\,\mathbf j}{(x'_v)^2 + (y'_v)^2}. \BookTag{6.5.8}{3}
+\]
+
+由  $F(u, v)$  的可微性，
+
+\[
+\begin{aligned} \operatorname{\mathbf{grad}}  F &= F'_x\,\mathbf i + F'_y\,\mathbf j = (F'_u u'_x + F'_v v'_x)\,\mathbf i + (F'_u u'_y + F'_v v'_y)\,\mathbf j \\ &= F'_u (u'_x\,\mathbf i + u'_y\,\mathbf j) + F'_v (v'_x\,\mathbf i + v'_y\,\mathbf j). \end{aligned} \BookTag{6.5.8}{4}
+\]
+
+比较\BookLink{eq:6.5.8:3}{(3)}、\BookLink{eq:6.5.8:4}{(4)}可知，要从\BookLink{eq:6.5.8:4}{(4)}推出\BookLink{eq:6.5.8:3}{(3)}，只要证明：
+
+\[
+u'_x = \frac{x'_u}{(x'_u)^2 + (y'_u)^2}, \quad v'_x = \frac{x'_v}{(x'_v)^2 + (y'_v)^2}, \quad u'_y = \frac{y'_u}{(x'_u)^2 + (y'_u)^2}, \quad v'_y = \frac{y'_v}{(x'_v)^2 + (y'_v)^2}. \BookTag{6.5.8}{5}
+\]
+
+事实上， $\frac{\partial(x, y)}{\partial(u, v)} \neq 0$ ，按隐函数存在定理，变换\BookLink{eq:6.5.8:1}{(1)}： $x = x(u, v)$ ， $y = y(u, v)$  确定了  $u, v$  作为  $x, y$  的函数，式\BookLink{eq:6.5.8:1}{(1)}两边同时对  $x$  求导，得
+
+\[
+1 = x'_u u'_x + x'_v v'_x, \quad 0 = y'_u u'_x + y'_v v'_x.
+\]
+
+由此得
+
+\[
+u'_x = \frac{y'_v}{x'_u y'_v - x'_v y'_u}, \quad v'_x = \frac{-y'_u}{x'_u y'_v - x'_v y'_u}. \BookTag{6.5.8}{6}
+\]
+
+但由已知条件： $\frac{\partial\mathbf r}{\partial u}$  与  $\frac{\partial\mathbf r}{\partial v}$  垂直，有  $x'_u x'_v + y'_u y'_v = 0$ . 如此可得\BookLink{eq:6.5.8:5}{(5)}中前两式. 同理可证后两式. 证毕.
+
+\BookExample{6.5.9} 设有方程
+
+\[
+\frac{x^2}{a^2 + u} + \frac{y^2}{b^2 + u} + \frac{z^2}{c^2 + u} = 1, \BookTag{6.5.9}{1}
+\]
+
+证明
+
+\[
+|\operatorname{\mathbf{grad}}u|^2=2\mathbf A\cdot\operatorname{\mathbf{grad}}u, \BookTag{6.5.9}{2}
+\]
+
+其中  $\mathbf A=(x,y,z)$ . (中国科学技术大学)
+
+\BookLead{分析} 这是一个兼有梯度计算与隐函数求导的问题. 根据向量的数量积公式，\BookLink{eq:6.5.9:2}{(2)}等价于
+
+\[
+(u'_x)^2 + (u'_y)^2 + (u'_z)^2 = 2(x u'_x + y u'_y + z u'_z). \BookTag{6.5.9}{3}
+\]
+
+可见我们的任务在于：由方程\BookLink{eq:6.5.9:1}{(1)}证明式\BookLink{eq:6.5.9:3}{(3)}.
+
+\BookLead{证} 在各分母非零的方程解处，左端对 $u$ 的偏导数是三个非正项之和，其中至少一项严格为负。因此式\BookLink{eq:6.5.9:1}{(1)}满足隐函数存在定理的条件，因此由式\BookLink{eq:6.5.9:1}{(1)}将  $u$  定义为  $x, y, z$  的函数，将式\BookLink{eq:6.5.9:1}{(1)}对  $x$  求导，得
+
+\[
+\frac{(a^2 + u)2x - u'_x x^2}{(a^2 + u)^2} - \frac{y^2 u'_x}{(b^2 + u)^2} - \frac{z^2 u'_x}{(c^2 + u)^2} = 0,
+\]
+
+即
+
+\[
+\frac{2x}{a^2 + u} = \left[ \frac{x^2}{(a^2 + u)^2} + \frac{y^2}{(b^2 + u)^2} + \frac{z^2}{(c^2 + u)^2} \right] u'_x. \BookTag{6.5.9}{4}
+\]
+
+根据轮换对称性，有
+
+\[
+\frac{2y}{b^2 + u} = \left[ \frac{x^2}{(a^2 + u)^2} + \frac{y^2}{(b^2 + u)^2} + \frac{z^2}{(c^2 + u)^2} \right] u'_y, \BookTag{6.5.9}{5}
+\]
+
+\[
+\frac{2z}{c^2 + u} = \left[ \frac{x^2}{(a^2 + u)^2} + \frac{y^2}{(b^2 + u)^2} + \frac{z^2}{(c^2 + u)^2} \right] u'_z. \BookTag{6.5.9}{6}
+\]

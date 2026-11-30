@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=24mm,y=24mm]
+% The full integration domain is the rectangle. Shade the parts y<x^2.
+\path[region] (-1,0)--(-1,1) -- plot[domain=-1:1,samples=45] (\x,{\x*\x}) -- (1,0)--cycle;
+\draw[curve] (-1,0) rectangle (1,2);
+\draw[curve] plot[domain=-1:1,samples=50] (\x,{\x*\x});
+\draw[axis] (-1.45,0)--(1.47,0) node[below] {$x$};
+\draw[axis] (0,-.25)--(0,2.34) node[left] {$y$};
+\xtick{-1}{-1}\xtick{1}{1}\ytick{2}{2}
+\node[below left] at (0,0) {$O$};
+\node[left] at (-1,1.46) {$x=-1$};
+\node[right] at (1,1.46) {$x=1$};
+\node[above left] at (0,.79) {$y=x^2$};
+\end{tikzpicture}
+\end{document}

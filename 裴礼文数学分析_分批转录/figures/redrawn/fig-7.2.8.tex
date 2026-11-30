@@ -1,0 +1,28 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=12mm,y=12mm]
+\draw[curve] (0,0) circle[radius={sqrt(5)}];
+\draw[curve] plot[domain=-1.5:1.5,samples=45] (\x,{sqrt(\x*\x+3)})
+ plot[domain=-1.5:1.5,samples=45] (\x,{-sqrt(\x*\x+3)});
+\draw[axis] (-2.94,0)--(2.98,0) node[below] {$x$};
+\draw[axis] (0,-2.62)--(0,2.8) node[left] {$y$};
+\draw[guide] (1,0)--(1,2);
+\fpoint{1,2}
+\node[above right] at (1,2) {$A$};
+\node[above right] at (1.21,2.32) {$x^2-y^2+3=0$};
+\node[below right] at (1.21,-2.15) {$x^2-y^2+3=0$};
+\node[below left] at (0,0) {$O$};
+\xtick{-2.236}{-\sqrt5}\xtick{2.236}{\sqrt5}\xtick{1}{1}
+\node[above left] at (0,2.236) {$\sqrt5$};
+\node[below left] at (0,1.732) {$\sqrt3$};
+\node[above left] at (0,-1.732) {$-\sqrt3$};
+\node[below left] at (0,-2.236) {$-\sqrt5$};
+\foreach \s in {-1,1}{
+  \node at (.72,{.76*\s}) {$+1$};
+  \node at (-.72,{.76*\s}) {$+1$};
+  \node[inner sep=.1bp] at (.43,{1.99*\s}) {$-1$};
+  \node[inner sep=.1bp] at (-.43,{1.99*\s}) {$-1$};
+}
+\end{tikzpicture}
+\end{document}

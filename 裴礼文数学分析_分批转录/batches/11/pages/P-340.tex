@@ -1,0 +1,58 @@
+\SourcePage{340}{322}
+
+\begin{equation}
+=\frac12+\frac2{\pi^2}+\frac2{\pi^2}\ln2+\frac2{\pi^2}\ln n.
+\BookTag{exercise:4.3.10}{3}
+\end{equation}
+
+$4^\circ$ 式\BookLink{eq:exercise:4.3.10:2}{（2）}和\BookLink{eq:exercise:4.3.10:3}{（3）}代入式\BookLink{eq:exercise:4.3.10:1}{（1）}，得（$n\ge2$ 时）
+\[
+\text{原式左端}<1-\frac1\pi+\frac2{\pi^2}+\frac2{\pi^2}\ln2+\frac2{\pi^2}\ln n
+\le1+\frac{\ln n}2=\text{原式右端}.
+\]
+（其中最后的不等式只需验证当 $n=2$ 时成立即可，因为当 $n$ 增大时，$\frac{\ln n}2$ 比 $\frac2{\pi^2}\ln n$ 增加得更快。事实上，当 $n=2$ 时，最后的不等式等价于 $(\pi^2-8)\ln2+(2\pi-4)\ge0$，显然成立。）
+
+\par\medskip\BookFirstLine\textsuperscript{new}\,\textbf{类题}\quad
+设 $f,g$ 在 $[a,b]$ 连续，证明：存在 $\xi\in(a,b)$，使得
+\[
+g(\xi)\int_a^\xi f(x)\,\mathrm{d}x=f(\xi)\int_\xi^b g(x)\,\mathrm{d}x.
+\]
+（中国科学技术大学）
+
+\BookLead{提示} 在 $[a,b]$ 上，$F(x)\overset{\text{记}}{=}\int_a^xf(t)\,\mathrm{d}t\cdot\int_x^bg(t)\,\mathrm{d}t$，$F(a)=F(b)=0$，应用 Rolle 定理。
+
+\BookExercise{4.3.11} 函数 $f(x)$ 在 $[a,b]$ 上连续，并且对于任何区间 $[\alpha,\beta]$（$a\le\alpha<\beta\le b$），不等式
+\[
+\left|\int_\alpha^\beta f(x)\,\mathrm{d}x\right|\le M|\beta-\alpha|^{1+\delta}\quad(M,\delta\text{ 是正常数})
+\]
+成立。证明：在 $[a,b]$ 上 $f(x)\equiv0$。（国外赛题）
+
+\BookLead{提示} $\forall x_0\in(a,b)$，当 $n$ 充分大时，$(\alpha_n,\beta_n)\overset{\text{记}}{=}(x_0-\frac1{2n},x_0+\frac1{2n})$，且 $[\alpha_n,\beta_n]\subset[a,b]$。因 $f(x)$ 连续，按积分中值定理可取 $x_n\in[\alpha_n,\beta_n]$，使 $\int_{\alpha_n}^{\beta_n}f(x)\,\mathrm{d}x=f(x_n)(\beta_n-\alpha_n)$。
+
+\BookLead{再提示}
+\[
+\frac1n|f(x_n)|=\left|\int_{\alpha_n}^{\beta_n}f(x)\,\mathrm{d}x\right|
+\le M(\beta_n-\alpha_n)^{1+\delta}=\frac M{n^{1+\delta}}.
+\]
+因此，任何内点上 $f(x_0)=\lim_{n\to\infty}f(x_n)=0$。由连续性可得端点情形。
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.12} 证明：若 $f(x)$ 为 $[0,1]$ 上的连续函数，且对一切 $x\in[0,1]$，有 $\int_0^x f(u)\,\mathrm{d}u\ge f(x)\ge0$，则 $f(x)\equiv0$。（上海师范大学）
+
+\BookLead{提示} \textbf{方法 I}\quad 记 $F(x)=\int_0^x f(t)\,\mathrm{d}t$，则 $0\le F'(x)=f(x)\le F(x)$。用\BookLink{ex:3.2.18}{例 3.2.18}，知 $F(x)\equiv0$。
+
+又因 $f$ 连续、非负，故 $f(x)\equiv0$（于 $[0,1]$ 上）。
+
+\BookLead{方法 II} $\exists M>0$，使 $|f(x)|\le M$（于 $[0,1]$ 上）。$\forall x\in[0,1)$，有
+\[
+\begin{aligned}
+0\le f(x)&\le\int_0^x f(u)\,\mathrm{d}u=f(\xi_1)x\quad(0\le\xi_1\le x)\quad\text{（反复利用此结果）}\\
+&\le f(\xi_2)\xi_1x\le\cdots\le f(\xi_n)\xi_{n-1}\cdots\xi_1x
+\quad(0\le\xi_n\le\xi_{n-1}\le\cdots\le\xi_1\le x)\\
+&\le Mx^n\to0.
+\end{aligned}
+\]
+故在 $[0,1)$ 上，$f(x)\equiv0$。由连续性知 $f(1)=0$。
+
+\BookExercise{4.3.13} 证明：如果在 $(-\infty,+\infty)$ 上的连续函数 $f(x)$ 满足 $\int_x^{x+1}f(t)\,\mathrm{d}t\equiv0$，那么 $f(x)$ 是周期函数。
+
+\BookExercise[\BookPrintMark{☆}\,]{4.3.14} 设 $f(x)$ 处处连续，$F(x)=\frac1{2\delta}\int_{-\delta}^{\delta}f(x+t)\,\mathrm{d}t$，其中 $\delta$ 为任何正数。证明：

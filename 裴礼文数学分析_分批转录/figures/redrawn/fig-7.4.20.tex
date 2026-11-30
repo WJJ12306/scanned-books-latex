@@ -1,0 +1,27 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-17mm,-10mm)},y={(20mm,-.6mm)},z={(0mm,21mm)}]
+% Stokes direction A -> B -> C -> A; (B-A) x (C-A) has positive z.
+\coordinate (A) at (1,0,0);\coordinate (B) at (0,1,0);\coordinate (C) at (0,0,1);
+\path[region] (A)--(B)--(C)--cycle;
+\draw[axis] (0,0,0)--(1.36,0,0) node[below left] {$x$};
+\draw[axis] (0,0,0)--(0,1.48,0) node[right] {$y$};
+\draw[axis] (0,0,0)--(0,0,1.45) node[above] {$z$};
+\draw[curve,direction=.52] (A)--(B);
+\draw[curve,direction=.5] (B)--(C);
+\draw[curve,direction=.5] (C)--(A);
+\node[below right] at (A) {$A(a,0,0)$};
+\node[above right] at (B) {$B(0,a,0)$};
+\node[above right] at (C) {$C(0,0,a)$};
+\node[left] at (0,0,0) {$O$};
+\end{tikzpicture}
+\end{document}

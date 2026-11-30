@@ -1,0 +1,69 @@
+\SourcePage{312}{294}
+\BookExample{4.3.14} 函数 $f(x)$ 在闭区间 $[0,1]$ 上有连续的一阶导数，证明：
+\[
+\int_0^1|f(x)|\,\mathrm{d}x
+\leq\max\left\{\int_0^1|f'(x)|\,\mathrm{d}x,\left|\int_0^1f(x)\,\mathrm{d}x\right|\right\}.
+\]
+（国外赛题）
+
+\BookLead{证} $1^\circ$ 若 $\left|\int_0^1f(x)\,\mathrm{d}x\right|=\int_0^1|f(x)|\,\mathrm{d}x$，问题自明。
+
+$2^\circ$ 若 $\left|\int_0^1f(x)\,\mathrm{d}x\right|<\int_0^1|f(x)|\,\mathrm{d}x$，则 $f(x)$ 在 $[0,1]$ 上变号。由 $f$ 的连续性，知存在 $x_0\in(0,1)$ 使得 $f(x_0)=0$，于是
+\[
+|f(x)|=|f(x)-f(x_0)|=\left|\int_{x_0}^x f'(t)\,\mathrm{d}t\right|
+\leq\left|\int_{x_0}^x|f'(t)|\,\mathrm{d}t\right|\leq\int_0^1|f'(t)|\,\mathrm{d}t.
+\]
+取积分知 $\int_0^1|f(x)|\,\mathrm{d}x\leq\int_0^1|f'(x)|\,\mathrm{d}x$。原不等式获证。
+
+\BookExample*{4.3.15} 函数 $f(x)$ 在 $[0,1]$ 上单调不增，证明：对于任何 $\alpha\in(0,1)$，
+\begin{equation*}
+\int_0^\alpha f(x)\,\mathrm{d}x\geq\alpha\int_0^1 f(x)\,\mathrm{d}x.
+\BookTag{ex:4.3.15}{1}
+\end{equation*}
+（国外赛题，华中科技大学）
+
+\BookLead{证} \BookLink{eq:ex:4.3.15:1}{式（1）}即
+\[
+\int_0^\alpha f(x)\,\mathrm{d}x
+\geq\alpha\int_0^\alpha f(x)\,\mathrm{d}x+\alpha\int_\alpha^1 f(x)\,\mathrm{d}x,
+\]
+亦即
+\[
+(1-\alpha)\int_0^\alpha f(x)\,\mathrm{d}x\geq\alpha\int_\alpha^1 f(x)\,\mathrm{d}x
+\quad\text{或}\quad
+\frac1\alpha\int_0^\alpha f(x)\,\mathrm{d}x\geq\frac1{1-\alpha}\int_\alpha^1 f(x)\,\mathrm{d}x.
+\]
+但 $f(x)$ 单调不增，故 $\frac1\alpha\int_0^\alpha f(x)\,\mathrm{d}x\geq f(\alpha)\geq\frac1{1-\alpha}\int_\alpha^1 f(x)\,\mathrm{d}x$。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:monotone:1}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{练习 1}\quad
+设函数 $f(x)\geq0$，在 $[0,1]$ 上连续且严格递减，试证若 $0<\alpha<\beta<1$，则
+\[
+\int_0^\alpha f(x)\,\mathrm{d}x\geq\frac{\alpha}{\beta-\alpha}\int_\alpha^\beta f(x)\,\mathrm{d}x
+>\frac{\alpha}{\beta}\int_\alpha^\beta f(x)\,\mathrm{d}x.
+\]
+
+\BookLead{证} $[0,\alpha]$ 上 $f(x)\geq f(\alpha)$，故
+\[
+\int_0^\alpha f(x)\,\mathrm{d}x\geq\int_0^\alpha f(\alpha)\,\mathrm{d}x
+=\alpha f(\alpha)\geq\frac{\alpha}{\beta-\alpha}\int_\alpha^\beta f(x)\,\mathrm{d}x
+>\frac{\alpha}{\beta}\int_\alpha^\beta f(x)\,\mathrm{d}x.
+\]
+末一严格不等式使用 $f(x)>f(1)\geq0$（$\alpha\leq x\leq\beta<1$）。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:monotone:2}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{练习 2}\quad
+设 $f(x)$ 是 $[a,b]$ 上连续递增函数，则如下不等式成立：
+\begin{equation*}
+\int_a^b xf(x)\,\mathrm{d}x\geq\frac{a+b}{2}\int_a^b f(x)\,\mathrm{d}x.
+\BookTag{exercise:4.3:monotone:2}{1}
+\end{equation*}
+（上海交通大学）
+
+\BookLead{证} 记 $c=\frac{a+b}{2}$，\BookLink{eq:exercise:4.3:monotone:2:1}{式（1）}等价于
+\begin{equation*}
+I\equiv\int_a^b(c-x)f(x)\,\mathrm{d}x\leq0.
+\BookTag{exercise:4.3:monotone:2}{2}
+\end{equation*}
+\[
+I=\int_a^b(c-x)f(x)\,\mathrm{d}x
+=\int_a^c(c-x)f(x)\,\mathrm{d}x+\int_c^b(c-x)f(x)\,\mathrm{d}x=I_1+I_2.
+\]

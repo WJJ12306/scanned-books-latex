@@ -1,0 +1,40 @@
+\SourcePage{690}{672}
+\BookLead{注} 本题为用反常积分解决级数问题提供了范例。
+
+(本人曾阅读过 Silvia 的相关文章,本题解答采用了类似的思想方法。)
+
+\BookHeading{b. 含参变量反常积分的连续性}
+
+\BookLead{要点} 证明含参变量反常积分对参变量连续,基本方法是
+
+1) 直接利用\phantomsection\label{thm:7.1:continuity}连续守恒定理:若
+
+i)  $f(x, y)$  在  $x \geq a, y \in [c, d]$  上连续;
+
+ii)  $\int_a^{+\infty} f(x, y) dx$  在  $y \in [c, d]$  上一致收敛,
+
+则  $g(y) = \int_a^{+\infty} f(x, y) dx$  在  $y \in [c, d]$  上连续。
+
+2) 利用\phantomsection\label{cor:7.1:continuity}该定理的推论:若
+
+i)  $f(x, y)$  在  $x \geq a, y \in (c, d)$  (有限或无穷区间) 上连续;
+
+ii)  $\int_a^{+\infty} f(x, y) dx$  在  $y \in (c, d)$  内闭一致收敛,
+
+则  $g(y) = \int_a^{+\infty} f(x, y) dx$  在  $(c, d)$  内连续。
+
+\BookExample{7.1.27} 确定函数  $g(\alpha) = \int_0^{+\infty} \frac{\ln(1+x^3)}{x^\alpha} dx$  的连续范围. (四川大学)
+
+\BookLead{解} (利用\BookLink{cor:7.1:continuity}{定理的推论},先证明  $g(\alpha)$  的收敛区间为  $(1, 4)$ ,再证在  $(1, 4)$  上内闭一致收敛。)
+
+\[
+g(\alpha) = \int_0^{+\infty} \frac{\ln(1+x^3)}{x^\alpha} dx = \int_0^1 \frac{\ln(1+x^3)}{x^\alpha} dx + \int_1^{+\infty} \frac{\ln(1+x^3)}{x^\alpha} dx = I_1 + I_2,
+\]
+
+其中  $I_1$  以 0 为奇点,  $\frac{\ln(1+x^3)}{x^\alpha} \sim \frac{1}{x^{\alpha-3}}$  (当  $x \rightarrow 0^+$  时), 可见当且仅当  $\alpha-3 < 1$  时,  $I_1 = \int_0^1 \frac{\ln(1+x^3)}{x^\alpha} dx$  收敛;  $I_2 = \int_1^{+\infty} \frac{\ln(1+x^3)}{x^\alpha} dx$  以  $+\infty$  为奇点，因 $\ln(1+x^3)\sim 3\ln x$（$x\to+\infty$），故当 $\alpha>1$  时收敛,  $\alpha \leq 1$  时发散. 因此, 原积分  $g(\alpha)$  当且仅当  $1 < \alpha < 4$  时收敛.
+
+其次, 假设  $[a, b] \subset (1, 4)$  为任一内闭区间, 对于积分  $I_1$  (这时  $0 < x < 1$ ), 当  $\alpha \leq b$  时,  $\left| \frac{\ln(1+x^3)}{x^\alpha} \right| = \frac{\ln(1+x^3)}{x^\alpha} \leq \frac{\ln(1+x^3)}{x^b}$ , 且  $\int_0^1 \frac{\ln(1+x^3)}{x^b} dx$  收敛. 所以,  $I_1$  在  $\alpha \leq b$  时一致收敛.
+
+对积分  $I_2$  (这时  $x \geq 1$ ), 当  $\alpha \geq a$  时,  $\left| \frac{\ln(1+x^3)}{x^\alpha} \right| = \frac{\ln(1+x^3)}{x^\alpha} \leq \frac{\ln(1+x^3)}{x^a}$ , 且  $\int_1^{+\infty} \frac{\ln(1+x^3)}{x^a} dx$  收敛. 所以,  $I_2$  在  $\alpha \geq a$  时一致收敛.
+
+总之, 我们证明了  $g(\alpha)$  在  $[a, b]$  上一致收敛. 即  $g(\alpha)$  在  $(1, 4)$  上内闭一致收敛. 从而由被积函数的连续性, 推知  $g(\alpha)$  在  $(1, 4)$  内连续.

@@ -1,0 +1,42 @@
+\SourcePage{145}{127}
+亦收敛，为 Cauchy 序列。但其像序列
+\[
+f(x_{n_1}),f(x'_{n_1}),f(x_{n_2}),f(x'_{n_2}),\dots,f(x_{n_k}),f(x'_{n_k}),\dots
+\]
+由 \BookLink{eq:2.2.4:2}{式（2）} 恒有
+\[
+|f(x_{n_k})-f(x'_{n_k})|\geq\varepsilon_0,
+\]
+不是 Cauchy 序列，与已知条件矛盾。
+
+\BookLead{注} $I$ 的有限性只在充分性用到。对无穷区间，必要性仍成立。
+
+\BookExample{2.2.5} 设 $z=g(y)$ 于 $J$，$y=f(x)$ 于 $I$ 都是一致连续的，且 $f(I)\subset J$。试证 $z=g(f(x))$ 在 $I$ 上一致连续。
+
+\BookLead{提示} 可直接利用定义；当 $I,J$ 有限时可利用\BookLink{ex:2.2.4}{上例}。
+
+\BookHeading{二、一致连续与连续的关系}
+
+我们知道，$f(x)$ 在区间 $I$ 上一致连续，自然 $f(x)$ 在 $I$ 上连续，反之不一定。若 $I$ 为有限闭区间，根据 Cantor 定理，$f$ 在 $[a,b]$ 上连续等价于 $f$ 在 $[a,b]$ 上一致连续。
+
+现在让我们来讨论开区间以及无穷区间的情况。
+
+\BookExample*{2.2.6} 设 $f(x)$ 在有限开区间 $(a,b)$ 内连续，试证 $f(x)$ 在 $(a,b)$ 内一致连续的充要条件是极限 $\lim_{x\to a^+}f(x)$ 及 $\lim_{x\to b^-}f(x)$ 存在（有限）。（山东大学，南开大学）
+
+\BookLead{证} $1^\circ$（必要性）已知 $\forall\varepsilon>0$，$\exists\delta>0$，当 $x',x''\in(a,b)$，$|x'-x''|<\delta$ 时，有 $|f(x')-f(x'')|<\varepsilon$。故 $\forall x',x''\in(a,b)$，$a<x'<a+\delta$，$a<x''<a+\delta$ 时，有
+\[
+|f(x')-f(x'')|<\varepsilon.
+\]
+根据 Cauchy 准则，知 $\lim_{x\to a^+}f(x)$ 存在（有限）。同理 $\lim_{x\to b^-}f(x)$ 存在。
+
+$2^\circ$（充分性）补充定义 $f(a)=\lim_{x\to a^+}f(x)$，$f(b)=\lim_{x\to b^-}f(x)$，则 $f(x)$ 在 $[a,b]$ 上连续。由 Cantor 定理，$f(x)$ 在 $[a,b]$ 上一致连续。从而 $f(x)$ 在 $(a,b)$ 内一致连续。
+
+\BookLead{注} （1）此例表明：在有限开区间上连续函数是否一致连续，取决于函数在端点附近的状态。应用本例，容易判明 $y=\dfrac1x\sin x$ 在 $(0,1)$ 内一致连续。而 $y=\sin\dfrac1x$，$y=\ln x$，$y=\dfrac1{1-x}$ 在 $(0,1)$ 内非一致连续。
+
+（2）由此例还可看出，$f(x)$ 在 $(a,b)$ 内一致连续，则 $f$ 在 $(a,b)$ 内有界。然而，在开区间上连续、有界，不一定一致连续，如 $y=\sin\dfrac1x$。
+
+（3）当 $(a,b)$ 改为无穷区间时，该例的必要性不再成立。如 $f(x)=x$，$g(x)=\sin x$ 在 $(-\infty,+\infty)$ 上一致连续，但在端点 $\pm\infty$ 无有限极限。对于无穷区间，充分性仍是对的。请看
+
+\BookExample*{2.2.7} 证明：若 $f(x)$ 在 $[a,+\infty)$ 上连续，$\lim_{x\to+\infty}f(x)=A$（有限），则 $f(x)$ 在 $[a,+\infty)$ 上一致连续。（新疆大学，中国人民大学）
+
+\BookLead{证} $1^\circ$ 因 $\lim_{x\to+\infty}f(x)=A$，所以 $\forall\varepsilon>0$，$\exists\Delta>a$，当 $x',x''>\Delta$ 时，有

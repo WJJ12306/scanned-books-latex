@@ -1,0 +1,46 @@
+\SourcePage{555}{537}
+\BookLead{证}
+\[
+f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} (a_n\cos nx+b_n\sin nx)\quad\text{（收敛定理）}.\BookTag{5.4.27}{1}
+\]
+
+这时  $f'(x)$  分段连续, 其 Fourier 系数  $a'_n, b'_n$  有关系:  $a'_n = nb_n, b'_n = -na_n$ .
+
+(所谓 Fourier 级数逐项求导性, 见\BookLink{property:5.4:derivative}{例 5.4.4 前的要点中性质 2} 和\BookLink{property:5.4:termwise-derivative}{例 5.4.7 前的要点 5}. 在  $f'$  分段连续,  $f$  连续,  $f(-\pi) = f(\pi)$  的条件下, 该性质可直接通过分部积分得到. ) 因此
+
+\[
+|a_n| + |b_n| \leq \left| \frac{a'_n}{n} \right| + \left| \frac{b'_n}{n} \right| \leq \frac{1}{2} ((a'_n)^2 + (b'_n)^2) + \frac{1}{n^2}.
+\]
+
+(此处应用了平均值不等式, 如:  $\left| \frac{a'_n}{n} \right| = \sqrt{\frac{(a'_n)^2}{n^2}} \leq \frac{1}{2} \left( (a'_n)^2 + \frac{1}{n^2} \right)$ .) 根据\BookLink{note:5.4.20:bessel}{Bessel 不等式},
+
+可知
+
+\[
+\sum_{n=1}^{\infty} (|a_n|+|b_n|) \leq \frac{1}{2} \sum_{n=1}^{\infty} \left( (a'_n)^2 + (b'_n)^2 + \frac{2}{n^2} \right) < +\infty,
+\]
+
+故原 Fourier 级数\BookLink{eq:5.4.27:1}{（1）} 不仅一致收敛, 而且绝对一致收敛(于  $\mathbf{R}$  上).
+
+\BookLead{注} （任意区间的情况） 若  $f(x)$  在  $[a, b]$  上连续, 分段光滑,  $f(a+0) = f(b-0)$ , 则  $f(x)$  可在  $[a, b]$  上展开成一致收敛的 Fourier 级数.
+
+下例给出一个应用.
+
+\BookExample*{5.4.28} 设  $f(x)$  为以  $2\pi$  为周期, 且在  $[-\pi, \pi]$  上可积的函数,  $a_n, b_n$  是  $f(x)$  的 Fourier 系数.
+
+1) 试求(延迟函数)  $f(x+t)$  的 Fourier 系数;
+2) 若  $f$  连续, 在  $[-\pi, \pi]$  上分段光滑, 试求卷积函数
+
+\[
+F(x) = \frac{1}{\pi} \int_{-\pi}^{\pi} f(t)f(x+t) dt
+\]
+
+的 Fourier 展开式, 并由此推出 Parseval 等式. (哈尔滨工业大学)
+
+\BookLead{解} 1) 将  $f(x+t)$  的 Fourier 系数记作  $A_n, B_n$ , 则
+
+\[
+\begin{aligned} A_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x+t) \cos nx dx = \frac{1}{\pi} \int_{-\pi+t}^{\pi+t} f(u) \cos n(u-t) du \\ &= \frac{1}{\pi} \int_{-\pi+t}^{\pi+t} f(u) (\cos nu \cos nt + \sin nu \sin nt) du \\ &= \cos nt \cdot \frac{1}{\pi} \int_{-\pi}^{\pi} f(u) \cos nu du + \sin nt \cdot \frac{1}{\pi} \int_{-\pi}^{\pi} f(u) \sin nu du \\ &= a_n \cos nt + b_n \sin nt \quad (n = 1, 2, \dots), \\ A_0 &= a_0, B_n=b_n\cos nt-a_n\sin nt \quad (n = 1, 2, \dots). \end{aligned}
+\]
+
+2) 根据\BookLink{ex:5.4.27}{上例}, 这时  $f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)$  在  $\mathbf{R}$  上一致收敛. 连续周期函数  $f(x)$  必有界. 上式两边同乘有界函数  $f(x+t)$ , 仍一致收敛, 可以逐项积分. 故

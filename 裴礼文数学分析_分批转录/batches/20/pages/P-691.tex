@@ -1,0 +1,50 @@
+\SourcePage{691}{673}
+\BookLead{\textsuperscript{new}\,练习}\label{exercise:ex:7.1.27:1} 证明含参变量积分  $F(u) = \int_0^{+\infty} \frac{\sin(ux^2) dx}{x}$  在  $(0, +\infty)$  内非一致收敛, 但  $F(u)$  在  $(0, +\infty)$  内连续. (中国科学技术大学)
+
+\BookLead{提示}
+\[
+\begin{aligned}
+\int_{\sqrt n}^{\sqrt{2n}}\frac{\sin(ux^2)}x\,dx
+&=\int_{\sqrt n}^{\sqrt{2n}}\frac{\sin(ux^2)}{2ux^2}\,d(ux^2)
+\overset{ux^2=t}{=}\int_{nu}^{2nu}\frac{\sin t}{2t}\,dt\\
+&\overset{u=\pi/(2n)}{=}\int_{\pi/2}^{\pi}\frac{\sin t}{2t}\,dt
+\overset{\text{记}}{=}\varepsilon_0>0.
+\end{aligned}
+\]
+
+对于此  $\varepsilon_0 > 0, \forall \Delta > 0$ , 只要  $\sqrt{2n} > \sqrt{n} > \Delta$  和  $u = \frac{\pi}{2n} \in (0, +\infty)$ , 则有  $\int_{\sqrt{n}}^{\sqrt{2n}} \frac{\sin(ux^2) dx}{x} = \varepsilon_0 > 0$ . 故积分  $F(u)$  在  $u \in (0, +\infty)$  上非一致收敛.
+
+\BookLead{再提示} (利用\BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}.)  $\forall b > 0$ :
+
+\[
+\int_b^{+\infty} \frac{\sin(ux^2) dx}{x} = \int_b^{+\infty} \frac{\sin(ux^2) 2ux dx}{2ux^2}.
+\]
+
+记  $f(x, u) = \sin(ux^2) 2ux, g(x, u) = \frac{1}{2ux^2}$ . 当  $u \geq b > 0, x > 0$  时,  $f(x, u)$  和  $g(x, u)$  连续.
+
+\[
+\begin{aligned} \text{\BookCircled{①}}\quad \left| \int_b^A f(x, u) dx \right| &= \left| \int_b^A \sin(ux^2) 2ux dx \right| \overset{ux^2=t}{=} \left| \int_{ub^2}^{uA^2} \sin t dt \right| \\ &= |\cos(uA^2) - \cos(ub^2)| \leq 2 \text{ (一致有界).} \end{aligned}
+\]
+
+\noindent\BookCircled{②} 任意固定  $u \geq b > 0, g$  对  $x$  单调, 且  $0 < g(x, u) = \frac{1}{2ux^2} \leq \frac{1}{2b} \cdot \frac{1}{x^2} \searrow 0 (x \rightarrow +\infty)$ . 即:  $(x \rightarrow +\infty)$  时  $g$  对  $x$  单调, 且  $g(x,u)\rightrightarrows0$  (关于  $u \geq b > 0$  一致).
+
+因此, 利用\BookLink{test:7.1:Dirichlet}{Dirichlet 判别法}, 积分  $F(u)$  关于  $u \in [b, +\infty)$  一致收敛。被积函数在 $x=0$ 处补值为 $0$ 后，在有限区间上联合连续，所以由\BookLink{thm:7.1:continuity}{连续守恒定理}知 $F(u)$ 在  $[b, +\infty)$  上连续. 再由  $b > 0$  的任意性, 知  $F(u)$  在  $(0, +\infty)$  内处处连续.
+
+\BookExample*{7.1.28} 若  $\int_{-\infty}^{+\infty} |f(x)| dx$  存在, 证明函数  $g(\alpha) = \int_{-\infty}^{+\infty} f(x) \cos \alpha x dx$  在  $(-\infty, +\infty)$  上一致连续. (吉林大学, 湘潭大学, 四川师范大学)
+
+\BookLead{证} 要证明  $g(\alpha)$  在  $(-\infty, +\infty)$  上一致连续, 即要证明:  $\forall \varepsilon > 0, \exists \delta > 0$ , 当  $|\alpha_2 - \alpha_1| < \delta$  时  $|g(\alpha_2) - g(\alpha_1)| < \varepsilon$ .
+
+由于当  $-A < x < A$  时,
+
+\[
+|\cos \alpha_2 x - \cos \alpha_1 x| = 2 \left| \sin \frac{\alpha_2 + \alpha_1}{2} x \right| \left| \sin \frac{\alpha_2 - \alpha_1}{2} x \right| \leq |\alpha_2 - \alpha_1| A,
+\]
+
+故
+
+\[
+\begin{aligned} &|g(\alpha_2) - g(\alpha_1)| \\ &= \left| \int_{-\infty}^{+\infty} f(x) \cos \alpha_2 x dx - \int_{-\infty}^{+\infty} f(x) \cos \alpha_1 x dx \right| \\ &\leq \int_{-\infty}^{+\infty} |f(x)| |\cos \alpha_2 x - \cos \alpha_1 x| dx \\ &\leq 2 \int_{-\infty}^{-A} |f(x)| dx + 2 \int_A^{+\infty} |f(x)| dx + A |\alpha_2 - \alpha_1| \cdot \int_{-A}^A |f(x)| dx. \end{aligned}
+\BookTag{ex:7.1.28}{1}
+\]
+
+已知  $\int_{-\infty}^{+\infty} |f(x)| dx$  存在, 所以  $A > 0$  充分大时, 可使

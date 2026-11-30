@@ -1,0 +1,50 @@
+\SourcePage{398}{380}
+\[
+\begin{aligned}
+(f(x))^{1-\frac{1}{x}} &= \frac{1}{b} \left[ (f(x))^{1-\frac{1}{x}} \cdot b \right] \quad ((f(x))^{1-\frac{1}{x}}, b > 0, \text{可利用\BookLink{ex:4.4.9}{例 4.4.9}之不等式}) \\
+&\leq \frac{1}{b} \left[ \frac{1}{p} (f(x))^{\frac{x-1}{x} \cdot p} + \frac{1}{q} b^q \right] \quad \left( \forall p, q > 1: \frac{1}{p} + \frac{1}{q} = 1 \right) \\
+&\leq \frac{1}{b} \left[ (f(x))^{\frac{x-1}{x} \cdot p} + b^q \right].
+\end{aligned}
+\]
+
+(对  $x > 1$ , 取  $p = \frac{x}{x-1}, q = x > 1$ , 则满足  $\frac{1}{p} + \frac{1}{q} = 1$ .) 由上式得
+
+\[
+(f(x))^{1-\frac{1}{x}} \leq \frac{1}{b} f(x) + b^{x-1}.
+\]
+
+取  $b = e^{-1} > 0$ , 则得
+
+\[
+0 \leq \int_1^A (f(x))^{1-\frac{1}{x}} dx \leq e \int_1^A [f(x) + e^{-x}] dx.
+\]
+
+故由  $\int_1^{+\infty} f(x) dx$  和  $\int_1^{+\infty} e^{-x} dx$  收敛, 知  $\int_1^{+\infty} (f(x))^{1-\frac{1}{x}} dx$  收敛. (证毕.)
+
+\BookNewExample{4.5.47} 设  $f(x)$  是  $[0, +\infty)$  上的 (正值) 连续函数, 且  $\int_0^{+\infty} \frac{1}{f(x)}\,\mathrm{d}x<+\infty$，求证：
+\[
+\lim_{A\to+\infty}\frac1{A^2}\int_0^A f(x)\,\mathrm{d}x=+\infty.
+\]
+（北京大学，华中师范大学）
+
+\BookLead{提示} \[
+\frac{1}{4} = \frac{1}{A^2} \left( \int_{\frac{A}{2}}^A \frac{1}{\sqrt{f(x)}} \cdot \sqrt{f(x)} dx \right)^2 \stackrel{\text{Schwarz不等式}}{\leq} \frac{1}{A^2} \int_0^A f(x) dx \cdot \int_{\frac{A}{2}}^A \frac{1}{f(x)} dx.
+\]
+
+因此  $\frac{1}{A^2} \int_0^A f(x) dx \geq \frac{1}{4} \frac{1}{\int_{\frac{A}{2}}^A \frac{1}{f(x)} dx} \rightarrow +\infty$  ( $A \rightarrow +\infty$ ).
+
+问题得证.
+
+\BookLead{注} i) 若题目添加条件:  $\frac{x}{f(x)} = o(1) (x \rightarrow +\infty)$ , 则证法可大为简化: (用强化的 L'Hospital, \BookLink{ex:3.2.30}{例 3.2.30})  $\lim_{x \rightarrow +\infty} \frac{1}{x^2} \int_1^x f(t) dt = \lim_{x \rightarrow +\infty} \frac{f(x)}{2x} = +\infty$ .
+
+ii) 或有  $f(x)\nearrow$ , 则可导出条件:  $\frac{x}{f(x)} = o(1) (x \rightarrow +\infty)$ . (利用 Cauchy 准则)
+
+ $\forall n > 0, \exists A > 1$ , 使得  $\forall x>2A$ , 有
+
+\[
+\frac{1}{2n}>\int_{x/2}^x\frac{\mathrm{d}t}{f(t)}\ge\frac1{f(x)}\int_{x/2}^x\mathrm{d}t=\frac{x}{2f(x)},
+\]
+
+即  $\frac{f(x)}{x} > n$ . 因此,  $\lim_{x \rightarrow +\infty} \frac{f(x)}{x} = +\infty$ . 故  $\frac{x}{f(x)} = o(1) (x \rightarrow +\infty)$ .
+
+\BookNewExample{4.5.48} 已知双曲函数:  $\sinh x = \frac{e^x - e^{-x}}{2}, \cosh x = \frac{e^x + e^{-x}}{2}$ . 若  $\sinh x \cdot \sinh y = 1$ . 试计算积分  $\int_0^{+\infty} y(x) dx$ . (浙江大学)

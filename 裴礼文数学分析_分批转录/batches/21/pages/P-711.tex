@@ -1,0 +1,44 @@
+\SourceBoundary{711}{693}\ignorespaces
+\BookLink{gamma:7.1:reflection}{余元公式}，
+
+\[
+\Gamma\left(\frac{2}{3}\right)\Gamma\left(\frac{1}{3}\right) = \Gamma\left(1 - \frac{1}{3}\right)\Gamma\left(\frac{1}{3}\right) = \frac{\pi}{\sin \frac{1}{3}\pi} = \frac{2}{\sqrt{3}}\pi.
+\]
+
+故欲证等式成立。
+
+\BookHeading{c. 利用 Euler 积分表示其他积分}
+
+用 Euler 积分表示其他积分的方法，说到底，主要靠变量替换以及各种变形。
+
+\BookExample{7.1.50} 求积分  $\int_0^1 x^{p-1} (1-x^m)^{q-1} dx$  ( $p, q, m > 0$ )，并证明：
+
+\[
+\int_0^1 \frac{dx}{\sqrt{1-x^4}} \cdot \int_0^1 \frac{x^2 dx}{\sqrt{1-x^4}} = \frac{\pi}{4}.
+\]
+
+\BookLead{解} 令  $x^m = u$ ，则
+
+\[
+\int_0^1 x^{p-1} (1-x^m)^{q-1} dx = \frac{1}{m} \int_0^1 u^{\frac pm-1} (1-u)^{q-1} du = \frac{1}{m} B\left(\frac{p}{m}, q\right) = \frac{1}{m} \frac{\Gamma\left(\frac{p}{m}\right) \Gamma(q)}{\Gamma\left(\frac{p}{m} + q\right)}.
+\]
+
+利用此结果，注意  $\Gamma\left(\frac{5}{4}\right) = \frac{1}{4} \Gamma\left(\frac{1}{4}\right)$ ,  $\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}$ ，知
+
+\[
+\begin{aligned} \int_0^1 \frac{dx}{\sqrt{1-x^4}} \cdot \int_0^1 \frac{x^2 dx}{\sqrt{1-x^4}} &= \frac{1}{4^2} \frac{\Gamma\left(\frac{1}{4}\right) \Gamma\left(\frac{1}{2}\right) \Gamma\left(\frac{3}{4}\right) \Gamma\left(\frac{1}{2}\right)}{\Gamma\left(\frac{1}{4} + \frac{1}{2}\right) \Gamma\left(\frac{3}{4} + \frac{1}{2}\right)} \\
+&= \frac{1}{4^2} \frac{\Gamma\left(\frac{1}{4}\right) \Gamma\left(\frac{3}{4}\right) \left[\Gamma\left(\frac{1}{2}\right)\right]^2}{\frac{1}{4} \Gamma\left(\frac{3}{4}\right) \Gamma\left(\frac{1}{4}\right)} = \frac{\pi}{4}.
+\end{aligned}
+\]
+
+\BookExample{7.1.51} 求  $\int_0^\pi \frac{dx}{\sqrt{3 - \cos x}}$ 。
+
+\BookLead{解}
+\[
+\begin{aligned} \int_0^\pi \frac{dx}{\sqrt{3 - \cos x}} &= \int_0^\pi \frac{dx}{\sqrt{2 + 2\left(\frac{1 - \cos x}{2}\right)}} \\
+&= \frac{1}{\sqrt{2}} \int_0^\pi \frac{dx}{\sqrt{1 + \sin^2 \frac{x}{2}}} \\
+&\overset{u=\sin^2(x/2)}{=} \frac{1}{\sqrt{2}} \int_0^1 (1+u)^{-\frac{1}{2}} (1-u)^{-\frac{1}{2}} u^{-\frac{1}{2}} du \\
+&= \frac{1}{\sqrt{2}} \int_0^1 (1-u^2)^{-\frac{1}{2}} u^{-\frac{1}{2}} du \overset{t=u^2}{=} \frac{1}{2\sqrt{2}} \int_0^1 (1-t)^{-\frac{1}{2}} t^{-\frac{3}{4}} dt \\
+&= \frac{1}{2\sqrt{2}} \int_0^1 t^{\frac{1}{4}-1} (1-t)^{\frac{1}{2}-1} dt = \frac{1}{2\sqrt{2}} B\left(\frac{1}{4}, \frac{1}{2}\right).
+\end{aligned}
+\]

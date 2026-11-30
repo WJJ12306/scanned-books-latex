@@ -1,0 +1,48 @@
+\SourcePage{529}{511}
+(讨论端点.)在端点  $x = -1$  处,级数为 Leibniz 级数(通项正负交错,绝对值单降,趋向零),因此收敛;
+
+\[
+\text{在端点 } x = 1 \text{ 处, } \sum_{k=1}^n \frac{1}{1 + \frac{1}{2} + \cdots + \frac{1}{k}} \geq \sum_{k=1}^n \frac{1}{k} \rightarrow + \infty (n \rightarrow \infty), \text{ 级数发散. 故}
+\]
+
+收敛范围是  $[-1, 1)$ .
+
+2),3) 类似.
+
+\BookNewExample{5.3.46} 设函数  $f: \mathbf{N} \rightarrow \mathbf{R}, a_n (n \in \mathbf{N})$  为实数,且对于充分大的  $x$ ,有
+
+\[
+f(x) = a_0 + \frac{a_1}{x} + \frac{a_2}{x^2} + \cdots + \frac{a_n}{x^n} + \cdots. \BookTag{5.3.46}{1}
+\]
+
+试证:  $\sum_{n=1}^{\infty} f(n)$  收敛的充要条件是  $a_0 = a_1 = 0$ . (浙江大学)
+
+\BookLead{证} 根据题意,对充分大的  $x: y = \frac{1}{x} > 0, \sum_{n=0}^{\infty} a_n y^n$  收敛,说明收敛半径 $r>0$。由 Cauchy--Hadamard 公式，
+
+\[
+\varlimsup_{n\to\infty}\sqrt[n]{|a_n|}=\frac1r<+\infty.\BookTag{5.3.46}{2}
+\]
+
+取 $B>1/r$ 且 $B>0$，存在 $M>0$ 使 $|a_k|\le MB^k$ 对一切 $k\ge1$ 成立。取整数 $N_0>\max(2B,1)$，使 $n\ge N_0$ 时题给展开式成立。因此
+
+\[
+\begin{aligned}|f(n)-a_0| &= \left| \sum_{k=1}^{\infty} \frac{a_k}{n^k} \right| \leq M\sum_{k=1}^\infty (B/n)^k=\frac{MB}{n-B}\to0\quad(n\to\infty).
+\end{aligned}\BookTag{5.3.46}{3}
+\]
+
+1° (证明:若  $\sum_{n=1}^{\infty} f(n)$  收敛,则必有  $a_0 = a_1 = 0$ .) 事实上, $\sum_{n=1}^{\infty} f(n)$  收敛,则  $f(n) \rightarrow 0 (n \rightarrow \infty)$ . 由式\BookLink{eq:5.3.46:3}{（3）} 可知:  $|a_0| \leq |a_0 - f(n)| + |f(n)| \rightarrow 0 (n \rightarrow \infty)$ . 故  $a_0 = 0$ .
+
+\[
+\sum_{n=N_0}^N f(n) = a_1 \sum_{n=N_0}^N \frac{1}{n} + \sum_{n=N_0}^N \sum_{k=2}^{\infty} \frac{a_k}{n^k},
+\]
+
+其中若  $a_1 \neq 0$ ,则  $a_1\sum_{n=N_0}^N\frac1n\to\operatorname{sgn}(a_1)\,\infty (N \rightarrow \infty)$ . 而
+
+\[
+\left| \sum_{n=N_0}^N \sum_{k=2}^{\infty} \frac{a_k}{n^k} \right| \leq M\sum_{n=N_0}^N\sum_{k=2}^\infty (B/n)^k
+\le 2MB^2\sum_{n=N_0}^\infty n^{-2}<+\infty,
+\]
+
+所以,  $\left|\sum_{n=N_0}^N f(n)\right|\to+\infty$ , 与  $\sum_{n=1}^{\infty} f(n)$  收敛矛盾. 故只能  $a_1 = 0$ .
+
+2° (证明:若  $a_0 = a_1 = 0$ ,则  $\sum_{n=1}^{\infty} f(n)$  收敛.)若  $a_0 = a_1 = 0$ ,则对充分大的  $N$ ,

@@ -1,0 +1,40 @@
+\SourcePage{568}{550}
+由  $\mathbf{x}_2 \in U(\mathbf{x}_0, \delta) \setminus \overline{E}$  知,  $\mathbf{x}_2$  为  $E$  的外点, 所以存在充分小的邻域在  $E$  之外, 由此知  $U(\mathbf{x}_0, \delta)$  内有不是  $E$  的点. 证毕.
+
+\BookExample*{6.1.8} 设  $F \subseteq E$ , 其中  $E \subseteq \mathbf{R}^m$  为有界开区域,  $F$  为闭区域, 试证: 存在开区域  $V$ , 使得  $F \subseteq V \subseteq \overline{V} \subseteq E$ .
+
+\BookLead{证} $\forall \mathbf{x}_\lambda \in F \subseteq E$ , 因  $E$  为开区域,  $\exists r_\lambda > 0$  (充分小), 使得  $\overline{U}(\mathbf{x}_\lambda, r_\lambda) = \{ \mathbf{x} \mid \mathbf{x} \in \mathbf{R}^m, |\mathbf{x} - \mathbf{x}_\lambda| \leq r_\lambda \} \subseteq E$ . 如此,  $\{ U(\mathbf{x}_\lambda, r_\lambda) \mid \mathbf{x}_\lambda \in F \}$  组成有界闭区域  $F$  的一个开覆盖. 根据有限覆盖定理, 存在有限子覆盖, 记作  $\{ U(\mathbf{x}_i, r_i) \mid i = 1, 2, \dots, n \}$ . 令  $V = \bigcup_{i=1}^n U(\mathbf{x}_i, r_i)$ , 则 $F\subseteq V\subseteq\overline V\subseteq E$。每个覆盖球的球心都在连通的 $F$ 中，故 $V$ 连通。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:6.1.9}{\BookSymbolFont ※}\,\textbf{例 6.1.9}\quad 设  $\mathbf{x}_0, \mathbf{x}_1, \dots, \mathbf{x}_n \in \mathbf{R}^n$ , 证明  $\mathbf{x}_0, \mathbf{x}_1, \dots, \mathbf{x}_n$  在同一超平面上的充要条件是行列式
+
+\[
+\Delta_0 \equiv \begin{vmatrix} x_{01} & x_{02} & \cdots & x_{0n} & 1 \\ x_{11} & x_{12} & \cdots & x_{1n} & 1 \\ \vdots & \vdots & & \vdots & \vdots \\ x_{n1} & x_{n2} & \cdots & x_{nn} & 1 \end{vmatrix} = 0,
+\]
+
+其中  $\mathbf{x}_i = (x_{i1}, x_{i2}, \dots, x_{in})$ ,  $i = 0, 1, 2, \dots, n$ .
+
+\BookLead{证} 充分性。 将行列式
+
+\[
+\Delta \equiv \begin{vmatrix} x_{\lambda 1} & x_{\lambda 2} & \cdots & x_{\lambda n} & 1 \\ x_{11} & x_{12} & \cdots & x_{1n} & 1 \\ \vdots & \vdots & & \vdots & \vdots \\ x_{n1} & x_{n2} & \cdots & x_{nn} & 1 \end{vmatrix}
+\]
+
+按第一行展开, 可知它是关于动点  $\mathbf{x}_\lambda = (x_{\lambda 1}, x_{\lambda 2}, \dots, x_{\lambda n})$  的坐标的一次式. 若 $\Delta$ 的一次项系数不全为零，则 $\Delta=0$ 代表 $\mathbf{R}^n$ 中一超平面。 因为  $\lambda = i$  时, 行列式  $\Delta$  变为零, 所以点  $\mathbf{x}_i$  皆位于此超平面上 （$i=0,1,2,\dots,n$）。若一次项的系数全为零，由 $\Delta_0=0$ 可知 $\Delta$ 恒为零。此时 $\mathbf{x}_1,\dots,\mathbf{x}_n$ 的增广行向量线性相关，秩至多为 $n-1$。加入 $\mathbf{x}_0$ 的增广行后，秩仍至多为 $n$，故有非零向量 $(a_1,\dots,a_n,b)$ 与所有增广行正交。因各行的末项为 $1$，$a_1,\dots,a_n$ 不全为零，于是各点同在超平面 $\sum_{j=1}^n a_j x_j+b=0$ 上。
+
+必要性. 若  $\mathbf{x}_0, \mathbf{x}_1, \dots, \mathbf{x}_n$  同位于一超平面上, 则存在常数  $a_1, a_2, \dots, a_n$ , 使得
+
+\[
+\begin{cases} a_1 x_{01} + a_2 x_{02} + \cdots + a_n x_{0n} = 1, \\ a_1 x_{11} + a_2 x_{12} + \cdots + a_n x_{1n} = 1, \\ \dots \dots \dots \\ a_1 x_{n1} + a_2 x_{n2} + \cdots + a_n x_{nn} = 1. \end{cases}
+\]
+
+此式表明行列式  $\Delta_0$  中列向量线性相关, 因此  $\Delta_0 = 0$ .
+
+当超平面通过原点时, 上面方程组右端的 1 应改为 0, 此时 $\Delta_0$ 的前 $n$ 列线性相关，故 $\Delta_0=0$。
+
+\BookHeading{\BookPrintMark{☆} 二、多元函数的极限}
+
+\BookLead{导读} 本段是基础性内容, 适合本书各类读者.
+
+\BookHeading{a. 多元函数极限的计算}
+
+\BookLead{要点} 计算多元函数的极限常用的方法是: 1) 利用不等式, 使用两边夹法则; 2) 变量替换化为已知极限, 或化为一元函数极限; 3) 利用极坐标; 4) 利用初等函数的连续性, 利用极限的四则运算性质; 5) 利用初等变形, 特别指数形式常可先求其对

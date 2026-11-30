@@ -1,0 +1,32 @@
+\SourceBoundary{467}{449}
+致收敛，只要证明级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(1-x)x^n}{1-x^n}\sin nx$ 在 $\bigl(\frac12,1\bigr)$ 内一致收敛。但是
+
+$1^\circ$
+\begin{equation}
+\begin{aligned}
+\left|\sum_{k=1}^n\sin kx\right|
+&=\left|\frac1{2\sin\frac x2}\sum_{k=1}^n2\sin\frac x2\sin kx\right|\\
+&=\left|\frac1{2\sin\frac x2}\sum_{k=1}^n\left[\cos\bigl((k-\tfrac12)x\bigr)-\cos\bigl((k+\tfrac12)x\bigr)\right]\right|\\
+&=\frac{\left|\cos\frac x2-\cos\left(nx+\frac x2\right)\right|}{2\sin\frac x2}\\
+&\leq\frac1{\sin\frac x2}\leq\frac1{\sin\frac14}\quad\left(x\in\left(\tfrac12,1\right),\ n=1,2,\dots\right).
+\end{aligned}
+\BookTag{5.2.26}{1}
+\end{equation}
+（此即表明，$\displaystyle\sum_{k=1}^n\sin kx$ 在 $\bigl(\frac12,1\bigr)$ 内一致有界。）
+
+$2^\circ$ $\dfrac{(1-x)x^n}{1-x^n}=\dfrac{x^n}{1+x+x^2+\dots+x^{n-1}}$，$x\in\bigl(\frac12,1\bigr)$，可见它关于 $n$ 递减。又
+\[
+0\leq\frac{x^n}{1+x+\dots+x^{n-1}}\leq\frac{x^n}{nx^{n-1}}<\frac1n\to0
+\quad\left(x\in\left(\tfrac12,1\right)\right),
+\]
+即在 $\bigl(\frac12,1\bigr)$ 上，$\dfrac{(1-x)x^n}{1-x^n}$ 单调递减且 $\dfrac{(1-x)x^n}{1-x^n}\rightrightarrows0$（当 $n\to\infty$ 时）。于是根据 Dirichlet 判别法，级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(1-x)x^n}{1-x^n}\sin nx$ 在 $\bigl(\frac12,1\bigr)$ 内一致收敛。证毕。
+
+\BookLead{注} 若将区间改为 $[0,1)$，上面证法中，\BookLink{eq:5.2.26:1}{式（1）}不再成立。但假如我们将 $[0,1)$ 分为两段，在 $\bigl[0,\frac12\bigr]$ 上，
+\[
+\left|(1-x)\frac{x^n}{1-x^{2n}}\sin nx\right|\leq\frac{1/2^n}{1-1/2^{2n}}.
+\]
+利用 \BookLink{test:5.2:M}{$M$ 判别法}容易证明该级数在 $\bigl[0,\frac12\bigr]$ 上一致收敛；在 $\bigl(\frac12,1\bigr)$ 内，应用本题的结果。于是可知原级数在 $[0,1)$ 上一致收敛。
+
+\BookHeading{3）Dini 定理及其应用}
+
+\BookExample*{5.2.27} （Dini 定理）设 $u_n(x)\geq0$ 在 $[a,b]$ 上连续，$n=1,2,\dots$。又 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上收敛于连续函数 $f(x)$，则 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上一致收敛于 $f(x)$。（东北师%

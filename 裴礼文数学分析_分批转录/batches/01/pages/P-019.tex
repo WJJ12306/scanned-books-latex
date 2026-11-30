@@ -1,0 +1,33 @@
+\chapter{一元函数极限}\label{ch:1}
+\SourcePage{019}{1}
+\section{预备}\label{sec:1.1}
+\BookHeading{一、几点注释}
+\BookHeading{a. 关于反函数}
+
+$1^\circ$ 设 $X,Y$ 为给定集合，所谓 $f^{-1}$ 是函数 $f\colon X\to Y$ 的反函数，意指 $f^{-1}$ 的定义域为 $f(X)$，且 $\forall x\in X$，有 $f^{-1}(f(x))=x$。即复合函数 $f^{-1}\circ f\colon X\to f(X)\to X$ 是 $X$ 上的恒等变换。此时 $f$ 也是 $f^{-1}$ 的反函数。故
+\begin{equation*}
+(f^{-1})^{-1}=f.
+\BookTag{1.1.a}{A}
+\end{equation*}
+这表明 $\forall y\in f(X)$，有 $f(f^{-1}(y))=y$，$f\circ f^{-1}$ 是 $f(X)$ 上的恒等变换。
+
+$2^\circ$ 所谓函数 $f\colon X\to Y$ 是单射，意指 $\forall x_1,x_2\in X$，当 $x_1\ne x_2$ 时，必有 $f(x_1)\ne f(x_2)$（亦即只许一对一，不许多对一）；
+
+函数 $f\colon X\to Y$ 是满射，意指 $\forall y\in Y$，$\exists x\in X$，使得 $f(x)=y$（亦即空间 $Y$ 被 $f$ 的像点充满）；
+
+函数 $f\colon X\to Y$ 是双射，意指函数 $f$ 既是单射又是满射（亦即 $f\colon X\to Y$ 上存在双侧反函数的充分必要条件）。
+
+设 $f\colon X\to Y$ 和 $g\colon Y\to Z$ 都是双射，则它们的复合函数 $g\circ f$ 也是双射，且 $g\circ f$ 的反函数有（公式）：
+\begin{equation*}
+(g\circ f)^{-1}=f^{-1}\circ g^{-1}.
+\BookTag{1.1.a}{B}
+\end{equation*}
+事实上，$\forall x\in X$，由 $z=g(f(x))$ 可得 $g^{-1}(z)=g^{-1}(g(f(x)))=f(x)$，进而有 $f^{-1}(g^{-1}(z))=f^{-1}(f(x))=x$。故 $f^{-1}\circ g^{-1}$ 是 $g\circ f$ 的反函数。
+
+严格单调的满射，必有反函数；且 $f$ 严增（严格增加）时，$f^{-1}$ 也严增。严减（严格减小）亦然。
+
+\BookExample{1.1.1} 设 $f\colon\mathbf R\to\mathbf R$ 严增，$f^{-1}$ 是其反函数，$x_1$ 是 $f(x)+x=a$ 的根，$x_2$ 是 $f^{-1}(x)+x=a$ 的根，试求 $x_1+x_2$ 的值。
+
+\BookLead{解} 因 $f(x_1)+x_1=a$，$f^{-1}\circ f$ 是恒等变换，知 $f(x_1)+f^{-1}[f(x_1)]=a$。此即表明 $f(x_1)$ 是方程 $f^{-1}(x)+x=a$ 的根。但由于 $f$ 严增，可知 $f^{-1}(x)+x$ 也严增，方程 $f^{-1}(x)+x=a$ 有根必唯一。故 $f(x_1)=x_2$，因而 $x_1+x_2=x_1+f(x_1)=a$。
+
+\BookLead{注} 讨论反函数，与所讨论的范围有密切关系。例如 $f(x)=\sqrt x$，$g=x^2$，当用它们

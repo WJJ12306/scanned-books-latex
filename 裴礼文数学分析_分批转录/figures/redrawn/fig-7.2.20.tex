@@ -1,0 +1,38 @@
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=14mm,y=14mm]
+% Each boundary is a single-valued graph in the outer variable.
+\begin{scope}
+\draw[region,curve] plot[domain=20:65,samples=40] (\x:{1.55+.42*cos(8*(\x-20))})
+ -- plot[domain=65:20,samples=40] (\x:{3.45+.35*cos(10*(\x-20))}) -- cycle;
+\draw[axis] (0,0)--(4.19,0) node[below] {极轴};
+\node[below] at (0,0) {极点};
+\draw[guide] (0,0)--(20:1.97) (0,0)--(65:1.97);
+\draw[guide,->] (0,0)--(43:3.52);
+\draw[edge line] (.68,0) arc[start angle=0,end angle=20,radius=.68];
+\draw[edge line] (.43,0) arc[start angle=0,end angle=65,radius=.43];
+\node[below right] at (20:3.0) {$\theta=\theta_1$};
+\node[above left] at (65:2.55) {$\theta=\theta_2$};
+\node[right] at (.69,.05) {$\theta_1$};
+\node[above left] at (56:.58) {$\theta_2$};
+\node[left,align=right] at (44:1.12) {$r_1(\theta)$\\穿入线};
+\node[right,align=left] at (46:3.44) {$r_2(\theta)$\\穿出线};
+\node at (2,-.78) {(a) $\theta$-型区域};
+\end{scope}
+\begin{scope}[xshift=73mm]
+\draw[region,curve] plot[domain=1.65:3.65,samples=38] ({14+15*sin(70*(\x-1.65))}:\x)
+ -- plot[domain=3.65:1.65,samples=38] ({58+9*sin(150*(\x-1.65))}:\x) -- cycle;
+\draw[axis] (0,0)--(4.15,0) node[below] {极轴};
+\node[below] at (0,0) {极点};
+\draw[guide] (0,0)--(14:1.65) (0,0)--(58:1.65);
+\draw[guide,->] (0:2.55) arc[start angle=0,end angle=76,radius=2.55];
+\node[below] at (8:1.62) {$r=r_1$};
+\node[right] at (45:3.65) {$r=r_2$};
+\node[align=right,above left] at (64:2.87) {$\theta_2(r)$\\穿出线};
+\node[align=left,below right] at (28:2.70) {$\theta_1(r)$\\穿入线};
+\node at (2,-.78) {(b) $r$-型区域};
+\end{scope}
+\end{tikzpicture}
+\end{document}

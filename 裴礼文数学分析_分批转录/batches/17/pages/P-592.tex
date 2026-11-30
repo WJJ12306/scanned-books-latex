@@ -1,0 +1,63 @@
+\SourcePage{592}{574}
+\BookExample*{6.2.9} 试将方程 $\dfrac{\partial^2z}{\partial x^2}+\dfrac{\partial^2z}{\partial y^2}=0$ 变换为极坐标的形式。（清华大学，北京师范大学，浙江大学）
+
+\BookLead{解 I} $1^\circ$（由变量之间的关系，求出它们导数之间的关系。）设 $z=z(x,y)$，$x=r\cos\theta$，$y=r\sin\theta$，其中 $r>0$，则
+\[
+z_r=z_x\cos\theta+z_y\sin\theta,\qquad
+z_\theta=-z_xr\sin\theta+z_yr\cos\theta.\BookTag{6.2.9}{1}
+\]
+解得
+\[
+z_x=z_r\cos\theta-\frac{z_\theta}{r}\sin\theta,\qquad
+z_y=z_r\sin\theta+\frac{z_\theta}{r}\cos\theta.\BookTag{6.2.9}{2}
+\]
+即算符有关系：
+\[
+\frac{\partial}{\partial x}=\cos\theta\frac{\partial}{\partial r}
+-\frac{\sin\theta}{r}\frac{\partial}{\partial\theta},\qquad
+\frac{\partial}{\partial y}=\sin\theta\frac{\partial}{\partial r}
++\frac{\cos\theta}{r}\frac{\partial}{\partial\theta}.\BookTag{6.2.9}{3}
+\]
+故由式\BookLink{eq:6.2.9:3}{（3）}、式\BookLink{eq:6.2.9:2}{（2）}，
+\[
+\begin{aligned}
+z_{xx}
+&=\left(\cos\theta\,\frac{\partial}{\partial r}
+-\frac{\sin\theta}{r}\frac{\partial}{\partial\theta}\right)z_x\\
+&=\cos\theta\,\frac{\partial}{\partial r}\left(z_r\cos\theta-\frac{z_\theta}{r}\sin\theta\right)
+-\frac{\sin\theta}{r}\frac{\partial}{\partial\theta}\left(z_r\cos\theta-\frac{z_\theta}{r}\sin\theta\right)\\
+&=z_{rr}\cos^2\theta
+-\frac{\sin\theta\cos\theta}{r}\left(\partial_r z_\theta+\partial_\theta z_r\right)
++\frac{\sin^2\theta}{r}z_r
++\frac{\sin^2\theta}{r^2}z_{\theta\theta}
++\frac{2\sin\theta\cos\theta}{r^2}z_\theta .
+\end{aligned}
+\]
+同理，有
+\[
+\begin{aligned}
+z_{yy}
+&=z_{rr}\sin^2\theta+\frac{\sin\theta\cos\theta}{r}\left(\partial_r z_\theta+\partial_\theta z_r\right)
++\frac{\cos^2\theta}{r}z_r\\
+&\quad+\frac{\cos^2\theta}{r^2}z_{\theta\theta}
+-\frac{2\sin\theta\cos\theta}{r^2}z_\theta .
+\end{aligned}
+\]
+
+$2^\circ$（代入化简。）将上述结果代入原方程，化简即得
+\[
+\frac{\partial^2z}{\partial r^2}+\frac1r\frac{\partial z}{\partial r}+
+\frac1{r^2}\frac{\partial^2z}{\partial\theta^2}=0.\BookTag{6.2.9}{4}
+\]
+
+\BookLead{解 II} 将式\BookLink{eq:6.2.9:1}{（1）}分别对 $r,\theta$ 再求一次导数（$x,y$ 作中间变量），得
+\[
+z_{rr}''=z_{xx}''\cos^2\theta+(z_{xy}''+z_{yx}'')\cos\theta\sin\theta+z_{yy}''\sin^2\theta,\BookTag{6.2.9}{5}
+\]
+\[
+\begin{aligned}
+z_{\theta\theta}''&=z_{xx}''r^2\sin^2\theta-(z_{xy}''+z_{yx}'')r^2\sin\theta\cos\theta\\
+&\quad+z_{yy}''r^2\cos^2\theta-z_x' r\cos\theta-z_y' r\sin\theta .
+\end{aligned}\BookTag{6.2.9}{6}
+\]
+式\BookLink{eq:6.2.9:5}{（5）}乘 $r^2$ 与\BookLink{eq:6.2.9:6}{（6）}相加，得

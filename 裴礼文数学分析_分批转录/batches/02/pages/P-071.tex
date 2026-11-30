@@ -1,0 +1,67 @@
+\SourcePage{071}{53}2）$\displaystyle\lim_{x\to+\infty}[f(x)]^{\frac1x}
+=\lim_{x\to+\infty}\frac{f(x+1)}{f(x)}\quad(f(x)\ge c>0)$，当右边极限存在时成立。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.4.6}\textbf{* 例 1.4.6}\quad
+设 $f$ 在 $[a,+\infty)$ 上定义，且内闭有界，
+$\displaystyle\lim_{x\to+\infty}\frac{f(x+1)-f(x)}{x^n}=l$（$n$ 为正整数，$l$ 为有限数、$+\infty$ 或 $-\infty$），证明：
+$\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x^{n+1}}=\frac{l}{n+1}$。
+
+\BookLead{证}
+\[
+\begin{aligned}
+\lim_{x\to+\infty}\frac{f(x)}{x^{n+1}}
+ &=\lim_{x\to+\infty}\frac{f(x+1)-f(x)}{(x+1)^{n+1}-x^{n+1}}\\
+ &=\lim_{x\to+\infty}\frac{f(x+1)-f(x)}
+ {(n+1)x^n+\frac{(n+1)n}{1\cdot2}x^{n-1}+\cdots+1}\\
+ &=\lim_{x\to+\infty}\frac{\frac{f(x+1)-f(x)}{x^n}}
+ {(n+1)+\frac{(n+1)n}{1\cdot2}\frac1x+\cdots+\frac1{x^n}}\\
+ &=\frac l{n+1}.\quad\text{（$l$ 为 $+\infty$、$-\infty$ 也成立。）}
+\end{aligned}
+\]
+
+\BookUnit{1.4}
+
+\BookExercise[\BookPrintMark{☆}\,]{1.4.1} 求 $\displaystyle\lim_{n\to\infty}x_n$，其中
+
+1）$x_n=\sqrt[n]n$；\hfill《$1$》
+
+2）$\displaystyle x_n=\frac1{\sqrt[n]{n!}}$。\hfill《$0$》
+
+\BookLead{提示} 取对数后再用\BookLink{thm:1.4:1}{Stolz 公式}。
+
+\BookExercise[\BookPrintMark{☆}\,]{1.4.2}
+求 $\displaystyle\lim_{n\to\infty}\frac{1+\sqrt2+\sqrt[3]3+\cdots+\sqrt[n]n}{n}$。
+（华中师范大学）\hfill《$1$》
+
+\BookExercise{1.4.3} 已知数列 $\{x_n\}$ 满足条件 $\displaystyle\lim_{n\to\infty}(x_n-x_{n-2})=0$，
+证明：$\displaystyle\lim_{n\to\infty}\frac{x_n-x_{n-1}}n=0$。（四川大学）
+
+\BookLead{证 I} 应用\BookLink{thm:1.4:1}{Stolz 公式}（当分母单调增加趋向 $+\infty$ 时，无须检验分子是否趋向 $+\infty$）。
+记 $d_n=x_n-x_{n-1}$。因 $d_n-d_{n-2}=(x_n-x_{n-2})-(x_{n-1}-x_{n-3})\to0$，
+对 $n=2k$ 和 $n=2k+1$ 两支分别应用 Stolz 公式，得到
+\[
+\lim_{k\to\infty}\frac{d_{2k}}{2k}
+=\lim_{k\to\infty}\frac{d_{2k}-d_{2k-2}}2=0,\qquad
+\lim_{k\to\infty}\frac{d_{2k+1}}{2k+1}
+=\lim_{k\to\infty}\frac{d_{2k+1}-d_{2k-1}}2=0.
+\]
+故 $\displaystyle\lim_{n\to\infty}\frac{x_n-x_{n-1}}n=0$。
+
+\BookLead{证 II} 见\BookLink{ex:1.2.3}{例 1.2.3}。
+
+\BookLead{证 III} 因 $\displaystyle\lim_{n\to\infty}(x_n-x_{n-2})=0$，
+故 $\forall\varepsilon>0$，可取正整数 $N$，$\forall n\ge N+2$，有
+$|x_n-x_{n-2}|<\dfrac{\varepsilon}2$。于是
+\[
+|x_{2k}-x_{2(k-1)}|<\frac{\varepsilon}2\quad(\forall k=N+1,N+2,\dots),
+\]
+\[
+|x_{2k}-x_{2N}|=\left|\sum_{i=N+1}^k(x_{2i}-x_{2(i-1)})\right|
+\le\sum_{i=N+1}^k|x_{2i}-x_{2(i-1)}|<(k-N)\frac{\varepsilon}2.
+\]
+注意此时 $N$ 已被固定，可取更大的 $K>N$，使得 $k>K$ 时，有 $\dfrac{|x_{2N}|}{2k}<\dfrac{\varepsilon}2$。
+于是当 $k>K$ 时，有
+\[
+\frac{|x_{2k}|}{2k}\le\frac{|x_{2k}-x_{2N}|+|x_{2N}|}{2k}
+\le\frac{\varepsilon}2+\frac{\varepsilon}2=\varepsilon.
+\]

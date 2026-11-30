@@ -1,0 +1,61 @@
+\SourcePage{068}{50}记题给连乘积为 $x_n$。
+\[
+\begin{aligned}
+\ln x_n&=\frac1{2^{n-1}}\ln\frac2{2^2-1}+\frac1{2^{n-2}}\ln\frac{2^2}{2^3-1}
++\cdots+\frac12\ln\frac{2^{n-1}}{2^n-1}\\
+&=\frac1{2^{n-1}}\left(\ln\frac2{2^2-1}+2\ln\frac{2^2}{2^3-1}
++\cdots+2^{n-2}\ln\frac{2^{n-1}}{2^n-1}\right).
+\end{aligned}
+\]
+应用\BookLink{thm:1.4:1}{Stolz 公式}，
+\[
+\lim_{n\to\infty}\ln x_n=\lim_{n\to\infty}
+\frac{2^{n-2}\ln\frac{2^{n-1}}{2^n-1}}{2^{n-1}-2^{n-2}}
+=\lim_{n\to\infty}\ln\frac1{2-\frac1{2^{n-1}}}=\ln\frac12.
+\]
+故
+\[
+\text{原式}=\lim_{n\to\infty}x_n=\frac12.
+\]
+
+\BookHeading{※二、函数极限的情况}
+
+Stolz 公式可以推广到函数极限的情况。
+
+\phantomsection\label{thm:1.4:1p}
+\BookLead{定理 $1'$（$\dfrac{\infty}{\infty}$ 型）} 若 $T>0$ 为常数，
+
+1）$g(x+T)>g(x)$，$\forall x\ge a$；
+
+2）$g(x)\to+\infty$（当 $x\to+\infty$ 时），且 $f,g$ 在 $[a,+\infty)$ 内闭有界（即指 $\forall b>a$，$f,g$ 在 $[a,b]$ 上有界）；
+
+3）$\displaystyle\lim_{x\to+\infty}\frac{f(x+T)-f(x)}{g(x+T)-g(x)}=l$，则
+$\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)}=l$（其中 $l$ 为有限数，或 $+\infty$，或 $-\infty$）。
+
+\BookLead{证} \phantomsection\label{sol:thm:1.4:1p:1}1\ensuremath{^\circ} （$l$ 为有限数）要证明
+$\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)}=l$，即要证明 $\forall\varepsilon>0$，$\exists\Delta>0$，当 $x>\Delta$ 时，有
+\begin{equation*}
+\left|\frac{f(x)}{g(x)}-l\right|<\varepsilon.
+\BookTag{thm:1.4:1p}{1}
+\end{equation*}
+由已知条件 $g(x)\to+\infty$ 及 $\displaystyle\lim_{x\to+\infty}\frac{f(x+T)-f(x)}{g(x+T)-g(x)}=l$ 知，
+$\forall\varepsilon>0$，可取 $A>\max\{a,0\}$，当 $x\ge A$ 时，有 $g(x)>0$，
+\begin{equation*}
+\left|\frac{f(x+T)-f(x)}{g(x+T)-g(x)}-l\right|<\frac\varepsilon2.
+\BookTag{thm:1.4:1p}{2}
+\end{equation*}
+至此，我们若能证明 $\forall\varepsilon>0$，存在正整数 $N$，当 $n>N$ 时，对任意 $x\in[A,A+T]$，恒有
+\begin{equation*}
+\left|\frac{f(x+nT)}{g(x+nT)}-l\right|<\varepsilon,
+\BookTag{thm:1.4:1p}{3}
+\end{equation*}
+则\BookLink{eq:thm:1.4:1p:1}{式（1）}获证。
+事实上，$\forall y>A+(N+1)T$，总存在整数 $n>N$ 及 $x\in[A,A+T]$，使得
+\[
+y=x+nT.
+\]
+从而由\BookLink{eq:thm:1.4:1p:3}{式（3）}知 $\forall y>A+(N+1)T$，
+有 $\displaystyle\left|\frac{f(y)}{g(y)}-l\right|<\varepsilon$。这表明\BookLink{eq:thm:1.4:1p:1}{式（1）}成立。
+
+剩下的问题在于从\BookLink{eq:thm:1.4:1p:2}{式（2）}推证\BookLink{eq:thm:1.4:1p:3}{式（3）}。
+我们采用本节\BookLink{thm:1.4:1}{定理 1}类似的方法。

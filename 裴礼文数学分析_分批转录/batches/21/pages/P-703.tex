@@ -1,0 +1,51 @@
+\SourcePage{703}{685}
+(中国人民大学)
+
+\BookLead{证} 令  $F(x) = f(x) - k$ , 取  $0 < A < B, c > 0$ , 则
+
+\[
+\begin{aligned} \int_A^B \frac{f(ax) - f(bx)}{x} dx &= \int_A^B \frac{F(ax) - F(bx)}{x} dx \\
+&= \int_A^B \frac{F(ax)}{x} dx - \int_A^B \frac{F(bx)}{x} dx \\
+&= \int_{aA}^{aB} \frac{F(u)}{u} du - \int_{bA}^{bB} \frac{F(v)}{v} dv \\
+&= \int_{aA}^c \frac{F(u)}{u} du + \int_c^{aB} \frac{F(u)}{u} du - \left( \int_{bA}^c \frac{F(v)}{v} dv + \int_c^{bB} \frac{F(v)}{v} dv \right) \\
+&\quad \text{(将积分变量统一记为 } t, \text{合并)} \\
+&= \left( \int_{aA}^c \frac{F(t)}{t} dt - \int_{bA}^c \frac{F(t)}{t} dt \right) - \left( \int_c^{bB} \frac{F(t)}{t} dt - \int_c^{aB} \frac{F(t)}{t} dt \right) \\
+&= \int_{aA}^{bA} \frac{F(t)}{t} dt - \int_{aB}^{bB} \frac{F(t)}{t} dt = \int_a^b \frac{F(At)}{t} dt - \int_a^b \frac{F(Bt)}{t} dt \\
+&= \int_a^b \frac{F(At) - F(Bt)}{t} dt.
+\end{aligned}
+\]
+
+因为在以 $a,b$ 为端点的闭区间上，$f(At)\to f(0)$（$A\to0^+$）与 $f(Bt)\to k$（$B\to+\infty$）关于 $t$ 一致，且 $1/t$ 有界，故可在积分号下求极限。因此若将原式左端的积分记作  $I$ , 则
+
+\[
+\begin{aligned} I &= \lim_{A \rightarrow 0^+, B \rightarrow +\infty} \int_a^b \frac{F(At) - F(Bt)}{t} dt = \int_a ^b \lim_{A \rightarrow 0^+, B \rightarrow +\infty} \frac{F(At) - F(Bt)}{t} dt \\
+&= (f(0^+) - f(+\infty)) \ln \frac{b}{a} = (f(0) - k) \ln \frac{b}{a}.
+\end{aligned}
+\]
+
+\BookHeading{级数解法}
+
+\BookExample*{7.1.41} 计算积分  $I = \int_0^{+\infty} \frac{e^{-ax^2} - e^{-bx^2}}{x^2} dx$  ( $a > 0, b > 0$ ). (西北师范大学, 中山大学)
+
+本例有多种解法, 如
+
+\BookLead{解 I} 利用积分号下求导(留作练习).
+
+\BookLead{解 II} 利用积分号下求积分(留作练习).
+
+\BookLead{解 III} (利用分部积分法.)
+
+\[
+\begin{aligned} I &= - \int_0^{+\infty} (e^{-ax^2} - e^{-bx^2}) d \frac{1}{x} = \frac{e^{-bx^2} - e^{-ax^2}}{x} \Big|_{0^+}^{+\infty} \\
+&\qquad + 2 \int_0^{+\infty} (be^{-bx^2} - ae^{-ax^2}) dx \\
+&= 2\sqrt{b} \int_0^{+\infty} e^{-(\sqrt{b}x)^2} d(\sqrt{b}x) - 2\sqrt{a} \int_0^{+\infty} e^{-(\sqrt{a}x)^2} d(\sqrt{a}x) = \sqrt{\pi}(\sqrt{b} - \sqrt{a}).
+\end{aligned}
+\]
+
+\BookLead{解 IV} (化为二重积分.) 设  $b > a > 0$ , 则
+
+\[
+I = \int_0^{+\infty} \frac{dx}{x^2} \int_{ax^2}^{bx^2} e^{-y} dy = \iint_D \frac{e^{-y}}{x^2} dx dy,
+\]
+
+其中

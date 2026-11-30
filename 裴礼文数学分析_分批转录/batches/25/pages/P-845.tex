@@ -1,0 +1,62 @@
+\SourcePage{845}{827}
+\BookLink{eq:ex:7.4.27:2}{(2)}、\BookLink{eq:ex:7.4.27:5}{(5)}联立等价于\BookLink{eq:ex:7.4.27:2}{(2)}、\BookLink{eq:ex:7.4.27:3}{(3)}联立. 说明  $L$  也可看成是\BookLink{eq:ex:7.4.27:2}{(2)}和\BookLink{eq:ex:7.4.27:5}{(5)}的交线,即:球面  $x^2 + y^2 + z^2 = 1$  与平面  $x + y + z = 0$  的交线.
+
+平面  $x + y + z = 0$  上,曲线  $L$  所包围的圆域记为  $\Delta$ ,即
+
+\[
+\Delta = \{(x, y, z) \mid x + y + z = 0, x^2 + y^2 + z^2 \leq 1\}.
+\]
+
+对积分\BookLink{eq:ex:7.4.27:1}{(1)}，利用\BookLink{eq:sec:7.4:stokes:A}{Stokes 公式}:
+
+\[
+I = \iint_{\Delta} \begin{vmatrix} \cos \alpha & \cos \beta & \cos \gamma \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ y - z & z - x & x - y \end{vmatrix} \, dS = -2 \iint_{\Delta} (\cos \alpha + \cos \beta + \cos \gamma) \, dS. \BookTag{ex:7.4.27}{6}
+\]
+
+平面  $x + y + z = 0$  的法向量为  $\mathbf{n}$ ,方向数为:1,1,1. 因此  $\mathbf{n}$  的方向余弦:
+
+\[
+\cos \alpha = \cos \beta = \cos \gamma = \frac{1}{\sqrt{1^2 + 1^2 + 1^2}} = \frac{1}{\sqrt{3}}. \BookTag{ex:7.4.27}{7}
+\]
+
+\[
+\text{代入式\BookLink{eq:ex:7.4.27:6}{(6)}，} \quad I = -\frac{2 \cdot 3}{\sqrt{3}} \iint_{\Delta} dS = -\frac{2 \cdot 3}{\sqrt{3}} \cdot \pi \cdot 1^2 = -2\sqrt{3}\pi.
+\]
+
+\BookLead{{\mdseries\BookSymbolFont ※}解 II} (先将空间曲线投影到  $xOy$  平面上,再在  $xOy$  平面上应用 Green 公式.) 如上所述, $L$  可看成  $z = -x - y$  与单位球面的交线. 将  $z = -x - y$  代入式\BookLink{eq:ex:7.4.27:1}{(1)},可知(用  $L'$  表示交线  $L$  在  $xOy$  平面上的投影)
+
+\[
+I = \int_L (y - z) \, dx + (z - x) \, dy + (x - y) \, dz = -3 \int_{L'} (x\,dy-y\,dx). \BookTag{ex:7.4.27}{8}
+\]
+
+(再用  $\Delta'$  和  $\Delta$  分别表示  $L'$  和  $L$  所围区域, $S_{\Delta'}$  和  $S_{\Delta}$  分别表示  $\Delta'$  和  $\Delta$  的面积.) 在  $xOy$  平面上,应用 Green 公式:
+
+\[
+\begin{aligned} \text{上式} & \stackrel{\text{Green 公式}}{=} 3 \cdot (-2) \iint_{\Delta'} dx \, dy = -6S_{\Delta'} = -6\cos \gamma \cdot S_{\Delta} \\ & \stackrel{\text{式\BookLink{eq:ex:7.4.27:7}{(7)}}}{=} -6 \cdot \frac{1}{\sqrt{3}} \cdot \pi \cdot 1^2 = -2\sqrt{3}\pi. \end{aligned}
+\]
+
+\BookLead{解 III} 根据上面式\BookLink{eq:ex:7.4.27:8}{(8)},待求的积分  $I$  已化为
+
+\[
+I = \int_L (y - z) \, dx + (z - x) \, dy + (x - y) \, dz = -3 \int_{L'} (x\,dy-y\,dx).
+\]
+
+利用\BookLink{ex:7.3.11}{例 7.3.11}前的\BookLink{eq:sec:7.3:green:B}{面积公式(B)},知
+
+\[
+I = -6S_{\Delta'}. \BookTag{ex:7.4.27}{9}
+\]
+
+下面用另外的方法求投影区域的面积  $S_{\Delta'}$ :将式\BookLink{eq:ex:7.4.27:2}{(2)}、\BookLink{eq:ex:7.4.27:5}{(5)}联立消去  $z$ ,得  $x, y$  的方程:
+
+\[
+x^2 + xy + y^2 = \frac{1}{2}. \BookTag{ex:7.4.27}{10}
+\]
+
+在  $Oxyz$  三维空间,它是平行  $z$  轴,通过交线  $L$  的柱面. 在  $xOy$  平面上,它是  $L$  在  $xOy$  上的投影  $L'$ . 令  $x = \xi + \eta, y = \xi - \eta$ . 则 Jacobi 行列式  $J = -2$ . 这时  $L'$  的方程\BookLink{eq:ex:7.4.27:10}{(10)}转化为
+
+\[
+6\xi^2 + 2\eta^2 = 1. \BookTag{ex:7.4.27}{11}
+\]
+
+这是半轴分别为  $\frac{1}{\sqrt{6}}, \frac{1}{\sqrt{2}}$  的椭圆. 因此它的面积:  $\frac{1}{\sqrt{6}} \cdot \frac{1}{\sqrt{2}} \pi = \frac{\pi}{\sqrt{12}}$ . 可见  $L'$  所围区域  $\Delta'$

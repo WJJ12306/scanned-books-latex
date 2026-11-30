@@ -1,0 +1,52 @@
+\SourceBoundary{839}{821}
+用 $1^\circ$ 中已得结论。$\Gamma_\epsilon^-$ 表示小球面的内侧。因此原积分
+
+\[
+\begin{aligned} I &= \BookSurfaceOint_S \frac{\cos(\mathbf{n}, \mathbf{r})}{r^2} dS = \BookSurfaceOint_{S+\Gamma_\epsilon^-} \frac{\cos(\mathbf{n}, \mathbf{r})}{r^2} dS - \BookSurfaceOint_{\Gamma_\epsilon^-} \frac{\cos(\mathbf{n}, \mathbf{r})}{r^2} dS \\ &= \iiint_V 0 dx dy dz - \BookSurfaceOint_{\Gamma_\epsilon^-} \frac{\cos \pi}{\epsilon^2} dS = \frac{1}{\epsilon^2} \iint_{\Gamma_\epsilon} dS = \frac{1}{\epsilon^2} 4\pi \epsilon^2 = 4\pi. \end{aligned}
+\]
+
+总之  $I = \begin{cases} 0, & \text{原点位于 } S \text{ 的外部区域,} \\ 4\pi, & \text{原点位于 } S \text{ 的内部区域.} \end{cases}$ 
+
+\BookExample{7.4.19} 计算曲面积分  $I = \BookSurfaceOint_{S_{\text{外}}} \frac{x\,dy\,dz + ydzdx + zdxdy}{(x^2 + y^2 + z^2)^{3/2}}$ , 其中  $S$  是  $V = \{(x, y, z) \mid |x| \leq 2, |y| \leq 2, |z| \leq 2\}$  的界面. (安徽大学)
+
+\BookLead{提示} 利用\BookLink{ex:7.4.18}{上例}方法,可证与单位球面外侧的积分相等.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.4.19:1}\textsuperscript{new}\textbf{练习}\quad 设  $S$  是  $\mathbf{R}^3$  中一光滑封闭曲面,不过原点, $\mathbf{n} = (\cos \alpha, \cos \beta, \cos \gamma)$  是曲面  $S$  在点  $P$  处的单位外法向量.  $\Omega$  是  $S$  包围的区域,就下面两种情况分别计算积分
+
+\[
+I = \BookSurfaceOint_S \frac{x \cos \alpha + y \cos \beta + z \cos \gamma}{(ax^2 + by^2 + cz^2)^{\frac{3}{2}}} dS \BookTag{exercise:ex:7.4.19:1}{1}
+\]
+
+(其中  $a, b, c$  都是正数): 1) 原点在  $\Omega$  之外部; 2) 原点在  $\Omega$  之内部. (中国科学技术大学)
+
+\BookLead{提示} (两种方法) \textbf{方法 I} 见\BookLink{ex:7.4.19}{上例}。 1) 直接应用 Gauss 公式,得积分值为 0。2) 在  $S$  的内部,先用充分小的椭球将奇点(原点)围起,再将  $S$  上的积分,转化为小椭球面上的积分.
+
+\BookLead{方法 II} 作伸缩变换：$\sqrt a\,x=\xi,\ \sqrt b\,y=\eta,\ \sqrt c\,z=\zeta$ , 将积分转化为熟知的积分.
+
+\BookLead{解 I} 1) 记  $w = (ax^2 + by^2 + cz^2)^{\frac{3}{2}}$  ( $V$  表示  $S$  之内部区域), 则
+
+\[
+I \stackrel{\text{Gauss 公式}}{\equiv} \iiint_V \frac{1}{w^2} \left( 3w - x \frac{\partial w}{\partial x} - y \frac{\partial w}{\partial y} - z \frac{\partial w}{\partial z} \right) dV = \iiint_V 0 dV = 0.
+\]
+
+2) 取  $\epsilon > 0$  (充分小), 作小椭球  $\sigma_\epsilon: ax^2 + by^2 + cz^2 \leq (\epsilon^{\frac{1}{3}})^2$ , 使整个  $\sigma_\epsilon \subset V$ . 这时在  $S$  与  $\partial\sigma_\epsilon$  包围的区域(记作  $V - \sigma_\epsilon$ )无奇点,可以应用 Gauss 公式( $\partial\sigma_\epsilon$  表示  $\sigma_\epsilon$  的边界):
+
+\[
+I = \BookSurfaceOint_{S^+} \cdots dS = \BookSurfaceOint_{S^+ + \partial\sigma_\epsilon^-} \cdots dS + \BookSurfaceOint_{\partial\sigma_\epsilon^+} \cdots dS = \iiint_{V-\sigma_\epsilon} 0 dV + \BookSurfaceOint_{\partial\sigma_\epsilon^+} \cdots dS = \BookSurfaceOint_{\partial\sigma_\epsilon^+} \cdots dS,
+\]
+
+其中“ $\cdots$ ”代表被积函数：$\frac{x\cos\alpha+y\cos\beta+z\cos\gamma}{(ax^2+by^2+cz^2)^{3/2}}$（$\partial\sigma_\epsilon^+$ 和 $\partial\sigma_\epsilon^-$ 分别表示 $\partial\sigma_\epsilon$ 的外侧和内侧，在 $\partial\sigma_\epsilon$ 
+
+上  $ax^2 + by^2 + cz^2 = (\epsilon^{\frac{1}{3}})^2$）。故
+
+\[
+I = \BookSurfaceOint_{\partial\sigma_\epsilon^+} \frac{x \cos \alpha + y \cos \beta + z \cos \gamma}{(ax^2 + by^2 + cz^2)^{\frac{3}{2}}} dS = \frac{1}{\epsilon} \oint_{\partial\sigma_\epsilon^+} x dy dz + y dz dx + z dx dy.
+\]
+
+右端新积分无奇点,可应用 Gauss 公式变为三重积分,再用广义极坐标, $J = \frac{1}{\sqrt{abc}} \rho^2 \sin \varphi$ . 于是
+
+\[
+I = \frac{3}{\epsilon} \iiint_{\sigma_\epsilon} dV \stackrel{\text{广义极坐标}}{=} \frac{3}{\epsilon \sqrt{abc}} \int_0^{\epsilon^{\frac{1}{3}}} \rho^2 d\rho \int_0^{2\pi} d\theta \int_0^\pi \sin \varphi d\varphi = \frac{4\pi}{\sqrt{abc}}.
+\]
+
+\BookLead{解 II} 记  $S \rightarrow S'$ , 则

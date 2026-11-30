@@ -1,0 +1,47 @@
+\SourcePage{409}{391}
+\[
+\begin{aligned}
+ S'_n(x) &= \left( \sum_{k=1}^n \frac{\sin kx}{k} \right)' = \sum_{k=1}^n \cos kx = \frac{1}{2\sin \frac{x}{2}} \sum_{k=1}^n 2\sin \frac{x}{2} \cos kx \\
+ &= \frac{1}{2\sin \frac{x}{2}} \sum_{k=1}^n \left[ \sin\left(k + \frac{1}{2}\right)x - \sin\left(k - \frac{1}{2}\right)x \right] \\
+ &= \frac{1}{2\sin \frac{x}{2}} \left( \sin \frac{2n+1}{2}x - \sin \frac{x}{2} \right) = \frac{\sin\left(n + \frac{1}{2}\right)x}{2\sin \frac{x}{2}} - \frac{1}{2},
+ \end{aligned}
+\]
+
+于是
+
+\[
+\begin{aligned}
+ S_n(x) &= S_n(x) - S_n(\pi) = - \int_x^\pi S'_n(t) dt \\
+ &= - \frac{1}{2} \int_x^\pi \frac{1}{\sin \frac{t}{2}} \sin\left(n + \frac{1}{2}\right) t dt + \frac{1}{2}(\pi - x).
+ \end{aligned}
+\]
+
+利用 Riemann 引理,  $n \rightarrow \infty$  时上式第一项趋向零. 所以, 级数和
+
+\[
+S(x) = \begin{cases} 0, & x = 0, x = \pi, \\ \frac{1}{2}(\pi - x), & 0 < x < \pi.
+ \end{cases}
+\]
+
+\BookHeading{{\normalfont\BookCircled{☆}}\,二、级数敛散性的判断}
+
+\BookHeading{a. Cauchy 准则及其应用}
+
+\BookLead{要点} 1) Cauchy 准则。 级数  $\sum_{n=1}^{\infty} a_n$  收敛的充要条件是:  $\forall \varepsilon > 0, \exists N > 0,$  当  $n > N$  时,
+
+\[
+\left| \sum_{k=n+1}^{n+p} a_k \right| < \varepsilon \quad (\forall p \in \mathbf{N}).
+\]
+
+值得注意的是, 此条件意味着
+
+\[
+\sum_{k=n+1}^{n+p} a_k \rightrightarrows 0 \quad (\text{当 } n \rightarrow \infty \text{ 时关于 } p \in \mathbf{N} \text{ 一致})
+\]
+
+（$\mathbf N$ 是自然数的集合）;而不只是  $\forall p,$  有  $\sum_{k=n+1}^{n+p} a_k \rightarrow 0 (n \rightarrow \infty)$  (见\BookLink{ex:5.1.13}{例 5.1.13}).
+
+2) Cauchy 准则的否定形式. 级数  $\sum_{n=1}^{\infty} a_n$  发散的充要条件是:  $\exists \varepsilon_0 > 0, \forall N > 0,$   
+ $\exists n > N$  及某自然数  $p,$  使得  $\left| \sum_{k=n+1}^{n+p} a_k \right| \geq \varepsilon_0.$ 
+
+\BookExample{5.1.11} 证明级数  $\sum_{n=1}^{\infty} \frac{1}{n}$  发散.

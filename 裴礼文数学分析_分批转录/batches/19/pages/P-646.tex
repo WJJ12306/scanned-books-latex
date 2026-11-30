@@ -1,0 +1,48 @@
+\SourcePage{646}{628}
+\BookLead{\textsuperscript{new}练习}\label{exercise:ex:6.4.4:1} 证明下面的方程在点  $(0, 0, 0)$  附近唯一确定了隐函数  $z = z(x, y)$ ：
+
+\[
+x + \frac{1}{2}y^2 + \frac{1}{2}z + \sin z = 0,
+\]
+
+并将  $z(x, y)$  在点  $(0, 0)$  展开为带 Peano 型余项的 Taylor 公式, 展开到二阶. (北京大学)
+
+\BookLead{提示} 记  $F(x, y, z) = x + \frac{1}{2}y^2 + \frac{1}{2}z + \sin z$ , 则  $F$  连续,  $F(0, 0, 0) = 0$ ,  $F'_z(0, 0, 0) = \frac{3}{2}$ . 因此在  $(0, 0, 0)$  的邻域里存在唯一隐函数  $z = z(x, y)$ , 使得  $F(x, y, z(x, y)) = 0$ .
+
+当  $(x, y)$  在  $(0, 0)$  的某邻域时, 有
+
+\[
+F(x, y, z(x, y)) \equiv x + \frac{1}{2}y^2 + \frac{1}{2}z(x, y) + \sin z(x, y) \equiv 0.
+\]
+
+既然是恒等式, 故可两边同时求导. 固定  $y$  对  $x$  求导得  $z'_x$ ; 同样, 固定  $x$  对  $y$  求导得  $z'_y$ :  $z'_x(0, 0) = -\frac{2}{3}$  和  $z'_y(0, 0) = 0$ . 注意  $z'_x$  和  $z'_y$  仍是  $(x, y)$  的函数, 继续求导, 可得  $z''_{xx}(0, 0) = 0$ ,  $z''_{xy}(0, 0) = 0$ ,  $z''_{yy}(0, 0) = -\frac{2}{3}$ . 代入二元 Taylor 公式, 可得隐函数  $z = z(x, y)$  在  $(0, 0)$  的 Taylor 展开式:
+
+\[
+\begin{aligned} z &= z(0, 0) + z'_x(0, 0)x + z'_y(0, 0)y + \frac{1}{2!}[z''_{xx}(0, 0)x^2 + 2z''_{xy}(0, 0)xy + z''_{yy}(0, 0)y^2] + o(\rho^2) \\ &= -\frac{2}{3}x - \frac{1}{3}y^2 + o(x^2 + y^2). \end{aligned}
+\]
+
+\BookHeading{b. 多个方程的情况}
+
+\BookLead{要点} 方程组
+
+\[
+\begin{aligned} F_1(x_1, x_2, \dots, x_n, y_1, y_2, \dots, y_m) &= 0, \\ F_2(x_1, x_2, \dots, x_n, y_1, y_2, \dots, y_m) &= 0, \\ &\dots \dots \dots \\ F_m(x_1, x_2, \dots, x_n, y_1, y_2, \dots, y_m) &= 0, \end{aligned} \BookTag{sec:6.4}{A}
+\]
+
+简记为
+
+\[
+\boldsymbol F(\boldsymbol x,\boldsymbol y) = 0, \BookTag{sec:6.4}{A'}
+\]
+
+其中  $\boldsymbol F = (F_1, F_2, \dots, F_m)$  为向量函数:  $\mathbf{R}^{n+m} \rightarrow \mathbf{R}^m$ ,  $(\boldsymbol x,\boldsymbol y) \mapsto \boldsymbol F(\boldsymbol x,\boldsymbol y)$ . 这里  $\boldsymbol x = (x_1, x_2, \dots, x_n)$ ,  $\boldsymbol y = (y_1, y_2, \dots, y_m)$ ,  $(\boldsymbol x,\boldsymbol y) = (x_1, x_2, \dots, x_n, y_1, y_2, \dots, y_m)$ .
+
+\BookLead{定理 1}\label{thm:6.4:1} 假若
+
+1) $\boldsymbol F(P_0)=\boldsymbol 0$，  $\det\left(\frac{\partial F_i}{\partial y_j}\right)_{P_0} \neq 0$ ; 2)  $F_i$ ,  $\frac{\partial F_i}{\partial y_j}$  在  $P_0$  的邻域里连续,
+
+这里  $P_0 = (\boldsymbol x_0,\boldsymbol y_0) = (x_{01}, x_{02}, \dots, x_{0n}, y_{01}, y_{02}, \dots, y_{0m})$ . 则方程\BookLink{eq:sec:6.4:A'}{(A')} 在  $P_0$  的邻域里确定了  $x$  的唯一隐函数  $y$ , 并且连续. 具体来说, 即存在  $\delta, \eta > 0$  及函数  $\boldsymbol y=\boldsymbol y(\boldsymbol x) = (y_1(x), y_2(x), \dots, y_m(x))$  (其中  $\boldsymbol x = (x_1, \dots, x_n)$ ), 使得
+
+i)  $\boldsymbol y(\boldsymbol x_0)=\boldsymbol y_0$  (这里  $\boldsymbol x_0 = (x_{01}, x_{02}, \dots, x_{0n})$ ,  $\boldsymbol y_0 = (y_{01}, y_{02}, \dots, y_{0m})$ );
+ii)  $|y_j(x) - y_{0j}| \leq \delta$ ,  $\boldsymbol F(\boldsymbol x,\boldsymbol y(\boldsymbol x)) \equiv 0$  (当  $x \in I$  时), 这里  $I=\{\boldsymbol x= (x_1, x_2, \dots, x_n) \mid |x_i - x_{0i}| < \eta, i = 1, 2, \dots, n\}$ ;
+iii) 满足条件 i)、ii) 的这种函数是唯一的;

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(8.8mm,0mm)},y={(2.9mm,5.6mm)},z={(-3.5mm,7.2mm)}]
+% A, B, C and the feet are in z=0. D, E, F are Euclidean
+% orthogonal projections in that plane before applying the oblique view.
+% For edge U to V, the foot is U + (V-U) dot(O-U,V-U) / dot(V-U,V-U).
+\coordinate (C) at (0,0,0);
+\coordinate (A) at (5.2,0,0);
+\coordinate (B) at (4.51,4.05,0);
+\coordinate (O) at (3.06,1.16,0);
+\coordinate (H) at (3.06,1.16,4.8);
+\coordinate (D) at (2.2706,2.0390,0);
+\coordinate (E) at (3.0600,0.0000,0);
+\coordinate (F) at (4.9476,1.4816,0);
+\draw[curve] (H) node[above] {$H$} -- (C) node[below left] {$C$} -- (A) node[below right] {$A$}
+ -- (B) node[above right] {$B$} -- (H) -- (A);
+\draw[guide] (C) -- (B) (H) -- (O);
+\draw[guide] (O) -- (D) node[pos=.46,below left] {$x$};
+\draw[guide] (O) -- (E) node[midway,left] {$y$};
+\draw[guide] (O) -- (F) node[pos=.66,above] {$z$};
+\foreach \k/\l in {D/B,E/A,F/B}{
+ \coordinate (Q) at ($(\k)!3.0bp!(\l)$);
+ \coordinate (R) at ($(\k)!3.0bp!(O)$);
+ \draw[edge line] (Q) -- ($(Q)+(R)-(\k)$) -- (R);
+}
+\node[above left] at (D) {$D$};
+\node[below] at (E) {$E$};
+\node[right] at (F) {$F$};
+\node[above right] at (O) {$O$};
+\end{tikzpicture}
+\end{document}

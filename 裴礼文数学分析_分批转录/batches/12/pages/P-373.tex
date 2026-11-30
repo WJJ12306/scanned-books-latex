@@ -1,0 +1,46 @@
+\SourcePage{373}{355}
+第一个积分为 0, 第二个积分中令  $x = t - \frac{\pi}{2}$ , 故
+
+\[
+\begin{aligned} \frac{1}{2n} \int_0^{\frac{\pi}{2}} \frac{\sin(2nx) \sin x}{\cos x} dx &= \frac{(-1)^{n-1}}{2n} \int_{\frac{\pi}{2}}^{\pi} \frac{\sin((2n+1)t)}{\sin t} dt \text{（利用公式\BookLink{eq:ex:4.5.5:2}{（2）}）} \\ &= \frac{(-1)^{n-1}}{2n} \int_{\frac{\pi}{2}}^{\pi} \left[ 1 + 2 \sum_{k=1}^n \cos(2kt) \right] dt = (-1)^{n-1} \frac{\pi}{4n}. \end{aligned}
+\]
+
+\BookHeading{b. 其他方法}
+
+\BookLead{要点} 计算反常积分,除上述三大基本方法之外,根据具体情况,需要灵活运用各种其他方法,其中比较常用的有:待定系数法,把有理分式化为部分分式,方程法,分段积分自我消去法,级数法,等等。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.6}\BookCircled{※}\,\textbf{例 4.5.6}\quad\ignorespaces 计算积分 $I_n=\int_1^{+\infty}\frac{dx}{x(x+1)\cdots(x+n)}$（$n\ge1$）。
+
+\BookLead{解}（拆为部分分式。） 设
+
+\[
+\frac{1}{x(x+1)\cdots(x+n)} = \frac{A_0}{x} + \frac{A_1}{x+1} + \cdots + \frac{A_k}{x+k} + \cdots + \frac{A_n}{x+n}
+\]
+
+( $A_0, A_1, \cdots, A_n$  为待定系数). 将  $x(x+1)\cdots(x+n)$  同乘等式两边,然后令  $x \rightarrow -k$ , 得
+
+\[
+\begin{aligned} A_k &= \frac{1}{(-k)(-k+1)\cdots(-1) \cdot 1 \cdot 2 \cdot \cdots \cdot (-k+n)} \\ &= (-1)^k \frac{1}{k! (n-k)!} = (-1)^k \frac{C_n^k}{n!} \quad (k=0,1,2,\cdots,n), \end{aligned}
+\]
+
+其中  $C_n^k = \frac{n!}{k! (n-k)!}$ . 于是
+
+\[
+\begin{aligned} I_n &= \lim_{R\to+\infty}\int_1^R \left( \sum_{k=0}^n (-1)^k \frac{C_n^k}{n!} \frac{1}{x+k} \right) dx \\ &= \lim_{R\to+\infty}\sum_{k=0}^n (-1)^k \frac{C_n^k}{n!} \int_1^R \frac{1}{x+k} dx \\ &= \frac{1}{n!}\lim_{R\to+\infty}\left.\sum_{k=0}^n (-1)^k C_n^k \ln(x+k)\right|_1^R. \end{aligned}
+\]
+
+注意到
+
+\[
+\begin{aligned} \sum_{k=0}^n (-1)^k C_n^k \ln(x+k) &= \sum_{k=0}^n (-1)^k C_n^k \ln \left[ x \left( 1 + \frac{k}{x} \right) \right] \\ &= \ln x \cdot \sum_{k=0}^n (-1)^k C_n^k + \sum_{k=0}^n (-1)^k C_n^k \ln \left( 1 + \frac{k}{x} \right) \\ &= \ln x \cdot (1-1)^n + \sum_{k=0}^n (-1)^k C_n^k \ln \left( 1 + \frac{k}{x} \right) \\ &\rightarrow 0 \text{ (当 } x \rightarrow +\infty \text{ 时),} \end{aligned}
+\]
+
+因此
+
+\[
+I_n = \frac{1}{n!} \sum_{k=1}^n (-1)^{k+1} C_n^k \ln(1+k).
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.7}\BookCircled{☆}\,\textbf{例 4.5.7}\quad\ignorespaces 计算积分  $I = \int_0^{\frac{\pi}{2}} \ln \sin x dx$ . (武汉大学)
+
+\BookLead{提示} $x=0$  是奇点,当  $0 < \lambda < 1$  时,  $\int_0^{\frac{\pi}{2}} x^{-\lambda} dx$  收敛. 利用 L'Hospital 法则,易知

@@ -1,0 +1,61 @@
+学）\SourceBoundary{136}{118}
+
+\begin{flushright}\textbf{《$f(0+0)=f(0-0)=1\ne f(0)=0$，可去间断》}\end{flushright}
+
+\BookExercise[{\BookPrintMark{☆}\,}]{2.1.3} 设 $f(x)$ 在 $[0,1]$ 上连续，且 $f(x)>0$，置
+\[
+R(x)=\sup_{0\leq y\leq x}f(y)\quad(0\leq x\leq1),\qquad
+G(x)=\lim_{n\to\infty}\left[\frac{f(x)}{R(x)}\right]^n.
+\]
+试证：当且仅当 $f(x)$ 在 $[0,1]$ 上单调不减时，$G$ 是连续的。（吉林工业大学）
+
+\BookLead{提示} （$\Rightarrow$）$f\nearrow\Rightarrow R=f\Rightarrow G\equiv1\Rightarrow G$ 在 $[0,1]$ 上连续。
+
+（$\Leftarrow$）注意 $G(x)$ 只可能取 $0,1$ 两个值。
+
+\BookLead{再提示} （$\Leftarrow$）$f$ 在 $[0,1]$ 上连续 $\Rightarrow\exists x_0\in[0,1]$，使
+\[
+f(x_0)=\max_{x\in[0,1]}f(x)=\max_{x\in[0,x_0]}f(x)
+=\sup_{x\in[0,x_0]}f(x)=R(x_0)\Rightarrow G(x_0)=1.
+\]
+若 $f(x)<R(x)$，则 $G(x)=0$，故 $G$ 只可能取 $0,1$ 两值。既然 $G(x_0)=1$，且 $G(x)$ 在 $[0,1]$ 上连续，故 $G(x)\equiv1$。从而 $f(x)\equiv R(x)$，知 $f(x)\nearrow$。
+
+\BookExercise[*\enspace]{2.1.4} 设函数 $f(x)$ 在 $[a,b]$ 上连续且恒大于零，按 $\varepsilon-\delta$ 定义证明：$\dfrac1{f(x)}$ 在 $[a,b]$ 上连续。（中南大学）
+
+\BookLead{注} 该题虽是基本题，但不易叙述严整。
+
+\BookLead{证 I} 因 $f>0$ 于 $[a,b]$ 上连续，知 $\exists x^*\in[a,b]$，使 $0<f(x^*)=\min_{[a,b]}f\overset{\text{记}}=m$，故 $\forall x_0\in[a,b]$，$\forall\varepsilon>0$，取 $\delta>0$，使得 $|x-x_0|<\delta$，$x\in[a,b]$ 时，有 $|f(x)-f(x_0)|<m^2\varepsilon$，
+\[
+\left|\frac1{f(x)}-\frac1{f(x_0)}\right|
+=\left|\frac{f(x)-f(x_0)}{f(x)f(x_0)}\right|
+\leq\frac1{m^2}|f(x)-f(x_0)|<\varepsilon.
+\]
+所以 $\dfrac1f$ 在 $[a,b]$ 上连续。
+
+\BookLead{证 II} $\forall x_0\in[a,b]$，$\exists\delta_1>0$，使得 $x\in U(x_0,\delta_1)\cap[a,b]$ 时，$|f(x)-f(x_0)|<\dfrac{|f(x_0)|}{2}$，从而
+\[
+|f(x)|\geq\bigl||f(x_0)|-|f(x)-f(x_0)|\bigr|
+\geq\left|\frac{f(x_0)}2\right|.
+\]
+$\forall\varepsilon>0$，$\exists\delta_2>0$，使得 $x\in U(x_0,\delta_2)\cap[a,b]$ 时，
+\[
+|f(x)-f(x_0)|<\frac{(f(x_0))^2}{2}\cdot\varepsilon.
+\]
+于是取 $\delta=\min\{\delta_1,\delta_2\}$，则当 $x\in U(x_0,\delta)\cap[a,b]$ 时有
+\[
+\left|\frac1{f(x)}-\frac1{f(x_0)}\right|
+\leq\frac{|f(x)-f(x_0)|}{|f(x)\cdot f(x_0)|}
+\leq\frac2{(f(x_0))^2}|f(x)-f(x_0)|<\varepsilon.
+\]
+故 $\dfrac1f$ 在 $[a,b]$ 上连续。
+
+\BookLead{注} 证 I 只适用于有界闭区间；证 II 适用于一切区间，且不必要求 $f>0$。只要 $f$ 在 $x_0$ 处连续且 $f(x_0)\ne0$，$\dfrac1f$ 就在 $x_0$ 处连续。
+
+\BookExercise{2.1.5} 设 $f(x)$ 在 $[0,1]$ 上非负连续，且 $f(0)=f(1)=0$，证明：对任意一个实数 $l$（$0<l<1$），必有实数 $x_0$（$0\leq x_0\leq1-l$），使 $f(x_0)=f(x_0+l)$。（上海交通大学）
+
+\BookLead{提示} 连续函数 $f(x)-f(x+l)\begin{cases}
+\leq0,&\text{当 }x=0\text{ 时，}\\
+\geq0,&\text{当 }x=1-l\text{ 时。}
+\end{cases}$
+
+\BookExercise{2.1.6} 函数 $f(x)$ 在 $(a,b)$ 内连续，$a<x_1<x_2<\cdots<x_n<b$，证明：在 $(a,b)$ 内存在点 $\xi$，使

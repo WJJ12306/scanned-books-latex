@@ -1,0 +1,60 @@
+\SourcePage{064}{46}
+\BookLead{提示} 因 $\displaystyle\lim_{x\to0}(a+x)^x=e^{\lim_{x\to0}x\ln(a+x)}=e^0=1$，
+本题可用 $\dfrac00$ 型 L'Hospital 法则。
+
+\BookLead{再提示} $[\ln(a+x)^x]'=[x\ln(a+x)]'=\ln(a+x)+\dfrac x{a+x}$。
+
+故
+\[
+[(a+x)^x]'=(a+x)^x[\ln(a+x)^x]'=(a+x)^x\left[\ln(a+x)+\frac x{a+x}\right].
+\]
+于是
+\[
+\begin{aligned}
+&\lim_{x\to0}\frac{(a+x)^x-a^x}{x^2}\\
+&\overset{\text{L'Hospital 法则}}{=}
+\lim_{x\to0}\frac{(a+x)^x\left[\ln(a+x)+\frac x{a+x}\right]-a^x\ln a}{2x}\\
+&\overset{\text{L'Hospital 法则}}{=}
+\frac12\lim_{x\to0}\left\{(a+x)^x\left[
+\left(\ln(a+x)+\frac x{a+x}\right)^2+\frac1{a+x}+\frac a{(a+x)^2}
+\right]-a^x\ln^2a\right\}=\frac1a.
+\end{aligned}
+\]
+
+\BookExercise[\textsuperscript{new}\,]{1.3.26}
+$\displaystyle\lim_{x\to1}(1-x)^{1-n}(1-\sqrt x)(1-\sqrt[3]x)\cdots(1-\sqrt[n]x)$。
+（武汉大学）\hfill《$\dfrac1{n!}$》
+
+\BookLead{提示}
+\[
+\text{原式}=\lim_{x\to1}\prod_{k=2}^n\frac{1-\sqrt[k]x}{1-x}
+=\lim_{x\to1}\prod_{k=2}^n\frac1{1+x^{\frac1k}+\cdots+x^{\frac{k-1}k}}
+=\frac1{n!}.
+\]
+
+\section{Stolz 公式}\label{sec:1.4}
+
+\BookLead{Stolz 公式} 可以说是数列的 L'Hospital 法则。它对求数列的极限很有用。本节专门讨论 Stolz 公式及其应用。
+
+\BookHeading{一、数列的情况}
+
+\phantomsection\label{thm:1.4:1}
+\BookLead{定理 1（$\dfrac{\infty}{\infty}$ 型 Stolz 公式）}
+设 $\{x_n\}$ 严格递增（即 $\forall n\in\mathbb N$ 有 $x_n<x_{n+1}$），且 $\displaystyle\lim_{n\to\infty}x_n=+\infty$。
+
+1）若 $\displaystyle\lim_{n\to\infty}\frac{y_n-y_{n-1}}{x_n-x_{n-1}}=a$（有限数），则
+$\displaystyle\lim_{n\to\infty}\frac{y_n}{x_n}=a$；
+
+2）若 $\displaystyle\lim_{n\to\infty}\frac{y_n-y_{n-1}}{x_n-x_{n-1}}=+\infty$，则
+$\displaystyle\lim_{n\to\infty}\frac{y_n}{x_n}=+\infty$；
+
+3）若 $\displaystyle\lim_{n\to\infty}\frac{y_n-y_{n-1}}{x_n-x_{n-1}}=-\infty$，则
+$\displaystyle\lim_{n\to\infty}\frac{y_n}{x_n}=-\infty$。
+
+\BookLead{注} （几何意义）把 $(x_n,y_n)$ 看成是平面上的点 $M_n$（如\BookLink{fig:1.4.1}{图 1.4.1}），定理意义是，
+假设 $M_n$ 的横坐标 $x_n\nearrow+\infty$，那么当 $\overrightarrow{M_nM_{n+1}}$ 的斜率以有限数 $a$ 为极限时，
+则 $\overrightarrow{OM_n}$ 的斜率也以 $a$ 为极限。
+
+\BookLead{证} \phantomsection\label{sol:thm:1.4:1:1}1\ensuremath{^\circ} 已知 $\displaystyle\lim_{n\to\infty}\frac{y_n-y_{n-1}}{x_n-x_{n-1}}=a$，
+即 $\forall\varepsilon>0$，$\exists N>0$，当 $n>N$ 时，有
+$\displaystyle\left|\frac{y_n-y_{n-1}}{x_n-x_{n-1}}-a\right|<\frac{\varepsilon}2$。即

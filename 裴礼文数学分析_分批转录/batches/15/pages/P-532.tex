@@ -1,0 +1,82 @@
+\SourcePage{532}{514}
+\BookLead{解} $x_{n+1} = x_n + cv_n^2 = x_{n-1}+cv_{n-1}^2+cv_n^2=\cdots = x_1 + c \sum_{k=1}^n v_k^2$ .
+
+\[
+v_k^2 = a^2 \frac{k-1}{k+1} v_{k-1}^2 = a^2 \frac{k-1}{k+1} \cdot a^2 \frac{k-2}{k} v_{k-2}^2 = \cdots
+\]
+
+\[
+= a^{2(k-1)} \frac{k-1}{k+1} \cdot \frac{k-2}{k} \cdot \frac{k-3}{k-1} \cdot \cdots \cdot \frac{2}{4} \cdot \frac{1}{3} v_1^2 = a^{2(k-1)} \frac{2}{k+1} \cdot \frac{1}{k} \cdot v_1^2.
+\]
+
+因此
+
+\[
+x_{n+1} = x_1 + c \sum_{k=1}^n v_k^2 = x_1 + c \sum_{k=1}^n a^{2(k-1)} \cdot \frac{2}{k+1} \cdot \frac{1}{k} \cdot v_1^2 = x_1 + 2cv_1^2 \sum_{k=1}^n a^{2(k-1)} \left( \frac{1}{k} - \frac{1}{k+1} \right).
+\]
+
+于是 
+\[
+\lim_{n \rightarrow \infty} x_n = x_1 + 2cv_1^2 \sum_{k=1}^{\infty} a^{2(k-1)} \left(\frac1k-\frac1{k+1}\right),\BookTag{5.3.7-exercise}{1}
+\]
+
+若 $a=0$，由式\BookLink{eq:5.3.7-exercise:1}{（1）}直接得极限为 $x_1+cv_1^2$（其中 $k=1$ 的因子 $a^0$ 取 $1$）。下设 $a\ne0$。其中
+\[
+\sum_{k=1}^{\infty} \frac{a^{2(k-1)}}{k+1} = \frac{1}{a^4} \sum_{k=1}^{\infty} \frac{a^{2(k+1)}}{k+1}
+\]
+. 记  $f(a) \equiv \sum_{k=1}^{\infty} \frac{a^{2(k+1)}}{k+1}$ , 则
+
+\[
+f'(a) = \sum_{k=1}^{\infty} \frac{2(k+1)a^{2(k+1)-1}}{k+1} = 2 \sum_{k=1}^{\infty} a^{2k+1} = \frac{2a^3}{1-a^2}.
+\]
+
+于是  $\sum_{k=1}^{\infty} \frac{a^{2(k+1)}}{k+1} = f(a) = \int_0^a \frac{2t^3}{1-t^2} dt = \int_0^a \frac{2t^3 - 2t + 2t}{1-t^2} dt$ 
+
+\[
+= -a^2 + \int_0^a \frac{2t dt}{1-t^2} = -a^2 - \ln(1-a^2).\BookTag{5.3.7-exercise}{2}
+\]
+
+由此得 
+\[
+\sum_{k=1}^{\infty} \frac{a^{2(k-1)}}{k+1} = \frac{1}{a^4} \sum_{k=1}^{\infty} \frac{a^{2(k+1)}}{k+1} = -\frac{1}{a^2} - \frac{1}{a^4} \ln(1-a^2).\BookTag{5.3.7-exercise}{3}
+\]
+
+式\BookLink{eq:5.3.7-exercise:1}{（1）}中的另一项
+
+\[
+\sum_{k=1}^{\infty} \frac{a^{2(k-1)}}{k} = 1 + \sum_{k=2}^{\infty} \frac{a^{2(k-1)}}{k} = 1 + \frac{1}{a^2} \sum_{k=2}^{\infty} \frac{a^{2k}}{k}
+\]
+
+\[
+\stackrel{\text{式\BookLink{eq:5.3.7-exercise:2}{（2）}}}{=} 1 + \frac{1}{a^2} [-a^2 - \ln(1-a^2)] = -\frac{1}{a^2} \ln(1-a^2).\BookTag{5.3.7-exercise}{4}
+\]
+
+\BookLink{eq:5.3.7-exercise:3}{（3）}、\BookLink{eq:5.3.7-exercise:4}{（4）}代入\BookLink{eq:5.3.7-exercise:1}{（1）}得
+
+\[
+\lim_{n \rightarrow \infty} x_n = x_1 + 2cv_1^2 \left[ -\frac{1}{a^2} \ln(1-a^2) + \frac{1}{a^2} + \frac{1}{a^4} \ln(1-a^2) \right]
+\]
+
+\[
+= x_1 + 2cv_1^2 \frac{1}{a^4} [a^2 + (1-a^2) \ln(1-a^2)].
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{5.3.8} 设  $a_n \geq 0 (n = 1, 2, \cdots)$ ,  $\sum_{n=1}^{\infty} a_n x^n$  当  $-1 < x < 1$  时收敛并且有上界, 证明:
+
+1）$\lim_{x\to1^-}\sum_{n=1}^\infty a_n x^n$ 存在。
+
+2）$\sum_{n=1}^\infty a_n$ 收敛。
+
+3）$\lim_{x\to1^-}\sum_{n=1}^\infty a_n x^n=\sum_{n=1}^\infty a_n$。（厦门大学）
+
+\BookLead{提示} 1）当 $x\to1^-$ 时，$\sum_{k=1}^\infty a_kx^k$ 单调增加且有上界。
+
+2)  $\sum a_k$  的部分和有界.
+
+3) 在  $[0, 1]$  上  $\sum a_n x^n$  一致收敛.
+
+\BookExercise{5.3.9} 设  $f(x) = \sum_{n=0}^{\infty} a_n x^n$  的收敛半径为  $R = +\infty$ . 令  $f_n(x) = \sum_{k=0}^n a_k x^k$ . 求证: 当  $n \rightarrow \infty$  时
+
+\[
+f(f_n(x)) \rightrightarrows f(f(x)) \quad (a \leq x \leq b).
+\]

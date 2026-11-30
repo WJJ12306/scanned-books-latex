@@ -1,0 +1,27 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.6mm,y=9.6mm]
+\coordinate (C) at (-1.72,0);
+\coordinate (A) at (-1.72,2.46);
+\coordinate (P) at (0,0);
+\coordinate (D) at (2.55,0);
+\coordinate (B) at (2.55,3.646);
+\draw[edge line] (-2.18,0) -- (2.92,0);
+\draw[edge line] (C) node[below left] {$C$} -- (A) node[above] {$A$} node[midway,left] {$h_1$};
+\draw[edge line] (D) node[below right] {$D$} -- (B) node[above] {$B$} node[midway,right] {$h_2$};
+\draw[edge line] (0,-.76) -- (0,3.70);
+\draw[curve] (A) -- (P) -- (B);
+\draw[axis] ($(A)!.38!(P)$) -- ($(A)!.56!(P)$);
+\draw[axis] ($(P)!.46!(B)$) -- ($(P)!.61!(B)$);
+\draw[edge line] (0,.50) arc[start angle=90,end angle=125,radius=.50];
+\draw[edge line] (0,.50) arc[start angle=90,end angle=55,radius=.50];
+\node[above left] at (-.05,.63) {$\theta_1$};
+\node[above right] at (.05,.63) {$\theta_2$};
+\node[below right] at (P) {$P$};
+\draw[edge line] (-1.72,0) -- (-1.72,-1.20) (2.55,0) -- (2.55,-1.20);
+\foreach \a/\b/\y/\l in {-1.72/0/-.58/x,0/2.55/-.58/y,-1.72/2.55/-1.09/a}{
+ \draw[edge line,<->] (\a,\y) -- (\b,\y) node[midway,fill=white] {$\l$};
+}
+\end{tikzpicture}
+\end{document}

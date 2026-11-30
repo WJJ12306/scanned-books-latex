@@ -1,0 +1,83 @@
+\SourceBoundary{221}{203}
+$f^{(0)}(x)$ 表示 $f(x)$ . (北京大学)
+
+\BookLead{证 I} 取 $h>0$。若 $M_0=0$，则 $f\equiv0$；若 $M_2=0$，则 $f$ 为有界仿射函数，故为常数。以下设 $M_0,M_2>0$。
+\[
+f(x+h) = f(x) + f'(x)h + \frac{1}{2}f''(\xi)h^2
+\]
+ ( $\xi$ 在 $x$ 与 $x+h$ 之间),
+
+\[
+f(x-h) = f(x) - f'(x)h + \frac{1}{2}f''(\eta)h^2
+\]
+ ( $\eta$ 在 $x-h$ 与 $x$ 之间),
+
+两式相减,
+
+\[
+f(x+h) - f(x-h) = 2f'(x)h + \frac{h^2}{2}[f''(\xi) - f''(\eta)],
+\]
+
+即
+\[
+2f'(x)h = f(x+h) - f(x-h) - \frac{h^2}{2}[f''(\xi) - f''(\eta)]
+.
+\] 所以
+
+\begin{equation*}
+\begin{aligned} 2|f'(x)|h &\leq |f(x+h)| + |f(x-h)| + \frac{1}{2}h^2(|f''(\xi)| + |f''(\eta)|) \\ &\leq 2M_0 + h^2M_2, \end{aligned}
+\BookTag{ex:3.3.9}{1}
+\end{equation*}
+
+即 $M_2h^2 - 2|f'(x)|h + 2M_0 \geq 0$ , 对一切 $h>0$ 成立，而 $h\leq0$ 时左端各项非负。故判别式
+
+\[
+|f'(x)|^2 - 2M_0M_2 \leq 0,
+\]
+
+即 $|f'(x)|^2 \leq 2M_0M_2$ 对一切 $x$ 成立. 所以, $M_1 = \sup_{-\infty < x < +\infty} |f'(x)| < +\infty$ , 且 $M_1^2 \leq 2M_0M_2$ .
+
+\BookLead{证 II} \BookLink{eq:ex:3.3.9:1}{式（1）}可改写成
+
+\begin{equation*}
+|f'(x)| \leq \frac{M_0}{h} + \frac{hM_2}{2}, \quad \forall h > 0,
+\BookTag{ex:3.3.9}{2}
+\end{equation*}
+
+而 $\frac{M_0}{h} \cdot \frac{hM_2}{2} = \frac{1}{2}M_0M_2$ 为常数. 所以\BookLink{eq:ex:3.3.9:2}{式（2）}右端作为 $h$ 的函数, 当 $\frac{M_0}{h} = \frac{hM_2}{2}$ 时取最小值. 令 $h = \sqrt{2M_0/M_2}$ , 代入得
+
+\[
+|f'(x)| \leq \sqrt{2M_0M_2}, \quad \forall x \in (-\infty, +\infty),
+\]
+
+所以
+
+\[
+M_1^2 \leq 2M_0M_2.
+\]
+
+\BookExample{3.3.10} 设函数 $f(x)$ 在 $(-\infty, +\infty)$ 内有三阶导数, 并且 $f(x)$ 和 $f'''(x)$ 在 $(-\infty, +\infty)$ 内有界. 证明: $f'(x)$ 和 $f''(x)$ 也在 $(-\infty, +\infty)$ 内有界.
+
+\BookLead{证}
+\[
+f(x+h) = f(x) + f'(x)h + \frac{1}{2}f''(x)h^2 + \frac{1}{3!}f'''(\xi)h^3
+.
+\]
+
+取 $h = \pm 1$ 得
+
+\begin{equation*}
+f(x+1) = f(x) + f'(x) + \frac{1}{2}f''(x) + \frac{1}{6}f'''(\xi),
+\BookTag{ex:3.3.10}{1}
+\end{equation*}
+
+\begin{equation*}
+f(x-1) = f(x) - f'(x) + \frac{1}{2}f''(x) - \frac{1}{6}f'''(\eta).
+\BookTag{ex:3.3.10}{2}
+\end{equation*}
+
+\BookLink{eq:ex:3.3.10:1}{（1）}$-$\BookLink{eq:ex:3.3.10:2}{（2）}得 $f(x+1) - f(x-1) = 2f'(x) + \frac{1}{6}[f'''(\xi) + f'''(\eta)]$ . 所以
+
+\[
+2|f'(x)| \leq 2M_0 + \frac{1}{3}M_3 (\forall x \in (-\infty, +\infty), M_k = \sup_{-\infty < x < +\infty} |f^{(k)}(x)|, k=0,3).
+\]

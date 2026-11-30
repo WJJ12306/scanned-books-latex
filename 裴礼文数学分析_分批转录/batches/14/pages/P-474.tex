@@ -1,0 +1,53 @@
+\SourcePage{474}{456}
+\BookLead{提示} 可利用\BookLink{ex:5.2.32}{例 5.2.32}和\BookLink{ex:5.2.33}{例 5.2.33}，也可直接证明。
+
+\BookLead{练习}\phantomsection\label{exercise:ex:5.2.35:1} 设在 $[a,b]$ 上 $f_n(x)$ 连续，且 $f_n'(x)$ 一致有界，$f_n(x)$ 逐点收敛于极限函数 $f(x)$。试证函数 $f(x)$ 在 $[a,b]$ 上连续。（北京大学）
+
+\BookLead{提示} $\exists\,M>0$：$|f_n'(x)|\leq M$（$\forall\,x\in[a,b]$，$\forall\,n\in\mathbb N$）
+$\Rightarrow |f_n(x')-f_n(x'')|\leq M|x'-x''|$
+$\Rightarrow |f(x')-f(x'')|\leq M|x'-x''|$。
+
+\BookExample{5.2.36} 设 $\mathfrak M$ 是定义在 $[a,b]$ 上的连续函数族，一致有界且等度连续，试证在 $\mathfrak M$ 中存在函数序列 $f_1(x),f_2(x),\dots,f_n(x),\dots$ 在 $[a,b]$ 上一致收敛。（吉林大学）
+
+\BookLead{提示} 参看\BookLink{ex:5.2.30}{例 5.2.30}及\BookLink{ex:5.2.33}{例 5.2.33}。
+
+\BookExample*{5.2.37} 设函数序列 $\{f_n(x)\}$ 与 $\{g_n(x)\}$ 在区间 $I$ 上一致收敛，而且对每个 $n=1,2,\dots$，$f_n(x)$ 与 $g_n(x)$ 在 $I$ 上有界（界可随 $n$ 而异），证明 $\{f_n(x)g_n(x)\}$ 在 $I$ 上亦一致收敛。（华东师范大学，北京大学）
+
+\BookLead{分析} 不妨设 $f_n(x)\rightrightarrows f(x)$，$g_n(x)\rightrightarrows g(x)$（$n\to\infty$，关于 $x\in I$）。要证明 $f_n(x)\cdot g_n(x)\rightrightarrows f(x)g(x)$，利用不等式
+\begin{equation}
+\begin{aligned}
+|f(x)g(x)-f_n(x)g_n(x)|
+&\leq|f(x)g(x)-f(x)g_n(x)|+|f(x)g_n(x)-f_n(x)g_n(x)|\\
+&=|f(x)|\,|g(x)-g_n(x)|+|g_n(x)|\,|f(x)-f_n(x)|.
+\end{aligned}
+\BookTag{5.2.37}{1}
+\end{equation}
+可见只要证明：$\exists\,M>0$，使得
+\begin{equation}
+|f(x)|\leq M,\quad |g_n(x)|\leq M\quad(\forall\,x\in I,\ \forall\,n\in\mathbb N).
+\BookTag{5.2.37}{2}
+\end{equation}
+因为有了这样的 $M$，则
+\begin{equation}
+\text{\BookLink{eq:5.2.37:1}{式（1）}右端}\leq M|g(x)-g_n(x)|+M|f(x)-f_n(x)|.
+\BookTag{5.2.37}{3}
+\end{equation}
+于是根据 $g_n(x)\rightrightarrows g(x)$，$f_n(x)\rightrightarrows f(x)$，可知 $\forall\,\varepsilon>0$，$\exists\,N>0$ 使得当 $n>N$ 时，
+\[
+|g(x)-g_n(x)|<\frac{\varepsilon}{2M},\quad |f(x)-f_n(x)|<\frac{\varepsilon}{2M}.
+\]
+\[
+\text{\BookLink{eq:5.2.37:3}{式（3）}右端}\leq M\frac{\varepsilon}{2M}+M\frac{\varepsilon}{2M}=\varepsilon.
+\]
+下面设法证明，存在满足\BookLink{eq:5.2.37:2}{式（2）}的 $M$。
+
+事实上，因 $f_n(x)\rightrightarrows f(x)$，所以对于 $\varepsilon=1$，$\exists\,n_1$ 使得
+\[
+|f(x)-f_{n_1}(x)|<\varepsilon=1\quad(\forall\,x\in I).
+\]
+\[
+|f(x)|\leq|f(x)-f_{n_1}(x)|+|f_{n_1}(x)|\leq1+|f_{n_1}(x)|,
+\]
+因 $f_{n_1}(x)$ 有界，$\exists\,M_1>0$，使得 $|f_{n_1}(x)|\leq M_1$（$\forall\,x\in I$）。故 $|f(x)|\leq1+M_1$（$\forall\,x\in I$）。
+
+同理，由 $g_n(x)\rightrightarrows g(x)$ 及每个 $g_n(x)$ 有界，可知 $\exists\,M_2>0$ 使得 $|g(x)|\leq1+M_2$（$\forall\,x\in I$）。又由 $g_n(x)\rightrightarrows g(x)$，可知对 $\varepsilon=1$，$\exists\,N>0$，当 $n>N$ 时，$|g_n(x)-g(x)|<1$。

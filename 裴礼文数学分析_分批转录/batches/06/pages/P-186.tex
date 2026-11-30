@@ -1,0 +1,62 @@
+\SourcePage{186}{168}
+\BookLead{提示} 将目标等式变形,找出辅助函数  $F(x) = [f(x) - f(a)][g(b)-g(x)]$。由 Rolle 定理及 $g'$ 在 $(a,b)$ 内处处非零知，对 $x\in(a,b)$，$g(b)-g(x)\ne0$。
+
+\BookExample{3.2.8} 设  $f(x)$  在  $[0, +\infty)$  上可导, 且  $0 \leq f(x) \leq \frac{x}{1+x^2}$ . 证明:  $\exists \xi > 0$ , 使得
+
+\[
+f'(\xi) = \frac{1-\xi^2}{(1+\xi^2)^2}.
+\]
+
+\BookLead{证} 问题相当于要找出  $\xi > 0$ , 使得
+
+\begin{equation*}
+\left( f(x) - \frac{x}{1+x^2} \right)' \Big|_{\xi} = 0.
+\BookTag{ex:3.2.8}{1}
+\end{equation*}
+
+因函数  $F(x) = f(x) - \frac{x}{1+x^2}$  在  $[0, +\infty)$  上连续,  $(0, +\infty)$  内可导,  $F(0) = F(+\infty) = 0$ , 所以由推广了的 Rolle 定理(见\BookLink{ex:3.2.1}{例 3.2.1}), 知  $\exists \xi > 0$ , 使得  $F'(\xi) = 0$ , 此即\BookLink{eq:ex:3.2.8:1}{式（1）}成立。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.9}*\,\textbf{例 3.2.9}\quad 设  $f(x)$  在包含  $x_0$  的区间  $I$  上二次可微,  $x_0 + h \in I$ ,  $\lambda \in (0, 1)$ , 试证:  $\exists \theta \in (0, 1)$ , 使得
+
+\begin{equation*}
+f(x_0 + \lambda h) = \lambda f(x_0 + h) + (1-\lambda)f(x_0) + \frac{\lambda}{2}(\lambda-1)h^2 f''(x_0 + \theta h).
+\BookTag{ex:3.2.9}{1}
+\end{equation*}
+
+\BookLead{分析} 若 $h=0$，等式显然成立。以下设 $h\ne0$。因 $0<\lambda<1$，可取数  $M$ , 使得
+
+\begin{equation*}
+f(x_0 + \lambda h) - \lambda f(x_0 + h) - (1-\lambda)f(x_0) - \frac{\lambda}{2}(\lambda-1)h^2 \cdot M = 0.
+\BookTag{ex:3.2.9}{2}
+\end{equation*}
+
+故只要证明:  $\exists \theta \in (0, 1)$ , 使得  $M = f''(x_0 + \theta h)$ . 取  $\lambda$  作为变数, 记为  $t$ . 令
+
+\begin{equation*}
+F(t) = f(x_0 + th) - tf(x_0 + h) - (1-t)f(x_0) - \frac{t}{2}(t-1)h^2 M,
+\BookTag{ex:3.2.9}{3}
+\end{equation*}
+
+则  $F(t)$  在  $[0, 1]$  上二次可微, 且有如下三个零点:
+
+\[
+F(0) = F(1) = F(\lambda) = 0.
+\]
+
+两次应用 Rolle 定理, 可知  $\exists \theta \in (0, 1)$  使得  $F''(\theta) = 0$ .
+
+依据\BookLink{eq:ex:3.2.9:3}{式（3）}, 此即  $M = f''(x_0 + \theta h)$ . 代回\BookLink{eq:ex:3.2.9:2}{式（2）}, 移项, 即得欲证的\BookLink{eq:ex:3.2.9:1}{式（1）}.
+
+\BookHeading{二、Lagrange 定理}
+
+\BookHeading{a. 利用几何意义（弦线法）}
+
+\BookLead{要点} 由 Lagrange 定理知, 若  $f(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导, 则  对任意 $a\le x_1<x_2\le b$ ,  $\exists \xi \in (x_1, x_2)$ , 使得
+
+\[
+\frac{f(x_2) - f(x_1)}{x_2 - x_1} = f'(\xi).
+\]
+
+即是说:曲线上任意两点的弦, 必与两点间某点的切线平行. 我们可以用这种几何解释进行思考和解题.
+
+\BookExample*{3.2.10} 设  $f(x)$  是可微函数, 导函数  $f'(x)$  严格单调递增. 若  $f(a) = f(b)$  ( $a < b$ ), 试证: 对一切  $x \in (a, b)$ , 有  $f(x) < f(a) = f(b)$  (不得直接利用凸函数的%

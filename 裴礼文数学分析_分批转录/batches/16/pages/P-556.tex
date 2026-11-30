@@ -1,0 +1,34 @@
+\SourcePage{556}{538}
+\[
+\begin{aligned}
+F(x) &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(t)f(x+t) dt \\
+&= \frac{1}{\pi} \int_{-\pi}^{\pi} \frac{a_0}{2} f(x+t) dt + \sum_{n=1}^{\infty} \frac{1}{\pi} \int_{-\pi}^{\pi} (a_n \cos nt + b_n \sin nt) f(x+t) dt \\
+&= \frac{a_0}{2} A_0 + \sum_{n=1}^{\infty} (a_n A_n + b_n B_n) \quad (\text{利用 1) 的结果}) \\
+&= \frac{a_0^2}{2} + \sum_{n=1}^{\infty} [ a_n (a_n \cos nx + b_n \sin nx) + b_n (b_n \cos nx - a_n \sin nx) ] \\
+&= \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2) \cos nx \quad (-\infty<x<+\infty).
+\end{aligned}\BookTag{5.4.28}{1}
+\]
+
+在此式中令  $x = 0$ , 即得 Parseval 等式:  $\frac{1}{\pi} \int_{-\pi}^{\pi} f^2(x) dx = \frac{a_0^2}{2} + \sum_{n=1}^{\infty} (a_n^2 + b_n^2)$ . 由此即知\BookLink{eq:5.4.28:1}{式（1）}一致收敛, 进而\BookLink{eq:5.4.28:1}{式（1）}为  $F(x)$  的 Fourier 级数(留作练习, 见\BookLink{exercise:5.4.1}{练习 5.4.1}).
+
+\BookLead{注} 1° 求卷积的 Fourier 级数, 本例与\BookLink{ex:5.4.12}{例 5.4.12} 方法、途径完全不同.
+
+2° 从\BookLink{eq:5.4.28:1}{式（1）}可知  $F(x)$  应是偶函数. 通过变量替换也容易验证(见\BookLink{ex:5.4.12}{例 5.4.12}).
+
+\BookNewExample{5.4.29} 构造两个以  $2\pi$  为周期的连续函数, 使其 Fourier 级数在  $[0, \pi]$  上一致收敛于 0. (北京大学)
+
+\BookLead{提示} 题目只要求以  $2\pi$  为周期, 在  $[0, \pi]$  上一致收敛于 0, 因此  $(-\pi, 0)$  上的值可适当选取.
+
+\BookLead{再提示} 例如, 在  $[0, \pi]$  上令  $f(x) \equiv 0$ , 在  $(-\pi, 0)$  上连续，\CJKunderwave{分段光滑}，且两端按单侧极限接为 $f(-\pi)=f(0)=0$ .
+
+如在  $[0, \pi]$  上, 设  $f(x) \equiv 0$ ; 在  $[-\pi, 0)$  上, 设  $f(x) = x(x + \pi)$  (或  $f(x) = \sin x$ ). 然后以  $2\pi$  周期, 延拓到全数轴, 写出  $f(x)$  的 Fourier 级数, 利用\BookLink{ex:5.4.27}{例 5.4.27} 即知: 此 Fourier 级数一致收敛, 且在  $[0, \pi]$  上一致收敛于 0.
+
+\BookLead{注} 任意给定的级数  $\frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)$  未必一定是某函数的 Fourier 级数. 请看
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.4.30}\textsuperscript{new}\,\textbf{例 5.4.30}\quad 试证: 级数  $\sum_{n=2}^{\infty} \frac{1}{\ln n} \sin nx$  不可能是某函数的 Fourier 级数.
+
+( Fourier 级数比较, 这里  $b_n = \frac{1}{\ln n} (n = 2, 3, \dots)$ , 其余系数都为零. )
+
+\BookLead{提示} 作为 Fourier 级数, 必要条件是:  $\sum_{n=1}^{\infty} \frac{b_n}{n}$  收敛(见\BookLink{ex:5.4.24}{例 5.4.24}), 但这里, 利用 Cauchy 积分判别法, 知  $\sum_{n=1}^{\infty} \frac{b_n}{n} = \sum_{n=2}^{\infty}\frac{1}{n\ln n}$  发散.
+
+\BookNewExample{5.4.31} 设  $f(x), g(x)$  在  $[a, b]$  上 Riemann 可积, 证明:  $f(x), g(x)$  具有相同 Fourier 系数的充分必要条件是

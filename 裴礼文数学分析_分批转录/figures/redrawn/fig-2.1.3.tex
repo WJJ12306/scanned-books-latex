@@ -1,0 +1,19 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.0mm,y=9mm]
+\draw[axis] (-.27,0) -- (4.81,0) node[right] {$x$};
+\draw[axis] (0,-.3) -- (0,4.75) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=1:4.24,samples=65] plot ({.88+3.15*(exp(.48*(\x-1))-1)/(exp(.48*3.24)-1)},\x);
+\foreach \lev/\labeltext in {1/a,2.27/{},2.91/{x_0},3.55/{},4.24/b}{
+ \pgfmathsetmacro{\xxv}{.88+3.15*(exp(.48*(\lev-1))-1)/(exp(.48*3.24)-1)}
+ \draw[guide] (\xxv,0) -- (\xxv,\lev);
+ \node[below] at (\xxv,0) {$\labeltext$};
+}
+\foreach \lev/\labeltext in {2.27/{f(x_0)-\varepsilon},2.91/{f(x_0)},3.55/{f(x_0)+\varepsilon}}{
+ \draw[guide] (0,\lev) -- ({.88+3.15*(exp(.48*(\lev-1))-1)/(exp(.48*3.24)-1)},\lev);
+ \node[left] at (0,\lev) {$\labeltext$};
+}
+\end{tikzpicture}
+\end{document}

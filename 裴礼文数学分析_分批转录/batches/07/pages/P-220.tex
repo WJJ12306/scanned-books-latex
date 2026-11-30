@@ -1,0 +1,60 @@
+\SourcePage{220}{202}
+\[
+F(x) = f(x) - \frac{k}{2}(x-a)^2 \left( k = 4 \frac{f(b) - f(a)}{(b-a)^2} \right).
+\]
+
+(只要证明 $\exists \xi \in (a, b)$ 使得 $F''(\xi) \geq 0$ 即可.) 因 $F'(a) = 0$ ,
+
+\[
+F(c) = f(c) - \frac{k}{2} \frac{(b-a)^2}{4} \geq \frac{f(a) + f(b)}{2} - \frac{f(b) - f(a)}{2} = f(a) = F(a),
+\]
+
+所以
+
+\[
+0 \leq F(c) - F(a) = \frac{1}{2} F''(\xi) (c-a)^2 (\xi \in (a, c)).
+\]
+
+故 $F''(\xi) \geq 0$ . 即 $|f''(\xi)| \geq f''(\xi) \geq k = \frac{4}{(b-a)^2} |f(b) - f(a)|$ .
+
+2° 若 $f(c) < \frac{f(a) + f(b)}{2}$ , 可作 $F(x) = f(x) + \frac{k}{2}(x-b)^2$ , 类似可证.
+
+(本题还可写出一些别的证法,也可不用 Taylor 公式.) 读者试用\BookLink{ex:3.3.6}{本例}结果证明:若火车从静止出发，到终点停下，共走了 $t$ s, 行驶了 $s$ m, 则途中必有一个时刻,其加速度的绝对值不低于 $\frac{4s}{t^2} \text{ m/s}^2$ .
+
+\BookHeading{四、关于界的估计}
+
+\BookExample*{3.3.7} 设 $f(x)$ 在 $[0, 1]$ 上有二阶导数, $0 \leq x \leq 1$ 时, $|f(x)| \leq 1$ , $|f''(x)| < 2$ . 试证:当 $0 \leq x \leq 1$ 时, $|f'(x)| \leq 3$ . (南京航空航天大学)
+
+\BookLead{证}
+\[
+f(1) = f(x) + f'(x)(1-x) + \frac{1}{2} f''(\xi)(1-x)^2,
+\]
+
+\[
+f(0) = f(x) + f'(x)(-x) + \frac{1}{2} f''(\eta)(-x)^2,
+\]
+
+所以
+\[
+f(1) - f(0) = f'(x) + \frac{1}{2} f''(\xi)(1-x)^2 - \frac{1}{2} f''(\eta)x^2,
+\]
+
+\[
+\begin{aligned} |f'(x)| &\leq |f(1)| + |f(0)| + \frac{1}{2} |f''(\xi)| (1-x)^2 + \frac{1}{2} |f''(\eta)| x^2 \\ &\leq 2 + (1-x)^2 + x^2 \leq 2 + 1 = 3. \end{aligned}
+\]
+
+\BookExample{3.3.8} 设 $f(x)$ 在 $[0, 1]$ 上具有二阶连续导数, 且满足 $f(1) = f(0)$ 及 $|f''(x)| \leq M$ ( $x \in [0, 1]$ ). 试证:对一切 $x \in [0, 1]$ , 有 $|f'(x)| \leq \frac{M}{2}$ . (上海师范大学)
+
+\BookLead{提示} 与\BookLink{ex:3.3.7}{上例}类似展开.
+
+\par\medskip\BookFirstLine *\,\phantomsection\label{ex:3.3.9}\textbf{例 3.3.9}\quad 设 $f(x)$ ( $-\infty < x < +\infty$ ) 为二次可微函数,
+
+\[
+M_k = \sup_{-\infty < x < +\infty} |f^{(k)}(x)| < +\infty \quad (k=0, 2),
+\]
+
+试证:
+
+\[
+M_1 = \sup_{-\infty < x < +\infty} |f'(x)| < +\infty \quad \text{且} \quad M_1^2 \leq 2M_0M_2,
+\]

@@ -1,0 +1,47 @@
+\SourcePage{463}{445}
+\BookHeading{c.\quad 利用常用的判别法证明一致收敛性}
+
+这里所说的常用判别法指：$M$ 判别法（即 Weierstrass 判别法）、Abel 判别法、Dirichlet 判别法及 Dini 判别法。下面分别加以讨论。
+
+\BookHeading{1）$M$ 判别法}\phantomsection\label{test:5.2:M}
+
+\BookLead{要点} 根据 $M$ 判别法，要证明 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在区间 $I$ 上一致收敛，只要找到收敛的优级数。即：将通项 $u_n(x)$ 放大，使
+\[
+|u_n(x)|\leq M_n,\quad\forall\,x\in I.
+\]
+若级数 $\displaystyle\sum_{n=1}^{\infty}M_n$ 收敛，则 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $I$ 上一致收敛（$\displaystyle\sum_{n=1}^{\infty}M_n$ 称为它的\textbf{优级数}）。
+
+求优级数的方法，除有些可以用观察法之外，通常还可用如下方法：求 $u_n(x)$ 在区间 $I$ 上的最大值；利用已知的不等式；用 Taylor 公式、微分中值定理等各种方法变形再放大。
+
+\BookHeading{利用 $u_n(x)$ 的最大值进行放大}
+
+\BookExample*{5.2.18} 证明 $\displaystyle\sum_{n=1}^{\infty}x^n(1-x)^2$ 在 $[0,1]$ 上一致收敛。（安徽大学）
+
+\BookLead{证} 对通项 $u_n(x)=x^n(1-x)^2$ 求导，令
+\[
+u_n'(x)=nx^{n-1}(1-x)^2-2x^n(1-x)=0,
+\]
+得出开区间 $(0,1)$ 内的驻点 $x=\dfrac{n}{n+2}$。因 $u_n\left(\frac{n}{n+2}\right)>u_n(0)=u_n(1)=0$，所以 $u_n\left(\frac{n}{n+2}\right)$ 为 $u_n(x)$ 在 $[0,1]$ 上的最大值。如此
+\[
+x^n(1-x)^2
+\leq\left(\frac{n}{n+2}\right)^n\left(1-\frac{n}{n+2}\right)^2
+\leq\left(1-\frac{n}{n+2}\right)^2=\left(\frac{2}{n+2}\right)^2\leq\frac4{n^2}.
+\]
+因 $\displaystyle\sum_{n=1}^{\infty}\frac4{n^2}$ 收敛，所以 $\displaystyle\sum_{n=1}^{\infty}x^n(1-x)^2$ 在 $[0,1]$ 上一致收敛。
+
+\BookLead{\textsuperscript{new}\,练习}\phantomsection\label{exercise:ex:5.2.18:1} 试证函数项级数 $\displaystyle\sum_{n=1}^{\infty}x^3e^{-nx^2}$ 在 $[0,+\infty)$ 上一致收敛。（北京大学）
+
+\BookLead{提示} 求通项的最大值可得 $\displaystyle\sum_{n=1}^{\infty}x^3e^{-nx^2}$ 的优级数：$\displaystyle\sum_{n=1}^{\infty}\left(\frac3{2n}\right)^{3/2}e^{-3/2}$。
+
+\BookHeading{利用已知的不等式进行放大}
+
+\BookExample{5.2.19} 证明 $\displaystyle\sum_{n=1}^{\infty}\arctan\frac{2x}{x^2+n^3}$ 在 $(-\infty,+\infty)$ 内一致收敛。
+
+\BookLead{提示}
+\[
+\left|\arctan\frac{2x}{x^2+n^3}\right|
+\leq\frac{2|x|}{x^2+n^3}
+=\frac{\sqrt{x^2n^3}}{(x^2+n^3)/2}\cdot\frac1{n^{3/2}}\leq\frac1{n^{3/2}}.
+\]
+
+\BookExample*{5.2.20} 证明函数项级数 $\displaystyle\sum_{n=1}^{\infty}\frac1n\left[e^x-\left(1+\frac{x}{n}\right)^n\right]$ 在任意有限区间 $[a,b]$ 上一致收敛。（北京大学）

@@ -1,0 +1,45 @@
+\SourcePage{672}{654}
+在原来的坐标系  $Oxyz$  中,用  $\mathbf i,\mathbf j,\mathbf k$  表示  $x, y, z$  三坐标轴上的单位向量,它们在新坐标系里的方向余弦是
+
+\[
+\mathbf i=(\cos\alpha_1, \cos \alpha_2, \cos \alpha_3), \quad \mathbf j=(\cos\beta_1, \cos \beta_2, \cos \beta_3), \quad \mathbf k=(\cos\gamma_1, \cos \gamma_2, \cos \gamma_3),
+\]
+
+作为单位向量，
+\[
+\sum_{i=1}^3\cos^2\alpha_i=1,\quad\sum_{i=1}^3\cos^2\beta_i=1,\quad\sum_{i=1}^3\cos^2\gamma_i=1.\BookTag{exercise:6.5.4}{2}
+\]
+因互相垂直,故
+
+\[
+\sum_{i=1}^3 \cos \alpha_i \cos \beta_i = 0, \sum_{i=1}^3 \cos \beta_i \cos \gamma_i = 0, \sum_{i=1}^3 \cos \gamma_i \cos \alpha_i = 0. \BookTag{exercise:6.5.4}{3}
+\]
+
+\BookLead{再提示} 1) 用式\BookLink{eq:exercise:6.5.4:1}{(1)}：
+
+\[
+\begin{aligned} \sum_{i=1}^3 \left( \frac{\partial u}{\partial\mathbf l_i} \right)^2 &= \sum_{i=1}^3 (f'_x \cos \alpha_i + f'_y \cos \beta_i + f'_z \cos \gamma_i)^2 \\ &= f_x'^2 \sum_{i=1}^3 \cos^2 \alpha_i + f_y'^2 \sum_{i=1}^3 \cos^2 \beta_i + f_z'^2 \sum_{i=1}^3 \cos^2 \gamma_i + \\ &\quad 2f_x' f_y' \sum_{i=1}^3 \cos \alpha_i \cos \beta_i + 2f_y' f_z' \sum_{i=1}^3 \cos \beta_i \cos \gamma_i\\ &\quad+2f_z' f_x' \sum_{i=1}^3 \cos\gamma_i\cos\alpha_i\\ &\stackrel{\text{式\BookLink{eq:exercise:6.5.4:2}{(2)}、\BookLink{eq:exercise:6.5.4:3}{(3)}}}{=} f_x'^2 + f_y'^2 + f_z'^2. \end{aligned}
+\]
+
+2) 利用上题（题 \BookLink{exercise:6.5.3}{6.5.3}）所得的公式,
+
+\[
+\begin{aligned} \sum_{i=1}^3 \left( \frac{\partial^2 u}{\partial\mathbf l_i^2} \right) &= \sum_{i=1}^3 [f_{xx}'' \cos^2 \alpha_i + f_{yy}'' \cos^2 \beta_i + f_{zz}'' \cos^2 \gamma_i + \\ &\quad 2(f_{xy}''\cos\alpha_i\cos\beta_i+f_{yz}''\cos\beta_i\cos\gamma_i+f_{zx}''\cos\gamma_i\cos\alpha_i)]\\ &\quad(\text{利用式\BookLink{eq:exercise:6.5.4:2}{(2)}、\BookLink{eq:exercise:6.5.4:3}{(3)}}) \\ &= f_{xx}'' + f_{yy}'' + f_{zz}''. \end{aligned}
+\]
+
+\BookExercise{6.5.5} 求函数  $u = x + y + z$  在沿球面  $x^2 + y^2 + z^2 = 1$  上点  $P_0(x_0, y_0, z_0)$  的外法线方向的方向导数,并问在球面上什么点处此导数 1) 取最大值;2) 取最小值;3) 等于零.
+
+\BookLead{提示}  $(u'_x, u'_y, u'_z) = (1, 1, 1)$ . 记 $F= x^2 + y^2 + z^2 - 1$ , 则  $(F'_x, F'_y, F'_z) = (2x, 2y, 2z)$ , 单位外法向量  $\mathbf n=(x,y,z)$ . 所求的方向导数:
+
+\[
+\frac{\partial u}{\partial\mathbf n} = (1, 1, 1) \cdot (x, y, z) = x + y + z.
+\]
+
+在球面上点  $(x_0, y_0, z_0)$  处,外法线方向的方向导数:  $\left. \frac{\partial u}{\partial\mathbf n} \right|_{(x_0, y_0, z_0)} = x_0 + y_0 + z_0$ .
+
+\BookLead{再提示} 设  $L = (x + y + z) - \lambda(x^2 + y^2 + z^2 - 1)$ . 令  $L'_x = L'_y = L'_z = 0$ , 解方程得极值可疑点
+
+\[
+(x, y, z) = \left( \pm \frac{\sqrt{3}}{3}, \pm \frac{\sqrt{3}}{3}, \pm \frac{\sqrt{3}}{3} \right).
+\]
+这里三个符号同取正号或同取负号，因为驻点方程给出 $1=2\lambda x=2\lambda y=2\lambda z$。

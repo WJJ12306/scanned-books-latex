@@ -1,0 +1,77 @@
+\SourcePage{645}{627}
+令
+\[
+y_n=\psi(x)-\varphi(y_{n-1})\quad(n=1,2,\dots).\BookTag{6.4.4}{3}
+\]
+
+下面用数学归纳法证明:对一切  $n \in \{0, 1, 2, \dots\}$ , 有
+
+\[
+|y_{n+1} - y_n| \leq \alpha^n (1 - \alpha) \delta, \quad |y_{n+1} - y_0| < (1 - \alpha^{n+1}) \delta < \delta. \BookTag{6.4.4}{4}
+\]
+
+事实上,由条件 1)、3) 及式\BookLink{eq:6.4.4:2}{(2)}、\BookLink{eq:6.4.4:3}{(3)}, 有
+
+\[
+\begin{aligned} |y_1 - y_0| &= |\psi(x) - \varphi(y_0) - [\psi(x_0) - \varphi(y_0)]| \\ &= |\psi(x) - \psi(x_0)| < (1 - \alpha) \delta < \delta, \\ |y_2 - y_1| &= |\psi(x) - \varphi(y_1) - [\psi(x) - \varphi(y_0)]| = |\varphi(y_1) - \varphi(y_0)| \\ &\leq \alpha |y_1 - y_0| < \alpha(1 - \alpha) \delta < \delta. \end{aligned}
+\]
+
+从而
+
+\[
+|y_2 - y_0| \leq |y_2 - y_1| + |y_1 - y_0| < \alpha(1 - \alpha) \delta + (1 - \alpha) \delta = (1 - \alpha^2) \delta < \delta.
+\]
+
+现假设式\BookLink{eq:6.4.4:4}{(4)}对于  $n = k - 1$  成立,来证明式\BookLink{eq:6.4.4:4}{(4)}对于  $n = k$  也成立.
+
+\[
+\begin{aligned} |y_{k+1} - y_k| &= |\psi(x) - \varphi(y_k) - [\psi(x) - \varphi(y_{k-1})]| \\ &\leq |\varphi(y_k) - \varphi(y_{k-1})| \leq \alpha |y_k - y_{k-1}| \leq \alpha^k (1 - \alpha) \delta, \\ |y_{k+1} - y_0| &\leq |y_{k+1} - y_k| + |y_k - y_0| < \alpha^k (1 - \alpha) \delta + (1 - \alpha^k) \delta \\ &= (1 - \alpha)(1 + \alpha + \dots + \alpha^{k-1} + \alpha^k) \delta = (1 - \alpha^{k+1}) \delta. \end{aligned}
+\]
+
+式\BookLink{eq:6.4.4:4}{(4)}获证.
+
+下面证明 $\{y_n(x)\}$  一致收敛. 因为当  $|x - x_0| < \eta$  时,由式\BookLink{eq:6.4.4:3}{(3)}所得的 $\{y_n\}$  有
+
+\[
+y_n = \sum_{k=1}^n (y_k - y_{k-1}) + y_0. \text{ 而}
+\]
+
+\[
+|y_k - y_{k-1}| \leq \alpha^{k-1} (1 - \alpha) \delta,
+\]
+
+ $\sum_{k=1}^{\infty} \alpha^{k-1} (1 - \alpha) \delta$  收敛,故 $\{y_n(x)\}$ 当 $|x-x_0|<\eta$  时一致收敛. 即存在函数  $y = y(x)$ ,使得当  $n \rightarrow \infty$  时,  $y_n(x) \rightrightarrows y(x)$  (当  $|x - x_0| < \eta$  时).
+
+下面来证  $y(x)$  满足条件 i) 至 iv). 首先在迭代公式里逐次用  $x = x_0$  代入,可得
+
+\[
+y_1(x_0) = y_0, y_2(x_0) = y_0, \dots, y_n(x_0) = y_0, \dots.
+\]
+
+由此取极限,可知  $y(x_0) = y_0$  (此即条件 i)).
+
+其次,由  $|y_n(x) - y_0| < \delta$  取极限,知  $|y(x) - y_0| \leq \delta$ .
+
+另外,由条件 3),  $|\varphi(y) - \varphi(y_{n-1})| \leq \alpha |y - y_{n-1}| \rightarrow 0 \quad (n \rightarrow \infty)$ .
+
+故在  $y_n = \psi(x) - \varphi(y_{n-1})$  中取极限(令  $n \rightarrow \infty$ ),可得  $y = \psi(x) - \varphi(y)$ ,即满足方程  $\psi(x) - y - \varphi(y) = 0$  (条件 ii) 获证).
+
+证唯一性. 假设在 $J$ 内另有一解  $\bar{y}(x)$  也满足方程,即
+
+\[
+\bar{y} = \psi(x) - \varphi(\bar{y}), y = \psi(x) - \varphi(y),
+\]
+
+于是
+
+\[
+|\bar{y} - y| = |\varphi(y) - \varphi(\bar{y})| \leq \alpha |\bar{y} - y| \quad (0 < \alpha < 1).
+\]
+
+故
+
+\[
+\bar{y} - y = 0.
+\]
+
+最后,由于每一项  $y_n(x)$  都连续,  $y_n(x) \rightrightarrows y(x) \quad (|x - x_0| < \eta)$ ,所以  $y(x)$  在  $|x - x_0| < \eta$  里连续. 证毕.

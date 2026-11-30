@@ -1,0 +1,58 @@
+\SourcePage{525}{507}
+\BookLead{证} 因为  $f$  是仅有正根的多项式,所以可设全部的正根为
+
+\[
+0 < a_1 < a_2 < \cdots < a_k. \BookTag{5.3.40}{1}
+\]
+
+于是
+
+\[
+f(x) = A(x - a_1)^{r_1} (x - a_2)^{r_2} \cdots (x - a_k)^{r_k}
+\]
+
+(其中  $r_i$  表示根  $a_i$  的重数,  $i = 1, 2, \cdots, k$ ). 因此
+
+\[
+\begin{aligned} -\frac{f'(x)}{f(x)} &= -\left( \frac{r_1}{x - a_1} + \cdots + \frac{r_k}{x - a_k} \right)\\&=\frac{r_1}{a_1} \frac{1}{1 - \frac{x}{a_1}} + \cdots + \frac{r_k}{a_k} \frac{1}{1 - \frac{x}{a_k}} \\ &= \frac{r_1}{a_1} \sum_{n=0}^{\infty} \left( \frac{x}{a_1} \right)^n + \cdots + \frac{r_k}{a_k} \sum_{n=0}^{\infty} \left( \frac{x}{a_k} \right)^n \\ &= \sum_{n=0}^{\infty} \left( \frac{r_1}{a_1^{n+1}} + \cdots + \frac{r_k}{a_k^{n+1}} \right) x^n = \sum_{n=0}^{\infty} c_n x^n. \end{aligned}
+\]
+
+比较系数得  $c_n = \frac{r_1}{a_1^{n+1}} + \cdots + \frac{r_k}{a_k^{n+1}}$  (展开式的唯一性), 所以
+
+\[
+\lim_{n \rightarrow \infty} \frac{c_n}{c_{n+1}} = \lim_{n \rightarrow \infty} \frac{c_{n-1}}{c_n} = \lim_{n \rightarrow \infty} \frac{\frac{r_1}{a_1^n} + \cdots + \frac{r_k}{a_k^n}}{\frac{r_1}{a_1^{n+1}} + \cdots + \frac{r_k}{a_k^{n+1}}}.
+\]
+
+分子分母同乘  $a_1^n$ , 并注意式\BookLink{eq:5.3.40:1}{（1）}, 得  $\lim_{n \rightarrow \infty} \frac{c_n}{c_{n+1}} = \frac{r_1}{r_1/a_1} = a_1$  (最小根). 故
+
+\[
+\lim_{n \rightarrow \infty} \frac{1}{\sqrt[n]{c_n}} = \lim_{n \rightarrow \infty} \frac{c_n}{c_{n+1}} = a_1.
+\]
+
+\BookLead{注} 此例说明:仅具有正实根的多项式,其对数导数的幂级数展开式的收敛半径等于其最小根.
+
+(拟合法)
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.3.41}※\enspace\textbf{例 5.3.41}\quad 设  $S_n = \sum_{k=0}^n a_k$ ,  $\sigma_n = \frac{S_0 + S_1 + S_2 + \cdots + S_{n-1}}{n}$ . 试证:
+
+1) 若  $\{\sigma_n\}$  收敛, 则  $a_n = o(n)$  (当  $n \rightarrow \infty$  时);
+
+2) 若  $\{\sigma_n\}$  收敛, 则  $f(x) \equiv \sum_{n=0}^{\infty} a_n x^n$  在  $(-1, 1)$  内绝对收敛, 且
+
+\[
+f(x) = (1-x)^2 \sum_{n=0}^{\infty} (n+1) \sigma_{n+1} x^n;
+\]
+
+3) 若  $\lim_{n \rightarrow \infty} \sigma_n = S$ , 则  $\lim_{x \rightarrow 1^-} f(x) = S$ .
+
+\BookLead{证} 1) 因为  $\sigma_n = \frac{S_0 + S_1 + S_2 + \cdots + S_{n-1}}{n}$ , 所以  $S_n = (n+1) \sigma_{n+1} - n \sigma_n$ ,
+
+\[
+\frac{S_n}{n} = \frac{n+1}{n} \sigma_{n+1} - \sigma_n \rightarrow 0 \quad (\text{当 } n \rightarrow \infty \text{ 时}).
+\]
+
+故
+
+\[
+\frac{a_n}{n} = \frac{S_n - S_{n-1}}{n} = \frac{S_n}{n} - \frac{n-1}{n} \frac{S_{n-1}}{n-1} \rightarrow 0 \quad (\text{当 } n \rightarrow \infty \text{ 时}).
+\]

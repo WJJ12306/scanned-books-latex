@@ -1,0 +1,56 @@
+\SourcePage{495}{477}
+\begin{equation}
+\begin{aligned}
+\left|\sum_{k=n+1}^m b_k\sin kx\right|
+&\leq\sum_{k=n+1}^m b_k kx
+\overset{\text{\BookLink{eq:exercise:5.2.10:2}{式（2）}}}{\leq}(m-n)x\cdot\beta_n\\
+&\leq mx\cdot\beta_n\leq\pi\beta_n
+\overset{\text{\BookLink{eq:exercise:5.2.10:3}{式（3）}}}{<}\frac{\varepsilon}2<\varepsilon.
+\end{aligned}
+\BookTag{exercise:5.2.10}{4}
+\end{equation}
+下面要用到如下的三角不等式：当 $x\in\bigl(0,\frac\pi2\bigr]$ 时，$\forall\,m>n>N\geq1$，有
+\begin{equation}
+\left|\sum_{k=n+1}^m\sin kx\right|\leq\frac1{\sin\frac x2}.
+\BookTag{exercise:5.2.10}{5}
+\end{equation}
+（其推导可参照\BookLink{eq:5.2.26:1}{例 5.2.26 的式（1）}。）
+
+\BookCircled{②} 当 $x\in\bigl[\frac\pi n,\frac\pi2\bigr)$ 时，$\forall\,m>n>N$，上面\BookLink{eq:exercise:5.2.10:5}{式（5）}成立。
+
+因 $b_n\geq0$ 单调递减，可利用 Abel 变换（见\BookLink{ex:5.1.35}{例 5.1.35}，这里 $M=1/\sin\frac x2$），并用 $\sin t\geq2t/\pi$（$0\leq t\leq\frac\pi2$），得到
+\begin{equation}
+\begin{aligned}
+\left|\sum_{k=n+1}^m b_k\sin kx\right|
+&\overset{\text{Abel 变换}}{\leq}\frac{2b_{n+1}}{\sin\frac x2}
+\leq\frac{2b_{n+1}\pi}{x}\\
+&\leq2(n+1)b_{n+1}\leq\pi\beta_n<\frac{\varepsilon}2.
+\end{aligned}
+\BookTag{exercise:5.2.10}{6}
+\end{equation}
+
+\BookCircled{③} 当 $x\in\bigl[\frac\pi m,\frac\pi n\bigr)=\bigcup_{i=n}^{m-1}\bigl[\frac{\pi}{i+1},\frac\pi i\bigr)$，例如 $x\in\bigl[\frac{\pi}{i+1},\frac\pi i\bigr)$（$i\in\{n,\dots,m-1\}$）（此时 $i<\pi/x\leq i+1$）时，
+\[
+\left|\sum_{k=n+1}^m b_k\sin kx\right|
+\leq\left|\sum_{k=n+1}^i b_k\sin kx\right|
++\left|\sum_{k=i+1}^m b_k\sin kx\right|
+\overset{\text{记}}{=}I_1+I_2<\varepsilon,
+\]
+其中 $I_1=\left|\sum_{k=n+1}^i b_k\sin kx\right|\overset{\text{\BookLink{eq:exercise:5.2.10:4}{式（4）}}}{<}\dfrac{\varepsilon}2$。对后段直接使用\BookLink{eq:exercise:5.2.10:6}{式（6）}的前两步，有
+$I_2\leq2b_{i+1}\pi/x\leq2(i+1)b_{i+1}\leq\pi\beta_n<\dfrac{\varepsilon}2$。
+
+因此，\BookLink{eq:exercise:5.2.10:1}{式（1）}获证，级数一致收敛。证毕。
+
+\BookExercise{5.2.11} 试证级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{x+n(-1)^n}{x^2+n^2}$ 在 $(-\infty,+\infty)$ 内闭一致收敛（即在任何内闭区间 $[a,b]\subset(-\infty,+\infty)$ 上一致收敛）。
+
+\BookLead{提示} 拆成两个级数之和：$\displaystyle\sum_{n=1}^{\infty}\dfrac{x}{x^2+n^2}$，$\forall\,A>0$，在 $[-A,A]$ 上以 $\displaystyle\sum_{n=1}^{\infty}\dfrac A{n^2}$ 为优级数；$\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^nn}{x^2+n^2}$ 由\BookLink{ex:5.2.8}{例 5.2.8}知一致收敛，在 $[-A,A]$ 上当 $n+1\geq A$ 时也可直接用 Leibniz 余项估计 $|R_n|\leq\frac1{n+1}$。
+
+\BookExercise[\BookPrintMark{☆}\,]{5.2.12} 指出级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{e^{-nx}}n$ 的收敛区间和一致收敛区间，并证明之。（兰州大学）
+
+\BookLead{提示} 当且仅当 $x\in(0,+\infty)$ 时收敛；$\forall\,a>0$，在 $[a,+\infty)$ 上一致收敛（Dirichlet 判别法）。若区间的左端点为 $0$，则当 $x\to0^+$ 时，任意有限片段和趋于相应的调和级数片段和，由一致 Cauchy 准则知不能一致收敛。
+
+\BookExercise{5.2.13} 指出 $\displaystyle\lim_{n\to\infty}\dfrac{x^2}n\ln\left(\dfrac{x^2}n+1\right)$ 的收敛与一致收敛的范围。（兰州大学）
+
+\BookLead{提示} 在 $\mathbb R$ 上收敛于 $0$，且内闭一致收敛（$\forall\,A>0$，$[-A,A]$ 上一致收敛）。对固定 $n$，该表达式随 $|x|\to\infty$ 趋于 $+\infty$，故在无界区间上不一致收敛。
+
+\BookExercise[\BookPrintMark{☆}\,]{5.2.14} 设 $f(x)$ 在 $[0,1]$ 上连续，%

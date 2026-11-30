@@ -1,0 +1,49 @@
+\SourcePage{781}{763}
+把行列式中的极限提出后，只要证明各有限和的等式，即可令 $n\to+\infty$。在有限和的等式两端，有公因子  $\left(\frac{b-a}{n}\right)^m$ , 可以约去。因此只需证明
+
+\[
+\begin{aligned}
+&\frac1{m!}\sum_{r_1=1}^n \cdots \sum_{r_m=1}^n \begin{vmatrix}f_{1r_1}&\cdots&f_{1r_m}\\\vdots&&\vdots\\f_{mr_1}&\cdots&f_{mr_m}\end{vmatrix}
+\begin{vmatrix}g_{1r_1}&\cdots&g_{1r_m}\\\vdots&&\vdots\\g_{mr_1}&\cdots&g_{mr_m}\end{vmatrix}\\
+&=\left|\begin{array}{ccc}\sum_{r=1}^n f_{1r} g_{1r} & \cdots & \sum_{r=1}^n f_{1r} g_{mr} \\ \vdots & & \vdots \\ \sum_{r=1}^n f_{mr} g_{1r} & \cdots & \sum_{r=1}^n f_{mr} g_{mr} \end{array} \right|.
+\end{aligned}
+\BookTag{ex:7.2.46}{2}
+\]
+
+用记号  $(a_{ij})_{m \times n} \equiv \left( \begin{array}{ccc} a_{11} & \cdots & a_{1n} \\ \vdots & & \vdots \\ a_{m1} & \cdots & a_{mn} \end{array} \right)$ , 式\BookLink{eq:ex:7.2.46:2}{(2)}右端的行列式
+
+\[
+\det\left(\sum_{r=1}^n f_{ir} g_{jr}\right)_{m \times m} = \det\bigl((f_{ir})_{m\times n}\cdot(g_{jr})_{m\times n}^{\mathsf T}\bigr). \BookTag{ex:7.2.46}{3}
+\]
+
+根据 Cauchy–Binet 公式（在无约束求和中，指标重复的项为零，其余各项在同时交换两个行列式的列时不变），
+
+\[
+\begin{aligned} \det\bigl((f_{ir})_{m\times n}\cdot(g_{jr})_{m\times n}^{\mathsf T}\bigr) &= \sum_{1\leq r_1<r_2<\cdots<r_m\leq n} \begin{vmatrix}f_{1r_1}&\cdots&f_{1r_m}\\\vdots&&\vdots\\f_{mr_1}&\cdots&f_{mr_m}\end{vmatrix}
+\begin{vmatrix}g_{1r_1}&\cdots&g_{1r_m}\\\vdots&&\vdots\\g_{mr_1}&\cdots&g_{mr_m}\end{vmatrix} \\ &= \frac{1}{m!} \sum_{r_1=1}^n \cdots \sum_{r_m=1}^n \begin{vmatrix}f_{1r_1}&\cdots&f_{1r_m}\\\vdots&&\vdots\\f_{mr_1}&\cdots&f_{mr_m}\end{vmatrix}
+\begin{vmatrix}g_{1r_1}&\cdots&g_{1r_m}\\\vdots&&\vdots\\g_{mr_1}&\cdots&g_{mr_m}\end{vmatrix}. \end{aligned} \BookTag{ex:7.2.46}{4}
+\]
+
+联系\BookLink{eq:ex:7.2.46:3}{(3)}、\BookLink{eq:ex:7.2.46:4}{(4)}, 即得式\BookLink{eq:ex:7.2.46:2}{(2)}. 证毕.
+
+\BookUnit{7.2}
+
+\BookHeading{二重积分}
+
+\BookExercise{7.2.1} 设  $f(x)$  在  $[a, b]$  上连续, 证明:  $\int_a^b dx \int_a^x f(y) dy = \int_a^b (b-x)f(x) dx$ . (华中科技大学)
+
+\BookLead{提示} 可参看\BookLink{ex:7.2.4}{例 7.2.4} 所得的\BookLink{eq:ex:7.2.4:1}{公式}.
+
+\BookExercise{7.2.2} 改变二次积分:  $\int_0^2 dx \int_0^{\frac{x^2}{2}} f(x, y) dy + \int_2^{2\sqrt{2}} dx \int_0^{\sqrt{8-x^2}} f(x, y) dy$  的顺序. (东北大学)
+
+\[
+\left\langle \int_0^2 dy \int_{\sqrt{2y}}^{\sqrt{8-y^2}} f(x, y) dx \right\rangle
+\]
+
+\BookExercise{7.2.3} 设  $a > 0$  是常数, 计算积分  $I = \iint_{x^2+y^2 \leq ax} xy^2 dx dy$ . (北京大学)
+
+\BookLead{提示} 积分上、下对称,  $I=2\int_0^a dx \int_0^{\sqrt{ax-x^2}} xy^2 dy$ .
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.4} 计算由椭圆  $(a_1x + b_1y + c_1)^2 + (a_2x + b_2y + c_2)^2 = 1$  ( $a_1b_2 - b_1a_2 \neq 0$ ) 所界的面积. (西北师范大学)
+
+\BookLead{提示} 令  $u = a_1x + b_1y + c_1$ ,  $v = a_2x + b_2y + c_2$ .

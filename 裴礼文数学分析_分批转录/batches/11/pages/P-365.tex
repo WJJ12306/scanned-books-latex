@@ -1,0 +1,59 @@
+\SourcePage{365}{347}
+
+\BookExercise{4.4.3} 设 $f(x)$ 在 $[0,1]$ 上有连续导数，且 $f(1)-f(0)=1$。证明：$\int_0^1 f'^2(x)\,\mathrm{d}x\ge1$。（国外赛题）
+
+\BookLead{提示} 令 $F(x)=f(x)-f(0)$，则 $F'(x)=f'(x)$，$F(x)$ 满足\BookLink{exercise:4.4.2}{上题}的条件，可利用上题的结果（或用类似方法进行推证）。
+
+\BookLead{再提示}
+\[
+\int_0^1(f'(x))^2\,\mathrm{d}x=(1-0)\int_0^1(F'(x))^2\,\mathrm{d}x
+\overset{\text{\BookLink{exercise:4.4.2}{题 4.4.2}}}{\ge}
+\max_{0\le x\le1}F^2(x)\ge F^2(1)=1.
+\]
+
+\BookExercise{4.4.4} 设 $f(x)$ 在 $[a,b]$ 上有连续导数（$0<a<b$），$f(a)=f(b)=0$，$\int_a^b f^2(x)\,\mathrm{d}x=1$。试证：
+\[
+\int_a^b x^2 f'^2(x)\,\mathrm{d}x>\frac14.
+\]
+\BookLead{提示}
+\[
+1\overset{\text{已知}}{=}\left(\int_a^b f^2(x)\,\mathrm{d}x\right)^2
+\overset{\text{分部积分}}{=}4\left(\int_a^b f(x)\cdot f'(x)x\,\mathrm{d}x\right)^2.
+\]
+再用 \BookLink{thm:4.4:2}{Schwarz 不等式}。若取等，则 $xf'(x)=\lambda f(x)$。此时 $(x^{-\lambda}f(x))'=0$，由 $f(a)=0$ 得 $f$ 恒为零，与归一化条件矛盾。
+
+\BookExercise{4.4.5} 证明：$\ln\frac pq\le\frac{p-q}{\sqrt{pq}}$（$0<q\le p$）。
+
+\BookLead{提示} 方法 I：用积分（Schwarz 不等式）；方法 II：用导数。
+
+\BookLead{再提示} 用方法 I 时：若 $p=q$，原式变为 $0=0$。
+
+当 $0<q<p$ 时，$\ln\frac pq=\ln p-\ln q=\int_q^p\frac1x\cdot1\,\mathrm{d}x$，应用 Schwarz 不等式，
+\[
+\ln\frac pq\le
+\left(\int_q^p\left(\frac1x\right)^2\,\mathrm{d}x\cdot\int_q^p1^2\,\mathrm{d}x\right)^{1/2}
+=\left[\left(\frac1q-\frac1p\right)(p-q)\right]^{1/2}=\frac{p-q}{\sqrt{pq}}.
+\]
+用方法 II 时：原式可写为 $\ln\frac pq\le\sqrt{\frac pq}-\sqrt{\frac qp}$。设 $x=\sqrt{\frac pq}\ge1$（$0<q\le p$），则问题化为：
+
+当 $x\ge1$ 时，求证 $2\ln x\le x-\frac1x$。
+
+令 $F(x)=2\ln x-x+\frac1x$。因 $F(1)=0$，且 $F'(x)=-\frac{(x-1)^2}{x^2}<0$（$x>1$），故 $F(x)<0$（$x>1$），即 $2\ln x\le x-\frac1x$。证毕。
+
+\BookExercise{4.4.6} 设函数 $f(x)$ 在 $[a,b]$ 上有连续导数，$f(a)=f(b)=0$。试证：
+\[
+\int_a^b|f(x)f'(x)|\,\mathrm{d}x\le\frac{b-a}4\int_a^b f'^2(x)\,\mathrm{d}x,
+\]
+并且 $\frac{b-a}4$ 不能再小。
+
+\BookLead{提示} 令 $F(x)=\int_a^x|f'(t)|\,\mathrm{d}t$。
+
+\BookLead{再提示} $1^\circ$ 此时，$F'(x)=|f'(x)|$，$F(x)\ge\left|\int_a^x f'(t)\,\mathrm{d}t\right|=|f(x)|$。将区间 $[a,b]$ 的中点记为 $c$，即 $c=\frac{a+b}2$，那么
+\[
+\int_a^b|f(x)f'(x)|\,\mathrm{d}x
+=\int_a^c|f(x)f'(x)|\,\mathrm{d}x+\int_c^b|f(x)f'(x)|\,\mathrm{d}x
+\overset{\text{记}}{=}I_1+I_2.
+\]
+\[
+I_1=\int_a^c|f(x)f'(x)|\,\mathrm{d}x\le\int_a^cF(x)F'(x)\,\mathrm{d}x
+\]

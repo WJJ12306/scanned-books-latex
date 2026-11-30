@@ -1,0 +1,57 @@
+\SourcePage{027}{9}
+进而有
+\begin{equation*}
+\sup_{\substack{x \in A \\ y \in B}} xy \leq \sup_{x \in A} x \cdot \sup_{y \in B} y;
+\BookTag{exercise:1.1.9}{1}
+\end{equation*}
+
+另一方面， $\forall x \in A$， 由 $xy \leq \sup_{\substack{x \in A \\ y \in B}} xy \ (\forall y \in B)$， 知 $x \cdot \sup_{y \in B} y \leq \sup_{\substack{x \in A \\ y \in B}} xy \ (\forall x \in A)$， 从而
+\begin{equation*}
+\sup_{x \in A} x \cdot \sup_{y \in B} y \leq \sup_{\substack{x \in A \\ y \in B}} xy.
+\BookTag{exercise:1.1.9}{2}
+\end{equation*}
+
+由 \BookLink{eq:exercise:1.1.9:1}{（1）}、\BookLink{eq:exercise:1.1.9:2}{（2）} 可得欲证的等式成立。
+\BookExercise{1.1.10} 试证： 若 $x_n \rightarrow +\infty$ (当 $n \rightarrow +\infty$ 时), 则 $\{x_n\}$ 必达到下确界(即 $\exists m \in \mathbb{N}$， 使得 $x_m = \inf\{x_n\}$ ). (武汉大学)
+
+\BookLead{提示} 对 $x_1$， $\exists N > 0$， $n > N$， $x_n > x_1$， 则 $x_m = \min\{x_1, x_2, \dots, x_N\}$， 即证。
+
+\BookExercise[\BookPrintMark{☆}]{1.1.11} 设 $f, g$ 是 $\mathbb{R}$ 上的实函数， 且
+\[
+f(x+y) + f(x-y) = 2f(x)g(y), \forall x, y \in \mathbb{R}.
+\]
+
+在 $\mathbb{R}$ 上 $f(x)$ 不恒等于零， 但有界， 试证： $|g(y)| \leq 1 \ (\forall y \in \mathbb{R})$。
+
+\BookLead{提示} $|f(x)|$ 有界， 记 $M = \sup |f(x)|$。 $\forall \varepsilon > 0$， $\exists x \in \mathbb{R}$， 使得 $M \geq |f(x)| > M - \varepsilon$。
+\[
+\begin{aligned} 2M &\geq |f(x+y)| + |f(x-y)| \geq |f(x+y) + f(x-y)| \\ &= 2|f(x)||g(y)| \geq 2(M - \varepsilon)|g(y)|. \end{aligned}
+\]
+
+令 $\varepsilon \rightarrow 0$， 知 $|g(y)| \leq 1 \ (\forall y \in \mathbb{R})$。
+
+\BookExercise[*]{1.1.12} 设 $f$ 是闭区间 $[a, b]$ 上的增函数(指 $\forall x_1, x_2: a \leq x_1 < x_2 \leq b$， 有 $f(x_1) \leq f(x_2)$ )(但不一定连续), 如果 $f(a) \geq a$， $f(b) \leq b$， 试证： $\exists x_0 \in [a, b]$， 使得 $f(x_0) = x_0$。 (山东大学)
+
+\BookLead{提示} $x_0 = \sup \{x: f(x) \geq x\}$。
+
+\BookLead{再提示} 因 $f(a) \geq a$， 故 $A \equiv \{x: f(x) \geq x\}$ 非空。 $f$ 只在 $[a, b]$ 上有定义， 故集合 $A$ 有界。 因此 $x_0 = \sup A$ 有意义， $x_0 \in [a, b]$。
+
+若 $y_0=f(x_0)>x_0$，由于 $f$ 递增，有 $y_0\le f(b)\le b$，于是 $f(y_0) = f(f(x_0)) \geq f(x_0) = y_0 \xrightarrow{\text{A的定义}} y_0 \in A \Rightarrow y_0 \leq \sup A = x_0$， 矛盾。
+
+若 $y_0 = f(x_0) < x_0 \xrightarrow{\text{确界定义}} \exists x_1 \in A \text{ 使 } y_0 < x_1 \leq x_0 \xRightarrow[\text{因 }x_1\leq x_0]{f\nearrow} f(x_0) \geq f(x_1)$， 但 $f(x_0) = y_0 < x_1 \leq f(x_1)$， 矛盾。 故结论成立。
+
+\BookExercise[*]{1.1.13} 设 $f(x)$ 在 $[0, 1]$ 上 $\nearrow$， $f(0) > 0$， $f(1) < 1$。 试证： $\exists x_0 \in (0, 1)$， 使得 $f(x_0) = x_0^2$。 (福建师范大学)
+
+\BookLead{提示} 参考\BookLink{exercise:1.1.12}{上题}. 另外， 还可用闭区间套定理来证明(见 \BookLink{sec:1.8}{§1.8} 的单元练习 \BookLink{exercise:1.8.5}{1.8.5}).
+
+\begin{BookSectionMark}{*}
+\section[\texorpdfstring{用定义证明极限的存在性}{* 用定义证明极限的存在性}]{用定义证明极限的存在性}\label{sec:1.2}
+\end{BookSectionMark}
+
+\BookLead{导读} $\varepsilon - N, \varepsilon - \delta$ 方法熟练掌握是数学院系学生的基本功， 非数学院系学生不作过高要求。
+
+\BookHeading{一、用定义证明极限}
+
+\BookHeading{a. $\varepsilon - N$ 方法}
+
+\BookLead{要点} 要证 $\lim_{n \rightarrow \infty} x_n = A$， 按定义： $\forall \varepsilon > 0$， $\exists N > 0$， 当 $n > N$ 时， 有 $|x_n - A| < \varepsilon$， 就%

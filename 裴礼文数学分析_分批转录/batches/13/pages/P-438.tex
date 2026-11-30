@@ -1,0 +1,21 @@
+\SourcePage{438}{420}
+\[
+I_n\leq \frac{1}{n^{\alpha/\beta} \cdot b} \int_0^{\frac{\pi}{2}} \frac{d(n^{\alpha/\beta}bt)}{1 + (n^{\alpha/\beta}bt)^\beta} \stackrel{\text{令 } u = n^{\alpha/\beta}bt}{\leq} \frac{1}{n^{\alpha/\beta}} \underbrace{\frac{1}{b} \int_0^\infty \frac{du}{1 + u^\beta}}_{\text{为一常数, 记作 } c} \leq \frac{c}{n^{\alpha/\beta}}\quad(n\geq1).
+\]
+
+因为  $1 < \beta < \alpha$ ,  $\sum_{n=1}^{\infty} \frac{c}{n^{\alpha/\beta}}$  收敛, 所以  $\sum_{n=1}^{\infty} I_n$  收敛.
+
+对于  $J_n = \int_{\frac{\pi}{2}}^{\pi} \frac{dt}{1 + (n\pi + t)^\alpha \sin^\beta t}$ , 作变换  $v = \pi - t$ , 类似推理可知  $\sum_{n=1}^{\infty} J_n$  收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.51}\textsuperscript{new}\,\textbf{例 5.1.51}\quad 设  $f(x)$  在每个有限区间 $[a,A]$（$A>a$）上 Riemann 可积 ( $a > 0$ ). 试证: 反常积分  $\int_a^{+\infty} f(x) dx$  绝对可积的充分必要条件是: 对于任意满足  $x_0 = a, x_n \rightarrow +\infty$  的单调递增数列  $\{x_n\}$ , 级数  $\sum_{n=0}^{+\infty} \int_{x_n}^{x_{n+1}} f(x) dx$  绝对收敛. (北京大学)
+
+\BookLead{证} (必要性) 设  $\int_a^{+\infty} f(x) dx$  绝对可积, 亦即  $\int_a^{+\infty} |f(x)| dx$  存在. 故  $\forall \{x_n\}$ : 若  $x_0 = a, \{x_n\} \nearrow +\infty$ , 则  $\lim_{n \rightarrow +\infty} \sum_{k=0}^n \int_{x_k}^{x_{k+1}} |f(x)| dx$  存在. 因此  $\lim_{n \rightarrow +\infty} \sum_{k=0}^n \left| \int_{x_k}^{x_{k+1}} f(x) dx \right|$  存在, 亦即  $\sum_{n=0}^{+\infty} \int_{x_n}^{x_{n+1}} f(x) dx$  绝对收敛.
+
+（充分性）对每个整数 $j\geq0$，在 $[a+j,a+j+1]$ 上取有限分割 $P_j$，使 $f$ 的 Darboux 上和与下和之差小于 $2^{-j-1}$。这由 $f$ 在相应区间 Riemann 可积得到。对 $P_j$ 的任一小区间 $I$，记 $f$ 在 $I$ 上的下、上确界分别为 $m_I,M_I$，并记 $\bar f_I=|I|^{-1}\int_I f(x)\,dx$。由于 $m_I\leq\bar f_I\leq M_I$，
+\[
+0\leq\int_I |f(x)|\,dx-\left|\int_I f(x)\,dx\right|
+\leq (M_I-m_I)|I|.
+\]
+这里右边的不等式来自 $|f(x)|-|\bar f_I|\leq|f(x)-\bar f_I|\leq M_I-m_I$。合并各 $P_j$ 的分点并去掉重复端点，得到从 $x_0=a$ 起严格递增且趋于 $+\infty$ 的数列 $\{x_n\}$。按假设，$\sum_{n=0}^\infty\left|\int_{x_n}^{x_{n+1}} f(x)\,dx\right|$ 收敛。上述估计使两类尾和的差由 $\sum_{j=0}^\infty 2^{-j-1}$ 控制，故 $\int_a^{a+J}|f(x)|\,dx$ 随整数 $J$ 一致有界。由非负性，$\int_a^{+\infty}|f(x)|\,dx$ 收敛。证毕。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.51:1}\textbf{练习}\quad 证明  $\int_0^1 \left| x \sin \frac{1}{x^2} - \frac{1}{x} \cos \frac{1}{x^2} \right| dx$  发散.

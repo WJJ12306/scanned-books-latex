@@ -1,0 +1,46 @@
+\SourcePage{427}{409}
+\[
+= -A_n b_{n+1} + \sum_{k=n+1}^{m-1} A_k (b_k - b_{k+1}) + A_m b_m,
+\]
+
+此即式\BookLink{eq:5.1.35:A}{（A）}。当  $|A_n| \leq M (\forall n \in \mathbb{N})$  时，
+
+\[
+\left|\sum_{k=n+1}^m a_k b_k\right|\leq M |b_{n+1}| + M \sum_{k=n+1}^{m-1} |b_k - b_{k+1}| + M |b_m|.
+\]
+
+若  $\{b_n\}$  单调下降，且  $b_n \geq 0$  (或  $\{b_n\}$  单调上升，且  $b_n \leq 0$ )，则  $\{b_n-b_{n+1}\}_1^\infty$  保持同号
+
+(因而  $\sum_{k=n+1}^{m-1} |b_k - b_{k+1}| = \left| \sum_{k=n+1}^{m-1} (b_k - b_{k+1}) \right|$ )。故有
+
+\begin{equation}
+\left| \sum_{k=n+1}^m a_k b_k \right| \leq M (|b_{n+1}| + |b_{n+1} - b_m| + |b_m|) = 2M |b_{n+1}|.
+\BookTag{5.1.35.proof}{B}
+\end{equation}
+
+若只知道  $\{b_n\}$  单调，则
+
+\begin{equation}
+\left| \sum_{k=n+1}^m a_k b_k \right| \leq M (|b_{n+1}| + |b_{n+1}| + |b_m| + |b_m|) \leq 2M (|b_{n+1}| + |b_m|).
+\BookTag{5.1.35.proof}{C}
+\end{equation}
+
+2)  $\sum_{k=1}^n a_k b_k$  与  $\sum_{k=n+1}^m a_k b_k$ ，不同之处在首项：前者为  $a_1 = A_1$ ，后者为  $a_{n+1} = A_{n+1} - A_n$ 。若令  $a_0 = A_0 = 0$ ，则  $a_1 = A_1 - A_0$  成为  $a_{n+1} = A_{n+1} - A_n$ ，当  $n=0$  的情形。这时式\BookLink{eq:5.1.35:B}{（B）}和\BookLink{eq:5.1.35:C}{（C）}推导过程有效。又  $n=0$  时  $A_0 = 0$ ，因而公式\BookLink{eq:5.1.35:A}{（A）}右端第一项  $-A_n b_{n+1} |_{n=0} = 0$ 。故公式\BookLink{eq:5.1.35:A_1}{（$A_1$）}右端重新合并后，对应公式\BookLink{eq:5.1.35:A}{（A）}去掉首项。公式\BookLink{eq:5.1.35:B}{（B）}和\BookLink{eq:5.1.35:C}{（C）}都是由公式\BookLink{eq:5.1.35:A}{（A）}导出。同样，因为  $A_0 = 0$  使得对应的公式\BookLink{eq:5.1.35:B_1}{（$B_1$）}和\BookLink{eq:5.1.35:C_1}{（$C_1$）}分别比推导公式\BookLink{eq:5.1.35:B}{（B）}和\BookLink{eq:5.1.35:C}{（C）}时少了由 $-A_0b_1$ 产生的估计项 $M|b_1|$。
+
+3) (Dirichlet 判别法) 若  $A_n = \sum_{k=1}^n a_k$  有界(即存在  $M$  使得  $|A_n| \leq M (\forall n \in \mathbb{N})$ )， $\{b_n\}$  单调趋于 0，则  $\sum_{k=1}^{\infty} a_k b_k$  收敛。
+
+(下证 Dirichlet 判别法。) 因为  $\{b_n\}$  单调趋于 0， $\forall \varepsilon > 0$ ， $\exists N > 0$ ，当  $\forall m > n > N$  时，有  $|b_n| < \frac{\varepsilon}{2M}$ 。利用上面的公式\BookLink{eq:5.1.35:B}{（B）}得
+
+\[
+\left| \sum_{k=n+1}^m a_k b_k \right| \leq 2M |b_{n+1}| < 2M \frac{\varepsilon}{2M} = \varepsilon.
+\]
+
+根据 Cauchy 准则，级数  $\sum_{k=1}^{\infty} a_k b_k$  收敛。
+
+(Abel 判别法) 若  $\sum_{k=1}^{\infty} a_k$  收敛， $\{b_n\}$  单调有界，则  $\sum_{k=1}^{\infty} a_k b_k$  收敛。
+
+(下证 Abel 判别法。) 因为  $\{b_n\}$  单调有界，所以  $\lim_{n\to\infty}b_n\overset{\text{存在}}{=}b$ ，于是  $\{b_n - b\} \xrightarrow{\text{单调}} 0 (n \rightarrow \infty)$ 。因此
+
+\[
+\sum_{k=1}^n a_k b_k = \sum_{k=1}^n a_k (b_k - b) + b \sum_{k=1}^n a_k.
+\]

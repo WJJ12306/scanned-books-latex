@@ -1,0 +1,49 @@
+\SourceBoundary{183}{165}%
+函数法. 应该说它是应用微分中值的基本方法. 实际上, 辅助函数法是转化问题的一种重要手段, 它在数学分析的其他地方也时常用到. 我们不准备在下面每一部分里列入辅助函数法的条目. 关于如何选用和构造辅助函数的问题, 将在例题里穿插讲解.
+
+\BookHeading{一、Rolle 定理}
+
+\BookHeading{a. 函数零（值）点问题}
+
+\BookLead{要点} 零点存在性问题.
+
+(1) 借助介值性求解(连续函数有介值性、导函数也有介值性(见\BookLink{ex:3.2.24}{例 3.2.24})).
+
+(2) 借助 Rolle 定理求解: 即:若  $f(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导且  $f(a) = f(b)$ , 则  $\exists \xi \in (a, b)$ , 使得  $f'(\xi) = 0$ .
+
+此外, Fermat 定理告诉我们:“函数在其内点处取极值且有导数存在, 此点必是导数的零点.”
+
+\textbf{零点的唯一性问题.}
+
+这里主要通过单调性来确定零点的唯一性, 若  $f' > 0$ , 则  $f$  严  $\nearrow$ (或  $f' < 0$ , 则  $f$  严  $\searrow$ ), 这时  $f$  的零点若存在则必唯一.
+
+\BookExample*{3.2.1} 设  $(a, b)$  为有限或无穷区间,  $f(x)$  在  $(a, b)$  内可微, 且  $\lim_{x \rightarrow a^+} f(x) = \lim_{x \rightarrow b^-} f(x) = A$ (有限或  $\pm \infty$ ), 试证:  $\exists \xi \in (a, b)$ , 使得  $f'(\xi) = 0$ . (北京师范大学)
+
+\BookLead{证} 若  $f(x) \equiv A$ (有限数), 则  $f'(x) \equiv 0$ , 问题自明.
+
+若  $f(x) \neq A$ , 则  $\exists x_0 \in (a, b)$ , 使得  $f(x_0) \neq A$ , 下设  $f(x_0) > A$ (对  $f(x_0) < A$  类似可证). 因为
+
+\[
+\lim_{x \rightarrow a^+} f(x) = \lim_{x \rightarrow b^-} f(x) = A,
+\]
+
+函数  $f(x)$  在  $(a, b)$  内连续, 所以对于任意取定的数  $\mu(A < \mu < f(x_0))$ ,  $\exists x_1 \in (a, x_0)$ ,  $x_2 \in (x_0, b)$ , 使得  $f(x_1) = f(x_2) = \mu$ . 从而由 Rolle 定理知,  $\exists \xi \in (x_1, x_2) \subset (a, b)$ , 使得  $f'(\xi) = 0$ . 若  $A = +\infty$ (或  $-\infty$ ), 则  $(a, b)$  内任取一点作  $x_0$ , 上面推理保持有效.
+
+\BookLead{\textsuperscript{new}\,练习 1} 设  $f(x)$  在  $[0, 1]$  上可微,  $f(0) = 0$ ,  $\forall x \in (0, 1)$ ,  $f(x) \neq 0$ . 试证:  $\exists \xi \in (0, 1)$  使得  $2 \frac{f'(\xi)}{f(\xi)} = \frac{f'(1-\xi)}{f(1-\xi)}$ . (四川大学，南开大学）
+
+\BookLead{提示}
+\[
+\begin{aligned} 2 \frac{f'(\xi)}{f(\xi)} &= \frac{f'(1-\xi)}{f(1-\xi)} \Leftrightarrow 2f'(\xi)f(1-\xi) - f(\xi)f'(1-\xi) = 0 \\
+&\Leftrightarrow (f^2(x)f(1-x))' \Big|_{x=\xi}=0\quad(\text{前式同乘 } f(\xi)). \end{aligned}
+\]
+
+作辅助函数  $F(x) = f^2(x)f(1-x)$ , 应用 Rolle 定理, 可在 $(0,1)$ 内找到满足条件的  $\xi$ .
+
+\BookLead{\textsuperscript{new}\,练习 2} 设函数  $f(x)$  在闭区间 $[-1,1]$ 上具有三阶连续导数, 且  $f(-1) = 0$ ,  $f(1) = 1$ ,  $f'(0) = 0$ . 求证:  $\exists \xi \in (-1, 1)$ , 使得 $f'''(\xi)=3$ . (华中师范大学)
+
+\BookLead{提示} (待定系数法) 若令
+
+\begin{equation*}
+F(x)=f(x)-\frac12x^3+ax^2+bx+c.
+\BookTag{ex:3.2.1:practice:2}{1}
+\end{equation*}

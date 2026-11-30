@@ -1,0 +1,43 @@
+\SourcePage{539}{521}
+\BookHeading{\BookPrintMark{☆} 三、求 Fourier 展开式}
+
+\BookHeading{a. 求 Fourier 展开式的基本方法}
+
+\BookLead{要点} (1) 将  $[a, b]$  上可积函数展开为 Fourier 级数, 最基本的方法是
+
+i) 按系数公式计算系数:
+
+\[
+a_n = \frac{1}{l} \int_a^b f(x) \cos \frac{n\pi x}{l} dx, n = 0, 1, 2, \dots,
+\]
+
+\[
+b_n = \frac{1}{l} \int_a^b f(x) \sin \frac{n\pi x}{l} dx, n = 1, 2, \dots,
+\]
+
+其中  $l = \frac{b-a}{2}$ .
+
+ii) 将算出的系数代入级数:  $f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty} \left(a_n \cos \frac{n\pi x}{l}+b_n \sin \frac{n\pi x}{l}\right)$ .
+
+若  $f'(x)$  在  $[a, b]$  上存在并连续,  $f'(x)$  的 Fourier 系数记为  $a'_n, b'_n$ , 那么
+
+\[
+\begin{aligned}
+ a'_0 &= \frac{f(b)-f(a)}{l},\\
+ a'_n &= \frac{n\pi}{l}b_n + \frac{f(b)-f(a)}{l}\cos\frac{n\pi a}{l},\\
+ b'_n &= -\frac{n\pi}{l}a_n + \frac{f(b)-f(a)}{l}\sin\frac{n\pi a}{l}\quad(n=1,2,\dots).
+ \end{aligned}
+ \]
+ 当 $f(a)=f(b)$ 时，以上边界项均为零。
+
+iii) 根据收敛定理, 判定“  $\sim$ ”可改为等号的范围. 若  $f(x)$  在  $[a, b]$  上分段光滑{\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{分段光滑意指：可将区间 $[a,b]$ 分成有限段，在每个小区间内部函数有连续的导数，在小区间端点函数 $f$ 与 $f'$ 有单侧极限。}}, 则级数的和函数
+
+\[
+S(x) = \begin{cases} f(x), & \text{当 } x \in (a, b) \text{ 为 } f(x) \text{ 的连续点时,} \\ \frac{f(x-0) + f(x+0)}{2}, & \text{当 } x \in (a, b) \text{ 为 } f(x) \text{ 的间断点时,} \\ \frac{1}{2} [f(a+0) + f(b-0)], & \text{当 } x = a, b \text{ 时,} \\ \text{呈周期,} & \text{其他.} \end{cases}
+\]
+
+特别, 若  $f(x)$  以  $2l$  为周期, 或只在  $[-l, l]$  上有定义, 则在上面系数公式里应取区间  $[a, b] = [-l, l]$ . 此时, 若  $f(x)$  为奇(偶)函数, 则  $a_n = 0$  ( $b_n = 0$ ); 此外还不难验证: 若  $f(x)$  为奇(偶)函数且  $(0, l)$  上  $f(l-x) = f(x)$ , 则  $a_n = b_{2n} = 0$  ( $b_n = a_{2n+1} = 0$ ); 若  $f(x)$  为奇(偶)函数且  $(0, l)$  上  $f(l-x) = -f(x)$ , 则  $a_n = b_{2n+1} = 0$  ( $b_n = a_{2n} = 0$ ).
+
+值得注意的是, 可积函数在指定区间上的 Fourier 展开式是唯一的, 而三角展开式是随意的{\renewcommand{\thefootnote}{\BookCircled{②}}\footnote{其系数不要求是此函数在此区间上的 Fourier 系数。}}. 将  $f(x)$  以不同的方式延拓到比  $[a, b]$  大的区间上, 在较大区间上求延拓后的 Fourier 展开式, 就可得  $f(x)$  在  $[a, b]$  上不同的三角展开式. 例如  $[0, l]$  上给定的函数  $f(x)$ , 若将  $f(x)$  奇延拓到  $[-l, 0)$  上, 便可获得  $a_n = 0$  (即只含正弦) 的展开式; 若将  $f(x)$  偶延拓到  $[-l, 0)$  上, 便可获得  $b_n = 0$  (即只含余弦项) 的展开式.
+
+(2) 由 Fourier 级数的定义及积分的性质易知 Fourier 级数具有可加性: 两函数

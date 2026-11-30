@@ -1,0 +1,36 @@
+\SourcePage{149}{131}
+2° 充分性. 由  $\lim_{\delta \rightarrow 0^+} \omega_f(\delta) = 0$  知:  $\forall \varepsilon > 0$ ,  $\exists \delta_1 > 0$  使得  $0 \leq \omega_f(\delta_1) < \varepsilon$ , 故当  $x'$ ,  $x'' \in I$ ,  $|x' - x''| < \delta_1$  时, 有
+
+\[
+|f(x') - f(x'')| \leq \sup_{\substack{x', x'' \in I \\ |x' - x''| < \delta_1}} |f(x') - f(x'')| = \omega_f(\delta_1) < \varepsilon.
+\]
+
+所以  $f$  在  $I$  上一致连续.
+
+\BookLead{注} 由此可得一致连续的观察法. 若有横坐标距离趋于零的点对，其函数值之差的绝对值仍有正下界，则非一致连续。若全部横距小于 $\delta$ 的点对的变差上确界趋于零，则一致连续。
+
+例如  $f(x) = \frac{1}{x}$  ( $x > 0$ ), 图形在 $x\to0^+$ 时无限变陡.  $\forall \delta > 0$ ,  $\omega_f(\delta) = +\infty$ ,  $\delta \rightarrow 0^+$  时  $\omega_f(\delta) \not\to 0$ . 因此  $f$  在任何区间  $(0, c)$  ( $c > 0$ ) 内都是非一致连续的. 但在区间  $[c, +\infty)$  上,  $f(x) = \frac{1}{x}$  在点  $c$  处最陡, 且  $\omega_f(\delta) = \frac{1}{c} - \frac{1}{c+\delta} \rightarrow 0$  (当  $\delta \rightarrow 0^+$  时). 可见  $f(x) = \frac{1}{x}$  在  $[c, +\infty)$  上一致连续.
+
+类似, 我们容易看出  $\ln x$ ,  $e^x \cos \frac{1}{x}$ ,  $\arctan x$ ,  $\sin \frac{1}{x}$  的一致连续区间, 留给读者考虑.
+
+\BookHeading{※ 四、集上的连续函数及一致连续函数的延拓问题}
+
+前面 \BookLink{ex:2.2.6}{例 2.2.6} 告诉我们, 若  $f(x)$  在  $(a, b)$  内一致连续, 则  $f$  在端点  $a, b$  处有有限极限, 因此若将极限值分别作为  $f$  在  $a, b$  点的值, 那么  $f$  被延拓到闭区间  $[a, b]$  上, 且在  $[a, b]$  上一致连续, 下面我们将此结论推广到一般的集合  $E \subset \mathbb{R}$  上. 为此, 我们首先把连续与一致连续的概念推广到任意的集合  $E$  上.
+
+\BookLead{定义 2}  $f(x)$  在集合  $E \subset \mathbb{R}$  上有定义,  $x_0 \in E$ , 所谓  $f(x)$  在  $x_0$  处连续, 指:  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $|x - x_0| < \delta$ ,  $x \in E$  时, 有  $|f(x) - f(x_0)| < \varepsilon$ . 若  $f$  在  $E$  的每点上都连续, 则称  $f$  在  $E$  上连续.
+
+换句话说, 定义与区间上连续的定义一样, 只是把区间  $I$  改为了集合  $E$ . 类似可定义  $E$  上的一致连续性.
+
+值得注意的是, 按此定义,  $f$  在  $E$  的孤立点(如果存在)  $x_0$  必然连续. 因  $\delta > 0$  取得充分小时,  $x_0$  的  $\delta$  邻域  $(x_0 - \delta, x_0 + \delta)$  与  $E$  只有一个公共点  $x_0$ . 可见今后只需讨论  $f$  在  $E$  的聚点处的连续性.
+
+按此定义, 易知 Dirichlet 函数
+
+\[
+D(x) = \begin{cases} 1, & \text{当 } x \text{ 为有理数时,} \\ 0, & \text{当 } x \text{ 为无理数时} \end{cases}
+\]
+
+处处不连续. 但限制在集合  $\mathbf Q=\{\text{有理数}\}$  上考虑, 则  $D(x)$  在  $\mathbf{Q}$  上连续.
+
+下面讨论延拓问题.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.2.12}*\;*\enspace\textbf{例 2.2.12}\quad 设  $E$  为实轴  $\mathbb{R}$  上的一个集合,  $E_1 \subset E$  为  $E$  的稠密子集(即  $\forall x \in E, \exists x_n \in E_1$  ( $n = 1, 2, \dots$ ), 使得  $x_n \rightarrow x$  (当  $n \rightarrow \infty$  时).). 若  $f_1(x)$  是  $E_1$  上的一致连续函数(即:  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $x', x'' \in E_1$ ,  $|x' - x''| < \delta$  时, 有  $|f_1(x') - f_1(x'')| < \varepsilon$ ), 则在  $E$  上有唯一函数  $f(x)$  使得

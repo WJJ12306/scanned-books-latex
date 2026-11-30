@@ -1,0 +1,48 @@
+\SourcePage{676}{658}
+试证:在  $[0, T)$  上, 函数  $f(t) = \int_a^b \left[ \left( \frac{\partial u(t, x)}{\partial x} \right)^2 + u^2(t, x) \right] dx$  单调不增. (华中科技大学)
+
+\BookLead{证} 
+\[
+f(t) = \int_a^b \left[ \left( \frac{\partial u(t, x)}{\partial x} \right)^2 + u^2(t, x) \right] dx = \int_a^b \left( \frac{\partial u(t, x)}{\partial x} \right)^2 dx + \int_a^b u^2(t, x) dx,
+\]
+
+其中
+
+\[
+\begin{aligned} \int_a^b \left( \frac{\partial u(t, x)}{\partial x} \right)^2 dx &= \int_a^b \frac{\partial u(t, x)}{\partial x} du(t, x) \\ &\overset{\text{分部积分}}{=} \frac{\partial u(t, x)}{\partial x} u(t, x) \Big|_a^b - \int_a^b u(t, x) \frac{\partial^2 u(t, x)}{\partial x^2} dx \\ &\overset{\BookLink{cond:7.1.4:2:2}{\text{2)}}}{=} - \int_a^b u(t, x) \frac{\partial^2 u(t, x)}{\partial x^2} dx, \end{aligned}
+\]
+
+故  $\forall t \in [0, T)$ ,
+
+\[
+\begin{aligned} f(t) &= - \int_a^b u(t, x) \frac{\partial^2 u(t, x)}{\partial x^2} dx + \int_a^b u^2(t, x) dx \\ &= - \int_a^b u(t, x) \left( \frac{\partial^2 u(t, x)}{\partial x^2} - u(t, x) \right) dx \overset{\BookLink{cond:7.1.4:2:1}{\text{1)}}}{=} - \int_a^b u(t, x) \frac{\partial u(t, x)}{\partial t} dx. \end{aligned}
+\]
+
+该积分为正常积分(被积函数  $u(t, x) \frac{\partial u(t, x)}{\partial t}$  连续, 有连续导数), 故能在积分号下求导, 求导之后:
+
+\[
+f'(t) = - \left( \int_a^b u(t, x) \frac{\partial u(t, x)}{\partial t} dx \right)'_t = - \int_a^b \left[ \left( \frac{\partial u(t, x)}{\partial t} \right)^2 + u(t, x) \frac{\partial^2 u(t, x)}{\partial t^2} \right] dx \leq 0.
+\]
+
+(因为  $u(t, x) \geq 0$ , 且是  $t$  的凸函数, 故  $\frac{\partial^2 u(t, x)}{\partial t^2} \geq 0$  (见\BookLink{cor:3.4:convex:5}{例 3.4.8 前定理 5 的推论}）。 由此可见: 函数  $f(t)$  在  $[0, T)$  上单调不增. 证毕.
+
+\BookHeading{含参变量积分的计算}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.1.5}\textbf{* 例 7.1.5}\quad 设  $F(r) = \int_0^{2\pi} e^{r \cos \theta} \cos(r \sin \theta) d\theta$ , 求证:  $F(r) \equiv 2\pi$ .
+
+\BookLead{证} (应用 Taylor 公式.) 因为  $F(0) = \int_0^{2\pi} d\theta = 2\pi$ , 要证  $F(r) \equiv 2\pi$ , 只要证明  $F(r)$  为常数. 为此我们考虑  $F(r)$  的导数:
+
+\[
+\begin{aligned} F'(r) &= \int_0^{2\pi} [e^{r \cos \theta} \cos(r \sin \theta)]'_r d\theta \\ &= \int_0^{2\pi} e^{r \cos \theta} [\cos \theta \cos(r \sin \theta) - \sin(r \sin \theta) \sin \theta] d\theta \\ &= \int_0^{2\pi} e^{r \cos \theta} \cos(\theta + r \sin \theta) d\theta, \end{aligned} \BookTag{ex:7.1.5}{1}
+\]
+
+由此  $F''(r) = \int_0^{2\pi} e^{r \cos \theta} \cos(2\theta + r \sin \theta) d\theta$ .
+
+用数学归纳法易证,  $\forall n = 1, 2, \dots$ ,
+
+\[
+F^{(n)}(r) = \int_0^{2\pi} e^{r \cos \theta} \cos(n\theta + r \sin \theta) d\theta. \BookTag{ex:7.1.5}{2}
+\]
+
+如此  $F^{(n)}(0) = 0$  ( $n = 1, 2, \dots$ ).
+

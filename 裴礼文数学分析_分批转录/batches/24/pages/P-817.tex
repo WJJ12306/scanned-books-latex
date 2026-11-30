@@ -1,0 +1,79 @@
+\BookLead{提示}\SourceBoundary{817}{799} 参看\BookLink{ex:7.3.14}{例 7.3.14} 及前后的文字叙述。
+
+\BookLead{再提示} 1)  $I = \int_{\widehat{AB}} (y^3 + x) dx - (x^3 + y) dy$ 
+
+\[
+= \int_{\widehat{AB} + \overline{BA}} (y^3 + x) dx - (x^3 + y) dy + \int_{\overline{AB}} (y^3 + x) dx - (x^3 + y) dy
+\]
+
+\[
+= -(\operatorname{sgn}a)\iint_D(-3x^2-3y^2)\,dx\,dy + \int_0^a x\,dx
+\]
+（$a>0$ 时闭路为顺时针，$a<0$ 时为逆时针，$D$ 是  $\widehat{AB}, \overline{BA}$  所围区域)
+
+\[
+= (\operatorname{sgn}a)\int_0^{\frac{\pi}{2}} d\theta \int_0^{|a|\cos\theta} 3r^3 dr + \frac{1}{2} a^2 = (\operatorname{sgn} a) \cdot \frac{9}{64} \pi a^4 + \frac{1}{2} a^2.
+\]
+
+2) 
+\[
+K = \iint_{\substack{x^2+y^2\leq1\\y\geq0}} 4x^3 dx dy = 0
+\]
+ (对称性)  $\left( \int_{(-1,0)}^{(1,0)} (-2xe^{-x^2} \sin y) dx + (e^{-x^2} \cos y + x^4) dy = 0 \right)$ 。
+
+3) 
+\[
+L = \iint_D 2y\,dx\,dy-\int_{\overline{OA}}\cos0\,dx = -\frac{\pi}{2}
+\]
+, 其中  $D = \{(x, y) \mid 0 \leq x \leq \pi, 0 \leq y \leq \sin x\}$ 。
+
+\BookLead{注} 1) 中未假定  $a$  的正、负, 务必分别讨论。
+
+\BookExercise{7.3.13} 设  $f(x)$  在  $(-\infty, +\infty)$  内有连续的导函数, 求
+
+\[
+\int_L \frac{1 + y^2 f(xy)}{y} dx + \frac{x}{y^2} [y^2 f(xy) - 1] dy,
+\]
+
+其中  $L$  是从点  $A(3, \frac{2}{3})$  到点  $B(1, 2)$  的直线段。(北京航空航天大学) 《-4》
+
+\BookLead{提示}  $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y} \left( = -\frac{1}{y^2} + f(xy) + xyf'(xy) \right)$ , 故可用平行坐标轴之折线路径取代原积分线(斜线段)。
+
+\BookLead{再提示} 原积分 
+\[
+= \int_3^1 \frac{1}{2} [1 + 4f(2x)] dx + \int_{\frac{2}{3}}^2 3 \left[ f(3y) - \frac{1}{y^2} \right] dy = -4
+\]
+。
+
+\BookExercise[\BookPrintMark{☆}\,]{7.3.14} 设  $\Omega$  为  $xOy$  平面上具有光滑边界的有界闭区域,  $u$  在  $\Omega$  内有二阶连续偏导数, 直到边界还有一阶连续偏导数,  $u$  为非常值的函数:  $u |_{\partial\Omega} = 0$ , 试证:
+
+\[
+I = \iint_{\Omega} u \cdot \left( \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} \right) dx dy < 0.
+\]
+
+
+若二重积分需作反常处理，按内缩区域趋向 $\Omega$ 取极限。 (武汉大学)
+
+\BookLead{提示}
+\[
+0 = \int_{\partial\Omega} -u \frac{\partial u}{\partial y} dx + u \frac{\partial u}{\partial x} dy = I + \iint_\Omega \left[ \left( \frac{\partial u}{\partial x} \right)^2 + \left( \frac{\partial u}{\partial y} \right)^2 \right] dx dy
+\]
+, 而右端第 2 项  $> 0$ 。
+
+\BookExercise[\BookPrintMark{☆}\,]{7.3.15} 证明: 
+\[
+\lim_{R \rightarrow +\infty} \oint_{x^2+y^2=R^2} \frac{y dx - x dy}{(x^2 + xy + y^2)^2} = 0
+\]
+。(西南大学)
+
+\BookLead{提示} 作极坐标变换即知。
+
+\BookLead{再提示} $0 \leq \left| \oint_{x^2+y^2=R^2} \frac{y dx - x dy}{(x^2 + xy + y^2)^2} \right|$  (令  $x = R \cos \theta, y = R \sin \theta$ )
+
+\[
+= \left| \int_0^{2\pi} \frac{(-R^2 \sin^2 \theta - R^2 \cos^2 \theta) d\theta}{(R^2 \cos^2 \theta + R^2 \sin \theta \cos \theta + R^2 \sin^2 \theta)^2} \right| \leq \frac{1}{R^2} \int_0^{2\pi} \frac{d\theta}{\left(1 + \frac{1}{2} \sin 2\theta\right)^2}
+\]
+
+\[
+\leq \frac{1}{R^2} \int_0^{2\pi} \frac{d\theta}{\left(1 - \frac{1}{2}\right)^2} = \frac{1}{R^2} 8\pi \rightarrow 0 \quad (R \rightarrow +\infty).
+\]

@@ -1,0 +1,47 @@
+\SourcePage{456}{438}
+\BookLead{证}
+\[
+\begin{aligned}
+&|h(x)-h_n(x)|\\
+&\quad=\left|\int_a^x f(t)g(t)\,dt-\int_a^x f_n(t)g(t)\,dt\right|
+=\left|\int_a^x (f(t)-f_n(t))g(t)\,dt\right|\\
+&\quad\leq \int_a^x|f(t)-f_n(t)|\,|g(t)|\,dt
+\overset{\text{Cauchy 不等式}}{\leq}
+\left(\int_a^x|f(t)-f_n(t)|^2\,dt\right)^{1/2}
+\left(\int_a^x|g(t)|^2\,dt\right)^{1/2}\\
+&\quad\leq
+\left(\int_a^b|f(t)-f_n(t)|^2\,dt\right)^{1/2}
+\left(\int_a^b|g(t)|^2\,dt\right)^{1/2}\to0\quad(n\to\infty),
+\end{aligned}
+\]
+所以当 $n\to\infty$ 时，$h_n(x)\rightrightarrows h(x)$ 于 $[a,b]$ 上。
+
+下例是通过求极大值得到放大。
+
+\BookExample{5.2.7} 给定函数序列：$f_n(x)=\dfrac{x(\ln n)^\alpha}{n^x}$（$n=2,3,4,\dots$）。试问当 $\alpha$ 取何值时，$\{f_n(x)\}$ 在 $[0,+\infty)$ 上一致收敛。（广西大学）
+
+\BookLead{解}
+$f_n'(x)=\dfrac{(\ln n)^{\alpha+1}}{n^x}\left(\dfrac1{\ln n}-x\right)$。
+
+可见，当 $x<\frac1{\ln n}$ 时，$f_n(x)\nearrow$；当 $x>\frac1{\ln n}$ 时，$f_n(x)\searrow$，函数 $f_n(x)$ 在 $x=\frac1{\ln n}$ 处取极大值。注意极限函数 $f(x)\equiv\displaystyle\lim_{n\to\infty}f_n(x)\equiv0$。故
+\[
+\begin{aligned}
+\sup_{x\in(0,+\infty)}|f(x)-f_n(x)|
+&=\max_{x\in(0,+\infty)}|f_n(x)|
+=f_n\left(\frac1{\ln n}\right)=\frac{(\ln n)^{\alpha-1}}{n^{1/\ln n}}\\
+&=\frac1e(\ln n)^{\alpha-1}
+\begin{cases}\not\to0,&\alpha\geq1,\\ \to0,&\alpha<1\end{cases}
+\quad(n\to\infty).
+\end{aligned}
+\]
+（这里 $n^{1/\ln n}=(e^{\ln n})^{1/\ln n}=e$。）所以当且仅当 $\alpha<1$ 时，$\{f_n(x)\}$ 在 $[0,+\infty)$ 上一致收敛。
+
+注意，放大法一般来说只是一致收敛的充分条件。但如本例用求极大值的方法，得到 $\alpha_n=\max\{|S(x)-S_n(x)|\}$，则 $\alpha_n\to0$（$n\to\infty$）的条件不仅是充分的而且是必要的。
+
+下两例是利用级数的余和估计。
+
+对于 Leibniz 级数，级数余和 $r_n=S-S_n=\displaystyle\sum_{k=n+1}^{\infty}(-1)^ka_k$，有估计式 $|r_n|\leq a_{n+1}$。
+
+\BookExample{5.2.8} 试证：$\displaystyle\sum_{n=1}^{\infty}\frac{n(-1)^n}{n^2+x^2}$ 在 $(-\infty,+\infty)$ 内一致收敛。
+
+\BookLead{证} 设函数 $f(y)=\dfrac{y}{y^2+x^2}$，则 $f'(y)=\dfrac{x^2-y^2}{(y^2+x^2)^2}$。可见 $\forall\,x\in(-\infty,+\infty)$，当 $n$ 充分大时，级数通项的绝对值 $\dfrac{n}{n^2+x^2}\searrow0$（$n\to\infty$），故该级数为 Leibniz 级数。因而%

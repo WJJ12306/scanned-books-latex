@@ -1,0 +1,54 @@
+\SourceBoundary{099}{81}$N$ 时，
+\[
+n\left(\frac{1+x_{n+1}}{x_n}-1\right)<1,
+\]
+此即 $\dfrac{1}{n+1}<\dfrac{x_n}{n}-\dfrac{x_{n+1}}{n+1}$（$n=N,N+1,\dots,N+k-1,\dots$）。这是无穷多个不等式，将前 $k$ 个不等式相加得
+\[
+\frac{1}{N+1}+\dots+\frac{1}{N+k}<\frac{x_N}{N}-\frac{x_{N+k}}{N+k}<\frac{x_N}{N}.
+\]
+此式应对一切 $k>1$ 成立，但实际上，左端当 $k\to\infty$ 时，极限为 $+\infty$，矛盾。
+
+$2^\circ$（证明 $1$ 为最佳估计。）$\forall\alpha>0$，令 $x_n=\alpha n$，则
+\[
+\varlimsup_{n\to\infty}n\left(\frac{1+x_{n+1}}{x_n}-1\right)
+=\varlimsup_{n\to\infty}n\cdot\frac{1+\alpha(n+1)-\alpha n}{\alpha n}
+=\frac{1+\alpha}{\alpha}>1.
+\]
+因 $\lim_{\alpha\to+\infty}\dfrac{1+\alpha}{\alpha}=1$，可见 $\forall c>1$，可取 $\alpha>0$ 充分大使得
+\[
+\varlimsup_{n\to\infty}n\left(\frac{1+x_{n+1}}{x_n}-1\right)=\frac{1+\alpha}{\alpha}<c.
+\]
+
+\BookHeading{二、利用子列的极限描述上、下极限}
+
+\BookLead{要点} 1）（Bolzano-Weierstrass 定理）任一有界序列，存在收敛的子列（以下称之为致密性原理）。任何序列都有广义收敛子列（广义收敛，意指极限允许为无穷大）。
+
+2）序列 $\{x_n\}$ 的上极限 $\varlimsup_{n\to\infty}x_n$ 的特征是
+
+a）$\exists$ 子列 $\{x_{n_k}\}$ 使得 $\lim_{k\to\infty}x_{n_k}=\varlimsup_{n\to\infty}x_n$；
+
+b）对于 $\{x_n\}$ 的任一收敛子列 $\{x_{n_k}\}$，恒有 $\lim_{k\to\infty}x_{n_k}\leq\varlimsup_{n\to\infty}x_n$。
+
+同样，下极限 $\varliminf_{n\to\infty}x_n$ 的特征是
+
+a）$'$ $\exists$ 子列 $\{x_{n_k}\}$，使得 $\lim_{k\to\infty}x_{n_k}=\varliminf_{n\to\infty}x_n$；
+
+b）$'$ 对于 $\{x_n\}$ 的任一收敛子列 $\{x_{n_k}\}$，有 $\lim_{k\to\infty}x_{n_k}\geq\varliminf_{n\to\infty}x_n$。
+
+3）若 $\{x_{n_k}\}$ 是 $\{x_n\}$ 的子列，则
+\[
+\varlimsup_{k\to\infty}x_{n_k}\leq\varlimsup_{n\to\infty}x_n,\quad
+\varliminf_{k\to\infty}x_{n_k}\geq\varliminf_{n\to\infty}x_n.
+\]
+利用这些，我们可将上、下极限的问题，通过选子列的方法解决。
+
+\BookExample{1.6.4} 证明在不发生 $(\pm\infty)+(\mp\infty)$ 的情况下，有如下不等式成立：
+\begin{equation*}
+\varliminf_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n
+\leq\varlimsup_{n\to\infty}(x_n+y_n)
+\leq\varlimsup_{n\to\infty}x_n+\varlimsup_{n\to\infty}y_n.
+\BookTag{1.6.4}{1}
+\end{equation*}
+\BookLead{证} 无界情况可用\BookLink{ex:1.6.1}{例 1.6.1} 证法中的方法证明。这里只考虑有界的情况。
+
+$1^\circ$（证明第一个不等式。）在 $\{y_n\}$ 中存在子列 $\{y_{n_k}\}$，使得

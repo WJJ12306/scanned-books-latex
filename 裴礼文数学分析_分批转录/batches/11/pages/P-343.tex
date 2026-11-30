@@ -1,0 +1,73 @@
+\SourcePage{343}{325}
+
+\[
+|f(x)|<\frac1{2x}+\frac1{2(x+1)}+\frac14\int_{x^2}^{(x+1)^2}\tau^{-3/2}\,\mathrm{d}\tau=\frac1x.
+\]
+此题还可利用\BookLink{ex:4.3.44}{第二积分中值定理}进行证明。
+
+\BookExercise[※\,]{4.3.25} 设 $f(x)$ 在 $(a,b)$ 内连续，
+\[
+\lim_{h\to0}\frac1{h^3}\int_0^h[f(x+u)+f(x-u)-2f(x)]\,\mathrm{d}u
+\equiv0\quad(x\in(a,b)),
+\]
+试证 $f(x)$ 为线性函数。
+
+\BookLead{提示} 利用\BookLink{exercise:3.2.34}{练习 3.2.34}。
+
+\BookExercise{4.3.26} 设 $f(x)$ 是 $[-\pi,\pi]$ 上的凸函数，$f'(x)$ 有界。求证：
+\[
+a_{2n}=\frac1\pi\int_{-\pi}^{\pi} f(x)\cos2nx\,\mathrm{d}x\ge0,\qquad
+a_{2n+1}=\frac1\pi\int_{-\pi}^{\pi} f(x)\cos(2n+1)x\,\mathrm{d}x\le0.
+\]
+\BookLead{证 I}
+\[
+\begin{aligned}
+a_{2n}
+&=\frac1\pi\int_{-\pi}^{\pi} f(x)\cos2nx\,\mathrm{d}x
+\overset{\text{分部积分}}{=}-\frac1{2n\pi}\int_{-\pi}^{\pi} f'(x)\sin2nx\,\mathrm{d}x\\
+&\overset{t=2nx}{=}-\frac1{4n^2\pi}\int_{-2n\pi}^{2n\pi}f'\left(\frac t{2n}\right)\sin t\,\mathrm{d}t\\
+&=-\frac1{4n^2\pi}\sum_{k=-n}^{n-1}\left(\int_{2k\pi}^{2k\pi+\pi}+\int_{2k\pi+\pi}^{2k\pi+2\pi}\right)
+ f'\left(\frac t{2n}\right)\sin t\,\mathrm{d}t\\
+&=-\frac1{4n^2\pi}\sum_{k=-n}^{n-1}\left[
+ \int_{2k\pi}^{2k\pi+\pi}f'\left(\frac t{2n}\right)\sin t\,\mathrm{d}t
+ +\int_{2k\pi}^{2k\pi+\pi}f'\left(\frac{t+\pi}{2n}\right)\sin(t+\pi)\,\mathrm{d}t\right].
+\end{aligned}
+\]
+因为 $f$ 为凸函数，故 $f'(x)\nearrow$，$f'(\frac t{2n})\le f'(\frac{t+\pi}{2n})$。因此
+\[
+\text{上式}=\frac1{4n^2\pi}\sum_{k=-n}^{n-1}\int_{2k\pi}^{2k\pi+\pi}
+\left[\underbrace{f'\left(\frac{t+\pi}{2n}\right)}_{\text{较大}}-\underbrace{f'\left(\frac t{2n}\right)}_{\text{较小}}\right]
+\underbrace{\sin t}_{\text{非负}}\,\mathrm{d}t\ge0.
+\]
+同理可证：$a_{2n+1}=\frac1\pi\int_{-\pi}^{\pi} f(x)\cos(2n+1)x\,\mathrm{d}x\le0$。
+
+\BookLead{证 II} （利用第二积分中值定理。）如上所述：$f$ 为凸函数，故 $f'(x)\nearrow$，且
+\[
+a_{2n}\overset{t=2nx}{=}-\frac1{4n^2\pi}\int_{-2n\pi}^{2n\pi} f'\left(\frac t{2n}\right)\sin t\,\mathrm{d}t.
+\]
+再利用第二积分中值定理的\BookLink{eq:ex:4.3.44:C}{公式（C）}，上式等于
+\[
+\frac1{4n^2\pi}\left(-f'(-\pi)\int_{-2n\pi}^{\xi}\sin t\,\mathrm{d}t-f'(\pi)\int_{\xi}^{2n\pi}\sin t\,\mathrm{d}t\right).
+\]
+但因 $f'(x)\nearrow$，有 $-f'(-\pi)\ge-f'(\pi)$。又 $\int_{-2n\pi}^{\xi}\sin t\,\mathrm{d}t\ge0$，故
+\[
+-f'(-\pi)\int_{-2n\pi}^{\xi}\sin t\,\mathrm{d}t\ge-f'(\pi)\int_{-2n\pi}^{\xi}\sin t\,\mathrm{d}t.
+\]
+所以（续上式）
+\[
+a_{2n}\ge\frac1{4n^2\pi}\cdot(-f'(\pi))
+\left(\int_{-2n\pi}^{\xi}\sin t\,\mathrm{d}t+\int_{\xi}^{2n\pi}\sin t\,\mathrm{d}t\right)=0.
+\]
+类似可证：$a_{2n+1}=\frac1\pi\int_{-\pi}^{\pi}f(x)\cos(2n+1)x\,\mathrm{d}x\le0$。
+
+\BookExercise{4.3.27} 设 $f(x)$ 是 $[0,2\pi]$ 上的凸函数，$f'(x)$ 有界。求证：$a_n=\frac1\pi\int_0^{2\pi}f(x)\cos nx\,\mathrm{d}x\ge0$。
+
+\BookLead{证 I}
+\[
+\begin{aligned}
+a_n&=-\frac1{n\pi}\int_0^{2\pi}f'(x)\sin nx\,\mathrm{d}x\\
+&\overset{t=nx}{=}-\frac1{n^2\pi}\sum_{k=0}^{n-1}
+\left(\int_{2k\pi}^{2k\pi+\pi}f'\left(\frac tn\right)\sin t\,\mathrm{d}t+
+\int_{2k\pi+\pi}^{2k\pi+2\pi}f'\left(\frac tn\right)\sin t\,\mathrm{d}t\right).
+\end{aligned}
+\]

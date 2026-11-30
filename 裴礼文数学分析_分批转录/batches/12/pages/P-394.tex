@@ -1,0 +1,48 @@
+\SourcePage{394}{376}
+\[
+\begin{aligned}
+ & \ln \sqrt[n]{\frac{c}{n} \frac{c+1}{n} \cdots \frac{c+(n-1)}{n}} \\
+ &= \frac{1}{n} \left[ \ln \frac{c}{n} + \ln \left( \frac{c}{n} + \frac{1}{n} \right) + \cdots + \ln \left( \frac{c}{n} + \frac{n-1}{n} \right) \right] \\
+ &= \frac{1}{n} \sum_{i=0}^{n-1} \ln \left( \varepsilon_n + \frac{i}{n} \right) \quad \left( \text{其中} \varepsilon_n = \frac{c}{n} = \frac{1}{n} \frac{a}{d} \right).
+ \end{aligned}
+\]
+
+取 $0<\theta<c<1$，应用\BookLink{ex:4.5.38}{上例}结论,  $\frac{1}{n} \sum_{i=0}^{n-1} \ln \left( \varepsilon_n + \frac{i}{n} \right) \rightarrow \int_0^1 \ln x \, dx = -1$  ( $n \rightarrow \infty$ ). 故式\BookLink{eq:ex:4.5.39:1}{（1）}分子
+
+\[
+\sqrt[n]{\frac{c}{n}\frac{c+1}{n} \cdots \frac{c+(n-1)}{n}} \rightarrow e^{-1} \quad (n \rightarrow \infty).
+\]
+
+从而  $\lim_{n \rightarrow \infty} \frac{G_n}{A_n} = \frac{2}{e}$ . 证毕.
+
+\BookHeading{六、综合性问题}
+
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.40}\BookCircled{☆}\,\textbf{例 4.5.40}\quad\ignorespaces 假定函数  $f(x)$  当  $x > 0$  时连续并且非负;对任何正数  $M$ , 定义
+
+\begin{equation}
+f_M(x) = \min \{f(x), M\}.
+\BookTag{ex:4.5.40}{1}
+\end{equation}
+
+证明: 如果  $\lim_{0 < \eta \rightarrow 0} \lim_{M \rightarrow +\infty} \int_0^\eta f_M(x) \, dx$  存在, 那么
+
+\begin{equation}
+\lim_{0 < \eta \rightarrow 0} \lim_{M \rightarrow +\infty} \int_0^\eta f_M(x) \, dx = 0.
+\BookTag{ex:4.5.40}{2}
+\end{equation}
+
+(厦门大学)
+
+\BookLead{证} $1^\circ$ 我们看到, 要证明式\BookLink{eq:ex:4.5.40:2}{（2）}, 只要对某个  $\eta_1 > 0$ , 证明  $\int_0^{\eta_1} f(x) \, dx$  收敛. 这是因为, 若  $\int_0^{\eta_1} f(x) \, dx$  收敛, 则  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $0 < \eta < \delta$  时, 有  $0 \leq \int_0^\eta f(x) \, dx < \frac{\varepsilon}{2}$ . 从而  $0 \leq \int_0^\eta f_M(x) \, dx \leq \int_0^\eta f(x) \, dx < \frac{\varepsilon}{2}$ , 所以  $\lim_{M \rightarrow +\infty} \int_0^\eta f_M(x) \, dx \leq \frac{\varepsilon}{2} < \varepsilon$ . 这就证明了式\BookLink{eq:ex:4.5.40:2}{（2）}.
+
+$2^\circ$ 我们来证明:  $\exists \eta_1 > 0$ , 使得  $\int_0^{\eta_1} f(x) \, dx$  收敛. 因  $f(x) \geq 0$ , 要证明  $\int_0^{\eta_1} f(x) \, dx$  收敛, 只要证明  $0 < \eta \rightarrow 0$  时,  $\int_\eta^{\eta_1} f(x) \, dx$  保持有界.
+
+已知  $\lim_{0 < \eta \rightarrow 0} \lim_{M \rightarrow +\infty} \int_0^\eta f_M(x) \, dx$  存在, 故对  $\eta_1 > 0$  (充分小), 极限  $\lim_{M \rightarrow +\infty} \int_0^{\eta_1} f_M(x) \, dx \equiv \varphi(\eta_1)$  存在(有限). 但当  $M \nearrow$  时  $f_M(x) \nearrow$ ,  $\int_0^{\eta_1} f_M(x) \, dx \nearrow$ . 故
+
+\begin{equation}
+\varphi(\eta_1) \equiv \lim_{M \rightarrow +\infty} \int_0^{\eta_1} f_M(x) \, dx = \sup_{M > 0} \int_0^{\eta_1} f_M(x) \, dx.
+\BookTag{ex:4.5.40}{3}
+\end{equation}
+
+ $\forall 0 < \eta < \eta_1$ , 因为  $f(x)$  连续,  $f(x)$  在区间  $[\eta, \eta_1]$  上有上确界  $M_1 \geq 0$ , 从而在  $[\eta, \eta_1]$  上

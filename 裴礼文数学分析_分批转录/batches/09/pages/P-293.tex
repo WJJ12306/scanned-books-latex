@@ -1,0 +1,56 @@
+\SourceBoundary{293}{275}
+闭绝对可积的函数  $h(x)$ , 恒有  $\lim_{n \rightarrow \infty} \int_a^b f_n(x) h(x) dx = 0$ . (北京大学)
+
+（\textbf{注} $\{f_n(x)\}$  一致有界, 意指:  $\exists M > 0$ , 使得:  $\forall f_n$  和  $\forall x \in (-\infty, +\infty)$ , 恒有  $|f_n(x)| \leq M$ .)
+
+\BookLead{证}对 $[a,b]$ 任作分划 $a=a_0<a_1<\cdots<a_m=b$。令 $M_i^h,m_i^h$ 为 $h$ 在 $[a_{i-1},a_i]$ 上的上、下确界，$M^H\overset{\text{记}}{=}\max_{1\le i\le m}\{|M_i^h|,|m_i^h|\}$。则
+\begin{equation}
+\begin{aligned}
+\left|\int_a^b f_n(x)h(x)\,dx\right|
+&\le\sum_{i=1}^m\int_{a_{i-1}}^{a_i}|f_n(x)|\,|h(x)-m_i^h|\,dx
++\sum_{i=1}^m\int_{a_{i-1}}^{a_i}|f_n(x)m_i^h|\,dx\\
+&\le M\sum_{i=1}^m\omega_i^h(a_i-a_{i-1})+M^H\int_a^b|f_n(x)|\,dx.
+\end{aligned}
+\BookTag{ex:4.2.13}{1}
+\end{equation}
+其中 $\omega_i^h\overset{\text{记}}{=}M_i^h-m_i^h$。因 $h$ 可积，对任意 $\varepsilon>0$，由\BookLink{thm:4.2:1}{可积的充要条件}，可先固定一个足够细的分划，使
+\[
+M\sum_{i=1}^m\omega_i^h(a_i-a_{i-1})<\frac{\varepsilon}{2}.
+\]
+又因 $\lim_{n\to\infty}\int_a^b|f_n(x)|\,dx=0$，存在 $N$，当 $n>N$ 时，$M^H\int_a^b|f_n(x)|\,dx<\frac{\varepsilon}{2}$。由\BookLink{eq:ex:4.2.13:1}{式（1）}可得 $\left|\int_a^b f_n(x)h(x)\,dx\right|<\varepsilon$。
+
+\BookNewExample{4.2.14} 若函数  $f(x)$  在区间  $[a, b]$  上有界, 给出并证明  $f(x)$  在  $[a, b]$  上 (Riemann) 积分和的极限  $\lim_{\lambda(\Delta) \rightarrow 0} \sum f(\xi_i) (x_i - x_{i-1})$  收敛的 Cauchy 准则. (北京大学)
+
+\BookLead{提示} $\lim_{\lambda(\Delta) \rightarrow 0} \sum f(\xi_i) (x_i - x_{i-1})$  收敛的充要条件是:  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 对于  $[a, b]$  的任意两个分划  $T_1, T_2$ , 以及  $\xi_i$  的任意两组取法, 只要它们各自最大的小区间长度  $\lambda_1$ ,  $\lambda_2 < \delta$ , 则它们对应的积分和之差
+
+\begin{equation}
+|S(\xi_1, T_1) - S(\xi_2, T_2)| < \varepsilon
+\BookTag{ex:4.2.14}{1}
+\end{equation}
+
+证必要性: 可利用三角不等式; 证充分性: 可利用本节\BookLink{thm:4.2:1}{“定理一”}“可积的充要条件”.
+
+\BookLead{再提示}(必要性) 当  $\lambda \rightarrow 0$  时,  $S(\xi, T) \stackrel{\text{记}}{=} \sum f(\xi_i) \Delta x_i \rightarrow I$ . 则  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $\lambda < \delta$  时, 有
+
+\[
+|S(\xi, T) - I| < \frac{\varepsilon}{2}.
+\]
+
+现设  $S(\xi_1, T_1)$  和  $S(\xi_2, T_2)$  是任意两不同的积分和: 对应的  $\lambda_1, \lambda_2 < \delta$ , 那么由
+
+\[
+|S(\xi_1, T_1) - I| < \frac{\varepsilon}{2} \text{ 和 } |S(\xi_2, T_2) - I| < \frac{\varepsilon}{2},
+\]
+
+可得
+
+\[
+|S(\xi_1, T_1) - S(\xi_2, T_2)| \leq |S(\xi_1, T_1) - I| + |I - S(\xi_2, T_2)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+(充分性) 若\BookLink{eq:ex:4.2.14:1}{条件（1）}成立, 亦即:  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $\lambda_1, \lambda_2 < \delta$  时恒有
+
+\begin{equation}
+|S(\xi_1, T_1) - S(\xi_2, T_2)| < \frac{\varepsilon}{2}
+\BookTag{ex:4.2.14}{2}
+\end{equation}

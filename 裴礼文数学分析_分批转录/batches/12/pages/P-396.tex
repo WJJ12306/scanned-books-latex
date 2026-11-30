@@ -1,0 +1,46 @@
+\SourcePage{396}{378}
+\BookExample{4.5.43} 设  $F(x) = \int_0^x \left( \frac{1}{t} - \left[ \frac{1}{t} \right] \right) dt$ , 其中  $\left[ \frac{1}{t} \right]$  表示取不大于  $\frac{1}{t}$  的最大整数. 试证:  $F'(0) = \frac{1}{2}$ .
+
+\BookLead{提示} 参看\BookLink{ex:4.5.33}{例 4.5.33}.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.44}\textsuperscript{new}\,\BookCircled{☆}\,\textbf{例 4.5.44}\quad\ignorespaces 1) 设  $f \in C[a, +\infty)$  (意即:  $f(x)$  在  $[a, +\infty)$  上连续), 且  $\int_a^{+\infty} |f(x)| dx$  收敛. 试证: 必存在  $\{x_n\} \subset [a, +\infty)$  满足:  $\lim_{n \rightarrow +\infty} x_n = +\infty$ , 且  $\lim_{n \rightarrow +\infty} x_n f(x_n) = 0$ ;
+
+2) 若  $f(x)$  放弃连续条件, 但在  $[a, +\infty)$  任意内闭区间上可积,  $\int_a^{+\infty} f(x) dx$  条件收敛(不绝对收敛), 则 1) 的结论可以不成立, 举例说明. (华东师范大学)
+
+\BookLead{提示} 1) 由于  $\int_a^{+\infty} |f(x)| dx$  收敛, 由 Cauchy 准则知,  $\forall \varepsilon_n = \frac{1}{n} > 0$ ,  $\exists A_n > n > 0: \forall A'_n > A_n > n$ , 有  $\int_{A'_n}^{2A'_n} |f(x)| dx < \frac{\varepsilon_n}{2}$ , 即
+
+\begin{equation}
+2 \int_{A'_n}^{2A'_n} |f(x)| dx < \varepsilon_n = \frac{1}{n}.
+\BookTag{ex:4.5.44}{1}
+\end{equation}
+
+又因  $f(x)$  连续, 可知  $|f(x)|$  连续. 根据积分中值定理,  $\exists \xi_n : A'_n < \xi_n < 2A'_n$ , 使得
+
+\[
+2 \int_{A'_n}^{2A'_n} |f(x)| dx \overset{\text{积分中值定理}}{=} 2 |f(\xi_n)| \int_{A'_n}^{2A'_n} dx = 2A'_n |f(\xi_n)| \ge \xi_n |f(\xi_n)|.
+\]
+
+故  $\xi_n |f(\xi_n)|\le 2 \int_{A'_n}^{2A'_n} |f(x)| dx < \frac{1}{n}$ .
+
+可见  $\lim_{n \rightarrow \infty} \xi_n |f(\xi_n)| = 0$ . 但  $\xi_n > n$ , 只要令  $x_n = \xi_n$ , 则  $\{x_n\} \rightarrow +\infty$  满足一切要求.
+
+2) 令  $a_0 = a, a_n = a + \sum_{k=1}^n \frac{1}{k} (n = 1, 2, \dots)$ . 则  $a_n$  严  $\nearrow +\infty$ . 定义
+
+\begin{equation}
+f(x) = (-1)^n (a_n \leq x < a_{n+1}) (n = 0, 1, 2, \dots).
+\BookTag{ex:4.5.44}{2}
+\end{equation}
+
+此  $f(x)$  不连续, 可作反例, 说明如果  $f(x)$  不连续, 则 1) 的结论可以不成立. 事实上:
+
+i) 积分  $\int_a^{+\infty} f(x) dx = \sum_{k=1}^{+\infty} (-1)^{k-1} \frac{1}{k}$ , 收敛（任意截断点多出的末段不超过下一段长度，趋于 0；非绝对收敛，因为  $|f(x)| \equiv 1$ ).
+
+ii)  $\forall \{x_n\}$ , 若  $\{x_n\} \rightarrow +\infty$ , 则根据  $f(x)$  的定义式\BookLink{eq:ex:4.5.44:2}{（2）}：
+
+\[
+\lim_{n \rightarrow +\infty} |x_n f(x_n)| = \lim_{n \rightarrow +\infty} x_n = +\infty,
+\]
+
+说明原结论不再成立.
+
+\BookNewExample{4.5.45} 函数  $f$  和  $g$  在  $[0, +\infty)$  上非负、连续、单调递减, 反常积分

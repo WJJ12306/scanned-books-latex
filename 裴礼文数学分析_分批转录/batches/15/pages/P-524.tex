@@ -1,0 +1,42 @@
+\SourcePage{524}{506}
+\BookLead{\textsuperscript{new}\BookPrintMark{☆}\,练习} 设  $a_k > 0$ ,  $\sum_{k=0}^{\infty} a_k = 1$ ,  $f(x) = \sum_{k=0}^{\infty} a_k x^k - x$ . 试证:
+
+1)  $f(x)$  在  $[0, 1]$  上为严格凸函数(见\BookLink{ex:3.4.8}{例 3.4.8}前的\BookLink{thm:3.4:convex:5}{定理 5});  
+2) 若  $f'(1)$  存在,  $f(x)$  在  $[0, 1)$  上有零点的充分必要条件是  $f'(1) > 0$ . (中南大学)
+
+\BookLead{证} 1)  $\sum_{k=0}^{\infty} a_k = 1$ , 说明  $\sum_{k=0}^{\infty} a_k x^k$  的收敛半径  $R \geq 1$ .
+
+在  $[0, 1)$  上,  $f''(x) = \sum_{k=2}^{\infty} a_k k(k-1) x^{k-2} > 0$ , 可知在  $[0, 1)$  上  $f'(x)$  严  $\nearrow$ , 且  $f(x)$  严格凸（§ 3.4 \BookLink{thm:3.4:convex:5}{定理 5}）。级数在 $[0,1]$ 上由 $\sum a_k$ 控制而一致收敛，故 $f$ 在 $1$ 处连续。对 $0\le u<v<w\le1$，中值定理与 $f'$ 严格递增给出区间 $[u,v]$ 的割线斜率小于 $[v,w]$ 的割线斜率，故 $f$ 在 $[0,1]$ 上严格凸。
+
+2) (必要性)(反证法)假设  $f(x)$  在  $[0, 1)$  上有零点, 但  $f'(1) \leq 0$ . 因为  $1^\circ$  中已证  $f'(x)$  严  $\nearrow$ , 对 $x<y<1$，用 $[y,1]$ 上的割线斜率并令 $y\to1^-$，得 $f'(x)<f'(1)$（严格性由先取固定的中间点得到）。于是 $f'(1)\le0$ 意味着:在  $[0, 1)$  上恒有  $f'(x) < 0$ . 因此, 在  $[0, 1)$  上  $f(x)$  严  $\searrow$ . 而
+
+\[
+f(1) = \left( \sum_{k=0}^{\infty} a_k x^k - x \right)_{x=1} = \sum_{k=0}^{\infty} a_k - 1 = 0,
+\]
+
+说明:在  $[0, 1)$  上  $f(x)$  严  $\searrow$ ,  $f(1) = 0$ . 可见在  $[0, 1)$  上恒有  $f(x) > 0$ , 故  $f(x)$  在  $[0, 1)$  上无零点, 矛盾. 因此,  $f(x)$  在  $[0, 1)$  上若有零点, 则  $f'(1) > 0$ .
+
+(充分性)若  $f'(1) > 0$ , 根据导数定义, 在  $x=1$  的左邻域应有:  $f(x) < f(1) = 0$ , 故  $\exists \varepsilon > 0$ , 使得  $f(1-\varepsilon) < 0$ . 但另一方面:  $f(0) = a_0 > 0$ , 根据连续的介值性, 在  $(0, 1)$  里, 必有  $f(x)$  的零点. 证毕.
+
+\BookExample*{5.3.39} 设  $p_n(x) = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!}$ ,  $x_m$  是  $p_{2m+1}(x) = 0$  的实根, 求证:  $x_m < 0$ , 且  $\lim_{m \rightarrow +\infty} x_m = -\infty$ .
+
+\BookLead{提示} $1^\circ \forall m \in \mathbb{N}, x \geq 0$  时,  $p_{2m+1}(x) > 0$ ;  $x < 0$  且  $|x|$  充分大时,  $p_{2m+1}(x) < 0$ . 所以  $p_{2m+1}(x) = 0$  的根  $x_m$  存在(因介值性). 又  $p'_{2m+1}(x) = p_{2m}(x) > 0$ ,  $p_{2m+1}(x)$  严  $\nearrow$ , 所以根唯一（见\BookLink{ex:5.3.38}{上题}）,  $x_m < 0$ .
+
+ $2^\circ \forall x \in (-\infty, 0), p_n(x) \rightarrow e^x > 0$  (当  $n \rightarrow +\infty$  时), 所以  $p_{2m+1}(x) = 0$  的根  $x_m \rightarrow -\infty$  (当  $m \rightarrow +\infty$  时). 因为若 $m\to+\infty$ 时根 $x_m\not\to-\infty$ , 则  $\exists \Delta > 0$ , 使得  $(-\Delta, 0)$  中含有  $\{x_m\}$  的一个无穷子列\textsuperscript{\BookCircled{①}}. 从而存在收敛子列  $x_{m_k} \rightarrow x_0$  ( $x_0$  为某有限数,  $x_0 \geq -\Delta$ ),
+
+\[
+0 < e^{-\Delta} = \lim_{k \rightarrow +\infty} p_{2m_k+1}(-\Delta) \leq \lim_{k \rightarrow +\infty} p_{2m_k+1}(x_{m_k}) = 0,
+\]
+
+矛盾.
+
+\BookExample*{5.3.40} 设  $f(x)$  是所有复根均为正实数的非常数多项式,  $-\frac{f'(x)}{f(x)} = \sum_{n=0}^{\infty} c_n x^n$ , 试证
+\[
+\lim_{n\to\infty}\frac1{\sqrt[n]{c_n}},\qquad
+\lim_{n\to\infty}\frac{c_n}{c_{n+1}}
+\]
+存在且都等于  $f(x)$  的最小根. (北京大学)
+
+\BookLead{分析} 要证明  $\frac{1}{\sqrt[n]{c_n}}$  与  $\frac{c_n}{c_{n+1}}$  都以  $f$  的最小根为极限, 必须设法求出  $c_n$  与  $f$  根的关系.
+
+\noindent\BookCircled{①}\enspace{\small 任意数列 $\{a_n\}$：$ a_n \rightarrow -\infty$  ( $n \rightarrow +\infty$  时)  $\Leftrightarrow \forall \Delta > 0, a_n \notin (-\infty, -\Delta)$  最多只有有限项。}

@@ -1,0 +1,53 @@
+\SourceBoundary{315}{297}
+\[
+0\leq\frac1x\int_0^x(C-f(t))\,\mathrm{d}t<\frac\epsilon2+\frac\epsilon2=\epsilon.
+\]
+\BookLink{eq:ex:4.3.21:1}{式（1）}获证。
+
+\BookLead{方法 II} 已知 $\lim_{x\to+\infty}f(x)=C$ 且 $f$ 单调不减，故当 $x>A>0$ 时，有 $f(A)\leq f(x)\leq C$。
+\begin{equation*}
+\frac1x\int_0^A f(t)\,\mathrm{d}t+\frac1x\int_A^x f(A)\,\mathrm{d}t
+\leq\frac1x\int_0^x f(t)\,\mathrm{d}t
+\leq\frac1x\int_0^x C\,\mathrm{d}t=C.
+\BookTag{ex:4.3.21}{2}
+\end{equation*}
+固定 $A$，令 $x\to+\infty$ 得
+\[
+f(A)\leq\liminf_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm{d}t
+\leq\limsup_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm{d}t\leq C.
+\]
+在此式中令 $A\to+\infty$，由两边夹法则得到结论。当 $C=+\infty$ 时，只用\BookLink{eq:ex:4.3.21:2}{式（2）}的左侧估计，得到下极限不小于每个 $f(A)$，故平均值也趋于 $+\infty$。
+
+$2^\circ$（必要性）现在已知 $\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm{d}t=C$，要证 $\lim_{x\to+\infty}f(x)=C$。由于 $f(x)$ 单调不减，有
+\begin{equation*}
+\lim_{x\to+\infty}f(x)=\sup_{x>0}f(x)\equiv M,
+\BookTag{ex:4.3.21}{3}
+\end{equation*}
+（故问题归结为证明 $M=C$。）由\BookLink{eq:ex:4.3.21:3}{式（3）}知，若 $M$ 有限，则对任意 $x>0$，有 $\frac1x\int_0^x f(t)\,\mathrm{d}t\leq\frac1x\int_0^x M\,\mathrm{d}t=M$。所以无论 $M$ 有限或为 $+\infty$，均有
+\begin{equation*}
+C=\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm{d}t\leq M.
+\BookTag{ex:4.3.21}{4}
+\end{equation*}
+可见当 $C=+\infty$ 时，$M=+\infty=C$。
+
+若 $C$ 有限，只需证明 $C\geq M$。按确界定义，对每个实数 $M_n<M$，存在 $x_n>0$，使得 $M_n\leq f(x_n)\leq M$。因此，当 $x>x_n$ 时，有 $M_n\leq f(x_n)\leq f(x)\leq M$。于是
+\[
+\frac1x\int_0^x f(t)\,\mathrm{d}t
+=\frac1x\int_0^{x_n}f(t)\,\mathrm{d}t+\frac1x\int_{x_n}^x f(t)\,\mathrm{d}t
+\geq\frac1x\int_0^{x_n}f(t)\,\mathrm{d}t+\frac{M_n(x-x_n)}x.
+\]
+固定 $n$，令 $x\to+\infty$，得 $C\geq M_n$。选取 $M_n\to M$（若 $M=+\infty$，取 $M_n\to+\infty$），得 $C\geq M$。结合\BookLink{eq:ex:4.3.21:4}{式（4）}，即得 $C=M$。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:cesaro}\textbf{练习}\quad
+设函数 $f(x)$ 在任何有限区间上可积，且 $\lim_{x\to+\infty}f(x)=C$。求证：$\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,\mathrm{d}t=C$。（武汉大学）
+
+\BookLead{提示} 当 $C$ 有限，类似地，对每个 $\epsilon>0$，存在 $A>0$，当 $t>A$ 时，有 $|C-f(t)|<\frac{\epsilon}{2}$。于是当 $x>A$ 时，
+\[
+0\leq\left|\frac1x\int_0^x(C-f(t))\,\mathrm{d}t\right|
+\leq\frac1x\int_0^A(|C|+|f(t)|)\,\mathrm{d}t+\frac{\epsilon}{2x}\int_A^x\,\mathrm{d}t.
+\]
+由 $f(x)$ 在 $[0,A]$ 上可积知，存在 $M_A>0$，使得 $[0,A]$ 上 $|f(x)|\leq M_A$。固定 $A$，令 $x\to+\infty$，当 $x$ 充分大时，可使
+\[
+\frac1x\int_0^A(C-f(t))\,\mathrm{d}t
+\leq\frac1x\int_0^A(|C|+|f(t)|)\,\mathrm{d}t<\frac\epsilon2.
+\]

@@ -1,0 +1,31 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,every node/.append style={font=\fontsize{10.5}{18}\selectfont},x=42mm,y=42mm]
+\begin{scope}
+\draw[region,curve] (0,0)--(1,1)--(0,1)--cycle;
+\draw[curve] (1,1)--(1.18,1.18) node[above right] {$y=x$};
+\draw[guide] (1,0)--(1,1);
+\draw[axis] (-.06,0)--(1.40,0) node[below] {$x$};
+\draw[axis] (0,-.06)--(0,1.37) node[left] {$y$};
+\xtick{1}{\pi}\ytick{1}{\pi}
+\node[below left] at (0,0) {$O$};
+\node[above right] at (0,1) {$A$};
+\node[right] at (1,1) {$B$};
+\node at (.62,-.25) {(a)};
+\end{scope}
+\begin{scope}[xshift=71mm]
+\draw[region,curve] (0,0)--(.5,.5)--(1,0)--cycle;
+\draw[guide] (0,.5)--(.5,.5);
+\draw[axis] (-.06,0)--(1.39,0) node[below] {$\xi$};
+\draw[axis] (0,-.06)--(0,1.37) node[left] {$\eta$};
+\ytick{.5}{\frac{\pi}{2}}
+\node[below left] at (0,0) {$O$};
+\node[above right] at (.5,.5) {$A'$};
+\node[below] at (1,0) {$B'$};
+\node[above left] at (.29,.29) {$\xi=\eta$};
+\node[above right] at (.75,.25) {$\xi+\eta=\pi$};
+\node at (.62,-.25) {(b)};
+\end{scope}
+\end{tikzpicture}
+\end{document}

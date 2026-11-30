@@ -1,0 +1,48 @@
+\SourcePage{123}{105}
+\BookUnit{1.8}
+
+\BookExercise{1.8.1} 设函数 $f(x)$ 在有限区间 $I$ 上有定义，满足：$\forall x\in I$，存在 $x$ 的某个开邻域 $(x-\delta,x+\delta)$，使得 $f$ 在 $(x-\delta,x+\delta)\cap I$ 上有界。
+
+1）证明：当 $I=[a,b]$（$0<b-a<+\infty$）时，$f(x)$ 在 $I$ 上有界；
+
+2）当 $I=(a,b)$ 时，$f(x)$ 在 $I$ 上一定有界吗？（厦门大学）
+
+\BookLead{提示} 1）可用\BookLink{thm:1.8:7}{有限覆盖定理}；2）不一定。例如 $f(x)=x,\,g(x)=\dfrac1x$ 在 $I=(0,1)$ 上满足条件，但 $f$ 有界，$g$ 无界。
+
+\BookExercise[\mdseries\BookCircled{☆}\,]{1.8.2} 设 $f(x)$ 在 $[a,b]$ 上有定义且在每一点处函数的有限极限存在（端点处取相应的单侧极限），求证 $f(x)$ 在 $[a,b]$ 上有界。（哈尔滨工业大学）
+
+\BookLead{提示} 根据极限定义，按已知条件，$\forall x\in[a,b]$，记 $L_x=\lim_{t\to x,\,t\in[a,b]}f(t)$，则 $\exists\delta_x>0$，使得对 $(x-\delta_x,x+\delta_x)\cap[a,b]$ 内异于 $x$ 的 $t$，有 $|f(t)-L_x|<1$，从而 $|f(t)|\leq |L_x|+1$。中心 $x$ 处另计 $|f(x)|$，所以 $f$ 局部有界。然后再用有限覆盖定理。
+
+\BookExercise[\mdseries\BookCircled{☆}\,]{1.8.3} 设 $f(x)$ 在 $(a,b)$ 内有定义，$\forall\xi\in(a,b)$，$\exists\delta>0$，当 $x\in(\xi-\delta,\xi+\delta)\cap(a,b)$ 时，有
+\[
+f(x)<f(\xi)\quad\text{（当 }x<\xi\text{ 时）},\qquad
+f(x)>f(\xi)\quad\text{（当 }x>\xi\text{ 时）}.
+\]
+求证：$f(x)$ 在 $(a,b)$ 内严格递增。
+
+\BookLead{提示} 只要证明 $\forall\xi',\xi''\in(a,b)$：当 $\xi'<\xi''$ 时，必有 $f(\xi')<f(\xi'')$ 即可。为此可在 $[\xi',\xi'']$ 上每点找出题设的开邻域，组成开覆盖，用有限覆盖定理。
+
+\BookLead{再提示} 从所得有限子覆盖中删去多余的区间，并按左端点排序。由于区间不相互包含，右端点和中心也同序，相邻开邻域相交。首个邻域含 $\xi'$、末个邻域含 $\xi''$；如其中心与相应端点不同，则在相应端添加以端点为中心的邻域。每两个相邻接的开邻域里，在两中心之间选出一个公共点。把这样得到的 $n$ 个中心和 $n-1$ 个公共点依次记为 $x_1,x_2,\dots,x_{2n-1}$，则
+\[
+\xi'=x_1<x_2<\cdots<x_{2n-1}=\xi''
+\]
+（$x_{2i-1}$ 为中心点，$1\leq i\leq n$；$x_{2i}$ 为公共点，$1\leq i<n$）。于是
+\[
+f(\xi')=f(x_1)<f(x_2)<\cdots<f(x_{2n-1})=f(\xi'').
+\]
+
+\BookExercise{1.8.4} 用\BookLink{thm:1.8:7}{有限覆盖定理}证明：任何有界数列必有收敛子列。（西北大学）
+
+\BookLead{提示} 可用反证法。
+
+\BookLead{再提示} 设 $m\leq x_n\leq M$（$n=1,2,\dots$）无收敛子列，则 $\forall x\in[m,M]$，$\exists\delta>0$ 使得 $(x-\delta,x+\delta)$ 中最多只含 $\{x_n\}$ 的有限项。应用有限覆盖定理，知 $[m,M]$ 存在有限子覆盖 $(x_i-\delta_i,x_i+\delta_i)$（$i=1,2,\dots,k$），故 $\{x_n\}$ 只有有限项。矛盾。
+
+\BookExercise[\mdseries\BookCircled{☆}\,]{1.8.5} 试用\BookLink{thm:1.8:6}{区间套定理}重新证明 \BookLink{sec:1.1}{§1.1} \BookLink{exercise:1.1.13}{练习 1.1.13}：“设 $f(x)$ 在 $[0,1]$ 上 $\nearrow$，$f(0)>0,\,f(1)<1$，试证：$\exists x_0\in(0,1)$，使得 $f(x_0)=x_0^2$。”
+
+\BookLead{提示} 记 $g(x)=x^2-f(x)$，则 $g(0)<0,\,g(1)>0$。将 $[0,1]$ 二等分，若分点处 $g(x)=0$，则问题已解决；否则取端点异号的子区间再二等分，如此下去组成闭区间套，唯一的公共点即为所求。
+
+\BookLead{再提示} 所得的区间套记为 $[a_n,b_n]$（$n=1,2,\dots$），每次 $g(a_n)<0$（即 $a_n^2<f(a_n)$），$g(b_n)>0$（即 $f(b_n)<b_n^2$）。由区间套定理，$[a_n,b_n]$ 存在唯一公共点 $\xi\in[a_n,b_n]$（$n=1,2,\dots$），$|a_n-\xi|\leq |b_n-a_n|\to0$，即 $a_n\to\xi$（当 $n\to\infty$ 时）。同理，$b_n\to\xi$（当 $n\to\infty$ 时）。
+
+因 $f\nearrow$，故 $a_n^2\leq f(a_n)\leq f(\xi)\leq f(b_n)\leq b_n^2$（$n=1,2,\dots$）。但 $n\to\infty$ 时，$a_n^2\to\xi^2,\,b_n^2\to\xi^2$，故 $f(\xi)=\xi^2$。由题设的端点值可知 $\xi\in(0,1)$。
+
+\BookLead{注} 本题难在叙述清楚，相关的练习如下章练习 \BookLink{exercise:2.1.25}{2.1.25} 至 \BookLink{exercise:2.1.28}{2.1.28}，可参阅。

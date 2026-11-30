@@ -1,0 +1,31 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.2mm,y=8.4mm]
+\draw[axis] (-.40,0) -- (6.12,0) node[right] {$x$};
+\draw[axis] (0,-.55) -- (0,5.4) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\coordinate (B1) at (1.12,.78);
+\coordinate (B2) at (2.56,1.53);
+\coordinate (B3) at (3.80,2.74);
+\coordinate (Bn) at (5.67,4.68);
+\coordinate (Bm) at (4.92,4.12);
+\draw[edge line] (0,0) -- (B1) -- (B2) -- (B3) -- (Bm) -- (Bn);
+\draw[curve] (0,0) .. controls (.54,-1.14) and (.74,-.37) .. (B1)
+ .. controls (1.58,2.15) and (1.86,-.80) .. (B2)
+ .. controls (2.94,3.45) and (3.32,-.15) .. (B3)
+ .. controls (4.20,5.58) and (4.45,1.42) .. (Bm)
+ .. controls (5.15,5.60) and (5.45,5.92) .. (Bn);
+\foreach \coord/\x/\y/\i in {B1/1.12/.78/1,B2/2.56/1.53/2,B3/3.80/2.74/3,Bm/4.92/4.12/{n-1},Bn/5.67/4.68/n}{
+  \draw[guide] (0,\y) -- (\coord) -- (\x,0);
+  \fpoint{\coord}
+  \node[right] at (\coord) {$B_{\i}$};
+  \node[below] at (\x,0) {$c_{\i}$};
+  \node[left] at (0,\y) {$A_{\i}$};
+}
+\foreach \lo/\hi/\i in {0/.78/1,.78/1.53/2,1.53/2.74/3,4.12/4.68/n}{
+  \draw[edge line] (-1.49,\lo) -- (-1.25,\lo) (-1.37,\lo) -- (-1.37,\hi) (-1.49,\hi) -- (-1.25,\hi);
+  \node[left] at (-1.37,{(\lo+\hi)/2}) {$\lambda_{\i}$};
+}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,48 @@
+\SourcePage{037}{19}
+\BookExample*{1.2.11} 证明：数列 $x_n = 1 + \frac{1}{2} + \cdots + \frac{1}{n} - \ln n$ ( $n = 1, 2, \cdots$ ) 单调下降有界，从而有极限(此极限称为 Euler 常数，下面记作 C). 于是
+\[
+1 + \frac{1}{2} + \cdots + \frac{1}{n} \overset{\text{表示成}}{=} C + \ln n + \varepsilon_n \text{ (其中 } \varepsilon_n \rightarrow 0, \text{ 当 } n \rightarrow \infty \text{ 时).}
+\]
+
+\BookLead{证} 利用已知的不等式 $\frac{1}{1+n} < \ln\left(1 + \frac{1}{n}\right) < \frac{1}{n}$ (见\BookLink{ex:1.1.8}{例 1.1.8}\BookLink{eq:1.1.8:2}{式（2）}) 有
+\[
+x_{n+1} - x_n = \frac{1}{1+n} - \ln(1+n) + \ln n = \frac{1}{1+n} - \ln\left(1 + \frac{1}{n}\right) < 0.
+\]
+
+故 $x_n$ 严 $\searrow$。
+\[
+\begin{aligned} \text{又因} \quad x_n &= \sum_{k=1}^n \frac{1}{k} - \ln\left(\frac{n}{n-1} \cdot \frac{n-1}{n-2} \cdot \frac{n-2}{n-3} \cdot \cdots \cdot \frac{3}{2} \cdot \frac{2}{1}\right) \\ &= \sum_{k=1}^n \frac{1}{k} - \sum_{k=1}^{n-1} \ln\left(1 + \frac{1}{k}\right) = \sum_{k=1}^{n-1} \left[ \frac{1}{k} - \ln\left(1 + \frac{1}{k}\right) \right] + \frac{1}{n} \\ &\ge \frac{1}{n} > 0. \end{aligned}
+\]
+
+即 $x_n$ 有下界。 $x_n \searrow$ 有下界，故 $\lim_{n \rightarrow \infty} x_n$ 存在。
+
+\BookLead{注} 如果题目只要求证明 $\{x_n\}$ 收敛，不限定方法，则还可用更简便的方法来证 (见\BookLink{ex:1.3.17}{例 1.3.17}).
+\BookExample{1.2.12} 设 $x_n = \sum_{k=1}^n \frac{1}{\sqrt{k}} - 2\sqrt{n}$， 证明 $\lim_{n \rightarrow \infty} x_n$ 存在。
+
+\BookLead{证} 1\ensuremath{^\circ} 利用不等式
+\[
+\frac{1}{\sqrt{k}} > \frac{2}{\sqrt{k} + \sqrt{k+1}} = 2(\sqrt{k+1} - \sqrt{k}),
+\]
+
+得 $x_n = \sum_{k=1}^n \frac{1}{\sqrt{k}} - 2\sqrt{n} > 2\sqrt{n+1} - 2 - 2\sqrt{n} > -2$ (有下界).
+\[
+2^\circ \quad x_{n+1} - x_n = \frac{1}{\sqrt{n+1}} - 2\sqrt{n+1} + 2\sqrt{n} = \frac{1}{\sqrt{n+1}} - \frac{2}{\sqrt{n+1} + \sqrt{n}} < 0,
+\]
+
+即 $x_{n+1} < x_n$。 $x_n$ 单调下降，有下界。 故 $\{x_n\}$ 收敛。
+
+\BookLead{注} 另解见\BookLink{ex:5.1.37}{例 5.1.37}.
+
+\BookHeading{五、数列与子列、函数与数列的极限关系}
+
+我们知道数列与子列有如下的极限关系：
+\[
+x_n \rightarrow A \ (n \rightarrow \infty) \iff \forall \text{ 子列 } \{x_{n_k}\}, \text{ 有 } x_{n_k} \rightarrow A \ (k \rightarrow \infty).
+\]
+
+类似地，函数与数列有如下的极限关系：
+\[
+\lim_{x \rightarrow a} f(x) = A \iff \forall\{x_n\}_{n=1}^{\infty}\ (x_n\in\operatorname{dom}f,\ x_n\ne a): \text{若 } x_n \rightarrow a, \text{ 则 } f(x_n) \rightarrow A \ (n \rightarrow \infty).
+\]
+
+作为充分条件，都可以减弱，请看如下例题及相关练习。

@@ -1,0 +1,61 @@
+\SourcePage{767}{749}
+\[
+1 = x^T A x = (P\eta)^T A (P\eta) = \eta^T (P^T A P) \eta = \eta^T E \eta = \eta_1^2 + \eta_2^2 + \eta_3^2,
+\]
+
+即  $S$  变成了  $\eta$  空间的单位球面. 这时
+
+\[
+|J| = \left| \frac{\partial(x_1, x_2, x_3)}{\partial(\eta_1, \eta_2, \eta_3)} \right| = |\det P| = \frac{1}{\sqrt{\det A}},
+\]
+
+\[
+V = \iiint_{\eta_1^2 + \eta_2^2 + \eta_3^2 \leq 1} \frac{1}{\sqrt{\det A}} d\eta_1 d\eta_2 d\eta_3 = \frac{4}{3} \pi(\det A)^{-\frac{1}{2}}.
+\]
+
+\BookLead{评论} 本例主要考查跨学科的综合应用能力. 实际上,该题线性代数所占的比重还大些. 通过本例,读者不难写出四重积分乃至  $n$  重积分的相应结果及其证明(见\BookLink{ex:7.2.41}{例 7.2.41}).
+
+\BookExample*{7.2.26} 求下列三重积分的极限:
+
+\[
+\lim_{t \rightarrow x_0^+} \frac{1}{(t-x_0)^{n+4}} \iiint_\Omega (x-y)^n f(y) dx dy dz,
+\]
+
+其中  $\Omega$  是由  $y = x_0$  ( $x_0 > 0$ ),  $y = x$ ,  $x = t$  ( $> x_0$ ),  $z = x$  及  $z = y$  所围成的区域之内部,  $n$  是自然数,  $f(x)$  在  $[x_0, x_0 + \delta]$  ( $\delta > 0$ ) 上可微,  $f(x_0) = 0$ . (广西大学)
+
+\BookLead{分析} (用投影法, 向  $xOy$  平面投影.) 如\BookLink{fig:7.2.34}{图 7.2.34}, 区域  $\Omega$  是一个四面体:我们面临的是垂直  $x$  轴的竖直平面  $x = t$ ,左边是垂直  $y$  轴的竖直平面  $y = x_0$ ,  $\Omega$  的底面(竖直线穿入面)是平行 $x$ 轴、与 $y$ 轴夹角为  $45^\circ$  的斜面  $z = y$ . 顶面(竖直线穿出面)为平行  $y$  轴的,跟  $x$  轴夹角为  $45^\circ$  的斜面  $z = x$ . 即
+
+\[
+\Omega = \{(x, y, z) \mid (x, y) \in D, y \leq z \leq x\}.
+\]
+
+四面体在  $xOy$  平面的投影区域为  $D$ , 是  $xOy$  平面上  $y = x, x = t, y = x_0$  三直线所围的区域, 即
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.34}
+\includegraphics[width=.32\linewidth,height=.2\textheight,keepaspectratio]{figures/redrawn/fig-7.2.34.pdf}\\
+{\small 图 7.2.34}
+\end{minipage}
+\end{center}
+
+\[
+D = \{(x, y) \mid x_0 \leq x \leq t, x_0 \leq y \leq x\} = \{(x, y) \mid x_0 \leq y \leq t, y \leq x \leq t\}.
+\]
+
+由此可知
+
+\[
+\begin{aligned} \iiint_\Omega (x-y)^n f(y) dx dy dz &= \iint_D dx dy \int_y^x (x-y)^n f(y)\,dz\\
+&=\int_{x_0}^t dy\int_y^t (x-y)^{n+1} f(y) dx \\ &= \frac{1}{n+2} \int_{x_0}^t (t-y)^{n+2} f(y) dy, \end{aligned}
+\]
+
+\[
+\begin{aligned}
+\text{原式} &= \lim_{t \rightarrow x_0^+} \frac{1}{n+2} \frac{\int_{x_0}^t (t-y)^{n+2} f(y) dy}{(t-x_0)^{n+4}} \quad\text{（反复使用 L'Hospital 法则）}\\
+&=\frac{1}{(n+4)(n+3)(n+2)}\lim_{t\to x_0^+} \frac{f(t) - f(x_0)}{t-x_0} = \frac{f'(x_0)}{(n+4)(n+3)(n+2)}.
+\end{aligned}
+\]
+
+\BookLead{注} 类似的考题见得甚多,但大同小异.

@@ -1,0 +1,47 @@
+\SourceBoundary{452}{434}
+明：函数序列 $\{f_n(x)\}$（$n=1,2,3,\dots$）在任何有限区间上一致收敛。（首都师范大学，北京师范大学）
+
+\BookLead{分析} 我们看到 $f_n(x)=\displaystyle\sum_{k=0}^{n-1}\frac1n f\left(x+\frac{k}{n}\right)$ 正好是积分 $\displaystyle\int_0^1 f(x+t)\,dt$ 的一个积分和，因为 $f(x)$ 连续，该积分有意义，故当 $n\to\infty$ 时，$f_n(x)\to\displaystyle\int_0^1 f(x+t)\,dt$。
+
+设 $[a,b]$ 是任意一个有限区间，要证明当 $n\to\infty$ 时，$f_n(x)\rightrightarrows\displaystyle\int_0^1 f(x+t)\,dt$ 于 $[a,b]$ 上，即对任一 $\varepsilon>0$，要找 $N>0$，使得当 $n>N$ 时，
+\begin{equation}
+\left|f_n(x)-\int_0^1 f(x+t)\,dt\right|<\varepsilon\quad(\forall\,x\in[a,b]).
+\BookTag{5.2.1}{1}
+\end{equation}
+因为
+\[
+\begin{aligned}
+f_n(x)&=\sum_{k=0}^{n-1}\frac1n f\left(x+\frac{k}{n}\right)
+=\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n}f\left(x+\frac{k}{n}\right)\,dt,\\
+\int_0^1 f(x+t)\,dt&=\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n}f(x+t)\,dt,
+\end{aligned}
+\]
+所以
+\begin{equation}
+\begin{aligned}
+\left|f_n(x)-\int_0^1 f(x+t)\,dt\right|
+&=\left|\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n} f\left(x+\frac{k}{n}\right)\,dt
+-\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n} f(x+t)\,dt\right|\\
+&=\left|\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n}\left(f\left(x+\frac{k}{n}\right)-f(x+t)\right)\,dt\right|\\
+&\leq \sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n}\left|f\left(x+\frac{k}{n}\right)-f(x+t)\right|\,dt.
+\end{aligned}
+\BookTag{5.2.1}{2}
+\end{equation}
+故要\BookLink{eq:5.2.1:1}{式（1）}成立，只需\BookLink{eq:5.2.1:2}{式（2）}右端的
+\begin{equation}
+\sum_{k=0}^{n-1}\int_{k/n}^{(k+1)/n}\left|f\left(x+\frac{k}{n}\right)-f(x+t)\right|\,dt
+<\varepsilon\quad(\forall\,x\in[a,b]).
+\BookTag{5.2.1}{3}
+\end{equation}
+为此只要能使
+\begin{equation}
+\left|f\left(x+\frac{k}{n}\right)-f(x+t)\right|<\varepsilon,
+\BookTag{5.2.1}{4}
+\end{equation}
+则\BookLink{eq:5.2.1:3}{式（3）}自然成立。注意到 $t\in\left[\frac{k}{n},\frac{k+1}{n}\right]$，因此点 $\left(x+\frac{k}{n}\right)$ 与点 $(x+t)$ 的距离
+\begin{equation}
+\left|\left(x+\frac{k}{n}\right)-(x+t)\right|
+=\left|\frac{k}{n}-t\right|\leq\frac1n.
+\BookTag{5.2.1}{5}
+\end{equation}
+利用 Cantor 定理，$f$ 在 $[a,b+1]$ 上一致连续。所以 $\forall\,\varepsilon>0$，$\exists\,\delta>0$，当 $x',x''\in[a,b+1]$，$|x'-x''|<\delta$ 时，便有 $|f(x')-f(x'')|<\varepsilon$。故取 $N=\frac1\delta$，当 $n>N$ 时有 $\frac1n<\frac1N=\delta$，于是由\BookLink{eq:5.2.1:5}{式（5）}推得\BookLink{eq:5.2.1:4}{式（4）}，从而推得\BookLink{eq:5.2.1:3}{式（3）}成立。问题获证。

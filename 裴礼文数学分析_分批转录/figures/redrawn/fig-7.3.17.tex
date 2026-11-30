@@ -1,0 +1,31 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=11mm,y=11mm]
+% O is on the rotated ellipse; clockwise tangent at O makes angle -36 degrees.
+\begin{scope}[rotate=-36]
+\draw[curve] (0,0) arc[start angle=90,end angle=-270,x radius=1.89,y radius=1.15];
+\end{scope}
+\draw[axis] (-1.78,0)--(2.58,0) node[right] {$x$};
+\draw[axis] (0,-.38)--(0,2.0) node[above] {$y$};
+\draw[edge line] (144:1.66)--(0,0);
+\draw[vector] (0,0)--(324:2.55) node[right] {$\mathbf t$};
+\draw[vector] (0,0)--(54:1.83) node[above right] {$\mathbf n$};
+\draw[fine] (.26,0) arc(0:54:.26)
+ (54:.43) arc(54:90:.43)
+ (90:.51) arc(90:144:.51)
+ (144:.55) arc(144:180:.55)
+ (324:.44) arc(324:360:.44);
+\node at (23:.56) {$1$};\node at (115:.76) {$2$};\node at (70:.73) {$3$};
+\node at (166:.84) {$4$};\node at (345:.8) {$5$};
+\node[below left] at (0,0) {$O$};\node at (-.75,-1.1) {$D$};
+\end{tikzpicture}
+\end{document}

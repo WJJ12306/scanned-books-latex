@@ -1,0 +1,28 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-6mm,-2.6mm)},y={(10mm,-4.5mm)},z={(0mm,19mm)}]
+\coordinate (A) at (0,0,1);
+\coordinate (B) at (0,1,1);
+\coordinate (C) at (1,1,1);
+\coordinate (D) at (0,0,2);
+\coordinate (E) at (0,2,2);
+\coordinate (F) at (2,2,2);
+\coordinate (Fp) at (2,2,0);
+% The hidden face x=0 projects to ABED on yOz.
+\draw[guide] (A)--(B) (A)--(C) (F)--(Fp)--(0,0,0);
+\draw[curve] (D)--(E)--(F)--cycle (E)--(B)--(C)--(F);
+\draw[axis] (0,0,0)--(3.31,0,0) node[left] {$x$};
+\draw[axis] (0,0,0)--(0,2.43,0) node[right] {$y$};
+\draw[guide] (0,0,0)--(D);
+\draw[axis] (D)--(0,0,2.65) node[left] {$z$};
+\node[above right] at (A) {$A$};
+\node[right] at (B) {$B$};
+\node[left] at (C) {$C$};
+\node[above left] at (D) {$D$};
+\node[right] at (E) {$E$};
+\node[left] at (F) {$F$};
+\node[below] at (Fp) {$F'$};
+\node[below left] at (0,0,0) {$O$};
+\end{tikzpicture}
+\end{document}

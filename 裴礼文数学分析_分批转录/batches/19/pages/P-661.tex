@@ -1,0 +1,51 @@
+\SourcePage{661}{643}
+由 $DW(P)h=0$，得
+\begin{align}
+u'_x(P)h_1+u'_y(P)h_2&=0,\BookTag{exercise:6.4.23}{1}\\
+v'_x(P)h_1+v'_y(P)h_2&=0.\BookTag{exercise:6.4.23}{2}
+\end{align}
+方程\BookLink{eq:exercise:6.4.23:1}{(1)}、\BookLink{eq:exercise:6.4.23:2}{(2)}关于 $h_1,h_2$ 只有零解，故系数行列式
+\[
+\begin{vmatrix}u'_x(P)&u'_y(P)\\ v'_x(P)&v'_y(P)\end{vmatrix}
+=\left.\frac{\partial(u,v)}{\partial(x,y)}\right|_{P}\ne0.
+\]
+这里 $P$ 可任取。
+
+\BookExercise{6.4.24} 设  $u = u(x, y, z), v = v(x, y, z), x = x(s, t), y = y(s, t), z = z(s, t)$  都有连续一阶偏导数, 证明行列式恒等式
+\[
+\frac{\partial(u, v)}{\partial(s, t)} = \frac{\partial(u, v)}{\partial(x, y)} \frac{\partial(x, y)}{\partial(s, t)} + \frac{\partial(u, v)}{\partial(y, z)} \frac{\partial(y, z)}{\partial(s, t)} + \frac{\partial(u, v)}{\partial(z, x)} \frac{\partial(z, x)}{\partial(s, t)}.
+\]
+
+\BookLead{提示} 展开后,右边多三项,但此三项为零.
+
+\BookExercise[\textsuperscript{new}\,]{6.4.25} 设  $F(x, y) = x^2 y^3 + |x| y + y - 5$ .
+
+1) 证明方程  $F(x, y) = 0$  在  $(-\infty, +\infty)$  上确定唯一的隐函数  $y = f(x)$ ;
+
+2) 求  $y = f(x)$  的极值. (北京大学)
+
+\BookLead{提示} 对每个固定的  $x$，$F(x,0)=-5$，且 $F(x,y)\to+\infty$ 当 $y\to+\infty$。又 $F'_y(x,y)=3x^2y^2+|x|+1>0$，所以实根存在、唯一且为正。即使 $x=0$（此时方程为一次），结论亦成立。当 $x\ne0$ 时利用隐函数微分法，
+
+\[
+f'(x) = -\frac{F'_x}{F'_y} = -\frac{2xy^3 \pm y}{3x^2 y^2 + |x| + 1} = \begin{cases} \frac{-y}{3x^2 y^2 + |x| + 1} (2xy^2 + 1) < 0, & x > 0, \\ \frac{-y}{3x^2 y^2 + |x| + 1} (2xy^2 - 1) > 0, & x < 0. \end{cases}
+\]
+
+又由 $x^2y^3+(1+|x|)y=5$ 与 $y>0$ 知 $x\ne0$ 时 $y<5$。所以 $f(0)=5$ 为最大值（亦为严格极大值），无极小值。
+
+\begin{BookSectionMark}{☆}
+\section[\texorpdfstring{方向导数与梯度}{☆ 方向导数与梯度}]{方向导数与梯度}\label{sec:6.5}
+\end{BookSectionMark}
+
+方向导数对理工科专业是重要内容.
+
+\BookHeading{\BookPrintMark{☆} 一、方向导数的计算}
+
+\BookLead{要点} 计算方向导数的基本方法如下:
+
+1) 利用定义. 函数  $y=f(\boldsymbol x)$（$\boldsymbol x\in\mathbf R^n$）  在点  $P(x_1, x_2, \dots, x_n)$  处沿单位向量  $\mathbf{l} = (l_1, l_2, \dots, l_n)$  方向的方向导数定义为
+
+\[
+\begin{aligned} \frac{\partial f}{\partial \mathbf{l}} \Big|_P &= \lim_{t \rightarrow 0} \frac{f(x_1 + tl_1, x_2 + tl_2, \dots, x_n + tl_n) - f(x_1, x_2, \dots, x_n)}{t} \\ &= \frac{d\,f(x_1+tl_1,x_2+tl_2,\dots,x_n+tl_n)}{dt} \Big|_{t=0}. \end{aligned} \BookTag{sec:6.5}{A}
+\]
+
+2) 利用偏导数与方向导数的关系. 若  $f$  在  $P$  处可微,则  $f$  在点  $P$  沿任意单位向量 $\mathbf l$ 的方向导数存在。若 $\mathbf l=(\cos\alpha_1,\dots,\cos\alpha_n)$，则

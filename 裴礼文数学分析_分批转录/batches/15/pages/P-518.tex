@@ -1,0 +1,50 @@
+\SourcePage{518}{500}
+\[
+= \sum_{n=0}^{+\infty} a_n \int_0^{+\infty} x^n e^{-x} dx = \sum_{n=0}^{+\infty} a_n \cdot n!. \BookTag{5.3.29}{3}
+\]
+
+这里等式\BookLink{eq:5.3.29:1}{（1）}成立是因为
+
+\[
+|a_n x^n e^{-x}| = a_n x^n \left(1 + x + \cdots + \frac{x^n}{n!} + \cdots\right)^{-1} \leq a_n n! \quad (\forall x\geq0,\ \text{由 }e^x\geq x^n/n!),
+\]
+
+且  $\sum_{n=0}^{\infty} a_n n!$  收敛, 故  $\sum_{n=0}^{\infty} a_n x^n e^{-x}$  在  $[0, A]$  上一致收敛, 可逐项积分. 等式\BookLink{eq:5.3.29:2}{（2）}成立是因为
+
+\[
+\left| a_n \int_0^A x^n e^{-x} dx \right| = a_n \int_0^A x^n e^{-x} dx \leq a_n \int_0^{+\infty} x^n e^{-x} dx = a_n n! \quad (\forall A \geq 0),
+\]
+
+且已知  $\sum_{n=0}^{\infty} a_n n!$  收敛, 因此  $\sum_{n=0}^{\infty} a_n \int_0^A x^n e^{-x} dx$  关于  $A$  在  $[0, +\infty)$  上一致收敛, 故可逐项求极限.
+
+至于  $\int_0^{+\infty} x^n e^{-x} dx = n!$ , 可反复使用分部积分法  $n$  次得到, 或利用 Euler 积分:
+
+\[
+\int_0^{+\infty} x^n e^{-x} dx = \Gamma(n+1) = n!.
+\]
+
+\BookExample*{5.3.30} 试利用已知的公式
+
+\[
+\int_{-1}^1 \frac{dx}{(\alpha-x) \sqrt{1-x^2}} = \frac{\pi}{\sqrt{\alpha^2-1}} \quad (\text{当 } \alpha > 1 \text{ 时}) \BookTag{5.3.30}{1}
+\]
+
+证明:
+
+\[
+\int_{-1}^1 \frac{x^{2n}}{\sqrt{1-x^2}} dx = \frac{(2n-1)!!}{(2n)!!} \pi \quad (n=1, 2, \dots).
+\]
+
+方法 将式\BookLink{eq:5.3.30:1}{（1）}两端同时按  $\alpha^{-1}$  的幂次展开, 然后比较同次幂的系数.
+
+\begin{align*}
+\text{解 }1^\circ\ \text{式\BookLink{eq:5.3.30:1}{（1）}左端} &= \int_{-1}^1 \frac{dx}{(\alpha-x) \sqrt{1-x^2}} = \frac{1}{\alpha} \int_{-1}^1 \frac{dx}{\left(1-\frac{x}{\alpha}\right) \sqrt{1-x^2}} \\ &= \frac{1}{\alpha} \int_{-1}^1 \left[ \sum_{n=0}^{\infty} \left(\frac{x}{\alpha}\right)^n \frac{1}{\sqrt{1-x^2}} \right] dx \\ &= \frac{1}{\alpha} \sum_{n=0}^{\infty} \frac{1}{\alpha^n} \int_{-1}^1 \frac{x^n}{\sqrt{1-x^2}} dx\BookTag{5.3.30}{2}\\ &= \sum_{n=0}^{\infty} \frac{1}{\alpha^{2n+1}} \int_{-1}^1 \frac{x^{2n}}{\sqrt{1-x^2}} dx \quad (\text{奇次项积分为零}). \end{align*}
+
+\[
+2^\circ \text{式\BookLink{eq:5.3.30:1}{（1）}右端} = \frac{\pi}{\sqrt{\alpha^2-1}} = \frac{\pi}{\alpha} \left(1-\frac{1}{\alpha^2}\right)^{-\frac{1}{2}} = \frac{\pi}{\alpha} \sum_{n=0}^{\infty} C_{-\frac{1}{2}}^n \left(-\frac{1}{\alpha^2}\right)^n\,{}^{\text{\BookCircled{①}}}
+\]
+
+\begin{NoHyper}
+{\renewcommand{\thefootnote}{\BookCircled{①}}
+\footnotetext{这里 $ C_{-\frac{1}{2}}^n = \frac{\left(-\frac{1}{2}\right) \left(-\frac{3}{2}\right) \cdots \left[-\frac{1}{2} - (n-1)\right]}{1 \cdot 2 \cdot 3 \cdot \cdots \cdot n}$.}}
+\end{NoHyper}

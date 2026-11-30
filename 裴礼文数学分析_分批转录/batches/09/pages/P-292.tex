@@ -1,0 +1,57 @@
+\SourcePage{292}{274}
+用  $[a_1, b_1]$  取代上面的  $[a, b]$ , 类似推理可知对  $\epsilon_2 = \frac{1}{2^2}$ , 存在  $[a_2, b_2] \subset [a_1, b_1]$ ,  $a_1 < a_2 < b_2 < b_1$ ,  $b_2 - a_2 < \frac{1}{2}(b_1 - a_1) < \frac{1}{4}(b - a)$ ,  $f(x)$  在  $[a_2, b_2]$  上的振幅
+
+\[
+\omega^f[a_2, b_2] < \epsilon_2 = \frac{1}{2^2}.
+\]
+
+如此无限做下去, 我们可得一区间套:  $[a, b] \supset [a_1, b_1] \supset \cdots \supset [a_n, b_n] \supset \cdots$ ,
+
+\[
+0 < b_n - a_n < \frac{1}{2^n}(b - a) \rightarrow 0 (n \rightarrow \infty),
+\]
+
+且  $a_n < a_{n+1} < b_{n+1} < b_n$ ,  $f(x)$  在  $[a_n, b_n]$  上的振幅
+
+\[
+\omega^f[a_n, b_n] < \epsilon_n = \frac{1}{2^n}.
+\]
+
+根据\BookLink{thm:1.8:6}{区间套定理},  $\exists \xi \in [a_n, b_n] (n = 1, 2, \cdots)$ . 因为  $a_n \nearrow \xi$ ,  $b_n \searrow \xi$ , 所以  $a_n < \xi < b_n (n = 1, 2, \cdots)$ .
+
+现在容易看出,  $f(x)$  在点  $\xi$  连续. 事实上,  $\forall \epsilon > 0$ , 可取  $n$  使得  $\frac{1}{2^n} < \epsilon$ . 从而令  $\delta = \min\{b_n - \xi, \xi - a_n\}$ , 则当  $|x - \xi| < \delta$  时,  $x \in [a_n, b_n]$ , 从而
+
+\[
+|f(x)-f(\xi)|\le \omega^f[a_n, b_n] < \frac{1}{2^n} < \epsilon.
+\]
+
+即表明  $f(x)$  在  $\xi$  处连续.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.2.12}{\BookSymbolFont ☆}\,\textbf{例 4.2.12}\quad\ignorespaces  证明: 若  $f(x) \geq 0$  在  $[a, b]$  上有定义并且可积, 则等式
+
+\[
+\int_a^b f(x) \, dx = 0
+\]
+
+成立的充要条件是  $f(x)$  在连续点上恒为零.
+
+\BookLead{提示}(必要性) 若  $x_0 \in [a, b]$  为  $f$  的连续点,  $f(x_0) > 0$ . 则  $\exists \delta > 0$  使得
+
+\[
+\int_a^b f(x) \, dx \geq \int_{\max\{a,x_0-\delta\}}^{\min\{b,x_0+\delta\}} f(x) \, dx > 0.
+\]
+
+(充分性) 可利用积分定义与\BookLink{ex:4.2.11}{上例}结果得到.
+
+\BookLead{注}由该例可得如下明显事实:
+
+1）连续函数  $f(x) \geq 0$ , 若在  $[a, b]$  上积分为 0, 则  $f(x) \equiv 0 ( \forall x \in [a, b] )$ .
+\par\noindent\phantomsection\label{ex:4.2.12:note:2}2）假设  $f(x)$  和  $g(x)$  在  $[a, b]$  上连续,  $f(x) \geq g(x)$ .
+
+若  $\exists x_0 \in [a, b]$  使得  $f(x_0) > g(x_0)$ , 则  $\int_a^b f(x) \, dx > \int_a^b g(x) \, dx$ .
+
+反之, 若  $\int_a^b f(x) \, dx = \int_a^b g(x) \, dx$ , 则  $f(x) \equiv g(x)$ .
+
+(以上两点常被应用, 默认为基本常识.)
+
+\BookNewExample{4.2.13} 设 $\{f_n(x)\}$  是  $(-\infty, +\infty)$  上的连续函数序列, 一致有界. 若对任意区间  $[a, b] \subset (-\infty, +\infty)$ , 恒有  $\lim_{n \rightarrow \infty} \int_a^b |f_n(x)| \, dx = 0$ , 则在  $(-\infty, +\infty)$  上, 对内

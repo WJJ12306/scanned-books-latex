@@ -1,0 +1,55 @@
+\SourcePage{780}{762}
+\BookLead{证 II} (利用微分法求递推公式.) 记  $I_n(x) = \frac{1}{n!} \int_a^x (x-y)^n f(y) dy$ , 则
+
+\[
+I'_n(x) = \frac{1}{(n-1)!} \int_a^x (x-y)^{n-1} f(y) dy = I_{n-1}(x).
+\]
+
+因  $I_n(a) = 0$ , 所以  $I_n(x) = \int_a^x I'_n(x_1) dx_1 = \int_a^x I_{n-1}(x_1) dx_1$ . 反复利用此递推公式, 得
+
+\[
+I_n(x) = \int_a^x I_{n-1}(x_1) dx_1 = \int_a^x dx_1 \int_a^{x_1} I_{n-2}(x_2) dx_2 = \cdots = \int_a^x dx_1 \int_a^{x_1} dx_2 \cdots \int_a^{x_{n-1}} I_0(x_n) dx_n.
+\]
+
+\[
+I_0(x_n) = \int_a^{x_n} f(y) dy = \int_a^{x_n} f(x_{n+1}) dx_{n+1}.
+\]
+
+故  $\int_a^x dx_1 \int_a^{x_1} dx_2 \cdots \int_a^{x_n} f(x_{n+1}) dx_{n+1} = I_n(x) = \frac{1}{n!} \int_a^x (x-y)^n f(y) dy$ .
+
+\Needspace{5\baselineskip}
+\BookLead{证 III} (利用 Taylor 公式.) 设
+
+\[
+g(x) = \int_a^x dx_1 \int_a^{x_1} dx_2 \cdots \int_a^{x_n} f(x_{n+1}) dx_{n+1} - \frac{1}{n!} \int_a^x (x-y)^n f(y) dy
+\]
+
+(我们的任务在于证明  $g(x) \equiv 0$ ), 则知
+
+\[
+g(a) = g'(a) = \cdots = g^{(n)}(a) = 0, \quad g^{(n+1)}(x) \equiv f(x)-f(x) = 0.
+\]
+
+故由 Taylor 公式知  $g(x) \equiv 0$ , 即欲证的恒等式成立.
+
+\BookHeading{d. 利用积分定义}
+
+\BookLead{要点} 积分是积分和的极限, 因此有些关于积分的问题可转化为积分和的对应问题.
+
+\BookExample{7.2.46} 设  $f_1(x), \dots, f_m(x); g_1(x), \dots, g_m(x)$  在  $[a, b]$  上正常可积, 试证:
+
+\[
+\begin{aligned} & \frac{1}{m!} \int_a^b \cdots \int_a^b \begin{vmatrix} f_1(x_1) & \cdots & f_1(x_m) \\ \vdots & & \vdots \\ f_m(x_1) & \cdots & f_m(x_m) \end{vmatrix} \begin{vmatrix} g_1(x_1) & \cdots & g_1(x_m) \\ \vdots & & \vdots \\ g_m(x_1) & \cdots & g_m(x_m) \end{vmatrix} dx_1 \cdots dx_m \\ &= \begin{vmatrix} \int_a^b f_1(x) g_1(x) dx & \cdots & \int_a^b f_1(x) g_m(x) dx \\ \vdots & & \vdots \\ \int_a^b f_m(x) g_1(x) dx & \cdots & \int_a^b f_m(x) g_m(x) dx \end{vmatrix}. \end{aligned} \BookTag{ex:7.2.46}{1}
+\]
+
+\BookLead{证} 将  $[a, b]$  进行  $n$  等分, 作分划, 记
+
+\[
+f_{ir} = f_i\left(a + \frac{r}{n}(b-a)\right), \quad g_{jr} = g_j\left(a + \frac{r}{n}(b-a)\right).
+\]
+
+设  $n > m$ , 利用积分定义, 式\BookLink{eq:ex:7.2.46:1}{(1)}可写成
+
+\[
+\begin{aligned} & \frac{1}{m!}\lim_{n\to+\infty}\sum_{r_1=1}^n \cdots \sum_{r_m=1}^n \begin{vmatrix} f_{1r_1} & \cdots & f_{1r_m} \\ \vdots & & \vdots \\ f_{mr_1} & \cdots & f_{mr_m} \end{vmatrix} \begin{vmatrix} g_{1r_1} & \cdots & g_{1r_m} \\ \vdots & & \vdots \\ g_{mr_1} & \cdots & g_{mr_m} \end{vmatrix} \left(\frac{b-a}{n}\right)^m \\ &= \begin{vmatrix} \lim_{n \rightarrow +\infty} \sum_{r=1}^n f_{1r} g_{1r} \cdot \frac{b-a}{n} & \cdots & \lim_{n \rightarrow +\infty} \sum_{r=1}^n f_{1r} g_{mr} \cdot \frac{b-a}{n} \\ \vdots & & \vdots \\ \lim_{n \rightarrow +\infty} \sum_{r=1}^n f_{mr} g_{1r} \cdot \frac{b-a}{n} & \cdots & \lim_{n \rightarrow +\infty} \sum_{r=1}^n f_{mr} g_{mr} \cdot \frac{b-a}{n} \end{vmatrix} \end{aligned}
+\]

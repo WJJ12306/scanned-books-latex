@@ -1,0 +1,49 @@
+\chapter{一元函数积分学}\label{ch:4}
+\SourcePage{268}{250}
+\BookLead{导读}\BookLink{sec:4.2}{§4.2} 针对数学院系学生，其余四节适合本书各类读者。
+
+本章讨论如下几方面内容：积分与极限，可积性，积分值的估计、积分不等式与定积分的几类典型问题，几个著名的不等式，反常积分。
+
+\section{积分与极限}\label{sec:4.1}
+\BookHeading{一、利用积分求极限}
+\BookLead{要点}定积分是积分和的极限，因此求某个表达式的极限，若能将表达式写成某可积函数的积分和（或 Darboux 和），那么极限就等于此函数的积分。
+
+\BookExample*{4.1.1}求
+\[
+\lim_{n\to\infty}\frac{[1^\alpha+3^\alpha+\cdots+(2n+1)^\alpha]^{\beta+1}}
+{[2^\beta+4^\beta+\cdots+(2n)^\beta]^{\alpha+1}}
+\quad(\alpha,\beta\ne-1).
+\]
+\BookLead{解}先设 $\alpha,\beta>-1$。此时
+\[
+\begin{aligned}
+&\frac{[1^\alpha+3^\alpha+\cdots+(2n+1)^\alpha]^{\beta+1}}
+{[2^\beta+4^\beta+\cdots+(2n)^\beta]^{\alpha+1}}\\
+&=2^{\alpha-\beta}
+\frac{\left\{\frac{2}{n}\left[\left(\frac1n\right)^\alpha+\left(\frac3n\right)^\alpha+\cdots+\left(\frac{2n+1}{n}\right)^\alpha\right]\right\}^{\beta+1}}
+{\left\{\frac{2}{n}\left[\left(\frac2n\right)^\beta+\left(\frac4n\right)^\beta+\cdots+\left(\frac{2n}{n}\right)^\beta\right]\right\}^{\alpha+1}}\\
+&=2^{\alpha-\beta}
+\frac{\left[\sum_{i=1}^{n}\left(\frac{2i-1}{n}\right)^\alpha\frac2n+\left(\frac{2n+1}{n}\right)^\alpha\frac2n\right]^{\beta+1}}
+{\left[\sum_{i=1}^{n}\left(\frac{2i}{n}\right)^\beta\frac2n\right]^{\alpha+1}}\\
+&\longrightarrow 2^{\alpha-\beta}
+\frac{\left(\int_0^2 t^\alpha\,dt\right)^{\beta+1}}
+{\left(\int_0^2 t^\beta\,dt\right)^{\alpha+1}}
+=2^{\alpha-\beta}\frac{(\beta+1)^{\alpha+1}}{(\alpha+1)^{\beta+1}}
+\quad(n\to\infty).
+\end{aligned}
+\]
+这里把 $\sum_{i=1}^n\left(\frac{2i-1}{n}\right)^\alpha\frac2n$ 与
+$\sum_{i=1}^n\left(\frac{2i}{n}\right)^\beta\frac2n$ 分别看成 $f(t)=t^\alpha$ 与
+$g(t)=t^\beta$ 在 $[0,2]$ 上的积分和，其分划是将 $[0,2]$ 作 $n$ 等分，$\xi_i$ 分别取小区间的中点与右端点。对 $-1<\gamma<0$，可先在远离零的区间上取极限，再由 $\sum_{i=1}^m i^\gamma\le C_\gamma m^{\gamma+1}$ 控制零附近的和式。
+
+若 $\alpha>-1>\beta$，原式趋于 $0$；若 $\beta>-1>\alpha$，原式趋于 $+\infty$；若 $\alpha,\beta<-1$，分子和分母中的和式均收敛，极限为
+\[
+\frac{\left[\sum_{i=0}^{\infty}(2i+1)^\alpha\right]^{\beta+1}}
+{\left[\sum_{i=1}^{\infty}(2i)^\beta\right]^{\alpha+1}}.
+\]
+
+\BookLead{\textsuperscript{new}\,\BookPrintMark{☆}\,练习}设 $f(x)$ 在 $[0,1]$ 上连续，求证：
+\begin{equation}
+\lim_{n\to\infty}\frac1n\sum_{k=1}^{n-1}(-1)^{k+1}f\left(\frac{k}{n}\right)=0.
+\BookTag{ex:4.1.1:practice}{1}
+\end{equation}

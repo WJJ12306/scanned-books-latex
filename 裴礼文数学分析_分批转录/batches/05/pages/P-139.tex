@@ -1,0 +1,74 @@
+\SourcePage{139}{121}
+\[
+M_f(x_0,\delta)=\sup\{f(x)\mid x\in D,\ |x-x_0|<\delta\},
+\]
+\[
+m_f(x_0,\delta)=\inf\{f(x)\mid x\in D,\ |x-x_0|<\delta\}.
+\]
+这里 $x_0\in D$。证明：
+
+1）当 $\delta\to0^+$ 时，$M_f(x_0,\delta)-m_f(x_0,\delta)$ 的极限存在；
+
+2）函数 $f(x)$ 在 $x_0$ 处连续的充要条件是 $\lim_{\delta\to0^+}[M_f(x_0,\delta)-m_f(x_0,\delta)]=0$。（西北大学）
+
+\BookLead{提示} 1）（注意：随着取值范围减小，$\sup(\cdot)\searrow$，$\inf(\cdot)\nearrow$）$\delta\searrow0$ 时，$M_f(x_0,\delta)-m_f(x_0,\delta)\searrow$ 且有下界 $0$。
+
+2）（$\Leftarrow$）$|f(x)-f(x_0)|\leq M_f-m_f\to0$。
+
+（$\Rightarrow$）$f$ 在 $x_0$ 处连续 $\Rightarrow\forall\varepsilon>0$，$\exists\delta>0$，当 $|x-x_0|<\delta$，$x\in D$ 时，
+\[
+f(x_0)-\frac{\varepsilon}{4}<f(x)<f(x_0)+\frac{\varepsilon}{4}.
+\]
+取 $\sup(\cdot)$ 得
+\[
+f(x_0)-\frac{\varepsilon}{2}<f(x_0)-\frac{\varepsilon}{4}<f(x)
+\leq M_f(x_0,\delta)\leq f(x_0)+\frac{\varepsilon}{4}<f(x_0)+\frac{\varepsilon}{2}.
+\]
+即
+\[
+|M_f(x_0,\delta)-f(x_0)|<\frac{\varepsilon}{2}.
+\]
+类似有
+\[
+|f(x_0)-m_f(x_0,\delta)|<\frac{\varepsilon}{2}.
+\]
+于是
+\[
+|M_f(x_0,\delta)-m_f(x_0,\delta)|\leq |M_f-f(x_0)|+|f(x_0)-m_f|
+<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+
+\BookExercise[*\enspace]{2.1.18} 设函数 $y=f(x)$ 在区间 $[a,b]$ 上有界，试证函数
+\[
+m(x)=\inf_{a\leq t<x}f(t),\qquad M(x)=\sup_{a\leq t<x}f(t)
+\]
+在 $(a,b]$ 上左连续，并举例说明它们可以不右连续。
+
+\BookLead{提示} （以 $M(x)$ 为例证明左连续。）（明显：$M(x)$ 是 $x$ 的单调不减函数。）按确界定义，$\forall x_0\in(a,b]$，$\forall\varepsilon>0$，$\exists x_1$：$a\leq x_1<x_0$ 使得
+\[
+M(x_0)-\varepsilon<f(x_1)\leq M(x_0)<M(x_0)+\varepsilon.
+\]
+取 $\delta=x_0-x_1>0$，则 $x_1=x_0-\delta<x<x_0$ 时，
+\[
+M(x_0)-\varepsilon<f(x_1)\leq M(x)\leq M(x_0)<M(x_0)+\varepsilon,
+\]
+即有 $|M(x_0)-M(x)|<\varepsilon$。故左连续。
+
+（可以不右连续）如 $[-1,1]$ 上：
+\[
+\operatorname{sgn}(x)=\begin{cases}
+1,&x>0,\\
+0,&x=0,\\
+-1,&x<0,
+\end{cases}
+\]
+此时 $M(x)=\begin{cases}1,&0<x\leq1,\\-1,&-1<x\leq0\end{cases}$ 在 $x=0$ 处不右连续。取 $f=-\operatorname{sgn}$ 时，$m$ 同样不右连续。
+
+\BookExercise[{\BookPrintMark{☆}\,}]{2.1.19} 已知
+\[
+f(x)=\begin{cases}
+x,&0\leq x<1,\\
+k+1,&k\leq x<k+1,
+\end{cases}\quad\text{其中 }k=1,2,3,\dots,
+\]
+求函数 $g(y)=\sup_{f(x)\leq y}x$ 在 $y\geq0$ 时的具体表达式，并指出 $g(y)$ 在各点处的左右连续性。（北京航空航%

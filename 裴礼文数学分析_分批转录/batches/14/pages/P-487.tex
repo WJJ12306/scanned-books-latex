@@ -1,0 +1,66 @@
+\SourcePage{487}{469}
+\begin{equation}
+J\leq\left(\int_{-1}^{-\delta}+\int_\delta^1\right)|f_n(x)|\,|g(x)|\,dx
+\leq M_1\left(\int_{-1}^{-\delta}+\int_\delta^1\right)|f_n(x)|\,dx.
+\BookTag{exercise:ex:5.2.51:2}{6}
+\end{equation}
+根据题设知在 $[-1,-\delta]\cup[\delta,1]$ 上，$\forall\,\varepsilon>0$（$\varepsilon<1$），$\exists\,N>0$ 使得 $n>N$ 时有 $|f_n(x)|<\dfrac{\varepsilon}{4M_1(1-\delta)}$。故\BookLink{eq:exercise:ex:5.2.51:2:6}{式（6）}可写成
+\begin{equation}
+|J|\leq\frac{\varepsilon}{4M_1(1-\delta)}\cdot M_1
+\left(\int_{-1}^{-\delta}+\int_\delta^1\right)dx=\frac{\varepsilon}2.
+\BookTag{exercise:ex:5.2.51:2}{7}
+\end{equation}
+$3^\circ$ 最后得
+\[
+\left|\int_{-1}^1 f_n(x)g(x)\,dx\right|
+\overset{\text{\BookLink{eq:exercise:ex:5.2.51:2:4}{式（4）}}}{\leq}I+J
+\overset{\text{\BookLink{eq:exercise:ex:5.2.51:2:5}{式（5）}、\BookLink{eq:exercise:ex:5.2.51:2:7}{（7）}}}{\leq}
+\frac{\varepsilon}2+\frac{\varepsilon}2=\varepsilon.
+\]
+此式表明\BookLink{eq:exercise:ex:5.2.51:2:1}{式（1）}成立，命题获证。
+
+\BookLead{\textsuperscript{new}\,\BookPrintMark{☆}\,练习 3}\phantomsection\label{exercise:ex:5.2.51:3}
+设 $\{f_n(x)\}$ 是定义在 $[-1,1]$ 上的连续函数序列，若
+
+i）$\displaystyle\lim_{n\to\infty}\int_{-1}^1 f_n(x)\,dx=1$；
+
+ii）$\forall\,\delta:\ 1>\delta>0$，$f_n(x)$ 在 $[-1,-\delta]\cup[\delta,1]$ 上一致收敛于零。
+
+原题要求证明：对 $[-1,1]$ 上任意连续函数 $g(x)$，
+\begin{equation}
+\lim_{n\to\infty}\int_{-1}^1 f_n(x)g(x)\,dx=g(0).
+\BookTag{exercise:ex:5.2.51:3}{1}
+\end{equation}
+（华东师范大学）
+
+\BookLead{提示} 1）由 $\displaystyle\lim_{n\to\infty}\int_{-1}^1 f_n(x)\,dx=1$ 出发，\BookLink{eq:exercise:ex:5.2.51:3:1}{式（1）}等价于
+\begin{equation}
+\lim_{n\to\infty}\int_{-1}^1 f_n(x)\bigl(g(x)-g(0)\bigr)\,dx=0.
+\BookTag{exercise:ex:5.2.51:3}{2}
+\end{equation}
+2）
+\begin{equation}
+\begin{aligned}
+&\left|\int_{-1}^1 f_n(x)\bigl(g(x)-g(0)\bigr)\,dx\right|\\
+&\quad\leq\left|\int_{-\delta}^{\delta} f_n(x)\bigl(g(x)-g(0)\bigr)\,dx\right|
++\left|\left(\int_{-1}^{-\delta}+\int_\delta^1\right)
+ f_n(x)\bigl(g(x)-g(0)\bigr)\,dx\right|\overset{\text{记}}{=}I+J.
+\end{aligned}
+\BookTag{exercise:ex:5.2.51:3}{3}
+\end{equation}
+3）在 $[-1,-\delta]\cup[\delta,1]$ 上，$g(x)-g(0)$ 有界，$f_n(x)$ 一致收敛于零，因此第二项 $J\to0$（$n\to\infty$）。
+
+\BookLead{分析} 控制\BookLink{eq:exercise:ex:5.2.51:3:3}{式（3）}第一项 $I$ 是本题的关键。\BookLink{exercise:ex:5.2.51:2}{练习 2} 在这里靠的是 $f_n$ 一致有界，另一因子趋向零；\BookLink{ex:5.2.51}{例 5.2.51} 在这里靠的是 $f_n\geq0$。如果这里也有条件 $f_n\geq0$，那么对任意 $\varepsilon>0$，在 $[-\delta,\delta]$ 上让 $|g(x)-g(0)|\leq\varepsilon$，则当 $n$ 充分大时，
+\[
+I\leq\int_{-\delta}^{\delta}f_n(x)|g(x)-g(0)|\,dx
+\leq\varepsilon\int_{-\delta}^{\delta}f_n(x)\,dx
+\leq\varepsilon\int_{-1}^1 f_n(x)\,dx\leq2\varepsilon.
+\]
+或者利用第一积分中值定理，$\exists\,\xi\in[-\delta,\delta]$，使得
+\[
+I=\left|\bigl(g(\xi)-g(0)\bigr)\int_{-\delta}^{\delta}f_n(x)\,dx\right|
+\leq\varepsilon\int_{-\delta}^{\delta}f_n(x)\,dx\leq2\varepsilon.
+\]
+去掉 $f_n\geq0$ 后，$f_n$ 可以变号，此时不能直接使用第一积分中值定理。
+
+\BookLead{勘误} 原题仅有条件 i）和 ii）时，\BookLink{eq:exercise:ex:5.2.51:3:1}{式（1）}不一定成立。原证由小区间的积分为正推出 $f_n$ 在原点附近恒正，此推论不成立；即便每个 $f_n$ 各有一个正的邻域，也不能据此选取适用于所有充分大的 $n$ 的固定邻域。

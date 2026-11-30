@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=20mm,y=20mm]
+\draw[region,curve] (-1,-1) -- plot[domain=-1:0,samples=30] (\x,{\x*\x*\x})
+ -- plot[domain=0:-1,samples=30] (\x,{-\x*\x*\x}) -- cycle;
+\draw[curve] (-1,1)--(1,1) -- plot[domain=1:0,samples=32] (\x,{\x*\x*\x});
+\draw[guide] (1,1)--(1,0);
+\draw[axis] (-1.37,0)--(1.48,0) node[below] {$x$};
+\draw[axis] (0,-1.1)--(0,1.37) node[left] {$y$};
+\node[below right] at (0,0) {$O$};
+\ytick{1}{1}\ytick{-1}{-1}\xtick{-1}{-1}\xtick{1}{1}
+\node[left] at (-1,.45) {$x=-1$};
+\node[above] at (.53,1) {$y=1$};
+\node at (.29,.65) {$D_1$};
+\node[fill=black!12,inner sep=.4bp] at (-.86,.045) {$D_2$};
+\node[above] at (-.58,.34) {$y=|x^3|$};
+\node[below right] at (-.74,-.49) {$y=x^3$};
+\end{tikzpicture}
+\end{document}

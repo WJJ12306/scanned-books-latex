@@ -1,0 +1,65 @@
+\SourcePage{731}{713}
+要证明式\BookLink{eq:ex:7.2.1:1}{(1)}，只要证明
+\[
+\lim_{n\to\infty}
+\left\{
+\sum_{\mu=1}^n\sum_{\nu=1}^n\ln\left[1+\frac{1}{n^2}f\left(\frac{\mu}{n},\frac{\nu}{n}\right)\right]
+-\sum_{\mu=1}^n\sum_{\nu=1}^n\frac{1}{n^2}f\left(\frac{\mu}{n},\frac{\nu}{n}\right)
+\right\}=0
+\]
+或
+\[
+\lim_{n\to\infty}
+\sum_{\mu=1}^n\sum_{\nu=1}^n
+\left|\ln\left[1+\frac{1}{n^2}f\left(\frac{\mu}{n},\frac{\nu}{n}\right)\right]
+-\frac{1}{n^2}f\left(\frac{\mu}{n},\frac{\nu}{n}\right)\right|=0.
+\]
+已知不等式
+\[
+|\ln(1+x)-x|\leq x^2\quad\left(|x|<\frac{1}{2}\right), \BookTag{ex:7.2.1}{2}
+\]
+并注意到 $f$ 在 $[0,1]\times[0,1]$ 上可积，从而有界：$\sup |f(x,y)|\overset{\text{记}}=M<+\infty$。$n$ 充分大时，恒有 $\bigl|\frac{1}{n^2}f(\frac{\mu}{n},\frac{\nu}{n})\bigr|\leq\frac{M}{n^2}<\frac12$。于是可用式\BookLink{eq:ex:7.2.1:2}{(2)}，
+\[
+\begin{aligned}
+&\sum_{\mu=1}^n\sum_{\nu=1}^n
+\left|\ln\left[1+\frac{1}{n^2}f\left(\frac{\mu}{n},\frac{\nu}{n}\right)\right]
+-\frac{1}{n^2}f\left(\frac{\mu}{n},\frac{\nu}{n}\right)\right|\\
+&\qquad\leq\frac{1}{n^2}\sum_{\mu=1}^n\sum_{\nu=1}^n
+ f^2\left(\frac{\mu}{n},\frac{\nu}{n}\right)\frac{1}{n^2}
+ \longrightarrow 0\cdot\int_0^1\int_0^1 f^2(x,y)\,dx\,dy=0\quad(n\to\infty).
+\end{aligned}
+\]
+
+\BookHeading{b. 证明可积性}
+
+\BookLead{要点} 根据可积的判别定理，若 $f$ 在有界闭区域 $D$ 上有界，只要证明：$\forall\varepsilon>0$，存在分划 $T$，使得
+\[
+\sum_{i=1}^n\omega_i\Delta D_i<\varepsilon.
+\]
+或者证明：有一串分划 $\{T_k\}$，其最大直径趋向零，使得
+\[
+\sum_{i=1}^{n_k}\omega_i^{(k)}\Delta D_i^{(k)}\longrightarrow 0\quad(k\to\infty),
+\]
+则 $f$ 在区域 $D$ 上可积。这里 $\Delta D_1,\dots,\Delta D_n$ 是 $D$ 的一个分划，$\Delta D_i$ 表示第 $i$ 个小区域，同时也表示它的面积，$\omega_i$ 是 $f$ 在 $\Delta D_i$ 上的振幅，即 $\omega_i=M_i-m_i$，其中 $M_i=\sup_{P\in\Delta D_i} f(P)$，$m_i=\inf_{P\in\Delta D_i} f(P)$（$i=1,2,\dots,n$）。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.2.2}\ensuremath{\ast\ast}\,\textbf{例 7.2.2}\quad
+设二元函数 $f(x,y)$ 在 $D=\{(x,y)\mid a\leq x\leq b,\,c\leq y\leq d\}$ 上有定义，并且 $f(x,y)$ 对于确定的 $x\in[a,b]$ 是对 $y$ 在 $[c,d]$ 上单调增加函数，对于确定的 $y\in[c,d]$ 是对 $x$ 在 $[a,b]$ 上单调增加函数，证明 $f(x,y)$ 在 $D$ 上可积。（南昌大学）
+
+\BookLead{证} 在 $x$ 轴上将 $[a,b]$ $n$ 等分，在 $y$ 轴上将 $[c,d]$ $n$ 等分，得分划
+\[
+\begin{aligned}
+a&=x_0<x_1<x_2<\cdots<x_n=b,\\
+c&=y_0<y_1<y_2<\cdots<y_n=d.
+\end{aligned}
+\]
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.1}
+\includegraphics[width=.29\linewidth]{figures/redrawn/fig-7.2.1.pdf}\\
+{\small 图 7.2.1}
+\end{minipage}
+\end{center}
+
+过这些等分点作平行于坐标轴的直线，将区域 $D$ 分成 $n^2$ 个小矩形，如\BookLink{fig:7.2.1}{图 7.2.1}。显然，当 $n\to\infty$ 时，小矩形直%
+

@@ -1,0 +1,52 @@
+\SourceBoundary{447}{429}
+大,就有  $[\sqrt{n}] > N$ , 进而  $0 < na_n \ln n \leq 2\sum_{k=\lfloor\sqrt n\rfloor}^n a_k<\varepsilon$ . 说明  $\lim_{n \rightarrow \infty} na_n \ln n = 0$ .
+
+\BookLead{注} 下面的证法十分简捷,正确吗?
+
+“利用 Cauchy 积分判别法,知级数  $\sum_{n=2}^{\infty} \frac{1}{n \ln n}$  发散. 现知正项级数  $\sum_{n=1}^{\infty} a_n$  收敛,因此  $a_n$  是  $\frac{1}{n \ln n}$  的高阶无穷小量(当  $n \rightarrow \infty$  时). 故  $\lim_{n \rightarrow \infty} na_n \ln n = \lim_{n \rightarrow \infty} \frac{a_n}{1/(n \ln n)} = 0$ .”
+
+回答:此证法不对.因为:“两正项级数:  $\sum_{n=1}^{\infty} a_n$  收敛,  $\sum_{n=1}^{\infty} b_n$  发散( $\lim_{n \rightarrow \infty} b_n = 0$ ),并不能断言:  $|a_n|$  是比  $|b_n|$  高阶的无穷小量”.例如:
+
+\[
+\sum_{n=1}^{\infty} a_n = \sum_{n=1}^{\infty} \frac{1}{n^2} \text{(收敛),} \quad \sum_{n=1}^{\infty} b_n = 1 + \frac{1}{2} + \frac{1}{3^2} + \frac{1}{4} + \frac{1}{5^2} + \frac{1}{6} + \frac{1}{7^2} + \cdots \text{(发散).}
+\]
+
+(因  $\sum_{k=1}^{\infty} b_{2k} = \sum_{k=1}^{\infty} \frac{1}{2k} = \frac{1}{2} \sum_{k=1}^{\infty} \frac{1}{k} = +\infty$ . 而  $\sum_{n=1}^{\infty} b_n$  (正项级数) 项数比  $\sum_{k=1}^{\infty} b_{2k}$  多,故  $\sum_{n=1}^{\infty} b_n$  发散）。但是，  $\frac{a_n}{b_n} = \begin{cases} 1, & n \text{ 为奇数,} \\ \frac{1}{n}, & n \text{ 为偶数,} \end{cases}$  极限  $\lim_{n \rightarrow \infty} \frac{a_n}{b_n}$  不存在.
+
+\BookExercise[\normalfont\BookCircled{※}\,]{5.1.21} 设数  $a > 0$ ,  $\{p_n\}$  是一个数列,并且  $p_n > 0$ ,  $p_{n+1} \geq p_n$ , 证明:级数  $\sum_{n=2}^{\infty}\frac{p_n-p_{n-1}}{p_np_{n-1}^a}$  收敛.
+
+(国外赛题)
+
+\BookLead{提示} 将通项  $\frac{p_n - p_{n-1}}{p_n p_{n-1}^a}$  放大为  $\frac{1}{p_1^{a-1}} \frac{p_n - p_{n-1}}{p_n p_{n-1}}$  (当  $a \geq 1$  时) 或  $\frac{1}{a} \frac{p_n^a - p_{n-1}^a}{p_n^a p_{n-1}^a}$  (当  $a < 1$  时),然后用连锁消去法(见\BookLink{ex:5.1.3}{例 5.1.3} 至\BookLink{ex:5.1.5}{例 5.1.5})证明级数收敛.
+
+\BookLead{证} 1° 当  $a \geq 1$  时,因  $\frac{1}{p_{k-1}^{a-1}} \leq \frac{1}{p_1^{a-1}}$  ( $k \geq 2$ ),
+
+\[
+\begin{aligned} 0\leq\sum_{k=2}^n \frac{p_k - p_{k-1}}{p_k p_{k-1}^a} &= \sum_{k=2}^n \frac{1}{p_{k-1}^{a-1}} \cdot \frac{p_k - p_{k-1}}{p_k p_{k-1}} \\ &\leq \frac{1}{p_1^{a-1}} \cdot \sum_{k=2}^n \frac{p_k - p_{k-1}}{p_k p_{k-1}} \\ &= \frac{1}{p_1^{a-1}} \cdot \sum_{k=2}^n \left( \frac{1}{p_{k-1}} - \frac{1}{p_k} \right) \\ &= \frac{1}{p_1^{a-1}} \cdot \left( \frac{1}{p_1} - \frac{1}{p_n} \right). \end{aligned}
+\]
+
+因为  $\frac{1}{p_n} \searrow$ ,有下界 0,故级数收敛.
+
+2° 当 $0<a<1$ 时，若 $p_k=p_{k-1}$，对应通项为零。其余项可因式分解，故
+\begin{equation}
+0\leq\sum_{k=2}^n\frac{p_k-p_{k-1}}{p_kp_{k-1}^a}
+=\sum_{\substack{2\leq k\leq n\\p_k>p_{k-1}}}
+\frac1{p_k^{1-a}}\,\frac{p_k-p_{k-1}}{p_k^a-p_{k-1}^a}\,
+\frac{p_k^a-p_{k-1}^a}{p_k^ap_{k-1}^a}.
+\BookTag{exercise:5.1.21}{1}
+\end{equation}
+由 Lagrange 定理，存在 $p_{k-1}<\xi<p_k$ 使
+$p_k^a-p_{k-1}^a=a\xi^{a-1}(p_k-p_{k-1})$，得
+\begin{equation}
+\frac1{p_k^{1-a}}\cdot\frac{p_k-p_{k-1}}{p_k^a-p_{k-1}^a}
+=\frac1{p_k^{1-a}}\cdot\frac1{a\xi^{a-1}}
+=\frac1a\left(\frac{\xi}{p_k}\right)^{1-a}\leq\frac1a.
+\BookTag{exercise:5.1.21}{2}
+\end{equation}
+由\BookLink{eq:exercise:5.1.21:1}{式（1）}和\BookLink{eq:exercise:5.1.21:2}{式（2）}得
+\[
+0\leq\sum_{k=2}^n\frac{p_k-p_{k-1}}{p_kp_{k-1}^a}
+\leq\frac1a\sum_{k=2}^n\frac{p_k^a-p_{k-1}^a}{p_k^ap_{k-1}^a}
+=\frac1a\left(\frac1{p_1^a}-\frac1{p_n^a}\right),
+\]
+故级数收敛。证毕。

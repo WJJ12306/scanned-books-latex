@@ -1,0 +1,45 @@
+\documentclass[tikz,border=2bp]{standalone}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(14mm,14mm)},y={(-14mm,14mm)}]
+% Coordinates in the vertical section: (y,z). a=1 in both drawings.
+\newcommand{\vessel}[3]{
+ \coordinate (O) at (0,0);
+ \coordinate (S) at (-1,0);
+ \coordinate (A) at (1,0);
+ \coordinate (B) at (1,#1);
+ \coordinate (C) at (-1,#1);
+ \coordinate (W) at (1,{#1-2});
+ \coordinate (T) at ({#1-1},0);
+ \coordinate (Bwet) at (#2);
+ \path[region] (S)--(C)--(Bwet)--#3--cycle;
+ \draw[hatch,edge line] (-1.10,#1)--(-1.10,-.10)--(1.10,-.10)--(1.10,#1)
+   --(1,#1)--(1,0)--(-1,0)--(-1,#1)--cycle;
+ \draw[curve] (C)--(Bwet);
+ \draw[guide] (C)--(B);
+ \draw[axis] (O)--(1.44,0) node[right] {$y$};
+ \draw[axis] (O)--(0,{#1+.40}) node[left] {$z$};
+ \draw[guide] (O)--++(0,31mm) node[above right,fill=white] {$z'$};
+ \draw[axis] (O)--++(29mm,0) node[right] {$y'$};
+ \draw[edge line] ($(S)+(-14mm,-1.4mm)$)--($(S)+(39mm,-1.4mm)$)
+  node[pos=.82,above] {桌面};
+ \node[above left] at (O) {$O$};
+ \node[right] at ($(A)+(3mm,0mm)$) {$a$};
+ \node[above] at ($(S)+(0mm,3.0mm)$) {$-a$};
+ \node[above] at ($(C)!.68!(Bwet)$) {水面};
+ \node[below] at ($(S)+(12mm,-4mm)$) {\vesselcaption};
+}
+\begin{scope}
+\def\vesselcaption{(a) $H<2a$}
+\vessel{1.35}{.35,0}{(T)}
+\draw[edge line] ($(S)+(6mm,-1.4mm)$) arc[start angle=0,end angle=45,radius=6mm];
+\node[right] at ($(S)+(7mm,1.4mm)$) {$45^\circ$};
+\end{scope}
+\begin{scope}[xshift=70mm]
+\def\vesselcaption{(b) $H\geq2a$}
+\vessel{2.32}{1,.32}{(A)}
+\node[below left,inner sep=.6bp] at (0,1.32) {$H-a$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

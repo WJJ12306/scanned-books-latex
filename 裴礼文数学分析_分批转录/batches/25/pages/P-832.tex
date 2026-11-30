@@ -1,0 +1,82 @@
+\SourcePage{832}{814}
+\[
+\iint_{S^+} [(x - a)^2 + a^2] dy dz = 0. \BookTag{ex:7.4.12}{5}
+\]
+
+因此 
+\[
+\iint_{S^+} x^2 dy dz = \iint_{S^+} 2a(x - a) dy dz = 8a \iint_{S_1^+} (x - a) dy dz, \BookTag{ex:7.4.12}{6}
+\]
+
+其中  $S_1^+$  是  $S^+$  在  $x \geq a, y \geq b$  的部分. 由\BookLink{eq:ex:7.4.12:1}{(1)}，$S_1^+$  的方程可写作
+
+\[
+x - a = \sqrt{R^2 - (y - b)^2 - (z - c)^2}.
+\]
+
+ $S_1^+$  在  $yOz$  平面上的投影区域为  $\Delta$ :  $(y - b)^2 + (z - c)^2 \leq R^2, z \geq c, y \geq b$ . 故
+
+\[
+\iint_{S^+} x^2 dy dz = 8a \iint_{S_1^+} (x - a) dy dz = 8a \iint_{\Delta} \sqrt{R^2 - (y - b)^2 - (z - c)^2} dy dz.
+\]
+
+(因为  $S_+^c$  的法线方向与  $x$  轴成锐角, 所以取“+”.) 引用极坐标  $y = r \cos \theta + b, z = r \sin \theta + c$ , 则上式为
+
+\[
+\iint_{S^+} x^2 dy dz = 8a \int_0^{\frac{\pi}{2}} d\theta \int_0^R \sqrt{R^2 - r^2} r dr = \frac{4}{3} a \pi R^3.
+\]
+
+同理, 
+\[
+\iint_{S^+} y^2 dz dx = \frac{4}{3} b \pi R^3
+\]
+. 总之, 积分  $I = \frac{4}{3} (a + b) \pi R^3$ .
+
+\BookLead{解 II} (用参数方程的\BookLink{eq:sec:7.4:second-surface:B}{公式(B)}.)
+
+\[
+S: x = a + R \sin \varphi \cos \theta, y = b + R \sin \varphi \sin \theta, z = c + R \cos \varphi \quad (0 \leq \theta \leq 2\pi, 0 \leq \varphi \leq \frac{\pi}{2})
+\]
+.
+
+这时 
+\[
+A = \frac{\partial(y, z)}{\partial(\varphi, \theta)} = \begin{vmatrix} R \cos \varphi \sin \theta & R \sin \varphi \cos \theta \\ -R \sin \varphi & 0 \end{vmatrix} = R^2 \sin^2 \varphi \cos \theta.
+\]
+
+ $\mathbf{n}, \tau_\varphi, \tau_\theta$  成右手系\footnote[1]{这里 $\mathbf n$ 表示 $S^+$ 的法线方向，$\tau_\varphi$ 是 $\theta$ 固定、$\varphi$ 增加时的切向量，$\tau_\theta$ 是 $\varphi$ 固定、$\theta$ 增加时的切向量。}(如\BookLink{fig:7.4.6}{图 7.4.6})，\BookLink{eq:sec:7.4:second-surface:B}{公式(B)}中取“+”号, 因此
+
+\[
+\iint_{S^+} x^2 dy dz = \iint_{\substack{0 \leq \varphi \leq \frac{\pi}{2} \\ 0 \leq \theta \leq 2\pi}} (a + R \sin \varphi \cos \theta)^2 R^2 \sin^2 \varphi \cos \theta d\theta d\varphi
+\]
+
+\[
+= 2aR^3 \int_0^{\frac{\pi}{2}} \sin^3 \varphi d\varphi \int_0^{2\pi} \cos^2 \theta d\theta = \frac{4}{3} a \pi R^3.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.4.6}
+\includegraphics[width=.34\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.4.6.pdf}\\
+{\small 图 7.4.6}
+\end{minipage}
+\end{center}
+
+类似可得 
+\[
+\iint_{S^+} y^2 dz dx = \frac{4}{3} b \pi R^3.
+\]
+
+故 
+\[
+I = \frac{4}{3} (a + b) \pi R^3
+\]
+.
+
+\BookLead{解 III} 对  $x, y$  用极坐标, 则
+
+\[
+x = a + r \cos \theta, y = b + r \sin \theta, 0 \leq \theta \leq 2\pi, 0 \leq r \leq R.
+\]
+
+

@@ -1,0 +1,62 @@
+${}2,2)$，$F(2,2,2)$\SourceBoundary{755}{737}。（北京师范大学）
+
+\BookLead{解 I} (投影法) (化为  $2 + 1$ ) 如\BookLink{fig:7.2.26}{图 7.2.26}, 积分区域  $V$  在  $yOz$  平面上的投影区域  $\Omega \equiv ABED$  (梯形). 对任意给定的点  $(y_0, z_0) \in \Omega$ , 点  $(x, y_0, z_0)$  随  $x$  增大时, 当  $x = 0$  时穿入  $V$ , 当  $x = y_0$  时穿出  $V$ , 故
+
+\[
+V = \{(x, y, z) \mid (y, z) \in \Omega, 0 \leq x \leq y\}.
+\]
+
+所以
+
+\[
+\begin{aligned} I &= \iint_{\Omega} dy dz \int_0^y \frac{dx}{y^2 + z^2} = \iint_{\Omega} \frac{y}{y^2 + z^2} dy dz \\ &= \int_1^2 dz \int_0^z \frac{y}{y^2 + z^2} dy = \int_1^2 \frac{1}{2} \ln \frac{2z^2}{z^2} dz = \frac{1}{2} \ln 2. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.26}
+\includegraphics[width=.33\linewidth,height=.21\textheight,keepaspectratio]{figures/redrawn/fig-7.2.26.pdf}\\
+{\small 图 7.2.26}
+\end{minipage}
+\end{center}
+
+\BookLead{解 II} (截面法) (化为  $1 + 2$ ) 将  $V$  向  $z$  轴上投影, 得到的区间是  $[1, 2]$ , 任意取定  $z \in [1, 2]$ ,  在该高度以水平面截 $V$，所得截口为等腰直角三角形区域  $D_z: 0 \leq y \leq z, 0 \leq x \leq y$ , 因此
+
+\[
+I = \iiint_V \frac{dV}{\rho^2} = \int_1^2 dz \iint_{D_z} \frac{dx dy}{y^2 + z^2} = \int_1^2 dz \int_0^z dy \int_0^y \frac{dx}{y^2 + z^2} = \frac{\ln 2}{2}.
+\]
+
+(此题另一解法见\BookLink{ex:7.2.18}{例 7.2.18}.)
+
+\BookLead{\textsuperscript{new}\,练习}\phantomsection\label{exercise:ex:7.2.16:1} 设  $f(x, y, z)$  在  $\mathbf{R}^3$  上有连续的偏导数, 且关于  $x, y, z$  各以 1 为周期. 即:  $\forall (x, y, z) \in \mathbf{R}^3$ , 恒有
+
+\[
+f(x + 1, y, z) = f(x, y + 1, z) = f(x, y, z + 1) = f(x, y, z).
+\]
+
+求证: 对任意实数  $\alpha, \beta, \gamma$ , 有
+
+\[
+\iiint_{\Omega} \left( \alpha \frac{\partial f}{\partial x} + \beta \frac{\partial f}{\partial y} + \gamma \frac{\partial f}{\partial z} \right) dx dy dz = 0,
+\]
+
+其中  $\Omega = [0, 1] \times [0, 1] \times [0, 1]$  是单位立方体. (南开大学)
+
+\BookLead{提示} 例如第一项
+
+\[
+\iiint_{\Omega} \alpha \frac{\partial f}{\partial x} dx dy dz = \iint_{[0,1] \times [0,1]} \left( \int_0^1 \alpha \frac{\partial f}{\partial x} dx \right) dy dz = \iint_{[0,1] \times [0,1]} 0 dy dz = 0.
+\]
+
+(因为:  $\int_0^1 \alpha \frac{\partial f(x, y, z)}{\partial x} dx = \alpha [f(1, y, z) - f(0, y, z)] = 0, \forall (y, z) \in [0, 1] \times [0, 1]$ .)
+
+\BookExample{7.2.17} 设  $V = \{(x, y, z) \mid x^2 + y^2 + z^2 \leq 1, z \geq 0, y^2 \geq 2zx\}$ , 求积分  $I = \iiint_V |y| dV$ .
+
+\BookLead{分析} 作  $\frac{\pi}{4}$  的旋转变换:  $z = \frac{u + v}{\sqrt{2}}, x = \frac{u - v}{\sqrt{2}},$  则  $y^2 = 2zx$  变成  $y^2 = u^2 - v^2$ , 即  $u^2 = y^2 + v^2$ . 可见  $y^2 = 2zx$  是以  $u$  轴为对称轴的直角锥 (如\BookLink{fig:7.2.27}{图 7.2.27}).
+
+\[
+D_z = \{(x, y) \mid x^2 + y^2 \leq 1 - z^2, y^2 \geq 2zx\}.
+\]
+
+注意, 化为极坐标时  $y^2 = 2zx$  变为  $r^2 \sin^2 \theta = 2zr \cos \theta$ . 由此  $\theta = \arccos \frac{-z \pm \sqrt{z^2 + r^2}}{r}$（取使反余弦有定义的根）。

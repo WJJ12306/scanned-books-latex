@@ -1,0 +1,45 @@
+\SourcePage{273}{255}
+\begin{equation}
+|f(x) - f(b)| < \frac{\epsilon}{2}.
+\BookTag{ex:4.1.5:practice:2}{1}
+\end{equation}
+
+因  $f(x)$  可积, 必有界:  $\exists M > \frac{1}{2}$  使得
+
+\begin{equation}
+|f(x)| \leq M \quad (x \in [a, b]).
+\BookTag{ex:4.1.5:practice:2}{2}
+\end{equation}
+
+固定  $\delta (< b - a)$ , 则  $\lim_{n \rightarrow \infty} \frac{(b - a - \delta)^{n+1}}{(b - a)^{n+1}} = 0$ . 这说明: 存在充分大的  $n$  使得
+
+\begin{equation}
+0 < 2M \frac{(b - a - \delta)^{n+1}}{(b - a)^{n+1}} \leq \frac{\epsilon}{2} < 1.
+\BookTag{ex:4.1.5:practice:2}{3}
+\end{equation}
+
+因而
+
+\[
+\begin{aligned} & \left| \frac{n+1}{(b - a)^{n+1}} \int_a^b (x - a)^n (f(x) - f(b)) \, dx \right| \\ & \leq \frac{n+1}{(b - a)^{n+1}} \left( \int_a^{b-\delta} + \int_{b-\delta}^b \right) (x - a)^n |f(x) - f(b)| \, dx \\ & \overset{\text{\BookLink{eq:ex:4.1.5:practice:2:1}{(1)}、\BookLink{eq:ex:4.1.5:practice:2:2}{(2)}}}{\leq} \frac{2M}{(b - a)^{n+1}} \int_a^{b-\delta} d(x - a)^{n+1} + \frac{\epsilon}{2} \cdot \frac{1}{(b - a)^{n+1}} \int_{b-\delta}^b d(x - a)^{n+1} \\ & = 2M \left( \frac{b - a - \delta}{b - a} \right)^{n+1} + \frac{\epsilon}{2} \left[ 1 - \left( \frac{b - a - \delta}{b - a} \right)^{n+1} \right] \overset{\text{\BookLink{eq:ex:4.1.5:practice:2:3}{(3)}}}{<} \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon. \end{aligned}
+\]
+
+下两例使用两边夹法则及其推广形式.
+
+\BookExample{4.1.6} 设  $f(x)$  严  $\searrow$ , 在  $[0, 1]$  上连续,  $f(0) = 1, f(1) = 0$ . 试证明:  $\forall \delta \in (0, 1)$ , 有\phantomsection\label{ex:4.1.6:item:1}
+
+\[
+1) \lim_{n \rightarrow \infty} \frac{\int_{\delta}^1 (f(x))^n \, dx}{\int_0^{\delta} (f(x))^n \, dx} = 0; \quad 2) \lim_{n \rightarrow \infty} \frac{\int_0^{\delta} (f(x))^{n+1} \, dx}{\int_0^1 (f(x))^n \, dx} = 1.
+\]
+
+\BookLead{证}1) (利用两边夹法则.) 因  $f(x) \searrow, 0 < f(\delta) < f(\delta/2)$ ,  $\left( \frac{f(\delta)}{f(\delta/2)} \right)^n \rightarrow 0$  (当  $n \rightarrow \infty$  时). 故对任意固定的  $\delta \in (0, 1)$ , 有
+
+\[
+\begin{aligned} 0 & \leq \frac{\int_{\delta}^1 (f(x))^n \, dx}{\int_0^{\delta} (f(x))^n \, dx} \leq \frac{\int_{\delta}^1 (f(x))^n \, dx}{\int_0^{\frac{\delta}{2}} (f(x))^n \, dx} \leq \frac{\int_{\delta}^1 (f(\delta))^n \, dx}{\int_0^{\frac{\delta}{2}} (f(\delta/2))^n \, dx} \\ & \leq \left( \frac{f(\delta)}{f(\delta/2)} \right)^n \cdot \frac{(1 - \delta)}{\delta/2} \rightarrow 0 \quad (n \rightarrow \infty). \end{aligned}
+\]
+
+2) (利用两边夹法则的推广形式(参看\BookLink{ex:1.3.11}{例 1.3.11}).) 因  $f(x)$  严  $\searrow, f(0) = 1$ ,  $f(1) = 0$ , 知  $0 < f(x) < 1 \quad (x \in (0, 1))$ . 根据连续性,  $\forall \epsilon > 0$ ,  $\exists \delta_1: 0 < \delta_1 < \delta$ , 使得  $f(x) > 1 - \epsilon \quad (\forall x \in [0, \delta_1])$ . 于是
+
+\[
+1 = \frac{\int_0^1 (f(x))^n \, dx}{\int_0^1 (f(x))^n \, dx} \geq \frac{\int_0^1 (f(x))^{n+1} \, dx}{\int_0^1 (f(x))^n \, dx} \geq \frac{\int_0^{\delta} (f(x))^{n+1} \, dx}{\int_0^1 (f(x))^n \, dx}
+\]

@@ -1,0 +1,44 @@
+\chapter{一元微分学}\label{ch:3}
+\SourcePage{166}{148}
+
+\BookLead{导读} 本章是基础性内容,难度不大,适合各类读者. 其中微分中值定理、Taylor 公式、导数应用是重点. 可微性问题主要针对数学院系学生.
+
+本章主要讨论一元函数导数,微分中值定理,Taylor 公式,不等式与凸函数,以及导数的综合应用. 非数学院系的学生主要侧重于计算和应用.
+
+\section{导数}\label{sec:3.1}
+
+\BookHeading{* 一、关于导数的定义与可微性}
+
+\BookLead{要点} 若 $f(x)$ 在 $x_0$ 及其附近由同一初等表达式给出，且其中各步参与复合的函数在相应点可微、各除数非零，则  $f(x)$  在  $x_0$  处可微,且  $f'(x_0)$  可由初等函数的导数公式来计算. 若  $f(x)$  在  $x_0$  及其附近由不同的初等函数表示,则  $f(x)$  在  $x_0$  处的可微性与导数值,必须用导数定义来检验和计算. 因导数是用极限
+
+\begin{equation*}
+f'(x_0) = \lim_{x \rightarrow x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{h \rightarrow 0} \frac{f(x_0 + h) - f(x_0)}{h}
+\BookTag{sec:3.1}{A}
+\end{equation*}
+
+定义的,因此,可微性的证明就是极限\BookLink{eq:sec:3.1:A}{（A）}存在性的证明. 原则上,可以用\BookLink{ch:1}{第一章}所介绍的方法. 要证明不可微,我们可以证明某个可微的必要条件不满足,例如  $f(x)$  在  $x_0$  处不连续,或  $f'_+(x_0) \neq f'_-(x_0)$ ,或  $x$  以不同的方式趋向  $x_0$  时,极限\BookLink{eq:sec:3.1:A}{（A）}取不同的值.
+
+\BookExample*{3.1.1} \textsuperscript{new}\,1） 设  $f(0) = 0$ ,  $f'(0) = A$ , 求极限  $\lim_{n \rightarrow \infty} \sum_{k=1}^n f\left(\frac{k}{n^2}\right)$ ;(武汉大学)
+
+\par\noindent\phantomsection\label{ex:3.1.1:item:2}2） 证明 Riemann 函数
+
+\[
+R(x)=\begin{cases}
+\dfrac1q,&\text{当 }x=\dfrac pq\text{ 时（}p,q\text{ 为正整数，}\dfrac pq\text{ 为既约真分数）},\\[4pt]
+0,&\text{当 }x=0,1\text{ 和无理数时},
+\end{cases}
+\]
+
+在  $[0, 1]$  上处处不可微.
+
+\BookLead{解} 1）
+\[
+\begin{aligned} \lim_{x \rightarrow 0} \left| \frac{f(x) - f(0)}{x} - f'(0) \right| &= 0 \Rightarrow \frac{f(x) - f(0)}{x} - f'(0) = o(1) \quad (x \rightarrow 0) \\ \Rightarrow f(x) &= f(0) + f'(0)x + o(1) \cdot x. \end{aligned}
+\]
+
+现在  $f(0) = 0$ ,  $f'(0) = A$ , 故
+
+\[
+f\left(\frac{k}{n^2}\right) = f(0) + f'(0) \frac{k}{n^2} + o(1) \cdot \frac{k}{n^2} = \frac{k}{n^2} (A + o(1)) \quad (n \rightarrow \infty).
+\]
+这里的 $o(1)$ 对 $1\le k\le n$ 一致趋于 $0$，因为 $0<k/n^2\le 1/n$。

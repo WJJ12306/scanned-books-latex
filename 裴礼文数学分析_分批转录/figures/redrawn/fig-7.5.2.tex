@@ -1,0 +1,25 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\usetikzlibrary{decorations.markings}
+
+\tikzset{
+  direction/.style={postaction={decorate},decoration={markings,
+    mark=at position #1 with {\arrow{Stealth[length=1.9mm,width=1.1mm]}}}},
+  vector/.style={axis,line width=.68bp},
+  fine/.style={line width=.34bp,black!58},
+}
+\begin{document}
+\begin{tikzpicture}[book figure,x=14mm,y=11mm]
+% The equivalence class {1,2,4} implies 3, with no arrows out of 3.
+\foreach \p/\coord/\name in {A/{0,2.4}/{1^\circ},B/{3,2.4}/{2^\circ},C/{0,0}/{3^\circ},D/{3,0}/{4^\circ}}{
+  \node[inner sep=3bp] (\p) at (\coord) {$\name$};
+}
+\foreach \from/\to in {A/B,B/D,D/A}{
+  \draw[vector,shorten <=6bp,shorten >=6bp] ($(\from.center)!1.7bp!90:(\to.center)$) --
+    ($(\to.center)!1.7bp!-90:(\from.center)$);
+  \draw[vector,shorten <=6bp,shorten >=6bp] ($(\to.center)!1.7bp!90:(\from.center)$) --
+    ($(\from.center)!1.7bp!-90:(\to.center)$);
+}
+\foreach \p in {A,B,D}{\draw[vector] (\p)--(C);}
+\end{tikzpicture}
+\end{document}

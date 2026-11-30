@@ -1,0 +1,56 @@
+\SourcePage{217}{199}
+其中 $\xi, \eta \in (a, b)$ . 于是
+
+\begin{equation*}
+\begin{aligned} \int_a^b f(x) \, dx &= F(x_0 + h) - F(x_0 - h) \\ &= (b - a)f(x_0) + \frac{(b - a)^3}{48} (f''(\xi) + f''(\eta)). \end{aligned}
+\BookTag{ex:3.3.2}{2}
+\end{equation*}
+
+注意到导函数的介值性, $\exists c \in (a, b)$ , 使得 $f''(c) = \frac{f''(\xi) + f''(\eta)}{2}$ . 代入\BookLink{eq:ex:3.3.2:2}{式（2）}即得欲证的\BookLink{eq:ex:3.3.2:1}{式（1）}.
+
+\BookLead{注} \BookLink{ex:3.3.1}{例 3.3.1}亦可用此法证明.
+
+\BookLead{证 III} 记 $x_0 = \frac{a + b}{2}$ , 在 Taylor 展开式
+
+\[
+f(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{1}{2}f''(\xi)(x - x_0)^2
+\]
+
+两端同时取 $[a, b]$ 上的积分. 注意右端第二项积分为 0. 对于第三项，令 $Q(x)=2[f(x)-f(x_0)-f'(x_0)(x-x_0)]/(x-x_0)^2$（$x\neq x_0$），并令 $Q(x_0)=f''(x_0)$。由 Taylor 公式的 Peano 余项，$Q$ 在 $[a,b]$ 上连续。由第一积分中值定理，存在 $u\in(a,b)$，使得 $Q(x)$ 对权重 $(x-x_0)^2$ 的积分等于 $Q(u)$ 乘权重的积分。若 $u=x_0$，取 $c=x_0$；否则由上式可取 $c$ 在 $u$ 与 $x_0$ 之间，使 $Q(u)=f''(c)$。因此
+
+\[
+\int_a^b f''(\xi)(x - x_0)^2 \, dx = f''(c) \int_a^b (x - x_0)^2 \, dx = \frac{1}{12} f''(c) (b - a)^3.
+\]
+
+因此\BookLink{eq:ex:3.3.2:1}{式（1）}成立.
+
+\BookHeading{二、用 Taylor 公式证明不等式}
+
+\BookExample*{3.3.3} 设 $f(x)$ 在 $[a, b]$ 上二次可微, $f''(x) < 0$ . 试证: $\forall a \leq x_1 < x_2 < \cdots < x_n \leq b, k_i \geq 0, \sum_{i=1}^n k_i = 1$ , 有 $f\left(\sum_{i=1}^n k_i x_i\right) \geq \sum_{i=1}^n k_i f(x_i)$，当至少两个权重为正时严格大于。 (哈尔滨工业大学, 北京科技大学)
+
+\BookLead{证} 取 $x_0 = \sum_{i=1}^n k_i x_i$ , 将 $f(x_i)$ 在 $x = x_0$ 处展开:
+
+\[
+\begin{aligned} f(x_i) &= f(x_0) + f'(x_0)(x_i - x_0) + \frac{1}{2}f''(\xi_i)(x_i - x_0)^2 \\ &\leq f(x_0) + f'(x_0)(x_i - x_0) \quad (i = 1, 2, \cdots, n). \end{aligned}
+\]
+
+当 $x_i\neq x_0$ 时不等式严格。以 $k_i$ 乘此式两端, 然后 $n$ 个不等式相加, 注意 $\sum_{i=1}^n k_i = 1$ ,
+
+\[
+\sum_{i=1}^n k_i (x_i - x_0) = \sum_{i=1}^n k_i x_i - x_0 = 0,
+\]
+
+得
+
+\[
+\sum_{i=1}^n k_i f(x_i) \leq f(x_0) = f\left(\sum_{i=1}^n k_i x_i\right).
+\]
+
+若至少两个权重为正，至少有一个正权重所对应的 $x_i\neq x_0$，从而所得不等式严格。
+
+\BookExample{3.3.4} 设 $f(x)$ 有二阶导数,
+
+\begin{equation*}
+f(x) \leq \frac{1}{2} [f(x - h) + f(x + h)].
+\BookTag{ex:3.3.4}{1}
+\end{equation*}

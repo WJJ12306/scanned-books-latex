@@ -1,0 +1,59 @@
+\SourceBoundary{515}{497}
+\[
+\frac{1 \cdot 3 \cdot 5 \cdot \cdots \cdot (2n-1)}{2 \cdot 4 \cdot 6 \cdot \cdots \cdot (2n)} \cdot nx^{n-1} + \cdots,
+\]
+
+\[
+\begin{aligned}
+2f'(x)&= 1 + \frac{1}{2} \cdot 3x + \frac{1 \cdot 3}{2 \cdot 4} \cdot 5x^2 + \cdots
+\\&\quad +\frac{1 \cdot 3 \cdot 5 \cdot \cdots \cdot (2n-3)}{2 \cdot 4 \cdot 6 \cdot \cdots \cdot (2n-2)} (2n-1)x^{n-1}+\cdots,
+\end{aligned}
+\]
+
+\[
+\begin{aligned} 2xf'(x) &= x + \frac{1}{2} \cdot 3x^2 + \cdots + \frac{1 \cdot 3 \cdot 5 \cdot \cdots \cdot (2n-3)}{2 \cdot 4 \cdot 6 \cdot \cdots \cdot (2n-2)} (2n-1)x^n + \cdots \\ &= \frac{1}{2} \cdot 2x + \frac{1 \cdot 3}{2 \cdot 4} \cdot 4x^2 + \cdots + \frac{1 \cdot 3 \cdot 5 \cdot \cdots \cdot (2n-3)(2n-1)}{2 \cdot 4 \cdot 6 \cdot \cdots \cdot (2n-2)(2n)} \cdot 2nx^n + \cdots. \end{aligned}
+\]
+
+\[
+2f'(x) - 2xf'(x) = 1 + \frac{1}{2}x + \frac{1 \cdot 3}{2 \cdot 4}x^2 + \cdots + \frac{1 \cdot 3 \cdot \cdots \cdot (2n-1)}{2 \cdot 4 \cdot \cdots \cdot (2n)}x^n + \cdots = f(x).
+\]
+
+由于 $f(0)=1$，在零点附近有 $f(x)>0$。在含零点的最大正值区间中，由此
+
+\[
+\frac{f'(x)}{f(x)} = \frac{1}{2(1-x)}.
+\]
+
+由 $f(0)=1$ 积分得
+
+\[
+\ln f(x) = \ln \frac{1}{\sqrt{1-x}}.
+\]
+
+因此（所得表达式在 $(-1,1)$ 内始终为正，由连续性，正值区间可延至整个 $(-1,1)$）
+
+\[
+f(x) = \frac{1}{\sqrt{1-x}}.
+\]
+
+即
+
+\[
+1 + \sum_{n=1}^{\infty} \frac{(2n-1)!!}{(2n)!!} x^n = \frac{1}{\sqrt{1-x}} \quad (|x| < 1). \BookTag{5.3.24}{1}
+\]
+
+4° 令  $x \rightarrow -1^+$  取极限, 利用 Abel 第二定理, 知
+
+\[
+\begin{aligned}
+1 + \sum_{n=1}^{\infty} (-1)^n \frac{(2n-1)!!}{(2n)!!} &= \lim_{x \rightarrow -1^+} \left[ 1 + \sum_{n=1}^{\infty} \frac{(2n-1)!!}{(2n)!!} x^n \right]\\&=\lim_{x \rightarrow -1^+} \frac{1}{\sqrt{1-x}} = \frac{\sqrt{2}}{2}.
+\end{aligned}
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.3.25}\(\star\star\)\enspace\textbf{例 5.3.25}\quad 计算极限  $\lim_{\substack{n \rightarrow \infty \\ m \rightarrow \infty}} \sum_{i=1}^m \sum_{j=1}^n \frac{(-1)^{i+j}}{i+j}$ . (吉林大学)
+
+\BookLead{分析} 为了使和式化简, 必须消去分母里的  $i+j$ , 因此各项分别乘以  $x^{i+j}$ , 再逐项求导.
+
+\BookLead{解} \[
+\begin{aligned} S_{m,n} &\equiv \sum_{i=1}^m \sum_{j=1}^n \frac{(-1)^{i+j}}{i+j} = \sum_{i=1}^m \sum_{j=1}^n (-1)^{i+j} \frac{x^{i+j}}{i+j} \Big|_{x=0}^{x=1} \\ &= \sum_{i=1}^m \sum_{j=1}^n (-1)^{i+j} \int_0^1 x^{i+j-1} dx = \int_0^1 \sum_{i=1}^m \sum_{j=1}^n (-1)^{i+j} x^{i+j-1} dx \\ &= \int_0^1 \sum_{i=1}^m (-x)^i \cdot \sum_{j=1}^n (-1)^j x^{j-1} dx \\ &= \int_0^1 \frac{-x - (-x)^{m+1}}{1+x} \cdot \frac{-1 - (-1)^{n+1} x^n}{1+x} dx \\ &= \int_0^1 \frac{1}{(1+x)^2} [x + (-1)^{m+1} x^{m+1} + (-1)^{n+1} x^{n+1} + (-1)^{m+n} x^{m+n+1}] dx. \end{aligned}
+\]

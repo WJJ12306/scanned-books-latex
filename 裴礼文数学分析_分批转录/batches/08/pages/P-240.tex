@@ -1,0 +1,42 @@
+\SourcePage{240}{222}
+$2^\circ$  (证明\BookLink{eq:sec:3.4:convex:C}{式（C）}对  $n = k + 1$  成立时,必对  $n = k$  也成立.) 记  $A = \frac{x_1 + x_2 + \cdots + x_k}{k}$ ,
+
+则  $x_1 + x_2 + \cdots + x_k = kA$ ,所以
+
+\[
+A = \frac{x_1 + x_2 + \cdots + x_k + A}{k + 1}.
+\]
+
+因\BookLink{eq:sec:3.4:convex:C}{式（C）}对  $n = k + 1$  成立,故
+
+\[
+f(A) = f\left(\frac{x_1 + x_2 + \cdots + x_k + A}{k + 1}\right) \leq \frac{f(x_1) + f(x_2) + \cdots + f(x_k) + f(A)}{k + 1}.
+\]
+
+不等式两边同乘  $k + 1$ ,减去  $f(A)$ ,最后除以  $k$ . 注意  $A = \frac{x_1 + x_2 + \cdots + x_k}{k}$ ,得
+
+\[
+f\left(\frac{x_1 + x_2 + \cdots + x_k}{k}\right) \leq \frac{f(x_1) + f(x_2) + \cdots + f(x_k)}{k}.
+\]
+
+此式表示\BookLink{eq:sec:3.4:convex:C}{式（C）}对  $n = k$  成立. 证毕.
+
+\phantomsection\label{thm:3.4:convex:2}\BookLead{定理 2} 若  $f(x)$  连续,则\BookLink{def:3.4:convex:1}{定义 1}、\BookLink{def:3.4:convex:2}{2}、\BookLink{def:3.4:convex:3}{3} 等价.
+
+\BookLead{证}  $1^\circ$  (\BookLink{def:3.4:convex:1}{定义 1}  $\Rightarrow$  \BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3}) 在\BookLink{def:3.4:convex:1}{定义 1} 中令  $\lambda = \frac{1}{2}$ ,则由\BookLink{eq:sec:3.4:convex:A}{式（A）}得
+
+\[
+\begin{aligned} f\left(\frac{x_1 + x_2}{2}\right) &= f\left[\lambda x_1 + (1 - \lambda)x_2\right] \leq \lambda f(x_1) + (1 - \lambda)f(x_2) \\ &= \frac{f(x_1) + f(x_2)}{2} \quad (\forall x_1, x_2 \in I). \end{aligned}
+\]
+
+此式表明\BookLink{eq:sec:3.4:convex:B}{式（B）}成立. 所以\BookLink{def:3.4:convex:1}{定义 1} 蕴涵\BookLink{def:3.4:convex:2}{定义 2}. 而\BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3} 等价,故\BookLink{def:3.4:convex:1}{定义 1} 也蕴涵\BookLink{def:3.4:convex:3}{定义 3}.
+
+ $2^\circ$  (\BookLink{def:3.4:convex:2}{定义 2}、\BookLink{def:3.4:convex:3}{3}  $\Rightarrow$  \BookLink{def:3.4:convex:1}{定义 1}) 设  $x_1, x_2 \in I$  为任意两点,为了证明\BookLink{eq:sec:3.4:convex:A}{式（A）}对于任意实数  $\lambda \in (0, 1)$  成立. 我们先来证明:\BookLink{eq:sec:3.4:convex:A}{式（A）}当  $\lambda$  为有理数即  $\lambda = \frac{m}{n} \in (0, 1)$  ( $m < n$  为自然数)时成立. 事实上,
+
+\[
+\begin{aligned} f(\lambda x_1+(1-\lambda)x_2)
+ &=f\left(\frac{m}{n}x_1+\left(1-\frac{m}{n}\right)x_2\right)\\
+ &=f\left(\frac{mx_1+(n-m)x_2}{n}\right) \\ &= f\left(\frac{\overbrace{x_1 + \cdots + x_1}^{m\text{ 个}} + \overbrace{x_2 + \cdots + x_2}^{n-m\text{ 个}}}{n}\right) \\ &\leq \frac{\overbrace{f(x_1) + \cdots + f(x_1)}^{m\text{ 个}} + \overbrace{f(x_2) + \cdots + f(x_2)}^{n-m\text{ 个}}}{n} \\ &= \frac{mf(x_1) + (n - m)f(x_2)}{n} \\ &= \lambda f(x_1) + (1 - \lambda)f(x_2), \end{aligned}
+\]
+
+ $\lambda$  为有理数的情况获证.

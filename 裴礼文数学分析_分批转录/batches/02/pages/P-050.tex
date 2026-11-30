@@ -1,0 +1,47 @@
+\SourcePage{050}{32}所以 $\displaystyle\lim_{n\to\infty}x_n=\ln2$。
+
+\BookLead{注} 两边夹法则在求极限中十分重要，应用很广。优越性在于，经过放大、缩小，可以把复杂的东西去掉，使问题化简。但注意：放大不能放得过大，缩小也不能缩得过小，必须具有相同的极限。
+
+\BookHeading{五、两边夹法则的推广形式}
+
+\BookLead{要点} 当使用两边夹法则时，若放大与缩小所得之量的极限值不相等，但两者只相差一个任意小量，则两边夹法则仍然有效。
+
+\BookExample*{1.3.11} 设 $f(x)>0$，在区间 $[0,1]$ 上连续，试证
+\[
+\lim_{n\to\infty}\sqrt[n]{\sum_{i=1}^n\left[f\left(\frac in\right)\right]^n\frac1n}
+=\max_{0\le x\le1}f(x).
+\]
+
+\BookLead{证} 记 $M=\max_{0\le x\le1}f(x)$，则
+\begin{equation*}
+x_n\equiv\sqrt[n]{\sum_{i=1}^n\left[f\left(\frac in\right)\right]^n\frac1n}\le M.
+\BookTag{1.3.11}{1}
+\end{equation*}
+剩下的问题是将 $x_n$ 缩小，使缩小后所得到的量以 $M$ 为极限，或者虽然不等于 $M$，但跟 $M$ 只相差一个任意小量。因 $f(x)$ 连续，根据闭区间连续函数的性质，$\exists x_0\in[0,1]$，使得 $f(x_0)=M$。于是 $\forall\varepsilon>0$，$\exists\delta>0$，当 $|x-x_0|<\delta$，$x\in[0,1]$ 时，有
+\[
+M-\varepsilon<f(x)<M+\varepsilon.
+\]
+当 $n$ 充分大时有 $\frac1n<\delta$（即分点 $\frac in$ 的间距 $<\delta$），$\exists i_0$，使得 $\left|\frac{i_0}{n}-x_0\right|<\delta$，$f\left(\frac{i_0}{n}\right)>M-\varepsilon$。故
+\begin{equation*}
+x_n\equiv\sqrt[n]{\sum_{i=1}^n\left[f\left(\frac in\right)\right]^n\frac1n}
+\ge\sqrt[n]{\left(f\left(\frac{i_0}{n}\right)\right)^n\frac1n}
+>(M-\varepsilon)\frac1{\sqrt[n]n}.
+\BookTag{1.3.11}{2}
+\end{equation*}
+总结\BookLink{eq:1.3.11:1}{（1）}和\BookLink{eq:1.3.11:2}{（2）}，有
+$(M-\varepsilon)\frac1{\sqrt[n]n}\le x_n\le M$。
+左端极限为 $M-\varepsilon$，右端极限为 $M$，由 $\varepsilon>0$ 的任意性，知 $\displaystyle\lim_{n\to\infty}x_n=M$（可用上、下极限严格证明这一点）。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:1.3.11:1}\textsuperscript{new}\,\textbf{* 练习}\quad 设 $\{a_n\}$ 是正实数列，$a=\sup\{a_1,a_2,\dots\}$。求证：
+$\displaystyle\lim_{n\to\infty}\left(\sum_{k=1}^n a_k^n\right)^{\frac1n}=a$。（华东师范大学）
+
+\BookLead{提示} 1\ensuremath{^\circ} 若 $\sup_n\{a_n\}=a=+\infty$，那么 $\forall M>0$，$\exists N\in\mathbb N$，使得 $a_N>M$，因而当 $n>N$ 时，有
+\[
+\left(\sum_{k=1}^n a_k^n\right)^{\frac1n}>(a_N^n)^{\frac1n}=a_N>M.
+\]
+这表明
+\[
+\lim_{n\to\infty}\left(\sum_{k=1}^n a_k^n\right)^{\frac1n}=a=+\infty.
+\]
+
+2\ensuremath{^\circ} 若 $\sup_n\{a_n\}=a<+\infty$，由上确界定义，$\forall\varepsilon:\ 0<\varepsilon<a$，$\exists a_{n_0}\in\{a_1,a_2,\dots\}$，使得 $0<a-\varepsilon<\, $%

@@ -1,0 +1,73 @@
+\SourceBoundary{243}{225}%
+等式里取相应的极限,可知  $f'_+(x)$  与  $f'_-(x)$  皆为增函数。若 $f$ 严格凸，对内点 $s<u$ 选 $s<t<v<u$，由弦斜率的比较有
+\[
+f'_+(s)\leq \frac{f(t)-f(s)}{t-s}
+<\frac{f(u)-f(v)}{u-v}\leq f'_-(u).
+\]
+再用 $f'_-(s)\leq f'_+(s)$ 与 $f'_-(u)\leq f'_+(u)$，即得两种单侧导数均严格递增。
+
+\phantomsection\label{cor:3.4:convex:3:5}\BookLead{推论 5} 若  $f(x)$  在区间  $I$  上为凸的,则  $f$  在任一内点  $x \in I^\circ$  上连续.
+
+事实上,由\BookLink{cor:3.4:convex:3:4}{推论 4}知  $f'_+(x)$ ,  $f'_-(x)$  存在,所以  $f$  在  $x$  处左、右都连续.
+
+\textbf{注} 将凸函数在区间端点的值改成较大的值时,仍能保持其凸性. 因此\BookLink{cor:3.4:convex:3:4}{推论 4}、\BookLink{cor:3.4:convex:3:5}{5} 的结论对于区间的端点,一般不成立.
+
+\phantomsection\label{thm:3.4:convex:4}\BookLead{定理 4} 设函数  $f(x)$  在区间  $I$  上有定义,则  $f(x)$  为凸函数的充要条件是:  $\forall x_0 \in I^\circ$，存在实数  $\alpha$ , 使得  $\forall x \in I$  有  $f(x) \geq \alpha(x - x_0) + f(x_0)$ .
+
+\BookLead{证} 1° (必要性) 因  $f(x)$  为凸函数,由上面刚得的\BookLink{cor:3.4:convex:3:4}{推论 4},知  $\forall x_0 \in I^\circ$ ,  $f'_-(x_0)$  存在,且  $\frac{f(x) - f(x_0)}{x - x_0} \nearrow f'_-(x_0)$（$x\nearrow x_0$）。由此,任取一  $\alpha \geq f'_-(x_0)$ ,则当  $x < x_0$  时有
+
+\[
+f(x) \geq \alpha(x - x_0) + f(x_0).
+\]
+
+同理,取  $\alpha \leq f'_+(x_0)$ ,则当  $x > x_0$  时有
+
+\[
+f(x) \geq \alpha(x - x_0) + f(x_0).
+\]
+
+因  $f'_-(x_0) \leq f'_+(x_0)$ ,所以对任一  $\alpha: f'_-(x_0) \leq \alpha \leq f'_+(x_0)$ ,  $\forall x \in I$ , 恒有
+
+\[
+f(x) \geq \alpha(x - x_0) + f(x_0).
+\]
+
+2° (充分性) 设  $x_1 < x_2 < x_3$  是区间  $I$  上任意三点,由已知条件,对  $x_2$ , 存在  $\alpha$ , 使得
+
+\[
+f(x) \geq \alpha(x - x_2) + f(x_2) \ (\forall x \in I).
+\]
+
+由此,令  $x = x_1$  和  $x = x_3$ , 可得
+
+\[
+\frac{f(x_3) - f(x_2)}{x_3 - x_2} \geq \alpha \geq \frac{f(x_1) - f(x_2)}{x_1 - x_2}.
+\]
+
+根据\BookLink{thm:3.4:convex:3}{定理 3}, 可知  $f(x)$  为凸的.
+
+\phantomsection\label{cor:3.4:convex:4:1}\BookLead{推论 1} 设  $f(x)$  在区间  $I$  内部可导,则  $f(x)$  在  $I$  上为凸的充要条件是:  $\forall x_0 \in I^\circ$ , 有
+
+\[
+f(x) \geq f'(x_0)(x - x_0) + f(x_0) \ (\forall x \in I).
+\]
+
+由此可见,若 $f(x)$ 在区间 $I$ 内部可导，则凸函数的\BookLink{def:3.4:convex:1}{定义 1}、\BookLink{def:3.4:convex:2}{2}、\BookLink{def:3.4:convex:3}{3}、\BookLink{def:3.4:convex:4}{4} 等价。这里，\BookLink{def:3.4:convex:2}{定义 2}、3 推出\BookLink{def:3.4:convex:1}{定义 1} 所用的连续性只需在内部成立，因为有理权重趋近 $\lambda\in(0,1)$ 时，两个相异端点的加权平均仍在区间内部。
+
+\phantomsection\label{cor:3.4:convex:4:2}\BookLead{推论 2} 若  $f(x)$  在区间  $I$  上为凸的,则  $\forall x_0 \in I^\circ$ , 在曲线  $y = f(x)$  上一点  $(x_0, f(x_0))$  可作一条直线
+
+\[
+L: y = \alpha(x - x_0) + f(x_0),
+\]
+
+使曲线  $y = f(x)$  位于直线 $L$ 上或其上方。
+
+\CJKunderwave{若 $f$ 为严格凸函数，则除点 $(x_0,f(x_0))$ 之外曲线严格地在直线 $L$ 的上方}。这是著名\CJKunderwave{分离性定理}。直线 $L$ 称为 $y=f(x)$ 的\CJKunderwave{支撑}。
+
+\phantomsection\label{thm:3.4:convex:5}\BookLead{\BookPrintMark{☆}\,定理 5} 设  $f(x)$  在区间  $I$  上有导数,则  $f(x)$  在  $I$  上为凸函数的充要条件是  $f'(x) \nearrow (x \in I)$ .
+
+\BookLead{证} 1° (充分性)  $\forall x_1, x_2 \in I$  (不妨设  $x_1 < x_2$ ) 及  $\lambda \in (0, 1)$ , 记  $x \equiv \lambda x_1 + (1 - \lambda)x_2$ , 来证
+
+\[
+f(x) \equiv f [\lambda x_1 + (1 - \lambda)x_2] \leq \lambda f(x_1) + (1 - \lambda)f(x_2)
+\]

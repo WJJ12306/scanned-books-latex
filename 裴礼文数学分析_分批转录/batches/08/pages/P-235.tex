@@ -1,0 +1,69 @@
+\SourcePage{235}{217}
+\BookLead{另证} 由  $0 < f < |f'| = -f', \frac{f'}{f} < -1, -(\ln f)' > 1$。若该导数在 $[x,1/x]$ 上 Riemann 可积，则
+
+\[
+- \int_x^{\frac{1}{x}} (\ln f(t))' dt > \int_x^{\frac{1}{x}} dt,
+\]
+
+一般地，由 $-\ln f(t)-t$ 在 $[x,1/x]$ 上严格递增，也得 $\ln \frac{f(x)}{f(1/x)} > \frac{1}{x} - x$。再由上面所证的 \BookLink{sol:3.4.2:1}{1)}，有 $\frac{1}{x} - x > -2 \ln x = \ln x^{-2}$。
+
+从而  $\frac{f(x)}{f(1/x)} > x^{-2}$ , 即  $xf(x) > \frac{1}{x}f(1/x)$ .
+
+3) 在  $[k, k+1]$  上对函数  $f(x) \equiv x^{s+1}$  应用 Lagrange 公式,
+
+\[
+(k+1)^{s+1} - k^{s+1} = (s+1)\xi^s,
+\]
+
+其中  $k < \xi < k+1$ , 从而  $k^s < \xi^s < (k+1)^s (k=0, 1, 2, \dots)$ . 因此
+
+\begin{equation*}
+k^s < \frac{(k+1)^{s+1} - k^{s+1}}{s+1} < (k+1)^s (k=0, 1, 2, \dots).
+\BookTag{ex:3.4.2}{1}
+\end{equation*}
+
+在左边的不等式里令  $k=0, 1, \dots, n, n+1$  个不等式相加即得
+
+\begin{equation*}
+\sum_{k=1}^n k^s < \frac{(n+1)^{s+1}}{s+1};
+\BookTag{ex:3.4.2}{2}
+\end{equation*}
+
+在右边不等式里令  $k=0, 1, \dots, n-1, n$  个不等式相加即得
+
+\begin{equation*}
+\frac{n^{s+1}}{s+1} < \sum_{k=0}^{n-1} (k+1)^s = \sum_{k=1}^n k^s.
+\BookTag{ex:3.4.2}{3}
+\end{equation*}
+
+联结\BookLink{eq:ex:3.4.2:2}{（2）}、\BookLink{eq:ex:3.4.2:3}{（3）}两式, 即为所求.
+
+4) 注意:  $e^\lambda > n+1 \Leftrightarrow \ln(n+1) < \lambda$ . 而
+
+\[
+\ln(n+1) = \sum_{k=1}^n [\ln(k+1) - \ln k] \overset{\text{Lagrange 定理}}{\underset{\exists \xi_k \in (k,k+1)}{=}} \sum_{k=1}^n \frac{1}{\xi_k} < \sum_{k=1}^n \frac{1}{k} \stackrel{\text{记}}{=} \lambda.
+\]
+
+即得  $e^\lambda > n+1$ . 证毕.
+
+\BookHeading{c. 利用 Taylor 公式证明不等式}
+
+\BookLead{要点} 若  $f(x)$  在  $[a, b]$  上有连续  $n$  阶导数, 且  $f(a) = f'(a) = \dots = f^{(n-1)}(a) = 0$ ,  $f^{(n)}(x) > 0$  (当  $x \in (a, b)$  时), 则
+
+\[
+f(x) = \frac{f^{(n)}(\xi)}{n!} (x-a)^n > 0 \text{ (当 } x \in (a, b] \text{ 时).}
+\]
+
+利用此原理, 可以证明一些不等式.
+
+\BookExample*{3.4.3} 求证  $\frac{\tan x}{x} > \frac{x}{\sin x}$ ,  $\forall x \in \left(0, \frac{\pi}{2}\right)$ . (上海师范大学)
+
+\BookLead{证} 原式等价于  $f(x) \equiv \sin x \cdot \tan x - x^2 > 0$ . 因  $f(0) = f'(0) = f''(0) = 0$ ,
+
+\[
+f'''(x) = \sin x(5\sec^2 x - 1) + 6\sin^3 x \sec^4 x > 0,
+\]
+
+故  $f(x) > 0$  ( $x \in \left(0, \frac{\pi}{2}\right)$ ). 原式获证.
+
+\BookLead{练习} 试用此证法证明下章\BookLink{ex:4.3.19}{例 4.3.19}中的两个不等式。

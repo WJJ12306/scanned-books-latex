@@ -1,0 +1,56 @@
+\SourcePage{559}{541}
+\BookLead{※回答方式 4} (P. du Bois Reymond 定理) 三角级数
+
+\[
+\frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx)
+\]
+
+若收敛于有界可积函数,那么此级数必是  $s(x)$  的 Fourier 级数,下式成了 Fourier 展开式
+
+\[
+s(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx).
+\]
+
+(注 此定理被 C. J. de la Vallée Poussin 作了推广;收敛到无界,绝对可积函数也行.)
+
+因此  $a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} S(x) \cos nx dx = \alpha_n \ (n = 0, 1, 2, \dots).$ 
+
+同理,有  $b_n = \beta_n \ (n = 1, 2, \dots).$ 
+
+\BookLead{注} 第 3,4 两种回答的详细证明,可参看菲赫金哥尔茨的《微积分学教程》第三卷第三分册 732 小节.
+
+\BookLead{※回答方式 5} (应用 Fejér 定理.) 已知\BookLink{eq:5.4.32:1}{式（1）}的和函数为  $S(x)$ , 即  $\forall x$ , 级数的部分和:  $S_n(x) \rightarrow S(x) \ (n \rightarrow \infty)$  时, 因此有
+
+\[
+\sigma_n(x) = \frac{S_1(x) + S_2(x) + \dots + S_n(x)}{n} \rightarrow S(x) \ (n \rightarrow \infty).
+\]
+
+题称 $f(x),g(x)$ 有 Fourier 级数。按 Fejér 定理，$f$ 的 Fourier 部分和的 Cesàro 平均在 $f$ 的连续点收敛到 $f(x)$。对 Riemann 可积的 $f$，不连续点成零测集，故 $f=S$ 几乎处处。若 $f$ 只是绝对可积，可用 Fejér 平均在 $L^1$ 中趋于 $f$，与逐点极限 $S$ 合用，由 Fatou 引理得 $\int|f-S|=0$。因此
+
+\[
+a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \cos nx dx = \frac{1}{\pi} \int_{-\pi}^{\pi} S(x) \cos nx dx.
+\]
+
+同理有  $\alpha_n = \frac{1}{\pi} \int_{-\pi}^{\pi} g(x) \cos nx dx = \frac{1}{\pi} \int_{-\pi}^{\pi} S(x) \cos nx dx.$ 
+
+于是有  $a_n = \alpha_n \ (n = 0, 1, 2, \dots).$ 
+
+类似可证  $b_n = \beta_n \ (n = 1, 2, \dots).$ 
+
+\BookLead{注} Fejér 定理的证明可参看何琛,史济怀,徐森林的《数学分析》第三册;或常庚哲,史济怀的《数学分析教程》下册.
+
+第 5 个回答,虽然简洁明了,但“不连续点最多是一个零测集,对积分值没有影响”是实变函数的知识,超出平常数学分析课程范围.
+
+\BookUnit{5.4}
+
+\BookExercise[\BookPrintMark{☆}\,]{5.4.1} 设  $\frac{a_0}{2} + \sum_{k=1}^{\infty} (a_k \cos kx + b_k \sin kx)$  在  $[-\pi, \pi]$  上一致收敛,试证它必是  $[-\pi, \pi]$  上其和函数的 Fourier 级数.(西北师范大学)
+
+\BookLead{提示} 用 $\tilde a_n,\tilde b_n$ 表示和函数的 Fourier 系数,利用逐项积分,容易验证  $\tilde a_n=a_n,\tilde b_n=b_n$ .
+
+\BookExercise[\BookPrintMark{☆}\,]{5.4.2} 设  $f(x) = \begin{cases} 0, & -\pi \leq x < 0, \\ 1, & 0 \leq x \leq \pi, \end{cases}$ 
+
+1) 求  $f(x)$  的 Fourier 级数;
+2) 这级数收敛吗? 收敛于  $f(x)$  吗? 为什么?
+3) 这级数在区间  $(-\pi, \pi)$  里一致收敛吗? 为什么?(厦门大学)
+
+\BookLead{提示} 直接用公式和收敛定理.

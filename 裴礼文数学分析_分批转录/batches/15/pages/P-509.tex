@@ -1,0 +1,41 @@
+\SourcePage{509}{491}
+\BookLead{解} II 令  $f(x) = \sum_{n=0}^{\infty} \frac{(-1)^n x^{n+2}}{(n+1)(n+2)}$ , 则
+
+\[
+f(0) = f'(0) = 0, f''(x) = \sum_{n=0}^{\infty} (-1)^n x^n = \frac{1}{1+x}.
+\]
+
+故  $f'(x) = \int_0^x \frac{dt}{1+t} = \ln(1+x)$ , 从而
+
+\[
+f(x) = \int_0^x \ln(1+t) dt = x \ln(1+x) + \ln(1+x) - x.
+\]
+
+\BookLead{\textsuperscript{new}练习} 级数的求和:  $\sum_{n=1}^{\infty} \frac{(-1)^{n-1}(n+2)}{n(n+1)}$ . (南开大学) 《3ln 2-1》
+
+\BookLead{提示} (拆分法)  $\frac{n+2}{n(n+1)} = \frac{2}{n} - \frac{1}{n+1}$ . 再用  $\ln(1+x)$  的 Taylor 展式或用逐项积分、逐项微分的方法.
+
+\[
+\begin{aligned} \text{再提示}\quad\sum_{n=1}^{\infty} \frac{(-1)^{n-1}(n+2)}{n(n+1)} &= 2 \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n} - \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{(n+1)} \\ &= 2 \ln 2 + \sum_{k=2}^{\infty} \frac{(-1)^{k-1}}{k} = 3 \ln 2 - 1. \end{aligned}
+\]
+
+或令  $f(x) = \sum_{n=1}^{\infty} \frac{(-1)^{n-1}(n+2)}{n(n+1)} x^{n+1}$ , 则  $\int_0^x f(t) dt = x^2 \ln(1+x) + x \ln(1+x) - x^2$ .
+
+从而 原式 =  $[x^2 \ln(1+x) + x \ln(1+x) - x^2]' \Big|_{x=1} = 3 \ln 2 - 1$ .
+\BookExample{5.3.19} 证明对任一正整数  $k$ ,  $\sum_{n=1}^{\infty} \frac{n^k}{n!}$  是  $e$  的整数倍. (北京理工大学)
+
+\BookLead{分析} 要证明  $\sum_{n=1}^{\infty} \frac{n^k}{n!}$  是  $e$  的整数倍, 关键在于求级数的和, 为此我们考虑对应的幂级数  $f(x) = \sum_{n=1}^{\infty} \frac{n^k}{n!} x^n$ . 若能求出  $f(x)$ , 令  $x=1$  就可得原级数的和(此幂级数收敛半径 =  $+\infty$ ). 求  $f(x)$  的困难在于通项的分子里有因子  $n^k$  (否则  $\sum_{n=1}^{\infty} \frac{1}{n!} x^n = e^x - 1$ ). 为了消去  $n^k$ , 将此级数先乘  $\frac{1}{x}$  再逐项积分, 这么做一次, 分子就消了一个因子  $n$ ; 反复做  $k$  次, 便可消去  $n^k$ .
+
+\BookLead{证} 记  $f(x) = \sum_{n=1}^{\infty} \frac{n^k}{n!} x^n \left( R = \lim_{n \rightarrow \infty} \left| \frac{a_n}{a_{n+1}} \right| = +\infty \right)$ , 则
+
+\[
+\begin{aligned}
+\int_0^x\frac1t f(t)\,dt&=\int_0^x\left(\sum_{n=1}^\infty \frac{n^k}{n!}t^{n-1}\right)\,dt\\&=\sum_{n=1}^{\infty} \frac{n^k}{n!} \int_0^x t^{n-1} dt = \sum_{n=1}^{\infty} \frac{n^{k-1}}{n!} x^n.
+\end{aligned}
+\]
+
+反复这么做 $k$ 次，得（$k=1$ 时只取 $\int_0^x f(t)/t\,dt$）
+
+\[
+\int_0^x \frac{1}{t_{k-1}} dt_{k-1} \int_0^{t_{k-1}} \frac{1}{t_{k-2}} dt_{k-2} \cdots \int_0^{t_1}\frac1t f(t)\,dt = \sum_{n=1}^{\infty} \frac{1}{n!} x^n = e^x - 1.
+\]

@@ -1,0 +1,57 @@
+\SourcePage{870}{852}
+$3^\circ$  当原点位于边界  $\Sigma$  上时,证法与  $2^\circ$  类似. 这时右端曲面积分也是反常积分,等于用小球挖去奇点之后所剩曲面上积分的极限(令小球半径  $\epsilon \rightarrow 0^+$ ). 此步证明留给读者.
+
+\BookExample{7.5.13} 设 $S$ 是以曲线 $L$ 为边界的紧致定向光滑曲面，$L$ 取与 $S$ 相容的方向，$(\xi,\eta,\zeta)\notin S$，
+\[
+F(\xi,\eta,\zeta)=\iint_S\frac{(\xi-x)\,dy\,dz+(\eta-y)\,dz\,dx+(\zeta-z)\,dx\,dy}{r^3},\BookTag{ex:7.5.13}{1}
+\]
+其中 $r=\sqrt{(\xi-x)^2+(\eta-y)^2+(\zeta-z)^2}$。证明
+\[
+\left.\begin{aligned}
+\frac{\partial F}{\partial\xi}&=\int_L\frac{(z-\zeta)\,dy-(y-\eta)\,dz}{r^3},\\
+\frac{\partial F}{\partial\eta}&=\int_L\frac{(x-\xi)\,dz-(z-\zeta)\,dx}{r^3},\\
+\frac{\partial F}{\partial\zeta}&=\int_L\frac{(y-\eta)\,dx-(x-\xi)\,dy}{r^3}.
+\end{aligned}\right\}\BookTag{ex:7.5.13}{2}
+\]
+
+\BookLead{证}
+\[
+\begin{aligned}
+\frac{\partial F}{\partial\xi}&=\iint_S\frac{\partial}{\partial\xi}\left(\frac{\xi-x}{r^3}\right)dy\,dz\\
+&\quad+\iint_S\left[\frac{\partial}{\partial\xi}\left(\frac{\eta-y}{r^3}\right)dz\,dx+
+\frac{\partial}{\partial\xi}\left(\frac{\zeta-z}{r^3}\right)dx\,dy\right].\text{\textsuperscript{\BookCircled{①}}}
+\end{aligned}\BookTag{ex:7.5.13}{3}
+\]
+\footnotetext[1]{跟定积分一样，曲面积分等也可建立起积分号下求导的理论。}
+但
+\[
+\begin{aligned}
+\frac{\partial}{\partial\xi}\left(\frac{\xi-x}{r^3}\right)&=\frac1{r^3}-3\frac{(\xi-x)^2}{r^5}=\frac1{r^3}-3\frac{r^2-(\eta-y)^2-(\zeta-z)^2}{r^5}\\
+&=\left[-\frac1{r^3}+\frac{3(\eta-y)^2}{r^5}\right]-\left[\frac1{r^3}-\frac{3(\zeta-z)^2}{r^5}\right]\\
+&=\frac{\partial}{\partial y}\left(-\frac{y-\eta}{r^3}\right)-\frac{\partial}{\partial z}\left(\frac{z-\zeta}{r^3}\right),
+\end{aligned}
+\]
+\[
+\frac{\partial}{\partial\xi}\left(\frac{\eta-y}{r^3}\right)=-3\frac{\eta-y}{r^5}(\xi-x)
+=-\frac{\partial}{\partial x}\left(\frac{\eta-y}{r^3}\right)=\frac{\partial}{\partial x}\left(\frac{y-\eta}{r^3}\right).
+\]
+同理，$\frac{\partial}{\partial\xi}\left(\frac{\zeta-z}{r^3}\right)=\frac{\partial}{\partial x}\left(\frac{z-\zeta}{r^3}\right)$。因此
+\[
+\begin{aligned}
+\frac{\partial F}{\partial\xi}
+&=\iint_S\left[\frac{\partial}{\partial y}\left(-\frac{y-\eta}{r^3}\right)-\frac{\partial}{\partial z}\left(\frac{z-\zeta}{r^3}\right)\right]dy\,dz\\
+&\quad+\iint_S\left[\frac{\partial}{\partial x}\left(\frac{y-\eta}{r^3}\right)dz\,dx+
+\frac{\partial}{\partial x}\left(\frac{z-\zeta}{r^3}\right)dx\,dy\right]\\
+&=\iint_S\begin{vmatrix}
+dy\,dz&dz\,dx&dx\,dy\\
+\frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\
+0&\frac{z-\zeta}{r^3}&-\frac{y-\eta}{r^3}
+\end{vmatrix}
+\stackrel{\text{\BookLink{eq:sec:7.4:stokes:A}{Stokes 公式}}}{=}\int_L\frac{(z-\zeta)\,dy-(y-\eta)\,dz}{r^3}.
+\end{aligned}
+\]
+类似可证\BookLink{eq:ex:7.5.13:2}{(2)}中其余两式。
+
+\BookHeading{四、四种重要的向量场}
+
+作为本书的结束，我们来讨论保守场、有势场、无旋场、管量场的关系，以及它们

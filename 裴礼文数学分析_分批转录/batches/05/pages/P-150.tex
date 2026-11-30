@@ -1,0 +1,56 @@
+\SourcePage{150}{132}
+\phantomsection\label{part:2.2.12:1}1）  $f(x) = f_1(x)$  (当  $x \in E_1$  时);
+
+\phantomsection\label{part:2.2.12:2}2）  $f(x)$  在  $E$  上连续. 特别  $E$  为有界集合时,  $f(x)$  在  $E$  上一致连续.
+
+\BookLead{证} 证明的思路如下:已知对任意  $x_0 \in E$ , 可取出序列  $\{x_n\} \subset E_1$ , 使得  $x_n \rightarrow x_0$ . 我们来证明  $\lim_{n \rightarrow \infty} f_1(x_n)$  存在, 且极限值与  $\{x_n\}$  的取法无关, 函数  $f(x)$ :
+
+\[
+f(x_0) \equiv \lim_{n \rightarrow \infty} f_1(x_n)
+\]
+
+在  $E$  上被逐点确定. 然后证明此函数在  $E$  上满足条件 \BookLink{part:2.2.12:1}{1）} 和 \BookLink{part:2.2.12:2}{2）}, 并且符合此条件的函数是唯一的. 具体地说:
+
+\phantomsection\label{proof:2.2.12:1}$1^\circ$ 已知  $\forall x_0 \in E, \exists x_n \in E_1 (n = 1, 2, \dots)$ , 使得  $x_n \rightarrow x_0 (n \rightarrow \infty)$ . 现证  $\{f_1(x_n)\}$  收敛. 事实上, 由于  $f_1(x)$  在  $E_1$  上一致连续:  $\forall \varepsilon > 0, \exists \delta > 0$ , 当  $x', x'' \in E_1, |x' - x''| < \delta$  时, 有  $|f_1(x') - f_1(x'')| < \varepsilon$ . 由  $\{x_n\}$  的收敛性, 对此  $\delta > 0, \exists N > 0$ , 当  $m, n > N$  时, 有  $|x_m - x_n| < \delta$ , 从而  $|f_1(x_m) - f_1(x_n)| < \varepsilon$ . 故  $\{f_1(x_n)\}$  收敛.
+
+2° 另设  $x'_n \in E_1 (n = 1, 2, \dots), x'_n \rightarrow x_0 (n \rightarrow \infty)$ , 需证  $\lim_{n \rightarrow \infty} f_1(x'_n) = \lim_{n \rightarrow \infty} f_1(x_n)$ . 但这是明显的, 否则令  $\tilde{x}_{2n} = x_n$  及  $\tilde{x}_{2n-1} = x'_n (n = 1, 2, \dots)$ , 有  $\tilde{x}_n \in E_1, \tilde{x}_n \rightarrow x_0$  使得  $\{f_1(\tilde{x}_n)\}$  发散, 这与 \BookLink{proof:2.2.12:1}{$1^\circ$} 的结论矛盾.
+
+至此, 我们可以在  $E$  上逐点定义函数
+
+\begin{equation*}
+f(x_0)\equiv\lim_{n\to\infty} f_1(x_n)\quad(\forall x_0\in E),
+\BookTag{2.2.12}{1}
+\end{equation*}
+
+其中  $\{x_n\}$  是  $E_1$  中任意一个趋于  $x_0$  的序列.
+
+3° 我们来证明  $f(x)$  满足条件 \BookLink{part:2.2.12:1}{1）}、\BookLink{part:2.2.12:2}{2）}. 事实上,  $\forall x \in E_1$ , 只要令  $x_n \equiv x (n = 1, 2, \dots)$ , 则
+
+\[
+f(x) = \lim_{n \rightarrow \infty} f_1(x_n) = f_1(x).
+\]
+
+这就证明了\BookLink{part:2.2.12:1}{条件 1）}.
+
+为了证明  $f(x)$  适合\BookLink{part:2.2.12:2}{条件 2）}, 我们只要证明:“ $f(x)$  在  $E$  的任何有界子集  $F \subset E$  上一致连续.” 这是因为, 对于任意  $x_0 \in E$ , 可取有界子集 $F=E\cap(x_0-1,x_0+1)$ , 既然  $f$  在  $F$  上一致连续, 自然  $f$ 相对于 $E$ 在 $x_0$ 处连续. 然后由  $x_0$  的任意性, 知  $f$  在  $E$  上处处连续. 其次, 若  $E$  本身为有界集合, 则可令  $F = E$ , 便知  $f$  在  $E$  上一致连续. 剩下的问题在于证明  $f(x)$  在  $F$  上一致连续. 即要证明:  $\forall \varepsilon > 0, \exists \delta > 0$ , 当  $x', x'' \in F, |x' - x''| < \delta$  时, 有  $|f(x') - f(x'')| < \varepsilon$ . 实际上, 已知  $f_1(x)$  在  $E_1$  上一致连续, 所以  $\forall \varepsilon > 0, \exists \delta_1 > 0$ , 当  $x', x'' \in E_1, |x' - x''| < \delta_1$  时, 有
+
+\begin{equation*}
+|f_1(x')-f_1(x'')|<\frac{\varepsilon}{3}.
+\BookTag{2.2.12}{2}
+\end{equation*}
+
+今取  $\delta = \frac{\delta_1}{3}$ , 可以证明这时若  $x', x'' \in F, |x' - x''| < \delta$ , 则有  $|f(x') - f(x'')| < \varepsilon$ . 因为对  $x', x'' \in F, \exists x'_n, x''_n \in E_1 (n = 1, 2, \dots)$ , 使得  $x'_n \rightarrow x', x''_n \rightarrow x''$  (当  $n \rightarrow \infty$  时),  $f(x') = \lim_{n \rightarrow \infty} f_1(x'_n)$ ,  $f(x'') = \lim_{n \rightarrow \infty} f_1(x''_n)$ .
+
+从而对于  $\varepsilon > 0$  与  $\delta_1 > 0$ ,  $\exists n_0$  (充分大) 使得  $|x'_{n_0} - x'| < \frac{\delta_1}{3}$ ,  $|x''_{n_0} - x''| < \frac{\delta_1}{3}$ ,
+
+\[
+|f(x') - f_1(x'_{n_0})| < \frac{\varepsilon}{3}, |f(x'') - f_1(x''_{n_0})| < \frac{\varepsilon}{3}.
+\]
+
+故  $|x'_{n_0} - x''_{n_0}| \leq |x'_{n_0} - x'| + |x' - x''| + |x'' - x''_{n_0}| < \frac{\delta_1}{3} + \frac{\delta_1}{3} + \frac{\delta_1}{3} = \delta_1$ .
+
+于是由\BookLink{eq:2.2.12:2}{式（2）}, 有  $|f_1(x'_{n_0}) - f_1(x''_{n_0})| < \frac{\varepsilon}{3}$ . 因此
+
+\[
+|f(x') - f(x'')| \leq |f(x') - f_1(x'_{n_0})| + |f_1(x'_{n_0}) - f_1(x''_{n_0})| + |f_1(x''_{n_0}) - f(x'')|
+\]

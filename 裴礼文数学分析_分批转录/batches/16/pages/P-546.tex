@@ -1,0 +1,43 @@
+\SourcePage{546}{528}
+\[
+\begin{aligned} & \frac{1}{2} \sum_{n=2}^{\infty} b_{n-1} \cos nx + \frac{1}{2} \sum_{n=1}^{\infty} b_{n+1} \cos nx + \frac{b_1}{2} \quad (\text{记 } b_0 = 0) \\ &= \frac{1}{2} b_1 + \sum_{n=1}^{\infty} \left( \frac{b_{n+1} - b_{n-1}}{2} \cos nx + \frac{a_{n-1} - a_{n+1}}{2} \sin nx \right). \end{aligned}
+\]
+
+此级数实为  $f(x) \sin x$  在  $[-\pi, \pi]$  上的 Fourier 级数。
+
+因为若用  $\alpha_n, \beta_n$  表示  $f(x) \sin x$  的 Fourier 系数, 则
+
+\[
+\begin{aligned} \alpha_0 &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin x \, dx = b_1, \\ \alpha_n &= \frac{1}{\pi} \int_{-\pi}^{\pi} f(x) \sin x \cos nx \, dx \\ &= \frac{1}{2\pi} \int_{-\pi}^{\pi} f(x) \sin(n+1)x \, dx - \frac{1}{2\pi} \int_{-\pi}^{\pi} f(x) \sin(n-1)x \, dx \\ &= \frac{1}{2} (b_{n+1} - b_{n-1}), \quad n = 1, 2, \dots. \end{aligned}
+\]
+
+同理  $\beta_n = \frac{1}{2} (a_{n-1} - a_{n+1}), n = 1, 2, \dots$ 。
+
+\BookExample{5.4.15} 求函数 
+\[
+f(x) \equiv \sum_{n=1}^{\infty} \beta^n \frac{\sin nx}{\sin x}\BookTag{5.4.15}{1}
+\]
+
+的 Fourier 展开式 ( $|\beta| < 1$ )。
+
+\BookLead{解 I} 因  $0 < |x| \leq \frac{\pi}{2}$  时,  $\left| \beta^n \frac{\sin nx}{\sin x} \right| \leq |\beta|^n \frac{\pi n}{2}$ , （用 $|\sin nx|\le n|x|$ 与 $|\sin x|\ge 2|x|/\pi$），且  $\sum_{n=1}^{\infty} |\beta|^n \frac{\pi n}{2}$  收敛, 故级数\BookLink{eq:5.4.15:1}{（1）} 在  $\left[ -\frac{\pi}{2}, \frac{\pi}{2} \right] \setminus \{0\}$  上一致收敛, 从而  $f(x)$  在其上连续, 在  $x = 0$  处为可去间断。
+
+类似可知,  $f(x)$  除在  $x = k\pi (k = 0, \pm 1, \pm 2, \dots)$  处可去间断之外, 其余处处连续,  $f(x)$ 在各可去间断点取连续延拓值后，在 $[-\pi,\pi]$ 上可积. 由式\BookLink{eq:5.4.15:1}{（1）},
+
+\[
+f(x) \sin x = \sum_{n=1}^{\infty} \beta^n \sin nx. \BookTag{5.4.15}{2}
+\]
+
+显然, 级数\BookLink{eq:5.4.15:2}{（2）} 在  $(-\infty, +\infty)$  上一致收敛. 以  $a_n, b_n$  表示  $f(x)$  的 Fourier 系数, 利用\BookLink{ex:5.4.14}{上例}结果, 有  $\frac{1}{2} b_1 = 0$ ,  $\frac{1}{2} (b_{n+1} - b_{n-1}) = 0$ , 从而可知  $b_n = 0 (n = 1, 2, \dots)$ . 又
+
+\[
+\frac{1}{2} (a_{n-1} - a_{n+1}) = \beta^n \BookTag{5.4.15}{3}
+\]
+
+(这是  $\{a_n\}$  中间隔一项的递推关系, 因此下面只要求出  $a_0$ , 便可依次求出  $a_2, a_4, \dots, a_{2m}, \dots$ , 若求出了  $a_1$ , 便可求出  $a_3, a_5, \dots, a_{2m+1}, \dots$ ), 从而  $a_{2n-2}-a_{2n}=2\beta^{2n-1}$。由 Riemann 引理，$a_n\to0$，于是
+
+\[
+a_0 = \sum_{n=1}^{\infty} (a_{2n-2} - a_{2n}) = 2 \sum_{n=1}^{\infty} \beta^{2n-1} = \frac{2\beta}{1 - \beta^2}. \BookTag{5.4.15}{4}
+\]
+
+同理, 由  $a_{2n-1} - a_{2n+1} = 2\beta^{2n}$  得

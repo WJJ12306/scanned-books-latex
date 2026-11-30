@@ -1,0 +1,72 @@
+\SourcePage{777}{759}
+2) 从  $\frac{|x_i|}{a_i} + \frac{|x_n|}{a_n} \leq 1, x_1 \geq 0, \dots, x_n \geq 0$  看出  $x_n$  的变化范围是  $0 \leq x_n \leq a_n$ . 当  $x_n$  固定时,  $x_i$  的变化范围为  $0 \leq x_i \leq a_i \left( 1 - \frac{x_n}{a_n} \right)$ .
+
+\BookLead{解} $S_n(a_1, \dots, a_n)$  的体积
+
+\[
+\begin{aligned} V &= \iint_{S_n} \cdots \int dx_1 \cdots dx_n = 2^n \int_0^{a_n} dx_n \int_0^{a_1 \left( 1 - \frac{x_n}{a_n} \right)} dx_1 \cdots \int_0^{a_{n-1} \left( 1 - \frac{x_n}{a_n} \right)} dx_{n-1} \\ &= 2^n \int_0^{a_n} a_1 \cdots a_{n-1} \left( 1 - \frac{x_n}{a_n} \right)^{n-1} dx_n \\ &= 2^n a_1 \cdots a_{n-1} a_n \int_0^{a_n} (-1) \left( 1 - \frac{x_n}{a_n} \right)^{n-1} d \left( 1 - \frac{x_n}{a_n} \right) = \frac{2^n}{n} a_1 \cdots a_n. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.40}
+\includegraphics[width=.31\linewidth,height=.19\textheight,keepaspectratio]{figures/redrawn/fig-7.2.40.pdf}\\
+{\small 图 7.2.40}
+\end{minipage}
+\end{center}
+
+\BookHeading{b. 变量替换}
+
+\BookLead{要点} 1） 根据积分区域与被积函数选取恰当的变换,使被积函数化简,区域易于定限.
+
+2) 当选好新变量之后,将区域用新变量表示出来,求出新变量的变化范围,确定积分限.
+
+\BookExample{7.2.40} 求  $\iiiint_V \sqrt{\frac{1-x^2-y^2-z^2-u^2}{1+x^2+y^2+z^2+u^2}} dx dy dz du$ , 其中  $V$  为  $x, y, z, u \geq 0, x^2 + y^2 + z^2 + u^2 \leq 1$ .
+
+(北京工业大学)
+
+\BookLead{解 I} (用球坐标.)
+
+\[
+x = r \cos \psi, y = r \sin \psi \cos \varphi, z = r \sin \psi \sin \varphi \cos \theta, u = r \sin \psi \sin \varphi \sin \theta.
+\]
+
+这时
+
+\[
+J = \frac{\partial(x, y, z, u)}{\partial(r, \psi, \varphi, \theta)} = r^3 \sin^2 \psi \sin \varphi, x^2 + y^2 + z^2 + u^2 = r^2,
+\]
+
+\[
+V = \{(r, \psi, \varphi, \theta) \mid 0 \leq \psi \leq \frac{\pi}{2}, 0 \leq \varphi \leq \frac{\pi}{2}, 0 \leq \theta \leq \frac{\pi}{2}, 0 \leq r \leq 1\},
+\]
+
+故原积分
+
+\[
+\begin{aligned} I &= \int_0^{\frac{\pi}{2}} d\theta \int_0^{\frac{\pi}{2}} d\varphi \int_0^{\frac{\pi}{2}} d\psi \int_0^1 \sqrt{\frac{1-r^2}{1+r^2}} r^3 \sin^2 \psi \sin \varphi dr \\ &= \frac{\pi}{2} \int_0^{\frac{\pi}{2}} \sin \varphi d\varphi \int_0^{\frac{\pi}{2}} \sin^2 \psi d\psi \int_0^1 \sqrt{\frac{1-r^2}{1+r^2}} r^3 dr \\
+&=\frac{\pi^2}{16}\int_0^1\sqrt{\frac{1-r^2}{1+r^2}}r^2\,d(r^2) \\ &\overset{r^2=\sin t}{=}\frac{\pi^2}{16} \int_0^{\frac{\pi}{2}} (\sin t - \sin^2 t) dt = \frac{\pi^2}{16} \left( 1 - \frac{\pi}{4} \right). \end{aligned}
+\]
+
+\BookLead{解 II} (用双极坐标,把  $\mathbf{R}^4$  看成  $\mathbf{R}^2 \times \mathbf{R}^2, \mathbf{R}^2$  上采用极坐标变换.) 令
+
+\[
+x = r \cos \theta, y = r \sin \theta, z = \rho \cos \varphi, u = \rho \sin \varphi,
+\]
+
+则
+
+\[
+J = \frac{\partial(x, y, z, u)}{\partial(r, \theta, \rho, \varphi)} = r \rho, x^2 + y^2 + z^2 + u^2 = r^2 + \rho^2,
+\]
+
+\[
+V = \{(r, \theta, \rho, \varphi) \mid 0 \leq \theta \leq \frac{\pi}{2}, 0 \leq \varphi \leq \frac{\pi}{2}, r \geq 0, \rho \geq 0, r^2 + \rho^2 \leq 1\}.
+\]
+
+于是原积分
+
+\[
+I = \iiiint_V \sqrt{\frac{1-r^2-\rho^2}{1+r^2+\rho^2}} r \rho dr d\rho d\theta d\varphi
+\]

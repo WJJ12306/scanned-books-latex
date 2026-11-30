@@ -1,0 +1,74 @@
+\[
+\iiint_V x^{a-1} y^{b-1} z^{c-1} dx dy dz = \frac{1}{a+b+c} \cdot \frac{\Gamma(a) \Gamma(b) \Gamma(c)}{\Gamma(a+b+c)},
+\]
+\SourcePage{786}{768}
+
+其中  $V$  为四面体,  $x \geq 0, y \geq 0, z \geq 0, x+y+z \leq 1$ . (郑州大学)
+
+\BookLead{提示} 可垂直  $z$  轴作截面, 用截面法.
+
+\BookLead{再提示}
+\[
+\begin{aligned}
+\text{左端}&=\int_0^1 dz \iint_{D_z} x^{a-1} y^{b-1} z^{c-1}\,dx\,dy\\
+&=\int_0^1 dz \int_0^{1-z} dx \int_0^{1-x-z} x^{a-1} y^{b-1} z^{c-1}\,dy\\
+&= \frac{1}{b} \int_0^1 z^{c-1} dz \int_0^{1-z} x^{a-1} (1-x-z)^b dx \quad (x=(1-z)u)\\
+&= \frac{1}{b} \int_0^1 z^{c-1} (1-z)^{a+b} dz \int_0^1 u^{a-1} (1-u)^b\,du\\
+&= \frac{1}{b} B(c, a+b+1) \cdot B(a, b+1) = \text{右端}.
+\end{aligned}
+\]
+
+\BookExercise[\ensuremath{\ast\star}\,]{7.2.18} 计算由平面
+
+\[
+3x - y - z = \pm 1, \quad -x + 3y - z = \pm 1, \quad -x - y + 3z = \pm 1
+\]
+
+所围成的体积, 将此结果推广到  $n$  维空间, 它的体积应是多少? （上海交通大学）\hfill\(\dfrac12\)
+
+\BookLead{提示} 可引用新坐标
+
+\[
+\xi = 3x - y - z, \eta = -x + 3y - z, \zeta = -x - y + 3z,
+\]
+
+\[
+J^{-1} = \begin{vmatrix} 3 & -1 & -1 \\ -1 & 3 & -1 \\ -1 & -1 & 3 \end{vmatrix} = 16,
+\]
+
+\[
+V' = \{ (\xi, \eta, \zeta) \mid |\xi| \leq 1, |\eta| \leq 1, |\zeta| \leq 1 \},
+\]
+
+ $n$  维空间
+
+\[
+\begin{aligned} 3x_1 - x_2 - \cdots - x_n &= \pm 1, \\ -x_1 + 3x_2 - \cdots - x_n &= \pm 1, \\ &\dots \dots \dots \\ -x_1 - x_2 - \cdots + 3x_n &= \pm 1, \end{aligned}
+\]
+
+系数矩阵为 $4I-\boldsymbol{1}\boldsymbol{1}^{\mathsf T}$，其中 $\boldsymbol{1}$ 是全 1 列向量。其特征值为 $4-n$（沿 $\boldsymbol{1}$）及 $4$（在正交补上），故 $n\ne4$ 时所围体积
+
+\[
+V=\frac1{4^{n-1}|4-n|}\int_{-1}^1d\xi_1\int_{-1}^1d\xi_2
+\cdots\int_{-1}^1d\xi_n=\frac{2^n}{4^{n-1}|4-n|}\quad(n\ne4).
+\]
+
+当 $n=4$ 时，沿 $\boldsymbol{1}$ 平移不改变所有左端值，所得区域无界，体积为无穷。
+
+\BookExercise{7.2.19} 求曲面  $(x^2 + y^2 + z^2)^3 =a^3xyz$（$a>0$）所围的体积. (中国科学院)
+
+\BookLead{提示} 
+\[
+V = 4 \int_0^{\frac{\pi}{2}} d\theta \int_0^{\frac{\pi}{2}} d\varphi \int_0^{a(\sin^2\varphi\cos\varphi\sin\theta\cos\theta)^{\frac{1}{3}}} r^2 \sin \varphi dr = \frac{a^3}{6}.
+\]
+
+\BookExercise{7.2.20} 求曲面  $(x^2 + y^2 + z^2) = \frac{z}{h} e^{-\frac{z^2}{x^2+y^2+z^2}}$（$h>0$）所围的体积. (河北师范大学)
+
+\BookLead{提示} 
+\[
+V = \int_0^{2\pi} d\theta \int_0^{\frac{\pi}{2}} d\varphi \int_0^{h^{-1} \cos \varphi e^{-\cos^2 \varphi}} r^2 \sin \varphi dr = \frac{1}{27} \pi h^{-3} (1 - 4e^{-3}).
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.21} 求  $xOz$  平面上的圆周  $(x-a)^2 + z^2 = b^2$  ( $0 < b < a$ ) 绕  $z$  轴旋转一周所成闭曲面所包围的体积. (厦门大学)
+
+\BookLead{提示} 可用截面法, 或在  $(x-a)^2 + z^2 \leq b^2$  圆内用二重积分元素法求旋转体体积.

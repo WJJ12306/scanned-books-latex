@@ -1,0 +1,36 @@
+\SourcePage{428}{410}
+因为  $\sum_{k=1}^{\infty} a_k$  收敛, 其部分和有界,  $\{b_k-b\}$  单调趋于零, 根据 Dirichlet 判别法, $\sum_{k=1}^{\infty} a_k (b_k - b)$  收敛; 右端第二项已知  $\sum_{k=1}^n a_k$  收敛, 故  $\sum_{k=1}^{\infty} a_k b_k$  收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.35:1}\textsuperscript{new}\,\textbf{练习 1}\quad 讨论下面级数的敛散性:  $\sum_{n=1}^{\infty} \left(1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n}\right) \frac{\sin nx}{n}$ . (浙江大学)
+
+\BookLead{解} (用 Dirichlet 判别法.) 当  $x=2m\pi$（$m\in\mathbb Z$）时, 级数成为零级数, 当然收敛.
+
+当  $x \neq 2m\pi$  时, 记  $a_k = \sin kx$ , 则
+
+\[
+\begin{aligned} 1^\circ \left| \sum_{k=1}^n a_k \right| &\overset{\text{记}}{=} \left| \sum_{k=1}^n \sin kx \right| \\ & = \left| \left( \sum_{k=1}^n 2 \sin kx \cdot \sin \frac{1}{2}x \right) / \left( 2 \sin \frac{1}{2}x \right) \right| \\ &= \left| \left( \sum_{k=1}^n\left(\cos\frac{2k-1}{2}x-\cos\frac{2k+1}{2}x\right) \right) / \left( 2 \sin \frac{1}{2}x \right) \right| \\ &\leq \frac{1}{\left| \sin \frac{1}{2}x \right|} \quad (\text{当} x \text{ 固定时, 对} n \text{ 保持有界}). \end{aligned}
+\]
+
+ $2^\circ$  (当  $n \rightarrow \infty$  时)  $b_n \overset{\text{记}}{=} \frac{1}{n} \left(1 + \frac{1}{2} + \frac{1}{3} + \cdots + \frac{1}{n}\right) \overset{\text{\BookLink{ex:1.2.11}{例 1.2.11}}}{=} \frac{C + \ln n + \varepsilon_n}{n} \rightarrow 0$  (C 为 Euler 常数). 令 $H_n=1+\frac12+\cdots+\frac1n$。因 $H_n\geq1>\frac{n}{n+1}$，
+\[
+ b_n-b_{n+1}=\frac{H_n-n/(n+1)}{n(n+1)}>0.
+\]
+所以  $b_n \searrow 0$ , 故利用 Dirichlet 判别法知原级数收敛. 证毕.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.35:2}\textsuperscript{new}\,\textbf{练习 2}\quad 设  $\{a_n\}$  和  $\{b_n\}$  是两个有界数列, 满足  $\alpha a_{n+1} + \beta a_n = b_n, n \geq 1$ . 若  $\alpha > \beta > 0$ , 且  $b_n$  单调, 试证  $\{a_n\}$  收敛. (仿华中师范大学)
+
+\BookLead{提示} 因为  $a_{n+1} = -\frac{\beta}{\alpha} a_n + \frac{1}{\alpha} b_n$ , 若记  $q = \frac{\beta}{\alpha}$ , 则  $0 < q < 1$ . 利用数学归纳法或回推法, 易证  $\{a_n\}$  的通项:  $a_{n+1} = \frac{1}{\alpha} \sum_{k=0}^{n-1} (-q)^k b_{n-k} + (-q)^n a_1$  ( $n \geq 1$ ). 再用几何级数控制尾项即得。
+
+\BookLead{证} 回推得
+\[
+\begin{aligned} a_{n+1} &= -q a_n + \frac{1}{\alpha} b_n = -q \left( -q a_{n-1} + \frac{1}{\alpha} b_{n-1} \right) + \frac{1}{\alpha} b_n \\ &= (-q)^2 a_{n-1} + \frac{-q}{\alpha} b_{n-1} + \frac{1}{\alpha} b_n \\ &= (-q)^2 \left( -q a_{n-2} + \frac{1}{\alpha} b_{n-2} \right) + \frac{-q}{\alpha} b_{n-1} + \frac{1}{\alpha} b_n \\ &= (-q)^3 a_{n-2} + \frac{(-q)^2}{\alpha} b_{n-2} + \frac{-q}{\alpha} b_{n-1} + \frac{1}{\alpha} b_n = \cdots \\ &= \frac{1}{\alpha} \sum_{k=0}^{n-1} (-q)^k b_{n-k} + (-q)^n a_1. \end{aligned}
+\]
+
+因 $\{b_n\}$ 单调有界，设其极限为 $b$，并设 $|b_n|\leq M$。上式对每个固定的 $k$ 有 $b_{n-k}\to b$，且从 $k=K$ 起的尾和绝对值至多为 $Mq^K/(1-q)$，与 $n$ 无关。故先对前 $K$ 项取极限，再令 $K\to\infty$，得到
+\[
+\lim_{n\to\infty}a_{n+1}=\frac b\alpha\sum_{k=0}^\infty(-q)^k=\frac{b}{\alpha+\beta}.
+\]
+
+本题在\BookLink{exercise:ex:1.6.9:2}{例 1.6.9 练习 2} 另有完全不同的证法.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.35:3}\textbf{练习 3}\quad 设级数  $\sum_{n=1}^{\infty} a_n$  收敛,  $\sum_{n=1}^{\infty} (b_{n+1} - b_n)$  绝对收敛, 试证级数  $\sum_{n=1}^{\infty} a_n b_n$  也收敛.

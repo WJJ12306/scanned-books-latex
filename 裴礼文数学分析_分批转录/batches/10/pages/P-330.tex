@@ -1,0 +1,50 @@
+\SourcePage{330}{312}
+求证：在 $(0,1)$ 内至少有一点 $\xi$，使得
+\begin{equation*}
+f'(\xi)=-\frac{f(\xi)}{\xi}.
+\BookTag{ex:4.3.43}{2}
+\end{equation*}
+（中国人民大学，重庆大学）
+
+\BookLead{证 I} 由\BookLink{eq:ex:4.3.43:1}{式（1）}和积分中值定理，
+\[
+f(1)=2\int_0^{1/2}xf(x)\,\mathrm{d}x=\eta f(\eta)
+\quad\left(\eta\in\left[0,\frac12\right]\right).
+\]
+函数 $xf(x)$ 在 $[\eta,1]$ 上可应用 Rolle 定理，存在 $\xi\in(\eta,1)$，使得 $(xf(x))'|_{x=\xi}=0$，知\BookLink{eq:ex:4.3.43:2}{式（2）}成立。
+
+\BookLead{证 II} 记 $G(x)=\int_0^x(f(1)-tf(t))\,\mathrm{d}t$，有 $G(0)=G(\frac12)=0$。对 $G(x)$ 应用 Rolle 定理，存在 $\eta\in(0,\frac12)$，使得 $G'(\eta)=f(1)-\eta f(\eta)=0$。同上，再在 $[\eta,1]$ 上对 $xf(x)$ 应用 Rolle 定理，得 $\xi\in(\eta,1)$ 使得 $f(\xi)+\xi f'(\xi)=0$，即\BookLink{eq:ex:4.3.43:2}{式（2）}成立。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:mean1:1}\textsuperscript{new}\,\textbf{练习 1}\quad
+设 $f(x)$ 在区间 $[0,1]$ 上连续，在 $(0,1)$ 上可导，满足 $f(1)=2\int_0^{1/2}e^{1-x^2}f(x)\,\mathrm{d}x$。求证：存在一点 $\xi\in(0,1)$ 使得 $f'(\xi)=2\xi f(\xi)$。（北京大学）
+
+\BookLead{提示} 一方面，利用积分中值定理，有
+\[
+\int_0^{1/2}e^{1-x^2}f(x)\,\mathrm{d}x
+=\frac12e^{1-\eta^2}f(\eta),\qquad \eta\in\left(0,\frac12\right).
+\]
+另一方面，
+\[
+2\int_0^{1/2}e^{1-x^2}f(x)\,\mathrm{d}x=f(1)=\left.e^{1-x^2}f(x)\right|_{x=1}.
+\]
+因此，在 $[\eta,1]$ 上可对 $e^{1-x^2}f(x)$ 应用 Rolle 定理，得 $f'(\xi)=2\xi f(\xi)$（$\xi\in(0,1)$）。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:mean1:2}\textsuperscript{new}\,\textbf{练习 2}\quad
+设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内三次可微，并且满足条件：
+\[
+1)\enspace\int_0^{1/4}f(t)\,\mathrm{d}t=\frac14f(0);
+\qquad 2)\enspace\int_{1/4}^1 f(t)\,\mathrm{d}t=\frac34f(1).
+\]
+试证：若 $f(0)=f(1)$，则存在 $\xi\in(0,1)$，使得 $f'''(\xi)=0$。
+
+\BookLead{提示} 利用（强化后的）积分中值定理的\BookLink{eq:sec:4.3:mean1:B}{公式（B）}。由条件 1）、2）可知，分别存在 $\xi_1\in(0,\frac14)$、$\xi_2\in(\frac14,1)$，使得
+\[
+\frac14f(0)=\int_0^{1/4}f(t)\,\mathrm{d}t=\frac14f(\xi_1),\qquad
+\frac34f(1)=\int_{1/4}^1f(t)\,\mathrm{d}t=\frac34f(\xi_2).
+\]
+于是 $f(x)$ 有四个等值点，$f(0)=f(\xi_1)=f(\xi_2)=f(1)$。应用 Rolle 定理，在相邻两等值点之间，导函数有一零点。因此 $f'(x)$ 有至少三个不同的零点，$f'(\eta_1)=f'(\eta_2)=f'(\eta_3)=0$。如此反复应用 Rolle 定理，可得 $f''(x)$ 至少有两个不同的零点 $\zeta_1,\zeta_2\in(0,1)$。最后得到至少一个 $\xi\in(0,1)$ 使得 $f'''(\xi)=0$。
+
+\BookLead{注} 如果不用强化形式，改用\BookLink{eq:sec:4.3:mean1:A}{公式（A）}，则上面第一步里的 $\xi_1$ 和 $\xi_2$ 可能相等：$\xi_1=\frac14=\xi_2$。如此只能得到 $f''(x)$ 的一个零点，得不出 $f'''(x)$ 的零点。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:4.3:mean1:3}\textsuperscript{new}\,\textbf{练习 3}\quad
+设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内二次可微，并且满足条件：

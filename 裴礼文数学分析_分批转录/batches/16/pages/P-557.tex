@@ -1,0 +1,60 @@
+\SourcePage{557}{539}
+\[
+\int_a^b |f(x) - g(x)| dx = 0. \BookTag{5.4.31}{1}
+\]
+
+(北京大学)
+
+\BookLead{证} 分别用  $a_n, b_n; \alpha_n, \beta_n; A_n, B_n$  表示  $f(x), g(x)$  及  $F(x) = f(x) - g(x)$  的 Fourier 系数。
+
+(1) (充分性) 若\BookLink{eq:5.4.31:1}{式（1）}成立,那么
+
+\[
+\begin{aligned} 0 \leq |a_n - \alpha_n| &= \left| \frac{1}{\ell} \int_a^b \left( f(x) \cos \frac{n\pi x}{\ell} - g(x) \cos \frac{n\pi x}{\ell} \right) dx \right| \\ &\leq \frac{1}{\ell} \int_a^b |f(x) - g(x)| dx = 0 \quad \left( \ell = \frac{b-a}{2} \right). \end{aligned}
+\]
+
+推知:  $a_n = \alpha_n \quad (n = 0, 1, 2, \dots)$ 。
+
+同理可证:  $b_n = \beta_n \quad (n = 1, 2, \dots)$ 。
+
+(2) (必要性) 若 Fourier 系数相等,则  $a_n = \alpha_n, b_n = \beta_n$ , 故
+
+\[
+A_n = a_n - \alpha_n = 0, \quad B_n = b_n - \beta_n = 0. \BookTag{5.4.31}{2}
+\]
+
+又因为  $f(x), g(x)$  可积, 故  $f(x) - g(x)$  可积, 可用 Parseval 等式:
+
+\[
+\begin{aligned} 0 \leq \left( \int_a^b |f(x) - g(x)| dx \right)^2 &\stackrel{\text{Schwarz 公式}}{\leq} \left( \int_a^b 1^2 dx \cdot \int_a^b |f(x) - g(x)|^2 dx \right) \\ &\stackrel{\text{\BookLink{eq:5.4.21:1}{Parseval 等式}}}{=} (b-a)\ell\left[ \frac{A_0^2}{2} + \sum_{n=1}^{\infty} (A_n^2 + B_n^2) \right] \stackrel{\text{\BookLink{eq:5.4.31:2}{式（2）}}}{=} 0. \end{aligned}
+\]
+
+因此, \BookLink{eq:5.4.31:1}{式（1）}成立。
+
+\BookNewExample{5.4.32} (Fourier 展开式的唯一性) 在区间  $[-\pi, \pi]$  上, 函数  $f(x)$  和  $g(x)$  分别有 Fourier 级数如下:
+
+\[
+f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx), \BookTag{5.4.32}{1}
+\]
+
+\[
+g(x) \sim \frac{\alpha_0}{2} + \sum_{n=1}^{\infty}(\alpha_n \cos nx + \beta_n \sin nx). \BookTag{5.4.32}{2}
+\]
+
+若两级数都在  $[-\pi, \pi]$  上收敛, 两和函数都在  $[-\pi, \pi]$  上连续并且相等. 问: 对应的系数是否保持相等? 即, 是否  $a_n = \alpha_n \quad (n = 0, 1, 2, \dots), b_n = \beta_n \quad (n = 1, 2, \dots)$ ? 如果成立, 请给出证明; 如果不成立, 加上什么条件就能成立? 请说明理由. (北京大学)
+
+(该题有较大灵活性, 能用不同方式回答, 下面 5 种回答, 仅供参考.)
+
+\BookLead{回答方式 1} （\CJKunderwave{证明：假定两级数都在 $[-\pi,\pi]$ 上一致收敛，则命题成立。}）
+
+用  $S(x)$  表示公共的和函数, 则
+
+\[
+S(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx).
+\]
+
+两端同乘(有界函数)  $\cos nx$ , 仍一致收敛, 且可逐项求积分, 根据三角系的正交性, 得
+
+\[
+a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} S(x) \cos nx dx \quad (n = 0, 1, 2, \dots).
+\]

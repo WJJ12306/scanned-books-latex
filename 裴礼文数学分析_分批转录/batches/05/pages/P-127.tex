@@ -1,0 +1,41 @@
+\SourcePage{127}{109}
+任取一数 $\mu$，使得 $\max\{f(x_1),f(x_3)\}<\mu<f(x_2)$。由介值性知：$\exists\xi_1\in(x_1,x_2)$，$\xi_2\in(x_2,x_3)$，使得
+\[
+f(\xi_1)=\mu=f(\xi_2),
+\]
+如 \BookLink{fig:2.1.2}{图 2.1.2}。这就和 $f$ 是一对一的条件矛盾，故 $f$ 只能严格单调。为了确定起见，下面不妨假设 $f$ 严 $\nearrow$。由介值性，显然 $f$ 的值必填满某区间（可以为无穷区间，但必为开区间！），记为 $J$。
+
+2）因 $f$ 严 $\nearrow$，故 $f^{-1}$ 亦严 $\nearrow$（不然 $\exists y_1<y_2$，使得 $f^{-1}(y_1)\geq f^{-1}(y_2)$，则 $y_1=f[f^{-1}(y_1)]\geq f[f^{-1}(y_2)]=y_2$，矛盾）。$f^{-1}$ 的介值性明显（因 $\forall f^{-1}(y_1)<\xi<f^{-1}(y_2)$，（根据 $f\nearrow$）有 $y_1=f[f^{-1}(y_1)]<f(\xi)<f[f^{-1}(y_2)]=y_2$。记 $\mu=f(\xi)$，则 $f^{-1}(\mu)=\xi$。这即表明，对于任意两值 $f^{-1}(y_1)$ 与 $f^{-1}(y_2)$ 之间的每个值 $\xi$，必存在 $\mu=f(\xi)$ 位于 $y_1$ 与 $y_2$ 之间，使得 $f^{-1}(\mu)=\xi$）。
+
+3）（$f$ 的连续性）如 \BookLink{fig:2.1.3}{图 2.1.3}，
+\[
+\forall x_0\in(a,b),\quad \forall\text{邻域 }(f(x_0)-\varepsilon,f(x_0)+\varepsilon)\overset{\text{记}}=U
+\]
+（因 $f$ 的值域为开区间，故不妨假设 $[f(x_0)-\varepsilon,f(x_0)+\varepsilon]\subset J$）。因 $f^{-1}$ 严 $\nearrow$，所以
+\[
+f^{-1}[f(x_0)-\varepsilon]<x_0<f^{-1}[f(x_0)+\varepsilon].
+\]
+取 $\delta=\min\{x_0-f^{-1}[f(x_0)-\varepsilon],f^{-1}[f(x_0)+\varepsilon]-x_0\}$，记 $V=(x_0-\delta,x_0+\delta)$，由 $f$ 的单调性，知 $f(V)\subset U$。所以 $f$ 在 $(a,b)$ 上连续。
+
+类似可证 $f^{-1}(y)$ 在 $J$ 内连续。
+
+\begin{center}
+\begin{minipage}[t]{.45\textwidth}\centering
+\phantomsection\label{fig:2.1.2}
+\includegraphics[height=4cm]{figures/redrawn/fig-2.1.2.pdf}\par
+图 2.1.2
+\end{minipage}\hfill
+\begin{minipage}[t]{.45\textwidth}\centering
+\phantomsection\label{fig:2.1.3}
+\includegraphics[height=4cm]{figures/redrawn/fig-2.1.3.pdf}\par
+图 2.1.3
+\end{minipage}
+\end{center}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.6}*\enspace\textbf{例 2.1.6}\quad 证明定理：$f(x)$ 在实轴 $X$ 上连续 $\Leftrightarrow$ 任何开集的逆像仍为开集（即：设 $O$ 为 $Y$ 轴上的开集，则 $f^{-1}(O)\overset{\text{定}}=\{x\mid f(x)\in O\}$ 为 $X$ 轴上的开集）{\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{集合 $O$ 被称为开集，指它的每个点皆为内点，即 $\forall x_0\in O$，$\exists\delta>0$，使得 $(x_0-\delta,x_0+\delta)\subset O$。}}。
+
+\BookLead{证} $1^\circ$（$\Rightarrow$）要证 $f^{-1}(O)$ 为 $X$ 轴的开集，即要证明：$\forall x_0\in f^{-1}(O)$，$\exists\delta>0$ 使
+\begin{equation*}
+(x_0-\delta,x_0+\delta)\subset f^{-1}(O).
+\BookTag{2.1.6}{1}
+\end{equation*}

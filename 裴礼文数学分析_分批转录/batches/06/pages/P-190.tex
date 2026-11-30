@@ -1,0 +1,63 @@
+\SourceBoundary{190}{172}%
+在  $F(x)$  下降段即可。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.14}*\,\textbf{例 3.2.14}\quad 证明:若函数  $f(x)$  在  $(0, + \infty)$  内可微,且当 $x\to+\infty$ 时有 $f(x)=o(x)$，则
+\[
+\liminf_{x\to+\infty}|f'(x)|=0.
+\]
+
+\BookLead{证} 要证明  $\liminf_{x\to+\infty}|f'(x)| = 0$ ,只要证明存在序列  $\{\xi_n\} \rightarrow + \infty$ ,使得  $\lim_{n \rightarrow \infty} f'(\xi_n) = 0$ 。为此我们要在任意大的  $\Delta_n > 0$  之右侧,找一根弦,使其斜率
+
+\[
+\left| \frac{f(\beta_n) - f(\alpha_n)}{\beta_n - \alpha_n} \right| < \varepsilon_n,
+\]
+
+其中  $\varepsilon_n$  是任意小量. 事实上,已知  $x \rightarrow + \infty$  时  $f(x) = o(x)$ ,即  $\lim_{x \rightarrow + \infty} \frac{f(x)}{x} = 0$ ,从而  $\forall \alpha > 0$ ,
+
+\[
+\lim_{x \rightarrow + \infty} \frac{f(x) - f(\alpha)}{x - \alpha} = \lim_{x \rightarrow + \infty} \left[ \frac{f(x)}{x} \left( 1 + \frac{\alpha}{x - \alpha} \right) - \frac{f(\alpha)}{x - \alpha} \right] = 0.
+\]
+
+故对每个  $\varepsilon_n = \frac{1}{n}$ ,  $\alpha_n = n$ , 总存在  $\beta_n > \alpha_n$ ,使得
+
+\[
+\left| \frac{f(\beta_n) - f(\alpha_n)}{\beta_n - \alpha_n} \right| < \varepsilon_n = \frac{1}{n}.
+\]
+
+进而由 Lagrange 定理,  $\exists \xi_n \in (\alpha_n, \beta_n)$  使得
+
+\[
+|f'(\xi_n)| = \left| \frac{f(\beta_n) - f(\alpha_n)}{\beta_n - \alpha_n} \right| < \frac{1}{n}.
+\]
+
+问题获证。
+
+\BookHeading{b. 利用有限增量公式导出新的中值公式}
+
+\BookLead{要点} 借助不同的辅助函数,可由有限增量公式
+
+\[
+f(b) - f(a) = f'(\xi)(b - a), \xi \in (a, b)
+\]
+
+导出新的中值公式。
+
+\BookExample*{3.2.15} 设  $f(x)$  在  $[a, b]$  上连续,在  $(a, b)$  内有二阶导数,试证存在  $c \in (a, b)$  使得
+
+\begin{equation*}
+f(b) - 2f\left(\frac{a+b}{2}\right) + f(a) = \frac{(b-a)^2}{4} f''(c).
+\BookTag{ex:3.2.15}{1}
+\end{equation*}
+
+(南开大学)
+
+\BookLead{证} （\BookLink{eq:ex:3.2.15:1}{式（1）}左端）  $f(b) - 2f\left(\frac{a+b}{2}\right) + f(a)$ 
+
+\[
+= \left[ f(b) - f\left(\frac{a+b}{2}\right) \right] - \left[ f\left(\frac{a+b}{2}\right) - f(a) \right]
+\]
+
+\[
+= \left[ f\left(\frac{a+b}{2} + \frac{b-a}{2}\right) - f\left(\frac{a+b}{2}\right) \right] - \left[ f\left(a + \frac{b-a}{2}\right) - f(a) \right].
+\]
+如\BookLink{fig:3.2.4}{图 3.2.4},作辅助函数  $\varphi(x) = f\left(x + \frac{b-a}{2}\right) - f(x)$ ,则

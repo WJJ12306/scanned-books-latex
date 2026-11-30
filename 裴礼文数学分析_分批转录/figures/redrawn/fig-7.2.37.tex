@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=17mm,y=17mm]
+% Representative p=q=1/2 and r^4=3, as a schematic for p,q>0.
+\draw[curve] (0,1)--(1,0);
+\draw[curve] plot[domain=0:1,samples=45] ({\x*\x},{(1-\x)^2});
+\draw[curve] plot[domain=0:1,samples=55] ({3*\x*\x},{3*(1-\x)^2});
+\draw[axis] (-.23,0)--(3.46,0) node[below] {$x$};
+\draw[axis] (0,-.15)--(0,3.28) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\xtick{1}{1}\ytick{1}{1}\xtick{3}{r^{2/p}}\ytick{3}{r^{2/q}}
+\draw[edge line] (.43,.9) node[above left] {$x+y=1$}--(.43,.57);
+\draw[edge line] (.39,.151)--(.79,.23) node[right] {$x^p+y^q=1$};
+\node[above right] at (.52,1.43) {$x^p+y^q=r^2$};
+\end{tikzpicture}
+\end{document}

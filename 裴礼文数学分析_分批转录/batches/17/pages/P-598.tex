@@ -1,0 +1,56 @@
+\SourcePage{598}{580}
+因为 $f(x)$ 在 $[a,b]$ 上连续，存在 $M>0$，使得 $|f(x)|\leq M$（$\forall x\in[a,b]$）。又因 $g$ 在 $y_0$ 处连续，所以 $\forall\varepsilon>0$，$\exists\delta>0$，当 $y\in[c,d]$、$|y-y_0|<\delta$ 时，$|g(y)-g(y_0)|<\varepsilon$。于是
+\[
+\begin{aligned}
+&\left|\frac{\int_a^{x_0}f(t)\,dt\int_{y_0}^y(g(s)-g(y_0))\,ds}
+{\sqrt{(x-x_0)^2+(y-y_0)^2}}\right|\\
+&\leq \left|\frac{\int_a^{x_0}|f(t)|\,dt\int_{y_0}^y|g(s)-g(y_0)|\,ds}
+{\sqrt{(x-x_0)^2+(y-y_0)^2}}\right|\\
+&\leq\frac{M|x_0-a|\cdot\varepsilon|y-y_0|}
+{\sqrt{(x-x_0)^2+(y-y_0)^2}}\leq M(b-a)\varepsilon.
+\end{aligned}
+\]
+类似可证第二项亦趋向零。对于第三项，其绝对值至多为
+\[
+\frac{\|f\|_\infty\|g\|_\infty|x-x_0||y-y_0|}{\sqrt{(x-x_0)^2+(y-y_0)^2}}
+\leq\|f\|_\infty\|g\|_\infty|x-x_0|\longrightarrow0.
+\]故式\BookLink{eq:6.2.17:1}{（1）}趋向零，$F(x,y)$ 可微性获证。
+
+应当指出的是，本例作为试题主要是为了考可微性定义的使用。实际上利用可微函数的乘积定理，本题的结论是明显的。
+
+\BookExample*{6.2.18} 若 $f_x'(x,y)$ 在点 $(x_0,y_0)$ 处存在，$f_y'(x,y)$ 在该点的一个邻域内存在且在该点连续，证明 $f(x,y)$ 在点 $(x_0,y_0)$ 处可微。（吉林大学，辽宁师范大学）
+
+\BookLead{证}
+\[
+\begin{aligned}
+&f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)\\
+&=[f(x_0+\Delta x,y_0+\Delta y)-f(x_0+\Delta x,y_0)]\\
+&\quad+[f(x_0+\Delta x,y_0)-f(x_0,y_0)]\\
+&=f_y'(x_0+\Delta x,y_0+\theta\Delta y)\Delta y
++f_x'(x_0,y_0)\Delta x+\varepsilon_1\Delta x\quad(0<\theta<1)\\
+&=[f_y'(x_0,y_0)+\varepsilon_2]\Delta y+f_x'(x_0,y_0)\Delta x+\varepsilon_1\Delta x\\
+&=f_x'(x_0,y_0)\Delta x+f_y'(x_0,y_0)\Delta y
++\varepsilon_1\Delta x+\varepsilon_2\Delta y,
+\end{aligned}
+\]
+其中 $\varepsilon_1,\varepsilon_2\to0$（当 $\Delta x,\Delta y\to0$ 时）。故 $f$ 在点 $(x_0,y_0)$ 处可微。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:6.2.18:1}\textsuperscript{new}\,\textbf{练习}\quad 设函数 $f:\mathbf R^n\to\mathbf R$，在 $\mathbf R^n\setminus\{\mathbf0\}$ 可微，在 $\mathbf0$ 处连续，$f(\mathbf0)=0$，且 $\lim_{\mathbf x\to\mathbf0}\partial f(\mathbf x)/\partial x_i=0$（$i=1,2,\dots,n$）。试证 $f$ 在 $\mathbf0$ 处可微。（北京大学）
+
+\BookLead{提示} $1^\circ$ 利用导数定义易知
+\[
+f_{x_k}'(\mathbf0)
+=\left.\frac{\partial f(\mathbf x)}{\partial x_k}\right|_{\mathbf x=\mathbf0}
+=0\quad(k=1,\dots,n).\BookTag{6.2.18-exercise}{1}
+\]
+例如，由一元微分中值定理，
+\[
+\begin{aligned}
+f_{x_1}'(\mathbf0)
+&=\lim_{x_1\to0}\frac{f(x_1,0,\dots,0)-f(\mathbf0)}{x_1}\\
+&=\lim_{x_1\to0}f_{x_1}'(\xi_1,0,\dots,0)=0,
+\end{aligned}
+\]
+其中 $\xi_1$ 严格介于 $0$ 与 $x_1$ 之间。
+
+$2^\circ$ 仿\BookLink{ex:6.2.18}{例 6.2.18}，按各坐标逐次取零，对差值作如下分解。

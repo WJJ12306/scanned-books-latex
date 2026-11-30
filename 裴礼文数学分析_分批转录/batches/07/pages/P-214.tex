@@ -1,0 +1,54 @@
+\SourcePage{214}{196}
+\[
+f(x)=\alpha x+\beta\quad\text{（其中 $\alpha,\beta$ 是常数）},
+\]
+且 $\alpha=\frac{f(b)-f(a)}{b-a}$，$\beta=f(a)-a\frac{f(b)-f(a)}{b-a}$。
+
+\BookExercise[*\,]{3.2.35} 设 $f(x)$ 在 $[a, b]$ 上连续, $f(a) < f(b)$ ; 又设对一切 $x \in (a, b), \lim_{t \rightarrow 0} \frac{f(x+t) - f(x-t)}{t}$ 存在, 用 $g(x)$ 表示这一极限值. 试证: 存在 $c \in (a, b)$ , 使得 $g(c) \geq 0$ . (南开大学)
+
+(注意题目未假定导数存在.)
+
+\BookLead{提示} (利用确界定理.) 取 $\mu: f(a) < \mu < f(b)$ , 在 $[a, b]$ 上, 让 $x$ 从 $a$ 点往右移动, 保持 $f(x) \leq \mu$ , 直到不能再前进为止, $x$ 到达它的上确界(记作 $c$ ), 则 $c$ 能满足要求.
+
+\BookLead{证 I} 在常值子区间 $(\alpha, \beta)$ 内, 明显有 $g(x) = 0$ , 问题自明. 下面的讨论将假设在 $(a, b)$ 内无常值子区间. 证明如下:
+
+任取 $\mu: f(a) < \mu < f(b)$ , 作集合 $E = \{x\mid x\in[a,b],\ \forall t\in[a,x],\ f(t)\leq\mu\}$ (意指 $[a, b]$ 内的点要成为 $E$ 的成员, 除要求在此点有 $f(x) \leq \mu$ 外, 还要求在左侧区间 $[a,x]$ 内处处有 $f(t)\leq\mu$ ). 因 $f(a) < \mu$ , 又 $f(x)$ 连续有保号性, 故在 $a$ 的右侧充分小的邻域内处处有 $f(x)<\mu$ . 说明 $E$ 非空; 又 $E \subset [a, b]$ , 知 $E$ 有界. 根据确界定理, 存在 $c=\sup E\in(a,b)$，在 $[a, c]$ 上必有 $f(x) \leq \mu$ ; 在 $c$ 的右邻域至少存在串趋向 $c$ 的数列 $\{x_n = c + h_n\}$ ( $h_n > 0$ ) 使得 $f(x_n) > \mu$ (不然 $E$ 的上确界会更大些), 如上, $f(c - h_n) \leq \mu$ 和 $f(c + h_n) > \mu$ ( $h_n > 0, h_n \searrow 0$ ). 于是
+
+\[
+g(c) = \lim_{n \rightarrow \infty} \frac{f(c + h_n) - f(c - h_n)}{h_n} \geq 0.
+\]
+
+\BookLead{证 II} (对偶地) 将 $E$ 换成 $F = \{x \mid x \in [a, b]: \forall t \in [x, b], f(t) \geq \mu\}$ . 可类似找到欲求的点 $c$ .
+
+\BookLead{注} 若将 $E$ 改写为 $E' = \{x \mid x \in [a, b]: f(x) \leq \mu\}$ 或 $F' = \{x \mid x \in [a, b]: f(x) \geq \mu\}$ , 将会导致错误. 如\BookLink{fig:3.2.6}{图 3.2.6}, 用 $E$ 可得出正确答案: $c = \sup E, \mu = f(c), g(c) > 0$ . 若采用 $E'$ 替代 $E$ , 得到的却是 $c' = \sup E'$ . 因 $f(x)$ 多次振荡, 此时 $c'$ 恰是 $f$ (最后一个) 严格极小值点, 故 $c'$ 处不能保证 $f$ 的对称差 $> 0$ ; $F'$ 情况类似.
+
+\begin{center}
+\phantomsection\label{fig:3.2.6}
+\includegraphics[width=.45\textwidth]{figures/redrawn/fig-3.2.6.pdf}\\
+\small 图 3.2.6
+\end{center}
+
+\BookExercise[\textsuperscript{new}\,*\,]{3.2.36} 设 $f(x)$ 在 $(a, b)$ 上连续, 且 $\forall x \in (a, b)$ , 都有下极限:
+
+\begin{equation*}
+\liminf_{h\to0^+}\frac{f(x+h)-f(x-h)}{2h}\geq0.
+\BookTag{exercise:3.2.36}{1}
+\end{equation*}
+
+求证: $f(x)$ 在 $(a, b)$ 上单调不减. (北京大学)
+
+\BookLead{预备} （对称导数是利用普通极限来定义的，但是本题是下极限。如果想用\BookLink{exercise:3.2.35}{上题}的思想方法，需用下极限定义（新的）对称导数，如下。）
+
+\[
+f_{\mathrm F}^{[\prime]}(x) = \liminf_{h\to0^+} \frac{f(x+h) - f(x-h)}{2h}.
+\]
+
+易证: 若 $f(x)$ 在某点 $x_0$ 可导, 则
+
+\[
+f_{\mathrm F}^{[\prime]}(x_0)=f^{[\prime]}(x_0) = f'(x_0).
+\]
+
+本题只需它与仿射函数相加的性质：若 $\ell(x)=kx+c$，则 $(f+\ell)_{\mathrm F}^{[\prime]}(x)=f_{\mathrm F}^{[\prime]}(x)+k$。
+
+\BookLead{证} 1°(反证法)若命题不成立(即: $f(x)$ 在 $(a, b)$ 上非“单调不减”), 亦即至少存在两点 $\alpha, \beta$ 使得 $a < \alpha < \beta < b$ , 但有 $f(\alpha) > f(\beta)$ . 取实数 $k$ :

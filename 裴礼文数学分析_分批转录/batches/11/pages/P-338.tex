@@ -1,0 +1,73 @@
+\SourcePage{338}{320}
+
+此式：“左端 $\le$ 右端”，且两端是同一数 $\int_a^b|f(t)|\,\mathrm{d}t$，故其中的“$\le$”应改为“$=$”。由于 $f(x)$ 连续，利用积分性质（\BookLink{ex:4.2.12}{例 4.2.12}）知：式\BookLink{eq:exercise:4.3.7:4}{（4）}和\BookLink{eq:exercise:4.3.7:5}{（5）}也应是等号。故
+\begin{equation}
+k(x-a)\overset{x\in[a,c]}{=}|f(x)|\overset{x\in[c,b]}{=}k(b-x)\quad
+\text{（其中 $k\ge0$ 为常数）}.
+\BookTag{exercise:4.3.7}{7}
+\end{equation}
+由此可见，$k\ne0$（因为若 $k=0$，则 $f(x)\equiv0$，与题设矛盾），故只能 $k>0$。说明 $f(x)$ 在 $(a,b)$ 内无零点，因而不会变号。
+
+假设 $f(x)>0$（$f(x)<0$ 类似可证），则
+
+当 $x\in(a,c)$ 时，$f(x)=k(x-a)$，$f'(x)=k$；
+
+当 $x\in(c,b)$ 时，$f(x)=k(b-x)$，$f'(x)=-k$。
+
+这表明：导函数 $f'$ 在中点 $c$ 处有第一类间断，与导数特性矛盾！
+
+或者利用 Lagrange 定理，知
+\[
+\begin{aligned}
+f'_-(c)&=\lim_{h\to0^+}\frac{f(c-h)-f(c)}{-h}
+=\lim_{h\to0^+}\frac{f'(c-\theta_1)(-h)}{-h}=k,\\
+f'_+(c)&=\lim_{h\to0^+}\frac{f(c+h)-f(c)}h
+=\lim_{h\to0^+}\frac{f'(c+\theta_2)h}h=-k
+\qquad(0<\theta_1,\theta_2<h).
+\end{aligned}
+\]
+因此 $f'_-(c)\ne f'_+(c)$，即 $f'(c)$ 不存在，与题设矛盾。证毕。
+
+网上有很多类似的解法，很难说此种解法应归于谁。
+
+\BookLead{类题} 设 $f(x)$ 在 $[a,b]$ 连续，在 $(a,b)$ 内可导，$f\bigl(\frac{a+b}2\bigr)=0$，且 $f(x)$ 不是常数。试证：
+$\exists\,\xi\in(a,b)$，使得 $|f'(\xi)|\ge\frac4{(b-a)^2}|f(b)-f(a)|$。（南开大学）
+
+\textit{校注：按原印题设，此结论不成立。例如取 $[a,b]=[-1/2,1/2]$、$f(x)=x$。另见\BookLink{exercise:4.3.33}{习题 4.3.33}。}
+
+\BookExercise{4.3.8} 将条件 $f(x)\ne0$ 换为 $f''(x)<0$，重新证明\BookLink{ex:4.3.5}{例 4.3.5}。
+
+\BookExercise[*\,]{4.3.9} 证明：对任意正整数 $n$，
+$\int_0^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t<\frac{\pi^2n^2}4$。
+
+\BookLead{证 I} （Gingkuan 和 tian27456 等人的证法。）$n=1$ 时左端为 $\pi^2/8$，只需证明 $n\ge2$ 的情况。令
+\[
+\begin{aligned}
+\int_0^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
+&=\int_0^{\pi/(2n)}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
++\int_{\pi/(2n)}^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t\\
+&\overset{\text{记}}{=}I+J.
+\end{aligned}
+\]
+对 $I$，用数学归纳法易知 $\left|\frac{\sin nx}{\sin x}\right|\le n$，从而 $I\le\frac{n^2\pi^2}8$。
+
+对 $J$，利用 $|\sin nt|\le1$ 及 $\frac2\pi t\le\sin t$（$0\le t\le\frac\pi2$），可得
+$J\le(\frac\pi2)^4\int_{\pi/(2n)}^{\pi/2}t^{-3}\,\mathrm{d}t
+=\frac{(n^2-1)\pi^2}8<\frac{n^2\pi^2}8$。
+
+于是，$\displaystyle\int_0^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t=I+J<\frac{n^2\pi^2}4$。
+
+\BookLead{证 II} （此证由张卫提供，作者：Hansschwarzkpof 等。）以下取 $n\ge2$。取 $c\in(0,\frac\pi2)$，
+\[
+\begin{aligned}
+\int_0^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
+&=\int_0^c t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
++\int_c^{\pi/2}t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t\\
+&\overset{\text{记}}{=}I_1+I_2,
+\end{aligned}
+\]
+其中（利用 $\left|\frac{\sin nx}{\sin x}\right|\le n$）
+\[
+I_1=\int_0^c t\left(\frac{\sin nt}{\sin t}\right)^4\,\mathrm{d}t
+\le n^4\int_0^c t\,\mathrm{d}t=\frac{n^4c^2}2,
+\]

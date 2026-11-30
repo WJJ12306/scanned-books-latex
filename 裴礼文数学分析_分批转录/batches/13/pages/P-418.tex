@@ -1,0 +1,75 @@
+\SourcePage{418}{400}
+$\Phi(x)$  连续、有界(记界为  $M_1 > 0$ ):  $|\Phi(x)| \leq M_1 (\forall x \in \mathbf{R})$ , 则
+
+\[
+|a_n| \leq \frac{1}{n} \int_0^1 e^x |\Phi(nx)| dx \leq \frac{1}{n} M_1 (e-1), \quad a_n^2 \leq \frac{1}{n^2} M_1^2 (e-1)^2.
+\]
+
+而  $\sum_{n=1}^{\infty} \frac{1}{n^2} M_1^2 (e-1)^2 = M_1^2 (e-1)^2 \sum_{n=1}^{\infty} \frac{1}{n^2}$  收敛, 故  $\sum_{n=1}^{\infty} a_n^2$  收敛.
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.22:4}\textsuperscript{new}\,**\,\textbf{练习 4}\quad 设  $\{\alpha_n\}$  及  $\{\delta_n\}$  是两个(非负)无穷实数列, 满足条件:
+
+\[
+(i) \alpha_{n+1} \leq (1 + \delta_n) \alpha_n + \delta_n (n \geq 1); \quad (ii) \sum_{n=1}^{\infty} \delta_n < +\infty.
+\]
+
+试证:
+
+1) 数列  $\left\{ \prod_{i=1}^n (1 + \delta_i) \right\}$  收敛; 2) 数列  $\{\alpha_n\}$  有界; 3) 数列  $\{\alpha_n\}$  收敛. (中国科学院)
+
+\BookLead{分析} 1) 对  $\prod_{i=1}^n (1 + \delta_i)$  取对数, 利用  $\ln(1 + \delta_k) \leq \delta_k$ , 放大求上界. 由  $\left\{ \sum_{k=1}^n \ln(1 + \delta_k) \right\}$  递增有界得收敛.
+
+2) 将条件(i)的不等式改写成  $\alpha_{n+1} + 1 \leq (1 + \delta_n)(\alpha_n + 1)$ , 进行迭代, 推出  $\{\alpha_n\}$  有界.
+
+3) 当  $n$  增大时  $\sup_{k\geq n}|\alpha_k|$  递减有下限, 因此  $\lim_{n\to\infty}\sup_{k\geq n}|\alpha_k|$  存在, 记为  $\alpha$ , 可证:  $\lim_{n \rightarrow \infty} \alpha_n = \alpha$ .
+
+\BookLead{证} 1) 因  $\delta_k \geq 0$ ,  $\sum_{k=1}^n \ln(1 + \delta_k)$  递增, 且  $\sum_{k=1}^n \ln(1 + \delta_k) \leq \sum_{k=1}^n \delta_k \leq \sum_{n=1}^{\infty} \delta_n < +\infty$ , 有上界. 故
+
+\begin{equation}
+\begin{aligned} &\lim_{n \rightarrow \infty} \prod_{k=1}^n (1 + \delta_k) = \lim_{n \rightarrow \infty} e^{\sum_{k=1}^n \ln(1 + \delta_k)}\\ &\quad = e^{\lim_{n \rightarrow \infty} \sum_{k=1}^n \ln(1 + \delta_k)} \overset{\text{极限存在}}{=} \prod_{n=1}^{\infty} (1 + \delta_n) < +\infty. \end{aligned}
+\BookTag{5.1.22.ex4}{1}
+\end{equation}
+
+2) 由已知条件(i)可得
+
+\[
+\begin{aligned} \alpha_{n+1} + 1 &\leq (1 + \delta_n)(\alpha_n + 1) \leq (1 + \delta_n)(1 + \delta_{n-1})(\alpha_{n-1} + 1) \leq \cdots \\ &\leq (\alpha_1 + 1) \prod_{k=1}^n (1 + \delta_k) \leq (\alpha_1 + 1) \prod_{n=1}^{\infty} (1 + \delta_n) \overset{\text{\BookLink{eq:5.1.22.ex4:1}{式（1）}}}{<} +\infty (\forall n \in \mathbf{N}). \end{aligned}
+\]
+
+因此  $\{\alpha_n\}$  有上界:
+
+\begin{equation}
+\exists M > 0: \forall n \in \mathbf{N}, 0 \leq \alpha_n \leq M.
+\BookTag{5.1.22.ex4}{2}
+\end{equation}
+
+3) 因  $\{\alpha_n\}$  有上界,  $\sup_{k\geq n}|\alpha_k| < +\infty$ ; 又  $\sup_{k\geq n}|\alpha_k|$  随  $n$  增加而递减, 而  $\alpha_n \geq 0$ , 从而  $\sup_{k\geq n}|\alpha_k| \geq 0$ .  $\sup_{k\geq n}|\alpha_k|$  递减且有下界, 知  $\lim_{n\to\infty}\sup_{k\geq n}|\alpha_k|$  存在, 记为  $\alpha$  ( $\alpha \geq 0$ ).
+
+记  $\beta_n = \sup_{k\geq n}|\alpha_k|$ , 那么  $\beta_n\searrow\alpha_+: \forall \varepsilon > 0, \exists N > 0,$  当  $n > N$  时, 有
+
+\begin{equation}
+0 \leq \alpha \leq \beta_n < \alpha + \varepsilon.
+\BookTag{5.1.22.ex4}{3}
+\end{equation}
+
+另一方面, 因  $\sum_{n=1}^{\infty} \delta_n < +\infty: \forall \varepsilon > 0, \exists N_1 > 0,$  当  $n > N_1$  时, 有
+
+\begin{equation}
+\left( \sum_{k=n}^{\infty} \delta_k \right) \cdot (M + 1) < \varepsilon.
+\BookTag{5.1.22.ex4}{4}
+\end{equation}
+
+由条件(i):  $\alpha_{n+1} \leq (1 + \delta_n) \alpha_n + \delta_n$  可得  $(\alpha_{n+1} - \alpha_n) \leq \delta_n (\alpha_n + 1) \overset{\text{\BookLink{eq:5.1.22.ex4:2}{式（2）}}}{\leq} \delta_n (M + 1)$ , 即
+
+\begin{equation}
+\alpha_{n+1} - \alpha_n \leq \delta_n (M + 1) (\forall n \in \{1, 2, \dots\}).
+\BookTag{5.1.22.ex4}{5}
+\end{equation}
+
+当  $m > n > N_1$  时, 将\BookLink{eq:5.1.22.ex4:5}{不等式（5）}从  $n$  至  $(m - 1)$  相加, 得
+
+\[
+\alpha_m - \alpha_n \leq \left( \sum_{k=n}^{m-1} \delta_k \right) \cdot (M + 1) \leq \left( \sum_{k=n}^{\infty} \delta_k \right) \cdot (M + 1) \overset{\text{\BookLink{eq:5.1.22.ex4:4}{式（4）}}}{<} \varepsilon,
+\]
+
+亦即  $\alpha_m - \varepsilon \leq \alpha_n$ .

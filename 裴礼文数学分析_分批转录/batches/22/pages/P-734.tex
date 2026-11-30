@@ -1,0 +1,65 @@
+\SourceBoundary{734}{716}
+\[
+\begin{aligned}
+I_1&=\frac{1}{2h^2}\int_{-h}^0 d\eta\int_{-h-\eta}^{h+\eta}(f(x+\xi)-f(x))\,d\xi\\
+&\overset{\substack{\text{令 }\eta=-\eta'\text{，颠倒上、下限}\\\text{再将 }\eta'\text{ 仍记为 }\eta}}{=}
+\frac{1}{2h^2}\int_0^h d\eta\int_{-h+\eta}^{h-\eta}(f(x+\xi)-f(x))\,d\xi=I_2.
+\end{aligned}
+\]
+于是
+\[
+\begin{aligned}
+g(x)-f(x)
+&=2I_2=\frac1{h^2}\int_0^h d\eta\int_{-h+\eta}^{h-\eta}(f(x+\xi)-f(x))\,d\xi\\
+&=\frac1{h^2}\int_0^h d\eta\int_0^{h-\eta}(f(x+\xi)-f(x))\,d\xi\\
+&\quad+\frac1{h^2}\int_0^h d\eta\int_{-h+\eta}^0(f(x+\xi)-f(x))\,d\xi\\
+&=I_3+I_4,
+\end{aligned}
+\]
+（给 $I_4$ 里层的积分，作 $I_1$ 类似的变换。）
+\[
+\begin{aligned}
+I_4&=\frac1{h^2}\int_0^h d\eta\int_{-h+\eta}^0(f(x+\xi)-f(x))\,d\xi\\
+&\overset{\substack{\text{令 }\xi=-\xi'\\\text{变换后再将 }\xi'\text{ 写作 }\xi}}{=}
+\frac1{h^2}\int_0^h d\eta\int_0^{h-\eta}(f(x-\xi)-f(x))\,d\xi.
+\end{aligned}
+\]
+代入上式，合并得
+\[
+\begin{aligned}
+|g(x)-f(x)|
+&\leq \frac1{h^2}\int_0^h d\eta\int_0^{h-\eta}
+ |f(x+\xi)+f(x-\xi)-2f(x)|\,d\xi\\
+&=\frac1h\int_0^{h-\eta^*}|f(x+\xi)+f(x-\xi)-2f(x)|\,d\xi\\
+&\hspace{2em}\text{（利用第一积分中值定理，}\exists\eta^*:\ 0<\eta^*<h\text{）}\\
+&=|f(x+\xi^*)+f(x-\xi^*)-2f(x)|\frac{h-\eta^*}h\\
+&\hspace{2em}\text{（利用第一积分中值定理，}\exists\xi^*:\ 0<\xi^*<h-\eta^*<h\text{）}\\
+&\leq |f(x+\xi^*)+f(x-\xi^*)-2f(x)|\\
+&\leq\sup_{\substack{-\infty<x<+\infty\\0<\xi^*<h}}
+ |f(x+\xi^*)+f(x-\xi^*)-2f(x)|=\omega_2(f,g),
+\end{aligned}
+\]
+亦即 $\|g-f\|=\sup_{-\infty<x<+\infty}|g(x)-f(x)|\leq\omega_2(f,g)$。证毕。
+
+\BookHeading{c. 二重积分的计算}
+
+这里讨论二重积分与累次积分的相互转换、对称性的利用、分区域积分及换元问题。
+
+\BookHeading{二重积分化为累次积分}
+
+\BookLead{要点} 设 $f(x,y)$ 在 $xOy$ 平面有界闭区域 $D$ 上有定义，且下面出现的积分都存在，则
+
+1）如\BookLink{fig:7.2.3}{图 7.2.3}，当
+\[
+D_1=\{(x,y)\mid a\leq x\leq b,\,y_1(x)\leq y\leq y_2(x)\} \BookTag{sec:7.2:iterated}{A}
+\]
+（称为 $x$-型区域）时，
+\[
+\iint_{D_1}f(x,y)\,dx\,dy=\int_a^b dx\int_{y_1(x)}^{y_2(x)}f(x,y)\,dy. \BookTag{sec:7.2:iterated}{B}
+\]
+
+2）当
+\[
+D_2=\{(x,y)\mid c\leq y\leq d,\,x_1(y)\leq x\leq x_2(y)\} \BookTag{sec:7.2:iterated}{C}
+\]
+

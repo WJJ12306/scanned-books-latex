@@ -1,0 +1,85 @@
+\SourceBoundary{732}{714}
+径趋向零。小矩形的面积为
+\[
+\frac{(b-a)(d-c)}{n^2}\equiv\frac{\Delta}{n^2}.
+\]
+若能证明 $\sum_{i,j=1}^n \omega_{ij}\dfrac{\Delta}{n^2}\to 0\ (n\to\infty)$，则 $f$ 在 $D$ 上可积。
+
+注意到 $f$ 分别关于 $x,y$ 递增，所以在每个小矩形上 $\omega_{ij}=f(x_i,y_j)-f(x_{i-1},y_{j-1})$，
+\[
+\sum_{i,j=1}^n \omega_{ij}\frac{\Delta}{n^2}
+=\frac{\Delta}{n^2}\sum_{i,j=1}^n \bigl(f(x_i,y_j)-f(x_{i-1},y_{j-1})\bigr).
+\]
+相加时，$D$ 内部每个网点上，值 $f(x_i,y_j)$ 各取了两次，一正一负，被消去，只剩下边界网点之值。因此
+\[
+\sum_{i,j=1}^n \omega_{ij}\frac{\Delta}{n^2}
+=\frac{\Delta}{n^2}
+\left[\sum_{i=1}^n\bigl(f(x_i,y_n)-f(x_0,y_{i-1})\bigr)
++\sum_{i=1}^{n-1}\bigl(f(x_n,y_i)-f(x_i,y_0)\bigr)\right].
+\]
+但
+\[
+\begin{aligned}
+f(x_i,y_n)-f(x_0,y_{i-1})&\leq f(x_n,y_n)-f(x_0,y_0),\\
+f(x_n,y_i)-f(x_i,y_0)&\leq f(x_n,y_n)-f(x_0,y_0),
+\end{aligned}
+\]
+所以
+\[
+\begin{aligned}
+\sum_{i,j=1}^n \omega_{ij}\frac{\Delta}{n^2}
+&\leq\frac{\Delta}{n^2}[f(x_n,y_n)-f(x_0,y_0)]\,2n\\
+&=2\frac{\Delta}{n}[f(b,d)-f(a,c)]\longrightarrow0\quad(n\to\infty).
+\end{aligned}
+\]
+故 $f$ 在 $D$ 上可积。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.2.2:1}\textsuperscript{new}\,\textbf{练习 1}\quad
+证明：$f(x)$ 在 $[0,1]$ 上可积的充要条件是：$F(x,y)=f(x)$ 在 $[0,1]\times[0,1]$ 上可积。（北京大学）
+
+\BookLead{分析} $F(x,y)=f(x)$ 表明曲面 $z=F(x,y)$ 取值只依赖于 $x$，与 $y$ 无关。当点 $(x,y)$ 在 $xOy$ 平面上平行 $y$ 轴移动时，$z$ 值不变，亦即：$z=F(x,y)$ 可看成曲线 $z=f(x)$ 沿 $y$ 轴方向平行移动生成的柱面。
+
+\BookLead{提示} 作分划
+\[
+\begin{aligned}
+0=x_0<x_1<\cdots<x_n=1,&\quad\text{记 }\Delta x_i\equiv x_i-x_{i-1},\\
+0=y_0<y_1<\cdots<y_m=1,&\quad\text{记 }\Delta y_j\equiv y_j-y_{j-1},
+\end{aligned}
+\]
+则
+\[
+\Delta D_{ij}\equiv\Delta x_i\cdot\Delta y_j.
+\]
+$\Delta D_{ij}$ 上的振幅
+\[
+\begin{aligned}
+\Omega_{ij}
+&\equiv\sup\{F(x,y)\mid(x,y)\in[x_{i-1},x_i]\times[y_{j-1},y_j]\}\\
+&\quad-\inf\{F(x,y)\mid(x,y)\in[x_{i-1},x_i]\times[y_{j-1},y_j]\},
+\end{aligned}
+\]
+对应的
+\[
+\omega_i\equiv\sup\{f(x)\mid x\in[x_{i-1},x_i]\}
+-\inf\{f(x)\mid x\in[x_{i-1},x_i]\}.
+\]
+可见 $\forall i=1,2,\dots,n$，
+\[
+\Omega_{ij}=\omega_i\quad(\forall j=1,2,\dots,m);
+\]
+\[
+\sum_{i,j=1}^{n,m}\Omega_{ij}\Delta D_{ij}
+=\sum_{i=1}^n\sum_{j=1}^m\Omega_{ij}\Delta x_i\Delta y_j
+=\sum_{i=1}^n\left(\omega_i\Delta x_i\sum_{j=1}^m\Delta y_j\right)
+=\sum_{i=1}^n\omega_i\Delta x_i.
+\]
+故
+\[
+\begin{aligned}
+&f(x)\text{ 在 }[0,1]\text{ 上可积}\\
+{}\Longleftrightarrow{}&\lim_{\lambda\to0}\sum_{i=1}^n\omega_i\Delta x_i=0
+\quad\Longleftrightarrow\quad\lim_{\Lambda\to0}\sum_{i,j=1}^{n,m}\Omega_{ij}\Delta D_{ij}=0\\
+{}\Longleftrightarrow{}&F(x,y)=f(x)\text{ 在 }[0,1]\times[0,1]\text{ 上可积}
+\end{aligned}
+\]
+

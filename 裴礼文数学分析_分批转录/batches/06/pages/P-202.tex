@@ -1,0 +1,64 @@
+\SourcePage{202}{184}
+\begin{equation*}
+\leq \frac{1}{2} |e^{-\xi^2} f'(\xi)| + \frac{1}{2} |e^{-\eta^2} f'(\eta)| + \frac{1}{2} |f(0)| \quad (0 < \eta < \xi).
+\BookTag{ex:3.2.31}{2}
+\end{equation*}
+
+因  $e^{-x^2} f'(x)$  有界, 由\BookLink{eq:ex:3.2.31:1}{（1）}、\BookLink{eq:ex:3.2.31:2}{（2）}知  $xe^{-x^2} f(x)$  亦有界.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:3.2.32}\textsuperscript{new}\,\textbf{例 3.2.32}\quad 设  $f(x)$  在  $\mathbf{R}$  上可导, 试证:若  $\lim_{x \rightarrow +\infty} [f(x)+f'(x)]=A\in\mathbb R$ , 则  $\lim_{x \rightarrow +\infty} f(x) = A$ ,  $\lim_{x \rightarrow +\infty} f'(x) = 0$ . (清华大学)
+
+\BookLead{证} ( $e^x$  的妙用)(可参看\BookLink{ex:1.3.21}{例 1.3.21}) 如上面的注 2°所述, 能用 L'Hospital 法则:
+
+\[
+\lim_{x \rightarrow +\infty} f(x) = \lim_{x \rightarrow +\infty} \frac{e^x f(x)}{e^x} \overset{\text{L'Hospital 法则}}{=}\lim_{x\to+\infty}(f(x)+f'(x)) = A.
+\]
+
+因此  $\lim_{x \rightarrow +\infty} f'(x) = \lim_{x \rightarrow +\infty} (f(x) + f'(x) - f(x)) = A - A = 0$ .
+
+\BookLead{注} 本题说明:如果  $f(x)$  可导, 对  $\lim_{x \rightarrow +\infty} \frac{e^x f(x)}{e^x}$  用 L'Hospital 法则, 可将  $\lim_{x \rightarrow +\infty} f(x)$  转化为  $\lim_{x \rightarrow +\infty} [f(x) + f'(x)]$  的极限, 只要后者极限有限, 则
+
+\[
+\lim_{x \rightarrow +\infty} f(x) = \lim_{x \rightarrow +\infty} [f(x) + f'(x)] = A\in\mathbb R,
+\]
+
+且  $\lim_{x \rightarrow +\infty} f'(x) \stackrel{\text{存在}}{\equiv} 0$ ; 倘若极限  $A$  不存在, 原极限待定.
+
+\BookLead{\textsuperscript{new}\,练习 1} 设  $f(x)$  在  $\mathbf{R}$  上有  $n+1$  阶导数, 且  $\lim_{x \rightarrow +\infty} f(x)$  和  $\lim_{x\to+\infty} f^{(n+1)}(x)$  都存在(有限)  （约定 $f^{(0)}(x)\equiv f(x)$） , 试证:  $\lim_{x \rightarrow +\infty} \sum_{k=0}^n (-1)^k f^{(k)}(x) \overset{\text{存在}}{=} \lim_{x \rightarrow +\infty} [f(x) + (-1)^n f^{(n+1)}(x)]$ , 且  $\lim_{x \rightarrow +\infty} \sum_{k=0}^n (-1)^k f^{(k+1)}(x) = 0$ .
+
+\BookLead{提示} 记  $F(x) = \sum_{k=0}^n (-1)^k f^{(k)}(x)$ , 对  $\lim_{x \rightarrow +\infty} \frac{e^x F(x)}{e^x}$  用 L'Hospital 法则:
+
+\[
+\lim_{x \rightarrow +\infty} F(x) = \lim_{x \rightarrow +\infty} [F(x) + F'(x)] \quad (\text{当右边极限存在时, 此等式成立})
+\]
+
+\[
+= \lim_{x \rightarrow +\infty} \left\{ \sum_{k=0}^n (-1)^k f^{(k)}(x) + \left[ \sum_{k=0}^n (-1)^k f^{(k)}(x) \right]' \right\}
+\]
+
+\[
+= \lim_{x \rightarrow +\infty} \sum_{k=0}^n (-1)^k [f^{(k)}(x) + f^{(k+1)}(x)].
+\]
+
+\[
+= \lim_{x \rightarrow +\infty} [f(x) + (-1)^n f^{(n+1)}(x)] \quad (\text{存在}),
+\]
+
+且  $\lim_{x \rightarrow +\infty} F'(x) = \lim_{x \rightarrow +\infty} \left( \sum_{k=0}^n (-1)^k f^{(k)}(x) \right)' = \lim_{x \rightarrow +\infty} \sum_{k=0}^n (-1)^k f^{(k+1)}(x) = 0$ .
+
+\par\noindent\phantomsection\label{ex:3.2.32:practice:2}\textbf{\textsuperscript{new}\,练习 2}\quad 设  $q > 0$ , 若极限  $\lim_{x \rightarrow +\infty} \left[ f(x) + \frac{1}{q} f'(x) \right]$ 存在且有限，证明  $\lim_{x \rightarrow +\infty} f'(x) = 0$ .
+
+\BookLead{证}
+\[
+\lim_{x\to+\infty}f(x)=\lim_{x\to+\infty}\frac{\mathrm e^{qx}f(x)}{\mathrm e^{qx}}
+\overset{\text{L'Hospital 法则}}{=}\lim_{x\to+\infty}\left[f(x)+\frac1qf'(x)\right]
+\]
+存在且有限，故 $\lim_{x\to+\infty}f'(x)=0$。
+
+\par\noindent\phantomsection\label{ex:3.2.32:practice:3}\textbf{\textsuperscript{new}\,*\,*\,练习 3}\quad 设  $f(x)$  在  $\mathbf{R}$  上有三阶导数, 如果  $\lim_{x \rightarrow +\infty} f(x)$  和 $\lim_{x\to+\infty} f'''(x)$  都存在(有限). 试证:  $\lim_{x \rightarrow +\infty} f'(x) = \lim_{x \rightarrow +\infty} f''(x) = \lim_{x \rightarrow +\infty} f'''(x) = 0$ . (中国科学技术大学)
+
+\BookLead{证} 1°  $\lim_{x \rightarrow +\infty} [f(x) - f'(x) + f''(x)]$ 
+
+\[
+= \lim_{x \rightarrow +\infty} \frac{e^x}{e^x} [f(x) - f'(x) + f''(x)]
+\]

@@ -1,0 +1,42 @@
+\SourcePage{229}{211}
+\[
+= \frac{a_k}{k+1} [1 - (1-1)^{k+1}] = \frac{a_k}{k+1},
+\]
+
+故左端 = 右端. 证毕.
+
+\BookHeading{九、符号“ $O$ ”与“ $o$ ”的含义和应用}
+
+\BookLead{要点} 1) 符号“ $f(x) = O(1)$ ”表示在所讨论过程中,“ $f(x)$ 是有界量”,即
+ $\exists M > 0$ ,使得 $|f(x)| \leq M$ (在此过程中保持成立);
+
+符号“ $o(1)$ ”代表在所讨论过程里,它是“无穷小量”. 例如: $\alpha = o(1)$ , 意指: (在所讨论过程里) $\alpha$ 是无穷小量.
+
+2) 在所讨论过程中若 $g(x)\ne0$，则 $f(x) = O(g(x))$ 代表 $\frac{f(x)}{g(x)} = O(1)$ , $f(x) = o(g(x))$ 代表 $\frac{f(x)}{g(x)} = o(1)$ .
+
+\BookNewExample{3.3.19} 设函数 $f$ 在 $(0, +\infty)$ 上可微, 且 $f'(x) = O(x)$ (当 $x \rightarrow +\infty$ 时), 试证: $f(x) = O(x^2)$ (当 $x \rightarrow +\infty$ 时). (中国科学技术大学)
+
+\BookLead{证} 已知 $\frac{f'(x)}{x} = O(1)$ ( $x \rightarrow +\infty$ ), 取充分大的 $x_0>0$，使 $f'(t)/t$ 在 $t\geq x_0$ 时有界 , 则 $\forall x > x_0$ , 有
+
+\[
+f(x) = f(x_0) + f'(\xi)(x - x_0) (x_0 < \xi < x), \left| \frac{\xi}{x} \right| \leq 1, \left| \frac{x - x_0}{x} \right| \leq 1.
+\]
+
+故 $\frac{f(x)}{x^2} = \frac{f(x_0)}{x^2} + \left( \frac{f'(\xi)}{\xi} \right) \left( \frac{\xi}{x} \right) \left( \frac{x - x_0}{x} \right) = o(1) + O(1) = O(1)$ ,
+即 $f(x) = O(x^2)$ (当 $x \rightarrow +\infty$ 时).
+
+\BookNewExample{3.3.20} 设 $x_n = f\left(\frac{1}{n^2}\right) + f\left(\frac{2}{n^2}\right) + \cdots + f\left(\frac{n}{n^2}\right)$ , 其中 $f(x)$ 在 $x = 0$ 处有连续导数, 且 $f(0) = 0$ , $f'(0) = 1$ . 试证: $\lim_{n \rightarrow \infty} x_n$ 存在, 并求极限值. (武汉大学)
+
+\BookLead{注} $f(x)$ 在 $x = 0$ 处有连续导数, 意指: $f(x)$ 在 $x = 0$ 处及其附近有导数, 并且导函数 $f'(x)$ 至少在 $x = 0$ 处连续.
+
+\BookLead{证 I} 因 $f(0) = 0$ , $f'(0) = 1$ , 应用 Taylor 公式, 得
+
+\[
+\begin{aligned} x_n &= \sum_{i=1}^n f\left(\frac{i}{n^2}\right) = \sum_{i=1}^n \left[ f(0) + f'(0) \frac{i}{n^2} + o\left(\frac{i}{n^2}\right) \right] \\ &= \sum_{i=1}^n \left[ \frac{i}{n^2} + o\left(\frac{i}{n^2}\right) \right] \\ &= \sum_{i=1}^n \frac{i}{n^2} + \sum_{i=1}^n o\left(\frac{i}{n^2}\right) \\ &\overset{\text{见注}}{=} \frac{n(n+1)}{2n^2} + \frac{n(n+1)}{2n^2} o(1) \xrightarrow{n \rightarrow \infty} \frac{1}{2}. \end{aligned}
+\]
+
+\BookLead{注} 当 $n \rightarrow \infty$ 时, $o(1)$ 代表无穷小量。这里令 $r(t)=[f(t)-t]/t$，则 $r(t)\to0$（$t\to0$）。由于 $0<i/n^2\leq1/n$，各处的 $o(1)$ 是 $r(i/n^2)$，关于 $1\leq i\leq n$ 一致趋于零。因此
+
+\[
+\begin{aligned} \sum_{i=1}^n o\left(\frac{i}{n^2}\right) &= \sum_{i=1}^n \frac{i}{n^2} o(1) = \frac{1}{n^2} \sum_{i=1}^n i \cdot o(1) \\ &= \frac{1}{n^2} [o(1) + 2o(1) + 3o(1) + \cdots + no(1)] \end{aligned}
+\]

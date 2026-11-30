@@ -1,0 +1,69 @@
+\SourcePage{510}{492}
+于是  $f(x) = \underbrace{(\cdots(((e^x - 1)'x)'x)'x\cdots)'x}_{k\text{次}}\text{\BookCircled{①}} = p_k(x)e^x$ ,
+
+其中  $p_k(x)$  为  $x$  的整数系数  $k$  次多项式. 由此知
+
+\[
+\sum_{n=1}^{\infty} \frac{n^k}{n!} = f(1) = p_k(1)e \quad (p_k(1) \text{ 为整数}),
+\]
+
+即为  $e$  的整数倍.
+
+\BookHeading{b. 方程式法}
+
+\BookLead{要点} 设法证明级数的和满足某个方程式,然后求此方程的解.
+
+\BookExample*{5.3.20} 试求下列幂级数的和函数:
+
+\[
+S(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{1 \cdot 3} + \frac{x^4}{2 \cdot 4} + \frac{x^5}{1 \cdot 3 \cdot 5} + \frac{x^6}{2 \cdot 4 \cdot 6} + \cdots.
+\]
+
+(广西大学)
+
+\BookLead{提示} 收敛半径 =  $+ \infty$ , 逐项微分可知
+
+\[
+S'(x) = 1 + xS(x),
+\]
+
+且  $S(0) = 1$ . 解此微分方程知  $S(x) = e^{\frac{x^2}{2}} \left( \int_0^x e^{-\frac{t^2}{2}} dt + 1 \right)$ .
+
+\BookExample*{5.3.21} 证明:若函数  $f(x)$  在  $[0, 1]$  上连续, 令
+
+\[
+f_0(x) = f(x), f_{n+1}(x) = \int_x^1 f_n(y) dy \quad (x \in [0, 1], n = 0, 1, 2, \dots),
+\]
+
+则  $\sum_{n=1}^{\infty} f_n(x)$  在  $[0, 1]$  上一致收敛于  $\varphi(x) = \int_x^1 e^{y-x} f(y) dy$ . (东北师范大学)
+
+\BookLead{证} 1° (先证明该级数一致收敛.)
+
+因  $f(x)$  在  $[0, 1]$  上连续, 所以有界, 即  $\exists M > 0$ , 使  $|f(x)| \leq M$  于  $[0, 1]$  上, 由此知
+
+\[
+|f_1(x)| = \left| \int_x^1 f_0(y) dy \right| = \left| \int_x^1 f(y) dy \right| \leq M(1-x),
+\]
+
+\[
+|f_2(x)| = \left| \int_x^1 f_1(y) dy \right| \leq M \int_x^1 (1-y)\,dy = M \frac{(1-x)^2}{2!},
+\]
+
+\[\cdots\cdots\]
+
+用数学归纳法易证
+
+\[
+|f_n(x)| \leq M \frac{(1-x)^n}{n!} \quad (\forall n = 1, 2, 3, \dots).
+\]
+
+\smallskip\noindent\BookCircled{①}\enspace$(e^x-1)'x=xe^x=p_1(x)e^x$，$((e^x-1)'x)'x=x(1+x)e^x=p_2(x)e^x$。
+
+若进行到第  $k-1$  次时为  $p_{k-1}(x)e^x$  (其中  $p_{k-1}$  为整数系数  $k-1$  次多项式), 则第  $k$  次应为
+
+\[
+(p_{k-1}(x)e^x)'x = (p'_{k-1}(x) \cdot x + p_{k-1}(x)x)e^x = p_k(x)e^x,
+\]
+
+其中  $p_k(x)$  为整系数  $k$  次多项式. 故  $\underbrace{(\cdots(((e^x - 1)'x)'x)'x\cdots)'x}_{k\text{次}} = p_k(x)e^x$  (对一切  $k$  成立).
+

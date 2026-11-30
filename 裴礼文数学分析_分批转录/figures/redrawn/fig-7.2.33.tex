@@ -1,0 +1,39 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x={(-4mm,-2.7mm)},y={(6.92mm,-1.56mm)},z={(0mm,8.3mm)}]
+% Normalized view of coaxial cylinders with radii 2 and 3, height 4.
+% The angle marker lies in the plane spanned by OP and the z axis.
+\def\px{.30}
+\def\py{2.65}
+\def\pz{2.25}
+\pgfmathsetmacro{\pr}{sqrt(\px^2+\py^2)}
+\pgfmathsetmacro{\ang}{atan(\pr/\pz)}
+\foreach \r in {2,3}{
+ \draw[guide] plot[domain=120:300,samples=52] ({\r*cos(\x)},{\r*sin(\x)},0);
+ \draw[curve] plot[domain=-60:120,samples=52] ({\r*cos(\x)},{\r*sin(\x)},0);
+ \draw[curve] plot[domain=0:360,samples=90] ({\r*cos(\x)},{\r*sin(\x)},4);
+}
+\foreach \r in {2,3}{
+ \foreach \a in {-60,120}{
+  \ifnum\r=3
+    \draw[curve] ({\r*cos(\a)},{\r*sin(\a)},0)--({\r*cos(\a)},{\r*sin(\a)},4);
+  \else
+    \draw[guide] ({\r*cos(\a)},{\r*sin(\a)},0)--({\r*cos(\a)},{\r*sin(\a)},4);
+  \fi
+ }
+}
+\draw[guide] (0,0,0)--(0,0,4) (0,0,0)--(3,0,0) (0,0,0)--(0,3,0);
+\draw[axis] (0,0,4)--(0,0,4.9) node[left] {$z$};
+\draw[axis] (3,0,0)--(5.02,0,0) node[below left] {$x$};
+\draw[axis] (0,3,0)--(0,4.10,0) node[right] {$y$};
+\node[below left] at (0,0,0) {$O$};
+\draw[guide] (0,0,\pz)--(\px,\py,\pz);
+\draw[edge line] (0,0,0)--(\px,\py,\pz);
+\draw[edge line] plot[domain=0:\ang,samples=23] ({1.13*\px/\pr*sin(\x)},{1.13*\py/\pr*sin(\x)},{1.13*cos(\x)});
+\fpoint{\px,\py,\pz}
+\node[above right] at (\px,\py,\pz) {$(x,y,z)$};
+\node[above left,fill=white,inner sep=.5bp] at (\px,\py,{\pz+.11}) {$dV$};
+\node at (.11,.96,1.29) {$\theta$};
+\end{tikzpicture}
+\end{document}

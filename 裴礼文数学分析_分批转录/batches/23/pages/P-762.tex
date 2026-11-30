@@ -1,0 +1,55 @@
+\SourcePage{762}{744}
+则
+\[
+\iiint_V f(x,y,z)\,dx\,dy\,dz=\iint_D r\,dr\,d\theta\int_{z_1(r,\theta)}^{z_2(r,\theta)}f(r\cos\theta,r\sin\theta,z)\,dz.
+\]
+
+\BookExample{7.2.21} 计算三重积分
+
+\noindent\phantomsection\label{ex:7.2.21:1}\BookPrintMark{☆}\,1）$I=\iiint_\Omega x^2 \sqrt{x^2 + y^2} dx dy dz$ , 其中  $\Omega$  是曲面  $z = \sqrt{x^2 + y^2}$  与  $z = x^2 + y^2$  围成的有界区域;(北京大学)
+
+\noindent\phantomsection\label{ex:7.2.21:2}2）$L=\iiint_\Omega z^2\,dV$ , 其中  $\Omega$  是  $x^2 + y^2 + z^2 \leq a^2$  与  $x^2 + y^2 + (z - a)^2 \leq a^2$  ( $a > 0$ ) 的公共部分.(大连理工大学)
+
+\BookLead{解} 1）\textbf{解法 I} 在柱面坐标下,
+
+\[
+\Omega = \{(r, \theta, z) \mid 0 \leq \theta \leq 2\pi, 0 \leq r \leq 1, r^2 \leq z \leq r\}
+\]
+
+(积分区域  $\Omega$  是\BookLink{fig:7.2.30}{图 7.2.30} 中平面图形绕  $z$  轴旋转所得旋转体), 因此
+
+\[
+\begin{aligned} I &= \iint_{r \leq 1} r^4 \cos^2 \theta dr d\theta \int_{r^2}^r dz \\ &= \int_0^{2\pi} \cos^2 \theta d\theta \int_0^1 r^4 (r - r^2) dr = \frac{\pi}{42}. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.30}
+\includegraphics[width=.35\linewidth,height=.17\textheight,keepaspectratio]{figures/redrawn/fig-7.2.30.pdf}\\
+{\small 图 7.2.30}
+\end{minipage}
+\end{center}
+
+\BookLead{解法 II}  $\Omega = \{(r, \theta, z) \mid 0 \leq z \leq 1, 0 \leq \theta \leq 2\pi, z\leq r\leq\sqrt z\}$ , 于是
+
+\[
+I = \int_0^1 dz \iint_{z \leq r \leq \sqrt{z}} r^4 \cos^2 \theta dr d\theta = \int_0^1 dz \int_0^{2\pi} \cos^2 \theta d\theta \int_z^{\sqrt z} r^4\,dr = \frac{\pi}{42}.
+\]
+
+2）\textbf{解法 I}  $\Omega = \{(r, \theta, z) \mid 0 \leq \theta \leq 2\pi, 0 \leq r \leq a, a - \sqrt{a^2 - r^2} \leq z \leq \sqrt{a^2 - r^2}\}$ , 两球体的公共部分在  $xOy$  平面的投影可由两球面的交线得到. 令  $a - \sqrt{a^2 - r^2} = \sqrt{a^2 - r^2}$ , 得  $r = \frac{\sqrt{3}}{2}a$ . 因此, 投影区域为  $r \leq \frac{\sqrt{3}}{2}a$  的圆(\BookLink{fig:7.2.31}{图 7.2.31} 是  $\Omega$  被  $xOz$  平面所截得的平面图形).
+
+\[
+\begin{aligned} L &= \iint_{r \leq \frac{\sqrt{3}}{2}a} r dr d\theta \int_{a - \sqrt{a^2 - r^2}}^{\sqrt{a^2 - r^2}} z^2 dz \\ &= \frac{2\pi}{3} \int_0^{\frac{\sqrt{3}}{2}a} r [(a^2 - r^2)^{\frac{3}{2}} - (a - \sqrt{a^2 - r^2})^3] dr \\ &=\frac{2\pi}{3}\int_0^{a/2}(a-t)\bigl[(a-t)^3-t^3\bigr]\,dt
+\quad\bigl(t=a-\sqrt{a^2-r^2}\bigr)\\
+&=\frac{59}{480}\pi a^5. \end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.31}
+\includegraphics[width=.32\linewidth,height=.22\textheight,keepaspectratio]{figures/redrawn/fig-7.2.31.pdf}\\
+{\small 图 7.2.31}
+\end{minipage}
+\end{center}

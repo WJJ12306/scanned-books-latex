@@ -1,0 +1,42 @@
+\SourceBoundary{457}{439}
+当 $n+1\geq|x|$ 时，$|r_n(x)|\leq\dfrac{n+1}{(n+1)^2+x^2}\leq\dfrac1{n+1}$。当 $n+1<|x|$ 时，余项的绝对值先增后减，把交错余和在绝对值最大的项处拆成一个递增的有限段和一个递减的无限段。前一段倒序使用交错和估计，后一段使用 Leibniz 余项估计，两段的绝对值各不超过 $\sup_{k\geq n+1}\frac{k}{k^2+x^2}\leq\frac1{n+1}$。因此，对一切 $x\in\mathbb R$，$|r_n(x)|\leq\frac2{n+1}\to0$（$n\to\infty$）。所以 $\displaystyle\sum_{n=1}^{\infty}\frac{n(-1)^n}{n^2+x^2}$ 在 $(-\infty,+\infty)$ 内一致收敛。
+
+\BookExample{5.2.9} 讨论 $\displaystyle\sum_{n=1}^{\infty}\frac{nx}{(1+x)(1+2x)\cdots(1+nx)}$ 在 $(0,a)$ 与 $(a,+\infty)$ 内的一致收敛性。
+
+\BookLead{解} 用 D'Alembert 判别法，容易知道该级数在 $(0,+\infty)$ 内处处收敛。
+\[
+\begin{aligned}
+r_n(x)
+&=\sum_{k=n+1}^{\infty}\frac{kx}{(1+x)(1+2x)\cdots(1+kx)}
+=\sum_{k=n+1}^{\infty}\frac{kx+1-1}{(1+x)(1+2x)\cdots(1+kx)}\\
+&=\sum_{k=n+1}^{\infty}
+\left\{\frac1{(1+x)(1+2x)\cdots[1+(k-1)x]}-
+\frac1{(1+x)(1+2x)\cdots(1+kx)}\right\}\\
+&=\frac1{(1+x)(1+2x)\cdots(1+nx)}.
+\end{aligned}
+\]
+\[
+\sup_{x\in(0,a)}|r_n(x)|=1\not\to0,\qquad
+\sup_{x\in(a,+\infty)}|r_n(x)|=\frac1{(1+a)(1+2a)\cdots(1+na)}\to0\quad(n\to\infty).
+\]
+所以此级数在 $(0,a)$ 内非一致收敛，在 $(a,+\infty)$ 内一致收敛。
+
+有些函数序列是用递推形式给出的，这时可考虑用递推的方式进行放大。如
+
+\BookExample*{5.2.10} 设 $f_1(x)$ 在 $[a,b]$ 上正常可积，$f_{n+1}(x)=\displaystyle\int_a^x f_n(t)\,dt$，$n=1,2,\dots$。证明：函数序列 $\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛于零。（吉林大学）
+
+\BookLead{证} 因为 $f_1(x)$ 在 $[a,b]$ 上正常可积，故在 $[a,b]$ 上有界，即 $\exists\,M>0$，使得 $|f_1(x)|\leq M$（$\forall\,x\in[a,b]$）。从而
+\[
+|f_2(x)|\leq\int_a^x|f_1(t)|\,dt\leq M(x-a),
+\]
+\[
+|f_3(x)|\leq\int_a^x|f_2(t)|\,dt\leq M\int_a^x(t-a)\,dt=\frac{M(x-a)^2}{2!}.
+\]
+一般来说，若对 $n$ 有 $|f_n(x)|\leq\dfrac{M(x-a)^{n-1}}{(n-1)!}$，则
+\[
+|f_{n+1}(x)|\leq\int_a^x|f_n(t)|\,dt
+\leq\frac{M}{(n-1)!}\int_a^x(t-a)^{n-1}\,dt=\frac{M(x-a)^n}{n!}.
+\]
+所以 $|f_n(x)|\leq\dfrac{M(b-a)^{n-1}}{(n-1)!}\to0$（$n\to\infty$）。故 $f_n(x)\rightrightarrows0$（当 $n\to\infty$ 时）（关于 $x\in[a,b]$）。
+
+\BookExample{5.2.11} 证明：若 $K(x,t)$ 在 $D=\{(x,t):a\leq x\leq b,\ a\leq t\leq b\}$ 上连续，$u_0(x)$ 在 $[a,b]$ 上连续，且对任意 $x\in[a,b]$，令 $u_n(x)=\displaystyle\int_a^x K(x,t)u_{n-1}(t)\,dt$，$n=1,2,\dots$，则函数序列%

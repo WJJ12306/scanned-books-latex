@@ -1,0 +1,60 @@
+\SourcePage{401}{383}
+\[
+\sin^2 \left[ \pi \left( x + \frac{1}{x} \right) \right] \overset{\text{令 }t=x+1/x}{=} \sin^2 (\pi t) \geq \frac{1}{2} \quad\left(t\in\left[k+\tfrac14,k+\tfrac34\right]\overset{\text{记}}{=}[t'_k,t''_k]\right) .
+\]
+
+在 $x>1$ 的分支上，注意：  $t \in [t'_k, t''_k] \Leftrightarrow x \in [x'_k, x''_k] = \left[ \frac{t'_k+\sqrt{(t'_k)^2-4}}{2}, \frac{t''_k+\sqrt{(t''_k)^2-4}}{2} \right]$ .
+
+\[
+x''_k - x'_k = \left.\left(\frac{t+\sqrt{t^2-4}}2\right)'\right|_{t=\xi} \cdot (t''_k - t'_k) \geq \frac{1}{2} (t''_k - t'_k) = \frac{1}{2} \left( \frac{3}{4} - \frac{1}{4} \right) = \frac{1}{4} .
+\]
+
+ $\forall A > 0, k$  充分大时,  $[x'_k, x''_k]$  在  $A$  的右边, 而区间  $[x'_k, x''_k]$  上积分
+
+\[
+\int_{x'_k}^{x''_k} \sin^2 \left[ \pi \left( x + \frac{1}{x} \right) \right] dx \geq \frac{1}{2} \int_{x'_k}^{x''_k} dx = \frac{1}{2} (x''_k - x'_k) \geq \frac{1}{2} \cdot \frac{1}{2} (t''_k - t'_k) \geq \frac{1}{8}
+\]
+
+(不能任意小). 根据 Cauchy 准则, 原积分发散.
+
+\BookExercise{4.5.8} 设  $f(x)$  在  $[a, + \infty)$  上可微, 且  $x \rightarrow + \infty$  时  $f'(x)$  单调递增趋于  $+ \infty$ , 证明:  $\int_a^{+\infty} \sin(f(x)) dx$  和  $\int_a^{+\infty} \cos(f(x)) dx$  都收敛.
+
+\BookLead{提示} $x \rightarrow + \infty$  时,  $f'(x) \nearrow + \infty$ , 因此  $\exists b > a$ , 使得  $x \in [b, + \infty)$  时, 有  $f'(x) > 0, y = f(x) \nearrow$ , 且有反函数  $x = g(y)$ . 于是
+
+\[
+I \overset{\text{记}}{=}\int_a^{+\infty} \sin(f(x)) dx = \int_a^b \sin(f(x)) dx + \int_b^{+\infty} \sin(f(x)) dx = I_1 + I_2,
+\]
+
+其中,  $I_1$  为正常积分(连续可积);  $I_2: x \geq b, f$  有反函数  $f^{-1} = g$ ,
+
+\[
+I_2 = \int_b^{+\infty} \sin(f(x)) dx \overset{x=g(y),\,y=f(x)}{=}\int_{f(b)}^{+\infty} \sin y \cdot g'(y) dy = \int_{f(b)}^{+\infty} \sin y \cdot \frac{1}{f'(g(y))} dy.
+\]
+
+利用 Dirichlet 判别法, 可知  $I_2$  收敛, 故  $I$  收敛.  $\int_a^{+\infty} \cos(f(x)) dx$  类似可证.
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{4.5.9} 设  $f(x)$  为连续实值函数, 对所有  $x$ , 有  $f(x) \geq 0$ , 且  $\int_0^{+\infty} f(x) dx < + \infty$ , 求证:
+
+ $\frac{1}{n} \int_0^n xf(x) dx \longrightarrow 0$  (当  $n \rightarrow \infty$  时). (中国科学院)
+
+\BookLead{提示} $\forall \varepsilon > 0, \exists A > 0, 0\le\int_A^{+\infty} f(x) dx < \frac{\varepsilon}{2}$ , 再将  $A$  固定, 则  $0\le\frac{1}{n} \int_0^A xf(x) dx \longrightarrow 0$  ( $n \rightarrow + \infty$ ),
+
+因而  $\exists N > A, n > N$  时,  $0\le\frac{1}{n} \int_0^A xf(x) dx < \frac{\varepsilon}{2}$ . 于是
+
+\[
+0\le\frac{1}{n} \int_0^n xf(x) dx = \frac{1}{n} \left( \int_0^A + \int_A^n \right) xf(x) dx \leq \frac{1}{n} \int_0^A xf(x) dx + \int_A^{+\infty} f(x) dx < \varepsilon.
+\]
+
+(因为  $\frac{1}{n} \int_A^n xf(x) dx = \int_A^n \frac{x}{n} f(x) dx \leq \int_A^n f(x) dx \leq \int_A^{+\infty} f(x) dx < \frac{\varepsilon}{2}$ .)
+
+\BookExercise{4.5.10} 证明  $\lim_{x \rightarrow \infty} \int_0^{+\infty} \frac{e^{-tx}}{1+t^2} dt = 0$ .
+
+\BookLead{提示} (原积分)  $I(x) = - \left[ \frac{e^{-tx}}{x(1+t^2)} \right] \Big|_0^{+\infty} + \frac{1}{x} \int_0^{+\infty} e^{-tx} d \frac{1}{1+t^2}$ 
+
+\[
+= \frac{1}{x} + \frac{1}{x} \int_0^{+\infty} e^{-tx} d \frac{1}{1+t^2},
+\]
+
+\[
+|I(x)| \leq \frac{1}{x} + \frac{1}{x} \int_0^{+\infty} \frac{2t}{(1+t^2)^2} dt = \frac{2}{x} \rightarrow 0 \quad (x \rightarrow + \infty) .
+\]

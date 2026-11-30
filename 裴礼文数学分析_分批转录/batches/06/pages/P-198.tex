@@ -1,0 +1,68 @@
+\SourcePage{198}{180}
+我们适当选取函数  $F(x), G(x)$ , 就可以得到新的中值公式。
+
+\BookExample*{3.2.26} 设函数  $f(x)$  在  $(a, b)$  内可微,  $a, b > 0$ , 且  $f(a + 0), f(b - 0)$  均存在 (为有限数), 试证明:  $\exists \xi \in (a, b)$  使得
+
+\begin{equation*}
+\frac{1}{a-b} \begin{vmatrix} a & b \\ f(a+0) & f(b-0) \end{vmatrix} = f(\xi) - \xi f'(\xi).
+\BookTag{ex:3.2.26}{1}
+\end{equation*}
+
+(四川师范大学)
+
+\BookLead{分析} 令  $f(a) = f(a + 0), f(b) = f(b - 0)$ , 则  $f(x)$  在  $[a, b]$  上连续, 在  $(a, b)$  内可导, 欲证明的\BookLink{eq:ex:3.2.26:1}{式（1）}可改写成
+
+\[
+\frac{af(b) - bf(a)}{a - b} = f(\xi) - \xi f'(\xi),
+\]
+
+亦即
+
+\begin{equation*}
+\left. \frac{\frac{f(b)}{b} - \frac{f(a)}{a}}{\frac{1}{b} - \frac{1}{a}} = \frac{\left(\frac{f(x)}{x}\right)'}{\left(\frac{1}{x}\right)'} \right|_{x=\xi}
+\BookTag{ex:3.2.26}{2}
+\end{equation*}
+
+因此, 对函数  $F(x) = \frac{f(x)}{x}, G(x) = \frac{1}{x}$ , 在  $[a, b]$  上应用 Cauchy 中值定理即得。
+
+\BookLead{注} 把目标式作适当改写, 如\BookLink{eq:ex:3.2.26:1}{式（1）}改写成\BookLink{eq:ex:3.2.26:2}{（2）}, 是寻找辅助函数的关键步骤。
+
+\BookExample{3.2.27} 设  $f(x)$  在  $(a, b)$  内二次可微, 试用 Cauchy 中值定理证明:  $\forall x,x_0\in(a,b)$ 且 $x\ne x_0$，$\exists\xi$  在  $x$  与  $x_0$  之间, 使得
+
+\begin{equation*}
+f(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{1}{2}f''(\xi)(x - x_0)^2
+\BookTag{ex:3.2.27}{1}
+\end{equation*}
+
+成立 (此即展开到一次幂的 Taylor 公式)。
+
+\BookLead{证} 只证明  $x > x_0$  的情况 ( $x < x_0$  的情况类似可证,  $x=x_0$ 时等式两端直接相等)。\BookLink{eq:ex:3.2.27:1}{式（1）}可改写成
+
+\begin{equation*}
+\frac{f(x) - f(x_0) - f'(x_0)(x - x_0)}{\frac{1}{2}(x - x_0)^2} = f''(\xi).
+\BookTag{ex:3.2.27}{2}
+\end{equation*}
+
+为了证明\BookLink{eq:ex:3.2.27:2}{式（2）}, 只要令
+
+\[
+F(x) = f(x) - f(x_0) - f'(x_0)(x - x_0), G(x) = \frac{1}{2}(x - x_0)^2,
+\]
+
+则
+
+\[
+F'(x) = f'(x) - f'(x_0), G'(x) = x - x_0.
+\]
+
+注意到  $F(x_0) = G(x_0) = 0, F'(x_0) = G'(x_0) = 0$ , 两次应用 Cauchy 中值定理, 得
+
+\[
+\frac{f(x) - f(x_0) - f'(x_0)(x - x_0)}{\frac{1}{2}(x - x_0)^2} = \frac{F(x)}{G(x)} = \frac{F(x) - F(x_0)}{G(x) - G(x_0)} = \frac{F'(\eta)}{G'(\eta)} \quad (\eta \in (x_0, x))
+\]
+
+\[
+= \frac{F'(\eta) - F'(x_0)}{G'(\eta) - G'(x_0)} = \frac{F''(\xi)}{G''(\xi)} = f''(\xi) \quad (\xi \in (x_0, \eta)).
+\]
+
+证毕。

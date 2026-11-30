@@ -1,0 +1,43 @@
+\SourcePage{493}{475}
+\BookLead{提示} 1）可参看\BookLink{ex:4.1.6}{例 4.1.6}。
+
+2）注意 $|x|=\displaystyle\int_0^x\operatorname{sgn}t\,dt$，然后用分段法（见\BookLink{ex:4.1.4}{例 4.1.4}）证明 $\displaystyle\int_0^x(f_n(t)-\operatorname{sgn}t)\,dt\rightrightarrows0$（$n\to\infty$），关于 $x\in[-1,1]$ 一致。
+
+\BookExercise[\BookPrintMark{☆}\,]{5.2.4} 试证级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^n(1-x)x^n$ 在区间 $[0,1]$ 上绝对收敛、一致收敛，但不是绝对一致收敛（指各项取绝对值之后仍一致收敛）。
+
+\BookLead{提示} 在 $[0,1]$ 上，
+\[
+\sum_{k=1}^{n-1}(1-x)x^k\to S_{\rm abs}(x)=
+\begin{cases}
+0,&\text{当 }x=1\text{ 时，}\\
+x,&\text{当 }0\leq x<1\text{ 时。}
+\end{cases}
+\]
+可见原级数绝对收敛，$S_{\rm abs}(x)$ 不连续，由\BookLink{thm:5.2:continuity:1}{保连续性}，原级数非绝对一致收敛。原级数为 Leibniz 级数，记原级数的和与部分和为 $S(x)$、$S_{n-1}(x)$，有
+\[
+\begin{aligned}
+|S(x)-S_{n-1}(x)|=|r_{n-1}(x)|
+&\leq(1-x)x^n\leq\max_{x\in[0,1]}(1-x)x^n\\
+&=\frac1{n+1}\left(\frac n{n+1}\right)^n
+\leq\frac1{n+1}\to0\quad(n\to\infty),
+\end{aligned}
+\]
+故原级数在 $[0,1]$ 上一致收敛。
+
+\BookExercise{5.2.5} 判断级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^n}{x+n}$ 在 $0<x<+\infty$ 内是否一致收敛。
+
+\BookLead{提示} $|r_n|\leq\frac1{n+1}\to0$（$n\to\infty$）。
+
+\BookExercise{5.2.6} 讨论级数 $\displaystyle\sum_{n=1}^{\infty}xe^{-(n-1)x}$ 关于 $0\leq x\leq1$ 是否一致收敛？（复旦大学）
+
+\BookLead{提示} 对 $x>0$，$r_n(x)=\dfrac{xe^{-nx}}{1-e^{-x}}\to0$（$n\to\infty$），而 $r_n(0)=0$。但当 $x\to0^+$ 时，$r_n(x)\to1$，且对 $n\geq1$ 有 $r_n(x)\leq x/(e^x-1)\leq1$，所以 $\sup_{x\in[0,1]}r_n(x)=1\not\to0$，在 $[0,1]$ 上非一致收敛。$\forall\,0<\varepsilon<1$，当 $x\in[\varepsilon,1]$ 时，$0\leq r_n(x)\leq\dfrac{e^{-n\varepsilon}}{1-e^{-\varepsilon}}\to0$（$n\to\infty$），故级数在 $[\varepsilon,1]$ 上一致收敛。
+
+\BookExercise[\BookPrintMark{☆}\,]{5.2.7} 讨论级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{n^2}{\left(x+\frac1n\right)^n}$ 的收敛性和一致收敛性（$x\geq0$）。（华东师范大学）
+
+\BookLead{提示} 1）当 $x\in(1,+\infty)$ 时，因 $\forall\,c>1$、$x\geq c$ 时通项 $u_n(x)\leq\dfrac{n^2}{c^n}$，而 $\displaystyle\sum_{n=1}^{\infty}\dfrac{n^2}{c^n}$ 收敛，故原级数在 $(1,+\infty)$ 内收敛且内闭一致收敛。在 $(1,+\infty)$ 内，令 $x_n=1+\frac1n$，通项 $u_n(x_n)=\dfrac{n^2}{\left(1+\frac2n\right)^n}\not\to0$，故原级数在 $(1,+\infty)$ 内非一致收敛。2）当 $0\leq x\leq1$ 时，通项 $u_n(x)\geq\dfrac{n^2}{\left(1+\frac1n\right)^n}\to+\infty$，原级数发散。
+
+\BookExercise{5.2.8} 讨论级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{x^{2n}}{1+x^{2n+1}}$（$x\geq0$）的一致收敛性。（南京大学）
+
+\BookLead{提示} 当 $x\geq1$ 时，通项不趋于 $0$，级数发散。$\forall\,q:\ 0<q<1$，当 $0\leq x\leq q$ 时，$0\leq$ 通项 $<q^{2n}$，级数在 $[0,q]$ 上一致收敛；但在 $(0,1)$ 上非一致收敛，因通项 $\to\frac12$（当 $x\to1^-$ 时），不能一致趋于零。
+
+\BookExercise[\ensuremath{\ast}\,]{5.2.9} 设函数项级数 $\displaystyle\sum_{k=1}^{\infty}u_k(x)$ 在 $[a,b]$ 上收敛，试证：若对任何 $x\in[a,b]$，$\exists\,\delta_x>0$、$G_x>0$，使对任意 $y\in(x-\delta_x,x+\delta_x)\cap[a,b]$ 与自然数 $n$，都有 $\left|\sum_{k=1}^n u_k'(y)\right|<G_x$，则 $\displaystyle\sum_{k=1}^{\infty}u_k(x)$ 在 $[a,b]$ 上%

@@ -1,0 +1,51 @@
+\SourcePage{662}{644}
+\[
+\left. \frac{\partial f}{\partial\mathbf l} \right|_P = f'_{x_1}(P) \cos \alpha_1 + f'_{x_2}(P) \cos \alpha_2 + \cdots + f'_{x_n}(P) \cos \alpha_n. \BookTag{sec:6.5}{B}
+\]
+
+3) $\operatorname{\mathbf{grad}} f(P)\overset{\text{记}}{=}(f'_{x_1}(P), f'_{x_2}(P), \cdots, f'_{x_n}(P))$ , 称为 $f$  在点  $P$  处的梯度. 若 $f$  在点  $P$  可微, 则 $f$  在点  $P$ 沿任意方向  $\mathbf l= (\cos \alpha_1, \cos \alpha_2, \cdots, \cos \alpha_n)$  的方向导数
+
+\[
+\begin{aligned} \left. \frac{\partial f}{\partial\mathbf l} \right|_P &= \operatorname{\mathbf{grad}} f(P) \cdot (\cos \alpha_1, \cos \alpha_2, \cdots, \cos \alpha_n) = \operatorname{\mathbf{grad}}_{\mathbf l} f(P) \\ &= |\operatorname{\mathbf{grad}} f(P)|\cos\theta\quad(\operatorname{\mathbf{grad}} f(P)\neq0), \end{aligned} \BookTag{sec:6.5}{C}
+\]
+
+当 $\operatorname{\mathbf{grad}}f(P)\ne0$ 时，其中 $\theta$  表示 $\operatorname{\mathbf{grad}} f(P)$  与 $\mathbf l$  的夹角.
+
+4) $f$  在点  $P$  的梯度 $\operatorname{\mathbf{grad}} f(P)$  是一个向量. 它的方向和大小如下确定:
+
+若 $f$ 在点 $P$ 可微且梯度非零，则从点 $P$ 出发使方向导数取到最大值的唯一方向为 $\operatorname{\mathbf{grad}} f(P)$  的方向；$f$  在点  $P$  处最大方向导数(之值), 就定为向量 $\operatorname{\mathbf{grad}} f(P)$  的模。若梯度为零，各方向的方向导数均为零。
+
+\BookExample{6.5.1} 设 
+\[
+f(x, y) = \begin{cases} \frac{xy}{\sqrt{x^2 + y^2}}, & x^2 + y^2 \neq 0, \\ 0, & x^2 + y^2 = 0, \end{cases}
+\]
+
+试讨论 $f$ 在 $(0,0)$ 沿各方向的导数，并证明 $f$ 在该点不可微。
+
+\BookLead{证} 任取单位方向向量 $\mathbf l=(\cos\alpha,\sin\alpha)$，则
+\[
+f(t\cos\alpha,t\sin\alpha)=|t|\cos\alpha\sin\alpha.
+\]
+故方向差商在 $t\to0^+$ 与 $t\to0^-$ 时的极限分别为 $\cos\alpha\sin\alpha$ 和 $-\cos\alpha\sin\alpha$。按上文式\BookLink{eq:sec:6.5:A}{(A)}的双侧定义，只有 $\cos\alpha\sin\alpha=0$ 时方向导数存在，且值为零。若取沿射线的右导数定义，则各方向均有方向导数，值为 $\cos\alpha\sin\alpha$。取 $\alpha=\pi/4$，该方向的双侧导数不存在，故 $f$ 在原点不可微。
+
+\BookExample{6.5.2} 证明: 
+\[
+f(x, y) = \begin{cases} \frac{x^2 y}{x^4 + y^2}, & x^2 + y^2 \neq 0, \\ 0, & x^2 + y^2 = 0 \end{cases}
+\]
+沿任意方向  $\mathbf l= (\cos \alpha, \sin \alpha)$  的方向导数为
+
+\[
+\left.\frac{\partial f}{\partial\mathbf l}\right|_{(0,0)} = \begin{cases} \frac{\cos^2 \alpha}{\sin \alpha}, & \sin \alpha \neq 0, \\ 0, & \sin \alpha = 0. \end{cases}
+\]
+
+\BookLead{证} 按定义，
+\[
+\begin{aligned}
+\left.\frac{\partial f}{\partial\mathbf l}\right|_{(0,0)}
+&=\lim_{t\to0}\frac1t\left[\frac{(t^2\cos^2\alpha)(t\sin\alpha)}
+{t^4\cos^4\alpha+t^2\sin^2\alpha}-0\right]\\
+&=\lim_{t\to0}\frac{\cos^2\alpha\sin\alpha}{t^2\cos^4\alpha+\sin^2\alpha}\\
+&=\begin{cases}\dfrac{\cos^2\alpha}{\sin\alpha},&\sin\alpha\ne0,\\
+0,&\sin\alpha=0.\end{cases}
+\end{aligned}
+\]

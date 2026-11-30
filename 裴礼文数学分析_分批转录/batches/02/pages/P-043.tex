@@ -1,0 +1,43 @@
+\SourcePage{043}{25}
+2）$\displaystyle\text{原式}=\lim_{x\to0}\frac{x\cdot\frac12x^2}{-x\cdot x^2}=-\frac12.$
+
+3）$\displaystyle\text{原式}=\lim_{x\to0}\frac{x}{\sin x}=1.$
+
+4）（$\Rightarrow$）$\displaystyle\lim_{x\to a}\frac{f(x)-b}{x-a}$ 存在表明：$x\to a$ 时，$f(x)-b\to0$，故 $e^{f(x)-b}-1\sim f(x)-b$。故
+\[
+\lim_{x\to a}\frac{e^{f(x)}-e^b}{x-a}
+=e^b\cdot\lim_{x\to a}\frac{e^{f(x)-b}-1}{x-a}
+\overset{\text{等价代换}}{=}e^b\cdot\lim_{x\to a}\frac{f(x)-b}{x-a}=A\cdot e^b.
+\]
+
+（$\Leftarrow$）$\displaystyle\lim_{x\to a}\frac{e^{f(x)}-e^b}{x-a}$ 存在表明 $x\to a$ 时 $e^{f(x)}\to e^b$。由对数函数的连续性，知 $f(x)=\ln e^{f(x)}\to\ln e^b=b$，即 $f(x)-b\to0$，故有 $e^{f(x)-b}-1\sim f(x)-b$。从而
+\[
+\lim_{x\to a}\frac{f(x)-b}{x-a}
+=\lim_{x\to a}\frac{e^{f(x)-b}-1}{x-a}
+=\lim_{x\to a}e^{-b}\frac{e^{f(x)}-e^b}{x-a}
+=e^{-b}\cdot Ae^b=A.
+\]
+
+\BookLead{\BookPrintMark{☆}\,注} 等价代换原理，来源于分数的约分。只能对乘除式里的因子进行代换。在分子（分母）多项式里的单项不可作等价代换，否则会招致错误。例如
+\[
+\lim_{x\to0}\frac{1-\cos x-\frac12x^2}{x^4}
+=\lim_{x\to0}\frac{-\frac{x^4}{4!}+o(x^4)}{x^4}=-\frac1{24}.
+\]
+若将 $1-\cos x$ 换成 $\frac12x^2$，则得 $\displaystyle\lim_{x\to0}\frac{\frac12x^2-\frac12x^2}{x^4}=0$，这是原则性错误！
+
+\BookHeading{b. 利用初等变形求极限}
+
+\BookLead{要点} 用初等数学的方法将 $x_n$ 变形，然后求极限。下例主要将 $x_n$ 写成紧缩形式。
+
+\BookExample*{1.3.2} 求 $\displaystyle\lim_{n\to\infty}x_n$，设
+\[
+\begin{aligned}
+&\text{1）}\quad x_n=\cos\frac{x}{2}\cos\frac{x}{2^2}\cos\frac{x}{2^3}\cdots\cos\frac{x}{2^n};
+   \quad\text{（中国科学院）}\\
+&\text{2）}\quad x_n=\frac32\frac54\frac{17}{16}\cdots\frac{2^{2^n}+1}{2^{2^n}};\\
+&\text{3）}\quad x_n=\sum_{i=1}^n\frac1{\sqrt{1^3+2^3+\cdots+i^3}};\\
+&\text{4）}\quad x_n=\sum_{i=1}^n\frac1{i(i+1)(i+2)}.
+\end{aligned}
+\]
+
+\BookLead{解} \phantomsection\label{part:1.3.2:1}1）乘 $\displaystyle\frac{2^n\sin\frac{x}{2^n}}{2^n\sin\frac{x}{2^n}}$。

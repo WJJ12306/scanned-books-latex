@@ -1,0 +1,56 @@
+\SourcePage{558}{540}
+同理，\BookLink{eq:5.4.32:2}{式（2）}中的  $\alpha_n$  也如此. 于是  $a_n = \frac{1}{\pi} \int_{-\pi}^{\pi} S(x) \cos nx dx = \alpha_n$  ( $n = 0, 1, 2, \dots$ ).
+
+类似可证  $b_n = \beta_n$  ( $n = 1, 2, \dots$ ).
+
+\BookLead{回答方式 2} (证明:假设  $f(x), g(x)$  在  $[-\pi, \pi]$  上分段光滑,则命题成立.)
+
+若  $f(x), g(x)$  是以  $2\pi$  为周期的连续函数,在  $[-\pi, \pi]$  上分段光滑,则它们的 Fourier 级数一致收敛(如\BookLink{ex:5.4.27}{例 5.4.27}所证),接下来用回答方式 1 的方法,得  $a_n = \alpha_n$ ,  $b_n = \beta_n$ .
+
+\BookLead{※回答方式 3} (应用 Heine-Cantor 定理.) 该定理指出:若两个三角级数:
+
+\[
+\frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx), \BookTag{5.4.32-method3}{1}
+\]
+
+\[
+\frac{\alpha_0}{2} + \sum_{n=1}^{\infty}(\alpha_n \cos nx + \beta_n \sin nx) \BookTag{5.4.32-method3}{2}
+\]
+
+在区间  $[-\pi, \pi]$  上(最多除有限个点外)处处收敛于同一函数  $f(x)$ ,则两级数恒等,即  $a_n = \alpha_n$  ( $n = 0, 1, 2, \dots$ ),  $b_n = \beta_n$  ( $n = 1, 2, \dots$ ). 该定理对问题作了肯定的回答.
+
+该定理的证明十分复杂,这里将证明的思路做几点概括:
+
+1° 问题等价于:“形如 Fourier 级数的三角级数\BookLink{eq:5.4.32-method3:1}{（1）}，若它在  $[-\pi, \pi]$  上收敛于 0(可以存在有限个点例外),则式\BookLink{eq:5.4.32-method3:1}{（1）}的系数必都为零.”接下来应用三个定理:
+
+设三角级数为  $\frac{a_0}{2} + \sum_{n=1}^{\infty}(a_n \cos nx + b_n \sin nx)$ .
+
+i) (Cantor 引理)若此级数在某个正长度区间上除有限个点外收敛,那么其系数
+
+\[
+a_n \rightarrow 0, b_n \rightarrow 0 \text{ (当 } n \rightarrow \infty \text{ 时).} \BookTag{5.4.32-method3}{3}
+\]
+
+ii) (Riemann 定理)若此级数的系数  $a_n \rightarrow 0, b_n \rightarrow 0$  (当  $n \rightarrow \infty$  时),则此三角级数逐项积分两次所得的级数收敛.记其和为
+
+\[
+F(x) = \frac{a_0 x^2}{4} - \sum_{n=1}^{\infty} \frac{a_n \cos nx + b_n \sin nx}{n^2}, \BookTag{5.4.32-method3}{4}
+\]
+
+则在原级数收敛于零的点，$F$ 的二阶对称导数 $F^{[2]}(x)=0$。
+
+（\textbf{注}\enspace\BookCircled{①} 关于二阶对称导数，参见本书第三章习题 \BookLink{exercise:3.2.34}{3.2.34} 和 \BookLink{exercise:3.2.35}{3.2.35}。\BookCircled{②} 下述唯一性证明表明所有系数均为零，所以原先容许例外的点上，级数值也只能为零。）
+
+iii) （Schwarz 定理）在相邻例外点之间，$F$ 连续且二阶对称导数为零，故 $F$ 在每段上都是线性函数。由 \BookLink{eq:5.4.32-method3:4}{式（4）} 和 $a_n,b_n\to0$ 可知
+\[
+F(x+h)+F(x-h)-2F(x)=o(|h|).
+\]
+事实上，用 $|1-\cos nh|\le \min\{n^2h^2/2,2\}$ 估计级数：有限项为 $O(h^2)$，尾项以任意小的系数上界乘上 $\sum_n\min\{h^2,4/n^2\}=O(|h|)$。于是各例外点左右线段斜率相等，$F(x)=cx+d$ 在全轴上成立。
+
+2° (回到本题)式\BookLink{eq:5.4.32-method3:4}{（4）}可改写为
+
+\[
+\frac{a_0 x^2}{4} - \sum_{n=1}^{\infty} \frac{a_n \cos nx + b_n \sin nx}{n^2} = cx + d \text{ 或 } \frac{a_0 x^2}{4} - cx = d + \sum_{n=1}^{\infty} \frac{a_n \cos nx + b_n \sin nx}{n^2}.
+\]
+
+因上式右端有界且周期，故 $a_0=c=0$ . 即得  $0 = d + \sum_{n=1}^{\infty} \frac{a_n \cos nx + b_n \sin nx}{n^2}$ . 可见此级数一致收敛(和为 0). 根据本题回答方式 1,此式的系数应为 0. 故系数的分子  $a_n = \alpha_n$  ( $n = 0, 1, 2, \dots$ ),  $b_n = \beta_n$  ( $n = 1, 2, \dots$ ). 证毕.

@@ -1,0 +1,64 @@
+\SourcePage{863}{845}
+\[
+a_x\frac{\partial a_x}{\partial z}+a_y\frac{\partial a_y}{\partial z}+a_z\frac{\partial a_z}{\partial z}=0. \BookTag{ex:7.5.2}{4}
+\]
+
+\BookLink{eq:ex:7.5.2:1}{式(1)}是向量等式，其左端
+\[
+\begin{aligned}
+(\mathbf a\cdot\nabla)\mathbf a
+&=\left(a_x\frac{\partial}{\partial x}+a_y\frac{\partial}{\partial y}+a_z\frac{\partial}{\partial z}\right)(a_x\mathbf i+a_y\mathbf j+a_z\mathbf k)\\
+&=\left(a_x\frac{\partial a_x}{\partial x}+a_y\frac{\partial a_x}{\partial y}+a_z\frac{\partial a_x}{\partial z}\right)\mathbf i\\
+&\quad+\left(a_x\frac{\partial a_y}{\partial x}+a_y\frac{\partial a_y}{\partial y}+a_z\frac{\partial a_y}{\partial z}\right)\mathbf j\\
+&\quad+\left(a_x\frac{\partial a_z}{\partial x}+a_y\frac{\partial a_z}{\partial y}+a_z\frac{\partial a_z}{\partial z}\right)\mathbf k,
+\end{aligned}\BookTag{ex:7.5.2}{5}
+\]
+
+\BookLink{eq:ex:7.5.2:1}{式(1)}右端
+\[
+\begin{aligned}
+-\mathbf a\times\operatorname{rot}\mathbf a
+&=-\mathbf a\times\begin{vmatrix}
+\mathbf i&\mathbf j&\mathbf k\\
+\frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\
+a_x&a_y&a_z
+\end{vmatrix}\\
+&=-\begin{vmatrix}
+\mathbf i&\mathbf j&\mathbf k\\
+a_x&a_y&a_z\\
+\frac{\partial a_z}{\partial y}-\frac{\partial a_y}{\partial z}&
+\frac{\partial a_x}{\partial z}-\frac{\partial a_z}{\partial x}&
+\frac{\partial a_y}{\partial x}-\frac{\partial a_x}{\partial y}
+\end{vmatrix}.
+\end{aligned}\BookTag{ex:7.5.2}{6}
+\]
+
+要证明\BookLink{eq:ex:7.5.2:1}{式(1)}，只要证明三分量对应相等。由\BookLink{eq:ex:7.5.2:6}{式(6)}知，\BookLink{eq:ex:7.5.2:1}{式(1)}右端的 $\mathbf i$ 分量为
+\[
+\begin{aligned}
+&a_y\left(\frac{\partial a_x}{\partial y}-\frac{\partial a_y}{\partial x}\right)+a_z\left(\frac{\partial a_x}{\partial z}-\frac{\partial a_z}{\partial x}\right)\\
+&\qquad=a_y\frac{\partial a_x}{\partial y}+a_z\frac{\partial a_x}{\partial z}-a_y\frac{\partial a_y}{\partial x}-a_z\frac{\partial a_z}{\partial x}\\
+&\qquad=a_x\frac{\partial a_x}{\partial x}+a_y\frac{\partial a_x}{\partial y}+a_z\frac{\partial a_x}{\partial z}\quad(\text{因为\BookLink{eq:ex:7.5.2:2}{式(2)}})\\
+&\qquad=\text{\BookLink{eq:ex:7.5.2:1}{式(1)}左端的 }\mathbf i\text{ 分量}\quad(\text{因为\BookLink{eq:ex:7.5.2:5}{式(5)}}).
+\end{aligned}
+\]
+类似可证\BookLink{eq:ex:7.5.2:1}{式(1)}左、右两端的 $\mathbf j,\mathbf k$ 分量相等。
+
+\BookHeading{c. 旋度和散度}
+
+\BookExample{7.5.3} 刚体以定常角速度 $\omega$ 绕 $z$ 轴旋转，求刚体上任意一点 $\mathbf r=(x,y,z)$ 处的线速度 $\mathbf V$ 与加速度 $\mathbf W$ 的旋度与散度。
+
+\BookLead{解} 以向量 $\boldsymbol\omega=\omega\mathbf k$ 表示角速度，则绕 $z$ 轴旋转的线速度
+\[
+\mathbf V=\boldsymbol\omega\times\mathbf r=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\0&0&\omega\\x&y&z\end{vmatrix}=(-\omega y,\omega x,0),
+\]
+线加速度
+\[
+\begin{aligned}
+\mathbf W&=\frac{d}{dt}\mathbf V
+=\frac{d}{dt}(\boldsymbol\omega\times\mathbf r)
+=\left(\frac{d}{dt}\boldsymbol\omega\right)\times\mathbf r+\boldsymbol\omega\times\frac{d\mathbf r}{dt}\\
+&=\boldsymbol\omega\times\frac{d\mathbf r}{dt}
+=\boldsymbol\omega\times\mathbf V\quad(\text{因为 }\boldsymbol\omega=\omega\mathbf k\text{ 为常向量})
+\end{aligned}
+\]

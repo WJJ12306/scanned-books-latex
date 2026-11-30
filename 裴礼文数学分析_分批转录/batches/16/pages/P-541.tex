@@ -1,0 +1,40 @@
+\SourcePage{541}{523}
+2) 级数和函数
+
+\[
+\sum_{n=1}^{\infty} \frac{2}{n} \sin nx = \begin{cases} \pi - x, & \text{在 } (0, \pi) \text{ 内,} \\ -\pi-x, & \text{在 } (-\pi, 0) \text{ 内,} \\ 0, & \text{当 } x = 0, \pm \pi \text{ 时,} \\ \text{呈周期,} & \text{在 } [-\pi, \pi] \text{ 外.} \end{cases}
+\]
+
+其图形如\BookLink{fig:5.4.1}{图 5.4.1}所示.
+
+\begin{center}
+\phantomsection\label{fig:5.4.1}
+\includegraphics[width=0.54\linewidth]{figures/redrawn/fig-5.4.1.pdf}\\
+\textbf{图 5.4.1}
+\end{center}
+
+3) 该级数在  $(0, \pi)$  内非一致收敛. 因为在区间端点  $x = 0, \pi$  上级数收敛, 假若级数在  $(0, \pi)$  内一致收敛, 则级数在  $[0, \pi]$  上一致收敛, 和函数应在  $[0, \pi]$  上连续. 矛盾.
+
+\BookLead{注} 此例给我们很多启示:
+
+(1) 所得的展开式, 也是函数  $f(x) = \pi - x$  在区间  $(0, 2\pi)$  内的 Fourier 展开式 (想想为什么?):  $\pi - x = \sum_{n=1}^{\infty} \frac{2}{n} \sin nx, x \in (0, 2\pi)$ .
+
+(2) 级数  $\sum_{n=1}^{\infty} \frac{2}{n} \sin nx$ , 尽管通项连续, 但和函数在  $x = 2k\pi$  处不连续 ( $k \in \mathbb{Z}$ ).
+
+(3) (根据 Dirichlet 判别法) 在 (不含点  $x = 2k\pi$  ( $k \in \mathbb{Z}$ ) 的) 任一内闭区间上, 此级数总一致收敛, 且和函数（由 $f(x)=\pi-x$ 在 $(0,2\pi)$ 上的表达式作周期延拓）有导数. 但是, 此级数不能逐项求导, 逐项求导后级数  $2 \sum_{n=1}^{\infty} \cos nx$  根本不收敛!
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.4.7:1}\textsuperscript{new}\,\BookPrintMark{☆}\,\textbf{练习}\quad 设  $f(x) = \sum_{n=1}^{\infty} a_n \cos nx, \sum_{n=1}^{\infty} |a_n|$  收敛. 若  $\sum_{n=1}^{\infty} B_n \sin nx$  是  $f(x)$  在区间  $[0, \pi]$  上的正弦级数, 试求  $B_n$  ( $n \in \mathbb{N}$ ). (华中科技大学)
+
+\BookLead{提示} 参看\BookLink{ex:5.4.7}{例 5.4.7}.
+
+\BookLead{解}
+\[
+B_n = \frac{2}{\pi} \int_0^{\pi} f(x) \sin nx dx = \frac{2}{\pi} \int_0^{\pi} \sum_{k=1}^{\infty} a_k \cos kx \sin nx dx,
+\]
+
+其中  $|a_k \cos kx \sin nx| \leq |a_k|$  ( $\forall k, n \in \mathbb{N}$ ). 而  $\sum_{k=1}^{\infty} |a_k|$  收敛, 故级数一致收敛, 可逐项积分. 于是
+
+\[
+\begin{aligned} B_n &= \frac{2}{\pi} \sum_{k=1}^{\infty} a_k \int_0^{\pi} \cos kx \sin nx dx = \frac{1}{\pi} \sum_{k=1}^{\infty} a_k \int_0^{\pi} [\sin(n+k)x + \sin(n-k)x] dx \\ &= \frac{1}{\pi} \sum_{k=1}^{\infty} a_k \left[ -\frac{\cos(n+k)x}{n+k} - \frac{\cos(n-k)x}{n-k} \right] \Big|_{x=0}^{\pi} \end{aligned}
+\]
+当 $k=n$ 时，原积分中的 $\sin(n-k)x$ 恒为零；上式及下页各求和式中，此项对应的分式按零计。

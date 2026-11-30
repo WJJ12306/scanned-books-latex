@@ -1,0 +1,46 @@
+\SourceBoundary{321}{303}
+\[
+\int_c^x f'_-(t)\,\mathrm{d}t=f(x)-f(c).
+\]
+同理，有 $\int_c^x f'_+(t)\,\mathrm{d}t=f(x)-f(c)$。证毕。
+
+\BookExample{4.3.30} 设 $f(x),p(x)$ 在区间 $[a,b]$ 上连续，$p(x)\geq0$，$\int_a^b p(x)\,\mathrm{d}x>0$，且 $m\leq f(x)\leq M$；$\varphi(x)$ 在 $[m,M]$ 上有定义，并有二阶导数，$\varphi''(x)>0$。试证：
+\[
+\varphi\left(\frac{\int_a^b p(x)f(x)\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}\right)
+\leq\frac{\int_a^b p(x)\varphi(f(x))\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}.
+\]
+（北京理工大学）
+
+\BookLead{证 I} （利用积分和。）将 $[a,b]$ 作 $n$ 等分，记 $x_i=a+\frac in(b-a)$，$p_i=p(x_i)$，
+\[
+f_i=f(x_i)\quad(i=1,2,\ldots,n).
+\]
+因为 $\varphi''(x)>0$，$\varphi(x)$ 为凸函数，且 $n$ 充分大时 $\sum_i p_i>0$，由\BookLink{thm:3.4:convex:6}{§3.4 定理 6}知
+\[
+\varphi\left(\frac{p_1f_1+p_2f_2+\cdots+p_nf_n}{p_1+p_2+\cdots+p_n}\right)
+\leq\frac{p_1\varphi(f_1)+p_2\varphi(f_2)+\cdots+p_n\varphi(f_n)}{p_1+p_2+\cdots+p_n},
+\]
+即
+\[
+\varphi\left(\frac{\sum_i p(x_i)f(x_i)\frac{b-a}n}{\sum_i p(x_i)\frac{b-a}n}\right)
+\leq\frac{\sum_i p(x_i)\varphi(f(x_i))\frac{b-a}n}{\sum_i p(x_i)\frac{b-a}n}.
+\]
+令 $n\to\infty$，取极限，便得欲证的不等式。
+
+\BookLead{证 II} （利用 Taylor 公式，参考\BookLink{ex:3.3.3}{例 3.3.3}之证法。）记
+\begin{equation*}
+x_0=\frac{\int_a^b p(x)f(x)\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x},
+\BookTag{ex:4.3.30}{1}
+\end{equation*}
+则当 $y\ne x_0$ 时，$\varphi(y)-\varphi(x_0)=\varphi'(x_0)(y-x_0)+\frac12\varphi''(\xi)(y-x_0)^2$。
+
+注意 $\varphi''(\xi)>0$，所以对所有 $y\in[m,M]$，
+\[
+\varphi(y)-\varphi(x_0)\geq \varphi'(x_0)(y-x_0),
+\]
+等号仅在 $y=x_0$ 时成立。在此式中令 $y=f(x)$，然后两边同乘 $\frac{p(x)}{\int_a^b p(x)\,\mathrm{d}x}$，再在 $[a,b]$ 上取积分，并注意\BookLink{eq:ex:4.3.30:1}{式（1）}，得
+\[
+\frac{\int_a^b p(x)\varphi(f(x))\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}
+-\varphi(x_0)\frac{\int_a^b p(x)\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}
+\geq\frac{\int_a^b p(x)(f(x)-x_0)\,\mathrm{d}x}{\int_a^b p(x)\,\mathrm{d}x}\cdot\varphi'(x_0)=0,
+\]

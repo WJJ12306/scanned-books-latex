@@ -1,0 +1,47 @@
+\SourcePage{485}{467}
+故 $f_n'(x)\rightrightarrows0$（$n\to\infty$）。
+
+\BookExample{5.2.51} 设 $g(x)$ 及 $f_n(x)\geq0$（$n=1,2,\dots$）在 $[a,b]$ 上有界可积，且 $\forall\,c\in(a,b)$，当 $n\to\infty$ 时 $f_n(x)\rightrightarrows0$ 于 $[c,b]$ 上；$\displaystyle\lim_{n\to\infty}\int_a^b f_n(x)\,dx=1$，$\displaystyle\lim_{x\to a^+}g(x)=A$。试证 $\displaystyle\lim_{n\to\infty}\int_a^b g(x)f_n(x)\,dx=A$。
+
+\BookLead{分析} 已知 $\displaystyle\lim_{n\to\infty}\int_a^b f_n(x)\,dx=1$，得 $\displaystyle\lim_{n\to\infty}\int_a^b Af_n(x)\,dx=A$。要证 $\displaystyle\lim_{n\to\infty}\int_a^b g(x)f_n(x)\,dx=A$，只需证明
+\[
+\lim_{n\to\infty}\int_a^b g(x)f_n(x)\,dx
+=\lim_{n\to\infty}\int_a^b Af_n(x)\,dx
+\quad\text{或}\quad
+\lim_{n\to\infty}\int_a^b(A-g(x))f_n(x)\,dx=0.
+\]
+将积分拆成两项：
+\[
+\int_a^b(A-g(x))f_n(x)\,dx
+=\int_a^{a+\delta}(A-g(x))f_n(x)\,dx
++\int_{a+\delta}^b(A-g(x))f_n(x)\,dx.
+\]
+因 $\displaystyle\lim_{x\to a^+}g(x)=A$，而 $\int_a^b f_n(x)\,dx$ 有界，可见 $\delta>0$ 取得充分小时第一项能任意小。再将 $\delta$ 固定，因 $f_n(x)\rightrightarrows0$（当 $n\to\infty$ 时）于 $[a+\delta,b]$ 上，所以 $n$ 充分大时第二项能任意小。
+
+\BookLead{证} 由 $\displaystyle\lim_{x\to a^+}g(x)=A$ 知：$\forall\,\varepsilon>0$，$\exists\,\delta>0$（$\delta<b-a$），使得当 $a<x<a+\delta$ 时，$|A-g(x)|<\dfrac{\varepsilon}4$。因此
+\[
+\begin{aligned}
+\left|\int_a^b(A-g(x))f_n(x)\,dx\right|
+&\leq\int_a^{a+\delta}|A-g(x)|f_n(x)\,dx
++\int_{a+\delta}^b(|A|+|g(x)|)f_n(x)\,dx\\
+&\leq\frac{\varepsilon}4\int_a^{a+\delta}f_n(x)\,dx
++(|A|+M)\int_{a+\delta}^b f_n(x)\,dx
+\end{aligned}
+\]
+（这里 $M>0$ 表示 $g(x)$ 的一个界，即 $|g(x)|\leq M$ 于 $[a,b]$ 上）。因 $\displaystyle\lim_{n\to\infty}\int_a^b f_n(x)\,dx=1$，所以 $\exists\,N_1>0$，$n>N_1$ 时，$0\leq\displaystyle\int_a^{a+\delta}f_n(x)\,dx\leq\int_a^b f_n(x)\,dx<2$。
+
+又因在 $[a+\delta,b]$ 上，$f_n(x)\rightrightarrows0$（当 $n\to\infty$ 时），所以 $\exists\,N_2>0$，当 $n>N_2$ 时，$0\leq f_n(x)<\dfrac{\varepsilon}{2(|A|+M)(b-a-\delta)}$。取 $N=\max\{N_1,N_2\}$，则 $n>N$ 时，有
+\[
+\left|\int_a^b(A-g(x))f_n(x)\,dx\right|<\frac{\varepsilon}2+\frac{\varepsilon}2=\varepsilon.
+\]
+证毕。
+
+\BookLead{\textsuperscript{new}\,\ensuremath{\ast}\,练习 1}\phantomsection\label{exercise:ex:5.2.51:1} 求证等式 $\displaystyle\int_0^1\frac1{x^x}\,dx=\sum_{n=1}^{\infty}\frac1{n^n}$。（中国科学院）
+
+\BookLead{提示} 1）
+\begin{equation}
+\int_0^1\frac1{x^x}\,dx=\int_0^1e^{-x\ln x}\,dx
+=\int_0^1\sum_{n=0}^{\infty}\frac{(-x\ln x)^n}{n!}\,dx
+=\sum_{n=0}^{\infty}\int_0^1\frac{(-x\ln x)^n}{n!}\,dx.
+\BookTag{exercise:ex:5.2.51:1}{1}
+\end{equation}

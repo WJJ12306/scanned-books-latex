@@ -1,0 +1,59 @@
+\SourcePage{057}{39}因此有
+$|x_n-x_{n-1}|=\dfrac{n-\xi_n}{n\cdot\xi_n}<\dfrac1{(n-1)^2}$，
+而 $\displaystyle\sum_{n=2}^{\infty}\frac1{(n-1)^2}$ 收敛，故 $\displaystyle\sum_{n=2}^{\infty}|x_n-x_{n-1}|$ 收敛，
+从而 $x_n=\displaystyle\sum_{k=2}^n(x_k-x_{k-1})+x_1$ 也收敛。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.3.18}\textbf{* 例 1.3.18}\quad
+设 $x_n=\frac1{2\ln2}+\cdots+\frac1{n\ln n}-\ln\ln n\ (n=2,3,\dots)$，试证 $\{x_n\}$ 收敛。
+
+\BookLead{提示} 仿\BookLink{ex:1.3.17}{上例}，
+\[
+|x_{n+1}-x_n|=\left|\frac1{(n+1)\ln(n+1)}-\frac1{\xi_n\ln\xi_n}\right|
+\le\frac1{n\ln n}-\frac1{(n+1)\ln(n+1)},
+\]
+$\displaystyle\sum_{k=2}^n|x_{k+1}-x_k|\le\frac1{2\ln2}$，故
+$\displaystyle\sum_{n=2}^{\infty}|x_{n+1}-x_n|$ 收敛，从而 $\{x_n\}$ 收敛。
+
+\BookHeading{e. 利用连续性求极限}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.3.19}\textbf{* 例 1.3.19}\quad
+求 $\displaystyle\lim_{n\to\infty}\sin^2(\pi\sqrt{n^2+n})$。（浙江大学）
+
+\BookLead{解}
+\[
+\begin{aligned}
+\sin^2(\pi\sqrt{n^2+n})
+&=\sin^2(\pi\sqrt{n^2+n}-n\pi)=\sin^2\frac{n\pi}{\sqrt{n^2+n}+n}\\
+&=\sin^2\frac{\pi}{\sqrt{1+\frac1n}+1}.
+\end{aligned}
+\]
+由于初等函数在有定义的地方皆连续，故
+\[
+\text{原极限}=\sin^2\left(\lim_{n\to\infty}\frac{\pi}{\sqrt{1+\frac1n}+1}\right)
+=\sin^2\frac\pi2=1.
+\]
+
+\BookHeading{\BookPrintMark{☆}\,f. 综合性例题}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:1.3.20}\textbf{* 例 1.3.20}\quad
+设函数 $f(x)$ 是周期为 $T\ (T>0)$ 的连续周期函数，试证
+\[
+\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,dt=\frac1T\int_0^T f(t)\,dt.
+\]
+（天津大学）
+
+\BookLead{证 I} $\forall x\in[0,+\infty)$，存在非负整数 $n$ 使得 $nT\le x<(n+1)T$，
+记 $\int_0^T f(t)\,dt=c$，$\int_{nT}^x f(t)\,dt=\alpha$，$x-nT=\beta$，则
+\[
+\begin{aligned}
+\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,dt
+ &=\lim_{x\to+\infty}\frac{nc+\alpha}{nT+\beta}
+  =\lim_{x\to+\infty}\frac{c+\frac\alpha n}{T+\frac\beta n}\\
+ &=\frac cT=\frac1T\int_0^T f(t)\,dt.
+\end{aligned}
+\]
+（因为 $\displaystyle\left|\frac\alpha n\right|\le\frac1n\int_{nT}^x|f(t)|\,dt
+\le\frac{M(x-nT)}n\le\frac{MT}n\longrightarrow0$（当 $x\to+\infty$ 时）（其中 $M$ 为 $|f(x)|$ 的界），
+$\displaystyle\left|\frac\beta n\right|=\frac{|x-nT|}n\le\frac Tn\longrightarrow0$（当 $x\to+\infty$ 时））。
+
+\BookLead{证 II} \phantomsection\label{sol:1.3.20:II:1}1\ensuremath{^\circ} 当 $f(x)\ge0$ 时（用两边夹法则），$\forall x\ge0$，存在非负整数 $n$，使得 $nT\le x<\,$%

@@ -1,0 +1,57 @@
+\SourcePage{291}{273}
+\begin{equation}
+|f(u') - f(u'')| < \frac{\epsilon}{2}
+\BookTag{ex:4.2.9}{1}
+\end{equation}
+
+因此作分划以后,在  $[x_{i-1}, x_i]$  上,若  $\varphi(x)$  的振幅  $\omega_i^\varphi < \delta$ , 则  $F(x) \equiv f(\varphi(x))$  的振幅  $\omega_i^F < \epsilon$ . (事实上,这时  $\forall x', x'' \in [x_{i-1}, x_i]$ , 记  $u' = \varphi(x'), u'' = \varphi(x'')$ , 则
+
+\[
+|u' - u''| = |\varphi(x') - \varphi(x'')| \leq \omega_i^\varphi < \delta,
+\]
+
+从而  $|F(x') - F(x'')| = |f(u') - f(u'')| < \frac{\epsilon}{2}$ ,
+
+故  $\omega_i^F = \sup_{x_{i-1} \leq x', x'' \leq x_i} |F(x') - F(x'')|\le \frac{\epsilon}{2} < \epsilon$ . )
+
+由此可见,在  $[x_{i-1}, x_i]$  上若  $\omega_i^F \geq \epsilon$ , 必有  $\omega_i^\varphi \geq \delta$ . 故
+
+\begin{equation}
+\sum_{\omega_i^F \geq \epsilon} \Delta x_i \leq \sum_{\omega_i^\varphi \geq \delta} \Delta x_i
+\BookTag{ex:4.2.9}{2}
+\end{equation}
+
+如此,  $\forall \epsilon > 0, \forall \sigma > 0$ , 首先按\BookLink{eq:ex:4.2.9:1}{式（1）}找出  $\delta > 0$ . 再由  $\varphi(x)$  在  $[a, b]$  上可积, 利用\BookLink{ex:4.2.8}{定理 3} 的必要性, 对  $\delta > 0$  与  $\sigma > 0$ , 存在分划  $T$  使得  $\sum_{\omega_i^\varphi \geq \delta} \Delta x_i < \sigma$ . 于是由\BookLink{eq:ex:4.2.9:2}{式（2）}知
+
+\[
+\sum_{\omega_i^F \geq \epsilon} \Delta x_i \leq \sum_{\omega_i^\varphi \geq \delta} \Delta x_i < \sigma.
+\]
+
+根据\BookLink{ex:4.2.8}{定理 3} 的充分性, 这便证明了  $F(x)$  在  $[a, b]$  上可积.
+
+最后, 我们讨论可积性与连续的关系.
+
+\BookExample{4.2.10} 证明：设 $f(x)$ 在 $[a,b]$ 上有界，若其不连续点可以用有限个总长任意小的区间所覆盖, 则  $f(x)$  在  $[a, b]$  上可积.
+
+\BookLead{提示}利用\BookLink{ex:4.2.8}{定理 3}, 或\BookLink{ex:4.2.3}{定理 $1'$} 容易证明.
+
+\BookExample{4.2.11} 若  $f(x)$  在  $[a, b]$  上可积, 则  $f(x)$  的连续点在  $[a, b]$  上处处稠密.
+
+\BookLead{证}问题归于证明  $f(x)$  在  $[a, b]$  上至少有一个内部连续点. 事实上, 若能如此, 则  $\forall [\alpha, \beta] \subset [a, b]$ , 因为  $f(x)$  在  $[\alpha, \beta]$  上可积, 故  $f(x)$  在 $(\alpha,\beta)$ 内有连续点. 这就证明了连续点处处稠密.
+
+为了证明  $f(x)$  在  $[a, b]$  上至少有一个连续点, 我们采用\BookLink{thm:1.8:6}{区间套}的办法.
+
+因为  $f(x)$  在  $[a, b]$  上可积, 所以  $\lim_{\lambda \rightarrow 0} \sum \omega_i \Delta x_i = 0$ , 对  $\epsilon_1 = \frac{1}{2}$ , 存在分划  $T_1$  使得
+
+\begin{equation}
+\sum \omega_i \Delta x_i < \epsilon_1 (b - a)
+\BookTag{ex:4.2.11}{1}
+\end{equation}
+
+如此, 至少存在一个小区间  $[x_{i-1}, x_i]$ , 使得其上  $f(x)$  的振幅  $\omega_i < \epsilon_1$ . 因为不然的话,  $\sum \omega_i \Delta x_i \geq \epsilon_1 \sum \Delta x_i=\epsilon_1(b-a)$ , 与\BookLink{eq:ex:4.2.11:1}{式（1）}矛盾. 将此小区间适当收缩, 总可以使得它的长度小于 $\frac12(b-a)$ , 使它的两端点在  $(a, b)$  内. 记缩小后的区间为  $[a_1, b_1]$ ,
+
+则  $a < a_1 < b_1 < b, b_1 - a_1 < \frac{1}{2} (b - a)$ ,  $f(x)$  在  $[a_1, b_1]$  上的振幅
+
+\[
+\omega^f[a_1,b_1] < \epsilon_1 = \frac{1}{2}.
+\]

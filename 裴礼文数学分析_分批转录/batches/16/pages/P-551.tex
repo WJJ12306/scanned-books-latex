@@ -1,0 +1,63 @@
+\SourcePage{551}{533}
+可在  $[0, 2\pi]$  上逐项积分。
+
+\BookLead{分析} 要证明
+
+\[
+\int_0^{2\pi} f(x) \varphi(x) \, dx = \int_0^{2\pi} \frac{a_0}{2} f(x) \, dx + \sum_{k=1}^{\infty} \int_0^{2\pi} (a_k f(x) \cos kx + b_k f(x) \sin kx) \, dx,
+\]
+
+即要证明：
+
+\[
+\begin{aligned}
+ &\int_0^{2\pi} f(x) \varphi(x) \, dx - \int_0^{2\pi} \frac{a_0}{2} f(x) \, dx\\
+ &\qquad - \sum_{k=1}^n \int_0^{2\pi} (a_k f(x) \cos kx + b_k f(x) \sin kx) \, dx \rightarrow 0 \quad (n \rightarrow \infty).
+ \end{aligned}
+\]
+
+记  $S_n(x) \equiv \frac{a_0}{2} + \sum_{k=1}^n (a_k \cos kx + b_k \sin kx)$ , 即要证明
+
+\[
+\int_0^{2\pi} f(x) (\varphi(x) - S_n(x)) \, dx \rightarrow 0 \quad (n \rightarrow \infty).
+\]
+
+根据 Cauchy 不等式,
+
+\[
+\left| \int_0^{2\pi} f(x) (\varphi(x) - S_n(x)) \, dx \right| \leq \left[ \int_0^{2\pi} f^2(x) \, dx \cdot \int_0^{2\pi} (\varphi(x) - S_n(x))^2 \, dx \right]^{\frac{1}{2}}.
+\]
+
+由此式可知, 问题进一步归结为证明:  $\int_0^{2\pi} (\varphi(x) - S_n(x))^2 \, dx \rightarrow 0 \quad (n \rightarrow \infty)$ .
+
+用 Fourier 系数公式, 不难验证有
+
+\[
+\frac{1}{2\pi} \int_0^{2\pi} |\varphi(x) - S_n(x)|^2 \, dx = \frac{1}{2\pi} \int_0^{2\pi} \varphi^2(x) \, dx - \frac{1}{2} \left[ \frac{a_0^2}{2} + \sum_{k=1}^n (a_k^2 + b_k^2) \right].
+\]
+
+由于  $\varphi(x)$  连续, 根据 Parseval 等式, 上式右端当  $n \rightarrow \infty$  时趋于零, 问题获证.
+
+\BookLead{注} 这里我们看到，\CJKunderwave{若  $\varphi(x)$  连续, 则}
+
+\[
+\text{\CJKunderwave{$\displaystyle \frac{1}{2\pi}\int_0^{2\pi} (\varphi(x) - S_n(x))^2 \, dx \rightarrow 0 \quad (n \rightarrow \infty),$}}
+\]
+
+\CJKunderwave{即  $S_n(x)$  在平方平均意义下收敛于  $\varphi(x)$ .}
+
+\BookExample*{5.4.24} 设函数  $f(x)$  在区间  $[0, 2\pi]$  上可积, 证明:
+
+\[
+\frac{1}{2\pi} \int_0^{2\pi} f(x) (\pi - x) \, dx = \sum_{n=1}^{\infty} \frac{b_n}{n}, \BookTag{5.4.24}{1}
+\]
+
+其中  $b_n = \frac{1}{\pi} \int_0^{2\pi} f(x) \sin nx \, dx \quad (n = 1, 2, \dots)$ . (南京航空学院)
+
+\BookLead{证 I}  $\varphi(x) = \pi - x$  在  $[0, 2\pi]$  上连续可微, 按收敛定理可得 Fourier 展开式:  $\pi - x = \sum_{n=1}^{\infty} \frac{2}{n} \sin nx, x \in (0, 2\pi)$ . 根据\BookLink{ex:5.4.23}{上题}, 可在  $[0, 2\pi]$  上对  $f(x) (\pi - x) = \sum_{n=1}^{\infty} \frac{2}{n} f(x) \sin nx$  逐项积分. 于是式\BookLink{eq:5.4.24:1}{（1）} 获证.
+
+\BookLead{证 II} 用  $a_n, b_n; \alpha_n, \beta_n$  分别表示两个可积函数  $f(x), \varphi(x)$  的 Fourier 系数, 则已知有关系（\BookLink{ex:5.4.22}{例 5.4.22}）:
+
+\[
+\frac{1}{\pi} \int_0^{2\pi} f(x) \varphi(x) \, dx = \frac{a_0 \alpha_0}{2} + \sum_{n=1}^{\infty} (a_n \alpha_n + b_n \beta_n).
+\]

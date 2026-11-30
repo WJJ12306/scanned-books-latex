@@ -1,0 +1,54 @@
+\SourcePage{699}{681}
+2° 因  $g(0) = 0$ , 所以  $\alpha \geq 0$  时,
+
+\[
+\begin{aligned} g(\alpha) &= g(\alpha) - g(0) = \int_0^\alpha g'(t) dt \\ &= \frac{\pi}{2} \int_0^\alpha \left( 1 - \frac{t}{\sqrt{1+t^2}} \right) dt = \frac{\pi}{2} (\alpha + 1 - \sqrt{1+\alpha^2}), \end{aligned}
+\]
+
+从而  $g(\alpha) = \frac{\pi}{2} (\mid \alpha \mid + 1 - \sqrt{1+\alpha^2}) \operatorname{sgn} \alpha$  ( $-\infty < \alpha < +\infty$ ).
+
+\BookExample{7.1.36} 计算积分  $g(\alpha, \beta) = \int_0^{+\infty} \frac{\arctan \alpha x \cdot \arctan \beta x}{x^2} dx$ .
+
+\BookLead{解} 当  $\alpha > 0, \beta > 0$  时, 重复\BookLink{ex:7.1.31}{例 7.1.31} 中的计算, 有
+
+\[
+g'_\alpha(\alpha, \beta) = \int_0^{+\infty} \frac{\arctan \beta x}{x(1+\alpha^2 x^2)} dx, \BookTag{ex:7.1.36}{1}
+\]
+
+\[
+g''_{\alpha\beta}(\alpha, \beta) = \frac{\pi}{2(\alpha+\beta)}. \BookTag{ex:7.1.36}{2}
+\]
+
+由此对  $\beta$  积分得
+
+\[
+g'_\alpha(\alpha, \beta) = \frac{\pi}{2} \ln(\alpha+\beta) + C(\alpha) \quad (\beta > 0). \BookTag{ex:7.1.36}{3}
+\]
+
+注意积分\BookLink{eq:ex:7.1.36:1}{(1)}对于任意给定的 $B>0$，在 $\beta\in[0,B]$ 上一致收敛（在 $0<x<1$ 时被积函数不超过 $B$，在 $x\geq1$ 时不超过 $\pi/(2\alpha^2 x^3)$），因此
+
+\[
+\lim_{\beta \rightarrow 0^+} g'_\alpha(\alpha, \beta) = \lim_{\beta \rightarrow 0^+} \int_0^{+\infty} \frac{\arctan \beta x}{x(1+\alpha^2 x^2)} dx = 0,
+\]
+
+故在\BookLink{eq:ex:7.1.36:3}{(3)}中令  $\beta \rightarrow 0^+$ , 取极限可知  $C(\alpha) = -\frac{\pi}{2} \ln \alpha$ . 因而
+
+\[
+g'_\alpha(\alpha, \beta) = \frac{\pi}{2} \ln \frac{\alpha+\beta}{\alpha} \quad (\alpha > 0, \beta > 0). \BookTag{ex:7.1.36}{4}
+\]
+
+将此式对  $\alpha$  积分, 得
+
+\[
+g(\alpha, \beta) = \frac{\pi}{2} \alpha \ln \frac{\alpha+\beta}{\alpha} + \frac{\pi}{2} \beta \ln(\alpha+\beta) + C_1(\beta). \BookTag{ex:7.1.36}{5}
+\]
+
+注意到原积分  $g(\alpha, \beta)$  在任意有限的参数矩形上都一致收敛（若 $|\alpha|,|\beta|\le B$，被积函数的绝对值不超过 $\min\{B^2,\pi^2/(4x^2)\}$），故 $g$ 连续，且 $g(0,\beta)=0$。 因此在式\BookLink{eq:ex:7.1.36:5}{(5)}中令  $\alpha \rightarrow 0^+$ , 可得  $C_1(\beta) = -\frac{\pi}{2} \beta \ln \beta$\footnote{亦可由  $g(\alpha, \beta)$  关于  $\alpha, \beta$  的对称性, 从式\BookLink{eq:ex:7.1.36:5}{(5)}可直接看出  $C_1(\beta) = -\frac{\pi}{2} \beta \ln \beta + C_2$ , 然后利用  $\alpha = \beta = 0$ 
+
+时  $g(0, 0) = 0$ , 可得  $C_2 = 0$ , 从而  $C_1(\beta) = -\frac{\pi}{2} \beta \ln \beta$ .}，故
+
+\[
+g(\alpha, \beta) = \frac{\pi}{2} \ln \frac{(\alpha+\beta)^{\alpha+\beta}}{\alpha^\alpha \beta^\beta} \quad (\alpha > 0, \beta > 0). \BookTag{ex:7.1.36}{6}
+\]
+
+因  $g(\alpha, \beta)$  对  $\alpha, \beta$  分别为奇函数. 所以

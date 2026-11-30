@@ -1,0 +1,46 @@
+\SourcePage{841}{823}
+由于  $S_\epsilon$  是以原点为中心的球面, 符合 1) 中的条件, 不过  $S_\epsilon$  的法线方向指向原点(对  $V$  而言是朝外). 因此\BookLink{eq:ex:7.4.20:1}{式(1)}右端的第三个积分可用 1) 中的结果(反号):
+
+\[
+\iint_{S_\epsilon} \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS = -2\pi(\cos \alpha - 1). \BookTag{ex:7.4.20}{4}
+\]
+
+将\BookLink{eq:ex:7.4.20:2}{(2)}、\BookLink{eq:ex:7.4.20:3}{(3)}、\BookLink{eq:ex:7.4.20:4}{(4)}代入\BookLink{eq:ex:7.4.20:1}{(1)}, 得  $\iint_S \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS = 2\pi(\cos \alpha - 1)$ .
+
+\BookHeading{b. 从积分性质导出微分性质}
+
+\BookLead{要点} (与线积分类似) 利用 Gauss 公式、积分中值定理以及曲面无限收缩(收缩至一点)取极限的方法, 可由函数的某些积分性质导出它的微分性质. 这种方法在物理上有重大应用.
+
+\BookExample*{7.4.21} 设  $V$  是三维空间的区域, 其内任何封闭曲面都可不通过  $V$  外的点连续收缩至一点. 又设函数  $P(x, y, z)$ ,  $Q(x, y, z)$ ,  $R(x, y, z)$  在  $V$  上有连续偏导数.  $S$  表示  $V$  内任一不自交的光滑封闭曲面.  $\mathbf{n}$  是  $S$  的外法向量, 试证明: 对任意  $S$ , 恒有
+
+\[
+\BookSurfaceOint_S [P\cos(\mathbf{n}, x) + Q\cos(\mathbf{n}, y) + R\cos(\mathbf{n}, z)] dS = 0
+\]
+
+的充要条件是  $\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} = 0$  在  $V$  内处处成立. (四川师范大学)
+
+\BookLead{证} 充分性由 Gauss 公式直接可得. 这里只证明必要性. 应用 Gauss 公式与积分中值定理(记  $S$  所包围的区域和体积为  $V'$ ),
+
+\[
+\begin{aligned} 0 &= \BookSurfaceOint_S [P\cos(\mathbf{n}, x) + Q\cos(\mathbf{n}, y) + R\cos(\mathbf{n}, z)] dS \\ &= \iiint_{V'} \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right) dx dy dz = \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right)_M \cdot V', \end{aligned} \BookTag{ex:7.4.21}{1}
+\]
+
+这里  $M$  是  $V'$  内某一点.
+
+设  $M_0 \in V$  为任意给定的点, 今以  $M_0$  为中心, 以  $\epsilon > 0$ (充分小)为半径, 作球面  $\Gamma_\epsilon$ , 使  $\Gamma_\epsilon$  在  $V$  内. 令  $S = \Gamma_\epsilon$ , 应用\BookLink{eq:ex:7.4.21:1}{式(1)}, 知球内存在一点  $M$  使得
+
+\[
+\left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right)_M = 0, \quad \rho(M_0, M) < \epsilon.
+\]
+
+令  $\epsilon \rightarrow 0$  取极限, 得
+
+\[
+\left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \right)_{M_0} = 0. \BookTag{ex:7.4.21}{2}
+\]
+
+由  $M_0$  的任意性, 知\BookLink{eq:ex:7.4.21:2}{式(2)}在  $V$  内处处成立. 证毕.
+
+\BookLead{注} 用反证法更省事, 请读者自己证明(可参看\BookLink{ex:7.3.17}{例 7.3.17} 之证明).
+
+\BookExample{7.4.22} 设函数  $P(x, y, z)$ ,  $Q(x, y, z)$  及  $R(x, y, z)$  在  $\mathbf{R}^3$  中有一阶连续偏导数. 对于任意  $r > 0$ , 任意点  $(x_0, y_0, z_0) \in \mathbf{R}^3$ , 半球面  $S: z = z_0 + \sqrt{r^2 - (x - x_0)^2 - (y - y_0)^2}$  上的积分  $\iint_S Pdy dz + Qdz dx + Rdx dy = 0$ . 试证:  $\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} = 0$ ,  $R = 0$  在  $\mathbf{R}^3$  内处处成立.

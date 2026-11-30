@@ -1,0 +1,54 @@
+\SourcePage{597}{579}
+$f_y'$ 有界，但 $f$ 在 $(0,0)$ 处不可微。（山东大学，北京航空航天大学）
+
+\BookLead{提示} $f$ 在 $(0,0)$ 处不可微最后归结为证明：当 $(x,y)\to(0,0)$ 时，$\dfrac{xy}{x^2+y^2}$ 不趋于零。
+
+\BookLead{注} 按上述方法和步骤证明可微性，原则上没有什么困难。但因为问题最终归结为求极限，因此进行时，还会碰到许多具体困难。这时应根据具体情况，灵活处理。
+
+\BookExample*{6.2.17} 设 $f(x)$ 及 $g(x)$ 分别在区间 $[a,b]$ 及 $[c,d]$ 上连续，定义
+\[
+F(x,y)=\int_a^x f(t)\,dt\cdot\int_c^y g(s)\,ds
+\quad(a\leq x\leq b,\ c\leq y\leq d).
+\]
+试用全微分的定义证明 $F(x,y)$ 在 $(x_0,y_0)$ 处可微，其中 $(x_0,y_0)\in[a,b]\times[c,d]$ 为任意定点，边界点按矩形内的增量考虑。（大连理工大学）
+
+\BookLead{分析} 要证明 $F(x,y)$ 在 $(x_0,y_0)$ 处可微，即要证明当 $(x,y)\to(x_0,y_0)$ 时，
+\[
+\frac{F(x,y)-F(x_0,y_0)-F_x'(x_0,y_0)(x-x_0)-F_y'(x_0,y_0)(y-y_0)}
+{\sqrt{(x-x_0)^2+(y-y_0)^2}}\BookTag{6.2.17}{1}
+\]
+以零为极限。为此，写出式\BookLink{eq:6.2.17:1}{（1）}里分子各项（能抵消的抵消，能合并的合并）。其中前两项
+\[
+\begin{aligned}
+&F(x,y)-F(x_0,y_0)\\
+&=\int_a^x f(t)\,dt\int_c^y g(s)\,ds-\int_a^{x_0}f(t)\,dt\int_c^{y_0}g(s)\,ds\\
+&=\left(\int_a^{x_0}+\int_{x_0}^x\right)f(t)\,dt
+\left(\int_c^{y_0}+\int_{y_0}^y\right)g(s)\,ds
+-\int_a^{x_0}f(t)\,dt\int_c^{y_0}g(s)\,ds\\
+&=\int_a^{x_0}f(t)\,dt\int_{y_0}^y g(s)\,ds+\int_{x_0}^x f(t)\,dt\int_c^{y_0}g(s)\,ds\\
+&\qquad+\int_{x_0}^x f(t)\,dt\int_{y_0}^y g(s)\,ds .
+\end{aligned}\BookTag{6.2.17}{2}
+\]
+式\BookLink{eq:6.2.17:1}{（1）}分子的第三项可化为式\BookLink{eq:6.2.17:2}{（2）}右端第二项的形式，
+\[
+F_x'(x_0,y_0)(x-x_0)=f(x_0)\int_c^{y_0}g(s)\,ds\cdot(x-x_0)
+=\int_{x_0}^x f(x_0)\,dt\int_c^{y_0}g(s)\,ds.\BookTag{6.2.17}{3}
+\]
+式\BookLink{eq:6.2.17:1}{（1）}分子的第四项可化为式\BookLink{eq:6.2.17:2}{（2）}右端第一项的形式，
+\[
+F_y'(x_0,y_0)(y-y_0)=\int_a^{x_0}f(t)\,dt\cdot g(y_0)(y-y_0)
+=\int_a^{x_0}f(t)\,dt\int_{y_0}^y g(y_0)\,ds.\BookTag{6.2.17}{4}
+\]
+将\BookLink{eq:6.2.17:2}{（2）}、\BookLink{eq:6.2.17:3}{（3）}、\BookLink{eq:6.2.17:4}{（4）}合并，于是\BookLink{eq:6.2.17:1}{（1）}中的分子可化为三项，即
+\[
+\begin{aligned}
+&F(x,y)-F(x_0,y_0)-F_x'(x_0,y_0)(x-x_0)-F_y'(x_0,y_0)(y-y_0)\\
+&=\int_a^{x_0}f(t)\,dt\int_{y_0}^y(g(s)-g(y_0))\,ds
++\int_{x_0}^x(f(t)-f(x_0))\,dt\int_c^{y_0}g(s)\,ds\\
+&\qquad+\int_{x_0}^x f(t)\,dt\int_{y_0}^y g(s)\,ds.
+\end{aligned}\BookTag{6.2.17}{5}
+\]
+将此式代回式\BookLink{eq:6.2.17:1}{（1）}，可拆成三项，只需证明每一项趋向零。例如第一项
+\[
+\frac{\int_a^{x_0}f(t)\,dt\int_{y_0}^y(g(s)-g(y_0))\,ds}{\sqrt{(x-x_0)^2+(y-y_0)^2}},
+\]

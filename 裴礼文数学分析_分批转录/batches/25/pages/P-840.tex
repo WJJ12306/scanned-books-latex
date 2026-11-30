@@ -1,0 +1,42 @@
+\SourcePage{840}{822}
+\[
+I = \BookSurfaceOint_S \frac{x \cos \alpha + y \cos \beta + z \cos \gamma}{(ax^2 + by^2 + cz^2)^{\frac{3}{2}}} dS = \BookSurfaceOint_S \frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(ax^2 + by^2 + cz^2)^{\frac{3}{2}}}.
+\]
+
+令  $\sqrt a\,x=\xi,\ \sqrt b\,y=\eta,\ \sqrt c\,z=\zeta$ , 则  $I = \frac{1}{\sqrt{abc}} \BookSurfaceOint_{S'} \frac{\xi d\eta d\zeta + \eta d\zeta d\xi + \zeta d\xi d\eta}{(\xi^2 + \eta^2 + \zeta^2)^{\frac{3}{2}}}.$  至此, 已变成\BookLink{ex:7.4.18}{例 7.4.18}中的积分.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:7.4.20}\ensuremath{\ast\,\star}\,\textbf{例 7.4.20}\quad 设  $C$  为锥面, 它的顶点在原点以  $z$  的正半轴为对称轴, 半顶角(母线与  $z$  轴的夹角)为  $\alpha(0 < \alpha < \frac{\pi}{2}).$  假设  $S$  是包含在  $C$  内部区域的一个曲面.  $S$  的边界是  $C$  上的一条没有重点的闭曲线. 从原点出发的任何一条射线和平行于  $z$  轴的任何一条直线跟  $S$  至多交于一点. 又假设  $S$  有连续的单位法向量, 正方向指向圆锥的内部被  $S$  分割出来的无界区域. 用  $r$  表示从原点到  $S$  上的动点的距离, 试分下列两种情况计算积分  $\iint_S \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS:$ 
+
+1)  $S$  是以原点为中心的球面的一部分;
+
+2)  $S$  是满足上述假设的任意曲面. (厦门大学)
+
+\BookLead{解} 1) 因  $S$  是以原点为中心的球面(记半径为  $R > 0$ ), 故  $S$  的外法线方向与径向量  $\mathbf{r}$  一致, 因此  $\frac{\partial}{\partial \mathbf{n}} \frac{1}{r} = \frac{\partial}{\partial r} \frac{1}{r} = -\frac{1}{r^2}.$ 
+
+\[
+\iint_S \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS = - \iint_S \frac{1}{r^2} dS = - \frac{1}{R^2} \iint_S dS = 2\pi(\cos \alpha - 1). \text{ (见\BookLink{ex:7.4.10}{例 7.4.10}.)}
+\]
+
+2) (此时  $S$  为任意曲面, 1) 中的方法已无能为力. 但  $S$  与锥面  $C$  构成了封闭曲面, 可考虑用 Gauss 公式. 不过原点为奇点, 因此应用一充分小的球面将原点挖去. 如此) 以原点为中心, 以充分小的  $\epsilon > 0$  为半径, 作一小球面, 使之与  $S$  无交点. 小球面夹在锥内的部分记为  $S_\epsilon$ , 锥面  $C$  上夹在  $S$  与  $S_\epsilon$  之间的部分记为  $\Gamma$ , 曲面  $S, S_\epsilon, \Gamma$  所围的区域记为 $V$，以下闭曲面的各部分均采用 $V$ 的外法向。于是
+
+\[
+\iint_S \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS = \left( \iint_{S+\Gamma+S_\epsilon} - \iint_{\Gamma} - \iint_{S_\epsilon} \right) \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS. \BookTag{ex:7.4.20}{1}
+\]
+
+注意到
+
+\[
+\frac{\partial}{\partial \mathbf{n}} \frac{1}{r} = \frac{\partial(1/r)}{\partial x} \cos(\mathbf{n}, x) + \frac{\partial(1/r)}{\partial y} \cos(\mathbf{n}, y) + \frac{\partial(1/r)}{\partial z} \cos(\mathbf{n}, z),
+\]
+
+对\BookLink{eq:ex:7.4.20:1}{式(1)}右端第一个积分应用 Gauss 公式:
+
+\[
+\begin{aligned} \iint_{S+\Gamma+S_\epsilon} \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS &= \iiint_V \left( \frac{\partial^2}{\partial x^2} \frac{1}{r} + \frac{\partial^2}{\partial y^2} \frac{1}{r} + \frac{\partial^2}{\partial z^2} \frac{1}{r} \right) dx dy dz \\ &= \iiint_V 0 dx dy dz = 0. \end{aligned} \BookTag{ex:7.4.20}{2}
+\]
+
+又因锥面上法线方向与径向垂直,  $\frac{\partial}{\partial \mathbf{n}} \frac{1}{r} \equiv 0$ , 因此\BookLink{eq:ex:7.4.20:1}{式(1)}右端第二个积分
+
+\[
+\iint_{\Gamma} \frac{\partial}{\partial \mathbf{n}} \frac{1}{r} dS = \iint_{\Gamma} 0 dS = 0. \BookTag{ex:7.4.20}{3}
+\]

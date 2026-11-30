@@ -1,0 +1,27 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.7mm,y=10mm]
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{.81+.10*#1+.025*(#1)^2+.012*(#1)^3}}
+\foreach \shift/\p in {0/a,73/b}{
+ \begin{scope}[xshift=\shift mm]
+ \draw[axis] (-.13,0) -- (6.51,0) node[right] {$x$};
+ \draw[axis] (0,-.1) -- (0,4.81) node[above] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \def\casea{a}
+ \foreach \i in {1,...,5}{
+  \ifx\p\casea \def\leftedge{\i-1}\def\rightedge{\i}
+  \else \def\leftedge{\i}\def\rightedge{\i+1}\fi
+  \path[hatch] ({\leftedge},0) rectangle ({\rightedge},{fx(\i)});
+  \draw[edge line] ({\leftedge},0) rectangle ({\rightedge},{fx(\i)});
+ }
+ \draw[curve,domain=0:5.91,samples=63] plot (\x,{fx(\x)});
+ \node[above left] at (3.07,{fx(3.07)}) {$y=f(x)$};
+ \node[below] at (1,0) {$\frac1n$};
+ \ifx\p\casea \node[below] at (5,0) {$1-\frac1n$};
+ \else \node[below] at (6,0) {$1$};\fi
+ \node at (3.02,-1.20) {(\p)};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

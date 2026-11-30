@@ -1,0 +1,74 @@
+\SourcePage{344}{326}
+
+\[
+=\frac1{n^2\pi}\sum_{k=0}^{n-1}\int_{2k\pi}^{2k\pi+\pi}
+\left[\underbrace{f'\left(\frac{t+\pi}n\right)}_{\text{较大}}-
+\underbrace{f'\left(\frac tn\right)}_{\text{较小}}\right]
+\underbrace{\sin t}_{\text{非负}}\,\mathrm{d}t\ge0.
+\]
+\BookLead{证 II} （使用\BookLink{ex:4.3.44}{第二积分中值定理}。）因 $f$ 为凸函数，$f'$ 递增，故有
+\[
+\begin{aligned}
+a_n&=-\frac1{n\pi}\int_0^{2\pi}f'(x)\sin nx\,\mathrm{d}x\quad(\exists\,\xi\in[0,2\pi])\\
+&=\frac1{n\pi}\left[-f'(0)\int_0^\xi\sin nx\,\mathrm{d}x-f'(2\pi)\int_\xi^{2\pi}\sin nx\,\mathrm{d}x\right]
+\quad\left(\int_0^\xi\sin nx\,\mathrm{d}x\ge0\right)\\
+&\ge\frac{-f'(2\pi)}{n\pi}\left(\int_0^\xi\sin nx\,\mathrm{d}x+\int_\xi^{2\pi}\sin nx\,\mathrm{d}x\right)=0.
+\end{aligned}
+\]
+\BookLead{注} 以上\BookLink{exercise:4.3.26}{两}\BookLink{exercise:4.3.27}{题}的已知条件可放松为：“$f'(x)$ 单增有界”（无须凸函数知识）。
+
+\par\medskip\BookFirstLine\textsuperscript{new}\,\textbf{类题 1}\quad
+设 $f(x)\ge0$ 在 $[-\pi,\pi]$ 上单调下降，求证：
+\[
+a_{2n}=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin2nx\,\mathrm{d}x\ge0,\qquad
+a_{2n+1}=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(2n+1)x\,\mathrm{d}x\le0.
+\]
+\BookLead{证}
+\[
+\begin{aligned}
+a_{2n}&=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin2nx\,\mathrm{d}x\\
+&\overset{2nx=t}{=}\frac1{2n\pi}\int_{-2n\pi}^{2n\pi} f\left(\frac{t}{2n}\right)\sin t\,\mathrm{d}t
+\quad\left(0\le f\left(\frac{t}{2n}\right)\searrow,\ \text{用第二积分中值定理}\right)\\
+&=\frac1{2n\pi}\left[f(-\pi)\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t\right]\quad(-2n\pi\le\xi\le2n\pi).
+\end{aligned}
+\]
+因为当 $-2n\pi\le\xi\le2n\pi$ 时，$\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t\ge0$，而 $f(x)\ge0$，因此 $a_{2n}\ge0$。
+
+类似地，
+\[
+a_{2n+1}=\frac1{(2n+1)\pi}
+\left[\underbrace{f(-\pi)}_{\text{非负}}\underbrace{\int_{-(2n+1)\pi}^{\xi}\sin t\,\mathrm{d}t}_{\text{非正}}\right]\le0.
+\]
+
+\par\medskip\BookFirstLine\textsuperscript{new}\,\textbf{类题 2}\quad
+设 $f(x)$ 在 $[-\pi,\pi]$ 上单调，求证：
+\[
+\begin{aligned}
+a_{2n}&=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin2nx\,\mathrm{d}x
+\begin{cases}\ge0,&\text{当 }f\searrow\text{ 时},\\ \le0,&\text{当 }f\nearrow\text{ 时},\end{cases}\\
+a_{2n+1}&=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(2n+1)x\,\mathrm{d}x
+\begin{cases}\le0,&\text{当 }f\searrow\text{ 时},\\ \ge0,&\text{当 }f\nearrow\text{ 时}.\end{cases}
+\end{aligned}
+\]
+\BookLead{证} 因 $f$ 单调，可用第二积分中值定理的\BookLink{eq:ex:4.3.44:C}{公式（C）}：
+\[
+\begin{aligned}
+a_{2n}&=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin2nx\,\mathrm{d}x
+\overset{2nx=t}{=}\frac1{2n\pi}\int_{-2n\pi}^{2n\pi}f\left(\frac t{2n}\right)\sin t\,\mathrm{d}t\\
+&=\frac1{2n\pi}\left[f(-\pi)\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t
++f(\pi)\int_\xi^{2n\pi}\sin t\,\mathrm{d}t\right].
+\end{aligned}
+\]
+因为 $\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t\ge0$，当 $f(-\pi)\ge f(\pi)$ 时，
+$f(-\pi)\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t\ge f(\pi)\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t$，则
+\[
+a_{2n}\ge\frac{f(\pi)}{2n\pi}\left(\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t+\int_\xi^{2n\pi}\sin t\,\mathrm{d}t\right)
+=\frac{f(\pi)}{2n\pi}\int_{-2n\pi}^{2n\pi}\sin t\,\mathrm{d}t=0.
+\]
+当 $f(-\pi)\le f(\pi)$ 时，
+$f(-\pi)\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t\le f(\pi)\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t$，则
+\[
+a_{2n}\le\frac{f(\pi)}{2n\pi}\left(\int_{-2n\pi}^\xi\sin t\,\mathrm{d}t+\int_\xi^{2n\pi}\sin t\,\mathrm{d}t\right)
+=\frac{f(\pi)}{2n\pi}\int_{-2n\pi}^{2n\pi}\sin t\,\mathrm{d}t=0.
+\]
+类似可证关于 $a_{2n+1}$ 的结果。

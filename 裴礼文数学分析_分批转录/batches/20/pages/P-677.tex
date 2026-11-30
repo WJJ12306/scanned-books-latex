@@ -1,0 +1,75 @@
+\SourcePage{677}{659}
+根据 Taylor 公式,
+
+\[
+\begin{aligned}
+F(r)-F(0)
+&=\sum_{k=1}^{n-1}\frac{F^{(k)}(0)}{k!}r^k
++\frac{F^{(n)}(\theta_1 r)}{n!}r^n\\
+&=\frac{F^{(n)}(\theta_1 r)}{n!}r^n \qquad (0<\theta_1<1).
+\end{aligned}
+\]
+
+由\BookLink{eq:ex:7.1.5:2}{(2)}，
+
+\[
+|F^{(n)}(\theta_1 r)| \leq 2\pi e^{|r|},
+\]
+
+\[
+\left| \frac{F^{(n)}(\theta_1 r) r^n}{n!} \right| \leq \frac{2\pi e^{|r|}|r|^n}{n!} \rightarrow 0 \quad (n \rightarrow \infty).
+\]
+
+故
+
+\[
+F(r) \equiv F(0) = 2\pi.
+\]
+
+\BookLead{注} 学完 Green 公式后,还可直接用它证出  $F'(r) \equiv 0$ .
+
+\BookExample{7.1.6} 假设函数  $u(x, y)$  在  $\mathbf{R}^2$  内有连续的二阶偏导数, 且  $\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$ , 而  $u(x, y)$  的一阶偏导函数对任意固定的  $y \in \mathbf{R}$ , 是  $x$  的以  $2\pi$  为周期的函数. 证明: 函数  $f(y) = \int_0^{2\pi} \left[ \left( \frac{\partial u}{\partial x} \right)^2 - \left( \frac{\partial u}{\partial y} \right)^2 \right] dx \equiv C( \text{常数} ), y \in \mathbf{R}.$  (武汉大学)
+
+\BookLead{提示}  $f'(y) \equiv 0$ .
+
+下面讨论如何用积分号下求导与积分号下取积分的方法计算含参变量的积分.
+
+\BookExample*{7.1.7} 试用两种方法计算积分  $I(a, b) = \int_0^1 \frac{x^b - x^a}{\ln x} dx$  ( $a, b > 0$ ). (北京大学)
+
+\BookLead{解} 被积函数虽然在  $x = 0, x = 1$  处无意义,但均有有限极限,故积分是正常的.
+
+1° (用积分号下取积分.)
+
+\[
+\int_0^1 \frac{x^b - x^a}{\ln x} dx = \int_0^1 dx \int_a^b x^y dy = \int_a^b dy \int_0^1 x^y dx = \ln \frac{1+b}{1+a}.
+\]
+
+2° (用积分号下求导.)  $I'_b(a, b) = \int_0^1 x^b dx = \frac{1}{1+b}$ , 由此
+
+\[
+I(a, b) = \ln(1+b) + C(a), \BookTag{ex:7.1.7}{1}
+\]
+
+\[
+I'_a(a, b) = C'(a). \BookTag{ex:7.1.7}{2}
+\]
+
+但原积分对  $a$  求导,有
+
+\[
+I'_a(a, b) = -\frac{1}{1+a}. \BookTag{ex:7.1.7}{3}
+\]
+
+比较\BookLink{eq:ex:7.1.7:2}{(2)}、\BookLink{eq:ex:7.1.7:3}{(3)}知
+
+\[
+C'(a) = -\frac{1}{1+a},
+\]
+
+\[
+C(a) = \ln \frac{1}{1+a} + C_1.
+\]
+
+代入\BookLink{eq:ex:7.1.7:1}{(1)},  $I(a, b) = \ln \frac{1+b}{1+a} + C_1$ . 令  $a = b$ , 可知  $C_1 = 0$ , 从而  $I(a, b) = \ln \frac{1+b}{1+a}$ .
+
+有时连续条件并不满足,必须人为地加以处理,使之符合积分号下求导(取积分)条件. 如

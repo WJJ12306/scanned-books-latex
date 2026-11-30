@@ -1,0 +1,61 @@
+\SourcePage{788}{770}
+\BookExercise{7.2.23} 设  $f(x) > 0$  连续,  $F(t) = \frac{\iiint_V f(x^2 + y^2 + z^2) dx dy dz}{\iint_D f(x^2+y^2) dx dy}$ , 其中  $V = \{(x, y, z) \mid x^2 + y^2 + z^2 \leq t^2\}$ ,  $D = \{(x, y) \mid x^2 + y^2 \leq t^2\}$ , 试证  $F(t) \nearrow$  (当  $t > 0$  时).
+
+\BookLead{提示} 证明  $F'(t) > 0$  (可分别引用球坐标与极坐标).
+
+\BookExercise[{\mdseries\BookCircled{※}}\,]{7.2.24} 设  $f(x, y, z)$  在  $V = \{(x, y, z) \mid 0 \leq x, y, z \leq 1\}$  上有六阶连续偏导数,  $f$  在边界上恒为零, 且  $\left| \frac{\partial^6 f(x, y, z)}{\partial x^2 \partial y^2 \partial z^2} \right| \leq M$  (在  $V$  上) ( $M$  为常数). 试证  $I \equiv \iiint_{(V)} f(x, y, z) dx dy dz \leq \frac{1}{8} \cdot \frac{M}{6^3}$ .
+
+\BookLead{提示}  $I = \frac{1}{8} \iiint_{(V)} f(x, y, z) \frac{\partial^6 [x(x-1)y(y-1)z(z-1)]}{\partial x^2 \partial y^2 \partial z^2} dx dy dz$ .
+
+\BookHeading{反常二重积分及 $n$ 重积分（机动习题，不作重点）}
+
+\BookExercise{7.2.25} 计算积分  $\iint_{0\leq x\leq y\leq\pi} \ln |\sin(x-y)| dx dy$ . (中国科学院)
+
+\BookLead{提示} 积分区域  $D = \{(x, y) \mid 0 \leq x \leq \pi, x \leq y \leq \pi\}$ , 如\BookLink{fig:7.2.47}{图 7.2.47(a)}. 作变换
+
+\[
+y - x = 2\eta, y + x = 2\xi,
+\]
+
+亦即  $x = \xi - \eta, y = \xi + \eta$ , 因此  $J = 2$ . 变换后的区域  $D'$  如\BookLink{fig:7.2.47}{图 7.2.47(b)}:
+
+\[
+D' = \{(\xi, \eta) \mid 0 \leq \eta \leq \frac{\pi}{2}, \eta \leq \xi \leq \pi - \eta\}.
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.47}
+\includegraphics[width=.62\linewidth,height=.21\textheight,keepaspectratio]{figures/redrawn/fig-7.2.47.pdf}\\
+{\small 图 7.2.47}
+\end{minipage}
+\end{center}
+
+\BookLead{再提示} (原积分) 
+\[
+\begin{aligned}
+I&=2\int_0^{\pi/2}\ln(\sin 2\eta) d\eta \int_{\eta}^{\pi-\eta} d\xi\\
+&=2\int_0^{\pi/2}(\pi-2\eta)\ln(2\sin\eta\cos\eta)\,d\eta\\
+&=\frac{\pi^2}{2}\ln2
++2\int_0^{\pi/2}(\pi-2\eta)\ln(\sin\eta)\,d\eta
++2\int_0^{\pi/2}(\pi-2\eta)\ln(\cos\eta)\,d\eta.
+\end{aligned}
+\]
+
+而
+
+\[
+\int_0^{\frac{\pi}{2}} (\pi - 2\eta) \ln \cos \eta d\eta \overset{\eta=\frac\pi2-\eta'}{=} - \int_{\frac{\pi}{2}}^0 2\eta' \ln \sin \eta' d\eta'
+\]
+
+\[
+= \int_0^{\frac{\pi}{2}} 2\eta' \ln \sin \eta' d\eta' \overset{\text{将 }\eta'\text{ 记作 }\eta}{=} \int_0^{\frac{\pi}{2}} 2\eta \ln \sin \eta d\eta.
+\]
+
+因此 
+\[
+I=\frac{\pi^2}{2}\ln2+2\pi\int_0^{\pi/2}\ln(\sin\eta)\,d\eta
+\overset{\text{利用\BookLink{ex:4.5.7}{例 4.5.7}}}{=}
+\frac{\pi^2}{2}\ln2-\pi^2\ln2=-\frac{\pi^2}{2}\ln2.
+\]

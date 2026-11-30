@@ -1,0 +1,44 @@
+\[
+\begin{aligned}
+& \left[ (y_1 - x_1) \frac{\partial}{\partial x_1} + \cdots + (y_n - x_n) \frac{\partial}{\partial x_n} \right]^2 f(\xi) \\
+&= \sum_{i,j=1}^n (y_i - x_i) (y_j - x_j) \frac{\partial^2 f(\xi)}{\partial x_i \partial x_j} \\
+&= (y_1 - x_1, y_2 - x_2, \cdots, y_n - x_n) \left( \frac{\partial^2 f(\xi)}{\partial x_i \partial x_j} \right) \begin{pmatrix} y_1 - x_1 \\ y_2 - x_2 \\ \vdots \\ y_n - x_n \end{pmatrix}, 
+\end{aligned}\BookTag{6.3-thm2}{2}
+\]
+\SourcePage{611}{593}
+
+若矩阵  $\left( \frac{\partial^2 f}{\partial x_i \partial x_j} \right) (i, j = 1, 2, \cdots, n)$  在  $D$  上为半正定的, 则式\BookLink{eq:6.3-thm2:2}{(2)} 非负, 式\BookLink{eq:6.3-thm2:1}{(1)} 成为
+
+\[
+f(\mathbf{y}) \geq f(\mathbf{x}) + (\mathbf{y} - \mathbf{x}) \nabla f(\mathbf{x}).
+\]
+
+从而  $f$  在  $D$  上为凸函数（\BookLink{thm:6.3:1}{定理 1}）。
+
+$2^\circ$（必要性） 用反证法. 假设  $\left( \frac{\partial^2 f}{\partial x_i \partial x_j} \right)$  为非半正定的, 则  $\exists \mathbf{x} \in D$  及  $\mathbf{h} = (h_1, \cdots, h_n)$ , 使得
+
+\[
+(h_1, \cdots, h_n) \left( \frac{\partial^2 f(\mathbf{x})}{\partial x_i \partial x_j} \right) \begin{pmatrix} h_1 \\ \vdots \\ h_n \end{pmatrix} < 0. \BookTag{6.3-thm2}{3}
+\]
+
+另一方面, 由 Taylor 公式, 当  $\lambda \rightarrow 0$  时,
+
+\[
+\begin{aligned}
+f(\mathbf{x} + \lambda \mathbf{h}) &= f(\mathbf{x}) + \lambda \mathbf{h} \nabla f(\mathbf{x}) + \frac{1}{2} (\lambda h_1, \cdots, \lambda h_n) \left( \frac{\partial^2 f(\mathbf{x})}{\partial x_i \partial x_j} \right) \begin{pmatrix} \lambda h_1 \\ \vdots \\ \lambda h_n \end{pmatrix} + o(|\lambda \mathbf{h}|^2) \\
+&= f(\mathbf{x}) + \lambda \mathbf{h} \nabla f(\mathbf{x}) + \frac{1}{2} \lambda^2 (h_1, \cdots, h_n) \left( \frac{\partial^2 f(\mathbf{x})}{\partial x_i \partial x_j} \right) \begin{pmatrix} h_1 \\ \vdots \\ h_n \end{pmatrix} + o(\lambda^2) \\
+&= f(\mathbf{x}) + \lambda \mathbf{h} \nabla f(\mathbf{x}) + \lambda^2 \left[ \frac{1}{2} (h_1, \cdots, h_n) \left( \frac{\partial^2 f(\mathbf{x})}{\partial x_i \partial x_j} \right) \begin{pmatrix} h_1 \\ \vdots \\ h_n \end{pmatrix} + o(1) \right].
+\end{aligned}
+\]
+
+由式\BookLink{eq:6.3-thm2:3}{(3)}, 当非零的 $\lambda$ 充分接近 $0$ 时, 此式右端第三项为负, 于是
+
+\[
+f(\mathbf{x} + \lambda \mathbf{h}) < f(\mathbf{x}) + \lambda \mathbf{h} \nabla f(\mathbf{x}).
+\]
+
+与  $f$  的凸性矛盾（见\BookLink{thm:6.3:1}{定理 1}）。
+
+\BookHeading{三、几何应用}
+
+\BookLead{要点} 空间曲线  $x = x(t), y = y(t), z = z(t)$  的切向量为  $(x'(t), y'(t), z'(t))$ 。曲面  $F(x, y, z) = 0$  的法向量为  $\nabla F=(F_x',F_y',F_z')$（该梯度非零） 。让流动向量与之平行或垂直, 就可写出空%

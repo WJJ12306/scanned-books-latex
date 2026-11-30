@@ -1,0 +1,68 @@
+\SourceBoundary{298}{280}
+好的结果(教材里有不少例子)。
+
+另外,本节\BookLink{thm:4.2:1}{定理 1}(可积  $\Leftrightarrow \lim_{\lambda \rightarrow 0} \sum_{i=1}^n \omega_i (x_i - x_{i-1}) = 0$ ) 可化解  $\xi_i$  带来的困难,也许这正是教材不提“简化”的原因. 值得注意的是:\BookLink{ex:4.2.15}{例 4.2.15} 里的等价形式(iii),实际上两个任意性都已被简化。
+
+3) 这里介绍“简化”的主要目的是扩大眼界,拓展思路,讨论方法. 由于教材并未涉及“简化”的问题,建议读者(尤其是考生)谨慎引用,不然说你“擅自降低难度,不错也错!”
+
+\BookUnit{4.2}
+
+\BookExercise{4.2.1}设两函数  $f(u)$  在区间  $[A, B]$  上连续,  $g(x)$  在  $[a, b]$  上可积, 当  $x \in [a, b]$  时,  $A \leq g(x) \leq B$ . 试用各种不同的方法证明  $f(g(x))$  在  $[a, b]$  上可积。
+
+\BookLead{证}$1^\circ$ 因  $f(u)$  连续, 故在  $[A, B]$  上有界, 即  $\exists M > 0$  使得
+
+\begin{equation}
+|f(u)| < M (\forall u \in [A, B])
+\BookTag{exercise:4.2.1}{1}
+\end{equation}
+
+$2^\circ$ 由 Cantor 定理, 它还在  $[A, B]$  上一致连续:  $\forall \varepsilon > 0, \exists \delta > 0$ , 使得  $\forall u_1, u_2 \in [A, B]$ , 当  $|u_1 - u_2| < \delta$  时, 有
+
+\begin{equation}
+|f(u_1) - f(u_2)| < \frac{\varepsilon}{2(b-a)}
+\BookTag{exercise:4.2.1}{2}
+\end{equation}
+
+$3^\circ$  $u = g(x)$  在  $[a, b]$  上可积, 利用\BookLink{ex:4.2.8}{例 4.2.8}, 知:当  $[a, b]$  的分划充分细密时, 使得  $\omega_i^g \geq \delta$  的小区间的总长能任意小(小于事先任意指定的正数), 例如小于  $\frac{\varepsilon}{4M}$ , 即
+
+\begin{equation}
+\sum_{\omega_i^g \geq \delta} \Delta x_i < \frac{\varepsilon}{4M}
+\BookTag{exercise:4.2.1}{3}
+\end{equation}
+
+其余的  $\omega_i^g < \delta$ , 从而由\BookLink{eq:exercise:4.2.1:2}{式（2）}知
+
+\begin{equation}
+\omega_i^{f\circ g}\le\frac{\varepsilon}{2(b-a)}
+\BookTag{exercise:4.2.1}{4}
+\end{equation}
+
+其中  $\omega_i^{f\circ g}$  表示  $f(g(x))$  在第  $i$  个小区间上的振幅。
+
+$4^\circ$ 故
+
+\[
+\begin{aligned}
+\sum_i\omega_i^{f\circ g}\Delta x_i
+&=\sum_{\omega_i^g<\delta}\omega_i^{f\circ g}\Delta x_i
++\sum_{\omega_i^g\ge\delta}\omega_i^{f\circ g}\Delta x_i\\
+&\overset{\text{\BookLink{eq:exercise:4.2.1:4}{式（4）}、\BookLink{eq:exercise:4.2.1:1}{（1）}}}{\le}
+\frac{\varepsilon}{2(b-a)}\sum_{\omega_i^g<\delta}\Delta x_i
++2M\sum_{\omega_i^g\ge\delta}\Delta x_i\\
+&\overset{\text{\BookLink{eq:exercise:4.2.1:3}{式（3）}}}{<}
+\frac{\varepsilon}{2(b-a)}(b-a)+2M\frac{\varepsilon}{4M}
+=\varepsilon.
+\end{aligned}
+\]
+
+此式表明  $f(g(x))$  在  $[a, b]$  上可积. (证毕.)
+
+\BookExercise{4.2.2} 试用多种方法证明  $f(x)$  在  $[0, 1]$  上可积, 设
+
+\[
+1) f(x)=\begin{cases}\operatorname{sgn}\left(\sin\frac{\pi}{x}\right),&x>0,\\0,&x=0,\end{cases}; \quad 2) f(x) = \begin{cases} \frac{1}{x} - \left[ \frac{1}{x} \right], & \text{当 } x \neq 0 \text{ 时,} \\ 0, & \text{当 } x = 0 \text{ 时.} \end{cases}
+\]
+
+\BookLead{提示}利用\BookLink{ex:4.2.10}{例 4.2.10}.
+
+\BookLead{再提示}两小题的间断点都包含在 $\{0\}\cup\{1/n:n\ge1\}$ 中，$x=0$ 是该数列唯一聚点。  $\forall \varepsilon > 0$ .  $\exists N > 0$ , 当  $n > N$  时, 有  $\left| \frac{1}{n} - 0 \right| < \frac{\varepsilon}{4}$ , 即:区间  $\left( -\frac{\varepsilon}{4}, \frac{\varepsilon}{4} \right)$  包含了聚点 0 以及该数列中的无穷多项

@@ -1,0 +1,56 @@
+\SourcePage{805}{787}
+\[
+= \iint_{\Delta} \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} \right) dx dy \quad(\Delta\text{ 为 }C\text{ 所包围之区域}). \BookTag{ex:7.3.17}{3}
+\]
+
+由此,用反证法立即可知\BookLink{eq:ex:7.3.17:2}{式(2)}在  $D$  内处处成立,因为倘若有某点  $M_0 \in D$  使得
+
+\[
+\left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} \right)_{M_0} > 0 \text{ (或 } < 0 \text{).} \BookTag{ex:7.3.17}{4}
+\]
+
+则由  $\frac{\partial P}{\partial x}, \frac{\partial Q}{\partial y}$  的连续性,以及连续函数的局部保号性,取  $M_0$  的一个充分小的圆邻域  $\Delta\subset D$ ,使得\BookLink{eq:ex:7.3.17:4}{式(4)}在  $\Delta$  上保持成立,从而积分
+
+\[
+\iint_{\Delta} \left( \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} \right) dx dy > 0 \text{ (或 } < 0 \text{),}
+\]
+
+与\BookLink{eq:ex:7.3.17:3}{式(3)}矛盾.
+
+\BookExample*{7.3.18} 设  $P(x, y)$  和  $Q(x, y)$  在全平面上有连续偏导数,而且对以任意点  $(x_0, y_0)$  为中心,以任意正数  $r$  为半径的上半圆  $C: x = x_0 + r \cos \theta, y = y_0 + r \sin \theta (0 \leq \theta < \pi)$  恒有
+
+\[
+\int_C P(x, y) dx + Q(x, y) dy = 0. \BookTag{ex:7.3.18}{1}
+\]
+
+求证:  $P(x,y)\equiv0,\quad \frac{\partial Q}{\partial x}\equiv0$ . (南开大学)
+
+\BookLead{证} 已知在上半圆周上的积分\BookLink{eq:ex:7.3.18:1}{(1)}恒为零,因此对平面上任意一点  $(x_0, y_0)$ ,以  $(x_0, y_0)$  为中心,任意  $r > 0$  为半径作一上半圆域  $D$  (上半圆周记为  $C$ , 直径记为  $AB$ , 如\BookLink{fig:7.3.9}{图 7.3.9}),则
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:7.3.9}
+\includegraphics[width=.27\linewidth,height=.20\textheight,keepaspectratio]{figures/redrawn/fig-7.3.9.pdf}\\
+{\small 图 7.3.9}
+\end{minipage}
+\end{center}
+
+\[
+\begin{aligned} \int_{AB} P dx + Q dy &= \oint_{C+AB} P dx + Q dy = \iint_D \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right) dx dy \\ &= \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right)_{M^*} \iint_D dx dy = \left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right)_{M^*} \cdot \frac{\pi r^2}{2} \end{aligned} \BookTag{ex:7.3.18}{2}
+\]
+
+(其中  $M^* \in D$  为某一点). 另一方面,
+
+\[
+\begin{aligned} \int_{AB} P dx + Q dy &= \int_{AB} P(x, y) dx = \int_{x_0-r}^{x_0+r} P(x, y_0) dx = P(\xi, y_0) \int_{x_0-r}^{x_0+r} dx \\ &= P(\xi, y_0) \cdot 2r \quad (x_0 - r \leq \xi \leq x_0 + r). \end{aligned} \BookTag{ex:7.3.18}{3}
+\]
+
+比较\BookLink{eq:ex:7.3.18:2}{(2)}、\BookLink{eq:ex:7.3.18:3}{(3)}知
+
+\[
+\left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right)_{M^*} \cdot \frac{\pi r}{2} = P(\xi, y_0) \cdot 2, \BookTag{ex:7.3.18}{4}
+\]
+
+此式对任意  $r > 0$  成立. 令  $r \rightarrow 0$ , 取极限得  $P(x_0, y_0) = 0$ . 由  $(x_0, y_0)$  的任意性,知  $P(x, y) \equiv 0$ . 从而\BookLink{eq:ex:7.3.18:4}{式(4)}成为  $\frac{\partial Q}{\partial x} \Big|_{M^*} = 0$ . 令  $r \rightarrow 0$ , 取极限得  $\frac{\partial Q}{\partial x} \Big|_{(x_0, y_0)} = 0$ . 由  $(x_0, y_0)$  的任意性,这就证明了  $\frac{\partial Q}{\partial x} \equiv 0$ .
+
+\BookExample{7.3.19} 设  $u = u(x, y)$  有二阶连续偏导数,试证:  $\Delta u \equiv \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$  (即  $u$  为

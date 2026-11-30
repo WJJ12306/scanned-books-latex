@@ -1,0 +1,61 @@
+\SourcePage{825}{807}
+(两种方法比较,本题宜向  $yOz$  平面投影,因为所得积分较易计算.)
+
+\BookExample{7.4.3} 计算积分  $I = \iint_S |z| dS$ , 其中  $S$  为柱体  $x^2 + y^2 \leq ax$  被球体  $x^2 + y^2 + z^2 \leq a^2$  截取部分的表面( $a > 0$ )。
+
+\BookLead{解} 用  $S_1$  表示  $S$  在第一卦限的部分,用  $S_{11}, S_{12}$  分别表示  $S_1$  的柱面和球面部分,则由对称性知
+
+\[
+I = 4 \iint_{S_1} z dS = 4 \iint_{S_{11}} z dS + 4 \iint_{S_{12}} z dS.
+\]
+
+球面与柱面的交线方程为
+
+\[
+\begin{cases} x^2 + y^2 = ax, \\ x^2 + y^2 + z^2 = a^2, \end{cases}
+\]
+
+消去  $y$ , 知  $S_{11}$  在  $xOz$  上的投影区域为
+
+\[
+\Delta_1: 0 \leq z \leq \sqrt{a^2 - ax}, 0 \leq x \leq a.
+\]
+
+ $S_{11}$  的方程为  $y = \sqrt{ax - x^2}$ , 因而  $dS = \sqrt{1 + (y'_x)^2 + (y'_z)^2} dz dx = \frac{a}{2 \sqrt{ax - x^2}} dz dx$ 。
+
+\[
+\begin{aligned}
+\iint_{S_{11}} z\,dS &= \iint_{\Delta_1} z \frac{a}{2\sqrt{ax-x^2}}\,dz\,dx \\
+&= \int_0^a dx\int_0^{\sqrt{a^2-ax}}\frac{az}{2\sqrt{ax-x^2}}\,dz=\frac{\pi}{8}a^3.
+\end{aligned}
+\]
+
+ $S_{12}$  在  $xOy$  平面的投影区域为
+
+\[
+\Delta_2: 0 \leq y \leq \sqrt{ax - x^2}, 0 \leq x \leq a.
+\]
+
+ $S_{12}$  的方程为  $z = \sqrt{a^2 - x^2 - y^2}$ , 从而
+
+\[
+dS = \sqrt{1 + (z'_x)^2 + (z'_y)^2} dx dy = \frac{a}{\sqrt{a^2 - x^2 - y^2}} dx dy.
+\]
+
+\[
+\begin{aligned} \iint_{S_{12}} z dS &= \iint_{\Delta_2} \sqrt{a^2 - x^2 - y^2} \cdot \frac{a}{\sqrt{a^2 - x^2 - y^2}} dx dy \\ &= a \iint_{\Delta_2} dx dy = a \cdot \frac{\pi}{2} \left( \frac{a}{2} \right)^2 = \frac{\pi}{8} a^3. \end{aligned}
+\]
+
+总之 
+\[
+I = 4 \frac{\pi}{8} a^3 + 4 \frac{\pi}{8} a^3 = \pi a^3.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.4.3:1}\textsuperscript{new}\textbf{练习}\quad 证明: 对于连续函数  $f(x)$ , 有  $\iint_{x^2+y^2+z^2=1} f(z) dS = 2\pi \int_{-1}^1 f(t) dt$ . (清华大学)
+
+\BookLead{提示}
+\[
+\begin{aligned} &\iint_{x^2+y^2+z^2=1, z \geq 0} f(z) dS = \iint_{x^2+y^2 \leq 1} f(\sqrt{1 - (x^2 + y^2)}) \frac{1}{\sqrt{1 - (x^2 + y^2)}} dx\,dy \\ &= -2\pi \int_0^1 f(\sqrt{1 - r^2}) d\sqrt{1-r^2}\\
+&\stackrel{t=\sqrt{1-r^2}}{=}2\pi\int_0^1 f(t)\,dt.
+\end{aligned}
+\]

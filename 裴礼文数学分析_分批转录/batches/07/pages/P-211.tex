@@ -1,0 +1,52 @@
+\SourcePage{211}{193}
+\BookHeading{微分中值定理的灵活应用}
+
+\BookExercise{3.2.25} 设 $f(x)$ 在有限区间 $(a, b)$ 内可微, 试证:
+
+1) 若 $f'(x)$ 在 $(a, b)$ 内有界, 则 $f(x)$ 在 $(a, b)$ 内亦有界; (北京师范大学)
+
+2) 若 $f(x)$ 在 $(a, b)$ 内无界, 则 $f'(x)$ 在 $(a, b)$ 内亦无界. (华东师范大学)
+
+\BookLead{提示} 1) $\exists M > 0, |f'(x)| \leq M \Rightarrow |f(x)| \leq |f(x_0)| + M(b-a)$，其中 $x_0\in(a,b)$ 固定。
+
+\BookExercise[*\,]{3.2.26} 设 $f$ 在 $[a, b]$ 中任意两点都具有介值性: $c_1, c_2 \in [a, b], \forall r: f(c_1) < r < f(c_2), \exists c$ (在 $c_1, c_2$ 之间), 使得 $f(c) = r$ ; 而且 $f$ 在 $(a, b)$ 内可导, $|f'(x)| \leq k$ (正常数), $\forall x \in (a, b)$ . 试证: $f$ 在 $a$ 处右连续(同理在 $b$ 处左连续). (华东师范大学)
+
+\BookLead{注} “用 $|f(x) - f(a)| = |f'(\xi)| |x - a|$ ” 是不对的!
+
+\BookLead{证} $\forall \varepsilon > 0,$ 取 $\delta = \frac{\varepsilon}{2k},$ 则 $\forall x \in (a, \min\{b,a+\delta\})$ 有 $|f(x) - f(a)| < \varepsilon$ . 事实上, 若 $|f(x) - f(a)| < \frac{\varepsilon}{2},$ 问题自明; 否则, 由介值性条件, 必 $\exists x' \in (a, x)$ 使得 $|f(x') - f(a)| < \frac{\varepsilon}{2}$ .
+
+\[
+\begin{aligned} |f(x) - f(a)| &\leq |f(x) - f(x')| + |f(x') - f(a)| \\ &\leq |f'(\xi)(x - x')| + \frac{\varepsilon}{2} < k \cdot \frac{\varepsilon}{2k} + \frac{\varepsilon}{2} = \varepsilon. \end{aligned}
+\]
+
+\BookExercise[*\,]{3.2.27} 设 $f(x)$ 是 $(-\infty, +\infty)$ 内的可微函数.
+
+1) 若 $\lim_{x \rightarrow +\infty} f(x)$ 存在且有限, 问 $\lim_{x \rightarrow +\infty} f'(x)$ 是否必定存在? (云南大学)
+
+2) 如果 $\lim_{x \rightarrow +\infty} f(x)$ 与 $\lim_{x \rightarrow +\infty} f'(x)$ 都存在且有限, 那么必有 $\lim_{x \rightarrow +\infty} f'(x) = 0$ , 试证明之. (云南大学, 哈尔滨工业大学等)
+
+\BookLead{提示} 1) 否. 例如 $f(x) = \begin{cases} \frac{\sin x^2}{x}, & x \neq 0, \\ 0, & x = 0. \end{cases}$ 2) 利用 Cauchy 准则及中值定理.
+
+\BookLead{证} $\forall \varepsilon > 0, f(+\infty)$ 存在 $\Rightarrow \exists \Delta_1 > 0,$ 当 $x', x'' > \Delta_1$ 时, $|f(x') - f(x'')| < \frac{\varepsilon}{2}$ .
+
+ $f'(+\infty)$ 存在 $\Rightarrow \exists \Delta_2 > 0,$ 当 $x', x'' > \Delta_2$ 时, $|f'(x') - f'(x'')| < \frac{\varepsilon}{2}$ .
+
+令 $\Delta = \max\{\Delta_1,\Delta_2\},$ 则 $x > \Delta$ 时, $\exists \xi \in (x, x+1)$ 使得
+
+\[
+|f'(\xi)| = |f(x+1) - f(x)| < \frac{\varepsilon}{2}, \xi > x > \Delta \geq \Delta_2,
+\]
+
+故
+
+\[
+|f'(x)| \leq |f'(x) - f'(\xi)| + |f'(\xi)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+
+\BookExercise{3.2.28} 设 $f(x)$ 于 $(0, 1)$ 内可微, 且满足 $|f'(x)| \leq 1$ , 求证: $\lim_{n \rightarrow \infty} f\left(\frac{1}{n}\right)$ 存在. (哈尔滨工业大学)
+
+\BookLead{提示} $\left| f\left(\frac{1}{n+p}\right) - f\left(\frac{1}{n}\right) \right| = |f'(\xi_n)| \frac{p}{n(n+p)} \leq \frac{1}{n} \rightarrow 0$ (关于 $p$ 一致).
+
+\BookExercise[\BookPrintMark{☆}\,]{3.2.29} 设 $f(x)$ 在 $[0, +\infty)$ 上连续, 在 $(0, +\infty)$ 内可微, $f(0) = 0$ , 试证
+
+1) 若 $f'(x)$ 单调增加, 则 $g(x) = \frac{f(x)}{x}$ 在 $(0, +\infty)$ 内单调增加; (同济大学, 武汉大学, 四川大学等)

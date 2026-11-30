@@ -1,0 +1,53 @@
+\SourcePage{230}{212}
+\[
+=\frac{n(n+1)}{2n^2}\rho_n\longrightarrow0\quad(n\to\infty),
+\]
+其中 $\rho_n$ 是以正权重 $i$ 对 $r(i/n^2)$ 取的加权平均值，故 $|\rho_n|\leq \max_{1\leq i\leq n}|r(i/n^2)|\to0$。
+
+\BookLead{证 II}
+\[
+\begin{aligned}
+x_n&\overset{f(0)=0}{=}\sum_{i=1}^n\left[f\left(\frac{i}{n^2}\right)-f(0)\right]\\
+&\overset{\text{Lagrange 中值定理}}{=}
+\sum_{i=1}^n \frac{i}{n^2} f'(\xi_i)\qquad\left(0<\xi_i<\frac{i}{n^2}\right)\\
+&=\sum_{i=1}^n\frac{i}{n^2}(f'(\xi_i)-f'(0))
+ +\sum_{i=1}^n\frac{i}{n^2}f'(0)
+ \xrightarrow{n\to\infty}0+\frac12=\frac12.
+\end{aligned}
+\]
+（因为 $f'(x)$ 在原点连续，$\forall\varepsilon>0$，当 $n$ 充分大时，对 $|x|<1/n$，有 $|f'(x)-f'(0)|<\varepsilon$。而 $0<\xi_i<i/n^2\leq1/n$，故有 $|f'(\xi_i)-f'(0)|<\varepsilon$。于是
+\[
+\begin{aligned}
+0\leq\left|\sum_{i=1}^n\frac{i}{n^2}(f'(\xi_i)-f'(0))\right|
+&\leq\sum_{i=1}^n\frac{i}{n^2}|f'(\xi_i)-f'(0)|\\
+&\leq\sum_{i=1}^n\frac{i}{n^2}\varepsilon
+=\frac{n(n+1)}{2n^2}\varepsilon<\varepsilon\qquad(n>1).
+\end{aligned}
+\]
+因此 $\lim_{n\to\infty}\sum_{i=1}^n\frac{i}{n^2}(f'(\xi_i)-f'(0))=0$。）
+
+\BookUnit{3.3}
+
+\BookHeading{Taylor 公式及其应用}
+
+\BookExercise{3.3.1} 求 $e^{2x-x^2}$ 包含 $x^5$ 项的 Taylor 展开式. (北京大学)
+
+\[
+\left\langle e^{2x-x^2} = 1 + 2x + x^2 - \frac{2}{3}x^3 - \frac{5}{6}x^4 - \frac{1}{15}x^5 + o(x^5) \right\rangle
+\]
+
+\BookLead{提示} $e^x = \sum_{k=0}^5 \frac{1}{k!} x^k + o(x^5)$ 中以 $2x - x^2$ 代入 $x$ , 展开 $(2x - x^2)^k$ ( $k = 1, 2, \dots, 5$ ), 合并同类项.
+
+\BookExercise[\BookPrintMark{☆}\,]{3.3.2} 设 $f(x)$ 在无穷区间 $(x_0, + \infty)$ 内可微分两次, $\lim_{x \rightarrow + \infty} f(x) = \lim_{x \rightarrow x_0^+} f(x)$ 存在且有限, 试证:在区间 $(x_0, + \infty)$ 内至少有一点 $\xi$ , 满足 $f''(\xi) = 0$ . (山东大学)
+
+\BookLead{提示} 若 $f''(x)$ 在 $(x_0, + \infty)$ 内变号, 由导数的介值性 (Darboux 定理，\BookLink{ex:3.2.24}{例 3.2.24}), 知 $\exists \xi$ 使得 $f''(\xi) = 0$ . 若 $f''(x)$ 不变号 (恒大于 0, 或恒小于 0), 必导致矛盾.
+
+\BookLead{再提示} $f(+ \infty) = f(x_0 + 0)$ , 根据\BookLink{ex:3.2.1}{例 3.2.1}, 可知 $\exists \eta\in(x_0,+\infty)$ 使得 $f'(\eta) = 0$ . 若 $f''(x)$ 恒大于 0, 则 $f'$ 严 $\uparrow$ . 当 $x_1 > \eta$ 时, 有 $f'(x_1) > f'(\eta) = 0$ . 从而
+
+\[
+f(x) = f(x_1) + f'(x_1)(x - x_1) + \frac{f''(\xi)}{2} (x - x_1)^2 > f(x_1) + f'(x_1)(x - x_1) \rightarrow + \infty (x \rightarrow + \infty).
+\]
+
+与 $\lim_{x \rightarrow + \infty} f(x)$ 存在且有限相矛盾. 同理, $f''(x)$ 恒小于 0 也不可能.
+
+\BookExercise{3.3.3} 设 $f(x)$ 在 $[0, + \infty)$ 上具有连续二阶导数, 又设 $f(0) > 0$ , $f'(0) < 0$ , $f''(x) < 0$ ( $x \in [0, + \infty)$ ). 试证:在区间 $\left(0, -\frac{f(0)}{f'(0)}\right)$ 内至少有一个点 $\xi$ , 使 $f(\xi) = 0$ . (厦门大学)

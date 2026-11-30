@@ -1,0 +1,43 @@
+\SourcePage{523}{505}
+\[
+\left| \sum_{k=0}^n a_k - S \right| \leq \left| \sum_{k=1}^n a_k (1 - x^k) \right| + \left| \sum_{k=n+1}^{\infty}a_k x^k \right| + \left| \sum_{k=0}^{\infty} a_k x^k - S \right|.
+\]
+
+取  $x = 1 - \frac{1}{n}$ , 不等式右边第一项
+
+\[
+\begin{aligned} \left| \sum_{k=0}^n a_k (1 - x^k) \right| &= \left| \sum_{k=1}^n a_k (1 - x) (1 + x + x^2 + \cdots + x^{k-1}) \right| \\ &\leq \sum_{k=1}^n |a_k| (1 - x) \cdot k = \frac{\sum_{k=1}^n k|a_k|}{n} < \frac{\varepsilon}{3}; \end{aligned}
+\]
+
+右边第二项
+
+\[
+\begin{aligned}
+\left| \sum_{k=n+1}^{\infty} a_k x^k \right| &\leq \frac{1}{n}\sum_{k=n+1}^{\infty} k|a_k| \cdot x^k < \frac{\varepsilon}{3n} \sum_{k=n+1}^{\infty}x^k\\&\leq \frac{\varepsilon}{3n} \cdot \frac{1}{1-x} = \frac{\varepsilon}{3n \cdot \frac{1}{n}} = \frac{\varepsilon}{3};
+\end{aligned}
+\]
+
+右边第三项  $\left| \sum_{k=0}^{\infty} a_k x^k - S \right| = \left| f\left(1 - \frac{1}{n}\right) - S \right| < \frac{\varepsilon}{3}$ .
+
+故  $\left| \sum_{k=0}^n a_k - S \right| < \frac{\varepsilon}{3} + \frac{\varepsilon}{3} + \frac{\varepsilon}{3} = \varepsilon$ . 证毕.
+
+\BookExample*{5.3.38} 设  $f_n(x) = 1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!}$ , 其中  $n$  为自然数. 试证: 方程  $f_n(x) \cdot f_{n+1}(x) = 0$  在实数域内有唯一实根. (四川师范大学)
+
+\BookLead{分析} 讨论  $f_n(x) = 0$  的根的情况.
+
+当  $n = 0$  时,  $f_0(x) = 1$ , 无实根;
+
+当  $n = 1$  时,  $f_1(x) = 1 + x$ , 有唯一实根;
+
+当  $n = 2$  时,  $f_2(x) = 1 + x + \frac{x^2}{2} = \frac{1}{2} [(x + 1)^2 + 1] > 0$ , 无实根;
+
+当  $n = 3$  时,  $f_3(x) = 1 + x + \frac{x^2}{2} + \frac{x^3}{6}$ , 三次方程至少有一实根, 而  $f_3'(x) = f_2(x) > 0$ ,  $f_3(x)$  严  $\nearrow$ , 故  $f_3(x) = 0$  只有唯一实根. 不妨记此实根为  $x_3$ , 因  $f_3$  严  $\nearrow$ , 可知
+
+\[
+\text{当 } n = 4 \text{ 时, } f_4'(x) = f_3(x) \begin{cases} = 0, & x = x_3, \\ < 0, & x < x_3, \\ > 0, & x > x_3. \end{cases} .
+\]
+因此 $f_4(x)$ 在 $x=x_3$ 处取极小值，也是最小值, 故  $\forall x, f_4(x) \geq \min f_4(x) = f_4(x_3) = f_3(x_3) + \frac{x_3^4}{4!} = 0 + \frac{x_3^4}{4!} > 0$ . 因此  $f_4(x)$  无实根.
+
+类似地, 可写出一般的推理过程:  $f_{2n}$  无实根  $\Rightarrow f_{2n+1}$  仅有唯一实根  $\Rightarrow f_{2n+2}$  无实根 (留作练习).
+
+于是, 在  $\mathbf{R}$  上,  $f_n(x) = 0$  无实根 (当  $n$  为偶数时), 仅有唯一实根 (当  $n$  为奇数时). 总之,  $f_n(x) \cdot f_{n+1}(x) = 0$  在  $\mathbf{R}$  上仅有唯一实根.

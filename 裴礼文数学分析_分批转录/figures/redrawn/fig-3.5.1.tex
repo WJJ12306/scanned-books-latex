@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=9.3mm,y=10.2mm]
+\pgfmathdeclarefunction{ff}{1}{\pgfmathparse{.42*(#1-3)^2}}
+\draw[axis] (-.43,0) -- (6.12,0) node[right] {$x$};
+\draw[axis] (0,-.24) -- (0,2.75) node[above] {$y$};
+\node[below left] at (0,0) {$O$};
+\draw[curve,domain=.8:5.2,samples=55] plot (\x,{ff(\x)});
+\draw[guide] (1.70,{ff(1.70)}) -- (4.30,{ff(4.30)});
+\foreach \x/\l in {.8/a,1.70/x_1,3/\beta,4.30/x_2,5.2/b}{
+  \draw[guide] (\x,0) -- (\x,{ff(\x)});
+  \node[below] at (\x,0) {$\l$};
+}
+\node[above right] at (1.42,1.08) {$y=F(x)$};
+\end{tikzpicture}
+\end{document}

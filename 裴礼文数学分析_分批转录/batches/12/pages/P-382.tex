@@ -1,0 +1,49 @@
+\SourcePage{382}{364}
+\phantomsection\label{item:4.5.22:1}
+\[
+1) \int_2^{+\infty} \frac{\sin^2 x}{x^p (x^p + \sin x)} dx \quad (p > 0);
+\]
+
+\phantomsection\label{item:4.5.22:2}
+\[
+2) \int_2^{+\infty} \frac{\sin x}{x^p + \sin x} dx \quad (p > 0);
+\]
+
+\phantomsection\label{item:4.5.22:3}
+\[
+3) \int_0^{+\infty} \frac{\sin x}{x^p + \sin x} dx \quad (p > 0).
+\]
+
+\BookLead{解} 1) 为非负函数的积分,可用比较判别法,由不等式
+
+\[
+\frac{\sin^2 x}{x^p (x^p + 1)} \leq \frac{\sin^2 x}{x^p (x^p + \sin x)} \leq \frac{1}{x^p (x^p - 1)}
+\]
+
+知
+
+若  $p > \frac{1}{2}$ , 则积分  $\int_2^{+\infty} \frac{1}{x^p (x^p - 1)} dx$  收敛, 从而  $\int_2^{+\infty} \frac{\sin^2 x}{x^p (x^p + \sin x)} dx$  收敛;
+
+若  $p \leq \frac{1}{2}$ , 由积分  $\int_2^{+\infty} \frac{dx}{x^p (x^p + 1)}$  发散, 由\BookLink{ex:4.5.21}{上例}可知  $\int_2^{+\infty} \frac{\sin^2 x}{x^p (x^p + 1)} dx$  亦发散, 从而  $\int_2^{+\infty} \frac{\sin^2 x}{x^p (x^p + \sin x)} dx$  发散.
+
+2) 利用 \BookLink{item:4.5.22:1}{1）} 之结果及等式  $\frac{\sin x}{x^p + \sin x} = \frac{\sin x}{x^p} - \frac{\sin^2 x}{x^p (x^p + \sin x)}$  可知, 积分  $\int_2^{+\infty} \frac{\sin x}{x^p + \sin x} dx$  当且仅当  $p > \frac{1}{2}$  时收敛.
+
+3) 因  $x \rightarrow 0^+$  时,  $\frac{\sin x}{x^p + \sin x} \rightarrow C(p)$  (与  $p$  有关的常数), 故 $0$ 是可去奇点；又 $0<x\le 2$ 时 $\sin x>0$，这一段无其他奇点, 敛散性与 \BookLink{item:4.5.22:2}{2）} 相同.
+
+\BookExample{4.5.23} 证明如下积分收敛:  $\int_0^{+\infty} x \sin x^4 \sin x dx$ .
+
+\BookLead{证} 设  $A'' > A' > A$ , 利用分部积分法,
+
+\[
+\begin{aligned} & \int_{A'}^{A''} x \sin x^4 \sin x dx \\ &= - \frac{\sin x \cos x^4}{4x^2} \Big|_{A'}^{A''} + \frac{1}{4} \int_{A'}^{A''} \frac{\cos x^4 \cos x}{x^2} dx - \frac{1}{2} \int_{A'}^{A''} \frac{\cos x^4 \sin x}{x^3} dx \\ &\rightarrow 0 \quad (\text{当 } A \rightarrow + \infty \text{ 时}), \end{aligned}
+\]
+
+故积分收敛.
+
+利用级数判断反常积分的敛散性问题, 请见下章\BookLink{ex:5.1.50}{例 5.1.50} 等.
+
+\BookHeading{三、无穷限反常积分的敛散性与无穷远处的极限}
+
+本段我们来讨论  $\int_a^{+\infty} f(x) dx$  收敛与  $\lim_{x \rightarrow + \infty} f(x) = 0$  的关系.
+
+1) 我们知道,  $\int_a^{+\infty} f(x) dx$  收敛一般不意味着  $f(x) \rightarrow 0 (x \rightarrow + \infty)$ . 例如

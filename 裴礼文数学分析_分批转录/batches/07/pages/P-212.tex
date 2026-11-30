@@ -1,0 +1,56 @@
+\SourcePage{212}{194}
+
+2) 若 $f'(x)$ 单调递减, 则 $\frac{f(x)}{x}$ 在 $(0, +\infty)$ 内单调递减. (中国科学院)
+
+\BookLead{提示} 1)
+\[
+g'(x) = \frac{1}{x} \left[ f'(x) - \frac{f(x) - f(0)}{x} \right] = \frac{1}{x} [f'(x) - f'(\xi)] \geq 0\quad(0<\xi<x).
+\]
+
+\BookExercise{3.2.30} 设 $f(x)$ 在 $[a, b]$ 上连续, 且 $(a, b)$ 内可微. 证明: 若存在极限 $\lim_{x \rightarrow a^+} f'(x) = l$ , 则右导数 $f'_+(a)$ 存在且等于 $l$ . (北京大学, 湖北大学)
+
+\BookLead{提示}
+\[
+f'_+(a) = \lim_{x \rightarrow a^+} \frac{f(x) - f(a)}{x - a} = \lim_{x \rightarrow a^+} f'(\xi) = f'(a + 0) =l.
+\]
+
+由此可见 $f$ 在 $[a, b]$ 上连续, 在 $(a, b)$ 内可微, 只要 $f'(a + 0)$ , $f'(b - 0)$ 存在, 则 $f$ 在 $[a, b]$ 上可微.
+
+\BookExercise[\BookPrintMark{☆}\,]{3.2.31} 设 $f(x) = \begin{cases} |x|, & x \neq 0, \\ 1, & x = 0, \end{cases}$ 证明: 不存在一个函数以 $f$ 为其导函数. (中国科学院)
+
+\BookLead{提示} 若 $\exists g$ 使 $g' = f$ , 则 $1 = f(0) = g'(0) = g'_+(0) = g'(0+0) = 0$ , 矛盾.
+
+\BookExercise{3.2.32} 证明: 若 $f''(0)$ 存在(有限), 则 $\lim_{h \rightarrow 0} \frac{f(2h) - 2f(0) + f(-2h)}{4h^2} = f''(0)$ . (北京师范大学)
+
+\BookLead{提示} 可对 $F(x) = f(2x) - 2f(0) + f(-2x)$ , $G(x) = 4x^2$ 对 $x>0$ 在 $[0,x]$ 上应用 Cauchy 微分中值定理(一次). 注意, $f''(0)$ 存在意味着在 $x = 0$ 的邻域里 $f'(x)$ 存在. 但题目中未假定在 $x = 0$ 的邻域里有二阶导数, 因此用了一次 Cauchy 微分中值定理之后, 不能用第二次. 剩下的问题可用导数定义解决.
+
+\BookExercise[※\,]{3.2.33} 将\BookLink{exercise:3.2.32}{上题}结果推广到一般情况, 即若 $f^{(n)}(0)$ 存在(有限), 则 ( $n$ 是自然数)
+
+\[
+\lim_{h \rightarrow 0^+} \sum_{k=0}^n C_n^k \frac{(-1)^k f[(n-2k)h]}{(2h)^n} = f^{(n)}(0).
+\]
+
+(北京师范大学)
+
+\BookLead{提示} (用数学归纳法.) 注意: $C_n^0 = 1$ , $C_n^k + C_n^{k+1} = C_{n+1}^{k+1}$ ( $k = 0, 1, \dots, n-1$ ), $C_{n+1}^{n+1} = 1$ .
+
+\BookLead{证} 1° 当 $n = 1, 2$ 时, 原式成立. 因为
+
+当 $n = 1$ 时,
+
+\[
+\begin{aligned} & \lim_{h \rightarrow 0^+} \frac{1}{(2h)^n} \sum_{k=0}^n (-1)^k C_n^k [f((n-2k)h)] \Big|_{n=1} \\ &= \lim_{h \rightarrow 0^+} \frac{f(h) - f(-h)}{2h} = \lim_{h \rightarrow 0^+} \frac{f(h) - f(0) + [f(0) - f(-h)]}{2h} = f'(0). \end{aligned}
+\]
+
+当 $n = 2$ 时,
+
+\[
+\begin{aligned} & \lim_{h \rightarrow 0^+} \frac{1}{(2h)^n} \sum_{k=0}^n (-1)^k C_n^k [f((n-2k)h)] \Big|_{n=2} \\ &= \lim_{h \rightarrow 0^+} \frac{1}{(2h)^2} [f(2h) - 2f(0) + f(-2h)] \\ &= \lim_{h \rightarrow 0^+} \frac{1}{2h} \frac{\Delta_h}{2h} [f(h) - f(-h)] = f^{[2]}(0) = f''(0). \end{aligned}
+\]
+
+2° 先用数学归纳法核对有限差分恒等式
+\begin{equation*}
+\Delta_h^n f(x)=\sum_{k=0}^{n}(-1)^k C_n^k f(x+(n-2k)h).
+\BookTag{exercise:3.2.33}{1}
+\end{equation*}
+当 $n=1$ 时，这就是对称差的定义。设\BookLink{eq:exercise:3.2.33:1}{式（1）}对 $n$ 成立。由于 $\Delta_h^{n+1} f(x)=\Delta_h(\Delta_h^n f)(x)$，下面证明再作一次差分便给出 $n+1$ 的公式。

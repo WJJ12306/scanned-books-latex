@@ -1,0 +1,68 @@
+\SourcePage{105}{87}
+\begin{equation*}
+\overset{\text{\BookLink{eq:1.6.9.ex1:3}{式（3）}}}{=}
+ b+2\left(-b+2\varlimsup_{n\to\infty}a_n\right)
+ =-b+4\varlimsup_{n\to\infty}a_n.
+\BookTag{1.6.9.ex1}{4}
+\end{equation*}
+因为 $\{a_n\}$ 有界，故 $\varlimsup_{n\to\infty}a_n$ 有限，因此由\BookLink{eq:1.6.9.ex1:4}{式（4）}得
+\begin{equation*}
+\varlimsup_{n\to\infty}a_n=\frac13b.
+\BookTag{1.6.9.ex1}{5}
+\end{equation*}
+对下极限用\BookLink{ex:1.6.9}{例 1.6.9} 类似的公式，可得
+\begin{equation*}
+\varliminf_{n\to\infty}a_n=\frac13b.
+\BookTag{1.6.9.ex1}{6}
+\end{equation*}
+\BookLink{eq:1.6.9.ex1:5}{式（5）}、\BookLink{eq:1.6.9.ex1:6}{（6）}表明 $\lim_{n\to\infty}a_n$ 存在且 $\lim_{n\to\infty}a_n=\dfrac13\lim_{n\to\infty}b_n$。证毕。（\BookLink{exercise:ex:5.1.35:2}{例 5.1.35 练习 2} 有另证。）
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:1.6.9:2}\textsuperscript{new}\,\textbf{练习 2}\quad
+设 $\{a_n\}$ 和 $\{b_n\}$ 都是有界数列，满足
+\begin{equation*}
+\alpha a_{n+1}+\beta a_n=b_n\ne0,
+\BookTag{1.6.9.ex2}{1}
+\end{equation*}
+其中 $\alpha^2\ne\beta^2$。试证：$\lim_{n\to\infty}b_n$ 存在的充分必要条件是 $\lim_{n\to\infty}a_n$ 存在。去掉 $\alpha^2\ne\beta^2$ 的条件，命题是否还成立？说明理由。（仿华中师范大学）
+
+\BookLead{提示} 充分性明显，必要性是\BookLink{exercise:ex:1.6.9:1}{上题}的推广，可用类似方法证明。
+
+\BookLead{证}（必要性）（已知 $\lim_{n\to\infty}b_n=b$，证明 $\{a_n\}$ 收敛。）
+    
+$1^\circ$ 因 $b_n\ne0$，故 $\alpha,\beta$ 不能同时为 $0$。若 $\alpha,\beta$ 有一个为 $0$，另一个不为 $0$，则 $\{b_n\}$ 与 $\{a_n\}$ 相差固定倍数（若 $\beta=0$，还须平移一项），当 $\{b_n\}$ 收敛时，$\{a_n\}$ 必收敛。
+
+$2^\circ$ 若 $\alpha,\beta$ 都不为 $0$，由\BookLink{eq:1.6.9.ex2:1}{式（1）}得
+\[
+\begin{aligned}
+a_{n+2}&=\frac1\alpha b_{n+1}+\frac\beta\alpha(-a_{n+1}),\\
+-a_{n+1}&=-\frac1\alpha b_n+\frac\beta\alpha a_n.
+\end{aligned}
+\]
+联立得到
+\[
+a_{n+2}=\frac1\alpha b_{n+1}-\frac{\beta}{\alpha^2}b_n
+       +\frac{\beta^2}{\alpha^2}a_n.
+\]
+于是利用\BookLink{ex:1.6.9}{例 1.6.9} 的公式及 $\beta^2/\alpha^2>0$，得
+\[
+\varlimsup_{n\to\infty}a_n=\varlimsup_{n\to\infty}a_{n+2}
+=\frac{\alpha-\beta}{\alpha^2} b
+ +\frac{\beta^2}{\alpha^2}\varlimsup_{n\to\infty}a_n.
+\]
+由 $\{a_n\}$ 有界，知 $\varlimsup_{n\to\infty}a_n$ 有限，又 $\alpha^2\ne\beta^2$，故由上式得
+\begin{equation*}
+\varlimsup_{n\to\infty}a_n=\frac{1}{\alpha+\beta}b.
+\BookTag{1.6.9.ex2}{2}
+\end{equation*}
+对下极限用\BookLink{ex:1.6.9}{例 1.6.9} 类似的公式，可得
+\begin{equation*}
+\varliminf_{n\to\infty}a_n=\frac{1}{\alpha+\beta}b.
+\BookTag{1.6.9.ex2}{3}
+\end{equation*}
+\BookLink{eq:1.6.9.ex2:2}{式（2）}、\BookLink{eq:1.6.9.ex2:3}{（3）}表明 $\lim_{n\to\infty}a_n$ 存在且 $\lim_{n\to\infty}a_n=\dfrac{1}{\alpha+\beta}\lim_{n\to\infty}b_n$。证毕。
+
+\BookLead{注} \BookLink{eq:1.6.9.ex2:1}{式（1）}中，若 $\alpha+\beta=0$，则命题可以不成立。例如取 $\alpha=-\beta=1$。对于 $m^2\leq n<(m+1)^2$（$m=1,2,\dots$），令 $b_n=(-1)^m/(2m+1)$，再令 $a_1=0$、$a_{n+1}=a_n+b_n$。每个区段的增量之和为 $(-1)^m$，因此 $a_n$ 有界，且端点值在 $0$、$-1$ 间交替，故 $\{a_n\}$ 不收敛。此时各 $b_n$ 非零且趋于 $0$。
+
+当 $\alpha=\beta\ne0$ 时，命题也可以不成立。取 $\alpha=\beta=1$，$a_n=1+(-1)^n$，则 $b_n\equiv2$，而 $\{a_n\}$ 不收敛。
+
+当 $\alpha$ 与 $\beta$ 异号且 $\alpha+\beta\ne0$ 时，还有如下证法。不妨把等式两边同乘 $-1$（如有需要），使 $\alpha>0>\beta$。

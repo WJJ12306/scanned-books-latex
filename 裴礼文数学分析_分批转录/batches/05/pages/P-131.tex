@@ -1,0 +1,47 @@
+\SourcePage{131}{113}
+试证：$f(x)\equiv x\ (\forall x\in\mathbf R)$。
+
+\BookLead{证} 明显：$f(x)\equiv x\ (\forall x\in\mathbf R)$ 是问题的一个解。现设 $f$ 是任一解。由题设，$f$ 为满射，且 $f^{-1}(x)=2x-f(x)$。固定 $x$，令 $x_n=f^n(x)$（$n\in\mathbf Z$，负次表示反向迭代），则
+\[
+x_{n-1}+x_{n+1}=2x_n,\qquad
+x_n=x+n(f(x)-x).
+\]
+由连续与一对一性，$f$ 严格单调，故 $f^2$ 严格递增。设 $c$ 为 $f$ 的不动点，则 $c$ 也是 $f^2$ 的不动点。若 $x\ne c$，则所有 $x_{2n}$ 都和 $x$ 位于 $c$ 的同一侧。若 $f(x)-x\ne0$，取正、负足够大的 $n$，等差数列 $x_{2n}$ 必有项落在 $c$ 两侧，矛盾。因此 $f(x)=x$。对 $x=c$ 也成立，故 $f(x)\equiv x$ 是唯一解。
+
+\BookExample{2.1.13} 设 $f\colon[a,b]\to[a,b]$ 为连续函数，证明：$\exists\xi\in[a,b]$，使得 $f(\xi)=\xi$。（上海师范大学，复旦大学）
+
+\BookLead{证} 若 $f(a)=a$ 或 $f(b)=b$，问题自明。否则，由 $g(x)\equiv f(x)-x$ 连续，$f(a)>a$，$f(b)<b$ 知，$\exists\xi\in(a,b)$，使得 $g(\xi)=0$，即 $f(\xi)=\xi$。证毕。
+
+\BookExample{2.1.14} 已知函数 $f$ 在圆周上有定义，并且连续，证明：可以找到一直径的两个端点 $a$ 和 $b$，使 $f(a)=f(b)$。（国外赛题）
+
+\BookLead{证} 以圆心为极点，以某个半径作极轴，于是圆周上的点可由辐角 $\theta$ 决定。$f$ 便是 $\theta$ 的函数，以 $2\pi$ 为周期。至此问题归为求一 $\theta$ 使得 $f(\theta)=f(\theta+\pi)$。令 $g(\theta)=f(\theta)-f(\theta+\pi)$，即要求 $g$ 之零点。若 $g(0)=0$，则问题已被解决；否则 $g(0)\ne0$。由 $g(\pi)=f(\pi)-f(2\pi)=f(\pi)-f(0)=-[f(0)-f(\pi)]=-g(0)$ 知，$g(\pi)$ 与 $g(0)$ 异号。所以由介值性，$\exists\theta\in(0,\pi)$，使 $g(\theta)=0$，即 $f(\theta)=f(\theta+\pi)$。证毕。
+
+\BookExample{2.1.15} 平面上，沿任一方向作平行直线，总存在一条直线，将给定的三角形剖成面积相等的两部分。
+
+\BookLead{分析}（如 \BookLink{fig:2.1.4}{图 2.1.4}）设 $\triangle ABC$ 为已知三角形，$\mathbf Z$ 为已知方向，以图示的方式取坐标系，以 $S(x)$ 表示阴影部分的面积，则 $\forall x',x''\in[a,b]$，有
+\[
+|S(x')-S(x'')|\leq\overline{OF}\,|x'-x''|
+\]
+（即 $S(x)$ 满足 Lipschitz 条件）。所以 $S$ 连续，有介值性。记 $S(a)=0$，$S(b)=s$（$\triangle ABC$ 的面积），故
+\[
+\exists x\in(a,b)\text{，使得 }S(x)=\frac12s.
+\]
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\phantomsection\label{fig:2.1.4}
+\includegraphics[width=.35\textwidth]{figures/redrawn/fig-2.1.4.pdf}\par
+图 2.1.4
+\end{minipage}
+\end{center}
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.1.16}\textsuperscript{new}\,\textbf{例 2.1.16}\quad 设 $f$ 和 $g$ 是 $[0,1]$ 上的连续函数，且 $\max_{x\in[0,1]}f(x)=\max_{x\in[0,1]}g(x)$，试证：必存在一点 $x_0\in[0,1]$ 使得 $\mathrm e^{f(x_0)}+3f(x_0)=\mathrm e^{g(x_0)}+3g(x_0)$。（北京大学）
+
+\BookLead{提示} 问题等价于证明：函数 $F(x)=\mathrm e^{f(x)}+3f(x)-\mathrm e^{g(x)}-3g(x)$ 有零点。
+
+\BookLead{再提示} 因 $f,g$ 连续，$\exists x_1,x_2\in[0,1]$，使得
+\[
+f(x_1)=\max_{x\in[0,1]}f(x)=\max_{x\in[0,1]}g(x)=g(x_2).
+\]
+则 $F(x_1)\geq0$，$F(x_2)\leq0$。若二者之一为零，问题得证。否则两值异号，因 $F$ 连续有介值性，故在 $x_1$ 与 $x_2$ 之间存在 $x_0$，使得 $F(x_0)=0$，问题同样获证。
+
+\BookNewExample{2.1.17} 是否存在 $\mathbf R$ 上的连续函数 $f$，满足 $f(f(x))=\mathrm e^{-x}$，为什么？（北%

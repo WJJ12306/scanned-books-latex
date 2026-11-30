@@ -1,0 +1,39 @@
+\SourcePage{488}{470}
+\BookLead{反例} 令 $\phi(t)=\max\{1-|t|,0\}$，对 $n\geq3$ 定义
+\[
+f_n(x)=n\phi(nx)+n^2\bigl(\phi(nx-2)-\phi(nx+2)\bigr).
+\]
+前两项 $f_1,f_2$ 可取任意连续函数。$\phi$ 的积分为 $1$，对称性给出 $\int_{-1}^1 t\phi(t)\,dt=0$。当 $n\geq3$ 时，三项的支集均在 $[-3/n,3/n]$ 内，故条件 ii）成立。两移位项的积分抵消，中心项的积分为 $1$，故条件 i）成立。取 $g(x)=x$，则
+\[
+\int_{-1}^1 x f_n(x)\,dx
+=0+\int_{-1}^1(t+2)\phi(t)\,dt-\int_{-1}^1(t-2)\phi(t)\,dt=4,
+\]
+与 $g(0)=0$ 不符。
+
+若补充条件 $\sup_n\int_{-1}^1|f_n(x)|\,dx=C<\infty$，则保持题目的结论，并允许 $f_n$ 变号。由 $g$ 在 $0$ 处连续，可取 $\delta>0$ 使得 $|g(x)-g(0)|\leq\varepsilon$（$|x|\leq\delta$），故\BookLink{eq:exercise:ex:5.2.51:3:3}{式（3）}中的 $I\leq C\varepsilon$；条件 ii）给出固定 $\delta$ 后 $J\to0$。由 $\varepsilon$ 的任意性，\BookLink{eq:exercise:ex:5.2.51:3:2}{式（2）}成立，结合条件 i）即得\BookLink{eq:exercise:ex:5.2.51:3:1}{式（1）}。
+
+\BookExample*{5.2.52} 试证级数 $\displaystyle\sum_{n=1}^{\infty}x^{2n}\ln x$ 在 $(0,1)$ 内不一致收敛，但在 $[0,1]$ 上可逐项积分（各项在 $x=0$ 取连续延拓值 $0$）。
+
+\BookLead{证} $1^\circ$ 当 $x=1$ 时，级数通项 $u_n(1)=\left.x^{2n}\ln x\right|_{x=1}=0$；当 $0<x<1$ 时，$\displaystyle\sum_{n=1}^{\infty}x^{2n}\ln x$ 为等比级数，所以和
+\[
+S(x)=
+\begin{cases}
+\dfrac{x^2}{1-x^2}\ln x,&0<x<1,\\
+0,&x=1.
+\end{cases}
+\]
+可见 $S(1^-)=\displaystyle\lim_{x\to1^-}\dfrac{x^2\ln[1-(1-x)]}{(1+x)(1-x)}=-\frac12\ne S(1)$，故该级数在 $(0,1]$ 上非一致收敛（根据\BookLink{thm:5.2:continuity:1}{和函数连续定理}）。若在 $(0,1)$ 上一致收敛，因级数在 $1$ 处也收敛，即得在 $(0,1]$ 上一致收敛，矛盾。
+
+$2^\circ$ （证明能逐项积分。）因 $R_n(x)=\displaystyle\sum_{k=n+1}^{\infty}x^{2k}\ln x=\dfrac{x^{2n+2}}{1-x^2}\ln x=\dfrac{x^2\ln x}{1-x^2}\cdot x^{2n}$，其中 $\displaystyle\lim_{x\to0^+}\dfrac{x^2\ln x}{1-x^2}$ 及 $\displaystyle\lim_{x\to1^-}\dfrac{x^2\ln x}{1-x^2}$ 都有限，且 $\dfrac{x^2\ln x}{1-x^2}$ 在 $(0,1)$ 内连续，所以和函数 $S$ 在 $[0,1]$ 上可积，且 $\exists\,M>0$ 使得 $\left|\dfrac{x^2\ln x}{1-x^2}\right|\leq M$（$0<x<1$）。故 $|R_n(x)|\leq Mx^{2n}$，
+\[
+\left|\int_0^1 R_n(x)\,dx\right|\leq\int_0^1|R_n(x)|\,dx
+\leq M\int_0^1x^{2n}\,dx=\frac M{2n+1}\to0\quad(n\to\infty).
+\]
+此即表明 $\displaystyle\lim_{n\to\infty}\int_0^1 R_n(x)\,dx=0$。由\BookLink{eq:5.2:integral:B}{式（B）}，级数可以逐项积分。
+
+\BookHeading{e.\quad 和函数的其他性质（综合性问题）}
+
+\BookExample{5.2.53} 设 $f_n(x)$（$n=1,2,\dots$）在 $[0,1]$ 上连续，并且
+\[
+f_n(x)\geq f_{n+1}(x),\quad\forall\,x\in[0,1],\quad n=1,2,\dots.
+\]

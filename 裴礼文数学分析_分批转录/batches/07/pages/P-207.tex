@@ -1,0 +1,47 @@
+\SourcePage{207}{189}
+\BookLead{提示} 考虑辅助函数 $\frac{f(x)}{g(x)}$。
+
+\BookLead{再提示} 若 $f(x)=0$ 的某两个根 $x_1,x_2$ 之间无 $g$ 之零点，题设又保证 $g(x_1)g(x_2)\neq0$，则对函数 $\frac{f(x)}{g(x)}$ 在 $[x_1,x_2]$ 上应用 Rolle 定理，可得出 $\exists\xi\in(x_1,x_2)$，使 $f'(\xi)g(\xi)=f(\xi)g'(\xi)$（矛盾）。
+
+\BookExercise{3.2.4} 设 $a^2-3b<0$，试证：$x^3+ax^2+bx+c=0$ 仅有唯一实根。
+
+\BookLead{提示} 一方面：虚根，必成对出现，故三次方程\CJKunderwave{至少有 1 个实根}。
+
+\BookLead{再提示} 另一方面：题设 $a^2-3b<0$。若
+\[
+f'(x)\overset{\text{记}}{=}(x^3+ax^2+bx+c)'=3x^2+2ax+b=0,
+\]
+其判别式 $\Delta=4(a^2-3b)\overset{\text{按题设}}{<}0$，说明 $f'(x)\neq0$（无零点），故 $f'(x)$ 不可能变号（否则由导数的介值性，$f'(x)$ 有零点）。因此 $f(x)$ 单调，从而原方程 $f(x)=0$ \CJKunderwave{最多有一（实）根}。而上面说：\CJKunderwave{至少有 1 个实根}，故\CJKunderwave{有且仅有唯一实根}。
+
+\BookExercise[*\,]{3.2.5} 设 $f(x)=\frac{\mathrm d^n}{\mathrm dx^n}(e^{-x}x^n)$，$x\in(0,+\infty)$，证明：函数 $f(x)$ 在 $(0,+\infty)$ 中恰有 $n$ 个零点。（清华大学）
+
+\BookLead{提示} 反复使用 Rolle 定理及\BookLink{ex:3.2.1}{例 3.2.1}之结果。
+
+\BookLead{证} $n=1,2$ 的情况明显，只需证明高阶的情况。$F_1(x)\equiv(e^{-x}x^n)'=e^{-x}(-x^n+nx^{n-1})$，在 $(0,+\infty)$ 内的零点是 $n$，且在 $0,+\infty$ 两端的值或极限为零。因而 $F_2(x)\equiv(e^{-x}x^n)''=e^{-x}[x^n-2nx^{n-1}+n(n-1)x^{n-2}]$ 在 $(0,n)$、$(n,+\infty)$ 内各有一个零点。如此递推下去，设 $F_{k-1}(x)\equiv(e^{-x}x^n)^{(k-1)}$ 在 $(0,+\infty)$ 内至少有 $k-1$ 个不同的零点 $0<c_1<\cdots<c_{k-1}<+\infty$。下面来证：当 $k\leq n-1$ 时，$F_k(x)$ 必有至少 $k$ 个不同的正零点 $0<d_1<d_2<\cdots<d_k<+\infty$。事实上，利用 Leibniz 求导公式，
+\[
+\begin{aligned}
+F_k(x)&\equiv(e^{-x}x^n)^{(k)}
+=\sum_{i=0}^k C_k^i(e^{-x})^{(k-i)}(x^n)^{(i)}\\
+&=\sum_{i=0}^k(-1)^{k-i}C_k^i e^{-x}\frac{n!}{(n-i)!}x^{n-i}\\
+&=e^{-x}\left[(-1)^k x^n+(-1)^{k-1}kn x^{n-1}+\cdots+\frac{n!}{(n-k)!}x^{n-k}\right].
+\end{aligned}
+\]
+（注意 $k\leq n-1$ 时，$n-k\geq1$。）可见 $F_k(+\infty)=0$，当 $n-k\geq1$（即 $k\leq n-1$）时 $F_k(0)=0$。根据 Rolle 定理及其推广形式（\BookLink{ex:3.2.1}{例 3.2.1}），在 $0,c_1,\ldots,c_{k-1},+\infty$ 的相邻两项之间，各有 $F_k(x)$ 的一个零点，记作 $d_i$，故 $F_k(x)$ 至少有这 $k$ 个不同的正零点。因此当 $k=n-1$ 时，至少有 $n-1$ 个正零点，且在 $0,+\infty$ 两端的值或极限为零。再用一次 Rolle 定理及\BookLink{ex:3.2.1}{例 3.2.1}，可知
+\[
+F_n(x)=e^{-x}\bigl[(-1)^n x^n+(-1)^{n-1}n C_n^1 x^{n-1}+\cdots+n!\bigr]
+\]
+在 $(0,+\infty)$ 中至少有 $n$ 个不同的零点。方括号内为 $n$ 次多项式，故恰有 $n$ 个。
+
+\BookExercise[*\,]{3.2.6} 证明 Чебышев-Laguerre 多项式
+\[
+L_n(x)=e^x\frac{\mathrm d^n}{\mathrm dx^n}(e^{-x}x^n)
+\]
+所有的根都为正。
+
+\BookLead{提示} 利用\BookLink{exercise:3.2.5}{上题}。
+
+\BookExercise[*\,]{3.2.7} 试证：Чебышев-Hermite 多项式
+\[
+H_n(x)=(-1)^n e^{x^2}\frac{\mathrm d^n}{\mathrm dx^n}(e^{-x^2})
+\]
+的所有根都是实数。

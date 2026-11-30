@@ -1,0 +1,55 @@
+\SourcePage{822}{804}
+\[
+= 2x \left[ \frac{y}{(x+y)^2} - \frac{y}{x(x+y)} \right] = - \frac{2y^2}{(x+y)^2}.
+\]
+
+注意:上面  $u_2$ 的两个答案虽然形式不同，但实际上后者比前者小 2,两者之差（后者减前者）也就是从  $(0,1) \rightarrow (1,0)$  的积分值. 另外,还可以通过求偏导数验证答案的正确性.
+
+\BookExercise{7.3.22} 设  $f(x), g(x)$  有连续的导函数,
+
+1) 若  $yf(xy) dx + xg(xy) dy$  为恰当微分,试求  $f-g$ ;
+2) 在 1) 的条件下，若  $f(x)$  有原函数  $\varphi(x)$ ,试求  $yf(xy) dx + xg(xy) dy$  的原函数.
+
+\BookLead{解} 1) 恰当微分的充要条件是:  $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$ , 此即
+
+\[
+\begin{aligned} \frac{\partial}{\partial x} [xg(xy)] &= \frac{\partial}{\partial y} [yf(xy)] \Leftrightarrow g(u) + ug'_u(u) = f(u) + uf'_u(u) \text{ (其中 } u = xy \text{)} \\ \Leftrightarrow u [f'_u(u) - g'_u(u)] + [f(u) - g(u)] &= 0. \\ \Leftrightarrow u \frac{dh}{du} + h(u) &= 0 \text{ (其中 } h(u) = f(u) - g(u) \text{)} \\ \Leftrightarrow (uh(u))' &= 0. \end{aligned}
+\]
+
+由于 $uh(u)$ 是常数，而 $h$ 在 $0$ 处连续，故该常数为零。于是 $u\ne0$ 时 $h(u)=0$，由连续性亦有 $h(0)=0$。因此
+
+\[
+f(u) - g(u) \equiv 0. \BookTag{exercise:7.3.22}{1}
+\]
+
+2)  $yf(xy) dx + xg(xy) dy$  的原函数是
+
+\[
+w = \left( \int_{(0,0)}^{(0,y)} + \int_{(0,y)}^{(x,y)} \right) (yf(xy) dx + xg(xy) dy), \BookTag{exercise:7.3.22}{2}
+\]
+
+而其中  $\int_{(0,0)}^{(0,y)} yf(xy) dx + xg(xy) dy = 0$  (因为  $x \equiv 0, dx = 0$ ). 所以
+
+\[
+w = \int_{(0,y)}^{(x,y)} yf(xy) dx + xg(xy) dy.
+\]
+
+因  $y$  不变,  $dy = 0$ , 于是  $w = \int_0^x yf(ty)\,dt = \int_0^{xy} f(u)\,du$ .  $yf(xy) dx + xg(xy) dy$  的原函数是
+
+\[
+w = \int_0^{xy} f(u)\,du = \varphi(xy) - \varphi(0).
+\]
+
+(已知:  $\varphi(x)$  是  $f(x)$  的原函数. 因\BookLink{eq:exercise:7.3.22:1}{式(1)},  $\varphi(x)$  也是  $g(x)$  的原函数. 因此, \BookLink{eq:exercise:7.3.22:2}{式(2)}里的积分路径如果采用:  $(0,0) \rightarrow (x,0) \rightarrow (x,y)$ , 也能得同样结果. 还可通过求偏导数对结果进行验算.)
+
+\begin{BookSectionMark}{☆}
+\section[\texorpdfstring{曲面积分、Gauss 公式及 Stokes 公式}{☆ 曲面积分、Gauss 公式及 Stokes 公式}]{曲面积分、Gauss 公式及 Stokes 公式}\label{sec:7.4}
+\end{BookSectionMark}
+
+\BookLead{导读} 曲面积分跟曲线积分一样,有广泛的实际应用,亦属各类考试的热点,宜重点关注(包括本书的各类读者).
+
+曲面积分与曲线积分,在理论和方法上几乎完全类似,但曲面积分更复杂. 这里将第一型与第二型曲面积分分开进行讨论.
+
+\BookHeading{一、第一型曲面积分的计算}
+
+计算第一型曲面积分,通常的方法包括:1)利用对称性;2)直接使用公式(包括

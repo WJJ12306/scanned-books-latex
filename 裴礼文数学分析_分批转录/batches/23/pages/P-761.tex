@@ -1,0 +1,63 @@
+\SourceBoundary{761}{743}
+取值. 若记  $f(u, v, w) \equiv F\left(\frac{\sqrt{uvw}}{u}, \frac{\sqrt{uvw}}{v}, \frac{\sqrt{uvw}}{w}\right)$ , 则
+
+\[
+\int_1^2 du \int_1^2 dv \int_1^2 \frac{1}{uv} F'_w dw \stackrel{\text{只可}}{=} \int_1^2 du \int_1^2 \frac{1}{uv} [f(u, v, 2) - f(u, v, 1)] dv.
+\]
+
+\BookLead{评论} 本题既考了三重积分的换元, 又考了微分形式的变换. 特色明显.
+
+\BookLead{\textsuperscript{new}\,练习}\phantomsection\label{exercise:ex:7.2.20:1} 设  $f(x)$  有连续导数, 区域 ( $V$ ) 是位于第一卦限, 由平面  $z = a_k x$ ,  $z = b_k y$  和曲面  $xyz = c_k$  ( $k = 1, 2$ ) 所围成的区域  $0 < a_1 < a_2$ ,  $0 < b_1 < b_2$ ,  $0 < c_1 < c_2$ , 求  $\iiint_V\left[\frac{x}{z} f' \left( \frac{x}{z} \right) + \frac{y}{z} f' \left( \frac{y}{z} \right) \right] dx dy dz$ .
+
+(武汉大学)
+
+\BookLead{提示} 可令  $u = \frac{z}{x}$ ,  $v = \frac{z}{y}$ ,  $w = xyz$ , 则  $|J| = \frac{1}{3uv}$ .
+
+\BookLead{再提示}
+\[
+\frac{\partial(u, v, w)}{\partial(x, y, z)} = \begin{vmatrix} -\frac{z}{x^2} & 0 & \frac{1}{x} \\ 0 & -\frac{z}{y^2} & \frac{1}{y} \\ yz & xz & xy \end{vmatrix} = \frac{3z^2}{xy} = 3uv,
+\]
+
+\[
+|J| = |(3uv)^{-1}| = \frac{1}{3uv},
+\]
+
+\[
+\text{原积分}=\iiint_{V'}\left[ \frac{1}{u} f' \left( \frac{1}{u} \right) + \frac{1}{v} f' \left( \frac{1}{v} \right) \right] \frac{1}{3uv} du dv dw,
+\]
+
+其中
+
+\[
+V' = \{(u, v, w) \mid a_1 \leq u \leq a_2, b_1 \leq v \leq b_2, c_1 \leq w \leq c_2\},
+\]
+
+\[
+\begin{aligned} \text{原积分} &= \frac{1}{3} \int_{a_1}^{a_2} \frac{1}{u^2} f' \left( \frac{1}{u} \right) du \int_{b_1}^{b_2} \frac{1}{v} dv \int_{c_1}^{c_2}dw\\
+&\quad+\frac{1}{3} \int_{a_1}^{a_2} \frac{1}{u} du \int_{b_1}^{b_2} \frac{1}{v^2} f' \left( \frac{1}{v} \right) dv \int_{c_1}^{c_2} dw \\ &= \frac{c_2 - c_1}{3} \Biggl\{ \left[ f \left( \frac{1}{a_1} \right) - f \left( \frac{1}{a_2} \right) \right] \ln\frac{b_2}{b_1}\\
+&\qquad\qquad+\left[ f \left( \frac{1}{b_1} \right) - f \left( \frac{1}{b_2} \right) \right] \ln \frac{a_2}{a_1} \Biggr\}. \end{aligned}
+\]
+
+上面讲了一般变换, 下面再来讨论两个常用的变换.
+
+\BookHeading{柱面坐标变换}
+
+柱面坐标意指  $x = r \cos \theta$ ,  $y = r \sin \theta$ ,  $z = z$  的变换. 这时 Jacobi 行列式  $J = r$ .
+
+当  $r$  固定时, 得到的坐标曲面是:  $z$  轴为对称轴, 半径为  $r$  的无穷圆柱面.
+
+当  $\theta$  固定时, 表示一个以  $z$  轴为边界的半平面(像一块无穷的大门板),  $\theta$  是此半平面绕  $z$  轴逆时针旋转, 从  $x$  轴的正向开始计算的旋转角度.
+
+当  $z$  固定时, 是垂直  $z$  轴的平面.
+
+记积分区域上  $z$  坐标的最小、最大值分别为  $a, b$ . 每个  $z \in [a, b]$ , 垂直  $z$  轴作截面, 将  $V$  上的截口区域记为  $D_z$ , 则  $V = \{(r, \theta, z) \mid a \leq z \leq b, (r, \theta) \in D_z\},$ 
+
+\[
+\iiint_V f(x, y, z) dx dy dz = \int_a^b dz \iint_{D_z} f(r \cos \theta, r \sin \theta, z) r dr d\theta.
+\]
+
+若积分区域  $V$  在  $xOy$  平面上投影区域为  $D$ ,  $\forall (r, \theta) \in D$ , 过它所作的竖直线与  $V$  的下、上界面交点分别为  $z = z_1(r, \theta)$ ,  $z = z_2(r, \theta)$ , 即
+
+\[
+V = \{(r, \theta, z) \mid (r, \theta) \in D, z_1(r, \theta) \leq z \leq z_2(r, \theta)\},
+\]

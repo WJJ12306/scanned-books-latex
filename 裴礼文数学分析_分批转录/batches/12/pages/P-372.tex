@@ -1,0 +1,51 @@
+\SourcePage{372}{354}
+\[
+\int_0^{+\infty} f(\sqrt{t^2 + 4ab}) \frac{t + \sqrt{t^2 + 4ab}}{\sqrt{t^2 + 4ab}} dt \Big],
+\]
+
+再将  $u$  改写成  $t$ , 两积分合并,  $I = \frac{1}{a} \int_0^{+\infty} f(\sqrt{t^2 + 4ab}) dt$ . 式\BookLink{eq:ex:4.5.2:1}{（1）}获证.
+
+\BookExample{4.5.3} 已知  $\int_0^{+\infty} e^{-x^2} dx = \frac{\sqrt{\pi}}{2}$ , 试证（$a,b>0$）$\int_0^{+\infty} e^{-a^2x^2 - \frac{b^2}{x^2}} dx = \frac{\sqrt{\pi}}{2a} e^{-2ab}$ .
+
+\BookLead{提示} 可利用\BookLink{ex:4.5.2}{上例}的结果或方法. 注意
+
+\[
+\int_0^{+\infty} e^{-a^2x^2 - \frac{b^2}{x^2}} dx = e^{2ab} \int_0^{+\infty} e^{-(ax + \frac{b}{x})^2} dx = \frac{\sqrt{\pi}}{2a} e^{-2ab}.
+\]
+
+利用分部积分法, 常常可获得递推公式, 或把困难的积分变成较易的积分.
+
+\BookExample{4.5.4} 设  $m, n$  为自然数, 求  $\int_0^1 t^n (\ln t)^m dt$ . (北京师范大学)
+
+\BookLead{解}
+\[
+\begin{aligned} I_m &= \int_0^1 t^n (\ln t)^m dt = \frac{1}{n+1} \int_0^1 (\ln t)^m \mathrm{d}(t^{n+1}) \\ &= \frac{1}{n+1} t^{n+1} (\ln t)^m \Big|_0^1 - \frac{m}{n+1} \int_0^1 t^n (\ln t)^{m-1} dt = -\frac{m}{n+1} I_{m-1}. \end{aligned}
+\]
+
+至此已得一递推公式. 反复使用此式,
+
+\[
+\begin{aligned} I_m &= -\frac{m}{n+1} \left( -\frac{m-1}{n+1} \right) \cdots \left( -\frac{1}{n+1} \right) I_0 \\ &= (-1)^m \frac{m!}{(n+1)^m} \int_0^1 t^n dt = (-1)^m \frac{m!}{(n+1)^{m+1}}. \end{aligned}
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:4.5.5}\BookCircled{☆}\,\textbf{例 4.5.5}\quad\ignorespaces 计算积分  $\int_0^{\frac{\pi}{2}} \cos(2nx) \ln(\cos x) dx$（$n=1,2,\ldots$）。
+
+\BookLead{解} (困难在于被积函数中有对数符号“ $\ln$ ”, 用分部积分法消去“ $\ln$ ”.)
+
+\begin{equation}
+\begin{aligned} \text{原式} &= \frac{1}{2n} \int_0^{\frac{\pi}{2}} \ln(\cos x) d \sin(2nx) \\ &= \frac{1}{2n} \sin(2nx) \ln(\cos x) \Big|_0^{\frac{\pi}{2}} - \frac{1}{2n} \int_0^{\frac{\pi}{2}} \frac{\sin(2nx) (-\sin x)}{\cos x} dx \\ &= \frac{1}{2n} \int_0^{\frac{\pi}{2}} \frac{\sin(2nx) \sin x}{\cos x} dx. \end{aligned}
+\BookTag{ex:4.5.5}{1}
+\end{equation}
+
+(我们看到, 这里如果被积函数没有分母  $\cos x$ , 用积化和差公式立即可算出积分值. 因此, 我们希望设法应用公式
+
+\begin{equation}
+\frac{\sin((2n+1)t)}{\sin t} = 1 + 2 \sum_{k=1}^n \cos(2kt)
+\BookTag{ex:4.5.5}{2}
+\end{equation}
+
+将被积函数拆开.) 因为  $\sin(2nx) \cdot \sin x = \cos(2nx) \cos x - \cos((2n+1)x)$ ,
+
+\[
+\frac{1}{2n} \int_0^{\frac{\pi}{2}} \frac{\sin(2nx) \sin x}{\cos x} dx = \frac{1}{2n} \int_0^{\frac{\pi}{2}} \cos(2nx) dx - \frac{1}{2n} \int_0^{\frac{\pi}{2}} \frac{\cos((2n+1)x)}{\cos x} dx,
+\]

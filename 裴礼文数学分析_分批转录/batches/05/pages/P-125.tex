@@ -1,0 +1,35 @@
+\SourceBoundary{125}{107}有有限个（事实上，要 $R(x)\geq\varepsilon>0$，$x$ 必须是有理点，若 $x=\frac{p}{q}$，$R\left(\frac{p}{q}\right)=\frac{1}{q}\geq\varepsilon$，则 $0\leq p\leq q\leq\frac{1}{\varepsilon}$。可见满足此不等式的有理数 $\frac{p}{q}$ 最多只有有限个）。如此，可取 $\delta>0$ 充分小，使得 $(x_0-\delta,x_0+\delta)\subset(0,1)$，且不含有 $R(x)\geq\varepsilon$ 之点，此即 $\forall x\in(x_0-\delta,x_0+\delta)$，有
+\[
+|R(x)-R(x_0)|=R(x)<\varepsilon.
+\]
+这就证明了 $R(x)$ 在 $[0,1]$ 内的无理点上连续。又因为 $R(x)$ 以 $1$ 为周期，{\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{若 $x$ 为无理数，则 $R(x+1)=R(x)=0$；又若 $x=\frac{p}{q}$（$p,q$ 为互质整数），因 $1+x=\frac{q+p}{q}$，又 $(p+q)$ 与 $q$ 为互质整数，故 $x$ 为有理数时亦有 $R(x+1)=R(x)$。总之，$R(x)$ 以 $1$ 为周期。}}所以 $R(x)$ 在一切无理点上都连续。
+
+\BookLead{注} $R(0)=1$，因为要使 $0=\frac{p}{q}$ 为既约分数，且 $q>0$，故只可能 $q=1$，$p=0$。
+
+\BookExample*{2.1.2} 设 $f(x)$ 在 $[a,b]$ 上连续，证明函数
+\[
+M(x)=\sup_{a\leq t\leq x}f(t),\qquad m(x)=\inf_{a\leq t\leq x}f(t)
+\]
+在 $[a,b]$ 上连续。（湖北大学）
+
+（这里只就 $M(x)$ 进行证明，$m(x)$ 的连续性证明留作练习。）
+
+\BookLead{证} 根据连续函数在闭区间上必达上、下确界的性质，$M(x)$ 在 $[a,b]$ 上处处有定义。又因上确界随取值区间扩大而增大，知 $M(x)\nearrow$。故每点处区间内的单侧极限存在。$\forall x_0\in[a,b]$，我们只要证明下面左、右等式分别在 $(a,b]$，$[a,b)$ 成立即可：
+\begin{equation*}
+M(x_0-0)=M(x_0)=M(x_0+0).
+\BookTag{2.1.2}{1}
+\end{equation*}
+由 $M(x)$ 单调性，有 $M(x_0-0)\leq M(x_0)$。又因 $\forall x\in[a,x_0)$，有 $f(x)\leq\sup_{a\leq t\leq x}f(t)=M(x)\leq M(x_0-0)$，由 $f$ 连续，此上界也适用于 $f(x_0)$，所以 $M(x_0)=\sup_{a\leq t\leq x_0}f(t)\leq M(x_0-0)$，故 \BookLink{eq:2.1.2:1}{（1）式}左边等式成立。
+
+下面用反证法证 \BookLink{eq:2.1.2:1}{（1）} 中右边等式。因 $M(x)$ 单调，$M(x_0)\leq M(x_0+0)$。假若 $M(x_0+0)>M(x_0)$，则可取充分小的 $\varepsilon_0>0$，使得 $M(x_0+0)>M(x_0)+\varepsilon_0$。于是 $\forall x\in(x_0,b]$，有
+\[
+\sup_{a\leq t\leq x}f(t)=M(x)\geq M(x_0+0)>M(x_0)+\varepsilon_0.
+\]
+由确界定义，$\exists t\in[a,x]$，使得
+\begin{equation*}
+f(t)>M(x_0)+\varepsilon_0\geq f(x_0)+\varepsilon_0,
+\BookTag{2.1.2}{2}
+\end{equation*}
+但在 $[a,x_0]$ 上，$f(x)\leq M(x_0)$，所以 \BookLink{eq:2.1.2:2}{式（2）} 中的 $t\in(x_0,x]$。这便与 $f(x)$ 的连续性矛盾。证毕。
+
+\BookExample{2.1.3} 设 $f(x)$ 在 $(0,1)$ 内有定义，且函数 $\mathrm e^x f(x)$ 与 $\mathrm e^{-f(x)}$ 在 $(0,1)$ 内都是单调不减的。试证：$f(x)$ 在 $(0,1)$ 内连续。（北京师范大学）

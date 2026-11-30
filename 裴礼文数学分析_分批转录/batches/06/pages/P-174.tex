@@ -1,0 +1,77 @@
+\SourceBoundary{174}{156}%
+递推关系.
+
+\BookExample*{3.1.17} 设  $f(x) = (\arcsin x)^2$ , 求  $f^{(n)}(0)$ .
+
+\BookLead{解} 由  $f'(x) = 2 \frac{\arcsin x}{\sqrt{1-x^2}}$ , 得
+
+\begin{equation*}
+(1-x^2)[f'(x)]^2=4f(x).
+\BookTag{ex:3.1.17}{1}
+\end{equation*}
+
+再求一次导数，在 $0<|x|<1$ 时约去 $2f'(x)$，并由连续性将结果延至 $x=0$，得
+
+\begin{equation*}
+-xf'(x) + (1-x^2)f''(x)=2.
+\BookTag{ex:3.1.17}{2}
+\end{equation*}
+
+应用 Leibniz 公式, 对\BookLink{eq:ex:3.1.17:2}{式（2）}两端同时求 $n$（$n\ge1$）阶导数得
+
+\begin{equation*}
+\begin{aligned}
+&-xf^{(n+1)}(x)-nf^{(n)}(x)+(1-x^2)f^{(n+2)}(x)\\
+&\quad -2nxf^{(n+1)}(x)-n(n-1)f^{(n)}(x)=0.
+\end{aligned}
+\BookTag{ex:3.1.17}{3}
+\end{equation*}
+
+在\BookLink{eq:ex:3.1.17:1}{式（1）}、\BookLink{eq:ex:3.1.17:2}{（2）}、\BookLink{eq:ex:3.1.17:3}{（3）}中令  $x=0$ , 得
+
+\[
+f'(0) = 0, f''(0) = 2, f^{(n+2)}(0) = n^2 f^{(n)}(0),
+\]
+
+从而
+
+\[
+\begin{aligned} f^{(2k+1)}(0) &= 0 \ (k=0,1,2,\dots), \\ f^{(2k)}(0) &= (2k-2)^2(2k-4)^2\cdots 2^2 \cdot 2 = \left[ \prod_{i=1}^{k-1} (2k-2i)^2 \right] \cdot 2 \\ &= 2^{2(k-1)} \cdot 2 \prod_{i=1}^{k-1} (k-i)^2 = 2^{2k-1} \left[ \prod_{i=1}^{k-1} (k-i) \right]^2 \\ &= 2^{2k-1} [(k-1)!]^2 \ (k=1,2,\dots). \end{aligned}
+\]
+
+\BookExample{3.1.18} 证明 Legendre 多项式
+
+\[
+P_n(x) = \frac{1}{2^n n!} [(x^2-1)^n]^{(n)} \ (n=0,1,2,\dots)
+\]
+
+满足方程  $(1-x^2)P_n''(x) - 2xP_n'(x) + n(n+1)P_n(x) = 0$ .
+
+\BookLead{提示} 令  $u = (x^2-1)^n$ , 可得  $(x^2-1)u' = 2nxu$ , 再两端同时求  $n+1$  阶导数.
+
+\BookHeading{e. 用 Taylor 展开式求导数}
+
+\BookLead{要点}  $f(x)$  按  $(x-a)$  的幂展开的幂级数必是  $f(x)$  的 Taylor 展开式:
+
+\[
+f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!} (x-a)^n.
+\]
+
+因此, 若一旦得到展开式  $f(x) = \sum_{n=0}^{\infty} a_n (x-a)^n$ , 则
+
+\[
+f^{(n)}(a) = a_n n! \ (n=0,1,2,\dots).
+\]
+
+\BookExample*{3.1.19} 求  $f(x) = \arctan x$  在  $x=0$  处的各阶导数.
+
+\BookLead{解} $f'(x) = \frac{1}{1+x^2} = \sum_{n=0}^{\infty} (-1)^n x^{2n} \ (|x| < 1)$ . 两端从 0 到  $x$  积分, 可得
+
+\[
+f(x) = \sum_{n=0}^{\infty} (-1)^n \frac{x^{2n+1}}{2n+1} \ (|x| < 1).
+\]
+
+由此
+\[
+f^{(k)}(0) = \begin{cases} (-1)^n \frac{(2n+1)!}{2n+1} = (-1)^n (2n)!, & \text{当 } k=2n+1 \text{ 时,} \\ 0, & \text{当 } k=2n \text{ 时.} \end{cases}
+\]

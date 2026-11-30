@@ -1,0 +1,38 @@
+\SourcePage{484}{466}
+若未知该级数在 $[a,b]$ 上一致收敛，且已知其和函数可积，能否进行逐项积分，取决于是否有
+\begin{equation}
+\lim_{n\to\infty}\int_a^b R_n(x)\,dx=0,
+\BookTag{5.2:integral}{B}
+\end{equation}
+其中 $R_n(x)$ 是 $\displaystyle\sum_{k=1}^{\infty}u_k(x)$ 前 $n$ 项和的余项。（因为
+\[
+\begin{aligned}
+\text{\BookLink{eq:5.2:integral:A}{式（A）}}
+&\Leftrightarrow\lim_{n\to\infty}
+\left|\int_a^b\sum_{k=1}^{\infty}u_k(x)\,dx-\sum_{k=1}^n\int_a^b u_k(x)\,dx\right|=0\\
+&\Leftrightarrow\lim_{n\to\infty}
+\left|\int_a^b\left(\sum_{k=1}^{\infty}u_k(x)-\sum_{k=1}^n u_k(x)\right)\,dx\right|=0\\
+&\Leftrightarrow\lim_{n\to\infty}\int_a^bR_n(x)\,dx=0
+\quad\text{\BookLink{eq:5.2:integral:B}{（式（B））}。}
+\end{aligned}
+\]
+
+2）函数项级数 $\displaystyle\sum_{k=1}^{\infty}u_k(x)$ 在区间 $I$ 上有意义，并且在 $I$ 上一致收敛，若沿 $I$ 的极限 $\displaystyle\lim_{x\to x_0}u_n(x)$ 都存在，则可逐项取极限，即
+\begin{equation}
+\lim_{x\to x_0}\sum_{k=1}^{\infty}u_k(x)=\sum_{k=1}^{\infty}\lim_{x\to x_0}u_k(x).
+\BookTag{5.2:integral}{C}
+\end{equation}
+
+\BookExample*{5.2.50} 设 $h(x)$、$f_n'(x)$ 在 $[a,b]$ 上连续，$n=1,2,\dots$，又对 $[a,b]$ 中任意的 $x_1,x_2$ 和正整数 $n$ 有 $|f_n(x_1)-f_n(x_2)|\leq\dfrac Mn|x_1-x_2|$，其中 $M>0$ 为常数，求证 $\displaystyle\lim_{n\to\infty}\int_a^b h(x)f_n'(x)\,dx=0$。（南京大学）
+
+\BookLead{分析} 要证明 $\displaystyle\lim_{n\to\infty}\int_a^b h(x)f_n'(x)\,dx=0$，关键问题在于证明 $f_n'(x)\rightrightarrows0$（当 $n\to\infty$ 时，关于 $x\in[a,b]$）。因为 $h(x)$ 在 $[a,b]$ 上连续，所以 $h(x)$ 在 $[a,b]$ 上有界。若 $f_n'(x)\rightrightarrows0$，便有 $h(x)f_n'(x)\rightrightarrows0$，从而可在积分号下取极限，得出欲求的结果。下面只证 $f_n'(x)\rightrightarrows0$。
+
+\BookLead{证} 因 $f_n'(x)$ 在 $[a,b]$ 上连续，所以一致连续。对每个 $n\geq1$，取 $\delta>0$，当 $|x_1-x_2|<\delta$ 时，有 $|f_n'(x_1)-f_n'(x_2)|<\frac1n$。取 $m$ 充分大，使得 $\frac{b-a}m<\delta$，将 $[a,b]$ 作 $m$ 等分：$a=x_0<x_1<\dots<x_m=b$，利用已知条件
+\[
+|f_n(x_i)-f_n(x_{i-1})|\leq\frac Mn|x_i-x_{i-1}|.
+\]
+由微分中值定理，$\exists\,\xi_i\in(x_{i-1},x_i)$ 使得 $|f_n'(\xi_i)|\leq\frac Mn$。于是 $\forall\,x\in[a,b]$，$x$ 必属于某个小区间 $[x_{i-1},x_i]$，所以
+\[
+|f_n'(x)|\leq |f_n'(x)-f_n'(\xi_i)|+|f_n'(\xi_i)|
+<\frac1n+\frac Mn=\frac{1+M}n,
+\]

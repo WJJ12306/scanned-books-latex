@@ -1,0 +1,69 @@
+\SourcePage{783}{765}
+\[
+= \iint_{\triangle OAB} \cdots + \iint_{\triangle BCA} \cdots \overset{\text{后者关于 }\left(\frac12,\frac12\right)\text{ 作点对称变换}}{=}2 \iint_{\triangle OAB} \cdots = 2 \cdot \text{左端.}
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.7} 证明:  $\iint_S f(ax + by + c) \, dx dy = 2 \int_{-1}^1 \sqrt{1-u^2} f(u \sqrt{a^2 + b^2} + c) \, du$ , 其中  $S: x^2 + y^2 \leq 1$ ,  $a^2 + b^2 \neq 0$ . (东北师范大学)
+
+\BookLead{提示} 令  $u = \frac{ax + by}{\sqrt{a^2 + b^2}}$ ,  $v = \frac{bx - ay}{\sqrt{a^2 + b^2}}$ , 作变换.
+
+\BookLead{再提示} 这时 $|J|=1$ ,
+
+\[
+\begin{aligned}
+\text{左端} &=\iint_{u^2+v^2 \leq 1} f(u \sqrt{a^2 + b^2} +c)\,du\,dv\\
+&=\int_{-1}^1 \, du \int_{-\sqrt{1-u^2}}^{\sqrt{1-u^2}} f(u \sqrt{a^2 + b^2} + c) \, dv = \text{右端}.
+\end{aligned}
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.8} 计算曲面  $y = 1 - \sqrt{x^2 + z^2}$  与平面  $x = 0$ ,  $y = x$  所围成的立体的体积. (福建师范大学)
+
+\BookLead{提示}  $y = 1 - \sqrt{x^2 + z^2}$  是以  $y$  轴作对称轴的圆锥曲面, 立体关于 $xOy$ 平面对称（如\BookLink{fig:7.2.44}{图 7.2.44}）,
+
+\[
+V = 2 \iint_D \sqrt{(1-y)^2 - x^2} \, dx dy,
+\]
+
+ $D$  是  $xOy$  平面上由  $x = 0$ ,  $y = x$ ,  $x + y = 1$  所围成的区域.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.44}
+\includegraphics[width=.36\linewidth,height=.19\textheight,keepaspectratio]{figures/redrawn/fig-7.2.44.pdf}\\
+{\small 图 7.2.44}
+\end{minipage}
+\end{center}
+
+\BookLead{再提示}
+\[
+V = 2 \int_0^{1/2}dy\int_0^y \sqrt{(1-y)^2 - x^2} \, dx + 2 \int_{\frac{1}{2}}^1 dy \int_0^{1-y} \sqrt{(1-y)^2 - x^2} \, dx
+\]
+
+或
+
+\[
+V = 2 \int_0^{\frac{1}{2}} dx \int_x^{1-x} \sqrt{(1-y)^2 - x^2} \, dy.
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{7.2.9} 1) 计算积分  $A = \int_0^1 \int_0^1 \left| xy - \frac{1}{4} \right| \, dx dy$ ;
+
+2) 设  $z = f(x, y)$  在闭正方形  $D: 0 \leq x \leq 1$ ,  $0 \leq y \leq 1$  上连续, 且满足条件:  $\iint_D f(x, y) \, dx dy = 0$ ,  $\iint_D f(x, y) xy \, dx dy = 1$ . 证明: 存在  $(\xi, \eta) \in D$ , 使得  $|f(\xi, \eta)| \geq \frac{1}{A}$ , 此  $A$  为 1) 中积分值. (北京大学)
+
+\BookLead{提示} 1) 见\BookLink{ex:7.2.5}{例 7.2.5} 的 1）. 2) 可用反证法.
+
+\BookLead{再提示} 2) 若每点有  $|f(x, y)| < \frac{1}{A}$ , 由连续函数的最值定理, 存在点  $(x_0, y_0) \in D$ , 使  $M = |f(x_0, y_0)| = \max_D |f(x, y)| < \frac{1}{A}$ .
+
+\[
+\begin{aligned} 1 &= \iint_D f(x, y) \cdot \left( xy - \frac{1}{4} \right) \, dx dy \leq \iint_D |f(x, y)| \left| xy - \frac{1}{4} \right| \, dx dy \\ &\leq M \cdot \iint_D \left| xy - \frac{1}{4} \right| \, dx dy < \frac{1}{A} \cdot A = 1, \end{aligned}
+\]
+
+矛盾.
+
+\BookExercise{7.2.10} 把正确结论的编号填在题末的括号内.
+
+若  $f(x, y)$  在矩形  $G: 0 \leq x \leq 1$ ,  $0 \leq y \leq 1$  上有定义, 且积分
+
+\[
+I_1 = \int_0^1 dx \int_0^1 f(x, y) \, dy \quad \text{与} \quad I_2 = \int_0^1 dy \int_0^1 f(x, y) \, dx
+\]

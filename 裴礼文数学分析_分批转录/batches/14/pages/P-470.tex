@@ -1,0 +1,32 @@
+\BookHeading{d.\quad 利用一致有界与等度连续证明一致收敛性}
+\SourcePage{470}{452}
+
+\BookExample*{5.2.29} 设 $\{f_n(x)\}$ 是区间 $(a,b)$ 内的连续函数序列，并且对任一 $x_0\in(a,b)$，$\{f_n(x_0)\}$ 都是有界的。证明：$\{f_n(x)\}$ 在 $(a,b)$ 的某一有正长度的子区间上一致有界。（北京大学，云南大学）
+
+\BookLead{证} （反证法）若 $\{f_n(x)\}$ 在 $(a,b)$ 内任何有正长度的子区间上都不一致有界，那么在 $(a,b)$ 内就可找到一个区间套 $\Delta_1\supset\Delta_2\supset\dots\supset\Delta_k\supset\dots$，使得在 $\Delta_k$ 上恒有 $|f_{n_k}(x)|>k$，如此在区间套的公共点 $x_0$ 上，$\{f_n(x_0)\}$ 无界，与已知条件矛盾。
+
+假设 $\{f_n(x)\}$ 在任何有正长度的子区间上都不一致有界，则 $\exists\,x_1\in(a,b)$ 及 $n_1\in\mathbb N$，使得 $|f_{n_1}(x_1)|>1$。又因 $f_{n_1}$ 连续，根据保号性，在含 $x_1$ 的某个有正长度的闭子区间 $\Delta_1\subset(a,b)$ 上，恒有 $|f_{n_1}(x)|>1$。
+
+$\{f_n(x)\}$ 在 $\Delta_1$ 上仍不一致有界，所以 $\exists\,x_2\in\Delta_1$ 的内部及 $n_2\in\mathbb N$，使得 $|f_{n_2}(x_2)|>2$。根据连续保号性，存在有正长度的闭子区间 $\Delta_2\subset\Delta_1$，使得 $\Delta_2$ 上恒有 $|f_{n_2}(x)|>2$。如此下去，便得一串闭区间 $\Delta_1\supset\Delta_2\supset\dots\supset\Delta_k\supset\dots$，在 $\Delta_k$ 上恒有 $|f_{n_k}(x)|>k$。
+
+利用\BookLink{thm:1.8:6}{区间套定理}\footnote{注意，区间套定理要求区间的长度 $|\Delta_n|\to0$（$n\to\infty$）。但区间长度不趋于零时，公共点仍存在，只是公共点不一定唯一。这里我们只需公共点存在，无须唯一。}，$\exists\,x_0\in\Delta_k$（$k=1,2,\dots$）及 $n_k\in\mathbb N$，使得 $|f_{n_k}(x_0)|>k$（$k=1,2,\dots$）。故 $\{f_n(x)\}$ 在 $x_0\in(a,b)$ 处无界，与已知条件矛盾。
+
+\BookExample{5.2.30} 设 $\{f_n(x)\}$ 在区间 $[0,1]$ 上一致有界，试证存在一个子列，其在 $[0,1]$ 的一切有理点上收敛。
+
+\BookLead{证} 我们知道 $[0,1]$ 的全体有理点可以排成一个数列 $\{a_n\}$例如
+\[\{a_n\}=\bigl\{0,1,\frac12,\frac13,\frac23,\frac14,\frac34,\frac15,\frac25,\frac35,\frac45,\frac16,\dots\bigr\}.\]
+
+因 $\{f_n(x)\}$ 一致有界，故 $\{f_n(a_1)\}$ 是有界数列。由致密性原理，其中存在收敛子列。为了便于叙述，记此收敛子列为 $\{f_{1n}(a_1)\}$，于是 $\{f_{1n}(x)\}\subset\{f_n(x)\}$ 在 $x=a_1$ 处收敛。同理，因 $\{f_{1n}(a_2)\}$ 是有界数列，又必存在收敛子列 $\{f_{2n}(a_2)\}$。即 $\{f_{2n}(x)\}\subset\{f_{1n}(x)\}$，$\{f_{2n}(x)\}$ 在 $x=a_1,a_2$ 处都收敛。如此进行下去，不断地在子列里取子列，使 $\{f_{kn}(x)\}$ 在 $a_1,a_2,\dots,a_k$ 处收敛，于是得到一串子列：
+\begin{equation}
+\left.
+\begin{array}{l}
+f_{11}(x),f_{12}(x),f_{13}(x),\dots,f_{1n}(x),\dots\\
+f_{21}(x),f_{22}(x),f_{23}(x),\dots,f_{2n}(x),\dots\\
+f_{31}(x),f_{32}(x),f_{33}(x),\dots,f_{3n}(x),\dots\\
+\qquad\cdots\cdots\cdots\\
+f_{n1}(x),f_{n2}(x),f_{n3}(x),\dots,f_{nn}(x),\dots\\
+\qquad\cdots\cdots\cdots
+\end{array}
+\right\}
+\BookTag{5.2.30}{1}
+\end{equation}

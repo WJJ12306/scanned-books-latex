@@ -1,0 +1,44 @@
+\SourceBoundary{299}{281}
+$\left\{ \frac{1}{n} \right\}_{n>N}$ , 剩下的  $N$  项可分别用长度小于  $\frac{\varepsilon}{2N}$  的小区间覆盖, 因此全部间断点可用  $N + 1$  个总长小于  $\frac{\varepsilon}{2} + N \frac{\varepsilon}{2N} = \varepsilon$  的小区间覆盖. 利用\BookLink{ex:4.2.10}{例 4.2.10}, 函数在  $[0, 1]$  上可积.
+
+\BookExercise{4.2.3} 若  $f(x), g(x)$  在  $[a, b]$  上可积, 试证  $\max\{f(x), g(x)\}$  及  $\min\{f(x), g(x)\}$  在  $[a, b]$  上亦可积.
+
+\BookLead{提示}记  $\Phi(x) = \max\{f(x), g(x)\}$ 。不难证明，任一小区间上有
+\begin{equation}
+\omega_i^\Phi\le\max\{\omega_i^f,\omega_i^g\}.
+\BookTag{exercise:4.2.3}{1}
+\end{equation}
+
+因  $f(x)$  和  $g(x)$  可积, (根据\BookLink{ex:4.2.8}{定理 3})  $\forall \varepsilon > 0$  和  $\forall \sigma > 0$ , 当分划充分细密时, 有
+
+\[
+\sum_{\omega_i^{f(x)} \geq \varepsilon} \Delta x_i < \frac{\sigma}{2} \quad \text{和} \quad \sum_{\omega_i^{g(x)} \geq \varepsilon} \Delta x_i < \frac{\sigma}{2}.
+\]
+
+根据下面的注释, 可得  $\sum_{\omega_i^{\Phi(x)} \geq \varepsilon} \Delta x_i < \frac{\sigma}{2} + \frac{\sigma}{2} = \sigma$ . 利用\BookLink{ex:4.2.8}{定理 3} 知:  $\Phi(x) = \max\{f(x), g(x)\}$  在  $[a, b]$  上可积.
+
+类似可证  $\min\{f(x), g(x)\}$  在  $[a, b]$  上可积.
+
+\BookLead{注释}  $\max\{\omega_i^f, \omega_i^g\}$  表示  $\omega_i^f, \omega_i^g$  中的大者, 以  $\omega_i^f \leq \omega_i^g$  为例进行说明. 此时  $\max\{\omega_i^f, \omega_i^g\} = \omega_i^g$ . 由\BookLink{eq:exercise:4.2.3:1}{式（1）}，  $\omega_i^\Phi \leq \max\{\omega_i^f, \omega_i^g\} =\omega_i^g$。可见若  $\omega_i^\Phi \geq \varepsilon$ , 则  $\omega_i^g \geq \varepsilon$ . 也就是说: 满足  $\omega_i^\Phi \geq \varepsilon$  的小区间之集合, 是满足  $\omega_i^g \geq \varepsilon$  的小区间集合里的子集. （若 $\omega_i^g\le\omega_i^f$，情况类似。） 可见
+
+\[
+\sum_{\omega_i^{\Phi(x)} \geq \varepsilon} \Delta x_i \leq \sum_{\omega_i^{f(x)} \geq \varepsilon} \Delta x_i + \sum_{\omega_i^{g(x)} \geq \varepsilon} \Delta x_i.
+\]
+
+\BookExercise{4.2.4} 试用\BookLink{ex:4.2.8}{定理 3} 重新证明 Riemann 函数在  $[0, 1]$  上可积.
+
+\BookLead{提示}重复\BookLink{ex:4.2.7}{例 4.2.7} 中的相应论述, 可知:  $\forall \varepsilon > 0$ , 使得 (Riemann 函数)  $R(x)\ge\varepsilon/2$ 的点只有有限个. 因此作分划时, 含此种点的小区间最多只有有限个. 当分划足够细密时, 此类  $(\omega_i^{R(x)} \geq \varepsilon)$  小区间之总长能任意小, 小于事先任意指定的  $\sigma > 0$ , 即  $\sum_{\omega_i^{R(x)} \geq \varepsilon} \Delta x_i < \sigma$ . 利用\BookLink{ex:4.2.8}{例 4.2.8}, 知  $R(x)$  在该区间上可积.
+
+\BookExercise{4.2.5} 设  $f(x)$  在  $[a, b]$  上可积,  $[f(x)]$  表示对  $f(x)$  的值取整数部分, 试问  $[f(x)]$  在  $[a, b]$  上是否一定可积.
+
+\BookLead{解}不一定可积。取 $[a,b]=[0,1]$。枚举 $[0,1]$ 中的有理数 $q_j$，在每个 $q_j$ 周围删去一个开区间，使删去的各区间长度之和小于 $\tfrac12$。剩下的闭集 $F$ 无内点，长度至少为 $\tfrac12$。令
+\[
+f(x)=-\tfrac12\operatorname{dist}(x,F).
+\]
+$f$ 连续，因而可积。$[f(x)]$ 在 $F$ 上等于 $0$，在补集上等于 $-1$。每个非退化小区间都含补集中的点，故任一分划的下和为 $-1$。与 $F$ 相交的小区间上振幅为 $1$，这些小区间覆盖 $F$，总长度至少为 $\tfrac12$。由\BookLink{ex:4.2.3}{例 4.2.3}的可积准则，$[f(x)]$ 不可积。
+
+\BookExercise{4.2.6} 设  $f(x)$  在  $[a, b]$  上可积, 试证：若对于  $[a, b]$  上任一可积函数  $g(x)$ , 恒有  $\int_a^b f(x)g(x) dx = 0$ , 则函数  $f(x)$  在连续点上恒为零.
+
+\BookExercise{4.2.7} 设在  $[-1, 1]$  上的连续函数  $f(x)$  满足如下条件: 对  $[-1, 1]$  上的任意偶连续函数  $g(x)$ , 积分  $\int_{-1}^1 f(x)g(x) dx = 0$ . 试证  $f(x)$  是  $[-1, 1]$  上的奇函数. (武汉大学)
+
+\BookLead{提示}只需证明  $\int_{-1}^1 [f(x) + f(-x)]^2 dx = 0$ , 并注意到  $g(x) \stackrel{\text{取}}{=} f(x) + f(-x)$  是偶函数.

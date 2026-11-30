@@ -1,0 +1,47 @@
+\SourcePage{453}{435}
+\BookLead{\textsuperscript{new}\,练习}\phantomsection\label{exercise:ex:5.2.1:1} 设 $f(x)$ 在 $[0,1]$ 上连续，试证：
+\begin{equation}
+\sum_{i=1}^{n}\frac{x}{n} f\left(i\frac{x}{n}\right)\rightrightarrows\int_0^x f(t)\,dt.
+\BookTag{exercise:ex:5.2.1:1}{1}
+\end{equation}
+（当 $n\to\infty$ 时，关于 $x\in[0,1]$ 一致）。
+
+\BookLead{提示} 因 $\displaystyle\int_0^x f(t)\,dt=\sum_{i=1}^n\int_{(i-1)x/n}^{ix/n}f(t)\,dt=\sum_{i=1}^n f(\xi_i)\frac{x}{n}$，$(i-1)\frac{x}{n}\leq\xi_i\leq i\frac{x}{n}$，
+故
+\begin{equation}
+\begin{aligned}
+\left|\sum_{i=1}^n\frac{x}{n}f\left(i\frac{x}{n}\right)-\int_0^x f(t)\,dt\right|
+&=\left|\frac{x}{n}\sum_{i=1}^n\left(f\left(i\frac{x}{n}\right)-f(\xi_i)\right)\right|\\
+&\leq\frac{x}{n}\sum_{i=1}^n\left|f\left(i\frac{x}{n}\right)-f(\xi_i)\right|
+\leq\frac{x}{n}\sum_{i=1}^n\omega_i^{[0,x]/n},
+\end{aligned}
+\BookTag{exercise:ex:5.2.1:1}{2}
+\end{equation}
+其中 $\omega_i^{[0,x]/n}$ 表示当 $[0,x]$ 作 $n$ 等分时，$f$ 在第 $i$ 个小区间上的振幅。
+
+\BookLead{证} 根据 $f$ 在 $[0,1]$ 上可积的充要条件（\BookLink{thm:4.2:1}{§4.2 的定理 1}）：$\forall\,\varepsilon>0$，$\exists\,\delta>0$，使得分划的径 $\lambda=\max_i|\Delta x_i|<\delta$ 时，$0\leq\sum_i\omega_i\Delta x_i<\varepsilon$。取 $N$ 使 $\frac1N<\delta$，当 $n>N$ 时，$\forall\,x\in(0,1]$，在 $[0,x]$ 上用 $[0,x]$ 的 $n$ 等分点，$(x,1]$ 上用 $[0,1]$ 的 $n$ 等分点，两者组成 $[0,1]$ 的一个分划，且有 $\lambda=\max_i|\Delta x_i|\leq\frac1n<\frac1N<\delta$，于是
+\begin{equation}
+\left|\sum_{i=1}^n\frac{x}{n}f\left(i\frac{x}{n}\right)-\int_0^x f(t)\,dt\right|
+\overset{\text{\BookLink{eq:exercise:ex:5.2.1:1:2}{式（2）}}}{\leq}
+\frac{x}{n}\sum_{i=1}^n\omega_i^{[0,x]/n}\leq\sum_i\omega_i\Delta x_i<\varepsilon.
+\BookTag{exercise:ex:5.2.1:1}{3}
+\end{equation}
+总之：$\forall\,\varepsilon>0$，$\exists\,N>0$，当 $n>N$ 时，$\forall\,x\in(0,1]$，有\BookLink{eq:exercise:ex:5.2.1:1:3}{式（3）}成立；$x=0$ 时两项均为零，\BookLink{eq:exercise:ex:5.2.1:1:1}{式（1）}获证。
+
+\BookExample*{5.2.2} 设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上有连续的导函数 $f'(x)$，$f_n(x)=e^n[f(x+e^{-n})-f(x)]$（$n=1,2,\dots$），证明：$\{f_n(x)\}$（$n=1,2,\dots$）在任一有限开区间 $(a,b)$ 内一致收敛于 $f'(x)$。（福建师范大学）
+
+\BookLead{证} （利用微分中值定理。）
+\[
+|f_n(x)-f'(x)|=\left|\frac{f(x+e^{-n})-f(x)}{e^{-n}}-f'(x)\right|
+=|f'(\xi)-f'(x)|\quad (x<\xi<x+e^{-n}).
+\]
+因 $f'(x)$ 在 $[a,b+1]$ 上一致连续，$\forall\,\varepsilon>0$，$\exists\,\delta>0$（$\delta<1$），当 $x_1,x_2\in[a,b+1]$，$|x_1-x_2|<\delta$ 时，有 $|f'(x_1)-f'(x_2)|<\varepsilon$。取 $N=\ln\frac1\delta$，则 $n>N$ 时（此时 $0<e^{-n}<\delta$），有
+\[
+|f_n(x)-f'(x)|=|f'(\xi)-f'(x)|<\varepsilon.
+\]
+故当 $n\to\infty$ 时，$f_n(x)\rightrightarrows f'(x)$ 于 $(a,b)$ 上。
+
+\BookExample{5.2.3} 设 $f(x)$ 在 $[0,1]$ 上连续，$g_n(x)$ 为阶梯函数
+\[
+g_n(x)=\sum_{k=1}^n f\left(\frac{k}{n}\right)\left(\chi_{\frac{k}{n}}(x)-\chi_{\frac{k-1}{n}}(x)\right),
+\]

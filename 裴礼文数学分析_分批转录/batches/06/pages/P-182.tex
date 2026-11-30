@@ -1,0 +1,60 @@
+\SourcePage{182}{164}
+\BookExercise[※\,]{3.1.20} 设
+
+\[
+f(x) = \begin{vmatrix} u_{11}(x) & u_{12}(x) & \cdots & u_{1k}(x) \\ u_{21}(x) & u_{22}(x) & \cdots & u_{2k}(x) \\ \vdots & \vdots & & \vdots \\ u_{k1}(x) & u_{k2}(x) & \cdots & u_{kk}(x) \end{vmatrix}
+\]
+
+（$u_{ij}(x)$ 为 $n$ 次可微函数）， 试证
+
+\[
+f^{(n)}(x) = \sum_{r_1+r_2+\cdots+r_k=n} \frac{n!}{r_1! r_2! \cdots r_k!} \begin{vmatrix} u_{11}^{(r_1)}(x) & u_{12}^{(r_1)}(x) & \cdots & u_{1k}^{(r_1)}(x) \\ u_{21}^{(r_2)}(x) & u_{22}^{(r_2)}(x) & \cdots & u_{2k}^{(r_2)}(x) \\ \vdots & \vdots & & \vdots \\ u_{k1}^{(r_k)}(x) & u_{k2}^{(r_k)}(x) & \cdots & u_{kk}^{(r_k)}(x) \end{vmatrix}.
+\]
+
+\BookLead{提示}\textbf{方法 I}\quad 可将行列式展开成
+
+\[
+f(x) = \sum (-1)^\lambda u_{1,i_1} u_{2,i_2}\cdots u_{k,i_k},
+\]
+
+其中求和遍历 $1,2,\ldots,k$ 的所有排列，$\lambda=\lambda(i_1,i_2,\ldots,i_k)$ 是排列 $i_1,i_2,\ldots,i_k$ 的逆序数。然后逐项求导，使用\BookLink{ex:3.1.16}{例 3.1.16}（Leibniz 公式的推广形式）直接可得。
+
+\BookLead{方法 II} 可利用数学归纳法. 若  $(k-1) \times (k-1)$  的情况成立, 对  $k \times k$  阶行列式, 可按一行(或一列)展开, 推出对  $k \times k$  成立.
+
+\BookExercise[*\,]{3.1.21} 设  $x = a \cos t + b \sin t, y = a \sin t - b \cos t$ , 求证:
+
+\[
+\frac{d^m x}{dt^m} \frac{d^n y}{dt^n} - \frac{d^n x}{dt^n} \frac{d^m y}{dt^m} = (a^2 + b^2) \sin \frac{n-m}{2} \pi.
+\]
+
+\BookLead{提示} 若 $a=b=0$，等式显然成立。否则取 $\alpha$ 满足 $\cos\alpha=a/\sqrt{a^2+b^2}$、$\sin\alpha=b/\sqrt{a^2+b^2}$。令  $x = \sqrt{a^2 + b^2} \left( \frac{a}{\sqrt{a^2 + b^2}} \cos t + \frac{b}{\sqrt{a^2 + b^2}} \sin t \right) = \sqrt{a^2 + b^2} \cos(t - \alpha)$ .
+
+同理,  $y = \sqrt{a^2 + b^2} \sin(t - \alpha)$。
+
+\BookHeading{留念题}
+
+\BookExercise[※\,]{3.1.22} 对\BookLink{ex:3.1.7}{例 3.1.7} 如下的证法给出评论, 认为正确请说明理由, 认为不正确请给出反例.
+
+\BookLead{证}
+\[
+\begin{aligned}
+&
+\lim_{x \rightarrow 0} \frac{f(2x) - f(x)}{x} = A \Rightarrow f(2x) - f(x) = Ax + o(x)
+\\
+&\Rightarrow f\left(\frac{x}{2^{k-1}}\right) - f\left(\frac{x}{2^k}\right) = A \frac{x}{2^k} + o\left(\frac{x}{2^k}\right)
+\\
+&\Rightarrow \sum_{k=1}^n \left( f\left(\frac{x}{2^{k-1}}\right) - f\left(\frac{x}{2^k}\right) \right) = A \sum_{k=1}^n \frac{x}{2^k} + o\left(\sum_{k=1}^n \frac{x}{2^k}\right)
+\\
+&\Rightarrow f(x) - f\left(\frac{x}{2^n}\right) = Ax (1 - 2^{-n}) + o((1 - 2^{-n})x)
+\\
+&\Rightarrow f(x) - f(0) = Ax + o(x) (n \rightarrow \infty)
+\\
+&\Rightarrow f'(0) = \lim_{x \rightarrow 0} \frac{f(x) - f(0)}{x}= A.
+\end{aligned}
+\]
+
+\begin{BookSectionMark}{☆}
+\section[\texorpdfstring{微分中值定理}{☆ 微分中值定理}]{微分中值定理}\label{sec:3.2}
+\end{BookSectionMark}
+
+本节主要讨论微分中值定理的应用. 要指出的是, 本节各部分都广泛使用辅助%

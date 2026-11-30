@@ -1,0 +1,58 @@
+\SourcePage{664}{646}
+同理 
+\[
+\sum_{i=1}^n \cos(\mathbf l_i,y) =0.\BookTag{6.5.4}{4}
+\]
+
+将\BookLink{eq:6.5.4:3}{(3)}、\BookLink{eq:6.5.4:4}{(4)}代入\BookLink{eq:6.5.4:2}{(2)}即得\BookLink{eq:6.5.4:1}{(1)}。
+
+\BookExample{6.5.5} 设  $y = \varphi(x)$  是区间  $[a, b]$  上的可微函数, 在  $xOy$  直角坐标平面内其图像为曲线  $\Gamma$ . 若二元函数  $f(x, y)$  在包含曲线  $\Gamma$  的某区域上连续可微(即具有连续的偏导数), 且在曲线  $\Gamma$  上恒为 0, 求证:  $f(x, y)$  在曲线  $\Gamma$  上任一给定点处沿该曲线切线方向的方向导数等于 0. (湘潭大学)
+
+\BookLead{分析} 设  $l = (\cos \alpha, \cos \beta)$  是曲线  $\Gamma$  上  $P$  处的单位切向量. 利用公式\BookLink{eq:sec:6.5:B}{(B)},
+
+\[
+\frac{\partial f}{\partial l} = f'_x \cos \alpha + f'_y \cos \beta. \BookTag{6.5.5}{1}
+\]
+
+可见, 要计算  $\frac{\partial f}{\partial l}$ , 关键在于求出  $\cos \alpha, \cos \beta$ . 按已知条件,  $f(x, \varphi(x)) \equiv 0$ , 因此
+
+\[
+f'_x(P) + f'_y(P) \varphi'(x) = 0 \quad (P \in \Gamma).
+\]
+
+由曲线 $y=\varphi(x)$ 的参数形式，$P$ 处的任一单位切向量为
+\[
+\mathbf l=(\cos\alpha,\cos\beta)
+=\pm\frac{(1,\varphi'(x))}{\sqrt{1+\varphi'(x)^2}}.
+\]
+代入式\BookLink{eq:6.5.5:1}{(1)}，得
+\[
+\left.\frac{\partial f}{\partial\mathbf l}\right|_P
+=\pm\frac{f'_x(P)+f'_y(P)\varphi'(x)}{\sqrt{1+\varphi'(x)^2}}=0.
+\]
+
+\BookExample{6.5.6} 设  $l_1, l_2, \dots, l_n$  为  $\mathbf{R}^n$  中  $n$  个线性无关的单位向量, 函数  $f(x)$  在  $\mathbf{R}^n$  中可微, 方向导数  $\frac{\partial f}{\partial l_i} \equiv 0 (i = 1, 2, \dots, n)$ , 试证  $f(x) \equiv \text{常数}$ .
+
+\BookLead{证} 记  $l_i = (a_{i1}, a_{i2}, \dots, a_{in}) (i = 1, 2, \dots, n)$ . 因  $\frac{\partial f}{\partial l_i} \equiv 0$ , 应用公式\BookLink{eq:sec:6.5:B}{(B)}, 得
+
+\[
+0 = \frac{\partial f}{\partial l_i} = f'_{x_1} \cdot a_{i1} + f'_{x_2} \cdot a_{i2} + \dots + f'_{x_n} \cdot a_{in} \quad (i = 1, 2, \dots, n). \BookTag{6.5.6}{1}
+\]
+
+因为  $l_i$  线性无关, 故  $\det(a_{ij})_{i,j=1}^n \neq 0$ , 从而式\BookLink{eq:6.5.6:1}{(1)}只有零解:  $f'_{x_i} \equiv 0 (i = 1, 2, \dots, n)$ .
+
+记点  $P$  和  $P_0$  的坐标分别为  $(x_1, x_2, \dots, x_n)$  和  $(x_{01}, x_{02}, \dots, x_{0n})$ , 根据微分中值公式,
+
+\[
+f(P) = f(P_0) + \sum_{i=1}^n f'_{x_i}(P^*) (x_i - x_{0i}) = f(P_0) \quad (\text{$P^*$ 在连接 $P_0$ 与 $P$ 的线段上}).
+\]
+
+此即表明
+
+\[
+f(P) \equiv \text{常数}.
+\]
+
+\BookHeading{二、梯度的计算}
+
+\BookLead{要点} 梯度的计算(以  $\mathbf{R}^3$  为例)主要使用如下公式:

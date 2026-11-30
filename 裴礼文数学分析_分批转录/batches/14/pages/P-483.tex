@@ -1,0 +1,56 @@
+\SourcePage{483}{465}
+\BookLead{解} 在每个区间 $[m,m+1]$ 上（$m=0,\pm1,\pm2,\dots$）令
+\[
+u_0(x)=
+\begin{cases}
+x-m,&x\in\left[m,m+\dfrac12\right),\\
+m+1-x,&x\in\left[m+\dfrac12,m+1\right),
+\end{cases}
+\quad
+u_1(x)=\frac14u_0(4x),\quad\dots,\quad
+u_n(x)=\frac1{4^n}u_0(4^nx),\quad\dots.
+\]
+下面我们来证明
+\begin{equation}
+f(x)=\sum_{n=1}^{\infty}u_n(x)
+\BookTag{5.2.49}{1}
+\end{equation}
+在 $(-\infty,+\infty)$ 内连续，但处处不可导。事实上：
+
+$1^\circ$ 因为 $|u_0(x)|\leq1$，
+\[
+|u_n(x)|=\left|\frac1{4^n}u_0(4^nx)\right|\leq\frac1{4^n},\quad
+\forall\,x\in(-\infty,+\infty),
+\]
+$\displaystyle\sum_{n=1}^{\infty}\frac1{4^n}$ 收敛，所以 $f(x)=\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $(-\infty,+\infty)$ 内一致收敛，$f(x)$ 处处连续。
+
+$2^\circ$ $\forall\,x_0\in(-\infty,+\infty)$，对 $n\geq2$ 我们取
+\begin{equation}
+x_n=x_0\pm\frac1{4^n}.
+\BookTag{5.2.49}{2}
+\end{equation}
+若我们证明了极限 $\displaystyle\lim_{n\to\infty}\dfrac{f(x_n)-f(x_0)}{x_n-x_0}$ 不存在，则 $f(x)$ 在 $x_0$ 处不可导。从而由 $x_0$ 的任意性知 $f(x)$ 处处不可导。由\BookLink{eq:5.2.49:1}{式（1）}，
+\[
+\frac{f(x_n)-f(x_0)}{x_n-x_0}
+=\frac1{x_n-x_0}\left(\sum_{k=1}^{\infty}u_k(x_n)-\sum_{k=1}^{\infty}u_k(x_0)\right)
+=\sum_{k=1}^{\infty}\frac{u_k(x_n)-u_k(x_0)}{x_n-x_0}.
+\]
+注意 $|x_n-x_0|=\frac1{4^n}$。对于 $k\geq n$ 的 $u_k$ 而言，$\frac1{4^n}$ 是 $u_k$ 的周期 $\frac1{4^k}$ 的整倍数，因此
+\[
+u_k(x_n)=u_k(x_0)\quad(\text{当 }k\geq n\text{ 时}).
+\]
+故
+\begin{equation}
+\frac{f(x_n)-f(x_0)}{x_n-x_0}
+=\sum_{k=1}^{n-1}\frac{u_k(x_n)-u_k(x_0)}{x_n-x_0}.
+\BookTag{5.2.49}{3}
+\end{equation}
+至此\BookLink{eq:5.2.49:2}{式（2）}中的 $\pm$ 号尚未选定。对每个 $k$，按 $u_k$ 的半波将实轴分划为左闭右开的区间，取含 $x_0$ 的半波区间并记 $a_k$ 为 $u_k$ 在其闭包上的斜率，则 $a_k=1$ 或 $-1$。对 $k=n-1$，区间长度为 $2/4^n$，所以可选取\BookLink{eq:5.2.49:2}{式（2）}中的符号，使 $x_n$ 也落在该半波的闭包上。各级分划逐级加细，所取半波包含于各个 $k<n-1$ 时含 $x_0$ 的半波内。因此每个 $k<n$ 对应的差商都等于固定的 $a_k$。\BookLink{eq:5.2.49:3}{式（3）}遂成为级数 $\displaystyle\sum_{k=1}^{\infty}a_k$ 的部分和。由于 $a_k$ 不趋于零，该级数发散，故\BookLink{eq:5.2.49:3}{式（3）}当 $n\to\infty$ 时无极限。证毕。
+
+\BookHeading{d.\quad 逐项积分与积分号下取极限}\phantomsection\label{thm:5.2:integral}
+
+\BookLead{要点} 1）若 $u_n(x)$ 在 $[a,b]$ 上可积（$n=1,2,\dots$），级数 $\displaystyle\sum_{k=1}^{\infty}u_k(x)$ 在 $[a,b]$ 上一致收敛，则可逐项积分，即
+\begin{equation}
+\int_a^b\sum_{k=1}^{\infty}u_k(x)\,dx=\sum_{k=1}^{\infty}\int_a^b u_k(x)\,dx.
+\BookTag{5.2:integral}{A}
+\end{equation}

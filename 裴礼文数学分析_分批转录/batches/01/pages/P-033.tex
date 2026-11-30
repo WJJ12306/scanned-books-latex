@@ -1,0 +1,28 @@
+\SourceBoundary{033}{15}仍是有限集。 此即： $a$ 的 $\varepsilon$ 邻域外最多只有 $\{a_{f(m)}\}$ 的有限项 $\{a_{f(m)}\}_{m \in E}$。 故根据\BookLink{eq:1.2.c:B}{（B）}的充分性， $\lim_{m \rightarrow \infty} a_{f(m)} \stackrel{\text{存在}}{=} a$。
+
+\BookLead{注} 若缺少 $f^{-1}(n)$ 为有限集的条件， 结论可能不成立。 例如： 若 $a_8 \neq a$， 但 $f(m) = 8$， 则 $\lim_{m \rightarrow \infty} a_{f(m)} = a_8 \neq a$。
+
+\BookLead{证 II} (利用极限的等价描述\BookLink{eq:1.2.c:A}{（A）}.) 已知 $\lim_{n \rightarrow \infty} a_n \stackrel{\text{存在}}{=} a$， (利用\BookLink{eq:1.2.c:A}{（A）}的必要性) 即 $\forall \varepsilon > 0, \exists N > 0$， 当 $n > N$ 时， $a_n \in U(a, \varepsilon)$。
+
+因对每个 $n: f^{-1}(n)$ 都为有限集， 故 $\bigcup_{n \leq N} f^{-1}(n)$ 仍是有限集， 因此， 取
+\[
+M=\max\left(\{0\}\cup\bigcup_{n\le N}f^{-1}(n)\right),
+\]
+则 $m > M$ 时， 有 $a_{f(m)} \in U(a, \varepsilon)$。 根据\BookLink{eq:1.2.c:A}{（A）}的充分性， $\lim_{m \rightarrow \infty} a_{f(m)} \stackrel{\text{存在}}{=} a$。
+
+\BookLead{证 III} （利用子列。）任取 $\{a_{f(m)}\}$ 的一个子列 $\{a_{f(m_j)}\}$。题设说明，对任意自然数 $N$，只有有限个 $j$ 满足 $f(m_j)\le N$。故可从 $\{f(m_j)\}$ 选出一个严格递增的子列 $\{f(m_{j_\ell})\}_{\ell=1}^{\infty}$。于是 $\{a_{f(m_{j_\ell})}\}$ 是 $\{a_n\}$ 的子列，收敛到 $a$。若 $\{a_{f(m)}\}$ 不收敛到 $a$，就有某个 $\varepsilon>0$ 及一个子列始终在 $U(a,\varepsilon)$ 外，此子列无收敛到 $a$ 的子列，矛盾。证毕。
+
+\BookHeading{二、用 Cauchy 准则证明极限}
+
+\BookLead{要点} 数列 $\{x_n\}$ 收敛(指其极限存在且为有限值) $\xLeftrightarrow{\text{Cauchy 准则}} \forall \varepsilon > 0, \exists N > 0$， 当 $m, n > N$ 时， 有 $|x_m - x_n| < \varepsilon \xLeftrightarrow{\text{亦即}} \forall \varepsilon > 0, \exists N > 0$， 当 $n > N$ 时， $|x_{n+p} - x_n| < \varepsilon$ ( $\forall p > 0$ ).
+
+Cauchy 准则的优点在于不要事先知道极限的猜测值 $A$， 如
+\BookExample{1.2.7} 设 $x_n = \frac{\sin 1}{2} + \frac{\sin 2}{2^2} + \cdots + \frac{\sin n}{2^n}$， 试证 $\{x_n\}$ 收敛。 (北京航空航天大学， 华中师范大学)
+
+\BookLead{证} 因
+\[
+\begin{aligned} |x_{n+p} - x_n| &\leq \frac{1}{2^{n+1}} + \frac{1}{2^{n+2}} + \cdots + \frac{1}{2^{n+p}} = \frac{1}{2^{n+1}} \left(1 + \frac{1}{2} + \cdots + \frac{1}{2^{p-1}}\right) \\ &\leq \frac{1}{2^{n+1}} \left(\frac{1}{1 - \frac{1}{2}}\right) = \frac{1}{2^n} < \frac{1}{n}, \end{aligned}
+\]
+
+ $\forall \varepsilon > 0$ (只要 $\frac{1}{n} < \varepsilon$ (即 $n > \frac{1}{\varepsilon}$ )), 令 $N = \frac{1}{\varepsilon}$， 则 $n > N$ 时， 有 $|x_{n+p} - x_n| < \varepsilon$ ( $\forall p > 0$ ), $\{x_n\}$ 收敛获证。
+\BookExample{1.2.8} 判断如下命题的真伪：

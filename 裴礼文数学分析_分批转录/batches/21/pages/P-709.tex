@@ -1,0 +1,54 @@
+\SourceBoundary{709}{691}\ignorespaces
+很大的局限. 利用含参变量积分,是引进非初等函数的一个重要途径. 所谓 Euler 积分,正是如此. Euler 积分在理论和实践上的地位,仅次于初等函数,应用十分广泛. 本段的目的在于熟悉 Euler 积分的基本性质,并讨论如何利用 Euler 积分来表达其他积分.
+
+\BookHeading{a. Euler 积分及其基本变形}
+
+\BookLead{要点} 要顺利求解有关 Euler 积分的各种问题,必须熟练掌握 Euler 积分的定义、它们的基本变形以及基本性质.
+
+\BookHeading{$\Gamma$ 函数（第二型 Euler 积分）}
+
+\textbf{定义}  $\Gamma(\alpha) \equiv \int_0^{+\infty} x^{\alpha-1} e^{-x} dx$  ( $\alpha > 0$ ).
+
+基本变形:
+
+\[
+\Gamma(\alpha) = 2 \int_0^{+\infty} t^{2\alpha-1} e^{-t^2} dt \quad (\text{令 } x = t^2) \quad (\alpha > 0),
+\]
+
+\[
+\Gamma(\alpha) = \int_0^1 \left( \ln \frac{1}{t} \right)^{\alpha-1} dt \quad (\text{令 } x = \ln \frac{1}{t}) \quad (\alpha > 0).
+\]
+
+\BookHeading{性质}
+
+1)  $\Gamma(\alpha) = \int_0^{+\infty} x^{\alpha-1} e^{-x} dx$  在  $(0, +\infty)$  内闭一致收敛,  $\Gamma(\alpha)$  在  $(0, +\infty)$  内连续, 有连续的各阶导数, 求导可在积分号下进行:
+
+\[
+\Gamma^{(n)}(\alpha) = \int_0^{+\infty} x^{\alpha-1} e^{-x} (\ln x)^n dx.
+\]
+
+2)（\phantomsection\label{gamma:7.1:recurrence}递推公式）
+
+\[
+\Gamma(\alpha+1) = \alpha\Gamma(\alpha).
+\]
+
+(因为  $\Gamma(\alpha+1) = \int_0^{+\infty} x^\alpha e^{-x} dx\overset{\text{分部积分}}{=}\alpha \int_0^{+\infty} x^{\alpha-1} e^{-x} dx = \alpha\Gamma(\alpha).$ )
+
+因为  $\Gamma(1) = 1$ , 利用此递推公式立即可得  $\Gamma(n+1) = n!$ .
+
+另外, 根据上面基本公式:  $\Gamma(\alpha) = \int_0^{+\infty} x^{\alpha-1} e^{-x} dx\overset{\text{令 }x=t^2}{=}2\int_0^{+\infty} t^{2\alpha-1}e^{-t^2}\,dt$ , 可知  $\Gamma\left(\frac{1}{2}\right) = 2 \int_0^{+\infty} e^{-x^2} dx\overset{\text{\BookLink{ex:7.1.34}{例 7.1.34}}}{=}\sqrt{\pi}$ . 再从  $\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}$  出发, 利用公式  $\Gamma(\alpha+1) = \alpha\Gamma(\alpha)$  进行递推, 可得
+
+\[
+\Gamma\left(n + \frac{1}{2}\right) = \frac{(2n-1)!!}{2^n} \sqrt{\pi}.
+\]
+
+ 上述积分定义适用于 $\alpha>0$。利用递推公式可把 $\Gamma(\alpha)$ 延拓到非整数的负实数，非正整数处为极点。
+
+3)（\phantomsection\label{gamma:7.1:reflection}余元公式） $\Gamma(\alpha)\Gamma(1-\alpha) = \frac{\pi}{\sin \alpha \pi}$ ( $0 < \alpha < 1$ ).
+
+4)（\phantomsection\label{gamma:7.1:duplication}倍元公式）(又称 Legendre 公式)
+
+\[
+\Gamma(2\alpha) = \frac{2^{2\alpha-1}}{\sqrt{\pi}} \Gamma(\alpha) \Gamma\left(\alpha + \frac{1}{2}\right) \quad (\alpha > 0).
+\]

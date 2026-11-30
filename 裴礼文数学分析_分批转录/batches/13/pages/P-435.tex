@@ -1,0 +1,53 @@
+\SourceBoundary{435}{417}
+$\frac{1}{n}$ , 那么所得的级数满足条件 2)。为使新级数仍然收敛, 我们只对  $n = 4, 9, 16, 25, 36, \dots$  这些项进行上述改换, 即新级数为
+
+\begin{equation}
+\sum_{n=1}^{\infty} a_n = 1 + \frac{1}{2^2} + \frac{1}{3^2} + \frac{1}{4} + \frac{1}{5^2} + \frac{1}{6^2} + \frac{1}{7^2} + \frac{1}{8^2} + \frac{1}{9} + \frac{1}{10^2} + \dots
+\BookTag{5.1.46}{1}
+\end{equation}
+
+这时虽然掺杂了一部分  $\sum_{n=1}^{\infty} \frac{1}{n}$  的项, 但这些项的和为
+
+\[
+1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \dots + \frac{1}{k^2} + \dots,
+\]
+
+可见级数\BookLink{eq:5.1.46:1}{（1）}是收敛的。
+
+\BookLead{解} 设  $\sum_{n=1}^{\infty} a_n$  如\BookLink{eq:5.1.46:1}{式（1）}:当  $n$ 是完全平方数时，$a_n = \frac{1}{n}$ , 否则  $a_n = \frac{1}{n^2}$ . 显然,  $a_n\neq o(1/n)$. 又因为  $\forall n \in \mathbf{N}$ , 部分和
+
+\[
+\begin{aligned} S_n &= \sum_{k=1}^n \frac{1}{k^i} \left( i = \begin{cases} 1, \text{当 } k = \text{整数的平方时,} \\ 2, \text{否则} \end{cases} \right) \\ &\leq \sum_{k=1}^n \frac{1}{k^2} + \sum_{k^2 \leq n} \frac{1}{k^2} \leq 2 \sum_{k=1}^n \frac{1}{k^2} < 2 \sum_{k=1}^{\infty} \frac{1}{k^2} < + \infty. \end{aligned}
+\]
+
+故此级数收敛。
+
+\BookLead{注} 本例说明\BookLink{ex:5.1.39}{例 5.1.39} 中单调性条件去掉之后,结论可能不成立。
+
+\BookExample{5.1.47} 举出一个发散的交错级数,使其通项趋向零.(国外赛题)
+
+\BookLead{分析} 因为一个交错级数
+
+\[
+a_1 - a_2 + a_3 - a_4 + \dots + a_{2n-1} - a_{2n} + \dots \quad (a_n > 0)
+\]
+
+的部分和
+
+\[
+\begin{aligned}
+S_{2n}&=\sum_{k=1}^{2n} (-1)^{k-1} a_k = (a_1 - a_2) + \dots + (a_{2n-1} - a_{2n}) \\ &= \sum_{k=1}^n a_{2k-1} - \sum_{k=1}^n a_{2k}.
+\end{aligned}
+\]
+
+可见只要造一个级数使得  $a_n \rightarrow 0$ , 同时使级数  $\sum_{k=1}^{\infty} a_{2k-1}$ ,  $\sum_{k=1}^{\infty} a_{2k}$  一个收敛,另一个发散,问题就解决了. 例如,我们可作级数
+
+\[
+1 - \frac{1}{2} + \frac{1}{3^2} - \frac{1}{4} + \frac{1}{5^2} - \dots + \frac{1}{(2n-1)^2} - \frac{1}{2n} + \dots.
+\]
+
+\BookLead{注} 本例说明 Leibniz 级数的三个条件中减少了单调性条件,定理就不再成立.不难举例说明,三条件缺一不可.
+
+\BookExample{5.1.48} 举出一个收敛级数  $\sum_{n=1}^{\infty} a_n$ ,使得级数  $\sum_{n=1}^{\infty} a_n^3$  发散.(国外赛题)
+
+\BookLead{分析} 因为级数  $\sum_{n=1}^{\infty} a_n$  收敛,故  $a_n \rightarrow 0$  (当  $n \rightarrow \infty$  时). 因此  $n$  充分大时,有

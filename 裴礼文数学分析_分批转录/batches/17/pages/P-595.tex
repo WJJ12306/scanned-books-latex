@@ -1,0 +1,50 @@
+\SourcePage{595}{577}
+（假设出现的导数皆连续）。（河南师范大学）
+
+\BookLead{解} $z$ 看成是 $x,y$ 的复合函数如下：
+\[
+z=\frac{w}{e^y},\qquad w=w(\mu,\nu),\qquad\mu=\frac{x+y}{2},\qquad\nu=\frac{x-y}{2}.
+\]
+求出此复合函数的导数 $\partial^2z/\partial x^2$、$\partial^2z/\partial x\partial y$、$\partial z/\partial x$，代入原方程\BookLink{eq:6.2.12:1}{（1）}，并将 $x,y,z$ 变换为 $\mu,\nu,w$，得
+\[
+\frac{\partial^2w}{\partial\mu^2}+\frac{\partial^2w}{\partial\mu\partial\nu}=2w.
+\]
+
+\BookExample{6.2.13} 证明：在变换 $u=x/y$，$v=x$，$w=xz-y$ 之下（$xy\ne0$），方程 $y\,\partial^2z/\partial y^2+2\,\partial z/\partial y=2/x$ 可变成 $\partial^2w/\partial u^2=0$。（浙江大学）
+
+\BookLead{提示} $z=y/x+w/x$，并将 $w$ 看成 $u,v$ 的函数，$u,v$ 按题设的变换是 $x,y$ 的函数，然后用复合函数求导法则计算 $\partial z/\partial y$、$\partial^2z/\partial y^2$。
+
+\BookExample{6.2.14} 考察变换 $x=a_1u+b_1v+c_1w$，$y=a_2u+b_2v+c_2w$，$z=a_3u+b_3v+c_3w$。问在什么条件下（即 $a_i,b_i,c_i$ 满足什么条件时），对任何二阶连续可微函数 $f$，下列两式在此变换下形式不变：
+\[
+(f_x')^2+(f_y')^2+(f_z')^2=(f_u')^2+(f_v')^2+(f_w')^2,
+\]
+\[
+f_{xx}''+f_{yy}''+f_{zz}''=f_{uu}''+f_{vv}''+f_{ww}''.
+\]
+（复旦大学）
+
+\BookLead{解} 利用复合函数微分法，
+\begin{align*}
+f_u'&=f_x'a_1+f_y'a_2+f_z'a_3,\BookTag{6.2.14}{1}\\
+f_v'&=f_x'b_1+f_y'b_2+f_z'b_3,\BookTag{6.2.14}{2}\\
+f_w'&=f_x'c_1+f_y'c_2+f_z'c_3.\BookTag{6.2.14}{3}
+\end{align*}
+以上三式平方后相加，得
+\[
+\begin{aligned}
+(f_u')^2+(f_v')^2+(f_w')^2
+&=(f_x')^2(a_1^2+b_1^2+c_1^2)+(f_y')^2(a_2^2+b_2^2+c_2^2)\\
+&\quad+(f_z')^2(a_3^2+b_3^2+c_3^2)+2f_x'f_y'(a_1a_2+b_1b_2+c_1c_2)\\
+&\quad+2f_y'f_z'(a_2a_3+b_2b_3+c_2c_3)+2f_z'f_x'(a_3a_1+b_3b_1+c_3c_1).
+\end{aligned}\BookTag{6.2.14}{4}
+\]
+将式\BookLink{eq:6.2.14:1}{（1）}、\BookLink{eq:6.2.14:2}{（2）}、\BookLink{eq:6.2.14:3}{（3）}分别对 $u,v,w$ 求导，然后相加得
+\[
+\begin{aligned}
+f_{uu}''+f_{vv}''+f_{ww}''
+&=f_{xx}''(a_1^2+b_1^2+c_1^2)+f_{yy}''(a_2^2+b_2^2+c_2^2)\\
+&\quad+f_{zz}''(a_3^2+b_3^2+c_3^2)+2f_{xy}''(a_1a_2+b_1b_2+c_1c_2)\\
+&\quad+2f_{yz}''(a_2a_3+b_2b_3+c_2c_3)+2f_{zx}''(a_3a_1+b_3b_1+c_3c_1).
+\end{aligned}\BookTag{6.2.14}{5}
+\]
+由式\BookLink{eq:6.2.14:4}{（4）}、\BookLink{eq:6.2.14:5}{（5）}可知，当

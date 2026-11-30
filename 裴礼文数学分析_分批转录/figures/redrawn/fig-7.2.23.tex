@@ -1,0 +1,25 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,every node/.append style={font=\fontsize{10.5}{18}\selectfont},x=99mm,y=99mm]
+% At A, tan(theta)=1/2 and r=(1/4)cos(theta).
+\pgfmathsetmacro{\amin}{atan(.5)}
+\path[region] plot[domain=\amin:45,samples=38] (\x:{.5*sin(\x)})
+ -- plot[domain=45:{90-\amin},samples=38] (\x:{.5*cos(\x)})
+ -- plot[domain={90-\amin}:45,samples=38] (\x:{.25*sin(\x)})
+ -- plot[domain=45:\amin,samples=38] (\x:{.25*cos(\x)}) -- cycle;
+\foreach \k in {.125,.25}{
+ \draw[curve] (0,\k) circle[radius=\k];
+ \draw[curve] (\k,0) circle[radius=\k];
+}
+\draw[axis] (-.29,0)--(.60,0) node[below] {$x$};
+\draw[axis] (0,-.29)--(0,.58) node[left] {$y$};
+\node[below left] at (0,0) {$O$};
+\fpoint{.2,.1}
+\node[right,fill=white,inner sep=.5bp] at (.213,.098) {$A$};
+\node[above left] at (-.12,.447) {$r=\frac12\sin\theta$};
+\node[above left] at (-.10,.216) {$r=\frac14\sin\theta$};
+\node[above right] at (.376,.217) {$r=\frac12\cos\theta$};
+\node[below right] at (.239,-.062) {$r=\frac14\cos\theta$};
+\end{tikzpicture}
+\end{document}

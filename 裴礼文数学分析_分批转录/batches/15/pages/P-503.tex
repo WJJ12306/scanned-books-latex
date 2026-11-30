@@ -1,0 +1,42 @@
+\SourcePage{503}{485}
+可见  $\sum_{n=0}^{\infty} S_n x^n$  的收敛半径  $R_1 \geq 1 = R$ 。
+
+2° 若  $\sum_{n=0}^{\infty} S_n x^n$  收敛, 则有  $(1-x) \cdot \sum_{n=0}^{\infty} S_n x^n = \sum_{n=0}^{\infty} a_n x^n$ . 可见  $\sum_{n=0}^{\infty} a_n x^n$  也必收敛, 故  $R \geq R_1$ . 总之, 有  $R_1 = R = 1$ .
+
+\BookExample*{5.3.9} $C_n^k$  表示  $n$  个元素取  $k$  个的组合数, 试证:
+
+\[
+\varlimsup_{n\to\infty} \sqrt[n]{|a_n|} = \frac{\sqrt{5}+1}{2},
+\]
+
+其中  $a_n = \begin{cases} C_{3^m}^k, & n = 3^m + k \ (m = 1, 2, \dots, k = 0, 1, 2, \dots, 3^m) , \\ 0, & \text{其他.} \end{cases}$ 
+
+\BookLead{证} 问题等价于证明级数  $\sum_{n=1}^{\infty} a_n x^n$  的收敛半径为  $\frac{\sqrt{5}-1}{2}$ . 当  $x > 0$  时, 各项非负, 故任意加括号不影响收敛性. 将级数第  $3^m$  项至  $2 \cdot 3^m$  项括在一起组成新级数:
+
+\[
+\begin{aligned}
+&\sum_{m=1}^{\infty} (C_{3^m}^0 x^{3^m} + C_{3^m}^1 x^{3^m+1} + \dots + C_{3^m}^{3^m} x^{3^m+3^m})\\&\quad= \sum_{m=1}^{\infty} [x^{3^m} (1+x)^{3^m}] = \sum_{m=1}^{\infty} [x(1+x)]^{3^m}.
+\end{aligned}
+\]
+
+这是一函数项级数.
+
+\[
+\lim_{m \rightarrow \infty} \sqrt[m]{|x(1+x)|^{3^m}} = \begin{cases} 0, & |x(1+x)| < 1, \\ 1, & |x(1+x)| = 1, \\ +\infty, & |x(1+x)| > 1. \end{cases}
+\]
+
+注意不等式  $|x(1+x)| < 1$  等价于  $\frac{-\sqrt{5}-1}{2} < x < \frac{\sqrt{5}-1}{2}$ . 由此知在  $x > 0$  的情况下: 级数  $\sum_{n=1}^{\infty} a_n x^n$  当  $x < \frac{\sqrt{5}-1}{2}$  时收敛, 当  $x > \frac{\sqrt{5}-1}{2}$  时发散. 因而  $\sum_{n=1}^{\infty} a_n x^n$  的收敛半径为  $\frac{\sqrt{5}-1}{2}$ . 故  $\varlimsup_{n\to\infty} \sqrt[n]{|a_n|} = \frac{\sqrt{5}+1}{2}$ .
+
+\BookExample*{5.3.10} 设  $a_n \geq 0$ ,  $\sum_{n=1}^{\infty} a_n$  发散,  $\lim_{n \rightarrow \infty} \frac{a_n}{a_1 + a_2 + \dots + a_n} = 0$ . 试证:  $\varlimsup_{n\to\infty} \sqrt[n]{a_n} = 1$ .
+
+\BookLead{证} I 因  $\sum_{n=1}^{\infty} a_n$  发散, 所以  $\sum_{n=1}^{\infty} a_n x^n$  的收敛半径  $R \leq 1$ ,  $\varlimsup_{n\to\infty} \sqrt[n]{a_n} \geq 1$ . 剩下只要证明相反的不等式.
+
+记  $A_n = a_1 + a_2 + \dots + a_n$ , 则由已知条件知, 当  $n \rightarrow \infty$  时,
+
+\[
+1 - \frac{A_{n-1}}{A_n} = \frac{A_n - A_{n-1}}{A_n} = \frac{a_n}{a_1 + a_2 + \dots + a_n} \rightarrow 0.
+\]
+
+因此,  $\frac{A_{n-1}}{A_n} \rightarrow 1$ , 进而  $\sqrt[n]{a_1 + a_2 + \dots + a_n} = \sqrt[n]{A_n} \rightarrow 1$ .
+
+又因  $\lim_{n \rightarrow \infty} \frac{a_n}{a_1 + a_2 + \dots + a_n} = 0$ , 所以  $\exists N > 0$ , 当  $n > N$  时,  $\frac{a_n}{a_1 + a_2 + \dots + a_n} < 1$ ,

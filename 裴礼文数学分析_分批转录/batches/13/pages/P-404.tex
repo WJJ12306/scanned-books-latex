@@ -1,0 +1,38 @@
+\chapter{级数}\label{ch:5}
+\SourcePage{404}{386}
+\BookLead{导读} 级数是一个工具，有完善的理论，是数学分析课程三大主干内容之一，也是考研重点内容之一。本章内容适合各类读者，过于理论性的问题（如一致收敛等），非数学院系学生一般不作过高要求。
+
+\section{数项级数}\label{sec:5.1}
+\BookHeading{一、求和问题}
+
+级数求和的问题，一般来说，是一个困难问题，没有什么好办法。因为部分和 $S_n=\sum_{k=1}^n a_k$ 随 $n$ 增大时，项数越来越多，除非能化为已知级数，人们只能设法把 $S_n$ 写成紧缩形式，才便于求极限。本段主要讨论把 $S_n$ 转化为紧缩形式的几种常用方法，以及用子列求极限的方法。至于用 Abel 第二定理化为幂级数求和问题，我们将在 \BookLink{sec:5.3}{§5.3} 专门讨论。
+
+\BookHeading{a. 利用已知级数}
+\BookExample{5.1.1} 计算 $\dfrac12+\dfrac{3}{2^2}+\dfrac{5}{2^3}+\cdots+\dfrac{2n-1}{2^n}+\cdots$。
+
+\BookLead{解}
+\[
+\begin{aligned}
+S_n&=2S_n-S_n\\
+&=1+\frac32+\frac{5}{2^2}+\cdots+\frac{2n-1}{2^{n-1}}
+-\frac12-\frac{3}{2^2}-\cdots-\frac{2n-3}{2^{n-1}}-\frac{2n-1}{2^n}\\
+&=1+1+\frac12+\cdots+\frac{1}{2^{n-2}}-\frac{2n-1}{2^n}
+=1+\frac{1-\frac{1}{2^{n-1}}}{1-\frac12}-\frac{2n-1}{2^n},
+\end{aligned}
+\]
+故原级数的和 \quad $S=\lim_{n\to\infty}S_n=3$。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:5.1.1:1}\textbf{练习}\quad 计算 $\sum_{n=1}^{\infty}ne^{-nx}$（$x>0$）。
+
+\BookLead{提示} 计算 $(1-e^{-x})S_n$。
+
+\BookLead{再提示}
+\[
+\begin{aligned}
+&(1-e^{-x})\sum_{k=1}^n ke^{-kx}\\
+&=(e^{-x}+2e^{-2x}+3e^{-3x}+\cdots+ne^{-nx})\\
+&\quad-[e^{-2x}+2e^{-3x}+\cdots+(n-1)e^{-nx}+ne^{-(n+1)x}]\\
+&=e^{-x}+e^{-2x}+\cdots+e^{-nx}-\frac{n}{e^{(n+1)x}}
+\longrightarrow \frac{e^{-x}}{1-e^{-x}}\quad(n\to\infty).
+\end{aligned}
+\]

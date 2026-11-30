@@ -1,0 +1,79 @@
+\SourceBoundary{753}{735}
+$(x,y)$ 至 $(x_0,y_0)$ 线段上的某一点：
+\[
+\begin{aligned}
+f(x,y)&=f(x_0,y_0)+f_x'(P)(x-x_0)+f_y'(P)(y-y_0)\\
+&=f_x'(P)(x-x_0)+f_y'(P)(y-y_0)\\
+&\leq\sqrt{(f_x'(P))^2+(f_y'(P))^2}\cdot\sqrt{(x-x_0)^2+(y-y_0)^2}\\
+&\leq M(a-r)\quad(r=\sqrt{x^2+y^2}).
+\end{aligned}
+\]
+所以
+\[
+\begin{aligned}
+\left|\iint_D f\,dx\,dy\right|&=\iint_D f\,dx\,dy
+\leq M\int_0^{2\pi}d\theta\int_0^a(a-r)r\,dr=\frac\pi3 a^3\cdot M.
+\end{aligned}
+\]
+
+\BookExample*{7.2.15} 设 $x=x(u,v),\,y=y(u,v)$ 有连续偏导数，一一对应地将区域 $D'$ 映射到 $xOy$ 平面的区域 $D$，满足 $J\ne0$，且
+\[
+\frac{\partial x}{\partial u}=\frac{\partial y}{\partial v},\qquad
+\frac{\partial x}{\partial v}=-\frac{\partial y}{\partial u}. \BookTag{ex:7.2.15}{1}
+\]
+设 $f=f(x,y)$ 在 $D$ 上有连续一阶偏导，且下列积分存在。试证（右端对 $f(x(u,v),y(u,v))$ 求偏导）：
+\[
+\iint_D\left[\left(\frac{\partial f}{\partial x}\right)^2+
+\left(\frac{\partial f}{\partial y}\right)^2\right]dx\,dy
+=\iint_{D'}\left[\left(\frac{\partial f}{\partial u}\right)^2+
+\left(\frac{\partial f}{\partial v}\right)^2\right]du\,dv. \BookTag{ex:7.2.15}{2}
+\]
+（北京师范大学）
+
+\BookLead{证} 利用式\BookLink{eq:ex:7.2.15:1}{(1)}，
+\[
+\begin{aligned}
+\left(\frac{\partial f}{\partial u}\right)^2
+&=\left(\frac{\partial f}{\partial x}\cdot\frac{\partial x}{\partial u}
++\frac{\partial f}{\partial y}\cdot\frac{\partial y}{\partial u}\right)^2
+=\left(\frac{\partial f}{\partial x}\cdot\frac{\partial y}{\partial v}
++\frac{\partial f}{\partial y}\cdot\frac{\partial y}{\partial u}\right)^2,\\
+\left(\frac{\partial f}{\partial v}\right)^2
+&=\left(\frac{\partial f}{\partial x}\cdot\frac{\partial x}{\partial v}
++\frac{\partial f}{\partial y}\cdot\frac{\partial y}{\partial v}\right)^2
+=\left(-\frac{\partial f}{\partial x}\cdot\frac{\partial y}{\partial u}
++\frac{\partial f}{\partial y}\cdot\frac{\partial y}{\partial v}\right)^2,
+\end{aligned}
+\]
+两式相加得
+\[
+\begin{aligned}
+&\left(\frac{\partial f}{\partial u}\right)^2+\left(\frac{\partial f}{\partial v}\right)^2\\
+&\quad=\left(\frac{\partial f}{\partial x}\right)^2
+\left[\left(\frac{\partial y}{\partial v}\right)^2+\left(\frac{\partial y}{\partial u}\right)^2\right]
++\left(\frac{\partial f}{\partial y}\right)^2
+\left[\left(\frac{\partial y}{\partial u}\right)^2+\left(\frac{\partial y}{\partial v}\right)^2\right]\\
+&\quad=\left[\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2\right]
+\left[\left(\frac{\partial y}{\partial u}\right)^2+\left(\frac{\partial y}{\partial v}\right)^2\right].
+\end{aligned}
+\BookTag{ex:7.2.15}{3}
+\]
+另外
+\[
+J=\frac{\partial(x,y)}{\partial(u,v)}
+=\begin{vmatrix}\dfrac{\partial x}{\partial u}&\dfrac{\partial x}{\partial v}\\[5pt]
+\dfrac{\partial y}{\partial u}&\dfrac{\partial y}{\partial v}\end{vmatrix}
+=\frac{\partial x}{\partial u}\cdot\frac{\partial y}{\partial v}
+-\frac{\partial x}{\partial v}\cdot\frac{\partial y}{\partial u}
+\overset{\text{式\BookLink{eq:ex:7.2.15:1}{(1)}}}{=}
+\left(\frac{\partial y}{\partial u}\right)^2+\left(\frac{\partial y}{\partial v}\right)^2,
+\]
+从而
+\[
+du\,dv=|J^{-1}|\,dx\,dy
+=\frac1{\left(\frac{\partial y}{\partial u}\right)^2+\left(\frac{\partial y}{\partial v}\right)^2}\,dx\,dy. \BookTag{ex:7.2.15}{4}
+\]
+将式\BookLink{eq:ex:7.2.15:3}{(3)}、\BookLink{eq:ex:7.2.15:4}{(4)}代入式\BookLink{eq:ex:7.2.15:2}{(2)}右端，或将式\BookLink{eq:ex:7.2.15:3}{(3)}变形，及 $dx\,dy=|J|\,du\,dv$ 代入式\BookLink{eq:ex:7.2.15:2}{(2)}左端，即得欲证等式。
+
+\BookLead{注} 本题既考了微分式的变量替换，又考了重积分的换元，颇有特色。有兴趣的读者可借助矩阵运算写出：等式从右至左（或从左至右）较简洁的证明。
+

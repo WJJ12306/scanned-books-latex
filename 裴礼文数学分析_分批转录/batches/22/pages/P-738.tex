@@ -1,0 +1,60 @@
+\SourcePage{738}{720}
+\BookLead{解} 1）
+\[
+\left|xy-\frac14\right|=
+\begin{cases}
+\frac14-xy,&(x,y)\text{ 在双曲线 }xy=\frac14\text{ 之下},\\
+xy-\frac14,&(x,y)\text{ 在双曲线 }xy=\frac14\text{ 之上}.
+\end{cases}
+\]
+$y=1$ 与 $xy=\frac14$ 的交点为 $A(\frac14,1)$，知积分（如\BookLink{fig:7.2.7}{图 7.2.7}）
+\[
+\begin{aligned}
+I&=\iint_{D_2\cup D_3}\left(\frac14-xy\right)dx\,dy+\iint_{D_1}\left(xy-\frac14\right)dx\,dy\\
+&=\int_0^{1/4}dx\int_0^1\left(\frac14-xy\right)dy+\int_{1/4}^1dx\int_0^{1/(4x)}\left(\frac14-xy\right)dy\\
+&\quad+\int_{1/4}^1dx\int_{1/(4x)}^1\left(xy-\frac14\right)dy\\
+&=\frac3{64}+\frac1{16}\ln2+\frac1{16}\left(\frac34+\ln2\right)=\frac18\left(\frac34+\ln2\right).
+\end{aligned}
+\]
+
+2）被积函数
+\[
+\operatorname{sgn}(x^2-y^2+3)=
+\begin{cases}
+1,&\text{当 }x^2-y^2+3>0\text{ 时},\\
+0,&\text{当 }x^2-y^2+3=0\text{ 时},\\
+-1,&\text{当 }x^2-y^2+3<0\text{ 时}.
+\end{cases}
+\]
+如\BookLink{fig:7.2.8}{图 7.2.8} 所示，被积函数与积分区域都关于坐标轴对称，因此只要计算第一象限之部分，再 4 倍之。注意双曲线 $x^2-y^2+3=0$ 与圆周 $x^2+y^2=5$ 在第一象限的交点 $A$ 上 $x=1$，从而
+\[
+\begin{aligned}
+\text{原式}&=4\iint_{\substack{x^2+y^2\leq5\\x\geq0,\,y\geq0}}\operatorname{sgn}(x^2-y^2+3)\,dx\,dy\\
+&=4\int_0^1 dx\int_0^{\sqrt{x^2+3}}dy
+-4\int_0^1 dx\int_{\sqrt{x^2+3}}^{\sqrt{5-x^2}}dy
++4\int_1^{\sqrt5}dx\int_0^{\sqrt{5-x^2}}dy\\
+&=8\int_0^1\sqrt{x^2+3}\,dx-4\int_0^1\sqrt{5-x^2}\,dx
++4\int_1^{\sqrt5}\sqrt{5-x^2}\,dx\\
+&=6\ln3+5\pi-20\arcsin\frac1{\sqrt5}.
+\end{aligned}
+\]
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{.47\linewidth}
+\centering
+\phantomsection\label{fig:7.2.7}
+\includegraphics[width=.87\linewidth,height=.23\textheight,keepaspectratio]{figures/redrawn/fig-7.2.7.pdf}\\
+{\small 图 7.2.7}
+\end{minipage}
+\hfill
+\begin{minipage}[b]{.47\linewidth}
+\centering
+\phantomsection\label{fig:7.2.8}
+\includegraphics[width=.87\linewidth,height=.23\textheight,keepaspectratio]{figures/redrawn/fig-7.2.8.pdf}\\
+{\small 图 7.2.8}
+\end{minipage}
+\end{minipage}
+\end{center}
+

@@ -1,0 +1,45 @@
+\SourcePage{454}{436}
+其中
+\[
+\chi_{\frac{i}{n}}(x)=
+\begin{cases}
+1,&0\leq x<\dfrac{i}{n},\\
+0,&\dfrac{i}{n}\leq x\leq1
+\end{cases}
+\quad(i=0,1,2,\dots,n).
+\]
+试证：当 $n\to\infty$ 时，$g_n(x)\rightrightarrows f(x)$ 于 $[0,1)$ 上。
+
+\BookLead{注} 按定义，$[0,1]$ 上每项
+\[
+f\left(\frac{k}{n}\right)\left(\chi_{\frac{k}{n}}(x)-\chi_{\frac{k-1}{n}}(x)\right)=
+\begin{cases}
+f\left(\dfrac{k}{n}\right),& x\in\left[\dfrac{k-1}{n},\dfrac{k}{n}\right),\\
+0,&\text{其他。}
+\end{cases}
+\]
+因此 $f(x)$ 与 $g_n(x)$ 的图形如\BookLink{fig:5.2.1}{图 5.2.1}所示。曲线是 $f(x)$ 的图形，水平线段是 $g_n(x)$ 的图形，$f(x)$ 在 $x=\frac{k}{n}$ 处的值作为 $g_n(x)$ 在整个小区间 $\left[\frac{k-1}{n},\frac{k}{n}\right)$ 上的值。
+\begin{center}
+\phantomsection\label{fig:5.2.1}
+\includegraphics[width=.63\linewidth]{figures/redrawn/fig-5.2.1.pdf}\\
+图 5.2.1
+\end{center}
+
+\BookLead{证} 因 $\forall\,x\in[0,1)$，$\exists\,k\in\{1,2,\dots,n\}$，使得 $x\in\left[\frac{k-1}{n},\frac{k}{n}\right)$。于是 $g_n(x)=f\left(\frac{k}{n}\right)$，
+\begin{equation}
+|f(x)-g_n(x)|=\left|f(x)-f\left(\frac{k}{n}\right)\right|\quad(k=1,2,\dots,n).
+\BookTag{5.2.3}{1}
+\end{equation}
+又因 $f(x)$ 在 $[0,1]$ 上连续，所以在 $[0,1]$ 上一致连续，$\forall\,\varepsilon>0$，$\exists\,\delta>0$（与 $x$ 无关），当 $|x_1-x_2|<\delta$（$x_1,x_2\in[0,1]$）时，有
+\begin{equation}
+|f(x_1)-f(x_2)|<\varepsilon,
+\BookTag{5.2.3}{2}
+\end{equation}
+令 $N=\frac1\delta$，则 $n>N$ 时，$\left|x-\frac{k}{n}\right|\leq\frac1n<\delta$，从而利用\BookLink{eq:5.2.3:1}{式（1）}和\BookLink{eq:5.2.3:2}{式（2）}有
+\[
+|f(x)-g_n(x)|=\left|f(x)-f\left(\frac{k}{n}\right)\right|<\varepsilon
+\quad(\forall\,x\in[0,1)).
+\]
+此即表明当 $n\to\infty$ 时，$g_n(x)\rightrightarrows f(x)$ 于 $[0,1)$ 上。
+
+\BookExample*{5.2.4} （Heine 定理的推广）试证 $x\to a$ 时 $f(x,y)\rightrightarrows\varphi(y)$（关于 $y\in I$）的充%

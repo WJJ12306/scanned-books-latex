@@ -1,0 +1,64 @@
+\SourcePage{199}{181}
+将 Cauchy 中值公式改写成
+
+\[
+F(b) - F(a) = \frac{F'(\xi)}{G'(\xi)}[G(b) - G(a)],
+\]
+
+我们看到,若选取不同的函数  $G$ ,便可把  $F(b) - F(a)$  表示成不同的形式. 如另取  $G_1(x)$ ,则  $\exists \xi, \eta \in (a, b)$ ,使得
+
+\[
+\frac{F'(\xi)}{G'(\xi)}[G(b) - G(a)] = \frac{F'(\eta)}{G_1'(\eta)}[G_1(b) - G_1(a)].
+\]
+
+一般来说,当  $G(x)$  取  $n$  个不同的函数(只要满足 Cauchy 中值定理的条件)时,便可得到含  $n$  个中值的  $n - 1$  个等式.
+
+\BookExample*{3.2.28} 设  $f(x)$  在  $[a, b]$  上连续,在  $(a, b)$  内可导( $0 \leq a < b$ ),  $f(a) \neq f(b)$ , 证明:  $\exists \xi, \eta \in (a, b)$  使得
+
+\begin{equation*}
+f'(\xi) = \frac{a + b}{2\eta} f'(\eta).
+\BookTag{ex:3.2.28}{1}
+\end{equation*}
+
+(华中师范大学,吉林大学)
+
+\BookLead{证} （用  $(b - a)$  乘\BookLink{eq:ex:3.2.28:1}{（1）式}两端.) \BookLink{eq:ex:3.2.28:1}{式（1）}等价于
+
+\begin{equation*}
+\frac{f'(\xi)}{1}(b - a) = \frac{f'(\eta)}{2\eta}(b^2 - a^2).
+\BookTag{ex:3.2.28}{2}
+\end{equation*}
+
+为证此式,只要取  $F(x) = f(x)$ , 取  $G(x) = x$  和  $x^2$ ,在  $[a, b]$  上分别应用 Cauchy 中值定理,则
+
+\[
+f(b) - f(a) = \frac{f'(\xi)}{1} \cdot (b - a) = \frac{f'(\eta)}{2\eta}(b^2 - a^2), \xi, \eta \in (a, b).
+\]
+
+\BookLead{\textsuperscript{new}\,练习} 设  $f(x)$  在  $[a, b] (b > a > 0)$  上连续,在  $(a, b)$  内可导,证明:在  $(a, b)$  内存在两点  $\xi, \eta$ , 使得  $f'(\xi) = \eta^2 \frac{f'(\eta)}{ab}$ . (华中师范大学)
+
+\BookLead{提示} 
+\[
+f'(\xi)\overset{\text{Lagrange 定理}}{=}\frac{f(b)-f(a)}{b-a}
+\underset{g(x)=-ab/x}{\overset{\text{Cauchy 中值定理}}{=}}
+\frac{f'(\eta)}{ab/\eta^2}=\eta^2\frac{f'(\eta)}{ab}.
+\]
+
+\BookExample*{3.2.29} 设  $f(x)$  在  $[a, b]$  上连续,在  $(a, b)$  内可导,  $0 < a < b$ . 证明:在  $(a, b)$  内存在  $x_1, x_2, x_3$ , 使得
+
+\begin{equation*}
+\frac{f'(x_1)}{2x_1} = (b^2 + a^2) \frac{f'(x_2)}{4x_2^3} = \frac{\ln \frac{b}{a}}{b^2 - a^2} x_3 f'(x_3).
+\BookTag{ex:3.2.29}{1}
+\end{equation*}
+
+(四川大学)
+
+\BookLead{提示} \BookLink{eq:ex:3.2.29:1}{式（1）}可改写成
+
+\[
+\frac{f'(x_1)}{2x_1}(b^2 - a^2) = \frac{f'(x_2)}{4x_2^3}(b^4 - a^4) = \frac{f'(x_3)}{\frac{1}{x_3}}(\ln b - \ln a).
+\]
+
+\BookHeading{b. 作为函数与导数的关系}
+
+\BookLead{要点} 由 Cauchy 中值定理可知,若  $F(x), G(x)$  在某区间 $I$ 内可导，且 $G'(x)$ 在 $I$ 内处处非零，则对任意 $x_1<x_2$，$x_1,x_2\in I$%

@@ -1,0 +1,81 @@
+\SourcePage{347}{329}
+
+若 $I$ 中所取小区间相邻，先将它们合并，所得有限个闭区间两两不相交，积分和不变。又因 $\mu_k$ 介于相应小区间上 $f$ 的上下确界之间，上式
+\[
+\le\sum_{k=0}^{n-1}\omega_k^f\Delta x_k+1<\frac\varepsilon4+1,
+\]
+亦即
+\begin{equation}
+\sum_{k=0}^{n-1}f_+(\xi_k)\Delta x_k<\frac\varepsilon4+1.
+\BookTag{exercise:4.3.31}{4}
+\end{equation}
+同理，
+\begin{equation}
+\sum_{k=0}^{n-1}f_-(\eta_k)\Delta x_k<\frac\varepsilon4+1.
+\BookTag{exercise:4.3.31}{5}
+\end{equation}
+最后
+\[
+\int_0^1|f(x)|\,\mathrm{d}x=\int_0^1(f_+(x)+f_-(x))\,\mathrm{d}x\overset{\text{记}}{=}I_1+I_2,
+\]
+其中
+\[
+I_1=\left(\int_0^1 f_+(x)\,\mathrm{d}x-\sum_{k=0}^{n-1}f_+(\xi_k)\Delta x_k\right)
++\sum_{k=0}^{n-1}f_+(\xi_k)\Delta x_k
+\overset{\text{式\BookLink{eq:exercise:4.3.31:1}{（1）}、\BookLink{eq:exercise:4.3.31:4}{（4）}}}{<}
+\frac\varepsilon4+\frac\varepsilon4+1=\frac\varepsilon2+1.
+\]
+同理，由式\BookLink{eq:exercise:4.3.31:2}{（2）}、\BookLink{eq:exercise:4.3.31:5}{（5）} 得 $I_2<\frac\varepsilon2+1$。因此
+\[
+\int_0^1|f(x)|\,\mathrm{d}x<\left(\frac\varepsilon2+1\right)+\left(\frac\varepsilon2+1\right)=\varepsilon+2.
+\]
+因为 $\varepsilon>0$ 的任意性，令 $\varepsilon\to0$，得 $\int_0^1|f(x)|\,\mathrm{d}x\le2$。（证毕。）
+
+\BookExercise[\textsuperscript{new}\,]{4.3.32} （积分等式）设 $a>0$，$f(x)$ 是定义在 $[-a,a]$ 上的连续偶函数。试证：
+\[
+\int_{-a}^a\frac{f(x)}{1+e^x}\,\mathrm{d}x=\int_0^a f(x)\,\mathrm{d}x.
+\]
+（中国科学院）
+
+\BookLead{证}
+\[
+\begin{aligned}
+\int_{-a}^{a}\frac{f(x)}{1+e^x}\,\mathrm{d}x
+&\overset{x=-y}{=}-\int_a^{-a}\frac{f(y)}{1+e^{-y}}\,\mathrm{d}y
+=\int_{-a}^{a}\frac{f(y)}{1+e^{-y}}\,\mathrm{d}y\\
+&=\int_{-a}^{a}\frac{f(x)}{1+e^{-x}}\,\mathrm{d}x
+\overset{\text{分子、分母同乘 }e^x}{=}\int_{-a}^{a}\frac{f(x)e^x}{e^x+1}\,\mathrm{d}x,
+\end{aligned}
+\]
+故
+\[
+\begin{aligned}
+\int_{-a}^{a}\frac{f(x)}{1+e^x}\,\mathrm{d}x
+&=\frac12\left(\int_{-a}^{a}\frac{f(x)}{1+e^x}\,\mathrm{d}x+\int_{-a}^{a}\frac{f(x)e^x}{e^x+1}\,\mathrm{d}x\right)\\
+&=\frac12\int_{-a}^{a}f(x)\,\mathrm{d}x=\int_0^af(x)\,\mathrm{d}x\quad\text{（因为 $f(x)$ 为偶函数）}.
+\end{aligned}
+\]
+
+\BookExercise[\textsuperscript{new}\,※\,]{4.3.33} （为了叙述方便引入一个名词）称 $f$ 是区间 $[a,b]$ 上的 $F$ 函数，意指它满足条件：
+
+\BookCircled{①} $f$ 在 $[a,b]$ 上有连续导数，\BookCircled{②} $(a,b)$ 内二阶可导，\BookCircled{③} 区间中点 $c=\frac{a+b}2$ 上，$f'(c)=0$。
+
+试问下面关于 $F$ 函数的论断是否成立？说明理由：
+
+1）若 $f$ 是区间 $[a,b]$ 上的 $F$ 函数，则必存在 $\xi\in(a,b)$，使得
+\begin{equation}
+|f''(\xi)|\ge\frac4{(b-a)^2}|f(b)-f(a)|;
+\BookTag{exercise:4.3.33}{1}
+\end{equation}
+2）试证：式\BookLink{eq:exercise:4.3.33:1}{（1）}中的 $4$ 是最好的，即：若将式\BookLink{eq:exercise:4.3.33:1}{（1）}里的 $4$ 换成任一较大的 $M$，结论 1）不再成立。
+
+3）$\forall\,f\in F$，若 $f(x)\ne\text{常数}$，则 $\exists\,\xi\in(a,b)$，使得
+\begin{equation}
+|f''(\xi)|>\frac4{(b-a)^2}|f(b)-f(a)|.
+\BookTag{exercise:4.3.33}{2}
+\end{equation}
+（南开大学）
+
+\BookLead{注} 否定一个带量词的不等式命题时，把“$\forall$”改成“$\exists$”、把“$\exists$”改成“$\forall$”，保持量词位置并否定不等式。例如本题：
+
+结论 1）意指：$\forall\,f\in F$，$\exists\,\xi\in(a,b)$，使得不等式\BookLink{eq:exercise:4.3.33:1}{（1）}成立；

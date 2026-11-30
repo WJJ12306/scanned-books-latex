@@ -1,0 +1,43 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=8.25mm,y=8.7mm]
+\pgfmathdeclarefunction{fx}{1}{\pgfmathparse{.22*#1+.242*(#1)^2}}
+% The three panels use the same increasing f and the same a.
+\foreach \b/\trial/\shift/\p in {{fx(3.48)}/{b>f(a)}/0/a,{fx(2.25)}/{b<f(a)}/48/b,{fx(2.82)}/{b=f(a)}/96/c}{
+ \begin{scope}[xshift=\shift mm]
+ \pgfmathsetmacro{\bval}{\b}
+ \pgfmathsetmacro{\bheight}{fx(2.82)}
+ \pgfmathsetmacro{\cx}{(-.22+sqrt(.22^2+4*.242*\bval))/(2*.242)}
+ \draw[axis] (-.18,0) -- (4.65,0) node[right] {$x$};
+ \draw[axis] (0,-.18) -- (0,4.50) node[above] {$y$};
+ \node[below left] at (0,0) {$O$};
+ \draw[curve,domain=0:3.76,samples=55] plot (\x,{fx(\x)});
+ \draw[guide] (0,\bval) -- ({max(2.82,\cx)},\bval)
+   (2.82,0) -- (2.82,{max(\bval,\bheight)});
+ \node[below] at (2.82,0) {$A$};
+ \node[above right] at (2.82,0) {$a$};
+ \node[left] at (0,\bval) {$b$};
+ \node[above right] at (0,\bval) {$E$};
+ \node[left] at (1.94,1.37) {$y=f(x)$};
+ \def\casea{a}\def\caseb{b}\def\casec{c}
+ \ifx\p\casea
+  \node[above] at (2.82,\bval) {$D$};
+  \node[right] at (\cx,\bval) {$C$};
+  \node[right] at (2.82,\bheight) {$B$};
+ \fi
+ \ifx\p\caseb
+  \draw[guide] (0,\bheight) -- (2.82,\bheight);
+  \node[right] at (2.82,\bval) {$D$};
+  \node[above left] at (\cx,\bval) {$C$};
+  \node[right] at (2.82,\bheight) {$B$};
+ \fi
+ \ifx\p\casec
+  \node[right] at (2.82,\bval) {$B,C,D$};
+ \fi
+ \node at (2.18,-.88) {$\trial$};
+ \node at (2.18,-1.58) {(\p)};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

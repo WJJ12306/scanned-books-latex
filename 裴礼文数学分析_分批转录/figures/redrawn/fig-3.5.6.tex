@@ -1,0 +1,23 @@
+\documentclass[tikz,border=2bp]{standalone}
+\input{figure-style.tex}
+\begin{document}
+\begin{tikzpicture}[book figure,x=10mm,y=10mm]
+\coordinate (D) at (-2.35,0);
+\coordinate (C) at (2.35,0);
+\coordinate (B) at ({2.35*cos(227)},{2.35*sin(227)});
+\coordinate (A) at ($(C)!-.31!(B)$);
+\coordinate (M) at ($(B)!.5!(A)$);
+\coordinate (E) at (M |- C);
+\draw[curve] (D) arc[start angle=180,end angle=360,radius=2.35];
+\draw[curve] (D) -- (C);
+\draw[edge line] (D) -- (B) -- (A) (M) -- (E);
+\draw[edge line] ($(B)!2.7bp!(D)$) -- ++(23.5:2.7bp) -- ($(B)!2.7bp!(C)$);
+\draw[edge line] (E) ++(0,-3bp) -- ++(3bp,0) -- ++(0,3bp);
+\node[above] at (D) {$D$};
+\node[above] at (C) {$C$};
+\node[above] at (E) {$E$};
+\node[below left] at (B) {$B$};
+\node[right] at (A) {$A$};
+\node[below] at (M) {$M$};
+\end{tikzpicture}
+\end{document}

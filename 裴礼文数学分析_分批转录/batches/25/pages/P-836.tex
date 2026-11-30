@@ -1,0 +1,52 @@
+\SourcePage{836}{818}
+\[
+I = \frac{2\pi}{5} abc (a^2 + b^2 + c^2).
+\]
+
+\BookLead{解 II}  $I = \frac{3}{2} \iiint_W (x^2 + y^2 + z^2) dV$  ( $W$  表示整个椭球体).
+
+作伸缩变换  $x = a\xi, y = b\eta, z = c\zeta,$  椭球  $W$  变为单位球  $Q,$  此时  $J = abc.$  故
+
+\[
+I = \frac{3}{2} abc \iiint_Q (a^2 \xi^2 + b^2 \eta^2 + c^2 \zeta^2) d\xi d\eta d\zeta. \BookTag{exercise:ex:7.4.15:1}{1}
+\]
+
+注意其中
+
+\[
+\begin{aligned} \iiint_Q \xi^2 d\xi d\eta d\zeta &= \iiint_Q \eta^2 d\xi d\eta d\zeta = \iiint_Q \zeta^2 d\xi d\eta d\zeta = \frac{1}{3} \iiint_Q (\xi^2 + \eta^2 + \zeta^2) d\xi d\eta d\zeta \\ &= \frac{1}{3} \int_0^1 r^4 dr \int_0^{2\pi} d\theta \int_0^\pi \sin \varphi d\varphi = \frac{1}{3} \cdot \frac{1}{5} \cdot 2\pi \cdot 2 = \frac{4}{15}\pi. \end{aligned}
+\]
+
+代入\BookLink{eq:exercise:ex:7.4.15:1:1}{式(1)},得  $I = \frac{3}{2} abc (a^2 + b^2 + c^2) \cdot \frac{4}{15}\pi = \frac{2\pi}{5} abc (a^2 + b^2 + c^2).$ 
+
+\BookHeading{2) 利用 Gauss 公式计算第一型曲面积分}
+
+\BookExample*{7.4.16} 试证:若  $S$  为封闭的光滑曲面,  $l$  为任意固定的已知方向, 则  $\BookSurfaceOint_S \cos(n, l) dS = 0,$  式中  $n$  为曲面的外法向量. (山东师范大学, 华中师范大学)
+
+\BookLead{解} 设  $l_1 = (a, b, c)$  为  $l$  方向的单位向量,  $n_1$  是单位外法向量:  $n_1 = (\cos \alpha, \cos \beta, \cos \gamma),$  则  $\cos(n, l) = l_1 \cdot n_1 = a \cos \alpha + b \cos \beta + c \cos \gamma.$  应用 Gauss 公式,
+
+\[
+\begin{aligned} \BookSurfaceOint_S \cos(n, l) dS &= \BookSurfaceOint_S (a \cos \alpha + b \cos \beta + c \cos \gamma) dS \\ &= \iiint_V \left( \frac{\partial a}{\partial x} + \frac{\partial b}{\partial y} + \frac{\partial c}{\partial z} \right) dx dy dz = \iiint_V 0 dV = 0. \end{aligned}
+\]
+
+\BookExample{7.4.17} 记  $r = r(\theta, \varphi)$  为分片光滑封闭曲面  $S$  的球坐标方程. 试证明  $S$  所围的有界区域  $V$  的体积  $V = \frac{1}{3} \BookSurfaceOint_S r \cos \psi dS,$  其中  $\psi$  为曲面  $S$  在动点的外法线方向与径向量所成的夹角.
+
+\BookLead{解} 用  $\mathbf{r} = (x, y, z)$  表示动点的径向量, 则模  $r = \sqrt{x^2 + y^2 + z^2}, \mathbf{n} = (\cos \alpha, \cos \beta, \cos \gamma)$  表示  $S$  的单位外法向量, 则
+
+\[
+\cos \psi = \frac{\mathbf{r}}{r} \cdot \mathbf{n} = \frac{x}{r} \cos \alpha + \frac{y}{r} \cos \beta + \frac{z}{r} \cos \gamma.
+\]
+
+因此
+
+\[
+\frac{1}{3} \BookSurfaceOint_S r \cos \psi dS = \frac{1}{3} \BookSurfaceOint_S (x \cos \alpha + y \cos \beta + z \cos \gamma) dS = \iiint_V dx dy dz = V.
+\]
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.4.17:1}\textsuperscript{new}\textbf{练习 1}\quad 设  $\Omega$  是椭圆  $3x^2 + y^2 = 1$  绕  $y$  轴旋转得到旋转曲面, 用  $(u, v, w)$  表示点  $(x, y, z) \in \Omega$  处外法线的方向余弦,  $\Sigma$  为  $\Omega$  的上半部分 ( $z \geq 0$ ) 的外侧. 试计算曲面积分  $I = \iint_{\Sigma} z(xu + yv + 2zw) dS.$ 
+
+(武汉大学)
+
+\BookLead{提示} (补一块, 用 Gauss 公式.) 注意  $\Omega$  的方程为:  $3(x^2 + z^2) + y^2 = 1.$ 
+
+\BookLead{再提示} 在底部 ( $z = 0$ ) 补一块  $\Delta$  (表示用下侧), 使得  $\Delta$  跟  $\Sigma$  一起围成封闭区域:

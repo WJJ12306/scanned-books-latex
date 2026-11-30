@@ -1,0 +1,51 @@
+\SourcePage{448}{430}
+\BookExercise{5.1.22} 举出一个收敛级数  $\sum_{n=1}^{\infty} a_n$  的例子,使级数  $\sum_{n=1}^{\infty} a_n \ln n$  发散.
+
+\BookLead{提示} 例如,  $a_1=a_2=0$，当 $n\geq3$ 时令 $a_n=1/[n\ln n(\ln\ln n)^2]$。
+
+\BookLead{再提示} 用积分判别法易证该级数  $\sum_{n=1}^{\infty} a_n$  收敛. 又因  $n$  充分大时,  $\frac{1}{n(\ln \ln n)^2} > \frac{1}{n \ln n}$ , 而
+
+ $\sum_{n=2}^{\infty}\frac1{n\ln n}$  发散, 故  $\sum_{n=1}^{\infty} a_n \ln n = \sum_{n=3}^{\infty}\frac1{n(\ln\ln n)^2}$  发散.
+
+\BookExercise{5.1.23} 序列  $\{b_n\} (n = 1, 2, \dots)$  具有下列性质:  $b_n > 0, \lim_{n \rightarrow \infty} b_n = + \infty$ . 作出序列  $\{a_n\}$ , 使
+
+\[
+a_n \geq 0, \quad \sum_{n=1}^{\infty} a_n < \infty, \quad \sum_{n=1}^{\infty} a_n b_n = + \infty.
+\]
+
+(国外赛题)
+
+\BookLead{提示}  $\forall k \in \mathbb{N}$ , 因为  $\lim_{n \rightarrow \infty} b_n = + \infty, \exists n_k \in \mathbb{N}$  使  $b_{n_k} > k$  ( $k = 1, 2, \dots$ ), 逐次选取使 $n_k>n_{k-1}$ 且 $b_{n_k}>b_{n_{k-1}}$（$k\geq2$） . 令
+
+\[
+a_n = \begin{cases} \frac{1}{k^2}, & n = n_k, \\ 0, & n \neq n_k \end{cases} \text{ 即可.}
+\]
+
+\BookExercise{5.1.24} 设  $\{n_k\}$  是自然数列  $\{n\}$  的子列, 试证:
+
+1) 当  $n_k - n_{k-1} \geq k$  时,  $\sum_{k=1}^{\infty} \frac{1}{n_k}$  收敛;
+
+2) 当  $n_k - n_{k-1} \leq g$  (常数) 时,  $\sum_{k=1}^{\infty} \frac{1}{n_k}$  发散;
+
+\BookCircled{※}3) 当  $n_k - n_{k-1} \geq k^r\ (r>0)$  时,  $\sum_{k=1}^{\infty} \frac{1}{n_k}$  收敛.
+
+\BookLead{提示} 1)  $n_k \geq k + (k-1) + \dots + 1 = \frac{k}{2}(1+k), 0 < \frac{1}{n_k} < \frac{2}{k^2}$ .
+
+2)  $\sum_{k=1}^{\infty} \frac{1}{n_k} \geq \sum_{k=1}^{\infty} \frac{1}{(k-1)g + n_1} = + \infty$ .
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{5.1.25} 对函数  $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} (s > 1)$ , 证明:  $\zeta(s) = s \int_1^{+\infty} \frac{[x]}{x^{s+1}} dx$ , 其中  $[x]$  为  $x$  的整数部分. (西北师范大学)
+
+\BookLead{提示}  $s \int_1^{+\infty} \frac{[x]}{x^{s+1}} dx = \sum_{n=1}^{\infty} s \int_n^{n+1} \frac{n}{x^{s+1}} dx = \sum_{n=1}^{\infty} \left[ \frac{n}{n^s} - \frac{n}{(n+1)^s} \right]$ .
+
+\BookLead{再提示} 先对前 $N$ 项拆分并消去：
+\[
+\sum_{n=1}^N\left(\frac{n}{n^s}-\frac{n}{(n+1)^s}\right)
+=1-\frac1{(N+1)^{s-1}}+\sum_{n=2}^{N+1}\frac1{n^s}.
+\]
+令 $N\to\infty$ 即为 $\sum_{n=1}^\infty 1/n^s$。
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{5.1.26} 1) 求证: 当  $s > 0$  时,  $\int_1^{+\infty} \frac{x - [x]}{x^{s+1}} dx$  收敛;
+
+2) 求证: 当  $s > 1$  时,  $\int_1^{+\infty} \frac{x - [x]}{x^{s+1}} dx = \frac{1}{s-1} - \frac{1}{s} \sum_{n=1}^{\infty} \frac{1}{n^s}$ ,  $[x]$  表示  $x$  的整数部分. (北京航空航天大学)
+
+\BookLead{提示} 利用\BookLink{exercise:5.1.25}{上题}结果.

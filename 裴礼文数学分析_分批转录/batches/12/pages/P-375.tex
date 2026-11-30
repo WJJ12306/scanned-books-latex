@@ -1,0 +1,42 @@
+\SourcePage{375}{357}
+当 $s$ 递增并经过 $\frac12$ 时,  $I'_s$  由正变负, 所以  $\max_{0 \leq s \leq 1} \int_0^1 |\ln|s - t|| \, dt = I\left(\frac{1}{2}\right) = 1 + \ln 2$ .
+
+\BookExample{4.5.11} 证明:  $\int_1^{+\infty} \left( \frac{1}{[x]} - \frac{1}{x} \right) dx = \lim_{n \rightarrow \infty} \left( 1 + \frac{1}{2} + \cdots + \frac{1}{n} - \ln n \right)$ .
+
+\BookLead{提示} $1^\circ$ 当  $x > 2$  时,  $\left| \frac{1}{[x]} - \frac{1}{x} \right| \leq \frac{1}{(x-1)x}$ , 积分收敛,
+
+\[
+\text{$2^\circ$}\quad \int_1^{+\infty} \left( \frac{1}{[x]} - \frac{1}{x} \right) dx = \lim_{n \rightarrow \infty} \int_1^n \left( \frac{1}{[x]} - \frac{1}{x} \right) dx.
+\]
+
+\BookHeading{{\normalfont\BookCircled{☆}} 二、反常积分敛散性的判定（十二法）}
+
+\BookLead{要点} (这里只就无穷限的反常积分进行叙述, 对于无界函数反常积分, 有类似的结果.) 判定反常积分  $\int_a^{+\infty} f(x) dx$  的敛散性的要点如下:
+
+
+1) 若  $f(x) \geq 0$ , 且  $\lim_{x \rightarrow +\infty} f(x) = 0$ , 可考察  $x \rightarrow +\infty$  时无穷小量  $f(x)$  的阶: 若阶数  $\lambda > 1$ , 则反常积分  $\int_a^{+\infty} f(x) dx$  收敛; 当  $\lambda \leq 1$  时, 发散.
+
+2) 若  $f(x) \geq 0$ , 可用比较判别法或比较判别法的极限形式进行判断.
+
+3) 若  $f(x) \geq 0$ , 可考察  $\int_a^A f(x) dx$  是否有界.
+
+4) 以上  $f(x) \geq 0$  的条件, 只要对于充分大的  $x$  ( $x \geq a$ ) 保持成立即可.
+
+5) 因为  $\int_a^{+\infty} f(x) dx$  与  $\int_a^{+\infty} -f(x) dx$  同时敛散, 故对  $f(x) \leq 0$  有类似的方法.
+
+6) 若  $x \rightarrow +\infty$  时  $f(x)$  无穷次变号, 则以上判别法失效; 可考虑用 Abel 判别法或 Dirichlet 判别法.
+
+\BookHeading{Abel 判别法}
+
+若  $\int_a^{+\infty} f(x) dx$  收敛, 且  $x \nearrow +\infty$  时,  $g(x)$  单调有界, 则  $\int_a^{+\infty} f(x)g(x) dx$  收敛.
+
+\BookHeading{Dirichlet 判别法}
+
+若  $\exists M > 0$ , 使  $\left| \int_a^A f(x) dx \right| \leq M$  ( $\forall A > a$ ), 且  $g(x) \nearrow 0$  (或  $g(x) \searrow 0$ ), 则  $\int_a^{+\infty} f(x)g(x) dx$  收敛.
+
+
+7) 用 Abel 判别法与 Dirichlet 判别法判定为收敛, 只是  $\int_a^{+\infty} f(x) dx$  本身收敛. 至于是绝对收敛还是条件收敛, 还需进一步考虑  $\int_a^{+\infty} |f(x)| dx$  收敛还是发散.
+
+8) 若以上方法无效, 可考虑用 Cauchy 准则来判断.
+
+9) 用定义看极限  $\lim_{A \rightarrow +\infty} \int_a^A f(x) dx$  是否存在.

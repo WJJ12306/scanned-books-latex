@@ -1,0 +1,53 @@
+\SourcePage{354}{336}
+
+这里 $0\le k<m\le n$。（中山大学）
+
+\BookLead{分析} $1^\circ$ 先设法证明最简单而又必须证明的情况。令 $n=1$（此时 $k=0,m=1$），我们所要证明的结论是：
+
+假若 $\varphi(x)$ 在 $[a,b]$ 上有连续的导数，$\varphi(a)=0$，则必有
+\begin{equation}
+\left[\int_a^b(\varphi(x))^2\,\mathrm{d}x\right]^{1/2}
+\le\left(\frac12\right)^{1/2}(b-a)\left[\int_a^b(\varphi'(x))^2\,\mathrm{d}x\right]^{1/2}.
+\BookTag{ex:4.4.3}{2}
+\end{equation}
+为把 $\varphi$ 与 $\varphi'$ 联系起来，用公式 $\varphi(x)=\int_a^x\varphi'(t)\,\mathrm{d}t$。应用 \BookLink{thm:4.4:2}{Schwarz 公式}，
+\begin{equation}
+(\varphi(x))^2=\left(\int_a^x\varphi'(t)\,\mathrm{d}t\right)^2
+\le\int_a^x1^2\,\mathrm{d}t\cdot\int_a^x(\varphi'(t))^2\,\mathrm{d}t
+=(x-a)\int_a^x\varphi'^2(t)\,\mathrm{d}t.
+\BookTag{ex:4.4.3}{3}
+\end{equation}
+两边同时积分，
+\[
+\begin{aligned}
+\int_a^b(\varphi(x))^2\,\mathrm{d}x
+&\le\int_a^b\left[(x-a)\int_a^x\varphi'^2(t)\,\mathrm{d}t\right]\mathrm{d}x\\
+&=\frac12\int_a^b\left(\int_a^x\varphi'^2(t)\,\mathrm{d}t\right)\mathrm{d}(x-a)^2
+\quad\text{（应用分部积分法）}\\
+&=\left.\frac12(x-a)^2\left(\int_a^x\varphi'^2(t)\,\mathrm{d}t\right)\right|_{x=a}^{x=b}
+-\frac12\int_a^b(x-a)^2\varphi'^2(x)\,\mathrm{d}x\\
+&\le\frac{(b-a)^2}2\int_a^b\varphi'^2(t)\,\mathrm{d}t.
+\end{aligned}
+\]
+两边同时开方，便得欲证的式\BookLink{eq:ex:4.4.3:2}{（2）}。
+
+$2^\circ$ 回到一般情况，从 $\varphi(x)=f^{(k)}(x)$ 开始，依次对各阶导数应用刚刚证得的不等式\BookLink{eq:ex:4.4.3:2}{（2）}，反复 $m-k$ 次，便可得欲证的不等式\BookLink{eq:ex:4.4.3:1}{（1）}。
+
+下例用 Schwarz 不等式求极限。
+
+\BookExample*{4.4.4} 设 $f(x),g(x)$ 在 $[a,b]$（$a<b$）上连续，$f$ 不恒为零，$g(x)$ 有正下界。记 $d_n=\int_a^b|f(x)|^n g(x)\,\mathrm{d}x$，$n=1,2,\dots$，试证
+$\lim_{n\to\infty}\frac{d_{n+1}}{d_n}=\max_{a\le x\le b}|f(x)|$。（南开大学，四川大学）
+
+\BookLead{证} $1^\circ$ （为了分析 $\{\frac{d_{n+1}}{d_n}\}$ 的变化状态，我们先研究 $d_n$ 相邻项之间的关系。）对 $n\ge2$，
+\[
+\begin{aligned}
+d_n&=\int_a^b|f(x)|^n g(x)\,\mathrm{d}x\\
+&=\int_a^b\sqrt{g(x)}|f(x)|^{(n-1)/2}\cdot\sqrt{g(x)}|f(x)|^{(n+1)/2}\,\mathrm{d}x
+\quad\text{（应用 \BookLink{thm:4.4:2}{Schwarz 不等式}）}\\
+&\le\left(\int_a^b g(x)|f(x)|^{n-1}\,\mathrm{d}x\right)^{1/2}
+\left(\int_a^b g(x)|f(x)|^{n+1}\,\mathrm{d}x\right)^{1/2}=d_{n-1}^{1/2}d_{n+1}^{1/2}.
+\end{aligned}
+\]
+因 $d_n>0$，平方得 $d_n^2\le d_{n-1}d_{n+1}$，即 $\frac{d_{n+1}}{d_n}\ge\frac{d_n}{d_{n-1}}$，故 $\frac{d_{n+1}}{d_n}\nearrow$。
+
+$2^\circ$ 因 $f(x)$ 在 $[a,b]$ 上连续，$\exists\,M>0$，使得 $|f(x)|\le M$ 于 $[a,b]$ 上。故

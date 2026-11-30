@@ -1,0 +1,38 @@
+\SourcePage{581}{563}
+所以  $\inf_{y \in A} \rho(x_1, y) - \inf_{y \in A} \rho(x_2, y) \leq \rho(x_1, x_2)$ 。
+
+ $x_1, x_2$  互换得  $\inf_{y \in A} \rho(x_2, y) - \inf_{y \in A} \rho(x_1, y) \leq \rho(x_2, x_1) = \rho(x_1, x_2)$ 。
+
+因此  $|\inf_{y \in A} \rho(x_2, y) - \inf_{y \in A} \rho(x_1, y)| \leq \rho(x_1, x_2)$ 。
+
+故  $\forall \varepsilon > 0$ , 取  $\delta = \varepsilon$ , 当  $\rho(x_1, x_2) < \delta$  时, 有
+
+\[
+|\rho(x_2, A) - \rho(x_1, A)| = |\inf_{y \in A} \rho(x_2, y) - \inf_{y \in A} \rho(x_1, y)| \leq \rho(x_1, x_2) < \varepsilon,
+\]
+
+即  $\rho(x, A)$  在  $\mathbf{R}^n$  上一致连续。
+
+\BookExample{6.1.30} 设  $D \subset A \subset \mathbf{R}^n$ ,  $D$  为有界闭区域,  $A$  为开集. 试证, 存在连续函数  $f$ :
+
+ $\mathbf{R}^n \rightarrow [0, 1]$ , 使得  $f(x) = \begin{cases} 1, & x \in D, \\ 0, & x \notin A. \end{cases}$  (西南大学)
+
+\BookLead{提示} 若 $A=\mathbf R^n$，取 $f\equiv1$；若 $D=\varnothing$，取 $f\equiv0$。其余情形利用\BookLink{ex:6.1.29}{上例}的结果与符号, 可取  $f(x) = \frac{\rho(x, A^c)}{\rho(x, A^c) + \rho(x, D)}$ , 其中  $A^c = \mathbf{R}^n - A$ 
+
+表示 $A$ 的补集。两闭集 $A^c$ 与 $D$ 不交，两项距离不会同时为零，故分母处处为正。
+
+一元函数关于一致连续的一些结果, 也可以推广到多元. 如
+
+\BookExample*{6.1.31} 设  $\varphi(x)$  在  $\mathbf{R}^n$  里一致连续,  $f(x)$  在  $\mathbf{R}^n$  里连续, 且  $\lim_{r \rightarrow +\infty} [f(x) - \varphi(x)] = 0$  (这里  $r = |x| = \rho(x, \theta)$ ,  $\theta$  表示  $\mathbf{R}^n$  中的原点). 试证  $f(x)$  在  $\mathbf{R}^n$  里一致连续。
+
+\BookLead{提示} 参看\BookLink{ex:2.2.8}{例 2.2.8}。
+
+\BookExample*{6.1.32} 设  $f(x)$  在  $\mathbf{R}^n$  中的有界开区域  $D$  内连续. 试证:  $f(x)$  在  $D$  内一致连续的充要条件是  $\forall x_0 \in \partial D$ ,  $\lim_{\substack{x \rightarrow x_0 \\ x \in D}} f(x)$  存在 (这里  $\partial D$  表示  $D$  的全体边界点组成之集合).
+
+\BookLead{证} 必要性. 因为  $f$  在  $D$  上一致连续, 所以  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $x, y \in D$ ,  $\rho(x, y) < \delta$  时有  $|f(x) - f(y)| < \varepsilon$ . 设  $x_0 \in \partial D$ , 因  $D$  为开区域, 故  $x_0$  必为  $D$  的聚点. 设  $x_n \in D$ ,  $x_n \rightarrow x_0$  (当  $n \rightarrow \infty$  时) 为任一趋向  $x_0$  的序列. 则对上述  $\delta > 0$ ,  $\exists N > 0$ , 当  $n, m > N$  时, 有  $\rho(x_n, x_m) < \delta$ , 从而  $|f(x_n) - f(x_m)| < \varepsilon$ . 根据 Cauchy 准则, 知  $\lim_{n \rightarrow \infty} f(x_n)$  存在. 将趋于 $x_0$ 的任意两列交错合并，所得序列仍趋于 $x_0$，故两列的函数值极限相同。由 Heine 定理，$\lim_{\substack{x\to x_0\\x\in D}}f(x)$ 存在。
+
+充分性. 已知  $\forall x_0 \in \partial D$ ,  $\lim_{\substack{x \rightarrow x_0 \\ x \in D}} f(x)$  存在. 今补充定义  $f(x_0)=\lim_{\substack{x\to x_0\\x\in D}}f(x)$ .
+
+于是  $\forall \varepsilon > 0$ ,  $\exists \delta > 0$ , 当  $x \in D$ ,  $\rho(x, x_0) < \delta$  时, 有  $|f(x) - f(x_0)| < \varepsilon$ . 对于  $x_1 \in \partial D$ , 若  $\rho(x_1, x_0) < \delta$ , 则在上式中令  $x \rightarrow x_1$ , 取极限可得  $|f(x_1) - f(x_0)| \leq \varepsilon$ .
+
+故  $\forall x\in\overline D=D\cup\partial D$ , 当  $\rho(x, x_0) < \delta$  时, 恒有  $|f(x) - f(x_0)| \leq \varepsilon$ . 因  $f$  在  $D$  内连续, 如此证明了  $f$  在  $\bar{D}$  上连续, 进而知  $f$  在  $\bar{D}$  上 (从而也就在  $D$  内) 一致连续.

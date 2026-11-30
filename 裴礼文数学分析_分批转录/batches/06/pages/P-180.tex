@@ -1,0 +1,73 @@
+\SourcePage{180}{162}
+\[
+2) \frac{f(x) - f(0)}{x} = x^{n-1} \sin \frac{1}{x} \xrightarrow{n > 1 \text{ 时}} 0 = f'(0) (x \rightarrow 0).
+\]
+
+\[
+3) \text{当 } x \neq 0 \text{ 时, } f'(x) = nx^{n-1} \sin \frac{1}{x} - x^{n-2} \cos \frac{1}{x} \xrightarrow{n > 2 \text{ 时}} 0 = f'(0) (x \rightarrow 0).
+\]
+
+\BookExercise{3.1.10} 试作一函数  $f(x)$ : 在  $(-\infty, +\infty)$  内二阶可微, 且  $f''(x)$  在  $x = 0$  处不连续, 其余处处连续。（山东大学）
+\[
+\left\langle f(x) = \begin{cases} x^4 \sin \frac{1}{x}, & x \neq 0, \\ 0, & x = 0 \end{cases} \right\rangle
+\]
+
+\BookExercise[\BookPrintMark{☆}\,]{3.1.11} 对于函数  $f(x) = |\sin x|^3, x \in (-1, 1)$ .
+
+(1) 证明:  $f'''(0)$ 不存在;
+
+(2) 说明点  $x = 0$  是不是  $f'''(x)$ 的可去间断点. (武汉大学)
+
+\BookLead{提示}  $f(x) = (\operatorname{sgn} x) \sin^3 x, x \in (-1, 1)$ ,
+
+\[
+f'(x) = (\operatorname{sgn} x) 3 \sin^2 x \cos x, x \in (-1, 1) (x = 0 \text{ 处验证后成立}),
+\]
+
+\[
+f''(x) = (\operatorname{sgn} x) (6 \sin x \cos^2 x - 3 \sin^3 x), x \in (-1, 1), x \neq 0,
+\]
+
+由 $f'$ 的定义式可得 $f''(0)=0$。由上式和 $\lim_{x\to0}\sin x/x=1$，得 $f'''_+(0)=6$，$f'''_-(0)=-6$，故 $f'''(0)$ 不存在。对 $x\ne0$ 再求导，得
+\[
+f'''(x)=(\operatorname{sgn}x)(6\cos^3x-21\sin^2x\cos x).
+\]
+其两侧极限分别为 $6$ 和 $-6$，故 $x=0$ 不是可去间断点。
+
+\BookExercise{3.1.12} 设函数  $f(x)$  在点  $a$  处连续, 且  $|f(x)|$  在  $a$  处也可导, 证明:  $f(x)$  在  $a$  处也可导. (中南大学)
+
+\BookLead{证} 若  $g(x) \equiv |f(x)|$  在  $a$  处可导.
+
+1° 当  $f(a) > 0$  时, 因  $f(x)$  连续, 根据保号性, 在  $a$  点的某邻域内  $f(x)$  恒为正, 因此  $f(x) \equiv |f(x)| \equiv g(x)$ , 故  $f(x)$  在点  $a$  也可导, 且  $f'(a) = g'(a)$ .
+
+2° 当  $f(a) < 0$  时, 同理可证.
+
+3° 当  $f(a) = 0$  时,
+
+\[
+g'_+(a) = \lim_{x \rightarrow a^+} \frac{|f(x)|}{x-a} \stackrel{\text{记}}{=} A \geq 0, \quad g'_-(a) = \lim_{x \rightarrow a^-} \frac{|f(x)|}{x-a} \stackrel{\text{记}}{=} B \leq 0.
+\]
+
+因  $g$  可导, 故  $A = B = 0$ . 于是  $\lim_{x \rightarrow a} \left| \frac{f(x)}{x-a} \right| = 0$ , 即  $f'(a) = \lim_{x \rightarrow a} \frac{f(x)}{x-a} = 0$ , 因此  $f(x)$  在  $a$  处也可导.
+
+\BookExercise{3.1.13} 函数  $f(x) = (x^2 - x - 2) |x^3 - x|$  的不可导点的个数是多少? （数学一）\hfill 《2》
+
+\BookLead{提示}  $f(x) = (x-2)(x+1) |x+1| |x| |x-1|$ , 注意函数  $u | u|$  在  $u = 0$  处可导,  $|u|$  在  $u = 0$  处不可导, 因此  $f(x)$  的不可导点为 0, 1.
+
+\BookExercise{3.1.14} 设  $\varphi(x)$  在  $x = a$  处连续, 分别讨论下面函数在  $x = a$  处是否可导:
+
+1)  $f(x) = (x-a) \varphi(x)$ ;
+
+2)  $f(x) = |x-a| \varphi(x)$ ;
+
+3)  $f(x) = (x-a) |\varphi(x)|$ . (武汉大学)
+
+\BookLead{提示} 直接由定义  $f'(a) = \lim_{x \rightarrow a} \frac{f(x) - f(a)}{x-a}$  可知.
+
+1)  $f'(a) \stackrel{\text{存在}}{=} \varphi(a)$ .
+
+2) 当且仅当  $\varphi(a) = 0$  时,  $f$  在  $a$  点可导, 此时  $f'(a) = 0$ .
+
+3)  $f'(a) \stackrel{\text{存在}}{=} |\varphi(a)|$ .
+
+\BookExercise[\BookPrintMark{☆}\,]{3.1.15} 设  $f(x)$  可导,  $F(x) = f(x)(1 + |\sin x|)$ , 证明:  $f(0) = 0$  是  $F(x)$  在  $x = 0$  处可导的%

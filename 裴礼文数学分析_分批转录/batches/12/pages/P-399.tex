@@ -1,0 +1,61 @@
+\SourcePage{399}{381}
+\BookLead{解} 由  $\sinh x \cdot \sinh y = 1$  可得
+
+\[
+\sinh y \cdot \cosh x \, dx + \sinh x \cdot \cosh y \, dy = 0.
+\]
+
+故
+
+\[
+dx = - \frac{\sinh x \cdot \cosh y \, dy}{\sinh y \cdot \sqrt{1 + \sinh^2 x}} = - \frac{\sinh x \cdot \cosh y \, dy}{\sqrt{\sinh^2 y + 1}} = - \frac{dy}{\sinh y}.
+\]
+
+因此
+
+\[
+\begin{aligned} \int_0^{+\infty} y(x) \, dx &= - \int_{+\infty}^0 y \cdot \frac{dy}{\sinh y} = \int_0^{+\infty} y \cdot \frac{dy}{\sinh y} = \int_0^{+\infty} \frac{2y \, dy}{e^y - e^{-y}} \\ &= \int_0^{+\infty} \frac{2ye^{-y} \, dy}{1 - e^{-2y}} \overset{\text{令 }s=e^{-y}}{=}\int_0^1 \frac{-2 \ln s \, ds}{1 - s^2} = -2 \int_0^1 \ln s \cdot \sum_{k=0}^{\infty} s^{2k} \, ds \\ &= -2 \sum_{k=0}^{\infty} \int_0^1 s^{2k} \ln s \, ds \overset{\text{\BookLink{ex:4.5.4}{例 4.5.4}}}{=} 2 \sum_{k=0}^{\infty} \frac{1}{(1+2k)^2} \overset{\text{\BookLink{ex:5.4.8}{例 5.4.8}}}{=} \frac{\pi^2}{4}. \end{aligned}
+\]
+
+逐项积分可由非负项单调收敛得到；$-\ln s/(1-s^2)$ 在 $0$ 附近可积，在 $1$ 处有有限极限。
+
+\BookUnit{4.5}
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{4.5.1} 计算：
+
+\[
+1) \int_a^b \frac{dx}{\sqrt{(x-a)(b-x)}} \quad (b > a); \quad \langle \pi \rangle
+\]
+
+\[
+2) \int_{-1}^1 \frac{1}{(a-x) \sqrt{1-x^2}} \, dx \quad (a > 1). \quad \left\langle \frac{\pi}{\sqrt{a^2-1}} \right\rangle
+\]
+
+\BookLead{提示} 1) 原式 =  $\int_a^b \frac{2d \sqrt{x-a}}{\sqrt{b-x}} = 2 \int_a^b \frac{d \sqrt{x-a}}{\sqrt{(\sqrt{b-a})^2 - (\sqrt{x-a})^2}}$ 
+
+\[
+= 2 \int_a^b \frac{d \sqrt{\frac{x-a}{b-a}}}{\sqrt{1 - \left(\sqrt{\frac{x-a}{b-a}}\right)^2}} = 2 \arcsin \frac{\sqrt{x-a}}{\sqrt{b-a}} \Big|_a^b = \pi.
+\]
+
+2) 可令  $x = \sin t$ .
+
+\BookExercise[\normalfont\BookCircled{☆}\,]{4.5.2} 计算（$n=1,2,\ldots$） 
+\[
+\int_{-\infty}^{+\infty} \frac{dx}{(x^2+2x+2)^n}.
+\]
+ (中国科学院)  $\left\langle \frac{(2n-3)!!}{(2n-2)!!} \pi \right\rangle$ 
+
+\BookLead{提示} 原式 =  $2 \int_0^{+\infty} \frac{dt}{(t^2+1)^n} = 2I_n$ . 分部积分可建立  $I_n$  的递推公式： $I_{n+1} = \frac{2n-1}{2n} I_n$ . 或利用变换  $t = \tan \theta$ , 其中  $I_n \equiv \int_0^{+\infty} \frac{dt}{(t^2+1)^n} = \int_0^{\frac{\pi}{2}} (\cos \theta)^{2n-2} d\theta$ , 再直接引用 Wallis 公式,  $I_n=\frac{(2n-3)!!}{(2n-2)!!}\cdot\frac{\pi}{2}$。
+\BookExercise{4.5.3} 求 
+\[
+\int_0^{+\infty} f(x^\mu + x^{-\mu}) \frac{\ln x}{1+x^2} dx
+\]
+ （函数 $f(x)$ 连续，且所给反常积分存在）。  $\langle 0 \rangle$ 
+
+\BookLead{提示} 可参看\BookLink{ex:4.5.8}{例 4.5.8}.
+
+\BookExercise{4.5.4} 计算 
+\[
+\int_0^1 \frac{\arcsin x}{x} dx.
+\]
+  $\left\langle \frac{\pi}{2} \ln 2 \right\rangle$

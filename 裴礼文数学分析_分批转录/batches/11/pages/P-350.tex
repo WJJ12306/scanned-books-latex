@@ -1,0 +1,62 @@
+\SourcePage{350}{332}
+
+\[
+=\frac12\sum_{i,j=1}^n(a_ib_j-a_jb_i)^2\ge0,
+\]
+故式\BookLink{eq:thm:4.4:1:1}{（1）}获证，等号当且仅当 $a_ib_j=a_jb_i$（$i,j=1,2,\dots,n$）时成立。
+
+\BookLead{证 III} （利用二次型）因为
+\[
+0\le\sum_{i=1}^n(a_ix+b_iy)^2
+=\left(\sum_{i=1}^n a_i^2\right)x^2+2\left(\sum_{i=1}^n a_ib_i\right)xy
++\left(\sum_{i=1}^n b_i^2\right)y^2,
+\]
+即关于 $x,y$ 的二次型非负定，故
+\[
+\begin{vmatrix}
+\sum_{i=1}^n a_i^2&\sum_{i=1}^na_ib_i\\
+\sum_{i=1}^na_ib_i&\sum_{i=1}^n b_i^2
+\end{vmatrix}\ge0,
+\]
+此即式\BookLink{eq:thm:4.4:1:1}{（1）}。
+
+\BookLead{注} 用证 III，易将结果进行推广。因
+\[
+\begin{aligned}
+0&\le\sum_{i=1}^n(a_{i1}x_1+a_{i2}x_2+\cdots+a_{im}x_m)^2\\
+&=\sum_{i=1}^n\sum_{k,j=1}^m a_{ik}a_{ij}x_kx_j
+=\sum_{k,j=1}^m\left(\sum_{i=1}^n a_{ik}a_{ij}\right)x_kx_j,
+\end{aligned}
+\]
+此式右边为 $x_1,x_2,\dots,x_m$ 的二次型，此式表明该二次型非负定，因此系数行列式
+\begin{equation}
+\det\left(\sum_{i=1}^n a_{ik}a_{ij}\right)_{k,j=1}^m
+=\begin{vmatrix}
+\sum_{i=1}^n a_{i1}^2&\sum_{i=1}^n a_{i1}a_{i2}&\cdots&\sum_{i=1}^n a_{i1}a_{im}\\
+\sum_{i=1}^n a_{i2}a_{i1}&\sum_{i=1}^n a_{i2}^2&\cdots&\sum_{i=1}^n a_{i2}a_{im}\\
+\vdots&\vdots&\ddots&\vdots\\
+\sum_{i=1}^n a_{im}a_{i1}&\sum_{i=1}^n a_{im}a_{i2}&\cdots&\sum_{i=1}^n a_{im}^2
+\end{vmatrix}\ge0,
+\BookTag{thm:4.4:1}{2}
+\end{equation}
+等号当且仅当 $(a_{11},a_{21},\dots,a_{n1}),(a_{12},a_{22},\dots,a_{n2}),\dots,(a_{1m},a_{2m},\dots,a_{nm})$ 线性相关（即 $\exists$ 不全为零的常数 $x_1,\dots,x_m$，使得
+\[
+a_{i1}x_1+a_{i2}x_2+\cdots+a_{im}x_m=0\quad(i=1,2,\dots,n)
+\]
+成立）时取得。
+
+式\BookLink{eq:thm:4.4:1:2}{（2）}是 Cauchy 不等式的推广形式。
+
+\BookHeading{b. Schwarz 不等式}
+
+Cauchy 不等式的积分形式称为 Schwarz 不等式，它可以通过积分定义，直接由 Cauchy 不等式推得；也可仿照 Cauchy 不等式的证法类似证明。
+
+\phantomsection\label{thm:4.4:2}\BookLead{\BookPrintMark{☆} 定理 2} 若 $f(x),g(x)$ 在 $[a,b]$（$a<b$）上可积，则
+\begin{equation}
+\left(\int_a^b f(x)g(x)\,\mathrm{d}x\right)^2
+\le\int_a^b f^2(x)\,\mathrm{d}x\int_a^b g^2(x)\,\mathrm{d}x.
+\BookTag{thm:4.4:2}{1}
+\end{equation}
+若 $f(x),g(x)$ 在 $[a,b]$ 上连续，其中等号当且仅当存在常数 $\alpha,\beta$，使得 $\alpha f(x)\equiv\beta g(x)$ 时成立（$\alpha,\beta$ 不同时为零）。（南京理工大学等）
+
+（注意此定理以后经常用到。）

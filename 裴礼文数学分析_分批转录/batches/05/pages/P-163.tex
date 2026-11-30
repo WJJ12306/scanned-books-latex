@@ -1,0 +1,84 @@
+微。\SourceBoundary{163}{145} (东北师范大学)
+
+\BookLead{提示} 参看\BookLink{ex:2.4.3}{例 2.4.3}.
+
+\BookExercise{2.4.6} 证明:满足方程  $f(xy) = f(x)f(y)$  ( $\forall x, y > 0$ ) 的不恒等于 $0$ 的连续解恰为  $f(x) = x^a$  ( $a$  为常数).
+
+\BookLead{提示} 对所给的方程取对数,再用\BookLink{ex:2.4.4}{例 2.4.4} 中的变换方法转化为\BookLink{ex:2.4.1}{例 2.4.1}.
+
+\BookLead{证}  由 $f$ 不恒为零，取 $u>0$ 使 $f(u)\ne0$。因 $f(u)=f(x)f(u/x)$，所有 $x>0$ 上均有 $f(x)\ne0$，故  $f(x) = f(\sqrt{x}\sqrt{x}) \stackrel{\text{用所给方程}}{=} f^2(\sqrt{x}) > 0$  (恒正).
+
+因此,取 $b>0$ 且 $b\ne1$ ,对所给方程取对数得
+
+\begin{equation*}
+\log_b f(xy) = \log_b f(x) + \log_b f(y).
+\BookTag{exercise:2.4.6}{1}
+\end{equation*}
+
+利用\BookLink{ex:2.4.4}{例 2.4.4} 的变换方法,记  $g(x) = f(b^x)$ . 由\BookLink{eq:exercise:2.4.6:1}{式（1）}得
+
+\[
+g(x+y) = f(b^{x+y}) = f(b^x \cdot b^y).
+\]
+
+于是
+
+\begin{equation*}
+\begin{aligned} \log_b g(x+y) &= \log_b f(b^{x+y}) = \log_b f(b^x \cdot b^y) \\ &= \log_b f(b^x) + \log_b f(b^y) = \log_b g(x) + \log_b g(y). \end{aligned}
+\BookTag{exercise:2.4.6}{2}
+\end{equation*}
+
+\BookLink{eq:exercise:2.4.6:2}{式（2）}说明  $\log_b g(x)$  满足\BookLink{ex:2.4.1}{例 2.4.1} 的条件,因此在  $x=0$  处的连续解恰为
+
+\[
+\log_b g(x) = ax \quad (a \text{ 为常数}),
+\]
+
+亦即  $\log_b f(b^x) = ax$  或  $f(b^x) = b^{ax} = (b^x)^a$ , 故  $f(x) = x^a$  ( $a$  为常数).
+
+\BookExercise{2.4.7} 求在  $\mathbf{R}$  上满足方程  $f(xy) = f(x)f(y)$  ( $\forall x, y \in \mathbf{R}$ ) 的一切连续函数,并证明不连续函数  $f(x) = \operatorname{sgn}x$  在  $\mathbf{R}$  上也处处满足方程.
+
+\BookLead{提示} $f\equiv0$ 是解。以下设 $f$ 不恒为零。利用已知等式，
+
+\[
+\begin{aligned} f(x) &= f(x \cdot 1) = f(x)f(1) \overset{f\not\equiv0}{\Longrightarrow} f(1)=1 \\ \Rightarrow 1 &= f(1) = f((-1) \cdot (-1)) = f(-1) \cdot f(-1) \Rightarrow [f(-1)]^2 = 1 \\ \Rightarrow f(-1) &= \pm 1 \Rightarrow f(-x) = f(-1)f(x) = \pm f(x) \quad (\forall x \in \mathbf{R}), \end{aligned}
+\]
+
+即  $f(x)$  为偶函数或奇函数. 根据\BookLink{exercise:2.4.6}{上题},  $x > 0$ ,  $f(x) = x^a$  ( $a$  为常数).
+
+若 $f(0)\ne0$，由 $f(0)=f(x)f(0)$ 得 $f\equiv1$。否则 $f(0)=0$，连续性要求 $a>0$，且对 $x\ne0$：
+
+当  $f(x)$  为偶函数时:  $f(x) = |x|^a$  ( $a$  为常数);
+
+当  $f(x)$  为奇函数时:  $f(x) = (\operatorname{sgn}x) |x|^a$  ( $a$  为常数).
+
+上述 $a>0$ 的函数补 $f(0)=0$ 后连续，并直接满足方程。另在奇函数的表达式中取 $a=0$ 并规定 $f(0)=0$，得
+
+\[
+f(x) = \operatorname{sgn}x = \begin{cases} 1, & x > 0, \\ 0, & x = 0, \\ -1, & x < 0. \end{cases}
+\]
+
+ $f(x)$  在原点处不连续. 但代入验算,明显还满足方程  $f(xy) = f(x)f(y)$ .
+
+\BookExercise{2.4.8} 设函数  $f(x), g(x)$  在  $\mathbf{R}$  上连续有界,满足方程组 ( $\forall x, y \in \mathbf{R}$ )
+
+\begin{equation*}
+f(x+y) = f(x)f(y) - g(x)g(y),
+\BookTag{exercise:2.4.8}{1}
+\end{equation*}
+
+\begin{equation*}
+g(x+y) = f(x)g(y) + f(y)g(x)
+\BookTag{exercise:2.4.8}{2}
+\end{equation*}
+
+及  $f(0) = 1, g(0) = 0$ . 证明:  $f(x) = \cos ax, g(x) = \pm \sin ax$  (其中  $a$  为常数).
+
+\BookLead{证法 I（转化法）提示} 利用\BookLink{ex:2.4.3}{例 2.4.3} 和\BookLink{ex:2.4.2}{例 2.4.2} 的已有结果.
+
+\BookLead{再提示}  $1^\circ$  令  $F(x) = f^2(x) + g^2(x)$ ,由\BookLink{eq:exercise:2.4.8:1}{式（1）}、\BookLink{eq:exercise:2.4.8:2}{（2）}可得  $F(x+y) = F(x)F(y)$ ,由\BookLink{ex:2.4.3}{例 2.4.3} 可得  $F(x) = a^x$  (其中  $a = F(1) > 0$ ). 但要求  $f(x), g(x)$  有界,只能  $a = 1$ . 故
+
+\begin{equation*}
+F(x) = f^2(x) + g^2(x) \equiv 1 \quad (\forall x \in \mathbf{R}).
+\BookTag{exercise:2.4.8}{3}
+\end{equation*}

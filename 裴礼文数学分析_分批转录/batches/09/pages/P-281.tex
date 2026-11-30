@@ -1,0 +1,81 @@
+\SourcePage{281}{263}
+其中 $a_1=a_2=1$（空积，$n=1$ 时幂次为零的因子取 $1$），$a_n = \prod_{k=1}^{n-2} \left( \frac{2^k}{2^{k+1} - 1} \right)^{\frac{1}{2^{n-1-k}}}$ ;
+
+2) 若记  $f_1(x)$  在  $[\delta, 1]$  上的最小值为  $m > 0$  ( $0 < \delta < 1$  任意给定), 试证:
+
+\[
+m^{\frac{1}{2^{n-1}}} a_n (x - \delta)^{1 - \frac{1}{2^{n-1}}} \leq f_n(x) \leq M^{\frac{1}{2^{n-1}}} a_n x^{1 - \frac{1}{2^{n-1}}},\quad \delta\le x\le1,
+\]
+
+这里 $n=1,2,\dots$。
+
+3）已知  $\lim_{n \rightarrow \infty} \sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \left[ \ln \left( 1 + \frac{1}{2^{k+1} - 1} \right) \right] = 0$  （见\BookLink{ex:5.1.57}{例 5.1.57}及其\BookLink{exercise:ex:5.1.57:1}{练习}）, 试证:  $\lim_{n \rightarrow \infty} f_n(x) = \frac{x}{2}$ .
+
+\BookLead{证}1）因  $f_0(x)$  在  $[0, 1]$  上可积, 故  $f_1(x)$  在  $[0, 1]$  上连续, 有界, 即  $\exists M$  使得  $0 \leq f_1(x) \leq M$ ,  $\forall x \in [0, 1]$ , 得
+
+\[
+f_3(x) = \sqrt{\int_0^x f_2(t) dt} \leq \sqrt{\int_0^x M^{\frac{1}{2}} t^{1-\frac{1}{2}} dt} = M^{\frac{1}{2^2}} \left( 2 - \frac{1}{2} \right)^{-\frac{1}{2}} x^{1-\frac{1}{2^2}} = M^{\frac{1}{2^2}} \left( \frac{2}{2^2 - 1} \right)^{\frac{1}{2}} x^{1-\frac{1}{2^2}},
+\]
+
+\[
+f_4(x) = \sqrt{\int_0^x f_3(t) dt} \leq M^{\frac{1}{2^3}} \left( \frac{2}{2^2 - 1} \right)^{\frac{1}{2^2}} \left( \frac{2^2}{2^3 - 1} \right)^{\frac{1}{2}} x^{1-\frac{1}{2^3}},
+\]
+
+\[\dotsb\]
+
+\begin{equation}
+f_n(x) = \sqrt{\int_0^x f_{n-1}(t)\,dt} \leq M^{\frac{1}{2^{n-1}}}a_n x^{1-\frac{1}{2^{n-1}}}
+\BookTag{exercise:4.1.6}{1}
+\end{equation}
+
+其中
+
+\begin{equation}
+a_n = \prod_{k=1}^{n-2} \left( \frac{2^k}{2^{k+1} - 1} \right)^{\frac{1}{2^{n-1-k}}}
+\BookTag{exercise:4.1.6}{2}
+\end{equation}
+
+2) 记  $f_1(x)$  在  $[\delta, 1]$  上的最小值为  $m > 0$  ( $0 < \delta < 1$  任意给定), 定义
+
+\[
+g(x) = \begin{cases} m, & x \in [\delta, 1], \\ 0, & x \in [0, \delta). \end{cases}
+\]
+
+于是  $\forall x \in [0, 1]$ , 恒有  $f_1(x) \geq g(x)$ , 可知对 $\delta\le x\le1$，
+
+\[
+f_2(x) = \sqrt{\int_0^x f_1(t) dt} \geq \sqrt{\int_{\delta}^x g(t) dt} = m^{1-\frac{1}{2}} (x - \delta)^{1-\frac{1}{2}},
+\]
+
+\[\dotsb\]
+
+\begin{equation}
+f_n(x) \geq m^{\frac{1}{2^{n-1}}} a_n (x - \delta)^{1 - \frac{1}{2^{n-1}}}
+\BookTag{exercise:4.1.6}{3}
+\end{equation}
+
+将\BookLink{eq:exercise:4.1.6:1}{（1）}、\BookLink{eq:exercise:4.1.6:3}{（3）}联立, 可得
+
+\begin{equation}
+m^{\frac{1}{2^{n-1}}} a_n (x - \delta)^{1 - \frac{1}{2^{n-1}}} \leq f_n(x) \leq M^{\frac{1}{2^{n-1}}} a_n x^{1 - \frac{1}{2^{n-1}}}
+\BookTag{exercise:4.1.6}{4}
+\end{equation}
+
+3) 注意到
+
+\[
+\lim_{n \rightarrow \infty} M^{\frac{1}{2^{n-1}}} = \lim_{n \rightarrow \infty} m^{\frac{1}{2^{n-1}}} = 1, \quad \lim_{n \rightarrow \infty} (x - \delta)^{1 - \frac{1}{2^{n-1}}} = x - \delta, \quad \lim_{n \rightarrow \infty} x^{1 - \frac{1}{2^{n-1}}} = x.
+\]
+
+下面证明:
+
+\begin{equation}
+\lim_{n \rightarrow \infty} a_n \overset{\text{记}}{=} \lim_{n \rightarrow \infty} \prod_{k=1}^{n-2} \left( \frac{2^k}{2^{k+1} - 1} \right)^{\frac{1}{2^{n-1-k}}} = \frac{1}{2}
+\BookTag{exercise:4.1.6}{5}
+\end{equation}
+
+事实上,
+
+\[
+\begin{aligned} & \lim_{n \rightarrow \infty} \left[ \prod_{k=1}^{n-2} \left( \frac{2^k}{2^{k+1} - 1} \right)^{\frac{1}{2^{n-1-k}}} \right] = \frac{1}{2} \\ & \Leftrightarrow \lim_{n \rightarrow \infty} \sum_{k=1}^{n-2} \frac{1}{2^{n-1-k}} \ln \frac{2^k}{2^{k+1} - 1} = \ln \frac{1}{2} \end{aligned}
+\]

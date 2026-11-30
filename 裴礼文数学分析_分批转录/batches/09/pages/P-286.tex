@@ -1,0 +1,52 @@
+\SourcePage{286}{268}
+\BookHeading{一、直接用定义证明可积性}
+
+\BookLead{要点}(1) 直接应用\BookLink{eq:sec:4.2:B}{式（B）}找  $\delta$ ;(2) 反证法:用\BookLink{eq:sec:4.2:B}{式（B）}的反面形式,找出矛盾.
+
+\BookExample{4.2.1} 设  $f(x), F(x)$  在  $[a, b]$  上连续, 且当  $a < x < b$  时  $F'(x) = f(x)$ . 试用定义直接证明  $f(x)$  在  $[a, b]$  上可积, 且积分值可通过如下的 Newton - Leibniz 公式计算:
+
+\[
+\int_a^b f(x) \, dx = F(b) - F(a) .
+\]
+
+\BookLead{证}$\forall \varepsilon > 0$ , 要\BookLink{eq:sec:4.2:B}{式（B）}成立, 即要
+
+\begin{equation}
+\left| \sum_{i=1}^n f(\xi_i) \Delta x_i - (F(b) - F(a)) \right| < \varepsilon
+\BookTag{ex:4.2.1}{1}
+\end{equation}
+
+对任意分划  $T: a = x_0 < x_1 < x_2 < \cdots < x_n = b$ , 将  $F(b) - F(a)$  改写为
+
+\[
+\begin{aligned} F(b) - F(a) &= \sum_{i=1}^n (F(x_i) - F(x_{i-1})) \quad (\text{应用微分中值定理}) \\ &= \sum_{i=1}^n F'(\eta_i) (x_i - x_{i-1}) = \sum_{i=1}^n f(\eta_i) \Delta x_i, \quad \eta_i \in [x_{i-1}, x_i]. \end{aligned}
+\]
+
+于是
+
+\[
+\begin{aligned} \text{\BookLink{eq:ex:4.2.1:1}{式（1）}左端} &= \left| \sum_{i=1}^n (f(\xi_i) - f(\eta_i)) \Delta x_i \right| \\ &\leq \sum_{i=1}^n |f(\xi_i) - f(\eta_i)| \Delta x_i \quad (\xi_i, \eta_i \in [x_{i-1}, x_i]). \end{aligned}
+\]
+
+因此, 问题只要证明
+
+\begin{equation}
+\sum_{i=1}^n |f(\xi_i) - f(\eta_i)| \Delta x_i < \varepsilon
+\BookTag{ex:4.2.1}{2}
+\end{equation}
+
+但由于  $f$  在  $[a, b]$  上连续, 所以一致连续:  $\forall \varepsilon > 0, \exists \delta > 0$ , 当  $x', x'' \in [a, b]$ ,  $|x'' - x'| < \delta$  时, 有  $|f(x'') - f(x')| < \frac{\varepsilon}{b-a}$ .
+
+因此, 当  $\lambda < \delta$  时, 有  $|\xi_i - \eta_i| \leq \Delta x_i \leq \lambda < \delta$ , 故
+
+\[
+\sum_{i=1}^n |f(\xi_i) - f(\eta_i)| \Delta x_i < \sum_{i=1}^n \frac{\varepsilon}{b-a} \Delta x_i = \frac{\varepsilon}{b-a} \sum_{i=1}^n \Delta x_i = \varepsilon.
+\]
+
+问题获证.
+
+\BookExample{4.2.2} 证明:  $f(x)$  在  $[a, b]$  上可积的充要条件是: 对于任何一个使得  $\lambda_k \rightarrow 0$  的分划序列  $\{T_k\}$ 及任意取样点，所作的积分和  $\sum_{i=1}^{n_k} f(\xi_i) \Delta x_i$ , 其极限  $\lim_{k \rightarrow \infty} \sum_{i=1}^{n_k} f(\xi_i) \Delta x_i$  恒存在并且相同(不妨记为  $I$ ).
+
+\BookLead{证}必要性明显, 只证充分性.
+
+若  $f(x)$  在  $[a, b]$  上不可积, 利用\BookLink{eq:sec:4.2:B}{式（B）}的反面形式, 即:  存在 $\varepsilon_0>0$，对每个正整数 $k$，存在分划

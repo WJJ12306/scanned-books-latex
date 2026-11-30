@@ -1,0 +1,60 @@
+\SourcePage{405}{387}
+故 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n ke^{-kx}=\frac{e^{-x}}{(1-e^{-x})^2}$。
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:5.1.2}\textsuperscript{new}\,\textbf{例 5.1.2}\quad 设级数 $\sum_{n=1}^{\infty}a_n$ 收敛于 $A$（有限数），试证：
+\begin{equation}
+\lim_{n\to\infty}\frac1n[a_n+2a_{n-1}+\cdots+(n-1)a_2+na_1]=A.
+\BookTag{5.1.2}{1}
+\end{equation}
+（华东师范大学）
+
+\BookLead{证} 记 $S_n=\sum_{k=1}^n a_k$，则
+\begin{equation}
+\lim_{n\to\infty}S_n=\lim_{n\to\infty}\sum_{k=1}^n a_k\overset{\text{已知}}{=}A.
+\BookTag{5.1.2}{2}
+\end{equation}
+且容易看出
+\begin{equation}
+a_n+2a_{n-1}+\cdots+(n-1)a_2+na_1=S_1+S_2+\cdots+S_n.
+\BookTag{5.1.2}{3}
+\end{equation}
+（因为：在 $S_1+S_2+\cdots+S_n$ 中，按 $a_k$ 同类项合并，即得
+\[
+a_n+2a_{n-1}+\cdots+(n-1)a_2+na_1.
+\]
+或（写成三角矩阵）将 $S_k$（$k=1,2,\ldots,n$）展开，各摆一行，排成（如下）三角矩阵：
+\[
+\begin{pmatrix}
+a_1&0&0&\cdots&0\\
+a_1&a_2&0&\cdots&0\\
+a_1&a_2&a_3&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_1&a_2&a_3&\cdots&a_n
+\end{pmatrix},
+\]
+那么\BookLink{eq:5.1.2:3}{式（3）}：左端 $=$ “列和”相加，右端 $=$ “行和”相加。故\BookLink{eq:5.1.2:3}{式（3）}成立。）
+\[
+\begin{aligned}
+&\lim_{n\to\infty}\frac1n[a_n+2a_{n-1}+\cdots+(n-1)a_2+na_1]
+\overset{\text{用 Stolz 公式}}{=}\lim_{n\to\infty}\frac{S_1+S_2+\cdots+S_n}{n}\\
+&\qquad=\lim_{n\to\infty}S_n\overset{\text{\BookLink{eq:5.1.2:2}{式（2）}}}{=}A.
+\end{aligned}
+\]
+\BookLink{eq:5.1.2:1}{式（1）}获证。
+
+\BookHeading{b. 连锁消去法}
+\BookExample{5.1.3} 设 $0<x<1$，求如下级数之和：$\sum_{n=0}^{\infty}\dfrac{x^{2^n}}{1-x^{2^{n+1}}}$。（国外赛题）
+
+\BookLead{解}
+\[
+\begin{aligned}
+\sum_{k=0}^n\frac{x^{2^k}}{1-x^{2^{k+1}}}
+&=\sum_{k=0}^n\left(\frac{1}{1-x^{2^k}}-\frac{1}{1-x^{2^{k+1}}}\right)\\
+&=\left(\frac1{1-x}-\frac1{1-x^2}\right)
++\left(\frac1{1-x^2}-\frac1{1-x^{2^2}}\right)
++\left(\frac1{1-x^{2^2}}-\frac1{1-x^{2^3}}\right)+\cdots+\\
+&\quad\left(\frac1{1-x^{2^{n-1}}}-\frac1{1-x^{2^n}}\right)
++\left(\frac1{1-x^{2^n}}-\frac1{1-x^{2^{n+1}}}\right)\\
+&=\frac1{1-x}-\frac1{1-x^{2^{n+1}}},
+\end{aligned}
+\]

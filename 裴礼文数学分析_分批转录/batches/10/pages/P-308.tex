@@ -1,0 +1,63 @@
+\SourceBoundary{308}{290}
+\begin{equation*}
+f(x)\geq1-x\qquad(\forall x\in[0,1]).
+\BookTag{ex:4.3.8}{1}
+\end{equation*}
+从而
+\[
+\int_0^1 f(x)\,\mathrm{d}x\geq\int_0^1(1-x)\,\mathrm{d}x=\frac12.
+\]
+类似，第二项有
+\begin{equation*}
+f(x)\geq x-1\qquad(\text{当 }x\in[1,2]\text{ 时}).
+\BookTag{ex:4.3.8}{2}
+\end{equation*}
+所以
+\[
+\int_0^2 f(x)\,\mathrm{d}x\geq\int_0^1(1-x)\,\mathrm{d}x+\int_1^2(x-1)\,\mathrm{d}x=\frac12+\frac12=1.
+\]
+
+（现证这种 $f$ 不存在。）假设这种 $f$ 存在，则由 $\left|\int_0^2 f(x)\,\mathrm{d}x\right|\leq1$ 及 $\int_0^2 f(x)\,\mathrm{d}x\geq1$ 知
+\begin{equation*}
+\int_0^2 f(x)\,\mathrm{d}x=1=\int_0^1(1-x)\,\mathrm{d}x+\int_1^2(x-1)\,\mathrm{d}x,
+\BookTag{ex:4.3.8}{3}
+\end{equation*}
+记
+\[
+g(x)\equiv\begin{cases}
+1-x,&\text{当 }0\leq x\leq1\text{ 时，}\\
+x-1,&\text{当 }1<x\leq2\text{ 时。}
+\end{cases}
+\]
+\BookLink{eq:ex:4.3.8:1}{式（1）}、\BookLink{eq:ex:4.3.8:2}{（2）}、\BookLink{eq:ex:4.3.8:3}{（3）} 表明两连续函数 $f(x)\geq g(x)$，且积分值相等。因此有 $f(x)\equiv g(x)$ 在 $[0,2]$ 上，与 $f$ 的可微性矛盾，所以 $f$ 不存在。
+
+以上，我们主要讨论积分估计的基本方法。下面我们来看积分估计的某些应用。
+
+\BookHeading{关于函数值的估计}
+
+\BookExample*{4.3.9} 设 $f(x)$ 在 $[0,1]$ 上连续，
+\[
+\int_0^1 f(x)\,\mathrm{d}x=0,\quad\int_0^1 xf(x)\,\mathrm{d}x=0,\quad\ldots,\quad
+\int_0^1 x^{n-1}f(x)\,\mathrm{d}x=0,\quad\int_0^1 x^n f(x)\,\mathrm{d}x=1\quad(n>1).
+\]
+求证：在 $[0,1]$ 的某一部分上 $|f(x)|\geq2^n(n+1)$。（吉林大学）
+
+\BookLead{证} 由已知条件，对任意 $\alpha$，恒有
+\begin{equation*}
+\int_0^1 (x-\alpha)^n f(x)\,\mathrm{d}x=1.
+\BookTag{ex:4.3.9}{1}
+\end{equation*}
+（反证法）假设 $[0,1]$ 上处处都有 $|f(x)|\leq2^n(n+1)$。由 $\int_0^1 f(x)\,\mathrm{d}x=0$ 与连续性，$f$ 有零点，故在一段非退化区间上严格小于此上界。取 $\alpha=\frac12$，有
+\[
+\begin{aligned}
+\left|\int_0^1 (x-\alpha)^n f(x)\,\mathrm{d}x\right|
+&<2^n(n+1)\int_0^1|x-\alpha|^n\,\mathrm{d}x\\
+&=2^n(n+1)\left[\int_0^{1/2}\left(\frac12-x\right)^n\,\mathrm{d}x
++\int_{1/2}^1\left(x-\frac12\right)^n\,\mathrm{d}x\right]=1.
+\end{aligned}
+\]
+这与\BookLink{eq:ex:4.3.9:1}{式（1）} 矛盾。因此 $|f|$ 在某点严格超过该值，连续性给出所求的区间。证毕。
+
+下面两例通过积分值的估计解决\textbf{零点存在性}问题。
+
+\BookExample{4.3.10} 设 $f(x)$ 在 $[0,\frac{\pi}{2}]$ 上连续，

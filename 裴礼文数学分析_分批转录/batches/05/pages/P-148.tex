@@ -1,0 +1,43 @@
+\SourcePage{148}{130}
+2° 取整数 $k>\frac1\delta$ , 将区间  $[0,1]$ 作 $k$ 等分. 记分点  $x_i = \frac{i}{k} (i = 0, 1, 2, \dots, k)$，这时间距  $x_i - x_{i-1} = \frac1k<\delta$（$1\leq i\leq k$）。
+
+3° 由已知条件, 对每个  $x_i = \frac{i}{k}$（$1\leq i\leq k$） , 有  $\lim_{n \rightarrow \infty} f(x_i + n) = 0$ . 从而  $\exists N_i > 0$ , 使得  $n > N_i$  时有  $|f(x_i + n)| < \frac{\epsilon}{2}$ . 令  $N = \max_{1 \leq i \leq k} \{N_i\}$ , 则当  $n > N$  时,
+
+\begin{equation*}
+|f(x_i+n)|<\frac{\varepsilon}{2}\quad(i=1,2,\dots,k).
+\BookTag{2.2.10}{2}
+\end{equation*}
+
+4° 取  $\Delta=N+1$ , 来证当  $x > \Delta$  时  $|f(x)| < \epsilon$ . 事实上,  $\forall x>N+1$，记 $n\equiv [x]${\renewcommand{\thefootnote}{\BookCircled{①}}\footnote{$[x]$ 表示不大于 $x$ 的最大整数。}}，则 $n>N$ , 因  $x - n \in [0, 1)$ , 故  $\exists i \in \{1, 2, \dots, k\}$ , 使得  $|(x - n) - x_i| < \delta$ , 即  $|x - (n + x_i)| < \delta$ , 由\BookLink{eq:2.2.10:1}{式（1）},  $|f(x) - f(n + x_i)| < \frac{\epsilon}{2}$ . 再由\BookLink{eq:2.2.10:2}{式（2）},
+
+\[
+|f(x)| \leq |f(x) - f(n + x_i)| + |f(n + x_i)| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+
+即  $\lim_{x \rightarrow +\infty} f(x) = 0$ .
+
+由此例易知: 若  $g$  在  $[a, +\infty)$  上一致连续, 且  $\forall x \geq 0$ , 有  $\lim_{n \rightarrow \infty} g(x + n) = A$ , 则  $\lim_{x \rightarrow +\infty} g(x) = A$ .
+
+\BookHeading{三、用连续模数描述一致连续性}
+
+\BookLead{定义 1} 设  $f(x)$  在区间  $I$  上有定义,
+
+\[
+\omega_f(\delta) = \sup_{\substack{x', x'' \in I \\ |x' - x''| < \delta}} |f(x') - f(x'')|
+\]
+
+称为函数 $f$ 的\textbf{连续模数}（$\delta>0$，允许取 $+\infty$）。
+
+可见  $\omega_f(\delta)$  是关于  $\delta$  的非负、不减函数. 下面我们借助它来描述一致连续性.
+
+\par\medskip\BookFirstLine\phantomsection\label{ex:2.2.11}*\enspace\textbf{例 2.2.11}\quad 若  $f(x)$  在区间  $I$  上有定义, 则  $f(x)$  在  $I$  上一致连续的充要条件是  $\lim_{\delta \rightarrow 0^+} \omega_f(\delta) = 0$ .
+
+\BookLead{证} 1° 必要性. 因  $f(x)$  在  $I$  上一致连续, 因此  $\forall \epsilon > 0$ ,  $\exists \delta_1 > 0$ , 当  $x', x'' \in I$ ,  $|x' - x''| < \delta_1$  时, 有  $|f(x') - f(x'')| < \frac{\epsilon}{2}$ . 从而
+
+\[
+\omega_f(\delta_1) = \sup_{\substack{x', x'' \in I \\ |x' - x''| < \delta_1}} |f(x') - f(x'')| \leq \frac{\epsilon}{2}.
+\]
+
+故  $0 < \delta < \delta_1$  时,  $0 \leq \omega_f(\delta) \leq \omega_f(\delta_1) \leq \frac{\epsilon}{2} < \epsilon$ . 所以  $\lim_{\delta \rightarrow 0^+} \omega_f(\delta) = 0$ .
+
+

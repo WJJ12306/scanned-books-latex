@@ -1,0 +1,60 @@
+\SourceBoundary{224}{206}
+(南开大学)
+
+\BookLead{证} 1° 令 $f(x) = \int_0^x g(t) dt$ , 按题设, $f'(x) = g(x)$ 在 $[0, +\infty)$ 上一致连续: $\forall \epsilon > 0$ , $\exists \delta: 0 < \delta < \epsilon$ , $\forall x_1 > x \geq 0$ , 当 $x_1 - x \leq \delta$ 时, 有
+
+\begin{equation*}
+|f'(x) - f'(x_1)| = |g(x) - g(x_1)| < \frac{\epsilon}{2}.
+\BookTag{exercise:sec:3.3:after:3.3.11}{1}
+\end{equation*}
+
+2° $\lim_{x \rightarrow +\infty} f(x) = \lim_{x \rightarrow +\infty} \int_0^x g(t) dt$ 存在, 根据 Cauchy 准则, 对上述 $\epsilon > 0$ 和 $\delta(0 < \delta < \epsilon)$ , $\exists \Delta > 0$ , $\forall x_1 > x > \Delta$ , 有 $|f(x_1) - f(x)| < \frac{\delta^2}{4}$ . 特别地, 令 $x_1 = x + \frac{\delta}{2}$ , 有
+
+\[
+\left| f'(\xi_x) \frac{\delta}{2} \right| \stackrel{\text{Lagrange 定理}}{\equiv} \left| f(x) - f\left(x + \frac{\delta}{2}\right) \right| < \frac{\delta^2}{4} \left( x < \xi_x < x + \frac{\delta}{2} \right).
+\]
+
+因此
+\begin{equation*}
+|f'(\xi_x)| < \frac{\delta}{2} < \frac{\epsilon}{2} \left( x < \xi_x < x + \frac{\delta}{2} \right).
+\BookTag{exercise:sec:3.3:after:3.3.11}{2}
+\end{equation*}
+
+由 $|x - \xi_x| < \frac{\delta}{2}$ 和\BookLink{eq:exercise:sec:3.3:after:3.3.11:1}{式（1）} , 得
+
+\begin{equation*}
+|f'(x) - f'(\xi_x)| < \frac{\epsilon}{2}.
+\BookTag{exercise:sec:3.3:after:3.3.11}{3}
+\end{equation*}
+
+利用\BookLink{eq:exercise:sec:3.3:after:3.3.11:2}{式（2）}和\BookLink{eq:exercise:sec:3.3:after:3.3.11:3}{（3）} , 得
+
+\[
+|f'(x)| \leq |f'(x) - f'(\xi_x)| + |f'(\xi_x)| < \frac{\epsilon}{2} + \frac{\epsilon}{2} = \epsilon.
+\]
+
+ $\lim_{x \rightarrow +\infty} g(x) = \lim_{x \rightarrow +\infty} f'(x) = 0$ 获证.
+
+\par\medskip\BookFirstLine *\,\phantomsection\label{ex:3.3.12}\textbf{例 3.3.12}\quad 设 $f(x)$ 至少有 $k$ 阶导数, 且对某个实数 $\alpha$ 有
+
+\begin{equation*}
+\lim_{x \rightarrow +\infty} x^\alpha f(x) = 0, \quad \lim_{x \rightarrow +\infty} x^\alpha f^{(k)}(x) = 0,
+\BookTag{ex:3.3.12}{1}
+\end{equation*}
+
+试证: $\lim_{x \rightarrow +\infty} x^\alpha f^{(i)}(x) = 0$ , $i = 0, 1, 2, \dots, k$ , $f^{(0)}(x)$ 表示 $f(x)$ .
+
+\BookLead{证} 根据已知\BookLink{eq:ex:3.3.12:1}{条件（1）} , 要证明 $\lim_{x \rightarrow +\infty} x^\alpha f^{(i)}(x) = 0$ , 只要把 $f^{(i)}(x)$ 写成若干 $f(x+m)$ 与 $f^{(k)}(\xi_m)$ 的线性组合即可. 当 $k=1$ 时结论已知，以下设 $k\geq2$。应用 Taylor 公式，
+
+\begin{equation*}
+\begin{aligned}
+f(x+m)&=\sum_{j=0}^{k-1}\frac{m^j}{j!}f^{(j)}(x)+\frac{m^k}{k!}f^{(k)}(\xi_m)
+\end{aligned},
+\BookTag{ex:3.3.12}{2}
+\end{equation*}
+
+其中 $x < \xi_m < x + m$ , $m = 1, 2, \dots, k$ . 这是关于 $f(x)$、$f'(x)$ , $f''(x)$ , ..., $f^{(k-1)}(x)$ 的线性方程组, 其系数行列式为
+
+\[
+\begin{vmatrix} 1 & 1 & \frac{1}{2!} & \dots & \frac{1}{(k-1)!} \\ 1 & 2 & \frac{2^2}{2!} & \dots & \frac{2^{k-1}}{(k-1)!} \\ \vdots & \vdots & \vdots & & \vdots \\ 1 & k & \frac{k^2}{2!} & \dots & \frac{k^{k-1}}{(k-1)!} \end{vmatrix}
+\]

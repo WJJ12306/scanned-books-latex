@@ -1,0 +1,56 @@
+\SourceBoundary{302}{284}
+\[
+I_2=\frac12\int_\pi^{2\pi}\frac{\sin y}{\sqrt y}\,\mathrm{d}y
+=-\frac12\int_0^\pi\frac{\sin z}{\sqrt{z+\pi}}\,\mathrm{d}z
+=-\frac12\int_0^\pi\frac{\sin y}{\sqrt{y+\pi}}\,\mathrm{d}y.
+\]
+于是
+\[
+I=\frac12\int_0^\pi\left(\frac{\sin y}{\sqrt y}-\frac{\sin y}{\sqrt{y+\pi}}\right)\,\mathrm{d}y
+=\frac12\int_0^\pi\sin y\cdot\left(\frac{1}{\sqrt y}-\frac{1}{\sqrt{y+\pi}}\right)\,\mathrm{d}y.
+\]
+在 $(0,\pi)$ 内，被积函数 $\sin y\cdot\left(\frac{1}{\sqrt y}-\frac{1}{\sqrt{y+\pi}}\right)>0$。
+
+个别点不影响积分值。由\BookLink{ex:4.3.2}{例 4.3.2} 知 $I>0$。
+
+\BookHeading{利用分部积分进行变形}
+
+若 $f(x),g(x)$ 在 $[a,b]$ 上有连续导数，$f(x)g(x)\big|_a^b=0$，则
+\[
+\int_a^b f'(x)g(x)\,\mathrm{d}x
+=f(x)g(x)\big|_a^b-\int_a^b f(x)g'(x)\,\mathrm{d}x
+=-\int_a^b f(x)g'(x)\,\mathrm{d}x.
+\]
+若 $f(x),g(x)$ 在 $[a,b]$ 上有 $2n$ 阶连续导数，且 $f^{(i)}(a)=f^{(i)}(b)=g^{(i)}(a)=g^{(i)}(b)=0$（$i=0,1,2,\ldots,n-1$），则反复利用分部积分法可得
+\begin{equation*}
+\int_a^b f^{(2n)}(x)g(x)\,\mathrm{d}x=\int_a^b f(x)g^{(2n)}(x)\,\mathrm{d}x.
+\BookTag{sec:4.3:parts}{A}
+\end{equation*}
+此式给出了一个重要的变形。
+
+\BookExample{4.3.4} 设 $f(x)$ 在 $[a,b]$ 上有 $2n$ 阶连续导数，$|f^{(2n)}(x)|\leq M$，$f^{(i)}(a)=f^{(i)}(b)=0$（$i=0,1,2,\ldots,n-1$）。试证：
+\[
+\left|\int_a^b f(x)\,\mathrm{d}x\right|\leq\frac{(n!)^2M}{(2n)!(2n+1)!}(b-a)^{2n+1}.
+\]
+
+\BookLead{证} 令 $g(x)=(x-a)^n(b-x)^n$，则 $g^{(i)}(a)=g^{(i)}(b)=0$（$i=0,1,2,\ldots,n-1$），且 $g^{(2n)}(x)=(-1)^n(2n)!$。因此，利用上面刚介绍的\BookLink{eq:sec:4.3:parts:A}{公式（A）}，有
+\[
+\begin{aligned}
+\int_a^b f(x)\,\mathrm{d}x
+&=\frac{(-1)^n}{(2n)!}\int_a^b f(x)(-1)^n\cdot(2n)!\,\mathrm{d}x
+=\frac{(-1)^n}{(2n)!}\int_a^b f(x)g^{(2n)}(x)\,\mathrm{d}x\\
+&=\frac{(-1)^n}{(2n)!}\int_a^b f^{(2n)}(x)\cdot g(x)\,\mathrm{d}x,
+\end{aligned}
+\]
+所以
+\[
+\begin{aligned}
+\left|\int_a^b f(x)\,\mathrm{d}x\right|
+&\leq\frac{1}{(2n)!}\int_a^b |f^{(2n)}(x)|(x-a)^n(b-x)^n\,\mathrm{d}x\\
+&\leq\frac{M}{(2n)!}\int_a^b (x-a)^n(b-x)^n\,\mathrm{d}x.
+\end{aligned}
+\]
+令 $x=a+t(b-a)$，
+\[
+\int_a^b (x-a)^n(b-x)^n\,\mathrm{d}x=(b-a)^{2n+1}\int_0^1 t^n(1-t)^n\,\mathrm{d}t,
+\]

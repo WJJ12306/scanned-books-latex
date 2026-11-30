@@ -1,0 +1,94 @@
+\SourcePage{602}{584}
+求 $\dfrac{du}{dx}$。（清华大学）
+\[
+\left\langle f_x'-\frac{f_y'g_x'}{g_y'}+\frac{f_y'g_z'h_x'}{g_y'h_z'}\right\rangle
+\]
+
+\BookExercise{6.2.7} 设 $f,F$ 可微，且 $\partial F/\partial z+(\partial f/\partial z)(\partial F/\partial y)\ne0$，求由
+\[
+\begin{cases}
+y=f(x,z),\\
+F(x,y,z)=0
+\end{cases}
+\]
+所确定的函数 $y(x),z(x)$ 的一阶导数。（西安电子科技大学）
+\[
+\left\langle
+y'=\frac{f_x'F_z'-f_z'F_x'}{F_z'+f_z'F_y'},\quad
+z'=\frac{-F_x'-f_x'F_y'}{F_z'+f_z'F_y'}
+\right\rangle
+\]
+
+\BookExercise[\BookPrintMark{☆} ]{6.2.8} 设函数 $F_i(u)$（$i=1,2,3$）可微，$A=|a_{ij}|$ 是一个三阶的函数行列式，其中 $a_{ij}=F_i(x_j)$（$i,j=1,2,3$），并且 $x_3$ 是由方程 $x_2^2+x_3+\sin(x_2x_3)=1$ 所确定的隐函数，求 $\partial A/\partial x_1$ 与 $\partial A/\partial x_2$ 在 $x_1=0,\ x_2=1,\ x_3=0$ 时的值。（西北大学）
+\[
+\left\langle
+\begin{vmatrix}
+F_1'(0)&F_1(1)&F_1(0)\\
+F_2'(0)&F_2(1)&F_2(0)\\
+F_3'(0)&F_3(1)&F_3(0)
+\end{vmatrix},\
+\begin{vmatrix}
+F_1(0)&F_1(1)&-F_1'(0)\\
+F_2(0)&F_2(1)&-F_2'(0)\\
+F_3(0)&F_3(1)&-F_3'(0)
+\end{vmatrix}
+\right\rangle
+\]
+
+\BookLead{提示}
+\[
+\frac{\partial A}{\partial x_1}=
+\begin{vmatrix}
+F_1'(x_1)&F_1(x_2)&F_1(x_3)\\
+F_2'(x_1)&F_2(x_2)&F_2(x_3)\\
+F_3'(x_1)&F_3(x_2)&F_3(x_3)
+\end{vmatrix},
+\]
+\[
+\frac{\partial A}{\partial x_2}=
+\begin{vmatrix}
+F_1(x_1)&F_1(x_2)&F_1'(x_3)\\
+F_2(x_1)&F_2(x_2)&F_2'(x_3)\\
+F_3(x_1)&F_3(x_2)&F_3'(x_3)
+\end{vmatrix}\frac{dx_3}{dx_2}
++\begin{vmatrix}
+F_1(x_1)&F_1'(x_2)&F_1(x_3)\\
+F_2(x_1)&F_2'(x_2)&F_2(x_3)\\
+F_3(x_1)&F_3'(x_2)&F_3(x_3)
+\end{vmatrix}.
+\]
+
+\BookHeading{检验函数满足微分方程}
+
+\BookExercise{6.2.9} 设函数 $\varphi(z)$ 和 $\psi(x)$ 具有二阶连续导数，并设 $u=x\varphi(x+y)+y\psi(x+y)$，试证：
+\[
+\frac{\partial^2u}{\partial x^2}-2\frac{\partial^2u}{\partial x\partial y}
++\frac{\partial^2u}{\partial y^2}=0.
+\]
+（中国科学院）
+
+\BookExercise{6.2.10} 证明：若 $u$ 是 $x,y,z$ 的可微函数，$\varphi$ 可微，且 $\varphi(u^2-x^2,u^2-y^2,u^2-z^2)=0$，则在 $xyzu\ne0$ 且 $\varphi_1'+\varphi_2'+\varphi_3'\ne0$ 处，
+\[
+\frac{u_x'}{x}+\frac{u_y'}{y}+\frac{u_z'}{z}=\frac1u.
+\]
+（东北师范大学）
+
+\BookLead{提示} 原式对 $x$ 求导：
+\[
+\varphi_1'(2uu_x'-2x)+\varphi_2'(2uu_x')+\varphi_3'(2uu_x')=0.
+\]
+整理后得
+\[
+(\varphi_1'+\varphi_2'+\varphi_3')\frac{u_x'}x=\frac{\varphi_1'}u.
+\]
+同理，
+\[
+(\varphi_1'+\varphi_2'+\varphi_3')\frac{u_y'}y=\frac{\varphi_2'}u,\qquad
+(\varphi_1'+\varphi_2'+\varphi_3')\frac{u_z'}z=\frac{\varphi_3'}u.
+\]
+三式相加，约去 $\varphi_1'+\varphi_2'+\varphi_3'$ 即得所求。
+
+\BookExercise[＊\BookPrintMark{☆} ]{6.2.11} 设 $u,v,w$ 都是 $x$ 的函数，具有二阶连续导数，试证：
+\[
+W(u,v,w)=\begin{vmatrix}u&v&w\\u'&v'&w'\\u''&v''&w''\end{vmatrix}
+\]

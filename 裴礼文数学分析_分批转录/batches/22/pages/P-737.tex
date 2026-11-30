@@ -1,0 +1,72 @@
+\SourceBoundary{737}{719}
+\[
+\begin{aligned}
+&\overset{\text{换序}}{=}-\int_0^1 dx\int_0^x(e^{-x^2}+e^x\sin x)\,dy
+=-\int_0^1(xe^{-x^2}+xe^x\sin x)\,dx.
+\end{aligned}
+\]
+注意：
+\[
+\begin{aligned}
+\int xe^x\sin x\,dx
+&=\int x\,d\left[\frac{e^x}{2}(\sin x-\cos x)\right]\\
+&=x\cdot\frac{e^x}{2}(\sin x-\cos x)-\frac12\int e^x(\sin x-\cos x)\,dx.
+\end{aligned}
+\]
+\BookLead{注} 本题既考了二重积分，又连带考了定积分和不定积分的计算。
+
+\par\medskip\BookFirstLine\phantomsection\label{exercise:ex:7.2.4:3}\textsuperscript{new}\,\textbf{练习 3}\quad
+设 $f(x)$ 在 $[a,b]$ 上有二阶连续导数，$f(a)=f'(a)=0$。试证：
+\[
+\int_a^b(b-x)^3f''(x)\,dx=6\int_a^b dx\int_a^x f(y)\,dy.
+\]
+（华中科技大学）
+
+\BookLead{提示} 原式左端可分部积分两次，与右端改变积分次序之后相等。
+
+\BookLead{证}
+\[
+\begin{aligned}
+\text{左端}
+&=\int_a^b(b-x)^3d[f'(x)]
+=(b-x)^3f'(x)\Big|_a^b+3\int_a^b(b-x)^2f'(x)\,dx\\
+&\overset{f'(a)=0}{=}3\int_a^b(b-x)^2d[f(x)]
+\overset{\substack{\text{分部积分}\\f(a)=0}}{=}6\int_a^b(b-x)f(x)\,dx.
+\end{aligned}
+\]
+记 $D=\{(x,y)\mid a\leq x\leq b,\,a\leq y\leq x\}$，如\BookLink{fig:7.2.6}{图 7.2.6}，则
+\[
+\text{右端}=6\int_a^b dx\int_a^x f(y)\,dy=6\iint_D f(y)\,dx\,dy.
+\]
+更换积分次序：
+\[
+\begin{aligned}
+\text{右端}&=6\int_a^b f(y)\,dy\int_y^b dx=6\int_a^b(b-y)f(y)\,dy\\
+&=6\int_a^b(b-x)f(x)\,dx=\text{左端}.
+\end{aligned}
+\]
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\phantomsection\label{fig:7.2.6}
+\includegraphics[width=.30\linewidth]{figures/redrawn/fig-7.2.6.pdf}\\
+{\small 图 7.2.6}
+\end{minipage}
+\end{center}
+
+\BookHeading{分区积分及对称性的利用}
+
+\BookLead{要点} 1）当穿入曲线（或穿出曲线）是由分段函数给出，或被积函数在积分区域的不同部分具有不同的（初等函数）表达式，应将区域划分成不同部分，分别积分再相加。
+
+2）跟一元函数定积分一样，二重积分也可利用对称性。若积分区域和被积函数关于同一变换具有相应的对称性（如区域关于某轴对称、函数关于该轴为偶或奇），就可借此简化积分计算。
+
+\BookExample{7.2.5} 计算积分：
+
+1）$\displaystyle I=\iint_D\left|xy-\frac14\right|dx\,dy,\ D=[0,1]\times[0,1]$；\hfill（北京大学）
+
+\BookPrintMark{☆}2）$\displaystyle J=\iint_{x^2+y^2\leq5}\operatorname{sgn}(x^2-y^2+3)\,dx\,dy$；\hfill（河南师范大学）
+
+3）$\displaystyle K=\iint_{\lvert x\rvert\leq1,\,0\leq y\leq2}\sqrt{|y-x^2|}\,dx\,dy$；\hfill（北京师范大学）
+
+\BookPrintMark{☆}4）$\displaystyle L=\iint_{\substack{0\leq x\leq2\\0\leq y\leq2}}[x+y]\,dx\,dy$，$[x+y]$ 表示不大于 $x+y$ 的最大整数。
+
