@@ -14,4 +14,4 @@
 
 ## 插图
 
-[图源和矢量图](figures/redrawn/)成对保存。可在该目录用 XeLaTeX 编译同名 `.tex`，需要 standalone、TikZ 和 AMS 数学包。部分空间图可用 [Python 脚本](统稿/插图重绘/03-空间截线.py)生成 TikZ 源码。
+[图源和矢量图](figures/redrawn/)成对保存。可在该目录用 XeLaTeX 编译同名 `.tex`，需要 standalone、TikZ 和 AMS 数学包。部分空间图可用 [Python 脚本](figures/redrawn/生成空间图.py)生成 TikZ 源码。

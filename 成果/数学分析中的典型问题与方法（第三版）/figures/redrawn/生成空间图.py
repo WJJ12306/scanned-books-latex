@@ -110,7 +110,7 @@ def ray(view, end, patches):
 
 
 def write(name, comment, paths):
-    root = Path(__file__).resolve().parents[2] / "figures" / "redrawn"
+    root = Path(__file__).resolve().parent
     head = r"""\documentclass[tikz,border=2bp]{standalone}
 \input{figure-style.tex}
 \tikzset{fine/.style={line width=.32bp,black!58}}
