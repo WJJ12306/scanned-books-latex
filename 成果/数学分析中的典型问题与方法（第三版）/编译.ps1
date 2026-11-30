@@ -14,9 +14,9 @@ try {
     $bodyArguments = @('--through', $Through)
     if ($Final) {
         if ($Through -ne 875) { throw '正式合订必须覆盖到源 PDF 第 875 页。' }
-        $required = @('frontmatter/content.tex', 'frontmatter/errata.tex')
+        $required = @('frontmatter/content.tex', 'backmatter/errata.tex')
         $missing = @($required | Where-Object { -not (Test-Path -LiteralPath $_ -PathType Leaf) })
-        if ($missing.Count) { throw "正式合订缺少卷首材料：$($missing -join '、')。" }
+        if ($missing.Count) { throw "正式合订缺少卷首或卷末材料：$($missing -join '、')。" }
         $bodyArguments += '--require-through'
     }
     python ./构建正文.py @bodyArguments

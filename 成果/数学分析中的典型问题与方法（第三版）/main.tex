@@ -6,11 +6,12 @@
 \begin{document}
 \frontmatter
 \IfFileExists{frontmatter/content.tex}{\input{frontmatter/content.tex}}{}
-\ifdefined\BookPartialBody\else
-  \IfFileExists{frontmatter/errata.tex}{\input{frontmatter/errata.tex}}{}
-\fi
 \InputIfFileExists{frontmatter/toc.tex}{}{\tableofcontents}
 \mainmatter
 \input{build/body.tex}
+\ifdefined\BookPartialBody\else
+  \backmatter
+  \input{backmatter/errata.tex}
+\fi
 \end{document}
 
