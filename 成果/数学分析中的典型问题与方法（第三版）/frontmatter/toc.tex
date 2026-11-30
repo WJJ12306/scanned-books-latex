@@ -11,6 +11,10 @@
   \setlength{\parindent}{0pt}%
   \fontsize{11}{12.7}\selectfont}
 \newcommand{\BookTocEnd}{%
+  \ifdefined\BookPartialBody\else
+    \BookTocRow{C}{back:errata}{勘误与校订说明}{%
+      \ifcsname r@back:errata\endcsname\pageref*{back:errata}\fi}%
+  \fi
   \clearpage
   \addtocounter{page}{\numexpr\BookTocFirstFolio-1\relax}%
   \global\let\thepage\BookTocPreviousPage
