@@ -1,0 +1,116 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\begin{document}
+% S07 物理页 434–442 附解，S02 物理页 55–56 对照题面。
+\begin{center}
+{\Large\bfseries 东华大学\quad 2024 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （15 分）设 \(A,B\) 分别为 \(m\times n\) 与 \(n\times m\) 矩阵，记 \(M=\begin{pmatrix}E_m&A\\B&E_n\end{pmatrix}\)。\\
+（1）证明 \(|E_n-BA|=|E_m-AB|\)。\\
+（2）记 \(N=\begin{pmatrix}\lambda E_m&A\\B&\lambda E_n\end{pmatrix}\)，通过求 \(|N|\) 讨论 \(AB\) 与 \(BA\) 特征值的关系。
+\item[2.] （20 分）设矩阵
+\[
+A=\begin{pmatrix}
+1&&&&1\\
+1&1&&&\\
+&1&\ddots&&\\
+&&\ddots&1&\\
+&&&1&1
+\end{pmatrix}.
+\]
+求 \(A\) 的行列式、秩和 \(A^*\)。
+\item[3.] （20 分）设 \(A\) 为可逆实矩阵。\\
+（1）证明 \(A^{\mathsf T}A\) 为正定矩阵。\\
+（2）证明 \(A=CD\)，其中 \(C\) 是正交矩阵，\(D\) 为正定矩阵。
+\item[4.] （20 分）设 \(V\) 是数域 \(P\) 上所有二阶矩阵构成的线性空间，\(B=\begin{pmatrix}1&-1\\2&1\end{pmatrix}\in V\)。定义 \(V\) 上的线性变换 \(\sigma(X)=B^{-1}XB\)，求 \(\sigma\) 的所有特征子空间。
+\newpage
+\item[5.] （15 分）设 \(V\) 为全体 \(n\) 阶实对称矩阵构成的线性空间，定义 \((A,B)=\tr(AB)\)，\(A,B\in V\)。\\
+（1）证明 \(V\) 满足欧氏空间的条件。\\
+（2）记子空间 \(W=\{X\in V\mid \tr X=0\}\)，求 \(W\) 的基与维数及正交补空间 \(W^\perp\) 的基与维数。
+\item[6.] （25 分）对于线性空间 \(V\) 上的线性变换 \(\sigma\)，若存在正整数 \(m\)，使得 \(\sigma^m=0\)，则称 \(\sigma\) 为幂零变换。\\
+（1）证明 \(\sigma\) 是幂零变换当且仅当 \(\sigma\) 的特征值全为 \(0\)。\\
+（2）若 \(\sigma,\tau\) 均为幂零变换，且 \(\sigma\tau=\tau\sigma\)，证明 \(\sigma+\tau\) 为幂零变换。\\
+（3）\(\sigma\) 为幂零变换，\(\tau\) 为可逆变换，且 \(\sigma\tau=\tau\sigma\)，证明 \(\sigma+\tau\) 为可逆变换。
+\item[7.] （20 分）设 \(f\colon V\to\mathbb Q\) 为映射，其中 \(V\) 为有理数域上 \(n\) 阶矩阵构成的线性空间。\\
+（1）若 \(f(A+B)=f(A)+f(B)\)，\(\forall A,B\in V\)，证明 \(f\) 为线性函数。\\
+（2）若 \(f\) 满足（1）的条件，且 \(f(AB)=f(BA)\)，\(\forall A,B\in V\)，证明
+\[
+f(X)=c\sum_{i=1}^{n}a_{ii},
+\]
+其中 \(X=(a_{ij})_{n\times n}\in V\)，\(c\) 为有理数。
+\item[8.] （15 分）已知 \(f,g\) 是线性空间 \(V\) 上的线性变换。证明\\
+（1）\(\operatorname{Im}f\subseteq\operatorname{Im}g\) 当且仅当存在线性变换 \(h\) 使得 \(f=gh\)。\\
+（2）\(\ker f\subseteq\ker g\) 当且仅当存在线性变换 \(h\) 使得 \(g=hf\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] （1）从右下块 \(E_n\) 取 Schur 补，得 \(\det M=\det(E_m-AB)\)。从左上块 \(E_m\) 取 Schur 补，得 \(\det M=\det(E_n-BA)\)。
+
+（2）当 \(\lambda\ne0\)，分别从两侧取 Schur 补，得
+\[
+\det N=\lambda^{m-n}\det(\lambda^2E_n-BA)
+=\lambda^{n-m}\det(\lambda^2E_m-AB).
+\]
+乘以 \(\lambda^{m+n}\) 并设 \(t=\lambda^2\)，得到多项式恒等式
+\(t^{m}\det(tE_n-BA)=t^{n}\det(tE_m-AB)\)。
+所以非零特征值及其代数重数相同，\(AB\) 与 \(BA\) 的零特征值代数重数之差为 \(m-n\)（不出现时按 \(0\) 计）。
+\item[2.] 设 \(P=A-I_n\)，即 \(Pe_i=e_{i+1}\ (i<n)\)，\(Pe_n=e_1\)。因 \(e_1,Pe_1,\ldots,P^{n-1}e_1\) 为一组基，且 \(P^n=I_n\)，其特征多项式为 \(x^n-1\)。故 \(A=I_n+P\) 的特征值为 \(1+\omega\)，其中 \(\omega^n=1\)，于是
+\[
+\det A=\prod_{\omega^n=1}(1+\omega)=1-(-1)^n.
+\]
+\(n\) 为奇数时秩为 \(n\)。\(n\) 为偶数时 \(-1\) 是 \(P\) 的单特征值，秩为 \(n-1\)。
+
+记 \(S=\sum_{j=0}^{n-1}(-1)^jP^j\)，则 \(AS=SA=(1-(-1)^n)I_n\)。
+奇数阶时 \(S=(\det A)A^{-1}=A^*\)。偶数阶时 \(A^*,S\) 的列均在一维的 \(\ker A\) 中，且行均在一维的左核中，因此二者成比例。\((1,1)\) 余子式为 \(1\)，而 \(S_{11}=1\)，所以仍有 \(A^*=S\)。
+\item[3.] （1）\(A^{\mathsf T}A\) 对称，且对 \(x\ne0\) 有 \(x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2>0\)。
+
+（2）将 \(A^{\mathsf T}A\) 正交对角化并对正特征值取平方根，得到其正定平方根 \(D\)。取 \(C=AD^{-1}\)，则 \(C^{\mathsf T}C=D^{-1}D^2D^{-1}=I\)，且 \(CD=A\)。
+\item[4.] 在基 \(E_{11},E_{12},E_{21},E_{22}\) 下，逐一计算 \(B^{-1}E_{ij}B\)，得变换矩阵
+\[
+\frac13\begin{pmatrix}
+1&2&1&2\\
+-1&1&-1&1\\
+-2&-4&1&2\\
+2&-2&-1&1
+\end{pmatrix}.
+\]
+其特征多项式为 \((\lambda-1)^2(\lambda^2+\tfrac23\lambda+1)\)。
+直接解 \(XB=BX\) 得 \(V_1=\Span_P\{I,B-I\}\)。
+若 \(P\) 含 \(\zeta=\mathrm i\sqrt2\)，则另有两个单特征值 \(\lambda_\pm=(-1\pm2\zeta)/3\)。代入 \(XB=\lambda_\pm BX\)，可取
+\[
+X_\pm=\begin{pmatrix}-1&\mp\zeta/2\\\mp\zeta&1\end{pmatrix},
+\qquad V_{\lambda_\pm}=\Span_P\{X_\pm\}.
+\]
+若 \(\zeta\notin P\)，则在 \(P\) 上仅有 \(V_1\)，其余两个特征子空间在扩域上出现。
+\item[5.] （1）迹的线性和 \(\tr(AB)=\tr(BA)\) 给出双线性与对称性。对实对称矩阵 \(A=(a_{ij})\)，有 \(\tr(A^2)=\sum_i a_{ii}^2+2\sum_{i<j}a_{ij}^2\)，且只在 \(A=0\) 取零。因此这是内积。
+
+（2）迹是非零线性泛函，故 \(\dim W=n(n+1)/2-1\)。
+\(E_{ij}+E_{ji}\ (i<j)\) 与 \(E_{ii}-E_{nn}\ (i<n)\) 的迹都为零，且线性无关，数目等于该维数，故合为一组基。\(I\) 与 \(W\) 正交，且 \(W^\perp\) 为一维，所以 \(\{I\}\) 为 \(W^\perp\) 的一组基。
+\item[6.] （1）按有限维空间讨论，并在特征多项式的分裂域中计全部特征值。若 \(\sigma^m=0\) 且 \(\sigma v=\lambda v\)（\(v\ne0\)），则 \(\lambda^mv=0\)，故 \(\lambda=0\)。反之若全部特征值为 \(0\)，则 \(\chi_\sigma(t)=t^{\dim V}\)，由 Cayley--Hamilton 定理可知 \(\sigma\) 幂零。
+
+（2）设 \(\sigma^a=0,\ \tau^b=0\)。两者可交换，故二项式展开 \((\sigma+\tau)^{a+b-1}\) 的每一项都含有 \(\sigma^a\) 或 \(\tau^b\) 作为因子，因此该幂为零。
+
+（3）\(\sigma\) 与 \(\tau^{-1}\) 可交换，故 \(\eta=\tau^{-1}\sigma\) 满足 \(\eta^a=0\)。于是 \(I+\eta\) 的逆是 \(\sum_{j=0}^{a-1}(-\eta)^j\)。所以 \(\sigma+\tau=\tau(I+\eta)\) 可逆。
+\item[7.] （1）加法性给出 \(f(0)=0\)、\(f(-A)=-f(A)\) 与整倍齐次性。对 \(q>0,\ p,q\in\mathbb Z\) 有 \(qf((p/q)A)=f(pA)=pf(A)\)，故有理数齐次性也成立。
+
+（2）当 \(i\ne j\)，\(E_{ii}E_{ij}=E_{ij}\)，\(E_{ij}E_{ii}=0\)，所以 \(f(E_{ij})=0\)。又 \(E_{ij}E_{ji}=E_{ii}\)，\(E_{ji}E_{ij}=E_{jj}\)，所以 \(f(E_{ii})=f(E_{jj})\)。令 \(c=f(E_{11})\in\mathbb Q\)，按矩阵单位展开即得 \(f(X)=c\tr X\)。
+\item[8.] 两处复合等式依像与核的包含方向校正。
+
+（1）若 \(f=gh\)，则 \(\operatorname{Im}f\subseteq\operatorname{Im}g\)。反之，对 \(V\) 的一组基中各 \(e_j\)，取 \(u_j\) 使 \(g(u_j)=f(e_j)\)。令 \(h(e_j)=u_j\) 并线性延拓，则 \(gh=f\)。
+
+（2）若 \(g=hf\)，则 \(f(x)=0\) 蕴含 \(g(x)=0\)。反之，先在 \(\operatorname{Im}f\) 上定义 \(\tilde h(f(v))=g(v)\)。因 \(\ker f\subseteq\ker g\)，同一原像类给出相同的 \(g(v)\)，故定义良好且线性。将 \(\tilde h\) 线性延拓到 \(V\)，即得 \(g=hf\)。
+\end{description}
+\end{document}

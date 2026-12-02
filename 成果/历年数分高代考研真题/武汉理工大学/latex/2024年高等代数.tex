@@ -1,0 +1,109 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\begin{document}
+\begin{center}
+{\Large\bfseries 武汉理工大学\quad 2024 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\subsection*{一、解答题}
+\begin{description}
+\item[1.] （10 分）计算行列式
+\[
+D_n=\begin{vmatrix}
+a+1&a+2&a+3&\cdots&a+n\\
+a+2&a+3&a+4&\cdots&a+1\\
+a+3&a+4&a+5&\cdots&a+2\\
+\vdots&\vdots&\vdots&&\vdots\\
+a+n&a+1&a+2&\cdots&a+n-1
+\end{vmatrix}.
+\]
+\item[2.] （15 分）已知非齐次线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4=-1,\\
+4x_1+3x_2+5x_3-x_4=-1,\\
+ax_1+x_2+3x_3+bx_4=1
+\end{cases}
+\]
+有三个线性无关的解。
+\par （1）求系数矩阵的秩。
+\par （2）求 \(a,b\) 及解集合的秩与极大线性无关组。
+\item[3.] （15 分）已知 \(A\) 为四阶矩阵，且有特征值 \(1,-1,2,-2\)，求 \(\left|\frac1{16}(A^*)^*+A^3A^*-2E\right|\)。
+\item[4.] （20 分）已知 \(W=\{A\mid\operatorname{tr}(A)=0,\ A\in\mathbb R^{2\times2}\}\)。
+\par （1）证明 \(W\) 为 \(\mathbb R^{2\times2}\) 的子空间。
+\par （2）求 \(W\) 的维数与一组基。
+\item[5.] （20 分）已知数域 \(P\) 上的线性空间
+\[
+V=\{f(t)\mid f(t)=a_0+a_1t+a_2t^2,\ a_0,a_1,a_2\in P\}.
+\]
+设 \(\mathcal T\) 为 \(V\) 上的线性变换，对 \(f(t)\in V\)，令 \(\mathcal T(f(t))=f(2)\)，右端视为常数多项式。
+\par （1）求 \(\mathcal T\) 在基 \(1,t,t^2\) 下的矩阵 \(A\)。
+\par （2）求 \(\mathcal T\) 的特征子空间的维数与基。
+\newpage
+\item[6.] （20 分）已知二次型
+\[
+f(x_1,x_2,x_3)=x_1^2+4x_2^2+4x_3^2+2tx_1x_2-2x_1x_3+4x_2x_3
+\]
+为正定二次型。
+\par （1）求 \(t\) 的取值范围。
+\par （2）求一个非退化线性替换化二次型为规范型。
+\item[7.] （20 分）已知 \(A\) 为三阶实对称矩阵，\(1,-1,0\) 为 \(A\) 的特征值，\(\alpha_1=(1,-2,1)^{\mathsf T}\) 为 \(\lambda=1\) 对应的特征向量，\(\alpha_2=(-1,a,1)^{\mathsf T}\) 为 \(\lambda=-1\) 对应的特征向量，求 \(a\) 的值及矩阵 \(A\)。
+\end{description}
+\subsection*{二、证明题}
+\begin{description}
+\item[8.] （20 分）设 \(A\in M_{m\times n}(\mathbb R)\)，\(\operatorname{rank}(A)=r\)。
+\par （1）证明存在 \(m\) 阶正交矩阵 \(P\) 和 \(n\) 阶正交矩阵 \(Q\)，使得 \(P^{\mathsf T}AQ=\bigl(\begin{smallmatrix}D&O\\O&O\end{smallmatrix}\bigr)\)，其中 \(D\) 为 \(r\) 阶可逆对角矩阵。
+\par （2）若 \(A=\bigl(\begin{smallmatrix}1&1\\0&0\\1&1\end{smallmatrix}\bigr)\)，求相应的正交矩阵 \(P,Q\)，使得 \(P^{\mathsf T}AQ=\bigl(\begin{smallmatrix}D&O\\O&O\end{smallmatrix}\bigr)\)。
+\item[9.] （10 分）设 \(V=V_1\oplus V_2\)，\(\alpha_1,\ldots,\alpha_s\) 是 \(V_1\) 中线性无关的向量，\(\beta_1,\ldots,\beta_t\) 是 \(V_2\) 中线性无关的向量。证明 \(\alpha_1,\ldots,\alpha_s,\beta_1,\ldots,\beta_t\) 线性无关。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 用 \(0,\ldots,n-1\) 编行列。设 \(C_{ij}=a+1+((j-i)\bmod n)\)，\(R\) 为行指标 \(i\mapsto -i\bmod n\) 的置换矩阵，则题中矩阵为 \(RC\)。置换 \(R\) 有 \(\lfloor(n-1)/2\rfloor\) 对交换。
+对 \(\omega^n=1\)，向量 \((1,\omega,\ldots,\omega^{n-1})^{\mathsf T}\) 是 \(C\) 的特征向量，特征值为 \(\sum_{j=1}^n(a+j)\omega^{j-1}\)。当 \(\omega=1\) 时为 \(n(2a+n+1)/2\)。其余由几何和求导得 \(n/(\omega-1)\)。又 \(\prod_{\omega\ne1}(1-\omega)=n\)，所以
+\[
+D_n=(-1)^{n-1+\lfloor(n-1)/2\rfloor}
+       \frac{n^{\,n-1}}{2}(2a+n+1).
+\]
+\item[2.] （1）前两行无关，故秩至少为 \(2\)。取三个线性无关的解，其中两个与第三个的差仍线性无关，且属于齐次方程组的解空间，因此秩至多为 \(2\)。
+\par （2）第三个增广行是前两行的线性组合。设系数为 \(s,t\)，由第二、三列得 \(s+3t=1,\ s+5t=3\)，故 \(s=-2,t=1\)，且右端满足一致性。因此 \(a=2,b=-3\)。通解为
+\[
+(2,-3,0,0)^{\mathsf T}+u(-2,1,1,0)^{\mathsf T}
++v(4,-5,0,1)^{\mathsf T}.
+\]
+解集合的秩为 \(3\)。在 \((u,v)=(0,0),(1,0),(0,1)\) 处所得三个解构成极大线性无关组。
+\item[3.] \(\det A=4,\ A^*=4A^{-1},\ (A^*)^*=16A\)。所求为 \(\det(A+4A^2-2E)=3\cdot1\cdot16\cdot12=576\)。
+\item[4.] （1）\(W\) 是线性泛函 \(\operatorname{tr}\) 的核。
+\par （2）任一 \(A\in W\) 形如 \(\bigl(\begin{smallmatrix}a&b\\c&-a\end{smallmatrix}\bigr)\)。令 \(a,b,c\) 依次取 \(1\)，其余取 \(0\)，所得三个矩阵构成一组基，故 \(\dim W=3\)。
+\item[5.] （1）\(\mathcal T\) 将基向量依次变为 \(1,2,4\)，所以 \(A=\bigl(\begin{smallmatrix}1&2&4\\0&0&0\\0&0&0\end{smallmatrix}\bigr)\)。
+\par （2）特征值 \(1\) 对应常数多项式，维数为 \(1\)，基为 \(1\)。特征值 \(0\) 对应所有在 \(2\) 处为零的多项式，维数为 \(2\)，一组基为 \(t-2,t^2-4\)。
+\item[6.] （1）二次型矩阵的顺序主子式为 \(1,4-t^2,-4(t-1)(t+2)\)，全正等价于 \(-2<t<1\)。
+\par （2）配方得到
+\[
+f=(x_1+tx_2-x_3)^2+(4-t^2)\left(x_2+\frac{x_3}{2-t}\right)^2+
+ \frac{4(1-t)}{2-t}x_3^2.
+\]
+取 \(z_1=x_1+tx_2-x_3,\ z_2=\sqrt{4-t^2}(x_2+x_3/(2-t)),\
+z_3=2\sqrt{(1-t)/(2-t)}\,x_3\)。这是可逆变换，所得规范型为 \(z_1^2+z_2^2+z_3^2\)。
+\newpage
+\item[7.] 由 \(0=\alpha_1^{\mathsf T}\alpha_2=-2a\) 得 \(a=0\)。谱分解给出
+\[
+A=\frac{\alpha_1\alpha_1^{\mathsf T}}6-\frac{\alpha_2\alpha_2^{\mathsf T}}2
+ =\frac13\begin{pmatrix}-1&-1&2\\-1&2&-1\\2&-1&-1\end{pmatrix}.
+\]
+\item[8.] （1）取 \(A^{\mathsf T}A\) 的标准正交特征基 \(q_1,\ldots,q_n\)，其中正特征值为 \(d_1^2,\ldots,d_r^2\)，令 \(d_i>0\)。\(p_i=Aq_i/d_i\)（\(1\le i\le r\)）相互正交且为单位向量，扩充为 \(\mathbb R^m\) 的标准正交基。以这些向量为列组成 \(P,Q\)。对 \(i>r\)，由 \(\|Aq_i\|^2=0\) 得 \(Aq_i=0\)，所以所得 \(D=\operatorname{diag}(d_1,\ldots,d_r)\)。
+\par （2）取
+\[
+Q=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+P=\begin{pmatrix}1/\sqrt2&0&1/\sqrt2\\0&1&0\\1/\sqrt2&0&-1/\sqrt2\end{pmatrix}.
+\]
+两矩阵均正交，直接相乘得 \(P^{\mathsf T}AQ=\bigl(\begin{smallmatrix}2&0\\0&0\\0&0\end{smallmatrix}\bigr)\)。
+\item[9.] 若 \(\sum_i c_i\alpha_i+\sum_j d_j\beta_j=0\)，由直和分解的唯一性，两和分别为零。各组独立，故全部系数为零。
+\end{description}
+\end{document}

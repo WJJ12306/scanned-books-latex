@@ -1,0 +1,84 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\begin{document}
+% S07/1516–1524，回忆版。
+\begin{center}
+{\Large\bfseries 暨南大学\quad 2026 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （10 分）求下列行列式的值及第一行元素的代数余子式之和。回忆版有两个版本：
+\[
+D_1=\begin{vmatrix}2&1&1&1\\1&2&2&1\\1&2&1&2\\1&2&2&1\end{vmatrix},\qquad
+D_2=\begin{vmatrix}2&1&1&1\\1&2&0&1\\1&0&2&1\\1&1&1&2\end{vmatrix}.
+\]
+\item[2.] 证明：对任意数域上的 \(n\) 阶矩阵 \(A\)，都存在 \(n\) 阶矩阵 \(B,C\)，使得 \(A=B+C\)，且 \(B^T=B,\ C^T=-C\)。
+\item[3.] （15 分）在实数域和复数域上将 \(x^{2026}-1\) 分解为不可约因式的乘积。
+\item[4.] （15 分）设 \(f(x)=c_0+c_1x+\cdots+c_nx^n\)。证明：若 \(f(x)\) 有 \(n+1\) 个不同的根，那么 \(f(x)\) 是零多项式。
+\item[5.] （15 分）将下列向量施密特正交化：\(\alpha_1=(1,1)^T,\ \alpha_2=(1,3)^T\)。
+\item[6.] （15 分）设方阵 \(A\) 满足 \(A^2-3A-E=O\)。证明 \(A+2E,A-4E\) 都是可逆矩阵，并用 \(A\) 的多项式表示它们的逆。
+\item[7.] （20 分）在四维实向量空间中，设
+\[
+\begin{gathered}
+\alpha_1=(2,1,0,1),\quad \alpha_2=(1,1,1,-1),\quad \alpha_3=(3,2,1,0),\\
+\beta_1=(-1,0,1,2),\quad \beta_2=(-1,3,7,1).
+\end{gathered}
+\]
+\(\alpha_1,\alpha_2,\alpha_3\) 生成的子空间为 \(V_1\)，\(\beta_1,\beta_2\) 生成的子空间为 \(V_2\)。求 \(V_1,V_2\) 的维数及 \(V_1+V_2\) 的一组基。
+\item[8.] （25 分）设 \(A\) 是 \(n\) 阶可逆实矩阵，\(E\) 是 \(n\) 阶单位矩阵。证明：正数 \(t\) 足够小时，\((A^TA-tE)^{-1}\) 是正定矩阵。
+\item[9.] （25 分）已知 \(\cos\frac{\theta}{2}\ne0\)，矩阵
+\[
+U=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix},
+\]
+\(E\) 是三阶单位矩阵。证明 \(E+U\) 可逆，且
+\[
+(E-U)(E+U)^{-1}=\tan\frac{\theta}{2}\begin{pmatrix}0&0&0\\0&0&1\\0&-1&0\end{pmatrix}.
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 第一版第二、四行相同，故行列式及第一行的各代数余子式均为 \(0\)。第二版沿第一行计算，四个代数余子式依次为 \(4,-2,-2,0\)，和为 \(0\)，行列式为 \(2\cdot4-2-2=4\)。
+\item[2.] 取 \(B=(A+A^T)/2\)，\(C=(A-A^T)/2\)。直接相加和转置即得 \(B+C=A,\ B^T=B,\ C^T=-C\)。
+\item[3.] 令 \(\zeta=e^{2\pi i/2026}\)。在 \(\C[x]\) 中，
+\(x^{2026}-1=\prod_{j=0}^{2025}(x-\zeta^j)\)。
+在实数域上，保留实根 \(1,-1\) 的一次因式，将其余共轭根配对，得
+\[
+x^{2026}-1=(x-1)(x+1)
+\prod_{j=1}^{1012}\left(x^2-2\cos\frac{2\pi j}{2026}\,x+1\right).
+\]
+各二次因式的两根均非实，故在 \(\R[x]\) 中不可约。
+\item[4.] 设不同的根为 \(r_1,\ldots,r_{n+1}\)。逐次应用因式定理得 \(\prod_{j=1}^{n+1}(x-r_j)\mid f(x)\)。非零的 \(f\) 次数至多为 \(n\)，所以 \(f=0\)。
+\item[5.] 取 \(\beta_1=\alpha_1\)，则
+\(\beta_2=\alpha_2-\frac{(\alpha_2,\beta_1)}{(\beta_1,\beta_1)}\beta_1=(1,3)^T-2(1,1)^T=(-1,1)^T\)。
+因此一组正交向量为 \((1,1)^T,(-1,1)^T\)。
+\item[6.] 用 \(A^2=3A+E\) 化简，有
+\((A+2E)(5E-A)=9E\)，\((A-4E)(A+E)=-3E\)。
+因此 \((A+2E)^{-1}=(5E-A)/9,\ (A-4E)^{-1}=-(A+E)/3\)。
+\item[7.] \(\alpha_3=\alpha_1+\alpha_2\)，且 \(\alpha_1,\alpha_2\) 线性无关，故 \(\dim V_1=2\)。\(\beta_1,\beta_2\) 也线性无关，故 \(\dim V_2=2\)。
+又有 \(\beta_2=-\alpha_1+4\alpha_2+3\beta_1\)。以 \(\alpha_1,\alpha_2,\beta_1\) 为列所得矩阵的第 1、2、4 行构成一个行列式为 \(4\) 的三阶子式，故这三个向量组成 \(V_1+V_2\) 的一组基。
+\item[8.] 对非零 \(x\)，有 \(x^TA^TAx=\|Ax\|^2>0\)，故 \(A^TA\) 正定。取 \(0<t<\lambda_{\min}(A^TA)\)，则 \(A^TA-tE\) 的各特征值 \(\lambda_i-t\) 均为正。正交对角化后取逆，各对角元变为 \(1/(\lambda_i-t)>0\)，故其逆也正定。
+\item[9.] 写 \(c=\cos\theta,\ s=\sin\theta\)，令 \(R=\begin{pmatrix}c&-s\\s&c\end{pmatrix}\)。有 \(\det(E+U)=2[(1+c)^2+s^2]=4(1+c)\)，且 \(1+c=2\cos^2(\theta/2)>0\)。
+\[
+(I_2-R)(I_2+R)^{-1}
+=\frac{1}{2(1+c)}
+\begin{pmatrix}1-c&s\\-s&1-c\end{pmatrix}
+\begin{pmatrix}1+c&s\\-s&1+c\end{pmatrix}
+=\frac{s}{1+c}\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+由 \(s/(1+c)=\tan(\theta/2)\) 且首个一阶块为零，即得所求。
+\end{description}
+\end{document}
+

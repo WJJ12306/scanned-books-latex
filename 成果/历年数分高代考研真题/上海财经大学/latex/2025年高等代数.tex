@@ -1,0 +1,111 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\blank}{\rule{2em}{0.4pt}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\T}{\mathsf T}
+\begin{document}
+% 回忆版。S07 物理页 462–472，题面对照 S05 物理页 156–157。
+\begin{center}
+{\Large\bfseries 上海财经大学\quad 2025 年\quad 高等代数（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 已知 \(A\) 为 \(n\) 阶矩阵，证明 \(A^3=I\) 的充要条件是 \(r(A-I)+r(A^2+A+I)=n\)。
+\item[2.] 求行列式
+\[
+ D_n=\begin{vmatrix}
+ 0&1&1&\cdots&1\\1&0&x&\cdots&x\\1&x&0&\cdots&x\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\1&x&x&\cdots&0
+ \end{vmatrix}.
+\]
+\item[3.] 设 \(A,B\) 都是 \(n\) 阶复矩阵，\(f_A(x),f_B(x)\) 分别是它们的特征多项式。证明下列说法等价：
+\par（1）\(A,B\) 没有公共的特征值。
+\par（2）\((f_A(x),f_B(x))=1\)。
+\par（3）\(AX=XB\) 只有零解。
+\item[4.] \(V\) 是复数域上所有 \(n\) 阶矩阵组成的线性空间，\(\mathcal A\) 是 \(V\) 上的线性变换，\(\mathcal A(X)=AX-XA^\T\)（另一回忆版本为 \(\mathcal A(X)=AX\)）。证明若 \(A\) 可对角化，则 \(\mathcal A\) 可对角化。
+\item[5.] 实二次型
+\[
+ f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2ax_1x_2+2x_1x_3+2bx_2x_3
+\]
+经正交变换 \(X=PY\) 得标准形 \(f=y_2^2+2y_3^2\)，求 \(a,b\) 和正交矩阵 \(P\)。
+\item[6.] 已知
+\[
+ A=\begin{pmatrix}1&2&0&0\\2&5&0&0\\0&0&2&2\\4&0&2&1\end{pmatrix}.
+\]
+矩阵 \(X\) 满足 \((A^*)^*XA^*=8(AX-A)\)，求 \(A^*,(A^*)^*,|(A^*)^*|,X\)。
+\item[7.] 设 \(A,B,C\) 为实矩阵，证明 \(\begin{pmatrix}A&B\\B^\T&C\end{pmatrix}\) 正定的充要条件是 \(A\) 与 \(C-B^\T A^{-1}B\) 正定。
+\newpage
+\item[8.] 给定方程组
+\[
+ \begin{cases}x_1-x_2-x_3+x_4=1,\\x_1-3x_2-3x_3+x_4=1.\end{cases}
+\]
+（1）求方程组的通解。
+\par（2）最多可以找出多少个线性无关的解向量？找出一组，用它来表示所有的解。
+\item[9.] 求矩阵 \(A=\begin{pmatrix}3&1&0\\-1&1&0\\-1&-1&2\end{pmatrix}\) 的 Jordan 标准形，并计算 \(A^n+A^{n-1}+I\)。
+\item[10.] 设 \(V\) 是复数域上的 \(n\) 维线性空间，\(\varphi,\psi\) 为 \(V\) 上的线性变换，且 \(\varphi^2=\psi^2=\mathrm{id}_V\)，这里 \(\mathrm{id}_V\) 是 \(V\) 上的恒等变换。证明：
+\par（1）若 \(n\) 是奇数，则 \(\varphi,\psi\) 有公共的特征向量。
+\par（2）若 \(n\) 是偶数，则存在子空间 \(W\) 同时为 \(\varphi,\psi\) 的不变子空间，且 \(\dim W=1\) 或 \(2\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 设 \(f(x)=x-1,\ g(x)=x^2+x+1\)。二者在数域上互素，代入 \(A\) 的 Bézout 等式给出 \(\ker f(A)\cap\ker g(A)=\{0\}\)，故两秩之和至少为 \(n\)。
+\par 若 \(A^3=I\)，则 \(f(A)g(A)=O\)，故 \(\operatorname{im}g(A)\subseteq\ker f(A)\)，两秩之和至多为 \(n\)，从而恰为 \(n\)。
+\par 反之，若两秩之和为 \(n\)，则两核的维数和为 \(n\)，空间是两核的直和。\(A^3-I=f(A)g(A)\) 在两核上均为零，故 \(A^3=I\)。
+\item[2.] 令 \(m=n-1\)，\(\mathbf 1=(1,\ldots,1)^\T\)。右下块 \(H=x(\mathbf1\mathbf1^\T-I_m)\) 在 \(\mathbf1\) 方向及其正交补上的特征值分别为 \(x(n-2),-x\)。当 \(n>2,\ x\ne0\) 时，\(\det H=x^{n-1}(n-2)(-1)^{n-2}\)，且 \(H^{-1}\mathbf1=\mathbf1/[x(n-2)]\)。由 Schur 补公式，
+\[
+ D_n=-\det H\cdot\mathbf1^\T H^{-1}\mathbf1=(-1)^{n-1}(n-1)x^{n-2}.
+\]
+两边都是关于 \(x\) 的多项式，故 \(x=0\) 时仍成立。\(n=2\) 时直接得 \(D_2=-1\)，也符合公式。
+\item[3.] （1）与（2）等价，因为两个复多项式有公根当且仅当它们有非常数公因式。
+\par（2）推出（3）。设 \(pf_A+qf_B=1\)。若 \(AX=XB\)，则 \(h(A)X=Xh(B)\) 对任意多项式 \(h\) 成立。由 Cayley--Hamilton 定理，
+\[
+ X=p(A)f_A(A)X+q(A)f_B(A)X=q(A)Xf_B(B)=O.
+\]
+（3）推出（1）。若有公共特征值 \(\lambda\)，取非零向量 \(Au=\lambda u,\ B^\T v=\lambda v\)，则 \(X=uv^\T\ne O\) 满足 \(AX=XB\)，矛盾。
+\item[4.] 设 \(A=SDS^{-1}\)，\(D=\diag(\lambda_1,\ldots,\lambda_n)\)。经可逆换元 \(X=SYS^\T\)，有 \(\mathcal A(X)=S(DY-YD)S^\T\)。矩阵单位 \(E_{ij}\) 满足 \(DE_{ij}-E_{ij}D=(\lambda_i-\lambda_j)E_{ij}\)，构成一组特征向量基。
+\par 对另一版本，取 \(X=SY\)，则 \(AX=SDY\)。由 \(DE_{ij}=\lambda_i E_{ij}\)，同样得到一组特征向量基。
+\item[5.] 二次型的矩阵为 \(C=\begin{pmatrix}1&a&1\\a&1&b\\1&b&1\end{pmatrix}\)，特征值为 \(0,1,2\)。比较二阶主子式之和与特征值两两乘积之和，得 \(2-a^2-b^2=2\)，故 \(a=b=0\)。对应 \(0,1,2\) 的单位特征向量可取
+\[
+ \tfrac1{\sqrt2}(1,0,-1)^\T,\quad (0,1,0)^\T,\quad \tfrac1{\sqrt2}(1,0,1)^\T.
+\]
+以上述向量依次为列即得所求的一个 \(P\)，各列的符号可独立改变。
+\item[6.] \(\det A=-2\)，由伴随矩阵公式，
+\[
+ A^*=-2A^{-1}=\begin{pmatrix}-10&4&0&0\\4&-2&0&0\\40&-16&1&-2\\-40&16&-2&2\end{pmatrix},\qquad
+ (A^*)^*=4A.
+\]
+故 \(|(A^*)^*|=4^4\det A=-512\)。代入原方程，左乘 \(A^{-1}\) 并化简得 \(X(A^{-1}+I)=I\)。计算得
+\[
+ X=(A^{-1}+I)^{-1}=
+ \begin{pmatrix}1/4&1/4&0&0\\1/4&3/4&0&0\\-3&1&0&1\\9/2&-3/2&1&-1/2\end{pmatrix}.
+\]
+\item[7.] 记左侧分块矩阵为 \(M\)。若 \(M\) 正定，代入向量 \((x^\T,0)^\T\)，由 \(x^\T Ax>0\)（\(x\ne0\)）得 \(A\) 正定。令 \(S=\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}\)，则
+\[
+ S^\T MS=\begin{pmatrix}A&0\\0&C-B^\T A^{-1}B\end{pmatrix}.
+\]
+正定性在可逆合同变换下保持。右端分块对角矩阵正定等价于两对角块均正定，故充要性成立。
+\item[8.] （1）相减得 \(x_2=-x_3\)，回代得 \(x_1+x_4=1\)，故通解为 \((1-t,-s,s,t)^\T\)（\(s,t\in\mathbb R\)）。
+\par（2）解集为特解 \(\alpha_0=(1,0,0,0)^\T\) 加上二维齐次解空间，前者不在后者中，故解集的线性张成空间为三维。取
+\[
+ \alpha_1=(1,-1,1,0)^\T,\qquad \alpha_2=(0,0,0,1)^\T .
+\]
+三者都是解，比较第三、第四、第一坐标可知三者线性无关，故最多取三个。通解为 \((1-s-t)\alpha_0+s\alpha_1+t\alpha_2\)。
+\item[9.] 令 \(N=A-2I\)，有 \(N^2=O,\ r(N)=1\)。于是 \(J=J_2(2)\oplus J_1(2)\)。可取 \(v_2=(1,0,0)^\T,\ v_1=Nv_2=(1,-1,-1)^\T,\ v_3=(-1,1,0)^\T\) 构成 Jordan 基。
+\par 由二项式展开 \(A^k=2^kI+k2^{k-1}N\)（\(k\ge0\)），故
+\[
+ A^n+A^{n-1}+I=(3\cdot 2^{n-1}+1)I+2^{n-2}(3n-1)(A-2I).
+\]
+\item[10.] 令 \(T=\varphi\psi\)，则 \(\psi T\psi=T^{-1}\)。若 \(Tv=\lambda v\)（\(v\ne0\)），则 \(\lambda\ne0\)，且 \(\varphi\psi v=\lambda v,\ \varphi v=\lambda^{-1}\psi v\)。
+\par（1）\(T\) 与 \(T^{-1}\) 相似，特征值按代数重数按 \(\lambda,\lambda^{-1}\) 配对。若 \(n\) 为奇数，可取 \(\lambda=\pm1\) 及对应的 \(v\)。若 \(v,\psi v\) 线性相关，则 \(v\) 是公共特征向量。否则 \(u=v+\psi v\ne0\)，且 \(\psi u=u,\ \varphi u=\lambda u\)。
+\par（2）取 \(T\) 的任一特征向量 \(v\)，由上式知 \(W=\operatorname{span}\{v,\psi v\}\) 对 \(\varphi,\psi\) 均不变，且维数为 \(1\) 或 \(2\)。
+\end{description}
+\end{document}
+

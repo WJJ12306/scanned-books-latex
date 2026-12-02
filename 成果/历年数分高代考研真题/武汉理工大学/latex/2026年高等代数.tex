@@ -1,0 +1,108 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\begin{document}
+\begin{center}
+{\Large\bfseries 武汉理工大学\quad 2026 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+1+b_1&1&1&\cdots&1\\
+1&1+b_2&1&\cdots&1\\
+1&1&1+b_3&\cdots&1\\
+\vdots&\vdots&\vdots&&\vdots\\
+1&1&1&\cdots&1+b_n
+\end{vmatrix}\quad (b_i\ne0,\ i=1,\ldots,n).
+\]
+\item[2.] 已知 \(A=\bigl(\begin{smallmatrix}2&4&0&0\\2&6&0&0\\0&0&0&4\\0&0&-2&0\end{smallmatrix}\bigr)\)。若
+\(\bigl[(\tfrac14 A)^*\bigr]^{-1}BA^{-1}=\tfrac12 AB+6E\)，求 \(B\)，其中 \({}^*\) 表示伴随矩阵。
+\item[3.] 设向量
+\[
+\alpha_1=\begin{pmatrix}a\\a\\a\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}b+1\\2b+1\\b+1\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}2\\3\\b+4\end{pmatrix},\quad
+\beta=\begin{pmatrix}1\\1\\2b+1\end{pmatrix}.
+\]
+（1）\(a,b\) 为何值时，\(\beta\) 不可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出？
+\par （2）\(a,b\) 为何值时，\(\beta\) 可由它们线性表出？写出线性表达式。
+\item[4.] 设 \(P\) 为数域，在 \(P^{2\times2}\) 中令
+\[
+V_1=\left\{\begin{pmatrix}x&-x\\y&z\end{pmatrix}\mid x,y,z\in P\right\},\quad
+V_2=\left\{\begin{pmatrix}a&b\\-a&c\end{pmatrix}\mid a,b,c\in P\right\}.
+\]
+（1）判断 \(V_1,V_2\) 是否为 \(P^{2\times2}\) 的子空间，并说明理由。
+\par （2）分别求 \(V_1+V_2,V_1\cap V_2\) 的维数和一组基。
+\item[5.] 已知 \(\mathbb R^3\) 的线性变换 \(\sigma\) 对基
+\(\varepsilon_1=(-1,0,2)^{\mathsf T},\ \varepsilon_2=(0,1,1)^{\mathsf T},\
+\varepsilon_3=(3,-1,-6)^{\mathsf T}\) 的像为
+\[
+\sigma(\varepsilon_1)=(-1,0,1)^{\mathsf T},\quad
+\sigma(\varepsilon_2)=(0,-1,-2)^{\mathsf T},\quad
+\sigma(\varepsilon_3)=(-1,-1,3)^{\mathsf T}.
+\]
+（1）求 \(\sigma\) 在基 \(\varepsilon_1,\varepsilon_2,\varepsilon_3\) 下的矩阵。
+\par （2）设 \(X=(1,1,1)^{\mathsf T}\)，求 \(\sigma(X)\)。
+\par （3）已知 \(\sigma(Y)\) 在上述基下的坐标向量为 \((2,-4,-2)^{\mathsf T}\)，求 \(Y\)。
+\item[6.] 已知实二次型
+\[
+f(x_1,x_2,x_3)=t(x_1^2+x_2^2+x_3^2)+4x_1x_2+4x_1x_3-4x_2x_3.
+\]
+（1）若 \(f\) 正定，求 \(t\) 的取值范围。
+\par （2）\(t=2\) 时，求 \(f\) 的规范形，并写出所作的非退化线性替换。
+\item[7.] 用 \(J\) 表示元素全为 \(1\) 的 \(n\) 阶方阵（\(n\ge2\)），设 \(f(x)=a+bx\in\mathbb Q[x]\)，令 \(A=f(J)\)。
+\par （1）求 \(J\) 的全部特征值及特征向量。
+\par （2）求 \(A\) 的所有特征子空间。
+\par （3）问 \(A\) 是否可对角化？若可以，求可逆矩阵 \(P\in\mathbb Q^{n\times n}\)，使得 \(P^{-1}AP\) 为对角阵。
+\item[8.] 设 \(\sigma,\tau\) 为 \(n\) 维线性空间 \(V\) 上的线性变换，满足 \(\sigma^2=\sigma\)。证明：
+\par （1）\(V=\operatorname{Im}\sigma\oplus\ker\sigma\)。
+\par （2）\(\operatorname{Im}\sigma,\ker\sigma\) 均为 \(\tau\) 的不变子空间当且仅当 \(\sigma\tau=\tau\sigma\)。
+\item[9.] 设 \(A,B\) 为 \(n\) 阶实对称正定矩阵，\(n\ge2\)。证明 \(|A+B|>|A|+|B|\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 令 \(C=\operatorname{diag}(b_1,\ldots,b_n)\)，并以 \(\mathbf1\) 表示全 \(1\) 列向量。由秩一更新的行列式公式，
+\[
+D_n=\det(C+\mathbf1\mathbf1^{\mathsf T})
+=\left(\prod_{i=1}^n b_i\right)\left(1+\sum_{i=1}^n \frac1{b_i}\right).
+\]
+\item[2.] 因 \(\det A=32\)，令 \(C=A/4\)，有 \(\det C=1/8\)，故 \((C^*)^{-1}=8C=2A\)。左乘 \((2A)^{-1}\) 并整理得
+\(B(A^{-1}-E/4)=3A^{-1}\)。因 \(\det(4E-A)=-288\ne0\)，
+\[
+B=12(4E-A)^{-1}
+=\begin{pmatrix}2&-4&0&0\\-2&-2&0&0\\0&0&2&2\\0&0&-1&2\end{pmatrix}.
+\]
+\item[3.] 矩阵 \(M=(\alpha_1,\alpha_2,\alpha_3)\) 的行列式为 \(ab(b+2)\)。其非零时，由 \(Mc=\beta\) 解得
+\[
+\beta=\frac{4-b}{a(b+2)}\alpha_1-\frac2{b+2}\alpha_2+\frac{2b}{b+2}\alpha_3.
+\]
+当 \(b=0\)，恒有 \(\beta=\alpha_2\)。其余奇异情形中，若增广矩阵 \((M,\beta)\) 的三阶子式 \(2ab^2\) 和 \(-b(b-4)\) 有一个非零，则不可表出。二者同时为零仅当 \((a,b)=(0,4)\)，此时 \(\beta=-\alpha_2/3+4\alpha_3/3\)。因此可表出的情形恰为 \(ab(b+2)\ne0\)、\(b=0\)，或 \((a,b)=(0,4)\)。其余均不可表出。
+\item[4.] （1）两者都是由三个自由参数线性生成的子空间，且矩阵元素可确定各自三个参数，维数均为 \(3\)。
+\par （2）逐项比较得
+\[
+V_1\cap V_2=\left\{\begin{pmatrix}x&-x\\-x&z\end{pmatrix}\mid x,z\in P\right\}.
+\]
+维数为 \(2\)，令 \((x,z)\) 分别为 \((1,0),(0,1)\) 得一组基。和空间维数为 \(3+3-2=4\)，所以 \(V_1+V_2=P^{2\times2}\)，可取四个矩阵单位作基。
+\item[5.] 令 \(P=(\varepsilon_1,\varepsilon_2,\varepsilon_3)\)，\(S=(\sigma(\varepsilon_1),\sigma(\varepsilon_2),\sigma(\varepsilon_3))\)。
+\par （1）所求矩阵为 \(P^{-1}S=\bigl(\begin{smallmatrix}-2&-3&7\\-1&-2&1\\-1&-1&2\end{smallmatrix}\bigr)\)。
+\par （2）\(P^{-1}X=(5,3,2)^{\mathsf T}\)，故 \(\sigma(X)=SP^{-1}X=(-7,-5,5)^{\mathsf T}\)。
+\par （3）\(\sigma(Y)=P(2,-4,-2)^{\mathsf T}=(-8,-2,12)^{\mathsf T}\)。由 \(SP^{-1}Y=\sigma(Y)\) 解得 \(Y=(0,-2,0)^{\mathsf T}\)。
+\newpage
+\item[6.] （1）记二次型矩阵为 \(Q=\bigl(\begin{smallmatrix}t&2&2\\2&t&-2\\2&-2&t\end{smallmatrix}\bigr)\)。正交向量 \(v_1=(-1,1,1)^{\mathsf T},v_2=(1,1,0)^{\mathsf T},v_3=(1,-1,2)^{\mathsf T}\) 分别是特征值 \(t-4,t+2,t+2\) 的特征向量，所以正定当且仅当 \(t>4\)。
+\par （2）当 \(t=2\) 时，取 \(X=v_1z_1/\sqrt6+v_2z_2/\sqrt8+v_3z_3/\sqrt{24}\)，规范形为 \(-z_1^2+z_2^2+z_3^2\)。
+\item[7.] （1）\(J=\mathbf1\mathbf1^{\mathsf T}\) 的特征值为 \(n,0\)。特征子空间依次为 \(U=\mathbb Q\mathbf1\) 和 \(W=\{x\in\mathbb Q^n\mid\sum_i x_i=0\}\)，其中非零向量即相应的特征向量。
+\par （2）若 \(b\ne0\)，\(A\) 的特征子空间分别为 \(U,W\)，对应 \(a+bn,a\)。若 \(b=0\)，唯一特征子空间为 \(\mathbb Q^n\)，对应 \(a\)。
+\par （3）以 \(\mathbf1\) 和 \(e_1-e_2,\ldots,e_{n-1}-e_n\) 为列组成 \(P\)。后 \(n-1\) 列为 \(W\) 的一组基，故 \(P\) 可逆，\(P^{-1}AP=\operatorname{diag}(a+bn,a,\ldots,a)\)。
+\item[8.] （1）任意 \(v=\sigma v+(v-\sigma v)\)，前项属于像、后项属于核。因 \(\sigma\) 在像上为恒等，像与核的交为零。
+\par （2）若交换，则 \(\tau(\sigma v)=\sigma(\tau v)\) 属于像，且当 \(\sigma v=0\) 时 \(\sigma(\tau v)=0\)，故两者不变。反之，写 \(v=u+w\)，其中 \(u\) 属于像、\(w\) 属于核。由不变性，\(\sigma\tau v=\tau u=\tau\sigma v\)。
+\item[9.] \(C=A^{-1/2}BA^{-1/2}\) 实对称正定。设其特征值为 \(\mu_1,\ldots,\mu_n>0\)。由 \(n\ge2\)，\(\prod_i(1+\mu_i)>1+\prod_i\mu_i\)。两边乘 \(\det A\) 即得 \(\det(A+B)>\det A+\det B\)。
+\end{description}
+\end{document}

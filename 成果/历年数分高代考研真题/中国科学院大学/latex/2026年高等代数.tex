@@ -1,0 +1,93 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+% S07 物理页 163–171。8 道题的分值均据原页录入，总分 150。
+\begin{center}
+{\Large\bfseries 中国科学院大学\quad 2026 年\quad 高等代数（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （15 分）设 \(f(x),g(x),h(x)\) 为实系数多项式，\(n\) 为给定正整数。试给出存在实系数多项式 \(u(x),v(x)\) 使得 \(u(x)f(x)+v(x)g(x)=h(x)^n\) 的充要条件，并求出满足条件下的 \(u(x),v(x)\) 的表达式。
+\item[2.] （20 分）设 \(A=(a_{ij})_{n\times n}\) 是 \(n\) 阶实对称正定矩阵，其特征值为 \(t_1<t_2<\cdots<t_n\)。考虑二次型
+\[
+ f(x_1,x_2,\ldots,x_n)=
+ \begin{vmatrix}
+ a_{11}&a_{12}&\cdots&a_{1n}&x_1\\
+ a_{21}&a_{22}&\cdots&a_{2n}&x_2\\
+ \vdots&\vdots&\ddots&\vdots&\vdots\\
+ a_{n1}&a_{n2}&\cdots&a_{nn}&x_n\\
+ x_1&x_2&\cdots&x_n&a(x_1^2+x_2^2+\cdots+x_n^2)
+ \end{vmatrix}.
+\]
+试确定 \(a\) 的取值，使二次型 \(f(x_1,x_2,\ldots,x_n)\) 分别正定、负定、不定，写出解与秩。
+\item[3.] （15 分）设 \(A,B\) 为 \(n\) 阶正交矩阵，且 \(\det A+\det B=0\)。证明 \(A+B\) 非可逆。
+\item[4.] （25 分）设 \(\mathcal A\) 为 \(n\) 维线性空间 \(V\) 上的幂等线性变换，即 \(\mathcal A^2=\mathcal A\)。证明：
+\par（1）\(\ker\mathcal A=\{X-\mathcal AX\mid X\in V\}\)。
+\par（2）\(V=\ker\mathcal A\oplus\im\mathcal A\)。
+\par（3）设 \(\mathcal B\) 是 \(V\) 上的另一个线性变换，那么 \(\ker\mathcal A,\im\mathcal A\) 都是 \(\mathcal B\) 的不变子空间当且仅当 \(\mathcal A\mathcal B=\mathcal B\mathcal A\)。
+\item[5.] （20 分）设 \(\mathcal A,\mathcal B\) 为 \(n\) 维复向量空间 \(V\) 上的线性变换，且满足 \(\mathcal A\mathcal B-\mathcal B\mathcal A=2026\mathcal B\)。证明存在 \(V\) 的一组基，使得 \(\mathcal A,\mathcal B\) 在这组基下的矩阵均为下三角矩阵。
+\item[6.] （20 分）设 \(V_1,V_2,\ldots,V_m\) 为数域 \(\mathbb F\) 上的 \(n\) 维向量空间 \(V\) 的任意 \(m\) 个 \(r\) 维子空间。证明存在 \(V\) 的子空间 \(W\)，使得
+\[
+ V=V_1\oplus W=V_2\oplus W=\cdots=V_m\oplus W.
+\]
+\item[7.] （15 分）设 \(M\in M_n(\mathbb C)\)，\(\overline M\) 为 \(M\) 的复共轭矩阵。证明：若 \(M\) 与 \(\overline M\) 相似，则 \(M\) 复相似于一个实矩阵。
+\item[8.] （20 分）设 \((V,(\cdot,\cdot))\) 是 \(n\) 维欧氏空间，\((e_1,e_2,\ldots,e_n)\) 和 \((e^1,e^2,\ldots,e^n)\) 为 \(V\) 的两组基，满足
+\[
+ (e_i,e^j)=\delta_{ij}\qquad(i,j=1,2,\ldots,n).
+\]
+证明：若 \((e_i,e_j)\le0\) 对所有 \(i\ne j\) 成立，则 \((e^i,e^j)\ge0\) 对所有 \(i\ne j\) 成立。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 若 \(f=g=0\)，则有解当且仅当 \(h^n=0\)，此时 \(u,v\) 任意。否则令 \(d=(f,g)\ne0\)。因为 \(d\mid f,g\)，有解必须满足 \(d\mid h^n\)。反之，写 \(f=df_1,\ g=dg_1\)，由 Bézout 等式取 \(s,t\) 使 \(sf_1+tg_1=1\)。令 \(q=h^n/d\)，则 \(u_0=qs,\ v_0=qt\) 是一组解。
+\par 任意两组解之差 \((U,V)\) 满足 \(Uf_1+Vg_1=0\)。由 \(sf_1+tg_1=1\)，取 \(w=tU-sV\)，有 \(U=g_1w,\ V=-f_1w\)。因此全部解为
+\[
+ u=qs+g_1w,\qquad v=qt-f_1w,\qquad w\in\mathbb R[x].
+\]
+\item[2.] 取 \(x=(x_1,\ldots,x_n)^{\mathrm T}\)。由于 \(A\) 可逆，由 Schur 补公式，
+\[
+ f(x)=\det A\,(ax^{\mathrm T}x-x^{\mathrm T}A^{-1}x)
+ =\det A\,x^{\mathrm T}(aI-A^{-1})x.
+\]
+取由 \(A\) 的标准正交特征向量组成的矩阵 \(Q\)，令 \(x=Qy\)，则 \(f(x)=\det A\sum_{i=1}^{n}(a-1/t_i)y_i^2\)。由于 \(\det A>0\)，当 \(a>1/t_1\) 时正定，当 \(a<1/t_n\) 时负定，当 \(1/t_n<a<1/t_1\) 时不定。\(a=1/t_1\) 或 \(1/t_n\) 分别半正定或半负定（\(n=1\) 且取等号时是零二次型）。秩为 \(\#\{i:a\ne1/t_i\}\)，即 \(a\) 等于某个 \(1/t_i\) 时为 \(n-1\)，其他情形为 \(n\)。
+\item[3.] 令 \(C=A^{-1}B\)，则 \(C\) 是实正交矩阵且 \(\det C=\det B/\det A=-1\)。非实特征值成共轭对且每对乘积为 \(1\)，实特征值只能为 \(\pm1\)。因此 \(-1\) 是 \(C\) 的特征值，所以 \(I+C\) 奇异，\(A+B=A(I+C)\) 也奇异。
+\item[4.] （1）因为 \(\mathcal A(X-\mathcal AX)=0\)，每个 \(X-\mathcal AX\) 属于核。反过来，若 \(\mathcal AY=0\)，则 \(Y=Y-\mathcal AY\)，于是两集合相同。
+\par（2）\(X=(X-\mathcal AX)+\mathcal AX\)，故 \(V=\ker\mathcal A+\im\mathcal A\)。若 \(Y=\mathcal AX\) 同时在核中，则 \(0=\mathcal AY=\mathcal A^2X=Y\)，故和为直和。
+\par（3）若两变换可交换，则对 \(X\in\ker\mathcal A\) 有 \(\mathcal A(\mathcal BX)=\mathcal B(\mathcal AX)=0\)，对 \(Y=\mathcal AX\in\im\mathcal A\) 有 \(\mathcal BY=\mathcal A(\mathcal BX)\in\im\mathcal A\)，所以核和像都不变。反之，若两者都不变，把任意 \(X\) 写成 \(X_0+X_1\)，其中 \(X_0\) 属于核，\(X_1\) 属于像。由于 \(\mathcal A\) 在像上为恒等而在核上为零，\(\mathcal A\mathcal BX=\mathcal BX_1=\mathcal B\mathcal AX\)。
+\item[5.] 记 \(c=2026\)。交换关系给出
+\[
+ (\mathcal A-(\lambda+c)I)\mathcal B=\mathcal B(\mathcal A-\lambda I).
+\]
+对充分大的 \(N\)，令 \(V_\lambda=\ker(\mathcal A-\lambda I)^N\)，则 \(\mathcal B V_\lambda\subseteq V_{\lambda+c}\)。选实部最大的特征值 \(\lambda\)，则 \(\lambda+c\) 不是特征值，故 \(\mathcal B V_\lambda=0\)。取属于 \(\lambda\) 的非零特征向量 \(v\)，于是 \(\mathcal Av=\lambda v,\ \mathcal Bv=0\)。
+\par 令 \(L=\mathbb Cv\)，它对两变换均不变，商空间 \(V/L\) 上的诱导变换满足同一交换关系。对维数归纳（零维情形显然），可取商空间的一组基使两诱导变换均为下三角矩阵。提升这组基，在最后加入 \(v\)，所得基使两原变换的矩阵均为下三角矩阵。
+\item[6.] 因 \(\mathbb F\) 是数域，它是无限域。先证任意两个 \(r\) 维子空间 \(U_1,U_2\) 有公共补空间。令 \(S=U_1\cap U_2\)，写 \(U_1=S\oplus A,\ U_2=S\oplus B\)。取同构 \(\phi\colon A\to B\)，取 \(S\oplus A\oplus B\) 在 \(V\) 中的补空间 \(C\)。则
+\[
+ \{a+\phi(a):a\in A\}\oplus C
+\]
+与 \(U_1,U_2\) 的交分别为零，且维数为 \(n-r\)，故为两者的公共补空间。
+\par 固定一个分解 \(V=V_1\oplus U\)。\(V_1\) 的每个补空间都是某个 \(T\colon U\to V_1\) 的图像 \(W_T=\{u+Tu:u\in U\}\)，因为沿 \(V_1\) 的投影将该补空间同构到 \(U\)。定义 \(p_T(x+u)=x-Tu\)（\(x\in V_1,\ u\in U\)），则其核为 \(W_T\)。因此 \(V=V_i\oplus W_T\) 当且仅当 \(\left.p_T\right|_{V_i}\colon V_i\to V_1\) 为同构。
+\par 固定各空间的基，\(\Delta_i(T)=\det(\left.p_T\right|_{V_i})\) 是 \(T\) 的矩阵元的多项式。两空间有公共补空间保证每个 \(\Delta_i\) 至少在一处非零，故乘积 \(\prod_{i=1}^m\Delta_i(T)\) 是非零多项式。在无限域上可选 \(T\) 使乘积不为零，于是所有 \(V_i\) 均以该 \(W_T\) 为补空间。
+\item[7.] 若 \(J\) 是 \(M\) 的 Jordan 标准形，则 \(\overline J\) 是 \(\overline M\) 的 Jordan 标准形（允许重排各块）。由相似性与 Jordan 型的唯一性，\(\lambda\) 与 \(\overline\lambda\) 对应的块按大小一一配对。实特征值的块已经是实矩阵。
+\par 对一对非实特征值 \(\lambda=a+bi,\overline\lambda=a-bi\) 的同阶块，分别记其 Jordan 链为 \(u_1,\ldots,u_k\) 和 \(v_1,\ldots,v_k\)。改用基 \(u_j+v_j,\ i(u_j-v_j)\)（依 \(j=1,\ldots,k\) 排列）。在每对基向量上，对角块为 \(\begin{pmatrix}a&-b\\b&a\end{pmatrix}\)，相邻的上副对角块为 \(I_2\)。所得分块矩阵为实矩阵，故 \(M\) 复相似于实矩阵。
+\item[8.] 令 \(G=((e_i,e_j))\)。这是正定 Gram 矩阵，且非对角元非正。若 \(e^j=\sum_k c_{kj}e_k\)，对偶基条件给出 \(GC=I\)，其中 \(C=(c_{kj})\)，因此对偶基的 Gram 矩阵是 \(C^{\mathrm T}GC=G^{-1}\)。
+\par 固定 \(j\)，以 \(\mathbf e_j\) 表示第 \(j\) 个标准坐标列，令 \(x=G^{-1}\mathbf e_j\)。写 \(x=x^+-x^-\)，其中 \(x^+,x^-\) 分量非负且支集不交。于是 \((x^-)^{\mathrm T}Gx^+\le0\)。若 \(x^-\ne0\)，由正定性，
+\[
+ 0\le (x^-)^{\mathrm T}\mathbf e_j
+ =(x^-)^{\mathrm T}Gx^+-(x^-)^{\mathrm T}Gx^-<0,
+\]
+矛盾。因此 \(x^-=0\)，这表明 \(G^{-1}\) 的每列都非负，结论成立。
+\end{description}
+\end{document}
+

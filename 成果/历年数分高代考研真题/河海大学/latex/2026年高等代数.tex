@@ -1,0 +1,159 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3.5em,labelsep=.6em}
+\newcommand{\blank}{\rule{3em}{.4pt}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+% S07/882–896
+\begin{center}
+{\Large\bfseries 河海大学\quad 2026 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begingroup
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlist[description]{itemsep=1.5pt,topsep=3pt,parsep=1.5pt}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 设 \(A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}\)，若 \(n\ge2\) 为正整数，则 \(A^n-2A^{n-1}=\blank\)。
+\item[2.] 设 \(A,B\) 为三阶矩阵，\(|A|=3\)，\(|B|=2\)，\(\lvert3A^{-1}+2B\rvert=2\)，则 \(\lvert2A+3B^{-1}\rvert=\blank\)。
+\item[3.] 设三阶矩阵 \(A=\begin{pmatrix}1&2&-2\\2&1&2\\3&0&4\end{pmatrix}\)，三维列向量 \(\alpha=(t,1,1)\T\)。已知 \(A\alpha\) 与 \(\alpha\) 线性相关，则 \(t=\blank\)。
+\item[4.] 设 \(n\) 维向量 \(\alpha=(t,0,\dots,0,t)\T\)，\(t\ne0\)，\(E\) 是 \(n\) 阶单位矩阵，矩阵 \(A=E-\alpha\alpha\T\)，\(B=E+\frac1t\alpha\alpha\T\)。若 \(A\) 的逆矩阵为 \(B\)，则 \(t=\blank\)。
+\item[5.] 设 \(A\) 是复数域 \(\mathbb C\) 上的 \(n\) 阶方阵，特征多项式为 \(\lvert\lambda E-A\rvert=(\lambda-a)^{n-1}(\lambda-b)\)，\(a,b\) 是不相等的复数。若 \(A\) 的任意三个特征向量都是线性相关的，则 \(A\) 的若尔当标准形为 \(\blank\)。
+\end{description}
+\subsection*{二、计算题}
+\begin{description}
+\item[6.] 设 \(A\) 的伴随矩阵为
+\[
+A^*=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&-3&0&8\end{pmatrix},
+\]
+且 \(ABA^{-1}=BA^{-1}+3E\)，其中 \(E\) 为四阶单位阵。求矩阵 \(B\)。
+\item[7.] 已知方程组
+\[
+\text{(I)}\quad\begin{cases}2x_1+x_2-x_3=1,\\x_1-x_2+x_3=2,\\4x_1+5x_2-5x_3=-1\end{cases}
+\qquad\text{与}\qquad
+\text{(II)}\quad\begin{cases}ax_1+bx_2-x_3=0,\\2x_1-x_2+ax_3=3\end{cases}
+\]
+同解，求 \(a,b\) 的值以及方程组的通解。
+\item[8.] 设 \(V\) 是实数域 \(\mathbb R\) 上的三维线性空间，\(\alpha_1,\alpha_2,\alpha_3\) 和 \(\beta_1,\beta_2,\beta_3\) 是 \(V\) 的两组基。设 \(\mathcal A\) 是 \(V\) 上的线性变换，\(\mathcal A\) 在上述两组基下的矩阵分别为
+\[
+A=\begin{pmatrix}1&-1&1\\2&4&-2\\-3&-3&5\end{pmatrix},\qquad
+B=\begin{pmatrix}2&0&0\\0&2&0\\0&0&y\end{pmatrix}.
+\]
+求 \(y\) 的值，并求由基 \(\alpha_1,\alpha_2,\alpha_3\) 到基 \(\beta_1,\beta_2,\beta_3\) 的过渡矩阵 \(P\) 的一般形式。
+\pagebreak
+\item[9.] 设 \(n\) 阶实对称矩阵 \(A\) 满足 \(A^3-2A^2-3A=O\)，且 \(R(A)=r\)。已知 \(A\) 的正惯性指数为 \(k\)，\(E\) 表示单位矩阵，求 \(\lvert 2E-A\rvert\) 的值。
+\item[10.] 已知 \(A=\begin{pmatrix}1&0&1\\0&1&1\\-1&0&a\\0&a&-1\end{pmatrix}\)，且二次型 \(f(x_1,x_2,x_3)=X\T(A\T A)X\) 的秩为 \(2\)。
+
+（1）求 \(a\) 的值。
+
+（2）求正交变换将 \(f\) 化为标准形。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[11.] 已知 \(A,B\) 分别为 \(m\) 阶、\(n\) 阶实对称矩阵。若 \(D=\begin{pmatrix}A&C\\C\T&B\end{pmatrix}\) 为正定矩阵，判断 \(B-C\T A^{-1}C\) 是否为正定矩阵，并证明你的结论。
+\item[12.] 设 \(n\) 阶方阵 \(A,B\) 满足 \(AB=B+2A\)，且 \(B\) 相似于对角矩阵。证明存在可逆矩阵 \(P\)，使得 \(P^{-1}AP,P^{-1}BP\) 都是对角矩阵。
+\item[13.] 设 \(f_1(x),f_2(x)\) 是数域 \(\mathbb K\) 上两个互素的多项式，\(r_1(x),r_2(x)\) 是 \(\mathbb K[x]\) 中的任意多项式，且 \(r_1(x),r_2(x)\) 的次数分别小于 \(f_1(x),f_2(x)\) 的次数。证明存在多项式 \(g(x)\in\mathbb K[x]\)，被 \(f_1(x)\) 除的余式为 \(r_1(x)\)，被 \(f_2(x)\) 除的余式为 \(r_2(x)\)。
+\item[14.] 设 \(A\) 是 \(m\times n\) 矩阵，\(B\) 是 \(s\times t\) 矩阵，\(C\) 是 \(m\times t\) 矩阵。记 \(R(M)\) 表示矩阵 \(M\) 的秩。
+
+（1）证明若矩阵方程 \(AXB=C\) 有解，则 \(R(A)=R(A,C)\) 且 \(R(B)=R\begin{pmatrix}B\\C\end{pmatrix}\)。
+
+（2）（1）中的逆命题是否成立？若成立，给出证明。若不成立，给出反例。
+
+（3）在什么情况下，（1）中的解是唯一的？证明结论。
+\item[15.] 解答下列问题。
+
+（1）已知复数域上的 \(n\) 阶方阵
+\[
+B=\begin{pmatrix}
+a_1&a_2&a_3&\cdots&a_n\\
+a_n&a_1&a_2&\cdots&a_{n-1}\\
+a_{n-1}&a_n&a_1&\cdots&a_{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1
+\end{pmatrix}.
+\]
+记 \(\omega_0,\omega_1,\ldots,\omega_{n-1}\) 是方程 \(x^n-1=0\) 的 \(n\) 个复根。证明对任意 \(k=0,1,\ldots,n-1\)，向量 \(\eta_k=(1,\omega_k,\omega_k^2,\ldots,\omega_k^{n-1})\T\) 是矩阵 \(B\) 的特征向量。
+
+（2）设 \(A\) 为复数域上的四阶幂等阵（\(A^2=A\)）。证明存在四个复数 \(c_1,c_2,c_3,c_4\)，使得 \(A\) 相似于
+\[
+\begin{pmatrix}
+c_1&c_2&c_3&c_4\\c_4&c_1&c_2&c_3\\
+c_3&c_4&c_1&c_2\\c_2&c_3&c_4&c_1
+\end{pmatrix}.
+\]
+\end{description}
+\endgroup
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] \(O\)。直接计算 \(A^2=2A\)，故 \(A^n-2A^{n-1}=A^{n-2}(A^2-2A)=O\)。
+\item[2.] \(3\)。由 \(3A^{-1}+2B=A^{-1}(3E+2AB)\) 得 \(\lvert3E+2AB\rvert=6\)。又 \(2A+3B^{-1}=(2AB+3E)B^{-1}\)，取行列式得 \(6/2=3\)。
+\item[3.] \(-1\)。\(A\alpha=(t,2t+3,3t+4)\T\)。若为 \(\alpha\) 的倍数，后两个分量相等，故 \(t=-1\)。此时 \(A\alpha=\alpha\)。
+\item[4.] \(\frac12\) 或 \(-1\)。由 \(\alpha\T\alpha=2t^2\) 得
+\[
+AB=E+\left(\frac1t-1-2t\right)\alpha\alpha\T.
+\]
+因 \(\alpha\alpha\T\ne O\)，条件等价于 \(2t^2+t-1=0\)，两个根均满足 \(AB=E\)。
+\item[5.] \(n\ge2\) 时为 \(J_{n-1}(a)\oplus J_1(b)\)。特征值 \(b\) 的特征子空间为一维。若 \(a\) 的特征子空间至少为二维，则从其中取两个线性无关向量，再取一个 \(b\) 的特征向量，得到三个线性无关的特征向量。因此 \(a\) 只有一个若尔当块。若 \(n=1\)，标准形为 \(J_1(b)\)。
+\item[6.] 记 \(M=A^*\)。由于 \(|M|=8\)，由 \(|M|=|A|^3\) 得实矩阵情形 \(|A|=2\)，从而
+\[
+A=2M^{-1}=\begin{pmatrix}2&0&0&0\\0&2&0&0\\0&0&2&0\\0&3/4&0&1/4\end{pmatrix}.
+\]
+原式右乘 \(A\)，得 \((A-E)B=3A\)。因 \(\det(A-E)=-3/4\)，解为
+\[
+B=3(A-E)^{-1}A=\begin{pmatrix}6&0&0&0\\0&6&0&0\\0&0&6&0\\0&3&0&-1\end{pmatrix}.
+\]
+若底域取 \(\mathbb C\)，则 \(\delta=|A|\) 可为 \(2\) 的任一三次单位根倍数。此时 \(A=\delta M^{-1}\)，且 \(\delta\ne1,8\) 保证 \(\delta E-M\) 可逆，故 \(B=3(\delta E-M)^{-1}\delta E\)。
+\item[7.] 方程组（I）的前两式给出 \(x_1=1,\ x_2=x_3-1\)，代入第三式成立。令 \(x_3=s\)，代入（II）得 \((b-1)s+a-b=0\) 和 \(3+(a-1)s=3\)。对所有 \(s\) 成立须 \(a=b=1\)。此时（II）两式相加得 \(x_1=1\)，通解同为 \((1,s-1,s)\)，\(s\in\mathbb R\)。
+\item[8.] 由相似矩阵迹相等，\(10=4+y\)，故 \(y=6\)。直接验证
+\[
+v_1=(-1,1,0)\T,\qquad v_2=(1,0,1)\T,\qquad v_3=(1,-2,3)\T
+\]
+分别属于 \(2,2,6\) 的特征子空间且组成一组基。令 \(P_0=(v_1,v_2,v_3)\)，则 \(P_0^{-1}AP_0=B\)。按 \((\beta_1,\beta_2,\beta_3)=(\alpha_1,\alpha_2,\alpha_3)P\) 的约定，全部可能的过渡矩阵为
+\[
+P=P_0\begin{pmatrix}U&0\\0&c\end{pmatrix},
+\qquad U\in\mathrm{GL}_2(\mathbb R),\quad c\in\mathbb R\setminus\{0\},
+\]
+因为 \(P_0^{-1}P\) 必须与 \(B=\diag(2,2,6)\) 交换。
+\item[9.] \(A\) 可正交对角化，特征值只能为 \(0,3,-1\)。由正惯性指数和秩，三者的重数依次为 \(n-r,k,r-k\)。所以 \(\lvert2E-A\rvert=2^{n-r}(-1)^k3^{r-k}\)。
+\item[10.] （1）实矩阵满足 \(\ker(A\T A)=\ker A\)，故 \(\rank A=2\)。前三行组成的三阶子式等于 \(a+1\)，故 \(a=-1\)。此时后两行分别是前两行的相反数，故秩确为 \(2\)。
+
+（2）此时 \(A\T A=\begin{pmatrix}2&0&2\\0&2&2\\2&2&4\end{pmatrix}\)。对应于特征值 \(6,2,0\) 的一组单位正交特征向量为
+\[
+\frac{(1,1,2)\T}{\sqrt6},\qquad
+\frac{(1,-1,0)\T}{\sqrt2},\qquad
+\frac{(1,1,-1)\T}{\sqrt3}.
+\]
+以它们为列作矩阵 \(Q\)，取 \(X=QY\)，则 \(f=6y_1^2+2y_2^2\)。
+\item[11.] 取 \(x\ne0\)，由 \((x,0)\) 对应的二次型值为 \(x\T Ax>0\)，知 \(A\) 正定且可逆。对 \(y\ne0\)，取 \(z=\binom{-A^{-1}Cy}{y}\ne0\)，则
+\[
+0<z\T Dz=y\T(B-C\T A^{-1}C)y.
+\]
+故 \(B-C\T A^{-1}C\) 正定。
+\item[12.] 设 \(Bv=\lambda v\)，\(v\ne0\)。原式作用于 \(v\) 得 \((\lambda-2)Av=\lambda v\)。因此 \(\lambda\ne2\)，且 \(Av=\frac{\lambda}{\lambda-2}v\)。取 \(B\) 的一组特征向量基作为 \(P\) 的列，这组向量同时也是 \(A\) 的特征向量。
+\item[13.] 由互素性可取 \(u,v\in\mathbb K[x]\) 使 \(uf_1+vf_2=1\)。令 \(g=r_1vf_2+r_2uf_1\)，则 \(g\equiv r_1\pmod {f_1}\)，且 \(g\equiv r_2\pmod {f_2}\)。由次数条件，\(r_1,r_2\) 正是所求余式。
+\item[14.] （1）由 \(C=A(XB)=(AX)B\)，知 \(C\) 的列空间包含于 \(A\) 的列空间，行空间包含于 \(B\) 的行空间，故两个秩等式成立。
+
+（2）逆命题成立。两个秩等式给出相同的空间包含关系。分别取广义逆 \(A^-,B^-\) 满足 \(AA^-A=A,\ BB^-B=B\)（将矩阵化为带单位块的矩阵即可构造）。由列空间和行空间的包含关系，\(AA^-C=C\)、\(CB^-B=C\)。于是 \(X=A^-CB^-\) 满足 \(AXB=C\)。
+
+（3）在方程有解时，解唯一当且仅当 \(R(A)=n,\ R(B)=s\)。若满足这两个条件，用 \(A\) 的左逆和 \(B\) 的右逆可由 \(AXB=O\) 推得 \(X=O\)。若 \(R(A)<n\)，取非零列向量 \(u\) 使 \(Au=0\)，则任取非零行向量 \(w\) 都有 \(A(uw)B=O\)。若 \(R(B)<s\)，取非零行向量 \(w\) 使 \(wB=0\)，再取非零 \(u\)，同样得非零齐次解。
+\item[15.] （1）令 \(\lambda_k=\sum_{j=1}^{n}a_j\omega_k^{j-1}\)。由于 \(\omega_k^n=1\)，矩阵 \(B\) 的每一行较上一行向右循环移一位，与 \(\eta_k\) 的内积便乘上 \(\omega_k\)。因此第 \(j\) 个分量为 \(\lambda_k\omega_k^{j-1}\)，即 \(B\eta_k=\lambda_k\eta_k\)。
+
+（2）\(A\) 的最小多项式整除无重根的 \(x(x-1)\)，故 \(A\) 相似于 \(\diag(\mu_0,\mu_1,\mu_2,\mu_3)\)，其中 \(\mu_k\in\{0,1\}\)。令 \(\omega=i\)，按（1）所给的特征值公式取
+\[
+c_{j+1}=\frac14\sum_{k=0}^{3}\mu_k\omega^{-jk}\qquad(j=0,1,2,3).
+\]
+于是所构造的循环矩阵对向量 \((1,\omega^k,\omega^{2k},\omega^{3k})\T\) 的特征值为 \(\mu_k\)。这四个向量组成范德蒙德矩阵的列，线性无关。因此循环矩阵与 \(A\) 相似。
+\end{description}
+\end{document}

@@ -1,0 +1,97 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3.5em,labelsep=.6em}
+\newcommand{\blank}{\rule{3em}{.4pt}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+% S02/138–139（139 为下卷卷首）；S07/1200–1207
+\begin{center}
+{\Large\bfseries 中国海洋大学\quad 2024 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 设 \(f_1(x),f_2(x),f_3(x)\) 是数域 \(P\) 上的多项式，证明
+\[
+x^3+x^2+x+1\mid x^2f_1(x^4)+xf_2(x^4)+f_3(x^4)
+\]
+当且仅当 \(x-1\mid f_i(x)\)，\(i=1,2,3\)。
+\item[2.] 已知 \(\alpha_1,\alpha_2,\ldots,\alpha_t\) 是方程组 \(AX=0\) 的基础解系。证明
+\[
+2\alpha_1+\alpha_2,\ 2\alpha_2+\alpha_3,\ \ldots,\ 2\alpha_{t-1}+\alpha_t,\ 2\alpha_t+\alpha_1
+\]
+也是方程组 \(AX=0\) 的基础解系。
+\item[3.] 已知 \(A\) 是 \(n\) 阶方阵，多项式 \(g(x)\) 满足 \(g(A)=O\)。证明对于任意非零多项式 \(f(\lambda)\)，当 \((f(\lambda),g(\lambda))=d(\lambda)\) 时，\(f(A)\) 与 \(d(A)\) 的秩相等。
+\item[4.] 已知
+\[
+W_1=\left\{\begin{pmatrix}a&0&d\\c&0&b\\0&c&0\end{pmatrix}\ \middle|\ a,b,c,d\in\mathbb R\right\},\quad
+W_2=\left\{\begin{pmatrix}x&0&z\\0&y&0\\0&0&0\end{pmatrix}\ \middle|\ x,y,z\in\mathbb R\right\}.
+\]
+求 \(W_1+W_2\) 与 \(W_1\cap W_2\)，并指出维数和基。
+\item[5.] 已知线性空间 \(V,W_1,W_2\) 满足 \(V=W_1\oplus W_2\)。对任意 \(X\in V\)，记 \(X=X_1+X_2\)，\(X_i\in W_i\)（\(i=1,2\)）。定义线性变换 \(\sigma(X)=X_1\)，称 \(\sigma\) 是 \(V\) 上的投影变换。证明线性变换 \(\sigma\) 是 \(V\) 的投影变换，当且仅当 \(\sigma\) 在任意基下的矩阵 \(A\) 满足 \(A^2=A\)。
+\item[6.] 已知 \(A=\begin{pmatrix}0&1&0\\0&0&1\\-2&3&-1\end{pmatrix}\)。
+
+（1）若 \(A\) 是有理数域上的矩阵，判断 \(A\) 是否可以对角化，并说明理由。
+
+（2）若 \(A\) 是复数域上的矩阵，判断 \(A\) 是否可以对角化，并说明理由。
+\item[7.] 设 \(\sigma,\tau\) 是欧氏空间 \(V\) 上的两个线性变换，满足 \((\sigma\alpha,\beta)=(\alpha,\tau\beta)\)，\(\forall\alpha,\beta\in V\)。证明 \(\sigma\) 的核是 \(\tau\) 的值域的正交补空间。
+\item[8.] \(A\) 是 \(n\) 阶反对称阵，\(n\ge2\)。证明存在非零列向量 \(\alpha\)，使得 \(\lvert A+\lambda\alpha\alpha'\rvert=\lvert A\rvert\)，其中 \(\lambda\) 为任意常数。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 记 \(q(x)=x^3+x^2+x+1\)。由 \(x^4-1=(x-1)q(x)\)，知 \(x^4\equiv1\pmod{q(x)}\)，故
+\[
+x^2f_1(x^4)+xf_2(x^4)+f_3(x^4)
+\equiv x^2f_1(1)+xf_2(1)+f_3(1)\pmod{q(x)}.
+\]
+右端次数小于 \(3\)，故 \(q(x)\) 整除左端当且仅当右端为零多项式，即 \(f_1(1)=f_2(1)=f_3(1)=0\)。由因式定理，等价于 \(x-1\mid f_i(x)\)（\(i=1,2,3\)）。
+\item[2.] 令 \(\beta_i=2\alpha_i+\alpha_{i+1}\)，其中 \(\alpha_{t+1}=\alpha_1\)。各 \(\beta_i\) 都属于解空间。在原基础解系下，新的坐标矩阵为 \(2E+S\)，其中 \(S\) 将第 \(i\) 个坐标基向量送到第 \(i+1\) 个，末项循环到首项。若 \(t\ge2\)，行列式展开只有恒等置换和 \(t\) 轮换两项，得 \(\det(2E+S)=2^t+(-1)^{t-1}\ne0\)。若 \(t=1\)，坐标矩阵是 \((3)\)。故 \(\beta_1,\ldots,\beta_t\) 是解空间的一组基。
+\item[3.] 写成 \(f=dh,\ g=dk\)。由 \((h,k)=1\) 可取 \(u,v\) 使 \(uh+vk=1\)。在 \(A\) 处代入并乘以 \(d(A)\)，利用 \(g(A)=O\) 和同一矩阵的多项式可交换，得
+\[
+d(A)=f(A)u(A),\qquad f(A)=d(A)h(A).
+\]
+因此二者的像互相包含，秩相等。
+\item[4.] 记 \(E_{ij}\) 为第 \((i,j)\) 个位置为 \(1\)、其余位置为 \(0\) 的矩阵。比较 \(W_1,W_2\) 中矩阵的各项可知，公共矩阵只有 \((1,1),(1,3)\) 两处可任取，故
+\[
+W_1\cap W_2=\operatorname{span}\{E_{11},E_{13}\},\qquad \dim(W_1\cap W_2)=2.
+\]
+两空间相加得到所有形如 \(\begin{pmatrix}p&0&q\\r&s&t\\0&r&0\end{pmatrix}\) 的实矩阵，五个参数可以独立取值。故
+\[
+W_1+W_2=\operatorname{span}\{E_{11},E_{13},E_{21}+E_{32},E_{22},E_{23}\},
+\qquad \dim(W_1+W_2)=5.
+\]
+两式中的生成向量均线性无关，分别构成一组基。
+\item[5.] 若 \(\sigma\) 是投影，则由直和分解得 \(\sigma^2(X)=\sigma(X_1)=X_1=\sigma(X)\)，故在任意基下有 \(A^2=A\)。
+
+反之，\(A^2=A\) 表明 \(\sigma^2=\sigma\)。取 \(W_1=\operatorname{Im}\sigma\)、\(W_2=\ker\sigma\)，任意 \(X\) 都可写成 \(\sigma(X)+(X-\sigma(X))\)，两项分别在 \(W_1,W_2\) 中。若 \(Y\in W_1\cap W_2\)，则 \(Y=\sigma(X)\) 且 \(0=\sigma(Y)=\sigma^2(X)=Y\)，故为直和。由于 \(\sigma\) 在 \(W_1\) 上为恒等、在 \(W_2\) 上为零，\(\sigma\) 正是到 \(W_1\) 沿 \(W_2\) 的投影。
+\item[6.] 直接计算特征多项式 \(p(\lambda)=\det(\lambda E-A)=\lambda^3+\lambda^2-3\lambda+2\)。
+
+（1）按有理根定理，有理根只能为 \(1,-1,2,-2\)。相应的 \(p\) 值为 \(1,5,8,4\)，均非零。因此在 \(\mathbb Q\) 上不可对角化。
+
+（2）设 \(p,p'\) 有公共根，则它也应是
+\[
+q(\lambda)=3p(\lambda)-\lambda p'(\lambda)=\lambda^2-6\lambda+6,\qquad
+p'(\lambda)-3q(\lambda)=20\lambda-21
+\]
+的根。但 \(q(21/20)=321/400\ne0\)。故 \(p\) 在 \(\mathbb C\) 上有三个互异根，\(A\) 可以对角化。
+\item[7.] 由题设及内积的非退化性，
+\[
+\alpha\in\ker\sigma
+\iff(\sigma\alpha,\beta)=0\ \ (\forall\beta\in V)
+\iff(\alpha,\tau\beta)=0\ \ (\forall\beta\in V)
+\iff\alpha\in(\operatorname{Im}\tau)^\perp.
+\]
+\item[8.] 若 \(A\) 可逆，则 \((A^{-1})\T=-A^{-1}\)，故任取非零 \(\alpha\) 都有 \(\alpha\T A^{-1}\alpha=0\)，由秩一更新的行列式公式，
+\[
+\det(A+\lambda\alpha\alpha\T)=\det A\,(1+\lambda\alpha\T A^{-1}\alpha)=\det A.
+\]
+若 \(A\ne O\) 且不可逆，取 \(0\ne\alpha\in\operatorname{Im}A\)。此时 \(A+\lambda\alpha\alpha\T\) 的列向量都在 \(\operatorname{Im}A\) 中，故行列式恒为 \(0=\det A\)。若 \(A=O\)，任取非零 \(\alpha\)，\(\lambda\alpha\alpha\T\) 的秩至多为 \(1<n\)，结论同样成立。
+\end{description}
+\end{document}

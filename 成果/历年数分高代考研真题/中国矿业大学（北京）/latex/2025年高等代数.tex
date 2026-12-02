@@ -1,0 +1,151 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+% 题面核对 S05 物理页 217–218，答案据 S07 物理页 253–262。12 道题的分值均据原页录入，总分 150。
+\begin{center}
+{\Large\bfseries 中国矿业大学（北京）\quad 2025 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （12 分）计算行列式
+\[
+ D_n=\begin{vmatrix}
+ 1+x&x&x&\cdots&x\\x&2+x&x&\cdots&x\\x&x&3+x&\cdots&x\\
+ \vdots&\vdots&\vdots&&\vdots\\x&x&x&\cdots&n+x
+ \end{vmatrix}.
+\]
+\item[2.] （8 分）已知 \(n\) 阶方阵 \(A\) 每行元素之和为常数 \(\lambda\)。证明：对任意的正整数 \(m\)，\(A^m\) 的每行元素之和为 \(\lambda^m\)。
+\item[3.] （12 分）数域 \(P\) 上一元多项式全体构成线性空间 \(P[x]\)，其上的线性变换 \(\mathcal D\) 满足 \(\mathcal D(x)=1\)，且对任意 \(f(x),g(x)\in P[x]\)，有
+\[
+ \mathcal D(f(x)g(x))=\mathcal D(f(x))g(x)+f(x)\mathcal D(g(x)).
+\]
+证明对任意 \(f(x)\in P[x]\)，\(\mathcal D(f(x))=\dfrac{\mathrm df(x)}{\mathrm dx}\)。
+\item[4.] （12 分）当 \(\lambda\) 取何值时，线性方程组
+\[
+ \begin{cases}
+ \lambda x_1+x_2+x_3=1,\\
+ x_1+\lambda x_2+x_3=\lambda,\\
+ 2x_1+(1+\lambda)x_2+(1+\lambda)x_3=\lambda+\lambda^2
+ \end{cases}
+\]
+（1）有唯一解？（2）没有解？（3）有无穷多解？并求通解。
+\item[5.] （16 分）已知 \(\tau\) 是线性空间 \(V\) 上的线性变换，\(\varepsilon_1,\varepsilon_2,\varepsilon_3\) 为 \(V\) 的一组基，满足
+\[
+ \begin{aligned}
+ \tau(\varepsilon_1)&=2\varepsilon_1+3\varepsilon_2+4\varepsilon_3,\\
+ \tau(\varepsilon_2)&=\varepsilon_2,\qquad
+ \tau(\varepsilon_3)=\varepsilon_1+x\varepsilon_2+5\varepsilon_3.
+ \end{aligned}
+\]
+求 \(x\) 为何值时，存在 \(V\) 的一组基使得 \(\tau\) 在该基下为对角阵，并求这组基。
+\item[6.] （16 分）已知 \(A=\begin{pmatrix}-1&-2&6\\-1&0&3\\-1&-1&4\end{pmatrix}\)。
+\par（1）求 \(A\) 的 Jordan 标准型 \(J\)，并求可逆矩阵 \(P\)，使得 \(P^{-1}AP=J\)。
+\par（2）对任意 \(k\in\mathbb N_+\)，求 \(A^k\)。
+\newpage
+\item[7.] （16 分）设 \(V\) 是由全体 \(2\) 阶实矩阵构成的线性空间，\(\Psi\) 是 \(V\) 上的变换。对任意 \(A\in V\)，有 \(\Psi(A)=AM-MA\)，其中 \(M=\begin{pmatrix}1&2\\0&3\end{pmatrix}\)。
+\par（1）证明 \(\Psi\) 为 \(V\) 上的线性变换。
+\par（2）求 \(\ker\Psi\) 的一组基。
+\item[8.] （10 分）设 \(\sigma\) 是有限维线性空间 \(V\) 上的线性变换，\(f(x),g(x),h(x)\in P[x]\)，且满足 \((f(x),g(x))=1,\ h(x)=f(x)g(x)\)。证明
+\[
+ \ker h(\sigma)=\ker f(\sigma)\oplus\ker g(\sigma).
+\]
+\item[9.] （8 分）已知 \(n\) 阶方阵 \(A\) 满足 \(A^2+2A=O,\ \rank A=k\)。证明 \(\det(A+3E)=3^{n-k}\)。
+\item[10.] （10 分）设 \(\varphi\) 是有限维欧氏空间 \(V\) 上的映射，满足 \(\varphi(0)=0\)，且对任意 \(\alpha,\beta\in V\)，有
+\(
+ \|\varphi(\alpha)-\varphi(\beta)\|=\|\alpha-\beta\|
+\)。
+证明 \(\varphi\) 是 \(V\) 上的正交变换。
+\item[11.] （18 分）利用正交替换将二次型
+\[
+ f(x_1,x_2,x_3)=2x_1^2+4x_1x_2-4x_1x_3+5x_2^2-8x_2x_3+5x_3^2
+\]
+化为标准型。
+\item[12.] （12 分）关于 \(\lambda\) 的一元多项式 \(f_1(\lambda),f_2(\lambda)\) 都与 \(g_1(\lambda),g_2(\lambda)\) 互素。证明：
+\par（1）\((f_1(\lambda)g_1(\lambda),f_2(\lambda)g_2(\lambda))=(f_1(\lambda),f_2(\lambda))(g_1(\lambda),g_2(\lambda))\)。
+\par（2）\(\lambda\)-矩阵
+\[
+ \begin{pmatrix}f_1(\lambda)g_1(\lambda)&0\\0&f_2(\lambda)g_2(\lambda)\end{pmatrix}
+ \quad\text{与}\quad
+ \begin{pmatrix}f_2(\lambda)g_1(\lambda)&0\\0&f_1(\lambda)g_2(\lambda)\end{pmatrix}
+\]
+等价。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 记 \(D=\diag(1,2,\ldots,n)\)、\(\mathbf 1=(1,\ldots,1)^{\mathrm T}\)。题中矩阵为 \(D+x\mathbf 1\mathbf 1^{\mathrm T}\)。由矩阵行列式引理，
+\[
+ D_n=\det D\left(1+x\mathbf 1^{\mathrm T}D^{-1}\mathbf 1\right)
+ =n!\left(1+x\sum_{k=1}^{n}\frac1k\right).
+\]
+\item[2.] 令 \(\mathbf 1=(1,\ldots,1)^{\mathrm T}\)。已知 \(A\mathbf 1=\lambda\mathbf 1\)，归纳得 \(A^m\mathbf 1=\lambda^m\mathbf 1\)。左端的第 \(i\) 项就是 \(A^m\) 的第 \(i\) 行元素之和。
+\item[3.] 由乘积法则，\(\mathcal D(1)=2\mathcal D(1)\)，所以 \(\mathcal D(1)=0\)。从 \(\mathcal D(x)=1\) 出发，若 \(\mathcal D(x^m)=mx^{m-1}\)，则
+\(\mathcal D(x^{m+1})=\mathcal D(x)x^m+x\mathcal D(x^m)=(m+1)x^m\)。
+由线性性，若 \(f=\sum_{m=0}^{r}a_mx^m\)，则 \(\mathcal D(f)=\sum_{m=1}^{r}ma_mx^{m-1}=f'\)。
+\item[4.] （1）系数行列式为 \((\lambda-1)^2(\lambda+2)\)，故 \(\lambda\ne1,-2\) 时有唯一解。
+\par（2）当 \(\lambda=-2\) 时，第三式左端为第一式左端的相反数，而右端为 \(2\ne-1\)，故无解。
+\par（3）当 \(\lambda=1\) 时，三式等价于 \(x_1+x_2+x_3=1\)，通解为 \((1-s-t,s,t)\)，其中 \(s,t\in\mathbb R\)。
+\item[5.] \(\tau\) 在所给基下的矩阵及其特征多项式为
+\[
+ T=\begin{pmatrix}2&0&1\\3&1&x\\4&0&5\end{pmatrix},
+ \qquad \det(\lambda I-T)=(\lambda-6)(\lambda-1)^2.
+\]
+可对角化当且仅当 \(\rank(T-I)=1\)。\(T-I\) 的第二列为零，第一、第三列为 \((1,3,4)^{\mathrm T},(1,x,4)^{\mathrm T}\)，故秩恰为 \(1\) 当且仅当 \(x=3\)。此时特征值 \(1\) 对应的特征子空间由 \(\varepsilon_2,-\varepsilon_1+\varepsilon_3\) 张成，特征值 \(6\) 的一个特征向量为 \(\varepsilon_1+3\varepsilon_2+4\varepsilon_3\)。这三个向量构成所求基，对角阵为 \(\diag(1,1,6)\)。
+\item[6.] （1）\(\det(\lambda I-A)=(\lambda-1)^3\)，且 \(\dim\ker(A-I)=2\)，故 Jordan 标准型包含一个二阶块和一个一阶块。取
+\[
+ J=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},
+ \qquad P=\begin{pmatrix}-2&1&-1\\-1&0&1\\-1&0&0\end{pmatrix}.
+\]
+\(P\) 可逆，直接计算得 \(AP=PJ\)。
+\par（2）令 \(N=J-I\)，则 \(N^2=0\)，故 \(J^k=I+kN\)。于是
+\[
+ A^k=PJ^kP^{-1}=I+k(A-I)=
+ \begin{pmatrix}1-2k&-2k&6k\\-k&1-k&3k\\-k&-k&1+3k\end{pmatrix}.
+\]
+\newpage
+\item[7.] （1）由矩阵乘法的分配律，\(\Psi(cA+dB)=c(AM-MA)+d(BM-MB)=c\Psi(A)+d\Psi(B)\)。
+\par（2）设 \(X=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，则
+\[
+ XM-MX=\begin{pmatrix}-2c&2a+2b-2d\\-2c&2c\end{pmatrix}.
+\]
+令其为零，得 \(c=0,\ a=d-b\)。因此
+\(
+ X=dI+b\begin{pmatrix}-1&1\\0&0\end{pmatrix}
+\)，其中两矩阵线性无关，故构成一组基。
+\item[8.] 由互素性，存在 \(u,v\in P[x]\) 使 \(uf+vg=1\)。代入 \(\sigma\) 得 \(u(\sigma)f(\sigma)+v(\sigma)g(\sigma)=I\)。这些算子都是 \(\sigma\) 的多项式，因而两两可交换，\(\ker f(\sigma)\) 和 \(\ker g(\sigma)\) 都包含于 \(\ker h(\sigma)\)。
+若向量在两核的交中，恒等式表明它必为零。对 \(a\in\ker h(\sigma)\)，同一恒等式给出
+\[
+ a=u(\sigma)f(\sigma)a+v(\sigma)g(\sigma)a.
+\]
+将 \(g(\sigma)\) 作用于第一项得零，将 \(f(\sigma)\) 作用于第二项也得零，故两项分别属于 \(\ker g(\sigma)\) 和 \(\ker f(\sigma)\)。由此得到所求直和。
+\item[9.] \(A(A+2E)=O\)，故最小多项式整除 \(x(x+2)\)。该多项式无重根，所以 \(A\) 可对角化，特征值只可能是 \(0,-2\)。由 \(\rank A=k\) 知两者重数分别为 \(n-k,k\)。于是 \(A+3E\) 的特征值为 \(3\)（\(n-k\) 重）和 \(1\)（\(k\) 重），故行列式为 \(3^{n-k}\)。
+\item[10.] 取 \(\beta=0\) 得 \(\|\varphi(\alpha)\|=\|\alpha\|\)。利用极化恒等式，
+\[
+ (\varphi(\alpha),\varphi(\beta))
+ =\tfrac12(\|\alpha\|^2+\|\beta\|^2-\|\alpha-\beta\|^2)
+ =(\alpha,\beta).
+\]
+展开 \(\|\varphi(\alpha+\beta)-\varphi(\alpha)-\varphi(\beta)\|^2\)，把各内积换为原向量的内积，所得为 \(\|(\alpha+\beta)-\alpha-\beta\|^2=0\)。同理，对每个 \(c\in\mathbb R\)，\(\|\varphi(c\alpha)-c\varphi(\alpha)\|^2=\|c\alpha-c\alpha\|^2=0\)。因此 \(\varphi\) 线性且保内积，在有限维空间上即为正交变换。
+\item[11.] 二次型矩阵 \(Q=\begin{pmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{pmatrix}\) 的特征多项式为 \((\lambda-10)(\lambda-1)^2\)。可取标准正交的特征向量
+\[
+ q_1=\tfrac13(-1,-2,2)^{\mathrm T},\quad
+ q_2=\tfrac1{\sqrt5}(-2,1,0)^{\mathrm T},\quad
+ q_3=\tfrac1{3\sqrt5}(-2,-4,-5)^{\mathrm T},
+\]
+分别对应 \(10,1,1\)。令 \(P=(q_1,q_2,q_3)\)，则 \(P^{\mathrm T}QP=\diag(10,1,1)\)。作正交替换 \(X=PY\)，得标准型 \(10y_1^2+y_2^2+y_3^2\)。
+\item[12.] （1）最大公因式按首一多项式取（两者均为零时取零）。若某一 \(f_i=0\)，则两个 \(g_j\) 均为单位，等式成立。某一 \(g_j=0\) 时同理。其余情形对每个首一不可约因子 \(p\) 比较指数。若 \(p\) 整除某个 \(f_i\)，它不整除任何 \(g_j\)，故左端的指数等于它在 \((f_1,f_2)\) 中的指数。若 \(p\) 整除某个 \(g_j\)，同理左端的指数等于它在 \((g_1,g_2)\) 中的指数。其余 \(p\) 的指数为零，故等式成立。
+\par（2）由（1），两个矩阵的一阶行列式因子均为 \((f_1,f_2)(g_1,g_2)\)。两矩阵的行列式均为 \(f_1f_2g_1g_2\)，故二阶行列式因子（取首一形式或零）也相同。于是两者有相同的 Smith 标准形，因而等价。
+\end{description}
+\end{document}
+

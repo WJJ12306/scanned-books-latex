@@ -1,0 +1,93 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+\begin{center}
+{\Large\bfseries 太原理工大学\quad 2024 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （10 分）计算 \(n\) 阶行列式
+\[
+\begin{vmatrix}
+x&y&0&\cdots&0&0\\
+0&x&y&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&x&y\\
+y&0&0&\cdots&0&x
+\end{vmatrix}.
+\]
+\item[二、] （20 分）已知线性方程组
+\[
+\begin{cases}
+3x_1+x_2-x_3+2x_4=2,\\
+x_1-5x_2+2x_3+x_4=-1,\\
+2x_1+6x_2-3x_3-3x_4=a+1,\\
+-x_1-11x_2+5x_3+4x_4=4.
+\end{cases}
+\]
+\par （1）\(a\) 为何值时线性方程组有解？
+\par （2）当有解时，求出它的一般解。
+\item[三、] （20 分）解答如下问题。
+\par （1）证明如果 \((f(x),g(x))=1\)、\((f(x),h(x))=1\)，那么 \((f(x),g(x)h(x))=1\)。
+\par （2）证明如果 \((f(x),g(x))=1\)，那么 \((f(x)g(x),f(x)+g(x))=1\)。
+\item[四、] （20 分）方阵 \(A\) 如果满足 \(A^2=E\)，那么称 \(A\) 是对合矩阵。设 \(A,B\) 都是数域 \(P\) 上的 \(n\) 阶方阵，证明下列命题。
+\par （1）如果 \(A,B\) 都是对合矩阵，且 \(\lvert A\rvert+\lvert B\rvert=0\)，那么 \(A+B,E+AB\) 都不可逆。
+\par （2）如果 \(B\) 是对合矩阵，且 \(\lvert B\rvert=-1\)，那么 \(E+B\) 不可逆。
+\newpage
+\item[五、] （20 分）证明如下问题。
+\par （1）\(n\) 阶实对称矩阵 \(A\) 为正定矩阵的充分必要条件是有 \(n\) 阶可逆实矩阵 \(C\) 使得 \(A=C'C\)。
+\par （2）\(n\) 阶实对称矩阵 \(A\) 为正定矩阵的充分必要条件是有 \(n\) 阶可逆实对称矩阵 \(C\) 使得 \(A=C^2\)。
+\item[六、] （20 分）求由向量组 \(\alpha_1,\alpha_2\) 生成的子空间与由向量组 \(\beta_1,\beta_2\) 生成的子空间的交的基和维数，其中
+\[
+\begin{aligned}
+\alpha_1&=(1,2,1,0),&\alpha_2&=(-1,1,1,1),\\
+\beta_1&=(2,-1,0,1),&\beta_2&=(1,-1,3,7).
+\end{aligned}
+\]
+\item[七、] （20 分）设 \(\mathbb R^4\) 是所有 4 维实向量构成的线性空间，定义 \(\mathbb R^4\) 上的线性变换如下
+\[
+\varphi:\mathbb R^4\to\mathbb R^4,\quad
+(x_1,x_2,x_3,x_4)\mapsto(x_1+x_2,x_2-x_3,x_3-2x_4,x_1+2x_4).
+\]
+\par （1）求 \(\varphi\) 在基 \(\varepsilon_1=(1,0,0,0)\)、\(\varepsilon_2=(0,1,0,0)\)、\(\varepsilon_3=(0,0,1,0)\)、\(\varepsilon_4=(0,0,0,1)\) 下的矩阵。
+\par （2）\(\varphi\) 是否为同构映射？说明理由。
+\item[八、] （20 分）已知二次型
+\[ f(x_1,x_2,x_3,x_4)=2x_1x_2+2x_1x_3-2x_1x_4-2x_2x_3+2x_2x_4+2x_3x_4. \]
+\par （1）求一个正交线性替换 \(X=QY\) 将 \(f\) 化为标准形。
+\par （2）求一个可逆线性替换 \(X=PY\) 将 \(f\) 化为规范形。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 按排列展开。若某一行选取循环超对角线上的 \(y\)，下一行也须取 \(y\) 才能避免与该列冲突，以此类推。因此只有选取全体主对角元或全体循环超对角元的两项。后者对应 \(n\) 元轮换，符号为 \((-1)^{n-1}\)。所求行列式为 \(x^n+(-1)^{n-1}y^n\)。
+\item[二、] （1）系数第三、四行相加等于第二行，故必须有 \((a+1)+4=-1\)，即 \(a=-6\)。第一行减第二行再减第三行得到 \(4x_4=2-(-1)-(a+1)\)。第一、二式关于 \(x_1,x_2\) 的系数行列式为 \(-16\)，故 \(a=-6\) 时确有解。
+\par （2）此时 \(x_4=2\)。取 \(x_3=t\)，由第一、二式解得
+\[ (x_1,x_2,x_3,x_4)=(-13/16,7/16,0,2)+t(3/16,7/16,1,0),\quad t\in\mathbb R. \]
+\item[三、] （1）由 Bézout 等式，可取 \(uf+vg=sf+th=1\)。两式相乘得 \(f(usf+uth+vsg)+vtgh=1\)，故 \((f,gh)=1\)。
+\par （2）若不可约多项式 \(p\) 同时整除 \(fg\) 与 \(f+g\)，则 \(p\) 至少整除 \(f,g\) 中的一个，由 \(p\mid f+g\) 又整除另一个，与 \((f,g)=1\) 矛盾。
+\item[四、] （1）由 \(A^2=B^2=E\) 及 \(\det B=-\det A\)，得 \(\det(AB)=-1\)。设 \(C=AB\)。由 \(ACA=BA=C^{-1}\) 可知 \(C,C^{-1}\) 相似，故
+\[
+\det(E+C)=\det(E+C^{-1})
+=\det(C^{-1})\det(E+C)=-\det(E+C).
+\]
+因此 \(E+C=E+AB\) 不可逆。又 \(A(E+AB)=A+B\)，故 \(A+B\) 不可逆。
+\par （2）取（1）中的 \(A=E\) 即可。也可由 \(\det B=-1\) 得到 \(B\) 至少有一个特征值 \(-1\)。
+\newpage
+\item[五、] （1）若 \(A\) 正定，取正交 \(Q\) 使 \(Q^TAQ=D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，各 \(\lambda_i>0\)。令 \(C=D^{1/2}Q^T\)，则 \(A=C^TC\)。反之，可逆 \(C\) 给出 \(X^TAX=\|CX\|^2>0\)（\(X\ne0\)）。
+\par （2）在同一对角化下取 \(C=QD^{1/2}Q^T\)，它是可逆实对称矩阵且 \(C^2=A\)。反之，\(A=C^2=C^TC\)，由（1）正定。
+\item[六、] 令 \(s\alpha_1+t\alpha_2=u\beta_1+v\beta_2\)。比较第三、四分量得 \(s+t=3v,\ u=t-7v\)。代回首分量得 \(s=3t-13v\)，故 \(t=4v,\ s=-v,\ u=-3v\)，且满足第二分量。交空间由 \(-\alpha_1+4\alpha_2=(-5,2,3,4)\) 张成，此向量构成一组基，维数为 1。
+\item[七、] （1）以 \(\varphi(\varepsilon_i)\) 为第 \(i\) 列，得
+\[ [\varphi]_\varepsilon=\begin{pmatrix}1&1&0&0\\0&1&-1&0\\0&0&1&-2\\1&0&0&2\end{pmatrix}. \]
+\par （2）\((-2,2,2,1)\ne0\) 属于 \(\ker\varphi\)，故 \(\varphi\) 不是同构。
+\item[八、] （1）对应矩阵为 \(I-v_4v_4^T\)，其中 \(v_4=(1,-1,-1,1)^T\)。因此 \(v_4\) 对应特征值 \(-3\)，\(v_4^\perp\) 对应特征值 \(1\)。在后者中取两两正交的
+\[ v_1=(1,1,0,0)^T,\quad v_2=(1,-1,2,0)^T,\quad v_3=(1,-1,-1,-3)^T. \]
+取 \(Q\) 的四列分别为 \(v_1/\sqrt{2},v_2/\sqrt{6},v_3/\sqrt{12},v_4/2\)。在 \(X=QY\) 下，标准形为 \(y_1^2+y_2^2+y_3^2-3y_4^2\)。
+\par （2）取 \(P=Q\operatorname{diag}(1,1,1,1/\sqrt3)\)，在 \(X=PY\) 下，规范形为 \(y_1^2+y_2^2+y_3^2-y_4^2\)。
+\end{description}
+\end{document}

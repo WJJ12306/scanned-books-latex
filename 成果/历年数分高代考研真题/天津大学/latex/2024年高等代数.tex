@@ -1,0 +1,163 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\begin{document}
+% 题面 S02/64–65 与 S07/524–531 对校，答案 S07/524–531。
+\begin{center}
+{\Large\bfseries 天津大学\quad 2024 年\quad 高等代数（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （15 分）设 \(f(x)\) 是复数域上无重根的非常数多项式，且存在整数 \(a_0,a_1,\ldots,a_{n-1}\) 使
+\[
+f(f(x))=f(x)^n+a_{n-1}f(x)^{n-1}+\cdots+a_1f(x)+a_0.
+\]
+（1）证明 \(f(x)\) 的系数为整数。
+
+（2）证明若 \(n\) 为偶数且 \(a_0,a_1,\ldots,a_{n-1}\) 都是奇数，则 \(f(x)\) 无整数根。
+\item[2.] （20 分）设 \(a_1,a_2,\ldots,a_n\ne0\)，记 \(m=\prod_{i=1}^n a_i\)，且
+\[
+D_n(\lambda)=\det\begin{pmatrix}
+1&1&\cdots&1\\
+a_1&a_2&\cdots&a_n\\
+a_1^2&a_2^2&\cdots&a_n^2\\
+\vdots&\vdots&&\vdots\\
+a_1^{n-2}&a_2^{n-2}&\cdots&a_n^{n-2}\\
+a_1^n+\dfrac{\lambda m}{a_1}&a_2^n+\dfrac{\lambda m}{a_2}&\cdots&a_n^n+\dfrac{\lambda m}{a_n}
+\end{pmatrix}.
+\]
+（1）求 \(D_n(\lambda)\)。
+
+（2）记 \(S=\sum_{i=1}^n a_i\)，设 \(D_n(\lambda)\ne0\)，求
+\[
+D=\det\begin{pmatrix}
+x&a_2&\cdots&a_n\\
+a_1&x&\cdots&a_n\\
+\vdots&\vdots&\ddots&\vdots\\
+a_1&a_2&\cdots&x
+\end{pmatrix}+(-1)^n(x+S).
+\]
+\item[3.] （15 分）设 \(\alpha>0\)，\(A_n=\begin{pmatrix}1&\alpha/n\\\alpha/n&1\end{pmatrix}\)。
+
+（1）求 \(B=\lim_{n\to\infty}A_n^n\)。
+
+（2）设上一问的 \(B=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，同时
+\[
+D=\begin{pmatrix}
+a&1&&&\\
+&a&\ddots&&\\
+&&\ddots&\ddots&\\
+&&&a&1\\
+&&&&a
+\end{pmatrix}.
+\]
+记 \(D\) 的阶数为 \(r\)，求 \(\det D\)。
+\item[4.] 未知。
+\item[5.] 设 \(A,B\) 都是正定的实对称 \(n\) 阶方阵，证明：
+
+（1）\(A+B\) 为正定的实对称方阵。
+
+（2）存在 \(t>0\)，使 \(A-tB\) 为正定的实对称矩阵。
+\item[6.] 设 \(M_n(\R)\) 为实数域上所有 \(n\) 阶矩阵构成的线性空间，记 \(V=\{A\in M_n(\R):\tr A=0\}\)。
+
+（1）证明 \(V\) 为 \(M_n(\R)\) 的子空间。
+
+（2）求 \(V\) 的基与维数。
+
+（3）定义 \(M_n(\R)\) 上的内积为 \((A,B)=\tr(AB^{\mathsf T})\)。证明 \(M_n(\R)\) 按这个运算构成欧几里得空间，并求 \(V\) 的正交补空间。
+\item[7.] 证明若 \(n\) 阶矩阵 \(A\) 的迹为 \(0\)，则 \(A\) 相似于一个对角线元素都为 \(0\) 的矩阵。
+\item[8.] 设数列 \(\{a_k\}_{k\ge0}\) 满足
+\[
+a_{k+d}=c_1a_{k+d-1}+c_2a_{k+d-2}+\cdots+c_da_k,
+\qquad c_1,\ldots,c_d\in\R,\quad c_d\ne0.
+\]
+记 \(V_k=(a_k,a_{k+1},\ldots,a_{k+d-1})^{\mathsf T}\)，证明存在矩阵 \(A\) 满足 \(V_{k+1}=AV_k\)。
+
+（1）求矩阵 \(A\)。
+
+（2）求 \(A\) 的特征多项式。
+
+（3）若 \(A\) 的极小多项式为 \((x-\lambda)^d\)，证明任一满足同一递推关系的数列 \(\{b_k\}\) 可写成 \(b_k=p(k)\lambda^k\)，其中 \(p\) 是次数不超过 \(d-1\) 的多项式。
+\item[9.] 设 \(\alpha_1,\ldots,\alpha_n\) 为欧氏空间 \(V\) 的一组基，\(\beta_1,\ldots,\beta_n\in V\) 满足 \((\alpha_i,\beta_j)=\delta_{ij}\)。
+
+（1）证明满足条件的 \(\beta_1,\ldots,\beta_n\) 存在且唯一。
+
+（2）证明 \(\beta_1,\ldots,\beta_n\) 为 \(V\) 的一组基。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] （1）令 \(g(t)=t^n+a_{n-1}t^{n-1}+\cdots+a_1t+a_0\)。题设给出 \((f-g)(f(x))=0\)。因 \(f\) 非常数，其值域是无限集，所以 \(f-g=0\)。由 \(g\in\mathbb Z[t]\) 得 \(f\) 的系数为整数。
+
+（2）若 \(r\) 是偶数，则 \(f(r)\equiv a_0\equiv1\pmod2\)。若 \(r\) 是奇数，则 \(f(r)\equiv n+1\equiv1\pmod2\)。两种情况下 \(f(r)\ne0\)。
+\item[2.] （1）记 \(V=\prod_{i<j}(a_j-a_i)\)。对最后一行拆分 \(D_n(\lambda)=D_1+\lambda mD_2\)，其中两项的末行分别为 \((a_j^n)_{j=1}^n\) 与 \((a_j^{-1})_{j=1}^n\)。\(D_1/V\) 是一次齐次对称多项式，比较 \(a_n\) 的最高次项得 \(D_1=SV\)。在 \(D_2\) 中从第 \(j\) 列提取 \(a_j^{-1}\)，再把末行移到首行，得到 \(D_2=(-1)^{n-1}V/m\)。所以
+\[
+D_n(\lambda)=(S+(-1)^{n-1}\lambda)\prod_{i<j}(a_j-a_i).
+\]
+
+（2）令 \(p(t)=\prod_{i=1}^n(t-a_i)\)。矩阵可写成 \(\diag(x-a_1,\ldots,x-a_n)+\mathbf 1(a_1,\ldots,a_n)\)，其中 \(\mathbf 1\) 是全 \(1\) 列向量。由行列式引理，矩阵的行列式为
+\[
+p(x)+\sum_{j=1}^n a_j\prod_{i\ne j}(x-a_i)
+=xp'(x)-(n-1)p(x).
+\]
+等式先对 \(x\ne a_j\) 成立，再由多项式恒等推广到所有 \(x\)。故 \(D=xp'(x)-(n-1)p(x)+(-1)^n(x+S)\)。
+\item[3.] （1）令 \(P=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\)，则
+\(A_n=P\diag(1+\alpha/n,1-\alpha/n)P^{\mathsf T}\)。取 \(n\) 次幂并取极限得
+\[
+B=P\diag(e^\alpha,e^{-\alpha})P^{\mathsf T}
+=\begin{pmatrix}\cosh\alpha&\sinh\alpha\\\sinh\alpha&\cosh\alpha\end{pmatrix}.
+\]
+
+（2）\(D\) 为上三角矩阵，主对角元均为 \(a=\cosh\alpha\)。故 \(\det D=a^r=\cosh^r\alpha\)。
+\item[4.] 缺失。
+\item[5.] （1）\(A+B\) 是实对称矩阵，且对任意 \(x\ne0\)，\(x^{\mathsf T}(A+B)x=x^{\mathsf T}Ax+x^{\mathsf T}Bx>0\)。
+
+（2）取 \(0<t<\lambda_{\min}(A)/\lambda_{\max}(B)\)，则对任意 \(x\ne0\)，
+\[
+x^{\mathsf T}(A-tB)x\ge
+(\lambda_{\min}(A)-t\lambda_{\max}(B))\|x\|^2>0.
+\]
+故实对称矩阵 \(A-tB\) 正定。
+\item[6.] （1）迹是线性映射，\(V\) 为其核，故为子空间。
+
+（2）记 \(E_{ij}\) 为矩阵单位，取 \(E_{ij}\)（\(i\ne j\)）及 \(E_{ii}-E_{nn}\)（\(1\le i<n\)）。比较非对角元和前 \(n-1\) 个对角元可知它们线性无关。对任意 \(A\in V\)，这些位置的元素确定了最后一个对角元，故这些矩阵也张成 \(V\)。因此它们构成一组基，维数为 \(n^2-1\)。
+
+（3）\(\tr(AB^{\mathsf T})=\sum_{i,j}a_{ij}b_{ij}\) 是矩阵元素的标准内积，故给出欧氏结构。若 \(C\in V^\perp\)，则由 \((C,E_{ij})=0\) 得 \(c_{ij}=0\)（\(i\ne j\)），由 \((C,E_{ii}-E_{nn})=0\) 得 \(c_{ii}=c_{nn}\)。所以 \(C\in\Span\{I_n\}\)。反过来 \(I_n\) 与 \(V\) 正交，故 \(V^\perp=\Span\{I_n\}\)。
+\item[7.] 对 \(n\) 归纳，\(n=1\) 时结论显然。若 \(A=\lambda I_n\)，则 \(n\lambda=0\)，所以 \(\lambda=0\)。否则存在 \(v\) 使 \(v,Av\) 线性无关。确实，若每个非零向量都是特征向量，比较任意两个基向量与其和的特征值，即知 \(A\) 是数量矩阵。
+
+取包含 \(Av\) 而不包含 \(v\) 的超平面 \(W\)。以 \(v\) 和 \(W\) 的一组基为基底，矩阵形如 \(\begin{pmatrix}0&*\\ *&B\end{pmatrix}\)，其中 \(\tr B=0\)。归纳假设给出 \(P\) 使 \(P^{-1}BP\) 的对角元全为零。再用 \(\diag(1,P)\) 作分块相似变换，所求即得。
+\item[8.] （1）\(V_{k+1}\) 的前 \(d-1\) 个分量为 \(V_k\) 的第 \(2\) 至 \(d\) 个分量，最后一个由递推式给出，故可取
+\[
+A=\begin{pmatrix}
+0&1&0&\cdots&0\\
+0&0&1&\cdots&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+0&0&0&\cdots&1\\
+c_d&c_{d-1}&c_{d-2}&\cdots&c_1
+\end{pmatrix}.
+\]
+
+（2）沿 \(xI-A\) 的第一列展开并归纳，或用友矩阵的行列式公式，得 \(\chi_A(x)=x^d-c_1x^{d-1}-\cdots-c_{d-1}x-c_d\)。
+
+（3）因 \(c_d\ne0\)，\(A\) 可逆，所以 \(\lambda\ne0\)。令 \(N=A-\lambda I\)，则 \(N^d=0\)。设 \(W_k=(b_k,\ldots,b_{k+d-1})^{\mathsf T}\)，则
+\[
+W_k=A^kW_0=\lambda^k\sum_{j=0}^{d-1}\binom{k}{j}\lambda^{-j}N^jW_0.
+\]
+取第一分量即得 \(b_k=\lambda^k p(k)\)。因 \(\binom{k}{j}\) 是关于 \(k\) 的 \(j\) 次多项式，故 \(\deg p\le d-1\)。
+\item[9.] （1）令 \(G=((\alpha_i,\alpha_j))_{i,j}\) 为 Gram 矩阵。因 \(\alpha_i\) 构成一组基，\(G\) 正定可逆。设 \(\beta_j=\sum_{\ell=1}^n u_{\ell j}\alpha_\ell\)，条件等价于 \(GU=I_n\)，故 \(U=G^{-1}\) 唯一，所求向量存在且唯一。
+
+（2）若 \(\sum_j t_j\beta_j=0\)，两边分别与 \(\alpha_i\) 作内积得 \(t_i=0\)，故 \(\beta_1,\ldots,\beta_n\) 线性无关，因而构成一组基。
+\end{description}
+\end{document}

@@ -1,0 +1,118 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\begin{document}
+% S07《24-26高代解析》物理页 541–548。
+\begin{center}
+{\Large\bfseries 天津大学\quad 2026 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 称 \(f\in\R[x_1,x_2,\ldots,x_n]\) 为反对称多项式，如果对 \(\{1,2,\ldots,n\}\) 的任意置换 \(\sigma\)，均有
+\[
+f(x_{\sigma(1)},x_{\sigma(2)},\ldots,x_{\sigma(n)})
+=\varepsilon_\sigma f(x_1,x_2,\ldots,x_n),
+\]
+其中 \(\varepsilon_\sigma\) 表示 \(\sigma\) 的符号。设 \(f(x_1,x_2,\ldots,x_n)\) 为反对称多项式，证明：
+
+（1）对任意 \(i\ne j\)，有 \((x_i-x_j)\mid f(x_1,x_2,\ldots,x_n)\)。
+
+（2）\(\Delta=\prod_{1\le i<j\le n}(x_i-x_j)\) 为反对称多项式。
+
+（3）存在对称多项式 \(g\)，使得 \(f=g\Delta\)。
+\item[2.] 已知 \(A,B,C,D\) 均为 \(n\) 阶方阵，证明：
+
+（1）\(\begin{vmatrix}A&B\\B&A\end{vmatrix}=|A+B|\,|A-B|\)。
+
+（2）
+\[
+\begin{vmatrix}
+A&B&C&D\\ B&A&D&C\\ C&D&A&B\\ D&C&B&A
+\end{vmatrix}
+=|A+B+C+D|\,|A+B-C-D|\,|A-B+C-D|\,|A-B-C+D|.
+\]
+\item[3.] 设 \(\mathbb Q[A]=\{f(A):f(x)\in\mathbb Q[x]\}\)，其中
+\(A=\begin{pmatrix}0&\sqrt2\\1&0\end{pmatrix}\)，证明 \(\mathbb Q[A]\) 中的非零矩阵均为可逆矩阵。
+\item[4.] 设 \(V\) 是 \(n\) 维线性空间，\(e_1,e_2,\ldots,e_n\) 是 \(n\) 个向量。若 \(V\) 中任一向量均可由 \(e_1,e_2,\ldots,e_n\) 线性表出，证明 \(e_1,e_2,\ldots,e_n\) 是 \(V\) 的一组基。
+\item[5.] 化下列实二次型为标准形：
+\[
+f(x_1,\ldots,x_n)=n\sum_{i=1}^n x_i^2-\left(\sum_{i=1}^n x_i\right)^2.
+\]
+\item[6.] 设 \(V\) 是 \(n\) 维线性空间，\(V^*\) 是 \(V\) 的对偶空间。若 \(W\subseteq V^*\) 是 \(r\) 维子空间，证明
+\[
+W^\perp=\{v\in V:l(v)=0,\ \forall l\in W\}
+\]
+是 \(V\) 的 \(n-r\) 维线性子空间。
+\item[7.] 设 \(T:V\to V\) 是实数域上 \(n\) 维线性空间 \(V\) 的一个线性算子，且 \(T^3=T\)，其中 \(n>1\)。
+
+（1）证明存在 \(V\) 的一组基 \(\alpha_1,\alpha_2,\ldots,\alpha_n\)，使得 \(T\) 在这组基下的矩阵为对角矩阵。
+
+（2）如果存在一个 \(n\) 阶实方阵 \(A\)，使得 \(T\) 在 \(V\) 的任意一组基下的矩阵均为 \(A\)，证明 \(A\) 为 \(E_n\)、\(-E_n\) 或零矩阵，其中 \(E_n\) 为单位矩阵。
+\item[8.] 设 \(n\) 阶复矩阵 \(A\) 有 \(n\) 个不同的特征值，其中 \(n>1\)。
+
+（1）设 \(B\) 为一个 \(n\) 阶复方阵，且 \(B\) 与 \(A\) 有完全相同的特征多项式。证明存在两个复方阵 \(P,Q\)，使得 \(A=PQ\) 且 \(B=QP\)。
+
+（2）\(C\) 为 \(n\) 阶复方阵，且 \(AC=CA\)，\(C^n=O\)，求矩阵 \(C\)。
+\item[9.] 设 \(T:V\to V\) 是欧氏空间上的一个正规算子。
+
+（1）证明 \(T\) 的伴随算子的核空间与 \(T\) 的核空间相等。
+
+（2）若 \(T^2=T\)，证明 \(T\) 必为对称算子。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] （1）交换 \(x_i,x_j\) 使 \(f\) 变号，故令 \(x_i=x_j\) 后所得多项式为零。把 \(f\) 看作关于 \(x_i\) 的多项式，由余式定理知 \(x_i-x_j\mid f\)。
+
+（2）交换相邻的 \(x_i,x_{i+1}\) 时，因子 \(x_i-x_{i+1}\) 变号，其余因子成对互换或保持不变，故 \(\Delta\) 变号。任意置换都可分解成相邻对换，故 \(\Delta\) 为反对称多项式。
+
+（3）各 \(x_i-x_j\)（\(i<j\)）在唯一分解整环 \(\R[x_1,\ldots,x_n]\) 中是两两不相伴的不可约元。由（1），其积 \(\Delta\) 整除 \(f\)，故 \(f=g\Delta\)。作用任意置换时 \(f\) 和 \(\Delta\) 同乘一个符号，约去非零多项式 \(\Delta\) 得 \(g\) 保持不变，故 \(g\) 对称。
+\item[2.] （1）取 \(P=\begin{pmatrix}I&I\\I&-I\end{pmatrix}\)，则 \(P^{-1}=P/2\)。分块乘法给出
+\[
+P^{-1}\begin{pmatrix}A&B\\B&A\end{pmatrix}P
+=\diag(A+B,A-B).
+\]
+取行列式即得。
+
+（2）记题中分块矩阵为 \(M\)，令
+\[
+H=\begin{pmatrix}I&I&I&I\\I&I&-I&-I\\I&-I&I&-I\\I&-I&-I&I\end{pmatrix},
+\qquad H^{-1}=\tfrac14 H.
+\]
+分块乘法得
+\[
+H^{-1}MH=\diag(A+B+C+D,\ A+B-C-D,\ A-B+C-D,\ A-B-C+D).
+\]
+取行列式即得。
+\item[3.] \(A^2=\sqrt2 I\)，故 \(A^4=2I\)。\(x^4-2\) 由 Eisenstein 判别法在 \(\mathbb Q\) 上不可约，故它是 \(A\) 在 \(\mathbb Q\) 上的极小多项式。因此
+\(\mathbb Q[A]\simeq\mathbb Q[x]/(x^4-2)\) 是域，其中任何非零元素都在 \(\mathbb Q[A]\) 中有乘法逆元，作为矩阵也可逆。
+
+也可以直接计算行列式。由 \(A^2=\sqrt2 I\)，任一元素可写成 \(uI+vA\)，其中 \(u,v\in\mathbb Q(\sqrt2)\)。其行列式为 \(u^2-\sqrt2\,v^2\)。若 \(v=0\)，则非零矩阵有 \(u\ne0\)，故行列式非零。若 \(v\ne0\) 且行列式为零，则 \((u/v)^2=\sqrt2\)。写 \(u/v=p+q\sqrt2\)，其中 \(p,q\in\mathbb Q\)，比较有理部分得 \(p^2+2q^2=0\)，从而 \(p=q=0\)，矛盾。
+\item[4.] 已知这 \(n\) 个向量张成 \(V\)。若它们线性相关，其中一个可由其余 \(n-1\) 个线性表出，便能用 \(n-1\) 个向量张成 \(V\)，与 \(\dim V=n\) 矛盾。故它们线性无关，构成一组基。
+\item[5.] 取标准正交坐标，其中最后一个单位方向为 \((1,\ldots,1)^{\mathsf T}/\sqrt n\)，其余方向在与之正交的超平面内。新坐标下 \(y_n=(x_1+\cdots+x_n)/\sqrt n\)，且 \(\sum_i x_i^2=\sum_i y_i^2\)。代入得标准形 \(n(y_1^2+\cdots+y_{n-1}^2)\)。再令 \(z_i=\sqrt n\,y_i\)（\(i<n\)），得到规范形 \(z_1^2+\cdots+z_{n-1}^2\)。
+\item[6.] 取 \(W\) 的一组基 \(l_1,\ldots,l_r\)，扩充为 \(V^*\) 的一组基 \(l_1,\ldots,l_n\)。取 \(V\) 中与之配对的基 \(v_1,\ldots,v_n\)，即 \(l_i(v_j)=\delta_{ij}\)。若 \(v=\sum_j a_jv_j\)，则 \(v\in W^\perp\) 当且仅当 \(a_1=\cdots=a_r=0\)。故 \(W^\perp=\Span\{v_{r+1},\ldots,v_n\}\)，维数为 \(n-r\)。
+\item[7.] （1）由 \(T(T-I)(T+I)=0\) 知，\(T\) 的极小多项式整除 \(x(x-1)(x+1)\)。该多项式分解为互异的一次因子，故 \(T\) 在 \(\R\) 上可对角化。
+
+（2）任意换基给出 \(P^{-1}AP=A\)，故 \(A\) 与任意可逆 \(P\) 可交换。特别地，取 \(P=I+E_{ij}\)（\(i\ne j\)），有 \(AE_{ij}=E_{ij}A\)。比较矩阵元得各非对角元均为零，且任意两对角元相等。因此 \(A=kE_n\)。由 \(A^3=A\)，得 \(k\in\{0,1,-1\}\)。
+\item[8.] （1）\(A,B\) 的特征值相同且互异，故均可对角化并相似于同一对角矩阵。取可逆 \(S\) 使 \(B=S^{-1}AS\)。令 \(P=AS\)、\(Q=S^{-1}\)，则 \(PQ=A\)、\(QP=B\)。
+
+（2）在 \(A\) 的一组特征向量基下，\(A=\diag(\lambda_1,\ldots,\lambda_n)\)。由 \(AC=CA\) 得 \((\lambda_i-\lambda_j)c_{ij}=0\)，故 \(C\) 为对角矩阵。再由 \(C^n=O\) 得其各对角元均为零，所以 \(C=O\)。
+\item[9.] （1）由 \(T^*T=TT^*\) 得
+\(\|Tx\|^2=(T^*Tx,x)=(TT^*x,x)=\|T^*x\|^2\)。
+因此 \(\ker T=\ker T^*\)。
+
+（2）对任意 \(v\in V\)，写 \(v=Tv+(v-Tv)\)，且因 \(T^2=T\)，第二项在 \(\ker T\) 中。若 \(y=Tx\in\ker T\)，则 \(0=Ty=T^2x=y\)，故 \(V=\operatorname{Im}T\oplus\ker T\)。任取 \(Tx\in\operatorname{Im}T\) 及 \(z\in\ker T\)，由（1）有 \((Tx,z)=(x,T^*z)=0\)。因此 \(T\) 是到 \(\operatorname{Im}T\) 的正交投影，故 \(T=T^*\)。
+\end{description}
+\end{document}

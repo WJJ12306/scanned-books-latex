@@ -1,0 +1,124 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\begin{document}
+% 题面 S05/27–28 与 S07/532–540 对校，答案 S07/532–540。
+\begin{center}
+{\Large\bfseries 天津大学\quad 2025 年\quad 高等代数（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 记
+\[
+\begin{aligned}
+s_1(x_1,x_2,x_3,x_4)&=x_1+x_2+x_3+x_4, &
+s_2(x_1,x_2,x_3,x_4)&=\sum_{i<j}x_i x_j,\\
+s_3(x_1,x_2,x_3,x_4)&=\sum_{i<j<k}x_i x_j x_k, &
+s_4(x_1,x_2,x_3,x_4)&=x_1x_2x_3x_4.
+\end{aligned}
+\]
+（1）证明 \(s_i\) 为对称多项式（\(i=1,2,3,4\)）。
+
+（2）设 \(f(y_1,y_2,y_3,y_4)=2y_1^2-3y_3y_4\)，计算 \(f(s_1,s_2,s_3,s_4)\)，并证明其是对称多项式。
+\item[2.] 证明 \(n\) 阶矩阵 \(A\) 与任意 \(n\) 阶可逆矩阵 \(B\) 可交换的充要条件是 \(A=kI_n\)。
+\item[3.] \(A\) 为 \(m\times n\) 矩阵，\(B\) 为 \(s\times n\) 矩阵。证明 \(XA=B\) 有解的充要条件是 \(\rank(A^{\mathsf T}\mid B^{\mathsf T})=\rank(A^{\mathsf T})\)。
+\item[4.] \(\alpha_1,\alpha_2,\ldots,\alpha_n\) 是线性无关的向量组，记
+\[
+\beta_1=\alpha_1+\alpha_2,\quad\beta_2=\alpha_2+\alpha_3,\quad\ldots,\quad
+\beta_n=\alpha_n+\alpha_1.
+\]
+证明当 \(n\) 为奇数时，\(\beta_1,\ldots,\beta_n\) 线性无关，当 \(n\) 为偶数时，\(\beta_1,\ldots,\beta_n\) 线性相关。
+\item[5.] \(\mathbb C_n[x]\) 表示次数小于 \(n\) 的复系数多项式与零多项式的集合，\(\lambda_1,\ldots,\lambda_n\) 为 \(n\) 个不同的 \(n\) 次单位根。证明：
+
+（1）\(\mathbb C_n[x]\) 中多项式构成 \(\mathbb C\) 上的线性空间，说明其维数，并证明 \(1,x,\ldots,x^{n-1}\) 为一组基。
+
+（2）设 \(f_i(x)=\prod_{j\ne i}(x-\lambda_j)\)，证明 \(f_1,\ldots,f_n\) 构成 \(\mathbb C_n[x]\) 的一组基，并求 \(1,x,\ldots,x^{n-1}\) 到 \(f_1,\ldots,f_n\) 的过渡矩阵。
+\item[6.] 解答如下问题：
+
+（1）设 \(A\) 为实对称矩阵，\(C\) 为任意可逆实矩阵，证明 \(A\) 正定的充要条件是 \(C^{\mathsf T}AC\) 正定。
+
+（2）设
+\[
+A=\begin{pmatrix}1&2t&5\\2t&16&6\\4&6&1\end{pmatrix}.
+\]
+求使二次型 \(x^{\mathsf T}Ax\) 正定的实数 \(t\) 的取值范围。
+\item[7.] \(A\) 为 \(n\) 阶实对称矩阵，定义内积 \((\alpha\mid\beta)=\alpha^{\mathsf T}\beta\)。
+
+（1）证明 \(\lambda_1\alpha^{\mathsf T}\alpha\le\alpha^{\mathsf T}A\alpha\le\lambda_n\alpha^{\mathsf T}\alpha\)，其中 \(\lambda_1\le\cdots\le\lambda_n\) 为 \(A\) 的全部特征值。
+
+（2）在 \(x^2+y^2+z^2=1\) 的条件下，求 \(f(x,y,z)=x^2+y^2+z^2-2xy-2xz+2yz\) 的最大值，以及取最大值时的 \(x,y,z\)。
+\item[8.] 已知 \(n\) 阶矩阵
+\[
+A=\begin{pmatrix}
+1&1&\cdots&1\\0&1&\cdots&1\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&1
+\end{pmatrix}.
+\]
+（1）求 \(\sum_{i=1}^n\sum_{j=1}^n A_{ij}\)。
+
+（2）求 \(A\) 的 Jordan 标准形。
+
+（3）设 \(C\) 为幂零矩阵，\(B=I-C\)，求 \(B^{-1}\) 的 Jordan 标准形。
+\item[9.] 设 \(M_{n\times n}(\mathbb K)\) 为 \(\mathbb K\) 上 \(n\) 阶矩阵全体，\(A,X\in M_{n\times n}(\mathbb K)\)，定义 \(\varphi(X)=AX\)。
+
+（1）证明 \(\varphi\) 为 \(M_{n\times n}(\mathbb K)\) 上的线性变换。
+
+（2）证明若 \(A\) 在 \(\mathbb K\) 上可对角化，则存在 \(M_{n\times n}(\mathbb K)\) 的一组基 \(X_{ij}\) 与常数 \(c_{ij}\)，使得 \(\varphi(X_{ij})=c_{ij}X_{ij}\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] （1）\(s_i\) 是所有由 \(i\) 个不同变量相乘所得单项式的和。对变量作任意置换，只改变这些单项式的排列，故 \(s_i\) 对称。
+
+（2）代入得
+\[
+\begin{aligned}
+f(s_1,s_2,s_3,s_4)
+&=2s_1^2-3s_3s_4\\
+&=2(x_1+x_2+x_3+x_4)^2
+-3\Bigl(\sum_{i<j<k}x_i x_j x_k\Bigr)x_1x_2x_3x_4.
+\end{aligned}
+\]
+因为 \(s_1,s_3,s_4\) 均在任意变量置换下不变，故上式对称。
+\item[2.] 若 \(A=kI_n\)，则 \(AB=BA\) 对任意 \(B\) 成立。反之，对任意 \(i\ne j\)，矩阵 \(I_n+E_{ij}\) 可逆，其中 \(E_{ij}\) 为矩阵单位。从 \(A(I_n+E_{ij})=(I_n+E_{ij})A\) 得 \(AE_{ij}=E_{ij}A\)。比较 \((p,j)\) 元（\(p\ne i\)）得 \(a_{pi}=0\)，比较 \((i,j)\) 元得 \(a_{ii}=a_{jj}\)。所以 \(A=kI_n\)。
+\item[3.] \(X\) 为 \(s\times m\) 矩阵。方程 \(XA=B\) 有解，等价于 \(B\) 的每一行都是 \(A\) 的行向量的线性组合，也即 \(B^{\mathsf T}\) 的列空间包含于 \(A^{\mathsf T}\) 的列空间。这等价于拼接 \(B^{\mathsf T}\) 后列秩不增。
+\item[4.] 若 \(\sum_{i=1}^n k_i\beta_i=0\)，由 \(\alpha_1,\ldots,\alpha_n\) 线性无关得 \(k_n+k_1=0\) 且 \(k_{i-1}+k_i=0\)（\(2\le i\le n\)）。所以 \(k_i=(-1)^{i-1}k_1\)，且 \((1+(-1)^{n-1})k_1=0\)。若 \(n\) 为奇数，则 \(k_i=0\) 对每个 \(i\) 成立。若 \(n\) 为偶数，取 \(k_1=1\) 给出非平凡线性关系。
+\item[5.] （1）该集合对复系数线性组合封闭，故为线性空间。每个元素能唯一地按各次幂展开，故 \(1,x,\ldots,x^{n-1}\) 是一组基，维数为 \(n\)。
+
+（2）由 \(x^n-1=\prod_j(x-\lambda_j)\) 得 \(f_i(x)=(x^n-1)/(x-\lambda_i)\)。当 \(j\ne i\) 时 \(f_i(\lambda_j)=0\)，而 \(f_i(\lambda_i)=n\lambda_i^{n-1}=n/\lambda_i\)。将 \(\sum_i c_i f_i=0\) 依次代入各 \(\lambda_i\)，可知 \(c_i=0\)，故 \(f_i\) 构成一组基。
+
+记旧基 \(E=(1,x,\ldots,x^{n-1})\)、新基 \(F=(f_1,\ldots,f_n)\)。由
+\[
+f_i(x)=\sum_{r=0}^{n-1}\lambda_i^{n-1-r}x^r
+\]
+知满足 \(F=EP\) 的过渡矩阵为 \(P_{ji}=\lambda_i^{n-j}\)（\(1\le i,j\le n\)）。坐标从 \(E\) 变换到 \(F\) 则使用 \(P^{-1}\)，其第 \(i,j\) 元是 \(\lambda_i^j/n\)，因为在各单位根处代入可得
+\(
+x^{j-1}=\sum_{i=1}^n (\lambda_i^j/n)f_i(x).
+\)
+\item[6.] （1）有 \(x^{\mathsf T}C^{\mathsf T}ACx=(Cx)^{\mathsf T}A(Cx)\)。由于 \(C\) 可逆，非零的 \(x\) 与非零的 \(Cx\) 一一对应，两边正定等价。
+
+（2）取 \(x=(1,0,-1)^{\mathsf T}\)，对任意 \(t\) 都有 \(x^{\mathsf T}Ax=1+1-5-4=-7<0\)，故所求的取值范围为空集。
+\item[7.] （1）取正交矩阵 \(Q\) 使 \(Q^{\mathsf T}AQ=\diag(\lambda_1,\ldots,\lambda_n)\)。令 \(u=Q^{\mathsf T}\alpha\)，则 \(\alpha^{\mathsf T}A\alpha=\sum_i\lambda_i u_i^2\) 且 \(\alpha^{\mathsf T}\alpha=\sum_i u_i^2\)，由 \(\lambda_1\le\lambda_i\le\lambda_n\) 即得结论。
+
+（2）对应矩阵为 \(vv^{\mathsf T}\)，其中 \(v=(-1,1,1)^{\mathsf T}\)。它在 \(\Span\{v\}\) 上的特征值为 \(3\)，在其正交补上为 \(0\)。由（1），最大值为 \(3\)，仅在单位特征向量 \((x,y,z)=\pm(-1,1,1)/\sqrt3\) 处取得。
+\item[8.] （1）第 \(i\) 行有 \(n-i+1\) 个 \(1\)，故总和是 \(n(n+1)/2\)。
+
+（2）令 \(N=A-I\)，则 \(N^n=0\)，而 \(N^{n-1}\) 的 \((1,n)\) 元为 \(1\)，故 \(N\) 有大小为 \(n\) 的 Jordan 块。因此 \(A\) 的 Jordan 标准形是 \(J_n(1)\)。
+
+（3）设 \(C\) 的幂零指数为 \(m\)，则 \(B^{-1}=I+C+\cdots+C^{m-1}\)。若 \(m=1\)，则 \(B^{-1}=I\)。否则 \(B^{-1}-I=CU\)，其中 \(U=I+C+\cdots+C^{m-2}\) 可逆且和 \(C\) 交换。对每个 \(k\ge1\)，\((CU)^k=U^k C^k\)，其核与 \(C^k\) 的核相同，故幂零部分与 \(C\) 的 Jordan 块同样大小。若 \(C\) 的块大小为 \(r_1,\ldots,r_s\)，则 \(B^{-1}\) 的标准形为 \(\bigoplus_{i=1}^s J_{r_i}(1)\)。
+\item[9.] （1）由 \(A(aX+bY)=aAX+bAY\)，知 \(\varphi\) 是线性变换。
+
+（2）设 \(v_1,\ldots,v_n\) 是 \(A\) 的一组特征向量基，\(Av_i=\lambda_i v_i\)。令 \(X_{ij}\) 的第 \(j\) 列是 \(v_i\)，其余列为零。每列都能唯一按 \(v_1,\ldots,v_n\) 展开，故这些 \(X_{ij}\) 构成矩阵空间的一组基，且 \(AX_{ij}=\lambda_i X_{ij}\)，即 \(c_{ij}=\lambda_i\)。
+\end{description}
+\end{document}

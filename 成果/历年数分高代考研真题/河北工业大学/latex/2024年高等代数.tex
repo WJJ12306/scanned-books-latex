@@ -1,0 +1,79 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+\begin{center}
+{\Large\bfseries 河北工业大学\quad 2024 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （15 分）设 \(f_0(x),f_1(x),\ldots,f_{n-1}(x)\) 为 \(n\) 个实系数多项式，且
+\[ (x^n-2)\mid\sum_{i=0}^{n-1} f_i(x^n)x^i. \]
+证明 \(x-2\mid f_i(x)\)，\(i=0,1,\ldots,n-1\)。
+\item[二、] （15 分）计算行列式
+\[
+\begin{vmatrix}
+x&0&0&\cdots&0&1\\
+-1&x&0&\cdots&0&2\\
+0&-1&x&\cdots&0&3\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&x&2023\\
+0&0&0&\cdots&-1&x+2024
+\end{vmatrix}.
+\]
+\item[三、] （15 分）设 \(A\) 为 5 阶矩阵，\(k\) 为大于 5 的正整数。证明 \(r(A^5)=r(A^k)\)。
+\item[四、] （15 分）设 \(A\) 为 4 阶实对称矩阵，且 \(A\) 的特征值为 \(\lambda_1=\lambda_2=1\)、\(\lambda_3=\lambda_4=2\)，且 \((1,1,0,0)'\)、\((1,1,0,1)'\) 为 \(A\) 的属于特征值 1 的特征向量，求矩阵 \(A\)。
+\item[五、] （15 分）设线性方程组的一个解为 \(\eta\)，其导出组的一个基础解系为 \(\xi_1,\xi_2,\ldots,\xi_s\)，记
+\[ \gamma_0=\eta,\quad\gamma_1=\eta+\xi_1,\quad\gamma_2=\eta+\xi_2,\quad\ldots,\quad\gamma_s=\eta+\xi_s. \]
+证明方程组的任意一个解 \(\gamma\) 可表示为 \(\sum_{i=0}^s\mu_i\gamma_i\)，其中 \(\sum_{i=0}^s\mu_i=1\)。
+\newpage
+\item[六、] （15 分）设 \(W\) 是数域 \(P\) 上所有形如
+\[
+\begin{pmatrix}
+a_1&a_2&a_3&\cdots&a_n\\
+a_n&a_1&a_2&\cdots&a_{n-1}\\
+a_{n-1}&a_n&a_1&\cdots&a_{n-2}\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_2&a_3&a_4&\cdots&a_1
+\end{pmatrix}
+\]
+的矩阵关于矩阵的加法和数量乘法构成的线性空间，\(U\) 是数域 \(P\) 上 \(n\) 阶对角阵全体关于矩阵的加法和数量乘法构成的线性空间。证明 \(W\) 和 \(U\) 同构。
+\item[七、] （20 分）设 \(V_1\) 是数域 \(P\) 上全体 \(n\) 阶对称矩阵的集合，\(V_2\) 是数域 \(P\) 上全体 \(n\) 阶反称矩阵的集合，\(P^{n\times n}\) 是 \(n\) 阶矩阵生成的线性空间。
+\par （1）证明 \(P^{n\times n}=V_1\oplus V_2\)。
+\par （2）证明存在唯一的线性变换 \(\sigma\)，使得 \(\sigma\) 的值域为 \(V_1\)，核为 \(V_2\)，且 \(\sigma^2=\sigma\)。
+\item[八、] （20 分）设 \(A,B\) 均为 \(n\) 阶实对称矩阵，且 \(B\) 为正定矩阵。
+\par （1）若 \(A\) 为半正定矩阵，证明 \(A+B\) 为正定矩阵。
+\par （2）证明存在一实可逆矩阵 \(S\)，使得 \(S'AS\) 与 \(S'BS\) 均为对角形。
+\item[九、] （20 分）设 \(A\) 为任意 \(m\times n\) 矩阵，\(X\) 为未知 \(n\times m\) 矩阵。证明矩阵方程 \(AXA=A\) 一定有解。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 模 \(x^n-2\) 有 \(x^n\equiv2\)，故 \(f_i(x^n)\equiv f_i(2)\)。由题设，\(\sum_{i=0}^{n-1} f_i(2)x^i\) 被 \(x^n-2\) 整除，但其次数不足 \(n\)，所以它为零多项式。于是各 \(f_i(2)=0\)，由因式定理得结论。
+\item[二、] 记 \(N=2024\)。按最后一列展开。删去第 \(i\) 行和最后一列后，两个三角块的对角元分别全为 \(x\)（共 \(i-1\) 个）和 \(-1\)（共 \(N-i\) 个），故代数余子式为 \((-1)^{i+N}x^{i-1}(-1)^{N-i}=x^{i-1}\)。所求行列式为
+\[ \sum_{i=1}^{N-1} ix^{i-1}+(x+N)x^{N-1}
+ =x^{2024}+2024x^{2023}+\cdots+3x^2+2x+1. \]
+\item[三、] 考察升链 \(\{0\}=\ker A^0\subseteq\ker A\subseteq\cdots\)。若 \(\ker A^j=\ker A^{j+1}\)，取 \(v\in\ker A^{j+2}\)，则 \(Av\in\ker A^{j+1}=\ker A^j\)，故 \(v\in\ker A^{j+1}\)，链自此稳定。若前五步都是严格包含，则 \(\dim\ker A^5=5\)，链也已稳定。由秩--零度定理，\(r(A^5)=r(A^k)\)。
+\item[四、] 特征值 1 的特征空间由 \((1,1,0,0)'\) 与 \((0,0,0,1)'\) 张成。其正交补是特征值 2 的特征空间，由 \((1,-1,0,0)'\) 与 \((0,0,1,0)'\) 张成。令 \(P_1\) 为到前一空间的正交投影，则
+\[ A=2I-P_1=
+\begin{pmatrix}
+3/2&-1/2&0&0\\
+-1/2&3/2&0&0\\
+0&0&2&0\\
+0&0&0&1
+\end{pmatrix}. \]
+\item[五、] 任一解可写成 \(\gamma=\eta+\sum_{i=1}^s c_i\xi_i\)。取 \(\mu_i=c_i\)（\(1\le i\le s\)），\(\mu_0=1-\sum_{i=1}^s c_i\)。则 \(\sum_{i=0}^s\mu_i=1\)，且
+\[ \sum_{i=0}^s\mu_i\gamma_i=\left(\sum_{i=0}^s\mu_i\right)\eta+\sum_{i=1}^s c_i\xi_i=\gamma. \]
+\item[六、] 循环矩阵由首行 \((a_1,\ldots,a_n)\) 唯一确定。取将该矩阵映到 \(\operatorname{diag}(a_1,\ldots,a_n)\) 的映射。矩阵运算在参数上逐分量进行，故映射线性。首行全零当且仅当原矩阵为零，且任意对角阵都有对应的循环矩阵，所以该映射为同构。
+\item[七、] （1）任取 \(A\)，有 \(A=\frac12(A+A^T)+\frac12(A-A^T)\)，两项分别属于 \(V_1,V_2\)。若 \(X\in V_1\cap V_2\)，则 \(X=X^T=-X\)，故 \(X=0\)。
+\par （2）令 \(\sigma(A)=(A+A^T)/2\)，它是到 \(V_1\) 上沿 \(V_2\) 的投影，有所需值域、核和幂等性。若 \(\tau\) 是另一满足条件的变换，则由幂等性，\(\tau\) 在其值域 \(V_1\) 上恒等，在核 \(V_2\) 上为零。由（1），\(\tau=\sigma\)。
+\item[八、] （1）对任意非零 \(x\)，\(x^T(A+B)x=x^TAx+x^TBx>0\)，故 \(A+B\) 正定。
+\par （2）存在实可逆 \(C\) 使 \(C^TBC=I\)。取正交矩阵 \(Q\) 将实对称矩阵 \(C^TAC\) 正交对角化，令 \(S=CQ\)，则 \(S^TBS=I\)，而 \(S^TAS=Q^TC^TACQ\) 为对角阵。
+\item[九、] 设 \(r(A)=r\)，选可逆矩阵 \(P,Q\) 使 \(PAQ=E=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}_{m\times n}\)。取 \(F=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}_{n\times m}\)，则 \(EFE=E\)。令 \(X=QFP\)，即有 \(AXA=P^{-1}EFEQ^{-1}=A\)。
+\end{description}
+\end{document}

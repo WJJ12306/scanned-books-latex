@@ -1,0 +1,101 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\blank}{\rule{2em}{0.4pt}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\T}{\mathsf T}
+\begin{document}
+% 回忆版。S07 物理页 443–451，题面对照 S05 物理页 207–208。
+\begin{center}
+{\Large\bfseries 东华大学\quad 2025 年\quad 高等代数（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 计算行列式
+\[
+ D=\begin{vmatrix}a_1&x&\cdots&x\\x&a_2&\cdots&x\\
+ \vdots&\vdots&\ddots&\vdots\\x&x&\cdots&a_n\end{vmatrix}.
+\]
+\item[2.] 设 \(A\) 为 \(m\times n\) 矩阵，\(X\) 为 \(n\times s\) 矩阵。
+\par（1）证明 \(r(A)=n\) 当且仅当矩阵方程 \(AX=O\) 只有零解。
+\par（2）若 \(r(A)<n,\ n-r(A)\le s\)，证明 \(AX=O\) 有解 \(X=B\)，使得对每个满足 \(A\beta=0\) 的 \(\beta\)，都存在 \(s\) 维列向量 \(y\) 满足 \(By=\beta\)。
+\item[3.] 设 \(C=\begin{pmatrix}A&O\\O&B\end{pmatrix}\)。
+\par（1）证明 \(C\) 可逆当且仅当 \(A,B\) 都可逆。\(C\) 可逆时，求 \(C\) 的逆。在一般情况下，求 \(C\) 的伴随。
+\par（2）证明 \(C\) 正定当且仅当 \(A,B\) 都正定。
+\item[4.] 设 \(\varphi\) 是 \(U\) 到 \(V\) 的线性映射，且 \(\dim U=\dim V\)。证明下列断言等价：
+\par（1）\(\varphi\) 是满射。
+\par（2）\(\varphi\) 是单射。
+\par（3）取 \(U\) 的一组基 \(\varepsilon_1,\ldots,\varepsilon_n\)，则 \(\varphi(\varepsilon_1),\ldots,\varphi(\varepsilon_n)\) 是 \(V\) 的一组基。
+\item[5.] 设 \(\mathcal A\) 是线性空间 \(V\) 上的线性变换，\(\mathcal E\) 是恒等变换。
+\par（1）证明 \(\mathcal A^2=\mathcal E\) 当且仅当 \(V=\ker(\mathcal E-\mathcal A)\oplus\ker(\mathcal E+\mathcal A)\)。
+\par（2）若存在正整数 \(k\) 使 \(\mathcal A^k=\mathcal E\)，证明
+\[
+ V=\ker(\mathcal E-\mathcal A)\oplus\ker(\mathcal E+\mathcal A+\cdots+\mathcal A^{k-1}).
+\]
+\item[6.] 设 \(A=E_n-\alpha\beta^\T\)，其中 \(\alpha\beta^\T\ne O\)，且 \(\beta^\T\alpha=c\)。
+\par（1）计算 \(A^2\)，并说明 \(A\) 不可逆等价于 \(c=1\)。
+\par（2）当 \(c\ne1\) 时，求 \(A\) 的逆。
+\par（3）当 \(c=0\) 时，求 \(A\) 的 Jordan 标准形，并分别求对应于不同特征值 \(\lambda\) 的特征子空间。
+\newpage
+\item[7.] 在数域 \(K\) 上的 \(n\) 阶矩阵空间 \(V\) 中选取 \(A\)，定义线性变换 \(\varphi(X)=AX-XA^\T\)。
+\par（1）当 \(n=2,\ A=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) 时，求 \(\varphi\) 在 \(E_{11},E_{12},E_{21},E_{22}\) 下的矩阵，并判断是否可对角化。
+\par（2）\(\alpha,\beta\) 为 \(A\) 的任意两个特征向量，证明 \(\alpha\beta^\T\) 是 \(\varphi\) 的特征向量。
+\par（3）若 \(A\) 有 \(n\) 个互异的特征值，证明 \(\varphi\) 可对角化，且 \(V=\ker\varphi\oplus\operatorname{im}\varphi\)。
+\item[8.] 在次数小于 \(3\) 的多项式空间 \(V=\mathbb R[x]_3\) 中定义内积
+\[
+ (f(x),g(x))=f(-1)g(-1)+f(0)g(0)+f(1)g(1).
+\]
+（1）求基 \(\alpha_1=1,\ \alpha_2=x,\ \alpha_3=x^2\) 的度量矩阵。
+\par（2）求 \(L(\alpha_2,\alpha_3)\) 的正交补空间的基元 \(\beta_1\)。
+\par（3）求 \(\beta_1,\beta_2,\beta_3\)，使得 \((\alpha_i,\beta_j)=\delta_{ij}\)，其中 \(i=j\) 时 \(\delta_{ij}=1\)，\(i\ne j\) 时 \(\delta_{ij}=0\)。证明 \(\beta_1,\beta_2,\beta_3\) 也是 \(V\) 的一组基。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 记 \(\mathbf 1=(1,\ldots,1)^\T\)。矩阵为 \(\diag(a_1-x,\ldots,a_n-x)+x\mathbf1\mathbf1^\T\)。当各 \(a_i-x\ne0\) 时，由矩阵行列式引理，
+\[
+ D=\prod_{i=1}^n(a_i-x)\left(1+x\sum_{i=1}^n\frac1{a_i-x}\right)
+  =\prod_{i=1}^n(a_i-x)+x\sum_{i=1}^n\prod_{j\ne i}(a_j-x).
+\]
+末式两边都是多项式，因此该公式在有 \(a_i=x\) 时仍成立。
+\item[2.] （1）\(AX=O\) 等价于 \(X\) 的每列均在 \(\ker A\) 中。只有零解等价于 \(\ker A=\{0\}\)，即 \(r(A)=n\)。
+\par（2）令 \(d=n-r(A)\)，取 \(\ker A\) 的基 \(\xi_1,\ldots,\xi_d\)，构造 \(B=(\xi_1,\ldots,\xi_d,0,\ldots,0)\)，共 \(s\) 列，则 \(AB=O\)。若 \(A\beta=0\)，可写 \(\beta=\sum_{i=1}^d y_i\xi_i\)，于是 \(y=(y_1,\ldots,y_d,0,\ldots,0)^\T\) 满足 \(By=\beta\)。
+\item[3.] （1）由 \(\det C=\det A\det B\) 得可逆性的等价条件。若可逆，直接相乘得 \(C^{-1}=\diag(A^{-1},B^{-1})\)。一般情况下，
+\[
+ C^*=\begin{pmatrix}|B|A^*&O\\O&|A|B^*\end{pmatrix}.
+\]
+事实上，删除同行块和同列块内的某一行、某一列后，对应余子式分解为该块的余子式与另一完整块行列式的乘积。删除的行列分属两个块时，两块保留的行列数不匹配，子式为零。按代数余子式转置即可得到上式。
+\par（2）在实对称情形下，\((x^\T,y^\T)C(x^\T,y^\T)^\T=x^\T Ax+y^\T By\)。分别令 \(x=0\) 或 \(y=0\)，得必要性。反之若 \(A,B\) 都正定，任取非零的 \((x^\T,y^\T)^\T\)，至少有一项严格为正，故 \(C\) 正定。
+\item[4.] 由秩零度定理，\(\dim\operatorname{im}\varphi=n\) 当且仅当 \(\dim\ker\varphi=0\)，故（1）与（2）等价。若 \(\varphi\) 单射，则基向量的像线性无关，共 \(n\) 个，故成 \(V\) 的基。若这些像成基，则它们张成 \(V\)，故 \(\varphi\) 满射。
+\item[5.] （1）若 \(\mathcal A^2=\mathcal E\)，则任意 \(v\) 可写为 \((v+\mathcal Av)/2+(v-\mathcal Av)/2\)，两项分别属于所列两核。若一个向量同时属于两核，则其在 \(\mathcal A\) 下的像等于它自己及其相反向量，故该向量为零。反之，按直和写 \(v=u+w\)，则 \(\mathcal Au=u,\ \mathcal Aw=-w\)，从而 \(\mathcal A^2v=v\)。
+\par（2）记 \(S=\mathcal E+\mathcal A+\cdots+\mathcal A^{k-1}\)，有 \((\mathcal E-\mathcal A)S=0\)。在通常数域上，令 \(u=Sv/k,\ w=v-u\)。于是 \(\mathcal Au=u\)，且 \(Su=ku=Sv\)，故 \(Sw=0\)。若 \(z\) 同时属于两核，则 \(0=Sz=kz\)，故 \(z=0\)。因此上述和为直和。
+\item[6.] 令 \(N=\alpha\beta^\T\)，则 \(N^2=cN\)。
+\par（1）\(A^2=E_n+(c-2)N\)。由矩阵行列式引理，\(\det A=1-c\)，故 \(A\) 不可逆当且仅当 \(c=1\)。
+\par（2）当 \(c\ne1\) 时，由 \(N^2=cN\) 直接验证 \((E_n-N)(E_n+N/(1-c))=E_n\)。因此 \(A^{-1}=E_n+N/(1-c)\)。
+\par（3）当 \(c=0\) 时，\(A-E_n=-N\) 是平方为零的秩一矩阵，因此 Jordan 形为 \(J_2(1)\oplus E_{n-2}\)。唯一特征值为 \(1\)，其特征子空间为 \(\ker(A-E_n)=\{x\mid\beta^\T x=0\}\)。
+\item[7.] （1）依次计算得到 \(O,-E_{11},E_{11},E_{12}-E_{21}\)，故矩阵为
+\[
+ \begin{pmatrix}0&-1&1&0\\0&0&0&1\\0&0&0&-1\\0&0&0&0\end{pmatrix}.
+\]
+唯一特征值为 \(0\)，其特征空间维数为 \(2\)，故不可对角化。
+\par（2）设 \(A\alpha=\lambda\alpha,\ A\beta=\mu\beta\)，则 \(\varphi(\alpha\beta^\T)=\lambda\alpha\beta^\T-\alpha(A\beta)^\T=(\lambda-\mu)\alpha\beta^\T\)。由于 \(\alpha,\beta\) 均非零，外积非零。
+\par（3）令 \(\alpha_i\) 对应互异特征值 \(\lambda_i\)，\(P=(\alpha_1,\ldots,\alpha_n)\) 可逆，故 \(PE_{ij}P^\T=\alpha_i\alpha_j^\T\) 构成 \(V\) 的一组基。由（2）知这组基对角化 \(\varphi\)。其中 \(i=j\) 的向量张成核，\(i\ne j\) 的向量张成像，两组互补，故成立所给直和。
+\item[8.] （1）在 \(-1,0,1\) 上的取值向量分别为 \((1,1,1),(-1,0,1),(1,0,1)\)，故
+\[
+ G=\begin{pmatrix}3&0&2\\0&2&0\\2&0&2\end{pmatrix}.
+\]
+（2）设 \(\beta_1=a+bx+cx^2\)，正交条件为 \(2b=0,\ 2a+2c=0\)，故可取 \(\beta_1=1-x^2\)。
+\par（3）设 \(M\) 的第 \(j\) 列为 \(\beta_j\) 在 \(\alpha_i\) 下的坐标，则 \(GM=I\)，故
+\[
+ M=G^{-1}=\begin{pmatrix}1&0&-1\\0&1/2&0\\-1&0&3/2\end{pmatrix}.
+\]
+于是 \(\beta_1=1-x^2,\ \beta_2=x/2,\ \beta_3=-1+3x^2/2\)。若 \(\sum_jc_j\beta_j=0\)，分别与 \(\alpha_i\) 作内积得 \(c_i=0\)，因此三者成基。
+\end{description}
+\end{document}
+

@@ -1,0 +1,92 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\begin{document}
+% 题面 S05/187–188，参校 S02/167（168 为下卷）；解答 S07/1509–1515，第7题自编。
+\begin{center}
+{\Large\bfseries 暨南大学\quad 2024 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （10 分）请陈述代数基本定理和哈密顿–凯莱（Hamilton–Cayley）定理。
+\item[2.] （10 分）当 \(m,p,q\) 适合什么条件时，有 \(x^2+mx-1\mid x^3+px+q\)？
+\item[3.] （10 分）证明：如果 \(A\) 和 \(B\) 都是实对称矩阵，那么 \(A+B\) 也是实对称矩阵，但 \(AB\) 不一定是实对称矩阵。
+\item[4.] （15 分）证明：如果 \(A\) 是实 \(4\times4\) 正定矩阵，并且它的最大特征值是 \(2024\)，\(Y\) 是欧几里得空间 \(\R^4\) 中的一个单位列向量，那么 \(Y^TAY\) 的值一定不超过 \(2024\)。
+\item[5.] （15 分）是否存在 \(\R^2\) 中的线性变换 \(A\)，它既保持上半平面的点不动，又将下半平面的点反射到上半平面？其中反射是指 \((x,y)\mapsto(x,-y)\)。如果回答存在，请举例说明；如果回答不存在，请给出证明。
+\item[6.] （15 分）设 \(\alpha_1,\alpha_2,\alpha_3\) 为三维欧氏空间 \(\R^3\) 中的一组向量，记
+\[
+C=\begin{pmatrix}
+(\alpha_1,\alpha_1)&(\alpha_1,\alpha_2)&(\alpha_1,\alpha_3)\\
+(\alpha_2,\alpha_1)&(\alpha_2,\alpha_2)&(\alpha_2,\alpha_3)\\
+(\alpha_3,\alpha_1)&(\alpha_3,\alpha_2)&(\alpha_3,\alpha_3)
+\end{pmatrix},
+\]
+其中 \((\alpha_i,\alpha_j)\) 表示 \(\alpha_i,\alpha_j\) 的内积。证明：如果 \(C\) 可逆，那么 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。
+\item[7.] （15 分）当 \(k\) 取何值时，下列齐次线性方程组仅有零解？请说明具体理由。
+\[
+\begin{cases}
+kx_1+x_4=0,\\
+x_1+2x_2-x_4=0,\\
+(k+2)x_1-x_2+4x_4=0,\\
+2x_1+x_2+3x_3+kx_4=0.
+\end{cases}
+\]
+\item[8.] （10 分）考虑 \(\R^2\) 的子集 \(X=\{(x,0)\mid x\in\R\}\)，\(Y=\{(0,y)\mid y\in\R\}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\R^2\) 是 \(X\) 与 \(Y\) 的直和 \(X\oplus Y\) 吗？请说明理由。
+\item \(\R^2\) 是 \(X\) 与 \(Y\) 的并集 \(X\cup Y\) 吗？请说明理由。
+\end{enumerate}
+\item[9.] （15 分）设 \(A,B,C,D\) 都是 \(4\times4\) 矩阵，且 \(A\) 可逆，\(AC=CA\)。证明
+\(\begin{vmatrix}A&B\\C&D\end{vmatrix}=|AD-CB|\)。
+\item[10.] （15 分）证明：若 \(A\) 是实 \(4\times4\) 矩阵，则 \(\rank(A^TA)=\rank(A)\)，其中 \(A^T\) 是 \(A\) 的转置。
+\item[11.] （20 分）设 \(X\) 是 \(\R^{20}\) 中的非零列向量，记 \(A=XX^T\)，其中 \(X^T\) 是 \(X\) 的转置。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item \(A\) 是半正定矩阵，并且它的行列式等于零；
+\item \(A\) 有且只有一个非零特征值。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 代数基本定理：每个正次数的复系数多项式在 \(\C\) 中至少有一个根，因而可在 \(\C\) 上完全分解为一次因式的乘积与首项系数。哈密顿–凯莱定理：设 \(A\) 是数域上的方阵，\(\chi_A(\lambda)=\det(\lambda I-A)\)，则 \(\chi_A(A)=O\)，其中常数项按单位矩阵的倍数代入。
+\item[2.] 整除时，商是首一一次多项式 \(x+a\)。展开
+\[
+(x^2+mx-1)(x+a)=x^3+(m+a)x^2+(ma-1)x-a.
+\]
+比较系数得 \(a=-m\)，从而 \(p=-m^2-1,\ q=m\)。反之代入即可得到所需的乘积分解。
+\item[3.] \((A+B)^T=A^T+B^T=A+B\)。因为 \((AB)^T=BA\)，故 \(AB\) 对称当且仅当 \(AB=BA\)。例如取
+\[
+A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+B=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+\qquad AB=\begin{pmatrix}0&1\\0&0\end{pmatrix}.
+\]
+\item[4.] 正交对角化 \(A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_4)Q^T\)。令 \(Z=Q^TY\)，则 \(\sum_i z_i^2=1\)，故
+\(Y^TAY=\sum_i\lambda_i z_i^2\le 2024\sum_i z_i^2=2024\)。
+\item[5.] 不存在。由 \(A(0,1)=(0,1)\) 和线性性可得 \(A(0,-1)=(0,-1)\)，而反射条件要求 \(A(0,-1)=(0,1)\)，矛盾。
+\item[6.] 设 \(\sum_{j=1}^3 c_j\alpha_j=0\)。分别与各 \(\alpha_i\) 作内积，得 \(C(c_1,c_2,c_3)^T=0\)。因 \(C\) 可逆，故全部 \(c_j=0\)。
+\item[7.] 前两式给出 \(x_4=-kx_1,\ x_2=-\frac{1+k}{2}x_1\)。代入第三式得 \(\frac{5-5k}{2}x_1=0\)，末式唯一确定 \(x_3\)。所以 \(k\ne1\) 时只有零解，\(k=1\) 时可任取非零 \(x_1\) 得非零解。
+\item[8.] （1）是。任意 \((a,b)=(a,0)+(0,b)\)，且 \(X\cap Y=\{(0,0)\}\)。（2）否。\((1,1)\) 不属于 \(X\cup Y\)。
+\item[9.] 记 \(M=\begin{pmatrix}A&B\\C&D\end{pmatrix}\)。由 \(AC=CA\)，有
+\[
+\begin{pmatrix}I&O\\-C&A\end{pmatrix}M
+=\begin{pmatrix}A&B\\O&AD-CB\end{pmatrix}.
+\]
+两边取行列式得 \(|A||M|=|A||AD-CB|\)，约去非零的 \(|A|\) 即得结论。
+\item[10.] 显然 \(Ax=0\) 蕴含 \(A^TAx=0\)。反之，\(A^TAx=0\) 蕴含 \(0=x^TA^TAx=\|Ax\|^2\)，故 \(Ax=0\)。两矩阵零空间相同，由秩–零度定理可知其秩相等。
+\item[11.] （1）\(A^T=A\)，且任给 \(Y\in\R^{20}\)，有 \(Y^TAY=(X^TY)^2\ge0\)，所以 \(A\) 半正定。因 \(AX=(X^TX)X\ne0\) 且各列都是 \(X\) 的倍数，故 \(\rank A=1<20\)，从而 \(|A|=0\)。
+
+（2）\(X^TX>0\) 是 \(A\) 的特征值。实对称矩阵可正交对角化，而秩为 \(1\)，故其对角形只有一个非零对角元。
+\end{description}
+\end{document}
+

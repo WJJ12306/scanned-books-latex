@@ -1,0 +1,102 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\begin{document}
+% 题面 S05/179–180、S07/1559–1569；解答 S07/1559–1569，回忆版。
+\begin{center}
+{\Large\bfseries 广西大学\quad 2025 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 填空题。每题 6 分，共 48 分。
+\begin{enumerate}[label=\arabic*.]
+\item 设 \(A,B\) 为 \(n\times n\) 矩阵，\(|A|=2,\ |B|=-3\)。则 \(|2A^*B^{-1}|=\underline{\hspace{2em}}\)，其中 \(A^*\) 表示 \(A\) 的伴随矩阵。
+\item 设 \(\alpha_1=(3,-2,0)^T,\ \alpha_2=(27,-18,0)^T,\ \alpha_3=(-1,5,8)^T\)（另一版本中 \(\alpha_2\) 的第二个分量是 \(18\)）。该向量组的秩为 \underline{\hspace{2em}}，极大线性无关组为 \underline{\hspace{2em}}。
+\item 设 \(A=\begin{pmatrix}0&0&1&2\\0&0&1&3\\2&1&0&0\\5&3&0&0\end{pmatrix}\)，则 \(A^{-1}=\underline{\hspace{2em}}\)。
+\item 设二次型 \(f(x_1,x_2,x_3)=x_1^2+kx_2^2+(k-2)x_3^2+2x_1x_2\) 正定，则 \(k\) 的取值范围为 \underline{\hspace{2em}}。
+\item 设 \(f(x)=x^4-5x^3+ax^2+bx+9\in\Q[x]\)。若 \(3\) 是 \(f(x)\) 的二重根，则 \(a=\underline{\hspace{2em}},\ b=\underline{\hspace{2em}}\)。
+\item 设 \(V\) 为数域 \(K\) 上的线性空间，\(V_1,V_2\) 为 \(V\) 的子空间，\(\dim V=9,\ \dim V_1=5,\ \dim V_2=6\)。则 \(\dim(V_1\cap V_2)\) 的最小值为 \underline{\hspace{2em}}。
+\item 设线性变换 \(\sigma\) 在 \(V\) 的一组基 \(\alpha_1,\alpha_2,\alpha_3\) 下的矩阵为
+\(A=\begin{pmatrix}2&-2&2\\-2&-1&4\\2&4&1\end{pmatrix}\)。则 \(\sigma\) 的全部特征值为 \underline{\hspace{2em}}。
+\item 欧氏空间 \(V\) 的基 \(\alpha_1,\alpha_2,\alpha_3\) 的度量矩阵为
+\(\begin{pmatrix}2&0&-1\\0&4&0\\-1&0&1\end{pmatrix}\)。
+设 \(\beta=2\alpha_1-\alpha_2+\alpha_3\)，则 \(|\beta|=\underline{\hspace{2em}}\)。
+\end{enumerate}
+\newpage
+\item[二、] （15 分）求下列 \(n\) 阶行列式：
+\[
+D_n=\begin{vmatrix}
+1&1&1&\cdots&1\\
+a_1&a_2&a_3&\cdots&a_n\\
+a_1^2&a_2^2&a_3^2&\cdots&a_n^2\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_1^{n-1}&a_2^{n-1}&a_3^{n-1}&\cdots&a_n^{n-1}
+\end{vmatrix}\quad(n\ge2).
+\]
+\item[三、] （15 分）设 \(A\) 是数域 \(K\) 上的 \(n\times n\) 矩阵，且 \(A\) 在 \(K\) 上可对角化。证明：\(A\) 的复特征值都属于 \(K\)，且每一个特征值的特征子空间的维数均等于其代数重数。
+
+另一版本：证明矩阵的每个特征值的几何重数小于等于代数重数。
+\item[四、] （15 分）设 \(f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\) 是一个 \(n\) 次整系数多项式（\(n\ge1\)），且存在素数 \(p\) 使得
+\[
+p\nmid a_n,\qquad p\mid a_{n-1},\ldots,a_1,a_0,\qquad p^2\nmid a_0.
+\]
+证明 \(f(x)\) 在有理数域上不可约。
+\item[五、] （15 分）\(A,B\) 是 \(n\) 阶实对称矩阵，\(AB=BA\)。证明存在正交矩阵 \(T\)，使得 \(T^TAT,T^TBT\) 同时为对角矩阵。
+\item[六、] （16 分）线性变换 \(\sigma\) 在 \(V\) 的一组基 \(\alpha_1,\alpha_2,\alpha_3\) 下的矩阵为
+\[
+A=\begin{pmatrix}1&0&0\\1&2&1\\1&0&1\end{pmatrix}
+\qquad\text{（另一版本的左下角元素为 \(-1\)）}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求 \(\sigma\) 的最小多项式 \(m(\lambda)\)。
+\item 对应于 \(m(\lambda)\) 的因式分解，写出 \(V\) 的直和分解式，并求出分解中每个子空间的一组基。
+\end{enumerate}
+\item[七、] （16 分）\(\sigma\) 是欧氏空间 \(V\) 上的对称变换，且 \(\sigma^2=\sigma\)。证明 \(\sigma\) 是从 \(V\) 到其像空间 \(\im\sigma\) 的正交投影。
+\item[八、] （10 分）\(A\) 为 \(n\) 阶矩阵，\(E\) 为 \(n\) 阶单位矩阵，\(A^4=E\)。证明
+\[
+\rank(E-A)+\rank(E+A+A^2+A^3)=n.
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、]
+\begin{enumerate}[label=\arabic*.]
+\item \(-2^{2n-1}/3\)。由 \(A^*=|A|A^{-1}\) 得 \(|A^*|=2^{n-1}\)，因此 \(|2A^*B^{-1}|=2^n\cdot2^{n-1}\cdot(-1/3)\)。
+\item 秩为 \(2\)，可取 \(\alpha_1,\alpha_3\)，因为 \(\alpha_2=9\alpha_1\)，而 \(\alpha_3\) 的第三分量非零。若第二分量取 \(18\)，则 \(\alpha_1,\alpha_2\) 的前两个分量构成的二阶行列式为 \(108\)，加上第三分量非零的 \(\alpha_3\)，秩为 \(3\)，极大线性无关组为全组。
+\item \(A^{-1}=\begin{pmatrix}0&0&3&-1\\0&0&-5&2\\3&-2&0&0\\-1&1&0&0\end{pmatrix}\)。
+若写 \(A=\begin{pmatrix}0&C\\D&0\end{pmatrix}\)，则 \(A^{-1}=\begin{pmatrix}0&D^{-1}\\C^{-1}&0\end{pmatrix}\)，其中 \(C,D\) 的行列式均为 \(1\)。
+\item \(k>2\)。二次型矩阵的顺序主子式为 \(1,k-1,(k-1)(k-2)\)，同时为正当且仅当 \(k>2\)。
+\item \(a=4,\ b=3\)。由 \(f(3)=f'(3)=0\) 得 \(3a+b=15,\ 6a+b=27\)，此时 \(f''(3)=26\ne0\)。
+\item \(2\)。维数公式给出 \(\dim(V_1\cap V_2)\ge 5+6-9=2\)。取 \(V\) 的一组基 \(e_1,\ldots,e_9\)，令两子空间分别由 \(e_1,\ldots,e_5\) 和 \(e_4,\ldots,e_9\) 张成，即可达到下界。
+\item \(3,(-1+\sqrt{89})/2,(-1-\sqrt{89})/2\)。展开得 \(\det(\lambda I-A)=(\lambda-3)(\lambda^2+\lambda-22)\)。
+\item \(3\)。设度量矩阵为 \(G\)，\(x=(2,-1,1)^T\)，则 \(|\beta|^2=x^TGx=(2,-1,1)(3,-4,-1)^T=9\)。
+\end{enumerate}
+\item[二、] 视 \(D_n\) 为 \(a_1,\ldots,a_n\) 的多项式。当 \(a_i=a_j\) 时两列相同，故每个 \(a_j-a_i\)（\(i<j\)）均为其因式。这些因式互不同伴，乘积次数与 \(D_n\) 的总次数 \(n(n-1)/2\) 相同。比较单项式 \(a_2a_3^2\cdots a_n^{n-1}\) 的系数，两边均为 \(1\)，故 \(D_n=\prod_{i<j}(a_j-a_i)\)。
+\item[三、] 取 \(K\) 上的可逆矩阵 \(P\) 使得 \(P^{-1}AP=\operatorname{diag}(d_1,\ldots,d_n)\)，其中 \(d_j\in K\)。由 \(\chi_A(t)=\prod_j(t-d_j)\)，特征值均在 \(K\) 中。对任意特征值 \(\lambda\)，\(\ker(A-\lambda I)\) 的维数等于对角线上 \(d_j=\lambda\) 的个数，即其代数重数。
+
+对于另一版本，取特征空间的一组基并扩充为全空间基。在此基下，矩阵具有分块上三角形式，首个对角块为 \(\lambda I_g\)，其中 \(g=\dim\ker(A-\lambda I)\)。因此 \((t-\lambda)^g\) 整除特征多项式。
+\item[四、] 除去多项式的内容后，仍满足关于 \(p\) 的三个条件，因为内容不被 \(p\) 整除。若在 \(\Q[x]\) 中可约，由高斯引理可分解为两个正次数整系数多项式 \(g,h\) 的乘积。模 \(p\) 后乘积为 \(\bar a_nx^n\)，两个因子的首项系数均不为零，次数不变。因此 \(\bar g,\bar h\) 都是正次数的单项式，\(g,h\) 的常数项均被 \(p\) 整除，推出 \(p^2\mid a_0\)，矛盾。
+\item[五、] \(\R^n\) 是 \(A\) 的各特征子空间的正交直和。若 \(Ax=\lambda x\)，则 \(A(Bx)=B(Ax)=\lambda Bx\)，所以这些特征子空间均在 \(B\) 下不变。在各空间中对称变换 \(B\) 的限制有一组标准正交特征基。合并后得到一组公共标准正交特征基，以其向量为列构成 \(T\)，则 \(T^TAT,T^TBT\) 都是对角矩阵。
+\newpage
+\item[六、] 记左下角元素为 \(s=\pm1\)。特征多项式为 \((\lambda-1)^2(\lambda-2)\)，且 \((A-I)(A-2I)\) 的第一列为 \((0,s,-s)^T\ne0\)。故最小多项式为 \((\lambda-1)^2(\lambda-2)\)。
+\[
+V=\ker(\sigma-I)^2\oplus\ker(\sigma-2I).
+\]
+\(\ker(A-2I)\) 对应于基向量 \(\alpha_2\) 张成的直线。\((A-I)^2x=0\) 等价于 \((1+s)x_1+x_2+x_3=0\)。当 \(s=1\) 时，第一项子空间可取基 \(-\alpha_1+2\alpha_2,-\alpha_1+2\alpha_3\)。当 \(s=-1\) 时可取基 \(\alpha_1,\alpha_2-\alpha_3\)。
+\item[七、] 任意 \(x\) 可分解为 \(x=\sigma x+(x-\sigma x)\)，两项分别属于 \(\im\sigma\) 和 \(\ker\sigma\)。若 \(u=\sigma y\)，\(w\in\ker\sigma\)，则 \((u,w)=(y,\sigma w)=0\)。所以这是正交分解，\(\sigma x\) 是 \(x\) 到像空间的正交投影。
+\item[八、] 令 \(B=E-A,\ C=E+A+A^2+A^3\)。由 \(BC=E-A^4=0\)，得 \(\im C\subseteq\ker B\)。反之，若 \(x\in\ker B\)，则 \(Ax=x\)，从而 \(Cx=4x\) 且 \(x=C(x/4)\)。故 \(\im C=\ker B\)，由秩–零度定理得结论。
+\end{description}
+\end{document}
+

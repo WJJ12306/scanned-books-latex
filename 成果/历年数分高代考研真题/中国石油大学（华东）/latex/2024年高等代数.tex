@@ -1,0 +1,113 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\begin{document}
+% S07 物理页 272–281，题答交错。S02 物理页 37–38 对照题面，第 6 题据 S02/38 补录。
+\begin{center}
+{\Large\bfseries 中国石油大学（华东）\quad 2024 年\quad 高等代数\\[.4em] {\normalsize（回忆版）}}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （15 分）设 \(f_1(x),f_2(x)\) 是次数不超过 \(3\) 的首一互异多项式。若 \(x^4+x^2+1\) 整除 \(f_1(x^3)+x^4 f_2(x^3)\)，求 \(f_1(x)\) 与 \(f_2(x)\) 的最大公因式。
+\item[2.] （15 分）求行列式
+\[
+D_n=\begin{vmatrix}
+a_0&-1&0&\cdots&0&0\\
+a_1&x&-1&\cdots&0&0\\
+a_2&0&x&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+a_{n-2}&0&0&\cdots&x&-1\\
+a_{n-1}&0&0&\cdots&0&x
+\end{vmatrix}.
+\]
+\item[3.] （15 分）已知方程组
+\[
+\begin{cases}
+x_1+2x_2+3x_3=0,\\
+2x_1+3x_2+5x_3=0,\\
+x_1+x_2+ax_3=0
+\end{cases}
+\quad\text{与}\quad
+\begin{cases}
+x_1+bx_2+cx_3=0,\\
+2x_1+b^2x_2+(c+1)x_3=0
+\end{cases}
+\]
+同解，求 \(a,b,c\) 的值。
+\item[4.] （15 分）已知 \(\lambda\) 是 \(n\) 阶实正交矩阵 \(A\) 的特征值，\(\alpha\) 是 \(A\) 以 \(\lambda\) 为特征值的特征向量。证明 \(|\lambda|=1\)。若 \(\lambda\notin\mathbb R\)，把 \(\alpha\) 拆分为 \(\alpha=\beta+\mathrm i\gamma\)，\(\beta,\gamma\in\mathbb R^n\)，则 \(\beta,\gamma\) 正交且模长相等。
+\newpage
+\item[5.] （20 分）设 \(P^{n\times n}\) 是数域 \(P\) 上全体 \(n\) 阶方阵构成的线性空间，定义变换
+\[
+\sigma((a_{ij})_{n\times n})=(a'_{ij})_{n\times n},\qquad
+a'_{ij}=\begin{cases}a_{ij},&i\ne j,\\ i\sum_{k=1}^n a_{kk},&i=j.\end{cases}
+\]
+（1）证明 \(\sigma\) 是 \(P^{n\times n}\) 上的线性变换。\\
+（2）求 \(\ker\sigma\) 的维数和一组基。\\
+（3）求 \(\sigma\) 的所有特征子空间。
+\item[6.] （20 分）给定多项式 \(f_1,f_2,f_3,f_4,g_1,g_2,g_3,g_4\)（具体数据忘了）。\\
+（1）求 \(g_1(t),g_2(t),g_3(t),g_4(t)\) 到 \(f_1(t),f_2(t),f_3(t),f_4(t)\) 的过渡矩阵。\\
+（2）未知。\\
+（3）求基下的坐标。
+\item[7.] （15 分）已知二次型 \(f(x_1,x_2,x_3)=2x_1^2+3x_2^2+3x_3^2+2tx_2x_3\) 经过正交变换 \(X=TY\) 得到标准形 \(2y_1^2+y_2^2+5y_3^2\)，其中 \(t>0\)。\\
+（1）求 \(t\) 和 \(T\)。\\
+（2）在 \(x_1^2+x_2^2+x_3^2=1\) 的条件下，证明 \(f(x_1,x_2,x_3)\) 的最大值为 \(5\)。
+\item[8.] （15 分）设 \(A\) 是 \(n\) 阶复方阵，\(\alpha\) 为 \(n\) 维列向量，已知 \(\alpha,A\alpha,\ldots,A^{n-1}\alpha\) 线性无关，\(\lambda_0\) 是 \(A\) 的特征值。证明以 \(\lambda_0\) 为特征值的特征子空间的维数为 \(1\)。
+\item[9.] （20 分）解答如下问题。\\
+（1）已知 \(A,B,C,D\) 为 \(n\) 阶方阵，且 \(r(BD)=r(AD)-r(BC)\)，证明 \(r(BA)=r(A)+r(B)-n\)。\\
+（2）如果一个方阵非负，且每一行元素的和为 \(1\)，称这样的矩阵为随机矩阵。证明随机矩阵的特征值必有 \(1\)，且 \(1\) 是模最大的特征值之一。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] \(x^4+x^2+1=(x^2+x+1)(x^2-x+1)\)。在 \(x^2+x+1\) 的两个根处，\(x^3=1,\ x^4=x\)，故 \(f_1(1)+xf_2(1)=0\) 对两个不同的 \(x\) 成立，推出 \(f_1(1)=f_2(1)=0\)。
+在 \(x^2-x+1\) 的两个根处，\(x^3=-1,\ x^4=-x\)，同理由 \(f_1(-1)-xf_2(-1)=0\) 得 \(f_1(-1)=f_2(-1)=0\)。所以 \(x^2-1\) 是公因式。两多项式首一且互异，次数至多为 \(3\)，故不存在三次公因式。首一最大公因式为 \(x^2-1\)。
+\item[2.] 按第一列展开。删去第 \(k+1\) 行与第一列后，上方 \(k\) 行依次取 \(-1\)，下方 \(n-1-k\) 行依次取 \(x\)，余子式为 \((-1)^kx^{n-1-k}\)。与代数余子式符号相乘得
+\[
+D_n=\sum_{k=0}^{n-1}a_kx^{n-1-k}.
+\]
+二阶时 \(D_2=a_0x+a_1\)，与公式一致。
+\item[3.] 第一个方程组前两式消元得 \(x_1=x_2=-x_3\)，代入第三式得 \((a-2)x_3=0\)。第二个方程组必有非零解，故 \(a=2\)。将 \((-1,-1,1)\) 代入第二个方程组得 \(c=b+1=b^2+1\)，从而 \(b=0\) 或 \(b=1\)。
+若 \(b=0,c=1\)，两行 \((1,0,1),(2,0,2)\) 成比例，解空间为二维。若 \(b=1,c=2\)，两行 \((1,1,2),(2,1,3)\) 独立且均与 \((-1,-1,1)\) 正交，解空间恰为其张成的一维空间。因此 \((a,b,c)=(2,1,2)\)。
+\item[4.] 正交性给出复空间上的范数恒等式 \(\|Az\|=\|z\|\)，故由 \(A\alpha=\lambda\alpha\) 与 \(\alpha\ne0\) 得 \(|\lambda|=1\)。由
+\[
+\alpha^{\mathsf T}\alpha=(A\alpha)^{\mathsf T}A\alpha
+=\lambda^2\alpha^{\mathsf T}\alpha
+\]
+及 \(\lambda^2\ne1\) 得 \(\alpha^{\mathsf T}\alpha=0\)。展开后分别取实、虚部，得 \(\|\beta\|^2=\|\gamma\|^2\) 及 \(\beta^{\mathsf T}\gamma=0\)。
+\item[5.] （1）非对角元保持不变，且对角元为 \(i\tr X\)。各分量关于 \(X\) 都是线性的，故 \(\sigma\) 线性。
+
+（2）核中的矩阵必须为对角矩阵，且由第一个对角元得 \(\tr X=0\)。核的维数为 \(n-1\)，一组基是 \(E_{kk}-E_{nn}\ (1\le k<n)\)。
+
+（3）在零对角矩阵空间 \(U\) 上，\(\sigma\) 为恒等。在对角矩阵空间上，令 \(D=\diag(1,\ldots,n)\)，有 \(\sigma(X)=(\tr X)D\)。因 \(\tr D=n(n+1)/2\ne0\)，对角矩阵空间分解为 \(\ker\sigma\) 与 \(\Span\{D\}\) 的直和。故 \(n\ge2\) 时三处特征子空间分别为
+\[
+V_0=\ker\sigma,\qquad V_1=U,\qquad V_{n(n+1)/2}=\Span\{D\}.
+\]
+当 \(n=1\) 时，唯一特征值是 \(1\)，相应特征子空间为整个矩阵空间。
+\item[6.] （1）缺失。\\
+（2）缺失。\\
+（3）缺失。
+\item[7.] （1）二次型矩阵为 \(\begin{pmatrix}2&0&0\\0&3&t\\0&t&3\end{pmatrix}\)，其特征值为 \(2,3-t,3+t\)。由 \(t>0\) 及标准形得 \(3-t=1,\,3+t=5\)，故 \(t=2\)。按 \(2,1,5\) 的顺序选取单位特征向量为列，得
+\[
+T=\begin{pmatrix}1&0&0\\0&1/\sqrt2&1/\sqrt2\\0&-1/\sqrt2&1/\sqrt2\end{pmatrix},
+\qquad T^{\mathsf T}AT=\diag(2,1,5).
+\]
+（2）正交变换保持模长，于是 \(f=2y_1^2+y_2^2+5y_3^2\le5(y_1^2+y_2^2+y_3^2)=5\)。在 \(Y=(0,0,\pm1)^{\mathsf T}\) 处取等。
+\item[8.] 若最小多项式 \(m_A\) 的次数小于 \(n\)，则 \(m_A(A)\alpha=0\) 给出所列向量的非平凡线性关系。故 \(\deg m_A=n\)。由 \(m_A\mid\chi_A\) 得 \(m_A=\chi_A\)。设 \(\lambda_0\) 对应的 Jordan 块大小为 \(s_1,\ldots,s_r\)。这两个多项式中相应的一次因子的指数分别为 \(\max_i s_i\) 与 \(\sum_i s_i\)，故 \(r=1\)。每个这样的块给出一个独立特征向量，特征子空间为一维。
+\item[9.] （1）命题不成立。
+
+（2）设 \(P=(p_{ij})\) 为随机矩阵。由 \(P\mathbf1=\mathbf1\) 得特征值 \(1\)。对任一复特征值 \(\lambda\)，取其特征向量 \(z\)，选 \(|z_i|=\max_j|z_j|>0\)，则
+\[
+|\lambda|\,|z_i|\le\sum_j p_{ij}|z_j|\le |z_i|\sum_j p_{ij}=|z_i|.
+\]
+故 \(\rho(P)=1\)，即 \(1\) 是模最大的特征值之一。
+\end{description}
+\end{document}

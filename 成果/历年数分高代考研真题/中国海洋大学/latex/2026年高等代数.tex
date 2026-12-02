@@ -1,0 +1,110 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3.5em,labelsep=.6em}
+\newcommand{\blank}{\rule{3em}{.4pt}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+% S07/1208–1216
+\begin{center}
+{\Large\bfseries 中国海洋大学\quad 2026 年\quad 高等代数（回忆版）}
+\end{center}
+\section*{试题}
+\begingroup
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlist[description]{itemsep=1.5pt,topsep=3pt,parsep=1.5pt}
+\begin{description}
+\item[1.] 求 \(f(x)=x^3+(1-\mathrm i)x^2+2\mathrm i x-10-2\mathrm i\) 的所有实数根。
+\item[2.] 已知 \(x=yz\)，求 \(n\) 阶三对角行列式
+\[
+D_n=\begin{vmatrix}
+1+x&z&0&\cdots&0\\
+y&1+x&z&\ddots&\vdots\\
+0&\ddots&\ddots&\ddots&0\\
+\vdots&\ddots&y&1+x&z\\
+0&\cdots&0&y&1+x
+\end{vmatrix}.
+\]
+\item[3.] 设 \(\alpha_1,\alpha_2,\alpha_3\) 是 \(\mathbb R^3\) 的一组基，且
+\[
+\beta_1=2\alpha_1+(2+k)\alpha_3,\qquad
+\beta_2=2\alpha_1,\qquad
+\beta_3=\alpha_1+(k+1)\alpha_3.
+\]
+
+（1）判断是否存在 \(k\)，使得 \(\beta_1,\beta_2,\beta_3\) 也是 \(\mathbb R^3\) 的一组基。
+
+（2）求使下列条件成立的 \(k\) 及所有相应的非零向量 \(\xi\)：存在同一组系数 \(u_1,u_2,u_3\)，使得 \(\xi=\sum_{j=1}^3u_j\alpha_j=\sum_{j=1}^3u_j\beta_j\)。
+\item[4.] 已知 \(n\) 阶分块矩阵 \(A=\begin{pmatrix}O&A_1\\A_2&O\end{pmatrix}\)，其中 \(A_1=\diag(1,\frac12,\ldots,\frac1{n-1})\)，\(A_2=(\frac1n)\)。求 \(\displaystyle\sum_{i=1}^n\sum_{j=1}^n A_{ij}\)。
+\item[5.] 已知 \(f(X)=X\T AX\) 是关于 \(x_1,x_2,\ldots,x_n\) 的一个 \(n\) 元实二次型，实对称矩阵 \(A\) 的所有特征值为 \(\lambda_1,\lambda_2,\ldots,\lambda_n\)。证明 \(f(X)\) 在条件 \(x_1^2+x_2^2+\cdots+x_n^2=1\) 下的最大值为 \(\max_{1\le i\le n}\lambda_i\)。
+\item[6.] 已知 \(A=\begin{pmatrix}0&0&0\\2025&24&0\\23&0&0\end{pmatrix}\)。证明矩阵方程 \(X^2=A\) 无解，其中 \(X\) 为三阶矩阵。
+\item[7.] 已知 \(J\) 是所有元素为 \(1\) 的 \(n\) 阶矩阵，\(f(x)=a+bx\) 是有理系数多项式，且 \(A=f(J)\)。
+
+（1）求 \(J\) 的所有特征值及特征向量。
+
+（2）求 \(A\) 的所有特征子空间。
+
+（3）判断 \(A\) 是否可以对角化，即是否存在可逆矩阵 \(P\)，使得 \(P^{-1}AP\) 为对角矩阵。
+\item[8.] 已知 \(X\) 是 \(n\) 阶方阵，若存在正整数 \(k\) 使得 \(X^k=O\)，则称 \(X\) 是幂零矩阵。
+
+（1）证明若 \(A,B\) 是可交换的幂零矩阵，则 \(A+B\) 也是幂零矩阵。
+
+（2）设 \(A,B\) 是 \(n\) 阶方阵。证明若 \(AB\) 是幂零矩阵，则 \(BA\) 也是幂零矩阵。
+
+（3）判断下列命题是否成立，并说明理由：若 \(A\) 是幂零矩阵，则不存在 \(n\) 阶方阵 \(B\)，使得 \(A=B^2\)。
+
+（4）证明若 \(A\) 是实对称矩阵，则 \(A\) 是幂零矩阵的充要条件为 \(A=O\)。
+\item[9.] 设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，\(U\) 是 \(\varphi\) 的不变子空间。判断 \(U^\perp\) 是否必为 \(\varphi\) 的不变子空间，并说明理由。
+\end{description}
+\endgroup
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 对任意实数 \(x\)，\(f(x)\) 的虚部为 \(-x^2+2x-2=-((x-1)^2+1)<0\)，故 \(f(x)\) 无实数根。
+\item[2.] 令 \(D_0=1,\ D_1=1+x\)。按末行展开得 \(D_n=(1+x)D_{n-1}-yzD_{n-2}\)，即 \(D_n-D_{n-1}=x(D_{n-1}-D_{n-2})\)。由 \(D_1-D_0=x\) 得 \(D_n-D_{n-1}=x^n\)。因此
+\[
+D_n=\sum_{j=0}^n x^j=\begin{cases}
+(1-x^{n+1})/(1-x),&x\ne1,\\
+n+1,&x=1.
+\end{cases}
+\]
+\item[3.] （1）不存在。三个 \(\beta_j\) 均属于 \(\operatorname{span}\{\alpha_1,\alpha_3\}\)，该空间只有二维。
+
+（2）将 \(\beta_j\) 在原基下的坐标依次作为矩阵 \(C\) 的列。同系数条件等价于 \((C-E)u=0\)，其中
+\[
+C-E=\begin{pmatrix}1&2&1\\0&-1&0\\k+2&0&k\end{pmatrix}.
+\]
+其行列式恒为 \(-[k-(k+2)]=2\)，故只能有 \(u=0\)。不存在满足条件的 \(k\) 和非零 \(\xi\)。
+\item[4.] 矩阵的所有非零元素都在 \(A_1,A_2\) 中，因此所求为 \(\displaystyle 1+\frac12+\cdots+\frac1n=\sum_{r=1}^n\frac1r\)。
+\item[5.] 取正交矩阵 \(Q\)，使 \(Q\T AQ=\diag(\lambda_1,\ldots,\lambda_n)\)。令 \(Y=Q\T X\)，则 \(\sum_i y_i^2=1\)。设 \(M=\max_{1\le i\le n}\lambda_i\)，有
+\[
+X\T AX=\sum_{i=1}^n\lambda_i y_i^2\le M\sum_{i=1}^n y_i^2=M.
+\]
+取 \(Y=e_j\)，其中 \(\lambda_j=M\)，即取 \(X=Qe_j\)，等号成立。
+\item[6.] \(A\) 的特征多项式为 \(\lambda^2(\lambda-24)\)，且 \(\ker A=\operatorname{span}\{(0,0,1)\T\}\)。故在二维广义零特征子空间 \(V_0=\ker A^2\) 上，\(A\) 的限制为非零幂零变换。若 \(X^2=A\)，则 \(X\) 与 \(A\) 交换，所以 \(X\) 保持 \(V_0\) 不变。记 \(Y=X|_{V_0}\)，则 \(Y^2=A|_{V_0}\ne O\) 且 \(Y^4=O\)。二维空间上的幂零变换满足 \(Y^2=O\)，矛盾。
+\item[7.] （1）令 \(\mathbf{1}=(1,\ldots,1)\T\)，\(H=\{v:\sum_{i=1}^n v_i=0\}\)。由 \(Jv=(\sum_i v_i)\mathbf{1}\)，\(n\) 是 \(J\) 的特征值，对应特征向量为 \(\mathbf{1}\) 的非零倍数。若 \(n\ge2\)，还有特征值 \(0\)，其特征向量为 \(H\) 中的非零向量。
+
+（2）\(A=aE+bJ\)。当 \(b\ne0,\ n\ge2\) 时，特征值 \(a+bn,a\) 分别对应 \(\operatorname{span}\{\mathbf{1}\}\) 与 \(H\)。若 \(b=0\)，唯一特征值为 \(a\)，特征子空间为全空间。若 \(n=1\)，唯一特征值为 \(a+b\)，特征子空间也为全空间。
+
+（3）可对角化。取 \(\mathbf{1},e_1-e_n,\ldots,e_{n-1}-e_n\) 作为 \(P\) 的列，则 \(P^{-1}AP=\diag(a+bn,a,\ldots,a)\)。
+\pagebreak
+\item[8.] （1）设 \(A^r=B^s=O\)。因 \(AB=BA\)，在 \((A+B)^{r+s-1}\) 的二项展开中，每项都含有 \(A^i\)（\(i\ge r\)）或 \(B^j\)（\(j\ge s\)），故整个展开为 \(O\)。
+
+（2）若 \((AB)^m=O\)，则 \((BA)^{m+1}=B(AB)^mA=O\)。
+
+（3）命题不成立。取 \(B=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}\)，则 \(A=B^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}\) 非零，且 \(A^2=O\)。
+
+（4）实对称矩阵可正交对角化。若 \(A\) 幂零，则它的全部特征值为零，故 \(A=O\)。反之，零矩阵显然幂零。
+\item[9.] 不一定。取 \(V=\mathbb R^2\)（标准内积）、\(\varphi(x,y)=(x+y,y)\)、\(U=\operatorname{span}\{(1,0)\}\)。因 \(\varphi(1,0)=(1,0)\)，\(U\) 不变。可是 \((0,1)\in U^\perp\)，而 \(\varphi(0,1)=(1,1)\notin U^\perp\)。
+\end{description}
+\end{document}

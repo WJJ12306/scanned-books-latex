@@ -1,0 +1,109 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+\begin{center}
+{\Large\bfseries 太原理工大学\quad 2025 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （10 分）计算 \(n\) 阶行列式
+\[
+\begin{vmatrix}
+x_1-m&x_2&x_3&\cdots&x_n\\
+x_1&x_2-m&x_3&\cdots&x_n\\
+x_1&x_2&x_3-m&\cdots&x_n\\
+\vdots&\vdots&\vdots&&\vdots\\
+x_1&x_2&x_3&\cdots&x_n-m
+\end{vmatrix}.
+\]
+\item[2.] （20 分）关于线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4+x_5=1,\\
+3x_1+2x_2+x_3+x_4-3x_5=a,\\
+x_2+2x_3+2x_4+6x_5=3,\\
+5x_1+4x_2+3x_3+3x_4-x_5=b.
+\end{cases}
+\]
+\par （1）\(a,b\) 为何值时，方程组有解？
+\par （2）当方程组有解时，求方程组的一般解。
+\item[3.] （20 分）证明下列命题。
+\par （1）若 \((x-1)\mid f(x^n)\)，那么 \((x^n-1)\mid f(x^n)\)。
+\par （2）若 \((x^2+x+1)\mid f_1(x^3)+xf_2(x^3)\)，那么 \((x-1)\mid f_1(x)\)。
+\item[4.] （20 分）\(A,B\) 为 \(n\) 级矩阵。证明下列命题。
+\par （1）若 \(B\) 为可逆矩阵，同时 \(A^2+AB+B^2=O\) 成立，则 \(A\) 可逆。
+\par （2）若 \(AB=A+B\)，则 \(AB=BA\)。
+\item[5.] （20 分）解答如下问题。
+\par （1）若 \(B\) 为 \(n\) 级实反对称矩阵，证明 \(E-B^2\) 为正定矩阵。
+\par （2）若 \(A\) 为 \(n\) 级正定矩阵，\(B\) 为 \(n\) 级实反对称矩阵，证明 \(A-B^2\) 为正定矩阵。
+\newpage
+\item[6.] （20 分）在 \(\mathbb R^4\) 中，求由 \(\alpha_i\)（\(i=1,2,3,4\)）生成的子空间的基和维数，其中
+\[
+\begin{aligned}
+\alpha_1&=(2,1,3,1),&\alpha_2&=(1,2,0,1),\\
+\alpha_3&=(-1,1,-3,0),&\alpha_4&=(1,1,1,1).
+\end{aligned}
+\]
+\item[7.] （20 分）已知 \(P[x]_4\) 中线性变换
+\[
+\begin{aligned}
+\varphi(a_0+a_1x+a_2x^2+a_3x^3)
+={}&(a_0+a_1)+(a_0-a_1)x\\
+ &+(a_2+a_3)x^2+(a_2-a_3)x^3.
+\end{aligned}
+\]
+\par （1）求 \(\varphi\) 在基 \(\{1,x,x^2,x^3\}\) 下的矩阵。
+\par （2）线性变换 \(\varphi\) 可逆吗？若可逆，求逆变换。
+\item[8.] （20 分）已知二次型
+\[ f(x_1,x_2,x_3)=X^TAX=ax_1^2+2x_2^2-2x_3^2-2bx_1x_3\quad(b>0). \]
+二次型的矩阵 \(A\) 的所有特征值之和为 1，所有特征值之积为 \(-12\)。
+\par （1）求 \(a,b\) 的值。
+\par （2）利用正交变换将二次型化为标准形并且写出所用的正交变换。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 记 \(S=x_1+\cdots+x_n\)，\(\boldsymbol{1}=(1,\ldots,1)^T\)，\(x=(x_1,\ldots,x_n)^T\)。矩阵为 \(-mE+\boldsymbol{1}x^T\)。当 \(m\ne0\) 时，由矩阵行列式引理，
+\[
+\det(-mE+\boldsymbol{1}x^T)=(-m)^n(1-S/m)=(-m)^{n-1}(S-m).
+\]
+等式两端均为 \(m\) 的多项式，故 \(m=0\) 时也成立。
+\item[2.] （1）第三行系数等于第一行的三倍减第二行，第四行系数等于第一行的两倍加第二行，且前两行独立。所以相容当且仅当 \(3=3-a\) 且 \(b=2+a\)，即 \(a=0,b=2\)。
+\par （2）令 \(x_3=s,x_4=t,x_5=u\)。由第一、三式解得
+\[
+(x_1,x_2,x_3,x_4,x_5)
+=(s+t+5u-2,\ 3-2s-2t-6u,\ s,\ t,\ u),\qquad s,t,u\in\mathbb R.
+\]
+\item[3.] （1）由 \(x-1\mid f(x^n)\)，得 \(f(1)=0\)，所以 \(f(x)=(x-1)g(x)\)。代入 \(x^n\)，得 \(f(x^n)=(x^n-1)g(x^n)\)。
+\par （2）模 \(x^2+x+1\) 有 \(x^3\equiv1\)。题设遂给出 \(x^2+x+1\mid f_1(1)+xf_2(1)\)。右侧次数小于 2，只能为零多项式，所以 \(f_1(1)=0\)，即 \(x-1\mid f_1(x)\)。
+\item[4.] （1）\(A(A+B)=-B^2\) 可逆，故 \(A\) 可逆。
+\par （2）\((A-E)(B-E)=E\)。对于同阶方阵，左右逆一致，故 \((B-E)(A-E)=E\)，展开得 \(BA=A+B=AB\)。
+\newpage
+\item[5.] 由 \(B^T=-B\) 有 \(-B^2=B^TB\)，这是半正定矩阵。
+\par （1）对任意非零实向量 \(X\)，\(X^T(E-B^2)X=\|X\|^2+\|BX\|^2>0\)，故 \(E-B^2\) 正定。
+\par （2）对任意非零实向量 \(X\)，\(X^T(A-B^2)X=X^TAX+\|BX\|^2>0\)，故 \(A-B^2\) 正定。
+\item[6.] 有 \(\alpha_3=\alpha_2-\alpha_1\)。取 \(\alpha_1,\alpha_2,\alpha_4\) 作列向量，取其第 1、2、4 行构成的子式为
+\[ \begin{vmatrix}2&1&1\\1&2&1\\1&1&1\end{vmatrix}=1. \]
+所以 \(\{\alpha_1,\alpha_2,\alpha_4\}\) 是一组基，维数为 3。
+\item[7.] （1）各基向量的像依次为 \(1+x,1-x,x^2+x^3,x^2-x^3\)，矩阵为
+\[ M=\begin{pmatrix}1&1&0&0\\1&-1&0&0\\0&0&1&1\\0&0&1&-1\end{pmatrix}. \]
+\par （2）\(M^2=2E\)，故 \(\varphi^{-1}=\frac12\varphi\)，即
+\[
+\begin{aligned}
+\varphi^{-1}(a_0+a_1x+a_2x^2+a_3x^3)
+={}&\tfrac12(a_0+a_1)+\tfrac12(a_0-a_1)x\\
+ &+\tfrac12(a_2+a_3)x^2+\tfrac12(a_2-a_3)x^3.
+\end{aligned}
+\]
+\item[8.] （1）对应矩阵是 \(A=\begin{pmatrix}a&0&-b\\0&2&0\\-b&0&-2\end{pmatrix}\)。由 \(\operatorname{tr}A=a=1\)，\(\det A=-4a-2b^2=-12\) 及 \(b>0\)，得 \(a=1,b=2\)。
+\par （2）属于特征值 2 的向量可取 \((0,1,0)^T,(-2,0,1)^T\)，属于特征值 \(-3\) 的向量可取 \((1,0,2)^T\)。将三者归一化作列向量，
+\[ Q=\begin{pmatrix}0&-2/\sqrt5&1/\sqrt5\\1&0&0\\0&1/\sqrt5&2/\sqrt5\end{pmatrix}. \]
+在正交变换 \(X=QY\) 下，\(Q^TAQ=\operatorname{diag}(2,2,-3)\)，二次型的标准形为 \(2y_1^2+2y_2^2-3y_3^2\)。
+\end{description}
+\end{document}

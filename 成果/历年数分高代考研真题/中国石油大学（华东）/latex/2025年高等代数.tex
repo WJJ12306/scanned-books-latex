@@ -1,0 +1,128 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\begin{document}
+% S07 物理页 282–292，题答交错，原页未见分值。S05 物理页 230–231 对照题面。
+\begin{center}
+{\Large\bfseries 中国石油大学（华东）\quad 2025 年\quad 高等代数\\[.4em] {\normalsize（回忆版）}}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 已知 \(\lambda^4-3\lambda^2+a\lambda-b-2=0\) 有至少 \(2\) 个有理根，且其中一个大于 \(1\)，求 \(a,b\)。
+\item[2.] 求关于 \(x\) 的方程
+\[
+\begin{vmatrix}
+x&a_2&a_3&\cdots&a_{n-1}&1\\
+a_1&x&a_3&\cdots&a_{n-1}&1\\
+a_1&a_2&x&\cdots&a_{n-1}&1\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+a_1&a_2&a_3&\cdots&x&1\\
+a_1&a_2&a_3&\cdots&a_{n-1}&1
+\end{vmatrix}=0
+\]
+的根。
+\item[3.] 讨论线性方程组
+\[
+\begin{cases}
+\lambda x_1+x_2+x_3+x_4=1,\\
+x_1+\lambda x_2+x_3+x_4=\lambda,\\
+x_1+x_2+\lambda x_3+x_4=\lambda^2,\\
+x_1+x_2+x_3+\lambda x_4=\lambda^3.
+\end{cases}
+\]
+当 \(\lambda\) 取何值时有唯一解？无穷多解？无解？并在有解时求出解。
+\item[4.] \(V\) 是 \(n\) 维线性空间，\(V_1\) 是其子空间，且 \(\dim V_1\ge n/2\)。\\
+（1）证明存在 \(V\) 的子空间 \(W_1,W_2\)，满足 \(V=V_1\oplus W_1=V_1\oplus W_2\)，且 \(W_1\cap W_2=\{0\}\)。\\
+（2）当 \(\dim V_1<n/2\) 时，上述结论是否成立？并说明理由。
+\newpage
+\item[5.] 证明求导变换 \(\sigma\) 的非零不变子空间中必有 \(1\)。进一步证明 \(\sigma\) 的 \(k\) 维不变子空间一定是由 \(1,x,\ldots,x^{k-1}\) 生成的子空间。
+\item[6.] \(A\) 是 \(3\) 阶正交矩阵，且 \(|A|=1\)。\\
+（1）证明 \(1\) 是 \(A\) 的特征值。\\
+（2）证明 \(A\) 的特征多项式可表示为 \(f(\lambda)=\lambda^3-a\lambda^2+a\lambda-1\)，\(a\) 为一个实数。\\
+（3）若 \(A\) 的特征值全为实数，且 \(|A+E|\ne0\)，证明 \(A'=A^2-3A+3E\)。
+\item[7.] 二次型 \(f(x_1,x_2,x_3)=5x_1^2+5x_2^2+cx_3^2+2x_1x_2+6x_1x_3-6x_2x_3\) 秩为 \(2\)。\\
+（1）求 \(c\)。\\
+（2）求正交线性替换将其化为标准型。\\
+（3）\(f=1\) 时代表什么二次曲面？
+\item[8.] 解答如下问题。\\
+（1）证明 \(r(AB)+r(BC)\le r(ABC)+r(B)\)。\\
+（2）设
+\[
+A=\begin{pmatrix}
+a_1^2-1&a_1a_2&\cdots&a_1a_n\\
+a_2a_1&a_2^2-1&\cdots&a_2a_n\\
+\vdots&\vdots&&\vdots\\
+a_na_1&a_na_2&\cdots&a_n^2-1
+\end{pmatrix}.
+\]
+求证 \(r(A)\ge n-1\)，并说明取等号的充要条件。
+\item[9.] \(A=\begin{pmatrix}2&4&0&0\\1&2&0&0\\0&0&2&0\\0&0&4&2\end{pmatrix}\)，求 \(A^n\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 题面条件允许多组解。设 \(p(\lambda)=\lambda^4-3\lambda^2+a\lambda-b-2\)，取相异的有理根 \(r,s\)，其中 \(r>1\)。由 \(p(r)-p(s)=0\) 除以 \(r-s\)，再代入 \(p(r)=0\)，得
+\[
+a=(r+s)(3-r^2-s^2),\qquad b=r^4-3r^2+ar-2.
+\]
+反之任取这样的 \(r,s\)，所得 \(a,b\) 都使 \(p(r)=p(s)=0\)。例如 \(r=2,s=1\) 得 \((-6,-10)\)，\(r=2,s=-2\) 得 \((0,2)\)。若将重根按重数计算，还可令 \(s=r\)，此时上式由 \(p'(r)=p(r)=0\) 给出。
+\item[2.] 对各列 \(1\le j\le n-1\) 作 \(C_j\gets C_j-a_jC_n\)，所得第 \(j\) 列为 \((x-a_j)e_j\)。新的上三角行列式为 \(\prod_{j=1}^{n-1}(x-a_j)\)，所以根为 \(a_1,\ldots,a_{n-1}\)，重数由相同因子的个数决定。
+\item[3.] 设 \(\mathbf1=(1,1,1,1)^{\mathsf T}\)，则系数矩阵 \(M_\lambda=(\lambda-1)I_4+\mathbf1\mathbf1^{\mathsf T}\) 在 \(\Span\{\mathbf1\}\) 和分量和为零的子空间上分别乘以 \(\lambda+3\) 和 \(\lambda-1\)，故 \(\det M_\lambda=(\lambda+3)(\lambda-1)^3\)。
+当 \(\lambda\ne1,-3\) 时，令 \(S=1+\lambda+\lambda^2+\lambda^3\)。由秩一更新求逆公式
+\[
+M_\lambda^{-1}=\frac{I_4}{\lambda-1}
+-\frac{\mathbf1\mathbf1^{\mathsf T}}{(\lambda-1)(\lambda+3)},
+\qquad
+x_i=\frac{(\lambda+3)\lambda^{i-1}-S}{(\lambda-1)(\lambda+3)}
+\quad(1\le i\le4).
+\]
+当 \(\lambda=1\) 时，四式同为 \(\sum_i x_i=1\)，解为 \((s,t,u,1-s-t-u)\)，其中 \(s,t,u\) 任意。当 \(\lambda=-3\) 时，左端分量和恒为零，右端分量和为 \(-20\)，故无解。
+\item[4.] （1）令 \(m=\dim V_1,\ r=n-m\)。将 \(V_1\) 的基 \(e_1,\ldots,e_m\) 扩充为 \(V\) 的基 \(e_1,\ldots,e_m,f_1,\ldots,f_r\)。因 \(r\le m\)，可取
+\[
+W_1=\Span\{f_i:1\le i\le r\},\qquad
+W_2=\Span\{f_i+e_i:1\le i\le r\}.
+\]
+比较 \(f_i\) 的系数可知 \(W_2\cap V_1=\{0\}\)，且 \(\dim W_2=r\)，所以两者都是补空间。若 \(w\in W_1\cap W_2\)，比较 \(e_i\) 的系数得 \(W_2\) 展开中的所有系数均为零。
+
+（2）按 S07 的 \(\dim V_1<n/2\) 讨论。任意两个补空间均为 \(r\) 维，故 \(\dim(W_1\cap W_2)\ge2r-n=n-2m>0\)。结论不成立。
+\item[5.] 在数域上的多项式空间中，取非零不变子空间 \(W\) 内次数最低的非零多项式 \(p\)。若 \(\deg p>0\)，则 \(p'\) 是次数更低的非零元素，矛盾。因此 \(p\) 是非零常数，从而 \(1\in W\)。
+若 \(\dim W=k>0\)，有限组基的最高次数给出 \(W\) 内的最高次数 \(m\)。取次数为 \(m\) 的 \(q\in W\)，则 \(q,q',\ldots,q^{(m)}\) 次数各异，线性无关。同时 \(W\subseteq\Span\{1,x,\ldots,x^m\}\)，故 \(k=m+1\)，且 \(W=\Span\{1,x,\ldots,x^{k-1}\}\)。
+\newpage
+\item[6.] （1）实正交矩阵的特征值模长为 \(1\)，非实者成共轭对且乘积为 \(1\)。若有非实对，余下一根为 \(1\)。若全实，各根为 \(\pm1\)，由三根乘积为 \(1\) 知至少有一根 \(1\)。
+
+（2）余下两根可记作 \(\mu,\bar\mu\)，其中 \(|\mu|=1\)。令 \(a=1+\mu+\bar\mu\)，则
+\[
+f(\lambda)=(\lambda-1)(\lambda^2-(a-1)\lambda+1)
+=\lambda^3-a\lambda^2+a\lambda-1 .
+\]
+
+（3）\(A'\) 表示转置。由 \(|A+E|\ne0\) 排除实特征值 \(-1\)，故三根全为 \(1\)，\(a=3\)。由 Cayley--Hamilton 定理得 \(A^3-3A^2+3A-E=0\)。乘以 \(A^{-1}=A'\) 得所证等式。
+\item[7.] （1）矩阵 \(A=\begin{pmatrix}5&1&3\\1&5&-3\\3&-3&c\end{pmatrix}\) 的行列式为 \(24c-108\)。秩为 \(2\) 故 \(c=9/2\)，且左上二阶子式为 \(24\ne0\)。
+
+（2）相互正交的特征向量可取 \((1,1,0)^{\mathsf T},(2,-2,3)^{\mathsf T},(-3,3,4)^{\mathsf T}\)，对应特征值依次为 \(6,17/2,0\)。将三向量分别除以 \(\sqrt2,\sqrt{17},\sqrt{34}\)，按列组成 \(T\)，则 \(X=TY\) 化二次型为 \(6y_1^2+\tfrac{17}{2}y_2^2\)。
+
+（3）当 \(f=1\) 时，\(y_1^2/(1/6)+y_2^2/(2/17)=1\)，而 \(y_3\) 任意，故为椭圆柱面。
+\item[8.] （1）设 \(U=\operatorname{im}B,\ U_0=B(\operatorname{im} C)\subseteq U\)。映射 \(A\) 诱导从 \(U/U_0\) 到 \(A(U)/A(U_0)\) 的满射。比较两商空间的维数得 \(r(AB)-r(ABC)\le r(B)-r(BC)\)。
+
+（2）令 \(a=(a_1,\ldots,a_n)^{\mathsf T}\)，则 \(A=aa^{\mathsf T}-I_n\)。由 \(Ax=0\) 得 \(x=a(a^{\mathsf T}x)\)，所以核至多一维。若 \(a^{\mathsf T}a=1\)，则 \(a\ne0\) 且 \(Aa=0\)，核恰为一维。反之核若非零，则 \(a\ne0\) 且 \(Aa=(a^{\mathsf T}a-1)a=0\)。故 \(r(A)\ge n-1\)，等号恰在 \(\sum_i a_i^2=1\) 时成立。
+\item[9.] 写成 \(A=\diag(B,C)\)，其中 \(B=\begin{pmatrix}2&4\\1&2\end{pmatrix}\)，\(C=2I_2+N\)，\(N=\begin{pmatrix}0&0\\4&0\end{pmatrix}\)。由 \(B^2=4B\)、\(N^2=0\)，得 \(B^n=4^{n-1}B\)，\(C^n=2^n I_2+n2^{n-1}N\)。因此 \(n\ge1\) 时
+\[
+A^n=\begin{pmatrix}
+2\cdot4^{n-1}&4^n&0&0\\
+4^{n-1}&2\cdot4^{n-1}&0&0\\
+0&0&2^n&0\\
+0&0&n2^{n+1}&2^n
+\end{pmatrix},
+\]
+且 \(A^0=I_4\)。
+\end{description}
+\end{document}

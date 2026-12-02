@@ -1,0 +1,94 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3.5em,labelsep=.6em}
+\newcommand{\blank}{\rule{3em}{.4pt}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+% S05/167–168；S07/1159–1169
+\begin{center}
+{\Large\bfseries 南昌大学\quad 2025 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （15 分）设 \(y\ne z\)，计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+x_1&y&\cdots&y&y\\
+z&x_2&\cdots&y&y\\
+\vdots&\vdots&&\vdots&\vdots\\
+z&z&\cdots&x_{n-1}&y\\
+z&z&\cdots&z&x_n
+\end{vmatrix}.
+\]
+\item[2.] （15 分）已知 \(n\) 为奇数，证明 \((x+y)(y+z)(x+z)\) 整除 \((x+y+z)^n-x^n-y^n-z^n\)。
+\item[3.] （15 分）已知方程组
+\[
+\text{(I)}\qquad
+\begin{cases}7x_1-6x_2+3x_3=b,\\8x_1-9x_2+ax_4=7.\end{cases}
+\]
+方程组（II）的通解为
+\[
+(1,1,0,0)\T+t_1(1,0,-1,0)\T+t_2(2,3,0,1)\T.
+\]
+若（I）与（II）有无穷多公共解，求 \(a,b\) 的值与公共解。
+\item[4.] （15 分）已知 \(A\) 是 \(n\) 阶幂零阵，\(B\) 是 \(n\) 阶矩阵，\(AB+BA=B\)。证明 \(B=O\)。
+\item[5.] （15 分）求 \(n\) 阶矩阵 \(A=\begin{pmatrix}a&a&\cdots&a\\0&a&\cdots&a\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&a\end{pmatrix}\) 的若尔当标准形。
+\item[6.] （15 分）设 \(V\) 是实数域上连续函数构成的实线性空间，证明 \(1,\cos x,\cos 2x,\ldots,\cos nx\) 线性无关。
+\item[7.] （15 分）\(n\) 阶矩阵 \(A\) 的全部特征值为 \(\lambda_1,\lambda_2,\ldots,\lambda_n\)，求 \(2n\) 阶矩阵 \(\begin{pmatrix}A&A^2\\A^2&A\end{pmatrix}\) 的全部特征值。
+\item[8.] （15 分）\(A,B\) 都为 \(n\) 阶矩阵，且 \(AB=BA=O\)，\(r(A)=r(A^2)\)。证明 \(r(A+B)=r(A)+r(B)\)。
+\item[9.] （15 分）\(J=J_n(\lambda_0)\) 是特征值为 \(\lambda_0\) 的 \(n\) 阶若尔当块。证明和 \(J\) 可乘法交换的 \(n\) 阶矩阵必可表示为 \(J\) 的次数不超过 \(n-1\) 的多项式。
+\item[10.] （15 分）设 \(f(x)=a_mx^m+a_{m-1}x^{m-1}+\cdots+a_1x+a_0\) 以 \(n\) 阶矩阵 \(A\) 为根，且 \(a_m>\sum_{i=0}^{m-1}|a_i|\)。证明矩阵方程 \(2X+AX=XA^2\) 只有零解。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 依次作 \(C_j\gets C_j-C_{j-1}\)（\(j=n,n-1,\ldots,2\)）。此后第 \(j\) 列仅在第 \(j-1,j\) 行可能非零，分别为 \(y-x_{j-1}\) 和 \(x_j-z\)。按最后一列展开，第 \(n\) 行贡献 \((x_n-z)D_{n-1}\)。第 \(n-1\) 行对应的余子式按最后一行展开，结合两次余子式的符号，得到第二项 \(z\prod_{i=1}^{n-1}(x_i-y)\)。于是
+\[
+D_n=(x_n-z)D_{n-1}+z\prod_{i=1}^{n-1}(x_i-y).
+\]
+由 \(D_1=x_1\)，将下式代入递推关系即可归纳得
+\[
+D_n=\frac{y\prod_{i=1}^n(x_i-z)-z\prod_{i=1}^n(x_i-y)}{y-z}.
+\]
+\item[2.] 设 \(F=(x+y+z)^n-x^n-y^n-z^n\)。\(n\) 为奇数，分别令 \(x=-y\)、\(y=-z\)、\(x=-z\)，均得 \(F=0\)。由因式定理，\(x+y,\ y+z,\ x+z\) 都整除 \(F\)。三者是互不相伴的一次不可约多项式，故其积整除 \(F\)。
+\item[3.] 将（II）的通解代入（I），第一式化为 \(1+4t_1-4t_2=b\)，第二式化为 \(-1+8t_1+(a-11)t_2=7\)。即
+\[
+t_1-t_2=(b-1)/4,\qquad t_1+\tfrac{a-11}{8}t_2=1.
+\]
+两个方程要有无穷多公共解，须表示同一直线，故 \(a=3,\ b=5\)。令 \(t_2=t,\ t_1=1+t\)，得公共解 \((2+3t,1+3t,-1-t,t)\T\)，\(t\in\mathbb R\)。
+\item[4.] 设 \(A^p=O\)，定义左乘和右乘算子 \(L(X)=AX,\ R(X)=XA\)。二者可交换，且 \(L^p=R^p=0\)。由二项式公式，\(T=L+R\) 满足 \(T^{2p-1}=0\)，因为展开式每项至少含 \(L^p\) 或 \(R^p\) 为因子。由 \(T(B)=B\) 得 \(B=T^{2p-1}(B)=O\)。
+\item[5.] 若 \(a=0\)，标准形为零矩阵。若 \(a\ne0\)，写 \(A=aE+aU\)，其中 \(U\) 的严格上三角部分全为 \(1\)，其余位置全为 \(0\)。当 \(n\ge2\) 时，\(U^n=O\)，而 \((U^{n-1})_{1n}=1\)，因为从 \(1\) 到 \(n\) 长度为 \(n-1\) 的严格递增指标链只有一条。因此 \(aU\) 的幂零指数为 \(n\)，只有一个 \(n\) 阶幂零若尔当块，故 \(A\) 的标准形为 \(J_n(a)\)。\(n=1\) 时同样为 \(J_1(a)\)。
+\item[6.] 设 \(c_0+\sum_{k=1}^n c_k\cos kx\equiv0\)。令 \(z=e^{\mathrm i x}\)，乘以 \(2z^n\) 得
+\[
+2c_0z^n+\sum_{k=1}^n c_k(z^{n+k}+z^{n-k})=0\qquad(|z|=1).
+\]
+这个多项式有无穷多个零点，故恒为零。比较 \(z^n,z^{n+1},\ldots,z^{2n}\) 的系数，得 \(c_0=c_1=\cdots=c_n=0\)。
+\item[7.] 设题中矩阵为 \(M\)。取 \(P=\begin{pmatrix}E&E\\E&-E\end{pmatrix}\)，则 \(P^{-1}=\frac12 P\)，且
+\[
+P^{-1}MP=\begin{pmatrix}A+A^2&O\\O&A-A^2\end{pmatrix}.
+\]
+将 \(A\) 在复数域上三角化，\(A+A^2\) 与 \(A-A^2\) 的对应对角元分别是 \(\lambda_i+\lambda_i^2,\lambda_i-\lambda_i^2\)。这些数按代数重数列出，即为 \(M\) 的全部特征值。
+\item[8.] 由 \(\operatorname{Im}A^2\subseteq\operatorname{Im}A\) 及秩相等，知 \(A\) 在 \(\operatorname{Im}A\) 上的限制满射，从而可逆。于是 \(\operatorname{Im}A\cap\ker A=\{0\}\)，结合维数公式得 \(V=\operatorname{Im}A\oplus\ker A\)。又 \(BA=O\) 说明 \(B\) 在 \(\operatorname{Im}A\) 上为零，\(AB=O\) 说明 \(\operatorname{Im}B\subseteq\ker A\)。因此关于上述直和分解，\(A\) 和 \(B\) 分别只在第一个和第二个对角块上可能非零，故 \(r(A+B)=r(A)+r(B)\)。
+\item[9.] 令 \(N=J-\lambda_0 E\)。若 \(C=(c_{ij})\) 与 \(J\) 交换，则 \(CN=NC\)。约定 \(c_{i0}=c_{n+1,j}=0\)，逐项比较得 \(c_{i,j-1}=c_{i+1,j}\)。令 \(j=1\)，知第一列主对角线以下全为零。沿各对角线应用等式，得主对角线以下元素全为零，同一条上方对角线上的元素均相等。由于 \(N^k\) 只在第 \(k\) 条上方对角线上为 \(1\)（\(N^0=E\)），所以
+\[
+C=\sum_{k=0}^{n-1}d_kN^k=\sum_{k=0}^{n-1}d_k(J-\lambda_0 E)^k,
+\]
+次数至多为 \(n-1\)。
+\item[10.] 若 \(\lambda\) 是 \(A\) 的任一特征值，则 \(f(\lambda)=0\)。若 \(|\lambda|\ge1\)，由题设得
+\[
+a_m|\lambda|^m
+\le\sum_{i=0}^{m-1}|a_i|\,|\lambda|^i
+< a_m|\lambda|^{m-1},
+\]
+矛盾。因此所有特征值都满足 \(|\lambda|<1\)。
+
+在复数域上取 \(P\)，使 \(T=P^{-1}AP\) 为上三角矩阵，对角元为 \(\lambda_i\)。令 \(Y=P^{-1}XP\)，原方程变为 \(2Y+TY-YT^2=O\)。按列号 \(j\) 递增、同列内按行号 \(i\) 递减排列矩阵单位 \(E_{ij}\)，则左乘 \(T\) 与右乘 \(T^2\) 都把 \(E_{ij}\) 映为自身及排序在后的矩阵单位的线性组合。因而该方程的线性算子在这组基下是三角形的，对角元为 \(2+\lambda_i-\lambda_j^2\)。由 \(|\lambda_j^2-\lambda_i|\le|\lambda_j|^2+|\lambda_i|<2\)，对角元均非零，故只能有 \(Y=O\)，也即 \(X=O\)。
+\end{description}
+\end{document}

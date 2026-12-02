@@ -1,0 +1,125 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+% S07 物理页 143–153。题面和答案按原卷逐题分列，勘误见项目记录。
+\begin{center}
+{\Large\bfseries 北京邮电大学\quad 2026 年\quad 高等代数与概率论}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 设 \(A,B\) 是 \(n\) 阶实方阵，\(A\) 可对角化，且 \(BA^2=A+B\)。证明：
+\par（1）\(1\) 不是 \(A\) 的特征值。
+\par（2）存在可逆矩阵 \(P\)，使得 \(P^{-1}AP,P^{-1}BP\) 均为对角矩阵。
+\item[二、] 求一个矩阵 \(A\)，使得它的伴随矩阵是
+\[
+ A^*=\begin{pmatrix}1&1&1\\2&2&2\\3&3&3\end{pmatrix}.
+\]
+\item[三、] 设整系数多项式 \(f(x)\) 的次数是 \(n=2m\) 或 \(n=2m+1\)（\(m\in\mathbb N^+\)）。证明：如果有 \(k\ge 2m+1\) 个不同整数 \(a_1,a_2,\ldots,a_k\)，使得每个 \(f(a_l)\) 取值为 \(1\) 或 \(-1\)，那么 \(f(x)\) 在有理数域上不可约。
+\item[四、] 设 \(A,B\) 分别是数域 \(P\) 上的 \(m\times n,n\times s\) 矩阵，
+\[
+ V=\{B\gamma\mid\gamma\in P^s,\ AB\gamma=0\}
+\]
+是 \(n\) 维向量空间 \(P^n\) 的子空间。证明 \(\dim V=\rank B-\rank(AB)\)。
+\item[五、] 设 \(V\) 是 \(n\) 维欧氏空间，\(\sigma\) 是 \(V\) 上的正交变换，设子空间
+\[
+ V_1=\{\alpha\mid \sigma(\alpha)=\alpha,\ \alpha\in V\},\qquad
+ V_2=\{\beta\mid\beta=\alpha-\sigma(\alpha),\ \alpha\in V\}.
+\]
+证明 \(V=V_1\oplus V_2\)。
+\item[六、] 独立重复进行伯努利实验，假设每次实验结果为 \(A\) 和 \(\overline A\)，且 \(P(A)=p\in(0,1)\)。设 \(x_k\) 表示实验结果 \(A\) 第 \(k\) 次出现所需的试验次数，\(k=1,2,\ldots\)，令 \(m,n\) 为正整数。
+\par（1）求概率 \(P(x_1=n,\ x_3=m+n+1)\)。
+\par（2）求条件概率 \(P(x_1=m\mid x_2=m+n)\)。
+\par（3）求数学期望 \(E[x_k]\) 和方差 \(D[x_k]\)，\(k=1,2,\ldots\)。
+\item[七、] 设二维随机变量 \((X,Y)\) 的概率密度函数为
+\[
+ f(x,y)=\begin{cases}c(x+y),&0\le y\le x\le1,\\0,&\text{其他},\end{cases}
+\]
+其中 \(c\) 为待定系数。
+\par（1）求 \(c\)。（2）求 \(X,Y\) 的边缘密度函数。（3）求协方差 \(\operatorname{cov}(X,Y)\)。
+\item[八、] 设 \((X,Y)\) 的概率密度函数为
+\[
+ f(x,y)=\begin{cases}ye^{-y(1+x)},&x>0,\ y>0,\\0,&\text{其他},\end{cases}
+ \qquad \text{令}\quad U=XY,\quad V=Y.
+\]
+\par（1）求 \((U,V)\) 的概率密度函数 \(g(u,v)\)。
+\par（2）求 \(U,V\) 的边缘概率密度函数 \(g_U(u)\) 和 \(g_V(v)\)，并判别 \(U,V\) 的独立性。
+\par（3）求 \(Z=U+V\) 的概率密度函数。
+\item[九、] 设随机变量 \(X\) 的分布律为 \(P\{X=k\}=1/2^k\)，\(k=1,2,\ldots\)，令 \(Y=\sin(\frac{\pi}{2}X)\)。
+\par（1）求 \(Y\) 的分布律。
+\par（2）设随机变量序列 \(\{Y_n,\ n=1,2,\ldots\}\) 独立同分布，且与 \(Y\) 有相同的分布函数。
+\par（2-1）对于任意的 \(\varepsilon>0\)，利用切比雪夫不等式证明
+\[
+ \lim_{n\to\infty}P\left(\left|\frac1n\sum_{k=1}^nY_k-\frac25\right|>\varepsilon\right)=0.
+\]
+\par（2-2）设常数 \(a>0\) 满足 \(\Phi(\sqrt{75/38})=a\)，其中 \(\Phi\) 为标准正态分布的分布函数，求
+\[
+ \lim_{n\to\infty}P\left(\frac1{\sqrt n}\left|\sum_{k=1}^nY_k-\frac{2n}{5}\right|>1\right).
+\]
+\item[十、] 设随机变量 \(X,Y\) 相互独立，概率密度函数分别为
+\[
+ f_X(x)=\begin{cases}\lambda e^{-\lambda x},&x>0,\\0,&\text{其他},\end{cases}
+ \qquad f_Y(y)=\begin{cases}\mu e^{-\mu y},&y>0,\\0,&\text{其他},\end{cases}
+ \qquad\lambda,\mu>0.
+\]
+\par（1）求 \(P(X>Y)\)。
+\par（2）令 \(M=\max\{X,Y\}, N=\min\{X,Y\}\)，求其概率密度函数 \(f_M(x),f_N(x)\)。
+\par（3）求 \(N\) 的特征函数 \(\varphi_N(t)\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）若 \(Ax=x\) 且 \(x\ne0\)，则 \(A^2x=x\)。将题设等式作用于 \(x\)，得 \(Bx=x+Bx\)，矛盾。若 \(Ax=-x\) 且 \(x\ne0\)，同样得到 \(Bx=-x+Bx\)，亦矛盾。故 \(A\) 的特征值均满足 \(\lambda^2-1\ne0\)。
+\par（2）取 \(P\) 使 \(P^{-1}AP=D=\diag(\lambda_1,\ldots,\lambda_n)\)，设 \(C=P^{-1}BP\)，则 \(C(D^2-I)=D\)。比较元素得 \(c_{ij}(\lambda_j^2-1)=\lambda_i\delta_{ij}\)，故 \(i\ne j\) 时 \(c_{ij}=0\)，即 \(C\) 也是对角矩阵。
+\item[二、] 取 \(A=\begin{pmatrix}2&-1&0\\3&0&-1\\-5&1&1\end{pmatrix}\)。逐项计算代数余子式，余子式矩阵的三行均为 \((1,2,3)\)，转置得到所给 \(A^*\)。
+\item[三、] 由 \(f(a_l)=\pm1\) 知 \(f\) 是本原多项式。若 \(f\) 在 \(\mathbb Q[x]\) 中可约，由 Gauss 引理可写成 \(f=gh\)，其中 \(g,h\) 是非常数整系数多项式。不妨设 \(\deg g\le\deg h\)，从而 \(\deg g\le m\)。由于 \(g(a_l)h(a_l)=\pm1\)，故 \(g(a_l)=\pm1\)。由抽屉原理，至少有 \(m+1\) 个不同的 \(a_l\) 使 \(g(a_l)\) 等于同一个 \(\varepsilon\in\{1,-1\}\)。于是次数不超过 \(m\) 的 \(g-\varepsilon\) 至少有 \(m+1\) 个根，只能是零多项式，与 \(g\) 非常数矛盾。
+\item[四、] \(V=\{y\in\im B:Ay=0\}\) 是 \(A|_{\im B}\colon\im B\to P^m\) 的核，而该映射的像为 \(A(\im B)=\im(AB)\)。由秩与零化度定理，
+\(\dim V=\dim\im B-\dim\im(AB)=\rank B-\rank(AB)\)。
+\item[五、] 令 \(T=I-\sigma\)，则 \(V_1=\ker T,\ V_2=\im T\)。若 \(u\in V_1\)、\(v=\alpha-\sigma(\alpha)\in V_2\)，则
+\[
+ (u,\sigma(\alpha))=(\sigma^{-1}u,\alpha)=(u,\alpha),
+ \qquad (u,v)=0.
+\]
+所以 \(V_1\perp V_2\)。又由秩与零化度定理，\(\dim V_1+\dim V_2=\dim V\)，故 \(V=V_1\oplus V_2\)。
+\item[六、] 令 \(q=1-p\)，以出现 \(A\) 为成功。
+\par（1）前 \(n-1\) 次失败，第 \(n\) 次成功，接下来的 \(m\) 次恰有一次成功，第 \(m+n+1\) 次成功。因此所求概率为 \(q^{n-1}p\binom m1 pq^{m-1}p=mp^3q^{m+n-2}\)。
+\par（2）分子 \(P(x_1=m,x_2=m+n)=q^{m-1}pq^{n-1}p\)。分母 \(P(x_2=m+n)=\binom{m+n-1}{1}p^2q^{m+n-2}\)，因为前 \(m+n-1\) 次恰成功一次，最后一次成功。两者相除得 \(1/(m+n-1)\)。
+\par（3）\(x_k=\sum_{i=1}^kG_i\)，其中 \(G_i\) 是各次成功之间的等待次数（含成功当次），相互独立且均服从参数为 \(p\) 的几何分布。故 \(E[x_k]=k/p,\ D[x_k]=k(1-p)/p^2\)。
+\item[七、] （1）由 \(1=c\int_0^1\int_0^x(x+y)\dd y\dd x=c\int_0^1\frac32x^2\dd x=c/2\)，得 \(c=2\)。
+\par（2）当 \(0\le x\le1\) 时 \(f_X(x)=\int_0^x2(x+y)\dd y=3x^2\)。当 \(0\le y\le1\) 时 \(f_Y(y)=\int_y^1 2(x+y)\dd x=1+2y-3y^2\)。二者在各自区间外均为零。
+\par（3）\(E[X]=\int_0^1 3x^3\dd x=3/4\)，\(E[Y]=\int_0^1 y(1+2y-3y^2)\dd y=1/2+2/3-3/4=5/12\)。此外
+\[
+ E[XY]=\int_0^1\int_0^x2xy(x+y)\dd y\dd x
+ =\int_0^1\tfrac53x^4\dd x=\tfrac13.
+\]
+故 \(\operatorname{cov}(X,Y)=1/3-(3/4)(5/12)=1/48\)。
+\item[八、] （1）反变换 \(x=u/v,\ y=v\) 将 \(u,v>0\) 映到 \(x,y>0\)，其 Jacobi 行列式为 \(1/v\)。故正象限上 \(g(u,v)=f(u/v,v)/v=e^{-u-v}\)，其余为零。
+\par（2）积分得 \(g_U(u)=e^{-u}\)（\(u>0\)）、\(g_V(v)=e^{-v}\)（\(v>0\)），各自在其余位置为零。由 \(g(u,v)=g_U(u)g_V(v)\)，两者独立。
+\par（3）当 \(z>0\) 时，卷积给出 \(f_Z(z)=\int_0^z e^{-u}e^{-(z-u)}\dd u=ze^{-z}\)，其余为零。
+\item[九、] （1）\(X\equiv1\pmod4\) 时 \(Y=1\)，\(X\equiv3\pmod4\) 时 \(Y=-1\)，\(X\) 为偶数时 \(Y=0\)。等比级数求和得 \(P(Y=1)=\sum_{j\ge0}2^{-(4j+1)}=8/15\)，\(P(Y=-1)=\sum_{j\ge0}2^{-(4j+3)}=2/15\)，所以 \(P(Y=0)=1/3\)。因此 \(E[Y]=2/5\)，\(D[Y]=2/3-(2/5)^2=38/75\)。
+\par（2-1）样本均值的期望为 \(2/5\)，方差为 \(38/(75n)\)。切比雪夫不等式给出所求概率的上界 \(38/(75n\varepsilon^2)\)，趋于零。
+\par（2-2）由中心极限定理，\((\sum_{k=1}^nY_k-2n/5)/\sqrt{38n/75}\) 依分布收敛至标准正态。题中事件为该变量的绝对值大于 \(\sqrt{75/38}\)，故极限为 \(2[1-\Phi(\sqrt{75/38})]=2(1-a)\)。
+\item[十、] （1）由独立性，\(P(X>Y)=\int_0^\infty P(X>y)\mu e^{-\mu y}\dd y=\mu/(\lambda+\mu)\)。
+\par（2）对 \(x>0\)，\(F_M(x)=(1-e^{-\lambda x})(1-e^{-\mu x})\)，且 \(P(N>x)=P(X>x)P(Y>x)=e^{-(\lambda+\mu)x}\)。求导得
+\[
+ \begin{aligned}
+ f_M(x)&=\lambda e^{-\lambda x}+\mu e^{-\mu x}-(\lambda+\mu)e^{-(\lambda+\mu)x},\\
+ f_N(x)&=(\lambda+\mu)e^{-(\lambda+\mu)x}.
+ \end{aligned}
+\]
+当 \(x\le0\) 时两密度均取零。
+\par（3）\(\displaystyle\varphi_N(t)=\int_0^\infty e^{itx}(\lambda+\mu)e^{-(\lambda+\mu)x}\dd x
+ =\frac{\lambda+\mu}{\lambda+\mu-it}\)。
+\end{description}
+\end{document}
+
