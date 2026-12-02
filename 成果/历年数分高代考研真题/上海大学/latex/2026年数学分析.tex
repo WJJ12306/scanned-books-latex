@@ -1,0 +1,181 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：
+
+(1) $\displaystyle \lim_{n\to\infty}\frac{7^n n!}{(3n)^n}$；
+
+(2) $\displaystyle \lim_{n\to\infty}\left(\frac13+\frac{2}{3^2}+\cdots+\frac{n}{3^n}\right)$。
+
+\item[第 2 题] 求积分 $\displaystyle I(a)=\int_0^{\pi/2}\frac{1}{\sin x}\ln\frac{1+a\sin x}{1-a\sin x}\,dx$。
+说明：为使对数在积分区间内为实值，先取 $|a|<1$；端点 $a=\pm1$ 可由极限得到。
+
+\item[第 3 题] 求 $x^2+y^2=2az$ 与 $(x^2+y^2)^2=2a^2xy$ 所围成区域的体积。
+
+\item[第 4 题] 设
+$\displaystyle f(x,y)=(x-y)^2+\iint_{\Sigma}X(Z^2+e^Z)\,dY\,dZ+Y(Z^2+e^Z)\,dZ\,dX+(Zf(x,y)-2e^Z)\,dX\,dY$。
+求 $f(x,y)$，其中 $\Sigma:X^2+Y^2+Z^2=1$，$Z\ge0$，方向取上侧。
+说明：原 OCR 复用 $x,y,z$ 作积分变量和函数自变量。这里将积分变量记为 $X,Y,Z$，而 $x,y$ 只作为 $f(x,y)$ 的自变量。
+
+\item[第 5 题] 设 $a_n\ge0$，且
+$\displaystyle a_{n+1}-a_n\le\int_n^{n+1}\frac{1}{t\ln^2t+\sin^2t}\,dt$。
+判断数列 $\{a_n\}$ 是否收敛。
+
+\item[第 6 题] 设函数 $f(x)$ 在 $[a,b]$ 上非负且连续可导。证明：
+$\displaystyle\left|\int_a^b f^3(x)\,dx-f^2(a)\int_a^b f(x)\,dx\right|\le2\max_{x\in[a,b]}|f'(x)|\left(\int_a^b f(x)\,dx\right)^2$。
+
+\item[第 7 题] 设 $f(x)$ 在 $x=0$ 的某邻域内连续可导，且 $\displaystyle\lim_{x\to0}\frac{f(x)}x=2$。判断级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}f\left(\frac1{\sqrt n}\right)$ 的敛散性。
+
+\item[第 8 题] 设 $D$ 是由 $y=x^2$、$y=2x^2$、$xy=1$、$xy=4$ 围成的区域。证明：
+$\displaystyle\int_{\partial D}\frac{f(xy)}x\,dx=-\frac{\ln2}{3}\int_1^4f'(x)\,dx$。
+
+\item[第 9 题] 设函数列 $\{f_n(x)\}$ 在闭区间 $[a,b]$ 上点态收敛到 $f(x)$，且 $f_n(x),f(x)$ 在 $[a,b]$ 上连续，$\{f_n(x)\}$ 关于 $n$ 单调。证明：$\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛于 $f(x)$。
+
+\item[第 10 题] 设
+$\displaystyle f(x,y)=\begin{cases}\frac{2xy^2}{x^2+y^4},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}$
+
+(1) 求 $f(x,y)$ 的偏导数；
+
+(2) 求 $f(x,y)$ 在 $(0,0)$ 处的方向导数；
+
+(3) $f(x,y)$ 在 $(0,0)$ 处是否可微？
+
+\item[第 11 题] 解答如下问题：
+
+(1) 叙述反常积分 $\displaystyle\int_a^{+\infty}F(x,y)G(x,y)\,dx$ 关于 $y$ 在区间 $I$ 上的一致收敛的 Abel 判别法；
+
+(2) 判断 $\displaystyle\int_0^{+\infty}\frac{\cos(2x)}{x+y}e^{-xy}\,dx$ 在 $y\in[0,b]$ 上是否一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 令 $a_n=\dfrac{7^n n!}{(3n)^n}$，则
+\[\frac{a_{n+1}}{a_n}=\frac73\left(\frac{n}{n+1}\right)^n\longrightarrow\frac{7}{3e}<1.\]
+因此存在 $q<1$，使得 $n$ 充分大时 $a_{n+1}/a_n<q$，从而 $a_n\to0$。故所求极限为 $0$。
+
+
+(2) 对 $|r|<1$，由几何级数求导可得 $\displaystyle\sum_{k=1}^{\infty}kr^k=\frac{r}{(1-r)^2}$。取 $r=\frac13$，得
+\[\lim_{n\to\infty}\sum_{k=1}^{n}\frac{k}{3^k}=\sum_{k=1}^{\infty}\frac{k}{3^k}=\frac{1/3}{(1-1/3)^2}=\frac34.\]
+故所求极限为 $\frac34$。
+
+\item[第 2 题] 当 $|a|<1$ 时，令 $I(a)=\int_0^{\pi/2}\frac{1}{\sin x}\ln\frac{1+a\sin x}{1-a\sin x}\,dx$。在任意闭子区间 $|a|\le a_0<1$ 上，可对参数求导（被积函数及其关于 $a$ 的导数在积分区间上有一致的可积控制）：
+\[
+I'(a)=\int_0^{\pi/2}\left(\frac{1}{1+a\sin x}+\frac{1}{1-a\sin x}\right)dx=2\int_0^{\pi/2}\frac{dx}{1-a^2\sin^2x}.
+\]
+令 $t=\tan x$，则
+\[
+\int_0^{\pi/2}\frac{dx}{1-a^2\sin^2x}=\int_0^{\infty}\frac{dt}{1+(1-a^2)t^2}=\frac{\pi}{2\sqrt{1-a^2}}.
+\]
+故 $I'(a)=\frac{\pi}{\sqrt{1-a^2}}$。又 $I(0)=0$，于是
+\[
+I(a)=\int_0^a\frac{\pi}{\sqrt{1-t^2}}\,dt=\pi\arcsin a,\qquad |a|<1.
+\]
+端点按反常积分理解时，$a\to1^-$ 时被积函数单调递增至 $a=1$ 的被积函数，故由单调收敛（且上述极限有限）得 $I(1)=\pi^2/2$；利用关于 $a$ 的奇性，$I(-1)=-\pi^2/2$。
+
+\item[第 3 题] 按参考答案的约定，设 $a>0$，取柱面投影内部、满足 $0\le z\le (x^2+y^2)/(2a)$ 的有限立体。令 $x=r\cos\theta$、$y=r\sin\theta$，柱面的投影边界满足 $r^4=2a^2xy=a^2r^2\sin 2\theta$。除原点外，$r^2=a^2\sin 2\theta$，故投影区域为 $\theta\in[0,\pi/2]\cup[\pi,3\pi/2]$，且 $0\le r\le a\sqrt{\sin 2\theta}$。于是
+\[
+V=\iint_D\frac{r^2}{2a}\,dA
+=\frac{1}{2a}\int_{[0,\pi/2]\cup[\pi,3\pi/2]}\int_0^{a\sqrt{\sin 2\theta}}r^3\,dr\,d\theta
+=\frac{a^3}{8}\int_{[0,\pi/2]\cup[\pi,3\pi/2]}\sin^2 2\theta\,d\theta.
+\]
+两个区间上的积分各为 $\pi/4$，因此 $V=\frac{a^3}{8}\cdot\frac{\pi}{2}=\boxed{\frac{\pi a^3}{16}}$。
+
+\item[第 4 题] 令 $F=f(x,y)$。对积分变量 $X,Y,Z$，$F$ 为常数。曲面积分是向量场
+$\mathbf V=(X(Z^2+e^Z),\,Y(Z^2+e^Z),\,ZF-2e^Z)$
+通过上半球面的通量。上半球取上侧与上半球体 $B^+$ 的外向一致；补上底面圆盘 $D$ 后应用 Gauss 公式。
+
+$\operatorname{div}\mathbf V=2(Z^2+e^Z)+F-2e^Z=2Z^2+F$。
+底面外法向为 $(0,0,-1)$，且在 $Z=0$ 时 $\mathbf V\cdot(0,0,-1)=2$，故底面通量为 $2\pi$。因此
+$\displaystyle\iint_\Sigma\mathbf V\cdot\mathbf n\,dS=\iiint_{B^+}(2Z^2+F)\,dV-2\pi$。
+
+上半球体体积为 $2\pi/3$。由对称性，单位球内 $\iiint Z^2\,dV=\frac13\int_0^1 4\pi r^4\,dr=4\pi/15$，故 $\iiint_{B^+}Z^2\,dV=2\pi/15$。于是曲面积分为
+$\displaystyle\frac{4\pi}{15}+\frac{2\pi}{3}F-2\pi=\frac{2\pi}{3}F-\frac{26\pi}{15}$。
+
+代回题设：$\displaystyle F=(x-y)^2+\frac{2\pi}{3}F-\frac{26\pi}{15}$，从而
+$\displaystyle f(x,y)=\frac{(x-y)^2-\frac{26\pi}{15}}{1-\frac{2\pi}{3}}$。
+
+\item[第 5 题] 令 $\displaystyle b_n=\int_n^{n+1}\frac{dt}{t\ln^2t+\sin^2t}$。分母在 $[1,e]$ 上连续且处处为正，因此该区间上的积分有限；当 $t\ge e$ 时，$t\ln^2t+\sin^2t\ge t\ln^2t$，而 $\displaystyle\int_e^{+\infty}\frac{dt}{t\ln^2t}=1$。故 $\displaystyle\sum_{n=1}^{\infty}b_n<\infty$。
+
+由题设，对 $m>n$，
+\[a_m-a_n=\sum_{k=n}^{m-1}(a_{k+1}-a_k)\le \sum_{k=n}^{m-1}b_k\le r_n,\qquad r_n:=\sum_{k=n}^{\infty}b_k\longrightarrow0.\]
+此外，$\displaystyle a_n\le a_1+\sum_{k=1}^{n-1}b_k$，且 $a_n\ge0$，所以数列有界。令 $\alpha=\liminf_{n\to\infty}a_n$、$\beta=\limsup_{n\to\infty}a_n$。上面的不等式给出 $\displaystyle\sup_{m\ge n}a_m\le a_n+r_n$。取 $n_j\to\infty$ 使 $a_{n_j}\to\alpha$，沿该子列令 $j\to\infty$，得 $\beta\le\alpha$。而恒有 $\alpha\le\beta$，故 $\alpha=\beta$，数列 $\{a_n\}$ 收敛。
+
+\item[第 6 题] 记 $M=\max_{x\in[a,b]}|f'(x)|$。由牛顿-莱布尼茨公式，对任意 $x\in[a,b]$，
+\[f^2(x)-f^2(a)=\int_a^x2f(t)f'(t)\,dt,\]
+因 $f\ge0$，故
+\[|f^2(x)-f^2(a)|\le2M\int_a^x f(t)\,dt.\]
+于是
+\[\begin{aligned}
+\left|\int_a^b f^3(x)\,dx-f^2(a)\int_a^b f(x)\,dx\right|
+&=\left|\int_a^b f(x)\bigl(f^2(x)-f^2(a)\bigr)\,dx\right|\\
+&\le2M\int_a^b f(x)\left(\int_a^x f(t)\,dt\right)dx\\
+&\le2M\left(\int_a^b f(x)\,dx\right)^2,
+\end{aligned}\]
+其中最后一步利用 $0\le\int_a^x f(t)\,dt\le\int_a^b f(t)\,dt$。即得所证。
+
+\item[第 7 题] 由连续性及 \(\lim_{x\to0} f(x)/x=2\)，得 \(f(0)=0\) 且 \(f'(0)=2\)。因 \(f'\) 在 0 附近连续，存在 \(\delta>0\)，使得 \(f'(x)>0\)（当 \(|x|<\delta\)）。因此 \(f\) 在该邻域内严格递增，且对 \(0<x<\delta\)，有 \(f(x)>f(0)=0\)。
+
+取充分大的 \(N\)，使得 \(1/\sqrt n<\delta\) 对所有 \(n\ge N\) 成立。于是 \(a_n=f(1/\sqrt n)\)（\(n\ge N\)）为正数，且随 \(n\) 增大严格递减；又由连续性，\(a_n\to f(0)=0\)。故由 Leibniz 判别法，级数从第 \(N\) 项起收敛，原级数也收敛。
+
+此外，\(f(1/\sqrt n)\sim 2/\sqrt n\)，所以 \(\sum_{n=1}^{\infty}|f(1/\sqrt n)|\) 与发散的 \(\sum_{n=1}^{\infty}1/\sqrt n\) 同敛散，故原级数不绝对收敛。结论：原级数条件收敛。
+
+\item[第 8 题] 按通常约定取正向边界（逆时针），并假设 $f$ 满足应用 Green 公式所需的正则性，例如 $f\in C^1([1,4])$。取 $P(x,y)=\frac{f(xy)}x$、$Q(x,y)=0$。由于区域内 $x>0$，有 $\frac{\partial P}{\partial y}=\frac1x f'(xy)\cdot x=f'(xy)$。由 Green 公式，
+\[
+\int_{\partial D}\frac{f(xy)}x\,dx=-\iint_D f'(xy)\,dx\,dy.
+\]
+作变量代换 $u=xy$、$v=y/x^2$。区域边界分别变为 $u=1$、$u=4$、$v=1$、$v=2$，故其像为矩形 $1\le u\le4,\ 1\le v\le2$。由 $y=vx^2$、$u=vx^3$，得 $x=(u/v)^{1/3}$、$y=u^{2/3}v^{1/3}$，且
+\[
+\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac1{3v}.
+\]
+因此
+\[
+\iint_D f'(xy)\,dx\,dy=\int_1^4\int_1^2 f'(u)\frac1{3v}\,dv\,du=\frac{\ln2}{3}\int_1^4 f'(u)\,du.
+\]
+代回并将积分变量 $u$ 改名为 $x$，即得所证。若将边界取反向，曲线积分的符号也相反。
+
+\item[第 9 题] 令 $h_n(x)=|f(x)-f_n(x)|$。对每个固定的 $x$，数列 $f_n(x)$ 单调收敛到 $f(x)$，所以 $h_n(x)\downarrow 0$。又因 $f_n$ 和 $f$ 连续，每个 $h_n$ 都连续。
+
+任取 $\varepsilon>0$，令 $E_n=\{x\in[a,b]:h_n(x)<\varepsilon\}$。这些集合在 $[a,b]$ 中相对开，且随 $n$ 递增。由 $h_n(x)\to0$，它们覆盖 $[a,b]$。利用紧致性，可取有限子覆盖；再由 $E_n$ 递增，存在 $N$ 使 $[a,b]\subset E_N$。因此 $h_N(x)<\varepsilon$ 对所有 $x\in[a,b]$ 成立。由于 $h_N$ 在紧区间上连续并能取到最大值，故 $\max_{x\in[a,b]}h_N(x)<\varepsilon$。
+
+当 $n\ge N$ 时，$h_n(x)\le h_N(x)$，从而 $\sup_{x\in[a,b]}|f_n(x)-f(x)|\le\max_{x\in[a,b]}h_N(x)<\varepsilon$。故 $f_n$ 在 $[a,b]$ 上一致收敛于 $f$。
+
+\item[第 10 题] (1) 当 $(x,y)\ne(0,0)$ 时，商法则给出
+\[
+f_x(x,y)=\frac{2y^2(x^2+y^4)-4x^2y^2}{(x^2+y^4)^2}=\frac{2y^2(y^4-x^2)}{(x^2+y^4)^2},
+\]
+\[
+f_y(x,y)=\frac{4xy(x^2+y^4)-8xy^5}{(x^2+y^4)^2}=\frac{4xy(x^2-y^4)}{(x^2+y^4)^2}.
+\]
+在原点，由偏导数定义，$f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=0$，且 $f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-f(0,0)}h=0$。
+
+
+(2) 取单位方向向量 $\mathbf e=(\alpha,\beta)$，其中 $\alpha^2+\beta^2=1$。若 $\alpha\ne0$，则
+\[
+\frac{f(t\alpha,t\beta)-f(0,0)}t
+=\frac{2\alpha\beta^2}{\alpha^2+t^2\beta^4}
+\longrightarrow \frac{2\beta^2}{\alpha}\quad(t\to0).
+\]
+因此 $D_{\mathbf e}f(0,0)=2\beta^2/\alpha$。若 $\alpha=0$，则 $f(0,t\beta)=0$，故 $D_{\mathbf e}f(0,0)=0$。
+
+
+(3) 函数在原点不可微。沿曲线 $x=y^2$（$y\ne0$）趋于原点时，$f(y^2,y)=\frac{2y^4}{2y^4}=1$，而 $f(0,0)=0$，所以函数在原点不连续。可微必连续，故在原点不可微。
+
+\item[第 11 题] (1) Abel 判别法：若反常积分 $\displaystyle\int_a^{+\infty}F(x,y)\,dx$ 关于 $y\in I$ 一致收敛；对每个 $y\in I$，$G(x,y)$ 关于 $x$ 单调；且存在与 $x,y$ 无关的常数 $M$，使 $|G(x,y)|\le M$，则 $\displaystyle\int_a^{+\infty}F(x,y)G(x,y)\,dx$ 关于 $y\in I$ 一致收敛。
+
+
+(2) 在 $y=0$ 时，被积函数化为 $\cos(2x)/x$。由于 $\cos(2x)\to1$（$x\to0^+$），有 $\cos(2x)/x\sim1/x$，故 $\displaystyle\int_0^1\frac{\cos(2x)}x\,dx$ 发散。因此原反常积分在参数值 $y=0$ 处不收敛；一致收敛必然蕴含区间内每个参数处都收敛，故该积分在 $y\in[0,b]$ 上不一致收敛。
+\end{description}
+\end{document}

@@ -1,0 +1,91 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 苏州大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、设 $A=\begin{pmatrix}-2&-2&6\\-1&-1&3\\-1&-1&3\end{pmatrix}$，$C(A)=\{B\in\mathbb C^{3\times3}\mid AB=BA\}$。（1）求 $A$ 的若尔当标准形。（2）求复线性空间 $C(A)$ 的维数。
+
+\item[第 2 题] （20 分）二、设 $A$ 为数域 $F$ 上的 $n\times n$ 矩阵，$\beta$ 为 $F$ 上的非零列向量。证明：线性方程组 $AX=\beta$ 有解的充分必要条件为 $\operatorname{rank}A=\max_{1\le i\le n}\{\operatorname{rank}A_i\}$，其中 $A_i$ 是将 $A$ 的第 $i$ 列用 $\beta$ 替换后所得矩阵。
+
+\item[第 3 题] （20 分）三、设 $A,B$ 为 $2$ 阶方阵，$B$ 可逆，且 $AB=-BA$。证明：$A^2$ 为数量矩阵。
+
+\item[第 4 题] （20 分）四、设 $\sigma,\tau$ 为 $n$ 维欧氏空间 $V$ 的线性变换，对任意的 $\alpha,\beta\in V$，有 $(\sigma(\alpha),\tau(\beta))=(\sigma(\alpha),\beta)+(\alpha,\tau(\beta))$。证明：若 $\mu$ 为 $\sigma$ 的特征值，则 $\mu\ne1$，且 $\frac{\mu}{\mu-1}$ 为 $\tau$ 的特征值。
+
+\item[第 5 题] （20 分）五、设 $Q$ 为 $n$ 阶正定矩阵，$X$ 为实 $n$ 维非零列向量，证明：（1）$Q+XX^T$ 可逆；（2）$0<X^T(Q+XX^T)^{-1}X<1$。
+
+\item[第 6 题] （25 分）六、计算题。（1）计算 $n$ 阶行列式 $\begin{vmatrix}\cos\alpha&1&0&\cdots&0&0\\1&2\cos\alpha&1&\cdots&0&0\\0&1&2\cos\alpha&\cdots&0&0\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&\cdots&2\cos\alpha&1\\0&0&0&\cdots&1&2\cos\alpha\end{vmatrix}$。（2）证明：当 $n\ge3$ 为奇数时，$\frac{1}{\pi}\arccos\frac{1}{\sqrt n}$ 是无理数。
+
+\item[第 7 题] （25 分）七、设 $V$ 是数域 $F$ 上的 $n$ 维线性空间，$\sigma$ 是 $V$ 的线性变换。证明：（1）存在 $V$ 上的线性变换 $\tau$，$\tau(V)=\sigma^{-1}(0)$，$\tau^{-1}(0)=\sigma(V)$。（2）对任意（1）中的 $\tau$，$\tau(V)=\tau^2(V)$ 当且仅当 $\sigma(V)=\sigma^2(V)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）直接计算得 $A^2=O$，且 $A\ne O$。此外，$A$ 的三行均为非零向量 $(-2,-2,6)$ 的倍数，故 $\operatorname{rank}A=1$，从而 $\dim\ker A=2$。因此 $A$ 是幂零指数为 $2$ 的矩阵，有两个若尔当块；块大小之和为 $3$，故大小为 $2,1$。所以
+\[
+J=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}=J_2(0)\oplus J_1(0).
+\]
+
+（2）中心化子维数在相似变换下不变，故可计算 $J$ 的中心化子。设 $B=(b_{ij})\in\mathbb C^{3\times3}$，则
+\[
+JB=\begin{pmatrix}b_{21}&b_{22}&b_{23}\\0&0&0\\0&0&0\end{pmatrix},\qquad
+BJ=\begin{pmatrix}0&b_{11}&0\\0&b_{21}&0\\0&b_{31}&0\end{pmatrix}.
+\]
+方程 $JB=BJ$ 等价于 $b_{21}=0$、$b_{22}=b_{11}$、$b_{23}=0$、$b_{31}=0$，共四个独立线性约束。因此 $\dim_{\mathbb C}C(A)=9-4=5$.
+
+\item[第 2 题] 记 $A$ 的列向量为 $\alpha_1,\ldots,\alpha_n$。方程 $AX=\beta$ 有解，当且仅当 $\beta\in L(\alpha_1,\ldots,\alpha_n)$。
+
+若 $AX=\beta$ 有解，则 $\beta$ 属于 $A$ 的列空间。因此，对每个 $i$，$A_i$ 的列都属于 $A$ 的列空间，故 $\operatorname{rank}A_i\le \operatorname{rank}A$。令 $r=\operatorname{rank}A$。若 $r<n$，取 $A$ 的 $r$ 个线性无关列作为一组基，并选取不在这组基中的列指标 $j$；$A_j$ 保留这 $r$ 个线性无关列，故 $\operatorname{rank}A_j\ge r$。若 $r=n$，写 $\beta=\sum_{k=1}^n c_k\alpha_k$。因 $\beta\ne0$，至少有一个 $c_i\ne0$；将第 $i$ 列替换为 $\beta$ 后，行列式为 $c_i\det A\ne0$，所以 $\operatorname{rank}A_i=n$。两种情形均得 $\max_i\operatorname{rank}A_i=\operatorname{rank}A$。
+
+反之，设 $\max_i\operatorname{rank}A_i=\operatorname{rank}A=r$。若 $r=n$，$A$ 可逆，故 $AX=\beta$ 有解。若 $r<n$，假设 $\beta$ 不属于 $A$ 的列空间。取 $A$ 的 $r$ 个线性无关列作为基，并选取一个不在该基中的列指标 $j$。矩阵 $A_j$ 含有这 $r$ 个基列及 $\beta$；由于 $\beta$ 不在 $A$ 的列空间中，它不在这些基列张成的空间中，故这 $r+1$ 个列向量线性无关，从而 $\operatorname{rank}A_j\ge r+1$，与假设矛盾。因此 $\beta$ 属于 $A$ 的列空间，$AX=\beta$ 有解。命题得证。
+
+\item[第 3 题] 由 $AB=-BA$ 左乘 $B^{-1}$，得 $B^{-1}AB=-A$。因此 $A$ 与 $-A$ 相似，迹相等，故 $\operatorname{tr}(A)=\operatorname{tr}(-A)=-\operatorname{tr}(A)$。在通常的实数或复数数域上，因而 $\operatorname{tr}(A)=0$。
+
+由二阶矩阵的 Cayley–Hamilton 定理，\[
+A^2-(\operatorname{tr}A)A+\det(A)E=O.
+\]
+代入 $\operatorname{tr}(A)=0$，得到 $A^2=-\det(A)E$，故 $A^2$ 是数量矩阵。
+
+\item[第 4 题] 取非零特征向量 $\alpha$ 使 $\sigma(\alpha)=\mu\alpha$。代入题设恒等式，对任意 $\beta\in V$ 有
+\[
+\mu(\alpha,\tau(\beta))=\mu(\alpha,\beta)+(\alpha,\tau(\beta)),
+\]
+故
+\[
+(\mu-1)(\alpha,\tau(\beta))=\mu(\alpha,\beta).
+\]
+若 $\mu=1$，则 $(\alpha,\beta)=0$ 对所有 $\beta$ 成立。取 $\beta=\alpha$，与欧氏内积正定及 $\alpha\ne0$ 矛盾，因此 $\mu\ne1$。令 $c=\frac{\mu}{\mu-1}$，则 $(\alpha,\tau(\beta))=c(\alpha,\beta)$ 对所有 $\beta$ 成立。设 $\tau^*$ 为 $\tau$ 的伴随变换，于是 $(\tau^*\alpha,\beta)=c(\alpha,\beta)$ 对所有 $\beta$ 成立，从而 $\tau^*\alpha=c\alpha$。因 $\alpha\ne0$，$c$ 是 $\tau^*$ 的特征值。在线性变换与其伴随变换具有相同特征多项式（在正交基下，伴随矩阵为转置矩阵），故 $c$ 也是 $\tau$ 的特征值。
+
+\item[第 5 题] （1）任取非零实列向量 $Y$，有 $Y^T(Q+XX^T)Y=Y^TQY+(X^TY)^2>0$，因为 $Q$ 正定。因此 $Q+XX^T$ 正定，故可逆。
+
+（2）$Q^{-1}$ 也正定。令 $s=X^TQ^{-1}X$，则 $s>0$。直接计算可得
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle (Q+XX^T)\left(Q^{-1}-\frac{Q^{-1}XX^TQ^{-1}}{1+s}\right)=I\text{，}\)}\]
+
+故 $(Q+XX^T)^{-1}=Q^{-1}-\frac{Q^{-1}XX^TQ^{-1}}{1+s}$。因此
+$X^T(Q+XX^T)^{-1}X=s-\frac{s^2}{1+s}=\frac{s}{1+s}$。
+由 $s>0$，得 $0<\frac{s}{1+s}<1$，即所证。
+
+\item[第 6 题] （1）记该行列式为 $D_n$，令 $c=\cos\alpha$。有 $D_1=c$，$D_2=\begin{vmatrix}c&1\\1&2c\end{vmatrix}=2c^2-1$。对 $n\ge3$ 按最后一行展开，得 $D_n=2cD_{n-1}-D_{n-2}$。又由余弦和角公式，$\cos n\alpha=2c\cos((n-1)\alpha)-\cos((n-2)\alpha)$；其初值为 $\cos\alpha=c$、$\cos2\alpha=2c^2-1$，故 $D_n=\cos n\alpha$。（2）设 $\theta=\arccos(1/\sqrt n)$。若 $\theta/\pi\in\mathbb Q$，则可写成 $\theta=p\pi/q$，其中 $p,q$ 为整数且 $q>0$。于是 $\zeta=e^{i\theta}$ 满足 $\zeta^{2q}=1$，是单位根，因此代数整数；$\zeta^{-1}$ 也是代数整数，故 $2\cos\theta=\zeta+\zeta^{-1}$ 是代数整数。由于 $2\cos\theta=2/\sqrt n$，其平方 $4/n$ 也必须是代数整数。它是有理数，而有理代数整数必为整数。但 $n\ge3$ 为奇数，故 $n\nmid4$，从而 $4/n\notin\mathbb Z$，矛盾。因此 $\frac{1}{\pi}\arccos\frac{1}{\sqrt n}$ 是无理数。
+
+\item[第 7 题] 令 $K=\ker\sigma=\sigma^{-1}(0)$，$R=\operatorname{Im}\sigma=\sigma(V)$。设 $\dim R=r$，则由秩-零度定理，$\dim K=n-r$。取 $R$ 的补空间 $U$，使 $V=R\oplus U$，于是 $\dim U=n-r=\dim K$。取同构 $\varphi:U\to K$，并定义 $\tau(x+u)=\varphi(u)$，其中 $x\in R,u\in U$。则 $\tau(V)=K$；且 $\tau(x+u)=0$ 当且仅当 $u=0$，故 $\ker\tau=R$。这证明了（1）。
+
+对任意满足（1）的 $\tau$，有 $\tau(V)=K$、$\ker\tau=R$。将 $\tau$ 限制在 $K$ 上，由秩-零度定理，
+\[\dim\tau^2(V)=\dim\tau(K)=\dim K-\dim(K\cap R).\]
+又 $\tau^2(V)\subseteq\tau(V)=K$，所以 $\tau(V)=\tau^2(V)$ 当且仅当 $K\cap R=\{0\}$。
+
+同理，将 $\sigma$ 限制在 $R$ 上，得到
+\[\dim\sigma^2(V)=\dim\sigma(R)=\dim R-\dim(R\cap K).\]
+由于 $\sigma^2(V)\subseteq\sigma(V)=R$，故 $\sigma(V)=\sigma^2(V)$ 当且仅当 $R\cap K=\{0\}$。两处条件相同，因而 $\tau(V)=\tau^2(V)$ 当且仅当 $\sigma(V)=\sigma^2(V)$。
+\end{description}
+\end{document}

@@ -1,0 +1,168 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 浙江大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(x_n=\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{n+n}\)，\(n\in\mathbb Z^+\)。求极限 \(\displaystyle\lim_{n\to\infty}x_n\)。
+
+\item[第 2 题] 设 \(f(x)\) 在区间 \((0,2)\) 上可导，且 \(f(1)=f'(1)=0\)，\(f''(1)=2\)。求极限 \(\displaystyle\lim_{x\to1}\frac{xf'(x)}{xf'(x)-f(x)}\)。
+
+\item[第 3 题] 设 \(x_n=\displaystyle\int_0^{\pi/2}\frac{\sin^2(nx)}{\sin x}\,dx\)，\(n\in\mathbb Z^+\)。求极限 \(\displaystyle\lim_{n\to\infty}\frac{x_n}{\ln n}\)。
+
+\item[第 4 题] 设 \(S\) 是锥面 \(x^2+y^2=z^2\) 介于 \(z=0\) 与 \(z=1\) 之间的部分，并取外侧为正向。计算第二型曲面积分 \(\displaystyle\iint_S(x-2y+z)\,dy\,dz+(y-2z+x)\,dz\,dx+(z-2x+y)\,dx\,dy\)。
+
+\item[第 5 题] 设 \(f(x)=\begin{cases}x(1-x^2),&x\in\mathbb Q,\\x(1+x^2),&x\notin\mathbb Q.\end{cases}\) 讨论 \(f(x)\) 在 \(\mathbb R\) 上的连续性与可导性。
+
+\item[第 6 题] 证明：若 \(f(x)\) 在区间 \([0,1]\) 上只有第一类间断点，则 \(f(x)\) 是 \([0,1]\) 上的有界函数。
+
+\item[第 7 题] 设 \(f(x)\) 在区间 \([0,1]\) 上二阶可导，且 \(f(0)=f(1)=0\)。若 \(\min_{x\in[0,1]}f(x)=-1\)，证明：存在 \(\xi\in(0,1)\)，使得 \(f''(\xi)\ge8\)。
+
+\item[第 8 题] 证明：函数 \(y=\ln x\) 在 \([a,+\infty)\) 上一致连续，其中 \(a>0\)，但在 \((0,+\infty)\) 上不一致连续。
+
+\item[第 9 题] 设 \(a_1>0\)、\(a_2>0\)，并定义 \(a_{n+2}=\sqrt{a_{n+1}}+\sqrt{a_n}\)，\(n=1,2,\ldots\)。证明：数列 \(\{a_n\}\) 收敛，并求 \(\displaystyle\lim_{n\to\infty}a_n\)。
+
+\item[第 10 题] 设 \(\lambda\ge1\)，定义 \(\displaystyle I(\lambda)=\int_0^1\cos(\lambda x^2)\,dx\)。证明：存在与 \(\lambda\) 无关的常数 \(c>0\)，使得 \(\displaystyle|I(\lambda)|\le\frac{c}{\sqrt\lambda}\)。
+
+\item[第 11 题] 设 \(f(x),g(x)\) 是区间 \((0,1)\) 上的有界函数，定义 \(\displaystyle\varphi(x)=\sup_{t\in(0,1)}(f(t)+\sqrt{x}\,g(t))\)，\(x\in(0,1)\)。证明：存在常数 \(C\ge0\)，使得对任意 \(x,y\in(0,1)\)，有 \(\displaystyle|\varphi(x)-\varphi(y)|\le C\sqrt{|x-y|}\)。
+
+\item[第 12 题] 证明：函数 \(\displaystyle f(x)=\sum_{n=2}^{\infty}\frac{\sin nx}{n\ln n}\) 在 \(x=0\) 处连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将和式写成右端点黎曼和：\(x_n=\sum_{k=1}^n\frac1{n+k}=\frac1n\sum_{k=1}^n\frac1{1+k/n}\)。由于函数 \(f(x)=\frac1{1+x}\) 在 \([0,1]\) 上连续，故 \(x_n\to\int_0^1\frac{dx}{1+x}=\ln 2\)。因此 \(\displaystyle\lim_{n\to\infty}x_n=\ln 2\)。
+
+\item[第 2 题] 令 \(h=x-1\)。由 \(f''(1)=2\) 及 \(f'(1)=0\)，有 \(f'(1+h)=2h+o(h)\)。设 \(g(x)=f(x)-(x-1)^2\)，则 \(g(1)=0\)，且 \(g'(1+h)=o(h)\)。由拉格朗日中值定理，\(g(1+h)=o(h^2)\)，故 \(f(1+h)=h^2+o(h^2)\)。因此
+\[
+xf'(x)=2h+2h^2+o(h),\qquad xf'(x)-f(x)=2h+h^2+o(h).
+\]
+故
+\[
+\lim_{x\to1}\frac{xf'(x)}{xf'(x)-f(x)}=1.
+\]
+
+\item[第 3 题] 令 \(g(x)=\frac1{\sin x}-\frac1x\)，并在 \(x=0\) 处连续延拓。则 \(g\) 在 \([0,\pi/2]\) 上有界，故
+\[
+x_n=A_n+O(1),\qquad A_n=\int_0^{\pi/2}\frac{\sin^2(nx)}{x}\,dx,
+\]
+因为 \(\left|\int_0^{\pi/2}\sin^2(nx)g(x)\,dx\right|\le \|g\|_\infty\pi/2\)。令 \(t=nx\)、\(N=n\pi/2\)，则
+\[
+A_n=\int_0^N\frac{\sin^2t}{t}\,dt
+=\int_0^1\frac{\sin^2t}{t}\,dt+\frac12\ln N-\frac12\int_1^N\frac{\cos 2t}{t}\,dt.
+\]
+第一项有限；由 Dirichlet 判别法，最后的积分在 \(N\to\infty\) 时收敛，因而有界。因此 \(A_n=\frac12\ln(n\pi/2)+O(1)=\frac12\ln n+O(1)\)，从而
+\[
+\boxed{\displaystyle\lim_{n\to\infty}\frac{x_n}{\ln n}=\frac12}.
+\]
+
+\item[第 4 题] 令 \(\mathbf F=(P,Q,R)=(x-2y+z,\ y-2z+x,\ z-2x+y)\)。所求第二型曲面积分是 \(\mathbf F\) 通过锥面侧面的外向通量。用顶面圆盘 \(D=\{(x,y,1):x^2+y^2\le 1\}\) 封闭锥面，所围立体为 \(E=\{(r,\theta,z):0\le z\le1,\ 0\le r\le z,\ 0\le\theta\le2\pi\}\)。
+
+由 Gauss 公式，\(\iint_S\mathbf F\cdot\mathbf n\,dS+\iint_D\mathbf F\cdot\mathbf n\,dS=\iiint_E\nabla\cdot\mathbf F\,dV\)。有 \(\nabla\cdot\mathbf F=P_x+Q_y+R_z=3\)，且 \(E\) 的体积为 \(\frac13\pi\)，故总通量为 \(3\cdot\frac13\pi=\pi\)。
+
+圆盘 \(D\) 的外法向为 \((0,0,1)\)。在 \(z=1\) 上，\(R=1-2x+y\)，所以 \(\iint_D\mathbf F\cdot\mathbf n\,dS=\iint_{x^2+y^2\le1}(1-2x+y)\,dx\,dy=\pi\)，其中 \(x,y\) 的积分因圆盘关于两坐标轴对称而为零。因此，锥面侧面的外向通量为 \(\pi-\pi=0\)。
+
+\item[第 5 题] 设有理数列 \(p_n\to x_0\) 与无理数列 \(q_n\to x_0\)。若 \(f\) 在 \(x_0\) 连续，则由两列取值的极限必须相同，得 \(x_0(1-x_0^2)=x_0(1+x_0^2)\)，即 \(2x_0^3=0\)，所以只能是 \(x_0=0\)。当 \(x\to0\) 时，\(|f(x)|\le |x|(1+x^2)\to0=f(0)\)，故 \(f\) 在 0 处连续；在每个 \(x_0\ne0\) 处，两类稠密数列对应的极限不同，故不连续。因此，\(f\) 仅在 0 处连续。可导必连续，故 \(x_0\ne0\) 处不可导。在 0 处，对 \(h\ne0\)，\(\frac{f(h)-f(0)}{h}=1-h^2\)（\(h\in\mathbb Q\)），而 \(\frac{f(h)-f(0)}{h}=1+h^2\)（\(h\notin\mathbb Q\)）；两者均趋于 1，故 \(f'(0)=1\)。所以 \(f\) 仅在 0 处可导，且导数为 1。
+
+\item[第 6 题] 任取 \(x_0\in(0,1)\)。由于 \(x_0\) 是第一类间断点，左右极限均存在且有限。由极限的定义，存在 \(\delta>0\)，使得 \(f\) 分别在 \((x_0-\delta,x_0)\) 和 \((x_0,x_0+\delta)\) 上有界。又 \(f(x_0)\) 有限，故 \(f\) 在 \((x_0-\delta,x_0+\delta)\cap[0,1]\) 上有界。端点 \(0,1\) 处由相应的一侧有限极限，同理可得相对邻域上的有界性。
+
+因此，对每个 \(x\in[0,1]\)，都存在开区间 \(U_x\) 使得 \(f\) 在 \(U_x\cap[0,1]\) 上有界。由 \([0,1]\) 的紧致性，覆盖 \(\{U_x:x\in[0,1]\}\) 有有限子覆盖 \(U_{x_1},\ldots,U_{x_m}\)。设 \(M_j\) 是 \(f\) 在 \(U_{x_j}\cap[0,1]\) 上的一个界，则 \(M=\max_{1\le j\le m}M_j\) 是 \(f\) 在整个 \([0,1]\) 上的界。因此 \(f\) 在 \([0,1]\) 上有界。
+
+\item[第 7 题] 反设对所有 \(x\in(0,1)\) 都有 \(f''(x)<8\)。令 \(g(x)=f(x)+4x(1-x)\)，则 \(g(0)=g(1)=0\)，且 \(g''(x)=f''(x)-8<0\)（\(0<x<1\)），所以 \(g\) 在 \([0,1]\) 上严格凹。因此对任意 \(x\in(0,1)\)，\(g(x)>(1-x)g(0)+xg(1)=0\)，从而
+\[
+f(x)>-4x(1-x)\ge -1,
+\]
+其中用了 \(4x(1-x)\le1\)。而端点处 \(f(0)=f(1)=0\)，故 \(f\) 在整个 \([0,1]\) 上都大于 \(-1\)，与 \(\min_{x\in[0,1]}f(x)=-1\) 矛盾。故存在 \(\xi\in(0,1)\)，使得 \(f''(\xi)\ge8\)。
+
+\item[第 8 题] 先证 \(\ln x\) 在 \([a,+\infty)\) 上一致连续。任取 \(x,y\in[a,+\infty)\)。由拉格朗日中值定理，存在介于 \(x\) 与 \(y\) 之间的 \(\xi\)，使得
+\[
+|\ln x-\ln y|=\frac{1}{\xi}|x-y|\leq \frac{1}{a}|x-y|.
+\]
+故 \(\ln x\) 在该区间满足 Lipschitz 条件，因而一致连续。
+
+再证其在 \((0,+\infty)\) 上不一致连续。令 \(x_n=1/n\)、\(y_n=1/(2n)\)，则 \(|x_n-y_n|=1/(2n)\to0\)，但
+\[
+|\ln x_n-\ln y_n|=\left|\ln\frac{1/n}{1/(2n)}\right|=\ln 2.
+\]
+这与一致连续函数将距离趋于零的点列映为函数值差趋于零的点列相矛盾。因此 \(\ln x\) 在 \((0,+\infty)\) 上不一致连续。
+
+\item[第 9 题] 令 \(M=\max\{a_1,a_2,4\}\)。若 \(a_n,a_{n+1}\le M\)，则
+\[
+a_{n+2}=\sqrt{a_{n+1}}+\sqrt{a_n}\le 2\sqrt M\le M,
+\]
+因为 \(M\ge4\)。由归纳法，\(0<a_n\le M\)，故数列有界。
+
+又由递推式，\(a_{n+2}\ge\sqrt{a_n}\)。固定 \(N=1\) 或 \(N=2\)，反复使用可得
+\[
+a_{N+2k}\ge a_N^{1/2^k}\qquad(k\ge1).
+\]
+令 \(k\to\infty\)，右端趋于 \(1\)，所以奇、偶两个子列的下极限均不小于 \(1\)，从而 \(\alpha:=\liminf_{n\to\infty}a_n\ge1\)。记 \(\beta:=\limsup_{n\to\infty}a_n\)；由有界性，\(\beta<\infty\)。
+
+对递推式取上极限，利用平方根的连续性及 \(\limsup(x_n+y_n)\le\limsup x_n+\limsup y_n\)，得
+\[
+\beta\le 2\sqrt\beta.
+\]
+因 \(\beta\ge\alpha\ge1\)，故 \(\beta\le4\)。对递推式取下极限，并利用 \(\liminf(x_n+y_n)\ge\liminf x_n+\liminf y_n\)，得
+\[
+\alpha\ge 2\sqrt\alpha.
+\]
+因 \(\alpha>0\)，故 \(\alpha\ge4\)。于是 \(4\le\alpha\le\beta\le4\)，所以数列收敛，且 \(\displaystyle\lim_{n\to\infty}a_n=4\)。
+
+\item[第 10 题] 令 \(A=\sqrt\lambda\ge1\)，作代换 \(u=\sqrt\lambda x\)，则
+\[
+I(\lambda)=\frac1A\int_0^A\cos(u^2)\,du.
+\]
+第一段满足 \(\left|\int_0^1\cos(u^2)\,du\right|\le1\)。对第二段分部积分：
+\[
+\int_1^A\cos(u^2)\,du
+=\left[\frac{\sin(u^2)}{2u}\right]_1^A+\int_1^A\frac{\sin(u^2)}{2u^2}\,du.
+\]
+因此
+\[
+\left|\int_1^A\cos(u^2)\,du\right|
+\le \frac1{2A}+\frac12+\int_1^A\frac{du}{2u^2}
+\le 1+\frac12=\frac32.
+\]
+于是 \(\left|\int_0^A\cos(u^2)\,du\right|\le\frac52\)，从而
+\[
+|I(\lambda)|\le\frac{5}{2\sqrt\lambda}.
+\]
+取 \(c=\frac52\) 即可。
+
+\item[第 11 题] 令 \(G=\sup_{t\in(0,1)}|g(t)|<\infty\)。对任意 \(t\in(0,1)\)，有
+\[
+f(t)+\sqrt{x}\,g(t)\le f(t)+\sqrt{y}\,g(t)+G|\sqrt{x}-\sqrt{y}|.
+\]
+对 \(t\) 取上确界，并交换 \(x,y\)，得
+\[
+|\varphi(x)-\varphi(y)|\le G|\sqrt{x}-\sqrt{y}|.
+\]
+又因 \(x,y>0\)，有 \(|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}\)。因此取 \(C=G\) 即得所证。由于 \(f,g\) 有界，定义中的上确界有限。
+
+\item[第 12 题] 令 \(b_n=1/(n\ln n)\)。对任意固定的 \(x\notin 2\pi\mathbb Z\)，\(\sum_{n=p}^q\sin(nx)\) 关于 \(p,q\) 有界，且 \(b_n\downarrow0\)，故原级数由 Dirichlet 判别法收敛；若 \(x\in2\pi\mathbb Z\)，各项均为零。因此 \(f\) 有定义且为奇函数，只需考察 \(0<x<1/2\)。令 \(N=\lfloor1/x\rfloor\)，则
+\[
+f(x)=\sum_{n=2}^{N}\frac{\sin(nx)}{n\ln n}+\sum_{n=N+1}^{\infty}\frac{\sin(nx)}{n\ln n}.
+\]
+前段利用 \(|\sin(nx)|\le nx\)，有
+\[
+\left|\sum_{n=2}^{N}\frac{\sin(nx)}{n\ln n}\right|\le x\sum_{n=2}^{N}\frac1{\ln n}=O\!\left(\frac{xN}{\ln N}\right)=O\!\left(\frac1{\ln N}\right)\longrightarrow0.
+\]
+其中 \(\sum_{n=2}^{N}1/\ln n=O(N/\ln N)\)：将求和拆成 \(n\le\sqrt N\) 与 \(n>\sqrt N\) 两段即可得到。
+
+另一方面，对任意 \(p\le q\)，几何和公式给出 \(\left|\sum_{n=p}^{q}\sin(nx)\right|\le1/|\sin(x/2)|\le C/x\)（当 \(x\) 充分小时）。由 Abel 变换，尾段绝对值至多为 \((C/x)b_{N+1}\)，即
+\[
+\left|\sum_{n=N+1}^{\infty}\frac{\sin(nx)}{n\ln n}\right|\le \frac{C}{x(N+1)\ln(N+1)}\le\frac{C}{\ln(N+1)}\longrightarrow0,
+\]
+因为 \(x(N+1)>1\)。两段均趋于零，故 \(f(x)\to0\)（\(x\to0^+\)）；由奇性，双侧极限也为零。又 \(f(0)=0\)，所以 \(f\) 在 \(x=0\) 处连续。
+\end{description}
+\end{document}

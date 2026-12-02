@@ -1,0 +1,145 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京科技大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）计算$n$阶行列式
+\[
+D_n=\begin{vmatrix}
+1&2&3&\cdots&n-1&n\\
+2&3&4&\cdots&n&1\\
+3&4&5&\cdots&1&2\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+n-1&n&1&\cdots&n-3&n-2\\
+n&1&2&\cdots&n-2&n-1
+\end{vmatrix}.
+\]
+
+\item[第 2 题] （15 分）二、（15分）设$\alpha_1=(1,2,0)^T$，$\alpha_2=(1,a+2,-3a)^T$，$\alpha_3=(-1,-b-2,a+2b)^T$，$\beta=(1,3,-3)^T$。试讨论当$a,b$为何值时：
+
+1. $\beta$不能由$\alpha_1,\alpha_2,\alpha_3$线性表出。
+
+2. $\beta$可由$\alpha_1,\alpha_2,\alpha_3$唯一的线性表示，并求出表示式。
+
+3. $\beta$可由$\alpha_1,\alpha_2,\alpha_3$线性表示，但表示式不唯一，并求出其一般表示式。
+
+\item[第 3 题] （15 分）三、（15分）设$\alpha$为3维单位列向量，$E$为3阶单位矩阵，求矩阵$E-\alpha\alpha^T$的秩。
+
+\item[第 4 题] （15 分）四、（15分）已知实对称矩阵
+\[
+A=\begin{pmatrix}2&2&-2\\2&5&-4\\-2&-4&5\end{pmatrix}.
+\]
+
+1. 若$tE+A$为正定矩阵，求$t$的取值范围。
+
+2. 求正交矩阵$Q$，使得$Q^TAQ$为对角矩阵。
+
+\item[第 5 题] （20 分）五、（20分）设$A$为$m\times n$实矩阵，令
+\[
+N(A)=\{X\in\mathbb R^n\mid AX=0\},\qquad R(A)=\{Y\in\mathbb R^m\mid\text{存在 }X\in\mathbb R^n\text{ 使得 }AX=Y\}.
+\]
+
+1. $N(A)$为$\mathbb R^n$的子空间，$R(A)$为$\mathbb R^m$的子空间。
+
+2. $N(A)^\perp=R(A^T)$，这里$N(A)^\perp$表示$N(A)$的正交补空间。
+
+\item[第 6 题] （20 分）六、（20分）设$A,B,C,D$是数域$P$上的两两可交换的$n$阶方阵，且$AC+BD=E_n$，这里$E_n$为$n$阶单位矩阵，记线性方程组$ABX=0$、$AX=0$和$BX=0$的解空间分别为$W,W_1,W_2$。证明：$W=W_1\oplus W_2$。
+
+\item[第 7 题] （25 分）七、（25分）设$D=\begin{pmatrix}A&C\\C^T&B\end{pmatrix}$为正定矩阵，其中$A,B$分别为$m$阶和$n$阶对称矩阵，$C$为$m\times n$矩阵，证明：$B-C^TA^{-1}C$为正定矩阵。
+
+\item[第 8 题] （10 分）八、（10分）设$p$为素数，$a$为整数，且$p^2\mid(a+1)$，判断多项式$f(x)=ax^p+px+1$在有理数域上是否可约，并给出理由。
+
+\item[第 9 题] （15 分）九、（15分）设$V$为复数域上的4维线性空间，$e_1,e_2,e_3,e_4$为$V$的一组基，令$\varphi$为$V$上的线性变换，且$\varphi$在基$e_1,e_2,e_3,e_4$下的矩阵为
+\[
+A=\begin{pmatrix}3&-1&1&-7\\-9&-3&-7&-1\\0&0&4&-8\\0&0&2&-4\end{pmatrix}.
+\]
+
+1. 求$V$的一组基$f_1,f_2,f_3,f_4$，使得$\varphi$在该组基下的矩阵为若尔当标准形矩阵。
+
+2. 求从基$e_1,e_2,e_3,e_4$到基$f_1,f_2,f_3,f_4$的过渡矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 这是左循环型行列式。令$\omega=\exp(2\pi i/n)$，循环矩阵的特征值为$\lambda_0=n(n+1)/2$，以及$\lambda_k=n/(\omega^k-1)$（$1\le k\le n-1$）。因此循环矩阵行列式为$(-1)^{n-1}\frac{n+1}{2}n^{n-1}$。题中矩阵由循环矩阵交换列指标$s$与$-s\pmod n$得到，该置换行列式为$(-1)^{\lfloor n/2\rfloor}$，故
+\[
+D_n=(-1)^{\lfloor n/2\rfloor}\frac{n+1}{2}n^{n-1}.
+\]
+
+\item[第 2 题] 令 \(c_i\) 为表示系数，\(A=(\alpha_1,\alpha_2,\alpha_3)\)。由 \(Ac=\beta\) 消去第一式，得到
+\[
+c_1+c_2-c_3=1,\qquad ac_2-bc_3=1,\qquad -3ac_2+(a+2b)c_3=-3.
+\]
+最后一式加上第二式的三倍，得 \((a-b)c_3=0\)。系数矩阵的行列式为 \(a(a-b)\)。
+
+
+1. 若$a\ne0$且$a\ne b$，$A$可逆，必可表示；若$a=0$，方程组不相容，故不能表示。若$a=b\ne0$，方程组相容。因此不能表示当且仅当$a=0$（$b$任意）。
+
+
+2. 唯一表示当且仅当$a\ne0$且$a\ne b$。解$Ac=\beta$得$c=((a-1)/a,1/a,0)^T$，故$\beta=\frac{a-1}{a}\alpha_1+\frac1a\alpha_2$。
+
+
+3. 表示不唯一当且仅当$a=b\ne0$。令$c_3=t$，则$c_1=(a-1)/a$、$c_2=t+1/a$，故一般表示为
+\[
+\beta=\frac{a-1}{a}\alpha_1+\left(t+\frac1a\right)\alpha_2+t\alpha_3,\qquad t\in\mathbb R.
+\]
+
+\item[第 3 题] 由于$\alpha^T\alpha=1$，矩阵$\alpha\alpha^T$是投影到$L(\alpha)$上的秩1投影矩阵。因此$E-\alpha\alpha^T$是投影到$L(\alpha)^\perp$上的矩阵，而$L(\alpha)^\perp$在$\mathbb R^3$中的维数为2，故$\operatorname{rank}(E-\alpha\alpha^T)=2$。
+
+\item[第 4 题] $A$的特征多项式为$\det(\lambda I-A)=(\lambda-1)^2(\lambda-10)$，特征值为$1,1,10$。
+
+
+1. $tE+A$的特征值为$t+1,t+1,t+10$，均为正当且仅当$t>-1$。
+
+
+2. 可取对应于特征值$1$的正交特征向量$v_1=(-2,1,0)^T$、$v_2=(2,4,5)^T$，对应于特征值$10$的特征向量$v_3=(-1,-2,2)^T$。单位化后令
+\[
+Q=\begin{pmatrix}-2/\sqrt5&2/(3\sqrt5)&-1/3\\1/\sqrt5&4/(3\sqrt5)&-2/3\\0&5/(3\sqrt5)&2/3\end{pmatrix},
+\]
+则$Q$正交且$Q^TAQ=\operatorname{diag}(1,1,10)$。
+
+\item[第 5 题] 1. 若$X_1,X_2\in N(A)$，则$A(X_1+X_2)=AX_1+AX_2=0$；对任意实数$c$，$A(cX_1)=cAX_1=0$，故$N(A)$为子空间。若$Y_1,Y_2\in R(A)$，存在$X_1,X_2$使$AX_1=Y_1,AX_2=Y_2$，于是$Y_1+Y_2=A(X_1+X_2)\in R(A)$，且$cY_1=A(cX_1)\in R(A)$，故$R(A)$为子空间。
+
+
+2. 若$y\in R(A^T)$，则存在$z$使$y=A^Tz$。对任意$x\in N(A)$，有$(y,x)=(A^Tz,x)=(z,Ax)=0$，故$R(A^T)\subseteq N(A)^\perp$。又由秩-零化度定理，$\dim N(A)^\perp=r(A)$，而$\dim R(A^T)=r(A^T)=r(A)$。包含且维数相等，故$N(A)^\perp=R(A^T)$。
+
+\item[第 6 题] 记$W=\ker(AB)$、$W_1=\ker A$、$W_2=\ker B$。显然$W_1,W_2\subseteq W$。若$X\in W$，则$ABX=0$且$X=(AC+BD)X=ACX+BDX$。由两两可交换，$B(ACX)=CABX=0$，故$ACX\in W_2$；同理$A(BDX)=DABX=0$，故$BDX\in W_1$。所以$W\subseteq W_1+W_2$，从而$W=W_1+W_2$。若$X\in W_1\cap W_2$，则$AX=BX=0$，于是$X=(AC+BD)X=CAX+DBX=0$。故$W_1\cap W_2=\{0\}$，因此$W=W_1\oplus W_2$。
+
+\item[第 7 题] 因$D$正定，取任意非零$y\in\mathbb R^n$，令$x=-A^{-1}Cy$。由于$y\ne0$，向量$(x^T,y^T)^T$非零，故
+\[
+\begin{pmatrix}x\\y\end{pmatrix}^TD\begin{pmatrix}x\\y\end{pmatrix}=x^TAx+2x^TCy+y^TBy>0.
+\]
+代入$x=-A^{-1}Cy$，并利用$A$对称，左端化为$y^T(B-C^TA^{-1}C)y$。这对任意非零$y$都为正，故$B-C^TA^{-1}C$正定。
+
+\item[第 8 题] 令$g(x)=f(x+1)=a(x+1)^p+p(x+1)+1$。由$p^2\mid(a+1)$，有$a\equiv-1\pmod p$，所以首项系数$a$不被$p$整除。对$1\le k\le p-1$，二项式系数$\binom pk$均被$p$整除，故$g(x)$除最高次项外的各项系数均被$p$整除。常数项$g(0)=a+p+1=(a+1)+p\equiv p\pmod{p^2}$，被$p$整除但不被$p^2$整除。由Eisenstein判别法，$g$在$\mathbb Q[x]$上不可约；平移不改变可约性，故$f$在$\mathbb Q[x]$上不可约。
+
+\item[第 9 题] 特征多项式为$\det(\lambda I-A)=\lambda^2(\lambda^2-18)$，特征值为$0,0,-3\sqrt2,3\sqrt2$。对$\lambda=0$，$\dim\ker A=1$、$\dim\ker A^2=2$，故零特征值对应一个2阶Jordan块。取
+\[
+f_1=(0,-5,2,1)^T,\quad f_2=(0,1/2,1/2,0)^T,
+\]
+则$Af_1=0$、$Af_2=f_1$。对$-3\sqrt2$及$3\sqrt2$分别可取特征向量
+\[
+f_3=(\sqrt2-1,3,0,0)^T,\quad f_4=(-(1+\sqrt2),3,0,0)^T.
+\]
+在基$(f_1,f_2,f_3,f_4)$下，若尔当标准形为
+\[
+J=\begin{pmatrix}0&1&0&0\\0&0&0&0\\0&0&-3\sqrt2&0\\0&0&0&3\sqrt2\end{pmatrix}.
+\]
+从基$e_1,e_2,e_3,e_4$到基$f_1,f_2,f_3,f_4$的过渡矩阵以$f_i$在旧基下的坐标为列，故
+\[
+P=\begin{pmatrix}0&0&\sqrt2-1&-(1+\sqrt2)\\-5&1/2&3&3\\2&1/2&0&0\\1&0&0&0\end{pmatrix},
+\]
+且$P^{-1}AP=J$。
+\end{description}
+\end{document}

@@ -1,0 +1,228 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 国防科技大学 2026 · 数分高代综合}
+\end{center}
+\noindent\textit{确认缺题或缺文（原题第4题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令
+\[
+D(x)=\begin{cases}1,&x\text{为有理数},\\0,&x\text{为无理数}\text{。}\end{cases}
+\]
+
+(1) 证明：\(D(x)\) 在实数范围内处处不存在极限。
+
+(2) 构造 \(f(x)\)，使其在 \(x=1\) 和 \(x=2\) 处连续，其余点处均不连续。
+
+\item[第 2 题] 已知 \(A^3=2E\)，\(B=A^2-2A+2E\)，求 \(B^{-1}\)。
+
+\item[第 3 题] 给定 \(P^3\) 的两组基
+\[
+\alpha_1=(1,0,1),\quad \alpha_2=(2,1,0),\quad \alpha_3=(1,1,1),
+\]
+\[
+\beta_1=(1,2,-1),\quad \beta_2=(2,2,-1),\quad \beta_3=(2,-1,-1)\text{。}
+\]
+线性变换 \(\sigma\) 满足 \(\sigma(\alpha_i)=\beta_i\)，\(i=1,2,3\)。
+
+(1) 求由基 \(\alpha_1,\alpha_2,\alpha_3\) 到 \(\beta_1,\beta_2,\beta_3\) 的过渡矩阵。
+
+(2) 写出 \(\sigma\) 在基 \(\alpha_1,\alpha_2,\alpha_3\) 下的矩阵。
+
+\item[第 5 题] 计算
+\[
+\iint_D\left|(x-1)^2+(y-1)^2-1\right|\,dx\,dy\text{，}
+\]
+其中 \(D=\{(x,y):x^2+y^2\le9\}\)。
+
+\item[第 6 题] 令
+\[
+A=\begin{pmatrix}1&-3&1\\2&1&0\\3&1&1\end{pmatrix}\text{。}
+\]
+
+(1) 证明：\(A\) 在有理数域上不可以对角化。
+
+(2) 证明：\(A\) 在复数域上可以对角化。
+
+\item[第 7 题] 设 \(f(x)=x^m\)，其中 \(m\) 为大于 2 的正整数。证明：\(f(x)\) 在 \([0,+\infty)\) 上不一致连续。
+
+\item[第 8 题] 设 \(f(x)\) 在 \([0,1]\) 上连续可导，且 \(f(0)=0\)。证明：
+\[
+\int_0^1|f(x)f'(x)|\,dx\le\frac12\int_0^1[f'(x)]^2\,dx\text{。}
+\]
+
+\item[第 9 题] 证明：
+\[
+a_n=\sum_{k=1}^n\frac{1}{n+k}
+\]
+收敛。
+
+\item[第 10 题] 设 \(n\) 阶实对称矩阵 \(A\) 的全部特征值按大小顺序排列为 \(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n\)。证明：
+\[
+\max_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_1,\qquad \min_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_n\text{。}
+\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 任取 \(x_0\in\mathbb R\)。由于有理数和无理数在实数集中都稠密，可分别取有理数列 \(r_n\to x_0\) 和无理数列 \(s_n\to x_0\)。于是 \(D(r_n)=1\)，而 \(D(s_n)=0\)。若 \(\lim_{x\to x_0}D(x)\) 存在，则沿任意趋于 \(x_0\) 的数列，函数值都应趋于同一个极限；上述两列函数值的极限不同，矛盾。因此 \(D\) 在每个 \(x_0\in\mathbb R\) 处都不存在极限。
+
+
+(2) 取
+\[
+f(x)=(x-1)(x-2)D(x).
+\]
+因为 \(f(1)=f(2)=0\)，且 \(0\le D(x)\le1\)，所以
+\[
+|f(x)|\le |x-1||x-2|\longrightarrow 0\quad(x\to1),
+\qquad
+|f(x)|\le |x-1||x-2|\longrightarrow 0\quad(x\to2).
+\]
+故 \(f\) 在 \(x=1\) 和 \(x=2\) 处连续。
+
+任取 \(x_0\ne1,2\)，令 \(c=(x_0-1)(x_0-2)\ne0\)。取有理数列 \(r_n\to x_0\) 与无理数列 \(s_n\to x_0\)，则
+\[
+f(r_n)=(r_n-1)(r_n-2)\longrightarrow c,
+\qquad f(s_n)=0\longrightarrow0.
+\]
+由于 \(c\ne0\)，这两列函数值的极限不同，故 \(f\) 在 \(x_0\) 处不连续。因此该函数恰在 \(x=1,2\) 处连续。
+
+\item[第 2 题] 令 \(C=A^2+3A+4E\)。展开得
+\[
+BC=(A^2-2A+2E)(A^2+3A+4E)=A^4+A^3-2A+8E\text{。}
+\]
+由 \(A^3=2E\) 可得 \(A^4=2A\)，故 \(BC=2A+2E-2A+8E=10E\)。由于 \(B\) 与 \(C\) 都是 \(A\) 的多项式，故 \(CB=BC=10E\)。在通常实数或复数矩阵范围内，\(B\) 可逆，且
+\[
+B^{-1}=\frac{1}{10}C=\frac{1}{10}A^2+\frac{3}{10}A+\frac{2}{5}E\text{。}
+\]
+
+\item[第 3 题] 将基向量按列组成基矩阵 \(P_\alpha\) 和 \(P_\beta\)：\(P_\alpha=\begin{pmatrix}1&2&1\\0&1&1\\1&0&1\end{pmatrix}\)，\(P_\beta=\begin{pmatrix}1&2&2\\2&2&-1\\-1&-1&-1\end{pmatrix}\)。二者行列式分别为 2 和 3，故均可逆。
+
+
+(1) 采用约定 \([v]_\beta=T_{\alpha\to\beta}[v]_\alpha\)。由 \(v=P_\alpha[v]_\alpha=P_\beta[v]_\beta\)，得 \(T_{\alpha\to\beta}=P_\beta^{-1}P_\alpha\)，所以
+\[T_{\alpha\to\beta}=\begin{pmatrix}-3&-2&-3\\ \frac83&\frac73&3\\ -\frac23&-\frac13&-1\end{pmatrix}.\]
+
+
+(2) 矩阵 \([\sigma]_\alpha\) 的第 \(i\) 列是 \([\sigma(\alpha_i)]_\alpha=[\beta_i]_\alpha\)，故 \([\sigma]_\alpha=P_\alpha^{-1}P_\beta\)，从而
+\[[\sigma]_\alpha=\begin{pmatrix}-2&-\frac32&\frac32\\ 1&\frac32&\frac32\\ 1&\frac12&-\frac52\end{pmatrix}.\] 为避免“过渡矩阵”方向混淆，若采用常见的基组关系 \((\beta_1,\beta_2,\beta_3)=(\alpha_1,\alpha_2,\alpha_3)C\)，则 \(C=P_\alpha^{-1}P_\beta\)，即第(2)问所列矩阵；坐标满足 \([v]_\alpha=C[v]_\beta\)。上面第(1)问采用的是反向坐标变换约定 \([v]_\beta=T[v]_\alpha\)，因此 \(T=C^{-1}\)。两种矩阵互逆，已明确各自约定，不将两个方向混同。
+
+\item[第 5 题] 令 \(\rho^2=(x-1)^2+(y-1)^2\)，则被积函数为 \(|\rho^2-1|\)。圆盘 \(\rho\le1\) 完全包含在 \(D\) 内，因为其上任一点到原点的距离至多为 \(\sqrt2+1<3\)。
+
+先计算不取绝对值的积分：
+\[
+\iint_D(\rho^2-1)\,dA
+=\iint_D(x^2+y^2-2x-2y+1)\,dA.
+\]
+由对称性，\(\iint_Dx\,dA=\iint_Dy\,dA=0\)，且
+\[
+\iint_D(x^2+y^2)\,dA=\int_0^{2\pi}\int_0^3r^3\,dr\,d\theta=\frac{81\pi}{2},
+\qquad \operatorname{area}(D)=9\pi.
+\]
+因此该积分为 \(\frac{81\pi}{2}+9\pi=\frac{99\pi}{2}\)。在 \(\rho<1\) 内，\(\rho^2-1<0\)，取绝对值需增加
+\[
+2\iint_{\rho\le1}(1-\rho^2)\,dA
+=2\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta=\pi.
+\]
+故原积分为 \(\boxed{\frac{101\pi}{2}}\)。
+
+\item[第 6 题] 先计算特征多项式：
+\[
+\chi_A(\lambda)=\det(\lambda I-A)=(\lambda-1)^3+3(\lambda-1)-2=\lambda^3-3\lambda^2+6\lambda-6\text{。}
+\]
+
+
+(1) 若 \(A\) 在有理数域上可对角化，则它相似于一个有理数域上的对角矩阵，故其特征多项式须在有理数域上分解为一次因式，特别是须有有理根。由有理根判别法，有理根只能是 \(\pm1,\pm2,\pm3,\pm6\)。代入得
+\[
+\begin{array}{c|rrrrrrrr}
+\lambda&1&2&3&6&-1&-2&-3&-6\\\hline
+\chi_A(\lambda)&-2&2&12&138&-16&-38&-78&-366
+\end{array}
+\]
+这些值均不为零，因此 \(\chi_A\) 没有有理根，\(A\) 不可能在有理数域上对角化。
+
+
+(2) 求导得
+\[
+\chi'_A(\lambda)=3\bigl((\lambda-1)^2+1\bigr)\text{。}
+\]
+令 \(\mu=\lambda-1\)，则 \(\chi_A(\lambda)=\mu^3+3\mu-2\)，而 \(\chi'_A(\lambda)=3(\mu^2+1)\)。导数的根为 \(\mu=\pm i\)；在这些点，\(\chi_A=2\mu-2\)，分别为 \(2i-2\) 和 \(-2i-2\)，均不为零。因此 \(\chi_A\) 与其导数没有公共根，特征多项式没有重根。它在复数域上有三个互异根，故 \(A\) 有三个互异复特征值，从而在复数域上可对角化。
+
+\item[第 7 题] 取正整数列 \(x_n=n\)，\(y_n=n+\frac{1}{n^{m-1}}\)。则
+\[
+|y_n-x_n|=\frac{1}{n^{m-1}}\longrightarrow 0.
+\]
+由拉格朗日中值定理，存在 \(\xi_n\in(x_n,y_n)\)，使得
+\[
+f(y_n)-f(x_n)=m\xi_n^{m-1}(y_n-x_n).
+\]
+因 \(\xi_n>n\) 且 \(m-1>0\)，有
+\[
+f(y_n)-f(x_n)>mn^{m-1}\cdot\frac{1}{n^{m-1}}=m.
+\]
+因此，尽管 \(|y_n-x_n|\to0\)，函数值差始终大于 \(m\)，不趋于零。这与一致连续性要求输入差趋于零时函数值差也趋于零矛盾，故 \(f(x)=x^m\) 在 \([0,+\infty)\) 上不一致连续。
+
+\item[第 8 题] 由微积分基本定理，对任意 \(x\in[0,1]\)，
+\[
+f(x)=\int_0^x f'(t)\,dt,
+\qquad |f(x)|\le \int_0^x |f'(t)|\,dt\text{。}
+\]
+令 \(g(x)=|f'(x)|\)，\(G(x)=\int_0^x g(t)\,dt\)。因 \(f'\) 连续，\(G'(x)=g(x)\)，故
+\[
+\int_0^1|f(x)f'(x)|\,dx
+\le \int_0^1G(x)g(x)\,dx
+=\int_0^1G(x)G'(x)\,dx
+=\frac12G(1)^2\text{。}
+\]
+再由柯西-施瓦茨不等式，
+\[
+G(1)^2=\left(\int_0^1|f'(t)|\,dt\right)^2
+\le \left(\int_0^1 1^2\,dt\right)\left(\int_0^1[f'(t)]^2\,dt\right)
+=\int_0^1[f'(t)]^2\,dt\text{。}
+\]
+因此
+\[
+\int_0^1|f(x)f'(x)|\,dx\le\frac12\int_0^1[f'(x)]^2\,dx\text{。}
+\]
+
+\item[第 9 题] 将通项和改写为
+\[
+a_n=\sum_{k=1}^n\frac{1}{n+k}
+=\frac1n\sum_{k=1}^n\frac{1}{1+k/n}\text{。}
+\]
+令 \(\varphi(x)=\frac{1}{1+x}\)。它在 \([0,1]\) 上连续，因此上式是 \(\varphi\) 在 \([0,1]\) 上的右端点黎曼和。于是
+\[
+\lim_{n\to\infty}a_n=\int_0^1\frac{dx}{1+x}=\ln 2\text{。}
+\]
+故 \(\{a_n\}\) 收敛，极限为 \(\ln 2\)。
+
+\item[第 10 题] 由实对称矩阵的谱定理，存在正交矩阵 \(Q\)，使得
+\[
+Q^TAQ=\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_n)\text{。}
+\]
+对任意 \(x\ne0\)，令 \(y=Q^Tx\)。由于 \(Q\) 正交，\(x^Tx=y^Ty>0\)，且
+\[
+\frac{x^TAx}{x^Tx}
+=\frac{y^T(Q^TAQ)y}{y^Ty}
+=\frac{\sum_{i=1}^n\lambda_i y_i^2}{\sum_{i=1}^n y_i^2}\text{。}
+\]
+右侧是特征值的加权平均，权重 \(y_i^2/\sum_{j=1}^n y_j^2\) 非负且总和为 1。因此
+\[
+\lambda_n\le \frac{x^TAx}{x^Tx}\le \lambda_1\text{。}
+\]
+令 \(y=e_1\)（即取 \(x=Qe_1\)），商值为 \(\lambda_1\)；令 \(y=e_n\)（即取 \(x=Qe_n\)），商值为 \(\lambda_n\)。故
+\[
+\max_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_1\text{，}\qquad
+\min_{x\ne0}\frac{x^TAx}{x^Tx}=\lambda_n\text{。}
+\]
+\end{description}
+\end{document}

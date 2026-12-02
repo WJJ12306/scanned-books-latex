@@ -1,0 +1,201 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle \lim_{n\to\infty}\left(\frac{1}{\ln(n+1)-\ln n}-n\right)\)。
+
+\item[第 2 题] 求极限 \(\displaystyle \lim_{x\to0}\left(\frac{\cos x}{\cos 2x}\right)^{\frac1{\ln(1+x^2)}}\)。
+
+\item[第 3 题] 计算积分 \(\displaystyle \int_{-\pi}^{\pi}\sin 2x\bigl(\cos(x^2)+e^x\bigr)\,dx\)。
+
+\item[第 4 题] 设 \(F\) 有二阶连续偏导数，且在所讨论点 \(F_3(x,x+y,x+y+z)\ne 0\)，由 \(F(x,x+y,x+y+z)=0\) 确定隐函数 \(z=f(x,y)\)，求 \(\displaystyle\frac{\partial^2 z}{\partial x^2}\)。
+
+\item[第 5 题] 计算 \(\displaystyle\iiint_V(x^2+y^2+z^{1/2})\,dx\,dy\,dz\)，其中 \(V\) 是由 \(z=y\)、\(z=0\) 绕 \(z\) 轴旋转一周的曲面与 \(z=1\) 所围成的区域。
+
+\item[第 6 题] 求 \(f(x,y)=x^2y(4-x-y)\) 在由 \(x\) 轴、\(y\) 轴与 \(x+y=6\) 所围区域 \(D\) 中的最大值与最小值。
+
+\item[第 7 题] 设 \(f(x)\) 在 \(( -\infty,a)\) 上连续，且
+\[
+\lim_{x\to-\infty}f(x),\qquad \lim_{x\to a^-}f(x)
+\]
+都存在。证明：\(f(x)\) 在 \(( -\infty,a)\) 上一致连续。
+
+\item[第 8 题] 设 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上可导，且存在 \(\xi\in(a,b)\)，满足 \(f'(\xi)=0\)。证明：存在 \(\eta\in(a,b)\)，使得 \(f'(\eta)-f(\eta)+f(a)=0\)。
+
+\item[第 9 题] 设 \(f(x)\) 在 \([a,b]\) 上连续，且对任意 \(x\in(a,b)\)，有 \(f(x)>f(a)=f(b)\)。证明：存在 \(\xi\in(a,b)\)，使得 \(\displaystyle\frac{\int_a^\xi f(x)\,dx}{\xi-a}=\frac{\int_\xi^b f(x)\,dx}{b-\xi}\)。
+
+\item[第 10 题] 设 \(\displaystyle f(x)=\sum_{n=2}^{\infty}\frac1{n^x},\quad x\in(1,+\infty)\)，常数 \(a>1\)。判断 \(\displaystyle\int_a^{+\infty}f(x)\,dx\) 的敛散性并证明。
+
+\item[第 11 题] 设 \(f(x)\) 在 \([a,b]\) 上有连续的导函数，记 \(\displaystyle J=\frac1{b-a}\int_a^b f(x)\,dx\)。证明：\(\displaystyle\frac1{b-a}\int_a^b|f(x)-J|\,dx\le\int_a^b|f'(x)|\,dx\)。
+
+\item[第 12 题] 证明：含参量积分 \(\displaystyle\int_0^{+\infty}\frac{y\cos(xy)}{1+y^2}\,dy\) 在 \((0,+\infty)\) 上不一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=1/n\)，则 \(t\to0^+\)，且 \(\ln(n+1)-\ln n=\ln(1+t)\)。因此原极限为
+\[
+\lim_{t\to0^+}\left(\frac{1}{\ln(1+t)}-\frac1t\right).
+\]
+由 \(\ln(1+t)=t-\frac{t^2}{2}+O(t^3)=t\bigl(1-\frac t2+O(t^2)\bigr)\)，可得
+\[
+\frac{1}{\ln(1+t)}=\frac1t\bigl(1+\frac t2+O(t^2)\bigr)=\frac1t+\frac12+O(t).
+\]
+故所求极限为 \(\boxed{\frac12}\)。
+
+\item[第 2 题] 令 \(F(x)=\left(\frac{\cos x}{\cos 2x}\right)^{\frac{1}{\ln(1+x^2)}}\)。当 \(x\) 充分接近 \(0\) 且 \(x\ne 0\) 时，\(\cos x>0\)、\(\cos 2x>0\)，故 \(F(x)>0\)，可以取对数。利用 \(\ln(\cos u)=-\frac{u^2}{2}+O(u^4)\ (u\to0)\)，得
+\[
+\ln(\cos x)-\ln(\cos 2x)=\left(-\frac{x^2}{2}+O(x^4)\right)-\left(-2x^2+O(x^4)\right)=\frac{3}{2}x^2+O(x^4).
+\]
+又 \(\ln(1+x^2)=x^2+O(x^4)\)，因此
+\[
+\lim_{x\to0}\ln F(x)=\lim_{x\to0}\frac{\ln(\cos x)-\ln(\cos 2x)}{\ln(1+x^2)}=\frac{3}{2}.
+\]
+由指数函数的连续性，原极限为 \(\displaystyle e^{3/2}\)。
+
+\item[第 3 题] 将积分拆开：\[\int_{-\pi}^{\pi}\sin 2x\cos(x^2)\,dx+\int_{-\pi}^{\pi}e^x\sin 2x\,dx.\]因为 \(\sin 2x\) 是奇函数，\(\cos(x^2)\) 是偶函数，第一项的被积函数为奇函数，故第一项等于 \(0\)。又\[\int e^x\sin 2x\,dx=\frac{e^x(\sin 2x-2\cos 2x)}{5}+C.\]因此第二项为\[\left.\frac{e^x(\sin 2x-2\cos 2x)}{5}\right|_{-\pi}^{\pi}=-\frac{2}{5}\bigl(e^\pi-e^{-\pi}\bigr),\]所以原积分为 \(-\frac{2}{5}(e^\pi-e^{-\pi})\)。
+
+\item[第 4 题] 记 \(H(x,y,z)=F(x,x+y,x+y+z)\)，并约定下列 \(F_i,F_{ij}\) 均在 \((x,x+y,x+y+z)\) 处取值。固定 \(y\)，有 \(H_x=F_1+F_2+F_3\)、\(H_z=F_3\)。由 \(H(x,y,z(x,y))=0\) 得
+\[
+z_x=-\frac{H_x}{H_z}=-\frac{F_1+F_2+F_3}{F_3}.
+\]
+再次对 \(H_x+H_z z_x=0\) 关于 \(x\) 求导，得
+\[
+H_{xx}+2H_{xz}z_x+H_{zz}z_x^2+H_z z_{xx}=0.
+\]
+链式法则给出
+\[
+H_{xx}=F_{11}+F_{22}+F_{33}+2F_{12}+2F_{13}+2F_{23},\qquad H_{xz}=F_{13}+F_{23}+F_{33},\qquad H_{zz}=F_{33}.
+\]
+因此，令 \(q=-\dfrac{F_1+F_2+F_3}{F_3}\)，所求为
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \boxed{\displaystyle z_{xx}=-\frac{F_{11}+F_{22}+F_{33}+2F_{12}+2F_{13}+2F_{23}+2(F_{13}+F_{23}+F_{33})q+F_{33}q^2}{F_3}},\qquad q=-\frac{F_1+F_2+F_3}{F_3}.\)}\]
+
+
+\item[第 5 题] 绕 \(z\) 轴旋转后，圆锥面满足 \(r=z\)。在平面 \(z=0\) 与 \(z=1\) 之间，区域为 \(0\le z\le1\)、\(0\le r\le z\)、\(0\le\theta\le2\pi\)。采用柱坐标，\(x^2+y^2=r^2\)，且 \(dV=r\,dr\,d\theta\,dz\)。因此
+\[
+\begin{aligned}
+\iiint_V(x^2+y^2+z^{1/2})\,dV
+&=\int_0^{2\pi}\int_0^1\int_0^z(r^2+z^{1/2})r\,dr\,dz\,d\theta\\
+&=2\pi\int_0^1\left(\frac{z^4}{4}+\frac{z^{5/2}}{2}\right)dz\\
+&=2\pi\left(\frac1{20}+\frac17\right)
+=\frac{27\pi}{70}.
+\end{aligned}
+\]
+
+\item[第 6 题] 区域 \(D=\{(x,y):x\ge 0,\ y\ge 0,\ x+y\le 6\}\) 为闭有界区域，且 \(f\) 连续，故最大值与最小值均存在。
+
+先考察内部驻点。\[
+f_x=xy(8-3x-2y),\qquad f_y=x^2(4-x-2y).
+\]
+在区域内部 \(x,y>0\)，驻点满足
+\[
+8-3x-2y=0,\qquad 4-x-2y=0,
+\]
+解得 \((x,y)=(2,1)\)，且 \(f(2,1)=4\)。
+
+边界上，若 \(x=0\) 或 \(y=0\)，则 \(f=0\)。在边 \(x+y=6\) 上，令 \(y=6-x\)，其中 \(0\le x\le 6\)，则
+\[
+f(x,6-x)=-2x^2(6-x).
+\]
+令 \(\phi(x)=x^2(6-x)\)，则 \(\phi'(x)=3x(4-x)\)，故 \(\phi\) 在 \([0,6]\) 上的最大值为 \(\phi(4)=32\)。因此该边上的最小值为 \(-64\)，在 \((4,2)\) 处取得；该边上的最大值为 \(0\)。
+
+比较内部驻点与边界上的候选值，得到 \(\max_D f=4\)，在 \((2,1)\) 处取得；\(\min_D f=-64\)，在 \((4,2)\) 处取得。
+
+\item[第 7 题] 记
+\[
+\lim_{x\to-\infty}f(x)=A,\qquad \lim_{x\to a^-}f(x)=B.
+\]
+任取 \(\varepsilon>0\)。由左端极限存在，可取 \(M<a\)，使得当 \(x\le M\) 时，\(|f(x)-A|<\varepsilon/2\)；由右端极限存在，可取 \(N<a\)，使得当 \(N\le x<a\) 时，\(|f(x)-B|<\varepsilon/2\)。必要时将 \(M\) 取得充分小、将 \(N\) 取得充分接近 \(a\)，使得 \(M+2<N<a\)。于是当 \(x,y\le M\) 时，\(|f(x)-f(y)|<\varepsilon\)；当 \(N\le x,y<a\) 时，也有 \(|f(x)-f(y)|<\varepsilon\)。
+
+令 \(\rho=(a-N)/2>0\)。由于 \(N+\rho=(a+N)/2<a\)，函数 \(f\) 在紧区间 \([M-1,N+\rho]\) 上连续，故在该区间上一致连续。因此存在 \(\delta_1>0\)，使得当 \(s,t\in[M-1,N+\rho]\) 且 \(|s-t|<\delta_1\) 时，\(|f(s)-f(t)|<\varepsilon\)。取
+\[
+\delta=\min\{1,\rho,\delta_1\}>0.
+\]
+任取 \(x,y\in(-\infty,a)\)，满足 \(|x-y|<\delta\)，不妨设 \(x\le y\)。若 \(y\le M\)，则由左端估计得 \(|f(x)-f(y)|<\varepsilon\)；若 \(x\ge N\)，则由右端估计得 \(|f(x)-f(y)|<\varepsilon\)。剩下的情形是 \(y>M\) 且 \(x<N\)。由 \(|x-y|<\delta\le1\) 得 \(x>y-1>M-1\)；又由 \(|x-y|<\delta\le\rho\) 及 \(x<N\) 得 \(y<x+\rho<N+\rho\)。因此 \(x,y\in[M-1,N+\rho]\)，从而 \(|f(x)-f(y)|<\varepsilon\)。综上，\(f\) 在 \(( -\infty,a)\) 上一致连续。
+
+\item[第 8 题] 令 \(g(x)=f(x)-f(a)\)，并设 \(h(x)=e^{-x}g(x)\)。则 \(h\) 在 \([a,b]\) 上连续、在 \((a,b)\) 上可导，且 \(h(a)=0\)。有
+\[
+h'(x)=e^{-x}\bigl(g'(x)-g(x)\bigr)=e^{-x}\bigl(f'(x)-f(x)+f(a)\bigr).
+\]
+因此只需证明存在 \(\eta\in(a,b)\) 使 \(h'(\eta)=0\)。
+
+由 \(f'(\xi)=0\)，有 \(h'(\xi)=-e^{-\xi}g(\xi)\)。若 \(g(\xi)=0\)，则 \(h'(\xi)=0\)，取 \(\eta=\xi\) 即可。
+
+若 \(g(\xi)>0\)，则 \(h(\xi)>0\) 且 \(h'(\xi)<0\)。由导数定义，存在 \(t\in(a,\xi)\) 使 \(h(t)>h(\xi)>0=h(a)\)。故 \(h\) 在 \([a,\xi]\) 上取得的最大值不能在端点处取得，而在某个 \(\eta\in(a,\xi)\) 处取得。由 Fermat 定理，\(h'(\eta)=0\)。
+
+若 \(g(\xi)<0\)，则 \(h(\xi)<0\) 且 \(h'(\xi)>0\)。同理，存在 \(t\in(a,\xi)\) 使 \(h(t)<h(\xi)<0=h(a)\)。于是 \(h\) 在 \([a,\xi]\) 上取得的最小值在某个内点 \(\eta\in(a,\xi)\) 处取得，故 \(h'(\eta)=0\)。
+
+综上，存在 \(\eta\in(a,b)\) 使 \(0=h'(\eta)=e^{-\eta}\bigl(f'(\eta)-f(\eta)+f(a)\bigr)\)。因 \(e^{-\eta}>0\)，所求结论成立。
+
+\item[第 9 题] 记 \(m=f(a)=f(b)\)，并对 \(\xi\in(a,b)\) 定义
+\[
+L(\xi)=\frac{1}{\xi-a}\int_a^\xi f(x)\,dx,\qquad R(\xi)=\frac{1}{b-\xi}\int_\xi^b f(x)\,dx.
+\]
+积分上限函数连续，故 \(L,R\) 在 \((a,b)\) 上连续。由 \(f(x)>m\) 对所有 \(x\in(a,b)\) 成立且 \(f\) 连续，有
+\[
+\int_a^b f(x)\,dx>m(b-a).
+\]
+当 \(\xi\to a^+\) 时，\(L(\xi)\to m\)，而 \(R(\xi)\to\frac{1}{b-a}\int_a^b f(x)\,dx>m\)，所以 \(L(\xi)-R(\xi)<0\) 在充分靠近 \(a\) 处成立。类似地，当 \(\xi\to b^-\) 时，\(R(\xi)\to m\)，而 \(L(\xi)\to\frac{1}{b-a}\int_a^b f(x)\,dx>m\)，所以 \(L(\xi)-R(\xi)>0\) 在充分靠近 \(b\) 处成立。取这两处分别为 \(\xi_1,\xi_2\)，并令其满足 \(a<\xi_1<\xi_2<b\)。由连续函数 \(L-R\) 的介值定理，存在 \(\xi\in(\xi_1,\xi_2)\subset(a,b)\) 使 \(L(\xi)-R(\xi)=0\)，即得所证。
+
+\item[第 10 题] 对每个 \(n\ge2\)，函数 \(x\mapsto n^{-x}\) 在 \([a,+\infty)\) 上非负且可测，而 \(f(x)=\sum_{n=2}^{\infty}n^{-x}\)。由 Tonelli 定理，
+\[
+\int_a^{+\infty}f(x)\,dx
+=\sum_{n=2}^{\infty}\int_a^{+\infty}n^{-x}\,dx.
+\]
+逐项计算得
+\[
+\int_a^{+\infty}n^{-x}\,dx=\frac{n^{-a}}{\ln n}.
+\]
+又因 \(a>1\)，对所有 \(n\ge2\)，有
+\[
+0<\frac{n^{-a}}{\ln n}\le\frac{n^{-a}}{\ln 2},
+\]
+而 \(\sum_{n=2}^{\infty}n^{-a}\) 收敛，故比较判别法表明 \(\sum_{n=2}^{\infty}\frac{n^{-a}}{\ln n}\) 收敛。因此该广义积分收敛，且
+\[
+\int_a^{+\infty}f(x)\,dx=\sum_{n=2}^{\infty}\frac{1}{n^a\ln n}.
+\]
+
+\item[第 11 题] 对任意固定的 \(x\in[a,b]\)，由 \(J\) 的定义及积分三角不等式，
+\[
+|f(x)-J|=\left|\frac1{b-a}\int_a^b(f(x)-f(t))\,dt\right|\le\frac1{b-a}\int_a^b|f(x)-f(t)|\,dt.
+\]
+由微积分基本定理，对任意 \(x,t\in[a,b]\)，
+\[
+|f(x)-f(t)|=\left|\int_t^x f'(s)\,ds\right|\le\int_{\min\{x,t\}}^{\max\{x,t\}}|f'(s)|\,ds\le\int_a^b|f'(s)|\,ds.
+\]
+因此对每个 \(x\in[a,b]\)，有 \(|f(x)-J|\le\int_a^b|f'(s)|\,ds\)。两边对 \(x\) 积分并除以 \(b-a\)，即得
+\[
+\frac1{b-a}\int_a^b|f(x)-J|\,dx\le\frac1{b-a}\int_a^b\left(\int_a^b|f'(s)|\,ds\right)dx=\int_a^b|f'(s)|\,ds.
+\]
+
+\item[第 12 题] 先证对每个固定的 \(x>0\)，该反常积分收敛。函数 \(y/(1+y^2)\) 在 \(y\ge 1\) 时单调递减并趋于 0，而 \(\int_0^T\cos(xy)\,dy=\sin(xT)/x\) 关于 \(T\) 有界，故由 Dirichlet 判别法，积分在无穷远处收敛；在有限区间上被积函数连续。
+
+下面用一致 Cauchy 准则证明不一致收敛。取 \(\alpha=\pi/6\)、\(\beta=\pi/3\)，并令
+\[
+ c=\int_\alpha^\beta\frac{\cos t}{t}\,dt>0,
+\]
+因为 \(\cos t>0\) 于 \([\alpha,\beta]\)。当 \(x\to0^+\) 时，\(t\cos t/(x^2+t^2)\) 在该闭区间上一致趋于 \(\cos t/t\)，因此存在 \(x_0>0\)，使得 \(0<x<x_0\) 时
+\[
+\int_\alpha^\beta\frac{t\cos t}{x^2+t^2}\,dt>\frac c2.
+\]
+任给 \(A>0\)，取足够大的正整数 \(N\)，使 \(N\ge A\) 且 \(\alpha/N<x_0\)，令 \(x=\alpha/N\)、\(C=N\)、\(D=2N\)。则 \(D>C\ge A\)。作换元 \(t=xy\)，可得
+\[
+\int_C^D\frac{y\cos(xy)}{1+y^2}\,dy
+=\int_\alpha^\beta\frac{t\cos t}{x^2+t^2}\,dt>\frac c2.
+\]
+因此，无论尾端起点 \(A\) 取得多大，都能找到 \(D>C\ge A\) 及 \(x>0\)，使尾积分的绝对值大于固定正数 \(c/2\)。一致 Cauchy 准则不成立，故该含参量积分在 \((0,+\infty)\) 上不一致收敛。
+\end{description}
+\end{document}

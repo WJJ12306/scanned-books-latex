@@ -1,0 +1,149 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：$\displaystyle \lim_{n\to\infty}\frac{1^5+2^5+\cdots+n^5}{n^6}$。
+
+\item[第 2 题] 求级数：$\displaystyle \sum_{n=1}^{\infty}\frac{n}{(n+1)!}$。
+
+\item[第 3 题] 设 $\Omega$ 为圆柱面 $x^2+y^2=1$ 在 $0\le z\le1$ 的部分，求 $\displaystyle \iint_{\Omega}\frac{dS}{\sqrt{x^2+y^2+z^2}}$。
+
+\item[第 4 题] 求 $\displaystyle I(x)=\int_0^{+\infty}e^{-t^2}\cos(2xt)\,dt$，$x\in(-\infty,+\infty)$。
+
+\item[第 5 题] 求证：$\displaystyle \sum_{n=1}^{\infty}(-1)^n\frac{x^2+n}{n^2}$ 在 $x\in[a,b]$ 上一致收敛，但对任意的 $x$ 都不绝对收敛。
+
+\item[第 6 题] 设 $T\in(0,+\infty)$，$g(s)$ 为非负连续函数。存在 $b,\tau>0$，使任意长度为 $\tau$ 的区间上都有 $\displaystyle \frac1\tau\int_u^{u+\tau}g(s)\,ds<b$。求证：对任意正数 $a$ 与 $0<t<T$，有 $\displaystyle \int_0^t e^{-a(t-s)}g(s)\,ds\le\frac{b\tau}{1-e^{-a\tau}}$。
+
+\item[第 7 题] $y=f(x)$ 为 $[a,b]$ 上严格单调递增的连续函数，$f(a)=\alpha$，$f(b)=\beta$。证明：$f(x)$ 的值域为 $[\alpha,\beta]$，且 $x=f^{-1}(y)$ 为连续函数。
+
+\item[第 8 题] 曲面 $\Omega:x^4+y^4+z^4=1$ 所围区域的体积为 $V$。求证：$\displaystyle V=\frac13\iint_\Omega\frac{dS}{\sqrt{x^6+y^6+z^6}}$。
+
+\item[第 9 题] 设 $f\in C^2[a,b]$，$f_x(a)=f_x(b)=0$。证明：$\displaystyle \int_a^b|f_x|^6\,dx\le25\int_a^b|f_x|^2|f_{xx}|^2\,dx\cdot\left(\max_{a\le x\le b}|f(x)|\right)^2$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将原式写成 Riemann 和：\[
+\frac{1^5+2^5+\cdots+n^5}{n^6}
+=\frac1n\sum_{k=1}^n\left(\frac{k}{n}\right)^5.
+\]
+由于 \(x^5\) 在 \([0,1]\) 上连续，该和趋于 \(\int_0^1 x^5\,dx=\frac16\)。因此，所求极限为 \(\boxed{\frac16}\)。
+
+\item[第 2 题] 利用 $n=(n+1)-1$，可得
+\[
+\frac{n}{(n+1)!}=\frac{n+1}{(n+1)!}-\frac{1}{(n+1)!}=\frac{1}{n!}-\frac{1}{(n+1)!}.
+\]
+因此，部分和为
+\[
+S_N=\sum_{n=1}^{N}\left(\frac{1}{n!}-\frac{1}{(n+1)!}\right)=1-\frac{1}{(N+1)!}.
+\]
+令 $N\to\infty$，得到
+\[
+\sum_{n=1}^{\infty}\frac{n}{(n+1)!}=1.
+\]
+
+\item[第 3 题] 取参数化 $\mathbf r(\theta,z)=(\cos\theta,\sin\theta,z)$，其中 $0\le\theta\le2\pi$、$0\le z\le1$。有 $\mathbf r_\theta=(-\sin\theta,\cos\theta,0)$、$\mathbf r_z=(0,0,1)$，故 $|\mathbf r_\theta\times\mathbf r_z|=1$，即 $dS=d\theta\,dz$。在圆柱面上 $x^2+y^2+z^2=1+z^2$，因此
+\[
+\iint_\Omega\frac{dS}{\sqrt{x^2+y^2+z^2}}
+=\int_0^{2\pi}\int_0^1\frac{dz\,d\theta}{\sqrt{1+z^2}}
+=2\pi\left[\ln\left(z+\sqrt{1+z^2}\right)\right]_0^1
+=2\pi\ln(1+\sqrt2).
+\]
+
+\item[第 4 题] 对任意有界闭区间上的 $x$，被积函数关于 $x$ 的导数满足 $\left|-2te^{-t^2}\sin(2xt)\right|\le 2te^{-t^2}$，且 $2te^{-t^2}$ 在 $[0,+\infty)$ 上可积，故可在积分号下求导：
+\[
+I'(x)=-2\int_0^{+\infty}te^{-t^2}\sin(2xt)\,dt.
+\]
+利用 $d(e^{-t^2})=-2te^{-t^2}\,dt$，并分部积分，得
+\[
+I'(x)=\int_0^{+\infty}\sin(2xt)\,d(e^{-t^2})
+=\left[e^{-t^2}\sin(2xt)\right]_0^{+\infty}-2x\int_0^{+\infty}e^{-t^2}\cos(2xt)\,dt
+=-2xI(x),
+\]
+其中边界项为零。因此 $(e^{x^2}I(x))'=0$，从而 $I(x)=Ce^{-x^2}$。由高斯积分 $I(0)=\int_0^{+\infty}e^{-t^2}\,dt=\frac{\sqrt{\pi}}{2}$，得 $C=\frac{\sqrt{\pi}}{2}$。故
+\[
+\boxed{I(x)=\frac{\sqrt{\pi}}{2}e^{-x^2}}.
+\]
+
+\item[第 5 题] 将一般项拆开：\[
+(-1)^n\frac{x^2+n}{n^2}=x^2\frac{(-1)^n}{n^2}+\frac{(-1)^n}{n}.
+\]
+设 $M=\max\{a^2,b^2\}$，则对一切 $x\in[a,b]$ 有 $|x^2|\le M$，故
+\[
+\left|x^2\frac{(-1)^n}{n^2}\right|\le\frac{M}{n^2}.
+\]
+由于 $\sum_{n=1}^{\infty}M/n^2$ 收敛，Weierstrass 判别法表明 $\sum_{n=1}^{\infty}x^2(-1)^n/n^2$ 在 $[a,b]$ 上一致收敛。级数 $\sum_{n=1}^{\infty}(-1)^n/n$ 是收敛的数项级数，其作为与 $x$ 无关的常值函数项级数也在 $[a,b]$ 上一致收敛。因此两级数之和，即原级数，在 $[a,b]$ 上一致收敛。
+
+对任意固定的 $x$，因为 $x^2+n>0$，有
+\[
+\sum_{n=1}^{\infty}\left|(-1)^n\frac{x^2+n}{n^2}\right|
+=\sum_{n=1}^{\infty}\left(\frac{x^2}{n^2}+\frac1n\right).
+\]
+该级数包含发散的调和级数 $\sum_{n=1}^{\infty}1/n$，故发散。因此原级数对任意 $x$ 都不绝对收敛。
+
+\item[第 6 题] 令 $E_k=[t-(k+1)\tau,t-k\tau]\cap[0,t]$（$k\ge0$）。这些区间覆盖 $[0,t]$，相邻区间仅可能在端点相交，故积分可按这些区间相加。若 $s\in E_k$，则 $k\tau\le t-s\le(k+1)\tau$，从而 $e^{-a(t-s)}\le e^{-ak\tau}$。因此，利用 $g\ge0$，有
+\[
+\int_0^t e^{-a(t-s)}g(s)\,ds
+\le \sum_{k\ge0}e^{-ak\tau}\int_{E_k}g(s)\,ds.
+\]
+每个 $E_k$ 的长度不超过 $\tau$，可包含在某个长度为 $\tau$ 的区间内。由 $g\ge0$ 及题设的窗口平均估计，$\int_{E_k}g(s)\,ds\le b\tau$。于是
+\[
+\int_0^t e^{-a(t-s)}g(s)\,ds
+\le b\tau\sum_{k=0}^{\infty}e^{-ak\tau}
+=\frac{b\tau}{1-e^{-a\tau}},
+\]
+其中 $a,\tau>0$ 保证几何级数收敛。
+
+\item[第 7 题] 由单调性，$f(a)=\alpha\le f(x)\le f(b)=\beta$ 对任意 $x\in[a,b]$ 成立，故 $f([a,b])\subseteq[\alpha,\beta]$。反过来，任取 $y\in[\alpha,\beta]$，由 $f$ 在 $[a,b]$ 上连续及介值定理，存在 $x\in[a,b]$ 使 $f(x)=y$。因此 $f([a,b])=[\alpha,\beta]$。严格递增还保证 $f$ 是一一对应，故反函数 $f^{-1}:[\alpha,\beta]\to[a,b]$ 存在。
+
+证明反函数连续。任取 $y_0\in[\alpha,\beta]$，令 $x_0=f^{-1}(y_0)$。若 $y_n\to y_0$，令 $x_n=f^{-1}(y_n)$。若 $x_n$ 不趋于 $x_0$，则存在 $\varepsilon_0>0$ 及一个子列 $x_{n_j}$，使 $|x_{n_j}-x_0|\ge\varepsilon_0$。由于 $[a,b]$ 紧，$x_{n_j}$ 有收敛子列；不妨仍记为 $x_{n_j}$，并设 $x_{n_j}\to x_*$。由 $f$ 的连续性，
+\[
+f(x_*)=\lim_{j\to\infty}f(x_{n_j})=\lim_{j\to\infty}y_{n_j}=y_0.
+\]
+又 $f(x_0)=y_0$，而 $f$ 严格递增，故 $x_*=x_0$，这与 $|x_{n_j}-x_0|\ge\varepsilon_0$ 矛盾。因此 $x_n\to x_0$。由序列判别法，$f^{-1}$ 在 $y_0$ 连续。因 $y_0$ 任意，$f^{-1}$ 在 $[\alpha,\beta]$ 上连续。
+
+\item[第 8 题] 设 $D$ 为 $\Omega$ 所围区域，取向量场 $\mathbf F=(x,y,z)$。曲面是 $G(x,y,z)=1$ 的等值面，其中 $G=x^4+y^4+z^4$；其梯度 $\nabla G=(4x^3,4y^3,4z^3)$ 在 $\Omega$ 上不为零，故外单位法向量为
+\[
+\mathbf n=\frac{(x^3,y^3,z^3)}{\sqrt{x^6+y^6+z^6}}.
+\]
+又 $\operatorname{div}\mathbf F=3$。由 Gauss 公式，
+\[
+3V=\iiint_D\operatorname{div}\mathbf F\,dV
+=\iint_\Omega\mathbf F\cdot\mathbf n\,dS.
+\]
+在 $\Omega$ 上，
+\[
+\mathbf F\cdot\mathbf n
+=\frac{x^4+y^4+z^4}{\sqrt{x^6+y^6+z^6}}
+=\frac1{\sqrt{x^6+y^6+z^6}}.
+\]
+因此 $3V=\displaystyle\iint_\Omega\frac{dS}{\sqrt{x^6+y^6+z^6}}$，即
+\[
+V=\frac13\iint_\Omega\frac{dS}{\sqrt{x^6+y^6+z^6}}.
+\]
+
+\item[第 9 题] 令 $u=f_x$，则 $u'=f_{xx}$。记 $A=\int_a^b|u|^6\,dx$、$M=\max_{a\le x\le b}|f(x)|$。若 $A=0$，结论显然成立。若 $A>0$，由于 $u$ 为实值函数，$|u|^6=u^6$，故 $A=\int_a^b u^5f_x\,dx$。分部积分并利用 $u(a)=u(b)=0$，得
+\[
+A=[fu^5]_a^b-5\int_a^b fu^4u'\,dx=-5\int_a^b fu^4u'\,dx.
+\]
+因此由柯西不等式，
+\[
+A\le 5M\int_a^b|u|^4|u'|\,dx
+=5M\int_a^b|u|^3\,|u||u'|\,dx
+\le 5M A^{1/2}\left(\int_a^b|u|^2|u'|^2\,dx\right)^{1/2}.
+\]
+因 $A>0$，两边除以 $A^{1/2}$ 后平方，得到 $A\le25M^2\int_a^b|u|^2|u'|^2\,dx$。代回 $u=f_x$、$u'=f_{xx}$，即为所证。
+\end{description}
+\end{document}

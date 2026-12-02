@@ -1,0 +1,106 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）若线性方程组\(\begin{cases}x_1+x_2+ax_3=1,\\x_1+ax_2+x_3=1,\\ax_1+x_2+x_3=-2\end{cases}\)有无穷多组解，求\(a\)的值，并写出方程组的一般解。
+
+\item[第 2 题] （20 分）计算行列式\(\begin{vmatrix}0&1&2&3&4\\1&0&1&2&3\\2&1&0&1&2\\3&2&1&0&1\\4&3&2&1&0\end{vmatrix}\)。
+
+\item[第 3 题] （20 分）求矩阵\(A=\begin{pmatrix}0&1&0&0\\-1&3&1&0\\1&-2&0&0\\0&1&1&1\end{pmatrix}\)的若尔当标准形。
+
+\item[第 4 题] （20 分）若正定矩阵\(A\)满足\(A^2=\begin{pmatrix}10&-6&0&0\\-6&10&0&0\\0&0&10&-6\\0&0&-6&10\end{pmatrix}\)，求所有这样的\(A\)。
+
+\item[第 5 题] （20 分）设\(\mathcal L\)是线性空间\(V\)上的线性变换，且\(\ker\mathcal L^k=\ker\mathcal L^{k+1}\)对某个正整数\(k\)成立，证明：\(\ker\mathcal L^j=\ker\mathcal L^{j+1}\)对任意整数\(j\ge k\)成立。
+
+\item[第 6 题] （20 分）设\(A,B\in\mathbb R^{n\times n}\)满足\(A^2=A\)，\(B^2=B\)，求证：\(A\)与\(B\)相似当且仅当它们的秩相等。
+
+\item[第 7 题] （10 分）设\(V^*\)是有限维线性空间\(V\)的对偶空间，\(V_1^*,V_2^*\)是\(V^*\)的子空间。记\[\begin{aligned}W&=\{v\in V\mid f(v)=0,\ \forall f\in V_1^*\cap V_2^*\},\\W_i&=\{v\in V\mid f(v)=0,\ \forall f\in V_i^*\},\quad i=1,2.\end{aligned}\]证明：\(W=W_1+W_2\)。
+
+\item[第 8 题] （10 分）设\(B\in\mathbb R^{2\times2}\)，\(C\in\mathbb R^{2\times n}\)，\(D\in\mathbb R^{n\times n}\)，且\(B,D\)均为对称矩阵。设\(B\)的两个特征值为\(\mu_1,\mu_2\)，矩阵\(A=\begin{pmatrix}B&C\\C'&D\end{pmatrix}\)的特征值为\(\lambda_1,\lambda_2,\ldots,\lambda_{n+2}\)，求证：\(\min\{\lambda_1,\lambda_2,\ldots,\lambda_{n+2}\}\le\min\{\mu_1,\mu_2\}\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 系数矩阵为\(M=\begin{pmatrix}1&1&a\\1&a&1\\a&1&1\end{pmatrix}\)，其行列式为\(\det M=-(a-1)^2(a+2)\)。方程组有无穷多组解，必有\(\det M=0\)，故\(a=1\)或\(a=-2\)。
+当\(a=1\)时，三式左端相同，而右端分别为\(1,1,-2\)，方程组矛盾，无解。
+当\(a=-2\)时，增广矩阵经行化简为\(\left(\begin{array}{ccc|c}1&0&-1&1\\0&1&-1&0\\0&0&0&0\end{array}\right)\)。因此\(x_1-x_3=1\)、\(x_2-x_3=0\)。令\(x_3=t\)，则一般解为\((x_1,x_2,x_3)^T=(1+t,t,t)^T\)，其中\(t\in\mathbb R\)。故所求为\(a=-2\)。
+
+\item[第 2 题] 记原行列式为 \(D\)。从下往上作行变换 \(R_i\leftarrow R_i-R_{i-1}\)（\(i=5,4,3,2\)），行列式不变，得到
+\[
+D=\begin{vmatrix}
+0&1&2&3&4\\
+1&-1&-1&-1&-1\\
+1&1&-1&-1&-1\\
+1&1&1&-1&-1\\
+1&1&1&1&-1
+\end{vmatrix}.
+\]
+再从右往左作列变换 \(C_j\leftarrow C_j-C_{j-1}\)（\(j=5,4,3,2\)），行列式仍不变，得
+\[
+D=\begin{vmatrix}
+0&1&1&1&1\\
+1&-2&0&0&0\\
+1&0&-2&0&0\\
+1&0&0&-2&0\\
+1&0&0&0&-2
+\end{vmatrix}
+=\det\begin{pmatrix}0&\mathbf 1^T\\\mathbf 1&-2I_4\end{pmatrix}.
+\]
+由 Schur 补公式，
+\[
+D=\det(-2I_4)\left(0-\mathbf 1^T(-2I_4)^{-1}\mathbf 1\right)
+=16\left(\frac{1}{2}\mathbf 1^T\mathbf 1\right)=16\cdot2=32.
+\]
+故行列式的值为 \(32\)。
+
+\item[第 3 题] 设\(N=A-I\)，则
+\[
+N=\begin{pmatrix}-1&1&0&0\\-1&2&1&0\\1&-2&-1&0\\0&1&1&0\end{pmatrix},\quad
+N^2=\begin{pmatrix}0&1&1&0\\0&1&1&0\\0&-1&-1&0\\0&0&0&0\end{pmatrix},\quad N^3=O.
+\]
+直接计算得\(r(N)=2\)、\(r(N^2)=1\)，故\(\dim\ker N=2\)、\(\dim\ker N^2=3\)。由于\(N^3=0\)而\(N^2\ne0\)，\(A\)的唯一特征值为\(1\)，且最大若尔当块大小为\(3\)。若尔当块总数为\(\dim\ker N=2\)；总维数为\(4\)，因此块大小为\(3,1\)。所以若尔当标准形为
+\[
+J=\begin{pmatrix}1&1&0&0\\0&1&1&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+
+\item[第 4 题] 记\(K=\begin{pmatrix}10&-6\\-6&10\end{pmatrix}\)，则题中矩阵为\(M=\operatorname{diag}(K,K)\)。矩阵\(K\)的特征向量\((1,1)^T,(1,-1)^T\)对应特征值\(4,16\)，故其正定平方根的对应特征值为\(2,4\)。取\(S=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}\)，直接计算得\(S^2=K\)，且\(S\)的特征值为\(2,4\)，所以\(S\)正定。于是\(A_0=\operatorname{diag}(S,S)\)是\(M\)的正定平方根，即
+\[
+A_0=\begin{pmatrix}3&-1&0&0\\-1&3&0&0\\0&0&3&-1\\0&0&-1&3\end{pmatrix}.
+\]
+正定矩阵的正定平方根唯一，因此所有满足条件的\(A\)只有\(A_0\)。
+
+\item[第 5 题] 对任意整数\(j\ge k\)，若\(\ker\mathcal L^j=\ker\mathcal L^{j+1}\)，则证明\(\ker\mathcal L^{j+1}=\ker\mathcal L^{j+2}\)。取\(v\in\ker\mathcal L^{j+2}\)，则\(\mathcal L^{j+2}v=0\)，故\(\mathcal Lv\in\ker\mathcal L^{j+1}=\ker\mathcal L^j\)。于是\(\mathcal L^{j+1}v=0\)，即\(v\in\ker\mathcal L^{j+1}\)。因此\(\ker\mathcal L^{j+2}\subseteq\ker\mathcal L^{j+1}\)；反向包含总成立，故两者相等。题设给出\(\ker\mathcal L^k=\ker\mathcal L^{k+1}\)，由上述推理归纳可得对任意\(j\ge k\)，均有\(\ker\mathcal L^j=\ker\mathcal L^{j+1}\)。
+
+\item[第 6 题] 若\(A\)与\(B\)相似，则存在可逆矩阵\(P\)使\(B=P^{-1}AP\)，故\(\operatorname{rank}(B)=\operatorname{rank}(A)\)。
+
+反之，设\(\operatorname{rank}(A)=\operatorname{rank}(B)=r\)。由\(A^2=A\)知，\(A\)的最小多项式整除\(x(x-1)\)。由于\(x(x-1)\)在\(\mathbb R\)上没有重根，\(A\)可对角化，且其特征值只能是\(0\)或\(1\)。因此，\(A\)的秩等于特征值\(1\)的重数，故\(A\)相似于\(\operatorname{diag}(I_r,0)\)。同理，\(B\)也相似于\(\operatorname{diag}(I_r,0)\)。于是\(A\)与\(B\)相似。
+
+综上，\(A\sim B\)当且仅当\(\operatorname{rank}(A)=\operatorname{rank}(B)\)。
+
+\item[第 7 题] 设 \(\dim V=n\)，记 \(U_i=V_i^*\)，用 \(U^0\) 表示 \(U\subseteq V^*\) 在 \(V\) 中的零化子。若 \(U\) 有一组基 \(f_1,\ldots,f_k\)，则线性映射 \(v\mapsto(f_1(v),\ldots,f_k(v))\) 的秩为 \(k\)，核为 \(U^0\)。故 \(\dim U^0=n-\dim U\)。
+
+由定义，\(W_1+W_2\subseteq W\)、\(W=(U_1\cap U_2)^0\)，且 \(W_1\cap W_2=(U_1+U_2)^0\)。因而
+\[
+\begin{aligned}
+\dim(W_1+W_2)
+&=(n-\dim U_1)+(n-\dim U_2)-(n-\dim(U_1+U_2))\\
+&=n-\dim(U_1\cap U_2)=\dim W.
+\end{aligned}
+\]
+结合包含关系，得到 \(W=W_1+W_2\)。
+
+\item[第 8 题] 由于\(B,D\)均为实对称矩阵，且矩阵\(A\)的非对角块互为转置，故\(A\)也是实对称矩阵。记\(\mu_{\min}=\min\{\mu_1,\mu_2\}\)，取单位特征向量\(y\in\mathbb R^2\)，使\(By=\mu_{\min}y\)。令\(z=\begin{pmatrix}y\\0\end{pmatrix}\in\mathbb R^{n+2}\)，则\(\|z\|=1\)，且\(z^TAz=y^TBy=\mu_{\min}\)。由实对称矩阵的Rayleigh商刻画，\(\lambda_{\min}(A)=\min_{\|x\|=1}x^TAx\)，因此\(\lambda_{\min}(A)\le z^TAz=\mu_{\min}\)。这正是所要证明的不等式。
+\end{description}
+\end{document}

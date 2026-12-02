@@ -1,0 +1,113 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 首都师范大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $n$ 为正整数，计算 $n$ 阶行列式 $\begin{vmatrix}1+x_1&x_1&\cdots&x_1\\x_2&1+x_2&\cdots&x_2\\\vdots&\vdots&\ddots&\vdots\\x_n&x_n&\cdots&1+x_n\end{vmatrix}$。
+
+\item[第 2 题] 判定下列多项式是否为有理数域上的不可约多项式，并说明理由。(1) $x^8+x^4+1$；(2) $x^5+5x+11$。
+
+\item[第 3 题] 设某向量空间中的五个向量 $\alpha_1,\alpha_2,\cdots,\alpha_5$ 满足 $\alpha_3=\alpha_1-\alpha_2-\alpha_5$，$\alpha_4=\alpha_1-\alpha_3+\alpha_5$，且这组向量的秩 $r(\alpha_1,\alpha_2,\cdots,\alpha_5)=3$。求方程组 $x_1\alpha_1+x_2\alpha_2+\cdots+x_5\alpha_5=0$ 的一般解。
+
+\item[第 4 题] 证明：不存在复数域上的方阵 $A$，使得 $A^2=\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}$。
+
+\item[第 5 题] 证明：奇数维欧氏空间的任一正交变换的全部实特征值之和必为奇数。
+
+\item[第 6 题] 设 $A=\begin{pmatrix}1&2\\2023&2022\end{pmatrix}$，计算 $A^{2024}$。
+
+\item[第 7 题] 设 $\mathbb C$ 为复数域，$n$ 为大于 $1$ 的整数，$V=\{\sum_{0\le i<n}c_ix^i\mid c_i\in\mathbb C\}$ 为多项式环 $\mathbb C[x]$ 的一个子集，定义映射 $\mathcal D:V\to V$，$\sum_{0\le i<n}c_ix^i\mapsto\sum_{1\le i<n}ic_ix^{i-1}$。(1) 证明：$V$ 是 $\mathbb C$ 上的一个线性空间，$\mathcal D$ 是 $V$ 上的一个线性变换。(2) 求 $\mathcal D$ 的极小多项式和特征多项式。(3) 求 $\mathcal D$ 的所有不变子空间。
+
+\item[第 8 题] 设 $n$ 为正整数，$M(n,\mathbb R)$ 为实数域 $\mathbb R$ 上所有 $n$ 阶矩阵构成的线性空间，给定两个方阵 $A,B\in M(n,\mathbb R)$，定义映射 $\varphi:M(n,\mathbb R)\to M(n,\mathbb R)$，$X\mapsto AXB$。(1) 证明：$\varphi$ 为线性变换。(2) 设 $a=\operatorname{tr}(A)$、$b=\operatorname{tr}(B)$ 分别为矩阵 $A,B$ 的迹（一个方阵的迹等于这个矩阵对角线上的元素之和），求 $\operatorname{tr}(\varphi)$。(3) 设 $|A|,|B|$ 分别为 $A,B$ 的行列式，求 $\varphi$ 的行列式。
+
+\item[第 9 题] 利用正交变换把下面的实二次型化为标准型：$7x_1^2+7x_2^2-5x_3^2+32x_1x_2-16x_1x_3-16x_2x_3$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记第 $i$ 个标准行向量为 $e_i^{\mathsf T}$，全 $1$ 行向量为 $\mathbf 1^{\mathsf T}$。题中矩阵第 $i$ 行为 $e_i^{\mathsf T}+x_i\mathbf 1^{\mathsf T}$。由行列式对各行的线性性展开：不选任何 $x_i\mathbf 1^{\mathsf T}$ 的项为 $\det I_n=1$；只选第 $i$ 行的该项时，提出系数 $x_i$ 后所得行列式是将 $I_n$ 的第 $i$ 行替换为全 $1$ 行，其值为 $1$；若选取至少两行，则出现相同的全 $1$ 行，行列式为 $0$。因此 $\det=1+\sum_{i=1}^n x_i=1+x_1+x_2+\cdots+x_n$。
+
+\item[第 2 题] (1) $x^8+x^4+1=(x^4+x^2+1)(x^4-x^2+1)=(x^2+x+1)(x^2-x+1)(x^4-x^2+1)$，已分解为非常数有理系数多项式的乘积，故在 $\mathbb Q[x]$ 上可约。
+
+
+(2) 模 $3$ 化简，$x^5+5x+11\equiv h(x)=x^5-x-1\pmod 3$。在 $\mathbb F_3$ 中，$h(0)=h(1)=h(2)=2$，故 $h$ 没有一次因子。若五次多项式 $h$ 可约且没有一次因子，则必有二次因子。$\mathbb F_3$ 上的首一不可约二次多项式为 $x^2+1$、$x^2+x+2$、$x^2-x+2$。分别取余可得
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle h(x)\equiv 2\pmod{x^2+1},\qquad h(x)\equiv x+2\pmod{x^2+x+2},\qquad h(x)\equiv x+2\pmod{x^2-x+2}.\)}\]
+
+余式均非零，因此 $h$ 没有二次因子，故在 $\mathbb F_3[x]$ 上不可约。原多项式是首一整系数多项式，其模 $3$ 化简保持次数且不可约；由模素数不可约判别（或 Gauss 引理），$x^5+5x+11$ 在 $\mathbb Q[x]$ 上不可约。
+
+\item[第 3 题] 由题设，\(\alpha_4=\alpha_1-(\alpha_1-\alpha_2-\alpha_5)+\alpha_5=\alpha_2+2\alpha_5\)。因此五个向量都可由 \(\alpha_1,\alpha_2,\alpha_5\) 线性表出。又这五个向量的秩为 3，故 \(\alpha_1,\alpha_2,\alpha_5\) 线性无关。
+
+将方程改写为
+\[
+x_1\alpha_1+x_2\alpha_2+x_3(\alpha_1-\alpha_2-\alpha_5)+x_4(\alpha_2+2\alpha_5)+x_5\alpha_5=0.
+\]
+比较线性无关向量的系数，得
+\[
+x_1+x_3=0,\qquad x_2-x_3+x_4=0,\qquad -x_3+2x_4+x_5=0.
+\]
+令 \(x_3=s\)、\(x_4=t\)，则 \(x_1=-s\)、\(x_2=s-t\)、\(x_5=s-2t\)。所以一般解为
+\[
+(x_1,x_2,x_3,x_4,x_5)=s(-1,1,1,0,1)+t(0,-1,0,1,-2),\qquad s,t\in F.
+\]
+
+\item[第 4 题] 设 $N=\begin{pmatrix}0&0&0\\1&0&0\\0&1&0\end{pmatrix}$，则 $N^2=\begin{pmatrix}0&0&0\\0&0&0\\1&0&0\end{pmatrix}\ne O$。反设存在复方阵 $A$ 使 $A^2=N$。由于 $N$ 是幂零矩阵，其特征值均为 $0$。若 $\lambda$ 是 $A$ 的特征值，则 $\lambda^2$ 是 $A^2=N$ 的特征值，故 $\lambda^2=0$，从而 $\lambda=0$。因此 $A$ 的所有特征值均为 $0$，其特征多项式为 $\lambda^3$。由 Cayley–Hamilton 定理，$A^3=O$。于是 $N^2=(A^2)^2=A^4=A^3A=O$，与 $N^2\ne O$ 矛盾。因此这样的复方阵 $A$ 不存在。
+
+\item[第 5 题] 将正交变换复化为复空间上的变换。复化仍保持 Hermitian 范数，故其任一特征值 \(\lambda\) 满足 \(|\lambda|=1\)。特征多项式为实系数，非实根按共轭对出现，且每对（按代数重数计）贡献偶数个根。由于维数为奇数，实特征值的总数（按代数重数计）为奇数。实特征值只能是 \(1\) 或 \(-1\)。设两者的代数重数分别为 \(p,q\)，则 \(p+q\) 为奇数，而全部实特征值之和为 \(p-q=(p+q)-2q\)，因此也是奇数。
+
+\item[第 6 题] 计算特征多项式：
+\[
+\chi_A(\lambda)=\det(\lambda I-A)=(\lambda-1)(\lambda-2022)-4046=(\lambda-2024)(\lambda+1).
+\]
+特征值互异，故可对角化。对应于特征值 $2024$ 和 $-1$ 的谱投影分别为
+\[
+P=\frac{A+I}{2025},\qquad Q=\frac{2024I-A}{2025}.
+\]
+因此
+\[
+A^{2024}=2024^{2024}P+(-1)^{2024}Q
+=\frac{2024^{2024}(A+I)+(2024I-A)}{2025}.
+\]
+令 $N=2024^{2024}$，代入
+\[
+A+I=\begin{pmatrix}2&2\\2023&2023\end{pmatrix},\qquad
+2024I-A=\begin{pmatrix}2023&-2\\-2023&2\end{pmatrix},
+\]
+得到
+\[
+\boxed{A^{2024}=\frac1{2025}\begin{pmatrix}2N+2023&2N-2\\2023N-2023&2023N+2\end{pmatrix}},\qquad N=2024^{2024}.
+\]
+
+\item[第 7 题] (1) $V$ 是所有次数小于 $n$ 的复系数多项式及零多项式组成的集合。它含零多项式，并对加法和复数数乘封闭，故是 $\mathbb C$ 上的线性空间。$\mathcal D$ 是通常的求导映射；导数仍属于 $V$，且对任意 $f,g\in V$、$\lambda,\mu\in\mathbb C$，有 $\mathcal D(\lambda f+\mu g)=\lambda\mathcal D(f)+\mu\mathcal D(g)$，因此 $\mathcal D$ 是线性变换。
+
+
+(2) 在基 $1,x,\ldots,x^{n-1}$ 下，$\mathcal D(1)=0$ 且 $\mathcal D(x^k)=kx^{k-1}$（$1\le k<n$）。其矩阵严格上三角，故特征多项式为 $\chi_{\mathcal D}(t)=t^n$。又 $\mathcal D^n=0$，而 $\mathcal D^{n-1}(x^{n-1})=(n-1)!\ne0$，所以 $\mathcal D$ 的幂零指数为 $n$，极小多项式为 $m_{\mathcal D}(t)=t^n$。
+
+
+(3) 设 $W$ 是 $\mathcal D$-不变子空间。若 $W=\{0\}$，它是一个不变子空间。若 $W\ne\{0\}$，在 $W$ 中取次数最小的非零多项式 $p$。若 $\deg p>0$，则 $p'=\mathcal Dp\in W$，且 $p'\ne0$、$\deg p'<\deg p$，与最小性矛盾。因此 $p$ 是非零常数，故 $1\in W$。
+
+取 $W$ 中次数最大的多项式 $q$，令 $\deg q=m$。由不变性，$q,q',\ldots,q^{(m)}$ 均属于 $W$；它们非零且次数两两不同，因而线性无关，故 $\dim W\ge m+1$。另一方面，$W$ 中所有多项式次数不超过 $m$，所以 $W\subseteq\operatorname{span}_{\mathbb C}(1,x,\ldots,x^m)$，从而 $\dim W\le m+1$。因此 $W=\operatorname{span}_{\mathbb C}(1,x,\ldots,x^m)$。综上，所有不变子空间为 $\{0\}$ 及 $\operatorname{span}_{\mathbb C}(1,x,\ldots,x^m)$（$0\le m<n$）。
+
+\item[第 8 题] (1) 对任意 $X,Y\in M(n,\mathbb R)$ 及 $\lambda,\mu\in\mathbb R$，有
+$\varphi(\lambda X+\mu Y)=A(\lambda X+\mu Y)B=\lambda AXB+\mu AYB=\lambda\varphi(X)+\mu\varphi(Y)$，故 $\varphi$ 是线性变换。
+
+
+(2) 取标准基 $E_{ij}$（$1\le i,j\le n$）。有 $\varphi(E_{ij})=AE_{ij}B$，其第 $(p,q)$ 个元素为 $a_{pi}b_{jq}$。因此 $\varphi(E_{ij})$ 在 $E_{ij}$ 方向上的系数是其第 $(i,j)$ 个元素 $a_{ii}b_{jj}$。线性变换的迹是其在任一基下矩阵的对角元之和，故
+$\operatorname{tr}(\varphi)=\sum_{i=1}^n\sum_{j=1}^n a_{ii}b_{jj}=\left(\sum_{i=1}^n a_{ii}\right)\left(\sum_{j=1}^n b_{jj}\right)=ab$。
+
+
+(3) 写成 $\varphi=L_A\circ R_B$，其中 $L_A(X)=AX$、$R_B(X)=XB$。按列分组，$L_A$ 在 $M(n,\mathbb R)$ 上的矩阵由 $n$ 个 $A$ 构成对角块，故 $\det L_A=|A|^n$。按行分组，右乘 $B$ 在每行的列坐标上对应 $B^{\mathsf T}$，故 $\det R_B=(\det B^{\mathsf T})^n=|B|^n$。由行列式的乘法性，$\det\varphi=\det L_A\det R_B=|A|^n|B|^n$。
+
+\item[第 9 题] 二次型对应的对称矩阵为 $A=\begin{pmatrix}7&16&-8\\16&7&-8\\-8&-8&-5\end{pmatrix}$。取 $v_1=(2,2,-1)^{\mathsf T}$、$v_2=(1,-1,0)^{\mathsf T}$、$v_3=(1,1,4)^{\mathsf T}$，直接计算得 $Av_1=27v_1$，$Av_2=-9v_2$，$Av_3=-9v_3$。三向量两两正交，且范数分别为 $3,\sqrt2,3\sqrt2$。将其单位化，令 $C=(u_1,u_2,u_3)$，其中 $u_1=\frac13(2,2,-1)^{\mathsf T}$、$u_2=\frac1{\sqrt2}(1,-1,0)^{\mathsf T}$、$u_3=\frac1{3\sqrt2}(1,1,4)^{\mathsf T}$。于是 $C$ 为正交矩阵，且 $C^{\mathsf T}AC=\operatorname{diag}(27,-9,-9)$。作正交变换 $X=CY$，原二次型化为标准型 $27y_1^2-9y_2^2-9y_3^2$。
+\end{description}
+\end{document}

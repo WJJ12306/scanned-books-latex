@@ -1,0 +1,181 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 试求极限：\[\lim_{n\to\infty}\sum_{i=1}^{n}\frac{\sin\frac{i}{n}\pi}{n+\frac{i}{n}}.\]
+
+\item[第 2 题] 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上二阶可导，且 $f(0)f(1)>0$，$f''(x)>0$，$\int_0^1 f(x)\,dx=0$。
+
+(1) 证明：$f(x)$ 在 $(0,1)$ 上恰有两个零点。
+
+(2) 证明：存在 $c\in(0,1)$，使得 $f'(c)=\int_0^c f(x)\,dx$。
+
+\item[第 3 题] 解答如下问题：
+
+(1) 证明：$f(x,y)=\sqrt{x^2+y^2}$ 在 $\mathbb{R}^2$ 上一致连续。
+
+(2) 证明：$h(x,y)=(x^2+y^2)^{3/2}$ 在 $\mathbb{R}^2$ 上非一致连续。
+
+\item[第 4 题] 设 $(x_0,y_0)\in\mathbb{R}^2$，$f(x,y)$ 在 $(x_0,y_0)$ 处连续，$g(x,y)$ 在 $(x_0,y_0)$ 处可微且 $g(x_0,y_0)=0$。证明：$f(x,y)g(x,y)$ 在 $(x_0,y_0)$ 处可微。
+
+\item[第 5 题] 设 $f\in C^2[0,1]$，$f(0)=f(1)=0$，且 $f(x)$ 在 $(0,1)$ 上无零点。证明：$\int_0^1\left|\frac{f''(x)}{f(x)}\right|\,dx>4$。
+
+\item[第 6 题] 设 $k>1$，且 $ky-\sin y+x\cos y=0$。
+
+(1) 证明：该方程在 $|x|<k-1$，$|y|<+\infty$ 上确定唯一一个连续可导解 $y=y(x)$。
+
+(2) 求 $\displaystyle\lim_{x\to0}\frac{y(x)}{x}$。
+
+\item[第 7 题] 解答如下问题：
+
+(1) 证明：$\displaystyle\sum_{n=0}^{\infty}\int_0^x t^n\sin\pi t\,dt=\int_0^x\frac{\sin\pi t}{1-t}\,dt$，$0\leq x\leq1$。
+
+(2) 证明：$\displaystyle\sum_{n=0}^{\infty}\int_0^x t^n\sin\pi t\,dt$ 在 $[0,1]$ 上一致收敛。
+
+\item[第 8 题] 设有收敛级数 $\displaystyle\sum_{n=1}^{\infty}a_n=S$。
+
+(1) 求 $\displaystyle\lim_{n\to\infty}\frac{a_1+2a_2+\cdots+na_n}{n}$。
+
+(2) 证明：$\displaystyle\sum_{n=1}^{\infty}\frac{a_1+2a_2+\cdots+na_n}{n(n+1)}$ 收敛，并求其和。
+
+\item[第 9 题] 求 $I=\iiint_D(x+y)\,dx\,dy\,dz$，其中 $D$ 为 $x=0$，$x=1$，$x^2+1=\frac{y^2}{a^2}+\frac{z^2}{b^2}$（$a,b>0$）围成的区域。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $x_i=\frac{i}{n}$，则
+\[
+S_n=\sum_{i=1}^{n}\frac{\sin(\pi x_i)}{n+x_i}=\frac{1}{n}\sum_{i=1}^{n}\frac{\sin(\pi x_i)}{1+x_i/n}.
+\]
+由于 $0\le x_i\le1$ 且 $|\sin(\pi x_i)|\le1$，有
+\[
+\left|S_n-\frac{1}{n}\sum_{i=1}^{n}\sin(\pi x_i)\right|
+\le \frac{1}{n}\sum_{i=1}^{n}|\sin(\pi x_i)|\frac{x_i/n}{1+x_i/n}
+\le \frac{1}{n}.
+\]
+而 $\frac{1}{n}\sum_{i=1}^{n}\sin(\pi x_i)$ 是函数 $\sin(\pi x)$ 在 $[0,1]$ 上的 Riemann 和，故其极限为
+\[
+\int_0^1\sin(\pi x)\,dx=\frac{2}{\pi}.
+\]
+因此 $\displaystyle\lim_{n\to\infty}S_n=\frac{2}{\pi}$.
+
+\item[第 2 题] (1) 由 $f''(x)>0$，$f$ 在 $(0,1)$ 上严格凸；结合端点连续性，对任意 $x\in(0,1)$，有 $f(x)<(1-x)f(0)+xf(1)$。由于 $f(0)f(1)>0$，两端点同号。若两者均为负，则上式推出 $f(x)<0$ 对所有 $x\in(0,1)$ 成立，与积分为零矛盾。因此 $f(0)>0$ 且 $f(1)>0$。若 $f$ 在 $[0,1]$ 上处处非负，由 $f(0)>0$ 及连续性，积分将严格为正，仍矛盾。因此存在 $x_0\in(0,1)$ 使 $f(x_0)<0$。由介值定理，$f$ 在 $(0,x_0)$ 和 $(x_0,1)$ 各至少有一个零点。
+
+若有三个零点 $\alpha<\beta<\gamma$，严格凸性给出
+$f(\beta)<\frac{\gamma-\beta}{\gamma-\alpha}f(\alpha)+\frac{\beta-\alpha}{\gamma-\alpha}f(\gamma)=0$，与 $f(\beta)=0$ 矛盾。因此零点至多两个，故恰有两个。记为 $0<\alpha<\beta<1$。由连续性及零点个数可知，$f>0$ 于 $[0,\alpha)$ 和 $(\beta,1]$，而 $f<0$ 于 $(\alpha,\beta)$。
+
+
+(2) 令 $A(c)=\int_0^c f(x)\,dx$，并令 $H(c)=f'(c)-A(c)$。先证 $f'(\alpha)<0$：若 $f'(\alpha)\ge 0$，由 $f'$ 严格递增可知 $f'(x)>0$ 对 $x>\alpha$ 成立，进而 $f(x)>f(\alpha)=0$，这与 $f<0$ 于 $(\alpha,\beta)$ 矛盾。同理，若 $f'(\beta)\le 0$，则 $f'(x)<0$ 对 $x<\beta$ 成立，从而 $f(x)>f(\beta)=0$，也与 $(\alpha,\beta)$ 上 $f<0$ 矛盾。因此 $f'(\beta)>0$。
+
+由符号分布，$A(\alpha)>0$；又因 $\int_0^1 f(x)\,dx=0$，有 $A(\beta)=-\int_\beta^1 f(x)\,dx<0$。于是 $H(\alpha)=f'(\alpha)-A(\alpha)<0$，而 $H(\beta)=f'(\beta)-A(\beta)>0$。$H$ 在 $[\alpha,\beta]$ 上连续，故由介值定理存在 $c\in(\alpha,\beta)\subset(0,1)$ 使 $H(c)=0$，即 $f'(c)=\int_0^c f(x)\,dx$。
+
+\item[第 3 题] (1) 任取 \(P=(x_1,y_1)\)、\(Q=(x_2,y_2)\)。由反三角不等式，
+\[
+\left|f(P)-f(Q)\right|=\left|\|P\|-\|Q\|\right|\leq \|P-Q\|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}.
+\]
+给定任意 \(\varepsilon>0\)，取 \(\delta=\varepsilon\)。若 \(\|P-Q\|<\delta\)，则 \(|f(P)-f(Q)|<\varepsilon\)。故 \(f\) 在 \(\mathbb{R}^2\) 上一致连续。
+
+
+(2) 取 \(P_n=(n,0)\)、\(Q_n=(n+1/n,0)\)。则 \(\|P_n-Q_n\|=1/n\to0\)，而
+\[
+|h(Q_n)-h(P_n)|=(n+1/n)^3-n^3=3n+\frac{3}{n}+\frac{1}{n^3}\longrightarrow+\infty.
+\]
+若 \(h\) 一致连续，则点列间距离趋于零必使函数值之差趋于零，与上式矛盾。因此 \(h\) 在 \(\mathbb{R}^2\) 上非一致连续。
+
+\item[第 4 题] 记 $P_0=(x_0,y_0)$，令 $h=(u,v)$。由 $g$ 在 $P_0$ 处可微且 $g(P_0)=0$，有 $g(P_0+h)=L(h)+o(|h|)$，其中 $L(h)=dg(P_0)h$ 是线性函数。由 $f$ 在 $P_0$ 处连续，$f(P_0+h)=f(P_0)+o(1)$。因此
+\[
+\begin{aligned}
+f(P_0+h)g(P_0+h)-f(P_0)g(P_0)
+&=(f(P_0)+o(1))(L(h)+o(|h|))\\
+&=f(P_0)L(h)+o(|h|),
+\end{aligned}
+\]
+因为 $L(h)=O(|h|)$。这正是乘积在 $P_0$ 处可微的定义，且 $d(fg)(P_0)=f(P_0)\,dg(P_0)$。
+
+\item[第 5 题] 令 $I=\int_0^1\left|\frac{f''(t)}{f(t)}\right|\,dt$，积分按反常积分理解。若 $I=+\infty$，结论显然。否则，由 $f$ 在连通区间 $(0,1)$ 上连续且无零点，$f$ 符号恒定；将 $f$ 换成 $-f$ 不改变 $f''/f$，故可设 $f>0$。令 $M=\max_{[0,1]}f$，则 $M>0$，且在某个 $x_0\in(0,1)$ 处取得。令 $G(x_0,t)=\min(x_0,t)\bigl(1-\max(x_0,t)\bigr)$。零边值的 Green 表示给出
+\[
+M=f(x_0)=\int_0^1G(x_0,t)(-f''(t))\,dt.
+\]
+该表示可由分段积分分部验证。设 $q(t)=|f''(t)/f(t)|$。在 $(0,1)$ 上 $q$ 连续且不恒为零：否则 $f''=0$，结合端点条件将有 $f\equiv0$。因此，存在一个不含 $x_0$ 的开区间 $J\subset(0,1)$，使 $q>0$ 于 $J$。对 $t\in(0,1)$，有 $0<G(x_0,t)\le x_0(1-x_0)$，且当 $t\ne x_0$ 时严格小于。由 $f\le M$ 以及 $J$ 上的严格性，
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle M\le\int_0^1G(x_0,t)|f''(t)|\,dt
+=\int_0^1G(x_0,t)q(t)f(t)\,dt
+\le M\int_0^1G(x_0,t)q(t)\,dt
+< Mx_0(1-x_0)I.\)}\]
+
+除以 $M>0$，得 $I>1/[x_0(1-x_0)]\ge4$，故 $I>4$。
+
+\item[第 6 题] 令 $F(x,y)=ky-\sin y+x\cos y$。当 $|x|<k-1$ 时，
+\[
+F_y(x,y)=k-\cos y-x\sin y\ge k-\sqrt{1+x^2}>0,
+\]
+因为 $\sqrt{1+x^2}<\sqrt{1+(k-1)^2}<k$。故固定 $x$ 时，$F(x,y)$ 关于 $y$ 严格递增。又 $F(x,y)-ky=-\sin y+x\cos y$ 有界，且 $k>0$，所以 $F(x,y)\to\pm\infty$（分别当 $y\to\pm\infty$）。由介值定理，方程对每个 $|x|<k-1$ 恰有一个实根。
+
+由于 $F$ 为 $C^1$ 函数，且解处 $F_y>0$，隐函数定理保证根在每个 $x$ 的邻域内是 $C^1$ 函数；由根的唯一性，这些局部函数相容，故在整个区间 $|x|<k-1$ 上得到唯一的连续可导解 $y=y(x)$。
+
+当 $x=0$ 时，$y=0$ 是方程的解，故由唯一性 $y(0)=0$。对 $F(x,y(x))=0$ 求导，得
+\[
+y'(x)=-\frac{\cos y(x)}{k-\cos y(x)-x\sin y(x)}.
+\]
+于是 $y'(0)=-1/(k-1)$。因此
+\[
+\lim_{x\to0}\frac{y(x)}x=y'(0)=-\frac1{k-1}.
+\]
+
+\item[第 7 题] 令
+\[
+\varphi(t)=\begin{cases}\dfrac{\sin\pi t}{1-t},&0\le t<1,\\[4pt]\pi,&t=1.\end{cases}
+\]
+由 $\lim_{t\to1}\sin(\pi t)/(1-t)=\pi$，$\varphi$ 在 $[0,1]$ 上连续。记 $M=\max_{0\le t\le1}|\varphi(t)|<\infty$。对任意 $N\ge0$ 及 $x\in[0,1]$，由有限几何和公式（端点处按连续延拓理解），
+\[
+\begin{aligned}
+S_N(x)&=\sum_{n=0}^N\int_0^x t^n\sin\pi t\,dt\\
+&=\int_0^x\frac{1-t^{N+1}}{1-t}\sin\pi t\,dt\\
+&=\int_0^x\varphi(t)\,dt-\int_0^x t^{N+1}\varphi(t)\,dt.
+\end{aligned}
+\]
+故对每个 $x\in[0,1]$，
+\[
+\left|S_N(x)-\int_0^x\varphi(t)\,dt\right|
+\le M\int_0^1t^{N+1}\,dt=\frac{M}{N+2}\longrightarrow0.
+\]
+这证明了 (1) 中的等式。此估计对所有 $x\in[0,1]$ 一致成立，因而
+\[
+\sup_{0\le x\le1}\left|S_N(x)-\int_0^x\varphi(t)\,dt\right|\le\frac{M}{N+2}\longrightarrow0,
+\]
+所以该级数在 $[0,1]$ 上一致收敛，(2) 得证。
+
+\item[第 8 题] 令 \(s_n=\sum_{k=1}^na_k\to S\)，\(s_0=0\)，\(A_n=\sum_{k=1}^nka_k\)。有限求和给出
+\[
+A_n=\sum_{k=1}^nk(s_k-s_{k-1})=ns_n-\sum_{k=1}^{n-1}s_k.
+\]
+因此 \(A_n/n=s_n-n^{-1}\sum_{k=1}^{n-1}s_k\to S-S=0\)，这里使用收敛数列的Cesàro平均仍收敛到相同极限。
+对第二问，只做有限求和换序：
+\[
+\begin{aligned}
+T_N&=\sum_{n=1}^N\frac{A_n}{n(n+1)}
+=\sum_{k=1}^Nka_k\sum_{n=k}^N\left(\frac1n-\frac1{n+1}\right)\\
+&=\sum_{k=1}^Na_k-\frac{A_N}{N+1}.
+\end{aligned}
+\]
+第一问说明最后一项趋于零，所以 \(T_N\to S\)。所求极限为0，第二问级数收敛且和为S；没有交换未经证明收敛的无穷级数。
+
+\item[第 9 题] 对固定的 $x\in[0,1]$，截面满足 $\frac{y^2}{a^2}+\frac{z^2}{b^2}\le x^2+1$，是半轴长分别为 $a\sqrt{x^2+1}$、$b\sqrt{x^2+1}$ 的椭圆，面积为 $\pi ab(x^2+1)$。该截面关于 $y=0$ 对称，故 $\iiint_D y\,dx\,dy\,dz=0$。因此
+\[
+I=\iiint_D x\,dx\,dy\,dz=\pi ab\int_0^1 x(x^2+1)\,dx
+=\pi ab\left(\frac14+\frac12\right)=\frac{3\pi ab}{4}.
+\]
+\end{description}
+\end{document}

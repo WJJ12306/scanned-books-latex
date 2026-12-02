@@ -1,0 +1,171 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求 $\lim_{x\to\pi}\frac{\sin(mx)}{\sin((2n+1)x)}$，其中 $m,n$ 为正整数。
+
+\item[第 2 题] 求 $\displaystyle\lim_{n\to\infty}\left(\frac{2}{\pi}\arctan n\right)^n$。
+
+\item[第 3 题] 求 $\displaystyle\lim_{x\to0}\frac{\sqrt{\frac14-x}+\sqrt[3]{\frac18+x^2}-e^{2x}}{\sin x}$。
+
+\item[第 4 题] 求 $\displaystyle\lim_{n\to\infty}\left(\frac{n}{n^2+1}+\frac{n}{n^2+2^2}+\cdots+\frac{n}{n^2+n^2}\right)$。
+
+\item[第 5 题] 求 $\displaystyle\lim_{n\to\infty}n\int_0^1x^n\arctan x\,dx$。
+
+\item[第 6 题] 设 $u=\frac{x+z}{y+z}$，其中 $z$ 为由方程 $ze^z=xe^x+ye^y$ 所确定的 $x,y$ 的函数，求 $\frac{\partial u}{\partial x}$、$\frac{\partial u}{\partial y}$。
+
+\item[第 7 题] 计算重积分 $\displaystyle\iiint_D\sqrt{x^2+y^2}\,dx\,dy\,dz$，其中 $D$ 是 $x^2+y^2=z^2$ 与 $z=1$ 所围的区域。
+
+\item[第 8 题] 计算第二型曲面积分 $\displaystyle I=\iint_\Sigma xy^3\,dy\,dz+2x^3y\,dz\,dx+3z^2\,dx\,dy$。其中曲面 $\Sigma$ 是锥面 $z^2=x^2+y^2$ 在 $z=0$ 和 $z=2$ 之间的部分，方向取外侧。
+
+\item[第 9 题] 求级数 $\displaystyle\sum_{n=1}^{\infty}(n^2-1)x^n$ 的和函数。
+
+\item[第 10 题] 讨论当 $p>0$ 为何值时，级数 $\displaystyle\sum_{n=2}^{\infty}\ln\left(1+\frac{(-1)^n}{n^p}\right)$ 绝对收敛、条件收敛、发散。
+
+\item[第 11 题] 设函数 $f(x)$ 在 $[0,+\infty)$ 上连续，且 $\lim_{x\to+\infty}f(x)$ 存在。证明：$f(x)$ 在 $[0,+\infty)$ 上有界，并且最大值和最小值至少有一个能取到。
+
+\item[第 12 题] 设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，$f(0)=0$，$f(1)=1$。证明：存在 $\xi,\eta\in(0,1)$，$\xi\ne\eta$，使得 $f'(\xi)f'(\eta)=1$。
+
+\item[第 13 题] 设 $\displaystyle f(\alpha,\beta)=\int_\Gamma\frac{x\,dy-y\,dx}{\alpha x^2+\beta y^2}$，$\alpha,\beta>0$，其中 $\Gamma$ 为圆周 $x^2+y^2=1$，取逆时针方向。(1) 求 $f(\alpha,\beta)$ 的表达式。(2) 讨论广义重积分 $\displaystyle\iint_D f(\alpha,\beta)^p\,d\alpha\,d\beta$ 的敛散性，其中 $p\in(-\infty,+\infty)$，$D=\{(\alpha,\beta)\in\mathbb R^2\mid\alpha^2+\beta^2\le1,\ \alpha,\beta\ge0\}$。
+
+\item[第 14 题] 证明：(1) $f(x)$ 在 $(a,b)$ 上一致连续当且仅当 $f(x)$ 在 $(a,b)$ 上连续，并且极限 $\lim_{x\to a^+}f(x)$、$\lim_{x\to b^-}f(x)$ 都存在。(2) 如果 $f(x)$ 在 $(0,1]$ 上可导，并且极限 $\lim_{x\to0^+}x^{2/3}f'(x)$ 存在，则 $f(x)+\frac{\sin x}{x}$ 在 $(0,1]$ 上一致连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $h=x-\pi$，则 $h\to0$。由于 $m$ 为正整数，\[
+\sin(mx)=\sin(m\pi+mh)=(-1)^m\sin(mh)\sim(-1)^m mh.
+\]
+又因 $2n+1$ 为奇数，\[
+\sin((2n+1)x)=\sin((2n+1)\pi+(2n+1)h)=-\sin((2n+1)h)\sim-(2n+1)h.
+\]
+因此\[
+\lim_{x\to\pi}\frac{\sin(mx)}{\sin((2n+1)x)}=\frac{(-1)^{m+1}m}{2n+1}.
+\]
+
+\item[第 2 题] 利用恒等式 $\arctan n=\frac{\pi}{2}-\arctan\frac1n$，令 $a_n=\frac{2}{\pi}\arctan n$，则
+\[
+a_n=1-\frac{2}{\pi}\arctan\frac1n
+=1-\frac{2}{\pi n}+O\!\left(\frac1{n^3}\right).
+\]
+由 $\ln(1+x)=x+O(x^2)$（$x\to0$），可得
+\[
+\ln a_n=-\frac{2}{\pi n}+O\!\left(\frac1{n^2}\right),
+\qquad n\ln a_n\longrightarrow-\frac2\pi.
+\]
+因此
+\[
+\lim_{n\to\infty}\left(\frac{2}{\pi}\arctan n\right)^n
+=\exp\!\left(\lim_{n\to\infty}n\ln a_n\right)
+=e^{-2/\pi}.
+\]
+
+\item[第 3 题] 在 $x\to0$ 时作泰勒展开：
+\[
+\sqrt{\frac14-x}=\frac12\sqrt{1-4x}=\frac12-x+O(x^2),
+\]
+\[
+\sqrt[3]{\frac18+x^2}=\frac12(1+8x^2)^{1/3}=\frac12+O(x^2),\qquad e^{2x}=1+2x+O(x^2).
+\]
+因此分子为 $-3x+O(x^2)$，且 $\sin x=x+O(x^3)$，故
+\[
+\lim_{x\to0}\frac{\sqrt{\frac14-x}+\sqrt[3]{\frac18+x^2}-e^{2x}}{\sin x}=-3.
+\]
+
+\item[第 4 题] 将和式改写为黎曼和：
+\[
+\sum_{k=1}^{n}\frac{n}{n^2+k^2}
+=\frac{1}{n}\sum_{k=1}^{n}\frac{1}{1+(k/n)^2}.
+\]
+这是函数 $f(t)=\frac{1}{1+t^2}$ 在区间 $[0,1]$ 上的右端点黎曼和，故其极限为
+\[
+\int_0^1\frac{dt}{1+t^2}
+=\left.\arctan t\right|_0^1
+=\frac{\pi}{4}.
+\]
+因此所求极限为 $\boxed{\frac{\pi}{4}}$。
+
+\item[第 5 题] 令 $\varphi(x)=\arctan x$。由 $\varphi$ 在 $[0,1]$ 上连续，对任意 $\varepsilon>0$，存在 $\delta\in(0,1)$，使得当 $1-\delta\le x\le1$ 时，$|\varphi(x)-\varphi(1)|<\varepsilon$。将所求表达式写成
+\[
+n\int_0^1x^n\varphi(x)\,dx=\varphi(1)\frac{n}{n+1}+n\int_0^1x^n\bigl(\varphi(x)-\varphi(1)\bigr)\,dx.
+\]
+后一个积分在 $[1-\delta,1]$ 上的绝对值不超过 $\varepsilon\frac{n}{n+1}\le\varepsilon$；在 $[0,1-\delta]$ 上的绝对值不超过
+\[
+\frac{\pi}{4}n\int_0^{1-\delta}x^n\,dx\le\frac{\pi}{4}(1-\delta)^{n+1}\longrightarrow0.
+\]
+故该积分项趋于 $0$。又 $\frac{n}{n+1}\to1$，所以所求极限为 $\varphi(1)=\arctan1=\frac{\pi}{4}$。
+
+\item[第 6 题] 对隐函数方程分别求偏导，得 \(e^z(1+z)z_x=e^x(1+x)\)、\(e^z(1+z)z_y=e^y(1+y)\)，故在 \(z\ne-1\) 时，\(z_x=\frac{e^x(1+x)}{e^z(1+z)}\)，\(z_y=\frac{e^y(1+y)}{e^z(1+z)}\)。再对 \(u=\frac{x+z}{y+z}\) 求偏导，并要求 \(y+z\ne0\)：\[\frac{\partial u}{\partial x}=\frac{y+z+(y-x)z_x}{(y+z)^2}=\frac{y+z+(y-x)\frac{e^x(1+x)}{e^z(1+z)}}{(y+z)^2},\] \[\frac{\partial u}{\partial y}=\frac{(y-x)z_y-(x+z)}{(y+z)^2}=\frac{(y-x)\frac{e^y(1+y)}{e^z(1+z)}-(x+z)}{(y+z)^2}.\]
+
+\item[第 7 题] 令 \(r=\sqrt{x^2+y^2}\)。该区域在柱坐标下为 \(0\le z\le1\)、\(0\le r\le z\)、\(0\le\theta\le2\pi\)，且 \(dx\,dy\,dz=r\,dr\,d\theta\,dz\)。因此
+\[
+I=\int_0^1\int_0^{2\pi}\int_0^z r^2\,dr\,d\theta\,dz
+=2\pi\int_0^1\frac{z^3}{3}\,dz
+=\frac{\pi}{6}.
+\]
+
+\item[第 8 题] 令 $\mathbf F=(xy^3,2x^3y,3z^2)$。将侧面 $\Sigma$ 与顶面圆盘 $S_2$（$z=2$，$x^2+y^2\le4$）合成闭曲面。其所围区域为 $V=\{(x,y,z):0\le z\le2,\ x^2+y^2\le z^2\}$。由高斯公式，闭曲面的总通量为 $\iiint_V\nabla\cdot\mathbf F\,dV$，其中 $\nabla\cdot\mathbf F=y^3+2x^3+6z$。对每个 $z$，截面是以原点为圆心的圆盘，故 $y^3$ 与 $x^3$ 的积分均为零。因此闭曲面总通量为 $\int_0^2 6z\cdot\pi z^2\,dz=24\pi$。顶面外法向为 $(0,0,1)$，其通量为 $\iint_{x^2+y^2\le4}3(2)^2\,dx\,dy=48\pi$。所以侧面外侧通量为 $I=24\pi-48\pi=-24\pi$。
+
+\item[第 9 题] 当 $|x|<1$ 时，利用几何级数求导可得 $\displaystyle\sum_{n=1}^{\infty}n^2x^n=\frac{x(1+x)}{(1-x)^3}$，且 $\displaystyle\sum_{n=1}^{\infty}x^n=\frac{x}{1-x}$。因此
+\[
+\sum_{n=1}^{\infty}(n^2-1)x^n=\frac{x(1+x)}{(1-x)^3}-\frac{x}{1-x}=\frac{x^2(3-x)}{(1-x)^3}.
+\]
+当 $|x|\ge 1$ 时，通项 $(n^2-1)x^n$ 不趋于 $0$，故级数发散。因此和函数为 $\displaystyle S(x)=\frac{x^2(3-x)}{(1-x)^3}$，定义域为 $(-1,1)$。
+
+\item[第 10 题] 令 $u_n=(-1)^n n^{-p}$。当 $n\to\infty$ 时，$u_n\to0$，且
+\[
+\ln(1+u_n)=u_n-\frac{u_n^2}{2}+O(|u_n|^3).
+\]
+又因 $\ln(1+u_n)\sim u_n$，有 $|\ln(1+u_n)|\sim n^{-p}$，故原级数绝对收敛当且仅当 $\sum n^{-p}$ 收敛，即 $p>1$。
+
+对普通收敛，$\sum u_n=\sum (-1)^n n^{-p}$ 对所有 $p>0$ 均由 Leibniz 判别法收敛。若 $p>\tfrac12$，则 $\sum u_n^2=\sum n^{-2p}$ 收敛，且 $\sum O(|u_n|^3)$ 绝对收敛（因为 $3p>1$），所以原级数收敛。因此 $\tfrac12<p\le1$ 时条件收敛。
+
+若 $0<p\le\tfrac12$，令 $v_n=\ln(1+u_n)-u_n$。由 $v_n/u_n^2\to-\tfrac12$，对充分大的 $n$ 有 $v_n\le-\tfrac14n^{-2p}$。于是 $\sum v_n$ 的部分和趋于 $-\infty$，而 $\sum u_n$ 收敛，故原级数发散（部分和趋于 $-\infty$）。
+
+综上：$p>1$ 时绝对收敛；$\tfrac12<p\le1$ 时条件收敛；$0<p\le\tfrac12$ 时发散。
+
+\item[第 11 题] 设 \(lim_{x\to +\infty }f(x)=L\)。由极限存在，存在 A>0，使得 x\(\ge\)A 时 |f(x)-L|<1，故 f 在 [A,+\(\infty\)) 上有界；又 f 在紧区间 [0,A] 上连续，因而在该区间上有界。所以 f 在 [0,+\(\infty\)) 上有界。令 \(M=sup_{x\ge 0}f(x)\)，\(m=inf_{x\ge 0}f(x)\)。若 M>L，取 \(\epsilon\)=(M-L)/3>0。由极限定义，存在 A\textsubscript{1}，使 x\(\ge\)A\textsubscript{1} 时 f(x)<L+\(\epsilon\)=M-2\(\epsilon\)<M-\(\epsilon\)。由上确界定义，存在 x\textsubscript{0}\(\ge\)0 使 f(x\textsubscript{0})>M-\(\epsilon\)。令 T=max{A\textsubscript{1},x\textsubscript{0}}。f 在 [0,T] 上取得最大值，且对 x\(\ge\)T 有 f(x)<M-\(\epsilon\)<f(x\textsubscript{0})，故该最大值也是全区间上的最大值。若 m<L，取 \(\delta\)=(L-m)/3>0。存在 A\textsubscript{2}，使 x\(\ge\)A\textsubscript{2} 时 f(x)>L-\(\delta\)=m+2\(\delta\)>m+\(\delta\)；又由下确界定义，可取 x\textsubscript{1}\(\ge\)0 使 f(x\textsubscript{1})<m+\(\delta\)。令 T=max{A\textsubscript{2},x\textsubscript{1}}，f 在 [0,T] 上取得最小值，而对 x\(\ge\)T 有 f(x)>m+\(\delta\)>f(x\textsubscript{1})，故该最小值也是全区间上的最小值。最后，若 M\(\le\)L 且 m\(\ge\)L，由 m\(\le\)M 得 M=m=L，因而 f 恒等于 L，最大值和最小值均能取到。以上情形涵盖所有可能，故最大值和最小值至少有一个能取到。
+
+\item[第 12 题] 令 $h(x)=f(x)+x-1$。由于 $f$ 在 $[0,1]$ 上连续，$h$ 也连续，且 $h(0)=-1$、$h(1)=1$。由介值定理，存在 $x_0\in(0,1)$ 使 $h(x_0)=0$，即 $f(x_0)=1-x_0$。
+
+在 $[0,x_0]$ 上应用拉格朗日中值定理，存在 $\xi\in(0,x_0)$，使得
+\[f'(\xi)=\frac{f(x_0)-f(0)}{x_0}=\frac{1-x_0}{x_0}.\]
+在 $[x_0,1]$ 上应用拉格朗日中值定理，存在 $\eta\in(x_0,1)$，使得
+\[f'(\eta)=\frac{f(1)-f(x_0)}{1-x_0}=\frac{x_0}{1-x_0}.\]
+因此 $\xi<x_0<\eta$，故 $\xi\ne\eta$，并且 $f'(\xi)f'(\eta)=1$。
+
+\item[第 13 题] (1) 取参数 $x=\cos t$、$y=\sin t$，$0\le t\le2\pi$。则 $x\,dy-y\,dx=dt$，故
+\[f(\alpha,\beta)=\int_0^{2\pi}\frac{dt}{\alpha\cos^2t+\beta\sin^2t}.\]
+利用四个象限的对称性并令 $u=\tan t$，得
+\[f(\alpha,\beta)=4\int_0^{\pi/2}\frac{dt}{\alpha\cos^2t+\beta\sin^2t}=4\int_0^{\infty}\frac{du}{\alpha+\beta u^2}=\frac{2\pi}{\sqrt{\alpha\beta}}.\]
+
+
+(2) 因此 $f(\alpha,\beta)^p=(2\pi)^p\alpha^{-p/2}\beta^{-p/2}$，其中常数 $(2\pi)^p>0$ 不影响敛散性。令 $q=-p/2$。若 $p<2$，则 $q>-1$；由于 $D\subset[0,1]^2$，有
+\[\iint_D\alpha^q\beta^q\,d\alpha\,d\beta\le\left(\int_0^1t^q\,dt\right)^2<\infty.\]
+若 $p\ge2$，则 $q\le-1$。矩形 $(0,1/2)\times(1/4,1/2)$ 包含于 $D$，且在 $1/4<\beta<1/2$ 上 $\beta^q$ 有正的下界，因此该矩形上的积分下界为正数乘以 $\int_0^{1/2}\alpha^q\,d\alpha=+\infty$，原积分发散。
+故广义重积分当且仅当 $p<2$ 收敛；$p\ge2$ 时发散。
+
+\item[第 14 题] (1) 若 $f$ 在 $(a,b)$ 上一致连续，则 $f$ 连续。给定 $\varepsilon>0$，取一致连续性对应的 $\delta>0$。当 $x,y\in(a,a+\delta/2)$ 时，$|x-y|<\delta$，故 $|f(x)-f(y)|<\varepsilon$。由函数在端点处有有限单侧极限的柯西准则，$\lim_{x\to a^+}f(x)$ 存在；同理，$\lim_{x\to b^-}f(x)$ 存在。
+
+反之，若 $f$ 在 $(a,b)$ 上连续且两个端点的单侧极限均存在，定义 $\tilde f(a)=\lim_{x\to a^+}f(x)$、$\tilde f(b)=\lim_{x\to b^-}f(x)$，并令 $\tilde f(x)=f(x)$（$x\in(a,b)$）。则 $\tilde f$ 在 $[a,b]$ 上连续。由闭区间上的连续函数一致连续定理，$\tilde f$ 在 $[a,b]$ 上一致连续，因此 $f$ 在 $(a,b)$ 上一致连续。
+
+
+(2) 设 $\lim_{x\to0^+}x^{2/3}f'(x)=A$。存在 $\delta_0>0$、$C>0$，使得当 $0<x<\delta_0$ 时，$|f'(x)|\le Cx^{-2/3}$。对 $0<x<y<\delta_0$，函数 $f(t)-3Ct^{1/3}$ 的导数不大于零，而 $f(t)+3Ct^{1/3}$ 的导数不小于零。由中值定理，这两个函数分别单调不增、单调不减，从而
+
+\[|f(y)-f(x)|\le 3C\bigl(y^{1/3}-x^{1/3}\bigr).\]
+
+因此当 $x,y\to0^+$ 时，$|f(y)-f(x)|\to0$；由柯西准则，$\lim_{x\to0^+}f(x)$ 存在且有限。又 $\lim_{x\to0^+}\frac{\sin x}{x}=1$，所以 $g(x)=f(x)+\frac{\sin x}{x}$ 在 $x\to0^+$ 时有有限极限。$g$ 在 $(0,1]$ 上连续，将其按该极限定义在 $x=0$ 处延拓，得到 $[0,1]$ 上的连续函数。由闭区间上的连续函数一致连续定理，$g$ 在 $[0,1]$ 上一致连续，故其在 $(0,1]$ 上也一致连续。
+\end{description}
+\end{document}

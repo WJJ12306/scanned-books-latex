@@ -1,0 +1,181 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算行列式 \(\begin{vmatrix}1&2&2&\cdots&2\\2&2&2&\cdots&2\\2&2&3&\cdots&2\\\vdots&\vdots&\vdots&\ddots&\vdots\\2&2&2&\cdots&2024\end{vmatrix}\)。
+
+\item[第 2 题] 给定线性方程组 \(\begin{cases}x_1+ax_2+a^2x_3=a^3,\\x_1+bx_2+b^2x_3=b^3,\\x_1+cx_2+c^2x_3=c^3,\\x_1+dx_2+d^2x_3=d^3.\end{cases}\) (1) 证明：当 \(a,b,c,d\) 互异时，方程组无解。 (2) 当 \(a=b=c=-d\) 且 \(\xi=(1,1,-1)^{\mathsf T}\) 为方程组的一个解时，求方程组的全部解。
+
+\item[第 3 题] 设 \(A,B\) 均为 \(n\) 级实矩阵，且 \(AB=BA\)，证明 \(\det(4A^2+4AB+5B^2)\ge0\)。
+
+\item[第 4 题] 设 \(A=\begin{pmatrix}X&B\\C&D\end{pmatrix}\)，其中 \(B,C,D\) 为给定的 \(n\) 级矩阵，\(X\) 是任意 \(n\) 级矩阵，当 \(X\) 变化时，求 \(\operatorname{rank}(A)\) 的最小值。
+
+\item[第 5 题] 设 \(V\) 是数域 \(F\) 上的 2024 维线性空间，\(\sigma_1,\sigma_2,\ldots,\sigma_{2024}\) 是 \(V\) 上两两不同的线性变换，证明存在 \(V\) 的基 \(\alpha_1,\alpha_2,\ldots,\alpha_{2024}\)，使得对任意的 \(1\le i\le2024\)，\(\sigma_1(\alpha_i),\sigma_2(\alpha_i),\ldots,\sigma_{2024}(\alpha_i)\) 互不相同。
+
+\item[第 6 题] 已知 \(A\) 是 \(n\) 级实对称正定矩阵，\(B\) 是 \(n\) 级实对称矩阵。证明：\(B\) 是负定矩阵的充分必要条件是 \(AB\) 的特征值均为负实数。
+
+\item[第 7 题] 设 \(A\) 是 3 级实矩阵，满足对任意的 \(\alpha\in\mathbb{R}^3\)，\(\alpha\) 与 \(A\alpha\) 均正交。证明：存在向量 \(\beta\in\mathbb{R}^3\)，使得 \(A\alpha=\alpha\times\beta\)。
+
+\item[第 8 题] 已知 \(A,B\) 均为 3 级矩阵，证明：\(\det(AB-BA)=\frac13\operatorname{tr}((AB-BA)^3)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设矩阵阶数为 \(n=2024\)，并记 \(\mathbf{1}=(1,1,\ldots,1)^{\mathsf T}\)。题中矩阵可写为
+\[
+M=D+2\mathbf{1}\mathbf{1}^{\mathsf T},\qquad D=\operatorname{diag}(-1,0,1,2,\ldots,2022).
+\]
+按列多重线性展开。若有至少两列取自 \(2\mathbf{1}\mathbf{1}^{\mathsf T}\)，则这些列相同，行列式为零；全取自 \(D\) 的项也为零，因为 \(D\) 有零列。若仅第 \(k\) 列取自 \(2\mathbf{1}\mathbf{1}^{\mathsf T}\)，当 \(k\ne2\) 时其余列仍包含 \(D\) 的第2列零列，故该项为零。只有取第2列时可能非零，沿第2行展开得
+\[
+\det M=2\prod_{\substack{1\le j\le2024\\j\ne2}}(j-2)
+=2\cdot(-1)\cdot1\cdot2\cdots2022
+=-2\cdot2022!.
+\]
+
+\item[第 2 题] 设系数所在域为 \(F\)，并令 \(q(t)=x_1+x_2t+x_3t^2\)。(1) 方程组要求 \(q(a)=a^3,q(b)=b^3,q(c)=c^3,q(d)=d^3\)。于是 \(h(t)=q(t)-t^3\) 是首项系数为 \(-1\) 的三次多项式。若 \(a,b,c,d\) 互异，则它有四个互异根，矛盾，故方程组无解。
+
+
+(2) 令 \(a=b=c=s,d=-s\)。由 \(\xi=(1,1,-1)^{\mathsf T}\) 是解，得到
+\[
+1+s-s^2=s^3,\qquad 1-s-s^2=-s^3,
+\]
+即
+\[
+(s+1)^2(s-1)=0,\qquad (s-1)^2(s+1)=0.
+\]
+若 \(\operatorname{char}F\ne2\)，两式共同给出 \(s=1\) 或 \(s=-1\)。此时方程组化为
+\[
+x_1+sx_2+x_3=s,\qquad x_1-sx_2+x_3=-s.
+\]
+两式相减得 \(2s x_2=2s\)，故 \(x_2=1\)；代回得 \(x_1+x_3=0\)。全部解为
+\[
+(x_1,x_2,x_3)^{\mathsf T}=(t,1,-t)^{\mathsf T},\qquad t\in F.
+\]
+
+若 \(\operatorname{char}F=2\)，上述条件合并为 \((s+1)^3=0\)，所以 \(s=1\)。此时四个方程相同，均为 \(x_1+x_2+x_3=1\)，全部解为
+\[
+(x_1,x_2,x_3)^{\mathsf T}=(u,v,1+u+v)^{\mathsf T},\qquad u,v\in F.
+\]
+因此在通常的实数域情形，答案为特征不等于 2 时给出的解集。
+
+\item[第 3 题] 由 \(AB=BA\)，有
+\[
+\begin{aligned}
+4A^2+4AB+5B^2
+&=(2A+(1+2i)B)(2A+(1-2i)B).
+\end{aligned}
+\]
+令 \(C=2A+(1+2i)B\)。由于 \(A,B\) 是实矩阵，逐项取复共轭得 \(\overline C=2A+(1-2i)B\)，故原矩阵等于 \(C\overline C\)。因此
+\[
+\det(4A^2+4AB+5B^2)
+=\det C\,\det\overline C
+=\det C\,\overline{\det C}
+=|\det C|^2\ge 0.
+\]
+证毕。
+
+\item[第 4 题] 记 \(r=\operatorname{rank}D\)。取可逆矩阵 \(P,Q\)，使 \(PDQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}\)。对 \(A\) 左乘 \(\operatorname{diag}(I_n,P)\)、右乘 \(\operatorname{diag}(I_n,Q)\)，并将变换后的 \(B,C\) 仍记为 \(B,C\)。这些变换不改变整体秩，也不改变题目右端各项的秩，因此可设 \(D=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}\)。写成 \(B=(B_1\ B_2)\)、\(C=\begin{pmatrix}C_1\\C_2\end{pmatrix}\)，其中 \(B_1\) 有 \(r\) 列、\(C_1\) 有 \(r\) 行。
+
+用第二个块行消去第一块行中的 \(B_1\)，再用第二个块列消去第一块列中的 \(C_1\)，得到与 \(A\) 等秩的矩阵
+\[
+\begin{pmatrix}X-B_1C_1&0&B_2\\0&I_r&0\\C_2&0&0\end{pmatrix}.
+\]
+令 \(Y=X-B_1C_1\)。由于 \(X\) 任意，\(Y\) 也任意，故
+\[
+\operatorname{rank}A=r+\operatorname{rank}\begin{pmatrix}Y&B_2\\C_2&0\end{pmatrix}.
+\]
+对任意 \(Y\)，记后一个矩阵为 \(M_Y\)，视为映射 \((u,v)\mapsto(Yu+B_2v,C_2u)\)。其像在下方坐标块的投影恰为 \(\operatorname{Im}C_2\)，而投影的核包含 \(\{(B_2v,0):v\}\)。因此
+\[
+\operatorname{rank}M_Y\geq \operatorname{rank}C_2+\operatorname{rank}B_2.
+\]
+取 \(Y=0\) 时，\(\operatorname{Im}M_0=\operatorname{Im}B_2\times\operatorname{Im}C_2\)，故等号成立。于是
+\[
+\min_X\operatorname{rank}A=r+\operatorname{rank}B_2+\operatorname{rank}C_2.
+\]
+在该标准形下，消元可得
+\[
+\operatorname{rank}\begin{pmatrix}B\\D\end{pmatrix}=r+\operatorname{rank}B_2,\qquad\operatorname{rank}(C\ D)=r+\operatorname{rank}C_2.
+\]
+代回并利用上述秩在变换下不变，得到
+\[
+\boxed{\displaystyle\min_X\operatorname{rank}\begin{pmatrix}X&B\\C&D\end{pmatrix}=\operatorname{rank}\begin{pmatrix}B\\D\end{pmatrix}+\operatorname{rank}(C\ D)-\operatorname{rank}D}.
+\]
+
+\item[第 5 题] 对每一对 \(1\le p<q\le2024\)，令
+\[
+W_{pq}=\ker(\sigma_p-\sigma_q).
+\]
+由于 \(\sigma_p\ne\sigma_q\)，线性变换 \(\sigma_p-\sigma_q\) 非零，故 \(W_{pq}\) 是 \(V\) 的真子空间。令
+\[
+S=\bigcup_{1\le p<q\le2024}W_{pq}.
+\]
+数域 \(F\) 是无限域，因此有限个真子空间的并不能覆盖 \(V\)。
+
+递归选取向量。假设已选出线性无关的 \(\alpha_1,\ldots,\alpha_k\)，且它们都不属于 \(S\)，其中 \(0\le k<2024\)。令 \(U_k=\operatorname{span}\{\alpha_1,\ldots,\alpha_k\}\)（\(k=0\) 时取 \(U_0=\{0\}\)）。由于 \(U_k\) 是真子空间，有限个真子空间组成的并 \(S\cup U_k\) 仍不能覆盖 \(V\)。故可取
+\[
+\alpha_{k+1}\in V\setminus(S\cup U_k).
+\]
+于是 \(\alpha_{k+1}\notin S\)，且不属于前面向量的张成空间，故与前面向量线性无关。重复此过程得到 2024 个线性无关向量 \(\alpha_1,\ldots,\alpha_{2024}\)，它们构成 \(V\) 的一组基，且均不属于 \(S\)。
+
+对任意 \(i\)，若存在 \(p<q\) 使得 \(\sigma_p(\alpha_i)=\sigma_q(\alpha_i)\)，则 \(\alpha_i\in W_{pq}\subseteq S\)，与 \(\alpha_i\notin S\) 矛盾。因此，对每个 \(i\)，\(\sigma_1(\alpha_i),\ldots,\sigma_{2024}(\alpha_i)\) 两两不同。
+
+\item[第 6 题] 由 \(A\) 实对称正定，存在实对称正定平方根 \(A^{1/2}\)。令 \(S=A^{1/2}BA^{1/2}\)，则 \(S\) 为实对称矩阵，且
+\[
+A^{-1/2}(AB)A^{1/2}=S,
+\]
+所以 \(AB\) 与 \(S\) 相似，具有相同特征值。
+
+若 \(B\) 负定，则对任意非零向量 \(x\)，有
+\[
+x^{\mathsf T}Sx=(A^{1/2}x)^{\mathsf T}B(A^{1/2}x)<0,
+\]
+故 \(S\) 负定，其特征值全为负实数，因此 \(AB\) 的特征值全为负实数。
+
+反之，若 \(AB\) 的特征值全为负实数，则 \(S\) 的特征值也全为负实数。由于 \(S\) 实对称，故其正交对角化后对角元全为负，从而 \(S\) 负定。对任意非零向量 \(y\)，取 \(x=A^{-1/2}y\ne0\)，则
+\[
+y^{\mathsf T}By=x^{\mathsf T}Sx<0.
+\]
+因此 \(B\) 负定。综上，所述条件互为充分必要条件。
+
+\item[第 7 题] 由正交条件，对任意 \(\alpha\in\mathbb{R}^3\)，有 \(\alpha^{\mathsf T}A\alpha=0\)。令 \(S=(A+A^{\mathsf T})/2\)，则 \(S\) 为对称矩阵；而反对称矩阵的二次型恒为零，因此对任意 \(\alpha\)，\(\alpha^{\mathsf T}S\alpha=0\)。由极化恒等式，对任意 \(x,y\in\mathbb{R}^3\)，\(2x^{\mathsf T}Sy=(x+y)^{\mathsf T}S(x+y)-x^{\mathsf T}Sx-y^{\mathsf T}Sy=0\)，故 \(S=O\)，即 \(A^{\mathsf T}=-A\)。
+
+于是存在实数 \(a,b,c\)，使得
+\[
+A=\begin{pmatrix}0&a&b\\-a&0&c\\-b&-c&0\end{pmatrix}.
+\]
+取 \(\beta=(c,-b,a)^{\mathsf T}\)。若 \(\alpha=(x,y,z)^{\mathsf T}\)，则
+\[
+A\alpha=(ay+bz,-ax+cz,-bx-cy)^{\mathsf T},
+\]
+且
+\[
+\alpha\times\beta=(ya-z(-b),\,zc-xa,\,x(-b)-yc)^{\mathsf T}=(ay+bz,-ax+cz,-bx-cy)^{\mathsf T}.
+\]
+因此对任意 \(\alpha\in\mathbb{R}^3\)，均有 \(A\alpha=\alpha\times\beta\)，结论成立。
+
+\item[第 8 题] 令 \(C=AB-BA\)。由迹的循环性质，\(\operatorname{tr}C=\operatorname{tr}(AB)-\operatorname{tr}(BA)=0\)。设 \(C\) 在复数域上的特征值（按代数重数计）为 \(\lambda_1,\lambda_2,\lambda_3\)，则 \(\lambda_1+\lambda_2+\lambda_3=0\)。利用恒等式
+\[
+x^3+y^3+z^3-3xyz=(x+y+z)(x^2+y^2+z^2-xy-yz-zx),
+\]
+可得 \(\lambda_1^3+\lambda_2^3+\lambda_3^3=3\lambda_1\lambda_2\lambda_3\)。矩阵的迹与行列式分别等于特征值的幂和与乘积，因此
+\[
+\operatorname{tr}(C^3)=\lambda_1^3+\lambda_2^3+\lambda_3^3=3\lambda_1\lambda_2\lambda_3=3\det C.
+\]
+代入 \(C=AB-BA\)，即得
+\[
+\det(AB-BA)=\frac13\operatorname{tr}((AB-BA)^3).
+\]
+\end{description}
+\end{document}

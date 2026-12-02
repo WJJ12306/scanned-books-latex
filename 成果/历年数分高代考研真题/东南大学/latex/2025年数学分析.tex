@@ -1,0 +1,226 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东南大学 2025 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（原第2题隐函数方程主体）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求空间曲线 $\begin{cases}x+y+z=0,\\x^2+y^2=z^2\end{cases}$ 的切线，其满足平行于平面 $x+2y=0$。（说明：OCR 原文中两个方程末尾的“\(\cdots\)”按编号残留处理，不作为方程内容。）
+
+\item[第 2 题] $z=z(x,y)$ 是由方程 $\cdots-\int_y^{-\sqrt{x^2+y^2}}e^{-t^2}\,dt-\cdots=0$ 确定，求 $\frac{\partial z}{\partial x}$、$\frac{\partial^2z}{\partial x\partial y}$。说明：OCR 只保留了积分项，隐函数方程主体缺失，无法唯一反推原题。这里按最小可判版本 $z-\int_y^{-\sqrt{x^2+y^2}}e^{-t^2}\,dt=0$ 处理。
+
+\item[第 3 题] 求幂级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}n^2(x-1)^n$ 的收敛域与和函数。
+
+\item[第 4 题] 求函数 $f(x)=\begin{cases}\frac{1}{x\ln2}-\frac{1}{2^x-1},&x\ne0,\\[2pt]\frac12,&x=0\end{cases}$ 在 $x=0$ 处的导数。
+
+\item[第 5 题] 设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 上可导，且 $f(x)\ne0$。证明：存在 $\xi\in(a,b)$，满足 $\frac{f'(\xi)}{f(\xi)}=\frac1{a-\xi}+\frac1{b-\xi}$。
+
+\item[第 6 题] 求 $\displaystyle\int_L\frac{x\,dy-y\,dx}{x^2+4y^2}$，其中 $L$ 是曲线 $(x-1)^2+y^2=r^2$（$r\ne1$），取正向。
+
+\item[第 7 题] 求 $f(x,y,z)=x^3+y^3+z^3-2xyz$ 在约束 $x^2+y^2+z^2=4$ 下的最值。
+
+\item[第 8 题] 求 $\displaystyle\iiint_\Omega |xy|z\,dx\,dy\,dz$，其中 $\Omega$ 是由 $x=0$、$z=0$、$x+z=1$、$x+y=1$、$x-y=1$ 围成的有界区域。
+
+\item[第 9 题] 设 $F(x)=\displaystyle\int_0^{+\infty}e^{-y^2}\cos(2xy)\,dy$。(1) 证明 $F'(x)+2xF(x)=0$。(2) 求 $F(x)$。
+
+\item[第 10 题] 设 $f(x)$ 在 $[a,+\infty)$ 上一致连续，$g(x)$ 在 $[a,+\infty)$ 上连续，且 $\lim_{x\to+\infty}[f(x)-g(x)]=0$。证明：$g(x)$ 在 $[a,+\infty)$ 上一致连续。
+
+\item[第 11 题] 求 $\displaystyle\iint_\Sigma z\,dS$，其中 $\Sigma$ 是由 $x^2+z^2=2x$ 与 $z=\sqrt{x^2+y^2}$ 围成的有限曲面。说明：这里按 $\Sigma$ 为两曲面围成的闭合有限曲面处理，即由锥面片和柱面片两部分组成；若只取锥面片，答案为下文的 $I_1$。
+
+\item[第 12 题] 记 $u_n(x)=\frac{\ln(1+n^\alpha x)}{n^\beta}$，$x>0,\alpha,\beta>0$。(1) 讨论级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 的敛散性。(2) 在该级数收敛的基础上，讨论其一致收敛性。(3) 讨论该级数的可导性。
+
+\item[第 13 题] 设 $f:\mathbb R\to\mathbb R$ 为连续函数，$f$ 无不动点。记 $f_n(x)=\underbrace{f\circ f\circ\cdots\circ f}_{n\text{个}}(x)$ 为 $f$ 的 $n$ 次复合。数列 $\{f_n(x)\}$ 是否有界？
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 $z=-(x+y)$ 代入 $x^2+y^2=z^2$，得
+\[
+x^2+y^2=(x+y)^2\quad\Longrightarrow\quad 2xy=0.
+\]
+因此曲线是两条直线的并：$L_1:x=0,\ z=-y$ 和 $L_2:y=0,\ z=-x$，其方向向量可分别取 $\mathbf d_1=(0,1,-1)$、$\mathbf d_2=(1,0,-1)$。即使在两直线交点处，曲线的切线方向也只能是这两个分支的方向。
+
+平面 $x+2y=0$ 的法向量为 $\mathbf n=(1,2,0)$。计算得
+\[
+\mathbf d_1\cdot\mathbf n=2\ne0,\qquad \mathbf d_2\cdot\mathbf n=1\ne0.
+\]
+故两条分支的切线均不平行于该平面，满足条件的切线不存在。
+
+\item[第 2 题] 仅对题面注明的最小可判版本计算。记 $r=\sqrt{x^2+y^2}$，则 $z=\int_y^{-r}e^{-t^2}\,dt$。当 $(x,y)\ne(0,0)$ 时，由变上限积分求导公式，\[
+z_x=e^{-(-r)^2}\frac{\partial(-r)}{\partial x}-e^{-y^2}\frac{\partial y}{\partial x}=-\frac{x}{r}e^{-r^2}=-\frac{x}{\sqrt{x^2+y^2}}e^{-(x^2+y^2)}.
+\]
+按 $z_{xy}=\partial_y(z_x)$，\[
+z_{xy}=-x\frac{\partial}{\partial y}\left(e^{-r^2}r^{-1}\right)=xye^{-r^2}\left(\frac{2}{r}+\frac{1}{r^3}\right)
+=\frac{xy\bigl(2(x^2+y^2)+1\bigr)}{(x^2+y^2)^{3/2}}e^{-(x^2+y^2)}.
+\]
+以上两式适用于 $(x,y)\ne(0,0)$。原点处 $z_x$ 不存在：对 $h\ne0$，$z(h,0)=\int_0^{-|h|}e^{-t^2}\,dt$，故 $z(h,0)/h$ 的右极限为 $-1$、左极限为 $1$。因此原点处 $z_{xy}=\partial_y(z_x)$ 也未定义。
+
+\item[第 3 题] 令 $t=x-1$，则原级数为 $\sum_{n=1}^{\infty}(-1)^{n-1}n^2t^n$。由 $\lim_{n\to\infty}\sqrt[n]{n^2}=1$，其收敛半径为 $1$。当 $t=1$（即 $x=2$）时，通项不趋于 $0$；当 $t=-1$（即 $x=0$）时，通项为 $-n^2$，也不趋于 $0$。因此收敛域为 $-1<t<1$，即 $0<x<2$。
+
+对 $|s|<1$，由几何级数求导可得
+\[
+\sum_{n=1}^{\infty}n^2s^n=\frac{s(1+s)}{(1-s)^3}.
+\]
+取 $s=-t$，并注意 $(-1)^{n-1}=-(-1)^n$，原级数的和为
+\[
+-\sum_{n=1}^{\infty}n^2(-t)^n=\frac{t(1-t)}{(1+t)^3}.
+\]
+代入 $t=x-1$，得
+\[
+S(x)=\frac{(x-1)(2-x)}{x^3},\qquad 0<x<2.
+\]
+
+\item[第 4 题] 令 $a=\ln2$，则 $2^x=e^{ax}$。当 $x\to0$ 时，利用展开式
+\[
+\frac{1}{e^u-1}=\frac1u-\frac12+\frac{u}{12}+O(u^3),\qquad u=ax,
+\]
+可得
+\[
+f(x)=\frac{1}{ax}-\left(\frac{1}{ax}-\frac12+\frac{ax}{12}+O(x^3)\right)
+=\frac12-\frac{ax}{12}+O(x^3).
+\]
+因此 $f'(0)=-\frac{a}{12}=-\frac{\ln2}{12}$。
+
+\item[第 5 题] 令 $F(x)=(x-a)(b-x)f(x)$。则 $F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 上可导，且 $F(a)=F(b)=0$。由 Rolle 定理，存在 $\xi\in(a,b)$ 使 $F'(\xi)=0$。又
+\[
+F'(x)=(a+b-2x)f(x)+(x-a)(b-x)f'(x).
+\]
+因此
+\[
+\frac{f'(\xi)}{f(\xi)}=-\frac{a+b-2\xi}{(\xi-a)(b-\xi)}=\frac{a+b-2\xi}{(a-\xi)(b-\xi)}=\frac1{a-\xi}+\frac1{b-\xi},
+\]
+即得所证。
+
+\item[第 6 题] 令 $u=x,\,v=2y$，则 $x\,dy-y\,dx=\frac12(u\,dv-v\,du)$，且 $x^2+4y^2=u^2+v^2$。因此 $\frac{u\,dv-v\,du}{u^2+v^2}=d\arg(u+iv)$，所求积分等于该闭曲线绕原点的绕数乘以 $\pi$。变换 $(x,y)\mapsto(u,v)=(x,2y)$ 的行列式为 $2>0$，保持方向。若按通常约定 $r>0$，变换后的曲线是以 $(1,0)$ 为中心的椭圆：$r>1$ 时原点在椭圆内部，绕数为 $1$，积分为 $\pi$；$0<r<1$ 时原点在外部，绕数为 $0$，积分为 $0$。若将 $r$ 视为可取负值的参数，分界应写成 $|r|=1$；$r=0$ 时曲线退化，不构成正向闭曲线。
+
+\item[第 7 题] 球面\(x^2+y^2+z^2=4\)是紧集，函数连续，故最值存在。约束的梯度在球面上不为零，极值点满足拉格朗日方程
+\[
+3x^2-2yz=2\lambda x,\quad 3y^2-2xz=2\lambda y,\quad 3z^2-2xy=2\lambda z.
+\]
+两两相减可得
+\[
+(x-y)\bigl(3(x+y)+2z-2\lambda\bigr)=0
+\]
+及其循环式。
+
+若某变量为零，不妨令\(x=0\)。第一条方程给出\(yz=0\)，所以另一个变量也为零。由约束，驻点为坐标轴上的\((\pm2,0,0)\)及其排列，函数值为\(\pm8\)。
+
+以下设三个变量均非零。若\(x=y=z=t\)，则\(t=\pm2/\sqrt3\)，且\(f=t^3=\pm8/(3\sqrt3)\)。若恰有两个变量相等，不妨设\(x=y=a\)、\(z=b\)，其中\(a\ne b\)。此时\(a\ne0\)，由\(x-z\)的差式及第一条驻点方程分别得到
+\[
+2\lambda=5a+3b,\qquad 2\lambda=3a-2b.
+\]
+因此\(b=-2a/5\)。代入约束得\(a=\pm5\sqrt6/9\)、\(b=\mp2\sqrt6/9\)，相应函数值为\(f=\pm76\sqrt6/27\)；其他变量排列相同。
+
+若三个变量两两不同，则由\(x-y\)和\(x-z\)的差式可得\(2\lambda=3(x+y)+2z=3(x+z)+2y\)，从而\(y=z\)，矛盾。因此以上已穷尽所有驻点情形。
+
+比较\(0<8/(3\sqrt3)<76\sqrt6/27<8\)，最大值为\(8\)，在\((2,0,0),(0,2,0),(0,0,2)\)处取得；最小值为\(-8\)，在\((-2,0,0),(0,-2,0),(0,0,-2)\)处取得。
+
+\item[第 8 题] 由边界可写为 $0\le x\le1$、$x-1\le y\le1-x$、$0\le z\le1-x$。因 $x\ge0$，有 $|xy|=x|y|$，故
+\[
+\begin{aligned}
+I&=\int_0^1\int_{x-1}^{1-x}\int_0^{1-x}x|y|z\,dz\,dy\,dx\\
+&=\frac12\int_0^1x\left(\int_{x-1}^{1-x}|y|\,dy\right)(1-x)^2\,dx\\
+&=\frac12\int_0^1x(1-x)^4\,dx
+=\frac12 B(2,5)=\boxed{\frac1{60}}.
+\end{aligned}
+\]
+其中 $\int_{x-1}^{1-x}|y|\,dy=(1-x)^2$，且 $B(2,5)=1/30$。
+
+\item[第 9 题] 对任意实数 $x$，被积函数关于 $x$ 的导数为 $-2y e^{-y^2}\sin(2xy)$，其绝对值不超过 $2y e^{-y^2}$，而 $\int_0^{+\infty}2y e^{-y^2}\,dy<\infty$。因此可在积分号下求导：
+\[
+F'(x)=\int_0^{+\infty}-2y e^{-y^2}\sin(2xy)\,dy.
+\]
+利用 $d(e^{-y^2})=-2y e^{-y^2}\,dy$，分部积分得
+\[
+\begin{aligned}
+F'(x)&=\int_0^{+\infty}\sin(2xy)\,d(e^{-y^2})\\
+&=\left[e^{-y^2}\sin(2xy)\right]_0^{+\infty}-2x\int_0^{+\infty}e^{-y^2}\cos(2xy)\,dy\\
+&=-2xF(x),
+\end{aligned}
+\]
+其中边界项为零。故 $F'(x)+2xF(x)=0$。于是
+\[
+\frac{d}{dx}\bigl(e^{x^2}F(x)\bigr)=0,
+\]
+所以 $F(x)=F(0)e^{-x^2}$。由高斯积分 $F(0)=\int_0^{+\infty}e^{-y^2}\,dy=\frac{\sqrt\pi}{2}$，最终
+\[
+\boxed{F(x)=\frac{\sqrt\pi}{2}e^{-x^2}}.
+\]
+
+\item[第 10 题] 令 $h(x)=g(x)-f(x)$，则 $h(x)\to0$（$x\to+\infty$）。由于 $f$ 一致连续，故连续；结合 $g$ 连续可知 $h$ 连续。证明 $h$ 一致连续即可，因为 $g=f+h$。
+
+给定 $\varepsilon>0$，取 $M>a$，使得当 $x\ge M$ 时 $|h(x)|<\varepsilon/3$。由 $h$ 在紧区间 $[a,M+1]$ 上连续，知其在该区间上一致连续，故存在 $\delta_1>0$，使得 $x,y\in[a,M+1]$ 且 $|x-y|<\delta_1$ 时，$|h(x)-h(y)|<\varepsilon$。令 $\delta=\min\{\delta_1,1\}$。
+
+若 $x,y\in[a,M+1]$ 且 $|x-y|<\delta$，则 $|h(x)-h(y)|<\varepsilon$。否则至少一个点（不妨设 $x$）大于 $M+1$；由 $|x-y|<\delta\le1$ 得 $y>M$，故 $|h(x)-h(y)|\le |h(x)|+|h(y)|<2\varepsilon/3<\varepsilon$。因此 $h$ 在 $[a,+\infty)$ 上一致连续。又 $f$ 一致连续，故 $g=f+h$ 一致连续。
+
+\item[第 11 题] 将闭合曲面分为锥面片和柱面片，交界处对面积分无影响。
+
+锥面上取柱坐标 $x=r\cos\theta$、$y=r\sin\theta$、$z=r$，则 $dS=\sqrt{2}\,r\,dr\,d\theta$。与圆柱的交线满足 $r^2(1+\cos^2\theta)=2r\cos\theta$，故 $0\le r\le R(\theta)=\dfrac{2\cos\theta}{1+\cos^2\theta}$，$-\dfrac{\pi}{2}\le\theta\le\dfrac{\pi}{2}$。因此
+\[
+I_1=\frac{\sqrt{2}}{3}\int_{-\pi/2}^{\pi/2}\left(\frac{2\cos\theta}{1+\cos^2\theta}\right)^3d\theta
+=\frac{\sqrt{2}}{6}+\frac{5}{6}\ln(1+\sqrt{2}).
+\]
+
+圆柱面参数化为 $x=1+\cos\varphi$、$z=\sin\varphi$、$y=s$，其中 $\pi/2\le\varphi\le\pi$。锥面条件给出 $s^2=\sin^2\varphi-(1+\cos\varphi)^2=-2\cos\varphi(1+\cos\varphi)$，且 $dS=ds\,d\varphi$。令 $u=1+\cos\varphi$，则
+\[
+I_2=2\sqrt{2}\int_0^1\sqrt{u(1-u)}\,du=\frac{\pi\sqrt{2}}{4}.
+\]
+故
+\[
+\iint_\Sigma z\,dS=I_1+I_2=\frac{\sqrt{2}}{6}+\frac{5}{6}\ln(1+\sqrt{2})+\frac{\pi\sqrt{2}}{4}.
+\]
+若只取锥面片，积分值为 $I_1$。
+
+\item[第 12 题] (1) 固定任意 $x>0$。当 $n\to\infty$ 时，
+\[
+\ln(1+n^\alpha x)=\alpha\ln n+\ln x+o(1),
+\qquad
+u_n(x)\sim\frac{\alpha\ln n}{n^\beta}.
+\]
+因此，由 $\sum_{n=1}^\infty (\ln n)/n^\beta$ 的敛散性可知，原级数对每个固定的 $x>0$ 收敛当且仅当 $\beta>1$。
+
+
+(2) 设 $\beta>1$。对任意 $A>0$ 及 $0<x\le A$，有
+\[
+0\le u_n(x)\le\frac{\ln(1+n^\alpha A)}{n^\beta}.
+\]
+右端关于 $n$ 的级数收敛，故由 Weierstrass 判别法，原级数在每个 $(0,A]$ 上一致收敛。它在整个 $(0,+\infty)$ 上不一致收敛：对每个固定的 $n$，$\sup_{x>0}u_n(x)=+\infty$，所以通项不可能在该区间上一致趋于零。
+
+
+(3) 当 $\beta>1$ 时，
+\[
+u_n'(x)=\frac{n^{\alpha-\beta}}{1+n^\alpha x}.
+\]
+任取 $0<\delta<A$。在 $[\delta,A]$ 上，
+\[
+0\le u_n'(x)\le\frac{1}{\delta n^\beta}.
+\]
+因此导数级数在每个这样的区间上一致收敛；原级数也在该区间上一致收敛。由逐项求导定理，和函数在 $(0,+\infty)$ 上可导，且
+\[
+S'(x)=\sum_{n=1}^{\infty}\frac{n^{\alpha-\beta}}{1+n^\alpha x}.
+\]
+若 $\beta\le1$，原级数对每个 $x>0$ 发散，因而不存在由该级数定义的和函数可供讨论其可导性。
+
+\item[第 13 题] 令 $\phi(x)=f(x)-x$。由于 $\phi$ 连续且处处不为 $0$，由介值定理可知它在 $\mathbb R$ 上恒正或恒负。
+
+任取初值 $x$，令 $x_0=x$，$x_{n+1}=f(x_n)$，则 $x_n=f_n(x)$（$n\ge 1$）。若 $\phi>0$，则 $x_{n+1}>x_n$，故 $\{x_n\}$ 严格递增。若它有界，则收敛到某个有限的 $L$；由连续性，
+\[
+L=\lim_{n\to\infty}x_{n+1}=\lim_{n\to\infty}f(x_n)=f(L),
+\]
+这与 $f$ 无不动点矛盾。因此该数列无上界。
+
+若 $\phi<0$，则 $\{x_n\}$ 严格递减。若它有界，则收敛到有限的 $L$，同样由连续性得到 $f(L)=L$，矛盾。因此该数列无下界。
+
+所以对任意初值 $x\in\mathbb R$，数列 $\{f_n(x)\}$ 都无界。
+\end{description}
+\end{document}

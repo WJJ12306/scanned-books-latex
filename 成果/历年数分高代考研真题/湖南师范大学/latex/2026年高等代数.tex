@@ -1,0 +1,152 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南师范大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （5 分）两个 $n$ 阶正定矩阵的和是否正定？为什么？
+
+\item[第 2 题] （5 分）若多项式 $f(x)$ 与 $g(x)$ 互素，那么 $f(x^2)$ 与 $g(x^2)$ 是否互素？为什么？
+
+\item[第 3 题] （5 分）若 3 阶非零方阵的所有二阶余子式均等于 0，那么其秩是多少？为什么？
+
+\item[第 4 题] （5 分）正交矩阵的复特征值一定是 $-1$ 或 $1$ 吗？为什么？
+
+\item[第 5 题] （5 分）若 $f'(x)$ 有 2 重根 $a$，那么 $a$ 是多项式 $f(x)$ 的 3 重根吗？为什么？
+
+\item[第 6 题] （15 分）计算如下 $n$ 阶行列式的值：$D_n=\begin{vmatrix}3&2&0&0&\cdots&0&0\\1&3&2&0&\cdots&0&0\\0&1&3&2&\cdots&0&0\\\vdots&\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&0&\cdots&3&2\\0&0&0&0&\cdots&1&3\end{vmatrix}$.
+
+\item[第 7 题] （15 分）记与矩阵 $A=\begin{pmatrix}1&2&0\\0&1&2\\2&0&1\end{pmatrix}$ 乘法可交换的所有实矩阵构成的集合为 $C(A)$，证明：$C(A)$ 是矩阵空间 $\mathbb{R}^{3\times3}$ 的线性子空间，并计算出一个基底。
+
+\item[第 8 题] （15 分）设 $V$ 是实线性空间，$v_1,v_2$ 是 $V$ 的一组基，且 $V$ 上线性变换 $\mathcal{T}$ 满足 $\mathcal{T}(v_1)=v_1+v_2,\ \mathcal{T}(v_2)=-2v_1+4v_2$。计算 $\mathcal{T}^{2026}(v_1)$ 在基 $v_1,v_2$ 下的坐标。
+
+\item[第 9 题] （15 分）设 $n$ 为正整数，且有理数域上二次型 $f(x_1,x_2,x_3)=2x_1^2+x_2^2+x_3^2+2nx_1x_2+4x_1x_3$ 有三个不小于 $-4$ 的整数特征值，确定 $n$ 的取值并计算此二次型在有理数域上的标准形。
+
+\item[第 10 题] （15 分）证明：多项式 $x^7+7x+1$ 在有理数域上不可约。
+
+\item[第 11 题] （15 分）设 $n\geq2$，$\mathcal{T}$ 是 $n$ 维线性空间 $V$ 上的线性变换，且向量 $v$ 满足 $\mathcal{T}^{n-1}v\neq0,\ \mathcal{T}^nv=0$。(1) 证明：向量组 $v,\mathcal{T}v,\ldots,\mathcal{T}^{n-1}v$ 线性无关。(2) 证明：$\mathcal{T}$ 不可以对角化。
+
+\item[第 12 题] （15 分）设 $A$ 为 2026 阶非零实矩阵，且 $A$ 的伴随矩阵与其转置矩阵相等，证明：$A$ 是行列式为 1 的正交矩阵。
+
+\item[第 13 题] （15 分）设实方阵 $A$ 满足 $A^4=-A^2$，证明：$A$ 的迹等于 0。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $A,B$ 均为 $n$ 阶正定矩阵。对任意非零实列向量 $x$，有 $x^{\mathsf T}Ax>0$ 且 $x^{\mathsf T}Bx>0$，因此
+\[
+x^{\mathsf T}(A+B)x=x^{\mathsf T}Ax+x^{\mathsf T}Bx>0.
+\]
+又因 $A,B$ 均为实对称矩阵，$A+B$ 仍为实对称矩阵。故 $A+B$ 是正定矩阵。
+
+\item[第 2 题] 是互素的。因为 $f(x)$ 与 $g(x)$ 互素，存在多项式 $u(x),v(x)$ 使得 $u(x)f(x)+v(x)g(x)=1$。将恒等式中的 $x$ 替换为 $x^2$，得 $u(x^2)f(x^2)+v(x^2)g(x^2)=1$。因此 $f(x^2)$ 与 $g(x^2)$ 的最大公因式为常数，即二者互素。
+
+\item[第 3 题] 其秩为 1。矩阵的秩小于 2，当且仅当它的所有二阶子式都为 0。题中所有二阶余子式均为 0，也就是所有二阶子式均为 0，因此 $\operatorname{rank}A\leq 1$。又因 $A$ 是非零矩阵，$\operatorname{rank}A\geq 1$。故 $\operatorname{rank}A=1$。
+
+\item[第 4 题] 不一定。若实正交矩阵 $Q$ 有复特征值 $\lambda$，取对应的非零复特征向量 $z$，则 $Q^*Q=I$，从而 $\|Qz\|=\|z\|$。由 $Qz=\lambda z$ 得 $|\lambda|=1$，但不必是 $\pm1$。例如 $Q=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 满足 $Q^{\mathsf T}Q=I$，其特征多项式为 $\det(\lambda I-Q)=\lambda^2+1$，特征值为 $i$ 和 $-i$。
+
+\item[第 5 题] 不一定。若 $a$ 是 $f'(x)$ 的二重根，则可写成 $f'(x)=(x-a)^2g(x)$，其中 $g(a)\ne 0$。因此 $f(x)-f(a)$ 在 $a$ 处有三重零点，但这并不意味着 $f(a)=0$。例如取 $f(x)=(x-a)^3+1$，则 $f'(x)=3(x-a)^2$，而 $f(a)=1\ne 0$，所以 $a$ 不是 $f(x)$ 的根，更不是其三重根。
+
+\item[第 6 题] 记该三对角行列式为 $D_n$。按第一行展开可得递推关系
+\[
+D_n=3D_{n-1}-2D_{n-2}\quad(n\ge 3).
+\]
+初值为 $D_1=3$，$D_2=\begin{vmatrix}3&2\\1&3\end{vmatrix}=7$。取 $D_0=1$，则特征方程为 $r^2-3r+2=0$，根为 $1,2$，故 $D_n=\alpha+\beta 2^n$。由 $D_0=1,D_1=3$ 得 $\alpha=-1,\beta=2$，因此
+\[
+\boxed{D_n=2^{n+1}-1}.
+\]
+
+\item[第 7 题] 令 $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$，则 $A=I+2P$。对任意矩阵 $X$，有 $XA=AX$ 当且仅当 $2XP=2PX$，即 $XP=PX$。因此 $C(A)$ 就是与 $P$ 可交换的矩阵集合。
+
+若 $X,Y\in C(A)$，则对任意实数 $\alpha,\beta$，有
+$(\alpha X+\beta Y)A=\alpha XA+\beta YA=\alpha AX+\beta AY=A(\alpha X+\beta Y)$。
+且零矩阵与 $A$ 可交换，故 $C(A)$ 是 $\mathbb{R}^{3\times3}$ 的线性子空间。
+
+注意 $P^3=I$，且 $e_1,Pe_1,P^2e_1$ 分别为 $e_1,e_3,e_2$，构成 $\mathbb{R}^3$ 的一组基。若 $X\in C(A)$，则 $XP=PX$。设 $Xe_1=ae_1+be_2+ce_3$，于是
+$Xe_1=ae_1+cPe_1+bP^2e_1$。
+矩阵 $Y=aI+cP+bP^2$ 与 $P$ 可交换，且 $Ye_1=Xe_1$。对 $k=0,1,2$，由交换关系得 $X(P^ke_1)=P^kXe_1=P^kYe_1=Y(P^ke_1)$。由于这些向量构成一组基，故 $X=Y$。反过来，$I,P,P^2$ 的任意线性组合都与 $P$ 可交换，从而与 $A$ 可交换。因此
+$C(A)=\operatorname{span}\{I,P,P^2\}$。
+
+其中
+$I=\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},\quad P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},\quad P^2=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$。
+这三个矩阵线性无关（例如它们的非零位置互不相同），故 $\{I,P,P^2\}$ 是 $C(A)$ 的一组基底。
+
+\item[第 8 题] 在基 $(v_1,v_2)$ 下，$\mathcal{T}$ 的矩阵为
+\[
+M=\begin{pmatrix}1&-2\\1&4\end{pmatrix}.
+\]
+其特征多项式为
+\[
+\det(\lambda I-M)=(\lambda-1)(\lambda-4)+2=(\lambda-2)(\lambda-3).
+\]
+对应特征向量可取 $p=(-2,1)^{\mathsf T}$（特征值 $2$）和 $q=(-1,1)^{\mathsf T}$（特征值 $3$）。由于 $(1,0)^{\mathsf T}=-p+q$，故
+\[
+M^{2026}\begin{pmatrix}1\\0\end{pmatrix}
+=-2^{2026}p+3^{2026}q
+=\begin{pmatrix}2^{2027}-3^{2026}\\3^{2026}-2^{2026}\end{pmatrix}.
+\]
+因此，$\mathcal{T}^{2026}(v_1)$ 在基 $(v_1,v_2)$ 下的坐标为 $\begin{pmatrix}2^{2027}-3^{2026}\\3^{2026}-2^{2026}\end{pmatrix}$。
+
+\item[第 9 题] 该二次型对应的对称矩阵为
+\[
+B=\begin{pmatrix}2&n&2\\n&1&0\\2&0&1\end{pmatrix}.
+\]
+计算特征多项式：
+\[
+\det(\lambda I-B)=(\lambda-1)(\lambda^2-3\lambda-n^2-2),
+\]
+故特征值为 $1$ 及
+\[
+\lambda_{\pm}=\frac{3\pm\sqrt{4n^2+17}}{2}.
+\]
+令 $m=\sqrt{4n^2+17}$。因为两个特征值均为整数，$m$ 是奇整数；又由 $\lambda_-\ge -4$ 得 $m\le 11$。正整数 $n$ 还给出 $m>4$，所以 $m\in\{5,7,9,11\}$。由 $n^2=(m^2-17)/4$，相应的 $n^2$ 依次为 $2,8,16,26$。只有 $n^2=16$ 可行，因此 $n=4$。此时特征值为 $6,1,-3$，均为不小于 $-4$ 的整数。
+
+代入 $n=4$，配方得
+\[
+\begin{aligned}
+f&=2x_1^2+x_2^2+x_3^2+8x_1x_2+4x_1x_3\\
+&=2(x_1+2x_2+x_3)^2-7x_2^2-8x_2x_3-x_3^2\\
+&=2(x_1+2x_2+x_3)^2-7\left(x_2+\frac47x_3\right)^2+\frac97x_3^2.
+\end{aligned}
+\]
+取有理可逆线性替换 $y_1=x_1+2x_2+x_3$，$y_2=x_2+\frac47x_3$，$y_3=x_3$，其变换矩阵为三角矩阵且行列式为 $1$。因此在有理数域上的标准形为
+\[
+2y_1^2-7y_2^2+\frac97y_3^2.
+\]
+
+\item[第 10 题] 令 $q(x)=x^7+7x+1$。模 $2$ 化简得 $\bar q(x)=x^7+x+1\in\mathbb{F}_2[x]$。若 $\bar q$ 可约，因为其次数为 $7$，它必有一个次数不超过 $3$ 的不可约因子。$\mathbb{F}_2$ 上次数不超过 $3$ 的首一不可约多项式为 $x$、$x+1$、$x^2+x+1$、$x^3+x+1$、$x^3+x^2+1$。其中 $\bar q(0)=1$、$\bar q(1)=1$，故没有一次因子；并且
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \bar q(x)\equiv 1\pmod{x^2+x+1},\qquad
+\bar q(x)\equiv x\pmod{x^3+x+1},\qquad
+\bar q(x)\equiv x\pmod{x^3+x^2+1}.\)}\]
+
+因此 $\bar q$ 没有次数不超过 $3$ 的不可约因子，故在 $\mathbb{F}_2[x]$ 中不可约。$q$ 是首一整系数多项式，所以由 Gauss 引理及模素数判别，$q$ 在 $\mathbb{Q}[x]$ 中不可约。
+
+\item[第 11 题] (1) 假设存在不全为零的系数，使 $\sum_{j=0}^{n-1}c_j\mathcal{T}^jv=0$。取最小的 $m$ 使 $c_m\neq0$，对等式作用 $\mathcal{T}^{n-1-m}$，得到 $c_m\mathcal{T}^{n-1}v+\sum_{j=m+1}^{n-1}c_j\mathcal{T}^{n-1-m+j}v=0$。后面各项的幂次均不小于 $n$，由 $\mathcal{T}^nv=0$ 均为零。因此 $c_m\mathcal{T}^{n-1}v=0$，与 $c_m\neq0$ 且 $\mathcal{T}^{n-1}v\neq0$ 矛盾。故 $v,\mathcal{T}v,\ldots,\mathcal{T}^{n-1}v$ 线性无关。
+
+
+(2) 由 (1)，这些向量构成 $V$ 的一组基。对 $0\leq k\leq n-1$，有 $\mathcal{T}^n(\mathcal{T}^kv)=\mathcal{T}^k(\mathcal{T}^nv)=0$，故 $\mathcal{T}^n=0$。若 $\mathcal{T}$ 可对角化，其对角矩阵的 $n$ 次幂为零，因而所有对角元均为零，推出 $\mathcal{T}=0$。这与 $\mathcal{T}^{n-1}v\neq0$ 矛盾，所以 $\mathcal{T}$ 不可对角化。
+
+\item[第 12 题] 设 $d=\det A$。由 $\operatorname{adj}(A)=A^{\mathsf T}$ 及恒等式 $A\operatorname{adj}(A)=dI$，得 $AA^{\mathsf T}=dI$。若 $d=0$，则对任意列向量 $x$，有
+\[
+\|A^{\mathsf T}x\|^2=x^{\mathsf T}AA^{\mathsf T}x=0\text{。}
+\]
+故 $A^{\mathsf T}x=0$ 对所有 $x$ 成立，即 $A=0$，与题设矛盾。因此 $d\ne0$。
+
+对 $\operatorname{adj}(A)=A^{\mathsf T}$ 两边取行列式。因为 $A$ 是 2026 阶矩阵，$\det(\operatorname{adj}(A))=(\det A)^{2025}$，且 $\det(A^{\mathsf T})=d$，所以 $d^{2025}=d$。由 $d\ne0$，得 $d^{2024}=1$，从而（因 $d$ 为实数）$d=\pm1$。又 $A$ 可逆，故 $AA^{\mathsf T}$ 正定；而 $AA^{\mathsf T}=dI$，于是 $d>0$，只能是 $d=1$。
+
+因此 $AA^{\mathsf T}=I$。这说明 $A$ 是正交矩阵，且 $\det A=1$，结论成立。
+
+\item[第 13 题] 由 $A^4=-A^2$ 得 $A^4+A^2=O$，即 $A^2(A^2+E)=O$。因此 $A$ 的最小多项式整除 $x^2(x^2+1)$，故 $A$ 的复特征值只能是 $0,i,-i$。由于 $A$ 是实矩阵，特征多项式为实系数多项式，非实特征值 $i$ 与 $-i$ 的代数重数相同。矩阵的迹等于其复特征值按代数重数求和；零特征值贡献为零，而 $i$ 与 $-i$ 成对相消。因此 $\operatorname{tr}A=0$。
+\end{description}
+\end{document}

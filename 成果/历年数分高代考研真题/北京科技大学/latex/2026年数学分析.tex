@@ -1,0 +1,227 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京科技大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle \lim_{x\to(\pi/2)^-}(\cos x)^{\pi/2-x}\)。
+
+\item[第 2 题] 设 \(a=\sum_{i=1}^{n}a_i\)，\(a_i>0\)，求 \(S=\sum_{i=1}^{n}a_i^2\) 的最小值。
+
+\item[第 3 题] 求积分 \(\displaystyle\int_{1/2}^{3/4}\frac{\arcsin\sqrt{x}}{\sqrt{x(1-x)}}\,dx\)。
+
+\item[第 4 题] 设 \(\{x_n\}\) 满足 \(x_1=1\)，\(x_{n+1}=x_n+\frac{1}{2x_n}\ (n=1,2,\ldots)\)，求极限 \(\displaystyle\lim_{n\to\infty}\frac{x_n^2-n}{\ln n}\)。
+
+\item[第 5 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上连续可微，\(\lim_{x\to+\infty}f'(x)=A\)，\(A\) 为常数，证明：\(\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x}=A\)。
+
+\item[第 6 题] 已知 \(f(x,y)=\varphi(|xy|)\)，其中 \(\varphi(0)=0\)，且 \(u=0\) 附近满足 \(|\varphi(u)|\leq u^2\)，证明：\(f(x,y)\) 在 \((0,0)\) 处可微。
+
+\item[第 7 题] 利用有限覆盖定理证明连续函数的根的存在定理。
+
+\item[第 8 题] 求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n a^n}{n\ln(n^2+n)}x^{2n-1}\) 的收敛域，其中 \(a>1\)。
+
+\item[第 9 题] 对于级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{\ln(1+n^2x)}{n}x^{-(n+1)}\)，证明：(1) 该级数在 \([1+\varepsilon_0,+\infty)\ (\varepsilon_0>0)\) 上一致收敛；(2) 该级数在 \((1,+\infty)\) 上不一致收敛。
+
+\item[第 10 题] 讨论 \(\displaystyle I(a)=\int_0^{+\infty}\frac{a}{1+x^2a^2}\,dx\) 在 \([a_0,+\infty)\) 和 \((0,+\infty)\) 的一致收敛性，其中 \(a_0>0\)。
+
+\item[第 11 题] 设 \(f(x)\) 是可导函数，对任意绕原点逆时针一周的分段光滑闭曲线 \(L\)，曲线积分 \(\displaystyle\int_L\frac{x\,dy-y\,dx}{f(x)+4y^2}\) 的值恒为常数 \(A\)，且 \(f(1)=2\)，求所有符合条件的函数 \(f\) 及其对应的 \(A\)。
+
+\item[第 12 题] 讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{x^{p-1}}{1+x}\,dx\) 的敛散性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=\frac{\pi}{2}-x\)。当 \(x\to(\pi/2)^-\) 时，\(t\to0^+\)，且 \(\cos x=\sin t\)。原极限化为 \(\lim_{t\to0^+}(\sin t)^t\)。设 \(L_t=(\sin t)^t\)，则
+\[
+\ln L_t=t\ln(\sin t)=t\ln t+t\ln\frac{\sin t}{t}.
+\]
+其中 \(t\ln t\to0\)，而 \(\frac{\sin t}{t}\to1\)，故 \(t\ln\frac{\sin t}{t}\to0\)。因此 \(\ln L_t\to0\)，由指数函数的连续性，原极限为 \(1\)。
+
+\item[第 2 题] 由柯西不等式，\[\left(\sum_{i=1}^{n}a_i\right)^2\leq n\sum_{i=1}^{n}a_i^2.\] 因为 \(\sum_{i=1}^{n}a_i=a\)，所以 \(S\geq \frac{a^2}{n}\)。等号当且仅当 \(a_1=\cdots=a_n\) 时成立；结合和为 \(a\)，等号点为 \(a_i=\frac{a}{n}\)（对所有 \(i\)），满足正性条件。因此 \(S_{\min}=\frac{a^2}{n}\)。
+
+\item[第 3 题] 令 \(x=\sin^2 t\)，则当 \(x\in[1/2,3/4]\) 时，\(t\in[\pi/4,\pi/3]\)。在此区间内，\(\arcsin\sqrt{x}=t\)，且 \(dx=2\sin t\cos t\,dt\)、\(\sqrt{x(1-x)}=\sin t\cos t\)。因此
+\[
+\int_{1/2}^{3/4}\frac{\arcsin\sqrt{x}}{\sqrt{x(1-x)}}\,dx
+=2\int_{\pi/4}^{\pi/3}t\,dt
+=\left.t^2\right|_{\pi/4}^{\pi/3}
+=\frac{7\pi^2}{144}.
+\]
+
+\item[第 4 题] 由递推式知所有 \(x_n>0\)。令 \(y_n=x_n^2\)，则
+\[
+y_{n+1}=y_n+1+\frac{1}{4y_n},\qquad y_1=1.
+\]
+累加得
+\[
+y_n=n+\frac14\sum_{k=1}^{n-1}\frac1{y_k}.
+\]
+又因 \(y_{k+1}\ge y_k+1\)，有 \(y_k\ge k\)。于是
+\[
+n\le y_n\le n+\frac14\sum_{k=1}^{n-1}\frac1k=n+O(\ln n),
+\]
+故 \(y_n/n\to1\)。因此，对任意 \(\varepsilon>0\)，当 \(k\) 充分大时，\(k\le y_k\le(1+\varepsilon)k\)，从而
+\[
+\frac1{(1+\varepsilon)k}\le\frac1{y_k}\le\frac1k.
+\]
+求和并利用调和级数与 \(\ln n\) 等价，再令 \(\varepsilon\to0^+\)，得到
+\[
+\lim_{n\to\infty}\frac{1}{\ln n}\sum_{k=1}^{n-1}\frac1{y_k}=1.
+\]
+故
+\[
+\lim_{n\to\infty}\frac{x_n^2-n}{\ln n}
+=\frac14\lim_{n\to\infty}\frac{1}{\ln n}\sum_{k=1}^{n-1}\frac1{y_k}
+=\boxed{\frac14}.
+\]
+
+\item[第 5 题] 由 Newton–Leibniz 公式，对任意 \(x>0\)，有
+\[
+\frac{f(x)}{x}-A=\frac{f(0)}{x}+\frac{1}{x}\int_0^x\bigl(f'(t)-A\bigr)\,dt.
+\]
+任取 \(\varepsilon>0\)。由 \(f'(t)\to A\)，存在 \(T>0\)，使得当 \(t\ge T\) 时，\(|f'(t)-A|<\varepsilon\)。对 \(x>T\)，令
+\[
+C_T=\int_0^T|f'(t)-A|\,dt,
+\]
+该积分有限，因为 \(f'\) 在紧区间 \([0,T]\) 上连续。于是
+\[
+\left|\frac{f(x)}{x}-A\right|
+\le \frac{|f(0)|+C_T}{x}+\frac{1}{x}\int_T^x|f'(t)-A|\,dt
+\le \frac{|f(0)|+C_T}{x}+\varepsilon.
+\]
+令 \(x\to+\infty\)，可得 \(\limsup_{x\to+\infty}\left|\frac{f(x)}{x}-A\right|\le\varepsilon\)。由于 \(\varepsilon>0\) 任意，故
+\[
+\lim_{x\to+\infty}\frac{f(x)}{x}=A.
+\]
+
+\item[第 6 题] 由 \(\varphi(0)=0\)，有 \(f(0,0)=0\)。令 \(r=\sqrt{x^2+y^2}\)。当 \((x,y)\) 充分接近原点时，\(|xy|\) 也充分接近 0，因此由条件可得 \(|f(x,y)|=|\varphi(|xy|)|\leq |xy|^2\)。又由 \(2|xy|\leq x^2+y^2=r^2\)，当 \(r>0\) 时，\[\frac{|f(x,y)-f(0,0)|}{r}\leq \frac{|xy|^2}{r}\leq \frac{r^4}{4r}=\frac{r^3}{4}\longrightarrow 0\quad ((x,y)\to(0,0)).\]故 \(f(x,y)=f(0,0)+0\cdot x+0\cdot y+o(\sqrt{x^2+y^2})\)，所以 \(f\) 在 \((0,0)\) 处可微，且微分为零映射。
+
+\item[第 7 题] 不妨设 \(f(a)<0<f(b)\)（若符号相反，可将 \(f\) 换成 \(-f\)）。反设 \([a,b]\) 上没有零点，则对每个 \(x\in[a,b]\)，有 \(f(x)\ne0\)。由连续性，存在 \(\delta_x>0\)，使得对所有满足 \(t\in[a,b]\)、\(|t-x|<\delta_x\) 的 \(t\)，都有
+\[
+|f(t)-f(x)|<\frac{|f(x)|}{2}.
+\]
+因此此时 \(f(t)\) 与 \(f(x)\) 同号。令 \(U_x=(x-\delta_x/2,x+\delta_x/2)\)。这些开区间覆盖 \([a,b]\)，由有限覆盖定理可取有限子覆盖 \(U_{x_1},\ldots,U_{x_m}\)。
+
+下面说明该有限覆盖有 Lebesgue 数。对每个 \(y\in[a,b]\)，选取一个包含 \(y\) 的覆盖集，并取 \(r_y>0\)，使得 \((y-r_y,y+r_y)\cap[a,b]\) 包含于该覆盖集。相对开区间 \((y-r_y/2,y+r_y/2)\cap[a,b]\) 覆盖 \([a,b]\)，故可取有限个覆盖它，记其中心为 \(y_1,\ldots,y_k\)。令 \(\lambda=\min_j r_{y_j}/2>0\)。若区间 \(I\subset[a,b]\) 的长度小于 \(\lambda\)，取 \(z\in I\)，并选取 \(j\) 使 \(|z-y_j|<r_{y_j}/2\)。对任意 \(t\in I\)，有
+\[
+|t-y_j|\le |t-z|+|z-y_j|<\lambda+r_{y_j}/2\le r_{y_j},
+\]
+所以 \(I\) 包含于某个 \(U_{x_i}\)。
+
+取分点 \(a=t_0<t_1<\cdots<t_N=b\)，使每段长度小于 \(\lambda\)。每个 \([t_{i-1},t_i]\) 都包含于某个 \(U_{x_j}\)，故该段两端的函数值都与 \(f(x_j)\) 同号，因而 \(f(t_{i-1})\) 与 \(f(t_i)\) 同号。逐段传递可知 \(f(a)\) 与 \(f(b)\) 同号，矛盾。因此 \([a,b]\) 上存在零点；又因 \(f(a)f(b)<0\)，端点均非零，故存在 \(\xi\in(a,b)\) 使 \(f(\xi)=0\)。
+
+\item[第 8 题] 记通项为 \(u_n(x)=\frac{(-1)^n a^n}{n\ln(n^2+n)}x^{2n-1}\)。当 \(x\ne0\) 时，
+\[
+\lim_{n\to\infty}\sqrt[n]{|u_n(x)|}
+=\lim_{n\to\infty}\frac{a|x|^{2-1/n}}{\sqrt[n]{n\ln(n^2+n)}}=ax^2,
+\]
+因为 \(|x|^{-1/n}\to1\) 且 \(\sqrt[n]{n\ln(n^2+n)}\to1\)。故 \(ax^2<1\) 时级数绝对收敛；\(ax^2>1\) 时通项不趋于零，级数发散。\(x=0\) 时各项均为零。
+
+当 \(x=1/\sqrt a\) 时，级数为
+\[
+\sqrt a\sum_{n=1}^{\infty}\frac{(-1)^n}{n\ln(n^2+n)}.
+\]
+当 \(x=-1/\sqrt a\) 时，级数为
+\[
+-\sqrt a\sum_{n=1}^{\infty}\frac{(-1)^n}{n\ln(n^2+n)}.
+\]
+令 \(b_n=1/[n\ln(n^2+n)]\)。它为正、递减且趋于零，故由 Leibniz 判别法，两端点处都收敛。另一方面，
+\[
+\lim_{n\to\infty}\frac{1/[n\ln(n^2+n)]}{1/(2n\ln n)}=1,
+\]
+而 \(\sum_{n=2}^{\infty}1/(2n\ln n)\) 发散，故两端点处均不绝对收敛。
+
+综上，收敛域为 \(\left[-\frac1{\sqrt a},\frac1{\sqrt a}\right]\)；开区间内绝对收敛，两个端点条件收敛。
+
+\item[第 9 题] 记 \(u_n(x)=\frac{\ln(1+n^2x)}{n}x^{-(n+1)}\)。
+
+
+(1) 令 \(b=1+\varepsilon_0>1\)，并设 \(g_n(x)=\ln(1+n^2x)x^{-(n+1)}\)。对 \(x\ge b\)，
+\[
+g_n'(x)=x^{-(n+2)}\left[\frac{n^2x}{1+n^2x}-(n+1)\ln(1+n^2x)\right].
+\]
+对任意 \(t>0\)，有 \(\ln(1+t)>\frac{t}{1+t}\)（例如，两边之差在 \(t=0\) 为零且导数为 \(\frac{t}{(1+t)^2}>0\)）。取 \(t=n^2x\)，可知方括号小于 \(-\frac{n^3x}{1+n^2x}<0\)，所以 \(g_n\) 在 \([b,+\infty)\) 上递减。因此
+\[
+0\le u_n(x)\le \frac{\ln(1+n^2b)}{n b^{n+1}},\qquad x\ge b.
+\]
+由于 \(b>1\)，级数 \(\sum_{n=1}^{\infty}\frac{\ln(1+n^2b)}{n b^{n+1}}\) 收敛（其项至多具有多项式及对数因子乘以几何衰减因子）。由 Weierstrass 判别法，原级数在 \([1+\varepsilon_0,+\infty)\) 上一致收敛。
+
+
+(2) 对每个正整数 \(N\)，取 \(x_N=1+\frac1N\in(1,+\infty)\)。当 \(N\le n\le 2N\) 时，利用 \(\ln(1+s)\le s\) 得
+\[
+x_N^{n+1}\le \left(1+\frac1N\right)^{2N+1}\le e^{2+1/N}\le e^3,
+\]
+且 \(\ln(1+n^2x_N)\ge 2\ln n\)。故
+\[
+u_n(x_N)\ge \frac{2\ln n}{n e^3}.
+\]
+于是
+\[
+\sum_{n=N}^{2N}u_n(x_N)\ge \frac{2}{e^3}\sum_{n=N}^{2N}\frac{\ln n}{n}\ge \frac{2\ln N}{e^3}\sum_{n=N}^{2N}\frac1n\ge \frac{\ln N}{e^3},
+\]
+其中最后一步用到 \(\sum_{n=N}^{2N}\frac1n\ge\frac12\)。右端随 \(N\to\infty\) 趋于无穷。若原级数在 \((1,+\infty)\) 上一致收敛，则由一致 Cauchy 准则，任意 \(x\in(1,+\infty)\) 的区间尾和 \(\sum_{n=N}^{2N}u_n(x)\) 应一致趋于零；上述取值 \(x=x_N\) 与此矛盾。因此原级数在 \((1,+\infty)\) 上不一致收敛。
+
+\item[第 10 题] 对 \(R>0\)，记尾积分
+\[
+T_R(a)=\int_R^{+\infty}\frac{a}{1+x^2a^2}\,dx.
+\]
+因参数范围内 \(a>0\)，令 \(t=ax\)，得
+\[
+T_R(a)=\int_{aR}^{+\infty}\frac{dt}{1+t^2}=\frac{\pi}{2}-\arctan(aR).
+\]
+若 \(a\ge a_0>0\)，利用 \(1/(1+t^2)\le 1/t^2\)（\(t>0\)），有
+\[
+0\le T_R(a)\le \int_{aR}^{+\infty}\frac{dt}{t^2}=\frac{1}{aR}\le\frac{1}{a_0R}.
+\]
+因此 \(\sup_{a\ge a_0}T_R(a)\le 1/(a_0R)\to0\)，由反常积分的一致 Cauchy 准则，积分在 \([a_0,+\infty)\) 上一致收敛。
+
+对任意固定 \(R>0\)，当 \(a\to0^+\) 时，\(T_R(a)\to\pi/2\)，且 \(T_R(a)<\pi/2\)，故
+\[
+\sup_{a>0}T_R(a)=\frac{\pi}{2}.
+\]
+该上确界不随 \(R\to+\infty\) 趋于零，所以积分在 \((0,+\infty)\) 上不一致收敛。
+
+\item[第 11 题] 全部解为
+\[
+f(x)=\begin{cases}2x^2,&x\ge0,\\cx^2,&x<0,\end{cases}
+\qquad A=\frac{\pi}{2\sqrt2}+\frac{\pi}{2\sqrt c},\qquad c>0.
+\]
+记 \(D=f(x)+4y^2\)、\(P=-y/D\)、\(Q=x/D\)。任意围绕原点的曲线积分都存在，要求在穿孔平面上 \(D\ne0\)。通过两条绕原点一周、仅在局部路径不同的闭曲线作差，知任何不含原点的小矩形边界积分为零。
+仅知 \(f\) 可导，也足以推出 \(Q_x=P_y\)：对小矩形 \([x,x+d]\times[y,y+h]\)，边界零积分等价于
+\[
+\int_y^{y+h}[Q(x+d,t)-Q(x,t)]\,dt
+=\int_x^{x+d}[P(s,y+h)-P(s,y)]\,ds.
+\]
+因 \(Q\) 连续且 \(P_y\) 连续，先除以 \(h\) 并令 \(h\to0\)，得
+\(Q(x+d,y)-Q(x,y)=\int_x^{x+d}P_y(s,y)\,ds\)。再除以 \(d\) 取极限，得 \(Q_x=P_y\)，不必假设 \(f'\) 连续。于是
+\[
+Q_x-P_y=\frac{2f(x)-xf'(x)}{(f(x)+4y^2)^2}=0.
+\]
+故 \(xf'(x)=2f(x)\)。对 \(x\ne0\)，有 \((f(x)/x^2)'=0\)，所以正、负半轴各有独立常数。由 \(f(1)=2\) 得正半轴系数为2，由连续性得 \(f(0)=0\)，负半轴系数记作 \(c\)。若 \(c\le0\)，取 \(x<0\) 和适当的 \(y\) 即能使 \(cx^2+4y^2=0\)，违反任意曲线均可积分的条件，故 \(c>0\)。在0处两侧导数都为0，因此可导性不再限制 \(c\)。
+
+反过来，上述任意 \(c>0\) 给出的 \(f\) 在全实轴可导，且 \(f'\) 连续；对应 \(P,Q\) 在穿孔平面具有连续一阶偏导并满足 \(Q_x=P_y\)。由格林公式，其闭曲线积分只取决于绕数，可沿单位圆计算。对系数为 \(k>0\) 的一个半圆，令 \(u=\tan\theta\)，积分为
+\[
+\int_{-\pi/2}^{\pi/2}\frac{d\theta}{k\cos^2\theta+4\sin^2\theta}
+=\int_{-\infty}^{+\infty}\frac{du}{k+4u^2}
+=\frac{\pi}{2\sqrt k}.
+\]
+右半圆取 \(k=2\)，左半圆取 \(k=c\)，得到前述 \(A\)，并验证所有固定正向曲线均满足题设。
+
+\item[第 12 题] 设 \(p\in\mathbb R\)。被积函数在 \((0,+\infty)\) 上为正，故只需分别检查两个端点。
+
+当 \(x\to0^+\) 时，\(\frac{x^{p-1}}{1+x}\sim x^{p-1}\)。由于 \(\int_0^1 x^{p-1}\,dx\) 当且仅当 \(p>0\) 收敛，原积分在 0 端收敛当且仅当 \(p>0\)。
+
+当 \(x\to+\infty\) 时，\(\frac{x^{p-1}}{1+x}\sim x^{p-2}\)。由于 \(\int_1^{+\infty}x^{p-2}\,dx\) 当且仅当 \(p-2<-1\)，即 \(p<1\)，原积分在无穷远端收敛当且仅当 \(p<1\)。
+
+因此，两个端点同时收敛当且仅当 \(0<p<1\)。当 \(p\leq0\) 时在 0 端发散；当 \(p\geq1\) 时在无穷远端发散。
+\end{description}
+\end{document}

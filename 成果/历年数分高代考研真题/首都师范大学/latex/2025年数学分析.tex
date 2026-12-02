@@ -1,0 +1,230 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 首都师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算题。
+
+1. 求极限 $\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{\frac{1}{1-\cos x}}$。
+
+2. 设函数 $f(x)$ 在点 $a$ 可导且 $f(a)\ne0$，求 $\lim_{n\to\infty}\left[\frac{f(a+\frac1n)}{f(a)}\right]^n$。
+
+3. 求级数 $\displaystyle\sum_{n=1}^{\infty}\frac{n}{3^n}$ 的和。
+
+\item[第 2 题] 考虑方程 $e^{x+2y+3z}+xyz=1$。
+
+1. 在 $3e^{x+2y+3z}+xy\ne0$ 的解点附近，设 $z=z(x,y)$ 由上式确定，求 $dz$。
+
+2. 设曲面 $S$ 由上式确定，求 $S$ 上过点 $(0,0,0)$ 的切平面方程和法线方程。
+
+\item[第 3 题] 考虑函数 $f(x)=\begin{cases}\frac{x}{3}+x^2\sin\frac1x,&x\ne0,\\0,&x=0.\end{cases}$
+
+1. 讨论函数 $f(x)$ 的连续性和可导性。
+
+2. 讨论是否存在 $x=0$ 的一个邻域，使得 $f(x)$ 在该邻域内单调，并给出理由。
+
+\item[第 4 题] 证明不等式 $xy\le x\ln x-x+e^y$，$x\ge1$，$y\ge0$。
+
+\item[第 5 题] 设 $L$ 为球面 $x^2+y^2+z^2=a^2$（$a>0$）和平面 $x+y+z=0$ 的交线。一质点在点 $M(x,y,z)$ 处受到力 $\mathbf F=y\mathbf i+z\mathbf j+x\mathbf k$ 的作用，其中 $\mathbf i=(1,0,0),\mathbf j=(0,1,0),\mathbf k=(0,0,1)$。此质点沿 $L$ 运动一周，方向从 $z$ 轴正向看为逆时针方向，求 $\mathbf F$ 所作的功 $W$。
+
+\item[第 6 题] 设 $f(x)$ 是区间 $[a,b]$ 上的连续函数，且满足 $\int_a^b x^k f(x)\,dx=0$，$k=0,1,\cdots,n$。证明：函数 $f(x)$ 在 $(a,b)$ 内至少有 $n+1$ 个不同的零点。
+
+\item[第 7 题] 设 $f(x)=\displaystyle\sum_{n=1}^{\infty}\frac{\cos nx}{n^2+1}$。
+
+1. 证明：$f(x)$ 在区间 $(0,2\pi)$ 内连续，且有连续的导函数。
+
+2. 记 $F(x)=\int_0^x f(t)\,dt$，证明：$-\frac1{30}<F(\frac\pi2)<\frac12$。
+
+\item[第 8 题] 讨论反常积分 $\displaystyle\int_0^{+\infty}\frac{x\sin x}{1+x^p}\,dx$，$p\ge0$，的敛散性，包括绝对收敛、条件收敛和发散。
+
+\item[第 9 题] 设 $f(x)$ 以 $2\pi$ 为周期且具有一阶连续的导函数。证明：$f(x)$ 的傅里叶级数在 $(-\infty,+\infty)$ 上一致收敛于 $f(x)$。
+
+\item[第 10 题] 若函数 $f(x)$ 在 $(0,1)$ 内可微，且 $\lim_{x\to0+}f(x)=+\infty$，证明：$\displaystyle\liminf_{x\to0^+}f'(x)=-\infty$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 令所求极限为 \(L\)。当 \(x\) 充分接近 \(0\) 时，\(\sin x/x>0\)，可取对数：
+\[
+\ln L=\lim_{x\to0}\frac{\ln(\sin x/x)}{1-\cos x}.
+\]
+由 Taylor 展开，
+\[
+\frac{\sin x}{x}=1-\frac{x^2}{6}+O(x^4),\qquad
+\ln\frac{\sin x}{x}=-\frac{x^2}{6}+O(x^4),\qquad
+1-\cos x=\frac{x^2}{2}+O(x^4).
+\]
+因此 \(\ln L=-\frac13\)，故 \(L=e^{-1/3}\)。
+
+
+(2) 令
+\[
+u_n=\frac{f(a+\frac1n)-f(a)}{f(a)}.
+\]
+由 \(f\) 在 \(a\) 处可导且 \(f(a)\ne0\)，有
+\[
+u_n\to0,\qquad
+nu_n=\frac{f(a+\frac1n)-f(a)}{1/n}\cdot\frac1{f(a)}\longrightarrow\frac{f'(a)}{f(a)}.
+\]
+利用 \(\lim_{u\to0}\frac{\ln(1+u)}u=1\)，得到
+\[
+n\ln(1+u_n)=(nu_n)\frac{\ln(1+u_n)}{u_n}\longrightarrow\frac{f'(a)}{f(a)}.
+\]
+于是
+\[
+\left[\frac{f(a+\frac1n)}{f(a)}\right]^n=(1+u_n)^n\longrightarrow e^{f'(a)/f(a)}.
+\]
+
+
+(3) 当 \(|r|<1\) 时，几何级数求导得
+\[
+\sum_{n=1}^{\infty}nr^n=\frac{r}{(1-r)^2}.
+\]
+取 \(r=\frac13\)，可得
+\[
+\sum_{n=1}^{\infty}\frac{n}{3^n}=\frac{1/3}{(1-1/3)^2}=\frac34.
+\]
+第(1)问先求得对数表达式的有限极限，再由指数函数连续性保证原极限存在；第(2)问因\(u_n\to 0\)，充分大时\(1+u_n>0\)可取对数，\(u_n=0\)时按ln(1+u)/u在0处连续延拓为1。
+
+\item[第 2 题] 令 $G(x,y,z)=e^{x+2y+3z}+xyz-1$，并记 $U=x+2y+3z$。对 $G=0$ 作全微分：
+\[e^U(dx+2dy+3dz)+yz\,dx+xz\,dy+xy\,dz=0.\]
+因此在 $G_z=3e^U+xy\ne0$ 处，
+\[dz=-\frac{(e^U+yz)\,dx+(2e^U+xz)\,dy}{3e^U+xy}.\]
+
+点 $(0,0,0)$ 满足曲面方程，且 $\nabla G(0,0,0)=(1,2,3)\ne(0,0,0)$。故该点的切平面为
+\[x+2y+3z=0,\]
+法线为
+\[(x,y,z)=t(1,2,3)\quad(t\in\mathbb R),\]
+等价地，$\frac{x}{1}=\frac{y}{2}=\frac{z}{3}$。
+
+\item[第 3 题] 当 $x\ne0$ 时，$f$ 连续。又因 $|x^2\sin\frac1x|\le x^2\to0$，有
+\[
+\lim_{x\to0}f(x)=\lim_{x\to0}\left(\frac{x}{3}+x^2\sin\frac1x\right)=0=f(0),
+\]
+故 $f$ 在 $x=0$ 连续，从而在 $\mathbb R$ 上连续。
+
+当 $x\ne0$ 时，
+\[
+f'(x)=\frac13+2x\sin\frac1x-\cos\frac1x.
+\]
+在 $x=0$ 处，
+\[
+f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}x=\lim_{x\to0}\left(\frac13+x\sin\frac1x\right)=\frac13.
+\]
+因此 $f$ 在全体实数上可导。
+
+但 $f'$ 在 $0$ 处不连续。取 $x_k=\frac1{2k\pi}$、$y_k=\frac1{(2k+1)\pi}$（$k\ge1$），两列都趋于 $0$，且
+\[
+f'(x_k)=-\frac23,\qquad f'(y_k)=\frac43.
+\]
+所以 $f'(x)$ 在 $x\to0$ 时没有极限，尤其不连续于 $0$。
+
+任取含 $0$ 的邻域，其中都包含充分大的 $k$ 对应的 $x_k,y_k$，而 $f'(x_k)<0<f'(y_k)$。若 $f$ 在该邻域单调不减，则其处处存在的导数应非负；若单调不增，则导数应非正。两者均与上述导数值矛盾。因此不存在 $x=0$ 的邻域使 $f$ 在其中单调。
+
+\item[第 4 题] 固定 $y\ge0$，定义 $\Phi(x)=x\ln x-x+e^y-xy=x\ln x-(y+1)x+e^y$，其中 $x\ge1$。则 $\Phi'(x)=\ln x-y$，$\Phi''(x)=1/x>0$。因此 $\Phi$ 严格凸，其唯一驻点为 $x=e^y$；由于 $y\ge0$，该点属于定义域，且为全局最小点。计算得
+\[
+\Phi(e^y)=ye^y-(y+1)e^y+e^y=0.
+\]
+故对所有 $x\ge1,y\ge0$，有 $\Phi(x)\ge0$，即 $xy\le x\ln x-x+e^y$。
+
+\item[第 5 题] 取 $\mathbf F=(y,z,x)$。由 Stokes 公式，
+\[
+W=\oint_L y\,dx+z\,dy+x\,dz=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS,
+\]
+其中 $S$ 取平面 $x+y+z=0$ 内由 $L$ 围成的圆盘。计算得
+\[
+\nabla\times\mathbf F=(-1,-1,-1).
+\]
+取单位法向量 $\mathbf n=(1,1,1)/\sqrt3$。它的 $z$ 分量为正，故与从 $z$ 轴正向看为逆时针的边界方向相配。该平面过球心，所以截得大圆，圆盘面积为 $\pi a^2$。因此
+\[
+W=(-1,-1,-1)\cdot\frac{(1,1,1)}{\sqrt3}\,\pi a^2=-\sqrt3\,\pi a^2.
+\]
+
+\item[第 6 题] 若 $f\equiv 0$，结论显然成立。以下设 $f$ 不恒为零，并反设它在 $(a,b)$ 内不同零点的个数不超过 $n$。从这些零点中取出使 $f$ 变号的零点，记为 $c_1,\ldots,c_m$，其中 $m\le n$。令
+\[
+P(x)=\prod_{j=1}^m(x-c_j),
+\]
+若没有变号零点，则取 $P(x)=1$。
+
+在每个变号零点处，$P$ 与 $f$ 都变号；在其他零点处，$f$ 不变号而 $P$ 不变号。因此 $P(x)f(x)$ 在 $(a,b)$ 上不变号。它也不恒为零，故由连续性有
+\[
+\int_a^b P(x)f(x)\,dx\ne 0.
+\]
+另一方面，$\deg P=m\le n$，可写成 $P(x)=\sum_{k=0}^m\alpha_kx^k$。由题设，
+\[
+\int_a^b P(x)f(x)\,dx
+=\sum_{k=0}^m\alpha_k\int_a^b x^kf(x)\,dx=0,
+\]
+矛盾。因此 $f$ 在 $(a,b)$ 内至少有 $n+1$ 个不同的零点。
+
+\item[第 7 题] 先证连续性。对任意 $x\in\mathbb R$，有
+\[
+\left|\frac{\cos nx}{n^2+1}\right|\leq \frac1{n^2+1},
+\]
+且 $\sum_{n=1}^{\infty}\frac1{n^2+1}$ 收敛。因此由 Weierstrass 判别法，定义 $f$ 的级数在 $\mathbb R$ 上一致收敛。每一项连续，故 $f$ 在 $\mathbb R$ 上连续。
+
+对导数级数，在任意闭区间 $[\delta,2\pi-\delta]\subset(0,2\pi)$ 上，三角和满足
+\[
+\left|\sum_{k=1}^N\sin kx\right|
+=\left|\frac{\sin(Nx/2)\sin((N+1)x/2)}{\sin(x/2)}\right|
+\leq \frac1{\sin(\delta/2)}.
+\]
+而 $a_n=\frac{n}{n^2+1}$ 单调趋于 $0$，故由 Dirichlet 判别法，级数 $\sum_{n=1}^{\infty}a_n\sin nx$ 在该区间上一致收敛。结合原级数的收敛，由逐项求导定理可知，$f$ 在每个这样的区间上可逐项求导，且
+\[
+f'(x)=-\sum_{n=1}^{\infty}\frac{n\sin nx}{n^2+1}.
+\]
+导数级数在每个内闭区间上一致收敛，故其和连续。因此 $f'$ 在 $(0,2\pi)$ 上连续。
+
+再计算 $F(\frac\pi2)$。原级数在 $[0,\frac\pi2]$ 上一致收敛，故可逐项积分：
+\[
+F\left(\frac\pi2\right)=\sum_{n=1}^{\infty}\frac{\sin(n\pi/2)}{n(n^2+1)}
+=\sum_{k=0}^{\infty}(-1)^k b_k,
+\qquad b_k=\frac1{(2k+1)((2k+1)^2+1)}.
+\]
+$b_k$ 正且递减趋于 $0$，所以交错级数的和严格介于前两个部分和之间：
+\[
+b_0-b_1<F\left(\frac\pi2\right)<b_0.
+\]
+其中 $b_0=\frac12$，$b_1=\frac1{30}$，从而
+\[
+\frac7{15}=\frac12-\frac1{30}<F\left(\frac\pi2\right)<\frac12.
+\]
+这蕴含所求不等式 $-\frac1{30}<F(\frac\pi2)<\frac12$。
+
+\item[第 8 题] 当 $x\to0^+$ 时，$\sin x\sim x$ 且 $1+x^p$ 趋于正的有限值（$p=0$ 时恒为 $2$），故被积函数为 $O(x^2)$，下端点收敛。
+令 $g_p(x)=\frac{x}{1+x^p}$，则 $g_p'(x)=\frac{1+(1-p)x^p}{(1+x^p)^2}$。若 $p>1$，则 $g_p(x)\to0$，且 $g_p$ 充分大时单调递减；由 Dirichlet 判别法，原积分收敛。
+若 $0\le p\le1$，则 $g_p'(x)>0$，且 $g_p(x)\to1$（$p=1$）或 $g_p(x)\to+\infty$（$p<1$）。取区间 $I_m=[2m\pi+\frac\pi6,2m\pi+\frac{5\pi}6]$，其上 $\sin x\ge\frac12$，因此 $\int_{I_m}g_p(x)\sin x\,dx\ge\frac\pi3g_p(2m\pi+\frac\pi6)$，右端不趋于 $0$。这违反反常积分收敛所需的柯西准则，故 $p\le1$ 时发散。
+再看绝对收敛。对 $x\ge1$，$g_p(x)\asymp x^{1-p}$。若 $p>2$，则 $g_p(x)|\sin x|\le x^{1-p}$，故绝对收敛。若 $1<p\le2$，在上述各区间 $I_m$ 上，$|\sin x|\ge\frac12$，且 $g_p(x)\asymp m^{1-p}$，故绝对值积分下界对应于发散级数 $\sum_m m^{1-p}$，不绝对收敛。因此：$0\le p\le1$ 时发散；$1<p\le2$ 时条件收敛；$p>2$ 时绝对收敛。
+
+\item[第 9 题] 记 $f'$ 的傅里叶系数为 $\alpha_n,\beta_n$（分别对应 $\cos nx,\sin nx$）。对 $n\ge1$ 分部积分，利用 $f(\pi)=f(-\pi)$ 及端点处 $\sin(n\pi)=0$，得
+\[
+a_n=-\frac{\beta_n}{n},\qquad b_n=\frac{\alpha_n}{n}.
+\]
+由于 $f'$ 连续，故 $f'\in L^2[-\pi,\pi]$。由 Bessel 不等式，$\sum_{n=1}^{\infty}(\alpha_n^2+\beta_n^2)<\infty$，因此
+\[
+\sum_{n=1}^{\infty}n^2a_n^2<\infty,\qquad \sum_{n=1}^{\infty}n^2b_n^2<\infty.
+\]
+由 Cauchy–Schwarz 不等式，
+\[
+\sum_{n=1}^{\infty}|a_n|\le \Bigl(\sum_{n=1}^{\infty}\frac1{n^2}\Bigr)^{1/2}\Bigl(\sum_{n=1}^{\infty}n^2a_n^2\Bigr)^{1/2}<\infty,
+\]
+同理 $\sum_{n=1}^{\infty}|b_n|<\infty$。于是
+\[
+|a_n\cos nx+b_n\sin nx|\le |a_n|+|b_n|,
+\]
+由 Weierstrass 判别法，傅里叶级数在 $\mathbb R$ 上绝对且一致收敛。又因 $f$ 为 $C^1$ 周期函数，Dirichlet 收敛定理给出其傅里叶级数每点收敛到 $f(x)$。故该级数在 $(-\infty,+\infty)$ 上一致收敛于 $f(x)$。
+
+\item[第 10 题] 对每个正整数 $n$，取 $t_n\in(0,\min\{1/n,1\})$。因 $f(s)\to+\infty$，可取 $s_n\in(0,t_n)$ 使 $f(s_n)>f(t_n)+nt_n$。于是 $f(s_n)>f(t_n)+n(t_n-s_n)$。在 $[s_n,t_n]$ 上应用拉格朗日中值定理，存在 $\xi_n\in(s_n,t_n)$ 使得 $f'(\xi_n)=\frac{f(t_n)-f(s_n)}{t_n-s_n}<-n$。又 $0<\xi_n<t_n<1/n$，故 $\xi_n\to0+$，且 $f'(\xi_n)<-n$，从而 $f'(\xi_n)\to-\infty$。因此 $\liminf_{x\to0^+}f'(x)=-\infty$。
+\end{description}
+\end{document}

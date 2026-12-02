@@ -1,0 +1,249 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中师范大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算 \(\displaystyle \lim_{x\to+\infty}\left[\left(x^3-x^2+\frac{x}{2}\right)e^{1/x}-\sqrt{1+x^6}\right]\)。
+
+\item[第 2 题] 将 \(f(x)=\sin x\)，\(x\in[0,\pi]\) 展开成余弦级数。
+
+\item[第 3 题] 计算 \(\displaystyle \iint_D e^{\frac{y}{x+y}}\,dx\,dy\)，其中 \(D=\{(x,y)\mid x+y\le1,\ x\ge0,\ y\ge0\}\)。题面指数分母按页内OCR修正为 \(x+y\)。
+
+\item[第 4 题] 计算 \(\displaystyle I=\int_\Gamma\frac{(x+y)\,dx-(x-y)\,dy}{x^2+y^2}\)，其中 \(\Gamma\) 是由方程 \(x^2+y^2=a^2\ (a>0)\) 确定的曲线，方向取逆时针。
+
+\item[第 5 题] 计算 \(\displaystyle I=\iint_S x\,dy\,dz+y\,dz\,dx+z\,dx\,dy\)，其中 \(S\) 是由方程 \(x^2+y^2+z^2=a^2\ (a>0)\) 确定的曲面，方向取外侧。
+
+\item[第 6 题] 设 \(\lim_{n\to\infty}a_n=a\)，\(\lim_{n\to\infty}b_n=b\)，记 \(\displaystyle c_n=\frac{a_1b_n+a_2b_{n-1}+\cdots+a_nb_1}{n}\)。请用数列极限的定义证明 \(\lim_{n\to\infty}c_n=ab\)。
+
+\item[第 7 题] 设 \(f(x)\) 在 \(( -\infty,+\infty)\) 上二阶可微，记 \(M_i=\sup_{-\infty<x<+\infty}|f^{(i)}(x)|<+\infty\ (i=0,1,2)\)。证明：\(M_1^2\le2M_0M_2\)。
+
+\item[第 8 题] 设 \((a,b)\) 为有界区间，证明：函数 \(f(x)\) 在 \((a,b)\) 上一致连续的充要条件是对于 \((a,b)\) 上的任意 Cauchy 列 \(\{x_n\}\)，函数值数列 \(\{f(x_n)\}\) 也是 Cauchy 列。
+
+\item[第 9 题] 设 \(f(x)\) 为 \(\mathbb R\) 上的连续函数，记 \(\displaystyle \varphi(x)=f(x)\int_0^x f(t)\,dt\)，\(x\in(-\infty,+\infty)\)。若 \(\varphi(x)\) 在 \(( -\infty,+\infty)\) 上单调递减，证明：\(f(x)\equiv0\)。
+
+\item[第 10 题] 设 \(\{x_n\}\) 为 \((0,1)\) 中的数列，满足当 \(i\ne j\) 时 \(x_i\ne x_j\)。讨论函数 \(\displaystyle f(x)=\sum_{n=1}^{\infty}\frac{\operatorname{sgn}(x-x_n)}{2^n}\) 在 \((0,1)\) 上的连续性，其中 \(\operatorname{sgn}(x)\) 表示符号函数。
+
+\item[第 11 题] 含参量反常积分 \(\displaystyle I(r)=\int_0^{+\infty}re^{-rx}\,dx\)。(1) 证明：\(I(r)\) 在区间 \([a,b]\) 上关于 \(r\) 一致收敛，其中 \(0<a<b\)。(2) 证明：\(I(r)\) 在区间 \([0,b]\) 上关于 \(r\) 不一致收敛，其中 \(0<b\)。
+
+\item[第 12 题] 设级数 \(\sum_{n=1}^{\infty}a_n\) 收敛，级数 \(\sum_{n=1}^{\infty}(b_{n+1}-b_n)\) 绝对收敛。(1) 叙述阿贝尔变换，即级数的分部求和公式。(2) 证明：\(\lim_{n\to\infty}b_n\) 存在。(3) 证明：\(\sum_{n=1}^{\infty}a_nb_n\) 收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to+\infty\) 时，\(e^{1/x}=1+\frac1x+\frac1{2x^2}+\frac1{6x^3}+O(x^{-4})\)，故
+\[
+\begin{aligned}
+\left(x^3-x^2+\frac{x}{2}\right)e^{1/x}
+&=x^3+\left(\frac12-1+\frac12\right)x
+ +\left(\frac16-\frac12+\frac12\right)+O(x^{-1})\\
+&=x^3+\frac16+O(x^{-1}).
+\end{aligned}
+\]
+又因为 \(x>0\)，
+\[
+\sqrt{1+x^6}=x^3\sqrt{1+x^{-6}}=x^3+O(x^{-3}).
+\]
+两式相减，原式为 \(\frac16+O(x^{-1})\)，因此极限为 \(\boxed{\frac16}\)。
+
+\item[第 2 题] 余弦级数写作 \(\sin x\sim \frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx\)，其中 \(a_n=\frac{2}{\pi}\int_0^\pi \sin x\cos nx\,dx\)。
+
+先算 \(a_0=\frac{2}{\pi}\int_0^\pi\sin x\,dx=\frac{4}{\pi}\)，故常数项为 \(\frac{2}{\pi}\)。对于 \(n\ge 1\)，
+\[
+\sin x\cos nx=\frac12\bigl(\sin((n+1)x)+\sin((1-n)x)\bigr).
+\]
+若 \(n\) 为奇数，两项积分均为零（其中 \(n=1\) 时第二项恒为零），所以 \(a_n=0\)。若 \(n=2m\)，则
+\[
+\int_0^\pi\sin x\cos(2mx)\,dx
+=\frac{1}{2}\left(\frac{2}{2m+1}+\frac{2}{1-2m}\right)
+=\frac{2}{1-4m^2},
+\]
+从而 \(a_{2m}=\frac{4}{\pi(1-4m^2)}\)。因此
+\[
+\boxed{\sin x=\frac{2}{\pi}+\frac{4}{\pi}\sum_{m=1}^{\infty}\frac{\cos(2mx)}{1-4m^2},\qquad 0\le x\le\pi.}
+\]
+这是 \(\sin x\) 在 \([0,\pi]\) 上的偶延拓的傅里叶级数；该延拓连续且周期延拓连续，因此级数在包括端点在内的区间上收敛到原函数值。
+
+\item[第 3 题] 令 \(u=x+y\)，\(v=\frac{y}{x+y}\)，则 \(x=u(1-v)\)，\(y=uv\)。除原点外，区域 \(D\) 在新变量下对应 \(0<u\le1\)、\(0\le v\le1\)；原点为零测集，不影响积分。雅可比行列式为 \(\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}1-v&-u\\v&u\end{vmatrix}=u\)。因此 \[\iint_D e^{\frac{y}{x+y}}\,dx\,dy=\int_0^1\int_0^1 e^v u\,dv\,du=\left(\int_0^1u\,du\right)\left(\int_0^1e^v\,dv\right)=\boxed{\frac{e-1}{2}}.\]
+
+\item[第 4 题] 取参数方程 \(x=a\cos t,\ y=a\sin t\ (0\le t\le 2\pi)\)，其方向为逆时针。于是 \(dx=-a\sin t\,dt,\ dy=a\cos t\,dt\)，且 \(x^2+y^2=a^2\)。分子化为
+\[
+\begin{aligned}
+(x+y)\,dx-(x-y)\,dy
+&=a(\cos t+\sin t)(-a\sin t)\,dt-a(\cos t-\sin t)(a\cos t)\,dt\\
+&=-a^2\,dt.
+\end{aligned}
+\]
+因此
+\[
+I=\int_0^{2\pi}\frac{-a^2}{a^2}\,dt=-2\pi.
+\]
+
+\item[第 5 题] 令 \(\mathbf F=(x,y,z)\)，则该曲面积分是向量场 \(\mathbf F\) 穿过球面 \(S\) 的外向通量。由 Gauss 公式，\(I=\iiint_{\Omega}\operatorname{div}\mathbf F\,dV\)，其中 \(\Omega\) 是半径为 \(a\) 的球体。\(\operatorname{div}\mathbf F=1+1+1=3\)，故
+\[
+I=3\operatorname{Vol}(\Omega)=3\cdot\frac{4}{3}\pi a^3=4\pi a^3.
+\]
+因此 \(\boxed{I=4\pi a^3}\)。
+
+\item[第 6 题] 令 \(\alpha_n=a_n-a\)、\(\beta_n=b_n-b\)，则 \(\alpha_n\to0\)、\(\beta_n\to0\)。由于这两个数列收敛，存在 \(M>0\)，使得对所有 \(n\)，\(|\alpha_n|\le M\)、\(|\beta_n|\le M\)。展开得
+\[
+c_n-ab=a\frac1n\sum_{k=1}^n\beta_{n+1-k}+b\frac1n\sum_{k=1}^n\alpha_k+\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}.
+\]
+先证明两个单项数列的平均趋于零。给定 \(\varepsilon>0\)，取 \(N\) 使得 \(k\ge N\) 时 \(|\alpha_k|<\varepsilon\)。对 \(n\ge N\)，
+\[
+\left|\frac1n\sum_{k=1}^n\alpha_k\right|\le \frac1n\sum_{k=1}^{N-1}|\alpha_k|+\frac{n-N+1}{n}\varepsilon.
+\]
+令 \(n\to\infty\)，右侧上极限不超过 \(\varepsilon\)；由 \(\varepsilon\) 任意，得 \(\frac1n\sum_{k=1}^n\alpha_k\to0\)。对 \(\beta_k\) 同理，且 \(\sum_{k=1}^n\beta_{n+1-k}=\sum_{k=1}^n\beta_k\)，故第一项中的平均也趋于零。
+
+再证乘积平均趋于零。给定 \(\varepsilon>0\)，取 \(N\) 使得 \(k\ge N\) 时 \(|\alpha_k|<\varepsilon\)、\(|\beta_k|<\varepsilon\)。当 \(n\ge2N-1\) 时，将求和指标分为 \(k<N\)、\(n+1-k<N\) 和 \(N\le k\le n+1-N\) 三部分。前两部分各至多有 \(N-1\) 项，每项绝对值不超过 \(M^2\)；中间部分每项绝对值不超过 \(\varepsilon^2\)。于是
+\[
+\left|\frac1n\sum_{k=1}^n\alpha_k\beta_{n+1-k}\right|\le \frac{2(N-1)M^2}{n}+\varepsilon^2.
+\]
+令 \(n\to\infty\)，再令 \(\varepsilon\to0\)，即得乘积平均趋于零。因此上式中三项均趋于零，故 \(\boxed{\lim_{n\to\infty}c_n=ab}\)。
+
+\item[第 7 题] 若 \(M_0=0\)，则 \(f\equiv0\)，结论成立。若 \(M_2=0\)，则 \(f''\equiv0\)，故 \(f'\) 为常数；由 \(f\) 在全实轴有界可知该常数为零，结论成立。以下设 \(M_0,M_2>0\)。
+
+任取 \(x\in\mathbb R\)。若 \(f'(x)=0\)，则无需证明。若 \(f'(x)>0\)，对任意 \(h>0\)，由 Taylor 公式，存在 \(\xi_+\in(x,x+h)\)、\(\xi_-\in(x-h,x)\)，使得
+\[
+f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(\xi_+),\qquad
+f(x-h)=f(x)-hf'(x)+\frac{h^2}{2}f''(\xi_-).
+\]
+利用 \(|f''|\le M_2\) 及 \(|f|\le M_0\)，分别得到
+\[
+hf'(x)\le M_0-f(x)+\frac{h^2M_2}{2},\qquad
+hf'(x)\le M_0+f(x)+\frac{h^2M_2}{2}.
+\]
+取两式较小者，并用 \(\min\{M_0-f(x),M_0+f(x)\}\le M_0\)，可得
+\[
+hf'(x)\le M_0+\frac{h^2M_2}{2}.
+\]
+若 \(f'(x)<0\)，将上述论证应用于 \(-f\)，故同样有
+\[
+h|f'(x)|\le M_0+\frac{h^2M_2}{2}.
+\]
+因此对任意 \(x\in\mathbb R\)、\(h>0\)，
+\[
+|f'(x)|\le \frac{M_0}{h}+\frac{hM_2}{2}.
+\]
+取 \(h=\sqrt{2M_0/M_2}\)，得 \(|f'(x)|\le\sqrt{2M_0M_2}\)。对 \(x\) 取上确界，便有
+\[
+\boxed{M_1^2\le 2M_0M_2}.
+\]
+
+\item[第 8 题] 必要性：若 \(f\) 在 \((a,b)\) 上一致连续，任取其中的 Cauchy 列 \(\{x_n\}\)。给定 \(\varepsilon>0\)，由一致连续性，存在 \(\delta>0\)，使得当 \(x,y\in(a,b)\) 且 \(|x-y|<\delta\) 时，\(|f(x)-f(y)|<\varepsilon\)。又因 \(\{x_n\}\) 是 Cauchy 列，存在 \(N\)，使得当 \(m,n\ge N\) 时 \(|x_m-x_n|<\delta\)。于是 \(|f(x_m)-f(x_n)|<\varepsilon\)，故 \(\{f(x_n)\}\) 是 Cauchy 列。
+
+充分性：反设 \(f\) 不一致连续。则存在 \(\varepsilon_0>0\)，对每个正整数 \(n\)，可取 \(x_n,y_n\in(a,b)\)，使得
+\[
+|x_n-y_n|<\frac1n,\qquad |f(x_n)-f(y_n)|\ge\varepsilon_0.
+\]
+由于 \((a,b)\) 有界，\(\{x_n\}\) 有界，故有子列 \(\{x_{n_k}\}\) 收敛到某个 \(c\in[a,b]\)。又 \(|y_{n_k}-x_{n_k}|<1/n_k\to0\)，所以 \(y_{n_k}\to c\)。令 \(z_{2k-1}=x_{n_k}\)、\(z_{2k}=y_{n_k}\)。则 \(\{z_j\}\subset(a,b)\)，且 \(z_j\to c\)，因此 \(\{z_j\}\) 是 \((a,b)\) 中的 Cauchy 列。按假设，\(\{f(z_j)\}\) 是 Cauchy 列；但对每个 \(k\)，
+\[
+|f(z_{2k-1})-f(z_{2k})|=|f(x_{n_k})-f(y_{n_k})|\ge\varepsilon_0,
+\]
+这与其为 Cauchy 列矛盾。因此 \(f\) 在 \((a,b)\) 上一致连续。
+
+\item[第 9 题] 令 \(F(x)=\int_0^x f(t)\,dt\)。由 \(f\) 连续及微积分基本定理，\(F'(x)=f(x)\)，从而
+\[
+\varphi(x)=f(x)F(x)=F'(x)F(x)=\frac12\bigl(F^2(x)\bigr)'.
+\]
+又 \(F(0)=0\)，故 \(\varphi(0)=0\)。因 \(\varphi\) 单调递减，当 \(x>0\) 时，\(\varphi(t)\le 0\)（\(0\le t\le x\)），于是
+\[
+\frac12F^2(x)=\int_0^x\varphi(t)\,dt\le 0.
+\]
+而左端非负，所以 \(F(x)=0\)。当 \(x<0\) 时，\(\varphi(t)\ge 0\)（\(x\le t\le 0\)），因此
+\[
+\frac12F^2(x)=\int_0^x\varphi(t)\,dt=-\int_x^0\varphi(t)\,dt\le 0,
+\]
+同样得到 \(F(x)=0\)。结合 \(F(0)=0\)，有 \(F\equiv0\)，故 \(f(x)=F'(x)\equiv0\)。
+
+\item[第 10 题] 对每个 \(x\in(0,1)\)，有 \(|\operatorname{sgn}(x-x_n)|\le 1\)，而 \(\sum_{n=1}^{\infty}2^{-n}\) 收敛。因此由 Weierstrass 判别法，级数在 \((0,1)\) 上一致收敛。
+
+若 \(x_0\notin\{x_n:n\ge1\}\)，给定 \(\varepsilon>0\)，取 \(N\) 使得
+\[
+2\sum_{n=N+1}^{\infty}2^{-n}<\varepsilon.
+\]
+因为 \(x_0\) 与有限个点 \(x_1,\ldots,x_N\) 均不同，可取 \(\delta>0\)，使得当 \(|x-x_0|<\delta\) 时，对所有 \(1\le n\le N\)，\(x\) 与 \(x_0\) 位于 \(x_n\) 的同侧。于是这些项的符号相同，并且
+\[
+|f(x)-f(x_0)|\le 2\sum_{n=N+1}^{\infty}2^{-n}<\varepsilon.
+\]
+故 \(f\) 在 \(x_0\) 连续。
+
+再取任意 \(m\ge1\)。选取 \(N>m\)，使得
+\[
+2\sum_{n=N+1}^{\infty}2^{-n}<2^{-m}.
+\]
+由于 \(x_m\) 与有限个点 \(x_1,\ldots,x_N\) 中其余各点不同，存在 \(\delta>0\)，使得 \((x_m-\delta,x_m+\delta)\subset(0,1)\)，且其中不含这些点。对任意 \(x^-\in(x_m-\delta,x_m)\)、\(x^+\in(x_m,x_m+\delta)\)，前 \(N\) 项中除第 \(m\) 项外均相同，而第 \(m\) 项的差的绝对值为 \(2^{1-m}\)。因此
+\[
+|f(x^+)-f(x^-)|\ge 2^{1-m}-2\sum_{n=N+1}^{\infty}2^{-n}>2^{-m}.
+\]
+若 \(f\) 在 \(x_m\) 连续，则令 \(x^-\) 和 \(x^+\) 分别从左右趋于 \(x_m\)，上式左端应趋于 \(0\)，与其始终大于 \(2^{-m}\) 矛盾。故 \(f\) 在每个 \(x_m\) 处不连续。
+
+所以，\(f\) 的不连续点恰为 \(\{x_n:n\ge1\}\)，在其余点连续。
+
+\item[第 11 题] 对任意 \(A>0\)，当 \(r>0\) 时，\(\displaystyle \int_A^{+\infty}re^{-rx}\,dx=e^{-rA}\)；当 \(r=0\) 时，该尾积分为 \(0\)。
+
+
+(1) 若 \(r\in[a,b]\)，则尾积分满足
+\[
+0\leq \int_A^{+\infty}re^{-rx}\,dx=e^{-rA}\leq e^{-aA}.
+\]
+由于 \(e^{-aA}\to0\)（\(A\to+\infty\)），尾积分关于 \(r\in[a,b]\) 一致趋于 \(0\)。由含参量反常积分的一致 Cauchy 判别法，\(I(r)\) 在 \([a,b]\) 上一致收敛。
+
+
+(2) 若在 \([0,b]\) 上一致收敛，则尾积分应关于 \(r\) 一致趋于 \(0\)。对任意充分大的 \(A\)，取 \(r=1/A\)，使得 \(0<r\le b\)，则
+\[
+\int_A^{+\infty}re^{-rx}\,dx=e^{-rA}=e^{-1}.
+\]
+因此尾积分关于 \(r\in[0,b]\) 的上确界始终不小于 \(e^{-1}\)，不能一致趋于 \(0\)。故 \(I(r)\) 在 \([0,b]\) 上不一致收敛。
+
+\item[第 12 题] (1) 令 \(A_n=\sum_{k=1}^n a_k\)，并约定 \(A_0=0\)。有限和的阿贝尔变换（分部求和公式）为
+\[
+\sum_{n=1}^N a_nb_n=A_Nb_N+\sum_{n=1}^{N-1}A_n(b_n-b_{n+1}).
+\]
+更一般地，令 \(A_n^{(p)}=\sum_{k=p}^n a_k\)，则
+\[
+\sum_{n=p}^q a_nb_n=A_q^{(p)}b_q+\sum_{n=p}^{q-1}A_n^{(p)}(b_n-b_{n+1}).
+\]
+
+
+(2) 由差分级数绝对收敛可知 \(\sum_{n=1}^{\infty}(b_{n+1}-b_n)\) 收敛。对每个 \(n\)，
+\[
+b_n=b_1+\sum_{k=1}^{n-1}(b_{k+1}-b_k).
+\]
+令 \(n\to\infty\)，得到
+\[
+\lim_{n\to\infty}b_n=b_1+\sum_{k=1}^{\infty}(b_{k+1}-b_k),
+\]
+故 \(\{b_n\}\) 收敛，特别地有界。
+
+
+(3) 记
+\[
+V=\sup_{n\ge1}|b_n|+\sum_{n=1}^{\infty}|b_{n+1}-b_n|<\infty.
+\]
+任给 \(\varepsilon>0\)。由 \(\sum a_n\) 收敛的柯西准则，存在 \(P\)，使得当 \(q\ge p\ge P\) 时，
+\[
+\left|\sum_{k=p}^q a_k\right|<\frac{\varepsilon}{V+1}.
+\]
+固定这样的 \(p,q\)，对 \(p\le n\le q\) 令 \(A_n^{(p)}=\sum_{k=p}^n a_k\)，则 \(|A_n^{(p)}|<\varepsilon/(V+1)\)。由阿贝尔变换，
+\[
+\begin{aligned}
+\left|\sum_{n=p}^q a_nb_n\right|
+&=\left|A_q^{(p)}b_q+\sum_{n=p}^{q-1}A_n^{(p)}(b_n-b_{n+1})\right|\\
+&\le \frac{\varepsilon}{V+1}\left(|b_q|+\sum_{n=p}^{q-1}|b_n-b_{n+1}|\right)\\
+&\le \frac{\varepsilon V}{V+1}<\varepsilon.
+\end{aligned}
+\]
+因此 \(\sum a_nb_n\) 满足柯西准则，故收敛。
+\end{description}
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{x\to0}\frac{\sin(\ln(1+x))-\ln(1+\sin x)}{\sin(\sin x)-\ln(1+\ln(1+x))}\)。
+
+\item[第 2 题] 设函数 \(f(x)\) 在点 \(x_0\) 处连续，在 \(x_0\) 的去心邻域内二阶可导且二阶导函数有界。证明：\(f(x)\) 在点 \(x_0\) 处左右导数都存在。
+
+\item[第 3 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上连续，且 \(\displaystyle\lim_{x\to+\infty}f(x)=A\)，\(g(x)\) 在 \([0,1]\) 上可积。证明：\(\displaystyle\lim_{n\to\infty}\int_0^1 f(nx)g(x)\,dx=A\int_0^1 g(x)\,dx\)。
+
+\item[第 4 题] 设 \(f:(a,b)\to(a,b)\) 满足对任意的 \(x,y\in(a,b)\)，当 \(x\ne y\) 时，有 \(|f(x)-f(y)|<|x-y|\)。任取 \(x_1\in(a,b)\)，令 \(x_{n+1}=f(x_n)\)，\(n=1,2,\ldots\)。证明：数列 \(\{x_n\}_{n=1}^{\infty}\) 收敛。
+
+\item[第 5 题] 设定义在 \(\mathbb R\) 上的函数 \(f(x)\) 在 \(x=0\) 处连续，对任意满足 \(a_n<0<b_n\)、\(a_n\to0\)、\(b_n\to0\) 的点列 \(\{a_n\},\{b_n\}\)，极限 \(\displaystyle\lim_{n\to\infty}\frac{f(b_n)-f(a_n)}{b_n-a_n}\) 都存在。证明：函数 \(f(x)\) 在 \(x=0\) 处可微。
+
+\item[第 6 题] 设 \(f(x)=\arctan(\sin x)\)，\(x_1=\frac12\)，令 \(x_{n+1}=f(x_n)\)，\(n=1,2,\ldots\)。讨论 \(\displaystyle\sum_{n=1}^{\infty}x_n^2\) 的敛散性。
+
+\item[第 7 题] 求重积分：\(\displaystyle\iint_{x^2+y^2\le1}(e^y+e^{-y})\cos x\,dx\,dy\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to0\) 时，\(\ln(1+x)=x-\frac{x^2}{2}+O(x^3)\)，故
+\[
+\sin(\ln(1+x))=x-\frac{x^2}{2}+O(x^3).
+\]
+又由 \(\sin x=x+O(x^3)\)，
+\[
+\ln(1+\sin x)=\sin x-\frac{(\sin x)^2}{2}+O((\sin x)^3)=x-\frac{x^2}{2}+O(x^3).
+\]
+因此分子为 \(O(x^3)\)。对于分母，
+\[
+\sin(\sin x)=x+O(x^3),
+\]
+而令 \(u=\ln(1+x)=x-\frac{x^2}{2}+O(x^3)\)，则
+\[
+\ln(1+\ln(1+x))=\ln(1+u)=u-\frac{u^2}{2}+O(u^3)=x-x^2+O(x^3).
+\]
+所以分母为 \(x^2+O(x^3)\)。于是原式为
+\[
+\frac{O(x^3)}{x^2+O(x^3)}=O(x)\longrightarrow 0.
+\]
+故极限为 \(0\)。
+
+\item[第 2 题] 平移变量可设 \(x_0=0\)。取 \(\delta>0\)、\(M>0\)，使得 \(0<|x|<\delta\) 时 \(|f''(x)|\le M\)。先证右导数存在。对任意 \(0<s<t<\delta\)，令 \(\ell(x)=f(0)+\frac{f(t)-f(0)}{t}x\)，并设 \(\Phi(x)=f(x)-\ell(x)\)。函数 \(\Phi\) 在 \([0,t]\) 连续、在 \((0,t)\) 二阶可导，且 \(\Phi(0)=\Phi(t)=0\)。对节点 \(0,t\) 的插值余项（可由 Rolle 定理推出），存在 \(\xi\in(0,t)\)，使得 \(\Phi(s)=\frac{\Phi''(\xi)}{2}s(s-t)=\frac{f''(\xi)}{2}s(s-t)\)。因此，\[\left|\frac{f(s)-f(0)}{s}-\frac{f(t)-f(0)}{t}\right|=\frac{|f''(\xi)|}{2}|s-t|\le\frac{M}{2}|s-t|\le\frac{M}{2}t.\]当 \(s,t\to0^+\) 时，右端趋于 \(0\)，故差商 \(\frac{f(x)-f(0)}{x}\) 在 \(x\to0^+\) 时满足 Cauchy 条件，从而有有限极限，即右导数存在。再对函数 \(g(u)=f(-u)\) 应用同一论证，得到 \(g\) 在 \(u=0\) 有右导数；由 \(\frac{g(u)-g(0)}{u}=-\frac{f(-u)-f(0)}{-u}\)，可知 \(f\) 在 \(0\) 有左导数。
+
+\item[第 3 题] 令 \(h(x)=f(x)-A\)。由 \(f(x)\to A\) 及 \(f\) 在 \([0,+\infty)\) 上连续，存在常数 \(M\ge 0\)，使得 \(|h(x)|\le M\) 对所有 \(x\ge 0\) 成立。若 \(M=0\)，结论显然。以下设 \(M>0\)。
+
+任取 \(\varepsilon>0\)。由于 \(g\) 可积，\(\int_0^\delta |g(x)|\,dx\to 0\) 当 \(\delta\downarrow0\)。故可取 \(\delta\in(0,1)\)，使得
+\[
+M\int_0^\delta |g(x)|\,dx<\frac{\varepsilon}{2}.
+\]
+记 \(C=\int_\delta^1|g(x)|\,dx\)。由 \(h(t)\to0\)，存在 \(T>0\)，使得当 \(t\ge T\) 时，\(|h(t)|<\frac{\varepsilon}{2(C+1)}\)。于是当 \(n\delta\ge T\) 时，
+\[
+\begin{aligned}
+\left|\int_0^1 f(nx)g(x)\,dx-A\int_0^1g(x)\,dx\right|
+&=\left|\int_0^1h(nx)g(x)\,dx\right|\\
+&\le M\int_0^\delta|g(x)|\,dx+\frac{\varepsilon}{2(C+1)}\int_\delta^1|g(x)|\,dx\\
+&<\frac{\varepsilon}{2}+\frac{\varepsilon C}{2(C+1)}<\varepsilon.
+\end{aligned}
+\]
+因此所求极限成立。
+
+\item[第 4 题] 由题设，f 在 (a,b) 上连续，且满足 |f(x)-f(y)|\(\le\)|x-y|，因此是 1-Lipschitz 函数。分两种情形。
+
+一、f 有不动点 c\(\in\)(a,b)。不动点唯一：若 \(c_1\ne c_2\) 都是不动点，则 \(|c_1-c_2|=|f(c_1)-f(c_2)|<|c_1-c_2|\)，矛盾。若某项 \(x_n=c\)，则此后各项均为 c。否则令 \(d_n=|x_n-c|\)，由题设 \(d_{n+1}<d_n\)，故 \(d_n\) 单调递减并有极限 r\(\ge\)0。若 r=0，则 \(x_n\to c\)。
+
+反设 r>0。记 S 为数列 \({x_n}\) 在 [a,b] 中的聚点集。它非空。若 u\(\in\)S\(\cap\)(a,b)，取子列 \(x_{n_j}\to u\)。由 f 连续，\(x_{n_j+1}=f(x_{n_j})\to f(u)\)；又 \(d_{n_j+1}\to r\)，故 |f(u)-c|=r=|u-c|，这与 u\(\ne\)c 时的严格不等式矛盾。因此 S\(\subset\){a,b}。
+
+由于 f 是 1-Lipschitz 函数，它可连续延拓为 [a,b] 上的 1-Lipschitz 函数 F。对任意 p\(\in\)S，取子列 \(x_{n_j}\to p\)，再取子列使 \(x_{n_j+1}\to q\in [a,b]\)。q 也是原数列的聚点，故 q\(\in\)S；由延拓的连续性，F(p)=q\(\in\)S。于是 |F(p)-c|=|p-c|=r。取严格位于 p 与 c 之间的 t，则 t\(\in\)(a,b)，且
+|p-c|=|F(p)-F(c)|\(\le\)|F(p)-f(t)|+|f(t)-f(c)|<|p-t|+|t-c|=|p-c|，
+矛盾。因此 r=0，\(x_n\to c\)。
+
+二、f 在 (a,b) 内没有不动点。连续函数 h(x)=f(x)-x 在连通区间 (a,b) 上无零点，所以恒正或恒负。若 h>0，则 \(x_{n+1}>x_n\)，且 \(x_n<b\)，故 \({x_n}\) 单调有界而收敛；若 h<0，则 \(x_{n+1}<x_n\)，且 \(x_n>a\)，同样收敛。
+
+两种情形均得任取 \(x_1\in (a,b)\)，迭代数列 \({x_n}\) 收敛。
+
+\item[第 5 题] 固定一组满足条件的点列，例如 \(a_n=-1/n\)、\(b_n=1/n\)，其割线斜率由假设收敛，记极限为 \(L\)。任取另一组满足条件的点列 \(\alpha_n<0<\beta_n\)，将两组交错排列：奇数项取 \((a_n,b_n)\)，偶数项取 \((\alpha_n,\beta_n)\)。交错后的点列仍满足假设，因此其割线斜率序列收敛。奇数项子列趋于 \(L\)，偶数项子列趋于原第二组割线斜率的极限，故两者相等。于是对任意满足条件的点列，其跨过零点的割线斜率都趋于同一个 \(L\)。
+
+任取 \(b_n>0\)、\(b_n\to0\)。由 \(f\) 在零点连续，可选取 \(a_n<0\)，使得 \(|a_n|\le b_n^2\) 且 \(|f(a_n)-f(0)|\le b_n^2\)。令
+\[
+S_n=\frac{f(b_n)-f(a_n)}{b_n-a_n},\qquad R_n=\frac{f(b_n)-f(0)}{b_n}.
+\]
+由前述结论 \(S_n\to L\)，并且
+\[
+R_n-S_n=\frac{-a_n(f(b_n)-f(0))+b_n(f(a_n)-f(0))}{b_n(b_n-a_n)}.
+\]
+因 \(b_n-a_n\ge b_n\)，有
+\[
+|R_n-S_n|\le \frac{|a_n||f(b_n)-f(0)|}{b_n^2}+\frac{|f(a_n)-f(0)|}{b_n}\le |f(b_n)-f(0)|+b_n\longrightarrow0.
+\]
+故 \(R_n\to L\)。这对任意趋于零的正数列 \(b_n\) 成立，所以右导数存在且等于 \(L\)。
+
+再任取 \(a_n<0\)、\(a_n\to0\)。由连续性选取 \(b_n>0\)，使得 \(b_n\le a_n^2\) 且 \(|f(b_n)-f(0)|\le a_n^2\)。令
+\[
+S_n=\frac{f(b_n)-f(a_n)}{b_n-a_n},\qquad T_n=\frac{f(a_n)-f(0)}{a_n}.
+\]
+则 \(S_n\to L\)，且
+\[
+T_n-S_n=\frac{b_n(f(a_n)-f(0))-a_n(f(b_n)-f(0))}{a_n(b_n-a_n)}.
+\]
+因为 \(|a_n|(b_n-a_n)\ge a_n^2\)，所以
+\[
+|T_n-S_n|\le \frac{b_n|f(a_n)-f(0)|+|a_n||f(b_n)-f(0)|}{a_n^2}\le |f(a_n)-f(0)|+|a_n|\longrightarrow0.
+\]
+因此 \(T_n\to L\)。这对任意趋于零的负数列 \(a_n\) 成立，故左导数也存在且等于 \(L\)。左右导数相等，因而 \(f\) 在 \(x=0\) 处可微。
+
+\item[第 6 题] 对 \(0<x\le \frac12\)，有 \(0<\arctan(\sin x)<\sin x<x\)。因此由 \(x_1=\frac12\) 归纳可知 \(0<x_{n+1}<x_n\)，故 \(\{x_n\}\) 单调递减且有下界，存在极限 \(\ell\ge 0\)。由递推式及连续性，\(\ell=\arctan(\sin\ell)\)。若 \(\ell>0\)，则 \(\arctan(\sin\ell)<\sin\ell<\ell\)，矛盾，所以 \(x_n\to0\)。
+
+在 \(x=0\) 附近，
+\[
+\arctan(\sin x)=x-\frac{x^3}{2}+O(x^5).
+\]
+于是
+\[
+x_{n+1}=x_n\left(1-\frac{x_n^2}{2}+O(x_n^4)\right),
+\]
+从而
+\[
+\frac1{x_{n+1}^2}=\frac1{x_n^2}+1+O(x_n^2).
+\]
+令 \(y_n=1/x_n^2\)。由于 \(x_n\to0\)，有 \(y_n\to+\infty\)，且 \(y_{n+1}-y_n\to1\)。由 Stolz 定理，\(y_n/n\to1\)，因此 \(nx_n^2=n/y_n\to1\)，即 \(x_n^2\sim 1/n\)。由极限比较判别法，\(\sum_{n=1}^{\infty}x_n^2\) 与调和级数同敛散，故发散。
+
+\item[第 7 题] 令 \(u(x,y)=(e^y+e^{-y})\cos x\)。则
+\[
+u_{xx}=-(e^y+e^{-y})\cos x,\qquad u_{yy}=(e^y+e^{-y})\cos x,
+\]
+所以 \(\Delta u=u_{xx}+u_{yy}=0\)，即 \(u\) 在整个平面上调和。由调和函数的圆盘平均值性质，单位圆盘 \(D=\{(x,y):x^2+y^2\le1\}\) 上有
+\[
+\iint_D u(x,y)\,dx\,dy=\pi u(0,0).
+\]
+而 \(u(0,0)=2\)，故
+\[
+\iint_{x^2+y^2\le1}(e^y+e^{-y})\cos x\,dx\,dy=2\pi.
+\]
+\end{description}
+\end{document}

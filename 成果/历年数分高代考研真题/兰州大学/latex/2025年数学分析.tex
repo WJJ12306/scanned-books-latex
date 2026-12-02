@@ -1,0 +1,173 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 兰州大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] \(\{x_n\}\) 的任意子列都有收敛到 0 的子列，则 \(\{x_n\}\) 是否收敛？为什么？
+
+\item[第 2 题] 若级数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 条件收敛，则级数 \(\displaystyle\sum_{n=1}^{\infty}a_n^3\) 是否收敛？为什么？
+
+\item[第 3 题] 求 \(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{(2k-1)^4}{n^3(n^2+k)}\)。
+
+\item[第 4 题] 求 \(\displaystyle\lim_{x\to0}\left(\frac{\tan x}{x}\right)^{-x^2}\)。
+
+\item[第 5 题] 设 \(f\) 在 \([0,1]\) 上单调递增，\(f(0)>0\)，\(f(1)<1\)。证明：存在 \(\xi\in(0,1)\)，使得 \(f(\xi)=\xi^2\)。
+
+\item[第 6 题] \(\,f,g\,\) 在 \([0,+\infty)\) 上连续，且 \(f\) 在 \((0,+\infty)\) 上可导。设\(\left|f'(x)+f(x)g(x)\right|\le |f(x)|\)，且 \(f(0)=0\)。证明：\(f(x)\equiv0\)。
+
+\item[第 7 题] \(f(x)\) 在 \(( -\infty,+\infty)\) 上连续，\(f(x)\) 是周期函数，\(f(x^2)\) 也是周期函数，证明：\(f(x)\) 为常值函数。
+
+\item[第 8 题] \(f(x)\) 在 \([-1,1]\) 上连续。1. 证明：\(\displaystyle\int_{-1}^{1}f^2(x)\,dx\ge\frac12\left(\int_{-1}^{1}f(x)\,dx\right)^2\)。2. \(f(x)\) 单调递增，证明：\(\displaystyle\int_{-1}^{1}f^2(x)\,dx\ge f^2(0)\)。
+
+\item[第 9 题] 求椭球 \(\displaystyle\frac{x^2}{3}+y^2+\frac{z^2}{2}=1\) 与平面 \(2x+y+z=0\) 相交所得椭圆的面积。
+
+\item[第 10 题] 设 \(\Sigma:z=x^2+y^2,\ 0\le z\le1\)，方向取上侧，求 \(\displaystyle\iint_{\Sigma}(x+y)\,dy\,dz+(y^2+z^2)\,dz\,dx+(z^3+x^3)\,dx\,dy\)。
+
+\item[第 11 题] 求 \(\displaystyle I(x)=\int_0^{\pi/2}\ln(1-x^2\cos^2\theta)\,d\theta,\quad x\in(-1,1)\)。
+
+\item[第 12 题] 附加题：\(\{f_n(x)\}\) 在 \([0,1]\) 上连续，对任意 \(x\in[0,1]\)，\(\{f_n(x)\}\) 单调，且 \(\{f_n(x)\}\) 点态收敛于连续函数。证明：\(\{f_n(x)\}\) 一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 是，\(x_n\to 0\)。反设 \(x_n\not\to 0\)，则存在 \(\varepsilon_0>0\)，使得对任意正整数 \(N\)，都存在 \(n\ge N\) 满足 \(|x_n|\ge\varepsilon_0\)。因此可递归选取严格递增的指标 \(n_1<n_2<\cdots\)，使得对每个 \(k\)，都有 \(|x_{n_k}|\ge\varepsilon_0\)。于是子列 \(\{x_{n_k}\}\) 的任何子列都不可能收敛到 0，这与题设矛盾。因此 \(x_n\to 0\)。
+
+\item[第 2 题] 不一定。构造反例：令 \(c_m=m^{-1/3}\)、\(p_m=m^{-7/3}\)。第 \(m\) 块由 \(m^2\) 个 \(p_m\) 和随后一个 \(-c_m\) 组成。每块和为 \(m^2p_m-c_m=0\)，而块内部分和偏离块首至多 \(c_m\to0\)，故 \(\sum a_n\) 收敛。每块绝对值之和为 \(m^2p_m+c_m=2m^{-1/3}\)，其对块数求和发散，所以该级数条件收敛。另一方面，第 \(m\) 块的立方项之和为 \(m^2p_m^3-c_m^3=m^{-5}-m^{-1}\)。在每块结束处，\(\sum a_n^3\) 的部分和为 \(\sum_{m=1}^{M}(m^{-5}-m^{-1})\to-\infty\)，因此 \(\sum a_n^3\) 发散。
+
+\item[第 3 题] 将通项改写为
+\[
+\sum_{k=1}^{n}\frac{(2k-1)^4}{n^3(n^2+k)}=\frac1n\sum_{k=1}^{n}\frac{\left(2\frac{k}{n}-\frac1n\right)^4}{1+k/n^2}.
+\]
+对 \(1\le k\le n\)，有 \(0\le k/n\le1\) 且 \(0\le k/n^2\le1/n\)。因此，求和中的因子 \(\left(2k/n-1/n\right)^4/(1+k/n^2)\) 与 \(16(k/n)^4\) 的差一致趋于零；于是原和与黎曼和 \(\frac1n\sum_{k=1}^{n}16(k/n)^4\) 有相同极限。故
+\[
+\lim_{n\to\infty}\sum_{k=1}^{n}\frac{(2k-1)^4}{n^3(n^2+k)}=\int_0^1 16x^4\,dx=\frac{16}{5}.
+\]
+
+\item[第 4 题] 当 \(x\) 在 0 的充分小邻域内且 \(x\ne0\) 时，\(\tan x/x>0\)，可以取对数。由 \(\tan x=x+\frac{x^3}{3}+O(x^5)\)，得
+\[
+\frac{\tan x}{x}=1+\frac{x^2}{3}+O(x^4),\qquad
+\ln\left(\frac{\tan x}{x}\right)=\frac{x^2}{3}+O(x^4).
+\]
+因此
+\[
+\ln\left[\left(\frac{\tan x}{x}\right)^{-x^2}\right]
+=-x^2\ln\left(\frac{\tan x}{x}\right)
+=-\frac{x^4}{3}+O(x^6)\longrightarrow0.
+\]
+故原极限为 \(e^0=1\)。
+
+\item[第 5 题] 由单调性及题设，\(0<f(0)\le f(x)\le f(1)<1\) 对所有 \(x\in[0,1]\) 成立。令 \(g(x)=\sqrt{f(x)}\)，则 \(g\) 单调递增，且 \(0<g(x)<1\)。设 \(A=\{x\in[0,1]:g(x)\ge x\}\)。因为 \(g(0)>0\)，取 \(x_0=g(0)/2\)，则 \(g(x_0)\ge g(0)>x_0\)，故 \(x_0\in A\)，从而 \(\xi=\sup A>0\)。若 \(x>g(1)\)，则 \(g(x)\le g(1)<x\)，所以 \(x\notin A\)，从而 \(\xi\le g(1)<1\)。
+
+对任意 \(x\in A\)，由 \(x\le\xi\) 及 \(g\) 的单调性，\(x\le g(x)\le g(\xi)\)。取上确界得 \(\xi\le g(\xi)\)。若 \(g(\xi)>\xi\)，可取 \(y\) 使 \(\xi<y<g(\xi)\)。因 \(g(\xi)<1\)，有 \(y\in[0,1]\)；又由单调性，\(g(y)\ge g(\xi)>y\)，故 \(y\in A\)，这与 \(\xi=\sup A\) 矛盾。因此 \(g(\xi)=\xi\)，于是 \(f(\xi)=(g(\xi))^2=\xi^2\)。
+
+\item[第 6 题] 令 \(G(x)=\int_0^x g(t)\,dt\)，\(h(x)=f(x)e^{G(x)}\)。则 \(h(0)=0\)，且对 \(x>0\)，
+\[
+|h'(x)|=e^{G(x)}|f'(x)+f(x)g(x)|\le |h(x)|.
+\]
+因此
+\[
+\bigl(e^{-2x}h(x)^2\bigr)'
+=2e^{-2x}\bigl(h(x)h'(x)-h(x)^2\bigr)\le0.
+\]
+由中值定理，\(e^{-2x}h(x)^2\) 在 \([0,+\infty)\) 上单调不增。它非负且在 \(0\) 处等于零，故 \(h\equiv0\)，从而 \(f\equiv0\)。
+
+\item[第 7 题] 设 \(T>0\) 是 \(f\) 的一个周期，设 \(P>0\) 是 \(h(x)=f(x^2)\) 的一个周期。于是对任意 \(x\in\mathbb R\) 和正整数 \(n\)，
+\[
+f((x+nP)^2)=h(x+nP)=h(x)=f(x^2). \tag{1}
+\]
+取 \(u\ge 0\)，在 (1) 中令 \(x=\sqrt u\)，得到
+\[
+f((\sqrt u+nP)^2)=f(u). \tag{2}
+\]
+利用 Weyl 多项式等分布定理：若实系数多项式至少有一个非常数项系数为无理数，则其在正整数处的取值模 \(1\) 等分布。若 \(P^2/T\) 是无理数，取 \(u_0=0\)；此时 \((\sqrt{u_0}+nP)^2/T=(P^2/T)n^2\) 满足该定理。若 \(P^2/T\) 是有理数，取 \(\sqrt{u_0}=T\sqrt2/(2P)\)，则多项式
+\[
+\frac{(\sqrt{u_0}+nP)^2}{T}=\frac{P^2}{T}n^2+\frac{2P\sqrt{u_0}}{T}n+\frac{u_0}{T}
+\]
+的一次项系数为 \(\sqrt2\)，也满足该定理。因此，数列 \((\sqrt{u_0}+nP)^2\) 模 \(T\) 在一个周期区间内稠密。
+由 (2)，该数列各项处的函数值都等于 \(f(u_0)\)。结合 \(f\) 的连续性与周期性，稠密性推出 \(f\) 在整个周期区间上恒等于 \(f(u_0)\)，故 \(f\) 在 \(\mathbb R\) 上为常值函数。
+
+\item[第 8 题] 1. 由积分形式的 Cauchy–Schwarz 不等式，\[\left(\int_{-1}^{1}f(x)\,dx\right)^2\le\left(\int_{-1}^{1}1^2\,dx\right)\left(\int_{-1}^{1}f^2(x)\,dx\right)=2\int_{-1}^{1}f^2(x)\,dx.\]因此 \(\displaystyle\int_{-1}^{1}f^2(x)\,dx\ge\frac12\left(\int_{-1}^{1}f(x)\,dx\right)^2\)。
+
+
+2. 若 \(f(0)\ge0\)，则 \(x\in[0,1]\) 时 \(f(x)\ge f(0)\ge0\)，于是 \(f(x)^2\ge f(0)^2\)。若 \(f(0)<0\)，则 \(x\in[-1,0]\) 时 \(f(x)\le f(0)<0\)，同样有 \(f(x)^2\ge f(0)^2\)。任一情形下，在对应的长度为 \(1\) 的区间上积分即可。
+
+\item[第 9 题] 令 \(B=\operatorname{diag}(\sqrt3,1,\sqrt2)\)，作变换 \((x,y,z)^T=B(u,v,w)^T\)。它将单位球面变为题中椭球面，平面方程变为 \(2\sqrt3u+v+\sqrt2w=0\)，该平面截单位球所得圆的面积为 \(\pi\)。
+
+设原平面的法向量为 \(n=(2,1,1)\)，其在 \((u,v,w)\) 空间对应平面的法向量为 \(B^Tn=(2\sqrt3,1,\sqrt2)\)。线性变换 \(B\) 在法向量为 \(B^Tn\) 的平面内的面积放大因子为 \(\det(B)\dfrac{\|n\|}{\|B^Tn\|}\)。其中 \(\det(B)=\sqrt6\)，\(\|n\|=\sqrt6\)，\(\|B^Tn\|=\sqrt{15}\)。因此所求面积为
+\[\pi\cdot\sqrt6\frac{\sqrt6}{\sqrt{15}}=\frac{6\pi}{\sqrt{15}}=\frac{2\sqrt{15}}5\pi.\]
+
+\item[第 10 题] 将被积式视为向量场 \(\mathbf F=(x+y,y^2+z^2,z^3+x^3)\) 的通量。曲面为 \(z=f(x,y)=x^2+y^2\)，其投影区域是圆盘 \(D:x^2+y^2\le1\)。上侧有向面积元为
+\[
+(-f_x,-f_y,1)\,dx\,dy=(-2x,-2y,1)\,dx\,dy.
+\]
+因此积分为
+\[
+\iint_D\bigl[-2x(x+y)-2y(y^2+z^2)+z^3+x^3\bigr]_{z=x^2+y^2}\,dx\,dy.
+\]
+在圆盘上，\(-2xy\)、\(-2y^3\)、\(-2y(x^2+y^2)^2\) 和 \(x^3\) 均为关于某一坐标的奇函数，积分为零。故原积分为
+\[
+-2\iint_Dx^2\,dx\,dy+\iint_D(x^2+y^2)^3\,dx\,dy.
+\]
+极坐标下，\(\iint_Dx^2\,dx\,dy=\pi/4\)，且
+\[
+\iint_D(x^2+y^2)^3\,dx\,dy=\int_0^{2\pi}\int_0^1r^7\,dr\,d\theta=\frac\pi4.
+\]
+所以积分值为 \(-2\cdot\frac\pi4+\frac\pi4=-\frac\pi4\)。
+
+\item[第 11 题] 记 \(a=x^2\)，则 \(0\le a<1\)。令 \(\phi=\frac\pi2-\theta\)，可将积分写为
+\[
+J(a)=\int_0^{\pi/2}\ln(1-a\sin^2\phi)\,d\phi.
+\]
+当 \(0<a<1\) 时，可在积分号下对参数求导：
+\[
+J'(a)=-\int_0^{\pi/2}\frac{\sin^2\phi}{1-a\sin^2\phi}\,d\phi
+=-\frac1a\left(\int_0^{\pi/2}\frac{d\phi}{1-a\sin^2\phi}-\frac\pi2\right).
+\]
+用 \(t=\tan\phi\) 得
+\[
+\int_0^{\pi/2}\frac{d\phi}{1-a\sin^2\phi}
+=\int_0^\infty\frac{dt}{1+(1-a)t^2}
+=\frac\pi{2\sqrt{1-a}}.
+\]
+因此
+\[
+J'(a)=-\frac\pi{2a}\left(\frac1{\sqrt{1-a}}-1\right)
+=\frac{d}{da}\left[\pi\ln\frac{1+\sqrt{1-a}}2\right].
+\]
+又 \(J(0)=0\)，故由连续性（包括 \(a=0\)）可得
+\[
+J(a)=\pi\ln\frac{1+\sqrt{1-a}}2.
+\]
+代入 \(a=x^2\)，答案为
+\[
+\boxed{I(x)=\pi\ln\frac{1+\sqrt{1-x^2}}2,\qquad |x|<1.}
+\]
+
+\item[第 12 题] 设 \(f_n\) 的逐点极限为连续函数 \(f\)。令
+\[
+g_n(x)=|f_n(x)-f(x)|,\qquad x\in[0,1].
+\]
+由于 \(f_n\) 和 \(f\) 连续，每个 \(g_n\) 连续。对每个固定的 \(x\)，数列 \(f_n(x)\) 单调收敛到 \(f(x)\)，故 \(g_n(x)\) 随 \(n\) 单调不增并趋于 \(0\)。
+
+任取 \(\varepsilon>0\)，令
+\[
+E_n=\{x\in[0,1]:g_n(x)<\varepsilon\}.
+\]
+各 \(E_n\) 是 \([0,1]\) 中的相对开集；由 \(g_n(x)\to0\)，它们覆盖 \([0,1]\)。又因 \(g_n(x)\) 单调不增，集合满足 \(E_1\subset E_2\subset\cdots\)。由 \([0,1]\) 的紧致性，可从这些集合中取出有限子覆盖；利用它们的递增性，存在 \(N\) 使 \([0,1]\subset E_N\)。因此对所有 \(n\ge N\) 和 \(x\in[0,1]\)，有
+\[
+|f_n(x)-f(x)|=g_n(x)\le g_N(x)<\varepsilon.
+\]
+于是 \(f_n\) 在 \([0,1]\) 上一致收敛于 \(f\)。
+\end{description}
+\end{document}

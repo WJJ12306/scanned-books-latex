@@ -1,0 +1,65 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京理工大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）解答如下问题：（1）求极限 $\displaystyle\lim_{x\to\infty}\left(\cos\frac1x\right)^{x^2-1}$。（2）设 $z=x^2+y^2$，其中 $y=f(x)$ 是由曲线 $x^2-xy+y^2=1$ 确定的隐函数，求 $\dfrac{dz}{dx}$。
+
+\item[第 2 题] （15 分）二、（15分）解答如下问题：（1）判断 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{[\ln(\tan\frac1n)]^3}$ 的敛散性。（2）判断 $\displaystyle\int_1^{+\infty}\frac{\sin x^2}{1+x^p}\,dx\ (p\ge0)$ 的敛散性。
+
+\item[第 3 题] （15 分）三、（15分）设 $f(x)$ 在 $\mathbb R$ 上二阶可导，且 $f'(0)=0$，证明：存在 $\xi\in(0,1)$，使得 $f'(\xi)=(\xi-1)^2f''(\xi)$。
+
+\item[第 4 题] （15 分）四、（15分）设 $\displaystyle f(x)=\sum_{n=1}^{\infty}ne^{-nx}$。（1）讨论 $f(x)$ 的连续区间。（2）计算 $\displaystyle\int_1^2 f(x)\,dx$。
+
+\item[第 5 题] （15 分）五、（15分）设 $f(x)$ 在 $\mathbb R$ 上连续，且 $\displaystyle\lim_{|x|\to\infty}[f(x)-\lambda x]=0$，其中 $\lambda$ 为常数。证明：$f(x)$ 在 $\mathbb R$ 上一致连续。
+
+\item[第 6 题] （15 分）六、（15分）解答如下问题：（1）求 $\displaystyle f(x)=\arctan\frac{x+3}{x-3}$ 的麦克劳林级数展开式，并讨论收敛区间。（2）求 $f(x)=x^3$ 在 $[0,\pi]$ 上的余弦级数。
+
+\item[第 7 题] （15 分）七、（15分）计算三重积分 $\displaystyle\iiint_V z^2\,dx\,dy\,dz$，其中 $V:\ x^2+y^2+z^2\le a^2,\ x^2+y^2\le ax,\ a>0$。
+
+\item[第 8 题] （15 分）八、（15分）计算曲面积分 $\displaystyle I=\iint_S x^2\,dy\,dz+y^2\,dz\,dx+z^2\,dx\,dy$，其中 $S$ 为 $x^2+y^2=z^2,\ 0\le z\le1$，取曲面下侧。
+
+\item[第 9 题] （15 分）九、（15分）计算曲线积分 $\displaystyle\lim_{d(\Omega)\to0}\frac1{S(\Omega)}\oint_C(F,n)\,ds$。其中 $\Omega$ 是包含原点且由简单封闭的光滑曲线 $C$ 围成的区域，$d(\Omega)$ 为 $\Omega$ 的直径，$S(\Omega)$ 为 $\Omega$ 的面积，$F=(P(x,y),Q(x,y))$ 是原点某固定邻域上的连续可微向量函数，$n$ 为曲线 $C$ 的单位外法向量。
+
+\item[第 10 题] （15 分）十、（15分）用有限覆盖定理证明致密性定理，即任意有界数列 $\{x_n\}$ 必定有收敛子列。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）由 $\ln(\cos u)=-u^2/2+O(u^4)$，极限的对数为 $-1/2$，故极限为 $e^{-1/2}$。（2）隐式求导得 $y'=(2x-y)/(x-2y)$，因此 $\displaystyle\frac{dz}{dx}=2x+2yy'=\frac{2(x^2-y^2)}{x-2y}$，其中 $x-2y\ne0$。
+
+\item[第 2 题] （1）当 $n\to\infty$ 时，通项与 $-1/(\ln n)^3$ 等价，故级数发散，部分和趋于 $-\infty$。（2）令 $t=x^2$，积分化为 $\displaystyle\frac12\int_1^{+\infty}\frac{\sin t}{\sqrt t(1+t^{p/2})}\,dt$。由 Dirichlet 判别法，对所有 $p\ge0$ 均收敛；比较绝对值积分可知，$p>1$ 时绝对收敛，$0\le p\le1$ 时条件收敛。
+
+\item[第 3 题] 令 $F(x)=e^{1/(x-1)}f'(x)$（$0\le x<1$），并令 $F(1)=0$。由于 $f'$ 连续，故在 $[0,1]$ 上有界，因而 $F$ 在 $[0,1]$ 上连续，且 $F(0)=F(1)=0$。由 Rolle 定理，存在 $\xi\in(0,1)$ 使 $F'(\xi)=0$。而 $F'(x)=e^{1/(x-1)}[f''(x)-f'(x)/(x-1)^2]$，于是得到所证等式。
+
+\item[第 4 题] （1）当 $x>0$ 时，$\displaystyle f(x)=\frac{e^x}{(e^x-1)^2}$；当 $x\le0$ 时级数发散。因此连续区间为 $(0,+\infty)$。（2）由 $\displaystyle\frac{d}{dx}\frac1{e^x-1}=-f(x)$，得 $\displaystyle\int_1^2 f(x)\,dx=\frac1{e-1}-\frac1{e^2-1}=\frac{e}{e^2-1}$。
+
+\item[第 5 题] 令 \(g(x)=f(x)-\lambda x\)，则 \(g\) 连续且在 \(|x|\to\infty\) 时趋于零。给定 \(\varepsilon>0\)，取 \(R>0\)，使 \(|x|>R\) 时 \(|g(x)|<\varepsilon/2\)。又 \(g\) 在 \([-R-1,R+1]\) 上一致连续，故存在 \(0<\delta<1\)，使该区间内相距小于 \(\delta\) 的两点函数值之差小于 \(\varepsilon\)。若相距小于 \(\delta\) 的两点有一点不在这个紧区间，另一点的绝对值也大于 \(R\)，故函数值之差仍小于 \(\varepsilon\)。因此 \(g\) 在实轴上一致连续。线性函数 \(\lambda x\) 在实轴上一致连续，所以 \(f=g+\lambda x\) 也一致连续。
+
+\item[第 6 题] （1）$f'(x)=-3/(x^2+9)$，$f(0)=-\pi/4$，故 $\displaystyle f(x)=-\frac\pi4-\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n+1)3^{2n+1}}$。幂级数的收敛区间为 $[-3,3]$；其和等于原函数的区间为 $[-3,3)$，因为原函数在 $x=3$ 无定义。（2）$\displaystyle x^3=\frac{\pi^3}{4}+\sum_{n=1}^{\infty}\left[\frac{6\pi(-1)^n}{n^2}+\frac{12(1-(-1)^n)}{\pi n^4}\right]\cos nx$，$0\le x\le\pi$。
+
+\item[第 7 题] 用柱坐标，$-\pi/2\le\theta\le\pi/2$，$0\le r\le a\cos\theta$，$-\sqrt{a^2-r^2}\le z\le\sqrt{a^2-r^2}$。因此积分为 $\displaystyle\frac23\int_{-\pi/2}^{\pi/2}\int_0^{a\cos\theta}r(a^2-r^2)^{3/2}\,dr\,d\theta=\frac{2a^5}{15}\left(\pi-\frac{16}{15}\right)$。
+
+\item[第 8 题] 参数化为 $(x,y,z)=(r\cos\theta,r\sin\theta,r)$，其中 $0\le r\le1$，$0\le\theta\le2\pi$。下侧法向面积元为 $(r\cos\theta,r\sin\theta,-r)\,dr\,d\theta$。故 $\displaystyle I=\int_0^1\int_0^{2\pi}r^3(\cos^3\theta+\sin^3\theta-1)\,d\theta\,dr=-\frac\pi2$。
+
+\item[第 9 题] 由 Green 公式，
+\[
+\frac{1}{S(\Omega)}\oint_C(F,n)\,ds
+=\frac{1}{S(\Omega)}\iint_\Omega(P_x+Q_y)\,dx\,dy.
+\]
+由于 \(\Omega\) 包含原点，\(\Omega\) 上每一点到原点的距离至多是 \(d(\Omega)\)。由散度在原点连续，右端的面积平均值随 \(d(\Omega)\to0\) 趋于 \(\boxed{P_x(0,0)+Q_y(0,0)}\)。
+
+\item[第 10 题] 设所有 $x_n$ 均属于闭区间 $[A,B]$。若没有收敛子列，则每个 $x\in[A,B]$ 都有一个邻域只含数列的有限项，否则可从该点逐次缩小的邻域中选出收敛于它的子列。这些邻域覆盖 $[A,B]$；由有限覆盖定理可取有限子覆盖。有限个各只含有限项的邻域不可能覆盖数列的全部无穷项，矛盾。因此数列必有收敛子列。
+\end{description}
+\end{document}

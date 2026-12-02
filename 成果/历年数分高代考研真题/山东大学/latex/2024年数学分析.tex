@@ -1,0 +1,155 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{x+n(-1)^n}{x^2+n^2}\) 的条件收敛域、绝对收敛域以及一致收敛域。
+
+\item[第 2 题] 比较下列无穷大量：1. \(x\) 与 \((\ln x)^{100}\)，其中 \(x\to+\infty\)；2. \((\ln x)^{100}\) 与 \(e^{(\ln x)100}\)，其中 \(x\to+\infty\)。
+
+\item[第 3 题] 计算第一类曲面积分 \(\displaystyle\iint_{\Sigma}(x+y+z)\,dS\)，其中曲面 \(\Sigma\) 是左半球面 \(x^2+y^2+z^2=1,\ y\le0\)。
+
+\item[第 4 题] 计算 \(\displaystyle I(\alpha)=\int_0^{+\infty}\frac{\arctan(\alpha x)}{x(1+x^2)}\,dx,\quad \alpha>0\)。
+
+\item[第 5 题] 设 \(\displaystyle f_n(x)=1+\frac1{2^x}+\frac1{3^x}+\cdots+\frac1{n^x}\)。证明：对任何 \(\alpha>1\)，函数列 \(\{f_n(x)\}\) 在 \([\alpha,+\infty)\) 上一致收敛。
+
+\item[第 6 题] 解答如下问题：1. 证明不等式 \(\displaystyle\frac{x}{1+x}<\ln(1+x)<x\quad(x>0)\)。2. 利用上述不等式证明数列 \(\{a_n\}\) 存在极限，其中 \(\displaystyle a_n=1+\frac12+\frac13+\cdots+\frac1n-\ln n\)。
+
+\item[第 7 题] 设 \(f(x)\) 在区间 \([0,1]\) 上连续，证明 \(\displaystyle\int_0^\pi x f(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx\)。并由此计算 \(\displaystyle I=\int_0^\pi x\frac{\sin^{2n}x}{\sin^{2n}x+\cos^{2n}x}\,dx\)。
+
+\item[第 8 题] 设 \(z=z(x,y)\) 满足 \(\displaystyle F\left(x+\frac zy,y+\frac zx\right)=0\)，其中 \(z(x,y)\text{、}F(u,v)\) 均可微，求 \(\displaystyle z-xz_x-yz_y\)。
+
+\item[第 9 题] 设二元连续可微函数 \(F\) 在直角坐标下可写为 \(F(x,y)=f(x)g(y)\)，在极坐标下可写为 \(F(r\cos\theta,r\sin\theta)=h(r)\)。若 \(F(x,y)\) 无零点，求 \(F(x,y)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(a_n(x)=\frac{x}{x^2+n^2}\)，\(b_n(x)=\frac{n}{x^2+n^2}\)，则原级数可拆为 \(\sum_{n=1}^{\infty}a_n(x)+\sum_{n=1}^{\infty}(-1)^n b_n(x)\)。
+
+对任意固定 \(x\in\mathbb R\)，有 \(|a_n(x)|\le |x|/n^2\)，故第一部分绝对收敛。又 \(b_n(x)\to0\)，且当 \(n>|x|\) 时，函数 \(t/(x^2+t^2)\) 递减，故第二部分由 Leibniz 判别法收敛。因此原级数对每个实数 \(x\) 收敛。若 \(n>2|x|\)，则
+\[
+\left|\frac{x+n(-1)^n}{x^2+n^2}\right|\ge \frac{n-|x|}{x^2+n^2}\ge \frac{n/2}{2n^2}=\frac1{4n},
+\]
+所以绝对值级数发散。条件收敛域为 \(\mathbb R\)，绝对收敛域为空集。
+
+任取有界区间 \(|x|\le A\)，有 \(|a_n(x)|\le A/n^2\)，故第一部分一致收敛。对充分大的 \(n>A\)，\(b_n(x)\) 关于 \(n\) 单调递减，且 \(\sup_{|x|\le A}b_n(x)\le1/n\to0\)，由一致形式的 Leibniz 判别法，第二部分也一致收敛。因此原级数在任意有界区间上一致收敛。
+
+事实上第二部分在整个 \(\mathbb R\) 上一致收敛。固定 \(N\)。若 \(|x|\le N\)，则 \(b_n(x)\) 对 \(n\ge N\) 单调递减，且 \(b_N(x)\le1/N\)，所以尾部总变差不超过 \(1/N\)。若 \(|x|>N\)，则 \(b_n(x)\) 随 \(n\) 先增后减，且 \(b_n(x)\le1/(2|x|)\)，故尾部总变差不超过 \(1/|x|<1/N\)。交错符号的部分和绝对值不超过 \(1\)，由 Abel 变换可得，对任意 \(M\ge N\)，
+\[
+\sup_{x\in\mathbb R}\left|\sum_{n=N}^{M}(-1)^n b_n(x)\right|\le \frac{2}{N}.
+\]
+这证明第二部分在 \(\mathbb R\) 上一致收敛。
+
+原级数在 \(\mathbb R\) 上不一致收敛：若它一致收敛，减去一致收敛的第二部分，则第一部分也应一致收敛。但取 \(x=N\)，有
+\[
+\sum_{n=N}^{2N}\frac{N}{N^2+n^2}\ge\frac{N+1}{5N}\ge\frac15,
+\]
+这与第一部分满足一致收敛的 Cauchy 准则矛盾。综上，原级数在任意有界区间上一致收敛，但在 \(\mathbb R\) 上不一致收敛。
+
+\item[第 2 题] 1. \(\displaystyle\lim_{x\to+\infty}\frac{(\ln x)^{100}}{x}=0\)，故 \(x\) 是比 \((\ln x)^{100}\) 高阶的无穷大量。
+
+
+2. 按原页随附解答的解释，\(e^{(\ln x)100}=e^{100\ln x}=x^{100}\)。因此
+\[\displaystyle\lim_{x\to+\infty}\frac{(\ln x)^{100}}{e^{(\ln x)100}}=\lim_{x\to+\infty}\left(\frac{\ln x}{x}\right)^{100}=0.\]
+故 \(e^{(\ln x)100}\) 是比 \((\ln x)^{100}\) 高阶的无穷大量。
+
+\item[第 3 题] 曲面 \(\Sigma\) 关于平面 \(x=0\) 和 \(z=0\) 的反射保持不变，因此 \(\displaystyle\iint_{\Sigma}x\,dS=0\)，\(\displaystyle\iint_{\Sigma}z\,dS=0\)。故只需求 \(\displaystyle\iint_{\Sigma}y\,dS\)。
+
+取以 \(y\) 轴为极轴的球坐标，令 \(y=\cos\varphi\)，其中 \(0\le\theta\le2\pi\)、\(\frac{\pi}{2}\le\varphi\le\pi\)。单位球面上 \(dS=\sin\varphi\,d\varphi\,d\theta\)，于是
+\[
+\iint_{\Sigma}y\,dS
+=\int_0^{2\pi}\int_{\pi/2}^{\pi}\cos\varphi\sin\varphi\,d\varphi\,d\theta
+=2\pi\cdot\frac12\left[\sin^2\varphi\right]_{\pi/2}^{\pi}
+=-\pi.
+\]
+因此 \(\displaystyle\iint_{\Sigma}(x+y+z)\,dS=-\pi\)。
+
+\item[第 4 题] 对任意紧区间 \([\alpha_1,\alpha_2]\subset(0,+\infty)\)，被积函数关于 \(\alpha\) 的导数为 \(\frac{1}{(1+x^2)(1+\alpha^2x^2)}\)，其绝对值不超过可积函数 \(\frac{1}{1+x^2}\)。故可在积分号下求导：\[I'(\alpha)=\int_0^{+\infty}\frac{dx}{(1+x^2)(1+\alpha^2x^2)}.\] 当 \(\alpha\ne1\) 时，\[\frac{1}{(1+x^2)(1+\alpha^2x^2)}=\frac{1}{1-\alpha^2}\frac{1}{1+x^2}-\frac{\alpha^2}{1-\alpha^2}\frac{1}{1+\alpha^2x^2},\] 因而 \(I'(\alpha)=\frac{\pi}{2(1+\alpha)}\)。在 \(\alpha=1\) 时，\(I'(1)=\int_0^{+\infty}(1+x^2)^{-2}\,dx=\pi/4\)，同样符合该公式。又由 \(0\le I(\alpha)\le\alpha\int_0^{+\infty}\frac{dx}{1+x^2}=\frac{\pi\alpha}{2}\)，得 \(I(\alpha)\to0\)（\(\alpha\to0^+\)）。于是\[I(\alpha)=\int_0^\alpha I'(t)\,dt=\int_0^\alpha\frac{\pi}{2(1+t)}\,dt=\frac{\pi}{2}\ln(1+\alpha).\]
+
+\item[第 5 题] 任取固定的 \(\alpha>1\)。对所有 \(x\in[\alpha,+\infty)\) 及整数 \(k\ge 1\)，有 \(0\le k^{-x}\le k^{-\alpha}\)。而 \(\sum_{k=1}^{\infty}k^{-\alpha}\) 是收敛的 \(p\)-级数。因此由 Weierstrass 判别法，函数项级数 \(\sum_{k=1}^{\infty}k^{-x}\) 在 \([\alpha,+\infty)\) 上一致收敛。其第 \(n\) 个部分和正是 \(f_n(x)\)，故函数列 \(\{f_n\}\) 在该区间上一致收敛。
+
+\item[第 6 题] 1. 由 \(\ln(1+x)=\displaystyle\int_0^x\frac{dt}{1+t}\)，对 \(0<t<x\) 有 \(\frac1{1+x}<\frac1{1+t}<1\)。在 \([0,x]\) 上积分，得
+\[
+\frac{x}{1+x}<\ln(1+x)<x.
+\]
+
+
+2. 由第一问取 \(x=1/n\)，有 \(\ln(1+1/n)>1/(n+1)\)。因此
+\[
+a_{n+1}-a_n=\frac1{n+1}-\ln\left(1+\frac1n\right)<0,
+\]
+故 \(\{a_n\}\) 严格递减。
+
+另一方面，对 \(k\ge1\)，第一问给出 \(\ln(1+1/k)<1/k\)。于是对每个 \(n\ge1\)，
+\[
+\ln n=\sum_{k=1}^{n-1}\ln\left(1+\frac1k\right)\le \sum_{k=1}^{n-1}\frac1k<\sum_{k=1}^{n}\frac1k.
+\]
+（当 \(n=1\) 时，前一个求和为空，等式仍成立。）所以 \(a_n>0\)，数列有下界。由单调有界定理，\(\{a_n\}\) 存在极限。
+
+\item[第 7 题] 令 \(J=\int_0^\pi x f(\sin x)\,dx\)。作代换 \(x=\pi-t\)，利用 \(\sin(\pi-t)=\sin t\)，得
+\[
+J=\int_0^\pi(\pi-t)f(\sin t)\,dt.
+\]
+将此式与 \(J\) 相加，得到
+\[
+2J=\pi\int_0^\pi f(\sin t)\,dt,
+\]
+故
+\[
+\int_0^\pi x f(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx.
+\]
+
+计算第二个积分（按通常约定取正整数 \(n\ge1\)）。令
+\[
+R(x)=\frac{\sin^{2n}x}{\sin^{2n}x+\cos^{2n}x}.
+\]
+在 \([0,\pi]\) 上，\(\cos^{2n}x=(1-\sin^2x)^n\)，故 \(R(x)=f_0(\sin x)\)，其中
+\[
+f_0(t)=\frac{t^{2n}}{t^{2n}+(1-t^2)^n},\qquad 0\le t\le1.
+\]
+分母处处为正，所以 \(f_0\) 连续，可应用已证恒等式：
+\[
+I=\frac\pi2\int_0^\pi R(x)\,dx.
+\]
+又 \(R(\pi-x)=R(x)\)，令 \(K=\int_0^{\pi/2}R(x)\,dx\)，则 \(\int_0^\pi R(x)\,dx=2K\)。在 \(K\) 中作代换 \(x=\frac\pi2-t\)，有
+\[
+K=\int_0^{\pi/2}\frac{\cos^{2n}t}{\cos^{2n}t+\sin^{2n}t}\,dt=\int_0^{\pi/2}(1-R(t))\,dt=\frac\pi2-K.
+\]
+因此 \(K=\frac\pi4\)，从而 \(\int_0^\pi R(x)\,dx=\frac\pi2\)，最终
+\[
+\boxed{I=\frac{\pi^2}{4}}.
+\]
+
+\item[第 8 题] 令 \(u=x+z/y\)、\(v=y+z/x\)，并记 \(A=F_u(u,v)\)、\(B=F_v(u,v)\)。对关系式分别关于 \(x,y\) 求偏导，得
+\[
+A\left(1+\frac{z_x}{y}\right)+B\left(\frac{z_x}{x}-\frac{z}{x^2}\right)=0,\qquad
+A\left(\frac{z_y}{y}-\frac{z}{y^2}\right)+B\left(1+\frac{z_y}{x}\right)=0.
+\]
+设 \(D=A/y+B/x\)，则
+\[
+Dz_x=\frac{Bz}{x^2}-A,\qquad Dz_y=\frac{Az}{y^2}-B.
+\]
+因此 \(D(xz_x+yz_y)=zD-(Ax+By)\)。又 \(Ax+By=xyD\)，故 \(D(xz_x+yz_y)=D(z-xy)\)。当 \(D\ne0\)（即隐函数求导所需的非退化条件）时，可约去 \(D\)，得到 \(z-xz_x-yz_y=xy\)。
+
+但题干未给出 \(D\ne0\) 或其他足以保证结论的条件，不能无条件约去。反例：取 \(F\equiv0\)，分别令 \(z\equiv0\) 和 \(z\equiv1\)，在 \(x y\ne0\) 的区域均满足题设，所求分别为 0 和 1。所以按现有题干，结论不唯一；补充非退化条件后，参考答案的结论为 \(xy\)。
+
+\item[第 9 题] 由于 \(F\) 连续且在连通平面上无零点，\(F\) 符号恒定。令 \(P(x,y)=\ln|F(x,y)|\)，则 \(P\) 为 \(C^1\) 函数。由乘积分解有 \(F(x,y)F(0,0)=F(x,0)F(0,y)\)，故 \(P(x,y)=P(x,0)+P(0,y)-P(0,0)=a(x)+b(y)\)，其中可取 \(a(x)=P(x,0)\)、\(b(y)=P(0,y)-P(0,0)\)，二者均为 \(C^1\) 函数。
+
+极坐标条件说明 \(P\) 在每个以原点为中心的圆上为常数。沿圆周方向 \((-y,x)\) 求导，得到 \(-yP_x+xP_y=0\)，即 \(x b'(y)=y a'(x)\)。对任意 \(x,y\ne0\)，因此 \(a'(x)/x=b'(y)/y\)，且因 \(x,y\) 可独立取值，该比值为常数 \(\lambda\)。于是 \(a'(x)=\lambda x\)、\(b'(y)=\lambda y\)（先在非零处成立，再由连续性延至零点）。积分并利用连续性，得 \(P(x,y)=\frac{\lambda}{2}(x^2+y^2)+D\)，其中 \(D\) 为常数。令 \(c=\lambda/2\)，由 \(F\) 符号恒定可得
+\[
+F(x,y)=C e^{c(x^2+y^2)},\qquad C\ne0,\quad c\in\mathbb R.
+\]
+反之，此形式确实可写成一元函数乘积，且只依赖于 \(r\)，满足题设条件。
+\end{description}
+\end{document}

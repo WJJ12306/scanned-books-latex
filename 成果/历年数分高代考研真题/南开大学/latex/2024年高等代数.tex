@@ -1,0 +1,114 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）若 $f(x)=x^5-x^3-x-1$，$g(x)=x^4+2x^2+5x+2$，计算 $f(x)$ 与 $g(x)$ 的首项系数为 1 的最大公因式 $(f(x),g(x))$。
+
+\item[第 2 题] （20 分）计算行列式 $\begin{vmatrix}1+x&x&0&0\\x&x+x^2&x^2&0\\0&x^2&x^2+x^3&x^3\\0&0&x^3&x^3+x^4\end{vmatrix}$。
+
+\item[第 3 题] （20 分）若四阶方阵 $A$ 的伴随矩阵为 $\begin{pmatrix}-1&-1&1&0\\0&-1&0&1\\0&0&-1&-1\\0&0&0&-1\end{pmatrix}$，求 $A^3$。
+
+\item[第 4 题] （20 分）设 $V=\mathbb{R}[x]_4$ 为次数小于 4 的实系数多项式构成的实线性空间，定义线性变换 $\mathcal{A}:V\to V$ 如下：$\mathcal{A}(f(x))=(1-x^2)f''(x)-2xf'(x)$，$\forall f(x)\in V$。求 $V$ 的一组基，使 $\mathcal{A}$ 在这组基下的矩阵为对角矩阵。
+
+\item[第 5 题] （20 分）求矩阵 $A=\begin{pmatrix}1&1&0&2\\0&2&-1&0\\0&1&0&0\\0&-1&1&1\end{pmatrix}$ 的若尔当标准形。
+
+\item[第 6 题] （20 分）设 $\tilde A,\tilde B\in\mathbb{R}^{m\times(n+1)}$ 分别是两个线性方程组的增广矩阵，如果两个线性方程组都有解且解集相同，证明：$\tilde A,\tilde B$ 的行向量组等价。
+
+\item[第 7 题] （10 分）已知 $A,B\in\mathbb{R}^{n\times n}$，且 $A$ 为正定矩阵，$B$ 为半正定矩阵，证明：$|A+B|\ge |A|$。
+
+\item[第 8 题] （10 分）设 $V=\mathbb{C}^{n\times n}$ 为 $n$ 阶复方阵构成的复线性空间，$A\in V$，线性变换 $\mathcal{D}:V\to V$ 定义为 $\mathcal{D}(X)=AX-XA'$，$\forall X\in V$。如果 $A$ 有 $n$ 个互不相同的特征值，证明：$V=\mathcal{D}^{-1}(0)\oplus\mathcal{D}(V)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $A=x^4-x^3-1$，$B=x^3-x^2+3x+2$，则 $f=(x+1)A$，$g=(x+1)B$。用 Euclid 算法：
+$A=xB+Q$，其中 $Q=-3x^2-2x-1$；
+$B=(-\frac{x}{3}+\frac{5}{9})Q+\frac{1}{9}(34x+23)$；
+$Q=(-\frac{3x}{34}+\frac{1}{1156})(34x+23)-\frac{1179}{1156}$。
+最后余数为非零常数，故 $(A,B)=1$。因此首项系数为 1 的最大公因式为 $(f(x),g(x))=x+1$。
+
+\item[第 2 题] 记 $\Delta_k$ 为题中 $k$ 阶左上角顺序主子式，并令 $\Delta_0=1$。三对角行列式满足递推 $\Delta_k=a_k\Delta_{k-1}-b_{k-1}^2\Delta_{k-2}$，其中 $a_1=1+x$，$a_2=x(1+x)$，$a_3=x^2(1+x)$，$a_4=x^3(1+x)$，且 $b_1=x$，$b_2=x^2$，$b_3=x^3$。\[
+\begin{aligned}
+\Delta_1&=1+x,\\
+\Delta_2&=x(1+x)^2-x^2=x(1+x+x^2),\\
+\Delta_3&=x^2(1+x)\Delta_2-x^4\Delta_1=x^3(1+x)(1+x^2),\\
+\Delta_4&=x^3(1+x)\Delta_3-x^6\Delta_2\\
+&=x^6\bigl((1+x)^2(1+x^2)-x(1+x+x^2)\bigr)\\
+&=x^6(1+x+x^2+x^3+x^4).
+\end{aligned}
+\]
+故所求行列式为 $\boxed{x^6(1+x+x^2+x^3+x^4)}$。
+
+\item[第 3 题] 设题给伴随矩阵为
+\[
+C=A^*=\begin{pmatrix}-1&-1&1&0\\0&-1&0&1\\0&0&-1&-1\\0&0&0&-1\end{pmatrix}.
+\]
+由 $C$ 为上三角矩阵，得 $\det C=1$。又 $\det(A^*)=(\det A)^3$，故 $(\det A)^3=1$，从而 $\det A=1$。利用公式 $(A^*)^*=(\det A)^{4-2}A$，可得 $A=C^*$。
+
+由于 $\det C=1$，有 $C^*=C^{-1}$。写成 $C=-I+N$，则 $N^2$ 的唯一非零元为 $(N^2)_{14}=-2$，且 $N^3=0$。因此
+\[
+A=C^{-1}=-(I-N)^{-1}=-I-N-N^2
+=\begin{pmatrix}-1&1&-1&2\\0&-1&0&-1\\0&0&-1&1\\0&0&0&-1\end{pmatrix}.
+\]
+写 $A=-I+M$，则 $M^2$ 的唯一非零元为 $(M^2)_{14}=-2$，且 $M^3=0$。所以
+\[
+A^3=(-I+M)^3=-I+3M-3M^2
+=\begin{pmatrix}-1&3&-3&12\\0&-1&0&-3\\0&0&-1&3\\0&0&0&-1\end{pmatrix}.
+\]
+
+\item[第 4 题] 取 $p_0(x)=1$、$p_1(x)=x$、$p_2(x)=3x^2-1$、$p_3(x)=5x^3-3x$。直接计算得 $\mathcal{A}(p_0)=0$、$\mathcal{A}(p_1)=-2p_1$。对 $p_2$，有 $p_2'=6x$、$p_2''=6$，故 $\mathcal{A}(p_2)=6(1-x^2)-12x^2=6-18x^2=-6p_2$。对 $p_3$，有 $p_3'=15x^2-3$、$p_3''=30x$，故 $\mathcal{A}(p_3)=30x(1-x^2)-2x(15x^2-3)=36x-60x^3=-12p_3$。四个多项式的次数分别为 $0,1,2,3$，因此线性无关；又 $\dim V=4$，故它们构成 $V$ 的一组基。在这组基下，$\mathcal{A}$ 的矩阵为 $\operatorname{diag}(0,-2,-6,-12)$。
+
+\item[第 5 题] 令 $N=A-I$，则
+\[
+N=\begin{pmatrix}0&1&0&2\\0&1&-1&0\\0&1&-1&0\\0&-1&1&0\end{pmatrix},\qquad
+N^2=\begin{pmatrix}0&-1&1&0\\0&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad N^3=0.
+\]
+直接计算得 $\operatorname{rank}N=2$、$\operatorname{rank}N^2=1$，故 $\dim\ker N=2$、$\dim\ker N^2=3$、$\dim\ker N^3=4$。由于 $N$ 幂零，$A$ 的唯一特征值为 $1$。Jordan 块总数为 $\dim\ker N=2$；而 $N^2\ne0$、$N^3=0$，结合总维数为 $4$，块大小只能为 $3$ 和 $1$。因此
+\[
+J=\operatorname{diag}(J_3(1),J_1(1))=
+\begin{pmatrix}1&1&0&0\\0&1&1&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+
+\item[第 6 题] 设两个方程组分别为 $Ax=b$、$Bx=d$，取它们的一个公共解 $x_0$。对任意 $y\in\ker A$，有 $A(x_0+y)=b$，故 $x_0+y$ 也是第二个方程组的解，从而 $By=d$ 不成立的可能性排除，具体由 $B(x_0+y)=d=Bx_0$ 得 $By=0$。交换两组方程可得 $\ker A=\ker B$。因此
+\[
+\operatorname{Row}(A)=(\ker A)^\perp=(\ker B)^\perp=\operatorname{Row}(B).
+\]
+又因 $b=Ax_0$，增广矩阵的任意行线性组合均可写成
+\[
+(c^{\mathsf T}A,c^{\mathsf T}b)=(r,rx_0),\qquad r=c^{\mathsf T}A\in\operatorname{Row}(A).
+\]
+故
+\[
+\operatorname{Row}(\tilde A)=\{(r,rx_0):r\in\operatorname{Row}(A)\}.
+\]
+同理，$d=Bx_0$ 给出 $\operatorname{Row}(\tilde B)=\{(r,rx_0):r\in\operatorname{Row}(B)\}$。由 $\operatorname{Row}(A)=\operatorname{Row}(B)$，两增广矩阵的行空间相同，故其行向量组等价。
+
+\item[第 7 题] 由于 $A$ 正定，存在正定平方根 $A^{1/2}$。令 $C=A^{-1/2}BA^{-1/2}$，则
+\[
+A+B=A^{1/2}(I+C)A^{1/2}.
+\]
+对任意 $x\in\mathbb{R}^n$，
+\[
+x^T Cx=(A^{-1/2}x)^T B(A^{-1/2}x)\ge 0,
+\]
+故 $C$ 半正定，其特征值 $\lambda_1,\ldots,\lambda_n$ 均非负。因此
+\[
+|A+B|=|A|\,|I+C|=|A|\prod_{i=1}^n(1+\lambda_i)\ge |A|.
+\]
+证毕。
+
+\item[第 8 题] 由条件，存在可逆矩阵 \(P\)，使 \(A=P\Lambda P^{-1}\)，其中 \(\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，且 \(\lambda_i\ne\lambda_j\)（\(i\ne j\)）。令 \(X=PYP^{\mathsf T}\)，这是 \(V\) 上的可逆线性换元。因为 \(A^{\mathsf T}=P^{-\mathsf T}\Lambda P^{\mathsf T}\)，故 \(\mathcal D(X)=P(\Lambda Y-Y\Lambda)P^{\mathsf T}\)。因此 \(\mathcal D\) 与变换 \(T(Y)=\Lambda Y-Y\Lambda\) 相似。记矩阵单位为 \(E_{ij}\)，则 \(T(E_{ij})=(\lambda_i-\lambda_j)E_{ij}\)。由特征值两两不同，\(\ker T=\operatorname{span}\{E_{ii}:1\le i\le n\}\)，\(\operatorname{Im}T=\operatorname{span}\{E_{ij}:i\ne j\}\)。这些矩阵单位合成 \(V\) 的一组基，所以 \(V=\ker T\oplus\operatorname{Im}T\)。通过上述可逆换元得到 \(V=\ker\mathcal D\oplus\operatorname{Im}\mathcal D=\mathcal D^{-1}(0)\oplus\mathcal D(V)\)。
+\end{description}
+\end{document}

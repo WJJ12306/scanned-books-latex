@@ -1,0 +1,88 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东理工大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求所有整数 $m$，使多项式 $f(x)=x^5+mx+1$ 在有理数域上可约。
+
+\item[第 2 题] 设 $n>2$ 阶行列式 $D$ 的所有元素为 $1$ 或 $-1$，求证：$|D|\le(n-1)!(n-1)$。
+
+\item[第 3 题] 设 $\alpha,\beta$ 为不同的 $n$ 维实列向量，若 $\|\alpha\|=\|\beta\|$，证明：存在 $n$ 阶方阵 $H=I_n-2uu^T$，使得 $H\alpha=\beta$，其中 $u$ 为某个单位向量。
+
+\item[第 4 题] 设四元齐次线性方程组
+\[(1):\quad\begin{cases}x_1+x_2=0,\\x_3-x_4=0,\end{cases}\]
+又已知某齐次线性方程组 $(2)$ 的基础解系为
+\[\eta_1=(0,1,1,0)^T,\qquad\eta_2=(-1,2,2,1)^T.\]
+求方程组 $(1)$ 与 $(2)$ 的公共解。
+
+\item[第 5 题] 设
+\[\begin{aligned}
+&\alpha_1=(1,1,0,0)^T,\quad\alpha_2=(0,1,1,0)^T,\quad\alpha_3=(0,0,1,1)^T,\\
+&\beta_1=(1,0,1,0)^T,\quad\beta_2=(0,2,1,1)^T,\quad\beta_3=(1,2,1,2)^T.
+\end{aligned}\]
+求向量组 $\alpha_1,\alpha_2,\alpha_3$ 和 $\beta_1,\beta_2,\beta_3$ 所生成的两个线性空间的和与交的维数与一组基。
+
+\item[第 6 题] 设 $M$ 是数域 $F$ 上的 $n$ 阶方阵，$f(x),g(x)\in F[x]$，$A=f(M)$，$B=g(M)$，$W,W_1,W_2$ 分别为方程组 $ABX=0,AX=0,BX=0$ 的解空间。若 $f(x),g(x)$ 互素，求证：$W=W_1\oplus W_2$。
+
+\item[第 7 题] 设
+\[A=\begin{pmatrix}1&a&b\\0&\omega&c\\0&0&\omega^2\end{pmatrix},\qquad\omega=\frac{-1+\sqrt{-3}}2,\]
+其中 $a,b,c$ 为任意数，求 $A^{100}$ 及 $A^{-1}$。
+
+\item[第 8 题] 设 $\alpha_1,\ldots,\alpha_m$ 与 $\beta_1,\ldots,\beta_m$ 为 $n$ 维欧氏空间 $V$ 的两组向量。证明：若 $(\alpha_i,\alpha_j)=(\beta_i,\beta_j)$（$i,j=1,\ldots,m$），则两组向量分别生成的子空间同构。
+
+\item[第 9 题] 设 $A$ 为 $n$ 阶实正定对称矩阵，$n$ 维实列向量 $\alpha,\beta$ 满足 $\alpha^T\beta>0$，求证：
+\[H=A-\frac{A\beta\beta^TA}{\beta^TA\beta}+\frac{\alpha\alpha^T}{\alpha^T\beta}\]
+是正定矩阵。
+
+\item[第 10 题] 判定实二次型 $f(x_1,x_2,x_3)=5x_1^2+x_2^2+5x_3^2+4x_1x_2-8x_1x_3-4x_2x_3$ 是否正定。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若有一次因式，则有理根只能是 $\pm1$，代入得 $m=-2$ 或 $0$。若无一次因式而可约，由 Gauss 引理可设
+\[f(x)=(x^2+ax+b)(x^3-ax^2+dx+b),\quad a,b,d\in\mathbb Z,\quad b=\pm1.\]
+比较系数得 $d=a^2-b$、$a(d-b)=-b$、$m=b(a+d)$。当 $b=-1$ 时 $a(a^2+2)=1$ 无整数解；当 $b=1$ 时 $a(a^2-2)=-1$，得 $a=1$、$d=0$，于是 $m=1$。反过来，$x^5+x+1=(x^2+x+1)(x^3-x^2+1)$，故所求为 $m\in\{-2,0,1\}$。
+
+\item[第 2 题] 对 $n$ 归纳。当 $n=3$ 时，以行、列乘以 $-1$ 使首列全为 $1$、首行其余元素为 $-1$，再将首列加至其余各列，得一个二阶行列式，其元素均为 $0$ 或 $2$，故 $|D|\le4$。若结论对 $n-1\ge3$ 成立，按第一行展开即得
+\[|D|\le n(n-2)!(n-2)\le(n-1)!(n-1),\]
+其中末个不等式由 $n(n-2)\le(n-1)^2$ 得到。
+
+\item[第 3 题] 取 $u=(\alpha-\beta)/\|\alpha-\beta\|$。因 $\|\alpha\|=\|\beta\|$，有 $2(\alpha-\beta)^T\alpha=\|\alpha-\beta\|^2$，代入即得 $H\alpha=\beta$。
+
+\item[第 4 题] 令公共解为 $s\eta_1+t\eta_2=(-t,s+2t,s+2t,t)^T$，代入 $(1)$ 得 $s+t=0$。故公共解为 $k(1,-1,-1,-1)^T$，其中 $k$ 为任意实数。
+
+\item[第 5 题] 记两空间为 $U,V$。$\alpha_1,\alpha_2,\alpha_3,\beta_1$ 线性无关，因此 $\dim(U+V)=4$，它们构成一组基。$\beta_1,\beta_2,\beta_3$ 线性无关，故由维数公式 $\dim(U\cap V)=3+3-4=2$。又
+\[\beta_1+\beta_2=\alpha_1+\alpha_2+\alpha_3,\qquad
+\beta_1+\beta_3=2\alpha_1+2\alpha_3.\]
+这两个公共向量线性无关，故构成 $U\cap V$ 的一组基。
+
+\item[第 6 题] 由 Bézout 等式存在 $u,v\in F[x]$ 使 $uf+vg=1$，故 $u(M)A+v(M)B=I$。对 $w\in W$，
+\[w=u(M)Aw+v(M)Bw,\quad u(M)Aw\in W_2,\quad v(M)Bw\in W_1.\]
+反向包含由 $A,B$ 可交换得到，所以 $W=W_1+W_2$。若 $w\in W_1\cap W_2$，则 $w=(u(M)A+v(M)B)w=0$，故和为直和。
+
+\item[第 7 题] 特征多项式为 $\lambda^3-1$，由 Cayley--Hamilton 定理 $A^3=I$，故
+\[A^{100}=A,\qquad A^{-1}=A^2=
+\begin{pmatrix}1&-a\omega^2&ac-b\omega\\0&\omega^2&-c\\0&0&\omega\end{pmatrix}.\]
+
+\item[第 8 题] 对任意实数 $c_1,\ldots,c_m$，由内积条件有
+\[\left\|\sum_i c_i\alpha_i\right\|^2=\left\|\sum_i c_i\beta_i\right\|^2.\]
+因此 $\sum_i c_i\alpha_i\mapsto\sum_i c_i\beta_i$ 定义良好，且线性、单射、满射，故为同构。
+
+\item[第 9 题] 在内积 $\langle x,y\rangle_A=x^TAy$ 下，由 Cauchy--Schwarz 不等式，
+\[x^THx=\left(x^TAx-\frac{(x^TA\beta)^2}{\beta^TA\beta}\right)+\frac{(\alpha^Tx)^2}{\alpha^T\beta}\ge0.\]
+等号成立须 $x=t\beta$ 且 $\alpha^Tx=0$；由 $\alpha^T\beta>0$ 得 $t=0$。故 $x\ne0$ 时 $x^THx>0$，而 $H$ 对称，因而正定。
+
+\item[第 10 题] 对应矩阵为 $\begin{pmatrix}5&2&-4\\2&1&-2\\-4&-2&5\end{pmatrix}$，其各阶顺序主子式依次为 $5,1,1$，均为正，故由 Sylvester 判别法可知该二次型正定。
+\end{description}
+\end{document}

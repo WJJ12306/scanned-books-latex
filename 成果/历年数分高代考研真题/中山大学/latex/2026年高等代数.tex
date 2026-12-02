@@ -1,0 +1,104 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中山大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）下面行列式 $d(x)=\begin{vmatrix}2x&x&1&2\\1&x&1&-1\\3&2&x&1\\1&1&1&x\end{vmatrix}$ 中 $x^k$ 的系数记为 $a_k$，求 $a_2$ 及 $a_3$。
+
+\item[第 2 题] （15 分）二、（15分）已知实数域上关于 $X=(x_1,x_2,x_3)^T$ 的线性方程组 $x_1+ax_2+x_3=4$，$bx_1+x_2+x_3=3$，$2bx_1+x_2+x_3=4$。求使该方程组有解的所有实数对 $(a,b)$，并分别给出通解。
+
+\item[第 3 题] （15 分）三、（15分）实矩阵 $A$ 的各行为 $(1,-2,-4)$、$(-2,x,-2)$、$(-4,-2,1)$，与对角阵 $\Lambda=\operatorname{diag}\{5,-4,y\}$ 相似，求 $x,y$ 的值。
+
+\item[第 4 题] （15 分）四、（15分）设 $A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}$，求正交矩阵 $P$ 及对角矩阵 $D$，使得 $P^TAP=D$。
+
+\item[第 5 题] （15 分）五、（15分）设 $A$ 的各行为 $(4,-15,6)$、$(1,-4,2)$、$(1,-5,3)$，$A\in M_3(\mathbb C)$。求 $A$ 的 Jordan 标准形 $J$ 及 $A$ 的最小多项式 $g(\lambda)$。
+
+\item[第 6 题] （15 分）六、（15分）设 $A\in M_n(\mathbb C)$，任意给定非零列向量 $\alpha\in\mathbb C^n$，求证：存在次数小于 $n$ 的多项式 $h(x)\in\mathbb C[x]$，使得 $h(A)\alpha$ 为 $A$ 的特征向量。
+
+\item[第 7 题] （15 分）七、（15分）设 $A,B\in M_n(\mathbb R)$ 为可逆矩阵，满足 $ABA=B$ 且 $BAB=A$，证明：$A^4=B^4=I$。
+
+\item[第 8 题] （15 分）八、（15分）设 $A=(a_{ij})_{n\times n}\in M_n(\mathbb R)$ 是正定对称矩阵，其对角元 $a_{ii}$ 及特征值 $\lambda_i$ 满足 $a_{11}\le a_{22}\le\cdots\le a_{nn}$，$\lambda_1\le\lambda_2\le\cdots\le\lambda_n$。问 $\lambda_i\le a_{ii}$ 是否对所有 $1\le i\le n$ 成立？若成立，给出证明；若不成立，举出反例。
+
+\item[第 9 题] （15 分）九、（15分）对非负整数 $n$，已知 $M_{2n+1}(\mathbb R)$ 关于矩阵加法与数乘构成一个实线性空间，设 $V$ 是 $M_{2n+1}(\mathbb R)$ 的一个非零子空间，满足 $V$ 中任意非零矩阵都可逆。求证：$\dim V=1$。
+
+\item[第 10 题] （15 分）十、（15分）记 $E_{ij}$ 是 $(i,j)$ 元素是 $1$、其余元素是 $0$ 的 $n$ 阶实矩阵。设 $\varphi$ 是实列向量空间 $\mathbb R^n$ 上的线性变换，定义映射 $f_\varphi:\mathbb R^n\to\mathbb R^n$，$\alpha\mapsto\sum_{i,j=1}^n E_{ij}\varphi(E_{ji}\alpha)$。求证：存在常数 $c_\varphi$，满足 $f_\varphi=c_\varphi\operatorname{Id}$，$\operatorname{Id}$ 为 $\mathbb R^n$ 上的恒等变换。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 按第一行展开。记 $D(r_1,r_2,r_3)$ 为以 $r_1,r_2,r_3$ 为行的三阶行列式，则
+
+\[\begin{aligned}&d(x)=2xD((x,1,-1),(2,x,1),(1,1,x))\\ &\quad -xD((1,1,-1),(3,x,1),(1,1,x))\\ &\quad +D((1,x,-1),(3,2,1),(1,1,x))\\ &\quad -2D((1,x,1),(3,2,x),(1,1,1)).\end{aligned}\]
+
+四个三阶行列式依次为 $x^3-2x-1$、$x^2-2x-3$、$-3x^2+3x-2$、$x^2-4x+3$。因此
+\[\begin{aligned}d(x)&=2x(x^3-2x-1)-x(x^2-2x-3)+(-3x^2+3x-2)-2(x^2-4x+3)\\&=2x^4-x^3-7x^2+12x-8.\end{aligned}\]
+故 $a_2=-7$，$a_3=-1$。
+
+\item[第 2 题] 第三式减第二式得 $bx_1=1$，故 $b\ne0$ 且 $x_1=1/b$；第二式随即给出 $x_2+x_3=2$。第一式减第二式得 $(1-b)x_1+(a-1)x_2=1$，代入 $x_1=1/b$ 后，$(a-1)x_2=(2b-1)/b$。若 $a\ne1$，对任意 $b\ne0$ 均有唯一解：$x_1=1/b$，$x_2=(2b-1)/(b(a-1))$，$x_3=2-(2b-1)/(b(a-1))$。若 $a=1$，有解当且仅当 $b=1/2$；此时 $x_1=2$、$x_2=t$、$x_3=2-t$，其中 $t\in\mathbb R$。因此，参数可行范围为 $b\ne0,a\ne1$，或 $(a,b)=(1,1/2)$。
+
+\item[第 3 题] 相似矩阵的迹和行列式分别相等。由迹相等，$\operatorname{tr}A=x+2$，$\operatorname{tr}\Lambda=1+y$，故 $y=x+1$。
+
+直接计算得
+\[
+\det A=(x-4)+2(-10)-4(4+4x)=-15x-40,
+\qquad \det\Lambda=-20y.
+\]
+由行列式相等并代入 $y=x+1$，得 $-15x-40=-20(x+1)$，所以 $x=4$，进而 $y=5$。
+
+\item[第 4 题] 矩阵 $A$ 为实对称矩阵。令 $u_1=(1,1,1)^T$，则 $Au_1=2u_1$。若 $x+y+z=0$，则 $A(x,y,z)^T=(y+z,x+z,x+y)^T=(-x,-y,-z)^T$，故平面 $x+y+z=0$ 是特征值 $-1$ 的特征空间。取该平面内的正交向量 $u_2=(1,-1,0)^T$、$u_3=(1,1,-2)^T$。归一化后令
+\[e_1=\frac{u_1}{\sqrt3},\qquad e_2=\frac{u_2}{\sqrt2},\qquad e_3=\frac{u_3}{\sqrt6}.\]
+它们构成一组标准正交特征向量。取 $P=(e_1,e_2,e_3)$，即
+\[P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt]\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\[2pt]\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix},\qquad D=\operatorname{diag}(2,-1,-1).\]
+由于 $P$ 的列向量标准正交，$P^TP=I$；又 $AP=PD$，因此 $P^TAP=D$。
+
+\item[第 5 题] 令 $N=A-E$，则
+\[
+N=\begin{pmatrix}3&-15&6\\1&-5&2\\1&-5&2\end{pmatrix}
+=\begin{pmatrix}3\\1\\1\end{pmatrix}\begin{pmatrix}1&-5&2\end{pmatrix}.
+\]
+因 $(1,-5,2)\begin{pmatrix}3\\1\\1\end{pmatrix}=0$，故 $N^2=O$；且 $N\ne O$、$\operatorname{rank}N=1$。因此 $\chi_A(\lambda)=(\lambda-1)^3$，唯一特征值为 $1$。由 $N^2=O$ 且 $N\ne O$，最大 Jordan 块大小为 $2$；而 $\dim\ker N=3-1=2$，故共有两个 Jordan 块。其大小只能为 $2$ 和 $1$，所以
+\[
+J=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},
+\qquad g(\lambda)=(\lambda-1)^2.
+\]
+
+\item[第 6 题] 令 $W=\operatorname{span}\{\alpha,A\alpha,A^2\alpha,\ldots\}$。由于 $W\subseteq\mathbb C^n$ 且 $\alpha\ne0$，$W$ 是非零有限维空间，并且 $A(W)\subseteq W$。
+
+取最小的正整数 $m$，使 $\alpha,A\alpha,\ldots,A^m\alpha$ 线性相关。因 $\dim\mathbb C^n=n$，有 $m\le n$；而 $\alpha,A\alpha,\ldots,A^{m-1}\alpha$ 线性无关。由相关关系可将 $A^m\alpha$ 表成前 $m$ 个向量的线性组合。反复作用 $A$ 可知所有更高次幂 $A^k\alpha$（$k\ge m$）也在这 $m$ 个向量张成的空间中。因此 $\alpha,A\alpha,\ldots,A^{m-1}\alpha$ 构成 $W$ 的一组基。
+
+限制算子 $A|_W:W\to W$ 是复数域上的非零有限维空间上的线性算子，故有特征值 $\lambda\in\mathbb C$ 及非零特征向量 $\beta\in W$，满足 $A\beta=\lambda\beta$。将 $\beta$ 按上述基展开为 $\beta=\sum_{i=0}^{m-1}c_iA^i\alpha$，令 $h(x)=\sum_{i=0}^{m-1}c_ix^i$。于是 $h(A)\alpha=\beta$，它是 $A$ 的特征向量，且 $\deg h<m\le n$，所以 $\deg h<n$。
+
+\item[第 7 题] 由 $ABA=B$ 左乘 $B$，得 $BABA=B^2$；而由 $BAB=A$ 右乘 $A$，得 $BABA=A^2$，故 $A^2=B^2$。将 $ABA=B$ 左乘、右乘 $A$，得 $A^2BA^2=ABA=B$。代入 $A^2=B^2$，可得 $B^2BB^2=B^5=B$。因 $B$ 可逆，右乘 $B^{-1}$ 得 $B^4=I$。于是 $A^4=(A^2)^2=(B^2)^2=B^4=I$，故 $A^4=B^4=I$。
+
+\item[第 8 题] 不成立。取二阶矩阵
+\[
+A=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+\]
+它是对称矩阵，且其顺序主子式为 $2>0$、$\det A=3>0$，故 $A$ 正定。对角元满足 $a_{11}=a_{22}=2$，特征值为 $1,3$，按升序记为 $\lambda_1=1\le\lambda_2=3$，均符合题设的排列条件。但 $\lambda_2=3>2=a_{22}$，所以并非对所有 $i$ 都有 $\lambda_i\le a_{ii}$。
+
+\item[第 9 题] 反设 $\dim V\ge 2$，取线性无关的 $A,B\in V$。因为 $A\ne O$，由题设知 $A$ 可逆。令 $C=A^{-1}B$，则 $C$ 是一个 $2n+1$ 阶实矩阵。其特征多项式为奇数次实系数多项式，故有实根 $\lambda$，即 $\det(C-\lambda I)=0$。于是
+\[
+B-\lambda A=A(C-\lambda I)
+\]
+是奇异矩阵。另一方面，$V$ 是实线性空间，故 $B-\lambda A\in V$；且由 $A,B$ 线性无关，$B-\lambda A\ne O$。这与 $V$ 中任意非零矩阵都可逆矛盾。因此 $\dim V<2$。又因 $V\ne\{0\}$，所以 $\dim V=1$。
+
+\item[第 10 题] 取 $\mathbb R^n$ 的标准基 $e_1,\ldots,e_n$，令 $T=(t_{pj})$ 为 $\varphi$ 在此基下的矩阵，即 $\varphi(e_j)=\sum_{p=1}^n t_{pj}e_p$。对任意 $\alpha=\sum_{k=1}^n\alpha_ke_k$，有 $E_{ji}\alpha=\alpha_i e_j$，故 $\varphi(E_{ji}\alpha)=\alpha_i\sum_{p=1}^n t_{pj}e_p$。由于 $E_{ij}$ 将向量的第 $j$ 个分量放到第 $i$ 个分量，得到 $E_{ij}\varphi(E_{ji}\alpha)=\alpha_i t_{jj}e_i$。于是
+\[
+ f_\varphi(\alpha)=\sum_{i,j=1}^n E_{ij}\varphi(E_{ji}\alpha)
+ =\sum_{i=1}^n\alpha_i\left(\sum_{j=1}^n t_{jj}\right)e_i
+ =\operatorname{tr}(T)\alpha.
+\]
+令 $c_\varphi=\operatorname{tr}(T)$，则对任意 $\alpha$ 有 $f_\varphi(\alpha)=c_\varphi\alpha$，因此 $f_\varphi=c_\varphi\operatorname{Id}$。
+\end{description}
+\end{document}

@@ -1,0 +1,212 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西安交通大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设数列 $x_n>0$，且 $\lim_{n\to\infty}x_n=1$。求 $\lim_{n\to\infty}\sqrt[n]{x_1x_2\cdots x_n}$。
+
+\item[第 2 题] 设 $f(x)=x^2e^x$。求 $f^{(10)}(0)$。
+
+\item[第 3 题] 求 $\displaystyle\lim_{x\to0}\left(\frac{2^{x^2}+1}{2^x+1}\right)^{1/x}$。
+
+\item[第 4 题] 求 $\displaystyle\int_0^{\pi/2}\ln\sin x\,dx$。
+
+\item[第 5 题] 求函数 $f(x,y)=x^3-x^2-xy+y^2$ 的极值点。
+
+\item[第 6 题] 已知 $\displaystyle f(x,y)=\begin{cases}xy\frac{x^2-y^2}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}$ 求 $\displaystyle\frac{\partial^2f}{\partial x\partial y}(0,0)+\frac{\partial^2f}{\partial y\partial x}(0,0)$。
+
+\item[第 7 题] Laplace 算子 $\Delta f=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}$ 在极坐标变换 $x=r\cos\theta$、$y=r\sin\theta$ 下的表达式。
+
+\item[第 8 题] 求 $\left(\partial\mathbb Q^2\right)^\circ$。
+
+\item[第 9 题] 求 $\displaystyle\iint_{x^2+y^2\le4}\left(x^2\sin y+x\ln(1+y^2)\right)\,dx\,dy$。
+
+\item[第 10 题] 设 $C$ 为心脏线 $r=1+\cos\theta$，求 $\displaystyle\oint_C(x+y^2)\,dx+(y+x^2)\,dy$。
+
+\item[第 11 题] 设 $f(x)$ 在 $[0,+\infty)$ 上一致连续，证明：$f(x)=O(x)\ (x\to+\infty)$。说明：题面中 $\widehat O(x)$ 按 $O(x)$ 理解。
+
+\item[第 12 题] 设幂级数 $\displaystyle\sum_{n=0}^{\infty}a_nx^n$ 在 $(-1,1)$ 上收敛，且 $a_n\ge0\ (n\ge0)$。又设 $\displaystyle\lim_{x\to1^-}\sum_{n=0}^{\infty}a_nx^n=S\in\mathbb R$。证明：$\displaystyle\sum_{n=0}^{\infty}a_n$ 收敛于 $S$。
+
+\item[第 13 题] 设 $\displaystyle x_n=1+\frac1{\sqrt2}+\cdots+\frac1{\sqrt n}-2\sqrt n\quad(n\ge1)$。证明：$\{x_n\}$ 收敛。
+
+\item[第 14 题] 设 $\displaystyle\Gamma(a)=\int_0^{+\infty}x^{a-1}e^{-x}\,dx,\quad a>0$。证明：(1) $\Gamma(a+1)=a\Gamma(a),\quad a>0$；(2) $\ln\Gamma(a)$ 是凸函数。
+
+\item[第 15 题] 设 $E$ 是 $\mathbb R^n$ 中的开集，函数 $f:E\to\mathbb R^m$、$g:E\to\mathbb R^m$ 均可微。设 $h(x)=\langle f(x),g(x)\rangle$。证明：$h(x)$ 在 $E$ 上可微，且对任意 $x\in E$，有 $h'(x)=f(x)^Tg'(x)+g(x)^Tf'(x)$。
+
+\item[第 16 题] 设 $\Omega\subset\mathbb R^2$ 为非空连通开集，$f:\Omega\to\mathbb R$ 为连续函数，并满足圆盘平均值性质：$\displaystyle f(x)=\frac1{\pi r^2}\int_{B_r(x)}f(y)\,dy,\quad\overline{B_r(x)}\subset\Omega$。证明：若 $f$ 在 $\Omega$ 上有最大值，则 $f$ 为常值函数。说明：题面平均值公式含 OCR 残留，下文按上式理解。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由于 $x_n>0$，有
+\[
+\ln\sqrt[n]{x_1x_2\cdots x_n}=\frac1n\sum_{k=1}^n\ln x_k.
+\]
+由 $x_n\to1$ 及 $\ln x$ 在 $1$ 处连续，得 $\ln x_n\to0$。根据 Cesàro 平均定理，
+\[
+\frac1n\sum_{k=1}^n\ln x_k\to0.
+\]
+对数值取指数，得到
+\[
+\lim_{n\to\infty}\sqrt[n]{x_1x_2\cdots x_n}=e^0=1.
+\]
+
+\item[第 2 题] 由 Maclaurin 展开，\(e^x=\sum_{k=0}^{\infty}\frac{x^k}{k!}\)，故 \(f(x)=x^2e^x=\sum_{k=0}^{\infty}\frac{x^{k+2}}{k!}\)。其中 \(x^{10}\) 项对应 \(k=8\)，系数为 \(1/8!\)。因此 \(f^{(10)}(0)=10!\cdot(1/8!)=90\)。
+
+\item[第 3 题] 令 \(a=\ln 2\)，\(\phi(u)=\ln(1+e^u)\)。则 \(\phi(0)=\ln 2\)、\(\phi'(0)=\tfrac12\)，故当 \(x\to0\) 时，\(\phi(ax^2)=\ln2+\tfrac a2x^2+O(x^4)\)，\(\phi(ax)=\ln2+\tfrac a2x+O(x^2)\)。原式取对数得
+\[
+\frac{\phi(ax^2)-\phi(ax)}{x}=-\frac a2+O(x)\longrightarrow-\frac a2.
+\]
+因此原极限为 \(e^{-a/2}=\boxed{\tfrac1{\sqrt2}}\)。
+
+\item[第 4 题] 令 $I=\displaystyle\int_0^{\pi/2}\ln\sin x\,dx$。由于 $\ln\sin x\sim\ln x$（$x\to0^+$），该反常积分收敛。作代换 $x=\frac\pi2-t$，得到 $I=\displaystyle\int_0^{\pi/2}\ln\cos t\,dt$。因此
+\[
+2I=\int_0^{\pi/2}\ln(\sin x\cos x)\,dx
+=\int_0^{\pi/2}\ln\sin 2x\,dx-\frac\pi2\ln2.
+\]
+令 $u=2x$，则
+\[
+\int_0^{\pi/2}\ln\sin 2x\,dx
+=\frac12\int_0^\pi\ln\sin u\,du=I,
+\]
+其中最后一个等号利用 $\ln\sin u$ 关于 $u=\frac\pi2$ 对称。故 $2I=I-\frac\pi2\ln2$，从而
+\[
+\boxed{I=-\frac\pi2\ln2}.
+\]
+
+\item[第 5 题] 令 $f_x=3x^2-2x-y=0$、$f_y=-x+2y=0$。由第二式得 $y=\frac{x}{2}$，代入第一式得 $x(3x-\frac52)=0$，故驻点为 $(0,0)$ 和 $(\frac56,\frac5{12})$。
+
+Hessian 矩阵为 $H(x,y)=\begin{pmatrix}6x-2&-1\\-1&2\end{pmatrix}$。在 $(0,0)$ 处，$\det H=-5<0$，故该点为鞍点，不是极值点。在 $(\frac56,\frac5{12})$ 处，$f_{xx}=3>0$ 且 $\det H=5>0$，故该点为局部极小点。因此，函数的极值点为 $(\frac56,\frac5{12})$。
+
+\item[第 6 题] 先求 $f_x(0,y)$。当 $y\ne0$ 时，$f(0,y)=0$，故
+\[
+f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}{h}=y\lim_{h\to0}\frac{h^2-y^2}{h^2+y^2}=-y.
+\]
+当 $y=0$ 时，$f(h,0)=0$，所以 $f_x(0,0)=0$。因此 $f_x(0,y)=-y$ 对所有 $y$ 成立，从而 $\frac{\partial}{\partial y}f_x(0,0)=-1$。
+
+再求 $f_y(x,0)$。当 $x\ne0$ 时，$f(x,0)=0$，故
+\[
+f_y(x,0)=\lim_{h\to0}\frac{f(x,h)-f(x,0)}{h}=x\lim_{h\to0}\frac{x^2-h^2}{x^2+h^2}=x.
+\]
+当 $x=0$ 时，$f(0,h)=0$，所以 $f_y(0,0)=0$。因此 $f_y(x,0)=x$ 对所有 $x$ 成立，从而 $\frac{\partial}{\partial x}f_y(0,0)=1$。两项之和为 $-1+1=0$。
+
+\item[第 7 题] 令 $u(r,\theta)=f(r\cos\theta,r\sin\theta)$。当 $r>0$ 时，极坐标下梯度为
+\[
+\nabla f=u_r\mathbf e_r+\frac{1}{r}u_\theta\mathbf e_\theta.
+\]
+利用极坐标下向量场 $\mathbf A=A_r\mathbf e_r+A_\theta\mathbf e_\theta$ 的散度公式
+\[
+\nabla\cdot\mathbf A=\frac{1}{r}\frac{\partial}{\partial r}(rA_r)+\frac{1}{r}\frac{\partial A_\theta}{\partial\theta},
+\]
+对梯度取散度，得
+\[
+\Delta f=\frac{1}{r}\frac{\partial}{\partial r}(ru_r)+\frac{1}{r^2}u_{\theta\theta}
+=u_{rr}+\frac{1}{r}u_r+\frac{1}{r^2}u_{\theta\theta},\qquad r>0.
+\]
+
+\item[第 8 题] 任意非空开圆盘都含有 $\mathbb Q^2$ 中的点：在圆盘内取一个小矩形，利用有理数在 $\mathbb R$ 中稠密，分别选取两个有理坐标即可。该圆盘也含有不属于 $\mathbb Q^2$ 的点：在小矩形中选取一个无理数作为第一坐标。因此 $\mathbb Q^2$ 及其补集都在 $\mathbb R^2$ 中稠密，故 $\partial\mathbb Q^2=\mathbb R^2$。于是
+\[
+\left(\partial\mathbb Q^2\right)^\circ=(\mathbb R^2)^\circ=\mathbb R^2.
+\]
+
+\item[第 9 题] 区域 $D=\{(x,y):x^2+y^2\le4\}$ 关于两坐标轴均对称。对固定 $x$，$x^2\sin y$ 关于 $y$ 为奇函数，因此 $\iint_D x^2\sin y\,dx\,dy=0$。对固定 $y$，$x\ln(1+y^2)$ 关于 $x$ 为奇函数，因此 $\iint_D x\ln(1+y^2)\,dx\,dy=0$。故原积分为 $\boxed{0}$。
+
+\item[第 10 题] 按通常正向取向（参数 $\theta$ 递增）计算。令 $P=x+y^2$、$Q=y+x^2$。由格林公式，
+\[\oint_C P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA=2\iint_D(x-y)\,dA.\]
+区域 $D$ 关于 $x$ 轴对称，因此 $\iint_D y\,dA=0$。用极坐标 $x=r\cos\theta$、$dA=r\,dr\,d\theta$，且 $0\le r\le1+\cos\theta$、$0\le\theta\le2\pi$，得
+\[\begin{aligned}
+\oint_C P\,dx+Q\,dy
+&=2\int_0^{2\pi}\int_0^{1+\cos\theta}r^2\cos\theta\,dr\,d\theta\\
+&=\frac23\int_0^{2\pi}\cos\theta(1+\cos\theta)^3\,d\theta\\
+&=\frac23\left(3\pi+\frac{3\pi}{4}\right)=\frac{5\pi}{2}.
+\end{aligned}\]
+故正向积分为 $\boxed{\frac{5\pi}{2}}$；若取反向，积分值为 $-\frac{5\pi}{2}$。
+
+\item[第 11 题] 由一致连续性，取 $\varepsilon=1$，存在 $\delta>0$，使得对任意 $u,v\ge 0$，若 $|u-v|<\delta$，则 $|f(u)-f(v)|<1$。令 $h=\delta/2$。对任意 $x\ge0$，写成 $x=Nh+r$，其中 $N=\lfloor x/h\rfloor$，$0\le r<h$。将从 $0$ 到 $x$ 的变化分成长度为 $h$ 的 $N$ 段和长度为 $r$ 的末段；各段长度均小于 $\delta$。逐段用三角不等式，得到 $|f(x)-f(0)|\le N+1$。又 $N\le x/h$，故
+\[
+|f(x)|\le |f(0)|+1+\frac{x}{h}.
+\]
+当 $x\ge1$ 时，右端不超过 $\bigl(|f(0)|+1+1/h\bigr)x$。因此 $f(x)=O(x)\ (x\to+\infty)$。
+
+\item[第 12 题] 对任意固定的 $N$ 及 $0<x<1$，由 $a_n\ge0$ 得
+\[
+\sum_{n=0}^{N}a_nx^n\le F(x):=\sum_{n=0}^{\infty}a_nx^n.
+\]
+令 $x\to1^-$，可得 $\sum_{n=0}^{N}a_n\le S$。因此部分和 $A_N=\sum_{n=0}^{N}a_n$ 单调不减且有上界 $S$，故 $\sum_{n=0}^{\infty}a_n$ 收敛。记其和为 $A$，则 $A\le S$。另一方面，对每个 $0<x<1$，非负性给出
+\[
+F(x)=\sum_{n=0}^{\infty}a_nx^n\le\sum_{n=0}^{\infty}a_n=A.
+\]
+令 $x\to1^-$，得到 $S\le A$。于是 $A=S$，即 $\sum_{n=0}^{\infty}a_n$ 收敛于 $S$。
+
+\item[第 13 题] 先证单调性：
+\[
+\begin{aligned}
+x_{n+1}-x_n
+&=\frac1{\sqrt{n+1}}-2(\sqrt{n+1}-\sqrt n)\\
+&=\frac1{\sqrt{n+1}}-\frac2{\sqrt{n+1}+\sqrt n}\\
+&=\frac{\sqrt n-\sqrt{n+1}}{\sqrt{n+1}(\sqrt{n+1}+\sqrt n)}<0.
+\end{aligned}
+\]
+故 $\{x_n\}$ 单调递减。
+
+再证其有下界。由于 $t^{-1/2}$ 在 $(0,+\infty)$ 上递减，
+\[
+\sum_{k=1}^n\frac1{\sqrt k}\ge\int_1^{n+1}\frac{dt}{\sqrt t}=2\sqrt{n+1}-2.
+\]
+因此
+\[
+x_n\ge 2\sqrt{n+1}-2-2\sqrt n
+=\frac2{\sqrt{n+1}+\sqrt n}-2>-2.
+\]
+所以 $\{x_n\}$ 单调递减且有下界，由单调有界定理可知 $\{x_n\}$ 收敛。
+
+\item[第 14 题] (1) 当 $a>0$ 时，$x^ae^{-x}$ 在 $x\to0^+$ 和 $x\to+\infty$ 时均趋于 $0$。在 $[\varepsilon,R]$ 上分部积分，再令 $\varepsilon\to0^+$、$R\to+\infty$，得
+\[
+\Gamma(a+1)=\int_0^{+\infty}x^ae^{-x}\,dx
+=\left[-x^ae^{-x}\right]_0^{+\infty}+a\int_0^{+\infty}x^{a-1}e^{-x}\,dx
+=a\Gamma(a).
+\]
+
+
+(2) 取 $a,b>0$，并先令 $0<\lambda<1$。由 Holder 不等式，
+\[
+\begin{aligned}
+\Gamma\bigl(\lambda a+(1-\lambda)b\bigr)
+&=\int_0^{+\infty}(x^{a-1}e^{-x})^\lambda(x^{b-1}e^{-x})^{1-\lambda}\,dx\\
+&\le \left(\int_0^{+\infty}x^{a-1}e^{-x}\,dx\right)^\lambda
+\left(\int_0^{+\infty}x^{b-1}e^{-x}\,dx\right)^{1-\lambda}\\
+&=\Gamma(a)^\lambda\Gamma(b)^{1-\lambda}.
+\end{aligned}
+\]
+由于 $\Gamma(a)>0$，两边取对数即得
+\[
+\ln\Gamma\bigl(\lambda a+(1-\lambda)b\bigr)\le \lambda\ln\Gamma(a)+(1-\lambda)\ln\Gamma(b).
+\]
+当 $\lambda=0$ 或 $\lambda=1$ 时不等式取等。因此该凸性不等式对 $\lambda\in[0,1]$ 成立，故 $\ln\Gamma(a)$ 在 $a>0$ 上为凸函数。
+
+\item[第 15 题] 任取 $x\in E$。令 $u\to 0$，由 $f,g$ 在 $x$ 处可微，写成 $f(x+u)=f(x)+f'(x)u+r_f(u)$、$g(x+u)=g(x)+g'(x)u+r_g(u)$，其中 $r_f(u)=o(\|u\|)$、$r_g(u)=o(\|u\|)$。利用内积的双线性，
+\[
+h(x+u)-h(x)=\langle f'(x)u,g(x)\rangle+\langle f(x),g'(x)u\rangle+o(\|u\|).
+\]
+这里余项为 $o(\|u\|)$：含 $r_f$ 或 $r_g$ 的线性项是 $o(\|u\|)$，而两个增量的内积为 $O(\|u\|^2)$。又
+\[
+\langle f'(x)u,g(x)\rangle=g(x)^Tf'(x)u,\qquad \langle f(x),g'(x)u\rangle=f(x)^Tg'(x)u.
+\]
+故 $h(x+u)-h(x)=[f(x)^Tg'(x)+g(x)^Tf'(x)]u+o(\|u\|)$，这正是 $h$ 在 $x$ 处可微的定义，并给出 $h'(x)=f(x)^Tg'(x)+g(x)^Tf'(x)$。由于 $x$ 任意，结论在 $E$ 上成立。
+
+\item[第 16 题] 设 $M=f(x_0)=\max_{x\in\Omega}f(x)$，并令 $A=\{x\in\Omega:f(x)=M\}$。先证 $A$ 在 $\Omega$ 中开。任取 $x\in A$，取 $r>0$ 使 $\overline{B_r(x)}\subset\Omega$。在 $B_r(x)$ 上 $f\le M$，且平均值性质给出 $\int_{B_r(x)}f(y)\,dy=M\pi r^2$。若存在 $y_0\in B_r(x)$ 使 $f(y_0)<M$，由连续性可取 $\rho>0$、$\eta>0$，使 $B_\rho(y_0)\subset B_r(x)$ 且 $f\le M-\eta$ 于该小圆盘上。因此
+\[\int_{B_r(x)}f(y)\,dy\le M\pi r^2-\eta\pi\rho^2<M\pi r^2,\]
+与平均值性质矛盾。故 $f=M$ 于 $B_r(x)$，所以 $B_r(x)\subset A$，从而 $A$ 开。又由 $f$ 连续，$A=f^{-1}(\{M\})$ 在 $\Omega$ 中闭；并且 $A$ 非空，因为 $x_0\in A$。由于 $\Omega$ 连通，非空且同时开闭的子集只能是 $\Omega$，故 $A=\Omega$，即 $f$ 为常值函数。
+\end{description}
+\end{document}

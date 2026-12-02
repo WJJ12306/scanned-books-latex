@@ -1,0 +1,209 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算：(1) $\lim_{n\to\infty}\tan^n\left(\frac{\pi}{4}+\frac{1}{n}\right)$。(2) 已知 $\lim_{x\to-\infty}(f(x)-f'(x))=2023$，求 $\lim_{x\to-\infty}f(x)$。(3) 求定积分 $\int_0^a x^2\sqrt{\frac{a-x}{a+x}}\,dx\ (a>0)$。(4) 交换积分顺序：$\int_{1/2}^{1/\sqrt{2}}dx\int_{1/2}^{x}f(x,y)\,dy+\int_{1/\sqrt{2}}^1dx\int_{x^2}^{x}f(x,y)\,dy$。
+
+\item[第 2 题] 设级数 $\sum_{n=1}^{\infty}a_n$ 收敛于 $a$。(1) 求极限
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \lim_{n\to\infty}\frac{na_1+(n-1)a_2+\cdots+a_n}{n}\text{。}\)}\]
+(2) 证明：$\lim_{n\to\infty}\frac{a_1+2a_2+\cdots+na_n}{n}=0$。
+
+\item[第 3 题] 设 $f(x)$ 在 $x=0$ 处连续，且对一切 $x,y\in\mathbb R$，有 $f(x+y)=f(x)+f(y)$。证明：$f(x)$ 在 $\mathbb R$ 上连续且 $f(x)=f(1)x$。
+
+\item[第 4 题] 设 $f(x)$ 在 $[a,b]$ 上二次可微，且 $f'\left(\frac{a+b}{2}\right)=0$。证明：存在 $\xi\in(a,b)$，使得 $|f''(\xi)|\ge\frac{4}{(b-a)^2}|f(b)-f(a)|$。
+
+\item[第 5 题] 解答如下问题：(1) 证明：若 $f(x),g(x)$ 均在 $[a,b]$ 上可积，则有 $\left(\int_a^b f(x)g(x)\,dx\right)^2\le\int_a^b f^2(x)\,dx\int_a^b g^2(x)\,dx$。(2) 证明：若 $f'(x)$ 在 $[0,1]$ 上连续，$f(0)=0$，则有 $\int_0^1 f^2(x)\,dx\le\frac12\int_0^1[f'(x)]^2\,dx$。
+
+\item[第 6 题] 设函数 $f(x)$ 在 $[a,+\infty)$ 上单调递减，且 $f(x)>0$，$x\in[a,+\infty)$。证明：反常积分 $\int_a^{+\infty}f(x)\,dx$ 与 $\int_a^{+\infty}f(x)\sin^2x\,dx$ 敛散性相同。
+
+\item[第 7 题] 解答如下问题：(1) 已知 $f(x,y)$ 在点 $(0,0)$ 的某邻域内连续，且 $\lim_{(x,y)\to(0,0)}\frac{f(x,y)-xy^2}{1-\cos\sqrt{x^2+y^2}}=1$。试问：$(0,0)$ 是否为 $f(x,y)$ 的驻点？进一步讨论 $(0,0)$ 是否为 $f(x,y)$ 的极值点。若是，是极大值点还是极小值点；若不是，请说明理由。(2) 设 $u=u(x,y,z)$，$x=r\sin\varphi\cos\theta$，$y=r\sin\varphi\sin\theta$，$z=r\cos\varphi$。若 $xu_x+yu_y+zu_z=0$，证明 $u$ 可视为只依赖 $\theta,\varphi$ 的函数。
+
+\item[第 8 题] 讨论级数 $\sum_{n=1}^{\infty}\frac{(-\alpha)^n n!}{n^n}$，$\alpha>0$，的敛散性。若收敛，请指出是条件收敛还是绝对收敛。
+
+\item[第 9 题] 计算曲面积分 $\iint_S(x^2\cos\alpha+y^2\cos\beta+z^2\cos\gamma)\,dS$。其中 $S$ 为圆锥曲面 $x^2+y^2=z^2$ 上位于 $0\le z\le h$ 的一部分，其法向量恒与 $z$ 轴正向相交成锐角，$\cos\alpha,\cos\beta,\cos\gamma$ 为法向量的方向余弦。
+
+\item[第 10 题] 证明：反常积分 $\int_0^{+\infty}\frac{\cos x^2}{x^y}\,dx$ 关于参变量 $y$ 在 $(-1,1)$ 内闭一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 令 $t=1/n$。当 $t\to0$ 时，$\tan t=t+O(t^3)$，故 $\tan\left(\frac\pi4+t\right)=\frac{1+\tan t}{1-\tan t}=1+2t+O(t^2)$，从而 $\ln\tan\left(\frac\pi4+t\right)=2t+O(t^2)$。因此 $n\ln\tan\left(\frac\pi4+\frac1n\right)\to2$，所求极限为 $e^2$。
+
+
+(2) 令 $h(x)=f(x)-2023$，$q(x)=h(x)-h'(x)$，则 $q(x)\to0$，且 $h'=h-q$。给定 $\varepsilon>0$，取 $A$ 充分小，使得 $|q(t)|\le\varepsilon$ 对所有 $t\le A$ 成立。在任意有限区间 $[x,A]$ 上，$h$ 连续且有界，$q$ 有界，故 $h'=h-q$ 有界；积分因子等式可积分，得到
+\[h(x)=e^{x-A}h(A)+e^x\int_x^A e^{-t}q(t)\,dt.\]
+于是
+\[|h(x)|\le e^{x-A}|h(A)|+\varepsilon e^x\int_x^A e^{-t}\,dt\le e^{x-A}|h(A)|+\varepsilon.\]
+令 $x\to-\infty$，再令 $\varepsilon\to0$，得 $h(x)\to0$，所以所求极限为 $2023$。
+
+
+(3) 作代换 $x=a\cos\theta$，则 $\theta$ 从 $\pi/2$ 变到 $0$，且 $\sqrt{\frac{a-x}{a+x}}=\tan\frac\theta2$。因此
+\[\int_0^a x^2\sqrt{\frac{a-x}{a+x}}\,dx=a^3\int_0^{\pi/2}\cos^2\theta\sin\theta\tan\frac\theta2\,d\theta.\]
+由 $\sin\theta\tan\frac\theta2=1-\cos\theta$，上式等于
+\[a^3\int_0^{\pi/2}(\cos^2\theta-\cos^3\theta)\,d\theta=a^3\left(\frac\pi4-\frac23\right).\]
+
+
+(4) 两部分积分区域合并后，对固定的 $y$，有 $\frac12\le y\le1$ 且 $y\le x\le\sqrt y$。交换积分顺序得
+\[\int_{1/2}^1dy\int_y^{\sqrt y}f(x,y)\,dx.\]
+
+\item[第 2 题] 记 $S_0=0$，$S_n=\sum_{k=1}^n a_k$。由题设，$S_n\to a$。
+
+
+(1) 有
+\[
+na_1+(n-1)a_2+\cdots+a_n
+=\sum_{k=1}^n(n+1-k)a_k
+=\sum_{j=1}^n S_j.
+\]
+因此所求表达式为 $\frac1n\sum_{j=1}^n S_j$。由收敛数列的 Cesàro 平均仍收敛于同一极限，得极限为 $a$。
+
+
+(2) 由 $a_k=S_k-S_{k-1}$，整理得
+\[
+\sum_{k=1}^n ka_k=nS_n-\sum_{j=1}^{n-1}S_j=(n+1)S_n-\sum_{j=1}^n S_j.
+\]
+故
+\[
+\frac1n\sum_{k=1}^n ka_k=\frac{n+1}{n}S_n-\frac1n\sum_{j=1}^n S_j\longrightarrow a-a=0,
+\]
+从而所证成立。
+
+\item[第 3 题] 先令 \(x=y=0\)，由可加性得 \(f(0)=f(0)+f(0)\)，故 \(f(0)=0\)。任取 \(x_0\in\mathbb R\)，由可加性有
+\[
+f(x)-f(x_0)=f(x-x_0).
+\]
+当 \(x\to x_0\) 时，\(x-x_0\to0\)。由 \(f\) 在 \(0\) 处连续且 \(f(0)=0\)，得 \(f(x-x_0)\to0\)，因此 \(f(x)\to f(x_0)\)。所以 \(f\) 在每个 \(x_0\in\mathbb R\) 处连续，即在 \(\mathbb R\) 上连续。
+
+再由可加性，\(f(m)=mf(1)\) 对每个整数 \(m\) 成立。对整数 \(m\) 和正整数 \(n\)，有
+\[
+nf\!\left(\frac mn\right)=f(m)=mf(1),
+\]
+故对每个有理数 \(r\)，\(f(r)=rf(1)\)。任取 \(x\in\mathbb R\)，取有理数列 \(r_k\to x\)。利用已证的连续性，
+\[
+f(x)=\lim_{k\to\infty}f(r_k)=\lim_{k\to\infty}r_kf(1)=xf(1).
+\]
+因此 \(f(x)=f(1)x\)。
+
+\item[第 4 题] 记 $m=\frac{a+b}{2}$，$h=\frac{b-a}{2}$。由 $f'(m)=0$，分别在 $[m,b]$ 和 $[a,m]$ 上对 $f$ 在 $m$ 处应用带拉格朗日余项的 Taylor 公式，存在 $\xi_1\in(m,b)$、$\xi_2\in(a,m)$，使得
+\[
+f(b)=f(m)+\frac{h^2}{2}f''(\xi_1),\qquad
+f(a)=f(m)+\frac{h^2}{2}f''(\xi_2).
+\]
+相减并取绝对值，得
+\[
+|f(b)-f(a)|=\frac{h^2}{2}|f''(\xi_1)-f''(\xi_2)|
+\le h^2\max\{|f''(\xi_1)|,|f''(\xi_2)|\}.
+\]
+因此，$\xi_1,\xi_2$ 中至少有一个点 $\xi$ 满足
+\[
+|f''(\xi)|\ge\frac{|f(b)-f(a)|}{h^2}
+=\frac{4}{(b-a)^2}|f(b)-f(a)|.
+\]
+且 $\xi\in(a,b)$，即得所证。
+
+\item[第 5 题] (1) 令
+\[
+A=\int_a^b f^2(x)\,dx,\qquad B=\int_a^b f(x)g(x)\,dx,\qquad C=\int_a^b g^2(x)\,dx.
+\]
+对任意实数t，\(\int_a^b(tf(x)+g(x))^2\,dx\ge 0\)，因此\(At^2+2Bt+C\ge 0\)。
+若A>0，该二次多项式对所有实数t非负，故其判别式不大于零：\(4B^2-4AC\le 0\)，即\(B^2\le AC\)。若A=0，则f=0几乎处处，从而B=0，所求不等式同样成立。因此
+\[
+\left(\int_a^b f(x)g(x)\,dx\right)^2\le \int_a^b f^2(x)\,dx\int_a^b g^2(x)\,dx.
+\]
+
+
+(2) 由f'在[0,1]上连续及f(0)=0，微积分基本定理给出\(f(x)=\int_0^x f'(t)\,dt\)。对每个\(x\in[0,1]\)应用Cauchy–Schwarz不等式，得
+\[
+f^2(x)\le x\int_0^x [f'(t)]^2\,dt\le x\int_0^1 [f'(t)]^2\,dt.
+\]
+对x从0到1积分，便有
+\[
+\int_0^1 f^2(x)\,dx\le \left(\int_0^1 x\,dx\right)\int_0^1 [f'(t)]^2\,dt=\frac12\int_0^1 [f'(t)]^2\,dt.
+\]
+
+\item[第 6 题] 因 $0\le \sin^2x\le 1$ 且 $f(x)>0$，有 $0\le f(x)\sin^2x\le f(x)$。因此若 $\int_a^{+\infty}f(x)\,dx$ 收敛，则由比较判别法，$\int_a^{+\infty}f(x)\sin^2x\,dx$ 收敛。
+
+反之，取整数 $N$ 使 $N\pi\ge a$。由于 $f$ 单调递减，对每个整数 $k\ge N$，有
+\[
+\pi f((k+1)\pi)\le \int_{k\pi}^{(k+1)\pi}f(x)\,dx\le \pi f(k\pi).
+\]
+故由积分判别法，$\int_a^{+\infty}f(x)\,dx$ 与级数 $\sum_{k=N}^{\infty}f(k\pi)$ 同敛散；特别地，若前者发散，则 $\sum_{k=N}^{\infty}f((k+1)\pi)$ 也发散。又在 $[k\pi,(k+1)\pi]$ 上，$f(x)\ge f((k+1)\pi)$，且
+\[
+\int_{k\pi}^{(k+1)\pi}\sin^2x\,dx=\frac{\pi}{2}.
+\]
+因此
+\[
+\int_{k\pi}^{(k+1)\pi}f(x)\sin^2x\,dx\ge \frac{\pi}{2}f((k+1)\pi).
+\]
+将这些不等式求和可知，若 $\int_a^{+\infty}f(x)\,dx$ 发散，则 $\int_a^{+\infty}f(x)\sin^2x\,dx$ 也发散。综上，两反常积分敛散性相同。
+
+\item[第 7 题] (1) 令 $\rho=\sqrt{x^2+y^2}$。由条件可写成 $f(x,y)=xy^2+(1-\cos\rho)(1+o(1))$。于是
+\[\frac{f(x,y)}{\rho^2}=\frac{xy^2}{\rho^2}+\frac{1-\cos\rho}{\rho^2}(1+o(1))\longrightarrow 0+\frac12=\frac12,\]
+其中 $|xy^2|/\rho^2\le |x|\to0$。因此 $f(x,y)\to0$；由 $f$ 在原点连续，$f(0,0)=0$。
+
+沿 $y=0$，由题设极限有 $f(x,0)\sim 1-\cos|x|\sim x^2/2$，故
+\[f_x(0,0)=\lim_{x\to0}\frac{f(x,0)-f(0,0)}{x}=0.\]
+同理 $f_y(0,0)=0$。所以 $(0,0)$ 是驻点。又因 $f(x,y)/\rho^2\to1/2>0$，存在 $\delta>0$，使得 $0<\rho<\delta$ 时 $f(x,y)>0=f(0,0)$。因此 $(0,0)$ 是严格极小值点。
+
+
+(2) 固定 $\theta,\varphi$，令 $(x,y,z)=(r\sin\varphi\cos\theta,r\sin\varphi\sin\theta,r\cos\varphi)$。对 $r>0$，链式法则给出
+\[\frac{d}{dr}u(x,y,z)=u_x\frac{x}{r}+u_y\frac{y}{r}+u_z\frac{z}{r}=\frac{xu_x+yu_y+zu_z}{r}=0.\]
+故沿固定的 $\theta,\varphi$，$u$ 在相应的每个连通径向区间上为常数；在通常的径向连通定义域中，可写成 $u=U(\theta,\varphi)$，即不依赖于 $r$。
+
+\item[第 8 题] 令 $b_n=\frac{\alpha^n n!}{n^n}$，则
+\[
+\frac{b_{n+1}}{b_n}=\alpha\left(\frac{n}{n+1}\right)^n\longrightarrow \frac{\alpha}{e}.
+\]
+当 $0<\alpha<e$ 时，极限小于 $1$，由比值判别法，级数绝对收敛。
+
+当 $\alpha>e$ 时，极限大于 $1$，故 $b_n$ 不趋于 $0$，原级数发散。
+
+当 $\alpha=e$ 时，由 Stirling 公式
+\[
+n!\sim\sqrt{2\pi n}\left(\frac{n}{e}\right)^n,
+\]
+可得 $b_n=\frac{e^n n!}{n^n}\sim\sqrt{2\pi n}$，因此原级数的通项不趋于 $0$，仍然发散。
+
+综上，$0<\alpha<e$ 时绝对收敛；$\alpha\ge e$ 时发散，不存在条件收敛的情形。
+
+\item[第 9 题] 令 $\mathbf F=(x^2,y^2,z^2)$，则被积式为 $\mathbf F\cdot\mathbf n\,dS$。取参数化 $\mathbf X(r,\theta)=(r\cos\theta,r\sin\theta,r)$，其中 $0\le r\le h$、$0\le\theta\le2\pi$。有
+\[
+\mathbf X_r\times\mathbf X_\theta=(-r\cos\theta,-r\sin\theta,r),
+\]
+其 $z$ 分量为正，符合题设法向方向。因此
+\[
+\begin{aligned}
+\iint_S\mathbf F\cdot\mathbf n\,dS
+&=\int_0^{2\pi}\int_0^h \mathbf F(\mathbf X)\cdot(\mathbf X_r\times\mathbf X_\theta)\,dr\,d\theta\\
+&=\int_0^{2\pi}\int_0^h r^3(1-\cos^3\theta-\sin^3\theta)\,dr\,d\theta\\
+&=\frac{h^4}{4}\cdot 2\pi
+=\boxed{\frac{\pi h^4}{2}},
+\end{aligned}
+\]
+其中 $\int_0^{2\pi}\cos^3\theta\,d\theta=\int_0^{2\pi}\sin^3\theta\,d\theta=0$.
+
+\item[第 10 题] 任取闭区间 $[\alpha,\beta]\subset(-1,1)$。分别验证积分在 $0$ 附近和无穷远处关于 $y\in[\alpha,\beta]$ 一致收敛。
+
+当 $0<x\le 1$ 时，因 $y\le\beta$，有
+\[\left|\frac{\cos x^2}{x^y}\right|\le x^{-y}\le x^{-\beta}.\]
+由于 $\beta<1$，$\int_0^1x^{-\beta}\,dx<\infty$，故积分在 $0$ 附近一致收敛。
+
+对无穷远处作代换 $t=x^2$，得到
+\[\int_A^{+\infty}\frac{\cos x^2}{x^y}\,dx=\frac12\int_{A^2}^{+\infty}t^{-p}\cos t\,dt,\qquad p=\frac{y+1}{2}.\]
+当 $y\in[\alpha,\beta]$ 时，$p\in[p_0,p_1]$，其中 $p_0=(\alpha+1)/2>0$，$p_1=(\beta+1)/2<1$。对 $t\ge1$，$t^{-p}$ 随 $t$ 单调递减至 $0$，且一致地趋于零，因为 $\sup_{p\in[p_0,p_1]}t^{-p}=t^{-p_0}\to0$。又 $\cos t$ 的原函数 $\sin t$ 有界。由一致 Dirichlet 判别法，$\int_1^{+\infty}t^{-p}\cos t\,dt$ 关于 $p\in[p_0,p_1]$ 一致收敛，故原积分在无穷远处关于 $y\in[\alpha,\beta]$ 一致收敛。
+
+因此，对任意 $[\alpha,\beta]\subset(-1,1)$，该反常积分关于 $y\in[\alpha,\beta]$ 一致收敛，即它在 $(-1,1)$ 内闭一致收敛。
+\end{description}
+\end{document}

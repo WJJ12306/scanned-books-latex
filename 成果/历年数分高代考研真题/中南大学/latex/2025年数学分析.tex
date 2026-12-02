@@ -1,0 +1,221 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中南大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算：
+
+(1) \(\displaystyle \lim_{x\to0^+}\frac{\sin(\tan x)-\tan(\sin x)}{\sin^4 x}\)。
+
+(2) \(\displaystyle \int_0^2\frac{dx}{e^x+e^{-x}}\)。
+
+(3) \(\displaystyle \lim_{n\to\infty}\left(1-\frac1n+\frac1{n^2}\right)^{1-n}\)。
+
+(4) \(\displaystyle \int_0^1\frac{\cos x\cos(\sin x)}{\sin(\sin x)+\cos(\sin x)}\,dx\)。
+
+\item[第 2 题] 确定级数 \(\displaystyle\sum_{n=0}^{\infty}\frac{2n+1}{3^{n+2}}x^{2n}\) 的收敛域，并计算在收敛域内的和函数。
+
+\item[第 3 题] 证明：函数 \(\displaystyle y=\frac{x}{1+x^4}\) 在实数域 \(\mathbb R\) 上有界且一致连续。
+
+\item[第 4 题] 计算曲线 \(x=e^t\cos t,\ y=e^t\sin t\) 在 \(t\in[0,\pi]\) 上的长度。
+
+\item[第 5 题] 求由方程 \(x^2+2xy+2y^2=1\) 所确定的隐函数的极值。
+
+\item[第 6 题] 证明：若函数 \(u=f(x,y)\) 满足拉普拉斯方程 \(u_{xx}+u_{yy}=0\)，则函数 \(v=f(x-\sqrt3y,\sqrt3x+y)\) 也满足拉普拉斯方程。
+
+\item[第 7 题] 设 \(f:(0,1)\to\mathbb R\) 满足条件 \((*)\)：存在 \(L>0\)、\(\alpha\in(0,1)\)，使得对任意 \(x,y\in(0,1)\)，始终有 \(|f(x)-f(y)|\le L|x-y|^\alpha\)。
+
+(1) 证明：\(f\) 在 \((0,1)\) 上连续。
+
+(2) 证明：\(f\) 在 \((0,1)\) 上一致连续。
+
+(3) 若函数 \(f\) 满足条件 \((*)\)，则称其为 \(C^\alpha\) 函数。请举出一个例子，满足对于 \(0<\beta<\alpha\)，该函数是 \(C^\beta\) 函数，但它不是 \(C^\alpha\) 函数。
+
+\item[第 8 题] 解答如下问题：
+
+(1) 计算 \(\displaystyle f(x)=\frac{2x\sin\theta}{1-2x\cos\theta+x^2}\) 在 \(x=0\) 处的 Taylor 展开式。
+
+(2) 设 \(|x|<1\)，计算 \(\displaystyle\int_0^\pi\ln(1-2x\cos\theta+x^2)\,d\theta\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 当 \(x\to0\) 时，
+\[
+\tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+O(x^7),
+\]
+所以
+\[
+\sin(\tan x)=\tan x-\frac{\tan^3x}{6}+\frac{\tan^5x}{120}+O(x^7)
+=x+\frac{x^3}{6}-\frac{x^5}{40}+O(x^7).
+\]
+另一方面，
+\[
+\sin x=x-\frac{x^3}{6}+\frac{x^5}{120}+O(x^7),
+\]
+代入正切展开式得
+\[
+\tan(\sin x)=\sin x+\frac{\sin^3x}{3}+\frac{2\sin^5x}{15}+O(x^7)
+=x+\frac{x^3}{6}-\frac{x^5}{40}+O(x^7).
+\]
+故分子为 \(O(x^7)\)，而 \(\sin^4x\sim x^4\)，极限为 \(0\)。
+
+
+(2) 分子、分母同乘 \(e^x\)，再令 \(u=e^x\)，得
+\[
+\int_0^2\frac{dx}{e^x+e^{-x}}
+=\int_0^2\frac{e^x}{e^{2x}+1}\,dx
+=\int_1^{e^2}\frac{du}{u^2+1}
+=\arctan(e^2)-\frac{\pi}{4}.
+\]
+
+
+(3) 令
+\[
+A_n=\left(1-\frac1n+\frac1{n^2}\right)^{1-n},\qquad u_n=-\frac1n+\frac1{n^2}.
+\]
+则
+\[
+\ln(1+u_n)=-\frac1n+\frac1{2n^2}+O\!\left(\frac1{n^3}\right),
+\]
+从而 \(\ln A_n=(1-n)\ln(1+u_n)\to1\)，故极限为 \(e\)。
+
+
+(4) 令 \(u=\sin x\)，则原积分化为
+\[
+\int_0^{\sin1}\frac{\cos u}{\sin u+\cos u}\,du.
+\]
+利用
+\[
+\frac{\cos u}{\sin u+\cos u}
+=\frac12\left(\frac{\cos u-\sin u}{\sin u+\cos u}+1\right),
+\]
+积分得
+\[
+\frac12\left[\ln(\sin u+\cos u)+u\right]_0^{\sin1}
+=\frac12\ln\bigl(\sin(\sin1)+\cos(\sin1)\bigr)+\frac12\sin1.
+\]
+
+\item[第 2 题] 令 \(r=\frac{x^2}{3}\)，则原级数可写为 \(\frac19\sum_{n=0}^{\infty}(2n+1)r^n\)。该幂级数在 \(|r|<1\) 时收敛，故当 \(|x|<\sqrt3\) 时收敛。若 \(x=\pm\sqrt3\)，通项为 \(\frac{2n+1}{9}\)，不趋于零，故两端点均发散。因此收敛域为 \((-\sqrt3,\sqrt3)\)。在 \(|r|<1\) 时，\(\sum_{n=0}^{\infty}r^n=\frac1{1-r}\)、\(\sum_{n=0}^{\infty}nr^n=\frac{r}{(1-r)^2}\)，于是 \(\sum_{n=0}^{\infty}(2n+1)r^n=\frac{1+r}{(1-r)^2}\)。所以收敛域内的和函数为 \[S(x)=\frac19\frac{1+x^2/3}{(1-x^2/3)^2}=\frac{x^2+3}{3(3-x^2)^2},\qquad |x|<\sqrt3.\]
+
+\item[第 3 题] 设 \(f(x)=\frac{x}{1+x^4}\)。当 \(|x|\le 1\) 时，\(\left|f(x)\right|\le |x|\le 1\)；当 \(|x|>1\) 时，\(\left|f(x)\right|\le \frac{|x|}{x^4}=\frac{1}{|x|^3}<1\)。故 \(f\) 在 \(\mathbb R\) 上有界。
+
+求导得
+\[
+f'(x)=\frac{1-3x^4}{(1+x^4)^2}.
+\]
+该导函数在 \(\mathbb R\) 上连续，且 \(\lim_{|x|\to\infty}f'(x)=0\)，因此 \(f'\) 在 \(\mathbb R\) 上有界。令 \(M=\sup_{x\in\mathbb R}|f'(x)|<\infty\)。由拉格朗日中值定理，对任意 \(x_1,x_2\in\mathbb R\)，有
+\[
+|f(x_1)-f(x_2)|\le M|x_1-x_2|.
+\]
+所以 \(f\) 是 Lipschitz 连续函数，因而在 \(\mathbb R\) 上一致连续。
+
+\item[第 4 题] 参数曲线的长度为
+\[
+L=\int_0^\pi\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt.
+\]
+由
+\[
+\frac{dx}{dt}=e^t(\cos t-\sin t),\qquad \frac{dy}{dt}=e^t(\sin t+\cos t),
+\]
+且
+\[
+(\cos t-\sin t)^2+(\sin t+\cos t)^2=2,
+\]
+得速度为 \(\sqrt{2}e^t\)。因此
+\[
+L=\int_0^\pi\sqrt{2}e^t\,dt=\sqrt{2}(e^\pi-1).
+\]
+
+\item[第 5 题] 对方程两边关于 \(x\) 求导，得
+\[
+2x+2(y+xy')+4yy'=0,
+\]
+从而
+\[
+y'=-\frac{x+y}{x+2y}.
+\]
+隐函数在普通驻点处满足 \(y'=0\)，故 \(x+y=0\)。令 \(y=-x\) 代入原方程，得 \(x^2=1\)，所以候选驻点为 \((1,-1)\) 和 \((-1,1)\)。两点处 \(x+2y\) 分别为 \(-1\) 和 \(1\)，均非零，故确为隐函数的驻点。
+
+又因原方程可写为 \((x+y)^2+y^2=1\)，故 \(-1\le y\le 1\)，且两端值均能取到：\(y=1\) 时 \(x=-1\)，\(y=-1\) 时 \(x=1\)。因此隐函数在 \((-1,1)\) 处取最大值 \(1\)，在 \((1,-1)\) 处取最小值 \(-1\)。
+
+\item[第 6 题] 令 \(\xi=x-\sqrt3y\)，\(\eta=\sqrt3x+y\)，则 \(v(x,y)=f(\xi,\eta)\)。由链式法则，\(v_x=f_\xi+\sqrt3f_\eta\)，\(v_y=-\sqrt3f_\xi+f_\eta\)。再求导得 \(v_{xx}=f_{\xi\xi}+2\sqrt3f_{\xi\eta}+3f_{\eta\eta}\)，\(v_{yy}=3f_{\xi\xi}-2\sqrt3f_{\xi\eta}+f_{\eta\eta}\)。因此 \(v_{xx}+v_{yy}=4(f_{\xi\xi}+f_{\eta\eta})=0\)，其中最后一步由 \(f\) 满足拉普拉斯方程得出。故 \(v\) 也满足拉普拉斯方程。
+
+\item[第 7 题] (1) 任取 \(x_0\in(0,1)\)。由题设，对任意 \(x\in(0,1)\)，有 \(|f(x)-f(x_0)|\le L|x-x_0|^\alpha\)。当 \(x\to x_0\) 时，右端趋于 0，故 \(f(x)\to f(x_0)\)。由于 \(x_0\) 任意，\(f\) 在 \((0,1)\) 上连续。
+
+
+(2) 任取 \(\varepsilon>0\)，取 \(\delta=(\varepsilon/L)^{1/\alpha}\)。当 \(x,y\in(0,1)\) 且 \(|x-y|<\delta\) 时，
+\[
+|f(x)-f(y)|\le L|x-y|^\alpha<L\delta^\alpha=\varepsilon.
+\]
+该 \(\delta\) 与点的位置无关，故 \(f\) 在 \((0,1)\) 上一致连续。
+
+
+(3) 对给定的 \(\alpha\in(0,1)\)，取
+\[
+g(x)=x^\alpha\ln\frac1x,\qquad 0<x<1.
+\]
+任取 \(0<\beta<\alpha\)。由于 \(x^{\alpha-\beta}\ln(1/x)\) 在 \((0,1)\) 上有界，存在常数 \(C_1>0\)，使得 \(|g(x)|\le C_1x^\beta\)。又
+\[
+g'(x)=x^{\alpha-1}\left(\alpha\ln\frac1x-1\right).
+\]
+任取 \(0<x<y<1\)，令 \(h=y-x\)。若 \(h\ge x/2\)，则 \(x\le2h\)、\(y\le3h\)，从而
+\[
+|g(y)-g(x)|\le C_1(y^\beta+x^\beta)\le C_2h^\beta.
+\]
+若 \(h<x/2\)，由拉格朗日中值定理，存在 \(\xi\in(x,y)\) 使得 \(|g(y)-g(x)|=|g'(\xi)|h\)。此时 \(x<\xi<3x/2\)，且因 \(\alpha-1<0\)，可得 \(|g'(\xi)|\le C_3x^{\alpha-1}\ln(e/x)\)。于是
+\[
+|g(y)-g(x)|\le C_3h^\beta\left(h^{1-\beta}x^{\alpha-1}\ln\frac ex\right)\le C_4h^\beta.
+\]
+最后一步使用 \(h<x\)，故括号内不超过 \(x^{\alpha-\beta}\ln(e/x)\)，而该函数在 \((0,1)\) 上有界。合并两种情形，得到 \(|g(y)-g(x)|\le C|y-x|^\beta\)，所以对每个 \(0<\beta<\alpha\)，\(g\in C^\beta(0,1)\)。
+
+另一方面，取 \(y=2x\)，其中 \(0<x<1/2\)，则
+\[
+\frac{|g(2x)-g(x)|}{|2x-x|^\alpha}=\left|(2^\alpha-1)\ln\frac1x-2^\alpha\ln2\right|\longrightarrow+\infty\qquad(x\to0^+).
+\]
+因此不存在常数 \(L\) 使得 \(|g(y)-g(x)|\le L|y-x|^\alpha\) 对所有 \(x,y\in(0,1)\) 成立，即 \(g\notin C^\alpha(0,1)\)。
+
+\item[第 8 题] (1) 固定实数 \(\theta\)。当 \(|x|<1\) 时，
+\[
+\sum_{n=1}^{\infty}x^n e^{in\theta}=\frac{xe^{i\theta}}{1-xe^{i\theta}}.
+\]
+取虚部并将分母有理化，得
+\[
+\sum_{n=1}^{\infty}x^n\sin(n\theta)=\frac{x\sin\theta}{1-2x\cos\theta+x^2}.
+\]
+因此
+\[
+f(x)=2\sum_{n=1}^{\infty}x^n\sin(n\theta)
+=2x\sin\theta+2x^2\sin(2\theta)+2x^3\sin(3\theta)+\cdots,\qquad |x|<1.
+\]
+
+
+(2) 对实数 \(|x|<1\)，有
+\[
+1-2x\cos\theta+x^2=(1-xe^{i\theta})(1-xe^{-i\theta})>0.
+\]
+由 \(\ln(1-z)=-\sum_{n=1}^{\infty}z^n/n\)（\(|z|<1\)），对共轭的两项相加可得
+\[
+\ln(1-2x\cos\theta+x^2)=-2\sum_{n=1}^{\infty}\frac{x^n\cos(n\theta)}{n}.
+\]
+此级数在 \([0,\pi]\) 上一致绝对收敛，因为 \(\sum_{n=1}^{\infty}|x|^n/n<\infty\)，故可逐项积分。对每个正整数 \(n\)，
+\[
+\int_0^\pi\cos(n\theta)\,d\theta=\left[\frac{\sin(n\theta)}{n}\right]_0^\pi=0.
+\]
+于是
+\[
+\int_0^\pi\ln(1-2x\cos\theta+x^2)\,d\theta=0,\qquad |x|<1.
+\]
+\end{description}
+\end{document}

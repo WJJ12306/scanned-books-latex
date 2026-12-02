@@ -1,0 +1,166 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 判断命题：具有原函数的函数一定 Riemann 可积。
+
+\item[第 2 题] 判断命题：存在 \((-\infty,+\infty)\) 上每一点都不连续的函数。
+
+\item[第 3 题] 判断命题：若 \(\int_a^{+\infty} f(x)\,dx\) 收敛，\(f(x)>0\)，且 \(f(x)\) 在 \([0,+\infty)\) 上连续，则 \(\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 4 题] 判断命题：如果函数 \(f\) 在 \([a,b]\) 上可导，而导函数 \(f'\) 在 \([a,b]\) 上不连续，那么 \(f'\) 不一定能取到 \(f'(a)\) 与 \(f'(b)\) 之间的一切值。
+
+\item[第 5 题] 判断命题：级数 \(\displaystyle\sum_{n=1}^{\infty}x^{\alpha}e^{-nx}\;(\alpha>1)\) 在 \([0,+\infty)\) 上一致收敛。
+
+\item[第 6 题] 计算题。（1）设函数 \(f\) 在 \([1,+\infty)\) 上可导，如果 \(\displaystyle\lim_{x\to+\infty}[2f(x)+xf'(x)]=3\)，求 \(\displaystyle\lim_{x\to+\infty}f(x)\)。（2）计算 \(\displaystyle\int_0^{+\infty}e^{-x^2}\,dx\)。
+
+\item[第 7 题] 设 \(f(x)\) 为 \((-\infty,+\infty)\) 上的连续周期函数，且 \(f(x)\) 不为常值函数。证明 \(f(x)\) 存在最小正周期。
+
+\item[第 8 题] 求重积分 \(\displaystyle I=\iint_D\sqrt{\frac{1-x^2-y^2}{1+x^2+y^2}}\,dx\,dy\)，其中 \(D\) 是圆周 \(x^2+y^2=1\) 及坐标轴所围成的第一象限区域。
+
+\item[第 9 题] 设 \(u=u(x_1,x_2,\cdots,x_n)\) 是一个二阶连续可导的 \(n\) 元函数，\(u>0\)。记 \(\nabla=(\partial/\partial x_1,\partial/\partial x_2,\cdots,\partial/\partial x_n)\)，\(D^2u=(\partial^2u/\partial x_i\partial x_j)\)，并且 \(|\nabla u|=(\sum_{i=1}^n u_{x_i}^2)^{1/2}\)、\(|D^2u|=(\sum_{i,j=1}^n u_{x_ix_j}^2)^{1/2}\)。证明：对任意 \(\theta\in(0,1)\)，有恒等式
+\[
+|D^2u|^2=\frac1{\theta^2}u^{2-2\theta}|D^2u^\theta|^2-(1-\theta)^2u^{-2}|\nabla u|^4+2(1-\theta)u^{-1}\nabla u\cdot(D^2u\nabla u).
+\]
+
+\item[第 10 题] 设 \(n\ge2\) 为整数，函数 \(f\in C^2([0,R])\) 满足 \(f_r(0)=0\)。证明
+\[
+\sup_{r\in(0,R)}\left|\frac{f_r(r)}r\right|\le\frac1n\sup_{r\in(0,R)}\left|f_{rr}(r)+\frac{n-1}{r}f_r(r)\right|.
+\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 该命题为假。定义
+\[
+F(x)=\begin{cases}x^2\sin\dfrac{1}{x^2},&x\ne 0,\\[2pt]0,&x=0.\end{cases}
+\]
+当 \(h\ne 0\) 时，\(\dfrac{F(h)-F(0)}{h}=h\sin\dfrac{1}{h^2}\)，其绝对值不超过 \(|h|\)，故 \(F'(0)=0\)。对 \(x\ne 0\)，
+\[
+F'(x)=2x\sin\dfrac{1}{x^2}-\dfrac{2}{x}\cos\dfrac{1}{x^2}.
+\]
+令 \(f=F'\)，则 \(F\) 是 \(f\) 在 \([-1,1]\) 上的原函数。取 \(x_k=1/\sqrt{2k\pi}\)，则 \(x_k\to0\)，且对充分大的 \(k\)，\(x_k\in[-1,1]\)。此时 \(f(x_k)=-2/x_k\to-\infty\)，所以 \(f\) 在 \([-1,1]\) 上无界。Riemann 可积函数必有界，故 \(f\) 不是 Riemann 可积函数。
+
+\item[第 2 题] 该命题为真。定义狄利克雷函数
+\[
+f(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\notin\mathbb Q.\end{cases}
+\]
+任取 \(x_0\in\mathbb R\)。由有理数和无理数在实数轴上均稠密，可分别取有理数列 \((r_n)\) 和无理数列 \((s_n)\)，使得 \(r_n\to x_0\)、\(s_n\to x_0\)。但 \(f(r_n)=1\)、\(f(s_n)=0\)。若 \(f\) 在 \(x_0\) 连续，则由连续函数的序列判别法，两列函数值都应趋于 \(f(x_0)\)，与它们分别恒为 \(1\) 和 \(0\) 矛盾。因此 \(f\) 在每个实数点都不连续。
+
+\item[第 3 题] 该命题为假。对整数 \(n\ge1\)，令 \(\delta_n=2^{-n-3}\)，并定义
+\[
+\varphi_n(x)=\begin{cases}1-\dfrac{|x-n|}{\delta_n},&|x-n|\le\delta_n,\\0,&|x-n|>\delta_n.\end{cases}
+\qquad
+f(x)=e^{-x}+\sum_{n=1}^{\infty}\varphi_n(x),\quad x\ge0.
+\]
+相邻支集互不相交，因为 \(\delta_n+\delta_{n+1}<1/4<1\)；且在任意有界区间内只有有限个支集。因此该和局部有限，\(f\) 连续，并由 \(e^{-x}>0\) 得 \(f(x)>0\)。每个三角峰的面积为 \(\delta_n\)，故
+\[
+\int_0^{\infty}f(x)\,dx=1+\sum_{n=1}^{\infty}2^{-n-3}=\frac{9}{8}<\infty.
+\]
+于是任意固定 \(a\ge0\) 的尾积分也收敛。但对每个整数 \(n\ge1\)，有 \(f(n)=1+e^{-n}\ge1\)，所以 \(f(x)\) 不趋于 \(0\)。
+
+\item[第 4 题] 该命题为假。导函数具有 Darboux 性质，即使不连续，也具有介值性。任取严格介于 \(f'(a)\) 与 \(f'(b)\) 之间的数 \(\lambda\)，令 \(g(x)=f(x)-\lambda x\)。则 \(g'(a)=f'(a)-\lambda\) 与 \(g'(b)=f'(b)-\lambda\) 异号。不妨设 \(g'(a)>0\)、\(g'(b)<0\)。由端点处的导数定义，存在靠近 \(a\) 的 \(x_1>a\) 使 \(g(x_1)>g(a)\)，也存在靠近 \(b\) 的 \(x_2<b\) 使 \(g(x_2)>g(b)\)。函数 \(g\) 连续，故在 \([a,b]\) 上取得最大值；上述不等式说明最大值不在端点取得，因此在某个内点 \(\xi\) 取得。由 Fermat 定理，\(g'(\xi)=0\)，于是 \(f'(\xi)=\lambda\)。若端点导数符号相反的次序相反，则用最小值作同样论证。端点导数值本身也由端点取得。因此 \(f'\) 能取到 \(f'(a)\) 与 \(f'(b)\) 之间的一切值。
+
+\item[第 5 题] 该命题为真。令 \(u_n(x)=x^{\alpha}e^{-nx}\)。对 \(x>0\)，\(u_n'(x)=x^{\alpha-1}e^{-nx}(\alpha-nx)\)，故 \(u_n\) 在 \(x=\alpha/n\) 处取得最大值，并且
+\[
+\max_{x\ge 0}u_n(x)=u_n(\alpha/n)=\frac{\alpha^{\alpha}e^{-\alpha}}{n^{\alpha}}.
+\]
+在 \(x=0\) 处 \(u_n(0)=0\)，所以对所有 \(x\ge0\)，有 \(0\le u_n(x)\le \alpha^{\alpha}e^{-\alpha}/n^{\alpha}\)。因 \(\alpha>1\)，级数 \(\sum_{n=1}^{\infty}n^{-\alpha}\) 收敛。由 Weierstrass 判别法，原级数在 \([0,+\infty)\) 上一致收敛。
+
+\item[第 6 题] （1）令 \(g(x)=2f(x)+xf'(x)\)，则 \(g(x)\to3\)。设 \(H(x)=x^2f(x)-\frac32x^2\)，于是 \(H'(x)=x(g(x)-3)\)。任取 \(\varepsilon>0\)，取充分大的 \(A\)，使得对所有 \(t\ge A\)，\(|g(t)-3|<\varepsilon\)。当 \(x>A\) 时，由拉格朗日中值定理，存在 \(\xi\in(A,x)\)，使得
+\[
+|H(x)-H(A)|=|H'(\xi)|(x-A)\le\varepsilon\xi(x-A)\le\varepsilon x^2.
+\]
+故 \(|H(x)|/x^2\le |H(A)|/x^2+\varepsilon\)。令 \(x\to+\infty\)，再令 \(\varepsilon\to0\)，得 \(H(x)/x^2\to0\)，因此 \(f(x)=\frac32+H(x)/x^2\to\frac32\)。
+
+
+（2）令 \(I=\int_0^{+\infty}e^{-x^2}\,dx\)。由被积函数非负及极坐标变换，
+\[
+I^2=\int_0^{+\infty}\int_0^{+\infty}e^{-(x^2+y^2)}\,dx\,dy
+=\int_0^{\pi/2}\int_0^{+\infty}e^{-r^2}r\,dr\,d\theta
+=\frac{\pi}{2}\cdot\frac12=\frac\pi4.
+\]
+因 \(I>0\)，故 \(\displaystyle\int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt\pi}{2}\)。
+
+\item[第 7 题] 记 \(P=\{T\in\mathbb R:f(x+T)=f(x)\text{ 对一切 }x\in\mathbb R\text{ 成立}\}\)，并记 \(P_+=P\cap(0,+\infty)\)。因 \(f\) 是周期函数，\(P_+\ne\varnothing\)。若 \(T_k\in P\) 且 \(T_k\to T\)，则对任意 \(x\)，由连续性有
+\[
+f(x+T)=\lim_{k\to\infty}f(x+T_k)=f(x),
+\]
+故 \(T\in P\)，即 \(P\) 是闭集。
+
+下面证明 \(P_+\) 的下确界为正。若不然，则存在 \(T_k\in P_+\) 使 \(T_k\to0\)。任取 \(x<y\)，令 \(m_k=\left\lfloor (y-x)/T_k\right\rfloor\)，则
+\[
+x+m_kT_k\le y<x+(m_k+1)T_k,
+\]
+从而 \(x+m_kT_k\to y\)。由于整数倍的周期仍是周期，\(f(x+m_kT_k)=f(x)\)。由连续性得 \(f(y)=f(x)\)。这对任意 \(x<y\) 都成立，故 \(f\) 为常值函数，矛盾。因此 \(T_0=\inf P_+>0\)。
+
+由下确界定义，可取 \(T_k\in P_+\) 使 \(T_k\to T_0\)。因 \(P\) 闭，\(T_0\in P\)；又 \(T_0>0\)，且它不大于任何正周期。因此 \(T_0\) 是 \(f\) 的最小正周期。
+
+\item[第 8 题] 区域 \(D\) 是单位圆的第一象限四分之一圆盘。令 \(x=r\cos\theta,\ y=r\sin\theta\)，则 \(0\le r\le1\)、\(0\le\theta\le\pi/2\)，且雅可比为 \(r\)。因此
+\[
+I=\int_0^{\pi/2}\int_0^1 r\sqrt{\frac{1-r^2}{1+r^2}}\,dr\,d\theta
+=\frac{\pi}{2}\int_0^1r\sqrt{\frac{1-r^2}{1+r^2}}\,dr.
+\]
+令 \(s=r^2\)，径向积分为
+\[
+\frac12\int_0^1\sqrt{\frac{1-s}{1+s}}\,ds.
+\]
+再令 \(s=\cos\phi\)，得到
+\[
+\int_0^1\sqrt{\frac{1-s}{1+s}}\,ds
+=\int_0^{\pi/2}\tan\frac\phi2\sin\phi\,d\phi
+=\int_0^{\pi/2}(1-\cos\phi)\,d\phi
+=\frac\pi2-1.
+\]
+故
+\[
+\boxed{I=\frac\pi2\cdot\frac12\left(\frac\pi2-1\right)=\frac{\pi^2}{8}-\frac\pi4}.
+\]
+
+\item[第 9 题] 记 \(u_i=\partial u/\partial x_i\)、\(u_{ij}=\partial^2u/\partial x_i\partial x_j\)。由链式法则，
+\[
+(u^\theta)_{ij}=\theta u^{\theta-1}u_{ij}-\theta(1-\theta)u^{\theta-2}u_i u_j.
+\]
+对 \(i,j\) 求和平方，得
+\[
+\begin{aligned}
+|D^2u^\theta|^2={}&\theta^2u^{2\theta-2}|D^2u|^2+\theta^2(1-\theta)^2u^{2\theta-4}|\nabla u|^4\\
+&-2\theta^2(1-\theta)u^{2\theta-3}\sum_{i,j}u_{ij}u_i u_j.
+\end{aligned}
+\]
+其中 \(\sum_{i,j}u_{ij}u_i u_j=\nabla u\cdot(D^2u\nabla u)\)。两边乘以 \(\theta^{-2}u^{2-2\theta}\)，再解出 \(|D^2u|^2\)，即得
+\[
+|D^2u|^2=\frac1{\theta^2}u^{2-2\theta}|D^2u^\theta|^2-(1-\theta)^2u^{-2}|\nabla u|^4+2(1-\theta)u^{-1}\nabla u\cdot(D^2u\nabla u).
+\]
+
+\item[第 10 题] 令
+\[
+M=\sup_{r\in(0,R)}\left|f_{rr}(r)+\frac{n-1}{r}f_r(r)\right|.
+\]
+若 \(M=+\infty\)，结论在扩展实数意义下成立。以下设 \(M<\infty\)。由 \(f\in C^2([0,R])\) 及 \(f_r(0)=0\)，有 \(f_r(s)=f_{rr}(0)s+o(s)\)，故 \(s^{n-1}f_r(s)\to0\)（\(s\to0^+\)）。对 \(r>0\)，
+\[
+\bigl(r^{n-1}f_r(r)\bigr)'=r^{n-1}\left(f_{rr}(r)+\frac{n-1}{r}f_r(r)\right).
+\]
+从 \(0\) 积分到 \(r\) 得
+\[
+r^{n-1}f_r(r)=\int_0^r s^{n-1}\left(f_{rr}(s)+\frac{n-1}{s}f_r(s)\right)\,ds.
+\]
+因此
+\[
+|r^{n-1}f_r(r)|\le M\int_0^r s^{n-1}\,ds=\frac{M r^n}{n},
+\]
+从而对每个 \(r\in(0,R)\)，\(\left|f_r(r)/r\right|\le M/n\)。取上确界即得所证。
+\end{description}
+\end{document}

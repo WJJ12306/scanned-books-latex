@@ -1,0 +1,343 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中山大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设函数
+\[
+f(x)=\begin{cases}\dfrac{1}{x}e^{-1/x^2},&x\ne 0,\\ a,&x=0.\end{cases}
+\]
+
+(1) 若 \(f(x)\) 在 \(x=0\) 连续，求 \(a\) 的值。
+
+(2) 在第 (1) 问的条件下，求 \(f'(x)\)。
+
+(3) \(f(x)\) 在 \(x=0\) 处是否可以进行泰勒展开？简要说明理由。
+
+\item[第 2 题] 证明如下结论：
+
+(1) 已知 \(0<b<a<+\infty\)，那么
+\[
+\lim_{n\to\infty}\sqrt[n]{a^n+b^n}=a.
+\]
+
+(2) 设 \(f(x)\) 在 \([a,b]\) 上连续，那么
+\[
+\lim_{n\to\infty}\sqrt[n]{\int_a^b |f(x)|^n\,dx}=\max_{x\in[a,b]}|f(x)|.
+\]
+
+\item[第 3 题] 已知 \(0<a<b<+\infty\)，\(f(x)\) 在 \([a,b]\) 上可导，求证：存在 \(\xi\in(a,b)\)，使得
+\[
+\frac{af(b)-bf(a)}{a-b}=f(\xi)-\xi f'(\xi).
+\]
+
+\item[第 4 题] 已知函数列 \(\{f_n(x)\}\) 在区间 \(I\) 上一致收敛于 \(f(x)\)，且对于每一个正整数 \(n\)，\(f_n(x)\) 均在 \(I\) 上一致连续，证明：\(f(x)\) 在 \(I\) 上也一致连续。
+
+\item[第 5 题] 证明如下结论：
+
+(1) 已知级数 \(\sum_{n=0}^{\infty}u_n\) 收敛，则 \(\lim_{n\to\infty}u_n=0\)。
+
+(2) 举例：若 \(f(x)\) 在 \([1,+\infty)\) 上连续且 \(\int_1^{+\infty}f(x)\,dx\) 收敛，但 \(\lim_{x\to+\infty}f(x)\ne0\)。
+
+(3) 若 \(f(x)\) 在 \([1,+\infty)\) 上一致连续，加上 (2) 的条件，证明：\(\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 6 题] 证明：
+\[
+f(x,y)=xy+\frac1x+\frac1y
+\]
+在 \(0<x,y<+\infty\) 上有最小值，无最大值。
+
+\item[第 7 题] 求 \(y=\arctan x\) 和直线 \(x=1\) 及坐标 \(x\) 轴围成曲面三角形的面积。
+
+\item[第 8 题] 计算曲面积分
+\[
+\iint_{\Sigma}xyz\,dx\,dy,
+\]
+其中 \(\Sigma\) 为 \(x^2+y^2+z^2=1\)、\(x\ge0\)、\(y\ge0\)，方向取外侧。
+
+\item[第 9 题] 设二元函数 \(u(x,y),v(x,y)\) 在区域
+\[
+D=\{(x,y):x^2+y^2<1\}
+\]
+内连续可微，且 \(\partial u/\partial y=\partial v/\partial x\)。
+
+(1) 试求区域 \(D\) 上的二元函数 \(f(x,y)\)（用 \(u,v\) 来表示）满足 \(\partial f/\partial x=u\)、\(\partial f/\partial y=v\)。
+
+(2) 若 \(D\) 换成 \(D'=\{(x,y):0<x^2+y^2<1\}\)，那么上述的函数 \(f(x,y)\) 是否仍总是存在？请说明理由。
+
+\item[第 10 题] 解答如下问题：
+
+(1) \(\displaystyle\int_0^{+\infty}e^{-xy}\sin y\,dy\) 在 \([0,+\infty)\) 上是否一致收敛？请说明理由。
+
+(2) \(\displaystyle\int_0^{+\infty}dx\int_0^{+\infty}|e^{-xy}\sin y|\,dy\) 是否有限？请说明理由。
+
+(3) 证明：
+\[
+\int_0^{+\infty}dx\int_0^{+\infty}e^{-xy}\sin y\,dy=\int_0^{+\infty}dx\int_0^{+\infty}e^{-xy}\sin x\,dy.
+\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 当 \(x\ne0\) 时，令 \(t=1/x^2\)，则
+\[
+\left|\frac{1}{x}e^{-1/x^2}\right|=|x|\,t e^{-t}\longrightarrow 0\qquad(x\to0),
+\]
+因为 \(t\to+\infty\) 时 \(t e^{-t}\to0\)。因此连续所需且充分的条件是 \(a=0\)。
+
+
+(2) 以下取 \(a=0\)。当 \(x\ne0\) 时，求导得
+\[
+f'(x)=e^{-1/x^2}\left(\frac{2}{x^4}-\frac{1}{x^2}\right).
+\]
+在 \(x=0\) 处，由导数定义，
+\[
+f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x}=\lim_{x\to0}\frac{e^{-1/x^2}}{x^2}=0.
+\]
+故
+\[
+f'(x)=\begin{cases}e^{-1/x^2}\left(\dfrac{2}{x^4}-\dfrac{1}{x^2}\right),&x\ne0,\\[4pt]0,&x=0.\end{cases}
+\]
+
+
+(3) 函数在 0 处有各阶导数，且都为 0。事实上，对每个 \(m\)，在 \(x\ne0\) 时 \(f^{(m)}(x)\) 可写成 \(P_m(1/x)e^{-1/x^2}\)，其中 \(P_m\) 是多项式；多项式因子乘以 \(e^{-1/x^2}\) 在 \(x\to0\) 时比任意 \(|x|^k\) 都更快地趋于 0。逐阶用导数定义可得 \(f^{(m)}(0)=0\)。所以 0 处的泰勒级数是零级数。它虽是形式上的泰勒级数，却不能在 0 的任何邻域表示函数，因为对每个 \(x\ne0\)，\(f(x)\ne0\)。因此该函数在 0 处无穷次可导但不解析。
+
+\item[第 2 题] (1) 因为 \(a>0\)，可提出 \(a^n\)：
+\[
+\sqrt[n]{a^n+b^n}=a\sqrt[n]{1+\left(\frac ba\right)^n}.
+\]
+令 \(q=b/a\)，则 \(0<q<1\)，所以 \(q^n\to0\)。又有
+\[
+1\le 1+q^n\le 2,
+\]
+从而
+\[
+1\le \sqrt[n]{1+q^n}\le \sqrt[n]{2}\to1.
+\]
+由夹逼定理，\(\sqrt[n]{1+q^n}\to1\)，故
+\[
+\lim_{n\to\infty}\sqrt[n]{a^n+b^n}=a.
+\]
+
+
+(2) 本小问的区间端点独立于(1)，按通常约定取非退化闭区间 \(a<b\)。令
+\[
+M=\max_{x\in[a,b]}|f(x)|,
+\]
+该最大值由连续函数在闭区间上的取最大值定理保证存在。若 \(M=0\)，则 \(f\equiv0\)，结论显然成立。以下设 \(M>0\)。
+
+对任意 \(x\in[a,b]\)，有 \(|f(x)|\le M\)，因此
+\[
+\int_a^b|f(x)|^n\,dx\le (b-a)M^n.
+\]
+取 \(n\) 次根并令 \(n\to\infty\)，得到
+\[
+\limsup_{n\to\infty}\left(\int_a^b|f(x)|^n\,dx\right)^{1/n}
+\le M\lim_{n\to\infty}(b-a)^{1/n}=M.
+\]
+
+反过来，任取 \(0<\varepsilon<M\)。存在 \(x_0\in[a,b]\) 使 \(|f(x_0)|=M\)。由连续性，在 \([a,b]\) 中可取一个长度为正的闭小区间 \(J\)，使得对所有 \(x\in J\)，都有 \(|f(x)|\ge M-\varepsilon\)。于是
+\[
+\int_a^b|f(x)|^n\,dx\ge \int_J|f(x)|^n\,dx
+\ge |J|(M-\varepsilon)^n.
+\]
+取 \(n\) 次根并令 \(n\to\infty\)，可得
+\[
+\liminf_{n\to\infty}\left(\int_a^b|f(x)|^n\,dx\right)^{1/n}\ge M-\varepsilon.
+\]
+令 \(\varepsilon\downarrow0\)，下极限不小于 \(M\)。结合上下界，得到
+\[
+\lim_{n\to\infty}\sqrt[n]{\int_a^b|f(x)|^n\,dx}
+=M=\max_{x\in[a,b]}|f(x)|.
+\]
+
+\item[第 3 题] 令 \(F(x)=\dfrac{f(x)}{x}\)，\(G(x)=\dfrac{1}{x}\)。由 \(0<a<b\)，两函数在 \([a,b]\) 上连续、在 \((a,b)\) 上可导，且 \(G'(x)=-\dfrac{1}{x^2}\ne 0\)。由柯西中值定理，存在 \(\xi\in(a,b)\)，使得
+\[
+\frac{F(b)-F(a)}{G(b)-G(a)}=\frac{F'(\xi)}{G'(\xi)}.
+\]
+左端化简为
+\[
+\frac{\dfrac{f(b)}{b}-\dfrac{f(a)}{a}}{\dfrac{1}{b}-\dfrac{1}{a}}=\frac{af(b)-bf(a)}{a-b}.
+\]
+又
+\[
+F'(x)=\frac{xf'(x)-f(x)}{x^2},\qquad G'(x)=-\frac{1}{x^2},
+\]
+所以
+\[
+\frac{F'(\xi)}{G'(\xi)}=f(\xi)-\xi f'(\xi).
+\]
+代入柯西中值定理的等式，即得
+\[
+\frac{af(b)-bf(a)}{a-b}=f(\xi)-\xi f'(\xi),
+\]
+从而得证。
+
+\item[第 4 题] 任取 \(\varepsilon>0\)。由 \(f_n\) 在 \(I\) 上一致收敛于 \(f\)，存在正整数 \(N\)，使得对任意 \(x\in I\)，都有 \(|f_N(x)-f(x)|<\varepsilon/3\)。又因为 \(f_N\) 在 \(I\) 上一致连续，存在 \(\delta>0\)，使得当 \(x,y\in I\) 且 \(|x-y|<\delta\) 时，\(|f_N(x)-f_N(y)|<\varepsilon/3\)。因此，对这样的 \(x,y\)，
+\[
+|f(x)-f(y)|\le |f(x)-f_N(x)|+|f_N(x)-f_N(y)|+|f_N(y)-f(y)|<\varepsilon.
+\]
+这里的 \(\delta\) 只依赖于 \(\varepsilon\)，与 \(x,y\) 无关，故 \(f\) 在 \(I\) 上一致连续。
+
+\item[第 5 题] (1) 设部分和 \(S_n=\sum_{k=0}^n u_k\)。级数收敛意味着 \(S_n\to S\)。对 \(n\ge1\)，有
+\[
+u_n=S_n-S_{n-1}\longrightarrow S-S=0.
+\]
+
+
+(2) 对整数 \(n\ge2\)，令 \(\delta_n=1/(10n^2)\)，并定义
+\[
+f(x)=\begin{cases}
+1-\dfrac{|x-n|}{\delta_n},& |x-n|\le\delta_n\text{ 对某个整数 }n\ge2,\\
+0,&\text{其他 }x\in[1,+\infty).
+\end{cases}
+\]
+各三角形尖峰的支集互不相交，因为相邻中心间距为 1，且 \(\delta_n+\delta_{n+1}<1\)。尖峰端点处函数值为 0，故 \(f\) 在 \([1,+\infty)\) 上连续。第 \(n\) 个尖峰面积为 \(\delta_n\)，所以
+\[
+\int_1^{+\infty}f(x)\,dx=\sum_{n=2}^{\infty}\delta_n=\frac1{10}\sum_{n=2}^{\infty}\frac1{n^2}<+\infty.
+\]
+然而 \(f(n)=1\) 对所有整数 \(n\ge2\) 成立，故 \(f(x)\) 不趋于 0。
+
+
+(3) 反设 \(f(x)\) 不趋于 0。则存在 \(\varepsilon_0>0\) 和 \(x_n\to+\infty\)，使 \(|f(x_n)|\ge\varepsilon_0\)。取子列使得 \(f(x_n)\) 同号且 \(x_{n+1}-x_n>2\)。由一致连续性，存在 \(0<\delta<1\)，当 \(|x-y|<\delta\) 时有 \(|f(x)-f(y)|<\varepsilon_0/2\)。因此，对每个 \(n\) 及 \(|y-x_n|\le\delta/2\)，有 \(|f(y)|\ge\varepsilon_0/2\)，且 \(f(y)\) 与 \(f(x_n)\) 同号。于是
+\[
+\left|\int_{x_n-\delta/2}^{x_n+\delta/2}f(y)\,dy\right|\ge\frac{\varepsilon_0\delta}{2}.
+\]
+这些区间互不相交，并且对任意足够大的起点，都能在其后找到这样的区间。这与反常积分收敛的柯西准则矛盾：收敛要求所有充分靠后的有限区间积分绝对值都可以任意小。因此 \(\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 6 题] 对任意 \(x>0,y>0\)，三个正数 \(xy,\frac1x,\frac1y\) 的乘积为
+\[
+xy\cdot\frac1x\cdot\frac1y=1.
+\]
+由均值不等式，
+\[
+f(x,y)=xy+\frac1x+\frac1y\ge 3\sqrt[3]{1}=3.
+\]
+当且仅当 \(xy=\frac1x=\frac1y\) 时取等号。由 \(\frac1x=\frac1y\) 得 \(x=y\)，再由 \(xy=\frac1x\) 得 \(x^3=1\)。因 \(x>0\)，故 \(x=y=1\)，此时 \(f(1,1)=3\)。因此最小值为 \(3\)。
+
+另一方面，令 \(x=y=t\)，则当 \(t\to+\infty\) 时，
+\[
+f(t,t)=t^2+\frac2t\to+\infty.
+\]
+所以函数在该区域上无最大值。
+
+\item[第 7 题] 将题意理解为由曲线 \(y=\arctan x\)、直线 \(x=1\) 与 \(x\) 轴围成的平面区域。因 \(\arctan x\ge 0\)（\(0\le x\le1\)），其面积为
+\[
+S=\int_0^1\arctan x\,dx.
+\]
+分部积分，取 \(u=\arctan x\)、\(dv=dx\)，则 \(du=\frac{dx}{1+x^2}\)、\(v=x\)。因此
+\[
+\begin{aligned}
+S&=[x\arctan x]_0^1-\int_0^1\frac{x}{1+x^2}\,dx\\
+&=\frac{\pi}{4}-\frac12[\ln(1+x^2)]_0^1\\
+&=\frac{\pi}{4}-\frac12\ln 2.
+\end{aligned}
+\]
+故所求面积为 \(\frac{\pi}{4}-\frac12\ln 2\)。
+
+\item[第 8 题] 将曲面积分看作向量场 \(\mathbf F=(0,0,xyz)\) 的外向通量。用平面 \(x=0\) 和 \(y=0\) 上的两个半圆盘封闭球面部分；由于这两个平面上 \(xyz=0\)，它们的通量均为零。因此由高斯公式，
+\[
+\iint_{\Sigma}xyz\,dx\,dy=\iiint_{\Omega}\nabla\cdot\mathbf F\,dV=\iiint_{\Omega}xy\,dV,
+\]
+其中 \(\Omega=\{x^2+y^2+z^2\le1,\ x\ge0,\ y\ge0\}\)。取球坐标 \(x=r\sin\varphi\cos\theta\)、\(y=r\sin\varphi\sin\theta\)、\(z=r\cos\varphi\)，范围为 \(0\le r\le1\)、\(0\le\varphi\le\pi\)、\(0\le\theta\le\pi/2\)。于是
+\[
+\iiint_{\Omega}xy\,dV=\int_0^1r^4\,dr\int_0^\pi\sin^3\varphi\,d\varphi\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta=\frac15\cdot\frac43\cdot\frac12=\boxed{\frac2{15}}.
+\]
+
+\item[第 9 题] (1) 对任意 \((x,y)\in D\)，从原点到该点的折线路径 \((0,0)\to(x,0)\to(x,y)\) 都在 \(D\) 内。定义
+\[
+f(x,y)=\int_0^x u(t,0)\,dt+\int_0^y v(x,s)\,ds+C,
+\]
+其中 \(C\) 为任意常数。由微积分基本定理，\(f_y(x,y)=v(x,y)\)。又由参数积分求导及条件 \(v_x=u_y\)，
+\[
+f_x(x,y)=u(x,0)+\int_0^y v_x(x,s)\,ds
+=u(x,0)+\int_0^y u_y(x,s)\,ds
+=u(x,y).
+\]
+故此式给出所求函数。
+
+
+(2) 不一定存在。取 \(D'\) 上
+\[
+u(x,y)=-\frac{y}{x^2+y^2},\qquad v(x,y)=\frac{x}{x^2+y^2}.
+\]
+直接计算得
+\[
+u_y=\frac{y^2-x^2}{(x^2+y^2)^2}=v_x.
+\]
+若存在 \(f\) 满足 \(df=u\,dx+v\,dy\)，则沿任意闭曲线的积分为零。取 \(0<r<1\)，令 \(\gamma(t)=(r\cos t,r\sin t)\)，\(0\le t\le2\pi\)。沿此圆周有 \(u\,dx+v\,dy=dt\)，因此
+\[
+\oint_\gamma u\,dx+v\,dy=\int_0^{2\pi}dt=2\pi\ne0,
+\]
+矛盾。故在穿孔圆盘上并非总能找到这样的 \(f\)。
+
+\item[第 10 题] (1) 不一致收敛。取参数 \(x=0\)，截断积分为
+\[
+\int_0^A\sin y\,dy=1-\cos A,
+\]
+当 \(A\to+\infty\) 时没有极限。因此该积分在 \(x=0\) 处不收敛，更不可能在整个 \([0,+\infty)\) 上一致收敛。
+
+
+(2) 该积分不有限。由非负函数的 Tonelli 定理（允许取扩展值），
+\[
+\int_0^{+\infty}dx\int_0^{+\infty}|e^{-xy}\sin y|\,dy
+=\int_0^{+\infty}|\sin y|\left(\int_0^{+\infty}e^{-xy}\,dx\right)dy
+=\int_0^{+\infty}\frac{|\sin y|}{y}\,dy,
+\]
+其中内层等式对 \(y>0\) 成立，单点 \(y=0\) 不影响积分。对每个整数 \(k\ge1\)，在区间 \([k\pi+\pi/6,k\pi+5\pi/6]\) 上有 \(|\sin y|\ge1/2\)，且 \(y\le(k+1)\pi\)，故
+\[
+\int_{k\pi+\pi/6}^{k\pi+5\pi/6}\frac{|\sin y|}{y}\,dy
+\ge \frac12\cdot\frac{2\pi/3}{(k+1)\pi}
+=\frac1{3(k+1)}.
+\]
+右端关于 \(k\) 的级数发散，故该二重积分为 \(+\infty\)。
+
+
+(3) 对 \(x>0\)，
+\[
+\int_0^{+\infty}e^{-xy}\sin y\,dy
+=\operatorname{Im}\int_0^{+\infty}e^{-(x-i)y}\,dy
+=\operatorname{Im}\frac1{x-i}
+=\frac1{x^2+1}.
+\]
+因此左边为
+\[
+\int_0^{+\infty}\frac{dx}{1+x^2}=\frac\pi2.
+\]
+这里内层积分在端点参数 \(x=0\) 不收敛，但外层广义积分按 \(x>0\) 计算，单个端点不影响其值。
+
+对右边，仍取 \(x>0\)，有
+\[
+\int_0^{+\infty}e^{-xy}\sin x\,dy=\frac{\sin x}{x}.
+\]
+故右边等于 Dirichlet 积分 \(\int_0^{+\infty}(\sin x)/x\,dx\)。为计算它，对 \(\alpha>0\) 定义
+\[
+F(\alpha)=\int_0^{+\infty}e^{-\alpha x}\frac{\sin x}{x}\,dx.
+\]
+该积分绝对收敛，并可对 \(\alpha\) 求导：
+\[
+F'(\alpha)=-\int_0^{+\infty}e^{-\alpha x}\sin x\,dx=-\frac1{1+\alpha^2}.
+\]
+又 \(F(\alpha)\to0\) 当 \(\alpha\to+\infty\)，所以
+\[
+F(\alpha)=\int_\alpha^{+\infty}\frac{dt}{1+t^2}=\frac\pi2-\arctan\alpha.
+\]
+由于 \(\int_0^{+\infty}(\sin x)/x\,dx\) 由 Dirichlet 判别法收敛，Abel 极限定理给出
+\[
+\int_0^{+\infty}\frac{\sin x}{x}\,dx
+=\lim_{\alpha\downarrow0}F(\alpha)=\frac\pi2.
+\]
+两边均为 \(\pi/2\)，等式成立。
+\end{description}
+\end{document}

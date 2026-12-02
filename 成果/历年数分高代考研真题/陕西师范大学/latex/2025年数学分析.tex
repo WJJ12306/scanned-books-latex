@@ -1,0 +1,239 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 陕西师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{n\to\infty}\frac{1!+2!+\cdots+n!}{n!}\)。
+
+\item[第 2 题] 求极限：\(\displaystyle \lim_{x\to+\infty}x^2[\ln\arctan(x+1)-\ln\arctan x]\)。
+
+\item[第 3 题] 设 \(\displaystyle f(x)=\int_0^x\frac{\sin t}{\pi-t}\,dt\)，求积分 \(\displaystyle\int_0^\pi f(x)\,dx\)。
+
+\item[第 4 题] 计算 \(\displaystyle\iint_S\frac{ax\,dy\,dz+(a+z)^2\,dx\,dy}{\sqrt{x^2+y^2+z^2}}\ (a>0)\)，其中 \(S\) 取半球面 \(z=-\sqrt{a^2-x^2-y^2}\) 的上侧。
+
+\item[第 5 题] 计算 \(\displaystyle I=\oint_L\frac{x\,dy-y\,dx}{3x^2+4y^2}\)，其中 \(L\) 是椭圆 \(2x^2+3y^2=1\)，方向沿逆时针方向。
+
+\item[第 6 题] 求数项级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n(n+1)}\) 的和。
+
+\item[第 7 题] 设 \(f(x,y)=\sqrt[3]{x^3+y^3}\)。(1) 讨论 \(f(x,y)\) 在原点处沿任何方向的导数是否均存在？(2) 讨论 \(f_x(0,0),f_y(0,0)\) 是否存在？若存在，求出其值。(3) 讨论 \(f(x,y)\) 在 \((0,0)\) 处是否可微？
+
+\item[第 8 题] 求方程 \(2x^2+2y^2+z^2+8zy-z+8=0\) 所确定的隐函数 \(z=z(x,y)\) 的极值。
+
+\item[第 9 题] 设 \(u_n\ne0\)，且 \(\displaystyle\lim_{n\to\infty}\frac{n}{u_n}=1\)。讨论级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n+1}\left(\frac1{u_n}+\frac1{u_{n+1}}\right)\) 是否绝对收敛。
+
+\item[第 10 题] 设 \(f(x)\) 在 \([a,+\infty)\) 上连续，当 \(x\to+\infty\) 时，\(y=2x\) 是 \(f(x)\) 的渐近线。证明：\(f(x)\) 在 \([a,+\infty)\) 上一致连续。
+
+\item[第 11 题] 设函数 \(f(x)\) 在 \([0,1]\) 上二阶可导，且 \(f''(x)\ge0\)。证明：\(\displaystyle\int_0^1 f(x^6)\,dx\ge f\left(\frac17\right)\)。
+
+\item[第 12 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上单调减，且 \(\displaystyle\lim_{x\to+\infty}f(x)=0\)。证明：若 \(f'(x)\) 在 \([0,+\infty)\) 上连续，则反常积分 \(\displaystyle\int_0^{+\infty}f'(x)\sin^2x\,dx\) 收敛。
+
+\item[第 13 题] 设 \(\displaystyle f(x)=\sum_{n=1}^{\infty}\frac{\cos nx}{\sqrt{n^3+n}}\)。(1) 证明：\(f(x)\) 在 \(( -\infty,+\infty)\) 上连续。(2) 证明：\(F\left(\frac\pi2\right)<\frac{\sqrt2}{2}\)，其中 \(\displaystyle F(x)=\int_0^x f(t)\,dt\)。
+
+\item[第 14 题] 证明：\(\displaystyle I(y)=\int_0^{+\infty}e^{-px}\cos(xy)\,dx\) 在 \(( -\infty,+\infty)\) 上一致收敛，其中 \(p>0\)。
+
+\item[第 15 题] 解答如下问题：(1) 计算积分 \(\displaystyle A=\int_0^1\int_0^1\left|xy-\frac14\right|\,dx\,dy\)。(2) 设 \(z=f(x,y)\) 在区域 \(D=[0,1]\times[0,1]\) 上连续，且满足条件 \(\displaystyle\iint_D f(x,y)\,dx\,dy=0\) 和 \(\displaystyle\iint_D xyf(x,y)\,dx\,dy=1\)。证明：存在 \((\xi,\eta)\in D\)，使得 \(\displaystyle|f(\xi,\eta)|\ge\frac1A\)，其中 \(A\) 为 (1) 中的积分值。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(S_m=1!+2!+\cdots+m!\)。对每个 \(m\ge1\)，有 \(S_m\le2m!\)：当 \(m=1\) 时成立；若对 \(m\) 成立，则
+\[
+S_{m+1}=S_m+(m+1)!\le2m!+(m+1)!\le2(m+1)!,
+\]
+其中最后一步由 \(2m!\le(m+1)!\) 得到。因此，对 \(n\ge2\)，
+\[
+1\le\frac{1!+2!+\cdots+n!}{n!}=1+\frac{S_{n-1}}{n!}\le1+\frac{2(n-1)!}{n!}=1+\frac2n.
+\]
+由夹逼定理，所求极限为 \(1\)。
+
+\item[第 2 题] 令 \(g(t)=\ln\arctan t\)，则对 \(t>0\)，\(g'(t)=\frac{1}{(1+t^2)\arctan t}\)。由拉格朗日中值定理，对每个 \(x>0\)，存在 \(\xi_x\in(x,x+1)\)，使得
+\[
+\ln\arctan(x+1)-\ln\arctan x=\frac{1}{(1+\xi_x^2)\arctan\xi_x}.
+\]
+由 \(x<\xi_x<x+1\) 可知 \(\xi_x/x\to1\)，故 \(\frac{x^2}{1+\xi_x^2}\to1\)；且 \(\arctan\xi_x\to\frac\pi2\)。因此
+\[
+\lim_{x\to+\infty}x^2[\ln\arctan(x+1)-\ln\arctan x]=\frac{2}{\pi}.
+\]
+
+\item[第 3 题] 令被积函数在端点处按连续延拓理解，因为 \(\lim_{t\to\pi^-}\frac{\sin t}{\pi-t}=1\)。将积分区域写为 \(0\le t\le x\le\pi\)，交换积分次序：
+\[
+\begin{aligned}
+\int_0^\pi f(x)\,dx
+&=\int_0^\pi\int_0^x\frac{\sin t}{\pi-t}\,dt\,dx\\
+&=\int_0^\pi\int_t^\pi\frac{\sin t}{\pi-t}\,dx\,dt\\
+&=\int_0^\pi \sin t\,dt=2.
+\end{aligned}
+\]
+故所求积分为 \(2\)。
+
+\item[第 4 题] 在球面上有 \(x^2+y^2+z^2=a^2\)，故分母恒为 \(a\)。令 \(z=-\sqrt{a^2-x^2-y^2}\)，其上侧取向对应图形的向上取向，因此
+\[
+(dy\,dz,dz\,dx,dx\,dy)=(-z_x,-z_y,1)\,dx\,dy.
+\]
+又 \(z_x=\dfrac{x}{\sqrt{a^2-x^2-y^2}}\)，且 \(z=-\sqrt{a^2-x^2-y^2}\)，所以 \(-z_x=\dfrac{x}{z}\)。投影区域为圆盘 \(D:x^2+y^2\le a^2\)，于是
+\[
+I=\iint_D\left(\frac{x^2}{z}+\frac{(a+z)^2}{a}\right)dx\,dy.
+\]
+取极坐标，令 \(s=\sqrt{a^2-r^2}\)，则 \(z=-s\)。第一项为
+\[
+I_1=-\pi\int_0^a\frac{r^3}{\sqrt{a^2-r^2}}\,dr=-\frac{2\pi a^3}{3},
+\]
+其中可令 \(r=a\sin u\)。第二项为
+\[
+I_2=\frac{2\pi}{a}\int_0^a(a-s)^2s\,ds=\frac{\pi a^3}{6},
+\]
+其中使用 \(r\,dr=-s\,ds\)。因此
+\[
+I=I_1+I_2=-\frac{\pi a^3}{2}.
+\]
+
+\item[第 5 题] 取逆时针参数化 \(x=\frac{1}{\sqrt{2}}\cos t\)，\(y=\frac{1}{\sqrt{3}}\sin t\)，\(0\le t\le 2\pi\)。则 \(x\,dy-y\,dx=\frac{1}{\sqrt{6}}\,dt\)，且 \(3x^2+4y^2=\frac{9\cos^2 t+8\sin^2 t}{6}\)。因此
+\[
+I=\sqrt{6}\int_0^{2\pi}\frac{dt}{9\cos^2 t+8\sin^2 t}.
+\]
+利用 \(\int_0^{2\pi}\frac{dt}{A\cos^2 t+B\sin^2 t}=\frac{2\pi}{\sqrt{AB}}\)（\(A,B>0\)），取 \(A=9,B=8\)，得
+\[
+I=\sqrt{6}\cdot\frac{2\pi}{\sqrt{72}}=\frac{\pi\sqrt{3}}{3}.
+\]
+
+\item[第 6 题] 利用部分分式分解，
+\[
+\begin{aligned}
+S&=\sum_{n=1}^{\infty}(-1)^{n+1}\left(\frac1n-\frac1{n+1}\right)\\
+&=\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n-\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n+1}.
+\end{aligned}
+\]
+第一项为交错调和级数，等于 \(\ln 2\)。对第二项令 \(m=n+1\)，则
+\[
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n+1}
+=\sum_{m=2}^{\infty}\frac{(-1)^m}{m}
+=1-\ln 2.
+\]
+因此
+\[
+S=\ln 2-(1-\ln 2)=2\ln 2-1.
+\]
+
+\item[第 7 题] (1) 设方向向量为 \(u=(\alpha,\beta)\neq(0,0)\)。由于实数立方根满足 \(\sqrt[3]{t^3c}=t\sqrt[3]{c}\)，有
+\[
+f(t\alpha,t\beta)=t\sqrt[3]{\alpha^3+\beta^3}.
+\]
+又 \(f(0,0)=0\)，因此沿该方向的导数为
+\[
+\lim_{t\to0}\frac{f(t\alpha,t\beta)-f(0,0)}{t}=\sqrt[3]{\alpha^3+\beta^3},
+\]
+故沿任意方向的导数均存在。若方向向量约定为单位向量，再加条件 \(\alpha^2+\beta^2=1\)。
+
+
+(2) 由偏导数定义，
+\[
+f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=1,\qquad
+f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-f(0,0)}h=1.
+\]
+
+
+(3) 若 \(f\) 在原点可微，其线性主部由偏导数确定为 \(L(x,y)=x+y\)。沿路径 \(y=x\)，有 \(f(x,x)=\sqrt[3]{2}\,x\)，于是对 \(x\ne0\)，
+\[
+\frac{|f(x,x)-L(x,x)|}{\sqrt{x^2+x^2}}=\frac{|\sqrt[3]{2}-2|}{\sqrt2},
+\]
+该值不趋于零。因此 \(f\) 在 \((0,0)\) 处不可微。
+
+\item[第 8 题] 令 \(F(x,y,z)=2x^2+2y^2+z^2+8zy-z+8\)。在 \(F_z\ne 0\) 的隐函数点，\(z_x=-F_x/F_z\)、\(z_y=-F_y/F_z\)。驻点须满足 \(F_x=4x=0\)、\(F_y=4y+8z=0\)，故 \(x=0\)、\(y=-2z\)。代入原方程得 \(7z^2+z-8=0\)，所以 \(z=1\) 或 \(z=-8/7\)，对应驻点分别为 \((0,-2,1)\) 与 \((0,16/7,-8/7)\)。两点处 \(F_z=2z+8y-1\) 分别为 \(-15\) 与 \(15\)，均满足隐函数定理条件。
+
+在驻点处，二阶隐函数求导给出 \(z_{xx}=-F_{xx}/F_z\)、\(z_{xy}=-F_{xy}/F_z\)、\(z_{yy}=-F_{yy}/F_z\)。因 \(F_{xx}=F_{yy}=4\)、\(F_{xy}=0\)，故 \(H_z=-\frac{4}{F_z}I_2\)。在 \((0,-2,1)\) 处 Hessian 正定，故有局部极小值 \(z_{\min}=1\)；在 \((0,16/7,-8/7)\) 处 Hessian 负定，故有局部极大值 \(z_{\max}=-8/7\)。
+
+\item[第 9 题] 令 \(a_n=1/u_n\)。由 \(n/u_n\to1\)，有 \(n a_n\to1\)，故 \(a_n\sim1/n\)，且充分大时 \(a_n>0\)。因此充分大时，\(\left|(-1)^{n+1}(a_n+a_{n+1})\right|=a_n+a_{n+1}\ge \frac1{2n}+\frac1{2(n+1)}\)。右侧级数发散，故原级数不绝对收敛。
+
+此外，部分和满足 \(\sum_{n=1}^{N}(-1)^{n+1}(a_n+a_{n+1})=a_1+(-1)^{N+1}a_{N+1}\)。因 \(a_{N+1}\to0\)，原级数收敛于 \(a_1=1/u_1\)，所以它条件收敛。
+
+\item[第 10 题] 由渐近线条件，\(f(x)-2x\to0\)（\(x\to+\infty\)）。令 \(g(x)=f(x)-2x\)，则 \(g\) 在 \([a,+\infty)\) 上连续且趋于零。
+
+任取 \(\varepsilon>0\)，取 \(R>a\)，使得当 \(x\ge R\) 时 \(|g(x)|<\varepsilon/3\)。由于 \(g\) 在闭区间 \([a,R+1]\) 上连续，故一致连续；存在 \(\delta_1>0\)，使得对该区间内的 \(x,y\)，若 \(|x-y|<\delta_1\)，则 \(|g(x)-g(y)|<\varepsilon\)。令 \(\delta=\min\{1,\delta_1\}\)。
+
+若 \(x,y\in[a,+\infty)\) 且 \(|x-y|<\delta\)，当二者都不大于 \(R+1\) 时，二者均在 \([a,R+1]\) 内，故 \(|g(x)-g(y)|<\varepsilon\)。否则，设其中一个大于 \(R+1\)，由于 \(|x-y|<1\)，另一个也大于 \(R\)，于是
+\[
+|g(x)-g(y)|\le |g(x)|+|g(y)|<\frac{2\varepsilon}{3}<\varepsilon.
+\]
+因此 \(g\) 在 \([a,+\infty)\) 上一致连续。函数 \(x\mapsto 2x\) 是 Lipschitz 函数，因而一致连续；由 \(f(x)=2x+g(x)\)，可知 \(f\) 在 \([a,+\infty)\) 上一致连续。
+
+\item[第 11 题] 由 \(f''(x)\ge0\)，函数 \(f\) 在 \([0,1]\) 上凸。令 \(\varphi(x)=x^6\)，则 \(\varphi(x)\in[0,1]\)，且 \(\int_0^1\varphi(x)\,dx=\frac17\)。由积分形式的 Jensen 不等式，\(\displaystyle\int_0^1 f(x^6)\,dx\ge f\left(\int_0^1x^6\,dx\right)=f\left(\frac17\right)\)，得证。
+
+\item[第 12 题] 由于 \(f\) 单调减且可导，故对一切 \(x\ge 0\)，有 \(f'(x)\le 0\)。对任意 \(A>0\)，由牛顿—莱布尼茨公式，
+\[
+\int_0^A |f'(x)|\,dx=-\int_0^A f'(x)\,dx=f(0)-f(A).
+\]
+令 \(A\to+\infty\)，由 \(f(A)\to0\) 得
+\[
+\int_0^{+\infty}|f'(x)|\,dx=f(0)<+\infty.
+\]
+又因 \(0\le\sin^2x\le1\)，有
+\[
+\int_0^{+\infty}|f'(x)\sin^2x|\,dx\le\int_0^{+\infty}|f'(x)|\,dx<+\infty.
+\]
+因此原反常积分绝对收敛，特别地收敛。
+
+\item[第 13 题] (1) 对任意 \(x\in\mathbb R\)，有
+\[
+\left|\frac{\cos nx}{\sqrt{n^3+n}}\right|\le \frac{1}{\sqrt{n^3+n}}\le \frac{1}{n^{3/2}}.
+\]
+由于 \(\sum_{n=1}^{\infty}n^{-3/2}\) 收敛，Weierstrass 判别法说明该函数项级数在 \(\mathbb R\) 上一致收敛。每一项均连续，故其和 \(f\) 在 \(\mathbb R\) 上连续。
+
+
+(2) 由一致收敛可在区间 \([0,\pi/2]\) 上逐项积分，得到
+\[
+F(x)=\sum_{n=1}^{\infty}\frac{\sin nx}{n\sqrt{n^3+n}}.
+\]
+取 \(x=\pi/2\)，偶数项为零，奇数项给出
+\[
+F\left(\frac\pi2\right)=\sum_{k=0}^{\infty}(-1)^k b_k,
+\qquad b_k=\frac{1}{(2k+1)\sqrt{(2k+1)^3+(2k+1)}}.
+\]
+数列 \(b_k\) 正且严格递减至零（其分母随 \(k\) 严格递增），故由交错级数估计，该和严格小于首项：
+\[
+F\left(\frac\pi2\right)<b_0=\frac{1}{\sqrt{2}}=\frac{\sqrt2}{2}.
+\]
+
+\item[第 14 题] 对任意固定的 \(y\in\mathbb R\)，有 \(|e^{-px}\cos(xy)|\le e^{-px}\)，且 \(\int_0^{+\infty}e^{-px}\,dx=1/p<+\infty\)，故积分对每个 \(y\) 均绝对收敛。对任意 \(A>0\)，\(\sup_{y\in\mathbb R}\left|\int_A^{+\infty}e^{-px}\cos(xy)\,dx\right|\le\int_A^{+\infty}e^{-px}\,dx=e^{-pA}/p\to0\)（\(A\to+\infty\)）。由反常含参积分的一致 Cauchy 准则，积分在 \(y\in\mathbb R\) 上一致收敛。
+
+\item[第 15 题] (1) 固定 \(x\)，按 \(xy=\frac14\) 分段。当 \(0\le x\le\frac14\) 时，\(xy\le\frac14\) 对所有 \(y\in[0,1]\) 成立，因此
+\[
+A_1=\int_0^{1/4}\int_0^1\left(\frac14-xy\right)\,dy\,dx
+=\int_0^{1/4}\left(\frac14-\frac{x}{2}\right)dx
+=\frac{3}{64}.
+\]
+当 \(\frac14<x\le1\) 时，分界点为 \(y=\frac1{4x}\)，于是
+\[
+\begin{aligned}
+A_2&=\int_{1/4}^1\left[\int_0^{1/(4x)}\left(\frac14-xy\right)dy+\int_{1/(4x)}^1\left(xy-\frac14\right)dy\right]dx\\
+&=\int_{1/4}^1\left(\frac{x}{2}-\frac14+\frac1{16x}\right)dx
+=\frac{3}{64}+\frac{\ln4}{16}.
+\end{aligned}
+\]
+故
+\[
+A=A_1+A_2=\frac{3}{32}+\frac{\ln2}{8}.
+\]
+
+
+(2) 由 \(\iint_D f\,dx\,dy=0\) 及 \(\iint_D xyf\,dx\,dy=1\)，有
+\[
+1=\iint_D\left(xy-\frac14\right)f(x,y)\,dx\,dy.
+\]
+令 \(M=\max_{(x,y)\in D}|f(x,y)|\)，该最大值因 \(f\) 在紧集 \(D\) 上连续而存在。于是
+\[
+1\le\iint_D\left|xy-\frac14\right|\,|f(x,y)|\,dx\,dy\le MA,
+\]
+所以 \(M\ge\frac1A\)。取达到最大值的点 \((\xi,\eta)\in D\)，即得 \(|f(\xi,\eta)|=M\ge\frac1A\)。
+\end{description}
+\end{document}

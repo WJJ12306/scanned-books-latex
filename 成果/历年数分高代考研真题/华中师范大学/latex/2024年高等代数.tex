@@ -1,0 +1,162 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中师范大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(A,B\) 均为 \(n\) 阶方阵，\(r(A)=1\)，\(AB=O\)，则 \(B\) 的秩最大值是\underline{\hspace{2em}}.
+
+\item[第 2 题] 设 \(A=\begin{pmatrix}1&*&*\\&4&*\\&&6\end{pmatrix}\)，则 \(A^2\) 的迹是\underline{\hspace{2em}}.
+
+\item[第 3 题] 设 \(A=\begin{pmatrix}0&-1\\2&3\end{pmatrix}\)，则 \(A^{2023}=\)\underline{\hspace{2em}}.
+
+\item[第 4 题] 若 \(V=\{X=(x_1,x_2,x_3)^{\mathsf T}\mid x_1+x_2+x_3=0\}\)，则 \(\dim V=\)\underline{\hspace{2em}}.
+
+\item[第 5 题] 矩阵 \(\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\) 的若尔当标准形为\underline{\hspace{2em}}.
+
+\item[第 6 题] 设 \(f(\lambda),g(\lambda)\) 为数域 \(\mathbb{C}\) 上的多项式，且 \((f(\lambda),g(\lambda))=1\)，则 \(\lambda\)-矩阵 \(\begin{pmatrix}f(\lambda)&0\\0&g(\lambda)\end{pmatrix}\) 的等价标准形为\underline{\hspace{2em}}.
+
+\item[第 7 题] 计算行列式 \(D=\begin{vmatrix}a&0&b&0\\0&c&0&d\\-b&0&-a&0\\0&-d&0&-c\end{vmatrix}\) 的值。
+
+\item[第 8 题] 解答如下问题：
+
+(1) 证明：\(x^3-2\) 作为有理系数多项式不可约。
+
+(2) 求有理数 \(a,b,c\)，使得 \(a\sqrt[3]{4}+b\sqrt[3]{2}+c=\dfrac{1}{\sqrt[3]{4}+\sqrt[3]{2}+4}\) 成立。
+
+\item[第 9 题] 设 \(A\) 为 \(n\) 阶实矩阵，证明：\(A\) 的前 \(r\) 个列向量是 \(A\) 的列向量组的极大线性无关组的充分必要条件是 \(A^{\mathsf T}A\) 的前 \(r\) 列是 \(A^{\mathsf T}A\) 的列向量组的一个极大线性无关组。
+
+\item[第 10 题] 二次型 \(q(x_1,x_2,x_3)=x_1^2+2x_2^2+x_3^2+2ax_1x_2+2(1+a)x_1x_3\) 为正定二次型，求 \(a\) 的取值范围。
+
+\item[第 11 题] 设 \(V\) 为数域 \(\mathbb{C}\) 上的 \(n\) 维线性空间，\(\varphi\) 为 \(V\) 上的不可逆线性变换。证明：存在 \(V\) 上非零线性变换 \(\psi\)，使得 \(\psi\varphi=\varphi\psi=0\)。
+
+\item[第 12 题] 设 \(Q\) 为 \(n\) 阶复矩阵，且满足 \(Q\overline{Q}^{\mathsf T}=E_{n\times n}\)。
+
+(1) 证明：\(Q\) 的所有特征值的模长为 1。
+
+(2) 举例说明是否存在 2 阶复矩阵 \(P\)，其特征值模长均为 1，但是 \(P\overline{P}^{\mathsf T}\neq E_{2\times2}\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由秩-零度定理，\(\dim\ker A=n-r(A)=n-1\)。又因 \(AB=O\)，对任意向量 \(x\) 有 \(A(Bx)=0\)，故 \(\operatorname{Im}B\subseteq\ker A\)，从而 \(r(B)\le n-1\)。
+
+此上界可以达到：取 \(\ker A\) 的一组基 \(u_1,\ldots,u_{n-1}\)，定义线性变换 \(B\) 使其标准基向量分别映为 \(u_1,\ldots,u_{n-1},0\)。于是 \(\operatorname{Im}B=\ker A\)，因此 \(AB=O\) 且 \(r(B)=n-1\)。故 \(B\) 的秩最大值为 \(\boxed{n-1}\)。
+
+\item[第 2 题] 由于 \(A\) 是上三角矩阵，\(A^2\) 仍为上三角矩阵，其对角元分别为原对角元的平方。因此，\(\operatorname{tr}(A^2)=1^2+4^2+6^2=53\)。
+
+\item[第 3 题] 矩阵的特征多项式为 \(\lambda^2-3\lambda+2=(\lambda-1)(\lambda-2)\)，故特征值为 1、2。由特征值插值，存在一次多项式 \(p(x)=\alpha x+\beta\)，使 \(A^k=p(A)\)，其中 \(\alpha+\beta=1\)、\(2\alpha+\beta=2^k\)，所以 \(\alpha=2^k-1\)、\(\beta=2-2^k\)。因此 \(A^k=(2^k-1)A+(2-2^k)E\)。令 \(k=2023\)，得
+\[
+A^{2023}=\begin{pmatrix}2-2^{2023}&1-2^{2023}\\2^{2024}-2&2^{2024}-1\end{pmatrix}.
+\]
+
+\item[第 4 题] 将条件写成齐次线性方程组，其系数矩阵为 \(A=(1,1,1)\)，故 \(\operatorname{rank}(A)=1\)。由秩-零度定理，\(\dim V=3-1=2\)。例如，\((1,-1,0)^{\mathsf T}\) 与 \((1,0,-1)^{\mathsf T}\) 构成 \(V\) 的一组基。答案：\(2\)。
+
+\item[第 5 题] 令 \(u=(1,1,1)^{\mathsf T}\)。矩阵 \(J\) 满足 \(Ju=3u\)，故 3 是特征值。又 \(\operatorname{rank}(J)=1\)，所以零空间维数为 2，即 0 的几何重数为 2。由于 \(J\) 是实对称矩阵，故可对角化。因此其若尔当标准形为 \(\operatorname{diag}(3,0,0)\)。
+
+\item[第 6 题] 由 \((f,g)=1\)，其一阶行列式因子为 \(D_1=1\)，二阶行列式因子为 \(D_2\sim fg\)。因此不变因子为 \(1\) 与 \(fg\) 的首一相伴多项式。等价标准形为 \(\operatorname{diag}(1,h)\)，其中 \(h\) 是 \(fg\) 的首一相伴多项式；若 \(fg=0\)，则取 \(h=0\)。
+
+\item[第 7 题] 将行和列同时按第 \(1,3,2,4\) 个指标重排。行列式乘以该置换符号的平方，故数值不变。矩阵成为分块对角矩阵
+\[
+\begin{pmatrix}
+a&b&0&0\\
+-b&-a&0&0\\
+0&0&c&d\\
+0&0&-d&-c
+\end{pmatrix}.
+\]
+因此
+\[
+D=\begin{vmatrix}a&b\\-b&-a\end{vmatrix}
+  \begin{vmatrix}c&d\\-d&-c\end{vmatrix}
+=(b^2-a^2)(d^2-c^2).
+\]
+
+\item[第 8 题] (1) 对 \(x^3-2\) 使用 Eisenstein 判别法，取素数 \(2\)。除首项系数外的系数 \(0,0,-2\) 都被 \(2\) 整除，而常数项 \(-2\) 不被 \(4\) 整除。因此 \(x^3-2\) 在 \(\mathbb{Q}[x]\) 上不可约。
+
+
+(2) 设 \(t=\sqrt[3]{2}\)，则 \(t^3=2\)、\(\sqrt[3]{4}=t^2\)，且 \(1,t,t^2\) 在 \(\mathbb{Q}\) 上线性无关。令
+\[
+\frac{1}{t^2+t+4}=at^2+bt+c.
+\]
+利用 \(t^3=2\) 和 \(t^4=2t\)，相乘并整理得
+\[
+(at^2+bt+c)(t^2+t+4)
+=(4a+b+c)t^2+(2a+4b+c)t+(2a+2b+4c).
+\]
+比较系数，得到
+\[
+4a+b+c=0,\qquad 2a+4b+c=0,\qquad 2a+2b+4c=1.
+\]
+前两式相减得 \(b=\frac{2}{3}a\)，再由第一式得 \(c=-\frac{14}{3}a\)。代入第三式，得 \(-\frac{46}{3}a=1\)，所以
+\[
+a=-\frac{3}{46},\qquad b=-\frac{1}{23},\qquad c=\frac{7}{23}.
+\]
+因此
+\[
+\frac{1}{\sqrt[3]{4}+\sqrt[3]{2}+4}
+=-\frac{3}{46}\sqrt[3]{4}-\frac{1}{23}\sqrt[3]{2}+\frac{7}{23}.
+\]
+
+\item[第 9 题] 记 \(G=A^{\mathsf T}A\)。对任意 \(x\in\mathbb R^n\)，有 \(x^{\mathsf T}Gx=(Ax)^{\mathsf T}(Ax)=\|Ax\|^2\)。因此 \(Gx=0\) 蕴含 \(\|Ax\|^2=0\)，即 \(Ax=0\)；反过来，\(Ax=0\) 显然蕴含 \(Gx=0\)。故 \(\ker G=\ker A\)，由秩-零度定理得 \(r(G)=r(A)\)。
+
+对任意 \(c_1,\ldots,c_r\in\mathbb R\)，令 \(x=(c_1,\ldots,c_r,0,\ldots,0)^{\mathsf T}\)。则 \(c_1G_1+\cdots+c_rG_r=0\) 当且仅当 \(Gx=0\)，当且仅当 \(Ax=0\)，也就是当且仅当 \(c_1\alpha_1+\cdots+c_r\alpha_r=0\)，其中 \(\alpha_i\) 和 \(G_i\) 分别为 \(A\) 和 \(G\) 的第 \(i\) 列。因此，前 \(r\) 列在两组列向量中同时线性无关或同时线性相关。
+
+若 \(A\) 的前 \(r\) 列构成其列向量组的极大线性无关组，则它们线性无关且 \(r(A)=r\)。于是 \(G\) 的前 \(r\) 列也线性无关，且 \(r(G)=r(A)=r\)，故它们构成 \(G\) 的列向量组的极大线性无关组。反之，若 \(G\) 的前 \(r\) 列构成其列向量组的极大线性无关组，则 \(r(G)=r\)，由秩相等得 \(r(A)=r\)；又前 \(r\) 列的线性无关性等价，故 \(A\) 的前 \(r\) 列也构成其列向量组的极大线性无关组。命题得证。
+
+\item[第 10 题] 对应的对称矩阵为
+\[
+M=\begin{pmatrix}1&a&1+a\\a&2&0\\1+a&0&1\end{pmatrix}.
+\]
+由 Sylvester 判别法，正定当且仅当各阶顺序主子式均为正。这里
+\[
+\Delta_1=1>0,\qquad \Delta_2=\begin{vmatrix}1&a\\a&2\end{vmatrix}=2-a^2,
+\]
+且
+\[
+\begin{aligned}
+\Delta_3&=\det M=2-a^2-2(1+a)^2\\
+&=-3a^2-4a=-a(3a+4).
+\end{aligned}
+\]
+所以需有 \(2-a^2>0\) 且 \(-a(3a+4)>0\)。第二个不等式等价于 \(-\frac43<a<0\)，而在此区间内 \(a^2<\frac{16}{9}<2\)，故第一个不等式自动成立。因此 \(q\) 正定当且仅当
+\[
+\boxed{-\frac43<a<0}.
+\]
+
+\item[第 11 题] 由于 \(V\) 有限维，\(\varphi\) 不可逆意味着 \(\ker\varphi\ne\{0\}\) 且 \(\operatorname{Im}\varphi\ne V\)。取非零向量 \(u\in\ker\varphi\)。又因 \(\operatorname{Im}\varphi\) 是真子空间，存在非零线性函数 \(\ell:V\to\mathbb{C}\)，使得 \(\ell\) 在 \(\operatorname{Im}\varphi\) 上恒为零；例如将 \(\operatorname{Im}\varphi\) 的一组基扩充为 \(V\) 的一组基，并令 \(\ell\) 在某个新增基向量上取值为 \(1\)，在其余基向量上取值为 \(0\)。定义 \(\psi(v)=\ell(v)u\)（\(v\in V\)）。因 \(\ell\ne0\) 且 \(u\ne0\)，\(\psi\ne0\)。对任意 \(v\in V\)，有 \(\psi(\varphi(v))=\ell(\varphi(v))u=0\)，因为 \(\varphi(v)\in\operatorname{Im}\varphi\)；同时 \(\varphi(\psi(v))=\ell(v)\varphi(u)=0\)，因为 \(u\in\ker\varphi\)。故 \(\psi\varphi=\varphi\psi=0\)。
+
+\item[第 12 题] 记 \(Q^*=\overline{Q}^{\mathsf T}\)。由 \(QQ^*=E\) 可知 \(Q\) 可逆且 \(Q^{-1}=Q^*\)，故 \(Q^*Q=E\)，即 \(Q\) 为酉矩阵。
+
+
+(1) 设 \(\lambda\) 是 \(Q\) 的特征值，\(x\neq 0\) 是对应特征向量，则 \(Qx=\lambda x\)。酉矩阵保持标准 Hermite 范数，因而
+\[
+\|x\|^2=\|Qx\|^2=\|\lambda x\|^2=|\lambda|^2\|x\|^2.
+\]
+由于 \(\|x\|^2>0\)，得 \(|\lambda|=1\)。
+
+
+(2) 存在。取
+\[
+P=\begin{pmatrix}1&1\\0&1\end{pmatrix}.
+\]
+其特征多项式为 \(\det(\lambda E-P)=(\lambda-1)^2\)，故特征值均为 \(1\)，模长为 \(1\)。但
+\[
+P\overline{P}^{\mathsf T}=PP^*
+=\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\begin{pmatrix}1&0\\1&1\end{pmatrix}
+=\begin{pmatrix}2&1\\1&1\end{pmatrix}\neq E_{2\times2}.
+\]
+因此，特征值模长均为 \(1\) 不足以推出 \(P\overline{P}^{\mathsf T}=E_{2\times2}\)。
+\end{description}
+\end{document}

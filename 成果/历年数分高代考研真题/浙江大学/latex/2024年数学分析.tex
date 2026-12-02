@@ -1,0 +1,194 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 浙江大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算：
+
+1. $\displaystyle \lim_{n\to\infty}\sqrt[n]{\prod_{k=1}^{n-1}\cos\frac{k\pi}{2n}}$。
+
+2. $\displaystyle \iint_{x^2+y^2\le 1}|3x+4y|\,dx\,dy$。
+
+3. $\displaystyle \lim_{x\to0}\left[\frac{1}{\ln(1+x)}-\frac{1}{\ln(x+\sqrt{1+x^2})}\right]$。
+
+4. $\displaystyle \lim_{x\to+\infty}\frac1x\int_0^x|\sin t|\,dt$。
+
+\item[第 2 题] 解答如下问题：
+
+1. 叙述确界存在定理。
+
+2. 利用闭区间套定理证明确界存在定理。
+
+\item[第 3 题] 设 $x_1=1,\quad x_{n+1}=\sqrt{\frac{2x_n^2}{2+x_n^2}},\quad n=1,2,3,\ldots$。
+
+1. 证明：$\displaystyle\lim_{n\to\infty}x_n=0$。
+
+2. 计算 $\displaystyle\lim_{n\to\infty}n\bigl(x_n-\ln(1+x_n)\bigr)$。
+
+\item[第 4 题] 设 $f_1(x)$ 在 $[0,1]$ 上连续，$K(x,y)$ 在 $[0,1]\times[0,1]$ 上连续。对任意 $x\in[0,1]$，定义
+$\displaystyle f_{n+1}(x)=\int_0^xK(x,y)f_n(y)\,dy,\quad n=1,2,\ldots$。
+证明：函数列 $\{f_n(x)\}$ 在 $[0,1]$ 上一致收敛于 $0$。
+
+\item[第 5 题] 设函数 $f,g$ 在 $[0,1]$ 上连续，且存在包含于 $[0,1]$ 的数列 $\{x_n\}$，使得对任意 $n\ge1$，有 $f(x_n)=g(x_{n+1})$。证明：存在 $\xi\in[0,1]$，使得 $f(\xi)=g(\xi)$。
+
+\item[第 6 题] 设 $f$ 是定义在 $[a,b]$ 上的函数，且 $G=\{(x,f(x)):x\in[a,b]\}$ 是 $\mathbb R^2$ 上的有界闭集。证明：$f$ 是 $[a,b]$ 上的连续函数。
+
+\item[第 7 题] 设函数 $f$ 是 $(0,1]$ 上的无界单调函数，且广义积分 $\displaystyle\int_0^1 f(x)\,dx$ 收敛。证明：
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \lim_{n\to\infty}\frac1n\sum_{k=2}^n f\left(\frac{k-1}{n}\right)=\int_0^1 f(x)\,dx\text{。}\)}\]
+
+
+\item[第 8 题] 设函数 $f$ 在 $\mathbb R$ 上可微，且对任意 $x\in\mathbb R$ 有 $f(x+1)-f(x)=f'(x)$，并且 $\displaystyle\lim_{x\to+\infty}f'(x)=1$。证明：存在常数 $C$，使得 $f(x)=x+C$。
+
+\item[第 9 题] 设函数 $f$ 在 $[0,1]$ 上连续，定义 $\displaystyle g(t)=\int_0^1\frac{tf(x)}{x^2+t^2}\,dx,\quad t\in\mathbb R$。证明：函数 $g$ 在点 $0$ 处连续当且仅当 $f(0)=0$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 令 $P_n=\displaystyle\prod_{k=1}^{n-1}\sin\frac{k\pi}{2n}$。由 $\cos\frac{k\pi}{2n}=\sin\frac{(n-k)\pi}{2n}$，而 $k\mapsto n-k$ 置换 $1,\ldots,n-1$，原乘积等于 $P_n$。利用恒等式 $\displaystyle\prod_{k=1}^{m-1}\sin\frac{k\pi}{m}=\frac{m}{2^{m-1}}$，取 $m=2n$，并将乘积中 $k$ 与 $2n-k$ 配对，得到 $P_n^2=\frac{2n}{2^{2n-1}}$。因 $P_n>0$，故 $P_n=\frac{\sqrt n}{2^{n-1}}$，从而
+$\displaystyle\lim_{n\to\infty}P_n^{1/n}=\lim_{n\to\infty}\frac{n^{1/(2n)}}{2^{(n-1)/n}}=\frac12$。
+
+
+2. 作正交变换 $u=\frac{3x+4y}{5},\ v=\frac{-4x+3y}{5}$。它保持面积元并将单位圆盘映到自身，且 $|3x+4y|=5|u|$。因此
+$\displaystyle\iint_{x^2+y^2\le1}|3x+4y|\,dx\,dy=5\int_{-1}^{1}2|u|\sqrt{1-u^2}\,du=20\int_0^1u\sqrt{1-u^2}\,du=\frac{20}{3}$。
+
+
+3. 当 $x\to0$ 时，
+$\displaystyle\ln(1+x)=x\left(1-\frac{x}{2}+\frac{x^2}{3}+O(x^3)\right),\qquad \ln\left(x+\sqrt{1+x^2}\right)=\operatorname{arsinh}x=x\left(1-\frac{x^2}{6}+O(x^4)\right).$
+故
+$\displaystyle\frac1{\ln(1+x)}=\frac1x+\frac12+O(x),\qquad \frac1{\ln(x+\sqrt{1+x^2})}=\frac1x+O(x)$，
+两式相减可得极限为 $\frac12$。
+
+
+4. 令 $x=m\pi+r$，其中 $m=\lfloor x/\pi\rfloor$、$0\le r<\pi$。由 $|\sin t|$ 的周期为 $\pi$ 且一周期积分为 $2$，
+$\displaystyle\int_0^x|\sin t|\,dt=2m+\int_0^r|\sin t|\,dt$，其中余项介于 $0$ 与 $2$ 之间。因此
+$\displaystyle\frac1x\int_0^x|\sin t|\,dt=\frac{2m+O(1)}{m\pi+r}\longrightarrow\frac2\pi$。
+
+\item[第 2 题] 1. 确界存在定理：若实数集 \(E\) 非空且有上界，则存在实数 \(\alpha=\sup E\)，使得 \(x\le\alpha\ (x\in E)\)，且对任意 \(\beta<\alpha\)，\(\beta\) 都不是 \(E\) 的上界。等价地，若 \(E\) 非空且有下界，则 \(E\) 存在下确界。
+
+
+2. 只证明上确界情形。若 \(E\) 有最大元 \(a\)，则 \(a=\sup E\)，结论成立。以下设 \(E\) 没有最大元。取 \(a_1\in E\)，则 \(a_1\) 不是 \(E\) 的上界；再取 \(E\) 的一个上界 \(b_1\)，于是 \(a_1<b_1\)。
+
+递归地，若 \(a_n\) 不是 \(E\) 的上界且 \(b_n\) 是 \(E\) 的上界，令 \(c_n=(a_n+b_n)/2\)。若 \(c_n\) 是 \(E\) 的上界，令 \(a_{n+1}=a_n,\ b_{n+1}=c_n\)；否则令 \(a_{n+1}=c_n,\ b_{n+1}=b_n\)。因此每一步都有 \(a_{n+1}\) 不是上界、\(b_{n+1}\) 是上界，并且
+\[
+[a_1,b_1]\supset[a_2,b_2]\supset\cdots,\qquad b_n-a_n=\frac{b_1-a_1}{2^{n-1}}\longrightarrow0.
+\]
+由闭区间套定理，存在唯一 \(\alpha\in\bigcap_{n=1}^{\infty}[a_n,b_n]\)。又因区间长度趋于零，\(a_n\to\alpha\)、\(b_n\to\alpha\)。
+
+先证 \(\alpha\) 是上界。若有 \(x_0\in E\) 满足 \(x_0>\alpha\)，则由 \(b_n\to\alpha\)，充分大的 \(n\) 满足 \(b_n<x_0\)，这与 \(b_n\) 是上界矛盾。因此每个 \(x\in E\) 都满足 \(x\le\alpha\)。
+
+再证 \(\alpha\) 是最小上界。任取 \(\beta<\alpha\)，由 \(a_n\to\alpha\)，充分大的 \(n\) 满足 \(a_n>\beta\)。由于 \(a_n\) 不是上界，存在 \(x_n\in E\) 使 \(x_n>a_n>\beta\)，故 \(\beta\) 不是上界。因此 \(\alpha=\sup E\)。对下确界情形，将上确界结论应用于 \(-E=\{-x:x\in E\}\) 即得。
+
+\item[第 3 题] 由 $x_1=1>0$ 及递推式可知 $x_n>0\ (n\ge1)$。将递推式平方后取倒数：$x_{n+1}^2=\frac{2x_n^2}{2+x_n^2}$，所以 $\frac1{x_{n+1}^2}=\frac{2+x_n^2}{2x_n^2}=\frac1{x_n^2}+\frac12$。由 $\frac1{x_1^2}=1$ 得到 $\frac1{x_n^2}=1+\frac{n-1}{2}=\frac{n+1}{2}$。因此 $x_n=\sqrt{\frac2{n+1}}$。
+
+1. 由显式公式直接有 $x_n=\sqrt{\frac2{n+1}}\to0$。
+
+2. 当 $u\to0$ 时，$u-\ln(1+u)=\frac{u^2}{2}+O(u^3)$。取 $u=x_n$，则
+$\displaystyle n(x_n-\ln(1+x_n))=n\left(\frac{x_n^2}{2}+O(x_n^3)\right)=\frac n2\cdot\frac2{n+1}+O\left(n\cdot\frac1{(n+1)^{3/2}}\right)=\frac n{n+1}+O\left(\frac1{\sqrt n}\right)$。
+故 $\displaystyle\lim_{n\to\infty}n(x_n-\ln(1+x_n))=1$。
+
+\item[第 4 题] 由于 $f_1$ 和 $K$ 连续且定义域紧，存在 $A,M>0$，使得 $|f_1(x)|\le A$、$|K(x,y)|\le M$。递推还可逐步得到各 $f_n$ 连续。
+
+对 $n\ge1$ 作归纳，证明
+\[|f_n(x)|\le \frac{AM^{n-1}x^{n-1}}{(n-1)!},\qquad 0\le x\le1.\]
+$n=1$ 时结论成立。若对 $n$ 成立，则
+\[\begin{aligned}
+|f_{n+1}(x)|&\le\int_0^x |K(x,y)|\,|f_n(y)|\,dy\\
+&\le\int_0^x M\frac{AM^{n-1}y^{n-1}}{(n-1)!}\,dy
+=\frac{AM^n x^n}{n!}.
+\end{aligned}\]
+故归纳结论成立。于是对所有 $x\in[0,1]$，有 $|f_n(x)|\le AM^{n-1}/(n-1)!$，而该上界随 $n\to\infty$ 趋于 $0$。因此 $\|f_n\|_{\infty,[0,1]}\to0$，即 $\{f_n\}$ 在 $[0,1]$ 上一致收敛于 $0$。
+
+\item[第 5 题] 令 $h(x)=f(x)-g(x)$，则 $h$ 在 $[0,1]$ 上连续。反设 $h$ 在 $[0,1]$ 上处处不为零。由介值定理，$h$ 在整个区间上恒正或恒负。
+
+若 $h(x)>0$ 对所有 $x\in[0,1]$ 成立，由连续函数在紧区间上能取到最小值，存在 $\delta>0$ 使得 $h(x)\ge\delta$。利用题设关系，
+\[
+f(x_{n+1})=g(x_{n+1})+h(x_{n+1})=f(x_n)+h(x_{n+1})\ge f(x_n)+\delta.
+\]
+因此 $f(x_n)\ge f(x_1)+(n-1)\delta$，这与 $f$ 在 $[0,1]$ 上有界矛盾。
+
+若 $h(x)<0$ 对所有 $x\in[0,1]$ 成立，同理存在 $\delta>0$ 使得 $h(x)\le-\delta$。于是
+\[
+f(x_{n+1})=f(x_n)+h(x_{n+1})\le f(x_n)-\delta,
+\]
+从而 $f(x_n)\le f(x_1)-(n-1)\delta$，同样与 $f$ 有界矛盾。
+
+故反设不成立，存在 $\xi\in[0,1]$ 使得 $h(\xi)=0$，即 $f(\xi)=g(\xi)$。
+
+\item[第 6 题] 用反证法。若 $f$ 在某个 $x_0\in[a,b]$ 处不连续，则存在 $\varepsilon_0>0$，使得对每个正整数 $n$，都可取 $x_n\in[a,b]$ 满足
+\[
+|x_n-x_0|<\frac1n,\qquad |f(x_n)-f(x_0)|\ge\varepsilon_0.
+\]
+于是 $x_n\to x_0$。由于 $G$ 有界，数列 $\{f(x_n)\}$ 有界，故由 Bolzano–Weierstrass 定理存在子列 $f(x_{n_j})\to y_0$。因此
+\[
+(x_{n_j},f(x_{n_j}))\longrightarrow(x_0,y_0).
+\]
+各点 $(x_{n_j},f(x_{n_j}))$ 都属于闭集 $G$，故 $(x_0,y_0)\in G$。由 $G$ 是 $f$ 的图像，必有 $y_0=f(x_0)$。但这与 $|f(x_{n_j})-f(x_0)|\ge\varepsilon_0$ 且 $f(x_{n_j})\to f(x_0)$ 矛盾。因此 $f$ 在 $[a,b]$ 上连续。
+
+\item[第 7 题] 令 $S_n=\frac1n\sum_{j=1}^{n-1}f\left(\frac jn\right)$。单调函数在任意 $[\delta,1]$（$\delta>0$）上有界，故其无界性只能来自 $0^+$；由单调性，$f$ 在 $0^+$ 附近趋于 $+\infty$ 或 $-\infty$，因而在那里定号。广义积分收敛于是意味着 $\int_0^\eta |f(x)|\,dx$ 可任意小；取 $\eta>0$ 足够小，还可使 $|f|$ 在 $(0,\eta]$ 上单调不增。
+
+给定 $\varepsilon>0$，选取这样的 $\eta\in(0,1)$，使 $\int_0^\eta|f(x)|\,dx<\varepsilon$。令 $m_n=\lfloor n\eta\rfloor$。当 $n$ 足够大时，$m_n\ge1$，且对 $1\le j\le m_n$，由 $|f|$ 在 $(0,\eta]$ 上单调不增，
+\[
+\frac1n\left|f\left(\frac jn\right)\right|
+\le \int_{(j-1)/n}^{j/n}|f(x)|\,dx.
+\]
+因此
+\[
+\frac1n\sum_{j=1}^{m_n}\left|f\left(\frac jn\right)\right|
+\le \int_0^{m_n/n}|f(x)|\,dx
+\le \int_0^\eta|f(x)|\,dx<\varepsilon.
+\]
+
+在 $[\eta,1]$ 上，$f$ 单调且有界，故 Riemann 可积。常规 Riemann 和收敛给出
+\[
+\frac1n\sum_{j=m_n+1}^{n-1}f\left(\frac jn\right)\longrightarrow\int_\eta^1 f(x)\,dx.
+\]
+这里起始网格点与 $\eta$ 的距离不超过 $1/n$，且省略末端点 $j=n$ 只改变一个 $f(1)/n$ 项；由于 $f$ 在 $\eta$ 附近及 $[\eta,1]$ 上有界，这些端点差异均趋于 $0$。
+
+结合初段和的估计以及 $\left|\int_0^\eta f(x)\,dx\right|\le\int_0^\eta|f(x)|\,dx$，可得
+\[
+\limsup_{n\to\infty}\left|S_n-\int_0^1f(x)\,dx\right|
+\le 2\int_0^\eta|f(x)|\,dx<2\varepsilon.
+\]
+由 $\varepsilon$ 任意，$S_n\to\int_0^1f(x)\,dx$。换回 $j=k-1$，即得题设结论。
+
+\item[第 8 题] 令 $h(x)=f(x)-x$，则 $h'(x)=f'(x)-1\to0\ (x\to+\infty)$。由题设，
+\[
+h(x+1)-h(x)=f(x+1)-f(x)-1=f'(x)-1=h'(x).
+\]
+右端连续，因此 $h'$ 连续。令 $p(x)=h'(x)$，由微积分基本定理可得
+\[
+p(x)=h(x+1)-h(x)=\int_x^{x+1}h'(t)\,dt=\int_x^{x+1}p(t)\,dt,
+\]
+且 $p(x)\to0\ (x\to+\infty)$。
+
+若存在 $x_0$ 使 $p(x_0)>0$，则 $p$ 在半直线 $[x_0,+\infty)$ 上能取到正的最大值 $M$：这是因为 $p$ 连续且趋于 $0$，而 $p(x_0)>0$。设最大值在 $x_1\ge x_0$ 处取得。由 $p(t)\le M$ 及
+\[
+M=p(x_1)=\int_{x_1}^{x_1+1}p(t)\,dt
+\]
+可知 $p(t)=M$ 对所有 $t\in[x_1,x_1+1]$ 成立。特别地，$p(x_1+1)=M$；重复这一论证，得到 $p(t)=M$ 对所有 $t\ge x_1$ 成立，与 $p(t)\to0$ 矛盾。因此 $p$ 处处不为正。
+
+同理，若存在 $x_0$ 使 $p(x_0)<0$，则 $p$ 在 $[x_0,+\infty)$ 上能取到负的最小值 $m$。利用 $p(t)\ge m$ 和 $p(x)=\int_x^{x+1}p(t)\,dt$，可推出 $p(t)=m$ 对所有足够大的 $t$ 成立，也与 $p(t)\to0$ 矛盾。因此 $p$ 处处不为负。于是 $p\equiv0$，即 $h'\equiv0$，故 $h$ 为常数。存在常数 $C$ 使得 $f(x)=x+C$。
+
+\item[第 9 题] 当 $t=0$ 时，除端点 $x=0$ 外被积函数为 0；将该端点处的值取为 0，不影响积分，故 $g(0)=0$。
+
+先证充分性。设 $f(0)=0$。任给 $\varepsilon>0$，由 $f$ 在 0 处连续，取 $\eta\in(0,1)$，使得 $0\le x\le\eta$ 时 $|f(x)|<\varepsilon$。令 $M=\max_{0\le x\le1}|f(x)|$。对 $t\ne0$，
+$\displaystyle |g(t)|\le\varepsilon\int_0^\eta\frac{|t|}{x^2+t^2}\,dx+M|t|\int_\eta^1\frac{dx}{x^2}\le\frac{\pi\varepsilon}{2}+\frac{M|t|}{\eta}.$
+故 $\limsup_{t\to0}|g(t)|\le\pi\varepsilon/2$。令 $\varepsilon\to0$，得 $g(t)\to0=g(0)$，所以 $g$ 在 0 处连续。
+
+再证必要性。设 $a=f(0)\ne0$。任给 $\varepsilon>0$，由连续性取 $\eta\in(0,1)$，使得 $|f(x)-a|<\varepsilon$ 对 $0\le x\le\eta$ 成立。令 $t\to0^+$。尾积分满足
+$\displaystyle \left|\int_\eta^1\frac{tf(x)}{x^2+t^2}\,dx\right|\le Mt\int_\eta^1\frac{dx}{x^2}\longrightarrow0.$
+而在 $[0,\eta]$ 上，常数项积分为 $\displaystyle a\int_0^\eta\frac{t}{x^2+t^2}\,dx=a\arctan\frac{\eta}{t}\longrightarrow\frac{a\pi}{2}$；误差项绝对值不超过 $\displaystyle\varepsilon\int_0^\eta\frac{t}{x^2+t^2}\,dx\le\frac{\varepsilon\pi}{2}$。由于 $\varepsilon$ 任意，得到 $\displaystyle\lim_{t\to0^+}g(t)=\frac{a\pi}{2}\ne0=g(0)$。因此若 $g$ 在 0 处连续，必有 $f(0)=0$。
+\end{description}
+\end{document}

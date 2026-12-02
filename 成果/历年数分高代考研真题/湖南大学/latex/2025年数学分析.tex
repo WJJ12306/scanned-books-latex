@@ -1,0 +1,97 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 \(x_1=1,\quad x_{n+1}=\sqrt{5x_n}\)。证明：\(\{x_n\}\) 收敛并求其极限。
+
+\item[第 2 题] 已知 \(\{a_n\}\) 是无界数列，但不是无穷大量。证明：\(\{a_n\}\) 存在两个子列，一个是收敛数列，另一个是无穷大量。
+
+\item[第 3 题] 设 \(f(x)\) 是 \(\mathbb R\) 上的连续函数，若 \(\lim_{|x|\to+\infty}f(x)=+\infty\)，证明：存在 \(x_0\in\mathbb R\)，使得 \(f(x)\) 可以取到 \(\inf_{x\in\mathbb R}f(x)\)。
+
+\item[第 4 题] 解答如下问题：（1）若 \(0<\eta<1\)，证明：\(f(x)=\sin\frac{1}{x^2}\) 在 \((\eta,1)\) 上一致连续。（2）证明：\(f(x)=\sin\frac{1}{x^2}\) 在 \((0,1)\) 上不一致连续。
+
+\item[第 5 题] 讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{n^p}\quad(p\in\mathbb R)\) 的敛散性。
+
+\item[第 6 题] 设 \(f(x)\) 在 \((a,b)\) 上可导，任取 \(x_1,x_2\in(a,b)\)，满足 \(f'(x_1)f'(x_2)<0\)。证明：至少存在一点 \(\xi\) 介于 \(x_1,x_2\) 之间，使得 \(f'(\xi)=0\)。
+
+\item[第 7 题] 解答如下问题：（1）OCR 修正：题面右端应为 \((b-a)^{n+1}\)。证明：\(\displaystyle\int_a^b\left|x-\frac{a+b}{2}\right|^n\,dx=\frac{(b-a)^{n+1}}{2^n(n+1)}\)。（2）已知 \(\displaystyle\int_0^1x^nf(x)\,dx=1,\quad\int_0^1x^kf(x)\,dx=0\quad(k=0,1,2,\ldots,n-1)\)。证明：\(\displaystyle\max_{x\in[0,1]}|f(x)|\ge2^n(n+1)\)。
+
+\item[第 8 题] 证明：当\(x\to a\)时，\(f(x,y)\)一致收敛于\(\varphi(y)\)的充要条件是：对任意满足\(x_n\to a\)、从某项起\(x_n\ne a\)，且\(f(x_n,y)\)对所有\(y\in E\)有定义的数列\(\{x_n\}\)，\(f(x_n,y)\)关于\(y\in E\)一致收敛于\(\varphi(y)\)。
+
+\item[第 9 题] 计算 \(\displaystyle I=\iint_{\Sigma}4xz\,dy\,dz-2yz\,dz\,dx+(1-z^2)\,dx\,dy\)。其中 \(\Sigma\) 由 \(yz\) 平面内的曲线 \(z=e^y,\ 0\le y\le a\) 绕 \(z\) 轴旋转一周生成的曲面，取下侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(x_1=1\in(0,5)\)。若 \(0<x_n<5\)，则 \(x_{n+1}=\sqrt{5x_n}>0\)，且 \(x_{n+1}<5\)。又因两边均为正数，\(x_{n+1}>x_n\) 等价于 \(5x_n>x_n^2\)，也就是 \(x_n<5\)。因此归纳可得，对所有 \(n\)，都有 \(0<x_n<5\) 且 \(x_{n+1}>x_n\)。数列单调递增且有上界 5，故收敛。设其极限为 \(L\)，由递推关系及连续性，\(L=\sqrt{5L}\)。由于 \(x_n\ge x_1=1\)，故 \(L\ge1\)，从而 \(L^2=5L\) 且 \(L>0\)，所以 \(L=5\)。因此 \(\displaystyle\lim_{n\to\infty}x_n=5\)。
+
+\item[第 2 题] 由于数列 \(\{a_n\}\) 无界，而任意有限个数构成的前缀有界，所以每个尾段都无界。递归地选取指标 \(n_k>n_{k-1}\)，使得 \(|a_{n_k}|>k\)（首项直接选取满足条件的指标）。于是 \(|a_{n_k}|\to +\infty\)，故 \(\{a_{n_k}\}\) 是无穷大量子列。
+
+数列不是无穷大量，按定义，存在常数 \(M>0\)，使得对任意正整数 \(N\)，都存在 \(n\ge N\) 满足 \(|a_n|\le M\)。因此可以递归选取严格递增指标 \(m_k\)，使得 \(|a_{m_k}|\le M\)。子列 \(\{a_{m_k}\}\) 有界，由 Bolzano–Weierstrass 定理，它有一个收敛子列；该收敛子列也是原数列的子列。故原数列既有一个无穷大量子列，也有一个收敛子列。
+
+\item[第 3 题] 由 \(\lim_{|x|\to+\infty}f(x)=+\infty\)，可取 \(R>0\)，使得当 \(|x|\ge R\) 时，\(f(x)>f(0)+1\)。函数 \(f\) 在紧区间 \([-R,R]\) 上连续，故存在 \(x_0\in[-R,R]\)，使得 \(f(x_0)=\min_{x\in[-R,R]}f(x)\)。由于 \(0\in[-R,R]\)，有 \(f(x_0)\le f(0)\)。而当 \(|x|\ge R\) 时，\(f(x)>f(0)+1>f(0)\ge f(x_0)\)。因此，区间外的函数值都大于 \(f(x_0)\)，而区间内 \(f(x)\ge f(x_0)\)，故 \(f(x_0)=\inf_{x\in\mathbb R}f(x)\)。
+
+\item[第 4 题] （1）在 \((\eta,1)\) 上，\(f\) 可导，且
+\[
+f'(x)=-\frac{2}{x^3}\cos\frac{1}{x^2},\qquad |f'(x)|\le \frac{2}{\eta^3}.
+\]
+由拉格朗日中值定理，对任意 \(x,y\in(\eta,1)\)，有
+\[
+|f(x)-f(y)|\le \frac{2}{\eta^3}|x-y|.
+\]
+因此 \(f\) 在 \((\eta,1)\) 上一致连续。
+
+
+（2）取
+\[
+x_n=\frac{1}{\sqrt{2\pi n+\pi/2}},\qquad y_n=\frac{1}{\sqrt{2\pi n+3\pi/2}}.
+\]
+当 \(n\) 足够大时，\(x_n,y_n\in(0,1)\)，且 \(x_n\to0\)、\(y_n\to0\)，故 \(|x_n-y_n|\to0\)。另一方面，
+\[
+f(x_n)=1,\qquad f(y_n)=-1,
+\]
+所以 \(|f(x_n)-f(y_n)|=2\) 对所有这些 \(n\) 都成立。这与一致连续性要求 \(|x_n-y_n|\to0\) 时 \(|f(x_n)-f(y_n)|\to0\) 矛盾。因此 \(f\) 在 \((0,1)\) 上不一致连续。
+
+\item[第 5 题] 若 \(x\in\pi\mathbb Z\)，则 \(\sin nx=0\) 对所有 \(n\) 成立，级数恒为零，对任意 \(p\in\mathbb R\) 均收敛。以下设 \(x\notin\pi\mathbb Z\)。
+
+此时 \(\sin nx\not\to0\)：若 \(\sin nx\to0\)，则 \(e^{i2nx}=1-2\sin^2(nx)+i\,2\sin(nx)\cos(nx)\to1\)，从而 \(e^{i2x}=\lim_{n\to\infty}e^{i2(n+1)x}/e^{i2nx}=1\)，与 \(x\notin\pi\mathbb Z\) 矛盾。因此存在 \(\varepsilon>0\)，使得无穷多个 \(n\) 满足 \(|\sin nx|\ge\varepsilon\)。若 \(p\le0\)，则这些 \(n\) 上 \(|\sin nx|/n^p\ge\varepsilon\)，一般项不趋于零，级数发散。
+
+若 \(p>0\)，\(n^{-p}\) 单调趋于零。又因 \(x\notin2\pi\mathbb Z\)，几何和公式表明 \(\sum_{n=1}^{N}\sin nx\) 有界，故由 Dirichlet 判别法，原级数收敛。
+
+再判断绝对收敛。若 \(p>1\)，由 \(|\sin nx|/n^p\le1/n^p\)，绝对收敛。若 \(0<p\le1\)，注意到 \(x\notin\pi\mathbb Z\)，故 \(\sum_{n=N}^{2N-1}\cos(2nx)\) 关于 \(N\) 有界，并且
+\[
+\sum_{n=N}^{2N-1}\sin^2(nx)=\frac N2-\frac12\sum_{n=N}^{2N-1}\cos(2nx)\ge cN
+\]
+对充分大的 \(N\) 成立，其中 \(c>0\)。利用 \(|\sin(nx)|\ge\sin^2(nx)\)，得到
+\[
+\sum_{n=N}^{2N-1}\frac{|\sin nx|}{n^p}\ge(2N)^{-p}\sum_{n=N}^{2N-1}\sin^2(nx)\ge c' N^{1-p},
+\]
+其中 \(c'>0\)。取 \(N=2^k\)，这些区间两两不交；当 \(0<p<1\) 时块和下界不趋于零，当 \(p=1\) 时块和始终有正下界。因此绝对值级数发散。
+
+综上：\(x\in\pi\mathbb Z\) 时任意 \(p\) 均收敛；\(x\notin\pi\mathbb Z\) 时，\(p\le0\) 发散，\(0<p\le1\) 条件收敛，\(p>1\) 绝对收敛。
+
+\item[第 6 题] 由条件知 \(f'(x_1)\) 与 \(f'(x_2)\) 异号，故 \(x_1\ne x_2\)。不妨设 \(x_1<x_2\)。
+
+若 \(f'(x_1)<0<f'(x_2)\)，由导数定义，取充分小的 \(h>0\)，有 \(f(x_1+h)<f(x_1)\) 且 \(f(x_2-h)<f(x_2)\)。函数 \(f\) 在 \([x_1,x_2]\) 上连续，故取得最小值；上述不等式表明最小值不能在两个端点取得，因此在某个 \(\xi\in(x_1,x_2)\) 处取得。由 Fermat 定理，\(f'(\xi)=0\)。
+
+若 \(f'(x_1)>0>f'(x_2)\)，同理可知最大值在某个内点 \(\xi\in(x_1,x_2)\) 处取得，再由 Fermat 定理得 \(f'(\xi)=0\)。因此结论成立。
+
+\item[第 7 题] （1）设中点为 \(m=\frac{a+b}{2}\)，并按通常约定取 \(a<b\)。利用对称性及变量代换，\[\int_a^b\left|x-m\right|^n\,dx=2\int_0^{(b-a)/2}t^n\,dt=\frac{(b-a)^{n+1}}{2^n(n+1)}.\]（2）设题中所写的最大值存在，并记 \(M=\max_{x\in[0,1]}|f(x)|\)（例如，若 \(f\) 连续，则最大值存在）。由二项式展开，\[\left(x-\frac12\right)^n=x^n+\sum_{k=0}^{n-1}\binom{n}{k}\left(-\frac12\right)^{n-k}x^k.\]结合矩条件可得 \(\int_0^1(x-\frac12)^n f(x)\,dx=1\)。于是\[1=\left|\int_0^1\left(x-\frac12\right)^n f(x)\,dx\right|\le M\int_0^1\left|x-\frac12\right|^n\,dx=\frac{M}{2^n(n+1)},\]其中最后一步由（1）取 \(a=0,b=1\)。因此 \(M\ge 2^n(n+1)\)。若不假设最大值存在，则同一论证对 \(\sup_{x\in[0,1]}|f(x)|\) 给出相同下界。
+
+\item[第 8 题] 记\(f(x,y)\)关于\(y\in E\)在\(x\to a\)时一致收敛于\(\varphi(y)\)，意为：对任意\(\varepsilon>0\)，存在\(\delta>0\)，使得当\(x\)在定义域内且\(0<|x-a|<\delta\)时，对每个\(y\in E\)都有\(|f(x,y)-\varphi(y)|<\varepsilon\)。先证必要性。设该一致收敛成立，取任意满足题设条件的数列\(\{x_n\}\)。给定\(\varepsilon>0\)，由一致收敛性取相应的\(\delta>0\)。因\(x_n\to a\)且从某项起\(x_n\ne a\)，当\(n\)充分大时有\(0<|x_n-a|<\delta\)，故对所有\(y\in E\)，\(|f(x_n,y)-\varphi(y)|<\varepsilon\)。因此\(f(x_n,y)\)关于\(y\in E\)一致收敛于\(\varphi(y)\)。再证充分性。反设\(f(x,y)\)在\(x\to a\)时不关于\(y\in E\)一致收敛于\(\varphi(y)\)。则存在\(\varepsilon_0>0\)，使得对每个正整数\(n\)，都存在定义域内的\(x_n\)及\(y_n\in E\)，满足\(0<|x_n-a|<1/n\)且\(|f(x_n,y_n)-\varphi(y_n)|\ge\varepsilon_0\)。于是\(x_n\to a\)，且每项都避开\(a\)。按假设，\(f(x_n,y)\)关于\(y\in E\)一致收敛于\(\varphi(y)\)。取误差界\(\varepsilon_0/2\)，则当\(n\)充分大时，对所有\(y\in E\)均有\(|f(x_n,y)-\varphi(y)|<\varepsilon_0/2\)，这与在\(y=y_n\)处误差至少为\(\varepsilon_0\)矛盾。故一致收敛成立。
+
+\item[第 9 题] 令 \(\rho=y\)，参数化曲面为 \(\mathbf r(\rho,\theta)=(\rho\cos\theta,\rho\sin\theta,e^\rho)\)，其中 \(0\le\rho\le a\)、\(0\le\theta\le2\pi\)。有 \(\mathbf r_\rho\times\mathbf r_\theta=(-\rho e^\rho\cos\theta,-\rho e^\rho\sin\theta,\rho)\)，其 \(z\) 分量为正，故下侧的有向面积元为 \(\mathbf n\,dS=(\rho e^\rho\cos\theta,\rho e^\rho\sin\theta,-\rho)\,d\rho\,d\theta\)。令 \(\mathbf F=(4xz,-2yz,1-z^2)\)。代入曲面参数后，\(\mathbf F\cdot\mathbf n=4\rho^2e^{2\rho}\cos^2\theta-2\rho^2e^{2\rho}\sin^2\theta+\rho(e^{2\rho}-1)\)。因此 \(I=2\pi\int_0^a[\rho^2e^{2\rho}+\rho(e^{2\rho}-1)]\,d\rho\)。由于 \(\rho^2e^{2\rho}+\rho e^{2\rho}=\frac{d}{d\rho}(\frac{\rho^2}{2}e^{2\rho})\)，故 \(I=2\pi[\frac{\rho^2}{2}(e^{2\rho}-1)]_0^a=\pi a^2(e^{2a}-1)\)。
+\end{description}
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 同济大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $\alpha,\beta$ 为正实数，证明 $\displaystyle\lim_{n\to\infty}\left(1+\frac{\alpha+i\beta}{n}\right)^n=e^\alpha(\cos\beta+i\sin\beta)$。
+
+\item[第 2 题] 证明：存在 $f(x)\in C^1(\mathbb R)$，满足 $f(x)$ 在 $(-\infty,1)$ 上恒为 $0$，在 $(2,+\infty)$ 上恒为 $1$。
+
+\item[第 3 题] 设 $f$ 在 $\mathbb R$ 上二阶可微，证明：对任意 $a,b\in\mathbb R$，$t\in(0,1)$，存在 $\xi\in\mathbb R$，满足 $f((1-t)a+tb)=(1-t)f(a)+tf(b)-\frac{f''(\xi)}2t(1-t)(b-a)^2$。
+
+\item[第 4 题] 设 $\alpha>0$，讨论 $\displaystyle\lim_{x\to0}\frac{\frac1{\sqrt\pi}\int_0^{+\infty}e^{-t^2}\cos(2xt)\,dt-\frac12}{|x|^\alpha}$ 的敛散性及极限。
+
+\item[第 5 题] 设 $u_n(x)\in R[0,1]$，且级数 $\sum_{n=1}^{\infty}u_n(x)$ 的部分和函数列一致有界。令 $v_n(x)=\int_0^1u_n(t)\sqrt{x+t}\,dt$。(1) 证明：$v_n(x)\in C^1(0,1)$。(2) 证明：若 $\sum_{n=1}^{\infty}v_n(x)$ 收敛于 $S(x)$，则 $S(x)\in C^0(0,1)$。
+
+\item[第 6 题] 设 $f,g\in C^0(\mathbb R^2)$，且当 $x\ne0$ 时成立 $f(x)=g(x)\sin\frac1{\|x\|}$。若 $f$ 在原点可微，求 $df(0)$，并分析 $g$ 在原点的可微性。
+
+\item[第 7 题] 判断 $\displaystyle\iint_{x+y\ge1}\frac{\sin x\sin y}{(x+y)^3}\,dx\,dy$ 的敛散性。
+
+\item[第 8 题] 曲线 $L$ 是 $x^2+y^2+z^2=8$ 与 $x^2+y^2=2z$ 的交线，且从 $z$ 轴正向往坐标原点看去取逆时针方向。计算 $I=\displaystyle\int_L|\sqrt3y-x|\,dx+3y\,dy-2z\,dz$。
+
+\item[第 9 题] 设 $f(x)$ 在 $x_0$ 的某邻域上可展开为收敛到 $f(x)$ 的关于 $x-x_0$ 的幂级数，则称 $f$ 在 $x_0$ 解析；若 $f$ 在开区间 $I$ 上点点解析，则称 $f$ 在 $I$ 上解析。(1) 若 $f,g$ 都为区间 $I$ 上的实解析函数，且 $E=\{x\in I:f(x)=g(x)\}$ 在 $I$ 上有聚点，证明：$f\equiv g$。(2) 设 $f,g$ 为 $\mathbb R$ 上的实解析函数，$w(f,g)=\det\begin{pmatrix}f&g\\f'&g'\end{pmatrix}$ 为 Wronski 行列式，证明：$w(f,g)=0$ 当且仅当 $f,g$ 线性相关。(3) 若 $f,g\in C^\infty(\mathbb R)$，第 (2) 问结论是否成立？说明理由。
+
+\item[第 10 题] 设 $P(x,y),Q(x,y)$ 为单连通区域 $\Omega$ 上的 $C^1$ 函数，且 $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$ 在 $\Omega$ 上成立。证明：曲线积分 $\displaystyle\int_LP\,dx+Q\,dy$ 与路径无关，其中 $L$ 为 $\Omega$ 中的分段光滑曲线。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 $z=\alpha+i\beta$。当 $n$ 充分大时，$|z/n|<1$，可用复对数的泰勒展开：
+\[
+\log\left(1+\frac zn\right)=\frac zn+O\left(\frac1{n^2}\right).
+\]
+这里取在 $1$ 附近的复对数分支。因此
+\[
+n\log\left(1+\frac zn\right)=z+O\left(\frac1n\right)\longrightarrow z.
+\]
+于是
+\[
+\left(1+\frac{\alpha+i\beta}{n}\right)^n
+=\exp\left(n\log\left(1+\frac zn\right)\right)
+\longrightarrow e^z=e^\alpha(\cos\beta+i\sin\beta),
+\]
+即得所证。
+
+\item[第 2 题] 令
+\[
+\eta(t)=\begin{cases}0,&t\le 0,\\ e^{-1/t},&t>0.\end{cases}
+\]
+这是 \(C^\infty(\mathbb R)\) 函数：在 \(t=0\) 处，右侧各阶导数均为 \(e^{-1/t}\) 乘以 \(1/t\) 的多项式，故都趋于 \(0\)，与左侧各阶导数相接。定义
+\[
+f(x)=\frac{\eta(x-1)}{\eta(x-1)+\eta(2-x)}.
+\]
+分母处处为正：若 \(x\le 1\)，则 \(\eta(2-x)>0\)；若 \(x\ge 2\)，则 \(\eta(x-1)>0\)；若 \(1<x<2\)，两项均为正。因此 \(f\in C^\infty(\mathbb R)\subset C^1(\mathbb R)\)。当 \(x\le 1\) 时分子为零，故 \(f(x)=0\)；当 \(x\ge 2\) 时 \(\eta(2-x)=0\)，故 \(f(x)=1\)。这满足题目要求。
+
+\item[第 3 题] 若 $a=b$，则 $c=(1-t)a+tb=a$，等式直接成立。以下设 $a\ne b$，记 $c=(1-t)a+tb$，故 $c$ 严格位于 $a,b$ 之间。令 $L(x)$ 为过 $(a,f(a))$、$(b,f(b))$ 的一次函数，则 $L(c)=(1-t)f(a)+tf(b)$。设 $h(x)=f(x)-L(x)$，于是 $h(a)=h(b)=0$，且只需证明 $h(c)=-\frac{f''(\xi)}2t(1-t)(b-a)^2$。取 $\lambda=\frac{h(c)}{(c-a)(c-b)}$，并令 $H(x)=h(x)-\lambda(x-a)(x-b)$。有 $H(a)=H(c)=H(b)=0$。将这三个点按大小排列，连续两次应用 Rolle 定理，可得某个严格位于 $a,b$ 之间的 $\xi$ 满足 $H''(\xi)=0$。又 $H''(x)=h''(x)-2\lambda=f''(x)-2\lambda$，故 $\lambda=\frac{f''(\xi)}2$。因此 $h(c)=\frac{f''(\xi)}2(c-a)(c-b)=-\frac{f''(\xi)}2t(1-t)(b-a)^2$，代入 $h(c)=f(c)-L(c)$ 即得所证。
+
+\item[第 4 题] 由高斯积分的 Fourier 变换公式
+\[\int_{-\infty}^{+\infty}e^{-t^2}e^{2ixt}\,dt=\sqrt\pi e^{-x^2},\]
+取实部并利用被积函数的偶性，得
+\[\int_0^{+\infty}e^{-t^2}\cos(2xt)\,dt=\frac{\sqrt\pi}{2}e^{-x^2}.\]
+故原式的分子为 $\frac12(e^{-x^2}-1)$。当 $x\to0$ 时，$e^{-x^2}-1=-x^2+O(x^4)$，所以
+\[\frac{\frac1{\sqrt\pi}\int_0^{+\infty}e^{-t^2}\cos(2xt)\,dt-\frac12}{|x|^\alpha}=-\frac12|x|^{2-\alpha}+O(|x|^{4-\alpha}).\]
+因此，$0<\alpha<2$ 时极限为 $0$；$\alpha=2$ 时极限为 $-\frac12$；$\alpha>2$ 时趋于 $-\infty$，故无有限极限。
+
+\item[第 5 题] (1) 固定 $n$。由于 $u_n$ 在 $[0,1]$ 上黎曼可积，故有界，记 $|u_n(t)|\le M_n$。任取 $x_0\in(0,1)$，取 $[a,b]\subset(0,1)$ 为包含 $x_0$ 的邻域。函数 $\sqrt{x+t}$ 关于 $x$ 的偏导 $1/(2\sqrt{x+t})$ 在 $[a,b]\times[0,1]$ 上连续，因而关于 $t$ 一致连续。差商因此一致趋于该偏导，可在积分号下求导：
+\[v_n'(x)=\frac12\int_0^1\frac{u_n(t)}{\sqrt{x+t}}\,dt,\qquad x\in(0,1).\]
+同样，由偏导核关于 $t$ 一致连续，右端随 $x$ 连续变化，故 $v_n'\in C(0,1)$，从而 $v_n\in C^1(0,1)$。
+
+
+(2) 令 $U_N(t)=\sum_{n=1}^N u_n(t)$，由题设存在 $C>0$ 使得 $|U_N(t)|\le C$ 对所有 $N$ 和 $t\in[0,1]$ 成立。记 $S_N(x)=\sum_{n=1}^N v_n(x)$，则
+\[S_N(x)=\int_0^1 U_N(t)\sqrt{x+t}\,dt,\qquad S_N'(x)=\frac12\int_0^1\frac{U_N(t)}{\sqrt{x+t}}\,dt.\]
+任取紧区间 $[a,b]\subset(0,1)$，对 $x\in[a,b]$ 有 $|S_N'(x)|\le C/(2\sqrt a)$，与 $N$ 无关。因此在该区间上，$S_N$ 一致 Lipschitz。又 $S_N(x)\to S(x)$ 对每个 $x\in(0,1)$ 成立。对任意 $x_0\in(0,1)$，选取包含 $x_0$ 的紧邻域 $[a,b]\subset(0,1)$；对其中的 $x$，令 $N\to\infty$ 于 Lipschitz 不等式，得
+\[|S(x)-S(x_0)|\le \frac{C}{2\sqrt a}|x-x_0|.\]
+故 $S$ 在 $x_0$ 连续。因 $x_0$ 任意，$S\in C^0(0,1)$。
+
+\item[第 6 题] 先确定原点处的函数值。若 $g(0)=c\ne0$，由 $g$ 的连续性，沿 $x=\frac{e_1}{\pi/2+2\pi n}$ 与 $x=\frac{e_1}{3\pi/2+2\pi n}$ 两列趋于原点的点，$f(x)$ 分别趋于 $c$ 与 $-c$，这与 $f$ 在原点连续矛盾。因此 $g(0)=0$。再由 $g(x)\to0$ 及 $|\sin(1/\|x\|)|\le1$，得 $f(x)\to0$，故 $f(0)=0$。
+
+设 $L=df(0)$。任取单位向量 $u$，令 $r_k=1/(k\pi)$。此时 $f(r_ku)=0$，而可微性给出 $f(r_ku)=r_kL(u)+o(r_k)$。除以 $r_k$ 并令 $k\to\infty$，得 $L(u)=0$。单位向量任意，故 $\boxed{df(0)=0}$。
+
+若 $g$ 在原点可微，设 $A=dg(0)$。对任意单位向量 $u$，取 $\rho_n=1/(\pi/2+2\pi n)$，于是 $\sin(1/\rho_n)=1$。由 $df(0)=0$，有 $f(\rho_nu)=o(\rho_n)$；又 $f(\rho_nu)=g(\rho_nu)$，所以 $g(\rho_nu)=o(\rho_n)$。另一方面，$g(\rho_nu)=\rho_n A(u)+o(\rho_n)$，从而 $A(u)=0$。因此若 $g$ 可微，必有 $\boxed{dg(0)=0}$。
+
+但 $g$ 不一定可微。令 $r_k=1/(k\pi)$。在每个 $r_k$ 周围取两两不交的小区间 $I_k$，使 $|\sin(1/r)|\le1/k$ 对 $r\in I_k$ 成立，并让这些区间之间留有间隙。取连续的尖峰函数 $\phi_k$，支集包含于 $I_k$，满足 $0\le\phi_k\le1$ 且 $\phi_k(r_k)=1$。令 $\phi=\sum_k\phi_k$（在 $r>0$ 局部有限），并定义 $g(x)=\|x\|\phi(\|x\|)$（$x\ne0$），$g(0)=0$。因 $\phi$ 有界，$g$ 在原点连续；且 $g(r_ke_1)/r_k=1$，而沿趋于零的间隙点 $s_j$ 有 $g(s_je_1)/s_j=0$，故 $g$ 在原点不可微。相应地定义 $f(x)=g(x)\sin(1/\|x\|)$（$x\ne0$），$f(0)=0$。在 $r=\|x\|\in I_k$ 时，$|f(x)|/\|x\|\le1/k$；在这些区间外该比值为零。因此 $|f(x)|/\|x\|\to0$，即 $f$ 在原点可微且 $df(0)=0$。综上，已知条件必推出 $df(0)=0$；若 $g$ 可微则 $dg(0)=0$，但 $g$ 可以不可微。
+
+\item[第 7 题] 令 $u=x+y$、$v=x-y$，则 $x=(u+v)/2$、$y=(u-v)/2$，且 $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac12$。区域变为 $u\ge1$、$v\in\mathbb R$，并有 $\sin x\sin y=\frac{\cos v-\cos u}{2}$。因此形式上变为
+\[
+\frac14\int_1^{\infty}\int_{-\infty}^{\infty}\frac{\cos v-\cos u}{u^3}\,dv\,du.
+\]
+对任意固定的 $u$ 满足 $\cos u\ne0$，截断内层积分为
+\[
+\int_{-R}^{R}\frac{\cos v-\cos u}{u^3}\,dv=\frac{2\sin R-2R\cos u}{u^3},
+\]
+当 $R\to\infty$ 时不收敛。也可取 $1<A<\pi/2$，在 $1\le u\le A$ 上积分得
+\[
+\frac12\sin R\int_1^A\frac{du}{u^3}-\frac R2\int_1^A\frac{\cos u}{u^3}\,du.
+\]
+第一项有界，第二项因 $\int_1^A\cos u/u^3\,du>0$ 而线性发散。这表明内层广义积分不收敛，故该广义二重积分发散。
+
+\item[第 8 题] 由 $x^2+y^2=2z$ 代入球面方程，得 $z^2+2z-8=0$。虽然方程的根为 $2,-4$，但 $x^2+y^2=2z\ge 0$，故只能取 $z=2$，进而 $x^2+y^2=4$。因此 $L$ 是平面 $z=2$ 上半径为 $2$ 的圆。按题设方向参数化为 $x=2\cos t$、$y=2\sin t$、$z=2$，$0\le t\le 2\pi$。于是 $dx=-2\sin t\,dt$、$dy=2\cos t\,dt$、$dz=0$，且 $\sqrt3y-x=4\sin(t-\frac\pi6)$。所以
+\[
+I=-8\int_0^{2\pi}|\sin(t-\tfrac\pi6)|\sin t\,dt+12\int_0^{2\pi}\sin t\cos t\,dt.
+\]
+第二项为零。令 $u=t-\frac\pi6$；利用被积函数的 $2\pi$ 周期性，可将第一项中的积分区间平移为 $[0,2\pi]$。又
+\[
+\int_0^{2\pi}|\sin u|\sin u\,du=0,\qquad
+\int_0^{2\pi}|\sin u|\cos u\,du=0,
+\]
+其中第二个等式也可由原函数 $\frac12\sin u\,|\sin u|$ 得出。由 $\sin(u+\frac\pi6)=\frac{\sqrt3}{2}\sin u+\frac12\cos u$，第一项亦为零。因此 $\boxed{I=0}$。
+
+\item[第 9 题] (1) 令 $h=f-g$。在聚点 $c\in I$ 处，$h$ 有收敛幂级数展开 $h(x)=\sum_{n=0}^{\infty}a_n(x-c)^n$。若并非所有系数为零，取最小的 $m$ 使 $a_m\ne0$，则 $h(x)=(x-c)^m\bigl(a_m+\sum_{n=m+1}^{\infty}a_n(x-c)^{n-m}\bigr)$。括号内函数在 $c$ 处的值为 $a_m\ne0$，故在 $c$ 的某邻域不为零；于是 $c$ 附近除 $c$ 外没有其他零点，与零点在 $c$ 聚集矛盾。因此 $h$ 在 $c$ 的某邻域恒为零。令 $A=\{x\in I:h\text{ 在 }x\text{ 的某邻域恒为零}\}$。则 $A$ 非空且在 $I$ 中开。若 $x_j\in A$ 且 $x_j\to x\in I$，则若有无限多个不同的 $x_j$，它们是 $h$ 趋于 $x$ 的零点，以上幂级数论证表明 $h$ 在 $x$ 的某邻域恒为零；若不然，收敛序列最终等于其极限，亦有 $x\in A$。故 $A$ 闭。区间 $I$ 连通，所以 $A=I$，即 $f\equiv g$。
+
+(2) 若 $f,g$ 线性相关，则存在不全为零的常数 $a,b$ 使 $af+bg\equiv0$。对该恒等式求导，得到两列 $(f,f')^T$ 与 $(g,g')^T$ 线性相关，故 $w(f,g)\equiv0$。反之，若 $w(f,g)\equiv0$ 且 $f\equiv0$，则 $f,g$ 线性相关。若 $f\not\equiv0$，取 $x_0$ 使 $f(x_0)\ne0$；在其某邻域内 $f\ne0$，且 $\left(\frac gf\right)'=\frac{fg'-f'g}{f^2}=0$，故该邻域内 $g=Cf$，其中 $C$ 为常数。因此解析函数 $g-Cf$ 在开区间上为零，由 (1) 得 $g-Cf\equiv0$ 于 $\mathbb R$，所以 $f,g$ 线性相关。
+
+(3) $C^\infty$ 情形结论不成立。令 $f(x)=\begin{cases}e^{-1/x^2},&x>0,\\0,&x\le0,\end{cases}$，$g(x)=\begin{cases}0,&x\ge0,\\e^{-1/x^2},&x<0.\end{cases}$。两函数均为 $C^\infty(\mathbb R)$：在 $0$ 处各阶导数均为零，因为侧边导数是 $e^{-1/x^2}$ 乘以 $1/x$ 的多项式，趋于零。对 $x>0$ 有 $g=g'=0$，对 $x<0$ 有 $f=f'=0$，在 $x=0$ 两者及其导数均为零，故 $w(f,g)\equiv0$。但若 $af+bg\equiv0$，在 $x>0$ 可得 $a=0$，在 $x<0$ 可得 $b=0$；所以它们线性无关。
+
+\item[第 10 题] 任取闭合分段光滑曲线 C，记其绕数为 \(n_C(x,y)\)。由于 \(\Omega\) 单连通，C 可在 \(\Omega\) 内连续收缩为一点；因此对每个 (x,y)\(\notin\)\(\Omega\)，收缩过程避开该点，绕数 \(n_C(x,y)=0\)。由带绕数的广义 Green 公式，
+
+\(\oint_C P\,dx+Q\,dy=\iint_\Omega n_C(x,y)\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\,dx\,dy=0\).
+
+最后一个等号由题设条件得到。若 \(L_1\)、\(L_2\) 是 \(\Omega\) 中连接同一对端点的分段光滑曲线，则 \(L_1\) 与反向的 \(L_2\) 构成闭合分段光滑曲线，故
+
+\(\int_{L_1}P\,dx+Q\,dy-\int_{L_2}P\,dx+Q\,dy=0\).
+
+所以两条路径上的积分相等，曲线积分与路径无关。
+\end{description}
+\end{document}

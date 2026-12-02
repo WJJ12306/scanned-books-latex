@@ -1,0 +1,155 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湘潭大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）一、计算题，每题10分，共30分。(1) 求极限 $\displaystyle\lim_{x\to0}\frac{\tan x-\sin x}{x^3}$。(2) 求极限 $\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x}\,dx$。(3) 求极限 $\displaystyle\lim_{x\to+\infty}x^{1/x}$。
+
+\item[第 2 题] （20 分）二、计算题，每题10分，共20分。(1) 设 $\displaystyle y=\frac{\sqrt{1+x^2}}{x}$，求 $d^2y$。(2) 设 $\displaystyle I(y)=\int_y^{y^2}\frac{\cos(xy)}{x}\,dx$，求 $I'(y)$。
+
+\item[第 3 题] （15 分）三、设 $\Omega$ 为球面 $x^2+y^2+z^2=3$ 和抛物面 $2z=x^2+y^2$ 所围成的区域，计算重积分 $\displaystyle\iiint_\Omega(x+y+z)^2\,dx\,dy\,dz$。
+
+\item[第 4 题] （15 分）四、已知 $\Sigma$ 为分片光滑闭曲面，$\boldsymbol l$ 为固定非零向量，$\boldsymbol n$ 为 $\Sigma$ 的单位外法向量，证明：$\displaystyle\iint_\Sigma\cos(\boldsymbol n,\boldsymbol l)\,dS=0$。
+
+\item[第 5 题] （20 分）五、已知含参量积分 $\displaystyle I=\int_0^{+\infty}e^{-\alpha x}\sin x\,dx$。(1) 对于 $\alpha\ge\alpha_0>0$，讨论 $I$ 的一致收敛性。(2) 对于 $\alpha>0$，讨论 $I$ 的一致收敛性。
+
+\item[第 6 题] （15 分）六、叙述 $\displaystyle\lim_{x\to x_0^+}f(x)$ 存在且有限的柯西收敛准则并证明。
+
+\item[第 7 题] （15 分）七、将 $f(x)=x^2$ 在 $[0,2\pi]$ 上作傅里叶展开。
+
+\item[第 8 题] （20 分）八、设 $\displaystyle\zeta(s)=\sum_{n=1}^{\infty}\frac1{n^s}$，$\displaystyle E(s)=\prod_{n=1}^{\infty}\frac1{1-p_n^{-s}}$，$s>1$，其中 $p_n$ 为第 $n$ 个质数。(1) 证明：$\zeta(s)$ 与 $E(s)$ 均收敛。(2) 证明：$\zeta(s)=E(s)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 当 $x\to0$ 时，$\tan x=x+\frac{x^3}{3}+o(x^3)$，$\sin x=x-\frac{x^3}{6}+o(x^3)$。因此
+\[
+\tan x-\sin x=\frac{x^3}{2}+o(x^3),
+\]
+故
+\[
+\lim_{x\to0}\frac{\tan x-\sin x}{x^3}=\frac12.
+\]
+
+
+(2) 对 $0\le x\le1$，有 $0\le\frac{x^n}{1+x}\le x^n$。积分得
+\[
+0\le\int_0^1\frac{x^n}{1+x}\,dx\le\int_0^1x^n\,dx=\frac1{n+1}\longrightarrow0.
+\]
+由夹逼定理，所求极限为 $0$。
+
+
+(3) 对 $x>0$，$x^{1/x}=\exp\!\left(\frac{\ln x}{x}\right)$。由于 $\frac{\ln x}{x}\to0$（$x\to+\infty$），故
+\[
+\lim_{x\to+\infty}x^{1/x}=e^0=1.
+\]
+
+\item[第 2 题] (1) 题设函数在 $x\ne 0$ 时有定义。求导得
+\[
+y'=\frac{1}{\sqrt{1+x^2}}-\frac{\sqrt{1+x^2}}{x^2}=-\frac{1}{x^2\sqrt{1+x^2}}.
+\]
+再求导：
+\[
+y''=\frac{2}{x^3\sqrt{1+x^2}}+\frac{1}{x(1+x^2)^{3/2}}=\frac{2+3x^2}{x^3(1+x^2)^{3/2}}.
+\]
+因此
+\[
+d^2y=\frac{2+3x^2}{x^3(1+x^2)^{3/2}}(dx)^2.
+\]
+
+
+(2) 按通常的定积分（含广义积分）理解，$I(y)$ 的定义域为 $y>0$：若 $y<0$，积分区间跨过 $x=0$，被积函数在该处有不可积奇点；$y=0$ 时端点也为奇点。令 $F(x,y)=\cos(xy)/x$，对 $y>0$ 用 Leibniz 公式：
+\[
+I'(y)=2yF(y^2,y)-F(y,y)+\int_y^{y^2}\frac{\partial F}{\partial y}(x,y)\,dx.
+\]
+其中 $2yF(y^2,y)=2\cos(y^3)/y$，$F(y,y)=\cos(y^2)/y$，且 $\partial F/\partial y=-\sin(xy)$。于是
+\[
+\int_y^{y^2}-\sin(xy)\,dx=\frac{\cos(y^3)-\cos(y^2)}{y},
+\]
+从而
+\[
+I'(y)=\frac{3\cos(y^3)-2\cos(y^2)}{y},\qquad y>0.
+\]
+
+\item[第 3 题] 取柱坐标 \(x=r\cos\theta\)、\(y=r\sin\theta\)。球面的上半部为 \(z=\sqrt{3-r^2}\)，抛物面为 \(z=r^2/2\)。由 \(r^2/2=\sqrt{3-r^2}\) 得交线 \(r=\sqrt2,\ z=1\)，故积分区域为 \(0\leq\theta\leq2\pi\)、\(0\leq r\leq\sqrt2\)、\(r^2/2\leq z\leq\sqrt{3-r^2}\)。区域关于 \(x=0\) 和 \(y=0\) 对称，故 \(xy,xz,yz\) 的积分均为零。于是
+\[ I=2\pi\int_0^{\sqrt2}r\left[r^2z+\frac{z^3}{3}\right]_{z=r^2/2}^{z=\sqrt{3-r^2}}\,dr. \]
+令 \(t=r^2\)，得
+\[ I=\pi\int_0^2\left(t\sqrt{3-t}+\frac{(3-t)^{3/2}}{3}-\frac{t^2}{2}-\frac{t^3}{24}\right)dt. \]
+其中令 \(u=3-t\)，根式部分的积分为 \(\left[2u^{3/2}-\frac4{15}u^{5/2}\right]_1^3=\frac{18\sqrt3}{5}-\frac{26}{15}\)，多项式部分的积分为 \(\frac43+\frac16=\frac32\)。故
+\[ I=\pi\left(\frac{18\sqrt3}{5}-\frac{97}{30}\right)=\frac{\pi}{30}(108\sqrt3-97). \]
+
+\item[第 4 题] 令 $\boldsymbol e=\boldsymbol l/|\boldsymbol l|$。由方向角定义，$\cos(\boldsymbol n,\boldsymbol l)=\boldsymbol n\cdot\boldsymbol e$，故左端是常向量场 $\boldsymbol e$ 通过封闭曲面 $\Sigma$ 的外通量。由 Gauss 公式，\[
+\iint_\Sigma\cos(\boldsymbol n,\boldsymbol l)\,dS
+=\iint_\Sigma\boldsymbol e\cdot\boldsymbol n\,dS
+=\iiint_\Omega\operatorname{div}\boldsymbol e\,dV=0,
+\]
+因为 $\boldsymbol e$ 是常向量场，散度为零。因此所证。
+
+\item[第 5 题] (1) 对任意 $\alpha\ge\alpha_0>0$ 和 $x\ge 0$，有 $|e^{-\alpha x}\sin x|\le e^{-\alpha x}\le e^{-\alpha_0x}$，且 $\int_0^{+\infty}e^{-\alpha_0x}\,dx<\infty$。由 Weierstrass 判别法，积分在 $\alpha\ge\alpha_0$ 上一致收敛（事实上绝对且一致收敛）。
+
+
+(2) 对每个 $\alpha>0$，积分都绝对收敛。其尾积分为
+\[
+\int_R^{+\infty}e^{-\alpha x}\sin x\,dx=e^{-\alpha R}\frac{\alpha\sin R+\cos R}{\alpha^2+1}.
+\]
+取 $R=2m\pi$，则
+\[
+\sup_{\alpha>0}\left|\int_{2m\pi}^{+\infty}e^{-\alpha x}\sin x\,dx\right|=\sup_{\alpha>0}\frac{e^{-2m\pi\alpha}}{\alpha^2+1}=1,
+\]
+其中上确界在 $\alpha\to0^+$ 时趋近。因此尾积分上确界不趋于 $0$，不满足一致 Cauchy 准则，故积分在 $\alpha>0$ 上不一致收敛。
+
+\item[第 6 题] 设 $f$ 在 $x_0$ 的某个右邻域内有定义。柯西收敛准则是：$\displaystyle\lim_{x\to x_0^+}f(x)$ 存在且有限，当且仅当对任意 $\varepsilon>0$，存在 $\delta>0$，使得对任意 $x',x''\in(x_0,x_0+\delta)$，都有 $|f(x')-f(x'')|<\varepsilon$。
+
+必要性：若 $\displaystyle\lim_{x\to x_0^+}f(x)=A\in\mathbb R$，给定 $\varepsilon>0$，存在 $\delta>0$，使得当 $x\in(x_0,x_0+\delta)$ 时，$|f(x)-A|<\varepsilon/2$。因此对任意 $x',x''\in(x_0,x_0+\delta)$，
+\[|f(x')-f(x'')|\le |f(x')-A|+|f(x'')-A|<\varepsilon.\]
+
+充分性：设上述柯西条件成立。取一列 $x_n>x_0$ 且 $x_n\to x_0$。由柯西条件，数列 $\{f(x_n)\}$ 是实数中的柯西数列，故收敛；记其极限为 $A$。给定 $\varepsilon>0$，由柯西条件存在 $\delta>0$，使得 $u,v\in(x_0,x_0+\delta)$ 时 $|f(u)-f(v)|<\varepsilon/2$。取充分大的 $N$，使得 $x_N\in(x_0,x_0+\delta)$ 且 $|f(x_N)-A|<\varepsilon/2$。于是对任意 $x\in(x_0,x_0+\delta)$，
+\[|f(x)-A|\le |f(x)-f(x_N)|+|f(x_N)-A|<\varepsilon.\]
+故 $\displaystyle\lim_{x\to x_0^+}f(x)=A$，且该极限有限。准则得证。
+
+\item[第 7 题] 按周期 $2\pi$ 的 Fourier 级数展开，设
+\[
+f(x)\sim \frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx).
+\]
+常数项为
+\[
+a_0=\frac1\pi\int_0^{2\pi}x^2\,dx=\frac{8\pi^2}{3},\qquad \frac{a_0}{2}=\frac{4\pi^2}{3}.
+\]
+对 $n\ge1$，分部积分得
+\[
+a_n=\frac1\pi\int_0^{2\pi}x^2\cos nx\,dx=\frac{4}{n^2},
+\]
+因为 $\int_0^{2\pi}x^2\cos nx\,dx=-\frac2n\int_0^{2\pi}x\sin nx\,dx=\frac{4\pi}{n^2}$。同理，
+\[
+b_n=\frac1\pi\int_0^{2\pi}x^2\sin nx\,dx=-\frac{4\pi}{n},
+\]
+其中 $\int_0^{2\pi}x\cos nx\,dx=0$，而 $-\left.\frac{x^2\cos nx}{n}\right|_0^{2\pi}=-\frac{4\pi^2}{n}$。
+因此，在 $0<x<2\pi$ 上，
+\[
+x^2=\frac{4\pi^2}{3}+\sum_{n=1}^{\infty}\left(\frac4{n^2}\cos nx-\frac{4\pi}{n}\sin nx\right).
+\]
+在端点 $x=0,2\pi$，级数收敛到周期延拓左右极限的平均值 $\frac{0^2+(2\pi)^2}{2}=2\pi^2$。
+
+\item[第 8 题] (1) 因为 $s>1$，$\zeta(s)=\sum_{n=1}^{\infty}n^{-s}$ 是收敛的 $p$-级数。又因第 $n$ 个质数 $p_n\ge n$，有 $0<p_n^{-s}\le n^{-s}$，故 $\sum_{n=1}^{\infty}p_n^{-s}<\infty$。对充分大的 $n$，$p_n^{-s}\le\frac12$，并且 $0\le-\ln(1-x)\le2x$（$0\le x\le\frac12$），因此 $\sum_{n=1}^{\infty}-\ln(1-p_n^{-s})$ 收敛。于是有限部分乘积的对数收敛，$E(s)=\prod_{n=1}^{\infty}(1-p_n^{-s})^{-1}$ 收敛到有限正数。
+
+
+(2) 对 $m\ge1$，令 $E_m(s)=\prod_{j=1}^{m}(1-p_j^{-s})^{-1}$。将有限个几何级数相乘，并用整数的唯一分解定理，得
+\[E_m(s)=\sum_{\substack{n\ge1\\\text{所有质因子均属于 }p_1,\ldots,p_m}}\frac1{n^s}.\]
+所以 $E_m(s)\le\zeta(s)$，令 $m\to\infty$ 得 $E(s)\le\zeta(s)$。
+
+反过来，任取 $N$，取 $m$ 使所有不超过 $N$ 的质数都属于 $p_1,\ldots,p_m$。则每个 $1\le n\le N$ 的质因子都在这组质数中，从而
+\[\sum_{n=1}^{N}\frac1{n^s}\le E_m(s)\le E(s).\]
+令 $N\to\infty$，得到 $\zeta(s)\le E(s)$。合并两边不等式，结论为 $\zeta(s)=E(s)$。
+\end{description}
+\end{document}

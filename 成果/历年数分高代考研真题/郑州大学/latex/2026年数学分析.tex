@@ -1,0 +1,232 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 郑州大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 $\displaystyle \lim_{x\to0^+}\ln(2026x)\ln\frac{\ln(2026x)}{\ln\frac{x}{2026}}$。
+
+\item[第 2 题] 设 $\displaystyle f(x)=\int_{\sqrt{\pi/3}}^{\sqrt{x}}\frac{1}{1+\cot(u^2)}\,du$，求积分 $\displaystyle\int_0^{\pi/3}\frac{f(x)}{\sqrt{x}}\,dx$。
+
+\item[第 3 题] 求幂级数 $\displaystyle\sum_{n=2}^{\infty}\frac{x^n}{n^2-1}$ 的收敛域及和函数，并求 $\displaystyle\sum_{n=2}^{\infty}\frac{1}{(n^2-1)2^n}$ 的和。
+
+\item[第 4 题] 已知曲线积分 $\displaystyle\int_L\frac{x\,dy-y\,dx}{\varphi(x)+y^2}=A$ 为常数，其中 $\varphi(x)$ 是可导函数且 $\varphi(1)=1$，$L$ 是绕原点 $(0,0)$ 一周的任意正向闭曲线，试求 $\varphi(x)$ 及 $A$。
+
+\item[第 5 题] 设 $z=z(x,y)$ 由方程 $ax+by+cz=F(x^2+y^2+z^2)$ 确定，其中 $F(u)$ 为可导函数，$a,b,c$ 为常数。证明：函数 $z=z(x,y)$ 满足方程 $\displaystyle(cy-bz)\frac{\partial z}{\partial x}+(az-cx)\frac{\partial z}{\partial y}=bx-ay$。
+
+\item[第 6 题] 设函数 $f(x)$ 在 $[0,1]$ 上具有二阶连续导数，证明：在 $(0,1)$ 内存在一点 $\xi$，使得 $\displaystyle\left|f(0)+f(1)-2f\left(\frac12\right)\right|\le\frac14|f''(\xi)|$。
+
+\item[第 7 题] 设 $\displaystyle x_0=\sqrt6,\quad x_{n+1}=\sqrt{6+x_n}\quad(n\ge0)$。（1）证明：数列 $\{x_n\}$ 收敛，并求 $\lim_{n\to\infty}x_n$。（2）判断级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\sqrt{3-x_n}$ 的敛散性；如果收敛，判断是绝对收敛还是条件收敛。
+
+\item[第 8 题] 设函数列 $\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛于 $f(x)$，且每个函数 $f_n(x)$ 在 $[a,b]$ 上连续。若 $\{x_n\}\subset[a,b]$ 满足 $\displaystyle\lim_{n\to\infty}x_n=x_0$，证明：$\displaystyle\lim_{n\to\infty}f_n(x_n)=f(x_0)$。
+
+\item[第 9 题] 设函数 $f(x)$ 在 $[a,b]$ 上可导，在 $(a,b)$ 内二阶可导，且 $f(a)=f(b)=0$，$f'_+(a)>0$，$f'_-(b)>0$。（1）证明：存在 $c\in(a,b)$，使得 $f(c)=0$。（2）证明：存在 $\xi\in(a,b)$，使得 $f''(\xi)=0$。（3）证明：存在 $\xi_1,\xi_2\in(a,b)$，使得 $f''(\xi_1)<0$，$f''(\xi_2)>0$。
+
+\item[第 10 题] 证明级数 $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^n}{n(1+x^n)}$ 在开区间 $(0,1)$ 上一致收敛于 $f(x)$，且 $f(x)$ 具有连续导数。
+
+\item[第 11 题] 设函数 $f(x)$ 在 $[0,+\infty)$ 上连续，常数 $a,b>0$。（1）若 $\displaystyle\lim_{x\to+\infty}f(x)=k$，证明：$\displaystyle\int_0^{+\infty}\frac{f(ax)-f(bx)}{x}\,dx=[f(0)-k]\ln\frac ba$。（2）计算 $\displaystyle\int_0^{+\infty}\frac{\arctan(2x^2)-\arctan(x^2)}{x}\,dx$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $c=\ln 2026$，$y=-\ln x$。当 $x\to0^+$ 时，$y\to+\infty$，且 $\ln(2026x)=c-y$、$\ln\frac{x}{2026}=-y-c$。因此原式为
+\[
+(c-y)\ln\frac{c-y}{-y-c}=(y-c)\ln\frac{y+c}{y-c}
+=(y-c)\ln\left(1+\frac{2c}{y-c}\right).
+\]
+由 $\ln(1+t)\sim t\ (t\to0)$，上式趋于 $2c$，故原极限为 $\boxed{2\ln 2026}$。
+
+\item[第 2 题] 令 \(a=\sqrt{\pi/3}\)，并对 u>0 记 \(g(u)=1/(1+\cot(u^2))\)。由于 \(g(u)=\sin(u^2)/(\sin(u^2)+\cos(u^2))\)，可连续延拓定义 g(0)=0。令 \(x=t^2\)，则
+\[
+I=\int_0^{\pi/3}\frac{f(x)}{\sqrt{x}}\,dx=2\int_0^a f(t^2)\,dt=2\int_0^a\left(\int_a^t g(u)\,du\right)dt.
+\]
+交换积分次序（区域为 \(0\le t\le u\le a\)），得
+\[
+I=-2\int_0^a\left(\int_t^a g(u)\,du\right)dt=-2\int_0^a u g(u)\,du=-\int_0^{\pi/3}\frac{ds}{1+\cot s},
+\]
+其中最后一步令 \(s=u^2\)。又
+\[
+\frac{1}{1+\cot s}=\frac{\sin s}{\sin s+\cos s}=\frac12+\frac{\sin s-\cos s}{2(\sin s+\cos s)},
+\]
+故
+\[
+\int_0^{\pi/3}\frac{ds}{1+\cot s}=\left[\frac{s}{2}-\frac12\ln(\sin s+\cos s)\right]_0^{\pi/3}=\frac{\pi}{6}-\frac12\ln\frac{\sqrt3+1}{2}.
+\]
+因此
+\[
+\boxed{I=\frac12\ln\frac{\sqrt3+1}{2}-\frac{\pi}{6}}.
+\]
+
+\item[第 3 题] 由 $\displaystyle\lim_{n\to\infty}\sqrt[n]{\frac{1}{n^2-1}}=1$，幂级数的收敛半径为 $R=1$。当 $x=\pm1$ 时，级数均由 $\displaystyle\sum_{n=2}^{\infty}\frac{1}{n^2-1}$ 控制而绝对收敛。因此收敛域为 $[-1,1]$。
+
+对 $|x|<1$，利用 $\displaystyle\frac{1}{n^2-1}=\frac12\left(\frac{1}{n-1}-\frac{1}{n+1}\right)$，有
+\[
+\begin{aligned}
+S(x)&=\frac12\sum_{n=2}^{\infty}\frac{x^n}{n-1}-\frac12\sum_{n=2}^{\infty}\frac{x^n}{n+1}\\
+&=\frac12\left[-x\ln(1-x)-\frac{-\ln(1-x)-x-\frac{x^2}{2}}{x}\right]\\
+&=\frac12\left[\left(\frac1x-x\right)\ln(1-x)+1+\frac{x}{2}\right],\qquad 0<|x|<1.
+\end{aligned}
+\]
+在 $x=0$ 处，$S(0)=0$。端点处，$\displaystyle S(1)=\frac12\sum_{n=2}^{\infty}\left(\frac{1}{n-1}-\frac{1}{n+1}\right)=\frac34$；由 Abel 定理及上式在 $x\to-1^+$ 时的极限，$S(-1)=\frac14$。故
+\[
+S(x)=\begin{cases}
+\frac12\left[\left(\frac1x-x\right)\ln(1-x)+1+\frac{x}{2}\right],&-1<x<1,\ x\ne0,\\
+0,&x=0,\\
+\frac14,&x=-1,\\
+\frac34,&x=1.
+\end{cases}
+\]
+令 $x=\frac12$，得到
+\[
+\sum_{n=2}^{\infty}\frac{1}{(n^2-1)2^n}=S\left(\frac12\right)=\frac12\left(-\frac32\ln2+\frac54\right)=\frac58-\frac34\ln2.
+\]
+
+\item[第 4 题] 全部解为：
+\[
+\varphi(x)=\begin{cases}x^2,&x\ge0,\\\lambda x^2,&x<0,\end{cases}
+\qquad A=\pi+\frac{\pi}{\sqrt\lambda},\qquad\lambda>0.
+\]
+下面证明必要性与充分性。记 \(P=-y/(\varphi(x)+y^2)\)、\(Q=x/(\varphi(x)+y^2)\)。题设对所有绕原点一周的正向闭曲线都给出同一积分，故被积式在穿孔平面上有定义。任意不含原点的小矩形，可通过两条共享其余路径、绕原点一周的曲线作差，得到该矩形边界积分为零。
+
+这里无需预设 \(\varphi'\) 连续：设小矩形为 \([x,x+d]\times[y,y+h]\)，零积分等价于
+\[
+\int_y^{y+h}[Q(x+d,t)-Q(x,t)]\,dt
+=\int_x^{x+d}[P(s,y+h)-P(s,y)]\,ds.
+\]
+先除以 \(h\) 并令 \(h\to0\)，利用 \(P_y\) 连续及 \(Q\) 连续，得
+\(Q(x+d,y)-Q(x,y)=\int_x^{x+d}P_y(s,y)\,ds\)。再除以 \(d\) 取极限，即 \(Q_x=P_y\)。直接计算于是得到
+\[
+Q_x-P_y=\frac{2\varphi(x)-x\varphi'(x)}{(\varphi(x)+y^2)^2}=0.
+\]
+所以 \(x\varphi'(x)=2\varphi(x)\)。对 \(x\ne0\)，有 \((\varphi(x)/x^2)'=0\)，从而正、负半轴各为常数倍的 \(x^2\)。由 \(\varphi(1)=1\) 得正半轴系数1，连续性给出 \(\varphi(0)=0\)。负半轴设系数为 \(\lambda\)。若 \(\lambda\le0\)，可在负半轴选取 \(y\) 使分母为零（\(\lambda=0\) 时取 \(y=0\)），与所有曲线均可积分矛盾。因此 \(\lambda>0\)。
+
+反之，这一族在0处可导且导数为0；在整个穿孔平面上 \(P,Q\) 具有连续一阶偏导，且 \(Q_x-P_y=0\)。格林公式说明其积分只取决于绕数。因此绕原点一周时，可改在单位圆 \(x=\cos t,y=\sin t\) 上计算。右半圆贡献 \(\pi\)，左半圆贡献
+\[
+\int_{\pi/2}^{3\pi/2}\frac{dt}{\lambda\cos^2t+\sin^2t}
+=2\int_0^{+\infty}\frac{du}{\lambda+u^2}
+=\frac{\pi}{\sqrt\lambda}.
+\]
+故上述 \(A\) 对所有要求的曲线成立。
+
+\item[第 5 题] 记 $s=x^2+y^2+z^2$，$\lambda=2F'(s)$。在偏导数存在处，对隐式方程分别关于 $x,y$ 求偏导，得
+\[
+(c-\lambda z)z_x=\lambda x-a,\qquad (c-\lambda z)z_y=\lambda y-b.
+\]
+因此
+\[
+\begin{aligned}
+(c-\lambda z)\big[(cy-bz)z_x+(az-cx)z_y\big]
+&=(cy-bz)(\lambda x-a)+(az-cx)(\lambda y-b)\\
+&=(c-\lambda z)(bx-ay).
+\end{aligned}
+\]
+若 $c-\lambda z\ne0$，两边约去该因子即得所证。若 $c-\lambda z=0$，前两式给出 $a=\lambda x$、$b=\lambda y$，结合 $c=\lambda z$，有 $cy-bz=az-cx=bx-ay=0$，所证等式仍成立。
+
+\item[第 6 题] 分别在 $x=\frac12$ 处对 $f(0)$ 与 $f(1)$ 使用二阶 Taylor 公式，存在 $\xi_1\in(0,\frac12)$、$\xi_2\in(\frac12,1)$，使得
+\[
+f(0)=f\left(\frac12\right)-\frac12f'\left(\frac12\right)+\frac18f''(\xi_1),\qquad
+f(1)=f\left(\frac12\right)+\frac12f'\left(\frac12\right)+\frac18f''(\xi_2).
+\]
+两式相加并减去 $2f(\frac12)$，得到
+\[
+\left|f(0)+f(1)-2f\left(\frac12\right)\right|
+\le \frac18\left(|f''(\xi_1)|+|f''(\xi_2)|\right).
+\]
+由于 $|f''|$ 在 $[\xi_1,\xi_2]\subset(0,1)$ 上连续，存在 $\xi\in[\xi_1,\xi_2]$ 使其取得最大值。因此 $|f''(\xi_1)|,|f''(\xi_2)|\le |f''(\xi)|$，从而
+\[
+\left|f(0)+f(1)-2f\left(\frac12\right)\right|\le \frac14|f''(\xi)|,
+\]
+这就证明了所求结论。
+
+\item[第 7 题] 先证明数列收敛。由 $x_0=\sqrt6\in(0,3)$，并且若 $0<x_n<3$，则 $0<x_{n+1}=\sqrt{6+x_n}<3$，归纳可知 $0<x_n<3$ 对所有 $n\ge0$ 成立。此外，
+\[
+x_{n+1}>x_n\iff 6+x_n>x_n^2\iff (3-x_n)(x_n+2)>0,
+\]
+故 $\{x_n\}$ 严格递增且有上界 $3$，因此收敛。设其极限为 $L$，由递推式的连续性，$L=\sqrt{6+L}$，从而 $(L-3)(L+2)=0$。因 $L\ge x_0>0$，所以 $L=3$。
+
+令 $\delta_n=3-x_n>0$。利用递推式可得
+\[
+\delta_{n+1}=3-\sqrt{9-\delta_n}=\frac{\delta_n}{3+\sqrt{9-\delta_n}}=\frac{\delta_n}{3+x_{n+1}}.
+\]
+因此
+\[
+\lim_{n\to\infty}\frac{\sqrt{\delta_{n+1}}}{\sqrt{\delta_n}}=\sqrt{\lim_{n\to\infty}\frac{\delta_{n+1}}{\delta_n}}=\frac1{\sqrt6}<1,
+\]
+由比值判别法，$\sum_{n=1}^{\infty}\sqrt{3-x_n}=\sum_{n=1}^{\infty}\sqrt{\delta_n}$ 收敛。故题中交错级数绝对收敛。
+
+\item[第 8 题] 由 $f_n$ 在 $[a,b]$ 上连续且一致收敛于 $f$，一致收敛极限定理给出 $f$ 在 $[a,b]$ 上连续。又因 $x_n\in[a,b]$ 且 $[a,b]$ 为闭集，$x_0\in[a,b]$。任给 $\varepsilon>0$，由一致收敛，存在 $N_1$，使得当 $n\ge N_1$ 时，对所有 $x\in[a,b]$ 均有 $|f_n(x)-f(x)|<\varepsilon/2$。由 $x_n\to x_0$ 及 $f$ 在 $x_0$ 连续，存在 $N_2$，使得当 $n\ge N_2$ 时 $|f(x_n)-f(x_0)|<\varepsilon/2$。因此，当 $n\ge\max\{N_1,N_2\}$ 时，$|f_n(x_n)-f(x_0)|\le |f_n(x_n)-f(x_n)|+|f(x_n)-f(x_0)|<\varepsilon$。故 $\displaystyle\lim_{n\to\infty}f_n(x_n)=f(x_0)$。
+
+\item[第 9 题] （1）由 $f'_+(a)>0$，当 $x>a$ 充分接近 $a$ 时，$\frac{f(x)-f(a)}{x-a}>0$，故 $f(x)>0$。由 $f'_-(b)>0$，当 $x<b$ 充分接近 $b$ 时，$\frac{f(x)-f(b)}{x-b}>0$；因 $x-b<0$，故 $f(x)<0$。分别取足够靠近 $a$ 的 $u$ 和足够靠近 $b$ 的 $v$，使 $u<v$，则 $f(u)>0>f(v)$。由连续性和介值定理，存在 $c\in(u,v)\subset(a,b)$ 使得 $f(c)=0$。
+
+
+（2）在 $[a,c]$ 上用 Rolle 定理，存在 $p\in(a,c)$ 使得 $f'(p)=0$；在 $[c,b]$ 上用 Rolle 定理，存在 $q\in(c,b)$ 使得 $f'(q)=0$。由于 $f'$ 在 $[p,q]$ 上连续、在 $(p,q)$ 内可导，再用 Rolle 定理，存在 $\xi\in(p,q)\subset(a,b)$ 使得 $f''(\xi)=0$。
+
+
+（3）取 $s$ 充分靠近 $a$，使 $a<s<p$ 且 $f(s)>0$。对 $f$ 在 $[a,s]$ 上用 Lagrange 中值定理，存在 $r\in(a,s)$ 使得
+\[
+f'(r)=\frac{f(s)-f(a)}{s-a}>0.
+\]
+对 $f'$ 在 $[r,p]$ 上用 Lagrange 中值定理，存在 $\xi_1\in(r,p)$ 使得
+\[
+f''(\xi_1)=\frac{f'(p)-f'(r)}{p-r}<0.
+\]
+
+同理，取 $t$ 充分靠近 $b$，使 $q<t<b$ 且 $f(t)<0$。对 $f$ 在 $[t,b]$ 上用 Lagrange 中值定理，存在 $w\in(t,b)$ 使得
+\[
+f'(w)=\frac{f(b)-f(t)}{b-t}>0.
+\]
+再对 $f'$ 在 $[q,w]$ 上用 Lagrange 中值定理，存在 $\xi_2\in(q,w)$ 使得
+\[
+f''(\xi_2)=\frac{f'(w)-f'(q)}{w-q}>0.
+\]
+因此所求 $\xi_1,\xi_2$ 存在。
+
+\item[第 10 题] 令 $b_n(x)=\dfrac{x^n}{n(1+x^n)}$，其中 $0<x<1$。有 $b_n(x)>0$，并且
+\[\frac{b_{n+1}(x)}{b_n(x)}=\frac{nx(1+x^n)}{(n+1)(1+x^{n+1})}.\]
+由于
+\[(n+1)(1+x^{n+1})-nx(1+x^n)=n+1-nx+x^{n+1}>0,\]
+故 $b_{n+1}(x)<b_n(x)$。又 $0\le b_n(x)\le 1/n$，所以 $\sup_{0<x<1}b_n(x)\le 1/n\to0$。由一致收敛的 Leibniz 判别法，原级数在 $(0,1)$ 上一致收敛。
+
+设 $a_n(x)=(-1)^{n-1}b_n(x)$，则
+\[a_n'(x)=(-1)^{n-1}\frac{x^{n-1}}{(1+x^n)^2}.\]
+任取 $0<r<1$。在 $[0,r]$ 上，$|a_n'(x)|\le r^{n-1}$，而几何级数 $\sum_{n=1}^{\infty}r^{n-1}$ 收敛。因此由 Weierstrass 判别法，导数级数在 $[0,r]$ 上一致收敛。原级数也在 $[0,r]$ 上收敛，故可逐项求导：
+\[f'(x)=\sum_{n=1}^{\infty}(-1)^{n-1}\frac{x^{n-1}}{(1+x^n)^2},\qquad 0<x<r.\]
+导数级数在每个这样的闭区间上一致收敛，且各项连续，故其和连续。由于 $r<1$ 可任意选取，$f'$ 在 $(0,1)$ 上连续。因此 $f\in C^1(0,1)$。
+
+\item[第 11 题] 对 $0<\varepsilon<R$，令 $F(t)=\displaystyle\int_1^t\frac{f(u)}u\,du$（$t>0$）。换元后有
+\[
+\begin{aligned}
+I_{\varepsilon,R}&=\int_\varepsilon^R\frac{f(ax)-f(bx)}x\,dx\\
+&=F(aR)-F(a\varepsilon)-F(bR)+F(b\varepsilon)\\
+&=[F(b\varepsilon)-F(a\varepsilon)]+[F(aR)-F(bR)].
+\end{aligned}
+\]
+当 $\varepsilon\to0^+$ 时，连续性给出
+\[
+F(b\varepsilon)-F(a\varepsilon)=\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)}u\,du\longrightarrow f(0)\ln\frac ba.
+\]
+当 $R\to+\infty$ 时，利用 $f(u)\to k$，有
+\[
+F(aR)-F(bR)=\int_{bR}^{aR}\frac{f(u)}u\,du\longrightarrow k\ln\frac ab.
+\]
+因此两端的广义积分分别收敛，且
+\[
+\int_0^{+\infty}\frac{f(ax)-f(bx)}x\,dx=f(0)\ln\frac ba+k\ln\frac ab=[f(0)-k]\ln\frac ba.
+\]
+第二问取 $f(t)=\arctan(t^2)$，并令 $a=\sqrt2,\ b=1$。此时 $f(0)=0$、$\lim_{t\to+\infty}f(t)=\pi/2$，故由第一问，
+\[
+\int_0^{+\infty}\frac{\arctan(2x^2)-\arctan(x^2)}x\,dx
+=-\frac\pi2\ln\frac1{\sqrt2}=\frac\pi4\ln2.
+\]
+\end{description}
+\end{document}

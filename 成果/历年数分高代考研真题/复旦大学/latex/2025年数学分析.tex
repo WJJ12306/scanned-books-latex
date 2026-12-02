@@ -1,0 +1,85 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 复旦大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 $\displaystyle \lim_{n\to\infty}\left(\frac{1+\sqrt[n]{2025}}{2}\right)^n$.
+
+\item[第 2 题] 求不定积分 $\displaystyle \int \frac{1+\sin x}{1+\cos x}e^x\,dx$.
+
+\item[第 3 题] $f(x)$ 为定义在 $(0,1)$ 上的实值函数，满足 $\displaystyle \lim_{x\to0^+}f(x)=0$，$\displaystyle \lim_{x\to0^+}\frac{f(x)-f(x/2)}{x}=0$。求 $\displaystyle \lim_{x\to0^+}\frac{f(x)}x$。
+
+\item[第 4 题] 平面 $x+y+z=0$ 与椭球面 $x^2+y^2+4z^2=1$ 相交得到的椭圆面积 $S$.
+
+\item[第 5 题] 设 $L$ 为一条不经过原点、逆时针方向绕原点一周的光滑简单闭曲线，求 $\displaystyle \oint_L\frac{x\,dy-y\,dx}{x^2+y^2}$.
+
+\item[第 6 题] 设 $\alpha>\beta>1$，讨论反常积分 $\displaystyle \int_0^{+\infty}\frac{1}{1+x^\alpha|\sin x|^\beta}\,dx$ 的敛散性。
+
+\item[第 7 题] 求使级数 $\displaystyle \sum_{n=1}^{\infty}\left(\frac1n\csc\frac1n-1\right)^{2025p}$ 收敛的 $p$ 的取值范围。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $a=\ln 2025$。则 $\sqrt[n]{2025}=e^{a/n}=1+\frac{a}{n}+O(n^{-2})$，从而 $\frac{1+\sqrt[n]{2025}}{2}=1+\frac{a}{2n}+O(n^{-2})$。因此原式的对数为 $n\ln\left(1+\frac{a}{2n}+O(n^{-2})\right)\to\frac{a}{2}$，故原极限为 $e^{a/2}=\sqrt{2025}=45$。
+
+\item[第 2 题] 在每个不含奇数倍 $\pi$ 的区间上，令 $F(x)=e^x\frac{\sin x}{1+\cos x}$。有 $\left(\frac{\sin x}{1+\cos x}\right)'=\frac{\cos x(1+\cos x)+\sin^2x}{(1+\cos x)^2}=\frac{1}{1+\cos x}$，故 $F'(x)=e^x\frac{\sin x}{1+\cos x}+e^x\frac{1}{1+\cos x}=e^x\frac{1+\sin x}{1+\cos x}$。因此 $\displaystyle\int\frac{1+\sin x}{1+\cos x}e^x\,dx=e^x\frac{\sin x}{1+\cos x}+C$，其中 $x\ne(2k+1)\pi$（$k\in\mathbb Z$）。
+
+\item[第 3 题] 令 $h(t)=\dfrac{f(t)-f(t/2)}{t}$，则 $h(t)\to0$（$t\to0^+$）。对任意 $x\in(0,1)$ 和正整数 $m$，望远镜求和得
+\[
+f(x)=\sum_{k=0}^{m-1}\left[f\left(\frac{x}{2^k}\right)-f\left(\frac{x}{2^{k+1}}\right)\right]+f\left(\frac{x}{2^m}\right).
+\]
+当 $m\to\infty$ 时，最后一项趋于 $0$，故
+\[
+\frac{f(x)}x=\sum_{k=0}^{\infty}\frac{1}{2^k}h\left(\frac{x}{2^k}\right).
+\]
+给定任意 $\varepsilon>0$，由 $h(t)\to0$，存在 $\delta>0$，使得 $0<t<\delta$ 时 $|h(t)|<\varepsilon$。因此当 $0<x<\delta$ 时，
+\[
+\left|\frac{f(x)}x\right|\leq \sum_{k=0}^{\infty}\frac{1}{2^k}\left|h\left(\frac{x}{2^k}\right)\right|\leq 2\varepsilon.
+\]
+于是 $\displaystyle\lim_{x\to0^+}\frac{f(x)}x=0$。
+
+\item[第 4 题] 由平面方程得 $z=-x-y$。将其代入椭球面方程，得到 $5x^2+8xy+5y^2=1$。这是椭圆在 $xy$ 平面上的投影，其二次型矩阵为 $B=\begin{pmatrix}5&4\\4&5\end{pmatrix}$，且 $\det B=9$，故投影椭圆面积为 $\pi/\sqrt{\det B}=\pi/3$。平面可写为 $z=-x-y$，因此面积元素为 $dS=\sqrt{1+z_x^2+z_y^2}\,dx\,dy=\sqrt3\,dx\,dy$。所以实际椭圆面积为 $S=\sqrt3\cdot\pi/3=\frac{\pi}{\sqrt3}$。
+
+\item[第 5 题] 沿 $L$ 取连续的极角函数 $\theta$。由 $x=r\cos\theta$、$y=r\sin\theta$ 可得
+\[
+x\,dy-y\,dx=r^2\,d\theta,\qquad x^2+y^2=r^2,
+\]
+故被积微分形式等于 $d\theta$。正向简单闭曲线绕原点一周时，极角总增量为 $2\pi$，因此
+\[
+\oint_L\frac{x\,dy-y\,dx}{x^2+y^2}=\int_L d\theta=2\pi.
+\]
+若不作简单闭曲线、绕行一周的限定，一般闭曲线的积分为 $2\pi$ 乘以其关于原点的绕数。
+
+\item[第 6 题] 该反常积分收敛。被积函数在任意有限区间上有界，故只需考察无穷远处。令 \(J_k=[k\pi-\pi/2,k\pi+\pi/2]\)，并记其上的积分为 \(I_k\)。当 \(k\) 充分大时，区间 \(J_k\) 上有 \(x\asymp k\)。令 \(u=x-k\pi\)，则当 \(|u|\le\pi/2\) 时，\(|\sin x|=|\sin u|\ge 2|u|/\pi\)。因此存在与 \(k,u\) 无关的常数 \(C>0\)，使得
+\[
+I_k\le \int_{-\pi/2}^{\pi/2}\frac{du}{1+Ck^\alpha|u|^\beta}
+=2k^{-\alpha/\beta}\int_0^{(\pi/2)k^{\alpha/\beta}}\frac{dv}{1+Cv^\beta}
+\le C'k^{-\alpha/\beta}.
+\]
+这里作了代换 \(v=k^{\alpha/\beta}u\)；由于 \(\beta>1\)，积分 \(\int_0^{+\infty}(1+Cv^\beta)^{-1}\,dv\) 收敛。又因 \(\alpha/\beta>1\)，级数 \(\sum_k k^{-\alpha/\beta}\) 收敛。区间 \(J_k\) 覆盖充分大的正半轴，故由比较判别法，原反常积分收敛。
+
+\item[第 7 题] 令 $t=1/n$。当 $n\to\infty$ 时，$\sin t=t-t^3/6+O(t^5)$，故
+\[
+\frac{t}{\sin t}-1=\frac{t^2}{6}+O(t^4)=\frac{1}{6n^2}+O(n^{-4}).
+\]
+各项底数均为正，且对任意固定实数 $p$，
+\[
+\left(\frac1n\csc\frac1n-1\right)^{2025p}\sim 6^{-2025p}n^{-4050p}.
+\]
+因此原级数与 $\sum n^{-4050p}$ 同敛散，收敛当且仅当 $4050p>1$，即
+\[
+\boxed{p>\frac1{4050}}.
+\]
+\end{description}
+\end{document}

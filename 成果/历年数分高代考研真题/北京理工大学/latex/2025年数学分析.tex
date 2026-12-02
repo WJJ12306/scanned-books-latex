@@ -1,0 +1,201 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京理工大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $\displaystyle\lim_{t\to0}\frac{f(t)-2}{t}=3$。求 $\displaystyle\lim_{t\to0}\frac{e^{f(t)}-2}{t-2}$。
+
+\item[第 2 题] 计算 $\displaystyle\lim_{x\to0}\left(\frac{1}{\sin^2x}-\frac{1}{x^2}\right)$。
+
+\item[第 3 题] 求函数 $f(x,y)=7xy$ 在圆 $(x-1)^2+y^2=1$ 上的最大值。
+
+\item[第 4 题] 计算 $\displaystyle\iint_D(x+2xy)\,dx\,dy$，其中 $D:-1\le x\le1,\ -1\le y\le x$。
+
+\item[第 5 题] 设 $\displaystyle F(x)=\int_1^{x^2}dt\int_{t^2}^{x^2}f(s,t)\,ds$。求 $F'(x)\text{、}F''(x)$。
+
+\item[第 6 题] 设 $u=x^2y+y^2z+z^2x$。求 $\left.\frac{\partial^2u}{\partial x^2}\right|_{(0,0,1)}$、$\left.\frac{\partial^2u}{\partial x\partial y}\right|_{(1,0,-1)}$、$\left.\frac{\partial^2u}{\partial x\partial z}\right|_{(1,-1,-1)}$。
+
+\item[第 7 题] 证明：$e^{-x}+e^x>x^2-2$，$x\ne0$。
+
+\item[第 8 题] 设 $f(x)$ 连续，且 $\displaystyle\lim_{x\to0}\frac{f(5x-x)}{x}=3$。证明 $f$ 在 $0$ 处可导，且 $f'(0)=\frac34$。
+
+\item[第 9 题] 求幂级数 $\displaystyle\sum_{n=0}^{\infty}\frac{x^{2n+1}}{2n+1}$ 的收敛半径、收敛点集和和函数。
+
+\item[第 10 题] 设 $u=f(\ln\sqrt{x^2+y^2})$，且 $\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=(x^2+y^2)^{3/2}$。求 $f(t)$ 的表达式。
+
+\item[第 11 题] 设 $f(x)=\sin\frac2x$。证明 $f(x)$ 在 $(a,+\infty)$（$a>0$）上一致连续，在 $(0,+\infty)$ 上不一致连续。
+
+\item[第 12 题] 设 $f(x)$ 非负且二阶可导，存在 $M>0$ 满足 $|f''(x)|\le M$。证明：$f'(x)\le\sqrt{2Mf(x)}$。
+
+\item[第 13 题] 已知 $\displaystyle\lim_{x\to\infty}f(x)=f(0)$。(1) 证明：存在 $\xi_1,\xi_2\in(0,+\infty)$，$\xi_1\ne\xi_2$，使得 $f(\xi_1)=f(\xi_2)$。(2) 证明：$f(x)$ 至少有一个最大值或最小值。(3) 若 $\displaystyle0\le f(x)\le\frac{x^3}{e^x}$，证明：存在 $\xi$ 满足 $\displaystyle f'(\xi)=\frac{\xi^2(3-\xi)}{e^\xi}$。
+
+\item[第 14 题] 设 $\displaystyle I(p)=\int_0^1\frac{\cos^2x}{x^p}\,dx$。(1) 求 $I(p)$ 的定义域。(2) 讨论 $I(p)$ 在定义域上的连续性。(3) 证明 $I(p)$ 在 $(-1,1)$ 不一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由题设有 \(f(t)=2+3t+o(t)\)，所以 \(f(t)\to2\)。由于 \(t-2\to-2\ne0\)，可直接取极限，得
+\[
+\lim_{t\to0}\frac{e^{f(t)}-2}{t-2}=\frac{2-e^2}{2}.
+\]
+
+\item[第 2 题] 通分得
+\[
+\frac{1}{\sin^2x}-\frac{1}{x^2}=\frac{x^2-\sin^2x}{x^2\sin^2x}.
+\]
+由 $\sin x=x-\frac{x^3}{6}+O(x^5)$，有
+\[
+\sin^2x=x^2-\frac{x^4}{3}+O(x^6).
+\]
+因此 $x^2-\sin^2x=\frac{x^4}{3}+O(x^6)$，且 $x^2\sin^2x=x^4+O(x^6)$。于是
+\[
+\lim_{x\to0}\left(\frac{1}{\sin^2x}-\frac{1}{x^2}\right)
+=\lim_{x\to0}\frac{\frac{x^4}{3}+O(x^6)}{x^4+O(x^6)}=\frac13.
+\]
+
+\item[第 3 题] 令圆周参数为\(x=1+\cos\theta\)、\(y=\sin\theta\)，其中\(0\leq\theta\leq2\pi\)。取\(u=\theta/2\)，则\(0\leq u\leq\pi\)，且
+\[
+xy=(1+\cos\theta)\sin\theta=4\sin u\cos^3u=:g(u).
+\]
+求导得
+\[
+g'(u)=4\cos^2u\bigl(\cos^2u-3\sin^2u\bigr).
+\]
+区间内的驻点包括\(u=\pi/2\)以及满足\(\cos^2u=3\sin^2u\)的\(u=\pi/6,5\pi/6\)。比较端点和驻点处的函数值：\(g(0)=g(\pi)=g(\pi/2)=0\)，\(g(\pi/6)=3\sqrt3/4\)，\(g(5\pi/6)=-3\sqrt3/4\)。因此\(xy\)的最大值为\(3\sqrt3/4\)，从而
+\[
+f_{\max}=7\max xy=\boxed{\frac{21\sqrt3}{4}}.
+\]
+
+\item[第 4 题] 按区域写成累次积分：
+\[
+\iint_D(x+2xy)\,dx\,dy=\int_{-1}^{1}\int_{-1}^{x}(x+2xy)\,dy\,dx.
+\]
+先对 $y$ 积分：
+\[
+\int_{-1}^{x}(x+2xy)\,dy=x[y+y^2]_{-1}^{x}=x^2+x^3.
+\]
+因此
+\[
+\int_{-1}^{1}(x^2+x^3)\,dx=\frac{2}{3}.
+\]
+
+\item[第 5 题] 在相关积分区域上假设 $f$ 及其一阶偏导连续。令
+\[
+G(t,x)=\int_{t^2}^{x^2}f(s,t)\,ds.
+\]
+由 Leibniz 公式，
+\[
+F'(x)=2xG(x^2,x)+\int_1^{x^2}\frac{\partial G}{\partial x}(t,x)\,dt
+=2x\int_{x^4}^{x^2}f(s,x^2)\,ds+2x\int_1^{x^2}f(x^2,t)\,dt.
+\]
+记
+\[
+A(x)=\int_{x^4}^{x^2}f(s,x^2)\,ds,\qquad B(x)=\int_1^{x^2}f(x^2,t)\,dt,
+\]
+则 $F'(x)=2x(A+B)$，且
+\[
+\begin{aligned}
+A'(x)&=2xf(x^2,x^2)-4x^3f(x^4,x^2)+2x\int_{x^4}^{x^2}f_t(s,x^2)\,ds,\\
+B'(x)&=2xf(x^2,x^2)+2x\int_1^{x^2}f_s(x^2,t)\,dt.
+\end{aligned}
+\]
+因此
+\[
+\begin{aligned}
+F''(x)={}&2\int_{x^4}^{x^2}f(s,x^2)\,ds+2\int_1^{x^2}f(x^2,t)\,dt\\
+&+8x^2f(x^2,x^2)-8x^4f(x^4,x^2)\\
+&+4x^2\int_{x^4}^{x^2}f_t(s,x^2)\,ds+4x^2\int_1^{x^2}f_s(x^2,t)\,dt.
+\end{aligned}
+\]
+其中 $f_t$、$f_s$ 分别表示对第二、第一变量的偏导。
+
+\item[第 6 题] 由 $u=x^2y+y^2z+z^2x$ 得
+\[
+u_x=2xy+z^2,\qquad u_y=x^2+2yz,\qquad u_z=y^2+2zx.
+\]
+因此
+\[
+u_{xx}=2y,\qquad u_{xy}=2x,\qquad u_{xz}=2z.
+\]
+代入各指定点：
+\[
+u_{xx}(0,0,1)=0,\qquad u_{xy}(1,0,-1)=2,\qquad u_{xz}(1,-1,-1)=-2.
+\]
+答案为 $0,\ 2,\ -2$。
+
+\item[第 7 题] 由指数函数的 Taylor 展开（对任意实数 $x$ 均收敛），
+\[
+e^x+e^{-x}=2\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}=2+x^2+\sum_{n=2}^{\infty}\frac{2x^{2n}}{(2n)!}.
+\]
+因此
+\[
+e^x+e^{-x}-(x^2-2)=4+\sum_{n=2}^{\infty}\frac{2x^{2n}}{(2n)!}\ge 4>0,
+\]
+故对题设的 $x\ne0$，有 $e^{-x}+e^x>x^2-2$。事实上该不等式对所有实数 $x$ 都成立。
+
+\item[第 8 题] 因为 $5x-x=4x$，题设给出 $\displaystyle\lim_{x\to0}\frac{f(4x)}{x}=3$。对 $x\ne0$，有 $f(4x)=x\cdot\frac{f(4x)}{x}$，故 $\lim_{x\to0}f(4x)=0$。由 $f$ 在 $0$ 处连续，$f(0)=\lim_{x\to0}f(4x)=0$。令 $u=4x$，则
+\[
+3=\lim_{u\to0}\frac{f(u)}{u/4}=4\lim_{u\to0}\frac{f(u)}{u},
+\]
+所以 $\displaystyle\lim_{u\to0}\frac{f(u)-f(0)}{u}=\frac34$。这正是 $f$ 在 $0$ 处的导数定义，因此 $f'(0)=\frac34$。
+
+\item[第 9 题] 设 $a_n(x)=\frac{x^{2n+1}}{2n+1}$。当 $x\ne 0$ 时，$\left|\frac{a_{n+1}(x)}{a_n(x)}\right|=|x|^2\frac{2n+1}{2n+3}\to |x|^2$，故收敛半径为 $R=1$。当 $|x|<1$ 时级数绝对收敛；当 $|x|>1$ 时通项不趋于零，因而发散。端点 $x=1$ 时级数为 $\sum_{n=0}^{\infty}\frac1{2n+1}$，发散；$x=-1$ 时为其相反数，也发散。因此收敛点集为 $(-1,1)$。
+
+记和函数为 $S(x)$。在 $|x|<1$ 内可逐项求导，得
+\[
+S'(x)=\sum_{n=0}^{\infty}x^{2n}=\frac1{1-x^2},\qquad S(0)=0.
+\]
+于是
+\[
+S(x)=\int_0^x\frac{dt}{1-t^2}=\frac12\ln\frac{1+x}{1-x}=\operatorname{arctanh}x,\qquad |x|<1.
+\]
+
+\item[第 10 题] 令 $r=\sqrt{x^2+y^2}>0$、$t=\ln r$，则 $u=f(t)$ 是径向函数。二维极坐标下，$\Delta u=u_{rr}+\frac1r u_r$。由链式法则，$u_r=\frac{f'(t)}r$，$u_{rr}=\frac{f''(t)-f'(t)}{r^2}$，所以 $\Delta u=\frac{f''(t)}{r^2}$。题设右端为 $r^3$，故 $f''(t)=r^5=e^{5t}$。积分两次得 $f'(t)=\frac15e^{5t}+C_1$，从而 $\displaystyle f(t)=\frac1{25}e^{5t}+C_1t+C_2$，其中 $C_1,C_2$ 为任意常数。
+
+\item[第 11 题] 在 $(a,+\infty)$ 上，\(f'(x)=-\frac{2}{x^2}\cos\frac{2}{x}\)，因此对任意 \(x>a\)，有 \(|f'(x)|\le \frac{2}{a^2}\)。由拉格朗日中值定理，对任意 \(x,y\in(a,+\infty)\)，\[
+|f(x)-f(y)|\le \frac{2}{a^2}|x-y|.
+\]
+故 \(f\) 在该区间上是 Lipschitz 连续的，从而一致连续。
+
+再取 \(x_n=\frac{4}{(4n+1)\pi}\)、\(y_n=\frac{4}{(4n+3)\pi}\)（\(n=1,2,\ldots\)）。则 \(f(x_n)=1\)、\(f(y_n)=-1\)，且
+\[
+|x_n-y_n|=\frac{8}{\pi(4n+1)(4n+3)}\longrightarrow 0,
+\qquad |f(x_n)-f(y_n)|=2.
+\]
+因此依据一致连续的序列判别准则，\(f\) 在 \((0,+\infty)\) 上不一致连续。
+
+\item[第 12 题] 固定任意 $x$。若 $f'(x)\le0$，由于 $f(x)\ge0$，有 $f'(x)\le\sqrt{2Mf(x)}$。若 $f'(x)>0$，任取 $h>0$，在 $x$ 处向左作二阶 Taylor 展开，存在介于 $x-h$ 与 $x$ 之间的 $\xi$，使得 $f(x-h)=f(x)-hf'(x)+\frac{h^2}{2}f''(\xi)$。因此 $0\le f(x-h)\le f(x)-hf'(x)+\frac{Mh^2}{2}$。取 $h=\frac{f'(x)}{M}>0$，得到 $0\le f(x)-\frac{(f'(x))^2}{2M}$，故 $(f'(x))^2\le2Mf(x)$。因 $f'(x)>0$，开方即得 $f'(x)\le\sqrt{2Mf(x)}$。两种情形合并，结论成立。
+
+\item[第 13 题] 按原页解答的默认约定，以下假设 $f$ 在 $[0,+\infty)$ 上连续，并在所需处可导。记 $L=f(0)=\lim_{x\to+\infty}f(x)$。
+
+
+(1) 若 $f$ 在 $(0,+\infty)$ 上为常数，任取两个不同正数即可。否则，存在 $x_0>0$ 使 $f(x_0)\ne L$。若 $f(x_0)>L$，令 $\alpha=(f(x_0)+L)/2$。由连续性，在 $[0,x_0]$ 上存在 $\xi_1\in(0,x_0)$ 使 $f(\xi_1)=\alpha$。又因 $f(x)\to L<\alpha$，可取 $R>x_0$ 使 $f(R)<\alpha$；在 $[x_0,R]$ 上再由连续性得到 $\xi_2\in(x_0,R)$ 使 $f(\xi_2)=\alpha$。若 $f(x_0)<L$，仍令 $\alpha=(f(x_0)+L)/2$，此时 $f(0)=L>\alpha>f(x_0)$，而可取 $R>x_0$ 使 $f(R)>\alpha$；分别在 $[0,x_0]$ 和 $[x_0,R]$ 上用介值定理，也得到两个不同正点取值均为 $\alpha$。
+
+
+(2) 若 $f$ 为常数，结论显然。否则取 $x_0>0$ 使 $f(x_0)\ne L$。若 $f(x_0)>L$，取 $\varepsilon=(f(x_0)-L)/2>0$。由极限定义，存在 $R>x_0$，使得对所有 $x\ge R$，$f(x)<L+\varepsilon=(f(x_0)+L)/2<f(x_0)$。连续函数在紧区间 $[0,R]$ 上取得最大值，且该最大值不小于 $f(x_0)$，故也是全区间上的最大值。若 $f(x_0)<L$，取 $\varepsilon=(L-f(x_0))/2>0$。可取 $R>x_0$，使得对所有 $x\ge R$，$f(x)>L-\varepsilon=(f(x_0)+L)/2>f(x_0)$。于是 $f$ 在 $[0,R]$ 上取得的最小值也是全区间上的最小值。
+
+
+(3) 令 $g(x)=x^3e^{-x}=x^3/e^x$，则 $g'(x)=x^2(3-x)/e^x$。由 $0\le f(x)\le g(x)$ 及 $g(0)=0$，得 $f(0)=0$；又 $g(x)\to0$，故夹逼得 $f(x)\to0$。令 $h=g-f$，则 $h\ge0$、$h(0)=0$ 且 $h(x)\to0$。若 $h\equiv0$，则 $f=g$，任取 $\xi>0$ 即有 $f'(\xi)=g'(\xi)$。否则，存在 $x_0>0$ 使 $h(x_0)>0$。由(2)应用于 $h$，它在 $[0,+\infty)$ 上取得最大值；该最大值为正，因 $h(0)=0$ 且 $h(x)\to0$，必在某个内点 $\xi>0$ 取得。由 Fermat 定理，$h'(\xi)=0$，于是 $f'(\xi)=g'(\xi)=\xi^2(3-\xi)/e^\xi$。
+
+\item[第 14 题] 令 $I(p)=\int_0^1\frac{\cos^2x}{x^p}\,dx$。在 $x=0$ 附近，$\cos^2x\to1$，故 $\frac{\cos^2x}{x^p}\sim x^{-p}$。由 $p$-积分判别法，积分收敛当且仅当 $p<1$，所以定义域为 $(-\infty,1)$。
+
+任取 $[a,b]\subset(-\infty,1)$。对 $p\in[a,b]$ 及 $0<x\le1$，有 $0\le\frac{\cos^2x}{x^p}\le x^{-b}$，且 $\int_0^1x^{-b}\,dx<\infty$。对每个固定的 $x\in(0,1]$，被积函数关于 $p$ 连续。因此由控制收敛定理，$I(p)$ 在 $[a,b]$ 上连续。这样的闭区间可覆盖定义域内任一点，故 $I$ 在 $(-\infty,1)$ 上连续。
+
+若积分关于 $p\in(-1,1)$ 一致收敛，则由一致 Cauchy 准则应有 $\sup_{p\in(-1,1)}\int_0^\delta\frac{\cos^2x}{x^p}\,dx\to0$（$\delta\to0^+$）。但取 $0<\delta<\pi/4$，在 $0<x<\delta$ 上 $\cos^2x\ge\frac12$，于是对任意 $p\in(-1,1)$，
+\[
+\int_0^\delta\frac{\cos^2x}{x^p}\,dx\ge\frac12\int_0^\delta x^{-p}\,dx=\frac12\frac{\delta^{1-p}}{1-p}.
+\]
+固定这样的 $\delta$ 并令 $p\to1^-$，右端趋于 $+\infty$。所以对每个这样的 $\delta$，上确界为 $+\infty$，不可能趋于 $0$，故该积分在 $(-1,1)$ 上不一致收敛。
+\end{description}
+\end{document}

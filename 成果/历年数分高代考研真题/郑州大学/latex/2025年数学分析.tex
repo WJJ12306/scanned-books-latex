@@ -1,0 +1,275 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 郑州大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle \lim_{x\to0}\left[\frac{1+\int_0^x\sin t\,dt}{\ln(1+x^2)}-\frac1{\sin^2 x}\right]\)。
+
+\item[第 2 题] 求极限 \(\displaystyle \lim_{n\to\infty}\frac{(1+2^a+3^a+\cdots+n^a)^{b+1}}{[1+3^b+5^b+\cdots+(2n+1)^b]^{a+1}}\)，其中 \(a>-1,\ b>-1\)。
+
+\item[第 3 题] 求不定积分 \(\displaystyle \int\frac{x^2}{(1-x)^{2024}}\,dx\)。
+
+\item[第 4 题] 判断级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\left[e-\left(1+\frac1n\right)^n\right]\) 的绝对收敛性和条件收敛性。
+
+\item[第 5 题] 设 \(f(x)=\arctan(2x)\)，求 \(f^{(n)}(0)\)。
+
+\item[第 6 题] 设 \(D=[0,1]\times[0,1]\)。
+
+1. 计算 \(\displaystyle A=\iint_D\left|xy-\frac14\right|\,dx\,dy\)。
+
+2. 设 \(z=f(x,y)\) 在 \(D\) 上连续，且满足 \(\displaystyle\iint_D f(x,y)\,dx\,dy=0\)，\(\displaystyle\iint_D xyf(x,y)\,dx\,dy=1\)。证明：存在 \((x_0,y_0)\in D\)，使得 \(|Af(x_0,y_0)|\ge1\)。
+
+\item[第 7 题] 已知二元函数 \(\displaystyle f(x,y)=\begin{cases}\frac{x^3}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0)\end{cases}\)。
+
+1. 求 \(f_x(x,y),f_y(x,y)\)。
+
+2. 设方向 \(l\) 与 \(x\) 轴正方向的夹角为 \(\alpha\)，求 \(\left.\frac{\partial f(x,y)}{\partial l}\right|_{(0,0)}\)。
+
+3. 证明 \(f(x,y)\) 在点 \((0,0)\) 处连续但不可微。
+
+\item[第 8 题] 设 \(p>1,\ q\in\mathbb R\)，证明：函数项级数 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^p+n^q x^2}\) 在 \(( -\infty,+\infty)\) 上一致收敛，且当 \(q<3p-2\) 时可逐项微分。
+
+\item[第 9 题] 证明下列各题。
+
+1. 设 \(a\) 为大于 0 的常数，当 \(x>0\) 时，\(\displaystyle f(x)=\frac1{\sqrt{x}}-\frac1{\sqrt{x+a}}\) 单调递减。
+
+2. \(\displaystyle\int_0^{\sqrt{2\pi}}\sin x^2\,dx>\frac{2-\sqrt2}{2\sqrt\pi}\)。
+
+3. \(\displaystyle\int_0^{+\infty}\sin x^2\,dx\) 条件收敛。
+
+\item[第 10 题] 设 \(f(x)\) 在 \([a,b]\) 上不恒为常数，在 \([a,b]\) 上二阶可导，且满足
+\[\adjustbox{max width=\linewidth}{\(\displaystyle f(a)=f(b),\quad\lim_{x\to a+}\frac{f(x)-f(a)}{(x-a)^2}=2\text{。}\)}\]
+证明：
+
+1. \(f'_+(a)=0,\ f''_+(a)=4\)；
+
+2. 存在 \(\xi\in(a,b)\)，使得 \(f''(\xi)=0\)；
+
+3. 存在 \(\eta\in(a,b)\)，使得 \(\displaystyle f'(\eta)=\frac{f(\eta)-f(a)}{\eta-a}\)。
+
+\item[第 11 题] 设连续函数列 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛于 \(f(x)\)，而 \(g(u)\) 在 \(( -\infty,+\infty)\) 上连续。证明：\(\{g(f_n(x))\}\) 在 \([a,b]\) 上一致收敛于 \(g(f(x))\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 因为 \(\int_0^x\sin t\,dt=1-\cos x\)，所以第一项的分子为 \(2-\cos x\)。令 \(y=x^2\)，当 \(x\to0\) 时，
+\[
+2-\cos x=1+\frac{y}{2}-\frac{y^2}{24}+O(y^3),\qquad
+\ln(1+y)=y\left(1-\frac{y}{2}+\frac{y^2}{3}+O(y^3)\right).
+\]
+故
+\[
+\frac{2-\cos x}{\ln(1+x^2)}=\frac1{x^2}+1+O(x^2).
+\]
+另一方面，\(\sin x=x\left(1-\frac{x^2}{6}+O(x^4)\right)\)，从而
+\[
+\frac1{\sin^2x}=\frac1{x^2}+\frac13+O(x^2).
+\]
+相减得原式为 \(\frac23+O(x^2)\)，因此所求极限为 \(\boxed{\frac23}\)。
+
+\item[第 2 题] 当 \(p>-1\) 时，幂和渐近公式给出
+\[
+\sum_{k=1}^n k^p\sim \frac{n^{p+1}}{p+1},\qquad
+\sum_{k=0}^n(2k+1)^p\sim \frac{2^p}{p+1}n^{p+1}.
+\]
+因此
+\[
+\begin{aligned}
+\frac{\left(\sum_{k=1}^n k^a\right)^{b+1}}{\left(\sum_{k=0}^n(2k+1)^b\right)^{a+1}}
+&\sim \frac{\left(\dfrac{n^{a+1}}{a+1}\right)^{b+1}}{\left(\dfrac{2^b n^{b+1}}{b+1}\right)^{a+1}}\\
+&=\frac{(b+1)^{a+1}}{2^{b(a+1)}(a+1)^{b+1}},
+\end{aligned}
+\]
+其中分子、分母的 \(n\) 次幂相消。故所求极限为
+\[
+\boxed{\frac{(b+1)^{a+1}}{2^{b(a+1)}(a+1)^{b+1}}}.
+\]
+
+\item[第 3 题] 令 \(u=1-x\)，则 \(x=1-u\)，\(dx=-du\)。因此
+\[
+\int\frac{x^2}{(1-x)^{2024}}\,dx
+=-\int\frac{(1-u)^2}{u^{2024}}\,du
+=\int\left(-u^{-2024}+2u^{-2023}-u^{-2022}\right)\,du.
+\]
+逐项积分并代回 \(u=1-x\)，得
+\[
+\boxed{\int\frac{x^2}{(1-x)^{2024}}\,dx
+=\frac{1}{2023(1-x)^{2023}}-\frac{1}{1011(1-x)^{2022}}+\frac{1}{2021(1-x)^{2021}}+C.}
+\]
+其中 \(x\ne1\)，积分常数可在定义域的各连通区间上分别取值。
+
+\item[第 4 题] 设 \(u_n=e-\left(1+\frac1n\right)^n\)。函数 \(f(x)=x\ln(1+1/x)\) 在 \(x>0\) 上递增，因为 \(f'(x)=\ln(1+1/x)-1/(x+1)>0\)；且 \(f(x)\to1\)。因此 \(\left(1+\frac1n\right)^n=e^{f(n)}\) 递增趋于 \(e\)，从而 \(u_n>0\)、递减且趋于零。由 Leibniz 判别法，原交错级数收敛。
+
+另一方面，\(n\ln(1+1/n)=1-\frac1{2n}+O(n^{-2})\)，故 \(\left(1+\frac1n\right)^n=e\left(1-\frac1{2n}+O(n^{-2})\right)\)，于是 \(u_n=\frac{e}{2n}+O(n^{-2})\)，即 \(n u_n\to e/2>0\)。由极限比较判别法，\(\sum u_n\) 与调和级数同敛散，故发散。因此原级数条件收敛，不绝对收敛。
+
+\item[第 5 题] 当 \(|x|<\frac12\) 时，\(f'(x)=\frac{2}{1+4x^2}=2\sum_{k=0}^{\infty}(-1)^k4^kx^{2k}\)。在此区间逐项积分，并用 \(f(0)=0\)，得
+\[
+f(x)=\sum_{k=0}^{\infty}(-1)^k\frac{2^{2k+1}}{2k+1}x^{2k+1}.
+\]
+比较麦克劳林级数系数，偶次幂系数为零，故
+\[
+f^{(n)}(0)=\begin{cases}
+0,&n=2k,\\
+(-1)^k2^{2k+1}(2k)!,&n=2k+1,
+\end{cases}\qquad k=0,1,2,\ldots.
+\]
+
+\item[第 6 题] 先计算 \(A\)。当 \(0\le x\le\frac14\) 时，\(xy\le\frac14\)，故
+\[
+\int_0^{1/4}\int_0^1\left|xy-\frac14\right|\,dy\,dx
+=\int_0^{1/4}\left(\frac14-\frac{x}{2}\right)dx=\frac{3}{64}.
+\]
+当 \(\frac14\le x\le1\) 时，分界点为 \(y=\frac{1}{4x}\)，于是
+\[
+\int_0^1\left|xy-\frac14\right|dy
+=\int_0^{1/(4x)}\left(\frac14-xy\right)dy+\int_{1/(4x)}^1\left(xy-\frac14\right)dy
+=\frac{x}{2}-\frac14+\frac{1}{16x}.
+\]
+因此
+\[
+A=\frac{3}{64}+\int_{1/4}^1\left(\frac{x}{2}-\frac14+\frac{1}{16x}\right)dx
+=\frac{3}{32}+\frac{\ln2}{8}>0.
+\]
+
+由 \(\iint_D f\,dx\,dy=0\) 及 \(\iint_D xyf\,dx\,dy=1\)，有
+\[
+1=\iint_D\left(xy-\frac14\right)f(x,y)\,dx\,dy.
+\]
+若对所有 \((x,y)\in D\) 都有 \(|Af(x,y)|<1\)，则由连续性和紧致性，\(\max_D|f|<1/A\)。从而
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle 1=\left|\iint_D\left(xy-\frac14\right)f(x,y)\,dx\,dy\right|
+\le \iint_D\left|xy-\frac14\right||f(x,y)|\,dx\,dy
+<\frac1A\iint_D\left|xy-\frac14\right|\,dx\,dy=1,\)}\]
+
+矛盾。因此存在 \((x_0,y_0)\in D\)，使得 \(|Af(x_0,y_0)|\ge1\)。
+
+\item[第 7 题] 当 \((x,y)\ne(0,0)\) 时，由商法则，
+\[
+f_x(x,y)=\frac{3x^2(x^2+y^2)-2x^4}{(x^2+y^2)^2}=\frac{x^2(x^2+3y^2)}{(x^2+y^2)^2},\qquad
+f_y(x,y)=\frac{-2x^3y}{(x^2+y^2)^2}.
+\]
+在原点处，按偏导数定义，
+\[
+f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=1,\qquad
+f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-f(0,0)}h=0.
+\]
+令方向单位向量为 \(l=(\cos\alpha,\sin\alpha)\)。对 \(t\ne0\)，有 \(f(t\cos\alpha,t\sin\alpha)=t\cos^3\alpha\)，故
+\[
+\left.\frac{\partial f}{\partial l}\right|_{(0,0)}=\lim_{t\to0}\frac{f(t\cos\alpha,t\sin\alpha)-f(0,0)}t=\cos^3\alpha.
+\]
+又
+\[
+|f(x,y)|=\frac{|x|^3}{x^2+y^2}\le |x|\longrightarrow0\qquad ((x,y)\to(0,0)),
+\]
+所以 \(f\) 在原点连续。
+
+若 \(f\) 在原点可微，其微分由偏导数确定，线性主部应为 \(L(x,y)=x\)。沿直线 \(y=x\)（\(x\ne0\)），有 \(f(x,x)=x/2\)，于是
+\[
+\frac{|f(x,x)-L(x,x)|}{\sqrt{x^2+x^2}}=\frac1{2\sqrt2},
+\]
+该比值不趋于零，违反可微的定义。因此 \(f\) 在原点不可微。
+
+\item[第 8 题] 令 \(u_n(x)=\dfrac1{n^p+n^q x^2}\)。对任意 \(x\in\mathbb R\)，有
+\[
+0\le u_n(x)\le \frac1{n^p}.
+\]
+因为 \(p>1\)，级数 \(\sum_{n=1}^{\infty}n^{-p}\) 收敛，故由 Weierstrass 判别法，\(\sum_{n=1}^{\infty}u_n(x)\) 在 \(\mathbb R\) 上一致收敛。
+
+对每个 \(n\)，
+\[
+u_n'(x)=-\frac{2n^q x}{(n^p+n^q x^2)^2}.
+\]
+令 \(t=|x|\)，则 \(|u_n'(x)|=g_n(t)\)，其中
+\[
+g_n(t)=\frac{2n^q t}{(n^p+n^q t^2)^2},\qquad
+ g_n'(t)=\frac{2n^q(n^p-3n^q t^2)}{(n^p+n^q t^2)^3}.
+\]
+因此最大值在 \(t^2=n^{p-q}/3\) 处取得，代入可得
+\[
+\sup_{x\in\mathbb R}|u_n'(x)|=\frac{9}{8\sqrt3}\,n^{(q-3p)/2}.
+\]
+若 \(q<3p-2\)，则 \((q-3p)/2<-1\)，从而 \(\sum_{n=1}^{\infty}\sup_{x\in\mathbb R}|u_n'(x)|\) 收敛。因此导数级数在 \(\mathbb R\) 上一致收敛。又原级数在 \(x=0\) 收敛（其值为 \(\sum n^{-p}\)），由函数项级数逐项求导定理（在任意包含 \(0\) 的紧区间上应用），原级数可逐项微分，且
+\[
+\left(\sum_{n=1}^{\infty}u_n(x)\right)'=\sum_{n=1}^{\infty}-\frac{2n^q x}{(n^p+n^q x^2)^2}.
+\]
+
+\item[第 9 题] 1. 对 \(x>0\) 求导，得
+\[
+f'(x)=-\frac{1}{2x^{3/2}}+\frac{1}{2(x+a)^{3/2}}<0,
+\]
+因为 \(a>0\)，故 \(f\) 在 \((0,+\infty)\) 上单调递减。
+
+
+2. 令 \(t=x^2\)，则
+\[
+I=\int_0^{\sqrt{2\pi}}\sin x^2\,dx=\frac12\int_0^{2\pi}\frac{\sin t}{\sqrt t}\,dt.
+\]
+分段并在第二段令 \(t=u+\pi\)，得到
+\[
+I=\frac12\int_0^\pi\sin u\left(\frac1{\sqrt u}-\frac1{\sqrt{u+\pi}}\right)du.
+\]
+令 \(h(u)=u^{-1/2}-(u+\pi)^{-1/2}\)。对 \(0<u<\pi\)，有
+\[
+h'(u)=-\frac1{2u^{3/2}}+\frac1{2(u+\pi)^{3/2}}<0,
+\]
+所以 \(h(u)>h(\pi)=\frac1{\sqrt\pi}-\frac1{\sqrt{2\pi}}\)。又 \(\sin u>0\) 于 \((0,\pi)\)，因此
+\[
+I>\frac12h(\pi)\int_0^\pi\sin u\,du=h(\pi)=\frac1{\sqrt\pi}-\frac1{\sqrt{2\pi}}=\frac{2-\sqrt2}{2\sqrt\pi}.
+\]
+
+
+3. 同样令 \(t=x^2\)，则
+\[
+\int_0^{+\infty}\sin x^2\,dx=\frac12\int_0^{+\infty}\frac{\sin t}{\sqrt t}\,dt.
+\]
+在 \(0\) 附近该积分收敛；在无穷远处，\(t^{-1/2}\) 单调趋于 \(0\)，而 \(\int_0^R\sin t\,dt\) 有界，故由 Dirichlet 判别法，积分收敛。
+
+另一方面，令 \(k\ge1\)。在 \([k\pi+\pi/6,k\pi+5\pi/6]\) 上有 \(|\sin t|\ge1/2\)，从而
+\[
+\int_{k\pi+\pi/6}^{k\pi+5\pi/6}\frac{|\sin t|}{\sqrt t}\,dt\ge \frac{\pi}{3\sqrt{k\pi+5\pi/6}}\ge \frac{C}{\sqrt{k}}
+\]
+其中 \(C>0\) 为常数。因此 \(\int_0^{+\infty}|\sin t|/\sqrt t\,dt\) 发散，原积分不绝对收敛。综上，该反常积分条件收敛。
+
+\item[第 10 题] 1. 令 \(t=x-a>0\)。由题设，\(f(a+t)-f(a)=2t^2+o(t^2)\)，故
+\[
+\frac{f(a+t)-f(a)}{t}=2t+o(t)\longrightarrow 0,
+\]
+所以 \(f'_+(a)=0\)。由于 \(f\) 在 \(a\) 处右侧二阶可导，右侧 Taylor 展开给出
+\[
+f(a+t)-f(a)=f'_+(a)t+\frac12 f''_+(a)t^2+o(t^2).
+\]
+与题设比较，得 \(\frac12 f''_+(a)=2\)，即 \(f''_+(a)=4\)。
+
+
+2. 由 \(f(a)=f(b)\) 及 Rolle 定理，存在 \(c\in(a,b)\)，使 \(f'(c)=0\)。又 \(f'_+(a)=0\)，且 \(f''_+(a)=4\) 蕴含 \(f'(x)\to f'_+(a)=0\)（\(x\to a+\)）。因此 \(f'\) 在 \([a,c]\) 上连续、在 \((a,c)\) 上可导，且 \(f'(a)=f'(c)=0\)。再对 \(f'\) 应用 Rolle 定理，存在 \(\xi\in(a,c)\subset(a,b)\)，使 \(f''(\xi)=0\)。
+
+
+3. 定义
+\[
+\Phi(x)=\begin{cases}\dfrac{f(x)-f(a)}{x-a},&a<x\le b,\\[4pt]0,&x=a.\end{cases}
+\]
+由第1问知 \(\Phi\) 在 \(a\) 处连续，故 \(\Phi\) 在 \([a,b]\) 上连续，并在 \((a,b)\) 上可导。且 \(\Phi(a)=\Phi(b)=0\)。若 \(\Phi\) 恒为零，则 \(f(x)=f(a)\) 对所有 \(x\in(a,b]\) 成立，与 \(f\) 不恒为常数矛盾。故 \(\Phi\) 在某个内部点取非零值；由连续性及端点值为零，它在 \([a,b]\) 上有一个非零的内部极值点 \(\eta\)。由 Fermat 定理，\(\Phi'(\eta)=0\)。而
+\[
+\Phi'(x)=\frac{f'(x)(x-a)-(f(x)-f(a))}{(x-a)^2},
+\]
+代入 \(x=\eta\) 即得
+\[
+f'(\eta)=\frac{f(\eta)-f(a)}{\eta-a}.
+\]
+
+\item[第 11 题] 由于连续函数列在 \([a,b]\) 上一致收敛于 \(f\)，由连续函数一致收敛定理，\(f\) 在 \([a,b]\) 上连续。因此存在常数 \(M\ge 0\)，使得对所有 \(x\in[a,b]\)，有 \(|f(x)|\le M\)。由一致收敛，存在 \(N_0\)，当 \(n\ge N_0\) 时，对所有 \(x\in[a,b]\)，有 \(|f_n(x)-f(x)|<1\)。于是对这些 \(n\)，\(f_n(x)\) 与 \(f(x)\) 均属于紧区间 \([-M-1,M+1]\)。
+
+函数 \(g\) 在该紧区间上连续，故一致连续。给定任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得当 \(u,v\in[-M-1,M+1]\) 且 \(|u-v|<\delta\) 时，\(|g(u)-g(v)|<\varepsilon\)。再由 \(f_n\to f\) 一致收敛，存在 \(N_1\ge N_0\)，使得当 \(n\ge N_1\) 时，\(\sup_{x\in[a,b]}|f_n(x)-f(x)|<\delta\)。因此对所有 \(n\ge N_1\) 及所有 \(x\in[a,b]\)，\(|g(f_n(x))-g(f(x))|<\varepsilon\)。这就证明了 \(g(f_n(x))\) 在 \([a,b]\) 上一致收敛于 \(g(f(x))\)。
+\end{description}
+\end{document}

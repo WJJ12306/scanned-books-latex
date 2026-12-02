@@ -1,0 +1,253 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南师范大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\[\lim_{x\to0}\frac{1}{x^2}\ln\frac{\sin x}{x}.\]
+
+\item[第 2 题] 求极限：\[\lim_{n\to\infty}\left(1-\frac12+\frac13-\cdots+(-1)^{n-1}\frac1n\right).\]
+
+\item[第 3 题] 设 $f(x)=\frac{x^4}{1-x^2}$，求 $f^{(2026)}(0)$。
+
+\item[第 4 题] 设 $f(x)$ 在 $(-\infty,+\infty)$ 上连续，$f'(0)$ 存在，且
+\[
+f(x)=x^3+x^2\lim_{x\to0}\frac{f(x)}{x}-x\int_0^1 f(t)\,dt.
+\]
+求 $f(x)$。
+
+\item[第 5 题] 求曲面 $x=\sqrt{2y^2+3z^2-4}$ 上垂直于直线 $\frac{x-2}{1}=\frac{y-3}{2}=\frac{z}{3}$ 的切平面方程。
+
+\item[第 6 题] 设 $f(x)$ 二次可微，且 $\sup_{x\in[0,1]}f''(x)\le2$。若 $f(0)=f(1)=2$，且曲线 $y=f(x)-x^2$ 与直线 $y=2-x$ 交于点 $(x_0,y_0)$，其中 $0<x_0<1$，求 $f(x)$ 在 $[0,1]$ 上的表达式。
+
+\item[第 7 题] 设 $p>0$。广义积分 $\int_0^{+\infty}\frac{\sin x}{x^p+\sin x}\,dx$ 条件收敛，求 $p$ 的范围。
+
+\item[第 8 题] 计算级数 $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}$。
+
+\item[第 9 题] 设曲线 $L:x^2+y^2=16$，取逆时针方向，求 $\displaystyle\oint_L\frac{y\,dx-x\,dy}{x^2+xy+y^2}$。
+
+\item[第 10 题] 计算曲面积分 $\displaystyle I=\iint_S\frac{2x\,dy\,dz+(x+2)^2\,dx\,dy}{\sqrt{x^2+y^2+z^2}}$，其中 $S:z=-\sqrt{4-x^2-y^2}$，取上侧。
+
+\item[第 11 题] 设 $f\in C^1[0,1]$，定义 $s_n=\int_0^1 f(x)\,dx-\frac1n\sum_{k=1}^n f\left(\frac{k}{n}\right)$。求 $\displaystyle\lim_{n\to\infty}ns_n$。
+
+\item[第 12 题] 设 $f(x,y)$ 在闭区域 $D=\{(x,y):x^2+y^2\le1\}$ 上有二阶连续偏导数，且 $f_{xx}+f_{yy}=\sin(x^2+y^2)$。求 $\displaystyle\iint_D(xf_x+yf_y)\,dx\,dy$。
+
+\item[第 13 题] 设 $I(\alpha)=\displaystyle\int_0^1\frac{\ln(1+\alpha x)}{1+x^2}\,dx$，$\alpha\ge0$。求 $I(1)$。
+
+\item[第 14 题] 设函数 $f(x),g(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $g'(x)\ne0$。证明：存在 $\xi\in(a,b)$，使得 $\displaystyle\frac{f'(\xi)}{g'(\xi)}=\frac{f(\xi)-f(a)}{g(b)-g(\xi)}$。
+
+\item[第 15 题] 用有限覆盖定理证明：闭区间 $[a,b]$ 上的连续函数 $f(x)$ 一定在 $[a,b]$ 上一致连续。
+
+\item[第 16 题] 设函数 $f(x),g(x)$ 在 $[a,b]$ 上连续，且有相同的单调性。证明：\[(b-a)\int_a^b f(x)g(x)\,dx\ge\int_a^b f(x)\,dx\int_a^b g(x)\,dx.\]
+
+\item[第 17 题] 设函数 $f(x)$ 定义在 $[-1,1]$ 上，且 $f''(0)$ 存在。证明：级数 $\displaystyle\sum_{n=1}^{\infty}f\left(\frac1n\right)$ 绝对收敛当且仅当 $f(0)=f'(0)=0$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to0\) 时，\(\frac{\sin x}{x}=1-\frac{x^2}{6}+O(x^4)\)。令 \(u=-\frac{x^2}{6}+O(x^4)\)，则 \(\ln(1+u)=u+O(u^2)\)，故
+\[
+\ln\frac{\sin x}{x}=-\frac{x^2}{6}+O(x^4).
+\]
+因此
+\[
+\lim_{x\to0}\frac{1}{x^2}\ln\frac{\sin x}{x}=-\frac16.
+\]
+
+\item[第 2 题] 由交错级数判别法，级数 $\sum_{n=1}^{\infty}(-1)^{n-1}/n$ 收敛。对 $0\le x<1$，有 $\ln(1+x)=\sum_{n=1}^{\infty}(-1)^{n-1}x^n/n$。由 Abel 定理令 $x\to1^-$，得该级数的和为 $\lim_{x\to1^-}\ln(1+x)=\ln2$。因此所求极限为 $\boxed{\ln2}$。
+
+\item[第 3 题] 当 $|x|<1$ 时，\[
+f(x)=\frac{x^4}{1-x^2}=x^4\sum_{m=0}^{\infty}x^{2m}=\sum_{m=0}^{\infty}x^{2m+4}.
+\]
+其中 $x^{2026}$ 项对应 $2m+4=2026$，即 $m=1011$，其系数为 $1$。由幂级数系数与导数的关系，$f^{(2026)}(0)=2026!$。
+
+\item[第 4 题] 令
+\[
+A=\lim_{x\to0}\frac{f(x)}{x},\qquad B=\int_0^1 f(t)\,dt.
+\]
+题设化为
+\[
+f(x)=x^3+Ax^2-Bx.
+\]
+令 \(x=0\) 得 \(f(0)=0\)，故由 \(f'(0)\) 存在，\(A=f'(0)=\lim_{x\to0}f(x)/x\)。将上式除以 \(x\) 并令 \(x\to0\)，得到 \(A=-B\)。另一方面，
+\[
+B=\int_0^1(x^3+Ax^2-Bx)\,dx=\frac14+\frac A3-\frac B2.
+\]
+代入 \(A=-B\)，得 \(B=\frac14-\frac B3-\frac B2\)，所以 \(\frac{11}{6}B=\frac14\)，即 \(B=\frac3{22}\)，进而 \(A=-\frac3{22}\)。因此
+\[
+\boxed{f(x)=x^3-\frac3{22}x^2-\frac3{22}x}.
+\]
+
+\item[第 5 题] 令 $F(x,y,z)=x^2-2y^2-3z^2+4$，则曲面满足 $F=0$ 且 $x\ge 0$。曲面在点 $(x,y,z)$ 处的法向量为 $\nabla F=(2x,-4y,-6z)$。切平面垂直于方向向量为 $(1,2,3)$ 的直线，因此其法向量平行于 $(1,2,3)$。设 $\nabla F=\lambda(1,2,3)$，得 $x=\frac{\lambda}{2}$、$y=-\frac{\lambda}{2}$、$z=-\frac{\lambda}{2}$。代入 $F=0$：
+\[\frac{\lambda^2}{4}-2\frac{\lambda^2}{4}-3\frac{\lambda^2}{4}+4=0,\]
+故 $\lambda^2=4$。由 $x\ge0$ 可知 $\lambda=2$，切点为 $(1,-1,-1)$。该点处法向量平行于 $(1,2,3)$，所以切平面为
+\[(x-1)+2(y+1)+3(z+1)=0,\]
+即 $\boxed{x+2y+3z+4=0}$。
+
+\item[第 6 题] 令 $h(x)=f(x)-x^2$，则 $h''(x)=f''(x)-2\le0$，所以 $h$ 在 $[0,1]$ 上为凹函数。又 $h(0)=2$、$h(1)=1$，故其端点弦为 $2-x$，并且 $h(x)\ge2-x$。交点条件给出 $h(x_0)=2-x_0$。
+
+若 $0\le x<x_0$，取 $\lambda=(1-x_0)/(1-x)>0$，则 $x_0=\lambda x+(1-\lambda)\cdot1$。由凹性，
+\[h(x_0)\ge\lambda h(x)+(1-\lambda)h(1)\ge\lambda(2-x)+(1-\lambda)\cdot1=2-x_0.\]
+首尾相等，故 $h(x)=2-x$。若 $x_0<x\le1$，取 $\mu=x_0/x>0$，则 $x_0=\mu x+(1-\mu)\cdot0$，同理
+\[h(x_0)\ge\mu h(x)+(1-\mu)h(0)\ge\mu(2-x)+(1-\mu)\cdot2=2-x_0,\]
+从而 $h(x)=2-x$。因此全区间上 $h(x)=2-x$，于是
+\[\boxed{f(x)=x^2-x+2\quad(0\le x\le1).}\]
+
+\item[第 7 题] 在 $x=0$ 附近，若 $0<p<1$，被积函数等价于 $x^{1-p}$；若 $p=1$，等价于常数 $1/2$；若 $p>1$，等价于 $1$。因此原积分在零点附近均收敛。
+
+对充分大的 $x$，有恒等式
+\[
+\frac{\sin x}{x^p+\sin x}=\frac{\sin x}{x^p}-\frac{\sin^2x}{x^p(x^p+\sin x)}.
+\]
+第一项的积分对所有 $p>0$ 均由 Dirichlet 判别法收敛。第二项为非负项，且其分母中的 $x^p+\sin x$ 与 $x^p$ 同阶，故该项与 $\sin^2x/x^{2p}$ 同阶。利用 $\sin^2x=(1-\cos 2x)/2$，可知 $\int^\infty \sin^2x/x^{2p}\,dx$ 当且仅当 $2p>1$ 收敛。因此原积分普通收敛当且仅当 $p>1/2$。
+
+又当 $x\to\infty$ 时，$x^p+\sin x\sim x^p$，故被积函数绝对值与 $|\sin x|/x^p$ 同阶。由于 $|\sin x|$ 的周期平均值为正，$\int^\infty |\sin x|/x^p\,dx$ 当且仅当 $p>1$ 收敛。于是原积分条件收敛当且仅当 $\boxed{\frac12<p\le 1}$。
+
+\item[第 8 题] 由余弦函数的 Maclaurin 展开（该级数对一切实数收敛），
+\[
+\cos x=\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}.
+\]
+令 $x=1$，得
+\[
+\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n)!}=\cos 1.
+\]
+因此，级数的和为 $\boxed{\cos 1}$。
+
+\item[第 9 题] 取参数方程 $x=4\cos\theta$，$y=4\sin\theta$，$0\le\theta\le2\pi$，方向为逆时针。于是 $dx=-4\sin\theta\,d\theta$，$dy=4\cos\theta\,d\theta$，且
+\[y\,dx-x\,dy=-16\,d\theta,\qquad x^2+xy+y^2=16(1+\sin\theta\cos\theta).\]
+因此
+\[\oint_L\frac{y\,dx-x\,dy}{x^2+xy+y^2}=-\int_0^{2\pi}\frac{d\theta}{1+\frac12\sin2\theta}.\]
+令 $u=2\theta$，利用被积函数关于 $u$ 的 $2\pi$ 周期性及公式 $\displaystyle\int_0^{2\pi}\frac{du}{a+b\sin u}=\frac{2\pi}{\sqrt{a^2-b^2}}$（$a>|b|$），得
+\[\int_0^{2\pi}\frac{d\theta}{1+\frac12\sin2\theta}=\int_0^{2\pi}\frac{du}{1+\frac12\sin u}=\frac{2\pi}{\sqrt{1-\frac14}}=\frac{4\pi}{\sqrt3}.\]
+故原积分为 $\displaystyle-\frac{4\pi}{\sqrt3}$。分母满足 $1+\sin\theta\cos\theta\ge\frac12$，积分沿曲线处处有定义。
+
+\item[第 10 题] 在曲面 $S$ 上有 $x^2+y^2+z^2=4$，故分母恒为 $2$。将被积式写成第二型曲面积分 $P\,dy\,dz+Q\,dz\,dx+R\,dx\,dy$，其中 $P=x$，$Q=0$，$R=\frac{(x+2)^2}{2}$。
+
+令 $z=f(x,y)=-\sqrt{4-x^2-y^2}$，投影区域为 $D:x^2+y^2\le 4$。取上侧，即法向量的 $z$ 分量为正，因此 $dy\,dz=-f_x\,dx\,dy$，$dz\,dx=-f_y\,dx\,dy$，而 $dx\,dy=dx\,dy$。由于 $f_x=\frac{x}{\sqrt{4-x^2-y^2}}$，有
+\[
+I=\iint_D\left(-\frac{x^2}{\sqrt{4-x^2-y^2}}+\frac{(x+2)^2}{2}\right)dx\,dy.
+\]
+
+用极坐标计算第一项：
+\[
+\iint_D\frac{x^2}{\sqrt{4-x^2-y^2}}\,dx\,dy
+=\pi\int_0^2\frac{r^3}{\sqrt{4-r^2}}\,dr
+=\frac{16\pi}{3}.
+\]
+又由圆盘对称性，$\iint_Dx\,dx\,dy=0$，且 $\iint_Dx^2\,dx\,dy=4\pi$、$\operatorname{area}(D)=4\pi$，所以
+\[
+\iint_D\frac{(x+2)^2}{2}\,dx\,dy
+=\frac12(4\pi+16\pi)=10\pi.
+\]
+因此 $I=-\frac{16\pi}{3}+10\pi=\boxed{\frac{14\pi}{3}}$。
+
+\item[第 11 题] 令 \(h=1/n\)，\(\omega(h)=\sup_{|u-v|\le h}|f'(u)-f'(v)|\to0\)。在第k个小区间，微积分基本定理给
+\[
+f(x)-f(kh)=f'(kh)(x-kh)+r_k(x),\quad |r_k(x)|\le\omega(h)|x-kh|.
+\]
+积分得到
+\[
+\int_{(k-1)h}^{kh}f(x)\,dx-hf(kh)=-\frac{h^2}{2}f'(kh)+R_k,
+\quad |R_k|\le\frac{h^2}{2}\omega(h).
+\]
+求和并乘n，余项总和绝对值不超过 \(\omega(1/n)/2\)，故
+\[
+ns_n=-\frac1{2n}\sum_{k=1}^nf'(k/n)+o(1)
+\longrightarrow-\frac12\int_0^1f'(x)\,dx
+=\boxed{\frac{f(0)-f(1)}2}.
+\]
+这里误差界对所有小区间统一成立，没有把逐点小量直接求和。
+
+\item[第 12 题] 令 $F(r)=\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,d\theta$。对 $r>0$，极坐标下有 $\Delta f=f_{rr}+\frac1r f_r+\frac1{r^2}f_{\theta\theta}$。对 $\theta$ 积分，周期性给出 $\int_0^{2\pi}f_{\theta\theta}\,d\theta=0$，故 $F''(r)+\frac1rF'(r)=2\pi\sin r^2$，即 $(rF'(r))'=2\pi r\sin r^2$。由 $f$ 在原点光滑，$rF'(r)\to0$，从而 $rF'(r)=2\pi\int_0^r\rho\sin\rho^2\,d\rho=\pi(1-\cos r^2)$。又 $xf_x+yf_y=rf_r$，于是
+\[
+\iint_D(xf_x+yf_y)\,dx\,dy=\int_0^1r^2F'(r)\,dr=\pi\int_0^1r(1-\cos r^2)\,dr.
+\]
+令 $u=r^2$，结果为 $\frac\pi2\int_0^1(1-\cos u)\,du=\boxed{\frac\pi2(1-\sin1)}$。
+
+\item[第 13 题] 令 $x=\tan t$，则 $0\le t\le\frac{\pi}{4}$，且 $\frac{dx}{1+x^2}=dt$。因此
+\[
+I(1)=\int_0^{\pi/4}\ln(1+\tan t)\,dt.
+\]
+又
+\[
+1+\tan t=\frac{\sin t+\cos t}{\cos t}=\frac{\sqrt{2}\cos(t-\pi/4)}{\cos t},
+\]
+故
+\[
+I(1)=\int_0^{\pi/4}\left(\frac12\ln 2+\ln\cos(t-\pi/4)-\ln\cos t\right)dt.
+\]
+由 $\cos$ 为偶函数，换元 $u=t-\pi/4$ 得
+\[
+\int_0^{\pi/4}\ln\cos(t-\pi/4)\,dt
+=\int_{-\pi/4}^0\ln\cos u\,du
+=\int_0^{\pi/4}\ln\cos u\,du.
+\]
+两项相消，得到
+\[
+\boxed{I(1)=\frac{\pi\ln 2}{8}}.
+\]
+
+\item[第 14 题] 令 $H(x)=(f(x)-f(a))(g(b)-g(x))$。则 $H$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $H(a)=H(b)=0$。由 Rolle 定理，存在 $\xi\in(a,b)$ 使 $H'(\xi)=0$。而
+\[
+H'(x)=f'(x)(g(b)-g(x))-g'(x)(f(x)-f(a)),
+\]
+故
+\[
+f'(\xi)(g(b)-g(\xi))=g'(\xi)(f(\xi)-f(a)).
+\]
+由于 $g'$ 处处非零且具有 Darboux 性质，$g'$ 在 $(a,b)$ 上不变号。由中值定理，$g$ 在 $[a,b]$ 上严格单调，因此 $g(b)-g(\xi)\ne0$；又 $g'(\xi)\ne0$。两边除以 $g'(\xi)(g(b)-g(\xi))$，即得
+\[
+\frac{f'(\xi)}{g'(\xi)}=\frac{f(\xi)-f(a)}{g(b)-g(\xi)}.
+\]
+
+\item[第 15 题] 任取 $\varepsilon>0$。由 $f$ 在 $[a,b]$ 上连续，对每个 $x\in[a,b]$，存在 $\delta_x>0$，使得对任意 $y\in[a,b]$，若 $|y-x|<\delta_x$，则 $|f(y)-f(x)|<\varepsilon/2$。
+
+开区间族 $\left\{\left(x-\frac{\delta_x}{2},x+\frac{\delta_x}{2}\right):x\in[a,b]\right\}$ 覆盖 $[a,b]$。由有限覆盖定理，可取有限个点 $x_1,\ldots,x_m$，使相应的开区间仍覆盖 $[a,b]$。令 $\delta=\frac12\min_{1\le j\le m}\delta_{x_j}>0$。
+
+若 $u,v\in[a,b]$ 且 $|u-v|<\delta$，则 $u$ 属于某个开区间 $\left(x_j-\frac{\delta_{x_j}}2,x_j+\frac{\delta_{x_j}}2\right)$，故 $|u-x_j|<\delta_{x_j}/2$。又因 $\delta\le\delta_{x_j}/2$，
+\[
+|v-x_j|\le |v-u|+|u-x_j|<\delta+\frac{\delta_{x_j}}2\le\delta_{x_j}.
+\]
+因此 $|f(u)-f(x_j)|<\varepsilon/2$ 且 $|f(v)-f(x_j)|<\varepsilon/2$，从而
+\[
+|f(u)-f(v)|\le |f(u)-f(x_j)|+|f(v)-f(x_j)|<\varepsilon.
+\]
+所取的 $\delta$ 与 $u,v$ 无关，故 $f$ 在 $[a,b]$ 上一致连续。
+
+\item[第 16 题] 若 $f,g$ 同为单调递增，或同为单调递减，则对任意 $x,y\in[a,b]$，有 $(f(x)-f(y))(g(x)-g(y))\ge 0$。因此
+\[
+\int_a^b\int_a^b (f(x)-f(y))(g(x)-g(y))\,dx\,dy\ge 0.
+\]
+展开左边，并利用连续函数在矩形区域上的积分可分离，得
+\[
+2(b-a)\int_a^b f(x)g(x)\,dx-2\left(\int_a^b f(x)\,dx\right)\left(\int_a^b g(x)\,dx\right)\ge 0.
+\]
+两边除以 $2$，即得所证不等式。
+
+\item[第 17 题] 必要性：若级数绝对收敛，则其通项趋于零，即 $f(1/n)\to 0$。由 $f''(0)$ 存在可知 $f$ 在 $0$ 处连续，故 $f(0)=\lim_{n\to\infty}f(1/n)=0$。又由 $f'(0)$ 的定义，
+\[
+nf\left(\frac1n\right)=\frac{f(1/n)-f(0)}{1/n}\longrightarrow f'(0).
+\]
+若 $f'(0)\ne 0$，则存在 $c>0$，使得充分大的 $n$ 满足 $\left|f\left(\frac1n\right)\right|\ge c/n$，这与调和级数发散矛盾。因此 $f'(0)=0$。
+
+充分性：若 $f(0)=f'(0)=0$，由 $f''(0)$ 存在及 Taylor 公式的 Peano 余项，
+\[
+f(x)=\frac12f''(0)x^2+o(x^2)\qquad(x\to0).
+\]
+因此存在常数 $C>0$ 和 $\eta>0$，使得 $|x|<\eta$ 时 $|f(x)|\le Cx^2$。于是当 $n$ 充分大时，
+\[
+\left|f\left(\frac1n\right)\right|\le \frac{C}{n^2}.
+\]
+由 $\sum_{n=1}^{\infty}1/n^2$ 收敛及比较判别法，所给级数绝对收敛；有限个初始项不影响收敛性。
+\end{description}
+\end{document}

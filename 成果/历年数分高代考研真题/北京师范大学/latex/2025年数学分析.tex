@@ -1,0 +1,616 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）已知数列 $\{a_n\}$ 满足 $a_1 = \sqrt{3}, a_{n+1} = \sqrt{3 + a_n}$ , 证明: $\{a_n\}$ 收敛.
+
+\item[第 2 题] （15 分）求极限 $\lim\limits_{n\to\infty} \frac{\pi}{n} \sum\limits_{k=1}^n \frac{1}{2 + \cos \frac{k\pi}{n}}$ .
+
+\item[第 3 题] （15 分）已知 $f(x)$ 在 $[0, 2]$ 上可导, 且 $f(0) = 0$, $f'(x)$ 在 $[0, 2]$ 上连续. 证明:
+\[\int_0^2 |f(x) f'(x)| dx \le \int_0^2 |f'(x)|^2 dx.\]
+
+\item[第 4 题] （15 分）求级数和 $\sum\limits_{n=0}^\infty \frac{1}{n!} (n + 1) (n + 2) x^n$ .
+
+\item[第 5 题] （15 分）已知 $A \in \mathbb{R}$ , 函数 $f(x)$ 在 $[0, +\infty)$ 上连续, 且 $\lim\limits_{x\to+\infty} f(x) = A$ . 证明:
+\[\lim_{x\to+\infty} \frac{1}{x} \int_0^x f(t) dt = A.\]
+
+\item[第 6 题] （15 分）判断 $\int_2^{+\infty} \frac{\sin x}{\ln x} \arctan x \, dx$ 的敛散性, 并说明理由.
+
+\item[第 7 题] （15 分）求
+\[f(x, y) = -x^2 y (x + y - 4)\]
+在与 $x$ 轴, $y$ 轴, 直线 $y = 6 - x$ 围成的闭区域 $D$ 中的极值, 最大值与最小值.
+
+\item[第 8 题] （15 分）已知 $f(x, y) = g(|xy|)$ , 且 $g(0) = 0$ , 在 $z > 0$ 附近, 有 $|g(z)| \le z^\alpha, \alpha > \frac{1}{2}$.
+证明: $f(x, y)$ 在 $(0,0)$ 处可微.
+
+\item[第 9 题] （15 分）已知 $\Sigma$ 为单位球面 $x^2 + y^2 + z^2 = 1$ , 取外侧. 求曲面积分
+\[\iint_\Sigma \frac{x \, \mathrm{d}y\mathrm{d}z + y \, \mathrm{d}z\mathrm{d}x + z \, \mathrm{d}x\mathrm{d}y}{(2x^2 + 2y^2 + z^2)^\frac{3}{2}}.\]
+
+\item[第 10 题] （15 分）求三重积分
+\[\iiint_{x^2+y^2+z^2 \le 2z} \left( \sqrt{x^2 + y^2 + z^2} + x - y^3 \right) \mathrm{d}V.\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+\textbf{第一步：确立上界与不动点}
+
+递推关系式为 $a_{n+1} = \sqrt{3 + a_n}$，初值 $a_1 = \sqrt{3} > 0$。由此可知对一切正整数 $n$，均有 $a_n > 0$。
+考察对应的递推函数 $f(x) = \sqrt{3 + x}$ ($x \ge 0$)。若数列收敛于极限 $L$，则在递推式两端取极限可得不动点方程：
+\[
+L = \sqrt{3 + L} \iff L^2 - L - 3 = 0.
+\]
+方程在正半轴上有唯一实根：
+\[
+L = \frac{1 + \sqrt{13}}{2}.
+\]
+由于 $9 < 13 < 16$，故 $2 < L < 2.5$，而初值满足 $a_1 = \sqrt{3} < 2 < L$。
+
+下面用数学归纳法证明：对一切正整数 $n$，恒有 $0 < a_n < L$。
+
+1. 当 $n = 1$ 时，$a_1 = \sqrt{3}$，显然 $0 < a_1 < L$，基础步骤成立。
+
+2. 归纳假设：设当 $n = k$ 时结论成立，即 $0 < a_k < L$。
+
+3. 归纳递推：当 $n = k + 1$ 时，由函数 $f(x) = \sqrt{3 + x}$ 在 $[0, +\infty)$ 上严格单调递增，得：
+\[
+a_{k+1} = \sqrt{3 + a_k} > \sqrt{3} > 0,
+\]
+且由归纳假设 $a_k < L$ 与不动点性质 $L = \sqrt{3 + L}$，得：
+\[
+a_{k+1} = \sqrt{3 + a_k} < \sqrt{3 + L} = L.
+\]
+由数学归纳法可知，数列 $\{a_n\}$ 对一切正整数 $n$ 均满足 $0 < a_n < L$，因此数列 $\{a_n\}$ 有上界。
+
+\textbf{第二步：证明数列的严格单调递增性}
+
+考察相邻两项的平方差：
+\[
+a_{n+1}^2 - a_n^2 = (3 + a_n) - a_n^2 = -(a_n^2 - a_n - 3).
+\]
+因为二次多项式 $x^2 - x - 3$ 的两根分别为 $L = \frac{1+\sqrt{13}}{2} > 0$ 与 $x_2 = \frac{1-\sqrt{13}}{2} < 0$，可进行因式分解：
+\[
+a_{n+1}^2 - a_n^2 = -(a_n - L)(a_n - x_2) = (L - a_n)\left(a_n + \frac{\sqrt{13}-1}{2}\right).
+\]
+根据第一步的结论，对任意 $n \ge 1$，恒有 $0 < a_n < L$，因此：
+\[
+L - a_n > 0 \quad \text{且} \quad a_n + \frac{\sqrt{13}-1}{2} > 0.
+\]
+从而：
+\[
+a_{n+1}^2 - a_n^2 > 0.
+\]
+由于数列各项均为正数（$a_{n+1} > 0, a_n > 0$），不等式两端开平方保持方向，因此：
+\[
+a_{n+1} > a_n \quad (n \ge 1).
+\]
+即数列 $\{a_n\}$ 严格单调递增。
+
+\textbf{第三步：应用单调有界原理得出结论}
+
+综上所述，数列 $\{a_n\}$ 严格单调递增且存在上界 $L = \frac{1+\sqrt{13}}{2}$。
+根据单调有界原理（单调递增且有上界的数列必有极限），数列 $\{a_n\}$ 收敛。
+
+\textbf{补充说明（极限值计算）：}
+若进一步求其极限，设 $\lim\limits_{n\to\infty} a_n = A$。在递推关系式 $a_{n+1} = \sqrt{3 + a_n}$ 两端令 $n \to \infty$ 取极限，由连续性可得：
+\[
+A = \sqrt{3 + A} \iff A^2 - A - 3 = 0.
+\]
+因数列各项满足 $a_n \ge a_1 = \sqrt{3} > 0$，故由极限的保号性有 $A \ge \sqrt{3} > 0$。舍去负根，即得该数列的极限为：
+\[
+\lim_{n\to\infty} a_n = \frac{1 + \sqrt{13}}{2}.
+\]
+
+\item[第 2 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+设函数 $f(x) = \frac{1}{2 + \cos x}$，定义在闭区间 $[0, \pi]$ 上。
+因为对任意 $x \in [0, \pi]$，都有 $-1 \le \cos x \le 1$，所以分母满足 $2 + \cos x \ge 1 > 0$。因此 $f(x)$ 在 $[0, \pi]$ 上连续，从而 Riemann 可积。
+
+将区间 $[0, \pi]$ 作 $n$ 等分，分点为
+\[
+x_k = \frac{k\pi}{n} \quad (k = 0, 1, \dots, n),
+\]
+每个子区间的长度为 $\Delta x_k = \frac{\pi}{n}$。
+取每个子区间的右端点作为介点 $\xi_k = x_k = \frac{k\pi}{n} \in [x_{k-1}, x_k]$，则原和式即为 $f(x)$ 在 $[0, \pi]$ 上的一个 Riemann 和：
+\[
+\sum_{k=1}^n f(\xi_k) \Delta x_k = \frac{\pi}{n} \sum_{k=1}^n \frac{1}{2 + \cos \frac{k\pi}{n}}.
+\]
+分割细度 $\lambda = \max\limits_{1\le k\le n} \Delta x_k = \frac{\pi}{n} \to 0$ ($n \to \infty$)。由定积分的定义，有
+\[
+\lim_{n\to\infty} \frac{\pi}{n} \sum_{k=1}^n \frac{1}{2 + \cos \frac{k\pi}{n}} = \int_0^\pi \frac{1}{2 + \cos x} \,\mathrm{d}x.
+\]
+
+下面计算定积分 $I = \int_0^\pi \frac{1}{2 + \cos x} \,\mathrm{d}x$。
+令 $t = \tan\frac{x}{2}$。当 $x$ 从 $0$ 增至 $\pi$ 时，半角 $\frac{x}{2}$ 从 $0$ 增至 $\frac{\pi}{2}$，对应 $t \in [0, +\infty)$。
+根据半角代换公式：
+\[
+\cos x = \frac{1 - t^2}{1 + t^2}, \quad \mathrm{d}x = \frac{2}{1 + t^2} \,\mathrm{d}t.
+\]
+代入被积表达式中，分母化为
+\[
+2 + \cos x = 2 + \frac{1 - t^2}{1 + t^2} = \frac{t^2 + 3}{1 + t^2},
+\]
+故被积微分形式为
+\[
+\frac{\mathrm{d}x}{2 + \cos x} = \frac{\frac{2}{1 + t^2} \,\mathrm{d}t}{\frac{t^2 + 3}{1 + t^2}} = \frac{2}{t^2 + 3} \,\mathrm{d}t.
+\]
+当 $x \to \pi^-$ 时 $t \to +\infty$。将定积分转化为广义积分计算：
+\[
+\begin{aligned}
+I &= \int_0^{+\infty} \frac{2}{t^2 + (\sqrt{3})^2} \,\mathrm{d}t \\
+&= \left. \frac{2}{\sqrt{3}} \arctan
+\left(\frac{t}{\sqrt{3}}\right) \right|_0^{+\infty} \\
+&= \frac{2}{\sqrt{3}}
+\left( \frac{\pi}{2} - 0 \right) \\
+&= \frac{\pi}{\sqrt{3}} \\
+&= \frac{\sqrt{3}\pi}{3}.
+\end{aligned}
+\]
+
+综上，所求极限为
+\[
+\lim_{n\to\infty} \frac{\pi}{n} \sum_{k=1}^n \frac{1}{2 + \cos \frac{k\pi}{n}} = \frac{\sqrt{3}\pi}{3}.
+\]
+
+\item[第 3 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+\textbf{第一步：构造变上限积分辅助函数并进行逐点控制}
+
+由条件知 $f'(x)$ 在 $[0, 2]$ 上连续，从而绝对值函数 $|f'(x)|$ 亦在 $[0, 2]$ 上连续。
+定义辅助函数：
+\[
+F(x) = \int_0^x |f'(t)| \,\mathrm{d}t, \quad x \in [0, 2].
+\]
+由微积分学基本定理，$F(x)$ 在 $[0, 2]$ 上连续可导，且满足：
+\[
+F'(x) = |f'(x)| \ge 0, \quad F(0) = 0.
+\]
+因此 $F(x)$ 在 $[0, 2]$ 上单调递增，且恒有 $F(x) \ge 0$。
+
+又已知 $f(0) = 0$ 且 $f'(x)$ 在 $[0, 2]$ 上连续，根据 Newton--Leibniz 公式，对任意 $x \in [0, 2]$，有：
+\[
+f(x) = f(0) + \int_0^x f'(t) \,\mathrm{d}t = \int_0^x f'(t) \,\mathrm{d}t.
+\]
+对两端取绝对值并由定积分绝对值不等式放缩，可得：
+\[
+|f(x)| = \left| \int_0^x f'(t) \,\mathrm{d}t \right| \le \int_0^x |f'(t)| \,\mathrm{d}t = F(x).
+\]
+
+\textbf{第二步：估计乘积的定积分}
+
+由上述逐点估计及 $F'(x) = |f'(x)| \ge 0$，对任意 $x \in [0, 2]$ 恒有：
+\[
+|f(x) f'(x)| = |f(x)| |f'(x)| \le F(x) F'(x).
+\]
+两端函数均在 $[0, 2]$ 上连续，因而 Riemann 可积。在区间 $[0, 2]$ 上积分得：
+\[
+\int_0^2 |f(x) f'(x)| \,\mathrm{d}x \le \int_0^2 F(x) F'(x) \,\mathrm{d}x.
+\]
+注意到被积函数满足 $F(x) F'(x) = \frac{1}{2} \frac{\mathrm{d}}{\mathrm{d}x} [F(x)^2]$，利用微积分基本公式及 $F(0) = 0$，有：
+\[
+\int_0^2 F(x) F'(x) \,\mathrm{d}x = \left. \frac{1}{2} F(x)^2 \right|_0^2 = \frac{1}{2} F(2)^2 = \frac{1}{2} \left( \int_0^2 |f'(t)| \,\mathrm{d}t \right)^2.
+\]
+
+\textbf{第三步：利用 Cauchy-Schwarz 不等式完成放缩}
+
+在区间 $[0, 2]$ 上，对常数函数 $1$ 与连续函数 $|f'(t)|$ 应用 Cauchy-Schwarz 连续积分不等式：
+\[
+\left( \int_0^2 1 \cdot |f'(t)| \,\mathrm{d}t \right)^2 \le \left( \int_0^2 1^2 \,\mathrm{d}t \right) \left( \int_0^2 |f'(t)|^2 \,\mathrm{d}t \right) = 2 \int_0^2 |f'(t)|^2 \,\mathrm{d}t.
+\]
+将该估计代入第二步的结论中，即得：
+\[
+\int_0^2 |f(x) f'(x)| \,\mathrm{d}x \le \frac{1}{2} \cdot 2 \int_0^2 |f'(t)|^2 \,\mathrm{d}t = \int_0^2 |f'(x)|^2 \,\mathrm{d}x.
+\]
+原不等式得证。
+
+\textbf{注记（等号成立条件）：}
+等号成立当且仅当 Cauchy-Schwarz 不等式取等号，要求 $|f'(t)|$ 与常数函数 $1$ 在 $[0, 2]$ 上线性相关。由于 $f'(x)$ 在 $[0, 2]$ 上连续，故 $f'(x) \equiv k$（$k \in \mathbb{R}$）。结合 $f(0) = 0$ 得等号当且仅当 $f(x) = kx$（$k \in \mathbb{R}$）。
+
+\item[第 4 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+\textbf{第一步：求幂级数的收敛半径与收敛域}
+
+记待求和的幂级数为
+\[
+S(x) = \sum_{n=0}^\infty a_n x^n = \sum_{n=0}^\infty \frac{(n+1)(n+2)}{n!} x^n.
+\]
+其系数为 $a_n = \frac{(n+1)(n+2)}{n!}$。
+当 $x \ne 0$ 时，考察相邻两项绝对值的比值极限：
+\[
+\begin{aligned}
+\lim_{n\to\infty} \left| \frac{a_{n+1} x^{n+1}}{a_n x^n} \right| &= \lim_{n\to\infty} \frac{(n+2)(n+3)}{(n+1)!} \cdot \frac{n!}{(n+1)(n+2)} |x| \\
+&= \lim_{n\to\infty} \frac{n+3}{(n+1)^2} |x| \\
+&= 0.
+\end{aligned}
+\]
+由 D'Alembert 比值审敛法，由于该极限对任意实数 $x$ 恒等于 $0 < 1$，故原幂级数在全实数域 $(-\infty, +\infty)$ 上绝对收敛。
+因此，收敛半径 $R = +\infty$，收敛域为 $(-\infty, +\infty)$，和函数 $S(x)$ 在整个实数轴 $\mathbb{R}$ 上有良定义。
+
+\textbf{第二步：分子多项式按下降阶乘分解}
+
+为了利用指数函数展开式的性质消去分母中的阶乘，将分子二次多项式 $(n+1)(n+2) = n^2 + 3n + 2$ 表示为下降阶乘多项式的线性组合：
+\[
+(n+1)(n+2) = n(n-1) + 4n + 2.
+\]
+由于分解出的各个级数均在 $(-\infty, +\infty)$ 上绝对收敛，满足级数线性运算的合法性条件，原级数可逐项拆分为三个幂级数之和：
+\[
+S(x) = \sum_{n=0}^\infty \frac{n(n-1)}{n!} x^n + 4 \sum_{n=0}^\infty \frac{n}{n!} x^n + 2 \sum_{n=0}^\infty \frac{1}{n!} x^n.
+\]
+
+\textbf{第三步：分项求和计算}
+
+由指数函数 $e^x$ 在整个实数轴上的标准麦克劳林展开式：
+\[
+\sum_{n=0}^\infty \frac{x^n}{n!} = e^x \quad (x \in \mathbb{R}),
+\]
+分别计算上述三部分和式：
+
+1. 第一项：当 $n = 0$ 和 $n = 1$ 时，$n(n-1) = 0$，求和实际从 $n = 2$ 开始。约去因子得：
+\[
+\sum_{n=0}^\infty \frac{n(n-1)}{n!} x^n = \sum_{n=2}^\infty \frac{1}{(n-2)!} x^n = x^2 \sum_{n=2}^\infty \frac{x^{n-2}}{(n-2)!} = x^2 e^x.
+\]
+
+2. 第二项：当 $n = 0$ 时项为零，求和从 $n = 1$ 开始。约去因子 $n$ 得：
+\[
+4 \sum_{n=0}^\infty \frac{n}{n!} x^n = 4 \sum_{n=1}^\infty \frac{1}{(n-1)!} x^n = 4x \sum_{n=1}^\infty \frac{x^{n-1}}{(n-1)!} = 4x e^x.
+\]
+
+3. 第三项：直接应用指数函数展开式，得：
+\[
+2 \sum_{n=0}^\infty \frac{1}{n!} x^n = 2 e^x.
+\]
+
+将三部分结果相加，即得原级数的和函数为：
+\[
+S(x) = x^2 e^x + 4x e^x + 2e^x = (x^2 + 4x + 2) e^x \quad (x \in \mathbb{R}).
+\]
+
+\textbf{验算：}
+构造辅助函数 $g(x) = x^2 e^x = \sum\limits_{n=0}^\infty \frac{x^{n+2}}{n!}$。由幂级数逐项求导定理，在其收敛区间 $(-\infty, +\infty)$ 内逐项求二阶导数：
+\[
+g''(x) = \sum_{n=0}^\infty \frac{(n+1)(n+2)}{n!} x^n = S(x).
+\]
+另一方面，直接求导 $g'(x) = (x^2+2x)e^x$，$g''(x) = (x^2+4x+2)e^x$。两式完全吻合。
+
+\item[第 5 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+\textbf{第一步：问题转化与积分合法性}
+
+由于函数 $f(x)$ 在 $[0, +\infty)$ 上连续，故对任意 $x > 0$，$f(x)$ 在闭区间 $[0, x]$ 上连续，因而在 $[0, x]$ 上必 Riemann 可积。变上限积分 $\int_0^x f(t) \,\mathrm{d}t$ 处处有良定义。
+对任意常数 $A$ 与任意 $x > 0$，恒有
+\[
+A = \frac{1}{x} \int_0^x A \,\mathrm{d}t.
+\]
+因此，目标极限的偏差可恒等变形为：
+\[
+\frac{1}{x} \int_0^x f(t) \,\mathrm{d}t - A = \frac{1}{x} \int_0^x [f(t) - A] \,\mathrm{d}t.
+\]
+要证 $\lim\limits_{x\to+\infty} \frac{1}{x} \int_0^x f(t) \,\mathrm{d}t = A$，等价于证明：
+\[
+\lim_{x\to+\infty} \frac{1}{x} \int_0^x [f(t) - A] \,\mathrm{d}t = 0.
+\]
+
+\textbf{第二步：尾段区间的一致控制（利用无穷远极限）}
+
+任给 $\varepsilon > 0$。因为 $\lim\limits_{t\to+\infty} f(t) = A$，由极限定义，存在 $X_0 > 0$，使得当 $t \ge X_0$ 时恒有
+\[
+|f(t) - A| < \frac{\varepsilon}{2}.
+\]
+取定此 $X_0$。对于任意 $x > X_0$，利用定积分的可加性与绝对值三角不等式：
+\[
+\left| \frac{1}{x} \int_0^x [f(t) - A] \,\mathrm{d}t \right| \le \frac{1}{x} \left| \int_0^{X_0} [f(t) - A] \,\mathrm{d}t \right| + \frac{1}{x} \int_{X_0}^x |f(t) - A| \,\mathrm{d}t.
+\]
+对于尾段积分，由于当 $t \in [X_0, x]$ 时均有 $|f(t) - A| < \frac{\varepsilon}{2}$，由积分估值不等式：
+\[
+\frac{1}{x} \int_{X_0}^x |f(t) - A| \,\mathrm{d}t < \frac{1}{x} \cdot \frac{\varepsilon}{2} (x - X_0) = \frac{x - X_0}{x} \cdot \frac{\varepsilon}{2} < \frac{\varepsilon}{2}.
+\]
+
+\textbf{第三步：首段积分的估计}
+
+在上述估计中，$X_0$ 已经固定，故首段积分是一个确定的有限实常数。记
+\[
+M = \left| \int_0^{X_0} [f(t) - A] \,\mathrm{d}t \right| \ge 0.
+\]
+因为 $\lim\limits_{x\to+\infty} \frac{M}{x} = 0$，根据极限定义，存在 $X_1 > X_0$，使得当 $x > X_1$ 时恒有
+\[
+\frac{M}{x} < \frac{\varepsilon}{2}.
+\]
+
+\textbf{第四步：综合估计与结论}
+
+取 $X = X_1$。对任意满足 $x > X$ 的实数 $x$，结合首段与尾段估计均有：
+\[
+\begin{aligned}
+\left| \frac{1}{x} \int_0^x f(t) \,\mathrm{d}t - A \right| &= \left| \frac{1}{x} \int_0^x [f(t) - A] \,\mathrm{d}t \right| \\
+&\le \frac{M}{x} + \frac{1}{x} \int_{X_0}^x |f(t) - A| \,\mathrm{d}t \\
+&< \frac{\varepsilon}{2} + \frac{\varepsilon}{2} \\
+&= \varepsilon.
+\end{aligned}
+\]
+由函数极限的 $\varepsilon-X$ 定义，即证
+\[
+\lim_{x\to+\infty} \frac{1}{x} \int_0^x f(t) \,\mathrm{d}t = A.
+\]
+
+\item[第 6 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+\textbf{结论：}反常积分 $\int_2^{+\infty} \frac{\sin x}{\ln x} \arctan x \,\mathrm{d}x$ 条件收敛（自身收敛，但非绝对收敛）。
+
+\textbf{一、证明原反常积分收敛}
+
+将反常积分视为 $\frac{\sin x}{\ln x}$ 与 $\arctan x$ 之积：
+\[
+\int_2^{+\infty} \frac{\sin x}{\ln x} \arctan x \,\mathrm{d}x.
+\]
+首先由 Dirichlet 判别法考察 $\int_2^{+\infty} \frac{\sin x}{\ln x} \,\mathrm{d}x$：
+
+1. 变上限积分函数 $F(A) = \int_2^A \sin x \,\mathrm{d}x = \cos 2 - \cos A$ 满足
+\[
+|F(A)| \le |\cos 2| + |\cos A| \le 2,
+\]
+对一切 $A \ge 2$ 一致有界；
+
+2. 函数 $h(x) = \frac{1}{\ln x}$ 在 $[2, +\infty)$ 上单调递减趋于 $0$（其导数 $h'(x) = -\frac{1}{x(\ln x)^2} < 0$）。
+由 Dirichlet 判别法，反常积分 $\int_2^{+\infty} \frac{\sin x}{\ln x} \,\mathrm{d}x$ 收敛。
+
+再考察因子 $g(x) = \arctan x$：
+$g'(x) = \frac{1}{1 + x^2} > 0$，故 $g(x)$ 在 $[2, +\infty)$ 上单调递增，且 $0 < \arctan 2 \le \arctan x < \frac{\pi}{2}$，即 $g(x)$ 单调且有界。
+由 Abel 判别法，收敛反常积分与单调有界因子之积构成的反常积分收敛，故
+\[
+\int_2^{+\infty} \frac{\sin x}{\ln x} \arctan x \,\mathrm{d}x \quad \text{收敛}.
+\]
+
+\textbf{二、证明绝对值反常积分发散}
+
+当 $x \in [2, +\infty)$ 时，因 $\ln x > 0$ 且 $\arctan x \ge \arctan 2 > 0$，有
+\[
+\left| \frac{\sin x}{\ln x} \arctan x \right| \ge \arctan 2 \cdot \frac{|\sin x|}{\ln x}.
+\]
+利用不等式 $|\sin x| \ge \sin^2 x = \frac{1 - \cos 2x}{2}$，对任意有限上限 $A > 2$，有
+\[
+\int_2^A \frac{|\sin x|}{\ln x} \,\mathrm{d}x \ge \frac{1}{2} \int_2^A \frac{1}{\ln x} \,\mathrm{d}x - \frac{1}{2} \int_2^A \frac{\cos 2x}{\ln x} \,\mathrm{d}x.
+\]
+分别考察右端两项当 $A \to +\infty$ 时的性态：
+
+1. 对于振荡项 $\int_2^{+\infty} \frac{\cos 2x}{\ln x} \,\mathrm{d}x$：变上限积分 $\left| \int_2^A \cos 2x \,\mathrm{d}x \right| = \left| \frac{\sin 2A - \sin 4}{2} \right| \le 1$ 一致有界，且 $\frac{1}{\ln x}$ 单调递减趋于 $0$，由 Dirichlet 判别法，反常积分 $\int_2^{+\infty} \frac{\cos 2x}{\ln x} \,\mathrm{d}x$ 收敛；
+
+2. 对于正项 $\int_2^{+\infty} \frac{1}{\ln x} \,\mathrm{d}x$：由不等式 $\ln x < x$ 知 $\frac{1}{\ln x} > \frac{1}{x} > 0$。由 $\int_2^{+\infty} \frac{1}{x} \,\mathrm{d}x = +\infty$ 及比较审敛法，可知 $\lim\limits_{A\to+\infty} \int_2^A \frac{1}{\ln x} \,\mathrm{d}x = +\infty$。
+
+综合两项，令 $A \to +\infty$，有：
+\[
+\begin{aligned}
+\lim_{A\to+\infty} \int_2^A \frac{|\sin x|}{\ln x} \,\mathrm{d}x
+&\ge \lim_{A\to+\infty} \left( \frac{1}{2} \int_2^A \frac{1}{\ln x} \,\mathrm{d}x - \frac{1}{2} \int_2^A \frac{\cos 2x}{\ln x} \,\mathrm{d}x \right) \\
+&= +\infty.
+\end{aligned}
+\]
+因常数 $\arctan 2 > 0$，由非负函数反常积分比较判别法，得
+\[
+\int_2^{+\infty} \left| \frac{\sin x}{\ln x} \arctan x \right| \mathrm{d}x = +\infty.
+\]
+故该反常积分非绝对收敛。
+
+综上所述，反常积分 $\int_2^{+\infty} \frac{\sin x}{\ln x} \arctan x \,\mathrm{d}x$ 条件收敛。
+
+\item[第 7 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+闭区域 $D = \{(x, y) \in \mathbb{R}^2 \mid x \ge 0, y \ge 0, x + y \le 6\}$ 是由坐标轴与直线 $x + y = 6$ 围成的有界闭三角形。连续函数 $f(x, y) = -x^2 y (x + y - 4)$ 在有界闭区域 $D$ 上必能取得最大值与最小值。
+
+\textbf{第一步：求内部驻点与极值}
+
+在区域内部 $D^\circ = \{(x, y) \mid x > 0, y > 0, x + y < 6\}$ 中，计算一阶偏导数：
+\[
+\begin{aligned}
+f_x(x, y) &= -3x^2 y - 2xy^2 + 8xy = -xy(3x + 2y - 8), \\
+f_y(x, y) &= -x^2(x + y - 4) - x^2 y = -x^2(x + 2y - 4).
+\end{aligned}
+\]
+令 $f_x = 0, f_y = 0$。由 $x > 0, y > 0$，可得方程组：
+\[
+\begin{cases}
+3x + 2y - 8 = 0, \\
+x + 2y - 4 = 0.
+\end{cases}
+\]
+两式相减得 $2x - 4 = 0$，解得唯一驻点 $(x, y) = (2, 1)$。该点满足 $2 > 0, 1 > 0$ 且 $2 + 1 = 3 < 6$，属于 $D^\circ$。对应函数值为
+\[
+f(2, 1) = -2^2 \times 1 \times (2 + 1 - 4) = 4.
+\]
+
+计算二阶偏导数以判定极值性质：
+\[
+f_{xx} = -6xy - 2y^2 + 8y, \quad f_{xy} = -3x^2 - 4xy + 8x, \quad f_{yy} = -2x^2.
+\]
+在驻点 $(2, 1)$ 处取值：
+\[
+A = f_{xx}(2, 1) = -6, \quad B = f_{xy}(2, 1) = -4, \quad C = f_{yy}(2, 1) = -8.
+\]
+计算判别式：
+\[
+\Delta = AC - B^2 = (-6)(-8) - (-4)^2 = 32 > 0.
+\]
+因 $\Delta > 0$ 且 $A = -6 < 0$，由二元函数极值的充分条件，函数在 $(2, 1)$ 处取得严格局部极大值，极大值为 $f(2, 1) = 4$；区域内部无极小值。
+
+\textbf{第二步：分析边界最值候选点}
+
+边界 $\partial D$ 由三条线段组成：
+
+1. 位于 $x$ 轴上的线段 $L_1 = \{(x, 0) \mid 0 \le x \le 6\}$：因 $y = 0$，恒有 $f(x, 0) = 0$；
+
+2. 位于 $y$ 轴上的线段 $L_2 = \{(0, y) \mid 0 \le y \le 6\}$：因 $x = 0$，恒有 $f(0, y) = 0$；
+
+3. 斜边界线段 $L_3 = \{(x, y) \mid x + y = 6, 0 \le x \le 6\}$：此时 $y = 6 - x$ 且 $x + y - 4 = 2$。目标函数化为一元函数：
+\[
+g(x) = f(x, 6 - x) = -2x^2(6 - x) = 2x^3 - 12x^2, \quad x \in [0, 6].
+\]
+求导得 $g'(x) = 6x(x - 4)$。令 $g'(x) = 0$，在 $[0, 6]$ 内驻点为 $x = 0$ 和 $x = 4$。计算各点函数值：
+\[
+g(0) = 0, \quad g(4) = 2(4)^3 - 12(4)^2 = -64, \quad g(6) = 0.
+\]
+故函数在 $L_3$ 上的最小值为 $-64$，于点 $(4, 2)$ 处取得；最大值为 $0$。
+
+\textbf{第三步：确定极值与全区域最值}
+
+综合比较内部极值与边界取值：
+内部极大值候选为 $f(2, 1) = 4$，边界函数值取值范围为 $[-64, 0]$。由此得出：
+\begin{enumerate}
+    \item \textbf{极值}：在区域内部取得局部极大值 $4$（在点 $(2, 1)$ 处取得），区域内部无极小值；
+    \item \textbf{最大值}：在闭区域 $D$ 上的最大值为 $4$，在内部点 $(2, 1)$ 处取得；
+    \item \textbf{最小值}：在闭区域 $D$ 上的最小值为 $-64$，在边界点 $(4, 2)$ 处取得。
+\end{enumerate}
+
+\item[第 8 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+\textbf{第一步：求原点偏导数}
+
+由已知条件 $g(0) = 0$，得 $f(0, 0) = g(0) = 0$。
+当 $(x, y)$ 沿坐标轴趋于原点时：
+对任意 $x \in \mathbb{R}$，有 $f(x, 0) = g(|x \cdot 0|) = g(0) = 0$；
+对任意 $y \in \mathbb{R}$，有 $f(0, y) = g(|0 \cdot y|) = g(0) = 0$。
+根据偏导数定义：
+\[
+\begin{aligned}
+f_x(0,0) &= \lim_{x \to 0} \frac{f(x, 0) - f(0,0)}{x} = \lim_{x \to 0} \frac{0 - 0}{x} = 0, \\
+f_y(0,0) &= \lim_{y \to 0} \frac{f(0, y) - f(0,0)}{y} = \lim_{y \to 0} \frac{0 - 0}{y} = 0.
+\end{aligned}
+\]
+故 $f(x, y)$ 在 $(0,0)$ 处的一阶偏导数均存在且均为零。
+
+\textbf{第二步：验证全微分误差极限}
+
+由多元函数可微性定义，考察当 $(x, y) \to (0,0)$ 时全增量的线性近似误差比值：
+\[
+\lim_{(x, y) \to (0,0)} \frac{f(x, y) - f(0,0) - f_x(0,0)x - f_y(0,0)y}{\sqrt{x^2 + y^2}} = \lim_{(x, y) \to (0,0)} \frac{g(|xy|)}{\sqrt{x^2 + y^2}}.
+\]
+由题设条件，存在常数 $\delta > 0$，使得当 $0 < z < \delta$ 时成立 $|g(z)| \le z^\alpha$（其中 $\alpha > \frac{1}{2}$）。
+记 $\rho = \sqrt{x^2 + y^2} > 0$。由基本均值不等式 $|xy| \le \frac{x^2 + y^2}{2} = \frac{\rho^2}{2}$，取充分小邻域使得 $0 < \rho < \sqrt{2\delta}$，此时必有 $0 \le |xy| < \delta$。
+分类讨论：
+
+1. 若 $xy = 0$（点落在坐标轴上），则 $|xy| = 0$，$g(|xy|) = g(0) = 0$，此时 $\frac{|g(|xy|)|}{\rho} = 0$ 恒成立；
+
+2. 若 $xy \ne 0$，则 $0 < |xy| < \delta$，应用条件放缩可得：
+\[
+0 \le \frac{|g(|xy|)|}{\sqrt{x^2 + y^2}} \le \frac{(|xy|)^\alpha}{\rho} \le \frac{\left( \frac{\rho^2}{2} \right)^\alpha}{\rho} = \frac{1}{2^\alpha} \rho^{2\alpha - 1}.
+\]
+因此，在去心邻域 $0 < \rho < \sqrt{2\delta}$ 内恒有一致估计：
+\[
+0 \le \frac{|g(|xy|)|}{\sqrt{x^2 + y^2}} \le \frac{1}{2^\alpha} \rho^{2\alpha - 1}.
+\]
+因为 $\alpha > \frac{1}{2}$，指数 $2\alpha - 1 > 0$，故
+\[
+\lim_{\rho \to 0^+} \frac{1}{2^\alpha} \rho^{2\alpha - 1} = 0.
+\]
+由夹逼准则，得
+\[
+\lim_{(x, y) \to (0,0)} \frac{f(x, y) - f(0,0) - f_x(0,0)x - f_y(0,0)y}{\sqrt{x^2 + y^2}} = 0.
+\]
+根据多元函数可微性定义，$f(x, y)$ 在 $(0,0)$ 处必可微，且全微分为 $\mathrm{d}f(0,0) = 0$。
+
+\item[第 9 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+记向量场 $\boldsymbol{F}(x,y,z) = (P, Q, R) = \frac{(x, y, z)}{(2x^2 + 2y^2 + z^2)^{3/2}}$，并记二次型函数 $q(x, y, z) = 2x^2 + 2y^2 + z^2$。在 $\mathbb{R}^3 \setminus \{(0,0,0)\}$ 上，$q(x,y,z) > 0$，场 $\boldsymbol{F}$ 的各个分量具有连续的一阶偏导数。直接计算偏导数：
+\[
+\begin{aligned}
+\frac{\partial P}{\partial x} &= \frac{q^{3/2} - x \cdot \frac{3}{2}q^{1/2}(4x)}{q^3} \\
+&= \frac{q - 6x^2}{q^{5/2}}, \\
+\frac{\partial Q}{\partial y} &= \frac{q - 6y^2}{q^{5/2}}, \\
+\frac{\partial R}{\partial z} &= \frac{q - 3z^2}{q^{5/2}}.
+\end{aligned}
+\]
+从而其散度为
+\[
+\begin{aligned}
+\mathrm{div}\,\boldsymbol{F} &= \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z} \\
+&= \frac{3q - (6x^2 + 6y^2 + 3z^2)}{q^{5/2}} \\
+&= \frac{3q - 3(2x^2 + 2y^2 + z^2)}{q^{5/2}} \\
+&= 0.
+\end{aligned}
+\]
+这表明场 $\boldsymbol{F}$ 在原点外是无源场。
+
+由于向量场在原点 $(0,0,0)$ 处存在奇点，且闭曲面 $\Sigma$ 包围原点，无法在 $\Sigma$ 围成的整个球体上直接使用高斯散度公式。为此采用挖奇点法：取充分小的常数 $\varepsilon \in (0, 1)$，在 $\Sigma$ 内部构造辅助椭球面
+\[
+\Sigma_\varepsilon: 2x^2 + 2y^2 + z^2 = \varepsilon^2,
+\]
+方向取外侧。记 $\Sigma$ 与 $\Sigma_\varepsilon$ 之间所夹的有界闭区域为 $\Omega_\varepsilon$。在 $\Omega_\varepsilon$ 上，$\boldsymbol{F}$ 的分量具有连续的一阶偏导数且 $\mathrm{div}\,\boldsymbol{F} = 0$。由高斯散度公式（定理 16.3.1），有
+\[
+\iint_{\Sigma} \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{S} - \iint_{\Sigma_\varepsilon} \boldsymbol{F} \cdot \mathrm{d}\boldsymbol{S} = \iiint_{\Omega_\varepsilon} \mathrm{div}\,\boldsymbol{F}\,\mathrm{d}V = 0.
+\]
+因此，原曲面积分转化为沿辅助椭球面 $\Sigma_\varepsilon$ 外侧的曲面积分：
+\[
+I = \iint_{\Sigma} \frac{x\,\mathrm{d}y\mathrm{d}z + y\,\mathrm{d}z\mathrm{d}x + z\,\mathrm{d}x\mathrm{d}y}{(2x^2 + 2y^2 + z^2)^{3/2}} = \iint_{\Sigma_\varepsilon} \frac{x\,\mathrm{d}y\mathrm{d}z + y\,\mathrm{d}z\mathrm{d}x + z\,\mathrm{d}x\mathrm{d}y}{(2x^2 + 2y^2 + z^2)^{3/2}}.
+\]
+
+在曲面 $\Sigma_\varepsilon$ 上，二次型 $2x^2 + 2y^2 + z^2 = \varepsilon^2$ 为恒定常数，因而分母 $(2x^2 + 2y^2 + z^2)^{3/2} = \varepsilon^3$ 可作为常数因子提出积分号之外：
+\[
+I = \frac{1}{\varepsilon^3} \iint_{\Sigma_\varepsilon} (x\,\mathrm{d}y\mathrm{d}z + y\,\mathrm{d}z\mathrm{d}x + z\,\mathrm{d}x\mathrm{d}y).
+\]
+记椭球面 $\Sigma_\varepsilon$ 所包围的椭球体为 $E_\varepsilon = \left\{(x,y,z) \in \mathbb{R}^3 \;\middle|\; 2x^2 + 2y^2 + z^2 \le \varepsilon^2\right\}$。对分子所对应的向量场 $\boldsymbol{G}(x,y,z) = (x, y, z)$ 在 $E_\varepsilon$ 上应用高斯散度公式，其散度为 $\mathrm{div}\,\boldsymbol{G} = \frac{\partial x}{\partial x} + \frac{\partial y}{\partial y} + \frac{\partial z}{\partial z} = 3$，故
+\[
+\iint_{\Sigma_\varepsilon} (x\,\mathrm{d}y\mathrm{d}z + y\,\mathrm{d}z\mathrm{d}x + z\,\mathrm{d}x\mathrm{d}y) = \iiint_{E_\varepsilon} 3\,\mathrm{d}V = 3 |E_\varepsilon|,
+\]
+其中 $|E_\varepsilon|$ 为椭球体 $E_\varepsilon$ 的体积。
+
+将椭球体方程改写为标准形式 $\frac{x^2}{(\varepsilon/\sqrt{2})^2} + \frac{y^2}{(\varepsilon/\sqrt{2})^2} + \frac{z^2}{\varepsilon^2} \le 1$，可知其三个半轴长分别为 $a = \frac{\varepsilon}{\sqrt{2}}$，$b = \frac{\varepsilon}{\sqrt{2}}$，$c = \varepsilon$。由椭球体体积公式，得
+\[
+|E_\varepsilon| = \frac{4}{3}\pi a b c = \frac{4}{3}\pi \cdot \frac{\varepsilon}{\sqrt{2}} \cdot \frac{\varepsilon}{\sqrt{2}} \cdot \varepsilon = \frac{2}{3}\pi \varepsilon^3.
+\]
+将其代入积分表达式中，分子与分母中的 $\varepsilon^3$ 相互抵消，最终得到所求曲面积分的值为
+\[
+I = \frac{1}{\varepsilon^3} \cdot 3 \left(\frac{2}{3}\pi \varepsilon^3\right) = 2\pi.
+\]
+
+\item[第 10 题] \textit{解析由 Gemini 生成并独立复核，非校方标准答案。}
+
+记积分区域为 $\Omega = \{(x, y, z) \in \mathbb{R}^3 \mid x^2 + y^2 + z^2 \le 2z\}$，配方后为 $x^2 + y^2 + (z - 1)^2 \le 1$，此为以 $(0, 0, 1)$ 为球心、半径为 $1$ 的闭球体。
+考察区域的几何对称性：作空间反射变换 $(x, y, z) \mapsto (-x, y, z)$，因 $(-x)^2 + y^2 + z^2 \le 2z \iff x^2 + y^2 + z^2 \le 2z$，区域 $\Omega$ 保持不变，故 $\Omega$ 关于 $yz$ 坐标平面对称；同理，作反射变换 $(x, y, z) \mapsto (x, -y, z)$，区域 $\Omega$ 亦保持不变，故 $\Omega$ 关于 $zx$ 坐标平面对称。
+
+由三重积分的线性性质，将被积函数逐项拆分：
+\[
+\begin{aligned}
+&\iiint_\Omega \left( \sqrt{x^2 + y^2 + z^2} + x - y^3 \right) \mathrm{d}V \\
+&= \iiint_\Omega \sqrt{x^2 + y^2 + z^2} \, \mathrm{d}V + \iiint_\Omega x \, \mathrm{d}V - \iiint_\Omega y^3 \, \mathrm{d}V.
+\end{aligned}
+\]
+因为被积函数 $f_1(x, y, z) = x$ 关于变量 $x$ 为奇函数，且 $\Omega$ 关于 $yz$ 平面对称，由三重积分的奇偶对称性定理得 $\iiint_\Omega x \, \mathrm{d}V = 0$；同理，被积函数 $f_2(x, y, z) = y^3$ 关于变量 $y$ 为奇函数，且 $\Omega$ 关于 $zx$ 平面对称，得 $\iiint_\Omega y^3 \, \mathrm{d}V = 0$。
+因此，原积分化简为
+\[
+I = \iiint_\Omega \sqrt{x^2 + y^2 + z^2} \, \mathrm{d}V.
+\]
+
+鉴于积分区域与被积函数的球对称特征，引入三维球坐标变换：
+\[
+x = r\sin\varphi\cos\theta, \quad y = r\sin\varphi\sin\theta, \quad z = r\cos\varphi,
+\]
+对应的体积微元为 $\mathrm{d}V = r^2\sin\varphi \, \mathrm{d}r\mathrm{d}\varphi\mathrm{d}\theta$。
+将变换代入区域不等式 $x^2 + y^2 + z^2 \le 2z$，得 $r^2 \le 2r\cos\varphi$。由于向径 $r \ge 0$，在点不与原点重合时必有 $\cos\varphi \ge 0$，故天顶角 $\varphi \in [0, \frac{\pi}{2}]$，相应的向径取值范围为 $0 \le r \le 2\cos\varphi$；方位角 $\theta$ 的取值范围为 $[0, 2\pi]$。
+
+在球坐标下，被积函数为 $\sqrt{x^2 + y^2 + z^2} = r$。将三重积分转化为累次积分计算：
+\[
+\begin{aligned}
+I &= \int_0^{2\pi} \mathrm{d}\theta \int_0^{\frac{\pi}{2}} \sin\varphi \, \mathrm{d}\varphi \int_0^{2\cos\varphi} r \cdot r^2 \, \mathrm{d}r \\
+&= 2\pi \int_0^{\frac{\pi}{2}} \sin\varphi \left[ \frac{r^4}{4} \right]_0^{2\cos\varphi} \mathrm{d}\varphi \\
+&= 2\pi \int_0^{\frac{\pi}{2}} 4\cos^4\varphi \sin\varphi \, \mathrm{d}\varphi \\
+&= 8\pi \int_0^{\frac{\pi}{2}} \cos^4\varphi \sin\varphi \, \mathrm{d}\varphi.
+\end{aligned}
+\]
+令 $u = \cos\varphi$（则 $\mathrm{d}u = -\sin\varphi\,\mathrm{d}\varphi$），当 $\varphi$ 从 $0$ 变到 $\frac{\pi}{2}$ 时，$u$ 从 $1$ 降至 $0$，故
+\[
+I = 8\pi \int_0^1 u^4 \, \mathrm{d}u = 8\pi \left[ \frac{u^5}{5} \right]_0^1 = \frac{8\pi}{5}.
+\]
+综上所述，所求三重积分的值为 $\frac{8\pi}{5}$。
+\end{description}
+\end{document}

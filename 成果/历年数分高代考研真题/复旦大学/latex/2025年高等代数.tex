@@ -1,0 +1,113 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 复旦大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （5 分）已知矩阵 \(A=\begin{pmatrix}2&1&\cdots&1\\1&2&\cdots&1\\\vdots&\vdots&\ddots&\vdots\\1&1&\cdots&2\end{pmatrix}\)，求 \(A^{2024}=\underline{\qquad}\)。
+
+\item[第 2 题] （5 分）\(K\) 为数域，定义 \(f:K^{n\times n}\to K\) 为线性映射，且 \(f\) 满足对相似的矩阵有相同的函数值，求所有可能的 \(f\)：\(\underline{\qquad}\)。
+
+\item[第 3 题] （5 分）定义 \(f:K^{m\times n}\to K^{m\times n}\) 为线性映射，且 \(f(X)=XA\)，其中 \(A\) 是一个秩为 \(r\) 的 \(n\times n\) 矩阵，求 \(f\) 的秩为 \(\underline{\qquad}\)。
+
+\item[第 4 题] （5 分）已知矩阵 \(A=\begin{pmatrix}2024&1\\0&2024\end{pmatrix}\)，线性映射 \(\varphi:K^{2\times2}\to K^{2\times2}\) 满足 \(\varphi(X)=AXA\)，其中 \(X\in M_2(K)\)，求 \(\varphi\) 的对应矩阵的若尔当标准型。
+
+\item[第 5 题] （5 分）由 1、2、3 组成的 3 阶行列式中，值不是 3 的倍数的行列式有 \(\underline{\qquad}\)。
+
+\item[第 6 题] （20 分）设 \(V,W\) 为数域上的非零向量空间，其中 \(V\) 是有限维的。\(\alpha_1,\alpha_2,\ldots,\alpha_n\in V\) 满足：对任意的 \(\beta_1,\beta_2,\ldots,\beta_n\in W\)，存在唯一的线性映射 \(\varphi:V\to W\)，使得 \(\varphi(\alpha_i)=\beta_i\)，\(i=1,2,\ldots,n\)。证明：\(\alpha_1,\alpha_2,\ldots,\alpha_n\) 是 \(V\) 的基。
+
+\item[第 7 题] （20 分）设 \(V\) 是由 \(\mathbb C^{n\times n}\) 上的所有置换矩阵张成的子空间。所谓置换矩阵，是指每行每列恰好有一个元素为 1，其余元素均为 0 的矩阵。求 \(\dim V\)。
+
+\item[第 8 题] （20 分）\(f\) 是 \(V\) 上实对称双线性函数，正负惯性指数分别为 \(1,n-1\)。(1) 若 \(f(\alpha,\alpha)>0\)、\(f(\alpha,\beta)=0\)，证明：\(f(\beta,\beta)\le0\)，等号成立当且仅当 \(\beta=0\)。(2) 若 \(f(\alpha,\alpha)=f(\alpha,\beta)=f(\beta,\beta)=0\)，证明：\(\alpha,\beta\) 线性相关。
+
+\item[第 9 题] （20 分）\(A\) 为 \(n\) 阶可逆矩阵，\(H\) 为 \(n\) 阶实对称正定矩阵。证明：存在 \(n\) 阶正交矩阵 \(P\)，使得 \((H^T+E)A^TA(E+H)-P^TA^TAP\) 为实对称矩阵，其中 \(E\) 为单位矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(J\) 为所有元素均为 1 的 \(n\) 阶矩阵，则 \(A=I+J\)，且 \(J^2=nJ\)。因此对 \(k\ge 1\)，有 \(J^k=n^{k-1}J\)。由二项式定理，
+\[
+A^{2024}=(I+J)^{2024}=I+\sum_{k=1}^{2024}\binom{2024}{k}J^k
+=I+\frac{(n+1)^{2024}-1}{n}J.
+\]
+故对角元为 \(1+\frac{(n+1)^{2024}-1}{n}\)，非对角元为 \(\frac{(n+1)^{2024}-1}{n}\)。
+
+\item[第 2 题] 所有满足条件的线性映射恰为 \(f(X)=c\,\operatorname{tr}(X)\)，其中 \(c\in K\)。
+
+设 \(E_{ij}\) 为矩阵单位。对 \(i\ne j\)，取 \(t\in K^\times\) 且 \(t\ne1\)（数域中存在这样的 \(t\)），令 \(D\) 为第 \(i\) 个对角元为 \(t\)、其余对角元为 \(1\) 的对角矩阵，则 \(DE_{ij}D^{-1}=tE_{ij}\)。由相似不变性和线性性，\(f(E_{ij})=f(tE_{ij})=t f(E_{ij})\)，故 \(f(E_{ij})=0\)。
+
+任意两个对角矩阵单位 \(E_{ii},E_{jj}\) 可由置换矩阵共轭互相得到，故 \(f(E_{ii})=f(E_{jj})\)。记其公共值为 \(c\)。由 \(X=(x_{ij})=\sum_{i,j}x_{ij}E_{ij}\)，得
+\[
+f(X)=\sum_{i,j}x_{ij}f(E_{ij})=c\sum_i x_{ii}=c\,\operatorname{tr}(X).
+\]
+反过来，迹满足 \(\operatorname{tr}(SXS^{-1})=\operatorname{tr}(X)\)（\(S\) 可逆），因此任意 \(c\in K\) 给出的 \(c\,\operatorname{tr}(X)\) 都满足题设。
+
+\item[第 3 题] 将 \(X\) 按行写为 \(X=\begin{pmatrix}x_1\\x_2\\\vdots\\x_m\end{pmatrix}\)，其中各 \(x_i\in K^{1\times n}\)。于是 \(f(X)=\begin{pmatrix}x_1A\\x_2A\\\vdots\\x_mA\end{pmatrix}\)。行向量映射 \(x\mapsto xA\) 的像是 \(A\) 的行空间，维数为 \(r(A)=r\)。矩阵的每一行可独立取自该像空间，因此 \(\operatorname{Im}(f)\) 是 \(m\) 个此类空间的直和，故 \(\operatorname{rank}(f)=mr\)。
+
+\item[第 4 题] 令 \(\Phi(X)=AXA\)，并记 \(\lambda=2024\in K\)、\(N=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)，则 \(A=\lambda I+N\)。
+
+若 \(\operatorname{char}K\nmid 2024\)，则 \(\lambda\ne0\)，且特征不为 2。令 \(T=\Phi-\lambda^2 I\)，在基 \((E_{11},E_{12},E_{21},E_{22})\) 下，直接计算得
+\[
+T(E_{11})=\lambda E_{12},\quad T(E_{12})=0,\quad T(E_{21})=\lambda E_{11}+E_{12}+\lambda E_{22},\quad T(E_{22})=\lambda E_{12}.
+\]
+（其中 \(\Phi(E_{21})=\lambda E_{11}+E_{12}+\lambda^2E_{21}+\lambda E_{22}\)。）因此
+\[
+[T]=\begin{pmatrix}0&0&\lambda&0\\\lambda&0&1&\lambda\\0&0&0&0\\0&0&\lambda&0\end{pmatrix},\qquad r(T)=2,\quad r(T^2)=1,\quad T^3=0.
+\]
+故 \(T\) 的 Jordan 块大小为 3、1，\(\Phi\) 的 Jordan 标准形为 \(J_3(2024^2)\oplus J_1(2024^2)\)（特征值也可写为 \(4096576\)）。
+
+若 \(\operatorname{char}K\mid 2024\)，则 \(\lambda=0\)、\(A=N\)，且对 \(X=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，有 \(\Phi(X)=NXN=cE_{12}\)。于是 \(\Phi\) 秩为 1 且 \(\Phi^2=0\)，其 Jordan 标准形为 \(J_2(0)\oplus J_1(0)\oplus J_1(0)\)。
+
+\item[第 5 题] 将行列式中每个元素模 3 化简，数值 1、2、3 分别对应 \(\mathbb F_3\) 中的 1、2、0，且这种对应是一一映射。整数行列式不是 3 的倍数，当且仅当其模 3 后的矩阵在 \(\mathbb F_3\) 上可逆。因此所求数量为 \(|GL(3,\mathbb F_3)|\)。依次选择三列：第一列有 \(3^3-1\) 种非零向量；第二列须在第一列张成的空间之外，有 \(3^3-3\) 种；第三列须在前两列张成的空间之外，有 \(3^3-3^2\) 种。故数量为 \((27-1)(27-3)(27-9)=26\cdot24\cdot18=11232\)。答案：11232。
+
+\item[第 6 题] 令 \(U=\operatorname{span}\{\alpha_1,\ldots,\alpha_n\}\)。若 \(U\ne V\)，由 \(V\) 有限维，存在非零线性函数 \(g:V\to K\)，使得 \(g|_U=0\)。取非零向量 \(w\in W\)，定义线性映射 \(T(v)=g(v)w\)。因 \(g\ne0\) 且 \(w\ne0\)，有 \(T\ne0\)，并且 \(T(\alpha_i)=0\) 对每个 \(i\) 成立。于是当 \(\beta_1=\cdots=\beta_n=0\) 时，零映射和 \(T\) 都满足题设要求，违背唯一性。因此 \(U=V\)。
+
+再证线性无关。若存在非零系数列 \((c_1,\ldots,c_n)\) 使 \(\sum_{i=1}^n c_i\alpha_i=0\)，取 \(j\) 使 \(c_j\ne0\)，并选取非零向量 \(w\in W\)。令 \(\beta_j=w\)，其余 \(\beta_i=0\)。由题设，存在满足 \(\varphi(\alpha_i)=\beta_i\) 的线性映射 \(\varphi\)。对该线性关系作用，得到
+\[
+0=\varphi\!\left(\sum_{i=1}^n c_i\alpha_i\right)=\sum_{i=1}^n c_i\beta_i=c_jw\ne0,
+\]
+矛盾。故 \(\alpha_1,\ldots,\alpha_n\) 线性无关。它们既张成 \(V\) 又线性无关，因而构成 \(V\) 的一组基。
+
+\item[第 7 题] 设 \(U\) 为所有行和相等且所有列和相等的 \(n\times n\) 矩阵组成的空间。若公共行和为 \(r\)、公共列和为 \(c\)，则矩阵元素总和分别为 \(nr\) 和 \(nc\)。由于底域为 \(\mathbb C\)，有 \(r=c\)。每个置换矩阵的行和、列和均为 1，故 \(V\subseteq U\)。
+
+令 \(W\) 为所有行和、列和均为 0 的矩阵组成的空间。对 \(1\le i,j<n\)，令
+\[
+F_{ij}=E_{ij}-E_{in}-E_{nj}+E_{nn}.
+\]
+这些矩阵构成 \(W\) 的一组基：任意 \(X\in W\) 的左上角 \((n-1)\times(n-1)\) 子矩阵决定其余各项，且 \(X=\sum_{i,j<n}x_{ij}F_{ij}\)。因此 \(\dim W=(n-1)^2\)。从 \(U\) 中的矩阵减去其公共行和乘以单位矩阵，可得 \(U=\operatorname{span}(I,W)\)，且此和为直和，因为 \(I\) 的行和为 1 而 \(W\) 中矩阵的行和为 0。于是 \(\dim U=(n-1)^2+1\)。当 \(n=1\) 时同样有 \(U=\operatorname{span}(I)\)。
+
+反过来，若 \(n\ge2\)，则 \(F_{11}=I-P_{(1\ n)}\)，其中 \(P_{(1\ n)}\) 是交换第 1 与第 \(n\) 个指标的置换矩阵，故 \(F_{11}\in V\)。对任意 \(i,j<n\)，可取置换矩阵 \(P,Q\) 使 \(PF_{11}Q=F_{ij}\)。左、右乘置换矩阵均将置换矩阵变为置换矩阵，故保持 \(V\)，从而所有 \(F_{ij}\in V\)。又 \(I\in V\)，于是 \(U\subseteq V\)。当 \(n=1\) 时 \(V=U\) 也直接成立。因此 \(V=U\)，最终
+\[
+\boxed{\dim V=(n-1)^2+1}.
+\]
+
+\item[第 8 题] (1) 令 \(L=\operatorname{span}\{\alpha\}\)。因 \(f(\alpha,\alpha)>0\)，\(L\) 上的限制非退化，故 \(V=L\oplus L^\perp\)。由惯性指数的正交可加性，\(f\) 在 \(L^\perp\) 上的正惯性指数为 0；且该限制非退化，因此在 \(L^\perp\) 上负定。由 \(f(\alpha,\beta)=0\)，有 \(\beta\in L^\perp\)，于是 \(f(\beta,\beta)\le 0\)，等号成立当且仅当 \(\beta=0\)。
+
+
+(2) 由 Sylvester 惯性定律，可取坐标使 \(f(x,y)=x_1y_1-\sum_{i=2}^n x_i y_i\)。若 \(\alpha=0\) 或 \(\beta=0\)，二者线性相关。否则写 \(\alpha=(a_1,a')\)、\(\beta=(b_1,b')\)，其中 \(a',b'\in\mathbb R^{n-1}\)。三项为零的条件给出 \(a_1^2=\|a'\|^2\)、\(b_1^2=\|b'\|^2\) 及 \(a_1b_1=a'\cdot b'\)。因 \(\alpha\ne0\)，有 \(a_1\ne0\)；因 \(\beta\ne0\)，也有 \(b'\ne0\)。于是
+\[
+|a'\cdot b'|=|a_1b_1|=\|a'\|\,\|b'\|.
+\]
+Cauchy–Schwarz 不等式取等，故 \(b'=t a'\) 对某个实数 \(t\) 成立。代入 \(a_1b_1=a'\cdot b'\)，得 \(a_1b_1=t\|a'\|^2=t a_1^2\)，从而 \(b_1=t a_1\)。故 \(\beta=t\alpha\)，即二者线性相关。
+
+\item[第 9 题] 令 \(S=A^TA\)，则 \(S^T=S\)。又因 \(H^T=H\)，矩阵 \(H+E\) 对称，于是
+\[
+\bigl((H+E)S(H+E)\bigr)^T=(H+E)S(H+E),
+\]
+故第一项为实对称矩阵。对任意正交矩阵 \(P\)，都有
+\[
+(P^TSP)^T=P^TS^TP=P^TSP,
+\]
+所以第二项也为实对称矩阵。两实对称矩阵之差仍为实对称矩阵。因此取正交矩阵 \(P=E\) 即可。
+\end{description}
+\end{document}

@@ -1,0 +1,200 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 合肥工业大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\[\lim_{n\to\infty}\left(\frac{1}{n}-\frac{2}{n}+\frac{3}{n}-\cdots+\frac{(-1)^{n-1}n}{n}\right).\]
+
+\item[第 2 题] 求极限：\[\lim_{x\to+\infty}e^{-x}\left(1+\frac1x\right)^{x^2}.\]
+
+\item[第 3 题] 设 \(f(x)\) 在 \([2,+\infty)\) 上连续，且 \(\lim_{n\to\infty}f(\sqrt n)=0\)。证明：\(\lim_{x\to+\infty}f(x)\) 存在当且仅当 \(f(x)\) 在 \([2,+\infty)\) 上一致连续。
+
+\item[第 4 题] 设 \(f(x)\) 在 \([0,1]\) 上可导，且 \(f(0)=0\)、\(f(1)=1\)。证明：在 \((0,1)\) 内存在两个不同的点 \(x_1,x_2\)，使得 \[\frac1{f'(x_1)}+\frac{2024}{f'(x_2)}=2025.\]
+
+\item[第 5 题] 设函数 \(f(x)\) 在 \([0,2]\) 上连续可导，且 \(f(0)=f(2)=1\)、\(|f'(x)|\le1\)。证明：\[\int_0^2 f(x)\,dx>1.\]
+
+\item[第 6 题] 讨论级数 \[\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}\frac{a}{1+a^n}\qquad(a>0)\] 的绝对收敛和条件收敛性。
+
+\item[第 7 题] 设 \(\{f_n(x)\}\) 为 \([a,b]\) 上的 Riemann 可积函数列，且 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛于 \(f(x)\)。证明：\(f(x)\) 在 \([a,b]\) 上 Riemann 可积，且 \[\lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx.\]
+
+\item[第 8 题] 抛物面 \(x^2+y^2=z\) 被平面 \(x+y+z=1\) 截成一个椭圆，求这个椭圆到原点的最长与最短距离。
+
+\item[第 9 题] 计算曲面积分 \[\iint_S yz\,dy\,dz+(x^2+z^2)y\,dz\,dx+xy\,dx\,dy.\] 其中 \(S\) 是抛物面 \(z=4-x^2-y^2\) 位于 \(z\ge0,\ y\ge0\) 的部分，取法向量 \(z\) 分量为正的一侧。
+
+\item[第 10 题] 设 \(z=f(x-y,x+y)+g(x+ky)\)，\(f\) 具有二阶连续偏导数，\(g\) 具有二阶连续导数且 \(g''(x)\) 不恒为 0。如果 \[\frac{\partial^2z}{\partial x^2}+2\frac{\partial^2z}{\partial x\partial y}+\frac{\partial^2z}{\partial y^2}=4f''_{22},\] 求常数 \(k\) 的值。
+
+\item[第 11 题] 求函数 \[I(\alpha)=\int_1^{+\infty}\frac{\sin x\cos x}{x^\alpha}\,dx\] 的定义域，并研究其在定义域上的连续性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(S_n=\sum_{k=1}^n(-1)^{k-1}k\)，则题中数列为 \(a_n=S_n/n\)。当 \(n=2m\) 时，\(S_{2m}=(1-2)+\cdots+((2m-1)-2m)=-m\)，故 \(a_{2m}=-\frac12\)。当 \(n=2m-1\) 时，\(S_{2m-1}=(1-2)+\cdots+((2m-3)-(2m-2))+(2m-1)=m\)，故 \(a_{2m-1}=\frac{m}{2m-1}\to\frac12\)。偶数项与奇数项子列极限不同，因此原极限不存在。
+
+\item[第 2 题] 令 \(L(x)=e^{-x}\left(1+\frac1x\right)^{x^2}\)。取对数得
+\[
+\ln L(x)=-x+x^2\ln\left(1+\frac1x\right).
+\]
+当 \(x\to+\infty\) 时，
+\[
+\ln\left(1+\frac1x\right)=\frac1x-\frac1{2x^2}+O\left(\frac1{x^3}\right),
+\]
+因此 \(\ln L(x)=-\frac12+O\left(\frac1x\right)\to-\frac12\)。由指数函数的连续性，
+\[
+\lim_{x\to+\infty}e^{-x}\left(1+\frac1x\right)^{x^2}=e^{-1/2}.
+\]
+
+\item[第 3 题] 先证必要性。设 \(\lim_{x\to+\infty}f(x)=A\)。因为 \(\sqrt n\to+\infty\)，由题设又有 \(f(\sqrt n)\to0\)，故 \(A=0\)，即 \(f(x)\to0\)（\(x\to+\infty\)）。给定 \(\varepsilon>0\)，取 \(M>2\)，使得当 \(x\ge M\) 时 \(|f(x)|<\varepsilon/3\)。由连续函数在紧区间 \([2,M+1]\) 上一致连续，存在 \(\delta_1>0\)，使得对任意 \(x,y\in[2,M+1]\)，若 \(|x-y|<\delta_1\)，则 \(|f(x)-f(y)|<\varepsilon\)。令 \(\delta=\min\{1,\delta_1\}\)。若 \(x,y\ge2\)、\(|x-y|<\delta\)，当二者都不大于 \(M+1\) 时，所需不等式由紧区间上的一致连续性得到。否则不妨设 \(x>M+1\)，则 \(y>M\)，于是
+\[|f(x)-f(y)|\le |f(x)|+|f(y)|<\frac{2\varepsilon}{3}<\varepsilon.\]
+因此 \(f\) 在 \([2,+\infty)\) 上一致连续。
+
+再证充分性。设 \(f\) 在 \([2,+\infty)\) 上一致连续。给定 \(\varepsilon>0\)，取 \(\delta>0\)，使得对任意 \(x,y\ge2\)，若 \(|x-y|<\delta\)，则 \(|f(x)-f(y)|<\varepsilon/2\)。又
+\[\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}\longrightarrow0,\]
+故存在整数 \(N_1\)，使得当 \(n\ge N_1\) 时 \(\sqrt{n+1}-\sqrt n<\delta\)。由 \(f(\sqrt n)\to0\)，存在整数 \(N_2\)，使得当 \(n\ge N_2\) 时 \(|f(\sqrt n)|<\varepsilon/2\)。令 \(N=\max\{N_1,N_2,4\}\)。对任意 \(x\ge\sqrt N\)，取整数 \(n\) 使得 \(\sqrt n\le x<\sqrt{n+1}\)。则 \(n\ge N\)，且 \(|x-\sqrt n|<\sqrt{n+1}-\sqrt n<\delta\)。因此
+\[|f(x)|\le |f(x)-f(\sqrt n)|+|f(\sqrt n)|<\varepsilon.\]
+这证明 \(f(x)\to0\)（\(x\to+\infty\)），从而极限存在。
+
+\item[第 4 题] 由 Lagrange 中值定理，存在 \(c\in(0,1)\)，使 \(f'(c)=1\)。若 \(f'\equiv1\)，任取两个不同的内点即有 \(\frac1{f'(x_1)}+\frac{2024}{f'(x_2)}=1+2024=2025\)。
+
+下面设 \(f'\not\equiv1\)。若 \(f'(x)\ge1\) 对所有 \(x\in(0,1)\) 成立，则 \(h(x)=f(x)-x\) 在 \((0,1)\) 上导数非负，故在 \([0,1]\) 上单调不减。因 \(h(0)=h(1)=0\)，必有 \(h\equiv0\)，从而 \(f'\equiv1\)，矛盾。因此存在 \(p\in(0,1)\) 使 \(f'(p)<1\)。同理，若处处 \(f'(x)\le1\)，则 \(x-f(x)\) 单调不减且两端均为零，也会推出 \(f'\equiv1\)。故存在 \(q\in(0,1)\) 使 \(f'(q)>1\)。
+
+取 \(A>1\) 且充分接近 \(1\)，使 \(A<f'(q)\)，并令
+\[
+B=\frac{2024}{2025-1/A}.
+\]
+因为 \(A>1\)，有 \(0<B<1\)，且当 \(A\to1^+\) 时 \(B\to1^-\)。因此可取 \(A\) 足够接近 \(1\)，使得 \(f'(p)<B<1<A<f'(q)\)。由导函数的 Darboux 性质，存在 \(x_1,x_2\in(0,1)\)，使 \(f'(x_1)=A\)、\(f'(x_2)=B\)。由于 \(A\ne B\)，故 \(x_1\ne x_2\)。于是
+\[
+\frac1{f'(x_1)}+\frac{2024}{f'(x_2)}
+=\frac1A+\frac{2024}{B}
+=\frac1A+2025-\frac1A
+=2025.
+\]
+证毕。
+
+\item[第 5 题] 对任意 \(x\in[0,2]\)，由拉格朗日中值定理及 \(|f'(x)|\le1\)，有
+\[
+|f(x)-f(0)|\le x,\qquad |f(x)-f(2)|\le 2-x.
+\]
+结合 \(f(0)=f(2)=1\)，得到
+\[
+f(x)\ge 1-x,\qquad f(x)\ge x-1,
+\]
+故 \(f(x)\ge |x-1|\)。于是
+\[
+\int_0^2 f(x)\,dx\ge \int_0^2|x-1|\,dx=1.
+\]
+若等号成立，则连续非负函数 \(f(x)-|x-1|\) 的积分为零，因而它在 \([0,2]\) 上恒为零，即 \(f(x)=|x-1|\)。但 \(|x-1|\) 在 \(x=1\) 处不可导，与 \(f\) 可导矛盾。因此等号不成立，结论为
+\[
+\int_0^2 f(x)\,dx>1.
+\]
+
+\item[第 6 题] 记绝对值项为 \(b_n=\dfrac{a}{n(1+a^n)}\)。若 \(a>1\)，则
+\[
+0<b_n\le \frac{a}{na^n}=\frac{a^{1-n}}n\le a^{1-n},
+\]
+而 \(\sum_{n=1}^{\infty}a^{1-n}\) 收敛，故原级数绝对收敛。
+
+若 \(a=1\)，则 \(b_n=1/(2n)\)，绝对值级数发散。若 \(0<a<1\)，则
+\[
+b_n=\frac{a}{n(1+a^n)}\sim\frac an,
+\]
+故绝对值级数发散。
+
+再考察普通收敛。\(a=1\) 时，原级数为 \(\frac12\sum_{n=1}^{\infty}(-1)^{n-1}/n\)，由 Leibniz 判别法收敛。若 \(0<a<1\)，则 \(b_n\to0\)。令 \(b(x)=a/[x(1+a^x)]\)，并记 \(c=-\ln a>0\)，则
+\[
+\frac{b'(x)}{b(x)}=-\frac1x+\frac{c a^x}{1+a^x}.
+\]
+由于 \(x a^x\to0\)，上式对充分大的 \(x\) 为负，因此 \(b_n\) 终究递减。由 Leibniz 判别法，原级数收敛。
+
+综上：\(a>1\) 时绝对收敛；\(0<a\le1\) 时条件收敛。
+
+\item[第 7 题] 若 \(a=b\)，结论显然成立。以下设 \(a<b\)。
+
+先证 \(f\) Riemann 可积。任取 \(\varepsilon>0\)。由一致收敛，存在 \(N\)，使得 \(\|f-f_N\|_\infty<\varepsilon/[3(b-a)]\)。由于 \(f_N\) Riemann 可积，存在分割 \(P\)，使得 \(U(f_N,P)-L(f_N,P)<\varepsilon/3\)。在每个子区间上，\(f\) 的上确界至多比 \(f_N\) 的上确界大 \(\|f-f_N\|_\infty\)，而下确界至多比 \(f_N\) 的下确界小同样的量。因此
+\[U(f,P)-L(f,P)\le U(f_N,P)-L(f_N,P)+2(b-a)\|f-f_N\|_\infty<\varepsilon.\]
+由 Riemann 可积准则，\(f\) 在 \([a,b]\) 上 Riemann 可积。
+
+再由一致收敛，\(\|f_n-f\|_\infty\to0\)。于是
+\[\left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|\le\int_a^b|f_n(x)-f(x)|\,dx\le(b-a)\|f_n-f\|_\infty\longrightarrow0.\]
+故 \(\lim_{n\to\infty}\int_a^b f_n(x)\,dx=\int_a^b f(x)\,dx\)。
+
+\item[第 8 题] 令 \(s=x^2+y^2=z\ge 0\)。平面条件化为 \(x+y=1-s\)。给定 \(s\ge0\)，存在实数 \(x,y\) 满足 \(x^2+y^2=s\)、\(x+y=1-s\)，当且仅当 \((x+y)^2\le 2(x^2+y^2)\)，即 \((1-s)^2\le2s\)。因此 \(2-\sqrt3\le s\le2+\sqrt3\)，且区间端点均可取到。
+
+点到原点距离的平方为 \(d^2=x^2+y^2+z^2=s+s^2\)，它在 \(s\ge0\) 上严格递增。故最小值和最大值分别在 \(s=2-\sqrt3\) 与 \(s=2+\sqrt3\) 处取得：
+\[
+d_{\min}=\sqrt{9-5\sqrt3},\qquad d_{\max}=\sqrt{9+5\sqrt3}.
+\]
+
+\item[第 9 题] 令 \(\mathbf F=(P,Q,R)=(yz,(x^2+z^2)y,xy)\)，则题目中的积分是 \(\mathbf F\) 穿过 \(S\) 的外向通量。曲面写成 \(z=4-x^2-y^2\)，在 \(xy\) 平面的投影为
+\[
+D=\{(x,y):x^2+y^2\le4,\ y\ge0\}.
+\]
+此图形曲面的外向面积向量元为
+\[
+(-z_x,-z_y,1)\,dx\,dy=(2x,2y,1)\,dx\,dy.
+\]
+因此
+\[
+I=\iint_D\left[2xyz+2y^2(x^2+z^2)+xy\right]_{z=4-x^2-y^2}\,dx\,dy.
+\]
+区域 \(D\) 关于 \(x=0\) 对称，且 \(z=4-x^2-y^2\) 关于 \(x\) 为偶函数，所以 \(2xyz\) 和 \(xy\) 的积分均为零。故
+\[
+I=\iint_D2y^2\left[x^2+(4-x^2-y^2)^2\right]dx\,dy.
+\]
+取极坐标 \(x=r\cos\theta\)、\(y=r\sin\theta\)，其中 \(0\le r\le2\)、\(0\le\theta\le\pi\)，得
+\[
+\begin{aligned}
+I&=2\int_0^2r^3\left[r^2\int_0^\pi\sin^2\theta\cos^2\theta\,d\theta+(4-r^2)^2\int_0^\pi\sin^2\theta\,d\theta\right]dr\\
+&=\frac{\pi}{4}\int_0^2r^5\,dr+\pi\int_0^2r^3(4-r^2)^2\,dr\\
+&=\frac{8\pi}{3}+\pi\left(64-\frac{256}{3}+32\right)=\boxed{\frac{40\pi}{3}},
+\end{aligned}
+\]
+其中用到 \(\int_0^\pi\sin^2\theta\cos^2\theta\,d\theta=\pi/8\) 及 \(\int_0^\pi\sin^2\theta\,d\theta=\pi/2\)。
+
+\item[第 10 题] 令 \(D=\partial_x+\partial_y\)，并记 \(u=x-y\)、\(v=x+y\)、\(w=x+ky\)。则 \(Du=0\)、\(Dv=2\)、\(Dw=1+k\)，且左端微分算子为 \(D^2\)。因此
+\[
+D f(u,v)=2f_2(u,v),\qquad D^2 f(u,v)=4f_{22}(u,v),
+\]
+而
+\[
+D^2g(w)=(1+k)^2g''(w).
+\]
+题设等式遂给出 \((1+k)^2g''(w)=0\) 对所有 \(x,y\) 成立。由于 \(w\) 可取任意实数，且 \(g''\) 不恒为零，必有 \((1+k)^2=0\)，故 \(\boxed{k=-1}\)。
+
+\item[第 11 题] 令 \(I(\alpha)=\int_1^{+\infty}\frac{\sin x\cos x}{x^\alpha}\,dx\)。利用 \(\sin x\cos x=\frac12\sin 2x\)，有
+\[
+I(\alpha)=\frac12\int_1^{+\infty}\frac{\sin 2x}{x^\alpha}\,dx.
+\]
+
+当 \(\alpha>0\) 时，\(x^{-\alpha}\) 单调递减并趋于 \(0\)，而 \(\int_A^B\sin 2x\,dx\) 对任意 \(A<B\) 有界。因此由 Dirichlet 判别法，积分收敛。
+
+当 \(\alpha=0\) 时，
+\[
+\frac12\int_1^R\sin 2x\,dx=\frac14(\cos 2-\cos 2R),
+\]
+该式在 \(R\to+\infty\) 时没有极限，故积分发散。
+
+当 \(\alpha<0\) 时，令 \(\beta=-\alpha>0\)。在区间 \([\frac\pi8+k\pi,\frac{3\pi}8+k\pi]\) 上，\(\sin 2x\ge\frac{\sqrt2}{2}\)，故
+\[
+\int_{\frac\pi8+k\pi}^{\frac{3\pi}8+k\pi}\frac12x^\beta\sin 2x\,dx
+\ge \frac{\sqrt2}{4}\int_{\frac\pi8+k\pi}^{\frac{3\pi}8+k\pi}x^\beta\,dx.
+\]
+右侧随 \(k\to\infty\) 不趋于零（事实上趋于无穷），与反常积分收敛所需的 Cauchy 准则矛盾，故积分发散。因此定义域为 \((0,+\infty)\)。
+
+再证连续性。任取紧区间 \([\alpha_0,\alpha_1]\subset(0,+\infty)\)。对其中的 \(\alpha\)，振幅 \(x^{-\alpha}\) 关于 \(x\) 单调递减，且 \(x^{-\alpha}\le x^{-\alpha_0}\)。由 Dirichlet 判别法的尾项估计，存在与 \(\alpha,R\) 无关的常数 \(C\)，使得
+\[
+\sup_{\alpha\in[\alpha_0,\alpha_1]}\left|\int_R^{+\infty}\frac{\sin 2x}{x^\alpha}\,dx\right|\le C R^{-\alpha_0}\longrightarrow0.
+\]
+所以该反常积分关于 \(\alpha\) 在此紧区间上一致收敛。对每个有限 \(R>1\)，函数 \(\frac12\int_1^R\frac{\sin 2x}{x^\alpha}\,dx\) 关于 \(\alpha\) 连续；其局部一致极限 \(I(\alpha)\) 也连续。因此 \(I\) 在定义域 \((0,+\infty)\) 上连续。
+\end{description}
+\end{document}

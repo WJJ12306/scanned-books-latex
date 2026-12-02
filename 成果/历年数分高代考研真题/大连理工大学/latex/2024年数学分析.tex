@@ -1,0 +1,203 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 大连理工大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 用数学语言描述\(\{a_n\}\)不是基本列。
+
+\item[第 2 题] 若\[\lim_{x\to0}\frac{f(x)-f(-x)}{2x}=0,\]则\(f'(0)=0\)。此结论是否成立？为什么？
+
+\item[第 3 题] 设\(0<a<b\)，证明不等式\[\frac{2a}{a^2+b^2}<\frac{\ln b-\ln a}{b-a}.\]
+
+\item[第 4 题] 已知\[a_n=\sqrt[n]{2022^n+(-2023)^n},\qquad n=1,2,\ldots,\]求\(\limsup_{n\to\infty}a_n\)和\(\liminf_{n\to\infty}a_n\)。
+
+\item[第 5 题] \(x\to x_0\)时，\(\alpha=o(1)\)。证明：\[(1+\alpha)^{1/\alpha}-e=-\frac e2\alpha+o(\alpha),\qquad x\to x_0.\]
+
+\item[第 6 题] 证明：\(\sin(x^2)\)在\(\mathbb R\)上不一致连续。
+
+\item[第 7 题] \(f(x)\)在\(\mathbb R\)上连续可微，\[h(x,y)=\begin{cases}\dfrac{f(x)-f(y)}{x-y},&x\ne y,\\ f'(x),&x=y.\end{cases}\]证明：\(h(x,y)\)在\(\mathbb R^2\)上连续。
+
+\item[第 8 题] \(a,b\)为正常数，求由\[\frac{x^2}{a^2}+\frac{y^2}{b^2}=2x+18y\]所围成的面积。
+
+\item[第 9 题] 求极限\[\lim_{x\to0}\left(\frac1{x^2}-\frac{\cot x}{x}\right).\]
+
+\item[第 10 题] 证明：含参量\(u\)的反常积分\[\int_0^{+\infty}\sqrt{u}\,e^{-ux^2}\,dx\]在\(u\in(0,+\infty)\)上不一致收敛。
+
+\item[第 11 题] 已知\(y=f(x,t)\)，其中\(t\)是由\(F(x,y,t)=0\)确定的关于\(x,y\)的隐函数，\(f\)和\(F\)有连续的一阶偏导数，求\(\dfrac{dy}{dx}\)。
+
+\item[第 12 题] 设\(C\)是\(z=\sqrt{a^2-x^2-y^2}\)与\(x=y\)的交线，方向由\(\left(\dfrac a{\sqrt2},\dfrac a{\sqrt2},0\right)\)到\(\left(-\dfrac a{\sqrt2},-\dfrac a{\sqrt2},0\right)\)。计算\[\int_C(z^3+3x^2y)\,dx+(x^3+3y^2z)\,dy+(y^3+3z^2x)\,dz.\]
+
+\item[第 13 题] 求曲线\[\begin{cases}x+y-z=2,\\ z^2=x^2+y^2\end{cases}\]上距离原点最近的点。
+
+\item[第 14 题] 证明：\[\int_0^{+\infty}\frac{x}{1+x^6\sin^2x}\,dx\]收敛。
+
+\item[第 15 题] \(f(x)\)在\([0,2]\)上存在三阶连续导数，\(f(0)=f(1)=f(2)=0\)。证明：对任意\(x\in(0,2)\)，存在\(c\in(0,2)\)，使得\[f(x)=\frac16x(x-1)(x-2)f'''(c).\]
+
+\item[第 16 题] \(f(x)\)在\([a,b]\)上连续可微，求证：\[\max_{x\in[a,b]}f(x)\le\frac1{b-a}\left|\int_a^b f(x)\,dx\right|+\int_a^b|f'(x)|\,dx.\]
+
+\item[第 17 题] 证明：\[f(x)=\sum_{n=0}^{\infty}\frac{\sin(2^n x)}{n!}\]在\(\mathbb R\)上有任意阶导数，但不能在\(\mathbb R\)上展开为幂级数。
+
+\item[第 18 题] 设\(a_n\ne0\)，\(n=1,2,\ldots\)，且\[\lim_{n\to\infty}n\left(1-\left|\frac{a_{n+1}}{a_n}\right|\right)=p>1.\]证明：\(\sum_{n=1}^{\infty}a_n\)绝对收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 数列\(\{a_n\}\)是基本列的定义为\[\forall\varepsilon>0,\ \exists N\in\mathbb N,\ \forall m,n\ge N,\quad |a_m-a_n|<\varepsilon.\]对其取否定，得到：\[\exists\varepsilon_0>0,\ \forall N\in\mathbb N,\ \exists m,n\ge N,\quad |a_m-a_n|\ge\varepsilon_0.\]这就是\(\{a_n\}\)不是基本列的数学描述。
+
+\item[第 2 题] 此结论不一定成立。取\(f(x)=|x|\)。对任意\(x\ne0\)，有\[f(x)-f(-x)=|x|-|-x|=0,\]故\[\lim_{x\to0}\frac{f(x)-f(-x)}{2x}=0.\]但在\(x=0\)处，\[\lim_{x\to0^+}\frac{f(x)-f(0)}{x}=1,\qquad\lim_{x\to0^-}\frac{f(x)-f(0)}{x}=-1.\]左右导数不相等，所以\(f'(0)\)不存在。因此题中结论不成立。
+
+\item[第 3 题] 令\(f(x)=\ln x\)。由于\(0<a<b\)，函数\(f\)在\([a,b]\)上连续、在\((a,b)\)上可导。由拉格朗日中值定理，存在\(\xi\in(a,b)\)，使得\[\frac{\ln b-\ln a}{b-a}=\frac{1}{\xi}.\]因\(0<\xi<b\)，有\(\frac{1}{\xi}>\frac{1}{b}\)。又\[a^2+b^2-2ab=(b-a)^2>0,\]故\(\frac{2a}{a^2+b^2}<\frac{1}{b}\)。因此\[\frac{2a}{a^2+b^2}<\frac{1}{b}<\frac{1}{\xi}=\frac{\ln b-\ln a}{b-a},\]所证不等式成立。
+
+\item[第 4 题] 当\(n\)为偶数时，\[
+a_n=2023\left(1+\left(\frac{2022}{2023}\right)^n\right)^{1/n}\longrightarrow 2023.
+\]
+当\(n\)为奇数时，\[
+a_n=-(2023^n-2022^n)^{1/n}=-2023\left(1-\left(\frac{2022}{2023}\right)^n\right)^{1/n}\longrightarrow -2023.
+\]
+因此偶数子列趋于\(2023\)，奇数子列趋于\(-2023\)，故\[
+\limsup_{n\to\infty}a_n=2023,\qquad \liminf_{n\to\infty}a_n=-2023.
+\]
+
+\item[第 5 题] 令 \(t=\alpha(x)\)，则 \(t\to0\)。在原表达式有定义的点上，取 \(x\) 充分接近 \(x_0\)，有 \(1+t>0\)，并且 \(t\ne0\)。由泰勒展开，\[\frac{\ln(1+t)}{t}=1-\frac t2+O(t^2).\]因此\[ (1+t)^{1/t}=\exp\!\left(\frac{\ln(1+t)}{t}\right)=e\exp\!\left(-\frac t2+O(t^2)\right)=e\left(1-\frac t2+O(t^2)\right).\]于是\[ (1+t)^{1/t}-e=-\frac e2t+O(t^2)=-\frac e2t+o(t),\]因为 \(t\to0\)。代回 \(t=\alpha(x)\)，即得所证。
+
+\item[第 6 题] 令
+\[
+x_n=\sqrt{2\pi n+\frac{\pi}{2}},\qquad y_n=\sqrt{2\pi n+\frac{3\pi}{2}},\qquad n=1,2,\ldots.
+\]
+则
+\[
+\sin(x_n^2)=1,\qquad \sin(y_n^2)=-1,
+\]
+故
+\[
+|\sin(x_n^2)-\sin(y_n^2)|=2.
+\]
+另一方面，
+\[
+|y_n-x_n|=\frac{y_n^2-x_n^2}{y_n+x_n}=\frac{\pi}{y_n+x_n}\longrightarrow 0.
+\]
+因此两列点之间的距离趋于零，但函数值之差不趋于零。这与一致连续函数的序列判别准则矛盾，故 \(\sin(x^2)\) 在 \(\mathbb R\) 上不一致连续。
+
+\item[第 7 题] 由 Newton–Leibniz 公式，对 \(x\ne y\)，作代换 \(t=y+s(x-y)\)，得到
+\[
+\frac{f(x)-f(y)}{x-y}=\int_0^1 f'\bigl(y+s(x-y)\bigr)\,ds.
+\]
+当 \(x=y\) 时，右端为 \(\int_0^1 f'(x)\,ds=f'(x)\)。因此对所有 \((x,y)\in\mathbb R^2\)，
+\[
+h(x,y)=\int_0^1 f'\bigl(y+s(x-y)\bigr)\,ds.
+\]
+令 \((x_n,y_n)\to(x_0,y_0)\)。对 \(s\in[0,1]\)，令 \(u_n(s)=y_n+s(x_n-y_n)\)，\(u_0(s)=y_0+s(x_0-y_0)\)。则
+\[
+\sup_{s\in[0,1]}|u_n(s)-u_0(s)|\le |y_n-y_0|+|(x_n-y_n)-(x_0-y_0)|\to0.
+\]
+这些点最终都落在某个有界闭区间内；因 \(f'\) 在该区间上一致连续，故 \(f'(u_n(s))\to f'(u_0(s))\) 关于 \(s\in[0,1]\) 一致。于是
+\[
+|h(x_n,y_n)-h(x_0,y_0)|\le \sup_{s\in[0,1]}|f'(u_n(s))-f'(u_0(s))|\to0.
+\]
+因此 \(h\) 在 \(\mathbb R^2\) 上连续。
+
+\item[第 8 题] 将方程移项并配方：\[\frac{x^2}{a^2}-2x+\frac{y^2}{b^2}-18y=0,\]其中\[\frac{x^2}{a^2}-2x=\frac{(x-a^2)^2}{a^2}-a^2,\qquad \frac{y^2}{b^2}-18y=\frac{(y-9b^2)^2}{b^2}-81b^2.\]因此\[\frac{(x-a^2)^2}{a^2}+\frac{(y-9b^2)^2}{b^2}=a^2+81b^2,\]即\[\frac{(x-a^2)^2}{a^2(a^2+81b^2)}+\frac{(y-9b^2)^2}{b^2(a^2+81b^2)}=1.\]这是椭圆，其半轴长为\(a\sqrt{a^2+81b^2}\)和\(b\sqrt{a^2+81b^2}\)。故所围面积为\[S=\pi ab(a^2+81b^2).\]
+
+\item[第 9 题] 当 $x\to0$ 时，利用正弦、余弦的泰勒展开，\[\cot x=\frac{\cos x}{\sin x}=\frac1x-\frac{x}{3}+O(x^3).\]因此\[\frac1{x^2}-\frac{\cot x}{x}=\frac1{x^2}-\left(\frac1{x^2}-\frac13+O(x^2)\right)=\frac13+O(x^2),\]故所求极限为 $\boxed{\frac13}$。
+
+\item[第 10 题] 对任意固定的\(u>0\)，作代换\(t=\sqrt{u}\,x\)，得\[\int_0^{+\infty}\sqrt{u}\,e^{-ux^2}\,dx=\int_0^{+\infty}e^{-t^2}\,dt=\frac{\sqrt{\pi}}{2}.\]因此积分对每个固定的\(u>0\)均收敛。若它在\(u\in(0,+\infty)\)上一致收敛，则尾积分应满足\[\sup_{u>0}\int_A^{+\infty}\sqrt{u}\,e^{-ux^2}\,dx\longrightarrow 0\qquad(A\to+\infty).\]但对任意\(A>0\)，取\(u=A^{-2}\)，再作代换\(t=\sqrt{u}\,x\)，便有\[\int_A^{+\infty}\sqrt{u}\,e^{-ux^2}\,dx=\int_1^{+\infty}e^{-t^2}\,dt=c>0,\]其中\(c\)与\(A\)无关。因此上述尾积分上确界始终不小于\(c\)，不趋于\(0\)。故该反常积分在\(u\in(0,+\infty)\)上不一致收敛。
+
+\item[第 11 题] 将\(y\)视为\(x\)的函数。由\(y=f(x,t)\)求导，得
+\[
+\frac{dy}{dx}=f_x+f_t\frac{dt}{dx}.
+\]
+由\(F(x,y,t)=0\)求导，得
+\[
+F_x+F_y\frac{dy}{dx}+F_t\frac{dt}{dx}=0.
+\]
+在\(F_t\ne0\)时，消去\(dt/dx\)，得到
+\[
+\left(F_t+f_tF_y\right)\frac{dy}{dx}=f_xF_t-f_tF_x.
+\]
+因此，当\(F_t+f_tF_y\ne0\)时，
+\[
+\frac{dy}{dx}=\frac{f_xF_t-f_tF_x}{F_t+f_tF_y}.
+\]
+其中\(f_x,f_t\)在\((x,t)\)处取值，\(F_x,F_y,F_t\)在\((x,y,t)\)处取值。
+
+\item[第 12 题] 令\[\Phi(x,y,z)=xz^3+x^3y+y^3z.\]则\[\Phi_x=z^3+3x^2y,\qquad \Phi_y=x^3+3y^2z,\qquad \Phi_z=3xz^2+y^3=y^3+3z^2x.\]因此被积向量场是\(\nabla\Phi\)，线积分只与端点有关。记\[A=\left(\frac a{\sqrt2},\frac a{\sqrt2},0\right),\qquad B=\left(-\frac a{\sqrt2},-\frac a{\sqrt2},0\right).\]两端点处均有\(z=0\)，故\[\Phi(A)=\left(\frac a{\sqrt2}\right)^4=\frac{a^4}{4},\qquad \Phi(B)=\left(-\frac a{\sqrt2}\right)^4=\frac{a^4}{4}.\]于是\[\int_C(z^3+3x^2y)\,dx+(x^3+3y^2z)\,dy+(y^3+3z^2x)\,dz=\Phi(B)-\Phi(A)=0.\]
+
+\item[第 13 题] 由锥面条件，距离平方为
+\[
+d^2=x^2+y^2+z^2=2z^2.
+\]
+因此只需在曲线上使 \(|z|\) 最小。由平面方程，令 \(u=x+y=z+2\)。对给定的 \(z\)，存在实数 \(x,y\) 满足 \(x+y=u\)、\(x^2+y^2=z^2\) 当且仅当 \(u^2\le 2z^2\)：因为
+\[
+x^2+y^2=\frac{(x+y)^2+(x-y)^2}{2},
+\]
+而在满足和为 \(u\) 时，平方和的最小值为 \(u^2/2\)，且可取到任意更大的值。故需有
+\[
+(z+2)^2\le 2z^2,
+\]
+即
+\[
+z^2-4z-4\ge 0,
+\]
+所以 \(z\le 2-2\sqrt2\) 或 \(z\ge 2+2\sqrt2\)。其中使 \(|z|\) 最小的是 \(z=2-2\sqrt2\)。此时不等式取等号，故 \(x=y=(z+2)/2=2-\sqrt2\)。因此距离原点最近的点为
+\[
+\boxed{(2-\sqrt2,\ 2-\sqrt2,\ 2-2\sqrt2)}.
+\]
+
+\item[第 14 题] 只需考察无穷远处。将正半轴分成有限区间 \([0,\pi/2]\) 和区间
+\[
+I_k=\left[k\pi-\frac{\pi}{2},\,k\pi+\frac{\pi}{2}\right],\qquad k=1,2,\ldots.
+\]
+在有限区间上，被积函数连续，故积分有限。对于 \(x\in I_k\)，令 \(x=k\pi+t\)，则 \(|t|\le \pi/2\)，且 \(|\sin x|=|\sin t|\)。此外，存在正常数使得 \(x\) 与 \(k\) 可比；又由 \(|\sin t|\ge 2|t|/\pi\)，可得某个与 \(k,t\) 无关的常数 \(C>0\) 满足
+\[
+\int_{I_k}\frac{x}{1+x^6\sin^2x}\,dx
+\le Ck\int_{-\pi/2}^{\pi/2}\frac{dt}{1+k^6t^2}.
+\]
+令 \(s=k^3t\)，则
+\[
+\int_{-\pi/2}^{\pi/2}\frac{dt}{1+k^6t^2}
+\le \frac{1}{k^3}\int_{-\infty}^{\infty}\frac{ds}{1+s^2}
+=\frac{\pi}{k^3}.
+\]
+因此每个区间上的积分不超过 \(C\pi/k^2\)。由于 \(\sum_{k=1}^{\infty}k^{-2}\) 收敛，由比较判别法，原反常积分收敛。
+
+\item[第 15 题] 若\(x=1\)，则等式两边均为\(0\)，任取\(c\in(0,2)\)即可。以下设\(x\ne1\)，令
+\[
+\lambda=\frac{f(x)}{x(x-1)(x-2)},\qquad g(t)=f(t)-\lambda t(t-1)(t-2).
+\]
+由已知条件及\(g(x)=0\)，函数\(g\)在\([0,2]\)上有四个互异零点\(0,1,2,x\)。将它们按大小排列，连续应用三次 Rolle 定理，存在\(c\in(0,2)\)使\(g'''(c)=0\)。又
+\[
+g'''(t)=f'''(t)-6\lambda,
+\]
+故\(\lambda=\frac16f'''(c)\)。代回\(\lambda\)的定义，即得
+\[
+f(x)=\frac16x(x-1)(x-2)f'''(c).
+\]
+
+\item[第 16 题] 设\(M=\max_{x\in[a,b]}f(x)\)，由连续性该最大值可取到。取\(x_0\in[a,b]\)使\(f(x_0)=M\)，并记\(V=\int_a^b|f'(t)|\,dt\)。由微积分基本定理，对任意\(x\in[a,b]\)，\[M-f(x)=\int_x^{x_0}f'(t)\,dt\le\left|\int_x^{x_0}f'(t)\,dt\right|\le V.\]因此\(M\le f(x)+V\)。对\(x\)在\([a,b]\)上积分，得\[(b-a)M\le\int_a^b f(x)\,dx+(b-a)V.\]又因\(\int_a^b f(x)\,dx\le\left|\int_a^b f(x)\,dx\right|\)，故\[M\le\frac1{b-a}\left|\int_a^b f(x)\,dx\right|+\int_a^b|f'(x)|\,dx,\]即所求。
+
+\item[第 17 题] 对任意非负整数\(k\)，级数中各项的\(k\)阶导数满足\[\left|\frac{d^k}{dx^k}\frac{\sin(2^n x)}{n!}\right|\leq \frac{2^{kn}}{n!}.\]而\[\sum_{n=0}^{\infty}\frac{2^{kn}}{n!}=e^{2^k}<\infty.\]由 Weierstrass 判别法，函数项级数及其对任意阶逐项求导所得的级数都在\(\mathbb R\)上一致收敛。逐项求导定理遂给出\(f\in C^k(\mathbb R)\)对每个\(k\geq 0\)成立，故\(f\)在\(\mathbb R\)上有任意阶导数。
+
+令\(m=2r+1\)。由于\(\left.\frac{d^{2r+1}}{dx^{2r+1}}\sin(2^n x)\right|_{x=0}=(-1)^r2^{n(2r+1)}\)，可得\[|f^{(m)}(0)|=\sum_{n=0}^{\infty}\frac{2^{nm}}{n!}=e^{2^m}.\]若\(f\)在\(0\)的某邻域有幂级数展开，取其收敛半径内任意\(R>0\)，则系数估计给出某个常数\(C>0\)，使\[|f^{(m)}(0)|\leq C\frac{m!}{R^m}\quad(m\geq0).\]于是对所有奇数\(m\)，有\(2^m\leq \log C+\log(m!)+m\log(1/R)\)。但右侧至多为\(O(m\log m)\)，而左侧为指数增长，矛盾。因此\(f\)在\(0\)处不是解析函数；若它能在整个\(\mathbb R\)上展开为幂级数，则必在\(0\)处解析，故这种展开不可能存在。
+
+\item[第 18 题] 令\(r_n=\left|\frac{a_{n+1}}{a_n}\right|\)。取常数\(q\)使\(1<q<p\)。由题设，存在整数\(N>q\)，使得对所有\(n\ge N\)，有\(n(1-r_n)>q\)，从而\(0<r_n<1-\frac qn\)。因此，对\(n>N\)，
+\[
+|a_n|=|a_N|\prod_{k=N}^{n-1}r_k\le |a_N|\prod_{k=N}^{n-1}\left(1-\frac qk\right).
+\]
+利用\(\ln(1-t)\le -t\)（\(0<t<1\)），并注意到\(\sum_{k=N}^{n-1}\frac1k\ge\int_N^n\frac{dx}{x}=\ln\frac nN\)，可得
+\[
+\prod_{k=N}^{n-1}\left(1-\frac qk\right)\le \exp\left(-q\sum_{k=N}^{n-1}\frac1k\right)\le\left(\frac Nn\right)^q.
+\]
+故\(|a_n|\le |a_N|N^q n^{-q}\)（\(n>N\)）。由于\(q>1\)，\(\sum_{n=1}^{\infty}n^{-q}\)收敛，比较判别法即得\(\sum_{n=1}^{\infty}|a_n|\)收敛。因此\(\sum_{n=1}^{\infty}a_n\)绝对收敛。
+\end{description}
+\end{document}

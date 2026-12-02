@@ -1,0 +1,201 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\[\lim_{n\to\infty}\cos\frac{\pi}{2^2}\cos\frac{\pi}{2^3}\cdots\cos\frac{\pi}{2^n}.\]
+
+\item[第 2 题] 已知 $\sin(xy)+2y^2=1$，求 $\frac{dy}{dx}$。
+
+\item[第 3 题] 设 $\displaystyle I_n=\int_0^{\pi/4}(\sin x)^n\cos x\,dx$，求 $\displaystyle\sum_{n=0}^{\infty}I_n$。
+
+\item[第 4 题] 已知 $D$ 是由 $x=0$、$y=\frac\pi2$、$x=y^2$ 所围成的区域，求 $\displaystyle\iint_D\frac{\sin y}{y}\,dx\,dy$。
+
+\item[第 5 题] $\Sigma$ 是 $y=\sqrt{x}\ (0\le x\le1)$ 绕 $x$ 轴旋转形成的曲面，法向量方向与 $x$ 轴正方向成钝角，求第二型曲面积分 $\displaystyle I=\iint_\Sigma 2(x+y)\,dy\,dz+yz\,dx\,dy$。
+
+\item[第 6 题] 已知 $\displaystyle\varphi(t)=\int_0^{+\infty}\frac{\ln(1+tx)}{x(1+x)}\,dx$，求 $\varphi(1)$。
+
+\item[第 7 题] 已知 $p,q>0$，且 $\frac1p+\frac1q=1$。求证：对任意正数 $x_1,x_2$，有 $\displaystyle x_1x_2\le\frac1p x_1^p+\frac1q x_2^q$。
+
+\item[第 8 题] $f(x)$ 在 $(-\infty,+\infty)$ 上二阶可微，且 $f(x)>0$，$\displaystyle M=\sup_{x\in\mathbb R}|f''(x)|<+\infty$。证明：$\displaystyle(f'(x))^2\le2Mf(x)$，$x\in(-\infty,+\infty)$。
+
+\item[第 9 题] 已知 $f(x)$ 在 $[a,b]$ 上连续，并且对 $i=0,1,2$，有 $\displaystyle\int_a^b x^i f(x)\,dx=0$。求证：存在三个不同的数 $x_1,x_2,x_3\in(a,b)$，使得 $f(x_1)=f(x_2)=f(x_3)=0$。
+
+\item[第 10 题] $\alpha$ 是正数，判断函数项级数 $\displaystyle\sum_{n=0}^{\infty}x^\alpha e^{-nx}$ 在 $(0,+\infty)$ 上是否一致收敛。
+
+\item[第 11 题] 已知 $f(x,y)$ 在 $x^2+y^2<1$ 上三阶连续可导，并且 $f(0,0)=0$。求证：存在二阶连续可微函数 $g_1(x,y),g_2(x,y)$，使得 $f(x,y)=xg_1(x,y)+yg_2(x,y)$。
+
+\item[第 12 题] 求 $(a,b)$ 的两个区域，使得 $f_{a,b}(x,y)=ay^2+bx$ 在约束条件 $x^2+y^2=1$ 下分别有两个和四个临界点。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 利用恒等式
+\[
+\sin u=2^m\sin\frac{u}{2^m}\prod_{j=1}^{m}\cos\frac{u}{2^j},
+\]
+取 \(u=\frac{\pi}{2}\)、\(m=n-1\)，得
+\[
+\prod_{k=2}^{n}\cos\frac{\pi}{2^k}
+=\frac{1}{2^{n-1}\sin(\pi/2^n)}
+=\frac{2}{\pi}\frac{\pi/2^n}{\sin(\pi/2^n)}.
+\]
+由于 \(\lim_{t\to0}\frac{t}{\sin t}=1\)，所求极限为 \(\boxed{\frac{2}{\pi}}\)。
+
+\item[第 2 题] 将 $y$ 看作 $x$ 的函数，对方程两边关于 $x$ 求导：
+\[
+\cos(xy)(y+xy')+4yy'=0.
+\]
+整理含 $y'$ 的项，得
+\[
+\bigl[x\cos(xy)+4y\bigr]y'=-y\cos(xy).
+\]
+因此，在 $x\cos(xy)+4y\ne 0$ 的点，
+\[
+\frac{dy}{dx}=-\frac{y\cos(xy)}{x\cos(xy)+4y}.
+\]
+
+\item[第 3 题] 对每个整数 $n\ge 0$，直接积分得
+\[
+I_n=\int_0^{\pi/4}(\sin x)^n\cos x\,dx
+=\left.\frac{(\sin x)^{n+1}}{n+1}\right|_0^{\pi/4}
+=\frac{(1/\sqrt2)^{n+1}}{n+1}.
+\]
+令 $r=1/\sqrt2$。由于 $|r|<1$，利用幂级数恒等式 $\displaystyle\sum_{n=0}^{\infty}\frac{r^{n+1}}{n+1}=-\ln(1-r)$，可得
+\[
+\sum_{n=0}^{\infty}I_n=-\ln\left(1-\frac1{\sqrt2}\right)
+=\ln(2+\sqrt2).
+\]
+
+\item[第 4 题] 被积函数在 $y=0$ 处按连续延拓理解，即令 $\left.\frac{\sin y}{y}\right|_{y=0}=1$；单点赋值不影响积分。区域可表示为 $D=\{(x,y):0\le y\le\frac\pi2,\ 0\le x\le y^2\}$，因此
+\[
+\iint_D\frac{\sin y}{y}\,dx\,dy
+=\int_0^{\pi/2}\int_0^{y^2}\frac{\sin y}{y}\,dx\,dy
+=\int_0^{\pi/2}y\sin y\,dy
+=\left[-y\cos y+\sin y\right]_0^{\pi/2}=1.
+\]
+
+\item[第 5 题] 旋转曲面可写为 $x=y^2+z^2$，其在 $yz$ 平面上的投影为单位圆盘 $D:y^2+z^2\le1$。取 $x=f(y,z)=y^2+z^2$。法向量与 $x$ 轴正方向成钝角，故取负 $x$ 方向的有向面积元：$\vec n\,dS=(-1,f_y,f_z)\,dy\,dz=(-1,2y,2z)\,dy\,dz$。
+
+令 $\vec F=(P,Q,R)=(2(x+y),0,yz)$，则
+\[
+\begin{aligned}
+I&=\iint_D \vec F(y^2+z^2,y,z)\cdot(-1,2y,2z)\,dy\,dz\\
+&=\iint_D\bigl[-2(y^2+z^2)-2y+2yz^2\bigr] \,dy\,dz.
+\end{aligned}
+\]
+圆盘关于 $y=0$ 对称，$-2y$ 和 $2yz^2$ 关于 $y$ 为奇函数，积分均为零。因此
+\[
+I=-2\iint_D(y^2+z^2)\,dy\,dz=-2\int_0^{2\pi}\int_0^1 r^2\,r\,dr\,d\theta=-\pi.
+\]
+
+\item[第 6 题] 对 $t>0$，在任意紧邻域内可对积分号下求导（导函数被可积函数控制），得到
+\[
+\varphi'(t)=\int_0^{+\infty}\frac{dx}{(1+tx)(1+x)}.
+\]
+当 $t\ne1$ 时，部分分式分解并积分：
+\[
+\varphi'(t)=\lim_{R\to+\infty}\frac{\ln(1+R)-\ln(1+tR)}{1-t}=\frac{\ln t}{t-1}.
+\]
+当 $t=1$ 时，直接计算得 $\varphi'(1)=\int_0^{+\infty}(1+x)^{-2}\,dx=1$，也与上式的连续延拓一致。又因 $t\downarrow0$ 时被积函数趋于零，且在 $0<t\le1$ 时可由可积函数 $\ln(1+x)/(x(1+x))$ 控制，故 $\varphi(t)\to\varphi(0)=0$。因此
+\[
+\varphi(1)=\int_0^1\frac{\ln t}{t-1}\,dt
+=\int_0^1\frac{-\ln t}{1-t}\,dt.
+\]
+由几何级数展开及非负项逐项积分，
+\[
+\varphi(1)=\sum_{n=0}^{\infty}\int_0^1(-\ln t)t^n\,dt
+=\sum_{n=0}^{\infty}\frac{1}{(n+1)^2}
+=\frac{\pi^2}{6}.
+\]
+
+\item[第 7 题] 由 $\frac1p+\frac1q=1$ 且 $p,q>0$，可知 $p>1,q>1$。对正数 $A=x_1^p$、$B=x_2^q$ 应用权重为 $\frac1p,\frac1q$ 的加权 AM-GM 不等式：
+\[
+\frac1p A+\frac1q B\ge A^{1/p}B^{1/q}.
+\]
+代入 $A,B$，得
+\[
+\frac1p x_1^p+\frac1q x_2^q\ge (x_1^p)^{1/p}(x_2^q)^{1/q}=x_1x_2,
+\]
+即所求。
+
+\item[第 8 题] 若 $M=0$，则 $f''(x)=0$ 对所有 $x$ 成立，因此 $f$ 是仿射函数。由 $f(x)>0$ 对所有实数成立可知其斜率为零，故 $f'(x)=0$，结论成立。
+
+设 $M>0$。任取 $x\in\mathbb R$，由 Taylor 定理，对任意 $t\in\mathbb R$，存在介于 $x$ 与 $x+t$ 之间的 $\xi$，使得
+\[
+f(x+t)=f(x)+tf'(x)+\frac12t^2f''(\xi)
+\le f(x)+tf'(x)+\frac12Mt^2.
+\]
+由于 $f(x+t)>0$，故
+\[
+0<f(x)+tf'(x)+\frac12Mt^2.
+\]
+取 $t=-\frac{f'(x)}{M}$，得到
+\[
+0<f(x)-\frac{(f'(x))^2}{2M},
+\]
+从而 $(f'(x))^2<2Mf(x)$。这对任意 $x\in\mathbb R$ 均成立，因而所求的弱不等式成立。
+
+\item[第 9 题] 若 $f\equiv 0$，结论显然成立。否则反设 $f$ 在 $(a,b)$ 内至多有两个不同的零点。设其中使 $f$ 改变符号的零点为 $c_1,\ldots,c_m$，则 $m\le 2$。令
+\[
+P(x)=\prod_{j=1}^{m}(x-c_j),
+\]
+当 $m=0$ 时约定 $P(x)=1$。每当 $f$ 改变符号时，$P$ 也改变符号；在其他零点处，$f$ 不改变符号。因此 $P(x)f(x)$ 在 $[a,b]$ 上保持同一弱符号。它不恒为零，因为 $f$ 不恒为零而 $P$ 只有有限个零点。由连续性可得
+\[
+\int_a^b P(x)f(x)\,dx\ne 0.
+\]
+另一方面，$P$ 的次数不超过 $2$，故可写成 $P(x)=A+Bx+Cx^2$。于是由题设的三个矩条件，
+\[
+\int_a^b P(x)f(x)\,dx
+=A\int_a^b f(x)\,dx+B\int_a^b xf(x)\,dx+C\int_a^b x^2f(x)\,dx=0,
+\]
+矛盾。因此 $f$ 在 $(a,b)$ 内至少有三个不同零点。
+
+\item[第 10 题] 对任意固定的 $x>0$，级数是等比级数。去掉首项不影响一致收敛性，其从 $n=N+1$ 开始的尾和为
+\[
+R_N(x)=\sum_{n=N+1}^{\infty}x^\alpha e^{-nx}=\frac{x^\alpha e^{-(N+1)x}}{1-e^{-x}}.
+\]
+若 $\alpha>1$，当 $0<x\le1$ 时，利用 $1-e^{-x}\ge x/2$，有
+\[
+R_N(x)\le 2x^{\alpha-1}e^{-Nx}
+=2N^{1-\alpha}(Nx)^{\alpha-1}e^{-Nx}
+\le 2C_\alpha N^{1-\alpha},
+\]
+其中 $C_\alpha=\sup_{u>0}u^{\alpha-1}e^{-u}<\infty$。当 $x\ge1$ 时，
+\[
+R_N(x)\le \frac{x^\alpha e^{-(N+1)x}}{1-e^{-1}}.
+\]
+对充分大的 $N$，函数 $x^\alpha e^{-(N+1)x}$ 在 $[1,\infty)$ 上递减，故该部分的上确界至多为 $e^{-(N+1)}/(1-e^{-1})$。两部分的上确界均趋于 $0$，因此级数一致收敛。
+
+若 $\alpha=1$，则对每个 $N$，$\lim_{x\to0^+}R_N(x)=1$，所以尾和的上确界不趋于 $0$，级数不一致收敛。若 $0<\alpha<1$，则 $R_N(x)\sim x^{\alpha-1}$（$x\to0^+$），尾和在 $0$ 附近无界，也不可能一致趋于 $0$。因此，该级数在 $(0,+\infty)$ 上一致收敛当且仅当 $\alpha>1$。
+
+\item[第 11 题] 固定 $(x,y)$ 满足 $x^2+y^2<1$，令 $F(t)=f(tx,ty)$，$0\le t\le1$。由 $f(0,0)=0$ 及链式法则、微积分基本定理，
+\[
+ f(x,y)=F(1)-F(0)=\int_0^1\bigl(xf_x(tx,ty)+yf_y(tx,ty)\bigr)\,dt.
+\]
+定义
+\[
+ g_1(x,y)=\int_0^1 f_x(tx,ty)\,dt,\qquad g_2(x,y)=\int_0^1 f_y(tx,ty)\,dt.
+\]
+于是 $f(x,y)=xg_1(x,y)+yg_2(x,y)$。因为 $f\in C^3$，故 $f_x,f_y\in C^2$。对任意 $(x,y)$ 的一个充分小邻域，映射 $(t,x,y)\mapsto(tx,ty)$（$t\in[0,1]$）的像包含于单位圆盘内；被积函数及其关于 $x,y$ 至多二阶的偏导连续。因此可在积分号下对 $x,y$ 至多二次求导，得到 $g_1,g_2\in C^2$，证毕。
+
+\item[第 12 题] 令 $x=\cos\theta$、$y=\sin\theta$，将函数限制在单位圆上，得到 $F(\theta)=a\sin^2\theta+b\cos\theta$。其导数为
+\[
+F'(\theta)=\sin\theta\,(2a\cos\theta-b).
+\]
+因此，临界点由 $\sin\theta=0$ 或（当 $a\ne0$ 时）$\cos\theta=b/(2a)$ 给出。前者总给出两个点 $(1,0)$、$(-1,0)$。后者在 $|b|<2|a|$ 时给出两个不同于前述点的圆上点；在 $|b|=2|a|$ 时只与其中一个点重合，在 $|b|>2|a|$ 时没有解。若 $a=0$，则 $F'(\theta)=-b\sin\theta$；当 $b\ne0$ 时仍只有前述两个临界点，而当 $b=0$ 时函数恒为零，圆上每一点都是临界点。
+
+所以，恰有四个临界点的区域为 $\{(a,b):|b|<2|a|\}$；恰有两个临界点的区域为 $\{(a,b):|b|\ge 2|a|,\ (a,b)\ne(0,0)\}$。在 $(a,b)=(0,0)$ 时有无穷多个临界点。
+\end{description}
+\end{document}

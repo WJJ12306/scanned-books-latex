@@ -1,0 +1,87 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南理工大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(x_0=2,\quad x_{n+1}=\frac12\left(x_n+\frac3{x_n}\right)\quad(n=0,1,\cdots).\) 证明：\(\displaystyle\lim_{n\to\infty}x_n=\sqrt3.\)
+
+\item[第 2 题] 函数 \(f(x)=x^2\sin x\) 在 \(0\le x<+\infty\) 上是否一致连续？给出证明。
+
+\item[第 3 题] 设 \(f\) 在 \([0,2]\) 上二阶连续可微，且 \(|f''(x)|\le M\)。若 \(f\) 在 \((0,2)\) 内能取到最大值，证明：\(|f'(0)+f'(2)|\le2M\)。
+
+\item[第 4 题] 已知 \(f(x)\) 在 \([A,B]\) 上黎曼可积。证明：\[\lim_{h\to0}\int_a^b|f(x+h)-f(x)|\,dx=0,\]其中 \(A<a<b<B\)。
+
+\item[第 5 题] 设 \(f(t)\) 在 \(( -\infty,+\infty)\) 上连续且绝对可积。证明：\[g(w)=\int_{-\infty}^{+\infty}f(t)\cos(wt)\,dt\]在 \(w\in(-\infty,+\infty)\) 上有界且一致连续。
+
+\item[第 6 题] 判断级数 \(\displaystyle\sum_{n=2}^{\infty}\ln\left(1+\frac{(-1)^n}{n^\alpha}\right),\quad\alpha>0,\) 的绝对收敛性、条件收敛性与发散性。
+
+\item[第 7 题] 解答如下问题：（1）求 \(|\sin x|\) 在 \(( -\infty,+\infty)\) 上的傅里叶级数，并判断该级数是否一致收敛。（2）若 \(f(x)\) 在 \([a,b]\) 上黎曼可积，证明：\[\lim_{\lambda\to+\infty}\int_a^b f(x)|\sin\lambda x|\,dx=\frac2\pi\int_a^b f(x)\,dx.\]
+
+\item[第 8 题] 记区域 \(D:\ 0\le x\le1,\quad0\le y\le1\)。证明：\(e^{xy}+\ln(1+xy)\ge1+xy\)，并说明取等条件。
+
+\item[第 9 题] 已知 \[f(x,y)=\begin{cases}\dfrac{x^3}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\]题面第二行条件按原点取值修正。（1）若 \(x=x(t),\ y=y(t)\) 是过原点的任意可微曲线，即 \(x(0)^2+y(0)^2=0,\quad x'(0)^2+y'(0)^2>0\)，证明 \(f(x(t),y(t))\) 在 \(t=0\) 处可微。（2）求证 \(f(x,y)\) 在 \((0,0)\) 处不可微。
+
+\item[第 10 题] 求极限：\[\lim_{x\to0}\frac{(5+x)^x-5^x}{x^2}.\]
+
+\item[第 11 题] 求 \[I=\int_L(x^2+z^2)\,dy+(y^2+x^2)\,dz.\]设 \(a>b>0\)。\(L\) 是 \(x^2+y^2+z^2=2ax\) 和 \(y^2+x^2=2bx\) 的交线在 \(z\ge0\) 中的闭合支，方向为从原点出发先经过 \(y>0\) 的部分再回到原点，走一周。
+
+\item[第 12 题] 已知 \(f(x,y,z)=x^2+y^2-z\)。题面OCR对曲面和点的位置叙述含混；页面按标准表述取 \(\Sigma\) 为单位球面，取 \(P_0=(x_0,y_0,z_0)\) 为单位球内点，\(\mathbf n\) 为 \(\Sigma\) 的单位外法向量。计算 \[I=\iint_\Sigma\left(f\frac{\cos(\widehat{\mathbf r,\mathbf n})}{r^2}+\frac1r\frac{\partial f}{\partial n}\right)dS,\]其中 \(\mathbf r=(x-x_0,y-y_0,z-z_0),\quad r=|\mathbf r|\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 先证明数列始终大于 \(\sqrt3\)。因为 \(x_0=2>\sqrt3\)，且当 \(x_n>0\) 时，\[x_{n+1}-\sqrt3=\frac12\left(x_n+\frac3{x_n}\right)-\sqrt3=\frac{(x_n-\sqrt3)^2}{2x_n}\ge0,\]所以由归纳法得 \(x_n\ge\sqrt3\ (n=0,1,2,\cdots)\)。事实上 \(x_0>\sqrt3\)，从递推式可得 \(x_n>\sqrt3\)。再看单调性：\[x_{n+1}-x_n=\frac12\left(x_n+\frac3{x_n}\right)-x_n=\frac{3-x_n^2}{2x_n}\le0.\]因此 \(\{x_n\}\) 单调递减且下有界，极限存在。设 \(\lim_{n\to\infty}x_n=L\)。由 \(x_n\ge\sqrt3\) 知 \(L\ge\sqrt3>0\)。对递推式取极限，\[L=\frac12\left(L+\frac3L\right).\]于是 \(2L=L+\frac3L,\quad L^2=3\)。结合 \(L>0\)，得到 \(L=\sqrt3\)。
+
+\item[第 2 题] 该函数在 \([0,+\infty)\) 上不是一致连续。取 \[x_n=2n\pi,\qquad y_n=2n\pi+\frac1{2n\pi}\quad(n=1,2,\cdots).\]则 \(|y_n-x_n|=\frac1{2n\pi}\to0\)。但是 \(f(x_n)=x_n^2\sin x_n=0\)，而 \[f(y_n)=y_n^2\sin\left(2n\pi+\frac1{2n\pi}\right)=y_n^2\sin\frac1{2n\pi}.\]因为 \(\frac{\sin(1/(2n\pi))}{1/(2n\pi)}\to1\)，所以 \[f(y_n)=y_n^2\cdot\frac1{2n\pi}\cdot\frac{\sin(1/(2n\pi))}{1/(2n\pi)}\sim2n\pi\to+\infty.\]于是 \(|f(y_n)-f(x_n)|\not\to0\)，这与一致连续函数必须满足的性质矛盾。因此 \(x^2\sin x\) 在 \([0,+\infty)\) 上不一致连续。
+
+\item[第 3 题] 设 \(f\) 在内点 \(c\in(0,2)\) 处取到最大值。由于 \(f\) 在 \((0,2)\) 内可导，由费马定理，\(f'(c)=0\)。由拉格朗日中值定理，存在 \(\xi_1\in(0,c)\)，使得 \[f'(0)-f'(c)=f''(\xi_1)(0-c).\]所以 \(|f'(0)|=|f'(0)-f'(c)|\le Mc\)。同理，存在 \(\xi_2\in(c,2)\)，使得 \[f'(2)-f'(c)=f''(\xi_2)(2-c),\]从而 \(|f'(2)|\le M(2-c)\)。于是 \[|f'(0)+f'(2)|\le|f'(0)|+|f'(2)|\le Mc+M(2-c)=2M.\]结论得证。
+
+\item[第 4 题] 取 \(\eta=\frac12\min\{a-A,B-b\}>0\)。当 \(|h|<\eta\) 时，若 \(x\in[a,b]\)，则 \(x\) 与 \(x+h\) 都属于 \([A,B]\)。因为 \(f\) 在 \([A,B]\) 上黎曼可积，按黎曼可积函数的 \(L^1\) 连续逼近性质，对任意 \(\varepsilon>0\)，存在连续函数 \(\varphi\)，使得 \[\int_A^B|f(x)-\varphi(x)|\,dx<\varepsilon.\]于是当 \(|h|<\eta\) 时，\[\begin{aligned}\int_a^b|f(x+h)-f(x)|\,dx&\le\int_a^b|f(x+h)-\varphi(x+h)|\,dx+\int_a^b|\varphi(x+h)-\varphi(x)|\,dx\\&\quad+\int_a^b|\varphi(x)-f(x)|\,dx\\&\le2\varepsilon+\int_a^b|\varphi(x+h)-\varphi(x)|\,dx.\end{aligned}\]连续函数 \(\varphi\) 在紧区间 \([A,B]\) 上一致连续，所以当 \(h\to0\) 时，\(\sup_{x\in[a,b]}|\varphi(x+h)-\varphi(x)|\to0\)。因此 \(\int_a^b|\varphi(x+h)-\varphi(x)|\,dx\to0\)。从而 \[\limsup_{h\to0}\int_a^b|f(x+h)-f(x)|\,dx\le2\varepsilon.\]由于 \(\varepsilon>0\) 任意，得到所证极限为 \(0\)。 上述连续函数的积分逼近可由Darboux准则构造：先取有限分割，使上、下和之差足够小，在各小区间选取介于上、下界的阶梯值，则与f的积分差由上、下和之差控制。只在分割点的足够短邻域用线性段连接这些阶梯值，得到连续函数\(\phi\)；f及阶梯函数有统一有限界，故连接邻域造成的积分误差也可任意小。因此所用连续积分逼近成立。平移后的Riemann可积函数之差的绝对值仍Riemann可积，各积分均有定义。
+
+\item[第 5 题] 因为 \(f\) 绝对可积，\(\int_{-\infty}^{+\infty}|f(t)|\,dt<+\infty\)。于是对任意 \(w\)，\[|g(w)|\le\int_{-\infty}^{+\infty}|f(t)||\cos(wt)|\,dt\le\int_{-\infty}^{+\infty}|f(t)|\,dt.\]故 \(g\) 有界。下面证明一致连续。任取 \(\varepsilon>0\)。由绝对可积性，存在 \(T>0\)，使得 \(\int_{|t|>T}|f(t)|\,dt<\varepsilon/6\)。设 \(w_1,w_2\in\mathbb R\)，记 \(h=w_1-w_2\)。则 \[\begin{aligned}|g(w_1)-g(w_2)|&\le\int_{-\infty}^{+\infty}|f(t)||\cos(w_1t)-\cos(w_2t)|\,dt\\&\le\int_{|t|\le T}|f(t)||\cos(w_1t)-\cos(w_2t)|\,dt\\&\quad+\int_{|t|>T}|f(t)||\cos(w_1t)-\cos(w_2t)|\,dt.\end{aligned}\]在 \(|t|\le T\) 上，\(|\cos(w_1t)-\cos(w_2t)|\le|(w_1-w_2)t|\le|h|T\)；在 \(|t|>T\) 上，\(|\cos(w_1t)-\cos(w_2t)|\le2\)。记 \(C=\int_{-\infty}^{+\infty}|f(t)|\,dt\)，则 \[|g(w_1)-g(w_2)|\le|h|TC+2\int_{|t|>T}|f(t)|\,dt<|h|TC+\frac{\varepsilon}{3}.\]取 \(\delta=\frac{2\varepsilon}{3TC+1}\)。当 \(|w_1-w_2|<\delta\) 时，\(|g(w_1)-g(w_2)|<\varepsilon\)。这里 \(\delta\) 与 \(w_1,w_2\) 的位置无关，因此 \(g\) 在整个实轴上一致连续。
+
+\item[第 6 题] 令 \(u_n=\frac{(-1)^n}{n^\alpha}\)。当 \(n\to\infty\) 时，\(u_n\to0\)，并且 \[\ln(1+u_n)=u_n-\frac{u_n^2}{2}+O(u_n^3).\]因此 \[\ln\left(1+\frac{(-1)^n}{n^\alpha}\right)=\frac{(-1)^n}{n^\alpha}-\frac1{2n^{2\alpha}}+O\left(\frac1{n^{3\alpha}}\right).\]先看绝对收敛。因为 \(|\ln(1+u_n)|\sim|u_n|=1/n^\alpha\)，所以原级数绝对收敛当且仅当 \(\sum_{n=2}^{\infty}1/n^\alpha\) 收敛，即 \(\alpha>1\)。再看非绝对情形。级数 \(\sum_{n=2}^{\infty}(-1)^n/n^\alpha\) 对一切 \(\alpha>0\) 均由莱布尼茨判别法收敛。二次项 \(-\frac12\sum_{n=2}^{\infty}1/n^{2\alpha}\) 在 \(2\alpha>1\)，即 \(\alpha>1/2\) 时收敛；在 \(\alpha\le1/2\) 时发散到 \(-\infty\)。当 \(\alpha>1/2\) 时，三次余项也绝对收敛，因为 \(3\alpha>3/2>1\)。所以 \(1/2<\alpha\le1\) 时，原级数收敛但不绝对收敛，即条件收敛。最后，当 \(0<\alpha\le1/2\) 时，二次项的负发散起主导作用。更具体地，由展开式可取 \(N\)，使得当 \(n\ge N\) 时，余项的绝对值不超过 \(1/(4n^{2\alpha})\)。于是从第 \(N\) 项起，\[\ln(1+u_n)=\frac{(-1)^n}{n^\alpha}-\frac1{2n^{2\alpha}}+r_n,\qquad |r_n|\le\frac1{4n^{2\alpha}}.\]其中交错部分的部分和有界，而 \[\sum_{n=N}^{\infty}\left(-\frac1{2n^{2\alpha}}+r_n\right)\le-\frac14\sum_{n=N}^{\infty}\frac1{n^{2\alpha}}=-\infty.\]故原级数发散到 \(-\infty\)。综上：\(\alpha>1\) 时绝对收敛；\(1/2<\alpha\le1\) 时条件收敛；\(0<\alpha\le1/2\) 时发散。
+
+\item[第 7 题] （1）函数 \(|\sin x|\) 是偶函数，且以 \(2\pi\) 为周期，其傅里叶级数只有余弦项。按 \(|\sin x|\sim a_0/2+\sum_{n=1}^{\infty}a_n\cos nx\) 计算。先有 \[a_0=\frac1\pi\int_{-\pi}^{\pi}|\sin x|\,dx=\frac4\pi,\qquad\frac{a_0}{2}=\frac2\pi.\]当 \(n\ge1\) 时，\[a_n=\frac1\pi\int_{-\pi}^{\pi}|\sin x|\cos nx\,dx=\frac2\pi\int_0^\pi\sin x\cos nx\,dx.\]若 \(n\) 为奇数，则由对称性可得 \(a_n=0\)。令 \(n=2m\)，则 \[\begin{aligned}a_{2m}&=\frac2\pi\int_0^\pi\sin x\cos(2mx)\,dx\\&=\frac1\pi\int_0^\pi[\sin((2m+1)x)-\sin((2m-1)x)]\,dx\\&=-\frac4{\pi(4m^2-1)}.\end{aligned}\]因此 \[|\sin x|=\frac2\pi-\frac4\pi\sum_{m=1}^{\infty}\frac{\cos(2mx)}{4m^2-1}.\]由于 \(\sum_{m=1}^{\infty}1/(4m^2-1)\) 收敛，故该傅里叶级数由 Weierstrass 判别法绝对且一致收敛。（2）由（1）的 一致收敛展开，对任意实数 \(u\)，\[|\sin u|=\frac2\pi-\frac4\pi\sum_{m=1}^{\infty}\frac{\cos(2mu)}{4m^2-1}.\]于是 \[\int_a^b f(x)|\sin\lambda x|\,dx-\frac2\pi\int_a^b f(x)\,dx=-\frac4\pi\sum_{m=1}^{\infty}\frac1{4m^2-1}\int_a^b f(x)\cos(2m\lambda x)\,dx.\]对黎曼可积函数，Riemann–Lebesgue 引理给出 \(\int_a^b f(x)\cos(\mu x)\,dx\to0\ (\mu\to+\infty)\)。这里对每个固定的 \(m\)，当 \(\lambda\to+\infty\) 时，\(2m\lambda\to+\infty\)，所以对应积分趋于 \(0\)。又因为 \(f\) 黎曼可积，所以有界，设 \(|f(x)|\le K\)，则 \(\left|\int_a^b f(x)\cos(2m\lambda x)\,dx\right|\le K(b-a)\)，而 \(\sum_{m=1}^{\infty}K(b-a)/(4m^2-1)\) 收敛。由控制收敛思想可把极限移入上式的级数，得到左侧趋于 \(0\)，即所证极限成立。 这里的Riemann–Lebesgue结论可直接证明：Riemann可积函数可在积分绝对差意义下用有限阶梯函数逼近。对任一阶梯项 \(c\mathbf1_{[u,v]}\)，其余弦积分为 \(c(\sin(\mu v)-\sin(\mu u))/\mu\to0\)；逼近误差的振荡积分绝对值不超过积分绝对差。先固定逼近再令频率趋于无穷，最后令误差趋零。最后交换极限和级数也可用有限首段与统一可控尾和证明，故无需额外连续性假设。
+
+\item[第 8 题] 令 \(t=xy\)。由于 \((x,y)\in D\)，有 \(0\le t\le1\)。只需证明 \(e^t+\ln(1+t)\ge1+t\ (0\le t\le1)\)。设 \(F(t)=e^t+\ln(1+t)-1-t\)，则 \(F(0)=0\)，并且 \[F'(t)=e^t+\frac1{1+t}-1.\]当 \(t\ge0\) 时，\(e^t\ge1\)，且 \(1/(1+t)>0\)，所以 \(F'(t)>0\)。因此 \(F(t)\) 在 \([0,1]\) 上严格递增，于是 \(F(t)\ge F(0)=0\)。故 \(e^{xy}+\ln(1+xy)\ge1+xy\)。等号成立当且仅当 \(t=xy=0\)。在区域 \(D\) 内，这等价于 \(x=0\) 或 \(y=0\)。
+
+\item[第 9 题] （1）记 \(a=x'(0),\ b=y'(0)\)。由条件 \(a^2+b^2>0\)。由于 \(x(t),y(t)\) 在 \(0\) 处可微，且 \(x(0)=y(0)=0\)，有 \[x(t)=at+o(t),\qquad y(t)=bt+o(t).\]于是 \(x(t)^3=a^3t^3+o(t^3)\)，并且 \[x(t)^2+y(t)^2=(a^2+b^2)t^2+o(t^2).\]所以 \[f(x(t),y(t))=\frac{x(t)^3}{x(t)^2+y(t)^2}=\frac{a^3}{a^2+b^2}t+o(t).\]因此复合函数在 \(t=0\) 处可微，且 \(\left.\frac{d}{dt}f(x(t),y(t))\right|_{t=0}=\frac{a^3}{a^2+b^2}\)。（2）先求原点处的偏导数。沿 \(y=0\)，\(f(x,0)=x\ (x\ne0)\)，所以 \(f_x(0,0)=\lim_{x\to0}[f(x,0)-f(0,0)]/x=1\)。沿 \(x=0\)，\(f(0,y)=0\)，所以 \(f_y(0,0)=0\)。若 \(f\) 在原点可微，则其线性主部应为 \(L(x,y)=x\)。但沿直线 \(y=x\) 有 \(f(x,x)=x^3/(2x^2)=x/2\)。于是 \[\frac{f(x,x)-L(x,x)}{\sqrt{x^2+x^2}}=\frac{x/2-x}{\sqrt2|x|}=-\frac{\operatorname{sgn}x}{2\sqrt2},\]该式当 \(x\to0\) 时没有趋于 \(0\)。这与可微定义矛盾。故 \(f(x,y)\) 在 \((0,0)\) 处不可微。 因 \(a^2+b^2>0\)，充分小的非零t满足 \(x(t)^2+y(t)^2>0\)，故所用商式在去心邻域确有定义。曲线经过原点保证复合函数在0处取值为零，差商极限就是上述系数。
+
+\item[第 10 题] 把幂函数写成指数形式：\((5+x)^x=\exp(x\ln(5+x))\)，\(5^x=\exp(x\ln5)\)。当 \(x\to0\) 时，\[\ln(5+x)=\ln5+\ln\left(1+\frac x5\right)=\ln5+\frac x5+O(x^2).\]于是 \(x\ln(5+x)=x\ln5+x^2/5+O(x^3)\)。记 \(A=x\ln(5+x),\ B=x\ln5\)，则 \(A-B=x^2/5+O(x^3)\)。因此 \[(5+x)^x-5^x=e^A-e^B=e^B(e^{A-B}-1).\]由于 \(B\to0\)，有 \(e^B\to1\)；又 \(A-B\to0\)，所以 \(e^{A-B}-1\sim A-B\sim x^2/5\)。故所求极限为 \(1/5\)。
+
+\item[第 11 题] 参数取
+\[
+x=b(1-\cos t),\quad y=b\sin t,\quad z=2\sqrt{b(a-b)}\sin(t/2),\quad 0\le t\le2\pi.
+\]
+这满足两曲面方程，并从原点先进入 \(y>0\) 后返回原点。令 \(c=\sqrt{b(a-b)}\)，\(s=\sin(t/2)\)，则 \(dy=b\cos t\,dt\)，\(dz=c\cos(t/2)\,dt\)，\(x^2=4b^2s^4\)，\(z^2=4b(a-b)s^2\)，\(x^2+y^2=4b^2s^2\)。因此
+\[
+I=4b\int_0^{2\pi}[b^2s^4+b(a-b)s^2]\cos t\,dt
++4b^2c\int_0^{2\pi}\sin^2(t/2)\cos(t/2)\,dt.
+\]
+第二项由 \(\sin^3(t/2)\) 的端点值为零而消失。第一项中的两个积分都为 \(-\pi/2\)，所以
+\[
+I=-2\pi b[b^2+b(a-b)]=\boxed{-2\pi ab^2}.
+\]
+
+\item[第 12 题] 设单位球为 \(B=\{(x,y,z):x^2+y^2+z^2<1\}\)，令 \(G=1/r\)。因为 \[\frac{\partial G}{\partial n}=\nabla\left(\frac1r\right)\cdot\mathbf n=-\frac{\cos(\widehat{\mathbf r,\mathbf n})}{r^2},\]所以题中积分可写成 \[I=\iint_\Sigma\left(G\frac{\partial f}{\partial n}-f\frac{\partial G}{\partial n}\right)dS.\]由 Green 第三公式，当 \(P_0\in B\) 时，\[I=4\pi f(P_0)+\iiint_B G\Delta f\,dV.\]这里 \(f(x,y,z)=x^2+y^2-z,\quad\Delta f=2+2+0=4\)。因此 \[I=4\pi f(P_0)+4\iiint_B\frac{dV}{|\mathbf x-P_0|}.\]记 \(p=|P_0|=\sqrt{x_0^2+y_0^2+z_0^2}\)。若 \(p=0\)，则 \(\iiint_B\frac{dV}{|\mathbf x-P_0|}=4\pi\int_0^1\rho\,d\rho=2\pi\)，与下面所得公式一致。以下设 \(p>0\)。由于单位球关于原点旋转对称，计算体积分时可把 \(P_0\) 放在 \(z\) 轴上。固定半径 \(\rho\) 的球面上有 \[\int_{S^2}\frac{d\omega}{|\rho\omega-P_0|}=\frac{4\pi}{\max\{\rho,p\}}.\]于是 \[\begin{aligned}\iiint_B\frac{dV}{|\mathbf x-P_0|}&=\int_0^1\rho^2\left(\int_{S^2}\frac{d\omega}{|\rho\omega-P_0|}\right)d\rho\\&=\int_0^p\rho^2\frac{4\pi}{p}\,d\rho+\int_p^1\rho^2\frac{4\pi}{\rho}\,d\rho\\&=\frac{4\pi p^2}{3}+2\pi(1-p^2)=2\pi\left(1-\frac{p^2}{3}\right).\end{aligned}\]又 \(f(P_0)=x_0^2+y_0^2-z_0\)。所以 \[I=4\pi(x_0^2+y_0^2-z_0)+8\pi\left(1-\frac{x_0^2+y_0^2+z_0^2}{3}\right).\] 球面平均公式也可直接核验：将极轴转到P\textsubscript{0}方向并令 \(u=\cos\theta\)，当 \(\rho,p>0\) 时，
+\[
+\int_{S^2}\frac{d\omega}{|\rho\omega-P_0|}
+=2\pi\int_{-1}^1\frac{du}{\sqrt{\rho^2+p^2-2\rho p u}}
+=\frac{2\pi}{\rho p}(\rho+p-|\rho-p|)
+=\frac{4\pi}{\max(\rho,p)}.
+\]
+\(\rho=p\) 时按收敛的广义积分解释。Green公式中奇点可挖球处理；内部小球的法向符号给正的 \(4\pi f(P_0)\)。本解严格针对所附原页已经明示的单位球面及球内点校订版，不把原页的OCR不确定叙述另行猜补。
+\end{description}
+\end{document}

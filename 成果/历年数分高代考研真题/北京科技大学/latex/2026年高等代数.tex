@@ -1,0 +1,147 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京科技大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、计算题（15分）计算 $n$ 阶行列式 $D_n$ 的值，其中 $D_n=\begin{vmatrix}1+x_1&1+x_2&\cdots&1+x_n\\1+x_1^2&1+x_2^2&\cdots&1+x_n^2\\\vdots&\vdots&\ddots&\vdots\\1+x_1^n&1+x_2^n&\cdots&1+x_n^n\end{vmatrix}$。
+
+\item[第 2 题] （15 分）二、证明题（15分）设 $A$ 是 $n$ 阶非零矩阵，其中 $n\ge 1$，记矩阵 $A$ 的秩为 $r$，若 $A^2=O$，$O$ 为零矩阵。(1) 证明：$r(A)\le \frac n2$。(2) 若已知非齐次线性方程组 $AX=b$（即 $b\ne 0$）有解，证明：该方程组的线性无关的解向量的最大个数为 $n-r+1$。
+
+\item[第 3 题] （15 分）三、计算题（15分）已知 $A=\begin{pmatrix}2&4&0&0\\1&2&0&0\\0&0&2&0\\0&0&4&2\end{pmatrix}$，求 $A^{2026}$。
+
+\item[第 4 题] （20 分）四、证明题（20分）设 $V$ 是实数域的 $n$ 维线性空间，$\{\xi_1,\xi_2,\ldots,\xi_n\}$ 是 $V$ 的一组基，令 $\xi_{n+1}=-\xi_1-\xi_2-\cdots-\xi_n$。证明：(1) 对 $i=1,2,\ldots,n+1$，$\{\xi_1,\ldots,\xi_{i-1},\xi_{i+1},\ldots,\xi_{n+1}\}$ 都构成 $V$ 的基。(2) 对任意的 $\alpha\in V$，在（1）中的 $n+1$ 组基中，存在一组基使得 $\alpha$ 在此基下的坐标分量均为非负。
+
+\item[第 5 题] （20 分）五、简单题（20分）设 $V$ 为 $n$ 阶实方阵全体在矩阵的加法和数乘运算下构成的实数域上的线性空间，$\sigma$ 是 $V$ 上的线性变换，且对任意的 $A\in V$，都有 $\sigma(A)=2A^T$。(1) 求 $\sigma$ 的特征值。(2) 求 $\sigma$ 的属于每一个特征值的特征子空间的维数和一组基。(3) 证明：$V$ 恰为 $\sigma$ 的所有特征子空间的直和。
+
+\item[第 6 题] （15 分）六、计算题（15分）设 $V$ 为欧氏空间，$v_1,v_2,v_3,v_4$ 是 $V$ 的一组标准正交基，令向量 $\alpha=v_1+v_2$，$\beta=v_1+v_3$，$\gamma=2v_1+v_2+2v_3+v_4$。子空间 $W=L(\alpha,\beta)$，$W^\perp$ 为 $W$ 的正交补。求 $\gamma_1,\gamma_2$，使得 $\gamma=\gamma_1+\gamma_2$，且 $\gamma_1\in W$，$\gamma_2\in W^\perp$。
+
+\item[第 7 题] （15 分）七、简答题（15分）设 $A$ 为 $n$ 阶实对称矩阵，且存在 $n$ 阶实矩阵 $B$，使得 $AB+B^TA$ 为正定矩阵，判断矩阵 $A$ 是否可逆，并给出理由。
+
+\item[第 8 题] （15 分）八、证明题（15分）设 $n$ 为正整数，$f_1(x),f_2(x),\ldots,f_n(x)$ 是 $n$ 个多项式，若 $(x^n+x^{n-1}+\cdots+x+1)\mid(f_1(x^{n+1})+xf_2(x^{n+1})+\cdots+x^{n-1}f_n(x^{n+1}))$。证明：$(x-1)^n\mid f_1(x)f_2(x)\cdots f_n(x)$。
+
+\item[第 9 题] （20 分）九、计算题（20分）设 $A$ 为 $6$ 阶实方阵，已知 $A$ 的极小多项式为 $m(\lambda)=(\lambda^2-2\lambda+2)^2(\lambda-1)$。(1) 求矩阵 $A$ 的行列式。(2) 求矩阵 $A^*$ 的初等因子组，其中 $A^*$ 为 $A$ 的伴随矩阵。(3) 求矩阵 $A^*$ 的初等因子组，其中 $A^*$ 为 $A$ 的伴随矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 $e_s=e_s(x_1,\ldots,x_n)$ 为基本对称多项式，$e_0=1$，并记 $V=\prod_{1\le i<j\le n}(x_j-x_i)$。按行对每一行的 $1+x_j^i$ 使用线性性。至少两行选常数行时两行相同，行列式为 $0$。全选幂次项得到 $\det(x_j^i)_{i,j=1}^n=e_nV$。恰第 $k$ 行选常数行时，将该行移至首行产生符号 $(-1)^{k-1}$；所得行幂次为 $0,1,\ldots,k-1,k+1,\ldots,n$。广义 Vandermonde 恒等式给出 $\det(x_j^r)_{r\in\{0,\ldots,n\}\setminus\{k\},\ r\text{升序}}=e_{n-k}V$（可由含 $x_1,\ldots,x_n,t$ 的 $(n+1)$ 阶 Vandermonde 行列式按 $t$ 列展开并比较系数得到）。故 $D_n=V\left(e_n+\sum_{k=1}^n(-1)^{k-1}e_{n-k}\right)=V\left(e_n+e_{n-1}-e_{n-2}+\cdots+(-1)^{n-1}e_0\right)$。
+
+\item[第 2 题] (1) 对任意向量 $x$，由 $A^2=O$ 得 $A(Ax)=0$，故 $\operatorname{Im}A\subseteq\ker A$。因此 $\dim\operatorname{Im}A\le\dim\ker A$。由秩-零化度定理，$\dim\operatorname{Im}A=r$、$\dim\ker A=n-r$，于是 $r\le n-r$，即 $r(A)=r\le\frac n2$。
+
+
+(2) 取方程组的一个特解 $X_0$，记 $N=\ker A$。全体解为 $X_0+Y$（$Y\in N$），且 $\dim N=n-r$。因 $b\ne0$ 且 $AX_0=b$，有 $X_0\notin N$，从而 $L\{X_0\}\cap N=\{0\}$。所有解向量都属于 $L\{X_0\}\oplus N$，其维数为 $1+n-r$，故任意线性无关的解向量组至多含 $n-r+1$ 个向量。
+
+取 $N$ 的一组基 $\eta_1,\ldots,\eta_{n-r}$。考虑 $X_0,X_0+\eta_1,\ldots,X_0+\eta_{n-r}$。若它们的线性组合为零，则
+\[
+\left(c_0+\sum_{i=1}^{n-r}c_i\right)X_0+\sum_{i=1}^{n-r}c_i\eta_i=0.
+\]
+由于 $L\{X_0\}\cap N=\{0\}$，且 $\eta_1,\ldots,\eta_{n-r}$ 线性无关，可得所有 $c_i=0$（包括 $c_0$）。故这 $n-r+1$ 个解向量线性无关，上界可以达到，最大个数为 $n-r+1$。
+
+\item[第 3 题] 将 $A$ 按前两个坐标和后两个坐标分块，写成 $A=\begin{pmatrix}B&O\\O&C\end{pmatrix}$，其中 $B=\begin{pmatrix}2&4\\1&2\end{pmatrix}$，$C=\begin{pmatrix}2&0\\4&2\end{pmatrix}$。因此 $A^{2026}=\begin{pmatrix}B^{2026}&O\\O&C^{2026}\end{pmatrix}$。
+
+先算得 $B^2=4B$，故归纳可得 $B^m=4^{m-1}B$（$m\ge1$）。于是
+\[
+B^{2026}=4^{2025}B=\begin{pmatrix}2^{4051}&2^{4052}\\2^{4050}&2^{4051}\end{pmatrix}.
+\]
+
+再令 $N=C-2I=\begin{pmatrix}0&0\\4&0\end{pmatrix}$，则 $N^2=O$。由二项式展开，$C^m=(2I+N)^m=2^mI+m2^{m-1}N$，所以
+\[
+C^{2026}=\begin{pmatrix}2^{2026}&0\\2026\cdot2^{2027}&2^{2026}\end{pmatrix}.
+\]
+因此
+\[
+A^{2026}=\begin{pmatrix}2^{4051}&2^{4052}&0&0\\2^{4050}&2^{4051}&0&0\\0&0&2^{2026}&0\\0&0&2026\cdot2^{2027}&2^{2026}\end{pmatrix}.
+\]
+
+\item[第 4 题] （1）若去掉 $\xi_{n+1}$，剩下的就是原基。若去掉 $\xi_i$（$1\le i\le n$），由 $\xi_{n+1}=-(\xi_1+\cdots+\xi_n)$ 得
+\[
+\xi_i=-\xi_{n+1}-\sum_{\substack{1\le j\le n\\j\ne i}}\xi_j.
+\]
+所以被去掉的向量可由剩下的 $n$ 个向量表示，剩下的向量仍张成 $V$。在 $n$ 维空间中，$n$ 个张成全空间的向量构成一组基。因此每种去掉一个向量所得的集合都是基。
+
+
+（2）以原基表示 $\alpha$：
+\[
+\alpha=\sum_{j=1}^n a_j\xi_j.
+\]
+若所有 $a_j\ge 0$，取原基即可。否则取 $a_k=\min\{a_1,\ldots,a_n\}<0$，并改用去掉 $\xi_k$ 所得的基。由 $\xi_k=-\xi_{n+1}-\sum_{j\ne k}\xi_j$，有
+\[
+\alpha=\sum_{j\ne k}(a_j-a_k)\xi_j+(-a_k)\xi_{n+1}.
+\]
+由于 $a_j-a_k\ge0$ 且 $-a_k>0$，此基下的坐标分量均非负。故所述结论成立。
+
+\item[第 5 题] （1）若 $A\ne O$ 是特征值 $\lambda$ 对应的特征向量，则 $\sigma(A)=\lambda A$。由 $\sigma^2(A)=\sigma(2A^T)=2\sigma(A^T)=4A$，也有 $\sigma^2(A)=\lambda^2A$。因此 $\lambda^2=4$，特征值只能是 $2$ 和 $-2$。对称矩阵满足 $\sigma(A)=2A$，反对称矩阵满足 $\sigma(A)=-2A$，故两者确实都是特征值。
+
+
+（2）当 $\lambda=2$ 时，$2A^T=2A$ 等价于 $A^T=A$，故 $V_2=\{A\in M_n(\mathbb R):A^T=A\}$。一组基为 $E_{ii}$（$1\le i\le n$）及 $E_{ij}+E_{ji}$（$1\le i<j\le n$），因此 $\dim V_2=\frac{n(n+1)}2$。
+
+当 $\lambda=-2$ 时，$2A^T=-2A$ 等价于 $A^T=-A$，故 $V_{-2}=\{A\in M_n(\mathbb R):A^T=-A\}$。一组基为 $E_{ij}-E_{ji}$（$1\le i<j\le n$），因此 $\dim V_{-2}=\frac{n(n-1)}2$。
+
+
+（3）任取 $A\in V$，有 $A=\frac{A+A^T}{2}+\frac{A-A^T}{2}$，其中第一项对称，属于 $V_2$；第二项反对称，属于 $V_{-2}$。所以 $V=V_2+V_{-2}$。若 $A\in V_2\cap V_{-2}$，则 $A^T=A$ 且 $A^T=-A$，从而 $A=O$。因此 $V_2\cap V_{-2}=\{O\}$，故 $V=V_2\oplus V_{-2}$，即 $V$ 是其所有特征子空间的直和。
+
+\item[第 6 题] 设 $\gamma_1=a\alpha+b\beta$，则要求 $\gamma_2=\gamma-\gamma_1$ 与 $\alpha,\beta$ 均正交。由标准正交基下的坐标可得 $(\alpha,\alpha)=(\beta,\beta)=2$，$(\alpha,\beta)=1$，$(\gamma,\alpha)=3$，$(\gamma,\beta)=4$。因此 $a,b$ 满足 $2a+b=3$、$a+2b=4$，解得 $a=\frac23$、$b=\frac53$。于是 $\gamma_1=\frac23\alpha+\frac53\beta=\frac73v_1+\frac23v_2+\frac53v_3$，而 $\gamma_2=\gamma-\gamma_1=-\frac13v_1+\frac13v_2+\frac13v_3+v_4$。检验得 $(\gamma_2,\alpha)=-\frac13+\frac13=0$ 且 $(\gamma_2,\beta)=-\frac13+\frac13=0$，故 $\gamma_1\in W$、$\gamma_2\in W^\perp$，满足所求。
+
+\item[第 7 题] 结论：$A$ 一定可逆。反设 $A$ 不可逆。由于 $A$ 为实对称矩阵，存在非零向量 $x$ 使得 $Ax=0$。利用 $A^T=A$，有
+\[
+\begin{aligned}
+x^T(AB+B^TA)x
+&=x^TABx+x^TB^TAx\\
+&=(Ax)^TBx+(Bx)^TAx\\
+&=0.
+\end{aligned}
+\]
+这与 $AB+B^TA$ 正定、故对任意非零 $x$ 都有 $x^T(AB+B^TA)x>0$ 矛盾。因此 $A$ 必可逆。
+
+\item[第 8 题] 记
+\[
+G(x)=f_1(x^{n+1})+xf_2(x^{n+1})+\cdots+x^{n-1}f_n(x^{n+1}).
+\]
+任取满足 \(\zeta^{n+1}=1\)、\(\zeta\ne1\) 的复数 \(\zeta\)。由
+\[
+1+\zeta+\zeta^2+\cdots+\zeta^n=0
+\]
+可知 \(x^n+x^{n-1}+\cdots+x+1\) 在 \(x=\zeta\) 处为零。根据题设整除关系，\(G(\zeta)=0\)。又因 \(\zeta^{n+1}=1\)，有
+\[
+0=G(\zeta)=f_1(1)+\zeta f_2(1)+\cdots+\zeta^{n-1}f_n(1).
+\]
+令
+\[
+H(t)=f_1(1)+tf_2(1)+\cdots+t^{n-1}f_n(1).
+\]
+则 \(H\) 在所有非 \(1\) 的 \((n+1)\) 次单位根处为零。这些根共有 \(n\) 个且互不相同，而 \(\deg H\le n-1\)。因此 \(H\) 必为零多项式，故其各项系数均为零：\(f_i(1)=0\)（\(i=1,\ldots,n\)）。于是 \(x-1\) 整除每个 \(f_i(x)\)，从而
+\[
+(x-1)^n\mid f_1(x)f_2(x)\cdots f_n(x).
+\]
+
+\item[第 9 题] 令 $q(\lambda)=\lambda^2-2\lambda+2$。它在实数域上不可约。特征多项式的不可约因子只能来自极小多项式，且各因子指数不小于极小多项式中的指数。因此可写为 $\chi_A(\lambda)=q(\lambda)^a(\lambda-1)^b$，其中 $a\ge 2$、$b\ge 1$。由 $A$ 为 $6$ 阶矩阵，$2a+b=6$，故 $a=b=2$。于是初等因子为 $q(\lambda)^2,\lambda-1,\lambda-1$，且
+\[
+\chi_A(\lambda)=(\lambda^2-2\lambda+2)^2(\lambda-1)^2.
+\]
+
+（1）由于矩阵阶数为偶数，$\det A=\chi_A(0)=4$。
+
+（2）$\det A\ne0$，故 $A^*=4A^{-1}$。对非零特征值，变换关系为 $\mu=4/\lambda$；相应地，初等因子的次数和幂次保持不变。线性因子 $\lambda-1$ 对应 $\mu-4$。对 $q$，有
+\[
+\mu^2q\!\left(\frac{4}{\mu}\right)=2(\mu^2-4\mu+8),
+\]
+故对应的首一不可约因子为 $\mu^2-4\mu+8$，平方幂次保持不变。因此 $A^*$ 的初等因子组为
+\[
+(\mu^2-4\mu+8)^2,\quad \mu-4,\quad \mu-4.
+\]
+
+
+（3）题面此问与（2）重复，故答案相同：$(\mu^2-4\mu+8)^2,\mu-4,\mu-4$。
+\end{description}
+\end{document}

@@ -1,0 +1,299 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国科学技术大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n^2+k}\)。
+
+\item[第 2 题] 设 \(x_0\in(0,\frac{\pi}{2})\)，\(x_n=\sin x_{n-1}\ (n=1,2,\ldots)\)。求 \(\displaystyle\lim_{n\to\infty}x_n\) 和 \(\displaystyle\lim_{n\to\infty}nx_n^2\)。
+
+\item[第 3 题] 设 \(f(x)=\ln\frac{1+x}{1-x}\)。求 \(f^{(n)}(0)\)。
+
+\item[第 4 题] 设 \(y=f(x)\) 是方程 \(e^x+xy=e\) 在 \((1,0)\) 点附近确定的隐函数，求 \(f''(1)\)。
+
+\item[第 5 题] 求曲面 \(z=\frac12(x^2+y^2)\) 被柱面 \((x^2+y^2)^2=2xy\) 所截下的面积。
+
+\item[第 6 题] 设 \(f(x,y)=\begin{cases}\dfrac{|xy|^\alpha}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\)（1）\(\alpha\) 取何值时，\(f(x,y)\) 在 \((0,0)\) 处连续？（2）\(\alpha\) 取何值时，\(f(x,y)\) 在 \((0,0)\) 处可微？
+
+\item[第 7 题] 设 \(f(x)\) 在 \(\mathbb R\) 上反常绝对可积，即 \(\displaystyle\int_{-\infty}^{+\infty}|f(x)|\,dx\) 收敛。定义 \(\displaystyle\varphi(x)=\int_{-\infty}^{+\infty}f(t)\cos(xt)\,dt\)。证明：\(\varphi(x)\) 在 \(\mathbb R\) 上一致连续。
+
+\item[第 8 题] 设 \(\Omega\) 为 \(\mathbb R^3\) 中一有光滑边界的有界区域，设 \(u\in C^2(\Omega)\cap C^1(\overline\Omega)\)，\(\Delta u=0\)。（1）证明：\(\displaystyle\iint_{\partial\Omega}u\frac{\partial u}{\partial n}\,dS=\iiint_\Omega\|\nabla u\|^2\,dV\)。（2）若 \(u|_{\partial\Omega}\equiv1\)，证明：\(u\equiv1\)。
+
+\item[第 9 题] 证明：（1）对任意 \(x\in\mathbb R\)，有 \(\displaystyle |\cos x|=\frac2\pi+\frac4\pi\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{4n^2-1}\cos(2nx)\)。（2）若 \(f(x)\) 在 \([0,1]\) 上 Riemann 可积，则 \(\displaystyle\lim_{\lambda\to+\infty}\int_0^1f(x)|\cos\lambda x|\,dx=\frac2\pi\int_0^1f(x)\,dx\)。
+
+\item[第 10 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上可导，且 \(0\le f(x)\le\frac{x}{1+x^2}\)。证明：存在 \(\xi\in(0,+\infty)\)，满足 \(\displaystyle f'(\xi)=\frac{1-\xi^2}{(1+\xi^2)^2}\)。
+
+\item[第 11 题] 设 \(f\in C[0,1]\)。对任意 \(0\le a<b\le1\)，\(f\) 在 \([a,b]\) 上至少有两个不同的最大值点。证明：\(f(x)\) 为常值函数。
+
+\item[第 12 题] 设 \(f:[0,1]\to[0,1]\) 满足 \(|f(x)-f(y)|<|x-y|\)，\(\forall x,y\in[0,1],\ x\ne y\)。证明：存在唯一的 \(\xi\in[0,1]\)，使得 \(f(\xi)=\xi\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对每个 \(1\le k\le n\)，有
+\[
+0<\frac{1}{n^2+k}\le \frac{1}{n^2}.
+\]
+因此
+\[
+0<\sum_{k=1}^{n}\frac{1}{n^2+k}
+\le \sum_{k=1}^{n}\frac{1}{n^2}
+=\frac{1}{n}.
+\]
+由夹逼定理，
+\[
+\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{n^2+k}=0.
+\]
+
+\item[第 2 题] 由于 \(0<x_0<\frac{\pi}{2}\)，且对 \(0<x<\frac{\pi}{2}\) 有 \(0<\sin x<x\)，递推可知 \(0<x_{n+1}<x_n<\frac{\pi}{2}\)。因此 \(\{x_n\}\) 单调递减且有下界，设其极限为 \(L\geq 0\)。由递推式和连续性，\(L=\sin L\)。而在 \([0,\frac{\pi}{2})\) 上，方程 \(L=\sin L\) 只有解 \(L=0\)，故
+\[
+\lim_{n\to\infty}x_n=0.
+\]
+
+当 \(x_n\to0\) 时，利用 \(\sin x=x-\frac{x^3}{6}+O(x^5)\)，有
+\[
+x_{n+1}=x_n-\frac{x_n^3}{6}+O(x_n^5),
+\]
+从而
+\[
+x_{n+1}^2=x_n^2-\frac13x_n^4+O(x_n^6).
+\]
+令 \(y_n=x_n^2\)，则 \(y_n\to0\)，且
+\[
+y_{n+1}=y_n-\frac13y_n^2+O(y_n^3).
+\]
+于是
+\[
+\frac1{y_{n+1}}-\frac1{y_n}
+=\frac{y_n-y_{n+1}}{y_ny_{n+1}}
+=\frac{\frac13y_n^2+O(y_n^3)}{y_n^2\left(1-\frac13y_n+O(y_n^2)\right)}
+\longrightarrow \frac13.
+\]
+由 Stolz 定理，\(\frac{1/y_n}{n}\to\frac13\)，故 \(ny_n\to3\)。因此
+\[
+\lim_{n\to\infty}nx_n^2=3.
+\]
+
+\item[第 3 题] 对 \(|x|<1\)，利用对数的麦克劳林展开，
+\[
+\ln(1+x)=\sum_{k=1}^{\infty}(-1)^{k+1}\frac{x^k}{k},\qquad
+\ln(1-x)=-\sum_{k=1}^{\infty}\frac{x^k}{k}.
+\]
+因此
+\[
+f(x)=\ln(1+x)-\ln(1-x)
+=2\sum_{m=0}^{\infty}\frac{x^{2m+1}}{2m+1}.
+\]
+麦克劳林展开中 \(x^n\) 的系数等于 \(f^{(n)}(0)/n!\)。故对正整数 \(n\)，
+\[
+f^{(n)}(0)=\begin{cases}
+2(n-1)!,&n\text{为奇数},\\
+0,&n\text{为偶数}.
+\end{cases}
+\]
+若将 \(n=0\) 也包括在内，则 \(f(0)=0\)。
+
+\item[第 4 题] 由方程可解出，在 \(x=1\) 的邻域内
+\[
+f(x)=\frac{e-e^x}{x}.
+\]
+令 \(h=x-1\)。利用泰勒展开，
+\[
+e^{1+h}=e\left(1+h+\frac{h^2}{2}+\frac{h^3}{6}+O(h^4)\right),
+\qquad
+\frac{1}{1+h}=1-h+h^2+O(h^3).
+\]
+因此
+\[
+\begin{aligned}
+f(1+h)
+&=\left(-eh-\frac e2h^2-\frac e6h^3+O(h^4)\right)
+  \left(1-h+h^2+O(h^3)\right)\\
+&=-eh+\frac e2h^2+O(h^3).
+\end{aligned}
+\]
+与
+\[
+f(1+h)=f(1)+f'(1)h+\frac{f''(1)}{2}h^2+O(h^3)
+\]
+比较二次项系数，得 \(f''(1)/2=e/2\)，故 \(\boxed{f''(1)=e}\)。
+
+\item[第 5 题] 令 \(x=r\cos\theta\)、\(y=r\sin\theta\)。柱面方程变为
+\[
+r^4=r^2\sin 2\theta.
+\]
+除原点外，其在 \(xy\) 平面的投影区域满足 \(0\le r^2\le\sin 2\theta\)，所以角度范围为 \(0\le\theta\le\frac{\pi}{2}\) 或 \(\pi\le\theta\le\frac{3\pi}{2}\)。曲面是图形 \(z=\frac12(x^2+y^2)\)，故
+\[
+\sqrt{1+z_x^2+z_y^2}=\sqrt{1+x^2+y^2}=\sqrt{1+r^2}.
+\]
+两个投影叶瓣全等，面积为
+\[
+\begin{aligned}
+A&=2\int_0^{\pi/2}\int_0^{\sqrt{\sin 2\theta}}\sqrt{1+r^2}\,r\,dr\,d\theta\\
+&=\frac23\int_0^{\pi/2}\left[(1+\sin 2\theta)^{3/2}-1\right]d\theta.
+\end{aligned}
+\]
+在该角度区间，\(1+\sin 2\theta=(\sin\theta+\cos\theta)^2\)，且 \(\sin\theta+\cos\theta\ge0\)，因此
+\[
+\int_0^{\pi/2}(1+\sin 2\theta)^{3/2}d\theta=\int_0^{\pi/2}(\sin\theta+\cos\theta)^3d\theta=\frac{10}{3}.
+\]
+于是
+\[
+\boxed{A=\frac23\left(\frac{10}{3}-\frac{\pi}{2}\right)=\frac{20}{9}-\frac{\pi}{3}}.
+\]
+
+\item[第 6 题] 按实数幂的通常定义，原式要在整个平面上有定义，需取\(\alpha>0\)。以下在此条件下讨论。令\(x=r\cos\theta\)、\(y=r\sin\theta\)，则当\(r>0\)时
+\[
+f(x,y)=r^{2\alpha-2}|\cos\theta\sin\theta|^\alpha.
+\]
+
+
+（1）当\(\alpha>1\)时，因\(|\cos\theta\sin\theta|\le 1\)，有\(|f(x,y)|\le r^{2\alpha-2}\to0\)，故\(f\)在原点连续。反之，沿\(y=x\)有
+\[
+f(x,x)=\frac12|x|^{2\alpha-2}.
+\]
+当\(\alpha=1\)时此值恒为\(1/2\)；当\(0<\alpha<1\)时此值趋于正无穷。因此连续当且仅当\(\alpha>1\)。
+
+
+（2）当\(\alpha>1\)时，因\(f(h,0)=f(0,h)=0\)，有\(f_x(0,0)=f_y(0,0)=0\)。故在原点可微等价于
+\[
+\frac{|f(x,y)|}{\sqrt{x^2+y^2}}\longrightarrow0.
+\]
+若\(\alpha>\frac32\)，由极坐标表达式，
+\[
+\frac{|f(x,y)|}{r}\le r^{2\alpha-3}\longrightarrow0,
+\]
+所以\(f\)在原点可微。若\(1<\alpha\le\frac32\)，沿\(y=x\)有
+\[
+\frac{|f(x,x)|}{\sqrt{2}|x|}=\frac{1}{2\sqrt{2}}|x|^{2\alpha-3},
+\]
+该式不趋于零；而\(0<\alpha\le1\)时函数已不连续，因而也不可微。综上，可微当且仅当\(\alpha>\frac32\)。
+
+\item[第 7 题] 由 \(|f(t)\cos(xt)|\le |f(t)|\) 及 \(f\in L^1(\mathbb R)\)，\(\varphi(x)\) 对每个 \(x\in\mathbb R\) 都有定义。任取 \(\varepsilon>0\)，取 \(A>0\)，使得 \(\int_{|t|>A}|f(t)|\,dt<\varepsilon/4\)。对任意 \(x,h\in\mathbb R\)，利用余弦函数的 Lipschitz 性质，在 \(|t|\le A\) 时有 \(|\cos((x+h)t)-\cos(xt)|\le |h||t|\le A|h|\)；而在其余部分，该差的绝对值不超过 \(2\)。因此
+\[
+\begin{aligned}
+|\varphi(x+h)-\varphi(x)|
+&\le \int_{|t|\le A}|f(t)|\,|\cos((x+h)t)-\cos(xt)|\,dt\\
+&\quad+\int_{|t|>A}|f(t)|\,|\cos((x+h)t)-\cos(xt)|\,dt\\
+&\le A|h|\int_{|t|\le A}|f(t)|\,dt+2\int_{|t|>A}|f(t)|\,dt.
+\end{aligned}
+\]
+令 \(M=\int_{\mathbb R}|f(t)|\,dt\)，并取 \(\delta=\varepsilon/[2A(M+1)]>0\)。当 \(|h|<\delta\) 时，第一项小于 \(\varepsilon/2\)，第二项小于 \(\varepsilon/2\)，故对所有 \(x\in\mathbb R\) 均有 \(|\varphi(x+h)-\varphi(x)|<\varepsilon\)。因此 \(\varphi\) 在 \(\mathbb R\) 上一致连续。
+
+\item[第 8 题] （1）利用乘积求导，
+\[
+\nabla\cdot(u\nabla u)=\nabla u\cdot\nabla u+u\Delta u=\|\nabla u\|^2+u\Delta u.
+\]
+对 \(\Omega\) 使用 Gauss 公式，并利用 \(\Delta u=0\) 及 \(\nabla u\cdot n=\dfrac{\partial u}{\partial n}\)，得到
+\[
+\iint_{\partial\Omega}u\frac{\partial u}{\partial n}\,dS
+=\iiint_\Omega\nabla\cdot(u\nabla u)\,dV
+=\iiint_\Omega\|\nabla u\|^2\,dV.
+\]
+
+
+（2）由边界条件和（1），
+\[
+\iiint_\Omega\|\nabla u\|^2\,dV
+=\iint_{\partial\Omega}\frac{\partial u}{\partial n}\,dS.
+\]
+再对向量场 \(\nabla u\) 使用 Gauss 公式：
+\[
+\iint_{\partial\Omega}\frac{\partial u}{\partial n}\,dS
+=\iiint_\Omega\Delta u\,dV=0.
+\]
+因此 \(\iiint_\Omega\|\nabla u\|^2\,dV=0\)。被积函数连续且非负，故 \(\nabla u\equiv0\) 于 \(\Omega\)。于是 \(u\) 在每个连通分支上为常数；由连续性及边界值为 1，这些常数均为 1。因此 \(u\equiv1\) 于 \(\Omega\)。
+
+\item[第 9 题] （1）令 \(g(x)=|\cos x|\)。它是偶函数且以 \(\pi\) 为周期，因此作为 \(2\pi\) 周期函数展开时，所有正弦系数及奇数次余弦系数均为零。常数项为
+\[
+\frac{a_0}{2}=\frac{1}{2\pi}\int_{-\pi}^{\pi}|\cos x|\,dx=\frac{2}{\pi}.
+\]
+对 \(n\ge 1\)，利用偶性和关于 \(\pi/2\) 的对称性，
+\[
+\begin{aligned}
+a_{2n}
+&=\frac{1}{\pi}\int_{-\pi}^{\pi}|\cos x|\cos(2nx)\,dx\\
+&=\frac{4}{\pi}\int_0^{\pi/2}\cos x\cos(2nx)\,dx\\
+&=\frac{2}{\pi}\left(\frac{(-1)^{n-1}}{2n-1}+\frac{(-1)^n}{2n+1}\right)
+=\frac{4}{\pi}\frac{(-1)^{n+1}}{4n^2-1}.
+\end{aligned}
+\]
+由于 \(|\cos x|\) 连续且分段光滑，Fourier 收敛定理保证其 Fourier 级数收敛到该函数；同时系数绝对可和，故级数一致收敛。因此
+\[
+|\cos x|=\frac{2}{\pi}+\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{4n^2-1}\cos(2nx),\qquad x\in\mathbb R.
+\]
+
+
+（2）将（1）的展开式代入 \(|\cos(\lambda x)|\)。该级数一致收敛，且 \(f\) 在 \([0,1]\) 上有界并 Riemann 可积，因而可逐项积分：
+\[
+\int_0^1 f(x)|\cos(\lambda x)|\,dx
+=\frac{2}{\pi}\int_0^1 f(x)\,dx
++\frac{4}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{4n^2-1}
+\int_0^1 f(x)\cos(2n\lambda x)\,dx.
+\]
+对每个固定的 \(n\ge1\)，Riemann–Lebesgue 引理给出
+\[
+\lim_{\lambda\to+\infty}\int_0^1 f(x)\cos(2n\lambda x)\,dx=0.
+\]
+并且对所有 \(n,\lambda\)，
+\[
+\left|\int_0^1 f(x)\cos(2n\lambda x)\,dx\right|\le \int_0^1|f(x)|\,dx,
+\qquad \sum_{n=1}^{\infty}\frac{1}{4n^2-1}<\infty.
+\]
+故由控制收敛（或先控制级数尾项、再对有限项取极限），上式中的级数项之和趋于零。于是
+\[
+\lim_{\lambda\to+\infty}\int_0^1f(x)|\cos\lambda x|\,dx
+=\frac2\pi\int_0^1f(x)\,dx.
+\]
+
+\item[第 10 题] 令
+\[
+g(x)=\frac{x}{1+x^2},\qquad h(x)=f(x)-g(x).
+\]
+则
+\[
+g'(x)=\frac{1-x^2}{(1+x^2)^2},
+\]
+故所求等式等价于存在 \(\xi>0\) 使 \(h'(\xi)=0\)。由题设，\(h(x)\le 0\)，且 \(h(0)=0\)。又因 \(0\le f(x)\le g(x)\to 0\)（\(x\to+\infty\)），有 \(h(x)=f(x)-g(x)\to0\)。
+
+若 \(h\equiv0\)，则任取 \(\xi>0\) 都有 \(h'(\xi)=0\)。否则，由 \(h\le0\) 且 \(h\) 不恒为零，存在 \(x_0>0\) 使 \(h(x_0)<0\)。由 \(h(x)\to0\)，可取 \(R>x_0\) 使 \(h(R)>h(x_0)\)。函数 \(h\) 在 \([0,R]\) 上连续，在 \((0,R)\) 上可导，因而在 \([0,R]\) 上取得最小值。由于 \(h(0)=0>h(x_0)\) 且 \(h(R)>h(x_0)\)，最小值点 \(\xi\) 必在 \((0,R)\) 内。由费马定理，\(h'(\xi)=0\)，于是
+\[
+f'(\xi)=g'(\xi)=\frac{1-\xi^2}{(1+\xi^2)^2}.
+\]
+
+\item[第 11 题] 反设存在 \(a<b\) 使 \(f(a)\ne f(b)\)。
+
+若 \(f(a)<f(b)\)，令 \(M=\max_{x\in[a,b]}f(x)\)，并令
+\[
+K=\{x\in[a,b]:f(x)=M\}.
+\]
+由连续性，\(K\) 是非空紧集，故有最小元 \(c\)。由于 \(f(a)<f(b)\le M\)，有 \(a\notin K\)，所以 \(c>a\)。在 \([a,c]\) 上，函数值不超过 \(M\)，且只有 \(c\) 处取到 \(M\)：否则若某个 \(x<c\) 属于 \(K\)，便与 \(c\) 是 \(K\) 的最小元矛盾。这与题设矛盾。
+
+若 \(f(a)>f(b)\)，仍令 \(M=\max_{x\in[a,b]}f(x)\)，并定义上述集合 \(K\)。此时 \(M\ge f(a)>f(b)\)，故 \(b\notin K\)。令 \(c=\max K\)，则 \(c<b\)。在 \([c,b]\) 上，函数值不超过 \(M\)，且只有 \(c\) 处取到 \(M\)，同样与题设矛盾。
+
+两种情形均不可能，因此对任意 \(a<b\)，必有 \(f(a)=f(b)\)。故 \(f\) 在 \([0,1]\) 上为常值函数。
+
+\item[第 12 题] 令 \(F(x)=f(x)-x\)。由题设，当 \(x\ne y\) 时，\(|f(x)-f(y)|<|x-y|\)，故 \(f\) 连续，从而 \(F\) 连续。又因 \(f([0,1])\subseteq[0,1]\)，有
+\[
+F(0)=f(0)\ge 0,\qquad F(1)=f(1)-1\le 0.
+\]
+由介值定理，存在 \(\xi\in[0,1]\) 使得 \(F(\xi)=0\)，即 \(f(\xi)=\xi\)。
+
+若 \(\xi,\eta\in[0,1]\) 都是不动点且 \(\xi\ne\eta\)，则由题设
+\[
+|\xi-\eta|=|f(\xi)-f(\eta)|<|\xi-\eta|,
+\]
+矛盾。因此不动点唯一。
+\end{description}
+\end{document}

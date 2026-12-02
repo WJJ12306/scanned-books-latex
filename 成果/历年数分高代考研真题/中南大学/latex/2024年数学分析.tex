@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中南大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）一、计算题，每题 10 分，共 40 分。求极限：\(\displaystyle \lim_{n\to\infty}\left(1-\frac{3}{4n^2}\right)^{n^2+4n+3}\)。
+
+\item[第 2 题] （10 分）一、计算题，每题 10 分，共 40 分。已知 \(f(x)=\begin{vmatrix}e^x&x^2&2\\1&3x&4x^2\\0&5&e^{2x}\end{vmatrix}\)，求 \(f'(x)\)。
+
+\item[第 3 题] （10 分）一、计算题，每题 10 分，共 40 分。求定积分：\(\displaystyle \int_0^{\pi/2}\frac{\cos\theta}{\cos\theta+\sin\theta}\,d\theta\)。
+
+\item[第 4 题] （10 分）一、计算题，每题 10 分，共 40 分。求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n!}\) 的和。
+
+\item[第 5 题] （10 分）二、（10 分）设 \(\{f_n(x)\}\) 在 \([a,b]\) 上满足：对任意的 \(x\in[a,b]\)，\(f_n'(x)\) 存在。且 (1) 对任意的 \(x_0\in[a,b]\)，\(\{f_n(x_0)\}\) 收敛；(2) \(\{f_n'(x)\}\) 在 \([a,b]\) 上一致收敛。证明：\(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛。
+
+\item[第 6 题] （20 分）三、（20 分）证明：\(\displaystyle\int_0^1\frac{\ln(1-t)}{t}\,dt=-\sum_{n=1}^{\infty}\frac1{n^2}\)。
+
+\item[第 7 题] （15 分）四、（15 分）设 \(f(x)\) 在 \([0,\pi]\) 上二阶连续可导，\(f(\pi)=2\)，且 \(\displaystyle\int_0^\pi [f(x)+f''(x)]\sin x\,dx=5\)。求 \(f(0)\)。
+
+\item[第 8 题] （15 分）五、（15 分）计算曲线积分 \(\displaystyle\int_C x^2y\,dx+(y-3)\,dy\)。其中 \(C\) 为长方形区域的边界，沿顺时针方向，长方形四个顶点分别为 \((0,0),(0,1),(2,0),(2,1)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(L_n=\left(1-\frac{3}{4n^2}\right)^{n^2+4n+3}\)。取对数并用 \(\ln(1-u)=-u+O(u^2)\)，得 \(\ln L_n=(n^2+4n+3)\left[-\frac{3}{4n^2}+O(n^{-4})\right]\to-\frac34\)。因此极限为 \(e^{-3/4}\)。
+
+\item[第 2 题] 按第一行展开并化简，\(f(x)=3xe^{3x}-20x^2e^x-x^2e^{2x}+10\)。逐项求导，得 \(f'(x)=3(1+3x)e^{3x}-(40x+20x^2)e^x-(2x+2x^2)e^{2x}\)。
+
+\item[第 3 题] 设积分为 \(I\)。作代换 \(u=\frac\pi2-\theta\)，得 \(I=\int_0^{\pi/2}\frac{\sin u}{\sin u+\cos u}\,du\)。与原式相加得 \(2I=\int_0^{\pi/2}1\,d\theta=\frac\pi2\)，故 \(I=\frac\pi4\)。
+
+\item[第 4 题] 由指数函数的 Taylor 展开，\(e=\sum_{n=0}^{\infty}\frac1{n!}=1+\sum_{n=1}^{\infty}\frac1{n!}\)，所以级数的和为 \(e-1\)。
+
+\item[第 5 题] 由条件 (1)，数列 \(\{f_n(a)\}\) 收敛，故为 Cauchy 数列。由条件 (2)，\(\{f_n'\}\) 一致收敛，故一致 Cauchy。给定 \(\varepsilon>0\)，当 \(m,n\) 充分大时，\(|f_n(a)-f_m(a)|<\varepsilon/2\)，且对所有 \(t\in[a,b]\)，\[|f_n'(t)-f_m'(t)|<\frac{\varepsilon}{2(b-a+1)}.\] 对任意 \(x\in(a,b]\)，将中值定理用于 \(f_n-f_m\)，存在 \(\xi\in(a,x)\)，使得 \[(f_n-f_m)(x)-(f_n-f_m)(a)=(x-a)(f_n'-f_m')(\xi).\] 因而对所有 \(x\in[a,b]\)，包括 \(x=a\)，都有 \[|f_n(x)-f_m(x)|<\frac{\varepsilon}{2}+\frac{(b-a)\varepsilon}{2(b-a+1)}<\varepsilon.\] 所以 \(\{f_n\}\) 在 \([a,b]\) 上一致 Cauchy，从而一致收敛。
+
+\item[第 6 题] 对 \(0<t<1\)，\[\frac{\ln(1-t)}{t}=-\sum_{n=1}^{\infty}\frac{t^{n-1}}{n}.\] 对任意 \(0<r<1\)，在 \([0,r]\) 上逐项积分，得 \[\int_0^r\frac{\ln(1-t)}{t}\,dt=-\sum_{n=1}^{\infty}\frac{r^n}{n^2}.\] 令 \(r\to1^-\)，由 \(0\le r^n/n^2\le1/n^2\) 及 \(\sum_{n=1}^{\infty}1/n^2<\infty\)，可交换极限与求和，得到 \[\int_0^1\frac{\ln(1-t)}{t}\,dt=-\sum_{n=1}^{\infty}\frac1{n^2}.\]
+
+\item[第 7 题] 令 \(J=\int_0^\pi f''(x)\sin x\,dx\)。分部积分两次，\[J=-\int_0^\pi f'(x)\cos x\,dx=-[f(x)\cos x]_0^\pi-\int_0^\pi f(x)\sin x\,dx=2+f(0)-\int_0^\pi f(x)\sin x\,dx.\] 因而题设积分等于 \(2+f(0)=5\)，故 \(f(0)=3\)。
+
+\item[第 8 题] 区域为 \(D=\{(x,y):0\le x\le2,\ 0\le y\le1\}\)。令 \(P=x^2y\)，\(Q=y-3\)。逆时针方向由 Green 公式得 \(\iint_D(Q_x-P_y)\,dA=-\int_0^2\int_0^1x^2\,dy\,dx=-\frac83\)。题目方向为顺时针，故积分取相反数，结果为 \(\frac83\)。
+\end{description}
+\end{document}

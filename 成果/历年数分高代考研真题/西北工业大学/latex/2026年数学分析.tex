@@ -1,0 +1,196 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北工业大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、用极限的严格数学定义证明：
+
+(1) \(\displaystyle \lim_{x\to+\infty}\frac{x^2+x-1}{x^2}=1\)。
+
+(2) \(\displaystyle \lim_{n\to\infty}\sqrt[n]{a}=1,\quad a>1\)。
+
+\item[第 2 题] 二、解答如下问题：
+
+(1) 求极限 \(\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^4+1}-(x^2-1)e^{1/x}\right)\)。
+
+(2) 求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n(n+1)2^n}\) 的收敛域与和函数。
+
+\item[第 3 题] 三、使用闭区间套定理证明聚点定理：实数轴上任一有界无限点集 \(S\) 必有一个聚点。
+
+\item[第 4 题] 四、证明：若 \(f(x)\) 在 \([a,b]\) 上黎曼可积，则 \(\displaystyle\lim_{p\to+\infty}\int_a^b f(x)\cos px\,dx=0\)。
+
+\item[第 5 题] 五、利用 \(\displaystyle\int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt\pi}{2}\)，计算 \(\displaystyle\int_0^{+\infty}\frac{e^{-a^2x^2}-e^{-b^2x^2}}{x^2}\,dx\)，\(b>a>0\)。
+
+\item[第 6 题] 六、函数 \(z=z(x,y)\) 二阶偏导连续，试以 \(u,v\) 作为新的自变量变换方程 \(x^2\frac{\partial^2z}{\partial x^2}-y^2\frac{\partial^2z}{\partial y^2}=0\)，其中 \(u=xy,\quad v=\frac{x}{y}\)。
+
+\item[第 7 题] 七、证明：\(f(x)=\sqrt{x}\) 在 \([0,+\infty)\) 上一致连续。
+
+\item[第 8 题] 八、应用高斯公式计算三重积分 \(\displaystyle\iiint_V(xy+yz+zx)\,dx\,dy\,dz\)，其中 \(V\) 是由 \(x\geq0,\ y\geq0,\ 0\leq z\leq1,\ x^2+y^2\leq1\) 所确定的空间区域。
+
+\item[第 9 题] 九、函数 \(f(x)\) 在 \((-\infty,+\infty)\) 二阶可导，\(f(x)\) 是 \((-\infty,+\infty)\) 上的有界函数。证明：存在 \(\xi\in(-\infty,+\infty)\)，满足 \(f''(\xi)=0\)。
+
+\item[第 10 题] 十、函数 \(f(x)\) 在 \((-\infty,+\infty)\) 上各阶可导，且存在 \(M>0\)，使得 \(|f^{(k)}(x)|\le M\)，\(\forall x\in(-\infty,+\infty)\text{，}\ k=1,2,\ldots\)。如果在一无限有界集 \(E\) 上，\(f(x)\equiv0\)，证明：在 \((-\infty,+\infty)\) 上，\(f(x)\equiv0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 对于 \(x>1\)，有
+\[
+\left|\frac{x^2+x-1}{x^2}-1\right|=\left|\frac1x-\frac1{x^2}\right|\leq \frac1x+\frac1{x^2}\leq\frac2x.
+\]
+任给 \(\varepsilon>0\)，取 \(X=\max\{1,2/\varepsilon\}\)。当 \(x>X\) 时，\(x>1\) 且 \(x>2/\varepsilon\)，从而
+\[
+\left|\frac{x^2+x-1}{x^2}-1\right|\leq\frac2x<\varepsilon.
+\]
+因此按函数极限的严格定义，\(\displaystyle\lim_{x\to+\infty}\frac{x^2+x-1}{x^2}=1\)。
+
+
+(2) 任给 \(\varepsilon>0\)。因 \(\ln(1+\varepsilon)>0\)，可取正整数 \(N>\frac{\ln a}{\ln(1+\varepsilon)}\)。当 \(n>N\) 时，
+\[
+n\ln(1+\varepsilon)>\ln a,
+\]
+故 \((1+\varepsilon)^n>a\)，进而 \(\sqrt[n]{a}<1+\varepsilon\)。又因 \(a>1\)，有 \(\sqrt[n]{a}>1\)，所以
+\[
+\left|\sqrt[n]{a}-1\right|=\sqrt[n]{a}-1<\varepsilon.
+\]
+由数列极限的严格定义，\(\displaystyle\lim_{n\to\infty}\sqrt[n]{a}=1\)。
+
+\item[第 2 题] (1) 当 \(x\to+\infty\) 时，\(\sqrt{x^4+1}=x^2\sqrt{1+x^{-4}}=x^2+O(x^{-2})\)，且 \(e^{1/x}=1+x^{-1}+O(x^{-2})\)。因此
+\[
+(x^2-1)e^{1/x}=x^2+x+O(1),
+\]
+从而
+\[
+\sqrt{x^4+1}-(x^2-1)e^{1/x}=-x+O(1)\longrightarrow-\infty.
+\]
+
+
+(2) 令 \(t=x/2\)，原级数为 \(\displaystyle\sum_{n=1}^{\infty}\frac{t^n}{n(n+1)}\)。由比值判别法，其收敛半径为 \(1\)（关于 \(t\)），故在 \(|t|<1\) 收敛、\(|t|>1\) 发散。端点 \(t=\pm1\) 处均有绝对收敛，因为 \(\sum_{n=1}^{\infty}1/[n(n+1)]\) 收敛。因此关于 \(x\) 的收敛域为 \([-2,2]\)。
+
+当 \(|t|<1\) 且 \(t\ne0\) 时，利用 \(1/[n(n+1)]=1/n-1/(n+1)\) 及 \(\sum_{n=1}^{\infty}t^n/n=-\ln(1-t)\)，得
+\[
+\begin{aligned}
+\sum_{n=1}^{\infty}\frac{t^n}{n(n+1)}
+&=-\ln(1-t)-\frac1t\bigl[-\ln(1-t)-t\bigr]\\
+&=1+\left(\frac1t-1\right)\ln(1-t).
+\end{aligned}
+\]
+故当 \(0<|x|<2\) 时，和函数为
+\[
+S(x)=1+\left(\frac2x-1\right)\ln\left(1-\frac{x}{2}\right),
+\]
+且 \(S(0)=0\)。端点处
+\[
+S(2)=\sum_{n=1}^{\infty}\frac1{n(n+1)}=1,
+\qquad
+S(-2)=\sum_{n=1}^{\infty}\frac{(-1)^n}{n(n+1)}=1-2\ln2.
+\]
+两端点处可由一致收敛确认公式的单侧连续延拓：因为当 \(|t|\le1\) 时每项绝对值不超过 \(1/[n(n+1)]\)，故由一致收敛及连续性，令 \(t\to-1^+\) 得端点值 \(1-2\ln2\)。
+
+\item[第 3 题] 由于 \(S\) 有界，可取闭区间 \(I_1=[a_1,b_1]\) 包含 \(S\)。将 \(I_1\) 平分为两个闭区间，至少有一个半区间与 \(S\) 的交集为无限集，取该半区间为 \(I_2\)。如此递推，得到闭区间套 \(I_1\supset I_2\supset\cdots\)，且每个 \(I_n\cap S\) 都是无限集，并有
+\[
+|I_n|=\frac{b_1-a_1}{2^{n-1}}\longrightarrow 0.
+\]
+由闭区间套定理，存在唯一的 \(\xi\in\bigcap_{n=1}^{\infty} I_n\)。任给 \(\varepsilon>0\)，取 \(n\) 使 \(|I_n|<\varepsilon\)。因为 \(\xi\in I_n\)，对任意 \(x\in I_n\) 有 \(|x-\xi|\le |I_n|<\varepsilon\)，故 \(I_n\subset(\xi-\varepsilon,\xi+\varepsilon)\)。而 \(I_n\cap S\) 是无限集，因而其中有一点不同于 \(\xi\)。所以 \(\xi\) 的任意邻域都含有异于 \(\xi\) 的 \(S\) 中的点，即 \(\xi\) 是 \(S\) 的聚点。
+
+\item[第 4 题] 任取 \(\varepsilon>0\)。由 \(f\) 在 \([a,b]\) 上黎曼可积，存在阶梯函数 \(\varphi\)，使得 \(\int_a^b|f(x)-\varphi(x)|\,dx<\varepsilon\)。设分点为 \(a=\alpha_0<\alpha_1<\cdots<\alpha_m=b\)，且 \(\varphi(x)=c_j\) 于各区间 \([\alpha_{j-1},\alpha_j]\) 上（端点处取值不影响积分）。则对 \(p>0\)，\[\int_a^b\varphi(x)\cos px\,dx=\frac1p\sum_{j=1}^m c_j\bigl(\sin(p\alpha_j)-\sin(p\alpha_{j-1})\bigr),\]从而 \[\left|\int_a^b\varphi(x)\cos px\,dx\right|\leq\frac2p\sum_{j=1}^m|c_j|\longrightarrow0\qquad(p\to+\infty).\]因此存在 \(P>0\)，当 \(p>P\) 时，上式绝对值小于 \(\varepsilon\)。由三角不等式，\[\left|\int_a^b f(x)\cos px\,dx\right|\leq\int_a^b|f(x)-\varphi(x)|\,dx+\left|\int_a^b\varphi(x)\cos px\,dx\right|<2\varepsilon.\]由于 \(\varepsilon\) 任意，故 \(\displaystyle\lim_{p\to+\infty}\int_a^b f(x)\cos px\,dx=0\)。
+
+\item[第 5 题] 令\[\Phi(t)=\int_0^{+\infty}\frac{1-e^{-t^2x^2}}{x^2}\,dx\qquad(t>0).\]该积分收敛：被积函数在零点附近趋于 \(t^2\)，在无穷远处由 \(x^{-2}\) 控制。对任意固定的 \(t_0>0\)，在 \(t\in[t_0/2,3t_0/2]\) 内，关于 \(t\) 的导数绝对值不超过可积函数 \(3t_0e^{-t_0^2x^2/4}\)，故可在积分号下求导：\[\Phi'(t)=\int_0^{+\infty}2t e^{-t^2x^2}\,dx=2t\cdot\frac1t\int_0^{+\infty}e^{-u^2}\,du=\sqrt\pi.\]又令 \(u=tx\)，则\[\Phi(t)=t\int_0^{+\infty}\frac{1-e^{-u^2}}{u^2}\,du\longrightarrow0\qquad(t\to0^+),\]其中常数积分收敛。因此 \(\Phi(t)=\sqrt\pi t\)。于是\[\int_0^{+\infty}\frac{e^{-a^2x^2}-e^{-b^2x^2}}{x^2}\,dx=\Phi(b)-\Phi(a)=\boxed{\sqrt\pi\,(b-a)}.\]
+
+\item[第 6 题] 令 \(Z(u,v)=z(x,y)\)。在 \(xy\ne 0\) 的区域内，变换的Jacobian为
+\[
+\frac{\partial(u,v)}{\partial(x,y)}=
+\begin{vmatrix}y&x\\[2pt]1/y&-x/y^2\end{vmatrix}
+=-\frac{2x}{y}=-2v\ne0,
+\]
+故可局部使用 \((u,v)\) 作为新自变量。由链式法则，
+\[
+x\frac{\partial}{\partial x}=u\frac{\partial}{\partial u}+v\frac{\partial}{\partial v},\qquad
+y\frac{\partial}{\partial y}=u\frac{\partial}{\partial u}-v\frac{\partial}{\partial v}.
+\]
+记 \(A=u\frac{\partial}{\partial u}\)、\(B=v\frac{\partial}{\partial v}\)，则上述两个算子分别为 \(A+B\) 和 \(A-B\)。又有
+\[
+x^2z_{xx}=\left(x\frac{\partial}{\partial x}\right)^2z-x\frac{\partial z}{\partial x},\qquad
+y^2z_{yy}=\left(y\frac{\partial}{\partial y}\right)^2z-y\frac{\partial z}{\partial y}.
+\]
+由于 \(A\) 与 \(B\) 可交换，原方程左端化为
+\[
+\bigl[(A+B)^2-(A-B)^2-(A+B)+(A-B)\bigr]Z
+=(4AB-2B)Z.
+\]
+而 \(ABZ=uvZ_{uv}\)、\(BZ=vZ_v\)，所以变换后的方程为
+\[
+4uvZ_{uv}-2vZ_v=0.
+\]
+在该坐标变换的有效区域 \(v\ne0\) 内，亦可写成
+\[
+2uZ_{uv}-Z_v=0.
+\]
+
+\item[第 7 题] 任取 \(x,y\ge 0\)。不妨设 \(x\ge y\)，则
+\[
+x-y-(\sqrt{x}-\sqrt{y})^2=2\sqrt{y}(\sqrt{x}-\sqrt{y})\ge 0.
+\]
+因此 \(|\sqrt{x}-\sqrt{y}|^2\le |x-y|\)，从而
+\[
+|\sqrt{x}-\sqrt{y}|\le \sqrt{|x-y|}.
+\]
+给定任意 \(\varepsilon>0\)，取 \(\delta=\varepsilon^2\)。当 \(x,y\ge 0\) 且 \(|x-y|<\delta\) 时，
+\[
+|f(x)-f(y)|=|\sqrt{x}-\sqrt{y}|\le \sqrt{|x-y|}<\varepsilon.
+\]
+故 \(f(x)=\sqrt{x}\) 在 \([0,+\infty)\) 上一致连续。
+
+\item[第 8 题] 取向量场 \(\mathbf F=(0,0,R)\)，其中
+\[
+R(x,y,z)=xyz+\frac12 yz^2+\frac12 xz^2.
+\]
+则
+\[
+\operatorname{div}\mathbf F=\frac{\partial R}{\partial z}=xy+yz+zx.
+\]
+由高斯公式，所求积分等于 \(\partial V\) 上的通量。侧面的法向量没有 \(z\) 分量，故侧面通量为零；底面 \(z=0\) 上有 \(R=0\)，通量也为零。顶面 \(z=1\) 的外法向量为 \((0,0,1)\)，因而顶面通量为
+\[
+\iint_D\left(xy+\frac{x+y}{2}\right)\,dA,
+\qquad D=\{(x,y):x\geq0,\ y\geq0,\ x^2+y^2\leq1\}.
+\]
+用极坐标 \(x=r\cos\theta,\ y=r\sin\theta\)，其中 \(0\leq r\leq1\)、\(0\leq\theta\leq\frac\pi2\)，有
+\[
+\iint_Dxy\,dA=\int_0^{\pi/2}\int_0^1r^3\cos\theta\sin\theta\,dr\,d\theta=\frac18,
+\]
+且
+\[
+\iint_Dx\,dA=\iint_Dy\,dA=\frac13.
+\]
+因此
+\[
+\iiint_V(xy+yz+zx)\,dV=\frac18+\frac12\left(\frac13+\frac13\right)=\boxed{\frac{11}{24}}.
+\]
+
+\item[第 9 题] 反设 \(f''\) 在实轴上处处非零。因为 \(f''\) 是 \(f'\) 的导函数，具有介值性，所以 \(f''\) 在实轴上同号。若 \(f''<0\)，对 \(-f\) 讨论即可，故只需处理 \(f''>0\)。
+由微分中值定理，\(f'\) 严格递增，因此不可能恒为零，必有某个 \(x_0\) 满足 \(c=f'(x_0)\ne0\)。
+
+若 \(c>0\)，任取 \(x>x_0\)，对 \(f\) 在 \([x_0,x]\) 用中值定理，存在 \(\eta\in(x_0,x)\)，使
+\[
+f(x)-f(x_0)=f'(\eta)(x-x_0)\ge c(x-x_0)\longrightarrow+\infty.
+\]
+这与 \(f\) 有界矛盾。若 \(c<0\)，任取 \(x<x_0\)，存在 \(\eta\in(x,x_0)\)，使同一中值等式成立。因为 \(f'(\eta)\le c<0\) 而 \(x-x_0<0\)，仍有
+\[
+f(x)-f(x_0)\ge c(x-x_0)\longrightarrow+\infty\qquad(x\to-\infty),
+\]
+又与有界矛盾。因此反设不成立，存在 \(\xi\in\mathbb R\)，使 \(f''(\xi)=0\)。这里仅用导函数介值性，未假设 \(f''\) 连续。
+
+\item[第 10 题] 由有界无限集的聚点定理，存在 \(x_0\in\mathbb R\) 是 \(E\) 的聚点。取 \(E\) 中互异点列 \(x_n\ne x_0\)，使 \(x_n\to x_0\)。由连续性，\(f(x_0)=0\)。又由导数定义，\[f'(x_0)=\lim_{n\to\infty}\frac{f(x_n)-f(x_0)}{x_n-x_0}=0.\] 在 \(x_n\) 与 \(x_0\) 之间对 \(f\) 用 Rolle 定理，得到趋于 \(x_0\) 的点列，其上 \(f'\) 为零。一般地，若 \(f^{(m-1)}(x_0)=0\)，且 \(f^{(m-1)}\) 在趋于 \(x_0\) 的点列上为零，则由导数定义有 \(f^{(m)}(x_0)=0\)；再在这些点与 \(x_0\) 之间对 \(f^{(m-1)}\) 用 Rolle 定理，得到趋于 \(x_0\) 且使 \(f^{(m)}\) 为零的点列。归纳可得对每个 \(m\ge1\)，\(f^{(m)}(x_0)=0\)，并且 \(f(x_0)=0\)。任取 \(x\in\mathbb R\) 及整数 \(N\ge1\)。在 \(x_0\) 处对 \(f\) 用 \(N-1\) 阶 Taylor 公式及 Lagrange 余项，存在介于 \(x_0\) 与 \(x\) 之间的 \(\xi_N\)，使 \[f(x)=\sum_{j=0}^{N-1}\frac{f^{(j)}(x_0)}{j!}(x-x_0)^j+\frac{f^{(N)}(\xi_N)}{N!}(x-x_0)^N.\] 前面各项均为零，且 \(|f^{(N)}(\xi_N)|\le M\)，故 \(|f(x)|\le M|x-x_0|^N/N!\to0\)。于是 \(f(x)=0\)。因 \(x\) 任意，结论成立。
+\end{description}
+\end{document}

@@ -1,0 +1,145 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 安徽大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算题。1. 设 $a_n=\sum_{k=1}^{n}\left(\sqrt{1+\frac{k}{n^2}}-1\right)$，求 $\lim_{n\to\infty}a_n$。2. 求 $\lim_{x\to0^+}\frac{\int_0^x e^{-t^2}\,dt-x}{\sin x-x}$。
+
+\item[第 2 题] 证明函数 $f(x,y)=\begin{cases}\dfrac{xy}{\sqrt{x^2+4y^2}},&x^2+y^2\ne0,\\0,&x^2+y^2=0\end{cases}$ 在原点 $(0,0)$ 处连续且可偏导，但不可微。
+
+\item[第 3 题] 计算 $\iint_{\Sigma}(x-y)\,dy\,dz+(y-z)\,dz\,dx+(z-x)\,dx\,dy$，其中 $\Sigma$ 为曲面 $z=x^2+y^2$，$z\le1$，方向向下。
+
+\item[第 4 题] 讨论反常积分 $\int_0^{+\infty}\frac{e^{\sin x}\sin 2x}{x^p}\,dx$ 的敛散性，其中 $p>0$。
+
+\item[第 5 题] 设 $f(x)=\displaystyle\sum_{n=0}^{\infty}\frac1{2^n+x}$。1. 证明函数 $f(x)$ 在 $[0,+\infty)$ 上可导且一致连续。2. 证明反常积分 $\int_0^{+\infty}f(x)\,dx$ 发散。
+
+\item[第 6 题] 若函数 $f$ 一阶导数或偏导数存在且连续，则记 $f\in C^1$。设 $f$ 在闭单位圆盘的某个邻域上属于 $C^1$，且 $F\in C^1(\mathbb R^2)$。函数 $z=f(x,y)$ 满足 $F(xz-y,x-yz)=0$，并且在该邻域内每个满足 $x^2\ne y^2$ 的点处，$z$ 由此方程唯一确定。试求 $\oint_L(xz^2+2yz)\,dy-(2xz+yz^2)\,dx$，其中 $L$ 为正向单位圆周。
+
+\item[第 7 题] 若将 $a_1,a_2,\cdots,a_n,\cdots$ 重新排列后得到 $a'_1,a'_2,\cdots,a'_n,\cdots$，则级数 $\sum_{n=1}^{\infty}a'_n$ 称为 $\sum_{n=1}^{\infty}a_n$ 的一个更序级数。设级数 $\sum_{n=1}^{\infty}x_n$ 条件收敛。证明：对任意给定的实数 $a$，必定存在 $\sum x_n$ 的一个更序级数 $\sum_{n=1}^{\infty}x'_n$ 满足 $\sum_{n=1}^{\infty}x'_n=a$。
+
+\item[第 8 题] 设 $f(x)$ 在 $[0,+\infty)$ 上连续且有界。若对任意 $r\in(-\infty,+\infty)$，方程 $f(x)=r$ 在 $[0,+\infty)$ 上只有有限个根或无根，证明：$\lim_{x\to+\infty}f(x)$ 存在。
+
+\item[第 9 题] 设有界函数 $f(x)$ 在闭区间 $[a,b]$ 上的不连续点为 $\{x_n\}_{n=1}^{\infty}$，且 $\lim_{n\to\infty}x_n$ 存在。证明：$f(x)$ 在闭区间 $[a,b]$ 上可积。
+
+\item[第 10 题] 附加题：设 $f(x)$ 在闭区间 $[a,b]$ 上二阶可导，且 $f(a)=f(b)=0$。证明：对任意 $x\in(a,b)$，存在 $\xi\in(a,b)$，使得 $f(x)=\dfrac{f''(\xi)(x-a)(x-b)}2$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 对 $0\le u\le 1/n$，有 $\sqrt{1+u}-1=\frac{u}{2}+O(u^2)$，且余项估计一致。取 $u=k/n^2$，得到
+\[
+a_n=\frac{1}{2n^2}\sum_{k=1}^n k+O\!\left(\frac{1}{n^4}\sum_{k=1}^n k^2\right)
+=\frac{n+1}{4n}+O\!\left(\frac1n\right)\longrightarrow\frac14.
+\]
+
+2. 当 $x\to0^+$ 时，$e^{-t^2}=1-t^2+\frac{t^4}{2}+O(t^6)$，逐项积分得
+\[
+\int_0^x e^{-t^2}\,dt-x=-\frac{x^3}{3}+\frac{x^5}{10}+O(x^7).
+\]
+另一方面，$\sin x-x=-\frac{x^3}{6}+\frac{x^5}{120}+O(x^7)$。因此所求极限为 $\frac{-1/3}{-1/6}=2$。
+
+\item[第 2 题] 由均值不等式，\(x^2+4y^2\ge 4|xy|\)。当 \((x,y)\ne(0,0)\) 时，\[
+|f(x,y)|=\frac{|xy|}{\sqrt{x^2+4y^2}}\le \frac12\sqrt{|xy|}\le \frac12\sqrt{\frac{x^2+y^2}{2}}\longrightarrow 0\quad ((x,y)\to(0,0)).
+\]
+又 \(f(0,0)=0\)，故 \(f\) 在原点连续。
+
+沿坐标轴有 \(f(h,0)=f(0,h)=0\)，因此
+\[
+f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=0,\qquad
+f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-f(0,0)}h=0.
+\]
+故原点处两个偏导数均存在。
+
+若 \(f\) 在原点可微，由上述偏导数为零，应有 \(f(x,y)=o(\sqrt{x^2+y^2})\)。但沿直线 \(y=x/2\)（\(x\ne0\)）有
+\[
+f(x,x/2)=\frac{x^2/2}{\sqrt{2x^2}}=\frac{|x|}{2\sqrt2},\qquad
+\sqrt{x^2+(x/2)^2}=\frac{\sqrt5}{2}|x|,
+\]
+从而
+\[
+\frac{|f(x,x/2)|}{\sqrt{x^2+(x/2)^2}}=\frac1{\sqrt{10}},
+\]
+不趋于零。因此 \(f\) 在原点不可微。
+
+\item[第 3 题] 将积分视为向量场 $\mathbf F=(x-y,y-z,z-x)$ 穿过 $\Sigma$ 的通量。曲面写成 $z=\varphi(x,y)=x^2+y^2$，其向下的向量面积元为 $(\varphi_x,\varphi_y,-1)\,dx\,dy=(2x,2y,-1)\,dx\,dy$。令 $D=\{(x,y):x^2+y^2\le1\}$，则
+\[
+\begin{aligned}
+I&=\iint_D\bigl[2x(x-y)+2y(y-x^2-y^2)-(x^2+y^2-x)\bigr]\,dx\,dy\\
+&=\iint_D\bigl(x^2+y^2-2xy-2y(x^2+y^2)+x\bigr)\,dx\,dy.
+\end{aligned}
+\]
+圆盘 $D$ 关于坐标轴对称，故 $xy$、$y(x^2+y^2)$、$x$ 在 $D$ 上的积分均为零。因此
+\[
+I=\iint_D(x^2+y^2)\,dx\,dy=\int_0^{2\pi}\int_0^1 r^2\,r\,dr\,d\theta=\frac{\pi}{2}.
+\]
+
+\item[第 4 题] 记 $g(x)=e^{\sin x}\sin 2x$。先考察 $x\to0^+$：有 $g(x)\sim 2x$，故被积函数等价于 $2x^{1-p}$。因此在 $0$ 附近收敛当且仅当 $p<2$。
+
+再考察无穷远。$g$ 是 $2\pi$ 周期函数，且其周期平均值为零，因为
+\[\begin{aligned}\int_0^{2\pi}g(x)\,dx&=2\int_0^{2\pi}e^{\sin x}\sin x\cos x\,dx\\&=2\int_0^{2\pi}\sin x\,d(e^{\sin x})\\&=2[\sin x\,e^{\sin x}]_0^{2\pi}-2\int_0^{2\pi}e^{\sin x}\cos x\,dx=0.\end{aligned}\]
+于是 $G(x)=\int_0^x g(t)\,dt$ 有界。由 Dirichlet 判别法，因 $x^{-p}$ 单调趋于 $0$（$p>0$），$\int_1^{+\infty}g(x)x^{-p}\,dx$ 收敛。结合原点处条件，原反常积分收敛当且仅当 $0<p<2$。
+
+若区分绝对收敛，$|g|$ 是非负周期函数，且每周期积分为正。因此 $\int_1^{+\infty}|g(x)|x^{-p}\,dx$ 当且仅当 $p>1$ 收敛（$p\le1$ 时按周期分段比较得到发散）。原点处绝对可积仍当且仅当 $p<2$。故 $0<p\le1$ 时条件收敛，$1<p<2$ 时绝对收敛，$p\ge2$ 时发散。
+
+\item[第 5 题] 令 $u_n(x)=\frac1{2^n+x}$。对一切 $x\ge0$，有 $0\le u_n(x)\le 2^{-n}$，故由 Weierstrass 判别法，级数 $\sum_{n=0}^{\infty}u_n(x)$ 在 $[0,+\infty)$ 上一致收敛。又
+\[
+u_n'(x)=-\frac1{(2^n+x)^2},\qquad |u_n'(x)|\le 4^{-n}.
+\]
+因此导数级数在 $[0,+\infty)$ 上一致收敛；且原级数在 $x=0$ 收敛。由逐项求导定理，在每个有限区间 $[0,A]$ 上可逐项求导，故 $f$ 在 $(0,+\infty)$ 可导（在端点 $0$ 取右导数），并且
+\[
+f'(x)=-\sum_{n=0}^{\infty}\frac1{(2^n+x)^2},\qquad |f'(x)|\le\sum_{n=0}^{\infty}4^{-n}=\frac43.
+\]
+对任意 $x,y\ge0$，由中值定理，$|f(x)-f(y)|\le\frac43|x-y|$，所以 $f$ 在 $[0,+\infty)$ 上一致连续。
+
+此外各项非负，且 $f(x)\ge\frac1{1+x}$（取 $n=0$ 项）。因此对任意 $R>0$，
+\[
+\int_0^R f(x)\,dx\ge\int_0^R\frac{dx}{1+x}=\ln(1+R)\longrightarrow+\infty\quad(R\to+\infty).
+\]
+故反常积分 $\int_0^{+\infty}f(x)\,dx$ 发散（趋于 $+\infty$）。
+
+\item[第 6 题] 对任意满足 \(x_0^2\ne y_0^2\) 的圆盘内点 \((x_0,y_0)\)，令 \(z_0=f(x_0,y_0)\)，考虑局部常微分方程组
+\[x'=xz+y,\qquad y'=x+yz,\qquad z'=1-z^2,\]
+初值为 \((x_0,y_0,z_0)\)。右端光滑，故存在局部解。沿该解计算
+\[(xz-y)'=x'z+xz'-y'=0,\qquad (x-yz)'=x'-y'z-yz'=0.\]
+于是 \(F(xz-y,x-yz)=0\) 沿轨道保持成立。由题设方程对每个邻近 \((x,y)\) 唯一确定 \(z=f(x,y)\)，轨道满足 \(z(t)=f(x(t),y(t))\)。在初始时刻求导，得到
+\[1-z^2=(xz+y)z_x+(x+yz)z_y.\]
+
+该恒等式的两边都是连续函数，故它在整个闭单位圆盘上成立。
+
+设 \(P=-(2xz+yz^2)\)、\(Q=xz^2+2yz\)。由上式及格林公式，在单位圆盘 \(D\) 上
+\[Q_x-P_y=2[z^2+(xz+y)z_x+(x+yz)z_y]=2,\]
+故原积分为 \(\iint_D2\,dx\,dy=2\pi\)。
+
+\item[第 7 题] 设正项部分为 $p_1,p_2,\ldots$，负项部分为 $-q_1,-q_2,\ldots$，其中 $q_j>0$。因为原级数条件收敛，所以 $x_n\to0$，且正项和负项都各有无穷多项。并且 $\sum_{j=1}^{\infty}p_j=+\infty$、$\sum_{j=1}^{\infty}q_j=+\infty$。否则，若正项和有限，则负项绝对值和也有限，从而原级数绝对收敛；若负项绝对值和有限，同理也会推出绝对收敛，均与条件收敛矛盾。现在构造重排：先依次取正项，直到部分和第一次大于 $a$；这可以做到，因为 $\sum p_j=+\infty$。然后依次取负项，直到部分和第一次小于 $a$；这可以做到，因为 $\sum q_j=+\infty$。再继续取尚未使用的正项，直到部分和再次大于 $a$；再继续取尚未使用的负项，直到部分和再次小于 $a$。如此反复。设构造得到的部分和序列为 $S_N$。每次越过 $a$ 时，超过 $a$ 的幅度不超过刚加入的那一项的绝对值。由于被加入的项都来自原级数，而 $x_n\to0$，所以这些越过 $a$ 的误差趋于 $0$。具体地，大于 $a$ 的那些阶段有 $0<S_N-a\le p_{j_N}\to0$；小于 $a$ 的那些阶段有 $0<a-S_N\le q_{k_N}\to0$。两类阶段交替出现，任意位于相邻越界时刻之间的部分和也被夹在这两个越来越接近 $a$ 的数之间。因此 $S_N\to a$。同时每个正项、每个负项最终都会被取到，所以这确实是原级数的一个重排。故存在更序级数收敛到任意给定的实数 $a$。
+
+若原级数含零项，每个正负阶段完成后按原先次序插入一个尚未取用的零项；零项有限时用尽为止。插入零不改变部分和或极限，且每个零项最终也会被取到。
+
+\item[第 8 题] 由于 $f$ 有界，令 $\alpha=\liminf_{x\to+\infty}f(x)$、$\beta=\limsup_{x\to+\infty}f(x)$，则二者均为有限实数，且 $\alpha\le\beta$。若 $\alpha<\beta$，取 $r\in(\alpha,\beta)$。由下极限和上极限的定义，对任意 $T>0$，都存在 $u>T$、$v>T$，使得 $f(u)<r<f(v)$（必要时交换 $u,v$）。由 $f$ 的连续性，在 $u$ 与 $v$ 之间存在 $\xi>T$，满足 $f(\xi)=r$。由于 $T$ 任意，方程 $f(x)=r$ 有无界多个根，与题设矛盾。因此 $\alpha=\beta$，从而 $\lim_{x\to+\infty}f(x)$ 存在，且等于这个共同值。
+
+\item[第 9 题] 记不连续点集为 $D=\{x_n:n\ge 1\}$。对任意 $\varepsilon>0$，对每个 $n\ge 1$ 取开区间 $I_n$ 覆盖 $x_n$，并使 $|I_n|<\varepsilon/2^n$。于是
+\[
+D\subseteq\bigcup_{n=1}^{\infty}I_n,
+\qquad \sum_{n=1}^{\infty}|I_n|<\varepsilon.
+\]
+故 $D$ 是零测集。由 Riemann 可积的 Lebesgue 判别准则，闭区间上的有界函数 Riemann 可积，当且仅当其不连续点集为零测集。因此 $f$ 在 $[a,b]$ 上 Riemann 可积。这里数列收敛条件并未用到；不连续点集至多可数已足够。
+
+\item[第 10 题] 任取 $x\in(a,b)$，定义二次函数
+\[\phi(t)=\frac{f(x)}{(x-a)(x-b)}(t-a)(t-b).\]
+则 $\phi(a)=\phi(b)=0$ 且 $\phi(x)=f(x)$。令 $H(t)=f(t)-\phi(t)$，于是 $H(a)=H(x)=H(b)=0$。由 Rolle 定理，存在 $\eta_1\in(a,x)$、$\eta_2\in(x,b)$，使得 $H'(\eta_1)=H'(\eta_2)=0$。再对 $H'$ 在 $[\eta_1,\eta_2]$ 上应用 Rolle 定理，存在 $\xi\in(\eta_1,\eta_2)\subset(a,b)$，使得 $H''(\xi)=0$。而
+\[H''(t)=f''(t)-\frac{2f(x)}{(x-a)(x-b)}.\]
+因此 $0=H''(\xi)=f''(\xi)-\dfrac{2f(x)}{(x-a)(x-b)}$，整理即得
+\[f(x)=\frac{f''(\xi)(x-a)(x-b)}2.\]
+证毕。
+\end{description}
+\end{document}

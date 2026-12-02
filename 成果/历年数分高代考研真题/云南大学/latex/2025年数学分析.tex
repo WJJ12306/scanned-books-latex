@@ -1,0 +1,162 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 云南大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 求极限：\[\lim_{x\to 3}\frac{\sqrt{x^3+9}-6}{2-\sqrt{x^3-23}}.\]
+
+\item[第 2 题] 2. 计算积分：\[\int_2^{+\infty}\frac{5}{x^4+3x^2-4}\,dx.\]
+
+\item[第 3 题] 3. 求曲面 $z=\frac{x^2}{2}+y^2-2$ 的平行于平面 $2x+2y-z=0$ 的切平面方程。
+
+\item[第 4 题] 4. 设连续函数 $f(x)$ 满足 $f(x+2)-f(x)=x$，$\int_0^2f(x)\,dx=0$，求 $\int_1^3f(x)\,dx$。
+
+\item[第 5 题] 5. 设 $F(x)=\int_0^x\left(\int_0^{y^2}\frac{\sin t}{1+t^2}\,dt\right)dy$，求 $F''(x)$。
+
+\item[第 6 题] 6. 求级数 $\displaystyle\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}$ 的和函数。
+
+\item[第 7 题] 一、设数列 $\{x_n\}$ 满足 $x_1>0$，$x_ne^{x_{n+1}}=e^{x_n}-1$，$n=1,2,\ldots$。
+
+(1) 证明数列 $\{x_n\}$ 收敛。
+
+(2) 求 $\displaystyle\lim_{n\to\infty}x_n$。
+
+\item[第 8 题] 三、若函数 $f(x)$ 在 $[a,b]$ 上连续且单调增加，证明：\[\int_a^b xf(x)\,dx\ge\frac{a+b}{2}\int_a^bf(x)\,dx.\]
+
+\item[第 9 题] 四、已知 $f(x)=\int_1^xe^{u^2}\,du$。
+
+1. 证明：存在 $\xi\in(1,2)$，使得 $f(\xi)=(2-\xi)e^{\xi^2}$。
+
+2. 证明：存在 $\eta\in(1,2)$，使得 $f(2)=\ln2\cdot\eta e^{\eta^2}$。
+
+\item[第 10 题] 五、讨论当 $p$ 取何值时，级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n^{p+1/n}}$ 发散、条件收敛、绝对收敛。
+
+\item[第 11 题] 六、设 $f_n(x)=xn^\alpha e^{-nx}$，$n=1,2,\ldots$。
+
+1. 当 $\alpha$ 为何值时，函数序列 $\{f_n(x)\}$ 在 $[0,1]$ 上收敛？
+
+2. 当 $\alpha$ 为何值时，函数序列 $\{f_n(x)\}$ 在 $[0,1]$ 上一致收敛？
+
+3. 当 $\alpha$ 为何值时，$\displaystyle\lim_{n\to\infty}\int_0^1f_n(x)\,dx$ 和 $\displaystyle\int_0^1\lim_{n\to\infty}f_n(x)\,dx$ 不相等？
+
+\item[第 12 题] 七、设\[f(x,y)=\begin{cases}xy\sin\dfrac1{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}\]
+
+1. 证明 $f(x,y)$ 的两个一阶偏导数在点 $(0,0)$ 不连续。
+
+2. 证明 $f(x,y)$ 在 $(0,0)$ 可微。
+
+\item[第 13 题] 八、计算三重积分 $I=\iiint_\Omega z\,dx\,dy\,dz$，其中积分区域 $\Omega$ 是球面 $x^2+y^2+z^2=8$ 的上半部分和抛物面 $z=\frac12(x^2+y^2)$ 所围立体区域。
+
+\item[第 14 题] 九、设 $L$ 是曲面 $\Sigma:4x^2+y^2+z^2=1$，$x\ge0$、$y\ge0$、$z\ge0$ 的边界，曲面方向朝上，曲线 $L$ 的方向和曲面的方向符合右手法则，求曲线积分\[I=\oint_L(yz^2-\cos z)\,dx+2xz^2\,dy+(2xyz+x\sin z)\,dz.\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to 3\) 时，分子、分母均趋于 \(0\)，且分母在 \(x=3\) 附近可导并满足导数非零，可用 L’Hospital 法则：\[\begin{aligned}\lim_{x\to 3}\frac{\sqrt{x^3+9}-6}{2-\sqrt{x^3-23}}&=\lim_{x\to 3}\frac{\dfrac{3x^2}{2\sqrt{x^3+9}}}{-\dfrac{3x^2}{2\sqrt{x^3-23}}}\\&=\frac{27/(2\cdot 6)}{-27/(2\cdot 2)}=-\frac13.\end{aligned}\]
+
+\item[第 2 题] 分解分母并作部分分式分解：\[x^4+3x^2-4=(x^2-1)(x^2+4),\qquad \frac{5}{(x^2-1)(x^2+4)}=\frac{1}{x^2-1}-\frac{1}{x^2+4}.\]当 \(x\ge 2\) 时被积函数无奇点，且\[\int\left(\frac{1}{x^2-1}-\frac{1}{x^2+4}\right)\,dx=\frac12\ln\left|\frac{x-1}{x+1}\right|-\frac12\arctan\frac{x}{2}.\]因此\[\begin{aligned}\int_2^{+\infty}\frac{5}{x^4+3x^2-4}\,dx&=\lim_{R\to+\infty}\left[\frac12\ln\left|\frac{x-1}{x+1}\right|-\frac12\arctan\frac{x}{2}\right]_2^R\\&=-\frac\pi4-\left(-\frac12\ln 3-\frac\pi8\right)=\frac12\ln 3-\frac\pi8.\end{aligned}\]
+
+\item[第 3 题] 设 $f(x,y)=\frac{x^2}{2}+y^2-2$。曲面在 $(x_0,y_0,f(x_0,y_0))$ 处的切平面法向量为
+\[\adjustbox{max width=\linewidth}{\(\displaystyle (f_x(x_0,y_0),f_y(x_0,y_0),-1)=(x_0,2y_0,-1)\text{。}\)}\]
+题设平面法向量为 $(2,2,-1)$。两法向量平行，且第三分量相同，故比例因子为 $1$，从而 $x_0=2,\,y_0=1$。此时 $z_0=f(2,1)=1$。切平面方程为
+\[
+z-1=2(x-2)+2(y-1),
+\]
+即 $2x+2y-z-5=0$。
+
+\item[第 4 题] 将积分拆分并在第二段作变量代换：
+\[
+\begin{aligned}
+\int_1^3 f(x)\,dx
+&=\int_1^2 f(x)\,dx+\int_2^3 f(x)\,dx\\
+&=\int_1^2 f(x)\,dx+\int_0^1 f(u+2)\,du\\
+&=\int_1^2 f(x)\,dx+\int_0^1\bigl(f(u)+u\bigr)\,du\\
+&=\int_0^2 f(x)\,dx+\int_0^1u\,du\\
+&=0+\frac12=\frac12.
+\end{aligned}
+\]
+其中使用题设 \(f(u+2)-f(u)=u\)（即 \(f(u+2)=f(u)+u\)）。
+
+\item[第 5 题] 由微积分基本定理，\(F'(x)=\int_0^{x^2}\frac{\sin t}{1+t^2}\,dt\)。再次求导并用链式法则，\[F''(x)=\frac{\sin(x^2)}{1+(x^2)^2}\cdot 2x=\frac{2x\sin(x^2)}{1+x^4}.\]
+
+\item[第 6 题] 由指数函数的幂级数展开，\[e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!},\qquad e^{-x}=\sum_{n=0}^{\infty}\frac{(-1)^n x^n}{n!}.\]两式相加后奇次幂项抵消，故\[e^x+e^{-x}=2\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}.\]因此该级数的和函数为\[\sum_{n=0}^{\infty}\frac{x^{2n}}{(2n)!}=\frac{e^x+e^{-x}}{2}=\cosh x,\]对一切实数 $x$ 均成立。
+
+\item[第 7 题] 由 $x_1>0$ 出发作归纳。若 $x_n>0$，则由递推式
+\[e^{x_{n+1}}=\frac{e^{x_n}-1}{x_n}>1,\]
+其中不等式来自 $e^{x_n}>1+x_n$。故 $x_{n+1}>0$，从而对所有 $n$ 都有 $x_n>0$。
+
+对任意 $x>0$，令 $h(x)=x-1+e^{-x}$。因为 $h(0)=0$ 且 $h'(x)=1-e^{-x}>0$，所以 $1-e^{-x}<x$，即
+\[\frac{e^x-1}{x}<e^x.\]
+因此递推式给出 $e^{x_{n+1}}<e^{x_n}$，故 $0<x_{n+1}<x_n$。数列递减且有下界 $0$，所以收敛。设其极限为 $L\ge 0$。在递推式中取极限，得
+\[Le^L=e^L-1,\]
+即 $e^L(1-L)=1$。令 $\psi(L)=e^L(1-L)$，则 $\psi(0)=1$ 且 $\psi'(L)=-Le^L<0$（$L>0$）。若 $L>0$，便有 $\psi(L)<1$，与等式矛盾。因此 $L=0$。
+
+\item[第 8 题] 令 $c=\frac{a+b}{2}$。由于 $\int_a^b(x-c)\,dx=0$，有
+\[
+\int_a^b xf(x)\,dx-c\int_a^b f(x)\,dx
+=\int_a^b(x-c)f(x)\,dx
+=\int_a^b(x-c)\bigl(f(x)-f(c)\bigr)\,dx.
+\]
+当 $a\le x\le c$ 时，$x-c\le0$，且由 $f$ 单调增加知 $f(x)-f(c)\le0$；当 $c\le x\le b$ 时，这两个因子均非负。因此被积函数 $(x-c)(f(x)-f(c))$ 在 $[a,b]$ 上非负，故其积分非负。代入 $c=\frac{a+b}{2}$，即得所证不等式。
+
+\item[第 9 题] 1. 令 $\Phi(x)=(2-x)e^{x^2}-f(x)$。由于 $f$ 连续，$\Phi$ 在 $[1,2]$ 上连续。又 $f(1)=0$，故 $\Phi(1)=e>0$；而 $\Phi(2)=-f(2)=-\int_1^2 e^{u^2}\,du<0$。由介值定理，存在 $\xi\in(1,2)$ 使 $\Phi(\xi)=0$，即 $f(\xi)=(2-\xi)e^{\xi^2}$。
+
+
+2. 设 $g(u)=ue^{u^2}$，则 $f(2)=\int_1^2g(u)\frac1u\,du$。在 $[1,2]$ 上，$g$ 连续且严格递增，权函数 $1/u$ 连续且处处为正。因此
+\[g(1)\int_1^2\frac1u\,du<\int_1^2g(u)\frac1u\,du<g(2)\int_1^2\frac1u\,du.\]
+因 $\int_1^2\frac1u\,du=\ln2>0$，加权平均值 $f(2)/\ln2$ 严格介于 $g(1)$ 与 $g(2)$ 之间。由连续函数 $g$ 的介值定理，存在 $\eta\in(1,2)$ 使 $g(\eta)=f(2)/\ln2$，故 $f(2)=\ln2\cdot\eta e^{\eta^2}$。
+
+\item[第 10 题] 令 $a_n=n^{-(p+1/n)}=n^{-p}n^{-1/n}>0$。由于 $n^{-1/n}\to1$，有 $a_n\sim n^{-p}$，故绝对值级数与 $\sum n^{-p}$ 同敛散：当 $p>1$ 时绝对收敛，当 $p\le1$ 时不绝对收敛。
+若 $p\le0$，则 $a_n\sim n^{-p}$ 不趋于 $0$，原级数发散。若 $p>0$，则 $a_n\to0$。将 $n$ 扩展为实变量 $x$，有 $\frac{d}{dx}\ln(x^{-p-1/x})=\frac{\ln x-1-px}{x^2}$，其在充分大的 $x$ 上为负。因此 $a_n$ 最终单调递减，交错级数判别法给出原级数收敛。综上：$p\le0$ 时发散；$0<p\le1$ 时条件收敛；$p>1$ 时绝对收敛。
+
+\item[第 11 题] 1. 当 $x=0$ 时 $f_n(0)=0$；对固定的 $x>0$，$n^\alpha e^{-nx}\to0$，故 $f_n(x)\to0$。因此对任意 $\alpha\in\mathbb R$，函数列逐点收敛于零函数。
+
+2. 对 $g_n(x)=xe^{-nx}$，有 $g_n'(x)=e^{-nx}(1-nx)$，其在 $[0,1]$ 上的最大值于 $x=1/n$ 取得，为 $1/(ne)$。于是 $\sup_{x\in[0,1]}|f_n(x)|=e^{-1}n^{\alpha-1}$，该量趋于零当且仅当 $\alpha<1$。
+
+3. 直接积分得 $\int_0^1 f_n(x)\,dx=n^{\alpha-2}\bigl[1-(n+1)e^{-n}\bigr]$，而 $\int_0^1\lim_{n\to\infty}f_n(x)\,dx=0$。前一积分当 $\alpha<2$ 时趋于 $0$，$\alpha=2$ 时趋于 $1$，$\alpha>2$ 时趋于 $+\infty$。因此两者不相等当且仅当 $\alpha\ge2$（$\alpha>2$ 时积分极限发散至 $+\infty$）。
+
+\item[第 12 题] 沿坐标轴有 $f(h,0)=f(0,k)=0$，故 $f_x(0,0)=f_y(0,0)=0$。对 $x^2+y^2\ne0$ 求导得
+\[
+\begin{aligned}
+f_x(x,y)&=y\sin\frac1{x^2+y^2}-\frac{2x^2y}{(x^2+y^2)^2}\cos\frac1{x^2+y^2},\\
+f_y(x,y)&=x\sin\frac1{x^2+y^2}-\frac{2xy^2}{(x^2+y^2)^2}\cos\frac1{x^2+y^2}.
+\end{aligned}
+\]
+令 $x=y=t$，则两偏导数均为
+\[
+t\sin\frac1{2t^2}-\frac1{2t}\cos\frac1{2t^2}.
+\]
+取 $t_k=1/\sqrt{4\pi k}$，有 $1/(2t_k^2)=2\pi k$，从而两偏导数在 $(t_k,t_k)$ 处均为 $-1/(2t_k)\to-\infty$。由于 $(t_k,t_k)\to(0,0)$，而两偏导数在原点的值均为 $0$，故它们在原点都不连续。
+
+另一方面，记 $r=\sqrt{x^2+y^2}$。利用 $|xy|\le (x^2+y^2)/2$，当 $(x,y)\ne(0,0)$ 时
+\[
+\frac{|f(x,y)-f(0,0)-f_x(0,0)x-f_y(0,0)y|}{r}
+=\frac{|f(x,y)|}{r}
+\le \frac r2\longrightarrow0.
+\]
+因此 $f$ 在 $(0,0)$ 可微，且其微分为零。
+
+\item[第 13 题] 采用柱坐标 $x=r\cos\theta$、$y=r\sin\theta$，体积元为 $r\,dz\,dr\,d\theta$。上半球面为 $z=\sqrt{8-r^2}$，抛物面为 $z=\frac12r^2$。两曲面的交线满足 $\frac12r^2=\sqrt{8-r^2}$。因两边非负，平方后得 $r^4+4r^2-32=0$，令 $s=r^2$，得 $(s-4)(s+8)=0$，故交线处 $r=2$。因此区域可表示为 $0\leq\theta\leq2\pi$、$0\leq r\leq2$、$\frac12r^2\leq z\leq\sqrt{8-r^2}$。于是
+\[
+\begin{aligned}
+I&=\int_0^{2\pi}\int_0^2\int_{r^2/2}^{\sqrt{8-r^2}}zr\,dz\,dr\,d\theta\\
+&=\pi\int_0^2\left(8r-r^3-\frac{r^5}{4}\right)\,dr\\
+&=\pi\left[4r^2-\frac{r^4}{4}-\frac{r^6}{24}\right]_0^2
+=\frac{28\pi}{3}.
+\end{aligned}
+\]
+
+\item[第 14 题] 令 $\mathbf F=(P,Q,R)=(yz^2-\cos z,2xz^2,2xyz+x\sin z)$。由 Stokes 公式，$I=\iint_\Sigma(\nabla\times\mathbf F)\cdot\mathbf n\,dS$。计算得 $\nabla\times\mathbf F=(R_y-Q_z,P_z-R_x,Q_x-P_y)=(-2xz,0,z^2)$。将曲面写成 $z=\sqrt{1-4x^2-y^2}$，其在 $xy$ 平面的投影为 $D=\{(x,y):x\ge0,\ y\ge0,\ 4x^2+y^2\le1\}$。朝上的有向面积元为 $(-z_x,-z_y,1)\,dx\,dy=(4x/z,y/z,1)\,dx\,dy$，故 $(\nabla\times\mathbf F)\cdot(-z_x,-z_y,1)=-8x^2+z^2=1-12x^2-y^2$。令 $u=2x,\ v=y$，则 $dx\,dy=\frac12du\,dv$，$D$ 化为第一象限的单位四分之一圆盘 $u^2+v^2\le1$，被积函数化为 $1-3u^2-v^2$。在该区域上 $\iint 1\,du\,dv=\frac\pi4$，且 $\iint u^2\,du\,dv=\iint v^2\,du\,dv=\frac\pi{16}$。因此 $I=\frac12\left(\frac\pi4-3\cdot\frac\pi{16}-\frac\pi{16}\right)=0$。
+\end{description}
+\end{document}

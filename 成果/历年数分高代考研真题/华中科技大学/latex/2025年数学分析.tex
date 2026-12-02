@@ -1,0 +1,229 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{x\to0}\frac{(1+x^2)^3-\cos^2 x}{\tan x^2}\)。
+
+\item[第 2 题] 讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\int_0^{\pi/n}\frac{\sin x}{1+x^{2024}}\,dx\) 的敛散性。
+
+\item[第 3 题] 设 \(\beta>0,\ \alpha>1\) 为常数，计算无穷积分 \(\displaystyle I=\int_0^{+\infty}\frac{dx}{1+\beta x^\alpha}\)。
+
+\item[第 4 题] 设 \(\alpha>0\)、\(\theta\in\mathbb R\)，求极限 \(\displaystyle\lim_{x\to+\infty}\left[(x+1)^\alpha-x^\alpha-\frac{x+1}{x+e^{\theta\ln x}}\right]\)。
+
+\item[第 5 题] 求极限 \(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{n^2}{n^3+k^3+k^2}\)。
+
+\item[第 6 题] 求极限 \(\displaystyle\lim_{x\to0^+}\frac{e^x-1-x}{\sqrt{1-x}-\cos\sqrt{x}}\)。
+
+\item[第 7 题] 求积分 \(\displaystyle I=\oint_C(x+y)^2\,dx-(x^2+y^2)\,dy\)，其中 \(C\) 是从点 \(A(1,1)\) 到点 \(B(2,5)\) 再到点 \(C(3,2)\) 最后到点 \(A(1,1)\) 的三角形边界。
+
+\item[第 8 题] 设 \(a,b,c\) 为正常数，\(S\) 为单位球面 \(x^2+y^2+z^2=1\) 的外侧，计算第二类曲面积分 \(\displaystyle I=\iint_S\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(ax^2+by^2+cz^2)^{3/2}}\)。
+
+\item[第 9 题] 用 \(\varepsilon-N\) 语言证明极限 \(\displaystyle\lim_{n\to\infty}\frac1{\sqrt[n]{(2n)!}}=0\)。
+
+\item[第 10 题] 设 \(x_1=1,\ x_2=\sqrt{\frac12+1},\ x_3=\sqrt{\frac13+\sqrt{\frac12+1}},\ \ldots,\ x_{n+1}=\sqrt{\frac1{n+1}+x_n},\ \ldots\)。证明数列 \(\{x_n\}\) 收敛并求出极限值。
+
+\item[第 11 题] 设函数 \(f(x)\in C(0,+\infty)\)，满足 \(x=f(x)5^{f(x)}\)。证明：(1) \(f(x)\) 单调递增；(2) \(\lim_{x\to+\infty}f(x)=+\infty\)；(3) \(\displaystyle\lim_{x\to+\infty}\frac{f(x)}{\ln x}=\frac1{\ln5}\)。
+
+\item[第 12 题] 对常数\(a>0\)，记平面区域\(D:x^2+y^2\le a^2\)的边界为\(\partial D\)。设二元函数\(f(x,y)\)在\(D\)上有连续偏导数，且\(f(x,y)=0\)，\((x,y)\in\partial D\)。证明：\(\displaystyle\left|\iint_D f(x,y)\,dx\,dy\right|\le\frac{\pi a^3}{3}\max_{(x,y)\in D}\sqrt{\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2}\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当\(x\to0\)时，\((1+x^2)^3=1+3x^2+3x^4+x^6\)。由\(\cos^2x=\frac{1+\cos2x}{2}\)及\(\cos2x=1-2x^2+\frac23x^4-\frac4{45}x^6+O(x^8)\)，得\(\cos^2x=1-x^2+\frac13x^4-\frac2{45}x^6+O(x^8)\)。因此分子为\(4x^2+\frac83x^4+\frac{47}{45}x^6+O(x^8)=4x^2+O(x^4)\)。又\(\tan(x^2)=x^2+O(x^6)\)，故原极限为\(\frac{4x^2+O(x^4)}{x^2+O(x^6)}=\frac{4+O(x^2)}{1+O(x^4)}\to4\)。
+
+\item[第 2 题] 记 \(a_n=\displaystyle\int_0^{\pi/n}\frac{\sin x}{1+x^{2024}}\,dx\)。令 \(x=t/n\)，则
+\[
+n^2a_n=\int_0^\pi\frac{n\sin(t/n)}{1+(t/n)^{2024}}\,dt.
+\]
+对每个固定的 \(t\in[0,\pi]\)，被积函数趋于 \(t\)。此外，因 \(0\le \sin(t/n)\le t/n\)，有
+\[
+0\le\frac{n\sin(t/n)}{1+(t/n)^{2024}}\le t,
+\]
+而 \(t\) 在 \([0,\pi]\) 上可积。由控制收敛定理，\(n^2a_n\to\int_0^\pi t\,dt=\pi^2/2\)，所以 \(a_n\sim \pi^2/(2n^2)\)。各项非负，且 \(\sum_{n=1}^\infty 1/n^2\) 收敛，故原级数收敛。
+
+\item[第 3 题] 由于 \(\beta>0\) 且 \(\alpha>1\)，被积函数在 \(0\) 附近有界，且在无穷远处与 \(x^{-\alpha}\) 同阶，故积分收敛。令 \(t=\beta^{1/\alpha}x\)，则
+\[
+I=\beta^{-1/\alpha}\int_0^{+\infty}\frac{dt}{1+t^\alpha}.
+\]
+再令 \(u=t^\alpha\)，得到
+\[
+\int_0^{+\infty}\frac{dt}{1+t^\alpha}
+=\frac1\alpha\int_0^{+\infty}\frac{u^{1/\alpha-1}}{1+u}\,du.
+\]
+取 \(p=1/\alpha\in(0,1)\)，由欧拉积分公式 \(\int_0^{+\infty}\frac{u^{p-1}}{1+u}\,du=\frac{\pi}{\sin(\pi p)}\)，可得
+\[
+\boxed{I=\frac{\pi}{\alpha\beta^{1/\alpha}\sin(\pi/\alpha)}}.
+\]
+
+\item[第 4 题] 因 \(x>0\)，有 \(e^{\theta\ln x}=x^\theta\)。
+
+记 \(A(x)=(x+1)^\alpha-x^\alpha\)，则
+\[
+A(x)=x^\alpha\left[\left(1+\frac1x\right)^\alpha-1\right]
+=\alpha x^{\alpha-1}+O(x^{\alpha-2}).
+\]
+故 \(A(x)\to0\)（\(0<\alpha<1\)），\(A(x)=1\)（\(\alpha=1\)），而 \(A(x)\to+\infty\)（\(\alpha>1\)）。
+
+另记 \(B(x)=\dfrac{x+1}{x+x^\theta}\)。当 \(\theta<1\) 时，\(B(x)=\dfrac{1+1/x}{1+x^{\theta-1}}\to1\)；当 \(\theta=1\) 时，\(B(x)=\dfrac{x+1}{2x}\to\dfrac12\)；当 \(\theta>1\) 时，\(B(x)=\dfrac{x^{1-\theta}+x^{-\theta}}{1+x^{1-\theta}}\to0\)。
+
+因此所求极限为
+\[
+\begin{cases}
+-1,&0<\alpha<1,\ \theta<1,\\
+-\dfrac12,&0<\alpha<1,\ \theta=1,\\
+0,&0<\alpha<1,\ \theta>1,\\
+0,&\alpha=1,\ \theta<1,\\
+\dfrac12,&\alpha=1,\ \theta=1,\\
+1,&\alpha=1,\ \theta>1,\\
++\infty,&\alpha>1.
+\end{cases}
+\]
+
+\item[第 5 题] 将被加数改写为
+\[
+\frac{n^2}{n^3+k^3+k^2}=\frac1n\frac1{1+(k/n)^3+(1/n)(k/n)^2}.
+\]
+因 \(0\le (1/n)(k/n)^2\le 1/n\)，右侧黎曼和中的函数一致趋于 \(1/(1+t^3)\)，故
+\[
+\lim_{n\to\infty}\sum_{k=1}^n\frac{n^2}{n^3+k^3+k^2}=\int_0^1\frac{dt}{1+t^3}.
+\]
+分解并积分：
+\[
+\frac1{1+t^3}=\frac1{3(1+t)}-\frac{2t-1}{6(t^2-t+1)}+\frac1{2(t^2-t+1)}.
+\]
+因此
+\[
+\begin{aligned}
+\int_0^1\frac{dt}{1+t^3}
+&=\left[\frac13\ln(1+t)-\frac16\ln(t^2-t+1)\right]_0^1
+ +\frac12\int_0^1\frac{dt}{(t-\frac12)^2+\frac34}\\
+&=\frac13\ln2+\frac1{\sqrt3}\left[\arctan\frac{2t-1}{\sqrt3}\right]_0^1
+=\frac13\ln2+\frac{\pi}{3\sqrt3}.
+\end{aligned}
+\]
+故所求极限为 \(\displaystyle\frac13\ln2+\frac{\pi}{3\sqrt3}\)。
+
+\item[第 6 题] 当 \(x\to0^+\) 时，\(e^x-1-x=\frac{x^2}{2}+O(x^3)\)。同时，\(\sqrt{1-x}=1-\frac{x}{2}-\frac{x^2}{8}+O(x^3)\)，\(\cos\sqrt{x}=1-\frac{x}{2}+\frac{x^2}{24}+O(x^3)\)，故分母为 \(-\frac{x^2}{6}+O(x^3)\)。因此原极限为
+\[
+\lim_{x\to0^+}\frac{\frac{x^2}{2}+O(x^3)}{-\frac{x^2}{6}+O(x^3)}=-3.
+\]
+
+\item[第 7 题] 令 \(P(x,y)=(x+y)^2\)，\(Q(x,y)=-(x^2+y^2)\)。由 \(\overrightarrow{AB}=(1,4)\)、\(\overrightarrow{AC}=(2,1)\)，得 \(\overrightarrow{AB}\times\overrightarrow{AC}=1-8=-7<0\)，故给定的边界方向为顺时针。格林公式对正向（逆时针）边界给出
+\[
+\oint_{\partial D}^{+}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA,
+\qquad Q_x-P_y=-2x-2(x+y)=-4x-2y.
+\]
+所以原积分为
+\[
+I=-\iint_D(-4x-2y)\,dA=\iint_D(4x+2y)\,dA.
+\]
+三角形面积为 \(\frac72\)，重心为 \((2,\frac83)\)。线性函数在三角形上的积分等于面积乘以其在重心处的值，因此
+\[
+I=\frac72\left(4\cdot2+2\cdot\frac83\right)=\frac{140}{3}.
+\]
+
+\item[第 8 题] 令 \(\mathbf F(x,y,z)=\dfrac{(x,y,z)}{(ax^2+by^2+cz^2)^{3/2}}\)。题中第二类曲面积分是 \(\mathbf F\) 通过外侧球面的通量。单位球面上的外法向量为 \(\mathbf n=(x,y,z)\)，故
+\[
+I=\iint_S\mathbf F\cdot\mathbf n\,dS
+=\iint_S\frac{x^2+y^2+z^2}{(ax^2+by^2+cz^2)^{3/2}}\,dS
+=\iint_S\frac{dS}{(ax^2+by^2+cz^2)^{3/2}}.
+\]
+计算高斯积分
+\[
+G=\iiint_{\mathbb R^3}e^{-(ax^2+by^2+cz^2)}\,dx\,dy\,dz
+=\frac{\pi^{3/2}}{\sqrt{abc}},
+\]
+其中用到了 \(a,b,c>0\) 及一维高斯积分。改用球坐标 \((x,y,z)=r\boldsymbol\omega\)，其中 \(\boldsymbol\omega\in S\)，记 \(q(\boldsymbol\omega)=a\omega_1^2+b\omega_2^2+c\omega_3^2>0\)，则
+\[
+G=\iint_S\int_0^{\infty}e^{-q(\boldsymbol\omega)r^2}r^2\,dr\,dS_{\boldsymbol\omega}
+=\frac{\sqrt\pi}{4}\iint_S\frac{dS}{q(\boldsymbol\omega)^{3/2}}
+=\frac{\sqrt\pi}{4}I,
+\]
+因为 \(\int_0^{\infty}e^{-qr^2}r^2\,dr=\sqrt\pi/(4q^{3/2})\)（\(q>0\)）。因此
+\[
+\boxed{I=\frac{4\pi}{\sqrt{abc}}}.
+\]
+
+\item[第 9 题] 令 \(u_n=\frac1{\sqrt[n]{(2n)!}}\)。对每个正整数 \(n\)，后 \(n\) 个因子均不小于 \(n+1\)，且前 \(n\) 个因子的乘积至少为 \(1\)，故
+\[
+(2n)!\ge (n+1)^n,
+\qquad 0<u_n\le \frac1{n+1}.
+\]
+任取 \(\varepsilon>0\)，取正整数 \(N\) 使得 \(N+1>1/\varepsilon\)。当 \(n\ge N\) 时，
+\[
+0<u_n\le \frac1{n+1}\le \frac1{N+1}<\varepsilon.
+\]
+因此按 \(\varepsilon-N\) 定义，\(\displaystyle\lim_{n\to\infty}\frac1{\sqrt[n]{(2n)!}}=0\)。
+
+\item[第 10 题] 由递推式可知，若 \(x_n\ge1\)，则
+\[
+x_{n+1}^2=x_n+\frac1{n+1}\ge1+\frac1{n+1}>1,
+\]
+故 \(x_{n+1}>1\)。结合 \(x_1=1\)，归纳得 \(x_n\ge1\)。
+
+再证明数列有界。显然 \(x_1\le\frac32\)。若 \(x_n\le\frac32\)，则 \(n\ge1\) 时
+\[
+x_{n+1}^2=x_n+\frac1{n+1}\le\frac32+\frac12=2,
+\]
+所以 \(x_{n+1}\le\sqrt2<\frac32\)。因此 \(1\le x_n\le\frac32\)。
+
+令 \(y_n=x_n-1\ge0\)。由递推式，
+\[
+(x_{n+1}-1)(x_{n+1}+1)=y_n+\frac1{n+1},
+\]
+于是
+\[
+y_{n+1}=\frac{y_n+\frac1{n+1}}{x_{n+1}+1}
+\le\frac12y_n+\frac1{2(n+1)},
+\]
+其中用到了 \(x_{n+1}\ge1\)。设 \(L=\limsup_{n\to\infty}y_n\)，它有限且非负。对上式取上极限，得到 \(L\le\frac12L\)，故 \(L=0\)。由于 \(y_n\ge0\)，可知 \(y_n\to0\)，从而 \(x_n\to1\)。因此数列收敛，极限为 \(1\)。
+
+\item[第 11 题] 由 \(x>0\) 且 \(5^{f(x)}>0\)，若 \(f(x)\le 0\)，则 \(f(x)5^{f(x)}\le 0\)，与题设矛盾，故对一切 \(x>0\)，有 \(f(x)>0\)。令 \(g(t)=t5^t\)（\(t>0\)），则 \(g'(t)=5^t(1+t\ln5)>0\)，所以 \(g\) 在 \((0,+\infty)\) 上严格递增。题设给出 \(x=g(f(x))\)。若 \(0<x_1<x_2\)，则 \(g(f(x_1))=x_1<x_2=g(f(x_2))\)，从而 \(f(x_1)<f(x_2)\)，故 \(f\) 单调递增。
+
+再证 \(f(x)\to+\infty\)。若 \(f\) 在 \((0,+\infty)\) 上有上界 \(M>0\)，则由 \(f(x)>0\) 及 \(g\) 递增，有 \(x=f(x)5^{f(x)}\le M5^M\)，这不可能对任意大的 \(x\) 成立。因此 \(f\) 无上界。结合其单调递增，得 \(\lim_{x\to+\infty}f(x)=+\infty\)。
+
+对题设取自然对数，得
+\[
+\ln x=\ln f(x)+f(x)\ln5.
+\]
+当 \(x\) 充分大时 \(f(x)\ge1\)，于是 \(x=f(x)5^{f(x)}\ge5^{f(x)}\)，故 \(f(x)\le\frac{\ln x}{\ln5}\)。因而当 \(x\) 充分大时
+\[
+0\le\frac{\ln f(x)}{\ln x}\le\frac{\ln\ln x-\ln\ln5}{\ln x}\longrightarrow0.
+\]
+将对数等式两边除以 \(\ln x\)，得到
+\[
+1=\frac{\ln f(x)}{\ln x}+\ln5\frac{f(x)}{\ln x}.
+\]
+令 \(x\to+\infty\)，即得 \(\displaystyle\lim_{x\to+\infty}\frac{f(x)}{\ln x}=\frac1{\ln5}\)。
+
+\item[第 12 题] 令\(M=\max_{(x,y)\in D}\sqrt{f_x(x,y)^2+f_y(x,y)^2}\)。固定\(\theta\)，令\(\varphi(s)=f(s\cos\theta,s\sin\theta)\)，其中\(0\le s\le a\)。由边界条件\(\varphi(a)=0\)，对\(0\le r\le a\)，
+\[
+f(r\cos\theta,r\sin\theta)=-\int_r^a\varphi'(s)\,ds.
+\]
+并且
+\[
+|\varphi'(s)|=|f_x\cos\theta+f_y\sin\theta|\le\sqrt{f_x^2+f_y^2}\le M,
+\]
+故\(|f(r\cos\theta,r\sin\theta)|\le M(a-r)\)。使用极坐标，
+\[
+\begin{aligned}
+\left|\iint_D f\,dx\,dy\right|&\le\iint_D|f|\,dx\,dy\\
+&\le 2\pi M\int_0^a(a-r)r\,dr\\
+&=2\pi M\left(\frac{a^3}{2}-\frac{a^3}{3}\right)=\frac{\pi a^3}{3}M.
+\end{aligned}
+\]
+即得所证不等式。
+\end{description}
+\end{document}

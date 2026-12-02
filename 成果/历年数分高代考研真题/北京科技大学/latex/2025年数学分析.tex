@@ -1,0 +1,230 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京科技大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $a_n=\dfrac{\sum_{k=0}^{n}\ln C_n^k}{n^2}$，证明：$\displaystyle\lim_{n\to\infty}a_n=\dfrac12$。
+
+\item[第 2 题] 计算积分 $\displaystyle\int_{\pi/6}^{\pi/3}\frac{\cos^2x}{x(\pi-2x)}\,dx$。
+
+\item[第 3 题] 设两个数列 $\{a_n\}$ 与 $\{b_n\}$ 定义如下：$a_1=3\text{，}\ b_1=2\text{，}\ a_{n+1}=a_n+2b_n\text{，}\ b_{n+1}=a_n+b_n\ (n=1,2,\cdots)$。令 $c_n=\dfrac{a_n}{b_n}$，计算极限 $\displaystyle\lim_{n\to\infty}c_n$。
+
+\item[第 4 题] 讨论积分 $\displaystyle\int_1^{+\infty}e^{-\alpha x}\frac{\cos x}{x^p}\,dx$ 在 $0\le\alpha<+\infty$ 上的一致收敛性，其中 $p>0$ 为常数。
+
+\item[第 5 题] 若 $f(x),g(x)$ 在 $[0,1]$ 上可积，证明：$\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^{n}f\left(\frac{i}{n}\right)g\left(\frac{i-1}{n}\right)=\int_0^1f(x)g(x)\,dx$。
+
+\item[第 6 题] 证明不等式： (1) $\sqrt t-\dfrac1{\sqrt t}>\ln t\quad(t>1)$； (2) $\displaystyle\sum_{k=1}^{n}\dfrac1{\sqrt{k^2+k}}>\ln(1+n)\quad(n\in\mathbb N^+)$。
+
+\item[第 7 题] 利用确界原理证明有限覆盖定理。
+
+\item[第 8 题] 证明： (1) $\displaystyle\sum_{n=1}^{\infty}\frac{2x^2}{1+n^3x^4}$ 在 $[0,+\infty)$ 上一致收敛。 (2) $\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{1+n^4x^2}$ 在 $(0,1)$ 上收敛，但非一致收敛。
+
+\item[第 9 题] 若 $f'(x)$ 在 $[a,b]$ 上连续，对任意正整数 $n$，令 $x_i=a+\dfrac{b-a}{n}i\text{，}\ i=1,2,\cdots,n$，记 $A_n=\dfrac{b-a}{n}\sum_{i=1}^{n}f(x_i)-\displaystyle\int_a^bf(x)\,dx$。证明：$\displaystyle\lim_{n\to\infty}nA_n=\dfrac{b-a}{2}[f(b)-f(a)]$。
+
+\item[第 10 题] 设函数 $f(x,y)$ 在单位圆 $\{(x,y)\mid x^2+y^2=1\}$ 上有连续的偏导数，且 $f(0,1)=f(1,0)$。证明：在单位圆上至少有两点满足 $y\dfrac{\partial f}{\partial x}(x,y)=x\dfrac{\partial f}{\partial y}(x,y)$。
+
+\item[第 11 题] 设 $\Omega$ 是不含原点的有界闭区域，其体积为 $V$，边界 $S$ 为光滑的简单闭曲面，$\mathbf n=(\cos\alpha,\cos\beta,\cos\gamma)$ 为 $S$ 上点 $P(x,y,z)$ 处的单位外法向量。记 $\mathbf r=(x,y,z)\text{，}\ (\mathbf n,\mathbf r)$ 为 $\mathbf n$ 与 $\mathbf r$ 的夹角。函数 $f(t)$ 在 $[0,+\infty)$ 上连续可微，且满足 $tf'(t)+2f(t)-t=0$。计算 $\displaystyle\iint_S f\left(\sqrt{x^2+y^2+z^2}\right)\cos(\mathbf n,\mathbf r)\,dS$。
+
+\item[第 12 题] 计算二重积分 $\displaystyle\iint_D(x\sin\alpha-y\cos\alpha)^2\,dx\,dy$，其中
+\[\adjustbox{max width=\linewidth}{\(\displaystyle D=\left\{(x,y)\mid \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le 1,\ a>0,\ b>0\right\}\text{，}\)}\]
+$\alpha$ 为常数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 $S_n=\sum_{k=0}^{n}\ln C_n^k$。由 $C_n^k=\dfrac{n!}{k!(n-k)!}$ 及 $\ln 0!=0$，有
+\[
+S_n=(n+1)\ln n!-2\sum_{k=1}^{n}\ln k!.
+\]
+由 Stirling 公式的对数形式，$\ln m!=m\ln m-m+O(\ln m)$。因此
+\[
+(n+1)\ln n!=n(n+1)\ln n-n(n+1)+O(n\ln n),
+\]
+并且
+\[
+\sum_{k=1}^{n}\ln k!=\sum_{k=1}^{n}k\ln k-\frac{n(n+1)}2+O(n\ln n).
+\]
+代入上式后，线性项相消，得到
+\[
+S_n=n(n+1)\ln n-2\sum_{k=1}^{n}k\ln k+O(n\ln n).
+\]
+利用 $k\ln k=k\ln n+k\ln\dfrac{k}{n}$，可化为
+\[
+S_n=-2\sum_{k=1}^{n}k\ln\frac{k}{n}+O(n\ln n).
+\]
+于是
+\[
+a_n=-\frac2n\sum_{k=1}^{n}\frac{k}{n}\ln\frac{k}{n}+O\left(\frac{\ln n}{n}\right).
+\]
+函数 $x\ln x$ 在 $[0,1]$ 上按 $0\ln0=0$ 连续延拓，故相应黎曼和收敛到积分。因此
+\[
+\lim_{n\to\infty}a_n=-2\int_0^1x\ln x\,dx=-2\left(-\frac14\right)=\frac12.
+\]
+
+\item[第 2 题] 记 $I=\displaystyle\int_{\pi/6}^{\pi/3}\frac{\cos^2x}{x(\pi-2x)}\,dx$。作代换 $u=\dfrac{\pi}{2}-x$，代换后交换积分上下限，利用 $\cos^2(\frac{\pi}{2}-u)=\sin^2u$ 及 $x(\pi-2x)=u(\pi-2u)$，得
+\[
+I=\int_{\pi/6}^{\pi/3}\frac{\sin^2x}{x(\pi-2x)}\,dx.
+\]
+将此式与原式相加：
+\[
+2I=\int_{\pi/6}^{\pi/3}\frac{dx}{x(\pi-2x)}.
+\]
+由
+\[
+\frac{1}{x(\pi-2x)}=\frac{1}{\pi x}+\frac{2}{\pi(\pi-2x)},
+\]
+可得
+\[
+2I=\frac{1}{\pi}\left[\ln\frac{x}{\pi-2x}\right]_{\pi/6}^{\pi/3}
+=\frac{1}{\pi}\left(0-\ln\frac14\right)=\frac{\ln4}{\pi}.
+\]
+因此 $\displaystyle I=\frac{\ln2}{\pi}$。
+
+\item[第 3 题] 由初值及递推式归纳可知，对任意 $n\ge 1$，都有 $a_n>0$、$b_n>0$，故 $c_n>0$。由递推式，
+\[
+c_{n+1}=\frac{a_n+2b_n}{a_n+b_n}=\frac{c_n+2}{c_n+1}.
+\]
+设 $\varphi(x)=\dfrac{x+2}{x+1}$（$x>0$）。其正固定点满足 $x=\dfrac{x+2}{x+1}$，即 $x^2=2$，故为 $\sqrt{2}$。并且
+\[
+\left|c_{n+1}-\sqrt{2}\right|=\frac{\sqrt{2}-1}{c_n+1}\left|c_n-\sqrt{2}\right|\le (\sqrt{2}-1)\left|c_n-\sqrt{2}\right|.
+\]
+由于 $0<\sqrt{2}-1<1$，迭代此不等式得 $|c_n-\sqrt{2}|\to 0$。因此
+\[
+\lim_{n\to\infty}c_n=\sqrt{2}.
+\]
+
+\item[第 4 题] 记 $g_\alpha(x)=e^{-\alpha x}\cos x$。其一个原函数为 $F_\alpha(x)=\dfrac{e^{-\alpha x}(-\alpha\cos x+\sin x)}{1+\alpha^2}$。对任意 $t\ge A\ge1$ 及 $\alpha\ge0$，有 $|F_\alpha(t)|,|F_\alpha(A)|\le\dfrac{1}{\sqrt{1+\alpha^2}}\le1$，故 $\left|\int_A^t g_\alpha(x)\,dx\right|\le2$，此界与 $A,t,\alpha$ 无关。
+
+令 $G_\alpha(t)=\int_A^t g_\alpha(x)\,dx$。分部积分并利用 $|G_\alpha(t)|\le2$，对任意 $B\ge A$ 得
+\[
+\begin{aligned}
+\left|\int_A^B e^{-\alpha x}\frac{\cos x}{x^p}\,dx\right|
+&=\left|B^{-p}G_\alpha(B)+p\int_A^B x^{-p-1}G_\alpha(x)\,dx\right|\\
+&\le 2B^{-p}+2p\int_A^B x^{-p-1}\,dx
+=2A^{-p}.
+\end{aligned}
+\]
+因此 $\sup_{\alpha\ge0}\left|\int_A^B e^{-\alpha x}\dfrac{\cos x}{x^p}\,dx\right|\le2A^{-p}\to0$（$A\to+\infty$），且该估计对所有 $B\ge A$ 成立。由一致收敛的柯西准则，原反常积分关于 $\alpha\in[0,+\infty)$ 一致收敛。
+
+\item[第 5 题] 解：取常数 $M$ 使得 $|f(x)|,|g(x)|\le M$（$x\in[0,1]$）。记 $I_i=((i-1)/n,i/n]$，在 $I_i$ 上定义 $f_n(x)=f(i/n)$、$g_n(x)=g((i-1)/n)$，并在 $x=0$ 处任意赋值。于是
+\[
+\int_0^1 f_n(x)g_n(x)\,dx=\frac1n\sum_{i=1}^n f\left(\frac{i}{n}\right)g\left(\frac{i-1}{n}\right).
+\]
+对 $x\in I_i$，有 $|f_n(x)-f(x)|\le \operatorname{osc}_{[(i-1)/n,i/n]}f$；$g_n$ 也有相同估计。由 Riemann 可积函数的 Darboux 判别准则，等分分割的上下和之差随网格长度趋于零，故
+\[
+\int_0^1|f_n-f|\,dx\le\frac1n\sum_{i=1}^n\operatorname{osc}_{[(i-1)/n,i/n]}f\to0,
+\qquad
+\int_0^1|g_n-g|\,dx\to0.
+\]
+又 $|f_n|\le M$，且 $fg$ 可积，因此
+\[
+\begin{aligned}
+\left|\int_0^1 f_ng_n\,dx-\int_0^1fg\,dx\right|
+&\le \int_0^1|f_n|\,|g_n-g|\,dx+\int_0^1|g|\,|f_n-f|\,dx\\
+&\le M\int_0^1|g_n-g|\,dx+M\int_0^1|f_n-f|\,dx\to0.
+\end{aligned}
+\]
+结合前述等式，即得所证极限。
+
+\item[第 6 题] 解：(1) 令 $u=\sqrt t$，则 $u>1$，且原不等式等价于 $u-\dfrac1u>2\ln u$。设 $\Phi(u)=u-\dfrac1u-2\ln u$（$u\ge 1$），则 $\Phi(1)=0$，并且当 $u>1$ 时，$\Phi'(u)=1+\dfrac1{u^2}-\dfrac2u=\dfrac{(u-1)^2}{u^2}>0$。故 $u>1$ 时 $\Phi(u)>\Phi(1)=0$，即得 (1)。
+
+
+(2) 对每个正整数 $k$，在 (1) 中取 $t=\dfrac{k+1}{k}>1$，得
+$\sqrt{\dfrac{k+1}{k}}-\sqrt{\dfrac{k}{k+1}}>\ln\dfrac{k+1}{k}$。
+左端化简为 $\dfrac{1}{\sqrt{k(k+1)}}=\dfrac1{\sqrt{k^2+k}}$。对 $k=1,2,\ldots,n$ 求和，得到
+$\displaystyle\sum_{k=1}^{n}\frac1{\sqrt{k^2+k}}>\sum_{k=1}^{n}\ln\frac{k+1}{k}=\ln(n+1)$，
+其中对数和由望远镜相消得到。命题得证。
+
+\item[第 7 题] 有限覆盖定理：若区间 $[a,b]$ 被一族开区间覆盖，则可从中选出有限个，仍覆盖 $[a,b]$。
+
+设开区间族 $\mathcal U$ 覆盖 $[a,b]$，令
+\[E=\{x\in[a,b]:[a,x]\text{可由}\mathcal U\text{中的有限个开区间覆盖}\}.\]
+取包含 $a$ 的 $U_0\in\mathcal U$。因 $U_0$ 开，存在 $\eta>0$ 使 $[a,a+\eta]\cap[a,b]\subset U_0$，故 $E$ 非空；且 $E$ 有上界 $b$。令 $c=\sup E$。
+
+若 $c<b$，取 $U\in\mathcal U$ 使 $c\in U$。存在 $\delta>0$ 使 $(c-\delta,c+\delta)\subset U$。由 $c=\sup E$，可取 $x\in E$ 满足 $c-\delta<x\le c$。覆盖 $[a,x]$ 的有限个区间再加上 $U$，覆盖 $[a,y]$，其中 $y=\min\{b,c+\delta/2\}>c$。这与 $c$ 是 $E$ 的上确界矛盾。因此 $c=b$。
+
+再取包含 $b$ 的 $U_b\in\mathcal U$，并取 $\delta>0$ 使 $(b-\delta,b+\delta)\subset U_b$。由 $\sup E=b$，存在 $x\in E$ 使 $b-\delta<x\le b$。若 $x=b$，则 $b\in E$；若 $x<b$，覆盖 $[a,x]$ 的有限个区间加上 $U_b$ 覆盖 $[a,b]$，也得 $b\in E$。故 $[a,b]$ 可由 $\mathcal U$ 中有限个开区间覆盖，定理得证。
+
+\item[第 8 题] (1) 对固定的 $n$，令 $y=x^2\ge 0$，则
+\[
+\frac{2x^2}{1+n^3x^4}=\frac{2y}{1+n^3y^2}.
+\]
+函数 $h_n(y)=\dfrac{2y}{1+n^3y^2}$ 的导数为
+\[
+h_n'(y)=\frac{2(1-n^3y^2)}{(1+n^3y^2)^2}.
+\]
+故其在 $y=n^{-3/2}$ 处取最大值，最大值为 $n^{-3/2}$。因此对所有 $x\ge0$，
+\[
+0\le \frac{2x^2}{1+n^3x^4}\le \frac1{n^{3/2}}.
+\]
+由于 $\sum_{n=1}^{\infty}n^{-3/2}$ 收敛，由 Weierstrass 判别法，原级数在 $[0,+\infty)$ 上一致收敛。
+
+
+(2) 固定 $x\in(0,1)$。当 $n\to\infty$ 时，
+\[
+\frac{n^2}{1+n^4x^2}\sim \frac{1}{n^2x^2}.
+\]
+因 $\sum_{n=1}^{\infty}\frac{1}{n^2x^2}$ 收敛，原级数在每个固定的 $x\in(0,1)$ 处收敛。
+
+若该级数在 $(0,1)$ 上一致收敛，则其一般项必须一致趋于 $0$，即
+\[
+\sup_{0<x<1}\frac{n^2}{1+n^4x^2}\longrightarrow 0.
+\]
+但对固定 $n$，令 $x\to0^+$，有 $\frac{n^2}{1+n^4x^2}\to n^2$，且该表达式随 $x>0$ 增大而减小，故
+\[
+\sup_{0<x<1}\frac{n^2}{1+n^4x^2}=n^2,
+\]
+并不趋于 $0$。所以该级数在 $(0,1)$ 上不一致收敛。
+
+\item[第 9 题] 令 $h=(b-a)/n$，则 $x_i-x_{i-1}=h$，且 $A_n=\sum_{i=1}^n\int_{x_{i-1}}^{x_i}(f(x_i)-f(x))\,dx$。设 $\omega(h)=\sup\{|f'(s)-f'(t)|:s,t\in[a,b],\ |s-t|\le h\}$。由 $f'$ 在 $[a,b]$ 上一致连续，$\omega(h)\to0$。对 $x\in[x_{i-1},x_i]$，微积分基本定理给出 $f(x_i)-f(x)=\int_x^{x_i}f'(t)\,dt=f'(x_i)(x_i-x)+r_{i,n}(x)$，其中 $|r_{i,n}(x)|\le\omega(h)(x_i-x)$。积分后得到 $\int_{x_{i-1}}^{x_i}(f(x_i)-f(x))\,dx=\frac{h^2}{2}f'(x_i)+r_{i,n}$，且 $|r_{i,n}|\le\frac{h^2}{2}\omega(h)$。因此 $A_n=\frac{h^2}{2}\sum_{i=1}^n f'(x_i)+R_n$，其中 $|R_n|\le\frac{nh^2}{2}\omega(h)$。于是 $nA_n=\frac{b-a}{2}\bigl(h\sum_{i=1}^n f'(x_i)\bigr)+nR_n$，并且 $|nR_n|\le\frac{(b-a)^2}{2}\omega(h)\to0$。右端点黎曼和满足 $h\sum_{i=1}^n f'(x_i)\to\int_a^b f'(x)\,dx=f(b)-f(a)$，故 $\displaystyle\lim_{n\to\infty}nA_n=\frac{b-a}{2}[f(b)-f(a)]$。
+
+\item[第 10 题] 令 $F(t)=f(\cos t,\sin t)$。由链式法则，$F'(t)=-\sin t\,f_x(\cos t,\sin t)+\cos t\,f_y(\cos t,\sin t)$。又 $F(0)=f(1,0)=f(0,1)=F\left(\dfrac\pi2\right)$，故由 Rolle 定理，存在 $t_1\in\left(0,\dfrac\pi2\right)$ 使 $F'(t_1)=0$。此外，$F(2\pi)=F(0)=F\left(\dfrac\pi2\right)$，在 $\left[\dfrac\pi2,2\pi\right]$ 上再用 Rolle 定理，存在 $t_2\in\left(\dfrac\pi2,2\pi\right)$ 使 $F'(t_2)=0$。对 $i=1,2$，由 $F'(t_i)=0$ 得 $\sin t_i\,f_x(\cos t_i,\sin t_i)=\cos t_i\,f_y(\cos t_i,\sin t_i)$，因此点 $(\cos t_i,\sin t_i)$ 满足题设等式。由于 $t_1$ 与 $t_2$ 分属不相交的区间，这两点互不相同，且均在单位圆上。
+
+\item[第 11 题] 记 $\rho=|\mathbf r|=\sqrt{x^2+y^2+z^2}$，在 $\Omega$ 及其边界附近定义向量场 $\mathbf F=\dfrac{f(\rho)}{\rho}\mathbf r$。由于区域不含原点，该向量场在此处连续可微。边界上有 $\mathbf F\cdot\mathbf n=f(\rho)\cos(\mathbf n,\mathbf r)$。
+
+令 $\phi(\rho)=f(\rho)/\rho$。利用 $\nabla\cdot(\phi(\rho)\mathbf r)=3\phi(\rho)+\rho\phi'(\rho)$，得到
+\[
+\nabla\cdot\mathbf F=f'(\rho)+\frac{2f(\rho)}{\rho}=1,
+\]
+其中最后一步由题设 $\rho f'(\rho)+2f(\rho)-\rho=0$ 得出。由 Gauss 公式，
+\[
+\iint_S f(\rho)\cos(\mathbf n,\mathbf r)\,dS
+=\iint_S\mathbf F\cdot\mathbf n\,dS
+=\iiint_\Omega\nabla\cdot\mathbf F\,dV
+=\iiint_\Omega 1\,dV=V.
+\]
+因此所求积分为 $V$。
+
+\item[第 12 题] 展开被积函数。由于椭圆区域关于两坐标轴对称，交叉项积分为零：
+\[
+\begin{aligned}
+I&=\iint_D (x\sin\alpha-y\cos\alpha)^2\,dx\,dy\\
+&=\sin^2\alpha\iint_Dx^2\,dx\,dy-2\sin\alpha\cos\alpha\iint_Dxy\,dx\,dy+\cos^2\alpha\iint_Dy^2\,dx\,dy,\\
+&\qquad \iint_Dxy\,dx\,dy=0.
+\end{aligned}
+\]
+令 $x=au,\ y=bv$，则 $u^2+v^2\le1$，且 $dx\,dy=ab\,du\,dv$。利用单位圆盘的对称性及极坐标，
+\[
+\iint_{u^2+v^2\le1}u^2\,du\,dv=\iint_{u^2+v^2\le1}v^2\,du\,dv=\frac12\int_0^{2\pi}\int_0^1r^2r\,dr\,d\theta=\frac{\pi}{4}.
+\]
+因此
+\[
+\iint_Dx^2\,dx\,dy=\frac{\pi a^3b}{4},\qquad \iint_Dy^2\,dx\,dy=\frac{\pi ab^3}{4}.
+\]
+代回即得
+\[
+\boxed{I=\frac{\pi ab}{4}\left(a^2\sin^2\alpha+b^2\cos^2\alpha\right)}.
+\]
+\end{description}
+\end{document}

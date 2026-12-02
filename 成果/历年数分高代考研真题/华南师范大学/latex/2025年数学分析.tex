@@ -1,0 +1,219 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle\lim_{n\to\infty}\frac{\sqrt{n+5}-\sqrt n}{\sqrt n-\sqrt{n+2005}}\)。
+
+\item[第 2 题] 求极限：\(\displaystyle\lim_{n\to\infty}\left(\frac{n+2}{n-1}\right)^n\)。
+
+\item[第 3 题] 求极限：\(\displaystyle\lim_{x\to+\infty}\bigl(\sin\sqrt{x+1}-\sin\sqrt{x}\bigr)\)。
+
+\item[第 4 题] 求极限：\(\displaystyle\lim_{x\to0}\frac{x\cos x-\sin x}{x^2\sin x}\)。
+
+\item[第 5 题] 求极限：\(\displaystyle\lim_{(x,y)\to(0,0)}\frac{xy}{\sqrt{xy+1}-1}\)。
+
+\item[第 6 题] 设 \(n\) 为正整数，\(y=\frac{x^n}{2-x}\)，求 \(y^{(n)}\)。
+
+\item[第 7 题] 设 \(u=f\left(\frac{y}{x}+\frac{z}{y}+\frac{x}{z}\right)\)，其中 \(f\) 二阶可导。求 \(\frac{\partial u}{\partial x}\)、\(\frac{\partial^2u}{\partial x\partial y}\)。
+
+\item[第 8 题] 求不定积分：\(\displaystyle\int e^{-x}\left(\frac{1+x}{1+x^2}\right)^2\,dx\)。
+
+\item[第 9 题] 计算 \(\displaystyle\iint_D|\sin(x+y)|\,dx\,dy\)，其中 \(D=[0,\pi]\times[0,\pi]\)。
+
+\item[第 10 题] 对于二元函数 \(f(x,y)\)，如果两个累次极限存在，且 \(\displaystyle\lim_{x\to0}\lim_{y\to0}f(x,y)=\lim_{y\to0}\lim_{x\to0}f(x,y)\)，问 \(\displaystyle\lim_{(x,y)\to(0,0)}f(x,y)\) 是否一定存在？请说明理由。
+
+\item[第 11 题] 设 \(f_n(x)=\frac{x^2}{1+n^3x^3}\)，\(n=1,2,\cdots\)。证明函数列 \(\{f_n(x)\}\) 在 \((0,+\infty)\) 内一致收敛。
+
+\item[第 12 题] 判断下列级数或反常积分的敛散性：
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \text{(1) }\displaystyle\sum_{n=1}^{\infty}\frac1n\sin\frac1{n^q},\quad q\ge0;\qquad\text{(2) }\displaystyle\int_3^{+\infty}\frac{\ln x}{(x-\sqrt{x}+2)^q}\,dx,\quad q>0.\)}\]
+
+
+\item[第 13 题] 求函数 \(f(x)=\frac{4}{x^2-2x-3}\) 在 \(x=2\) 处的幂级数展开式。
+
+\item[第 14 题] 设在矩形区域 \(D=[a,b]\times[c,d]\) 上，\(F(x,y)\) 关于 \(x\) 连续，\(F_y(x,y)\) 存在且有界。证明：\(F(x,y)\) 在 \(D\) 上连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 分别有理化：\(\sqrt{n+5}-\sqrt n=\frac{5}{\sqrt{n+5}+\sqrt n}\)，\(\sqrt n-\sqrt{n+2005}=-\frac{2005}{\sqrt n+\sqrt{n+2005}}\)。因此
+\[
+\frac{\sqrt{n+5}-\sqrt n}{\sqrt n-\sqrt{n+2005}}
+=-\frac{5}{2005}\cdot\frac{\sqrt n+\sqrt{n+2005}}{\sqrt{n+5}+\sqrt n}.
+\]
+当\(n\to\infty\)时，后一个分式趋于\(1\)，故所求极限为\(-\frac{1}{401}\)。
+
+\item[第 2 题] 当 \(n\ge 2\) 时，\(\frac{n+2}{n-1}=1+\frac{3}{n-1}\)，因此
+\[
+\left(\frac{n+2}{n-1}\right)^n
+=\left(1+\frac{3}{n-1}\right)^{n-1}\left(1+\frac{3}{n-1}\right).
+\]
+由重要极限，\(\left(1+\frac{3}{n-1}\right)^{n-1}\to e^3\)，且 \(1+\frac{3}{n-1}\to1\)。故所求极限为 \(e^3\)。
+
+\item[第 3 题] 令 \(\delta=\sqrt{x+1}-\sqrt{x}=\frac{1}{\sqrt{x+1}+\sqrt{x}}\)，则当 \(x\to+\infty\) 时，\(\delta\to0\)。由正弦差公式及 \(|\sin t|\le |t|\)，有
+\[
+\left|\sin\sqrt{x+1}-\sin\sqrt{x}\right|
+=2\left|\cos\frac{\sqrt{x+1}+\sqrt{x}}{2}\right|\left|\sin\frac{\delta}{2}\right|
+\le \delta\longrightarrow 0.
+\]
+因此所求极限为 \(0\)。
+
+\item[第 4 题] 当 \(x\to0\) 时，\(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+O(x^6)\)，\(\sin x=x-\frac{x^3}{6}+\frac{x^5}{120}+O(x^7)\)。因此
+\[
+x\cos x-\sin x=-\frac{x^3}{3}+\frac{x^5}{30}+O(x^7),\qquad x^2\sin x=x^3-\frac{x^5}{6}+O(x^7).
+\]
+对分子、分母同除以 \(x^3\)，得到
+\[
+\frac{x\cos x-\sin x}{x^2\sin x}
+=\frac{-\frac13+\frac{x^2}{30}+O(x^4)}{1-\frac{x^2}{6}+O(x^4)}\longrightarrow-\frac13.
+\]
+故极限为 \(-\frac13\)。
+
+\item[第 5 题] 令 \(t=xy\)，则当 \((x,y)\to(0,0)\) 时，\(t\to0\)。原式在 \(xy\ne0\) 时有定义，且有理化得
+\[
+\frac{xy}{\sqrt{1+xy}-1}
+=\frac{xy(\sqrt{1+xy}+1)}{(1+xy)-1}
+=\sqrt{1+xy}+1.
+\]
+因此原式趋于 \(\sqrt{1+0}+1=2\)，极限为 \(2\)。
+
+\item[第 6 题] 在 \(x\ne 2\) 处，由 Leibniz 公式，
+\[
+y^{(n)}=\sum_{k=0}^{n}\binom{n}{k}(x^n)^{(k)}\left(\frac{1}{2-x}\right)^{(n-k)}.
+\]
+其中 \((x^n)^{(k)}=\frac{n!}{(n-k)!}x^{n-k}\)，且对整数 \(m\ge 0\)，\(\left(\frac{1}{2-x}\right)^{(m)}=\frac{m!}{(2-x)^{m+1}}\)。令 \(j=n-k\)，得
+\[
+\begin{aligned}
+y^{(n)}&=\sum_{j=0}^{n}\binom{n}{j}\frac{n!x^j}{(2-x)^{j+1}}\\
+&=\frac{n!}{2-x}\left(1+\frac{x}{2-x}\right)^n
+=\frac{2^n n!}{(2-x)^{n+1}}.
+\end{aligned}
+\]
+因此，\(\displaystyle y^{(n)}=\frac{2^n n!}{(2-x)^{n+1}}\)。
+
+\item[第 7 题] 在表达式有定义处（\(xyz\ne 0\)），令
+\[
+s=\frac{y}{x}+\frac{z}{y}+\frac{x}{z},\qquad u=f(s).
+\]
+有
+\[
+s_x=\frac{1}{z}-\frac{y}{x^2},\qquad s_y=\frac{1}{x}-\frac{z}{y^2},\qquad s_{xy}=-\frac{1}{x^2}.
+\]
+由链式法则，
+\[
+\frac{\partial u}{\partial x}=f'(s)\left(\frac{1}{z}-\frac{y}{x^2}\right).
+\]
+再对 \(y\) 求导，得到
+\[
+\frac{\partial^2u}{\partial x\partial y}
+=f''(s)\left(\frac{1}{x}-\frac{z}{y^2}\right)\left(\frac{1}{z}-\frac{y}{x^2}\right)-\frac{f'(s)}{x^2},
+\qquad s=\frac{y}{x}+\frac{z}{y}+\frac{x}{z}.
+\]
+
+\item[第 8 题] 注意到
+\[
+\frac{d}{dx}\left(-\frac{e^{-x}}{1+x^2}\right)
+=\frac{e^{-x}}{1+x^2}+\frac{2xe^{-x}}{(1+x^2)^2}
+=e^{-x}\frac{1+x^2+2x}{(1+x^2)^2}
+=e^{-x}\left(\frac{1+x}{1+x^2}\right)^2.
+\]
+因此
+\[
+\int e^{-x}\left(\frac{1+x}{1+x^2}\right)^2\,dx
+=-\frac{e^{-x}}{1+x^2}+C.
+\]
+
+\item[第 9 题] 令 \(s=x+y\)，并以 \((x,s)\) 为新变量，雅可比行列式的绝对值为 \(1\)。固定 \(s\) 时，\(x\) 的取值区间为 \([0,s]\)（\(0\le s\le\pi\)），或 \([s-\pi,\pi]\)（\(\pi\le s\le2\pi\)）。因此
+\[
+\iint_D|\sin(x+y)|\,dx\,dy
+=\int_0^\pi s\sin s\,ds+\int_\pi^{2\pi}(2\pi-s)(-\sin s)\,ds.
+\]
+分部积分得 \(\int_0^\pi s\sin s\,ds=\pi\)。第二项令 \(u=s-\pi\)，则
+\[
+\int_\pi^{2\pi}(2\pi-s)(-\sin s)\,ds
+=\int_0^\pi(\pi-u)\sin u\,du=2\pi-\pi=\pi.
+\]
+故 \(\displaystyle\iint_D|\sin(x+y)|\,dx\,dy=2\pi\)。
+
+\item[第 10 题] 不一定存在。取反例
+\[
+f(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2},&(x,y)\ne(0,0),\\[4pt]0,&(x,y)=(0,0).\end{cases}
+\]
+对任意固定的 \(x\ne0\)，当 \(y\to0\) 时 \(f(x,y)\to0\)；固定 \(x=0\) 时，\(f(0,y)=0\)，故对每个固定的 \(x\)，都有 \(\lim_{y\to0}f(x,y)=0\)，从而 \(\lim_{x\to0}\lim_{y\to0}f(x,y)=0\)。交换 \(x,y\) 同理可得 \(\lim_{y\to0}\lim_{x\to0}f(x,y)=0\)。但沿 \(y=x\) 趋近原点，\(f(x,x)=\frac12\)；沿 \(y=0\) 趋近原点，\(f(x,0)=0\)。两条路径的极限不同，因此 \(\lim_{(x,y)\to(0,0)}f(x,y)\) 不存在。
+
+\item[第 11 题] 对任意固定的 \(x>0\)，有
+\[
+f_n(x)=\frac{x^2}{1+n^3x^3}\longrightarrow 0,
+\]
+故候选极限函数为 \(f(x)\equiv 0\)。对固定的 \(n\)，令
+\[
+\phi_n(x)=\frac{x^2}{1+n^3x^3},\qquad x>0.
+\]
+求导得
+\[
+\phi_n'(x)=\frac{x(2-n^3x^3)}{(1+n^3x^3)^2}.
+\]
+因此 \(\phi_n\) 在 \(x=\frac{\sqrt[3]{2}}{n}\) 处取得最大值，且
+\[
+\max_{x>0}\phi_n(x)=\phi_n\!\left(\frac{\sqrt[3]{2}}{n}\right)=\frac{2^{2/3}}{3n^2}.
+\]
+于是
+\[
+\sup_{x>0}|f_n(x)-0|=\frac{2^{2/3}}{3n^2}\longrightarrow 0.
+\]
+故 \(\{f_n\}\) 在 \((0,+\infty)\) 上一致收敛于零函数。
+
+\item[第 12 题] (1) 当 \(q=0\) 时，通项为 \(\frac{\sin 1}{n}\)，故级数发散。当 \(q>0\) 时，\(\sin(1/n^q)\sim 1/n^q\)，所以
+\[
+\frac1n\sin\frac1{n^q}\sim\frac1{n^{q+1}}.
+\]
+由于 \(q+1>1\)，由极限比较判别法，原级数收敛。因此，\(q=0\) 时发散，\(q>0\) 时收敛。
+
+
+(2) 当 \(x\to+\infty\) 时，\((x-\sqrt{x}+2)/x\to1\)，从而
+\[
+\frac{\ln x}{(x-\sqrt{x}+2)^q}\sim\frac{\ln x}{x^q}.
+\]
+而 \(\int_3^{+\infty}\frac{\ln x}{x^q}\,dx\) 当且仅当 \(q>1\) 收敛。因此由极限比较判别法，原反常积分在 \(q>1\) 时收敛，在 \(0<q\le1\) 时发散。
+
+\item[第 13 题] 令 \(t=x-2\)，则 \(x^2-2x-3=(t-1)(t+3)\)，并且
+\[
+\frac{4}{(t-1)(t+3)}=\frac{1}{t-1}-\frac{1}{t+3}.
+\]
+当 \(|t|<1\) 时，
+\[
+\frac{1}{t-1}=-\sum_{n=0}^{\infty}t^n,\qquad
+-\frac{1}{t+3}=-\sum_{n=0}^{\infty}\frac{(-1)^n}{3^{n+1}}t^n.
+\]
+因此
+\[
+\boxed{\frac{4}{x^2-2x-3}=-\sum_{n=0}^{\infty}\left(1+\frac{(-1)^n}{3^{n+1}}\right)(x-2)^n,\quad |x-2|<1.}
+\]
+收敛半径为 \(1\)。在边界 \(x=1,3\) 处，级数的通项不趋于零，故均发散。
+
+\item[第 14 题] 取常数 \(M\ge 0\)，使得 \(|F_y(x,y)|\le M\) 在 \(D\) 上成立。任取 \((x_0,y_0)\in D\)。对固定的 \(x\)，由一元函数中值定理（若 \(y=y_0\)，该不等式显然成立），有
+\[
+|F(x,y)-F(x,y_0)|\le M|y-y_0|.
+\]
+由于 \(F\) 关于 \(x\) 连续，存在 \(\delta_1>0\)，使得当 \(|x-x_0|<\delta_1\) 时，\(|F(x,y_0)-F(x_0,y_0)|<\varepsilon/2\)。令 \(\delta=\min\{\delta_1,\varepsilon/[2(M+1)]\}\)。若 \(|x-x_0|<\delta\)、\(|y-y_0|<\delta\)，则
+\[
+\begin{aligned}
+|F(x,y)-F(x_0,y_0)|
+&\le |F(x,y)-F(x,y_0)|+|F(x,y_0)-F(x_0,y_0)|\\
+&< M\frac{\varepsilon}{2(M+1)}+\frac{\varepsilon}{2}<\varepsilon.
+\end{aligned}
+\]
+因此 \(F\) 在任意点 \((x_0,y_0)\in D\) 连续，故 \(F\) 在 \(D\) 上连续。
+\end{description}
+\end{document}

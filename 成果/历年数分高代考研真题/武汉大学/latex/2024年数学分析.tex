@@ -1,0 +1,271 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{x\to0}\frac{\sin x-\arctan x}{\tan x-\arcsin x}\)。
+
+\item[第 2 题] 设 \(\displaystyle y=\frac{\arcsin x}{\sqrt{1-x^2}}\)，求 \(y^{(2023)}(0)\)。
+
+\item[第 3 题] 求极限：\(\displaystyle \lim_{n\to\infty}\sum_{k=1}^{n}\sin\frac{k}{n}\sin\frac{k}{n^2}\)。
+
+\item[第 4 题] 以 \(x=ty\) 参数化曲线 \(x^2+y^3=xy\)，求曲线所围区域的面积。
+
+\item[第 5 题] 求曲面积分 \(\displaystyle\iint_S(xy+yz+zx)\,dS\)，其中 \(S\) 是 \(z=\sqrt{x^2+y^2}\) 被 \(x^2+y^2=2ay\) 截掉的部分。
+
+\item[第 6 题] 用含参量积分求 \(\displaystyle\int_0^1\frac{\arctan x}{x\sqrt{1-x^2}}\,dx\)。
+
+\item[第 7 题] 证明：\(\displaystyle \frac{2n}{2n+1}\le\frac{(1+1/n)^n}{e}\le\frac{2n+1}{2n+2}\quad(n\ge1)\)。
+
+\item[第 8 题] 设 \(f(x)\) 在 \((0,+\infty)\) 上三次可导，且 \(\displaystyle\lim_{x\to+\infty}f(x)\) 与 \(\displaystyle\lim_{x\to+\infty}f'''(x)\) 均存在，证明：\(\displaystyle\lim_{x\to+\infty}f'(x)=\lim_{x\to+\infty}f''(x)=\lim_{x\to+\infty}f'''(x)=0\)。
+
+\item[第 9 题] 设 \(f(x)\) 是 \([-1,1]\) 上的连续函数，证明：\(\displaystyle\lim_{\varepsilon\to0^+}\int_{-1}^{1}\frac{\varepsilon f(x)}{\varepsilon^2+x^2}\,dx=\pi f(0)\)。
+
+\item[第 10 题] 设 \(x>0,\ y>0\)，证明：\(xy-e^{x-1}\le y\ln y\)。
+
+\item[第 11 题] 证明：\(\displaystyle\int_0^1(x\ln x)^n\,dx=\frac{(-1)^n n!}{(n+1)^{n+1}}\)，并利用此结论证明：\(\displaystyle\int_0^1x^{-x}\,dx=\sum_{n=1}^{\infty}\frac1{n^n}\)。
+
+\item[第 12 题] 设 \(\{f_n(x)\}\) 是区间 \([a,b]\) 上一致收敛于 \(f\) 的可积函数列。证明：\(f\) 在 \([a,b]\) 上可积，且 \(\displaystyle\int_a^bf(x)\,dx=\lim_{n\to\infty}\int_a^bf_n(x)\,dx\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 在 \(x=0\) 处作 Taylor 展开：\[
+\sin x-\arctan x=\left(-\frac16+\frac13\right)x^3+\left(\frac1{120}-\frac15\right)x^5+O(x^7)=\frac{x^3}{6}-\frac{23x^5}{120}+O(x^7).
+\]
+同理，\[
+\tan x-\arcsin x=\left(\frac13-\frac16\right)x^3+\left(\frac2{15}-\frac3{40}\right)x^5+O(x^7)=\frac{x^3}{6}+\frac{7x^5}{120}+O(x^7).
+\]
+两者首项均为 \(x^3/6\)，故所求极限为 \(\boxed{1}\)。
+
+\item[第 2 题] 函数 \(y\) 为奇函数，且在 0 附近解析，设 \(\displaystyle y=\sum_{m=0}^{\infty}a_mx^{2m+1}\)。求导可得 \(\displaystyle y'=\frac{1}{1-x^2}+\frac{x\arcsin x}{(1-x^2)^{3/2}}\)，因此 \((1-x^2)y'-xy=1\)。代入幂级数，比较常数项得 \(a_0=1\)；比较 \(x^{2m}\) 项（\(m\ge 1\)）得 \((2m+1)a_m-2ma_{m-1}=0\)，故 \(\displaystyle a_m=\prod_{j=1}^{m}\frac{2j}{2j+1}=\frac{2^{2m}(m!)^2}{(2m+1)!}\)。由于 \(2m+1=2023\) 时 \(m=1011\)，有 \(\displaystyle y^{(2023)}(0)=2023!a_{1011}=2^{2022}(1011!)^2\)。
+
+\item[第 3 题] 令 \(S_n=\sum_{k=1}^{n}\sin\frac{k}{n}\sin\frac{k}{n^2}\)。对 \(1\le k\le n\)，有 \(0\le k/n^2\le 1/n\)。由 \(\sin u=u+O(u^3)\)（在此区间上一致），得
+\[
+S_n=\sum_{k=1}^{n}\sin\frac{k}{n}\left(\frac{k}{n^2}+O\left(\frac{k^3}{n^6}\right)\right)
+=\frac1n\sum_{k=1}^{n}\frac{k}{n}\sin\frac{k}{n}+O\left(\sum_{k=1}^{n}\frac{k^3}{n^6}\right).
+\]
+因 \(\sum_{k=1}^{n}k^3=O(n^4)\)，误差为 \(O(n^{-2})\)。主项是 \(x\sin x\) 在 \([0,1]\) 上的黎曼和，因此
+\[
+\lim_{n\to\infty}S_n=\int_0^1x\sin x\,dx=[-x\cos x+\sin x]_0^1=\sin 1-\cos 1.
+\]
+
+\item[第 4 题] 令 \(t=x/y\)，则代入原方程得 \(t^2y^2+y^3=ty^2\)，故非原点处 \(y=t-t^2=t(1-t)\)，进而 \(x=t^2(1-t)\)。当 \(0\le t\le1\) 时，该参数曲线从原点出发并返回原点，围成闭区域。令 \(x=t^2(1-t),\ y=t(1-t)\)，则 \(x'=2t-3t^2,\ y'=1-2t\)，且
+\[
+xy'-yx'=t^2(1-t)(1-2t)-t(1-t)(2t-3t^2)=-t^2(1-t)^2.
+\]
+因此面积为
+\[
+A=\frac12\left|\int_0^1(xy'-yx')\,dt\right|=\frac12\int_0^1t^2(1-t)^2\,dt=\frac12\left(\frac13-\frac12+\frac15\right)=\boxed{\frac1{60}}.
+\]
+
+\item[第 5 题] 令 \(x=r\cos\theta,\ y=r\sin\theta,\ z=r\)。锥面上 \(dS=\sqrt{2}\,r\,dr\,d\theta\)，且 \(xy+yz+zx=r^2(\cos\theta\sin\theta+\sin\theta+\cos\theta)\)。投影区域由 \(r^2\le 2ar\sin\theta\) 给出。若 \(a>0\)，取 \(0\le\theta\le\pi\)；若 \(a<0\)，取 \(\pi\le\theta\le2\pi\)。两种情形径向上限均为 \(2a\sin\theta\)。因此对 \(a\ne0\)，\[I=\frac{\sqrt{2}}{4}(2a)^4\int_{\Theta_a}\sin^4\theta\bigl(\cos\theta\sin\theta+\sin\theta+\cos\theta\bigr)\,d\theta.\]其中含 \(\cos\theta\) 的两项积分均为零，而 \(\int_{\Theta_a}\sin^5\theta\,d\theta=\operatorname{sgn}(a)\frac{16}{15}\)。故 \[I=\operatorname{sgn}(a)\frac{64\sqrt{2}}{15}a^4.\]当 \(a=0\) 时投影区域退化，积分为零。按通常默认的 \(a>0\)，结果为 \(\displaystyle I=\frac{64\sqrt{2}}{15}a^4\)，与所给参考答案一致。
+
+\item[第 6 题] 设
+\[
+F(\alpha)=\int_0^1\frac{\arctan(\alpha x)}{x\sqrt{1-x^2}}\,dx,\qquad 0\le \alpha\le 1.
+\]
+有 \(F(0)=0\)。对被积函数关于 \(\alpha\) 求导，所得函数由 \(1/\sqrt{1-x^2}\) 控制，且该控制函数在 \((0,1)\) 上可积，故可在积分号下求导：
+\[
+F'(\alpha)=\int_0^1\frac{dx}{(1+\alpha^2x^2)\sqrt{1-x^2}}.
+\]
+令 \(x=\sin\theta\)，再令 \(t=\tan\theta\)，得到
+\[
+F'(\alpha)=\int_0^{\pi/2}\frac{d\theta}{1+\alpha^2\sin^2\theta}
+=\int_0^{\infty}\frac{dt}{1+(1+\alpha^2)t^2}
+=\frac{\pi}{2\sqrt{1+\alpha^2}}.
+\]
+因此原积分为
+\[
+F(1)=\int_0^1F'(\alpha)\,d\alpha
+=\frac{\pi}{2}\int_0^1\frac{d\alpha}{\sqrt{1+\alpha^2}}
+=\boxed{\frac{\pi}{2}\ln(1+\sqrt2)}.
+\]
+
+\item[第 7 题] 先证明两个对数估计。对 \(t>0\)，有
+\[
+\ln(1+t)>\frac{2t}{2+t},\qquad
+\ln(1+t)<\frac{t(2+t)}{2(1+t)}.
+\]
+第一式中两边之差在 \(t=0\) 处为零，且
+\[
+\left[\ln(1+t)-\frac{2t}{2+t}\right]'=
+\frac{t^2}{(1+t)(2+t)^2}>0.
+\]
+第二式中右边减左边在 \(t=0\) 处为零，且
+\[
+\left[\frac{t(2+t)}{2(1+t)}-\ln(1+t)\right]'=
+\frac{t^2}{2(1+t)^2}>0.
+\]
+
+令
+\[
+F(x)=x\ln\left(1+\frac1x\right)-1+
+\ln\left(1+\frac1{2x}\right),\qquad x>0.
+\]
+有 \(\lim_{x\to+\infty}F(x)=0\)，并且
+\[
+F'(x)=\ln\left(1+\frac1x\right)-
+\frac{2x^2+2x+1}{x(x+1)(2x+1)}.
+\]
+由第二个对数估计取 \(t=1/x\)，得
+\[
+\ln\left(1+\frac1x\right)<\frac{2x+1}{2x(x+1)},
+\]
+而
+\[
+\frac{2x^2+2x+1}{x(x+1)(2x+1)}-
+\frac{2x+1}{2x(x+1)}
+=\frac1{2x(x+1)(2x+1)}>0.
+\]
+因此 \(F'(x)<0\)。结合 \(F(x)\to0\)（\(x\to+\infty\)），可知对每个 \(x>0\)，\(F(x)>0\)。取 \(x=n\)，得
+\[
+n\ln\left(1+\frac1n\right)-1>
+-\ln\left(1+\frac1{2n}\right),
+\]
+从而
+\[
+\frac{(1+1/n)^n}{e}>\frac1{1+1/(2n)}=
+\frac{2n}{2n+1}.
+\]
+
+再令
+\[
+G(x)=x\ln\left(1+\frac1x\right)-1+
+\ln\left(1+\frac1{2x+1}\right),\qquad x>0.
+\]
+同样有 \(\lim_{x\to+\infty}G(x)=0\)，且
+\[
+G'(x)=\ln\left(1+\frac1x\right)-\frac2{2x+1}.
+\]
+由第一个对数估计取 \(t=1/x\)，得
+\[
+\ln\left(1+\frac1x\right)>\frac2{2x+1},
+\]
+故 \(G'(x)>0\)。由于 \(G\) 递增且极限为零，对每个 \(x>0\) 有 \(G(x)<0\)。取 \(x=n\)，得
+\[
+n\ln\left(1+\frac1n\right)-1<
+-\ln\left(1+\frac1{2n+1}\right),
+\]
+从而
+\[
+\frac{(1+1/n)^n}{e}<\frac1{1+1/(2n+1)}=
+\frac{2n+1}{2n+2}.
+\]
+两边合并即得所证（证明实际得到严格不等式，因而也推出题目中的弱不等式）。
+
+\item[第 8 题] 设 \(\lim_{x\to+\infty}f(x)=L\)，\(\lim_{x\to+\infty}f'''(x)=M\)。
+
+先证 \(M=0\)。若 \(M>0\)，则存在 \(X>0\)，使得对所有 \(x>X\)，有 \(f'''(x)>M/2\)。由中值定理，存在 \(\eta\in(X,x)\)，使
+\[
+f''(x)-f''(X)=f'''(\eta)(x-X)>\frac M2(x-X),
+\]
+故 \(f''(x)\to+\infty\)。于是存在 \(Y\)，使得 \(x>Y\) 时 \(f''(x)>1\)。再由中值定理，\(f'(x)-f'(Y)>x-Y\)，从而 \(f'(x)\to+\infty\)。于是存在 \(Z\)，使得 \(x>Z\) 时 \(f'(x)>1\)，进而 \(f(x)-f(Z)>x-Z\)，这与 \(f(x)\to L\) 矛盾。若 \(M<0\)，则对充分大的 \(x\)，有 \(f'''(x)<M/2<0\)，同理可得 \(f''(x)\to-\infty\)、\(f'(x)\to-\infty\)，最终也与 \(f(x)\to L\) 矛盾。因此 \(M=0\)。
+
+下面证明 \(f''(x)\to0\)。对任意 \(x>0\)，由 Taylor 公式，存在 \(\xi_1\in(x,x+1)\)、\(\xi_2\in(x,x+2)\)，使得
+\[
+\begin{aligned}
+f(x+1)-f(x)&=f'(x)+\frac12f''(x)+\frac16f'''(\xi_1),\\
+f(x+2)-f(x)&=2f'(x)+2f''(x)+\frac43f'''(\xi_2).
+\end{aligned}
+\]
+记 \(A_x=f(x+1)-f(x)\)、\(B_x=f(x+2)-f(x)\)。因为 \(f(x)\to L\)，所以 \(A_x\to0\)、\(B_x\to0\)。两式相减得
+\[
+B_x-2A_x=f''(x)+\frac43f'''(\xi_2)-\frac13f'''(\xi_1).
+\]
+当 \(x\to+\infty\) 时，\(\xi_1,\xi_2\to+\infty\)，且 \(f'''(\xi_i)\to M=0\)，故 \(f''(x)\to0\)。再由第一式
+\[
+f'(x)=A_x-\frac12f''(x)-\frac16f'''(\xi_1)\to0.
+\]
+综上，三个极限均为 \(0\)。
+
+\item[第 9 题] 令
+\[
+I_\varepsilon=\int_{-1}^{1}\frac{\varepsilon f(x)}{\varepsilon^2+x^2}\,dx.
+\]
+分解为常数部分和余项：
+\[
+I_\varepsilon=f(0)\int_{-1}^{1}\frac{\varepsilon}{\varepsilon^2+x^2}\,dx+R_\varepsilon,
+\quad
+R_\varepsilon=\int_{-1}^{1}\frac{\varepsilon[f(x)-f(0)]}{\varepsilon^2+x^2}\,dx.
+\]
+常数部分满足
+\[
+\int_{-1}^{1}\frac{\varepsilon}{\varepsilon^2+x^2}\,dx
+=2\arctan\frac{1}{\varepsilon}\longrightarrow\pi.
+\]
+下面证明余项趋于零。由于 \(f\) 在 \([-1,1]\) 上连续，令
+\[
+M=\max_{x\in[-1,1]}|f(x)-f(0)|<\infty.
+\]
+任取 \(\delta>0\)。由 \(f\) 在 \(0\) 连续，可取 \(\eta\in(0,1)\)，使得当 \(|x|<\eta\) 时，\(|f(x)-f(0)|<\delta\)。于是
+\[
+\begin{aligned}
+|R_\varepsilon|
+&\le \delta\int_{|x|<\eta}\frac{\varepsilon}{\varepsilon^2+x^2}\,dx
++M\int_{\eta\le |x|\le1}\frac{\varepsilon}{\varepsilon^2+x^2}\,dx\\
+&\le \delta\int_{-1}^{1}\frac{\varepsilon}{\varepsilon^2+x^2}\,dx
++M\int_{\eta\le |x|\le1}\frac{\varepsilon}{x^2}\,dx\\
+&\le \pi\delta+\frac{2M\varepsilon}{\eta}.
+\end{aligned}
+\]
+先令 \(\varepsilon\to0^+\)，再令 \(\delta\to0^+\)，得到 \(R_\varepsilon\to0\)。因此
+\[
+\lim_{\varepsilon\to0^+}\int_{-1}^{1}\frac{\varepsilon f(x)}{\varepsilon^2+x^2}\,dx=\pi f(0).
+\]
+
+\item[第 10 题] 由 \(y>0\)，原不等式等价于
+\[
+x\le \frac{e^{x-1}}{y}+\ln y.
+\]
+令 \(u=\frac{e^{x-1}}{y}>0\)，则 \(\ln y=x-1-\ln u\)，故右端为
+\[
+u+\ln y=u+x-1-\ln u.
+\]
+因此只需证明 \(\ln u\le u-1\)。设 \(\phi(u)=u-1-\ln u\)，则 \(\phi'(u)=1-\frac1u\)，所以 \(\phi\) 在 \(u=1\) 处取得最小值 \(0\)。从而 \(\ln u\le u-1\)，原不等式成立。等号当且仅当 \(u=1\)，即 \(y=e^{x-1}\)。
+
+\item[第 11 题] 令 \(x=e^{-t}\)，则 \(\ln x=-t\)、\(dx=-e^{-t}dt\)，并且积分区间由 \(x:0\to1\) 对应为 \(t:+\infty\to0\)。因此
+\[
+\int_0^1(x\ln x)^n\,dx=(-1)^n\int_0^{+\infty}t^ne^{-(n+1)t}\,dt.
+\]
+令 \(u=(n+1)t\)，利用 \(\int_0^{+\infty}u^ne^{-u}\,du=n!\)，得
+\[
+\int_0^1(x\ln x)^n\,dx=\frac{(-1)^n n!}{(n+1)^{n+1}}.
+\]
+在 \(x=0\) 处将 \(x^{-x}\) 按极限连续延拓为 \(1\)。由于 \(0\le -x\ln x\le 1/e\)（端点按连续延拓理解），指数级数在 \([0,1]\) 上一致收敛，故可逐项积分：
+\[
+\begin{aligned}
+\int_0^1x^{-x}\,dx
+&=\int_0^1e^{-x\ln x}\,dx
+=\sum_{n=0}^{\infty}\frac{(-1)^n}{n!}\int_0^1(x\ln x)^n\,dx\\
+&=\sum_{n=0}^{\infty}\frac1{(n+1)^{n+1}}
+=\sum_{m=1}^{\infty}\frac1{m^m}.
+\end{aligned}
+\]
+
+\item[第 12 题] 按 Riemann 可积理解。先证 \(f\) 可积。给定 \(\varepsilon>0\)，由一致收敛可取 \(N\)，使得 \(\displaystyle\sup_{x\in[a,b]}|f(x)-f_N(x)|<\frac{\varepsilon}{3(b-a)}\)。因 \(f_N\) 可积，存在分割 \(P\)，使得 \(U(f_N,P)-L(f_N,P)<\varepsilon/3\)。记 \(\delta=\sup_{x\in[a,b]}|f(x)-f_N(x)|\)。对同一分割，逐小区间比较上、下确界可得
+\[
+U(f,P)\le U(f_N,P)+(b-a)\delta,\qquad L(f,P)\ge L(f_N,P)-(b-a)\delta.
+\]
+故 \(U(f,P)-L(f,P)<\varepsilon\)。由 Riemann 可积判别准则，\(f\) 在 \([a,b]\) 上可积。
+
+再由一致收敛，\(\sup_{x\in[a,b]}|f_n(x)-f(x)|\to0\)。因此
+\[
+\left|\int_a^b f_n(x)\,dx-\int_a^b f(x)\,dx\right|
+\le \int_a^b|f_n(x)-f(x)|\,dx
+\le (b-a)\sup_{x\in[a,b]}|f_n(x)-f(x)|\longrightarrow0.
+\]
+所以 \(\displaystyle\int_a^b f(x)\,dx=\lim_{n\to\infty}\int_a^b f_n(x)\,dx\)。
+\end{description}
+\end{document}

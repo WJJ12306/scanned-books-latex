@@ -1,0 +1,117 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(f(x),g(x)\) 都是数域 \(\Omega\) 上的首一多项式，且满足 \((f^{2024},g^{2025})=(f^{2025},g^{2024})\)。证明：对任意的正整数 \(m,n\)，有 \((f^m,g^n)=(f^n,g^m)\)。
+
+\item[第 2 题] 设 \(V\) 是数域 \(\Omega\) 上的 \(n\) 维向量空间，\(n\ge 2\)。\(\sigma\) 是 \(V\) 上的线性变换。证明：存在 \(V\) 的线性变换 \(\tau\)，使得 \(\dim\sigma(V)=\dim\ker\tau\)，且 \(\sigma\tau=\tau\sigma=0\)。
+
+\item[第 3 题] 设 \(A,B\) 都是 \(n\) 阶实对称矩阵，证明下列陈述 (1) 与 (2) 等价。(1) 对任意正整数 \(m,k\)，都有 \(mA+kB\) 是正定矩阵。(2) \(A,B\) 都是半正定矩阵，且 \(AX=0\) 与 \(BX=0\) 的解空间的交为零空间。
+
+\item[第 4 题] 设 \(V\) 是 \(n\) 维欧氏空间，\(n\ge2\)，\(\sigma\) 是 \(V\) 的对称变换，记 \(L=\{\tau\text{ 是 }V\text{ 的线性变换}\mid\sigma\tau=\tau\sigma\}\)。证明：\(\dim L=n\) 当且仅当 \(\sigma\) 的每个特征子空间都是一维的。
+
+\item[第 5 题] 设 \(V\) 是 \(n\) 维复向量空间，\(n\ge2\)，\(\sigma,\tau\) 是 \(V\) 的线性变换，假设 \(\sigma\) 可对角化，\(\tau\) 是幂零变换，且 \(\sigma\tau=\tau\sigma\)。(1) 证明：\(\sigma\) 与 \(\sigma+\tau\) 的特征多项式相同。(2) 证明：\(\tau\) 与 \(\sigma+\tau\) 的极小多项式的次数相等当且仅当存在复数 \(a\)，使得对任意的 \(u\in V\)，有 \(\sigma(u)=au\)。
+
+\item[第 6 题] 设 \(\alpha,\beta,\gamma,\delta\) 是几何空间中的四个向量，证明：\((\alpha\times\beta)\cdot(\gamma\times\delta)-(\alpha\times\gamma)\cdot(\beta\times\delta)-(\delta\times\alpha)\cdot(\beta\times\gamma)=0\)。
+
+\item[第 7 题] 在空间直角坐标系中，求二次曲面 \(x^2+2xy-3y^2=2z\) 上经过点 \((1,-1,-2)\) 的所有直母线的标准方程。
+
+\item[第 8 题] 在空间直角坐标系中，设单叶双曲面 \(S\) 的一个一般方程为 \(x^2+\frac{y^2}{4}-\frac{z^2}{9}=1\)。证明：存在经过 \(y\) 轴的平面，使得该平面与单叶双曲面 \(S\) 的截线为“长轴长:短轴长\(=\sqrt[3]{3}\) 的椭圆”，并求出所有满足上述条件的平面（写出平面的一般方程即可）。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 在欧几里得整环 \(\Omega[x]\) 中，两个多项式生成的理想由它们的首一最大公因式确定。对任一首一不可约多项式 \(p\)，记 \(a=v_p(f)\)、\(b=v_p(g)\)。题设的理想相等意味着对应首一最大公因式相等，因此
+\[
+\min(2024a,2025b)=\min(2025a,2024b).
+\]
+若 \(a=0\) 或 \(b=0\)，则任意正整数 \(m,n\) 都有 \(\min(ma,nb)=\min(na,mb)=0\)。
+
+现设 \(a,b>0\)。若 \(a<b\)，左边等于 \(2024a\)，而右边两项 \(2025a\) 和 \(2024b\) 都大于 \(2024a\)，矛盾。若 \(a>b\)，右边等于 \(2024b\)，而左边两项 \(2024a\) 和 \(2025b\) 都大于 \(2024b\)，也矛盾。因此 \(a=b\)。
+
+于是对任意正整数 \(m,n\)，若 \(a=b>0\)，则
+\[
+\min(ma,nb)=a\min(m,n)=\min(na,mb).
+\]
+若 \(a=b=0\)，两边也都为零。故对每个首一不可约多项式 \(p\)，其在 \((f^m,g^n)\) 与 \((f^n,g^m)\) 的首一最大公因式中的指数相同。两首一最大公因式相等，从而 \((f^m,g^n)=(f^n,g^m)\)。
+
+\item[第 2 题] 令 \(r=\dim\sigma(V)\)。由秩—零化度公式，\(\dim\ker\sigma=n-r\)。取 \(\sigma(V)\) 的一个补空间 \(W\)，则 \(V=\sigma(V)\oplus W\)，且 \(\dim W=n-r=\dim\ker\sigma\)。因此存在同构 \(\phi:W\to\ker\sigma\)。
+
+对唯一分解为 \(v=u+w\)（其中 \(u\in\sigma(V)\)、\(w\in W\)）的任意 \(v\in V\)，定义 \(\tau(v)=\phi(w)\)。该定义良好且给出线性变换。又因 \(\phi\) 为同构，\(\ker\tau=\sigma(V)\)，故 \(\dim\ker\tau=\dim\sigma(V)\)；同时 \(\operatorname{Im}\tau=\ker\sigma\)。于是 \(\sigma\tau=0\)，并且由 \(\operatorname{Im}\sigma=\sigma(V)=\ker\tau\) 得 \(\tau\sigma=0\)。故所构造的 \(\tau\) 满足题设要求。
+
+\item[第 3 题] 先证 (1) 推出 (2)。任取向量 \(X\)。若 \(X^TAX<0\)，取 \(k=1\)，再令正整数 \(m\) 充分大，则
+\[
+X^T(mA+B)X=mX^TAX+X^TBX<0,
+\]
+与 (1) 矛盾。因此 \(X^TAX\ge 0\) 对所有 \(X\) 成立，即 \(A\) 半正定。同理可得 \(B\) 半正定。若 \(AX=0\) 且 \(BX=0\)，则 \((A+B)X=0\)。由 (1) 取 \(m=k=1\)，可知 \(A+B\) 正定，故 \(X^T(A+B)X=0\) 只能有 \(X=0\)。因此两个零空间的交为零空间。
+
+再证 (2) 推出 (1)。任取正整数 \(m,k\) 和非零向量 \(X\)。由半正定性，\(X^TAX\ge 0\)、\(X^TBX\ge 0\)。若 \(X^T(mA+kB)X=0\)，因 \(m,k>0\)，必有 \(X^TAX=X^TBX=0\)。对称半正定矩阵可正交对角化；由此二次型取值为零可知 \(AX=0\) 且 \(BX=0\)。根据两个零空间的交为零空间，得到 \(X=0\)，矛盾。因此对每个非零 \(X\)，都有 \(X^T(mA+kB)X>0\)，即 \(mA+kB\) 正定。故 (1) 与 (2) 等价。
+
+\item[第 4 题] 由谱定理，存在互异特征值 \(\lambda_1,\ldots,\lambda_s\)，使得 \(V=V_{\lambda_1}\oplus\cdots\oplus V_{\lambda_s}\)，且这些特征子空间两两正交。记 \(d_i=\dim V_{\lambda_i}\)，则 \(\sum_{i=1}^s d_i=n\)。若 \(\tau\in L\)，对任意 \(v\in V_{\lambda_i}\)，有 \(\sigma(\tau v)=\tau(\sigma v)=\lambda_i\tau v\)，故 \(\tau v\in V_{\lambda_i}\)。反之，任何分别保持各 \(V_{\lambda_i}\) 的线性变换都与 \(\sigma\) 交换，因为 \(\sigma\) 在 \(V_{\lambda_i}\) 上是数乘 \(\lambda_i\)。因此 \(L\) 恰由各特征子空间上的任意线性变换组成，且 \(\dim L=\sum_{i=1}^s d_i^2\)。于是 \(\dim L-n=\sum_{i=1}^s(d_i^2-d_i)=\sum_{i=1}^s d_i(d_i-1)\ge0\)，等号当且仅当每个正整数 \(d_i=1\)。故 \(\dim L=n\) 当且仅当 \(\sigma\) 的每个特征子空间都是一维的。
+
+\item[第 5 题] 设 \(\sigma\) 的互异特征值为 \(\lambda_1,\ldots,\lambda_r\)，相应特征子空间为 \(V_i=V_{\lambda_i}\)。因 \(\sigma\tau=\tau\sigma\)，每个 \(V_i\) 在 \(\tau\) 下不变。记 \(\tau_i=\tau|_{V_i}\)，则每个 \(\tau_i\) 幂零。
+
+
+(1) 在 \(V_i\) 上，\((\sigma+\tau)|_{V_i}=\lambda_iI+\tau_i\)。幂零变换 \(\tau_i\) 的特征值全为 \(0\)，故 \(\lambda_iI+\tau_i\) 的特征多项式为 \((x-\lambda_i)^{\dim V_i}\)。由直和分解，
+\[
+\chi_{\sigma+\tau}(x)=\prod_{i=1}^r(x-\lambda_i)^{\dim V_i}=\chi_\sigma(x).
+\]
+
+
+(2) 令 \(q_i\) 为 \(\tau_i\) 的幂零指数；若 \(\tau_i=0\)，取 \(q_i=1\)。由于 \(V=\bigoplus_iV_i\)，有
+\[
+m_\tau(x)=x^{\max_i q_i},\qquad \deg m_\tau=\max_i q_i.
+\]
+在 \(V_i\) 上，\(\lambda_iI+\tau_i\) 的极小多项式为 \((x-\lambda_i)^{q_i}\)。各 \(\lambda_i\) 互异，故这些因子两两互素，从而
+\[
+m_{\sigma+\tau}(x)=\prod_{i=1}^r(x-\lambda_i)^{q_i},\qquad \deg m_{\sigma+\tau}=\sum_{i=1}^r q_i.
+\]
+由于每个 \(q_i\ge1\)，\(\sum_iq_i=\max_iq_i\) 当且仅当 \(r=1\)。而 \(\sigma\) 可对角化，且只有一个特征值当且仅当 \(\sigma=aI\) 对某个 \(a\in\mathbb C\)。因此，若两极小多项式次数相等，就有 \(\sigma=aI\)。反之，若 \(\sigma=aI\)，则 \(m_{\sigma+\tau}(x)=m_\tau(x-a)\)，两者次数相等。故所证等价成立。
+
+\item[第 6 题] 由 Lagrange 恒等式
+\[
+(u\times v)\cdot(w\times z)=(u,w)(v,z)-(u,z)(v,w)
+\]
+分别计算三个内积，题中左端等于
+\[
+\begin{aligned}
+&(\alpha,\gamma)(\beta,\delta)-(\alpha,\delta)(\beta,\gamma)\\
+&\quad-\bigl((\alpha,\beta)(\gamma,\delta)-(\alpha,\delta)(\gamma,\beta)\bigr)\\
+&\quad-\bigl((\delta,\beta)(\alpha,\gamma)-(\delta,\gamma)(\alpha,\beta)\bigr).
+\end{aligned}
+\]
+利用内积的对称性，首项与最后一行中的第一项相消，其余各项也两两相消，故该式等于 \(0\)，结论成立。
+
+\item[第 7 题] 设直线方向向量为 \((l,m,n)\)，参数方程为 \(x=1+lt,\ y=-1+mt,\ z=-2+nt\)。代入曲面方程并比较 \(t\) 的系数，得
+\[
+l^2+2lm-3m^2=0,\qquad 8m-2n=0.
+\]
+即 \((l-m)(l+3m)=0\)，且 \(n=4m\)。若 \(m=0\)，则 \(l=n=0\)，不是方向向量，故可令 \(m=1\)。于是方向向量为 \((1,1,4)\) 或 \((-3,1,4)\)。所求两条直母线为
+\[
+\frac{x-1}{1}=\frac{y+1}{1}=\frac{z+2}{4},\qquad
+\frac{x-1}{-3}=\frac{y+1}{1}=\frac{z+2}{4}.
+\]
+
+\item[第 8 题] 设 \(\rho=\sqrt[3]{3}\)。经过 \(y\) 轴的平面可写成 \(z=qx\)，或取特例 \(x=0\)。当 \(x=0\) 时，截线满足 \(\frac{y^2}{4}-\frac{z^2}{9}=1\)，不是椭圆。
+
+对于平面 \(z=qx\)，代入双曲面方程得 \((1-\frac{q^2}{9})x^2+\frac{y^2}{4}=1\)。在该平面内，令 \(u=\sqrt{1+q^2}\,x\)，则 \((u,y)\) 是正交坐标，截线方程为 \(\frac{1-q^2/9}{1+q^2}u^2+\frac{y^2}{4}=1\)。因此截线为椭圆当且仅当 \(q^2<9\)，其两个半轴长的平方为 \(A^2=\frac{1+q^2}{1-q^2/9}\) 和 \(B^2=4\)。
+
+长轴长与短轴长之比为 \(\rho>1\)，故可能分别满足 \(A^2/B^2=\rho^2\) 或 \(B^2/A^2=\rho^2\)。解得
+\[q^2=\frac{9(4\rho^2-1)}{4\rho^2+9}\quad\text{或}\quad q^2=\frac{9(4-\rho^2)}{9\rho^2+4}.\]
+由于 \(1<\rho^2<4\)，这两个值均在 \((0,9)\) 内，且均给出椭圆截线。因此全部平面为
+\[z\mp3\sqrt{\frac{4\rho^2-1}{4\rho^2+9}}\,x=0,\qquad z\mp3\sqrt{\frac{4-\rho^2}{9\rho^2+4}}\,x=0,\quad \rho=\sqrt[3]{3}.\]
+共四个平面，故所求存在性也得证。
+\end{description}
+\end{document}

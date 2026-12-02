@@ -1,0 +1,121 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 厦门大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{n\to\infty}\frac{1\cdot1!+2\cdot2!+\cdots+n\cdot n!}{(n+1)!}\)。
+
+\item[第 2 题] 函数 \(f(x)\) 在 \([0,1]\) 上有二阶连续导数，且 \(f(0)=f(1)=0\)，当 \(x\in(0,1)\) 时，\(f(x)\ne0\)。证明：\(\displaystyle \int_0^1\left|\frac{f''(x)}{f(x)}\right|\,dx\ge4\)。
+
+\item[第 3 题] 已知无穷积分 \(\displaystyle\int_a^{+\infty}f(x)\,dx\) 收敛，且 \(f(x)\) 单调。证明：\(\displaystyle\lim_{x\to+\infty}xf(x)=0\)。
+
+\item[第 4 题] 求二元函数 \(f(x,y)=x^2+y^2-12x+16y\) 在 \(D=\{(x,y):x^2+y^2\le25\}\) 上的最值。
+
+\item[第 5 题] 设 \(K\) 是 \(n\) 维欧氏空间 \(\mathbb R^n\) 上的有界非空闭子集，且 \(K\subseteq\displaystyle\bigcup_{k=1}^{\infty}U_k\)，其中 \(U_k\) 为开集。证明：存在 \(\varepsilon>0\)，对于任意的 \(x\in K\)，以 \(x\) 为中心、\(\varepsilon\) 为半径的开球 \(B(x,\varepsilon)\) 包含于某个 \(U_k\) 中。
+
+\item[第 6 题] 解答如下问题：1. 将 \(f(x)=\begin{cases}-\dfrac{\pi}{4},&x\in[-\pi,0),\\[2pt]\dfrac{\pi}{4},&x\in[0,\pi)\end{cases}\) 展开成傅里叶级数。2. 求 \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}\)。
+
+\item[第 7 题] 设 \(f(x)\) 有连续导数，且 \(f(0)=0\)。求极限：\(\displaystyle\lim_{t\to0}\frac{1}{\pi t^4}\iiint_{x^2+y^2+z^2\le t^2}f\!\left(\sqrt{x^2+y^2+z^2}\right)\,dx\,dy\,dz\)。
+
+\item[第 8 题] 计算曲线积分 \(\displaystyle\int_L x\ln(x^2+y^2-1)\,dx+y\ln(x^2+y^2-1)\,dy\)。其中 \(L\) 为从 \((2,0)\) 到 \((0,2)\) 的光滑曲线。说明：按曲线 \(L\) 位于积分有定义的区域 \(x^2+y^2>1\) 中理解。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对每个 \(k\)，有 \(k\cdot k!=((k+1)-1)k!=(k+1)!-k!\)。因此分子裂项相消：\[1\cdot1!+2\cdot2!+\cdots+n\cdot n!=(2!-1!)+(3!-2!)+\cdots+((n+1)!-n!)=(n+1)!-1.\]于是原式为 \(\frac{(n+1)!-1}{(n+1)!}=1-\frac{1}{(n+1)!}\)，当 \(n\to\infty\) 时趋于 \(1\)。故所求极限为 \(1\)。
+
+\item[第 2 题] 由连续性及区间 \((0,1)\) 内无零点，\(f\) 在该区间恒正或恒负。将 \(f\) 替换为 \(-f\) 不改变被积函数，故可设 \(f>0\)。令 \(M=\max_{[0,1]}f>0\)，在某个 \(c\in(0,1)\) 处取到最大值，于是 \(f(c)=M\)、\(f'(c)=0\)。记 \(q(x)=\left|f''(x)/f(x)\right|\)（\(0<x<1\)）。若积分发散，结论显然；以下设其有限。
+由微积分基本定理及交换积分次序，
+\[
+M=\int_0^c f'(s)\,ds=-\int_0^c t f''(t)\,dt
+\le \int_0^c t q(t)f(t)\,dt
+\le cM\int_0^c q(t)\,dt.
+\]
+因此 \(\int_0^c q(t)\,dt\ge 1/c\)。同理，利用 \(f'(c)=0\) 及 \(f(1)=0\)，
+\[
+M=-\int_c^1(1-t)f''(t)\,dt
+\le \int_c^1(1-t)q(t)f(t)\,dt
+\le (1-c)M\int_c^1 q(t)\,dt,
+\]
+故 \(\int_c^1q(t)\,dt\ge 1/(1-c)\)。于是
+\[
+\int_0^1q(t)\,dt\ge \frac1c+\frac1{1-c}=\frac1{c(1-c)}\ge4,
+\]
+因为 \(c(1-c)\le1/4\)。证毕。
+
+\item[第 3 题] 由于 \(f\) 单调，\(\lim_{x\to+\infty}f(x)\) 在扩充实数范围内存在。若该极限不为零，则 \(|f(x)|\) 从某处起有正下界；且 \(f\) 从某处起符号固定，故 \(\int_a^{+\infty}f(x)\,dx\) 发散，与题设矛盾。因此 \(f(x)\to0\)。
+
+由单调性及极限为零，\(f\) 在充分远处符号固定，且 \(|f(x)|\) 单调递减。取 \(x\) 充分大，使 \([x/2,x]\) 落在该尾部上。对任意 \(t\in[x/2,x]\)，有 \(|f(t)|\ge |f(x)|\)，从而
+\[\frac{x}{2}|f(x)|\le \int_{x/2}^{x}|f(t)|\,dt.\]
+尾部符号固定且原广义积分收敛，所以 \(\int^{+\infty}|f(t)|\,dt\) 收敛，进而右端趋于零。故 \(x|f(x)|\to0\)，即 \(\lim_{x\to+\infty}xf(x)=0\)。
+
+\item[第 4 题] 配方得
+\[
+f(x,y)=(x-6)^2+(y+8)^2-100.
+\]
+令 \(A=(6,-8)\)、\(P=(x,y)\)。条件为 \(|P|\le 5\)，且 \(|A|=10\)，故由三角不等式及反三角不等式，
+\[
+5=|A|-|P|\le |A-P|\le |A|+|P|\le 15.
+\]
+最短距离 \(5\) 在 \(P=(3,-4)\) 处取得，最长距离 \(15\) 在 \(P=(-3,4)\) 处取得。因此
+\[
+f_{\min}=5^2-100=-75,\qquad f_{\max}=15^2-100=125.
+\]
+最小值在 \((3,-4)\) 处取得，最大值在 \((-3,4)\) 处取得。
+
+\item[第 5 题] 由 Heine–Borel 定理，\(K\) 是紧集。反设不存在所求的 \(\varepsilon>0\)。则对每个正整数 \(m\)，存在 \(x_m\in K\)，使得 \(B(x_m,1/m)\) 不包含于任何一个 \(U_k\) 中。
+
+由紧性，序列 \(\{x_m\}\) 有收敛子列 \(x_{m_j}\to x_*\in K\)。因为 \(\{U_k\}\) 覆盖 \(K\)，存在 \(k_0\) 使得 \(x_*\in U_{k_0}\)。由 \(U_{k_0}\) 的开性，存在 \(r>0\)，使得 \(B(x_*,r)\subset U_{k_0}\)。当 \(j\) 充分大时，\(|x_{m_j}-x_*|<r/2\) 且 \(1/m_j<r/2\)。于是对任意 \(y\in B(x_{m_j},1/m_j)\)，
+\[
+|y-x_*|\le |y-x_{m_j}|+|x_{m_j}-x_*|<r,
+\]
+故 \(B(x_{m_j},1/m_j)\subset B(x_*,r)\subset U_{k_0}\)，这与 \(x_{m_j}\) 的选取矛盾。因此存在所求的 \(\varepsilon>0\)。
+
+\item[第 6 题] 1. 在一个周期内，除有限个跳跃点的取值外，\(f\)为奇函数，故 \(a_0=a_n=0\)。对 \(n\ge1\)，
+\[
+b_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin(nx)\,dx
+=\frac{2}{\pi}\int_0^{\pi}\frac{\pi}{4}\sin(nx)\,dx
+=\frac{1-(-1)^n}{2n}.
+\]
+因此偶数项系数为0，奇数项系数为 \(1/n\)，所以
+\[
+f(x)\sim\sum_{m=1}^{\infty}\frac{\sin((2m-1)x)}{2m-1}
+=\sin x+\frac{\sin 3x}{3}+\frac{\sin 5x}{5}+\cdots.
+\]
+在连续点处级数收敛到 \(f(x)\)；在跳跃点 \(x\in\pi\mathbb Z\) 处，收敛到左右极限的平均值0。
+
+
+2. 由 Parseval 等式，
+\[
+\frac{1}{\pi}\int_{-\pi}^{\pi}f^2(x)\,dx
+=\sum_{n=1}^{\infty}b_n^2.
+\]
+左边为 \(\frac{1}{\pi}\cdot 2\pi\cdot(\frac{\pi}{4})^2=\frac{\pi^2}{8}\)，右边为 \(\sum_{m=1}^{\infty}\frac{1}{(2m-1)^2}\)。因此
+\[
+\boxed{\displaystyle\sum_{m=1}^{\infty}\frac{1}{(2m-1)^2}=\frac{\pi^2}{8}}.
+\]
+
+\item[第 7 题] 令 \(r=\sqrt{x^2+y^2+z^2}\)。由球坐标，\(\displaystyle\iiint_{x^2+y^2+z^2\le t^2}f(r)\,dV=4\pi\int_0^{|t|}f(r)r^2\,dr\)。令 \(s=|t|\)，则原极限化为 \(\displaystyle\lim_{s\to0^+}\frac4{s^4}\int_0^s f(r)r^2\,dr\)。由 \(f(0)=0\) 及 \(f\) 在0处可导，\(f(r)=f'(0)r+o(r)\)，故 \(\displaystyle\int_0^s f(r)r^2\,dr=\frac{f'(0)}4s^4+o(s^4)\)。因此所求极限为 \(\boxed{f'(0)}\)。
+
+\item[第 8 题] 令 \(s=x^2+y^2-1\)。沿 \(L\) 有 \(s>0\)，且 \(ds=2x\,dx+2y\,dy\)，因此
+\[
+x\ln(x^2+y^2-1)\,dx+y\ln(x^2+y^2-1)\,dy=\frac12\ln s\,ds.
+\]
+取 \(\Phi(s)=\frac12(s\ln s-s)\)，则 \(\Phi'(s)=\frac12\ln s\)，故被积微分形式为 \(d\Phi(s)\)。起点和终点处均有 \(s=3\)，于是
+\[
+\int_L d\Phi(s)=\Phi(3)-\Phi(3)=0.
+\]
+所求曲线积分为 \(\boxed{0}\)。
+\end{description}
+\end{document}

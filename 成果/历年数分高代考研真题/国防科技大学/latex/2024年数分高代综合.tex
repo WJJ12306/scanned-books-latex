@@ -1,0 +1,62 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 国防科技大学 2024 · 数分高代综合}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 给定两正数 $a_1,b_1$，且 $a_1>b_1$。作其等差中项 $a_2=\frac{a_1+b_1}{2}$ 与等比中项 $b_2=\sqrt{a_1b_1}$。一般地定义 $a_{n+1}=\frac{a_n+b_n}{2},\quad b_{n+1}=\sqrt{a_nb_n},\quad n=1,2,\ldots$。证明：$\lim_{n\to\infty}a_n$ 与 $\lim_{n\to\infty}b_n$ 存在且相等。
+
+\item[第 2 题] 设 $\sum_{n=1}^{\infty}a_n$ 为发散的非负项级数，且 $a_1>0$。令 $S_n=\sum_{k=1}^{n}a_k$。证明：$\sum_{n=1}^{\infty}\frac{a_n}{S_n^2}$ 收敛。
+
+\item[第 3 题] 证明：当 $0<\varepsilon<1$ 时，方程 $y=x-\varepsilon\sin x$ 可以唯一确定一个函数 $x=f(y)$，它是定义在 $(-\infty,+\infty)$ 上的严格单调递增函数。
+
+\item[第 4 题] 证明：当 $a>0$ 时，含参量反常积分 $\int_0^{+\infty}xe^{-xy}\,dy$ 在 $[a,+\infty)$ 上一致收敛，但在 $(0,+\infty)$ 上不一致收敛。
+
+\item[第 5 题] 设函数 $f(x)$ 在 $(0,1]$ 内连续且可导，并且 $\lim_{x\to0^+}\sqrt{x}\,f'(x)=a$。证明：$f(x)$ 在 $(0,1]$ 内一致连续。
+
+\item[第 6 题] 设 $n$ 阶实方阵 $A$ 满足 $A^3=A$。证明：若对于任意实向量 $\alpha$，均有 $\alpha^TA^TA\alpha\le\alpha^T\alpha$，则 $A$ 是实对称矩阵。
+
+\item[第 7 题] 设 $A,B$ 为 $n$ 阶矩阵。证明：(1) 若 $AB=O$，则 $r(A)+r(B)\le n$。(2) 若底域的特征不为 $2$ 且 $A^2=E$，则 $r(A+E)+r(A-E)=n$。
+
+\item[第 8 题] 设 $A$ 为复方阵，$p(x)$ 为 $E-\overline{A}A$ 的特征多项式，其中 $\overline{A}$ 是 $A$ 的共轭矩阵。证明：$p(x)$ 必为实系数多项式。
+
+\item[第 9 题] 一质点在变力 $\mathbf F=(xy+e^{-x}\cos y,\ x^2+e^{-x}\sin y)$ 的作用下，从原点沿抛物线 $y=x^2$ 运动到点 $A(1,1)$，再沿直线运动到点 $B(0,2)$，求该过程中变力所做的功。
+
+\item[第 10 题] 当 $a,b$ 满足何条件时，方程组有解？有解的情况下，求出全部解：\[\begin{cases}ax_1+x_2+x_3=4,\\x_1+bx_2+x_3=3,\\x_1+2bx_2+x_3=4.\end{cases}\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由算术平均数不小于几何平均数，$a_{n+1}\ge b_{n+1}$。若 $a_n\ge b_n>0$，则 $a_{n+1}\le a_n$ 且 $b_{n+1}\ge b_n$。归纳得 $a_1\ge a_2\ge\cdots\ge a_n\ge b_n\ge\cdots\ge b_2\ge b_1>0$。故两列分别单调有界，设极限为 $A,B$，则 $A\ge B$。对递推式取极限得 $A=\frac{A+B}{2}$，故 $A=B$。
+
+\item[第 2 题] 因为 $a_n\ge0$ 且 $\sum a_n$ 发散，$S_n\to+\infty$；又 $a_1>0$，故 $S_n>0$。对 $n\ge2$，$a_n=S_n-S_{n-1}$，且 $S_n\ge S_{n-1}>0$，所以 $\frac{a_n}{S_n^2}\le\frac{S_n-S_{n-1}}{S_{n-1}S_n}=\frac1{S_{n-1}}-\frac1{S_n}$. 因此对 $N\ge2$，$\sum_{n=2}^{N}\frac{a_n}{S_n^2}\le\frac1{S_1}-\frac1{S_N}<\frac1{S_1}$。加上首项后部分和有界；该级数为非负项级数，故收敛。
+
+\item[第 3 题] 令 $\varphi(x)=x-\varepsilon\sin x$，则 $\varphi'(x)=1-\varepsilon\cos x\ge1-\varepsilon>0$，故 $\varphi$ 严格递增。又 $|\varepsilon\sin x|\le\varepsilon$，从而 $x-\varepsilon\le\varphi(x)\le x+\varepsilon$，故 $\varphi(x)\to+\infty$（$x\to+\infty$），且 $\varphi(x)\to-\infty$（$x\to-\infty$）。由连续性及严格单调性，$\varphi:\mathbb R\to\mathbb R$ 为一一对应，故每个 $y\in\mathbb R$ 唯一对应一个 $x=f(y)$。若 $y_1<y_2$，令 $x_i=f(y_i)$；若 $x_1\ge x_2$，严格递增性给出 $y_1=\varphi(x_1)\ge\varphi(x_2)=y_2$，矛盾。因此 $f(y_1)<f(y_2)$，$f$ 严格递增。
+
+\item[第 4 题] 把 $x$ 看作参数、$y$ 为积分变量。对固定 $x>0$，$\int_R^{+\infty}xe^{-xy}\,dy=e^{-xR}$。在 $[a,+\infty)$ 上，尾积分上确界为 $\sup_{x\ge a}e^{-xR}=e^{-aR}\to0$（$R\to+\infty$），由 Cauchy 一致收敛准则，反常积分一致收敛。在 $(0,+\infty)$ 上，对任意 $R>0$，$\sup_{x>0}e^{-xR}=1$，尾积分上确界不趋于 $0$，故不一致收敛。
+
+\item[第 5 题] 由 $\sqrt{x}f'(x)\to a$，存在 $\delta_0\in(0,1)$ 及 $M>0$，使得 $0<x\le\delta_0$ 时 $|f'(x)|\le M/\sqrt{x}$。若 $0<x<y\le\delta_0$，由 Newton–Leibniz 公式，$|f(y)-f(x)|\le M\int_x^y\frac{dt}{\sqrt t}=2M(\sqrt y-\sqrt x)\le2M\sqrt{y-x}$，故 $f$ 在 $(0,\delta_0]$ 上一致连续。另一方面，$f$ 在紧区间 $[\delta_0/2,1]$ 上连续，故一致连续。取两区间对应的连续性尺度及 $\delta_0/2$ 的最小值；任意足够接近的 $x,y\in(0,1]$，若二者均不超过 $\delta_0$ 用第一项估计，若至少一个大于 $\delta_0$，则二者均属于 $[\delta_0/2,1]$，用第二项估计。因此 $f$ 在 $(0,1]$ 上一致连续。
+
+\item[第 6 题] 题设不等式等价于 $\|A\alpha\|\le\|\alpha\|$。令 $P=A^2$，由 $A^3=A$ 得 $P^2=P$，且 $\|P\alpha\|=\|A(A\alpha)\|\le\|A\alpha\|\le\|\alpha\|$。若 $u\in\operatorname{Im}P$、$v\in\ker P$，则对任意实数 $t$，$P(u+tv)=u$，故 $\|u\|\le\|u+tv\|$。平方并利用对所有 $t$ 成立，得 $\langle u,v\rangle=0$，所以 $\operatorname{Im}P\perp\ker P$，$P$ 为正交投影，特别地 $P^T=P$。令 $R=\operatorname{Im}P$。在 $R$ 上，$A^2=P=I_R$；并且对 $u\in R$，$\|Au\|\le\|u\|=\|A^2u\|\le\|Au\|$，故 $A$ 在 $R$ 上保持范数。结合 $A^2=I_R$，其在 $R$ 上为正交变换且逆等于自身，故在 $R$ 上对称。又 $A=AP$，因为 $AP=A^3=A$，所以 $A$ 在 $\ker P=R^\perp$ 上为零。于是相对于正交分解 $\mathbb R^n=R\oplus R^\perp$，$A$ 为对称块与零块组成的分块矩阵，故 $A^T=A$。
+
+\item[第 7 题] (1) 由 $AB=O$，对任意向量 $x$ 有 $A(Bx)=0$，故 $\operatorname{Im}B\subseteq\ker A$。于是 $r(B)\le\dim\ker A=n-r(A)$，即 $r(A)+r(B)\le n$。
+
+(2) 由 $A^2=E$，有 $(A+E)(A-E)=O$，由(1)得 $r(A+E)+r(A-E)\le n$。另一方面，对任意 $x$，$x=\frac12(A+E)x-\frac12(A-E)x$，故两个像空间之和为全空间，从而 $r(A+E)+r(A-E)\ge n$。因此 $r(A+E)+r(A-E)=n$。
+
+\item[第 8 题] 令 $p(x)=\det\bigl(xE-(E-\overline{A}A)\bigr)$。对系数取共轭得 $\overline{p(x)}=\det\bigl(xE-(E-A\overline{A})\bigr)$。矩阵乘积 $AB$ 与 $BA$ 有相同特征多项式，取 $B=\overline A,C=A$，可知 $\overline A A$ 与 $A\overline A$ 有相同特征多项式，故 $E-\overline A A$ 与 $E-A\overline A$ 也有相同特征多项式。因此 $\overline{p(x)}=p(x)$。多项式等于自身的共轭多项式，故各系数均为实数。
+
+\item[第 9 题] 令 $P(x,y)=xy+e^{-x}\cos y$，$Q(x,y)=x^2+e^{-x}\sin y$，功为 $W=\int_C P\,dx+Q\,dy$。第一段取 $y=x^2$、$0\le x\le1$，则 $dy=2x\,dx$，故 $W_1=\int_0^1[3x^3+e^{-x}(\cos(x^2)+2x\sin(x^2))]dx=\frac34+[-e^{-x}\cos(x^2)]_0^1=\frac74-e^{-1}\cos1$。第二段为 $y=2-x$，$x$ 从 $1$ 到 $0$，且 $dy=-dx$，故 $W_2=\int_1^0(2x-2x^2+e^{-x}[\cos(2-x)-\sin(2-x)])dx=-\frac13+e^{-1}\cos1-\cos2$。因此 $W=W_1+W_2=\frac{17}{12}-\cos2$。
+
+\item[第 10 题] 第三个方程减去第二个方程得 $bx_2=1$。若 $b=0$，无解；若 $b\ne0$，则 $x_2=1/b$，且由第二个方程 $x_1+x_3=2$。第一个方程给出 $ax_1+x_3=4-1/b$，相减得 $(a-1)x_1=2-1/b=(2b-1)/b$。若 $a\ne1$，解唯一：$x_1=\frac{2b-1}{b(a-1)}$，$x_2=\frac1b$，$x_3=2-\frac{2b-1}{b(a-1)}$。若 $a=1$，须有 $2-1/b=0$，即 $b=1/2$；此时全部解为 $x_1=t,\ x_2=2,\ x_3=2-t$，$t\in\mathbb R$。若 $a=1,b\ne1/2$，无解。因此有解当且仅当 $b\ne0,a\ne1$，或 $a=1,b=1/2$；解如上。
+\end{description}
+\end{document}

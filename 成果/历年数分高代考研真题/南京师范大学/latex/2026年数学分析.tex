@@ -1,0 +1,232 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{n\to\infty}\left[\frac{1}{(n+1)(1+\frac1n)}+\frac{1}{(n+\frac12)(1+\frac2n)}+\cdots+\frac{1}{(n+\frac1n)(1+\frac nn)}\right]\)。
+
+\item[第 2 题] 求积分：\(\displaystyle \int_0^\pi\frac{x\sin x}{4\cos^2x+3\sin^2x}\,dx\)。
+
+\item[第 3 题] 求重积分 \(\displaystyle \iint_D f(x,y)\,dx\,dy\)，其中 \(\displaystyle f(x,y)=\begin{cases}y,&y\le e^x,\\x,&y>e^x,\end{cases}\quad D=[0,1]\times[0,e]\)。
+
+\item[第 4 题] 求由 \(y^2=2x\)、\(y^2=4x\)、\(y=x\)、\(y=2x\)、\(z=0\)、\(z=xy\) 围成区域的体积。
+
+\item[第 5 题] 设 \(f(x,y)=x^y\ln(xy)\)，求 \(f(x,y)\) 在 \((1,1)\) 处的二阶 Taylor 公式。
+
+\item[第 6 题] 设 \(f(x)\) 在 \([0,2]\) 上恒正连续，\(\displaystyle a_n=\int_0^2x^nf(x)\,dx\)。求幂级数 \(\displaystyle \sum_{n=0}^{\infty}a_nx^n\) 的收敛域。
+
+\item[第 7 题] 设 \(\displaystyle f(x,y)=\begin{cases}\frac{\sin(xy)}y,&y\ne0,\\0,&y=0.\end{cases}\) 判断 \(f\) 在原点 \((0,0)\) 处是否连续、可微，方向导数是否存在。
+
+\item[第 8 题] 求曲线积分 \(\displaystyle \oint_L\frac{x\,dy-y\,dx}{4x^2+y^2}\)，其中 \(L:(x-1)^2+y^2=4\)，取逆时针方向。
+
+\item[第 9 题] 求曲面积分 \(\displaystyle \iint_\Sigma\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{\sqrt{(x^2+y^2+z^2)^3}}\)，其中 \(\Sigma\) 为 \(\displaystyle 1-\frac z9=\frac{(x-1)^2}{4}+\frac{(y-2)^2}{9}\) 在 \(xOy\) 平面上方的部分，取上侧。
+
+\item[第 10 题] 证明：\(f(x)\) 在有界区间 \(I\) 上一致连续的充要条件是对任意 \(I\) 中的 Cauchy 列 \(\{a_n\}\)，\(\{f(a_n)\}\) 也是 Cauchy 列。
+
+\item[第 11 题] 已知点 \(P_0(x_0,y_0,z_0)\) 满足方程 \(e^{-xy}+2z-e^z=0\)。添加一个充分条件，使得 \(P_0\) 附近确定一个隐函数 \(z=z(x,y)\)，并问这个隐函数有没有极大值或极小值。
+
+\item[第 12 题] 设 \(f(x)\) 在 \([-1,1]\) 上二阶可导，且 \(f(0)=f'(0)=0,\ f(-1)=-1,\ f(1)=1\)。1. 证明：存在 \(\xi\in(-1,1)\)，使得 \(|f''(\xi)|<2\)。2. 证明：存在 \(\eta\in(-1,1)\)，使得 \(|f''(\eta)|>2\)。
+
+\item[第 13 题] 设 \(\displaystyle I(y)=\int_0^{+\infty}\frac{\sin^3x}{x^y}\,dx\)。1. 求 \(I(y)\) 的收敛域。2. 判断 \(I(y)\) 在收敛域上是否一致收敛。3. 求 \(I(3)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令原和为 \(S_n\)。第 \(k\) 项可写为
+\[
+\frac{1}{(n+\frac1k)(1+\frac kn)}=\frac1n\cdot\frac{1}{1+\frac kn}\cdot\frac{1}{1+\frac1{nk}},\qquad 1\le k\le n.
+\]
+因此
+\[
+S_n=\frac1n\sum_{k=1}^n\frac{1}{1+\frac kn}\cdot\frac{1}{1+\frac1{nk}}.
+\]
+利用 \(0<1-(1+\frac1{nk})^{-1}\le\frac1{nk}\)，得
+\[
+\left|S_n-\frac1n\sum_{k=1}^n\frac{1}{1+\frac kn}\right|
+\le\frac1n\sum_{k=1}^n\frac1{nk}
+=\frac{H_n}{n^2}\le\frac{1+\ln n}{n^2}\longrightarrow0.
+\]
+而右侧的和是黎曼和，故
+\[
+\frac1n\sum_{k=1}^n\frac{1}{1+\frac kn}\longrightarrow\int_0^1\frac{dx}{1+x}=\ln 2.
+\]
+所以所求极限为 \(\boxed{\ln 2}\)。
+
+\item[第 2 题] 令 \(g(x)=\dfrac{\sin x}{4\cos^2x+3\sin^2x}\)，则 \(g(\pi-x)=g(x)\)。设所求积分为 \(I\)，作代换 \(x\mapsto\pi-x\)，得 \(I=\int_0^\pi(\pi-x)g(x)\,dx\)。与原式相加可得
+\[
+2I=\pi\int_0^\pi g(x)\,dx.
+\]
+令 \(t=\cos x\)，则
+\[
+\int_0^\pi g(x)\,dx=\int_{-1}^1\frac{dt}{4t^2+3(1-t^2)}=\int_{-1}^1\frac{dt}{t^2+3}=\frac{2}{\sqrt3}\arctan\frac1{\sqrt3}=\frac{\pi}{3\sqrt3}.
+\]
+因此
+\[
+I=\frac{\pi}{2}\cdot\frac{\pi}{3\sqrt3}=\boxed{\frac{\pi^2}{6\sqrt3}}.
+\]
+
+\item[第 3 题] 对 \(0\le x\le1\)，有 \(1\le e^x\le e\)，故按曲线 \(y=e^x\) 分割积分区域：
+\[
+\iint_D f(x,y)\,dx\,dy=\int_0^1\left(\int_0^{e^x}y\,dy+\int_{e^x}^e x\,dy\right)dx
+=\int_0^1\left(\frac12e^{2x}+ex-xe^x\right)dx.
+\]
+其中
+\[
+\int_0^1\frac12e^{2x}\,dx=\frac{e^2-1}{4},\qquad \int_0^1ex\,dx=\frac e2,\qquad \int_0^1xe^x\,dx=[(x-1)e^x]_0^1=1.
+\]
+因此 \(\displaystyle \iint_D f(x,y)\,dx\,dy=\boxed{\frac{e^2+2e-5}{4}}\)。
+
+\item[第 4 题] 设这四条平面曲线围成的投影区域为 \(D\)。令 \(u=\dfrac{y^2}{x}\)、\(v=\dfrac{y}{x}\)，则抛物线对应 \(u=2,4\)，直线对应 \(v=1,2\)，故变换后区域为 \(2\le u\le4,\ 1\le v\le2\)。由 \(y=vx\) 及 \(u=v^2x\)，得 \(x=\dfrac{u}{v^2},\ y=\dfrac{u}{v}\)，且
+\[
+\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=
+\begin{vmatrix}v^{-2}&-2uv^{-3}\\v^{-1}&-uv^{-2}\end{vmatrix}
+=\frac{u}{v^4}.
+\]
+在该区域上 \(xy\ge0\)，因此体积为
+\[
+\begin{aligned}
+V&=\iint_D xy\,dx\,dy
+=\int_2^4\int_1^2 \frac{u^2}{v^3}\frac{u}{v^4}\,dv\,du\\
+&=\left(\int_2^4u^3\,du\right)\left(\int_1^2v^{-7}\,dv\right)
+=60\cdot\frac{21}{128}
+=\boxed{\frac{315}{32}}.
+\end{aligned}
+\]
+
+\item[第 5 题] 令 \(h=x-1,\ k=y-1\)。当 \((h,k)\to(0,0)\) 时，\(\displaystyle y\ln x=(1+k)\ln(1+h)=h+hk-\frac{h^2}{2}+O(\|(h,k)\|^3)\)，故 \(\displaystyle x^y=\exp(y\ln x)=1+h+hk+O(\|(h,k)\|^3)\)。另一方面，\(\displaystyle \ln(xy)=\ln(1+h)+\ln(1+k)=h+k-\frac{h^2+k^2}{2}+O(\|(h,k)\|^3)\)。相乘并保留不超过二次的项，得 \(\displaystyle f(1+h,1+k)=h+k+\frac12h^2+hk-\frac12k^2+O(\|(h,k)\|^3)\)。于是二阶 Taylor 公式为 \(\displaystyle f(x,y)=(x-1)+(y-1)+\frac12(x-1)^2+(x-1)(y-1)-\frac12(y-1)^2+o(\rho^2)\)，其中 \(\displaystyle \rho=\sqrt{(x-1)^2+(y-1)^2}\)。
+
+\item[第 6 题] 由 \(f\) 在 \([0,2]\) 上连续且恒正，存在 \(m,M>0\)，使得 \(m\le f(t)\le M\)。因此
+\[
+\frac{m2^{n+1}}{n+1}\le a_n\le\frac{M2^{n+1}}{n+1},
+\]
+从而 \(\lim_{n\to\infty}\sqrt[n]{a_n}=2\)，幂级数的收敛半径为 \(R=\frac12\)。故在 \(|x|<\frac12\) 时绝对收敛，在 \(|x|>\frac12\) 时发散。
+
+当 \(x=\frac12\) 时，令 \(b_n=a_n2^{-n}=\int_0^2(\frac t2)^nf(t)\,dt\)。由 \(f(2)>0\) 及连续性，可取 \(\delta\in(0,2)\)、\(c>0\)，使得 \(f(t)\ge c\)（\(2-\delta\le t\le2\)）。于是
+\[
+b_n\ge \frac{2c}{n+1}\left[1-\left(1-\frac\delta2\right)^{n+1}\right].
+\]
+对充分大的 \(n\)，右端至少为 \(c/(n+1)\)，故 \(\sum b_n\) 发散，级数在此端点发散。
+
+当 \(x=-\frac12\) 时，级数为 \(\sum_{n=0}^{\infty}(-1)^n b_n\)。由于 \(0\le t/2\le1\)，有 \(b_{n+1}\le b_n\)；又由控制收敛定理，\(b_n\to0\)。故该级数由 Leibniz 判别法收敛，但其绝对值级数 \(\sum b_n\) 发散。因此收敛域为 \(\boxed{\left[-\frac12,\frac12\right)}\)。
+
+\item[第 7 题] 当 \(y\ne0\) 时，由 \(|\sin(xy)|\le |xy|\)，有 \(|f(x,y)|\le |x|\)；当 \(y=0\) 时，\(f(x,0)=0\)，同样有此不等式。因此 \(f(x,y)\to0=f(0,0)\)，函数在原点连续。
+
+偏导数为
+\[
+f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=0,\qquad
+f_y(0,0)=\lim_{k\to0}\frac{f(0,k)-f(0,0)}k=0.
+\]
+若函数在原点可微，其微分只能是零线性映射，故应有 \(f(x,y)/\sqrt{x^2+y^2}\to0\)。但沿 \((x,y)=(x,x)\) 且取 \(x\to0^+\)，
+\[
+\frac{f(x,x)}{\sqrt{x^2+x^2}}=\frac{\sin(x^2)}{\sqrt2\,x^2}\longrightarrow\frac1{\sqrt2}\ne0.
+\]
+故函数在原点不可微。
+
+对任意方向向量 \(v=(a,b)\)，方向导数按定义为
+\[
+D_vf(0,0)=\lim_{t\to0}\frac{f(ta,tb)-f(0,0)}t.
+\]
+若 \(b\ne0\)，则该商为 \(\sin(t^2ab)/(t^2b)\)，极限为 \(a\)。若 \(b=0\)，则 \(f(ta,0)=0\)，极限为 \(0\)。所以所有方向导数均存在，且
+\[
+D_{(a,b)}f(0,0)=\begin{cases}a,&b\ne0,\\0,&b=0.\end{cases}
+\]
+它关于方向不线性，例如 \(D_{(1,0)}f=D_{(0,1)}f=0\)，但 \(D_{(1,1)}f=1\)。
+
+\item[第 8 题] 作线性变换 \(u=2x,\ v=y\)，则 \(x=u/2,\ y=v\)，且 \(dx=du/2,\ dy=dv\)。于是
+\[
+x\,dy-y\,dx=\frac12(u\,dv-v\,du),\qquad 4x^2+y^2=u^2+v^2.
+\]
+原积分化为
+\[
+\frac12\oint_{\widetilde L}\frac{u\,dv-v\,du}{u^2+v^2}.
+\]
+变换的行列式为正，故保持曲线方向。变换后的曲线是椭圆 \((u-2)^2/4+v^2=4\)，逆时针围住原点一次，因此绕数为 \(1\)。由绕数积分公式
+\[
+\oint_{\widetilde L}\frac{u\,dv-v\,du}{u^2+v^2}=2\pi.
+\]
+所以原积分为 \(\boxed{\pi}\)。
+
+\item[第 9 题] 令 \(\mathbf F(x,y,z)=\dfrac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\)，则题中曲面积分是 \(\mathbf F\) 通过 \(\Sigma\) 上侧的通量。曲面可写为
+\[
+z=9\left(1-\frac{(x-1)^2}{4}-\frac{(y-2)^2}{9}\right),
+\]
+在 \(xOy\) 平面上的投影为椭圆盘
+\[
+D:\quad \frac{(x-1)^2}{4}+\frac{(y-2)^2}{9}\le 1.
+\]
+原点位于该椭圆盘内部，因为 \(\frac{(0-1)^2}{4}+\frac{(0-2)^2}{9}=\frac{25}{36}<1\)，且曲面在原点上方。因此原点是所围立体底面上的奇点。取充分小的 \(\varepsilon>0\)，从立体中挖去以原点为球心、半径为 \(\varepsilon\) 的上半球。剩余区域内 \(\nabla\cdot\mathbf F=0\)，故由 Gauss 公式，边界各部分通量之和为零。
+底面上 \(z=0\)，故除去挖去部分后其通量为零。挖去处的上半球面上，剩余区域的外法向为 \(\mathbf n=-(x,y,z)/\varepsilon\)，于是 \(\mathbf F\cdot\mathbf n=-1/\varepsilon^2\)，其通量为 \(-2\pi\)。因此 \(\Sigma\) 上侧通量满足
+\[
+\iint_\Sigma \mathbf F\cdot\mathbf n\,dS+0-2\pi=0,
+\]
+从而原曲面积分为 \(\boxed{2\pi}\)。
+
+\item[第 10 题] 先证必要性。设 \(f\) 在 \(I\) 上一致连续，任取 \(I\) 中的 Cauchy 列 \(\{a_n\}\)。给定任意 \(\varepsilon>0\)，由一致连续性，存在 \(\delta>0\)，使得对任意 \(x,y\in I\)，若 \(|x-y|<\delta\)，则 \(|f(x)-f(y)|<\varepsilon\)。又因 \(\{a_n\}\) 是 Cauchy 列，存在 \(N\)，使得当 \(m,n\ge N\) 时，\(|a_m-a_n|<\delta\)。于是 \(|f(a_m)-f(a_n)|<\varepsilon\)，故 \(\{f(a_n)\}\) 是 Cauchy 列。
+
+再证充分性。反设 \(f\) 在 \(I\) 上不一致连续，则存在 \(\varepsilon_0>0\)，使得对每个正整数 \(n\)，都存在 \(x_n,y_n\in I\)，满足
+\[
+|x_n-y_n|<\frac1n,\qquad |f(x_n)-f(y_n)|\ge\varepsilon_0.
+\]
+由于 \(I\) 有界，\(\{x_n\}\) 有收敛子列 \(\{x_{n_k}\}\)，设其极限为 \(a\)。由 \(|y_{n_k}-x_{n_k}|<1/n_k\to0\)，也有 \(y_{n_k}\to a\)。令 \(b_{2k-1}=x_{n_k}\)、\(b_{2k}=y_{n_k}\)，则 \(\{b_n\}\subset I\) 且 \(b_n\to a\)，所以 \(\{b_n\}\) 是 Cauchy 列。然而
+\[
+|f(b_{2k-1})-f(b_{2k})|=|f(x_{n_k})-f(y_{n_k})|\ge\varepsilon_0,
+\]
+故 \(\{f(b_n)\}\) 不是 Cauchy 列，与题设矛盾。因此 \(f\) 在 \(I\) 上一致连续。
+
+\item[第 11 题] 令 \(F(x,y,z)=e^{-xy}+2z-e^z\)。添加充分条件 \(F_z(P_0)=2-e^{z_0}\ne0\)，即 \(z_0\ne\ln 2\)。由隐函数定理，方程在 \(P_0\) 附近确定唯一的光滑隐函数 \(z=z(x,y)\)。
+
+由 \(F_x=-ye^{-xy}\)、\(F_y=-xe^{-xy}\) 及隐函数求导公式，\[z_x=-\frac{F_x}{F_z}=\frac{ye^{-xy}}{2-e^z},\qquad z_y=-\frac{F_y}{F_z}=\frac{xe^{-xy}}{2-e^z}.\]若 \((x_0,y_0)\ne(0,0)\)，则 \((z_x,z_y)\) 在 \((x_0,y_0)\) 处不为零，因此该点不是局部极值点。
+
+若 \(x_0=y_0=0\)，则由原方程有 \(1+2z_0-e^{z_0}=0\)，且该点为驻点。此时 \(F_{xx}=F_{yy}=0\)、\(F_{xy}=-1\)。由二阶隐函数求导公式，驻点处 \(z_{ij}=-F_{ij}/F_z\)，故\[H=\begin{pmatrix}0&\dfrac{1}{2-e^{z_0}}\\[3pt]\dfrac{1}{2-e^{z_0}}&0\end{pmatrix},\qquad \det H=-\frac{1}{(2-e^{z_0})^2}<0.\]Hessian 不定，故该驻点是鞍点，也不是局部极值点。综上，在所加充分条件下，隐函数在对应点处没有局部极大值或极小值。
+
+\item[第 12 题] 1. 在 \([0,1]\) 上令 \(g(x)=f(x)-x^2\)。则 \(g(0)=g(1)=0\)，且 \(g'(0)=0\)。由 Rolle 定理，存在 \(c_1\in(0,1)\) 使 \(g'(c_1)=0\)。再对 \(g'\) 在 \([0,c_1]\) 上应用 Rolle 定理，得到 \(\xi_1\in(0,c_1)\)，使得 \(g''(\xi_1)=0\)，即 \(f''(\xi_1)=2\)。
+
+在 \([-1,0]\) 上令 \(h(x)=f(x)+x^2\)。有 \(h(-1)=h(0)=0\) 且 \(h'(0)=0\)。由 Rolle 定理，存在 \(c_2\in(-1,0)\) 使 \(h'(c_2)=0\)。再对 \(h'\) 在 \([c_2,0]\) 上应用 Rolle 定理，得到 \(\xi_2\in(c_2,0)\)，使得 \(h''(\xi_2)=0\)，即 \(f''(\xi_2)=-2\)。由于 \(f''\) 是 \(f'\) 的导数，具有 Darboux 性质；故它在 \(\xi_2\) 与 \(\xi_1\) 之间取到 \(0\)。因此存在 \(\xi\in(-1,1)\) 使 \(|f''(\xi)|=0<2\)。
+
+
+2. 反设对所有 \(x\in(-1,1)\) 都有 \(|f''(x)|\le 2\)。对任意 \(0<x\le 1\)，由中值定理，存在 \(\theta_x\in(0,x)\) 使
+\[
+f'(x)-f'(0)=x f''(\theta_x),
+\]
+故 \(f'(x)\le 2x\)。于是
+\[
+1=f(1)-f(0)=\int_0^1 f'(x)\,dx\le\int_0^1 2x\,dx=1.
+\]
+因 \(f'\) 连续且 \(f'(x)\le 2x\)，积分等号迫使 \(f'(x)=2x\) 对所有 \(x\in[0,1]\) 成立。
+
+对任意 \(-1\le x<0\)，由中值定理，存在 \(\theta_x\in(x,0)\) 使 \(f'(x)=x f''(\theta_x)\)。由于 \(x<0\) 且 \(f''(\theta_x)\ge -2\)，有 \(f'(x)\le -2x\)。因此
+\[
+1=f(0)-f(-1)=\int_{-1}^0 f'(x)\,dx\le\int_{-1}^0(-2x)\,dx=1.
+\]
+同理，连续性和积分等号给出 \(f'(x)=-2x\) 对所有 \(x\in[-1,0]\) 成立。于是
+\[
+\lim_{h\to0^+}\frac{f'(h)-f'(0)}h=2,
+\qquad
+\lim_{h\to0^-}\frac{f'(h)-f'(0)}h=-2,
+\]
+这与 \(f''(0)\) 存在矛盾。故反设不成立，存在 \(\eta\in(-1,1)\) 使 \(|f''(\eta)|>2\)。
+
+\item[第 13 题] 1. 在 \(0\) 附近，\(\sin^3x/x^y\sim x^{3-y}\)，故积分收敛当且仅当 \(y<4\)。在无穷远处，利用 \(\sin^3x=(3\sin x-\sin3x)/4\)，当 \(y>0\) 时，由 Dirichlet 判别法，两个振荡积分均收敛。若 \(y\le 0\)，令 \(p=-y\ge0\)。在以 \(2\pi n+\pi/2\) 为中心、长度固定且足够短的区间上，\(\sin^3x\) 有正下界，而 \(x^p\) 不趋于零；这些区间上的积分不趋于零，违反反常积分的 Cauchy 收敛准则。因此收敛域为 \(\boxed{0<y<4}\)。
+
+
+2. 任取 \([\alpha,\beta]\subset(0,4)\)。在 \(0<x<1\) 时，\(|\sin^3x/x^y|\le x^{3-\beta}\)，右端可积；在无穷远处，\(y\ge\alpha>0\)，由 Dirichlet 判别法的一致形式，尾积分一致趋于零。因此积分在每个这样的闭区间上一致收敛。但在整个 \((0,4)\) 上不一致收敛：取 \(0<\delta<1\)，令 \(y=4-\varepsilon\)，其中 \(\varepsilon\to0^+\)。因 \(\sin x\ge x/2\)，有
+\[\int_0^\delta\frac{\sin^3x}{x^{4-\varepsilon}}\,dx\ge\frac18\int_0^\delta x^{-1+\varepsilon}\,dx=\frac{\delta^\varepsilon}{8\varepsilon}\longrightarrow+\infty.\]
+故零端的积分尾不能关于 \(y\in(0,4)\) 一致趋于零，整体不一致收敛。
+
+
+3. 定义 \(F(a)=\displaystyle\int_0^{+\infty}\frac{a\sin x-\sin(ax)}{x^3}\,dx\)（\(a\ge0\)）。对 \(a>0\) 两次求导可得
+\[F''(a)=\int_0^{+\infty}\frac{\sin(ax)}x\,dx=\frac\pi2.\]
+求导可由截断积分并在任意紧区间 \(0<a_0\le a\le a_1\) 上取极限来验证：一阶导数的积分尾绝对一致收敛，二阶导数的积分尾由 Dirichlet 判别法一致收敛。于是 \(F(a)=\pi a^2/4+Ca+D\)。由 \(F(0)=F(1)=0\)（且 \(F\) 在 \(a=0\) 连续），得 \(D=0\)、\(C=-\pi/4\)，即 \(F(a)=\pi a(a-1)/4\)。又 \(4I(3)=F(3)\)，故 \(\boxed{I(3)=3\pi/8}\)。
+\end{description}
+\end{document}

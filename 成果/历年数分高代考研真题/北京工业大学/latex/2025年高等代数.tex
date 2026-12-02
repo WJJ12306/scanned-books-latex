@@ -1,0 +1,113 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京工业大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算 \(n\) 阶行列式：\(\displaystyle \begin{vmatrix}a^2+b^2&a^2b^2&0&\cdots&0&0\\1&a^2+b^2&a^2b^2&\cdots&0&0\\0&1&a^2+b^2&\cdots&0&0\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&\cdots&a^2+b^2&a^2b^2\\0&0&0&\cdots&1&a^2+b^2\end{vmatrix}.\)
+
+\item[第 2 题] 设 \(A=\begin{pmatrix}3&2&-2\\-k&1&k\\4&3&-3\end{pmatrix}\)。实数 \(k\) 取何值时，存在实可逆矩阵 \(P\)，使得 \(P^{-1}AP\) 为对角矩阵，求 \(P\) 及相应的对角矩阵 \(P^{-1}AP\)。
+
+\item[第 3 题] 证明：欧氏空间中的向量组 \(\alpha_1,\alpha_2,\cdots,\alpha_n\) 线性无关的充要条件是
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \left|\begin{matrix}(\alpha_1,\alpha_1)&(\alpha_1,\alpha_2)&\cdots&(\alpha_1,\alpha_n)\\(\alpha_2,\alpha_1)&(\alpha_2,\alpha_2)&\cdots&(\alpha_2,\alpha_n)\\\vdots&\vdots&\ddots&\vdots\\(\alpha_n,\alpha_1)&(\alpha_n,\alpha_2)&\cdots&(\alpha_n,\alpha_n)\end{matrix}\right|\ne0\text{。}\)}\]
+
+
+\item[第 4 题] \(n\) 阶实对称矩阵 \(A\) 的 \(n\) 个特征值为 \(\lambda_1,\lambda_2,\cdots,\lambda_n\)，且 \(\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n\)。证明：\(\displaystyle \lambda_k=\min_{\dim S=n-k+1}\max_{X\in S,\ X\ne0}\frac{(AX,X)}{(X,X)},\quad k=1,2,\cdots,n.\) 其中 \(S\subseteq\mathbb{R}^n\) 为子空间，\(X=(x_1,x_2,\cdots,x_n)^T\)，内积 \((\ ,\ )\)，\((X,Y)=\sum_{i=1}^n x_i y_i\)，其中 \(Y=(y_1,y_2,\cdots,y_n)^T\)。
+
+\item[第 5 题] 解答如下问题：（1）\(A\) 是 \(m\) 阶正定矩阵，\(B\) 是 \(m\times n\) 实矩阵，则 \(B^TAB\) 是正定矩阵的充要条件是 \(r(B)=n\)。（2）\(A\) 是 \(n\) 阶实对称矩阵，证明：\(A\) 为半正定矩阵的充要条件是存在 \(n\) 阶实矩阵 \(B\)，使得 \(A=B^TB\)。
+
+\item[第 6 题] 设 \(A,B\) 为 \(n\) 阶方阵，且 \(AB=A+2025B\)。证明：（1）\(r(A)+r(B)\le r(AB)+n\)。（2）\(r(A)+r(B)\ge r(A+B)+r(AB)\)。
+
+\item[第 7 题] 设 \(\sigma,\tau\) 为 \(n\) 维欧氏空间 \(V\) 中的线性变换，若对任意的 \(\alpha,\beta\in V\)，都有 \((\sigma(\alpha),\beta)=(\alpha,\tau(\beta))\)，则称 \(\sigma\) 是 \(\tau\) 的共轭。证明：（1）\(\sigma\) 是 \(\tau\) 的共轭的充分必要条件是两者在同一组标准正交基下的矩阵互为转置。（2）若 \(\sigma\) 是 \(\tau\) 的共轭，则 \(\sigma\) 的值域为 \(\tau\) 核空间的正交补，即 \(\operatorname{Im}\sigma=(\operatorname{Ker}\tau)^\perp\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记该行列式为 \(D_n\)，并令 \(D_0=1\)。按最后一行展开，对 \(n\ge 2\) 有
+\[
+D_n=(a^2+b^2)D_{n-1}-a^2b^2D_{n-2},
+\qquad D_1=a^2+b^2.
+\]
+递推特征方程为
+\[
+t^2-(a^2+b^2)t+a^2b^2=(t-a^2)(t-b^2)=0.
+\]
+因此
+\[
+D_n=\sum_{k=0}^{n}a^{2(n-k)}b^{2k}.
+\]
+若 \(a^2\ne b^2\)，化为等比和得
+\[
+D_n=\frac{a^{2n+2}-b^{2n+2}}{a^2-b^2}.
+\]
+若 \(a^2=b^2=c\)，则上面的和有 \(n+1\) 个相同项，故
+\[
+D_n=(n+1)c^n=(n+1)a^{2n}.
+\]
+
+\item[第 2 题] \(\det(\lambda I-A)=(\lambda-1)(\lambda^2-k-1)\)，故特征值为 \(1,\sqrt{k+1},-\sqrt{k+1}\)（当根号为实数时）。在实数域上对角化首先要求 \(k+1>0\)。若 \(k=-1\)，则特征值为 \(1,0,0\)，且 \(\dim\ker A=1\)，不可对角化；若 \(k=0\)，则特征值为 \(1,1,-1\)，且 \(\dim\ker(A-I)=1\)，也不可对角化。因此实数域上的条件为 \(k>-1\) 且 \(k\ne0\)。
+
+令 \(s=\sqrt{k+1}\)。在上述条件下，\(s>0\)、\(s\ne1\)，三个特征值互异。可取对应于 \(1,s,-s\) 的特征向量分别为 \(v_1=(1,0,1)^T\)、\(v_2=(2s,k,3s-1)^T\)、\(v_3=(2s,-k,3s+1)^T\)。令 \(P=(v_1,v_2,v_3)=\begin{pmatrix}1&2s&2s\\0&k&-k\\1&3s-1&3s+1\end{pmatrix}\)。这些向量对应互异特征值，故线性无关，\(P\) 可逆，且 \(P^{-1}AP=\operatorname{diag}(1,s,-s)\)。
+
+\item[第 3 题] 记 Gram 矩阵为 \(G=((\alpha_i,\alpha_j))_{1\le i,j\le n}\)。对任意列向量 \(c=(c_1,\ldots,c_n)^T\)，有
+\[
+c^T G c=\sum_{i,j}c_i c_j(\alpha_i,\alpha_j)=\left\|\sum_i c_i\alpha_i\right\|^2.
+\]
+若向量组线性相关，则存在非零向量 \(c\) 使 \(\sum_i c_i\alpha_i=0\)，从而 \(Gc=0\)：其第 \(j\) 个分量为 \(\sum_i c_i(\alpha_j,\alpha_i)=(\alpha_j,\sum_i c_i\alpha_i)=0\)。因此 \(G\) 奇异，故 \(\det G=0\)。
+
+反之，若 \(\det G=0\)，存在非零向量 \(c\) 使 \(Gc=0\)。于是
+\[
+0=c^TGc=\left\|\sum_i c_i\alpha_i\right\|^2.
+\]
+欧氏空间中范数平方为零当且仅当向量为零，故 \(\sum_i c_i\alpha_i=0\)。因 \(c\ne0\)，向量组线性相关。故该向量组线性无关当且仅当所给 Gram 行列式非零。
+
+\item[第 4 题] 由实对称矩阵的谱定理，存在一组标准正交特征向量 \(u_1,\ldots,u_n\)，满足 \(Au_i=\lambda_i u_i\)。对任意非零向量 \(X=\sum_{i=1}^n c_i u_i\)，其Rayleigh商为
+\[
+R(X)=\frac{(AX,X)}{(X,X)}=\frac{\sum_{i=1}^n\lambda_i c_i^2}{\sum_{i=1}^n c_i^2}.
+\]
+先证下界。任取维数为 \(n-k+1\) 的子空间 \(S\)，令 \(L_k=\operatorname{span}(u_1,\ldots,u_k)\)。因 \(\dim S+\dim L_k=n+1>n\)，故 \(S\cap L_k\) 含有非零向量。取其中的 \(X=\sum_{i=1}^k c_i u_i\ne0\)，则
+\[
+R(X)=\frac{\sum_{i=1}^k\lambda_i c_i^2}{\sum_{i=1}^k c_i^2}\ge\lambda_k,
+\]
+从而对每个这样的 \(S\)，都有 \(\max_{X\in S,\ X\ne0}R(X)\ge\lambda_k\)。因此所求最小值不小于 \(\lambda_k\)。
+
+再取 \(S_0=\operatorname{span}(u_k,u_{k+1},\ldots,u_n)\)，其维数为 \(n-k+1\)。对任意非零 \(X=\sum_{i=k}^n c_i u_i\in S_0\)，有 \(R(X)\le\lambda_k\)，且取 \(X=u_k\) 时等号成立，故 \(\max_{X\in S_0,\ X\ne0}R(X)=\lambda_k\)。因此所求最小值不大于 \(\lambda_k\)。两边合并即得
+\[
+\lambda_k=\min_{\dim S=n-k+1}\max_{X\in S,\ X\ne0}\frac{(AX,X)}{(X,X)}.
+\]
+
+\item[第 5 题] （1）对任意 \(x\in\mathbb R^n\)，有 \(x^TB^TABx=(Bx)^TA(Bx)\)。由于 \(A\) 正定，右端为正当且仅当 \(Bx\ne0\)。因此，\(B^TAB\) 正定当且仅当对每个非零 \(x\) 都有 \(Bx\ne0\)，也就是 \(\ker B=\{0\}\)。这等价于 \(B\) 的列线性无关，即 \(r(B)=n\)。
+
+
+（2）若 \(A=B^TB\)，则对任意 \(x\in\mathbb R^n\)，\(x^TAx=(Bx)^T(Bx)=\|Bx\|^2\ge0\)，故 \(A\) 半正定。反之，若实对称矩阵 \(A\) 半正定，由实对称矩阵的谱定理，存在正交矩阵 \(Q\)，使 \(A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^T\)，其中 \(\lambda_i\ge0\)。令 \(D=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})\)，并取 \(B=DQ^T\)，则 \(B^TB=QD^2Q^T=A\)。因此存在所要求的实矩阵 \(B\)。
+
+\item[第 6 题] （1）把 \(A,B\) 看作 \(n\) 维空间上的线性变换。将 \(A\) 限制在 \(\operatorname{Im}B\) 上，得到映射 \(A|_{\operatorname{Im}B}:\operatorname{Im}B\to\operatorname{Im}(AB)\)，其核为 \(\operatorname{Im}B\cap\ker A\)。由秩-零化度定理，
+\[
+r(AB)=r(B)-\dim(\operatorname{Im}B\cap\ker A)\ge r(B)-\dim\ker A=r(A)+r(B)-n.
+\]
+故 \(r(A)+r(B)\le r(AB)+n\)。
+
+
+（2）由 \(AB=A+2025B\) 得 \(A(B-I)=2025B\)。因 \(2025\ne0\)，有 \(B=\frac{1}{2025}A(B-I)\)，故 \(\operatorname{Im}B\subseteq\operatorname{Im}A\)。又
+\[
+2025(A+B)=2025A+2025B=2025A+A(B-I)=A(B+2024I),
+\]
+所以 \(r(A+B)\le r(A)\)。同时 \(r(AB)\le r(B)\)。相加即得
+\[
+r(A+B)+r(AB)\le r(A)+r(B),
+\]
+即所需结论。
+
+\item[第 7 题] （1）取 \(V\) 的一组标准正交基，设 \(\sigma,\tau\) 在该基下的矩阵分别为 \(S,T\)，向量 \(\alpha,\beta\) 的坐标列分别为 \(x,y\)。则 \((\sigma\alpha,\beta)=(Sx)^Ty=x^TS^Ty\)，而 \((\alpha,\tau\beta)=x^TTy\)。两式对任意 \(x,y\) 相等，当且仅当 \(S^T=T\)，即 \(S=T^T\)。故两变换互为共轭，当且仅当其在同一组标准正交基下的矩阵互为转置。（2）任取 \(y\in V\)，有 \(y\in(\operatorname{Im}\sigma)^\perp\) 当且仅当对任意 \(x\in V\)，\((\sigma x,y)=0\)。由共轭关系，这等价于对任意 \(x\in V\)，\((x,\tau y)=0\)，也就等价于 \(\tau y=0\)。因此 \((\operatorname{Im}\sigma)^\perp=\operatorname{Ker}\tau\)。有限维欧氏空间中对任意子空间 \(W\) 都有 \((W^\perp)^\perp=W\)，故 \(\operatorname{Im}\sigma=(\operatorname{Ker}\tau)^\perp\)。
+\end{description}
+\end{document}

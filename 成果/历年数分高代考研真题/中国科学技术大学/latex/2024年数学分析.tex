@@ -1,0 +1,180 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国科学技术大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $f=f(u,v,w)$ 是 $\mathbb{R}^3$ 上定义的光滑函数，求 $g(x,y,z)=f\left(x+y,xy,\frac{x}{y}\right)$ 的偏导数 $\frac{\partial g}{\partial x},\frac{\partial^2g}{\partial x^2}$。其中默认 $y\ne0$。
+
+\item[第 2 题] 设 $a>0$，求旋轮线一拱 $\begin{cases}x=a(t-\sin t),\\y=a(1-\cos t),\end{cases}\quad 0\le t\le2\pi$ 的弧长。
+
+\item[第 3 题] 计算第二型曲面积分 $\iint_S(x^2+y)\,dy\,dz-y\,dz\,dx+(x^2+y^2)\,dx\,dy$，其中 $S$ 为旋转抛物面 $z=x^2+y^2$ 在 $z\le1$ 的部分，并取曲面外侧为正向。
+
+\item[第 4 题] 计算极限 $\displaystyle\lim_{n\to\infty}n\left(\frac1{n^2+1^2}+\frac1{n^2+2^2}+\cdots+\frac1{n^2+n^2}\right)$。
+
+\item[第 5 题] 确定函数 $I(\alpha)=\displaystyle\int_0^{+\infty}\frac{\ln(1+x^3)}{x^\alpha}\,dx$ 的定义域，并证明 $I$ 在定义域上是连续函数。
+
+\item[第 6 题] 设 $a>0,x_0>0$，且数列 $\{x_n\}$ 由递推公式 $x_n=\frac12\left(x_{n-1}+\frac{a}{x_{n-1}}\right),\quad n\ge1$ 给出。证明数列 $\{x_n\}_{n\ge1}$ 是单调数列，并求 $\displaystyle\lim_{n\to\infty}x_n$。
+
+\item[第 7 题] 设 $f:\mathbb{R}^2\to\mathbb{R}$ 在 $(0,0)$ 附近存在偏导数 $\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}$。又设 $\partial f/\partial x$ 在 $(0,0)$ 连续。证明：对任意 $u,v\in\mathbb{R}$，$\left.\frac{d}{dt}\right|_{t=0}f(tu,tv)=u\frac{\partial f}{\partial x}(0,0)+v\frac{\partial f}{\partial y}(0,0)$。
+
+\item[第 8 题] 设 $f(x)$ 在 $[-1,1]$ 上二次可导，并有 $f(-1)=0,f(0)=0,f(1)=1$。证明：存在 $\xi\in(-1,1)$，使得 $f''(\xi)=1$。
+
+\item[第 9 题] 设 $f(x)$ 是 $2\pi$ 为周期的 Riemann 可积函数，设 $a_n,b_n$ 是它的 Fourier 系数。证明：对任意 $c,d\in[-\pi,\pi]$，都有 $\displaystyle\int_c^d f(x)\,dx=\int_c^d\frac{a_0}{2}\,dx+\sum_{n=1}^{\infty}\int_c^d(a_n\cos nx+b_n\sin nx)\,dx$。
+
+\item[第 10 题] 设有实数列 $\{a_n\}_{n\ge1}$，令 $S_n=a_1+a_2+\cdots+a_n,\quad \sigma_n=\frac{S_1+S_2+\cdots+S_n}{n}$。1. 证明：若 $\{S_n\}$ 有极限，则 $\{\sigma_n\}$ 有相同的极限。2. 若 $\{\sigma_n\}$ 收敛，而且 $a_n=o\left(\frac1n\right)$，则 $\{S_n\}$ 收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 $u=x+y,\ v=xy,\ w=\frac{x}{y}$。对 $x$ 求偏导时，$y,z$ 视为常数，因此 $u_x=1,\ v_x=y,\ w_x=\frac{1}{y}$。由链式法则，
+\[
+\frac{\partial g}{\partial x}=f_u+yf_v+\frac{1}{y}f_w,
+\]
+其中右端的偏导数均在 $\left(x+y,xy,\frac{x}{y}\right)$ 处取值。
+
+再对 $x$ 求导。因为 $u_{xx}=v_{xx}=w_{xx}=0$，二阶链式法则给出
+\[
+\frac{\partial^2g}{\partial x^2}
+=f_{uu}+y^2f_{vv}+\frac{1}{y^2}f_{ww}
++2y f_{uv}+\frac{2}{y}f_{uw}+2f_{vw},
+\]
+右端各偏导数仍均在 $\left(x+y,xy,\frac{x}{y}\right)$ 处取值。
+
+\item[第 2 题] 参数曲线的弧长为
+\[
+L=\int_0^{2\pi}\sqrt{(x'(t))^2+(y'(t))^2}\,dt.
+\]
+由题设
+\[
+x'(t)=a(1-\cos t),\qquad y'(t)=a\sin t.
+\]
+因此
+\[
+\sqrt{(x'(t))^2+(y'(t))^2}
+=a\sqrt{2-2\cos t}
+=2a\sin\frac t2,
+\]
+其中最后一步用到 $a>0$ 且 $0\le t\le2\pi$，故 $\sin(t/2)\ge0$。于是
+\[
+L=\int_0^{2\pi}2a\sin\frac t2\,dt
+=2a\left[-2\cos\frac t2\right]_0^{2\pi}
+=8a.
+\]
+故旋轮线一拱的弧长为 $8a$。
+
+\item[第 3 题] 令 $\mathbf F=(P,Q,R)=(x^2+y,-y,x^2+y^2)$，则所求积分为 $\mathbf F$ 通过 $S$ 的向外通量。以平面圆盘 $D=\{z=1,\ x^2+y^2\le1\}$ 封闭该曲面，围成区域 $E=\{x^2+y^2\le z\le1\}$。在抛物面 $S$ 上，向外法向朝下；在 $D$ 上，向外法向为 $(0,0,1)$。由 Gauss 公式，$\iint_S\mathbf F\cdot\mathbf n\,dS+\iint_D\mathbf F\cdot\mathbf n\,dS=\iiint_E\nabla\cdot\mathbf F\,dV$。
+
+计算得 $\nabla\cdot\mathbf F=2x-1$。区域 $E$ 关于 $x$ 轴对称，故 $\iiint_E2x\,dV=0$；且 $\operatorname{Vol}(E)=\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta=\frac\pi2$，所以 $\iiint_E\nabla\cdot\mathbf F\,dV=-\frac\pi2$。顶面通量为 $\iint_D\mathbf F\cdot\mathbf n\,dS=\iint_{x^2+y^2\le1}(x^2+y^2)\,dx\,dy=\int_0^{2\pi}\int_0^1r^3\,dr\,d\theta=\frac\pi2$。因此所求积分为 $-\frac\pi2-\frac\pi2=-\pi$。
+
+\item[第 4 题] 将和式改写为黎曼和：
+\[
+n\sum_{k=1}^{n}\frac{1}{n^2+k^2}
+=\frac1n\sum_{k=1}^{n}\frac{1}{1+(k/n)^2}.
+\]
+由于函数 $f(x)=\frac{1}{1+x^2}$ 在 $[0,1]$ 上连续，右端趋于
+\[
+\int_0^1\frac{dx}{1+x^2}
+=\left[\arctan x\right]_0^1
+=\frac{\pi}{4}.
+\]
+故所求极限为 $\boxed{\frac{\pi}{4}}$.
+
+\item[第 5 题] 当 $x\to0^+$ 时，$\ln(1+x^3)\sim x^3$，故被积函数与 $x^{3-\alpha}$ 等价；在 $0$ 附近可积当且仅当 $3-\alpha>-1$，即 $\alpha<4$。当 $x\to+\infty$ 时，$\ln(1+x^3)\sim3\ln x$，而 $\int_1^{+\infty}\frac{\ln x}{x^\alpha}\,dx$ 收敛当且仅当 $\alpha>1$。因此定义域为 $(1,4)$。
+
+证明连续性。任取 $\alpha_0\in(1,4)$，取 $\delta>0$ 使 $1<\alpha_0-\delta<\alpha_0+\delta<4$。当 $|\alpha-\alpha_0|\le\delta$ 时，对于 $0<x\le1$，有
+\[0\le\frac{\ln(1+x^3)}{x^\alpha}\le x^{3-\alpha_0-\delta},\]
+其中右端在 $(0,1]$ 上可积。对于 $x\ge1$，有
+\[0\le\frac{\ln(1+x^3)}{x^\alpha}\le\frac{\ln(1+x^3)}{x^{\alpha_0-\delta}}\le C\frac{\ln(ex)}{x^{\alpha_0-\delta}},\]
+其中 $C$ 为常数，右端在 $[1,+\infty)$ 上可积，因为 $\alpha_0-\delta>1$。对每个固定的 $x>0$，被积函数关于 $\alpha$ 连续。以上可积控制函数与控制收敛定理表明，$I(\alpha)\to I(\alpha_0)$（$\alpha\to\alpha_0$）。由于 $\alpha_0$ 任意，$I$ 在 $(1,4)$ 上连续。
+
+\item[第 6 题] 由 $a>0$ 且 $x_0>0$，递推得到各项均为正。对任意 $n\ge1$，由算术—几何平均不等式，
+\[
+x_n=\frac12\left(x_{n-1}+\frac{a}{x_{n-1}}\right)\ge\sqrt{x_{n-1}\cdot\frac{a}{x_{n-1}}}=\sqrt a.
+\]
+因此，对 $n\ge1$，
+\[
+x_{n+1}-x_n=\frac{a-x_n^2}{2x_n}\le0.
+\]
+故 $\{x_n\}_{n\ge1}$ 单调不增，且以下界 $\sqrt a$ 有界，因而收敛。设其极限为 $L$，则 $L\ge\sqrt a>0$。在递推式中令 $n\to\infty$，得
+\[
+L=\frac12\left(L+\frac aL\right),
+\]
+从而 $L^2=a$。结合 $L>0$，得到 $\displaystyle\lim_{n\to\infty}x_n=L=\sqrt a$。
+
+\item[第 7 题] 固定任意 $u,v\in\mathbb{R}$。对 $t\ne 0$，将差商拆开：
+\[
+\frac{f(tu,tv)-f(0,0)}{t}
+=\frac{f(tu,tv)-f(0,tv)}{t}
++\frac{f(0,tv)-f(0,0)}{t}.
+\]
+若 $u\ne0$，对一元函数 $x\mapsto f(x,tv)$ 在 $0$ 与 $tu$ 之间应用中值定理，存在 $\theta_t\in(0,1)$ 使得
+\[
+\frac{f(tu,tv)-f(0,tv)}{t}
+=u f_x(\theta_ttu,tv).
+\]
+若 $u=0$，此项为零。因为 $(\theta_ttu,tv)\to(0,0)$，且 $f_x$ 在原点连续，该项趋于 $u f_x(0,0)$。
+
+若 $v\ne0$，则
+\[
+\frac{f(0,tv)-f(0,0)}{t}
+=v\frac{f(0,tv)-f(0,0)}{tv}
+\longrightarrow v f_y(0,0),
+\]
+由 $f_y(0,0)$ 的定义可知。若 $v=0$，此项恒为零。两项相加，得到
+\[
+\left.\frac{d}{dt}\right|_{t=0}f(tu,tv)
+=u f_x(0,0)+v f_y(0,0),
+\]
+即所证。
+
+\item[第 8 题] 取 $q(x)=\frac{x(x+1)}{2}$，则 $q(-1)=q(0)=0$、$q(1)=1$，且 $q''(x)=1$。令 $h(x)=f(x)-q(x)$，于是 $h(-1)=h(0)=h(1)=0$。
+
+分别在 $[-1,0]$ 和 $[0,1]$ 上对 $h$ 使用 Rolle 定理，得 $c_1\in(-1,0)$、$c_2\in(0,1)$，使得 $h'(c_1)=h'(c_2)=0$。由于 $c_1<c_2$，再在 $[c_1,c_2]$ 上对 $h'$ 使用 Rolle 定理，存在 $\xi\in(c_1,c_2)\subset(-1,1)$，使得 $h''(\xi)=0$。因此 $f''(\xi)=q''(\xi)=1$。
+
+\item[第 9 题] 令 $g(x)=f(x)-\frac{a_0}{2}$，并定义 $F(x)=\int_{-\pi}^{x}g(t)\,dt$。由 Fourier 系数定义，$\int_{-\pi}^{\pi}f(t)\,dt=\pi a_0$，故 $\int_{-\pi}^{\pi}g(t)\,dt=0$，从而 $F(-\pi)=F(\pi)=0$。将 $F$ 作 $2\pi$ 周期延拓，则 $F$ 连续且在一个周期上有界变差。由 Dirichlet 收敛定理，$F$ 的 Fourier 级数处处收敛到 $F$。记其 Fourier 系数为 $A_n,B_n$。利用 $F'=g$ 几乎处处，并分部积分，对 $n\ge1$ 有
+\[
+A_n=\frac1\pi\int_{-\pi}^{\pi}F(x)\cos nx\,dx=-\frac1{n\pi}\int_{-\pi}^{\pi}g(x)\sin nx\,dx=-\frac{b_n}{n},
+\]
+\[
+B_n=\frac1\pi\int_{-\pi}^{\pi}F(x)\sin nx\,dx=\frac1{n\pi}\int_{-\pi}^{\pi}g(x)\cos nx\,dx=\frac{a_n}{n}.
+\]
+分部积分的边界项均为零；且常数项与 $\sin nx$、$\cos nx$ 在 $[-\pi,\pi]$ 上的积分为零。于是
+\[
+F(x)=\frac{A_0}{2}+\sum_{n=1}^{\infty}\left(-\frac{b_n}{n}\cos nx+\frac{a_n}{n}\sin nx\right).
+\]
+分别取 $x=d,c$ 并相减，常数项抵消，得到
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle F(d)-F(c)=\sum_{n=1}^{\infty}\left[\frac{a_n}{n}(\sin nd-\sin nc)-\frac{b_n}{n}(\cos nd-\cos nc)\right]
+=\sum_{n=1}^{\infty}\int_c^d(a_n\cos nx+b_n\sin nx)\,dx.\)}\]
+
+另一方面，$F(d)-F(c)=\int_c^d\left(f(x)-\frac{a_0}{2}\right)dx$。整理即得所证。
+
+\item[第 10 题] 1. 设 \(S_n\to S\)。任取 \(\varepsilon>0\)，存在 \(N\)，使得当 \(k\ge N\) 时，\(|S_k-S|<\varepsilon\)。对 \(n\ge N\)，有
+\[
+|\sigma_n-S|\le \frac1n\sum_{k=1}^{N-1}|S_k-S|+\frac1n\sum_{k=N}^n|S_k-S|\le \frac1n\sum_{k=1}^{N-1}|S_k-S|+\varepsilon.
+\]
+令 \(n\to\infty\)，再由 \(\varepsilon\) 任意，得 \(\sigma_n\to S\)。
+
+
+2. 交换有限求和次序可得
+\[
+\sum_{k=1}^n S_k=\sum_{j=1}^n(n-j+1)a_j,
+\]
+故
+\[
+\sigma_n=\sum_{j=1}^n\left(1-\frac{j-1}{n}\right)a_j=S_n-\frac1n\sum_{j=1}^n(j-1)a_j.
+\]
+由 \(a_j=o(1/j)\)，有 \((j-1)a_j\to0\)，因而由 Cesàro 定理，\(\frac1n\sum_{j=1}^n(j-1)a_j\to0\)。所以 \(S_n-\sigma_n\to0\)。既然 \(\{\sigma_n\}\) 收敛，设其极限为 \(\sigma\)，则 \(S_n=\sigma_n+(S_n-\sigma_n)\to\sigma\)，故 \(\{S_n\}\) 收敛。
+\end{description}
+\end{document}

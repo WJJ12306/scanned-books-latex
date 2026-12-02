@@ -1,0 +1,137 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 解答如下问题：
+
+(1) 已知 $0<x_1<1$，$x_{n+1}=x_n(1-x_n)$，$n=1,2,\ldots$，证明：$\lim_{n\to\infty}nx_n=1$。
+
+(2) 设 $0<p<1$，$0<x_1<1/p$，$x_{n+1}=x_n(1-px_n)$，证明：$\lim_{n\to\infty}nx_n=1/p$。
+
+\item[第 2 题] 设函数 $f(x)$ 在点 $x=x_0$ 处可导。
+
+(1) 记
+\[x_n=f\left(x_0+\frac1{n^2}\right)+f\left(x_0+\frac2{n^2}\right)+\cdots+f\left(x_0+\frac n{n^2}\right)-nf(x_0).\]
+证明：$\lim_{n\to\infty}x_n=\frac12f'(x_0)$。
+
+(2) 求极限
+\[\lim_{n\to\infty}\left(\sin\frac1{n^2}+\sin\frac2{n^2}+\cdots+\sin\frac n{n^2}\right).\]
+
+(3) 求极限
+\[\lim_{n\to\infty}\left(1+\frac1{n^2}\right)\left(1+\frac2{n^2}\right)\cdots\left(1+\frac n{n^2}\right).\]
+
+\item[第 3 题] 解答如下问题：
+
+(1) 设 $f(x)$ 为三次多项式，$x\in[-1,1]$。证明：
+\[\int_{-1}^1f(x)\,\mathrm dx=\frac13[f(1)+4f(0)+f(-1)].\]
+
+(2) 设 $f(x)$ 为 $[a,b]$ 上的三次多项式。证明：
+\[\int_a^bf(x)\,\mathrm dx=\frac{b-a}{6}\left[f(a)+4f\left(\frac{a+b}{2}\right)+f(b)\right].\]
+
+\item[第 4 题] 设 $f(x)$ 在 $[0,+\infty)$ 上一致连续，对任意 $h>0$，序列 $\{f(nh)\}$ 极限存在。证明：$\lim_{x\to+\infty}f(x)$ 存在。
+
+\item[第 5 题] 设函数列 $\{f_n(x)\}$ 在 $[a,b]$ 上连续，且 $\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛于 $f(x)$。证明：
+
+(1) 存在 $M>0$，对任意正整数 $n$ 及 $x\in[a,b]$，有 $|f_n(x)|\le M$，$|f(x)|\le M$。
+
+(2) 若 $g(x)$ 在 $(-\infty,+\infty)$ 上连续，那么 $\{g(f_n(x))\}$ 在 $[a,b]$ 上一致收敛于 $g(f(x))$。
+
+\item[第 6 题] 设 $f(x)=\frac14x(2\pi-x)$，$x\in[0,2\pi]$。
+
+(1) 将 $f(x)$ 展开为 $[0,2\pi]$ 上的 Fourier 级数，并计算 $\sum_{n=1}^{\infty}1/n^2$。
+
+(2) 通过将 $f(x)$ 的 Fourier 级数逐项积分，计算 $\sum_{n=1}^{\infty}1/n^4$。
+
+\item[第 7 题] 设 $f(x),g(x)$ 在 $(a,b)$ 上连续，什么情况下方程 $f(x)y=g(x)$ 在 $(a,b)$ 上确定了唯一的连续解？
+
+\item[第 8 题] 设 $f(x)$ 在 $[0,+\infty)$ 上连续，证明：含参量积分
+\[\int_0^{+\infty}e^{-\alpha x}f(x)\,\mathrm dx\]
+在 $\alpha\in[0,+\infty)$ 上一致收敛的充要条件为
+\[\int_0^{+\infty}f(x)\,\mathrm dx\]
+收敛。
+
+\item[第 9 题] 计算曲面积分
+\[\iint_S xyz(x^2y^2+y^2z^2+z^2x^2)\,\mathrm dS,\]
+其中 $S$ 为球面 $x^2+y^2+z^2=a^2$（$a>0$）在第一卦限的部分。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 由递推关系可知，只要 $0<x_n<1$，就有 $0<x_{n+1}<x_n$。因此 $\{x_n\}$ 单调下降且有下界 $0$，设 $x_n\to\ell\ge0$。递推式取极限得 $\ell=\ell(1-\ell)$，故 $\ell=0$。又
+\[\frac1{x_{n+1}}-\frac1{x_n}=\frac1{x_n(1-x_n)}-\frac1{x_n}=\frac1{1-x_n}\to1.\]
+由 Stolz 定理，$\lim_{n\to\infty}(1/x_n)/n=1$，故 $\lim_{n\to\infty}nx_n=1$。
+
+(2) 同理，若 $0<x_n<1/p$，则 $0<1-px_n<1$，从而 $0<x_{n+1}<x_n$。设 $x_n\to\ell\ge0$，递推式取极限得 $\ell=\ell(1-p\ell)$；结合 $0\le\ell\le x_1<1/p$，得 $\ell=0$。并且
+\[\frac1{x_{n+1}}-\frac1{x_n}=\frac1{x_n(1-px_n)}-\frac1{x_n}=\frac{p}{1-px_n}\to p.\]
+由 Stolz 定理，$(1/x_n)/n\to p$，所以 $nx_n\to1/p$。
+
+\item[第 2 题] (1) 由 $f$ 在 $x_0$ 处可导，当 $h\to0$ 时，$f(x_0+h)-f(x_0)=f'(x_0)h+h\varepsilon(h)$，其中 $\varepsilon(h)\to0$。取 $h_{k,n}=k/n^2$，$1\le k\le n$，则 $\max_{1\le k\le n}h_{k,n}=1/n\to0$，且
+\[x_n=f'(x_0)\sum_{k=1}^n\frac{k}{n^2}+\sum_{k=1}^n\frac{k}{n^2}\varepsilon\left(\frac{k}{n^2}\right).\]
+第一项中 $\sum_{k=1}^n k/n^2=n(n+1)/(2n^2)\to1/2$；第二项绝对值不超过
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \max_{1\le k\le n}|\varepsilon(k/n^2)|\sum_{k=1}^n k/n^2\to0\text{。}\)}\]
+故 $x_n\to\frac12f'(x_0)$。
+
+(2) 在(1)中取 $f(x)=\sin x$、$x_0=0$，则 $f(0)=0$、$f'(0)=1$，故极限为 $1/2$。
+
+(3) 设 $P_n=\prod_{k=1}^n(1+k/n^2)$，则 $\ln P_n=\sum_{k=1}^n\ln(1+k/n^2)$。在(1)中取 $f(x)=\ln(1+x)$、$x_0=0$，可得 $\ln P_n\to1/2$，因此 $P_n\to e^{1/2}$。
+
+\item[第 3 题] (1) 设 $f(x)=A+Bx+Cx^2+Dx^3$。奇函数项在对称区间上的积分为 $0$，故 $\int_{-1}^1 f(x)\,\mathrm dx=2A+2C/3$。另一方面，$f(1)+4f(0)+f(-1)=6A+2C$，因此右边也等于 $2A+2C/3$，等式成立。
+
+(2) 作线性变换 $x=(a+b)/2+(b-a)t/2$，$-1\le t\le1$，令 $F(t)=f((a+b)/2+(b-a)t/2)$，则 $F$ 是关于 $t$ 的三次多项式，且 $\mathrm dx=(b-a)\mathrm dt/2$。由(1)，
+\[\int_a^bf(x)\,\mathrm dx=\frac{b-a}{2}\int_{-1}^1F(t)\,\mathrm dt=\frac{b-a}{6}\left[f(b)+4f\left(\frac{a+b}{2}\right)+f(a)\right],\]
+即得。
+
+\item[第 4 题] 证明 $f(x)$ 当 $x\to+\infty$ 时满足 Cauchy 条件。任取 $\varepsilon>0$。由一致连续性，存在 $\delta>0$，使得任意 $x,y\ge0$，只要 $|x-y|<\delta$，就有 $|f(x)-f(y)|<\varepsilon/3$。取 $0<h<\delta$。由题设，序列 $\{f(nh)\}$ 收敛，因而是 Cauchy 列；存在 $N$，当 $m,n\ge N$ 时，$|f(nh)-f(mh)|<\varepsilon/3$。
+任取充分大的 $x,y$，取整数 $n,m$ 使 $nh\le x<(n+1)h$、$mh\le y<(m+1)h$。当 $x,y$ 足够大时 $n,m\ge N$，且 $|x-nh|<h<\delta$、$|y-mh|<h<\delta$。于是
+\[|f(x)-f(y)|\le |f(x)-f(nh)|+|f(nh)-f(mh)|+|f(mh)-f(y)|<\varepsilon.\]
+所以 $f(x)$ 在无穷远处满足 Cauchy 条件，故 $\lim_{x\to+\infty}f(x)$ 存在。
+
+\item[第 5 题] (1) 一致收敛函数列的极限 $f$ 连续，故 $f$ 在闭区间 $[a,b]$ 上有界。存在 $M_0>0$，使 $|f(x)|\le M_0$。由一致收敛，存在 $N$，当 $n\ge N$ 时，对一切 $x\in[a,b]$，$|f_n(x)-f(x)|<1$，故 $|f_n(x)|\le M_0+1$。有限个连续函数 $f_1,\ldots,f_{N-1}$ 在 $[a,b]$ 上分别有界。取 $M$ 为 $M_0$、$M_0+1$ 及这些函数的上界的最大值，即得对所有 $n$ 和 $x\in[a,b]$，$|f_n(x)|\le M$ 且 $|f(x)|\le M$。
+
+(2) 由(1)，$f_n(x)$ 与 $f(x)$ 的取值均在紧区间 $[-M,M]$ 内。$g$ 在该区间上一致连续。给定 $\varepsilon>0$，存在 $\delta>0$，使 $u,v\in[-M,M]$ 且 $|u-v|<\delta$ 时，$|g(u)-g(v)|<\varepsilon$。由 $f_n\to f$ 一致收敛，存在 $N_1$，当 $n\ge N_1$ 时，$\sup_{x\in[a,b]}|f_n(x)-f(x)|<\delta$。于是对一切 $x\in[a,b]$，$|g(f_n(x))-g(f(x))|<\varepsilon$，故 $g(f_n(x))\to g(f(x))$ 在 $[a,b]$ 上一致收敛。
+
+\item[第 6 题] (1) 按 $2\pi$ 周期展开：$f(x)\sim a_0/2+\sum_{n=1}^\infty(a_n\cos nx+b_n\sin nx)$。常数项系数 $a_0=\frac1\pi\int_0^{2\pi}\frac14x(2\pi-x)\,\mathrm dx=\pi^2/3$。由于 $f(2\pi-x)=f(x)$，正弦系数 $b_n=0$。令 $I_n=\int_0^{2\pi}f(x)\cos nx\,\mathrm dx$。由 $f(0)=f(2\pi)=0$、$f'(0)=\pi/2$、$f'(2\pi)=-\pi/2$、$f''(x)=-1/2$，两次分部积分得 $I_n=-\pi/n^2$，故 $a_n=I_n/\pi=-1/n^2$。因此
+\[f(x)=\frac{\pi^2}{6}-\sum_{n=1}^{\infty}\frac{\cos nx}{n^2},\quad 0\le x\le2\pi.\]
+令 $x=0$，由 $f(0)=0$ 得 $\sum_{n=1}^{\infty}1/n^2=\pi^2/6$。
+
+(2) 将级数从 $0$ 到 $x$ 积分两次：
+\[\int_0^x\int_0^u f(t)\,\mathrm dt\,\mathrm du=\frac{\pi^2x^2}{12}+\sum_{n=1}^{\infty}\frac{\cos nx-1}{n^4}.\]
+另一方面，$\int_0^u f(t)\,\mathrm dt=\pi u^2/4-u^3/12$。取 $x=\pi$，左边等于 $\pi^4/16$，故
+\[\frac{\pi^4}{16}=\frac{\pi^4}{12}+\sum_{n=1}^{\infty}\frac{(-1)^n-1}{n^4}.\]
+于是奇数项倒数四次方之和为 $\pi^4/96$。令 $S=\sum_{n=1}^{\infty}1/n^4$，偶数项之和为 $S/16$，奇数项之和为 $15S/16$，故 $15S/16=\pi^4/96$，从而 $S=\pi^4/90$。
+
+\item[第 7 题] 令 $D=\{x\in(a,b):f(x)\ne0\}$。方程在 $(a,b)$ 上有唯一连续解的充要条件是：
+
+
+1. $D$ 在 $(a,b)$ 中稠密；
+
+2. $g(x)=0$ 对每个满足 $f(x)=0$ 的 $x\in(a,b)$ 成立，且 $g/f$ 在 $D$ 上有连续延拓到整个 $(a,b)$。
+
+事实上，若连续解 $y$ 存在，则在 $D$ 上必有 $y=g/f$，且在 $f=0$ 处必有 $g=0$，故条件 2 必要。若 $D$ 不稠密，则存在非空开区间 $I\subset(a,b)$，使 $f$ 在 $I$ 上恒为零。取非零连续函数 $h$，其支集包含于 $I$，则 $y+h$ 也是连续解，故唯一性要求 $D$ 稠密。
+
+反之，若上述两个条件成立，设 $y$ 为 $g/f$ 的连续延拓，则在 $D$ 上有 $fy=g$；在 $f=0$ 处也因 $g=0$ 而成立，因此 $y$ 是连续解。任何其他连续解在 $D$ 上均等于 $g/f$，由 $D$ 的稠密性及连续性可知它与 $y$ 处处相等，故解唯一。特别地，$f$ 处处非零是充分条件，但不是必要条件。
+
+\item[第 8 题] 必要性：若含参量积分在 $\alpha\in[0,+\infty)$ 上一致收敛，则特别在 $\alpha=0$ 时收敛；此时积分就是 $\int_0^{+\infty}f(x)\,\mathrm dx$。
+充分性：设 $\int_0^{+\infty}f(x)\,\mathrm dx$ 收敛。由 Cauchy 准则，任取 $\varepsilon>0$，存在 $A_0>0$，使得当 $B>A\ge A_0$ 时，$|\int_A^B f(x)\,\mathrm dx|<\varepsilon$。固定这样的 $A,B$，令 $F_A(t)=\int_A^t f(x)\,\mathrm dx$，则对 $t\in[A,B]$ 有 $|F_A(t)|<\varepsilon$。当 $\alpha=0$ 时，尾积分绝对值小于 $\varepsilon$；当 $\alpha>0$ 时，分部积分得
+\[\int_A^B e^{-\alpha x}f(x)\,\mathrm dx=e^{-\alpha B}F_A(B)+\alpha\int_A^B e^{-\alpha x}F_A(x)\,\mathrm dx.\]
+故
+\[\left|\int_A^B e^{-\alpha x}f(x)\,\mathrm dx\right|\le\varepsilon e^{-\alpha B}+\alpha\varepsilon\int_A^B e^{-\alpha x}\,\mathrm dx\le2\varepsilon.\]
+该估计与 $\alpha\in[0,+\infty)$ 无关。由含参量反常积分的一致 Cauchy 准则，原积分在该参数范围上一致收敛。
+
+\item[第 9 题] 在第一卦限球面上取球坐标 $x=a\sin\varphi\cos\theta$、$y=a\sin\varphi\sin\theta$、$z=a\cos\varphi$，其中 $0\le\varphi\le\pi/2$、$0\le\theta\le\pi/2$，且 $\mathrm dS=a^2\sin\varphi\,\mathrm d\varphi\,\mathrm d\theta$。利用第一卦限球面的对称性，原积分等于 $3\iint_Sx^3y^3z\,\mathrm dS$。其中
+\[\iint_Sx^3y^3z\,\mathrm dS=a^9\int_0^{\pi/2}\sin^7\varphi\cos\varphi\,\mathrm d\varphi\int_0^{\pi/2}\cos^3\theta\sin^3\theta\,\mathrm d\theta=\frac{a^9}{8}\cdot\frac1{12}=\frac{a^9}{96}.\]
+因此原积分为 $3a^9/96=a^9/32$。
+\end{description}
+\end{document}

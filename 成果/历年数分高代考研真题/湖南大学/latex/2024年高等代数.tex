@@ -1,0 +1,89 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $f(x)=(x+1)^{2024}-x^{2024}-1$。
+
+(1) 求 $f'(x)$。
+
+(2) 求 $f'(x)$ 的所有复数根及在复数域和实数上的不可约因式分解。
+
+(3) 判断 $f(x)$ 是否有重根，并说明理由。
+
+\item[第 2 题] 判断题。正确的请简要证明，错误的请举出反例。
+
+(1) 已知 $V=W_1\oplus W_2$，则对任意的 $\alpha\in V$，有 $\alpha\in W_1$ 或 $\alpha\in W_2$。
+
+(2) 多项式 $p(x)$ 在数域 $K$ 上不可约，则 $p(x^2)$ 在数域 $K$ 上也不可约。
+
+(3) $n$ 为偶数，则存在 $A,B\in M_{n\times n}(\mathbb R)$，满足对任意的 $0\ne\alpha\in\mathbb R^n$，都有 $A\alpha,B\alpha$ 线性无关。
+
+\item[第 3 题] 设 $n$ 阶矩阵 $A=\begin{pmatrix}1&-1&&&\\&1&-1&&\\&&\ddots&\ddots&\\&&&1&-1\\&&&&1\end{pmatrix}$。求 $A^{-1}$。
+
+\item[第 4 题] 记 $N(A)=\{\lambda\in\mathbb C\mid \lambda A\text{ 和 }A\text{ 相似}\}$。
+
+(1) $A=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$，求 $N(A)$。
+
+(2) $A$ 不是幂零矩阵，证明：$N(A)$ 为有限集。
+
+\item[第 5 题] 已知 $V$ 为有限维线性空间，$\mathcal A$ 为 $V$ 上的线性变换。
+
+(1) 证明：$\dim V=\dim\ker\mathcal A+\dim\operatorname{Im}\mathcal A$。
+
+(2) 证明：$\mathcal A$ 可逆的充要条件是 $\mathcal A$ 为单射。
+
+(3) 举例说明 $V$ 为无限维线性空间时，(2) 不成立。
+
+\item[第 6 题] 设 $A$ 是数域 $K$ 上的 $n$ 阶矩阵，证明 $r(A)=r$ 的充要条件是：存在两个线性无关的向量组 $\alpha_1,\alpha_2,\cdots,\alpha_r\in K^n$，$\beta_1,\beta_2,\cdots,\beta_r\in K^n$，使得 $A=\alpha_1\beta_1^T+\alpha_2\beta_2^T+\cdots+\alpha_r\beta_r^T$。
+
+\item[第 7 题] 设 $A$ 为复数域上的 $n$ 阶可逆矩阵，$A^2$ 在复数域上可相似对角化，证明：$A$ 在复数域上可相似对角化。
+
+\item[第 8 题] 设 $A=(a_{ij})$ 为 $3$ 阶实正定对称矩阵，且 $a_{ij}\in\{-1,0,1\}$，求矩阵 $A$，并证明你的结论。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) $f'(x)=2024\big((x+1)^{2023}-x^{2023}\big)$。
+
+(2) 令 $\zeta=(x+1)/x$，则全部复根为 $x=1/(\zeta-1)$，其中 $\zeta^{2023}=1$ 且 $\zeta\ne1$。实数域上的不可约因式分解为 $f'(x)=2024\displaystyle\prod_{k=1}^{1011}\big((2-2\cos\theta_k)x^2+(2-2\cos\theta_k)x+1\big)$，其中 $\theta_k=2\pi k/2023$。
+
+(3) $f(x)$ 没有重根。若有重根 $\alpha$，则 $f(\alpha)=f'(\alpha)=0$，可推出 $\alpha^{2023}=1$ 且 $(\alpha+1)^{2023}=1$，进而 $|\alpha|=|\alpha+1|=1$，故 $\alpha=e^{2\pi i/3}$ 或 $e^{-2\pi i/3}$；它们不是 $2023$ 次单位根，矛盾。
+
+\item[第 2 题] (1) 错误。取 $V=\mathbb R^2$，$W_1=\mathbb R(1,0)$，$W_2=\mathbb R(0,1)$，则 $V=W_1\oplus W_2$；但 $\alpha=(1,1)$ 既不属于 $W_1$，也不属于 $W_2$。
+
+(2) 错误。取 $K=\mathbb R$，$p(x)=x^2+1$，它在 $\mathbb R[x]$ 上不可约；但 $p(x^2)=x^4+1=(x^2+\sqrt2x+1)(x^2-\sqrt2x+1)$，在 $\mathbb R[x]$ 上可约。
+
+(3) 正确。设 $n=2m$，取 $A=E$，并令 $B$ 为由 $m$ 个分块 $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ 沿对角线排列成的分块对角矩阵，则 $B^2=-E$。若 $A\alpha$ 与 $B\alpha$ 线性相关，则 $B\alpha=c\alpha$ 对某个 $c\in\mathbb R$ 成立，于是 $-\alpha=B^2\alpha=c^2\alpha$，与 $\alpha\ne0$ 矛盾。
+
+\item[第 3 题] 令 $A=I-N$，其中 $N$ 是上超对角线元素为 $1$、其余元素为 $0$ 的幂零矩阵，且 $N^n=0$。故 $A^{-1}=I+N+N^2+\cdots+N^{n-1}=\begin{pmatrix}1&1&1&\cdots&1\\0&1&1&\cdots&1\\0&0&1&\cdots&1\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&1\end{pmatrix}$。
+
+\item[第 4 题] (1) $A=E_{13}$。当 $\lambda\ne0$ 时，$\lambda A$ 与 $A$ 有相同的 Jordan 标准形 $J_2(0)\oplus(0)$，因此相似；当 $\lambda=0$ 时，$\lambda A=0$ 与非零矩阵 $A$ 不相似。因此 $N(A)=\mathbb C\setminus\{0\}$。
+
+(2) 设 $A$ 的非零特征值组成的集合为 $S=\{\mu_1,\ldots,\mu_s\}$。因 $A$ 不是幂零矩阵，$S\ne\varnothing$。若 $\lambda\in N(A)$，则 $\lambda A$ 与 $A$ 相似，二者特征值集合相同。固定 $\mu_1\in S$，有 $\lambda\mu_1\in S$，所以 $\lambda\in\{\mu_j/\mu_1\mid j=1,\ldots,s\}$，故 $N(A)$ 有限。
+
+\item[第 5 题] (1) 取 $\ker\mathcal A$ 的一组基 $u_1,\ldots,u_s$，并把它扩充为 $V$ 的一组基 $u_1,\ldots,u_s,v_1,\ldots,v_t$。其中 $s=\dim\ker\mathcal A$，$s+t=\dim V$。下面证明 $\mathcal Av_1,\ldots,\mathcal Av_t$ 是 $\operatorname{Im}\mathcal A$ 的一组基。任取 $y\in\operatorname{Im}\mathcal A$，存在 $x\in V$ 使 $y=\mathcal Ax$。将 $x$ 按上述基展开，因 $\mathcal Au_i=0$，可得 $y$ 是 $\mathcal Av_1,\ldots,\mathcal Av_t$ 的线性组合。若 $\sum_j b_j\mathcal Av_j=0$，则 $\sum_j b_jv_j\in\ker\mathcal A$；它又属于 $\operatorname{span}\{v_1,\ldots,v_t\}$，而该空间与 $\operatorname{span}\{u_1,\ldots,u_s\}$ 交为 $0$，故所有 $b_j=0$。于是 $\dim\operatorname{Im}\mathcal A=t$，因此 $\dim V=s+t=\dim\ker\mathcal A+\dim\operatorname{Im}\mathcal A$。
+
+(2) 若 $\mathcal A$ 可逆，则 $\mathcal A$ 有逆映射，因而为单射。反过来，若 $\mathcal A$ 为单射，则 $\ker\mathcal A=\{0\}$。由(1)，$\dim\operatorname{Im}\mathcal A=\dim V$；又 $\operatorname{Im}\mathcal A\subseteq V$，故 $\operatorname{Im}\mathcal A=V$。因此 $\mathcal A$ 既单又满，可逆。
+
+(3) 取无限维线性空间 $V=K[x]$，定义 $T:K[x]\to K[x]$，$T(p(x))=xp(x)$。若 $T(p)=0$，则 $xp(x)=0$，从而 $p(x)=0$，所以 $T$ 是单射。但常数多项式 $1$ 不在 $T$ 的像中，因为 $xp(x)$ 都被 $x$ 整除。因此 $T$ 不满射，也不可逆，这说明无限维情形下“单射推出可逆”不成立。
+
+\item[第 6 题] 充分性：设 $A=\alpha_1\beta_1^T+\cdots+\alpha_r\beta_r^T$，且两组向量分别线性无关。令 $P=(\alpha_1,\ldots,\alpha_r)$，$Q=(\beta_1,\ldots,\beta_r)$，则 $A=PQ^T$。由于 $P,Q$ 列满秩，存在矩阵 $L,R$ 使 $LP=I_r$、$Q^TR=I_r$，于是 $LAR=I_r$，故 $r(A)\ge r$；又 $A=PQ^T$，故 $r(A)\le r$，所以 $r(A)=r$。
+必要性：若 $r(A)=r$，取 $A$ 的列空间的一组基 $\alpha_1,\ldots,\alpha_r$，令 $P=(\alpha_1,\ldots,\alpha_r)$。存在 $r\times n$ 矩阵 $C$ 使 $A=PC$。由 $r(A)=r(P)=r$ 得 $r(C)=r$，故 $C$ 的行线性无关。将 $C$ 的第 $i$ 行记为 $\beta_i^T$，则 $\beta_1,\ldots,\beta_r$ 线性无关，且 $A=\alpha_1\beta_1^T+\cdots+\alpha_r\beta_r^T$。
+
+\item[第 7 题] 因为 $A$ 可逆，所以 $A^2$ 也可逆，故 $A^2$ 的特征值均非零。设 $A^2$ 的不同特征值为 $\mu_1,\ldots,\mu_s$。由于 $A^2$ 可对角化，$V=\bigoplus_{i=1}^s W_i$，其中 $W_i=\ker(A^2-\mu_iI)$。又 $A$ 与 $A^2$ 可交换，故每个 $W_i$ 是 $A$-不变子空间。在 $W_i$ 上，$(A|_{W_i})^2=\mu_i I$，所以 $A|_{W_i}$ 的极小多项式整除 $x^2-\mu_i$。由于 $\mu_i\ne0$，该多项式在复数域上无重根，故 $A|_{W_i}$ 可对角化。将各 $W_i$ 上的特征向量基合并，即得 $V$ 的 $A$ 的特征向量基，因此 $A$ 在复数域上可相似对角化。
+
+\item[第 8 题] 正定矩阵的对角元为正，结合 $a_{ii}\in\{-1,0,1\}$，得 $a_{11}=a_{22}=a_{33}=1$。对任意 $i\ne j$，相应的二阶主子式正定，故 $1-a_{ij}^2>0$。又 $a_{ij}\in\{-1,0,1\}$，只能有 $a_{ij}=0$。因此 $A=I_3$；反过来，$I_3$ 确为满足条件的实正定对称矩阵。
+\end{description}
+\end{document}

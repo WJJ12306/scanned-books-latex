@@ -1,0 +1,192 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东北师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求 $\displaystyle \lim_{n\to\infty}\left(1+\frac12+\cdots+\frac1n\right)^{1/n}$。
+
+\item[第 2 题] 求 $\displaystyle \lim_{x\to0}\frac{\int_0^{\sin^2 x}t e^t\,dt}{\sqrt{1+x^4}-1}$。
+
+\item[第 3 题] 求 $\displaystyle\lim_{(x,y)\to(\infty,\infty)}\frac{x+y}{x^2-xy+y^2}$。
+
+\item[第 4 题] 计算 $\displaystyle\iint_D [x^2+y^2] \,dx\,dy$，其中 $D=\{(x,y)\mid -1\le x\le1,-1\le y\le1\}$，函数 $[\cdot]$ 是取整函数。
+
+\item[第 5 题] 计算 $\displaystyle\int_{-\pi}^{\pi}\left(2+\sum_{n=1}^{100}\frac{\cos nx}{n}\right)^2\,dx$。
+
+\item[第 6 题] 计算曲线积分 $\displaystyle\int_C(4x^3y^3-3y^2+6y+1)\,dx+(3x^4y^2-6xy+10x-4)\,dy$。积分路径 $C$ 是圆弧 $x^2+y^2=1$，$x\ge0,y\ge0$，起点是 $(1,0)$，终点是 $(0,1)$。
+
+\item[第 7 题] 设 $u=e^{x+y}$，而 $y$ 是由方程 $y-\frac12\sin y=x$ 所确定的函数，求 $\frac{du}{dx},\frac{d^2u}{dx^2}$。
+
+\item[第 8 题] 设 $f(x)$ 在 $[a,b]$ 上连续，在 $(a,b)$ 上可导，$f(a)=0$，当 $x\in(a,b]$ 时 $f(x)>0$。证明：$\frac{f'(x)}{f(x)}$ 在 $(a,b)$ 内无界。
+
+\item[第 9 题] 设 $a>b>0$，求级数 $\displaystyle\sum_{n=1}^{\infty}\frac{a^n+(-b)^n}{2n}(x-1)^n$ 的和函数。
+
+\item[第 10 题] 设函数 $f(x)$ 在区间 $(-\infty,+\infty)$ 内连续可导，令
+\[\adjustbox{max width=\linewidth}{\(\displaystyle f_n(x)=\frac n2\left[f\left(x+\frac1n\right)-f\left(x-\frac1n\right)\right]\text{，}\)}\]
+$n=1,2,3,\cdots$。
+
+(1) 证明：对任意的闭区间 $[\alpha,\beta]$，函数列 $\{f_n(x)\}$ 在 $[\alpha,\beta]$ 上一致收敛。
+
+(2) 求 $\displaystyle\lim_{n\to\infty}\int_0^{2024}f_n(x)\,dx$。
+
+\item[第 11 题] 设数项级数 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛，$\displaystyle\sum_{n=1}^{\infty}(b_{n+1}-b_n)$ 绝对收敛。证明：$\displaystyle\sum_{n=1}^{\infty}a_nb_n$ 收敛。
+
+\item[第 12 题] 设 $a_0\in(-\infty,+\infty)$，$a_n=\cos a_{n-1}$（$n=1,2,3,\cdots$）。证明：数列 $\{a_n\}$ 收敛。
+
+\item[第 13 题] 设函数 $f(x)$ 在 $[0,1]$ 上单调增加，$f(0)>0$，$f(1)<1$。证明：对任意的 $\alpha>0$，存在 $\xi\in(0,1)$，使得 $f(\xi)=\xi^\alpha$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 $H_n=1+\frac12+\cdots+\frac1n$。由调和和的积分比较，$1\le H_n\le 1+\int_1^n\frac{dx}{x}=1+\ln n$。于是
+\[
+0\le \frac{\ln H_n}{n}\le \frac{\ln(1+\ln n)}{n}\longrightarrow 0.
+\]
+因此 $\ln(H_n^{1/n})=\frac{\ln H_n}{n}\to0$，从而
+\[
+\lim_{n\to\infty}\left(1+\frac12+\cdots+\frac1n\right)^{1/n}=1.
+\]
+
+\item[第 2 题] 令 $u=\sin^2 x$，则当 $x\to0$ 时，$u=x^2+O(x^4)$，从而 $u^2=x^4+O(x^6)$。由 $te^t=t+O(t^2)$，有
+\[
+\int_0^u te^t\,dt=\frac{u^2}{2}+O(u^3)=\frac{x^4}{2}+O(x^6).
+\]
+另一方面，
+\[
+\sqrt{1+x^4}-1=\frac{x^4}{\sqrt{1+x^4}+1}=\frac{x^4}{2}+O(x^8).
+\]
+因此原极限为 $1$。
+
+\item[第 3 题] 这里 $(x,y)\to(\infty,\infty)$ 表示 $x\to+\infty$ 且 $y\to+\infty$，故 $x,y$ 最终均为正。令 $r=\sqrt{x^2+y^2}$，则 $r\to\infty$。有
+\[
+x^2-xy+y^2=\frac12(x^2+y^2)+\frac12(x-y)^2\ge \frac12r^2,
+\qquad 0<x+y\le \sqrt2\,r.
+\]
+因此
+\[
+0\le \frac{x+y}{x^2-xy+y^2}\le \frac{2\sqrt2}{r}\longrightarrow 0.
+\]
+由夹逼定理，所求极限为 $0$。
+
+\item[第 4 题] 在正方形 $D$ 中有 $0\le x^2+y^2\le2$。当 $x^2+y^2<1$ 时，取整值为 $0$；当 $1\le x^2+y^2<2$ 时，取整值为 $1$。单位圆盘完全包含在 $D$ 内。边界圆及正方形顶点均为零测集，对积分无影响。因此，积分等于正方形中单位圆盘外部分的面积：\[
+\iint_D [x^2+y^2] \,dx\,dy=\operatorname{area}(D)-\pi=4-\pi.
+\]
+
+\item[第 5 题] 利用三角函数在 $[-\pi,\pi]$ 上的正交性：对正整数 $n,m$，有 $\int_{-\pi}^{\pi}\cos nx\,dx=0$，且 $\int_{-\pi}^{\pi}\cos nx\cos mx\,dx=0$（$m\ne n$）；当 $m=n$ 时，该积分为 $\pi$。展开被积函数平方后，常数项积分为 $\int_{-\pi}^{\pi}4\,dx=8\pi$，与常数项相乘的余弦项及不同频率之间的交叉项积分均为 $0$。相同频率项的积分为 $\sum_{n=1}^{100}\frac{1}{n^2}\int_{-\pi}^{\pi}\cos^2 nx\,dx=\pi\sum_{n=1}^{100}\frac{1}{n^2}$。因此，原积分为 $\displaystyle 8\pi+\pi\sum_{n=1}^{100}\frac{1}{n^2}$。
+
+\item[第 6 题] 令 \(F(x,y)=x^4y^3-3xy^2+6xy+x\)，则 \(F_x=4x^3y^3-3y^2+6y+1\)，\(F_y=3x^4y^2-6xy+6x\)。因此原被积形式可写为
+\[
+P\,dx+Q\,dy=dF+(4x-4)\,dy.
+\]
+沿路径从 \((1,0)\) 到 \((0,1)\)，有 \(\int_C dF=F(0,1)-F(1,0)=-1\)。参数化圆弧为 \(x=\cos t,\ y=\sin t\)，\(0\le t\le\frac{\pi}{2}\)，于是
+\[
+\int_C(4x-4)\,dy=\int_0^{\pi/2}(4\cos t-4)\cos t\,dt=\pi-4.
+\]
+故原曲线积分为 \(-1+(\pi-4)=\boxed{\pi-5}\)。
+
+\item[第 7 题] 对 $y-\frac12\sin y=x$ 两边关于 $x$ 求导，得
+\[
+y'-\frac12\cos y\,y'=1,
+\qquad y'=\frac{2}{2-\cos y}.
+\]
+令 $D=2-\cos y$，则 $D'=\sin y\,y'=\frac{2\sin y}{D}$，从而
+\[
+y''=\left(\frac{2}{D}\right)'=-\frac{2D'}{D^2}=-\frac{4\sin y}{D^3}.
+\]
+由于 $u=e^{x+y}$，有 $u'=u(1+y')$，故
+\[
+\frac{du}{dx}=e^{x+y}\frac{4-\cos y}{2-\cos y}.
+\]
+再求导：
+\[
+\frac{d^2u}{dx^2}=u(1+y')^2+uy''
+=e^{x+y}\left[\left(\frac{4-\cos y}{2-\cos y}\right)^2-\frac{4\sin y}{(2-\cos y)^3}\right].
+\]
+
+\item[第 8 题] 反证。假设存在 $M>0$，使得对所有 $x\in(a,b)$ 都有 $\left|\frac{f'(x)}{f(x)}\right|\le M$。固定 $c\in(a,b)$。对任意 $x\in(a,c)$，函数 $\ln f$ 在 $[x,c]$ 上连续、在 $(x,c)$ 上可导。由拉格朗日中值定理，存在 $\xi\in(x,c)$ 使得
+\[
+\ln f(c)-\ln f(x)=\frac{f'(\xi)}{f(\xi)}(c-x).
+\]
+因此 $\ln f(x)\ge \ln f(c)-M(c-x)\ge \ln f(c)-M(c-a)$，从而
+\[
+f(x)\ge f(c)e^{-M(c-a)}>0\qquad (a<x<c).
+\]
+令 $x\to a^+$，由 $f$ 在 $[a,b]$ 上连续，得到 $f(a)\ge f(c)e^{-M(c-a)}>0$，与 $f(a)=0$ 矛盾。因此 $\frac{f'(x)}{f(x)}$ 在 $(a,b)$ 内无界。
+
+\item[第 9 题] 令 $z=x-1$，则原级数可写为 $\displaystyle\frac12\sum_{n=1}^{\infty}\frac{(az)^n}{n}+\frac12\sum_{n=1}^{\infty}\frac{(-bz)^n}{n}$。由于 $a>b>0$，收敛半径为 $1/a$。当 $|z|<1/a$ 时，利用 $\displaystyle\sum_{n=1}^{\infty}\frac{w^n}{n}=-\ln(1-w)$，得
+\[
+S(x)=-\frac12\ln(1-az)-\frac12\ln(1+bz)=-\frac12\ln\bigl[(1-a(x-1))(1+b(x-1))\bigr].
+\]
+当 $z=1/a$ 时，第一部分为发散的调和级数，第二部分收敛，故级数发散。当 $z=-1/a$ 时，第一部分为收敛的交错调和级数，第二部分绝对收敛，故级数收敛，且
+\[
+S\left(1-\frac1a\right)=-\frac12\ln 2-\frac12\ln\left(1-\frac ba\right)=-\frac12\ln\left[2\left(1-\frac ba\right)\right].
+\]
+因此收敛区间为 $\displaystyle\left[1-\frac1a,1+\frac1a\right)$；区间内部的和函数如上式，左端点的值如上。
+
+\item[第 10 题] 由 Newton–Leibniz 公式并作代换 $t=x+s/n$，得
+\[
+f_n(x)=\frac n2\int_{x-1/n}^{x+1/n}f'(t)\,dt
+=\frac12\int_{-1}^{1}f'\left(x+\frac{s}{n}\right)\,ds.
+\]
+固定闭区间 $[\alpha,\beta]$。当 $n\ge1$ 时，$x\in[\alpha,\beta]$、$s\in[-1,1]$ 蕴含 $x+s/n\in K=[\alpha-1,\beta+1]$。$f'$ 在紧区间 $K$ 上一致连续，故
+\[
+\sup_{x\in[\alpha,\beta]}|f_n(x)-f'(x)|
+\le \sup_{\substack{u,v\in K\\|u-v|\le 1/n}}|f'(u)-f'(v)|\longrightarrow 0.
+\]
+因此 $f_n\to f'$ 在任意闭区间上一致收敛。
+
+由此在 $[0,2024]$ 上一致收敛，且
+\[
+\left|\int_0^{2024}f_n(x)\,dx-\int_0^{2024}f'(x)\,dx\right|
+\le 2024\sup_{x\in[0,2024]}|f_n(x)-f'(x)|\longrightarrow 0.
+\]
+再由 Newton–Leibniz 公式，
+\[
+\lim_{n\to\infty}\int_0^{2024}f_n(x)\,dx
+=\int_0^{2024}f'(x)\,dx=f(2024)-f(0).
+\]
+
+\item[第 11 题] 由 \(\sum_{n=1}^{\infty}|b_{n+1}-b_n|<\infty\)，对任意 \(m>n\)，有 \(|b_m-b_n|\leq\sum_{k=n}^{m-1}|b_{k+1}-b_k|\to0\)（当 \(n\to\infty\)），故 \(\{b_n\}\) 收敛。设其极限为 \(B\)，并令 \(c_n=b_n-B\)。于是 \(c_n\to0\)，且
+\[
+\sum_{n=1}^{\infty}|c_{n+1}-c_n|=\sum_{n=1}^{\infty}|b_{n+1}-b_n|<\infty.
+\]
+将级数写成
+\[
+\sum_{n=1}^{\infty}a_nb_n=B\sum_{n=1}^{\infty}a_n+\sum_{n=1}^{\infty}a_nc_n.
+\]
+第一项收敛。证明第二项收敛：由于 \(\sum a_n\) 收敛，对任意 \(\delta>0\)，存在 \(N\)，使得 \(q\ge p\ge N\) 时 \(\left|\sum_{j=p}^{q}a_j\right|<\delta\)。令 \(A_k=\sum_{j=p}^{k}a_j\)。由 Abel 变换，
+\[
+\sum_{k=p}^{q}a_kc_k=A_qc_q+\sum_{k=p}^{q-1}A_k(c_k-c_{k+1}).
+\]
+因此
+\[
+\left|\sum_{k=p}^{q}a_kc_k\right|\leq \delta\left(\sup_n|c_n|+\sum_{n=1}^{\infty}|c_{n+1}-c_n|\right).
+\]
+括号内是有限常数，因为 \(\{c_n\}\) 有界且其全变差有限。令 \(\delta\) 任意小，即得 \(\sum a_nc_n\) 满足 Cauchy 收敛准则，故收敛。因此 \(\sum_{n=1}^{\infty}a_nb_n\) 收敛。
+
+\item[第 12 题] 设 $\varphi(x)=\cos x-x$。在 $[0,1]$ 上，$\varphi(0)=1>0$，$\varphi(1)=\cos1-1<0$，且 $\varphi'(x)=-\sin x-1<0$，故方程 $x=\cos x$ 在 $[0,1]$ 内有唯一根，记为 $\alpha$。
+
+因为 $a_1=\cos a_0\in[-1,1]$，且 $\cos([-1,1])\subset[-1,1]$，所以 $a_n\in[-1,1]$ 对所有 $n\ge1$ 成立。对任意 $x,y\in[-1,1]$，由中值定理，
+\[
+|\cos x-\cos y|\le \sin1\,|x-y|.
+\]
+令 $q=\sin1<1$。利用 $\alpha=\cos\alpha$，对 $n\ge1$ 有
+\[
+|a_{n+1}-\alpha|=|\cos a_n-\cos\alpha|\le q|a_n-\alpha|.
+\]
+于是 $|a_n-\alpha|\le q^{n-1}|a_1-\alpha|\to0$，故 $a_n\to\alpha$，数列 $\{a_n\}$ 收敛。
+
+\item[第 13 题] 任取 $\alpha>0$，令 $h(x)=f(x)^{1/\alpha}$。由 $f$ 单调增加及 $0<f(0)\le f(x)\le f(1)<1$，可知 $h$ 单调增加，且 $0<h(0)\le h(x)\le h(1)<1$。令 $E=\{x\in[0,1]:h(x)\ge x\}$。若 $0\le x<h(0)$，则 $h(x)\ge h(0)>x$，故 $E$ 含有正数；又若 $x>h(1)$，则 $h(x)\le h(1)<x$，故 $E\subset[0,h(1)]$。因此 $\xi=\sup E$ 满足 $0<\xi<1$。若 $x>\xi$，则 $x\notin E$，所以由单调性，$h(\xi)\le h(x)<x$。令 $x\downarrow\xi$，得 $h(\xi)\le\xi$。反之，任取 $x<\xi$，由上确界定义可取 $y\in E$ 使 $x<y\le\xi$。于是 $h(\xi)\ge h(y)\ge y>x$。令 $x\uparrow\xi$，得 $h(\xi)\ge\xi$。故 $h(\xi)=\xi$，从而 $f(\xi)=\xi^\alpha$，且 $\xi\in(0,1)$。
+\end{description}
+\end{document}

@@ -1,0 +1,165 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）一.（10分）设矩阵 \(A=\begin{pmatrix}2&0&0\\0&1&-3\\0&2&1\end{pmatrix}\)，求矩阵 \(B\) 使得 \(A+B=BA\)。
+
+\item[第 2 题] （10 分）二.（10分）已知欧氏空间 \(\mathbb{R}^3\) 中一个基为 \(\alpha_1,\alpha_2,\alpha_3\)，其度量矩阵为 \(A=\begin{pmatrix}1&-1&0\\-1&2&0\\0&0&3\end{pmatrix}\)。向量 \(\beta=\alpha_1+2\alpha_2+3\alpha_3\)，求 \(\beta\) 长度。
+
+\item[第 3 题] （15 分）三.（15分）假设 \(A\) 是一个 \(n\) 阶反对称矩阵，其主对角线右上方元素全为 1，求 \(A\) 的秩和行列式。
+
+\item[第 4 题] （15 分）四.（15分）设 \(\begin{cases}x_1+x_2=a_1,\\x_3+x_4=a_2,\\x_1+x_3=b_1,\\x_2+x_4=b_2\end{cases}\) 是数域 \(F\) 上的线性方程组，试给出该方程组有解的充分必要条件，并在有解时求出其解。
+
+\item[第 5 题] （15 分）五.（15分）解答如下问题：1.（7分）设 \(f(x)\) 是实系数多项式，且 \(a+bi\) 是 \(f(x)\) 的一个虚根，其中 \(a,b\) 是实数，证明 \(a-bi\) 也是 \(f(x)\) 的一个虚根。2.（8分）已知 \(\sqrt{2}+i\) 是方程 \(x^6-3x^4+11x^2-9=0\) 的一个根，求该方程的其余根。
+
+\item[第 6 题] （20 分）六.（20分）设矩阵 \(A=\begin{pmatrix}-2&0&0\\2&a&2\\3&1&1\end{pmatrix}\)，且 \(-1\) 是 \(A\) 的一个特征值。1.（4分）求 \(a\) 的值。2.（8分）证明：\(A\) 可对角化，并求可逆矩阵 \(T\) 使得 \(T^{-1}AT\) 为对角阵。3.（8分）设 \(B\) 是一个 3 阶矩阵且满足 \(AB=BA\)，证明：\(B\) 也可对角化。
+
+\item[第 7 题] （20 分）七.（20分）填空题。1.（5分）在 \(\triangle ABC\) 的三边 \(AB,BC,CA\) 上分别取三点 \(E,F,G\)，使得 \(AE:AB=\alpha,\ BF:BC=\beta,\ CG:CA=\gamma\)，那么 \(\triangle EFG\) 与 \(\triangle ABC\) 的面积之比为\underline{\hspace{2em}}。2.（5分）设曲线 \(a_{11}x^2+2a_{12}xy+a_{22}y^2+2b_1x+2b_2y+c=0\) 为双曲线，则它的实轴和虚轴长度的平方和可以用二次曲线的不变量表达为\underline{\hspace{2em}}。3.（5分）双曲线 \(3x^2-2y^2+6x+4y=0\) 的渐近线为\underline{\hspace{2em}}。4.（5分）过点 \((2,3,-4)\) 且落在曲面 \(\frac{x^2}{4}+\frac{y^2}{9}-\frac{z^2}{16}=1\) 上的直线的标准方程为\underline{\hspace{2em}}。
+
+\item[第 8 题] （10 分）八.（10分）求过点 \((11,9,0)\) 与直线 \(\frac{x-1}{2}=\frac{y+3}{4}=\frac{z-5}{3}\) 和直线 \(\frac{x}{5}=\frac{y-2}{-1}=\frac{z+1}{2}\) 都相交的直线的标准方程。
+
+\item[第 9 题] （15 分）九.（15分）已知直线 \(l:\frac{x-1}{-3}=\frac{y+1}{1}=\frac{z-3}{-2}\)，平面 \(\alpha:x-y+z-2=0\)，直线 \(l\) 在平面 \(\alpha\) 上的投影直线记为 \(l_1\)。1.（7分）试求直线 \(l_1\) 的方程。2.（8分）求直线 \(l\) 绕直线 \(l_1\) 旋转所得的曲面方程。
+
+\item[第 10 题] （20 分）十.（20分）把二次曲面方程 \(x^2+2y^2+z^2-2xy-2yz+6x+3y+6z+2=0\) 化简成标准方程，写出所用坐标变换，并说明这是哪种二次曲面。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(A+B=BA\) 得 \(B(A-I)=A\)。其中
+\[
+A-I=\begin{pmatrix}1&0&0\\0&0&-3\\0&2&0\end{pmatrix},\qquad \det(A-I)=6\ne0,
+\]
+故 \(A-I\) 可逆，且
+\[
+(A-I)^{-1}=\begin{pmatrix}1&0&0\\0&0&\frac12\\0&-\frac13&0\end{pmatrix}.
+\]
+因此
+\[
+B=A(A-I)^{-1}=\begin{pmatrix}2&0&0\\0&1&\frac12\\0&-\frac13&1\end{pmatrix}.
+\]
+代入可得 \(BA=A+B=\begin{pmatrix}4&0&0\\0&2&-\frac52\\0&\frac53&2\end{pmatrix}\)，故此矩阵即为所求。
+
+\item[第 2 题] 在给定基下，\(\beta\) 的坐标列为 \(x=(1,2,3)^T\)。欧氏空间中，若度量矩阵为 \(G\)，则 \(\|\beta\|^2=x^TGx\)。因此
+\[
+Gx=\begin{pmatrix}1&-1&0\\-1&2&0\\0&0&3\end{pmatrix}\begin{pmatrix}1\\2\\3\end{pmatrix}=\begin{pmatrix}-1\\3\\9\end{pmatrix},
+\qquad
+\|\beta\|^2=(1,2,3)\begin{pmatrix}-1\\3\\9\end{pmatrix}=32.
+\]
+故 \(\|\beta\|=\sqrt{32}=4\sqrt{2}\)。
+
+\item[第 3 题] 记 \(A_n=(a_{ij})\)，其中 \(a_{ij}=1\ (i<j)\)、\(a_{ij}=0\ (i=j)\)、\(a_{ij}=-1\ (i>j)\)。
+
+先设 \(n=2m\)。反对称矩阵满足 \(\det A_{2m}=\operatorname{pf}(A_{2m})^2\)，其中 \(\operatorname{pf}\) 表示 Pfaffian。沿第一行展开：
+\[
+\operatorname{pf}(A_{2m})=\sum_{j=2}^{2m}(-1)^j a_{1j}\operatorname{pf}(A_{2m}^{\widehat{1},\widehat{j}})
+=\left(\sum_{j=2}^{2m}(-1)^j\right)\operatorname{pf}(A_{2m-2})
+=\operatorname{pf}(A_{2m-2}),
+\]
+因为删去第 \(1,j\) 行列后，剩余矩阵仍具有同样的形式，且 \(a_{1j}=1\)、\(\sum_{j=2}^{2m}(-1)^j=1\)。由 \(\operatorname{pf}(A_2)=1\) 递推得 \(\operatorname{pf}(A_{2m})=1\)，所以 \(\det A_{2m}=1\)，从而 \(\operatorname{rank}(A_{2m})=n\)。
+
+再设 \(n\) 为奇数。由 \(A_n^T=-A_n\)，有 \(\det A_n=\det(A_n^T)=\det(-A_n)=(-1)^n\det A_n=-\det A_n\)，故 \(\det A_n=0\)。为求秩，令 \(x=(x_1,\ldots,x_n)^T\)，并设 \(S_i=x_1+\cdots+x_i\)、\(S_0=0\)。方程 \(A_nx=0\) 的第 \(i\) 行为
+\[
+S_n-S_i-S_{i-1}=0.
+\]
+将第 \(i+1\) 行方程减去第 \(i\) 行方程，得到 \(x_i+x_{i+1}=0\)，故 \(x_i=(-1)^{i-1}x_1\)。当 \(n\) 为奇数时，向量 \((1,-1,1,-1,\ldots,1)^T\) 确实满足全部方程，因此零空间恰为一维，\(\operatorname{rank}(A_n)=n-1\)。
+
+综上，\(n\) 为偶数时 \(\det A_n=1\)、\(\operatorname{rank}(A_n)=n\)；\(n\) 为奇数时 \(\det A_n=0\)、\(\operatorname{rank}(A_n)=n-1\)。
+
+\item[第 4 题] 将前两式相加，得 \(x_1+x_2+x_3+x_4=a_1+a_2\)；将后两式相加，得 \(x_1+x_2+x_3+x_4=b_1+b_2\)。因此，有解必有 \(a_1+a_2=b_1+b_2\)。
+
+反之，若 \(a_1+a_2=b_1+b_2\)，令 \(x_1=t\)，其中 \(t\in F\)。依次由前三式得到
+\[
+x_2=a_1-t,\qquad x_3=b_1-t,\qquad x_4=a_2-b_1+t.
+\]
+此时 \(x_2+x_4=a_1+a_2-b_1=b_2\)，故第四式也成立。因此方程组有解的充分必要条件是 \(a_1+a_2=b_1+b_2\)。有解时全部解为
+\[
+(x_1,x_2,x_3,x_4)=(t,a_1-t,b_1-t,a_2-b_1+t),\qquad t\in F.
+\]
+
+\item[第 5 题] 1. 对实系数多项式，对任意复数 \(z\) 都有 \(f(\overline z)=\overline{f(z)}\)。因 \(f(a+bi)=0\)，故 \(f(a-bi)=f(\overline{a+bi})=\overline{f(a+bi)}=0\)。又因 \(a+bi\) 是虚根，\(b\ne 0\)，所以 \(a-bi\) 也是虚根。
+
+
+2. 令 \(y=x^2\)，则方程化为 \(p(y)=y^3-3y^2+11y-9=0\)。由已知根得 \(y_0=(\sqrt2+i)^2=1+2\sqrt2 i\)。并且 \(p(y)=(y^2-2y+9)(y-1)\)，其中二次因子的根为 \(1\pm2\sqrt2 i\)，故三次方程的根为 \(1,1+2\sqrt2 i,1-2\sqrt2 i\)。回代 \(x^2=y\)，原方程的根为 \(\pm1,\pm(\sqrt2+i),\pm(\sqrt2-i)\)。去掉题目已给的根 \(\sqrt2+i\)，其余根为 \(-\sqrt2-i,\sqrt2-i,-\sqrt2+i,1,-1\)。
+
+\item[第 6 题] 1. \(\det(\lambda I-A)=(\lambda+2)\det\begin{pmatrix}\lambda-a&-2\\-1&\lambda-1\end{pmatrix}=(\lambda+2)((\lambda-a)(\lambda-1)-2)=(\lambda+2)(\lambda^2-(a+1)\lambda+a-2)\)。由于 \(-1\) 是特征值，代入得 \(0=1+(a+1)+a-2=2a\)，故 \(a=0\)。
+
+
+2. 此时 \(\det(\lambda I-A)=(\lambda+2)(\lambda+1)(\lambda-2)\)，三个特征值互异，因此 \(A\) 可对角化。对应特征向量可取
+\[
+\lambda=-2: v_1=(-1,0,1)^T,\qquad
+\lambda=-1: v_2=(0,-2,1)^T,\qquad
+\lambda=2: v_3=(0,1,1)^T.
+\]
+令
+\[
+T=(v_1,v_2,v_3)=\begin{pmatrix}-1&0&0\\0&-2&1\\1&1&1\end{pmatrix},\qquad D=\operatorname{diag}(-2,-1,2).
+\]
+有 \(\det T=3\ne0\)，且 \(AT=TD\)，故 \(T^{-1}AT=D\)。
+
+
+3. 令 \(C=T^{-1}BT\)。由 \(AB=BA\) 及 \(A=TDT^{-1}\)，可得 \(DC=CD\)。若 \(C=(c_{ij})\)、\(D=\operatorname{diag}(d_1,d_2,d_3)\)，则 \((d_i-d_j)c_{ij}=0\)。因 \(d_1,d_2,d_3\) 两两不同，所有 \(i\ne j\) 时均有 \(c_{ij}=0\)，故 \(C\) 为对角矩阵。于是 \(B=TCT^{-1}\) 与对角矩阵相似，故 \(B\) 可对角化。
+
+\item[第 7 题] 1. 取仿射坐标 \(A=(0,0), B=(1,0), C=(0,1)\)，则 \(E=(\alpha,0), F=(1-\beta,\beta), G=(0,1-\gamma)\)。面积比为对应行列式的绝对值：\(\frac{S_{\triangle EFG}}{S_{\triangle ABC}}=\left|\det\begin{pmatrix}1-\alpha-\beta&-\alpha\\\beta&1-\gamma\end{pmatrix}\right|=|1-\alpha-\beta-\gamma+\alpha\beta+\alpha\gamma+\beta\gamma|\)。
+
+2. 记 \(I=a_{11}+a_{22}\)，\(J=a_{11}a_{22}-a_{12}^2\)，\(\Delta=\det\begin{pmatrix}a_{11}&a_{12}&b_1\\a_{12}&a_{22}&b_2\\b_1&b_2&c\end{pmatrix}\)。双曲线有 \(J<0\)。平移到中心并正交对角化后，方程为 \(\lambda_1X^2+\lambda_2Y^2+\frac{\Delta}{J}=0\)，其中 \(\lambda_1+\lambda_2=I\)、\(\lambda_1\lambda_2=J\)。若 \(a,b\) 是实、虚半轴长，则 \(a^2+b^2=\left|\frac{\Delta}{J}\right|\left(\frac1{|\lambda_1|}+\frac1{|\lambda_2|}\right)=\frac{|\Delta|}{J^2}\sqrt{I^2-4J}\)，因为 \(|\lambda_1|+|\lambda_2|=\sqrt{I^2-4J}\)。题目所说轴长按完整轴长 \(2a,2b\) 计，因此所求为 \((2a)^2+(2b)^2=\frac{4|\Delta|}{J^2}\sqrt{I^2-4J}\)。若采用半轴长约定，则答案为 \(\frac{|\Delta|}{J^2}\sqrt{I^2-4J}\)。
+
+3. 配方得 \(3(x+1)^2-2(y-1)^2=1\)。令右端常数为零得到渐近线：\(3(x+1)^2-2(y-1)^2=0\)，即 \(y-1=\pm\sqrt{\frac32}(x+1)\)。
+
+4. 设直线方向向量为 \((l,m,n)\)，代入曲面方程。常数项成立；一次项和二次项分别给出 \(l+\frac23m+\frac12n=0\) 及 \(\frac{l^2}{4}+\frac{m^2}{9}-\frac{n^2}{16}=0\)。由此得到方向向量 \((0,-3,4)\) 或 \((-1,0,2)\)。故两直线可写为 \(x=2,\ \frac{y-3}{-3}=\frac{z+4}{4}\) 以及 \(y=3,\ \frac{x-2}{-1}=\frac{z+4}{2}\)；相应参数式分别为 \((x,y,z)=(2,3,-4)+t(0,-3,4)\) 和 \((x,y,z)=(2,3,-4)+t(-1,0,2)\)，其中 \(t\in\mathbb R\)。
+
+\item[第 8 题] 设所求直线与两已知直线的交点分别为 \(Q_1=(1+2s,-3+4s,5+3s)\)、\(Q_2=(5t,2-t,-1+2t)\)。令 \(P=(11,9,0)\)。因 \(P,Q_1,Q_2\) 共线，存在 \(u\) 使 \(Q_1-P=u(Q_2-P)\)，故 \(\begin{cases}2s-10=u(5t-11),\\4s-12=u(-t-7),\\3s+5=u(2t-1).\end{cases}\) 解得 \(s=-1,t=1,u=2\)。于是 \(Q_1=(-1,-7,2)\)、\(Q_2=(5,1,1)\)，且 \(Q_2-P=(-6,-8,1)\)。因此所求直线的标准方程为 \(\frac{x-11}{-6}=\frac{y-9}{-8}=\frac{z}{1}\)（等价地，\(\frac{x-11}{6}=\frac{y-9}{8}=\frac{z}{-1}\)）。
+
+\item[第 9 题] 设平面法向量n=(1,-1,1)。取直线l上一点P=(1,-1,3)，其在平面上的正交投影为
+\(P_1=P-\frac{n\cdot P-2}{n\cdot n}n=(1,-1,3)-(1,-1,1)=(0,0,2)\)。
+直线方向向量d=(-3,1,-2)在平面内的投影为
+\(d_1=d-\frac{n\cdot d}{n\cdot n}n=(-3,1,-2)+2(1,-1,1)=(-1,-1,0)\)。
+故
+\(l_1:(x,y,z)=(0,0,2)+s(1,1,0)\)，等价地，\(x-y=0,\ z=2\)。
+
+求旋转曲面时，取轴上点\(P_0=(0,0,2)\)，轴方向向量e=(-1,-1,0)。令原直线上的点为Q(t)=(1,-1,3)+t(-3,1,-2)。其轴向参数为
+\(\tau=\frac{(Q(t)-P_0)\cdot e}{e\cdot e}=t\)，
+且到旋转轴的距离平方为
+\(\rho^2=|Q(t)-P_0|^2-\tau^2|e|^2=3(2t-1)^2\)。
+对曲面上任意点X=(x,y,z)，其轴向参数及到轴距离平方分别为
+\(\tau=\frac{(X-P_0)\cdot e}{e\cdot e}=-\frac{x+y}{2}\)，
+\(\rho^2=|X-P_0|^2-\tau^2|e|^2=x^2+y^2+(z-2)^2-\frac{(x+y)^2}{2}\)。
+因此旋转曲面的方程为
+\(x^2+y^2+(z-2)^2-\frac{(x+y)^2}{2}=3(2\tau-1)^2=3(x+y+1)^2\)。
+展开整理得
+\(5x^2+14xy+5y^2+12x+12y-2z^2+8z-2=0\)。
+
+\item[第 10 题] 二次型矩阵为 \(M=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}\)。其一组两两正交的特征向量及对应特征值为 \((1,1,1)^T,0\)、\((-1,0,1)^T,1\)、\((1,-2,1)^T,3\)。将特征向量单位化并按此顺序作列，得正交矩阵
+\[
+P=\begin{pmatrix}\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\\\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\end{pmatrix},\qquad P^TMP=\operatorname{diag}(0,1,3).
+\]
+令 \((x,y,z)^T=P(u,v,w)^T\)。原方程的线性项为 \(2b^T(x,y,z)^T\)，其中 \(b=(3,\frac32,3)^T\)；计算得 \(2P^Tb=(5\sqrt3,0,\sqrt6)^T\)。于是方程化为
+\[
+v^2+3w^2+5\sqrt3u+\sqrt6w+2=0.
+\]
+对 \(w\) 配方，\(3w^2+\sqrt6w=3(w+\frac{\sqrt6}{6})^2-\frac12\)，故方程成为
+\[
+v^2+3(w+\tfrac{\sqrt6}{6})^2+5\sqrt3u+\tfrac32=0.
+\]
+再令 \(X=u+\frac{\sqrt3}{10},\ Y=v,\ Z=w+\frac{\sqrt6}{6}\)，得到标准方程
+\[
+Y^2+3Z^2+5\sqrt3X=0.
+\]
+所用坐标变换为
+\[
+\begin{pmatrix}x\\y\\z\end{pmatrix}=P\begin{pmatrix}X-\frac{\sqrt3}{10}\\Y\\Z-\frac{\sqrt6}{6}\end{pmatrix}.
+\]
+该曲面是椭圆抛物面。
+\end{description}
+\end{document}

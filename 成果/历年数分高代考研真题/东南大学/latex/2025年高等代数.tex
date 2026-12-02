@@ -1,0 +1,135 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东南大学 2025 · 高等代数}
+\end{center}
+\noindent\textit{疑似缺题或缺文（原第3题（编号跳缺））}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $A=(a_{ij})_{3\times 3}$ 的各元素的代数余子式之和为 1，求 $\begin{vmatrix}1+a_{11}&1+a_{12}&1+a_{13}\\1+a_{21}&1+a_{22}&1+a_{23}\\1+a_{31}&1+a_{32}&1+a_{33}\end{vmatrix}$。
+
+\item[第 2 题] 多项式 $f(x)$ 无重因式，$f'(x)$ 是 $f(x)$ 的微商，$A$ 是 3 阶方阵，求 $r\!\left(\begin{pmatrix}f(A)\\f'(A)\end{pmatrix}\right)$。
+
+\item[第 3 题] $n$ 维欧氏空间 $V$ 上的变换 $f$ 满足对任意的 $\alpha\in V$，有 $f(\alpha)=a\alpha-b(\alpha,\eta)\eta$，$\|\eta\|=\sqrt{3}$。$a,b$ 取何值时，$f$ 是正交变换？
+
+\item[第 4 题] $n$ 阶方阵 $A,B$ 满足 $(A+B)^{-1}=A^{-1}+B^{-1}$。(1) 证明：$|A+B|^2=|A||B|$。(2) $A,B$ 是实矩阵，证明：$|A|=|B|$。(3) $A,B$ 是复矩阵，$|A|=|B|$ 是否成立？
+
+\item[第 5 题] 设 $A$ 为 $n$ 阶实矩阵，$a_{11}$ 的代数余子式 $A_{11}\ne0$，$A^*$ 为 $A$ 的伴随矩阵。证明：$AX=0$ 有无穷多解，当且仅当存在非零向量 $b$，使得 $Ab=0$ 且 $A^*X=b$ 有解。
+
+\item[第 6 题] 设 $A$ 是 $m\times n$ 矩阵。证明：(1) 存在矩阵 $B$ 使 $ABA=A$、$BAB=B$；(2) 若 $B$ 满足 $ABA=A$ 且 $BAB=B$，其中 $K(A)=\{X\in P^n\mid AX=0\}$，$R(B)=\{BY\mid Y\in P^m\}$，则 $P^n=K(A)\oplus R(B)$。
+
+\item[第 7 题] $A,B$ 是 $n$ 阶方阵。(1) $\operatorname{tr}(AB)$ 是否等于 $\operatorname{tr}(BA)$？(2) $A,B,A-B$ 正定，证明：$\operatorname{tr}(A^2-B^2)>0$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $e=(1,1,1)^T$，则题中的矩阵为 $A+ee^T$。对任意方阵 $A$ 及列向量 $u,v$，有矩阵行列式引理 $\det(A+uv^T)=\det A+v^T\operatorname{adj}(A)u$，该恒等式对奇异矩阵也成立。取 $u=v=e$，得
+\[
+\det(A+ee^T)=\det A+e^T\operatorname{adj}(A)e.
+\]
+$e^T\operatorname{adj}(A)e$ 是 $\operatorname{adj}(A)$ 所有元素之和，也即 $A$ 的所有代数余子式之和。因此它等于 $1$，所求为 $\boxed{\det A+1}$。
+
+\item[第 2 题] 由 $f(x)$ 无重因式（按本题通常的数域背景），有 $(f(x),f'(x))=1$。因此存在多项式 $u(x),v(x)$，使得 $u(x)f(x)+v(x)f'(x)=1$。代入矩阵 $A$，得 $u(A)f(A)+v(A)f'(A)=I_3$。令 $M=\begin{pmatrix}f(A)\\f'(A)\end{pmatrix}$。若 $MX=0$，则 $f(A)X=f'(A)X=0$，从而 $X=(u(A)f(A)+v(A)f'(A))X=0$。故 $M$ 的零空间仅含零向量；$M$ 有3列，所以列满秩，$r(M)=3$。
+
+\item[第 3 题] 将任意 $\alpha\in V$ 正交分解为 $\alpha=u+t\eta$，其中 $u\perp\eta$。于是 $f(u)=au$，且 $f(\eta)=(a-b\|\eta\|^2)\eta=(a-3b)\eta$。因此，$f$ 在 $\eta^\perp$ 上的作用是乘以 $a$，在 $\mathbb{R}\eta$ 上的作用是乘以 $a-3b$。若 $n\ge 2$，两个子空间均非零，故 $f$ 为正交变换当且仅当 $a^2=1$ 且 $(a-3b)^2=1$。解得 $(a,b)=(1,0),(1,\frac23),(-1,0),(-1,-\frac23)$。若 $n=1$，则 $\eta^\perp=\{0\}$，只需 $|a-3b|=1$，即 $a-3b=\pm1$。
+
+\item[第 4 题] 由题设中的逆矩阵可知，$A$、$B$、$A+B$ 均可逆。
+
+
+(1) 有
+\[
+A^{-1}+B^{-1}=A^{-1}(A+B)B^{-1}.
+\]
+对题设等式两边取行列式，得到
+\[
+|A+B|^{-1}=|A|^{-1}|A+B||B|^{-1}.
+\]
+由于相关行列式均非零，整理即得
+\[
+|A+B|^2=|A||B|.
+\]
+
+
+(2) 令 $C=A^{-1}B$，则 $C$ 可逆，且 $B=AC$、$A+B=A(I+C)$。题设等式化为
+\[
+(I+C)^{-1}A^{-1}=(I+C^{-1})A^{-1}.
+\]
+右乘 $A$，再左乘 $I+C$，得
+\[
+I=(I+C)(I+C^{-1})=2I+C+C^{-1},
+\]
+所以 $C+C^{-1}+I=O$。右乘 $C$ 得
+\[
+C^2+C+I=O.
+\]
+因此 $C$ 的复特征值只能是 $x^2+x+1=0$ 的根 $\omega=(-1+\sqrt{3}i)/2$ 和 $\omega^2$。当 $C$ 为实矩阵时，非实特征值按共轭对出现，且每对的乘积为 $\omega\omega^2=1$，故 $|C|=1$。于是
+\[
+|B|=|AC|=|A||C|=|A|.
+\]
+
+
+(3) 对复矩阵，结论不一定成立。取一阶矩阵 $A=(1)$、$B=(\omega)$，其中 $\omega^2+\omega+1=0$。因 $1+\omega=-\omega^2$，有
+\[
+(A+B)^{-1}=(1+\omega)^{-1}=-\omega=1+\omega^{-1}=A^{-1}+B^{-1}.
+\]
+但 $|A|=1$、$|B|=\omega\ne1$。故复矩阵情形下 $|A|=|B|$ 不一定成立。
+
+\item[第 5 题] 若 $AX=0$ 有无穷多解，则 $\det A=0$，故 $AA^*=(\det A)I=O$。又因为 $A^*$ 的 $(1,1)$ 元为 $A_{11}\ne0$，取 $b=A^*e_1$ 即有 $b\ne0$、$Ab=0$，且 $X=e_1$ 是 $A^*X=b$ 的一个解。
+
+反过来，若存在这样的 $b$，则 $Ab=0$ 且 $b\ne0$，所以 $tb$（$t\in\mathbb R$）给出 $AX=0$ 的无穷多解。
+
+\item[第 6 题] (1) 设 $r=\operatorname{rank}(A)$。由矩阵的秩标准形，存在可逆矩阵 $U\in GL_m(P)$、$V\in GL_n(P)$，使得 $A=UDV$，其中 $D=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$ 是 $m\times n$ 矩阵。令 $B=V^{-1}D^TU^{-1}$，则 $B$ 为 $n\times m$ 矩阵。利用 $DD^TD=D$ 和 $D^TDD^T=D^T$，有
+\[
+ABA=UDD^TDV=UDV=A,
+\]
+并且
+\[
+BAB=V^{-1}D^T U^{-1}(UDV)V^{-1}D^TU^{-1}
+=V^{-1}D^TDD^TU^{-1}=V^{-1}D^TU^{-1}=B.
+\]
+故所求矩阵 $B$ 存在。
+
+
+(2) 对任意 $x\in P^n$，写成
+\[
+x=(x-BAx)+BAx.
+\]
+由 $ABA=A$，有 $A(x-BAx)=Ax-ABAx=0$，故 $x-BAx\in K(A)$；又 $BAx=B(Ax)\in R(B)$。因此 $P^n=K(A)+R(B)$。
+
+若 $z\in K(A)\cap R(B)$，则 $Az=0$，且存在 $y\in P^m$ 使 $z=By$。由 $BAB=B$，
+\[
+z=By=BAB y=BA(By)=BAz=0.
+\]
+所以 $K(A)\cap R(B)=\{0\}$，从而 $P^n=K(A)\oplus R(B)$。
+
+\item[第 7 题] (1) 相等。设 $A=(a_{ij})$、$B=(b_{ij})$，则
+\[
+\operatorname{tr}(AB)=\sum_{i=1}^n(AB)_{ii}=\sum_{i=1}^n\sum_{j=1}^n a_{ij}b_{ji}
+=\sum_{j=1}^n\sum_{i=1}^n b_{ji}a_{ij}=\operatorname{tr}(BA).
+\]
+
+(2) 正定矩阵之和仍正定，故 $A+B$ 正定。令 $C=A-B$、$D=A+B$，则 $C,D$ 均正定。由(1)及正定矩阵 $C$ 的正定平方根，有
+\[
+\operatorname{tr}(CD)=\operatorname{tr}(C^{1/2}DC^{1/2}).
+\]
+对任意非零向量 $x$，因 $C^{1/2}$ 可逆，$C^{1/2}x\ne 0$，从而
+\[
+x^*C^{1/2}DC^{1/2}x=(C^{1/2}x)^*D(C^{1/2}x)>0.
+\]
+所以 $C^{1/2}DC^{1/2}$ 正定，其迹为正，即 $\operatorname{tr}(CD)>0$。另一方面，利用(1)，
+\[
+\operatorname{tr}(CD)=\operatorname{tr}((A-B)(A+B))
+=\operatorname{tr}(A^2+AB-BA-B^2)=\operatorname{tr}(A^2-B^2).
+\]
+因此 $\operatorname{tr}(A^2-B^2)>0$。
+\end{description}
+\end{document}

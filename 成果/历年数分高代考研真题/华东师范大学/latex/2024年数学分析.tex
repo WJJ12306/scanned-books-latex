@@ -1,0 +1,212 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东师范大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算曲面 $z=e^{x^2-y^2}+x^2$ 与曲面 $z=e^{x^2-y^2}-y^2+1$ 所围成的封闭区域的体积。
+
+\item[第 2 题] 设 $f(x)$ 是 $\mathbb R$ 上以 $2\pi$ 为周期的连续函数，以 $a_n,b_n$ 为其 Fourier 级数的系数，求 $F(x)=\frac1\pi\int_{-\pi}^{\pi}f(t)f(x+t)\,dt$ 的 Fourier 系数，用 $a_n,b_n$ 表示。
+
+\item[第 3 题] 设 $\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=a$。(1) 判断 $\lim_{n\to\infty}a_n$ 是否存在。(2) 若 $\lim_{n\to\infty}n(a_n-a_{n-1})=0$ 或 $\{a_n\}$ 单调递增，判断 $\lim_{n\to\infty}a_n$ 是否存在。
+
+\item[第 4 题] 设 $f(x)$ 在 $[0,1]$ 上有连续的导数，且 $f(0)=0$ 或 $\int_0^1 f(x)\,dx=0$。判断不等式 $\int_0^1 f^2(x)\,dx\le\int_0^1(f'(x))^2\,dx$ 是否成立。
+
+\item[第 5 题] 讨论级数 $\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{[n+(-1)^{n-1}]^p}$，$p>0$，的敛散性，收敛时需指明是绝对收敛还是条件收敛。
+
+\item[第 6 题] 解答如下问题：(1) 证明 $u_n(x)=\left(1+\frac{x}{n}\right)^n$ 在 $x\in[0,1]$ 上一致收敛。(2) 证明 $v_n(x)=\frac{1}{e^{x/n}+\left(1+\frac{x}{n}\right)^n}$ 在 $x\in[0,1]$ 上一致收敛。(3) 求 $\lim_{n\to\infty}\int_0^1\frac{dx}{e^{x/n}+\left(1+\frac{x}{n}\right)^n}$。
+
+\item[第 7 题] 设 $f$ 是定义在 $(-\infty,+\infty)$ 上的非常数函数，判断下列说法是否正确，并给出证明或反例。(1) 若 $f$ 是处处不连续的周期函数，则 $f$ 必有最小正周期。(2) 若 $f$ 是处处不连续的周期函数，则 $f$ 必没有最小正周期。(3) 若 $f$ 是周期函数但没有最小正周期，则 $f$ 必有一列趋于 $0$ 的周期。(4) 若 $f$ 是连续的周期函数，则 $f$ 必有最小正周期。
+
+\item[第 8 题] 设 $f$ 在 $(a,+\infty)$ 上有连续的导数且 $\lim_{x\to+\infty}f(x)=A$。(1) 给出例子说明 $\lim_{x\to+\infty}f'(x)$ 未必存在。(2) 若 $\lim_{x\to+\infty}f'(x)$ 存在，求其值。(3) 若 $f$ 满足 $n$ 阶可导且 $\lim_{x\to+\infty}f(x)$ 与 $\lim_{x\to+\infty}f^{(n)}(x)$ 存在，判断对任意 $k=1,\ldots,n-1$，$\lim_{x\to+\infty}f^{(k)}(x)$ 是否存在。
+
+\item[第 9 题] 设 $f:\mathbb R^2\to\mathbb R$ 连续可微，$f(0,0)=0$，$f_y(0,0)\ne0$。考虑迭代 $y_{n+1}(x)=y_n(x)-(f_y(0,0))^{-1}f(x,y_n(x))$，$y_0(x)=0$。定义 $u_{n+1}(x)=y_{n+1}(x)-y_n(x)$。(1) 证明：对任何 $\varepsilon>0$，存在 $\delta>0$，当 $|x|<\delta$ 时，$|y_n(x)|<\varepsilon$ 对任何 $n\ge0$ 成立；进而当 $\delta$ 充分小时，存在 $0<\rho<1$，使得 $|u_{n+1}(x)|\le\rho|u_n(x)|$。(2) 证明：$y(x)=\sum_{n=1}^{\infty}u_n(x)$ 是 $f(x,y)=0$ 在 $(0,0)$ 附近确定的一个连续隐函数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 两曲面的高度差为
+\[
+\bigl(e^{x^2-y^2}-y^2+1\bigr)-\bigl(e^{x^2-y^2}+x^2\bigr)=1-x^2-y^2.
+\]
+两曲面的交线在 $x^2+y^2=1$ 上，且在圆盘 $D=\{(x,y):x^2+y^2\le 1\}$ 内第二个曲面在上方。因此体积为
+\[
+\begin{aligned}
+V&=\iint_D(1-x^2-y^2)\,dx\,dy\\
+&=\int_0^{2\pi}\int_0^1(1-r^2)r\,dr\,d\theta\\
+&=2\pi\left(\frac12-\frac14\right)=\frac{\pi}{2}.
+\end{aligned}
+\]
+故所求体积为 $\frac{\pi}{2}$.
+
+\item[第 2 题] 记 $F$ 的 Fourier 系数为 $A_n,B_n$，并采用约定 $A_0/2+\sum_{n\ge1}(A_n\cos nx+B_n\sin nx)$。由定义，对 $n\ge1$，
+\[
+A_n=\frac1{\pi^2}\int_{-\pi}^{\pi}f(t)\int_{-\pi}^{\pi}f(t+x)\cos nx\,dx\,dt.
+\]
+令 $u=t+x$。因被积函数关于 $u$ 是 $2\pi$ 周期的，内层积分可改在 $[-\pi,\pi]$ 上计算；又 $\cos n(u-t)=\cos nu\cos nt+\sin nu\sin nt$，故
+\[
+\int_{-\pi}^{\pi}f(t+x)\cos nx\,dx=\pi(a_n\cos nt+b_n\sin nt).
+\]
+因此 $A_n=a_n^2+b_n^2$。同理，利用 $\sin n(u-t)=\sin nu\cos nt-\cos nu\sin nt$，
+\[
+\int_{-\pi}^{\pi}f(t+x)\sin nx\,dx=\pi(b_n\cos nt-a_n\sin nt),
+\]
+从而 $B_n=0$。常数系数为
+\[
+A_0=\frac1\pi\int_{-\pi}^{\pi}F(x)\,dx
+=\frac1{\pi^2}\int_{-\pi}^{\pi}f(t)\int_{-\pi}^{\pi}f(t+x)\,dx\,dt=a_0^2.
+\]
+这里使用了 $a_0=\frac1\pi\int_{-\pi}^{\pi}f(t)\,dt$。故 $F$ 的 Fourier 级数为
+\[
+F(x)\sim\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)\cos nx,
+\]
+即 $A_0=a_0^2$、$A_n=a_n^2+b_n^2$、$B_n=0\ (n\ge1)$。
+
+\item[第 3 题] 记 $s_n=a_1+\cdots+a_n$，题设为 $s_n/n\to a$。
+
+
+(1) 一般而言，$a_n$ 不一定收敛。取 $a_n=(-1)^n$，则 $s_n$ 在 $-1$ 与 $0$ 之间，故 $s_n/n\to0$；但 $a_n$ 在 $1$ 与 $-1$ 之间振荡，不收敛。
+
+
+(2) 若 $n(a_n-a_{n-1})\to0$，则 $a_n\to a$。任取固定的 $\lambda>1$，令 $m_n=\lfloor\lambda n\rfloor$。由 $s_k/k\to a$ 及 $m_n/n\to\lambda$，有
+\[
+\frac{s_{m_n}-s_n}{m_n-n}\longrightarrow a.
+\]
+给定 $\varepsilon>0$，当 $k$ 充分大时，$|a_k-a_{k-1}|\le\varepsilon/k$。因此对 $n<j\le m_n$，
+\[
+|a_j-a_n|\le\varepsilon\sum_{k=n+1}^{j}\frac1k\le\varepsilon\bigl(\ln\lambda+o(1)\bigr).
+\]
+于是
+\[
+\left|\frac{s_{m_n}-s_n}{m_n-n}-a_n\right|
+\le\frac1{m_n-n}\sum_{j=n+1}^{m_n}|a_j-a_n|
+\le\varepsilon\bigl(\ln\lambda+o(1)\bigr).
+\]
+结合区间平均趋于 $a$，得 $\limsup_{n\to\infty}|a_n-a|\le\varepsilon\ln\lambda$。令 $\varepsilon\to0^+$，即得 $a_n\to a$。
+
+若 $\{a_n\}$ 单调递增，则它要么有有限极限 $L$，要么趋于 $+\infty$。后一种情形会使其 Cesàro 平均 $s_n/n$ 也趋于 $+\infty$，与题设矛盾。因此 $a_n$ 有有限极限 $L$；由 Cesàro 定理，$s_n/n\to L$，故 $L=a$。
+
+\item[第 4 题] 成立；事实上，两种条件下均有更强的估计
+\[
+\int_0^1 f^2(x)\,dx\le \frac12\int_0^1(f'(x))^2\,dx.
+\]
+
+若 \(f(0)=0\)，则对每个 \(x\in[0,1]\)，由柯西–施瓦茨不等式，
+\[
+f^2(x)=\left(\int_0^x f'(t)\,dt\right)^2\le x\int_0^x(f'(t))^2\,dt.
+\]
+积分并交换积分次序，得
+\[
+\int_0^1 f^2(x)\,dx\le \int_0^1(f'(t))^2\left(\int_t^1x\,dx\right)dt
+=\frac12\int_0^1(1-t^2)(f'(t))^2\,dt
+\le\frac12\int_0^1(f'(t))^2\,dt.
+\]
+
+若 \(\int_0^1f(x)\,dx=0\)，令 \(F(x)=\int_0^x f(t)\,dt\)，则 \(F(0)=F(1)=0\)、\(F'=f\)。分部积分及柯西–施瓦茨不等式给出
+\[
+\int_0^1 f^2(x)\,dx=-\int_0^1 f'(x)F(x)\,dx
+\le \left(\int_0^1(f')^2\,dx\right)^{1/2}\left(\int_0^1F^2\,dx\right)^{1/2}.
+\]
+对满足 \(F(0)=0\) 的函数应用前面已证的估计，得到 \(\int_0^1F^2\,dx\le\frac12\int_0^1(F')^2\,dx=\frac12\int_0^1f^2\,dx\)。记 \(A=\int_0^1f^2\,dx\)、\(E=\int_0^1(f')^2\,dx\)。于是 \(A\le\sqrt{EA/2}\)；若 \(A>0\)，可得 \(A\le E/2\)，若 \(A=0\)，结论也成立。
+
+因此题设任一条件成立时，所给不等式均成立。
+
+\item[第 5 题] 令原级数的第 \(2k-1\)、\(2k\) 项配对，则第 \(k\) 对的和为
+\[
+\frac{1}{(2k)^p}-\frac{1}{(2k-1)^p}<0.
+\]
+由中值定理，存在 \(\xi_k\in(2k-1,2k)\)，使得
+\[
+0<\frac{1}{(2k-1)^p}-\frac{1}{(2k)^p}
+=p\xi_k^{-p-1}\le p k^{-p-1}.
+\]
+由于 \(p>0\)，级数 \(\sum_{k=1}^{\infty}k^{-p-1}\) 收敛，故配对后的级数收敛。原级数的奇数阶部分和与前一偶数阶部分和之差为 \((2k)^{-p}\to0\)，因此原级数按通常顺序收敛。
+
+绝对值级数可写为
+\[
+\sum_{k=1}^{\infty}\left(\frac{1}{(2k)^p}+\frac{1}{(2k-1)^p}\right),
+\]
+它与 \(\sum_{n=1}^{\infty}n^{-p}\) 同敛散。因此，\(p>1\) 时原级数绝对收敛；\(0<p\le1\) 时绝对值级数发散，而原级数收敛，故为条件收敛。
+
+\item[第 6 题] (1) 当 $0\le x\le1$ 时，利用 $\ln(1+t)=t-\frac{t^2}{2}+O(t^3)$（$t\to0$），且余项对 $t=x/n\in[0,1/n]$ 一致有界，得
+\[
+n\ln\left(1+\frac{x}{n}\right)=x-\frac{x^2}{2n}+O\left(\frac{1}{n^2}\right)=x+O\left(\frac1n\right),
+\]
+其中误差关于 $x\in[0,1]$ 一致。因此 $u_n(x)=\exp\bigl(x+O(1/n)\bigr)\to e^x$ 一致，故 $u_n$ 在 $[0,1]$ 上一致收敛到 $e^x$。
+
+
+(2) 有 $e^{x/n}\to1$ 在 $[0,1]$ 上一致，且由(1)，$u_n(x)\to e^x$ 一致。因此 $D_n(x)=e^{x/n}+u_n(x)\to1+e^x$ 一致。对所有 $n$ 及 $x\in[0,1]$，$D_n(x)\ge2$，并且 $1+e^x\ge2$。于是
+\[
+\left|v_n(x)-\frac1{1+e^x}\right|=\frac{|D_n(x)-(1+e^x)|}{D_n(x)(1+e^x)}\le \frac14|D_n(x)-(1+e^x)|\to0
+\]
+一致，故 $v_n$ 一致收敛到 $1/(1+e^x)$。
+
+
+(3) 由一致收敛及区间有限，极限可与积分交换：
+\[
+\lim_{n\to\infty}\int_0^1\frac{dx}{e^{x/n}+\left(1+\frac{x}{n}\right)^n}=\int_0^1\frac{dx}{1+e^x}.
+\]
+令 $u=e^x$，则 $dx=du/u$，故
+\[
+\int_0^1\frac{dx}{1+e^x}=\int_1^e\frac{du}{u(1+u)}=[\ln u-\ln(1+u)]_1^e=1+\ln\frac{2}{1+e}.
+\]
+所求极限为 $\boxed{1+\ln\frac{2}{1+e}}$。
+
+\item[第 7 题] 记 $\mathbf 1_{\mathbb Q}(x)$ 为有理数集的示性函数。
+
+
+(1) 不正确。取 $f(x)=\mathbf 1_{\mathbb Q}(x)$。有理数与无理数都在实数中稠密，因此 $f$ 处处不连续。对任意 $r\in\mathbb Q$，$x\in\mathbb Q$ 当且仅当 $x+r\in\mathbb Q$，所以 $r$ 是 $f$ 的周期。正有理数可以任意小，故 $f$ 没有最小正周期。
+
+
+(2) 不正确。取 $f(x)=\mathbf 1_{\mathbb Q}(x)+\sin(2\pi x)$。由于第一项处处不连续而第二项连续，$f$ 仍处处不连续。若 $T$ 是 $f$ 的周期，则
+\[
+\mathbf 1_{\mathbb Q}(x+T)-\mathbf 1_{\mathbb Q}(x)
+=\sin(2\pi x)-\sin(2\pi(x+T)).
+\]
+若 $T$ 无理，对每个有理数 $x$，左边等于 $-1$。右边是连续函数，且在稠密的有理数集上等于 $-1$，故它处处等于 $-1$。但取 $x=q-T$，其中 $q\in\mathbb Q$，则 $x$ 无理、$x+T=q$ 有理，左边等于 $1$，矛盾。因此 $T$ 必为有理数。此时示性函数项在平移 $T$ 下不变，故 $T$ 是 $f$ 的周期当且仅当 $\sin(2\pi(x+T))=\sin(2\pi x)$ 对所有 $x$ 成立，即 $T\in\mathbb Z$。所以 $f$ 的正周期恰为正整数，最小正周期为 $1$。
+
+
+(3) 正确。设 $P$ 是 $f$ 的正周期集合，且 $f$ 没有最小正周期。若 $\inf P=0$，可对每个正整数 $n$ 选取 $T_n\in P$ 使 $0<T_n<1/n$，于是 $T_n\to0$。若 $d=\inf P>0$，则 $d\notin P$，否则 $d$ 就是最小正周期。对每个 $n$，选取 $p_n\in P$ 使 $d<p_n<d+1/(2n)$。由于没有最小正周期，存在 $q_n\in P$ 满足 $0<q_n<p_n$；又因 $d$ 是下确界，$q_n>d$。两个周期之差为周期，所以
+\[
+0<p_n-q_n<\frac1{2n},
+\]
+从而得到趋于 $0$ 的正周期列。
+
+
+(4) 正确。反设连续的周期函数 $f$ 没有最小正周期。由(3)，存在正周期列 $T_n\to0$。任取 $x,y\in\mathbb R$，令 $m_n=\left\lfloor (y-x)/T_n\right\rfloor\in\mathbb Z$，则
+\[
+0\le y-(x+m_nT_n)<T_n,
+\]
+所以 $x+m_nT_n\to y$。因为 $T_n$ 是周期，整数倍 $m_nT_n$ 也是周期，故 $f(x+m_nT_n)=f(x)$。由 $f$ 在 $y$ 处连续，令 $n\to\infty$ 得 $f(y)=f(x)$。这对任意 $x,y$ 都成立，说明 $f$ 为常数，与题设矛盾。因此连续的非常数周期函数必有最小正周期。
+
+\item[第 8 题] (1) 取 $f(x)=\frac{\sin x^2}{x}$（$x>1$）。则 $f(x)\to0$，而 $f'(x)=2\cos x^2-\frac{\sin x^2}{x^2}$。沿 $x_m=\sqrt{2\pi m}$，导数趋于 $2$；沿 $y_m=\sqrt{(2m+1)\pi}$，导数趋于 $-2$，故 $f'(x)$ 的极限不存在。
+
+
+(2) 设 $\lim_{x\to+\infty}f'(x)=L$。若 $L>0$，则充分大的 $X$ 之后有 $f'(x)>L/2$。由中值定理，$f(x)-f(X)>(L/2)(x-X)$，与 $f(x)\to A$ 矛盾。若 $L<0$，同理取充分大的 $X$ 使 $f'(x)<L/2<0$，便有 $f(x)-f(X)<(L/2)(x-X)\to-\infty$，也矛盾。因此 $L=0$。
+
+
+(3) 先证明 $f^{(n)}(x)\to0$。设其极限为 $B$。固定 $h>0$，令 $\Delta_h^n f(x)=\sum_{j=0}^n(-1)^{n-j}\binom{n}{j}f(x+jh)$。由于 $f(x+jh)\to A$，有 $\Delta_h^n f(x)\to A\sum_{j=0}^n(-1)^{n-j}\binom{n}{j}=0$。有限差分的广义中值定理给出 $\Delta_h^n f(x)=h^n f^{(n)}(\xi_x)$，其中 $x<\xi_x<x+nh$。令 $x\to+\infty$，得到 $h^nB=0$，故 $B=0$。
+
+再用尾区间上的 Landau–Kolmogorov 估计：若 $g$ 在 $[X,+\infty)$ 上 $n$ 阶可导，且 $F=\sup_{t\ge X}|g(t)|$、$M=\sup_{t\ge X}|g^{(n)}(t)|$ 有限，则对 $1\le k<n$，有 $\sup_{t\ge X}|g^{(k)}(t)|\le C_{n,k}F^{1-k/n}M^{k/n}$。此估计可由 Taylor 公式得到：对任意 $t\ge X$，在 $t,t+h,\ldots,t+(n-1)h$ 处展开至 $n-1$ 阶并解 Vandermonde 线性方程，可得 $|g^{(k)}(t)|\le C_{n,k}(Fh^{-k}+Mh^{n-k})$；取 $h=(F/M)^{1/n}$ 即得（$F$ 或 $M$ 为零时由同一估计取极限处理）。
+
+对 $g=f$，$f(x)\to A$ 意味着充分靠后的尾区间上 $F$ 有统一上界；又因 $f^{(n)}(x)\to0$，$M=\sup_{t\ge X}|f^{(n)}(t)|\to0$（$X\to+\infty$）。估计遂给出 $\sup_{t\ge X}|f^{(k)}(t)|\to0$，所以对每个 $1\le k<n$，$\lim_{x\to+\infty}f^{(k)}(x)=0$。
+
+\item[第 9 题] 记 \(A=f_y(0,0)\ne0\)，并令 \(T_x(y)=y-A^{-1}f(x,y)\)。则 \(T_0(0)=0\)，且 \(T'_0(0)=1-A^{-1}f_y(0,0)=0\)。由 \(f_y\) 连续性，可取 r>0、\(d_0>0\) 和 \(0<\rho<1\)，使得当 \(|x|<d_0\)、|y|<r 时，\(|T'_x(y)|\le\rho\)。
+
+给定任意 \(\epsilon\)>0，取 \(0<r_\epsilon <\min\{r,\epsilon \}\)。因 \(T_x(0)=-A^{-1}f(x,0)\) 连续且 \(T_0(0)=0\)，可缩小 \(\delta \le d_0\)，使 \(|T_x(0)|<(1-\rho)r_\epsilon \) 对所有 |x|<\(\delta\) 成立。若 |y|\(\le\)\(r_{\epsilon }\)，由中值定理，\(|T_x(y)|\le |T_x(0)|+\rho|y|<r_\epsilon \)。由 \(y_0(x)=0\) 归纳得 \(|y_n(x)|<r_\epsilon <\epsilon \)，对所有 n\(\ge\)0、|x|<\(\delta\) 成立，这证明了(1)的一致小性。
+
+再由迭代式，对 n\(\ge\)1，\(u_{n+1}(x)=T_x(y_n(x))-T_x(y_{n-1}(x))\)。上述各项均在收缩邻域内，中值定理给出 \(|u_{n+1}(x)|\le \rho|u_n(x)|\)。因此 \(|u_n(x)|\le \rho^{n-1}|u_1(x)|\)。缩小 \(\delta\) 后，\(u_1(x)=-A^{-1}f(x,0)\) 在 |x|<\(\delta\) 上有界，故几何估计表明 \(\sum_{n=1}^{\infty}u_n(x)\) 在该区间上一致收敛。各 \(u_n\) 连续，所以其和 y(x) 连续；又由望远镜求和，\(y_n(x)=\sum_{k=1}^n u_k(x)\)，故 \(y_n\) 一致收敛到 y。
+
+对任意 |x|<\(\delta\)，将 \(y_{n+1}(x)=T_x(y_n(x))\) 取极限，利用 \(T_x\) 关于 y 连续，得 \(y(x)=T_x(y(x))\)，即 f(x,y(x))=0。并且 \(y_n(0)=0\)，故 y(0)=0。最后，在所取收缩邻域内 \(T_x\) 对 y 的压缩性也保证方程根的局部唯一性：若两个根都在该 y 邻域，它们都是 \(T_x\) 的不动点，因而相等。因此 y(x) 是 (0,0) 附近由 f(x,y)=0 确定的连续隐函数。
+\end{description}
+\end{document}

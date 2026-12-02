@@ -1,0 +1,145 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 大连理工大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题第1题：计算行列式 $\begin{vmatrix}1&1&1&1\\x_1&x_2&x_3&x_4\\x_1^2&x_2^2&x_3^2&x_4^2\\x_1^4&x_2^4&x_3^4&x_4^4\end{vmatrix}$。
+
+\item[第 2 题] 一、计算题第2题：用正交线性替换化二次型 $f(x_1,x_2,x_3)=-3x_2^2-3x_3^2-4x_1x_2+4x_1x_3+8x_2x_3$ 为标准形。
+
+\item[第 3 题] 求矩阵 $A=\begin{pmatrix}1&1&&&\\&2&2&&\\&&3&\ddots&\\&&&\ddots&n-1\\&&&&n\end{pmatrix}$ 的若尔当标准形 $J$。
+
+\item[第 4 题] 二、简答题第1题：设 $A$ 为 $m\times n$ 矩阵，$\beta\in P^m$。证明方程组 $AX=\beta$ 有解的充要条件是方程组 $\begin{pmatrix}A^T\\\beta^T\end{pmatrix}Y=\begin{pmatrix}0\\1\end{pmatrix}$ 无解。
+
+\item[第 5 题] 二、简答题第2题：证明 $f(x)=3x^4+6x^3-3x+8$ 在有理数域上不可约。
+
+\item[第 6 题] 二、简答题第3题：设 $a<0$，$X$ 为 $n-1$ 维实列向量，$B$ 是 $n-1$ 阶正定矩阵，证明：$A=\begin{pmatrix}a&X^T\\X&B\end{pmatrix}$ 的正惯性指数为 $n-1$。
+
+\item[第 7 题] 二、简答题第4题：设 $V$ 为 $n$ 维欧氏空间，$\alpha_1,\alpha_2,\cdots,\alpha_{n-1}$ 为 $V$ 中线性无关的向量，$\beta_1,\beta_2\in V$ 与 $\alpha_i\ (1\le i\le n-1)$ 正交，证明：$\beta_1,\beta_2$ 线性相关。
+
+\item[第 8 题] 二、简答题第5题：设 $\mathcal A$ 为 $n$ 维线性空间 $V$ 上的线性变换，证明：$\operatorname{Im}\mathcal A^n=\operatorname{Im}\mathcal A^{n+1}=\operatorname{Im}\mathcal A^{n+2}=\cdots$。
+
+\item[第 9 题] 二、简答题第6题：设 $A$ 为 $n$ 阶幂等矩阵，即 $A^2=A$，证明：$A$ 的秩等于迹。
+
+\item[第 10 题] 二、简答题第7题：设 $\mathcal A$ 是 $n$ 维线性空间 $V$ 上的线性变换，且 $\mathcal A$ 存在 $n$ 个不同的特征值，证明：$\mathcal A$ 有且仅有 $2^n$ 个不变子空间。
+
+\item[第 11 题] 二、简答题第8题：设 $A,B$ 为 $n$ 阶可逆矩阵，证明：存在多项式 $f(x)$，使得 $f(A)=A^{-1},\ f(B)=B^{-1}$。
+
+\item[第 12 题] 三、证明题第1题：设 $A=(a_{ij})_{n\times n}$，其中 $a_{ij}=\min\{i,j\}$，$1\le i,j\le n$。(1) 计算 $A$ 的 $k$ 阶顺序主子式。(2) 证明：$A$ 正定。
+
+\item[第 13 题] 三、证明题第2题：设 $V$ 是数域 $P$ 上的 $n$ 维线性空间，$\operatorname{Hom}(V)$ 表示 $V$ 上所有线性变换构成的线性空间。任取 $\mathcal A\in\operatorname{Hom}(V)$。(1) 令 $C(\mathcal A)=\{\mathcal B\in\operatorname{Hom}(V)\mid\mathcal A\mathcal B=\mathcal B\mathcal A\}$，证明：$C(\mathcal A)$ 是 $\operatorname{Hom}(V)$ 的子空间。(2) 设 $\mathcal A$ 在 $P$ 中有 $n$ 个不同的特征值，求 $C(\mathcal A)$ 的维数和一组基。(3) 写出 $\operatorname{Hom}(V)$ 上的一个线性变换 $\sigma$，使得 $\operatorname{Ker}\sigma=C(\mathcal A)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记原行列式为 $D$，并令 $V=\prod_{1\le i<j\le4}(x_j-x_i)$。交换任意两个变量会使 $D$ 变号，因此 $D$ 是交错多项式，可被范德蒙德行列式 $V$ 整除。$D$ 的总次数为 $0+1+2+4=7$，而 $V$ 的总次数为 $6$，所以 $D/V$ 是一次对称多项式，必为 $c(x_1+x_2+x_3+x_4)$。
+
+比较单项式 $x_2x_3^2x_4^4$ 的系数：在 $D$ 中，它由各行依次取第 $1,2,3,4$ 列得到，系数为 $1$；在 $(x_1+x_2+x_3+x_4)V$ 中，它来自 $x_4\cdot x_2x_3^2x_4^3$，系数也为 $1$。故 $c=1$，从而
+\[
+D=(x_1+x_2+x_3+x_4)\prod_{1\le i<j\le4}(x_j-x_i).
+\]
+
+\item[第 2 题] 二次型的对称矩阵为 $A=\begin{pmatrix}0&-2&2\\-2&-3&4\\2&4&-3\end{pmatrix}$。其特征多项式为 $\det(\lambda I-A)=(\lambda-1)^2(\lambda+8)$，故特征值为 $1,1,-8$。对应的两两正交特征向量可取 $v_1=(2,-1,0)^T$、$v_2=(2,4,5)^T$、$v_3=(-1,-2,2)^T$，其长度分别为 $\sqrt5,3\sqrt5,3$。将它们单位化为列向量，得正交矩阵 $Q=\begin{pmatrix}\frac2{\sqrt5}&\frac2{3\sqrt5}&-\frac13\\-\frac1{\sqrt5}&\frac4{3\sqrt5}&-\frac23\\0&\frac5{3\sqrt5}&\frac23\end{pmatrix}$，满足 $Q^TAQ=\operatorname{diag}(1,1,-8)$。令 $X=QY$，则 $f=y_1^2+y_2^2-8y_3^2$，即为所求标准形。
+
+\item[第 3 题] 矩阵 $A$ 是上三角矩阵，故其特征值为主对角线元素 $1,2,\ldots,n$。这些特征值两两不同，因此 $A$ 可对角化，若尔当标准形的所有若尔当块均为一阶块。故
+\[
+J=\operatorname{diag}(1,2,\ldots,n).
+\]
+
+\item[第 4 题] 令 $W=\operatorname{Im}A\subseteq P^m$。第二个方程组的未知量为 $Y\in P^m$，其方程等价于 $A^TY=0$ 且 $\beta^TY=1$。若 $AX_0=\beta$ 有解，则任何满足 $A^TY=0$ 的 $Y$ 都有 $\beta^TY=(AX_0)^TY=X_0^TA^TY=0$，故第二个方程组无解。反过来，若 $AX=\beta$ 无解，则 $\beta\notin W$。在 $W+P\beta$ 上定义线性函数 $\ell(w+c\beta)=c$（$w\in W,c\in P$），再将其延拓到 $P^m$。于是 $\ell$ 在 $W$ 上为零且 $\ell(\beta)=1$。存在 $Y\in P^m$ 使 $\ell(z)=Y^Tz$ 对所有 $z\in P^m$ 成立，因此 $Y^TA=0$，即 $A^TY=0$，并且 $\beta^TY=1$。所以若 $AX=\beta$ 无解，第二个方程组有解；其逆否命题给出第二个方程组无解时 $AX=\beta$ 有解。综上，两者等价。
+
+\item[第 5 题] $f$ 是整系数本原多项式。模 $23$，$3^{-1}\equiv 8$，故与 $f$ 同可约性的首一多项式为 $g(x)=8f(x)=x^4+2x^3-x-5\in\mathbb F_{23}[x]$。计算得
+\[
+x^{23}-x\equiv h(x)=7x^3-x^2-4x+2\pmod g,
+\qquad x^{23^2}-x\equiv -2x-1\pmod g.
+\]
+欧几里得算法给出 $\gcd(g,h)=1$；其非零余式依次可取 $12x^3+17x^2+2x+18$、$14x^2+14x+3$、$5x^2+6x+18$、$11x+17$、$15x+18$，最后余数为 $13$。又 $-2x-1$ 的根是 $11$，且 $g(11)\equiv14\pmod{23}$，所以 $\gcd(g,-2x-1)=1$。
+
+在有限域上，$x^{23^m}-x$ 是所有次数整除 $m$ 的首一不可约多项式之积。因此 $g$ 没有一次或二次因子。若四次多项式可约，必有一次或二次因子，故 $g$ 在 $\mathbb F_{23}$ 上不可约。由 Gauss 引理，$f$ 在 $\mathbb Q$ 上不可约。
+
+\item[第 6 题] 令 $P=\begin{pmatrix}1&0\\-B^{-1}X&I_{n-1}\end{pmatrix}$。因 $B$ 正定，$B^{-1}$ 存在且正定，因此 $X^TB^{-1}X\ge 0$。直接计算得
+\[
+P^TAP=\begin{pmatrix}a-X^TB^{-1}X&0\\0&B\end{pmatrix}.
+\]
+其中 $a-X^TB^{-1}X<0$。由惯性定理，$A$ 与该对角分块矩阵合同，故惯性指数相同；右下角 $B$ 有 $n-1$ 个正惯性指数，左上角标量为负。因此 $A$ 的正惯性指数为 $n-1$。
+
+\item[第 7 题] 令 $U=\operatorname{span}\{\alpha_1,\ldots,\alpha_{n-1}\}$。由 $\alpha_1,\ldots,\alpha_{n-1}$ 线性无关，得 $\dim U=n-1$，故 $\dim U^\perp=\dim V-\dim U=1$。题设表明 $\beta_1$ 和 $\beta_2$ 均与 $U$ 中每个向量正交，因此 $\beta_1,\beta_2\in U^\perp$。由于 $U^\perp$ 是一维空间，其中任意两个向量线性相关，故 $\beta_1,\beta_2$ 线性相关。
+
+\item[第 8 题] 令 $d_k=\dim\operatorname{Im}\mathcal A^k$，并约定 $\mathcal A^0=I$，故 $d_0=n$。由像空间构成递降链，有 $d_0\ge d_1\ge d_2\ge\cdots\ge 0$。若对 $k=0,1,\ldots,n$ 每一步都严格下降，则每次至少减少 $1$，从而 $d_{n+1}\le n-(n+1)=-1$，与维数非负矛盾。因此存在 $m\le n$ 使 $d_m=d_{m+1}$。由于 $\operatorname{Im}\mathcal A^{m+1}\subseteq\operatorname{Im}\mathcal A^m$，维数相等推出两空间相等。再利用 $\mathcal A(\operatorname{Im}\mathcal A^k)=\operatorname{Im}\mathcal A^{k+1}$，对相等的两空间施加 $\mathcal A$，即得 $\operatorname{Im}\mathcal A^{m+1}=\operatorname{Im}\mathcal A^{m+2}$；重复此论证可知此后各项均相等。因 $m\le n$，故 $\operatorname{Im}\mathcal A^n=\operatorname{Im}\mathcal A^{n+1}=\operatorname{Im}\mathcal A^{n+2}=\cdots$。
+
+\item[第 9 题] 设 $A$ 作用于 $n$ 维空间 $V$。对任意 $v\in V$，有 $v=Av+(v-Av)$，其中 $Av\in\operatorname{Im}A$，且 $A(v-Av)=Av-A^2v=0$，故 $v-Av\in\ker A$。因此 $V=\operatorname{Im}A+\ker A$。
+
+若 $w\in\operatorname{Im}A\cap\ker A$，写作 $w=Au$，则 $w=Aw=A^2u=Au=w$；而 $w\in\ker A$ 又给出 $Aw=0$，所以 $w=0$。于是 $V=\operatorname{Im}A\oplus\ker A$。
+
+取一组先由 $\operatorname{Im}A$ 的基、再由 $\ker A$ 的基组成的基。由于 $A$ 在像空间上是恒等变换、在核上为零，其矩阵为 $\operatorname{diag}(I_r,0)$，其中 $r=\dim\operatorname{Im}A=\operatorname{rank}A$。迹在相似变换下不变，故 $\operatorname{tr}A=r=\operatorname{rank}A$。
+
+\item[第 10 题] 设这 $n$ 个互不相同的特征值为 $\lambda_1,\ldots,\lambda_n$，各取对应的非零特征向量 $v_i$。不同特征值对应的特征向量线性无关，故 $v_1,\ldots,v_n$ 构成 $V$ 的一组基。记 $V_{\lambda_i}=\operatorname{span}\{v_i\}$。
+
+对任意子集 $S\subseteq\{1,\ldots,n\}$，令 $W_S=\operatorname{span}\{v_i:i\in S\}$。由于 $\mathcal A v_i=\lambda_i v_i$，$W_S$ 是 $\mathcal A$ 的不变子空间。不同子集给出不同的子空间，因此至少有 $2^n$ 个。
+
+反过来，设 $W$ 是任意 $\mathcal A$-不变子空间。对每个 $i$，定义
+\[
+p_i(x)=\prod_{j\ne i}\frac{x-\lambda_j}{\lambda_i-\lambda_j}.
+\]
+则 $p_i(\lambda_k)=\delta_{ik}$，所以 $p_i(\mathcal A)$ 是投影到 $V_{\lambda_i}$ 的算子。由于 $W$ 对 $\mathcal A$ 不变，它也对 $\mathcal A$ 的多项式保持不变；故对任意 $w\in W$，有 $p_i(\mathcal A)w\in W$。
+
+令 $S=\{i:p_i(\mathcal A)w\ne0\text{ 对某个 }w\in W\}$。若 $i\in S$，则 $W$ 含有 $V_{\lambda_i}$ 中的非零向量，因而 $V_{\lambda_i}\subseteq W$。另一方面，每个 $w\in W$ 都满足 $w=\sum_{i=1}^n p_i(\mathcal A)w$，而 $i\notin S$ 时对应项恒为零。因此 $W=\bigoplus_{i\in S}V_{\lambda_i}$。这说明每个不变子空间都唯一对应一个子集 $S$，故不变子空间恰有 $2^n$ 个。
+
+\item[第 11 题] 设 $m_A(x)$、$m_B(x)$ 分别为 $A$、$B$ 的最小多项式，并令 $m(x)=\operatorname{lcm}(m_A(x),m_B(x))$。由于 $A$、$B$ 可逆，$m_A(0)\ne 0$ 且 $m_B(0)\ne 0$，故 $m(0)\ne 0$，从而 $(x,m(x))=1$。由贝祖等式，存在多项式 $f(x),h(x)$，使得
+\[
+xf(x)+m(x)h(x)=1.
+\]
+代入 $A$，因 $m_A\mid m$，有 $m(A)=0$，于是 $Af(A)=I$，即 $f(A)=A^{-1}$。同理，代入 $B$ 得 $Bf(B)=I$，即 $f(B)=B^{-1}$。因此同一个多项式 $f(x)$ 满足题意。
+
+\item[第 12 题] 令 $L=(\ell_{ij})_{n\times n}$，其中 $\ell_{ij}=1$（$i\ge j$），否则 $\ell_{ij}=0$。则
+\[
+(LL^T)_{ij}=\sum_{r=1}^n\ell_{ir}\ell_{jr}=\#\{r:r\le i,\ r\le j\}=\min\{i,j\}=a_{ij},
+\]
+故 $A=LL^T$。对任意 $1\le k\le n$，记 $A_k$ 为 $A$ 的左上角 $k\times k$ 子矩阵，$L_k$ 为 $L$ 的左上角 $k\times k$ 子矩阵，则 $A_k=L_kL_k^T$。由于 $L_k$ 是对角元全为 $1$ 的下三角矩阵，$\det L_k=1$，于是
+\[
+\det A_k=(\det L_k)^2=1.
+\]
+因此，$A$ 的每个 $k$ 阶顺序主子式均为 $1$。
+
+又因 $L$ 是对角元全为 $1$ 的下三角矩阵，故可逆。对任意非零 $x\in\mathbb R^n$，
+\[
+x^TAx=x^TLL^Tx=(L^Tx)^T(L^Tx)=\|L^Tx\|^2>0,
+\]
+其中最后一个不等式由 $L^T$ 可逆且 $x\ne0$ 得出。因此 $A$ 正定。
+
+\item[第 13 题] (1) 零变换与 $\mathcal A$ 可交换。若 $\mathcal B_1,\mathcal B_2\in C(\mathcal A)$，且 $c_1,c_2\in P$，则
+\[
+\mathcal A(c_1\mathcal B_1+c_2\mathcal B_2)=c_1\mathcal A\mathcal B_1+c_2\mathcal A\mathcal B_2=c_1\mathcal B_1\mathcal A+c_2\mathcal B_2\mathcal A=(c_1\mathcal B_1+c_2\mathcal B_2)\mathcal A.
+\]
+故 $C(\mathcal A)$ 是 $\operatorname{Hom}(V)$ 的子空间。
+
+
+(2) 设 $\mathcal A$ 的 $n$ 个不同特征值为 $\lambda_1,\ldots,\lambda_n$，对应特征向量为 $v_1,\ldots,v_n$。这些特征向量构成 $V$ 的一组基。若 $\mathcal B\in C(\mathcal A)$，则
+\[
+\mathcal A(\mathcal Bv_i)=\mathcal B(\mathcal Av_i)=\lambda_i\mathcal Bv_i.
+\]
+由于 $\lambda_i$ 的特征子空间是一维的，存在 $\mu_i\in P$ 使得 $\mathcal Bv_i=\mu_i v_i$。由多项式插值，存在次数小于 $n$ 的多项式 $f\in P[x]$ 满足 $f(\lambda_i)=\mu_i$（$1\le i\le n$）。于是 $f(\mathcal A)v_i=\mathcal Bv_i$ 对每个基向量成立，故 $\mathcal B=f(\mathcal A)$。反过来，任意 $f(\mathcal A)$ 都与 $\mathcal A$ 可交换。因此
+\[
+C(\mathcal A)=\{f(\mathcal A):f\in P[x],\ \deg f<n\}.
+\]
+$\mathcal A$ 的最小多项式有 $n$ 个不同根，且次数为 $n$，所以 $I,\mathcal A,\ldots,\mathcal A^{n-1}$ 线性无关。它们张成 $C(\mathcal A)$，故是一组基，且 $\dim C(\mathcal A)=n$。
+
+
+(3) 定义
+\[
+\sigma:\operatorname{Hom}(V)\to\operatorname{Hom}(V),\qquad \sigma(\mathcal B)=\mathcal A\mathcal B-\mathcal B\mathcal A.
+\]
+该映射是线性的，并且 $\ker\sigma=\{\mathcal B:\mathcal A\mathcal B-\mathcal B\mathcal A=0\}=C(\mathcal A)$。
+\end{description}
+\end{document}

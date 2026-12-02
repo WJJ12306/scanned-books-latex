@@ -1,0 +1,247 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 大连理工大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将 \(f(x,y)=\dfrac{\cos x}{\cos y}\) 在 \((0,0)\) 展开为麦克劳林泰勒多项式到二阶。
+
+\item[第 2 题] 设 \(\varphi(x)=\displaystyle\int_{\sin x}^{\cos x}e^{t^2+xt}\,dt\)，求 \(\varphi'(0)\)。
+
+\item[第 3 题] 证明 \(\displaystyle\zeta(x)=\sum_{n=1}^{\infty}\frac1{n^x}\) 在 \((1,+\infty)\) 上连续可微。
+
+\item[第 4 题] 证明 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\bigl(\sqrt[n]{n}-1\bigr)\) 条件收敛。
+
+\item[第 5 题] 设 \(|a_{n+p}-a_n|\le\dfrac{p}{n^2}\)，\(n,p=1,2,\cdots\)。问 \(\{a_n\}\) 收敛吗？
+
+\item[第 6 题] 当 \(x\in(0,\pi)\) 时，证明：\(4(1-\cos x)<x(x+\sin x)\)。
+
+\item[第 7 题] \(\lim_{n\to\infty}a_n=A\) 的充要条件是：对任意的 \(\varepsilon\ge0\)，存在正整数 \(N\)，当 \(n>N\) 时，有 \(|a_n-A|\le\varepsilon\)。此说法是否正确？
+
+\item[第 8 题] \(f(x)\) 在 \([a,b]\) 上可微，\(f(a)=f(b)=0\)。证明：存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=2025f(\xi)\)。
+
+\item[第 9 题] \(f(x)\) 在 \(\mathbb R\) 上连续，以 \(T>0\) 为周期，\(\displaystyle\int_0^T f(x)\,dx=0\)；\(g(x)\) 在 \([0,+\infty)\) 上单调，且 \(\lim_{x\to+\infty}g(x)=0\)。证明：广义积分 \(\displaystyle\int_0^{+\infty}f(x)g(x)\,dx\) 收敛。
+
+\item[第 10 题] 证明：\(x\sin x\) 在 \(\mathbb R\) 上不一致连续。
+
+\item[第 11 题] \(\Gamma:y=\sqrt{2x-x^2}\)，从 \((0,0)\) 到 \((2,0)\)。求第二型曲线积分 \(\displaystyle\int_\Gamma(e^x\sin y-4y)\,dx+(e^x\cos y+4x)\,dy\)。
+
+\item[第 12 题] 设 \(V=\{(x,y,z)\mid\sqrt{x^2+y^2}\le z\le3\}\)，求 \(\displaystyle\iiint_V\sqrt{x^2+y^2}\sin(z^2)\,dx\,dy\,dz\)。
+
+\item[第 13 题] 求 \(\displaystyle\int_0^{+\infty}\frac{e^{-x}-e^{-3x}}{x}\sin x\,dx\)。
+
+\item[第 14 题] 设 \(f(x)\) 在 \(\mathbb R\) 上一致连续且有界，证明：\(\displaystyle f_n(x)=\frac{n}{1-e^{-n}}\int_0^1 f(x+t)e^{-nt}\,dt\) 一致收敛于 \(f(x)\)。
+
+\item[第 15 题] \(\{a_n\}\) 单调递减且 \(\lim_{n\to\infty}a_n=0\)。记 \(\displaystyle f(x)=\sum_{n=0}^{\infty}a_nx^n\)，\(x\in(-1,1)\)。证明：\(\displaystyle\lim_{x\to1^-}(1-x)f(x)=0\)。
+
+\item[第 16 题] 证明在 \((0,0)\) 的邻域内方程 \(x-\cos(x^2y)+e^{x+y^2}=0\) 决定连续可微函数 \(x=x(y)\)，并证明在 \(y=0\) 处取得极大值。
+
+\item[第 17 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上连续非负，且对任意的 \(x,y\ge0\)，有 \(f(x+y)\le f(x)+f(y)\)。证明：\(\displaystyle\lim_{x\to+\infty}\frac{f(x)}x\) 存在且有限。
+
+\item[第 18 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上单调递增，记 \(\displaystyle F(x)=\int_0^x f(t)\,dt\quad(x\ge0)\)。证明：\(F(x)\) 在 \(x=0\) 处存在右导数，并求 \(F'_+(0)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 在原点附近，\(\cos x=1-\dfrac{x^2}{2}+o(x^2)\)，且 \(\dfrac{1}{\cos y}=1+\dfrac{y^2}{2}+o(y^2)\)。相乘并保留总次数不超过 2 的项，得
+\[
+\frac{\cos x}{\cos y}=1+\frac{y^2-x^2}{2}+o(x^2+y^2).
+\]
+因此，二阶麦克劳林泰勒多项式为
+\[
+T_2(x,y)=1+\frac{y^2-x^2}{2}.
+\]
+
+\item[第 2 题] 令 \(F(x,t)=e^{t^2+xt}\)，由含参变量积分求导公式，
+\[
+\varphi'(x)=F(x,\cos x)(-\sin x)-F(x,\sin x)\cos x+\int_{\sin x}^{\cos x}t e^{t^2+xt}\,dt.
+\]
+代入 \(x=0\)，得
+\[
+\varphi'(0)=-1+\int_0^1 t e^{t^2}\,dt=-1+\frac{e-1}{2}=\frac{e-3}{2}.
+\]
+
+\item[第 3 题] 任取闭区间 \([\alpha,\beta]\subset(1,+\infty)\)，其中 \(\alpha>1\)。对 \(x\in[\alpha,\beta]\)，有 \(0\le n^{-x}\le n^{-\alpha}\)，且 \(\sum_{n=1}^{\infty}n^{-\alpha}\) 收敛。因此由 Weierstrass 判别法，级数 \(\sum_{n=1}^{\infty}n^{-x}\) 在 \([\alpha,\beta]\) 上一致收敛；各项连续，故其和函数 \(\zeta\) 在该区间连续。
+
+逐项求导得 \(\frac{d}{dx}n^{-x}=-(\ln n)n^{-x}\)。在 \([\alpha,\beta]\) 上，\(0\le (\ln n)n^{-x}\le (\ln n)n^{-\alpha}\)。取 \(\gamma\) 满足 \(1<\gamma<\alpha\)，则对充分大的 \(n\)，有 \(\ln n\le n^{\alpha-\gamma}\)，从而 \((\ln n)n^{-\alpha}\le n^{-\gamma}\)。故 \(\sum_{n=1}^{\infty}(\ln n)n^{-\alpha}\) 收敛，导数级数由 Weierstrass 判别法在 \([\alpha,\beta]\) 上一致收敛。由函数项级数逐项求导定理，\(\zeta\) 在该区间可微，且
+\[\zeta'(x)=-\sum_{n=1}^{\infty}\frac{\ln n}{n^x}.\]
+由于 \([\alpha,\beta]\) 是 \((1,+\infty)\) 中任意闭区间，\(\zeta\) 在整个 \((1,+\infty)\) 上连续可微。
+
+\item[第 4 题] 令 \(a_n=\sqrt[n]{n}-1=\exp\!\left(\frac{\ln n}{n}\right)-1\)。当 \(n\ge2\) 时，\(a_n>0\)，且 \(a_n\to0\)。函数 \(h(x)=\frac{\ln x}{x}\) 在 \(x>e\) 上满足 \(h'(x)=\frac{1-\ln x}{x^2}<0\)，故 \(h(n)\) 及 \(a_n=e^{h(n)}-1\) 从 \(n=3\) 起递减。因此交错级数从 \(n=3\) 起满足莱布尼茨判别法，原级数收敛。另一方面，\(\frac{a_n}{(\ln n)/n}\to1\)，而 \(\sum_{n=2}^{\infty}\frac{\ln n}{n}\) 发散（例如由积分判别法）。故 \(\sum_{n=1}^{\infty}|(-1)^{n-1}a_n|\) 发散，原级数条件收敛。
+
+\item[第 5 题] 取 \(p=1\)，由题设有 \(|a_{n+1}-a_n|\le 1/n^2\)。当 \(m>n\) 时，\(a_m-a_n=\sum_{k=n}^{m-1}(a_{k+1}-a_k)\)，故
+\[
+|a_m-a_n|\le \sum_{k=n}^{m-1}|a_{k+1}-a_k|\le \sum_{k=n}^{m-1}\frac1{k^2}\le \sum_{k=n}^{\infty}\frac1{k^2}.
+\]
+由于 \(\sum_{k=1}^{\infty}1/k^2\) 收敛，其尾和趋于零。因此对任意 \(\varepsilon>0\)，存在 \(N\)，使得 \(m>n\ge N\) 时 \(|a_m-a_n|<\varepsilon\)。所以 \(\{a_n\}\) 是柯西列，因实数完备而收敛。
+
+\item[第 6 题] 设 \(F(x)=x(x+\sin x)-4(1-\cos x)\)。则 \(F(0)=0\)，且
+\[
+F'(x)=2x+x\cos x-3\sin x.
+\]
+令 \(G(x)=F'(x)\)，则
+\[
+G'(x)=2-2\cos x-x\sin x,
+\qquad G''(x)=\sin x-x\cos x.
+\]
+再令 \(H(x)=\sin x-x\cos x\)，有 \(H(0)=0\) 且 \(H'(x)=x\sin x>0\)（\(0<x<\pi\)），所以 \(H(x)>0\)。因此 \(G''(x)>0\)，结合 \(G'(0)=0\)，得 \(G'(x)>0\)；再由 \(G(0)=0\)，得 \(G(x)>0\)，即 \(F'(x)>0\)。故 \(F(x)>F(0)=0\)（\(0<x<\pi\)），从而
+\[
+4(1-\cos x)<x(x+\sin x).
+\]
+
+\item[第 7 题] 该说法不正确。数列收敛于 \(A\) 的标准定义是：对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得当 \(n>N\) 时，\(|a_n-A|<\varepsilon\)。题中条件包含 \(\varepsilon=0\)，于是要求存在正整数 \(N\)，使得对所有 \(n>N\)，\(|a_n-A|\le0\)，即 \(a_n=A\)。因此题中条件等价于数列从某一项起恒等于 \(A\)：它足以推出 \(a_n\to A\)，但不是必要条件。
+
+例如取 \(a_n=A+1/n\)，则 \(a_n\to A\)，但对任意正整数 \(N\)，当 \(n>N\) 时仍有 \(|a_n-A|=1/n>0\)，故题中条件在 \(\varepsilon=0\) 时不成立。因此题中条件不是数列极限的充要条件。
+
+\item[第 8 题] 构造辅助函数 \(F(x)=e^{-2025x}f(x)\)。因 \(f\) 在 \([a,b]\) 上可微，故 \(F\) 在 \([a,b]\) 上连续、在 \((a,b)\) 内可导；并且 \(F(a)=F(b)=0\)。由 Rolle 定理，存在 \(\xi\in(a,b)\) 使得 \(F'(\xi)=0\)。又
+\[
+F'(x)=e^{-2025x}\bigl(f'(x)-2025f(x)\bigr).
+\]
+因此 \(0=F'(\xi)=e^{-2025\xi}\bigl(f'(\xi)-2025f(\xi)\bigr)\)。由于指数因子不为零，得到 \(f'(\xi)=2025f(\xi)\)，证毕。
+
+\item[第 9 题] 令 \(F(x)=\int_0^x f(t)\,dt\)。由 \(f\) 的周期性，\(\int_x^{x+T}f(t)\,dt=\int_0^T f(t)\,dt=0\)，故 \(F(x+T)=F(x)\)。于是 \(F\) 连续且周期，存在常数 \(M\ge 0\) 使得 \(|F(x)|\le M\) 对所有 \(x\ge0\) 成立。
+
+任取 \(0\le A<B\)。单调函数 \(g\) 在 \([A,B]\) 上有界变差，因此 \(f g\) 在该区间上 Riemann 可积。分部积分（其中最后一项为 Riemann–Stieltjes 积分）给出
+\[
+\int_A^B f(x)g(x)\,dx=F(B)g(B)-F(A)g(A)-\int_A^B F(x)\,dg(x).
+\]
+从而
+\[
+\left|\int_A^B f(x)g(x)\,dx\right|\le M\bigl(|g(A)|+|g(B)|+\operatorname{Var}_{[A,B]}(g)\bigr).
+\]
+因 \(g\) 单调且趋于 0，\(g\) 在整个定义域上符号不变，且 \(|g(x)|\) 单调不增并趋于 0。故当 \(B>A\) 时，\(|g(B)|\le |g(A)|\)，并且 \(\operatorname{Var}_{[A,B]}(g)=|g(B)-g(A)|\le |g(A)|\)。因此
+\[
+\left|\int_A^B f(x)g(x)\,dx\right|\le 3M|g(A)|\longrightarrow 0\qquad(A\to+\infty),
+\]
+且该估计对所有 \(B>A\) 一致成立。由广义积分的 Cauchy 收敛准则，\(\displaystyle\int_0^{+\infty}f(x)g(x)\,dx\) 收敛。
+
+\item[第 10 题] 取正整数列 \(x_n=n\pi\)、\(y_n=n\pi+1/n\)。则 \(|y_n-x_n|=1/n\to0\)。另一方面，\(x_n\sin x_n=0\)，且 \(\sin y_n=(-1)^n\sin(1/n)\)，因此
+\[
+|y_n\sin y_n-x_n\sin x_n|=(n\pi+1/n)\sin(1/n)\longrightarrow\pi,
+\]
+其中用了 \(n\sin(1/n)\to1\)。函数值差不趋于 \(0\)，故由一致连续的序列判别法，\(x\sin x\) 在 \(\mathbb R\) 上不一致连续。
+
+\item[第 11 题] 注意到 \(d(e^x\sin y)=e^x\sin y\,dx+e^x\cos y\,dy\)，故原积分为
+\[
+\int_\Gamma d(e^x\sin y)+4\int_\Gamma(x\,dy-y\,dx).
+\]
+第一项只与端点有关，且两端点的 \(y\) 均为 0，故其值为 0。曲线是圆 \((x-1)^2+y^2=1\) 的上半圆，从 \((0,0)\) 到 \((2,0)\)。令 \(x=1+\cos\theta\)、\(y=\sin\theta\)，其中 \(\theta\) 从 \(\pi\) 变到 0，则
+\[
+x\,dy-y\,dx=(1+\cos\theta)\,d\theta,
+\qquad \int_\Gamma(x\,dy-y\,dx)=\int_\pi^0(1+\cos\theta)\,d\theta=-\pi.
+\]
+因此原积分为 \(4(-\pi)=\boxed{-4\pi}\)。
+
+\item[第 12 题] 取柱坐标 \(x=r\cos\theta\)、\(y=r\sin\theta\)、\(z=z\)。区域对应 \(0\le z\le3\)、\(0\le r\le z\)、\(0\le\theta\le2\pi\)，且 \(\sqrt{x^2+y^2}=r\)，体积元为 \(r\,dr\,d\theta\,dz\)。因此
+\[
+I=\int_0^3\int_0^{2\pi}\int_0^z r^2\sin(z^2)\,dr\,d\theta\,dz
+=\frac{2\pi}{3}\int_0^3 z^3\sin(z^2)\,dz.
+\]
+令 \(u=z^2\)，则 \(z^3\,dz=\frac{u}{2}\,du\)，所以
+\[
+I=\frac{\pi}{3}\int_0^9 u\sin u\,du
+=\frac{\pi}{3}\bigl[-u\cos u+\sin u\bigr]_0^9
+=\frac{\pi}{3}(\sin 9-9\cos 9).
+\]
+
+\item[第 13 题] 令 \(F(a)=\int_0^{+\infty}e^{-ax}\frac{\sin x}{x}\,dx\)（\(a>0\)）。该积分收敛；在任意紧含于 \((0,+\infty)\) 的参数区间上可在积分号下求导，得
+\[
+F'(a)=-\int_0^{+\infty}e^{-ax}\sin x\,dx=-\frac{1}{a^2+1}.
+\]
+又由支配收敛定理，\(F(a)\to0\)（\(a\to+\infty\)）。因此
+\[
+F(a)=\int_a^{+\infty}\frac{ds}{s^2+1}=\frac{\pi}{2}-\arctan a=\arctan\frac1a.
+\]
+原积分为
+\[
+F(1)-F(3)=\arctan 1-\arctan\frac13=\arctan\frac12.
+\]
+故答案为 \(\boxed{\arctan\frac12}\)。
+
+\item[第 14 题] 注意归一化因子满足 \(\frac{n}{1-e^{-n}}\int_0^1 e^{-nt}\,dt=1\)，故
+\[
+f_n(x)-f(x)=\frac{n}{1-e^{-n}}\int_0^1\bigl(f(x+t)-f(x)\bigr)e^{-nt}\,dt.
+\]
+设 \(|f(x)|\le M\)。任取 \(\varepsilon>0\)，由一致连续性，可取 \(0<\delta<1\)，使得对所有 \(x\in\mathbb R\) 及 \(0\le t\le\delta\)，都有 \(|f(x+t)-f(x)|<\varepsilon/2\)。于是
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \begin{aligned}
+|f_n(x)-f(x)|
+&\le \frac{n}{1-e^{-n}}\int_0^\delta |f(x+t)-f(x)|e^{-nt}\,dt
++\frac{n}{1-e^{-n}}\int_\delta^1 |f(x+t)-f(x)|e^{-nt}\,dt\\
+&\le \frac{\varepsilon}{2}+2M\frac{e^{-n\delta}-e^{-n}}{1-e^{-n}}.
+\end{aligned}\)}\]
+
+第二项与 \(x\) 无关且随 \(n\to\infty\) 趋于零。因此存在 \(N\)，当 \(n\ge N\) 时该项小于 \(\varepsilon/2\)，从而对所有 \(x\in\mathbb R\)，\(|f_n(x)-f(x)|<\varepsilon\)。故 \(f_n\) 在 \(\mathbb R\) 上一致收敛于 \(f\)。
+
+\item[第 15 题] 由 \(\{a_n\}\) 单调递减且趋于 0，知 \(a_n\ge 0\)。任取 \(\varepsilon>0\)，取 \(N\) 使得当 \(n\ge N\) 时 \(0\le a_n<\varepsilon/2\)。对 \(0<x<1\)，有
+\[
+(1-x)f(x)=(1-x)\sum_{n=0}^{N-1}a_nx^n+(1-x)\sum_{n=N}^{\infty}a_nx^n.
+\]
+尾项满足
+\[
+0\le (1-x)\sum_{n=N}^{\infty}a_nx^n
+\le \frac{\varepsilon}{2}(1-x)\sum_{n=N}^{\infty}x^n
+=\frac{\varepsilon}{2}x^N\le\frac{\varepsilon}{2}.
+\]
+有限和项 \((1-x)\sum_{n=0}^{N-1}a_nx^n\) 在 \(x\to1^-\) 时趋于 0，故当 \(x\) 充分接近 1 时该项小于 \(\varepsilon/2\)。于是 \(0\le(1-x)f(x)<\varepsilon\)，从而 \(\lim_{x\to1^-}(1-x)f(x)=0\)。
+
+\item[第 16 题] 令 \(\Phi(x,y)=x-\cos(x^2y)+e^{x+y^2}\)。有 \(\Phi(0,0)=0\)，且
+\[
+\Phi_x(x,y)=1+2xy\sin(x^2y)+e^{x+y^2},\qquad \Phi_x(0,0)=2\ne0.
+\]
+由隐函数定理，方程在 \((0,0)\) 的某个邻域内唯一确定光滑函数 \(x=x(y)\)，且 \(x(0)=0\)。对 \(\Phi(x(y),y)=0\) 求导：
+\[
+\Phi_x x'+\Phi_y=0,\qquad \Phi_y=x^2\sin(x^2y)+2ye^{x+y^2}.
+\]
+因此 \(\Phi_y(0,0)=0\)，从而 \(x'(0)=0\)。再求导得
+\[
+\Phi_xx''+\Phi_{xx}(x')^2+2\Phi_{xy}x'+\Phi_{yy}=0.
+\]
+其中 \(\Phi_{yy}=x^4\cos(x^2y)+2e^{x+y^2}+4y^2e^{x+y^2}\)，故 \(\Phi_{yy}(0,0)=2\)。代入 \(x(0)=x'(0)=0\) 及 \(\Phi_x(0,0)=2\)，得 \(2x''(0)+2=0\)，即 \(x''(0)=-1<0\)。结合 \(x'(0)=0\)，可知 \(x=x(y)\) 在 \(y=0\) 处取得严格局部极大值。
+
+\item[第 17 题] 令 \(L=\inf_{t>0}\frac{f(t)}t\)。由 \(f(t)\ge0\) 及 \(L\le f(1)<+\infty\)，知 \(L\) 有限且非负。对任意 \(x>0\)，有 \(\frac{f(x)}x\ge L\)，故
+\[
+\liminf_{x\to+\infty}\frac{f(x)}x\ge L.
+\]
+
+任取 \(a>0\)。当 \(x>a\) 时，写成 \(x=na+r\)，其中 \(n=\lfloor x/a\rfloor\ge1\)，且 \(0\le r<a\)。由次可加性反复应用，
+\[
+f(x)=f(na+r)\le n f(a)+f(r).
+\]
+由 \(f\) 在 \([0,a]\) 上连续，令 \(M_a=\max_{0\le r\le a}f(r)<+\infty\)，则
+\[
+\frac{f(x)}x\le \frac{n f(a)}x+\frac{M_a}x.
+\]
+又因 \(na=x-r\) 且 \(0\le r<a\)，当 \(x\to+\infty\) 时，\(n/x\to1/a\)，并且 \(M_a/x\to0\)。因此
+\[
+\limsup_{x\to+\infty}\frac{f(x)}x\le\frac{f(a)}a.
+\]
+此不等式对每个 \(a>0\) 都成立，取下确界得 \(\limsup_{x\to+\infty}\frac{f(x)}x\le L\)。结合下极限估计，
+\[
+\lim_{x\to+\infty}\frac{f(x)}x=L=\inf_{t>0}\frac{f(t)}t,
+\]
+且 \(0\le L\le f(1)<+\infty\)，故极限存在且有限。
+
+\item[第 18 题] 由于 \(f\) 在 \([0,+\infty)\) 上单调递增，对任意固定的 \(h_0>0\)，当 \(0<x<h_0\) 时有 \(f(0)\le f(x)\le f(h_0)\)。因此右极限 \(\ell=\lim_{x\to0+}f(x)\) 存在且有限。又因单调函数在有界闭区间上可积，右导数的差商为
+\[
+\frac{F(h)-F(0)}{h}=\frac1h\int_0^h f(t)\,dt\qquad(h>0).
+\]
+任取 \(\varepsilon>0\)，由 \(f(t)\to\ell\)（当 \(t\to0+\)），存在 \(\delta>0\)，使得 \(0<t<\delta\) 时 \(|f(t)-\ell|<\varepsilon\)。当 \(0<h<\delta\) 时，积分端点处的单点取值不影响积分，故
+\[
+\left|\frac1h\int_0^h f(t)\,dt-\ell\right|
+\le \frac1h\int_0^h|f(t)-\ell|\,dt
+\le\varepsilon.
+\]
+所以 \(\displaystyle F'_+(0)=\lim_{h\to0+}\frac{F(h)-F(0)}h=\ell=\lim_{x\to0+}f(x)\)。若 \(f\) 在 \(0\) 处右连续，则该值也等于 \(f(0)\)。
+\end{description}
+\end{document}

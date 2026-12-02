@@ -1,0 +1,250 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京理工大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 解答如下问题：
+
+1. 利用定义证明：\((\cos x)'=-\sin x\)。
+
+2. 利用定积分定义证明：\(\displaystyle\int_0^1 x^3\,dx=\frac14\)。
+
+\item[第 2 题] 求极限：
+
+1. \(\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{2^{k/n}}{n+1/k}\)。
+
+2. \(\displaystyle\lim_{x\to0}\left(\frac1{\sin x}-\frac{\sin x}{e^x-1}\right)\)。
+
+\item[第 3 题] 设 \[f(x,y)=\begin{cases}\dfrac{xy^2}{x^2+y^4},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\]讨论 \(f(x,y)\) 在点 \((0,0)\) 的连续性、偏导数的存在性、可微性。
+
+\item[第 4 题] 求幂级数 \(\displaystyle\sum_{n=0}^{\infty}\frac{(n+1)(n+2)}{n+3}x^n\) 的收敛域以及和函数。
+
+\item[第 5 题] 设 \(I\) 是有界区间，\(f\) 在 \(I\) 上有连续的导数，记 \(F_n(x)=n\left[f\left(x+\frac1n\right)-f(x)\right]\)。
+
+1. 若 \(I\) 是闭区间，且 \(f\) 在 \(I\) 的某个邻域上有连续的导数，问 \(F_n\) 是否在 \(I\) 上一致收敛。
+
+2. 若 \(I\) 是开区间，问是否有 \(\sup_{x\in I_n}|F_n(x)-f'(x)|\to0\)，其中 \(I_n=\{x\in I:x+1/n\in I\}\)。
+
+分别说明理由。
+
+\item[第 6 题] 设 \(f(x)\) 为连续函数，求曲线积分 \[\int_L\frac{1+y^2f(xy)}{y}\,dx+\frac{x\bigl(y^2f(xy)-1\bigr)}{y^2}\,dy.\]其中 \(L\) 为从 \((3,\frac23)\) 指向 \((1,2)\) 的直线。
+
+\item[第 7 题] 证明：\(\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,dx=\frac\pi2\)，并求 \(\displaystyle\int_0^{+\infty}\frac{\sin^2(xy)}{x^2}\,dx\)。
+
+\item[第 8 题] 求曲面积分 \[\iint_\Omega\frac{x}{(x^2+y^2+z^2)^{3/2}}\,dy\,dz+\frac{y}{(x^2+y^2+z^2)^{3/2}}\,dz\,dx+\frac{z}{(x^2+y^2+z^2)^{3/2}}\,dx\,dy.\]其中 \(\Omega\) 是区域 \(|x|\le3,\ |y|\le5,\ |z|\le4\) 的表面，方向向外。
+
+\item[第 9 题] 解答如下问题：
+
+1. 叙述有限覆盖定理以及一致连续的定义。
+
+2. 利用有限覆盖定理证明连续函数在闭区间内一致连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 由导数定义，
+\[
+(\cos x)'=\lim_{h\to0}\frac{\cos(x+h)-\cos x}{h}.
+\]
+利用恒等式
+\[
+\cos(x+h)-\cos x=-2\sin\left(x+\frac h2\right)\sin\frac h2,
+\]
+可得
+\[
+\frac{\cos(x+h)-\cos x}{h}
+=-\sin\left(x+\frac h2\right)\frac{\sin(h/2)}{h/2}.
+\]
+当 \(h\to0\) 时，\(\sin(x+h/2)\to\sin x\)，且 \(\sin(h/2)/(h/2)\to1\)，因此
+\[
+(\cos x)'=-\sin x.
+\]
+
+
+2. 将 \([0,1]\) 等分为 \(n\) 段，取右端点 \(\xi_k=k/n\)，则由定积分定义，
+\[
+\int_0^1x^3\,dx
+=\lim_{n\to\infty}\sum_{k=1}^n\left(\frac kn\right)^3\frac1n
+=\lim_{n\to\infty}\frac1{n^4}\sum_{k=1}^n k^3.
+\]
+利用 \(\sum_{k=1}^n k^3=\left(\frac{n(n+1)}2\right)^2\)，有
+\[
+\frac1{n^4}\sum_{k=1}^n k^3
+=\frac14\left(1+\frac1n\right)^2\longrightarrow\frac14.
+\]
+故 \(\displaystyle\int_0^1x^3\,dx=\frac14\)。
+
+\item[第 2 题] 1. 将每项改写为
+\[
+\frac{2^{k/n}}{n+1/k}=\frac1n\frac{2^{k/n}}{1+1/(nk)}.
+\]
+又因 \(2^{k/n}\le 2\)，有
+\[
+\left|\frac1n\sum_{k=1}^n2^{k/n}\left(\frac1{1+1/(nk)}-1\right)\right|
+\le \frac{2}{n^2}\sum_{k=1}^n\frac1k\longrightarrow 0.
+\]
+因此原极限等于右端点 Riemann 和的极限：
+\[
+\lim_{n\to\infty}\frac1n\sum_{k=1}^n2^{k/n}
+=\int_0^1 2^x\,dx=\frac1{\ln 2}.
+\]
+
+
+2. 当 \(x\to0\) 时，\(\sin x=x+O(x^3)\)，\(e^x-1=x+O(x^2)\)，故
+\[
+\frac1{\sin x}=\frac1x+O(x),\qquad \frac{\sin x}{e^x-1}=1+O(x).
+\]
+于是
+\[
+\frac1{\sin x}-\frac{\sin x}{e^x-1}=\frac1x-1+O(x).
+\]
+该式当 \(x\to0^+\) 趋于 \(+\infty\)，当 \(x\to0^-\) 趋于 \(-\infty\)，所以二侧极限不存在。
+
+\item[第 3 题] 沿路径 \(x=y^2\)（取 \(y\ne 0\)）趋向原点，有
+\[
+f(y^2,y)=\frac{y^2\cdot y^2}{(y^2)^2+y^4}=\frac12.
+\]
+而 \(f(0,0)=0\)，故 \(f\) 在原点不连续。
+
+按偏导数定义，因 \(f(h,0)=0\)，
+\[
+f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=0.
+\]
+同理，因 \(f(0,h)=0\)，
+\[
+f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-f(0,0)}{h}=0.
+\]
+所以两个偏导数均存在且都等于 \(0\)。可微必连续；由于 \(f\) 在原点不连续，故 \(f\) 在原点不可微。
+
+\item[第 4 题] 记系数为 \(a_n=\frac{(n+1)(n+2)}{n+3}=n+\frac{2}{n+3}\)，于是 \(a_n\sim n\)，故 \(\lim_{n\to\infty}\sqrt[n]{a_n}=1\)，幂级数的收敛半径为 \(R=1\)。当 \(x=1\) 或 \(x=-1\) 时，通项的绝对值为 \(a_n\sim n\)，不趋于零，故两端点均发散，收敛域为 \((-1,1)\)。
+
+对 \(|x|<1\)，
+\[
+\sum_{n=0}^{\infty}a_nx^n=\sum_{n=0}^{\infty}nx^n+2\sum_{n=0}^{\infty}\frac{x^n}{n+3}.
+\]
+其中 \(\sum_{n=0}^{\infty}nx^n=\frac{x}{(1-x)^2}\)。当 \(x\ne0\) 时，令 \(m=n+3\)，并利用 \(\sum_{m=1}^{\infty}\frac{x^m}{m}=-\ln(1-x)\)，得
+\[
+\sum_{n=0}^{\infty}\frac{x^n}{n+3}=\frac{1}{x^3}\sum_{m=3}^{\infty}\frac{x^m}{m}=\frac{-\ln(1-x)-x-\frac{x^2}{2}}{x^3}.
+\]
+因此和函数为
+\[
+S(x)=\frac{x}{(1-x)^2}+\frac{2\left[-\ln(1-x)-x-\frac{x^2}{2}\right]}{x^3},\qquad 0<|x|<1.
+\]
+在 \(x=0\) 处，\(S(0)=a_0=\frac23\)。
+
+\item[第 5 题] 对所有表达式有定义的 \(x\)，由微积分基本定理及变量代换 \(t=x+s/n\)，有
+\[
+F_n(x)=n\int_x^{x+1/n}f'(t)\,dt=\int_0^1 f'\left(x+\frac{s}{n}\right)\,ds.
+\]
+
+
+1. 设 \(I\) 为有界闭区间。取一个包含 \(I\) 的紧区间 \(K\)，使得充分大的 \(n\) 时，所有 \(x\in I\)、\(s\in[0,1]\) 对应的点 \(x+s/n\) 都在 \(K\) 内。由于 \(f'\) 在 \(K\) 上连续，故一致连续。于是
+\[
+\sup_{x\in I}|F_n(x)-f'(x)|\leq \sup_{\substack{u,v\in K\\|u-v|\leq 1/n}}|f'(u)-f'(v)|\longrightarrow 0.
+\]
+因此 \(F_n\) 在 \(I\) 上一致收敛于 \(f'\)。
+
+
+2. 有界开区间上不一定一致收敛。取 \(I=(0,1)\)、\(f(x)=1/x\)，则 \(f\) 在 \(I\) 上有连续导数。对 \(x\in I_n=(0,1-1/n)\)，
+\[
+F_n(x)=n\left(\frac{1}{x+1/n}-\frac{1}{x}\right)=-\frac{n}{x(nx+1)},\qquad f'(x)=-\frac1{x^2}.
+\]
+当 \(n\geq 3\) 时取 \(x_n=1/n\in I_n\)，则
+\[
+F_n(x_n)=-\frac{n^2}{2},\qquad f'(x_n)=-n^2,
+\]
+从而 \(|F_n(x_n)-f'(x_n)|=n^2/2\to+\infty\)。故在有界开区间上不一定一致收敛。
+
+\item[第 6 题] 将被积微分形式拆分为
+\[
+\omega=\left(\frac1y\,dx-\frac{x}{y^2}\,dy\right)+\left(yf(xy)\,dx+xf(xy)\,dy\right).
+\]
+取 \(H\) 为 \(f\) 的一个原函数，则
+\[
+\omega=d\left(\frac{x}{y}+H(xy)\right).
+\]
+沿直线段 \(L\) 有 \(y>0\)，故上述势函数沿途有定义。起点和终点处均有 \(xy=2\)，所以 \(H(xy)\) 的端点差为零。因此
+\[
+\int_L\omega=\left.\frac{x}{y}\right|_{(3,\,2/3)}^{(1,\,2)}=\frac12-\frac92=-4.
+\]
+
+\item[第 7 题] 先证 Dirichlet 积分。对 \(a>0\)，令
+\[
+I(a)=\int_0^{+\infty}e^{-ax}\frac{\sin x}{x}\,dx.
+\]
+对 \(a\) 求导可在积分号下进行（在任意紧含于 \((0,+\infty)\) 的参数区间上，导数被可积函数控制），故
+\[
+I'(a)=-\int_0^{+\infty}e^{-ax}\sin x\,dx=-\frac1{1+a^2}.
+\]
+并且 \(|I(a)|\le \int_0^{+\infty}e^{-ax}\,dx=1/a\)，所以 \(I(a)\to0\)（\(a\to+\infty\)）。因此
+\[
+I(a)=\int_a^{+\infty}\frac{ds}{1+s^2}=\frac\pi2-\arctan a.
+\]
+由于 \(\int_0^{+\infty}\sin x/x\,dx\) 由 Dirichlet 判别法收敛，Abel 极限定理给出
+\[
+\int_0^{+\infty}\frac{\sin x}{x}\,dx=\lim_{a\to0^+}I(a)=\frac\pi2.
+\]
+
+再令
+\[
+J(y)=\int_0^{+\infty}\frac{\sin^2(xy)}{x^2}\,dx.
+\]
+当 \(y=0\) 时，\(J(0)=0\)。当 \(y\ne0\) 时，作代换 \(t=|y|x\)，得
+\[
+J(y)=|y|\int_0^{+\infty}\frac{\sin^2t}{t^2}\,dt.
+\]
+分部积分（两端边界项均为零）得
+\[
+\int_0^{+\infty}\frac{\sin^2t}{t^2}\,dt=\int_0^{+\infty}\frac{\sin 2t}{t}\,dt=\int_0^{+\infty}\frac{\sin u}{u}\,du=\frac\pi2,
+\]
+其中最后一步使用刚证的 Dirichlet 积分，并在中间一步令 \(u=2t\)。综上，
+\[
+\boxed{\displaystyle\int_0^{+\infty}\frac{\sin^2(xy)}{x^2}\,dx=\frac\pi2|y|}.
+\]
+
+\item[第 8 题] 令 \(\mathbf F(x,y,z)=\dfrac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\)。所求积分是 \(\mathbf F\) 通过长方体边界的外通量。原点是场的奇点，不能直接对包含原点的长方体使用 Gauss 公式。
+
+取 \(0<\varepsilon<3\)，从长方体内部挖去以原点为球心、半径为 \(\varepsilon\) 的球。对剩余区域，处处有
+\[
+\nabla\cdot\mathbf F=\frac{1}{r^3}-\frac{3x^2}{r^5}+\frac{1}{r^3}-\frac{3y^2}{r^5}+\frac{1}{r^3}-\frac{3z^2}{r^5}=0,
+\qquad r=\sqrt{x^2+y^2+z^2}.
+\]
+由 Gauss 公式，长方体边界通量与内球面作为剩余区域边界时的通量之和为零。该内边界的外法向为 \(-\mathbf e_r\)，而球面上 \(\mathbf F=\mathbf e_r/\varepsilon^2\)，故内球面通量为
+\[
+\iint_{\partial B_\varepsilon}\mathbf F\cdot(-\mathbf e_r)\,dS=-\frac{1}{\varepsilon^2}\,4\pi\varepsilon^2=-4\pi.
+\]
+因此所求外通量为 \(4\pi\)。
+
+\item[第 9 题] 1. 有限覆盖定理：若闭区间 \([a,b]\) 被一族开区间覆盖，则可从中选出有限个开区间仍覆盖 \([a,b]\)。一致连续的定义：对任意 \(\varepsilon>0\)，存在只依赖于 \(\varepsilon\) 的 \(\delta>0\)，使得对任意 \(u,v\in D\)，若 \(|u-v|<\delta\)，则 \(|f(u)-f(v)|<\varepsilon\)。
+
+
+2. 任取 \(\varepsilon>0\)。由 \(f\) 在每个 \(x\in[a,b]\) 处连续，存在 \(r_x>0\)，使得当 \(t\in[a,b]\) 且 \(|t-x|<r_x\) 时，\(|f(t)-f(x)|<\varepsilon/2\)。令
+\[
+G_x=\left(x-\frac{r_x}{2},x+\frac{r_x}{2}\right).
+\]
+这些开区间覆盖 \([a,b]\)。由有限覆盖定理，可取有限个 \(x_1,\ldots,x_m\)，使 \([a,b]\subset\bigcup_{j=1}^m G_{x_j}\)。令
+\[
+\delta=\frac12\min_{1\le j\le m}r_{x_j}>0.
+\]
+若 \(u,v\in[a,b]\) 且 \(|u-v|<\delta\)，取一个 \(j\) 使得 \(u\in G_{x_j}\)。于是 \(|u-x_j|<r_{x_j}/2\)，并且
+\[
+|v-x_j|\le |v-u|+|u-x_j|<\delta+\frac{r_{x_j}}2\le r_{x_j}.
+\]
+故 \(|f(u)-f(x_j)|<\varepsilon/2\)，且 \(|f(v)-f(x_j)|<\varepsilon/2\)。从而
+\[
+|f(u)-f(v)|\le |f(u)-f(x_j)|+|f(v)-f(x_j)|<\varepsilon.
+\]
+因此 \(f\) 在 \([a,b]\) 上一致连续。
+\end{description}
+\end{document}

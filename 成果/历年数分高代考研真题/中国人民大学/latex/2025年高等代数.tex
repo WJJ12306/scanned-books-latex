@@ -1,0 +1,108 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）设 \(V=\operatorname{span}\{v_1,v_2,v_3,v_4\}\)，请计算 \(V\) 的一组正交基。其中 \((v_1,v_2,v_3,v_4)=\begin{pmatrix}1&1&1&1\\1&1&1&0\\1&0&2&0\\1&0&2&1\end{pmatrix}\)。
+
+\item[第 2 题] （20 分）在 \(\mathbb{R}^3\) 中计算点 \((4,0,0)^T\)、\((0,2,0)^T\)、\((1,0,1)^T\) 所在的平面方程。
+
+\item[第 3 题] （30 分）用最小二乘法计算距离点 \((-5,-5)\)、\((-4,3)\)、\((-3,1)\)、\((-2,-3)\)、\((-1,4)\) 最近的直线方程。
+
+\item[第 4 题] （30 分）\(l_1\) 是经过点 \(a=(1,0,0)^T\) 且平行于向量 \(v=(2,3,4)^T\) 的直线，\(l_2\) 是经过 \(b=(0,1,0)^T\) 且平行于向量 \(w=(4,3,2)^T\) 的直线，请计算直线 \(l_1\) 与 \(l_2\) 上点的最小距离。
+
+\item[第 5 题] （30 分）设 \(\mathcal A\) 是欧氏空间 \(V\) 上的一个变换，使得对任意的 \(\alpha,\beta\in V\)，有 \(\langle\mathcal A\alpha,\mathcal A\beta\rangle=\langle\alpha,\beta\rangle\)，其中 \(\langle\alpha,\beta\rangle\) 为 \(\alpha\) 与 \(\beta\) 的内积。请证明 \(\mathcal A\) 是一个正交变换。
+
+\item[第 6 题] （30 分）找出所有整数 \(x\) 满足 \(\begin{cases}5\mid(x-2),\\7\mid(x-1),\\11\mid(x-5).\end{cases}\)
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 按列读出
+\[
+v_1=(1,1,1,1)^T,\quad v_2=(1,1,0,0)^T,\quad v_3=(1,1,2,2)^T,\quad v_4=(1,0,0,1)^T.
+\]
+有 \(v_3=2v_1-v_2\)，故 \(V=\operatorname{span}\{v_1,v_2,v_4\}\)。若 \(av_1+bv_2+cv_4=0\)，逐坐标得到
+\[
+a+b+c=0,\quad a+b=0,\quad a=0,\quad a+c=0,
+\]
+从而 \(a=b=c=0\)。因此 \(v_1,v_2,v_4\) 线性无关。
+
+对这组三个向量作 Gram–Schmidt 正交化。取 \(u_1=v_2=(1,1,0,0)^T\)，则
+\[
+u_2=v_1-\frac{(v_1,u_1)}{(u_1,u_1)}u_1=v_1-u_1=(0,0,1,1)^T.
+\]
+再令
+\[
+u_3=v_4-\frac{(v_4,u_1)}{(u_1,u_1)}u_1-\frac{(v_4,u_2)}{(u_2,u_2)}u_2
+=\left(\tfrac12,-\tfrac12,-\tfrac12,\tfrac12\right)^T.
+\]
+将 \(u_3\) 乘以 2，得 \((1,-1,-1,1)^T\)，不改变正交性。故 \(V\) 的一组正交基为
+\[
+\boxed{\{(1,1,0,0)^T,\ (0,0,1,1)^T,\ (1,-1,-1,1)^T\}}.
+\]
+
+\item[第 2 题] 设三点分别为 \(P=(4,0,0)^T\)、\(Q=(0,2,0)^T\)、\(R=(1,0,1)^T\)。取方向向量
+\[
+\overrightarrow{PQ}=(-4,2,0)^T,\qquad \overrightarrow{PR}=(-3,0,1)^T.
+\]
+它们的叉积为
+\[
+\overrightarrow{PQ}\times\overrightarrow{PR}=(2,4,6)=2(1,2,3),
+\]
+故可取平面法向量为 \(n=(1,2,3)^T\)。平面过点 \(P\)，因此方程为
+\[
+(1,2,3)\cdot((x,y,z)-(4,0,0))=0,
+\]
+即
+\[
+\boxed{x+2y+3z=4}.
+\]
+代入三点均满足该方程，故所求平面方程正确。
+
+\item[第 3 题] 按最小二乘拟合直线的通常约定，设直线为 \(y=kx+b\)，最小化纵向残差平方和。令 \(A\) 的各行为 \((x_i,1)\)，则正规方程为 \(A^TA\begin{pmatrix}k\\b\end{pmatrix}=A^Ty\)。由数据得 \(\sum x_i=-15\)、\(\sum x_i^2=55\)、\(\sum y_i=0\)、\(\sum x_iy_i=12\)，故正规方程为 \(55k-15b=12\)、\(-15k+5b=0\)。第二式给出 \(b=3k\)，代入第一式得 \(10k=12\)，因此 \(k=\frac65\)、\(b=\frac{18}{5}\)。又 \(\det(A^TA)=55\cdot5-15^2=50>0\)，解为唯一最小二乘解。因此拟合直线为 \(y=\frac65x+\frac{18}{5}\)。
+
+\item[第 4 题] 设 \(p(t)=a+tv=(1+2t,3t,4t)^T\)，\(q(s)=b+sw=(4s,1+3s,2s)^T\)，并记 \(d=p(t)-q(s)\)。最短连线向量须同时垂直于两直线的方向向量，故满足 \(\langle d,v\rangle=0\) 与 \(\langle d,w\rangle=0\)。代入得 \(29t-25s=1\)，\(25t-29s=-1\)，解得 \(t=s=\frac14\)。由于 \(v,w\) 线性无关，距离平方关于 \((t,s)\) 的二次项正定，因此该驻点给出全局最小值。此时 \(p(\frac14)=(\frac32,\frac34,1)^T\)，\(q(\frac14)=(1,\frac74,\frac12)^T\)，两点之差为 \((\frac12,-1,\frac12)^T\)。所以最小距离为 \(\sqrt{(\frac12)^2+(-1)^2+(\frac12)^2}=\sqrt{\frac32}=\frac{\sqrt6}{2}\)。
+
+\item[第 5 题] 记 \(\|x\|^2=\langle x,x\rangle\)。取 \(\alpha=\beta=0\)，由题设得 \(\|\mathcal A0\|^2=0\)，故 \(\mathcal A0=0\)。对任意 \(\alpha,\beta\in V\)，令 \(d=\mathcal A(\alpha+\beta)-\mathcal A\alpha-\mathcal A\beta\)。利用题设及内积对称性，
+\[
+\begin{aligned}
+\|d\|^2={}&\|\alpha+\beta\|^2+\|\alpha\|^2+\|\beta\|^2\\
+&-2\langle\alpha+\beta,\alpha\rangle-2\langle\alpha+\beta,\beta\rangle+2\langle\alpha,\beta\rangle=0.
+\end{aligned}
+\]
+由正定性，\(d=0\)，所以 \(\mathcal A(\alpha+\beta)=\mathcal A\alpha+\mathcal A\beta\)。对任意实数 \(c\)，同理有
+\[
+\begin{aligned}
+\|\mathcal A(c\alpha)-c\mathcal A\alpha\|^2
+&=\|c\alpha\|^2-2c\langle c\alpha,\alpha\rangle+c^2\|\alpha\|^2=0,
+\end{aligned}
+\]
+故 \(\mathcal A(c\alpha)=c\mathcal A\alpha\)。因此 \(\mathcal A\) 是线性变换。又由题设 \(\|\mathcal A\alpha\|=\|\alpha\|\)，所以 \(\mathcal A\alpha=0\) 蕴含 \(\alpha=0\)，即 \(\mathcal A\) 单射。因 \(V\) 有限维，\(\mathcal A:V\to V\) 亦为满射。取一组标准正交基 \(e_1,\ldots,e_n\)，则 \(\langle\mathcal Ae_i,\mathcal Ae_j\rangle=\langle e_i,e_j\rangle=\delta_{ij}\)，故其像也是一组标准正交基。因此 \(\mathcal A\) 是保持内积的线性满射，即正交变换（其矩阵满足 \(Q^TQ=I\)）。
+
+\item[第 6 题] 原条件等价于同余方程组
+\[
+\begin{cases}
+x\equiv2\pmod 5,\\
+x\equiv1\pmod 7,\\
+x\equiv5\pmod{11}.
+\end{cases}
+\]
+先令 \(x=2+5a\)。代入第二个同余式得 \(5a\equiv6\pmod 7\)，而 \(5^{-1}\equiv3\pmod 7\)，故 \(a\equiv4\pmod 7\)，设 \(a=4+7b\)，则 \(x=22+35b\)。代入第三个同余式得 \(2b\equiv5\pmod{11}\)。由于 \(2^{-1}\equiv6\pmod{11}\)，有 \(b\equiv8\pmod{11}\)，设 \(b=8+11t\)，其中 \(t\in\mathbb Z\)。因此
+\[
+x=22+35(8+11t)=302+385t,\qquad t\in\mathbb Z.
+\]
+检验可得 \(302\equiv2\pmod5\)、\(302\equiv1\pmod7\)、\(302\equiv5\pmod{11}\)，所以所有整数解为 \(x=302+385t\)，\(t\in\mathbb Z\)。
+\end{description}
+\end{document}

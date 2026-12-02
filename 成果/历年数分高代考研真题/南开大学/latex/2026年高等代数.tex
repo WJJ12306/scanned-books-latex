@@ -1,0 +1,205 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求次数最小的多项式 \(f(x)\)，使得 \((x+1)^3\mid f(x)-1,\ (x-1)^2\mid f(x)+1\)。
+
+\item[第 2 题] 计算 \(n\) 阶行列式：\(\begin{vmatrix}1^2&2^2&3^2&\cdots&n^2\\2^2&3^2&4^2&\cdots&(n+1)^2\\3^2&4^2&5^2&\cdots&(n+2)^2\\\vdots&\vdots&\vdots&\ddots&\vdots\\n^2&(n+1)^2&(n+2)^2&\cdots&(2n-1)^2\end{vmatrix}\)。
+
+\item[第 3 题] 设 \(A=\begin{pmatrix}1&1&a\\1&a&1\\a&1&1\end{pmatrix},\ \beta=\begin{pmatrix}1\\1\\-2\end{pmatrix}\)。如果方程组 \(AX=\beta\) 有无穷多个解，求 \(a\) 的值，并求正交矩阵 \(Q\)，使得 \(Q^TAQ\) 为对角矩阵。
+
+\item[第 4 题] 设 \(\mathbb R\) 为实数域，\(A\in\mathbb R^{n\times n},\ \beta,\gamma\in\mathbb R^{n\times1},\ a\in\mathbb R\)，证明：\(\begin{vmatrix}A&\beta\\\gamma^T&a\end{vmatrix}=a|A|-\gamma^TA^*\beta\)。其中 \(A^*\) 为 \(A\) 的伴随矩阵。
+
+\item[第 5 题] 设 \(V_1,V_2,V_3\) 都是有限维线性空间 \(V\) 的子空间，证明：\(\dim(V_1\cap V_2)+\dim((V_1+V_2)\cap V_3)=\dim(V_2\cap V_3)+\dim((V_2+V_3)\cap V_1)\)。
+
+\item[第 6 题] 设 \(A=(a_{ij})_{n\times n}\) 为实正定矩阵，证明：\(|A|\le a_{11}a_{22}\cdots a_{nn}\)。
+
+\item[第 7 题] 设 \(A\) 为 \(n\) 阶实对称矩阵，线性变换 \(\varphi:\mathbb R^{n\times n}\to\mathbb R^{n\times n}\) 定义为 \(\varphi(X)=AXA,\ \forall X\in\mathbb R^{n\times n}\)。(1) 若 \(\lambda_1,\lambda_2\) 是 \(A\) 的特征值，证明：\(\lambda_1\lambda_2\) 是 \(\varphi\) 的特征值。(2) 证明：存在 \(\mathbb R^{n\times n}\) 的一组基，使得 \(\varphi\) 在该基下的矩阵为对角矩阵。
+
+\item[第 8 题] 已知 \(n\) 阶复方阵 \(A\) 与 \(B\) 的秩相等，且 \(A^2B=A\)，证明：\(B^2A=B\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由因式整除的重数条件，题设等价于
+\[
+f(-1)=1,\quad f'(-1)=0,\quad f''(-1)=0,
+\qquad f(1)=-1,\quad f'(1)=0.
+\]
+这是5个Hermite插值条件。由于 \((x+1)^3\) 与 \((x-1)^2\) 互素，中国剩余定理保证模 \((x+1)^3(x-1)^2\) 的解唯一；因此满足条件的次数小于5的多项式唯一。设其为 \(f(x)=c_0+c_1x+c_2x^2+c_3x^3+c_4x^4\)，代入上述条件解得
+\[
+c_0=\frac38,\quad c_1=-\frac32,\quad c_2=-\frac34,\quad c_3=\frac12,\quad c_4=\frac38.
+\]
+故
+\[
+f(x)=\frac{3x^4+4x^3-6x^2-12x+3}{8}.
+\]
+直接代入可验证上述五个条件成立，因而满足题设的整除条件。其四次项系数为 \(\frac38\ne0\)，所以它是四次多项式。任何次数小于4的解也会是次数小于5的解，但次数小于5的解唯一且就是这个四次多项式，矛盾。因此所求最小次数为4，所求多项式为
+\[
+\boxed{f(x)=\frac{3x^4+4x^3-6x^2-12x+3}{8}}.
+\]
+
+\item[第 2 题] 设该行列式为 \(D_n\)，并将第 \(j\) 列记为 \(C_j\)。其第 \(i\) 个分量为
+\[
+(i+j-1)^2=i^2+2(j-1)i+(j-1)^2.
+\]
+令 \(u=(1^2,2^2,\ldots,n^2)^T\)、\(v=(1,2,\ldots,n)^T\)、\(w=(1,1,\ldots,1)^T\)，则
+\[
+C_j=u+2(j-1)v+(j-1)^2w.
+\]
+因此所有列都属于 \(\operatorname{span}\{u,v,w\}\)，故矩阵的秩至多为 \(3\)。当 \(n\ge 4\) 时，\(D_n=0\)。
+
+其余情形直接计算：
+\[
+D_1=1,
+\qquad
+D_2=\begin{vmatrix}1&4\\4&9\end{vmatrix}=9-16=-7,
+\]
+\[
+D_3=\begin{vmatrix}1&4&9\\4&9&16\\9&16&25\end{vmatrix}
+=(225-256)-4(100-144)+9(64-81)=-8.
+\]
+所以
+\[
+D_n=\begin{cases}
+1,&n=1,\\
+-7,&n=2,\\
+-8,&n=3,\\
+0,&n\ge4.
+\end{cases}
+\]
+
+\item[第 3 题] \[
+\det A=-(a-1)^2(a+2).
+\]
+方程组有无穷多个解必有 \(\det A=0\)，故 \(a=1\) 或 \(a=-2\)。当 \(a=1\) 时，系数矩阵各行相同，而右端分量不全相同，方程组不相容。因此 \(a=-2\)。
+
+此时
+\[
+A=\begin{pmatrix}1&1&-2\\1&-2&1\\-2&1&1\end{pmatrix}.
+\]
+其零空间由 \((1,1,1)^T\) 张成，且 \(\beta^T(1,1,1)=0\)。由于 \(A\) 对称，\(\operatorname{Ran}(A)=\ker(A)^\perp\)，所以 \(\beta\in\operatorname{Ran}(A)\)。又 \(\operatorname{rank}(A)=2\)，故方程组相容且有无穷多个解。
+
+取特征向量
+\[
+\lambda_1=-3,\quad v_1=(1,-2,1)^T;\qquad
+\lambda_2=0,\quad v_2=(1,1,1)^T;\qquad
+\lambda_3=3,\quad v_3=(-1,0,1)^T.
+\]
+它们两两正交。将其单位化并按上述次序作为列向量，得
+\[
+Q=\begin{pmatrix}
+\frac1{\sqrt6}&\frac1{\sqrt3}&-\frac1{\sqrt2}\\
+-\frac2{\sqrt6}&\frac1{\sqrt3}&0\\
+\frac1{\sqrt6}&\frac1{\sqrt3}&\frac1{\sqrt2}
+\end{pmatrix}.
+\]
+于是 \(Q^TQ=I\)，且
+\[
+Q^TAQ=\operatorname{diag}(-3,0,3).
+\]
+
+\item[第 4 题] 若 \(A\) 可逆，由分块行列式的 Schur 补公式，\[\begin{vmatrix}A&\beta\\\gamma^T&a\end{vmatrix}=|A|\bigl(a-\gamma^TA^{-1}\beta\bigr)=a|A|-\gamma^T(|A|A^{-1})\beta=a|A|-\gamma^TA^*\beta.\]若 \(A\) 不可逆，等式两边都是矩阵及向量各元素的多项式。可逆矩阵在 \(\mathbb R^{n\times n}\) 中稠密，且等式已对所有可逆的 \(A\) 成立，故由连续性（或多项式恒等原理），该等式对任意 \(A\) 都成立。
+
+\item[第 5 题] 对任意两个有限维子空间 \(A,B\)，维数公式给出
+\[
+\dim(A\cap B)=\dim A+\dim B-\dim(A+B).
+\]
+记 \(d_i=\dim V_i\)，\(d_{12}=\dim(V_1+V_2)\)，\(d_{23}=\dim(V_2+V_3)\)，\(d_{123}=\dim(V_1+V_2+V_3)\)。首先，
+\[
+\begin{aligned}
+&\dim(V_1\cap V_2)+\dim((V_1+V_2)\cap V_3)\\
+&=(d_1+d_2-d_{12})+(d_{12}+d_3-d_{123})\\
+&=d_1+d_2+d_3-d_{123}.
+\end{aligned}
+\]
+同样地，
+\[
+\begin{aligned}
+&\dim(V_2\cap V_3)+\dim((V_2+V_3)\cap V_1)\\
+&=(d_2+d_3-d_{23})+(d_{23}+d_1-d_{123})\\
+&=d_1+d_2+d_3-d_{123}.
+\end{aligned}
+\]
+两边相等，所证等式成立。
+
+\item[第 6 题] 由于 \(A\) 是实正定矩阵，存在可逆矩阵 \(C\)，使得 \(A=C^TC\)。设 \(C\) 的列向量为 \(c_1,\ldots,c_n\)，则 \(a_{ij}=c_i^Tc_j\)，所以 \(A\) 是这些向量的 Gram 矩阵。
+
+对 \(c_1,\ldots,c_n\) 作 Gram–Schmidt 正交化，记得到的正交向量为 \(u_1,\ldots,u_n\)，其中 \(u_i\) 是 \(c_i\) 去掉其在前面向量张成空间上的正交投影后所得的分量。因此 \(\|u_i\|\le \|c_i\|\)。Gram 行列式等于所张成平行多面体体积的平方，而其体积为 \(\prod_{i=1}^n\|u_i\|\)。于是
+\[
+|A|=\prod_{i=1}^n\|u_i\|^2\le \prod_{i=1}^n\|c_i\|^2=\prod_{i=1}^n c_i^Tc_i=\prod_{i=1}^n a_{ii}.
+\]
+故 \(|A|\le a_{11}a_{22}\cdots a_{nn}\)。
+
+\item[第 7 题] (1) 取非零特征向量 \(u,v\)，使得 \(Au=\lambda_1u\)、\(Av=\lambda_2v\)。令 \(X=uv^T\)，则 \(X\ne O\)，且由 \(A\) 的对称性有 \(v^TA=(Av)^T=\lambda_2v^T\)。因此
+\[
+\varphi(X)=AXA=(Au)(v^TA)=\lambda_1\lambda_2uv^T=\lambda_1\lambda_2X.
+\]
+故 \(\lambda_1\lambda_2\) 是 \(\varphi\) 的特征值。
+
+
+(2) 由于 \(A\) 是实对称矩阵，存在一组标准正交特征向量 \(u_1,\ldots,u_n\)，对应特征值 \(\lambda_1,\ldots,\lambda_n\)。对 \(1\le i,j\le n\)，令 \(E_{ij}=u_i u_j^T\)。这些矩阵构成 \(\mathbb R^{n\times n}\) 的一组基：若 \(U=[u_1\ \cdots\ u_n]\)，则它们是标准矩阵单位 \(e_i e_j^T\) 经可逆线性映射 \(Y\mapsto UYU^T\) 的像。又因为 \(u_j^TA=(Au_j)^T=\lambda_j u_j^T\)，所以
+\[
+\varphi(E_{ij})=AE_{ij}A=(Au_i)(u_j^TA)=\lambda_i\lambda_j E_{ij}.
+\]
+因此这组基的每个元素都是 \(\varphi\) 的特征向量，\(\varphi\) 在该基下的矩阵为对角矩阵。
+
+\item[第 8 题] 由 \(A^2B=A\) 可知 \(\operatorname{Im}A\subseteq\operatorname{Im}A^2\)，而 \(\operatorname{Im}A^2\subseteq\operatorname{Im}A\) 恒成立，因此
+\[
+\operatorname{Im}A=\operatorname{Im}A^2.
+\]
+于是 \(A\) 将 \(\operatorname{Im}A\) 映满到自身。该空间有限维，故 \(A\) 在 \(\operatorname{Im}A\) 上可逆；特别地，\(\operatorname{Im}A\cap\ker A=\{0\}\)。由秩-零度定理，
+\[
+\mathbb C^n=\operatorname{Im}A\oplus\ker A.
+\]
+若 \(r=\operatorname{rank}A=0\)，则 \(A=0\)，且由 \(\operatorname{rank}B=0\) 得 \(B=0\)，结论成立。以下设 \(r>0\)。取适应该直和分解的基，则
+\[
+A=\begin{pmatrix}A_1&0\\0&0\end{pmatrix},
+\]
+其中 \(A_1\) 是可逆的 \(r\times r\) 矩阵。将同一基下的 \(B\) 分块写为
+\[
+B=\begin{pmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{pmatrix}.
+\]
+在该基下，关系 \(A^2B=A\) 给出
+\[
+\begin{pmatrix}A_1^2&0\\0&0\end{pmatrix}
+\begin{pmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{pmatrix}
+=
+\begin{pmatrix}A_1&0\\0&0\end{pmatrix}.
+\]
+比较左上和右上分块，并利用 \(A_1\) 可逆，得
+\[
+B_{11}=A_1^{-1},\qquad B_{12}=0.
+\]
+故
+\[
+B=\begin{pmatrix}A_1^{-1}&0\\B_{21}&B_{22}\end{pmatrix}.
+\]
+左上块已保证 \(\operatorname{rank}B\ge r\)，而题设给出 \(\operatorname{rank}B=r\)，所以 \(B_{22}=0\)。于是
+\[
+B=\begin{pmatrix}A_1^{-1}&0\\B_{21}&0\end{pmatrix},\qquad
+B^2=\begin{pmatrix}A_1^{-2}&0\\B_{21}A_1^{-1}&0\end{pmatrix}.
+\]
+因此
+\[
+B^2A
+=\begin{pmatrix}A_1^{-2}&0\\B_{21}A_1^{-1}&0\end{pmatrix}
+\begin{pmatrix}A_1&0\\0&0\end{pmatrix}
+=\begin{pmatrix}A_1^{-1}&0\\B_{21}&0\end{pmatrix}
+=B.
+\]
+故 \(B^2A=B\)。
+\end{description}
+\end{document}

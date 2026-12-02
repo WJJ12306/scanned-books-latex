@@ -1,0 +1,167 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）设 \(f(x)\) 是整系数多项式，\(\frac{q}{p}\) 是 \(f(x)\) 的有理根，其中 \(p,q\) 是整数且 \((p,q)=1\)。证明：对任意整数 \(m\)（满足 \(pm-q\ne 0\)），总有 \((pm-q)\mid f(m)\)。
+
+\item[第 2 题] （20 分）叙述并证明 Eisenstein 判别法则。
+
+\item[第 3 题] （15 分）计算 \(n\) 阶行列式 \[D_n=\begin{vmatrix}a+x_1&a+x_1^2&\cdots&a+x_1^n\\a+x_2&a+x_2^2&\cdots&a+x_2^n\\\vdots&\vdots&&\vdots\\a+x_n&a+x_n^2&\cdots&a+x_n^n\end{vmatrix}.\]
+
+\item[第 4 题] （20 分）已知非齐次线性方程组 \[\begin{cases}x_1+x_2+x_3+x_4=-1,\\4x_1+3x_2+5x_3-2x_4=-1,\\ax_1+x_2+3x_3+bx_4=1\end{cases}\]有三个线性无关的解。(1) 证明方程组的系数矩阵 \(A\) 的秩 \(r(A)=2\)；(2) 求 \(a,b\) 的值及方程组的通解。
+
+\item[第 5 题] （20 分）设 \(A\) 是 \(n\) 阶方阵，\(E+A\) 可逆，且 \(f(A)=(E-A)(E+A)^{-1}\)。(1) 证明：\((E+f(A))(E+A)=2E\)；(2) 证明：\(f(f(A))=A\)。
+
+\item[第 6 题] （20 分）设 \(A\) 是 \(n\) 阶实对称矩阵，\(E\) 是 \(n\) 阶单位矩阵。证明：对充分小的正数 \(\varepsilon\)，\(E+\varepsilon A\) 为正定矩阵。
+
+\item[第 7 题] （20 分）设 \(W,W_1,W_2\) 是线性空间 \(V\) 的子空间，\(W_1\subseteq W\)，\(V=W_1\oplus W_2\)。证明：\(\dim W=\dim W_1+\dim(W_2\cap W)\)。
+
+\item[第 8 题] （20 分）设 \(V\) 是全体次数不超过 \(n\) 的实系数多项式再添上零多项式组成的实数域上的线性空间，定义 \(\sigma\) 是 \(V\) 上的线性变换：任给 \(f(x)\in V\)，\(\sigma(f(x))=xf'(x)-f(x)\)。(1) 求 \(\sigma\) 的核 \(\sigma^{-1}(0)\) 及 \(\sigma\) 的值域 \(\sigma V\)；(2) 证明：\(V=\sigma^{-1}(0)\oplus\sigma V\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 因为 \(q/p\) 是 \(f(x)\) 的根，所以 \(x-q/p\) 在 \(\mathbb Q[x]\) 中整除 \(f(x)\)。又因 \(p\ne0\)，\(px-q=p(x-q/p)\)，故 \(px-q\) 也在 \(\mathbb Q[x]\) 中整除 \(f(x)\)。由 \((p,q)=1\)，多项式 \(px-q\) 是本原多项式。根据 Gauss 引理，存在 \(g(x)\in\mathbb Z[x]\)，使得 \(f(x)=(px-q)g(x)\)。取任意满足 \(pm-q\ne0\) 的整数 \(m\)，代入得 \(f(m)=(pm-q)g(m)\)。由于 \(g(m)\in\mathbb Z\)，所以 \((pm-q)\mid f(m)\)。
+
+\item[第 2 题] Eisenstein 判别法则：设
+\[
+f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\in\mathbb Z[x],\qquad n\ge 1,\ a_n\ne 0.
+\]
+若存在素数 \(p\)，使得 \(p\nmid a_n\)，\(p\mid a_i\ (0\le i\le n-1)\)，且 \(p^2\nmid a_0\)，则 \(f(x)\) 在 \(\mathbb Q[x]\) 中不可约。
+
+证明：由 Gauss 引理，若 \(f\) 在 \(\mathbb Q[x]\) 中可约，则可写成 \(f(x)=g(x)h(x)\)，其中 \(g,h\in\mathbb Z[x]\) 均为正次数多项式。设
+\[
+g(x)=b_rx^r+\cdots+b_0,\qquad h(x)=c_sx^s+\cdots+c_0.
+\]
+由 \(a_0=b_0c_0\)、\(p\mid a_0\) 且 \(p^2\nmid a_0\)，可知 \(b_0,c_0\) 中恰有一个被 \(p\) 整除。不妨设 \(p\mid b_0\)、\(p\nmid c_0\)。又由 \(a_n=b_rc_s\) 且 \(p\nmid a_n\)，得 \(p\nmid b_r\)。因此存在最小的 \(k\ge 1\)，使得 \(p\nmid b_k\)，且 \(k\le r\)。
+
+比较 \(x^k\) 的系数，得
+\[
+a_k=b_kc_0+b_{k-1}c_1+\cdots+b_1c_{k-1}+b_0c_k,
+\]
+其中超过多项式次数的系数按零处理。由 \(k\) 的最小性，\(p\mid b_0,b_1,\ldots,b_{k-1}\)，所以右侧除 \(b_kc_0\) 外的各项都被 \(p\) 整除；而 \(p\nmid b_kc_0\)。故 \(p\nmid a_k\)。但 \(g,h\) 都是正次数多项式，故 \(k\le r<r+s=n\)，这与 \(p\mid a_i\ (0\le i\le n-1)\) 矛盾。因此 \(f(x)\) 在 \(\mathbb Q[x]\) 中不可约。
+
+\item[第 3 题] 记 \(V=\prod_{1\le i<j\le n}(x_j-x_i)\)，并令 \(e_r=e_r(x_1,\ldots,x_n)\) 为第 \(r\) 个基本对称多项式，约定 \(e_0=1\)。按列的多线性展开，至少两列同时取常数列 \(a\mathbf 1\) 时行列式为零。因此
+\[
+D_n=\det(x_i^j)_{1\le i,j\le n}+a\sum_{k=1}^nD^{(k)},
+\]
+其中 \(D^{(k)}\) 是将第 \(k\) 列换成 \(\mathbf 1\) 所得的行列式。首先，提出每行的 \(x_i\)，得
+\[
+\det(x_i^j)_{1\le i,j\le n}=\left(\prod_{i=1}^n x_i\right)V.
+\]
+在 \(D^{(k)}\) 中，将指数为 \(0\) 的列移到第一列，需交换 \(k-1\) 次；移列后指数依次为 \(0,1,\ldots,k-1,k+1,\ldots,n\)。相应的交错式等于 \(e_{n-k}V\)，故
+\[
+D^{(k)}=(-1)^{k-1}e_{n-k}V.
+\]
+又由 \(\prod_{i=1}^n(x_i-1)=\sum_{r=0}^n(-1)^{n-r}e_r\)，可得
+\[
+\sum_{k=1}^n(-1)^{k-1}e_{n-k}=e_n-\prod_{i=1}^n(x_i-1).
+\]
+于是
+\[
+\boxed{D_n=\prod_{1\le i<j\le n}(x_j-x_i)\left((1+a)\prod_{i=1}^n x_i-a\prod_{i=1}^n(x_i-1)\right)}.
+\]
+
+\item[第 4 题] (1) 非齐次方程组有解时，其解集是某个特解加上对应齐次方程组的解空间，因而是一个仿射子空间。解集中有三个线性无关的解向量，它们也仿射无关，所以解集的维数至少为 \(2\)。因此对应齐次方程组的解空间维数至少为 \(2\)，由秩—零度定理，\(4-r(A)\ge 2\)，故 \(r(A)\le 2\)。系数矩阵的前两行 \((1,1,1,1)\) 与 \((4,3,5,-2)\) 不成比例，故 \(r(A)\ge 2\)。于是 \(r(A)=2\)。
+
+
+(2) 前两行线性无关且 \(r(A)=2\)，所以第三行是前两行的线性组合。设
+\[
+(a,1,3,b)=s(1,1,1,1)+t(4,3,5,-2).
+\]
+由于方程组相容，右端常数也满足同一线性组合关系。由第二、三列系数及右端常数得
+\[
+1=s+3t,\qquad 3=s+5t,\qquad 1=-s-t.
+\]
+前两式给出 \(t=1,\ s=-2\)，并满足第三式。因此
+\[
+a=s+4t=2,\qquad b=s-2t=-4.
+\]
+代入后，对增广矩阵作行化简：
+\[
+\left(\begin{array}{rrrr|r}
+1&1&1&1&-1\\
+4&3&5&-2&-1\\
+2&1&3&-4&1
+\end{array}\right)
+\sim
+\left(\begin{array}{rrrr|r}
+1&0&2&-5&2\\
+0&1&-1&6&-3\\
+0&0&0&0&0
+\end{array}\right).
+\]
+令 \(x_3=s,\ x_4=t\)，其中 \(s,t\in\mathbb R\)，则
+\[
+x_1=2-2s+5t,\qquad x_2=-3+s-6t.
+\]
+故通解为
+\[
+\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}
+=
+\begin{pmatrix}2\\-3\\0\\0\end{pmatrix}
++s\begin{pmatrix}-2\\1\\1\\0\end{pmatrix}
++t\begin{pmatrix}5\\-6\\0\\1\end{pmatrix},
+\qquad s,t\in\mathbb R.
+\]
+
+\item[第 5 题] 记 \(B=f(A)=(E-A)(E+A)^{-1}\)。由 \(E+A\) 可逆，
+\[
+E+B=E+(E-A)(E+A)^{-1}=((E+A)+(E-A))(E+A)^{-1}=2(E+A)^{-1}.
+\]
+因此 \((E+B)(E+A)=2E\)，即得第 (1) 问。
+
+此外，\(E+B=2(E+A)^{-1}\) 可逆，且 \((E+B)^{-1}=\frac12(E+A)\)。又
+\[
+E-B=E-(E-A)(E+A)^{-1}=((E+A)-(E-A))(E+A)^{-1}=2A(E+A)^{-1}.
+\]
+故 \(f(B)=(E-B)(E+B)^{-1}=2A(E+A)^{-1}\cdot\frac12(E+A)=A\)，即 \(f(f(A))=A\)。
+
+\item[第 6 题] 由实对称矩阵的谱定理，存在正交矩阵 \(Q\)，使得
+\[
+Q^TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n),
+\]
+其中各 \(\lambda_i\) 均为实数。于是
+\[
+Q^T(E+\varepsilon A)Q
+=\operatorname{diag}(1+\varepsilon\lambda_1,\ldots,1+\varepsilon\lambda_n).
+\]
+若存在负特征值，取
+\[
+0<\varepsilon<\min_{\lambda_i<0}\left(-\frac{1}{\lambda_i}\right);
+\]
+若不存在负特征值，则任取 \(\varepsilon>0\)。这样各 \(1+\varepsilon\lambda_i\) 均为正数。因此 \(E+\varepsilon A\) 的特征值全为正，且它是实对称矩阵，故为正定矩阵。
+
+\item[第 7 题] 任取 \(w\in W\)。由 \(V=W_1\oplus W_2\)，可唯一写成 \(w=w_1+w_2\)，其中 \(w_1\in W_1\)、\(w_2\in W_2\)。由于 \(W_1\subseteq W\)，有 \(w_2=w-w_1\in W\)，故 \(w_2\in W_2\cap W\)。因此 \(W\subseteq W_1+(W_2\cap W)\)；反过来，\(W_1\subseteq W\) 且 \(W_2\cap W\subseteq W\)，所以 \(W=W_1+(W_2\cap W)\)。又 \(W_1\cap(W_2\cap W)\subseteq W_1\cap W_2=\{0\}\)，故此和为直和：\(W=W_1\oplus(W_2\cap W)\)。由直和的维数加法公式，\(\dim W=\dim W_1+\dim(W_2\cap W)\)。
+
+\item[第 8 题] 对标准基中的各项，有
+\[
+\sigma(x^k)=x\frac{d}{dx}x^k-x^k=(k-1)x^k\qquad(0\le k\le n).
+\]
+任取 \(f(x)=\sum_{k=0}^n a_kx^k\)，则
+\[
+\sigma(f)=\sum_{k=0}^n(k-1)a_kx^k.
+\]
+因此，若 \(n\ge1\)，只有 \(x\) 的系数不受核条件限制，故
+\[
+\sigma^{-1}(0)=L(x),\qquad \sigma V=L(1,x^2,\ldots,x^n),
+\]
+其中当 \(n=1\) 时值域为 \(L(1)\)。这两个子空间由标准基中互不相同的基向量张成，且合起来张成 \(V\)，所以
+\[
+V=\sigma^{-1}(0)\oplus\sigma V.
+\]
+若允许 \(n=0\)，则 \(V=L(1)\)，且 \(\sigma(1)=-1\)，所以 \(\sigma^{-1}(0)=\{0\}\)、\(\sigma V=V\)，直和结论仍成立。
+\end{description}
+\end{document}

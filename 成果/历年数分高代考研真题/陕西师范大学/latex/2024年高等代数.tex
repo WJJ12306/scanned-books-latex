@@ -1,0 +1,121 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 陕西师范大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（15分）已知 $n\ (n\ge 2)$ 阶行列式
+\[
+D=\begin{vmatrix}
+1&2&3&\cdots&n-1&n\\
+1&-1&0&\cdots&0&0\\
+0&2&-2&\cdots&0&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots\\
+0&0&0&\cdots&2-n&0\\
+0&0&0&\cdots&n-1&1-n
+\end{vmatrix}.
+\]
+$A_{ij}$ 为 $D$ 的第 $i$ 行第 $j$ 列元素 $a_{ij}$ 的代数余子式，求 $A_{11}+A_{12}+\cdots+A_{1n}$。
+
+\item[第 2 题] （15 分）（15分）证明复数域上的多项式
+\[
+f(x)=x^n+nx^{n-1}+n(n-1)x^{n-2}+\cdots+n(n-1)(n-2)\cdots 3\,x^2+(n!)x+n!
+\]
+没有重根。
+
+\item[第 3 题] （20 分）（20分）设 $\alpha_1,\alpha_2,\ldots,\alpha_m$ 是线性方程组 $AX=0$ 的一个基础解系，记
+\[
+\beta_1=t_1\alpha_1+t_2\alpha_2,\quad \beta_2=t_1\alpha_2+t_2\alpha_3,\quad\ldots,\quad \beta_m=t_1\alpha_m+t_2\alpha_1.
+\]
+其中 $t_1,t_2$ 为常数，求 $t_1,t_2$ 满足何种关系时，$\beta_1,\beta_2,\ldots,\beta_m$ 也为方程组 $AX=0$ 的一个基础解系。
+
+\item[第 4 题] （15 分）（15分）设 $A$ 是秩为 $r$ 的 $n$ 阶方阵，证明：存在 $n$ 阶可逆矩阵 $P$，使得 $PAP^{-1}$ 的后 $n-r$ 行全为零。
+
+\item[第 5 题] （20 分）（20分）设 $A=(a_{ij})$ 是 $m\times n$ 阶实矩阵，证明：$n$ 元实二次型
+\[
+f(x_1,x_2,\ldots,x_n)=(a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n)^2+\cdots+(a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n)^2
+\]
+是正定二次型的充要条件是 $A$ 的秩等于 $n$。
+
+\item[第 6 题] （15 分）（15分）设
+\[
+A=\begin{pmatrix}A_1\\A_2\end{pmatrix}
+\]
+是数域 $P$ 上的 $n\ (n\ge2)$ 阶可逆分块矩阵，记
+\[
+W_1=\{X\in P^n\mid A_1X=0\},\qquad W_2=\{X\in P^n\mid A_2X=0\}.
+\]
+证明：$P^n=W_1\oplus W_2$。
+
+\item[第 7 题] （20 分）（20分）设 $\sigma$ 和 $\tau$ 是数域 $P$ 上 $n$ 维线性空间 $V$ 上的两个线性变换，$\sigma$ 在数域 $P$ 上有 $n$ 个互不相同的特征值，证明：$\sigma$ 的特征向量都是 $\tau$ 的特征向量的充要必要条件是 $\sigma\tau=\tau\sigma$。
+
+\item[第 8 题] （15 分）（15分）已知复数域上的三阶矩阵
+\[
+A=\begin{pmatrix}2&0&0\\a&1&0\\b&c&1\end{pmatrix}.
+\]
+求 $A$ 所有可能的 Jordan 标准形，并确定 $A$ 可对角化的条件。
+
+\item[第 9 题] （15 分）（15分）设 $A$ 与 $B$ 都是 $n$ 阶实对称正定矩阵，证明：$AB$ 是正定矩阵的充要条件是 $AB=BA$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将原行列式第一行替换为全 1 行，所得行列式等于 $A_{11}+A_{12}+\cdots+A_{1n}$。对第 $2,3,\ldots,n$ 行分别提出因子 $1,2,\ldots,n-1$，得因子 $(n-1)!$。对剩余行列式作列变换 $C_1\leftarrow C_1+C_2+\cdots+C_n$，第一列变为 $(n,0,\ldots,0)^{\mathsf T}$。沿第一列展开，得到该行列式为 $n(-1)^{n-1}$。因此
+\[
+A_{11}+A_{12}+\cdots+A_{1n}=(-1)^{n-1}n!.
+\]
+
+\item[第 2 题] 可写成
+\[
+f(x)=n!\sum_{k=0}^{n}\frac{x^k}{k!}.
+\]
+于是
+\[
+f'(x)=n!\sum_{k=0}^{n-1}\frac{x^k}{k!},\qquad f(x)-f'(x)=x^n.
+\]
+若 $f$ 有重根 $\alpha$，则 $f(\alpha)=f'(\alpha)=0$，故 $\alpha^n=0$，即 $\alpha=0$。但 $f(0)=n!\ne0$，矛盾。因此 $f(x)$ 没有重根。
+
+\item[第 3 题] 以 $\alpha_1,\ldots,\alpha_m$ 为基，$\beta_1,\ldots,\beta_m$ 的坐标矩阵为循环矩阵，其主对角线元素为 $t_1$、循环副对角线元素为 $t_2$。其行列式为
+\[
+t_1^m-(-t_2)^m.
+\]
+因此 $\beta_1,\ldots,\beta_m$ 为基础解系当且仅当该行列式非零，即
+\[
+t_1^m-(-t_2)^m\ne0.
+\]
+
+\item[第 4 题] 把 $A$ 看成线性变换 $T:P^n\to P^n$。因 $\operatorname{rank}A=r$，有 $\dim\operatorname{Im}T=r$。取 $\operatorname{Im}T$ 的一组基 $e_1,\ldots,e_r$，并将其扩充为 $P^n$ 的一组基 $e_1,\ldots,e_r,e_{r+1},\ldots,e_n$。设 $P$ 为从原标准基到该组新基的过渡矩阵，则 $PAP^{-1}$ 是 $T$ 在新基下的矩阵。$T$ 的任意像向量都属于 $\operatorname{Im}T=L(e_1,\ldots,e_r)$，故其在新基下第 $r+1,\ldots,n$ 个坐标全为零。因此 $PAP^{-1}$ 的后 $n-r$ 行全为零。
+
+\item[第 5 题] 令 $X=(x_1,\ldots,x_n)^{\mathsf T}$，则
+\[
+f(X)=\|AX\|^2=X^{\mathsf T}A^{\mathsf T}AX.
+\]
+若 $f$ 正定而 $\operatorname{rank}A<n$，则齐次方程组 $AX=0$ 有非零解 $X_0$，从而 $f(X_0)=\|AX_0\|^2=0$，与正定性矛盾，故 $\operatorname{rank}A=n$。反之，若 $\operatorname{rank}A=n$，则 $AX=0$ 只有零解，故对任意 $X\ne0$，有 $AX\ne0$，于是 $f(X)=\|AX\|^2>0$，即 $f$ 正定。因此 $f$ 正定当且仅当 $\operatorname{rank}A=n$。
+
+\item[第 6 题] 设 $A_1$ 有 $s$ 行，则 $A_2$ 有 $n-s$ 行。由于 $A$ 可逆，其 $n$ 个行向量线性无关，故 $\operatorname{rank}A_1=s$、$\operatorname{rank}A_2=n-s$。由秩-零度定理，$\dim W_1=n-s$、$\dim W_2=s$，所以 $\dim W_1+\dim W_2=n$。若 $X\in W_1\cap W_2$，则 $A_1X=A_2X=0$，从而 $AX=0$。由 $A$ 可逆得 $X=0$，故 $W_1\cap W_2=\{0\}$。维数相加为 $n$ 且交为零，故 $P^n=W_1\oplus W_2$。
+
+\item[第 7 题] 取对应于 $\sigma$ 的 $n$ 个互不相同特征值的一组特征向量 $v_1,\ldots,v_n$；它们线性无关，因而构成 $V$ 的一组基。先证必要性。若 $\sigma$ 的特征向量都是 $\tau$ 的特征向量，写作 $\sigma(v_i)=\lambda_i v_i$、$\tau(v_i)=\mu_i v_i$，则 $\sigma\tau(v_i)=\mu_i\lambda_i v_i=\lambda_i\mu_i v_i=\tau\sigma(v_i)$。对一组基上的向量作用相同，故 $\sigma\tau=\tau\sigma$。反之，若 $\sigma\tau=\tau\sigma$，取任一 $\sigma$ 的特征向量 $v$，满足 $\sigma(v)=\lambda v$，则 $\sigma(\tau v)=\tau(\sigma v)=\lambda\tau v$。因此 $\tau v$ 属于 $\sigma$ 的特征值 $\lambda$ 的特征子空间。由于 $\sigma$ 有 $n$ 个互不相同的特征值，其每个特征子空间均为一维，故 $\tau v=cv$（某个 $c\in P$），即 $v$ 是 $\tau$ 的特征向量。
+
+\item[第 8 题] 该下三角矩阵的特征值为 $2,1,1$。特征值 $2$ 的代数重数为 $1$，对应一个一阶 Jordan 块。对特征值 $1$，由
+\[
+A-I=\begin{pmatrix}1&0&0\\a&0&0\\b&c&0\end{pmatrix}
+\]
+知其特征向量满足 $x_1=0$、$cx_2=0$。若 $c=0$，则 $\dim\ker(A-I)=2$，Jordan 标准形为 $\operatorname{diag}(2,1,1)$，矩阵可对角化。若 $c\ne0$，则 $\dim\ker(A-I)=1$，Jordan 标准形为
+\[
+\begin{pmatrix}2&0&0\\0&1&1\\0&0&1\end{pmatrix},
+\]
+矩阵不可对角化。因此可对角化的充要条件为 $c=0$。
+
+\item[第 9 题] 若 $AB$ 正定，则 $AB$ 对称，故 $AB=(AB)^{\mathsf T}=B^{\mathsf T}A^{\mathsf T}=BA$。反之，若 $AB=BA$，则 $AB$ 对称。由于 $A$ 正定，存在正定平方根 $A^{1/2}$；由 $AB=BA$ 可知 $B$ 保持 $A$ 的各特征子空间，而 $A^{1/2}$ 在这些子空间上分别作标量乘法，故 $B$ 与 $A^{1/2}$ 可交换，于是 $AB=A^{1/2}BA^{1/2}$。对任意非零向量 $x$，令 $y=A^{1/2}x$，则 $y\ne 0$，且 $x^{\mathsf T}ABx=y^{\mathsf T}By>0$。故 $AB$ 正定。因此 $AB$ 正定当且仅当 $AB=BA$。
+\end{description}
+\end{document}

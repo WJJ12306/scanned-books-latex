@@ -1,0 +1,106 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 四川大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(\alpha=\sqrt{p}+\sqrt{q}\)，其中 \(p\) 是素数，\(q\) 是正整数，且 \(p\nmid q\)。(1) 证明：\(\alpha\) 是无理数。(2) 设 \(W=\{\beta=h(\alpha)\mid h(x)\in\mathbb{Q}[x]\}\)，证明：\(\dim_{\mathbb{Q}}W\leq 4\)。
+
+\item[第 2 题] 二. 设 \(f(x)=x^{2024}+6x-3\)，\(S\) 是 \(f(x)\) 所有复根的集合。(1) 求 \(S\) 中元的个数。(2) 若对 \(n\) 阶矩阵 \(A\)，有 \(f(A)=O\)，写出所有满足 \(h(A)=O\) 的 \(h(x)\)。
+
+\item[第 3 题] 三. 解答如下问题。(1)设底域 \(F\) 为无限域，\(V\) 是 \(F\) 上的 \(n\) 维线性空间。证明：\(V\) 中一定存在无穷多个向量 \(\alpha_1,\alpha_2,\cdots\)，使得其中任意 \(n\) 个向量都线性无关。(2) 设 \(A\) 是 \(n\) 阶矩阵，\(r=\operatorname{rank}(A)\)。设 \(W\) 是满足方程 \(AX=\beta\) 有解的所有向量 \(\beta\) 组成的集合。证明：\(W\) 中一定存在向量 \(\beta_1,\beta_2,\cdots,\beta_r\)，使得 \(W\) 中任一 \(\beta\) 都可以被唯一线性表出。
+
+\item[第 4 题] 四. 设 \(A\) 是 \(s\times n\) 实矩阵且 \(\operatorname{rank}(A)=s\)。(1) 证明：\(AA^T\) 可逆。(2) 证明：\(A^T(AA^T)^{-1}A\) 的特征值只能是 0 或 1。
+
+\item[第 5 题] 五. 解答如下问题。(1)（校订）设线性映射 \(\rho\) 对空间 \(V\) 的一组基 \(1,\sin x,\cos x\) 满足 \(\rho(1)=1\)，\(\rho(\sin x)=\sin\left(x+\frac{2\pi}{3}\right)\)，\(\rho(\cos x)=\cos\left(x+\frac{2\pi}{3}\right)\)。求空间的另一组基，使得 \(\rho\) 在此基下的矩阵为 \(\begin{pmatrix}1&0&0\\0&0&-1\\0&1&-1\end{pmatrix}\)。(2) 设 \(f(x_1,x_2,x_3,x_4)=x_1^2+4x_1x_2+x_2^2+x_3^2+6x_3x_4+x_4^2\)，求正交变换 \(X=PY\)，使得此二次型对应矩阵为对角矩阵。(3) 若矩阵 \(A\) 的特征值为 \(1,-1,2\)，且 \(B=f(A)\)，其中 \(f(x)=x^{2024}+6x-3\)，求 \(B\) 的极小多项式。
+
+\item[第 6 题] 六. 设 \(V\) 为 \(n\) 维欧氏空间，基 \(\alpha_1,\alpha_2,\cdots,\alpha_n\) 的度量矩阵为 \(A\)，在 \(V\) 上定义二元函数 \(\langle\alpha,\beta\rangle=X^TA^{-1}Y\)，\(\alpha,\beta\in V\)。其中 \(X,Y\) 是 \(\alpha,\beta\) 在基 \(\alpha_1,\alpha_2,\cdots,\alpha_n\) 下的坐标。(1) 证明：\(\langle-,-\rangle\) 也是 \(V\) 上的内积。(2) 证明：\((X^TX)^2\leq(\alpha,\alpha)\langle\alpha,\alpha\rangle\)，其中 \(X\) 是 \(\alpha\) 在 \(\alpha_1,\alpha_2,\cdots,\alpha_n\) 下的坐标。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 反设 \(\alpha=r\in\mathbb{Q}\)。若 \(\sqrt q\notin\mathbb{Q}\)，由 \(\sqrt p=r-\sqrt q\) 平方得 \(p=r^2+q-2r\sqrt q\)。因 \(r=\alpha>0\)，可解得 \(\sqrt q=(r^2+q-p)/(2r)\in\mathbb{Q}\)，矛盾。若 \(\sqrt q\in\mathbb{Q}\)，则由 \(\sqrt p=r-\sqrt q\) 得 \(\sqrt p\in\mathbb{Q}\)，这与 \(p\) 为素数矛盾。因此 \(\alpha\) 是无理数。
+
+
+(2) 由 \(\alpha=\sqrt p+\sqrt q\) 得 \(\alpha^2=p+q+2\sqrt{pq}\)，故 \((\alpha^2-p-q)^2=4pq\)。于是 \(F(\alpha)=0\)，其中
+\[
+F(x)=(x^2-p-q)^2-4pq=x^4-2(p+q)x^2+(p-q)^2\in\mathbb{Q}[x].
+\]
+任取 \(\beta=h(\alpha)\in W\)，用多项式除法写成 \(h(x)=u(x)F(x)+s(x)\)，其中 \(\deg s<4\)。代入 \(\alpha\) 得 \(\beta=s(\alpha)\)，所以 \(W\subseteq\operatorname{span}_{\mathbb{Q}}\{1,\alpha,\alpha^2,\alpha^3\}\)。因此 \(\dim_{\mathbb{Q}}W\leq4\)。
+
+\item[第 2 题] (1) 有 \(f'(x)=2024x^{2023}+6\)。若 \(\zeta\) 是重根，则 \(f(\zeta)=f'(\zeta)=0\)，故 \(\zeta^{2023}=-\frac{3}{1012}\)。将 \(\zeta^{2024}=\zeta\zeta^{2023}\) 代入 \(f(\zeta)=0\)，得 \(\frac{6069}{1012}\zeta=3\)，从而 \(\zeta=\frac{1012}{2023}>0\)。这与 \(\zeta^{2023}=-\frac{3}{1012}<0\) 矛盾，因此 \(f\) 没有重根。由代数基本定理，\(f\) 有 2024 个复根（且互不相同），所以 \(|S|=2024\)。
+
+
+(2) 按复系数多项式理解，设 \(m_A(x)\) 是 \(A\) 在 \(\mathbb C\) 上的极小多项式。由 \(f(A)=O\) 得 \(m_A\mid f\)；由第(1)问，\(f\) 无重根，故 \(m_A\) 也无重根。令 \(T=\operatorname{Spec}(A)\)，则 \(T\subseteq S\)，且 \(m_A(x)=\prod_{\lambda\in T}(x-\lambda)\)。因此对任意 \(h\in\mathbb C[x]\)，\(h(A)=O\iff m_A\mid h\iff h(\lambda)=0\) 对所有 \(\lambda\in T\)。所有解恰为 \(h(x)=m_A(x)q(x)\)，其中 \(q\in\mathbb C[x]\)。这里 \(T\) 取决于具体矩阵 \(A\)，未必等于 \(S\)，所以仅凭题给条件一般不能把答案确定为 \(f\) 的倍式。若约定 \(A\) 与 \(h\) 均为实的，则用实极小多项式 \(\mu_A\in\mathbb R[x]\) 表述，所有解为 \(h=\mu_Aq\)，\(q\in\mathbb R[x]\)；若 \(A\) 为复矩阵而只允许实系数 \(h\)，则解为满足 \(m_A\mid h\)（在 \(\mathbb C[x]\) 中）的实多项式。
+
+\item[第 3 题] (1) 当 \(n=1\) 时，取一组基 \(e_1\)，在无限域中取无穷多个互异的非零数 \(t_k\)，令 \(\alpha_k=t_ke_1\)，则它们互异且任意一个都线性无关。以下设 \(n\ge2\)。取 \(V\) 的一组基 \(e_1,\ldots,e_n\)。由于 \(F\) 是无限域，可取两两不同的元素 \(t_1,t_2,\ldots\in F\)，并定义
+\[
+\alpha_k=e_1+t_ke_2+t_k^2e_3+\cdots+t_k^{n-1}e_n\quad(k=1,2,\ldots).
+\]
+任取互不相同的指标 \(k_1,\ldots,k_n\)。这些向量相对于基 \(e_1,\ldots,e_n\) 的坐标矩阵是 Vandermonde 矩阵，其行列式为
+\[
+\prod_{1\le i<j\le n}(t_{k_j}-t_{k_i})\ne0,
+\]
+因为这些参数两两不同。因此任取的 \(n\) 个向量线性无关。
+
+
+(2) 由方程 \(AX=\beta\) 有解当且仅当 \(\beta\) 是 \(A\) 的列向量的线性组合，得 \(W=\operatorname{Col}(A)\)，故 \(\dim W=\operatorname{rank}(A)=r\)。从 \(A\) 的列中取出 \(r\) 个线性无关列，记为 \(\beta_1,\ldots,\beta_r\)；它们构成 \(W\) 的一组基。于是每个 \(\beta\in W\) 都可写成 \(\beta=c_1\beta_1+\cdots+c_r\beta_r\)。若另有一组系数给出相同表示，两式相减并利用 \(\beta_1,\ldots,\beta_r\) 线性无关，即得各系数相同，故表示唯一。若 \(r=0\)，则 \(W=\{0\}\)，由空基的约定结论仍成立。
+
+\item[第 4 题] (1) 取任意 \(y\in\mathbb{R}^s\)，若 \(AA^Ty=0\)，则
+\[
+0=y^TAA^Ty=(A^Ty)^T(A^Ty)=\|A^Ty\|^2,
+\]
+故 \(A^Ty=0\)。由于 \(\operatorname{rank}(A^T)=s\)，线性映射 \(A^T:\mathbb{R}^s\to\mathbb{R}^n\) 的核为零，因此 \(y=0\)。所以 \(AA^T\) 的核为零，作为方阵它可逆。
+
+
+(2) 令 \(P=A^T(AA^T)^{-1}A\)。由(1)，\((AA^T)^{-1}\) 存在，并且
+\[
+P^2=A^T(AA^T)^{-1}AA^T(AA^T)^{-1}A
+=A^T(AA^T)^{-1}A=P.
+\]
+若 \(\lambda\) 是 \(P\) 的特征值，取对应非零特征向量 \(x\)，则 \(Px=\lambda x\)。由 \(P^2=P\) 得 \(\lambda^2x=\lambda x\)，故 \(\lambda(\lambda-1)=0\)，从而 \(\lambda=0\) 或 \(\lambda=1\)。
+
+\item[第 5 题] (1) 取 \(u=\sin x\)，\(v=\sin(x+2\pi/3)=-\frac12\sin x+\frac{\sqrt3}{2}\cos x\)，则 \(1,u,v\) 是一组基。由给定映射及三角恒等式，\(\rho(1)=1\)，\(\rho(u)=v\)，\(\rho(v)=-u-v\)，故在该基下的矩阵为题目所求矩阵。
+
+
+(2) 二次型矩阵及一个正交矩阵为
+\[M=\begin{pmatrix}1&2&0&0\\2&1&0&0\\0&0&1&3\\0&0&3&1\end{pmatrix},\quad P=\frac1{\sqrt2}\begin{pmatrix}1&1&0&0\\1&-1&0&0\\0&0&1&1\\0&0&1&-1\end{pmatrix}.\]
+直接计算得 \(P^TP=I\)，\(P^TMP=\operatorname{diag}(3,-1,4,-2)\)。故 \(X=PY\) 即为所求。
+
+
+(3) 所给条件不足以唯一确定极小多项式。记 \(f(t)=t^{2024}+6t-3\)，则 \(f(1)=4\)、\(f(-1)=-8\)、\(f(2)=2^{2024}+9\)，三值不同，且 \(f'(1)=2030\)、\(f'(-1)=-2018\)、\(f'(2)=2024\cdot2^{2023}+6\) 均非零。若 \(s_1,s_{-1},s_2\) 分别为 \(A\) 在相应特征值处的最大 Jordan 块阶数，则由 \(f'(\lambda)\ne0\)，对应块的阶数不变，故
+\[m_B(t)=(t-4)^{s_1}(t+8)^{s_{-1}}\bigl(t-(2^{2024}+9)\bigr)^{s_2}.\]
+例如 \(A=\operatorname{diag}(J_2(1),-1,2)\) 时 \(s_1=2\)，而 \(A=\operatorname{diag}(1,-1,2)\) 时各指数为1，两者结果不同。若另知 \(A\) 可对角化（例如 \(A\) 为三阶且这三数是其全部特征值），则三个指数均为1。
+
+\item[第 6 题] 设 \(X,Y\) 分别是 \(\alpha,\beta\) 在给定基下的坐标。由于 \(A\) 是欧氏空间一组基的度量矩阵，故 \(A\) 是实对称正定矩阵，\(A^{-1}\) 也实对称正定。
+
+
+(1) 坐标对向量的线性对应及矩阵乘法的线性性说明 \(\langle-,-\rangle\) 对两个变量均线性。又因 \(A^{-1}\) 对称，\(\langle\alpha,\beta\rangle=X^TA^{-1}Y=Y^TA^{-1}X=\langle\beta,\alpha\rangle\)。若 \(\alpha\ne0\)，则 \(X\ne0\)，从而 \(\langle\alpha,\alpha\rangle=X^TA^{-1}X>0\)；而 \(\langle0,0\rangle=0\)。因此该二元函数满足实内积的对称性、双线性和正定性，是 \(V\) 上的内积。
+
+
+(2) 由 \(A\) 正定，可取其对称正定平方根 \(A^{1/2}\)，并令 \(A^{-1/2}=(A^{1/2})^{-1}\)。于是
+\[
+X^TX=(A^{1/2}X)^T(A^{-1/2}X).
+\]
+对向量 \(A^{1/2}X\) 与 \(A^{-1/2}X\) 应用柯西—施瓦茨不等式，得到
+\[
+(X^TX)^2\leq\bigl((A^{1/2}X)^T(A^{1/2}X)\bigr)\bigl((A^{-1/2}X)^T(A^{-1/2}X)\bigr)
+=(X^TAX)(X^TA^{-1}X).
+\]
+按度量矩阵的定义，\((\alpha,\alpha)=X^TAX\)，且由新内积的定义，\(\langle\alpha,\alpha\rangle=X^TA^{-1}X\)。故
+\[
+(X^TX)^2\leq(\alpha,\alpha)\langle\alpha,\alpha\rangle,
+\]
+结论成立。
+\end{description}
+\end{document}

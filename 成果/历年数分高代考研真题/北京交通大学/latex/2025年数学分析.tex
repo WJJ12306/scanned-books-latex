@@ -1,0 +1,201 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京交通大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(f(x)\) 在 \(\mathbb{R}\) 上可导，若 \(f(x)\) 有两个零点，证明在这两个零点之间必有 \(f(x)+f'(x)\) 的零点。
+
+\item[第 2 题] 设 \(0<x<1\)，证明：\[e^{2x}<\frac{x+1}{1-x}.\]
+
+\item[第 3 题] 已知 \[a_0=1,\qquad a_{n+1}=\frac{1}{a_n^3+4}\quad(n=0,1,2,\ldots).\] 证明：(1) \(\{a_n\}\) 收敛；(2) \(\{a_n\}\) 的极限是方程 \(x^4+4x-1=0\) 的唯一正根。
+
+\item[第 4 题] 求极限：\[\lim_{n\to\infty}\left[(1+\tfrac1n)(1+\tfrac2n)\cdots(1+\tfrac nn)\right]^{1/n}.\]
+
+\item[第 5 题] 已知 \(u=f(r)\) 二阶连续可微，\[r=\sqrt{x_1^2+x_2^2+\cdots+x_n^2},\qquad r\ne0,\quad n\ge1.\] (1) 证明：\[\sum_{k=1}^n\frac{\partial^2u}{\partial x_k^2}=\frac{d^2u}{dr^2}+\frac{n-1}{r}\frac{du}{dr}.\] (2) 求 \(\sum_{k=1}^n\frac{\partial^2u}{\partial x_k^2}=0\) 的解。
+
+\item[第 6 题] 求最大的负数 \(A\) 和最小的正数 \(B\)，使得不等式 \[\frac{A}{xy}\le\ln(x+y)\le\frac{B}{x^2+y^2}\] 对任意 \(x>0,y>0\) 恒成立。
+
+\item[第 7 题] 计算 \[\iint_D|x-y+2|\,dx\,dy,\] 其中 \(D:x^2+y^2\le4\)。
+
+\item[第 8 题] 计算曲面积分 \[\iint_S(x-y)\,dy\,dz+(y^2-z^2)\,dz\,dx+(z^3-x^3)\,dx\,dy,\] 其中 \(S\) 是锥面 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=z^2\)（\(a,b>0\)）在 \(z=0\) 和 \(z=1\) 之间的部分，方向取下侧。
+
+\item[第 9 题] 设 \(f_0(x)\) 在 \([a,b]\) 上连续，记 \[f_{n+1}(x)=\int_a^x f_n(t)\,dt.\] 证明：函数项级数 \(\sum_{n=0}^{\infty}f_n(x)\) 在 \([a,b]\) 上一致收敛。
+
+\item[第 10 题] 计算级数 \[\sum_{n=1}^{\infty}\frac{1}{2^n(2n-1)}.\]
+
+\item[第 11 题] 设对任意 \(n=1,2,\ldots\)，\(u_n(x)\) 在 \(x=c\) 处连续，但级数 \(\sum_{n=1}^{\infty}u_n(c)\) 发散。证明：对任意 \(\delta>0\)，函数项级数 \(\sum_{n=1}^{\infty}u_n(x)\) 在 \((c,c+\delta)\) 上非一致收敛。
+
+\item[第 12 题] 设 \(f(x)\) 有连续导数，\[f_n(x)=n\left[f(x+\frac1n)-f(x)\right].\] 证明：\(\{f_n(x)\}\) 在任意闭区间上均一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设这两个零点为 \(a,b\)，不妨设 \(a<b\)，则 \(f(a)=f(b)=0\)。令 \(g(x)=e^x f(x)\)。由于 \(f\) 在 \(\mathbb{R}\) 上可导，\(g\) 在 \([a,b]\) 上连续、在 \((a,b)\) 上可导，且 \(g(a)=g(b)=0\)。由 Rolle 定理，存在 \(\xi\in(a,b)\)，使得 \(g'(\xi)=0\)。又 \(g'(x)=e^x(f(x)+f'(x))\)，而 \(e^\xi>0\)，故 \(f(\xi)+f'(\xi)=0\)。因此在这两个零点之间必有 \(f(x)+f'(x)\) 的零点。
+
+\item[第 2 题] 由于 \(0<x<1\)，两边均为正数。取对数后，只需证明 \(\ln\frac{1+x}{1-x}>2x\)。令 \(\Phi(x)=\ln\frac{1+x}{1-x}-2x\)，并在 \([0,1)\) 上定义，则 \(\Phi(0)=0\)，且对 \(0<x<1\)，\[\Phi'(x)=\frac{1}{1+x}+\frac{1}{1-x}-2=\frac{2x^2}{1-x^2}>0.\] 因此由中值定理，对任意 \(x\in(0,1)\)，有 \(\Phi(x)>\Phi(0)=0\)。于是 \(\ln\frac{1+x}{1-x}>2x\)。由指数函数严格递增，得到 \(\frac{1+x}{1-x}>e^{2x}\)，即所证。
+
+\item[第 3 题] 令 \(\varphi(x)=\frac{1}{x^3+4}\)。当 \(x\in[0,1]\) 时，\(\frac15\leq\varphi(x)\leq\frac14\)，且 \(\varphi'(x)=-\frac{3x^2}{(x^3+4)^2}\)，故 \(|\varphi'(x)|\leq\frac{3}{16}=:c<1\)。由 \(a_0=1\) 及递推式可知，所有 \(a_n\in[0,1]\)。由拉格朗日中值定理，对 \(n\geq0\)，\[|a_{n+1}-a_n|\leq c|a_n-a_{n-1}|\quad(n\geq1),\] 从而 \(|a_{n+1}-a_n|\leq c^n|a_1-a_0|\)（\(n\geq0\)）。于是对 \(q>p\geq0\)，\[|a_q-a_p|\leq |a_1-a_0|\sum_{k=p}^{q-1}c^k\leq |a_1-a_0|\frac{c^p}{1-c}\longrightarrow0\quad(p\to\infty).\] 故 \(\{a_n\}\) 是 Cauchy 数列，因而收敛。设其极限为 \(\ell\)。由递推式连续性，\(\ell=\frac{1}{\ell^3+4}\)，即 \(\ell^4+4\ell-1=0\)。又因 \(a_n>0\)，有 \(\ell\geq0\)；代入方程可知 \(\ell\neq0\)，故 \(\ell>0\)。令 \(h(x)=x^4+4x-1\)。对 \(x>0\)，\(h'(x)=4x^3+4>0\)，所以 \(h\) 在正半轴严格递增；且 \(h(0)=-1<0<h(1)=4\)。由介值定理及严格单调性，方程在正半轴恰有一个根。因此数列极限就是该唯一正根。
+
+\item[第 4 题] 记
+\[
+L_n=\left[\prod_{k=1}^{n}\left(1+\frac{k}{n}\right)\right]^{1/n}.
+\]
+取对数得
+\[
+\ln L_n=\frac1n\sum_{k=1}^{n}\ln\left(1+\frac{k}{n}\right).
+\]
+由于 \(f(x)=\ln(1+x)\) 在 \([0,1]\) 上连续，右端是其黎曼和，故
+\[
+\lim_{n\to\infty}\ln L_n=\int_0^1\ln(1+x)\,dx
+=\big[(1+x)\ln(1+x)-(1+x)\big]_0^1
+=2\ln2-1.
+\]
+由指数函数的连续性，
+\[
+\lim_{n\to\infty}L_n=e^{2\ln2-1}=\frac4e.
+\]
+
+\item[第 5 题] 记 \(r=\sqrt{x_1^2+\cdots+x_n^2}>0\)。由链式法则，\[
+\frac{\partial u}{\partial x_k}=f'(r)\frac{x_k}{r}.
+\]
+再求一次偏导，得
+\[
+\frac{\partial^2u}{\partial x_k^2}=f''(r)\frac{x_k^2}{r^2}+f'(r)\left(\frac1r-\frac{x_k^2}{r^3}\right),
+\]
+因为 \(\frac{\partial}{\partial x_k}(x_k/r)=1/r-x_k^2/r^3\)。对 \(k=1,\ldots,n\) 求和，并用 \(\sum_{k=1}^n x_k^2=r^2\)，得到
+\[
+\sum_{k=1}^n\frac{\partial^2u}{\partial x_k^2}
+=f''(r)+f'(r)\left(\frac nr-\frac1r\right)
+=f''(r)+\frac{n-1}{r}f'(r),
+\]
+即得所证公式。
+
+因此方程等价于 \(f''(r)+\frac{n-1}{r}f'(r)=0\)，即
+\[
+\bigl(r^{n-1}f'(r)\bigr)'=0.
+\]
+故 \(r^{n-1}f'(r)=C_1\)。当 \(n=2\) 时，积分得 \(f(r)=C_1\ln r+C_2\)（重新记常数）；当 \(n\ne2\) 时，积分得 \(f(r)=C_1r^{2-n}+C_2\)（重新记常数）。其中 \(C_1,C_2\) 为任意常数；后一公式也包含 \(n=1\) 的情形。
+
+\item[第 6 题] 令 \(s=x+y\)。左侧不等式等价于 \(A\le xy\ln s\)。当 \(s\ge1\) 时，\(xy\ln s\ge0\)。当 \(0<s<1\) 时，\(xy\le s^2/4\)，而 \(\ln s<0\)，故
+\[
+xy\ln s\ge \frac{s^2}{4}\ln s.
+\]
+令 \(\phi(s)=\frac{s^2}{4}\ln s\)，则
+\[
+\phi'(s)=\frac{s}{4}(2\ln s+1).
+\]
+其唯一驻点为 \(s=e^{-1/2}\)，且 \(\phi\) 在此处取最小值 \(-1/(8e)\)（两端极限均为 \(0\)）。因此最大的 \(A\) 为 \(-1/(8e)\)，在 \(x=y=1/(2\sqrt e)\) 时取等号。
+
+右侧不等式要求 \((x^2+y^2)\ln(x+y)\le B\) 对所有正数 \(x,y\) 成立。取 \(x=y=t\)，左端为 \(2t^2\ln(2t)\)，当 \(t\to+\infty\) 时趋于 \(+\infty\)。故不存在满足条件的有限正数 \(B\)。题目按现有条件没有所求的 \(B\)。
+
+\item[第 7 题] 作正交变换 \(u=\frac{x-y}{\sqrt2}\)，\(v=\frac{x+y}{\sqrt2}\)。其Jacobi行列式绝对值为1，圆盘仍为 \(u^2+v^2\le4\)，且 \(x-y+2=\sqrt2u+2\)。因此
+\[
+I=\iint_{u^2+v^2\le4}|\sqrt2u+2|\,du\,dv.
+\]
+不带绝对值时，利用圆盘关于 \(u=0\) 对称，
+\[
+\iint_{u^2+v^2\le4}(\sqrt2u+2)\,du\,dv=2\cdot\pi\cdot 2^2=8\pi.
+\]
+被积函数在 \(u<-\sqrt2\) 时为负，故
+\[
+I=8\pi-2J,\qquad J=\int_{-2}^{-\sqrt2}(\sqrt2u+2)2\sqrt{4-u^2}\,du.
+\]
+分项计算：
+\[
+2\sqrt2\int_{-2}^{-\sqrt2}u\sqrt{4-u^2}\,du=-\frac83,
+\]
+以及
+\[
+4\int_{-2}^{-\sqrt2}\sqrt{4-u^2}\,du=2\pi-4,
+\]
+所以 \(J=2\pi-\frac{20}{3}\)。于是
+\[
+\boxed{I=4\pi+\frac{40}{3}}.
+\]
+
+\item[第 8 题] 令 \(\mathbf F=(P,Q,R)=(x-y,y^2-z^2,z^3-x^3)\)，则所求第二型曲面积分为 \(\iint_S\mathbf F\cdot\mathbf n\,dS\)。将锥面参数化为
+\[
+\mathbf X(z,\theta)=(az\cos\theta,bz\sin\theta,z),\qquad 0\le z\le1,\quad 0\le\theta\le2\pi.
+\]
+有
+\[
+\mathbf X_z=(a\cos\theta,b\sin\theta,1),\qquad \mathbf X_\theta=(-az\sin\theta,bz\cos\theta,0).
+\]
+由于 \(\mathbf X_z\times\mathbf X_\theta=(-bz\cos\theta,-az\sin\theta,abz)\) 的第三分量为正，下侧方向应取
+\[
+\mathbf X_\theta\times\mathbf X_z=(bz\cos\theta,az\sin\theta,-abz).
+\]
+代入参数方程，得到
+\[
+P=z(a\cos\theta-b\sin\theta),\quad Q=z^2(b^2\sin^2\theta-1),\quad R=z^3(1-a^3\cos^3\theta).
+\]
+因此
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \begin{aligned}
+I&=\int_0^1\int_0^{2\pi}\mathbf F(\mathbf X(z,\theta))\cdot(\mathbf X_\theta\times\mathbf X_z)\,d\theta\,dz\\
+&=\int_0^1\int_0^{2\pi}\bigl[abz^2\cos^2\theta-b^2z^2\sin\theta\cos\theta+ab^2z^3\sin^3\theta-az^3\sin\theta-abz^4+a^4bz^4\cos^3\theta\bigr]d\theta\,dz.
+\end{aligned}\)}\]
+
+在 \([0,2\pi]\) 上，\(\sin\theta\cos\theta\)、\(\sin^3\theta\)、\(\sin\theta\)、\(\cos^3\theta\) 的积分均为零，且 \(\int_0^{2\pi}\cos^2\theta\,d\theta=\pi\)、\(\int_0^{2\pi}1\,d\theta=2\pi\)。故
+\[
+I=\int_0^1(ab\pi z^2-2ab\pi z^4)\,dz=ab\pi\left(\frac13-\frac25\right)=-\frac{\pi ab}{15}.
+\]
+所求曲面积分为 \(-\frac{\pi ab}{15}\)。
+
+\item[第 9 题] 由于 \(f_0\) 在闭区间 \([a,b]\) 上连续，存在常数 \(M>0\)，使得对一切 \(x\in[a,b]\)，有 \(|f_0(x)|\le M\)。我们用数学归纳法证明，对所有 \(n\ge 0\) 及 \(x\in[a,b]\)，
+\[
+|f_n(x)|\le M\frac{(x-a)^n}{n!}.
+\]
+当 \(n=0\) 时，此式由 \(|f_0(x)|\le M\) 成立。若对某个 \(n\ge0\) 成立，则由递推关系及 \(x\ge a\)，
+\[
+\begin{aligned}
+|f_{n+1}(x)|
+&=\left|\int_a^x f_n(t)\,dt\right|
+\le \int_a^x |f_n(t)|\,dt\\
+&\le \int_a^x M\frac{(t-a)^n}{n!}\,dt
+= M\frac{(x-a)^{n+1}}{(n+1)!}.
+\end{aligned}
+\]
+故该估计对所有 \(n\ge0\) 成立。于是对一切 \(x\in[a,b]\)，
+\[
+|f_n(x)|\le M\frac{(b-a)^n}{n!}.
+\]
+而数项级数
+\[
+\sum_{n=0}^{\infty}M\frac{(b-a)^n}{n!}=Me^{b-a}
+\]
+收敛。因此由 Weierstrass 判别法，函数项级数 \(\sum_{n=0}^{\infty}f_n(x)\) 在 \([a,b]\) 上一致收敛。
+
+\item[第 10 题] 利用反双曲正切的幂级数展开，\(\operatorname{arctanh}x=\sum_{n=1}^{\infty}\frac{x^{2n-1}}{2n-1}\)（\(|x|<1\)）。取 \(x=1/\sqrt2\)，则
+\[
+\sum_{n=1}^{\infty}\frac{1}{2^n(2n-1)}=x\operatorname{arctanh}x=\frac{1}{2\sqrt2}\ln\frac{1+1/\sqrt2}{1-1/\sqrt2}.
+\]
+又 \(\frac{1+1/\sqrt2}{1-1/\sqrt2}=3+2\sqrt2\)，故
+\[
+\boxed{\sum_{n=1}^{\infty}\frac{1}{2^n(2n-1)}=\frac{1}{2\sqrt2}\ln(3+2\sqrt2)}.
+\]
+
+\item[第 11 题] 用反证法。假设存在 \(\delta_0>0\)，使级数在 \((c,c+\delta_0)\) 上一致收敛。由一致收敛的 Cauchy 准则，对任意 \(\varepsilon>0\)，存在 \(N\)，使得当 \(q>p\ge N\) 时，对所有 \(x\in(c,c+\delta_0)\)，都有
+\[
+\left|\sum_{n=p}^{q}u_n(x)\right|<\frac{\varepsilon}{2}.
+\]
+固定这样的 \(p,q\)。有限和 \(S_{p,q}(x)=\sum_{n=p}^{q}u_n(x)\) 在 \(x=c\) 处连续，因此令 \(x\to c+\)，得
+\[
+\left|\sum_{n=p}^{q}u_n(c)\right|=|S_{p,q}(c)|\le\frac{\varepsilon}{2}<\varepsilon.
+\]
+故数项级数 \(\sum_{n=1}^{\infty}u_n(c)\) 满足 Cauchy 收敛准则，从而收敛，与题设矛盾。因此，对任意 \(\delta>0\)，函数项级数在 \((c,c+\delta)\) 上都非一致收敛。
+
+\item[第 12 题] 任取闭区间 \([a,b]\)。当 \(n\ge1\) 时，对任意 \(x\in[a,b]\)，由 Newton–Leibniz 公式并作变量代换，\[f_n(x)=n\int_x^{x+1/n}f'(t)\,dt=\int_0^1 f'\left(x+\frac{s}{n}\right)\,ds.\] 因而 \[|f_n(x)-f'(x)|\le \sup_{\substack{x\in[a,b]\\0\le s\le1}}\left|f'\left(x+\frac{s}{n}\right)-f'(x)\right|.\] 函数 \(f'\) 在紧区间 \([a,b+1]\) 上连续，故一致连续；且 \(\left|x+\frac{s}{n}-x\right|\le 1/n\to0\)。因此上式右端趋于 \(0\)，并且该界与 \(x\) 无关，故 \(\sup_{x\in[a,b]}|f_n(x)-f'(x)|\to0\)。所以 \(f_n\) 在任意闭区间上一致收敛到 \(f'\)。
+\end{description}
+\end{document}

@@ -1,0 +1,123 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知复矩阵 \(A=\begin{pmatrix}0&0&0\\13&0&0\\1&15&0\end{pmatrix}\)，证明：不存在三阶复矩阵 \(X\)，使得矩阵方程 \(X^2=A\) 有解。
+
+\item[第 2 题] 设 \(A=(a_{ij})_{3\times3}\)，\(f\) 是线性映射，满足 \(f:M_{3\times3}(\mathbb R)\to\mathbb R\)，\((a_{ij})_{3\times3}\mapsto 7a_{23}\)。是否存在 \(3\times3\) 矩阵 \(B\)，使得对任意 \(A\in M_{3\times3}(\mathbb R)\) 都有 \(f(A)=\operatorname{tr}(AB^{\mathsf T})\)？其中 \(\operatorname{tr}\) 表示矩阵的迹。
+
+\item[第 3 题] 已知 \(A=\begin{pmatrix}4&8&-5\\0&2&-1\\2&1&-1\end{pmatrix}\)，线性变换 \(\sigma:M_{3\times3}(\mathbb R)\to M_{3\times3}(\mathbb R)\)，\(B\mapsto AB\)。(1) 求 \(\sigma\) 核空间的一组基。(2) 求 \(\sigma\) 像空间的一组基。
+
+\item[第 4 题] 矩阵 \(A=\begin{pmatrix}2&1&0&\cdots&0\\1&4&1&\cdots&0\\0&1&6&\ddots&\vdots\\\vdots&\vdots&\ddots&\ddots&1\\0&0&\cdots&1&2n\end{pmatrix}\)。(1) 若矩阵 \(B\) 满足 \(AB=BA\)，证明：\(B\) 可对角化。(2) 若 \(C(A)=\{B\mid AB=BA\}\)，求 \(C(A)\) 的维数。
+
+\item[第 5 题] 已知矩阵 \(A=\begin{pmatrix}3&\tfrac a2&-\tfrac32\\0&a&21\\1&\tfrac3{14}&5\end{pmatrix}\) 的特征多项式有重根，问 \(A\) 是否可对角化？
+
+\item[第 6 题] 已知 \(A=\begin{pmatrix}0&0&\cdots&0&-1\\2&0&\cdots&0&-2\\0&2&\ddots&\vdots&-3\\\vdots&\ddots&\ddots&0&\vdots\\0&\cdots&0&2&-n\end{pmatrix}\)，问 \(A\) 是否可逆？若 \(A\) 可逆，求出 \(A^{-1}\)。
+
+\item[第 7 题] \(V\) 是数域 \(\mathbb R\) 上的 6 维线性空间，\(\mathcal A\) 是 \(V\) 上的线性变换，实系数多项式 \(f(x)=(x^2+2)(x^2+3)(x^2+5)\) 为 \(\mathcal A\) 的特征多项式。证明：\(V\) 可表示为三个 \(\mathcal A\)-不变子空间的直和。
+
+\item[第 8 题] \(A,B\) 都是 \(3\times3\) 的复矩阵。(1) 若 \(AB-BA=A\)，证明：\(A\) 是幂零矩阵。(2) 线性变换 \(\tau:M_{3\times3}(\mathbb C)\to M_{3\times3}(\mathbb C)\)，\(C\mapsto AC-CA\)，其中 \(A\) 满足 \(AB-BA=A\)，证明：\(\tau\) 是幂零变换。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 直接计算得
+\[
+A^2=\begin{pmatrix}0&0&0\\0&0&0\\195&0&0\end{pmatrix}\ne O,
+\qquad A^3=O.
+\]
+反设存在三阶复矩阵 \(X\) 满足 \(X^2=A\)。则 \(X^6=(X^2)^3=A^3=O\)，故 \(X\) 是三阶幂零矩阵。三阶幂零矩阵的幂零指数不超过 3，因此 \(X^3=O\)。于是
+\[
+A^2=(X^2)^2=X^4=X X^3=O,
+\]
+这与 \(A^2\ne O\) 矛盾。因此不存在这样的三阶复矩阵 \(X\)。
+
+\item[第 2 题] 取 \(B=7E_{23}=\begin{pmatrix}0&0&0\\0&0&7\\0&0&0\end{pmatrix}\)。由迹的计算公式，\(\operatorname{tr}(AB^{\mathsf T})=\sum_{i,j=1}^{3}a_{ij}b_{ij}=7a_{23}=f(A)\)，对任意 \(A\in M_{3\times3}(\mathbb R)\) 均成立。因此这样的矩阵存在。
+
+\item[第 3 题] 设 \(B=(\beta_1,\beta_2,\beta_3)\)，则 \(\sigma(B)=(A\beta_1,A\beta_2,A\beta_3)\)。解 \(A x=0\) 得 \(x=t(1,2,4)^{\mathsf T}\)，故 \(\ker A=\operatorname{span}\{v\}\)，其中 \(v=(1,2,4)^{\mathsf T}\)。因此 \(\ker\sigma\) 中的每一列都可独立取为 \(v\) 的倍数。令 \(e_1,e_2,e_3\) 为 \(\mathbb R^3\) 的标准基，则一组基为 \(v e_1^{\mathsf T},v e_2^{\mathsf T},v e_3^{\mathsf T}\)。
+
+矩阵 \(A\) 的秩为 \(2\)，其像空间的一组基为前两列 \(c_1=(4,0,2)^{\mathsf T}\)、\(c_2=(8,2,1)^{\mathsf T}\)（第三列满足 \((-5,-1,-1)^{\mathsf T}=-\tfrac14c_1-\tfrac12c_2\)）。故 \(\operatorname{Im}\sigma\) 中每一列都可独立取为 \(c_1,c_2\) 的线性组合，一组基为 \(c_1e_j^{\mathsf T},c_2e_j^{\mathsf T}\ (j=1,2,3)\)，共六个矩阵。
+
+\item[第 4 题] 矩阵 \(A\) 是实对称矩阵，故可正交对角化。先证明其特征值均为单重。设 \(Ax=\lambda x\)，其中 \(x=(x_1,\ldots,x_n)^{\mathsf T}\)。当 \(n\ge 2\) 时，第一行给出 \((2-\lambda)x_1+x_2=0\)，从而 \(x_2\) 由 \(x_1\) 唯一确定；第 \(k\) 行（\(2\le k\le n-1\)）给出 \(x_{k-1}+(2k-\lambda)x_k+x_{k+1}=0\)，故其余分量也由 \(x_1\) 唯一确定。若 \(x_1=0\)，递推即得所有分量为零。因此每个特征子空间至多一维；因 \(A\) 可对角化，每个特征值的代数重数也为 1。\(n=1\) 时结论显然成立。
+
+取正交矩阵 \(P\)，使 \(P^{\mathsf T}AP=\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，其中特征值两两不同。若 \(AB=BA\)，令 \(C=P^{\mathsf T}BP\)，则 \(\Lambda C=C\Lambda\)。比较第 \((i,j)\) 个元素，得 \((\lambda_i-\lambda_j)c_{ij}=0\)。当 \(i\ne j\) 时，\(\lambda_i\ne\lambda_j\)，所以 \(c_{ij}=0\)，即 \(C\) 为对角矩阵。因此 \(B=PCP^{\mathsf T}\) 可对角化，证明了（1）。
+
+进一步，\(C(A)=\{PDP^{\mathsf T}:D\text{ 为对角矩阵}\}\)：由上述推导，任一与 \(A\) 可交换的矩阵均有此形式；反过来，此形式的矩阵显然与 \(A=P\Lambda P^{\mathsf T}\) 可交换。对角矩阵空间维数为 \(n\)，而相似变换保持维数，故 \(\dim C(A)=n\)。
+
+\item[第 5 题] 设 \(p(x)=\det(xI-A)\)。计算得
+\[
+p(x)=x^3-(a+8)x^2+(8a+12)x+\frac{27}{2}-27a.
+\]
+由题意，\(p(x)\) 有重根，记为 \(\lambda\)。于是 \(p(\lambda)=0\)，故 \(\lambda\) 是 \(A\) 的特征值。考察 \(A-\lambda I\) 中由第2、3行与第1、3列组成的子式：
+\[
+\begin{vmatrix}0&21\\1&5-\lambda\end{vmatrix}=-21\ne0.
+\]
+因此 \(\operatorname{rank}(A-\lambda I)\ge2\)。又因 \(\lambda\) 是特征值，\(\det(A-\lambda I)=0\)，所以其秩小于3，进而 \(\operatorname{rank}(A-\lambda I)=2\)，且 \(\dim\ker(A-\lambda I)=1\)。\(\lambda\) 的代数重数至少为2，而几何重数为1，不相等。因此 \(A\) 不可对角化。
+
+\item[第 6 题] 令 \(x=(x_1,\ldots,x_n)^{\mathsf T}\)、\(y=(y_1,\ldots,y_n)^{\mathsf T}\)，解 \(Ax=y\)。第一行给出 \(-x_n=y_1\)，故 \(x_n=-y_1\)。对 \(i=2,\ldots,n\)，第 \(i\) 行给出 \(2x_{i-1}-ix_n=y_i\)，因此
+\[
+x_{i-1}=\frac{y_i-iy_1}{2}.
+\]
+所以任意 \(y\) 都有唯一原像 \(x\)，\(A\) 可逆。由这些关系读出
+\[
+(A^{-1})_{j1}=-\frac{j+1}{2},\quad (A^{-1})_{j,j+1}=\frac12\quad(1\le j\le n-1),
+\]
+其余元素（除最后一行外）为零，最后一行为 \((-1,0,\ldots,0)\)。检验：第一行给出 \(-x_n=y_1\)；对 \(i=2,\ldots,n\)，有 \(2x_{i-1}-ix_n=2\cdot\frac{y_i-iy_1}{2}+iy_1=y_i\)，故所求逆矩阵正确。
+
+\item[第 7 题] 令 \(p_1(x)=x^2+2\)、\(p_2(x)=x^2+3\)、\(p_3(x)=x^2+5\)，并设 \(q_i(x)=\prod_{j\ne i}p_j(x)\)、\(V_i=\ker p_i(\mathcal A)\)。这三个多项式两两互素，且 \(f=p_1p_2p_3\)。由 Cayley–Hamilton 定理，\(f(\mathcal A)=0\)。
+
+每个 \(V_i\) 都是 \(\mathcal A\)-不变子空间：若 \(v\in V_i\)，则
+\[
+p_i(\mathcal A)(\mathcal Av)=\mathcal A p_i(\mathcal A)v=0.
+\]
+
+由于 \(p_1,p_2,p_3\) 两两互素，存在多项式 \(u_1,u_2,u_3\)，使得
+\[
+u_1q_1+u_2q_2+u_3q_3=1.
+\]
+对任意 \(v\in V\)，令 \(v_i=u_i(\mathcal A)q_i(\mathcal A)v\)。则 \(v=v_1+v_2+v_3\)，且
+\[
+p_i(\mathcal A)v_i=u_i(\mathcal A)f(\mathcal A)v=0,
+\]
+所以 \(v_i\in V_i\)。故 \(V=V_1+V_2+V_3\)。
+
+再设 \(w_1+w_2+w_3=0\)，其中 \(w_i\in V_i\)。对等式作用 \(q_i(\mathcal A)\)，因 \(q_i\) 含有每个 \(p_j\)（\(j\ne i\)），得到 \(q_i(\mathcal A)w_i=0\)。又 \(p_i\) 与 \(q_i\) 互素，存在多项式 \(r_i,s_i\) 使 \(r_ip_i+s_iq_i=1\)，故作用于 \(w_i\) 得 \(w_i=0\)。这对每个 \(i\) 均成立，因此和为直和：
+\[
+V=\ker(\mathcal A^2+2I)\oplus\ker(\mathcal A^2+3I)\oplus\ker(\mathcal A^2+5I).
+\]
+
+\item[第 8 题] (1) 由 \(AB-BA=A\)，有 \(BA-AB=-A\)。对每个整数 \(k\ge 1\)，归纳证明
+\[
+BA^k-A^kB=-kA^k.
+\]
+当 \(k=1\) 时即为上述关系。若对 \(k\) 成立，则
+\[
+\begin{aligned}
+BA^{k+1}-A^{k+1}B
+&=(BA^k)A-A^k(AB)\\
+&=(A^kB-kA^k)A-A^k(BA+A)\\
+&=-(k+1)A^{k+1}.
+\end{aligned}
+\]
+对该等式取迹，并利用 \(\operatorname{tr}(BA^k)=\operatorname{tr}(A^kB)\)，得到 \(\operatorname{tr}(A^k)=0\)（\(k\ge1\)）。特别地，\(\operatorname{tr}(A)=\operatorname{tr}(A^2)=\operatorname{tr}(A^3)=0\)。设 \(A\) 的特征值（按代数重数计）为 \(\lambda_1,\lambda_2,\lambda_3\)，则其幂和 \(p_k=\sum_i\lambda_i^k=\operatorname{tr}(A^k)\)，故 \(p_1=p_2=p_3=0\)。由 Newton 恒等式，三个基本对称多项式 \(e_1,e_2,e_3\) 均为零。因此特征多项式为 \(x^3\)，由 Cayley–Hamilton 定理 \(A^3=0\)，所以 \(A\) 是幂零矩阵。
+
+
+(2) 在 \(M_{3\times3}(\mathbb C)\) 上定义 \(L_A(C)=AC\)、\(R_A(C)=CA\)，则 \(\tau=L_A-R_A\)。由 (1)，\(A^3=0\)，于是 \(L_A^3=R_A^3=0\)。此外，\(L_A\) 与 \(R_A\) 可交换，因为对任意 \(C\)，\(L_AR_A(C)=A(CA)=(AC)A=R_AL_A(C)\)。因此可用二项式定理展开：
+\[
+\tau^5=\sum_{j=0}^{5}(-1)^j\binom{5}{j}L_A^{5-j}R_A^j.
+\]
+若 \(j\ge3\)，该项含因子 \(R_A^3=0\)；若 \(j\le2\)，则 \(5-j\ge3\)，该项含因子 \(L_A^3=0\)。故 \(\tau^5=0\)，从而 \(\tau\) 是幂零变换。
+\end{description}
+\end{document}

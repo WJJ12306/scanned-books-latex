@@ -1,0 +1,116 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 浙江大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设实系数首一多项式 $f(x)$ 在实数上的值处处恒正。证明：存在实系数多项式 $g(x)$ 和 $h(x)$，使得 $f(x)=g^2(x)+h^2(x)$。
+
+\item[第 2 题] 记 $a_{ii}=i^3+3i^2+2i$，$a_{ij}=\begin{cases}3(i-j)+1,&i<j,\\3(i+j)+2,&i>j.\end{cases}$ 证明：2025 阶行列式 $\det(a_{ij})$ 为 3 的整数倍。
+
+\item[第 3 题] 设 $A=(a_{ij})_{(n-1)\times n}$，$b_i=(-1)^i c_i$，$i=1,2,\ldots,n$，其中 $c_i$ 为 $A$ 去掉第 $i$ 列所得矩阵的行列式。证明 $\eta=(b_1,\ldots,b_n)^{\mathsf T}$ 为 $A(x_1,\ldots,x_n)^{\mathsf T}=0$ 的基础解系的充要条件是 $\operatorname{rank}(A)=n-1$。
+
+\item[第 4 题] 设 $A$ 为 $n$ 阶矩阵，证明：存在对称矩阵 $S$ 和可逆矩阵 $R$，满足 $A=SR$。
+
+\item[第 5 题] 设 $A$ 为 $n$ 阶实矩阵，若 $A+A^{\mathsf T}$ 正定，证明：$A$ 可逆。
+
+\item[第 6 题] 设 4 维复空间 $V$ 上的可逆线性变换 $\varphi$ 满足 $\operatorname{tr}(\varphi^i)=0$，$i=1,2,3$。证明：$\varphi$ 可对角化。
+
+\item[第 7 题] 求 $P(\lambda),Q(\lambda)$ 满足 $P(\lambda)AQ(\lambda)=\operatorname{diag}\{1,\lambda-1,(\lambda-1)^2\}$，其中 $A=\begin{pmatrix}\lambda+1&2&-6\\1&\lambda&-3\\1&1&\lambda-4\end{pmatrix}$。
+
+\item[第 8 题] 证明：欧氏空间长度相同的向量，存在正交变换，将一个向量映射成另一个向量。
+
+\item[第 9 题] 设 $\mathcal{T}:\mathbb{R}^4\to\mathbb{R}^3$ 满足 $\mathcal{T}(x_1,x_2,x_3,x_4)^{\mathsf T}=\begin{pmatrix}1&-2&3&-1\\3&1&1&-3\\1&5&-5&-1\end{pmatrix}(x_1,x_2,x_3,x_4)^{\mathsf T}$。记 $V,W$ 分别为 $\mathbb{R}^4,\mathbb{R}^3$ 的对偶空间。定义 $\mathcal{T}^*:W\to V$ 满足 $\mathcal{T}^*(f)=f\circ\mathcal{T}$。证明：$\mathcal{T}^*$ 为线性映射，并求 $\ker\mathcal{T}^*$ 与 $\operatorname{Im}\mathcal{T}^*$。
+
+\item[第 10 题] $A,B$ 是 $n$ 阶复矩阵，$A-E$ 是幂零矩阵，若存在正整数 $k$ 使得 $A^kB=BA^k$，证明：$AB=BA$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若 $f$ 为常数，由首一可知 $f(x)=1=1^2+0^2$。以下设 $f$ 非常数。由于 $f(x)>0$ 对所有实数 $x$ 成立，$f$ 没有实根，且其次数为偶数。由实系数多项式在 $\mathbb{R}[x]$ 上的因式分解，存在 $m\ge 1$、实数 $a_j$ 及 $b_j>0$，使得
+\[
+f(x)=\prod_{j=1}^{m}\bigl((x-a_j)^2+b_j^2\bigr).
+\]
+每个因子都是两个实系数多项式的平方和。并且
+\[
+(p^2+q^2)(r^2+s^2)=(pr-qs)^2+(ps+qr)^2.
+\]
+因此，若已有前若干因子的乘积写成 $G^2+H^2$，再乘以 $u^2+v^2$ 后可写为 $(Gu-Hv)^2+(Gv+Hu)^2$。对各因子反复应用此恒等式，即得实系数多项式 $g,h$，使 $f=g^2+h^2$。
+
+\item[第 2 题] 将矩阵 $A=(a_{ij})$ 的元素模 3 化，得到 $\overline A$。对角线上，$a_{ii}=i(i+1)(i+2)\equiv 0\pmod 3$，因为三个连续整数中必有一个是 3 的倍数。若 $i<j$，则 $a_{ij}\equiv 1\pmod 3$；若 $i>j$，则 $a_{ij}\equiv 2\equiv-1\pmod 3$。因此 $\overline A^{\mathsf T}=-\overline A$。在 $\mathbb F_3$ 中，
+\[
+\det\overline A=\det(\overline A^{\mathsf T})=\det(-\overline A)=(-1)^{2025}\det\overline A=-\det\overline A.
+\]
+故 $2\det\overline A=0$。由于 $2\ne0$ 于 $\mathbb F_3$，可得 $\det\overline A=0$。行列式是矩阵元素的整系数多项式，所以 $\det A\equiv\det\overline A\equiv0\pmod 3$，即 $\det(a_{ij})$ 是 3 的整数倍。
+
+\item[第 3 题] 记 $\eta=(b_1,\ldots,b_n)^{\mathsf T}$。对任意 $k=1,\ldots,n-1$，将 $A$ 的第 $k$ 行添加为最后一行，得到 $n\times n$ 矩阵 $B_k$。它有两行相同，故 $\det B_k=0$。按最后一行展开，
+\[
+0=\det B_k=\sum_{i=1}^n(-1)^{n+i}a_{ki}c_i=(-1)^n\sum_{i=1}^n a_{ki}(-1)^i c_i=(-1)^n\sum_{i=1}^n a_{ki}b_i.
+\]
+所以 $\sum_{i=1}^n a_{ki}b_i=0$ 对每个 $k$ 都成立，即 $A\eta=0$。
+
+若 $\operatorname{rank}(A)=n-1$，则 $A$ 至少有一个 $n-1$ 阶子式非零，因此某个 $c_j\ne0$，从而 $\eta\ne0$。由秩–零度定理，$\dim\ker A=n-\operatorname{rank}(A)=1$。故 $\eta$ 是 $\ker A$ 的一组基，即为该齐次方程组的基础解系。
+
+反之，若 $\eta$ 是该齐次方程组的基础解系，则 $\ker A$ 由这一个向量构成一组基，因而 $\dim\ker A=1$。再由秩–零度定理，$\operatorname{rank}(A)=n-1$。因此所述条件互为充要条件。
+
+\item[第 4 题] 设 $U=\operatorname{Im}A\subseteq\mathbb{R}^n$，并令 $S$ 为到 $U$ 的正交投影矩阵。于是 $S^{\mathsf T}=S$，且 $\operatorname{Im}S=U$。取 $\ker A$ 的一个补空间 $W$，则 $\mathbb{R}^n=W\oplus\ker A$。限制映射 $A|_W:W\to U$ 是同构。又由秩—零度定理，$\dim\ker A=n-\dim U=\dim U^\perp$，故可取同构 $L:\ker A\to U^\perp$。对唯一分解 $x=w+z$（$w\in W,\ z\in\ker A$），定义 $Rx=Aw+Lz$。由于 $\mathbb{R}^n=U\oplus U^\perp$，且 $A|_W$ 与 $L$ 均为同构，$R$ 是可逆线性变换。并且
+\[
+SRx=S(Aw+Lz)=Aw=A(w+z)=Ax,
+\]
+因为 $Aw\in U$、$Lz\in U^\perp$，而 $S$ 在 $U$ 上为恒等、在 $U^\perp$ 上为零。因此 $A=SR$，其中 $S$ 对称、$R$ 可逆。
+
+\item[第 5 题] 反证。若 $A$ 不可逆，则存在非零向量 $x$ 使 $Ax=0$。于是
+\[
+x^{\mathsf T}(A+A^{\mathsf T})x=x^{\mathsf T}Ax+x^{\mathsf T}A^{\mathsf T}x=0,
+\]
+因为 $x^{\mathsf T}Ax=0$，且 $x^{\mathsf T}A^{\mathsf T}x=(Ax)^{\mathsf T}x=0$。这与 $A+A^{\mathsf T}$ 正定矛盾：对非零向量 $x$，正定性要求 $x^{\mathsf T}(A+A^{\mathsf T})x>0$。因此 $A$ 可逆。
+
+\item[第 6 题] 设 $\varphi$ 的特征值为 $\lambda_1,\lambda_2,\lambda_3,\lambda_4$，按代数重数计。由于复数域上的线性变换可上三角化，$\operatorname{tr}(\varphi^k)=\sum_{j=1}^4\lambda_j^k$。记 $p_k=\sum_{j=1}^4\lambda_j^k$，并以 $e_j$ 表示特征值的第 $j$ 个基本对称多项式。由条件，$p_1=p_2=p_3=0$。Newton 恒等式给出
+\[
+p_1-e_1=0,\qquad p_2-e_1p_1+2e_2=0,\qquad p_3-e_1p_2+e_2p_1-3e_3=0,
+\]
+故 $e_1=e_2=e_3=0$。于是特征多项式为
+\[
+\chi_\varphi(t)=t^4-e_1t^3+e_2t^2-e_3t+e_4=t^4+e_4.
+\]
+因为 $\varphi$ 可逆，$e_4=\det\varphi\ne0$。而 $t^4+e_4$ 的导数为 $4t^3$，其与原多项式没有公共根：导数的唯一根是 $0$，但 $0$ 不是 $t^4+e_4$ 的根。因此 $\chi_\varphi$ 没有重根。最小多项式整除特征多项式，故也没有重根；在复数域上这意味着 $\varphi$ 可对角化。
+
+\item[第 7 题] 取
+\[
+P(\lambda)=\begin{pmatrix}0&1&0\\0&1&-1\\-1&-1&\lambda+2\end{pmatrix},\qquad
+Q(\lambda)=\begin{pmatrix}1&-\lambda&3-\lambda\\0&1&1\\0&0&1\end{pmatrix}.
+\]
+两者均为多项式环上的可逆矩阵，因为 \(\det P(\lambda)=\det Q(\lambda)=1\)。直接计算得
+\[
+AQ=\begin{pmatrix}\lambda+1&-\lambda^2-\lambda+2&-(\lambda-1)^2\\1&0&0\\1&1-\lambda&0\end{pmatrix},
+\]
+从而
+\[
+PAQ=\begin{pmatrix}1&0&0\\0&\lambda-1&0\\0&0&(\lambda-1)^2\end{pmatrix}.
+\]
+因此上述 \(P(\lambda),Q(\lambda)\) 满足题意。
+
+\item[第 8 题] 设 $r=\|u\|=\|v\|$。若 $r=0$，则 $u=v=0$，取恒等变换即可。若 $r>0$，令 $e_1=u/r$、$f_1=v/r$，分别将它们扩充为欧氏空间 $V$ 的标准正交基 $e_1,e_2,\ldots,e_n$ 和 $f_1,f_2,\ldots,f_n$。定义线性变换 $T$，使 $T(e_i)=f_i$（$i=1,\ldots,n$）。由于 $T$ 将一组标准正交基映为另一组标准正交基，故 $T$ 是正交变换；并且 $T(u)=T(re_1)=rf_1=v$。因此存在正交变换将 $u$ 映射为 $v$。
+
+\item[第 9 题] 对任意 $f,g\in W$ 和标量 $c$，有 $\mathcal{T}^*(f+g)=(f+g)\circ\mathcal{T}=\mathcal{T}^*(f)+\mathcal{T}^*(g)$，且 $\mathcal{T}^*(cf)=(cf)\circ\mathcal{T}=c\mathcal{T}^*(f)$，故 $\mathcal{T}^*$ 是线性映射。在标准对偶基下，泛函$f$由列系数向量$y$表示时，$f(x)=y^{\mathsf T}x$，因此$f(Mx)=y^{\mathsf T}Mx=(M^{\mathsf T}y)^{\mathsf T}x$，故对偶映射矩阵为$M^{\mathsf T}$。设 $y=(y_1,y_2,y_3)^{\mathsf T}$，解 $M^{\mathsf T}y=0$ 得方程组 $y_1+3y_2+y_3=0$、$-2y_1+y_2+5y_3=0$、$3y_1+y_2-5y_3=0$；第四个方程是第一个方程的相反数。解得 $y=t(2,-1,1)^{\mathsf T}$，因此 $\ker\mathcal{T}^*=\operatorname{span}\{(2,-1,1)^{\mathsf T}\}$。令 $u_1=(1,-2,3,-1)^{\mathsf T}$、$u_2=(3,1,1,-3)^{\mathsf T}$、$u_3=(1,5,-5,-1)^{\mathsf T}$，它们是 $M^{\mathsf T}$ 的列向量，且 $2u_1-u_2+u_3=0$；$u_1,u_2$ 不成比例，故像空间维数为 $2$，且 $\operatorname{Im}\mathcal{T}^*=\operatorname{span}\{u_1,u_2\}$（亦可写为 $\operatorname{span}\{u_1,u_2,u_3\}$）。
++
++为明确消元步骤，前两个方程相加消去 \(y_1\) 后得到 \(7y_2+7y_3=0\)，故 \(y_2=-y_3\)、\(y_1=2y_3\)，第三、四方程随即成立。
++以上核、像中的坐标均相对于各自的标准对偶基；例如核的一个基也可写成线性泛函 \(f(z_1,z_2,z_3)=2z_1-z_2+z_3\)。像的一组基对应泛函 \(x_1-2x_2+3x_3-x_4\) 和 \(3x_1+x_2+x_3-3x_4\)。前两列取前两行的子式为 \(1\cdot1-3(-2)=7\ne0\)，进一步确认两列无关；第三列满足 \(u_3=u_2-2u_1\)。所以核维数为1、像维数为2，并满足秩与零化度之和为3。原参考解的核为零和像维数3均已更正。
+
+\item[第 10 题] 令 $N=A-E$，则 $N$ 为幂零矩阵。取正整数 $m$ 使得 $N^m=O$。由 $A^kB=BA^k$ 可知 $B$ 与 $A^k-E$ 可交换。又因 $A=E+N$，有
+\[
+A^k-E=(E+N)^k-E=\psi(N),\qquad \psi(t)=(1+t)^k-1.
+\]
+由于 $\psi(0)=0$ 且 $\psi'(0)=k\ne 0$，存在多项式 $\theta(t)$ 使得 $\theta(\psi(t))\equiv t\pmod{t^m}$。代入 $N$ 并利用 $N^m=O$，得到 $N=\theta(\psi(N))=\theta(A^k-E)$。矩阵 $B$ 与 $A^k-E$ 可交换，因而也与其多项式 $\theta(A^k-E)$ 可交换，故 $BN=NB$。于是 $B(A-E)=(A-E)B$，整理得 $AB=BA$。
+\end{description}
+\end{document}

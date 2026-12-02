@@ -1,0 +1,150 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 合肥工业大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 判断极限 $\lim_{n\to\infty}\sum_{k=1}^{n}\ln\left(1+\frac{k}{n^2}\right)$ 是否存在；若存在，求出极限值。
+
+\item[第 2 题] 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上可导，$f(0)=0$，$f(1)=1$。证明：在 $(0,1)$ 内存在不同的 $\xi,\eta$，使得 $f'(\xi)f'(\eta)=1$。
+
+\item[第 3 题] 设 $f(x)$ 在 $[1,+\infty)$ 上连续，且 $\lim_{x\to+\infty}[f(x)-3\sqrt{x}]=7$。判断函数 $f(x)$ 在 $[1,+\infty)$ 上是否一致连续，并说明理由。
+
+\item[第 4 题] 设 $f(x)$ 在 $[a,b]$ 上有定义，并且在 $[a,b]$ 上每一点的极限都存在且为 $0$。证明：$f(x)$ 在 $[a,b]$ 上可积，并求 $\int_a^b f(x)\,dx$。
+
+\item[第 5 题] 设 $f(x)$ 在 $[a,b]$ 上连续，且 $\min_{x\in[a,b]} f(x)=3$。计算 $\displaystyle\lim_{n\to\infty}\left[\int_a^b\frac{1}{(f(x))^n}\,dx\right]^{1/n}$。
+
+\item[第 6 题] 设 $a_n=\int_0^{\pi/4}\tan^n x\,dx$。计算 $\displaystyle\sum_{n=1}^{\infty}\frac{a_n+a_{n+2}}{n}$ 的值；判断级数 $\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{\sqrt n}$ 是否收敛，并说明理由。
+
+\item[第 7 题] 设 $F(x,y)$ 在 $(x_0,y_0)$ 某邻域内有二阶连续的偏导数，且 $F(x_0,y_0)=0$，$F'_x(x_0,y_0)=0$，$F''_{xx}(x_0,y_0)F'_y(x_0,y_0)\ne0$。证明：由方程 $F(x,y)=0$ 在 $(x_0,y_0)$ 某邻域内确定的隐函数 $y=y(x)$ 在点 $x_0$ 处取极值。
+
+\item[第 8 题] 求平面 $x+2y=1$ 与曲面 $x^2+2y^2+z^2=1$ 的交线上距离原点最近的点的坐标。
+
+\item[第 9 题] 求曲面 $(x^2+y^2+z^2)^3=a^3xyz$（$a>0$）所围立体的体积。
+
+\item[第 10 题] 附加题：证明 $F(\lambda)=\displaystyle\int_0^{+\infty}\frac{1-e^{-\lambda t}}{t}\cos t\,dt$ 在 $[0,+\infty)$ 上连续，在 $(0,+\infty)$ 内可导。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对 $1\le k\le n$，有 $0\le \frac{k}{n^2}\le \frac1n$。当 $n$ 充分大时，利用 $\ln(1+u)=u+O(u^2)$，且该估计对 $0\le u\le 1/n$ 一致，得到
+\[\sum_{k=1}^{n}\ln\left(1+\frac{k}{n^2}\right)=\sum_{k=1}^{n}\frac{k}{n^2}+O\left(\sum_{k=1}^{n}\frac{k^2}{n^4}\right).\]
+其中
+\[\sum_{k=1}^{n}\frac{k}{n^2}=\frac{n(n+1)}{2n^2}\longrightarrow\frac12,\]
+而
+\[\sum_{k=1}^{n}\frac{k^2}{n^4}=\frac{n(n+1)(2n+1)}{6n^4}=O\left(\frac1n\right)\longrightarrow0.\]
+因此原极限存在，且等于 $\frac12$。
+
+\item[第 2 题] 由 Lagrange 中值定理，存在 $c\in(0,1)$，使得 $f'(c)=1$。若 $f'(x)\equiv1$，任取两个不同的 $\xi,\eta\in(0,1)$ 即有 $f'(\xi)f'(\eta)=1$。
+
+下面设 $f'$ 不恒等于 $1$。若不存在 $p\in(0,1)$ 使 $f'(p)<1$，则 $f'(x)\ge1$ 对所有 $x\in(0,1)$ 成立。令 $h(x)=f(x)-x$，则 $h'(x)\ge0$，故由中值定理，$h$ 在 $[0,1]$ 上单调不减。又 $h(0)=h(1)=0$，所以 $h\equiv0$，从而 $f'\equiv1$，矛盾。因此存在 $p\in(0,1)$ 使 $f'(p)<1$。同理，若不存在 $q\in(0,1)$ 使 $f'(q)>1$，则 $f'(x)\le1$，于是 $h$ 单调不增；结合 $h(0)=h(1)=0$ 同样推出 $f'\equiv1$，矛盾。因此存在 $q\in(0,1)$ 使 $f'(q)>1$。
+
+令 $M=\max\{f'(p),1/f'(q)\}<1$，并取 $A=(M+1)/2$，则 $0<A<1$，且 $f'(p)<A$、$1<1/A<f'(q)$。由导数的 Darboux 性质，在连接 $p$ 与 $c$ 的区间内存在 $\xi$ 使 $f'(\xi)=A$；在连接 $c$ 与 $q$ 的区间内存在 $\eta$ 使 $f'(\eta)=1/A$。由于 $A<1<1/A$，有 $\xi\ne\eta$，并且 $f'(\xi)f'(\eta)=A\cdot(1/A)=1$，证毕。
+
+\item[第 3 题] 令 $g(x)=f(x)-3\sqrt{x}$。由题设，$g(x)\to 7$（$x\to+\infty$），且 $g$ 在 $[1,+\infty)$ 上连续。证明 $g$ 一致连续：给定 $\varepsilon>0$，取 $M>1$，使得 $x\ge M$ 时 $|g(x)-7|<\varepsilon/3$。由 $g$ 在紧区间 $[1,M+1]$ 上连续，存在 $\delta_1>0$，使得其中任意 $x,y$ 满足 $|x-y|<\delta_1$ 时，$|g(x)-g(y)|<\varepsilon$。令 $\delta=\min\{1,\delta_1\}$。若 $x,y\in[1,M+1]$ 且 $|x-y|<\delta$，则所求不等式成立；否则至少一个点大于 $M+1$，而 $|x-y|<1$ 保证另一个点也大于 $M$，于是 $|g(x)-g(y)|\le |g(x)-7|+|g(y)-7|<2\varepsilon/3<\varepsilon$。故 $g$ 一致连续。又对 $x,y\ge1$，有 $|\sqrt{x}-\sqrt{y}|=\frac{|x-y|}{\sqrt{x}+\sqrt{y}}\le\frac12|x-y|$，所以 $3\sqrt{x}$ 一致连续。因此 $f(x)=g(x)+3\sqrt{x}$ 是两个一致连续函数之和，在 $[1,+\infty)$ 上一致连续。
+
+\item[第 4 题] 若 $a=b$，结论显然。以下设 $a<b$，端点处的极限按区间内的单侧极限理解。
+
+对任意 $\varepsilon>0$，令 $E_\varepsilon=\{x\in[a,b]:|f(x)|\ge\varepsilon\}$。该集合必为有限集：否则可从中取互异点列，并由 $[a,b]$ 的紧性取收敛子列 $x_n\to x_0\in[a,b]$。因 $x_n\ne x_0$ 且 $|f(x_n)|\ge\varepsilon$，这与 $\lim_{x\to x_0}f(x)=0$ 矛盾。
+
+取 $\varepsilon=1$，则 $E_1$ 有限；在其外 $|f(x)|<1$，而 $E_1$ 上只有有限个函数值。因此 $f$ 有界，设 $|f(x)|\le M$。若 $M=0$，结论成立。以下设 $M>0$，并令 $g=|f|$。
+
+任取 $\rho>0$，取 $\eta=\rho/[2(b-a)]$。有限集 $E_\eta$ 可用有限个相对开区间覆盖，使区间长度总和小于 $\rho/(2M)$；可令其中每个 $E_\eta$ 的点都处于相应覆盖区间的相对内部。取一个包含这些区间端点的分割 $P$。把与 $E_\eta$ 相交的分割小区间称为坏区间，则它们包含于上述覆盖中，总长度小于 $\rho/(2M)$；其余小区间上 $g<\eta$，故上确界至多为 $\eta$。于是
+\[
+U(g,P)\le \eta(b-a)+M\frac{\rho}{2M}=\rho.
+\]
+因为 $g\ge0$，其下和非负，故 $U(g,P)-L(g,P)\le\rho$。由达布判别准则，$g$ Riemann 可积；又其积分非负且不超过任意 $\rho>0$，所以 $\int_a^b |f(x)|\,dx=0$。
+
+对任一分割小区间 $I$，有 $\operatorname{osc}_I f\le 2\sup_I|f|$。因此上面选取的分割满足
+\[
+U(f,P)-L(f,P)\le 2U(g,P)\le 2\rho.
+\]
+令 $\rho$ 任意小，由达布判别准则，$f$ Riemann 可积。最后
+\[
+\left|\int_a^b f(x)\,dx\right|\le \int_a^b|f(x)|\,dx=0,
+\]
+故 $\displaystyle\int_a^b f(x)\,dx=0$。
+
+\item[第 5 题] 按通常约定 $a<b$。令 $I_n=\int_a^b\frac{1}{(f(x))^n}\,dx$。由 $f(x)\ge 3$，有 $0\le I_n\le\frac{b-a}{3^n}$，故 $I_n^{1/n}\le\frac{(b-a)^{1/n}}{3}$，从而 $\limsup_{n\to\infty}I_n^{1/n}\le\frac13$。
+
+取 $x_0\in[a,b]$ 使 $f(x_0)=3$。对任意 $\varepsilon>0$，由连续性可取 $[a,b]$ 内一个长度 $|J|>0$ 的相对邻域 $J$，使得 $f(x)\le 3+\varepsilon$（$x\in J$）。于是 $I_n\ge\frac{|J|}{(3+\varepsilon)^n}$，所以 $\liminf_{n\to\infty}I_n^{1/n}\ge\frac{1}{3+\varepsilon}$。令 $\varepsilon\to0^+$，得下极限不小于 $\frac13$。因此所求极限为 $\boxed{\frac13}$。若题意允许 $a=b$，则积分恒为零，极限为 $0$。
+
+\item[第 6 题] 令 $t=\tan x$，则当 $x\in[0,\pi/4]$ 时，$t\in[0,1]$，且 $dx=\frac{dt}{1+t^2}$。因此
+\[a_n=\int_0^1\frac{t^n}{1+t^2}\,dt.\]
+于是
+\[a_n+a_{n+2}=\int_0^1\frac{t^n+t^{n+2}}{1+t^2}\,dt=\int_0^1t^n\,dt=\frac1{n+1}.\]
+故
+\[\sum_{n=1}^{\infty}\frac{a_n+a_{n+2}}n=\sum_{n=1}^{\infty}\frac1{n(n+1)}=1.\]
+
+又因 $0\le \frac1{1+t^2}\le1$，有
+\[0\le a_n\le\int_0^1t^n\,dt=\frac1{n+1}.\]
+所以
+\[0\le\frac{a_n}{\sqrt n}\le\frac1{(n+1)\sqrt n}\le\frac1{n^{3/2}}.\]
+由于 $\sum_{n=1}^{\infty}n^{-3/2}$ 收敛，由比较判别法，$\sum_{n=1}^{\infty}\frac{a_n}{\sqrt n}$ 收敛。
+
+\item[第 7 题] 由 $F''_{xx}(x_0,y_0)F'_y(x_0,y_0)\ne0$，有 $F_y(x_0,y_0)\ne0$。由隐函数存在定理，方程 $F(x,y)=0$ 在 $(x_0,y_0)$ 附近唯一确定二阶连续可导函数 $y=y(x)$，且 $y(x_0)=y_0$。
+对恒等式 $F(x,y(x))=0$ 求导，得
+\[F_x+F_y y'=0.\]
+在 $x=x_0$ 处，因 $F_x(x_0,y_0)=0$ 且 $F_y(x_0,y_0)\ne0$，故 $y'(x_0)=0$。再求导得
+\[F_{xx}+2F_{xy}y'+F_{yy}(y')^2+F_y y''=0.\]
+代入 $x=x_0$ 及 $y'(x_0)=0$，可得
+\[y''(x_0)=-\frac{F_{xx}(x_0,y_0)}{F_y(x_0,y_0)}\ne0.\]
+由二阶泰勒展开，$y(x)-y_0=\frac12 y''(x_0)(x-x_0)^2+o((x-x_0)^2)$。因此 $y(x)-y_0$ 在 $x_0$ 附近（$x\ne x_0$）与 $y''(x_0)$ 同号，故 $y$ 在 $x_0$ 处取得严格局部极小值或严格局部极大值。
+
+\item[第 8 题] 由平面方程得 $x=1-2y$。代入曲面方程，得
+\[
+(1-2y)^2+2y^2+z^2=1,
+\]
+即
+\[
+z^2=4y-6y^2=2y(2-3y).
+\]
+因此交线上 $0\le y\le \frac23$。点到原点距离的平方为
+\[
+d^2=x^2+y^2+z^2=1-y^2,
+\]
+其中最后一个等式由曲面方程得到。在 $0\le y\le \frac23$ 上，$d^2$ 在 $y=\frac23$ 时取得最小值。此时 $x=1-2y=-\frac13$，且 $z^2=0$，所以最近点为 $\left(-\frac13,\frac23,0\right)$。
+
+\item[第 9 题] 曲面上非原点处必须有 $xyz>0$，故曲面分布在四个卦限中。由坐标反射对称，四个部分围成的体积相等，只需求第一卦限内的体积再乘以 $4$。
+
+在第一卦限取球坐标 $x=r\sin\varphi\cos\theta$、$y=r\sin\varphi\sin\theta$、$z=r\cos\varphi$，其中 $0\leq\theta,\varphi\leq\frac{\pi}{2}$。曲面方程化为
+\[r^6=a^3r^3\sin^2\varphi\cos\varphi\cos\theta\sin\theta.\]对 $r>0$ 两边除以 $r^3$，得边界
+\[r^3=a^3\sin^2\varphi\cos\varphi\cos\theta\sin\theta.\]因此第一卦限内的体积为
+\[\begin{aligned}V_1&=\int_0^{\pi/2}\int_0^{\pi/2}\int_0^{r(\varphi,\theta)}\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta\\&=\frac{a^3}{3}\left(\int_0^{\pi/2}\sin^3\varphi\cos\varphi\,d\varphi\right)\left(\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta\right)=\frac{a^3}{24} .\end{aligned}\]故所围立体的总体积为
+\[V=4V_1=\boxed{\frac{a^3}{6}}.\]
+
+\item[第 10 题] 先说明积分存在。若 $\lambda=0$，被积函数恒为 $0$，故 $F(0)=0$。若 $\lambda>0$，则当 $t\to0^+$ 时，$\frac{1-e^{-\lambda t}}{t}\cos t\to\lambda$，故积分在 $0$ 附近无奇性。对 $t\ge1$，令 $g_\lambda(t)=\frac{1-e^{-\lambda t}}{t}$。有 $g_\lambda(t)>0$，且
+\[
+g_\lambda'(t)=\frac{(\lambda t+1)e^{-\lambda t}-1}{t^2}\le0,
+\]
+因为 $e^{\lambda t}\ge1+\lambda t$；又 $g_\lambda(t)\to0$（$t\to+\infty$）。由 Dirichlet 判别法，尾积分 $\int_1^{+\infty}g_\lambda(t)\cos t\,dt$ 收敛，故 $F(\lambda)$ 对每个 $\lambda\ge0$ 都有定义。
+
+先证 $F$ 在 $0$ 处连续。对 $0<\lambda\le1$，在 $[0,1]$ 上由 $0\le1-e^{-\lambda t}\le\lambda t$ 得
+\[
+\left|\int_0^1\frac{1-e^{-\lambda t}}{t}\cos t\,dt\right|\le\lambda.
+\]
+在 $[1,+\infty)$ 上，$g_\lambda$ 单调递减。Dirichlet 估计给出
+\[
+\left|\int_1^{+\infty}g_\lambda(t)\cos t\,dt\right|\le2g_\lambda(1)=2(1-e^{-\lambda})\to0
+\quad(\lambda\to0^+).
+\]
+因此 $F(\lambda)\to0=F(0)$，即 $F$ 在 $0$ 处连续。
+
+再证 $F$ 在 $(0,+\infty)$ 内可导。任取紧区间 $[a,b]\subset(0,+\infty)$。对 $\lambda\in[a,b]$，被积函数关于 $\lambda$ 的偏导为 $e^{-\lambda t}\cos t$，且其绝对值不超过可积函数 $e^{-at}$。此外，对 $R\ge1$，$g_\lambda$ 在 $[R,+\infty)$ 单调递减且 $g_\lambda(R)\le1/R$，故 Dirichlet 估计给出的积分尾界不超过 $2/R$，在 $\lambda\in[a,b]$ 上一致趋于零。由含参反常积分求导定理，
+\[
+F'(\lambda)=\int_0^{+\infty}e^{-\lambda t}\cos t\,dt
+=\frac{\lambda}{1+\lambda^2},\qquad \lambda>0,
+\]
+其中最后一步由 Laplace 积分公式得到。因此 $F$ 在 $(0,+\infty)$ 内可导，进而在该区间连续；结合 $0$ 处连续，结论成立。
+\end{description}
+\end{document}

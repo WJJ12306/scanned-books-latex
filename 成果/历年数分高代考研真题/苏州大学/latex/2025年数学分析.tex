@@ -1,0 +1,140 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 苏州大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $f(x)=\begin{cases}\dfrac{\sin(x^2)}{x^2},&x\ne 0,\\1,&x=0.\end{cases}$ 求 $f^{(2024)}(0)$。
+
+\item[第 2 题] 已知 $f(x)=\cos(x^p)$ 在 $(0,+\infty)$ 上一致连续，求 $p$ 的范围。
+
+\item[第 3 题] 设 $I(x)=\displaystyle\int_0^{+\infty}e^{-xy^2}\sin x\,dy$，$x\ge 0$，求 $\displaystyle\int_0^{+\infty}I(x)\,dx$。
+
+\item[第 4 题] 设平面 $x+y+z=1$ 在球 $x^2+y^2+z^2\le 1$ 内部的平面部分为 $S$，计算 $\displaystyle\iint_S(1-x^2-y^2-z^2)\,dS$。
+
+\item[第 5 题] 设 $f(x),g(x)$ 在 $[a,b]$ 上 Riemann 可积。证明：$f(x)g(x)$ 在 $[a,b]$ 上 Riemann 可积。
+
+\item[第 6 题] 设 $f(x)$ 在 $[0,1]$ 上连续可微，$\displaystyle\int_0^1f(x)\,dx=0$，且有 $f'(x)+f(x)\tan x=\displaystyle\int_0^x f(t)\,dt$。求证：$f(x)$ 在 $[0,1]$ 上恒为零。
+
+\item[第 7 题] 函数 $f(x,y)$ 存在二阶连续偏导数，且 $f(0,0)=2024$，$f_{xx}+f_{yy}=2xy$。记 $L_r:x^2+y^2=r^2$（$r>0$），求 $I(r)=\dfrac{1}{2\pi r}\displaystyle\int_{L_r}f(x,y)\,ds$。
+
+\item[第 8 题] 判断级数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^n}{\sqrt n}$，$\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^n}{\sqrt n-(-1)^n}$，$\displaystyle\sum_{n=1}^{\infty}\dfrac{(-1)^{[\sqrt n]}}{n}$ 的敛散性。
+
+\item[第 9 题] 设 $f(x)$ 在 $[0,1]$ 上二阶连续可微，$f(0)<0<f(1)$，且 $f'(x)>0$，$f''(x)>0$。（1）证明：存在唯一的 $\xi\in(0,1)$，满足 $f(\xi)=0$。（2）记 $x_1=1$，$x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$。证明：$\displaystyle\lim_{n\to\infty}x_n=\xi$。（3）求极限 $\displaystyle\lim_{n\to\infty}\dfrac{x_{n+1}-\xi}{(x_n-\xi)^2}$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 利用正弦函数的麦克劳林展开，并注意该展开在 $x=0$ 处与题目给定的函数值一致：
+\[
+f(x)=\sum_{k=0}^{\infty}(-1)^k\frac{x^{4k}}{(2k+1)!}.
+\]
+$x^{2024}$ 项对应 $4k=2024$，即 $k=506$，其系数为 $(-1)^{506}/1013!=1/1013!$。因此
+\[
+f^{(2024)}(0)=2024!\cdot\frac{1}{1013!}=\frac{2024!}{1013!}.
+\]
+
+\item[第 2 题] 若 $0<p\le 1$，对任意 $x,y>0$，有 $|x^p-y^p|\le |x-y|^p$，且 $|\cos u-\cos v|\le |u-v|$，因此
+\[|f(x)-f(y)|\le |x-y|^p,\]
+故 $f$ 一致连续。$p=0$ 时，$f(x)=\cos 1$ 为常数，也一致连续。
+
+若 $p>1$，取 $x_n=(2\pi n)^{1/p}$、$y_n=(2\pi n+\pi)^{1/p}$。则 $|f(x_n)-f(y_n)|=2$，而由中值定理，$y_n-x_n\sim \frac{\pi}{p}(2\pi n)^{1/p-1}\to0$，故 $f$ 不一致连续。
+
+若 $p<0$，令 $q=-p>0$，取 $x_n=(2\pi n)^{-1/q}$、$y_n=(2\pi n+\pi)^{-1/q}$。则 $x_n,y_n\to0$，故 $|x_n-y_n|\to0$；同时 $x_n^p=2\pi n$、$y_n^p=2\pi n+\pi$，所以 $|f(x_n)-f(y_n)|=2$，也不一致连续。
+
+综上，$p$ 的范围是 $[0,1]$。
+
+\item[第 3 题] 当 $x>0$ 时，利用 Gaussian 积分，\[I(x)=\sin x\int_0^{+\infty}e^{-xy^2}\,dy=\frac{\sqrt{\pi}}{2\sqrt{x}}\sin x.\] 当 $x=0$ 时，被积函数恒为零，故 $I(0)=0$。于是\[\int_0^{+\infty}I(x)\,dx=\frac{\sqrt{\pi}}{2}\int_0^{+\infty}x^{-1/2}\sin x\,dx.\] 该积分在 $0$ 附近收敛，在无穷远处由 Dirichlet 判别法收敛。利用 $0<\alpha<1$ 时的公式 $\int_0^{+\infty}x^{\alpha-1}\sin x\,dx=\Gamma(\alpha)\sin\frac{\pi\alpha}{2}$，取 $\alpha=\frac12$，得\[\int_0^{+\infty}x^{-1/2}\sin x\,dx=\Gamma\left(\frac12\right)\sin\frac{\pi}{4}=\sqrt{\frac{\pi}{2}}.\] 因此\[\boxed{\int_0^{+\infty}I(x)\,dx=\frac{\pi}{2\sqrt{2}}.}\]
+
+\item[第 4 题] 平面 $x+y+z=1$ 到原点的距离为 $d=1/\sqrt{3}$，故其与单位球相交所得圆盘的半径满足 $R^2=1-d^2=2/3$。圆心为垂足 $C=(1/3,1/3,1/3)$，且 $|C|^2=1/3$。在平面内以 $C$ 为原点取极坐标，记平面内位移长度为 $\rho$。该位移与 $C$ 垂直，因此 $x^2+y^2+z^2=1/3+\rho^2$，从而被积函数为 $2/3-\rho^2=R^2-\rho^2$。于是
+\[
+\begin{aligned}
+\iint_S(1-x^2-y^2-z^2)\,dS
+&=\int_0^{2\pi}\int_0^R(R^2-\rho^2)\rho\,d\rho\,d\theta\\
+&=\frac{\pi R^4}{2}
+=\frac{2\pi}{9}.
+\end{aligned}
+\]
+
+\item[第 5 题] 由于 $f,g$ 在 $[a,b]$ 上 Riemann 可积，它们均有界。取 $M>0$，使得对所有 $x\in[a,b]$，$|f(x)|\le M$ 且 $|g(x)|\le M$。对任一子区间 $I\subset[a,b]$ 及任意 $x,y\in I$，有
+\[|f(x)g(x)-f(y)g(y)|\le |f(x)|\,|g(x)-g(y)|+|g(y)|\,|f(x)-f(y)|.\]
+因此，记函数在 $I$ 上的振幅为 $\omega_I(\cdot)$，则
+\[\omega_I(fg)\le M\omega_I(g)+M\omega_I(f).\]
+对任一分割 $P$，逐段乘以区间长度并求和，得到
+\[U(P,fg)-L(P,fg)\le M\{U(P,f)-L(P,f)\}+M\{U(P,g)-L(P,g)\}.\]
+给定 $\varepsilon>0$。由 $f,g$ 的 Riemann 可积性，分别取分割使其上、下和之差小于 $\varepsilon/(2M)$；将这两个分割共同加细得到分割 $P$，上述两个差仍小于 $\varepsilon/(2M)$。于是 $U(P,fg)-L(P,fg)<\varepsilon$。由 Riemann 可积判别准则，$fg$ 在 $[a,b]$ 上 Riemann 可积。
+
+\item[第 6 题] 令 $F(x)=\displaystyle\int_0^x f(t)\,dt$，则 $F'=f$、$F''=f'$，且 $F(0)=F(1)=0$。原方程化为 $F''+F'\tan x=F$。由于 $(\sec x)'=\sec x\tan x$，有
+\[
+(F'\sec x)'=F\sec x.
+\]
+两边乘以 $F$ 并在 $[0,1]$ 上积分。分部积分并利用端点条件，得到
+\[
+\int_0^1 F^2\sec x\,dx
+=\int_0^1 F(F'\sec x)'\,dx
+=-\int_0^1(F')^2\sec x\,dx.
+\]
+因此
+\[
+\int_0^1\bigl(F^2+(F')^2\bigr)\sec x\,dx=0.
+\]
+因 $\sec x>0$ 于 $[0,1]$，且被积函数连续非负，故 $F\equiv0$，从而 $f=F'\equiv0$。
+
+\item[第 7 题] 令
+\[
+M(r)=\frac{1}{2\pi}\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,d\theta.
+\]
+取圆盘 $D_r=\{(x,y):x^2+y^2<r^2\}$。由散度定理及题设，
+\[
+\int_{\partial D_r}\nabla f\cdot\mathbf n\,ds
+=\iint_{D_r}(f_{xx}+f_{yy})\,dx\,dy
+=\iint_{D_r}2xy\,dx\,dy=0,
+\]
+最后一个积分因圆盘关于坐标轴对称而为零。另一方面，参数化圆周可得
+\[
+\int_{\partial D_r}\nabla f\cdot\mathbf n\,ds
+=r\int_0^{2\pi}\frac{d}{dr}f(r\cos\theta,r\sin\theta)\,d\theta
+=2\pi rM'(r).
+\]
+因此 $M'(r)=0$，故 $M$ 在 $r>0$ 上为常数。由 $f$ 在原点连续，$\lim_{r\to0^+}M(r)=f(0,0)=2024$。又因圆周上 $ds=r\,d\theta$，有 $I(r)=M(r)$，所以
+\[
+\boxed{I(r)=2024\quad(r>0).}
+\]
+
+\item[第 8 题] 令 \(a_n=\dfrac{(-1)^n}{\sqrt n}\)。由于 \(1/\sqrt n\) 单调趋于 0，交错级数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 收敛；但其绝对值级数为发散的 p 级数 \(\displaystyle\sum_{n=1}^{\infty}1/\sqrt n\)。因此第一个级数条件收敛。
+
+对第二个级数，记其通项为 \(c_n=\dfrac{(-1)^n}{\sqrt n-(-1)^n}\)。当 \(n\to\infty\) 时，分别按 n 的奇偶性展开可得
+\[
+c_n=\frac{(-1)^n}{\sqrt n}+\frac1n+O(n^{-3/2}).
+\]
+其中第一项所成级数收敛，余项级数绝对收敛，而调和级数 \(\displaystyle\sum_{n=1}^{\infty}1/n\) 发散。因此第二个级数发散，且部分和趋于 \(+\infty\)。
+
+对第三个级数，令 \(k=[\sqrt n]\)，并设
+\[
+b_k=\sum_{n=k^2}^{(k+1)^2-1}\frac1n.
+\]
+按 k 分块，原级数为 \(\displaystyle\sum_{k=1}^{\infty}(-1)^k b_k\)。展开可得
+\[
+b_k=\sum_{j=0}^{2k}\frac1{k^2+j}=\frac2k-\frac1{k^2}+O(k^{-3}),
+\]
+故 \(b_k\to0\)，且 \(b_k-b_{k+1}=2/k^2+O(k^{-3})>0\) 对充分大的 k 成立。因此由交错级数判别法，分块后的级数收敛。其绝对值级数按块求和为 \(\displaystyle\sum_{k=1}^{\infty}b_k=\sum_{n=1}^{\infty}1/n\)，发散，所以第三个级数条件收敛。
+
+综上，三个级数依次为条件收敛、发散到 \(+\infty\)、条件收敛。
+
+\item[第 9 题] （1）由连续性及 $f(0)<0<f(1)$，介值定理保证存在 $\xi\in(0,1)$ 使 $f(\xi)=0$。又因 $f'(x)>0$，$f$ 在 $[0,1]$ 上严格递增，故零点唯一。
+
+（2）设 $x_n>\xi$。严格凸性给出 $f(\xi)>f(x_n)+f'(x_n)(\xi-x_n)$，从而 $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}>\xi$。又 $f(x_n)>0$ 且 $f'(x_n)>0$，故 $x_{n+1}<x_n$。由 $x_1=1>\xi$ 归纳可知 $\xi<x_{n+1}<x_n\le 1$。因此 $\{x_n\}$ 收敛，设其极限为 $L\in[\xi,1]$。由递推式及 $f'(L)>0$，取极限得 $L=L-\dfrac{f(L)}{f'(L)}$，故 $f(L)=0$。由零点唯一性，$L=\xi$。
+
+（3）令 $e_n=x_n-\xi$，则 $e_n\to0$ 且 $e_n>0$。记 $a=f'(\xi)>0$、$b=f''(\xi)$。由二阶 Taylor 展开，$f(x_n)=ae_n+\dfrac b2e_n^2+o(e_n^2)$，$f'(x_n)=a+be_n+o(e_n)$，于是 $\dfrac{f(x_n)}{f'(x_n)}=e_n-\dfrac{b}{2a}e_n^2+o(e_n^2)$。因此 $e_{n+1}=e_n-\dfrac{f(x_n)}{f'(x_n)}=\dfrac{b}{2a}e_n^2+o(e_n^2)$，所以所求极限为 $\dfrac{f''(\xi)}{2f'(\xi)}$。
+\end{description}
+\end{document}

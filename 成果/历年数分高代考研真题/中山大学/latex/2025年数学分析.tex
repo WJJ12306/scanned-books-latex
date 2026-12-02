@@ -1,0 +1,134 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中山大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （50 分）填空题。每题5分，共50分。（1）\(\displaystyle \lim_{n\to\infty}\sum_{k=1}^{n}\frac{\sin\frac{k\pi}{n}}{n+\frac{k}{n}}=\underline{\qquad}\)。（2）设\(f(x)\)在\(x=0\)处可导，且\(f(0)=2\)，则\(\displaystyle \lim_{n\to\infty}\left(\frac{f(2/n)}{f(0)}\right)^n=\underline{\qquad}\)。（3）\(\displaystyle \sum_{n=1}^{\infty}\frac{n(n+1)}{2^n}=\underline{\qquad}\)。（4）\(\displaystyle \sum_{n=1}^{\infty}\frac{1}{3^n\sqrt{n+1}x^{3n}}\)的收敛域为\(\underline{\qquad}\)。（5）\(f(s,t)=e^{2st}\sin(s^2+t)\)，则\(\displaystyle \frac{\partial f}{\partial s}=\underline{\qquad}\)。（6）\(f(x,y,z)=x^2+y^2+z^2\)，则\(\operatorname{div}(\nabla f)=\underline{\qquad}\)。（7）设\(\displaystyle f(x)=\begin{cases}e^{-1/x^2},&x\ne0,\\0,&x=0,\end{cases}\)则\(f^{(2025)}(0)=\underline{\qquad}\)。（8）\(\displaystyle \iint_{x^2+y^2\le4}e^{-x^2-y^2}\,dx\,dy=\underline{\qquad}\)。（9）\(\displaystyle \oint_L(y-z)\,dx+(z-x)\,dy+(x-y)\,dz=\underline{\qquad}\)，其中\(L\)为柱面\(x^2+y^2=R^2\)与平面\(\frac{x}{R}+\frac{z}{H}=1\ (R,H>0)\)的交线，从\(x\)轴看沿逆时针方向。（10）\(\displaystyle \int_0^{+\infty}\frac{\sin(\sqrt{2}x)}{x}\,dx=\underline{\qquad}\)。
+
+\item[第 2 题] 证明\(\{x_n\}\)收敛，其中\(\displaystyle x_n=\sum_{k=1}^n\frac1k-\ln n\)。
+
+\item[第 3 题] 设\(f(x)\)在\([0,+\infty)\)上可导，且\(f'(x)\)在\([0,+\infty)\)上连续。若\(\displaystyle \lim_{x\to+\infty}[2f(x)+f'(x)]=0\)，证明：\(\displaystyle \lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 4 题] 设\(f(x)\)在\([0,1]\)上连续，在\((0,1)\)上可导，且\(\displaystyle f(1)=2\int_0^{1/2}x^2f(x)\,dx\)。证明：存在\(\eta\in(0,1)\)，使得\(2f(\eta)+\eta f'(\eta)=0\)。
+
+\item[第 5 题] 设\(f(x)\)在\([0,2\pi]\)上无穷次可导，且\(\displaystyle f(0)=f(2\pi),\quad\int_0^{2\pi}f(x)\,dx=0\)。证明：\(\displaystyle \int_0^{2\pi}f^2(x)\,dx\le\int_0^{2\pi}[f'(x)]^2\,dx\)。
+
+\item[第 6 题] 设\(f(x)\)在\([0,1)\)上连续，证明：\(f(x)\)在\([0,1)\)上一致连续的充要条件是存在\([0,1]\)上的连续函数\(g(x)\)，当\(x\in[0,1)\)时，有\(g(x)=f(x)\)。
+
+\item[第 7 题] 解答如下问题：（1）设\(f(x,y)\)在\(\mathbb R^2\)上连续可微，且\(\left|\frac{\partial f(x,y)}{\partial x}\right|\le1\)、\(\left|\frac{\partial f(x,y)}{\partial y}\right|\le1\)对任意\((x,y)\in\mathbb R^2\)成立。证明：对任意\((x_1,y_1),(x_2,y_2)\in\mathbb R^2\)，有\(\left|f(x_1,y_1)-f(x_2,y_2)\right|^2\le2(x_1-x_2)^2+2(y_1-y_2)^2\)。（2）已知函数列\(\{f_n(x,y)\}\)在\(\mathbb R^2\)上连续可微，对任意\((x,y)\in\mathbb R^2\)及正整数\(n\)，有\(\left|\frac{\partial f_n(x,y)}{\partial x}\right|\le1\)、\(\left|\frac{\partial f_n(x,y)}{\partial y}\right|\le1\)，且\(\displaystyle \lim_{n\to\infty}f_n(x,y)=f(x,y)\)。证明：在\(\mathbb R^2\)的任意有界闭集中，\(\{f_n(x,y)\}\)一致收敛于\(f(x,y)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）令\(t_k=k/n\)，则原和为\(\displaystyle \frac1n\sum_{k=1}^n\frac{\sin(\pi t_k)}{1+t_k/n}\)。因被加函数与\(\sin(\pi t_k)\)之差在\([0,1]\)上一致趋于0，极限为\(\displaystyle \int_0^1\sin(\pi x)\,dx=\frac2\pi\)。
+
+（2）由可导性，\(f(2/n)=2+2f'(0)/n+o(1/n)\)，故\(\displaystyle \left(\frac{f(2/n)}{f(0)}\right)^n=\left(1+\frac{f'(0)}n+o(1/n)\right)^n\to e^{f'(0)}\)。
+
+（3）利用\(\displaystyle \sum_{n=1}^\infty nr^n=\frac{r}{(1-r)^2}\)及\(\displaystyle \sum_{n=1}^\infty n^2r^n=\frac{r(1+r)}{(1-r)^3}\)，取\(r=1/2\)，得原和为\(6+2=8\)。
+
+（4）按原PDF物理1660页题框，\(x^{3n}\) 位于分母，原式为
+\[
+\sum_{n=1}^{\infty}\frac1{3^n\sqrt{n+1}x^{3n}}
+=\sum_{n=1}^{\infty}\frac1{\sqrt{n+1}}\left(\frac1{3x^3}\right)^n,\qquad x\ne0.
+\]
+其根值判别式为 \(1/(3|x|^3)\)，所以 \(|x|>3^{-1/3}\) 时绝对收敛；\(0<|x|<3^{-1/3}\) 时通项不趋于0，发散，而 \(x=0\) 不在定义域。\(x=3^{-1/3}\) 时为发散的 \(\sum1/\sqrt{n+1}\)，\(x=-3^{-1/3}\) 时交错收敛但不绝对收敛。因此收敛域为
+\[
+(-\infty,-3^{-1/3}]\cup(3^{-1/3},+\infty).
+\]
+原扫描稿将分母的 \(x^{3n}\) 错置于分子，导致本轮前一稿错误地改变收敛域；现依据原图恢复正确原式和结论。
+
+（5）乘积求导及链式法则给出\(\displaystyle \frac{\partial f}{\partial s}=e^{2st}\bigl(2t\sin(s^2+t)+2s\cos(s^2+t)\bigr)\)。
+（6）\(\displaystyle \operatorname{div}(\nabla f)=\Delta f=2+2+2=6\)。
+
+（7）对每个非负整数\(m\)，在\(x\ne0\)处\(f^{(m)}(x)\)可写成\(P_m(1/x)e^{-1/x^2}\)，其中\(P_m\)为多项式；指数因子压过任意幂次，故\(f\)在0处各阶导数均为0，特别是\(f^{(2025)}(0)=0\)。
+
+（8）改用极坐标，\(\displaystyle \iint_{x^2+y^2\le4}e^{-x^2-y^2}\,dx\,dy=\int_0^{2\pi}\int_0^2e^{-r^2}r\,dr\,d\theta=\pi(1-e^{-4})\)。
+
+（9）令\(\mathbf F=(y-z,z-x,x-y)\)，则\(\nabla\times\mathbf F=(-2,-2,-2)\)。取平面片\(z=H(1-x/R)\)、\(x^2+y^2\le R^2\)，其定向面积元为\(\mathbf n\,dS=(H/R,0,1)\,dx\,dy\)，对应从\(+x\)侧观察的逆时针边界方向。由斯托克斯公式，\(\displaystyle \oint_L\mathbf F\cdot d\mathbf r=-2(1+H/R)\pi R^2=-2\pi R(R+H)\)。
+
+（10）由狄利克雷积分公式，\(\displaystyle \int_0^{+\infty}\frac{\sin(ax)}x\,dx=\frac\pi2\ (a>0)\)，取\(a=\sqrt2\)，得\(\pi/2\)。
++
++第（1）问的误差可直接估计为：原和与 \(n^{-1}\sum_{k=1}^n\sin(\pi k/n)\) 之差绝对值至多 \(1/n\)，故可取同一黎曼和极限。第（2）问中比值趋于1，故充分大的n时为正，可取对数并用 \(\ln(1+u)=u+o(u)\) 严格得到指数极限。
++第（7）问还可按导数定义归纳补足：若 \(f^{(m)}(0)=0\)，则其在0处的差商为 \(h^{-1}P_m(1/h)e^{-1/h^2}\to0\)，故 \(f^{(m+1)}(0)=0\)。对非零点求导仍是同类多项式乘指数，因此所有阶均成立。第（4）问左端点仅条件收敛，因为其绝对值级数是发散的 \(\sum1/\sqrt{n+1}\)。
+
+\item[第 2 题] 设\(H_n=\sum_{k=1}^n\frac1k\)。对任意\(t>0\)，有
+\[
+\ln(1+t)=\int_1^{1+t}\frac{du}{u}>\int_1^{1+t}\frac{du}{1+t}=\frac{t}{1+t}.
+\]
+取\(t=1/n\)，得到\(\ln(1+1/n)>1/(n+1)\)。因此
+\[
+x_{n+1}-x_n=\frac1{n+1}-\ln\left(1+\frac1n\right)<0,
+\]
+所以\(\{x_n\}\)单调递减。
+
+又因\(1/x\)在正半轴上递减，对\(k=1,\ldots,n\)，有\(\int_k^{k+1}\frac{dx}{x}<\frac1k\)。求和得
+\[
+\ln(n+1)<H_n,
+\]
+从而\(x_n=H_n-\ln n>\ln(n+1)-\ln n=\ln(1+1/n)>0\)。故\(\{x_n\}\)有下界。由单调有界定理，\(\{x_n\}\)收敛。
+
+\item[第 3 题] 令\(h(x)=2f(x)+f'(x)\)，则\(h(x)\to0\)。由积分因子恒等式
+\[
+(e^{2x}f(x))'=e^{2x}(f'(x)+2f(x))=e^{2x}h(x),
+\]
+对\([0,x]\)积分可得
+\[
+f(x)=e^{-2x}f(0)+e^{-2x}\int_0^x e^{2t}h(t)\,dt.
+\]
+任取\(\varepsilon>0\)。存在\(A>0\)，使得\(t\ge A\)时\(|h(t)|<\varepsilon\)。对\(x>A\)，有
+\[
+\begin{aligned}
+|f(x)|&\le e^{-2x}|f(0)|+e^{-2x}\int_0^A e^{2t}|h(t)|\,dt+\varepsilon e^{-2x}\int_A^x e^{2t}\,dt\\
+&\le e^{-2x}|f(0)|+e^{-2x}\int_0^A e^{2t}|h(t)|\,dt+\frac{\varepsilon}{2}.
+\end{aligned}
+\]
+其中前两项随\(x\to+\infty\)趋于0（因\(h\)连续，固定区间上的积分有限）。故\(\limsup_{x\to+\infty}|f(x)|\le\varepsilon/2\)。令\(\varepsilon\to0\)，得\(|f(x)|\to0\)，从而\(f(x)\to0\)。
+
+\item[第 4 题] 令\(F(x)=x^2f(x)\)。则\(F\)在\([0,1]\)上连续，在\((0,1)\)上可导。由题设，\(F(1)=2\int_0^{1/2}F(x)\,dx\)。由积分中值定理，存在\(c\in[0,1/2]\)，使得\(\int_0^{1/2}F(x)\,dx=\frac12F(c)\)，故\(F(1)=F(c)\)。因为\(c<1\)，由Rolle定理，存在\(\eta\in(c,1)\subset(0,1)\)，使得\(F'(\eta)=0\)。又\(F'(x)=2xf(x)+x^2f'(x)=x\bigl(2f(x)+xf'(x)\bigr)\)。因\(\eta>0\)，可得\(2f(\eta)+\eta f'(\eta)=0\)。
+
+\item[第 5 题] 在\([0,2\pi]\)上写出\(f\)的Fourier系数：\(a_n=\frac1\pi\int_0^{2\pi}f(x)\cos nx\,dx\)、\(b_n=\frac1\pi\int_0^{2\pi}f(x)\sin nx\,dx\)（\(n\ge1\)），且\(a_0=\frac1\pi\int_0^{2\pi}f(x)\,dx=0\)。由Parseval等式，\[\int_0^{2\pi}f^2(x)\,dx=\pi\sum_{n=1}^{\infty}(a_n^2+b_n^2).\]
+对\(n\ge1\)分部积分，并利用\(f(0)=f(2\pi)\)，有\[\int_0^{2\pi}f'(x)\cos nx\,dx=n\int_0^{2\pi}f(x)\sin nx\,dx=n\pi b_n,\]
+\[\int_0^{2\pi}f'(x)\sin nx\,dx=-n\int_0^{2\pi}f(x)\cos nx\,dx=-n\pi a_n.\]
+此外，\(\int_0^{2\pi}f'(x)\,dx=f(2\pi)-f(0)=0\)，故\(f'\)的常数Fourier系数也为零，其第\(n\)组系数分别为\(nb_n\)和\(-na_n\)。再次应用Parseval等式：\[\int_0^{2\pi}[f'(x)]^2\,dx=\pi\sum_{n=1}^{\infty}n^2(a_n^2+b_n^2).\]
+因每个\(n\ge1\)均有\(n^2\ge1\)，比较两级数即得\[\int_0^{2\pi}f^2(x)\,dx\le\int_0^{2\pi}[f'(x)]^2\,dx.\]
+
+\item[第 6 题] 必要性：设 \(f\) 在 \([0,1)\) 上一致连续。任取 \(\varepsilon>0\)，存在 \(\delta>0\)，使得对任意 \(x,y\in[0,1)\)，若 \(|x-y|<\delta\)，则 \(|f(x)-f(y)|<\varepsilon\)。当 \(x,y\in(1-\delta,1)\) 时必有 \(|x-y|<\delta\)，故 \(f(x)\) 在 \(x\to1^-\) 时满足柯西准则。由实数的完备性，极限 \(L=\lim_{x\to1^-}f(x)\) 存在。令
+\[
+g(x)=\begin{cases}f(x),&0\le x<1,\\ L,&x=1.\end{cases}
+\]
+由 \(f\) 在 \([0,1)\) 上连续，且 \(\lim_{x\to1^-}f(x)=L=g(1)\)，可知 \(g\) 在 \([0,1]\) 上连续。
+
+充分性：若存在 \([0,1]\) 上的连续函数 \(g\)，使得 \(g(x)=f(x)\) 对所有 \(x\in[0,1)\) 成立，则由闭区间上的连续函数一致连续，\(g\) 在 \([0,1]\) 上一致连续。限制到 \([0,1)\) 即得 \(f\) 在 \([0,1)\) 上一致连续。
+
+\item[第 7 题] （1）取中间点\((x_2,y_1)\)，将差分解为
+\[
+f(x_1,y_1)-f(x_2,y_2)=[f(x_1,y_1)-f(x_2,y_1)]+[f(x_2,y_1)-f(x_2,y_2)].
+\]
+分别对水平、竖直线段应用一元中值定理及偏导数界，得
+\[
+|f(x_1,y_1)-f(x_2,y_1)|\le |x_1-x_2|,\qquad |f(x_2,y_1)-f(x_2,y_2)|\le |y_1-y_2|.
+\]
+因此\(|f(x_1,y_1)-f(x_2,y_2)|\le |x_1-x_2|+|y_1-y_2|\)。由\((a+b)^2\le 2a^2+2b^2\)（\(a,b\ge0\)），得到所需不等式。
+
+
+（2）令\(P,Q\in\mathbb R^2\)。由（1），对每个\(n\)，有\(|f_n(P)-f_n(Q)|\le\sqrt2\,|P-Q|\)。令\(n\to\infty\)，利用逐点收敛可得\(|f(P)-f(Q)|\le\sqrt2\,|P-Q|\)。所以\(f_n\)与极限函数\(f\)具有相同的Lipschitz常数界。
+
+设\(K\subset\mathbb R^2\)为非空有界闭集，则\(K\)紧。给定\(\varepsilon>0\)，取\(\rho=\varepsilon/(6\sqrt2)\)。由紧致性，可取有限个点\(P_1,\ldots,P_m\in K\)，使每个\(P\in K\)都满足\(|P-P_j|<\rho\)（某个\(j\)）。在这些有限个点上逐点收敛，故存在\(N\)，当\(n\ge N\)时，对所有\(j\)均有\(|f_n(P_j)-f(P_j)|<\varepsilon/3\)。于是对任意\(P\in K\)，选取这样的\(P_j\)，有
+\[
+|f_n(P)-f(P)|\le |f_n(P)-f_n(P_j)|+|f_n(P_j)-f(P_j)|+|f(P_j)-f(P)|
+<2\sqrt2\rho+\frac{\varepsilon}{3}<\varepsilon.
+\]
+因此\(\sup_{P\in K}|f_n(P)-f(P)|\to0\)。若\(K\)为空集，结论显然成立。故函数列在任意有界闭集上一致收敛于\(f\)。
+\end{description}
+\end{document}

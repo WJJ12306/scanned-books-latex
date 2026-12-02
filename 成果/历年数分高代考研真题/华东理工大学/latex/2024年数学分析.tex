@@ -1,0 +1,153 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东理工大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求极限：(1) \(\displaystyle \lim_{n\to\infty}\sqrt[n]{2\sin^2 n+\cos^2 n}\)。\quad (2) \(\displaystyle \lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{x^4}\)。
+
+\item[第 2 题] 求重积分 \(\displaystyle\iint_D e^{\max\{x^2,y^2\}}\,dx\,dy\)，\(D=[0,1]\times[0,1]\)。
+
+\item[第 3 题] 设 \(f(x)\) 是 \([1,+\infty)\) 上单调递减的连续函数。证明：(1) \(\displaystyle\int_1^{+\infty}f(x)\,dx\) 收敛时，有 \(\displaystyle\lim_{x\to+\infty}xf(x)=0\)。(2) 举例说明：存在不单调递减的函数 \(f(x)\)，使得 \(\displaystyle\int_1^{+\infty}f(x)\,dx\) 收敛，但 \(f(x)\) 在 \(+\infty\) 的极限不存在。
+
+\item[第 4 题] 求 \(f(x,y,z)=\ln x+2\ln y+3\ln z\) 在 \(x^2+y^2+z^2=r^2\)、\(x,y,z>0\)、\(r>0\) 下的最大值，并证明对任意正数 \(a,b,c\)，都有 \(ab^2c^3\le108\left(\frac{a+b+c}{6}\right)^6\)。
+
+\item[第 5 题] 已知 \(a_n>0\)。证明：\(\displaystyle\liminf_{n\to\infty}\frac{a_{n+1}}{a_n}\le\liminf_{n\to\infty}\sqrt[n]{a_n}\le\limsup_{n\to\infty}\sqrt[n]{a_n}\le\limsup_{n\to\infty}\frac{a_{n+1}}{a_n}\)。说明：原 OCR 丢失了 \(\liminf,\limsup\) 的上下极限符号；这里按 Cauchy 根式与比值的标准关系陈述。
+
+\item[第 6 题] 设函数列 \(\{S_n(x)\}\) 在 \([0,a]\) 上连续，且 \(\displaystyle S_n(x)=\int_0^x S_{n-1}(t)\,dt\)。证明：\(\{S_n(x)\}\) 在 \([0,a]\) 上一致收敛。
+
+\item[第 7 题] 求曲面积分 \(\displaystyle I=\iint_\Sigma\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(x^2+y^2+z^2)^{3/2}}\)，其中 \(\Sigma\) 是立方体 \(|x|\le1,\ |y|\le2,\ |z|\le3\) 的表面，取外侧。
+
+\item[第 8 题] 判断函数 \(\displaystyle f(x)=\begin{cases}x^\alpha\cos\frac1x,&x\in(0,\frac\pi2],\\(x-\frac\pi2)^{2024}e^{-x},&x\in(\frac\pi2,+\infty)\end{cases}\) 在 \((0,+\infty)\) 上是否一致连续，其中 \(\alpha>0\)。说明理由。
+
+\item[第 9 题] 讨论 \(\displaystyle\int_1^{+\infty}\cos(x^p)\,dx\) 的绝对收敛性和条件收敛性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 对任意正整数 \(n\)，有
+\[
+2\sin^2 n+\cos^2 n=1+\sin^2 n,
+\]
+故 \(1\le 2\sin^2 n+\cos^2 n\le 2\)。取 \(n\) 次方根，得
+\[
+1\le \sqrt[n]{2\sin^2 n+\cos^2 n}\le 2^{1/n}.
+\]
+由于 \(2^{1/n}\to1\)，由夹逼定理，极限为 \(1\)。
+
+
+(2) 当 \(x\to0\) 时，
+\[
+\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+O(x^6),\qquad
+e^{-x^2/2}=1-\frac{x^2}{2}+\frac{x^4}{8}+O(x^6).
+\]
+因此
+\[
+\cos x-e^{-x^2/2}=-\frac{x^4}{12}+O(x^6),
+\]
+从而所求极限为 \(-\frac{1}{12}\)。
+
+\item[第 2 题] 将正方形按 \(x\ge y\) 与 \(y\ge x\) 分成两部分；两部分被积函数在交换 \(x,y\) 后相同，且对角线面积为零。因此
+\[
+\iint_D e^{\max\{x^2,y^2\}}\,dx\,dy
+=2\int_0^1\int_0^x e^{x^2}\,dy\,dx
+=2\int_0^1 xe^{x^2}\,dx.
+\]
+令 \(u=x^2\)，则 \(du=2x\,dx\)，故
+\[
+2\int_0^1 xe^{x^2}\,dx=\int_0^1 e^u\,du=e-1.
+\]
+所以积分值为 \(e-1\)。
+
+\item[第 3 题] (1) 先证 \(f(x)\ge 0\) 对所有 \(x\ge1\) 成立。若存在 \(x_0\ge1\) 使 \(f(x_0)<0\)，由单调递减性，对所有 \(x\ge x_0\) 有 \(f(x)\le f(x_0)<0\)，故
+\[
+\int_{x_0}^{X}f(x)\,dx\le f(x_0)(X-x_0)\longrightarrow-\infty\quad(X\to+\infty),
+\]
+这与广义积分收敛矛盾。于是 \(f\ge0\)。当 \(x\ge2\) 且 \(t\in[x/2,x]\) 时，单调递减性给出 \(f(t)\ge f(x)\)，因此
+\[
+0\le xf(x)\le2\int_{x/2}^{x}f(t)\,dt.
+\]
+右端趋于零，因为它不超过收敛积分的尾积分的两倍。由夹逼定理，\(\lim_{x\to+\infty}xf(x)=0\)。
+
+
+(2) 对整数 \(n\ge2\)，在区间 \([n-n^{-2},n+n^{-2}]\) 上定义三角形尖峰，其峰顶为 \((n,1)\)，区间外取零。即
+\[
+f(x)=\begin{cases}
+1-n^2|x-n|,& |x-n|\le n^{-2}\text{ 对某个整数 }n\ge2,\\
+0,&\text{其余 }x\ge1.
+\end{cases}
+\]
+这些区间两两不交，尖峰端点处函数值为零，且有限区间内只有有限个尖峰，故 \(f\) 连续并满足 \(0\le f\le1\)。第 \(n\) 个尖峰面积为 \(1/n^2\)，所以
+\[
+\int_1^{+\infty}f(x)\,dx=\sum_{n=2}^{\infty}\frac1{n^2}<\infty.
+\]
+另一方面，\(f(n)=1\)；而对充分大的 \(n\)，点 \(n+2/n^2\) 不在任何尖峰区间内，故 \(f(n+2/n^2)=0\)。两列自变量都趋于 \(+\infty\)，函数值却分别为 1 和 0，故 \(f(x)\) 在 \(+\infty\) 的极限不存在。
+
+\item[第 4 题] 令 \(\Phi(x,y,z)=\ln x+2\ln y+3\ln z\)。当约束球面上任一坐标趋于零时，\(\Phi\to-\infty\)，故最大值在正象限内部取得。用拉格朗日乘数法，
+\[\frac1x=2\lambda x,\qquad \frac2y=2\lambda y,\qquad \frac3z=2\lambda z.\]
+于是 \(x^2:y^2:z^2=1:2:3\)。结合 \(x^2+y^2+z^2=r^2\)，得
+\[x=\frac r{\sqrt6},\qquad y=\frac r{\sqrt3},\qquad z=\frac r{\sqrt2}.\]
+这是唯一的驻点，且最大值在内部取得，故它给出最大值。代入得
+\[\max\Phi=\ln\left(\frac r{\sqrt6}\cdot\frac{r^2}{3}\cdot\frac{r^3}{2\sqrt2}\right)=\ln\frac{r^6}{12\sqrt3}.\]
+
+对正数 \(a,\frac b2,\frac b2,\frac c3,\frac c3,\frac c3\) 使用 AM–GM：
+\[\frac{a+b+c}{6}\ge\left(a\left(\frac b2\right)^2\left(\frac c3\right)^3\right)^{1/6}.\]
+两边六次方即得
+\[ab^2c^3\le108\left(\frac{a+b+c}{6}\right)^6.\]
+等号当且仅当 \(a=\frac b2=\frac c3\)。
+
+\item[第 5 题] 记 \(r_n=\frac{a_{n+1}}{a_n}>0\)。先证最右侧不等式。设 \(R=\limsup_{n\to\infty}r_n\)。若 \(R=+\infty\)，该不等式显然成立。若 \(R<+\infty\)，任取 \(\varepsilon>0\)，则存在 \(N\)，使得对所有 \(k\ge N\)，都有 \(r_k\le R+\varepsilon\)。因此对 \(n>N\)，
+\[
+ a_n=a_N\prod_{k=N}^{n-1}r_k\le a_N(R+\varepsilon)^{n-N}.
+\]
+取 \(n\) 次方根并取上极限，得 \(\limsup_{n\to\infty}\sqrt[n]{a_n}\le R+\varepsilon\)。令 \(\varepsilon\to0^+\)，即得 \(\limsup\sqrt[n]{a_n}\le\limsup r_n\)。
+
+再证最左侧不等式。设 \(\rho=\liminf_{n\to\infty}r_n\)。若 \(\rho=0\)，因 \(\sqrt[n]{a_n}>0\)，不等式成立。若 \(0<\rho<+\infty\)，任取 \(0<\varepsilon<\rho\)，则存在 \(N\)，使得对所有 \(k\ge N\)，都有 \(r_k\ge\rho-\varepsilon\)。于是对 \(n>N\)，
+\[
+ a_n=a_N\prod_{k=N}^{n-1}r_k\ge a_N(\rho-\varepsilon)^{n-N}.
+\]
+取 \(n\) 次方根并取下极限，再令 \(\varepsilon\to0^+\)，得 \(\liminf\sqrt[n]{a_n}\ge\rho\)。若 \(\rho=+\infty\)，任取 \(M>0\)，充分大的 \(k\) 均有 \(r_k\ge M\)，故 \(a_n\ge a_NM^{n-N}\)，从而 \(\liminf\sqrt[n]{a_n}\ge M\)。由于 \(M\) 任意，故 \(\liminf\sqrt[n]{a_n}=+\infty=\rho\)。
+
+最后，\(\liminf\sqrt[n]{a_n}\le\limsup\sqrt[n]{a_n}\) 由上下极限的定义成立。合并即得所证不等式链。
+
+\item[第 6 题] 令 \(M=\max_{0\le x\le a}|S_0(x)|\)，该最大值存在，因为 \(S_0\) 在紧区间 \([0,a]\) 上连续。对 \(n\ge 0\) 归纳证明
+\[
+|S_n(x)|\le \frac{Mx^n}{n!},\qquad 0\le x\le a.
+\]
+当 \(n=0\) 时不等式由 \(|S_0(x)|\le M\) 成立。若对 \(n-1\) 成立，则由递推关系
+\[
+|S_n(x)|\le \int_0^x |S_{n-1}(t)|\,dt
+\le \int_0^x \frac{Mt^{n-1}}{(n-1)!}\,dt
+=\frac{Mx^n}{n!}.
+\]
+因此
+\[
+\sup_{0\le x\le a}|S_n(x)|\le \frac{Ma^n}{n!}\longrightarrow 0.
+\]
+故 \(S_n\) 一致趋于零，因而函数列 \(\{S_n\}\) 在 \([0,a]\) 上一致收敛。
+
+\item[第 7 题] 令 \(\mathbf F(x,y,z)=\dfrac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\)。原积分即 \(\mathbf F\) 穿过立方体边界的外向通量。对原点以外的点，\(\operatorname{div}\mathbf F=0\)。取 \(0<\varepsilon<1\)，在立方体内部挖去以原点为心、半径为 \(\varepsilon\) 的球，应用高斯公式。挖空区域的内边界法向指向球心，因此其通量为 \(-4\pi\)：球面上 \(\mathbf F\cdot\mathbf n_{\mathrm{rad}}=1/\varepsilon^2\)，径向外通量为 \(4\pi\)。故立方体外侧通量与该径向外通量相等，\(I=4\pi\)。
+
+\item[第 8 题] 令 \(a=\frac\pi2\)。由左侧分支及其定义，
+\[
+f(a)=a^\alpha\cos\frac1a=\left(\frac\pi2\right)^\alpha\cos\frac2\pi\ne0,
+\]
+因为 \(0<\frac2\pi<\frac\pi2\)，故 \(\cos\frac2\pi>0\)。而从右侧趋近 \(a\) 时，
+\[
+\lim_{x\to a^+}f(x)=\lim_{x\to a^+}(x-a)^{2024}e^{-x}=0.
+\]
+因此 \(f\) 在 \(a\) 处不连续。因此，对任意 \(\alpha>0\)，\(f\) 在 \((0,+\infty)\) 上均不一致连续。
+
+\item[第 9 题] 设 \(p>0\)，令 \(t=x^p\)，则原积分为 \(\frac1p\int_1^{+\infty}t^\alpha\cos t\,dt\)，其中 \(\alpha=\frac1p-1\)。若 \(p>1\)，则 \(\alpha<0\)，且 \(t^\alpha\) 单调趋于0；由 Dirichlet 判别法，积分收敛。若 \(p=1\)，积分为 \(\int_1^{+\infty}\cos t\,dt\)，其部分积分为 \(\sin T-\sin 1\)，无极限。若 \(0<p<1\)，则 \(\alpha>0\)。分部积分得 \(\int_1^T t^\alpha\cos t\,dt=T^\alpha\sin T-\sin 1-\alpha\int_1^T t^{\alpha-1}\sin t\,dt\)。末项为 \(O(1+T^{\max(\alpha-1,0)})=o(T^\alpha)\)；取 \(T=\frac\pi2+2k\pi\) 可知部分积分无有限极限，故发散。对绝对收敛性，当 \(p>0\) 时，换元后需考察 \(\int_1^{+\infty}t^\alpha|\cos t|\,dt\)，且 \(\alpha>-1\)。在各区间 \([2k\pi-\frac\pi3,2k\pi+\frac\pi3]\) 上有 \(|\cos t|\ge\frac12\)，故积分下界对应于常数倍的 \(\sum k^\alpha\)，此级数因 \(\alpha>-1\) 而发散。因此任何 \(p>0\) 都不绝对收敛。若 \(p<0\)，则 \(\cos(x^p)\to1\)；若 \(p=0\)，则被积函数恒为 \(\cos1\ne0\)。这两种情形积分均发散。综上：仅当 \(p>1\) 时积分条件收敛；其余情形发散，且不存在绝对收敛的情形。
+\end{description}
+\end{document}

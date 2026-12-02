@@ -1,0 +1,100 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 厦门大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 判断级数 $\displaystyle\sum_{n=1}^{\infty}\frac{(2024n)^n}{2025^n n!}$ 的敛散性。
+
+\item[第 2 题] 设 $f_1(x)$ 是 $[a,b]$ 上的连续函数，$x_0\in[a,b]$，$f_{n+1}(x)=\displaystyle\int_{x_0}^{x}f_n(t)\,dt$。讨论函数列 $\{f_n(x)\}$ 在 $[a,b]$ 上的一致收敛性，并求出极限函数。
+
+\item[第 3 题] 设 $f(x)$ 在 $[a,b]$ 上连续可导，且 $f(a)=0$。证明：$\displaystyle\int_a^b f^2(x)\,dx\leq\frac{(b-a)^2}{2}\int_a^b[f'(x)]^2\,dx$。
+
+\item[第 4 题] 设 $f(x)$ 在 $(a,+\infty)$ 上有界且可导，若 $x^{2025}f'(x)$ 单调，证明：$\displaystyle\lim_{x\to+\infty}(x\ln x)f(x)=0$。说明：按 OCR 原文，此命题不成立。
+
+\item[第 5 题] 设 $\{F_\lambda\}_{\lambda\in\Gamma}$ 是一族闭集，其中至少有一个是有界闭集，且 $\displaystyle\bigcap_{\lambda\in\Gamma}F_\lambda=\varnothing$。证明：存在有限个 $\lambda_1,\lambda_2,\cdots,\lambda_n\in\Gamma$，使得 $\displaystyle\bigcap_{k=1}^{n}F_{\lambda_k}=\varnothing$。
+
+\item[第 6 题] 计算 $\displaystyle\iiint_\Omega e^{3z^2-z^3}\,dx\,dy\,dz$，其中 $\Omega:x^2+y^2+z^2\leq2z$。
+
+\item[第 7 题] 在 $\mathbb R^3$ 中函数 $u(x)=u(x_1,x_2,x_3)$ 二阶可微，设 $\|x\|=\sqrt{x_1^2+x_2^2+x_3^2}$，$B_r$ 表示以原点为球心、半径为 $r$ 的球。记 $H(r)=\displaystyle\int_{B_r}u^2(x)(r^2-\|x\|^2)^\alpha\,dx$，$I(r)=\displaystyle\int_{B_r}\|\nabla u(x)\|^2(r^2-\|x\|^2)^{\alpha+1}\,dx$，$\alpha\geq2$。1. 证明 $H'(r)=2\alpha r\displaystyle\int_{B_r}u^2(x)(r^2-\|x\|^2)^{\alpha-1}\,dx$。2. 进一步地，若 $u(x)$ 为调和函数，证明 $H'(r)=\dfrac{2\alpha+3}{r}H(r)+\dfrac{1}{(\alpha+1)r}I(r)$。
+
+\item[第 8 题] 设 $f(x)=x^2$，$x\in[-\pi,\pi]$。1. 求 $f(x)$ 的傅里叶级数。2. 求 $\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $a_n=\dfrac{(2024n)^n}{2025^n n!}$，则
+\[
+\frac{a_{n+1}}{a_n}=\frac{2024}{2025}\left(1+\frac{1}{n}\right)^n\longrightarrow \frac{2024}{2025}e>1.
+\]
+因此存在 $q>1$，使得当 $n$ 充分大时 $a_{n+1}/a_n>q$，从而 $a_n$ 最终增长且不趋于 $0$。故由通项判别法，原级数发散。
+
+\item[第 2 题] 令 $M=\max_{x\in[a,b]}|f_1(x)|$。对所有 $n\ge1$，有
+\[
+|f_n(x)|\le \frac{M|x-x_0|^{n-1}}{(n-1)!},
+\]
+其中 $n=1$ 时右端理解为 $M$。对 $n=1$ 此式由 $|f_1(x)|\le M$ 得到。若对 $n$ 成立，则
+\[
+|f_{n+1}(x)|\le \left|\int_{x_0}^{x}f_n(t)\,dt\right|\le \int_{\min(x,x_0)}^{\max(x,x_0)}|f_n(t)|\,dt.
+\]
+若 $x\ge x_0$，代入归纳假设后积分得 $M(x-x_0)^n/n!$；若 $x<x_0$，同样积分得 $M(x_0-x)^n/n!$。故估计对所有 $n$ 成立。
+
+令 $L=b-a$。当 $n\ge2$ 时，$|x-x_0|\le L$，所以
+\[
+\sup_{x\in[a,b]}|f_n(x)|\le \frac{ML^{n-1}}{(n-1)!}\longrightarrow 0.
+\]
+因此 $f_n$ 在 $[a,b]$ 上一致收敛，极限函数为 $f(x)\equiv0$。
+
+\item[第 3 题] 由微积分基本定理及 $f(a)=0$，对每个 $x\in[a,b]$ 有
+\[
+f(x)=\int_a^x f'(t)\,dt.
+\]
+由 Cauchy–Schwarz 不等式，
+\[
+|f(x)|^2\le (x-a)\int_a^x [f'(t)]^2\,dt
+\le (x-a)\int_a^b [f'(t)]^2\,dt.
+\]
+对 $x$ 在 $[a,b]$ 上积分，得到
+\[
+\int_a^b f^2(x)\,dx
+\le \left(\int_a^b(x-a)\,dx\right)\int_a^b[f'(t)]^2\,dt
+=\frac{(b-a)^2}{2}\int_a^b[f'(t)]^2\,dt.
+\]
+故所证不等式成立。
+
+\item[第 4 题] 取 \(f(x)\equiv 1\)。它在 \((a,+\infty)\) 上有界且可导，且 \(x^{2025}f'(x)\equiv 0\) 单调。但 \((x\ln x)f(x)=x\ln x\to+\infty\)，并不趋于零。因此来源所载命题不成立。
+
+\item[第 5 题] 取一个有界闭集 $F_{\lambda_0}$。由于它是 $\mathbb R^n$ 中的有界闭集，故为紧集。由 $\displaystyle\bigcap_{\lambda\in\Gamma}F_\lambda=\varnothing$，对每个 $x\in F_{\lambda_0}$，存在 $\lambda\in\Gamma$ 使得 $x\notin F_\lambda$。因此，开集族 $\{\mathbb R^n\setminus F_\lambda\}_{\lambda\in\Gamma}$ 覆盖 $F_{\lambda_0}$。由紧性，存在有限个指标 $\lambda_1,\ldots,\lambda_m\in\Gamma$，使得
+\[
+F_{\lambda_0}\subset\bigcup_{j=1}^{m}(\mathbb R^n\setminus F_{\lambda_j}).
+\]
+于是 $F_{\lambda_0}\cap\bigcap_{j=1}^{m}F_{\lambda_j}=\varnothing$。故取指标 $\lambda_0,\lambda_1,\ldots,\lambda_m$，便得到所求的有限个集合，其交集为空。
+
+\item[第 6 题] 由 $x^2+y^2+z^2\leq2z$ 得 $x^2+y^2+(z-1)^2\leq1$，故 $0\leq z\leq2$，固定 $z$ 的截面面积为 $\pi(2z-z^2)$。于是
+\[
+\iiint_\Omega e^{3z^2-z^3}\,dV
+=\pi\int_0^2(2z-z^2)e^{3z^2-z^3}\,dz.
+\]
+又 $(3z^2-z^3)'=3z(2-z)$，因此
+\[
+\iiint_\Omega e^{3z^2-z^3}\,dV
+=\frac{\pi}{3}\int_0^2 e^{3z^2-z^3}(3z^2-z^3)'\,dz
+=\frac{\pi}{3}\left[e^{3z^2-z^3}\right]_0^2
+=\frac{\pi}{3}(e^4-1).
+\]
+
+\item[第 7 题] 以下取 $r>0$，记 $A=r^2-\|x\|^2$。 1. 对半径变化应用移动区域积分求导公式，边界速度为 $1$：\[H'(r)=\int_{B_r}2\alpha r\,u^2A^{\alpha-1}\,dx+\int_{\partial B_r}u^2A^\alpha\,dS.\] 在 $\partial B_r$ 上 $A=0$，故边界项为零，得到所证公式。 2. 设 $w=A^{\alpha+1}$，且 $\Delta u=0$。由于 $w=0$ 且 $\nabla w=0$ 于边界，分部积分给出\[\begin{aligned}I(r)&=\int_{B_r}\nabla u\cdot\nabla(uw)\,dx-\int_{B_r}u\nabla u\cdot\nabla w\,dx\\&=-\frac12\int_{B_r}\nabla(u^2)\cdot\nabla w\,dx=\frac12\int_{B_r}u^2\Delta w\,dx.\end{aligned}\] 在三维中，$\nabla w=-2(\alpha+1)xA^\alpha$，因此\[\begin{aligned}\Delta w&=-2(\alpha+1)\bigl(3A^\alpha-2\alpha\|x\|^2A^{\alpha-1}\bigr)\\&=2(\alpha+1)\bigl(2\alpha r^2A^{\alpha-1}-(2\alpha+3)A^\alpha\bigr).\end{aligned}\] 代入上式，并用第 (1) 问的结果 $rH'(r)=2\alpha r^2\int_{B_r}u^2A^{\alpha-1}\,dx$，得\[I(r)=(\alpha+1)\bigl(rH'(r)-(2\alpha+3)H(r)\bigr).\] 整理即得\[H'(r)=\frac{2\alpha+3}{r}H(r)+\frac{1}{(\alpha+1)r}I(r).\] 系数也与 $u\equiv1$ 时 $H(r)$ 按 $r^{2\alpha+3}$ 缩放相符。
+
+\item[第 8 题] 因为 $x^2$ 是偶函数，所以 $b_n=0$。傅里叶系数为 $a_0=\frac1\pi\int_{-\pi}^{\pi}x^2\,dx=\frac{2\pi^2}{3}$。对 $n\ge1$，$a_n=\frac2\pi\int_0^\pi x^2\cos(nx)\,dx$；分部积分两次得 $\int_0^\pi x^2\cos(nx)\,dx=\frac{2\pi(-1)^n}{n^2}$，故 $a_n=\frac{4(-1)^n}{n^2}$。因此 $x^2\sim\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\cos(nx)$。其 $2\pi$ 周期延拓在端点处取值相同，且连续、分段光滑，故该傅里叶级数处处收敛到函数值。取 $x=\pi$，得 $\pi^2=\frac{\pi^2}{3}+4\sum_{n=1}^{\infty}\frac1{n^2}$，从而 $\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6}$。
+\end{description}
+\end{document}

@@ -1,0 +1,180 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(g(x)\) 在 \([0,1]\) 上二阶连续可微，满足 \(g(0)=g'(0)=0,\ g''(0)=2a\)。设 \(f(x)=\frac{g(x)}{x}\ (x\ne0),\ f(0)=0\)，求 \(f'(0)\)。
+
+\item[第 2 题] 求积分 \(\int_0^1\frac{\ln(1+x)}{1+x^2}\,dx\)。
+
+\item[第 3 题] 若 \(F(t)=\iiint_{x^2+y^2+z^2\le t^2}f(x^2+y^2+z^2)\,dx\,dy\,dz,\ t>0\)，其中 \(f\) 是 \(\mathbb{R}\) 上的可微函数。1. 计算 \(F'(t)\)；2. 若 \(f'(0)=0\)，计算 \(\lim_{t\to0^+}\frac{F(t)}{t^5}\)。
+
+\item[第 4 题] 设 \(f(x)\) 在 \((0,1)\) 上可导，\(f'(x)\) 在 \((0,1)\) 上有界，证明：\(f(x)\) 在 \((0,1)\) 上有界且一致连续。
+
+\item[第 5 题] 设 \(f(x,y)=\varphi(|xy|)\)，且在 \(u=0\) 的附近满足 \(|\varphi(u)|\le u^2\)。证明：\(f(x,y)\) 在 \((0,0)\) 处可微。
+
+\item[第 6 题] 设非负连续函数 \(f(x)\) 在 \([0,+\infty)\) 上单调递减，证明 \(F(x)=\int_0^x(x-2t)f(t)\,dt\) 是 \([0,+\infty)\) 上的凸函数。
+
+\item[第 7 题] 设 \(f(x)=\frac{1}{1-x^2}\)。1. 求极限 \(\lim_{n\to\infty}[f(1-\frac{1}{n+1})-f(1-\frac1n)]\)。2. 证明 \(f(x)\) 在 \([0,1)\) 上不一致连续。
+
+\item[第 8 题] 设 \(u_n(x)=x^n\ln x,\ x\in(0,1]\)。讨论 \(\sum_{n=1}^{\infty}u_n(x)\) 在 \((0,1]\) 上的收敛性与一致收敛性，并计算 \(\int_0^1\sum_{n=1}^{\infty}u_n(x)\,dx\)。
+
+\item[第 9 题] 设 \(u(x,y,z)\) 是 \(\mathbb{R}^3\) 上的连续函数，而且在点 \((x_0,y_0,z_0)\) 的某个邻域上有连续的二阶偏导数。记 \(\Sigma\) 是以该点为球心、\(R\) 为半径的球面，令 \(T(R)=\frac{1}{4\pi R^2}\iint_{\Sigma}u(x,y,z)\,dS,\ R>0\)。证明：1. \(\lim_{R\to0^+}T(R)=u(x_0,y_0,z_0)\)；2. \(\lim_{R\to0^+}\frac{T(R)-u(x_0,y_0,z_0)}{R^2}=\frac16\Delta u(x_0,y_0,z_0)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 Taylor 公式的 Peano 余项形式，当 \(x\to0^+\) 时，\(g(x)=g(0)+g'(0)x+\frac{g''(0)}{2}x^2+o(x^2)=ax^2+o(x^2)\)。因此对 \(x>0\)，\(f(x)=\frac{g(x)}x=ax+o(x)\)。又因 \(f(0)=0\)，端点处的右导数为
+\[
+f'_+(0)=\lim_{x\to0^+}\frac{f(x)-f(0)}{x}=\lim_{x\to0^+}\frac{ax+o(x)}{x}=a.
+\]
+故题目所求 \(f'(0)=a\)（这里按定义域 \([0,1]\) 理解为右导数）。
+
+\item[第 2 题] 令 \(x=\tan t\)，则 \(dx/(1+x^2)=dt\)，积分上下限变为 \(0\) 和 \(\pi/4\)。因此
+\[
+I=\int_0^{\pi/4}\ln(1+\tan t)\,dt.
+\]
+利用 \(1+\tan t=\sqrt{2}\cos(t-\pi/4)/\cos t\)，得
+\[
+I=\frac{\pi}{8}\ln 2+\int_0^{\pi/4}\ln\cos(t-\pi/4)\,dt-\int_0^{\pi/4}\ln\cos t\,dt.
+\]
+在中间积分中令 \(u=\pi/4-t\)，该积分等于 \(\int_0^{\pi/4}\ln\cos u\,du\)，与最后一项相消。故
+\[
+\boxed{I=\frac{\pi}{8}\ln 2}.
+\]
+
+\item[第 3 题] 1. 采用球坐标，令 \(r=\sqrt{x^2+y^2+z^2}\)，则
+\[
+F(t)=4\pi\int_0^t r^2f(r^2)\,dr.
+\]
+由变上限积分求导，
+\[
+F'(t)=4\pi t^2f(t^2),\qquad t>0.
+\]
+
+
+2. 由 f'(0)=0，f(s)=f(0)+o(s)（\(s\to0\)）。因此
+\[
+F(t)=4\pi\int_0^t r^2\bigl(f(0)+o(r^2)\bigr)\,dr
+=\frac{4\pi}{3}f(0)t^3+o(t^5),
+\]
+从而
+\[
+\frac{F(t)}{t^5}=\frac{4\pi f(0)}{3t^2}+o(1).
+\]
+因此，若 \(f(0)=0\)，极限为 \(0\)；若 \(f(0)>0\)，商趋于 \(+\infty\)；若 \(f(0)<0\)，商趋于 \(-\infty\)。
+
+\item[第 4 题] 由于 \(f'\) 在 \((0,1)\) 上有界，存在常数 \(M\ge 0\)，使得对任意 \(t\in(0,1)\)，\(|f'(t)|\le M\)。任取 \(x,y\in(0,1)\)。若 \(x\ne y\)，由拉格朗日中值定理，存在介于 \(x,y\) 之间的 \(\xi\)，使得
+\[
+f(x)-f(y)=f'(\xi)(x-y),
+\]
+故 \(|f(x)-f(y)|\le M|x-y|\)；当 \(x=y\) 时此不等式也成立。因此 \(f\) 满足 Lipschitz 条件，从而在 \((0,1)\) 上一致连续。
+
+再固定 \(y=\tfrac12\)，对任意 \(x\in(0,1)\) 有
+\[
+|f(x)|\le |f(\tfrac12)|+M|x-\tfrac12|\le |f(\tfrac12)|+\frac M2.
+\]
+右端为与 \(x\) 无关的有限常数，故 \(f\) 在 \((0,1)\) 上有界。
+
+\item[第 5 题] 由题设在 \(u=0\) 处有 \(|\varphi(0)|\le 0\)，故 \(\varphi(0)=0\)，从而 \(f(0,0)=0\)。当 \((x,y)\to(0,0)\) 时，\(|xy|\to0\)，因此在充分靠近原点处，\(|f(x,y)|=|\varphi(|xy|)|\le |xy|^2\)。利用 \(|xy|\le (x^2+y^2)/2\)，得到
+\[
+\frac{|f(x,y)-f(0,0)|}{\sqrt{x^2+y^2}}
+\le \frac{(x^2+y^2)^{3/2}}{4}\longrightarrow 0.
+\]
+所以 \(f\) 在 \((0,0)\) 处可微，且其微分为零。
+
+\item[第 6 题] 由连续性，\(F\) 可导，且
+\[
+F(x)=x\int_0^x f(t)\,dt-2\int_0^x tf(t)\,dt,
+\qquad
+F'(x)=\int_0^x f(t)\,dt-xf(x).
+\]
+任取 \(0\le x<y\)，则
+\[
+F'(y)-F'(x)
+=\int_x^y f(t)\,dt-yf(y)+xf(x)
+=\int_x^y\bigl(f(t)-f(y)\bigr)\,dt+x\bigl(f(x)-f(y)\bigr)\ge 0,
+\]
+因为 \(f\) 单调递减，且 \(x\ge0\)。所以 \(F'\) 单调递增，从而 \(F\) 在 \([0,+\infty)\) 上为凸函数。
+
+\item[第 7 题] 对整数 \(m\ge 1\)，有
+\[
+f\left(1-\frac1m\right)=\frac{1}{1-(1-\frac1m)^2}=\frac{m^2}{2m-1}.
+\]
+因此
+\[
+\begin{aligned}
+f\left(1-\frac1{n+1}\right)-f\left(1-\frac1n\right)
+&=\frac{(n+1)^2}{2n+1}-\frac{n^2}{2n-1}\\
+&=\frac{(n+1)^2(2n-1)-n^2(2n+1)}{(2n+1)(2n-1)}\\
+&=\frac{2n^2-1}{4n^2-1}\longrightarrow \frac12.
+\end{aligned}
+\]
+
+令 \(x_n=1-\frac1n\)、\(y_n=1-\frac1{n+1}\)，则 \(x_n,y_n\in[0,1)\)，且
+\[
+|x_n-y_n|=\frac1{n(n+1)}\longrightarrow 0.
+\]
+由第一问，\(|f(y_n)-f(x_n)|\longrightarrow \frac12\ne 0\)。若 \(f\) 在 \([0,1)\) 上一致连续，则任意两列满足 \(|x_n-y_n|\to0\) 的点列都应满足 \(|f(x_n)-f(y_n)|\to0\)，与此矛盾。因此 \(f\) 在 \([0,1)\) 上不一致连续。
+
+\item[第 8 题] 对固定的 \(0<x<1\)，几何级数收敛，故
+\[
+\sum_{n=1}^{\infty}u_n(x)=\ln x\sum_{n=1}^{\infty}x^n=\frac{x\ln x}{1-x}.
+\]
+当 \(x=1\) 时，每项均为零。因此级数在 \((0,1]\) 上逐点收敛，和函数为
+\[
+S(x)=\begin{cases}\dfrac{x\ln x}{1-x},&0<x<1,\\[4pt]0,&x=1.\end{cases}
+\]
+每个部分和 \(S_N(x)=\sum_{n=1}^N x^n\ln x\) 在 \((0,1]\) 上连续。但
+\[
+\lim_{x\to1^-}S(x)=\lim_{x\to1^-}\frac{x\ln x}{1-x}=-1\ne S(1)=0,
+\]
+所以 \(S\) 在 \(x=1\) 不连续。连续函数列若一致收敛，其极限连续，故该级数在 \((0,1]\) 上不一致收敛。
+
+对每个 \(n\ge1\)，
+\[
+\int_0^1|x^n\ln x|\,dx=\frac1{(n+1)^2},\qquad
+\sum_{n=1}^{\infty}\int_0^1|x^n\ln x|\,dx<\infty.
+\]
+因此可逐项积分（积分按端点处的广义积分理解）：
+\[
+\int_0^1\sum_{n=1}^{\infty}x^n\ln x\,dx
+=\sum_{n=1}^{\infty}\int_0^1x^n\ln x\,dx
+=-\sum_{n=1}^{\infty}\frac1{(n+1)^2}
+=1-\frac{\pi^2}{6}.
+\]
+
+\item[第 9 题] 记 \(p=(x_0,y_0,z_0)\)，令 \(\omega\in S^2\)，则球面上的点可写为 \(p+R\omega\)，且 \(dS=R^2dS_\omega\)。因此
+\[
+T(R)=\frac1{4\pi}\iint_{S^2}u(p+R\omega)\,dS_\omega.
+\]
+由 \(u\) 在 \(p\) 处连续，\(\sup_{\omega\in S^2}|u(p+R\omega)-u(p)|\to0\)。故 \(T(R)\to u(p)\)，得到第一问。
+
+由二阶偏导在 \(p\) 的邻域连续，Taylor 展开余项对 \(\omega\in S^2\) 一致满足
+\[
+u(p+R\omega)=u(p)+R\nabla u(p)\cdot\omega+\frac{R^2}{2}\omega^TH(p)\omega+o(R^2),
+\]
+其中 \(H(p)\) 为 Hessian 矩阵。球面对称性给出
+\[
+\iint_{S^2}\omega_i\,dS_\omega=0,\qquad
+\iint_{S^2}\omega_i\omega_j\,dS_\omega=\frac{4\pi}{3}\delta_{ij}.
+\]
+代入平均公式可得
+\[
+T(R)-u(p)=\frac{R^2}{6}\bigl(u_{xx}(p)+u_{yy}(p)+u_{zz}(p)\bigr)+o(R^2)
+=\frac{R^2}{6}\Delta u(p)+o(R^2).
+\]
+两边除以 \(R^2\) 并令 \(R\to0^+\)，即得第二问所证极限。
+\end{description}
+\end{document}

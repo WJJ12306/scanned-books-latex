@@ -1,0 +1,155 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 同济大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 判断极限：\(\displaystyle \lim_{(x,y)\to(0,0)}\frac{\sin(x+y^2)+\tan(x^2+y)-x-y}{\arcsin(x^2+y^2)}\) 是否存在；若存在，求出极限。
+
+\item[第 2 题] 设 \(f(x)\) 是 \([a,b]\) 上可导函数。证明：若 \(|f'(x)|\le M|f(x)|\)（\(M>0\)）且 \(f(a)=0\)，则 \(f(x)\) 恒为常数。
+
+\item[第 3 题] 设 \(f\in C^2[a,b]\)，证明梯形求积公式误差满足 \(\displaystyle\int_a^b f(x)\,dx-\frac{b-a}{2}[f(a)+f(b)]=-\frac{(b-a)^3}{12}f''(\xi)\)，其中 \(\xi\in[a,b]\)。
+
+\item[第 4 题] 设 \(T(r)\) 是定义在 \([r_0,+\infty)\) 上的单调递增函数，\(r_0>0\)，且 \(T(r_0)\ge1\)。证明：(1) 若 \(T\in C^0[r_0,+\infty)\)，则存在 \(r_n\to+\infty\)，使得 \(\displaystyle T\left(r_n+\frac{1}{T(r_n)}\right)<2T(r_n)\)；(2) 若 \(T\in C^1[r_0,+\infty)\)，则对任意 \(\varepsilon>0\)，存在 \(r_n\to+\infty\)，使得 \(T'(r_n)<T^{1+\varepsilon}(r_n)\)。
+
+\item[第 5 题] 设数域 \(\mathbb F\) 上的绝对值 \(|\cdot|\) 满足 \(|x+y|\le\max\{|x|,|y|\}\)，\(x,y\in\mathbb F\)，且 \(\mathbb F\) 关于 \(|\cdot|\) 完备。(1) 给出 \(\mathbb F\) 上级数 \(\sum_{n=1}^{\infty}a_n\) 收敛的定义。(2) 确定 \(\sum a_n\) 收敛与 \(a_n\to0\) 的关系，并证明。
+
+\item[第 6 题] 设 \(f:\mathbb R^n\to\mathbb R^n\) 是 \(C^r\) 映射，\(r\ge1\)。若 \(f\) 的 Jacobi 行列式在 \(x\in\mathbb R^n\) 处不为零，证明：存在 \(x\) 的开邻域 \(U\) 和实数 \(\omega>0\)，使得 \(\|f(x')-f(x'')\|\ge\omega\|x'-x''\|\)，\(x',x''\in U\)。
+
+\item[第 7 题] 设开集 \(U\subset\mathbb R^3\)，函数 \(u\in C^2(U)\)，且在 \(U\) 中满足 \(u_{xx}+u_{yy}+u_{zz}=0\)。证明：对任意 \(x_0\in U\)，若闭球 \(\overline{B}(x_0,r)\subset U\)，则 \(\displaystyle u(x_0)=\frac{1}{|\partial B(x_0,r)|}\iint_{\partial B(x_0,r)}u\,dS\)。
+
+\item[第 8 题] 判断下列反常积分的敛散性；若收敛，计算积分值；若发散，说明理由。(1) \(\displaystyle\iint_D\frac{x^2-y^2}{(x^2+y^2)^2}\,dx\,dy\)，\(D=\{(x,y):x\ge1,\ y\ge1\}\)。(2) \(\displaystyle\iiint_D\frac{dx\,dy\,dz}{(x+y+z)^2}\)，\(D=\{(x,y,z):x>0,\ y>0,\ z>0,\ x+y+z<1\}\)。
+
+\item[第 9 题] 设 \(\displaystyle f(x,y)=\int_0^{+\infty}\frac{\arctan(xt)\arctan(yt)}{t^2}\,dt\)，\(x>0,\ y>0\)。计算 \(\displaystyle\frac{\partial^2 f}{\partial x\,\partial y}\)。
+
+\item[第 10 题] 设 \(\mathbf F=(x-z,\ x^3-yz,\ -3xy^2)\)，\(S:z=\sqrt{4-x^2-y^2}\)，\(\mathbf n\) 为 \(S\) 上侧的单位法向量。计算 \(\displaystyle\iint_S\operatorname{rot}\mathbf F\cdot\mathbf n\,dS\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(r=\sqrt{x^2+y^2}\)。当 \((x,y)\to(0,0)\) 时，\(x+y^2=O(r)\)，\(x^2+y=O(r)\)。由 Taylor 展开，\(\sin u=u+O(u^3)\)，\(\tan v=v+O(v^3)\)，故
+\[
+\sin(x+y^2)=x+y^2+O(r^3),\qquad
+\tan(x^2+y)=x^2+y+O(r^3).
+\]
+因此分子为 \(x^2+y^2+O(r^3)=r^2+O(r^3)\)。又由 \(\arcsin z=z+O(z^3)\)，分母为 \(\arcsin(r^2)=r^2+O(r^6)\)。于是
+\[
+\frac{\sin(x+y^2)+\tan(x^2+y)-x-y}{\arcsin(x^2+y^2)}
+=\frac{r^2+O(r^3)}{r^2+O(r^6)}\longrightarrow 1.
+\]
+故极限存在，且为 \(1\)。
+
+\item[第 2 题] 取正整数 \(N\)，使 \(h=(b-a)/N<1/M\)，并令 \(x_k=a+kh\)（\(k=0,1,\ldots,N\)）。用归纳法证明 \(f\) 在每个区间 \([x_k,x_{k+1}]\) 上恒为零。设 \(f(x_k)=0\)，令 \(K=\max_{x\in[x_k,x_{k+1}]}|f(x)|\)，该最大值存在，因为 \(f\) 连续。对任意 \(x\in(x_k,x_{k+1}]\)，由拉格朗日中值定理，存在 \(\xi\in(x_k,x)\)，使得
+\[
+|f(x)|=|f(x)-f(x_k)|=|f'(\xi)|(x-x_k)\le M|f(\xi)|h\le MhK.
+\]
+对区间取最大值得 \(K\le MhK\)。由于 \(Mh<1\)，可知 \(K=0\)，故 \(f\) 在该区间恒为零。由 \(f(x_0)=f(a)=0\) 逐段归纳，得 \(f(x)=0\) 对所有 \(x\in[a,b]\) 成立，因此 \(f\) 恒为常数。
+
+\item[第 3 题] 令 \(L(x)=\frac{b-x}{b-a}f(a)+\frac{x-a}{b-a}f(b)\) 为端点线性插值函数，则 \(\int_a^b L(x)\,dx=\frac{b-a}{2}[f(a)+f(b)]\)。设 \(g=f-L\)，则误差 \(E=\int_a^b g(x)\,dx\)，且 \(g(a)=g(b)=0\)、\(g''=f''\)。令 \(w(x)=(x-a)(b-x)\)，于是 \(w(a)=w(b)=0\)、\(w''=-2\)。分部积分两次得
+\[
+\int_a^b w(x)g''(x)\,dx=[wg']_a^b-[w'g]_a^b+\int_a^b w''(x)g(x)\,dx=-2\int_a^b g(x)\,dx,
+\]
+其中边界项均为零。因此 \(E=-\frac12\int_a^b w(x)f''(x)\,dx\)。由于 \(w\ge0\)、\(w\) 在区间内部为正，且 \(f''\) 连续，由积分中值定理存在 \(\xi\in[a,b]\)，使得
+\[
+\int_a^b w(x)f''(x)\,dx=f''(\xi)\int_a^b w(x)\,dx.
+\]
+又 \(\int_a^b (x-a)(b-x)\,dx=\frac{(b-a)^3}{6}\)，故
+\[
+E=-\frac12 f''(\xi)\frac{(b-a)^3}{6}=-\frac{(b-a)^3}{12}f''(\xi),
+\]
+即证。
+
+\item[第 4 题] (1) 反设存在 \(A\ge r_0\)，使得对所有 \(r\ge A\)，都有
+\[
+T\left(r+\frac{1}{T(r)}\right)\ge 2T(r).
+\]
+取 \(s_1\ge A\)，并递推定义
+\[
+s_{k+1}=s_k+\frac{1}{T(s_k)}.
+\]
+由反设，\(T(s_{k+1})\ge 2T(s_k)\)，故 \(T(s_k)\ge 2^{k-1}T(s_1)\)。于是
+\[
+0<s_{k+1}-s_k=\frac{1}{T(s_k)}\le \frac{1}{2^{k-1}T(s_1)}.
+\]
+因此 \(\sum_{k=1}^{\infty}(s_{k+1}-s_k)\) 收敛，\(s_k\) 收敛到某个有限的 \(s_*\ge r_0\)。但 \(T(s_k)\ge 2^{k-1}T(s_1)\to+\infty\)，与 \(T\) 在 \(s_*\) 连续、从而 \(T(s_k)\to T(s_*)\) 矛盾。因此，对任意 \(A\ge r_0\)，都存在 \(r\ge A\) 使所需严格不等式成立。
+
+
+(2) 固定 \(\varepsilon>0\)。反设存在 \(A\ge r_0\)，使得对所有 \(r\ge A\)，都有 \(T'(r)\ge T(r)^{1+\varepsilon}\)。由于 \(T(r)\ge T(r_0)\ge1\)，可对 \(T(r)^{-\varepsilon}\) 求导，得到
+\[
+\frac{d}{dr}T(r)^{-\varepsilon}=-\varepsilon T(r)^{-\varepsilon-1}T'(r)\le -\varepsilon.
+\]
+从 \(A\) 积分到 \(r\ge A\)，有
+\[
+T(r)^{-\varepsilon}\le T(A)^{-\varepsilon}-\varepsilon(r-A).
+\]
+当 \(r\) 足够大时右端为负，与左端为正矛盾。因此，对任意 \(A\ge r_0\)，都存在 \(r\ge A\) 使 \(T'(r)<T(r)^{1+\varepsilon}\)。
+
+两部分分别取 \(A_n=\max\{n,r_0\}\)，并为每个 \(n\) 选取相应的 \(r_n\ge A_n\)，即得 \(r_n\to+\infty\) 及题设结论。
+
+\item[第 5 题] 令部分和 \(s_N=\sum_{n=1}^{N}a_n\)。定义：若存在 \(s\in\mathbb F\)，使得 \(|s_N-s|\to0\)，则称级数 \(\sum_{n=1}^{\infty}a_n\) 在 \(\mathbb F\) 中收敛，并称其和为 \(s\)。
+
+在题设条件下，\(\sum_{n=1}^{\infty}a_n\) 收敛当且仅当 \(a_n\to0\)。必要性：若 \(s_N\to s\)，则对 \(N\ge2\)，\(a_N=s_N-s_{N-1}\)，故
+\[|a_N|=|(s_N-s)-(s_{N-1}-s)|\le\max\{|s_N-s|,|s_{N-1}-s|\}\to0.\]
+
+充分性：若 \(a_n\to0\)，则对任意 \(\varepsilon>0\)，存在 \(N\)，使得当 \(k\ge N\) 时 \(|a_k|<\varepsilon\)。对任意 \(m>n\ge N\)，由强三角不等式反复应用可得
+\[|s_m-s_n|=\left|\sum_{k=n+1}^{m}a_k\right|\le\max_{n<k\le m}|a_k|<\varepsilon.\]
+因此部分和列 \(\{s_N\}\) 是 Cauchy 列。由 \(\mathbb F\) 的完备性，\(\{s_N\}\) 收敛于某个 \(s\in\mathbb F\)，故级数收敛。
+
+\item[第 6 题] 令 \(A=Df(x)\)。由于 \(\det A\ne0\)，矩阵 \(A\) 可逆。取 \(\sigma=1/\|A^{-1}\|>0\)，则对任意 \(h\in\mathbb R^n\)，有 \(\|Ah\|\ge\sigma\|h\|\)。由 \(Df\) 在 \(x\) 处连续，可取以 \(x\) 为中心的开球 \(U\)，使得对所有 \(y\in U\)，\(\|Df(y)-A\|\le\sigma/2\)。该球是凸集。
+
+任取 \(x',x''\in U\)，记 \(h=x'-x''\)。由微积分基本公式，\(f(x')-f(x'')=\int_0^1 Df(x''+th)h\,dt\)。因此
+\[\begin{aligned}\|f(x')-f(x'')\|&\ge \|Ah\|-\int_0^1\|Df(x''+th)-A\|\,\|h\|\,dt\\&\ge \sigma\|h\|-\frac{\sigma}{2}\|h\|=\frac{\sigma}{2}\|x'-x''\|.\end{aligned}\]
+取 \(\omega=\sigma/2>0\)，即得所求。
+
+\item[第 7 题] 令 \(0<t\le r\)，定义球面平均值
+\[
+M(t)=\frac{1}{4\pi t^2}\iint_{\partial B(x_0,t)}u\,dS
+=\frac{1}{4\pi}\iint_{|\omega|=1}u(x_0+t\omega)\,dS_\omega.
+\]
+由于 \(u\in C^2(U)\)，可对参数求导：
+\[
+M'(t)=\frac{1}{4\pi}\iint_{|\omega|=1}\nabla u(x_0+t\omega)\cdot\omega\,dS_\omega
+=\frac{1}{4\pi t^2}\iint_{\partial B(x_0,t)}\frac{\partial u}{\partial n}\,dS.
+\]
+由 Gauss 公式及 \(\Delta u=0\)，
+\[
+\iint_{\partial B(x_0,t)}\frac{\partial u}{\partial n}\,dS
+=\iiint_{B(x_0,t)}\Delta u\,dV=0,
+\]
+故 \(M'(t)=0\)，所以 \(M(t)\) 在 \((0,r]\) 上为常数。由 \(u\) 在 \(x_0\) 连续，\(\lim_{t\to0^+}M(t)=u(x_0)\)。因此 \(M(r)=u(x_0)\)，即所证球面平均值公式。
+
+\item[第 8 题] (1) 取矩形截断 \(D_{A,B}=[1,A]\times[1,B]\)。利用
+\[
+\frac{x^2-y^2}{(x^2+y^2)^2}=\frac{\partial}{\partial x}\left(-\frac{x}{x^2+y^2}\right),
+\]
+可得
+\[
+I(A,B)=\int_1^B\left(-\frac{A}{A^2+y^2}+\frac{1}{1+y^2}\right)dy
+=\arctan B-\frac{\pi}{4}-\arctan\frac BA+\arctan\frac1A.
+\]
+沿 \(A=B\to\infty\)，有 \(I(A,A)\to0\)；沿 \(A\to\infty,\ B=\sqrt A\to\infty\)，有 \(I(A,\sqrt A)\to\frac{\pi}{4}\)。矩形截断的极限依赖趋向方式，故该反常二重积分发散。
+
+
+(2) 作变量代换 \(s=x+y+z\)，\(u=x/s\)，\(v=y/s\)，则 \(z=s(1-u-v)\)，且 \(dx\,dy\,dz=s^2\,ds\,du\,dv\)。变量范围为 \(0<s<1\)、\(u>0\)、\(v>0\)、\(u+v<1\)。因此
+\[
+\iiint_D\frac{dx\,dy\,dz}{(x+y+z)^2}
+=\int_0^1\int_{u>0,\ v>0,\ u+v<1}1\,du\,dv\,ds
+=1\cdot\frac12=\frac12.
+\]
+故该积分收敛，积分值为 \(\frac12\)。
+
+\item[第 9 题] 在任意紧集 \(K\subset(0,+\infty)^2\) 上，对被积函数先关于 \(x\) 求导，得到 \(\displaystyle\frac{\arctan(yt)}{t(1+x^2t^2)}\)；再关于 \(y\) 求导，得到 \(\displaystyle\frac{1}{(1+x^2t^2)(1+y^2t^2)}\)。前者在 \(t\to0^+\) 时有界、在 \(t\to+\infty\) 时为 \(O(t^{-3})\)，后者分别有界和为 \(O(t^{-4})\)，故可在积分号下连续求导。因此 \(\displaystyle\frac{\partial^2 f}{\partial x\,\partial y}=\int_0^{+\infty}\frac{dt}{(1+x^2t^2)(1+y^2t^2)}\)。当 \(x\ne y\) 时，部分分式积分得 \(\displaystyle\int_0^{+\infty}\frac{dt}{(1+x^2t^2)(1+y^2t^2)}=\frac{\pi}{2(x+y)}\)。当 \(x=y\) 时，积分为 \(\displaystyle\frac1x\int_0^{+\infty}\frac{du}{(1+u^2)^2}=\frac{\pi}{4x}\)，与同一公式一致。故 \(\displaystyle\frac{\partial^2 f}{\partial x\,\partial y}=\frac{\pi}{2(x+y)}\)。
+
+\item[第 10 题] 由 Stokes 公式，\(\displaystyle\iint_S\operatorname{rot}\mathbf F\cdot\mathbf n\,dS=\oint_C\mathbf F\cdot d\mathbf r\)，其中边界 \(C:x^2+y^2=4,\ z=0\)，上侧法向量诱导的方向从 \(z\) 轴正向看为逆时针。取 \(x=2\cos t,\ y=2\sin t,\ z=0\)（\(0\le t\le2\pi\)）。在 \(C\) 上，\(\mathbf F=(x,x^3,-3xy^2)\)，且 \(dz=0\)，故 \(\oint_C\mathbf F\cdot d\mathbf r=\oint_Cx\,dx+x^3\,dy=0+\int_0^{2\pi}16\cos^4t\,dt=12\pi\)。因此 \(\displaystyle\iint_S\operatorname{rot}\mathbf F\cdot\mathbf n\,dS=12\pi\)。
+\end{description}
+\end{document}

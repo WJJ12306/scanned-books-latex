@@ -1,0 +1,72 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）求下列极限。
+（1）\(\displaystyle\lim_{x\to0}\left(\frac{2+e^{1/x}}{1+e^{4/x}}+\frac{\sin x}{|x|}\right)\)。
+（2）
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \lim_{x\to0}\frac{1}{x^3}\left[\left(\frac{2023+\cos x}{2024}\right)^x-1\right]\text{。}\)}\]
+
+
+\item[第 2 题] （20 分）二、（20分）设\(x_1>0\)，作迭代序列\(x_{n+1}=\ln(1+x_n),\ n=1,2,\ldots\)。
+
+（1）证明：\(\lim_{n\to\infty}x_n\)存在，并求其值。
+
+（2）求\(\displaystyle\lim_{n\to\infty}\frac{x_nx_{n+1}}{x_n-x_{n+1}}\)。
+
+\item[第 3 题] （15 分）三、（15分）设\(f(x)\)在\([-1,1]\)上有连续的二阶导数，且\(f(0)=0\)。
+
+（1）写出\(f(x)\)的带拉格朗日型余项的一阶麦克劳林公式。
+
+（2）证明：至少存在一点\(\eta\in[-1,1]\)，使得\(\displaystyle f''(\eta)=3\int_{-1}^{1}f(x)\,dx\)。
+
+\item[第 4 题] （15 分）四、（15分）已知\(z=f(x,y)\)的全微分为\(dz=2x\,dx-2y\,dy\)，且\(f(1,1)=2\)，求\(f(x,y)\)在有界闭区域\(D: x^2+\frac{y^2}{4}\le1\)上的最大值与最小值。
+
+\item[第 5 题] （15 分）五、（15分）设\(\Omega\)为半球\(\{(x,y,z)\mid x^2+y^2+z^2\le1,\ z\ge0\}\)，计算\(\displaystyle I=\iiint_\Omega(\sqrt2x+z)^2\,dx\,dy\,dz\)。
+
+\item[第 6 题] （15 分）六、（15分）设\(P(x,y)=\frac{x(x^2+y^2)^k}{y}\)，\(Q(x,y)=-\frac{x^2(x^2+y^2)^k}{y^2}\)。
+
+（1）若积分\(\displaystyle\int_LP\,dx+Q\,dy\)在\(D=\{(x,y)\mid y>0\}\)上与路径无关，求\(k\)的值。
+
+（2）对第（1）问的\(k\)，在\(D\)内求函数\(u(x,y)\)，使得\(du=P\,dx+Q\,dy\)，并计算\(\displaystyle I=\int_{(1,2)}^{(3,4)}P\,dx+Q\,dy\)。
+
+\item[第 7 题] （15 分）七、（15分）计算第二类曲面积分\(\displaystyle\iint_\Sigma dy\,dz+z\,dz\,dx+\frac{e^x}{\sqrt{x^2+y^2}}\,dx\,dy\)。其中\(\Sigma\)是曲面\(z=\sqrt{x^2+y^2}\)介于两平面\(z=1\)和\(z=2\)之间的部分，取下侧。
+
+\item[第 8 题] （15 分）八、（15分）求函数项级数\(\displaystyle\sum_{n=1}^{\infty}\left(x+\frac1n\right)^n\)的收敛域，并讨论和函数的连续性。
+
+\item[第 9 题] （20 分）九、（20分）设\(\displaystyle\varphi(x)=\int_0^{+\infty}\frac{t}{2+t^x}\,dt\)（\(x\ge3\)）。令\(\displaystyle f_n(x)=\sum_{k=0}^{n-1}\frac1n\varphi\left(x+\frac{k}{n}\right)\)，\(n=1,2,\ldots\)。证明：函数列\(\{f_n(x)\}\)在\([3,A]\)上一致收敛，其中\(A>3\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）左右极限均为1，故极限为\(1\)。（2）令\(A(x)=\frac{2023+\cos x}{2024}\)，则\(\ln A(x)=-\frac{x^2}{4048}+O(x^4)\)，故\(A(x)^x=1-\frac{x^3}{4048}+O(x^5)\)，极限为\(-\frac{1}{4048}\)。
+
+\item[第 2 题] （1）由递推归纳得\(x_n>0\)，且\(\ln(1+x_n)<x_n\)，故数列递减且有下界，极限存在。设极限为\(L\ge0\)，则\(L=\ln(1+L)\)，从而\(L=0\)。（2）由\(\ln(1+t)=t-\frac{t^2}{2}+O(t^3)\)，得\(x_n-x_{n+1}=\frac{x_n^2}{2}+O(x_n^3)\)，且\(x_nx_{n+1}=x_n^2+O(x_n^3)\)，故极限为\(2\)。
+
+\item[第 3 题] （1）对任意\(x\in[-1,1]\)，存在\(\xi_x\)介于\(0\)与\(x\)之间，使\(f(x)=f'(0)x+\frac12 f''(\xi_x)x^2\)。（2）用积分余项公式并将正负区间分开，可写成\(\int_{-1}^1 f(x)\,dx=\int_{-1}^1w(t)f''(t)\,dt\)，其中\(w(t)=\frac{(1+t)^2}{2}\)（\(-1\le t\le0\)），\(w(t)=\frac{(1-t)^2}{2}\)（\(0\le t\le1\)）。有\(w\ge0\)且\(\int_{-1}^1w(t)\,dt=\frac13\)。由积分中值定理，存在\(\eta\in[-1,1]\)使\(\int_{-1}^1 f(x)\,dx=\frac13f''(\eta)\)，即所证。
+
+\item[第 4 题] 由偏导数得\(f(x,y)=x^2-y^2+C\)，由\(f(1,1)=2\)得\(C=2\)。故\(f=x^2-y^2+2\)。在\(D\)上最大值为\(3\)，于\((1,0),(-1,0)\)处取得；最小值为\(-2\)，于\((0,2),(0,-2)\)处取得。
+
+\item[第 5 题] 展开 integrand 得\(2x^2+2\sqrt2xz+z^2\)。区域关于\(x=0\)对称，故\(\iiint_\Omega xz\,dV=0\)。由对称性及半球为单位球的一半，\(\iiint_\Omega x^2\,dV=\iiint_\Omega z^2\,dV=\frac{2\pi}{15}\)。因此\(I=2\cdot\frac{2\pi}{15}+\frac{2\pi}{15}=\frac{2\pi}{5}\)。
+
+\item[第 6 题] （1）单连通区域上路径无关等价于\(P_y=Q_x\)。令\(R=x^2+y^2\)，计算得该条件要求\(2k+1=0\)，故\(k=-\frac12\)。（2）此时\(P=\frac{x}{y\sqrt{x^2+y^2}}\)，\(Q=-\frac{x^2}{y^2\sqrt{x^2+y^2}}\)。取\(u(x,y)=\frac{\sqrt{x^2+y^2}}{y}\)，其微分为给定形式。于是\(I=u(3,4)-u(1,2)=\frac54-\frac{\sqrt5}{2}\)。
+
+\item[第 7 题] 参数化曲面为\((r\cos\theta,r\sin\theta,r)\)，其中\(1\le r\le2\)、\(0\le\theta\le2\pi\)。取下侧后通量积分化为\(-\int_1^2\int_0^{2\pi}e^{r\cos\theta}\,d\theta\,dr\)。
+
+\item[第 8 题] 当\(|x|>1\)时通项不趋于0；\(x=1\)时通项趋于\(e\)，\(x=-1\)时通项绝对值趋于\(e^{-1}\)，故均发散。当\(|x|<1\)时，级数绝对收敛。因此收敛域为\((-1,1)\)。在任意紧区间\([\alpha,\beta]\subset(-1,1)\)上，取\(q<1\)使充分大的\(n\)满足\(|x+1/n|\le q\)，则通项绝对值不超过\(q^n\)，由 Weierstrass 判别法级数一致收敛；各项连续，故和函数在\((-1,1)\)上连续。
+
+\item[第 9 题] 对\(x\in[3,A+1]\)，被积函数关于\(x\)连续，且在\(0\le t\le1\)时有\(0\le\frac{t}{2+t^x}\le t\)，在\(t\ge1\)时有\(0\le\frac{t}{2+t^x}\le t^{-2}\)。由含参反常积分的连续性定理，\(\varphi\)在紧区间\([3,A+1]\)上一致连续。令\(F(x)=\int_0^1\varphi(x+t)\,dt\)。按分割区间比较黎曼和与积分，得到\(\sup_{x\in[3,A]}|f_n(x)-F(x)|\le\omega(1/n)\to0\)，其中\(\omega\)为\(\varphi\)在\([3,A+1]\)上的连续模。因此\(f_n\)在\([3,A]\)上一致收敛于\(F\)。
+\end{description}
+\end{document}

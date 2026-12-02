@@ -1,0 +1,110 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 厦门大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(a_n>0\ (n=1,2,\ldots)\)，级数 \(\sum_{n=1}^{\infty}a_n\) 发散。证明：\(\sum_{n=1}^{\infty}\frac{a_n}{S_n}\) 发散，其中 \(S_n=a_1+a_2+\cdots+a_n\)。
+
+\item[第 2 题] 设 \(x_n=1+\frac12+\cdots+\frac1n-\ln(n+1)\ (n=1,2,\ldots)\)。证明：\(\lim_{n\to\infty}x_n\) 存在。
+
+\item[第 3 题] 设 \(f(x)\) 是定义在 \([0,1]\) 上的连续可微函数，且 \(f(0)=0\)，\(f(1)=1\)。证明：\[\int_0^1|f(x)-f'(x)|\,dx\ge\frac1e.\]
+
+\item[第 4 题] 设 \(f(x)\) 在 \((-\infty,+\infty)\) 上有三阶连续导数，且 \(f(x),f'''(x)\) 在 \((-\infty,+\infty)\) 上有界。证明：\(f'(x),f''(x)\) 在 \((-\infty,+\infty)\) 上有界。
+
+\item[第 5 题] 设 \(f(x),g(x)\) 是定义在 \([0,+\infty)\) 上的非负连续函数，满足 \[f(x)\le\int_0^x f(s)g(s)\,ds,\qquad\forall x\ge0.\] 证明：\(f(x)\equiv0,\ x\in[0,+\infty)\)。
+
+\item[第 6 题] 记 \(\mathbb R^3\) 中的点 \(x=(x_1,x_2,x_3)\)。\(\mathbb R^3\) 中以原点为圆心、\(r>0\) 为半径的开球记为 \(B_r\)，其边界为 \(\partial B_r\)。设 \(f:\mathbb R^3\to\mathbb R\) 具有连续的偏导数，且 \(f(x)=0,\ \forall x\in\partial B_r\)。证明：\[\lim_{\varepsilon\to0^+}\iiint_{B_r\setminus B_\varepsilon}\frac{\sum_{i=1}^3x_i\frac{\partial f}{\partial x_i}(x)}{|x|^3}\,dV=-4\pi f(0).\]
+
+\item[第 7 题] 设 \(V\) 是由球面 \(x^2+y^2+z^2=2az\) 与 \(x^2+y^2+z^2=az\) 所围立体，其中 \(a>0\)。计算 \(\iiint_V z\,dx\,dy\,dz\)。
+
+\item[第 8 题] 设 \(f(x)\) 在 \([-\pi,\pi]\) 上连续，\(a_n\ (n=0,1,\ldots),\ b_n\ (n=1,2,\ldots)\) 为 \(f\) 的 Fourier 系数。证明：级数 \(\sum_{n=1}^{\infty}\frac{a_n}{n}\) 和 \(\sum_{n=1}^{\infty}\frac{b_n}{n}\) 均收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(u_n=\frac{a_n}{S_n}\)。由正项级数 \(\sum a_n\) 发散可知 \(S_N\to+\infty\)。对 \(n\ge2\)，有 \(0<u_n<1\)，且
+\[
+1-u_n=\frac{S_{n-1}}{S_n}.
+\]
+因此对任意 \(N\ge2\)，
+\[
+\prod_{n=2}^{N}(1-u_n)=\prod_{n=2}^{N}\frac{S_{n-1}}{S_n}=\frac{S_1}{S_N}\longrightarrow0.
+\]
+若 \(\sum_{n=1}^{\infty}u_n\) 收敛，则 \(\sum_{n=2}^{\infty}u_n\) 收敛。又因 \(u_n\to0\)，对充分大的 \(n\) 有 \(u_n\le\frac12\)，且 \(-\log(1-u_n)\le2u_n\)。故 \(\sum_{n=2}^{\infty}-\log(1-u_n)\) 收敛，从而无穷乘积 \(\prod_{n=2}^{\infty}(1-u_n)\) 收敛到正数。这与前述有限乘积趋于 \(0\) 矛盾。因此 \(\sum_{n=1}^{\infty}\frac{a_n}{S_n}\) 发散。
+
+\item[第 2 题] 计算相邻两项之差：
+\[
+x_{n+1}-x_n=\frac1{n+1}-\ln\left(1+\frac1{n+1}\right)>0,
+\]
+其中用到 \(\ln(1+t)<t\)（\(t>0\)）。故 \(\{x_n\}\) 单调递增。
+
+又因 \(1/x\) 在 \([k-1,k]\) 上递减，对 \(k\ge2\) 有
+\[
+\int_{k-1}^{k}\frac{dx}{x}\ge\frac1k.
+\]
+从 \(k=2\) 到 \(n\) 求和，得 \(\sum_{k=2}^n\frac1k\le\ln n\)，因此
+\[
+x_n=\sum_{k=1}^n\frac1k-\ln(n+1)
+\le 1+\ln n-\ln(n+1)<1.
+\]
+所以 \(\{x_n\}\) 单调递增且有上界，因而极限存在。
+
+\item[第 3 题] 令 \(g(x)=e^{-x}f(x)\)，则 \(g'(x)=e^{-x}(f'(x)-f(x))\)。由微积分基本定理及端点条件，\[\int_0^1 e^{-x}(f'(x)-f(x))\,dx=g(1)-g(0)=\frac1e.\] 因此，利用积分三角不等式以及 \(0<e^{-x}\le 1\)，\[\frac1e=\left|\int_0^1e^{-x}(f'(x)-f(x))\,dx\right|\le\int_0^1e^{-x}|f'(x)-f(x)|\,dx\le\int_0^1|f'(x)-f(x)|\,dx.\] 即得所证。
+
+\item[第 4 题] 设 \(|f(x)|\le M\)，\(|f'''(x)|\le N\ (x\in\mathbb R)\)。先证 \(f''\) 有界。对任意 \(x\in\mathbb R\) 与 \(h>0\)，有恒等式 \[f(x+h)-2f(x)+f(x-h)=\int_{-h}^{h}(h-|t|)f''(x+t)\,dt.\] 于是 \[h^2f''(x)=f(x+h)-2f(x)+f(x-h)-\int_{-h}^{h}(h-|t|)(f''(x+t)-f''(x))\,dt.\] 取绝对值并利用 \(f'''\) 有界：\(|f''(x+t)-f''(x)|\le N|t|\)。故 \[h^2|f''(x)|\le4M+N\int_{-h}^{h}(h-|t|)|t|\,dt=4M+\frac{Nh^3}{3}.\] 取 \(h=1\)，得到 \(|f''(x)|\le4M+N/3\ (x\in\mathbb R)\)。所以 \(f''\) 有界。再证 \(f'\) 有界。设 \(|f''(x)|\le C\ (x\in\mathbb R)\)。由 Taylor 公式的积分余项，\[f(x+h)-f(x)=hf'(x)+\int_0^h(h-t)f''(x+t)\,dt.\] 于是 \[h|f'(x)|\le|f(x+h)-f(x)|+\int_0^h(h-t)|f''(x+t)|\,dt\le2M+\frac{Ch^2}{2}.\] 再取 \(h=1\)，得到 \(|f'(x)|\le2M+C/2\)。故 \(f'\) 也有界。证毕。
+
+\item[第 5 题] 令 \(F(x)=\int_0^x f(s)g(s)\,ds\)。由 \(f,g\) 连续且非负，知 \(F\) 可导、\(F(x)\ge0\)，并且 \(F(0)=0\)。题设给出 \(0\le f(x)\le F(x)\)，故
+\[
+F'(x)=f(x)g(x)\le F(x)g(x).
+\]
+任取 \(A>0\)，令 \(G(x)=\int_0^x g(s)\,ds\)。在 \([0,A]\) 上，
+\[
+\bigl(F(x)e^{-G(x)}\bigr)'=e^{-G(x)}\bigl(F'(x)-F(x)g(x)\bigr)\le0.
+\]
+因此 \(F(x)e^{-G(x)}\le F(0)e^{-G(0)}=0\)。另一方面，\(F(x)e^{-G(x)}\ge0\)，于是 \(F(x)=0\) 对所有 \(x\in[0,A]\) 成立。由于 \(A>0\) 任意，\(F\equiv0\) 于 \([0,+\infty)\)。再由 \(0\le f(x)\le F(x)\)，得 \(f(x)\equiv0\) 于 \([0,+\infty)\)。
+
+\item[第 6 题] 对 \(0<\varepsilon<r\)，在环域 \(B_r\setminus B_\varepsilon\) 上取向量场 \(\mathbf F(x)=f(x)x/|x|^3\)。当 \(x\ne0\) 时，\(\operatorname{div}(x/|x|^3)=3/|x|^3-3|x|^2/|x|^5=0\)，故 \(\operatorname{div}\mathbf F=\sum_{i=1}^3x_i f_{x_i}(x)/|x|^3\)。由 Gauss 公式，积分等于该环域边界上的通量。外边界上 \(f=0\)，通量为零；内边界的外法向量为 \(-x/\varepsilon\)，因此内边界通量为 \(-\varepsilon^{-2}\iint_{\partial B_\varepsilon} f(x)\,dS\)。于是
+\[\iiint_{B_r\setminus B_\varepsilon}\frac{\sum_{i=1}^3x_i f_{x_i}(x)}{|x|^3}\,dV=-\frac{1}{\varepsilon^2}\iint_{\partial B_\varepsilon}f(x)\,dS.\]
+由 \(f\) 在原点连续，\(\frac{1}{4\pi\varepsilon^2}\iint_{\partial B_\varepsilon}f(x)\,dS\to f(0)\)。故所求极限为 \(-4\pi f(0)\)。
+
+\item[第 7 题] 采用球坐标 \(x=\rho\sin\theta\cos\varphi\)、\(y=\rho\sin\theta\sin\varphi\)、\(z=\rho\cos\theta\)，其中 \(dV=\rho^2\sin\theta\,d\rho\,d\theta\,d\varphi\)。两球面分别满足 \(\rho^2=2a\rho\cos\theta\) 和 \(\rho^2=a\rho\cos\theta\)。除原点外，径向边界为 \(\rho=2a\cos\theta\) 和 \(\rho=a\cos\theta\)。因 \(a>0\)、\(\rho\ge 0\)，区域可表示为 \(0\le\varphi\le2\pi\)、\(0\le\theta\le\pi/2\)、\(a\cos\theta\le\rho\le2a\cos\theta\)。因此
+\[
+\begin{aligned}
+\iiint_V z\,dV
+&=\int_0^{2\pi}\int_0^{\pi/2}\int_{a\cos\theta}^{2a\cos\theta}
+(\rho\cos\theta)\rho^2\sin\theta\,d\rho\,d\theta\,d\varphi\\
+&=2\pi\int_0^{\pi/2}\cos\theta\sin\theta\,
+\frac{(2a\cos\theta)^4-(a\cos\theta)^4}{4}\,d\theta\\
+&=2\pi\cdot\frac{15a^4}{4}\int_0^{\pi/2}\cos^5\theta\sin\theta\,d\theta
+=2\pi\cdot\frac{15a^4}{4}\cdot\frac16
+=\frac{5\pi a^4}{4}.
+\end{aligned}
+\]
+故 \(\displaystyle\iiint_V z\,dx\,dy\,dz=\frac{5\pi a^4}{4}\)。
+
+\item[第 8 题] 由于 \(f\) 在 \([-\pi,\pi]\) 上连续，故 \(f\in L^2[-\pi,\pi]\)。由 Fourier 系数的 Bessel 不等式，
+\[
+\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)\leq \frac{1}{\pi}\int_{-\pi}^{\pi}f^2(x)\,dx<\infty.
+\]
+因此 \(\sum_{n=1}^{\infty}a_n^2<\infty\)，且 \(\sum_{n=1}^{\infty}b_n^2<\infty\)。再由 Cauchy–Schwarz 不等式及 \(\sum_{n=1}^{\infty}1/n^2<\infty\)，
+\[
+\sum_{n=1}^{\infty}\left|\frac{a_n}{n}\right|\leq \left(\sum_{n=1}^{\infty}a_n^2\right)^{1/2}\left(\sum_{n=1}^{\infty}\frac{1}{n^2}\right)^{1/2}<\infty,
+\]
+并且
+\[
+\sum_{n=1}^{\infty}\left|\frac{b_n}{n}\right|\leq \left(\sum_{n=1}^{\infty}b_n^2\right)^{1/2}\left(\sum_{n=1}^{\infty}\frac{1}{n^2}\right)^{1/2}<\infty.
+\]
+所以两个级数均绝对收敛，因而均收敛。
+\end{description}
+\end{document}

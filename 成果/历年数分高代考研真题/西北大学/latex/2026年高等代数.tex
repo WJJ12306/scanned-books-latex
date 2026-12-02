@@ -1,0 +1,212 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）设 \(x_1,x_2,x_3\) 是多项式 \(f(x)=x^3+ax+1\) 的全部根，求一个三次多项式 \(g(x)\)，使得 \(g(x)\) 以 \(x_1^2,x_2^2,x_3^2\) 为根。
+
+\item[第 2 题] （10 分）设 \(V\) 是 \(n\) 维线性空间，\(n\geq 1\)，证明：\(V\) 中存在一个由无穷多个向量构成的向量组，使得该向量组中任意 \(n\) 个向量都是 \(V\) 的一组基。
+
+\item[第 3 题] （15 分）设 \(A\) 是数域上的 \(n\) 阶方阵，\(n\geq 2\)，\(A^*\) 是 \(A\) 的伴随矩阵，且存在 \(n\) 维非零向量 \(\alpha\)，满足 \(A\alpha=0\)。证明：非齐次线性方程组 \(A^*X=\alpha\) 有解当且仅当 \(\operatorname{rank}(A)=n-1\)。
+
+\item[第 4 题] （15 分）设 \(A\) 为三阶矩阵，\(X\) 为三维列向量，满足 \(X,AX,A^2X\) 线性无关，以及 \(A^3X=3AX-2A^2X\)。（1）记 \(P=(X,AX,A^2X)\)，求三阶矩阵 \(B\)，使得 \(A=PBP^{-1}\)。（2）计算行列式 \(|A+E|\)，其中 \(E\) 为单位矩阵。
+
+\item[第 5 题] （15 分）设
+\[
+A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}.
+\]
+证明：\(A^n=A^{n-2}+A^2-E\)，其中 \(n\geq 3\)，\(E\) 为单位矩阵，并求出 \(A^{1000}\)。
+
+\item[第 6 题] （15 分）设 \(V\) 为有限维线性空间，\(V_1\) 为 \(V\) 的非零子空间。证明：如果有且仅有一个子空间 \(V_2\)，使得 \(V=V_1\oplus V_2\)，则必有 \(V_1=V\)。
+
+\item[第 7 题] （15 分）设 \(V\) 是数域上的 \(n\) 维线性空间，\(\sigma\) 是 \(V\) 上的一个线性变换，\(\sigma(V)\) 表示 \(\sigma\) 的值域，\(\sigma^{-1}(0)\) 表示 \(\sigma\) 的核。证明：（1）\(\dim(\sigma(V)+\sigma^{-1}(0))\geq \frac n2\)。（2）\(\dim(\sigma(V)+\sigma^{-1}(0))=\frac n2\) 当且仅当 \(\sigma(V)=\sigma^{-1}(0)\)。
+
+\item[第 8 题] （15 分）设 \(A\) 为实对称矩阵，\(S\) 为实反称矩阵，\(AS=SA\)，\(A\) 可逆，证明：\(A-S\) 可逆，且 \((A+S)(A-S)^{-1}\) 为正交矩阵。
+
+\item[第 9 题] （20 分）设 \(A,B\) 为数域上的 \(n\) 阶方阵，且 \(A\) 的 \(n\) 个特征值两两不同。证明：\(A\) 的特征向量都是 \(B\) 的特征向量当且仅当 \(AB=BA\)。
+
+\item[第 10 题] （20 分）设 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4,\alpha_5\) 为五维欧几里得空间 \(V\) 的一组标准正交基，
+\[
+W=\{x_1\alpha_1+x_2\alpha_2+x_3\alpha_3+x_4\alpha_4\mid x_1+x_2+x_3+x_4=0\}.
+\]
+证明：\(W\) 是 \(V\) 的子空间，求出 \(W\) 的维数与一组基，并求出 \(W\) 的正交补。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由韦达定理，令 \(s_1=x_1+x_2+x_3\)、\(s_2=x_1x_2+x_1x_3+x_2x_3\)、\(s_3=x_1x_2x_3\)，则 \(s_1=0\)、\(s_2=a\)、\(s_3=-1\)。令 \(y_i=x_i^2\)，则
+\[
+ y_1+y_2+y_3=s_1^2-2s_2=-2a.
+\]
+又有
+\[
+ y_1y_2+y_1y_3+y_2y_3=s_2^2-2s_1s_3=a^2,
+ \qquad y_1y_2y_3=s_3^2=1.
+\]
+因此，以 \(x_1^2,x_2^2,x_3^2\) 为根的首一三次多项式为
+\[
+ g(x)=x^3-(y_1+y_2+y_3)x^2+(y_1y_2+y_1y_3+y_2y_3)x-y_1y_2y_3
+ =x^3+2ax^2+a^2x-1.
+\]
+
+\item[第 2 题] 按高等代数通常约定，设底域为数域 \(F\)，故 \(F\) 是无限域。若 \(n=1\)，取 \(V\) 的非零向量 \(e_1\)。向量组 \(\{te_1:t\in F,\ t\neq 0\}\) 有无穷多个向量，且其中每个向量都非零，因而都是 \(V\) 的一组基。若 \(n\geq 2\)，取 \(V\) 的一组基 \(e_1,\ldots,e_n\)，并对每个 \(t\in F\) 定义 \(v(t)=e_1+te_2+t^2e_3+\cdots+t^{n-1}e_n\)。由于 \(F\) 无限且 \(v(t)\) 的 \(e_2\) 坐标为 \(t\)，这些向量构成无穷向量组。任取其中 \(n\) 个对应于两两不同的 \(t_1,\ldots,t_n\) 的向量。它们在基 \(e_1,\ldots,e_n\) 下的坐标列组成 Vandermonde 矩阵，其行列式为 \(\prod_{1\leq i<j\leq n}(t_j-t_i)\neq 0\)。所以这 \(n\) 个向量线性无关；因其个数等于 \(\dim V=n\)，它们构成 \(V\) 的一组基。若底域允许是有限域，则 \(V\) 作为集合有限，原结论不成立；上述证明依赖高等代数通常的数域语境。
+
+\item[第 3 题] 由 \(A\alpha=0\) 且 \(\alpha\neq 0\)，知 \(A\) 不可逆，因此 \(\operatorname{rank}(A)\leq n-1\)。
+
+先证必要性。若 \(A^*X=\alpha\) 有解，而 \(\operatorname{rank}(A)\leq n-2\)，则 \(A\) 的所有 \((n-1)\) 阶子式均为零，故伴随矩阵 \(A^*=0\)。于是方程左端恒为零，与 \(\alpha\neq 0\) 矛盾。因此 \(\operatorname{rank}(A)=n-1\)。
+
+再证充分性。设 \(\operatorname{rank}(A)=n-1\)。此时 \(|A|=0\)，由伴随矩阵恒等式 \(AA^*=|A|I=0\)，可知 \(\operatorname{Im}(A^*)\subseteq\ker A\)。又因 \(\operatorname{rank}(A)=n-1\)，至少有一个 \((n-1)\) 阶子式非零，所以 \(A^*\neq 0\)，即 \(\operatorname{Im}(A^*)\neq\{0\}\)。而由秩-零化度定理，\(\dim\ker A=1\)，故 \(\operatorname{Im}(A^*)=\ker A\)。由于 \(\alpha\in\ker A\)，便有 \(\alpha\in\operatorname{Im}(A^*)\)，因此存在 \(X\) 使得 \(A^*X=\alpha\)。
+
+综上，方程 \(A^*X=\alpha\) 有解当且仅当 \(\operatorname{rank}(A)=n-1\)。
+
+\item[第 4 题] 由 \(X,AX,A^2X\) 线性无关，矩阵 \(P=(X,AX,A^2X)\) 可逆。利用题设，\[AP=(AX,A^2X,A^3X)=(AX,A^2X,3AX-2A^2X)=P\begin{pmatrix}0&0&0\\1&0&3\\0&1&-2\end{pmatrix}.\] 因而 \(A=PBP^{-1}\)，其中 \[B=\begin{pmatrix}0&0&0\\1&0&3\\0&1&-2\end{pmatrix}.\] 又因 \(A=PBP^{-1}\) 且 \(PIP^{-1}=I\)，有 \(A+E=P(B+E)P^{-1}\)，从而 \(|A+E|=|B+E|\)。计算得 \[B+E=\begin{pmatrix}1&0&0\\1&1&3\\0&1&-1\end{pmatrix},\qquad |B+E|=\begin{vmatrix}1&3\\1&-1\end{vmatrix}=-1-3=-4.\] 因此 \(|A+E|=-4\)。
+
+\item[第 5 题] 先计算
+\[
+A^2=\begin{pmatrix}1&0&0\\1&1&0\\1&0&1\end{pmatrix},\qquad
+A^3=\begin{pmatrix}1&0&0\\2&0&1\\1&1&0\end{pmatrix}.
+\]
+直接计算得
+\[
+A+A^2-E=\begin{pmatrix}1&0&0\\2&0&1\\1&1&0\end{pmatrix}=A^3.
+\]
+因此结论在 \(n=3\) 时成立。设对某个 \(n\geq 3\) 有 \(A^n=A^{n-2}+A^2-E\)。两边右乘 \(A\)，得到
+\[
+A^{n+1}=A^{n-1}+A^3-A=A^{n-1}+A^2-E,
+\]
+其中最后一步用了 \(A^3=A+A^2-E\)。这正是结论在 \(n+1\) 时的形式。由数学归纳法，所证等式对所有 \(n\geq 3\) 成立。
+
+对偶数次幂，递推式给出（\(m\geq 2\)）
+\[
+A^{2m}=A^{2m-2}+A^2-E.
+\]
+反复应用可得
+\[
+A^{2m}=A^2+(m-1)(A^2-E)=mA^2-(m-1)E.
+\]
+取 \(m=500\)，并代入 \(A^2\)，得
+\[
+A^{1000}=500A^2-499E
+=\begin{pmatrix}1&0&0\\500&1&0\\500&0&1\end{pmatrix}.
+\]
+
+\item[第 6 题] 用反证法。假设 \(V_1\ne V\)。取 \(V_1\) 的一组基 \(u_1,\ldots,u_r\)。由于 \(V_1\ne\{0\}\)，有 \(r\ge 1\)。将这组基扩充为 \(V\) 的一组基
+\[
+u_1,\ldots,u_r,w_1,\ldots,w_s.
+\]
+由于 \(V_1\ne V\)，有 \(s\ge 1\)。令
+\[
+W=\operatorname{span}\{w_1,\ldots,w_s\},
+\]
+则 \(V=V_1\oplus W\)。再令
+\[
+W'=\operatorname{span}\{w_1+u_1,w_2,\ldots,w_s\}.
+\]
+向量组 \(u_1,\ldots,u_r,w_1+u_1,w_2,\ldots,w_s\) 线性无关：若
+\[
+\sum_{i=1}^r a_i u_i+b_1(w_1+u_1)+\sum_{j=2}^s b_jw_j=0,
+\]
+则整理得
+\[
+(a_1+b_1)u_1+\sum_{i=2}^r a_i u_i+b_1w_1+\sum_{j=2}^s b_jw_j=0.
+\]
+由 \(u_1,\ldots,u_r,w_1,\ldots,w_s\) 线性无关，得所有 \(a_i\) 和 \(b_j\) 均为零。该向量组含有 \(\dim V\) 个向量，故为 \(V\) 的一组基，因此 \(V=V_1\oplus W'\)。
+
+并且 \(W'\ne W\)：若 \(W'=W\)，则 \(w_1+u_1\in W\)，而 \(w_1\in W\)，所以 \(u_1\in W\)。这与 \(V_1\cap W=\{0\}\)、\(u_1\in V_1\) 且 \(u_1\ne0\) 矛盾。因此 \(W\) 与 \(W'\) 是两个不同的补空间，与题设矛盾。故 \(V_1=V\)。
+
+\item[第 7 题] 记 \(U=\sigma(V)\)，\(K=\sigma^{-1}(0)=\ker\sigma\)。设 \(r=\dim U\)、\(k=\dim K\)，则由秩-零化度公式，\(r+k=n\)。再设 \(d=\dim(U\cap K)\)。由子空间维数公式，
+\[
+\dim(U+K)=r+k-d=n-d.
+\]
+由于 \(d\leq r\) 且 \(d\leq k\)，有
+\[
+d\leq\min\{r,k\}\leq\frac{r+k}{2}=\frac n2.
+\]
+因此 \(\dim(U+K)=n-d\geq\frac n2\)，即得（1）。
+
+若 \(\dim(U+K)=\frac n2\)，则 \(d=\frac n2\)。由 \(d\leq r,k\) 及 \(r+k=n\)，得 \(r=k=d=\frac n2\)。于是 \(U\cap K\) 与 \(U,K\) 维数相同，故 \(U=U\cap K=K\)。反之，若 \(U=K\)，则 \(r=k\)，结合 \(r+k=n\) 得 \(r=k=\frac n2\)，从而 \(\dim(U+K)=\dim U=\frac n2\)。因此
+\[
+\dim(\sigma(V)+\sigma^{-1}(0))=\frac n2\quad\Longleftrightarrow\quad \sigma(V)=\sigma^{-1}(0).
+\]
+
+\item[第 8 题] 令 \(K=A^{-1}S\)。由 \(AS=SA\) 可得 \(A^{-1}S=SA^{-1}\)，而 \(A^{-1}\) 对称，因此
+\[
+K^T=(A^{-1}S)^T=S^T(A^{-1})^T=-SA^{-1}=-A^{-1}S=-K.
+\]
+故 \(K\) 为实反称矩阵。
+
+若 \((I-K)y=0\)，则 \(y=Ky\)。左乘 \(y^T\) 得 \(y^Ty=y^TKy\)。因 \(K^T=-K\)，实数 \(y^TKy\) 满足
+\[
+y^TKy=(y^TKy)^T=y^TK^Ty=-y^TKy,
+\]
+故 \(y^TKy=0\)，进而 \(y^Ty=0\)，所以 \(y=0\)。因此 \(I-K\) 可逆，且 \(A-S=A(I-K)\) 可逆。又因 \(I+K=(I-K)^T\)，故 \(I+K\) 也可逆。
+
+由于 \(A\) 与 \(K\) 可交换，且因此也与 \((I-K)^{-1}\) 可交换，令 \(Q=(A+S)(A-S)^{-1}\)，则
+\[
+Q=A(I+K)(I-K)^{-1}A^{-1}=(I+K)(I-K)^{-1}.
+\]
+于是
+\[
+Q^T=((I-K)^{-1})^T(I+K)^T=(I+K)^{-1}(I-K).
+\]
+矩阵 \(I+K\) 与 \(I-K\) 以及它们的逆彼此可交换，故
+\[
+Q^TQ=(I+K)^{-1}(I-K)(I+K)(I-K)^{-1}=I.
+\]
+所以 \((A+S)(A-S)^{-1}\) 是正交矩阵。
+
+\item[第 9 题] 设 \(A\) 的两两不同特征值为 \(\lambda_1,\ldots,\lambda_n\)，对应特征向量为 \(v_1,\ldots,v_n\)。不同特征值对应的特征向量线性无关，故这些向量构成一组基；并且每个特征子空间都是一维的。
+
+先设 \(AB=BA\)。若 \(Av=\lambda v\)，则
+\[
+A(Bv)=B(Av)=\lambda Bv.
+\]
+因此 \(Bv\) 属于 \(A\) 对应于 \(\lambda\) 的特征子空间。该子空间是一维的，故 \(Bv=\mu v\) 对某个数 \(\mu\) 成立（包括 \(Bv=0\) 的情形）。于是 \(v\) 是 \(B\) 的特征向量。
+
+反过来，若 \(A\) 的特征向量都是 \(B\) 的特征向量，则对每个基向量 \(v_i\)，存在 \(\mu_i\) 使得
+\[
+Av_i=\lambda_i v_i,\qquad Bv_i=\mu_i v_i.
+\]
+从而
+\[
+ABv_i=\mu_i\lambda_i v_i=\lambda_i\mu_i v_i=BAv_i.
+\]
+由于 \(v_1,\ldots,v_n\) 构成一组基，\(AB\) 与 \(BA\) 在这组基上的作用相同，所以 \(AB=BA\)。
+
+\item[第 10 题] 由题设，向量 \(v=x_1\alpha_1+x_2\alpha_2+x_3\alpha_3+x_4\alpha_4\) 在 \(\alpha_1,\ldots,\alpha_5\) 下的第五个坐标为零，且前四个坐标之和为零。因此
+\[
+W=\{v\in V:x_5=0,\ x_1+x_2+x_3+x_4=0\}.
+\]
+这是两个线性泛函的公共核，故为 \(V\) 的子空间。
+
+由 \(x_4=-x_1-x_2-x_3\)，任意 \(v\in W\) 可写为
+\[
+v=x_1(\alpha_1-\alpha_4)+x_2(\alpha_2-\alpha_4)+x_3(\alpha_3-\alpha_4).
+\]
+所以 \(W=\operatorname{span}\{\alpha_1-\alpha_4,\alpha_2-\alpha_4,\alpha_3-\alpha_4\}\)。这三个向量线性无关：若其线性组合为零，由 \(\alpha_1,\ldots,\alpha_5\) 线性无关，比较前四个基向量的系数即得组合系数全为零。因此
+\[
+\dim W=3,\qquad \{\alpha_1-\alpha_4,\alpha_2-\alpha_4,\alpha_3-\alpha_4\}
+\]
+是 \(W\) 的一组基。
+
+设 \(y=\sum_{i=1}^5 y_i\alpha_i\)。由于基为标准正交基，\(y\in W^\perp\) 当且仅当它与上述基向量正交，即
+\[
+y_1-y_4=0,\qquad y_2-y_4=0,\qquad y_3-y_4=0.
+\]
+因此 \(y_1=y_2=y_3=y_4=c\)，而 \(y_5=d\) 可任意取值。于是
+\[
+W^\perp=\operatorname{span}\{\alpha_1+\alpha_2+\alpha_3+\alpha_4,\alpha_5\}.
+\]
+\end{description}
+\end{document}

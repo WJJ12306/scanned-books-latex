@@ -1,0 +1,215 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知线性方程组
+\[
+\begin{cases}
+\lambda x_1+x_2+x_3=-3,\\
+x_1+\lambda x_2+x_3=-3,\\
+x_1+x_2+\lambda x_3=-3,
+\end{cases}
+\]
+当 \(\lambda\) 为何值时，方程组无解、有解？有解时求解。
+
+\item[第 2 题] 已知 \(A\) 为 \(n\) 阶方阵。
+\begin{enumerate}
+\item 若 \(r(A)=1\)，证明：\(A\) 可以写作
+\[
+\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix}(b_1\ b_2\ \cdots\ b_n).
+\]
+\item 若 \(r(A)=1\)，证明：存在常数 \(k\)，使得 \(A^2=kA\)。
+\item 若 \(r(A)=1\)，且存在 \(m\ge2\) 满足 \(A^m=O\)，证明：\(A^2=O\)。
+\end{enumerate}
+
+\item[第 3 题] 已知
+\[
+A=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}
+\]
+为对称矩阵，\(A_{11}\) 为方阵。证明下面几个条件等价：
+\begin{enumerate}
+\item[(i)] \(A\) 为正定矩阵；
+\item[(ii)] \(A_{11}\) 和 \(A_{22}-A_{21}A_{11}^{-1}A_{12}\) 为正定矩阵；
+\item[(iii)] \(A_{22}\) 和 \(A_{11}-A_{12}A_{22}^{-1}A_{21}\) 为正定矩阵。
+\end{enumerate}
+
+\item[第 4 题] 已知实矩阵
+\[
+A=\begin{pmatrix}
+a&-b&0&0&0&0\\
+b&a&1&0&0&0\\
+0&0&a&-b&0&0\\
+0&0&b&a&1&0\\
+0&0&0&0&a&-b\\
+0&0&0&0&b&a
+\end{pmatrix},
+\]
+其中 \(b\ne0\)。求 \(A\) 的不变因子、初等因子以及若尔当标准形。
+
+\item[第 5 题] 在欧氏空间 \(V\) 中，\(\alpha\) 为非零向量，向量组 \(\alpha_1,\alpha_2,\ldots,\alpha_m\in V\)，满足
+\[
+(\alpha,\alpha_i)>0\quad(i=1,2,\ldots,m),\qquad (\alpha_i,\alpha_j)\le0\quad(i,j=1,2,\ldots,m;\ i\ne j).
+\]
+证明：\(\alpha_1,\alpha_2,\ldots,\alpha_m\) 线性无关。
+
+\item[第 6 题] 设 \(\alpha_1,\alpha_2,\ldots,\alpha_n\) 为线性空间 \(V\) 的一组基，\(V\) 上的线性变换 \(\sigma\) 满足
+\[
+\sigma(\alpha_i)=\alpha_{i+1}\quad(i=1,2,\ldots,n-1),\qquad \sigma(\alpha_n)=0.
+\]
+\begin{enumerate}
+\item 求 \(\sigma\) 在基 \(\alpha_1,\alpha_2,\ldots,\alpha_n\) 下的矩阵。
+\item 证明：\(\sigma^n=0,\ \sigma^{n-1}\ne0\)，这里 0 为零变换。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(M=(\lambda-1)I+J\)，其中 \(J\) 是所有元素均为 1 的 \(3\) 阶矩阵。矩阵 \(J\) 在向量 \((1,1,1)^T\) 张成的子空间上特征值为 3，在分量和为 0 的子空间上特征值为 0。因此，\(M\) 的特征值为 \(\lambda+2\)（对应 \((1,1,1)^T\)）以及 \(\lambda-1\)（重数为 2）。
+
+当 \(\lambda\ne 1,-2\) 时，\(M\) 可逆，方程组有唯一解。方程组及其解在变量置换下对称，唯一解必满足 \(x_1=x_2=x_3=c\)。代入任一方程得 \((\lambda+2)c=-3\)，所以
+\[
+(x_1,x_2,x_3)^T=\left(-\frac{3}{\lambda+2},-\frac{3}{\lambda+2},-\frac{3}{\lambda+2}\right)^T.
+\]
+
+当 \(\lambda=1\) 时，三个方程都化为 \(x_1+x_2+x_3=-3\)，故有无穷多解：
+\[
+(x_1,x_2,x_3)^T=(-3,0,0)^T+s(1,-1,0)^T+t(1,0,-1)^T,\qquad s,t\in\mathbb R.
+\]
+
+当 \(\lambda=-2\) 时，系数矩阵各列的元素和均为 0，因而任意向量 \(Mx\) 的分量和为 0；但右端向量 \((-3,-3,-3)^T\) 的分量和为 \(-9\)，所以方程组无解。
+
+综上：\(\lambda=-2\) 时无解；\(\lambda=1\) 时有无穷多解；\(\lambda\ne1,-2\) 时有唯一解，解如上。
+
+\item[第 2 题] 1. 因为 \(r(A)=1\)，矩阵 \(A\) 的列空间是一维的。取其一个非零列向量 \(u=(a_1,a_2,\ldots,a_n)^T\) 作为基，则 \(A\) 的每一列都是 \(u\) 的数倍。设各列分别为 \(b_1u,b_2u,\ldots,b_nu\)，则
+\[
+A=u(b_1\ b_2\ \cdots\ b_n)
+=\begin{pmatrix}a_1\\a_2\\\vdots\\a_n\end{pmatrix}(b_1\ b_2\ \cdots\ b_n).
+\]
+
+
+2. 由第 1 问，写成 \(A=uv^T\)，其中 \(u\ne0\)、\(v\ne0\)。于是
+\[
+A^2=(uv^T)(uv^T)=u(v^Tu)v^T=(v^Tu)A.
+\]
+令 \(k=v^Tu\)，便有 \(A^2=kA\)。
+
+
+3. 由第 2 问，存在常数 \(k\) 使得 \(A^2=kA\)。对 \(p\ge1\) 归纳可得
+\[
+A^p=k^{p-1}A.
+\]
+特别地，题设给出的 \(m\ge2\) 满足 \(A^m=O\)，故 \(k^{m-1}A=O\)。又因 \(r(A)=1\)，所以 \(A\ne O\)，从而 \(k^{m-1}=0\)，即 \(k=0\)。因此 \(A^2=kA=O\)。
+
+\item[第 3 题] 令
+\[
+S_1=A_{22}-A_{21}A_{11}^{-1}A_{12},\qquad
+S_2=A_{11}-A_{12}A_{22}^{-1}A_{21}.
+\]
+由于 \(A\) 对称，分块对称，且对任意列向量 \(x,y\)，有
+\[
+\begin{pmatrix}x\\y\end{pmatrix}^{T}
+A\begin{pmatrix}x\\y\end{pmatrix}
+=(x+A_{11}^{-1}A_{12}y)^TA_{11}(x+A_{11}^{-1}A_{12}y)+y^TS_1y.
+\]
+若 (i) 成立，则主子矩阵 \(A_{11}\) 正定。对任意非零 \(y\)，取 \(x=-A_{11}^{-1}A_{12}y\)，上式表明 \(y^TS_1y>0\)，故 \(S_1\) 正定。因此 (i) 推出 (ii)。反之，若 (ii) 成立，上式右边对任意非零 \((x,y)^T\) 都为正：当 \(y\ne0\) 时第二项为正；当 \(y=0\) 且 \(x\ne0\) 时第一项为正。因此 \(A\) 正定，(ii) 推出 (i)。
+
+同理，按 \(A_{22}\) 配方可得
+\[
+\begin{pmatrix}x\\y\end{pmatrix}^{T}
+A\begin{pmatrix}x\\y\end{pmatrix}
+=(y+A_{22}^{-1}A_{21}x)^TA_{22}(y+A_{22}^{-1}A_{21}x)+x^TS_2x.
+\]
+若 (i) 成立，则主子矩阵 \(A_{22}\) 正定；对任意非零 \(x\)，取 \(y=-A_{22}^{-1}A_{21}x\)，得到 \(x^TS_2x>0\)，所以 \(S_2\) 正定，(i) 推出 (iii)。反过来，若 (iii) 成立，上式右边对任意非零 \((x,y)^T\) 为正：当 \(x\ne0\) 时第二项为正；当 \(x=0\) 且 \(y\ne0\) 时第一项为正。因此 \(A\) 正定，(iii) 推出 (i)。
+
+故 (i)、(ii)、(iii) 两两等价。
+
+\item[第 4 题] 令
+\[
+p(\lambda)=(\lambda-a)^2+b^2,
+\qquad
+C=\begin{pmatrix}a&-b\\b&a\end{pmatrix},
+\qquad
+F=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+将 \(A\) 看成由 \(2\times2\) 分块组成的上三角分块矩阵：对角分块均为 \(C\)，相邻上方分块均为 \(F\)。因此
+\[
+\chi_A(\lambda)=\det(\lambda I_2-C)^3=p(\lambda)^3.
+\]
+又因 \(C-aI_2=\begin{pmatrix}0&-b\\b&0\end{pmatrix}\)，直接计算 \(p(A)=(A-aI)^2+b^2I\)。其对角分块为零，相邻上方分块为
+\[
+(C-aI_2)F+F(C-aI_2)=-bI_2,
+\]
+第二上方分块为 \(F^2=0\)。所以 \(p(A)\) 的两个相邻上方分块均为 \(-bI_2\)，而其余分块为零；从而 \(p(A)^3=0\)，但因 \(b\ne0\)，\(p(A)^2\ne0\)。由于 \(p\) 在实数域上不可约，最小多项式为
+\[
+m_A(\lambda)=p(\lambda)^3.
+\]
+特征多项式与最小多项式相同，因此唯一的非单位不变因子为
+\[
+d(\lambda)=p(\lambda)^3=((\lambda-a)^2+b^2)^3.
+\]
+若采用列出六个不变因子的约定，则为 \(1,1,1,1,1,p(\lambda)^3\)。
+
+实数域上的初等因子为 \(p(\lambda)^3=((\lambda-a)^2+b^2)^3\)。在复数域上，\(p(\lambda)=(\lambda-a-bi)(\lambda-a+bi)\)，故初等因子为 \((\lambda-a-bi)^3\) 与 \((\lambda-a+bi)^3\)。因此复数域上的若尔当标准形为
+\[
+J_3(a+bi)\oplus J_3(a-bi).
+\]
+
+\item[第 5 题] 设存在非平凡线性关系
+\[
+\sum_{i=1}^m c_i\alpha_i=0.
+\]
+若所有非零的 \(c_i\) 同号，与 \(\alpha\) 作内积便有
+\[
+\sum_{i=1}^m c_i(\alpha,\alpha_i)=0,
+\]
+但每个 \((\alpha,\alpha_i)>0\)，故左侧不可能为零。因此正系数和负系数都存在。令
+\[
+P=\{i:c_i>0\},\qquad N=\{j:c_j<0\},\qquad
+u=\sum_{i\in P}c_i\alpha_i=\sum_{j\in N}(-c_j)\alpha_j.
+\]
+于是
+\[
+(\nu,\nu)=\sum_{i\in P}\sum_{j\in N}c_i(-c_j)(\alpha_i,\alpha_j)\le 0,
+\]
+因为 \(P\) 与 \(N\) 不相交，且各系数因子为正，而对不同下标有 \((\alpha_i,\alpha_j)\le0\)。欧氏空间内积正定，故 \((\nu,\nu)\ge0\)，从而 \(\nu=0\)。然而
+\[
+(\alpha,\nu)=\sum_{i\in P}c_i(\alpha,\alpha_i)>0,
+\]
+与 \(\nu=0\) 矛盾。因此不存在非平凡线性关系，\(\alpha_1,\alpha_2,\ldots,\alpha_m\) 线性无关。
+
+\item[第 6 题] 1. 线性变换矩阵的第 \(j\) 列，是 \(\sigma(\alpha_j)\) 在给定基 \(\alpha_1,\ldots,\alpha_n\) 下的坐标列。由题设，前 \(n-1\) 列依次为 \(e_2,e_3,\ldots,e_n\)，最后一列为零，因此
+\[
+[\sigma]_{(\alpha_1,\ldots,\alpha_n)}=
+\begin{pmatrix}
+0&0&0&\cdots&0\\
+1&0&0&\cdots&0\\
+0&1&0&\cdots&0\\
+\vdots&\vdots&\ddots&\ddots&\vdots\\
+0&0&\cdots&1&0
+\end{pmatrix}.
+\]
+
+
+2. 对每个基向量反复应用 \(\sigma\)，得到
+\[
+\sigma^k(\alpha_i)=
+\begin{cases}
+\alpha_{i+k},&i+k\le n,\\
+0,&i+k>n.
+\end{cases}
+\]
+取 \(k=n\)，对所有 \(i=1,\ldots,n\) 都有 \(i+n>n\)，所以 \(\sigma^n(\alpha_i)=0\)。线性变换在一组基上的取值确定该变换，故 \(\sigma^n=0\)。另一方面，\(\sigma^{n-1}(\alpha_1)=\alpha_n\ne0\)，因此 \(\sigma^{n-1}\ne0\)。
+\end{description}
+\end{document}

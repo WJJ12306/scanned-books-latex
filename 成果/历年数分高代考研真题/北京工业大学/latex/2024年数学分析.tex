@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京工业大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、用致密性定理（有界数列必有收敛子列）证明闭区间连续函数可以达到最大值。
+
+\item[第 2 题] 二、$z=(x,y)$ 是方程 $x+y+z=e^z$ 确定的隐函数，求 $\dfrac{\partial^2z}{\partial x\partial y}$。
+
+\item[第 3 题] 三、求曲线积分 $I=\displaystyle\int_L\frac{y\,dx-x\,dy}{x^2+y^2}$。其中 $L$ 是椭圆 $\dfrac{x^2}{4}+\dfrac{y^2}{9}=1$ 从 $(2,0)$ 逆时针到 $(-2,0)$ 的一段曲线。
+
+\item[第 4 题] 四、用定积分求极限 $\displaystyle\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k}\sin\frac{k}{n}$。
+
+\item[第 5 题] 五、已知 $f(x,y)$ 在区域 $D=\{(x,y)\mid a\le x<+\infty,\ c\le y\le d\}$ 内连续，且无穷积分 $\varphi(y)=\displaystyle\int_a^{+\infty}f(x,y)\,dx$ 在 $[c,d]$ 上一致收敛，试证明 $\varphi(y)$ 在 $[c,d]$ 上连续。
+
+\item[第 6 题] 六、计算 $I=\displaystyle\int_0^{+\infty}\frac{e^{-x}\sin ax}{x}\,dx$。
+
+\item[第 7 题] 七、证明广义积分 $\displaystyle\int_1^{+\infty}\frac{\sin x}{x^p}\cos\frac1x\,dx$ 在 $p>1$ 时绝对收敛，在 $0<p\le1$ 时条件收敛。
+
+\item[第 8 题] 八、计算 $\displaystyle\oint_C(y^2-z^2)\,dx+(z^2-x^2)\,dy+(x^2-y^2)\,dz$。其中 $C:\begin{cases}x^2+y^2+z^2=1,\\x+y+z=1,\end{cases}$ 的方向和 $x+y+z=1$ 的法方向 $\vec n=(1,1,1)$ 构成右手螺旋。
+
+\item[第 9 题] 九、计算 $I=\displaystyle\int_0^{1/2}dx\int_x^{1-x}\sqrt{y^2-x^2}\,dy$。
+
+\item[第 10 题] 十、已知 $f(x)$ 在 $[0,1]$ 上存在连续导函数，$d_n=\displaystyle\int_0^1f(x)\,dx-\frac1n\sum_{k=1}^nf\left(\frac{k-1}{n}\right)$。证明：$\displaystyle\lim_{n\to\infty}nd_n=\frac12[f(1)-f(0)]$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $f$ 在闭区间 $[a,b]$ 上连续。先证 $f$ 在 $[a,b]$ 上有界。若无上界，则对每个正整数 $n$，存在 $x_n\in[a,b]$ 使 $f(x_n)>n$。由致密性定理，存在收敛子列 $x_{n_k}\to x_0\in[a,b]$。由连续性，$f(x_{n_k})\to f(x_0)$，但 $f(x_{n_k})>n_k\to+\infty$，矛盾。因此 $f$ 有上界。令 $M=\sup_{x\in[a,b]}f(x)$，取 $x_n\in[a,b]$ 使 $M-1/n<f(x_n)\le M$。由致密性定理取收敛子列 $x_{n_k}\to\xi\in[a,b]$。连续性给出 $f(x_{n_k})\to f(\xi)$，而夹逼得 $f(x_{n_k})\to M$，故 $f(\xi)=M$，即 $f$ 在 $[a,b]$ 上达到最大值。
+
+\item[第 2 题] 按解析版注记，题面中的“$z=(x,y)$”按隐函数记号理解为 $z=z(x,y)$。记 $F(x,y,z)=x+y+z-e^z$。在 $F_z=1-e^z\ne0$ 的点，隐函数定理适用。对方程分别关于 $x,y$ 求偏导，得 $z_x=z_y=(e^z-1)^{-1}$。再对 $z_x$ 关于 $y$ 求偏导：$z_{xy}=-(e^z-1)^{-2}e^z z_y=-\dfrac{e^z}{(e^z-1)^3}$。
+
+\item[第 3 题] 取参数方程 $x=2\cos t,\ y=3\sin t$，$0\le t\le\pi$。则 $dx=-2\sin t\,dt$，$dy=3\cos t\,dt$，故 $y\,dx-x\,dy=-6\,dt$，且 $x^2+y^2=4\cos^2t+9\sin^2t$。因此 $I=-6\int_0^\pi\frac{dt}{4\cos^2t+9\sin^2t}$。由对称性及令 $u=\tan t$，有 $\int_0^\pi\frac{dt}{4\cos^2t+9\sin^2t}=2\int_0^{\pi/2}\frac{dt}{4\cos^2t+9\sin^2t}=2\int_0^{+\infty}\frac{du}{4+9u^2}=\frac{\pi}{6}$。所以 $I=-\pi$。
+
+\item[第 4 题] 将和式写为 $\frac1n\sum_{k=1}^n\dfrac{\sin(k/n)}{1+k/n^2}$。由于 $1\le k\le n$，有 $0\le k/n^2\le1/n$，且 $|\sin(k/n)|\le1$，故与 $\frac1n\sum_{k=1}^n\sin(k/n)$ 的差的绝对值不超过 $1/n$，趋于 $0$。后者是 $\sin x$ 在 $[0,1]$ 上的黎曼和，极限为 $\int_0^1\sin x\,dx=1-\cos1$。
+
+\item[第 5 题] 任取 $y_0\in[c,d]$。由一致收敛的 Cauchy 准则，对任意 $\varepsilon>0$，存在 $A>a$，使所有 $y\in[c,d]$ 的尾积分绝对值均不超过 $\varepsilon/3$。于是 $|\varphi(y)-\varphi(y_0)|\le\left|\int_a^A(f(x,y)-f(x,y_0))\,dx\right|+2\varepsilon/3$。$f$ 在紧矩形 $[a,A]\times[c,d]$ 上一致连续，故当 $|y-y_0|$ 充分小时，有限段积分项小于 $\varepsilon/3$。因此 $|\varphi(y)-\varphi(y_0)|<\varepsilon$，从而 $\varphi$ 在 $y_0$ 连续；$y_0$ 任意，结论成立。
+
+\item[第 6 题] 令 $I(a)=\int_0^{+\infty}\frac{e^{-x}\sin ax}{x}\,dx$。对参数求导得 $I'(a)=\int_0^{+\infty}e^{-x}\cos ax\,dx=\operatorname{Re}\int_0^{+\infty}e^{-(1-ia)x}\,dx=\frac1{1+a^2}$。又 $I(0)=0$，故 $I(a)=\int_0^a\frac{dt}{1+t^2}=\arctan a$。
+
+\item[第 7 题] 当 $x\ge1$ 时，$|\cos(1/x)|\le1$，故被积函数绝对值不超过 $1/x^p$；$p>1$ 时由比较判别法绝对收敛。设 $0<p\le1$，令 $g(x)=x^{-p}\cos(1/x)$，则 $g(x)\to0$，且 $|g'(x)|\le px^{-p-1}+x^{-p-2}$，其在 $[1,+\infty)$ 可积，故 $g$ 有界变差。又 $\int_1^R\sin x\,dx=\cos1-\cos R$ 有界，故由 Dirichlet 判别法，原积分收敛。另一方面，$x\ge1$ 时 $\cos(1/x)\ge\cos1>0$。在互不相交区间 $J_m=[m\pi+\pi/6,m\pi+5\pi/6]$（$m=1,2,\ldots$）上，$|\sin x|\ge1/2$，且 $x\le(m+1)\pi$，从而 $\int_{J_m}|\sin x|x^{-p}\,dx\ge\pi/[3((m+1)\pi)^p]$。当 $0<p\le1$ 时相应级数发散，因此绝对值积分发散，原积分不绝对收敛。
+
+\item[第 8 题] 令 $\mathbf F=(y^2-z^2,z^2-x^2,x^2-y^2)$。由 Stokes 公式，取平面 $x+y+z=1$ 内由 $C$ 围成的圆盘，单位法向量为 $(1,1,1)/\sqrt3$。计算得 $\nabla\times\mathbf F=(-2y-2z,-2z-2x,-2x-2y)$，在该平面上 $(\nabla\times\mathbf F)\cdot\mathbf N=-4/\sqrt3$。圆盘到原点的距离为 $1/\sqrt3$，半径为 $\sqrt{2/3}$，面积为 $2\pi/3$。故积分为 $-\frac4{\sqrt3}\cdot\frac{2\pi}{3}=-\frac{8\pi}{3\sqrt3}$。
+
+\item[第 9 题] 令 $u=y-x$，$v=y+x$，则 $x=(v-u)/2$，$y=(u+v)/2$，雅可比绝对值为 $1/2$。区域变为 $0\le u\le v\le1$，且 $\sqrt{y^2-x^2}=\sqrt{uv}$。于是 $I=\frac12\int_0^1dv\int_0^v\sqrt{uv}\,du=\frac12\int_0^1\frac23v^2\,dv=\frac19$。
+
+\item[第 10 题] 记 $x_k=k/n$。则 $d_n=\sum_{k=1}^n\int_{x_{k-1}}^{x_k}(f(x)-f(x_{k-1}))\,dx$。令 $\omega_n=\sup_{s,t\in[0,1],\ |s-t|\le1/n}|f'(s)-f'(t)|$，由 $f'$ 一致连续知 $\omega_n\to0$。在每个小区间作一阶展开并估计余项，可得 $d_n=\frac1{2n^2}\sum_{k=1}^nf'(x_{k-1})+R_n$，其中 $|R_n|\le\omega_n/(2n)$。因此 $nd_n=\frac12\left(\frac1n\sum_{k=1}^nf'(x_{k-1})\right)+nR_n$，且 $nR_n\to0$。黎曼和趋于 $\int_0^1f'(x)\,dx=f(1)-f(0)$，故所求极限为 $\frac12[f(1)-f(0)]$。
+\end{description}
+\end{document}

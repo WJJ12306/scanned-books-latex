@@ -1,0 +1,134 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中南大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （16 分）已知 \(a_1,a_2,\ldots,a_n\) 是互异的整数，证明：\[h(x)=(x-a_1)^2(x-a_2)^2\cdots(x-a_n)^2+1\] 在有理数域 \(\mathbb{Q}\) 上不可约。
+
+\item[第 2 题] （16 分）设 \(n\ge2\)，且 \(a_i\ne0\)（\(i=1,2,\ldots,n\)），计算行列式 \[|A|=\begin{vmatrix}0&a_1+a_2&\cdots&a_1+a_n\\a_2+a_1&0&\cdots&a_2+a_n\\\vdots&\vdots&\ddots&\vdots\\a_n+a_1&a_n+a_2&\cdots&0\end{vmatrix}.\]
+
+\item[第 3 题] （16 分）设 \(a_1,a_2,\ldots,a_n\) 为 \(n\)（\(n\ge4\)）个互异的实数，求下列齐次线性方程组的通解：\[\sum_{i=1}^n a_i^k x_i=0,\qquad k=0,1,\ldots,n-3,\]其中 \(k=0\) 的方程为 \(\sum_{i=1}^n x_i=0\)。
+
+\item[第 4 题] （16 分）已知整数 \(n\ge 3\)，实数 \(x_1,x_2,\ldots,x_n\) 满足 \(x_1+x_2+\cdots+x_n=0\)，\(x_1^2+x_2^2+\cdots+x_n^2=1\)。证明：\[x_1x_2+x_2x_3+\cdots+x_{n-1}x_n+x_nx_1\le \cos\frac{2\pi}{n}.\]
+
+\item[第 5 题] （16 分）设 \(A\) 是 \(m\times n\) 复矩阵，\(B\) 和 \(C\) 分别为 \(n\) 级和 \(m\) 级复矩阵，方阵 \(B,C\) 没有公共的特征值，而且 \(AB=CA\)，证明：\(A=O\)。
+
+\item[第 6 题] （18 分）设 \(A,B\) 为 \(n\) 阶复方阵，\(f_A(\lambda),f_B(\lambda)\) 分别为 \(A,B\) 的特征多项式，证明：\(\text{(1) }f_A(B)\) 可逆的充分必要条件为 \((f_A(\lambda),f_B(\lambda))=1\)；\(\text{(2)}\) 矩阵方程 \(AX-XB=O\)（\(X\in\mathbb{C}^{n\times n}\)）有非零解的充分必要条件为 \((f_A(\lambda),f_B(\lambda))\ne1\)。
+
+\item[第 7 题] （16 分）设 \(V\) 是复数域 \(\mathbb{C}\) 上的 \(n\) 维线性空间，\(f_i:V\to\mathbb{C}\)（\(i=1,2\)）是非零线性函数，且不存在常数 \(c\) 使得 \(f_1=cf_2\)。证明：任意的 \(\alpha\in V\) 都可表示为 \(\alpha=\alpha_1+\alpha_2\)，使得 \(f_1(\alpha)=f_1(\alpha_2)\)，\(f_2(\alpha)=f_2(\alpha_1)\)。
+
+\item[第 8 题] （20 分）设 \(\sigma,\tau\) 是数域 \(P\) 上的线性空间 \(V\) 上的线性变换，且 \(\sigma^2=\sigma\)。证明：(1) \(\ker\sigma=\{a-\sigma(a)\mid a\in V\}\)；(2) 线性空间 \(V\) 是否可以表示为 \(\ker\sigma\) 与 \(\operatorname{Im}\sigma\) 的直和？若成立，请给出证明；若不成立，请举出反例；(3) 请给出 \(\ker\sigma\) 与 \(\operatorname{Im}\sigma\) 为 \(\tau\)-子空间的充分必要条件，并证明。
+
+\item[第 9 题] （16 分）已知 \(A\) 是一个 \(n\) 级正定矩阵，证明：存在唯一的正定矩阵 \(G\)，满足 \(A=G^2\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(g(x)=\prod_{i=1}^n(x-a_i)\)，则 \(h(x)=g(x)^2+1\)。反设 \(h\) 在 \(\mathbb{Q}[x]\) 上可约。由 Gauss 引理，存在首一非常数多项式 \(u,v\in\mathbb{Z}[x]\)，使得 \(h=uv\)。对任意实数 \(x\)，有 \(h(x)=g(x)^2+1>0\)，故 \(u,v\) 都没有实根；又因它们首一，二者在实轴上恒正，且次数均为偶数。对每个 \(i\)，\(u(a_i)v(a_i)=h(a_i)=1\)。因 \(u(a_i),v(a_i)\) 是正整数，必有 \(u(a_i)=v(a_i)=1\)。
+
+不妨取次数较小的因子为 \(u\)，于是 \(\deg u\le n\)。多项式 \(u(x)-1\) 在互异的 \(a_1,\ldots,a_n\) 处均为零。若 \(\deg u<n\)，则 \(u-1\) 有 \(n\) 个互异根而次数小于 \(n\)，只能恒为零，与 \(u\) 非常数矛盾。若 \(\deg u=n\)，则 \(u-1\) 是首一的 \(n\) 次多项式，且有这些根，因此 \(u-1=g\)，即 \(u=g+1\)。此时 \(\deg v=n\)，同理由 \(v(a_i)=1\) 得 \(v=g+1\)。于是 \(h=(g+1)^2\)，这与 \(h=g^2+1\) 矛盾。故 \(h(x)\) 在 \(\mathbb{Q}[x]\) 上不可约。
+
+\item[第 2 题] 令 \(S_1=\sum_{i=1}^n a_i\)，\(S_{-1}=\sum_{i=1}^n\frac1{a_i}\)，并记 \(a=(a_1,\ldots,a_n)^T\)、\(\mathbf 1=(1,\ldots,1)^T\)。原矩阵可写为
+\[
+A=a\mathbf 1^T+\mathbf 1a^T-2\operatorname{diag}(a_1,\ldots,a_n)=D+UV^T,
+\]
+其中 \(D=-2\operatorname{diag}(a_1,\ldots,a_n)\)，\(U=(a,\mathbf 1)\)，\(V=(\mathbf 1,a)\)。由 \(a_i\ne0\)，\(D\) 可逆；且
+\[
+\det D=(-2)^n\prod_{i=1}^n a_i,\qquad V^TD^{-1}U=\begin{pmatrix}-n/2&-S_{-1}/2\\-S_1/2&-n/2\end{pmatrix}.
+\]
+应用矩阵行列式引理，
+\[
+\begin{aligned}
+\det A&=\det D\det(I_2+V^TD^{-1}U)\\
+&=(-2)^n\left(\prod_{i=1}^n a_i\right)\left[\left(1-\frac n2\right)^2-\frac{S_1S_{-1}}4\right]\\
+&=(-2)^{n-2}\left(\prod_{i=1}^n a_i\right)\left[(n-2)^2-\left(\sum_{i=1}^n a_i\right)\left(\sum_{i=1}^n\frac1{a_i}\right)\right].
+\end{aligned}
+\]
+
+\item[第 3 题] 令 \(w_i=\displaystyle\frac{1}{\prod_{j\ne i}(a_i-a_j)}\)。设 \(P(x)=\prod_{i=1}^n(x-a_i)\)，则 \(P'(a_i)=\prod_{j\ne i}(a_i-a_j)\)，故 \(w_i=1/P'(a_i)\)。由 Lagrange 插值公式，对任意次数不超过 \(n-1\) 的多项式 \(q\)，有
+\[
+q(x)=\sum_{i=1}^n q(a_i)\frac{P(x)}{(x-a_i)P'(a_i)}.
+\]
+比较两边 \(x^{n-1}\) 项的系数，得到 \(q\) 的 \(x^{n-1}\) 项系数为 \(\sum_{i=1}^n q(a_i)w_i\)。取 \(q(x)=x^k\)，其中 \(0\le k\le n-2\)，可得
+\[
+\sum_{i=1}^n a_i^k w_i=0.
+\]
+因此向量 \((w_1,\ldots,w_n)^T\) 是方程组的解；又对 \(0\le k\le n-3\)，\(\sum_{i=1}^n a_i^k(a_iw_i)=\sum_{i=1}^n a_i^{k+1}w_i=0\)，所以 \((a_1w_1,\ldots,a_nw_n)^T\) 也是解。这两个解线性无关：若 \(s w_i+t a_iw_i=0\) 对每个 \(i\) 成立，则因 \(w_i\ne0\)，有 \(s+t a_i=0\) 对每个 \(i\) 成立；至少两个 \(a_i\) 不同，故 \(s=t=0\)。
+
+系数矩阵有 \(n-2\) 行。取前 \(n-2\) 列构成的方阵，其行列式为 Vandermonde 行列式
+\[
+\prod_{1\le i<j\le n-2}(a_j-a_i)\ne0,
+\]
+故系数矩阵秩为 \(n-2\)，解空间维数为 \(2\)。上述两个线性无关解构成解空间的一组基，因此通解为
+\[
+x_i=\frac{s+t a_i}{\prod_{j\ne i}(a_i-a_j)},\qquad i=1,2,\ldots,n,\quad s,t\in\mathbb R.
+\]
+
+\item[第 4 题] 令 \(x=(x_1,x_2,\ldots,x_n)^T\)，并取实对称循环矩阵 \(M\)，其在循环相邻位置的元素为 \(1/2\)，其余元素为 \(0\)。则
+\[x^TMx=x_1x_2+x_2x_3+\cdots+x_{n-1}x_n+x_nx_1.\]
+令 \(\omega=e^{2\pi i/n}\)。矩阵 \(M\) 的 Fourier 特征向量 \(v_k=(1,\omega^k,\omega^{2k},\ldots,\omega^{(n-1)k})^T\) 对应特征值
+\[\frac12(\omega^k+\omega^{-k})=\cos\frac{2\pi k}{n},\qquad k=0,1,\ldots,n-1.\]
+其中 \(k=0\) 的特征向量为 \((1,1,\ldots,1)^T\)，特征值为 \(1\)。由 \(x_1+\cdots+x_n=0\)，向量 \(x\) 与该特征向量正交。因此在其正交补上，\(M\) 的最大特征值为
+\[\max_{1\le k\le n-1}\cos\frac{2\pi k}{n}=\cos\frac{2\pi}{n}.\]
+又 \(x^Tx=1\)，由 Rayleigh 商估计，
+\[x^TMx\le \cos\frac{2\pi}{n}\,x^Tx=\cos\frac{2\pi}{n},\]
+即得所证。
+
+\item[第 5 题] 设 \(f_B(x)=\det(xI_n-B)\) 为 \(B\) 的特征多项式。由 \(AB=CA\) 归纳可得对每个整数 \(k\ge 0\)，\(AB^k=C^kA\)，因而对任意多项式 \(p\)，有 \(Ap(B)=p(C)A\)。取 \(p=f_B\)，由 Cayley–Hamilton 定理，\(f_B(B)=O\)，故 \(f_B(C)A=Af_B(B)=O\)。由于 \(B,C\) 没有公共特征值，\(C\) 的每个特征值 \(\lambda\) 都不是 \(B\) 的特征值，所以 \(f_B(\lambda)\ne0\)。因此 \(f_B(C)\) 的所有特征值均非零，故 \(f_B(C)\) 可逆。由 \(f_B(C)A=O\) 得 \(A=O\)。
+
+\item[第 6 题] (1) 因为 \(B\) 是复矩阵，可相似于上三角矩阵，其对角元为 \(B\) 的特征值（按代数重数计）。因此 \(f_A(B)\) 相似于一个对角元为 \(f_A(\mu)\) 的上三角矩阵，其中 \(\mu\) 遍历 \(B\) 的特征值。故 \(f_A(B)\) 可逆，当且仅当 \(f_A(\mu)\ne0\) 对每个 \(B\) 的特征值 \(\mu\) 成立，也就是 \(A,B\) 没有公共特征值。两个复系数多项式没有公共根，当且仅当它们的最大公因式为 \(1\)。所以 \(f_A(B)\) 可逆，当且仅当 \((f_A(\lambda),f_B(\lambda))=1\)。
+
+
+(2) 若 \((f_A(\lambda),f_B(\lambda))=1\)，由 (1) 知 \(f_A(B)\) 可逆。若 \(AX=XB\)，则对任意多项式 \(p\) 都有 \(p(A)X=Xp(B)\)。取 \(p=f_A\)，由 Cayley–Hamilton 定理，\(f_A(A)=O\)，于是 \(Xf_A(B)=O\)。因 \(f_A(B)\) 可逆，必有 \(X=O\)，故此时无非零解。
+
+反之，若 \((f_A(\lambda),f_B(\lambda))\ne1\)，则二者有公共根 \(\lambda\)。取非零列向量 \(u,v\)，使 \(Au=\lambda u\)、\(B^Tv=\lambda v\)（后一向量存在，因为 \(B^T\) 与 \(B\) 有相同特征多项式）。令 \(X=uv^T\)，则 \(X\ne O\)，并且 \(AX=\lambda uv^T=XB\)。因此矩阵方程有非零解。综上，\(AX-XB=O\) 有非零解，当且仅当 \((f_A(\lambda),f_B(\lambda))\ne1\)。
+
+\item[第 7 题] 先证明限制线性函数 \(f_2|_{\ker f_1}:\ker f_1\to\mathbb{C}\) 非零。若它为零，则 \(\ker f_1\subseteq\ker f_2\)。由于 \(f_1,f_2\) 均非零，它们的核都是余维为 1 的子空间，故此时 \(\ker f_1=\ker f_2\)，从而 \(f_1,f_2\) 成比例，与题设矛盾。
+
+因此 \(f_2|_{\ker f_1}\) 是非零线性函数，值域为 \(\mathbb{C}\)。对任意 \(\alpha\in V\)，可取 \(\alpha_1\in\ker f_1\)，使得 \(f_2(\alpha_1)=f_2(\alpha)\)。令 \(\alpha_2=\alpha-\alpha_1\)，则 \(\alpha=\alpha_1+\alpha_2\)，并且
+\[
+f_1(\alpha_2)=f_1(\alpha)-f_1(\alpha_1)=f_1(\alpha),
+\qquad f_2(\alpha_1)=f_2(\alpha).
+\]
+故所求分解存在。
+
+\item[第 8 题] (1) 任取 \(a\in V\)。由 \(\sigma^2=\sigma\)，有 \(\sigma(a-\sigma(a))=\sigma(a)-\sigma^2(a)=0\)，故 \(a-\sigma(a)\in\ker\sigma\)。反过来，若 \(x\in\ker\sigma\)，则 \(\sigma(x)=0\)，所以取 \(a=x\) 可得 \(x=a-\sigma(a)\)。因此 \(\ker\sigma=\{a-\sigma(a)\mid a\in V\}\)。
+
+
+(2) 对任意 \(v\in V\)，有 \(v=\sigma(v)+(v-\sigma(v))\)。其中 \(\sigma(v)\in\operatorname{Im}\sigma\)，且由 (1)，\(v-\sigma(v)\in\ker\sigma\)，故 \(V=\ker\sigma+\operatorname{Im}\sigma\)。若 \(x\in\ker\sigma\cap\operatorname{Im}\sigma\)，则存在 \(y\in V\) 使得 \(x=\sigma(y)\)。因此 \(x=\sigma(y)=\sigma^2(y)=\sigma(x)=0\)，因为 \(x\in\ker\sigma\)。所以交为零空间，进而 \(V=\ker\sigma\oplus\operatorname{Im}\sigma\)。
+
+
+(3) 这里 \(\tau\)-子空间指在 \(\tau\) 作用下不变的子空间。充分必要条件是 \(\sigma\tau=\tau\sigma\)。
+
+先设 \(\ker\sigma\) 与 \(\operatorname{Im}\sigma\) 都是 \(\tau\)-子空间。由 (2)，任意 \(v\in V\) 可唯一写成 \(v=u+w\)，其中 \(u\in\operatorname{Im}\sigma\)、\(w\in\ker\sigma\)。在 \(\operatorname{Im}\sigma\) 上，\(\sigma\) 是恒等变换；在 \(\ker\sigma\) 上，\(\sigma\) 为零变换。又 \(\tau(u)\in\operatorname{Im}\sigma\)、\(\tau(w)\in\ker\sigma\)，故 \(\sigma\tau(v)=\sigma(\tau(u)+\tau(w))=\tau(u)\)，且 \(\tau\sigma(v)=\tau(\sigma(u)+\sigma(w))=\tau(u)\)。因此 \(\sigma\tau=\tau\sigma\)。
+
+反过来，设 \(\sigma\tau=\tau\sigma\)。若 \(u\in\operatorname{Im}\sigma\)，则 \(u=\sigma(v)\) 对某个 \(v\in V\) 成立，于是 \(\tau(u)=\tau\sigma(v)=\sigma\tau(v)\in\operatorname{Im}\sigma\)。若 \(w\in\ker\sigma\)，则 \(\sigma(\tau(w))=\tau(\sigma(w))=0\)，所以 \(\tau(w)\in\ker\sigma\)。故这两个子空间均为 \(\tau\)-子空间，充分必要性得证。
+
+\item[第 9 题] 设 \(A\) 的正交对角化为 \(A=QDQ^T\)，其中 \(Q\) 是正交矩阵，\(D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，且由于 \(A\) 正定，所有 \(\lambda_i>0\)。令
+\[
+D^{1/2}=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n}),\qquad G=QD^{1/2}Q^T.
+\]
+则 \(G\) 对称，且特征值全为正数，故 \(G\) 正定；并且
+\[
+G^2=QD^{1/2}Q^TQD^{1/2}Q^T=QDQ^T=A.
+\]
+这证明了存在性。
+
+再设 \(H\) 是另一个正定矩阵且 \(H^2=A\)。则
+\[
+HA=HH^2=H^3=H^2H=AH,
+\]
+所以 \(H\) 与 \(A\) 可交换。因而对每个特征值 \(\lambda\) 的特征子空间 \(E_\lambda\)，若 \(x\in E_\lambda\)，则 \(A(Hx)=H(Ax)=\lambda Hx\)，故 \(H\) 保持 \(E_\lambda\) 不变。在该子空间上，\((H|_{E_\lambda})^2=\lambda I\)。限制算子仍为对称正定算子，因此可正交对角化；其特征值 \(\mu\) 均为正，且满足 \(\mu^2=\lambda\)，于是均等于 \(\sqrt{\lambda}\)。故 \(H|_{E_\lambda}=\sqrt{\lambda}I\)。构造的 \(G\) 在每个 \(A\) 的特征子空间上也都作用为 \(\sqrt{\lambda}I\)，所以 \(H=G\)。唯一性得证。
+\end{description}
+\end{document}

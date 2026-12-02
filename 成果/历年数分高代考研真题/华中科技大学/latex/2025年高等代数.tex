@@ -1,0 +1,115 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）计算行列式：\[D=\begin{vmatrix}1&1&1&1&1\\2021&2022&2023&2024&2025\\2021^2&2022^2&2023^2&2024^2&2025^2\\2021^3&2022^3&2023^3&2024^3&2025^3\\2021^5&2022^5&2023^5&2024^5&2025^5\end{vmatrix}.\]
+
+\item[第 2 题] （15 分）设向量 \(\alpha_1=(a,2,10)'\)，\(\alpha_2=(-2,1,5)'\)，\(\alpha_3=(-1,1,4)'\)，\(\beta=(1,b,2)'\)。当 \(a,b\) 满足什么条件时：(1) \(\beta\) 不能表示为 \(\alpha_1,\alpha_2,\alpha_3\) 的线性组合？(2) \(\beta\) 可以唯一地表示为 \(\alpha_1,\alpha_2,\alpha_3\) 的线性表出？(3) \(\beta\) 可以以无穷种方式表示为 \(\alpha_1,\alpha_2,\alpha_3\) 的线性组合？写出所有的表示式。
+
+\item[第 3 题] （20 分）设 \(A,B,C,D\) 为 \(n\) 阶矩阵，且 \(CD'=DC'\)，证明：\[\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD'-BC').\]
+
+\item[第 4 题] （20 分）对于二阶矩阵 \(A,B_1,B_2,B_3,B_4\)，\(A\ne O\)，若 \[\det(A+B_i)=\det(A)+\det(B_i),\qquad i=1,2,3,4.\] 证明：矩阵 \(B_1,B_2,B_3,B_4\) 线性相关。
+
+\item[第 5 题] （20 分）设 \(A,B\) 为 \(n\) 阶实矩阵。证明：如果存在一个复可逆矩阵 \(P\)，使得 \(P^{-1}AP=B\)，那么一定存在一个实可逆矩阵 \(Q\)，使得 \(Q^{-1}AQ=B\)。
+
+\item[第 6 题] （20 分）设 \(A,B\) 为 \(n\) 阶矩阵，且 \(\operatorname{rank}(A)=\operatorname{rank}(B)\)。证明：\(A^2B=A\) 的充要条件是 \(B^2A=B\)。
+
+\item[第 7 题] （20 分）设 \(A\) 为实方阵，\(A+A'\) 为正定矩阵，但 \(A\ne A'\)。证明：\[\det(A+A')<\det(2A).\]
+
+\item[第 8 题] （20 分）设 \(\alpha,\beta,\gamma\) 是欧氏空间 \(\mathbb R^n\) 中三个非零向量，已知它们两两正交。记矩阵 \(A=\alpha\beta'+\beta\gamma'+\gamma\alpha'\)。(1) 证明：\(\operatorname{rank}(A)=3\)。(2) \(A\) 是否可以相似对角化？请证明你的结论。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(x_i=2020+i\ (i=1,2,3,4,5)\)，并记 \(V=\prod_{1\le i<j\le5}(x_j-x_i)\)。题中行列式是交错多项式，故可被 \(V\) 整除。其总次数为 \(0+1+2+3+5=11\)，而 \(V\) 的次数为 10，因此商是一次对称齐次多项式，必为 \(c(x_1+x_2+x_3+x_4+x_5)\)。比较单项式 \(x_1^0x_2^1x_3^2x_4^3x_5^5\) 的系数得 \(c=1\)。
+
+所以 \(D=(x_1+x_2+x_3+x_4+x_5)V\)。五数之和为 \(10115\)，且
+\[V=1^4\cdot2^3\cdot3^2\cdot4=288.\]
+故 \(D=10115\cdot288=2913120\)。
+
+\item[第 2 题] 令 \(M=(\alpha_1,\alpha_2,\alpha_3)\)，则
+\[
+M=\begin{pmatrix}a&-2&-1\\2&1&1\\10&5&4\end{pmatrix},\qquad \det M=-(a+4).
+\]
+
+
+(1) 若 \(a\ne-4\)，则 \(M\) 可逆，任意 \(\beta\) 都能表示为其列向量的线性组合。若 \(a=-4\)，则 \(\alpha_1=2\alpha_2\)，且 \(\alpha_2,\alpha_3\) 线性无关，故 \(r(M)=2\)。此时增广矩阵中取第1、3、4列所得子式为
+\[
+\begin{vmatrix}-4&-1&1\\2&1&b\\10&4&2\end{vmatrix}=6(b-1).
+\]
+所以当且仅当 \(b\ne1\) 时增广矩阵秩为3，方程不相容。条件为 \(a=-4,\ b\ne1\)。
+
+
+(2) 唯一表示要求 \(M\) 可逆，故条件为 \(a\ne-4\)，此时任意 \(b\) 均可。若 \(\beta=c_1\alpha_1+c_2\alpha_2+c_3\alpha_3\)，解方程或用克рамер法则得
+\[
+c_1=-\frac{3(b-1)}{a+4},\qquad
+c_2=-\frac{2(a+5b-1)}{a+4},\qquad
+c_3=5b-2.
+\]
+
+
+(3) 有无穷多种表示当且仅当方程相容且 \(r(M)<3\)。这等价于 \(a=-4,b=1\)。此时 \(\alpha_1=2\alpha_2\)，且方程化为
+\[
+2c_1+c_2=-2,\qquad c_3=3.
+\]
+令 \(c_2=t\)，则 \(c_1=-1-\frac t2\)、\(c_3=3\)。全部表示式为
+\[
+\beta=\left(-1-\frac t2\right)\alpha_1+t\alpha_2+3\alpha_3,\qquad t\in\mathbb R.
+\]
+
+\item[第 3 题] 记 \(X'\) 为 \(X\) 的转置。先设 \(D\) 可逆，令 \(N=\begin{pmatrix}D'&0\\-C'&I_n\end{pmatrix}\)。由题设，\[\begin{pmatrix}A&B\\C&D\end{pmatrix}N=\begin{pmatrix}AD'-BC'&B\\CD'-DC'&D\end{pmatrix}=\begin{pmatrix}AD'-BC'&B\\0&D\end{pmatrix}.\] 又 \(\det N=\det D'=\det D\)，所以取行列式并约去非零的 \(\det D\)，得 \[\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(AD'-BC').\] 对奇异的 \(D\)，需在约束 \(CD'=DC'\) 内作逼近，不能仅凭全体矩阵中可逆矩阵稠密直接推出。把 \(C,D\) 的各行写作 \((c_i,d_i)\)，则条件说明这些向量在辛形式 \(\omega((x,y),(u,v))=xv'-yu'\) 下两两正交；它们张成的各向同性子空间可扩充为拉格朗日子空间。将该子空间及其中的行向量作任意小的扰动，可使其落在一个与 \(\{(x,0):x\in\mathbb{R}^n\}\) 横截的拉格朗日子空间内，并使扰动后的 \(n\) 个行向量线性无关。于是得到 \((C_k,D_k)\to(C,D)\)，满足 \(C_kD_k'=D_kC_k'\)，且 \(D_k\) 可逆（横截性使第二坐标投影为同构）。对每个 \((C_k,D_k)\) 已证等式成立，令 \(k\to\infty\)，由行列式的连续性即得原结论。
+
+\item[第 4 题] 对任意二阶矩阵 \(X\)，有
+\[\det(A+X)=\det A+\det X+\operatorname{tr}(A^*X),\]
+其中 \(A^*\) 为 \(A\) 的伴随矩阵。因此题设给出 \(\operatorname{tr}(A^*B_i)=0\)（\(i=1,2,3,4\)）。由于 \(A\ne O\)，有 \(A^*\ne O\)，故 \(L(X)=\operatorname{tr}(A^*X)\) 是底域上二阶矩阵空间 \(M_2\) 上的非零线性函数。于是 \(\ker L\) 是四维空间 \(M_2\) 的三维子空间。四个矩阵 \(B_1,B_2,B_3,B_4\) 都属于 \(\ker L\)，故它们线性相关。
+
+\item[第 5 题] 设 \(P=S+iT\)，其中 \(S,T\) 是实矩阵。由 \(P^{-1}AP=B\) 得 \(AP=PB\)。比较实部与虚部，得到 \(AS=SB\) 和 \(AT=TB\)，故对任意实数 \(t\)，\[A(S+tT)=(S+tT)B.\]
+令 \(f(z)=\det(S+zT)\)。这是复变量多项式，且 \(f(i)=\det(S+iT)=\det P\ne0\)，所以它不是零多项式。因此 \(f\) 只有有限多个实根，可取实数 \(t_0\) 使 \(\det(S+t_0T)\ne0\)。令 \(Q=S+t_0T\)，则 \(Q\) 是实可逆矩阵，且 \(AQ=QB\)，从而 \(Q^{-1}AQ=B\)。
+
+\item[第 6 题] 设 \(V\) 为 \(n\) 维空间。先证 \(A^2B=A\Rightarrow B^2A=B\)。由 \(A^2B=A\) 可知 \(\operatorname{Im}A\subseteq\operatorname{Im}A^2\)，而反向包含总成立，故 \(\operatorname{rank}A=\operatorname{rank}A^2\)。因此 \(\ker A=\ker A^2\)。若 \(x\in\operatorname{Im}A\cap\ker A\)，写作 \(x=Ay\)，则 \(A^2y=0\)，从而 \(Ay=0\)，即 \(x=0\)。于是 \(V=\operatorname{Im}A\oplus\ker A\)。在适应该分解的基下，\[A=\begin{pmatrix}C&0\\0&0\end{pmatrix},\] 其中 \(C\) 可逆。将 \(B\) 分块写为 \[B=\begin{pmatrix}B_{11}&B_{12}\\D&E\end{pmatrix}.\] 代入 \(A^2B=A\)，得 \(C^2B_{11}=C\)、\(C^2B_{12}=0\)，故 \(B_{11}=C^{-1}\)、\(B_{12}=0\)。由于 \(\operatorname{rank}B=\operatorname{rank}A=r\)，而 \(B\) 的前 \(r\) 列组成的矩阵 \(\begin{pmatrix}C^{-1}\\D\end{pmatrix}\) 列满秩，后续各列必为其线性组合。后续列的上半部分为零，且 \(C^{-1}\) 可逆，因此这些组合系数只能全为零，故 \(E=0\)。所以 \[B=\begin{pmatrix}C^{-1}&0\\D&0\end{pmatrix},\qquad B^2A=\begin{pmatrix}C^{-1}&0\\D&0\end{pmatrix}=B.\] 反过来，若 \(B^2A=B\)，对交换后的矩阵对 \((B,A)\) 应用已证的蕴含关系（两者秩仍相等），即得 \(A^2B=A\)。故 \(A^2B=A\Longleftrightarrow B^2A=B\)。
+
+\item[第 7 题] 令 \(S=A+A'\)、\(K=A-A'\)。则 \(S\) 为实对称正定矩阵，\(K'=-K\)，且 \(K\ne O\)。因此 \(S^{-1/2}\) 存在，并且
+\[
+2A=S+K=S^{1/2}\bigl(I+S^{-1/2}KS^{-1/2}\bigr)S^{1/2}.
+\]
+令 \(H=S^{-1/2}KS^{-1/2}\)。则 \(H'=-H\)，且 \(H\ne O\)。实反对称矩阵的非零特征值成对为 \(\pm i\mu_j\)，其中 \(\mu_j>0\)；因 \(H\ne O\)，至少有一对。其余特征值为零，故
+\[
+\det(I+H)=\prod_j(1+\mu_j^2)>1.
+\]
+于是
+\[
+\det(2A)=\det S\det(I+H)>\det S=\det(A+A'),
+\]
+其中 \(\det S>0\) 是因为 \(S\) 正定。
+
+\item[第 8 题] 记 \(a=\|\alpha\|^2\)、\(b=\|\beta\|^2\)、\(c=\|\gamma\|^2\)，则 \(a,b,c>0\)。令 \(W=\operatorname{span}\{\alpha,\beta,\gamma\}\)，它是三维子空间。对任意 \(x\in\mathbb R^n\)，有
+\[
+Ax=\alpha(\beta'x)+\beta(\gamma'x)+\gamma(\alpha'x),
+\]
+故 \(\operatorname{Im}A\subseteq W\)。又
+\[
+A\alpha=a\gamma,\qquad A\beta=b\alpha,\qquad A\gamma=c\beta.
+\]
+这三个像向量非零且两两正交，因而线性无关，所以 \(\operatorname{rank}A\ge 3\)。结合 \(\operatorname{Im}A\subseteq W\)，得 \(\operatorname{rank}A=3\)。
+
+在基 \((\alpha,\beta,\gamma)\) 下，\(A|_W\) 的矩阵为
+\[
+T=\begin{pmatrix}0&b&0\\0&0&c\\a&0&0\end{pmatrix},\qquad \det(\lambda I-T)=\lambda^3-abc.
+\]
+在 \(W^\perp\) 上，\(A\) 为零。因此 \(A\) 的特征多项式为 \(\lambda^{n-3}(\lambda^3-abc)\)。由于 \(abc>0\)，方程 \(\lambda^3=abc\) 有一对非实共轭根。因此，作为实矩阵，\(A\) 有非实特征值，不能在实数域上相似对角化。
+
+若相似对角化允许在复数域上进行，则 \(\lambda^3-abc\) 的三个根互不相同；而零特征值的代数重数和几何重数均为 \(n-3\)，因为 \(A|_W\) 可逆且 \(\ker A=W^\perp\)。故 \(A\) 在复数域上可对角化。
+\end{description}
+\end{document}

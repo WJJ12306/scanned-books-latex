@@ -1,0 +1,207 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求最小的实数 $a$，使得对任意的 $x>0$，都有
+\[
+\left(1+\frac{1}{x}\right)^{x+a}>e.
+\]
+
+\item[第 2 题] 已知 $x_0,y_0,z_0$ 为三个给定的实数，对正整数 $n\ge 1$，令 $x_n=\frac{y_{n-1}+z_{n-1}}{2}$，$y_n=\frac{x_{n-1}+z_{n-1}}{2}$，$z_n=\frac{x_{n-1}+y_{n-1}}{2}$。证明：序列 $\{x_n\},\{y_n\},\{z_n\}$ 均收敛，并计算它们的极限。
+
+\item[第 3 题] 设函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上可导，且 $f(0)=0$，$f(1)=2$。证明：存在 $\xi,\eta\in(0,1)$，$\xi\ne\eta$，满足 $[1+f'(\xi)][1+f'(\eta)]=9$。
+
+\item[第 4 题] 设 $n$ 为正整数，计算极限 $\displaystyle\lim_{n\to\infty}\int_0^1\sqrt[n]{x^n+(1-x)^n}\,dx$。
+
+\item[第 5 题] 求三元函数 $F(x_1,x_2,x_3)=\displaystyle\sum_{i=1}^3\sum_{j=1}^3(e^{x_i}-x_j)^2$ 的最小值，其中 $x_1,x_2,x_3$ 均为实数。
+
+\item[第 6 题] 已知定义在 $[0,3]$ 上的非负连续函数 $f(x)$ 满足 $\displaystyle\int_0^3\frac{1}{1+f(x)}\,dx=1$。证明：
+\[\int_0^3\frac{f(x)}{(1+f(x))^2}\,dx\le1.\]
+
+\item[第 7 题] 设 $D$ 是两条直线 $y=x$，$y=4x$ 和两条双曲线 $xy=1$，$xy=4$ 在第一象限围成的区域，边界 $\partial D$ 的方向为逆时针方向。设 $F(u)$ 为 $\mathbb R$ 上的可导函数，$F'(u)=f(u)$，且 $f(u)$ 在 $\mathbb R$ 中连续。证明：$\displaystyle\int_{\partial D}\frac{F(xy)}{y}\,dy=\ln 2\int_1^4 f(u)\,du$。
+
+\item[第 8 题] 设 $\Sigma$ 为上半椭球面 $\frac{x^2}{2}+\frac{y^2}{2}+z^2=1$，$z\ge0$。对 $\Sigma$ 上任意一点 $(x,y,z)$，记 $\rho(x,y,z)$ 为原点到 $\Sigma$ 在 $(x,y,z)$ 处的切平面的距离，计算 $\displaystyle\iint_\Sigma\frac{z}{\rho(x,y,z)}\,dS$。
+
+\item[第 9 题] 已知对任意的正整数 $n$，$f_n(x)$ 均为 $[a,b]$ 上的单调函数，且 $\{f_n(x)\}$ 在 $[a,b]$ 上逐点收敛于连续函数 $f(x)$。证明：$\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛于 $f(x)$。
+
+\item[第 10 题] 对正整数 $n$，判断反常积分 $\displaystyle\int_0^{+\infty}x\sin(x^n)\,dx$ 是否收敛以及是否绝对收敛，并说明理由。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对不等式取对数。由于 $\ln\left(1+\frac{1}{x}\right)>0$，原不等式等价于
+\[
+(x+a)\ln\left(1+\frac{1}{x}\right)>1,
+\]
+也就是
+\[
+a>h(x):=\frac{1}{\ln\left(1+\frac{1}{x}\right)}-x\qquad(x>0).
+\]
+因此所求最小值由 $\sup_{x>0}h(x)$ 决定。
+
+令 $t=1/x>0$。证明 $h(x)<\frac12$ 等价于
+\[
+\ln(1+t)>\frac{2t}{t+2}.
+\]
+设 $\phi(t)=\ln(1+t)-\frac{2t}{t+2}$。则 $\phi(0)=0$，且
+\[
+\phi'(t)=\frac{1}{1+t}-\frac{4}{(t+2)^2}
+=\frac{t^2}{(1+t)(t+2)^2}>0\qquad(t>0).
+\]
+故 $\phi(t)>0$，从而 $h(x)<\frac12$ 对所有 $x>0$ 成立。另一方面，当 $x\to+\infty$ 时，
+\[
+\ln\left(1+\frac1x\right)=\frac1x-\frac{1}{2x^2}+O\left(\frac{1}{x^3}\right),
+\qquad h(x)=\frac12+O\left(\frac1x\right)\longrightarrow\frac12.
+\]
+所以 $\sup_{x>0}h(x)=\frac12$，且上确界不取到。取 $a=\frac12$ 时，对每个 $x>0$ 都有 $a>h(x)$，原不等式严格成立；若 $a<\frac12$，由 $h(x)\to\frac12$ 可取充分大的 $x$ 使 $h(x)>a$，原不等式便不成立。因此最小的实数为 $\boxed{\frac12}$。
+
+\item[第 2 题] 记 $S=x_0+y_0+z_0$。由递推式，
+\[
+x_n+y_n+z_n=x_{n-1}+y_{n-1}+z_{n-1}=S.
+\]
+又有
+\[
+x_n-y_n=-\frac12(x_{n-1}-y_{n-1}),\qquad y_n-z_n=-\frac12(y_{n-1}-z_{n-1}).
+\]
+因此
+\[
+x_n-y_n=\left(-\frac12\right)^n(x_0-y_0)\to0,\qquad y_n-z_n=\left(-\frac12\right)^n(y_0-z_0)\to0.
+\]
+从而 $x_n-z_n=(x_n-y_n)+(y_n-z_n)\to0$。结合和恒为 $S$，有
+\[
+x_n-\frac S3=\frac{(x_n-y_n)+(x_n-z_n)}3\to0.
+\]
+同理，$y_n-\frac S3\to0$、$z_n-\frac S3\to0$。故三个数列均收敛，且
+\[
+\lim_{n\to\infty}x_n=\lim_{n\to\infty}y_n=\lim_{n\to\infty}z_n=\frac{x_0+y_0+z_0}{3}.
+\]
+
+\item[第 3 题] 令 $g(x)=x+f(x)$，则 $g$ 在 $[0,1]$ 上连续、在 $(0,1)$ 上可导，且 $g(0)=0$、$g(1)=3$。令 $H(x)=3(1-x)-g(x)$，则 $H$ 在 $[0,1]$ 上连续，且 $H(0)=3>0$、$H(1)=-3<0$。由介值定理，存在 $t\in(0,1)$ 使 $H(t)=0$，即 $g(t)=3(1-t)$。
+
+在 $[0,t]$ 和 $[t,1]$ 上分别应用拉格朗日中值定理，存在 $\xi\in(0,t)$、$\eta\in(t,1)$，使得
+\[
+g'(\xi)=\frac{g(t)-g(0)}{t}=\frac{3(1-t)}{t},\qquad
+g'(\eta)=\frac{g(1)-g(t)}{1-t}=\frac{3t}{1-t}.
+\]
+因此 $\xi\ne\eta$，且 $g'(\xi)g'(\eta)=9$。由于 $g'(x)=1+f'(x)$，故 $[1+f'(\xi)][1+f'(\eta)]=9$。
+
+\item[第 4 题] 令 $M(x)=\max\{x,1-x\}$、$m(x)=\min\{x,1-x\}$。对任意 $x\in[0,1]$，有 $M(x)\ge\frac12>0$，且
+\[
+\sqrt[n]{x^n+(1-x)^n}=M(x)\left(1+\left(\frac{m(x)}{M(x)}\right)^n\right)^{1/n}.
+\]
+由于 $0\le m(x)/M(x)\le1$，对每个固定的 $x$，上式趋于 $M(x)$。此外，
+\[
+0\le\sqrt[n]{x^n+(1-x)^n}\le 2^{1/n}M(x)\le2,
+\]
+故可由控制收敛定理交换极限与积分：
+\[
+\lim_{n\to\infty}\int_0^1\sqrt[n]{x^n+(1-x)^n}\,dx
+=\int_0^1\max\{x,1-x\}\,dx
+=\int_0^{1/2}(1-x)\,dx+\int_{1/2}^1x\,dx
+=\frac34.
+\]
+所求极限为 $\boxed{\frac34}$。
+
+\item[第 5 题] 记 $u_i=e^{x_i}$、$v_i=x_i$，并令 $\bar u=\frac13\sum_{i=1}^3u_i$、$\bar v=\frac13\sum_{i=1}^3v_i$。则
+\[
+u_i-v_j=(u_i-\bar u)+(\bar u-\bar v)+(\bar v-v_j).
+\]
+由于 $\sum_i(u_i-\bar u)=0$ 且 $\sum_j(\bar v-v_j)=0$，展开平方并对 $i,j$ 求和后，交叉项均为零，因此
+\[
+F=3\sum_{i=1}^3(u_i-\bar u)^2+9(\bar u-\bar v)^2+3\sum_{j=1}^3(v_j-\bar v)^2\ge 9(\bar u-\bar v)^2.
+\]
+对任意实数 $x$，$e^x-x\ge1$（其最小值在 $x=0$ 处取得），故
+\[
+\bar u-\bar v=\frac13\sum_{i=1}^3(e^{x_i}-x_i)\ge1.
+\]
+所以 $F\ge9$。当 $x_1=x_2=x_3=0$ 时，每项 $(e^{x_i}-x_j)^2=1$，故 $F=9$。因此最小值为 $\boxed{9}$。
+
+\item[第 6 题] 因为 $f(x)\ge0$，所以
+\[
+0\le\frac{f(x)}{(1+f(x))^2}\le\frac{1}{1+f(x)}.
+\]
+在 $[0,3]$ 上积分，由题设得到
+\[
+\int_0^3\frac{f(x)}{(1+f(x))^2}\,dx
+\le\int_0^3\frac{1}{1+f(x)}\,dx=1.
+\]
+
+\item[第 7 题] 取 $P(x,y)=0$，$Q(x,y)=\dfrac{F(xy)}{y}$。在 $D$ 上 $y>0$，且 $F'=f$ 连续，因此可应用 Green 公式。由于边界方向为逆时针，
+\[
+\int_{\partial D}\frac{F(xy)}{y}\,dy
+=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dx\,dy
+=\iint_D f(xy)\,dx\,dy,
+\]
+其中 $\dfrac{\partial Q}{\partial x}=\dfrac{F'(xy)y}{y}=f(xy)$。
+
+作变量代换 $u=xy$，$v=y/x$。在第一象限中，$x=\sqrt{u/v}$，$y=\sqrt{uv}$；区域 $D$ 对应 $1\le u\le4$、$1\le v\le4$，且
+\[
+\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac{1}{2v}.
+\]
+因此
+\[
+\iint_D f(xy)\,dx\,dy
+=\int_1^4\int_1^4 f(u)\frac{1}{2v}\,dv\,du
+=\left(\int_1^4\frac{dv}{2v}\right)\int_1^4 f(u)\,du
+=\ln2\int_1^4 f(u)\,du.
+\]
+
+\item[第 8 题] 设椭球面上一点为 $(x,y,z)$。该点处切平面为 $\frac{xX}{2}+\frac{yY}{2}+zZ=1$，故原点到此平面的距离满足 $\frac1{\rho}=\sqrt{\frac{x^2+y^2}{4}+z^2}$。令 $r^2=x^2+y^2$。上半椭球可写为 $z=\sqrt{1-\frac{r^2}{2}}$，投影区域为 $r^2\le2$，于是
+\[
+\frac1\rho=\sqrt{\frac{r^2}{4}+1-\frac{r^2}{2}}=\frac{\sqrt{4-r^2}}{2}.
+\]
+在 $z>0$ 的区域，$z_x=-\frac{x}{2z}$、$z_y=-\frac{y}{2z}$，所以
+\[
+dS=\sqrt{1+z_x^2+z_y^2}\,dx\,dy=\frac{\sqrt{4-r^2}}{2z}\,dx\,dy.
+\]
+因此被积式化为
+\[
+\frac{z}{\rho}\,dS=\left(1-\frac{r^2}{4}\right)dx\,dy.
+\]
+（上述图形计算在投影区域内部成立，边界不影响积分。）用极坐标可得
+\[
+\iint_\Sigma\frac{z}{\rho}\,dS=2\pi\int_0^{\sqrt2}\left(1-\frac{r^2}{4}\right)r\,dr
+=2\pi\left[\frac{r^2}{2}-\frac{r^4}{16}\right]_0^{\sqrt2}=\boxed{\frac{3\pi}{2}}.
+\]
+
+\item[第 9 题] 任取 $\varepsilon>0$。由于 $f$ 在 $[a,b]$ 上连续，故一致连续。取分点 $a=x_0<x_1<\cdots<x_m=b$，使得同一小区间内任意 $x,y$ 满足 $|f(x)-f(y)|<\varepsilon/3$。由逐点收敛及分点有限，存在 $N$，使得当 $n\ge N$ 时，对所有 $i=0,1,\ldots,m$，均有 $|f_n(x_i)-f(x_i)|<\varepsilon/3$。
+
+取任意 $x\in[a,b]$，令 $x\in[x_{i-1},x_i]$。若 $f_n$ 在该区间递增，则
+\[
+f_n(x)\le f_n(x_i)<f(x_i)+\frac{\varepsilon}{3}<f(x)+\frac{2\varepsilon}{3},
+\]
+且
+\[
+f_n(x)\ge f_n(x_{i-1})>f(x_{i-1})-\frac{\varepsilon}{3}>f(x)-\frac{2\varepsilon}{3}.
+\]
+若 $f_n$ 在该区间递减，端点次序相反，同样由两个端点估计得到 $|f_n(x)-f(x)|<2\varepsilon/3$。因此，对所有 $n\ge N$ 和 $x\in[a,b]$，都有 $|f_n(x)-f(x)|<2\varepsilon/3$，从而
+\[
+\sup_{x\in[a,b]}|f_n(x)-f(x)|\le \frac{2\varepsilon}{3}<\varepsilon.
+\]
+故 $f_n$ 在 $[a,b]$ 上一致收敛于 $f$.
+
+\item[第 10 题] 在原点附近，$\sin(x^n)\sim x^n$，故 $x\sin(x^n)\sim x^{n+1}$，局部可积。令 $t=x^n$，则
+\[
+\int_0^{+\infty}x\sin(x^n)\,dx=\frac1n\int_0^{+\infty}t^{2/n-1}\sin t\,dt.
+\]
+记 $\alpha=2/n$。当 $n\ge3$ 时，$0<\alpha<1$，$t^{\alpha-1}$ 单调趋于 $0$，且 $\sin t$ 的任意区间积分有界，故由 Dirichlet 判别法，原积分收敛。
+
+当 $n=2$ 时，$\int_0^R x\sin(x^2)\,dx=\tfrac12(1-\cos R^2)$，极限不存在；当 $n=1$ 时，$\int_0^R x\sin x\,dx=\sin R-R\cos R$，极限也不存在。因此这两种情形发散。
+
+绝对值积分经同一换元为 $\frac1n\int_0^{+\infty}t^{2/n-1}|\sin t|\,dt$。在区间 $[k\pi+\pi/6,k\pi+5\pi/6]$ 上，$|\sin t|\ge1/2$；相应积分下界与 $k^{2/n-1}$ 同阶。由于 $2/n-1>-1$，级数 $\sum_{k\ge1}k^{2/n-1}$ 发散，故任意正整数 $n$ 下都不绝对收敛。
+
+综上，$n=1,2$ 时积分发散；$n\ge3$ 时条件收敛，且所有 $n$ 均不绝对收敛。
+\end{description}
+\end{document}

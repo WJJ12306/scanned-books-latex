@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）已知正整数 $n$，计算极限 $\displaystyle \lim_{n\to\infty}\sum_{i=1}^{n}\frac{\sin\frac{i\pi}{n}}{n+\frac{i}{n}}$。
+
+\item[第 2 题] （15 分）设正整数 $n$，函数 $f(x)$ 在 $[0,+\infty)$ 上一致连续，满足对任意 $x>0$，都有 $\displaystyle\lim_{n\to\infty}f(x+n)=0$。证明：$\displaystyle\lim_{x\to+\infty}f(x)=0$。
+
+\item[第 3 题] （15 分）设函数 $f(x)$ 在 $[0,2]$ 上存在二阶导数，且 $|f(x)|\le1$、$|f''(x)|\le1$，$\forall x\in[0,2]$。证明：$|f'(x)|\le2$，$\forall x\in[0,2]$。
+
+\item[第 4 题] （15 分）设函数 $f(x)=\displaystyle\int_1^x e^{t^2}\,dt$，证明：存在 $\xi\in(1,2)$，$\eta\in(1,2)$，满足 $f(\xi)=(2-\xi)e^{\xi^2}$，$f(2)=\eta e^{\eta^2}\ln2$。
+
+\item[第 5 题] （15 分）求函数 $f(x,y,z)=xyz$ 在条件 $x^2+y^2+z^2=1$、$x+y+z=0$ 下的极值。
+
+\item[第 6 题] （15 分）设函数 $f(x),g(x)$ 在区间 $[a,b]$ 连续，且 $f(x)$ 严格递增，$0\le g(x)\le1$。证明：$\displaystyle\int_a^{a+\int_a^b g(t)\,dt} f(x)\,dx\le\int_a^b f(x)g(x)\,dx$。
+
+\item[第 7 题] （15 分）设函数 $f(x,y)$ 有连续偏导数，对任意光滑曲线 $L$，曲线积分 $\displaystyle\int_L 2xy\,dx+f(x,y)\,dy$ 与路径无关。求 $f(x,y)$，使其满足对任意实数 $t$ 都有 $\displaystyle\int_{(0,0)}^{(t,1)}2xy\,dx+f(x,y)\,dy=\int_{(0,0)}^{(1,t)}2xy\,dx+f(x,y)\,dy$。
+
+\item[第 8 题] （15 分）已知 $V$ 是由曲面 $y=x^2$（$x\ge0$）和平面 $y=x$、$x+y+z=2$ 及 $z=0$ 围成的区域。计算积分 $\displaystyle\iiint_V xe^{y+z}\,dx\,dy\,dz$。
+
+\item[第 9 题] （15 分）证明函数项级数 $\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{1-x^{2n}}(1-x)\sin nx$ 在 $\left(\frac12,1\right)$ 上一致收敛。
+
+\item[第 10 题] （15 分）给定正整数 $n$，设 $\displaystyle T_n(x)=\frac{\alpha_0}{2}+\sum_{k=1}^n(\alpha_k\cos kx+\beta_k\sin kx)$，其中 $\alpha_0,\alpha_k,\beta_k$ 为常数，$1\le k\le n$。证明：$\displaystyle\max_{-\pi\le x\le\pi}|T_n'(x)|\le n^2\max_{-\pi\le x\le\pi}|T_n(x)|$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将分母提出 $n$，原和式与 $\frac1n\sum_{i=1}^n\sin\frac{i\pi}{n}$ 之差趋于 $0$。后者是黎曼和，趋于 $\int_0^1\sin(\pi x)\,dx=\frac2\pi$。故极限为 $\frac2\pi$。
+
+\item[第 2 题] 反设结论不成立，则存在 $\varepsilon_0>0$ 及一列 $X_k\to+\infty$，使 $|f(X_k)|\ge\varepsilon_0$。由一致连续性，存在 $\delta>0$，当 $|u-v|<\delta$ 时有 $|f(u)-f(v)|<\varepsilon_0/2$。令 $m_k=\lfloor X_k\rfloor-1$、$t_k=X_k-m_k$，则 $1\le t_k<2$ 且 $m_k\to\infty$。取子列使 $t_k\to t_0\in[1,2]$。由题设，$f(t_0+m_k)\to0$；又当 $k$ 充分大时，$|t_k-t_0|<\delta$，故 $|f(X_k)|=|f(t_k+m_k)|\le |f(t_0+m_k)|+\varepsilon_0/2<\varepsilon_0$，矛盾。因此极限为 $0$。
+
+\item[第 3 题] 对 $x\in(0,2)$，分别在 $x$ 处向 $2$ 和 $0$ 作 Taylor 展开，得 $f(2)=f(x)+(2-x)f'(x)+\frac{(2-x)^2}{2}f''(\xi_1)$、$f(0)=f(x)-xf'(x)+\frac{x^2}{2}f''(\xi_2)$，其中 $\xi_1\in(x,2)$、$\xi_2\in(0,x)$。两式相减并用条件得 $2|f'(x)|\le2+\frac{(2-x)^2+x^2}{2}\le4$，所以 $|f'(x)|\le2$。端点由单侧导数极限及端点导数等于相应单侧导数得到同一结论。
+
+\item[第 4 题] 令 $F(x)=f(x)-(2-x)e^{x^2}$。则 $F$ 连续，且 $F(1)=-e<0$、$F(2)=f(2)>0$，由介值定理存在 $\xi\in(1,2)$ 使 $F(\xi)=0$，即得第一式。再写成 $f(2)=\int_1^2 te^{t^2}\frac{dt}{t}$。由积分中值定理，因 $te^{t^2}$ 连续、$1/t>0$，存在 $\eta\in(1,2)$ 使 $f(2)=\eta e^{\eta^2}\int_1^2\frac{dt}{t}=\eta e^{\eta^2}\ln2$。
+
+\item[第 5 题] 约束集为球面与平面的交线，是有界闭集，故连续函数 $xyz$ 能取到最大、最小值。用 Lagrange 乘数法，极值点满足 $yz=2\lambda x+\mu$、$zx=2\lambda y+\mu$、$xy=2\lambda z+\mu$。两两相减可知极值点至少有两个变量相等。令 $x=y=a$，则 $z=-2a$，且 $6a^2=1$，故 $a=\pm1/\sqrt6$，对应 $xyz=-2a^3$。因此最大值为 $1/(3\sqrt6)$，最小值为 $-1/(3\sqrt6)$。
+
+\item[第 6 题] 令 $c=a+\int_a^b g(t)\,dt$，则 $c\in[a,b]$。令 $h(x)=g(x)-\mathbf1_{[a,c]}(x)$，则 $\int_a^b h(x)\,dx=0$。在 $[a,c]$ 上，$h\le0$ 且 $f(x)\le f(c)$；在 $[c,b]$ 上，$h\ge0$ 且 $f(x)\ge f(c)$。因此两段上均有 $f(x)h(x)\ge f(c)h(x)$，积分得 $\int_a^b f(x)h(x)\,dx\ge f(c)\int_a^b h(x)\,dx=0$，即所证不等式。
+
+\item[第 7 题] 令 $P=2xy$、$Q=f(x,y)$。路径无关且偏导连续，故 $Q_x=P_y=2x$，从而 $f(x,y)=x^2+\varphi(y)$。势函数可取 $\Phi(x,y)=x^2y+\psi(y)$，其中 $\psi'(y)=\varphi(y)$。题设等式等价于 $\Phi(t,1)=\Phi(1,t)$，即 $t^2+\psi(1)=t+\psi(t)$，所以 $\psi'(t)=2t-1$。因此 $f(x,y)=x^2+2y-1$。
+
+\item[第 8 题] 交线 $y=x^2$ 与 $y=x$ 在 $x\ge0$ 时交于 $x=0,1$，故 $V=\{(x,y,z):0\le x\le1,\ x^2\le y\le x,\ 0\le z\le2-x-y\}$。先对 $z$ 积分，再对 $y$ 积分，得 $I=e^2\int_0^1(x^2-x^3)e^{-x}\,dx-\int_0^1xe^x\,dx+\int_0^1xe^{x^2}\,dx$。其中 $\int_0^1xe^x\,dx=1$，$\int_0^1xe^{x^2}\,dx=(e-1)/2$，且分部积分得 $\int_0^1x^2e^{-x}\,dx=2-5/e$、$\int_0^1x^3e^{-x}\,dx=6-16/e$。故 $I=-4e^2+11e-1+(e-1)/2=\frac{23e-8e^2-3}{2}$。
+
+\item[第 9 题] 令 $a_n(x)=\frac{(1-x)x^n}{1-x^{2n}}$。对固定 $x\in(1/2,1)$，$a_n(x)$ 随 $n$ 单调递减；并且 $1-x^{2n}\ge1-x^n=(1-x)(1+x+\cdots+x^{n-1})$，故 $a_n(x)\le\frac{x^n}{1+x+\cdots+x^{n-1}}\le\frac{x}{n}<\frac1n$，因此 $\sup_{1/2<x<1}a_n(x)\to0$。又对任意 $N$，$\left|\sum_{k=1}^N\sin kx\right|\le1/\sin(x/2)\le1/\sin(1/4)$，上界与 $N,x$ 无关。由一致 Dirichlet 判别法，级数在该区间上一致收敛。
+
+\item[第 10 题] 令 $M=\max_{[-\pi,\pi]}|T_n(x)|$。由 Dirichlet 核 $D_n(t)=1+2\sum_{k=1}^n\cos kt$ 的卷积表示，$T_n(x)=\frac1{2\pi}\int_{-\pi}^{\pi}T_n(u)D_n(x-u)\,du$，故 $|T_n'(x)|\le\frac{M}{2\pi}\int_{-\pi}^{\pi}|D_n'(t)|\,dt$。由于 $D_n'(t)=-2\sum_{k=1}^n k\sin kt$ 且 $\int_{-\pi}^{\pi}|\sin kt|\,dt=4$，有 $\int_{-\pi}^{\pi}|D_n'(t)|\,dt\le8\sum_{k=1}^n k=4n(n+1)$。当 $n\ge2$ 时，$\frac{2n(n+1)}{\pi}\le n^2$，从而 $|T_n'(x)|\le n^2M$。当 $n=1$ 时，写成 $T_1(x)=c+R\cos(x-\theta)$，则 $\max|T_1(x)|\ge R$ 且 $|T_1'(x)|\le R$，故结论也成立。
+\end{description}
+\end{document}

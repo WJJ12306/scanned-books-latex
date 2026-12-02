@@ -1,0 +1,155 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山西大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）设 \(R(x)=\begin{cases}\dfrac{1}{q},&x=\dfrac{p}{q}\in(0,1),\ q>0,\ p,q\text{是互质整数},\\0,&x=0,1\text{及无理数}.\end{cases}\quad(0\le x\le1)\)。讨论 \(R(x)\) 在 \([0,1]\) 上的可积性。
+
+\item[第 2 题] （15 分）设 \(f(x)=\begin{cases}xe^{-x^2},&x\ge0,\\[2pt]\dfrac{1}{1+e^x},&x<0.\end{cases}\)，求 \(I=\displaystyle\int_1^4 f(x-2)\,dx\)。
+
+\item[第 3 题] （15 分）设 \(f(x)\) 在 \([a,+\infty)\) 上可导，且 \(f'(x)\ge C>0\)（\(C\) 为常数）。
+
+(1) 证明：\(\displaystyle\lim_{x\to+\infty}f(x)=+\infty\)。
+
+(2) 证明：\(f(x)\) 在 \([a,+\infty)\) 上有最小值。
+
+\item[第 4 题] （15 分）\(f(x)\) 在 \([a,+\infty)\) 上一致连续，\(\displaystyle\int_a^{+\infty}f(x)\,dx\) 收敛，证明：\(\displaystyle\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 5 题] （15 分）\(f(x)\) 在 \([0,1]\) 上具有连续二阶导数且 \(f(0)f(1)\ge0\)，证明：\(\displaystyle\int_0^1|f'(x)|\,dx\le2\int_0^1|f(x)|\,dx+\int_0^1|f''(x)|\,dx\)。
+
+\item[第 6 题] （15 分）假设 \(f(x)\) 在 \([0,1]\) 上二阶连续可导，\(f(0)=f(1)=0\) 且对任意 \(x\in(0,1)\)，\(f(x)\ne0\)，证明：\(\displaystyle\int_0^1\left|\frac{f''(x)}{f(x)}\right|\,dx>4\)。
+
+\item[第 7 题] （15 分）给定级数 \(\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n+1}\)。
+
+(1) 求和函数 \(S(x)\)。
+
+(2) 证明：广义积分 \(\displaystyle\int_0^1S(x)\,dx\) 收敛，并写出它的值。
+
+\item[第 8 题] （15 分）\(f(x)\) 在 \([0,+\infty)\) 上连续且 \(\displaystyle\lim_{x\to+\infty}f(x)=k\)，证明：\(\displaystyle\int_0^{+\infty}\frac{f(ax)-f(bx)}{x}\,dx=(f(0)-k)\ln\frac{b}{a}\quad(a,b>0)\)。
+
+\item[第 9 题] （15 分）\(f(x,y)=x^3+2x^2-2xy+y^2\) 的极值，是极大值或极小值？为什么？
+
+\item[第 10 题] （15 分）求 \(\displaystyle\iint_S xyz\,dx\,dy\)，\(S:x^2+y^2+z^2=1\) 在 \(x\ge0,\ y\ge0\) 部分并取球外侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 在内点有理数 \(r=p/q\in(0,1)\) 处（\(p,q\) 互质且 \(q>0\)），有 \(R(r)=1/q>0\)。任意接近 \(r\) 都有无理数，而无理数处函数值为0，故 \(R\) 在每个内点有理数处不连续。
+
+若 \(x\in(0,1)\) 是无理数，给定 \(\varepsilon>0\)，取正整数 \(N\) 使 \(1/N<\varepsilon\)。区间 \([0,1]\) 内既约分母不超过 \(N\) 的有理数只有有限个，且都不同于 \(x\)；取 \(\delta>0\) 使 \((x-\delta,x+\delta)\) 避开这些点。该邻域内的有理数若写成既约分数 \(p/q\)，必有 \(q>N\)，所以 \(R=1/q<1/N<\varepsilon\)；无理数处 \(R=0\)。因此 \(R\) 在 \(x\) 处连续。端点处也连续：对 \(0<y<1\)，若 \(y=p/q\) 是既约分数，则 \(p\ge1\)、\(q-p\ge1\)，从而 \(R(y)=1/q\le y\) 且 \(R(y)\le1-y\)；无理数处函数值为0，而 \(R(0)=R(1)=0\)。
+
+故不连续点集恰为 \((0,1)\cap\mathbb{Q}\)，是零测集；又 \(R\) 有界，依黎曼可积判别准则，\(R\) 在 \([0,1]\) 上黎曼可积。每个非退化区间都含无理数，故任一分割的下和均为0，因而 \(\displaystyle\int_0^1 R(x)\,dx=0\)。
+
+\item[第 2 题] 令 \(t=x-2\)，则积分区间变为 \([-1,2]\)，并在分段点 \(t=0\) 处分开：
+\[
+I=\int_{-1}^{0}\frac{1}{1+e^t}\,dt+\int_0^2 te^{-t^2}\,dt.
+\]
+由于 \(\frac{d}{dt}\bigl(t-\ln(1+e^t)\bigr)=\frac{1}{1+e^t}\)，第一项为
+\[
+\left[t-\ln(1+e^t)\right]_{-1}^{0}=\ln\frac{e+1}{2}.
+\]
+第二项为
+\[
+\int_0^2 te^{-t^2}\,dt=\left[-\frac12e^{-t^2}\right]_0^2=\frac{1-e^{-4}}{2}.
+\]
+因此
+\[
+\boxed{I=\ln\frac{e+1}{2}+\frac{1-e^{-4}}{2}}.
+\]
+
+\item[第 3 题] 对任意 \(x>a\)，由拉格朗日中值定理，存在 \(\xi\in(a,x)\)，使得
+\[
+f(x)-f(a)=f'(\xi)(x-a)\ge C(x-a).
+\]
+因此 \(f(x)\ge f(a)+C(x-a)\)，右端在 \(x\to+\infty\) 时趋于 \(+\infty\)，故 \(\lim_{x\to+\infty}f(x)=+\infty\)。
+
+同一不等式还表明，对每个 \(x>a\)，都有 \(f(x)>f(a)\)，所以 \(f\) 在 \([a,+\infty)\) 上的最小值为 \(f(a)\)，在 \(x=a\) 处取得。
+
+\item[第 4 题] 反设结论不成立，则存在 \(\varepsilon>0\) 及数列 \(x_n\to+\infty\)，使得 \(|f(x_n)|\ge\varepsilon\)。由一致连续性，存在 \(\delta>0\)，当 \(|x-y|<\delta\) 时，\(|f(x)-f(y)|<\varepsilon/2\)。因此对每个 \(n\) 及 \(t\in[x_n,x_n+\delta/2]\)，有 \(|f(t)-f(x_n)|<\varepsilon/2\)，故 \(f(t)\) 与 \(f(x_n)\) 同号，且 \(|f(t)|>\varepsilon/2\)。于是
+\[
+\left|\int_{x_n}^{x_n+\delta/2}f(x)\,dx\right|\ge \frac{\varepsilon\delta}{4}.
+\]
+但反常积分收敛，故由柯西准则，对任意 \(\eta>0\)，存在 \(A\)，使得只要 \(v>u>A\)，就有 \(\left|\int_u^v f(x)\,dx\right|<\eta\)。取 \(\eta=\varepsilon\delta/4\)，再取充分大的 \(n\) 使 \(x_n>A\)，即与上式矛盾。因此 \(\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 5 题] 令 \(a=f(0),\ b=f(1)\)。由积分形式的 Taylor 公式可得
+\[a+b=2\int_0^1 f(x)\,dx+\int_0^1t(1-t)f''(t)\,dt,\]
+故因 \(0\le t(1-t)\le\tfrac14\)，
+\[|a+b|\le2\int_0^1|f(x)|\,dx+\tfrac14\int_0^1|f''(t)|\,dt.\]
+又由 \(f'(x)=f'(0)+\int_0^x f''(t)\,dt\) 及 \(b-a=f'(0)+\int_0^1(1-t)f''(t)\,dt\)，有
+\[f'(x)=b-a+\int_0^1K_x(t)f''(t)\,dt,\qquad K_x(t)=\begin{cases}t,&t\le x,\\-(1-t),&t>x.\end{cases}\]
+对每个 \(t\)，\(\int_0^1|K_x(t)|\,dx=2t(1-t)\le\tfrac12\)。因此
+\[\int_0^1|f'(x)|\,dx\le|b-a|+\tfrac12\int_0^1|f''(t)|\,dt.\]
+由 \(ab\ge0\) 得 \(|b-a|\le|a+b|\)。合并以上估计，
+\[\int_0^1|f'(x)|\,dx\le2\int_0^1|f(x)|\,dx+\tfrac34\int_0^1|f''(x)|\,dx\le2\int_0^1|f(x)|\,dx+\int_0^1|f''(x)|\,dx,\]
+即证。
+
+\item[第 6 题] 令 \(q(x)=f''(x)/f(x)\)（\(0<x<1\)），记 \(I=\int_0^1|q(x)|\,dx\)。若该积分发散，结论显然成立；以下设 \(I<\infty\)。令 \(M=\max_{[0,1]}|f|>0\)，取 \(x_0\in(0,1)\) 使 \(|f(x_0)|=M\)。对算子 \(-d^2/dx^2\) 的 Dirichlet Green 函数为
+\[
+G(x,s)=\begin{cases}s(1-x),&s\le x,\\x(1-s),&s\ge x.\end{cases}
+\]
+由 Green 表示公式，
+\[
+f(x_0)=\int_0^1G(x_0,s)(-f''(s))\,ds.
+\]
+因此，利用 \(f''(s)=q(s)f(s)\) 及 \(|f(s)|\le M\)，有
+\[
+1\le\int_0^1G(x_0,s)|q(s)|\,ds.
+\]
+另一方面，\(0\le G(x_0,s)\le x_0(1-x_0)\le\tfrac14\)，且 \(G(x_0,s)<\tfrac14\)，除至多一个点外处处严格成立。又 \(f''\) 不可能在 \((0,1)\) 上恒为零（否则由端点条件得 \(f\equiv0\)），故连续性及 \(f\ne0\) 保证 \(|q|\) 在正测度集合上为正。于是
+\[
+1\le\int_0^1G(x_0,s)|q(s)|\,ds<\frac14\int_0^1|q(s)|\,ds=\frac I4,
+\]
+从而 \(I>4\)，即证。
+
+\item[第 7 题] 级数的收敛半径为 1。对 \(|x|<1\) 且 \(x\ne0\)，由 \(-\ln(1-x)=\sum_{k=1}^{\infty}x^k/k\)，得
+\[
+S(x)=\sum_{n=0}^{\infty}\frac{x^n}{n+1}=-\frac{\ln(1-x)}{x}.
+\]
+在 \(x=0\) 处，\(S(0)=1\)；在 \(x=-1\) 处，级数交错收敛且 \(S(-1)=\ln2\)，也与上式相符。\(x=1\) 处级数发散，故其收敛域为 \([-1,1)\)。
+
+对任意 \(0<b<1\)，级数在 \([0,b]\) 上一致收敛，因而可以逐项积分：
+\[
+\int_0^b S(x)\,dx=\sum_{n=0}^{\infty}\frac{b^{n+1}}{(n+1)^2}.
+\]
+令 \(b\to1^-\)，右侧趋于收敛的 Basel 级数 \(\sum_{n=0}^{\infty}1/(n+1)^2=\pi^2/6\)。因此广义积分收敛，且
+\[
+\int_0^1 S(x)\,dx=\frac{\pi^2}{6}.
+\]
+
+\item[第 8 题] 按通常广义积分理解，即在 0 和 \(+\infty\) 两端分别取极限。令 \(F(t)=f(e^t)\)，\(A=\ln a\)，\(B=\ln b\)。则 \(F(t)\to f(0)\)（\(t\to-\infty\)），且 \(F(t)\to k\)（\(t\to+\infty\)）。作代换 \(x=e^t\)，对任意有限的 \(P<Q\)，有
+\[
+\int_{e^P}^{e^Q}\frac{f(ax)-f(bx)}{x}\,dx
+=\int_P^Q\bigl(F(t+A)-F(t+B)\bigr)\,dt
+=\int_{P+A}^{P+B}F(u)\,du-\int_{Q+A}^{Q+B}F(u)\,du.
+\]
+（端点次序相反时按有向积分理解。）固定 \(Q\) 令 \(P\to-\infty\)，第一项趋于 \((B-A)f(0)\)，故 0 端的广义积分收敛；固定 \(P\) 令 \(Q\to+\infty\)，第二项趋于 \((B-A)k\)，故无穷远端也收敛。令两端分别趋于极限，得到
+\[
+\int_0^{+\infty}\frac{f(ax)-f(bx)}{x}\,dx=(B-A)(f(0)-k)=(f(0)-k)\ln\frac{b}{a}.
+\]
+此证明不要求被积函数绝对可积。
+
+\item[第 9 题] 将函数改写为 \(f(x,y)=x^3+x^2+(y-x)^2\)。求偏导得 \(f_x=3x^2+4x-2y\)，\(f_y=-2x+2y\)。令二者为零，得驻点 \((0,0)\) 与 \((-\frac23,-\frac23)\)。
+
+Hessian矩阵为 \(H(x,y)=\begin{pmatrix}6x+4&-2\\-2&2\end{pmatrix}\)。在 \((0,0)\) 处，\(f_{xx}=4>0\)，且 \(\det H=4>0\)，故此处为严格局部极小点，极小值为 \(f(0,0)=0\)。也可由改写式看出：当 \(|x|<1\) 时，\(x^3+x^2=x^2(x+1)\ge 0\)，且 \((y-x)^2\ge0\)，等号仅在原点成立。
+
+在 \((-\frac23,-\frac23)\) 处，\(\det H=-4<0\)，故为鞍点，不是极值点。因此函数有局部极小值，没有局部极大值。若问绝对极值，则沿 \(y=x\) 有 \(f(x,x)=x^3+x^2\)，其在 \(x\to+\infty\) 时趋于 \(+\infty\)，在 \(x\to-\infty\) 时趋于 \(-\infty\)，所以函数没有绝对最大值或绝对最小值。
+
+\item[第 10 题] 按第二类曲面积分的外侧定向，\(dx\,dy=n_z\,dS=z\,dS\)。取球坐标 \(x=\sin\theta\cos\varphi\)、\(y=\sin\theta\sin\varphi\)、\(z=\cos\theta\)，其中 \(0\le\theta\le\pi\)、\(0\le\varphi\le\frac{\pi}{2}\)，且 \(dS=\sin\theta\,d\theta\,d\varphi\)。因此
+\[
+\iint_S xyz\,dx\,dy
+=\int_0^{\pi/2}\int_0^\pi \sin^3\theta\cos^2\theta\cos\varphi\sin\varphi\,d\theta\,d\varphi
+=\frac12\cdot\frac4{15}=\boxed{\frac2{15}}.
+\]
+\end{description}
+\end{document}

@@ -1,0 +1,116 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题。2. 计算行列式 \(D_n=\begin{vmatrix}y+x_1&y^2+x_1^2&\cdots&y^n+x_1^n\\y+x_2&y^2+x_2^2&\cdots&y^n+x_2^n\\\vdots&\vdots&\ddots&\vdots\\y+x_n&y^2+x_n^2&\cdots&y^n+x_n^n\end{vmatrix}\)。
+
+\item[第 2 题] 一、计算题。4. 求矩阵 \(\begin{pmatrix}1&2&2\\2&1&2\\2&2&1\end{pmatrix}\) 的特征值及重数。
+
+\item[第 3 题] \(A,B\) 为 \(n\) 阶方阵，证明矩阵 \(M=\begin{pmatrix}A&2B\\2B&A\end{pmatrix}\) 的特征多项式为 \(f_M(\lambda)=|\lambda E-(A+2B)|\,|\lambda E-(A-2B)|\)。
+
+\item[第 4 题] 四、已知二次型 \(f(x_1,x_2,\ldots,x_n)=(x_1+a_1x_2)^2+(x_2+a_2x_3)^2+\cdots+(x_n+a_nx_1)^2\)。(1) 求 \(f(x_1,x_2,\ldots,x_n)\) 正定的充分必要条件。(2) 当 \(f(x_1,x_2,\ldots,x_n)\) 不是正定时，求它的秩。
+
+\item[第 5 题] 五、设 \(A,B,C,D\in P^{n\times n}\) 两两可交换，且 \(AC+BD=E\)。设 \(ABX=0\) 的解空间为 \(V\)，\(AX=0\) 的解空间为 \(V_1\)，\(BX=0\) 的解空间为 \(V_2\)，证明：\(V=V_1\oplus V_2\)。
+
+\item[第 6 题] 六、设 \(\sigma\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，证明：\(\sigma(V)\) 的一组基的原象及 \(\sigma^{-1}(0)\) 的一组基合起来为 \(V\) 的一组基，由此即证 \(\sigma\) 的零度 + \(\sigma\) 的秩 \(=n\)。
+
+\item[第 7 题] 七、设 \(A\) 为 \(n\) 阶实对称矩阵，\(A\) 的 \(n\) 个特征值满足 \(\lambda_1<\lambda_2<\cdots<\lambda_n\)，设 \(\alpha_i\) 为 \(A\) 的对应特征值 \(\lambda_i\) 的特征向量。(1) 构造正交阵 \(S\)，使得 \(S^{\mathsf T}AS=\operatorname{diag}\{\lambda_1,\lambda_2,\ldots,\lambda_n\}\)。(2) 证明：\(\lambda_1=\min_{X\in\mathbb R^n,\ X^{\mathsf T}X=1}X^{\mathsf T}AX\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(\Delta=\prod_{1\le i<j\le n}(x_j-x_i)\)，\(P=\prod_{i=1}^n x_i\)。先在 \(x_1,\ldots,x_n\) 两两不同且 \(P\ne0\) 时计算。令 \(X=(x_i^j)_{1\le i,j\le n}\)，\(u=(1,\ldots,1)^{\mathsf T}\)，\(v=(y,y^2,\ldots,y^n)^{\mathsf T}\)，则题中矩阵为 \(X+uv^{\mathsf T}\)。由范德蒙德行列式，\(\det X=P\Delta\)。设 \(c=X^{-1}u=(c_1,\ldots,c_n)^{\mathsf T}\)，并令 \(p(t)=\sum_{j=1}^n c_jt^j\)。由 \(Xc=u\) 可知 \(p(x_i)=1\)，故 \(q(t)=1-p(t)\) 的根为 \(x_1,\ldots,x_n\)，且 \(q(0)=1\)，于是 \(q(t)=\frac{\prod_{i=1}^n(t-x_i)}{(-1)^nP}\)。因此 \(v^{\mathsf T}X^{-1}u=p(y)=1-\frac{\prod_{i=1}^n(y-x_i)}{(-1)^nP}\)。由矩阵行列式引理，\(\det(X+uv^{\mathsf T})=\det X\bigl(1+v^{\mathsf T}X^{-1}u\bigr)=\Delta\left(2P-(-1)^n\prod_{i=1}^n(y-x_i)\right)\)。又 \((-1)^n\prod_{i=1}^n(y-x_i)=\prod_{i=1}^n(x_i-y)\)，故 \[D_n=\left(\prod_{1\le i<j\le n}(x_j-x_i)\right)\left(2\prod_{i=1}^n x_i-\prod_{i=1}^n(x_i-y)\right).\] 上述推导在两两不同且非零的 \(x_i\) 情形成立；两边都是关于 \(x_1,\ldots,x_n,y\) 的多项式，故公式对任意取值均成立。
+
+\item[第 2 题] 令 \(e=(1,1,1)^{\mathsf T}\)，并令 \(J=ee^{\mathsf T}\) 为全 1 矩阵，则题中矩阵 \(A=2J-I_3\)。有 \(Je=3e\)，故 \(Ae=5e\)。若 \(v\in e^{\perp}=\{(x_1,x_2,x_3)^{\mathsf T}:x_1+x_2+x_3=0\}\)，则 \(Jv=0\)，从而 \(Av=-v\)。由于 \(\mathbb R^3=\operatorname{span}(e)\oplus e^{\perp}\)，这两个不变子空间维数分别为 1 和 2，矩阵的特征多项式为 \((\lambda-5)(\lambda+1)^2\)。因此特征值为 \(5\)（代数重数 1）和 \(-1\)（代数重数 2）。
+
+\item[第 3 题] 令 \(P=\begin{pmatrix}I_n&I_n\\I_n&-I_n\end{pmatrix}\)，则 \(P^{-1}=\frac12P\)。直接计算得
+\[
+MP=\begin{pmatrix}A+2B&A-2B\\A+2B&-(A-2B)\end{pmatrix},\qquad
+P^{-1}MP=\begin{pmatrix}A+2B&O\\O&A-2B\end{pmatrix}.
+\]
+因此，利用相似矩阵有相同特征多项式以及分块对角矩阵的行列式公式，
+\[
+\begin{aligned}
+f_M(\lambda)&=|\lambda I_{2n}-M|\\
+&=\left|\begin{pmatrix}\lambda I_n-(A+2B)&O\\O&\lambda I_n-(A-2B)\end{pmatrix}\right|\\
+&=|\lambda E-(A+2B)|\,|\lambda E-(A-2B)|.
+\end{aligned}
+\]
+这里不需要假设 \(A\) 与 \(B\) 可交换。
+
+\item[第 4 题] 令 \(x_{n+1}=x_1\)，定义线性变换 \(L:\mathbb R^n\to\mathbb R^n\) 为 \(Lx=(x_1+a_1x_2,\ldots,x_{n-1}+a_{n-1}x_n,x_n+a_nx_1)^{\mathsf T}\)。于是 \(f(x)=\|Lx\|^2=x^{\mathsf T}L^{\mathsf T}Lx\)，故 \(f\) 正定当且仅当 \(L\) 可逆。
+
+矩阵 \(L\) 的行列式为
+\[
+\det L=1+(-1)^{n-1}a_1a_2\cdots a_n.
+\]
+对 \(n\ge 2\)，行列式展开中只有恒等置换与完整循环置换给出非零项，分别为 \(1\) 和 \((-1)^{n-1}a_1\cdots a_n\)；\(n=1\) 时直接有 \(\det L=1+a_1\)，也符合此式。因此
+
+(1) \(f\) 正定的充分必要条件是 \(1+(-1)^{n-1}a_1a_2\cdots a_n\ne 0\)。
+
+
+(2) 若 \(f\) 不是正定，则 \(\det L=0\)，即 \(a_1a_2\cdots a_n=(-1)^n\)，所以每个 \(a_i\ne0\)。方程 \(Lx=0\) 为 \(x_i+a_ix_{i+1}=0\)（\(i=1,\ldots,n\)，且 \(x_{n+1}=x_1\)）。前 \(n-1\) 个方程确定 \(x_2,\ldots,x_n\)；上述乘积条件保证最后一个方程相容。因此 \(\dim\ker L=1\)，从而 \(\operatorname{rank}L=n-1\)。又 \(\ker(L^{\mathsf T}L)=\ker L\)，故二次型的秩 \(\operatorname{rank}(L^{\mathsf T}L)=n-1\)。
+
+\item[第 5 题] 先证 \(V_1\cap V_2=\{0\}\)。若 \(X\in V_1\cap V_2\)，则 \(AX=BX=0\)，故由 \(AC+BD=E\)，
+\[
+X=EX=(AC+BD)X=C(AX)+D(BX)=0.
+\]
+因此 \(V_1\cap V_2=\{0\}\)。
+
+再证 \(V=V_1+V_2\)。若 \(X\in V\)，则 \(ABX=0\)，且
+\[
+X=ACX+BDX.
+\]
+由两两可交换，\(B(ACX)=C(ABX)=0\)，所以 \(ACX\in V_2\)；同理 \(A(BDX)=D(ABX)=0\)，所以 \(BDX\in V_1\)。故 \(X\in V_1+V_2\)，即 \(V\subseteq V_1+V_2\)。反过来，若 \(X=X_1+X_2\)，其中 \(AX_1=0\)、\(BX_2=0\)，则
+\[
+ABX=ABX_1+ABX_2=B(AX_1)+A(BX_2)=0,
+\]
+从而 \(X\in V\)，所以 \(V_1+V_2\subseteq V\)。综上，\(V=V_1+V_2\)，且 \(V_1\cap V_2=\{0\}\)，因此 \(V=V_1\oplus V_2\)。
+
+\item[第 6 题] 设 \(\eta_1,\ldots,\eta_r\) 是 \(\sigma(V)\) 的一组基，并对每个 \(i\) 取 \(\xi_i\in V\)，使得 \(\sigma(\xi_i)=\eta_i\)。设 \(\zeta_1,\ldots,\zeta_s\) 是 \(\ker\sigma=\sigma^{-1}(0)\) 的一组基。
+
+先证 \(\xi_1,\ldots,\xi_r,\zeta_1,\ldots,\zeta_s\) 线性无关。若
+\[
+\sum_{i=1}^r c_i\xi_i+\sum_{j=1}^s d_j\zeta_j=0,
+\]
+两边作用 \(\sigma\)，利用 \(\sigma(\zeta_j)=0\)，得到 \(\sum_{i=1}^r c_i\eta_i=0\)。由于 \(\eta_1,\ldots,\eta_r\) 线性无关，故所有 \(c_i=0\)。原关系随即化为 \(\sum_{j=1}^s d_j\zeta_j=0\)；由 \(\zeta_1,\ldots,\zeta_s\) 线性无关，所有 \(d_j=0\)。
+
+再证这组向量张成 \(V\)。任取 \(v\in V\)。因为 \(\sigma(v)\in\sigma(V)\)，存在标量 \(c_1,\ldots,c_r\)，使得 \(\sigma(v)=\sum_{i=1}^r c_i\eta_i\)。于是
+\[
+\sigma\left(v-\sum_{i=1}^r c_i\xi_i\right)=0,
+\]
+所以 \(v-\sum_{i=1}^r c_i\xi_i\in\ker\sigma\)。由 \(\zeta_1,\ldots,\zeta_s\) 是核的一组基，存在标量 \(d_1,\ldots,d_s\)，使得 \(v-\sum_{i=1}^r c_i\xi_i=\sum_{j=1}^s d_j\zeta_j\)。故任意 \(v\in V\) 都是所列向量的线性组合。
+
+因此这些向量构成 \(V\) 的一组基，故 \(n=\dim V=r+s=\dim\sigma(V)+\dim\ker\sigma\)。也就是 \(\operatorname{rank}\sigma+\operatorname{nullity}\sigma=n\)。
+
+\item[第 7 题] (1) 当 \(i\ne j\) 时，由 \(A^{\mathsf T}=A\) 及 \(A\alpha_i=\lambda_i\alpha_i\)、\(A\alpha_j=\lambda_j\alpha_j\)，有
+\[
+\lambda_i\alpha_i^{\mathsf T}\alpha_j=(A\alpha_i)^{\mathsf T}\alpha_j=\alpha_i^{\mathsf T}A\alpha_j=\lambda_j\alpha_i^{\mathsf T}\alpha_j.
+\]
+因 \(\lambda_i\ne\lambda_j\)，故 \(\alpha_i^{\mathsf T}\alpha_j=0\)。令 \(e_i=\alpha_i/\|\alpha_i\|\)，并取 \(S=(e_1,\ldots,e_n)\)。这些向量构成标准正交组，故 \(S^{\mathsf T}S=I_n\)，\(S\) 为正交阵。又 \(Ae_i=\lambda_i e_i\)，故
+\[
+AS=S\operatorname{diag}(\lambda_1,\ldots,\lambda_n),\qquad S^{\mathsf T}AS=\operatorname{diag}(\lambda_1,\ldots,\lambda_n).
+\]
+
+(2) 任取满足 \(X^{\mathsf T}X=1\) 的 \(X\)，令 \(Y=S^{\mathsf T}X=(y_1,\ldots,y_n)^{\mathsf T}\)。因 \(S\) 正交，\(Y^{\mathsf T}Y=1\)，且由 (1) 得 \(A=S\operatorname{diag}(\lambda_1,\ldots,\lambda_n)S^{\mathsf T}\)。于是
+\[
+X^{\mathsf T}AX=\sum_{i=1}^n\lambda_i y_i^2\ge \lambda_1\sum_{i=1}^n y_i^2=\lambda_1.
+\]
+取 \(X=e_1\) 时等号成立，因此
+\[
+\lambda_1=\min_{X\in\mathbb R^n,\ X^{\mathsf T}X=1}X^{\mathsf T}AX.
+\]
+\end{description}
+\end{document}

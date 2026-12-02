@@ -1,0 +1,174 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南师范大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 所有4阶方阵组成的16维线性空间中，是否能找到一个4阶方阵 $A$，使得 $A,A^2,A^3,A^4,A^5$ 线性无关？
+
+\item[第 2 题] 设 $\mathcal A$ 是线性空间 $V$ 上的线性变换，$f(t),g(t)$ 是两个多项式，$h(t)=f(t)g(t)$，问什么情况下有 $f(\mathcal A)V\cap g(\mathcal A)V=h(\mathcal A)V$？
+
+\item[第 3 题] $V_1,V_2,\cdots,V_s$ 是线性空间 $U$ 的子空间，问什么情况下有 $U=\bigcup_{i=1}^{s}V_i$？
+
+\item[第 4 题] 已知实矩阵 $A$ 的顺序主子式均非负，$A$ 是否半正定？
+
+\item[第 5 题] 两个矩阵的特征多项式和最小多项式均相等，是否能得到它们相似？
+
+\item[第 6 题] 将多项式 $x^8-x^7+7x^2-6x-1$ 在有理数域上分解成不可约因式的乘积。
+
+\item[第 7 题] 求复矩阵 $\begin{pmatrix}a_0&a_1&a_2&\cdots&a_{n-2}&a_{n-1}\\a_{n-1}&a_0&a_1&\cdots&a_{n-3}&a_{n-2}\\a_{n-2}&a_{n-1}&a_0&\cdots&a_{n-4}&a_{n-3}\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\a_2&a_3&a_4&\cdots&a_0&a_1\\a_1&a_2&a_3&\cdots&a_{n-1}&a_0\end{pmatrix}$ 的特征值和特征向量。
+
+\item[第 8 题] 计算行列式 $\begin{vmatrix}1^3&2^3&3^3&4^3\\2^3&3^3&4^3&5^3\\3^3&4^3&5^3&6^3\\(\frac12)^3&(\frac32)^3&(\frac52)^3&(\frac72)^3\end{vmatrix}$。
+
+\item[第 9 题] 已知 $S=\{XY-YX\mid X,Y\in\mathbb F^{n\times n}\}$。(1) 证明：$S=\{X\in\mathbb F^{n\times n}\mid\operatorname{tr}(X)=0\}$。(2) 求 $\dim S$。
+
+\item[第 10 题] 设 $a_1,a_2,\cdots,a_n$ 是两两互异的整数，证明：$\prod_{i=1}^{n}(x-a_i)-1$ 在有理数域上不可约。
+
+\item[第 11 题] 设 $A$ 是正定的正交矩阵，证明：$A=E$。
+
+\item[第 12 题] 设 $\mathcal A$ 是数域 $P$ 上 $n$ 维线性空间 $V$ 上的一个线性变换，$u\in V$，且 $u,\mathcal Au,\mathcal A^2u,\cdots,\mathcal A^{n-1}u$ 构成 $V$ 的一组基，记 $L(V)$ 是 $V$ 上所有线性变换的集合。(1) 记 $C(\mathcal A)=\{\mathcal B\in L(V)\mid\mathcal A\mathcal B=\mathcal B\mathcal A\}$，证明：$C(\mathcal A)$ 为线性空间。(2) 证明：$\dim C(\mathcal A)=n$。(3) 证明：若 $\mathcal B\in C(\mathcal A)$，则存在 $f(x)\in P[x]$，使得 $\mathcal B=f(\mathcal A)$。
+
+\item[第 13 题] 设 $A_{ij}$（$i,j=1,2,\cdots,n$）是 $n^2$ 个非零矩阵，满足 $A_{ik}A_{lj}=\begin{cases}A_{ij},&k=l;\\O,&k\ne l.\end{cases}$ 证明：存在公共的可逆矩阵 $P$，使得 $P^{-1}A_{ij}P$ 是第 $i$ 行第 $j$ 列元素为1、其余元素为0的矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 不能。设 $A$ 的特征多项式为 $\lambda^4+c_3\lambda^3+c_2\lambda^2+c_1\lambda+c_0$。由 Cayley–Hamilton 定理，$A^4+c_3A^3+c_2A^2+c_1A+c_0E=O$，其中 $E$ 为单位矩阵，$O$ 为零矩阵。若 $c_0=0$，该式即给出 $A,A^2,A^3,A^4$ 的非平凡线性关系；若 $c_0\ne0$，将该式右乘 $A$，得到 $A^5+c_3A^4+c_2A^3+c_1A^2+c_0A=O$，是 $A,A^2,A^3,A^4,A^5$ 的非平凡线性关系。因此无论 $A$ 如何取值，这五个矩阵都线性相关，不能找到题中所说的矩阵。
+
+\item[第 2 题] 当 $f(t)$ 与 $g(t)$ 互素时，该等式成立。由于 $f(\mathcal A)$ 与 $g(\mathcal A)$ 都是 $\mathcal A$ 的多项式，彼此可交换，故
+\[
+(fg)(\mathcal A)V\subseteq f(\mathcal A)V\cap g(\mathcal A)V.
+\]
+反过来，取 $y\in f(\mathcal A)V\cap g(\mathcal A)V$，则存在 $u,v\in V$ 使得 $y=f(\mathcal A)u=g(\mathcal A)v$。由互素条件，存在多项式 $p(t),q(t)$ 满足 $p(t)f(t)+q(t)g(t)=1$。代入 $\mathcal A$，并利用 $y=g(\mathcal A)v=f(\mathcal A)u$，得
+\[
+\begin{aligned}
+y&=p(\mathcal A)f(\mathcal A)y+q(\mathcal A)g(\mathcal A)y\\
+&=(fg)(\mathcal A)\bigl(p(\mathcal A)v+q(\mathcal A)u\bigr).
+\end{aligned}
+\]
+因此 $y\in(fg)(\mathcal A)V$，从而 $f(\mathcal A)V\cap g(\mathcal A)V=(fg)(\mathcal A)V=h(\mathcal A)V$。
+
+\item[第 3 题] 设基域为 $K$。若 $K$ 是无限域，则 $U=\bigcup_{i=1}^{s}V_i$ 当且仅当至少有一个 $V_i=U$。充分性显然。
+
+证明必要性。反设每个 $V_i$ 都是 $U$ 的真子空间。对每个 $i$，取非零线性函数 $\varphi_i\in U^*$，使 $V_i\subseteq\ker\varphi_i$。令 $P(x)=\prod_{i=1}^{s}\varphi_i(x)$。若这些子空间覆盖 $U$，则每个 $x\in U$ 至少属于一个 $V_i$，因而 $P(x)=0$。
+
+取有限维子空间 $X\subseteq U$，使每个 $\varphi_i$ 在 $X$ 上的限制都非零（例如，对每个 $i$ 取 $x_i$ 使 $\varphi_i(x_i)\ne0$，再令 $X=\operatorname{span}\{x_1,\ldots,x_s\}$）。于是 $P|_X$ 是非零多项式。无限域上的非零多项式不可能处处取零，矛盾。因此必有某个 $V_i=U$。
+
+若基域有限，该结论不一定成立。例如 $U=\mathbb F_2^2$ 的三个一维子空间都是真子空间，但它们的并等于 $U$。所以题干未限定基域时，需保留这一例外说明。
+
+\item[第 4 题] 答案是否定的。取实对称矩阵 $A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$。它的顺序主子式为 $\Delta_1=0$、$\Delta_2=\det A=0$，均非负。但取 $x=(0,1)^T$，则 $x^TAx=-1<0$，故 $A$ 不是半正定矩阵。因此，顺序主子式均非负不能推出矩阵半正定。
+
+\item[第 5 题] 不能。取\(4\)阶矩阵
+\[
+A=J_2(0)\oplus J_2(0),\qquad B=J_2(0)\oplus J_1(0)\oplus J_1(0),
+\]
+其中
+\[
+J_2(0)=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad J_1(0)=(0).
+\]
+两者都是幂零矩阵，故特征多项式均为\(x^4\)。又因两者均非零且平方为零，最小多项式均为\(x^2\)。但\(\operatorname{rank}A=2\)，而\(\operatorname{rank}B=1\)；相似矩阵的秩相同，因此\(A\)与\(B\)不相似。故特征多项式和最小多项式均相等，仍不能推出矩阵相似。
+
+\item[第 6 题] 令 $f(x)=x^8-x^7+7x^2-6x-1$。直接计算得 $f(1)=0$，且多项式除法给出
+\[
+f(x)=(x-1)q(x),\qquad q(x)=x^7+7x+1.
+\]
+下面证明 $q(x)$ 在 $\mathbb{Q}[x]$ 中不可约。它是本原多项式；模 $2$ 化简得 $\bar q(x)=x^7+x+1\in\mathbb{F}_2[x]$。若 $\bar q$ 可约，由于其次数为 $7$，必有次数不超过 $3$ 的不可约因子。次数不超过 $3$ 的首一不可约多项式只有 $x,x+1,x^2+x+1,x^3+x+1,x^3+x^2+1$。而 $\bar q(0)=\bar q(1)=1$，故没有一次因子；并且
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \bar q(x)\equiv 1\pmod{x^2+x+1},\qquad
+\bar q(x)\equiv x\pmod{x^3+x+1},\qquad
+\bar q(x)\equiv x\pmod{x^3+x^2+1}.\)}\]
+
+因此 $\bar q$ 没有次数不超过 $3$ 的不可约因子，故在 $\mathbb{F}_2[x]$ 中不可约。由 Gauss 引理，$q$ 在 $\mathbb{Q}[x]$ 中不可约。因此所求分解为
+\[
+\boxed{x^8-x^7+7x^2-6x-1=(x-1)(x^7+7x+1)}.
+\]
+
+\item[第 7 题] 令 $\omega_k=\exp\!\left(\frac{2\pi i k}{n}\right)$，其中 $k=0,1,\ldots,n-1$，并取 $v_k=(1,\omega_k,\omega_k^2,\ldots,\omega_k^{n-1})^T$。以 $0,1,\ldots,n-1$ 为行列指标，矩阵元素为 $C_{ij}=a_{j-i\ (\mathrm{mod}\ n)}$。于是
+\[
+(Cv_k)_i=\sum_{j=0}^{n-1}a_{j-i\ (\mathrm{mod}\ n)}\omega_k^j.
+\]
+令 $l\equiv j-i\pmod n$。当 $j$ 遍历所有指标时，$l$ 也遍历 $0,1,\ldots,n-1$；又因 $\omega_k^n=1$，有 $\omega_k^j=\omega_k^{l+i}$。因此
+\[
+(Cv_k)_i=\sum_{l=0}^{n-1}a_l\omega_k^{l+i}
+=\left(\sum_{l=0}^{n-1}a_l\omega_k^l\right)\omega_k^i.
+\]
+故 $Cv_k=\lambda_kv_k$，其中
+\[
+\lambda_k=\sum_{l=0}^{n-1}a_l\omega_k^l
+=a_0+a_1\omega_k+\cdots+a_{n-1}\omega_k^{n-1},\qquad k=0,1,\ldots,n-1.
+\]
+所以这些是全部特征值及其对应特征向量。由于 $\omega_0,\ldots,\omega_{n-1}$ 两两不同，向量 $v_0,\ldots,v_{n-1}$ 构成 Vandermonde 矩阵的列，线性无关并构成一组基。若若干 $\lambda_k$ 相同，对应的这些 $v_k$ 张成该特征值的特征子空间。
+
+\item[第 8 题] 令 $t_1=1,t_2=2,t_3=3,t_4=\frac12$，并令 $p_j(t)=(t+j)^3$（$j=0,1,2,3$）。原矩阵的第 $i$ 行第 $j+1$ 列即为 $p_j(t_i)$。在基 $1,t,t^2,t^3$ 下，$p_j(t)=j^3+3j^2t+3jt^2+t^3$，故原矩阵可写为 $VB$，其中 $V=(1,t_i,t_i^2,t_i^3)_{1\le i\le4}$，且
+\[
+B=\begin{pmatrix}0&1&8&27\\0&3&12&27\\0&3&6&9\\1&1&1&1\end{pmatrix}.
+\]
+直接计算得 $\det B=108$。由范德蒙德行列式公式，
+\[
+\det V=\prod_{1\le i<j\le4}(t_j-t_i)
+=(2-1)(3-1)\left(\frac12-1\right)(3-2)\left(\frac12-2\right)\left(\frac12-3\right)
+=-\frac{15}{4}.
+\]
+因此原行列式为 $\det(VB)=\det V\det B=-\frac{15}{4}\cdot108=\boxed{-405}$。
+
+\item[第 9 题] 对任意 $X,Y\in\mathbb F^{n\times n}$，由迹的循环性质，$\operatorname{tr}(XY-YX)=0$，故 $S\subseteq\{A\in\mathbb F^{n\times n}:\operatorname{tr}(A)=0\}$。
+
+按本题通常的数域约定，$\mathbb F$ 是无限域且特征为 $0$。先证：任意迹为零的矩阵都相似于对角元全为零的矩阵。对矩阵阶数归纳。若 $A=\alpha I$，则 $0=\operatorname{tr}(A)=n\alpha$，由特征为 $0$ 得 $A=0$。若 $A$ 不是数量矩阵，则存在向量 $v$ 使 $v,Av$ 线性无关。取 $e_1=v,e_2=Av$ 并扩充为一组基，则 $A$ 在此基下的第一个对角元为零。写成分块矩阵 $\begin{pmatrix}0&*\\ *&C\end{pmatrix}$，有 $\operatorname{tr}(C)=0$；由归纳假设，在后面 $n-1$ 维子空间内换基使 $C$ 的对角元全为零。归纳完成。
+
+现取任意 $A$ 满足 $\operatorname{tr}(A)=0$。由上面的结论，存在可逆矩阵 $Q$，使 $B=Q^{-1}AQ=(b_{ij})$ 的对角元全为零。因 $\mathbb F$ 无限，可取两两不同的 $\lambda_1,\ldots,\lambda_n\in\mathbb F$，令 $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，并定义 $Y=(y_{ij})$：$y_{ii}=0$，且当 $i\ne j$ 时 $y_{ij}=b_{ij}/(\lambda_i-\lambda_j)$。于是 $DY-YD=B$。因此
+\[
+A=Q(DY-YD)Q^{-1}=(QDQ^{-1})(QYQ^{-1})-(QYQ^{-1})(QDQ^{-1}),
+\]
+故 $A\in S$。所以 $S=\ker(\operatorname{tr})$。
+
+迹映射 $\operatorname{tr}:\mathbb F^{n\times n}\to\mathbb F$ 是非零线性映射（例如 $\operatorname{tr}(E_{11})=1$），故其秩为 $1$。由秩—零化度定理，$\dim S=n^2-1$。
+
+\item[第 10 题] 记 \(F(x)=\prod_{i=1}^{n}(x-a_i)-1\)。当 \(n=1\) 时，\(F(x)=x-a_1-1\) 是一次首一多项式，故不可约。以下设 \(n\ge 2\)。
+
+反设 \(F\) 在 \(\mathbb Q[x]\) 中可约。由 Gauss 引理，存在正次数首一多项式 \(g,h\in\mathbb Z[x]\)，使得 \(F=gh\)。对每个 \(i\)，有 \(F(a_i)=-1\)，故 \(g(a_i)h(a_i)=-1\)。因两因子值均为整数，只能一者为 \(1\)、另一者为 \(-1\)，于是 \(g(a_i)+h(a_i)=0\)。因此 \(g+h\) 有 \(n\) 个互异根 \(a_1,\ldots,a_n\)。
+
+又因 \(\deg g+\deg h=n\)，且二者次数均为正，故 \(\deg(g+h)\le\max(\deg g,\deg h)<n\)。所以 \(g+h\equiv0\)，即 \(h=-g\)，这与 \(g,h\) 都是首一多项式矛盾。因此 \(F\) 在 \(\mathbb Q[x]\) 上不可约。
+
+\item[第 11 题] 由正定矩阵的定义，$A$ 是实对称矩阵，且其特征值均为正。故存在正交矩阵 $Q$ 和正对角矩阵 $\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，使得 $A=Q\Lambda Q^T$。又因 $A$ 正交，$A^TA=E$；结合 $A^T=A$，得 $A^2=E$。因此 $Q\Lambda^2Q^T=E$，从而 $\Lambda^2=E$。于是每个正特征值满足 $\lambda_i^2=1$，故 $\lambda_i=1$。所以 $\Lambda=E$，进而 $A=E$。
+
+\item[第 12 题] (1) 若 $\mathcal B_1,\mathcal B_2\in C(\mathcal A)$，则二者均与 $\mathcal A$ 交换。对任意 $c_1,c_2\in P$，
+\[
+\mathcal A(c_1\mathcal B_1+c_2\mathcal B_2)
+=c_1\mathcal A\mathcal B_1+c_2\mathcal A\mathcal B_2
+=(c_1\mathcal B_1+c_2\mathcal B_2)\mathcal A.
+\]
+因此 $C(\mathcal A)$ 对线性组合封闭；零变换也属于其中，故它是 $L(V)$ 的线性子空间。
+
+
+(2) 定义线性映射 $\Phi:C(\mathcal A)\to V$，$\Phi(\mathcal B)=\mathcal Bu$。若 $\Phi(\mathcal B)=0$，由 $\mathcal A\mathcal B=\mathcal B\mathcal A$ 可得，对 $k=0,1,\ldots,n-1$，
+\[
+\mathcal B(\mathcal A^ku)=\mathcal A^k\mathcal Bu=0.
+\]
+这些向量构成 $V$ 的一组基，故 $\mathcal B=0$，所以 $\Phi$ 单射。任取 $v\in V$，写成 $v=\sum_{k=0}^{n-1}c_k\mathcal A^ku$，并令 $f(x)=\sum_{k=0}^{n-1}c_kx^k$。多项式算子 $f(\mathcal A)$ 与 $\mathcal A$ 交换，且 $\Phi(f(\mathcal A))=f(\mathcal A)u=v$，故 $\Phi$ 满射。因此 $C(\mathcal A)\cong V$，从而 $\dim C(\mathcal A)=n$。
+
+
+(3) 任取 $\mathcal B\in C(\mathcal A)$。由于 $u,\mathcal Au,\ldots,\mathcal A^{n-1}u$ 是基，存在 $c_0,\ldots,c_{n-1}\in P$ 使 $\mathcal Bu=\sum_{k=0}^{n-1}c_k\mathcal A^ku$。令 $f(x)=\sum_{k=0}^{n-1}c_kx^k$，则 $\mathcal Bu=f(\mathcal A)u$。对每个 $k=0,1,\ldots,n-1$，利用 $\mathcal B$ 与 $\mathcal A$ 交换，得到
+\[
+\mathcal B(\mathcal A^ku)=\mathcal A^k\mathcal Bu
+=\mathcal A^kf(\mathcal A)u
+=f(\mathcal A)\mathcal A^ku.
+\]
+因此 $\mathcal B$ 与 $f(\mathcal A)$ 在一组基上的作用相同，故 $\mathcal B=f(\mathcal A)$。
+
+\item[第 13 题] 在底域上的列向量空间中，因 $A_{11}\ne O$，可取向量 $w$ 使 $A_{11}w\ne0$。令 $u=A_{11}w$，则由题设 $A_{11}^2=A_{11}$，故 $A_{11}u=u\ne0$。对 $i=1,\ldots,n$，令 $v_i=A_{i1}u$。由题设 $A_{1i}A_{i1}=A_{11}$，于是 $A_{1i}v_i=u\ne0$，故每个 $v_i$ 都非零。
+
+若 $\sum_{i=1}^n c_i v_i=0$，对任意 $j$ 用 $A_{1j}$ 左乘，利用 $A_{1j}A_{i1}=0$（$i\ne j$）及 $A_{1j}A_{j1}=A_{11}$，得 $c_j u=0$，从而 $c_j=0$。这对每个 $j$ 都成立，所以 $v_1,\ldots,v_n$ 线性无关，因而构成底空间的一组基。
+
+再由题设，$A_{ij}v_k=A_{ij}A_{k1}u$ 在 $j=k$ 时等于 $A_{i1}u=v_i$，在 $j\ne k$ 时等于 $0$。令 $P=(v_1\ v_2\ \cdots\ v_n)$，则 $P$ 可逆；上述作用关系说明 $A_{ij}P=PE_{ij}$，其中 $E_{ij}$ 是第 $i$ 行第 $j$ 列为 $1$、其余元素为 $0$ 的矩阵。因此 $P^{-1}A_{ij}P=E_{ij}$，对所有 $i,j$ 同时成立。
+\end{description}
+\end{document}

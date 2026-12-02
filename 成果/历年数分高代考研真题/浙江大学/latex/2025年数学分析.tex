@@ -1,0 +1,181 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 浙江大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算 $\displaystyle \lim_{n\to\infty}n^2\left(\arctan\frac{2024}{n}-\arctan\frac{2024}{n+1}\right)$。
+
+\item[第 2 题] $z=z(x,y)$ 由隐式方程 $f(z-x,z-y)=0$ 确定，$f(u,v)$ 有一阶偏导数，且 $\frac{\partial f}{\partial u}+\frac{\partial f}{\partial v}\ne0$。计算 $\frac{\partial z}{\partial x}+\frac{\partial z}{\partial y}$。
+
+\item[第 3 题] 计算 $\displaystyle \int_{-8}^{8}\frac{1+\sin x}{1+\sqrt[3]{x^2}}\,dx$。
+
+\item[第 4 题] 设 $\Sigma=\{(x,y,z):x^2+y^2+z^2=1,\ z\ge0\}$，取上侧，计算 $\displaystyle\iint_\Sigma x^2\,dy\,dz+y^2\,dz\,dx+(z^2+\sin(xy))\,dx\,dy$。
+
+\item[第 5 题] 设 $\{a_n\}$ 为非负递减数列，且级数 $\displaystyle\sum_{n=1}^{\infty}a_n$ 收敛。证明：$\displaystyle\lim_{n\to\infty}na_n=0$。
+
+\item[第 6 题] 设 $f(x)$ 在闭区间 $[0,1]$ 上连续，且对任意 $x\in(0,1)$，右导数 $f'_+(x)$ 存在。若 $f(0)=f(1)$，证明：存在 $\xi\in(0,1)$，使得 $f'_+(\xi)\le0$。
+
+\item[第 7 题] 叙述闭区间套定理，并用该定理证明闭区间上连续函数可达最大值。
+
+\item[第 8 题] 设 $f(x,y)=\begin{cases}(x+y)^2\sin\frac{1}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}$ 讨论 $f$ 和 $f$ 的偏导数在 $(0,0)$ 处的连续性，以及 $f$ 在 $(0,0)$ 处的可微性。
+
+\item[第 9 题] 证明：$\displaystyle\sum_{n=1}^{\infty}n^2e^{-nx}$ 在 $(0,+\infty)$ 上非一致收敛，在 $[1,+\infty)$ 上一致收敛。
+
+\item[第 10 题] 证明：$f(x)$ 在 $(0,1)$ 上一致连续的充要条件是：对任意 $(0,1)$ 上的 Cauchy 列 $\{x_n\}$，$\{f(x_n)\}$ 也是 Cauchy 列。
+
+\item[第 11 题] 设 $\{r_n\}_{n=1}^{\infty}$ 为全体有理数，令 $\displaystyle f(x)=\sum_{n:\,r_n<x}\frac1{2^n}$，其中上述和式对所有满足 $r_n<x$ 的正整数 $n$ 求和。证明：$f(x)$ 在无理点连续，在有理点处间断，且单调递增。
+
+\item[第 12 题] 对任意实数 $x$ 与正整数 $n$，记 $\varphi_n(x)=\frac{n}{\sqrt{\pi}}e^{-n^2x^2}$。证明：对任意在实轴上连续且有界的函数 $f$，对任意实数 $x$，有 $\displaystyle\lim_{n\to\infty}\int_{-\infty}^{+\infty}f(y)\varphi_n(x-y)\,dy=f(x)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $a=2024$，并设 $\phi(x)=\arctan\frac{a}{x}$（$x>0$），则 $\phi'(x)=-\frac{a}{x^2+a^2}$。由拉格朗日中值定理，对每个正整数 $n$，存在 $\xi_n\in(n,n+1)$，使得
+\[
+\arctan\frac{a}{n}-\arctan\frac{a}{n+1}
+=\phi(n)-\phi(n+1)
+=-\phi'(\xi_n)
+=\frac{a}{\xi_n^2+a^2}.
+\]
+因此原式中的数列为 $\frac{an^2}{\xi_n^2+a^2}$。由于 $n<\xi_n<n+1$，有 $\xi_n/n\to1$，从而
+\[
+\lim_{n\to\infty}\frac{an^2}{\xi_n^2+a^2}=a=2024.
+\]
+故所求极限为 $2024$。
+
+\item[第 2 题] 令 $u=z-x$，$v=z-y$。对 $x$ 求偏导，由 $f(u,v)=0$ 得
+\[
+f_u(u,v)(z_x-1)+f_v(u,v)z_x=0,
+\]
+故 $(f_u+f_v)z_x=f_u$。对 $y$ 求偏导得
+\[
+f_u(u,v)z_y+f_v(u,v)(z_y-1)=0,
+\]
+故 $(f_u+f_v)z_y=f_v$。由于题设 $f_u+f_v\ne0$，两式相加可得
+\[
+\frac{\partial z}{\partial x}+\frac{\partial z}{\partial y}=z_x+z_y=1.
+\]
+
+\item[第 3 题] 由于 $\sqrt[3]{x^2}=|x|^{2/3}$，分母是偶函数，故 $\dfrac{\sin x}{1+\sqrt[3]{x^2}}$ 是奇函数，其在对称区间上的积分为 $0$。因此
+\[
+\begin{aligned}
+\int_{-8}^{8}\frac{1+\sin x}{1+\sqrt[3]{x^2}}\,dx
+&=2\int_0^8\frac{dx}{1+x^{2/3}}.
+\end{aligned}
+\]
+令 $x=t^3$，则 $dx=3t^2\,dt$，积分限由 $0,8$ 变为 $0,2$。于是
+\[
+\begin{aligned}
+2\int_0^8\frac{dx}{1+x^{2/3}}
+&=6\int_0^2\frac{t^2}{1+t^2}\,dt\\
+&=6\left[t-\arctan t\right]_0^2
+=12-6\arctan 2.
+\end{aligned}
+\]
+故原积分为 $\boxed{12-6\arctan 2}$。
+
+\item[第 4 题] 令向量场 $\mathbf F=(x^2,y^2,z^2+\sin(xy))$，所求为其通过上半球面 $\Sigma$ 的通量。上侧取向在该半球面上与外法向一致。以底面圆盘 $D=\{(x,y,0):x^2+y^2\le1\}$ 补成上半球体 $E$ 的边界；$D$ 的外法向为 $(0,0,-1)$。由高斯公式，$\iint_\Sigma\mathbf F\cdot\mathbf n\,dS+\iint_D\mathbf F\cdot\mathbf n\,dS=\iiint_E\nabla\cdot\mathbf F\,dV$。有 $\nabla\cdot\mathbf F=2x+2y+2z$，且 $E$ 关于 $x=0$、$y=0$ 对称，故 $2x$ 与 $2y$ 的积分均为零。于是用柱坐标计算：
+\[
+\iiint_E2z\,dV=\int_0^{2\pi}\int_0^1\int_0^{\sqrt{1-r^2}}2zr\,dz\,dr\,d\theta
+=2\pi\int_0^1r(1-r^2)\,dr=\frac{\pi}{2}.
+\]
+底面上的通量为 $\iint_D\mathbf F\cdot(0,0,-1)\,dA=-\iint_{x^2+y^2\le1}\sin(xy)\,dx\,dy=0$，因为被积函数关于 $x$ 为奇函数而圆盘关于 $x$ 对称。因此所求积分为 $\boxed{\frac{\pi}{2}}$。
+
+\item[第 5 题] 由于 $\sum_{n=1}^{\infty}a_n$ 收敛且各项非负，其尾和趋于 $0$。对 $n\ge 2$，令 $m=\lfloor n/2\rfloor+1$。当 $m\le k\le n$ 时，由数列递减知 $a_k\ge a_n$，且 $n-m+1=\lceil n/2\rceil\ge n/2$。因此
+\[
+0\le na_n\le 2\sum_{k=m}^{n}a_k\le 2\sum_{k=m}^{\infty}a_k.
+\]
+当 $n\to\infty$ 时，$m\to\infty$，故右端趋于 $0$。由夹逼定理，$\displaystyle\lim_{n\to\infty}na_n=0$。
+
+\item[第 6 题] 反设对所有 \(x\in(0,1)\)，都有 \(f'_{+}\)(x)>0。先证 f 在 (0,1) 上严格递增。任取 0<s<t<1，若 \(f(t)\le f(s)\)，连续函数 f 在 [s,t] 上取得最大值。由于 \(f(s)\ge f(t)\)，可取一个最大值点 \(c\in[s,t)\)（若 t 也是最大值点，则 s 也是最大值点）。对充分小的 h>0，有 \(f(c+h)\le f(c)\)，故右差商不大于 0；由右导数存在，得 \(f'_+(c)\le0\)，与反设矛盾。因此 f(s)<f(t)，内部严格递增得证。
+
+任取 0<a<b<c<1。由严格递增有 f(a)<f(c)。又由内部严格递增及端点连续性，令 \(x\to0^+\) 可得 \(f(0)\le f(a)\)，令 \(x\to1^-\) 可得 \(f(c)\le f(1)\)。于是 \(f(0)\le f(a)<f(c)\le f(1)\)，与 f(0)=f(1) 矛盾。故反设不成立，存在 \(\xi\in(0,1)\)，使得 \(f'_+(\xi)\le0\)。
+
+\item[第 7 题] 闭区间套定理：若闭区间列满足 $[a_1,b_1]\supset[a_2,b_2]\supset\cdots$，且 $b_n-a_n\to 0$，则存在唯一实数 $\xi$ 属于所有这些闭区间，即 $\xi\in\bigcap_{n=1}^{\infty}[a_n,b_n]$。
+
+先由该定理说明闭区间上的任意点列都有收敛子列。给定 $x_n\in[a,b]$，将区间二等分，选取一个包含无穷多个点列项的闭半区间；重复此过程，得到闭区间套 $I_r$，其中每个 $I_r$ 包含无穷多个点列项，且 $|I_r|=(b-a)/2^r\to0$。由闭区间套定理，存在 $\xi\in\bigcap_r I_r$。可依次选取严格递增的指标 $n_r$，使 $x_{n_r}\in I_r$。于是 $|x_{n_r}-\xi|\le |I_r|\to0$，故 $x_{n_r}\to\xi\in[a,b]$。
+
+设 $f$ 在 $[a,b]$ 上连续。先证其有界。若无界，可取 $x_n\in[a,b]$ 使 $|f(x_n)|>n$。由上面的结论，存在子列 $x_{n_k}\to\xi\in[a,b]$。连续性给出 $f(x_{n_k})\to f(\xi)$，但 $|f(x_{n_k})|>n_k\to\infty$，矛盾。因此 $f$ 有界。
+
+令 $M=\sup\{f(x):x\in[a,b]\}$。由上确界定义，对每个 $n$ 可取 $x_n\in[a,b]$，使 $M-\frac1n<f(x_n)\le M$。再取收敛子列 $x_{n_k}\to\xi\in[a,b]$。由连续性 $f(x_{n_k})\to f(\xi)$；而 $M-\frac1{n_k}<f(x_{n_k})\le M$，故 $f(x_{n_k})\to M$。因此 $f(\xi)=M$，即 $f$ 在 $[a,b]$ 上达到最大值。
+
+\item[第 8 题] 令 $r^2=x^2+y^2$。由 $|x+y|^2\le 2r^2$，有 $|f(x,y)|\le 2r^2$，故 $f(x,y)\to 0=f(0,0)$，所以 $f$ 在原点连续。
+
+原点处的偏导数为
+\[
+f_x(0,0)=\lim_{h\to0}h\sin\frac1{h^2}=0,\qquad
+f_y(0,0)=\lim_{h\to0}h\sin\frac1{h^2}=0.
+\]
+当 $(x,y)\ne(0,0)$ 时，
+\[
+\begin{aligned}
+f_x(x,y)&=2(x+y)\sin\frac1{r^2}-\frac{2x(x+y)^2}{r^4}\cos\frac1{r^2},\\
+f_y(x,y)&=2(x+y)\sin\frac1{r^2}-\frac{2y(x+y)^2}{r^4}\cos\frac1{r^2}.
+\end{aligned}
+\]
+沿 $y=0$，有 $f_x(x,0)=2x\sin(1/x^2)-(2/x)\cos(1/x^2)$。取 $x_n=(2\pi n)^{-1/2}$，则 $f_x(x_n,0)=-2/x_n\to-\infty$，故 $f_x$ 在原点不连续。类似地，沿 $x=0$ 取 $y_n=(2\pi n)^{-1/2}$，得 $f_y(0,y_n)=-2/y_n\to-\infty$，故 $f_y$ 在原点也不连续。
+
+由于 $f_x(0,0)=f_y(0,0)=0$，原点处候选线性主部为零；并且
+\[
+\frac{|f(x,y)-f(0,0)|}{\sqrt{x^2+y^2}}\le 2\sqrt{x^2+y^2}\longrightarrow 0.
+\]
+因此 $f$ 在原点可微，微分为零。综上，$f$ 在原点连续且可微，但两个偏导函数在原点均不连续。
+
+\item[第 9 题] 对任意固定的 $x>0$，令 $q=e^{-x}\in(0,1)$。几何级数求导可知 $\sum_{n=1}^{\infty}n^2q^n$ 收敛，因此原级数在 $(0,+\infty)$ 上逐点收敛。若其在该区间上一致收敛，则级数通项必须一致趋于 $0$。但对每个 $n$，$e^{-nx}$ 随 $x$ 递减，且当 $x\to0^+$ 时趋于 $1$，故 $\sup_{x>0}n^2e^{-nx}=n^2$，不趋于 $0$。因此原级数在 $(0,+\infty)$ 上非一致收敛。另一方面，在 $[1,+\infty)$ 上有 $0\le n^2e^{-nx}\le n^2e^{-n}$，且 $\sum_{n=1}^{\infty}n^2e^{-n}$ 收敛。由 Weierstrass 判别法，原级数在 $[1,+\infty)$ 上一致收敛。
+
+\item[第 10 题] 必要性：设 $f$ 在 $(0,1)$ 上一致连续。任取 $(0,1)$ 中的 Cauchy 列 $\{x_n\}$。给定 $\varepsilon>0$，由一致连续性，存在 $\delta>0$，使得对任意 $x,y\in(0,1)$，若 $|x-y|<\delta$，则 $|f(x)-f(y)|<\varepsilon$。由于 $\{x_n\}$ 是 Cauchy 列，存在 $N$，当 $m,n\ge N$ 时有 $|x_m-x_n|<\delta$，从而 $|f(x_m)-f(x_n)|<\varepsilon$。故 $\{f(x_n)\}$ 是 Cauchy 列。
+
+充分性：反设对每个 $(0,1)$ 中的 Cauchy 列 $\{x_n\}$，其像列 $\{f(x_n)\}$ 都是 Cauchy 列，但 $f$ 在 $(0,1)$ 上不一致连续。则存在 $\varepsilon_0>0$，对每个正整数 $n$，可取 $x_n,y_n\in(0,1)$，使得
+\[
+|x_n-y_n|<\frac1n,\qquad |f(x_n)-f(y_n)|\ge\varepsilon_0.
+\]
+由于 $\{x_n\}$ 有界，存在子列 $\{x_{n_k}\}$ 收敛于某个 $\alpha\in[0,1]$。又因 $|x_{n_k}-y_{n_k}|<1/n_k\to0$，故 $y_{n_k}\to\alpha$。令 $z_{2k-1}=x_{n_k}$、$z_{2k}=y_{n_k}$。则 $z_j\in(0,1)$ 且 $z_j\to\alpha$，所以 $\{z_j\}$ 是 $(0,1)$ 中的 Cauchy 列。按假设，$\{f(z_j)\}$ 应为 Cauchy 列；然而对每个 $k$，
+\[
+|f(z_{2k-1})-f(z_{2k})|=|f(x_{n_k})-f(y_{n_k})|\ge\varepsilon_0,
+\]
+这与 $\{f(z_j)\}$ 是 Cauchy 列矛盾。因此 $f$ 在 $(0,1)$ 上一致连续。
+
+\item[第 11 题] 对任意实数 $x$，级数收敛，因为 $0\le f(x)\le\sum_{n=1}^{\infty}2^{-n}=1$。若 $x<y$，则每个满足 $r_n<x$ 的项也满足 $r_n<y$，故 $f(x)\le f(y)$。又由有理数稠密性，可取 $r_m\in(x,y)$，该项计入 $f(y)$ 而不计入 $f(x)$，因此 $f(y)-f(x)\ge 2^{-m}>0$。所以 $f$ 严格递增，因而单调递增。
+
+设 $x$ 是无理数，任取 $\varepsilon>0$，选 $N$ 使 $\sum_{n=N+1}^{\infty}2^{-n}<\varepsilon$。由于 $r_1,\ldots,r_N$ 均不等于 $x$，令 $\delta=\frac12\min_{1\le n\le N}|x-r_n|>0$。当 $|y-x|<\delta$ 时，对每个 $n\le N$，$r_n<y$ 与 $r_n<x$ 同真同假，故前 $N$ 项对 $f(y)$ 和 $f(x)$ 的贡献相同。于是
+\[
+|f(y)-f(x)|\le\sum_{n=N+1}^{\infty}2^{-n}<\varepsilon,
+\]
+所以 $f$ 在 $x$ 连续。
+
+设 $x$ 是有理数，取 $m$ 使 $x=r_m$。对任意 $y>x$，第 $m$ 项计入 $f(y)$ 而不计入 $f(x)$，且其余项对差值的贡献非负，因此 $f(y)-f(x)\ge 2^{-m}$。故从右侧趋近 $x$ 时，函数值与 $f(x)$ 的差不可能趋于 $0$，$f$ 在 $x$ 间断。
+
+\item[第 12 题] 先作变量代换 $u=nt$，得到
+\[
+\int_{-\infty}^{+\infty}\varphi_n(t)\,dt=\frac{n}{\sqrt{\pi}}\int_{-\infty}^{+\infty}e^{-n^2t^2}\,dt=\frac{1}{\sqrt{\pi}}\int_{-\infty}^{+\infty}e^{-u^2}\,du=1.
+\]
+因此对固定的 $x$，记
+\[
+I_n=\int_{-\infty}^{+\infty}f(y)\varphi_n(x-y)\,dy,
+\]
+由核的归一化可得
+\[
+I_n-f(x)=\int_{-\infty}^{+\infty}\bigl(f(y)-f(x)\bigr)\varphi_n(x-y)\,dy.
+\]
+这些积分均收敛，因为 $f$ 有界而 $\varphi_n$ 可积。取 $M$ 使得 $|f(y)|\le M$ 对所有 $y$ 成立。给定 $\varepsilon>0$，由 $f$ 在 $x$ 处连续，存在 $\delta>0$，使得当 $|y-x|<\delta$ 时 $|f(y)-f(x)|<\varepsilon$。利用 $\varphi_n\ge0$ 及其积分为 $1$，有
+\[
+\begin{aligned}
+|I_n-f(x)|&\le \varepsilon\int_{|y-x|<\delta}\varphi_n(x-y)\,dy+2M\int_{|y-x|\ge\delta}\varphi_n(x-y)\,dy\\
+&\le \varepsilon+2M\int_{|t|\ge\delta}\varphi_n(t)\,dt\\
+&=\varepsilon+\frac{2M}{\sqrt{\pi}}\int_{|u|\ge n\delta}e^{-u^2}\,du.
+\end{aligned}
+\]
+高斯函数可积，故最后一个尾积分趋于 $0$。于是 $\limsup_{n\to\infty}|I_n-f(x)|\le\varepsilon$。由于 $\varepsilon$ 任意，$I_n\to f(x)$，即得所证。
+\end{description}
+\end{document}

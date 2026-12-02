@@ -1,0 +1,254 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle \lim_{n\to\infty}\frac{\sum_{k=1}^{n}\sqrt[k]{k^2+2^k}}{n}\)。
+
+\item[第 2 题] 计算 \(\displaystyle \iint_{[0,1]\times[0,1]}\left|xy-\frac14\right|\,dx\,dy\)。
+
+\item[第 3 题] 已知 \(f(x)\) 为连续函数，且 \(\displaystyle \lim_{x\to0}\frac{\ln(1+2x^2)-xf(x)}{x^2}=0\)，求 \(\displaystyle \lim_{x\to0}\frac{f(x)}x\)。
+
+\item[第 4 题] 设 \(x_n=(1+\alpha)(1+\alpha^2)(1+\alpha^4)\cdots(1+\alpha^{2^n})\)，\(|\alpha|<1\)，求 \(\displaystyle \lim_{n\to\infty}x_n\)。
+
+\item[第 5 题] 计算 \(\displaystyle \sup_{0<s<1}\int_0^1|\ln|s-t||\,dt\)。
+
+\item[第 6 题] 设 \(\displaystyle f(x)=\begin{cases}x,&-1\le x\le 2,\\0,&\text{其他},\end{cases}\) 计算 \(\displaystyle\iint_{\mathbb R^2}f(x)f(x^3-y)\,dx\,dy\)。
+
+\item[第 7 题] 设 \(L:\ |x|+|y|=1\)，取逆时针方向，求 \(\displaystyle \oint_L\frac{-y-x^2}{x^2+y^2+2|xy|}\,dx+\frac{x+y^2}{x^2+y^2+2|xy|}\,dy\)。
+
+\item[第 8 题] 求极限 \(\displaystyle \lim_{n\to\infty}\frac{\cos\frac{\pi}{4n}+\cos\frac{3\pi}{4n}+\cdots+\cos\frac{(2n-1)\pi}{4n}}{\sqrt{n^2+n+1}}\)。
+
+\item[第 9 题] 求函数项级数 \(\displaystyle \sum_{n=1}^{\infty}\frac{(-1)^n n+x\sin nx}{n^2+x^2}\) 的收敛域。
+
+\item[第 10 题] 求 \(\displaystyle \iint_S |z|\,dS\)，其中 \(S\) 为球面 \(x^2+y^2+z^2=a^2\) 位于柱体 \(x^2+y^2\le ax\) 内的部分，\(a>0\)。
+
+\item[第 11 题] 计算广义积分 \(\displaystyle \int_0^{+\infty}e^{-2x}|\sin x|\,dx\)。
+
+\item[第 12 题] 设 \(\displaystyle f(x)=\frac{1-x+x^2}{1+x+x^2}\)，求 \(f^{(2024)}(0)\)。
+
+\item[第 13 题] 用 \(C[-1,1]\) 表示闭区间 \([-1,1]\) 上连续函数的集合。对任意 \(f\in C[-1,1]\)，记 \(\displaystyle A(f)=\int_{-1}^{0}f(x)\,dx-\int_0^1f(x)\,dx\)。求 \(\displaystyle \sup\left\{A(f):\max_{-1\le x\le1}|f(x)|\le1,\ f\in C[-1,1]\right\}\)。
+
+\item[第 14 题] 设 \(f(x)\) 在任意的 \([0,b]\)（\(b>0\)）上 Riemann 可积，且 \(\displaystyle \lim_{x\to+\infty}f(x)=\alpha\)。证明 \(\displaystyle \lim_{t\to0^+}t\int_0^{+\infty}e^{-tx}f(x)\,dx=\alpha\)。
+
+\item[第 15 题] 设 \(f(x)\) 在 \([a,b]\) 上有界，在 \([a,b]\) 上只有 \(\{x_n\}_{n=1}^{\infty}\) 为不连续点，且 \(\{x_n\}\) 收敛。证明：\(f(x)\) 在 \([a,b]\) 上可积。
+
+\item[第 16 题] 证明 \(\sin\frac1x\) 在 \((c,1)\)（\(0<c<1\)）上一致连续，在 \((0,1)\) 上非一致连续。
+
+\item[第 17 题] 描述区间套定理，并用区间套定理证明致密性定理。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(a_k=\sqrt[k]{k^2+2^k}\)，则
+\[
+a_k=2\left(1+\frac{k^2}{2^k}\right)^{1/k}.
+\]
+由于 \(k^2/2^k\to0\)，有
+\[
+\frac1k\ln\left(1+\frac{k^2}{2^k}\right)\to0,
+\]
+故 \(\left(1+\frac{k^2}{2^k}\right)^{1/k}\to1\)，从而 \(a_k\to2\)。由 Cesàro 平均定理，
+\[
+\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}\sqrt[k]{k^2+2^k}=2.
+\]
+所求极限为 \(\boxed{2}\)。
+
+\item[第 2 题] 固定 \(x\in[0,1]\)，令 \(F(x)=\int_0^1\left|xy-\frac14\right|\,dy\)。当 \(0\le x<\frac14\) 时，\(xy\le\frac14\)，故 \(F(x)=\frac14-\frac{x}{2}\)。当 \(\frac14\le x\le1\) 时，在 \(y=\frac1{4x}\) 处分段，得到
+\[
+F(x)=\int_0^{1/(4x)}\left(\frac14-xy\right)dy+\int_{1/(4x)}^1\left(xy-\frac14\right)dy=\frac1{16x}+\frac{x}{2}-\frac14.
+\]
+因此
+\[
+\begin{aligned}
+I&=\int_0^{1/4}\left(\frac14-\frac{x}{2}\right)dx+\int_{1/4}^1\left(\frac1{16x}+\frac{x}{2}-\frac14\right)dx\\
+&=\frac3{64}+\left[\frac{\ln x}{16}+\frac{x^2}{4}-\frac{x}{4}\right]_{1/4}^1
+=\frac3{64}+\frac3{64}+\frac{\ln4}{16}
+=\boxed{\frac3{32}+\frac{\ln2}{8}}.
+\end{aligned}
+\]
+
+\item[第 3 题] 由题设，\(\ln(1+2x^2)-xf(x)=o(x^2)\)。当 \(x\to0\) 时，\(\ln(1+2x^2)=2x^2+O(x^4)=2x^2+o(x^2)\)，故 \(xf(x)=2x^2+o(x^2)\)。对 \(x\ne0\) 两边除以 \(x^2\)，得 \(\frac{f(x)}x=2+o(1)\)，因此 \(\displaystyle\lim_{x\to0}\frac{f(x)}x=2\)。
+
+\item[第 4 题] 由恒等式 \((1-t)(1+t)=1-t^2\)，逐次应用可得
+\[
+(1-\alpha)\prod_{j=0}^{n}(1+\alpha^{2^j})=1-\alpha^{2^{n+1}}.
+\]
+因此
+\[
+x_n=\frac{1-\alpha^{2^{n+1}}}{1-\alpha}.
+\]
+由于 \(|\alpha|<1\)，有 \(\alpha^{2^{n+1}}\to 0\)，且 \(1-\alpha\ne 0\)。故
+\[
+\lim_{n\to\infty}x_n=\frac{1}{1-\alpha}.
+\]
+
+\item[第 5 题] 固定 \(s\in(0,1)\)。对 \(t\in[0,1]\)、\(t\ne s\)，有 \(0<|s-t|<1\)，故 \(|\ln|s-t||=-\ln|s-t|\)。在 \(t=s\) 处的对数奇点可积。分段并作变量代换，得
+\[
+I(s)=\int_0^s-\ln(s-t)\,dt+\int_s^1-\ln(t-s)\,dt
+=\int_0^s-\ln u\,du+\int_0^{1-s}-\ln u\,du.
+\]
+对 \(a>0\)，由 \(\lim_{u\to0^+}u\ln u=0\) 得
+\[
+\int_0^a-\ln u\,du=a(1-\ln a).
+\]
+因此
+\[
+I(s)=1-s\ln s-(1-s)\ln(1-s).
+\]
+求导可得
+\[
+I'(s)=\ln\frac{1-s}{s},\qquad I''(s)=-\frac1{s(1-s)}<0.
+\]
+故 \(I(s)\) 在 \(s=\frac12\) 处取得最大值，且
+\[
+I\left(\frac12\right)=1+\ln2.
+\]
+所以 \(\displaystyle\sup_{0<s<1}\int_0^1|\ln|s-t||\,dt=1+\ln2\)。
+
+\item[第 6 题] 先验证可交换积分次序：\(\displaystyle\iint_{\mathbb R^2}|f(x)f(x^3-y)|\,dx\,dy=\left(\int_{\mathbb R}|f(x)|\,dx\right)^2=\left(\int_{-1}^{2}|x|\,dx\right)^2=\frac{25}{4}<\infty\)。因此由 Fubini 定理，
+\[\begin{aligned}\iint_{\mathbb R^2}f(x)f(x^3-y)\,dx\,dy&=\int_{\mathbb R}f(x)\left(\int_{\mathbb R}f(x^3-y)\,dy\right)dx.\end{aligned}\]
+对固定的 \(x\)，令 \(u=x^3-y\)，则 \(dy=-du\)，且当 \(y\) 遍历 \(\mathbb R\) 时 \(u\) 也遍历 \(\mathbb R\)，所以
+\[\int_{\mathbb R}f(x^3-y)\,dy=\int_{\mathbb R}f(u)\,du=\int_{-1}^{2}u\,du=\frac32.\]
+同理 \(\displaystyle\int_{\mathbb R}f(x)\,dx=\frac32\)。故原积分为 \(\displaystyle\left(\frac32\right)^2=\boxed{\frac94}\)。
+
+\item[第 7 题] 在曲线 \(L\) 上，\(x^2+y^2+2|xy|=(|x|+|y|)^2=1\)，故原积分化为 \(\displaystyle\oint_L(-y-x^2)\,dx+(x+y^2)\,dy\)。令 \(P=-y-x^2\)，\(Q=x+y^2\)。由于 \(L\) 取逆时针方向，由 Green 公式，\(\displaystyle\oint_L P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\,dx\,dy\)，其中 \(D=\{(x,y):|x|+|y|\le1\}\)。有 \(\frac{\partial Q}{\partial x}=1\)、\(\frac{\partial P}{\partial y}=-1\)，被积函数为 \(2\)。区域 \(D\) 是两条对角线长均为 \(2\) 的菱形，面积为 \(\frac{2\cdot2}{2}=2\)。因此积分值为 \(2\cdot2=4\)。
+
+\item[第 8 题] 令 \(u_k=\frac{2k-1}{2n}\)（\(k=1,\ldots,n\)），这是区间 \([0,1]\) 的中点分割点，并且 \(\cos\frac{(2k-1)\pi}{4n}=\cos\frac{\pi u_k}{2}\)。因此
+\[
+\frac{1}{n}\sum_{k=1}^{n}\cos\frac{(2k-1)\pi}{4n}
+\longrightarrow \int_0^1\cos\frac{\pi u}{2}\,du=\frac{2}{\pi}.
+\]
+又
+\[
+\frac{\sqrt{n^2+n+1}}{n}=\sqrt{1+\frac1n+\frac1{n^2}}\longrightarrow 1.
+\]
+故原极限为 \(\boxed{\frac{2}{\pi}}\)。
+
+\item[第 9 题] 任取固定的 \(x\in\mathbb R\)，将通项拆为
+\[
+\frac{(-1)^n n+x\sin nx}{n^2+x^2}=(-1)^n\frac{n}{n^2+x^2}+\frac{x\sin nx}{n^2+x^2}.
+\]
+令 \(a_n=\frac{n}{n^2+x^2}\)。则 \(a_n>0\)、\(a_n\to0\)，且函数 \(t\mapsto \frac{t}{t^2+x^2}\) 的导数为
+\[
+\frac{x^2-t^2}{(t^2+x^2)^2}<0\qquad(t>|x|),
+\]
+所以 \(a_n\) 最终单调递减。由交错级数判别法，\(\sum_{n=1}^{\infty}(-1)^n\frac{n}{n^2+x^2}\) 收敛。另一方面，
+\[
+\left|\frac{x\sin nx}{n^2+x^2}\right|\le \frac{|x|}{n^2},
+\]
+故第二部分绝对收敛。两部分之和对每个实数 \(x\) 都收敛，因此收敛域为 \(\mathbb R\)。
+
+\item[第 10 题] 将球面分为上、下两个半球，并投影到 \(xy\) 平面。投影区域为
+\[
+D=\{(x,y):x^2+y^2\le ax\}
+ =\left\{(x,y):\left(x-\frac a2\right)^2+y^2\le\left(\frac a2\right)^2\right\},
+\]
+故 \(\operatorname{area}(D)=\pi a^2/4\)。两半球分别可写为 \(z=\pm\sqrt{a^2-x^2-y^2}\)，且在投影区域内部（除边界零测集外）
+\[
+dS=\sqrt{1+\frac{x^2+y^2}{a^2-x^2-y^2}}\,dx\,dy
+=\frac{a}{\sqrt{a^2-x^2-y^2}}\,dx\,dy.
+\]
+因此每一半球上 \(|z|\,dS=a\,dx\,dy\)，两片合计为
+\[
+\iint_S |z|\,dS=2a\,\operatorname{area}(D)
+=2a\cdot\frac{\pi a^2}{4}
+=\boxed{\frac{\pi a^3}{2}}.
+\]
+
+\item[第 11 题] 由于 \(|\sin x|\le 1\)，被积函数由可积函数 \(e^{-2x}\) 控制，故该广义积分收敛。将积分按区间 \([k\pi,(k+1)\pi]\) 分拆，并令 \(x=k\pi+u\)，则 \(0\le u\le\pi\)，且 \(|\sin(k\pi+u)|=\sin u\)。因此
+\[
+I=\sum_{k=0}^{\infty}e^{-2k\pi}\int_0^\pi e^{-2u}\sin u\,du.
+\]
+由
+\[
+\int e^{-2u}\sin u\,du=\frac{e^{-2u}(-2\sin u-\cos u)}5,
+\]
+可得
+\[
+\int_0^\pi e^{-2u}\sin u\,du=\frac{1+e^{-2\pi}}5.
+\]
+于是利用公比为 \(e^{-2\pi}<1\) 的几何级数，
+\[
+I=\frac{1+e^{-2\pi}}5\sum_{k=0}^{\infty}e^{-2k\pi}=\frac{1+e^{-2\pi}}{5(1-e^{-2\pi})}=\boxed{\frac{e^{2\pi}+1}{5(e^{2\pi}-1)}}.
+\]
+
+\item[第 12 题] 由 \(1+x+x^2=\frac{1-x^3}{1-x}\)，可得
+\[
+f(x)=\frac{(1-x+x^2)(1-x)}{1-x^3}
+=1-\frac{2x(1-x)}{1-x^3}.
+\]
+当 \(|x|<1\) 时，\(\frac1{1-x^3}=\sum_{m=0}^{\infty}x^{3m}\)，因此
+\[
+f(x)=1-2\sum_{m=0}^{\infty}x^{3m+1}+2\sum_{m=0}^{\infty}x^{3m+2}.
+\]
+因为 \(2024\equiv2\pmod 3\)，\(x^{2024}\) 的系数为 \(2\)。由 Taylor 展开系数与导数的关系，\(f^{(2024)}(0)=2024!\cdot2\)。
+
+\item[第 13 题] 由 \(|f(x)|\le1\)，有
+\[
+A(f)=\int_{-1}^{0}f(x)\,dx-\int_0^1f(x)\,dx\le 1+1=2.
+\]
+对任意 \(0<\delta<1\)，取连续函数
+\[
+f_\delta(x)=
+\begin{cases}
+1,&-1\le x\le-\delta,\\
+-x/\delta,&-\delta\le x\le\delta,\\
+-1,&\delta\le x\le1.
+\end{cases}
+\]
+则 \(\max|f_\delta|\le1\)，且
+\[
+A(f_\delta)=(1-\delta)+\frac{\delta}{2}+\frac{\delta}{2}+(1-\delta)=2-\delta.
+\]
+令 \(\delta\to0^+\)，可知 \(A(f_\delta)\to2\)。因此所求上确界为 \(\boxed{2}\)。（连续性使上界不能取到，但不影响上确界。）
+
+\item[第 14 题] 令 \(g(x)=f(x)-\alpha\)，则 \(g(x)\to0\)（\(x\to+\infty\)）。对每个 \(t>0\)，原广义积分绝对收敛：\(f\) 在每个有限区间上有界，而由其有限极限可知它在充分大的 \(x\) 上有界。并且
+\[
+t\int_0^{+\infty}e^{-tx}f(x)\,dx
+=\alpha+t\int_0^{+\infty}e^{-tx}g(x)\,dx,
+\]
+因为 \(t\int_0^{+\infty}e^{-tx}\,dx=1\)。只需证明第二项趋于 \(0\)。
+任取 \(\varepsilon>0\)，由 \(g(x)\to0\)，可取 \(R>0\)，使得 \(x\ge R\) 时 \(|g(x)|<\varepsilon\)。\(g\) 在 \([0,R]\) 上 Riemann 可积，故有界；令 \(M_R=\sup_{0\le x\le R}|g(x)|<\infty\)。于是
+\[
+\left|t\int_0^{+\infty}e^{-tx}g(x)\,dx\right|
+\le tRM_R+\varepsilon t\int_R^{+\infty}e^{-tx}\,dx
+=tRM_R+\varepsilon e^{-tR}.
+\]
+令 \(t\to0^+\)，得该绝对值的上极限不超过 \(\varepsilon\)。由于 \(\varepsilon\) 任意，\(t\int_0^{+\infty}e^{-tx}g(x)\,dx\to0\)，从而
+\[
+\lim_{t\to0^+}t\int_0^{+\infty}e^{-tx}f(x)\,dx=\alpha.
+\]
+
+\item[第 15 题] 设 \(|f(x)|\le M\)，并记不连续点集为 \(D\subseteq\{x_n:n\ge1\}\)。若 \(a=b\)，结论显然；以下设 \(a<b\)。任取 \(\varepsilon>0\)，令 \(\eta=\varepsilon/[2(b-a)+1]\)、\(\delta=\varepsilon/[2(4M+1)]\)。取覆盖极限点 \(x_0=\lim x_n\) 的开区间 \(J_0\)，使 \(|J_0|<\delta/2\)。由收敛性，存在 \(N\)，使得所有 \(n>N\) 均有 \(x_n\in J_0\)。再为 \(x_1,\ldots,x_N\) 各取开区间 \(J_1,\ldots,J_N\)，使 \(\sum_{j=1}^N|J_j|<\delta/2\)。令 \(U=\bigcup_{j=0}^N J_j\)、\(S=\sum_{j=0}^N|J_j|<\delta\)、\(G=[a,b]\setminus U\)。所有不连续点都在 \(U\) 中，故 \(f\) 在紧集 \(G\) 上连续，从而一致连续。于是存在 \(\rho>0\)，使得对任意 \(x,y\in G\)，若 \(|x-y|<\rho\)，则 \(|f(x)-f(y)|<\eta\)。令 \(r=N+1\)，取网格长小于 \(\rho\) 且小于 \(\delta/(2r)\) 的分割 \(P\)。称闭区间与 \(U\) 相交的分割小区间为坏区间。将 \(U\cap[a,b]\) 合并为至多 \(r\) 个区间分支；网格长为 \(h\) 时，与这些分支相交的分割小区间总长度至多为 \(S+2rh<2\delta=\varepsilon/(4M+1)\)。坏区间上的振幅不超过 \(2M\)，故其对 \(U(f,P)-L(f,P)\) 的总贡献小于 \(2M\varepsilon/(4M+1)<\varepsilon/2\)。其余小区间的闭包均包含于 \(G\)，振幅小于 \(\eta\)，故其总贡献至多为 \(\eta(b-a)<\varepsilon/2\)。因此 \(U(f,P)-L(f,P)<\varepsilon\)。由黎曼可积的达布判别准则，\(f\) 在 \([a,b]\) 上黎曼可积。
+
+\item[第 16 题] 令 \(\varphi(x)=\sin\frac1x\)。在 \((c,1)\) 上，\(\varphi\) 可导，且 \(\varphi'(x)=-\frac{\cos(1/x)}{x^2}\)，故 \(|\varphi'(x)|\le \frac1{c^2}\)。由拉格朗日中值定理，对任意 \(x,y\in(c,1)\)，有
+\[
+\left|\sin\frac1x-\sin\frac1y\right|\le \frac1{c^2}|x-y|.
+\]
+因此 \(\varphi\) 在 \((c,1)\) 上一致连续。
+
+再取 \(x_n=\frac1{2\pi n+\pi/2}\)、\(y_n=\frac1{2\pi n+3\pi/2}\)（\(n\ge1\)）。二者均属于 \((0,1)\)，并且
+\[
+|x_n-y_n|=\frac{\pi}{(2\pi n+\pi/2)(2\pi n+3\pi/2)}\longrightarrow 0.
+\]
+然而 \(\sin(1/x_n)=1\)、\(\sin(1/y_n)=-1\)，所以 \(|\varphi(x_n)-\varphi(y_n)|=2\) 对所有 \(n\) 都成立。这与一致连续性要求距离趋于零时函数值之差也趋于零矛盾，故 \(\varphi\) 在 \((0,1)\) 上非一致连续。
+
+\item[第 17 题] 区间套定理：设非空闭区间列 \(I_n=[a_n,b_n]\) 满足 \(I_1\supset I_2\supset\cdots\) 且 \(b_n-a_n\to0\)，则存在唯一实数 \(\xi\) 属于所有 \(I_n\)。
+
+设 \(\{x_n\}\) 是有界数列，取一个闭区间 \(I_1\)，使其中含有数列的无穷多项。将 \(I_1\) 平分，至少有一个闭半区间含有无穷多项，取它为 \(I_2\)；如此继续，得到闭区间套 \(I_1\supset I_2\supset\cdots\)，且 \(|I_k|=|I_1|/2^{k-1}\to0\)。由区间套定理，存在唯一的 \(\xi\in\bigcap_{k=1}^{\infty} I_k\)。
+
+从数列中递归选取指标：先取 \(n_1\) 使 \(x_{n_1}\in I_1\)；已取 \(n_k\) 后，由于 \(I_{k+1}\) 含有无穷多项，可取 \(n_{k+1}>n_k\) 使 \(x_{n_{k+1}}\in I_{k+1}\)。于是 \(x_{n_k},\xi\in I_k\)，故 \(|x_{n_k}-\xi|\le |I_k|\to0\)。因此 \(x_{n_k}\to\xi\)，即任一有界数列都有收敛子列，这就是致密性定理的序列形式。
+\end{description}
+\end{document}

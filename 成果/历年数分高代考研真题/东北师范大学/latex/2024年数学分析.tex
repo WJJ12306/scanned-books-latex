@@ -1,0 +1,188 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东北师范大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算：
+
+(1) $\lim_{n\to\infty}\left(\frac1n+\frac1{n+1}+\cdots+\frac1{2n+1}\right)$。
+
+(2) $\lim_{x\to+\infty}\sqrt{x}\displaystyle\int_x^{x+1}\frac{dt}{\sqrt{t+\ln t}}$。
+
+(3) $\lim_{n\to\infty}\left(\frac12+\frac3{2^2}+\frac5{2^3}+\cdots+\frac{2n-1}{2^n}\right)$。
+
+(4) $\displaystyle\int_0^1 dx\int_0^1\left|xy-\frac14\right|dy$。
+
+(5) 求球面 $x=\sin\varphi\cos\theta,\ y=\sin\varphi\sin\theta,\ z=\cos\varphi$ 在对应 $\theta=\varphi=\frac\pi4$ 处的切平面和法线方程。
+
+\item[第 2 题] 由方程组 $\begin{cases}x^2+y^2-uv=0,\\xy+u^2-v^2=0\end{cases}$ 能否确定 $u,v$ 为 $x$ 与 $y$ 的函数？在能确定隐函数的条件下，求 $u_x,v_x,u_y,v_y$。
+
+\item[第 3 题] 求函数 $f(x,y)=\sin x+\sin y+\sin(x+y)$ 在 $(x,y)\in[0,2\pi]\times[0,2\pi]$ 上的所有极值点。
+
+\item[第 4 题] 计算曲面积分 $I=\displaystyle\iint_S(z^2+x)\,dy\,dz+\sqrt z\,dx\,dy$。其中 $S$ 为抛物面 $z=\frac12(x^2+y^2)$ 在 $z=0$ 和 $z=\pi$ 之间的部分，定向取下侧。
+
+\item[第 5 题] 设函数 $f(x)$ 在 $(-\infty,+\infty)$ 上有任意阶导数，且对任意实数 $x$ 及 $n=0,1,2,\cdots$，满足 $|f^{(n)}(x)|\le n!|x|$。证明：$f(x)=0,\quad x\in(-\infty,+\infty)$。
+
+\item[第 6 题] 设 $D$ 为平面区域，$u(x,y)\in C^2(D)$。证明：$u(x,y)$ 为调和函数，即 $\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0$ 的充要条件是：对 $D$ 内任一圆周 $L$，且 $L$ 所围圆属于 $D$，都有 $\displaystyle\int_L\frac{\partial u}{\partial n}\,ds=0$。
+
+\item[第 7 题] 设 $\{a_n\}$ 是正的单调递增序列，证明：级数 $\displaystyle\sum_{n=1}^{\infty}\left(1-\frac{a_n}{a_{n+1}}\right)$ 当 $\{a_n\}$ 有界时收敛，当 $\{a_n\}$ 无界时发散。
+
+\item[第 8 题] 令 $f(t)=\displaystyle\int_1^{+\infty}\frac{\cos xt}{1+x^2}\,dx$。证明：
+
+(1) 积分在 $t\in(-\infty,+\infty)$ 上一致连续。（OCR 残留提示为“按道理应该是一致收敛”。）
+
+(2) $f(t)\in C(-\infty,+\infty)$。
+
+(3) $\displaystyle\lim_{t\to+\infty}f(t)=0$。
+
+\item[第 9 题] 设 $\{f_n\}$ 是 $[a,b]$ 上连续的函数列，对任意 $x\in[a,b]$，有 $f_n(x)\le f_{n+1}(x),\ n=1,2,\cdots$。证明：如果 $\{f_n\}$ 在 $[a,b]$ 上收敛于连续函数 $f$，那么 $\{f_n\}$ 必定一致收敛于 $f$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 令 $f(x)=1/x$。有
+\[\sum_{k=n}^{2n+1}\frac1k=\frac1n\sum_{k=n}^{2n+1}f\left(\frac kn\right).\]
+其中 $k=n+1,\ldots,2n$ 的部分是 $[1,2]$ 上的右端点黎曼和；额外两项 $k=n$ 和 $k=2n+1$ 均为 $O(1/n)$。因此极限为 $\int_1^2\frac{dx}{x}=\ln2$。
+
+
+(2) 当 $t\in[x,x+1]$ 时，$t/x\to1$ 且 $\ln t/x\to0$，二者关于该区间一致。因此 $\sqrt{x/(t+\ln t)}\to1$ 一致。于是
+\[\left|\sqrt{x}\int_x^{x+1}\frac{dt}{\sqrt{t+\ln t}}-1\right|\leq\sup_{t\in[x,x+1]}\left|\sqrt{\frac{x}{t+\ln t}}-1\right|\to0,\]
+极限为 $1$。
+
+
+(3) 由 $\sum_{k=1}^{\infty}kx^k=x/(1-x)^2$（$|x|<1$），取 $x=1/2$ 得 $\sum_{k=1}^{\infty}k/2^k=2$，且 $\sum_{k=1}^{\infty}1/2^k=1$。故
+\[\sum_{k=1}^{\infty}\frac{2k-1}{2^k}=2\sum_{k=1}^{\infty}\frac{k}{2^k}-\sum_{k=1}^{\infty}\frac1{2^k}=3,\]
+所求极限为 $3$。
+
+
+(4) 固定 $x$，按 $xy=1/4$ 分段。若 $0\leq x<1/4$，则
+\[\int_0^1\left|xy-\frac14\right|dy=\frac14-\frac{x}{2}.\]
+若 $1/4\leq x\leq1$，则
+\[\int_0^1\left|xy-\frac14\right|dy=\int_0^{1/(4x)}\left(\frac14-xy\right)dy+\int_{1/(4x)}^1\left(xy-\frac14\right)dy=\frac{x}{2}-\frac14+\frac1{16x}.\]
+所以原积分为
+\[\int_0^{1/4}\left(\frac14-\frac{x}{2}\right)dx+\int_{1/4}^1\left(\frac{x}{2}-\frac14+\frac1{16x}\right)dx=\frac3{32}+\frac18\ln2.\]
+
+
+(5) 对应点为 $P_0=(1/2,1/2,\sqrt2/2)$，该曲面是单位球面，故可取法向量 $\mathbf n=P_0$。切平面为
+\[\frac12\left(x-\frac12\right)+\frac12\left(y-\frac12\right)+\frac{\sqrt2}{2}\left(z-\frac{\sqrt2}{2}\right)=0,\]
+即 $x+y+\sqrt2z=2$。法线方程为
+\[\frac{x-\frac12}{\frac12}=\frac{y-\frac12}{\frac12}=\frac{z-\frac{\sqrt2}{2}}{\frac{\sqrt2}{2}}.\]
+
+\item[第 2 题] 设 $F_1=x^2+y^2-uv$，$F_2=xy+u^2-v^2$。关于 $(u,v)$ 的 Jacobi 行列式为
+\[\frac{\partial(F_1,F_2)}{\partial(u,v)}=\begin{vmatrix}-v&-u\\2u&-2v\end{vmatrix}=2(u^2+v^2).\]
+因此，在满足方程组且 $u^2+v^2\ne0$ 的点，隐函数定理保证 $u,v$ 可在该点附近唯一确定为 $x,y$ 的可微函数。
+
+若 $u=v=0$，由方程组必有 $x=y=0$。此处 Jacobi 行列式为零，且原点附近对每个 $(x,y)\ne(0,0)$，方程组有一对互为相反数的解 $(u,v)$，故在原点附近不能局部唯一确定 $u,v$ 为 $x,y$ 的函数。
+
+在 $u^2+v^2\ne0$ 时，对 $x$ 求偏导，得
+\[\begin{pmatrix}-v&-u\\2u&-2v\end{pmatrix}\begin{pmatrix}u_x\\v_x\end{pmatrix}=\begin{pmatrix}-2x\\-y\end{pmatrix},\]
+从而
+\[u_x=\frac{4xv-uy}{2(u^2+v^2)},\qquad v_x=\frac{vy+4ux}{2(u^2+v^2)}.\]
+对 $y$ 求偏导，得
+\[\begin{pmatrix}-v&-u\\2u&-2v\end{pmatrix}\begin{pmatrix}u_y\\v_y\end{pmatrix}=\begin{pmatrix}-2y\\-x\end{pmatrix},\]
+因此
+\[u_y=\frac{4yv-ux}{2(u^2+v^2)},\qquad v_y=\frac{vx+4uy}{2(u^2+v^2)}.\]
+
+\item[第 3 题] 记 $D=[0,2\pi]\times[0,2\pi]$。先求内部驻点：
+\[f_x=\cos x+\cos(x+y),\qquad f_y=\cos y+\cos(x+y).\]
+驻点满足 $\cos x=\cos y=-\cos(x+y)$。在方形内部，$\cos x=\cos y$ 给出 $x=y$ 或 $x+y=2\pi$。
+
+若 $x=y$，则 $\cos x+\cos 2x=0$，即 $(2\cos x-1)(\cos x+1)=0$，得到 $x=\pi/3,\pi,5\pi/3$。若 $x+y=2\pi$，则 $\cos(x+y)=1$，从而 $\cos x=-1$，只得到 $(x,y)=(\pi,\pi)$。所以内部驻点为 $(\pi/3,\pi/3),(\pi,\pi),(5\pi/3,5\pi/3)$。
+
+Hesse 矩阵为
+\[H=\begin{pmatrix}-\sin x-\sin(x+y)&-\sin(x+y)\\-\sin(x+y)&-\sin y-\sin(x+y)\end{pmatrix}.\]
+在 $(\pi/3,\pi/3)$ 处，$H=\begin{pmatrix}-\sqrt3&-\sqrt3/2\\-\sqrt3/2&-\sqrt3\end{pmatrix}$ 负定，故为严格局部极大点，函数值为 $3\sqrt3/2$。在 $(5\pi/3,5\pi/3)$ 处，$H=\begin{pmatrix}\sqrt3&\sqrt3/2\\\sqrt3/2&\sqrt3\end{pmatrix}$ 正定，故为严格局部极小点，函数值为 $-3\sqrt3/2$。
+
+$(\pi,\pi)$ 处 Hessian 退化。令 $x=\pi+a,y=\pi+b$，则 $f=-\sin a-\sin b+\sin(a+b)$。取 $a=b=t>0$ 时，$f=2\sin t(\cos t-1)<0$；取 $a=2t,b=-t$ 时，$f=2\sin t(1-\cos t)>0$（均取充分小的 $t$）。因此 $(\pi,\pi)$ 不是极值点。
+
+再检查边界。四条边上分别有 $f(0,y)=f(2\pi,y)=2\sin y$，$f(x,0)=f(x,2\pi)=2\sin x$。边上的内部候选点是相应变量为 $\pi/2$ 或 $3\pi/2$ 的点；法向一阶变化筛选后，留下 $(0,3\pi/2),(3\pi/2,0)$ 为局部极小点，$(2\pi,\pi/2),(\pi/2,2\pi)$ 为局部极大点。具体地，$f_x=1+\cos y$ 在 $x=0$ 的内法向方向为正、在 $x=2\pi$ 的内法向方向为负；对 $y=0,2\pi$ 同理使用 $f_y=1+\cos x$。边界切向极值与这些法向变化合并，即得上述分类。
+
+四个角点中，靠近 $(0,0)$ 令 $x=u,y=v$，有 $f=2u+2v+O((u+v)^3)$，故它是局部极小点；靠近 $(2\pi,2\pi)$ 令 $x=2\pi-u,y=2\pi-v$，有 $f=-2u-2v+O((u+v)^3)$，故它是局部极大点。靠近 $(0,2\pi)$ 令 $x=u,y=2\pi-v$，则 $f=2(u-v)+O((u+v)^3)$，在区域内可取正、负值；$(2\pi,0)$ 同样有正、负方向，因此这两个角点都不是极值点。
+
+综上，全部局部极小点为
+\[ (0,0),\ (0,3\pi/2),\ (3\pi/2,0),\ (5\pi/3,5\pi/3), \]
+对应函数值依次为 $0,-2,-2,-3\sqrt3/2$；全部局部极大点为
+\[ (\pi/3,\pi/3),\ (2\pi,\pi/2),\ (\pi/2,2\pi),\ (2\pi,2\pi), \]
+对应函数值依次为 $3\sqrt3/2,2,2,0$。由于 $D$ 为紧集，比较这些候选值可知，全局最大值为 $3\sqrt3/2$，在 $(\pi/3,\pi/3)$ 处取得；全局最小值为 $-3\sqrt3/2$，在 $(5\pi/3,5\pi/3)$ 处取得。
+
+\item[第 4 题] 令 $z=\phi(x,y)=\frac12(x^2+y^2)$，其在 $xy$ 平面上的投影为 $D:x^2+y^2\le 2\pi$。将被积式写成 $P\,dy\,dz+Q\,dz\,dx+R\,dx\,dy$，其中 $P=z^2+x,\ Q=0,\ R=\sqrt z$。下侧定向对应的有向面积元为
+\[(dy\,dz,\ dz\,dx,\ dx\,dy)=(\phi_x,\phi_y,-1)\,dx\,dy=(x,y,-1)\,dx\,dy.\]
+因此
+\[I=\iint_D\left[\left(\frac{(x^2+y^2)^2}{4}+x\right)x-\sqrt{\frac{x^2+y^2}{2}}\right]dx\,dy.\]
+其中含 $x(x^2+y^2)^2$ 的项在圆盘 $D$ 上积分为零。设 $R_0=\sqrt{2\pi}$，则
+\[\iint_Dx^2\,dx\,dy=\int_0^{2\pi}\int_0^{R_0}r^2\cos^2\theta\,r\,dr\,d\theta=\frac{\pi R_0^4}{4}=\pi^3,\]
+且
+\[\iint_D\sqrt{\frac{x^2+y^2}{2}}\,dx\,dy=\int_0^{2\pi}\int_0^{R_0}\frac{r}{\sqrt2}\,r\,dr\,d\theta=\frac{4}{3}\pi^{5/2}.\]
+故 $\displaystyle I=\pi^3-\frac{4}{3}\pi^{5/2}$.
+
+\item[第 5 题] 由条件取 $x=0$，对每个 $n\ge 0$ 有
+\[|f^{(n)}(0)|\le n!|0|=0,\]
+故 $f^{(n)}(0)=0$。
+
+先取任意 $|x|<1$。在 $0$ 点用 Taylor 公式展开至 $n$ 阶，因各阶 Taylor 系数均为零，Lagrange 余项给出某个介于 $0$ 与 $x$ 之间的 $\xi$，使得
+\[f(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}x^{n+1}.\]
+由条件及 $|\xi|\le |x|$，
+\[|f(x)|\le |\xi|\,|x|^{n+1}\le |x|^{n+2}.\]
+令 $n\to\infty$，得 $f(x)=0$，故 $f$ 在 $(-1,1)$ 上恒为零。
+
+再说明如何延拓零区间。若 $f$ 在某个开区间的一侧邻域内恒为零，且 $c$ 是该区间的有限端点，则所有阶导数在该邻域内也恒为零。各阶导数连续，因此 $f^{(j)}(c)=0$ 对所有 $j\ge0$。对任意 $|x-c|<1$，在 $c$ 点用 Taylor 公式至 $n$ 阶，得某个介于 $c$ 与 $x$ 之间的 $\xi$ 满足
+\[|f(x)|\le |\xi|\,|x-c|^{n+1}\le (|c|+1)|x-c|^{n+1}.\]
+令 $n\to\infty$，便有 $f(x)=0$。因此零区间可越过端点 $c$ 向两侧延伸距离 $1$。从 $(-1,1)$ 出发，依次在正、负方向延拓，即得 $f(x)=0$ 对所有实数 $x$ 成立。
+
+\item[第 6 题] 记 $B$ 为 $L$ 所围成的闭圆盘，$\mathbf n$ 为其外法向，并取 $L$ 的正向（逆时针）为正方向。由 Green 公式，
+\[\int_L\frac{\partial u}{\partial n}\,ds=\int_L(u_x\,dy-u_y\,dx)=\iint_B(u_{xx}+u_{yy})\,dx\,dy.\]
+若 $u$ 为调和函数，则 $u_{xx}+u_{yy}=0$，故该积分对每个这样的 $L$ 都为零。
+
+反过来，假设对所有题设中的 $L$ 都有 $\int_L\frac{\partial u}{\partial n}\,ds=0$。由 Green 公式，$\iint_B(u_{xx}+u_{yy})\,dx\,dy=0$ 对所有这样的闭圆盘 $B$ 成立。令 $w=u_{xx}+u_{yy}$，则 $w$ 连续。若某点 $P\in D$ 满足 $w(P)>0$，由连续性可取以 $P$ 为中心、包含于 $D$ 的小闭圆盘 $B$，使 $w>0$ 于 $B$ 上，于是 $\iint_Bw\,dx\,dy>0$，矛盾。若 $w(P)<0$，同理得到矛盾。因此 $w\equiv0$，即 $u$ 为调和函数。
+
+\item[第 7 题] 令 $b_n=\dfrac{a_n}{a_{n+1}}$。由 $\{a_n\}$ 正且单调递增，得 $0<b_n\le 1$，故 $1-b_n\ge0$。对 $0<t\le1$，有 $1-t\le-\ln t$，因此
+\[0\le\sum_{n=1}^{N}(1-b_n)\le\sum_{n=1}^{N}\ln\frac{a_{n+1}}{a_n}=\ln\frac{a_{N+1}}{a_1}.\]
+若 $\{a_n\}$ 有界，取 $M$ 使 $a_n\le M$，则上述部分和不超过 $\ln(M/a_1)$。部分和单调且有上界，故级数收敛。
+
+再设 $\{a_n\}$ 无界。反设级数收敛，则 $1-b_n\to0$，故存在 $N_0$，使得 $n\ge N_0$ 时 $b_n\ge\tfrac12$。在 $[\tfrac12,1]$ 上，$-\ln t\le2(1-t)$，于是
+\[\sum_{n=N_0}^{N}\ln\frac{a_{n+1}}{a_n}=\sum_{n=N_0}^{N}(-\ln b_n)\le2\sum_{n=N_0}^{N}(1-b_n)\le2\sum_{n=N_0}^{\infty}(1-b_n)<\infty.\]
+故 $\ln a_{N+1}=\ln a_{N_0}+\sum_{n=N_0}^{N}\ln\dfrac{a_{n+1}}{a_n}$ 有统一上界，从而 $\{a_n\}$ 有界，与假设矛盾。因此该级数发散。
+
+\item[第 8 题] 来源第876页保留“一致连续”及OCR疑似“一致收敛”的提示。下面分别验证积分关于参数一致收敛和函数一致连续，因此两种理解均有说明。
+
+先验证广义积分的收敛性。对任意 $t\in\mathbb R$，有
+\[\int_1^{+\infty}\left|\frac{\cos xt}{1+x^2}\right|\,dx\leq\int_1^{+\infty}\frac{dx}{1+x^2}<\infty.\]
+而且对任意 $B>A\geq1$，
+\[\sup_{t\in\mathbb R}\left|\int_A^B\frac{\cos xt}{1+x^2}\,dx\right|\leq\int_A^{+\infty}\frac{dx}{1+x^2}\longrightarrow0\quad(A\to+\infty).\]
+因此该广义积分关于 $t$ 一致且绝对收敛。
+
+
+(1) 对任意 $t,h\in\mathbb R$，
+\[|f(t+h)-f(t)|\leq\int_1^{+\infty}\frac{|\cos x(t+h)-\cos xt|}{1+x^2}\,dx.\]
+给定 $\varepsilon>0$，取 $A>1$ 使 $2\int_A^{+\infty}\frac{dx}{1+x^2}<\varepsilon/2$。尾积分对任意 $t,h$ 均小于 $\varepsilon/2$。在有限区间 $[1,A]$ 上，利用 $|\cos(u+v)-\cos u|\leq|v|$，得
+\[\int_1^A\frac{|\cos x(t+h)-\cos xt|}{1+x^2}\,dx\leq|h|\int_1^A\frac{x}{1+x^2}\,dx.\]
+取 $|h|$ 充分小，使右端小于 $\varepsilon/2$。这个选择与 $t$ 无关，故 $f$ 在 $\mathbb R$ 上一致连续。
+
+
+(2) 一致连续函数必连续，因此 $f(t)\in C(-\infty,+\infty)$。
+
+
+(3) 给定 $\varepsilon>0$，取 $A>1$ 使 $\int_A^{+\infty}\frac{dx}{1+x^2}<\varepsilon/3$。于是对任意 $t$，尾积分的绝对值小于 $\varepsilon/3$。令 $g(x)=1/(1+x^2)$。对 $t>0$，分部积分得
+\[\int_1^A g(x)\cos(tx)\,dx=\left[\frac{g(x)\sin(tx)}{t}\right]_1^A-\frac1t\int_1^A g'(x)\sin(tx)\,dx.\]
+因此
+\[\left|\int_1^A g(x)\cos(tx)\,dx\right|\leq\frac{|g(A)|+|g(1)|+\int_1^A|g'(x)|\,dx}{t}\longrightarrow0\quad(t\to+\infty).\]
+故存在 $T>0$，当 $t>T$ 时有限段积分的绝对值小于 $\varepsilon/3$。合并有限段与尾部估计，得 $|f(t)|<2\varepsilon/3<\varepsilon$，所以 $\displaystyle\lim_{t\to+\infty}f(t)=0$。
+
+\item[第 9 题] 令 $g_n(x)=f(x)-f_n(x)$。由 $f_n(x)\le f_{n+1}(x)$ 且 $f_n(x)\to f(x)$，对每个 $x\in[a,b]$ 有 $g_n(x)\ge0$、$g_{n+1}(x)\le g_n(x)$，并且 $g_n(x)\to0$。每个 $g_n$ 连续。
+
+任取 $\varepsilon>0$，令 $F_n=\{x\in[a,b]:g_n(x)\ge\varepsilon\}$。因 $g_n$ 连续，$F_n$ 是闭集；又因 $g_{n+1}\le g_n$，有 $F_{n+1}\subseteq F_n$。若所有 $F_n$ 都非空，由紧区间上递减非空闭集列的有限交性质，$\bigcap_{n=1}^{\infty}F_n\ne\varnothing$。取 $x_0$ 属于该交集，则对每个 $n$ 都有 $g_n(x_0)\ge\varepsilon$，与 $g_n(x_0)\to0$ 矛盾。因此存在 $N$ 使 $F_N=\varnothing$，即 $g_N(x)<\varepsilon$ 对所有 $x\in[a,b]$ 成立。
+
+当 $n\ge N$ 时，$0\le g_n(x)\le g_N(x)$。由于 $g_N$ 在紧区间上连续并取到最大值，且处处小于 $\varepsilon$，故 $\sup_{x\in[a,b]}|f_n(x)-f(x)|=\max_{x\in[a,b]}g_n(x)\le\max_{x\in[a,b]}g_N(x)<\varepsilon$。因此 $f_n$ 在 $[a,b]$ 上一致收敛于 $f$。
+\end{description}
+\end{document}

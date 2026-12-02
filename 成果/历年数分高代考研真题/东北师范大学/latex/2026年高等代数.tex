@@ -1,0 +1,168 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东北师范大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）矩阵 \(A=\begin{pmatrix}1&1&1&1\\1&-1&-1&1\\1&-1&1&-1\\1&1&-1&-1\end{pmatrix}\)，求 \(A^{2026}\)。
+
+\item[第 2 题] （10 分）求同余方程组 \(\begin{cases}x\equiv1\pmod 4,\\x\equiv-3\pmod 7,\\x\equiv2\pmod {15}.\end{cases}\)
+
+\item[第 3 题] （15 分）已知 \(A\) 是 \(m\times n\) 阶矩阵，\(B\) 是 \(n\times m\) 阶矩阵。证明：\(\left|\begin{matrix}E_n&B\\A&E_m\end{matrix}\right|=|E_m-AB|=|E_n-BA|\)。
+
+\item[第 4 题] （15 分）已知 \(\varepsilon_1,\varepsilon_2,\ldots,\varepsilon_n\) 是 \(n\) 维欧氏空间 \(V\) 的一组标准正交基，对任意的 \(\alpha,\beta\in V\)，证明：\((\alpha,\beta)=\sum_{i=1}^{n}(\alpha,\varepsilon_i)(\beta,\varepsilon_i)\)。
+
+\item[第 5 题] （20 分）设 \(\mathcal A\) 是有限维线性空间 \(V\) 上的线性变换，且其特征多项式在底域上分裂。证明：存在 \(V\) 上的两个线性变换 \(\mathcal D,\mathcal N\)，满足：(1) \(\mathcal D\) 可对角化；(2) \(\mathcal N\) 为幂零变换；(3) \(\mathcal A=\mathcal D+\mathcal N\)，\(\mathcal D\mathcal N=\mathcal N\mathcal D\)。
+
+\item[第 6 题] （20 分）设 \(\varphi,\theta\) 是线性空间 \(V\) 上的两个线性变换，且 \(f(x),g(x)\) 分别为 \(\varphi,\theta\) 的特征多项式。(1) 若 \(h(x)\) 是一个多项式，\(a\) 为 \(\varphi\) 的一个特征值，证明：\(h(a)\) 是 \(h(\varphi)\) 的一个特征值。(2) 若 \(f(x)\) 与 \(g(x)\) 互素，证明：\(f(\theta)\) 和 \(g(\varphi)\) 都是可逆的线性变换。
+
+\item[第 7 题] （15 分）已知空间曲线 \(L\) 的参数方程为 \(\begin{cases}x=f(t),\\y=g(t),\\z=h(t),\end{cases}\) 在空间直角坐标系下，将曲线 \(L\) 绕 \(y\) 轴旋转，求旋转曲面方程。
+
+\item[第 8 题] （15 分）已知直线 \(L:\begin{cases}x-y+z-1=0,\\2x-y+z-2=0\end{cases}\)，和平面 \(\Pi:x+y+z-2=0\)。(1) 求直线 \(L\) 与平面 \(\Pi\) 夹角的正弦值。(2) 求直线 \(L\) 在平面 \(\Pi\) 上的射影直线方程。
+
+\item[第 9 题] （20 分）已知直线 \(L_1:\begin{cases}x-2y-2=0,\\y-z+2=0,\end{cases}\quad L_2:\begin{cases}x-2y-2=0,\\x-z+1=0,\end{cases}\) 平面 \(\Pi:x-y+2=0\)。求与直线 \(L_1,L_2\) 都相交且与平面 \(\Pi\) 垂直的直线的轨迹方程。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记矩阵的各行为 \(r_1,r_2,r_3,r_4\)。直接计算得 \(r_i\cdot r_i=4\)（\(i=1,2,3,4\)），且任意不同两行的内积均为 \(0\)，故 \(AA^T=4I_4\)。矩阵 \(A\) 对称，因此 \(A^2=AA^T=4I_4\)。于是
+\[
+A^{2026}=(A^2)^{1013}=(4I_4)^{1013}=4^{1013}I_4.
+\]
+即
+\[
+A^{2026}=4^{1013}\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+
+\item[第 2 题] 由第二个同余式，\(x\equiv4\pmod 7\)。令 \(x=1+4a\)，代入得 \(4a\equiv3\pmod 7\)。因 \(4^{-1}\equiv2\pmod 7\)，故 \(a\equiv6\pmod 7\)，令 \(a=6+7b\)，于是 \(x=25+28b\)。再代入第三个同余式：\(25+28b\equiv2\pmod {15}\)，即 \(13b\equiv7\pmod {15}\)。因 \(13^{-1}\equiv7\pmod {15}\)，得 \(b\equiv4\pmod {15}\)。令 \(b=4+15k\)，则 \(x=137+420k\)。由于模数 \(4,7,15\) 两两互素，解为 \(\boxed{x\equiv137\pmod {420}}\)。
+
+\item[第 3 题] 记 \(M=\begin{pmatrix}E_n&B\\A&E_m\end{pmatrix}\)。左乘分块下三角矩阵 \(\begin{pmatrix}E_n&0\\-A&E_m\end{pmatrix}\)，其行列式为 1，且有
+\[
+\begin{pmatrix}E_n&0\\-A&E_m\end{pmatrix}M
+=\begin{pmatrix}E_n&B\\0&E_m-AB\end{pmatrix}.
+\]
+右侧为分块上三角矩阵，故
+\[
+\det M=\det(E_n)\det(E_m-AB)=\det(E_m-AB).
+\]
+另一方面，左乘行列式为 1 的分块上三角矩阵 \(\begin{pmatrix}E_n&-B\\0&E_m\end{pmatrix}\)，得到
+\[
+\begin{pmatrix}E_n&-B\\0&E_m\end{pmatrix}M
+=\begin{pmatrix}E_n-BA&0\\A&E_m\end{pmatrix}.
+\]
+右侧为分块下三角矩阵，因此
+\[
+\det M=\det(E_n-BA)\det(E_m)=\det(E_n-BA).
+\]
+于是 \(\left|\begin{matrix}E_n&B\\A&E_m\end{matrix}\right|=|E_m-AB|=|E_n-BA|\)，得证。
+
+\item[第 4 题] 由于 \(\varepsilon_1,\ldots,\varepsilon_n\) 是标准正交基，可将 \(\alpha,\beta\) 展开为
+\[
+\alpha=\sum_{i=1}^{n}(\alpha,\varepsilon_i)\varepsilon_i,
+\qquad
+\beta=\sum_{j=1}^{n}(\beta,\varepsilon_j)\varepsilon_j.
+\]
+利用内积的双线性及 \((\varepsilon_i,\varepsilon_j)=\delta_{ij}\)，有
+\[
+\begin{aligned}
+(\alpha,\beta)
+&=\sum_{i=1}^{n}\sum_{j=1}^{n}(\alpha,\varepsilon_i)(\beta,\varepsilon_j)(\varepsilon_i,\varepsilon_j)\\
+&=\sum_{i=1}^{n}(\alpha,\varepsilon_i)(\beta,\varepsilon_i).
+\end{aligned}
+\]
+故结论成立。
+
+\item[第 5 题] 若 \(V=\{0\}\)，取 \(\mathcal D=\mathcal N=0\) 即可。以下设 \(\dim V>0\)。取一组 Jordan 基，使 \(\mathcal A\) 的矩阵为 \(J=\operatorname{diag}(J_{r_1}(\lambda_1),\ldots,J_{r_s}(\lambda_s))\)，其中 \(J_{r_k}(\lambda_k)=\lambda_k I_{r_k}+N_{r_k}\)，且 \(N_{r_k}\) 幂零。令 \(D=\operatorname{diag}(\lambda_1 I_{r_1},\ldots,\lambda_s I_{r_s})\)，\(N=\operatorname{diag}(N_{r_1},\ldots,N_{r_s})\)。则 \(J=D+N\)，且 \(D\) 为对角矩阵，故对应的线性变换 \(\mathcal D\) 可对角化。若 \(r=\max_k r_k\)，则 \(N^r=0\)，故对应的 \(\mathcal N\) 幂零。每个块上 \(\lambda_k I_{r_k}\) 与 \(N_{r_k}\) 交换，所以 \(DN=ND\)。将这些矩阵解释为同一 Jordan 基下的线性变换，即得 \(\mathcal A=\mathcal D+\mathcal N\) 且 \(\mathcal D\mathcal N=\mathcal N\mathcal D\)。
+
+\item[第 6 题] (1) 因为 \(a\) 是 \(\varphi\) 的特征值，存在非零向量 \(w\in V\)，使得 \(\varphi w=aw\)。设 \(h(x)=\sum_{k=0}^{r}c_kx^k\)。则对每个 \(k\geq 0\)，有 \(\varphi^kw=a^kw\)，从而
+\[
+h(\varphi)w=\sum_{k=0}^{r}c_k\varphi^kw
+=\left(\sum_{k=0}^{r}c_ka^k\right)w
+=h(a)w.
+\]
+因 \(w\ne 0\)，故 \(h(a)\) 是 \(h(\varphi)\) 的特征值。
+
+
+(2) 由 \(f,g\) 互素，存在多项式 \(u,v\)，使得
+\[
+u(x)f(x)+v(x)g(x)=1.
+\]
+将 \(x\) 代入 \(\theta\)。由 Cayley–Hamilton 定理，\(g(\theta)=O\)，因此
+\[
+u(\theta)f(\theta)=I.
+\]
+\(u(\theta)\) 与 \(f(\theta)\) 都是 \(\theta\) 的多项式，故可交换，于是 \(f(\theta)u(\theta)=I\)，所以 \(f(\theta)\) 可逆。
+
+将同一 Bézout 等式中的 \(x\) 代入 \(\varphi\)。由 Cayley–Hamilton 定理，\(f(\varphi)=O\)，故
+\[
+v(\varphi)g(\varphi)=I.
+\]
+\(v(\varphi)\) 与 \(g(\varphi)\) 可交换，因此 \(g(\varphi)v(\varphi)=I\)，所以 \(g(\varphi)\) 可逆。
+
+\item[第 7 题] 设参数 \(t\) 的取值范围为 \(I\)。曲线上点 \(P(t)=(f(t),g(t),h(t))\) 到 \(y\) 轴的距离为 \(\rho(t)=\sqrt{f(t)^2+h(t)^2}\)。旋转时，点的 \(y\) 坐标及到 \(y\) 轴的距离不变，因此旋转曲面可参数表示为
+\[
+\begin{cases}
+x=\rho(t)\cos\theta,\\
+y=g(t),\\
+z=\rho(t)\sin\theta,
+\end{cases}
+\qquad t\in I,\quad 0\leq\theta<2\pi.
+\]
+消去 \(\theta\)，得到旋转曲面的方程（其中 \(t\) 取遍 \(I\)）：
+\[
+\begin{cases}
+x^2+z^2=f(t)^2+h(t)^2,\\
+y=g(t).
+\end{cases}
+\]
+等价地，旋转曲面是满足“存在 \(t\in I\)，使得 \(y=g(t)\) 且 \(x^2+z^2=f(t)^2+h(t)^2\)”的点集。若给出具体的 \(f,g,h\)，还可进一步消去 \(t\) 得到不含参数的方程。
+
+\item[第 8 题] 两平面方程相减得 \(x=1\)，代入第一式得 \(z=y\)，故直线 \(L\) 可写为
+\[
+(x,y,z)=(1,t,t),\qquad \mathbf u=(0,1,1).
+\]
+平面 \(\Pi\) 的法向量为 \(\mathbf n=(1,1,1)\)。
+
+
+(1) 直线与平面夹角为 \(\theta\)，则
+\[
+\sin\theta=\frac{|\mathbf u\cdot\mathbf n|}{\|\mathbf u\|\|\mathbf n\|}
+=\frac{2}{\sqrt2\sqrt3}=\frac{\sqrt6}{3}.
+\]
+
+
+(2) 将 \((1,t,t)\) 代入平面方程，得 \(1+2t-2=0\)，所以 \(t=\frac12\)，交点为 \(P=(1,\frac12,\frac12)\)。直线方向向量在平面上的正交投影为
+\[
+\mathbf u_\Pi=\mathbf u-\frac{\mathbf u\cdot\mathbf n}{\mathbf n\cdot\mathbf n}\mathbf n
+=(0,1,1)-\frac23(1,1,1)=(-\tfrac23,\tfrac13,\tfrac13),
+\]
+可取方向向量 \((-2,1,1)\)。因此射影直线为
+\[
+(x,y,z)=(1,\tfrac12,\tfrac12)+s(-2,1,1),\qquad s\in\mathbb R.
+\]
+等价地，其方程为
+\[
+\begin{cases}x+y+z-2=0,\\y-z=0.\end{cases}
+\]
+
+\item[第 9 题] 平面 \(\Pi\) 的法向量为 \(n=(1,-1,0)\)。令 \(L_1\) 上一点为 \(A(s)=(2s+2,s,s+2)\)，令 \(L_2\) 上一点为 \(B(t)=(2t+2,t,2t+3)\)。若所求直线分别交两直线于这两点，其方向须平行于 \(n\)，故
+\[
+B(t)-A(s)=(2(t-s),t-s,2t-s+1)=\lambda(1,-1,0).
+\]
+由前两坐标得 \(2(t-s)=\lambda\)、\(t-s=-\lambda\)，从而 \(t=s\)；第三坐标于是给出 \(s+1=0\)，即 \(s=t=-1\)。两交点重合于 \((0,-1,1)\)。因此所求直线唯一，方程为
+\[
+(x,y,z)=(0,-1,1)+\lambda(1,-1,0),\qquad \lambda\in\mathbb R,
+\]
+等价地，\(\begin{cases}x+y+1=0,\\z=1.\end{cases}\)
+\end{description}
+\end{document}

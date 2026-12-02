@@ -1,0 +1,196 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国科学技术大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算：1. $\displaystyle\lim_{x\to\infty}\left(\cos\frac1x\right)^{x^2}$；2. $\displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{n!}}n$；3. $\displaystyle\lim_{n\to\infty}\int_0^{+\infty}x^2e^{-x^{2n}}\,dx$；4. 由方程 $\sin x+\ln y-xy^3=0$ 在 $(0,1)$ 附近确定隐函数 $y=f(x)$，求 $f'(0)$。
+
+\item[第 2 题] 把 $f(x)=\frac{\pi}{2}-x$，$x\in[0,\pi]$，展开成余弦级数，并计算 $\displaystyle\sum_{n=1}^{\infty}\frac{1}{(2n-1)^2}$、$\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^4}$、$\displaystyle\sum_{n=1}^{\infty}\frac{1}{n(n+1)}\left(1+\frac12+\cdots+\frac1n\right)$。
+
+\item[第 3 题] $f$ 是定义在 $D=\{(x,y):x^2+y^2\le\pi\}$ 上的二阶连续可微函数，且 $\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}=\sin(x^2+y^2)$。计算 $\displaystyle\oint_{\partial D}\frac{\partial f}{\partial n}\,ds$，其中 $n$ 为 $\partial D$ 的单位外法向量。
+
+\item[第 4 题] $\Sigma$ 为 $z=x^2+y^2$，$0\le z\le1$，取下侧，计算 $\displaystyle\iint_\Sigma(2y+z)\,dy\,dz+z\,dx\,dy$。
+
+\item[第 5 题] 计算 $\displaystyle\int_0^{+\infty}e^{-\alpha x^2}\cos(\beta x)\,dx$，$\alpha>0$，$\beta\in\mathbb R$。
+
+\item[第 6 题] 定义在 $[0,1]$ 上的连续函数列 $\{f_n(x)\}_{n\in\mathbb N}$ 一致收敛于 $f(x)$。1. 证明：对任意 $\varepsilon>0$，存在 $\delta>0$，使得当 $x,y\in[0,1]$ 且 $|x-y|<\delta$ 时，$|f_n(x)-f_n(y)|<\varepsilon$ 对所有 $n=1,2,\ldots$ 成立。2. 证明：存在 $M>0$，使得 $\sup_{x\in[0,1]}|f_n(x)|\le M$ 对所有 $n=1,2,\ldots$ 成立。
+
+\item[第 7 题] 设 $\displaystyle f(x)=\sum_{n=2}^{\infty}\frac{x^n}{n^2\ln n}$。1. 证明：$f(x)$ 在 $[-1,1]$ 上连续。2. 证明：$f(x)$ 在 $x=-1$ 处右可导。3. 证明：$\displaystyle\lim_{x\to1^-}f'(x)=+\infty$。4. 证明：$f(x)$ 在 $x=1$ 处左不可导。
+
+\item[第 8 题] 证明：$\mathbb R$ 上任意函数的严格极大值点至多可数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 当 $t\to0$ 时，$\ln\cos t=-\frac{t^2}{2}+O(t^4)$。令 $t=1/x$，则 $x^2\ln\cos(1/x)\to-\frac12$，所以
+\[\lim_{x\to\infty}\left(\cos\frac1x\right)^{x^2}=\exp\left(\lim_{x\to\infty}x^2\ln\cos\frac1x\right)=e^{-1/2}.\]
+
+
+2. 由 Stirling 公式 $n!\sim\sqrt{2\pi n}(n/e)^n$，有
+\[\frac{\sqrt[n]{n!}}n\sim\frac{(2\pi n)^{1/(2n)}}e\longrightarrow\frac1e.\]
+
+
+3. 对每个 $x\ge0$，$x^2e^{-x^{2n}}$ 随 $n\to\infty$ 收敛到 $x^2$（$0\le x<1$）、$e^{-1}$（$x=1$）或 $0$（$x>1$）。对 $0\le x\le1$，被积函数不超过 $x^2$；对 $x\ge1$ 且 $n\ge1$，因 $x^{2n}\ge x^2$，被积函数不超过 $x^2e^{-x^2}$。这两个界合成的控制函数在 $[0,\infty)$ 上可积，故由控制收敛定理，极限为
+\[\int_0^1x^2\,dx=\frac13,\]
+其中单点 $x=1$ 的取值不影响积分。
+
+
+4. 设 $F(x,y)=\sin x+\ln y-xy^3$。有 $F(0,1)=0$，且 $F_y(0,1)=1\ne0$，故该点附近可确定隐函数。由 $F_x=\cos x-y^3$，$F_x(0,1)=0$，隐函数求导得
+\[f'(0)=-\frac{F_x(0,1)}{F_y(0,1)}=0.\]
+
+\item[第 2 题] 余弦级数系数为
+\[
+a_0=\frac{2}{\pi}\int_0^\pi\left(\frac{\pi}{2}-x\right)\,dx=0.
+\]
+对 \(n\ge1\)，分部积分得
+\[
+\begin{aligned}
+a_n&=\frac{2}{\pi}\int_0^\pi\left(\frac{\pi}{2}-x\right)\cos(nx)\,dx\\
+&=-\frac{2}{\pi}\left[\frac{x\sin(nx)}{n}+\frac{\cos(nx)}{n^2}\right]_0^\pi
+=\frac{2\bigl(1-(-1)^n\bigr)}{\pi n^2}.
+\end{aligned}
+\]
+函数的偶延拓在周期端点连续且分段光滑，余弦级数在闭区间端点也收敛到原函数值。因此偶数项系数为零，奇数项系数为 \(4/(\pi n^2)\)，从而
+\[
+f(x)=\frac{4}{\pi}\sum_{k=1}^{\infty}\frac{\cos((2k-1)x)}{(2k-1)^2},\qquad 0\le x\le\pi.
+\]
+令 \(x=0\)，得到
+\[
+\sum_{k=1}^{\infty}\frac{1}{(2k-1)^2}=\frac{\pi^2}{8}.
+\]
+由余弦级数的 Parseval 等式及 \(\int_0^\pi(\frac{\pi}{2}-x)^2\,dx=\pi^3/12\)，
+\[
+\sum_{n=1}^{\infty}a_n^2=\frac{2}{\pi}\int_0^\pi f(x)^2\,dx=\frac{\pi^2}{6}.
+\]
+另一方面，\(\sum_{n=1}^{\infty}a_n^2=\frac{16}{\pi^2}\sum_{k=1}^{\infty}(2k-1)^{-4}\)，故
+\[
+\sum_{k=1}^{\infty}\frac{1}{(2k-1)^4}=\frac{\pi^4}{96}.
+\]
+奇数项和等于全体和的 \(1-2^{-4}=15/16\)，所以
+\[
+\sum_{n=1}^{\infty}\frac{1}{n^4}=\frac{16}{15}\cdot\frac{\pi^4}{96}=\frac{\pi^4}{90}.
+\]
+记 \(H_n=\sum_{j=1}^n1/j\)。利用 \(1/[n(n+1)]=\int_0^1x^{n-1}(1-x)\,dx\) 及生成函数 \(\sum_{n=1}^{\infty}H_nx^n=-\ln(1-x)/(1-x)\)，由非负项积分可得
+\[
+\begin{aligned}
+\sum_{n=1}^{\infty}\frac{H_n}{n(n+1)}
+&=\int_0^1(1-x)\sum_{n=1}^{\infty}H_nx^{n-1}\,dx\\
+&=\int_0^1\frac{-\ln(1-x)}{x}\,dx
+=\sum_{m=1}^{\infty}\frac{1}{m^2}.
+\end{aligned}
+\]
+由第一问的奇数平方倒数和，\(\sum_{m=1}^{\infty}m^{-2}=(1-2^{-2})^{-1}(\pi^2/8)=\pi^2/6\)。因此
+\[
+\sum_{n=1}^{\infty}\frac{1}{n(n+1)}\left(1+\frac12+\cdots+\frac1n\right)=\frac{\pi^2}{6}.
+\]
+
+\item[第 3 题] 由 Green 公式的法向导数形式，
+\[
+\oint_{\partial D}\frac{\partial f}{\partial n}\,ds=\iint_D\Delta f\,dx\,dy.
+\]
+题设给出 \(\Delta f=\sin(x^2+y^2)\)。将区域写成极坐标：\(0\le r\le\sqrt{\pi}\)，\(0\le\theta\le2\pi\)。因此
+\[
+\begin{aligned}
+\oint_{\partial D}\frac{\partial f}{\partial n}\,ds
+&=\int_0^{2\pi}\int_0^{\sqrt{\pi}}\sin(r^2)r\,dr\,d\theta\\
+&=2\pi\cdot\frac12\int_0^\pi\sin u\,du
+=2\pi.
+\end{aligned}
+\]
+
+\item[第 4 题] 将积分视为向量场 \(\mathbf F=(P,Q,R)=(2y+z,0,z)\) 通过曲面 \(\Sigma\) 的通量。参数化为
+\[
+\mathbf X(r,\theta)=(r\cos\theta,r\sin\theta,r^2),\quad 0\le r\le1,\quad 0\le\theta\le2\pi.
+\]
+下侧取向对应的面积向量为
+\[
+\mathbf X_\theta\times\mathbf X_r=(2r^2\cos\theta,2r^2\sin\theta,-r).
+\]
+曲面上 \(\mathbf F=(2r\sin\theta+r^2,0,r^2)\)，故
+\[
+\begin{aligned}
+I&=\int_0^1\int_0^{2\pi}\mathbf F(\mathbf X)\cdot(\mathbf X_\theta\times\mathbf X_r)\,d\theta\,dr\\
+&=\int_0^1\int_0^{2\pi}\left[2r^2(2r\sin\theta+r^2)\cos\theta-r^3\right]d\theta\,dr.
+\end{aligned}
+\]
+含 \(\sin\theta\cos\theta\) 和 \(\cos\theta\) 的项在一个整周期上的积分均为零，因此
+\[
+I=-2\pi\int_0^1r^3\,dr=-\frac{\pi}{2}.
+\]
+
+\item[第 5 题] 令
+\[F(\beta)=\int_{-\infty}^{+\infty}e^{-\alpha x^2}e^{i\beta x}\,dx.\]
+由于 $|x|e^{-\alpha x^2}$ 可积，可在积分号下求导，得
+\[F'(\beta)=i\int_{-\infty}^{+\infty}xe^{-\alpha x^2}e^{i\beta x}\,dx.\]
+利用 $xe^{-\alpha x^2}=-\frac1{2\alpha}\frac{d}{dx}e^{-\alpha x^2}$，并对 $x$ 分部积分（边界项为零），有
+\[F'(\beta)=-\frac{i}{2\alpha}\int_{-\infty}^{+\infty}(e^{-\alpha x^2})'e^{i\beta x}\,dx=-\frac{\beta}{2\alpha}F(\beta).\]
+因此 $F(\beta)=F(0)e^{-\beta^2/(4\alpha)}$。由 Gaussian 积分，$F(0)=\sqrt{\frac{\pi}{\alpha}}$，故
+\[F(\beta)=\sqrt{\frac{\pi}{\alpha}}e^{-\beta^2/(4\alpha)}.\]
+取实部，并利用 $e^{-\alpha x^2}\cos(\beta x)$ 为偶函数，得到
+\[\int_0^{+\infty}e^{-\alpha x^2}\cos(\beta x)\,dx=\frac12\sqrt{\frac{\pi}{\alpha}}e^{-\beta^2/(4\alpha)}.\]
+
+\item[第 6 题] 1. 由于 $f_n\to f$ 在 $[0,1]$ 上一致收敛，且每个 $f_n$ 连续，故 $f$ 在 $[0,1]$ 上连续，因而一致连续。给定 $\varepsilon>0$，取 $\delta_0>0$，使得 $|x-y|<\delta_0$ 时 $|f(x)-f(y)|<\varepsilon/3$。再由一致收敛，取 $N\ge1$，使得对所有 $n\ge N$，$\sup_{x\in[0,1]}|f_n(x)-f(x)|<\varepsilon/3$。于是对 $n\ge N$ 且 $|x-y|<\delta_0$，
+\[
+|f_n(x)-f_n(y)|\le |f_n(x)-f(x)|+|f(x)-f(y)|+|f(y)-f_n(y)|<\varepsilon.
+\]
+对有限个 $n<N$，各 $f_n$ 在紧区间上均一致连续。若 $N>1$，对每个 $1\le n<N$ 取相应的一致连续性参数 $\delta_n>0$，令 $\delta_1=\min_{1\le n<N}\delta_n$；若 $N=1$，令 $\delta_1=1$。取 $\delta=\min\{\delta_0,\delta_1\}$，便对所有 $n$ 同时有题设不等式。
+
+
+2. 因 $f$ 在 $[0,1]$ 上连续，存在 $B>0$ 使 $|f(x)|\le B$。由一致收敛，取 $N\ge1$，使得对所有 $n\ge N$，$\sup_{x\in[0,1]}|f_n(x)-f(x)|<1$。故对 $n\ge N$，$\sup_{x\in[0,1]}|f_n(x)|\le B+1$。而当 $n<N$ 时，各 $f_n$ 连续且定义在紧区间上，故均有界。令
+\[
+M=\max\Bigl(\{B+1\}\cup\bigl\{\sup_{x\in[0,1]}|f_n(x)|:1\le n<N\bigr\}\Bigr),
+\]
+其中若 $N=1$，第二个集合为空。于是 $M>0$，且对所有 $n\ge1$，$\sup_{x\in[0,1]}|f_n(x)|\le M$。
+
+\item[第 7 题] 1. 对所有 $|x|\le 1$，有 $\left|\frac{x^n}{n^2\ln n}\right|\le \frac{1}{n^2\ln n}$，且 $\sum_{n=2}^{\infty}\frac{1}{n^2\ln n}$ 收敛。因此由 Weierstrass 判别法，原级数在 $[-1,1]$ 上一致收敛。各项连续，故 $f$ 在 $[-1,1]$ 上连续。
+
+
+2. 幂级数在 $(-1,1)$ 内可逐项求导，故
+\[
+f'(x)=\sum_{n=2}^{\infty}\frac{x^{n-1}}{n\ln n}.
+\]
+令 $t=-x$，当 $x\to-1^+$ 时 $t\to1^-$。由于交错级数 $\sum_{n=2}^{\infty}\frac{(-1)^{n-1}}{n\ln n}$ 收敛，Abel 定理给出
+\[
+\lim_{x\to-1^+}f'(x)=\sum_{n=2}^{\infty}\frac{(-1)^{n-1}}{n\ln n}=:L.
+\]
+对任意 $x\in(-1,1)$，由中值定理，存在 $\xi_x\in(-1,x)$ 使
+\[
+\frac{f(x)-f(-1)}{x+1}=f'(\xi_x).
+\]
+当 $x\to-1^+$ 时，$\xi_x\to-1^+$，所以该差商趋于 $L$。因此 $f$ 在 $-1$ 处右可导，右导数为 $L$。
+
+
+3. 当 $0<x<1$ 时，$f'(x)=\sum_{n=2}^{\infty}\frac{x^{n-1}}{n\ln n}$，各项非负。对任意 $N\ge2$，
+\[
+f'(x)\ge\sum_{n=2}^{N}\frac{x^{n-1}}{n\ln n},\qquad
+\liminf_{x\to1^-}f'(x)\ge\sum_{n=2}^{N}\frac{1}{n\ln n}.
+\]
+由于 $\sum_{n=2}^{\infty}\frac{1}{n\ln n}$ 发散，令 $N\to\infty$ 可得 $\lim_{x\to1^-}f'(x)=+\infty$。
+
+
+4. 对任意 $x\in(-1,1)$，由中值定理，存在 $\eta_x\in(x,1)$ 使
+\[
+\frac{f(x)-f(1)}{x-1}=f'(\eta_x).
+\]
+当 $x\to1^-$ 时，$\eta_x\to1^-$，由第（3）问右侧趋于 $+\infty$。故左差商没有有限极限，$f$ 在 $x=1$ 处左不可导。
+
+\item[第 8 题] 将“严格极大值点”理解为严格局部极大值点。设 $f:\mathbb R\to\mathbb R$，记其严格局部极大值点集合为 $E$。对任意 $x\in E$，存在 $\delta_x>0$，使得当 $0<|y-x|<\delta_x$ 时，$f(y)<f(x)$。由有理数稠密，可取 $p,q\in\mathbb Q$，满足 $p<x<q$ 且 $(p,q)\subset(x-\delta_x,x+\delta_x)$。
+
+记 $\mathcal J=\{(p,q):p,q\in\mathbb Q,\ p<q\}$，它是可数集。对每个 $J\in\mathcal J$，令
+\[
+E_J=\{x\in E\cap J: f(y)<f(x)\text{ 对所有 }y\in J\setminus\{x\}\}.
+\]
+上述有理区间的选取说明，每个 $x\in E$ 都属于某个 $E_J$，故 $E=\bigcup_{J\in\mathcal J}E_J$。而每个 $E_J$ 至多含一个点：若不同的 $x_1,x_2\in E_J$，则由定义同时有 $f(x_2)<f(x_1)$ 和 $f(x_1)<f(x_2)$，矛盾。因此 $E$ 是可数个至多单点集合的并，至多可数。
+\end{description}
+\end{document}

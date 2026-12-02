@@ -1,0 +1,176 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西安交通大学 2024 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（原第八题最大值对象）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求 $\displaystyle\lim_{x\to0}\frac{e^x\sin x-x(1+x)}{x^3}$。
+
+\item[第 2 题] 求 $\displaystyle\lim_{n\to\infty}(\ln n-[\ln n])$。
+
+\item[第 3 题] 已知 $f(x)=x+\ln x$，$g(x)$ 是 $f(x)$ 的反函数，求 $g''(x)$。
+
+\item[第 4 题] 求 $\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{n!}$。
+
+\item[第 5 题] 已知 $f(x)=|x|^{\alpha}$，$x=(x_1,\ldots,x_n)\in\mathbb R^n$，求 $\displaystyle\frac{\partial^2 f}{\partial x_1^2}+\frac{\partial^2 f}{\partial x_2^2}+\cdots+\frac{\partial^2 f}{\partial x_n^2}$。
+
+\item[第 6 题] 已知 $f(x,y)=\begin{cases}\dfrac{x^3}{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0,\end{cases}$ 求在 $(0,0)$ 点沿 $(\cos\alpha,\sin\alpha)$ 方向的方向导数。
+
+\item[第 7 题] 求不定积分 $\displaystyle\int\sin(\ln x)\,dx$。
+
+\item[第 8 题] 求曲面 $x^2+y^2=2az$ 和 $x^2+xy+y^2=a^2$ 的交线上 $z$ 的最大值。
+
+\item[第 9 题] 已知 $\Omega$ 是由 $(0,0,1),(0,1,1),(1,1,1),(0,0,2),(0,2,2),(2,2,2)$ 组成的 $\mathbb R^3$ 中一个棱台，求 $\displaystyle\iiint_{\Omega}\frac{1}{y^2+z^2}\,dx\,dy\,dz$。
+
+\item[第 10 题] 已知 $S:\ \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$，求 $\displaystyle\iint_S x\,dy\,dz+y\,dz\,dx+z\,dx\,dy$。
+
+\item[第 11 题] 已知数列 $\{x_n\}$ 满足 $x_{mn}\le x_m+x_n$，$x_n>0$。判断 $\displaystyle\lim_{n\to\infty}\sqrt[n]{x_n}$ 是否一定存在，并说明理由。
+
+\item[第 12 题] 设 $f$ 在 $x_0$ 的某邻域内有定义且在 $x_0$ 处连续。证明：$\displaystyle\lim_{\substack{h\to0^+\\k\to0^+}}\frac{f(x_0+h)-f(x_0-k)}{k+h}$ 存在的充要条件为 $f$ 在 $x_0$ 处可导。
+
+\item[第 13 题] 证明 Mertens 定理：设级数 $\sum_{n=1}^{\infty}a_n$ 绝对收敛，$\sum_{n=1}^{\infty}b_n$ 收敛，且 $\sum_{n=1}^{\infty}a_n=A$，$\sum_{n=1}^{\infty}b_n=B$。令 $c_n=a_1b_n+a_2b_{n-1}+\cdots+a_nb_1=\displaystyle\sum_{k=1}^n a_kb_{n-k+1}$。证明 $\displaystyle\sum_{n=1}^{\infty}c_n=AB$。
+
+\item[第 14 题] 已知 $f:\mathbb R^n\to\mathbb R^m$ 是 $C^1$ 类映射，且满足 $f'(x)=0$。证明：$f$ 为常值映射。
+
+\item[第 15 题] 证明：若 $f(x)$ 在 $[a,b]$ 上连续，那么 $f$ 在 $[a,b]$ 上有界。
+
+\item[第 16 题] 设 $a,b,T$ 是三个正实数，$a\ne b$。证明：
+\[\frac1\pi\int_{-T}^{T}\frac{\sin at\cos bt}{t}\,dt=\begin{cases}1+O\!\left(\dfrac1{T|a-b|}\right),&a>b,\\[4pt]O\!\left(\dfrac1{T|a-b|}\right),&a<b.\end{cases}\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 $x\to0$ 时，$e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+O(x^4)$，$\sin x=x-\frac{x^3}{6}+O(x^5)$。因此
+\[
+e^x\sin x=x+x^2+\left(\frac12-\frac16\right)x^3+O(x^4)=x+x^2+\frac{x^3}{3}+O(x^4).
+\]
+于是 $e^x\sin x-x(1+x)=\frac{x^3}{3}+O(x^4)$，故所求极限为 $\boxed{\frac13}$。
+
+\item[第 2 题] 这里 $[x]$ 表示 $x$ 的整数部分。取 $n_k=\lceil e^k\rceil$。因为 $e^k$ 不是整数，$e^k<n_k<e^k+1$，于是
+\[
+0<\ln n_k-k<\ln(1+e^{-k})\longrightarrow 0.
+\]
+当 $k$ 充分大时，$0<\ln n_k-k<1$，故 $[\ln n_k]=k$，从而 $\ln n_k-[\ln n_k]\to 0$。
+
+再取 $m_k=\lfloor e^k\rfloor$。有 $e^k-1<m_k<e^k$，所以
+\[
+k+\ln(1-e^{-k})<\ln m_k<k.
+\]
+当 $k$ 充分大时，左端大于 $k-1$，故 $[\ln m_k]=k-1$。令 $\theta_k=e^k-\lfloor e^k\rfloor\in(0,1)$，则
+\[
+\ln m_k-[\ln m_k]
+=1+\ln(1-\theta_k e^{-k})\longrightarrow 1.
+\]
+因此该数列有子列分别趋于 $0$ 和 $1$，所求极限不存在。
+
+\item[第 3 题] 在 $x>0$ 上，$f'(x)=1+\frac1x>0$，且 $f(x)$ 在两端的极限分别为 $-\infty$ 和 $+\infty$，故反函数 $g$ 在 $\mathbb R$ 上有定义。令 $t=g(x)>0$，由反函数求导公式，$g'(x)=\frac{1}{f'(t)}=\frac{t}{t+1}=\frac{g(x)}{g(x)+1}$。再求导得 $g''(x)=\frac{d}{dx}\left(\frac{g(x)}{g(x)+1}\right)=\frac{g'(x)}{(g(x)+1)^2}=\frac{g(x)}{(g(x)+1)^3}$。
+
+\item[第 4 题] 对任意实数 $x$，级数绝对收敛，因为 $\left|\frac{\sin nx}{n!}\right|\leq\frac1{n!}$。利用指数函数的幂级数，\[\sum_{n=1}^{\infty}\frac{e^{inx}}{n!}=e^{e^{ix}}-1.\] 取虚部，并用 $e^{ix}=\cos x+i\sin x$，得\[\sum_{n=1}^{\infty}\frac{\sin nx}{n!}=\operatorname{Im}(e^{e^{ix}}-1)=e^{\cos x}\sin(\sin x).\]
+
+\item[第 5 题] 令 $r=|x|=(x_1^2+\cdots+x_n^2)^{1/2}$。当 $x\ne0$ 时，$f(x)=r^\alpha$，故
+\[
+\frac{\partial f}{\partial x_i}=\alpha x_i r^{\alpha-2},\qquad
+\frac{\partial^2 f}{\partial x_i^2}=\alpha r^{\alpha-2}+\alpha(\alpha-2)x_i^2r^{\alpha-4}.
+\]
+对 $i=1,\ldots,n$ 求和，并用 $\sum_{i=1}^n x_i^2=r^2$，得到
+\[
+\sum_{i=1}^n\frac{\partial^2 f}{\partial x_i^2}
+=\alpha(n+\alpha-2)r^{\alpha-2}
+=\alpha(n+\alpha-2)|x|^{\alpha-2},\qquad x\ne0.
+\]
+原点处需另作说明：若 $\alpha=2$，该和为 $2n$；若 $\alpha>2$，该和为 $0$；若 $0<\alpha<2$，原点处的纯二阶偏导并非全都存在。$\alpha\le0$ 时，按通常实数幂定义，题设函数在原点未定义。
+
+\item[第 6 题] 按方向导数定义，令 $\mathbf u=(\cos\alpha,\sin\alpha)$，则 $D_{\mathbf u}f(0,0)=\displaystyle\lim_{t\to0}\frac{f(t\cos\alpha,t\sin\alpha)-f(0,0)}{t}$。对 $t\ne0$，有 $f(t\cos\alpha,t\sin\alpha)=\frac{t^3\cos^3\alpha}{t^2(\cos^2\alpha+\sin^2\alpha)}=t\cos^3\alpha$，且 $f(0,0)=0$。因此差商恒为 $\cos^3\alpha$，故 $D_{\mathbf u}f(0,0)=\cos^3\alpha$。
+
+\item[第 7 题] 令 $u=\ln x$，则 $x=e^u$、$dx=e^u\,du$。因此
+\[
+\int\sin(\ln x)\,dx=\int e^u\sin u\,du=\frac{e^u}{2}(\sin u-\cos u)+C.
+\]
+代回 $u=\ln x$，得
+\[
+\boxed{\int\sin(\ln x)\,dx=\frac{x}{2}\bigl(\sin(\ln x)-\cos(\ln x)\bigr)+C},\qquad x>0.
+\]
+
+\item[第 8 题] 令 $u=\frac{x+y}{\sqrt2}$，$v=\frac{x-y}{\sqrt2}$，则
+\[
+x^2+y^2=u^2+v^2,\qquad x^2+xy+y^2=\frac32u^2+\frac12v^2.
+\]
+约束给出 $\frac32u^2+\frac12v^2=a^2$，因而 $\frac23a^2\le u^2+v^2\le 2a^2$。若 $a>0$，则 $z=\frac{u^2+v^2}{2a}$ 在 $u=0$、$v^2=2a^2$ 时取最大值 $a$。若 $a<0$，则最大值为 $a/3$（在 $v=0$ 处取得）；$a=0$ 时交线为 $x=y=0$、$z$ 任意，不存在最大值。
+
+\item[第 9 题] 在高度 $z=1$ 处，截面为顶点 $(0,0),(0,1),(1,1)$ 构成的三角形；在高度 $z=2$ 处，截面按比例放大为 $0\le x\le y\le2$。因此棱台区域可表示为
+\[
+\Omega=\{(x,y,z):1\le z\le2,\ 0\le x\le y\le z\}.
+\]
+于是
+\[
+\begin{aligned}
+\iiint_{\Omega}\frac{1}{y^2+z^2}\,dx\,dy\,dz
+&=\int_1^2\int_0^z\int_0^y\frac{1}{y^2+z^2}\,dx\,dy\,dz\\
+&=\int_1^2\int_0^z\frac{y}{y^2+z^2}\,dy\,dz\\
+&=\int_1^2\left[\frac12\ln(y^2+z^2)\right]_{0}^{z}\,dz\\
+&=\int_1^2\frac12\ln2\,dz
+=\frac12\ln2.
+\end{aligned}
+\]
+
+\item[第 10 题] 题干未注明曲面定向，因此积分值有符号歧义。按闭曲面通常取外侧定向，并按椭球半轴的通常约定令 a,b,c>0。取向量场 \(\mathbf F=(x,y,z)\)，则该第二型曲面积分为 \(\mathbf F\) 通过 \(S\) 的通量。由 Gauss 公式，
+
+\[\iint_S x\,dy\,dz+y\,dz\,dx+z\,dx\,dy=\iiint_{\Omega}\operatorname{div}\mathbf F\,dV.\]
+
+因为 \(\operatorname{div}\mathbf F=3\)，且椭球体积 \(\operatorname{Vol}(\Omega)=\frac{4\pi abc}{3}\)，所以外侧定向下积分为 \(3\cdot\frac{4\pi abc}{3}=4\pi abc\)。若取内侧定向，结果为 \(-4\pi abc\)。
+
+\item[第 11 题] 极限不一定存在。令
+\[
+x_n=\begin{cases}2^n,&n\text{ 为素数},\\1,&n\text{ 不为素数}.\end{cases}
+\]
+当 \(m,n\ge2\) 时，\(mn\) 为合数，因而 \(x_{mn}=1\le x_m+x_n\)。若 \(m,n\) 中有一个等于 \(1\)，由 \(x_1=1\) 也有 \(x_{mn}\le x_m+x_n\)。但沿素数子列，\(\sqrt[n]{x_n}=2\)，沿合数子列，\(\sqrt[n]{x_n}=1\)。所以极限不存在。
+
+\item[第 12 题] 若 $f$ 在 $x_0$ 处可导且 $f'(x_0)=L$，则当 $h,k\to0^+$ 时，$f(x_0+h)-f(x_0)=Lh+o(h)$，$f(x_0)-f(x_0-k)=Lk+o(k)$。相加后除以 $h+k$，得题中极限为 $L$。
+
+反之，设题中极限存在且等于 $L$，并假设 $f$ 在 $x_0$ 处连续。任取 $\varepsilon>0$，由极限定义，存在 $\delta>0$，使得当 $0<h,k<\delta$ 时，$|f(x_0+h)-f(x_0-k)-L(h+k)|<\varepsilon(h+k)$。固定 $0<h<\delta$ 并令 $k\to0^+$，由连续性得 $|f(x_0+h)-f(x_0)-Lh|\le\varepsilon h$，故右导数为 $L$。同理令 $h\to0^+$，得 $|f(x_0)-f(x_0-k)-Lk|\le\varepsilon k$，故左导数也为 $L$。因此 $f$ 在 $x_0$ 处可导且 $f'(x_0)=L$。
+
+\item[第 13 题] 记 $B_j=\sum_{n=1}^j b_n$，则 $B_j\to B$，故 $M=\sup_{j\ge1}|B_j-B|<\infty$。令 $C_N=\sum_{n=1}^N c_n$。交换有限求和次序，得
+\[
+C_N=\sum_{k=1}^N a_k B_{N-k+1}.
+\]
+因此
+\[
+C_N-AB=\sum_{k=1}^N a_k(B_{N-k+1}-B)-B\sum_{k=N+1}^{\infty}a_k.
+\]
+第二项趋于 $0$，因为 $\sum a_k$ 收敛。
+
+下面证明第一项趋于 $0$。若 $M=0$，该项恒为 $0$。若 $M>0$，给定 $\varepsilon>0$，由 $\sum |a_k|<\infty$，可取 $K$ 使 $\sum_{k=K+1}^{\infty}|a_k|<\varepsilon/(2M+1)$。于是对任意 $N$，尾项满足
+\[
+\left|\sum_{k=K+1}^{N}a_k(B_{N-k+1}-B)\right|
+\le M\sum_{k=K+1}^{\infty}|a_k|<\varepsilon/2.
+\]
+对固定的 $k=1,\ldots,K$，当 $N\to\infty$ 时 $B_{N-k+1}-B\to0$，故前 $K$ 项之和趋于 $0$，并最终小于 $\varepsilon/2$。因此第一项趋于 $0$。综上 $C_N\to AB$，即 $\sum_{n=1}^{\infty}c_n=AB$。
+
+\item[第 14 题] 任取 $x,y\in\mathbb R^n$，令 $\gamma(t)=x+t(y-x)$（$0\le t\le1$），并设 $\Phi(t)=f(\gamma(t))$。由链式法则，对 $0<t<1$ 有
+\[
+\Phi'(t)=f'(\gamma(t))(y-x)=0.
+\]
+对 $\Phi$ 的每个分量应用拉格朗日中值定理，可知 $\Phi(0)=\Phi(1)$。因此 $f(x)=f(y)$。由于 $x,y$ 任意，$f$ 为常值映射。
+
+\item[第 15 题] 反设 $f$ 在 $[a,b]$ 上无界。则对每个正整数 $n$，可取 $x_n\in[a,b]$，使得 $|f(x_n)|>n$。由于 $[a,b]$ 是紧区间，数列 $\{x_n\}$ 有收敛子列 $x_{n_j}\to x_*\in[a,b]$。由 $f$ 在 $x_*$ 处连续，$f(x_{n_j})\to f(x_*)$，故数列 $\{f(x_{n_j})\}$ 有界。但 $|f(x_{n_j})|>n_j\to\infty$，矛盾。因此 $f$ 在 $[a,b]$ 上有界。
+
+\item[第 16 题] 令 $J_T(c)=\int_{-T}^{T}\frac{\sin(ct)}{t}\,dt$，其中 $t=0$ 处按连续延拓理解。若 $c>0$，代换 $u=ct$ 得
+\[J_T(c)=2\int_0^{cT}\frac{\sin u}{u}\,du=\pi+O\!\left(\frac1{cT}\right),\]
+这里用了 $\int_0^\infty\frac{\sin u}{u}\,du=\frac\pi2$ 及 Dirichlet 积分余项估计 $\int_X^\infty\frac{\sin u}{u}\,du=O(1/X)$。由奇偶性，若 $c<0$，则 $J_T(c)=-\pi+O(1/(|c|T))$。
+
+由积化和差公式，
+\[\int_{-T}^{T}\frac{\sin(at)\cos(bt)}{t}\,dt=\frac12J_T(a+b)+\frac12J_T(a-b).\]
+当 $a>b$ 时，两个参数均为正，故该积分为 $\pi+O\!\left(\frac1{T(a+b)}+\frac1{T(a-b)}\right)=\pi+O\!\left(\frac1{T|a-b|}\right)$。当 $a<b$ 时，两个参数异号，主项抵消，该积分为 $O\!\left(\frac1{T(a+b)}+\frac1{T(b-a)}\right)=O\!\left(\frac1{T|a-b|}\right)$。两式除以 $\pi$ 即得结论。此处渐近估计按固定的 $a,b$ 理解。
+\end{description}
+\end{document}

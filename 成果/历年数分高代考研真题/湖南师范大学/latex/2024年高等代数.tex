@@ -1,0 +1,111 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南师范大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （6 分）对于素数 $p$，零次多项式 $f(x)=p$ 是本原多项式吗？为什么？
+
+\item[第 2 题] （6 分）是否存在含无穷个 $n$ 维向量的集合，从中任取 $n$ 个向量都是线性无关的？为什么？
+
+\item[第 3 题] （6 分）如果 $\mathbb R^3$ 上的线性变换 $\mathcal A$ 有三个互相正交的一维不变子空间，则 $\mathcal A$ 一定是对称变换吗？为什么？
+
+\item[第 4 题] （6 分）设 $\mathcal A$ 是线性空间 $V$ 的线性变换，且 $\mathcal A$ 是单射，那么 $\mathcal A$ 一定是满射吗？为什么？
+
+\item[第 5 题] （6 分）设 $n$ 阶矩阵 $A$，是否存在正整数 $m$，使得 $\operatorname{\text{秩}}(A^{2m})=\operatorname{\text{秩}}(A^m)$？为什么？
+
+\item[第 6 题] （15 分）将多项式 $f(x)=x^{12}-1$ 在有理数域上分解为首项系数等于 $1$ 的不可约多项式的乘积。
+
+\item[第 7 题] （15 分）计算 $4$ 阶行列式 $D$，其中
+\[
+D=\begin{vmatrix}0.25&0.5&1&2\\0.16&0.4&1&2.5\\2&1&0.5&0.25\\-1&1&-1&1\end{vmatrix}.
+\]
+
+\item[第 8 题] （15 分）设整数 $a_1,a_2,a_3,\ldots,a_{2024}$，给出实二次型
+\[
+f=(x_1+a_2x_2)^2+(x_2+a_3x_3)^2+\cdots+(x_{2023}+a_{2024}x_{2024})^2+(x_{2024}+a_1x_1)^2
+\]
+不是正定二次型的充分必要条件。
+
+\item[第 9 题] （15 分）设 $\lambda_1,\lambda_2,\lambda_3$ 为 $x^3+x^2+x+2=0$ 的三个根，$g(x)=x^2+2x+3$，求三阶整数矩阵 $A$，使得 $A$ 的特征值为 $g(\lambda_1),g(\lambda_2),g(\lambda_3)$。
+
+\item[第 10 题] （15 分）证明：
+
+(1) 任何 Jordan 块一定与它自己的转置相似。
+
+(2) 复数域上任何方阵一定与自己的转置相似。
+
+\item[第 11 题] （15 分）设 $\mathcal A\in L(V)$，用 $\operatorname{Im}\mathcal A$ 表示线性变换 $\mathcal A$ 的值域。若多项式 $f(x)=g(x)h(x)$，且 $(g(x),h(x))=1$，证明：$\operatorname{Im}f(\mathcal A)=\operatorname{Im}g(\mathcal A)\cap\operatorname{Im}h(\mathcal A)$。
+
+\item[第 12 题] （15 分）设 $a,b,c$ 都是整数，且 $abc=15$，多项式
+\[
+f(x)=\begin{vmatrix}0&x&a&b\\-x&0&x&c\\-a&-x&0&x\\-b&-c&-x&0\end{vmatrix}\text{。}
+\]
+证明：
+
+(1) $f(x)$ 在有理数域上可约。
+
+(2) $f(x)$ 没有奇数根。
+
+\item[第 13 题] （15 分）在欧氏空间里，我们称 $\alpha-\beta$ 的长度 $|\alpha-\beta|$ 为向量 $\alpha$ 到 $\beta$ 的距离。已知欧氏空间 $V_{\mathbb R}$ 中有 $n+1$ 个向量 $\alpha_0,\alpha_1,\ldots,\alpha_n$，两两之间的距离都是 $2$。
+
+(1) $(\beta_i,\beta_j)=2$，其中 $\beta_i=\alpha_i-\alpha_0$，$i=1,2,\ldots,n$，$i\ne j$。
+
+(2) $\beta_1,\beta_2,\ldots,\beta_n$ 线性无关。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 不是。本原性要求全部系数的最大公因数为 $1$；此多项式唯一系数为素数 $p$，故其系数最大公因数为 $p\ne1$。
+
+\item[第 2 题] 题面未指定底域，结论取决于底域。若底域 $F$ 是无限域，则存在。对于 $n\ge 2$，令 $v(t)=(1,t,t^2,\ldots,t^{n-1})^{\mathsf T}\in F^n$，其中 $t\in F$。这些向量互异，故构成无限集合；任取 $n$ 个不同参数对应的向量组成矩阵，其行列式为 Vandermonde 行列式 $\prod_{1\le i<j\le n}(t_j-t_i)\ne 0$，所以它们线性无关。当 $n=1$ 时，取 $F$ 中全体非零元素构成的向量集合即可。若 $F$ 是有限域，则 $F^n$ 只有有限个向量，不存在含无穷个向量的集合。
+
+\item[第 3 题] 一定。取这三个互相正交的一维不变子空间的单位向量为标准正交基 $e_1,e_2,e_3$。各向量均为特征向量，故 $\mathcal A$ 在此基下的矩阵为实对角矩阵，因而等于其转置，所以 $\mathcal A$ 是对称变换。
+
+\item[第 4 题] 若 $V$ 是有限维线性空间，则一定是满射：单射意味着 $\ker\mathcal A=\{0\}$，由秩零度定理，$\dim V=\dim\operatorname{Im}\mathcal A$，故 $\operatorname{Im}\mathcal A=V$。若不假设有限维，则不一定。例如在多项式空间上定义 $T(p(x))=xp(x)$，则 $T$ 单射，但常数多项式 $1$ 不在其像中，故不满射。
+
+\item[第 5 题] 存在。令 $r_k=\operatorname{rank}(A^k)$。因 $\operatorname{Im}(A^{k+1})\subseteq\operatorname{Im}(A^k)$，故 $r_{k+1}\le r_k$。这是非负整数的非增数列，必从某项起稳定；取稳定起点 $N$，再取 $m\ge N$，便有 $\operatorname{rank}(A^{2m})=r_{2m}=r_m=\operatorname{rank}(A^m)$。
+
+\item[第 6 题] 利用分圆多项式分解：$x^{12}-1=(x-1)(x+1)(x^2+1)(x^2+x+1)(x^2-x+1)(x^4-x^2+1)$。这些分圆多项式在 $\mathbb Q[x]$ 上均不可约。
+
+\item[第 7 题] 将矩阵整体乘以 $100$ 得整数矩阵 $M$，则 $\det M=100^4D$。行变换后沿第一列展开，得到 $\det M=25\begin{vmatrix}8&36&122\\-300&-750&-1575\\300&300&900\end{vmatrix}=189000000$。因此 $D=\dfrac{189}{100}$。
+
+\item[第 8 题] 令 $T(x_1,\ldots,x_{2024})=(x_1+a_2x_2,\ldots,x_{2023}+a_{2024}x_{2024},x_{2024}+a_1x_1)^{\mathsf T}$，则 $f=\|T(x_1,\ldots,x_{2024})\|^2$。$f$ 正定当且仅当相应线性映射的核只有零向量。齐次方程组有非零解当且仅当 $a_1a_2\cdots a_{2024}=1$（递推至末式，利用 $2023$ 为奇数）。故 $f$ 不是正定二次型的充分必要条件是 $a_1a_2\cdots a_{2024}=1$。
+
+\item[第 9 题] 令 $q(y)=y^3-6y^2+20y-25$。对 $p(\lambda)=\lambda^3+\lambda^2+\lambda+2=0$ 的根，有 $g(\lambda)=\lambda^2+2\lambda+3$，且 $q(g(\lambda))=0$。取 $q$ 的友矩阵
+\[
+A=\begin{pmatrix}0&0&25\\1&0&-20\\0&1&6\end{pmatrix},
+\]
+其特征多项式为 $q(y)$，故其特征值为 $g(\lambda_1),g(\lambda_2),g(\lambda_3)$。
+
+\item[第 10 题] (1) 设 $J=J_r(\lambda)=\lambda I+N$。令 $R$ 为反序置换矩阵，则 $R^{-1}=R$，且 $RNR=N^{\mathsf T}$。因此 $RJR=\lambda I+N^{\mathsf T}=J^{\mathsf T}$，故 $J\sim J^{\mathsf T}$。
+
+(2) 复方阵 $A$ 与其 Jordan 标准形 $J$ 相似，故 $A^{\mathsf T}\sim J^{\mathsf T}$。由 (1)，每个 Jordan 块与其转置相似，因而 $J^{\mathsf T}\sim J$。所以 $A^{\mathsf T}\sim A$。
+
+\item[第 11 题] 由 $f(x)=g(x)h(x)$，有 $f(\mathcal A)=g(\mathcal A)h(\mathcal A)=h(\mathcal A)g(\mathcal A)$，所以 $\operatorname{Im}f(\mathcal A)\subseteq\operatorname{Im}g(\mathcal A)\cap\operatorname{Im}h(\mathcal A)$。又因 $(g,h)=1$，存在多项式 $u,v$ 使 $ug+vh=1$。若 $y\in\operatorname{Im}g(\mathcal A)\cap\operatorname{Im}h(\mathcal A)$，可写成 $y=g(\mathcal A)s=h(\mathcal A)t$。于是
+\[
+y=(u(\mathcal A)g(\mathcal A)+v(\mathcal A)h(\mathcal A))y=f(\mathcal A)(u(\mathcal A)t+v(\mathcal A)s),
+\]
+故 $y\in\operatorname{Im}f(\mathcal A)$，从而等式成立。
+
+\item[第 12 题] 该反对称行列式展开得 $f(x)=(-ac+bx+x^2)^2=(x^2+bx-ac)^2$。因此 $f(x)$ 是 $\mathbb Q[x]$ 中二次多项式的平方，故可约。
+又因 $abc=15$，整数 $a,b,c$ 均为奇数。若 $x$ 为奇数，则 $x^2,bx,ac$ 均为奇数，$x^2+bx-ac$ 仍为奇数，不可能为零；因此 $f(x)$ 没有奇数根。
+
+\item[第 13 题] 记 $\beta_i=\alpha_i-\alpha_0$。由距离条件，$\|\beta_i\|=2$，故 $(\beta_i,\beta_i)=4$。当 $i\ne j$ 时，$\|\beta_i-\beta_j\|=\|\alpha_i-\alpha_j\|=2$，从而
+\[
+4=\|\beta_i-\beta_j\|^2=\|\beta_i\|^2+\|\beta_j\|^2-2(\beta_i,\beta_j)=8-2(\beta_i,\beta_j),
+\]
+所以 $(\beta_i,\beta_j)=2$。
+这些向量的 Gram 矩阵为 $G=2I_n+2J_n$，其特征值为 $2+2n,2,\ldots,2$，均非零，故 $\det G\ne0$。Gram 矩阵非奇异等价于向量组线性无关，因此 $\beta_1,\ldots,\beta_n$ 线性无关。
+\end{description}
+\end{document}

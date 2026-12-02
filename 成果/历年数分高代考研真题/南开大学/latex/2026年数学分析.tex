@@ -1,0 +1,342 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设常数 \(\alpha>0\)，计算积分
+\[
+\int_1^{+\infty}\frac{\cos(\ln x)}{x^{\alpha+1}}\,\mathrm{d}x.
+\]
+
+\item[第 2 题] 设 \(L\) 为闭区域
+\[
+D=\{(x,y)\mid 0\le x\le1,\ x^3\le y\le\sqrt[3]{x}\}
+\]
+的边界，取逆时针方向，计算曲线积分
+\[
+I=\int_L\bigl(x^3y+e^y+\ln(e^x+e^y)\bigr)\,\mathrm{d}x+\bigl(2x-2y+xy^3+xe^y\bigr)\,\mathrm{d}y.
+\]
+
+\item[第 3 题] 设 \(\Omega\) 为 \(\mathbb{R}^n\) 中的有界区域，函数 \(f(x)\) 在 \(\overline{\Omega}\) 上连续，对满足 \(U\subseteq\Omega\) 的任意开集 \(U\)，象集
+\[
+f(U)=\{f(x)\mid x\in U\}
+\]
+为 \(\mathbb{R}^1\) 的开子集。证明：
+\[
+\max_{x\in\overline{\Omega}}f(x)=\max_{x\in\partial\Omega}f(x).
+\]
+
+\item[第 4 题] 令
+\[
+f(x)=\sum_{n=2}^{\infty}\frac{1}{(n\ln n)^x}.
+\]
+证明 \(f(x)\) 在 \((1,+\infty)\) 上连续可微。
+
+\item[第 5 题] 求函数项级数
+\[
+\sum_{n=1}^{\infty}\frac{\sin nx}{2^n}
+\]
+和
+\[
+\sum_{n=1}^{\infty}\frac{1}{n2^n}\sin^2\frac{nx}{2}
+\]
+的和函数。
+
+\item[第 6 题] 设数列 \(\{\lambda_n\}\) 满足
+\[
+\lambda_n\in\left(\frac1e,+\infty\right),\qquad n=1,2,\ldots,
+\]
+且
+\[
+\limsup_{n\to\infty}\lambda_n>\frac1e.
+\]
+令
+\[
+f_0(x)=x,\qquad f_n(x)=\lambda_ne^{f_{n-1}(x)},\qquad n=1,2,\ldots.
+\]
+证明：对任意的 \(x>0\)，都有
+\[
+\lim_{n\to\infty}f_n(x)=+\infty.
+\]
+
+\item[第 7 题] 设
+\[
+a_n=\int_{1/2}^{2}\frac{2^x}{(1+x^2)^n}\,\mathrm{d}x,\qquad n=1,2,\ldots.
+\]
+证明：
+\[
+\lim_{n\to\infty}\frac{a_{n+1}}{a_n}=\frac45.
+\]
+
+\item[第 8 题] 证明无穷乘积
+\[
+\prod_{n=1}^{\infty}\left(1+\frac{x}{n^2}\right)
+\]
+对于任意的 \(x>0\) 都收敛，并求极限
+\[
+\lim_{x\to+\infty}\frac{\ln\left(\prod_{n=1}^{\infty}\left(1+\frac{x}{n^2}\right)\right)}{\sqrt{x}}.
+\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=\ln x\)，则 \(x=e^t\)，\(\mathrm{d}x=e^t\,\mathrm{d}t\)。积分上下限分别变为 \(0\) 与 \(+\infty\)，且
+\[
+\frac{\mathrm{d}x}{x^{\alpha+1}}=e^{-\alpha t}\,\mathrm{d}t.
+\]
+因此原积分化为
+\[
+\int_0^{+\infty}e^{-\alpha t}\cos t\,\mathrm{d}t.
+\]
+由于 \(\alpha>0\)，有 \(e^{-\alpha t}|\cos t|\le e^{-\alpha t}\)，故该积分绝对收敛。利用复指数积分，
+\[
+\begin{aligned}
+\int_0^{+\infty}e^{-\alpha t}\cos t\,\mathrm{d}t
+&=\operatorname{Re}\int_0^{+\infty}e^{-(\alpha-i)t}\,\mathrm{d}t\\
+&=\operatorname{Re}\frac{1}{\alpha-i}
+=\operatorname{Re}\frac{\alpha+i}{\alpha^2+1}
+=\frac{\alpha}{\alpha^2+1}.
+\end{aligned}
+\]
+所以
+\[
+\boxed{\displaystyle \int_1^{+\infty}\frac{\cos(\ln x)}{x^{\alpha+1}}\,\mathrm{d}x=\frac{\alpha}{\alpha^2+1}}.
+\]
+
+\item[第 2 题] 令
+\[
+P=x^3y+e^y+\ln(e^x+e^y),\qquad Q=2x-2y+xy^3+xe^y.
+\]
+因 \(L\) 取逆时针方向，由 Green 公式，
+\[
+I=\iint_D(Q_x-P_y)\,\mathrm{d}A.
+\]
+计算得
+\[
+Q_x=2+y^3+e^y,\qquad P_y=x^3+e^y+\frac{e^y}{e^x+e^y},
+\]
+所以
+\[
+Q_x-P_y=2+y^3-x^3-\frac{e^y}{e^x+e^y}.
+\]
+区域可写为
+\[
+D=\{(x,y)\in[0,1]^2:x^3\le y,\ y^3\le x\},
+\]
+故关于直线 \(y=x\) 对称。因此
+\[
+\iint_D(y^3-x^3)\,\mathrm{d}A=0,
+\qquad
+|D|=\int_0^1(x^{1/3}-x^3)\,\mathrm{d}x=\frac12.
+\]
+再由对称性，
+\[
+\iint_D\frac{e^y}{e^x+e^y}\,\mathrm{d}A
+=\iint_D\frac{e^x}{e^x+e^y}\,\mathrm{d}A.
+\]
+两式相加后，左侧为 \(|D|=\frac12\)，故
+\[
+\iint_D\frac{e^y}{e^x+e^y}\,\mathrm{d}A=\frac14.
+\]
+于是
+\[
+I=2|D|-\frac14=1-\frac14=\boxed{\frac34}.
+\]
+
+\item[第 3 题] 由于 \(\Omega\) 有界，\(\overline{\Omega}\) 是紧集。由 \(f\) 在 \(\overline{\Omega}\) 上连续，存在 \(x_0\in\overline{\Omega}\) 使得
+\[
+M=f(x_0)=\max_{x\in\overline{\Omega}}f(x).
+\]
+证明任一这样的最大值点都不可能在 \(\Omega\) 内。若 \(x_0\in\Omega\)，因 \(\Omega\) 是开集，可取开球 \(U=B(x_0,r)\subseteq\Omega\)。由题设，\(f(U)\) 是 \(\mathbb{R}\) 中的开集；又因 \(f(x_0)=M\)，有 \(M\in f(U)\)。因此存在 \(\varepsilon>0\)，使得 \((M-\varepsilon,M+\varepsilon)\subseteq f(U)\)。于是有某个 \(x\in U\) 满足 \(f(x)=M+\varepsilon/2>M\)，与 \(M\) 是 \(\overline{\Omega}\) 上的最大值矛盾。
+
+所以最大值点 \(x_0\) 不在 \(\Omega\) 内。由于 \(x_0\in\overline{\Omega}\)，可知 \(x_0\in\partial\Omega\)。故边界上也取得最大值，并且
+\[
+\max_{x\in\partial\Omega}f(x)=M=\max_{x\in\overline{\Omega}}f(x).
+\]
+
+\item[第 4 题] 任取紧区间 \([a,b]\subset(1,+\infty)\)，则 \(a>1\)。对 \(x\in[a,b]\) 及 \(n\ge2\)，有
+\[
+0\le (n\ln n)^{-x}\le (n\ln n)^{-a}\le n^{-a}.
+\]
+由于 \(\sum_{n=2}^{\infty}n^{-a}\) 收敛，由 Weierstrass 判别法，定义 \(f\) 的级数在 \([a,b]\) 上一致收敛。因此 \(f\) 在该区间上连续。
+
+令 \(u_n(x)=(n\ln n)^{-x}\)，则
+\[
+u_n'(x)=-\ln(n\ln n)(n\ln n)^{-x}.
+\]
+对 \(x\in[a,b]\)，有
+\[
+|u_n'(x)|\le \frac{\ln(n\ln n)}{(n\ln n)^a}.
+\]
+当 \(n\ge2\) 时，\(\ln(n\ln n)\le C\ln n\)，其中 \(C\) 为常数；于是
+\[
+\frac{\ln(n\ln n)}{(n\ln n)^a}
+\le \frac{C}{n^a(\ln n)^{a-1}}
+\le \frac{C_a}{n^a},
+\]
+其中 \(C_a\) 为与 \(n,x\) 无关的常数。由于 \(a>1\)，\(\sum_{n=2}^{\infty}n^{-a}\) 收敛，故导数级数 \(\sum_{n=2}^{\infty}u_n'(x)\) 在 \([a,b]\) 上一致收敛。
+
+由函数项级数逐项求导定理，且原级数在该区间上一致收敛，得对区间内部的 \(x\)，
+\[
+f'(x)=-\sum_{n=2}^{\infty}\frac{\ln(n\ln n)}{(n\ln n)^x}.
+\]
+导数级数在每个紧子区间上一致收敛，故其和连续。由于任意 \(x\in(1,+\infty)\) 都可取在某个这样的区间内部，\(f\) 在 \((1,+\infty)\) 上连续可微。
+
+\item[第 5 题] 两级数对任意实数 \(x\) 均绝对收敛。
+
+令 \(z=e^{ix}/2\)，则 \(|z|<1\)，故
+\[
+\sum_{n=1}^{\infty}\frac{\sin nx}{2^n}
+=\operatorname{Im}\sum_{n=1}^{\infty}z^n
+=\operatorname{Im}\frac{z}{1-z}
+=\operatorname{Im}\frac{e^{ix}}{2-e^{ix}}
+=\frac{2\sin x}{5-4\cos x}.
+\]
+
+再由 \(\sin^2(nx/2)=(1-\cos nx)/2\)，以及 \(\sum_{n=1}^{\infty}w^n/n=-\ln(1-w)\)（\(|w|<1\)），得到
+\[
+\begin{aligned}
+\sum_{n=1}^{\infty}\frac{1}{n2^n}\sin^2\frac{nx}{2}
+&=\frac12\sum_{n=1}^{\infty}\frac{(1/2)^n}{n}
+ -\frac12\sum_{n=1}^{\infty}\frac{(1/2)^n\cos nx}{n}\\
+&=\frac12\ln 2+\frac12\ln\left|1-\frac12e^{ix}\right|\\
+&=\frac12\ln 2+\frac14\ln\left(\frac54-\cos x\right)\\
+&=\frac14\ln(5-4\cos x).
+\end{aligned}
+\]
+因此两个和函数分别为
+\[
+\boxed{\frac{2\sin x}{5-4\cos x}},\qquad
+\boxed{\frac14\ln(5-4\cos x)}.
+\]
+
+\item[第 6 题] 固定任意 \(x>0\)，令 \(u_n=f_n(x)\)。于是 \(u_0=x>0\)，且
+\[
+u_n=\lambda_ne^{u_{n-1}}.
+\]
+对任意 \(\lambda>1/e\)，函数 \(\phi(t)=\lambda e^t-t\) 的唯一极小点为 \(t=-\ln\lambda\)，且
+\[
+\min_{t\in\mathbb R}\phi(t)=1+\ln\lambda>0.
+\]
+故 \(\lambda e^t>t\) 对一切实数 \(t\) 成立。取 \(\lambda=\lambda_n\)、\(t=u_{n-1}\)，可得 \(u_n>u_{n-1}\)。因此 \(\{u_n\}\) 严格递增，极限存在（允许为 \(+\infty\)）。
+
+若该极限有限，记为 \(L\)。由 \(\limsup_{n\to\infty}\lambda_n>1/e\)，存在 \(\delta>0\) 及趋于无穷的指标子列 \(n_k\)，使得 \(\lambda_{n_k}\ge 1/e+\delta\)。因 \(u_n\to L\)，也有 \(u_{n_k-1}\to L\)。于是
+\[
+L=\lim_{k\to\infty}u_{n_k}
+\ge \left(\frac1e+\delta\right)e^L.
+\]
+但对 \(\lambda=1/e+\delta>1/e\)，前述不等式给出 \(\lambda e^L>L\)，与上式矛盾。因此 \(\{u_n\}\) 不可能有有限极限。结合其递增性，必有
+\[
+\lim_{n\to\infty}u_n=+\infty.
+\]
+故对任意 \(x>0\)，\(\lim_{n\to\infty}f_n(x)=+\infty\)。
+
+\item[第 7 题] 令
+\[
+p(x)=2^x,\qquad q(x)=\frac{1}{1+x^2},\qquad a=\frac12,
+\]
+则 \(a_n=\int_a^2 p(x)q(x)^n\,\mathrm{d}x\)。在 \([a,2]\) 上，
+\[
+q'(x)=-\frac{2x}{(1+x^2)^2}<0,
+\]
+故 \(q\) 严格递减，且 \(M=q(a)=\frac45\)。
+
+显然，
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{\int_a^2 q(x)p(x)q(x)^n\,\mathrm{d}x}{\int_a^2 p(x)q(x)^n\,\mathrm{d}x}
+\le M,
+\]
+所以 \(\limsup_{n\to\infty}a_{n+1}/a_n\le M\)。
+
+反过来，任取 \(0<\delta<M\)。由 \(q\) 在 \(a\) 处连续，可取 \(h>0\)，使 \(b=a+h<2\) 且 \(q(b)>M-\delta\)。令 \(c=a+h/2\)，则 \(a<c<b\)，并且 \(q(c)>q(b)\)。记
+\[
+I_n=\int_a^b p(x)q(x)^n\,\mathrm{d}x,\qquad
+J_n=\int_b^2 p(x)q(x)^n\,\mathrm{d}x.
+\]
+由于 \(p(x)>0\)，且 \(q\) 递减，
+\[
+I_n\ge q(c)^n\int_a^c p(x)\,\mathrm{d}x,
+\qquad
+J_n\le q(b)^n\int_b^2 p(x)\,\mathrm{d}x.
+\]
+因此，因 \(q(b)/q(c)<1\)，有
+\[
+\frac{J_n}{I_n}\le
+\frac{\int_b^2 p(x)\,\mathrm{d}x}{\int_a^c p(x)\,\mathrm{d}x}
+\left(\frac{q(b)}{q(c)}\right)^n\longrightarrow 0.
+\]
+在 \([a,b]\) 上 \(q(x)\ge q(b)\)，而在 \([b,2]\) 上 \(q(x)>0\)，故
+\[
+\frac{a_{n+1}}{a_n}
+\ge q(b)\frac{I_n}{I_n+J_n}\longrightarrow q(b)>M-\delta
+\]
+（这里给出的是下极限不等式）。于是 \(\liminf_{n\to\infty}a_{n+1}/a_n\ge M-\delta\)。令 \(\delta\to0^+\)，得到 \(\liminf_{n\to\infty}a_{n+1}/a_n\ge M\)。结合上极限估计，
+\[
+\boxed{\lim_{n\to\infty}\frac{a_{n+1}}{a_n}=M=\frac45.}
+\]
+
+\item[第 8 题] 固定任意 \(x>0\)。由 \(0\leq \ln(1+u)\leq u\)（\(u\geq 0\)），
+\[
+0\leq \ln\left(1+\frac{x}{n^2}\right)\leq \frac{x}{n^2}.
+\]
+由于 \(\sum_{n=1}^{\infty}x/n^2\) 收敛，比较判别法表明
+\[
+\sum_{n=1}^{\infty}\ln\left(1+\frac{x}{n^2}\right)
+\]
+收敛。因此其部分和的指数有有限正极限，即所给正项无穷乘积收敛，并且
+\[
+\ln\left(\prod_{n=1}^{\infty}\left(1+\frac{x}{n^2}\right)\right)
+=\sum_{n=1}^{\infty}\ln\left(1+\frac{x}{n^2}\right).
+\]
+
+令 \(y=\sqrt{x}\)，并定义
+\[
+\varphi(t)=\ln\left(1+\frac{1}{t^2}\right),\qquad t>0.
+\]
+则
+\[
+\frac{1}{\sqrt{x}}\ln\left(\prod_{n=1}^{\infty}\left(1+\frac{x}{n^2}\right)\right)
+=\frac{1}{y}\sum_{n=1}^{\infty}\varphi\left(\frac{n}{y}\right).
+\]
+函数 \(\varphi\) 正且递减，在 \(t\to0^+\) 时与 \(-2\ln t\) 同阶，在 \(t\to+\infty\) 时与 \(1/t^2\) 同阶，故在 \((0,+\infty)\) 上可积。令 \(h=1/y\)。对递减的正函数作区间积分比较，有
+\[
+\int_h^{+\infty}\varphi(t)\,\mathrm{d}t
+\leq h\sum_{n=1}^{\infty}\varphi(nh)
+\leq \int_0^{+\infty}\varphi(t)\,\mathrm{d}t.
+\]
+当 \(h\to0^+\) 时，左端趋于右端，因此
+\[
+\lim_{y\to+\infty}\frac{1}{y}\sum_{n=1}^{\infty}\varphi\left(\frac{n}{y}\right)
+=\int_0^{+\infty}\ln\left(1+\frac{1}{t^2}\right)\,\mathrm{d}t.
+\]
+
+计算该积分。对 \(a>0\)，设
+\[
+J(a)=\int_0^{+\infty}\ln\left(1+\frac{a^2}{t^2}\right)\,\mathrm{d}t.
+\]
+该积分收敛。对任意固定的 \(a>0\)，在其邻域内对被积函数关于 \(a\) 求导可由可积函数控制，故可在积分号下求导：
+\[
+J'(a)=\int_0^{+\infty}\frac{2a}{t^2+a^2}\,\mathrm{d}t=\pi.
+\]
+又由代换 \(t=au\)，有 \(J(a)=aJ(1)\)，从而 \(J(a)\to0\)（\(a\to0^+\)）。因此 \(J(a)=\pi a\)，特别地
+\[
+\int_0^{+\infty}\ln\left(1+\frac{1}{t^2}\right)\,\mathrm{d}t=J(1)=\pi.
+\]
+综上，
+\[
+\boxed{\displaystyle \lim_{x\to+\infty}\frac{\ln\left(\prod_{n=1}^{\infty}\left(1+\frac{x}{n^2}\right)\right)}{\sqrt{x}}=\pi.}
+\]
+\end{description}
+\end{document}

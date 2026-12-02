@@ -1,0 +1,179 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 证明：\(x^p+px-p+1\) 在有理数域上不可约，其中 \(p\) 为奇素数。
+
+\item[第 2 题] 求矩阵 \(A=\begin{pmatrix}2&0&3&7\\2&0&-3&-7\\2&0&-3&7\\2&0&-3&-7\end{pmatrix}\) 的行空间、列空间、零空间、左零空间的一组基（此处原本为三个矩阵相乘）。
+
+\item[第 3 题] 设 \(A=\begin{pmatrix}4&1&1\\1&4&1\\1&1&4\end{pmatrix}\)。(1) 求 \(A\) 的特征多项式、特征值；(2) 求矩阵 \(P\)，使得 \(P^TAP\) 为对角阵；(3) 将 \(4x_1^2+4x_2^2+4x_3^2+2x_1x_2+2x_1x_3+2x_2x_3\) 化为标准形。
+
+\item[第 4 题] 设 \(N=J_{10}(0)\)，即 10 阶零特征值 Jordan 块（主对角线上方一条副对角线为 1）。(1) 求 \(N^3\) 的若尔当标准形 \(J\)；(2) 求置换矩阵 \(P\)，使得 \(P^{-1}N^3P=J\)，\(P\) 用标准单位列向量 \(e_1,e_2,\cdots,e_{10}\) 表示；(3) 对于一般的 \(n\) 阶若尔当块 \(J_n(0)\) 和任意的正整数 \(k\)，考虑 \(J_n(0)^k\) 的若尔当标准形。
+
+\item[第 5 题] 设 \(A\) 为特征不为 \(2\) 的数域上的 \(n\) 阶矩阵。证明：\(A^2=I\) 的充要条件是 \(r(A+I)+r(A-I)=n\)。
+
+\item[第 6 题] 设 \(\varphi\) 是 \(n\) 维酉空间 \(V\) 上的线性变换，证明：\(\varphi\) 是正规算子的充要条件是存在复系数多项式 \(f(x)\)，使得 \(\varphi^*=f(\varphi)\)。
+
+\item[第 7 题] 在 \(n\) 维欧氏空间中，两两内积为负的向量的个数至多是多少？请证明。
+
+\item[第 8 题] 设 \(V,W\) 为线性空间（有限或无限维），\(V',W'\) 为 \(V,W\) 的对偶空间，\(T\) 与 \(T'\) 为线性算子，且 \(T\in L(V,W)\)，\(T'\in L(W',V')\)。证明：\(T\) 为满射的充要条件是 \(T'\) 为单射。
+
+\item[第 9 题] 设 \(f(x)=x^n+a_1x^{n-1}+\cdots+a_n\)，\(\mu\) 为 \(f(x)\) 的根，证明：\( |\mu|\le\max\left\{1,\sum_{j=1}^n|a_j|\right\}\)，且 \( |\mu|\le\max\left(\{1+|a_j|:j=1,2,\ldots,n\}\cup\{|a_n|\}\right)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(F(x)=x^p+px-p+1\)，作平移 \(G(x)=F(x-1)=(x-1)^p+px-2p+1\)。在模 \(p\) 意义下，因 \(p\) 为素数，\((x-1)^p\equiv x^p-1\pmod p\)，故 \(G(x)\equiv x^p\pmod p\)。因此 \(G\) 的首项系数为 \(1\)，其余各项系数均被 \(p\) 整除。又 \(G(0)=F(-1)=-2p\)，而奇素数 \(p\) 不整除 \(2\)，所以 \(p^2\nmid G(0)\)。由 Eisenstein 判别法，\(G(x)\) 在 \(\mathbb Q[x]\) 中不可约。平移 \(x\mapsto x-1\) 是 \(\mathbb Q[x]\) 的自同构，故 \(F(x)\) 在有理数域上不可约。
+
+\item[第 2 题] 对 \(A\) 作初等行变换，得到行最简形
+\[
+\begin{pmatrix}
+1&0&0&0\\
+0&0&1&0\\
+0&0&0&1\\
+0&0&0&0
+\end{pmatrix}.
+\]
+因此 \(\operatorname{rank}A=3\)，主元列为第 1、3、4 列。行空间的一组基可取行最简形的非零行：
+\[
+\{(1,0,0,0),(0,0,1,0),(0,0,0,1)\}.
+\]
+列空间的一组基应取原矩阵的主元列：
+\[
+\{(2,2,2,2)^T,(3,-3,-3,-3)^T,(7,-7,7,-7)^T\}.
+\]
+由行最简形，\(Ax=0\) 等价于 \(x_1=x_3=x_4=0\)，而 \(x_2\) 是自由变量，故零空间的一组基为
+\[
+\{(0,1,0,0)^T\}.
+\]
+左零空间是 \(A^Ty=0\) 的解空间。原矩阵第 2、4 行相同，且秩为 3，唯一的独立行关系可写为 \(-r_2+r_4=0\)。因此左零空间的一组基为
+\[
+\{(0,-1,0,1)^T\}.
+\]
+
+\item[第 3 题] 记 \(J=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\)，则 \(A=3I_3+J\)。矩阵 \(J\) 在 \((1,1,1)^T\) 上的特征值为 \(3\)，在平面 \(x_1+x_2+x_3=0\) 上的特征值为 \(0\)，故 \(A\) 的特征值为 \(6,3,3\)。按 \(\chi_A(\lambda)=\det(\lambda I_3-A)\) 的约定，\(\chi_A(\lambda)=(\lambda-6)(\lambda-3)^2\)。取标准正交特征向量 \(q_1=\frac{1}{\sqrt3}(1,1,1)^T\)、\(q_2=\frac{1}{\sqrt2}(1,-1,0)^T\)、\(q_3=\frac{1}{\sqrt6}(1,1,-2)^T\)，令 \(P=(q_1,q_2,q_3)\)，即 \(P=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix}\)。则 \(P^TP=I_3\)，且 \(P^TAP=\operatorname{diag}(6,3,3)\)。题目中的二次型为 \(x^TAx\)。作正交变换 \(x=Py\)，得 \(x^TAx=y^TP^TAPy=6y_1^2+3y_2^2+3y_3^2\)，这就是其标准形。若再作伸缩 \(z_1=\sqrt6\,y_1\)、\(z_2=\sqrt3\,y_2\)、\(z_3=\sqrt3\,y_3\)，则可化为规范形 \(z_1^2+z_2^2+z_3^2\)。
+
+\item[第 4 题] 按题设约定，\(Ne_j=e_{j-1}\ (j=2,\ldots,10)\)，且 \(Ne_1=0\)。因此 \(N^3e_j=e_{j-3}\ (j=4,\ldots,10)\)，而 \(N^3e_1=N^3e_2=N^3e_3=0\)。于是有三条链：
+\[
+e_{10}\mapsto e_7\mapsto e_4\mapsto e_1\mapsto0,\qquad
+ e_8\mapsto e_5\mapsto e_2\mapsto0,\qquad
+ e_9\mapsto e_6\mapsto e_3\mapsto0.
+\]
+故 \(N^3\) 的若尔当标准形为
+\[
+J=J_4(0)\oplus J_3(0)\oplus J_3(0).
+\]
+取
+\[
+P=(e_1,e_4,e_7,e_{10},e_2,e_5,e_8,e_3,e_6,e_9).
+\]
+这些列向量是标准基的一个排列；每条链按从终点到起点排列，所以在该基下每个链对应的矩阵块主对角线上方一条副对角线为 1。因此 \(P^{-1}N^3P=J\)。
+
+一般地，对 \(J_n(0)\)，有 \(J_n(0)^ke_j=e_{j-k}\)（\(j>k\)），而 \(J_n(0)^ke_j=0\)（\(j\le k\)）。按模 \(k\) 分组，取链 \(e_s,e_{s+k},e_{s+2k},\ldots\)，其中 \(s=1,\ldots,\min\{k,n\}\)。第 \(s\) 条链长度为
+\[
+\ell_s=\left\lfloor\frac{n-s}{k}\right\rfloor+1.
+\]
+故
+\[
+J_n(0)^k\sim\bigoplus_{s=1}^{\min\{k,n\}}J_{\ell_s}(0).
+\]
+等价地，写 \(n=qk+r\)，其中 \(0\le r<k\)：若 \(q\ge1\)，则有 \(r\) 个大小为 \(q+1\) 的 Jordan 块和 \(k-r\) 个大小为 \(q\) 的 Jordan 块；若 \(q=0\)（即 \(k>n\)），则 \(J_n(0)^k=0\)，其标准形由 \(n\) 个 \(J_1(0)\) 块组成。
+
+\item[第 5 题] 以下在基域特征不为 \(2\) 的条件下证明，\(I\) 为单位矩阵。令 \(V\) 为底域上的 \(n\) 维向量空间。
+
+若 \(A^2=I\)，则对任意 \(v\in V\)，
+\[
+v=\frac12(v+Av)+\frac12(v-Av).
+\]
+其中 \(A(v+Av)=v+Av\)，故第一项属于 \(\ker(A-I)\)；而 \(A(v-Av)=-(v-Av)\)，故第二项属于 \(\ker(A+I)\)。并且这两个核交为零：若 \(Ax=x\) 且 \(Ax=-x\)，则 \(2x=0\)，所以 \(x=0\)。因此
+\[
+V=\ker(A-I)\oplus\ker(A+I).
+\]
+由秩-零度定理，\(r(A+I)=n-\dim\ker(A+I)=\dim\ker(A-I)\)，同理 \(r(A-I)=\dim\ker(A+I)\)，于是 \(r(A+I)+r(A-I)=n\)。
+
+反之，若 \(r(A+I)+r(A-I)=n\)，则
+\[
+\dim\ker(A+I)+\dim\ker(A-I)=2n-r(A+I)-r(A-I)=n.
+\]
+两核交为零，因为其中的向量同时满足 \(Ax=x\) 与 \(Ax=-x\)，且特征不为 \(2\)。故 \(V=\ker(A-I)\oplus\ker(A+I)\)。任取 \(v=u+w\)，其中 \(u\in\ker(A-I)\)、\(w\in\ker(A+I)\)，则 \(Av=u-w\)，从而 \(A^2v=A(u-w)=u+w=v\)。因此 \(A^2=I\)。
+
+\item[第 6 题] 先设 \(\varphi\) 是正规算子。由有限维酉空间上的谱定理，存在一组标准正交基，使得 \(\varphi=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)。将不同的特征值记为 \(\alpha_1,\ldots,\alpha_s\)。在这些点指定 \(f(\alpha_i)=\overline{\alpha_i}\ (i=1,\ldots,s)\)。由 Lagrange 插值，存在复系数多项式 \(f(x)\) 满足这些等式。因此，在同一组标准正交基下，\(f(\varphi)=\operatorname{diag}(f(\lambda_1),\ldots,f(\lambda_n))=\operatorname{diag}(\overline{\lambda_1},\ldots,\overline{\lambda_n})=\varphi^*\)。
+
+反过来，若存在 \(f(x)\in\mathbb C[x]\) 使得 \(\varphi^*=f(\varphi)\)，则 \(f(\varphi)\) 与 \(\varphi\) 可交换，故
+\[
+\varphi\varphi^*=\varphi f(\varphi)=f(\varphi)\varphi=\varphi^*\varphi.
+\]
+这正是 \(\varphi\) 为正规算子的条件。因此，\(\varphi\) 正规当且仅当存在 \(f(x)\in\mathbb C[x]\) 使得 \(\varphi^*=f(\varphi)\)。
+
+\item[第 7 题] 设这组向量为 \(v_1,\ldots,v_m\)，且 \(\langle v_i,v_j\rangle<0\)（\(i\ne j\)）。定义线性映射 \(T:\mathbb R^m\to V\)，\(T(c_1,\ldots,c_m)=\sum_{i=1}^m c_i v_i\)，并令 \(K=\ker T\)。
+
+若 \(c=(c_1,\ldots,c_m)\in K\) 同时有正、负系数，记 \(P=\{i:c_i>0\}\)、\(N=\{j:c_j<0\}\)。由 \(\sum_i c_i v_i=0\)，有
+\[
+A:=\sum_{i\in P}c_i v_i=\sum_{j\in N}(-c_j)v_j=:B.
+\]
+于是
+\[
+\|A\|^2=\langle A,B\rangle
+=\sum_{i\in P,\,j\in N}c_i(-c_j)\langle v_i,v_j\rangle<0,
+\]
+与 \(\|A\|^2\ge 0\) 矛盾。因此，\(K\) 中每个非零向量的非零坐标都同号，特别地，其坐标和不为零。若 \(\dim K\ge 2\)，线性泛函 \(c\mapsto\sum_i c_i\) 在 \(K\) 上必有非零核向量，和上述结论矛盾。因此 \(\dim K\le 1\)。由秩—零度定理，\(\dim\operatorname{span}\{v_1,\ldots,v_m\}=\operatorname{rank}T=m-\dim K\ge m-1\)。故 \(m-1\le n\)，即 \(m\le n+1\)。
+
+此上界可以达到。考虑 \(\mathbb R^{n+1}\) 中的超平面
+\[
+H=\{x\in\mathbb R^{n+1}:x_1+\cdots+x_{n+1}=0\},
+\]
+其维数为 \(n\)。令 \(\mathbf 1=(1,\ldots,1)^T\)，并取
+\[
+u_i=e_i-\frac{1}{n+1}\mathbf 1,\qquad i=1,\ldots,n+1.
+\]
+这些向量属于 \(H\)，且对 \(i\ne j\)，
+\[
+\langle u_i,u_j\rangle=-\frac{1}{n+1}<0.
+\]
+将 \(H\) 等距同构到任意 \(n\) 维欧氏空间，即得到 \(n+1\) 个满足条件的向量。因此最大个数为 \(\boxed{n+1}\)。
+
+\item[第 8 题] 按对偶算子的定义，\(T'(g)=g\circ T\)，其中 \(g\in W'\)。
+
+若 \(T\) 为满射，且 \(T'(g)=0\)，则对任意 \(v\in V\)，有 \(g(Tv)=0\)。由于 \(T(V)=W\)，故 \(g(w)=0\) 对所有 \(w\in W\) 成立，即 \(g=0\)。因此 \(T'\) 为单射。
+
+反之，若 \(T\) 不是满射，则 \(T(V)\) 是 \(W\) 的真子空间。取 \(w_0\in W\setminus T(V)\)，取 \(T(V)\) 的一组 Hamel 基，将 \(w_0\) 添入后再扩充为 \(W\) 的一组 Hamel 基。在这组基上定义线性泛函 \(g\)：令 \(g(w_0)=1\)，并令其在其余基向量上均取值为 \(0\)。则 \(g\ne0\)，且 \(g\) 在 \(T(V)\) 上恒为零，所以对任意 \(v\in V\)，\(T'(g)(v)=g(Tv)=0\)。于是 \(T'(g)=0\)，而 \(g\ne0\)，这说明 \(T'\) 不是单射。故若 \(T'\) 为单射，\(T\) 必为满射。
+
+综上，\(T\) 为满射当且仅当 \(T'\) 为单射。
+
+\item[第 9 题] 令 \(r=|\mu|\)。若 \(r\le 1\)，则两个结论都成立，因为两个右端均不小于 1。以下设 \(r>1\)。由 \(f(\mu)=0\)，取模并用三角不等式得
+\[
+r^n\le\sum_{j=1}^n|a_j|r^{n-j}.
+\]
+由于 \(r>1\)，对每个 \(j=1,\ldots,n\) 都有 \(r^{n-j}\le r^{n-1}\)，故
+\[
+r^n\le r^{n-1}\sum_{j=1}^n|a_j|,
+\]
+从而 \(r\le\sum_{j=1}^n|a_j|\)。这就得到第一个上界。
+
+再令 \(M=\max_{1\le j\le n}|a_j|\)。由同一不等式，
+\[
+r^n\le M(1+r+\cdots+r^{n-1})=M\frac{r^n-1}{r-1}.
+\]
+若 \(r>M+1\)，则 \(r-1>M\)，因而
+\[
+M\frac{r^n-1}{r-1}<r^n-1<r^n,
+\]
+与前一不等式矛盾。因此 \(r\le M+1\)。又
+\[
+\max\left(\{1+|a_j|:1\le j\le n\}\cup\{|a_n|\}\right)=M+1,
+\]
+因为 \(\max_j(1+|a_j|)=1+M\)，且 \(|a_n|\le M<M+1\)。故第二个上界也成立。
+\end{description}
+\end{document}

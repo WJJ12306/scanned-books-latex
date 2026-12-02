@@ -1,0 +1,149 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 福州大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：1. $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x+x^2}+\sqrt{1+x-2x^2}-2\sqrt{1+x}}{e^{\cos x-1}-1}$。2. $\displaystyle\lim_{x\to\pi/2}\sum_{n=1}^{\infty}\frac{\sin(2n+1)x}{n^2}$。
+
+\item[第 2 题] 叙述并证明数列的柯西收敛原理。
+
+\item[第 3 题] 设 $f(x)$ 在 $[a,+\infty)$ 上连续，且 $\displaystyle\lim_{x\to+\infty}[f(x)-2\sqrt{x}]$ 存在。问 $f(x)$ 在 $[a,+\infty)$ 上是否一致连续？若是或否，给出证明。
+
+\item[第 4 题] 判别数项级数 $\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{\sqrt[4]{n}}$ 在 $(0,\pi)$ 上的敛散性；若收敛，指出是绝对收敛还是条件收敛。
+
+\item[第 5 题] 证明 $\displaystyle\int_{-\infty}^{+\infty}e^{-x^2/2}\,dx=\sqrt{2\pi}$，并用该结果计算 $\displaystyle\int_{-\infty}^{+\infty}e^{-x^2/2+x}\,dx$。
+
+\item[第 6 题] 计算 $\displaystyle\iint_{\Sigma}\frac{2x\,dy\,dz+(2+z)^2\,dx\,dy}{\sqrt{x^2+y^2+z^2}}$。其中 $\Sigma$ 是上半球面 $z=\sqrt{4-x^2-y^2}$，方向取下侧。
+
+\item[第 7 题] 设 $f(x)$ 在 $[0,1]$ 上连续，定义 $\alpha$-阶积分算子（$\alpha>0$）：$\displaystyle I^\alpha f(x)=\frac1{\Gamma(\alpha)}\int_0^x(x-s)^{\alpha-1}f(s)\,ds$，其中 $\Gamma(\alpha)$ 为 Gamma 函数。利用积分换序原理证明：当 $\alpha,\beta>0$ 时，有 $\displaystyle I^\alpha(I^\beta f)(x)=I^{\alpha+\beta}f(x)=I^\beta(I^\alpha f)(x)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 令 $A=1+x$。对固定常数 $c$，当 $x\to0$ 时，$\sqrt{A+cx^2}=\sqrt A+\frac{cx^2}{2\sqrt A}+O(x^4)$。取 $c=1,-2$ 并相加，分子为 $-\frac{x^2}{2\sqrt{1+x}}+O(x^4)\sim-\frac{x^2}{2}$。又 $e^{\cos x-1}-1=(\cos x-1)+O((\cos x-1)^2)\sim-\frac{x^2}{2}$，故第一问极限为 $1$。
+
+2. 由 $\left|\frac{\sin((2n+1)x)}{n^2}\right|\le\frac1{n^2}$ 及 $\sum_{n=1}^{\infty}\frac1{n^2}<\infty$，该函数项级数在 $\mathbb R$ 上一致收敛。因此可将极限移入级数：$\displaystyle\lim_{x\to\pi/2}\sum_{n=1}^{\infty}\frac{\sin((2n+1)x)}{n^2}=\sum_{n=1}^{\infty}\frac{\sin((2n+1)\pi/2)}{n^2}=\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}=-\frac{\pi^2}{12}$。
+
+\item[第 2 题] \textbf{数列的柯西收敛原理：}实数列 \(\{x_n\}\) 收敛的充要条件是它为柯西列，即对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得当 \(m,n\ge N\) 时，\(|x_m-x_n|<\varepsilon\)。
+
+\textbf{证明：}先证必要性。若 \(x_n\to L\)，任给 \(\varepsilon>0\)，存在正整数 \(N\)，使得当 \(n\ge N\) 时，\(|x_n-L|<\varepsilon/2\)。因此，当 \(m,n\ge N\) 时，
+\[
+|x_m-x_n|\le |x_m-L|+|x_n-L|<\varepsilon,
+\]
+故 \(\{x_n\}\) 是柯西列。
+
+再证充分性。设 \(\{x_n\}\) 是柯西列。取 \(\varepsilon=1\)，存在正整数 \(N_1\)，使得当 \(m,n\ge N_1\) 时，\(|x_m-x_n|<1\)。令 \(m=N_1\)，可知尾部数列有界；加上有限个前项，整个数列有界。由 Bolzano–Weierstrass 定理，存在收敛子列 \(\{x_{n_k}\}\)，设其极限为 \(L\)。
+
+任给 \(\varepsilon>0\)，由柯西性，存在正整数 \(N\)，使得当 \(m,n\ge N\) 时，\(|x_m-x_n|<\varepsilon/2\)。由于 \(x_{n_k}\to L\)，可取充分大的 \(k\)，使得 \(n_k\ge N\) 且 \(|x_{n_k}-L|<\varepsilon/2\)。于是对任意 \(n\ge N\)，
+\[
+|x_n-L|\le |x_n-x_{n_k}|+|x_{n_k}-L|<\varepsilon.
+\]
+所以 \(x_n\to L\)，充分性得证。综上，数列的柯西收敛原理成立。
+
+\item[第 3 题] 是。令 $b=\max\{a,0\}$，并在 $[b,+\infty)$ 上定义 $g(x)=f(x)-2\sqrt{x}$。由题设，$g(x)\to A$（$x\to+\infty$），其中 $A$ 为有限常数。证明 $g$ 在 $[b,+\infty)$ 上一致连续：任给 $\varepsilon>0$，取 $R>b$，使得 $x\ge R$ 时 $|g(x)-A|<\varepsilon/3$。于是若 $x,y\ge R$，则 $|g(x)-g(y)|<2\varepsilon/3$。另一方面，$g$ 在紧区间 $[b,R+1]$ 上连续，故一致连续；取相应的 $\delta>0$，并令 $\delta\le1$。当 $x,y\in[b,+\infty)$ 且 $|x-y|<\delta$ 时，若二者都不小于 $R$，用上述尾部估计；否则至少一个小于 $R$，二者便都属于 $[b,R+1]$，用紧区间上的一致连续性。因此 $g$ 在 $[b,+\infty)$ 上一致连续。
+
+又对 $x,y\ge0$，有 $|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}$，所以 $2\sqrt{x}$ 在 $[b,+\infty)$ 上一致连续。故 $f=g+2\sqrt{x}$ 在 $[b,+\infty)$ 上一致连续。
+
+若 $a<0$，则 $b=0$；此外 $f$ 在紧区间 $[a,1]$ 上连续，因而一致连续。取两段一致连续性所对应的 $\delta$ 中较小者，并使其不超过 $1$。对 $x,y\in[a,+\infty)$ 且 $|x-y|<\delta$，若二者都不小于 $0$，使用 $[0,+\infty)$ 上的一致连续性；否则二者都属于 $[a,1]$，使用紧区间上的一致连续性。故 $f$ 在整个 $[a,+\infty)$ 上一致连续。若 $a\ge0$，前面已直接得到结论。
+
+\item[第 4 题] 固定任意 $x\in(0,\pi)$。对任意正整数 $N$，有
+\[
+\sum_{n=1}^{N}\sin nx=\frac{\sin(Nx/2)\sin((N+1)x/2)}{\sin(x/2)}.
+\]
+由于 $\sin(x/2)\ne0$，这些部分和有界；又 $n^{-1/4}$ 单调趋于 $0$，故由 Dirichlet 判别法，级数 $\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{n^{1/4}}$ 收敛。
+
+下面证明它不绝对收敛。函数 $\phi(t)=|\sin t|+|\sin(t+x)|$ 连续且以 $\pi$ 为周期。它不可能为零：若两项同时为零，则 $t,t+x\in\pi\mathbb Z$，从而 $x\in\pi\mathbb Z$，与 $x\in(0,\pi)$ 矛盾。因此存在 $c_x>0$，使得对所有 $t\in\mathbb R$，$\phi(t)\ge c_x$。令 $t=(2k-1)x$，则
+\[
+|\sin((2k-1)x)|+|\sin(2kx)|\ge c_x.
+\]
+于是对任意正整数 $N$，
+\[
+\sum_{n=1}^{2N}\frac{|\sin nx|}{n^{1/4}}
+\ge \sum_{k=1}^{N}\frac{|\sin((2k-1)x)|+|\sin(2kx)|}{(2k)^{1/4}}
+\ge c_x\sum_{k=1}^{N}\frac{1}{(2k)^{1/4}}\longrightarrow\infty.
+\]
+故绝对值级数发散。综上，对每个 $x\in(0,\pi)$，原级数条件收敛。
+
+\item[第 5 题] 记 $I=\displaystyle\int_{-\infty}^{+\infty}e^{-x^2/2}\,dx$。该积分收敛且被积函数为正。由 Tonelli 定理，\[
+I^2=\iint_{\mathbb R^2}e^{-(x^2+y^2)/2}\,dx\,dy.
+\]
+改用极坐标（可先在有限圆盘上积分，再令半径趋于无穷）：\[
+I^2=\int_0^{2\pi}\int_0^{+\infty}e^{-r^2/2}r\,dr\,d\theta
+=2\pi\int_0^{+\infty}e^{-r^2/2}r\,dr=2\pi,
+\]
+其中令 $u=r^2/2$，径向积分为 $\int_0^{+\infty}e^{-u}\,du=1$。因 $I>0$，故 $I=\sqrt{2\pi}$。
+
+再配方并作平移代换：
+\[\adjustbox{max width=\linewidth}{\(\displaystyle -\frac{x^2}{2}+x=-\frac{(x-1)^2}{2}+\frac12,
+\qquad
+\int_{-\infty}^{+\infty}e^{-x^2/2+x}\,dx
+=e^{1/2}\int_{-\infty}^{+\infty}e^{-(x-1)^2/2}\,dx
+=e^{1/2}I=\sqrt{2\pi e}.\)}\]
+
+
+\item[第 6 题] 将被积曲面形式视为向量场通量，其中
+\[
+\mathbf F=\left(\frac{2x}{\sqrt{x^2+y^2+z^2}},\ 0,\ \frac{(2+z)^2}{\sqrt{x^2+y^2+z^2}}\right).
+\]
+在球面上 \(x^2+y^2+z^2=4\)，故 \(\mathbf F=(x,0,(2+z)^2/2)\)。令 \(z=\sqrt{4-x^2-y^2}\)，投影区域为 \(D=\{(x,y):x^2+y^2\le 4\}\)。取下侧方向，向量面积元为
+\[
+(z_x,z_y,-1)\,dx\,dy=\left(-\frac{x}{z},-\frac{y}{z},-1\right)\,dx\,dy.
+\]
+因此
+\[
+I=-\iint_D\frac{x^2}{z}\,dx\,dy-\frac12\iint_D(2+z)^2\,dx\,dy.
+\]
+用极坐标 \(x=r\cos\theta\)、\(y=r\sin\theta\)、\(z=\sqrt{4-r^2}\)，第一项为
+\[
+-\int_0^{2\pi}\cos^2\theta\,d\theta\int_0^2\frac{r^3}{\sqrt{4-r^2}}\,dr=-\pi\cdot\frac{16}{3}=-\frac{16\pi}{3}.
+\]
+第二个积分满足
+\[
+\iint_D(2+z)^2\,dx\,dy
+=2\pi\int_0^2(2+\sqrt{4-r^2})^2r\,dr
+=2\pi\left(16+\frac{32}{3}-4\right)=\frac{136\pi}{3}.
+\]
+故
+\[
+I=-\frac{16\pi}{3}-\frac12\cdot\frac{136\pi}{3}=-28\pi.
+\]
+
+\item[第 7 题] 设 \(M=\max_{t\in[0,1]}|f(t)|\)。对任意 \(x\in[0,1]\)，积分区域为 \(0\le t\le s\le x\)。由于 \(f\) 有界且 \(\alpha,\beta>0\)，有
+\[
+\int_0^x\int_0^s |f(t)|(x-s)^{\alpha-1}(s-t)^{\beta-1}\,dt\,ds
+\le M B(\beta,\alpha)\int_0^x(x-t)^{\alpha+\beta-1}\,dt<\infty,
+\]
+故可交换积分次序。于是
+\[
+\begin{aligned}
+I^\alpha(I^\beta f)(x)
+&=\frac{1}{\Gamma(\alpha)\Gamma(\beta)}
+\int_0^x f(t)\int_t^x(x-s)^{\alpha-1}(s-t)^{\beta-1}\,ds\,dt.
+\end{aligned}
+\]
+令 \(s=t+(x-t)u\)，内层积分化为
+\[
+\int_t^x(x-s)^{\alpha-1}(s-t)^{\beta-1}\,ds
+=(x-t)^{\alpha+\beta-1}B(\beta,\alpha)
+=(x-t)^{\alpha+\beta-1}\frac{\Gamma(\beta)\Gamma(\alpha)}{\Gamma(\alpha+\beta)}.
+\]
+代回即得
+\[
+I^\alpha(I^\beta f)(x)
+=\frac{1}{\Gamma(\alpha+\beta)}\int_0^x(x-t)^{\alpha+\beta-1}f(t)\,dt
+=I^{\alpha+\beta}f(x).
+\]
+交换 \(\alpha,\beta\) 后同理得到 \(I^\beta(I^\alpha f)(x)=I^{\alpha+\beta}f(x)\)。因此所证恒等式成立。
+\end{description}
+\end{document}

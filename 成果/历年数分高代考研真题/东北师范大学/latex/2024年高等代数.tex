@@ -1,0 +1,194 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东北师范大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）求下列行列式：\(\displaystyle \det(1+x_j^i)_{1\le i,j\le n}\)。
+
+\item[第 2 题] （15 分）设 \(A\) 为一个 4 阶实对称矩阵，特征值为 \(0,0,0,4\)，属于特征值 0 的线性无关的特征向量为 \((-1,1,0,0)^T,\ (-1,0,1,0)^T,\ (-1,0,0,1)^T\)。求矩阵 \(A\)。
+
+\item[第 3 题] （10 分）设 \(f(x)=x^m-1,\ g(x)=x^n-1\)，其中 \(m,n\) 为正整数，证明：\((f(x),g(x))=x^d-1\)，其中 \(d\) 为 \(m,n\) 的最大公因式。
+
+\item[第 4 题] （15 分）设 \(V_1,V_2,\ldots,V_m\) 是有理数域上向量空间 \(V\) 的 \(m\) 个真子空间，证明：\(V\) 中必定有一个向量 \(\alpha\)，\(\alpha\) 不属于任何一个 \(V_i\)。
+
+\item[第 5 题] （15 分）设 \(A\) 是复数域上的 \(n\) 阶幂等矩阵，且 \(A=A_1+A_2+\cdots+A_k\)，其中 \(k\) 是大于等于 2 的正整数，又有 \(r(A)=r(A_1)+r(A_2)+\cdots+r(A_k)\)。证明：\(A_i^2=A_i,\ A_iA_j=O\ (i\ne j)\)。
+
+\item[第 6 题] （15 分）如果二次型 \(f(x_1,x_2,\ldots,x_n)\) 仅在 \(x_1=x_2=\cdots=x_n=0\) 时为零，证明：\(f\) 必定是正定型或负定型。
+
+\item[第 7 题] （15 分）设 \(\varphi\) 是 \(n\) 维欧氏空间 \(V\) 上的对称变换，证明：对 \(V\) 中任意向量 \(\alpha\) 都有 \((\varphi(\alpha),\alpha)\ge 0\) 的充分必要条件是 \(\varphi\) 的全部特征值都为非负实数。
+
+\item[第 8 题] （20 分）设直线 \(l_1:\dfrac{x-1}{2}=\dfrac{y}{1}=\dfrac{z}{-1},\ l_2:\dfrac{x}{2}=\dfrac{y}{1}=\dfrac{z+1}{-2}\) 和平面 \(\pi:x+y+z=0\)，求与直线 \(l_1,l_2\) 相交且平行于 \(\pi\) 的所有直线构成的曲面 \(S\) 的方程。
+
+\item[第 9 题] （20 分）证明方程 \(5x^2+5y^2+2z^2-8xy-2xz-2yz+20x+20y-40z-16=0\) 表示的曲面是柱面，并指出此柱面的母线方向及一条准线方程。
+
+\item[第 10 题] （10 分）证明：\(O,A,B\) 不共线，\(A\ne B\)，则点 \(C\) 与点 \(A,B\) 共线的充分必要条件是向量 \(\overrightarrow{OC}\) 可以分解为向量 \(\overrightarrow{OA}\) 和向量 \(\overrightarrow{OB}\) 的线性组合，且分解的系数之和为 1。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(e_r=e_r(x_1,\ldots,x_n)\) 为初等对称多项式，约定 \(e_0=1\)，并令 \(V=\prod_{1\le a<b\le n}(x_b-x_a)\)。按行展开行列式。若两行都取全 1 行，所得行列式为零。所有行均取 \((x_1^i,\ldots,x_n^i)\) 的项为 \(\det(x_j^i)_{1\le i,j\le n}=(x_1\cdots x_n)V=e_nV\)。若第 \(i\) 行取全 1 行，其余行保留幂次行，则对应幂次依次为 \(1,\ldots,i-1,0,i+1,\ldots,n\)。将幂次为 0 的行移到首行需交换 \(i-1\) 次；而递增幂次 \(0,1,\ldots,\widehat{i},\ldots,n\) 的交错式为 \(e_{n-i}V\)。故该项为 \((-1)^{i-1}e_{n-i}V\)。因此原行列式为 \(V\bigl(e_n+\sum_{i=1}^n(-1)^{i-1}e_{n-i}\bigr)=V\bigl(e_n+e_{n-1}-e_{n-2}+e_{n-3}-\cdots+(-1)^{n-1}e_0\bigr)\)。
+
+\item[第 2 题] 设 \(u_1=(-1,1,0,0)^T\)、\(u_2=(-1,0,1,0)^T\)、\(u_3=(-1,0,0,1)^T\)。它们线性无关，且对应特征值 0；由于 \(A\) 为实对称矩阵，特征值 0 的特征子空间维数为 3。不同特征值对应的特征子空间正交，因此特征值 4 的特征子空间是这三个向量张成空间的正交补。
+
+令 \(e=(1,1,1,1)^T\)。有 \(e^T u_i=0\)（\(i=1,2,3\)），故 \(e\) 张成特征值 4 的特征子空间。由谱分解，
+\[
+A=4\frac{ee^T}{e^Te}=ee^T
+=\begin{pmatrix}
+1&1&1&1\\
+1&1&1&1\\
+1&1&1&1\\
+1&1&1&1
+\end{pmatrix},
+\]
+其中 \(e^Te=4\)。
+
+\item[第 3 题] 在通常的多项式环中取首一最大公因式。对正整数 \(a\ge b\)，写成 \(a=qb+r\)，其中 \(0\le r<b\)。有恒等式
+\[
+x^a-1=x^r(x^{qb}-1)+(x^r-1).
+\]
+又因 \(x^b-1\mid x^{qb}-1\)，故
+\[
+(x^a-1,x^b-1)=(x^b-1,x^r-1).
+\]
+当 \(r=0\) 时，按 \((h,0)=h\) 理解。反复应用此关系，指数对按整数 Euclidean 算法递推，最终得到 \((d,0)\)，其中 \(d=(m,n)\)。因此
+\[
+(x^m-1,x^n-1)=(x^d-1,x^0-1)=x^d-1.
+\]
+
+\item[第 4 题] 对真子空间的个数 \(m\) 作归纳。\(m=1\) 时，由于 \(V_1\ne V\)，结论显然成立。设结论对 \(m-1\) 个真子空间成立，则可取 \(a\in V\)，使得 \(a\notin V_1\cup\cdots\cup V_{m-1}\)。若 \(a\notin V_m\)，取 \(\alpha=a\) 即可。否则 \(a\in V_m\)。由于 \(V_m\) 是真子空间，可取 \(b\in V\setminus V_m\)。
+
+对任意 \(i<m\)，方程 \(a+tb\in V_i\) 至多有一个有理数解 \(t\)：若不同的 \(t_1,t_2\) 都满足，则相减得 \((t_1-t_2)b\in V_i\)，故 \(b\in V_i\)，进而由 \(a+t_1b\in V_i\) 得 \(a\in V_i\)，与选取 \(a\) 矛盾。对于 \(V_m\)，因为 \(a\in V_m\) 且 \(b\notin V_m\)，只有 \(t=0\) 才可能使 \(a+tb\in V_m\)。因此，令 \(t\) 避开上述有限多个禁值即可使 \(a+tb\) 不属于任何 \(V_i\)。这样的有理数 \(t\) 存在，因为 \(\mathbb Q\) 是无限域。取 \(\alpha=a+tb\)，归纳完成。
+
+\item[第 5 题] 记 \(R(M)\) 为矩阵 \(M\) 的列空间。由 \(A=A_1+\cdots+A_k\)，有
+\[
+R(A)\subseteq R(A_1)+\cdots+R(A_k).
+\]
+而
+\[
+\dim\bigl(R(A_1)+\cdots+R(A_k)\bigr)
+\le \sum_{i=1}^k r(A_i)
+= r(A)
+= \dim R(A).
+\]
+结合上述包含关系，得到
+\[
+R(A)=R(A_1)+\cdots+R(A_k),
+\]
+且此和为直和，因为其维数等于各子空间维数之和。
+
+由 \(A^2=A\)，对任意 \(y\in R(A)\)，写成 \(y=Ax\)，则
+\[
+Ay=A^2x=Ax=y.
+\]
+任取 \(y\in R(A_i)\)，有 \(y\in R(A)\)，故 \(Ay=y\)。另一方面，
+\[
+Ay=A_1y+\cdots+A_ky,\qquad A_jy\in R(A_j).
+\]
+由于 \(R(A)=R(A_1)\oplus\cdots\oplus R(A_k)\)，而 \(y\in R(A_i)\)，直和分解的唯一性给出
+\[
+A_iy=y,\qquad A_jy=0\quad(j\ne i).
+\]
+对任意 \(x\)，有 \(A_ix\in R(A_i)\)，所以 \(A_i\) 在 \(R(A_i)\) 上恒等，从而
+\[
+A_i^2x=A_i(A_ix)=A_ix.
+\]
+因此 \(A_i^2=A_i\)。又对 \(j\ne i\)，由上式对 \(y=A_ix\in R(A_i)\) 的结论可得 \(A_jA_ix=0\) 对任意 \(x\) 成立，故 \(A_jA_i=O\)。这对所有不同的 \(i,j\) 成立，即 \(A_iA_j=O\ (i\ne j)\)。
+
+\item[第 6 题] 设二次型 \(f\) 的实对称矩阵为 \(A\)。由实对称矩阵的谱定理，存在正交变换 \(x=Qy\)，使得
+\[
+f=\lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_ny_n^2.
+\]
+由于正交变换可逆，非零 \(y\) 对应非零 \(x\)。若某个 \(\lambda_i=0\)，取 \(y_i=1\)、其余坐标为零，则得到非零向量处 \(f=0\)，与题设矛盾。因此所有 \(\lambda_i\ne0\)。若系数中有正有负，设 \(\lambda_p>0\)、\(\lambda_q<0\)，取其余坐标为零，并令
+\[
+y_p=\sqrt{-\lambda_q},\qquad y_q=\sqrt{\lambda_p}.
+\]
+此时 \(y\ne0\)，而
+\[
+f=\lambda_p(-\lambda_q)+\lambda_q\lambda_p=0,
+\]
+仍与题设矛盾。因此所有 \(\lambda_i\) 同号，故 \(f\) 必为正定型或负定型。
+
+\item[第 7 题] 由实欧氏空间上的谱定理，存在标准正交基 \(e_1,\ldots,e_n\)，使得 \(\varphi(e_i)=\lambda_i e_i\)，其中 \(\lambda_i\in\mathbb R\)。
+
+若所有特征值均非负，任取 \(\alpha=\sum_{i=1}^n c_i e_i\)，由基的正交归一性，
+\[
+(\varphi(\alpha),\alpha)=\left(\sum_{i=1}^n\lambda_i c_i e_i,\sum_{i=1}^n c_i e_i\right)=\sum_{i=1}^n\lambda_i c_i^2\ge 0.
+\]
+
+反之，若对任意 \(\alpha\in V\) 都有 \((\varphi(\alpha),\alpha)\ge 0\)，取任一单位特征向量 \(e_i\)，则
+\[
+\lambda_i=(\varphi(e_i),e_i)\ge 0.
+\]
+因此每个特征值都是非负实数，所述条件充分必要。
+
+\item[第 8 题] 设两直线上的点分别为 \(P(s)=(1+2s,s,-s)\)、\(Q(t)=(2t,t,-1-2t)\)。连接方向向量为
+\[
+Q(t)-P(s)=(2t-1-2s,\ t-s,\ -1-2t+s).
+\]
+该直线平行于平面 \(x+y+z=0\)，当且仅当方向向量与法向量 \((1,1,1)\) 垂直。因此
+\[
+(Q(t)-P(s))\cdot(1,1,1)=t-2s-2=0,
+\qquad t=2s+2.
+\]
+于是 \(Q=(4s+4,2s+2,-4s-5)\)，所有直线上的点可写为
+\[
+\begin{cases}
+x=1+2s+u(2s+3),\\
+y=s+u(s+2),\\
+z=-s+u(-3s-5),
+\end{cases}\qquad s,u\in\mathbb R.
+\]
+由此有 \(x+y+z=1+2s\)、\(x-2y=1-u\)，故
+\[
+s=\frac{x+y+z-1}{2},\qquad u=1+2y-x.
+\]
+再用参数式中的 \(y=s(1+u)+2u\) 消去 \(s,u\)，得到
+\[
+\boxed{x^2-xy+xz+x-2y^2-2yz-6y-2z-2=0}.
+\]
+反过来，上述消元关系也可由此方程还原参数 \(s,u\)，故该方程确为这族直线构成的曲面方程。
+
+\item[第 9 题] 记左端为 \(F(x,y,z)\)，令
+\[
+Q=\begin{pmatrix}5&-4&-1\\-4&5&-1\\-1&-1&2\end{pmatrix},\qquad b=(20,20,-40)^T,\qquad v=(1,1,1)^T.
+\]
+则 \(F(r)=r^TQr+b^Tr-16\)。直接计算得 \(Qv=0\) 且 \(b^Tv=0\)。因此对任意 \(r=(x,y,z)^T\) 及 \(t\in\mathbb R\)，
+\[
+F(r+tv)-F(r)=2t\,v^TQr+t^2v^TQv+t\,b^Tv=0.
+\]
+所以曲面沿方向 \((1,1,1)\) 平移不变，是以该方向为母线方向的柱面。取垂直于母线方向的平面 \(x+y+z=0\) 作截平面；代入 \(z=-x-y\) 得
+\[
+9x^2+9y^2+60x+60y-16=0.
+\]
+故一条准线可表示为
+\[
+\begin{cases}
+x+y+z=0,\\
+9x^2+9y^2+60x+60y-16=0.
+\end{cases}
+\]
+
+\item[第 10 题] 记 \(a=\overrightarrow{OA}\)、\(b=\overrightarrow{OB}\)、\(c=\overrightarrow{OC}\)。若点 \(C\) 在直线 \(AB\) 上，则存在实数 \(t\)，使得
+\[
+c=a+t(b-a)=(1-t)a+tb.
+\]
+两个系数之和为 \((1-t)+t=1\)。
+
+反之，若存在实数 \(\lambda,\mu\) 满足 \(c=\lambda a+\mu b\) 且 \(\lambda+\mu=1\)，则
+\[
+\overrightarrow{AC}=c-a=(\lambda-1)a+\mu b=-\mu a+\mu b=\mu(b-a)=\mu\overrightarrow{AB}.
+\]
+因此 \(\overrightarrow{AC}\) 与 \(\overrightarrow{AB}\) 平行，故 \(A,B,C\) 共线。于是所述条件充分必要。
+\end{description}
+\end{document}

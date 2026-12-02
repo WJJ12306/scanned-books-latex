@@ -1,0 +1,84 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湘潭大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算 n 阶行列式 $D=\begin{vmatrix}x+y&xy&0&\cdots&0&0\\1&x+y&xy&\cdots&0&0\\0&1&x+y&\cdots&0&0\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&\cdots&x+y&xy\\0&0&0&\cdots&1&x+y\end{vmatrix}$.
+
+\item[第 2 题] 设矩阵 $A=\begin{pmatrix}1&1&1&\cdots&1\\a_1&a_2&a_3&\cdots&a_s\\a_1^2&a_2^2&a_3^2&\cdots&a_s^2\\\vdots&\vdots&\vdots&&\vdots\\a_1^{n-1}&a_2^{n-1}&a_3^{n-1}&\cdots&a_s^{n-1}\end{pmatrix}$，其中 $a_i\ne a_j\ (i\ne j)$，$\alpha_1,\alpha_2,\ldots,\alpha_s$ 分别为 $A$ 的列向量，讨论 $\alpha_1,\alpha_2,\ldots,\alpha_s$ 的线性相关性。
+
+\item[第 3 题] 设方程组 $\begin{cases}x_1+x_2+x_3+x_4=-1,\\4x_1+3x_2+5x_3-x_4=-1,\\ax_1+x_2+3x_3+bx_4=1\end{cases}$ 有 3 个线性无关的解向量。
+
+(1) 求系数矩阵的秩。
+
+(2) 求 $a,b$ 的值与方程组的通解。
+
+\item[第 4 题] 设 $A$ 为 $n$ 阶方阵，证明：$r(A^n)=r(A^{n+1})$。
+
+\item[第 5 题] 设 $A$ 为 $n$ 阶实对称矩阵，若 $A-E$ 为正定矩阵。
+
+(1) 证明：$A$ 为正定矩阵。
+
+(2) 证明：$E-A^{-1}$ 为正定矩阵。
+
+\item[第 6 题] 设 $f(x)=(x-a_1)(x-a_2)\cdots(x-a_n)-1$，其中 $a_1,a_2,\ldots,a_n$ 为互不相同的整数。证明：$f(x)$ 在有理数域上不可约。
+
+\item[第 7 题] 设数域 $P$ 上线性空间 $V$ 中的向量组 $\alpha_1,\alpha_2,\ldots,\alpha_n$ 的秩为 $r$，证明：使得 $k_1\alpha_1+k_2\alpha_2+\cdots+k_n\alpha_n=0$ 的 $n$ 维向量 $(k_1,k_2,\ldots,k_n)$ 全体构成的集合 $V_1$ 是线性空间 $P^n$ 的 $n-r$ 维子空间。
+
+\item[第 8 题] 设 $\alpha_1,\alpha_2,\ldots,\alpha_n$ 为线性空间 $V$ 的一组基，若 $(\beta_1,\beta_2,\ldots,\beta_m)=(\alpha_1,\alpha_2,\ldots,\alpha_n)A$，其中 $A$ 为 $n\times m$ 矩阵。证明：$\dim L(\beta_1,\beta_2,\ldots,\beta_m)=r(A)$。
+
+\item[第 9 题] 设 $a,b,c$ 为实数，矩阵 $A=\begin{pmatrix}b&c&a\\c&a&b\\a&b&c\end{pmatrix}$，$B=\begin{pmatrix}c&a&b\\a&b&c\\b&c&a\end{pmatrix}$，$C=\begin{pmatrix}a&b&c\\b&c&a\\c&a&b\end{pmatrix}$。
+
+(1) 证明：$A,B,C$ 彼此相似。
+
+(2) 若 $BC=CB$，则 $A$ 至少有两个特征值为 $0$。
+
+\item[第 10 题] 设 $V_1$ 是有限维欧氏空间 $V$ 的子空间，定义 $V$ 到 $V_1$ 的投影变换 $\sigma$ 如下：对任意 $X\in V$，设 $X=X_1+X_2$，其中 $X_1\in V_1,\ X_2\in V_1^{\perp}$，则 $\sigma(X)=X_1$。
+
+(1) 证明：$\sigma$ 为 $V$ 上的线性变换。
+
+(2) 证明：$\sigma$ 是满足 $\sigma=\sigma^2$ 的对称变换。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记该行列式为 $D_n$，并约定 $D_0=1$，$D_1=x+y$。按最后一行展开（或用三对角行列式展开）得 $D_n=(x+y)D_{n-1}-xyD_{n-2}$。令递推特征方程为 $t^2-(x+y)t+xy=(t-x)(t-y)=0$。当 $x\ne y$ 时，结合初值解得 $D_n=(x^{n+1}-y^{n+1})/(x-y)=x^n+x^{n-1}y+\cdots+xy^{n-1}+y^n$。当 $x=y$ 时，由多项式表达式连续取值（或代回递推）得 $D_n=(n+1)x^n$。
+
+\item[第 2 题] 任取 $t\le \min(n,s)$ 个列向量，对应参数记为互不相同的 $a_{i_1},\ldots,a_{i_t}$。取这 $t$ 列的前 $t$ 个分量组成的 $t\times t$ 子矩阵，其行列式为 Vandermonde 行列式 $\prod_{1\le p<q\le t}(a_{i_q}-a_{i_p})\ne0$，故这 $t$ 列线性无关。若 $s\le n$，取 $t=s$ 得全部列线性无关；若 $s>n$，任取 $n+1$ 列都处于 $n$ 维空间中，必线性相关。因此 $r(A)=\min(n,s)$，即 $s\le n$ 时各列线性无关，$s>n$ 时各列线性相关。
+
+\item[第 3 题] (1) 系数矩阵有两行 $(1,1,1,1)$ 与 $(4,3,5,-1)$，二者不成比例，故秩至少为 2。取三个线性无关的解向量 $u_1,u_2,u_3$。$u_2-u_1,u_3-u_1$ 都属于系数矩阵的核，且若 $s(u_2-u_1)+t(u_3-u_1)=0$，由 $u_1,u_2,u_3$ 线性无关得 $s=t=0$，故核的维数至少为 2；未知量有 4 个，因此系数矩阵秩至多为 $4-2=2$。故 $r(A)=2$。
+
+(2) 第三行必须是前两行的线性组合，设 $(a,1,3,b)=u(1,1,1,1)+v(4,3,5,-1)$。比较第二、三分量得 $u+3v=1,\ u+5v=3$，解得 $v=1,u=-2$，从而 $a=u+4v=2,\ b=u-v=-3$。右端也须按同一组合满足：$-u-v=1$，确实成立。于是第三个方程是前两式的线性组合，只需求解前两式。令 $x_3=s,\ x_4=t$，则由 $x_1+x_2=-1-s-t$ 及 $4x_1+3x_2=-1-5s+t$ 解得 $x_1=2-2s+4t,\ x_2=-3+s-5t$。故 $a=2,b=-3$，且 $(x_1,x_2,x_3,x_4)=(2,-3,0,0)+s(-2,1,1,0)+t(4,-5,0,1)$，其中 $s,t\in\mathbb R$。
+
+\item[第 4 题] 令 $V_k=A^k(\mathbb F^n)$（$k\ge0$），则 $V_0\supseteq V_1\supseteq\cdots$。若某一步 $V_k=V_{k+1}$，对两边作用 $A$ 得 $V_{k+1}=V_{k+2}$，此后各项均相等。若从 $V_0$ 到 $V_{n+1}$ 每一步都严格包含，则维数至少下降 $n+1$ 次，但 $\dim V_0=n$ 且维数非负，不可能。因此存在 $k\le n$ 使 $V_k=V_{k+1}$；由稳定性，特别有 $V_n=V_{n+1}$。取维数即得 $r(A^n)=r(A^{n+1})$。
+
+\item[第 5 题] (1) 对任意非零实向量 $x$，有 $x^{\mathsf T}(A-E)x>0$，且 $x^{\mathsf T}Ex=x^{\mathsf T}x>0$。故 $x^{\mathsf T}Ax=x^{\mathsf T}(A-E)x+x^{\mathsf T}x>0$，所以 $A$ 正定。
+
+(2) 实对称正定矩阵可正交对角化，其特征值 $\lambda_1,\ldots,\lambda_n$ 全为正。由 $A-E$ 正定，$A$ 的每个特征值满足 $\lambda_i-1>0$，故 $\lambda_i>1$。于是 $A^{-1}$ 的特征值为 $\lambda_i^{-1}$，而 $E-A^{-1}$ 的特征值为 $1-\lambda_i^{-1}>0$。该矩阵实对称且所有特征值为正，故正定。
+
+\item[第 6 题] 令 $\Phi(x)=\prod_{i=1}^n(x-a_i)$，则 $f=\Phi-1$。$f$ 是首一整系数多项式；若它在 $\mathbb Q[x]$ 可约，由 Gauss 引理可写成两个首一非恒定多项式 $g,h\in\mathbb Z[x]$ 的乘积 $f=gh$。交换因子后可设 $1\le d=\deg g\le n/2$。对每个 $i$，有 $f(a_i)=-1$，故 $g(a_i)h(a_i)=-1$；整数因子只能为 $\pm1$，因此 $g(a_i)^2-1=0$。于是互不相同的 $a_i$ 全是 $g^2-1$ 的根，从而 $\Phi\mid(g^2-1)$。若 $d<n/2$，则 $\deg(g^2-1)\le2d<n=\deg\Phi$，而 $g^2-1$ 非零，矛盾。若 $d=n/2$，两边次数相同且首一，故 $g^2-1=\Phi$。于是 $f=\Phi-1=g^2-2$；又 $f=gh$，所以 $g(h-g)=-2$，这与非恒定多项式 $g$ 不可能整除非零常数矛盾。故 $f$ 在 $\mathbb Q[x]$ 不可约。
+
+\item[第 7 题] 定义线性映射 $\varphi:P^n\to V$，令 $\varphi(k_1,\ldots,k_n)=\sum_{i=1}^n k_i\alpha_i$。题设集合正是 $\ker\varphi$，所以它是 $P^n$ 的子空间。又 $\operatorname{Im}\varphi=L(\alpha_1,\ldots,\alpha_n)$，其维数为该向量组的秩 $r$。由秩-零度定理，$\dim V_1=\dim\ker\varphi=n-r$。
+
+\item[第 8 题] 设 $P$ 为 $V$ 的数域。定义坐标同构 $T:P^n\to V$，$T(c_1,\ldots,c_n)=\sum_{i=1}^n c_i\alpha_i$。因为 $(\alpha_1,\ldots,\alpha_n)$ 是一组基，$T$ 为线性同构。记 $A$ 的第 $j$ 列为 $A_j$，则由题设 $\beta_j=T(A_j)$。同构保持线性关系及张成空间维数，故 $\dim L(\beta_1,\ldots,\beta_m)=\dim L(A_1,\ldots,A_m)=r(A)$。
+
+\item[第 9 题] (1) 令 $P=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}$，则直接按行列置换可得 $B=P^{-1}AP$、$C=P^{-1}BP$，所以 $A,B,C$ 彼此相似。
+
+(2) 直接相乘得 $BC-CB=\begin{pmatrix}0&-q&q\\q&0&-q\\-q&q&0\end{pmatrix}$，其中 $q=a^2-ab-ac+b^2-bc+c^2=\frac12((a-b)^2+(a-c)^2+(b-c)^2)$。由 $BC=CB$ 得 $q=0$，实数平方和为零推出 $a=b=c$。此时 $A$ 是所有元素均为 $a$ 的 $3\times3$ 矩阵，秩为 1（若 $a=0$ 则秩为 0），其零空间维数至少为 2。因此特征值 $0$ 的几何重数至少为 2，故至少有两个特征值为 $0$。
+
+\item[第 10 题] (1) 对任意 $X,Y\in V$，写正交分解 $X=X_1+X_2,\ Y=Y_1+Y_2$，其中 $X_1,Y_1\in V_1$，$X_2,Y_2\in V_1^\perp$。则 $aX+bY=(aX_1+bY_1)+(aX_2+bY_2)$ 仍是关于 $V=V_1\oplus V_1^\perp$ 的正交分解，故 $\sigma(aX+bY)=aX_1+bY_1=a\sigma(X)+b\sigma(Y)$，从而线性。
+
+(2) 对上述分解，$\sigma(X)=X_1$，而 $X_1=X_1+0$ 是其正交分解，故 $\sigma^2(X)=\sigma(X_1)=X_1=\sigma(X)$。再取任意 $X,Y$ 的正交分解，则 $(\sigma X,Y)=(X_1,Y_1+Y_2)=(X_1,Y_1)$，因为 $X_1\perp Y_2$；同理 $(X,\sigma Y)=(X_1+X_2,Y_1)=(X_1,Y_1)$，因为 $X_2\perp Y_1$。于是 $(\sigma X,Y)=(X,\sigma Y)$ 对任意 $X,Y$ 成立，故 $\sigma$ 是对称变换。
+\end{description}
+\end{document}

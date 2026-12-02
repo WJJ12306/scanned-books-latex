@@ -1,0 +1,232 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 苏州大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{x\to 0}\frac{\sin x-\arctan x}{x^3}\)。
+
+\item[第 2 题] 设 \(f(x)=x^3\cos x\)，求 \(f^{(2023)}(0)\)。
+
+\item[第 3 题] 设 \(a_1=1\)，且当 \(n\ge2\) 时，\[a_n=\frac12\left(a_{n-1}+\frac5{a_{n-1}}\right).\] 证明：\(\{a_n\}\) 收敛，并求极限。
+
+\item[第 4 题] 设 \[f(x)=\begin{cases}\dfrac{\sin x}{x},&x\ne0,\\1,&x=0.\end{cases}\] 证明：函数 \(f(x)\) 在 \((-\infty,+\infty)\) 上一致连续。
+
+\item[第 5 题] 计算三重积分 \(\displaystyle\iiint_{\Omega}(x+y+z)^2\,dx\,dy\,dz\)，其中 \(\Omega=\{(x,y,z)\in\mathbb R^3\mid |x|+|y|+|z|\le1\}\)。
+
+\item[第 6 题] 设 \(u=f(x,y,z)\) 的所有二阶偏导数都连续，\[v=f(x(s,t,r),y(s,t,r),z(s,t,r)),\] 其中 \[\begin{cases}x(s,t,r)=\dfrac19(as+4t+8r),\\y(s,t,r)=\dfrac19(4s+bt-4r),\\z(s,t,r)=\dfrac19(8s-4t+cr).\end{cases}\] 试讨论是否存在常数 \(a,b,c\)，使得当 \(x=x(s,t,r),\ y=y(s,t,r),\ z=z(s,t,r)\) 时，对任意这样的函数 \(u\)，总成立 \[(u_{xx}+u_{yy}+u_{zz})\big|_{(x,y,z)}=(v_{ss}+v_{tt}+v_{rr})\big|_{(s,t,r)}.\] 若存在，求 \(a,b,c\) 的值。
+
+\item[第 7 题] 设 \(u(x,y,z)=\dfrac{x^2}{2}+\dfrac{y^2}{3}+\dfrac{z^2}{4}\)，求在原点处函数 \(u\) 增长最快的方向。
+
+\item[第 8 题] 证明不等式：\[\int_0^{\pi/2}\frac{\sin x}{1+x^2}\,dx<\int_0^{\pi/2}\frac{\cos x}{1+x^2}\,dx.\]
+
+\item[第 9 题] 设函数 \(f\) 在 \([0,1]\) 上二阶可导，\(f(0)=0\)，\(f(1)=1\)，并存在 \(c\in(0,1)\)，使得 \(f(c)>c^2\)。证明：至少存在 \(\xi\in(0,1)\)，使得 \(f''(\xi)<2\)。
+
+\item[第 10 题] 设 \(f\) 是 \([0,+\infty)\) 上无界的连续函数。问：\(\displaystyle\int_0^{+\infty}f(x)\,dx\) 是否必发散？给出证明或反例。
+
+\item[第 11 题] 设 \(\{f_n(x)\}\) 是 \([a,b]\) 上 Riemann 可积的函数列，且 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛于 \(f\)。证明：(1) \(f\) 在 \([a,b]\) 上可积；(2) \(\{F_n(x)\}\) 在 \([a,b]\) 上一致收敛于 \(F(x)\)，其中
+\[
+F_n(x)=\int_a^x f_n(t)\,dt,\qquad F(x)=\int_a^x f(t)\,dt.
+\]
+
+\item[第 12 题] 设 \(u\) 是平面开区域 \(D\) 上的二元函数，且二阶偏导数连续。证明：\(u\) 是 \(D\) 上的调和函数，即在 \(D\) 上
+\[
+\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\equiv0,
+\]
+当且仅当对任意满足 \(\overline B\subset D\) 的圆盘 \(B\)，以其边界圆周 \(L=\partial B\) 为界，有
+\[
+\oint_L\frac{\partial u}{\partial n}\,ds=0,
+\]
+其中 \(\frac{\partial u}{\partial n}\) 表示相对于圆盘 \(B\) 的外法向导数。
+
+\item[第 13 题] 证明：存在 \(\xi\in(0,\pi)\)，使得 \[\sum_{n=1}^{\infty}\frac{\cos n\xi}{n\ln^2(n+2)}=0.\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to0\) 时，\[\sin x=x-\frac{x^3}{6}+O(x^5),\qquad \arctan x=x-\frac{x^3}{3}+O(x^5).\] 因而 \[\sin x-\arctan x=\frac{x^3}{6}+O(x^5),\] 所以 \[\lim_{x\to0}\frac{\sin x-\arctan x}{x^3}=\frac16.\]
+
+\item[第 2 题] 由 \(\cos x=\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k}}{(2k)!}\)，有
+\[
+f(x)=x^3\cos x=\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k+3}}{(2k)!}.
+\]
+其中 \(x^{2023}\) 项对应 \(2k+3=2023\)，即 \(k=1010\)，其系数为 \(\frac{(-1)^{1010}}{2020!}=\frac1{2020!}\)。因此
+\[
+f^{(2023)}(0)=2023!\cdot\frac1{2020!}=2023\cdot2022\cdot2021.
+\]
+
+\item[第 3 题] 由 \(a_1=1>0\)，且正数 \(a_{n-1}\) 的递推值 \(a_n=\frac12\left(a_{n-1}+\frac5{a_{n-1}}\right)>0\)，归纳知所有 \(a_n>0\)。又 \(a_2=3>\sqrt5\)。对任意 \(n\ge2\)，有
+\[
+a_{n+1}-\sqrt5
+=\frac12\left(a_n+\frac5{a_n}\right)-\sqrt5
+=\frac{(a_n-\sqrt5)^2}{2a_n}\ge0.
+\]
+因此 \(a_n\ge\sqrt5\) 对所有 \(n\ge2\) 成立。并且当 \(n\ge2\) 时，
+\[
+a_{n+1}-a_n=\frac{5-a_n^2}{2a_n}\le0,
+\]
+所以 \(\{a_n\}_{n\ge2}\) 单调递减且以下界 \(\sqrt5\) 有界，故收敛。设其极限为 \(L\)，则 \(L\ge\sqrt5>0\)。在递推式两边取极限，得
+\[
+L=\frac12\left(L+\frac5L\right),
+\]
+从而 \(L^2=5\)。结合 \(L>0\)，得到 \(\displaystyle\lim_{n\to\infty}a_n=\sqrt5\)。
+
+\item[第 4 题] 对 \(x\ne0\)，有
+\[
+f'(x)=\frac{x\cos x-\sin x}{x^2}.
+\]
+在 \(x=0\) 处，利用 \(\sin x=x-x^3/6+o(x^3)\)，得
+\[
+f'(0)=\lim_{x\to0}\frac{\sin x/x-1}{x}=\lim_{x\to0}\frac{\sin x-x}{x^2}=0.
+\]
+又由 \(\sin x=x-x^3/6+o(x^3)\)、\(\cos x=1-x^2/2+o(x^2)\)，可得
+\[
+\lim_{x\to0}\frac{x\cos x-\sin x}{x^2}=0=f'(0),
+\]
+故 \(f'\) 在 \(x=0\) 连续，因此在紧区间 \([-1,1]\) 上有界。对 \(|x|\ge1\)，
+\[
+|f'(x)|\le\frac{|x|+1}{x^2}\le2.
+\]
+因此存在常数 \(M>0\)，使得 \(|f'(x)|\le M\) 对所有 \(x\in\mathbb R\) 成立。任取 \(x,y\in\mathbb R\)，由 Lagrange 中值定理，
+\[
+|f(x)-f(y)|\le M|x-y|.
+\]
+故 \(f\) 在 \(\mathbb R\) 上是 Lipschitz 连续的，从而一致连续。
+
+\item[第 5 题] 区域 \(\Omega\) 关于三个坐标平面对称，故 \(\iiint_\Omega xy\,dV=\iiint_\Omega yz\,dV=\iiint_\Omega zx\,dV=0\)。又由坐标对称性，\(\iiint_\Omega x^2\,dV=\iiint_\Omega y^2\,dV=\iiint_\Omega z^2\,dV\)，因此原积分等于 \(3\iiint_\Omega x^2\,dV\)。固定 \(x\in[-1,1]\)，截面为 \(|y|+|z|\le 1-|x|\)，其面积为 \(2(1-|x|)^2\)。于是
+\[
+\iiint_\Omega x^2\,dV=\int_{-1}^1 2x^2(1-|x|)^2\,dx=4\int_0^1x^2(1-x)^2\,dx=4\left(\frac13-\frac12+\frac15\right)=\frac{2}{15}.
+\]
+故所求积分为 \(3\cdot\frac{2}{15}=\boxed{\frac25}\)。
+
+\item[第 6 题] 令 \(X=(x,y,z)^T\)、\(S=(s,t,r)^T\)，则 \(X=AS\)，其中
+\[
+A=\frac19M,\qquad M=\begin{pmatrix}a&4&8\\4&b&-4\\8&-4&c\end{pmatrix}.
+\]
+设 \(H\) 为 \(f\) 关于 \((x,y,z)\) 的 Hessian 矩阵。因变换为线性变换，链式法则给出 \(\nabla_S^2v=A^THA\)，故
+\[
+v_{ss}+v_{tt}+v_{rr}=\operatorname{tr}(HAA^T),\qquad u_{xx}+u_{yy}+u_{zz}=\operatorname{tr}(H).
+\]
+题设要求对任意具有连续二阶偏导数的 \(f\) 都成立；任意对称矩阵均可作为某点处的 Hessian，因此该条件等价于 \(AA^T=I\)，即 \(MM^T=81I\)。这表示 \(M\) 的各行互相正交且每行长度为 \(9\)。
+
+行向量长度条件为
+\[
+a^2+4^2+8^2=81,\quad 4^2+b^2+(-4)^2=81,\quad 8^2+(-4)^2+c^2=81,
+\]
+所以 \(a^2=1,\ b^2=49,\ c^2=1\)。行向量两两正交给出
+\[
+4a+4b-32=0,\quad 8a-16+8c=0,\quad 32-4b-4c=0,
+\]
+即 \(a+b=8,\ a+c=2,\ b+c=8\)。结合 \(a=\pm1,\ b=\pm7,\ c=\pm1\)，得唯一解 \(a=1,\ b=7,\ c=1\)。因此所求常数存在且唯一。
+
+\item[第 7 题] \[\nabla u(x,y,z)=\left(x,\frac{2y}{3},\frac{z}{2}\right),\qquad \nabla u(0,0,0)=(0,0,0).\]
+因此，对任意单位方向 \(\boldsymbol l\)，一阶方向导数均为
+\[D_{\boldsymbol l}u(0,0,0)=\nabla u(0,0,0)\cdot\boldsymbol l=0.\]
+所以按一阶方向导数衡量，原点处没有唯一的增长最快方向，所有方向的一阶增长率都为零。
+
+若进一步比较沿单位方向的首个非零（二阶）增量，令 \(\boldsymbol l=(l_1,l_2,l_3)\)，其中 \(l_1^2+l_2^2+l_3^2=1\)，则
+\[u(t\boldsymbol l)=t^2\left(\frac{l_1^2}{2}+\frac{l_2^2}{3}+\frac{l_3^2}{4}\right).\]
+括号内的最大值为 \(\frac12\)，在 \(l_1=\pm1,\ l_2=l_3=0\) 时取得。因此，按二阶增量比较，增长最快的方向为 \(x\) 轴方向，即 \((1,0,0)\) 或 \((-1,0,0)\)。
+
+\item[第 8 题] 令
+\[
+D=\int_0^{\pi/2}\frac{\cos x-\sin x}{1+x^2}\,dx.
+\]
+将区间按 \(x\) 与 \(\frac\pi2-x\) 配对，得
+\[
+D=\int_0^{\pi/4}(\cos x-\sin x)
+\left(\frac1{1+x^2}-\frac1{1+(\frac\pi2-x)^2}\right)dx.
+\]
+当 \(0<x<\frac\pi4\) 时，\(\cos x-\sin x>0\)，且 \(x<\frac\pi2-x\)，所以括号内也严格为正。因此 \(D>0\)，即
+\[
+\int_0^{\pi/2}\frac{\sin x}{1+x^2}\,dx<\int_0^{\pi/2}\frac{\cos x}{1+x^2}\,dx.
+\]
+
+\item[第 9 题] 令 \(g(x)=f(x)-x^2\)。则 \(g(0)=0\)、\(g(1)=0\)，且由题设有 \(g(c)=f(c)-c^2>0\)。又 \(g''(x)=f''(x)-2\)。
+
+反设对所有 \(x\in(0,1)\)，都有 \(f''(x)\ge 2\)，于是 \(g''(x)\ge 0\)，故 \(g\) 在 \([0,1]\) 上为凸函数。因此
+\[
+g(c)\le (1-c)g(0)+cg(1)=0,
+\]
+与 \(g(c)>0\) 矛盾。所以存在 \(\xi\in(0,1)\)，使得 \(g''(\xi)<0\)，即 \(f''(\xi)-2<0\)，从而 \(f''(\xi)<2\)。
+
+\item[第 10 题] 不一定。对每个正整数 \(n\)，令 \(I_n=[n-\frac{1}{2n^3},n+\frac{1}{2n^3}]\)，并定义
+\[\phi_n(x)=\begin{cases}n(1-2n^3|x-n|),&x\in I_n,\\0,&x\notin I_n.\end{cases}\]
+这些区间两两不交，且在任一有界区间内只有有限个，因此 \(f(x)=\sum_{n=1}^{\infty}\phi_n(x)\) 是连续、非负的函数。又 \(f(n)=n\)，故 \(f\) 无界。
+
+每个 \(\phi_n\) 的图像是底边长 \(1/n^3\)、高为 \(n\) 的三角形，故
+\[\int_0^{+\infty}\phi_n(x)\,dx=\frac{1}{2n^2}.\]
+由各函数支集互不相交且均非负，
+\[\int_0^{+\infty}f(x)\,dx=\sum_{n=1}^{\infty}\frac{1}{2n^2}<\infty.\]
+这给出反例，说明该反常积分不必发散。
+
+\item[第 11 题] 若 \(a=b\)，结论显然。以下设 \(a<b\)。
+
+
+(1) 任取 \(\varepsilon>0\)。由 \(f_n\to f\) 一致收敛，可取 \(N\) 使
+\[
+\|f-f_N\|_\infty<\frac{\varepsilon}{3(b-a)}.
+\]
+由于 \(f_N\) Riemann 可积，存在分割 \(P\)，使
+\[
+U(P,f_N)-L(P,f_N)<\frac{\varepsilon}{3}.
+\]
+在每个子区间上，函数的振幅满足
+\[
+\omega(f)\leq \omega(f_N)+2\|f-f_N\|_\infty.
+\]
+将此不等式乘以各子区间长度并求和，得到
+\[
+U(P,f)-L(P,f)\leq U(P,f_N)-L(P,f_N)+2(b-a)\|f-f_N\|_\infty<\varepsilon.
+\]
+由 Riemann 可积的 Darboux 判别准则，\(f\) 在 \([a,b]\) 上可积。
+
+
+(2) 对任意 \(x\in[a,b]\)，有
+\[
+\begin{aligned}
+|F_n(x)-F(x)|
+&=\left|\int_a^x(f_n(t)-f(t))\,dt\right|\\
+&\leq (x-a)\|f_n-f\|_\infty\\
+&\leq (b-a)\|f_n-f\|_\infty.
+\end{aligned}
+\]
+右端与 \(x\) 无关，且趋于 \(0\)。因此
+\[
+\sup_{x\in[a,b]}|F_n(x)-F(x)|\leq(b-a)\|f_n-f\|_\infty\longrightarrow 0,
+\]
+即 \(F_n\) 在 \([a,b]\) 上一致收敛于 \(F\)。
+
+\item[第 12 题] 记 \(\Delta u=u_{xx}+u_{yy}\)。
+
+先证必要性。若 \(u\) 在 \(D\) 上调和，则 \(\Delta u=0\)。对任意满足 \(\overline B\subset D\) 的圆盘 \(B\)，由Green公式的散度形式，
+\[
+\oint_{\partial B}\frac{\partial u}{\partial n}\,ds
+=\iint_B\operatorname{div}(\nabla u)\,dA
+=\iint_B\Delta u\,dA=0.
+\]
+
+再证充分性。假设对每个满足 \(\overline B\subset D\) 的圆盘，都有边界通量为零。由同一公式，\(\iint_B\Delta u\,dA=0\)。若某点 \(P\in D\) 满足 \(\Delta u(P)>0\)，由 \(\Delta u\) 连续，可取以 \(P\) 为中心、闭包包含于 \(D\) 的小圆盘，使 \(\Delta u>0\) 于该圆盘上，于是其面积积分严格为正，矛盾。若 \(\Delta u(P)<0\)，同理可得面积积分严格为负，也矛盾。因此每一点均有 \(\Delta u(P)=0\)，即 \(u\) 在 \(D\) 上调和。
+
+\item[第 13 题] 令 \(a_n=\frac{1}{n\ln^2(n+2)}\)。由于 \(\sum_{n=1}^{\infty}a_n\) 收敛，且 \(|a_n\cos nx|\le a_n\)，由 Weierstrass 判别法，级数 \(S(x)=\sum_{n=1}^{\infty}a_n\cos nx\) 在 \([0,\pi]\) 上一致收敛，故 \(S\) 连续，并可逐项积分：
+\[
+\int_0^\pi S(x)\,dx
+=\sum_{n=1}^{\infty}a_n\int_0^\pi\cos nx\,dx
+=0,
+\]
+因为对每个正整数 \(n\)，有 \(\int_0^\pi\cos nx\,dx=[\sin(nx)/n]_0^\pi=0\)。若 \(S\) 在 \((0,\pi)\) 内没有零点，由连续性，\(S\) 在该区间内恒正或恒负，因此其积分严格为正或严格为负，与积分为零矛盾。故存在 \(\xi\in(0,\pi)\) 使 \(S(\xi)=0\)，即
+\[
+\sum_{n=1}^{\infty}\frac{\cos n\xi}{n\ln^2(n+2)}=0.
+\]
+\end{description}
+\end{document}

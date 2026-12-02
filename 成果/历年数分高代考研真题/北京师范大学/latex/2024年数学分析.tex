@@ -1,0 +1,173 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $a_1>0$，$a_{n+1}=\ln(1+a_n)$（$n=1,2,\cdots$），求 $\lim_{n\to\infty}a_n$ 及 $\lim_{n\to\infty}na_n$。
+
+\item[第 2 题] 设 $f(x)$ 在 $[a,+\infty)$ 上连续，且当 $x\to+\infty$ 时有渐近线 $y=bx+c$，证明：$f(x)$ 在 $[a,+\infty)$ 上一致连续。
+
+\item[第 3 题] 证明：方程 $3^x+7^x=2\cdot5^x$ 的实根只有 $0$ 和 $1$。
+
+\item[第 4 题] 设 $f(x)$ 在 $[0,1]$ 上连续且恒正，证明：对任意正整数 $n$，存在 $\xi_n\in(0,1)$，使得 $\frac1n\int_0^1 f(x)\,dx=\int_0^{\xi_n}f(x)\,dx+\int_{1-\xi_n}^1f(x)\,dx$，且 $\lim_{n\to\infty}n\xi_n=\frac{\int_0^1 f(x)\,dx}{f(0)+f(1)}$。
+
+\item[第 5 题] 设 $f(x)$ 是以 $2\pi$ 为周期的连续函数，记 $f_n(x)=n\int_x^{x+1/n}f(t)\,dt$。证明：$\{f_n(x)\}$ 为连续可微的 $2\pi$ 周期函数列，且在 $\mathbb R$ 上一致收敛于 $f(x)$。
+
+\item[第 6 题] 判断级数 $\displaystyle\sum_{n=2}^{\infty}\ln\left(1+\frac{(-1)^n}{n^p}\right)$，$p>0$，的敛散性。
+
+\item[第 7 题] 计算极限 $\displaystyle\lim_{n\to\infty}\int_0^1\frac{\sin^2(nx)}{1+x^2}\,dx$。
+
+\item[第 8 题] 设 $f(x,y,z)$ 有连续的偏导数，且满足 $-y\frac{\partial f}{\partial x}+x\frac{\partial f}{\partial y}+b\frac{\partial f}{\partial z}\ge c$，其中 $b,c$ 为正实数。证明：当 $(x,y,z)$ 沿着 $x=b\cos t$，$y=b\sin t$，$z=bt$，$t\in[0,+\infty)$ 趋于无穷时，$f(x,y,z)\to+\infty$。
+
+\item[第 9 题] 设曲面 $\Sigma$ 为 $z=x^2+y^2$ 介于 $z=0$ 和 $z=2$ 之间的部分，求曲面积分 $\displaystyle\iint_{\Sigma}(x^2\cos\alpha+y^2\cos\beta+z^2\cos\gamma)\,dS$，其中 $(\cos\alpha,\cos\beta,\cos\gamma)$ 为 $\Sigma$ 的单位外法向量。
+
+\item[第 10 题] 计算曲线积分 $\displaystyle\oint_L(y^2-z^2)\,dx+(z^2-x^2)\,dy+(x^2-y^2)\,dz$，其中 $L$ 为 $x^2+y^2+z^2=4$ 与 $x^2+y^2=4$ 的交线，从 $z$ 轴正向看为逆时针方向。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 $a_1>0$ 归纳可知 $a_n>0$。对任意 $x>0$，有 $0<\ln(1+x)<x$，故 $0<a_{n+1}<a_n$。因此 $\{a_n\}$ 单调递减且以下界 $0$，极限 $L\ge 0$ 存在。由递推式及对数函数的连续性，$L=\ln(1+L)$。令 $\phi(x)=x-\ln(1+x)$，则 $\phi(0)=0$，且当 $x>0$ 时 $\phi'(x)=\frac{x}{1+x}>0$，故方程 $x=\ln(1+x)$ 在 $[0,\infty)$ 上唯一解为 $0$。于是 $\lim_{n\to\infty}a_n=0$。
+
+当 $x\to0$ 时，$\ln(1+x)=x-\frac{x^2}{2}+O(x^3)$，从而
+\[a_n-a_{n+1}=\frac{a_n^2}{2}+O(a_n^3),\qquad \frac{a_{n+1}}{a_n}=\frac{\ln(1+a_n)}{a_n}\to1.\]因此
+\[\frac1{a_{n+1}}-\frac1{a_n}=\frac{a_n-a_{n+1}}{a_n^2}\cdot\frac{a_n}{a_{n+1}}\to\frac12.\]由于 $1/a_n$ 严格递增且趋于无穷，应用 Stolz 定理得
+\[\lim_{n\to\infty}\frac{1/a_n}{n}=\lim_{n\to\infty}\left(\frac1{a_{n+1}}-\frac1{a_n}\right)=\frac12,\]
+故 $\lim_{n\to\infty}na_n=2$。
+
+\item[第 2 题] 令 $h(x)=f(x)-(bx+c)$。由渐近线的定义，$h(x)\to0$（$x\to+\infty$）。任取 $\varepsilon>0$，可取 $R>a$，使得 $x\ge R$ 时 $|h(x)|<\varepsilon/3$。由于 $h$ 在紧区间 $[a,R+1]$ 上连续，它在该区间上一致连续；故存在 $\delta_0>0$，使得对 $x,y\in[a,R+1]$，若 $|x-y|<\delta_0$，则 $|h(x)-h(y)|<\varepsilon$。取 $0<\delta<\min\{\delta_0,1\}$。对任意 $x,y\in[a,+\infty)$ 且 $|x-y|<\delta$：若 $x,y\ge R$，则 $|h(x)-h(y)|\le |h(x)|+|h(y)|<2\varepsilon/3<\varepsilon$；否则不妨设 $x<R$，于是 $y<x+\delta<R+1$，且二者都在 $[a,R+1]$，从而 $|h(x)-h(y)|<\varepsilon$。因此 $h$ 在 $[a,+\infty)$ 上一致连续。又 $g(x)=bx+c$ 满足 $|g(x)-g(y)|=|b||x-y|$，故也一致连续。由 $f=h+g$，得 $f$ 在 $[a,+\infty)$ 上一致连续。
+
+\item[第 3 题] 两边同除以正数 $5^x$，原方程等价于
+\[
+F(x)=\left(\frac35\right)^x+\left(\frac75\right)^x=2.
+\]
+有 $F(0)=2$，且 $F(1)=\frac35+\frac75=2$，所以 $0,1$ 都是方程的实根。又对任意 $x\in\mathbb R$，
+\[
+F''(x)=\left(\ln\frac35\right)^2\left(\frac35\right)^x+\left(\ln\frac75\right)^2\left(\frac75\right)^x>0,
+\]
+故 $F(x)-2$ 严格凸。若它有三个不同零点 $x_1<x_2<x_3$，严格凸性给出
+\[
+F(x_2)-2<\frac{x_3-x_2}{x_3-x_1}\bigl(F(x_1)-2\bigr)+\frac{x_2-x_1}{x_3-x_1}\bigl(F(x_3)-2\bigr)=0,
+\]
+与 $F(x_2)-2=0$ 矛盾。因此至多有两个实根，结合已知的 $0,1$，实根只有 $0$ 和 $1$。
+
+\item[第 4 题] 记 $I=\int_0^1 f(x)\,dx>0$，并定义
+\[\Phi(t)=\int_0^t f(x)\,dx+\int_{1-t}^1 f(x)\,dx,\qquad 0\le t\le1.\]
+函数 $\Phi$ 连续，且 $\Phi(0)=0$、$\Phi(\tfrac12)=I$。此外，若 $0\le s<t\le1$，则
+\[\Phi(t)-\Phi(s)=\int_s^t f(x)\,dx+\int_{1-t}^{1-s}f(x)\,dx>0,\]
+故 $\Phi$ 严格递增。对任意正整数 $n$，$I/n\in(0,I]$，由介值定理存在唯一的 $\xi_n\in(0,\tfrac12]$ 使 $\Phi(\xi_n)=I/n$，从而满足题设等式。
+
+由于 $\Phi(\xi_n)=I/n\to0$，且 $\Phi$ 严格递增并在 $0$ 处取值 $0$，可知 $\xi_n\to0$。由连续性，
+\[\lim_{t\to0^+}\frac{1}{t}\int_0^t f(x)\,dx=f(0),\qquad
+\lim_{t\to0^+}\frac{1}{t}\int_{1-t}^1 f(x)\,dx=f(1).\]
+因此 $\Phi(t)/t\to f(0)+f(1)>0$。代入 $t=\xi_n$，利用 $\Phi(\xi_n)=I/n$，得到
+\[n\xi_n=\frac{I}{\Phi(\xi_n)/\xi_n}\longrightarrow\frac{I}{f(0)+f(1)}=\frac{\int_0^1 f(x)\,dx}{f(0)+f(1)}.\]
+
+\item[第 5 题] 由变上、下限积分求导公式，
+\[
+f_n'(x)=n\bigl(f(x+1/n)-f(x)\bigr).
+\]
+因 $f$ 连续，$f_n'$ 连续，故每个 $f_n\in C^1(\mathbb R)$。
+
+利用 $f$ 的 $2\pi$ 周期性，
+\[
+f_n(x+2\pi)=n\int_{x+2\pi}^{x+2\pi+1/n}f(t)\,dt
+=n\int_x^{x+1/n}f(u+2\pi)\,du
+=f_n(x),
+\]
+所以每个 $f_n$ 也以 $2\pi$ 为周期。
+
+再令 $t=x+s$，则
+\[
+f_n(x)-f(x)=n\int_0^{1/n}\bigl(f(x+s)-f(x)\bigr)\,ds.
+\]
+因此
+\[
+\sup_{x\in\mathbb R}|f_n(x)-f(x)|
+\le \sup_{\substack{x\in\mathbb R\\0\le s\le 1/n}}|f(x+s)-f(x)|.
+\]
+连续周期函数在 $\mathbb R$ 上一致连续，故右端随 $n\to\infty$ 趋于 $0$。于是 $f_n$ 在 $\mathbb R$ 上一致收敛于 $f$。
+
+\item[第 6 题] 当 $n\to\infty$ 时，利用 $\ln(1+x)=x-\frac{x^2}{2}+O(x^3)$，有
+\[
+\ln\left(1+\frac{(-1)^n}{n^p}\right)=\frac{(-1)^n}{n^p}-\frac{1}{2n^{2p}}+O(n^{-3p}).
+\]
+若 $p>1$，原级数通项的绝对值与 $n^{-p}$ 等价，故绝对收敛。
+
+若 $\frac12<p\le1$，上式中交错级数 $\sum (-1)^n n^{-p}$ 收敛，$\sum n^{-2p}$ 收敛，且 $\sum O(n^{-3p})$ 绝对收敛（因为 $3p>1$），故原级数收敛。其通项绝对值仍与 $n^{-p}$ 等价，而 $\sum n^{-p}$ 发散，所以此时为条件收敛。
+
+若 $0<p\le\frac12$，将相邻两项配对。令 $a_k=(2k)^{-p}$、$b_k=(2k+1)^{-p}$，则
+\[
+A_k=\ln(1+a_k)+\ln(1-b_k)=\ln(1+B_k),\qquad B_k=(a_k-b_k)-a_kb_k.
+\]
+由中值定理，$a_k-b_k=O(k^{-p-1})$，故 $\sum_k(a_k-b_k)$ 收敛；而 $a_kb_k\sim(2k)^{-2p}$，故 $\sum_k a_kb_k$ 发散。又 $B_k>-1$ 且 $\ln(1+B_k)\le B_k$，因此配对部分和满足
+\[
+\sum_{k=1}^N A_k\le \sum_{k=1}^N(a_k-b_k)-\sum_{k=1}^N a_kb_k\longrightarrow-\infty.
+\]
+原级数沿配对端点的部分和趋于 $-\infty$，因而发散。
+
+综上：$p>1$ 时绝对收敛；$\frac12<p\le1$ 时条件收敛；$0<p\le\frac12$ 时发散。
+
+\item[第 7 题] 利用恒等式 $\sin^2(nx)=\frac{1-\cos(2nx)}{2}$，可得
+\[
+\int_0^1\frac{\sin^2(nx)}{1+x^2}\,dx
+=\frac12\int_0^1\frac{dx}{1+x^2}
+-\frac12\int_0^1\frac{\cos(2nx)}{1+x^2}\,dx.
+\]
+函数 $f(x)=\frac{1}{1+x^2}$ 在 $[0,1]$ 上连续，故由 Riemann–Lebesgue 引理，第二项中的振荡积分趋于 $0$。因此
+\[
+\lim_{n\to\infty}\int_0^1\frac{\sin^2(nx)}{1+x^2}\,dx
+=\frac12\int_0^1\frac{dx}{1+x^2}
+=\frac12\bigl[\arctan x\bigr]_0^1
+=\frac{\pi}{8}.
+\]
+
+\item[第 8 题] 令 \(\gamma(t)=(b\cos t,b\sin t,bt)\)，则 \(\gamma'(t)=(-b\sin t,b\cos t,b)=(-y,x,b)\)。由链式法则及题设，\[
+\frac{d}{dt}f(\gamma(t))=-y f_x(\gamma(t))+x f_y(\gamma(t))+b f_z(\gamma(t))\ge c.
+\]
+对 \([0,T]\) 积分，得到
+\[
+f(\gamma(T))-f(\gamma(0))\ge cT,
+\]
+故 \(f(\gamma(T))\ge f(\gamma(0))+cT\to+\infty\)（\(T\to+\infty\)）。同时 \(z=bT\to+\infty\)，因此曲线点趋于无穷，且沿该曲线 \(f(x,y,z)\to+\infty\)。
+
+\item[第 9 题] 令 $\mathbf F=(x^2,y^2,z^2)$，则所求积分是 $\mathbf F$ 通过曲面 $\Sigma$ 的外向通量。取参数化 $\mathbf X(r,\theta)=(r\cos\theta,r\sin\theta,r^2)$，其中 $0\le r\le\sqrt2$，$0\le\theta\le2\pi$。有
+\[
+\mathbf X_r\times\mathbf X_\theta=(-2r^2\cos\theta,-2r^2\sin\theta,r).
+\]
+此向量指向立体 $\{(x,y,z):0\le z\le2,\ x^2+y^2\le z\}$ 的内侧，因此外向面积向量为
+\[
+\mathbf n\,dS=(2r^2\cos\theta,2r^2\sin\theta,-r)\,dr\,d\theta.
+\]
+曲面上 $\mathbf F(\mathbf X)=(r^2\cos^2\theta,r^2\sin^2\theta,r^4)$，故
+\[
+\mathbf F(\mathbf X)\cdot\mathbf n\,dS
+=\bigl(2r^4\cos^3\theta+2r^4\sin^3\theta-r^5\bigr)\,dr\,d\theta.
+\]
+利用 $\int_0^{2\pi}\cos^3\theta\,d\theta=\int_0^{2\pi}\sin^3\theta\,d\theta=0$，得到
+\[
+\iint_{\Sigma}\mathbf F\cdot\mathbf n\,dS
+=2\pi\int_0^{\sqrt2}(-r^5)\,dr
+=-\frac{8\pi}{3}.
+\]
+
+\item[第 10 题] 由 $x^2+y^2=4$ 代入 $x^2+y^2+z^2=4$，得 $z=0$，故 $L$ 是平面 $z=0$ 上的圆 $x^2+y^2=4$。符合从 $z$ 轴正向看逆时针的参数化为 $x=2\cos t$，$y=2\sin t$，$z=0$，$0\le t\le2\pi$。于是 $dx=-2\sin t\,dt$，$dy=2\cos t\,dt$，$dz=0$，从而
+\[
+\begin{aligned}
+I&=\int_0^{2\pi}(y^2\,dx-x^2\,dy)\\
+&=-8\int_0^{2\pi}(\sin^3t+\cos^3t)\,dt=0,
+\end{aligned}
+\]
+因为正弦和余弦的三次方在完整周期上的积分均为零。因此曲线积分为 $0$。
+\end{description}
+\end{document}

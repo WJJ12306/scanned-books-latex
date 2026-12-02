@@ -1,0 +1,167 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算极限：\[\lim_{x\to0}\frac{1+\cos x-\cos x\cos(2x)-\sqrt[3]{\cos x}}{\ln(1-x)+\ln(1+x)}.\]
+
+\item[第 2 题] 设 \(u(x,y)\) 在 \(\mathbb R^2\) 上具有二阶连续偏导数，并且满足 \(\frac{\partial^2u}{\partial x^2}-\frac{\partial^2u}{\partial y^2}=0\)。若 \(u(x,2x)=x\)，\(u_x(x,2x)=x^2\)，求 \(u_{xx}(x,2x)\)、\(u_{xy}(x,2x)\)、\(u_{yy}(x,2x)\)。
+
+\item[第 3 题] 设 \(f(x,y,z)\) 是 \(\Omega=\{(x,y,z)\in\mathbb R^3:x^2+y^2+z^2\le1\}\) 上的 Riemann 可积函数，\(p\in\mathbb R\)。若 \(|f(x,y,z)|\) 在原点附近有正下界，求广义积分 \[I=\iiint_\Omega \frac{f(x,y,z)\ln\sqrt{x^2+y^2+z^2}}{(x^2+y^2+z^2)^p}\,dx\,dy\,dz\] 收敛时 \(p\) 的取值范围。说明：以下按多元广义积分常用的绝对收敛判别处理；若只讨论条件收敛且允许 \(f\) 在原点附近强烈变号振荡，仅凭 \(|f|\) 有正下界不能唯一决定范围。
+
+\item[第 4 题] 设 \(f(x)\) 在区间 \([0,a]\) 上有二阶连续导数，\(f'(0)=1\)，\(f''(0)\ne0\)，且 \(0<f(x)<x\)，\(x\in(0,a)\)。任取 \(x_1\in(0,a)\)，令 \(x_{n+1}=f(x_n)\)，\(n=1,2,\cdots\)。证明：数列 \(\{x_n\}\) 和 \(\{nx_n\}\) 都收敛。
+
+\item[第 5 题] 证明：若函数 \(f(x)\) 在 \(\mathbb R\) 上有定义，并且满足：对任意 \(x\in\mathbb R\)，存在 \(\delta_x>0\)，当 \(x_1,x_2\in(x-\delta_x,x+\delta_x)\)、\(x_1<x<x_2\) 时，必有 \(f(x_1)>f(x)>f(x_2)\)，则 \(f(x)\) 在 \(\mathbb R\) 上是严格单调减少函数。
+
+\item[第 6 题] 设 \(f(x)\) 是 \((0,+\infty)\) 上的一致连续函数，\(\{\lambda_n\}\) 是正数列。若对任意固定的 \(x\in(0,+\infty)\)，有 \(\lim_{n\to\infty}f(x+\lambda_n)=0\)，证明：函数列 \(\{f(x+\lambda_n)\}\) 在闭区间 \([a,b]\)（\(a>0\)）上一致收敛于零。
+
+\item[第 7 题] 设 \(f(x)\) 是 \(\mathbb R\) 上有界的连续函数。若存在正常数 \(a\)，使得 \[f(x)+a\int_{x-1}^{x}f(t)\,dt\] 为 \(\mathbb R\) 上的常值函数，证明：\(f(x)\) 是 \(\mathbb R\) 上的常值函数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\) 充分接近 \(0\) 时，\(\cos x>0\)，可直接对其作 Taylor 展开。分母为
+\[
+\ln(1-x)+\ln(1+x)=\ln(1-x^2)=-x^2+O(x^4).
+\]
+而
+\[
+\cos x\cos(2x)=1-\frac{5}{2}x^2+\frac{41}{24}x^4+O(x^6).
+\]
+令 \(u=\cos x-1=-\frac{x^2}{2}+\frac{x^4}{24}+O(x^6)\)，则
+\[
+\sqrt[3]{\cos x}=(1+u)^{1/3}=1+\frac{u}{3}-\frac{u^2}{9}+O(u^3)=1-\frac{x^2}{6}-\frac{x^4}{72}+O(x^6).
+\]
+因此分子为
+\[
+1+\cos x-\cos x\cos(2x)-\sqrt[3]{\cos x}=\frac{13}{6}x^2+O(x^4).
+\]
+故原极限为
+\[
+\lim_{x\to0}\frac{\frac{13}{6}x^2+O(x^4)}{-x^2+O(x^4)}=-\frac{13}{6}.
+\]
+
+\item[第 2 题] 记 \(P=u_{xx}(x,2x)\)、\(Q=u_{xy}(x,2x)\)、\(R=u_{yy}(x,2x)\)。由偏微分方程得 \(P-R=0\)，即 \(R=P\)。对恒等式 \(u(x,2x)=x\) 沿直线 \(y=2x\) 求导，得
+\[
+u_x(x,2x)+2u_y(x,2x)=1.
+\]
+结合 \(u_x(x,2x)=x^2\)，可得 \(u_y(x,2x)=\frac{1-x^2}{2}\)。再分别对 \(u_x(x,2x)=x^2\) 和 \(u_y(x,2x)=\frac{1-x^2}{2}\) 沿直线求导：
+\[
+P+2Q=2x,\qquad u_{yx}(x,2x)+2R=-x.
+\]
+由于 \(u\in C^2\)，有 \(u_{yx}=u_{xy}\)，故第二式为 \(Q+2R=-x\)。代入 \(R=P\)，解方程组
+\[
+P+2Q=2x,\qquad Q+2P=-x
+\]
+得 \(P=-\frac{4x}{3}\)、\(Q=\frac{5x}{3}\)，且 \(R=P\)。因此
+\[
+u_{xx}(x,2x)=-\frac{4x}{3},\qquad
+u_{xy}(x,2x)=\frac{5x}{3},\qquad
+u_{yy}(x,2x)=-\frac{4x}{3}.
+\]
+
+\item[第 3 题] 令 \(r=\sqrt{x^2+y^2+z^2}\)。由于 \(f\) 在紧区域 \(\Omega\) 上 Riemann 可积，故有界，存在 \(M>0\) 使 \(|f|\le M\)。原点以外其余区域不造成奇性，因此只需考察原点附近。由球坐标，绝对值积分在原点附近与 \(\int_0^\varepsilon r^{2-2p}|\ln r|\,dr\) 同敛散；这里的比较上界来自 \(|f|\le M\)，而题设的正下界给出相应的比较下界。一般地，\(\int_0^\varepsilon r^\alpha|\ln r|\,dr\) 收敛当且仅当 \(\alpha>-1\)。故绝对收敛当且仅当 \(2-2p>-1\)，即 \(\boxed{p<\frac32}\)。当 \(p\ge\frac32\) 时，下界比较表明绝对值积分发散。此结论按题干说明针对绝对收敛；若仅要求带符号的条件收敛，给定条件不足以唯一确定范围。
+
+\item[第 4 题] 由题设，若 \(x_n\in(0,a)\)，则 \(0<x_{n+1}=f(x_n)<x_n<a\)。因此对所有 \(n\)，\(x_n\in(0,a)\)，且 \(\{x_n\}\) 严格递减并以下界 \(0\) 有界，故存在极限 \(L\ge 0\)。又因 \(x_n\le x_1<a\)，有 \(L<a\)。由 \(f\) 的连续性，\(L=f(L)\)。若 \(L>0\)，则 \(L\in(0,a)\)，题设给出 \(f(L)<L\)，与 \(f(L)=L\) 矛盾。因此 \(x_n\to0\)。
+
+由 \(0<f(x)<x\) 令 \(x\to0^+\)，并利用 \(f\) 在 \(0\) 连续，得 \(f(0)=0\)。在 \(0\) 处作 Taylor 展开：
+\[
+f(x)=x+\frac12 f''(0)x^2+o(x^2)\qquad (x\to0^+).
+\]
+由于 \(x-f(x)>0\)，所以
+\[
+\frac{x-f(x)}{x^2}\longrightarrow -\frac12 f''(0)\ge 0.
+\]
+结合 \(f''(0)\ne0\)，可知 \(f''(0)<0\)。令 \(c=-\frac12 f''(0)>0\)，则
+\[
+x-f(x)=cx^2+o(x^2),\qquad \frac{f(x)}x\longrightarrow1.
+\]
+于是
+\[
+\frac1{x_{n+1}}-\frac1{x_n}
+=\frac{x_n-f(x_n)}{x_nx_{n+1}}
+=\frac{c x_n^2+o(x_n^2)}{x_n^2\,(x_{n+1}/x_n)}\longrightarrow c,
+\]
+其中 \(x_{n+1}/x_n=f(x_n)/x_n\to1\)。由于 \(x_n\to0\)，\(1/x_n\to+\infty\)；由 Stolz 定理，
+\[
+\frac{1/x_n}{n}\longrightarrow c.
+\]
+因此
+\[
+nx_n\longrightarrow \frac1c=-\frac2{f''(0)}.
+\]
+故 \(\{x_n\}\) 与 \(\{nx_n\}\) 均收敛。
+
+\item[第 5 题] 固定任意 \(t\in\mathbb R\)。由题设，对应的 \(\delta_t>0\) 满足：若 \(t-\delta_t<u<t\)，取任意 \(v\in(t,t+\delta_t)\)，便有 \(f(u)>f(t)\)；同理，若 \(t<v<t+\delta_t\)，取任意 \(u\in(t-\delta_t,t)\)，便有 \(f(t)>f(v)\)。因此，\(f\) 在每一点的左侧局部大于该点函数值，右侧局部小于该点函数值。
+
+任取 \(\alpha<\beta\)。定义集合 \(E\subset[\alpha,\beta]\)：若 \(y\in E\)，则存在有限递增链
+\[
+\alpha=x_0<x_1<\cdots<x_m=y
+\]
+使得
+\[
+f(x_0)>f(x_1)>\cdots>f(x_m).
+\]
+允许 \(m=0\)，故 \(\alpha\in E\)。由 \(\alpha\) 处的右侧局部性质，取 \(0<h<\min\{\delta_\alpha,\beta-\alpha\}\)，则 \(f(\alpha)>f(\alpha+h)\)，所以 \(\alpha+h\in E\)。因此 \(E\) 非空。令 \(c=\sup E\)。
+
+若 \(c<\beta\)，先证明 \(c\in E\)。若已经有 \(c\in E\)，结论成立。否则，由上确界的定义，可以取 \(y\in E\) 使 \(y<c\) 且 \(y\) 足够接近 \(c\)，使得 \(c-\delta_c<y<c\)（并可取 \(y>\alpha\)）。由 \(c\) 处的左侧局部性质，\(f(y)>f(c)\)，故把 \(c\) 接在通往 \(y\) 的链后，得到 \(c\in E\)。再由 \(c\) 处的右侧局部性质，取 \(z\) 满足 \(c<z<\beta\) 且 \(z\) 足够接近 \(c\)，则 \(f(c)>f(z)\)。把 \(z\) 接在通往 \(c\) 的链后可得 \(z\in E\)，与 \(c=\sup E\) 矛盾。因此 \(c=\beta\)。
+
+最后证明 \(\beta\in E\)。若 \(\beta\notin E\)，由 \(\sup E=\beta\)，可取 \(y\in E\) 使 \(y<\beta\) 且 \(\beta-\delta_\beta<y\)（并可取 \(y>\alpha\)）。于是 \(f(y)>f(\beta)\)，把 \(\beta\) 接在通往 \(y\) 的链后便得到 \(\beta\in E\)，矛盾。因此 \(\beta\in E\)。按 \(E\) 的定义，存在一条从 \(\alpha\) 到 \(\beta\) 的有限递增链，沿链函数值严格递减，故 \(f(\alpha)>f(\beta)\)。由于 \(\alpha<\beta\) 任意，\(f\) 在 \(\mathbb R\) 上严格单调减少。
+
+\item[第 6 题] 任取 \(\varepsilon>0\)。由 \(f\) 在 \((0,+\infty)\) 上一致连续，存在 \(\delta>0\)，使得对任意 \(s,t>0\)，若 \(|s-t|<\delta\)，则 \(|f(s)-f(t)|<\varepsilon/2\)。
+
+由 \([a,b]\) 的紧致性，可取有限个点 \(\xi_1,\ldots,\xi_m\in[a,b]\)，使得对每个 \(x\in[a,b]\)，至少有一个 \(j\) 满足 \(|x-\xi_j|<\delta\)。对每个固定的 \(\xi_j\)，题设给出 \(f(\xi_j+\lambda_n)\to0\)。因点的个数有限，存在 \(N\)，使得当 \(n\ge N\) 时，对所有 \(j=1,\ldots,m\)，均有 \(|f(\xi_j+\lambda_n)|<\varepsilon/2\)。
+
+任取 \(x\in[a,b]\)，选取满足 \(|x-\xi_j|<\delta\) 的点 \(\xi_j\)。由于 \(\lambda_n>0\)，有 \(x+\lambda_n>0\)、\(\xi_j+\lambda_n>0\)，且
+\[
+|(x+\lambda_n)-(\xi_j+\lambda_n)|=|x-\xi_j|<\delta.
+\]
+因此，当 \(n\ge N\) 时，
+\[
+|f(x+\lambda_n)|\le |f(x+\lambda_n)-f(\xi_j+\lambda_n)|+|f(\xi_j+\lambda_n)|<\varepsilon.
+\]
+这里的 \(N\) 与 \(x\) 无关，故 \(f(x+\lambda_n)\) 在 \([a,b]\) 上一致收敛于零。
+
+\item[第 7 题] 设题设中的常值为 \(C\)，令
+\[
+k=\frac{C}{1+a},\qquad g(x)=f(x)-k.
+\]
+由于积分区间长度为 \(1\)，有
+\[
+g(x)+a\int_{x-1}^{x}g(t)\,dt=0. \tag{1}
+\]
+函数 \(g\) 有界且连续。由连续函数的变上限积分求导公式，(1) 右侧的积分关于 \(x\) 可导，因此 \(g\) 也可导，并满足
+\[
+g'(x)+a\bigl(g(x)-g(x-1)\bigr)=0. \tag{2}
+\]
+将有界函数 \(g\) 视为 tempered distribution，取 Fourier 变换，采用约定 \(\widehat g(\xi)=\mathcal Fg(\xi)\)。由
+\[
+\mathcal F(g')=i\xi\widehat g(\xi),\qquad
+\mathcal F(g(x-1))=e^{-i\xi}\widehat g(\xi),
+\]
+
+(2) 给出
+\[
+m(\xi)\widehat g(\xi)=0,
+\qquad m(\xi)=i\xi+a(1-e^{-i\xi}).
+\]
+若 \(m(\xi)=0\)，其实部为 \(a(1-\cos\xi)=0\)。因 \(a>0\)，必有 \(\cos\xi=1\)，故 \(\xi=2k\pi\)（\(k\in\mathbb Z\)）。此时 \(\sin\xi=0\)，而虚部条件为 \(\xi+a\sin\xi=0\)，所以只能有 \(\xi=0\)。因此 \(m\) 在实轴上唯一的零点是 \(0\)，从而 \(\operatorname{supp}\widehat g\subset\{0\}\)。
+
+支集只含一点的 tempered distribution 是有限个 \(\delta_0\) 及其导数的线性组合，所以 \(g\) 是多项式。由于 \(g\) 有界，该多项式只能是常数，设 \(g(x)=d\)。代入 (1) 得
+\[
+(1+a)d=0.
+\]
+因 \(a>0\)，故 \(d=0\)。于是 \(g\equiv0\)，即 \(f(x)\equiv k\)，所证。
+\end{description}
+\end{document}

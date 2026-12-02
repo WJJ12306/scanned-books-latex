@@ -1,0 +1,218 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）证明：对任意相异整数 $a_1,a_2,\ldots,a_n$，多项式 $f(x)=(x-a_1)(x-a_2)\cdots(x-a_n)-1$ 在有理数域上不可约。
+
+\item[第 2 题] （20 分）已知线性方程组 $\begin{cases}x_1+2x_2+2x_4=0,\\ x_1-2x_2+(b-1)x_3+x_4=1,\\ 4x_1-4x_2+3x_3+5x_4=a.\end{cases}$ 的解集的仿射维数是 $2$，求 $a,b$ 的值并求出方程组的通解。
+
+\item[第 3 题] （20 分）设 $V$ 是复数域上的有限维线性空间，$\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 是 $V$ 的一组基，$V$ 到 $V$ 的线性算子 $\varphi$ 在 $V$ 上的作用如下：$\varphi(\alpha_1)=5\alpha_1,\ \varphi(\alpha_2)=5\alpha_2,\ \varphi(\alpha_3)=3\alpha_1+2\alpha_2+5\alpha_3,\ \varphi(\alpha_4)=6\alpha_4$。 (1) 求 $\varphi$ 在基 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 下的矩阵 $A$。 (2) 确定 $A$ 的若尔当标准型 $J$。 (3) 试找 $V$ 的一组新的基，使得 $\varphi$ 在其下的矩阵为 $J$。
+
+\item[第 4 题] （20 分）假设 $A$ 和 $B$ 是 $3\times3$ 的实矩阵，且满足条件 $\det(A)=\det(B)=\det(A+B)=\det(A-B)=0$。证明：对于任何实数 $x,y\in\mathbb{R}$，都有 $\det(xA+yB)=0$。
+
+\item[第 5 题] （20 分）设 $A=\begin{pmatrix}1&-1&1\\1&1&-1\end{pmatrix}$。 (1) 计算 $A$ 的奇异值 $s_1\ge s_2>0$。 (2) 写出 $A$ 的奇异值分解。
+
+\item[第 6 题] （20 分）设 $V$ 是有限维内积空间，$\mathcal{P}\in L(V)$ 满足 $\mathcal{P}^2=\mathcal{P}$，证明：$\mathcal{P}$ 是某个子空间 $U$ 上的正交投影算子，当且仅当 $\mathcal{P}$ 是自伴的。
+
+\item[第 7 题] （20 分）证明：实数域 $\mathbb{R}$ 上的内积空间 $V$ 中保持任意两个向量内积不变的变换一定是线性的，从而是正交变换。
+
+\item[第 8 题] （20 分）任取数域 $F$ 上的一个 $m\times n$ 的矩阵 $A$，$n\times s$ 的矩阵 $B$。 (1) 证明：$r(AB)+n\ge r(A)+r(B)$，此处 $r$ 为矩阵的秩函数。 (2) 证明：上述等式成立当且仅当 $N(A)\subset C(B)$，此处 $N(A)$ 为矩阵 $A$ 的零空间，$C(B)$ 为矩阵 $B$ 的列空间。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $F(x)=\prod_{i=1}^{n}(x-a_i)-1$。它是首一整系数多项式。若 $F$ 在 $\mathbb{Q}[x]$ 中可约，由 Gauss 引理可写成 $F(x)=g(x)h(x)$，其中 $g,h\in\mathbb{Z}[x]$ 均为非恒定多项式，且 $\deg g,\deg h<n$。对每个 $i$，有 $F(a_i)=-1$，故 $g(a_i)h(a_i)=-1$。由于两者均为整数，它们必为 $1,-1$ 或 $-1,1$，因此 $(g+h)(a_i)=0$。多项式 $g+h$ 的次数小于 $n$，却有 $n$ 个相异根，所以 $g+h\equiv 0$。于是 $h=-g$，从而 $F=-g^2$。若 $c$ 是 $g$ 的首项系数，则 $-g^2$ 的首项系数为 $-c^2<0$，这与 $F$ 首一矛盾。因此 $F$ 在 $\mathbb{Q}[x]$ 上不可约。
+
+\item[第 2 题] 非齐次线性方程组的解集在相容时是仿射子空间，其仿射维数为 $4-\operatorname{rank}C$。因此这里要求系数矩阵 $C$ 的秩为 $2$，且方程组相容。记
+\[
+C=\begin{pmatrix}1&2&0&2\\1&-2&b-1&1\\4&-4&3&5\end{pmatrix}.
+\]
+其四个三阶子式为
+\[
+\det C_{123}=12(b-2),\quad \det C_{124}=0,\quad
+\det C_{134}=-3(b-2),\quad \det C_{234}=18(b-2),
+\]
+其中下标表示所取列。秩为 $2$ 必须使这些子式全为零，故 $b=2$。此时 $C$ 的前两行线性无关，所以 $\operatorname{rank}C=2$。
+
+为使增广矩阵的秩也为 $2$，其三阶子式必须为零。取增广矩阵中第 $1,2,5$ 列构成的子式，有
+\[
+\det\widetilde C_{\{1,2,5\}}=-4(a-3),
+\]
+故 $a=3$。代入后行化简：
+\[
+\left(\begin{array}{rrrr|r}
+1&2&0&2&0\\
+1&-2&1&1&1\\
+4&-4&3&5&3
+\end{array}\right)
+\sim
+\left(\begin{array}{rrrr|r}
+1&0&\frac12&\frac32&\frac12\\
+0&1&-\frac14&\frac14&-\frac14\\
+0&0&0&0&0
+\end{array}\right).
+\]
+令 $x_3=s,\ x_4=t$，得到
+\[
+\begin{aligned}
+x_1&=\frac12-\frac12s-\frac32t,\\
+x_2&=-\frac14+\frac14s-\frac14t.
+\end{aligned}
+\]
+因此 $a=3,\ b=2$，通解为
+\[
+\begin{pmatrix}x_1\\x_2\\x_3\\x_4\end{pmatrix}
+=\begin{pmatrix}\frac12\\-\frac14\\0\\0\end{pmatrix}
++s\begin{pmatrix}-\frac12\\\frac14\\1\\0\end{pmatrix}
++t\begin{pmatrix}-\frac32\\-\frac14\\0\\1\end{pmatrix},\qquad s,t\in\mathbb R.
+\]
+
+\item[第 3 题] (1) 在线性算子的矩阵中，第 $j$ 列是 $\varphi(\alpha_j)$ 在基 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 下的坐标，故
+\[
+A=\begin{pmatrix}
+5&0&3&0\\
+0&5&2&0\\
+0&0&5&0\\
+0&0&0&6
+\end{pmatrix}.
+\]
+
+
+(2) $A$ 的特征多项式为 $(\lambda-5)^3(\lambda-6)$。对特征值 $5$，有
+\[
+(A-5I)\alpha_3=3\alpha_1+2\alpha_2\ne 0,\qquad (A-5I)^2\alpha_3=0,
+\]
+而 $\alpha_1,\alpha_2$ 都是 $5$ 的特征向量。因此，特征值 $5$ 对应一个二阶 Jordan 块和一个一阶 Jordan 块；特征值 $6$ 对应一个一阶 Jordan 块。于是
+\[
+J=J_2(5)\oplus(5)\oplus(6)
+=\begin{pmatrix}
+5&1&0&0\\
+0&5&0&0\\
+0&0&5&0\\
+0&0&0&6
+\end{pmatrix}.
+\]
+
+
+(3) 取
+\[
+\beta_1=3\alpha_1+2\alpha_2,\qquad \beta_2=\alpha_3,\qquad
+\beta_3=2\alpha_1-3\alpha_2,\qquad \beta_4=\alpha_4.
+\]
+其中 $\beta_1,\beta_3$ 在 $\operatorname{span}(\alpha_1,\alpha_2)$ 中线性无关（对应系数行列式为 $-13\ne0$），故 $\beta_1,\beta_2,\beta_3,\beta_4$ 构成一组基。并且
+\[
+\varphi(\beta_1)=5\beta_1,\quad
+\varphi(\beta_2)=\beta_1+5\beta_2,\quad
+\varphi(\beta_3)=5\beta_3,\quad
+\varphi(\beta_4)=6\beta_4.
+\]
+因此，$\varphi$ 在这组新基下的矩阵正是上述 $J$。
+
+\item[第 4 题] 令
+\[
+p(x,y)=\det(xA+yB).
+\]
+行列式对列具有多重线性，因此 $p(x,y)$ 是 $x,y$ 的三次齐次多项式。可写为
+\[
+p(x,y)=c_0x^3+c_1x^2y+c_2xy^2+c_3y^3.
+\]
+由 $\det A=\det B=0$ 得
+\[
+p(1,0)=c_0=0,\qquad p(0,1)=c_3=0.
+\]
+再由 $\det(A+B)=\det(A-B)=0$ 得
+\[
+p(1,1)=c_1+c_2=0,\qquad p(1,-1)=-c_1+c_2=0.
+\]
+于是 $c_1=c_2=0$，故 $p(x,y)\equiv 0$。因此对任意 $x,y\in\mathbb{R}$，都有 $\det(xA+yB)=0$。
+
+\item[第 5 题] 先计算
+\[
+AA^{\mathsf T}=\begin{pmatrix}1&-1&1\\1&1&-1\end{pmatrix}\begin{pmatrix}1&1\\-1&1\\1&-1\end{pmatrix}=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}.
+\]
+其特征值为 $4,2$，故 $A$ 的奇异值为 $s_1=2$、$s_2=\sqrt2$。对应的标准正交特征向量可取
+\[
+u_1=\frac1{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix},\qquad u_2=\frac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+由 $v_i=\frac1{s_i}A^{\mathsf T}u_i$ 得
+\[
+v_1=\begin{pmatrix}0\\-\frac1{\sqrt2}\\\frac1{\sqrt2}\end{pmatrix},\qquad v_2=\begin{pmatrix}1\\0\\0\end{pmatrix}.
+\]
+再取单位零空间向量 $v_3=\begin{pmatrix}0\\\frac1{\sqrt2}\\\frac1{\sqrt2}\end{pmatrix}$。于是可取
+\[
+U=\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}\\-\frac1{\sqrt2}&\frac1{\sqrt2}\end{pmatrix},\quad
+\Sigma=\begin{pmatrix}2&0&0\\0&\sqrt2&0\end{pmatrix},\quad
+V=\begin{pmatrix}0&1&0\\-\frac1{\sqrt2}&0&\frac1{\sqrt2}\\\frac1{\sqrt2}&0&\frac1{\sqrt2}\end{pmatrix}.
+\]
+这些矩阵满足 $U^{\mathsf T}U=I_2$、$V^{\mathsf T}V=I_3$，且 $A=U\Sigma V^{\mathsf T}$，因此这就是 $A$ 的一个奇异值分解。
+
+\item[第 6 题] 若 $\mathcal{P}$ 是到子空间 $U$ 上的正交投影，则 $V=U\oplus U^\perp$，且 $\mathcal{P}$ 在 $U$ 上为恒等、在 $U^\perp$ 上为零。任取 $x=u_1+w_1$、$y=u_2+w_2$，其中 $u_1,u_2\in U$、$w_1,w_2\in U^\perp$，则
+\[
+\langle \mathcal{P}x,y\rangle=\langle u_1,u_2+w_2\rangle=\langle u_1,u_2\rangle=\langle u_1+w_1,u_2\rangle=\langle x,\mathcal{P}y\rangle.
+\]
+故 $\mathcal{P}^*=\mathcal{P}$。
+
+反过来，设 $\mathcal{P}^2=\mathcal{P}$ 且 $\mathcal{P}^*=\mathcal{P}$，令 $U=\operatorname{Im}\mathcal{P}$。对任意 $v\in V$，有
+\[
+v=\mathcal{P}v+(v-\mathcal{P}v),\qquad \mathcal{P}(v-\mathcal{P}v)=\mathcal{P}v-\mathcal{P}^2v=0,
+\]
+所以 $\mathcal{P}v\in U$，而 $v-\mathcal{P}v\in\ker\mathcal{P}$。此外，若 $u=\mathcal{P}x\in U$ 且 $w\in\ker\mathcal{P}$，则
+\[
+\langle u,w\rangle=\langle \mathcal{P}x,w\rangle=\langle x,\mathcal{P}^*w\rangle=\langle x,\mathcal{P}w\rangle=0.
+\]
+故 $U\perp\ker\mathcal{P}$。结合上述分解，得 $V=U\oplus U^\perp$。由幂等性，$\mathcal{P}$ 在 $U=\operatorname{Im}\mathcal{P}$ 上为恒等；又由 $U^\perp=\ker\mathcal{P}$，它在 $U^\perp$ 上为零。因此 $\mathcal{P}$ 是到 $U$ 上的正交投影。综上，幂等算子 $\mathcal{P}$ 是某子空间上的正交投影，当且仅当 $\mathcal{P}$ 自伴。
+
+\item[第 7 题] 由题设，对任意 $u,v\in V$，有 $\langle Tu,Tv\rangle=\langle u,v\rangle$。先取 $u=v=0$，则 $\|T0\|^2=0$，故 $T0=0$。
+
+对任意 $x,y\in V$，利用实内积的对称性及题设，得到
+\[
+\begin{aligned}
+\|T(x+y)-Tx-Ty\|^2
+&=\|T(x+y)\|^2+\|Tx\|^2+\|Ty\|^2\\
+&\quad-2\langle T(x+y),Tx\rangle-2\langle T(x+y),Ty\rangle+2\langle Tx,Ty\rangle\\
+&=\|x+y\|^2+\|x\|^2+\|y\|^2\\
+&\quad-2\langle x+y,x\rangle-2\langle x+y,y\rangle+2\langle x,y\rangle=0.
+\end{aligned}
+\]
+因此 $T(x+y)=Tx+Ty$。
+
+对任意 $\lambda\in\mathbb{R}$ 及 $x\in V$，同理有
+\[
+\begin{aligned}
+\|T(\lambda x)-\lambda Tx\|^2
+&=\|T(\lambda x)\|^2+\lambda^2\|Tx\|^2-2\lambda\langle T(\lambda x),Tx\rangle\\
+&=\|\lambda x\|^2+\lambda^2\|x\|^2-2\lambda\langle\lambda x,x\rangle=0.
+\end{aligned}
+\]
+故 $T(\lambda x)=\lambda Tx$。所以 $T$ 既可加又齐次，是线性变换；再结合内积保持条件，按将保持内积的线性变换称为正交变换的约定，$T$ 是正交变换。若采用还要求满射的定义，则在一般无限维内积空间中还需另加满射条件（有限维时由内积保持可推出满射）。
+
+\item[第 8 题] 把 $B$、$A$ 分别看作线性映射 $B:F^s\to F^n$、$A:F^n\to F^m$。记 $C(B)=\operatorname{Im}B$、$N(A)=\ker A$。则 $\dim C(B)=r(B)$，且 $(AB)(F^s)=A(C(B))$，所以 $r(AB)=\dim A(C(B))$。将 $A$ 限制在子空间 $C(B)$ 上应用秩零度定理，得
+\[
+ r(B)=\dim C(B)=\dim A(C(B))+\dim\bigl(C(B)\cap N(A)\bigr)
+ =r(AB)+\dim\bigl(C(B)\cap N(A)\bigr).
+\]
+因此
+\[
+ r(AB)+n-r(A)-r(B)
+ =n-r(A)-\dim\bigl(C(B)\cap N(A)\bigr).
+\]
+由秩零度定理，$\dim N(A)=n-r(A)$，而 $C(B)\cap N(A)\subseteq N(A)$，故上式非负，从而 $r(AB)+n\ge r(A)+r(B)$。
+
+等号成立当且仅当 $\dim(C(B)\cap N(A))=\dim N(A)$。因为 $C(B)\cap N(A)$ 是 $N(A)$ 的子空间，这等价于 $C(B)\cap N(A)=N(A)$，也即 $N(A)\subseteq C(B)$。因此
+\[
+ r(AB)+n=r(A)+r(B)\quad\Longleftrightarrow\quad N(A)\subseteq C(B).
+\]
+\end{description}
+\end{document}

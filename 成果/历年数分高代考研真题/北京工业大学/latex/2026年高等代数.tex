@@ -1,0 +1,259 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京工业大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+a&a+b&\cdots&a+b\\
+a-b&a&\cdots&a+b\\
+\vdots&\vdots&\ddots&\vdots\\
+a-b&a-b&\cdots&a
+\end{vmatrix}.
+\]
+
+\item[第 2 题] 设 \(4\) 阶方阵 \(A\) 的秩是 \(3\)，\(\eta_1,\eta_2,\eta_3\) 是方程组 \(AX=\beta\) 的三个不同的解，且满足
+\[
+\eta_1+\eta_2+\eta_3=(3,3,0,3)^T,\qquad 2\eta_2+3\eta_3=(6,2,3,0)^T.
+\]
+
+(1) 证明：\(\beta\ne 0\)，即 \(\beta\) 不是零向量。
+
+(2) 求方程组 \(AX=\beta\) 的通解。
+
+\item[第 3 题] 设 \(A\) 是 \(n\times n\) 阶矩阵（\(n\ge 2\)），满足 \(A^2=A\)，\(B,C\) 是 \(m\times n\) 阶矩阵。
+
+(1) 证明：\(r(A)+r(A-E_n)=n\)。
+
+(2) 若 \(E_n+C^TB\) 可逆，则 \(E_m+BC^T\) 可逆，并求 \(E_m+BC^T\) 的逆。
+
+\item[第 4 题] 解答如下问题：
+
+(1) 设 \(A,B\) 是 \(n\times n\) 阶实对称矩阵，且 \(A\) 是正定矩阵，证明：存在 \(n\times n\) 阶可逆矩阵 \(P\)，使得 \(P^TAP,P^TBP\) 同时为对角矩阵。
+
+(2) 设二次型 \(f(x_1,x_2,x_3)=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2\)，写出该二次型的矩阵，并用正交线性替换把该二次型化为标准型，判断该二次型是否正定。
+
+\item[第 5 题] 设 \(P\) 是一个数域，记 \(V_1\) 是由向量
+\[
+\alpha_1=(1,2,1,0)^T,\quad \alpha_2=(-1,1,1,1)^T,\quad \alpha_3=(0,3,2,1)^T
+\]
+生成的 \(P^4\) 的子空间，即 \(V_1=L(\alpha_1,\alpha_2,\alpha_3)\)；记 \(V_2\) 是由向量
+\[
+\beta_1=(2,-1,0,1)^T,\quad \beta_2=(1,-1,3,7)^T
+\]
+生成的 \(P^4\) 的子空间，即 \(V_2=L(\beta_1,\beta_2)\)。分别求 \(V_1\cap V_2,V_1+V_2\) 的维数和一组基。
+
+\item[第 6 题] 记 \(\mathbb C^{2\times2}\) 是复数域 \(\mathbb C\) 上的全体 \(2\times2\) 阶矩阵构成的线性空间，定义 \(\mathbb C^{2\times2}\) 上的线性变换 \(\sigma(X)=AX\)，对任意的 \(X\in\mathbb C^{2\times2}\)，其中
+\[
+A=\begin{pmatrix}1&2\\2&4\end{pmatrix}.
+\]
+
+(1) 求 \(\sigma\) 在基 \(E_{11}=\begin{pmatrix}1&0\\0&0\end{pmatrix}, E_{12}=\begin{pmatrix}0&1\\0&0\end{pmatrix}, E_{21}=\begin{pmatrix}0&0\\1&0\end{pmatrix}, E_{22}=\begin{pmatrix}0&0\\0&1\end{pmatrix}\) 下的矩阵。
+
+(2) 求 \(\sigma\) 的值域的维数和一组基以及 \(\sigma\) 的核的维数和一组基。
+
+\item[第 7 题] 设 \(V\) 是实数域 \(\mathbb R\) 上全体 \(n\times n\)（\(n\ge2\)）阶实对称矩阵构成的线性空间，对任意 \(A,B\in V\)，定义 \((A,B)=\operatorname{tr}(AB)\)，其中 \(\operatorname{tr}(AB)\) 表示 \(AB\) 的迹。
+
+(1) 证明：\(V\) 是欧氏空间。
+
+(2) \(W=\{A\in V\mid\operatorname{tr}(A)=0\}\)。证明：\(W\) 是 \(V\) 的子空间，并求 \(W\) 的维数。
+
+(3) 求 \(W\) 的正交补空间 \(W^\perp\) 的维数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对原行列式依次作行变换 \(R_i\leftarrow R_i-R_{i-1}\)（\(i=n,n-1,\ldots,2\)），行列式不变。此后第 \(i\) 行（\(i\ge 2\)）仅第 \(i-1\)、第 \(i\) 列为 \(-b\)。从各行提出 \(-b\)，得
+\[
+D_n=(-b)^{n-1}\det H_n,
+\]
+其中 \(H_n\) 的第一行为 \((a,a+b,\ldots,a+b)\)，其第 \(i\) 行（\(i\ge2\)）在第 \(i-1\)、第 \(i\) 列为 \(1\)，其余为 \(0\)。
+
+在 \(H_n\) 中依次作列变换 \(C_j\leftarrow C_j-C_{j+1}\)（\(j=n-1,n-2,\ldots,1\)）。下方各行变为第 \(2\) 至第 \(n\) 个单位行；第一行第一项经交替相减后，\(n\) 为奇数时为 \(a\)，\(n\) 为偶数时为 \(-b\)。因此
+\[
+\det H_n=\begin{cases}a,&n\text{为奇数},\\-b,&n\text{为偶数}.
+\end{cases}
+\]
+故
+\[
+D_n=\begin{cases}ab^{n-1},&n\text{为奇数},\\b^n,&n\text{为偶数}.
+\end{cases}
+\]
+
+\item[第 2 题] 由秩-零度定理，\(\dim\ker A=4-r(A)=1\)。
+
+
+(1) 反设 \(\beta=0\)，则 \(\eta_1,\eta_2,\eta_3\in\ker A\)，因此它们的任意线性组合都属于一维空间 \(\ker A\)。特别地，题设给出的两个组合 \((3,3,0,3)^T\) 与 \((6,2,3,0)^T\) 都应属于 \(\ker A\)，从而应线性相关。但它们不成比例（第三个分量分别为 \(0\) 和 \(3\)），矛盾。因此 \(\beta\ne 0\)。
+
+
+(2) 由 \(A\eta_i=\beta\)，
+\[
+A\left(\frac{\eta_1+\eta_2+\eta_3}{3}\right)=\beta.
+\]
+利用题设，\(X_0=(1,1,0,1)^T\) 是一个特解。
+
+再由题设两式相减组合可得
+\[
+5(\eta_1+\eta_2+\eta_3)-3(2\eta_2+3\eta_3)=5\eta_1-\eta_2-4\eta_3,
+\]
+其系数和为零，故该向量属于 \(\ker A\)。对应的向量值为
+\[
+5(3,3,0,3)^T-3(6,2,3,0)^T=(-3,9,-9,15)^T=3(-1,3,-3,5)^T.
+\]
+所以 \((-1,3,-3,5)^T\) 是非零核向量。因 \(\dim\ker A=1\)，它张成整个核空间。于是通解为
+\[
+X=(1,1,0,1)^T+t(-1,3,-3,5)^T,\qquad t\in P.
+\]
+
+\item[第 3 题] (1) 由 \(A^2=A\)，有 \(A(E_n-A)=(E_n-A)A=O\)。因此 \(\operatorname{Im}A\subseteq\ker(E_n-A)\)，且 \(\operatorname{Im}(E_n-A)\subseteq\ker A\)。反过来，若 \(x\in\ker(E_n-A)\)，则 \(x=Ax\)，故 \(x\in\operatorname{Im}A\)；若 \(x\in\ker A\)，则 \(x=(E_n-A)x\)，故 \(x\in\operatorname{Im}(E_n-A)\)。于是
+\[
+\operatorname{Im}A=\ker(E_n-A),\qquad \operatorname{Im}(E_n-A)=\ker A.
+\]
+每个向量都可写成 \(x=Ax+(E_n-A)x\)。并且两个像空间交为零：若 \(y\in\operatorname{Im}A\cap\operatorname{Im}(E_n-A)\)，则 \(Ay=y\)，同时 \(Ay=0\)，故 \(y=0\)。所以
+\[
+\mathbb F^n=\operatorname{Im}A\oplus\operatorname{Im}(E_n-A),
+\]
+从而 \(r(A)+r(E_n-A)=n\)。由于 \(A-E_n=-(E_n-A)\)，二者秩相同，故 \(r(A)+r(A-E_n)=n\)。
+
+
+(2) 令 \(S=E_n+C^TB\)，它按题设可逆，并设 \(Y=E_m-BS^{-1}C^T\)。因 \(C^TB=S-E_n\)，有
+\[
+\begin{aligned}
+(E_m+BC^T)Y
+&=E_m+BC^T-B\bigl[S^{-1}+(C^TB)S^{-1}\bigr]C^T\\
+&=E_m+BC^T-B\bigl[S^{-1}+(S-E_n)S^{-1}\bigr]C^T\\
+&=E_m.
+\end{aligned}
+\]
+同理，
+\[
+\begin{aligned}
+Y(E_m+BC^T)
+&=E_m+BC^T-B\bigl[S^{-1}+S^{-1}(C^TB)\bigr]C^T\\
+&=E_m+BC^T-B\bigl[S^{-1}+S^{-1}(S-E_n)\bigr]C^T\\
+&=E_m.
+\end{aligned}
+\]
+因此 \(E_m+BC^T\) 可逆，且
+\[
+(E_m+BC^T)^{-1}=E_m-B(E_n+C^TB)^{-1}C^T.
+\]
+
+\item[第 4 题] (1) 因为 \(A\) 是实对称正定矩阵，存在可逆矩阵 \(C\) 使得 \(C^TAC=I_n\)，例如取 \(C=A^{-1/2}\)。矩阵 \(C^TBC\) 仍为实对称矩阵，故存在正交矩阵 \(Q\)，使 \(Q^T(C^TBC)Q\) 为对角矩阵。令 \(P=CQ\)，则 \(P\) 可逆，并且
+\[
+P^TAP=Q^TC^TACQ=Q^TI_nQ=I_n,
+\qquad
+P^TBP=Q^TC^TBCQ
+\]
+均为对角矩阵。
+
+
+(2) 展开二次型，得到
+\[
+f=2x_1^2+2x_2^2+2x_3^2-2x_1x_2-2x_2x_3-2x_3x_1,
+\]
+所以其矩阵为
+\[
+A=\begin{pmatrix}2&-1&-1\\-1&2&-1\\-1&-1&2\end{pmatrix}.
+\]
+该矩阵的特征值为 \(0,3,3\)。对应的一组标准正交特征向量为
+\[
+e_1=\frac{1}{\sqrt{3}}(1,1,1)^T,\quad
+ e_2=\frac{1}{\sqrt{2}}(1,-1,0)^T,\quad
+ e_3=\frac{1}{\sqrt{6}}(1,1,-2)^T.
+\]
+令 \(Q=(e_1,e_2,e_3)\)，作正交替换 \((x_1,x_2,x_3)^T=Q(y_1,y_2,y_3)^T\)。由于 \(Q^TAQ=\operatorname{diag}(0,3,3)\)，二次型化为标准型
+\[
+f=3y_2^2+3y_3^2.
+\]
+原二次型是平方和，故半正定；取非零向量 \((1,1,1)^T\) 时 \(f=0\)，所以它不是正定二次型。
+
+\item[第 5 题] 有 \(\alpha_3=\alpha_1+\alpha_2\)，且 \(\alpha_1,\alpha_2\) 线性无关（由第四坐标先得第二个系数为零，再由第一坐标得第一个系数为零），故 \(\dim V_1=2\)。\(\beta_1,\beta_2\) 线性无关（第三坐标先得 \(\beta_2\) 的系数为零），所以 \(\dim V_2=2\)。
+
+又有
+\[
+\beta_2=-\alpha_1+4\alpha_2+3\beta_1,
+\]
+而
+\[
+\det\begin{pmatrix}1&-1&2\\2&1&-1\\0&1&1\end{pmatrix}=8\ne0,
+\]
+故 \(\alpha_1,\alpha_2,\beta_1\) 线性无关。因此 \(\dim(V_1+V_2)=3\)，其一组基为
+\[
+\left\{(1,2,1,0)^T,\;(-1,1,1,1)^T,\;(2,-1,0,1)^T\right\}.
+\]
+由维数公式，
+\[
+\dim(V_1\cap V_2)=\dim V_1+\dim V_2-\dim(V_1+V_2)=2+2-3=1.
+\]
+此外，
+\[
+-\alpha_1+4\alpha_2=-3\beta_1+\beta_2=(-5,2,3,4)^T.
+\]
+因此该非零向量属于交空间；结合交空间维数为 1，得到 \(V_1\cap V_2\) 的一组基为 \(\{(-5,2,3,4)^T\}\)。
+
+\item[第 6 题] 依次计算基向量的像：
+\[
+\begin{aligned}
+\sigma(E_{11})&=AE_{11}=\begin{pmatrix}1&0\\2&0\end{pmatrix}=E_{11}+2E_{21},\\
+\sigma(E_{12})&=AE_{12}=\begin{pmatrix}0&1\\0&2\end{pmatrix}=E_{12}+2E_{22},\\
+\sigma(E_{21})&=AE_{21}=\begin{pmatrix}2&0\\4&0\end{pmatrix}=2E_{11}+4E_{21},\\
+\sigma(E_{22})&=AE_{22}=\begin{pmatrix}0&2\\0&4\end{pmatrix}=2E_{12}+4E_{22}.
+\end{aligned}
+\]
+在题给基下，以上像的坐标依次为矩阵的列，因此
+\[
+[\sigma]=\begin{pmatrix}
+1&0&2&0\\
+0&1&0&2\\
+2&0&4&0\\
+0&2&0&4
+\end{pmatrix}.
+\]
+由 \(\sigma(E_{21})=2\sigma(E_{11})\)、\(\sigma(E_{22})=2\sigma(E_{12})\)，且 \(\sigma(E_{11})\) 与 \(\sigma(E_{12})\) 线性无关，得
+\[
+\operatorname{Im}\sigma=\operatorname{span}\left\{\begin{pmatrix}1&0\\2&0\end{pmatrix},\begin{pmatrix}0&1\\0&2\end{pmatrix}\right\},\qquad \dim\operatorname{Im}\sigma=2.
+\]
+对任意 \(X=\begin{pmatrix}x_{11}&x_{12}\\x_{21}&x_{22}\end{pmatrix}\)，
+\[
+AX=\begin{pmatrix}x_{11}+2x_{21}&x_{12}+2x_{22}\\2x_{11}+4x_{21}&2x_{12}+4x_{22}\end{pmatrix}.
+\]
+故 \(AX=O\) 当且仅当 \(x_{11}+2x_{21}=0\)、\(x_{12}+2x_{22}=0\)，于是
+\[
+X=x_{21}\begin{pmatrix}-2&0\\1&0\end{pmatrix}+x_{22}\begin{pmatrix}0&-2\\0&1\end{pmatrix}.
+\]
+因此
+\[
+\operatorname{Ker}\sigma=\operatorname{span}\left\{\begin{pmatrix}-2&0\\1&0\end{pmatrix},\begin{pmatrix}0&-2\\0&1\end{pmatrix}\right\},\qquad \dim\operatorname{Ker}\sigma=2.
+\]
+
+\item[第 7 题] 对任意对称矩阵 \(A,B\in V\)，有 \(\operatorname{tr}(AB)=\operatorname{tr}((AB)^T)=\operatorname{tr}(BA)\)，故该形式对称；由迹的线性性，它对每个变量均线性。若 \(A=(a_{ij})\in V\)，则
+\[
+(A,A)=\operatorname{tr}(A^2)=\sum_{i,j=1}^n a_{ij}a_{ji}=\sum_{i,j=1}^n a_{ij}^2\ge 0,
+\]
+且等号当且仅当 \(A=0\)。因此该形式是内积，\(V\) 是欧氏空间。
+
+迹是线性映射 \(\operatorname{tr}:V\to\mathbb R\)，故 \(W=\ker(\operatorname{tr})\) 是 \(V\) 的子空间。对称矩阵由 \(n\) 个对角元及 \(n(n-1)/2\) 个上三角非对角元确定，所以 \(\dim V=n(n+1)/2\)。又 \(\operatorname{tr}(I_n)=n\ne0\)，迹映射非零，秩为 1。因此
+\[
+\dim W=\dim V-1=\frac{n(n+1)}2-1.
+\]
+
+对任意 \(A\in W\)，有 \((A,I_n)=\operatorname{tr}(A)=0\)，所以 \(I_n\in W^\perp\)，且 \(I_n\ne0\)。由正交补维数公式，
+\[
+\dim W^\perp=\dim V-\dim W=1.
+\]
+实际上 \(W^\perp=\operatorname{span}\{I_n\}\)。
+\end{description}
+\end{document}

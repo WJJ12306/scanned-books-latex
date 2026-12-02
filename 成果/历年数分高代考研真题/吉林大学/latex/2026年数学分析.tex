@@ -1,0 +1,318 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求 \(\displaystyle \lim_{n\to\infty}n^3\left[\sin\left(\tan\frac1n\right)-\sin\frac1n\right]\)。
+
+\item[第 2 题] 求 \(\displaystyle \lim_{n\to\infty}\frac{\sqrt[n]{(3n)!}}{n^3}\)。
+
+\item[第 3 题] 求 \(\displaystyle \lim_{n\to\infty}\left[\left(\frac{\ln((n+1)!)}{n+1}-\frac{\ln(n!)}{n}\right)\sum_{k=1}^{n}\sqrt[k]{k^2+\sin k}\right]\)。
+
+\item[第 4 题] 求 \(\displaystyle \lim_{x\to0}\frac{\left(\sqrt{1+x^2}-\sqrt{\cos x}\right)\tan x^2}{\int_{x^2}^{x}\ln(1+t^3)\,dt}\)。
+
+\item[第 5 题] 求 \(\displaystyle \lim_{n\to\infty}n\int_0^1x^n\ln(1+x)\,dx\)。
+
+\item[第 6 题] 设 \(u,v\) 是由 \(\begin{cases}u^2-v=3x+y,\\u-2v^2=x-2y\end{cases}\) 确定的隐函数，求 \(\dfrac{\partial u}{\partial x},\dfrac{\partial v}{\partial y}\)。
+
+\item[第 7 题] 计算 \(\displaystyle\iiint_D(x^2+y^2+z^2)\,dx\,dy\,dz\)，其中 \(D\) 是两个球 \(x^2+y^2+z^2\le R^2\)、\(x^2+y^2+(z-R)^2\le R^2\) 的公共部分。
+
+\item[第 8 题] 计算第二型曲线积分 \(\displaystyle\int_L\frac{y\,dx+(1-x)\,dy}{(x-1)^2+y^2}\)，其中 \(L\) 为圆周 \(x^2+y^2=4\)，方向取顺时针。
+
+\item[第 9 题] 当 \(x,y,z\) 都大于 \(0\) 时，求 \(u=\ln x+2\ln y+3\ln z\) 在球面 \(x^2+y^2+z^2=6\) 上的最大值。（原页标为“第二题”。）
+
+\item[第 10 题] 证明函数项级数 \(\displaystyle\sum_{n=1}^{\infty}\sin(nx)\ln\left(1+\frac1n\right)\) 在 \((0,2\pi)\) 上逐点收敛但不一致收敛。（原页标为“第三题”。）
+
+\item[第 11 题] 求数项级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n(2n-1)}\left(-\frac14\right)^n\) 的和。（原页标为“第四题”。）
+
+\item[第 12 题] 讨论参数 \(p\) 对广义积分 \(\displaystyle\int_0^{+\infty}\frac{\cos\left(x-\frac1x\right)}{x^p}\,dx\) 的敛散性影响，何时绝对收敛，何时条件收敛，何时发散？（原页标为“第五题”。）
+
+\item[第 13 题] 设 \(f(x)\) 在 \([1,+\infty)\) 上有定义，且存在常数 \(L\)，使得对任意 \(x_1,x_2\in[1,+\infty)\) 都有 \(|f(x_1)-f(x_2)|\le L|x_1-x_2|\)。试证存在 \(X\in[1,+\infty)\)，使得 \(\dfrac{f(x)}{x+\ln(1+1/x)}\) 在 \([X,+\infty)\) 上一致连续。（原页标为“第六题”。）
+
+\item[第 14 题] 假设 \(f(x)\) 在 \([0,2]\) 上四次连续可微，设 \(g(x)=\dfrac{f(0)}2(x-1)(x-2)-f(1)x(x-2)+\dfrac{f(2)}2x(x-1)\)。(1) 证明：任给 \(x\in[0,2]\)，都存在 \(\xi\in(0,2)\)，使得 \(f(x)-g(x)=\dfrac{f'''(\xi)}6x(x-1)(x-2)\)。(2) 证明：存在 \(\eta\in(0,2)\)，使得 \(\displaystyle\int_0^2[f(x)-g(x)]\,dx=-\dfrac1{90}f^{(4)}(\eta)\)。(3) 定义 \(\displaystyle\varepsilon_n=\int_0^2f(x)\,dx-\frac1{3n}\sum_{i=1}^{n}\left[f\left(\frac{2(i-1)}n\right)+4f\left(\frac{2i-1}n\right)+f\left(\frac{2i}n\right)\right]\)。证明：\(\displaystyle\lim_{n\to\infty}n^4\varepsilon_n=-\frac1{180}[f'''(2)-f'''(0)]\)。（原页标为“第七题”。）
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=1/n\)。当 \(t\to0\) 时，\(\tan t=t+t^3/3+O(t^5)\)。记 \(\delta=\tan t-t=t^3/3+O(t^5)\)，则
+\[
+\sin(\tan t)-\sin t=\sin(t+\delta)-\sin t
+=\delta\cos t+O(\delta^2)
+=\frac{t^3}{3}+O(t^5).
+\]
+因此
+\[
+n^3\left[\sin\left(\tan\frac1n\right)-\sin\frac1n\right]
+=\frac13+O\left(\frac1{n^2}\right)\longrightarrow\frac13.
+\]
+故极限为 \(\boxed{1/3}\)。
+
+\item[第 2 题] 由 Stirling 公式，
+\[
+(3n)!\sim\sqrt{6\pi n}\left(\frac{3n}{e}\right)^{3n}.
+\]
+因此
+\[
+\frac{\sqrt[n]{(3n)!}}{n^3}
+\sim (6\pi n)^{1/(2n)}\frac{(3n/e)^3}{n^3}
+=(6\pi n)^{1/(2n)}\frac{27}{e^3}.
+\]
+由于 \((6\pi n)^{1/(2n)}\to 1\)，所求极限为 \(\boxed{\dfrac{27}{e^3}}\)。
+
+\item[第 3 题] 令 \(L_n=\ln(n!)\)，并设
+\[
+A_n=\frac{L_{n+1}}{n+1}-\frac{L_n}{n}.
+\]
+由 \(L_{n+1}=L_n+\ln(n+1)\)，有
+\[
+A_n=\frac{n\ln(n+1)-L_n}{n(n+1)}.
+\]
+由 Stirling 公式的对数形式，\(L_n=n\ln n-n+O(\ln n)\)，故
+\[
+n\ln(n+1)-L_n=n\ln\left(1+\frac1n\right)+n+O(\ln n)=n+O(\ln n).
+\]
+因此 \(nA_n\to1\)。
+
+令 \(B_k=\sqrt[k]{k^2+\sin k}\)。因为 \(k^2+\sin k>0\)，且
+\[
+\frac{\ln(k^2+\sin k)}{k}\longrightarrow0,
+\]
+所以 \(B_k=\exp\!\left(\frac{\ln(k^2+\sin k)}{k}\right)\to1\)。由 Cesàro 平均定理，
+\[
+\frac1n\sum_{k=1}^n B_k\longrightarrow1.
+\]
+于是原式等于
+\[
+(nA_n)\left(\frac1n\sum_{k=1}^nB_k\right)\longrightarrow1\cdot1=1.
+\]
+故所求极限为 \(\boxed{1}\)。
+
+\item[第 4 题] 当 \(x\to0\) 时，\(\sqrt{1+x^2}=1+\frac{x^2}{2}+O(x^4)\)，\(\sqrt{\cos x}=1-\frac{x^2}{4}+O(x^4)\)，因此
+\[
+\sqrt{1+x^2}-\sqrt{\cos x}=\frac{3x^2}{4}+O(x^4).
+\]
+又 \(\tan(x^2)=x^2+O(x^6)\)，故分子为 \(\frac{3x^4}{4}+O(x^6)\)。对分母，\(\ln(1+t^3)=t^3+O(t^6)\)，所以
+\[
+\int_{x^2}^{x}\ln(1+t^3)\,dt
+=\frac{x^4-x^8}{4}+O(x^7)
+=\frac{x^4}{4}+o(x^4).
+\]
+因此原极限为
+\[
+\lim_{x\to0}\frac{\frac{3x^4}{4}+O(x^6)}{\frac{x^4}{4}+o(x^4)}=3.
+\]
+
+\item[第 5 题] 对积分分部，取 \(u=\ln(1+x)\)、\(dv=x^n\,dx\)，得
+\[
+\int_0^1x^n\ln(1+x)\,dx
+=\frac{\ln2}{n+1}-\frac{1}{n+1}\int_0^1\frac{x^{n+1}}{1+x}\,dx.
+\]
+因此
+\[
+n\int_0^1x^n\ln(1+x)\,dx
+=\frac{n}{n+1}\ln2-\frac{n}{n+1}\int_0^1\frac{x^{n+1}}{1+x}\,dx.
+\]
+由于 \(0\leq\int_0^1\frac{x^{n+1}}{1+x}\,dx\leq\int_0^1x^{n+1}\,dx=\frac{1}{n+2}\)，第二项趋于 \(0\)，而第一项趋于 \(\ln2\)。故极限为 \(\boxed{\ln2}\)。
+
+\item[第 6 题] 对两式关于 \(x\) 求偏导，得
+\[
+2u\frac{\partial u}{\partial x}-\frac{\partial v}{\partial x}=3,
+\qquad
+\frac{\partial u}{\partial x}-4v\frac{\partial v}{\partial x}=1.
+\]
+该线性方程组的系数行列式为 \(1-8uv\)，故在 \(1-8uv\ne 0\) 时，由 Cramer 法则
+\[
+\frac{\partial u}{\partial x}=\frac{1-12v}{1-8uv}.
+\]
+对两式关于 \(y\) 求偏导，得
+\[
+2u\frac{\partial u}{\partial y}-\frac{\partial v}{\partial y}=1,
+\qquad
+\frac{\partial u}{\partial y}-4v\frac{\partial v}{\partial y}=-2.
+\]
+同样在 \(1-8uv\ne 0\) 时，解得
+\[
+\frac{\partial v}{\partial y}=\frac{-4u-1}{1-8uv}.
+\]
+因此，所求偏导数为 \(\displaystyle \frac{\partial u}{\partial x}=\frac{1-12v}{1-8uv}\) 和 \(\displaystyle \frac{\partial v}{\partial y}=\frac{-4u-1}{1-8uv}\)，适用于 \(1-8uv\ne0\) 的点。
+
+\item[第 7 题] 采用以原点为中心的球坐标：
+\[
+x=\rho\sin\varphi\cos\theta,\quad y=\rho\sin\varphi\sin\theta,\quad z=\rho\cos\varphi.
+\]
+第一个球给出 \(0\le\rho\le R\)。代入第二个球的方程不等式，得
+\[
+\rho^2-2R\rho\cos\varphi\le 0,
+\]
+故在公共部分中 \(0\le\varphi\le\pi/2\)，且 \(\rho\le 2R\cos\varphi\)。径向上界在 \(R=2R\cos\varphi\) 处转换，即 \(\varphi=\pi/3\)。又因被积函数为 \(\rho^2\)，球坐标体积元为 \(\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta\)，所以
+\[
+\begin{aligned}
+I&=\int_0^{2\pi}\left(\int_0^{\pi/3}\int_0^R\rho^4\sin\varphi\,d\rho\,d\varphi
++\int_{\pi/3}^{\pi/2}\int_0^{2R\cos\varphi}\rho^4\sin\varphi\,d\rho\,d\varphi\right)d\theta\\
+&=2\pi\left[\frac{R^5}{5}\int_0^{\pi/3}\sin\varphi\,d\varphi
++\frac{32R^5}{5}\int_{\pi/3}^{\pi/2}\cos^5\varphi\sin\varphi\,d\varphi\right].
+\end{aligned}
+\]
+其中 \(\int_0^{\pi/3}\sin\varphi\,d\varphi=1/2\)，且
+\[
+\int_{\pi/3}^{\pi/2}\cos^5\varphi\sin\varphi\,d\varphi=\frac{1}{384}.
+\]
+因此
+\[
+I=\frac{\pi R^5}{5}+\frac{\pi R^5}{30}=\boxed{\frac{7\pi R^5}{30}}.
+\]
+
+\item[第 8 题] 令 \(X=x-1\)，\(Y=y\)，则 \(dx=dX\)，且
+\[
+y\,dx+(1-x)\,dy=Y\,dX-X\,dY=-(X\,dY-Y\,dX),
+\qquad (x-1)^2+y^2=X^2+Y^2.
+\]
+因此原积分为
+\[
+-\int_L\frac{X\,dY-Y\,dX}{X^2+Y^2}.
+\]
+其中 \((X,Y)=(0,0)\) 对应原平面点 \((1,0)\)，它严格位于圆 \(x^2+y^2=4\) 内部。曲线按顺时针方向绕此点一周，所以
+\[
+\int_L\frac{X\,dY-Y\,dX}{X^2+Y^2}=-2\pi.
+\]
+故原积分为 \(\boxed{2\pi}\)。
+
+\item[第 9 题] 令 \(\Phi=\ln x+2\ln y+3\ln z-\lambda(x^2+y^2+z^2-6)\)。驻点满足
+\[
+\frac1x=2\lambda x,\qquad \frac2y=2\lambda y,\qquad \frac3z=2\lambda z,
+\]
+故
+\[
+x^2=\frac1{2\lambda},\qquad y^2=\frac1\lambda,\qquad z^2=\frac3{2\lambda}.
+\]
+代入约束得 \(3/\lambda=6\)，所以 \(\lambda=1/2\)。由于 \(x,y,z>0\)，驻点为 \((x,y,z)=(1,\sqrt2,\sqrt3)\)。当约束上的任一坐标趋于 \(0\) 时，目标函数趋于 \(-\infty\)，因此最大值在正坐标处取得；上述驻点是唯一驻点，故给出最大值。于是
+\[
+u_{\max}=\ln1+2\ln\sqrt2+3\ln\sqrt3=\boxed{\ln\bigl(2\cdot3^{3/2}\bigr)}.
+\]
+
+\item[第 10 题] 固定任意 \(x\in(0,2\pi)\)。由等比数列求和公式，\(\sum_{n=1}^{N}\sin(nx)\) 关于 \(N\) 有界；并且 \(a_n=\ln(1+1/n)\) 单调递减且趋于0。因此由Dirichlet判别法，级数在每个固定的 \(x\in(0,2\pi)\) 处收敛。
+
+下面证明它不一致收敛。取充分大的整数 \(N\)，令 \(x_N=1/N\in(0,2\pi)\)，并考察块和
+\[
+R_N(x_N)=\sum_{n=N}^{2N}\sin(nx_N)\ln\left(1+\frac1n\right).
+\]
+当 \(N\le n\le2N\) 时，\(1\le n/N\le2\)，故
+\[
+\sin(nx_N)=\sin(n/N)\ge c,
+\qquad c=\min_{1\le t\le2}\sin t>0.
+\]
+又对所有 \(n\ge1\)，有 \(\ln(1+1/n)\ge1/(2n)\)。于是
+\[
+R_N(x_N)\ge\frac c2\sum_{n=N}^{2N}\frac1n,
+\qquad
+\liminf_{N\to\infty}R_N(x_N)\ge\frac c2\ln2>0.
+\]
+若该级数在 \((0,2\pi)\) 上一致收敛，则一致收敛的Cauchy准则要求上述从第 \(N\) 项到第 \(2N\) 项的块和对所有 \(x\in(0,2\pi)\) 一致趋于0，与此正下界矛盾。因此级数不一致收敛。
+
+\item[第 11 题] 令 \(r=-\frac14\)。由于 \(|r|<1\)，所用幂级数展开均收敛。先分解
+\[
+\frac{1}{n(2n-1)}=-\frac1n+\frac{2}{2n-1},
+\]
+于是
+\[
+S=-\sum_{n=1}^{\infty}\frac{r^n}{n}+2\sum_{n=1}^{\infty}\frac{r^n}{2n-1}.
+\]
+由 \(\sum_{n=1}^{\infty}\frac{r^n}{n}=-\ln(1-r)\)，第一项为
+\[
+-\sum_{n=1}^{\infty}\frac{r^n}{n}=\ln(1-r)=\ln\frac54.
+\]
+再令 \(q=\frac12\)，则 \(r=-q^2\)，并且
+\[
+\sum_{n=1}^{\infty}\frac{r^n}{2n-1}
+=-q^2\sum_{m=0}^{\infty}\frac{(-q^2)^m}{2m+1}
+=-q\arctan q,
+\]
+其中用了 \(\arctan q=\sum_{m=0}^{\infty}\frac{(-1)^m q^{2m+1}}{2m+1}\)。因此
+\[
+2\sum_{n=1}^{\infty}\frac{r^n}{2n-1}=-2q\arctan q=-\arctan\frac12,
+\]
+从而
+\[
+\boxed{S=\ln\frac54-\arctan\frac12}.
+\]
+
+\item[第 12 题] 分别考察两个端点。令 \(\phi(x)=x-1/x\)，则 \(\phi'(x)=1+1/x^2>0\)，且在 \(+\infty\) 处趋于 \(1\)。
+
+在 \(+\infty\) 处，绝对收敛当且仅当 \(\int_1^{+\infty}x^{-p}|\cos\phi(x)|\,dx\) 收敛，故要求 \(p>1\)：相位导数趋于正的常数，\(|\cos\phi(x)|\) 在相位区间上有正的平均值。普通收敛在 \(p>0\) 时成立；例如换元 \(u=\phi(x)\) 后，振幅为 \(x(u)^{-p}/\phi'(x(u))\)，趋于零且最终单调，应用 Dirichlet 判别法。若 \(p\le 0\)，在一系列固定长度、相位上余弦为正且有正下界的区间上，积分增量不趋于零，故发散。
+
+在 \(0^+\) 处令 \(t=1/x\)，则
+\[
+\int_0^\varepsilon \frac{\cos(x-1/x)}{x^p}\,dx
+=\int_{1/\varepsilon}^{+\infty}t^{p-2}\cos(t-1/t)\,dt.
+\]
+绝对收敛当且仅当 \(p-2<-1\)，即 \(p<1\)。普通收敛在 \(p<2\) 时成立：此时振幅 \(t^{p-2}\to0\)，相位导数 \(1+1/t^2\to1\)，可用 Dirichlet 判别法。若 \(p\ge2\)，在相位上余弦有正下界的一系列固定长度区间上，振幅不趋于零，积分增量不趋于零，故发散。
+
+因此，全积分绝对收敛要求同时有 \(p>1\) 和 \(p<1\)，不可能；两端普通收敛的参数范围交集为 \(0<p<2\)。结论：绝对收敛无；条件收敛当且仅当 \(0<p<2\)；当 \(p\le0\) 或 \(p\ge2\) 时发散。
+
+\item[第 13 题] 令 \(d(x)=x+\ln(1+1/x)\)，取 \(X=1\)。对 \(x\ge1\)，有 \(d(x)\ge x\)，且
+\[
+d'(x)=1-\frac{1}{x(x+1)},\qquad 0<d'(x)\le1.
+\]
+由 \(f\) 的 Lipschitz 条件，存在常数 \(C>0\)，使得 \(|f(x)|\le |f(1)|+L|x-1|\le Cx\) 对所有 \(x\ge1\) 成立。
+
+任取 \(x\ge y\ge1\)。利用 \(d(x)\ge x\)、\(|d(x)-d(y)|\le|x-y|\)，得到
+\[
+\begin{aligned}
+\left|\frac{f(x)}{d(x)}-\frac{f(y)}{d(y)}\right|
+&\le \frac{|f(x)-f(y)|}{d(x)}+|f(y)|\left|\frac1{d(x)}-\frac1{d(y)}\right|\\
+&\le L|x-y|+Cy\frac{|x-y|}{xy}\\
+&\le (L+C)|x-y|.
+\end{aligned}
+\]
+因此 \(f(x)/d(x)\) 在 \([1,+\infty)\) 上是 Lipschitz 函数，故一致连续。
+
+\item[第 14 题] (1) 由定义，\(g\) 是通过 \((0,f(0)),(1,f(1)),(2,f(2))\) 三点的二次插值多项式，故 \(g(0)=f(0)\)、\(g(1)=f(1)\)、\(g(2)=f(2)\)。当 \(x\in\{0,1,2\}\) 时，两边均为零，结论成立。若 \(x\notin\{0,1,2\}\)，令
+\[
+K=\frac{f(x)-g(x)}{x(x-1)(x-2)},\qquad H(t)=f(t)-g(t)-Kt(t-1)(t-2).
+\]
+则 \(H\) 在 \(0,1,2,x\) 四个互异点处为零。反复应用 Rolle 定理三次，存在 \(\xi\in(0,2)\) 使得 \(H'''(\xi)=0\)。又因 \(g'''=0\) 且 \([t(t-1)(t-2)]'''=6\)，有 \(0=f'''(\xi)-6K\)。代入 \(K\) 即得所证。
+
+
+(2) 对二次多项式 \(g\)，辛普森公式精确成立，故
+\[
+\int_0^2g(x)\,dx=\frac13\bigl[f(0)+4f(1)+f(2)\bigr].
+\]
+对 \(f\) 在单区间 \([0,2]\) 使用辛普森公式余项，存在 \(\eta\in(0,2)\) 使得
+\[
+\int_0^2f(x)\,dx-\frac13\bigl[f(0)+4f(1)+f(2)\bigr]
+=-\frac{(2-0)^5}{2880}f^{(4)}(\eta)
+=-\frac1{90}f^{(4)}(\eta).
+\]
+两式相减即得题设结论。
+
+
+(3) 令 \(h=2/n\)，并记第 \(i\) 个小区间为 \([a_i,b_i]=[2(i-1)/n,2i/n]\)。其长度为 \(h\)，中点为 \((2i-1)/n\)，且辛普森公式的系数 \(h/6=1/(3n)\)。逐段应用辛普森公式余项并求和，得到
+\[
+\varepsilon_n=-\frac{h^5}{2880}\sum_{i=1}^n f^{(4)}(\eta_i),\qquad \eta_i\in(a_i,b_i).
+\]
+因此
+\[
+n^4\varepsilon_n=-\frac1{90}\cdot\frac1n\sum_{i=1}^n f^{(4)}(\eta_i).
+\]
+由于 \(f^{(4)}\) 连续，等长分割上任取样点的黎曼和满足
+\[
+\frac1n\sum_{i=1}^n f^{(4)}(\eta_i)=\frac12\sum_{i=1}^n h f^{(4)}(\eta_i)\longrightarrow\frac12\int_0^2 f^{(4)}(x)\,dx=\frac12\bigl[f'''(2)-f'''(0)\bigr].
+\]
+从而
+\[
+\lim_{n\to\infty}n^4\varepsilon_n=-\frac1{180}\bigl[f'''(2)-f'''(0)\bigr],
+\]
+证毕。
+\end{description}
+\end{document}

@@ -1,0 +1,195 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东北师范大学 2026 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（原题第4题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：$\displaystyle \lim_{n\to\infty}\left(2026\cos^2 n+\sin^2 n\right)^{1/n}$。
+
+\item[第 2 题] 求极限：$\displaystyle \lim_{x\to0}\left(\frac{1^x+2^x+\cdots+2026^x}{2026}\right)^{1/\sin x}$。
+
+\item[第 3 题] 计算重积分 $\displaystyle\iint_D(x^2+y^2)\,dx\,dy$，其中 $D$ 由椭圆 $9x^2+y^2=1$ 所围成。
+
+\item[第 5 题] 计算定积分：$\displaystyle\int_{-1}^{1}\frac{t^{2027}-t^{2025}+t+1}{\cos^2 t}\,dt$。
+
+\item[第 6 题] 计算曲线积分 $\displaystyle\oint_L\frac{x\,dy-y\,dx}{16x^2+y^2}$，其中 $L$ 为圆周 $(x-2)^2+y^2=9$，取逆时针方向。
+
+\item[第 7 题] 设函数 $u(x,y)$ 由方程组 $\begin{cases}yz+2xz+xy=u,\\x^2+y^2+z^2=1\end{cases}$ 所确定（在 $z\ne0$ 的局部支上），求 $\displaystyle\frac{\partial u}{\partial x}$、$\displaystyle\frac{\partial^2u}{\partial y\,\partial x}$。
+
+\item[第 8 题] 设 $k(x,y)\in C([0,1]\times[0,1])$，$f(x)$ 在 $[0,1]$ 上可积，且 $\displaystyle h(x)=\int_0^x f(y)k(x,y)\,dy$。证明：$h(x)$ 在 $[0,1]$ 上连续。
+
+\item[第 9 题] 求由曲线 $y=2x^2$ 与 $y=x$ 所围成的平面图形的面积，并求：(1) 该图形绕 $x$ 轴旋转所得的旋转体体积；(2) 该图形绕 $y$ 轴旋转所得的旋转体体积。
+
+\item[第 10 题] 求函数 $f(x,y)=x^2+y^2-6x+8y$ 在区域 $D:x^2+y^2\le25$ 上的最大值与最小值。
+
+\item[第 11 题] 设函数列 $f_n(x)=x^{2025n}-x^{2026n}$。(1) 证明函数列 $\{f_n(x)\}$ 在 $\left[0,\frac{2025}{2026}\right]$ 上一致收敛。(2) 说明函数列 $\{f_n(x)\}$ 在 $[0,1]$ 上不一致收敛。
+
+\item[第 12 题] 设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上可导，且 $f^2(1)-f^2(0)=2026$。证明：存在 $\xi\in(0,1)$，使得 $f'(\xi)f(\xi)=2026\xi$。
+
+\item[第 13 题] 设正数列 $\{a_n\}$ 满足 $\displaystyle a_{n+1}\le a_n+\frac1{2026^n}$。(1) 证明数列 $\{a_n\}$ 有界。(2) 证明数列 $\{a_n\}$ 收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 $\cos^2 n+\sin^2 n=1$，可得
+\[
+1\le 2026\cos^2 n+\sin^2 n\le 2026.
+\]
+取 $n$ 次方根，得
+\[
+1\le \left(2026\cos^2 n+\sin^2 n\right)^{1/n}\le 2026^{1/n}.
+\]
+因 $2026^{1/n}\to 1$，由夹逼定理，所求极限为 $1$。
+
+\item[第 2 题] 令 $A(x)=\frac{1}{2026}\sum_{k=1}^{2026}k^x$，则 $A(0)=1$，且 $A'(0)=\frac{1}{2026}\sum_{k=1}^{2026}\ln k$。原式为正，其对数满足
+\[
+\lim_{x\to0}\frac{\ln A(x)}{\sin x}
+=\lim_{x\to0}\frac{\ln A(x)}{A(x)-1}\cdot\frac{A(x)-1}{x}\cdot\frac{x}{\sin x}
+=A'(0)
+=\frac{1}{2026}\ln(2026!).
+\]
+因此原极限为
+\[
+\exp\left(\frac{1}{2026}\ln(2026!)\right)=(2026!)^{1/2026}.
+\]
+
+\item[第 3 题] 令 $u=3x$，$v=y$，则 $D$ 变为单位圆盘 $B:\ u^2+v^2\le 1$，且 $x=u/3$、$y=v$，雅可比行列式绝对值为 $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac13$。因此
+\[
+\iint_D(x^2+y^2)\,dx\,dy=\frac13\iint_B\left(\frac{u^2}{9}+v^2\right)\,du\,dv.
+\]
+由圆盘的对称性，$\iint_Bu^2\,du\,dv=\iint_Bv^2\,du\,dv$，而
+\[
+\iint_B(u^2+v^2)\,du\,dv=\int_0^{2\pi}\int_0^1r^3\,dr\,d\theta=\frac\pi2,
+\]
+故两者均为 $\pi/4$。于是
+\[
+\iint_D(x^2+y^2)\,dx\,dy=\frac13\left(\frac19\cdot\frac\pi4+\frac\pi4\right)=\boxed{\frac{5\pi}{54}}.
+\]
+
+\item[第 5 题] 在区间 $[-1,1]$ 上，$\cos^2 t$ 是偶函数且不为零。因此，$\frac{t^{2027}}{\cos^2 t}$、$\frac{-t^{2025}}{\cos^2 t}$ 和 $\frac{t}{\cos^2 t}$ 均为奇函数，它们在对称区间 $[-1,1]$ 上的积分为零。于是原积分等于
+\[
+\int_{-1}^{1}\frac{1}{\cos^2 t}\,dt
+=\int_{-1}^{1}\sec^2 t\,dt
+=\tan t\Big|_{-1}^{1}
+=\tan 1-\tan(-1)
+=2\tan 1.
+\]
+故结果为 $2\tan 1$。
+
+\item[第 6 题] 令 $X=4x$、$Y=y$，则 $16x^2+y^2=X^2+Y^2$，且 $x\,dy-y\,dx=\frac14(X\,dY-Y\,dX)$。因此
+\[
+\oint_L\frac{x\,dy-y\,dx}{16x^2+y^2}
+=\frac14\oint_{\widetilde L}\frac{X\,dY-Y\,dX}{X^2+Y^2}.
+\]
+原圆周以逆时针方向绕原点一周，且不经过原点。变换 $(x,y)\mapsto(X,Y)$ 的行列式为正，故像曲线仍以正向绕原点一周。因此右侧积分为 $\frac14\cdot 2\pi=\boxed{\frac\pi2}$。
+
+\item[第 7 题] 在 $z\ne0$ 的局部支上，由 $x^2+y^2+z^2=1$ 分别对 $x,y$ 求偏导，得
+\[z_x=-\frac{x}{z},\qquad z_y=-\frac{y}{z}.\]
+又 $u=(y+2x)z+xy$，故
+\[u_x=2z+(y+2x)z_x+y=y+2z-\frac{x(y+2x)}{z}.\]
+再对 $y$ 求偏导：
+\[\begin{aligned}u_{xy}&=1+2z_y-x\left(\frac1z-\frac{(y+2x)z_y}{z^2}\right)\\&=1-\frac{2y}{z}-\frac{x}{z}-\frac{xy(y+2x)}{z^3}\\&=1-\frac{x+2y}{z}-\frac{xy(y+2x)}{z^3}.
+\end{aligned}\]
+因此，$\displaystyle\frac{\partial u}{\partial x}=y+2z-\frac{x(y+2x)}{z}$，且 $\displaystyle\frac{\partial^2u}{\partial y\,\partial x}=1-\frac{x+2y}{z}-\frac{xy(y+2x)}{z^3}$。这些公式适用于 $z\ne0$ 的局部支；在 $z=0$ 处，不能由该约束将 $z$ 表为 $x,y$ 的光滑局部函数。
+
+\item[第 8 题] 任取 $x_0\in[0,1]$，令 $m=\min\{x,x_0\}$、$b=\max\{x,x_0\}$。将两积分在公共区间 $[0,m]$ 上相减，余下的一段记为 $R$，则
+\[
+h(x)-h(x_0)=\int_0^m f(y)\bigl(k(x,y)-k(x_0,y)\bigr)\,dy+R.
+\]
+若 $x\ge x_0$，则 $R=\int_{x_0}^x f(y)k(x,y)\,dy$；若 $x<x_0$，则 $R=-\int_x^{x_0}f(y)k(x_0,y)\,dy$。
+
+由于 $f$ 在 $[0,1]$ 上可积（按 Riemann 可积理解），它有界，设 $|f(y)|\le M$；又因 $k$ 连续且定义在紧集上，存在 $K$ 使 $|k(x,y)|\le K$，并且 $k$ 一致连续。因此
+\[
+|R|\le MK|x-x_0|,
+\]
+且
+\[
+\left|\int_0^m f(y)\bigl(k(x,y)-k(x_0,y)\bigr)\,dy\right|
+\le M\sup_{0\le y\le1}|k(x,y)-k(x_0,y)|\longrightarrow 0
+\quad(x\to x_0).
+\]
+同时 $|R|\to0$，故 $h(x)\to h(x_0)$。因 $x_0$ 任意，$h$ 在 $[0,1]$ 上连续。
+
+\item[第 9 题] 两曲线交点满足 $2x^2=x$，故 $x=0,\frac12$。在 $0\le x\le\frac12$ 上，$x\ge 2x^2$，因此所围图形面积为
+\[
+S=\int_0^{1/2}(x-2x^2)\,dx
+=\left[\frac{x^2}{2}-\frac{2x^3}{3}\right]_0^{1/2}
+=\frac1{24}.
+\]
+
+(1) 绕 $x$ 轴旋转，用垫片法，外半径为 $x$，内半径为 $2x^2$：
+\[
+V_x=\pi\int_0^{1/2}\bigl(x^2-(2x^2)^2\bigr)\,dx
+=\pi\left[\frac{x^3}{3}-\frac{4x^5}{5}\right]_0^{1/2}
+=\frac{\pi}{60}.
+\]
+
+(2) 绕 $y$ 轴旋转，用柱壳法：
+\[
+V_y=2\pi\int_0^{1/2}x(x-2x^2)\,dx
+=2\pi\left[\frac{x^3}{3}-\frac{x^4}{2}\right]_0^{1/2}
+=\frac{\pi}{48}.
+\]
+
+\item[第 10 题] 配方得
+\[
+f(x,y)=(x-3)^2+(y+4)^2-25.
+\]
+令 $A=(3,-4)$，则 $(x-3)^2+(y+4)^2$ 是点 $(x,y)$ 到 $A$ 的距离平方。由于 $|A|=5$，$A$ 在圆盘 $D$ 的边界上，故该距离平方的最小值为 $0$，在 $(3,-4)$ 处取得。圆盘内距 $A$ 最远的点是对径点 $(-3,4)$，距离为 $10$，故距离平方的最大值为 $100$。因此，$f_{\min}=-25$，在 $(3,-4)$ 处取得；$f_{\max}=75$，在 $(-3,4)$ 处取得。
+
+\item[第 11 题] 先确定点态极限。对 $0\le x<1$，有 $x^{2025n}\to0$ 且 $x^{2026n}\to0$；对 $x=1$，$f_n(1)=0$。因此 $f_n(x)\to0$，点态极限函数为零。
+
+
+(1) 令 $a=\frac{2025}{2026}$。在 $0\le x\le a$ 上，
+\[
+0\le f_n(x)=x^{2025n}(1-x^n)\le x^{2025n}\le a^{2025n}.
+\]
+因为 $a<1$，$a^{2025n}\to0$，且该上界与 $x$ 无关，故 $\sup_{0\le x\le a}|f_n(x)|\to0$，函数列在 $[0,a]$ 上一致收敛到零。
+
+
+(2) 取 $x_n=a^{1/n}\in[0,1]$。则
+\[
+f_n(x_n)=a^{2025}(1-a)=\frac{1}{2026}\left(\frac{2025}{2026}\right)^{2025}>0,
+\]
+这是与 $n$ 无关的常数。因此 $\sup_{0\le x\le1}|f_n(x)|$ 不趋于零，函数列在 $[0,1]$ 上不一致收敛到其点态极限零。
+
+\item[第 12 题] 构造 $g(x)=f^2(x)-2026x^2$。由 $f$ 在 $[0,1]$ 上连续、在 $(0,1)$ 上可导，$g$ 也满足这些条件。并且
+\[
+g(1)-g(0)=f^2(1)-f^2(0)-2026=0,
+\]
+故 $g(1)=g(0)$。由 Rolle 定理，存在 $\xi\in(0,1)$，使得 $g'(\xi)=0$。由于 $g'(x)=2f(x)f'(x)-4052x$，于是
+\[
+2f(\xi)f'(\xi)-4052\xi=0,
+\]
+即 $f'(\xi)f(\xi)=2026\xi$。
+
+\item[第 13 题] (1) 对递推式逐项累加，得对每个 $n\ge 1$，
+\[
+a_n\le a_1+\sum_{k=1}^{n-1}\frac1{2026^k}\le a_1+\sum_{k=1}^{\infty}\frac1{2026^k}=a_1+\frac1{2025}.
+\]
+又因 $a_n>0$，故数列 $\{a_n\}$ 有界。
+
+
+(2) 对任意 $m>n$，逐项累加递推式可得
+\[
+a_m\le a_n+\sum_{k=n}^{m-1}\frac1{2026^k}\le a_n+R_n,
+\qquad R_n:=\sum_{k=n}^{\infty}\frac1{2026^k}\longrightarrow 0.
+\]
+令 $M_n=\sup_{m\ge n}a_m$，则 $M_n\le a_n+R_n$，且 $M_n\to\limsup_{n\to\infty}a_n$。取子列 $a_{n_j}\to\liminf_{n\to\infty}a_n$，在不等式 $M_{n_j}\le a_{n_j}+R_{n_j}$ 两边令 $j\to\infty$，得到
+\[
+\limsup_{n\to\infty}a_n\le\liminf_{n\to\infty}a_n.
+\]
+反向不等式恒成立，所以数列的上、下极限相等，故 $\{a_n\}$ 收敛。
+\end{description}
+\end{document}

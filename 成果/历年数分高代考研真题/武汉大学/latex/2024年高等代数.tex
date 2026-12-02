@@ -1,0 +1,116 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一.（20分）设数域 \(K\) 上的 \(n\) 阶矩阵 \(A\) 的第 \(i\) 行第 \(j\) 列的元素是 \(a_i-b_j\)。（1）求行列式 \(|A|\)。（2）\(n\ge 2\)，\(a_1\ne a_2\)，\(b_1\ne b_2\) 时，求方程组 \(AX=0\) 的解空间的维数和一个基。
+
+\item[第 2 题] （20 分）二.（20分）设 \(n\) 阶实方阵 \(A\) 的特征值全是实数，且 \(A\) 的所有一阶主子式之和与二阶主子式之和都是零。证明：\(A^n=O\)。
+
+\item[第 3 题] （15 分）三.（15分）设 \(n\) 维欧氏空间 \(V\) 上的线性变换 \(\mathcal{T}\) 满足 \(\mathcal{T}^3+\mathcal{T}=\mathcal{O}\)，证明：\(\mathcal{T}\) 的迹（即 \(\mathcal{T}\) 在 \(V\) 的某一基下对应矩阵的迹）等于零。
+
+\item[第 4 题] （20 分）四.（20分）设 \(A,B\) 是 \(n\) 阶实矩阵，且 \(A^2+B^2=AB\)。证明：若 \(AB-BA\) 是可逆矩阵，则 \(n\) 是 3 的倍数。
+
+\item[第 5 题] 五. 设 \(A,B\) 是 \(n\) 阶复矩阵。证明：若 \(AB=BA\)，那么存在 \(n\) 阶可逆复矩阵 \(P\)，使得 \(P^{-1}AP,P^{-1}BP\) 都是上三角矩阵。
+
+\item[第 6 题] （20 分）六.（20分）设方阵 \(A\) 的特征值全是 1。证明：对每个自然数 \(s\)，\(A^s\) 与 \(A\) 相似。
+
+\item[第 7 题] （20 分）七.（20分）设 \(f_1(x),f_2(x),\ldots,f_n(x)\) 为多项式（\(n\ge2\)），且满足
+\[
+x^{n-1}+x^{n-2}+\cdots+x+1\mid f_1(x^n)+xf_2(x^n)+\cdots+x^{n-1}f_n(x^n).
+\]
+证明：存在常数 \(c\)，使得 \((x-1)^n\mid\prod_{i=1}^n(f_i(x)-c)\)。
+
+\item[第 8 题] （15 分）八.（15分）设 \(f(x),g(x)\) 是数域 \(K\) 上互素的多项式，\(A\) 是数域 \(K\) 上的 \(n\) 阶矩阵。证明：\(f(A)g(A)=O\) 的充分必要条件是 \(\operatorname{rank}(f(A))+\operatorname{rank}(g(A))=n\)，其中 \(\operatorname{rank}\) 表示矩阵的秩。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）令 \(u=(a_1,\ldots,a_n)^T\)、\(v=(b_1,\ldots,b_n)^T\)，并令 \(\mathbf 1=(1,\ldots,1)^T\)。则 \(A=u\mathbf 1^T-\mathbf 1v^T\)，故 \(\operatorname{rank}(A)\le 2\)。因此，\(n\ge3\) 时 \(|A|=0\)。当 \(n=1\) 时，\(|A|=a_1-b_1\)；当 \(n=2\) 时，\(|A|=(a_1-b_1)(a_2-b_2)-(a_1-b_2)(a_2-b_1)=(a_1-a_2)(b_1-b_2)\)。
+
+
+（2）令 \(X=(x_1,\ldots,x_n)^T\)，\(S=\sum_{j=1}^n x_j\)，\(T=\sum_{j=1}^n b_jx_j\)。第 \(i\) 行对应的方程为 \(a_iS-T=0\)。由前两式相减及 \(a_1\ne a_2\)，得 \(S=0\)，再代入得 \(T=0\)。所以解空间为 \(\{X\in K^n:\sum_{j=1}^n x_j=0,\ \sum_{j=1}^n b_jx_j=0\}\)。因 \(b_1\ne b_2\)，这两个线性条件独立，故解空间维数为 \(n-2\)。
+
+令 \(x_k=t_k\ (k=3,\ldots,n)\)。由前两个坐标满足的两个条件，解得 \(x_1=\sum_{k=3}^n\frac{b_2-b_k}{b_1-b_2}t_k\)，\(x_2=\sum_{k=3}^n\frac{b_k-b_1}{b_1-b_2}t_k\)。因此，当 \(n\ge3\) 时，一组基为 \(\{(b_2-b_k)e_1+(b_k-b_1)e_2+(b_1-b_2)e_k: k=3,\ldots,n\}\)。这些向量满足两个条件，且各自在第 \(k\) 个坐标上的非零分量为 \(b_1-b_2\)，故线性无关。当 \(n=2\) 时，解空间为零空间，基为空集。
+
+\item[第 2 题] 设 \(A\) 的特征值按代数重数记为 \(\lambda_1,\ldots,\lambda_n\)。特征多项式的前两项系数给出：一阶主子式之和为 \(\sum_{i=1}^n\lambda_i=\operatorname{tr}A\)，二阶主子式之和为 \(\sum_{1\le i<j\le n}\lambda_i\lambda_j\)。由题设，两者均为零。于是
+\[
+0=\left(\sum_{i=1}^n\lambda_i\right)^2
+=\sum_{i=1}^n\lambda_i^2+2\sum_{i<j}\lambda_i\lambda_j
+=\sum_{i=1}^n\lambda_i^2.
+\]
+由于所有特征值均为实数，平方和为零推出 \(\lambda_1=\cdots=\lambda_n=0\)。因此 \(A\) 的特征多项式为 \(t^n\)。由 Cayley–Hamilton 定理，\(A^n=O\)。
+
+\item[第 3 题] 取一组实基，设 \(\mathcal{T}\) 在该基下的矩阵为实矩阵 \(A\)。由条件得 \(A^3+A=O\)，故任一复特征值 \(\lambda\) 满足
+\[
+\lambda(\lambda^2+1)=0,
+\]
+因此特征值只能是 \(0,i,-i\)。由于 \(A\) 为实矩阵，其特征多项式的系数为实数，所以 \(i\) 与 \(-i\) 的代数重数相同。矩阵的迹等于复特征值按代数重数之和；零特征值不贡献迹，而 \(i\) 与 \(-i\) 的贡献相互抵消。因此 \(\operatorname{tr}\mathcal{T}=\operatorname{tr}A=0\)。
+
+\item[第 4 题] 在复数域中取三次单位根 \(\omega=\frac{-1+\sqrt{3}i}{2}\)，则 \(\omega^2+\omega+1=0\) 且 \(\omega^3=1\)。将实矩阵视为复矩阵，令 \(C=AB-BA\)。由题设，
+\[
+\begin{aligned}
+(A+\omega B)(A+\omega^2B)
+&=A^2+B^2+\omega^2AB+\omega BA\\
+&=(1+\omega^2)AB+\omega BA\\
+&=-\omega(AB-BA)=-\omega C.
+\end{aligned}
+\]
+同理，
+\[
+(A+\omega^2B)(A+\omega B)=-\omega^2 C.
+\]
+由于 \(C\) 可逆，故 \(\det C\ne 0\)。分别对上述两个等式取行列式，并利用行列式的乘法性，得
+\[
+\det(A+\omega B)\det(A+\omega^2B)=(-\omega)^n\det C,
+\]
+\[
+\det(A+\omega^2B)\det(A+\omega B)=(-\omega^2)^n\det C.
+\]
+左端相等，消去非零的 \(\det C\)，可得 \((-\omega)^n=(-\omega^2)^n\)，从而 \((\omega^2)^n=1\)。因为 \(\omega^2\) 是本原三次单位根，故 \(3\mid n\)，即 \(n\) 是 3 的倍数。
+
+\item[第 5 题] 用维数归纳。\(n=1\) 时结论显然成立。设 \(n>1\)，并假设结论对维数 \(n-1\) 成立。由于复数域代数闭，\(A\) 有特征值 \(\lambda\)。令 \(E_\lambda=\ker(A-\lambda I)\)，则 \(E_\lambda\ne\{0\}\)。由 \(AB=BA\)，对任意 \(v\in E_\lambda\)，有 \(A(Bv)=B(Av)=\lambda Bv\)，故 \(Bv\in E_\lambda\)。因此 \(B\) 在 \(E_\lambda\) 上的限制是线性变换，且有特征向量：取非零 \(v\in E_\lambda\) 及 \(\mu\in\mathbb C\)，使 \(Bv=\mu v\)。于是 \(Av=\lambda v\)、\(Bv=\mu v\)，所以 \(L=\operatorname{span}\{v\}\) 同时是 \(A,B\) 的不变子空间。
+
+\(A,B\) 在商空间 \(\mathbb C^n/L\) 上诱导的变换仍然可交换。由归纳假设，可选取商空间的一组基，使两个诱导变换的矩阵均为上三角矩阵。将该基提升为 \(\mathbb C^n\) 中的向量，并将 \(v\) 置于首位，所得向量构成 \(\mathbb C^n\) 的一组基。在这组基下，\(A,B\) 的矩阵均为上三角矩阵：它们保持 \(L\)，且在商空间上的矩阵上三角。因此若 \(P\) 的列为这组基向量，则 \(P\) 可逆，且 \(P^{-1}AP,P^{-1}BP\) 都是上三角矩阵。
+
+\item[第 6 题] 在通常的特征零数域上，令 \(P^{-1}AP=\operatorname{diag}(J_{m_1}(1),\ldots,J_{m_r}(1))\)，其中 \(J_m(1)=I_m+N_m\)，且 \(N_m\) 是幂零 Jordan 块。对正整数 \(s\)，有
+\[
+J_m(1)^s=I_m+g_s(N_m),\qquad g_s(x)=(1+x)^s-1=xh_s(x),
+\]
+其中 \(h_s(0)=s\ne0\)，故 \(h_s(N_m)\) 可逆，且与 \(N_m\) 交换。于是对每个 \(k\ge1\)，
+\[
+g_s(N_m)^k=N_m^k h_s(N_m)^k,
+\]
+从而 \(\ker g_s(N_m)^k=\ker N_m^k\)。幂零矩阵的 Jordan 块大小由各次幂的核维数确定，因此 \(g_s(N_m)\) 与 \(N_m\) 有相同的 Jordan 块大小。故 \(J_m(1)^s\) 与 \(J_m(1)\) 相似。对所有 Jordan 块逐块应用此结论，可得 \(A^s\) 与 \(A\) 有相同的 Jordan 标准形，因而 \(A^s\sim A\)。这里按自然数为正整数理解；若将 \(0\) 也算作自然数，则 \(s=0\) 时命题一般不成立。
+
+\item[第 7 题] 设多项式的系数属于交换环 \(R\)，并令
+\[
+q(x)=1+x+\cdots+x^{n-1},\qquad F(x)=\sum_{i=1}^n x^{i-1}f_i(x^n).
+\]
+由 \(x^n-1=(x-1)q(x)\)，有 \(x^n\equiv1\pmod{q(x)}\)，从而
+\[
+F(x)\equiv \sum_{i=1}^n x^{i-1}f_i(1)\pmod{q(x)}.
+\]
+题设给出 \(q(x)\mid F(x)\)，故 \(q(x)\mid G(x)\)，其中 \(G(x)=\sum_{i=1}^n x^{i-1}f_i(1)\)，且 \(\deg G\le n-1=\deg q\)。因 \(q\) 首一，存在常数 \(c\in R\) 使 \(G(x)=c q(x)\)（若 \(G=0\)，取 \(c=0\)）。比较系数得 \(f_i(1)=c\) 对所有 \(i\) 成立。因此由因式定理，\(x-1\mid f_i(x)-c\) 对每个 \(i\) 成立，故
+\[
+(x-1)^n\mid\prod_{i=1}^n(f_i(x)-c).
+\]
+
+\item[第 8 题] 令 \(F=f(A)\)、\(G=g(A)\)。因 \(f,g\) 互素，存在 \(u,v\in K[x]\)，使得 \(u(x)f(x)+v(x)g(x)=1\)。代入 \(A\)，得 \(u(A)F+v(A)G=I\)。因此每个 \(y\in K^n\) 都可写为 \(y=u(A)Fy+v(A)Gy\)，故 \(K^n=\operatorname{Im}F+\operatorname{Im}G\)，从而 \(n\leq \operatorname{rank}F+\operatorname{rank}G\)。
+
+若 \(FG=O\)，则 \(\operatorname{Im}G\subseteq\ker F\)。反之，若 \(x\in\ker F\)，则由 Bézout 恒等式有 \(x=u(A)Fx+v(A)Gx=v(A)Gx\in\operatorname{Im}G\)（因为 \(v(A)\) 与 \(G\) 交换）。所以 \(\ker F=\operatorname{Im}G\)，于是 \(\operatorname{rank}F+\operatorname{rank}G=n\)。
+
+反过来，若 \(\operatorname{rank}F+\operatorname{rank}G=n\)，结合 \(K^n=\operatorname{Im}F+\operatorname{Im}G\) 及维数公式，得 \(\operatorname{Im}F\cap\operatorname{Im}G=\{0\}\)。由于 \(F,G\) 都是 \(A\) 的多项式，故 \(FG=GF\)。对任意 \(x\)，有 \(FGx\in\operatorname{Im}F\)，且 \(FGx=GFx\in\operatorname{Im}G\)，所以 \(FGx=0\)。因此 \(FG=O\)，结论得证。
+\end{description}
+\end{document}

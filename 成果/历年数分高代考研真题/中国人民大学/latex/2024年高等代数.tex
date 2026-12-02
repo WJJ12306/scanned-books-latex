@@ -1,0 +1,129 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （25 分）一、（25分）填空题。
+1.（5分）求行列式
+\[
+\begin{vmatrix}
+1&0&0&0&0\\
+2&3&0&0&0\\
+4&5&6&0&0\\
+7&8&9&1&-2\\
+10&11&12&3&4
+\end{vmatrix}=\underline{\qquad}.
+\]
+2.（10分）求行列式
+\[
+\begin{vmatrix}
+0&1&0&\cdots&0\\
+0&0&2&\cdots&0\\
+\vdots&\vdots&\vdots&&\vdots\\
+0&0&0&\cdots&n-1\\
+n&0&0&\cdots&0
+\end{vmatrix}=\underline{\qquad}.
+\]
+3.（10分）求行列式
+\[
+\begin{vmatrix}
+1&1&1&1\\
+a&b&c&d\\
+a^2&b^2&c^2&d^2\\
+a^4&b^4&c^4&d^4
+\end{vmatrix}=\underline{\qquad}.
+\]
+
+\item[第 2 题] （15 分）二、（15分）证明：设\(A\)是\(n\)阶矩阵，若有正整数\(k\)，使得\(\operatorname{rank}(A^k)=\operatorname{rank}(A^{k+1})\)，则
+\[
+\operatorname{rank}(A^k)=\operatorname{rank}(A^{k+j})\quad(j=1,2,3,\ldots).
+\]
+
+\item[第 3 题] （15 分）三、（15分）证明：秩为\(r\)的矩阵\(A\)可分解为\(A=CR\)，其中\(C,R\)分别为列、行满秩矩阵，秩均为\(r\)，且若有两种这样的分解\(A=CR=C_1R_1\)，则存在可逆矩阵\(P\)，使\(CP=C_1\)，\(P^{-1}R=R_1\)。
+
+\item[第 4 题] （15 分）四、（15分）证明Sylvester不等式：设\(A,C\)为\(m\times n,n\times q\)矩阵，则有
+\[
+\operatorname{rank}(A)+\operatorname{rank}(C)\leq\operatorname{rank}(AC)+n.
+\]
+
+\item[第 5 题] （25 分）五、（25分）设\(V\)是实数域\(\mathbb{R}\)上的向量空间，\(\alpha_1,\alpha_2,\ldots,\alpha_n\)是其一组基，于是由
+\[
+\phi(\alpha_i)=\alpha_{i+1}\quad(i=1,\ldots,n-1),\qquad \phi(\alpha_n)=0
+\]
+定义了一个\(V\)上的线性映射。
+1.（5分）写出\(\phi\)在\(\alpha_1,\alpha_2,\ldots,\alpha_n\)下的矩阵表示。
+2.（5分）证明：\(\phi^n=0\)，\(\phi^{n-1}\ne0\)。
+3.（10分）假设\(\psi\)是\(V\)上的线性映射，满足\(\psi^n=0\)，\(\psi^{n-1}\ne0\)，则存在\(V\)的一组基使得\(\psi\)的矩阵表示与\(\phi\)在第1问中的矩阵表示相同。
+4.（5分）证明：若\(n\)阶实方阵\(M,N\)满足\(M^n=N^n=O\)，\(M^{n-1}\ne O\ne N^{n-1}\)，则\(M\)与\(N\)相似。
+
+\item[第 6 题] （30 分）六、（30分）设向量空间\(V\)的线性变换\(\phi\)满足\(\phi^2=\phi\)，则称\(\phi\)为投影映射。证明：
+1.（5分）\(V\)中向量\(\beta\)属于\(\phi\)的像集当且仅当\(\phi(\beta)=\beta\)。
+2.（10分）\(V=\phi(V)\oplus\operatorname{Ker}(\phi)\)，且\(V\)中任何一个向量可以直和分解为\(\alpha=\phi(\alpha)+(\alpha-\phi(\alpha))\)。
+3.（10分）对任意直和分解\(V=V_1\oplus V_0\)，存在唯一的投影映射\(\psi\)，使得\(V_1=\psi(V)\)，\(V_0=\operatorname{Ker}(\psi)\)。
+4.（5分）每个投影映射都有矩阵表示
+\[
+\begin{pmatrix}I&O\\O&O\end{pmatrix}.
+\]
+
+\item[第 7 题] （25 分）七、（25分）设\(A\)是\(n\)阶复方阵，计算所有与\(A\)可交换的复方阵，并写出计算过程。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 按左上\(3\times3\)块和右下\(2\times2\)块作分块下三角矩阵，行列式为\((1\cdot3\cdot6)(1\cdot4-(-2)\cdot3)=180\)。
+
+2. 每行每列恰有一个非零元，对应置换\(1\mapsto2,2\mapsto3,\ldots,n-1\mapsto n,n\mapsto1\)，其符号为\((-1)^{n-1}\)，非零元乘积为\(n!\)。故行列式为\((-1)^{n-1}n!\)。
+
+3. 这是交错行列式。与指数为\(0,1,2,3\)的Vandermonde行列式相比，第四行指数由\(3\)变为\(4\)，故多出因子\(a+b+c+d\)。答案为\((a+b+c+d)(b-a)(c-a)(d-a)(c-b)(d-b)(d-c)\)。
+
+\item[第 2 题] 记\(U_j=\operatorname{Im}A^j\)。则\(U_{j+1}=A(\operatorname{Im}A^j)\subseteq\operatorname{Im}A^j=U_j\)，且\(\dim U_j=\operatorname{rank}(A^j)\)。由题设，\(\dim U_k=\dim U_{k+1}\)且\(U_{k+1}\subseteq U_k\)，故\(U_{k+1}=U_k\)。继续作用\(A\)，得到\(U_{k+2}=A(U_{k+1})=A(U_k)=U_{k+1}\)，递推得\(U_{k+j}=U_k\)（\(j=1,2,\ldots\)），因此\(\operatorname{rank}(A^{k+j})=\operatorname{rank}(A^k)\)。
+
+\item[第 3 题] 设\(A\)为\(m\times n\)矩阵，\(\operatorname{rank}(A)=r\)。从\(A\)中取\(r\)个线性无关的列向量组成\(m\times r\)矩阵\(C\)。这些列构成\(A\)的列空间的一组基，故存在\(r\times n\)矩阵\(R\)使\(A=CR\)。有\(\operatorname{rank}(C)=r\)，且\(r=\operatorname{rank}(A)\le\operatorname{rank}(R)\le r\)，故\(\operatorname{rank}(R)=r\)。
+
+再设\(A=CR=C_1R_1\)是两种这样的分解。\(C,C_1\)的列空间均为\(A\)的列空间，且二者的列都构成该空间的基，故存在可逆\(r\times r\)矩阵\(P\)使\(C_1=CP\)。代入等式得\(CR=CPR_1\)。由于\(C\)列满秩，可左乘其左逆消去\(C\)，得到\(R=PR_1\)，即\(R_1=P^{-1}R\)。因此\(CP=C_1\)，\(P^{-1}R=R_1\)。
+
+\item[第 4 题] 把\(C:\mathbb{R}^q\to\mathbb{R}^n\)、\(A:\mathbb{R}^n\to\mathbb{R}^m\)看成线性映射。令\(U=\operatorname{Im}C\subseteq\mathbb{R}^n\)，则\(\dim U=\operatorname{rank}(C)\)。将\(A\)限制在\(U\)上，其像为\(A(U)=\operatorname{Im}(AC)\)，故限制映射的秩为\(\operatorname{rank}(AC)\)。由秩零度定理，
+\[
+\operatorname{rank}(C)=\operatorname{rank}(AC)+\dim(U\cap\ker A).
+\]
+而\(\dim(U\cap\ker A)\leq\dim\ker A=n-\operatorname{rank}(A)\)。于是\(\operatorname{rank}(C)\leq\operatorname{rank}(AC)+n-\operatorname{rank}(A)\)，移项即得结论。
+
+\item[第 5 题] 1. 在基\(\alpha_1,\ldots,\alpha_n\)下，\(\phi(\alpha_i)=\alpha_{i+1}\)（\(i<n\)），而\(\phi(\alpha_n)=0\)，故矩阵为
+\[
+\begin{pmatrix}
+0&0&0&\cdots&0\\
+1&0&0&\cdots&0\\
+0&1&0&\cdots&0\\
+\vdots&\vdots&\ddots&\ddots&\vdots\\
+0&0&\cdots&1&0
+\end{pmatrix}.
+\]
+
+2. 对任意\(i\)，若\(i+k\le n\)，则\(\phi^k(\alpha_i)=\alpha_{i+k}\)；若\(i+k>n\)，则\(\phi^k(\alpha_i)=0\)。因此\(\phi^n=0\)，而\(\phi^{n-1}(\alpha_1)=\alpha_n\ne0\)，故\(\phi^{n-1}\ne0\)。
+
+3. 由\(\psi^{n-1}\ne0\)，存在\(\xi\in V\)使\(\psi^{n-1}\xi\ne0\)。向量\(\xi,\psi\xi,\ldots,\psi^{n-1}\xi\)线性无关：若\(c_0\xi+c_1\psi\xi+\cdots+c_{n-1}\psi^{n-1}\xi=0\)，依次作用\(\psi^{n-1},\psi^{n-2},\ldots\)，得\(c_0=\cdots=c_{n-1}=0\)。它们构成\(V\)的一组基。令\(\beta_1=\xi,\beta_2=\psi\xi,\ldots,\beta_n=\psi^{n-1}\xi\)，则\(\psi(\beta_i)=\beta_{i+1}\)（\(i<n\)），且\(\psi(\beta_n)=0\)，故矩阵表示与第1问相同。
+
+4. 将\(M,N\)分别视为线性变换。两者均满足\(T^n=0\)、\(T^{n-1}\ne0\)，由第3问均与同一个矩阵（第1问所示矩阵）相似，故\(M\)与\(N\)相似。
+
+\item[第 6 题] 1. 若\(\beta\in\phi(V)\)，则存在\(\alpha\in V\)使\(\beta=\phi(\alpha)\)，于是\(\phi(\beta)=\phi^2(\alpha)=\phi(\alpha)=\beta\)。反之，若\(\phi(\beta)=\beta\)，则\(\beta=\phi(\beta)\in\phi(V)\)。
+
+2. 任取\(\alpha\in V\)，有\(\alpha=\phi(\alpha)+(\alpha-\phi(\alpha))\)，其中\(\phi(\alpha)\in\phi(V)\)，且\(\phi(\alpha-\phi(\alpha))=\phi(\alpha)-\phi^2(\alpha)=0\)，故\(\alpha-\phi(\alpha)\in\ker\phi\)。因此\(V=\phi(V)+\ker\phi\)。若\(\gamma\in\phi(V)\cap\ker\phi\)，由第1问\(\phi(\gamma)=\gamma\)，又因\(\gamma\in\ker\phi\)，\(\phi(\gamma)=0\)，故\(\gamma=0\)。所以\(V=\phi(V)\oplus\ker\phi\)。
+
+3. 由给定直和分解，任意\(\alpha\in V\)唯一写成\(\alpha=\alpha_1+\alpha_0\)，其中\(\alpha_1\in V_1,\alpha_0\in V_0\)。定义\(\psi(\alpha)=\alpha_1\)。这是线性映射，且\(\psi^2=\psi\)，\(\psi(V)=V_1\)，\(\ker\psi=V_0\)。若另一投影映射具有相同的像与核，则对同一分解必将\(\alpha\)映为\(\alpha_1\)，故映射唯一。
+
+4. 取\(V_1=\phi(V)\)的一组基和\(V_0=\ker\phi\)的一组基，合并为\(V\)的一组基。在这组基下，\(\phi\)在\(\phi(V)\)上为恒等映射，在\(\ker\phi\)上为零映射，故矩阵表示为\(\begin{pmatrix}I&O\\O&O\end{pmatrix}\)。
+
+\item[第 7 题] 取可逆矩阵\(P\)使\(P^{-1}AP=J\)，其中\(J=\operatorname{diag}(J_{s_1}(\lambda_1),\ldots,J_{s_t}(\lambda_t))\)为\(A\)的 Jordan 标准形。令\(Y=P^{-1}XP\)，则\(AX=XA\)等价于\(JY=YJ\)，且\(X=PYP^{-1}\)。按 Jordan 块分块写\(Y=(Y_{ij})_{1\le i,j\le t}\)，其中\(Y_{ij}\)为\(s_i\times s_j\)矩阵。条件等价于\[J_{s_i}(\lambda_i)Y_{ij}=Y_{ij}J_{s_j}(\lambda_j),\qquad i,j=1,\ldots,t.\]若\(\lambda_i\ne\lambda_j\)，该方程只有零解，故\(Y_{ij}=0\)。若\(\lambda_i=\lambda_j=\lambda\)，写\(J_s(\lambda)=\lambda I_s+N_s\)，其中\(N_s\)的上副对角线元素为1，其余元素为0，则方程化为\(N_{s_i}Y_{ij}=Y_{ij}N_{s_j}\)。其解为矩形上三角 Toeplitz 型矩阵，由\(\min(s_i,s_j)\)个任意参数决定；可逐项解递推式\((Y_{ij})_{p+1,q}=(Y_{ij})_{p,q-1}\)，并配合越界元素为零的边界条件求得。当\(s_i=s_j=s\)时，\(Y_{ij}=c_0I_s+c_1N_s+\cdots+c_{s-1}N_s^{s-1}\)。因此所有与\(A\)可交换的矩阵，恰为按上述方程求出的各块\(Y_{ij}\)组成的\(Y\)经\(X=PYP^{-1}\)变换所得。计算时先求 Jordan 标准形及变换矩阵\(P\)，再对每对 Jordan 块求解上述分块方程，最后计算\(X=PYP^{-1}\)。
+\end{description}
+\end{document}

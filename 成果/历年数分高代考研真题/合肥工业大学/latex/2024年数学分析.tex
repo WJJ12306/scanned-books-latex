@@ -1,0 +1,73 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 合肥工业大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）（10分）求极限：\(\displaystyle \lim_{n\to\infty}n^2\left(3^{1/n}-3^{1/(n+1)}\right)\)。
+
+\item[第 2 题] （10 分）（10分）求极限：\(\displaystyle \lim_{x\to0}\frac{1}{x^4}\left[\ln(1+\sin^2x)-6\left(\sqrt[3]{2-\cos x}-1\right)\right]\)。
+
+\item[第 3 题] （10 分）（10分）判断级数 \(\displaystyle\sum_{n=2}^{\infty}(-1)^n\ln\left(1+\frac1n\right)\) 是否收敛；若收敛，判断是条件收敛还是绝对收敛。
+
+\item[第 4 题] （15 分）（15分）求极限：\(\displaystyle\lim_{n\to\infty}\frac{\ln n}{\ln(1^{2023}+2^{2023}+\cdots+n^{2023})}\)。
+
+\item[第 5 题] （15 分）（15分）设 \(f(x)\) 在 \([a,b]\) 上可积，且在 \(x=b\) 处连续，证明：\(\displaystyle\lim_{n\to+\infty}\frac{n+1}{(b-a)^{n+1}}\int_a^b(x-a)^n f(x)\,dx=f(b)\)。
+
+\item[第 6 题] （15 分）（15分）设函数 \(f(x)\) 在 \(( -\infty,+\infty)\) 上有界，且 \(f''(x)\ge0\)。证明：\(f(x)\) 为常值函数。
+
+\item[第 7 题] （15 分）（15分）求幂级数 \(\displaystyle\sum_{n=0}^{\infty}(n+2)(n+1)x^n\) 的收敛域及和函数。
+
+\item[第 8 题] （15 分）（15分）证明：\(\displaystyle F(x)=\int_1^{+\infty}\frac{y\sin(xy)}{1+y^2}\,dy\) 在 \((0,+\infty)\) 上连续。
+
+\item[第 9 题] （15 分）（15分）设有方程 \(\cos(x+y)+e^{y+x^2}-x^3y^3=2\)。（1）证明：在点 \((0,0)\) 的某邻域内能确定唯一的隐函数 \(y=f(x)\)。（2）判断在 \((0,0)\) 的某邻域内能否确定隐函数 \(x=f(y)\)，并说明理由。
+
+\item[第 10 题] （15 分）（15分）已知
+\[f(x,y)=\begin{cases}xy\dfrac{x^2-y^2}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\]
+证明：\(f(x,y)\) 在 \((0,0)\) 处连续，并计算 \(f_x(0,0)\) 和 \(f_{xy}(0,0)\)。
+
+\item[第 11 题] （15 分）（15分）求曲面积分
+\[\iint_S x\,dy\,dz+y\,dz\,dx+\left[(z+1)^2+e^{-(x^2+y^2)}\right]dx\,dy,\]
+其中 \(S\) 为 \(z=1-x^2-y^2\)（\(0\le z\le1\)），方向取下侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(\phi(t)=3^t\)。由拉格朗日中值定理，存在 \(\xi_n\in(1/(n+1),1/n)\)，使得 \(3^{1/n}-3^{1/(n+1)}=\phi'(\xi_n)(1/n-1/(n+1))\)。因 \(\xi_n\to0\)，故 \(\phi'(\xi_n)\to\ln3\)，且 \(n^2/[n(n+1)]\to1\)。因此极限为 \(\ln3\)。
+
+\item[第 2 题] 展开得 \(\ln(1+\sin^2x)=x^2-\frac56x^4+O(x^6)\)，且 \(\sqrt[3]{2-\cos x}=1+\frac{x^2}{6}-\frac{x^4}{24}+O(x^6)\)。故括号内为 \(-\frac{7}{12}x^4+O(x^6)\)，极限为 \(-\frac{7}{12}\)。
+
+\item[第 3 题] 令 \(a_n=\ln(1+1/n)\)，则 \(a_n>0\)、单调递减且趋于0，故由 Leibniz 判别法原级数收敛。另一方面，\(\sum_{n=2}^N\ln(1+1/n)=\ln((N+1)/2)\to+\infty\)，所以不绝对收敛，原级数条件收敛。
+
+\item[第 4 题] 令 \(S_n=\sum_{k=1}^n k^{2023}\)。由幂和渐近公式（或 Riemann 和），\(S_n\sim n^{2024}/2024\)，故 \(\ln S_n=2024\ln n-\ln2024+o(1)\)。因此极限为 \(1/2024\)。
+
+\item[第 5 题] 令 \(x=a+(b-a)t\)，并设 \(F(t)=f(a+(b-a)t)\)。左侧变为 \((n+1)\int_0^1t^nF(t)\,dt\)。因 \(F\) 可积而有界，且在 \(t=1\) 连续，取 \(|F(t)|\le M\)。给定 \(\varepsilon>0\)，取 \(\delta\in(0,1)\)，使得 \(1-\delta<t\le1\) 时 \(|F(t)-F(1)|<\varepsilon\)。于是
+\[\left|(n+1)\int_0^1t^nF(t)\,dt-F(1)\right|\le 2M(1-\delta)^{n+1}+\varepsilon.\]
+令 \(n\to\infty\)，再令 \(\varepsilon\) 任意趋小，得极限为 \(F(1)=f(b)\)。
+
+\item[第 6 题] 由 \(f''(x)\ge0\)，\(f'(x)\) 单调递增。若存在 \(x_0\) 使 \(f'(x_0)>0\)，则对 \(x\ge x_0\)，由中值定理（或积分形式）有 \(f(x)\ge f(x_0)+f'(x_0)(x-x_0)\to+\infty\)，与有界矛盾。若存在 \(x_0\) 使 \(f'(x_0)<0\)，则对 \(x\le x_0\)，\(f'(x)\le f'(x_0)<0\)，从而 \(f(x)\to+\infty\)（\(x\to-\infty\)），亦矛盾。因此处处 \(f'(x)=0\)，故 \(f\) 为常值函数。
+
+\item[第 7 题] 由根值判别，收敛半径为 \(R=1\)。当 \(x=1\) 或 \(x=-1\) 时通项不趋于0，故收敛域为 \((-1,1)\)。又 \(\sum_{n=0}^{\infty}x^{n+2}=x^2/(1-x)\)（\(|x|<1\)），两次求导得 \(\sum_{n=0}^{\infty}(n+2)(n+1)x^n=(x^2/(1-x))''=2/(1-x)^3\)。
+
+\item[第 8 题] 任取闭区间 \([\alpha,\beta]\subset(0,+\infty)\)。令 \(a(y)=y/(1+y^2)\)，其在 \(y\ge1\) 单调递减并趋于0。对任意 \(B>A\)，\(\left|\int_A^B\sin(xy)\,dy\right|\le2/\alpha\)（\(x\in[\alpha,\beta]\)）；由 Dirichlet 判别法的一致形式，\(\int_1^{+\infty}a(y)\sin(xy)\,dy\) 在 \([\alpha,\beta]\) 上一致收敛。有限截断积分关于 \(x\) 连续，故其一致极限 \(F\) 在该区间连续。任意 \(x_0>0\) 均包含在这样的闭区间内，因此 \(F\) 在 \((0,+\infty)\) 上连续。
+
+\item[第 9 题] 令 \(\Phi(x,y)=\cos(x+y)+e^{y+x^2}-x^3y^3-2\)。有 \(\Phi(0,0)=0\)，\(\Phi_y(0,0)=1\ne0\)，故由隐函数定理，邻域内存在唯一 \(C^1\) 隐函数 \(y=f(x)\)。又 \(\Phi_x(0,0)=0\)，所以 \(f'(0)=0\)。由二阶求导关系，\(f''(0)=-\Phi_{xx}(0,0)/\Phi_y(0,0)=-1\)，从而 \(f(x)=-x^2/2+o(x^2)\)。故充分靠近0的非零 \(x\) 有 \(f(x)<0\)；在原点邻域内方程解均在该唯一曲线上，因此正的 \(y\) 值附近没有对应解，不能在原点邻域确定 \(x=f(y)\)。
+
+\item[第 10 题] 因 \(\left|\frac{x^2-y^2}{x^2+y^2}\right|\le1\)，有 \(|f(x,y)|\le|xy|\le(x^2+y^2)/2\to0\)，故在原点连续。由定义 \(f_x(0,0)=0\)。当 \(y\ne0\) 时，\(f(0,y)=0\)，且
+\[f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}h=\lim_{h\to0}y\frac{h^2-y^2}{h^2+y^2}=-y.\]
+因此 \(f_{xy}(0,0)=\lim_{y\to0}[f_x(0,y)-f_x(0,0)]/y=-1\)。
+
+\item[第 11 题] 将积分视作向量场 \(\mathbf F=(x,y,(z+1)^2+e^{-(x^2+y^2)})\) 穿过曲面下侧的通量。参数化 \(\mathbf X(r,\theta)=(r\cos\theta,r\sin\theta,1-r^2)\)，其中 \(0\le r\le1\)、\(0\le\theta\le2\pi\)。取下侧法向量 \(\mathbf X_\theta\times\mathbf X_r=(-2r^2\cos\theta,-2r^2\sin\theta,-r)\)。于是
+\[I=2\pi\int_0^1(-4r+2r^3-r^5-re^{-r^2})\,dr=2\pi\left(-\frac{13}{6}+\frac{1}{2e}\right)=\frac{\pi}{e}-\frac{13\pi}{3}.\]
+\end{description}
+\end{document}

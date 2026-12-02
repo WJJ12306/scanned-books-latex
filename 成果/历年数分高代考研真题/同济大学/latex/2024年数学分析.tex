@@ -1,0 +1,127 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 同济大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 证明：存在可微函数 \(f(x)\)，满足 \(\lim_{x\to+\infty}f'(x)=+\infty\)，且 \(\lim_{n\to\infty}\sum_{k\in F_n}\frac{1}{\sqrt{k}}\) 存在，其中 \(F_n=[f(n),f(n+1)]\cap\mathbb Z^+\)。
+
+\item[第 2 题] 证明：在 \(x_0\) 的去心左邻域内，\(\lim_{x\to x_0^-}f(x)\) 存在的充要条件为：对任意严格单调递增数列 \(\{x_n\}\) 满足 \(x_n\to x_0\)，都有 \(\lim_{n\to\infty}f(x_n)\) 存在。
+
+\item[第 3 题] 设 \(f(x)\) 在 \([a,b]\) 上上半连续，证明：(1) \(f(x)\) 在 \([a,b]\) 上有上界。(2) \(f(x)\) 在 \([a,b]\) 上可取到上确界。
+
+\item[第 4 题] 函数 \(f(x)\) 在 \([0,+\infty)\) 上二阶可微。证明：若 \(f\) 与 \(f''\) 在 \([0,+\infty)\) 上有界，则 \(f'\) 在 \([0,+\infty)\) 上有界。
+
+\item[第 5 题] 写出 \(\tan x\) 在 \(x=0\) 处 Taylor 展开的前三个非零项，并写出收敛半径。
+
+\item[第 6 题] 判断广义二重积分 \(\displaystyle\iint_{\mathbb R^2}\frac{dx\,dy}{(1+|x|^{1/2})(1+|y|^2)}\) 的敛散性。
+
+\item[第 7 题] 若 \(f(x)\) 有界，且对任意 \(\varepsilon\in(0,1)\)，\(f(x)\) 在 \([\varepsilon,1]\) 上 Riemann 可积，证明：\(f(x)\) 在 \([0,1]\) 上 Riemann 可积。
+
+\item[第 8 题] 若 \(f:\mathbb R^2\to\mathbb R^2\) 为 \(C^1\) 映射，且其 Jacobi 行列式处处不为零，证明：\(f\) 为开映射。
+
+\item[第 9 题] 设函数列 \(f_n(x)=n^\alpha x e^{-nx}\)。求当 \(\alpha\) 取何值时，有：(1) \(\{f_n(x)\}\) 在 \([0,1]\) 上一致收敛。(2) \(\{\frac{d}{dx}f_n(x)\}\) 在 \([0,1]\) 上一致收敛。(3) \(\displaystyle\int_0^1\lim_{n\to\infty}f_n(x)\,dx=\lim_{n\to\infty}\int_0^1f_n(x)\,dx\)。(4) \(\displaystyle\frac{d}{dx}\lim_{n\to\infty}f_n(x)=\lim_{n\to\infty}\frac{d}{dx}f_n(x)\)。
+
+\item[第 10 题] 解答如下问题：(1) 设 \(I=\displaystyle\int_L P\,dx+Q\,dy+R\,dz\)。证明：\(|I|\leq Ms\)，其中 \(M=\displaystyle\max_{(x,y,z)\in L}\sqrt{P^2(x,y,z)+Q^2(x,y,z)+R^2(x,y,z)}\)，\(s\) 为 \(L\) 的弧长。(2) 求 \(\displaystyle\int_L(y-z)\,dx+(z-x)\,dy+(x-y)\,dz\)，其中 \(L\) 为 \(y=\tan\alpha\cdot x\) 与 \(x^2+y^2+z^2=1\) 的交线，\(\alpha\in(0,\pi/2)\)。\(L\) 的方向从 \(x\) 轴正向看为逆时针方向。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 取 \(f(x)=x^2\)，则 \(f'(x)=2x\to+\infty\ (x\to+\infty)\)。对正整数 \(n\)，有 \(F_n=\{n^2,n^2+1,\ldots,(n+1)^2\}\)。令 \(g(x)=x^{-1/2}\)，它在 \((0,+\infty)\) 上单调递减。由递减函数的积分估计，对整数 \(a\le b\)，\[\int_a^{b+1}g(x)\,dx\leq\sum_{k=a}^b g(k)\leq g(a)+\int_a^b g(x)\,dx.\] 取 \(a=n^2\)、\(b=(n+1)^2\)，得到\[2\bigl(\sqrt{(n+1)^2+1}-n\bigr)\leq\sum_{k\in F_n}\frac1{\sqrt{k}}\leq\frac1n+2.\]左右两端均趋于 \(2\)，故由夹逼定理，\(\displaystyle\lim_{n\to\infty}\sum_{k\in F_n}\frac1{\sqrt{k}}=2\)。因此所求函数存在。
+
+\item[第 2 题] 必要性：若 \(\lim_{x\to x_0^-}f(x)=A\)，则对任意趋于 \(x_0\) 的严格递增数列 \(x_n\)，其项从某一项起均落在 \(x_0\) 的左邻域内，且 \(x_n<x_0\)。由左极限定义，\(f(x_n)\to A\)，故函数值数列收敛。
+
+充分性：假设对每个趋于 \(x_0\) 的严格递增数列，函数值数列都收敛。先证这些函数值数列的极限相同。任取两列 \(x_n\uparrow x_0\)、\(y_n\uparrow x_0\)，设 \(f(x_n)\to A\)、\(f(y_n)\to B\)。将两列的项合并、去重并按递增次序排列，得到一列严格递增且趋于 \(x_0\) 的数列 \(z_n\)。两列原数列各自都是 \(z_n\) 的子列，因此 \(f(z_n)\) 的子列分别趋于 \(A\) 与 \(B\)。而 \(f(z_n)\) 收敛，故其所有子列极限相同，得到 \(A=B\)。记所有这类函数值数列的共同极限为 \(A\)。
+
+下面证明 \(\lim_{x\to x_0^-}f(x)=A\)。若不成立，则存在 \(\varepsilon_0>0\)，使得对任意 \(\delta>0\)，都存在 \(x\in(x_0-\delta,x_0)\) 满足 \(|f(x)-A|\geq\varepsilon_0\)。递归选取这样的 \(x_n\)：令 \(x_1\) 对应于某个 \(\delta_1<1\)；取定 \(x_{n-1}\) 后，令 \(0<\delta_n<\min\{1/n,x_0-x_{n-1}\}\)，再取对应的 \(x_n\)。于是 \(x_{n-1}<x_n<x_0\)，且 \(x_0-1/n<x_n\)，所以 \(x_n\uparrow x_0\)。按假设，\(f(x_n)\) 收敛；由前面已证的共同极限性质，它必趋于 \(A\)，这与每项都满足 \(|f(x_n)-A|\geq\varepsilon_0\) 矛盾。因此左极限存在且等于 \(A\)。
+
+\item[第 3 题] 上半连续的定义是：对任意 \(x_0\in[a,b]\) 和任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得当 \(x\in[a,b]\) 且 \(|x-x_0|<\delta\) 时，\(f(x)<f(x_0)+\varepsilon\)。
+
+
+(1) 对每个 \(x_0\in[a,b]\)，取 \(\varepsilon=1\)。存在相对邻域 \(U_{x_0}\)，使得对其中所有 \(x\)，有 \(f(x)<f(x_0)+1\)。这些邻域覆盖紧区间 \([a,b]\)，故有有限子覆盖 \(U_{x_1},\ldots,U_{x_m}\)。令
+\[
+M=\max_{1\le j\le m}\{f(x_j)+1\}.
+\]
+对任意 \(x\in[a,b]\)，可取某个 \(j\) 使 \(x\in U_{x_j}\)，于是 \(f(x)<f(x_j)+1\le M\)。因此 \(f\) 在 \([a,b]\) 上有上界。
+
+
+(2) 令 \(S=\sup_{x\in[a,b]}f(x)\)，由 (1) 知 \(S<+\infty\)。由上确界定义，取 \(x_n\in[a,b]\) 使得 \(f(x_n)>S-1/n\)。由区间紧致性，存在子列 \(x_{n_k}\to x^*\in[a,b]\)。上半连续性给出
+\[
+\limsup_{k\to\infty}f(x_{n_k})\le f(x^*).
+\]
+另一方面，\(f(x_{n_k})>S-1/n_k\)，且 \(n_k\to\infty\)，故 \(\limsup_{k\to\infty}f(x_{n_k})\ge S\)。于是 \(f(x^*)\ge S\)。又因 \(S\) 是上确界，\(f(x^*)\le S\)，从而 \(f(x^*)=S\)。因此 \(f\) 在 \([a,b]\) 上取到上确界。
+
+\item[第 4 题] 设 \(|f(x)|\le M\)、\(|f''(x)|\le N\)（\(x\ge0\)）。任取 \(x\ge0\)，由 Taylor 定理的 Lagrange 余项，存在 \(\xi_x\in(x,x+1)\)，使得
+\[
+f(x+1)=f(x)+f'(x)+\frac12 f''(\xi_x).
+\]
+因此
+\[
+|f'(x)|\le |f(x+1)|+|f(x)|+\frac12|f''(\xi_x)|\le 2M+\frac N2.
+\]
+此上界与 \(x\) 无关，故 \(f'\) 在 \([0,+\infty)\) 上有界。
+
+\item[第 5 题] 由于 \(\tan x\) 在 \(0\) 附近解析且为奇函数，设
+\[
+\tan x=a_1x+a_3x^3+a_5x^5+O(x^7).
+\]
+利用 \((\tan x)'=1+\tan^2x\)，比较两边同次幂系数：
+\[
+a_1+3a_3x^2+5a_5x^4+O(x^6)
+=1+a_1^2x^2+2a_1a_3x^4+O(x^6).
+\]
+于是 \(a_1=1\)，\(3a_3=a_1^2=1\)，\(5a_5=2a_1a_3=\frac23\)，从而 \(a_3=\frac13\)、\(a_5=\frac{2}{15}\)。因此前三个非零项为
+\[
+\tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+O(x^7).
+\]
+\(\tan z=\sin z/\cos z\) 的极点是 \(\cos z=0\) 的点，离原点最近的是 \(z=\pm\frac\pi2\)。故其在 \(0\) 处 Taylor 级数的收敛半径为 \(\frac\pi2\)。
+
+\item[第 6 题] 被积函数非负且可分离为 \(f(x)g(y)\)，其中 \(f(x)=\frac1{1+|x|^{1/2}}\)、\(g(y)=\frac1{1+y^2}\)。由 Tonelli 定理，二重积分等于两个一维积分的乘积（按扩展实数理解）。其中
+\[
+\int_{-\infty}^{\infty}g(y)\,dy=\pi<\infty,
+\]
+而
+\[
+\int_{-\infty}^{\infty}f(x)\,dx=2\int_0^{\infty}\frac{dx}{1+\sqrt{x}}=4\int_0^{\infty}\frac{u}{1+u}\,du=+\infty,
+\]
+这里令 \(u=\sqrt{x}\)。因此原广义二重积分发散，且其值为 \(+\infty\)。
+
+\item[第 7 题] 设 \(|f(x)|\le M\)（\(0\le x\le1\)）。若 \(M=0\)，则 \(f\equiv0\)，结论成立。以下设 \(M>0\)。任取 \(\eta>0\)，取 \(\delta\in(0,1)\)，使得 \(2M\delta<\eta/2\)。由题设，\(f\) 在 \([\delta,1]\) 上 Riemann 可积，故存在该区间的分割 \(P_1\)，使得其上、下和之差小于 \(\eta/2\)。将 \([0,\delta]\) 加入分割，得到 \([0,1]\) 的分割 \(P=\{0,\delta\}\cup P_1\)。在 \([0,\delta]\) 上，\(f\) 的振幅不超过 \(2M\)，故该段对上、下和之差的贡献不超过 \(2M\delta<\eta/2\)。因此 \(U(f,P)-L(f,P)<\eta\)。由 Darboux 判别准则，\(f\) 在 \([0,1]\) 上 Riemann 可积。
+
+\item[第 8 题] 设 \(G\subset\mathbb R^2\) 为任意开集。任取 \(q\in f(G)\)，则有 \(p\in G\) 使得 \(q=f(p)\)。由于 \(G\) 开，可取包含 \(p\) 的开邻域 \(W\subset G\)。又因 \(\det Df(p)\ne0\)，由反函数定理（将 \(f\) 限制在 \(W\) 上），存在 \(p\) 的开邻域 \(U\subset W\) 和 \(q\) 的开邻域 \(V\)，使得 \(f:U\to V\) 为 \(C^1\) 微分同胚。因此 \(q\in V=f(U)\subset f(G)\)，故 \(q\) 是 \(f(G)\) 的内点。由于 \(q\) 任意，\(f(G)\) 为开集，故 \(f\) 是开映射。
+
+\item[第 9 题] 对任意实数 \(\alpha\)，当 \(x>0\) 时指数衰减快于任意幂次，故 \(f_n(x)\to0\)；且 \(f_n(0)=0\)。因此点态极限为零函数。
+
+
+(1) 函数 \(xe^{-nx}\) 在 \([0,1]\) 上于 \(x=1/n\) 取最大值 \(1/(ne)\)，于是
+\[\|f_n\|_\infty=\frac{n^{\alpha-1}}{e}.\]
+故一致收敛当且仅当 \(\alpha<1\)。
+
+
+(2) 有
+\[f_n'(x)=n^\alpha e^{-nx}(1-nx).\]
+令 \(t=nx\)，则 \(0\le t\le n\)，且 \(e^{-t}|1-t|\le1\)，在 \(t=0\) 取等号。因此 \(\|f_n'\|_\infty=n^\alpha\)。当 \(\alpha<0\) 时导数列一致收敛到零。若 \(\alpha=0\)，导数列的点态极限在 \(x=0\) 为 1、在 \(x>0\) 为 0，不连续；连续函数列的一致极限必须连续，故不一致收敛。若 \(\alpha>0\)，则 \(f_n'(0)=n^\alpha\) 不收敛。因此当且仅当 \(\alpha<0\) 一致收敛。
+
+
+(3) 由变量代换 \(t=nx\)，
+\[\int_0^1 f_n(x)\,dx=n^{\alpha-2}\int_0^n te^{-t}\,dt=n^{\alpha-2}\bigl(1-(n+1)e^{-n}\bigr).\]
+该积分趋于零当且仅当 \(\alpha<2\)。左端为零，故等式当且仅当 \(\alpha<2\) 成立。
+
+
+(4) 点态极限函数为零，其导数处处为零。对 \(x>0\)，有 \(f_n'(x)\to0\)；在 \(x=0\)，有 \(f_n'(0)=n^\alpha\)，其趋于零当且仅当 \(\alpha<0\)。所以等式在整个区间上成立当且仅当 \(\alpha<0\)。
+
+\item[第 10 题] (1) 以弧长参数 \(u\in[0,s]\) 表示 \(L\) 为 \(\mathbf r(u)\)，则 \(|\mathbf r'(u)|=1\)。令 \(\mathbf F=(P,Q,R)\)，于是 \(I=\int_0^s\mathbf F(\mathbf r(u))\cdot\mathbf r'(u)\,du\)。由 Cauchy–Schwarz 不等式及 \(|\mathbf F(\mathbf r(u))|\le M\)，有 \(|I|\le\int_0^s|\mathbf F(\mathbf r(u))|\,|\mathbf r'(u)|\,du\le Ms\)。
+
+(2) 令 \(\mathbf F=(y-z,z-x,x-y)\)，则 \(\nabla\times\mathbf F=(-2,-2,-2)\)。设 \(\mathbf u=(\cos\alpha,\sin\alpha,0)\)、\(\mathbf k=(0,0,1)\)，交线可参数化为 \(\mathbf r(t)=\mathbf u\cos t+\mathbf k\sin t\)，\(0\le t\le2\pi\)。与给定的从 \(x\) 轴正向看为逆时针的方向相符的单位法向量为 \(\mathbf n=\mathbf u\times\mathbf k=(\sin\alpha,-\cos\alpha,0)\)。由 Stokes 公式，对该平面内的单位圆盘 \(D\) 有 \(\int_L\mathbf F\cdot d\mathbf r=\iint_D(\nabla\times\mathbf F)\cdot\mathbf n\,dS=\pi(-2,-2,-2)\cdot(\sin\alpha,-\cos\alpha,0)=2\pi(\cos\alpha-\sin\alpha)\)。因此所求积分为 \(\boxed{2\pi(\cos\alpha-\sin\alpha)}\)。
+\end{description}
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京交通大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 \(a_1,b_1\) 为正实数，且 \(a_1>b_1\)，满足
+\[
+a_{n+1}=\frac{a_n+b_n}{2},\qquad b_{n+1}=\sqrt{a_nb_n}\quad(n=1,2,\ldots).
+\]
+证明：\(\lim_{n\to\infty}a_n\) 与 \(\lim_{n\to\infty}b_n\) 存在且相等。
+
+\item[第 2 题] 设 \(f(x)\) 在区间 \(I\) 上二阶可导，\(x_0\in I\) 为 \(f(x)\) 的极小值点，且 \(f(x)\) 为 \(I\) 上严格凸函数。证明：\(f(x)\) 在 \(I\) 上仅有一个极小值点。
+
+\item[第 3 题] 设 \(f(x)\) 是 \(( -\infty,+\infty)\) 上的连续周期函数，周期为 \(p>0\)。证明：\[\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,dt=\frac1p\int_0^p f(t)\,dt.\]
+
+\item[第 4 题] 求不定积分：\[\int\sin^4 x\,dx,\qquad \int\frac{x-5}{x^2-3x+4}\,dx.\]
+
+\item[第 5 题] 设 \(f(x,y)=|x-y|\varphi(x,y)\)，其中 \(\varphi(x,y)\) 在 \((0,0)\) 的某邻域内连续。
+（1）\(\varphi(x,y)\) 满足什么条件时，\(f_x(0,0),f_y(0,0)\) 存在？
+（2）\(\varphi(x,y)\) 满足什么条件时，\(f(x,y)\) 在 \((0,0)\) 处可微？
+
+\item[第 6 题] 求过点 \((2,1,3)\) 的平面，使得其与 \(x\) 轴、\(y\) 轴、\(z\) 轴围成的区域体积最小。
+
+\item[第 7 题] 求曲面 \(z=\sqrt{3(x^2+y^2)}\) 与平面 \(x+y+z=2\) 所围立体的表面积。
+
+\item[第 8 题] 设 \(S\) 为分片光滑封闭曲面，且原点不在 \(S\) 上，\(\mathbf n\) 为 \(S\) 的单位外法向量，\(\mathbf r=(x,y,z)\)。证明：\[\iint_S\frac{\cos(\mathbf n,\mathbf r)}{|\mathbf r|^2}\,dS=\begin{cases}0,&S\text{ 所围区域不包含原点},\\4\pi,&S\text{ 所围区域包含原点}\text{。}\end{cases}\]
+
+\item[第 9 题] 设函数列 \(\{f_n(x)\}\) 在 \([a,b]\) 上有连续导函数，且 \(\{f_n(x)\}\) 在 \([a,b]\) 上收敛于 \(f(x)\)，\(\{f'_n(x)\}\) 在 \([a,b]\) 上一致收敛于 \(g(x)\)。证明：\(f(x)\) 在 \([a,b]\) 上处处可导，且 \(f'(x)=g(x)\)。
+
+\item[第 10 题] 求 \(\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{(1+a)^n}\)，其中 \(a>0\)。
+
+\item[第 11 题] 设 \(\{f_n(x)\}\) 一致收敛于 \(f(x)\)，且每个 \(f_n(x)\) 都有界。证明：\(\{f_n(x)\}\) 在定义域中一致有界。
+
+\item[第 12 题] 证明级数 \(\displaystyle\sum_{n=1}^{\infty}ne^{-nx}\) 在 \((0,+\infty)\) 上不一致收敛，但其和函数在 \((0,+\infty)\) 上连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(a_1>b_1>0\) 出发，若 \(a_n\ge b_n>0\)，则由算术平均—几何平均不等式，
+\[
+a_{n+1}=\frac{a_n+b_n}{2}\ge \sqrt{a_nb_n}=b_{n+1}>0.
+\]
+故归纳可知对所有 \(n\ge1\)，有 \(a_n\ge b_n>0\)。于是
+\[
+a_{n+1}=\frac{a_n+b_n}{2}\le a_n,
+\qquad
+b_{n+1}=\sqrt{a_nb_n}\ge b_n.
+\]
+因此 \(\{a_n\}\) 单调递减且以下界 \(b_1\) 有界，\(\{b_n\}\) 单调递增且以上界 \(a_1\) 有界，二者均收敛。设其极限分别为 \(A\) 和 \(B\)。由 \(b_n\le a_n\) 得 \(B\le A\)。对递推式取极限，得到
+\[
+A=\frac{A+B}{2},
+\]
+故 \(A=B\)。因此两极限存在且相等。
+
+\item[第 2 题] 设 \(m=f(x_0)\)，由于 \(x_0\) 是极小值点，\(m\) 是 \(f\) 在 \(I\) 上的最小值。反设存在另一个极小值点 \(x_1\ne x_0\)，则 \(f(x_1)=f(x_0)=m\)。因 \(I\) 是区间，\(x_*=(x_0+x_1)/2\in I\)。由严格凸性，\[f(x_*)<\frac{f(x_0)+f(x_1)}2=m.\]这与 \(m\) 是最小值矛盾。因此不存在不同于 \(x_0\) 的极小值点，故 \(x_0\) 是 \(f\) 在 \(I\) 上唯一的极小值点。
+
+\item[第 3 题] 令 \(A=\int_0^p f(t)\,dt\)。对任意 \(x>0\)，取 \(m=\lfloor x/p\rfloor\)，并令 \(r=x-mp\)，则 \(0\le r<p\)。由周期性，
+\[
+\int_0^x f(t)\,dt=mA+\int_{mp}^{mp+r}f(t)\,dt=mA+\int_0^r f(t)\,dt.
+\]
+由于 \(f\) 在 \([0,p]\) 上连续，存在常数 \(M\ge0\) 使得 \(|f(t)|\le M\)，故 \(\left|\int_0^r f(t)\,dt\right|\le Mp\)。又因 \(m=(x-r)/p\) 且 \(0\le r<p\)，有
+\[
+\frac{m}{x}=\frac1p-\frac{r}{px}\longrightarrow\frac1p\qquad(x\to+\infty).
+\]
+因此
+\[
+\frac1x\int_0^x f(t)\,dt=\frac{mA}{x}+\frac1x\int_0^r f(t)\,dt\longrightarrow\frac Ap=\frac1p\int_0^p f(t)\,dt,
+\]
+得证。
+
+\item[第 4 题] 由\(\sin^2x=\frac{1-\cos2x}{2}\)，得\[\sin^4x=\left(\frac{1-\cos2x}{2}\right)^2=\frac38-\frac12\cos2x+\frac18\cos4x.\]因此\[\int\sin^4x\,dx=\frac{3x}{8}-\frac{\sin2x}{4}+\frac{\sin4x}{32}+C.\]
+令\(D=x^2-3x+4\)，则\(D'=2x-3\)，且\(x-5=\frac12(2x-3)-\frac72\)。配方得\[D=\left(x-\frac32\right)^2+\frac74,\qquad \int\frac{dx}{D}=\frac2{\sqrt7}\arctan\frac{2x-3}{\sqrt7}.\]故\[\int\frac{x-5}{x^2-3x+4}\,dx=\frac12\ln(x^2-3x+4)-\sqrt7\arctan\frac{2x-3}{\sqrt7}+C.\]
+
+\item[第 5 题] 由于 \(f(0,0)=0\)，按偏导数定义，
+\[
+\frac{f(h,0)-f(0,0)}{h}=\frac{|h|}{h}\varphi(h,0).
+\]
+当 \(h\to0^+\) 和 \(h\to0^-\) 时，该式分别趋于 \(\varphi(0,0)\) 和 \(-\varphi(0,0)\)。故 \(f_x(0,0)\) 存在当且仅当 \(\varphi(0,0)=0\)，此时 \(f_x(0,0)=0\)。同理，
+\[
+\frac{f(0,k)-f(0,0)}{k}=\frac{|k|}{k}\varphi(0,k),
+\]
+所以 \(f_y(0,0)\) 存在当且仅当 \(\varphi(0,0)=0\)，此时 \(f_y(0,0)=0\)。因此两偏导数同时存在的充要条件是 \(\varphi(0,0)=0\)。
+
+若 \(f\) 在原点可微，则其偏导数存在，因而必有 \(\varphi(0,0)=0\)。反之，若 \(\varphi(0,0)=0\)，由连续性知 \(\varphi(x,y)\to0\)。又有 \(|x-y|\le\sqrt{2}\sqrt{x^2+y^2}\)，于是
+\[
+\frac{|f(x,y)-f(0,0)|}{\sqrt{x^2+y^2}}
+=\frac{|x-y|\,|\varphi(x,y)|}{\sqrt{x^2+y^2}}
+\le\sqrt{2}|\varphi(x,y)|\longrightarrow0.
+\]
+故 \(f\) 在原点可微，且微分为零。因此可微的充要条件也为 \(\varphi(0,0)=0\)。
+
+\item[第 6 题] 按正截距平面理解，设平面在三轴上的截距分别为 \(a,b,c>0\)，则平面方程为
+\[
+\frac{x}{a}+\frac{y}{b}+\frac{z}{c}=1.
+\]
+它过点 \((2,1,3)\)，所以
+\[
+\frac{2}{a}+\frac{1}{b}+\frac{3}{c}=1.
+\]
+令 \(u=\frac{2}{a}\)、\(v=\frac{1}{b}\)、\(w=\frac{3}{c}\)，则 \(u,v,w>0\)、\(u+v+w=1\)，且 \(abc=\frac{6}{uvw}\)。四面体体积为
+\[
+V=\frac{abc}{6}=\frac{1}{uvw}\geq 27,
+\]
+其中由 AM-GM 不等式，\(uvw\leq ((u+v+w)/3)^3=1/27\)。等号当且仅当 \(u=v=w=1/3\)，从而 \(a=6,b=3,c=9\)。因此所求平面为
+\[
+\frac{x}{6}+\frac{y}{3}+\frac{z}{9}=1,
+\]
+即 \(3x+6y+2z=18\)，最小体积为 \(27\)。
+
+\item[第 7 题] 令 \(r=\sqrt{x^2+y^2}\)，锥面为 \(z=\sqrt3r\)。交线在极坐标下满足 \(r(\sqrt3+\cos\theta+\sin\theta)=2\)，故 \(R(\theta)=\frac{2}{\sqrt3+\cos\theta+\sin\theta}\)。因分母至少为 \(\sqrt3-\sqrt2>0\)，每个方向均有定义；在 \(0\le r\le R(\theta)\) 上，平面位于锥面上方，这正是所围立体的投影区域。
+
+参数化锥面为 \(\mathbf X(r,\theta)=(r\cos\theta,r\sin\theta,\sqrt3r)\)，其面积元为 \(|\mathbf X_r\times\mathbf X_\theta|\,dr\,d\theta=2r\,dr\,d\theta\)。因此锥面面积为 \[S_1=\int_0^{2\pi}\int_0^{R(\theta)}2r\,dr\,d\theta=\int_0^{2\pi}R(\theta)^2\,d\theta=4\int_0^{2\pi}\frac{d\theta}{(\sqrt3+\sqrt2\cos(\theta-\pi/4))^2}.\]利用 \(\int_0^{2\pi}\frac{d\theta}{(a+b\cos\theta)^2}=\frac{2\pi a}{(a^2-b^2)^{3/2}}\)（\(a>|b|\)），取 \(a=\sqrt3,b=\sqrt2\)，得 \(S_1=8\pi\sqrt3\)。
+
+平面写成 \(z=2-x-y\)，面积元为 \(\sqrt{1+(-1)^2+(-1)^2}\,dx\,dy=\sqrt3\,dx\,dy\)。其投影面积是 \(\frac12\int_0^{2\pi}R(\theta)^2\,d\theta=\frac12S_1=4\pi\sqrt3\)，故平面部分面积 \(S_2=12\pi\)。总表面积为 \[S=S_1+S_2=8\pi\sqrt3+12\pi=4\pi(3+2\sqrt3).\]
+
+\item[第 8 题] 由于 \(\mathbf n\) 是单位向量，\(\cos(\mathbf n,\mathbf r)=\frac{\mathbf n\cdot\mathbf r}{|\mathbf r|}\)。令 \(\mathbf F(\mathbf r)=\frac{\mathbf r}{|\mathbf r|^3}\)（\(\mathbf r\ne0\)），则被积函数等于 \(\mathbf F\cdot\mathbf n\)。并且在原点以外，\[\nabla\cdot\mathbf F=\sum_{i=1}^3\frac{\partial}{\partial x_i}\left(\frac{x_i}{|\mathbf r|^3}\right)=\frac{3}{|\mathbf r|^3}-\frac{3(x^2+y^2+z^2)}{|\mathbf r|^5}=0.\]
+若原点不在 \(S\) 所围区域内，则 \(\mathbf F\) 在该区域及其边界上光滑。由 Gauss 公式，\[\iint_S\mathbf F\cdot\mathbf n\,dS=\iiint_\Omega\nabla\cdot\mathbf F\,dV=0.\]
+若原点在区域内部，取充分小的 \(\varepsilon>0\)，使球 \(|\mathbf r|\le\varepsilon\) 位于区域内，并令 \(\Omega_\varepsilon=\Omega\setminus\{|\mathbf r|<\varepsilon\}\)。在内边界球面 \(S_\varepsilon\) 上，区域 \(\Omega_\varepsilon\) 的外法向为 \(-\mathbf r/|\mathbf r|\)，故 \(\mathbf F\cdot(-\mathbf r/|\mathbf r|)=-1/\varepsilon^2\)。对 \(\Omega_\varepsilon\) 使用 Gauss 公式，\[0=\iint_{\partial\Omega_\varepsilon}\mathbf F\cdot\mathbf n\,dS=\iint_S\mathbf F\cdot\mathbf n\,dS-\frac{1}{\varepsilon^2}\,4\pi\varepsilon^2.\]因此 \(\iint_S\mathbf F\cdot\mathbf n\,dS=4\pi\)，命题得证。
+
+\item[第 9 题] 由于每个 \(f'_n\) 连续，且 \(f'_n\) 在 \([a,b]\) 上一致收敛于 \(g\)，故 \(g\) 连续。固定任意 \(x_0\in[a,b]\)。由 Newton–Leibniz 公式，对任意 \(x\in[a,b]\)，
+\[
+f_n(x)-f_n(x_0)=\int_{x_0}^{x}f'_n(t)\,dt.
+\]
+令 \(n\to\infty\)。由 \(f_n\to f\) 的点态收敛，等式左端趋于 \(f(x)-f(x_0)\)；而一致收敛给出
+\[
+\left|\int_{x_0}^{x}\bigl(f'_n(t)-g(t)\bigr)\,dt\right|
+\le |x-x_0|\sup_{t\in[a,b]}|f'_n(t)-g(t)|\longrightarrow 0.
+\]
+因此
+\[
+f(x)-f(x_0)=\int_{x_0}^{x}g(t)\,dt.
+\]
+因 \(g\) 连续，微积分基本定理表明右端对 \(x\in(a,b)\) 可导且导数为 \(g(x)\)，故 \(f'(x)=g(x)\)。在端点处，相应的单侧导数也分别等于 \(g(a)\)、\(g(b)\)；按闭区间上导数的通常约定，结论在 \([a,b]\) 上成立。
+
+\item[第 10 题] 令 \(r=\frac{1}{1+a}\)，由 \(a>0\) 知 \(0<r<1\)。利用幂级数公式 \(\sum_{n=1}^{\infty}nr^n=\frac{r}{(1-r)^2}\)，逐项施行算子 \(r\frac{d}{dr}\)，得
+\[
+\sum_{n=1}^{\infty}n^2r^n=r\frac{d}{dr}\left(\frac{r}{(1-r)^2}\right)=\frac{r(1+r)}{(1-r)^3}.
+\]
+代入 \(r=\frac{1}{1+a}\)，并用 \(1-r=\frac{a}{1+a}\)、\(1+r=\frac{a+2}{a+1}\)，得到
+\[
+\sum_{n=1}^{\infty}\frac{n^2}{(1+a)^n}=\frac{(a+1)(a+2)}{a^3}.
+\]
+
+\item[第 11 题] 设定义域为 \(E\)。由一致收敛，取 \(\varepsilon=1\)，存在正整数 \(N\)，使得对所有 \(n\ge N\) 及所有 \(x\in E\)，都有 \(|f_n(x)-f(x)|<1\)。特别取 \(n=N\)，得 \(|f(x)|\le |f_N(x)|+1\)。由于 \(f_N\) 有界，存在常数 \(A\ge0\)，使得对所有 \(x\in E\)，\(|f_N(x)|\le A\)，故 \(|f(x)|\le A+1\)。因此，当 \(n\ge N\) 时，\(|f_n(x)|\le |f_n(x)-f(x)|+|f(x)|<A+2\)。而当 \(1\le n<N\) 时，仅有有限多个有界函数；令 \(B=\max_{1\le n<N}\sup_{x\in E}|f_n(x)|\)，若该指标集合为空则取 \(B=0\)。于是取 \(M=\max\{A+2,B\}\)，便有 \(|f_n(x)|\le M\) 对所有 \(n\) 和 \(x\in E\) 成立，故 \(\{f_n\}\) 在 \(E\) 上一致有界。
+
+\item[第 12 题] 固定 \(x>0\)，令 \(r=e^{-x}\)，则 \(0<r<1\)。由几何级数求导可得
+\[
+\sum_{n=1}^{\infty}ne^{-nx}=\sum_{n=1}^{\infty}nr^n=\frac{r}{(1-r)^2}=\frac{e^{-x}}{(1-e^{-x})^2}.
+\]
+右端在 \((0,+\infty)\) 上连续，故级数的和函数在该区间连续。
+
+若该级数在 \((0,+\infty)\) 上一致收敛，则其通项必须一致趋于零。但对每个 \(n\)，
+\[
+\sup_{x>0}ne^{-nx}=n,
+\]
+因为当 \(x\to0^+\) 时 \(ne^{-nx}\to n\)。该上确界不趋于零，矛盾。因此此级数在 \((0,+\infty)\) 上不一致收敛。
+\end{description}
+\end{document}

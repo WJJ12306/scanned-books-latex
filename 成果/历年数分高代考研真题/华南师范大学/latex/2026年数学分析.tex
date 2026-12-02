@@ -1,0 +1,167 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南师范大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{n\to\infty}\sqrt n\left(\sqrt{n^2+1}-\sqrt{n+1}\right)\)。
+
+\item[第 2 题] 设 \(a>0\)，求极限：\(\displaystyle\lim_{n\to\infty}n(\sqrt[n]{a}-1)\)。
+
+\item[第 3 题] 求极限：\(\displaystyle\lim_{x\to0}\frac{\sqrt{\cos x}-\sqrt{1+x\arctan x}}{2x^2}\)。
+
+\item[第 4 题] 求极限：\(\displaystyle\lim_{x\to+\infty}e^{-x}\left(1+\frac1x\right)^{x^2}\)。
+
+\item[第 5 题] 求极限：\(\displaystyle\lim_{(x,y)\to(+\infty,+\infty)}\left(1+\frac1{xy}\right)^{x\sin y}\)。
+
+\item[第 6 题] 计算定积分：\(\displaystyle\int_0^{100\pi}\sqrt{1-\cos 2x}\,dx\)。
+
+\item[第 7 题] 计算 \(\displaystyle\iint_D\sqrt{1-\sin^2(x+y)}\,dx\,dy\)，其中 \(D=\{(x,y)\mid 0\le y\le x,\ 0\le x\le\frac\pi2\}\)。
+
+\item[第 8 题] 已知 \(\begin{cases}x=t^2+t,\\y=\ln(1+t),\end{cases}\) 求 \(\frac{dy}{dx}\) 与 \(\frac{d^2y}{dx^2}\)。
+
+\item[第 9 题] 已知 \(u=f\left(xy,\frac yx\right)\)，其中 \(f\) 二阶连续可微，求 \(\frac{\partial u}{\partial x}\) 与 \(\frac{\partial^2u}{\partial x\partial y}\)。
+
+\item[第 10 题] 设二元函数 \(f(x,y)=\begin{cases}(x^2+y^2)^\alpha\sin\frac1{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}\) 分别讨论 \(f(x,y)\) 在 \((0,0)\) 处连续、偏导数存在时，\(\alpha\) 的取值范围。
+
+\item[第 11 题] 求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n2^n}\) 的和。
+
+\item[第 12 题] 设 \(f_n(x)=n^\alpha xe^{-nx}\)，求 \(\alpha\) 的取值范围，使得函数列 \(\{f_n(x)\}\) 在 \([0,1]\) 上一致收敛。
+
+\item[第 13 题] 判断下列级数或反常积分的敛散性：
+\[\adjustbox{max width=\linewidth}{\(\displaystyle (1)\ \displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n\frac{a}{1+a^n},\ a>0;\quad (2)\ \displaystyle\int_0^{1/e}\frac1{x^p\ln x}\,dx,\ p>0\text{。}\)}\]
+
+
+\item[第 14 题] 已知函数 \(f(x)\) 在 \((a,b)\) 内二阶可导，\(f'(x)\) 在 \([a,b]\) 上连续，且满足 \(f(a)=f(b)=0,\ \displaystyle\int_a^b f(x)\,dx=0\)。证明：存在 \(\xi\in(a,b)\)，使得 \(f''(\xi)=f(\xi)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(n\ge 5\) 时，\(\sqrt{n^2+1}\ge n\)，且 \(\sqrt{n+1}\le n/2\)（因为 \(n+1\le n^2/4\)）。因此
+\[
+\sqrt n\left(\sqrt{n^2+1}-\sqrt{n+1}\right)
+\ge \sqrt n\left(n-\frac n2\right)
+=\frac12 n^{3/2}\longrightarrow +\infty.
+\]
+故原极限为 \(\displaystyle +\infty\)。
+
+\item[第 2 题] 令 \(c=\ln a\)，则 \(\sqrt[n]{a}=e^{c/n}\)。若 \(c\ne0\)，则
+\[
+n(\sqrt[n]{a}-1)=c\,\frac{e^{c/n}-1}{c/n}\longrightarrow c,
+\]
+因为 \(\displaystyle\lim_{t\to0}\frac{e^t-1}{t}=1\)。若 \(c=0\)（即 \(a=1\)），原式恒为 \(0=c\)。因此
+\[
+\boxed{\displaystyle\lim_{n\to\infty}n(\sqrt[n]{a}-1)=\ln a}.
+\]
+
+\item[第 3 题] 当 \(x\to0\) 时，\(\cos x=1-\frac{x^2}{2}+o(x^2)\)，且 \(x\arctan x=x^2+o(x^2)\)。由 \(\sqrt{1+u}=1+\frac{u}{2}+o(u)\ (u\to0)\)，得
+\[
+\sqrt{\cos x}=1-\frac{x^2}{4}+o(x^2),\qquad
+\sqrt{1+x\arctan x}=1+\frac{x^2}{2}+o(x^2).
+\]
+因此分子为 \(-\frac{3x^2}{4}+o(x^2)\)，从而
+\[
+\lim_{x\to0}\frac{\sqrt{\cos x}-\sqrt{1+x\arctan x}}{2x^2}=-\frac{3}{8}.
+\]
+
+\item[第 4 题] 当 \(x\) 充分大时，\(1+\frac1x>0\)，可取对数：\[
+\ln\!\left[e^{-x}\left(1+\frac1x\right)^{x^2}\right]=-x+x^2\ln\left(1+\frac1x\right).
+\]
+利用 \(\ln(1+t)=t-\frac{t^2}{2}+\frac{t^3}{3}+O(t^4)\)（\(t\to0\)），得
+\[
+-x+x^2\ln\left(1+\frac1x\right)=-\frac12+\frac1{3x}+O\left(\frac1{x^2}\right)\longrightarrow-\frac12.
+\]
+由指数函数的连续性，原极限为 \(\boxed{e^{-1/2}}\)。
+
+\item[第 5 题] 令 \(L(x,y)=\left(1+\frac1{xy}\right)^{x\sin y}\)。当 \(x,y>0\) 时，底数为正，取对数得
+\[
+\ln L(x,y)=x\sin y\,\ln\left(1+\frac1{xy}\right).
+\]
+由 \(0\leq \ln(1+t)\leq t\)（\(t>0\)），可得
+\[
+|\ln L(x,y)|\leq x|\sin y|\frac1{xy}=\frac{|\sin y|}{y}\leq\frac1y\longrightarrow0.
+\]
+因此 \(L(x,y)\to e^0=1\)，所求极限为 \(\boxed{1}\)。
+
+\item[第 6 题] 由恒等式 \(1-\cos 2x=2\sin^2x\)，有 \(\sqrt{1-\cos 2x}=\sqrt{2}\,|\sin x|\)。因此
+\[
+\int_0^{100\pi}\sqrt{1-\cos 2x}\,dx
+=\sqrt{2}\int_0^{100\pi}|\sin x|\,dx.
+\]
+函数 \(|\sin x|\) 的周期为 \(\pi\)，且 \(\int_0^\pi |\sin x|\,dx=2\)。区间 \([0,100\pi]\) 包含 100 个周期，故
+\[
+\int_0^{100\pi}|\sin x|\,dx=100\cdot 2=200.
+\]
+所以原积分为 \(\boxed{200\sqrt{2}}\)。
+
+\item[第 7 题] 记 \(I=\iint_D\sqrt{1-\sin^2(x+y)}\,dx\,dy\)。因 \(\sqrt{1-\sin^2(x+y)}=|\cos(x+y)|\)，对固定的 \(x\)，当 \(0\le x\le\frac\pi4\) 时，\(x+y\le2x\le\frac\pi2\)，故 \(\int_0^x|\cos(x+y)|\,dy=\sin2x-\sin x\)。当 \(\frac\pi4\le x\le\frac\pi2\) 时，在 \(y=\frac\pi2-x\) 处分段，得 \(\int_0^x|\cos(x+y)|\,dy=(1-\sin x)+(1-\sin2x)=2-\sin x-\sin2x\)。因此 \(I=\int_0^{\pi/4}(\sin2x-\sin x)\,dx+\int_{\pi/4}^{\pi/2}(2-\sin x-\sin2x)\,dx=\frac{\sqrt2-1}{2}+\frac\pi2-\frac12-\frac{\sqrt2}{2}=\frac\pi2-1\)。
+
+\item[第 8 题] 由 \(y=\ln(1+t)\) 得参数范围为 \(t>-1\)。在 \(2t+1\ne0\) 时，\(\displaystyle\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{1}{(1+t)(2t+1)}\)。令 \(g(t)=\frac{1}{(1+t)(2t+1)}\)，则 \(\displaystyle g'(t)=-\frac{4t+3}{(1+t)^2(2t+1)^2}\)，因此
+\[
+\frac{d^2y}{dx^2}=\frac{1}{dx/dt}\frac{d}{dt}\left(\frac{dy}{dx}\right)=-\frac{4t+3}{(1+t)^2(2t+1)^3}.
+\]
+故在 \(t>-1\)、\(t\ne-\frac12\) 时，\(\displaystyle\frac{dy}{dx}=\frac{1}{(1+t)(2t+1)}\)，\(\displaystyle\frac{d^2y}{dx^2}=-\frac{4t+3}{(1+t)^2(2t+1)^3}\)。在 \(t=-\frac12\) 处 \(dx/dt=0\)，上述参数导数公式不适用。
+
+\item[第 9 题] 令 \(p=xy,\ q=\frac yx\)，则 \(u=f(p,q)\)。由链式法则，\(p_x=y,\ q_x=-\frac{y}{x^2}\)，因此
+\[
+\frac{\partial u}{\partial x}=y f_1(p,q)-\frac{y}{x^2}f_2(p,q).
+\]
+再对 \(y\) 求偏导，利用 \(p_y=x,\ q_y=\frac1x\)，得
+\[
+\begin{aligned}
+\frac{\partial^2u}{\partial x\partial y}
+&=f_1(p,q)+y\left(xf_{11}(p,q)+\frac1x f_{12}(p,q)\right)-\frac1{x^2}f_2(p,q)\\
+&\quad-\frac{y}{x^2}\left(xf_{21}(p,q)+\frac1x f_{22}(p,q)\right).
+\end{aligned}
+\]
+由于 \(f\) 二阶连续可微，\(f_{12}=f_{21}\)，交叉项抵消，故
+\[
+\frac{\partial^2u}{\partial x\partial y}=f_1(p,q)+xyf_{11}(p,q)-\frac1{x^2}f_2(p,q)-\frac{y}{x^3}f_{22}(p,q),\qquad p=xy,\ q=\frac yx.
+\]
+
+\item[第 10 题] 令 \(s=x^2+y^2\)。若 \(\alpha>0\)，则 \(|f(x,y)|\le s^\alpha\to0\)，故 \(f\) 在原点连续。若 \(\alpha=0\)，取 \(x_k=(\pi/2+2k\pi)^{-1/2}\) 与 \(x'_k=(3\pi/2+2k\pi)^{-1/2}\)，分别有 \(f(x_k,0)=1\)、\(f(x'_k,0)=-1\)，故极限不存在。若 \(\alpha<0\)，取 \(x_k=(\pi/2+2k\pi)^{-1/2}\)，则 \(f(x_k,0)=(x_k^2)^\alpha\to+\infty\)，故不连续。因此连续的充要条件是 \(\alpha>0\)。
+
+沿坐标轴的差商相同，均为 \(\displaystyle Q(h)=\frac{|h|^{2\alpha}\sin(1/h^2)}{h}\)。若 \(\alpha>\frac12\)，则 \(|Q(h)|\le |h|^{2\alpha-1}\to0\)，所以两个偏导数均存在且为 \(0\)。若 \(\alpha=\frac12\)，对正 \(h\)，差商为 \(\sin(1/h^2)\)，极限不存在。若 \(\alpha<\frac12\)，取 \(h_k=(\pi/2+2k\pi)^{-1/2}\)，则 \(Q(h_k)=h_k^{2\alpha-1}\to+\infty\)，极限不存在。因此原点处两个偏导数存在的充要条件是 \(\alpha>\frac12\)。
+
+\item[第 11 题] 由幂级数展开式
+\[
+-\ln(1-x)=\sum_{n=1}^{\infty}\frac{x^n}{n},\qquad |x|<1.
+\]
+取 \(x=\frac12\)，得
+\[
+\sum_{n=1}^{\infty}\frac1{n2^n}=-\ln\left(1-\frac12\right)=\ln 2.
+\]
+因此，级数的和为 \(\boxed{\ln 2}\)。
+
+\item[第 12 题] 对任意固定的 \(x>0\)，指数衰减快于任意幂增长，故 \(n^\alpha xe^{-nx}\to0\)；且 \(f_n(0)=0\)。因此函数列逐点收敛到零函数。
+
+令 \(g_n(x)=xe^{-nx}\)。有 \(g_n'(x)=e^{-nx}(1-nx)\)，故其在 \([0,1]\) 上的最大值于 \(x=1/n\) 处取得（\(n=1\) 时该点为端点），从而
+\[
+\sup_{0\le x\le1}|f_n(x)|=n^\alpha\max_{0\le x\le1}xe^{-nx}=\frac{1}{e}n^{\alpha-1}.
+\]
+函数列一致收敛到零当且仅当该上确界趋于零，即 \(\alpha<1\)。因此所求范围为 \(\boxed{\alpha<1}\)。
+
+\item[第 13 题] (1) 记一般项的绝对值为 \(b_n=\frac{a}{n(1+a^n)}\)。若 \(a>1\)，则 \(0\le b_n\le\frac{a^{1-n}}n\le a^{1-n}\)，右侧构成收敛的几何级数，故原级数绝对收敛。若 \(a=1\)，原级数为 \(\frac12\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n\)，由交错级数判别法收敛，而其绝对值级数是发散的调和级数的常数倍，故条件收敛。若 \(0<a<1\)，利用 \(\frac{a}{1+a^n}=a-\frac{a^{n+1}}{1+a^n}\)，原级数可写成 \(a\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}n-\sum_{n=1}^{\infty}\frac{(-1)^{n+1}a^{n+1}}{n(1+a^n)}\)。第一项收敛；第二项绝对收敛，因为 \(0\le\frac{a^{n+1}}{n(1+a^n)}\le a^{n+1}\)。因此原级数收敛。又 \(\frac{a}{1+a^n}\to a>0\)，故 \(b_n\) 与 \(1/n\) 极限比较，绝对值级数发散，原级数条件收敛。综上，\(a>1\) 时绝对收敛，\(0<a\le1\) 时条件收敛。
+
+
+(2) 被积函数在 \(x=1/e\) 附近有界，唯一需考察的奇点是 \(x=0\)。令 \(t=-\ln x\)，则 \(x=e^{-t}\)、\(dx=-e^{-t}dt\)，且 \(x\to0^+\) 对应 \(t\to+\infty\)，\(x=1/e\) 对应 \(t=1\)。因此该反常积分收敛性等价于 \(\int_1^{+\infty}\frac{e^{(p-1)t}}{t}\,dt\) 收敛性（原积分等于其相反数）。当 \(0<p<1\) 时指数衰减，积分收敛；当 \(p=1\) 时化为发散积分 \(\int_1^{+\infty}\frac{dt}{t}\)；当 \(p>1\) 时被积函数不趋于零，积分发散。故原积分在 \(0<p<1\) 时收敛，在 \(p\ge1\) 时发散。
+
+\item[第 14 题] 令 \(G(x)=f'(x)-\displaystyle\int_a^x f(t)\,dt\)。则 \(G\) 在 \((a,b)\) 内可导，且 \(G'(x)=f''(x)-f(x)\)。反设该导数在 \((a,b)\) 内处处不为零。由导数的介值性，\(G'\) 必在整个区间内恒正或恒负。
+
+若 \(G'>0\)，则 \(f''-f>0\)。若 \(f\) 在区间内取正值，其在 \([a,b]\) 上的正最大值必在某个内点取得；此处 \(f''\le 0\)，从而 \(f''-f<0\)，矛盾。因此 \(f\le 0\)。若某个内点 \(c\) 满足 \(f(c)=0\)，则 \(c\) 是局部最大点，故 \(f''(c)\le 0\)，仍与 \(f''(c)-f(c)>0\) 矛盾。于是 \(f<0\) 于 \((a,b)\)，这与 \(\int_a^b f(x)\,dx=0\) 矛盾。
+
+若 \(G'<0\)，则 \(f''-f<0\)。同理，若 \(f\) 取负值，则其负最小值在内点取得，那里 \(f''\ge 0\)，故 \(f''-f>0\)，矛盾。因此 \(f\ge 0\)；若有内点取值为零，则该点为局部最小点，且 \(f''\ge 0\)，也与 \(f''-f<0\) 矛盾。于是 \(f>0\) 于 \((a,b)\)，同样与积分为零矛盾。
+
+故反设不成立，存在 \(\xi\in(a,b)\) 使 \(G'(\xi)=0\)，即 \(f''(\xi)=f(\xi)\)。
+\end{description}
+\end{document}

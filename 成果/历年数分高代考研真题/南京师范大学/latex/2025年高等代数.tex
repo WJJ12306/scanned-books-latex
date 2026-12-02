@@ -1,0 +1,199 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）计算行列式。(1) \(D_{n+1}=\begin{vmatrix}a_1^n&a_1^{n-1}b_1&\cdots&a_1b_1^{n-1}&b_1^n\\a_2^n&a_2^{n-1}b_2&\cdots&a_2b_2^{n-1}&b_2^n\\\vdots&\vdots&&\vdots&\vdots\\a_{n+1}^n&a_{n+1}^{n-1}b_{n+1}&\cdots&a_{n+1}b_{n+1}^{n-1}&b_{n+1}^n\end{vmatrix},\quad a_1a_2\cdots a_{n+1}\ne0.\) (2) \(D=\begin{vmatrix}1&-1&1&x-1\\1&-1&x+1&-1\\1&x-1&1&-1\\x+1&-1&1&-1\end{vmatrix}.\)
+
+\item[第 2 题] （20 分）设 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 是数域 \(P\) 上四维线性空间 \(V\) 的一组基，\(V\) 上的线性变换 \(\sigma\) 在此基下的矩阵为 \[A=\begin{pmatrix}1&0&2&1\\-1&2&1&3\\1&2&5&5\\2&-2&1&-2\end{pmatrix}.\] (1) 求 \(\sigma\) 的核。(2) 求 \(\sigma\) 的值域。
+
+\item[第 3 题] （20 分）已知二次型 \(f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2ax_1x_2+2x_1x_3+2bx_2x_3\) 经过正交变换 \(X=TY\) 可化为标准形 \(f=y_2^2+2y_3^2\)。(1) 求参数 \(a,b\)。(2) 求所用的正交变换 \(T\)。
+
+\item[第 4 题] （15 分）已知 \(A=\begin{pmatrix}1&5&5\\0&4&3\\0&t&2\end{pmatrix}\)，若 \(A\) 有一个二重特征根且 \(t<1\)。(1) 求 \(t\)。(2) 求 \(A\) 的最小多项式。(3) 求 \(A\) 的 Jordan 标准形。
+
+\item[第 5 题] （15 分）设 \(A\) 为 \(n\) 阶方阵，证明：\((A-E)(A-3E)=O\) 当且仅当 \(r(A-E)+r(A-3E)=n\)。
+
+\item[第 6 题] （15 分）设 \(P\) 是数域，\(A\in P^{n\times n}\) 为数域 \(P\) 上的 \(n\) 阶方阵，证明：存在 \(B\in P^{n\times n}\) 使得 \(A=ABA\) 且 \(B=BAB\)。
+
+\item[第 7 题] （15 分）设 \(P\) 是数域，令 \(V_1=\{A\in P^{n\times n}\mid A^T=A\}\)，\(V_2=\{A\in P^{n\times n}\mid A^T=-A\}\)。证明：(1) \(V_1,V_2\) 为 \(P^{n\times n}\) 子空间。(2) \(P^{n\times n}=V_1\oplus V_2\)。
+
+\item[第 8 题] （15 分）设有 \(n+1\) 个列向量 \(\alpha_1,\alpha_2,\cdots,\alpha_n,\beta\in\mathbb R^n\)，\(A\) 是一个 \(n\) 阶正定矩阵。若满足：(1) \(\alpha_i\ne0\ (i=1,2,\cdots,n)\)；(2) \(\alpha_i^TA\alpha_j=0\ (i,j=1,2,\cdots;\ i\ne j)\)；(3) \(\beta\) 与每一个 \(\alpha_i\) 都正交。证明：\(\beta=0\)。
+
+\item[第 9 题] （15 分）证明：非零复数 \(\alpha\) 是某一有理系数非零多项式的根的充要条件是存在一有理系数多项式 \(f(x)\)，使得 \(f(\alpha)=\alpha^{-1}\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 令 \(t_i=b_i/a_i\)。从第 \(i\) 行提出 \(a_i^n\)，得到
+\[
+D_{n+1}=\left(\prod_{i=1}^{n+1}a_i^n\right)\det\begin{pmatrix}1&t_1&\cdots&t_1^n\\1&t_2&\cdots&t_2^n\\\vdots&\vdots&&\vdots\\1&t_{n+1}&\cdots&t_{n+1}^n\end{pmatrix}
+=\left(\prod_{i=1}^{n+1}a_i^n\right)\prod_{1\le i<j\le n+1}(t_j-t_i).
+\]
+又 \(t_j-t_i=(a_i b_j-a_j b_i)/(a_i a_j)\)。在所有因子分母中，每个 \(a_i\) 恰出现 \(n\) 次，故与前面的 \(\prod_i a_i^n\) 抵消，因而
+\[
+D_{n+1}=\prod_{1\le i<j\le n+1}(a_i b_j-a_j b_i).
+\]
+
+
+(2) 将第2、3、4行分别减去第1行，行列式变为
+\[
+D=\begin{vmatrix}
+1&-1&1&x-1\\
+0&0&x&-x\\
+0&x&0&-x\\
+x&0&0&-x
+\end{vmatrix}.
+\]
+沿第一列展开，第一项对应的三阶子式为 \(x^3\)，第四项对应的三阶子式为
+\[
+\begin{vmatrix}-1&1&x-1\\0&x&-x\\x&0&-x\end{vmatrix}=-x^3+x^2.
+\]
+考虑第四行第一列的余子式符号为负，故
+\[
+D=x^3-x(-x^3+x^2)=x^4.
+\]
+
+\item[第 2 题] 设 \(X=(x_1,x_2,x_3,x_4)^T\) 是向量在给定基下的坐标列，则 \(\sigma(\alpha)=0\) 等价于 \(AX=0\)。行化简得
+\[
+\operatorname{rref}(A)=\begin{pmatrix}1&0&2&1\\0&1&\frac32&2\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+令 \(x_3=s,\ x_4=t\)，则 \(x_1=-2s-t,\ x_2=-\frac32s-2t\)。取 \((s,t)=(2,0)\) 和 \((0,1)\)，得到核的一组基坐标 \((-4,-3,2,0)^T\)、\((-1,-2,0,1)^T\)。因此
+\[
+\ker\sigma=L(-4\alpha_1-3\alpha_2+2\alpha_3,\,-\alpha_1-2\alpha_2+\alpha_4).
+\]
+行化简后的主元列为第1、2列，故原矩阵的第1、2列对应的向量构成值域的一组基：
+\[
+\sigma(\alpha_1)=\alpha_1-\alpha_2+\alpha_3+2\alpha_4,\qquad
+\sigma(\alpha_2)=2\alpha_2+2\alpha_3-2\alpha_4.
+\]
+所以
+\[
+\operatorname{Im}\sigma=L(\alpha_1-\alpha_2+\alpha_3+2\alpha_4,\,2\alpha_2+2\alpha_3-2\alpha_4).
+\]
+
+\item[第 3 题] 二次型的对称矩阵为
+\[
+M=\begin{pmatrix}1&a&1\\a&1&b\\1&b&1\end{pmatrix}.
+\]
+正交变换将其化为 \(\operatorname{diag}(0,1,2)\)，故 \(M\) 的特征值为 \(0,1,2\)，特征多项式为
+\[
+\lambda(\lambda-1)(\lambda-2)=\lambda^3-3\lambda^2+2\lambda.
+\]
+另一方面，直接计算得
+\[
+\det(\lambda I-M)=\lambda^3-3\lambda^2+(2-a^2-b^2)\lambda+(a-b)^2.
+\]
+比较系数得 \(a^2+b^2=0\) 及 \((a-b)^2=0\)。因 \(a,b\) 为实数，故 \(a=b=0\)。此时
+\[
+M=\begin{pmatrix}1&0&1\\0&1&0\\1&0&1\end{pmatrix}.
+\]
+分别取对应于特征值 \(0,1,2\) 的单位特征向量
+\[
+q_1=\frac1{\sqrt2}\begin{pmatrix}1\\0\\-1\end{pmatrix},\qquad
+q_2=\begin{pmatrix}0\\1\\0\end{pmatrix},\qquad
+q_3=\frac1{\sqrt2}\begin{pmatrix}1\\0\\1\end{pmatrix}.
+\]
+令 \(T=(q_1,q_2,q_3)\)，则
+\[
+T=\begin{pmatrix}\frac1{\sqrt2}&0&\frac1{\sqrt2}\\0&1&0\\-\frac1{\sqrt2}&0&\frac1{\sqrt2}\end{pmatrix},\qquad T^TT=I,\qquad T^TMT=\operatorname{diag}(0,1,2).
+\]
+因此所求变换可取 \(X=TY\)，其中 \(T\) 如上。
+
+\item[第 4 题] 由于 \(A\) 为分块上三角矩阵，其特征多项式为
+\[
+\chi_A(\lambda)=\det(\lambda I-A)=(\lambda-1)\bigl((\lambda-4)(\lambda-2)-3t\bigr)
+=(\lambda-1)(\lambda^2-6\lambda+8-3t).
+\]
+二次因子有重根时，判别式为零：
+\[
+36-4(8-3t)=4+12t=0,
+\]
+故 \(t=-\frac13\)。另一种使整体出现二重根的可能是二次因子在 \(\lambda=1\) 处为零，此时 \(3-3t=0\)，即 \(t=1\)，但不满足 \(t<1\)。
+
+当 \(t=-\frac13\) 时，
+\[
+\chi_A(\lambda)=(\lambda-1)(\lambda-3)^2.
+\]
+并且
+\[
+A-3I=\begin{pmatrix}-2&5&5\\0&1&3\\0&-\frac13&-1\end{pmatrix}
+\]
+的秩为 \(2\)，所以 \(\dim\ker(A-3I)=1\)。特征值 \(3\) 的代数重数为 \(2\)、几何重数为 \(1\)，对应一个二阶 Jordan 块；特征值 \(1\) 为单根。因此
+\[
+m_A(\lambda)=(\lambda-1)(\lambda-3)^2,
+\qquad
+J=\begin{pmatrix}3&1&0\\0&3&0\\0&0&1\end{pmatrix}.
+\]
+
+\item[第 5 题] 记 \(E\) 为单位矩阵，并令 \(B=A-E\)、\(C=A-3E\)，则 \(B-C=2E\)。若 \(BC=O\)，则 \(\operatorname{Im}C\subseteq\ker B\)，故 \(r(C)\le n-r(B)\)，即 \(r(B)+r(C)\le n\)。另一方面，\(n=r(2E)=r(B-C)\le r(B)+r(C)\)，所以两秩之和等于 \(n\)。
+
+反之，若 \(r(B)+r(C)=n\)，则由 \(B-C=2E\) 得 \(V=\operatorname{Im}(B-C)\subseteq\operatorname{Im}B+\operatorname{Im}C\)，因此 \(V=\operatorname{Im}B+\operatorname{Im}C\)。两像空间维数之和为 \(n=\dim V\)，故 \(V=\operatorname{Im}B\oplus\operatorname{Im}C\)。又因 \(B,C\) 都是 \(A\) 的多项式，故 \(BC=CB\)。对任意 \(x\)，有 \(BCx\in\operatorname{Im}B\)，且由交换性也有 \(BCx=CBx\in\operatorname{Im}C\)。两像空间交为零，故 \(BCx=0\) 对任意 \(x\) 成立，即 \(BC=O\)。因此 \((A-E)(A-3E)=O\)。
+
+\item[第 6 题] 设 \(r=\operatorname{rank}(A)\)。由矩阵的秩标准形，存在可逆矩阵 \(U,V\in P^{n\times n}\)，使得
+\[
+A=UDV,\qquad D=\operatorname{diag}(I_r,0_{n-r}).
+\]
+由于 \(D^2=D\)，令
+\[
+B=V^{-1}DU^{-1}.
+\]
+则
+\[
+ABA=UDV V^{-1}DU^{-1}UDV=UD^3V=UDV=A,
+\]
+并且
+\[
+BAB=V^{-1}DU^{-1}UDV V^{-1}DU^{-1}=V^{-1}D^3U^{-1}=V^{-1}DU^{-1}=B.
+\]
+因此所求矩阵 \(B\) 存在。
+
+\item[第 7 题] (1) 两个集合都包含零矩阵。若 \(A,B\in V_1\)，则 \((A+B)^T=A^T+B^T=A+B\)；对任意 \(c\in P\)，\((cA)^T=cA^T=cA\)。故 \(V_1\) 是子空间。若 \(A,B\in V_2\)，则 \((A+B)^T=A^T+B^T=-(A+B)\)，且 \((cA)^T=cA^T=-cA\)。故 \(V_2\) 也是子空间。
+
+
+(2) 任取 \(A\in P^{n\times n}\)，有
+\[
+A=\frac{A+A^T}{2}+\frac{A-A^T}{2}.
+\]
+由于数域的特征为零，\(2\) 在 \(P\) 中可逆。并且
+\[
+\left(\frac{A+A^T}{2}\right)^T=\frac{A+A^T}{2},\qquad
+\left(\frac{A-A^T}{2}\right)^T=-\frac{A-A^T}{2}.
+\]
+所以第一项属于 \(V_1\)，第二项属于 \(V_2\)，从而 \(P^{n\times n}=V_1+V_2\)。若 \(A\in V_1\cap V_2\)，则 \(A^T=A\) 且 \(A^T=-A\)，故 \(2A=0\)，进而 \(A=0\)。因此 \(V_1\cap V_2=\{O\}\)，于是 \(P^{n\times n}=V_1\oplus V_2\)。
+
+\item[第 8 题] 对任意 \(k\in\{1,\ldots,n\}\)，由条件(2)和 \(\sum_{i=1}^n c_i\alpha_i=0\) 左乘 \(\alpha_k^TA\)，得
+\[
+0=\alpha_k^TA\sum_{i=1}^n c_i\alpha_i=c_k\alpha_k^TA\alpha_k.
+\]
+因 \(\alpha_k\ne0\) 且 \(A\) 正定，\(\alpha_k^TA\alpha_k>0\)，故 \(c_k=0\)。这对每个 \(k\) 都成立，因此 \(\alpha_1,\ldots,\alpha_n\) 线性无关，进而构成 \(\mathbb R^n\) 的一组基。
+
+题设中 \(\beta\) 与每个 \(\alpha_i\) 正交，故 \(\beta\) 与它们张成的整个 \(\mathbb R^n\) 正交。特别地，\(\beta\) 与自身正交，于是 \(\beta^T\beta=0\)，从而 \(\boxed{\beta=0}\)。
+
+\item[第 9 题] 必要性：设非零复数 \(\alpha\) 是某个非零多项式 \(g(x)\in\mathbb Q[x]\) 的根，则 \(\alpha\) 在 \(\mathbb Q\) 上代数。设其最小多项式为
+\[
+m(x)=c_0+c_1x+\cdots+c_dx^d\in\mathbb Q[x].
+\]
+因 \(\alpha\ne0\)，最小多项式的常数项 \(c_0\ne0\)。由 \(m(\alpha)=0\)，两边除以 \(\alpha\)，得
+\[
+c_0\alpha^{-1}+c_1+c_2\alpha+\cdots+c_d\alpha^{d-1}=0.
+\]
+因此取
+\[
+f(x)=-\frac{1}{c_0}(c_1+c_2x+\cdots+c_dx^{d-1})\in\mathbb Q[x],
+\]
+便有 \(f(\alpha)=\alpha^{-1}\)。
+
+充分性：若存在 \(f(x)\in\mathbb Q[x]\) 使 \(f(\alpha)=\alpha^{-1}\)，令 \(h(x)=xf(x)-1\)。则 \(h(x)\in\mathbb Q[x]\)，且 \(h(\alpha)=0\)。又因 \(h(x)\) 的常数项为 \(-1\)，它不是零多项式。因此 \(\alpha\) 是有理系数非零多项式的根。两方向合并即得结论。
+\end{description}
+\end{document}

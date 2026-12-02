@@ -1,0 +1,95 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）令正整数 \(m,n\) 满足 \(m>n\)，\(f(x)\) 是有理数域上的 \(n\) 次多项式，\(p\) 为素数。证明：\(f\bigl(\sqrt[m]{p}\bigr)\ne 0\)。
+
+\item[第 2 题] （15 分）计算 \(n\ (n\ge 2)\) 阶行列式 \(\lvert s_{ij}\rvert\)，其中 \(s_{ij}=a^{i+j-2}+b^{i+j-2}\)。
+
+\item[第 3 题] （15 分）令 \(F\) 为数域，\(A\in F^{n\times m}\)，\(B\in F^{n\times n}\)。证明：矩阵方程组 \(AX=B\) 有解当且仅当 \(A\) 的秩等于分块矩阵 \((A,B)\) 的秩。
+
+\item[第 4 题] （15 分）令 \(F\) 为数域，问矩阵空间 \(F^{n\times n}\) 是否存在由可逆矩阵形成的基底？证明你的结论。
+
+\item[第 5 题] （20 分）已知方程组 \(\begin{cases}x_1+x_2+x_3=1,\\x_1+2x_2+3x_3=2,\\ax_1+3x_2+bx_3=3\end{cases}\) 有两个线性无关的解，求 \(a,b\) 的值，并求该方程组的一般解。
+
+\item[第 6 题] （20 分）已知 \(3\) 阶矩阵 \(A\) 满足 \(|A-E|=|A-2E|=|A+E|=a\)。(1) 当 \(a=0\) 时，求行列式 \(|A+3E|\)；(2) 当 \(a=2\) 时，求行列式 \(|A+3E|\)。
+
+\item[第 7 题] （20 分）令 \(F\) 为数域，\(V=F^{n\times n}\)，\(A\in V\)。定义 \(V\) 上的线性变换 \(\sigma\) 如下：\(\sigma(X)=AX-XA\)。(1) 证明：\(\sigma\) 不可逆。(2) 设 \(n=2\)，\(A=\begin{pmatrix}3&-4\\2&-3\end{pmatrix}\)，判断 \(\sigma\) 是否可对角化？并给出理由。
+
+\item[第 8 题] （15 分）令 \(\sigma,\tau\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，且对任意的 \(\alpha\)，都有 \((\sigma(\alpha),\sigma(\alpha))=(\tau(\alpha),\tau(\alpha))\)。证明：存在正交变换 \(\xi\)，使得 \(\tau=\xi\sigma\)。
+
+\item[第 9 题] （15 分）令 \(A,B\) 均为 \(n\) 阶正定矩阵，证明：\(AB\) 正定当且仅当 \(AB=BA\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(\alpha=\sqrt[m]{p}\)。多项式 \(x^m-p\) 关于素数 \(p\) 满足 Eisenstein 判别法，故在 \(\mathbb{Q}[x]\) 中不可约。又 \(\alpha\) 是它的根，因此 \(\alpha\) 在 \(\mathbb{Q}\) 上的极小多项式为 \(x^m-p\)，次数为 \(m\)。若 \(f(\alpha)=0\)，则极小多项式 \(x^m-p\) 整除 \(f(x)\)。这与 \(\deg f=n<m\) 矛盾。因此 \(f\bigl(\sqrt[m]{p}\bigr)\ne 0\)。
+
+\item[第 2 题] 令 \(u=(1,a,\ldots,a^{n-1})^T\)，\(v=(1,b,\ldots,b^{n-1})^T\)。则 \((s_{ij})=uu^T+vv^T\)，故 \(\operatorname{rank}(s_{ij})\le 2\)。因此当 \(n\ge 3\) 时，\(\lvert s_{ij}\rvert=0\)。当 \(n=2\) 时，\[
+\lvert s_{ij}\rvert=
+\begin{vmatrix}2&a+b\\a+b&a^2+b^2\end{vmatrix}
+=2(a^2+b^2)-(a+b)^2=(a-b)^2.
+\]
+所以 \(\displaystyle \lvert s_{ij}\rvert=\begin{cases}(a-b)^2,&n=2,\\0,&n\ge 3.\end{cases}\)
+
+\item[第 3 题] 设未知矩阵 \(X\in F^{m\times n}\)，并将 \(B\) 的列写为 \(B=(b_1,\ldots,b_n)\)，将 \(X\) 的列写为 \(X=(x_1,\ldots,x_n)\)。
+
+若 \(AX=B\) 有解，则对每个 \(j\)，有 \(Ax_j=b_j\)，故 \(B\) 的每一列都属于 \(A\) 的列空间。因此 \(\operatorname{col}(B)\subseteq\operatorname{col}(A)\)，从而 \(\operatorname{col}(A,B)=\operatorname{col}(A)\)，即 \(r(A,B)=r(A)\)。
+
+反之，若 \(r(A,B)=r(A)\)，由于 \(\operatorname{col}(A)\subseteq\operatorname{col}(A,B)\)，两者维数相等可得 \(\operatorname{col}(A,B)=\operatorname{col}(A)\)。于是每个 \(b_j\) 都属于 \(\operatorname{col}(A)\)，存在 \(x_j\in F^m\) 使 \(Ax_j=b_j\)。将这些 \(x_j\) 作为列组成 \(X\)，便有 \(AX=B\)。故所述充要条件成立。
+
+\item[第 4 题] 存在。设 \(E_{ij}\) 为第 \(i,j\) 个矩阵单位，考虑矩阵集合
+\[
+\mathcal{B}=\{I+E_{ii}:1\le i\le n\}\cup\{I+E_{ij}:1\le i,j\le n,\ i\ne j\}.
+\]
+对角矩阵满足 \((I+E_{ii})^{-1}=I-\tfrac12 E_{ii}\)，因为 \(E_{ii}^2=E_{ii}\)；而当 \(i\ne j\) 时，\(E_{ij}^2=0\)，故 \((I+E_{ij})^{-1}=I-E_{ij}\)。所以集合中的矩阵全都可逆。集合共有 \(n+n(n-1)=n^2\) 个矩阵。
+
+若
+\[
+\sum_{i=1}^n c_i(I+E_{ii})+\sum_{i\ne j}d_{ij}(I+E_{ij})=O,
+\]
+比较非对角元可得所有 \(d_{ij}=0\)。令 \(S=\sum_{i=1}^n c_i\)，比较剩余关系的第 \(i\) 个对角元得 \(S+c_i=0\)，因此 \(S=-nS\)，即 \((n+1)S=0\)。由于数域 \(F\) 的特征为零，\(n+1\ne0\)，故 \(S=0\)，进而所有 \(c_i=0\)。因此这 \(n^2\) 个矩阵线性无关。矩阵空间 \(F^{n\times n}\) 的维数为 \(n^2\)，所以 \(\mathcal{B}\) 是由可逆矩阵构成的一组基。
+
+\item[第 5 题] 两个线性无关的解之差是非零齐次解，故系数矩阵秩小于3。前两个方程的系数行线性无关，因此系数矩阵秩为2，第三个方程的系数行必为前两行的线性组合。设 \((a,3,b)=u(1,1,1)+v(1,2,3)\)。由于方程组有解，右端常数也须满足 \(3=u+2v\)。于是 \(a=u+v\)、\(b=u+3v\)。令 \(v=s\)，则 \(u=3-2s\)，所以 \(a=3-s\)、\(b=3+s\)，即只能确定 \(a+b=6\)，不能唯一确定 \(a,b\)；所有参数对为 \((a,b)=(3-s,3+s)\)，其中 \(s\) 为任意标量。此时第三个方程是前两个方程的线性组合。令 \(x_3=t\)，由前两式相减得 \(x_2+2x_3=1\)，故 \(x_2=1-2t\)；代回第一式得 \(x_1=t\)。因此一般解为 \((x_1,x_2,x_3)=(t,1-2t,t)\)，其中 \(t\) 为任意标量。取 \(t=0,1\) 分别得到 \((0,1,0)\)、\((1,-1,1)\)，二者线性无关，故条件也充分。
+
+\item[第 6 题] 令 \(p(t)=|A-tE|\)。由于 \(A\) 是三阶矩阵，\(p(t)\) 是首项系数为 \(-1\) 的三次多项式。题设给出 \(p(1)=p(2)=p(-1)=a\)，故 \(p(t)-a\) 的三个根为 \(1,2,-1\)，且首项系数为 \(-1\)。因此
+\[
+p(t)=a-(t-1)(t-2)(t+1).
+\]
+于是
+\[
+|A+3E|=p(-3)=a-(-4)(-5)(-2)=a+40.
+\]
+所以：(1) 当 \(a=0\) 时，\(|A+3E|=40\)；(2) 当 \(a=2\) 时，\(|A+3E|=42\)。
+
+\item[第 7 题] (1) 单位矩阵 \(I\) 非零，且 \(\sigma(I)=AI-IA=O\)，故 \(\ker\sigma\ne\{O\}\)，即 \(\sigma\) 不单射。由于 \(V\) 有限维，线性变换可逆当且仅当单射，所以 \(\sigma\) 不可逆。
+
+
+(2) 有
+\[
+\det(\lambda I-A)=\lambda^2-1=(\lambda-1)(\lambda+1).
+\]
+特征值 \(1,-1\) 属于 \(F\) 且互异，因此 \(A\) 可对角化。取 \(P\in GL_2(F)\) 使 \(P^{-1}AP=D=\operatorname{diag}(1,-1)\)。映射 \(T(X)=P^{-1}XP\) 可逆，并满足 \(T(\sigma_A(X))=DT(X)-T(X)D\)，故 \(\sigma_A\) 与 \(\sigma_D\) 相似。对矩阵单位 \(E_{ij}\)，有
+\[
+\sigma_D(E_{ij})=DE_{ij}-E_{ij}D=(\lambda_i-\lambda_j)E_{ij},
+\qquad (\lambda_1,\lambda_2)=(1,-1).
+\]
+因此 \(E_{11},E_{22},E_{12},E_{21}\) 构成特征向量基，对应特征值分别为 \(0,0,2,-2\)。所以 \(\sigma_D\) 以及 \(\sigma_A\) 均可对角化。
+
+\item[第 8 题] 由题设，对任意 \(\alpha\in V\)，有 \(\|\sigma(\alpha)\|=\|\tau(\alpha)\|\)。因此 \(\sigma(\alpha)=0\) 当且仅当 \(\tau(\alpha)=0\)，故 \(\ker\sigma=\ker\tau\)。定义 \(\xi_0:\operatorname{Im}\sigma\to\operatorname{Im}\tau\)，令 \(\xi_0(\sigma(\alpha))=\tau(\alpha)\)。若 \(\sigma(\alpha)=\sigma(\beta)\)，则 \(\alpha-\beta\in\ker\sigma=\ker\tau\)，从而 \(\tau(\alpha)=\tau(\beta)\)，所以该定义良定。它是线性的，并且对任意 \(\alpha\)，\(\|\xi_0(\sigma(\alpha))\|=\|\tau(\alpha)\|=\|\sigma(\alpha)\|\)。由极化恒等式，\(\xi_0\) 保持内积；且其像为 \(\operatorname{Im}\tau\)，故它是两个像空间之间的等距同构。取 \(\operatorname{Im}\sigma\) 的一组标准正交基，其像在 \(\operatorname{Im}\tau\) 中也是标准正交基。分别将这两组基扩充为 \(V\) 的标准正交基，并定义 \(\xi\) 将前一组完整基逐一映到后一组完整基，则 \(\xi\) 是正交变换，且在 \(\operatorname{Im}\sigma\) 上与 \(\xi_0\) 一致。因此对任意 \(\alpha\in V\)，\(\xi(\sigma(\alpha))=\xi_0(\sigma(\alpha))=\tau(\alpha)\)，即 \(\tau=\xi\sigma\)。
+
+\item[第 9 题] 按实对称正定矩阵理解。若 \(AB=BA\)，则实对称矩阵 \(A,B\) 可同时正交对角化：存在正交矩阵 \(Q\)，使 \(Q^TAQ=\operatorname{diag}(\alpha_1,\ldots,\alpha_n)\)、\(Q^TBQ=\operatorname{diag}(\beta_1,\ldots,\beta_n)\)，其中 \(\alpha_i,\beta_i>0\)。因此 \(Q^TABQ=\operatorname{diag}(\alpha_1\beta_1,\ldots,\alpha_n\beta_n)\)，对角元均为正，故 \(AB\) 正定。反之，若 \(AB\) 正定，则 \(AB\) 对称；又因 \(A,B\) 对称，\((AB)^T=B^TA^T=BA\)，所以 \(AB=BA\)。
+\end{description}
+\end{document}

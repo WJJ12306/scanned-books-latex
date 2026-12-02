@@ -1,0 +1,150 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山西大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）设 \(f(x),g(x)\) 是数域 \(P\) 上的两个一元多项式，且 \((f(x)-g(x),f(x)+g(x))=1\)。证明：\((f(x),g(x))=1\)。
+
+\item[第 2 题] （15 分）计算 \(n\) 阶行列式
+\[
+\begin{vmatrix}
+3&2&0&\cdots&0&0&0\\
+1&3&2&\cdots&0&0&0\\
+0&1&3&\cdots&0&0&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots&\vdots\\
+0&0&0&\cdots&3&2&0\\
+0&0&0&\cdots&1&3&2\\
+0&0&0&\cdots&0&1&3
+\end{vmatrix}.
+\]
+
+\item[第 3 题] （15 分）设 \(A\) 是 \(n\times n\) 矩阵，证明：如果 \(A^2-A=2E\)，那么 \(\operatorname{\text{秩}}(A+E)+\operatorname{\text{秩}}(A-2E)=n\)。
+
+\item[第 4 题] （15 分）设 \(A\) 为 \(n\times m\) 矩阵，\(B\) 为 \(m\times n\) 矩阵，其中 \(n<m\)，若 \(AB=E\)，其中 \(E\) 为 \(n\) 阶单位矩阵，证明：\(\operatorname{\text{秩}}(B)=n\)。
+
+\item[第 5 题] （15 分）设 \(A\) 是数域 \(P\) 上一个 \(n\times n\) 矩阵，\(f(x),g(x)\in P[x]\)，且 \((f(x),g(x))=1\)。设齐次线性方程组 \(f(A)g(A)X=0\)、\(f(A)X=0\)、\(g(A)X=0\) 的解空间为 \(W,V_1,V_2\)，证明：\(W=V_1\oplus V_2\)。
+
+\item[第 6 题] （15 分）设 \(A\) 是复数域上一个 \(n\times n\) 阶矩阵，\(\operatorname{\text{秩}}(A)=1\)，\(A\) 的迹 \(\operatorname{tr}(A)\ne 0\)，求 \(A\) 的若尔当标准形、初等因子、不变因子、最小多项式。
+
+\item[第 7 题] （15 分）设 \(A\) 是实数域上一个 \(n\times n\) 矩阵，若对任意非零的 \(n\) 维实向量 \(X\)，恒有 \(X^{\mathsf T}AX>0\)，证明：\(|A|>0\)。
+
+\item[第 8 题] （15 分）求正交矩阵 \(Q\)，使得 \(Q^{\mathsf T}AQ\) 为对角矩阵，其中
+\[
+A=\begin{pmatrix}1&-2&2\\-2&-2&4\\2&4&-2\end{pmatrix}.
+\]
+
+\item[第 9 题] （15 分）设 \(A\) 为 \(n\) 阶正定矩阵，\(B\) 为 \(n\) 阶实对称矩阵，证明：\(AB\) 的特征值全为实数。
+
+\item[第 10 题] （15 分）设 \(V=K^{n\times n}\)，\((V,(\cdot,\cdot))\) 是一个欧氏空间，其中内积的定义为：对任意的 \(A,B\in V\)，\((A,B)=\operatorname{tr}(AB^{\mathsf T})\)。又设 \(U=\{A\in V\mid A^{\mathsf T}=A\}\)，\(W=\{B\in V\mid B^{\mathsf T}=-B\}\)，证明：\(U\perp W\) 且 \(V=U\oplus W\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \((f(x)-g(x),f(x)+g(x))=1\)，存在 \(A(x),B(x)\in P[x]\)，使得
+\[
+A(x)(f(x)-g(x))+B(x)(f(x)+g(x))=1.
+\]
+整理得
+\[
+(A(x)+B(x))f(x)+(B(x)-A(x))g(x)=1.
+\]
+因此 \(f(x),g(x)\) 的最大公因式为 \(1\)，即 \((f(x),g(x))=1\)。
+
+\item[第 2 题] 记该行列式为 \(D_n\)，并约定 \(D_0=1\)。按首行展开可得 \(D_1=3\)，且对 \(n\ge 2\)，\[
+D_n=3D_{n-1}-2D_{n-2}.
+\]
+递推特征方程为 \(r^2-3r+2=0\)，根为 \(1,2\)，故 \(D_n=A2^n+B\)。由 \(D_0=1\)、\(D_1=3\) 得 \(A=2\)、\(B=-1\)。因此行列式的值为
+\[
+\boxed{2^{n+1}-1}.
+\]
+
+\item[第 3 题] 按通常的实数或复数矩阵理解。令 \(B=A+E\)，\(C=A-2E\)。由题设，\(BC=CB=A^2-A-2E=0\)，且 \(B-C=3E\)。对任意向量 \(x\)，有
+\[
+x=\frac{1}{3}Bx-\frac{1}{3}Cx.
+\]
+因为 \(CB=0\)，故 \(Bx\in\ker C\)；因为 \(BC=0\)，故 \(Cx\in\ker B\)。所以 \(V=\ker B+\ker C\)。若 \(x\in\ker B\cap\ker C\)，则 \(3x=(B-C)x=0\)，从而 \(x=0\)。因此 \(V=\ker B\oplus\ker C\)，即 \(\dim\ker B+\dim\ker C=n\)。由秩-零度定理，
+\[
+\operatorname{\text{秩}}(A+E)+\operatorname{\text{秩}}(A-2E)
+=2n-\dim\ker B-\dim\ker C=n.
+\]
+
+\item[第 4 题] 由 \(AB=E\) 可得 \(\operatorname{\text{秩}}(AB)=\operatorname{\text{秩}}(E)=n\)。矩阵乘积满足 \(\operatorname{\text{秩}}(AB)\leq \operatorname{\text{秩}}(B)\)，故 \(\operatorname{\text{秩}}(B)\geq n\)。又因 \(B\) 有 \(n\) 列，\(\operatorname{\text{秩}}(B)\leq n\)。因此 \(\operatorname{\text{秩}}(B)=n\)。
+
+\item[第 5 题] 由 \((f,g)=1\)，存在 \(a(x),b(x)\in P[x]\)，使得
+\[
+a(x)f(x)+b(x)g(x)=1.
+\]
+由于 \(f(A)\) 与 \(g(A)\) 都是 \(A\) 的多项式，彼此可交换。
+
+若 \(X\in W\)，令
+\[
+X_1=b(A)g(A)X,\qquad X_2=a(A)f(A)X.
+\]
+则
+\[
+f(A)X_1=b(A)f(A)g(A)X=0,
+\]
+故 \(X_1\in V_1\)；同理
+\[
+g(A)X_2=a(A)g(A)f(A)X=0,
+\]
+故 \(X_2\in V_2\)。由贝祖等式代入 \(A\) 得 \(X=X_1+X_2\)，所以 \(W\subseteq V_1+V_2\)。反过来，若 \(X\in V_1\) 或 \(X\in V_2\)，就有 \(f(A)g(A)X=0\)，因此 \(V_1+V_2\subseteq W\)。于是 \(W=V_1+V_2\)。
+
+若 \(X\in V_1\cap V_2\)，则
+\[
+X=a(A)f(A)X+b(A)g(A)X=0,
+\]
+所以 \(V_1\cap V_2=\{0\}\)。因此 \(W=V_1\oplus V_2\)。
+
+\item[第 6 题] 令 \(t=\operatorname{tr}(A)\ne 0\)。因 \(\operatorname{rank}(A)=1\)，可写成 \(A=uv^{\mathsf T}\)，故 \(A^2=u(v^{\mathsf T}u)v^{\mathsf T}=\operatorname{tr}(A)A=tA\)。于是 \(A\) 的最小多项式整除 \(x(x-t)\)。该多项式有两个互异根，故 \(A\) 可对角化。又 \(\operatorname{im}(A)\) 为一维，且对任意 \(y\in\operatorname{im}(A)\)，有 \(Ay=ty\)，所以特征值 \(t\) 的重数为 1；零特征值的重数为 \(n-1\)。
+
+因此若尔当标准形为 \(\operatorname{diag}(t,0,\ldots,0)\)（当 \(n=1\) 时即 \([t]\)）。初等因子为 \(x-t\) 一次，以及 \(x\) 共 \(n-1\) 次。若 \(n\ge 2\)，不变因子按整除顺序为 \(n-2\) 个 \(x\)，再加 \(x(x-t)\)；当 \(n=2\) 时只有 \(x(x-t)\)。若 \(n=1\)，唯一非单位不变因子为 \(x-t\)。最小多项式在 \(n=1\) 时为 \(x-t\)，在 \(n\ge 2\) 时为 \(x(x-t)\)。
+
+\item[第 7 题] 令 \(H=\frac{A+A^{\mathsf T}}{2}\)，\(K=\frac{A-A^{\mathsf T}}{2}\)，则 \(A=H+K\)，其中 \(H\) 对称、\(K\) 反对称。对任意实向量 \(X\)，有 \(X^{\mathsf T}KX=0\)，故对每个非零 \(X\)，\(X^{\mathsf T}HX=X^{\mathsf T}AX>0\)。因此 \(H\) 是正定对称矩阵，从而 \(|H|>0\)。
+
+考虑矩阵族 \(A(t)=H+tK\)（\(0\le t\le 1\)）。对任意非零实向量 \(X\)，\(X^{\mathsf T}A(t)X=X^{\mathsf T}HX>0\)，所以每个 \(A(t)\) 都非奇异；否则存在非零 \(X\) 使 \(A(t)X=0\)，与上述不等式矛盾。因此 \(|A(t)|\) 在 \([0,1]\) 上连续且从不为零，符号不变。由于 \(|A(0)|=|H|>0\)，可得 \(|A|=|A(1)|>0\)。
+
+\item[第 8 题] 解：\(A\)为实对称矩阵，其特征多项式为
+\[
+\det(\lambda I-A)=\lambda^3+3\lambda^2-24\lambda+28=(\lambda-2)^2(\lambda+7).
+\]
+故特征值为\(2,2,-7\)。当\(\lambda=2\)时，特征空间满足\(x+2y-2z=0\)，可取两个互相正交的向量\((2,-1,0)^{\mathsf T}\)和\((2,4,5)^{\mathsf T}\)。当\(\lambda=-7\)时，可取特征向量\((1,2,-2)^{\mathsf T}\)。将它们单位化后组成正交矩阵
+\[
+Q=\begin{pmatrix}
+\dfrac{2}{\sqrt5}&\dfrac{2}{3\sqrt5}&\dfrac13\\
+-\dfrac{1}{\sqrt5}&\dfrac{4}{3\sqrt5}&\dfrac23\\
+0&\dfrac{5}{3\sqrt5}&-\dfrac23
+\end{pmatrix}.
+\]
+其列向量依次为特征值\(2,2,-7\)的单位特征向量，因此\(Q^{\mathsf T}AQ=\operatorname{diag}(2,2,-7)\)。
+
+\item[第 9 题] 按正定矩阵的通常定义，\(A\) 是实对称正定矩阵，故存在可逆的实对称正定平方根 \(A^{1/2}\)。令 \(C=A^{1/2}BA^{1/2}\)，则 \(C^{\mathsf T}=A^{1/2}B^{\mathsf T}A^{1/2}=A^{1/2}BA^{1/2}=C\)，所以 \(C\) 是实对称矩阵。又有 \((A^{1/2})^{-1}(AB)A^{1/2}=A^{-1/2}A B A^{1/2}=A^{1/2}BA^{1/2}=C\)，因此 \(AB\) 与 \(C\) 相似。实对称矩阵的特征值全为实数，相似矩阵有相同的特征值，故 \(AB\) 的特征值全为实数。
+
+\item[第 10 题] 设 \(A\in U\)、\(B\in W\)。则 \(A^{\mathsf T}=A\)、\(B^{\mathsf T}=-B\)，从而
+\[
+(A,B)=\operatorname{tr}(AB^{\mathsf T})=-\operatorname{tr}(AB).
+\]
+另一方面，利用 \(\operatorname{tr}(XY)=\operatorname{tr}(YX)\) 及转置不改变迹，有
+\[
+\operatorname{tr}(AB)=\operatorname{tr}((AB)^{\mathsf T})=\operatorname{tr}(B^{\mathsf T}A^{\mathsf T})=-\operatorname{tr}(BA)=-\operatorname{tr}(AB).
+\]
+故 \(\operatorname{tr}(AB)=0\)，于是 \((A,B)=0\)，即 \(U\perp W\)。
+
+对任意 \(C\in V\)，令
+\[
+C_1=\frac{C+C^{\mathsf T}}2,\qquad C_2=\frac{C-C^{\mathsf T}}2.
+\]
+则 \(C_1^{\mathsf T}=C_1\)，故 \(C_1\in U\)；且 \(C_2^{\mathsf T}=-C_2\)，故 \(C_2\in W\)。又 \(C=C_1+C_2\)，因此 \(V=U+W\)。若 \(C\in U\cap W\)，则 \(C=C^{\mathsf T}=-C\)，由于底域为实数，得 \(C=0\)。所以 \(U\cap W=\{0\}\)，从而 \(V=U\oplus W\)。
+\end{description}
+\end{document}

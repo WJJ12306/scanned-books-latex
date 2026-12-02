@@ -1,0 +1,199 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\lim_{R\to+\infty}\iint_D (x^2+y^2)e^{-(x^2+y^2)}\,dx\,dy\)，其中 \(D=\{(x,y)\mid |x|\le R,\ |y|\le R\}\)。
+
+\item[第 2 题] 设 $\varphi(t)=\int_0^1\ln\sqrt{x^2+t^2}\,dx$，$0\le t\le1$。求 $\varphi$ 在 $t=0$ 处的单侧导数。
+
+\item[第 3 题] 计算 $J=\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,dx$。
+
+\item[第 4 题] 求全微分 $(y+z)\,dx+(z+x)\,dy+(x+y)\,dz$ 的原函数 $u(x,y,z)$。
+
+\item[第 5 题] 计算 $\iint_S z^3\,dx\,dy$，其中 $S$ 是椭球面 $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$（$a,b,c>0$）的上半部分，并取外侧。
+
+\item[第 6 题] 用数列极限的 Cauchy 准则证明 $\lim_{n\to\infty}\sin n$ 不存在。
+
+\item[第 7 题] OCR修正：题号原显示为“三”。设不含原点的开区域 $D\subset\mathbb R^2$ 上的二元可微函数 $F$ 在直角坐标系下可表示为 $z=F(x,y)=f(x)g(y)$，$f(x)\ne0$，$g(y)\ne0$。它在极坐标系可表示为 $z=F(r\cos\theta,r\sin\theta)=h(r)$。求二元函数 $z=F(x,y)$ 的显式表达式。
+
+\item[第 8 题] 考察级数 $\displaystyle\sum_{n=1}^{\infty}\left(1+\frac12+\cdots+\frac1n\right)\frac{\sin n}{n}$ 的敛散性。
+
+\item[第 9 题] 设函数 $f$ 在 $\mathbb R$ 上有二阶导数，且 $f''(x)>0$。又设存在点 $x_0\in\mathbb R$，使得 $f(x_0)<0$，且 $\lim_{x\to-\infty}f'(x)=\alpha<0$，$\lim_{x\to+\infty}f'(x)=\beta>0$。证明：$f(x)$ 有且仅有 $2$ 个零点。
+
+\item[第 10 题] 设函数 $f$ 在有限区间 $[a,b]$ 上连续，且对任意的 $[\alpha,\beta]\subset[a,b]$，有 $\left|\int_\alpha^\beta f(x)\,dx\right|\le M|\beta-\alpha|^{s+1}$，其中 $M,s$ 为正常数。证明：$f(x)\equiv0$，$x\in[a,b]$。
+
+\item[第 11 题] OCR修正：题号原显示为空，按顺序修正为第七题。设函数 $f$ 在任意有界区间上可积，并且 $\lim_{x\to+\infty}f(x)=\alpha$，其中 $\alpha$ 为有限数。证明：$\lim_{y\to0^+}y\int_0^{+\infty}e^{-yx}f(x)\,dx=\alpha$。
+
+\item[第 12 题] 给定级数 $\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{n^x}$，其中 $a_n$ 均为实数。证明：(1) 若 $\sum_{n=1}^{\infty}\frac{a_n}{n^\lambda}$ 收敛，则对任意 $x>\lambda$，$\sum_{n=1}^{\infty}\frac{a_n}{n^x}$ 收敛；(2) 存在 $r\in[-\infty,+\infty]$，使得 $x>r$ 时 $\sum_{n=1}^{\infty}\frac{a_n}{n^x}$ 收敛；$x<r$ 时，该级数发散。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(D_R=[-R,R]^2\)，并设 \(f(x,y)=(x^2+y^2)e^{-(x^2+y^2)}\ge 0\)。当 \(R\to+\infty\) 时，区域 \(D_R\) 单调扩张并覆盖整个平面，由单调收敛定理，所求极限等于全平面积分。用极坐标变换可得
+\[
+\begin{aligned}
+\lim_{R\to+\infty}\iint_{D_R} f(x,y)\,dx\,dy
+&=\int_0^{2\pi}\int_0^{+\infty}r^2e^{-r^2}\,r\,dr\,d\theta\\
+&=2\pi\int_0^{+\infty}r^3e^{-r^2}\,dr.
+\end{aligned}
+\]
+令 \(u=r^2\)，则 \(r^3\,dr=\tfrac12u\,du\)，因此
+\[
+2\pi\int_0^{+\infty}r^3e^{-r^2}\,dr
+=\pi\int_0^{+\infty}ue^{-u}\,du
+=\pi,
+\]
+其中 \(\int_0^{+\infty}ue^{-u}\,du=1\)。故极限为 \(\boxed{\pi}\)。
+
+\item[第 2 题] 对 $t>0$，可在积分号下对参数求导，得到
+\[
+\varphi'(t)=\int_0^1\frac{t}{x^2+t^2}\,dx
+=\int_0^{1/t}\frac{1}{1+u^2}\,du
+=\arctan\frac1t,
+\]
+其中换元为 $x=tu$。因此 $\lim_{t\to0^+}\varphi'(t)=\frac\pi2$。
+
+此外，$\varphi(t)\to\varphi(0)$（由被积函数在 $t\to0^+$ 时的控制收敛可得），且 $\varphi'$ 在 $(0,1]$ 上有界。对 $0<\varepsilon<t$ 用微积分基本定理并令 $\varepsilon\to0^+$，有
+\[
+\frac{\varphi(t)-\varphi(0)}{t}
+=\frac1t\int_0^t\varphi'(s)\,ds.
+\]
+右端是 $\varphi'(s)$ 在 $(0,t)$ 上的平均值，故当 $t\to0^+$ 时趋于 $\frac\pi2$。所以
+\[
+\boxed{\varphi'_+(0)=\frac\pi2}.
+\]
+
+\item[第 3 题] 令 \(f(x)=\frac{\sin x}{1+\cos^2 x}\)。作代换 \(x=\pi-t\)，有 \(J=\int_0^\pi(\pi-t)f(t)\,dt\)。与原式相加得
+\[
+2J=\pi\int_0^\pi f(x)\,dx.
+\]
+令 \(u=\cos x\)，则
+\[
+\int_0^\pi f(x)\,dx=\int_{-1}^{1}\frac{du}{1+u^2}=\frac{\pi}{2}.
+\]
+因此 \(J=\frac{\pi^2}{4}\)。
+
+\item[第 4 题] 由 $u_x=y+z$，对 $x$ 积分得
+\[
+u=x(y+z)+\phi(y,z).
+\]
+再由 $u_y=x+\phi_y(y,z)=z+x$，得 $\phi_y(y,z)=z$，故
+\[
+\phi(y,z)=yz+\psi(z).
+\]
+于是 $u=xy+xz+yz+\psi(z)$。由 $u_z=x+y+\psi'(z)=x+y$，得 $\psi'(z)=0$。因此
+\[
+u(x,y,z)=xy+xz+yz+C,
+\]
+其中 $C$ 为任意常数。
+
+\item[第 5 题] 上半椭球的外法向量的 $z$ 分量为正，因此第二型曲面积分中的 $dx\,dy$ 可直接投影到椭圆区域 $D=\{(x,y):x^2/a^2+y^2/b^2\le 1\}$：
+\[
+\iint_S z^3\,dx\,dy=\iint_D c^3\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)^{3/2}\,dx\,dy.
+\]
+令 $x=a\rho\cos\theta$、$y=b\rho\sin\theta$，其中 $0\le\rho\le1$、$0\le\theta\le2\pi$，Jacobian 为 $ab\rho$。于是
+\[
+\begin{aligned}
+\iint_S z^3\,dx\,dy
+&=abc^3\int_0^{2\pi}\int_0^1(1-\rho^2)^{3/2}\rho\,d\rho\,d\theta\\
+&=2\pi abc^3\cdot\frac12\int_0^1u^{3/2}\,du
+=\frac{2\pi abc^3}{5},
+\end{aligned}
+\]
+其中最后一步令 $u=1-\rho^2$。
+
+\item[第 6 题] 反设数列 $\{\sin n\}$ 是 Cauchy 列。实数完备，因此它收敛；设 $\sin n\to L$。于是 $\sin(n+1)\to L$ 且 $\sin(n-1)\to L$。由恒等式
+\[
+\sin(n+1)-\sin(n-1)=2\sin 1\cos n
+\]
+以及 $\sin 1\ne 0$，可得 $\cos n\to 0$。再由
+\[
+\sin(n+1)=\sin n\cos 1+\cos n\sin 1
+\]
+取极限，得到 $L=L\cos 1$。因为 $\cos 1\ne 1$，故 $L=0$。但由 $\sin^2 n+\cos^2 n=1$ 取极限，得到 $L^2+0=1$，与 $L=0$ 矛盾。因此 $\{\sin n\}$ 不是 Cauchy 列。由收敛数列必为 Cauchy 列，知 $\lim_{n\to\infty}\sin n$ 不存在。
+
+\item[第 7 题] 按数学分析中“开区域”通常指连通开集。由 \(F(r\cos\theta,r\sin\theta)=h(r)\)，沿圆周方向的方向导数为零：\[-yF_x+xF_y=0.\]利用 \(F=f(x)g(y)\)，在 \(xy\ne0\) 处代入并除以非零因子，得\[\frac{f'(x)}{x f(x)}=\frac{g'(y)}{y g(y)}.\]在任一包含于 \(D\) 且避开坐标轴的小矩形内，左、右两边分别只依赖于 \(x,y\)，故在该矩形上同为常数，记为 \(2\lambda\)。于是局部有 \(f'/f=2\lambda x\)、\(g'/g=2\lambda y\)，积分得局部形式 \(F=C e^{\lambda(x^2+y^2)}\)。这些局部参数在重叠处一致；坐标轴上的点由连续性延拓。由于 \(D\) 连通，局部表达式在整个 \(D\) 上粘合为同一组常数，故\[\boxed{F(x,y)=C e^{\lambda(x^2+y^2)},\qquad C\ne0,\quad \lambda\in\mathbb R.}\]反之，此式可写成 \(f(x)=C e^{\lambda x^2}\)、\(g(y)=e^{\lambda y^2}\)，且只依赖于 \(r=\sqrt{x^2+y^2}\)，满足题设。若“开区域”不作连通理解，则结论只能保证在每个连通分支上分别为 \(C_\alpha e^{\lambda_\alpha(x^2+y^2)}\)，未必全域共用同一组常数。
+
+\item[第 8 题] 记 $H_n=1+\frac12+\cdots+\frac1n$，并令 $b_n=H_n/n$。有 $b_n\to0$（例如 $H_n\le 1+\ln n$）。此外，$b_{n+1}\le b_n$ 等价于 $H_n\ge n/(n+1)$，成立，故 $b_n$ 单调递减。
+
+几何级数求和可知，$\sum_{n=1}^N e^{in}=e^i(1-e^{iN})/(1-e^i)$ 对所有 $N$ 有界，故其虚部 $\sum_{n=1}^N\sin n$ 有界。由 Dirichlet 判别法，原级数收敛。
+
+再考察绝对收敛性。恒等式
+\[\sin^2 n+\sin^2(n+1)=1-\cos(2n+1)\cos 1\]
+给出 $\sin^2 n+\sin^2(n+1)\ge 1-|\cos1|$。令 $c=\sqrt{(1-|\cos1|)/2}>0$，则每一对相邻整数 $2m-1,2m$ 中至少有一个 $k_m$ 满足 $|\sin k_m|\ge c$。由于 $b_n$ 递减，$b_{k_m}\ge b_{2m}$，所以
+\[\sum_{n=1}^{\infty}b_n|\sin n|\ge c\sum_{m=1}^{\infty}b_{2m}=c\sum_{m=1}^{\infty}\frac{H_{2m}}{2m}.\]
+又 $H_{2m}\ge\int_1^{2m+1}\frac{dx}{x}=\ln(2m+1)$，故右侧发散。因此原级数收敛但不绝对收敛，即条件收敛。
+
+\item[第 9 题] 由 $f''(x)>0$，可知 $f'$ 严格递增。结合 $\lim_{x\to-\infty}f'(x)=\alpha<0$ 和 $\lim_{x\to+\infty}f'(x)=\beta>0$，并利用 $f'$ 的连续性，存在唯一 $c\in\mathbb R$ 使 $f'(c)=0$。因此 $f'(x)<0$（$x<c$），$f'(x)>0$（$x>c$），故 $f$ 在 $(-\infty,c)$ 严格递减，在 $(c,+\infty)$ 严格递增，且 $f(c)$ 是全局最小值。于是 $f(c)\le f(x_0)<0$。
+
+再证两端函数值趋于 $+\infty$。由 $f'(x)\to\alpha<0$，可取 $A<c$，使得 $x\le A$ 时 $f'(x)<\alpha/2<0$。对 $x<A$，
+\[
+f(A)-f(x)=\int_x^A f'(t)\,dt\le \frac{\alpha}{2}(A-x),
+\]
+从而 $f(x)\ge f(A)-\frac{\alpha}{2}(A-x)\to+\infty$（$x\to-\infty$）。同理，由 $f'(x)\to\beta>0$，可取 $B>c$，使得 $x\ge B$ 时 $f'(x)>\beta/2>0$。对 $x>B$，
+\[
+f(x)-f(B)=\int_B^x f'(t)\,dt\ge\frac{\beta}{2}(x-B)\to+\infty,
+\]
+故 $f(x)\to+\infty$（$x\to+\infty$）。
+
+因此可取 $a<c<b$ 使 $f(a)>0$、$f(b)>0$。由介值定理，$f$ 在 $(a,c)$ 和 $(c,b)$ 各至少有一个零点；由其在 $(-\infty,c)$、$(c,+\infty)$ 上分别严格单调，每侧至多有一个零点。又 $f(c)<0$，故 $f(x)$ 有且仅有 $2$ 个零点。
+
+\item[第 10 题] 若 $a=b$，结论显然。以下设 $a<b$。任取 $x_0\in[a,b]$，反设 $f(x_0)\ne0$。由连续性，可在 $x_0$ 附近的某个区间内使 $f$ 与 $f(x_0)$ 同号，且 $|f(x)|\ge |f(x_0)|/2$。即使 $x_0$ 是端点，也可在 $[a,b]$ 内取这样的单侧区间。于是对充分小的 $h>0$，存在长度为 $h$ 的区间 $[\alpha,\beta]\subset[a,b]$，使得
+\[
+\left|\int_\alpha^\beta f(x)\,dx\right|
+\ge \frac{|f(x_0)|}{2}h.
+\]
+结合题设估计，得到
+\[
+\frac{|f(x_0)|}{2}h\le Mh^{s+1},
+\qquad\text{即}\qquad
+\frac{|f(x_0)|}{2}\le Mh^s.
+\]
+令 $h\to0^+$，因 $s>0$，右端趋于 $0$，与 $f(x_0)\ne0$ 矛盾。因此任意 $x_0\in[a,b]$ 都有 $f(x_0)=0$，故 $f(x)\equiv0$。
+
+\item[第 11 题] 对任意 $y>0$，由 $f$ 在有界区间上可积且 $f(x)\to\alpha$ 可知，$f$ 在充分大的 $x$ 上有界，故积分 $\int_0^{+\infty}e^{-yx}f(x)\,dx$ 绝对收敛。又有 $y\int_0^{+\infty}e^{-yx}\,dx=1$，于是
+\[
+y\int_0^{+\infty}e^{-yx}f(x)\,dx-\alpha
+=y\int_0^{+\infty}e^{-yx}\bigl(f(x)-\alpha\bigr)\,dx.
+\]
+任取 $\varepsilon>0$。由 $f(x)\to\alpha$，可取 $A>0$，使得 $x\ge A$ 时 $|f(x)-\alpha|<\varepsilon$。因此
+\[
+\begin{aligned}
+\left|y\int_0^{+\infty}e^{-yx}(f(x)-\alpha)\,dx\right|
+&\le y\int_0^A|f(x)-\alpha|\,dx
+ +\varepsilon y\int_A^{+\infty}e^{-yx}\,dx\\
+&\le y\int_0^A|f(x)-\alpha|\,dx+\varepsilon.
+\end{aligned}
+\]
+因 $f$ 在 $[0,A]$ 上可积，第一项随 $y\to0^+$ 趋于 $0$。故上述差的绝对值上极限不超过 $\varepsilon$。令 $\varepsilon\to0^+$，即得 $\lim_{y\to0^+}y\int_0^{+\infty}e^{-yx}f(x)\,dx=\alpha$。
+
+\item[第 12 题] (1) 设 $u_n=\frac{a_n}{n^\lambda}$。由假设，级数 $\sum_{n=1}^{\infty}u_n$ 收敛，故其部分和有界。对任意 $x>\lambda$，令 $\mu=x-\lambda>0$，则
+\[
+\frac{a_n}{n^x}=u_n\frac{1}{n^\mu}.
+\]
+数列 $1/n^\mu$ 单调递减并趋于 $0$。由 Dirichlet 判别法，级数 $\sum_{n=1}^{\infty}a_n/n^x$ 收敛。
+
+
+(2) 令
+\[
+E=\left\{x\in\mathbb R:\sum_{n=1}^{\infty}\frac{a_n}{n^x}\text{ 收敛}\right\}.
+\]
+由 (1)，若 $\lambda\in E$，则所有 $x>\lambda$ 也属于 $E$，所以 $E$ 向右封闭。取扩充实数 $r=\inf E$，约定 $\inf\varnothing=+\infty$。
+
+若 $r$ 为有限实数且 $x>r$，由下确界定义，存在 $\lambda\in E$ 使 $\lambda<x$；再由 (1) 得 $x\in E$。若 $x<r$，则 $x\notin E$，否则 $r\le x$，矛盾。
+
+若 $r=-\infty$，则 $E$ 无实数下界；对任意实数 $x$，可取 $\lambda\in E$ 且 $\lambda<x$，从而 $x\in E$。若 $r=+\infty$，则 $E=\varnothing$，所有实数处级数均发散。因此，题述结论成立；在有限端点 $x=r$ 处不作断言。
+\end{description}
+\end{document}

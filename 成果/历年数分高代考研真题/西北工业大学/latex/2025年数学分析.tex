@@ -1,0 +1,167 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北工业大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 用极限的严格数学定义证明：\((1)\ \displaystyle\lim_{x\to-\infty}\ln\left(1+\frac1x\right)=0;\quad (2)\ \displaystyle\lim_{n\to\infty}\frac{e^n}{n!}=0.\)
+
+\item[第 2 题] 解答如下问题：\((1)\) 求极限 \(\displaystyle\lim_{x\to0^+}\frac{x^x-x^{\sin x}}{x^2}\)。\((2)\) 求级数的和 \(\displaystyle\sum_{n=2}^{\infty}\frac{1}{n(n-1)3^n}\)。
+
+\item[第 3 题] 试用确界原理证明有限覆盖定理。
+
+\item[第 4 题] 证明：若 \(f\) 是区间 \([a,b]\) 上只有有限个间断点的有界函数，则 \(f\) 在 \([a,b]\) 上黎曼可积。
+
+\item[第 5 题] 计算 \(\displaystyle\int_0^{+\infty}\frac{\cos ax-\cos bx}{x^2}\,dx\)，其中 \(b>a>0\)。
+
+\item[第 6 题] 设 \(n\) 为正整数，\(x,y>0\)，用条件极值方法证明 \(\displaystyle\frac{x^n+y^n}{2}\ge\left(\frac{x+y}{2}\right)^n\)。
+
+\item[第 7 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上一致连续，证明：存在 \(a,b>0\)，使得 \(|f(x)|\le a|x|+b\)。
+
+\item[第 8 题] 计算曲面积分 \(\displaystyle I=\iint_S\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{\sqrt{(x^2+y^2+z^2)^3}}\)，其中 \(S\) 为曲面 \(\frac{x^2}{2}+\frac{y^2}{3}+\frac{z^2}{4}=1\)，取其外侧。
+
+\item[第 9 题] 设 \(f(x)\) 是定义在 \((-\infty,+\infty)\) 上的凸函数且有上界，证明：\(f(x)\) 是常数。
+
+\item[第 10 题] 设 \(f(x)\) 在 \([a,b]\) 上连续，非负且严格单调递增。由积分中值定理，对任意正整数 \(k\)，存在 \(x_k\in[a,b]\)，使得 \(\displaystyle f^k(x_k)=\frac1{b-a}\int_a^b f^k(x)\,dx\)。证明：\(\displaystyle\lim_{k\to\infty}x_k=b\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 任取 \(\varepsilon>0\)，令 \(A=\max\{2,2/\varepsilon\}\)。当 \(x<-A\) 时，\(t=1/x\) 满足 \(|t|<1/2\)。由拉格朗日中值定理，存在 \(\theta\in(0,1)\)，使得
+\[
+\ln(1+t)-\ln 1=\frac{t}{1+\theta t}.
+\]
+因为 \(|1+\theta t|\ge 1-|t|>1/2\)，所以
+\[
+\left|\ln\left(1+\frac1x\right)\right|\le 2\left|\frac1x\right|<\varepsilon.
+\]
+因此按函数在 \(-\infty\) 处极限的严格定义，\(\displaystyle\lim_{x\to-\infty}\ln\left(1+\frac1x\right)=0\)。
+
+
+(2) 令 \(u_n=e^n/n!\)。则 \(u_{n+1}/u_n=e/(n+1)\)。当 \(n\ge6\) 时，\(e/(n+1)\le e/7<1/2\)，故对 \(n\ge6\)，
+\[
+0<u_n\le u_6\left(\frac12\right)^{n-6}=\frac{e^6}{6!}\left(\frac12\right)^{n-6}.
+\]
+任取 \(\varepsilon>0\)。由于右侧随 \(n\to\infty\) 趋于 \(0\)，可取整数 \(N\ge6\)，使得当 \(n>N\) 时右侧小于 \(\varepsilon\)。于是当 \(n>N\) 时，\(\left|e^n/n!-0\right|=u_n<\varepsilon\)。这正是数列极限的严格定义，故 \(\displaystyle\lim_{n\to\infty}e^n/n!=0\)。
+
+\item[第 2 题] (1) 令 \(A=x\ln x\)、\(B=(\sin x)\ln x\)。由指数函数的拉格朗日中值定理，存在介于 \(A\) 与 \(B\) 之间的 \(\theta_x\)，使得
+\[
+x^x-x^{\sin x}=e^{\theta_x}(A-B)=e^{\theta_x}(x-\sin x)\ln x.
+\]
+当 \(x\to0^+\) 时，\(A,B\to0\)，故 \(e^{\theta_x}\) 有界；又 \(x-\sin x=O(x^3)\)。因此
+\[
+\left|\frac{x^x-x^{\sin x}}{x^2}\right|\le Cx|\ln x|\longrightarrow0,
+\]
+所以极限为 \(0\)。
+
+
+(2) 对 \(|t|<1\)，令
+\[
+S(t)=\sum_{n=2}^{\infty}\frac{t^n}{n(n-1)}.
+\]
+在收敛半径内逐项求导得
+\[
+S'(t)=\sum_{n=2}^{\infty}\frac{t^{n-1}}{n-1}=\sum_{m=1}^{\infty}\frac{t^m}{m}=-\ln(1-t).
+\]
+由 \(S(0)=0\)，可得
+\[
+S(t)=\int_0^t-\ln(1-u)\,du=t+(1-t)\ln(1-t).
+\]
+令 \(t=\frac13\)，原级数的和为
+\[
+\boxed{\frac13+\frac23\ln\frac23}.
+\]
+
+\item[第 3 题] 设 \(\mathcal U\) 是 \([a,b]\) 的开覆盖，令
+\[
+E=\{x\in[a,b]:[a,x]\text{ 可由 }\mathcal U\text{ 中有限多个开集覆盖}\}.
+\]
+取 \(U_0\in\mathcal U\) 使 \(a\in U_0\)。由开性，存在 \(\delta_0>0\)，使 \([a,a+\delta_0]\cap[a,b]\subset U_0\)，故 \(E\ne\varnothing\)。又 \(E\subset[a,b]\)，故 \(E\) 有上界。令 \(c=\sup E\)。
+
+先证 \(c=b\)。若 \(c<b\)，取 \(U\in\mathcal U\) 使 \(c\in U\)。存在 \(\delta>0\)，使 \((c-\delta,c+\delta)\cap[a,b]\subset U\)。由 \(c=\sup E\)，可取 \(x\in E\) 满足 \(c-\delta/2<x\le c\)。令
+\[
+\varepsilon=\min\{\delta/2,(b-c)/2\}>0.
+\]
+则 \(c+\varepsilon\in[a,b]\)，且 \([x,c+\varepsilon]\subset U\)。由于 \(x\in E\)，\([a,x]\) 有限可覆盖；再加上 \(U\) 即得 \([a,c+\varepsilon]\) 有限可覆盖，故 \(c+\varepsilon\in E\)，与 \(c=\sup E\) 矛盾。因此 \(c=b\)。
+
+最后，取 \(U_b\in\mathcal U\) 使 \(b\in U_b\)。由开性，存在 \(\eta>0\)，使 \((b-\eta,b+\eta)\cap[a,b]\subset U_b\)。由于 \(b=\sup E\)，可取 \(x\in E\) 满足 \(b-\eta<x\le b\)。于是 \([a,x]\) 有限可覆盖，且 \([x,b]\subset U_b\)，故 \([a,b]\) 有限可覆盖。有限覆盖定理得证。
+
+\item[第 4 题] 若 \(a=b\)，结论显然。以下设 \(a<b\)。设 \(f\) 的间断点为 \(c_1,\ldots,c_m\)。若 \(m=0\)，则 \(f\) 在 \([a,b]\) 上连续，故黎曼可积。现设 \(m\ge 1\)。由于 \(f\) 有界，可取 \(M>0\)，使得 \(|f(x)|\le M\) 对所有 \(x\in[a,b]\) 成立。
+
+任给 \(\varepsilon>0\)。对每个间断点 \(c_j\)，取开区间 \(I_j\)，使得这些区间与 \([a,b]\) 的交集总长度 \(L\) 满足 \(L<\varepsilon/(4M)\)。令 \(K=[a,b]\setminus\bigcup_{j=1}^m I_j\)。这是紧集，且 \(f\) 在其每一点连续。记 \(\eta=\varepsilon/(2(b-a))\)。对每个 \(x\in K\)，由连续性可取相对开邻域 \(V_x\)，使得任意 \(s,t\in V_x\) 都有 \(|f(s)-f(t)|<\eta\)。由紧性，有限个这样的邻域覆盖 \(K\)。由 Lebesgue 数引理，存在 \(\delta>0\)，使得 \(K\) 中直径小于 \(\delta\) 的任一子集都包含在某个 \(V_x\) 中。
+
+取网格小于 \(\delta\) 的分割，并把各 \(I_j\) 与 \([a,b]\) 相交所得区间的端点加入分割。这样，每个不在 \(\bigcup_j I_j\) 内的分割小区间都包含于 \(K\)，且因其长度小于 \(\delta\)，包含在某个 \(V_x\) 中；故其上 \(f\) 的振幅小于 \(\eta\)。这些小区间对上、下和之差的总贡献不超过 \(\eta(b-a)=\varepsilon/2\)。其余小区间落在 \(\bigcup_j I_j\) 内，振幅至多为 \(2M\)，总长度不超过 \(L\)，贡献小于 \(2ML<\varepsilon/2\)。因此存在分割 \(P\) 使 \(U(P,f)-L(P,f)<\varepsilon\)。由黎曼可积判别准则，\(f\) 在 \([a,b]\) 上黎曼可积。
+
+\item[第 5 题] 记 \(I=\displaystyle\int_0^{+\infty}\frac{\cos ax-\cos bx}{x^2}\,dx\)。当 \(x\to0^+\) 时，\(\cos ax-\cos bx=\frac{b^2-a^2}{2}x^2+O(x^4)\)，故被积函数在 0 附近有有限极限。无穷远处分子有界，且 \(x^{-2}\) 可积，因此原积分在无穷远处绝对收敛。
+
+在 \([\rho,R]\) 上分部积分：
+\[
+\int_\rho^R\frac{\cos ax-\cos bx}{x^2}\,dx
+=\left[-\frac{\cos ax-\cos bx}{x}\right]_\rho^R-\int_\rho^R\frac{a\sin ax-b\sin bx}{x}\,dx.
+\]
+令 \(\rho\to0^+\)、\(R\to+\infty\)，边界项趋于 0，因而
+\[
+I=\int_0^{+\infty}\frac{b\sin bx-a\sin ax}{x}\,dx.
+\]
+由 Dirichlet 积分 \(\displaystyle\int_0^{+\infty}\frac{\sin(cx)}{x}\,dx=\frac\pi2\)（\(c>0\)），得
+\[
+I=b\frac\pi2-a\frac\pi2=\boxed{\frac\pi2(b-a)}.
+\]
+
+\item[第 6 题] 当 \(n=1\) 时，等式成立。设 \(n\ge2\)，并令 \(s=x+y>0\)。在约束集 \(K=\{(X,Y):X+Y=s,\ X\ge0,\ Y\ge0\}\) 上，函数 \(\Phi(X,Y)=X^n+Y^n\) 连续，故取得最小值。若最小值在内部取得，拉格朗日乘数法给出 \(nX^{n-1}=nY^{n-1}\)，从而 \(X=Y=s/2\)，此时 \(\Phi=2(s/2)^n\)。若最小值在边界取得，则其值为 \(s^n\)；但 \(s^n>2(s/2)^n\)（因为 \(n\ge2\)），而 \((s/2,s/2)\in K\)，故边界不可能是最小值点。因此 \(\Phi\) 的最小值为 \(2(s/2)^n\)。原来的 \((x,y)\) 属于 \(K\)，于是 \(x^n+y^n\ge2((x+y)/2)^n\)，两边除以 \(2\)，即得 \(\displaystyle\frac{x^n+y^n}{2}\ge\left(\frac{x+y}{2}\right)^n\)。
+
+\item[第 7 题] 取 \(\varepsilon=1\)。由一致连续性，存在 \(\delta>0\)，使得对任意 \(u,v\ge0\)，若 \(|u-v|<\delta\)，则 \(|f(u)-f(v)|<1\)。令 \(h=\delta/2\)。任取 \(x\ge0\)，取整数 \(m\ge0\) 使 \(mh\le x<(m+1)h\)。沿点列 \(0,h,2h,\ldots,mh,x\)，相邻两点距离均小于 \(\delta\)，故
+\[
+|f(x)-f(0)|\le \sum_{j=1}^{m}|f(jh)-f((j-1)h)|+|f(x)-f(mh)|<m+1.
+\]
+又 \(m\le x/h\)，所以
+\[
+|f(x)|\le |f(0)|+m+1\le \frac{x}{h}+|f(0)|+1.
+\]
+取 \(a=1/h>0\)、\(b=|f(0)|+1>0\)。因 \(x=|x|\) 对所有 \(x\ge0\) 成立，所求不等式成立。
+
+\item[第 8 题] 令 \(\mathbf F(x,y,z)=\dfrac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\)。题中曲面积分就是 \(\mathbf F\) 穿过椭球面 \(S\) 外侧的通量。对 \(r=\sqrt{x^2+y^2+z^2}>0\)，有
+\[
+\operatorname{div}\mathbf F=\frac{3}{r^3}-\frac{3(x^2+y^2+z^2)}{r^5}=0.
+\]
+取充分小的 \(\rho>0\)，使球面 \(S_\rho:\ x^2+y^2+z^2=\rho^2\) 完全位于椭球面内，并令 \(\Omega_\rho\) 为两曲面之间的区域。对 \(\Omega_\rho\) 应用 Gauss 公式。其内边界上的外法向量指向球心，故在 \(S_\rho\) 上 \(\mathbf n_\Omega=-(x,y,z)/\rho\)，从而 \(\mathbf F\cdot\mathbf n_\Omega=-1/\rho^2\)。因此
+\[
+0=\iiint_{\Omega_\rho}\operatorname{div}\mathbf F\,dV
+=I+\iint_{S_\rho}\mathbf F\cdot\mathbf n_\Omega\,dS
+=I-4\pi,
+\]
+所以 \(\boxed{I=4\pi}\)。
+
+\item[第 9 题] 任取 \(x_1<x_2\)。设 \(m=\frac{f(x_2)-f(x_1)}{x_2-x_1}\)。若 \(m>0\)，则由凸函数的割线斜率单调性，对任意 \(t>x_2\)，有 \(\frac{f(t)-f(x_1)}{t-x_1}\ge\frac{f(x_2)-f(x_1)}{x_2-x_1}=m\)。所以 \(f(t)\ge f(x_1)+m(t-x_1)\to+\infty\ (t\to+\infty)\)，这与 \(f\) 有上界矛盾。若 \(m<0\)，则对任意 \(t<x_1\)，仍由凸函数的割线斜率单调性，\(\frac{f(x_1)-f(t)}{x_1-t}\le\frac{f(x_2)-f(x_1)}{x_2-x_1}=m<0\)。因此 \(f(t)\ge f(x_1)-m(x_1-t)\to+\infty\ (t\to-\infty)\)，也与 \(f\) 有上界矛盾。故只能有 \(m=0\)，即 \(f(x_1)=f(x_2)\)。由于 \(x_1<x_2\) 任意，\(f\) 在整个实轴上为常数。
+
+\item[第 10 题] 令
+\[
+A_k=\frac1{b-a}\int_a^b f^k(x)\,dx.
+\]
+由于题设中的分母为 \(b-a\)，有 \(a<b\)；又因 \(f\) 非负且严格递增，故 \(f(b)>0\)。由 \(0\le f(x)\le f(b)\)，得到
+\[
+A_k^{1/k}\le f(b).
+\]
+任取 \(0<\varepsilon<f(b)\)。由 \(f\) 在 \(b\) 处连续，可取 \(0<\delta<b-a\)，使得对 \(b-\delta\le x\le b\)，有 \(f(x)>f(b)-\varepsilon\)。于是
+\[
+A_k\ge \frac{\delta}{b-a}\bigl(f(b)-\varepsilon\bigr)^k,
+\]
+从而
+\[
+\liminf_{k\to\infty}A_k^{1/k}\ge f(b)-\varepsilon.
+\]
+令 \(\varepsilon\to0^+\)，结合上界可得 \(A_k^{1/k}\to f(b)\)。由题设，\(f(x_k)=A_k^{1/k}\)，故 \(f(x_k)\to f(b)\)。
+
+任取 \(c\in[a,b)\)。严格递增性给出 \(f(c)<f(b)\)，因此当 \(k\) 充分大时，\(f(x_k)>f(c)\)，进而 \(x_k>c\)。又始终有 \(x_k\le b\)，所以对每个 \(c\in[a,b)\)，最终有 \(c<x_k\le b\)。这就说明 \(\displaystyle\lim_{k\to\infty}x_k=b\)。
+\end{description}
+\end{document}

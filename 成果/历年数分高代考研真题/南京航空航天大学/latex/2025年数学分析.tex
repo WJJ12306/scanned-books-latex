@@ -1,0 +1,236 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京航空航天大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求下列极限和积分：
+
+1. \(\displaystyle \lim_{x\to 0}\left(\frac{e^x+e^{2x}+e^{3x}}{3}\right)^{1/x}\)。
+
+2. \(\displaystyle \int_0^1\frac{e^x(1-x)^2}{(1+x^2)^2}\,dx\)。
+
+\item[第 2 题] 设 \(f(x)\) 在 \([a,+\infty)\) 上有定义。证明：\(\displaystyle\lim_{x\to+\infty}f(x)=A\) 的充要条件是：对任意包含在 \([a,+\infty)\) 上的单调递增数列 \(\{x_n\}\)，若 \(x_n\to+\infty\)，则 \(f(x_n)\to A\)。
+
+\item[第 3 题] 解答如下问题：
+
+1. 设 \(f(x)\) 在 \((a,b)\) 上连续，且 \(\lim_{x\to a+}f(x)\)、\(\lim_{x\to b-}f(x)\) 均存在且有限。证明：\(f(x)\) 在 \((a,b)\) 上一致连续。
+
+2. 证明：\(f(x)=\frac{|\sin x|}{x}\) 在 \((0,1)\) 与 \((-1,0)\) 上一致连续，但在 \(0<|x|<1\) 上不一致连续。
+
+\item[第 4 题] 设 \(0<a<b\)，\(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上可导。
+
+1. 证明：存在 \(\xi\in(a,b)\)，使得 \(f(b)-f(a)=\xi f'(\xi)\ln\frac ba\)。
+
+2. 设 \(x>0\)，证明：\(\displaystyle\lim_{n\to\infty}n(\sqrt[n]{x}-1)=\ln x\)。
+
+\item[第 5 题] 设 \(f(x)\) 在 \([a,b]\) 上二阶可导，且 \(f''(x)\ge0\)、\(f(x)\le0\)。证明：\(\displaystyle f(x)\ge\frac{2}{b-a}\int_a^b f(t)\,dt\)，\(x\in[a,b]\)。
+
+\item[第 6 题] 设 \(\displaystyle f_n(x)=\sum_{k=1}^n\frac1n\cos\left(x+\frac{k}{n}\right)\)，\(n=1,2,\cdots\)。求 \(\{f_n(x)\}\) 的极限函数，并证明 \(\{f_n(x)\}\) 在 \(( -\infty,+\infty)\) 上一致收敛。
+
+\item[第 7 题] 讨论 \(\displaystyle\int_1^{+\infty}\frac{\sin x\cos(1/x)}{x}\,dx\) 是绝对收敛、条件收敛还是发散。
+
+\item[第 8 题] 点 \(P(x_0,y_0,z_0)\) 是球面 \(x^2+y^2+z^2=1\) 上的点，且 \(x_0,y_0,z_0>0\)。求球面在点 \(P\) 的切平面与三个坐标平面围成的四面体体积的最小值。
+
+\item[第 9 题] 设 \(f(x)=e^{\sqrt2 x}\)（\(0\le x\le 2\pi\)），求 \(f(x)\) 在 \([0,2\pi]\) 上的 Fourier 级数，并求级数的收敛函数以及 \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2+2}\) 的值。
+
+\item[第 10 题] 设 \(f(x,y)\) 在 \((0,1)\) 附近存在一阶连续偏导数，且 \(f_y(0,1)\ne0\)、\(f(0,1)=0\)。证明：\(\displaystyle f\left(x,\int_0^t\sin u\,du\right)=0\) 在点 \((0,\frac\pi2)\) 附近唯一确定单值函数 \(t=\varphi(x)\)，并求 \(\varphi'(0)\)。
+
+\item[第 11 题] 椭球面 \(S:\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\)，\(z\ge0\)，\((\cos\alpha,\cos\beta,\cos\gamma)\) 是椭球面上的单位外法向量。求曲面积分 \(\displaystyle\iint_S z\left(\frac{x}{a^2}\cos\alpha+\frac{y}{b^2}\cos\beta+\frac{z}{c^2}\cos\gamma\right)dS\)。
+
+\item[第 12 题] 求重积分 \(\displaystyle\iint_D\frac{(\sqrt{x}+\sqrt{y})^4}{x^2}\,dx\,dy\)，其中 \(D\) 为 \(\sqrt{x}+\sqrt{y}=1\)、\(\sqrt{x}+\sqrt{y}=2\)，与 \(y=x\) 及 \(x\) 轴所围区域。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 令 \(A(x)=\frac{e^x+e^{2x}+e^{3x}}{3}\)。则 \(A(0)=1\)，且 \(A'(0)=\frac{1+2+3}{3}=2\)，所以 \(A(x)=1+2x+o(x)\)。因此 \(\frac{\ln A(x)}{x}\to 2\)，原极限为 \(\exp\!\left(\lim_{x\to0}\frac{\ln A(x)}{x}\right)=e^2\)。
+
+
+2. 有
+\[\left(\frac{e^x}{1+x^2}\right)'=\frac{e^x(1+x^2)-2xe^x}{(1+x^2)^2}=\frac{e^x(1-x)^2}{(1+x^2)^2}.\]
+故
+\[\int_0^1\frac{e^x(1-x)^2}{(1+x^2)^2}\,dx=\left[\frac{e^x}{1+x^2}\right]_0^1=\frac e2-1.\]
+
+\item[第 2 题] 必要性：若 \(\lim_{x\to+\infty}f(x)=A\)，则对任意 \(\varepsilon>0\)，存在 \(M\ge a\)，使得当 \(x>M\) 时，\(\lvert f(x)-A\rvert<\varepsilon\)。若 \(x_n\to+\infty\)，则存在 \(N\)，使得当 \(n\ge N\) 时，\(x_n>M\)。因此 \(\lvert f(x_n)-A\rvert<\varepsilon\)，即 \(f(x_n)\to A\)。
+
+充分性：反设 \(\lim_{x\to+\infty}f(x)\ne A\)。则存在 \(\varepsilon_0>0\)，使得对任意 \(M\ge a\)，都存在 \(x>M\) 满足 \(\lvert f(x)-A\rvert\ge\varepsilon_0\)。令 \(x_0=a\)，并递归地对每个 \(n\ge1\)，选取
+\[
+x_n>\max\{a,n,x_{n-1}\},\qquad \lvert f(x_n)-A\rvert\ge\varepsilon_0.
+\]
+这样的选择由上述性质保证。于是 \(\{x_n\}\subset[a,+\infty)\) 严格递增，且 \(x_n>n\)，故 \(x_n\to+\infty\)。然而 \(\lvert f(x_n)-A\rvert\ge\varepsilon_0\) 对每个 \(n\) 都成立，故 \(f(x_n)\) 不趋于 \(A\)，与题设矛盾。因此 \(\lim_{x\to+\infty}f(x)=A\)。
+
+\item[第 3 题] 1. 记 \(A=\lim_{x\to a+}f(x)\)，\(B=\lim_{x\to b-}f(x)\)，并定义
+\[
+F(x)=\begin{cases}
+A,&x=a,\\
+f(x),&a<x<b,\\
+B,&x=b.
+\end{cases}
+\]
+由端点处的单侧极限，F 在 a、b 处连续；又因 f 在 (a,b) 上连续，F 在 [a,b] 上连续。由 Heine–Cantor 定理，F 在紧区间 [a,b] 上一致连续。因此其限制 f 在 (a,b) 上一致连续。
+
+
+2. 在 [0,1] 上令 \(F_{+}\)(0)=1，且对 x>0 令 \(F_+(x)=\frac{\sin x}{x}\)。\(F_{+}\) 连续，故在 [0,1] 上一致连续；其在 (0,1) 上的限制就是 f，因此 f 在 (0,1) 上一致连续。
+
+在 [-1,0] 上令 \(F_{-}\)(0)=-1，且对 x<0 令 \(F_-(x)=\frac{|\sin x|}{x}\)。由于 x<0 时 \(|\sin x|=-\sin x\)，故 \(\lim_{x\to0-}\frac{|\sin x|}{x}=-1\)，\(F_{-}\) 在 [-1,0] 上连续，因而一致连续。因此 f 在 (-1,0) 上一致连续。
+
+为证 f 在 0<|x|<1 上不一致连续，取 \(n\ge2\)，令 \(x_n=1/n\)、\(y_n=-1/n\)。则 \(x_n\)、\(y_n\) 均属于该区间，且
+\[
+|x_n-y_n|=\frac{2}{n}\to0.
+\]
+另一方面，\(f(x_n)=\frac{\sin(1/n)}{1/n}\to1\)，而 \(f(y_n)=\frac{|\sin(-1/n)|}{-1/n}\to-1\)，所以 \(|f(x_n)-f(y_n)|\to2\)。由一致连续的序列判别法，f 在 0<|x|<1 上不一致连续。
+
+\item[第 4 题] 1. 令 \(g(x)=\ln x\)。由于 \(0<a<b\)，函数 \(g\) 在 \([a,b]\) 上连续、在 \((a,b)\) 上可导，且 \(g(b)-g(a)=\ln\frac ba\ne0\)。由柯西中值定理，存在 \(\xi\in(a,b)\)，使得
+\[
+\frac{f(b)-f(a)}{\ln b-\ln a}=\frac{f'(\xi)}{g'(\xi)}=\xi f'(\xi).
+\]
+因此 \(f(b)-f(a)=\xi f'(\xi)\ln\frac ba\)。
+
+
+2. 设 \(x>0\)，则 \(\sqrt[n]{x}=e^{(\ln x)/n}\)。令 \(t=1/n\)，于是 \(t\to0^+\)，并且
+\[
+n(\sqrt[n]{x}-1)=\frac{e^{t\ln x}-1}{t}\longrightarrow (e^u)'\big|_{u=0}\,\ln x=\ln x,
+\]
+其中最后一步由指数函数在 \(0\) 处的导数，或令 \(u=t\ln x\) 使用基本极限得到。故所求极限为 \(\ln x\)。
+
+\item[第 5 题] 由 \(f''\ge0\)，\(f\) 在 \([a,b]\) 上为凸函数。先设 \(x\in(a,b)\)。当 \(t\in[a,x]\) 时，凸性给出
+\[
+f(t)\le \frac{x-t}{x-a}f(a)+\frac{t-a}{x-a}f(x)\le \frac{t-a}{x-a}f(x),
+\]
+因为 \(f(a)\le0\)。积分得
+\[
+\int_a^x f(t)\,dt\le \frac{x-a}{2}f(x).
+\]
+同理，对 \(t\in[x,b]\)，由 \(f(b)\le0\) 得
+\[
+f(t)\le \frac{b-t}{b-x}f(x),\qquad \int_x^b f(t)\,dt\le \frac{b-x}{2}f(x).
+\]
+相加可得 \(\int_a^b f(t)\,dt\le \frac{b-a}{2}f(x)\)，故所求不等式成立。
+
+若 \(x=a\)，凸性及 \(f(b)\le0\) 给出
+\[
+f(t)\le \frac{b-t}{b-a}f(a)+\frac{t-a}{b-a}f(b)\le \frac{b-t}{b-a}f(a),
+\]
+积分即得 \(\int_a^b f(t)\,dt\le\frac{b-a}{2}f(a)\)。若 \(x=b\)，同理有 \(f(t)\le\frac{t-a}{b-a}f(b)\)，从而 \(\int_a^b f(t)\,dt\le\frac{b-a}{2}f(b)\)。两端点情形也成立。
+
+\item[第 6 题] 对任意固定的 \(x\)，令 \(g_x(t)=\cos(x+t)\)。则
+\[
+f_n(x)=\frac1n\sum_{k=1}^n g_x\left(\frac{k}{n}\right)
+\]
+是 \(g_x\) 在区间 \([0,1]\) 上的右端点黎曼和。因此
+\[
+\lim_{n\to\infty}f_n(x)=\int_0^1\cos(x+t)\,dt=\sin(x+1)-\sin x.
+\]
+故极限函数为 \(f(x)=\sin(x+1)-\sin x\)。
+
+再证一致收敛。因为 \(|g_x'(t)|=|\sin(x+t)|\le 1\)，对任意 \(k=1,\ldots,n\) 及 \(t\in[(k-1)/n,k/n]\)，有
+\[
+\left|g_x\left(\frac{k}{n}\right)-g_x(t)\right|\le \left|\frac{k}{n}-t\right|\le\frac1n.
+\]
+于是对所有 \(x\in\mathbb R\)，
+\[
+\begin{aligned}
+|f_n(x)-f(x)|
+&\le \sum_{k=1}^n\int_{(k-1)/n}^{k/n}\left|g_x\left(\frac{k}{n}\right)-g_x(t)\right|\,dt\\
+&\le n\cdot\frac1n\cdot\frac1n=\frac1n.
+\end{aligned}
+\]
+该上界与 \(x\) 无关，故 \(\sup_{x\in\mathbb R}|f_n(x)-f(x)|\le 1/n\to0\)，所以 \(f_n\) 在 \(\mathbb R\) 上一致收敛。
+
+\item[第 7 题] 将被积函数拆分为
+\[
+\frac{\sin x\cos(1/x)}{x}=\frac{\sin x}{x}+\frac{\sin x\bigl(\cos(1/x)-1\bigr)}{x}.
+\]
+第一项的积分由 Dirichlet 判别法收敛。又因 \(\cos(1/x)-1=O(x^{-2})\)，第二项的绝对值为 \(O(x^{-3})\)，故其积分绝对收敛。因此原积分收敛。
+
+另一方面，\(\cos(1/x)\to1\)，故存在 \(X\ge1\)，使得对所有 \(x\ge X\)，有 \(\cos(1/x)\ge\tfrac12\)。于是
+\[
+\int_X^{+\infty}\left|\frac{\sin x\cos(1/x)}{x}\right|\,dx
+\ge \frac12\int_X^{+\infty}\frac{|\sin x|}{x}\,dx=+\infty.
+\]
+这里右侧发散：在每个区间 \([k\pi+\pi/6,\,k\pi+5\pi/6]\) 上，\(|\sin x|\ge\tfrac12\)，相应积分下界与 \(1/k\) 同阶，故各区间贡献之和发散。因此原积分不绝对收敛，结论是条件收敛。
+
+\item[第 8 题] 球面在 \(P(x_0,y_0,z_0)\) 处的切平面为
+\[
+x_0x+y_0y+z_0z=1.
+\]
+它在三个坐标轴上的截距分别为 \(1/x_0,1/y_0,1/z_0\)，故所围四面体体积为
+\[
+V=\frac{1}{6x_0y_0z_0}.
+\]
+因此要使 \(V\) 最小，只需使 \(x_0y_0z_0\) 最大。由 \(x_0^2+y_0^2+z_0^2=1\) 及均值不等式，
+\[
+(x_0y_0z_0)^2\leq\left(\frac{x_0^2+y_0^2+z_0^2}{3}\right)^3=\frac{1}{27}.
+\]
+所以 \(x_0y_0z_0\leq 1/(3\sqrt{3})\)，等号当且仅当 \(x_0=y_0=z_0=1/\sqrt{3}\) 时成立。于是
+\[
+V_{\min}=\frac{1}{6}\cdot 3\sqrt{3}=\frac{\sqrt{3}}{2}.
+\]
+
+\item[第 9 题] 令 \(\alpha=\sqrt2\)，\(E=e^{2\pi\alpha}\)。采用 Fourier 系数约定 \(f(x)\sim a_0/2+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)\)。则
+\[
+a_0=\frac1\pi\int_0^{2\pi}e^{\alpha x}\,dx=\frac{E-1}{\pi\alpha},
+\]
+且对 \(n\ge1\)，
+\[
+a_n=\frac1\pi\int_0^{2\pi}e^{\alpha x}\cos nx\,dx=\frac{\alpha(E-1)}{\pi(\alpha^2+n^2)},\qquad
+b_n=\frac1\pi\int_0^{2\pi}e^{\alpha x}\sin nx\,dx=-\frac{n(E-1)}{\pi(\alpha^2+n^2)}.
+\]
+因此
+\[
+e^{\sqrt2 x}\sim \frac{E-1}{2\pi\sqrt2}+\frac{E-1}{\pi}\sum_{n=1}^{\infty}\frac{\sqrt2\cos nx-n\sin nx}{n^2+2}.
+\]
+该级数在 \(0<x<2\pi\) 收敛到 \(e^{\sqrt2 x}\)；按 \(2\pi\) 周期延拓后，在间断点 \(x=2k\pi\) 收敛到左右极限的平均值 \((1+E)/2\)。令 \(x=0\)，得
+\[
+\frac{1+E}{2}=\frac{E-1}{2\pi\sqrt2}+\frac{\sqrt2(E-1)}{\pi}\sum_{n=1}^{\infty}\frac1{n^2+2}.
+\]
+解得
+\[
+\sum_{n=1}^{\infty}\frac1{n^2+2}=\frac{\pi}{2\sqrt2}\frac{E+1}{E-1}-\frac14=\frac{\pi}{2\sqrt2}\coth(\pi\sqrt2)-\frac14.
+\]
+
+\item[第 10 题] 令 \(G(t)=\int_0^t\sin u\,du=1-\cos t\)，并定义 \(F(x,t)=f(x,G(t))\)。则 \(F\) 在 \((0,\frac\pi2)\) 附近有连续一阶偏导数，且
+\[
+F\left(0,\frac\pi2\right)=f(0,1)=0.
+\]
+又由链式法则，
+\[
+F_t(x,t)=f_y(x,1-\cos t)\sin t,
+\qquad F_t\left(0,\frac\pi2\right)=f_y(0,1)\ne0.
+\]
+由隐函数定理，方程 \(F(x,t)=0\) 在 \((0,\frac\pi2)\) 附近唯一确定可微函数 \(t=\varphi(x)\)，且 \(\varphi(0)=\frac\pi2\)。因此
+\[
+\varphi'(0)=-\frac{F_x(0,\frac\pi2)}{F_t(0,\frac\pi2)}
+=-\frac{f_x(0,1)}{f_y(0,1)}.
+\]
+
+\item[第 11 题] 令 \(\mathbf F=z\left(\frac{x}{a^2},\frac{y}{b^2},\frac{z}{c^2}\right)\)，则所求积分是 \(\mathbf F\) 通过上半椭球面 \(S\) 的外通量。以底面 \(z=0\) 补成闭曲面，底面上 \(\mathbf F=0\)，故底面通量为零。由高斯公式，\[
+\iint_S\mathbf F\cdot\mathbf n\,dS=\iiint_V\nabla\cdot\mathbf F\,dV,
+\qquad \nabla\cdot\mathbf F=z\left(\frac1{a^2}+\frac1{b^2}+\frac2{c^2}\right),
+\]
+其中 \(V\) 是上半椭球内部。作变换 \(x=au,\ y=bv,\ z=cw\)，则 \(dV=abc\,du\,dv\,dw\)，且 \[
+\iiint_V z\,dV=abc^2\iiint_{u^2+v^2+w^2\le1,\ w\ge0}w\,du\,dv\,dw
+=abc^2\int_0^1\pi w(1-w^2)\,dw=\frac{\pi abc^2}{4}.
+\]
+因此所求为 \[\boxed{\frac{\pi abc^2}{4}\left(\frac1{a^2}+\frac1{b^2}+\frac2{c^2}\right)}.\]
+
+\item[第 12 题] 令 \(u=\sqrt{x}\)、\(v=\sqrt{y}\)，则 \(x=u^2\)、\(y=v^2\)，且 \(dx\,dy=4uv\,du\,dv\)。区域变为 \(1\le u+v\le2\)、\(0\le v\le u\)，被积函数连同雅可比因子为 \(\frac{4v(u+v)^4}{u^3}\)。再令 \(s=u+v\)、\(t=v/u\)，则 \(1\le s\le2\)、\(0\le t\le1\)，且 \(u=\frac{s}{1+t}\)、\(v=\frac{st}{1+t}\)，\(\left|\frac{\partial(u,v)}{\partial(s,t)}\right|=\frac{s}{(1+t)^2}\)。因此
+\[
+\iint_D\frac{(\sqrt{x}+\sqrt{y})^4}{x^2}\,dx\,dy
+=\int_1^2\int_0^1\frac{4vs^4}{u^3}\frac{s}{(1+t)^2}\,dt\,ds
+=\int_1^2\int_0^1 4ts^3\,dt\,ds
+=\frac{15}{2}.
+\]
+其中用到 \(v/u^3=t(1+t)^2/s^2\)。
+\end{description}
+\end{document}

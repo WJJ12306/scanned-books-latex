@@ -1,0 +1,132 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(f,h\) 是数域 \(\Omega\) 上的首一多项式，\(f^{27}\mid h^{29}\)，且 \(\deg h\le 13\)。证明：\(f\mid h\)。
+
+\item[第 2 题] 设 \(n\ge 3\)，\(V=\Omega^{n\times n}\) 是数域 \(\Omega\) 上所有 \(n\) 阶矩阵关于矩阵加法和数乘运算构成的向量空间，\(\mathcal T\) 满足 \(\mathcal T(A)=E_{12}AE_{23}+E_{11}AE_{32}\)，\(\forall A\in\Omega^{n\times n}\)。(1) 证明：\(\mathcal T\) 是 \(V\) 上的线性变换。(2) 求 \(\mathcal T(V)\) 的维数。(3) 给出 \(\mathcal T\) 的一个特征值。
+
+\item[第 3 题] 设 \(A,B\) 均为实矩阵，证明：\(A^TA+B^TB\) 正定当且仅当 \(AX=0\) 与 \(BX=0\) 的公共解只有 \(0\) 解。
+
+\item[第 4 题] 设 \(V\) 为 \(n\) 维列向量空间，\(\sigma,\tau\) 均为 \(V\) 上的线性变换，\(\tau\) 为反称变换，且 \(\tau(V)=V\)。证明：\(\sigma\) 为对称变换当且仅当 \(\tau\sigma\tau\) 为对称变换。
+
+\item[第 5 题] 五、解答如下问题：(1) 证明：\(E_{12}+E_{34}\) 与 \(E_{1,n-1}+E_{1n}+E_{2n}\) 相似。(2) 记 \(A=\operatorname{diag}(J_{n-1}(a),b)\)，其中前 \(n-1\) 阶块为对角元为 \(a\)、超对角元为 \(1\) 的 Jordan 块，且 \(a\ne b\)。求 \(A\) 的 Jordan 标准型。
+
+\item[第 6 题] 六、证明：\((\beta,\gamma,\delta)\alpha-(\delta,\alpha,\gamma)\beta+(\alpha,\beta,\delta)\gamma-(\alpha,\beta,\gamma)\delta=0\)。
+
+\item[第 7 题] 七、设 \(k,m,n\) 为方向余弦。直线 \(\frac{x-x_0}{k}=\frac{y-y_0}{m}=\frac{z-z_0}{n}\) 在 \(yz,xz,xy\) 平面的投影直线记作 \(l_1,l_2,l_3\)，原点与三条投影直线的距离记作 \(d_1,d_2,d_3\)，原点与该直线的距离记作 \(d\)。证明：\(d_1^2+d_2^2+d_3^2-d^2=k^2d_1^2+m^2d_2^2+n^2d_3^2\)。
+
+\item[第 8 题] 八、证明：方程 \(e^z=x^2+y^2-2x-4y+4\) 是一个旋转曲面，并写出该旋转曲面的一条轴线。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 在数域 \(\Omega\) 上分解首一多项式为不可约因子的乘积。写成
+\[
+f=\prod_i p_i^{a_i},\qquad h=\left(\prod_i p_i^{b_i}\right)q,
+\]
+其中 \(p_i\) 是 \(f\) 的互异首一不可约因子，\(a_i\ge 1\)，且 \(q\) 与所有 \(p_i\) 互素；允许某些 \(b_i=0\)。由 \(f^{27}\mid h^{29}\)，对每个 \(i\) 有 \(27a_i\le 29b_i\)。
+
+若某个 \(i\) 满足 \(a_i>b_i\)，令 \(r=a_i-b_i\ge1\)。则
+\[
+27r\le 2b_i,
+\]
+从而 \(b_i\ge14\)。于是
+\[
+\deg h\ge b_i\deg p_i\ge14,
+\]
+与 \(\deg h\le13\) 矛盾。因此对每个 \(i\) 都有 \(a_i\le b_i\)，故 \(f\mid h\)。
+
+\item[第 2 题] 记 \(E_{ij}\) 为标准矩阵单位。由 \(E_{ij}E_{kl}=\delta_{jk}E_{il}\)，对任意 \(A=(a_{ij})\in V\)，有
+\[
+E_{12}AE_{23}=a_{22}E_{13},\qquad E_{11}AE_{32}=a_{13}E_{12}.
+\]
+因此
+\[
+\mathcal T(A)=a_{13}E_{12}+a_{22}E_{13}.
+\]
+
+(1) 对任意 \(A,B\in V\) 及 \(\lambda\in\Omega\)，由定义有 \(\mathcal T(A+B)=\mathcal T(A)+\mathcal T(B)\) 且 \(\mathcal T(\lambda A)=\lambda\mathcal T(A)\)，故 \(\mathcal T\) 是线性变换。
+
+
+(2) 上式说明 \(\mathcal T(V)\subseteq\operatorname{span}\{E_{12},E_{13}\}\)。又 \(\mathcal T(E_{13})=E_{12}\)，\(\mathcal T(E_{22})=E_{13}\)，故反向包含也成立。由于 \(E_{12},E_{13}\) 线性无关，\(\dim\mathcal T(V)=2\)。
+
+
+(3) \(\mathcal T(E_{12})=0\)，而 \(E_{12}\ne0\)，所以 \(0\) 是 \(\mathcal T\) 的特征值。
+
+\item[第 3 题] 令 \(M=A^TA+B^TB\)。该矩阵对称。对任意实列向量 \(X\)，有
+\[
+X^TMX=X^TA^TAX+X^TB^TBX=\|AX\|^2+\|BX\|^2.
+\]
+若 \(M\) 正定，则对每个 \(X\ne0\)，上式严格大于零，故 \(AX\) 与 \(BX\) 不可能同时为零，公共解只有零解。反之，若二者的公共解只有零解，则对每个 \(X\ne0\)，至少有一个向量 \(AX,BX\) 非零，因而 \(X^TMX=\|AX\|^2+\|BX\|^2>0\)。结合 \(M\) 对称，得 \(M\) 正定。
+
+\item[第 4 题] 在标准正交基下记 \(\sigma,\tau\) 的矩阵仍为 \(\sigma,\tau\)。由于 \(\tau\) 为反称变换，\(\tau^T=-\tau\)；又因 \(\tau(V)=V\)，\(\tau\) 满射，故可逆。若 \(\sigma\) 为对称变换，则 \(\sigma^T=\sigma\)，从而
+\[
+(\tau\sigma\tau)^T=\tau^T\sigma^T\tau^T=(-\tau)\sigma(-\tau)=\tau\sigma\tau,
+\]
+所以 \(\tau\sigma\tau\) 对称。反之，若 \(\tau\sigma\tau\) 对称，则
+\[
+\tau\sigma^T\tau=(\tau\sigma\tau)^T=\tau\sigma\tau.
+\]
+在等式两边分别左乘、右乘 \(\tau^{-1}\)，得 \(\sigma^T=\sigma\)，故 \(\sigma\) 对称。综上，命题得证。
+
+\item[第 5 题] (1) 由于题中含有 \(E_{34}\)，矩阵阶数 \(n\ge 4\)。令 \(N_1=E_{12}+E_{34}\)，\(N_2=E_{1,n-1}+E_{1n}+E_{2n}\)。对 \(N_1\)，有 \(N_1e_2=e_1\)、\(N_1e_4=e_3\)，其余标准基向量映为零，故 \(N_1^2=0\)、\(\operatorname{rank}N_1=2\)。对 \(N_2\)，有 \(N_2e_{n-1}=e_1\)、\(N_2e_n=e_1+e_2\)，其余标准基向量映为零；由于 \(N_2e_1=N_2e_2=0\)，故 \(N_2^2=0\)，且上述两个像向量线性无关，因而 \(\operatorname{rank}N_2=2\)。平方为零的幂零矩阵的 Jordan 块大小至多为 2，且秩等于二阶块的个数。因此两矩阵的 Jordan 标准形都由两个 \(J_2(0)\) 块和 \(n-4\) 个 \(J_1(0)\) 块组成，故两矩阵相似。
+
+
+(2) 题给 \(A=\operatorname{diag}(J_{n-1}(a),b)\)，即一个 \(n-1\) 阶 Jordan 块与一个一阶块 \([b]\) 的直和。它本身已经是 Jordan 标准形；其中 \(a\ne b\)。故 \(A\) 的 Jordan 标准型为 \(\operatorname{diag}(J_{n-1}(a),b)\)。
+
+\item[第 6 题] 设 \((u,v,w)=\det(u,v,w)\)，其中三列依次为向量 \(u,v,w\) 的坐标。对每个坐标指标 \(i=1,2,3\)，构造矩阵
+\[
+M_i=\begin{pmatrix}
+\alpha_i&\beta_i&\gamma_i&\delta_i\\
+\alpha_1&\beta_1&\gamma_1&\delta_1\\
+\alpha_2&\beta_2&\gamma_2&\delta_2\\
+\alpha_3&\beta_3&\gamma_3&\delta_3
+\end{pmatrix}.
+\]
+矩阵的第一行与后三行中的第 \(i\) 行相同，故 \(\det M_i=0\)。沿第一行展开，得到
+\[
+(\beta,\gamma,\delta)\alpha_i-(\alpha,\gamma,\delta)\beta_i+(\alpha,\beta,\delta)\gamma_i-(\alpha,\beta,\gamma)\delta_i=0.
+\]
+行列式的循环置换不改变值，故 \((\alpha,\gamma,\delta)=(\delta,\alpha,\gamma)\)。因此上式正是题目等式的第 \(i\) 个坐标。对每个 \(i\) 均成立，所证等式成立。此证明不要求 \(\beta,\gamma,\delta\) 线性无关。
+
+\item[第 7 题] 令 \(P_0=(x_0,y_0,z_0)\)，\(u=(k,m,n)\)。方向余弦满足 \(k^2+m^2+n^2=1\)，原直线可参数化为 \(P_0+tu\)。因此原点到直线的距离满足
+\[
+d^2=\|P_0\times u\|^2=(ny_0-mz_0)^2+(kz_0-nx_0)^2+(mx_0-ky_0)^2.
+\]
+在 \(yz\) 平面上，投影的基点为 \((y_0,z_0)\)，方向向量为 \((m,n)\)，故 \((m^2+n^2)d_1^2=(ny_0-mz_0)^2\)。同理，\((k^2+n^2)d_2^2=(nx_0-kz_0)^2\)，\((k^2+m^2)d_3^2=(mx_0-ky_0)^2\)。这些等式在相应投影方向为零时仍成立：此时投影为点，系数与右边均为零。将三式相加得
+\[
+d^2=(m^2+n^2)d_1^2+(k^2+n^2)d_2^2+(k^2+m^2)d_3^2.
+\]
+利用方向余弦条件，将三个系数分别写成 \(1-k^2\)、\(1-m^2\)、\(1-n^2\)，移项即得
+\[
+d_1^2+d_2^2+d_3^2-d^2=k^2d_1^2+m^2d_2^2+n^2d_3^2.
+\]
+
+\item[第 8 题] 配方得
+\[
+e^z=(x-1)^2+(y-2)^2-1,
+\]
+故方程等价于
+\[
+(x-1)^2+(y-2)^2=e^z+1.
+\]
+令 \(\rho=\sqrt{(x-1)^2+(y-2)^2}\)，则对每个固定的 \(z\)，截线是以 \((1,2,z)\) 为圆心、半径 \(\sqrt{e^z+1}\) 的圆。所有圆心都在直线 \(x=1,\ y=2\) 上，因此方程表示绕该直线旋转对称的曲面。具体地，平面 \(y=2,\ x\ge 1\) 内的曲线
+\[
+(x,y,z)=\bigl(1+\sqrt{e^t+1},\,2,\,t\bigr),\qquad t\in\mathbb R,
+\]
+绕直线 \(x=1,\ y=2\) 旋转，恰好生成该曲面。因此一条轴线为 \(x=1,\ y=2\)。
+\end{description}
+\end{document}

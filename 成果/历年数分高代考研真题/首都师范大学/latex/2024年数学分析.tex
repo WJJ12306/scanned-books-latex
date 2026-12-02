@@ -1,0 +1,197 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 首都师范大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{x\to0+}(\cos\sqrt{x})^{1/x}\)。
+
+\item[第 2 题] 若 \(\displaystyle\lim_{n\to\infty}a_n=a>0\)，求 \(\displaystyle\lim_{n\to\infty}\sqrt[n]{a_n}\)。
+
+\item[第 3 题] 求极限：\(\displaystyle\lim_{x\to0}\frac{(1+\tan x)^{1/4}+(1-\sin x)^{1/4}-2}{x^2}\)。
+
+\item[第 4 题] 讨论 \(f(x,y)=\left(1+\frac{2}{x^2}\right)^{\frac{x^4}{x^2+y^2}}\) 在 \((0,0)\) 处累次极限与重极限的存在性；若存在，求其值。
+
+\item[第 5 题] 证明：\(f(x)=\ln x\) 在 \((1,+\infty)\) 上一致连续，但在 \((0,1)\) 上不一致连续。
+
+\item[第 6 题] 设 \(f(x)\) 在 \([a,b]\) 上可导，满足 \(f(a)=f(b)=0\)，\(f'_+(a)f'_-(b)>0\)。证明：至少存在不同的两点 \(\xi,\eta\in(a,b)\)，使得 \(f'(\xi)=f'(\eta)=0\)。
+
+\item[第 7 题] 证明：\(f(x,y)=x^3-4x^2+2xy-y^2\) 在 \(\mathbb R^2\) 上有唯一的极值点，且该极值点是极大值点，不是最大值点。
+
+\item[第 8 题] 求三重积分 \(\displaystyle\iiint_\Omega 2\sqrt{x^2+y^2}\,dx\,dy\,dz\)，其中 \(\Omega\) 为柱面 \(y=\sqrt{2x-x^2}\) 及平面 \(z=0\)、\(z=a\ (a>0)\)、\(y=0\) 所围成的区域。
+
+\item[第 9 题] 定义 \(f(x)=\begin{cases}\dfrac1x e^{-1/x^2},&x\ne0,\\0,&x=0.\end{cases}\) (1) 证明：\(f(x)\) 在点 \(x=0\) 处连续且可导。(2) 证明：\(f'(x)\) 在 \(\mathbb R\) 上连续。(3) 求 \(f(x)\) 的单调区间、最大值点、最小值点。
+
+\item[第 10 题] 讨论函数项级数 \(\displaystyle\sum_{n=2}^{\infty}\frac{xe^{-nx}}{\ln n}\)。(1) 求此函数项级数的收敛区间。(2) 设 \(a>0\)，证明此函数项级数在 \([a,+\infty)\) 上一致收敛。
+
+\item[第 11 题] 设 \(f_1(x)\) 在 \([a,b]\) 上可积，\(A\) 为一给定的数，定义 \(f_{n+1}(x)=A+\int_a^x f_n(t)\,dt\)，其中 \(x\in[a,b]\)，\(n=1,2,\ldots\)。(1) 证明：函数列 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛。(2) 记 \(\{f_n(x)\}\) 的极限函数为 \(f(x)\)，证明：\(f(x)\) 在 \([a,b]\) 上可微。
+
+\item[第 12 题] 计算曲线积分 \(\displaystyle I=\int_L x\ln(x^2+y^2-1)\,dx+y\ln(x^2+y^2-1)\,dy\)，其中 \(L\) 是被积函数定义域内从点 \((2,0)\) 到点 \((0,2)\) 的逐段光滑曲线。
+
+\item[第 13 题] 设 \(f(x)\) 在 \([a,b]\) 上可积，证明：\(\displaystyle\lim_{\lambda\to+\infty}\int_a^b f(x)\sin\lambda x\,dx=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=\sqrt{x}\)，则 \(t\to0+\)、\(x=t^2\)。原极限为 \((\cos t)^{1/t^2}\)。因其底数在 \(t\) 充分接近 0 时为正，取对数可得
+\[
+\lim_{t\to0+}\frac{\ln(\cos t)}{t^2}.
+\]
+由 \(\cos t=1-\frac{t^2}{2}+O(t^4)\) 及 \(\ln(1+u)=u+O(u^2)\)，有 \(\ln(\cos t)=-\frac{t^2}{2}+O(t^4)\)，故上述对数极限为 \(-\frac12\)。因此原极限为 \(e^{-1/2}\)。
+
+\item[第 2 题] 由于 \(a_n\to a>0\)，存在 \(N\)，使得当 \(n\ge N\) 时 \(a_n>0\)，此后可取对数。对充分大的 \(n\)，
+\[
+\ln\sqrt[n]{a_n}=\frac{\ln a_n}{n}.
+\]
+由 \(\ln a_n\to\ln a\)，数列 \((\ln a_n)\) 有界，因此 \(\frac{\ln a_n}{n}\to0\)。于是
+\[
+\sqrt[n]{a_n}=\exp\left(\frac{\ln a_n}{n}\right)\longrightarrow e^0=1.
+\]
+故所求极限为 \(1\)。
+
+\item[第 3 题] 由二项式展开，当 \(u\to0\) 时，\((1+u)^{1/4}=1+\frac14u-\frac{3}{32}u^2+O(u^3)\)。又 \(\tan x=x+O(x^3)\)，\(\sin x=x+O(x^3)\)，故
+\[
+(1+\tan x)^{1/4}=1+\frac14x-\frac{3}{32}x^2+O(x^3),
+\]
+\[
+(1-\sin x)^{1/4}=1-\frac14x-\frac{3}{32}x^2+O(x^3).
+\]
+相加并减去 2 后，一次项抵消，分子为 \(-\frac{3}{16}x^2+O(x^3)\)。因此所求极限为
+\[
+\boxed{-\frac{3}{16}}.
+\]
+
+\item[第 4 题] 在定义域内令 \(A(x,y)=\ln f(x,y)=\frac{x^4}{x^2+y^2}\ln\left(1+\frac{2}{x^2}\right)\)。则 \(0\le A(x,y)\le x^2\ln\left(1+\frac{2}{x^2}\right)\to0\)（当 \(x\to0\)），故由夹逼定理 \(A(x,y)\to0\)，从而重极限 \(\lim_{(x,y)\to(0,0)}f(x,y)=1\)。对于先令 \(y\to0\) 的次序，固定 \(x\ne0\)，有 \(\lim_{y\to0}f(x,y)=\left(1+\frac{2}{x^2}\right)^{x^2}\)；其对数 \(x^2\ln\left(1+\frac{2}{x^2}\right)\to0\)，所以 \(\lim_{x\to0}\lim_{y\to0}f(x,y)=1\)。对于先令 \(x\to0\) 的次序，固定 \(y\ne0\)，有 \(0\le A(x,y)\le\frac{x^4}{y^2}\ln\left(1+\frac{2}{x^2}\right)\to0\)，故 \(\lim_{x\to0}f(x,y)=1\)，进而 \(\lim_{y\to0}\lim_{x\to0}f(x,y)=1\)。因此两个累次极限与重极限均存在，且都等于 \(1\)。
+
+\item[第 5 题] 先证在 \((1,+\infty)\) 上一致连续。任取 \(x,y\in(1,+\infty)\)。若 \(x\ne y\)，由拉格朗日中值定理，存在介于 \(x,y\) 之间的 \(\xi\)，使得
+\[
+|\ln x-\ln y|=\frac{1}{\xi}|x-y|\le |x-y|,
+\]
+因为 \(\xi>1\)。若 \(x=y\)，不等式也显然成立。因此 \(\ln x\) 在该区间上是 Lipschitz 连续的，从而一致连续。
+
+再证在 \((0,1)\) 上不一致连续。对 \(n\ge 2\)，取 \(x_n=\frac1n\)、\(y_n=\frac1{2n}\)。则 \(x_n,y_n\in(0,1)\)，且
+\[
+|x_n-y_n|=\frac1{2n}\to0,
+\qquad
+|\ln x_n-\ln y_n|=\ln 2.
+\]
+函数值差不趋于 \(0\)，故 \(\ln x\) 在 \((0,1)\) 上不一致连续。
+
+\item[第 6 题] 由 \(f'_+(a)f'_-(b)>0\)，两单侧导数同号。先设二者均为正。由右导数定义，可取充分靠近 \(a\) 的 \(\alpha\in(a,b)\)，使 \(f(\alpha)>0\)；由左导数定义，可取充分靠近 \(b\) 的 \(\beta\in(a,b)\)，使 \(f(\beta)<0\)，并令 \(\alpha<\beta\)。在 \([a,\beta]\) 上，连续函数 \(f\) 取得最大值。其最大值至少为 \(f(\alpha)>0\)，而两端点函数值分别为 \(0\) 和 \(f(\beta)<0\)，故最大值在某个内点 \(\xi\in(a,\beta)\) 取得。由 Fermat 定理，\(f'(\xi)=0\)。在 \([\alpha,b]\) 上，\(f\) 取得最小值；该最小值至多为 \(f(\beta)<0\)，而端点函数值为 \(f(\alpha)>0\) 和 \(0\)，故最小值在某个内点 \(\eta\in(\alpha,b)\) 取得，因而 \(f'(\eta)=0\)。又 \(f(\xi)>0\)、\(f(\eta)<0\)，所以 \(\xi\ne\eta\)。若两个单侧导数均为负，则可取 \(\alpha\) 靠近 \(a\)、\(\beta\) 靠近 \(b\)，使 \(f(\alpha)<0<f(\beta)\) 且 \(\alpha<\beta\)。此时在 \([a,\beta]\) 上取内点最小值，在 \([\alpha,b]\) 上取内点最大值，分别得到函数值为负和为正的两个内点极值点。由 Fermat 定理，它们都是驻点，且因函数值异号而不同。结论成立。
+
+\item[第 7 题] 计算偏导数：\(f_x=3x^2-8x+2y\)，\(f_y=2x-2y\)。驻点满足 \(f_y=0\)，故 \(y=x\)；代入 \(f_x=0\)，得 \(3x^2-6x=3x(x-2)=0\)。因此驻点只有 \((0,0)\) 和 \((2,2)\)。
+
+Hessian矩阵为 \(H(x,y)=\begin{pmatrix}6x-8&2\\2&-2\end{pmatrix}\)。在 \((0,0)\) 处，\(\det H=12>0\)，且 \(f_{xx}=-8<0\)，所以 \((0,0)\) 是严格局部极大值点。在 \((2,2)\) 处，\(\det H=-12<0\)，所以该点是鞍点，不是极值点。由此，函数唯一的极值点是 \((0,0)\)，且 \(f(0,0)=0\)。
+
+但 \((0,0)\) 不是最大值点：沿直线 \(y=x\)，有 \(f(x,x)=x^3-3x^2\to+\infty\)（当 \(x\to+\infty\)）。因此函数在 \(\mathbb R^2\) 上无最大值。
+
+\item[第 8 题] 由柱面方程可得 \((x-1)^2+y^2=1\)，且取 \(y\ge 0\) 的部分；与平面 \(y=0\) 围成的底面区域为该圆的上半圆盘。令 \(x=r\cos\theta\)、\(y=r\sin\theta\)，则 \(0\le\theta\le\frac{\pi}{2}\)、\(0\le r\le2\cos\theta\)，并且 \(0\le z\le a\)。因此
+\[
+\iiint_\Omega 2\sqrt{x^2+y^2}\,dx\,dy\,dz
+=\int_0^a\int_0^{\pi/2}\int_0^{2\cos\theta}2r^2\,dr\,d\theta\,dz
+=a\cdot\frac{16}{3}\int_0^{\pi/2}\cos^3\theta\,d\theta
+=\frac{32a}{9}.
+\]
+
+\item[第 9 题] 来源第365页将本题标为“第七题”；本卷内部派发序号为9。
+
+令 \(t=1/|x|\)。当 \(x\to0\) 时，\(t\to+\infty\)，且 \(|f(x)|=t e^{-t^2}\to0\)。因此 \(\lim_{x\to0}f(x)=0=f(0)\)，故 \(f\) 在 \(0\) 处连续。
+
+由导数定义，\(f'(0)=\lim_{x\to0}\dfrac{f(x)-f(0)}x=\lim_{x\to0}\dfrac{e^{-1/x^2}}{x^2}=\lim_{t\to+\infty}t^2e^{-t^2}=0\)，故 \(f\) 在 \(0\) 处可导。对 \(x
+e0\)，
+\[f'(x)=\left(-\frac1{x^2}+\frac2{x^4}\right)e^{-1/x^2}=\frac{2-x^2}{x^4}e^{-1/x^2}.\]
+当 \(x
+e0\) 时该导数连续；而当 \(x\to0\)，
+\[|f'(x)|\le \left(\frac2{x^4}+\frac1{x^2}\right)e^{-1/x^2}=(2t^4+t^2)e^{-t^2}\to0=f'(0).\]
+因此 \(f'\) 在 \(\mathbb R\) 上连续。
+
+对 \(x
+e0\)，\(f'(x)\) 的符号由 \(2-x^2\) 决定：当 \(0<|x|<\sqrt2\) 时为正，当 \(|x|>\sqrt2\) 时为负。结合 \(f'(0)=0\)，可知 \(f\) 在 \((-\infty,-\sqrt2)\) 上递减，在 \((-\sqrt2,\sqrt2)\) 上递增，在 \((\sqrt2,+\infty)\) 上递减（中央区间内导数仅在 \(0\) 处为零，函数仍严格递增）。因此最小值点为 \(-\sqrt2\)，最小值为 \(f(-\sqrt2)=-\dfrac{e^{-1/2}}{\sqrt2}\)；最大值点为 \(\sqrt2\)，最大值为 \(f(\sqrt2)=\dfrac{e^{-1/2}}{\sqrt2}\)。
+
+\item[第 10 题] (1) 若 \(x=0\)，级数各项均为零，故收敛。若 \(x>0\)，对 \(n\ge 3\) 有 \(\ln n\ge 1\)，从而
+\[
+0\le \frac{xe^{-nx}}{\ln n}\le xe^{-nx}.
+\]
+而 \(\sum_{n=3}^{\infty}xe^{-nx}\) 是公比为 \(e^{-x}\in(0,1)\) 的几何级数，故原级数收敛（首项 \(n=2\) 不影响收敛性）。若 \(x<0\)，则
+\[
+\left|\frac{xe^{-nx}}{\ln n}\right|=\frac{|x|e^{n|x|}}{\ln n}\longrightarrow +\infty,
+\]
+故通项不趋于零，级数发散。因此收敛区间为 \([0,+\infty)\)。
+
+
+(2) 固定 \(a>0\)。令 \(g_n(x)=xe^{-nx}\)，则
+\[
+g_n'(x)=e^{-nx}(1-nx).
+\]
+取整数 \(N\ge3\)，使得 \(Na\ge1\)。当 \(n\ge N\) 且 \(x\ge a\) 时，\(g_n'(x)\le0\)，于是
+\[
+0\le \frac{xe^{-nx}}{\ln n}\le \frac{ae^{-na}}{\ln n}\le ae^{-na}.
+\]
+又 \(\sum_{n=N}^{\infty}ae^{-na}\) 收敛，故由 Weierstrass 判别法，级数从 \(n=N\) 起在 \([a,+\infty)\) 上一致收敛。有限个前项之和也在该区间上一致收敛，因此原函数项级数在 \([a,+\infty)\) 上一致收敛。
+
+\item[第 11 题] 令 \(h_n(x)=f_{n+1}(x)-f_n(x)\)。由递推关系，对 \(n\ge1\)，有
+\[
+h_{n+1}(x)=\int_a^x h_n(t)\,dt.
+\]
+函数 \(f_2(x)=A+\int_a^x f_1(t)\,dt\) 连续，故有界；并且 \(h_2(x)=f_3(x)-f_2(x)=\int_a^x(f_2(t)-f_1(t))\,dt\) 有界。取 \(M>0\)，使 \(|h_2(x)|\le M\)（\(x\in[a,b]\)）。由上式归纳可得，对每个 \(k\ge2\)，
+\[
+|h_k(x)|\le \frac{M(x-a)^{k-2}}{(k-2)!}\le \frac{M(b-a)^{k-2}}{(k-2)!}.
+\]
+由于 \(\sum_{k=2}^{\infty}M(b-a)^{k-2}/(k-2)!\) 收敛，Weierstrass 判别法说明 \(\sum_{k=2}^{\infty}h_k(x)\) 在 \([a,b]\) 上一致收敛。对 \(m\ge2\)，
+\[
+f_m(x)=f_2(x)+\sum_{k=2}^{m-1}h_k(x),
+\]
+其中空和取零。因此 \(\{f_m\}_{m\ge2}\) 一致收敛，去掉有限个首项不影响一致收敛，故 \(\{f_n\}\) 在 \([a,b]\) 上一致收敛。记其极限为 \(f\)。
+
+每个 \(f_n\)（\(n\ge2\)）连续，故一致极限 \(f\) 连续。由一致收敛，
+\[
+\left|\int_a^x(f_n(t)-f(t))\,dt\right|\le (b-a)\|f_n-f\|_\infty\longrightarrow0
+\]
+且收敛对 \(x\in[a,b]\) 一致。令递推式中的 \(n\to\infty\)，得到
+\[
+f(x)=A+\int_a^x f(t)\,dt.
+\]
+由微积分基本定理，\(f'(x)=f(x)\) 对 \(a<x<b\) 成立，端点处相应有单侧导数。因此 \(f\) 在 \([a,b]\) 上可微。
+
+\item[第 12 题] 令 \(u=x^2+y^2-1\)。在被积函数定义域内有 \(u>0\)，且 \(du=2x\,dx+2y\,dy\)，故
+\[
+I=\frac12\int_L \ln u\,du.
+\]
+取势函数 \(F(u)=\frac12(u\ln u-u)\)，则 \(dF=\frac12\ln u\,du\)，所以原积分只与端点有关。起点 \((2,0)\) 和终点 \((0,2)\) 处均有 \(u=3\)，因此
+\[
+I=F(3)-F(3)=0.
+\]
+
+\item[第 13 题] 先考虑阶梯函数 \(\varphi(x)=\sum_{j=1}^m c_j\mathbf{1}_{[\alpha_j,\beta_j]}(x)\)，其中各区间包含于 \([a,b]\)。对 \(\lambda>0\)，有
+\[
+\int_a^b\varphi(x)\sin\lambda x\,dx
+=\sum_{j=1}^m c_j\frac{\cos(\lambda\alpha_j)-\cos(\lambda\beta_j)}{\lambda}.
+\]
+这是有限项之和，故当 \(\lambda\to+\infty\) 时趋于 \(0\)。
+
+再考虑题设中的可积函数 \(f\)。任取 \(\varepsilon>0\)，由阶梯函数对 Riemann 可积函数的 \(L^1\) 逼近性，可取阶梯函数 \(\varphi\)，使得
+\[
+\int_a^b|f(x)-\varphi(x)|\,dx<\varepsilon.
+\]
+于是
+\[
+\left|\int_a^b f(x)\sin\lambda x\,dx\right|
+\le \int_a^b|f(x)-\varphi(x)|\,dx
++\left|\int_a^b\varphi(x)\sin\lambda x\,dx\right|.
+\]
+对这个固定的 \(\varphi\)，存在 \(\Lambda>0\)，使得当 \(\lambda>\Lambda\) 时，第二项小于 \(\varepsilon\)。因此当 \(\lambda>\Lambda\) 时，上式小于 \(2\varepsilon\)。由 \(\varepsilon\) 的任意性，得
+\[
+\lim_{\lambda\to+\infty}\int_a^b f(x)\sin\lambda x\,dx=0.
+\]
+\end{description}
+\end{document}

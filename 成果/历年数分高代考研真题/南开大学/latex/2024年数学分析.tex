@@ -1,0 +1,155 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2024 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle \lim_{x\to 0}\left[\frac{e^x}{\ln(1+x)}-\frac1x\right]\)。
+
+\item[第 2 题] 设 \(z\) 是由方程 \(2x^3z-3x^2y^2-2xyz^2-4y^3z+4=0\) 确定的关于 \(x,y\) 的隐函数，在 \(x=2,y=1,z=2\) 处计算全微分 \(dz\)。
+
+\item[第 3 题] 判断广义积分 \(\displaystyle \int_0^{+\infty}\frac{x\ln x}{x^3+1}\,dx\) 的敛散性。
+
+\item[第 4 题] 计算曲线积分 \(\displaystyle \int_L (x^3y+e^y)\,dx+(xy^3+5x^3y^2+xe^y)\,dy\)，其中 \(L\) 为椭圆 \(4x^2+9y^2=36\)，取逆时针方向。
+
+\item[第 5 题] 求幂级数 \(\displaystyle \sum_{n=1}^{\infty}n(n+1)\left(\frac{x-1}{x}\right)^n\) 的收敛域及和函数。
+
+\item[第 6 题] 设 \(f(x)\) 在 \([0,1]\) 上单调递增，\(f(0)=0\)，\(f(1)=1\)，\(n\) 为正整数，\(\xi_k\in[\frac{k-1}{n},\frac{k}{n}]\)，\(k=1,2,\ldots,n\)。证明：\(\displaystyle \left|\int_0^1 f(x)\,dx-\frac1n\sum_{k=1}^n f(\xi_k)\right|\le\frac1n\)。
+
+\item[第 7 题] 设 \(f(x)\) 在 \([a,b]\) 上连续，\(f(a)<f(b)\)。证明：存在 \([c,d]\subseteq[a,b]\)，使得 \(f(x)\) 在 \([c,d]\) 上的最小值为 \(f(a)\)，最大值为 \(f(b)\)。
+
+\item[第 8 题] 设 \(\sum_{n=1}^{\infty}a_n\) 是一个收敛的正项级数，令 \(f(x)=\sum_{n=1}^{\infty}a_n|\sin nx|\)。已知 \(f(x)\) 在 \(( -\infty,+\infty)\) 上满足 Lipschitz 条件，即存在常数 \(L>0\)，使得对任意 \(x,y\in(-\infty,+\infty)\)，均有 \(|f(x)-f(y)|\le L|x-y|\)。证明：级数 \(\sum_{n=1}^{\infty}na_n\) 收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to0\) 时，\(e^x=1+x+O(x^2)\)，\(\ln(1+x)=x\left(1-\frac{x}{2}+O(x^2)\right)\)。因此
+\[
+\frac{e^x}{\ln(1+x)}=\frac1x(1+x+O(x^2))\left(1+\frac{x}{2}+O(x^2)\right)=\frac1x+\frac32+O(x).
+\]
+故原极限为 \(\boxed{\frac32}\)。
+
+\item[第 2 题] 令 \(F(x,y,z)=2x^3z-3x^2y^2-2xyz^2-4y^3z+4\)，则 \(F(x,y,z(x,y))=0\)。有
+\[
+F_x=6x^2z-6xy^2-2yz^2,\quad F_y=-6x^2y-2xz^2-12y^2z,\quad F_z=2x^3-4xyz-4y^3.
+\]
+在 \((2,1,2)\) 处，\(F_x=28\)、\(F_y=-64\)、\(F_z=-4\ne0\)。由全微分关系 \(F_x\,dx+F_y\,dy+F_z\,dz=0\)，得
+\[
+dz=-\frac{F_x}{F_z}\,dx-\frac{F_y}{F_z}\,dy=7\,dx-16\,dy.
+\]
+
+\item[第 3 题] 分别考察积分在 \(0\) 和 \(+\infty\) 附近的绝对收敛性。
+
+当 \(0<x\le 1\) 时，\(x^3+1\ge 1\)，故
+\[
+\left|\frac{x\ln x}{x^3+1}\right|\le x|\ln x|.
+\]
+且
+\[
+\int_0^1x|\ln x|\,dx=\int_0^{+\infty}te^{-2t}\,dt<+\infty,
+\]
+其中作代换 \(x=e^{-t}\)。因此积分在 \(0\) 附近绝对收敛。
+
+当 \(x\ge 1\) 时，\(x^3+1\ge x^3\)，故
+\[
+\left|\frac{x\ln x}{x^3+1}\right|\le \frac{\ln x}{x^2}.
+\]
+又对 \(R>1\)，分部积分得
+\[
+\int_1^R\frac{\ln x}{x^2}\,dx
+=\left[-\frac{\ln x}{x}\right]_1^R+\int_1^R\frac{1}{x^2}\,dx
+=1-\frac{\ln R+1}{R}\le 1.
+\]
+故 \(\int_1^{+\infty}\frac{\ln x}{x^2}\,dx\) 收敛，原积分在 \(+\infty\) 附近也绝对收敛。综上，原广义积分绝对收敛，因而收敛。
+
+\item[第 4 题] 令 \(P(x,y)=x^3y+e^y\)，\(Q(x,y)=xy^3+5x^3y^2+xe^y\)。椭圆逆时针围成区域 \(D=\{(x,y):4x^2+9y^2\le36\}\)。由 Green 公式，
+\[
+\int_L P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA.
+\]
+计算得
+\[
+Q_x=y^3+15x^2y^2+e^y,\qquad P_y=x^3+e^y,
+\]
+故 \(Q_x-P_y=y^3+15x^2y^2-x^3\)。区域 \(D\) 关于两坐标轴对称，因此 \(\iint_D y^3\,dA=\iint_D x^3\,dA=0\)，所求积分化为 \(15\iint_D x^2y^2\,dA\)。
+
+令 \(x=3u,\ y=2v\)，则 \(u^2+v^2\le1\)、\(dA=6\,du\,dv\)，从而
+\[
+\iint_Dx^2y^2\,dA=216\iint_{u^2+v^2\le1}u^2v^2\,du\,dv.
+\]
+在单位圆中取极坐标，
+\[
+\iint_{u^2+v^2\le1}u^2v^2\,du\,dv
+=\int_0^1r^5\,dr\int_0^{2\pi}\cos^2\theta\sin^2\theta\,d\theta
+=\frac16\cdot\frac\pi4=\frac\pi{24}.
+\]
+因此 \(\iint_Dx^2y^2\,dA=216\cdot\frac\pi{24}=9\pi\)，所求积分为 \(15\cdot9\pi=\boxed{135\pi}\)。
+
+\item[第 5 题] 令 \(t=\frac{x-1}{x}\)（故 \(x\ne 0\)），原级数化为 \(\sum_{n=1}^{\infty}n(n+1)t^n\)。因 \(\lim_{n\to\infty}\sqrt[n]{n(n+1)}=1\)，该幂级数的收敛半径为 \(1\)。当 \(|t|<1\) 时收敛；当 \(t=\pm1\) 时通项不趋于 \(0\)，故发散。因此收敛条件为
+\[
+\left|\frac{x-1}{x}\right|<1
+\Longleftrightarrow |x-1|<|x|
+\Longleftrightarrow (x-1)^2<x^2
+\Longleftrightarrow x>\frac12.
+\]
+所以原级数的收敛域为 \((\frac12,+\infty)\)。
+
+当 \(|t|<1\) 时，\(\sum_{n=1}^{\infty}nt^n=\frac{t}{(1-t)^2}\)，\(\sum_{n=1}^{\infty}n^2t^n=\frac{t(1+t)}{(1-t)^3}\)。于是
+\[
+\sum_{n=1}^{\infty}n(n+1)t^n
+=\frac{t(1+t)}{(1-t)^3}+\frac{t}{(1-t)^2}
+=\frac{2t}{(1-t)^3}.
+\]
+代入 \(t=\frac{x-1}{x}\)，并用 \(1-t=\frac1x\)，得
+\[
+S(x)=\frac{2t}{(1-t)^3}=2x^2(x-1),\qquad x>\frac12.
+\]
+
+\item[第 6 题] 令 \(x_k=\frac{k}{n}\)（\(k=0,1,\ldots,n\)）。由 \(f\) 单调递增，且 \(\xi_k\in[x_{k-1},x_k]\)，有
+\[
+ f(x_{k-1})\le f(\xi_k)\le f(x_k).
+\]
+因此令
+\[
+ L=\frac1n\sum_{k=1}^n f(x_{k-1}),\qquad U=\frac1n\sum_{k=1}^n f(x_k),
+\]
+则 \(L\le \frac1n\sum_{k=1}^n f(\xi_k)\le U\)。单调函数在闭区间上黎曼可积，其积分也满足下和、上和夹逼：\(L\le\int_0^1 f(x)\,dx\le U\)。两数均属于 \([L,U]\)，故
+\[
+\left|\int_0^1 f(x)\,dx-\frac1n\sum_{k=1}^n f(\xi_k)\right|
+\le U-L
+=\frac1n\sum_{k=1}^n\bigl(f(x_k)-f(x_{k-1})\bigr)
+=\frac{f(1)-f(0)}n
+=\frac1n.
+\]
+证毕。
+
+\item[第 7 题] 令 \(E=\{x\in[a,b]:f(x)=f(b)\}\)。由于 \(b\in E\)，且 \(E\) 是闭集，故 \(E\) 非空紧致，存在 \(d=\min E\)。又因 \(f(a)<f(b)\)，有 \(d>a\)。对任意 \(x\in[a,d)\)，由 \(d\) 的定义知 \(f(x)\ne f(b)\)。若 \(f(x)>f(b)\)，由 \(f(a)<f(b)<f(x)\) 及介值定理，在 \([a,x]\) 内存在 \(t\in(a,x)\) 使得 \(f(t)=f(b)\)，这与 \(d\) 的最小性矛盾。因此 \(f(x)<f(b)\)。
+
+再令 \(F=\{x\in[a,d]:f(x)=f(a)\}\)。它非空且闭，故存在 \(c=\max F\)。由于 \(f(d)=f(b)>f(a)\)，有 \(c<d\)。对任意 \(x\in(c,d]\)，由 \(c\) 的定义知 \(f(x)\ne f(a)\)。若 \(f(x)<f(a)\)，则因 \(f(d)>f(a)\)，介值定理保证在 \([x,d]\) 内存在 \(t\in(x,d)\) 使得 \(f(t)=f(a)\)，这与 \(c\) 的最大性矛盾。因此 \(f(x)>f(a)\)。
+
+所以在 \([c,d]\) 上有 \(f(a)\le f(x)\le f(b)\)，且 \(f(c)=f(a)\)、\(f(d)=f(b)\)。故 \(f\) 在 \([c,d]\) 上的最小值为 \(f(a)\)，最大值为 \(f(b)\)。
+
+\item[第 8 题] 因为 \(f(0)=0\)，由 Lipschitz 条件，对任意 \(x>0\) 有
+\[
+0\le f(x)=|f(x)-f(0)|\le Lx.
+\]
+取正整数 \(N\)，令 \(x=1/N\)。当 \(1\le n\le N\) 时，\(0\le n/N\le1\)。在 \([0,1]\) 上有 \(\sin t\ge (\sin1)t\)：对 \(t>0\)，这是因为 \(\sin t/t\) 在 \((0,1]\) 上递减；在 \(t=0\) 时不等式也成立。因此
+\[
+f(1/N)\ge \sum_{n=1}^{N}a_n\sin(n/N)\ge \frac{\sin1}{N}\sum_{n=1}^{N}na_n.
+\]
+另一方面，Lipschitz 条件给出 \(f(1/N)\le L/N\)。合并两式可得
+\[
+\sum_{n=1}^{N}na_n\le \frac{L}{\sin1}.
+\]
+该上界对所有正整数 \(N\) 成立。由于 \(a_n>0\)，部分和 \(\sum_{n=1}^{N}na_n\) 单调递增且有上界，故收敛，即 \(\sum_{n=1}^{\infty}na_n\) 收敛。
+\end{description}
+\end{document}

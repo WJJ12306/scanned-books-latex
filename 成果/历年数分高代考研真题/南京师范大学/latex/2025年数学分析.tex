@@ -1,0 +1,214 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2025 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle \lim_{x\to1}\left(\frac{1}{x-1}-\frac{1}{\ln x}\right)\)。
+
+\item[第 2 题] 求极限 \(\displaystyle \lim_{n\to\infty}n\left(\frac1{n^2+1}+\frac1{n^2+2^2}+\cdots+\frac1{n^2+n^2}\right)\)。
+
+\item[第 3 题] 求极限 \(\displaystyle \lim_{n\to\infty}\frac{n+1}{\sqrt[n]{n!}}\)。
+
+\item[第 4 题] 设 \(\displaystyle f(x)=\int_0^x\sin(x-t)e^{-t}\,dt\)，求 \(f'(x)\)。
+
+\item[第 5 题] 求不定积分 \(\displaystyle \int e^x\cos^2x\,dx\)。
+
+\item[第 6 题] 讨论反常积分 \(\displaystyle \int_0^{+\infty}\frac{x^m}{1+x^n}\,dx\) 的敛散性，其中 \(m,n\in\mathbb N_+\)。
+
+\item[第 7 题] 设函数 \(f\) 具有二阶连续偏导数，令 \(z=f(x+y,\arctan(xy))\)，求 \(\displaystyle\frac{\partial^2z}{\partial x\partial y}\)。
+
+\item[第 8 题] 计算曲面积分 \(\displaystyle\iint_\Sigma(x+y+z)^2\,dS\)，其中 \(\Sigma:\ x^2+y^2+z^2=R^2\ (R>0)\)。
+
+\item[第 9 题] 设 \(a>0\)，\(b>0\)，\(a_1=a\)，且 \(\displaystyle a_{n+1}=\frac12\left(a_n+\frac{b}{a_n}\right)\)，\(n\in\mathbb N_+\)。证明：数列 \(\{a_n\}\) 收敛并计算 \(\displaystyle\lim_{n\to\infty}a_n\)。
+
+\item[第 10 题] 设函数 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上可导，且 \(f(a)=f(b)=0\)。证明：存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)-2f(\xi)=0\)。
+
+\item[第 11 题] 证明函数 \(y=\sqrt{x}\) 在 \([0,+\infty)\) 上一致连续。
+
+\item[第 12 题] 求函数项级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{nx}{(1+x)(1+2x)\cdots(1+nx)}\ (x\ge0)\) 的和函数，并讨论其在 \([1,+\infty)\) 上的一致收敛性。
+
+\item[第 13 题] 设 \(f(u)\) 和 \(g'(v)\) 在 \(\mathbb R\) 上连续，\(L:x^2+y^2=4\)，取逆时针方向，\(D:x^2+y^2\le4\)。证明 \(\displaystyle\iint_D(x+y)g'(x-y)\,dx\,dy=0\)，并计算 \(\displaystyle I=\int_L[f(x^2+y^2)+g(x-y)](x\,dx+y\,dy)\)。
+
+\item[第 14 题] 计算 \(\displaystyle I=\iint_\Sigma 2x^3\,dy\,dz+2y^3\,dz\,dx+3(z^2-1)\,dx\,dy\)，其中 \(\Sigma\) 是曲面 \(z=1-x^2-y^2\ (z\ge0)\) 的上侧。
+
+\item[第 15 题] 设 \(x_n\ne0\)，\(n\in\mathbb N_+\)。证明：若 \(\displaystyle\lim_{n\to\infty}n\left(1-\frac{|x_{n+1}|}{|x_n|}\right)=a>1\)，则级数 \(\displaystyle\sum_{n=1}^{\infty}x_n\) 绝对收敛。
+
+\item[第 16 题] 解答如下问题：(1) 叙述实数系完备性基本定理中的致密性定理和 Cauchy 收敛准则。(2) 利用致密性定理证明 Cauchy 收敛准则的充分性部分。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(h=x-1\)，则 \(h\to0\)，且 \(\ln x=\ln(1+h)=h-\frac{h^2}{2}+O(h^3)\)。因此
+\[
+\frac1{\ln x}=\frac1h\frac1{1-\frac h2+O(h^2)}=\frac1h+\frac12+O(h).
+\]
+于是
+\[
+\frac1{x-1}-\frac1{\ln x}=\frac1h-\left(\frac1h+\frac12+O(h)\right)\longrightarrow-\frac12.
+\]
+故极限为 \(-\frac12\)。
+
+\item[第 2 题] 将和式改写为右端点黎曼和：\(n\sum_{k=1}^{n}\frac{1}{n^2+k^2}=\frac1n\sum_{k=1}^{n}\frac{1}{1+(k/n)^2}\)。函数 \(f(x)=\frac{1}{1+x^2}\) 在 \([0,1]\) 上连续，因此当 \(n\to\infty\) 时，上式趋于 \(\int_0^1\frac{dx}{1+x^2}=\arctan 1-\arctan 0=\frac{\pi}{4}\)。故所求极限为 \(\boxed{\frac{\pi}{4}}\)。
+
+\item[第 3 题] 由 Stirling 公式，\(n!\sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n\)，故
+\[
+\sqrt[n]{n!}\sim \frac{n}{e}(2\pi n)^{1/(2n)}.
+\]
+于是
+\[
+\frac{n+1}{\sqrt[n]{n!}}\sim e\left(1+\frac1n\right)(2\pi n)^{-1/(2n)}\longrightarrow e,
+\]
+因为 \((2\pi n)^{1/(2n)}\to 1\)。因此极限为 \(\boxed{e}\)。
+
+\item[第 4 题] 由含参变量积分求导公式，
+\[
+f'(x)=\sin(x-x)e^{-x}+\int_0^x\cos(x-t)e^{-t}\,dt
+=\int_0^x\cos(x-t)e^{-t}\,dt.
+\]
+令 \(s=x-t\)，则
+\[
+f'(x)=e^{-x}\int_0^x e^s\cos s\,ds.
+\]
+又 \(\displaystyle \int e^s\cos s\,ds=\frac{e^s(\sin s+\cos s)}2\)，因此
+\[
+f'(x)=e^{-x}\left[\frac{e^s(\sin s+\cos s)}2\right]_0^x
+=\frac{\sin x+\cos x-e^{-x}}2.
+\]
+
+\item[第 5 题] 利用 \(\cos^2x=\frac{1+\cos2x}{2}\)，有
+\[
+\int e^x\cos^2x\,dx=\frac12\int e^x\,dx+\frac12\int e^x\cos2x\,dx.
+\]
+注意
+\[
+\frac{d}{dx}\left[\frac{e^x(\cos2x+2\sin2x)}{5}\right]=e^x\cos2x.
+\]
+因此
+\[
+\int e^x\cos^2x\,dx=\frac{e^x}{2}+\frac{e^x(\cos2x+2\sin2x)}{10}+C.
+\]
+
+\item[第 6 题] 当 \(x\to0^+\) 时，\(\frac{x^m}{1+x^n}\sim x^m\)。因 \(m\ge1\)，\(\int_0^1 x^m\,dx\) 收敛，故原积分在 0 附近收敛。
+
+当 \(x\to+\infty\) 时，\(\frac{x^m}{1+x^n}\sim x^{m-n}\)。因此无穷远处的积分与 \(\int_1^{+\infty}x^{m-n}\,dx\) 同敛散，后者收敛当且仅当 \(m-n<-1\)，即 \(n>m+1\)。由于 \(m,n\) 为正整数，这等价于 \(n\ge m+2\)。
+
+所以，原反常积分收敛当且仅当 \(n\ge m+2\)。
+
+\item[第 7 题] 令 \(u=x+y\)、\(v=\arctan(xy)\)，并记 \(q=1+x^2y^2\)。则 \(u_x=u_y=1\)，\(v_x=y/q\)，\(v_y=x/q\)，且 \(v_{xy}=(1-x^2y^2)/q^2\)。由二阶链式法则，\(z_{xy}=f_{11}u_xu_y+f_{12}(u_xv_y+v_xu_y)+f_{22}v_xv_y+f_2v_{xy}\)。因此
+\[
+z_{xy}=f_{11}+\frac{x+y}{1+x^2y^2}f_{12}+\frac{xy}{(1+x^2y^2)^2}f_{22}+\frac{1-x^2y^2}{(1+x^2y^2)^2}f_2,
+\]
+其中各偏导数均在 \((u,v)=(x+y,\arctan(xy))\) 处取值。
+
+\item[第 8 题] 展开被积函数：\((x+y+z)^2=x^2+y^2+z^2+2xy+2yz+2zx\)。球面关于各坐标平面均对称，且面积元在坐标反射下不变，因此 \(\iint_\Sigma xy\,dS=\iint_\Sigma yz\,dS=\iint_\Sigma zx\,dS=0\)。于是
+\[
+\iint_\Sigma(x+y+z)^2\,dS=\iint_\Sigma(x^2+y^2+z^2)\,dS.
+\]
+在 \(\Sigma\) 上有 \(x^2+y^2+z^2=R^2\)，而球面面积为 \(4\pi R^2\)，故
+\[
+\iint_\Sigma(x+y+z)^2\,dS=R^2\cdot4\pi R^2=4\pi R^4.
+\]
+
+\item[第 9 题] 由 \(a_1>0\) 和递推式可知 \(a_n>0\) 对所有 \(n\) 成立。由均值不等式，\(a_{n+1}=\frac12\left(a_n+\frac{b}{a_n}\right)\ge\sqrt b\)，故对所有 \(n\ge2\)，有 \(a_n\ge\sqrt b\)。当 \(n\ge2\) 时，
+\[
+a_{n+1}-a_n=\frac{b-a_n^2}{2a_n}\le0,
+\]
+因此 \(\{a_n\}_{n\ge2}\) 单调递减且以下界 \(\sqrt b\) 有界，故收敛。设其极限为 \(L\)，则 \(L\ge\sqrt b>0\)。在递推式两边取极限，得到
+\[
+L=\frac12\left(L+\frac bL\right),
+\]
+所以 \(L^2=b\)。结合 \(L>0\)，得 \(\displaystyle\lim_{n\to\infty}a_n=L=\sqrt b\)。
+
+\item[第 10 题] 令 \(F(x)=e^{-2x}f(x)\)。由题设，\(F\) 在 \([a,b]\) 上连续、在 \((a,b)\) 上可导，且 \(F(a)=F(b)=0\)。由 Rolle 定理，存在 \(\xi\in(a,b)\)，使得 \(F'(\xi)=0\)。又 \(F'(x)=e^{-2x}(f'(x)-2f(x))\)，而 \(e^{-2\xi}\ne 0\)，故 \(f'(\xi)-2f(\xi)=0\)。
+
+\item[第 11 题] 任取 \(x,y\ge 0\)，不妨设 \(x\ge y\)。若 \(x=y\)，结论显然。若 \(x>y\)，则
+\[
+0\le \sqrt{x}-\sqrt{y}\le \sqrt{x}+\sqrt{y},
+\]
+因此
+\[
+(\sqrt{x}-\sqrt{y})^2
+\le (\sqrt{x}-\sqrt{y})(\sqrt{x}+\sqrt{y})=x-y.
+\]
+于是对任意 \(x,y\ge 0\)，都有
+\[
+|\sqrt{x}-\sqrt{y}|\le \sqrt{|x-y|}.
+\]
+给定任意 \(\varepsilon>0\)，取 \(\delta=\varepsilon^2\)。当 \(|x-y|<\delta\) 时，
+\[
+|\sqrt{x}-\sqrt{y}|\le \sqrt{|x-y|}<\varepsilon.
+\]
+故函数 \(y=\sqrt{x}\) 在 \([0,+\infty)\) 上一致连续。
+
+\item[第 12 题] 记 \(P_0(x)=1\)，\(P_n(x)=\prod_{k=1}^n(1+kx)\)。由 \(P_n(x)=P_{n-1}(x)(1+nx)\)，有
+\[
+\frac{1}{P_{n-1}(x)}-\frac{1}{P_n(x)}
+=\frac{nx}{P_n(x)}.
+\]
+故部分和为
+\[
+\sum_{n=1}^N\frac{nx}{P_n(x)}=1-\frac{1}{P_N(x)}.
+\]
+当 \(x=0\) 时，各项均为零，故 \(S(0)=0\)。当 \(x>0\) 时，\(P_N(x)\ge(1+x)^N\to+\infty\)，因此 \(S(x)=1\)。所以
+\[
+S(x)=\begin{cases}0,&x=0,\\1,&x>0.\end{cases}
+\]
+在 \([1,+\infty)\) 上，余项为 \(R_N(x)=1/P_N(x)\)。对所有 \(x\ge1\)，
+\[
+0\le R_N(x)=\frac{1}{P_N(x)}\le\frac{1}{\prod_{k=1}^N(1+k)}=\frac{1}{(N+1)!}\longrightarrow0.
+\]
+该上界与 \(x\) 无关，故级数在 \([1,+\infty)\) 上一致收敛。
+
+\item[第 13 题] 令 \(u=x-y\)、\(v=x+y\)，则 \(D\) 化为 \(u^2+v^2\le8\)，逆变换的 Jacobian 绝对值为 \(1/2\)。因此
+\[
+\iint_D(x+y)g'(x-y)\,dx\,dy=\frac12\iint_{u^2+v^2\le8}v g'(u)\,du\,dv=0,
+\]
+因为积分域关于 \(v=0\) 对称，被积函数关于 \(v\) 为奇函数。
+
+沿圆周 \(L\) 有 \(x\,dx+y\,dy=\frac12d(x^2+y^2)=0\)，所以所求线积分为 \(I=0\)。
+
+\item[第 14 题] 令 \(\Omega=\{(x,y,z):x^2+y^2\le1,\ 0\le z\le1-x^2-y^2\}\)，并以 \(B\) 表示其底面圆盘。曲面 \(\Sigma\) 的上侧与底面向下的法向共同构成 \(\partial\Omega\) 的外侧。对 \(\mathbf F=(2x^3,2y^3,3(z^2-1))\) 应用 Gauss 公式：
+\[
+I+\iint_B\mathbf F\cdot\mathbf n\,dS=\iiint_\Omega\nabla\cdot\mathbf F\,dV.
+\]
+有 \(\nabla\cdot\mathbf F=6(x^2+y^2+z)\)。在底面上 \(\mathbf n=(0,0,-1)\)，故 \(\mathbf F\cdot\mathbf n=3\)，底面通量为 \(3\pi\)。用柱坐标计算体积分：
+\[
+\begin{aligned}
+\iiint_\Omega 6(x^2+y^2+z)\,dV
+&=2\pi\int_0^1\int_0^{1-r^2}6(r^2+z)r\,dz\,dr\\
+&=2\pi\int_0^1 6r\left[r^2(1-r^2)+\frac{(1-r^2)^2}{2}\right]dr
+=2\pi.
+\end{aligned}
+\]
+因此 \(I+3\pi=2\pi\)，所以 \(\boxed{I=-\pi}\)。
+
+\item[第 15 题] 取实数 \(p\) 满足 \(1<p<a\)。由极限定义，存在 \(N_0\)，使得当 \(n\ge N_0\) 时，\(n\left(1-\frac{|x_{n+1}|}{|x_n|}\right)>p\)，故 \(\frac{|x_{n+1}|}{|x_n|}<1-\frac pn\)。另一方面，\(\left(\frac n{n+1}\right)^p=\left(1+\frac1n\right)^{-p}=1-\frac pn+\frac{p(p+1)}{2n^2}+O(n^{-3})\)，所以对充分大的 \(n\)，有 \(1-\frac pn\le\left(\frac n{n+1}\right)^p\)。增大 \(N_0\) 后，对所有 \(n\ge N_0\)，
+\[
+\frac{|x_{n+1}|}{|x_n|}\le\left(\frac n{n+1}\right)^p,
+\qquad (n+1)^p|x_{n+1}|\le n^p|x_n|.
+\]
+因此 \(n^p|x_n|\) 从 \(N_0\) 起单调不增，存在常数 \(C>0\) 使得 \(|x_n|\le Cn^{-p}\)（\(n\ge N_0\)）。因 \(p>1\)，\(\sum_{n=N_0}^{\infty}n^{-p}\) 收敛，比较可知 \(\sum_{n=1}^{\infty}|x_n|\) 收敛。因此 \(\sum_{n=1}^{\infty}x_n\) 绝对收敛。
+
+\item[第 16 题] (1) 致密性定理：任一有界实数列都存在收敛子列。Cauchy 收敛准则：实数列 \(\{x_n\}\) 收敛的充要条件是它为 Cauchy 数列，即对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得当 \(m,n\ge N\) 时，\(|x_m-x_n|<\varepsilon\)。
+
+
+(2) 设 \(\{x_n\}\) 为 Cauchy 数列。取 \(\varepsilon=1\)，存在 \(N_0\)，使得对所有 \(n\ge N_0\)，有 \(|x_n-x_{N_0}|<1\)。因此数列的尾项有界；前面只有有限项，故整个数列有界。由致密性定理，存在收敛子列 \(\{x_{n_k}\}\)，使 \(x_{n_k}\to L\)。
+
+给定任意 \(\varepsilon>0\)。由 Cauchy 条件，存在 \(N_1\)，使得当 \(m,n\ge N_1\) 时，\(|x_m-x_n|<\varepsilon/2\)。又因 \(x_{n_k}\to L\) 且 \(n_k\to\infty\)，可取充分大的 \(k\)，使 \(n_k\ge N_1\) 且 \(|x_{n_k}-L|<\varepsilon/2\)。于是对任意 \(n\ge N_1\)，
+\[
+|x_n-L|\le |x_n-x_{n_k}|+|x_{n_k}-L|<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+故 \(x_n\to L\)，这就证明了 Cauchy 收敛准则的充分性。
+\end{description}
+\end{document}

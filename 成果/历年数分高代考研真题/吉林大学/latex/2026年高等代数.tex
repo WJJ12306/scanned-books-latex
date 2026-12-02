@@ -1,0 +1,176 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(f(x)\) 是复数域上的一个多项式，\(\deg f(x)>0\)，且 \(f(x^2)\mid f(x^4)\)，证明：\(f(x)\) 的任意非零根都落在复平面的单位圆上。
+
+\item[第 2 题] 设 \(A\) 为 \(n\) 阶幂等矩阵，即 \(A^2=A\)。证明：(1) \(A\) 可以对角化；(2) \(\operatorname{tr}(A)=\operatorname{rank}(A)\)。
+
+\item[第 3 题] 设 \(u_1,u_2,\cdots,u_n\) 和 \(v_1,v_2,\cdots,v_n\) 是内积空间 \(V\) 的两组规范正交基，\(\sigma\) 是 \(V\) 的一个等距变换，并且 \([\sigma(u_1),\sigma(u_2)]=[v_1,v_2]\)，即 \(\sigma(u_1),\sigma(u_2)\) 生成的子空间与 \(v_1,v_2\) 生成的子空间相等。证明：\([\sigma(u_3),\sigma(u_4),\cdots,\sigma(u_n)]=[v_3,v_4,\cdots,v_n]\)。
+
+\item[第 4 题] 设 \(n\) 阶上三角矩阵
+\[
+A=\begin{pmatrix}
+1&2&3&\cdots&n\\
+&1&2&\cdots&n-1\\
+&&1&\cdots&n-2\\
+&&&\ddots&\vdots\\
+&&&&1
+\end{pmatrix}.
+\]
+
+(1) 求 \(A\) 的极小多项式和 Jordan 标准形。(2) 证明：\(K=\{B\in M_n(\mathbb C)\mid(A-I)B=O\}\) 是 \(M_n(\mathbb C)\) 的子空间，并求 \(\dim_{\mathbb C}K\)。
+
+\item[第 5 题] 设 \(A\) 为 \(n\) 阶实对称矩阵，证明：\(A+I\) 与 \(A-I\) 合同当且仅当 \(A^2-I\) 正定。
+
+\item[第 6 题] 在空间直角坐标系下，求平面 \(\Pi:x+y+z=2\) 内与直线 \(L:\begin{cases}x+2y-2=0,\\x+z-1=0\end{cases}\) 垂直相交的直线的一般方程。
+
+\item[第 7 题] 在空间直角坐标系下，设 \(S_1\) 和 \(S_2\) 是如下两个球面：
+\[
+S_1:(x-6)^2+(y-8)^2+z^2=25,\qquad S_2:(x-10)^2+(y-5)^2+z^2=50.
+\]
+求曲线 \(S_1\cap S_2\) 绕 \(z\) 轴旋转得到的曲面的方程。
+
+\item[第 8 题] 在空间直角坐标系下，设双曲抛物面 \(S\) 的一般方程为 \(x^2-4y^2=2z\)。(1) 证明：对 \(S\) 中任意一点，有两条直母线经过它。(2) 求 \(S\) 中所有垂直相交的直母线的交点构成的图形的方程。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 任取 \(f(x)\) 的非零根 \(\alpha\)。设 \(\beta^2=\alpha\)。则 \(f(\beta^2)=f(\alpha)=0\)，所以 \(\beta\) 是 \(f(x^2)\) 的根。由 \(f(x^2)\mid f(x^4)\)，可得 \(f(\beta^4)=0\)，即 \(f(\alpha^2)=0\)。重复此推理，得到 \(\alpha^{2^k}\) 对每个整数 \(k\ge 0\) 都是 \(f(x)\) 的根。
+
+由于 \(f\) 是非零多项式，它只有有限个根。因此存在整数 \(r>s\ge0\)，使得 \(\alpha^{2^r}=\alpha^{2^s}\)。因 \(\alpha\ne0\)，可约去 \(\alpha^{2^s}\)，得到 \(\alpha^{2^r-2^s}=1\)。故 \(\alpha\) 是单位根，特别地 \(|\alpha|=1\)。所以 \(f(x)\) 的任意非零根都在复平面的单位圆上。
+
+\item[第 2 题] 由 \(A^2=A\)，有 \(A(A-I)=0\)，故 \(A\) 的极小多项式整除 \(x(x-1)\)。由于 \(x(x-1)\) 的两个根互异，极小多项式没有重根，因此 \(A\) 可对角化。
+
+由此，存在可逆矩阵 \(P\)，使得 \(P^{-1}AP=\operatorname{diag}(I_r,0)\)，其中 \(r\) 是对角线上 \(1\) 的个数。迹和秩在相似变换下不变，而 \(\operatorname{diag}(I_r,0)\) 的迹与秩均为 \(r\)。因此 \(\operatorname{tr}(A)=\operatorname{rank}(A)\)。
+
+\item[第 3 题] 由于 \(\sigma\) 是等距变换，\(\sigma(u_1),\ldots,\sigma(u_n)\) 也是一组规范正交基。因此，\([\sigma(u_3),\ldots,\sigma(u_n)]=[\sigma(u_1),\sigma(u_2)]^\perp\)。同理，\([v_3,\ldots,v_n]=[v_1,v_2]^\perp\)。由题设 \([\sigma(u_1),\sigma(u_2)]=[v_1,v_2]\)，两边取正交补即得 \([\sigma(u_3),\ldots,\sigma(u_n)]=[v_3,\ldots,v_n]\)。
+
+\item[第 4 题] 记 \(N=A-I\)。由题中矩阵可知，\(N\) 是严格上三角矩阵，且 \(n_{i,i+1}=2\ (i=1,\ldots,n-1)\)。因此 \(N^n=O\)。在 \(N^{n-1}\) 的 \((1,n)\) 元中，只有连续经过第一上副对角线的乘积有贡献，故该元素为 \(2^{n-1}\ne0\)。于是 \(N^{n-1}\ne O\)，从而 \(A\) 的极小多项式为 \(m_A(x)=(x-1)^n\)。
+
+矩阵 \(A\) 的特征值只有 \(1\)。又因 \((A-I)^n=O\) 而 \((A-I)^{n-1}\ne O\)，特征值 \(1\) 的最大 Jordan 块大小为 \(n\)。矩阵总阶数为 \(n\)，故 Jordan 标准形只有一个 \(n\) 阶块：\(J_A=J_n(1)\)。
+
+
+(2) 若 \(B_1,B_2\in K\)，且 \(\lambda,\mu\in\mathbb C\)，则
+\[
+(A-I)(\lambda B_1+\mu B_2)=\lambda(A-I)B_1+\mu(A-I)B_2=O,
+\]
+所以 \(\lambda B_1+\mu B_2\in K\)，即 \(K\) 是 \(M_n(\mathbb C)\) 的子空间。
+
+条件 \((A-I)B=O\) 等价于 \(B\) 的每一列都属于 \(\ker(A-I)\)。由 \(A\) 的 Jordan 标准形为一个 \(n\) 阶 Jordan 块，\(\dim\ker(A-I)=1\)。矩阵 \(B\) 有 \(n\) 列，每列可独立取自这个一维空间，因此
+\[
+\dim_{\mathbb C}K=n.
+\]
+
+\item[第 5 题] 由实对称矩阵的谱定理，存在正交矩阵 \(Q\)，使得 \(Q^TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)。于是 \(A+I\)、\(A-I\) 和 \(A^2-I\) 分别正交相似于对角矩阵，其对角元依次为 \(\lambda_i+1\)、\(\lambda_i-1\) 和 \(\lambda_i^2-1\)。
+
+若 \(A^2-I\) 正定，则每个 \(\lambda_i^2-1>0\)，故 \(|\lambda_i|>1\)。因此对每个 \(i\)，\(\lambda_i+1\) 与 \(\lambda_i-1\) 同号，且都非零；所以 \(A+I\) 与 \(A-I\) 有相同的正、负惯性指数。由 Sylvester 惯性定理，它们合同。
+
+反之，若 \(A+I\) 与 \(A-I\) 合同，则它们的正、负惯性指数分别相同。正惯性指数相等给出
+\[
+\#\{i:\lambda_i>-1\}=\#\{i:\lambda_i>1\},
+\]
+故没有 \(-1<\lambda_i\le 1\) 的特征值。负惯性指数相等给出
+\[
+\#\{i:\lambda_i<-1\}=\#\{i:\lambda_i<1\},
+\]
+故没有 \(-1\le\lambda_i<1\) 的特征值。合并可知每个 \(|\lambda_i|>1\)，于是 \(\lambda_i^2-1>0\) 对所有 \(i\) 成立，即 \(A^2-I\) 正定。
+
+因此，\(A+I\) 与 \(A-I\) 合同当且仅当 \(A^2-I\) 正定。
+
+\item[第 6 题] 直线 \(L\) 是两个平面的交线，其方向向量可取两个平面法向量的叉积：\(d=(1,2,0)\times(1,0,1)=(2,-1,-2)\)。所求直线与 \(L\) 相交，且位于 \(\Pi\) 内，因此交点满足
+\[
+\begin{cases}
+x+2y-2=0,\\
+x+z-1=0,\\
+x+y+z-2=0.
+\end{cases}
+\]
+解得交点 \(P=(0,1,1)\)。所求直线方向向量须垂直于 \(\Pi\) 的法向量 \((1,1,1)\)，又须垂直于 \(d\)，故可取
+\[
+w=(1,1,1)\times(2,-1,-2)=(-1,4,-3).
+\]
+因此所求直线可写为 \((x,y,z)=(0,1,1)+t(-1,4,-3)\)。其一般方程可取
+\[
+\begin{cases}
+x+y+z-2=0,\\
+2x-y-2z+3=0.
+\end{cases}
+\]
+第二个平面的法向量为 \(d\)，且该平面经过 \(P\)，所以两平面的交线经过 \(P\) 并垂直于 \(L\)。
+
+\item[第 7 题] 将两个球面方程展开，得
+\[
+S_1:x^2+y^2+z^2-12x-16y+75=0,\qquad
+S_2:x^2+y^2+z^2-20x-10y+75=0.
+\]
+两式相减，得到交圆所在平面
+\[
+8x-6y=0.
+\]
+球面 \(S_1\) 的球心为 \(C_1=(6,8,0)\)，且 \(8\cdot6-6\cdot8=0\)，所以该平面经过球心。交圆因此是球面 \(S_1\) 被过球心平面截得的大圆，半径为 \(5\)。其圆心到 \(z\) 轴的距离为
+\[
+\sqrt{6^2+8^2}=10.
+\]
+令 \(\rho=\sqrt{x^2+y^2}\)。交圆绕 \(z\) 轴旋转形成的环面满足
+\[
+(\rho-10)^2+z^2=25.
+\]
+故曲面方程为
+\[
+\boxed{(x^2+y^2+z^2+75)^2=400(x^2+y^2)}.
+\]
+
+\item[第 8 题] 将曲面方程因式分解为
+\[
+(x-2y)(x+2y)=2z.
+\]
+对任意常数 \(a\)，取直线
+\[
+\begin{cases}
+x+2y=a,\\
+2z=a(x-2y).
+\end{cases}
+\]
+这是两个不平行平面的交线，因而是一条直线；其上每一点都满足曲面方程。对任意常数 \(b\)，同理得到另一族直线
+\[
+\begin{cases}
+x-2y=b,\\
+2z=b(x+2y).
+\end{cases}
+\]
+任取曲面上一点 \(P=(x_0,y_0,z_0)\)，令 \(a=x_0+2y_0\)、\(b=x_0-2y_0\)，则 \(P\) 同时位于两族中对应的直线上。两族直线的方向向量分别为 \(v_1=(-2,1,-2a)\) 和 \(v_2=(2,1,2b)\)，不成比例，因此是两条不同的直线。故每个曲面点都在两条直母线上。
+
+取两族中参数为 \(a,b\) 的直线。它们相交处满足
+\[
+x+2y=a,\qquad x-2y=b,
+\]
+所以 \(x=\frac{a+b}{2}\)、\(y=\frac{a-b}{4}\)，并且 \(z=\frac{ab}{2}\)。两条直母线垂直当且仅当
+\[
+v_1\cdot v_2=(-2)(2)+1\cdot1+(-2a)(2b)=-3-4ab=0,
+\]
+即 \(ab=-\frac34\)。因此交点满足 \(z=\frac{ab}{2}=-\frac38\)，且
+\[
+x^2-4y^2=(x-2y)(x+2y)=ab=-\frac34.
+\]
+反过来，满足这两个方程的任一点取 \(a=x+2y\)、\(b=x-2y\)，便有 \(ab=-\frac34\)，从而是相应两条垂直相交直母线的交点。故所求图形为
+\[
+\begin{cases}
+z=-\frac38,\\
+x^2-4y^2=-\frac34.
+\end{cases}
+\]
+\end{description}
+\end{document}

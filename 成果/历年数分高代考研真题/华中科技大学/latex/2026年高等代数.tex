@@ -1,0 +1,112 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算行列式 \(D=\begin{vmatrix}1&x_1&\cdots&x_1^{n-2}&(x_2+x_3+\cdots+x_n)^{n-1}\\1&x_2&\cdots&x_2^{n-2}&(x_1+x_3+\cdots+x_n)^{n-1}\\\vdots&\vdots&&\vdots&\vdots\\1&x_n&\cdots&x_n^{n-2}&(x_1+x_2+\cdots+x_{n-1})^{n-1}\end{vmatrix}\)。
+
+\item[第 2 题] 设 \(V_1=L(\alpha_1,\alpha_2,\alpha_3),\ V_2=L(\beta_1,\beta_2)\)。求 \(V_1+V_2\) 与 \(V_1\cap V_2\) 的基和维数（各向量的坐标缺失）。
+
+\item[第 3 题] \(C\in M_{m\times n}(\mathbb C),\ r(C)=r\)，且 \(AC=CB\)，证明：\(A,B\) 至少有 \(r\) 个公共的特征值（计重数）。
+
+\item[第 4 题] 有限维线性空间 \(V\) 有 2026 个子空间 \(W_1,W_2,\cdots,W_{2026}\)，其中 \(\dim W_i=2026\ (i=1,2,\cdots,2026),\ \dim(W_i\cap W_j)=2025\ (i\ne j)\)。证明下列条件之一成立：
+(a) 存在 \(W\) 为 \(V\) 的子空间，且 \(\dim W=2025,\ W\subset W_i\ (i=1,2,\cdots,2026)\)。
+(b) 存在 \(U\) 为 \(V\) 的子空间，且 \(\dim U=2027,\ W_i\subset U\ (i=1,2,\cdots,2026)\)。
+
+\item[第 5 题] 设 \(A\in M_{n\times n}(\mathbb C)\)。证明：
+
+(1) 存在 \(\delta>0\)，使得 \(\lambda\in\mathbb C\setminus\{0\}\) 且 \(|\lambda|<\delta\) 时，\(\lambda E+A\) 可逆。
+
+(2) \(\displaystyle\lim_{\lambda\to0}A(\lambda E+A)^{-1}\) 存在的充分必要条件是 \(r(A)=r(A^2)\)。
+
+\item[第 6 题] 设 \(A\) 为三阶可逆实对称矩阵，其特征值按重数记为 \(\lambda_1,\lambda_2,\lambda_3\)。证明下面两个命题等价：
+(a) 对所有 \(1\le i<j\le 3\)，都有 \(\lambda_i+\lambda_j\ne 0\)。
+(b) 对任意三阶实反对称矩阵 \(S\)，存在三阶实反对称矩阵 \(B\)，使得 \(AB+BA=S\)。
+
+\item[第 7 题] \(A_{n\times n}\) 为正定矩阵，\(B_{n\times m}\) 满足 \(r(B)=r\)，求矩阵 \(M=\begin{pmatrix}A&B\\B^{\mathsf T}&O\end{pmatrix}\) 的正负惯性指数。
+
+\item[第 8 题] 设 \(A,B\) 为 2026 阶实反对称矩阵。证明：
+
+(1) \(r(A)\) 为偶数。
+
+(2) \(AB\) 的特征多项式在复数域中至少有一个重数不小于 2 的根。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(S=x_1+x_2+\cdots+x_n\)。对这组给定的变量，\(S\)在各行中是同一个标量。令 \(p(t)=(S-t)^{n-1}\)，则 \(p(t)=(-1)^{n-1}t^{n-1}+q(t)\)，其中 \(\deg q\le n-2\)。因此 \(q(x_i)\)是 \(1,x_i,\ldots,x_i^{n-2}\) 的线性组合，故最后一列中由 \(q(x_i)\) 构成的部分是前 \(n-1\) 列的线性组合，对行列式没有贡献。于是原行列式等于 \((-1)^{n-1}\) 乘以标准 Vandermonde 行列式，得到
+\[D=(-1)^{n-1}\prod_{1\le i<j\le n}(x_j-x_i).\]
+
+\item[第 2 题] 缺失。
+
+\item[第 3 题] 由乘法有定义可知 \(A\in M_m(\mathbb C)\)、\(B\in M_n(\mathbb C)\)。取可逆矩阵 \(P,Q\)，使 \(C'=P^{-1}CQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}\)，并令 \(A'=P^{-1}AP\)、\(B'=Q^{-1}BQ\)。于是 \(A'C'=C'B'\)，且 \(A',B'\) 分别与 \(A,B\) 相似。
+
+按相应的行、列分块，写成 \(A'=\begin{pmatrix}A_{11}&A_{12}\\A_{21}&A_{22}\end{pmatrix}\)、\(B'=\begin{pmatrix}B_{11}&B_{12}\\B_{21}&B_{22}\end{pmatrix}\)。比较 \(A'C'=C'B'\) 两边的分块，得 \(A_{11}=B_{11}\)、\(A_{21}=0\)、\(B_{12}=0\)。因此两矩阵的特征多项式都含有因子 \(g(\lambda)=\det(\lambda I_r-A_{11})=\det(\lambda I_r-B_{11})\)：\(A'\) 为分块上三角矩阵，\(B'\) 为分块下三角矩阵。因 \(\deg g=r\)，且特征多项式在复数域上分解，\(A,B\) 的公共特征值按代数重数计至少有 \(r\) 个。
+
+\item[第 4 题] 记 \(k=2026\)，并令 \(W=W_1\cap W_2\)，则 \(\dim W=k-1=2025\)。若每个 \(W_i\) 都包含 \(W\)，则结论 (a) 成立。
+
+否则，取一个不包含 \(W\) 的 \(W_j\)，并令 \(U=W_1+W_2\)。由维数公式，\(\dim U=2k-(k-1)=k+1=2027\)。下面证明每个 \(W_i\subset U\)。
+
+若 \(W_i\) 不包含 \(W\)，令 \(A=W_i\cap W_1\)、\(B=W_i\cap W_2\)。二者维数均为 \(k-1\)。若 \(A=B\)，则 \(A\subset W_1\cap W_2=W\)，从而由维数相等得 \(A=W\subset W_i\)，矛盾。因此 \(A,B\) 是 \(W_i\) 中两个不同的余维 1 子空间，故 \(A+B=W_i\)。又 \(A,B\subset U\)，于是 \(W_i\subset U\)。
+
+若 \(W_i\) 包含 \(W\)，则 \(C=W_i\cap W_j\) 的维数为 \(k-1\)。并且 \(C\ne W\)，否则 \(W=C\subset W_j\)，与所选 \(W_j\) 不包含 \(W\) 矛盾。因此 \(C,W\) 是 \(W_i\) 中两个不同的余维 1 子空间，故 \(C+W=W_i\)。由于 \(C\subset W_j\subset U\) 且 \(W=W_1\cap W_2\subset U\)，可得 \(W_i\subset U\)。
+
+综上，所有 \(W_i\) 都包含于同一个 2027 维子空间 \(U\)，结论 (b) 成立。
+
+\item[第 5 题] (1) \(\lambda E+A\) 不可逆当且仅当 \(-\lambda\) 是 \(A\) 的特征值。\(A\) 的特征值只有有限多个。若存在非零特征值，取 \(\delta=\tfrac12\min\{|\mu|:\mu\ne0,\ \mu\text{是 }A\text{ 的特征值}\}\)；若不存在非零特征值，取任意 \(\delta>0\)。当 \(0<|\lambda|<\delta\) 时，\(-\lambda\) 既非零，也不是 \(A\) 的特征值，故 \(\lambda E+A\) 可逆。
+
+
+(2) 将 \(A\) 化为 Jordan 标准形。对特征值 \(\mu\ne0\) 对应的 Jordan 块 \(J=\mu I+N\)，当 \(\lambda\to0\) 时，\(J(\lambda I+J)^{-1}\to I\)。对特征值零对应的大小为 \(m\) 的 Jordan 块 \(N\)，当 \(\lambda\ne0\) 时
+\[
+N(\lambda I+N)^{-1}=\lambda^{-1}N-\lambda^{-2}N^2+\cdots+(-1)^{m-2}\lambda^{-(m-1)}N^{m-1},
+\]
+其中 \(m=1\) 时该式为零。若 \(m\ge2\)，该块的第一条上对角线上的元素为 \(\lambda^{-1}\)，故此块对应的表达式没有有限极限。因此，整体极限存在当且仅当零特征值对应的 Jordan 块全为一阶块。
+
+又因 \(\ker A\subseteq\ker A^2\)，由秩-零度定理，\(r(A)=r(A^2)\) 当且仅当 \(\ker A=\ker A^2\)。在 Jordan 标准形中，这恰好等价于零特征值对应的 Jordan 块全为一阶块。因此
+\[
+\lim_{\lambda\to0}A(\lambda E+A)^{-1}\text{ 存在}\quad\Longleftrightarrow\quad r(A)=r(A^2).
+\]
+
+\item[第 6 题] 由实对称矩阵的正交对角化，取正交矩阵 \(Q\) 使 \(Q^{\mathsf T}AQ=D=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)\)。令 \(\widetilde B=Q^{\mathsf T}BQ\)、\(\widetilde S=Q^{\mathsf T}SQ\)，正交共轭保持反对称性，且原方程等价于
+\[
+D\widetilde B+\widetilde B D=\widetilde S.
+\]
+对 \(i\ne j\)，左边的 \((i,j)\) 元为 \((\lambda_i+\lambda_j)\widetilde b_{ij}\)，对角元为零。因此，此线性映射在三维反对称矩阵空间上满射，当且仅当所有 \(i<j\) 的 \(\lambda_i+\lambda_j\) 均非零。若某一对之和为零，则取仅有 \(\widetilde s_{ij}=1\)、\(\widetilde s_{ji}=-1\) 非零的反对称矩阵，方程无解。反之，若所有这些和非零，对任意反对称 \(\widetilde S=(\widetilde s_{ij})\)，令 \(\widetilde b_{ii}=0\)，并对 \(i<j\) 取
+\[
+\widetilde b_{ij}=\frac{\widetilde s_{ij}}{\lambda_i+\lambda_j},\qquad \widetilde b_{ji}=-\widetilde b_{ij}.
+\]
+则 \(\widetilde B\) 反对称且满足方程。取 \(B=Q\widetilde BQ^{\mathsf T}\) 即得原方程的反对称解。故 (a) 与 (b) 等价。
+
+\item[第 7 题] 取可逆矩阵 \(P=\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}\)。由于 \(A\) 对称，作合同变换得
+\[
+P^{\mathsf T}MP=\begin{pmatrix}A&0\\0&-B^{\mathsf T}A^{-1}B\end{pmatrix}.
+\]
+合同变换保持惯性指数。对任意 \(x\in\mathbb R^m\)，有 \(x^{\mathsf T}B^{\mathsf T}A^{-1}Bx=(Bx)^{\mathsf T}A^{-1}(Bx)\ge 0\)，且因 \(A^{-1}\) 正定，\(\ker(B^{\mathsf T}A^{-1}B)=\ker B\)，故 \(\operatorname{rank}(B^{\mathsf T}A^{-1}B)=r\)。因此 \(-B^{\mathsf T}A^{-1}B\) 有 \(r\) 个负惯性方向和 \(m-r\) 个零方向；正定块 \(A\) 提供 \(n\) 个正惯性方向。故矩阵 \(M\) 的正惯性指数为 \(n\)，负惯性指数为 \(r\)（零惯性指数为 \(m-r\)）。
+
+\item[第 8 题] (1) 反对称矩阵经可逆合同变换可化为若干个非零块 \(\begin{pmatrix}0&\lambda\\-\lambda&0\end{pmatrix}\) 与零块的直和。合同变换不改变秩，而每个非零块的秩为 \(2\)，故 \(r(A)\) 为偶数。
+
+
+(2) 记 \(\chi_{AB}(t)=\det(tI-AB)\)。先设 \(A\) 可逆。此时 \(A^{-1}\) 也是反对称矩阵，且
+\[
+\chi_{AB}(t)=\det(A)\det(tA^{-1}-B).
+\]
+矩阵 \(tA^{-1}-B\) 是偶数阶反对称矩阵。由偶数阶反对称矩阵的行列式等于 Pfaffian 的平方，并且 \(\det(A)=\operatorname{Pf}(A)^2\)，得
+\[
+\chi_{AB}(t)=\bigl(\operatorname{Pf}(A)\operatorname{Pf}(tA^{-1}-B)\bigr)^2.
+\]
+这里 Pfaffian 对矩阵元是多项式，因此右侧是关于 \(t\) 的多项式平方。
+
+若 \(A\) 奇异，取可逆反对称矩阵 \(A_0\)，令 \(A_\varepsilon=A+\varepsilon A_0\)。由于 \(\det(A+\varepsilon A_0)\) 是最高次项系数非零的 \(\varepsilon\) 多项式，存在趋于 \(0\) 且使 \(A_\varepsilon\) 可逆的数列 \(\varepsilon_j\)。对每个 \(j\)，\(\det(tI-A_{\varepsilon_j}B)\) 是首一平方多项式；这些特征多项式系数收敛到 \(\chi_{AB}(t)\)。首一平方多项式的系数收敛时，其首一平方根的系数也由系数递推连续确定，故极限仍是平方多项式。因此 \(\chi_{AB}(t)\) 是平方多项式。它次数为 \(2026\)，在复数域上至少有一个根，且每个根的重数均为偶数，故至少有一个重数不小于 2 的根。
+\end{description}
+\end{document}

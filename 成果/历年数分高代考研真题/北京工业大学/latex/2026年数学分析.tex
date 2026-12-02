@@ -1,0 +1,297 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京工业大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 应用 Cauchy 准则证明数列 \(\left\{1+\frac{1}{1!}+\frac{1}{2!}+\cdots+\frac{1}{n!}\right\}\) 收敛并求极限。
+
+\item[第 2 题] 设 \(f(x)\) 在 \([-1,1]\) 上具有连续三阶导数，且 \(f(-1)=0\)，\(f(1)=1\)，\(f'(0)=0\)。证明：在 \((-1,1)\) 内至少存在一点 \(\xi\)，使 \(f'''(\xi)=3\)。
+
+\item[第 3 题] 叙述致密性定理并证明：设 \(D_1,D_2\) 是 \(\mathbb R^2\) 的两个非空闭集且 \(D_1\) 有界，则存在 \(x_0\in D_1,y_0\in D_2\)，使
+\[
+\|x_0-y_0\|=\inf_{\substack{x\in D_1\\y\in D_2}}\|x-y\|\text{。}
+\]
+其中 \(\|\cdot\|\) 表示 \(\mathbb R^2\) 中的欧氏距离。
+
+\item[第 4 题] 求幂级数
+\[
+\sum_{n=1}^{\infty}\left(1+\frac12+\frac13+\cdots+\frac1n\right)x^n
+\]
+的收敛域与和函数。
+
+\item[第 5 题] 设
+\[
+f(x,y)=\begin{cases}\dfrac{xy(x^2-y^2)}{x^2+y^2},&x^2+y^2\ne0,\\[4pt]0,&x^2+y^2=0.\end{cases}
+\]
+求 \(f''_{xy}(0,0)\) 和 \(f''_{yx}(0,0)\)。
+
+\item[第 6 题] 证明
+\[
+\sum_{n=0}^{\infty}x^n(1-x)^2
+\]
+在 \([0,1]\) 上一致收敛，但
+\[
+\sum_{n=0}^{\infty}x^n(1-x)
+\]
+在 \([0,1]\) 上非一致收敛。
+
+\item[第 7 题] 设抛物线 \(y=ax^2+bx\) 满足当 \(x\in[0,1]\) 时 \(y\ge0\)。已知该抛物线与 \(x\) 轴及直线 \(x=1\) 所围图形的面积为 \(\frac13\)，试确定 \(a,b\)，使该图形绕 \(x\) 轴旋转一周而成的旋转体体积最小。
+
+\item[第 8 题] 利用三重积分计算椭球体
+\[
+\Omega:(x+y)^2+(y+z)^2+(z+x)^2\le1
+\]
+的体积。
+
+\item[第 9 题] 设一致连续的非负函数 \(f(x)\) 满足
+\[
+\int_1^{+\infty}f(x)\,dx<+\infty.
+\]
+证明：\(\lim_{x\to+\infty}f(x)=0\)。若将一致连续改为连续，结论不成立，举出反例。
+
+\item[第 10 题] 说明：题面中 \(\sum\) 按曲面记号 \(\Sigma\) 理解。按原式字面计算广义曲面积分
+\[
+I=\iint_\Sigma\frac{2\,dy\,dz}{x\cos^2x}+\frac{dz\,dx}{\cos^2y}-\frac{dx\,dy}{z\cos^2z},
+\]
+其中 \(\Sigma:x^2+y^2+z^2=1\)，取外侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(s_n=\displaystyle\sum_{k=0}^{n}\frac{1}{k!}\)。先证数列收敛。若 \(m>n\)，则
+\[
+|s_m-s_n|=\sum_{k=n+1}^{m}\frac{1}{k!}.
+\]
+令 \(k=n+1+j\)。对 \(j\ge 0\)，有
+\[
+\frac{1}{(n+1+j)!}=\frac{1}{(n+1)!}\frac{1}{(n+2)(n+3)\cdots(n+1+j)}\le \frac{1}{(n+1)!}\frac{1}{2^j},
+\]
+其中 \(j=0\) 时乘积为空积。于是
+\[
+|s_m-s_n|\le \frac{1}{(n+1)!}\sum_{j=0}^{m-n-1}\frac{1}{2^j}<\frac{2}{(n+1)!}.
+\]
+由于 \(2/(n+1)!\to 0\)，对任意 \(\varepsilon>0\)，取 \(N\) 充分大，使得 \(2/(N+1)!<\varepsilon\)，则当 \(m>n\ge N\) 时 \(|s_m-s_n|<\varepsilon\)。由 Cauchy 准则，\(\{s_n\}\) 收敛。
+
+再求极限。对 \(e^x\) 在 \(x=0\) 处作 \(n\) 阶 Taylor 展开，并取 \(x=1\)，存在 \(\theta_n\in(0,1)\)，使得
+\[
+e=\sum_{k=0}^{n}\frac{1}{k!}+\frac{e^{\theta_n}}{(n+1)!}=s_n+\frac{e^{\theta_n}}{(n+1)!}.
+\]
+因 \(0<e^{\theta_n}<e\)，余项趋于 0，故 \(\lim_{n\to\infty}s_n=e\)。因此原数列收敛，极限为 \(e\)。
+
+\item[第 2 题] 令
+\[
+P(x)=\frac{x^3+1}{2},\qquad g(x)=f(x)-P(x).
+\]
+由题设及 \(P(-1)=0\)、\(P(1)=1\)、\(P'(0)=0\)，可得
+\[
+g(-1)=g(1)=0,\qquad g'(0)=0.
+\]
+并且 \(g'''(x)=f'''(x)-3\)。下面证明 \(g'''\) 在 \((-1,1)\) 内必有零点。
+
+反设 \(g'''\) 在 \((-1,1)\) 内无零点。因其连续，故在该区间内恒正或恒负。对 \(0\le t<1\)，令
+\[
+H(t)=g'(t)+g'(-t)-2g'(0)=g'(t)+g'(-t).
+\]
+若 \(g'''>0\)，则 \(g''\) 严格递增，且对 \(0<t<1\)，
+\[
+H'(t)=g''(t)-g''(-t)>0.
+\]
+由 \(H(0)=0\)，得 \(H(t)>0\)（\(0<t<1\)）。于是
+\[
+0<\int_0^1 H(t)\,dt
+=\int_{-1}^1 g'(x)\,dx
+=g(1)-g(-1)=0,
+\]
+矛盾。
+
+若 \(g'''<0\)，则 \(g''\) 严格递减，故 \(H'(t)<0\)（\(0<t<1\)），从而 \(H(t)<0\)，于是 \(\int_{-1}^1g'(x)\,dx<0\)，仍与 \(g(1)-g(-1)=0\) 矛盾。
+
+因此存在 \(\xi\in(-1,1)\) 使 \(g'''(\xi)=0\)。由 \(g'''=f'''-3\)，得到 \(f'''(\xi)=3\)。
+
+\item[第 3 题] 致密性定理：\(\mathbb R^2\) 中任一有界点列都存在收敛子列。
+
+令
+\[
+d=\inf_{x\in D_1,\,y\in D_2}\|x-y\|\text{。}
+\]
+因 \(D_1,D_2\) 非空，取 \(x^*\in D_1,y^*\in D_2\)，则 \(0\le d\le\|x^*-y^*\|<\infty\)。由下确界定义，对每个正整数 \(n\)，可取 \(x_n\in D_1,y_n\in D_2\)，使得
+\[
+d\le\|x_n-y_n\|<d+\frac1n\text{。}
+\]
+由于 \(D_1\) 有界，\(\{x_n\}\) 有界。由致密性定理，存在子列 \(x_{n_k}\to x_0\)。因 \(D_1\) 闭，\(x_0\in D_1\)。
+
+又有
+\[
+\|y_{n_k}\|\le\|x_{n_k}\|+\|x_{n_k}-y_{n_k}\|<\|x_{n_k}\|+d+1\text{，}
+\]
+所以 \(\{y_{n_k}\}\) 有界。再次应用致密性定理，可取其子列 \(y_{n_{k_j}}\to y_0\)。因 \(D_2\) 闭，\(y_0\in D_2\)；对应的 \(x_{n_{k_j}}\) 仍收敛于 \(x_0\)。由距离函数连续，且
+\[
+d\le\|x_{n_{k_j}}-y_{n_{k_j}}\|<d+\frac1{n_{k_j}}\text{，}
+\]
+可得 \(\|x_0-y_0\|=d\)。因此存在所求的 \(x_0\in D_1,y_0\in D_2\)。
+
+\item[第 4 题] 记 \(H_n=1+\frac12+\cdots+\frac1n\)。由
+\[
+1\le H_n\le 1+\ln n,
+\]
+可得
+\[
+1\le \sqrt[n]{H_n}\le \sqrt[n]{1+\ln n}\longrightarrow 1.
+\]
+因此 \(\limsup_{n\to\infty}\sqrt[n]{H_n}=1\)，幂级数的收敛半径为 \(R=1\)。故它在 \(|x|<1\) 时绝对收敛，在 \(|x|>1\) 时发散。
+
+端点处，\(x=1\) 时各项为 \(H_n\ge 1\)，级数发散；\(x=-1\) 时一般项为 \(H_n(-1)^n\)，其绝对值 \(H_n\ge 1\)，不趋于零，故也发散。因此收敛域为 \((-1,1)\)。
+
+当 \(|x|<1\) 时，级数绝对收敛，可以交换求和次序：
+\[
+\begin{aligned}
+\sum_{n=1}^{\infty}H_nx^n
+&=\sum_{n=1}^{\infty}\left(\sum_{k=1}^{n}\frac1k\right)x^n
+=\sum_{k=1}^{\infty}\frac1k\sum_{n=k}^{\infty}x^n\\
+&=\frac1{1-x}\sum_{k=1}^{\infty}\frac{x^k}{k}
+=-\frac{\ln(1-x)}{1-x}.
+\end{aligned}
+\]
+所以和函数为
+\[
+S(x)=-\frac{\ln(1-x)}{1-x},\qquad |x|<1.
+\]
+
+\item[第 5 题] 按 \(f''_{xy}=(f_x)_y\)、\(f''_{yx}=(f_y)_x\) 计算。
+
+先求 \(f_x(0,y)\)。当 \(y\ne0\) 时，利用 \(f(0,y)=0\)，有
+\[
+f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}{h}
+=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=-y.
+\]
+当 \(y=0\) 时，由定义得 \(f_x(0,0)=0\)。因此 \(f_x(0,y)=-y\) 对所有 \(y\) 成立，于是
+\[
+f''_{xy}(0,0)=\lim_{k\to0}\frac{f_x(0,k)-f_x(0,0)}{k}=-1.
+\]
+
+再求 \(f_y(x,0)\)。当 \(x\ne0\) 时，利用 \(f(x,0)=0\)，有
+\[
+f_y(x,0)=\lim_{h\to0}\frac{f(x,h)-f(x,0)}{h}
+=\lim_{h\to0}\frac{x(x^2-h^2)}{x^2+h^2}=x.
+\]
+当 \(x=0\) 时，\(f_y(0,0)=0\)。因此 \(f_y(x,0)=x\) 对所有 \(x\) 成立，于是
+\[
+f''_{yx}(0,0)=\lim_{h\to0}\frac{f_y(h,0)-f_y(0,0)}{h}=1.
+\]
+故 \(f''_{xy}(0,0)=-1\)，\(f''_{yx}(0,0)=1\)。
+
+\item[第 6 题] 设第一组级数的部分和为 \(S_N(x)\)。当 \(0\le x<1\) 时，
+\[
+S_N(x)=(1-x)^2\sum_{n=0}^N x^n=(1-x)(1-x^{N+1}),
+\]
+故点态和为 \(S(x)=1-x\)。在 \(x=1\) 时各项均为零，结论也成立。余项为
+\[
+R_N(x)=x^{N+1}(1-x)\quad (0\le x<1),\qquad R_N(1)=0.
+\]
+函数 \(x^{N+1}(1-x)\) 在 \([0,1]\) 上的最大值取于 \(x=(N+1)/(N+2)\)，且
+\[
+0\le R_N(x)\le \left(\frac{N+1}{N+2}\right)^{N+1}\frac1{N+2}\le\frac1{N+2}.
+\]
+因此 \(\sup_{x\in[0,1]}|R_N(x)|\to0\)，第一组级数一致收敛。
+
+对第二组级数，部分和为
+\[
+T_N(x)=(1-x)\sum_{n=0}^N x^n=1-x^{N+1}\quad (0\le x<1),
+\]
+而在 \(x=1\) 时该等式两边也都为零。其点态极限为
+\[
+T(x)=\begin{cases}1,&0\le x<1,\\0,&x=1.\end{cases}
+\]
+每个 \(T_N\) 都是连续函数，但 \(T\) 在 \(x=1\) 处不连续。连续函数列若一致收敛，其极限必连续，故第二组级数在 \([0,1]\) 上非一致收敛。
+
+\item[第 7 题] 设 \(y=ax^2+bx\)。由 \(y\ge 0\) 及面积条件，\(\int_0^1 y\,dx=\frac13\)，故 \(\frac a3+\frac b2=\frac13\)，即 \(2a+3b=2\)，从而 \(b=\frac{2-2a}{3}\)。
+
+旋转体体积为
+\[
+V=\pi J,\qquad J=\int_0^1(ax^2+bx)^2\,dx=\frac{a^2}{5}+\frac{ab}{2}+\frac{b^2}{3}.
+\]
+代入约束得
+\[
+J(a)=\frac{2a^2}{135}+\frac a{27}+\frac4{27}.
+\]
+这是严格凸二次函数，其唯一无约束极小点满足 \(J'(a)=\frac{4a}{135}+\frac1{27}=0\)，故 \(a=-\frac54\)，并由约束得 \(b=\frac32\)。此时 \(y=x(\frac32-\frac54x)\ge0\) 对所有 \(x\in[0,1]\) 成立，因而该极小点满足题设条件。代入得 \(J_{\min}=\frac18\)，所以体积最小时 \(a=-\frac54,\ b=\frac32\)，最小体积为 \(V_{\min}=\frac\pi8\)。
+
+\item[第 8 题] 作变量代换
+\[
+u=x+y,\qquad v=y+z,\qquad w=z+x.
+\]
+则区域变为 \(u^2+v^2+w^2\le1\)，即 \(uvw\)-空间中的单位球。雅可比行列式为
+\[
+\frac{\partial(u,v,w)}{\partial(x,y,z)}=
+\begin{vmatrix}1&1&0\\0&1&1\\1&0&1\end{vmatrix}=2,
+\]
+故 \(dx\,dy\,dz=\frac12\,du\,dv\,dw\)。因此
+\[
+\begin{aligned}
+\operatorname{Vol}(\Omega)
+&=\iiint_\Omega 1\,dx\,dy\,dz\\
+&=\frac12\iiint_{u^2+v^2+w^2\le1}1\,du\,dv\,dw\\
+&=\frac12\cdot\frac{4\pi}{3}=\frac{2\pi}{3}.
+\end{aligned}
+\]
+所以椭球体体积为 \(\frac{2\pi}{3}\)。
+
+\item[第 9 题] 先证结论。若 \(f(x)\) 不趋于 \(0\)，由于 \(f(x)\ge 0\)，存在 \(\varepsilon_0>0\) 及数列 \(x_n\to+\infty\)，使得 \(f(x_n)\ge\varepsilon_0\)。由一致连续性，存在 \(\delta>0\)，当 \(|x-y|<\delta\) 时有 \(|f(x)-f(y)|<\varepsilon_0/2\)。因此，只要 \(|x-x_n|<\delta\)，就有
+\[
+f(x)>f(x_n)-\frac{\varepsilon_0}{2}\ge\frac{\varepsilon_0}{2}.
+\]
+从 \(\{x_n\}\) 中选取子列 \(\{x_{n_k}\}\)，使相邻项间距大于 \(\delta\)，且 \(x_{n_k}-\delta/2\ge1\)。这可由 \(x_n\to+\infty\) 保证。于是区间 \((x_{n_k}-\delta/2,x_{n_k}+\delta/2)\) 两两不交，并且在每个区间上 \(f(x)>\varepsilon_0/2\)。故
+\[
+\int_1^{+\infty}f(x)\,dx\ge \sum_{k=1}^{\infty}\int_{x_{n_k}-\delta/2}^{x_{n_k}+\delta/2}f(x)\,dx
+\ge \sum_{k=1}^{\infty}\delta\frac{\varepsilon_0}{2}=+\infty,
+\]
+这与积分有限矛盾。因此 \(\lim_{x\to+\infty}f(x)=0\)。
+
+下面构造仅连续时的反例。对每个整数 \(n\ge2\)，令
+\[
+\delta_n=\frac{1}{4n^2},\qquad I_n=[n-\delta_n,n+\delta_n],
+\]
+并定义
+\[
+f(x)=\begin{cases}
+1-\dfrac{|x-n|}{\delta_n},&x\in I_n\text{（某个 }n\ge2\text{）},\\[4pt]
+0,&x\notin\displaystyle\bigcup_{n=2}^{\infty}I_n.
+\end{cases}
+\]
+这些区间两两不交且局部有限；函数在每个区间端点取值为零，故 \(f\) 连续、非负。每个区间上的图形是底长 \(2\delta_n\)、高为 \(1\) 的三角形，因此
+\[
+\int_1^{+\infty}f(x)\,dx=\sum_{n=2}^{\infty}\delta_n=\sum_{n=2}^{\infty}\frac{1}{4n^2}<+\infty.
+\]
+但 \(f(n)=1\) 对每个 \(n\ge2\) 成立，所以 \(f(x)\) 不趋于 \(0\)。
+
+\item[第 10 题] 单位球面取外侧时，单位法向量为 \(\mathbf n=(x,y,z)\)，故
+\[
+dy\,dz=x\,dS,\qquad dz\,dx=y\,dS,\qquad dx\,dy=z\,dS.
+\]
+因此原式中的被积函数（在 \(x=0\) 或 \(z=0\) 处按连续延拓理解）化为
+\[
+I=\iint_\Sigma\bigl(2\sec^2x+y\sec^2y-\sec^2z\bigr)\,dS.
+\]
+由球面对 \(y\mapsto-y\) 的对称性，\(\iint_\Sigma y\sec^2y\,dS=0\)；由坐标对称性，\(\iint_\Sigma\sec^2x\,dS=\iint_\Sigma\sec^2z\,dS\)。故
+\[
+I=\iint_\Sigma\sec^2x\,dS.
+\]
+对单位球面，若被积函数只依赖于 \(x\)，则 \(\iint_\Sigma\phi(x)\,dS=2\pi\int_{-1}^{1}\phi(u)\,du\)。于是
+\[
+I=2\pi\int_{-1}^{1}\sec^2u\,du
+=2\pi[\tan u]_{-1}^{1}
+=4\pi\tan1.
+\]
+\end{description}
+\end{document}

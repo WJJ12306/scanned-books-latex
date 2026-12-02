@@ -1,0 +1,69 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（20分）计算 $n$ 阶行列式
+\[D_n=\begin{vmatrix}a+x_1&a+x_1^2&\cdots&a+x_1^n\\a+x_2&a+x_2^2&\cdots&a+x_2^n\\\vdots&\vdots&&\vdots\\a+x_n&a+x_n^2&\cdots&a+x_n^n\end{vmatrix}.\]
+
+\item[第 2 题] （20 分）（20分）设矩阵 $A=\begin{pmatrix}1&4&1\\1&1&2\\0&0&5\end{pmatrix}$，求 $A^{2024}$。
+
+\item[第 3 题] （20 分）（20分）设 $A$ 是一个二阶实对称矩阵，$A$ 的特征值为 $\lambda_1=2,\lambda_2=3$。并设 $\alpha=\begin{pmatrix}1\\1\end{pmatrix}$ 是属于特征值 $\lambda_1=2$ 的特征向量，求矩阵 $A$。
+
+\item[第 4 题] （20 分）（20分）请问 $a,b$ 取什么值时，线性方程组
+\[\begin{cases}x_1+x_2+x_3+x_4+x_5=1,\\2x_1+x_2-4x_5=a,\\x_1+2x_2+3x_3+3x_4+7x_5=4,\\5x_1+4x_2+3x_3+3x_4-x_5=b\end{cases}\]
+有解，并求其解。
+
+\item[第 5 题] （20 分）（20分）设 $f(x)=x^3+ax^2+bx+c$ 是一个整数系数多项式，且 $ac+bc$ 是奇数。证明：$f(x)$ 在有理数域上不可约。
+
+\item[第 6 题] （20 分）（20分）设 $f(x_1,x_2,\ldots,x_n)$ 是一个 $n$ 元实二次型。证明：存在 $n$ 元正定二次型 $g(x_1,x_2,\ldots,x_n)$ 和 $n$ 元负定二次型 $h(x_1,x_2,\ldots,x_n)$，使得
+\[f(x_1,x_2,\ldots,x_n)=g(x_1,x_2,\ldots,x_n)+h(x_1,x_2,\ldots,x_n).\]
+
+\item[第 7 题] （15 分）（15分）设 $\sigma$ 为 $n$ 维线性空间 $V$ 上的线性变换，$\lambda$ 为 $\sigma$ 的一个特征根，$k$ 为 $\lambda$ 的代数重数。记
+\[W=\operatorname{Ker}(\lambda I_V-\sigma)^k.\]
+其中 $I_V$ 是 $V$ 上的恒等变换。证明：$W$ 的维数恰为 $k$。
+
+\item[第 8 题] （15 分）（15分）解答如下问题：
+
+（1）设 $V$ 为数域 $F$ 上的线性空间，$W$ 为集合，$f$ 为 $V$ 到 $W$ 的双射。证明：$W$ 也可以做成数域 $F$ 上的线性空间。
+
+（2）自然数集是否可以构成有理数域上的 $2$ 维线性空间？请说明理由。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 $V=\prod_{1\le i<j\le n}(x_j-x_i)$，$P=\prod_{i=1}^n x_i$。先设 $x_i$ 两两不同且均非零。将矩阵写成 $M=M_0+a\mathbf1\mathbf1^T$，其中 $M_0=(x_i^j)_{1\le i,j\le n}$。有 $\det M_0=PV$，由矩阵行列式引理，$\det M=PV(1+a\mathbf1^TM_0^{-1}\mathbf1)$。令 $p(x)=c_1x+\cdots+c_nx^n$ 满足 $p(x_i)=1$，则 $\mathbf1^TM_0^{-1}\mathbf1=p(1)$。令 $q(x)=1-p(x)$，由 $q(x_i)=0$、$q(0)=1$ 得 $q(x)=\frac{(-1)^n}{P}\prod_{i=1}^n(x-x_i)$，故 $p(1)=1-\frac{\prod_{i=1}^n(x_i-1)}{P}$。因此
+\[D_n=\left((1+a)\prod_{i=1}^n x_i-a\prod_{i=1}^n(x_i-1)\right)\prod_{1\le i<j\le n}(x_j-x_i).\]
+由多项式恒等性，公式对所有取值成立。
+
+\item[第 2 题] $A$ 的特征值为 $-1,3,5$，对应特征向量可取 $(-2,1,0)^T,(2,1,0)^T,(4,3,4)^T$。令 $P=\begin{pmatrix}-2&2&4\\1&1&3\\0&0&4\end{pmatrix}$，$D=\operatorname{diag}(-1,3,5)$，则 $A^{2024}=PD^{2024}P^{-1}$，即
+\[A^{2024}=\begin{pmatrix}\dfrac{3^{2024}+1}{2}&3^{2024}-1&5^{2024}-\dfrac54 3^{2024}+\dfrac14\\[4pt]\dfrac{3^{2024}-1}{4}&\dfrac{3^{2024}+1}{2}&\dfrac34 5^{2024}-\dfrac58 3^{2024}-\dfrac18\\0&0&5^{2024}\end{pmatrix}.\]
+
+\item[第 3 题] 实对称矩阵不同特征值对应的特征向量正交。取 $u=\frac1{\sqrt2}(1,1)^T$，$v=\frac1{\sqrt2}(1,-1)^T$，则 $A=2uu^T+3vv^T$，故
+\[A=\begin{pmatrix}\frac52&-\frac12\\-\frac12&\frac52\end{pmatrix}.\]
+
+\item[第 4 题] 系数矩阵的左零空间由 $(-3,1,1,0)^T$ 和 $(-3,-1,0,1)^T$ 张成，故有解当且仅当 $a+1=0$、$-3-a+b=0$，即 $a=-1,b=2$。此时令 $x_3=s,x_4=t,x_5=u$，解为
+\[\begin{pmatrix}x_1\\x_2\\x_3\\x_4\\x_5\end{pmatrix}=\begin{pmatrix}-2\\3\\0\\0\\0\end{pmatrix}+s\begin{pmatrix}1\\-2\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}1\\-2\\0\\1\\0\end{pmatrix}+u\begin{pmatrix}5\\-6\\0\\0\\1\end{pmatrix},\quad s,t,u\in\mathbb R.\]
+
+\item[第 5 题] 由 $c(a+b)$ 为奇数可知 $c$ 与 $a+b$ 均为奇数。若三次多项式 $f$ 在 $\mathbb Q$ 上可约，则它有有理根；由首一整系数多项式的有理根定理，该根 $r$ 为整数且整除 $c$，因而为奇数。于是 $f(r)\equiv1+a+b+1\equiv1\pmod2$，与 $f(r)=0$ 矛盾。因此 $f$ 在 $\mathbb Q$ 上不可约。
+
+\item[第 6 题] 设 $f(x)=x^TAx$，其中 $A$ 为实对称矩阵。取 $t>\max\{0,-\lambda_{\min}(A)\}$，定义 $g(x)=x^T(A+tI)x$，$h(x)=-t x^Tx$。则 $g$ 正定，$h$ 负定，且 $g+h=f$。
+
+\item[第 7 题] 在代数闭包上将 $\sigma$ 化为 Jordan 标准形；扩域不改变核的维数。属于 $\lambda$ 的 Jordan 块大小为 $n_1,\ldots,n_s$，其和为 $k$，且每块均被 $(\lambda I-\sigma)^k$ 湮灭。对于属于 $\mu\ne\lambda$ 的 Jordan 块，$\lambda I-J_\mu$ 可逆，故其 $k$ 次方不对核贡献维数。因此 $\dim W=n_1+\cdots+n_s=k$。
+
+\item[第 8 题] （1）对 $w_1,w_2\in W$、$c\in F$，定义 $w_1\oplus w_2=f(f^{-1}(w_1)+f^{-1}(w_2))$，$c\odot w_1=f(cf^{-1}(w_1))$。这些运算将 $V$ 的线性空间结构搬到 $W$ 上，且 $f$ 成为线性同构，故 $W$ 是 $F$ 上的线性空间。
+
+（2）可以，但不使用自然数通常的加法和数乘。由于 $\mathbb N$ 与 $\mathbb Q^2$ 均为可数无限集，存在双射 $f:\mathbb Q^2\to\mathbb N$；由（1）将 $\mathbb Q^2$ 上的运算搬到 $\mathbb N$ 上，即得有理数域上的二维线性空间。
+\end{description}
+\end{document}

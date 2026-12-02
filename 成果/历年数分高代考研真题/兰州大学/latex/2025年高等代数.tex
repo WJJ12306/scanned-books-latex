@@ -1,0 +1,184 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 兰州大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、解答如下问题。1. 已知 \(x^{n-1}+x^{n-2}+\cdots+x+1\mid f_1(x^n)+xf_2(x^n)+\cdots+x^{n-1}f_n(x^n)\)。证明：存在常数 \(c\) 使得 \((x-1)^n\mid\prod_{i=1}^n(f_i(x)-c)\)。2. \(f(x)=(x-1)(x-2)\cdots(x-2n+1)+1\)，证明：\(f(x)\) 在 \(\mathbb Q\) 上不可约。
+
+\item[第 2 题] 二、解答如下问题。1. 求行列式
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \begin{vmatrix}1&2&3&\cdots&n\\x&1&2&\cdots&n-1\\x&x&1&\cdots&n-2\\\vdots&\vdots&\vdots&\ddots&\vdots\\x&x&x&\cdots&1\end{vmatrix}\text{。}\)}\]
+2. 求行列式
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \begin{vmatrix}\cos x&1&0&\cdots&0\\1&2\cos x&1&\cdots&0\\0&1&2\cos x&\cdots&0\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&2\cos x\end{vmatrix}\text{。}\)}\]
+
+
+\item[第 3 题] 三、设 \(A\) 为 \(n\) 阶矩阵，\(\xi_1,\xi_2,\cdots,\xi_t\) 为 \(AX=0\) 的一个基础解系，\(\eta\) 为 \(AX=\beta\ (\beta\ne0)\) 的一个解。证明：1. \(\eta,\xi_1,\cdots,\xi_t\) 线性无关。2. \(\eta,\eta+\xi_1,\cdots,\eta+\xi_t\) 构成 \(AX=\beta\) 的线性无关的解。3. \(AX=\beta\) 的任意解可表示成 \(k_0\eta+k_1(\eta+\xi_1)+\cdots+k_t(\eta+\xi_t)\)，其中 \(k_0+k_1+\cdots+k_t=1\)。
+
+\item[第 4 题] 四、解答如下问题。1. 设 \(A\) 为 \(m\times n\) 实矩阵，\(\beta\) 为 \(m\times1\) 实矩阵。证明：\(r(A^TA)=r(A)\)，及 \(A^TAX=A^T\beta\) 有解。2. 设 \(A,B\) 为同阶实半正定矩阵，且 \(AB+BA=O\)。证明：\(AB=BA=O\)。
+
+\item[第 5 题] 五、\(A,B\) 为 \(n\) 阶实对称矩阵，且 \(AB=BA\)，求证：存在正交阵 \(P\)，使得 \(P^{-1}AP\) 与 \(P^{-1}BP\) 为对角阵。
+
+\item[第 6 题] 六、解答如下问题。1. 设 \(V\) 上的线性变换 \(\sigma_1,\sigma_2,\sigma_3,\sigma_4\) 满足 \(\sigma_1\sigma_2+\sigma_3\sigma_4=I_V\)，\(\sigma_i\sigma_j=\sigma_j\sigma_i\)，\(i,j=1,2,3,4\)。证明：\((\sigma_1\sigma_3)^{-1}(0)=\sigma_1^{-1}(0)\oplus\sigma_3^{-1}(0)\)。2. \(n\) 阶方阵 \(A,B,C,D\) 满足 \(AC+BD=I_n\)，且 \(A,B,C,D\) 两两可交换。证明：\(r(AB)=r(A)+r(B)-n\)。
+
+\item[第 7 题] 七、设 \(A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix}\)，记 \(C(A)=\{X\in M_3(\mathbb R):AX=XA\}\)。
+
+1. 求 \(C(A)\) 的维数。
+
+2. 定义 \(\sigma:M_3(\mathbb R)\to M_3(\mathbb R)\) 为 \(\sigma(X)=AX\)。对正整数 \(n\)，求 \(\sigma^n\) 的表示矩阵的若尔当标准形。
+
+\item[第 8 题] 八、\(f(x,y,z)=x^2+ay^2+z^2+2bxy+2yz+2xz=4\) 通过正交变换 \(\begin{pmatrix}x\\y\\z\end{pmatrix}=P\begin{pmatrix}x_1\\y_1\\z_1\end{pmatrix}\) 得到 \(f=y_1^2+4z_1^2=4\)。1. 求 \(a,b\) 的值。2. 求正交矩阵 \(P\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 令 \(S(x)=1+x+\cdots+x^{n-1}\)，并记
+\[
+F(x)=\sum_{i=1}^n x^{i-1}f_i(x^n),\qquad G(x)=\sum_{i=1}^n x^{i-1}f_i(1).
+\]
+对每个 \(i\)，多项式 \(f_i(t)-f_i(1)\) 被 \(t-1\) 整除，故 \(f_i(x^n)-f_i(1)\) 被
+\[
+x^n-1=(x-1)S(x)
+\]
+整除。因此 \(F(x)-G(x)\) 被 \(S(x)\) 整除。题设又给出 \(S(x)\mid F(x)\)，所以 \(S(x)\mid G(x)\)。由于 \(\deg G\le n-1=\deg S\)，存在常数 \(c\) 使 \(G(x)=cS(x)\)（包括 \(G=0\) 的情形）。比较系数得 \(f_i(1)=c\) 对每个 \(i\) 成立。于是 \(x-1\mid f_i(x)-c\)，从而 \((x-1)^n\mid\prod_{i=1}^n(f_i(x)-c)\)。
+
+
+2. 当 \(n=1\) 时，\(f(x)=x\)，结论成立。设 \(n\ge2\)，令
+\[
+P(x)=\prod_{j=1}^{2n-1}(x-j),\qquad f(x)=P(x)+1.
+\]
+若 \(f\) 在 \(\mathbb Q[x]\) 中可约，由 Gauss 引理可写成 \(f=gh\)，其中 \(g,h\in\mathbb Z[x]\) 均为非恒定首一多项式。调整因子次序可令 \(1\le\deg g\le\deg h\)，故 \(\deg g\le n-1\)。对每个 \(j=1,\ldots,2n-1\)，有 \(f(j)=1\)，于是 \(g(j)h(j)=1\)。因 \(g(j),h(j)\) 都是整数，必有 \(g(j)=\pm1\)。所以 \(g(x)^2-1\) 在这 \(2n-1\) 个不同整数处均为零。但它是非零多项式，且
+\[
+\deg(g^2-1)=2\deg g\le2n-2,
+\]
+不可能有 \(2n-1\) 个不同根，矛盾。因此 \(f(x)\) 在 \(\mathbb Q\) 上不可约。
+
+\item[第 2 题] 1. 记第1个行列式为 \(D_n\)。依次作列变换 \(C_j\leftarrow C_j-C_{j-1}\ (j=n,n-1,\ldots,2)\)，令 \(a=1-x\)，所得矩阵为
+\[
+\begin{pmatrix}
+1&1&1&\cdots&1\\
+x&a&1&\cdots&1\\
+x&0&a&\cdots&1\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+x&0&0&\cdots&a
+\end{pmatrix}.
+\]
+令 \(m=n-1\)，将其写成分块矩阵 \(\begin{pmatrix}1&\mathbf 1^{T}\\x\mathbf 1&B\end{pmatrix}\)，其中 \(B\) 是对角元为 \(a\)、严格上三角元为 \(1\) 的上三角矩阵。对 \(a\ne0\)，由分块行列式公式，\(D_n=a^m(1-x\mathbf 1^TB^{-1}\mathbf 1)\)。设 \(By=\mathbf 1\)，并令 \(S_i=\sum_{j=i}^m y_j\)、\(S_{m+1}=0\)，则 \(aS_i+xS_{i+1}=1\)，从而 \(S_1=\mathbf 1^TB^{-1}\mathbf 1=1-(-x/a)^m\)（用 \(a+x=1\)）。因此
+\[
+D_n=a^m\bigl(1-xS_1\bigr)=a^{m+1}+x(-x)^m=(1-x)^n-(-x)^n.
+\]
+此推导对 \(x\ne1\) 成立；两边均为关于 \(x\) 的多项式，故公式对 \(x=1\) 也成立。\(n=1\) 时公式同样给出 \(D_1=1\)。
+
+
+2. 记第2个行列式为 \(D_n\)，令 \(c=\cos x\)。有 \(D_1=c\)，\(D_2=2c^2-1=\cos 2x\)。当 \(n\ge3\) 时，沿末行展开得三对角行列式递推式 \(D_n=2cD_{n-1}-D_{n-2}\)。而 \(\cos nx=2\cos x\cos((n-1)x)-\cos((n-2)x)\)，其初值与 \(D_n\) 相同。由归纳法，\(D_n=\cos nx\)。
+
+\item[第 3 题] 1. 设 \(a\eta+c_1\xi_1+\cdots+c_t\xi_t=0\)。两边左乘 \(A\)，由 \(A\eta=\beta\) 及 \(A\xi_i=0\)，得 \(a\beta=0\)。因 \(\beta\ne0\)，故 \(a=0\)。于是 \(c_1\xi_1+\cdots+c_t\xi_t=0\)。由于 \(\xi_1,\ldots,\xi_t\) 线性无关，得 \(c_1=\cdots=c_t=0\)。因此 \(\eta,\xi_1,\ldots,\xi_t\) 线性无关。
+
+
+2. 对每个 \(i\)，有 \(A(\eta+\xi_i)=A\eta+A\xi_i=\beta\)，所以 \(\eta+\xi_i\) 是 \(AX=\beta\) 的解。若
+\[
+c_0\eta+c_1(\eta+\xi_1)+\cdots+c_t(\eta+\xi_t)=0,
+\]
+则
+\[
+(c_0+c_1+\cdots+c_t)\eta+c_1\xi_1+\cdots+c_t\xi_t=0.
+\]
+由第1问的线性无关性，得 \(c_1=\cdots=c_t=0\)，且 \(c_0+c_1+\cdots+c_t=0\)，从而 \(c_0=0\)。因此 \(\eta,\eta+\xi_1,\ldots,\eta+\xi_t\) 线性无关。
+
+
+3. 任取 \(AX=\beta\) 的解 \(X\)。则 \(A(X-\eta)=0\)，故 \(X-\eta\in\ker A\)。由于 \(\xi_1,\ldots,\xi_t\) 是齐次方程的基础解系，存在 \(d_1,\ldots,d_t\)，使得 \(X-\eta=d_1\xi_1+\cdots+d_t\xi_t\)。令 \(k_i=d_i\ (i=1,\ldots,t)\)，\(k_0=1-d_1-\cdots-d_t\)，则 \(k_0+k_1+\cdots+k_t=1\)，并且
+\[
+k_0\eta+k_1(\eta+\xi_1)+\cdots+k_t(\eta+\xi_t)
+=(k_0+k_1+\cdots+k_t)\eta+d_1\xi_1+\cdots+d_t\xi_t=X.
+\]
+故任意解均可按题设形式表示。
+
+\item[第 4 题] 1. 对任意 \(X\in\mathbb R^n\)，有
+\[
+X^TA^TAX=(AX)^T(AX)=\|AX\|^2.
+\]
+故 \(A^TAX=0\) 当且仅当 \(AX=0\)，即 \(\ker(A^TA)=\ker A\)。由秩-零度定理，\(r(A^TA)=r(A)\)。又 \(R(A^TA)\subseteq R(A^T)\)，且两者维数均为 \(r(A)\)，所以 \(R(A^TA)=R(A^T)\)。因此 \(A^T\beta\in R(A^T)=R(A^TA)\)，方程 \(A^TAX=A^T\beta\) 有解。
+
+
+2. 对 \(AB+BA=O\) 取迹得 \(2\operatorname{tr}(AB)=0\)，并且
+\[
+\operatorname{tr}(AB)=\operatorname{tr}(A^{1/2}BA^{1/2}).
+\]
+矩阵 \(A^{1/2}BA^{1/2}\) 半正定且迹为零，故其为零矩阵。于是
+\[
+(B^{1/2}A^{1/2})^T(B^{1/2}A^{1/2})=0,
+\]
+从而 \(B^{1/2}A^{1/2}=0\)，取转置得 \(A^{1/2}B^{1/2}=0\)。因此 \(AB=A^{1/2}(A^{1/2}B^{1/2})B^{1/2}=O\)，再由 \(AB+BA=O\) 得 \(BA=O\)。
+
+\item[第 5 题] 由实对称矩阵的谱定理，\(\mathbb R^n=\bigoplus_{\lambda}E_{\lambda}(A)\)，且该和为正交直和。若 \(x\in E_{\lambda}(A)\)，则 \(A(Bx)=B(Ax)=\lambda Bx\)，故 \(B(E_{\lambda}(A))\subseteq E_{\lambda}(A)\)。因此 \(B\) 在每个 \(E_{\lambda}(A)\) 上的限制仍为对称变换，可在该子空间取一组标准正交特征基。合并各子空间的这些基，得到 \(\mathbb R^n\) 的标准正交基，其中每个向量同时是 \(A,B\) 的特征向量。令 \(P\) 的列为这组基，则 \(P\) 正交，且 \(P^{-1}AP\)、\(P^{-1}BP\) 均为对角阵。
+
+\item[第 6 题] 1. 先证两核的交为零。若 \(x\in\ker\sigma_1\cap\ker\sigma_3\)，则
+\[
+x=(\sigma_1\sigma_2+\sigma_3\sigma_4)x=0,
+\]
+因为 \(\sigma_1\sigma_2x=\sigma_2\sigma_1x=0\)，且 \(\sigma_3\sigma_4x=\sigma_4\sigma_3x=0\)。
+
+再取任意 \(x\in\ker(\sigma_1\sigma_3)\)，令 \(u=\sigma_3\sigma_4x\)、\(v=\sigma_1\sigma_2x\)。则 \(x=u+v\)，并且由各变换两两可交换，
+\[
+\sigma_1u=\sigma_1\sigma_3\sigma_4x=\sigma_4\sigma_1\sigma_3x=0,
+\qquad
+\sigma_3v=\sigma_3\sigma_1\sigma_2x=\sigma_2\sigma_1\sigma_3x=0.
+\]
+故 \(u\in\ker\sigma_1\)、\(v\in\ker\sigma_3\)，从而 \(\ker(\sigma_1\sigma_3)\subseteq\ker\sigma_1+\ker\sigma_3\)。反过来，若 \(y\in\ker\sigma_1\)、\(z\in\ker\sigma_3\)，则交换性给出 \(\sigma_1\sigma_3(y+z)=0\)，所以 \(\ker\sigma_1+\ker\sigma_3\subseteq\ker(\sigma_1\sigma_3)\)。结合两核交为零，得
+\[
+(\sigma_1\sigma_3)^{-1}(0)=\ker(\sigma_1\sigma_3)=\ker\sigma_1\oplus\ker\sigma_3.
+\]
+
+
+2. 先证明 \(\ker(AB)=\ker A\oplus\ker B\)。若 \(x\in\ker A\cap\ker B\)，则由交换性及 \(AC+BD=I_n\)，
+\[
+x=(AC+BD)x=CAx+DBx=0,
+\]
+所以两核交为零。若 \(x\in\ker(AB)\)，则
+\[
+x=ACx+BDx.
+\]
+由于矩阵两两可交换，\(B(ACx)=CABx=0\)，故 \(ACx\in\ker B\)；又 \(A(BDx)=DABx=0\)，故 \(BDx\in\ker A\)。因此 \(x\in\ker A+\ker B\)。反过来，\(\ker A+\ker B\subseteq\ker(AB)\) 显然成立，故 \(\ker(AB)=\ker A\oplus\ker B\)。
+
+由秩-零度定理，
+\[
+n-r(AB)=\dim\ker(AB)=\dim\ker A+\dim\ker B=(n-r(A))+(n-r(B)),
+\]
+整理得 \(r(AB)=r(A)+r(B)-n\)。
+
+\item[第 7 题] 令 \(N=A-I=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}\)，则 \(N^2=0\)。
+
+
+1. 设 \(X=(x_{ij})\in M_3\)。由 \(AX=XA\) 等价于 \(NX=XN\)，而
+\[
+NX=\begin{pmatrix}x_{21}&x_{22}&x_{23}\\0&0&0\\0&0&0\end{pmatrix},\qquad
+XN=\begin{pmatrix}0&x_{11}&0\\0&x_{21}&0\\0&x_{31}&0\end{pmatrix}.
+\]
+比较两边得 \(x_{21}=x_{23}=x_{31}=0\)、\(x_{22}=x_{11}\)，故
+\[
+C(A)=\left\{\begin{pmatrix}a&b&c\\0&a&0\\0&d&e\end{pmatrix}:a,b,c,d,e\text{ 任意}\right\},
+\]
+因此 \(\dim C(A)=5\)。
+
+
+2. 在九维空间 \(M_3\) 上令 \(L_N(X)=NX\)，则 \(\sigma=I+L_N\)，且 \(L_N^2=0\)。\(L_N(X)\) 的第一行等于 \(X\) 的第二行，其余行为零，所以 \(\operatorname{rank}L_N=3\)。平方为零、秩为三的幂零算子有三个大小为二的 Jordan 块；由维数为九，另有三个大小为一的块。因此 \(L_N\) 的 Jordan 型为 \(J_2(0)^{\oplus3}\oplus J_1(0)^{\oplus3}\)。对正整数 \(n\)，在特征零数域上
+\[
+\sigma^n=(I+L_N)^n=I+nL_N,
+\]
+且 \(nL_N\) 的秩仍为三、平方仍为零，故 \(\sigma^n\) 的 Jordan 标准形为
+\[
+J_2(1)^{\oplus3}\oplus J_1(1)^{\oplus3}.
+\]
+
+\item[第 8 题] 二次型对应的对称矩阵为 \(M=\begin{pmatrix}1&b&1\\b&a&1\\1&1&1\end{pmatrix}\)。正交变换将其化为特征值为 \(0,1,4\) 的对角阵，因此由迹得 \(a+2=0+1+4=5\)，故 \(a=3\)。又 \(\det M=0\)，代入 \(a=3\) 得 \(\det\begin{pmatrix}1&b&1\\b&3&1\\1&1&1\end{pmatrix}=-(b-1)^2=0\)，所以 \(b=1\)。此时 \(M=\begin{pmatrix}1&1&1\\1&3&1\\1&1&1\end{pmatrix}\)。其对应特征值 \(0,1,4\) 的一组单位特征向量分别为 \(u_0=\frac1{\sqrt2}(-1,0,1)^T\)、\(u_1=\frac1{\sqrt3}(1,-1,1)^T\)、\(u_4=\frac1{\sqrt6}(1,2,1)^T\)。取这些向量为列，\(P=(u_0,u_1,u_4)=\begin{pmatrix}-\frac1{\sqrt2}&\frac1{\sqrt3}&\frac1{\sqrt6}\\0&-\frac1{\sqrt3}&\frac2{\sqrt6}\\\frac1{\sqrt2}&\frac1{\sqrt3}&\frac1{\sqrt6}\end{pmatrix}\)。三列两两正交且均为单位向量，故 \(P\) 正交，并且 \(P^TMP=\operatorname{diag}(0,1,4)\)，于是 \(f=y_1^2+4z_1^2\)。答案：\(a=3,\ b=1\)，上述 \(P\) 即为所求。
+\end{description}
+\end{document}

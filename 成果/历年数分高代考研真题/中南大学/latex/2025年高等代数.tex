@@ -1,0 +1,159 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中南大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （16 分）设 \(p(x)\) 是 \(n\) 次有理系数多项式，\(n\) 为大于 1 的奇数，且 \(p(x)\) 在 \(\mathbb{Q}\) 上不可约。证明：如果 \(c_1,c_2\) 是 \(p(x)\) 的两个不同复根，那么 \(c_1+c_2\) 不是有理数。
+
+\item[第 2 题] （18 分）求行列式 \(\det\bigl(\sin(j\theta_i)\bigr)_{1\le i,j\le 2025}\) 的值。
+
+\item[第 3 题] （18 分）设 \(f(x)\in C^1[x_0,x_2]\)，\(x_0<x_1<x_2\)。问是否存在次数不超过 2 的多项式 \(p(x)\)，满足 \(p(x_0)=f(x_0),\ p'(x_1)=f'(x_1),\ p(x_2)=f(x_2)\)。若存在，则求出所有的 \(p(x)\)；若不存在，则给出一个反例。
+
+\item[第 4 题] （16 分）设 \(A,B\) 分别为 \(m\times n\) 和 \(n\times m\) 矩阵，\(I_n\) 为 \(n\) 阶单位矩阵。证明：\(r(A)+r(B)=r(AB)+n\) 的充要条件是存在矩阵 \(X,Y\)，使得 \(XA-BY=I_n\)。
+
+\item[第 5 题] （16 分）设 \(\mathbb{C}^{n\times n}\) 是 \(n\) 阶复方阵全体在通常运算下构成的复数域 \(\mathbb{C}\) 上的线性空间，方阵 \(F=\begin{pmatrix}0&0&0&\cdots&0&-a_n\\1&0&0&\cdots&0&-a_{n-1}\\0&1&0&\cdots&0&-a_{n-2}\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&0&\cdots&0&-a_2\\0&0&0&\cdots&1&-a_1\end{pmatrix}\)。 (1) 假设 \(A=(a_{ij})_{n\times n}\)，且 \(AF=FA\)，证明：\(A=a_{n1}F^{n-1}+a_{n-1,1}F^{n-2}+\cdots+a_{21}F+a_{11}E\)。 (2) 求 \(\mathbb{C}^{n\times n}\) 的子空间 \(C(F)=\{X\in\mathbb{C}^{n\times n}\mid FX=XF\}\) 的维数。
+
+\item[第 6 题] （16 分）设 \(\varphi\) 是 \(n\) 维复线性空间上的线性变换，\(f(x)=x^m+a_1x^{m-1}+\cdots+a_m\) 与 \(g(x)\) 是两个复多项式，\(\sigma=f(\varphi),\ \tau=g(\varphi)\)。矩阵 \(F\) 是 \(f(x)\) 的友矩阵。已知 \(g(F)\) 是可逆矩阵。证明：\(\ker(\sigma\tau)=\ker\sigma\oplus\ker\tau\)。
+
+\item[第 7 题] （16 分）设 \(V\) 是复数域 \(\mathbb{C}\) 上的 \(n\)（\(n>0\)）维线性空间，\(f,g\) 是 \(V\) 上的线性变换，满足 \(fg-gf=f\)。证明：\(f\) 的特征值都是 0，且 \(f,g\) 有公共的特征向量。
+
+\item[第 8 题] （18 分）设 \(A\) 为 \(n\) 阶实方阵，试找出 \(\lim_{k\to\infty}A^k\) 存在的充分必要条件。
+
+\item[第 9 题] （16 分）设 \(S\) 为实对称方阵，证明：当且仅当 \(S\) 可逆时，存在方阵 \(A\)，使得 \(SA+A^TS\) 正定。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 反设 \(c_1+c_2=r\in\mathbb{Q}\)。令 \(q(x)=p(r-x)\)，则 \(q(x)\in\mathbb{Q}[x]\)，且 \(q(c_2)=p(r-c_2)=p(c_1)=0\)。所以 \(p\) 与 \(q\) 在复数域有公共根。它们在 \(\mathbb{Q}[x]\) 中的最大公因式不为常数：否则由 Bézout 恒等式可推出它们不可能有公共复根。由于 \(p\) 在 \(\mathbb{Q}[x]\) 上不可约，故 \(p\mid q\)。二者次数相同，因此 \(q=\mu p\)，其中 \(\mu\in\mathbb{Q}\)。若 \(p\) 的首项系数为 \(a\ne0\)，则 \(q(x)=p(r-x)\) 的首项系数为 \((-1)^n a=-a\)，从而 \(\mu=-1\)，即 \(p(r-x)=-p(x)\)。取 \(x=r/2\)，得 \(p(r/2)=-p(r/2)\)，故 \(p(r/2)=0\)。这给出 \(p\) 的有理根，与其次数大于 1 且在 \(\mathbb{Q}[x]\) 上不可约矛盾。因此 \(c_1+c_2\notin\mathbb{Q}\)。
+
+\item[第 2 题] 令 \(N=2025\)，\(x_i=\cos\theta_i\)。由第二类 Chebyshev 多项式恒等式 \(\sin(j\theta_i)=\sin\theta_i\,U_{j-1}(x_i)\)，可将各行提取因子 \(\sin\theta_i\)：
+\[
+\det\bigl(\sin(j\theta_i)\bigr)_{1\le i,j\le N}
+=\left(\prod_{i=1}^{N}\sin\theta_i\right)\det\bigl(U_{j-1}(x_i)\bigr)_{1\le i,j\le N}.
+\]
+多项式 \(U_{j-1}(x)\) 的次数为 \(j-1\)，首项系数为 \(2^{j-1}\)。因此其多项式值行列式等于各首项系数之积乘以 Vandermonde 行列式：
+\[
+\det\bigl(U_{j-1}(x_i)\bigr)
+=2^{\sum_{j=1}^{N}(j-1)}\prod_{1\le i<j\le N}(x_j-x_i)
+=2^{N(N-1)/2}\prod_{1\le i<j\le N}(x_j-x_i).
+\]
+代入 \(N=2025\) 并还原 \(x_i=\cos\theta_i\)，得
+\[
+\boxed{2^{2049300}\left(\prod_{i=1}^{2025}\sin\theta_i\right)
+\prod_{1\le i<j\le2025}(\cos\theta_j-\cos\theta_i)}.
+\]
+
+\item[第 3 题] 令 \(L(x)=f(x_0)\frac{x_2-x}{x_2-x_0}+f(x_2)\frac{x-x_0}{x_2-x_0}\)，这是通过两端点函数值的一次插值多项式。任何满足两个端点条件且次数不超过 2 的多项式都可写成 \(p(x)=L(x)+t(x-x_0)(x-x_2)\)，其中 \(t\in\mathbb R\)，因为 \(p-L\) 在 \(x_0,x_2\) 处为零。记 \(m=\frac{f(x_2)-f(x_0)}{x_2-x_0}\)，则 \(p'(x_1)=m+t(2x_1-x_0-x_2)\)。若 \(2x_1-x_0-x_2\ne0\)，存在唯一解，对应 \(t=\frac{f'(x_1)-m}{2x_1-x_0-x_2}\)，故 \(p(x)=L(x)+\frac{f'(x_1)-m}{2x_1-x_0-x_2}(x-x_0)(x-x_2)\)。若 \(2x_1-x_0-x_2=0\)，则 \(x_1\) 是两端点的中点，且 \(p'(x_1)=m\)，与 \(t\) 无关。因此当且仅当 \(f'(x_1)=m\) 时有解；此时所有解为 \(p(x)=L(x)+t(x-x_0)(x-x_2)\)，\(t\in\mathbb R\)。若该条件不成立，则无解。例如取 \(f(x)=x^3\)、\(x_0=0,x_1=1,x_2=2\)，则 \(m=4\)，而 \(f'(1)=3\)，故不存在满足条件的多项式。
+
+\item[第 4 题] 将矩阵视为线性映射 \(A:F^n\to F^m\)、\(B:F^m\to F^n\)。由限制映射 \(A|_{\operatorname{Im}B}\) 的秩—零度定理，
+\[
+r(AB)=r(B)-\dim(\operatorname{Im}B\cap\ker A).
+\]
+因此，\(r(A)+r(B)=r(AB)+n\) 等价于
+\[
+\dim(\operatorname{Im}B\cap\ker A)=n-r(A)=\dim\ker A.
+\]
+由于 \(\operatorname{Im}B\cap\ker A\subseteq\ker A\)，这又等价于 \(\ker A\subseteq\operatorname{Im}B\)。
+
+下面证明 \(\ker A\subseteq\operatorname{Im}B\) 等价于存在矩阵 \(X,Y\) 使 \(XA-BY=I_n\)（其中 \(X\) 为 \(n\times m\)，\(Y\) 为 \(m\times n\)）。若该矩阵等式成立，对任意 \(v\in\ker A\)，有 \(v=-BYv\in\operatorname{Im}B\)，故 \(\ker A\subseteq\operatorname{Im}B\)。
+
+反之，设 \(\ker A\subseteq\operatorname{Im}B\)，并令 \(\pi:F^n\to F^n/\operatorname{Im}B\) 为商映射。定义
+\[
+T:\operatorname{Im}A\to F^n/\operatorname{Im}B,\qquad T(Av)=\pi(v).
+\]
+若 \(Av=Aw\)，则 \(v-w\in\ker A\subseteq\operatorname{Im}B\)，所以 \(\pi(v)=\pi(w)\)；因此 \(T\) 定义良好。将 \(T\) 线性扩张到 \(F^m\)，再利用商映射的线性提升，取线性映射 \(X:F^m\to F^n\)，使得 \(\pi(Xu)=T(u)\) 对所有 \(u\in\operatorname{Im}A\) 成立。于是对任意 \(v\in F^n\)，\(\pi(XAv-v)=0\)，即 \((XA-I_n)v\in\operatorname{Im}B\)。由于 \(B:F^m\to\operatorname{Im}B\) 满射，存在线性映射 \(Y:F^n\to F^m\) 使 \(BY=XA-I_n\)。故 \(XA-BY=I_n\)。
+
+两者均等价于 \(\ker A\subseteq\operatorname{Im}B\)，命题得证。
+
+\item[第 5 题] 记标准基为 \(e_1,\ldots,e_n\)。由 \(F\) 的形式，\(Fe_i=e_{i+1}\)（\(1\le i<n\)），故 \(e_i=F^{i-1}e_1\)。设 \(AF=FA\)，并令 \(P(F)=a_{11}E+a_{21}F+\cdots+a_{n1}F^{n-1}\)。则 \(P(F)e_1=a_{11}e_1+a_{21}e_2+\cdots+a_{n1}e_n=Ae_1\)，因为 \(A\) 的第一列为 \((a_{11},a_{21},\ldots,a_{n1})^T\)。对每个 \(i\)，利用 \(A\) 与 \(F\) 交换以及 \(P(F)\) 与 \(F\) 交换，得到 \(Ae_i=AF^{i-1}e_1=F^{i-1}Ae_1=F^{i-1}P(F)e_1=P(F)e_i\)。两矩阵在一组基上作用相同，故 \(A=P(F)=a_{n1}F^{n-1}+a_{n-1,1}F^{n-2}+\cdots+a_{21}F+a_{11}E\)，证明 (1)。
+
+由 (1)，每个与 \(F\) 交换的矩阵都是 \(E,F,\ldots,F^{n-1}\) 的线性组合；反过来，这些矩阵的任意线性组合都与 \(F\) 交换。它们线性无关：若 \(\sum_{k=0}^{n-1}c_kF^k=O\)，作用于 \(e_1\) 得 \(\sum_{k=0}^{n-1}c_ke_{k+1}=0\)，由基向量线性无关知所有 \(c_k=0\)。因此 \(\dim C(F)=n\)。
+
+\item[第 6 题] 友矩阵 \(F\) 的特征多项式为 \(f\)，且 \(f(F)=O\)。先说明 \(g(F)\) 可逆当且仅当 \((f,g)=1\)。若 \((f,g)=1\)，存在多项式 \(p,q\) 使 \(pf+qg=1\)；代入 \(F\) 得 \(q(F)g(F)=I\)，故 \(g(F)\) 可逆。反之，若 \((f,g)\ne1\)，因系数域为 \(\mathbb C\)，\(f,g\) 有公共根 \(\lambda\)。此时 \(\lambda\) 是 \(F\) 的特征值；取对应非零特征向量 \(z\)，则 \(g(F)z=g(\lambda)z=0\)，与 \(g(F)\) 可逆矛盾。因此 \((f,g)=1\)。
+
+由 Bézout 等式，存在多项式 \(u,v\) 使 \(uf+vg=1\)。代入 \(\varphi\)，得
+\[
+u(\varphi)\sigma+v(\varphi)\tau=I.
+\]
+由于这些算子都是 \(\varphi\) 的多项式，它们彼此可交换。若 \(y\in\ker\sigma\cap\ker\tau\)，则
+\[
+y=\bigl(u(\varphi)\sigma+v(\varphi)\tau\bigr)y=0,
+\]
+故 \(\ker\sigma\cap\ker\tau=\{0\}\)。
+
+再取任意 \(x\in\ker(\sigma\tau)\)，令 \(x_1=v(\varphi)\tau x\)、\(x_2=u(\varphi)\sigma x\)。由 Bézout 等式，\(x=x_1+x_2\)。并且
+\[
+\sigma x_1=v(\varphi)\sigma\tau x=0,\qquad
+\tau x_2=u(\varphi)\tau\sigma x=u(\varphi)\sigma\tau x=0,
+\]
+所以 \(x_1\in\ker\sigma\)、\(x_2\in\ker\tau\)。这证明 \(\ker(\sigma\tau)\subseteq\ker\sigma+\ker\tau\)。反过来，若 \(x_1\in\ker\sigma\)、\(x_2\in\ker\tau\)，利用 \(\sigma\tau=\tau\sigma\) 可得 \(\sigma\tau(x_1+x_2)=0\)，故 \(\ker\sigma+\ker\tau\subseteq\ker(\sigma\tau)\)。结合两核交为零，得到
+\[
+\ker(\sigma\tau)=\ker\sigma\oplus\ker\tau.
+\]
+
+\item[第 7 题] 由题设，对任意正整数 \(k\)，有
+\[
+f^k g-gf^k=kf^k.
+\]
+用归纳法证明：\(k=1\) 时即为题设。若对 \(k\) 成立，则
+\[
+\begin{aligned}
+f^{k+1}g-gf^{k+1}
+&=f(f^kg)-(gf^k)f\\
+&=f(gf^k+kf^k)-gf^{k+1}\\
+&=(fg-gf)f^k+kf^{k+1}\\
+&=(k+1)f^{k+1}.
+\end{aligned}
+\]
+故结论对所有正整数 \(k\) 成立。
+
+对该等式取迹。由迹的循环性质，\(\operatorname{tr}(f^kg)=\operatorname{tr}(gf^k)\)，因此
+\[
+k\operatorname{tr}(f^k)=0.
+\]
+在复数域上对 \(k=1,2,\ldots,n\)，可得 \(\operatorname{tr}(f^k)=0\)。设 \(f\) 的特征值按代数重数为 \(\lambda_1,\ldots,\lambda_n\)，则
+\[
+\lambda_1^k+\cdots+\lambda_n^k=\operatorname{tr}(f^k)=0\qquad(k=1,\ldots,n).
+\]
+由 Newton 恒等式，特征多项式除首项外的系数全为零，即 \(\chi_f(t)=t^n\)。所以 \(f\) 的所有特征值都是 0，且 \(\ker f\ne\{0\}\)。
+
+若 \(v\in\ker f\)，由题设作用于 \(v\) 得
+\[
+f(gv)-g(fv)=fv=0,
+\]
+从而 \(f(gv)=0\)，即 \(g(\ker f)\subseteq\ker f\)。因此 \(g\) 在非零复线性空间 \(\ker f\) 上的限制有特征向量：存在非零 \(v\in\ker f\) 和 \(\mu\in\mathbb C\)，使得 \(gv=\mu v\)。又因 \(fv=0\)，此 \(v\) 是 \(f\) 与 \(g\) 的公共特征向量。
+
+\item[第 8 题] 把 \(A\) 看作复矩阵。结论是：\(A^k\) 收敛，当且仅当每个特征值 \(\lambda\) 满足 \(|\lambda|<1\) 或 \(\lambda=1\)，且特征值 \(1\) 的 Jordan 块全为一阶块（即 \(1\) 是半单特征值）。
+
+充分性：取 Jordan 标准形 \(A=PJP^{-1}\)。当 \(|\lambda|<1\) 时，对应的 Jordan 块为 \(J_\lambda=\lambda I+N\)，其中 \(N\) 幂零。若 \(\lambda\ne0\)，则
+\[
+J_\lambda^k=\sum_{s=0}^{m-1}\binom{k}{s}\lambda^{k-s}N^s\longrightarrow O,
+\]
+因为每个固定的 \(s\) 对应的系数趋于零；若 \(\lambda=0\)，该块幂在有限步后为零。特征值 \(1\) 的 Jordan 块按条件都是一阶块，其幂恒为 \(1\)。所以 \(J^k\) 收敛，进而 \(A^k=PJ^kP^{-1}\) 收敛。
+
+必要性：若 \(A^k\) 收敛，则对任一特征值 \(\lambda\) 及其非零特征向量 \(v\)，数列 \(A^kv=\lambda^kv\) 收敛，故 \(\lambda^k\) 必须收敛。这排除 \(|\lambda|>1\)；若 \(|\lambda|=1\) 且 \(\lambda^k\) 收敛到 \(L\)，则 \(|L|=1\) 且由 \(\lambda^{k+1}=\lambda\lambda^k\) 得 \(L=\lambda L\)，从而 \(\lambda=1\)。此外，若特征值 \(1\) 有阶数至少为 \(2\) 的 Jordan 块，则该块的幂的第一条超对角线元素为 \(k\)，不收敛。由于相似变换保持幂序列的收敛性，这与 \(A^k\) 收敛矛盾。因此特征值 \(1\) 的 Jordan 块必须全为一阶块。条件必要且充分。
+
+\item[第 9 题] 若 \(S\) 可逆，取 \(A=\frac12S^{-1}\)。由于 \(S\) 为实对称矩阵，\(S^{-1}\) 也为实对称矩阵，故
+\[
+SA+A^TS=\frac12SS^{-1}+\frac12S^{-1}S=I,
+\]
+而单位矩阵正定，因此这样的 \(A\) 存在。
+
+反之，设存在矩阵 \(A\)，使 \(H=SA+A^TS\) 正定。若 \(S\) 不可逆，则存在非零向量 \(x\) 使 \(Sx=0\)。由 \(S^T=S\)，得 \(x^TS=0\)，于是
+\[
+x^THx=x^TSAx+x^TA^TSx=0,
+\]
+这与 \(H\) 正定且 \(x\ne0\) 矛盾。因此 \(S\) 可逆。综上，命题成立。
+\end{description}
+\end{document}

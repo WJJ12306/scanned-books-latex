@@ -1,0 +1,303 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{n\to\infty}n\left(e-\left(1+\frac1n\right)^n\right)\)。
+
+\item[第 2 题] 设\(f(x)=x^\alpha\)，\(x\in[1,+\infty)\)，求\(\alpha\)的取值范围使得\(f(x)\)在\([1,+\infty)\)上一致连续。
+
+\item[第 3 题] 已知定义在\(D=\{(x,y)\mid x^2+y^2\le 1\}\)上的二阶连续可微函数\(f(x,y)\)满足\(\displaystyle \frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}=x^2+y^2\)。计算
+\[
+\iint_D\left(\frac{x}{\sqrt{x^2+y^2}}\frac{\partial f}{\partial x}+\frac{y}{\sqrt{x^2+y^2}}\frac{\partial f}{\partial y}\right)\,dx\,dy.
+\]
+
+\item[第 4 题] 已知\(k>0\)，若\(\displaystyle \lim_{n\to\infty}\frac{b_1+b_2+\cdots+b_n}{n^k}=b\)，求证：\(\displaystyle \lim_{n\to\infty}\frac{b_n}{n^k}=0\)。
+
+\item[第 5 题] 已知\(f(x)\in C[0,2\pi]\)，证明：
+\[
+\lim_{n\to\infty}\int_0^{2\pi}f(x)|\sin nx|\,dx=\frac2\pi\int_0^{2\pi}f(x)\,dx.
+\]
+
+\item[第 6 题] 设
+\[
+f(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2\ln(1+n)},
+\]
+讨论\(f(x)\)在\([-1,1]\)上的连续性，以及在\(x=-1\)和\(x=1\)时的可微性。
+
+\item[第 7 题] 设\(f(x)=x^3(e^{1/x}+e^{-1/x}-c)\)满足\(\displaystyle\lim_{x\to\infty}[f(x)-(ax+b)]=0\)，求\(a,b,c\)，并说明其几何意义。
+
+\item[第 8 题] 设\(f(t)\)在\([0,+\infty)\)上连续，且
+\[
+f(t)=\iint_{x^2+y^2\le t^2}(x^2+y^2)f\left(\sqrt{x^2+y^2}\right)\,dx\,dy+t^4,\qquad t>0.
+\]
+求\(f(t)\)。
+
+\item[第 9 题] 已知球面\(\Gamma:x^2+y^2+z^2=a^2\)（\(a>0\)），球面\(\Sigma\)的球心在\(\Gamma\)上，半径为\(R\)。当\(R\)为何值时，球面\(\Sigma\)位于\(\Gamma\)内的面积取最大值？并求出最大面积。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 利用对数展开，\(\ln(1+x)=x-\frac{x^2}{2}+O(x^3)\)（\(x\to0\)），得到
+\[
+n\ln\left(1+\frac1n\right)=1-\frac{1}{2n}+O\left(\frac{1}{n^2}\right).
+\]
+因此
+\[
+\left(1+\frac1n\right)^n=e\exp\left(-\frac{1}{2n}+O\left(\frac{1}{n^2}\right)\right)
+=e\left(1-\frac{1}{2n}+O\left(\frac{1}{n^2}\right)\right).
+\]
+于是
+\[
+n\left(e-\left(1+\frac1n\right)^n\right)
+=e\left(\frac12+O\left(\frac1n\right)\right)\longrightarrow \frac e2.
+\]
+故所求极限为 \(\boxed{\frac e2}\)。
+
+\item[第 2 题] 当\(\alpha\le 1\)时，\(f\)在\([1,+\infty)\)上可导，且
+\[
+|f'(x)|=|\alpha|x^{\alpha-1}\le |\alpha|\qquad(x\ge 1).
+\]
+由拉格朗日中值定理，对任意\(x,y\ge 1\)，有
+\[
+|f(x)-f(y)|\le |\alpha|\,|x-y|.
+\]
+故\(f\)满足 Lipschitz 条件，从而一致连续。
+
+当\(\alpha>1\)时，取\(x_n=n\)，\(y_n=n+n^{1-\alpha}\)。则
+\[
+|y_n-x_n|=n^{1-\alpha}\longrightarrow 0.
+\]
+另一方面，利用\((1+t)^\alpha=1+\alpha t+o(t)\)（\(t\to0\)），得到
+\[
+\begin{aligned}
+y_n^\alpha-x_n^\alpha
+&=n^\alpha\left[(1+n^{-\alpha})^\alpha-1\right]\\
+&=n^\alpha\left[\alpha n^{-\alpha}+o(n^{-\alpha})\right]
+\longrightarrow \alpha\ne 0.
+\end{aligned}
+\]
+因此\(f\)不一致连续。综上，所求范围为\(\boxed{\alpha\le 1}\)。
+
+\item[第 3 题] 原点处被积函数未定义，但单点不影响二重积分。令\(x=r\cos\theta\)、\(y=r\sin\theta\)，则对\(r>0\)，被积函数为径向导数
+\[
+\frac{x}{r}f_x+\frac{y}{r}f_y=f_r.
+\]
+设
+\[
+F(r)=\int_0^{2\pi}f(r,\theta)\,d\theta.
+\]
+由极坐标下的拉普拉斯算子及\(\Delta f=r^2\)，有
+\[
+f_{rr}+\frac1r f_r+\frac1{r^2}f_{\theta\theta}=r^2.
+\]
+对\(\theta\)从\(0\)到\(2\pi\)积分，利用周期性\(\int_0^{2\pi}f_{\theta\theta}\,d\theta=0\)，得到
+\[
+F''(r)+\frac1rF'(r)=2\pi r^2,
+\qquad (rF'(r))'=2\pi r^3.
+\]
+因\(f\)在原点附近为\(C^2\)，\(F'(r)\)有界，故\(rF'(r)\to0\)当\(r\to0^+\)。积分得
+\[
+rF'(r)=\frac{\pi}{2}r^4,
+\qquad F'(r)=\frac{\pi}{2}r^3.
+\]
+因此
+\[
+\begin{aligned}
+I&=\int_0^1\int_0^{2\pi}f_r(r,\theta)\,r\,d\theta\,dr
+=\int_0^1rF'(r)\,dr\\
+&=\frac{\pi}{2}\int_0^1r^4\,dr
+=\boxed{\frac{\pi}{10}}.
+\end{aligned}
+\]
+
+\item[第 4 题] 记\(S_n=b_1+b_2+\cdots+b_n\)。由题设，存在数列\(\varepsilon_n\to0\)，使得
+\[
+\frac{S_n}{n^k}=b+\varepsilon_n.
+\]
+对\(n\ge2\)，由\(b_n=S_n-S_{n-1}\)，有
+\[
+\begin{aligned}
+\frac{b_n}{n^k}
+&=\frac{S_n}{n^k}-\frac{S_{n-1}}{n^k}\\
+&=b+\varepsilon_n-\left(1-\frac1n\right)^k(b+\varepsilon_{n-1}).
+\end{aligned}
+\]
+由于\(k>0\)，\(\left(1-\frac1n\right)^k\to1\)，且\(\varepsilon_n\to0\)、\(\varepsilon_{n-1}\to0\)，故
+\[
+\lim_{n\to\infty}\frac{b_n}{n^k}=b-b=0.
+\]
+证毕。
+
+\item[第 5 题] 利用 Fourier 展开
+\[
+|\sin t|=\frac2\pi-\frac4\pi\sum_{m=1}^{\infty}\frac{\cos(2mt)}{4m^2-1}.
+\]
+由于
+\[
+\sum_{m=1}^{\infty}\frac1{4m^2-1}
+=\frac12\sum_{m=1}^{\infty}\left(\frac1{2m-1}-\frac1{2m+1}\right)<\infty,
+\]
+该 Fourier 级数绝对且一致收敛。令 \(t=nx\)，逐项积分可得
+\[
+\int_0^{2\pi}f(x)|\sin nx|\,dx
+=\frac2\pi\int_0^{2\pi}f(x)\,dx-\frac4\pi S_n,
+\]
+其中
+\[
+S_n=\sum_{m=1}^{\infty}\frac1{4m^2-1}\int_0^{2\pi}f(x)\cos(2mnx)\,dx.
+\]
+先证明对每个固定的正整数 \(m\)，有
+\[
+\int_0^{2\pi}f(x)\cos(2mnx)\,dx\longrightarrow 0\qquad(n\to\infty).
+\]
+任取 \(\eta>0\)，由连续函数的分段线性逼近，取分段线性函数 \(p\) 使 \(\|f-p\|_{\infty}<\eta\)。于是
+\[
+\left|\int_0^{2\pi}(f-p)\cos(2mnx)\,dx\right|\le 2\pi\eta.
+\]
+在 \(p\) 的各线性区间上分部积分并求和，因 \(p\) 连续且 \(\sin(2mnx)\) 在端点 \(0,2\pi\) 处为零，内部边界项相消，从而
+\[
+\left|\int_0^{2\pi}p(x)\cos(2mnx)\,dx\right|
+\le \frac{1}{2mn}\int_0^{2\pi}|p'(x)|\,dx\longrightarrow 0.
+\]
+因此上述极限的上极限不超过 \(2\pi\eta\)。令 \(\eta\to0\)，即得所需结论。
+
+现在控制 \(S_n\)。给定 \(\varepsilon>0\)，取 \(M\) 充分大，使
+\[
+\frac4\pi\|f\|_{L^1[0,2\pi]}\sum_{m=M+1}^{\infty}\frac1{4m^2-1}<\frac\varepsilon2.
+\]
+对有限个 \(1\le m\le M\)，由刚证明的结论可知，当 \(n\) 充分大时，
+\[
+\left|\frac4\pi\sum_{m=1}^{M}\frac1{4m^2-1}
+\int_0^{2\pi}f(x)\cos(2mnx)\,dx\right|<\frac\varepsilon2.
+\]
+而余项满足
+\[
+\frac4\pi\left|\sum_{m=M+1}^{\infty}\frac1{4m^2-1}
+\int_0^{2\pi}f(x)\cos(2mnx)\,dx\right|
+\le \frac4\pi\|f\|_{L^1[0,2\pi]}
+\sum_{m=M+1}^{\infty}\frac1{4m^2-1}<\frac\varepsilon2.
+\]
+故 \(S_n\to0\)。代回上式，得到
+\[
+\lim_{n\to\infty}\int_0^{2\pi}f(x)|\sin nx|\,dx
+=\frac2\pi\int_0^{2\pi}f(x)\,dx.
+\]
+
+\item[第 6 题] 对\(|x|\le 1\)，有
+\[
+\left|\frac{x^n}{n^2\ln(1+n)}\right|\le \frac{1}{n^2\ln(1+n)}\le \frac{1}{(\ln 2)n^2}.
+\]
+因此由 Weierstrass 判别法，级数在\([-1,1]\)上一致收敛。各项连续，故\(f\)在\([-1,1]\)上连续。
+
+在\((-1,1)\)内可逐项求导，得到
+\[
+f'(x)=\sum_{n=1}^{\infty}\frac{x^{n-1}}{n\ln(1+n)}.
+\]
+令\(c_n=1/[n\ln(1+n)]\)。数列\(c_n\)递减趋于\(0\)，故交错级数
+\[
+L=\sum_{n=1}^{\infty}(-1)^{n-1}c_n
+\]
+收敛。由 Abel 定理，
+\[
+\lim_{x\to-1^+}f'(x)
+=\lim_{r\to1^-}\sum_{n=1}^{\infty}(-1)^{n-1}c_n r^{n-1}
+=L.
+\]
+对任意\(-1<x<1\)，由中值定理，存在\(\xi_x\in(-1,x)\)，使得
+\[
+\frac{f(x)-f(-1)}{x+1}=f'(\xi_x).
+\]
+当\(x\to-1^+\)时，\(\xi_x\to-1^+\)，所以右导数存在，且
+\[
+f'_+(-1)=L=\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n\ln(1+n)}.
+\]
+
+对\(0<x<1\)，有
+\[
+\frac{f(x)-f(1)}{x-1}
+=\sum_{n=1}^{\infty}\frac{1+x+\cdots+x^{n-1}}{n^2\ln(1+n)}.
+\]
+当\(x\to1^-\)时，右侧各项递增趋于\(1/[n\ln(1+n)]\)，而级数\(\sum_{n=1}^{\infty}1/[n\ln(1+n)]\)发散。因此
+\[
+\lim_{x\to1^-}\frac{f(x)-f(1)}{x-1}=+\infty.
+\]
+故\(f\)在\(x=1\)处没有有限左导数。综上，\(f\)在\([-1,1]\)上连续，在\(-1\)处有有限右导数，在\(1\)处没有有限左导数。
+
+\item[第 7 题] 令\(u=1/x\)。当\(x\to\infty\)时，\(u\to0\)，并且
+\[
+e^u+e^{-u}=2+u^2+\frac{u^4}{12}+O(u^6).
+\]
+因此
+\[
+f(x)=(2-c)x^3+x+\frac{1}{12x}+O\!\left(\frac{1}{x^3}\right).
+\]
+要使\(f(x)-(ax+b)\to0\)，首先必须有\(c=2\)，消去三次项。此时
+\[
+f(x)-(ax+b)=(1-a)x-b+\frac{1}{12x}+O\!\left(\frac{1}{x^3}\right),
+\]
+故必须有\(a=1\)、\(b=0\)。所以\(a=1,\ b=0,\ c=2\)。几何上，曲线\(y=f(x)\)在\(x\to+\infty\)时以直线\(y=x\)为渐近线。
+
+\item[第 8 题] 改用极坐标\(r=\sqrt{x^2+y^2}\)。极坐标变换后，原方程化为
+\[
+f(t)=2\pi\int_0^t r^3f(r)\,dr+t^4,\qquad t>0.
+\]
+由于\(f\)在0处连续，令\(t\to0^+\)得\(f(0)=0\)。对\(t>0\)求导，得到
+\[
+f'(t)=2\pi t^3f(t)+4t^3,
+\]
+即
+\[
+f'(t)-2\pi t^3f(t)=4t^3.
+\]
+取积分因子\(e^{-\pi t^4/2}\)，则
+\[
+\left(f(t)e^{-\pi t^4/2}\right)'=4t^3e^{-\pi t^4/2}.
+\]
+从0积分到\(t\)（利用\(f(0)=0\)及连续性），有
+\[
+f(t)e^{-\pi t^4/2}=\int_0^t4s^3e^{-\pi s^4/2}\,ds
+=\int_0^{t^4}e^{-\pi u/2}\,du
+=\frac2\pi\left(1-e^{-\pi t^4/2}\right),
+\]
+其中第二个等号令\(u=s^4\)。因此
+\[
+\boxed{f(t)=\frac2\pi\left(e^{\pi t^4/2}-1\right),\qquad t\ge0.}
+\]
+验证：该函数满足所得微分方程且\(f(0)=0\)。令\(H(t)=f(t)-2\pi\int_0^t r^3f(r)\,dr-t^4\)，则\(H'(t)=0\)且\(H(0)=0\)，故\(H(t)=0\)，确实满足原方程。
+
+\item[第 9 题] 设\(O\)为\(\Gamma\)的球心，\(C\)为\(\Sigma\)的球心，则\(|OC|=a\)。取\(C\)为原点，并令从\(C\)指向\(O\)的单位向量为\(e\)。将\(\Sigma\)上的点写作\(P=C+R\omega\)，其中\(|\omega|=1\)，记\(\omega\)与\(e\)的夹角为\(\theta\)。由于\(C\cdot e=-a\)，有
+\[
+|P|^2=a^2+R^2-2aR\cos\theta.
+\]
+当\(R>0\)时，点\(P\)位于\(\Gamma\)内等价于\(|P|^2\le a^2\)，即\(\cos\theta\ge R/(2a)\)。因此，若\(R>2a\)，球面上位于\(\Gamma\)内的部分没有正面积；若\(0<R\le 2a\)，该部分是极角满足\(0\le\theta\le\theta_0\)的球冠，其中\(\cos\theta_0=R/(2a)\)。球冠面积为
+\[
+S(R)=2\pi R^2(1-\cos\theta_0)=2\pi R^2\left(1-\frac{R}{2a}\right),\qquad 0<R\le2a.
+\]
+对该函数求导：
+\[
+S'(R)=4\pi R-\frac{3\pi}{a}R^2
+=\pi R\left(4-\frac{3R}{a}\right).
+\]
+区间内部的唯一临界点为\(R=4a/3\)。此外，\(S(R)\)在\(R\to0^+\)时趋于0，在\(R=2a\)时为0；且该临界点处
+\[
+S''\left(\frac{4a}{3}\right)=-4\pi<0.
+\]
+故最大值在\(R=4a/3\)处取得，且
+\[
+S_{\max}=2\pi\left(\frac{4a}{3}\right)^2\left(1-\frac{1}{2a}\cdot\frac{4a}{3}\right)=\frac{32\pi a^2}{27}.
+\]
+所以\(R=4a/3\)，最大面积为\(32\pi a^2/27\)。
+\end{description}
+\end{document}

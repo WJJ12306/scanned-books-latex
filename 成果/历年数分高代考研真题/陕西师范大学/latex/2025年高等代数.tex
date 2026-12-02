@@ -1,0 +1,181 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 陕西师范大学 2025 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）证明：对于任意的非负整数 $n$，复数域上的多项式 $x^2+x+1$ 与 $x^{n+2}+(x+1)^{2n+1}$ 有 $x^2+x+1\mid x^{n+2}+(x+1)^{2n+1}$。
+
+\item[第 2 题] （15 分）计算行列式
+\[
+D_n=\begin{vmatrix}
+x&a&a&\cdots&a\\
+-a&x&a&\cdots&a\\
+-a&-a&x&\cdots&a\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+-a&-a&-a&\cdots&x
+\end{vmatrix}.
+\]
+
+\item[第 3 题] （20 分）设向量组 $\alpha_1,\alpha_2,\ldots,\alpha_n\ (n\ge3)$ 线性无关，且
+\[
+\beta_1=\alpha_1+\alpha_2,\quad \beta_2=\alpha_2+\alpha_3,\quad\ldots,\quad \beta_{n-1}=\alpha_{n-1}+\alpha_n,\quad \beta_n=\alpha_1+\alpha_n.
+\]
+讨论向量组 $\beta_1,\beta_2,\ldots,\beta_n$ 的线性相关性。
+
+\item[第 4 题] （15 分）设 $A$ 是秩为 $m$ 的 $m\times n$ 级矩阵，$B$ 是秩为 $n-m$ 的 $n\times(n-m)$ 级矩阵，而且 $AB=O$。若 $n$ 维向量 $\eta$ 是齐次线性方程组 $AX=0$ 的解，证明：存在唯一的 $n-m$ 维列向量 $\xi$，使得 $\eta=B\xi$。
+
+\item[第 5 题] （20 分）$A,B$ 均是 $4\times4$ 级实矩阵，齐次线性方程组 $AX=0$ 的基础解系中包含 $3$ 个解向量，$BX=0$ 的一个基础解系中包含 $2$ 个解向量。证明：
+
+(1) $ABX=0$ 至少有 $3$ 个线性无关的解向量。
+
+(2) $4A+5B$ 一定有实特征向量。
+
+\item[第 6 题] （15 分）设 $A,B,C$ 是 $n$ 级方阵，且 $A$ 和 $B$ 都可逆，证明：矩阵
+\[
+M=\begin{pmatrix}A&A\\C-B&C\end{pmatrix}
+\]
+可逆，并求矩阵 $M$ 的逆。
+
+\item[第 7 题] （15 分）$V_1,V_2$ 是线性空间 $V$ 的子空间，若 $V_1\cup V_2$ 也是 $V$ 的子空间。证明：
+
+(1) $V_1\cup V_2=V_1+V_2$。
+
+(2) $V_1\subset V_2$ 或者 $V_2\subset V_1$。
+
+\item[第 8 题] （20 分）设 $V$ 是复数域上的一个 $n$ 维线性空间，$\sigma,\tau$ 为 $V$ 上的两个线性变换，且 $\sigma\tau=\tau\sigma$。证明：
+
+(1) 若 $\lambda_0$ 是 $\sigma$ 的一个特征值，则特征子空间 $V_{\lambda_0}$ 是 $\tau$ 的一个不变子空间。
+
+(2) $\sigma,\tau$ 至少有一个公共的特征向量。
+
+\item[第 9 题] （15 分）设 $A,B$ 是 $n$ 级正交方阵，若 $|A|\ne|B|$，证明：$A+B$ 是不可逆矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $\omega$ 是 $x^2+x+1$ 的任一根。则 $\omega^3=1$、$\omega\ne1$，且由 $\omega^2+\omega+1=0$ 得 $\omega+1=-\omega^2$。因此，对任意非负整数 $n$，
+\[
+\omega^{n+2}+(\omega+1)^{2n+1}
+=\omega^{n+2}+(-\omega^2)^{2n+1}
+=\omega^{n+2}-\omega^{4n+2}.
+\]
+又因 $\omega^{4n+2}=\omega^{n+2}(\omega^3)^n=\omega^{n+2}$，上式等于 $0$。$x^2+x+1$ 有两个不同的复根，且上述论证对其任一根均成立，故 $x^{n+2}+(x+1)^{2n+1}$ 被 $x^2+x+1$ 整除。
+
+\item[第 2 题] 令 $p=x-a$，$q=x+a$。从下往上依次作行变换 $R_i\leftarrow R_i-R_{i-1}$（$i=n,n-1,\ldots,2$），行列式不变。变换后第一行仍为 $(x,a,\ldots,a)$；第 $i$ 行（$i\ge2$）只有第 $i-1$ 列为 $-q$、第 $i$ 列为 $p$，其余元素为零。
+
+沿第一行展开：第 $1$ 列对应的余子式为 $p^{n-1}$；第 $j$ 列（$2\le j\le n$）对应的余子式为 $(-q)^{j-1}p^{n-j}$。计入代数余子式符号后，
+\[
+D_n=xp^{n-1}+a\sum_{k=1}^{n-1}q^kp^{n-1-k}.
+\]
+若 $a\ne0$，利用 $q-p=2a$，
+\[
+\begin{aligned}
+D_n&=xp^{n-1}+a\left(\frac{q^n-p^n}{q-p}-p^{n-1}\right)\\
+&=\frac{p^n+q^n}{2}.
+\end{aligned}
+\]
+若 $a=0$，原行列式为 $x^n$，同样符合该式。因此
+\[
+\boxed{D_n=\frac{(x+a)^n+(x-a)^n}{2}}.
+\]
+
+\item[第 3 题] 由于 $\alpha_1,\ldots,\alpha_n$ 线性无关，$\beta_1,\ldots,\beta_n$ 的线性相关性由它们关于 $\alpha_1,\ldots,\alpha_n$ 的坐标矩阵决定：
+\[
+C=\begin{pmatrix}
+1&0&0&\cdots&0&1\\
+1&1&0&\cdots&0&0\\
+0&1&1&\cdots&0&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+0&0&0&\cdots&1&1
+\end{pmatrix}.
+\]
+行列式展开中只有主对角线项和循环置换项非零，因此
+\[
+\det C=1+(-1)^{n-1}=1-(-1)^n.
+\]
+故 $n$ 为奇数时 $\det C=2\ne0$，向量组 $\beta_1,\ldots,\beta_n$ 线性无关；$n$ 为偶数时 $\det C=0$，向量组线性相关。具体地，偶数 $n$ 时有非平凡关系
+\[
+\beta_1-\beta_2+\beta_3-\cdots+\beta_{n-1}-\beta_n=0.
+\]
+
+\item[第 4 题] 由 $\operatorname{rank}A=m$，利用秩-零度定理可得 $\dim\ker A=n-m$。由 $AB=O$ 可知 $B$ 的每一列都属于 $\ker A$，因此 $\operatorname{Im}B\subseteq\ker A$。又 $\dim\operatorname{Im}B=\operatorname{rank}B=n-m=\dim\ker A$，故 $\operatorname{Im}B=\ker A$。于是对任意满足 $AX=0$ 的 $\eta$，都有 $\eta\in\ker A=\operatorname{Im}B$，所以存在 $\xi\in P^{n-m}$ 使 $\eta=B\xi$。
+
+此外，$B$ 有 $n-m$ 列且秩为 $n-m$，其列向量线性无关。若 $B\xi_1=B\xi_2$，则 $B(\xi_1-\xi_2)=0$，由列向量线性无关得 $\xi_1=\xi_2$。因此这样的 $\xi$ 唯一。
+
+\item[第 5 题] 由秩-零度定理，\(\operatorname{rank}A=4-3=1\)，\(\operatorname{rank}B=4-2=2\)。
+
+
+(1) \(\operatorname{rank}(AB)\leq\operatorname{rank}A=1\)，所以
+\[
+\dim\ker(AB)=4-\operatorname{rank}(AB)\geq 3.
+\]
+因此 \(ABX=0\) 至少有三个线性无关的解向量。
+
+
+(2) 利用秩的不等式，
+\[
+\operatorname{rank}(4A+5B)\leq\operatorname{rank}(4A)+\operatorname{rank}(5B)=\operatorname{rank}A+\operatorname{rank}B=3.
+\]
+故 \(4A+5B\) 是奇异实矩阵，存在非零实向量 \(X\) 使 \((4A+5B)X=0\)。于是 \(0\) 是其特征值，\(X\) 是对应的实特征向量。
+
+\item[第 6 题] 令
+\[
+T=\begin{pmatrix}I&-I\\0&I\end{pmatrix},
+\]
+则 $T$ 可逆，且
+\[
+MT=\begin{pmatrix}A&0\\C-B&B\end{pmatrix}=:L.
+\]
+由于 $A,B$ 可逆，分块下三角矩阵 $L$ 可逆，因此 $M=LT^{-1}$ 也可逆。其逆为
+\[
+L^{-1}=\begin{pmatrix}A^{-1}&0\\-B^{-1}(C-B)A^{-1}&B^{-1}\end{pmatrix},
+\qquad M^{-1}=TL^{-1}.
+\]
+相乘并化简得
+\[
+M^{-1}=\begin{pmatrix}
+A^{-1}+B^{-1}(C-B)A^{-1}&-B^{-1}\\
+-B^{-1}(C-B)A^{-1}&B^{-1}
+\end{pmatrix}
+=\begin{pmatrix}
+B^{-1}CA^{-1}&-B^{-1}\\
+B^{-1}(B-C)A^{-1}&B^{-1}
+\end{pmatrix}.
+\]
+
+\item[第 7 题] (1) 任取 $z\in V_1+V_2$，则存在 $x\in V_1$、$y\in V_2$ 使得 $z=x+y$。因为 $x,y\in V_1\cup V_2$，且 $V_1\cup V_2$ 是子空间，所以 $z\in V_1\cup V_2$。故 $V_1+V_2\subseteq V_1\cup V_2$。反过来，若 $z\in V_1\cup V_2$，则 $z\in V_1$ 或 $z\in V_2$。由于 $0$ 属于两个子空间，分别有 $z=z+0\in V_1+V_2$ 或 $z=0+z\in V_1+V_2$。因此 $V_1\cup V_2\subseteq V_1+V_2$，从而 $V_1\cup V_2=V_1+V_2$。
+
+
+(2) 反设 $V_1\not\subseteq V_2$ 且 $V_2\not\subseteq V_1$。可取 $x\in V_1\setminus V_2$、$y\in V_2\setminus V_1$。由 $V_1\cup V_2$ 对加法封闭，$x+y\in V_1\cup V_2$。若 $x+y\in V_1$，则 $y=(x+y)-x\in V_1$，与 $y\notin V_1$ 矛盾；若 $x+y\in V_2$，则 $x=(x+y)-y\in V_2$，与 $x\notin V_2$ 矛盾。两种情况都不可能，故反设不成立。因此 $V_1\subseteq V_2$ 或 $V_2\subseteq V_1$。
+
+\item[第 8 题] (1) 任取 $\alpha\in V_{\lambda_0}$，则 $\sigma\alpha=\lambda_0\alpha$。由 $\sigma\tau=\tau\sigma$ 得
+\[
+\sigma(\tau\alpha)=\tau(\sigma\alpha)=\tau(\lambda_0\alpha)=\lambda_0\tau\alpha.
+\]
+因此 $\tau\alpha\in V_{\lambda_0}$，故 $V_{\lambda_0}$ 是 $\tau$ 的不变子空间。
+
+
+(2) 因 $V$ 是复数域上的有限维线性空间，$\sigma$ 有特征值 $\lambda_0$，且对应特征子空间 $V_{\lambda_0}$ 非零。由 (1)，$V_{\lambda_0}$ 是 $\tau$ 的不变子空间，故 $\tau$ 在 $V_{\lambda_0}$ 上的限制是该空间上的线性变换。复数域上有限维非零线性空间上的线性变换有特征向量，因此存在非零 $v\in V_{\lambda_0}$ 和 $\mu\in\mathbb C$，使得 $\tau v=\mu v$。又因 $v\in V_{\lambda_0}$，有 $\sigma v=\lambda_0v$。故 $v$ 是 $\sigma$ 与 $\tau$ 的公共特征向量。
+
+\item[第 9 题] 因为 $A,B$ 都是正交矩阵，所以 $|A|,|B|\in\{1,-1\}$。由 $|A|\ne|B|$ 得 $|A||B|=-1$。令 $C=A^TB$，则 $C$ 也是正交矩阵，且
+\[
+|C|=|A^T||B|=|A||B|=-1.
+\]
+正交矩阵的复特征值模为 $1$；非实特征值成共轭对出现，每对的乘积为 $1$，而实特征值只能是 $1$ 或 $-1$。因此，$|C|=-1$ 说明 $C$ 的特征值中必有 $-1$，故存在非零实向量 $x$ 使得 $Cx=-x$。于是
+\[
+A^TBx=-x.
+\]
+左乘 $A$，并利用 $AA^T=I$，得到 $Bx=-Ax$，所以 $(A+B)x=0$。因 $x\ne0$，矩阵 $A+B$ 奇异，即不可逆。
+\end{description}
+\end{document}

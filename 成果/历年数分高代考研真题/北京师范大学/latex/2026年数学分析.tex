@@ -1,0 +1,88 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）证明：\(1-\frac12+\frac13-\frac14+\cdots+\frac1{2025}-\frac1{2026}<\frac{\sqrt2}{2}\)。
+
+\item[第 2 题] （15 分）设 \(f:\mathbb R\times\mathbb R\to\mathbb R\) 满足对任意 \(a\in\mathbb R\)，有 \(f(0,a)\le f(0,0)\le f(a,0)\)。证明：\(\displaystyle\sup_{b\in\mathbb R}\inf_{a\in\mathbb R}f(a,b)=\inf_{a\in\mathbb R}\sup_{b\in\mathbb R}f(a,b)\)。
+
+\item[第 3 题] （15 分）求极限：\(\displaystyle\lim_{x\to+\infty}x^2\left[\left(\frac{3x^3-7}{3x^3-x}\right)^{1/5}-x\sin\frac1x\right]\)。
+
+\item[第 4 题] （15 分）已知 \(\displaystyle f(x)=\sum_{n=1}^{\infty}\frac{\cos(nx)}{\sqrt{n^3+n}}\)。证明：(1) \(f(x)\) 在 \((-\infty,+\infty)\) 上连续；(2) \(\displaystyle\frac{\sqrt2}{2}-\frac1{15}<\int_0^{\pi/2}f(x)\,dx<\frac{\sqrt2}{2}\)。
+
+\item[第 5 题] （15 分）设 \(f(x)\) 在 \([1,+\infty)\) 上非负单调递减，证明：\(\displaystyle\lim_{n\to\infty}\left[\sum_{k=1}^{n}f(k)-\int_1^n f(x)\,dx\right]\) 收敛。
+
+\item[第 6 题] （15 分）计算广义积分 \(\displaystyle\int_1^{+\infty}\frac{\{x\}}{x^3}\,dx\)，其中 \(\{x\}\) 表示 \(x\) 的小数部分。
+
+\item[第 7 题] （15 分）设 \(\delta\ge0\)。讨论函数
+\[
+f(x,y)=\begin{cases}\dfrac{\sin(|x|^{1+\delta}y)}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0)\end{cases}
+\]
+在平面上的连续性、可微性。
+
+\item[第 8 题] （15 分）设 \(f(x)\) 在 \([0,+\infty)\) 上连续，且
+\[\adjustbox{max width=\linewidth}{\(\displaystyle f(t)=t+\frac1{4\pi}\iiint_{x^2+y^2+z^2\le t^2}\frac{f\left(\sqrt{x^2+y^2+z^2}\right)}{x^2+y^2+z^2}\,dx\,dy\,dz,\quad t\ge0\text{。}\)}\]
+求 \(f(t)\)。
+
+\item[第 9 题] （15 分）求曲线积分 \(\displaystyle I=\int_L\frac{(x-y)\,dx+(x+4y)\,dy}{x^2+4y^2}\)，其中 \(L\) 从 \((1,0)\) 沿上半圆周 \(x^2+y^2=1\) 到 \((-1,0)\)。
+
+\item[第 10 题] （15 分）在空间直角坐标系中，已知方程 \(\cos(3x+2z)=h(4y-z)\)，且函数 \(h\) 在 \(\mathbb R\) 上可微。证明：该方程的解集沿某一固定的非零方向平移不变，且在非空时由该方向的平行直线组成。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(S_{2026}=1-\frac12+\frac13-\frac14+\cdots+\frac1{2025}-\frac1{2026}\)。交错调和级数 \(\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}n\) 满足 Leibniz 判别法，其和为 \(\ln 2\)，并且偶数项部分和小于极限，即 \(S_{2m}<\ln 2\ (m=1,2,\ldots)\)。这里也可直接说明：余项 \(\ln 2-S_{2m}=\frac1{2m+1}-\frac1{2m+2}+\frac1{2m+3}-\cdots>0\)。因此 \(S_{2026}<\ln 2\)。下面估计 \(\ln 2\)。由 \(\ln 2=\ln\frac{1+1/3}{1-1/3}=2\left(\frac13+\frac1{3^3\cdot3}+\frac1{3^5\cdot5}+\cdots\right)\)，得 \(\ln 2=2\sum_{k=0}^{\infty}\frac1{(2k+1)3^{2k+1}}\)。除第一项外，对 \(k\ge1\)，有 \(2k+1\ge3\)，故 \(\sum_{k=1}^{\infty}\frac1{(2k+1)3^{2k+1}}\le\frac13\sum_{k=1}^{\infty}\frac1{3^{2k+1}}=\frac13\cdot\frac{1/27}{1-1/9}=\frac1{72}\)。于是 \(\ln 2\le2(\frac13+\frac1{72})=\frac{25}{36}\)。又 \(\frac{25}{36}<\frac{\sqrt2}{2}\Longleftrightarrow\frac{625}{1296}<\frac12\Longleftrightarrow1250<1296\)，成立。故 \(S_{2026}<\ln 2<\frac{\sqrt2}{2}\)。
+
+\item[第 2 题] 一般总有弱极小极大不等式 \(\sup_b\inf_a f(a,b)\le\inf_a\sup_b f(a,b)\)。本题要证明二者都等于 \(f(0,0)\)。先看左边。任取 \(b\in\mathbb R\)，有 \(\inf_{a\in\mathbb R}f(a,b)\le f(0,b)\le f(0,0)\)，故 \(\sup_{b\in\mathbb R}\inf_{a\in\mathbb R}f(a,b)\le f(0,0)\)。另一方面，取 \(b=0\)。题设给出对任意 \(a\in\mathbb R\)，\(f(a,0)\ge f(0,0)\)，所以 \(\inf_{a\in\mathbb R}f(a,0)\ge f(0,0)\)。于是 \(\sup_{b\in\mathbb R}\inf_{a\in\mathbb R}f(a,b)\ge\inf_{a\in\mathbb R}f(a,0)\ge f(0,0)\)。合并得 \(\sup_b\inf_a f(a,b)=f(0,0)\)。再看右边。任取 \(a\in\mathbb R\)，有 \(\sup_{b\in\mathbb R}f(a,b)\ge f(a,0)\ge f(0,0)\)，故 \(\inf_{a\in\mathbb R}\sup_{b\in\mathbb R}f(a,b)\ge f(0,0)\)。另一方面，取 \(a=0\)。题设给出对任意 \(b\in\mathbb R\)，\(f(0,b)\le f(0,0)\)，且 \(b=0\) 时取到 \(f(0,0)\)，所以 \(\sup_{b\in\mathbb R}f(0,b)=f(0,0)\)。因此 \(\inf_{a\in\mathbb R}\sup_{b\in\mathbb R}f(a,b)\le\sup_{b\in\mathbb R}f(0,b)=f(0,0)\)。故右边也等于 \(f(0,0)\)，于是两边相等。
+
+\item[第 3 题] 令 \(u=1/x\)，则 \(u\to0^+\)，且 \(x^2=u^{-2}\)。先展开第一项：\(\frac{3x^3-7}{3x^3-x}=\frac{3-7u^3}{3-u^2}=\frac{1-\frac73u^3}{1-\frac13u^2}\)。当 \(u\to0\) 时，\(\frac1{1-\frac13u^2}=1+\frac13u^2+O(u^4)\)，故 \(\frac{3x^3-7}{3x^3-x}=1+\frac13u^2-\frac73u^3+O(u^4)\)。于是由 \((1+v)^{1/5}=1+\frac15v+O(v^2)\) 以及 \(v=O(u^2)\)，得 \(\left(\frac{3x^3-7}{3x^3-x}\right)^{1/5}=1+\frac1{15}u^2-\frac7{15}u^3+O(u^4)\)。另一方面，\(x\sin\frac1x=\frac{\sin u}{u}=1-\frac{u^2}{6}+O(u^4)\)。两式相减：\(\left(\frac{3x^3-7}{3x^3-x}\right)^{1/5}-x\sin\frac1x=(\frac1{15}+\frac16)u^2+O(u^3)=\frac7{30}u^2+O(u^3)\)。乘以 \(x^2=u^{-2}\)，得极限 \(\frac7{30}\)。
+
+\item[第 4 题] (1) 对任意 \(x\in\mathbb R\)，有 \(\left|\frac{\cos(nx)}{\sqrt{n^3+n}}\right|\le\frac1{\sqrt{n^3+n}}\le\frac1{n^{3/2}}\)。而 \(\sum_{n=1}^{\infty}n^{-3/2}\) 收敛，所以由 Weierstrass 判别法，函数项级数在 \(\mathbb R\) 上一致收敛。每一项 \(\frac{\cos(nx)}{\sqrt{n^3+n}}\) 都连续，因此一致收敛和函数 \(f\) 在 \(\mathbb R\) 上连续。(2) 由一致收敛，可以逐项积分：\(\displaystyle\int_0^{\pi/2}f(x)\,dx=\sum_{n=1}^{\infty}\frac1{\sqrt{n^3+n}}\int_0^{\pi/2}\cos(nx)\,dx=\sum_{n=1}^{\infty}\frac{\sin(n\pi/2)}{n\sqrt{n^3+n}}\)。偶数 \(n\) 的项为 0。令 \(\displaystyle a_k=\frac1{(2k-1)\sqrt{(2k-1)^3+(2k-1)}}\ (k=1,2,\ldots)\)。则 \(a_k>0\)，且 \(a_k\) 单调递减趋于 0，并且 \(\displaystyle\int_0^{\pi/2}f(x)\,dx=a_1-a_2+a_3-a_4+\cdots\)。其中 \(a_1=\frac1{\sqrt2}=\frac{\sqrt2}{2}\)。由交错级数估计，\(a_1-a_2<a_1-a_2+a_3-a_4+\cdots<a_1\)。因此右侧不等式立即成立：\(\int_0^{\pi/2}f(x)\,dx<\frac{\sqrt2}{2}\)。左侧只需估计 \(a_2\)：\(a_2=\frac1{3\sqrt{3^3+3}}=\frac1{3\sqrt{30}}<\frac1{15}\)，因为 \(3\sqrt{30}>15\)。于是 \(\int_0^{\pi/2}f(x)\,dx>a_1-a_2>\frac{\sqrt2}{2}-\frac1{15}\)。所需不等式得证。
+
+\item[第 5 题] 记 \(A_n=\sum_{k=1}^{n}f(k)-\int_1^n f(x)\,dx\)。先证明 \(\{A_n\}\) 单调。由 \(f\) 单调递减，对 \(x\in[n,n+1]\)，有 \(f(x)\ge f(n+1)\)。因此 \(\int_n^{n+1}f(x)\,dx\ge f(n+1)\)，从而 \(A_{n+1}-A_n=f(n+1)-\int_n^{n+1}f(x)\,dx\le0\)。所以 \(\{A_n\}\) 单调递减。再证有下界。对 \(x\in[k,k+1]\)，有 \(f(x)\le f(k)\)，故 \(\int_k^{k+1}f(x)\,dx\le f(k)\)。将 \(k=1,\ldots,n-1\) 相加，得 \(\int_1^n f(x)\,dx\le\sum_{k=1}^{n-1}f(k)\)。于是 \(A_n=\sum_{k=1}^{n}f(k)-\int_1^n f(x)\,dx\ge f(n)\ge0\)。故 \(\{A_n\}\) 单调递减且有下界，所以收敛。
+
+\item[第 6 题] 在区间 \([n,n+1)\) 上，\(\{x\}=x-n\)。因此 \(\displaystyle\int_1^{+\infty}\frac{\{x\}}{x^3}\,dx=\sum_{n=1}^{\infty}\int_n^{n+1}\frac{x-n}{x^3}\,dx\)。对每个 \(n\)，\(\displaystyle\int_n^{n+1}\frac{x-n}{x^3}\,dx=\int_n^{n+1}(\frac1{x^2}-\frac n{x^3})\,dx=\left[-\frac1x+\frac n{2x^2}\right]_n^{n+1}=-\frac1{n+1}+\frac n{2(n+1)^2}+\frac1{2n}=\frac1{2n(n+1)^2}\)。于是原积分为 \(\displaystyle\frac12\sum_{n=1}^{\infty}\frac1{n(n+1)^2}\)。分解 \(\frac1{n(n+1)^2}=\frac1n-\frac1{n+1}-\frac1{(n+1)^2}\)。所以 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n(n+1)^2}=\sum_{n=1}^{\infty}(\frac1n-\frac1{n+1})-\sum_{n=1}^{\infty}\frac1{(n+1)^2}=1-\sum_{m=2}^{\infty}\frac1{m^2}=1-(\frac{\pi^2}{6}-1)=2-\frac{\pi^2}{6}\)。因此 \(\displaystyle\int_1^{+\infty}\frac{\{x\}}{x^3}\,dx=1-\frac{\pi^2}{12}\)。
+
+\item[第 7 题] 令 \(r=\sqrt{x^2+y^2}\)。由 \(|\sin u|\le |u|\)，有
+\[
+|f(x,y)|\le\frac{|x|^{1+\delta}|y|}{x^2+y^2}\le r^\delta.
+\]
+故 \(\delta>0\) 时原点连续；\(\delta=0\) 时，沿 \(y=x>0\) 有 \(f(x,x)=\sin(x^2)/(2x^2)\to1/2\)，原点不连续。
+
+两条坐标轴上函数恒为零，因此原点两偏导均为零。如果原点可微，其微分只能为零。当 \(\delta>1\) 时，\(|f|/r\le r^{\delta-1}\to0\)，故原点可微。若 \(0<\delta\le1\)，沿 \(y=x>0\)，
+\[
+\frac{f(x,x)}{\sqrt2 x}\sim\frac{x^{\delta-1}}{2\sqrt2},
+\]
+该比值不趋于零，故原点不可微；\(\delta=0\) 也因不连续而不可微。
+
+非原点处函数始终连续。当 \(\delta>0\) 时，\(|x|^{1+\delta}\) 在实轴上连续可微，故函数在所有非原点处可微。当 \(\delta=0\) 且 \(x\ne0\) 时同样可微；但在 \((0,y_0)\)、\(y_0\ne0\) 处，
+\[
+\frac{f(h,y_0)-f(0,y_0)}{h}
+=\frac{\sin(|h|y_0)}{h(h^2+y_0^2)}
+\longrightarrow\begin{cases}1/y_0,&h\to0^+,\\-1/y_0,&h\to0^-.\end{cases}
+\]
+因此这些点连对 \(x\) 的偏导都不存在。综上，\(\delta=0\) 时仅原点不连续，在整条 \(y\) 轴上不可微；\(0<\delta\le1\) 时处处连续而仅原点不可微；\(\delta>1\) 时处处连续且可微。
+
+\item[第 8 题] 在三重积分中使用球坐标。令 \(r=\sqrt{x^2+y^2+z^2}\)。体积元为 \(dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta\)。于是 \(\displaystyle\frac1{4\pi}\iiint_{r\le t}\frac{f(r)}{r^2}\,dV=\frac1{4\pi}\int_0^t\int_0^\pi\int_0^{2\pi}\frac{f(r)}{r^2}r^2\sin\varphi\,d\theta\,d\varphi\,dr=\frac1{4\pi}\int_0^t f(r)\cdot4\pi\,dr=\int_0^t f(r)\,dr\)。题设方程化为 \(f(t)=t+\int_0^t f(r)\,dr\)。因为右端可微，故 \(f\) 可微。两边求导：\(f'(t)=1+f(t)\)。又令 \(t=0\)，得 \(f(0)=0\)。解常微分方程 \(f'-f=1,\ f(0)=0\)。通解为 \(f(t)=Ce^t-1\)。由 \(f(0)=0\)，得 \(C=1\)。因此 \(f(t)=e^t-1\ (t\ge0)\)。 在球心处被积函数可按反常积分理解；\(f\) 在有限区间上有界，球坐标后的绝对积分由 \(4\pi\int_0^t|f(r)|\,dr\) 控制，故该变换合法。所得 \(e^t-1\) 代回积分方程成立，因而同时给出存在性和唯一性。
+
+\item[第 9 题] 取上半圆参数 \(x=\cos t,\ y=\sin t,\ 0\le t\le\pi\)。则 \(dx=-\sin t\,dt,\ dy=\cos t\,dt\)。分子为 \((x-y)dx+(x+4y)dy=(\cos t-\sin t)(-\sin t)dt+(\cos t+4\sin t)\cos t\,dt=(1+3\sin t\cos t)dt\)。分母为 \(x^2+4y^2=\cos^2t+4\sin^2t\)。因此 \(\displaystyle I=\int_0^\pi\frac{1+3\sin t\cos t}{\cos^2t+4\sin^2t}\,dt\)。其中 \(\displaystyle\int_0^\pi\frac{3\sin t\cos t}{\cos^2t+4\sin^2t}\,dt=0\)，因为令 \(t\mapsto\pi-t\) 时，分母不变而 \(\sin t\cos t\) 变号。所以 \(\displaystyle I=\int_0^\pi\frac{dt}{\cos^2t+4\sin^2t}=2\int_0^{\pi/2}\frac{dt}{\cos^2t+4\sin^2t}\)。令 \(u=\tan t\)，则 \(\cos^2t+4\sin^2t=\frac{1+4u^2}{1+u^2},\ dt=\frac{du}{1+u^2}\)。于是 \(\displaystyle\int_0^{\pi/2}\frac{dt}{\cos^2t+4\sin^2t}=\int_0^{+\infty}\frac{du}{1+4u^2}=\frac\pi4\)。故 \(I=\frac\pi2\)。
+
+\item[第 10 题] 记 \(u=3x+2z,\ v=4y-z\)，取 \(\mathbf d=(-8,3,12)\)。因为
+\[
+(3,0,2)\cdot\mathbf d=0,\qquad (0,4,-1)\cdot\mathbf d=0,
+\]
+所以沿 \(\mathbf d\) 平移时，\(u\) 和 \(v\) 的值保持不变。于是对于任意 \(\mathbf p\in\mathbb R^3\) 和 \(\lambda\in\mathbb R\)，\(\mathbf p\) 满足方程当且仅当 \(\mathbf p+\lambda\mathbf d\) 满足方程。这证明了解集沿 \(\mathbf d\) 的平移不变性。若解集非空，通过每个解点且平行于 \(\mathbf d\) 的整条直线都在解集中，因此解集是这些平行直线的并。
+\end{description}
+\end{document}

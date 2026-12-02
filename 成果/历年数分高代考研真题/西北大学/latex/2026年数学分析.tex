@@ -1,0 +1,170 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 解答如下问题：(1) 用极限的定义证明：当 \(\lim_{n\to\infty}a_n=0\) 时，有 \(\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=0\)。(2) 若 \(\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=0\)，是否有 \(\lim_{n\to\infty}a_n=0\)？为什么？(3) 求 \(\lim_{n\to\infty}\sqrt[n]{\frac1{n!}}\)。
+
+\item[第 2 题] 已知 \(f(x,y)\) 在 \((0,0)\) 的某邻域连续，且 \[F(t)=\iint_{x^2+y^2\le t^2}f(x,y)\,dx\,dy.\] 求 \(\displaystyle\lim_{t\to0}\frac{F'(t)}{e^{3t}-1}\)。
+
+\item[第 3 题] 解答如下问题：(1) 证明：若 \(\lim_{n\to\infty}(a_{n+1}-a_n)=a\)，则 \(\lim_{n\to\infty}\frac{a_n}{n}=a\)。(2) 已知 \(0<x_1<1\)，\(x_{n+1}=x_n(1-x_n)\)，证明：\(\lim_{n\to\infty}nx_n=1\)。
+
+\item[第 4 题] 设函数 \(f(x)\) 在 \(x=0\) 的某邻域存在连续的一阶导数，且 \(f'(0)=0\)，\(f''(0)\) 存在。求极限 \(\displaystyle\lim_{x\to0}\frac{f(x)-f(\ln(1+x))}{x^3}\)。
+
+\item[第 5 题] 求级数 \(\displaystyle\sum_{k=1}^{\infty}\left(\frac{(-1)^k}{2k+1}+\frac{1}{k(k+1)}\right)\)。
+
+\item[第 6 题] 求第二型曲面积分 \[\iint_S (y+z)\,dy\,dz+(x^2+z^2)y\,dz\,dx+(x+y)\,dx\,dy.\] 另一个版本为 \[\iint_S yz\,dy\,dz+(x^2+z^2)y\,dz\,dx+xy\,dx\,dy.\] 其中 \(S:\ 4-y=x^2+z^2,\ y\ge0\)，取右侧。
+
+\item[第 7 题] 叙述并证明康托尔（Cantor）定理。
+
+\item[第 8 题] 设 \(f(x,y)=|x-y|\varphi(x,y)\)，其中 \(\varphi(x,y)\) 在 \((0,0)\) 的某邻域内有定义，且在 \((0,0)\) 处连续。证明：\(\varphi(0,0)=0\) 的充分必要条件是 \(f(x,y)\) 在 \((0,0)\) 处可微。
+
+\item[第 9 题] 已知黎曼函数 \[R(x)=\begin{cases}\frac1q,&x=\frac pq,\ p,q\text{为正整数，且}(p,q)=1,\\0,&x\text{为无理数},\\1,&x=0,1.\end{cases}\] 讨论并说明 \(R(x)\) 在 \([0,1]\) 上的可积性与连续性。
+
+\item[第 10 题] 附加题：已知 \(g(0)=\frac{\sqrt\pi}{2}\)，求 \[g(\alpha)=\int_0^{+\infty}e^{-x^2}\cos(2\alpha x)\,dx.\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 记 \(s_n=\frac{a_1+a_2+\cdots+a_n}{n}\)。任取 \(\varepsilon>0\)。由 \(a_n\to0\)，存在正整数 \(N\)，当 \(k>N\) 时，\(|a_k|<\varepsilon/2\)。令 \(A=|a_1|+\cdots+|a_N|\)。当 \(n>N\) 时，\[
+|s_n|\le \frac{A}{n}+\frac{|a_{N+1}|+\cdots+|a_n|}{n}
+\le \frac{A}{n}+\frac{n-N}{n}\cdot\frac{\varepsilon}{2}
+\le \frac{A}{n}+\frac{\varepsilon}{2}.
+\]
+取充分大的 \(n\)，使得 \(n>N\) 且 \(A/n<\varepsilon/2\)，则 \(|s_n|<\varepsilon\)。故 \(\lim_{n\to\infty}s_n=0\)。
+
+
+(2) 不一定。取 \(a_n=(-1)^n\)。此时 \(a_1+\cdots+a_n\) 在 \(0\) 与 \(-1\) 之间交替，故 \((a_1+\cdots+a_n)/n\to0\)；但 \(a_n\) 在 \(-1\) 与 \(1\) 之间振荡，极限不存在。
+
+
+(3) 记 \(b_n=\sqrt[n]{1/n!}\)。由于 \(n!=1\cdot2\cdots n\le n^n\)，有 \(b_n\ge 1/n\)。当 \(n\ge2\) 时，\(n!\) 中最后 \(\lfloor n/2\rfloor\) 个因子都不小于 \(n/2\)，所以
+\[
+n!\ge (n/2)^{\lfloor n/2\rfloor},\qquad
+0<b_n\le (2/n)^{\lfloor n/2\rfloor/n}.
+\]
+因为 \(\lfloor n/2\rfloor/n\to1/2\)，且 \(2/n\to0\)，右端趋于 \(0\)。由夹逼定理，\(\lim_{n\to\infty}\sqrt[n]{1/n!}=0\)。
+
+\item[第 2 题] 当 \(t\) 充分接近 0 时，积分区域包含于 \(f\) 的连续邻域内。作极坐标变换，
+\[
+F(t)=\int_0^{2\pi}\int_0^{|t|} f(r\cos\theta,r\sin\theta)r\,dr\,d\theta.
+\]
+对 \(t\ne0\) 用变上限积分求导，得到
+\[
+F'(t)=t\int_0^{2\pi}f(|t|\cos\theta,|t|\sin\theta)\,d\theta.
+\]
+由 \(f\) 在原点连续，圆周上的函数值随 \(t\to0\) 一致趋于 \(f(0,0)\)，故
+\[
+\int_0^{2\pi}f(|t|\cos\theta,|t|\sin\theta)\,d\theta\longrightarrow 2\pi f(0,0).
+\]
+因此 \(F'(t)=2\pi f(0,0)t+o(t)\)，而 \(e^{3t}-1=3t+o(t)\)。于是
+\[
+\lim_{t\to0}\frac{F'(t)}{e^{3t}-1}=\frac{2\pi}{3}f(0,0).
+\]
+
+\item[第 3 题] (1) 令 \(d_k=a_{k+1}-a_k\)，则 \(d_k\to a\)。由望远镜求和，对 \(n\ge2\) 有
+\[
+\frac{a_n}{n}=\frac{a_1}{n}+\frac{1}{n}\sum_{k=1}^{n-1}d_k
+=\frac{a_1}{n}+\frac{n-1}{n}\left(\frac{1}{n-1}\sum_{k=1}^{n-1}d_k\right).
+\]
+由 Cesàro 平均定理，括号内趋于 \(a\)；又 \(a_1/n\to0\)、\((n-1)/n\to1\)，故 \(a_n/n\to a\)。
+
+
+(2) 由 \(0<x_1<1\) 及递推式归纳可得 \(0<x_n<1\) 对所有 \(n\) 成立。并且 \(x_{n+1}=x_n(1-x_n)<x_n\)，故 \((x_n)\) 单调递减且下有界，存在极限 \(L\ge0\)。对递推式取极限得 \(L=L(1-L)\)，从而 \(L=0\)。此外，
+\[
+\frac1{x_{n+1}}-\frac1{x_n}=\frac1{x_n(1-x_n)}-\frac1{x_n}=\frac1{1-x_n}\longrightarrow 1.
+\]
+由第(1)问应用于 \(b_n=1/x_n\)，得 \(b_n/n\to1\)。因此
+\[
+nx_n=\frac{1}{b_n/n}\longrightarrow1,
+\]
+即证。
+
+\item[第 4 题] 令 \(y=\ln(1+x)\)，则当 \(x\to0\) 时，\(y=x-\frac{x^2}{2}+O(x^3)\)，故 \(x-y=\frac{x^2}{2}+O(x^3)\)、\(x+y=2x+O(x^2)\)，从而 \(x^2-y^2=x^3+O(x^4)\)。
+
+记 \(A=f''(0)\)。由 \(f'(0)=0\) 及 \(f''(0)\) 存在，\(f'(u)=Au+u\eta(u)\)，其中 \(\eta(u)\to0\)（\(u\to0\)）。因此
+\[
+f(x)-f(y)=\int_y^x f'(u)\,du=\frac{A}{2}(x^2-y^2)+\int_y^x u\eta(u)\,du.
+\]
+在 \(x,y\) 之间有 \(|u|=O(|x|)\)，且 \(|x-y|=O(x^2)\)，所以
+\[
+\left|\int_y^x u\eta(u)\,du\right|\le \sup_{u\text{ 在 }x,y\text{ 之间}}|\eta(u)|\,O(|x|)O(x^2)=o(|x|^3).
+\]
+于是 \(f(x)-f(\ln(1+x))=\frac{A}{2}x^3+o(|x|^3)\)，所求极限为 \(\boxed{\frac{f''(0)}{2}}\)。
+
+\item[第 5 题] 将级数拆成两部分。对有限部分和可直接拆分，且两部分分别收敛，因此原级数的和等于两部分级数和的和。
+
+先用裂项求第二部分：
+\[\frac{1}{k(k+1)}=\frac1k-\frac1{k+1},\qquad \sum_{k=1}^{\infty}\frac{1}{k(k+1)}=1.\]
+
+在 \(|x|<1\) 时用反正切的麦克劳林展开。该级数在 \(x=1\) 处由交错级数判别法收敛，故由 Abel 定理，
+\[\arctan 1=\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}=\frac{\pi}{4},\]
+故
+\[\sum_{k=1}^{\infty}\frac{(-1)^k}{2k+1}=\frac{\pi}{4}-1.\]
+
+因此原级数的和为
+\[\left(\frac{\pi}{4}-1\right)+1=\boxed{\frac{\pi}{4}}.\]
+
+\item[第 6 题] 将第二型曲面积分视为向量场的通量。题目中的“右侧”取法向量的 \(y\) 分量为正。对第一种版本，令 \(\mathbf F=(P,Q,R)=(y+z,(x^2+z^2)y,x+y)\)，则 \(\operatorname{div}\mathbf F=P_x+Q_y+R_z=x^2+z^2\)。用圆盘 \(D:\ y=0,\ x^2+z^2\le 4\) 补成闭曲面；其外法向量为 \((0,-1,0)\)，补面通量为 \(-\iint_D Q\,dA=0\)，因为 \(Q=0\) 于 \(D\)。由高斯公式，所求通量为 \(\iiint_\Omega(x^2+z^2)\,dV\)，其中 \(\Omega=\{(x,y,z):x^2+z^2\le4,\ 0\le y\le4-x^2-z^2\}\)。取 \(x=r\cos\theta,\ z=r\sin\theta\)，得
+\[
+\begin{aligned}
+\iint_S \mathbf F\cdot d\mathbf S
+&=\int_0^{2\pi}\int_0^2\int_0^{4-r^2}r^2\,r\,dy\,dr\,d\theta\\
+&=2\pi\int_0^2r^3(4-r^2)\,dr
+=2\pi\left[r^4-\frac{r^6}{6}\right]_0^2
+=\frac{32\pi}{3}.
+\end{aligned}
+\]
+对另一种版本，取 \(\mathbf F_1=(yz,(x^2+z^2)y,xy)\)，同样有 \(\operatorname{div}\mathbf F_1=x^2+z^2\)，且补面 \(D\) 上的通量也为零。因此两种版本的积分值均为 \(\boxed{32\pi/3}\)。
+
+\item[第 7 题] \textbf{康托尔闭区间套定理：}设 \(I_n=[a_n,b_n]\)（\(n=1,2,\ldots\)）是一列非空闭区间，且 \(I_1\supset I_2\supset\cdots\supset I_n\supset I_{n+1}\supset\cdots\)。则 \(\bigcap_{n=1}^{\infty}I_n\neq\varnothing\)。若另外有 \(b_n-a_n\to0\)，则这个公共点唯一。
+
+\textbf{证明：}由区间的包含关系，\(a_n\le a_{n+1}\) 且 \(b_{n+1}\le b_n\)。因此 \(\{a_n\}\) 单调递增且以 \(b_1\) 为上界。令
+\[
+\alpha=\sup\{a_n:n\ge1\}.
+\]
+对任意固定的 \(n\)，若 \(m\ge n\)，则 \(a_m\in I_m\subseteq I_n\)，所以 \(a_m\le b_n\)；若 \(m<n\)，则 \(a_m\le a_n\le b_n\)。故所有 \(a_m\le b_n\)，从而 \(\alpha\le b_n\)。又 \(a_n\le\alpha\)，故 \(a_n\le\alpha\le b_n\)，即 \(\alpha\in I_n\)。这对每个 \(n\) 都成立，因此 \(\alpha\in\bigcap_{n=1}^{\infty}I_n\)，公共点存在。
+
+若 \(b_n-a_n\to0\)，设 \(\xi,\eta\) 都属于所有 \(I_n\)，则对每个 \(n\)，\(|\xi-\eta|\le b_n-a_n\)。令 \(n\to\infty\)，得 \(|\xi-\eta|=0\)，故 \(\xi=\eta\)，公共点唯一。
+
+\item[第 8 题] 先证充分性。若 \(\varphi(0,0)=0\)，由 \(\varphi\) 在 \((0,0)\) 处连续，得当 \((x,y)\to(0,0)\) 时 \(\varphi(x,y)=o(1)\)。又
+\[
+|x-y|\le |x|+|y|\le \sqrt{2}\sqrt{x^2+y^2},
+\]
+故
+\[
+|f(x,y)|\le \sqrt{2}\sqrt{x^2+y^2}|\varphi(x,y)|=o\!\left(\sqrt{x^2+y^2}\right).
+\]
+而 \(f(0,0)=0\)，因此
+\[
+f(x,y)-f(0,0)=o\!\left(\sqrt{x^2+y^2}\right),
+\]
+即 \(f\) 在 \((0,0)\) 处可微，且微分为零。
+
+再证必要性。若 \(f\) 在 \((0,0)\) 处可微，则其关于 \(x\) 的偏导数存在。沿 \(y=0\) 考察差商：
+\[
+\frac{f(h,0)-f(0,0)}{h}=\frac{|h|\varphi(h,0)}{h}.
+\]
+由连续性，当 \(h\to0^+\) 时该差商趋于 \(\varphi(0,0)\)，当 \(h\to0^-\) 时趋于 \(-\varphi(0,0)\)。偏导数存在要求两侧极限相等，故 \(\varphi(0,0)=-\varphi(0,0)\)，从而 \(\varphi(0,0)=0\)。综上，所述条件为充分必要条件。
+
+\item[第 9 题] 先讨论连续性。设 \(x_0\in[0,1]\) 是无理数。任取 \(\varepsilon>0\)，取整数 \(N\ge2\) 使得 \(1/N<\varepsilon\)。在 \([0,1]\) 中，既约分母 \(q<N\) 的有理点只有有限个（包括端点 \(0,1\)）；记这些点为集合 \(F\)。由于 \(x_0\notin F\)，可取 \(\delta>0\)，使得 \((x_0-\delta,x_0+\delta)\cap[0,1]\) 不含 \(F\)。于是当 \(|x-x_0|<\delta\) 时，若 \(x\) 为无理数，则 \(R(x)=0\)；若 \(x\) 为有理数，其既约分母必有 \(q\ge N\)，故 \(|R(x)-R(x_0)|=R(x)\le1/N<\varepsilon\)。因此 \(R\) 在每个无理点连续。
+
+若 \(x_0\in[0,1]\) 为有理点，则 \(R(x_0)>0\)。任意相对邻域内都有无理数，且这些点上的函数值为 \(0\)，故 \(R\) 在每个有理点不连续，包括 \(0,1\)。
+
+再证可积性。任意非退化小区间内都有无理数，故该区间上 \(\inf R=0\)，任意分割的下和均为 \(0\)。
+
+证明上积分为 \(0\)。任取 \(\varepsilon>0\)，取 \(N\ge2\) 使得 \(1/N<\varepsilon/2\)，并令 \(F\) 为分母 \(q<N\) 的有理点与端点 \(0,1\) 组成的有限集合。可在每个 \(F\) 中的点周围选取两两不交的相对开区间，使其总长度小于 \(\varepsilon/2\)，并使区间边界（除定义域端点外）为无理数。将这些区间的边界加入分割。落在这些区间内的分割小区间，其上确界至多为 \(1\)，总贡献小于 \(\varepsilon/2\)。其余小区间不含 \(F\)，且边界值不超过 \(1/N\)；其中有理点的既约分母均至少为 \(N\)，无理点函数值为 \(0\)。这些小区间总长度不超过 \(1\)，故其上和贡献至多为 \(1/N<\varepsilon/2\)。因此存在分割使上和小于 \(\varepsilon\)。上下积分均为 \(0\)，所以 \(R\) 在 \([0,1]\) 上黎曼可积，且 \(\int_0^1R(x)\,dx=0\)。
+
+\item[第 10 题] 对任意有界的 \(\alpha\) 区间，\(\left|\frac{\partial}{\partial\alpha}(e^{-x^2}\cos(2\alpha x))\right|\le 2xe^{-x^2}\)，且 \(\int_0^{+\infty}2xe^{-x^2}\,dx<\infty\)，故可在积分号下求导：\[g'(\alpha)=-2\int_0^{+\infty}xe^{-x^2}\sin(2\alpha x)\,dx.\]令 \(I(\alpha)=\int_0^{+\infty}xe^{-x^2}\sin(2\alpha x)\,dx\)。由 \(d(e^{-x^2})=-2xe^{-x^2}\,dx\)，分部积分得\[\begin{aligned}I(\alpha)&=-\frac12\int_0^{+\infty}\sin(2\alpha x)\,d(e^{-x^2})\\&=-\frac12[\sin(2\alpha x)e^{-x^2}]_0^{+\infty}+\alpha\int_0^{+\infty}e^{-x^2}\cos(2\alpha x)\,dx\\&=\alpha g(\alpha),\end{aligned}\]其中边界项为零。因此 \(g'(\alpha)=-2\alpha g(\alpha)\)，从而 \((e^{\alpha^2}g(\alpha))'=0\)。利用 \(g(0)=\frac{\sqrt\pi}{2}\)，得到\[g(\alpha)=\frac{\sqrt\pi}{2}e^{-\alpha^2}.\]
+\end{description}
+\end{document}

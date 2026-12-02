@@ -1,0 +1,150 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2026 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $f(x)=\begin{vmatrix}x&0&0&0&9\\-1&x&0&0&33\\0&-1&x&0&19\\0&0&-1&x&12\\0&0&0&-1&x+6\end{vmatrix}$，将 $f(x)$ 在有理数域 $\mathbb{Q}$ 上分解为不可约多项式的乘积。
+
+\item[第 2 题] 设 $f_k(x)=1+x+\cdots+x^{k-1}$，求 $D_n=|f_i(j)|=\begin{vmatrix}f_1(1)&f_1(2)&\cdots&f_1(n)\\f_2(1)&f_2(2)&\cdots&f_2(n)\\\vdots&\vdots&&\vdots\\f_n(1)&f_n(2)&\cdots&f_n(n)\end{vmatrix}$。
+
+\item[第 3 题] 给定有理数域上的线性方程组 $\begin{cases}x_1+x_2+x_3+x_4=0,\\x_2+2x_3+2x_4=1,\\-x_2+\lambda x_3-2x_4=\mu,\\3x_1+2x_2+x_3+(\lambda+3)x_4=-1.\end{cases}$ (1) $\lambda,\mu\in\mathbb{Q}$ 取何值时，线性方程组无解？(2) $\lambda,\mu\in\mathbb{Q}$ 取何值时，线性方程组有唯一解？并求其解。(3) $\lambda,\mu\in\mathbb{Q}$ 取何值时，线性方程组有无穷多解？并求其所有解。
+
+\item[第 4 题] 在复数域上有 $n$ 阶矩阵 $A=\begin{pmatrix}0&-1&0&\cdots&0\\0&0&-1&\cdots&0\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&-1\\-1&0&0&\cdots&0\end{pmatrix}$。求出 $A$ 的所有复特征值以及其对应的特征子空间。
+
+\item[第 5 题] $E_n$ 是单位矩阵，$\alpha,\beta\in\mathbb{R}^n$ 是列向量，证明：$E_n+\alpha\beta^T$ 可逆的充要条件是 $1+\beta^T\alpha\ne0$，并求 $E_n+\alpha\beta^T$ 的逆。
+
+\item[第 6 题] 证明：$A$ 的行向量组可以由 $B$ 的行向量组线性表出的充要条件是 $BX=0$ 的解都是 $AX=0$ 的解。
+
+\item[第 7 题] 已知 $P$ 是 $m\times s$ 矩阵，$Q$ 是 $t\times n$ 矩阵，$A$ 是 $s\times t$ 矩阵，证明：$r(PAQ)\ge r(PA)+r(AQ)-r(A)$。
+
+\item[第 8 题] $A$ 为 $n$ 阶实对称矩阵，$p$ 为正整数，$f(X)=X^TAX$，其中 $X=(x_1,x_2,\cdots,x_n)^T$。证明：$A$ 的正惯性指数大于等于 $p$ 的充要条件是存在 $\mathbb{R}^n$ 的 $p$ 维子空间 $W$，使得 $f(X)>0$，$\forall X\in W$ 且 $X\ne0$。
+
+\item[第 9 题] 在欧氏空间中 $\mathbb{R}^n$，定义标准内积 $(X,Y)=x_1y_1+x_2y_2+\cdots+x_ny_n$。其中 $X=(x_1,x_2,\cdots,x_n)^T$，$Y=(y_1,y_2,\cdots,y_n)^T$，$\alpha_1,\alpha_2,\cdots,\alpha_m$ 和 $\beta_1,\beta_2,\cdots,\beta_m$ 是 $\mathbb{R}^n$ 中的向量组。证明：$\langle\alpha_i,\alpha_j\rangle=\langle\beta_i,\beta_j\rangle$，$1\le i,j\le m$ 的充要条件是存在正交变换 $\mathcal{A}$，使得 $\mathcal{A}(\alpha_i)=\beta_i$，$1\le i\le m$。
+
+\item[第 10 题] 设 $M_n(\mathbb{C})$ 复数域 $\mathbb{C}$ 上所有 $n$ 阶矩阵对通常矩阵加法和数乘运算构成的线性空间，定义 $M_n(\mathbb{C})$ 上的线性变换 $\varphi_A(X)=AXA$，其中 $A\in M_n(\mathbb{C})$。证明：若 $A$ 可相似对角化，则存在 $M_n(\mathbb{C})$ 的一组基，使得 $\varphi_A$ 在这组基下的矩阵也为对角矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 沿矩阵最后一列展开，其各元素对应的代数余子式依次为 $1,x,x^2,x^3,x^4$。因此
+\[
+f(x)=9+33x+19x^2+12x^3+(x+6)x^4=x^5+6x^4+12x^3+19x^2+33x+9.
+\]
+因式分解得
+\[
+f(x)=(x+3)^2(x^3+3x+1).
+\]
+三次多项式 $x^3+3x+1$ 若在 $\mathbb{Q}[x]$ 上可约，必有有理根。由有理根定理，其有理根只能是 $1$ 或 $-1$；而 $1^3+3\cdot1+1=5\ne0$，$(-1)^3+3\cdot(-1)+1=-3\ne0$。所以该三次多项式在 $\mathbb{Q}[x]$ 上不可约，所求分解为 $\boxed{(x+3)^2(x^3+3x+1)}$。
+
+\item[第 2 题] 从第 $n$ 行开始，依次作行变换 $R_i\leftarrow R_i-R_{i-1}$（$i=n,n-1,\ldots,2$）。这些变换不改变行列式。因为 $f_i(x)-f_{i-1}(x)=x^{i-1}$，变换后第1行为 $(1,1,\ldots,1)$，第 $i$ 行为 $(1^{i-1},2^{i-1},\ldots,n^{i-1})$。因此所得矩阵是节点 $1,2,\ldots,n$ 的 Vandermonde 矩阵，故
+\[D_n=\prod_{1\le i<j\le n}(j-i)=\prod_{k=1}^{n-1}k!.\]
+
+\item[第 3 题] 由前两式得 $x_2=1-2x_3-2x_4$、$x_1=-1+x_3+x_4$。代入第三、四式，分别得到
+\[
+(\lambda+2)x_3=\mu+1,\qquad (\lambda+2)x_4=0.
+\]
+
+(1) 当 $\lambda=-2$ 时，第一式要求 $\mu=-1$；因此无解当且仅当 $\lambda=-2,\ \mu\ne-1$。
+
+
+(2) 当且仅当 $\lambda\ne-2$ 时有唯一解。此时
+\[
+x_3=\frac{\mu+1}{\lambda+2},\quad x_4=0,\quad x_2=\frac{\lambda-2\mu}{\lambda+2},\quad x_1=\frac{-\lambda+\mu-1}{\lambda+2}.
+\]
+故唯一解为
+\[
+(x_1,x_2,x_3,x_4)^T=\left(\frac{-\lambda+\mu-1}{\lambda+2},\frac{\lambda-2\mu}{\lambda+2},\frac{\mu+1}{\lambda+2},0\right)^T.
+\]
+
+
+(3) 当且仅当 $\lambda=-2,\ \mu=-1$ 时有无穷多解。令 $x_3=s,\ x_4=t$，其中 $s,t\in\mathbb Q$，则
+\[
+(x_1,x_2,x_3,x_4)^T=(s+t-1,\ 1-2s-2t,\ s,\ t)^T,\qquad s,t\in\mathbb Q.
+\]
+
+\item[第 4 题] 设 $\omega^n=1$，令 $v_\omega=(1,\omega,\omega^2,\ldots,\omega^{n-1})^T$。则
+\[
+Av_\omega=(-\omega,-\omega^2,\ldots,-\omega^{n-1},-1)^T=-\omega v_\omega,
+\]
+其中最后一个分量相等是因为 $\omega^n=1$。因此 $-\omega$ 是特征值，$v_\omega$ 是对应的特征向量。
+
+反过来，设 $Av=\lambda v$，其中 $v=(v_1,\ldots,v_n)^T\ne0$。前 $n-1$ 行给出 $v_{i+1}=-\lambda v_i$，故 $v_i=(-\lambda)^{i-1}v_1$。若 $v_1=0$，则递推关系推出 $v=0$，矛盾，因此 $v_1\ne0$。最后一行于是给出
+\[
+-v_1=\lambda v_n=\lambda(-\lambda)^{n-1}v_1=-(-\lambda)^n v_1,
+\]
+所以 $(-\lambda)^n=1$。故所有复特征值为
+\[
+\lambda_k=-\omega_k,\qquad \omega_k=e^{2\pi i k/n},\quad k=0,1,\ldots,n-1.
+\]
+这些特征值互不相同，且对应的特征子空间为
+\[
+V_{\lambda_k}=\operatorname{span}\{(1,\omega_k,\omega_k^2,\ldots,\omega_k^{n-1})^T\},\qquad k=0,1,\ldots,n-1.
+\]
+
+\item[第 5 题] 记 $s=\beta^T\alpha$，并令 $A=E_n+\alpha\beta^T$。若 $1+s=0$，则 $s=-1$，因而 $\alpha\ne0$；此时 $A\alpha=\alpha+\alpha(\beta^T\alpha)=(1+s)\alpha=0$，故 $A$ 不可逆。因此 $A$ 可逆必有 $1+\beta^T\alpha\ne0$。
+
+反之，若 $1+s\ne0$，令 $C=E_n-\frac{\alpha\beta^T}{1+s}$。设 $U=\alpha\beta^T$，则 $U^2=sU$，所以
+\[
+AC=(E_n+U)\left(E_n-\frac{U}{1+s}\right)
+=E_n+\left(1-\frac{1}{1+s}-\frac{s}{1+s}\right)U
+=E_n.
+\]
+由于 $A$ 与 $C$ 都是 $U$ 的多项式，它们可交换，故 $CA=E_n$ 也成立。因此 $A$ 可逆，且
+\[
+(E_n+\alpha\beta^T)^{-1}=E_n-\frac{\alpha\beta^T}{1+\beta^T\alpha}.
+\]
+
+\item[第 6 题] 设 $A,B$ 有相同的列数 $n$，记 $N_B=\{x\in\mathbb{F}^n:Bx=0\}$。矩阵 $B$ 的行空间满足
+\[
+\mathcal{R}(B)=\{u\in\mathbb{F}^{1\times n}:ux=0\text{ 对所有 }x\in N_B\}.
+\]
+若 $A$ 的每个行向量都可由 $B$ 的行向量线性表出，则对任意满足 $Bx=0$ 的 $x$，$B$ 的每一行与 $x$ 的乘积均为零，故 $A$ 的每一行与 $x$ 的乘积也为零，即 $Ax=0$。
+
+反之，若 $Bx=0$ 的解都是 $Ax=0$ 的解，则 $N_B\subseteq N_A$。对 $A$ 的任一行向量 $a$，任取 $x\in N_B$，便有 $Ax=0$，从而 $ax=0$。因此 $a\in\mathcal{R}(B)$，即 $A$ 的每个行向量都可由 $B$ 的行向量线性表出。故两条件等价。
+
+\item[第 7 题] 把矩阵看作线性映射。令 $E=\operatorname{Im}A$，则 $\dim E=r(A)$，且 $P(E)=\operatorname{Im}(PA)$，故 $\dim P(E)=r(PA)$。令 $U=\operatorname{Im}(AQ)$，则 $U\subseteq E$ 且 $\dim U=r(AQ)$。因此 $P(U)=\operatorname{Im}(PAQ)$，从而 $r(PAQ)=\dim P(U)$。
+
+限制映射 $P|_E:E\to P(E)$ 的核维数为 $r(A)-r(PA)$。于是
+\[
+\dim\ker(P|_U)=\dim\bigl(U\cap\ker(P|_E)\bigr)\le r(A)-r(PA).
+\]
+由秩-零化度定理，
+\[
+r(PAQ)=\dim P(U)=\dim U-\dim\ker(P|_U)\ge r(AQ)-r(A)+r(PA).
+\]
+故 $r(PAQ)\ge r(PA)+r(AQ)-r(A)$。
+
+\item[第 8 题] 设 $A$ 的正惯性指数为 $r$。由实对称矩阵的合同标准形，存在可逆矩阵 $P$，使得 $P^TAP=\operatorname{diag}(I_r,-I_s,0_t)$，其中 $r+s+t=n$。令 $X=PZ$，则 $f(X)=z_1^2+\cdots+z_r^2-z_{r+1}^2-\cdots-z_{r+s}^2$。
+
+若 $r\ge p$，取 $W=\{PZ:z_{p+1}=\cdots=z_n=0\}$。由于 $P$ 可逆，$W$ 是 $p$ 维子空间；对其中任意非零向量 $X=PZ$，有 $f(X)=z_1^2+\cdots+z_p^2>0$。
+
+反之，若存在这样的 $p$ 维子空间 $W$，但 $r<p$，令 $N=\{PZ:z_1=\cdots=z_r=0\}$。则 $\dim N=n-r$，且对每个 $X\in N$ 都有 $f(X)\le 0$。由维数公式，$\dim(W\cap N)\ge p+(n-r)-n=p-r>0$，故 $W\cap N$ 含有非零向量。这与 $W$ 上每个非零向量都满足 $f(X)>0$ 矛盾。因此 $r\ge p$。两方向均成立，命题得证。
+
+\item[第 9 题] 必要性：若存在正交变换 $\mathcal{A}$ 满足 $\mathcal{A}(\alpha_i)=\beta_i$，则正交变换保持内积，故对任意 $i,j$，$\langle\beta_i,\beta_j\rangle=\langle\mathcal{A}(\alpha_i),\mathcal{A}(\alpha_j)\rangle=\langle\alpha_i,\alpha_j\rangle$。
+
+充分性：设对所有 $1\le i,j\le m$，$\langle\alpha_i,\alpha_j\rangle=\langle\beta_i,\beta_j\rangle$。令 $U=\operatorname{span}\{\alpha_1,\ldots,\alpha_m\}$、$V=\operatorname{span}\{\beta_1,\ldots,\beta_m\}$，定义 $T:U\to V$ 为 $T(\sum_{i=1}^m c_i\alpha_i)=\sum_{i=1}^m c_i\beta_i$。若 $\sum_i c_i\alpha_i=0$，则
+$\left\|\sum_i c_i\beta_i\right\|^2=\sum_{i,j}c_ic_j\langle\beta_i,\beta_j\rangle=\sum_{i,j}c_ic_j\langle\alpha_i,\alpha_j\rangle=\left\|\sum_i c_i\alpha_i\right\|^2=0$。
+因此 $\sum_i c_i\beta_i=0$，从而 $T$ 良定义。对 $u=\sum_i c_i\alpha_i$、$v=\sum_j d_j\alpha_j$，有
+$\langle Tu,Tv\rangle=\sum_{i,j}c_id_j\langle\beta_i,\beta_j\rangle=\sum_{i,j}c_id_j\langle\alpha_i,\alpha_j\rangle=\langle u,v\rangle$。
+故 $T$ 保内积，且其像为 $V$。
+
+取 $U$ 的一组标准正交基 $e_1,\ldots,e_r$，则 $Te_1,\ldots,Te_r$ 是 $V$ 的标准正交基。分别将这两组基扩充为 $\mathbb{R}^n$ 的标准正交基 $e_1,\ldots,e_n$ 与 $Te_1,\ldots,Te_r,f_{r+1},\ldots,f_n$。定义线性变换 $\mathcal{A}$ 使 $\mathcal{A}e_i=Te_i$（$1\le i\le r$），$\mathcal{A}e_i=f_i$（$r<i\le n$）。它将一组标准正交基映为另一组标准正交基，因而是正交变换。又因 $\alpha_i\in U$，有 $\mathcal{A}(\alpha_i)=T(\alpha_i)=\beta_i$。充分性得证。
+
+\item[第 10 题] 由于 $A$ 可相似对角化，存在可逆矩阵 $P$ 和对角矩阵 $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，使得 $A=PDP^{-1}$。令 $E_{ij}$ 为第 $(i,j)$ 个标准矩阵，并定义 $F_{ij}=PE_{ij}P^{-1}$。相似变换 $X\mapsto PXP^{-1}$ 是 $M_n(\mathbb{C})$ 上的可逆线性变换，因此 $\{F_{ij}:1\le i,j\le n\}$ 是一组基。对任意 $i,j$，有
+\[
+\varphi_A(F_{ij})=AF_{ij}A=PDE_{ij}DP^{-1}=\lambda_i\lambda_j PE_{ij}P^{-1}=\lambda_i\lambda_j F_{ij},
+\]
+其中 $DE_{ij}D=\lambda_i\lambda_jE_{ij}$。所以这组基中的每个向量都是 $\varphi_A$ 的特征向量，故 $\varphi_A$ 在该基下的矩阵为对角矩阵。
+\end{description}
+\end{document}

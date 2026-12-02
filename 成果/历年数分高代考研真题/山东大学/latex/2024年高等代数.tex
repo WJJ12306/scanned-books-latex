@@ -1,0 +1,99 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2024 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）考虑齐次线性方程组：\[\begin{cases}ax_1+bx_2+bx_3+\cdots+bx_n=0,\\ bx_1+ax_2+bx_3+\cdots+bx_n=0,\\ \cdots\\ bx_1+bx_2+bx_3+\cdots+ax_n=0.\end{cases}\] 其中 $a\ne0$，$b\ne0$，$n\ge2$。试讨论 $a,b$ 取何值时，方程组仅有零解？有无穷多解？并在有无穷多解时，用基础解系给出其通解。
+
+\item[第 2 题] （15 分）设 $A,B,C$ 分别为 $m\times n$、$n\times t$、$s\times m$ 阶矩阵。(1) 若矩阵 $A$ 的秩 $r(A)=r$，证明：存在可逆阵 $P,Q$，使得 $PA$ 的后 $m-r$ 行全为零，$AQ$ 的后 $n-r$ 列全为零。(2) 利用 (1) 证明：若 $r(A)=n$，则 $r(AB)=r(B)$；若 $r(A)=m$，则 $r(CA)=r(C)$。
+
+\item[第 3 题] （10 分）设 $A$ 为 $n$ 阶正定矩阵，$\alpha$ 为 $n$ 维实的列向量，证明：$A^{-1}$ 与 $A+\alpha\alpha^T$ 均为正定矩阵，其中 $A^{-1}$ 为 $A$ 的逆矩阵，$\alpha^T$ 为 $\alpha$ 的转置。
+
+\item[第 4 题] （15 分）设 $A=\begin{pmatrix}0&b&-c\\-b&0&a\\c&-a&0\end{pmatrix}$ 为实矩阵，令 $B=A^2+qA+E$，其中 $q=a^2+b^2+c^2$，$E$ 为三阶单位阵。试问：当且仅当 $q$ 为何值时，矩阵 $B$ 是正交矩阵？
+
+\item[第 5 题] （15 分）设 $A,B$ 为 $3$ 阶复方阵，且都只有一个特征值 $\lambda_0$。证明：$A$ 与 $B$ 相似的充要条件是 $\dim(V_{\lambda_0}(A))=\dim(V_{\lambda_0}(B))$。
+
+\item[第 6 题] （20 分）设 $V$ 是 $n$ 维欧氏空间，$W_1,W_2$ 是 $V$ 的子空间，且 $\dim W_1=s<\dim W_2=t$。证明：(1) 存在 $\beta\in W_2$，$\beta\ne0$，而 $(\beta,W_1)=0$，且 $\dim(W_1^\perp\cap W_2)\ge t-s$。(2) $\dim(W_1+W_2^\perp)\le n-t+s$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $J$ 为所有元素均为 $1$ 的 $n$ 阶矩阵，则系数矩阵 $M=(a-b)I+bJ$。令 $\mathbf{1}=(1,\ldots,1)^T$，并令 $U=\{x\in\mathbb{R}^n:\sum_{i=1}^n x_i=0\}$。因为 $J\mathbf{1}=n\mathbf{1}$，且对任意 $x\in U$ 有 $Jx=0$，所以 $M$ 在 $\operatorname{span}\{\mathbf{1}\}$ 上的特征值为 $a+(n-1)b$，在 $U$ 上的特征值为 $a-b$（重数 $n-1$）。故 $\det M=(a-b)^{n-1}(a+(n-1)b)$。
+
+因此，方程组仅有零解当且仅当 $a\ne b$ 且 $a\ne -(n-1)b$。
+
+若 $a=b$，则 $M=bJ$。由 $b\ne0$，方程组等价于 $x_1+\cdots+x_n=0$，其基础解系可取 $e_1-e_n,\ldots,e_{n-1}-e_n$，通解为 $x=\sum_{i=1}^{n-1}c_i(e_i-e_n)$，其中 $c_i\in\mathbb{R}$。
+
+若 $a=-(n-1)b$，记 $S=x_1+\cdots+x_n$。第 $i$ 个方程为 $bS+(a-b)x_i=0$；此时 $a-b=-nb$，故 $b(S-nx_i)=0$。由 $b\ne0$ 得 $x_i=S/n$ 对所有 $i$ 成立，故解空间为 $\operatorname{span}\{\mathbf{1}\}$，基础解系可取 $\mathbf{1}$，通解为 $x=c\mathbf{1}$，其中 $c\in\mathbb{R}$。
+
+由于 $b\ne0$ 且 $n\ge2$，上述两种奇异情形互不重合；方程组有无穷多解当且仅当 $a=b$ 或 $a=-(n-1)b$。
+
+\item[第 2 题] (1) 对 $A$ 作初等行变换，将一个极大线性无关行组置于前 $r$ 行。因为其余各行均可由这 $r$ 行线性表示，可再用初等行变换将后 $m-r$ 行化为零。因此存在可逆的 $m$ 阶矩阵 $P$，使 $PA$ 的后 $m-r$ 行全为零。类似地，对 $A$ 作初等列变换，将一个极大线性无关列组置于前 $r$ 列，并将其余列化为零。于是存在可逆的 $n$ 阶矩阵 $Q$，使 $AQ$ 的后 $n-r$ 列全为零。
+
+
+(2) 若 $r(A)=n$，由 (1) 的行变换结论并继续作行变换，可取可逆的 $m$ 阶矩阵 $P$，使
+\[
+PA=\begin{pmatrix}I_n\\0\end{pmatrix}.
+\]
+左乘可逆矩阵不改变秩，故
+\[
+r(AB)=r(PAB)=r\begin{pmatrix}I_n\\0\end{pmatrix}B
+=r\begin{pmatrix}B\\0\end{pmatrix}=r(B).
+\]
+若 $r(A)=m$，由 (1) 的列变换结论并继续作列变换，可取可逆的 $n$ 阶矩阵 $Q$，使 $AQ=(I_m\;0)$。右乘可逆矩阵不改变秩，故
+\[
+r(CA)=r(CAQ)=r\bigl(C(I_m\;0)\bigr)=r(C\;0)=r(C).
+\]
+
+\item[第 3 题] 由于 $A$ 正定，$A$ 可逆且对称，因此 $A^{-1}$ 也对称。任取非零实列向量 $x$，令 $y=A^{-1}x$，则 $y\ne 0$ 且 $x=Ay$。于是
+\[
+x^TA^{-1}x=(Ay)^TA^{-1}(Ay)=y^TA^TA^{-1}Ay=y^TAy>0.
+\]
+故 $A^{-1}$ 正定。
+
+又 $A+\alpha\alpha^T$ 对称。对任意非零实列向量 $x$，
+\[
+x^T(A+\alpha\alpha^T)x=x^TAx+(\alpha^Tx)^2>0,
+\]
+因为 $x^TAx>0$ 且 $(\alpha^Tx)^2\ge 0$。因此 $A+\alpha\alpha^T$ 正定。
+
+\item[第 4 题] 由 $A^T=-A$，可得 $B^T=E+A^2-qA$。又由 Cayley–Hamilton 定理，$A$ 的特征多项式为 $\lambda(\lambda^2+q)$，故 $A^3=-qA$、$A^4=-qA^2$。因此
+\[
+B^TB=(E+A^2-qA)(E+A^2+qA)
+=E+(2-q-q^2)A^2.
+\]
+若 $q=0$，则 $a=b=c=0$，所以 $A=0$、$B=E$，此时 $B$ 正交。若 $q>0$，则 $A^2\ne0$，故 $B^TB=E$ 当且仅当 $2-q-q^2=0$。结合 $q\ge0$，解得 $q=1$。因此，$B$ 为正交矩阵当且仅当 $q=0$ 或 $q=1$。
+
+\item[第 5 题] 由特征值条件，\(A\) 的特征多项式为 \((t-\lambda_0)^3\)。由 Cayley–Hamilton 定理，\(N_A=A-\lambda_0E\) 满足 \(N_A^3=0\)，故为幂零矩阵；同理，\(N_B=B-\lambda_0E\) 也为幂零矩阵。
+
+三阶幂零矩阵的 Jordan 标准形只有以下三种：\(J_1(0)\oplus J_1(0)\oplus J_1(0)\)、\(J_2(0)\oplus J_1(0)\) 和 \(J_3(0)\)。其核的维数依次为 \(3,2,1\)，因此 \(\dim\ker N\) 唯一确定三阶幂零矩阵的 Jordan 标准形。又
+\[
+\ker N_A=V_{\lambda_0}(A),\qquad \ker N_B=V_{\lambda_0}(B).
+\]
+所以，若 \(\dim V_{\lambda_0}(A)=\dim V_{\lambda_0}(B)\)，则 \(N_A,N_B\) 有相同的 Jordan 标准形，从而相似；于是 \(A=N_A+\lambda_0E\) 与 \(B=N_B+\lambda_0E\) 也相似。
+
+反之，若 \(A\) 与 \(B\) 相似，相似变换将 \(A\) 的 \(\lambda_0\)-特征空间同构地映到 \(B\) 的 \(\lambda_0\)-特征空间，故两者维数相等。因此
+\[
+A\sim B\quad\Longleftrightarrow\quad \dim V_{\lambda_0}(A)=\dim V_{\lambda_0}(B).
+\]
+
+\item[第 6 题] (1) 定义线性映射 $T:W_2\to W_1^*$，令 $T(\beta)(\alpha)=(\beta,\alpha)$，其中 $\alpha\in W_1$。其核为 $\ker T=W_2\cap W_1^\perp$，且 $\operatorname{rank}T\le \dim W_1=s$。由秩零度定理，
+\[\dim(W_1^\perp\cap W_2)=\dim\ker T=t-\operatorname{rank}T\ge t-s>0.\]
+因此该交集中存在非零向量 $\beta$；它满足 $\beta\in W_2$ 且 $(\beta,\alpha)=0$ 对每个 $\alpha\in W_1$ 成立，即 $(\beta,W_1)=0$。
+
+
+(2) 利用子空间维数公式及 $\dim W_2^\perp=n-t$，有
+\[\begin{aligned}\dim(W_1+W_2^\perp)&=\dim W_1+\dim W_2^\perp-\dim(W_1\cap W_2^\perp)\\&\le s+(n-t)=n-t+s.\end{aligned}\]
+\end{description}
+\end{document}

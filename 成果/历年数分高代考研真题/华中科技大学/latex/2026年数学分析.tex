@@ -1,0 +1,156 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2026 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（原题第6题；原题第12题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\(\displaystyle \lim_{n\to\infty}\sum_{k=1}^{n}\sin\frac{2k-1}{n^2}\)。
+
+\item[第 2 题] 求极限：\(\displaystyle \lim_{x\to0}\frac{\tan(\tan x)-\sin(\sin x)}{(2026^x-1)\ln(1+x^2)}\)。
+
+\item[第 3 题] 设 \(\theta\in(-1,1)\)，求 \(\displaystyle \int_0^{\pi/2}\ln\left(\frac{1+\theta\cos x}{1-\theta\cos x}\right)\frac{dx}{\cos x}\)。
+
+\item[第 4 题] 设 \(f(x)=\frac1{\sqrt{4\pi^2-x^2}}\) 在 \([-\pi,\pi]\) 上的傅里叶级数展开式为 \(f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)\)。求 \(\displaystyle\sum_{n=1}^{\infty}(a_n^2+b_n^2)\)。
+
+\item[第 5 题] 设点 \(A(0,0)\)，\(B(\pi,\pi^{2/3})\)，\(\Gamma\) 是由 \(A\) 沿 \(y=x^{2/3}\) 到 \(B\) 的曲线段，求 \(\displaystyle\int_\Gamma\frac{\cos y}{\sqrt{x^2+1}}\,dx-\ln\left(x+\sqrt{x^2+1}\right)\sin y\,dy\)。
+
+\item[第 7 题] 设 \(x_1=\frac{2025}{2026}\)，\(x_{n+1}=\sin x_n\)（\(n=1,2,\ldots\)）。(1) 证明：\(\lim_{n\to\infty}x_n=0\)。(2) 证明：存在正整数 \(m\)，使得存在 \(c\in\mathbb R\)，有 \(\lim_{n\to\infty}n^{1/m}x_n=c\)。
+
+\item[第 8 题] 设 \(\{a_n\},\{b_n\}\) 满足 \(\sum_{n=1}^{\infty}|a_{n+1}-a_n|\) 收敛，\(\lim_{n\to\infty}a_n=0\)，\(\{b_n\}\) 的部分和有界。证明：\(\sum_{n=1}^{\infty}a_nb_n\) 收敛。
+
+\item[第 9 题] 设 \(f(x)\) 一阶连续可导，且 \(f(0)=f'(0)=0\)，\(f''(0)\) 存在。证明：\(\displaystyle\lim_{x\to0}\frac{f(\tan x)-f(\sin x)}{x^3\ln(1+x)}=\frac12 f''(0)\)。
+
+\item[第 10 题] 设 \(f(x)\in C[a,b]\)，证明：\(\displaystyle\lim_{n\to\infty}\frac1n\ln\left(\int_a^b e^{-nf(x)}\,dx\right)=-\min_{x\in[a,b]}f(x)\)。
+
+\item[第 11 题] 证明：\(\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{n}\arctan x\) 在 \([0,1]\) 上一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(u_{n,k}=\frac{2k-1}{n^2}\)。则 \(0<u_{n,k}\le\frac{2n-1}{n^2}\to0\)，且 \(\sum_{k=1}^n u_{n,k}=\frac{1}{n^2}\sum_{k=1}^n(2k-1)=1\)。由 \(0\le u-\sin u\le\frac{u^3}{6}\)（\(u\ge0\)），有
+\[
+0\le 1-\sum_{k=1}^n\sin u_{n,k}\le\frac16\sum_{k=1}^n u_{n,k}^3\le\frac16\left(\frac{2n-1}{n^2}\right)^2\sum_{k=1}^n u_{n,k}\to0.
+\]
+故所求极限为 \(\boxed{1}\)。
+
+\item[第 2 题] 由泰勒展开，\(\tan t=t+\frac{t^3}{3}+O(t^5)\)、\(\sin t=t-\frac{t^3}{6}+O(t^5)\)。因此 \(\tan(\tan x)=x+\frac{2x^3}{3}+O(x^5)\)，\(\sin(\sin x)=x-\frac{x^3}{3}+O(x^5)\)，从而分子为 \(x^3+O(x^5)\)。另一方面，\(2026^x-1=x\ln2026+O(x^2)\)，且 \(\ln(1+x^2)=x^2+O(x^4)\)，故分母为 \(x^3\ln2026+O(x^4)\)。于是原极限为 \(\displaystyle\frac{1}{\ln2026}\)。
+
+\item[第 3 题] 设 \(F(\theta)=\int_0^{\pi/2}\ln\left(\frac{1+\theta\cos x}{1-\theta\cos x}\right)\frac{dx}{\cos x}\)。在任意 \(|\theta|\le r<1\) 上，对参数求导后的被积函数为 \(\frac{2}{1-\theta^2\cos^2x}\)，有一致有界控制，故可在积分号下求导：
+\[F'(\theta)=2\int_0^{\pi/2}\frac{dx}{1-\theta^2\cos^2x}.\]
+令 \(t=\tan x\)，则
+\[\int_0^{\pi/2}\frac{dx}{1-\theta^2\cos^2x}=\int_0^{\infty}\frac{dt}{t^2+1-\theta^2}=\frac{\pi}{2\sqrt{1-\theta^2}},\]
+所以 \(F'(\theta)=\frac{\pi}{\sqrt{1-\theta^2}}\)。又 \(F(0)=0\)，因此
+\[F(\theta)=\int_0^\theta\frac{\pi\,dt}{\sqrt{1-t^2}}=\pi\arcsin\theta.\]
+所求积分为 \(\boxed{\pi\arcsin\theta}\)。
+
+\item[第 4 题] 由于 \(f\) 为偶函数，\(b_n=0\)（\(n\ge1\)）。由 Parseval 等式，
+\[
+\frac1\pi\int_{-\pi}^{\pi}f(x)^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2).
+\]
+先计算
+\[
+a_0=\frac1\pi\int_{-\pi}^{\pi}\frac{dx}{\sqrt{4\pi^2-x^2}}
+=\frac1\pi\left[\arcsin\frac{x}{2\pi}\right]_{-\pi}^{\pi}=\frac13.
+\]
+又有
+\[
+\int_{-\pi}^{\pi}f(x)^2\,dx
+=\int_{-\pi}^{\pi}\frac{dx}{4\pi^2-x^2}
+=\left[\frac1{4\pi}\ln\frac{2\pi+x}{2\pi-x}\right]_{-\pi}^{\pi}
+=\frac{\ln 3}{2\pi}.
+\]
+因此
+\[
+\sum_{n=1}^{\infty}(a_n^2+b_n^2)
+=\frac1\pi\cdot\frac{\ln 3}{2\pi}-\frac12\left(\frac13\right)^2
+=\frac{\ln 3}{2\pi^2}-\frac1{18}.
+\]
+
+\item[第 5 题] 令 \(\Phi(x,y)=\ln\left(x+\sqrt{x^2+1}\right)\cos y\)。由于 \(\frac{d}{dx}\ln\left(x+\sqrt{x^2+1}\right)=\frac{1}{\sqrt{x^2+1}}\)，有
+\[
+d\Phi=\frac{\cos y}{\sqrt{x^2+1}}\,dx-\ln\left(x+\sqrt{x^2+1}\right)\sin y\,dy.
+\]
+故原积分为 \(\Phi(B)-\Phi(A)\)。其中 \(\Phi(A)=0\)，所以
+\[
+\int_\Gamma d\Phi=\ln\left(\pi+\sqrt{\pi^2+1}\right)\cos\left(\pi^{2/3}\right).
+\]
+
+\item[第 7 题] 由 \(0<x_1<1<\frac\pi2\)，且当 \(0<x_n<\frac\pi2\) 时有 \(0<\sin x_n<x_n<\frac\pi2\)，归纳可知 \(0<x_{n+1}<x_n<\frac\pi2\)。因此 \(\{x_n\}\) 单调递减且下有界，存在极限 \(L\ge0\)。递推式取极限得 \(L=\sin L\)。因 \(L\le x_1<\frac\pi2\)，而 \(\sin t<t\) 对 \(0<t<\frac\pi2\) 成立，故 \(L=0\)。
+
+当 \(t\to0\) 时，\(\sin t=t-\frac{t^3}{6}+O(t^5)\)，从而 \(\sin^2t=t^2-\frac{t^4}{3}+O(t^6)\)。于是
+\[
+\frac1{\sin^2t}-\frac1{t^2}
+=\frac{t^2-\sin^2t}{t^2\sin^2t}
+=\frac{\frac13t^4+O(t^6)}{t^4+O(t^6)}\longrightarrow\frac13.
+\]
+取 \(t=x_n\)，利用 \(x_n\to0\)，令 \(y_n=1/x_n^2\)，便有 \(y_{n+1}-y_n\to\frac13\)。由 Stolz–Cesàro 定理，\(y_n/n\to\frac13\)，即 \(1/(nx_n^2)\to\frac13\)，所以 \(nx_n^2\to3\)。又因 \(x_n>0\)，得 \(\sqrt n\,x_n\to\sqrt3\)。因此取 \(m=2\)、\(c=\sqrt3\) 即可。
+
+\item[第 8 题] 令 \(B_n=\sum_{k=1}^n b_k\)，并令 \(B_0=0\)。由部分和有界，存在 \(M>0\)，使得 \(|B_n|\le M\) 对所有 \(n\ge0\) 成立。对任意 \(1\le p\le q\)，Abel 变换给出
+\[
+\sum_{n=p}^q a_nb_n
+=a_qB_q-a_pB_{p-1}+\sum_{n=p}^{q-1}(a_n-a_{n+1})B_n.
+\]
+因此
+\[
+\left|\sum_{n=p}^q a_nb_n\right|
+\le M|a_q|+M|a_p|+M\sum_{n=p}^{q-1}|a_n-a_{n+1}|.
+\]
+给定 \(\varepsilon>0\)，由于 \(a_n\to0\)，可取 \(N_1\)，使得 \(n\ge N_1\) 时 \(M|a_n|<\varepsilon/3\)。又因 \(\sum_{n=1}^{\infty}|a_{n+1}-a_n|\) 收敛，可取 \(N_2\)，使得 \(M\sum_{n=N_2}^{\infty}|a_n-a_{n+1}|<\varepsilon/3\)。于是当 \(q\ge p\ge\max(N_1,N_2)\) 时，\(\left|\sum_{n=p}^q a_nb_n\right|<\varepsilon\)。由级数的柯西收敛准则，\(\sum_{n=1}^{\infty}a_nb_n\) 收敛。
+
+\item[第 9 题] 由 \(f''(0)\) 存在及 \(f'(0)=0\)，有
+\[
+f'(t)=f''(0)t+o(t)\qquad(t\to0).
+\]
+对充分小的非零 \(x\)，由拉格朗日中值定理，存在介于 \(\tan x\) 与 \(\sin x\) 之间的 \(\xi_x\)，使得
+\[
+f(\tan x)-f(\sin x)=f'(\xi_x)(\tan x-\sin x).
+\]
+因 \(\tan x\sim x\)、\(\sin x\sim x\)，且 \(\xi_x\) 介于二者之间，故 \(\xi_x/x\to1\)。于是
+\[
+f'(\xi_x)=f''(0)x+o(x).
+\]
+又
+\[
+\tan x-\sin x=\frac{x^3}{2}+O(x^5),\qquad x^3\ln(1+x)=x^4+O(x^5).
+\]
+因此分子为 \(\frac12 f''(0)x^4+o(x^4)\)，所求极限为 \(\boxed{\frac12 f''(0)}\)。
+
+\item[第 10 题] 令 \(m=\min_{x\in[a,b]}f(x)\)，并记 \(I_n=\int_a^b e^{-nf(x)}\,dx\)。由连续函数在闭区间上取到最小值，存在 \(x_0\in[a,b]\) 使得 \(f(x_0)=m\)。以下按通常约定 \(a<b\)。
+
+对任意 \(x\in[a,b]\)，有 \(f(x)\ge m\)，故 \(I_n\le (b-a)e^{-nm}\)。取对数并除以 \(n\)，得到
+\[
+\frac{1}{n}\ln I_n\le -m+\frac{\ln(b-a)}{n},
+\]
+因此该数列的上极限不超过 \(-m\)。
+
+再任取 \(\varepsilon>0\)。由 \(f\) 在 \(x_0\) 处连续，可取 \([a,b]\) 内一个长度为 \(\delta>0\) 的区间 \(E\)，使得对所有 \(x\in E\)，有 \(f(x)\le m+\varepsilon\)（即使 \(x_0\) 是端点，交集仍可取为正长度）。于是
+\[
+I_n\ge \int_E e^{-nf(x)}\,dx\ge \delta e^{-n(m+\varepsilon)}.
+\]
+取对数并除以 \(n\)，得
+\[
+\frac{1}{n}\ln I_n\ge -m-\varepsilon+\frac{\ln\delta}{n}.
+\]
+令 \(n\to\infty\)，再令 \(\varepsilon\to0^+\)，可知下极限不小于 \(-m\)。上下极限相等，故
+\[
+\lim_{n\to\infty}\frac1n\ln\left(\int_a^b e^{-nf(x)}\,dx\right)=-m=-\min_{x\in[a,b]}f(x).
+\]
+
+\item[第 11 题] 令 \(v_n(x)=\arctan x\sin nx\)。当 \(x=0\) 时，\(\sum_{k=1}^N v_k(0)=0\)。当 \(0<x\le 1\) 时，由正弦和公式，
+\[
+\left|\sum_{k=1}^N v_k(x)\right|=\arctan x\left|\frac{\sin(Nx/2)\sin((N+1)x/2)}{\sin(x/2)}\right|\le \frac{\arctan x}{\sin(x/2)}\le \pi,
+\]
+其中用了 \(\arctan x\le x\) 以及 \(\sin(x/2)\ge x/\pi\)。因此 \(\sum_{k=1}^N v_k(x)\) 关于 \(N\) 在 \([0,1]\) 上一致有界。又 \(1/n\) 单调递减并趋于零，故由一致 Dirichlet 判别法，\(\sum_{n=1}^{\infty}\frac1n v_n(x)=\sum_{n=1}^{\infty}\frac{\sin nx}{n}\arctan x\) 在 \([0,1]\) 上一致收敛。
+\end{description}
+\end{document}

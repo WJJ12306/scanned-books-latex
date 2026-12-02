@@ -1,0 +1,152 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 四川大学 2026 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：\((1)\ \displaystyle\lim_{n\to\infty}\left(\frac{1}{\ln(n+\pi)-\ln n}-\frac{n}{\pi}\right)\text{；}\quad (2)\ \displaystyle\lim_{x\to0^+}\frac{\int_0^{x^2}(x-t)(1-\cos\sqrt t)\,dt}{\int_0^x\tan^4t\sec t\,dt}\)。
+
+\item[第 2 题] 计算 \(I_n=\displaystyle\int_0^\pi\cos^n x\,dx\)。
+
+\item[第 3 题] 要做一个容积为 \(1\,\mathrm{m}^3\) 的无盖铝圆桶，什么样的尺寸才能使用料最省？
+
+\item[第 4 题] 计算 \(\displaystyle\int_L(x-y)\,dx+z^3\,dz\)，其中 \(L\) 是 \(x^2+y^2+z^2=1\) 与 \(z=c\ (|c|<1)\) 的交线，从 \(z\) 轴的正向往负向看去是逆时针方向。
+
+\item[第 5 题] 计算 \(\displaystyle\iint_\Sigma\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(x^2+y^2+z^2)^{3/2}}\)，其中 \(\Sigma:\ 1-\frac z3=\frac{(x-2)^2}{25}+\frac{(y-1)^2}{16},\ z\ge0\)，方向取上侧。
+
+\item[第 6 题] 求幂级数 \(\displaystyle\sum_{n=0}^{\infty}(-1)^n\frac{x^{n+3}}{(n+1)(n+3)}\) 的收敛域与和函数。
+
+\item[第 7 题] 判断反常积分 \(\displaystyle\int_1^{+\infty}x^3\sin(x^q)\,dx\ (q\ne0)\) 的敛散性，包括绝对收敛、条件收敛和发散。
+
+\item[第 8 题] 证明：方程 \(e^x=x^2+5x+1\) 的实根不超过 3 个。
+
+\item[第 9 题] 设 \(f:[0,+\infty)\to[0,+\infty)\) 连续，且 \(\displaystyle\lim_{x\to+\infty}f(x)\int_0^x f(t)\,dt=a\in(0,+\infty)\)。证明：\(\displaystyle\lim_{x\to+\infty}\sqrt{x}\,f(x)\) 存在且为正。
+
+\item[第 10 题] 设 \(f(x)\) 在 \([0,+\infty)\) 上一致连续，且对任意固定的 \(x\in[0,+\infty)\)，当自然数 \(n\to+\infty\) 时，有 \(f(x+n)\to0\)。证明：函数列 \(\{f(x+n)\}_{n=1}^{\infty}\) 在 \([0,1]\) 上一致收敛于 0。
+
+\item[第 11 题] 设 \(f(x,y)\) 在 \((x_0,y_0)\) 处可微，且 \(f(x_0,y_0)=0\)。\(g(x,y)\) 在 \((x_0,y_0)\) 处连续。证明：\(f(x,y)g(x,y)\) 在 \((x_0,y_0)\) 处可微，且 \(d(fg)(x_0,y_0)=g(x_0,y_0)\,df(x_0,y_0)\)。
+
+\item[第 12 题] 设 \(f(x)\) 为 \([0,1]\) 上非负且严格单调增加的连续函数。证明：对任意正整数 \(n\)，存在唯一的 \(x_n\in[0,1]\)，使得 \((f(x_n))^n=\displaystyle\int_0^1(f(x))^n\,dx\)，且 \(\displaystyle\lim_{n\to\infty}x_n=1\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 令 \(u=\pi/n\)，则 \(u\to0^+\)，且 \(\ln(n+\pi)-\ln n=\ln(1+u)\)。由泰勒展开，\(\ln(1+u)=u-\frac{u^2}{2}+O(u^3)\)，故 \(\frac{1}{\ln(1+u)}=\frac1u+\frac12+O(u)\)。因此原式为 \(\frac12+O(1/n)\)，极限为 \(\boxed{\frac12}\)。
+
+
+(2) 令 \(t=x^2u\)，分子变为
+\[x^3\int_0^1(1-xu)(1-\cos(x\sqrt u))\,du.\]
+当 \(x\to0^+\) 时，\(1-\cos(x\sqrt u)=\frac{x^2u}{2}+O(x^4u^2)\)，且该展开在 \(0\le u\le1\) 上一致成立。因此分子为 \(\frac{x^5}{2}\int_0^1u\,du+O(x^6)=\frac{x^5}{4}+O(x^6)\)。又 \(\tan^4t\sec t=t^4(1+O(t^2))\)，所以分母为 \(\int_0^x t^4(1+O(t^2))\,dt=\frac{x^5}{5}+O(x^7)\)。故所求极限为 \(\boxed{\frac54}\)。
+
+\item[第 2 题] 若 \(n\) 为奇数，作代换 \(x=\pi-u\)，则 \(I_n=(-1)^nI_n=-I_n\)，故 \(I_n=0\)。若 \(n=2m\)，利用对称性，\(I_{2m}=2\int_0^{\pi/2}\cos^{2m}x\,dx\)。令 \(J_k=\int_0^{\pi/2}\cos^k x\,dx\)。分部积分得 \(J_k=\frac{k-1}{k}J_{k-2}\ (k\ge2)\)，且 \(J_0=\frac\pi2\)。因此
+\[
+J_{2m}=\frac{(2m-1)!!}{(2m)!!}\frac\pi2
+=\frac{(2m)!}{2^{2m}(m!)^2}\frac\pi2.
+\]
+所以
+\[
+I_n=\begin{cases}
+0,&n\text{ 为奇数},\\[2pt]
+\displaystyle\pi\frac{(2m-1)!!}{(2m)!!}
+=\displaystyle\pi\frac{(2m)!}{2^{2m}(m!)^2},&n=2m.
+\end{cases}
+\]
+
+\item[第 3 题] 设圆桶底面半径为 \(r>0\)，高为 \(h>0\)。由容积条件 \(\pi r^2h=1\)，得 \(h=1/(\pi r^2)\)。无盖圆桶所需材料面积为底面积加侧面积：\(S=\pi r^2+2\pi rh\)，故 \(S(r)=\pi r^2+2/r\)。求导得 \(S'(r)=2\pi r-2/r^2\)，\(S''(r)=2\pi+4/r^3>0\)。令 \(S'(r)=0\)，得 \(\pi r^3=1\)，因此 \(r=\pi^{-1/3}\,\mathrm m\)。代回容积条件得 \(h=\pi^{-1/3}\,\mathrm m\)。由于面积函数严格凸，该驻点为全局最小值点。因此最省材料时圆桶半径和高均为 \(\pi^{-1/3}\,\mathrm m\)。
+
+\item[第 4 题] 令 \(R=\sqrt{1-c^2}\)。按题设方向，取参数方程 \(x=R\cos t,\ y=R\sin t,\ z=c\ (0\le t\le 2\pi)\)。于是 \(dx=-R\sin t\,dt\)，且 \(dz=0\)，故
+\[
+\begin{aligned}
+\int_L(x-y)\,dx+z^3\,dz
+&=\int_0^{2\pi}(R\cos t-R\sin t)(-R\sin t)\,dt\\
+&=R^2\int_0^{2\pi}\bigl(-\sin t\cos t+\sin^2t\bigr)\,dt
+=\pi R^2=\pi(1-c^2).
+\end{aligned}
+\]
+因此积分值为 \(\boxed{\pi(1-c^2)}\)。
+
+\item[第 5 题] 令 \(\mathbf F(x,y,z)=\dfrac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\)。题中积分正是 \(\mathbf F\) 通过上侧定向曲面 \(\Sigma\) 的通量。对原点以外的点，\(\operatorname{div}\mathbf F=0\)。
+
+将曲面写成 \(z=3\left(1-\dfrac{(x-2)^2}{25}-\dfrac{(y-1)^2}{16}\right)\)，其底面投影为椭圆盘 \(D\)。原点在椭圆盘内部，因为 \(\dfrac{4}{25}+\dfrac{1}{16}<1\)。取足够小的 \(\varepsilon>0\)，从曲面与底面围成的区域中挖去原点附近的上半球。对剩余区域应用 Gauss 公式：底面（去掉小圆盘部分）的外法向为 \(-\mathbf k\)，而半球边界的外法向为 \(-\mathbf e_r\)。底面上 \(\mathbf F\cdot(-\mathbf k)=0\)；半球上 \(\mathbf F=\mathbf e_r/\varepsilon^2\)，故其通量为 \(-\dfrac{1}{\varepsilon^2}\cdot 2\pi\varepsilon^2=-2\pi\)。
+
+因此 \(\iint_\Sigma\mathbf F\cdot\mathbf n\,dS-2\pi=0\)，所求积分为 \(\boxed{2\pi}\)。
+
+\item[第 6 题] 系数中的分母满足 \((n+1)(n+3)\sim n^2\)，故幂级数的收敛半径为 \(R=1\)。当 \(|x|\le 1\) 时，级数各项绝对值不超过 \(1/((n+1)(n+3))\)，而该数项级数收敛，因此两端点也绝对收敛。收敛域为 \([-1,1]\)。
+
+当 \(|x|<1\) 时，利用
+\[
+\frac{1}{(n+1)(n+3)}=\frac12\left(\frac1{n+1}-\frac1{n+3}\right),
+\]
+可得
+\[
+S(x)=\frac12\left[x^3\sum_{n=0}^{\infty}\frac{(-x)^n}{n+1}-\sum_{n=0}^{\infty}\frac{(-1)^n x^{n+3}}{n+3}\right].
+\]
+其中
+\[
+x^3\sum_{n=0}^{\infty}\frac{(-x)^n}{n+1}=x^2\ln(1+x),\qquad
+\sum_{n=0}^{\infty}\frac{(-1)^n x^{n+3}}{n+3}=\int_0^x\frac{t^2}{1+t}\,dt=\frac{x^2}{2}-x+\ln(1+x).
+\]
+因此
+\[
+S(x)=\frac12\left((x^2-1)\ln(1+x)+x-\frac{x^2}{2}\right),\qquad -1<x<1.
+\]
+在 \(x=1\) 处，级数在 \([-1,1]\) 上由可和的数列 \(1/((n+1)(n+3))\) 控制，故一致收敛，和函数连续；取上式的左极限得 \(S(1)=\frac14\)。在 \(x=-1\) 处，
+\[
+S(-1)=-\sum_{n=0}^{\infty}\frac1{(n+1)(n+3)}=-\frac12\sum_{n=0}^{\infty}\left(\frac1{n+1}-\frac1{n+3}\right)=-\frac34.
+\]
+故收敛域为 \([-1,1]\)，和函数为上述表达式（\(-1<x\le1\)），并且 \(S(-1)=-\frac34\)。
+
+\item[第 7 题] 分 \(q>0\) 与 \(q<0\) 讨论。
+
+若 \(q>0\)，令 \(u=x^q\)，则
+\[
+\int_1^{+\infty}x^3\sin(x^q)\,dx=\frac1q\int_1^{+\infty}u^{\alpha}\sin u\,du,\qquad \alpha=\frac4q-1.
+\]
+当 \(q>4\) 时，\(-1<\alpha<0\)。因 \(u^\alpha\) 单调趋于 \(0\)，由 Dirichlet 判别法，积分收敛。另一方面，在区间 \([2k\pi+\pi/6,\,2k\pi+5\pi/6]\) 上有 \(\sin u\ge 1/2\)，这些区间上的 \(\int u^\alpha|\sin u|\,du\) 之和下界为常数倍的 \(\sum_k k^\alpha\)，该级数发散。因此原积分条件收敛。
+
+当 \(0<q\le4\) 时，\(\alpha\ge0\)。若 \(\alpha=0\)，则 \(\int_1^R\sin u\,du\) 无极限；若 \(\alpha>0\)，上述区间上的积分至少为常数倍的 \(k^\alpha\)，不趋于 \(0\)，故由 Cauchy 准则原积分发散。
+
+若 \(q<0\)，则对 \(x\ge1\)，有 \(0<x^q\le1\)，故被积函数为正；且当 \(x\to+\infty\) 时 \(\sin(x^q)\sim x^q\)，从而 \(x^3\sin(x^q)\sim x^{q+3}\)。由极限比较，原积分当且仅当 \(q+3<-1\)，即 \(q<-4\) 时收敛。因被积函数为正，这时也是绝对收敛；\(-4\le q<0\) 时发散。
+
+综上：\(q<-4\) 时绝对收敛；\(q>4\) 时条件收敛；\(-4\le q<0\) 或 \(0<q\le4\) 时发散。
+
+\item[第 8 题] 令 \(h(x)=e^x-x^2-5x-1\)。原方程的实根即为 \(h(x)=0\) 的实根，且 \(h\) 在 \(\mathbb R\) 上三次可导。若 \(h\) 有至少四个不同实零点，连续两次应用 Rolle 定理可知 \(h'\) 至少有三个不同零点、\(h''\) 至少有两个不同零点，再应用一次 Rolle 定理可知 \(h'''\) 至少有一个零点。但 \(h'''(x)=e^x>0\) 对所有实数 \(x\) 成立，矛盾。因此原方程的实根不超过 3 个。
+
+\item[第 9 题] 令 \(F(x)=\int_0^x f(t)\,dt\)。由连续性，\(F'(x)=f(x)\)；又因 \(f\ge 0\)，有 \(F(x)\ge 0\)，且 \(F(0)=0\)。题设给出 \(F(x)f(x)\to a\)，故
+\[
+(F^2(x))'=2F(x)f(x)\to 2a.
+\]
+由积分平均的极限定理，
+\[
+\frac{F^2(x)}{x}=\frac{1}{x}\int_0^x 2F(t)f(t)\,dt\longrightarrow 2a.
+\]
+因此 \(F(x)/\sqrt{x}\to\sqrt{2a}>0\)，所以对充分大的 \(x\)，\(F(x)>0\)，并且
+\[
+\sqrt{x}\,f(x)=\frac{F(x)f(x)}{F(x)/\sqrt{x}}\longrightarrow\frac{a}{\sqrt{2a}}=\sqrt{\frac a2}>0.
+\]
+故所求极限存在且为正。
+
+\item[第 10 题] 反设该函数列在 \([0,1]\) 上不一致收敛于 0。则存在 \(\varepsilon>0\) 和趋于无穷的自然数列 \(n_k\)，使得对每个 \(k\)，可取 \(x_k\in[0,1]\) 满足 \(|f(x_k+n_k)|>\varepsilon/2\)。由 \([0,1]\) 的紧致性，取子列后可设 \(x_k\to x_0\in[0,1]\)。由 \(f\) 一致连续，存在 \(\delta>0\)，使得当 \(|u-v|<\delta\) 时，\(|f(u)-f(v)|<\varepsilon/4\)。当 \(k\) 充分大时，\(|x_k-x_0|<\delta\)，因此 \(|f(x_k+n_k)-f(x_0+n_k)|<\varepsilon/4\)。又因对固定的 \(x_0\)，有 \(f(x_0+n_k)\to0\)，故充分大时 \(|f(x_0+n_k)|<\varepsilon/4\)。于是 \(|f(x_k+n_k)|<\varepsilon/2\)，与选取矛盾。因此 \(\{f(x+n)\}_{n=1}^{\infty}\) 在 \([0,1]\) 上一致收敛于 0。
+
+\item[第 11 题] 记 \(P_0=(x_0,y_0)\)，令 \(h=(\Delta x,\Delta y)\)、\(\rho=\|h\|\)，并设 \(L=df(P_0)\)。由 \(f(P_0)=0\) 及 \(f\) 在 \(P_0\) 处可微，\(f(P_0+h)=L(h)+o(\rho)\)。由 \(g\) 在 \(P_0\) 处连续，\(g(P_0+h)=g(P_0)+o(1)\)。因此
+\[
+(fg)(P_0+h)-(fg)(P_0)=f(P_0+h)g(P_0+h)
+=g(P_0)L(h)+o(\rho),
+\]
+因为线性函数 \(L\) 满足 \(L(h)=O(\rho)\)。故 \(fg\) 在 \(P_0\) 处可微，其微分为 \(d(fg)(P_0)=g(P_0)df(P_0)\)，即题中所述。
+
+\item[第 12 题] 令 \(I_n=\int_0^1 f(x)^n\,dx\)。由于 \(f\) 非负且严格递增，对每个正整数 \(n\)，函数 \(f^n\) 连续且严格递增。对 \(0<x<1\)，有 \(f(0)^n<f(x)^n<f(1)^n\)，故积分满足 \(f(0)^n<I_n<f(1)^n\)。因此 \(A_n=I_n^{1/n}\) 位于 \(f(0)\) 与 \(f(1)\) 之间。由连续性和严格递增性，存在唯一的 \(x_n\in(0,1)\subset[0,1]\) 使 \(f(x_n)=A_n\)，即满足题设等式。
+
+下面证明 \(x_n\to1\)。显然 \(A_n\le f(1)\)。任取 \(0<\delta<1\)，由单调性，\(I_n\ge\int_{1-\delta}^1 f(x)^n\,dx\ge\delta f(1-\delta)^n\)，从而 \(A_n\ge\delta^{1/n}f(1-\delta)\)。令 \(n\to\infty\)，得 \(\liminf_{n\to\infty}A_n\ge f(1-\delta)\)；再令 \(\delta\to0^+\)，由 \(f\) 在 1 处连续，得 \(\liminf_{n\to\infty}A_n\ge f(1)\)。结合 \(A_n\le f(1)\)，可知 \(A_n\to f(1)\)。对任意 \(0<\varepsilon<1\)，有 \(f(1-\varepsilon)<f(1)\)，故当 \(n\) 充分大时，\(f(x_n)=A_n>f(1-\varepsilon)\)，于是由严格递增性 \(x_n>1-\varepsilon\)。又 \(x_n\le1\)，故 \(x_n\to1\)。
+\end{description}
+\end{document}
