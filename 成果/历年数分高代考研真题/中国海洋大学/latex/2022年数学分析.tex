@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% S01 第 113--114 物理页。参考答案为本批自编。
+\begin{center}
+{\Large\bfseries 中国海洋大学\quad 2022 年\quad 数学分析}\\[.25em]
+回忆版
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 计算题。
+\begin{enumerate}[label=\arabic*.]
+\item 计算第二型曲线积分
+\[
+ \int_C(3y-e^{\sin x})\,dx+(7x+\sqrt{y^4+1})\,dy,
+\]
+其中 \(C:x^2+y^2=9\)，方向取逆时针。
+\item 求极限 \(\displaystyle\lim_{x\to0}\left(\frac{a^x+b^x}{2}\right)^{1/x}\)，其中 \(a,b>0\)。
+\item 求三重积分 \(\displaystyle\iiint_\Omega x^2\sqrt{x^2+y^2}\,dx\,dy\,dz\)。其中 \(\Omega\) 是 \(z=x^2+y^2\) 和 \(z^2=x^2+y^2\) 围成的有界区域。
+\item 求极限 \(\displaystyle\lim_{x\to0}\frac{x}{\sin x}\)。
+\end{enumerate}
+\item[二、]
+\begin{enumerate}[label=\arabic*.]
+\item 已知 \(f(x)\) 在 \(x=0\) 处可导。当 \(f(x)\) 满足什么条件时，\(|f(x)|\) 在 \(x=0\) 处可导？
+\item 已知二元函数 \(f(x,y)\) 对任意固定的 \(x\) 关于 \(y\) 连续可导，对任意固定的 \(y\) 关于 \(x\) 连续可导。判断 \(f(x,y)\) 是否必为连续可导函数，并说明理由。
+\item 讨论无穷积分 \(\displaystyle\int_1^{+\infty}\left[\ln\left(1+\frac1x\right)-\sin\frac1x\right]dx\) 的敛散性。
+\item 当 \(x\to e\) 时，\(e^x-x^e\) 是 \(x-e\) 的几阶无穷小？给出依据。
+\end{enumerate}
+\item[三、] 求球面 \(x^2+y^2+z^2=a^2\)（\(a>0\)）位于抛物面 \(z=x^2+y^2\) 上方的部分的面积。
+\item[四、] 已知 \(f(x)\) 在 \([0,1]\) 上连续，令 \(M=\sup\{|f(x)|:x\in[0,1]\}\)。证明
+\[
+ M=\lim_{p\to+\infty}\left(\int_0^1|f(x)|^p\,dx\right)^{1/p}.
+\]
+\item[五、] 缺失
+\item[六、] 缺失
+\item[七、] 已知函数 \(f(x)\) 在 \((a,b)\) 上连续可导，且 \(f(x)\) 递增。若下端积分存在，令 \(\displaystyle a(x)=\frac1{x-a}\int_a^x f(t)\,dt\)，证明 \(a(x)\) 递增。
+\item[八、] 设 \(f(x)=[(x-a)^n(x-b)^n]^{(n)}\)，其中 \(a\ne b\)，\(n\ge2\) 且为整数。证明 \(f(x)\) 有 \(n\) 个不同的零点。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、]
+\begin{enumerate}[label=\arabic*.]
+\item 由 Green 公式，积分等于圆盘上 \(7-3=4\) 的二重积分，故为 \(36\pi\)。
+\item 取对数，应用 \(\lim_{x\to0}\ln[(a^x+b^x)/2]/x=(\ln a+\ln b)/2\)。取指数得 \(\sqrt{ab}\)。
+\item 以柱坐标记 \(r=\sqrt{x^2+y^2}\)。有界区域是 \(0\le r\le1,\ r^2\le z\le r\)。因此
+\[
+ \iiint_\Omega x^2\sqrt{x^2+y^2}\,dx\,dy\,dz
+   =\int_0^{2\pi}\cos^2\theta\,d\theta
+     \int_0^1 r^4(r-r^2)\,dr=\frac{\pi}{42}.
+\]
+\item 由 \(\sin x\sim x\) 得 \(1\)。
+\end{enumerate}
+\item[二、]
+\begin{enumerate}[label=\arabic*.]
+\item 充要条件是 \(f(0)\ne0\) 或 \(f'(0)=0\)。若 \(f(0)\ne0\)，\(f\) 在原点邻域不变号。若 \(f(0)=0\)，\(|f(h)|/|h|\to|f'(0)|\)。此时 \(|f|\) 的右、左导数分别为 \(|f'(0)|\)、\(-|f'(0)|\)，故恰在 \(f'(0)=0\) 时可导。
+\item 不一定。取 \(f(x,y)=xy/(x^2+y^2)\)（\((x,y)\ne(0,0)\)），且 \(f(0,0)=0\)。每条坐标平行线上的限制或者是光滑有理函数，或者恒零，但沿 \(y=x\) 趋于原点时函数值为 \(1/2\)，故 \(f\) 在原点不连续。
+\item 令 \(u=1/x\)，则 \(\ln(1+u)-\sin u=-u^2/2+O(u^3)\)，故被积函数在无穷端为 \(O(x^{-2})\)，原积分绝对收敛。
+\item 令 \(g(x)=e^x-x^e\)。有 \(g(e)=g'(e)=0,\ g''(e)=e^{e-1}\ne0\)。由 Taylor 公式，\(g(x)/(x-e)^2\to e^{e-1}/2\)，所以是二阶无穷小。
+\end{enumerate}
+\item[三、] 交线位于平面 \(z=h=(\sqrt{1+4a^2}-1)/2\)，因 \(z=x^2+y^2=a^2-z^2\)。在球面上 \(z\ge x^2+y^2\) 等价于 \(z\ge h\)。球面在高度 \(dz\) 的窄带面积为 \(2\pi a\,dz\)，故所求为 \(2\pi a(a-h)\)。
+\item[四、] 若 \(M=0\) 则显然。否则，对 \(0<\varepsilon<M\)，在达到最大值的点附近存在长度为 \(\ell>0\) 的子区间，使 \(|f|\ge M-\varepsilon\)。于是
+\[
+ (M-\varepsilon)\ell^{1/p}
+ \le\left(\int_0^1|f(x)|^p\,dx\right)^{1/p}\le M.
+\]
+先令 \(p\to+\infty\)，再令 \(\varepsilon\downarrow0\)，得所求。
+\item[五、] 缺失
+\item[六、] 缺失
+\item[七、] 由单调性，\(\int_a^x f(t)\,dt\le(x-a)f(x)\)。故
+\[
+ a'(x)=\frac{(x-a)f(x)-\int_a^x f(t)\,dt}{(x-a)^2}\ge0.
+\]
+若题设的递增指严格递增，上式分子严格为正。
+\item[八、] 不妨设 \(a<b\)。记 \(P(x)=(x-a)^n(x-b)^n\)。对 \(0\le k<n\)，\(P^{(k)}\) 在 \(a,b\) 处仍各有零点。若 \(P^{(k)}\) 在 \((a,b)\) 已有至少 \(k\) 个不同零点，把它们与两个端点依次排列，在相邻零点之间用 Rolle 定理，得到 \(P^{(k+1)}\) 的至少 \(k+1\) 个不同内点零点。归纳至 \(k=n\)，且 \(P^{(n)}\) 次数恰为 \(n\)，故恰有 \(n\) 个不同零点。
+\end{description}
+\end{document}

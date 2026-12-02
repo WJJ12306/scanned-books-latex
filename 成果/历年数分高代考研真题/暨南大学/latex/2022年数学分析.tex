@@ -1,0 +1,93 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\begin{document}
+% 题面 S01/145–146；参考答案由本批编写。
+\begin{center}
+{\Large\bfseries 暨南大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{x\to+\infty}\left(\frac{a^x+b^x+c^x}{3}\right)^{1/x}\)，其中 \(a>1,\ b>1,\ c>1\) 均为常数。
+\item[2.] 设 \(f(x)=x^2\cos(2x)\)，求 \(f^{(2023)}(0)\)。
+\item[3.] 求不定积分 \(\displaystyle\int e^{2022x}\sin(2022x)\dd x\)。
+\item[4.] 求两抛物面 \(z=2(x^2+y^2)\)、\(z=x^2+y^2\) 以及平面 \(z=2\) 所围区域的体积。
+\item[5.] 判断级数 \(\displaystyle\sum_{n=1}^{\infty}\frac1{\ln^2(\sin(1/n^2))}\) 的收敛性。
+\item[6.] 求幂级数 \(\displaystyle\sum_{n=0}^\infty\frac{2n-1}{n!}x^{2n}\) 的收敛半径，并求其在收敛区域内的和函数。
+\item[7.] 求 \(\displaystyle\lim_{\alpha\to0}\int_\alpha^{1+\alpha}\frac1{1+x^2+2\alpha^2}\dd x\)。
+\item[8.] 求常数 \(a,b\)，使得 \([\ln(1+ax)]^2-\sin^2(bx)+x^3\) 在 \(x\to0\) 时为 \(x\) 的 \(4\) 阶无穷小。
+\item[9.] 求 \(\displaystyle\iint_S x^2\dd y\dd z+y^2\dd z\dd x+z^2\dd x\dd y\)，其中 \(S\) 是立体 \(0\le x,y,z\le a\) 的表面，方向取外侧。
+\item[10.] 验证积分 \(\displaystyle\int_{(1,1,1)}^{(2,3,-4)}x\dd x+y^2\dd y-z^3\dd z\) 与路径无关，并求出其积分值。
+\end{description}
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 未知。
+\item[2.] 未知。
+\item[3.] 设 \(f(x)\) 在 \([\pi/4,\pi/2]\) 上连续，证明：
+\par （1）\(\{\sin^n x\, f(x)\}_{n=1}^\infty\) 在 \([\pi/4,\pi/2]\) 上逐点收敛。
+\par （2）\(\{\sin^n x\, f(x)\}_{n=1}^\infty\) 在 \([\pi/4,\pi/2]\) 上一致收敛的充分必要条件是 \(f(\pi/2)=0\)。
+\item[4.] 证明：当 \(x>0\) 时，有 \(x-x^3/6<\sin x<x\)。
+\end{description}
+\begin{description}
+\item[三、分析题] 设二元函数
+\[
+ f(x,y)=\begin{cases}
+ (x^2+y^2)^a\ln\dfrac1{x^2+y^2},&x^2+y^2\ne0,\\[2pt]
+ b,&x^2+y^2=0.
+ \end{cases}
+\]
+问在 \(a,b\) 取何值时，\(f(x,y)\) 在 \(\mathbb R^2\) 上连续，在 \((0,0)\) 处可微。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 令 \(M=\max\{a,b,c\}\)。括号内介于 \(M^x/3\) 与 \(M^x\) 之间，取 \(1/x\) 次幂后由夹逼定理得极限为 \(M\)。
+\item[2.] \(f\) 为偶函数，且具有各阶导数，故奇数阶导数在原点为零，\(f^{(2023)}(0)=0\)。
+\item[3.] 原函数为
+\[
+ \frac{e^{2022x}}{4044}\bigl(\sin(2022x)-\cos(2022x)\bigr)+C,
+\]
+直接求导即得被积函数。
+\item[4.] 固定 \(0\le z\le2\)，横截面为 \(\sqrt{z/2}\le\sqrt{x^2+y^2}\le\sqrt z\) 的圆环，截面积为 \(\pi z/2\)。体积为 \(\int_0^2(\pi z/2)\dd z=\pi\)。
+\item[5.] 因 \(\sin(1/n^2)\sim n^{-2}\)，有 \(\ln(\sin(1/n^2))=-2\ln n+o(1)\)。故通项与 \(1/(4\ln^2 n)\) 等价。由于 \(\ln^2 n=o(n)\)，按与调和级数的比较判别法，原级数发散。
+\item[6.] 令 \(t=x^2\)。比值判别法给出对任意有限 \(t\) 绝对收敛，故关于 \(x\) 的收敛半径为 \(+\infty\)。用指数级数得
+\[
+ \sum_{n=0}^\infty\frac{2n-1}{n!}t^n=2te^t-e^t,
+\]
+故和函数为 \((2x^2-1)e^{x^2}\)。
+\item[7.] 令 \(x=t+\alpha\)，积分区间变为 \([0,1]\)，被积函数一致趋于 \(1/(1+t^2)\)，故极限为 \(\arctan(1)-\arctan(0)=\pi/4\)。
+\item[8.] Taylor 展开给出
+\[
+ [\ln(1+ax)]^2-\sin^2(bx)+x^3
+ =(a^2-b^2)x^2+(1-a^3)x^3
+ +\left(\frac{11a^4}{12}+\frac{b^4}{3}\right)x^4+O(x^5).
+\]
+令二、三次项系数为零，得 \(a=1,\ b=\pm1\)。此时四次项系数为 \(5/4\ne0\)，符合要求。
+\item[9.] 向量场 \(\boldsymbol F=(x^2,y^2,z^2)\) 的散度为 \(2(x+y+z)\)。由 Gauss 公式，所求为 \(\iiint_{[0,a]^3}2(x+y+z)\dd x\dd y\dd z=3a^4\)。
+\item[10.] 被积形式为 \(\dd(x^2/2+y^3/3-z^4/4)\)，故积分只依赖端点。代入得 \(\frac32+\frac{26}3-\frac{255}4=-\frac{643}{12}\)。
+\end{description}
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 缺失。
+\item[2.] 缺失。
+\item[3.] （1）当 \(\pi/4\le x<\pi/2\) 时 \(\sin^n x\to0\)。在 \(x=\pi/2\) 处，序列各项均为 \(f(\pi/2)\)。
+\par （2）若一致收敛，则逐点极限连续，因此 \(f(\pi/2)=0\)。反过来，若 \(f(\pi/2)=0\)，给定 \(\varepsilon>0\) 可由连续性取 \(\delta>0\)，使 \([\pi/2-\delta,\pi/2]\) 上 \(|f(x)|<\varepsilon\)。余下区间上 \(|\sin^n x\,f(x)|\le\|f\|_\infty\cos^n\delta\to0\)，故一致趋于零。
+\item[4.] 对 \(t>0\)，
+\[
+ t-\sin t=\int_0^t(1-\cos u)\dd u>0.
+\]
+于是对 \(t>0\)，\(1-\cos t=\int_0^t\sin u\dd u<t^2/2\)。将 \(\cos t>1-t^2/2\) 在 \([0,x]\) 上积分，得 \(\sin x>x-x^3/6\)。上界已由第一式得到。
+\end{description}
+\begin{description}
+\item[三、分析题] 记 \(r=\sqrt{x^2+y^2}\)。在原点外函数连续，且 \(f(x,y)=2r^{2a}\ln(1/r)\)。因此 \(f\) 在整个平面连续当且仅当 \(a>0,\ b=0\)。
+\par 若在原点可微，则必有 \(b=0\)。由于 \(f\) 关于两坐标均为偶函数，存在的两偏导数必为零，故可微当且仅当 \(2r^{2a-1}\ln(1/r)\to0\)，即 \(a>1/2\)。所以在原点可微的充要条件为 \(a>1/2,\ b=0\)，该条件也保证全平面连续。
+\end{description}
+\end{document}

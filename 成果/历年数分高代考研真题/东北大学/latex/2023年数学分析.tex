@@ -1,0 +1,79 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*),nosep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/70–71，共页起止。参考答案自编。
+\begin{center}
+{\Large\bfseries 东北大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x\sin x}-\sqrt{\cos x}}{x\tan x}\)。
+\item[2.] 求幂级数 \(\displaystyle\sum_{n=1}^\infty\frac{x^{2n+1}}{2n}\) 的和函数。
+\item[3.] 设 \(f(u)\) 具有连续导数，\(S\) 为空间立体
+\[
+1\le x^2+y^2+z^2\le4,\qquad z\ge\sqrt{x^2+y^2}
+\]
+的表面，方向取外侧。判断下列曲面积分是否必定存在，并求其关于 \(y=0\) 的对称截断极限（先在 \(S\cap\{|y|>\varepsilon\}\) 上积分，再令 \(\varepsilon\downarrow0\)）：
+\[
+\iint_S\left[\frac{x}{y}f\!\left(\frac{x}{y}\right)+x^3\right]\dd y\dd z
++\left[f\!\left(\frac{x}{y}\right)+y^3\right]\dd z\dd x
++\left[-\frac{z}{y}f\!\left(\frac{x}{y}\right)+z^3\right]\dd x\dd y.
+\]
+\item[4.] 设 \(z\) 具有二阶连续偏导数。若变换 \(u=x-2y,\ v=x+ay\) 把方程
+\[
+6\frac{\partial^2 z}{\partial x^2}+\frac{\partial^2 z}{\partial x\partial y}-\frac{\partial^2 z}{\partial y^2}=0
+\]
+简化为 \(\partial^2 z/\partial u\partial v=0\)，求常数 \(a\)。
+\item[5.] 已知数列 \(\{y_n\}\) 有界，定义
+\[
+x_n=\frac{y_1}{1\cdot2}+\frac{y_2}{2\cdot3}+\cdots+\frac{y_n}{n(n+1)}.
+\]
+判断 \(\{x_n\}\) 的敛散性，并给出证明。
+\item[6.] 判断函数项级数 \(\displaystyle\sum_{n=1}^\infty\frac{nx}{1+n^5x^2}\) 在 \((-\infty,+\infty)\) 上是否一致收敛，并给出证明。
+\item[7.] 判断 \(f(x)=x^2\) 在 \((-\infty,+\infty)\) 上是否一致连续，并给出证明。
+\item[8.] 证明 \(\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\dd x\) 为条件收敛。
+\item[9.] 证明对任意 \(a,b,c>0\)，恒有
+\[
+abc^3\le27\left(\frac{a+b+c}{5}\right)^5.
+\]
+\item[10.] 设 \(f(x)\) 的一阶导数在 \([0,1]\) 上连续，且 \(f(0)=f(1)=0\)。证明
+\[
+\left|\int_0^1 f(x)\dd x\right|\le\frac14\max_{0\le x\le1}|f'(x)|.
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 分子有理化得
+\[
+\frac{1+x\sin x-\cos x}{x\tan x\,(\sqrt{1+x\sin x}+\sqrt{\cos x})}.
+\]
+分子为 \((3/2)x^2+o(x^2)\)，分母为 \(2x^2+o(x^2)\)，故极限为 \(3/4\)。
+\item[2.] 收敛域为 \((-1,1)\)：在 \(x=\pm1\) 处为调和级数的常数倍，在 \(|x|>1\) 时通项不趋于零。用 \(\sum_{n\ge1}t^n/n=-\ln(1-t)\)（\(|t|<1\)），得和为 \(-\frac{x}{2}\ln(1-x^2)\)。
+\item[3.] 取 \(f\equiv1\)，在外球面上，奇异部分的法向分量是 \((x^2+y^2-z^2)/(2y)\)。在远离锥面边界和轴线的一段 \(y=0\) 子午线两侧，分子保持负且绝对值有正下界，故正负两部分的积分各自发散。通常的曲面积分未必存在。
+
+令 \(F_s=(xf(x/y)/y,\,f(x/y),\,-zf(x/y)/y)\)。变换 \((x,y,z)\mapsto(-x,-y,z)\) 保持区域及对称截断，外法向量的前两分量变号、第三分量不变。\(F_s\) 的前两分量保持、第三分量变号，因此法向分量的积分在每次截断下都是零。多项式部分连续，去掉的带状区域面积趋于零，可在整个 \(S\) 上用高斯公式。以正 \(z\) 轴为极轴，其散度为 \(3r^2\)，故截断极限为
+\[
+3\int_1^2 r^4\dd r\int_0^{\pi/4}\sin\theta\dd\theta\int_0^{2\pi}\dd\phi
+=\frac{186\pi}{5}\left(1-\frac1{\sqrt2}\right).
+\]
+\item[4.] 由 \(\partial_x=\partial_u+\partial_v\)、\(\partial_y=-2\partial_u+a\partial_v\)，变换后的算子为
+\((10+5a)\partial_{uv}+(6+a-a^2)\partial_{vv}\)。需要 \(a=3\) 或 \(-2\)，其中 \(-2\) 使变换退化，故 \(a=3\)。
+\item[5.] 因 \(|y_n|\le M\)，而 \(\sum_{n\ge1}1/[n(n+1)]=1\)，定义 \(x_n\) 的部分和对应绝对收敛的级数，故 \(x_n\) 收敛。
+\item[6.] 由 \(1+n^5x^2\ge2n^{5/2}|x|\) 得每项绝对值不超过 \(1/(2n^{3/2})\)。由优级数判别法知一致收敛。
+\item[7.] 取 \(x_n=n,\ y_n=n+1/n\)，二者差趋于零，函数值之差为 \(2+1/n^2\)，故不一致连续。
+\item[8.] \(\sin x\) 的原函数有界，而 \(1/x\) 单调趋零，故积分收敛。又 \(|\sin x|\ge\sin^2 x=(1-\cos 2x)/2\)，其中 \(\int_1^\infty\cos(2x)/x\dd x\) 收敛而 \(\int_1^\infty 1/x\dd x\) 发散，故不绝对收敛。
+\item[9.] 对 \(a,b,c/3,c/3,c/3\) 应用算术—几何平均不等式并取五次方，得 \(\bigl((a+b+c)/5\bigr)^5\ge abc^3/27\)。
+\item[10.] 令 \(M=\max|f'|\)。由两端的零值及中值定理得 \(|f(x)|\le M\min(x,1-x)\)，积分即得上界 \(M/4\)。
+\end{description}
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/49–50，至第十题止。参考答案自编。
+\begin{center}
+{\Large\bfseries 上海财经大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 简答题。成立请给出证明，错误请举出反例。
+\begin{enumerate}[label=\arabic*.]
+\item 已知 \(x_0>1\)，\(x_n=x_{n-1}+1/x_{n-1}\)，数列 \(\{x_n/\sqrt n\}\) 是否收敛？
+\item 已知正项级数 \(\sum_{n=1}^{\infty}x_n\) 收敛，级数 \(\sum_{n=1}^{\infty}\sqrt{x_nx_{n+1}}\) 是否收敛？反之，级数 \(\sum_{n=1}^{\infty}\sqrt{x_nx_{n+1}}\) 收敛，\(\sum_{n=1}^{\infty}x_n\) 是否收敛？
+\end{enumerate}
+\item[二、] 求曲线或曲面积分。
+\begin{enumerate}[label=\arabic*.]
+\item 求 \(\displaystyle\int_L (y+z)\dd x-(z+x)\dd y+(x-y)\dd z\)。\(L\) 是 \(x^2+y^2=1\) 被 \(x-y+z=1\) 所截曲线，从 \(z\) 轴正向看为顺时针。
+\item 求
+\[
+\iint_\Sigma (x-y+z)\dd y\dd z+(y-z+x)\dd z\dd x+(z-x+y)\dd x\dd y,
+\]
+其中 \(\Sigma\) 为闭曲面 \(|x-y+z|+|y-z+x|+|z-x+y|=1\)，方向取外侧。
+\end{enumerate}
+\item[三、] 求极限。
+\begin{enumerate}[label=\arabic*.]
+\item \(\displaystyle\lim_{x\to0}\frac{(1-\sqrt{\cos x})(1-\sqrt[3]{\cos x})\cdots(1-\sqrt[n]{\cos x})}{(1-\cos x)^{n-1}}\)。
+\item \(\displaystyle\lim_{n\to\infty} n\sin(2\pi\e\,n!)\)。
+\end{enumerate}
+\item[四、] 设 \(a>1\)，求 \(\displaystyle\lim_{n\to\infty}\left(\frac1a+\frac{2^2}{a^2}+\cdots+\frac{n^2}{a^n}\right)\)。
+\item[五、] 设 \(f(x)\) 在 \([a,b]\) 上二阶可导，\(f(a)=f(b)=0\)。证明
+\[
+\max_{x\in[a,b]}|f(x)|\le \tfrac18(b-a)^2\sup_{x\in[a,b]}|f''(x)|.
+\]
+\item[六、] 设 \(f(x)\) 在 \([0,1]\) 上可微，\(0<f'(x)<1\)，且 \(f(0)=0\)。证明对任意 \(a\in(0,1)\)，
+\[
+\left(\int_0^a f(x)\dd x\right)^2>\int_0^a f^3(x)\dd x.
+\]
+\newpage
+\item[七、] 讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{\sin x\arctan x}{x^p}\dd x\) 的敛散性。
+\item[八、] 设 \(z=z(x,y)\) 具有二阶连续偏导数，且 \(z_{xx}+2z_{xy}+z_{yy}=0\)。作变换 \(u=x+y,\ v=x-y,\ w=xy-z\)，导出 \(w\) 关于 \(u,v\) 的偏导数所满足的方程。
+\item[九、] 在曲面
+\[
+(x^2y+y^2z+z^2x)^2+x-y+z=0
+\]
+于点 \((0,0,0)\) 处的切平面上求一点 \(P\)，使 \(P\) 到 \(A(2,1,2)\) 和 \(B(-3,1,-2)\) 的距离之和最小。
+\item[十、] 已知 \(f(x)\) 在 \([0,1]\) 上连续，且 \(I=\int_0^1 f(x)\dd x\ne0\)。证明存在 \(x_1,x_2\in(0,1)\)，\(x_1\ne x_2\)，使得
+\[
+\frac1{f(x_1)}+\frac1{f(x_2)}=\frac2I.
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、]
+\begin{enumerate}[label=\arabic*.]
+\item 收敛到 \(\sqrt2\)。由于 \(x_n^2-x_{n-1}^2=2+x_{n-1}^{-2}\)，有 \(x_n^2\ge x_0^2+2n\)。将差式求和再除以 \(n\)，由 Cesàro 平均得 \(x_n^2/n\to2\)。
+\item 正向由 \(2\sqrt{x_nx_{n+1}}\le x_n+x_{n+1}\) 得到。反向取 \(x_{2k-1}=1,\ x_{2k}=k^{-4}\)，相邻两项几何平均之和为 \(2\sum_{k\ge1}k^{-2}\)，而 \(\sum x_n\) 发散。
+\end{enumerate}
+\item[二、]
+\begin{enumerate}[label=\arabic*.]
+\item 代入 \(z=1-x+y\)、\(\dd z=-\dd x+\dd y\)，被积式化为 \((1-2x+3y)\dd x+(x-2y-1)\dd y\)。投影圆取顺时针，故原积分为 \(-\iint_{x^2+y^2\le1}(1-3)\dd x\dd y=2\pi\)。
+\item 通量场散度为 \(3\)。令 \((u,v,w)=(x-y+z,y-z+x,z-x+y)\)，变换行列式为 \(4\)。\(|u|+|v|+|w|\le1\) 的体积为 \(8/6\)，由高斯公式得积分值 \(3\cdot(8/6)/4=1\)。
+\end{enumerate}
+\item[三、]
+\begin{enumerate}[label=\arabic*.]
+\item 对 \(k=2,\ldots,n\)，\((1-t^{1/k})/(1-t)\to1/k\)（\(t\to1\)）。取 \(t=\cos x\)，答案为 \(1/n!\)。
+\item \(\e n!=\sum_{k=0}^{n}n!/k!+r_n\)，前一和式为整数。余项 \(r_n=1/(n+1)+O(n^{-2})\)，因为第二个余项起可用首项乘几何级数控制。因此 \(n\sin(2\pi\e n!)=n\sin(2\pi r_n)\to2\pi\)。
+\end{enumerate}
+\item[四、] 对几何级数在 \(|r|<1\) 内两次施加 \(r\,\mathrm d/\mathrm dr\)，得 \(\sum_{k\ge1}k^2r^k=r(1+r)/(1-r)^3\)。取 \(r=1/a\)，答案为 \(a(a+1)/(a-1)^3\)。
+\item[五、] 固定 \(x\in(a,b)\)，令 \(c=f(x)/[(x-a)(x-b)]\)。\(f(t)-c(t-a)(t-b)\) 在 \(a,x,b\) 为零，两用罗尔定理得 \(f''(\xi)=2c\)。故 \(|f(x)|\le\tfrac12\sup|f''|(x-a)(b-x)\)，且 \((x-a)(b-x)\le(b-a)^2/4\)。
+\item[六、] 令 \(A(t)=\int_0^t f(x)\dd x\)。\(t>0\) 时 \(f(t)>0\)，且 \((2A-f^2)'=2f(1-f')>0\)，故 \(2A(t)>f(t)^2\)。所求两边之差作为 \(a\) 的函数在 \(0\) 为零，导数为 \(f(a)(2A(a)-f(a)^2)>0\)。
+\item[七、] 原点附近被积函数等价于 \(x^{2-p}\)，故该端当且仅当 \(p<3\) 收敛。无穷远端在 \(p>0\) 时由狄利克雷判别法收敛，因为 \(x^{-p}\arctan x\) 最终单调趋零。若 \(p\le0\)，在 \([2k\pi+\pi/6,2k\pi+5\pi/6]\) 上的积分不趋零。无穷远端绝对收敛当且仅当 \(p>1\)，必要性由同一组区间与 \(\sum k^{-p}\) 比较得到。因此 \(1<p<3\) 绝对收敛，\(0<p\le1\) 条件收敛，其余发散。
+\item[八、] \(\partial_x+\partial_y=2\partial_u\)，且 \(z=(u^2-v^2)/4-w\)。代入 \(4z_{uu}=0\) 得 \(w_{uu}=1/2\)。
+\item[九、] 切平面为 \(x-y+z=0\)。左式在 \(A,B\) 处分别为 \(3,-6\)，线段 \(AB\) 在其三分之一处穿过平面。由三角不等式，交点 \(P=(1/3,1,2/3)\) 唯一达到最小距离和 \(|AB|=\sqrt{41}\)。
+\item[十、] \(f\) 恒定时任取两个不同内点。否则 \(\min f<I<\max f\)。取足够小的 \(\delta>0\)，使 \(v_\pm=(1/I\pm\delta)^{-1}\) 均落在 \((\min f,\max f)\)。连续性保证两个不同的值各在某个内点取到，相应倒数相加即 \(2/I\)。
+\end{description}
+\end{document}

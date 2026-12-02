@@ -1,0 +1,92 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\newcommand{\blank}{\rule{2.8em}{.4pt}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{Im}
+\begin{document}
+% 题面 S02/183–184，解析 S07/1691–1696（第 3 题无解答）。
+\begin{center}
+{\Large\bfseries 西南财经大学\quad 2024 年\quad 高等代数（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 求行列式
+\[
+D=\begin{vmatrix}
+1&2&4&\cdots&2^{n-3}&2^{n-2}&2^{n-1}\\
+0&0&0&\cdots&0&1&-2\\
+0&0&0&\cdots&1&-2&0\\
+\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\
+0&0&1&\cdots&0&0&0\\
+0&1&-2&\cdots&0&0&0\\
+1&-2&0&\cdots&0&0&0
+\end{vmatrix}.
+\]
+\item[2.] 已知矩阵 $A$ 的秩 $\rank A=r$，证明：存在 $B_1,B_2,\ldots,B_r$，满足 $\rank B_i=1$（$i=1,2,\ldots,r$），且 $A=B_1+B_2+\cdots+B_r$。
+\item[3.] 求非齐次线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3=1,\\
+x_1+?x_2+ax_3=1,\\
+2x_1+?x_2+?x_3=b
+\end{cases}
+\qquad\text{（具体数据记不清楚）}
+\]
+讨论 $a,b$ 取何值时，方程组无解、有唯一解、有无穷多解，并在有无穷多解时求通解。
+\item[4.] 设 $\alpha=(x_1,x_2,\ldots,x_n)^{\mathrm T}$，$\beta=(y_1,y_2,\ldots,y_n)^{\mathrm T}$，其中 $x_1,y_1\ne0$，且 $\alpha^{\mathrm T}\beta=1$。求矩阵 $A=\beta\alpha^{\mathrm T}$ 的特征值和特征向量。
+\item[5.] 设二次型
+\[
+f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2+2\alpha x_1x_2+2x_1x_3+2\beta x_2x_3
+\]
+在正交线性替换 $X=QY$ 下化为标准形 $y_1^2+2y_2^2$，求 $\alpha,\beta$ 的值和正交矩阵 $Q$。
+\item[6.] 给定 $P^3$ 中的向量
+\[
+\begin{gathered}
+\alpha_1=(1,-2,1)^{\mathrm T},\quad
+\alpha_2=(0,1,-2)^{\mathrm T},\quad
+\alpha_3=(1,1,2)^{\mathrm T},\\
+\beta_1=(0,1,1)^{\mathrm T},\quad \beta_2=(1,-4,3)^{\mathrm T}
+\end{gathered}
+\]
+（数据可能有误）。记 $W_1=L(\alpha_1,\alpha_2,\alpha_3)$，$W_2=L(\beta_1,\beta_2)$，求 $W_1+W_2$ 与 $W_1\cap W_2$ 的基与维数。
+\item[7.] 已知 $\sigma$ 是数域 $P$ 上线性空间 $V$ 的线性变换，$h(x)\in P[x]$ 满足 $h(x)=f(x)g(x)$，$(f(x),g(x))=1$。证明：
+\[
+\ker h(\sigma)=\ker f(\sigma)\oplus\ker g(\sigma).
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 将各列反序，行列式乘以因子 $(-1)^{n(n-1)/2}$。新矩阵首行为 $(2^{n-1},2^{n-2},\ldots,2,1)$，其余各行在主对角线上为 $1$、紧邻主对角线下方的一条对角线上为 $-2$，别处为零。沿首行展开，第 $j$ 列的余子式为 $(-2)^{j-1}$，因为删去第 $j$ 列后，左上和右下的三角块对角线分别为 $j-1$ 个 $-2$ 和 $n-j$ 个 $1$。带上符号的代数余子式为 $2^{j-1}$。所以
+\[
+D=(-1)^{n(n-1)/2}\sum_{j=1}^{n}2^{n-j}2^{j-1}
+=(-1)^{n(n-1)/2}n2^{n-1}.
+\]
+\item[2.] 由秩的标准形，存在可逆矩阵 $P,Q$，使 $A=P\begin{pmatrix}I_r&O\\O&O\end{pmatrix}Q$。记 $E_{ii}$ 为与中间矩阵同型、仅第 $(i,i)$ 元为 $1$ 的矩阵。取 $B_i=PE_{ii}Q$，则 $\rank B_i=1$，且 $\sum_{i=1}^r B_i=A$。当 $r=0$ 时，$A=O$，右端按空和理解。
+\item[3.] 缺失。
+\item[4.] $A\beta=\beta$，且 $\ker A=\ker\alpha^{\mathrm T}$。这个核为 $n-1$ 维，而 $\beta$ 不在其中，所以 $1$ 对应的全部特征向量为 $\beta$ 的非零倍数。当 $n\ge2$ 时，$0$ 也是特征值，其特征向量为 $\ker\alpha^{\mathrm T}$ 中的非零向量，核的一组基为 $x_je_1-x_1e_j$（$j=2,\ldots,n$）。
+\item[5.] 原二次型矩阵 $M=\begin{pmatrix}1&\alpha&1\\\alpha&1&\beta\\1&\beta&1\end{pmatrix}$ 的特征值为 $1,2,0$，故 $\tr(M^2)=5$。按矩阵元素计算，$\tr(M^2)=5+2(\alpha^2+\beta^2)$，所以 $\alpha=\beta=0$。依次取特征值 $1,2,0$ 的单位特征向量为列，得到
+\[
+Q=\begin{pmatrix}
+0&1/\sqrt2&-1/\sqrt2\\
+1&0&0\\
+0&1/\sqrt2&1/\sqrt2
+\end{pmatrix},\qquad Q^{\mathrm T}MQ=\diag(1,2,0).
+\]
+\item[6.] 按题面数据，$\det(\alpha_1,\alpha_2,\alpha_3)=7\ne0$，故 $W_1=P^3$。于是 $W_1+W_2=P^3$，基可取 $\alpha_1,\alpha_2,\alpha_3$，维数为 $3$。同时 $W_1\cap W_2=W_2$，从第一、第二坐标可见 $\beta_1,\beta_2$ 线性无关，故它们构成一组基，维数为 $2$。
+\item[7.] 由 Bézout 等式存在 $u,v\in P[x]$ 使 $uf+vg=1$。将 $x$ 替为 $\sigma$ 得 $u(\sigma)f(\sigma)+v(\sigma)g(\sigma)=I$。若一个向量同时被 $f(\sigma),g(\sigma)$ 消去，恒等式说明它为零，故两核交为零。两核均包含于 $\ker h(\sigma)$。反之，若 $z\in\ker h(\sigma)$，则
+\[
+z=u(\sigma)f(\sigma)z+v(\sigma)g(\sigma)z.
+\]
+这些算子可交换，故第一项属于 $\ker g(\sigma)$，第二项属于 $\ker f(\sigma)$，从而得到所求直和。
+\end{description}
+\end{document}
+

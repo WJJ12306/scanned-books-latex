@@ -1,0 +1,165 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+% 题面 S07/1862–1870、S02/200–201，解答 S07/1862–1870。
+\begin{center}
+{\Large\bfseries 西安电子科技大学\quad 2024 年\quad 高等代数}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[一、] 设矩阵 \(A\in\mathbb C^{n\times n}\)，复系数多项式 \(f(x)=h(x)g(x)\)，其中 \((h(x),g(x))=1\)。证明 \(f(A)=O\) 的充要条件是 \(\rank h(A)+\rank g(A)=n\)。
+
+\item[二、] 设 \(x_1,x_2,\ldots,x_n\) 是互不相同的 \(n\) 个数。
+\begin{enumerate}[label=(\arabic*)]
+\item 记
+\[
+ |A(t)|=\begin{vmatrix}
+ x_1+t&x_1^2+t&\cdots&x_1^n+t\\
+ x_2+t&x_2^2+t&\cdots&x_2^n+t\\
+ \vdots&\vdots&&\vdots\\
+ x_n+t&x_n^2+t&\cdots&x_n^n+t
+ \end{vmatrix},
+\]
+其中 \(t\) 是参数。证明 \(\displaystyle |A(t)|=|A(0)|+t\sum_{i,j=1}^n A_{ij}\)，其中 \(A_{ij}\) 是 \(x_i^j\) 在 \(|A(0)|\) 中的代数余子式。
+\item 计算
+\[
+ \begin{vmatrix}
+ x_1+1&x_1^2+1&\cdots&x_1^n+1\\
+ x_2+1&x_2^2+1&\cdots&x_2^n+1\\
+ \vdots&\vdots&&\vdots\\
+ x_n+1&x_n^2+1&\cdots&x_n^n+1
+ \end{vmatrix}.
+\]
+\end{enumerate}
+
+\item[三、] 设 \(A\) 是 \(n\) 阶矩阵，\(b\in\mathbb R^n\)，解答如下问题。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(A\) 为实矩阵，证明线性方程组 \(A^{\mathrm T}AX=A^{\mathrm T}b\) 有解。
+\item 若 \(A\) 为复矩阵，线性方程组 \(A^{\mathrm T}AX=A^{\mathrm T}b\) 是否一定有解？为什么？
+\item 若 \(A\) 为复矩阵，线性方程组 \(A^{\mathrm H}AX=A^{\mathrm H}b\) 是否一定有解？为什么？
+\end{enumerate}
+
+\item[四、] 求矩阵
+\[
+ H=\begin{pmatrix}
+ 1&-b&&&\\ &1&-b&&\\ &&\ddots&\ddots&\\ &&&1&-b\\ &&&&1
+ \end{pmatrix}
+\]
+的逆。
+
+\item[五、] 解答如下问题。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明实二次型 \(f(x_1,x_2,\ldots,x_n)=X^{\mathrm T}AX\) 的秩等于矩阵 \(A\) 非零特征值的个数，其中 \(A\) 为实对称矩阵，\(X=(x_1,x_2,\ldots,x_n)^{\mathrm T}\)。
+\item 化二次型 \(\displaystyle\sum_{i=1}^n(x_i-\bar x)^2\) 为标准形，其中 \(\bar x=(x_1+x_2+\cdots+x_n)/n\)。
+\end{enumerate}
+
+\item[六、] 已知 \(A,B\) 分别为 \(m\times n,n\times s\) 矩阵。证明 \(\rank(AB)=\rank A+\rank B-n\) 的充要条件是 \(N(A)\subseteq R(B)\)，其中 \(N(A),R(B)\) 分别为矩阵 \(A\) 的零空间和矩阵 \(B\) 的值域空间。
+
+\item[七、] 设 \(n\) 阶复矩阵 \(A,B\) 均可相似对角化，且 \(AB=BA\)。证明存在可逆矩阵 \(P\)，使得 \(P^{-1}AP,P^{-1}BP\) 都是对角矩阵。
+
+\item[八、] 证明 \(n\) 阶矩阵 \(A\) 是幂等矩阵的充要条件是 \(\rank A+\rank(I_n-A)=n\)。
+
+\item[九、] 设 \(A\) 为 \(n\) 阶方阵，\(1\) 不是 \(A\) 的不变因子，\(3\) 是 \(A\) 的一个特征值。证明 \(A=3I_n\)。
+
+\item[十、] 设 \(V\) 是由 \(\mathbb R^{3\times3}\) 中所有斜对称矩阵组成的线性空间。对任意 \(A,B\in V\)，定义 \((A,B)=\tfrac12\tr(AB^{\mathrm T})\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \((\, ,\, )\) 是 \(V\) 上的一个内积。
+\item 令 \(\sigma:\mathbb R^3\to V\) 如下
+\[
+ \sigma:\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}\longmapsto
+ \begin{pmatrix}0&x_1&x_2\\-x_1&0&x_3\\-x_2&-x_3&0\end{pmatrix}.
+\]
+证明 \(\sigma\) 是欧几里得空间 \(\mathbb R^3\)（指定标准内积）到 \(V\) 的一个同构映射，并求 \(V\) 的一组标准正交基。
+\end{enumerate}
+
+\item[十一、] 设 \(W\) 是向量组 \(\alpha_1,\alpha_2,\alpha_3\) 张成的线性子空间，其中
+\[
+ \alpha_1=(1,0,2,1)^{\mathrm T},\quad
+ \alpha_2=(2,1,2,3)^{\mathrm T},\quad
+ \alpha_3=(0,1,-2,1)^{\mathrm T}.
+\]
+求 \(W\) 的正交补 \(W^\perp\) 的标准正交基。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 记 \(H=h(A),\,G=g(A)\)。由互素性，有多项式 \(u,v\) 使 \(uh+vg=1\)。代入 \(A\) 得 \(u(A)H+v(A)G=I\)，所以 \(\mathbb C^n=\im H+\im G\)。若 \(HG=O\)，则 \(\im G\subseteq\ker H\)。若 \(x\in\ker H\)，则 \(x=v(A)Gx=Gv(A)x\in\im G\)。故 \(\ker H=\im G\)，秩之和为 \(n\)。反之，若秩之和为 \(n\)，则 \(\im H\cap\im G=\{0\}\)。因 \(H,G\) 交换，\(HGx=GHx\) 属于该交集，故 \(f(A)=HG=O\)。
+
+\item[二、]
+\begin{enumerate}[label=(\arabic*)]
+\item 记 \(C_j=(x_i^j)_{i=1}^n\)，其中 \(C_0\) 为全 \(1\) 列。按列的多重线性展开 \(\det(C_1+tC_0,\ldots,C_n+tC_0)\)。同时选中两列或更多列 \(tC_0\) 的项为零，选中第 \(j\) 列的项沿该列展开为 \(t\sum_{i=1}^n A_{ij}\)，相加即得。
+\item 记 \(\Delta=\prod_{i<j}(x_j-x_i)\)，\(e_k\) 为这些 \(x_i\) 的第 \(k\) 个初等对称多项式，\(e_0=1\)。由 \(\prod_i(x-x_i)=0\) 在各 \(x_i\) 处成立，得
+\[
+ e_n C_0=\sum_{j=1}^n (-1)^{j-1}e_{n-j}C_j.
+\]
+而 \(\det(C_1,\ldots,C_n)=e_n\Delta\)。将上式代入第 \(j\) 列替换为 \(e_nC_0\) 的行列式，约去 \(e_n\)，得该替换为 \(C_0\) 时的行列式为 \((-1)^{j-1}e_{n-j}\Delta\)。这个行列式计算是多项式恒等式，也适用于 \(e_n=0\)。取 \(t=1\)，答案为
+\[
+ \left(e_n+\sum_{j=1}^n(-1)^{j-1}e_{n-j}\right)\Delta.
+\]
+\end{enumerate}
+
+\item[三、]
+\begin{enumerate}[label=(\arabic*)]
+\item 实数情形 \(X^{\mathrm T}A^{\mathrm T}AX=\|AX\|^2\)，故 \(\ker(A^{\mathrm T}A)=\ker A\)。于是 \(\rank(A^{\mathrm T}A)=\rank A=\rank A^{\mathrm T}\)。由 \(\im(A^{\mathrm T}A)\subseteq\im A^{\mathrm T}\) 可知两空间相等，故右端 \(A^{\mathrm T}b\) 属于左端矩阵的列空间。
+\item 取 \(A=\begin{pmatrix}1&i\\i&-1\end{pmatrix}\)，\(b=(1,0)^{\mathrm T}\)。此时 \(A^{\mathrm T}A=O\)，而 \(A^{\mathrm T}b=(1,i)^{\mathrm T}\ne0\)，方程无解。
+\item 一定有解。由 \(X^{\mathrm H}A^{\mathrm H}AX=\|AX\|^2\)，同理有 \(\ker(A^{\mathrm H}A)=\ker A\) 及 \(\im(A^{\mathrm H}A)=\im A^{\mathrm H}\)。
+\end{enumerate}
+
+\item[四、] 令 \(N\) 的第一条超对角线元素全为 \(1\)，其余为 \(0\)，则 \(H=I-bN\) 且 \(N^n=O\)。因此
+\[
+ H^{-1}=I+bN+b^2N^2+\cdots+b^{n-1}N^{n-1},
+ \qquad (H^{-1})_{ij}=
+ \begin{cases}b^{j-i},&j\ge i,\\0,&j<i,\end{cases}
+\]
+其中对角元为 \(1\)。
+
+\item[五、]
+\begin{enumerate}[label=(\arabic*)]
+\item 以正交变换 \(X=QY\) 将 \(A\) 化为 \(\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，则 \(f=\sum_i\lambda_i y_i^2\)。非零平方项的个数就是二次型的秩。
+\item 记 \(\mathbf1=(1,\ldots,1)^{\mathrm T}\)。所给二次型的矩阵为 \(I-\mathbf1\mathbf1^{\mathrm T}/n\)，它是到 \(\mathbf1^\perp\) 的正交投影。在 \(\mathbf1^\perp\) 上特征值为 \(1\)，在 \(\operatorname{span}\{\mathbf1\}\) 上特征值为 \(0\)，所求标准形为 \(y_1^2+\cdots+y_{n-1}^2\)。
+\end{enumerate}
+
+\item[六、] 对 \(A\) 在 \(R(B)\) 上的限制使用秩与零度公式，有
+\[
+ \rank(AB)=\dim A(R(B))=\rank B-\dim(R(B)\cap N(A)).
+\]
+故所给秩等式等价于 \(\dim(R(B)\cap N(A))=n-\rank A=\dim N(A)\)，也就是 \(N(A)\subseteq R(B)\)。
+
+\item[七、] 将 \(\mathbb C^n\) 分解为 \(A\) 的各特征子空间的直和。由 \(AB=BA\)，每个特征子空间都是 \(B\) 的不变子空间。\(B\) 可对角化，其在不变子空间上的限制的最小多项式也无重根，所以限制仍可对角化。将各特征子空间中由 \(B\) 的特征向量组成的基合并，得到公共特征向量基。以这些基向量为列构成 \(P\)。
+
+\item[八、] 对任意 \(x\)，有 \(x=Ax+(I-A)x\)，故 \(R(A)+R(I-A)\) 为全空间。若 \(A^2=A\)，则 \(A\) 在 \(R(A)\) 上为恒等，在 \(R(I-A)\) 上为零，两空间交为零，秩之和为 \(n\)。反之，秩之和为 \(n\) 时，由维数公式两空间交为零。由于 \(A(I-A)x=(I-A)Ax\) 属于该交集，故 \(Ax-A^2x=0\) 对一切 \(x\) 成立。
+
+\item[九、] 将 \(\lambda I-A\) 的 \(n\) 个首一不变因子记为 \(d_1\mid\cdots\mid d_n\)，其中也计入可能出现的常数 \(1\)。题设排除了 \(1\)，而所有不变因子次数之和为 \(n\)，故均为同一个一次多项式。因为 \(3\) 是特征值，该多项式为 \(\lambda-3\)。最大不变因子就是最小多项式，故 \(A-3I_n=O\)。
+
+\item[十、]
+\begin{enumerate}[label=(\arabic*)]
+\item 由 \(\tr(AB^{\mathrm T})=\sum_{i,j}a_{ij}b_{ij}\)，双线性和对称性成立，且 \((A,A)=\frac12\sum_{i,j}a_{ij}^2\)，只在 \(A=O\) 时为零，故是内积。
+\item 由斜对称矩阵的三个独立上三角元可知 \(\sigma\) 线性且双射。直接计算有 \((\sigma(x),\sigma(y))=\sum_{i=1}^3x_i y_i\)，故它保持内积。设 \(E_{ij}\) 为只有第 \((i,j)\) 个元素是 \(1\) 的矩阵单位，则一组标准正交基为
+\[
+ E_{12}-E_{21},\quad E_{13}-E_{31},\quad E_{23}-E_{32}.
+\]
+\end{enumerate}
+
+\item[十一、] 设 \(x\in W^\perp\)，由 \((\alpha_i,x)=0\) 得
+\[
+ x_1+2x_3+x_4=0,\quad 2x_1+x_2+2x_3+3x_4=0,\quad x_2-2x_3+x_4=0.
+\]
+取 \(x_3,x_4\) 为自由变量，得 \(W^\perp\) 由 \((-2,2,1,0)^{\mathrm T}\) 和 \((-1,-1,0,1)^{\mathrm T}\) 张成。这两个向量正交，长度分别为 \(3,\sqrt3\)，所以一组标准正交基为
+\[
+ \left\{\frac13(-2,2,1,0)^{\mathrm T},\quad \frac1{\sqrt3}(-1,-1,0,1)^{\mathrm T}\right\}.
+\]
+\end{description}
+\end{document}
+

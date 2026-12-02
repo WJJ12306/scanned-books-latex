@@ -1,0 +1,93 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+% 题面 S01/20；S01/21 已为下一卷。原附答案未见。
+\begin{center}
+{\Large\bfseries 北京邮电大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 已知 \(\displaystyle\lim_{x\to0}\frac{\cos2x-\sqrt{\cos2x}}{x^k}=a\)（\(a\ne0\)），求 \(a\) 和 \(k\) 的值。
+\item[2.] 判断级数 \(\displaystyle\sum_{n=2}^{\infty}\frac{\ln(e^n+n^2)}{n^2\ln^2n}\) 的敛散性。
+\item[3.] 求 \(\displaystyle f(x)=\frac1{x^2-4x+3}\) 关于 \(x-1\) 的幂级数展开式。
+\item[4.] 已知 \(f(x)\) 在 \((-\infty,+\infty)\) 上二阶可导，且 \(f''(x)\le0\)，\(\displaystyle\lim_{x\to0}\frac{f(x)}{2x}=2\)。证明 \(f(x)\le4x\)。
+\item[5.] 已知 \(\displaystyle F(x)=\int_0^x(x-2t)f(t)\dd t\)。
+\begin{enumerate}
+\item 若 \(f(x)\) 为偶函数，证明 \(F(x)\) 也是偶函数。
+\item 若 \(f(x)\) 单调不增，证明 \(F(x)\) 单调不减。
+\end{enumerate}
+\item[6.] 求曲线积分 \(\displaystyle\oint_L y\cos x\dd x+(xy^2+\sin x)\dd y\)，其中 \(L\) 为 \((x-1)^2+(y-1)^2=1\)，取顺时针方向。
+\item[7.] 计算曲面积分
+\[
+ I=\iint_\Sigma (x^3+Rx)\dd y\dd z+y^3\dd z\dd x+(1-3z)(x^2+y^2)\dd x\dd y,
+\]
+其中 \(\Sigma:z=\sqrt{R^2-x^2-y^2}\)，方向取下侧，\(R>0\)。
+\item[8.] 计算积分 \(\displaystyle\int_0^{+\infty}\frac{\cos x-\cos2x}{x}e^{-x}\dd x\)。
+\item[9.] 设 \(S\) 为有界集，且 \(\sup S=a\notin S\)。证明存在递增的数列 \(\{x_n\}\subseteq S\)，使得 \(\displaystyle\lim_{n\to\infty}x_n=a\)。
+\item[10.] 已知数列 \(\{x_n\}\) 无界但不是无穷大量。证明 \(\{x_n\}\) 存在子列收敛，也存在子列为无穷大量。
+\item[11.] 已知 \(0<a<b<1\)，证明 \(\displaystyle\arctan b-\arctan a<\frac{b-a}{2ab}\)。
+\item[12.] 设 \(n\) 为正整数，函数
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{x^ny}{\sqrt{x^2+y^2}},&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+讨论 \(f(x,y)\) 在原点处的可微性。
+\item[13.] 讨论函数列 \(\displaystyle f_n(x)=\frac{nx}{1+n^2x^2}\) 在 \((-\infty,+\infty)\) 上的一致收敛性。
+\item[14.] 已知 \(f(x)\) 在 \((0,1]\) 上可导，且极限 \(\displaystyle\lim_{x\to0^+}\sqrt{x}f'(x)\) 存在。证明 \(f(x)\) 在 \((0,1]\) 上一致连续。
+\item[15.] 已知 \(f_n(x)=x^n+x\)，\(n=1,2,\dots\)。
+\begin{enumerate}
+\item 证明方程 \(f_n(x)=1\) 在 \([1/2,1]\) 上有且仅有一个解 \(x_n\)。
+\item 证明 \(\{x_n\}\) 的极限存在，并求 \(\displaystyle\lim_{n\to\infty}x_n\)。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] \(\cos2x=1-2x^2+O(x^4)\)，而 \(\sqrt{\cos2x}=1-x^2+O(x^4)\)，故分子为 \(-x^2+O(x^4)\)。由有限非零极限得 \(k=2,\ a=-1\)。
+\item[2.] \(\ln(e^n+n^2)=n+\ln(1+n^2 e^{-n})\sim n\)。原级数与 \(\sum_{n=2}^\infty (n\ln^2n)^{-1}\) 同敛散，后者由积分判别法收敛。
+\item[3.] 令 \(t=x-1\)。因 \(f(1+t)=1/[t(t-2)]\) 在 \(t=0\) 有单极点，无法展开成仅含非负整数幂且有正收敛半径的幂级数。在 \(0<|t|<2\) 上其 Laurent 展开为
+\[
+ f(1+t)=-\frac1{2t}\frac1{1-t/2}
+ =-\frac1{2t}-\sum_{n=0}^\infty\frac{t^n}{2^{n+2}}.
+\]
+\item[4.] 连续性和给定极限得 \(f(0)=0\)，进而 \(f'(0)=4\)。由 \(f''\le0\)，\(f\) 凹，故曲线在零点切线下方，即 \(f(x)\le4x\)。
+\item[5.]
+\begin{enumerate}
+\item 在 \(F(-x)\) 中令 \(t=-s\)，得 \(F(-x)=\int_0^x(x-2s)f(-s)\dd s=F(x)\)。
+\item 当 \(x\ge0\) 时，将 \([x/2,x]\) 上的积分用 \(t\mapsto x-t\) 改写，得
+\[
+ F(x)=\int_0^{x/2}(x-2t)\bigl(f(t)-f(x-t)\bigr)\dd t .
+\]
+固定 \(t\) 时，两个因子在 \(x\ge2t\) 上均非负且不减，积分区间也随 \(x\) 扩大，故 \(F\) 在非负半轴上不减。令 \(g(s)=-f(-s)\)，则 \(g\) 也不增，并有 \(F(-x)=-\int_0^x(x-2s)g(s)\dd s\)。由非负半轴的结论，\(F\) 在非正半轴上也不减。结合 \(F(0)=0\) 即得。
+\end{enumerate}
+\item[6.] 记 \(D\) 为圆盘。由 Green 公式及顺时针方向，积分等于 \(-\iint_D y^2\dd x\dd y\)。令 \(v=y-1\)，则 \(v\) 的一次项积分为零，而 \(\iint_D v^2\dd x\dd y=\pi/4\)，故结果为 \(-5\pi/4\)。
+\item[7.] 记 \(V\) 为上半球体，\(D\) 为底圆盘。向量场的散度为 \(3x^2+R+3y^2-3(x^2+y^2)=R\)，故封闭面外向通量为 \(2\pi R^4/3\)。底面朝下，通量为 \(-\iint_D(x^2+y^2)\dd x\dd y=-\pi R^4/2\)。\(\Sigma\) 所取下侧与外侧相反，故
+\[
+ I=-\left(\frac{2\pi R^4}{3}+\frac{\pi R^4}{2}\right)
+ =-\frac{7\pi R^4}{6}.
+\]
+\item[8.] 由 \((\cos x-\cos2x)/x=\int_1^2\sin(tx)\dd t\)，且 \(\int_0^\infty\int_1^2 e^{-x}|\sin(tx)|\dd t\dd x<\infty\)，可换序。内积分为 \(\int_0^\infty e^{-x}\sin(tx)\dd x=t/(1+t^2)\)，故结果为 \(\int_1^2 t/(1+t^2)\dd t=\tfrac12\ln(5/2)\)。
+\item[9.] 先选 \(x_1\in S\cap(a-1,a)\)。若 \(x_n\) 已选，由上确界定义可取 \(x_{n+1}\in S\) 满足 \(\max\{x_n,a-1/(n+1)\}<x_{n+1}<a\)。所得数列严格递增且趋于 \(a\)。
+\item[10.] 因 \(|x_n|\) 不趋于无穷大，存在 \(M\) 使无穷多项满足 \(|x_n|\le M\)。这些项构成有界子列，从中可取收敛子列。另一方面每个尾项集都无界，故可递归选取递增下标 \(n_k\) 满足 \(|x_{n_k}|>k\)。
+\item[11.] 在 \([a,b]\) 上 \(1/(1+t^2)<1/(2t^2)\)，故积分给出 \(\arctan b-\arctan a<\frac12(1/a-1/b)=(b-a)/(2ab)\)。
+\item[12.] 两个坐标轴上函数均为零，若可微，微分必为零。令 \(r=\sqrt{x^2+y^2}\)。当 \(n\ge2\) 时，\(|f(x,y)|\le r^n=o(r)\)，故可微。对 \(n=1\)，沿 \(x=y=t\ne0\) 有 \(|f(t,t)|/r=1/2\)，故不可微。
+\item[13.] 每个固定 \(x\) 处均有 \(f_n(x)\to0\)。然而 \(f_n(1/n)=1/2\)，故不一致收敛。
+\item[14.] 设 \(g(t)=f(t^2)\)（\(t>0\)）。给定极限使 \(g'(t)=2t f'(t^2)\) 在零点附近有界，故 \(g\) 在某个 \((0,\delta]\) 上满足 Lipschitz 条件，并可连续延拓到 \(0\)。所以 \(f(x)=g(\sqrt{x})\) 可连续延拓到 \([0,1]\)，由紧致性得到所需的一致连续性。
+\item[15.]
+\begin{enumerate}
+\item \(f_n\) 在 \([1/2,1]\) 连续严格递增，且 \(f_n(1/2)\le1<f_n(1)=2\)，故解唯一。
+\item 因为 \(x_n<1\)，有 \(f_{n+1}(x_n)<f_n(x_n)=1\)，故 \(x_{n+1}>x_n\)。于是 \(x_n\to L\le1\)。若 \(L<1\)，则 \(x_n^n\le L^n\to0\)，由 \(x_n=1-x_n^n\) 反得 \(L=1\)，矛盾。故极限为 \(1\)。
+\end{enumerate}
+\end{description}
+\end{document}

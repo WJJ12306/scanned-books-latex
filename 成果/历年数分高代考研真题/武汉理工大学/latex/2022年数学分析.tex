@@ -1,0 +1,70 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\begin{document}
+% 题面 S01/125；参考答案由本批编写。
+\begin{center}
+{\Large\bfseries 武汉理工大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 设 \(f(x)\) 连续，且 \(f(1)=1\)，求 \(\displaystyle\lim_{x\to1}\frac{\int_1^x f(xt)\dd t}{x^3-1}\)。
+\item[二、] 求无穷积分 \(\displaystyle\int_0^{+\infty}\frac{\dd x}{x^2+4x+8}\)。
+\item[三、] 求级数 \(\displaystyle\sum_{k=0}^{+\infty}\frac{(2k+1)2^k}{k!}\) 的和。
+\item[四、] 求 \(\displaystyle\iint_\Sigma x(y^2+z^2)\dd y\dd z\)，其中 \(\Sigma\) 为 \(x^2+y^2+z^2=R^2\)，方向取外侧。
+\item[五、] 求 \(\displaystyle\iint_D|x-y|\dd x\dd y\)，其中 \(D=\{(x,y)\mid x^2+y^2\le2(x+y)\}\)。
+\item[六、] 设 \(f(x)\) 连续，\(f(0)=1\)，且
+\[
+ F(x)=\int_0^x\left[\int_0^x f(x+u+v)\dd u\right]\dd v.
+\]
+求 \(F''(0)\)。
+\item[七、] 讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n\sqrt[n]n}\) 的绝对收敛性与条件收敛性。
+\item[八、] 设二元函数
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{xy}{x^2+y^2},&(x,y)\ne(0,0),\\[2pt]
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+讨论间断点的连续性与偏导数的存在性。
+\item[九、] 求空间曲线 \(x^2+y^2+2z^2=1,\ z=x^2+y^2\) 在 \(xOy\) 平面上的投影曲线在点 \(P(\tfrac12,\tfrac12)\) 处的切线方程。
+\item[十、] 设函数 \(f(x)\) 在 \([0,+\infty)\) 上连续，且非负递减。数列 \(\{a_n\}\) 满足 \(a_n=\sum_{k=1}^n f(k)-\int_1^n f(x)\dd x\)。证明 \(\{a_n\}\) 收敛。
+\item[十一、] 设函数 \(f(x)\) 在 \((-\infty,+\infty)\) 上二阶可导，且 \(|f(x)|\le M_0,\ |f''(x)|\le M_2\)。证明 \(|f'(x)|\le\sqrt{2M_0M_2}\)。
+\item[十二、] 设函数 \(f(x)\) 在 \([0,1]\) 上连续，且 \(f_1(x)=f(x)\)，\(f_n(x)=\int_x^1 f_{n-1}(t)\dd t\)（\(n\ge2,\ x\in[0,1]\)）。证明函数项级数 \(\sum_{n=1}^\infty f_n(x)\) 在 \([0,1]\) 上一致收敛。
+\item[十三、] 光滑曲线 \(C\) 外一点 \(P\) 到 \(C\) 上 \(Q\) 点距离最近，用条件极值证明 \(PQ\) 与 \(Q\) 点切线垂直。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 当 \(x\to1\) 时，介于 \(1\) 与 \(x\) 之间的 \(t\) 满足 \(xt\to1\) 且此收敛关于 \(t\) 一致。故 \(\int_1^x f(xt)\dd t=(x-1)(1+o(1))\)，极限为 \(1/3\)。
+\item[二、] 配方后积分为
+\(\bigl[\tfrac12\arctan((x+2)/2)\bigr]_0^{+\infty}=\pi/8\)。
+\item[三、] 由指数级数，\(\sum_{k=0}^\infty 2^k/k!=e^2\)，且 \(\sum_{k=1}^\infty k2^k/k!=2e^2\)，故和为 \(5e^2\)。
+\item[四、] 由高斯公式，积分等于 \(\iiint_B(y^2+z^2)\dd V\)，其中 \(B\) 是半径 \(R\) 的球体。旋转对称性给出
+\[
+ \iiint_B(y^2+z^2)\dd V=\frac23\iiint_B(x^2+y^2+z^2)\dd V
+ =\frac{8\pi R^5}{15}.
+\]
+\item[五、] 令 \(u=(x+y-2)/\sqrt2,\ v=(x-y)/\sqrt2\)。这是平移加正交变换，面积元不变，且 \(D\) 化为 \(u^2+v^2\le2\)。取 \(R=\sqrt2\)，原积分为
+\(\sqrt2\int_{-R}^{R}|v|\,2\sqrt{R^2-v^2}\dd v=16/3\)。
+\item[六、] 令 \(H''=f\)，积分两次得 \(F(x)=H(3x)-2H(2x)+H(x)\)，对正负 \(x\) 都成立。故 \(F''(0)=(9-8+1)f(0)=2\)。
+\item[七、] \(\sqrt[n]n\to1\)，故绝对值级数与调和级数同敛散，因而发散。又 \(s^{1+1/s}\) 在 \(s\ge1\) 递增，因为其对数的导数为 \((s+1-\ln s)/s^2>0\)。因此原级数的项的绝对值递减趋零，由交错级数判别法知原级数条件收敛。
+\item[八、] 原点外分母非零，函数光滑。沿 \(y=x\) 趋于原点时函数值恒为 \(1/2\)，故原点不连续。两坐标轴上函数恒为零，所以原点的两个偏导数存在且均为零。
+\item[九、] 令 \(s=x^2+y^2\)，消去 \(z\) 得 \(2s^2+s-1=0\)。非负根为 \(1/2\)，投影为圆 \(x^2+y^2=1/2\)。在 \(P\) 的法向量可取 \((1,1)\)，故切线为 \(x+y=1\)。
+\item[十、] \(a_{n+1}-a_n=f(n+1)-\int_n^{n+1}f(x)\dd x\le0\)。同时 \(\int_1^n f(x)\dd x\le\sum_{k=1}^{n-1}f(k)\)，故 \(a_n\ge f(n)\ge0\)，单调有界而收敛。
+\item[十一、] 对 \(h>0\)，分别在 \(x+h\) 和 \(x-h\) 用泰勒公式再相减，得
+\[
+ 2h|f'(x)|\le |f(x+h)-f(x-h)|+M_2h^2\le 2M_0+M_2h^2.
+\]
+若 \(M_0M_2>0\)，取 \(h=\sqrt{2M_0/M_2}\) 即得结论。若 \(M_0=0\)，函数恒零。若 \(M_2=0\)，令 \(h\to\infty\) 得 \(f'=0\)。
+\item[十二、] 设 \(M=\max_{[0,1]}|f|\)。递推积分给出 \(|f_n(x)|\le M(1-x)^{n-1}/(n-1)!\)。由 Weierstrass 判别法，级数在 \([0,1]\) 上一致收敛。
+\item[十三、] 取 \(Q\) 附近的正则局部参数 \(\gamma(t)\)，\(\gamma(t_0)=Q\)。将平方距离函数限制在曲线上，所得 \(g(t)=|\gamma(t)-P|^2\) 在 \(t_0\) 取得极小。由条件极值的一阶必要条件，
+\(0=g'(t_0)=2(Q-P)\cdot\gamma'(t_0)\)。因 \(\gamma'(t_0)\) 是非零切向量，结论成立。
+\end{description}
+\end{document}

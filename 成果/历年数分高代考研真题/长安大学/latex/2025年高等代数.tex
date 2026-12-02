@@ -1,0 +1,129 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\newcommand{\blank}{\rule{2.8em}{.4pt}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+% 题面：S05/197–198，与 S07/1811–1824 对照。解析：S07/1811–1824。
+\begin{center}{\Large\bfseries 长安大学\quad 2025 年\quad 高等代数}\end{center}
+\section*{试题}
+\subsection*{一、填空题（每题 5 分，共 30 分）}
+\begin{description}
+\item[1.] 多项式 \(f(x)=x^3-3x+k\) 有重根的充要条件为 \blank。
+\item[2.] 设 \(4\) 阶非零实方阵 \(A=(a_{ij})\) 满足 \(A_{ij}=a_{ij}\)，其中 \(A_{ij}\) 为 \(a_{ij}\) 的代数余子式，则 \(|A|=\blank\)。
+\item[3.] 设 \(A=\begin{pmatrix}2&-1&1\\x&5&-2\\-3&-3&b\end{pmatrix}\) 可对角化且有二重特征值，则 \(x=\blank\)。
+\item[4.] 设 \(A=\begin{pmatrix}3&0&0\\0&-1&4\\-1&-1&3\end{pmatrix}\)，则 \(A\) 的若尔当标准形为 \blank。
+\item[5.] 设 \(A\) 为 \(n\) 阶退化矩阵，存在代数余子式 \(A_{ij}\ne0\)，则 \(A^*\) 的秩为 \blank。
+\item[6.] 在线性空间 \(\mathbb R^{2\times2}\) 中，当 \(x=\blank\) 时，向量
+\[
+A_1=\begin{pmatrix}x&1\\1&1\end{pmatrix},\quad
+A_2=\begin{pmatrix}1&x\\1&1\end{pmatrix},\quad
+A_3=\begin{pmatrix}1&1\\1&x\end{pmatrix},\quad
+A_4=\begin{pmatrix}1&1\\x&1\end{pmatrix}
+\]
+线性相关。
+\end{description}
+\begin{description}
+\item[二、] （10 分）求多项式 \(f(x)=x^4-6x^3+10x^2-2x-3\) 在有理数域 \(\mathbb Q\) 及实数域 \(\mathbb R\) 上的标准分解式。
+\item[三、] （15 分）叙述并证明艾森斯坦判别法。
+\item[四、] （10 分）计算行列式
+\[
+D_n=\begin{vmatrix}
+3&2&0&\cdots&0&0\\
+1&3&2&\cdots&0&0\\
+0&1&3&\cdots&0&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+0&0&0&\cdots&3&2\\
+0&0&0&\cdots&1&3
+\end{vmatrix}.
+\]
+\item[五、] （10 分）设 \(A,B\) 为 \(n\) 阶实方阵，满足 \(A^2=B^2=E\)，且 \(|A|+|B|=0\)，证明 \(|A+B|=0\)。
+\item[六、] （10 分）设 \(A\) 为 \(n\) 阶方阵，证明 \(R(A^n)=R(A^{n+1})\)。
+\item[七、] （15 分）设 \(A\) 为实反对称矩阵。证明 \(E-A^2\) 非奇异。
+\item[八、] （15 分）设 \(3\) 阶实对称矩阵 \(A\) 的特征值为 \(\lambda_1=-1,\ \lambda_2=\lambda_3=1\)，\(\xi_1=(0,1,1)^{\mathsf T}\) 是 \(A\) 对应于 \(\lambda_1\) 的一个特征向量，求 \(A^{2025}\)。
+\item[九、] （20 分）设 \(V=\{f(x)\in P[x]\mid \deg f(x)<n\text{ 或 }f(x)=0\}\)，其中 \(P\) 为数域。作 \(V\) 的变换 \(\sigma\)，对任意 \(f(x)\in V\)，令 \(\sigma(f(x))=xf'(x)-f(x)\)。\\
+（1）证明 \(\sigma\) 是 \(V\) 上的线性变换。\\
+（2）求 \(\ker\sigma\) 及 \(\operatorname{Im}\sigma\)。\\
+（3）证明 \(V=\ker\sigma\oplus\operatorname{Im}\sigma\)。
+\item[十、] （15 分）已知二次型
+\[
+f(x_1,x_2,x_3)=5x_1^2+5x_2^2+cx_3^2-2x_1x_2+6x_1x_3-6x_2x_3
+\]
+的秩为 \(2\)。\\
+（1）求参数 \(c\) 的值。\\
+（2）求正交变换化 \(f(x_1,x_2,x_3)\) 为标准形。\\
+（3）指出方程 \(f(x_1,x_2,x_3)=1\) 表示何种二次曲面。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 重根是 \(f\) 与 \(f'=3(x-1)(x+1)\) 的公根。由 \(f(1)=k-2\)、\(f(-1)=k+2\)，知所求条件为 \(k=\pm2\)。
+\item[2.] 令 \(d=|A|\)。题设给出 \(A^*=A^{\mathsf T}\)，故 \(AA^{\mathsf T}=dE\)。实非零矩阵 \(A\) 至少有一行长度平方为正，因此 \(d>0\)。取行列式得 \(d^2=d^4\)，故 \(d=1\)。
+\item[3.] 若二重特征值为 \(\lambda_0\)，可对角化性给出 \(\rank(A-\lambda_0 E)=1\)。取第 \(1,2\) 行与第 \(2,3\) 列的二阶子式，得
+\[
+2-(5-\lambda_0)=\lambda_0-3=0.
+\]
+再取左上角二阶子式得 \((2-3)(5-3)+x=0\)，所以 \(x=2\)。取第 \(1,3\) 行与第 \(2,3\) 列所得子式为 \(6-b=0\)，故 \(b=6\)。此时 \(A-3E\) 的秩为 \(1\)，且 \(\tr A=13\)，故另一个特征值为 \(7\)，确可对角化。
+\item[4.] \(\det(\lambda E-A)=(\lambda-3)(\lambda-1)^2\)。\(\rank(A-E)=2\)，故特征值 \(1\) 处有一个二阶块，所求标准形为 \(J_2(1)\oplus J_1(3)\)。
+\item[5.] \(\det A=0\) 且有非零的 \(n-1\) 阶子式，故 \(\rank A=n-1\)。由 \(AA^*=O\)，知 \(A^*\) 的列空间包含于一维空间 \(\ker A\)。又 \(A^*\ne O\)，故 \(\rank A^*=1\)。
+\item[6.] 以 \(E_{11},E_{12},E_{21},E_{22}\) 为有序基写出四个矩阵的坐标列。交换第三、四列后得到 \((x-1)I_4+J_4\)，其中 \(J_4\) 为全 \(1\) 矩阵。因此原行列式为 \(-(x-1)^3(x+3)\)，其为零当且仅当 \(x=1\) 或 \(x=-3\)。
+\end{description}
+\begin{description}
+\item[二、] 试得 \(1,3\) 为有理根。除去对应因子后，得到
+\[
+f(x)=(x-1)(x-3)(x^2-2x-1).
+\]
+二次因子的判别式 \(8\) 不是有理数平方，这就是在 \(\mathbb Q\) 上的标准分解式。在 \(\mathbb R\) 上，标准分解式为 \((x-1)(x-3)(x-1-\sqrt2)(x-1+\sqrt2)\)。
+\item[三、] 设 \(f(x)=\sum_{i=0}^n a_i x^i\in\mathbb Z[x]\)，\(n\ge1\)，且 \(a_n\ne0\)。若有素数 \(p\) 满足 \(p\nmid a_n\)、\(p\mid a_i\)（\(0\le i<n\)）及 \(p^2\nmid a_0\)，则 \(f\) 在 \(\mathbb Q[x]\) 上不可约。
+
+若不然，由 Gauss 引理可令 \(f=gh\)，其中 \(g=\sum_{i=0}^r b_i x^i\)、\(h=\sum_{j=0}^s c_j x^j\) 是两个正次数整系数多项式。由常数项的条件不妨设 \(p\mid b_0\) 而 \(p\nmid c_0\)。又 \(p\nmid b_r\)，令 \(k\) 为使 \(p\nmid b_k\) 的最小指标。由于 \(1\le k\le r<n\)，\(x^k\) 的系数应被 \(p\) 整除。但
+\[
+a_k=\sum_{i=0}^{k} b_i c_{k-i}\equiv b_k c_0\not\equiv0\pmod p
+\]
+（超出 \(h\) 次数的系数视为零），矛盾。
+\item[四、] 按首行展开得 \(D_n=3D_{n-1}-2D_{n-2}\)（\(n\ge3\)），且 \(D_1=3,\ D_2=7\)。递推特征根为 \(1,2\)，故 \(D_n=\alpha+\beta 2^n\)。代入初值得 \(\alpha=-1,\ \beta=2\)，所以 \(D_n=2^{n+1}-1\)。
+\item[五、] 由 \(A^2=B^2=E\) 知 \(|A|,|B|\) 均为 \(\pm1\)，结合 \(|A|+|B|=0\) 得 \(|A||B|=-1\)。又
+\[
+A+B=A(E+AB),\qquad E+AB=(A+B)B.
+\]
+取行列式得 \(|A+B|=|A||B||A+B|=-|A+B|\)，故 \(|A+B|=0\)。
+\item[六、] 有 \(\ker A^n\subseteq\ker A^{n+1}\)。若存在 \(\alpha\) 满足 \(A^{n+1}\alpha=0,\ A^n\alpha\ne0\)，则 \(\alpha,A\alpha,\ldots,A^n\alpha\) 线性无关。事实上，若它们有非平凡的线性关系，令 \(m\) 为最小的非零系数下标，对关系式施加 \(A^{n-m}\)，只剩 \(c_mA^n\alpha=0\)，矛盾。由于 \(n\) 维空间无法容纳 \(n+1\) 个线性无关向量，两核必相等，由秩与零度的关系得结论。
+\item[七、] 由于 \(A^{\mathsf T}=-A\)，对任意非零实列向量 \(x\)，
+\[
+x^{\mathsf T}(E-A^2)x=\|x\|^2+\|Ax\|^2>0.
+\]
+故 \(E-A^2\) 正定，从而非奇异。
+\item[八、] 令 \(u=(0,1,1)^{\mathsf T}/\sqrt2\)。在 \(u\) 方向上 \(A\) 的特征值为 \(-1\)，在其正交补上 \(A\) 恒等，故 \(A=I-2uu^{\mathsf T}\)。两特征值的 \(2025\) 次幂等于自身，因此
+\[
+A^{2025}=A=\begin{pmatrix}1&0&0\\0&0&-1\\0&-1&0\end{pmatrix}.
+\]
+\item[九、] （1）\(xf'(x)-f(x)\) 的次数不超过 \(f\) 的次数，且求导、乘以 \(x\) 及减去 \(f\) 均保持线性，故 \(\sigma\) 是 \(V\) 上的线性变换。
+
+（2）在自然基 \(1,x,\ldots,x^{n-1}\) 上有 \(\sigma(x^k)=(k-1)x^k\)。当 \(n\ge2\)，有 \(\ker\sigma=L(x)\)，而 \(\operatorname{Im}\sigma\) 由除 \(x\) 之外的各自然基向量张成。当 \(n=1\) 时，\(\ker\sigma=\{0\},\ \operatorname{Im}\sigma=V\)。
+
+（3）由上面的基分解可知 \(V=\ker\sigma+\operatorname{Im}\sigma\)，且两个子空间交于零，因此为直和。
+\item[十、] （1）二次型矩阵为
+\[
+M=\begin{pmatrix}5&-1&3\\-1&5&-3\\3&-3&c\end{pmatrix}.
+\]
+\(\det M=24(c-3)\)，故由秩为 \(2\) 得 \(c=3\)；此时左上角二阶子式为 \(24\ne0\)，秩确为 \(2\)。
+
+（2）特征值 \(9,4,0\) 对应的单位特征向量分别可取
+\[
+q_1=(1,-1,1)^{\mathsf T}/\sqrt3,\quad
+q_2=(1,1,0)^{\mathsf T}/\sqrt2,\quad
+q_3=(-1,1,2)^{\mathsf T}/\sqrt6.
+\]
+令 \(Q=(q_1,q_2,q_3)\)，作正交变换 \(X=QY\)，得 \(Q^{\mathsf T}MQ=\diag(9,4,0)\)，标准形为 \(9y_1^2+4y_2^2\)。
+
+（3）在上述坐标下，曲面方程为 \(9y_1^2+4y_2^2=1\)，\(y_3\) 任意，故为沿 \(q_3\) 方向的椭圆柱面。
+\end{description}
+\end{document}

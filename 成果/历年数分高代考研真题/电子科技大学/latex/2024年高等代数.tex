@@ -1,0 +1,100 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\newcommand{\blank}{\rule{2.5em}{.4pt}}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\begin{document}
+% 题面 S02/178–179（回忆版），解析 S07/1619–1629。
+\begin{center}
+{\Large\bfseries 电子科技大学\quad 2024 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 已知矩阵 $A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}$，$B=\frac{\sqrt3}{2}A$，则 $\begin{pmatrix}A&O\\O&B\end{pmatrix}^{n}=\blank$。
+\item[2.] 已知 $G=(\eta_1,\eta_2,\eta_3)$ 为正交矩阵，则矩阵 $A=2\eta_1\eta_1^{T}+\eta_2\eta_2^{T}+\eta_3\eta_3^{T}$ 的最小多项式为 $\blank$。
+\item[3.] 已知 $n$ 阶矩阵 $A$ 满足 $A^4=O$，则 $A$ 按照相抵分类一共可分为 $\blank$ 类。
+\item[4.] 已知矩阵 $A$ 为 $m\times n$ 矩阵，且 $\rank A=r<n$。若 $AX=b$ 有解，则解中线性无关的向量个数最多为 $\blank$ 个（按 $b=0$ 和 $b\ne0$ 分别作答）。
+\item[5.] 设 $A$ 为 $4$ 阶实对称矩阵，且有三个特征值 $\lambda_1=1,\lambda_2=3,\lambda_3=4$，又 $|A|=-12$。设 $V_i$ 是 $\lambda_i$ 的特征子空间，则 $\dim((V_1\oplus V_2\oplus V_3)^\perp)=\blank$。
+\item[6.] 已知 $\Phi$ 是 $\operatorname{End}_F(V)$ 上的线性变换，并且多项式 $f(x)$ 无重根，则 $\im f(\Phi)+\im f'(\Phi)=\blank$。
+\end{description}
+\subsection*{二、计算题和证明题}
+\begin{description}
+\item[7.] 已知矩阵
+\[
+ A=\begin{pmatrix}0&1&0&0&0\\0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1\\32&0&0&0&0\end{pmatrix}.
+\]
+计算 $f(x)=|xI-A|$，并求 $\tr((xI-A)^*)-f'(x)$。
+\item[8.] 已知 $4$ 阶正交矩阵 $A$ 没有实特征值。证明存在正交矩阵 $Q$，使得
+\[
+ Q^TAQ=\begin{pmatrix}
+ \cos\theta_1&\sin\theta_1&0&0\\
+ -\sin\theta_1&\cos\theta_1&0&0\\
+ 0&0&\cos\theta_2&-\sin\theta_2\\
+ 0&0&\sin\theta_2&\cos\theta_2
+ \end{pmatrix},\quad \theta_i\notin\pi\mathbb Z\ (i=1,2).
+\]
+\item[9.] 设 $V$ 是数域 $F$ 上的 $n$ 维线性空间，$\Phi\in\operatorname{End}_F(V)$，$f(x)$ 是 $\Phi$ 的最小多项式。
+\par (1) 证明 $\Phi$ 可对角化的充要条件是 $f(x)$ 可分解为互素一次因式的乘积。
+\par (2) 若 $A^5=I$，$A\in\mathbb Q^{n\times n}$，当 $F=\mathbb Q$ 或 $F=\mathbb C$ 时，$A$ 是否可对角化？请说明理由。
+\pagebreak
+\item[10.] 已知矩阵 $A=P\begin{pmatrix}2&3&0\\0&2&3\\0&0&2\end{pmatrix}P^{-1}$，且 $C(A)=\{X\in\mathbb R^{3\times3}\mid AX=XA\}$。
+\par (1) 证明 $C(A)$ 是 $\mathbb R^{3\times3}$ 的子空间。
+\par (2) 求 $C(A)$ 的维数和基。
+\item[11.] 已知矩阵 $A^T=A$，$B^T=-B$，$AB=BA$ 且 $A$ 可逆，$C=A^{-1}B$。
+\par (1) 证明 $C$ 为反对称矩阵。
+\par (2) $V$ 为标准 $n$ 维欧氏空间，记 $\Phi(\alpha)=C\alpha$。证明对任意 $\alpha\in V$ 有 $\Phi(\alpha)\perp\alpha$。
+\par (3) 证明 $-C^2$ 非负定。
+\item[12.] 已知 $V$ 为 $n$ 维欧氏空间，且 $\sigma,\tau\in\operatorname{End}(V)$。证明
+\[
+ \dim\ker(\sigma\tau)\le\dim\ker\sigma+\dim\ker\tau.
+\]
+以此证明 $\rank(AB)\ge\rank A+\rank B-n$，其中 $A,B\in\mathbb R^{n\times n}$。
+\item[13.] 已知二次型
+\[
+ f(x_1,x_2,x_3)=(x_1,x_2,x_3)\begin{pmatrix}1&4&-1\\0&2&-3\\1&-1&3\end{pmatrix}
+ \begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}.
+\]
+试将 $f$ 化为标准形。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 记 $R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}$。因 $A=\sqrt2 R(\pi/4)$，$B=\frac{\sqrt6}{2}R(\pi/4)$，所求为
+\[
+ \operatorname{diag}\bigl(2^{n/2}R(n\pi/4),(3/2)^{n/2}R(n\pi/4)\bigr).
+\]
+\item[2.] 由 $A=G\operatorname{diag}(2,1,1)G^T$，最小多项式为 $(x-1)(x-2)$。
+\item[3.] 幂零 Jordan 块的阶数至多为 $4$。块数 $b$ 可以取 $\lceil n/4\rceil$ 到 $n$ 之间的任意整数，因为分配给 $b$ 个块各一个维数后，还余 $n-b\le3b$ 个维数。每块的核维数为 $1$，故秩为 $n-b$。相抵类由秩决定，共 $n-\lceil n/4\rceil+1$ 类。
+\item[4.] 若 $b=0$，答案为 $\dim\ker A=n-r$。若 $b\ne0$，取特解 $X_0$ 及 $\ker A$ 的基 $\xi_1,\dots,\xi_{n-r}$。所有解都在 $\operatorname{span}\{X_0\}\oplus\ker A$ 内，而 $X_0,X_0+\xi_1,\dots,X_0+\xi_{n-r}$ 是该空间的一组基，故最多有 $n-r+1$ 个线性无关的解。
+\item[5.] 第四个特征值为 $-12/(1\cdot3\cdot4)=-1$。前三个特征子空间的直和为 $3$ 维，故正交补的维数为 $1$。
+\item[6.] 由 $\gcd(f,f')=1$，存在 $u,v$ 使得 $uf+vf'=1$。代入 $\Phi$ 后得到恒等映射 $u(\Phi)f(\Phi)+v(\Phi)f'(\Phi)$。各多项式算子可交换，故任一向量都是两个像空间中向量的和，答案为 $\operatorname{End}_F(V)$。
+\end{description}
+\subsection*{二、计算题和证明题}
+\begin{description}
+\item[7.] 行列式按排列展开，只有恒等排列与一个五循环有贡献，故 $f(x)=x^5-32$。对 $xI-A$ 的各列逐列求导，所得行列式之和恰为主余子式之和，即 $\tr((xI-A)^*)$。所求差为 $0$。
+\item[8.] 取非实特征值 $\lambda$ 的复特征向量 $u+iv$。其实、虚部线性无关，且由 $A(u+iv)=\lambda(u+iv)$ 可知它们张成一个实不变平面 $W$。因为 $A$ 正交，$W^\perp$ 也不变。两个平面上的限制都是无实特征值的二维正交变换，行列式均为 $1$，故在正交基下是旋转。分别选取两平面的正交基并适当选择角度符号，即得所需矩阵。
+\item[9.] (1) 若 $\Phi$ 可对角化，最小多项式是各不同特征值所对应一次因式的乘积。反之，由互素因式的核直和分解，$V$ 是各特征子空间的直和，因而 $\Phi$ 可对角化。
+\par (2) $m_A(x)\mid x^5-1$，故在 $\mathbb C$ 上必可对角化。在 $\mathbb Q$ 上，$x^5-1=(x-1)\Phi_5(x)$，其中 $\Phi_5(x)=x^4+x^3+x^2+x+1$ 不可约（对 $\Phi_5(x+1)$ 用 Eisenstein 判别法）。因此 $A$ 在 $\mathbb Q$ 上可对角化当且仅当 $A=I$。例如 $\Phi_5$ 的伴随矩阵满足五次幂为 $I$，但在 $\mathbb Q$ 上不可对角化。
+\item[10.] (1) $C(A)$ 是线性映射 $X\mapsto AX-XA$ 的核。
+\par (2) 记 $N=E_{12}+E_{23}$。置 $Y=P^{-1}XP$，条件等价于 $NY=YN$。比较矩阵各项得 $Y=aI+bN+cN^2$。所以维数为 $3$，一组基为 $I,PNP^{-1},PN^2P^{-1}$。
+\item[11.] (1) 由交换性，$C^T=-BA^{-1}=-A^{-1}B=-C$。
+\par (2) $\alpha^TC\alpha$ 作为实标量等于其转置，也等于 $-\alpha^TC\alpha$，因而为 $0$。
+\par (3) $-C^2=C^TC$，故 $\alpha^T(-C^2)\alpha=\|C\alpha\|^2\ge0$。
+\item[12.] 限制映射 $\tau|_{\ker(\sigma\tau)}$ 的核为 $\ker\tau$，像包含于 $\ker\sigma$，由秩-零度定理即得维数不等式。取 $\sigma,\tau$ 的矩阵分别为 $A,B$，代入 $\dim\ker T=n-\rank T$ 即得秩不等式。
+\item[13.] 展开并配方可得
+\[
+ f=x_1^2+4x_1x_2+2x_2^2-4x_2x_3+3x_3^2
+   =(x_1+2x_2)^2-2(x_2+x_3)^2+5x_3^2.
+\]
+令 $y_1=x_1+2x_2,\ y_2=x_2+x_3,\ y_3=x_3$，得到标准形 $y_1^2-2y_2^2+5y_3^2$。
+\end{description}
+\end{document}

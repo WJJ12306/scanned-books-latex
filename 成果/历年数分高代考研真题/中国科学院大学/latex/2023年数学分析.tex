@@ -1,0 +1,86 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+% 题面 S01/22–23，原附答案未见。
+\begin{center}
+{\Large\bfseries 中国科学院大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 解答如下问题。
+\begin{enumerate}
+\item 求极限 \(\displaystyle\lim_{n\to\infty}\left(\frac{2+\sqrt[n]{64}}3\right)^{2n+1}\)。
+\item 证明数列 \(\displaystyle a_n=1+\frac12+\cdots+\frac1n-\ln n\) 收敛。
+\end{enumerate}
+\item[2.] 设 \(f(x)\) 在 \([a,b]\) 上连续，且对任意 \(x\in[a,b]\)，存在 \(y\in[a,b]\)，使得 \(|f(y)|\le\frac12|f(x)|\)。证明存在 \(\xi\in[a,b]\)，使得 \(f(\xi)=0\)。
+\item[3.] 设 \(f(x)\) 为 \([a,b]\) 上的二阶可导函数，\(f(a)=f(b)=0\)，并存在一点 \(c\in(a,b)\)，使得 \(f(c)=0\)，且 \(f(x)\) 非常值函数。证明存在 \(\xi\in(a,b)\)，使得 \(f''(\xi)<0\)。
+\item[4.] 对于 Dirichlet 级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{a_n}{n^x}\)，若级数在 \(x=x_0\) 处收敛，证明该级数在 \([x_0,+\infty)\) 一致收敛。特别地，级数在 \(x>x_0+1\) 时绝对收敛。
+\item[5.] 设 \(f(x)\) 是 \(\R\) 上以 \(2\pi\) 为周期的二阶连续可微函数，证明 \(f(x)\) 的傅里叶级数在 \(\R\) 上一致收敛于 \(f(x)\)。
+\item[6.] 证明曲面
+\[
+ f\left(\frac{x-a}{z-c},\frac{y-b}{z-c}\right)=0
+\]
+上任意一点处的切平面过某个定点。其中 \(f\) 是连续可微函数。
+\item[7.] 求曲线 \(\begin{cases}z=x^2+2y^2,\\x+y=c\end{cases}\) 上 \(z\) 值最小的一点 \(P\)。
+\item[8.] 计算曲线积分
+\[
+ \int_L\frac{(x-\tfrac12-y)\dd x+(x-\tfrac12+y)\dd y}
+ {(x-\tfrac12)^2+y^2}.
+\]
+其中 \(L\) 是连接 \((0,-1)\) 与 \((0,1)\) 的曲线，且位于 \((\tfrac12,0)\) 的右侧。
+\item[9.] 证明
+\[
+ \frac12\iint_{\Omega}\cos(\widehat{\boldsymbol r,\boldsymbol n})\dd S
+ =\iiint_V\frac{1}{r}\dd x\dd y\dd z.
+\]
+其中 \(\Omega\) 是包围 \(V\) 的曲面，\(r=\sqrt{x^2+y^2+z^2}\)，\(\boldsymbol r=(x,y,z)\)，\(\boldsymbol n\) 为 \(\Omega\) 的外法线方向。
+\item[10.] 计算积分 \(\displaystyle\int_0^{+\infty}e^{-x^2}\cos(\alpha x)\dd x\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.]
+\begin{enumerate}
+\item 设 \(u=\ln64\)。由 \(e^{u/n}=1+u/n+O(n^{-2})\)，原式的对数为
+\[
+ (2n+1)\ln\bigl(1+u/(3n)+O(n^{-2})\bigr)\longrightarrow 2u/3.
+\]
+故极限为 \(64^{2/3}=16\)。
+\item 因为 \(\ln(1+1/n)=\int_n^{n+1}t^{-1}\dd t>1/(n+1)\)，所以 \(a_{n+1}<a_n\)。又 \(\sum_{k=1}^n k^{-1}\ge\int_1^{n+1}t^{-1}\dd t>\ln n\)，故单调有下界，数列收敛。
+\end{enumerate}
+\item[2.] 令 \(x_0\) 为 \(|f|\) 在 \([a,b]\) 上的最小值点。按题设选取 \(y\)，则 \(|f(x_0)|\le |f(y)|\le |f(x_0)|/2\)，于是 \(f(x_0)=0\)。
+\item[3.] 反设 \(f''\ge0\)，则 \(f'\) 单调不减。由 Rolle 定理，存在 \(u\in(a,c)\)、\(v\in(c,b)\) 使 \(f'(u)=f'(v)=0\)，从而 \(f'\) 在 \([u,v]\) 上恒为零，\(f\) 在该区间恒为 \(f(c)=0\)。在 \((a,u)\) 上 \(f'\le0\)，在 \((v,b)\) 上 \(f'\ge0\)。结合 \(f(a)=f(u)=f(v)=f(b)=0\)，得 \(f\) 在全区间恒为零，矛盾。
+\item[4.] 令 \(b_n=a_n/n^{x_0}\)，\(t=x-x_0\ge0\)。由 \(\sum b_n\) 收敛，对任意 \(\varepsilon>0\)，充分大的 \(m\) 满足 \(|B_k|<\varepsilon\)（\(k\ge m\)），其中 \(B_k=\sum_{n=m}^k b_n\)。Abel 求和给出
+\[
+ \left|\sum_{n=m}^N b_n n^{-t}\right|
+ \le\varepsilon\left(N^{-t}+\sum_{k=m}^{N-1}(k^{-t}-(k+1)^{-t})\right)
+ =\varepsilon m^{-t}\le\varepsilon.
+\]
+由一致 Cauchy 准则得结论。又 \(b_n\) 有界，故 \(t>1\) 时由 \(p\) 级数的比较判别法得绝对收敛。
+\item[5.] 记 \(c_n=(2\pi)^{-1}\int_{-\pi}^{\pi}f(x)e^{-inx}\dd x\)。周期性使两次分部积分的边界项均为零，故 \(n\ne0\) 时 \(|c_n|\le \|f''\|_\infty/n^2\)。由 Weierstrass 判别法，傅里叶级数一致收敛。又 \(f\) 连续可微，Dirichlet 收敛定理给出逐点极限为 \(f\)，故一致极限即 \(f\)。
+\item[6.] 设 \(A=(a,b,c)\)，\(Q=(x,y,z)\) 为曲面上一点。对 \(t\) 充分接近 \(1\)，\(A+t(Q-A)\) 的两个比值与 \(Q\) 的相同，故整段直线位于曲面上。其方向 \(Q-A\) 属于 \(Q\) 处的切平面，于是该平面通过 \(A\)。
+\item[7.] 代入 \(x=c-y\) 得 \(z=3(y-c/3)^2+2c^2/3\)。故 \(P=(2c/3,c/3,2c^2/3)\)。
+\pagebreak[4]
+\item[8.] 取 \(L\) 从 \((0,-1)\) 到 \((0,1)\)；按从奇点右侧绕行的题意，在沿负水平射线切开的平面上取辐角 \(\theta=\arg(u+iv)\in(-\pi,\pi)\)，其中 \(u=x-\tfrac12\)、\(v=y\)。被积微分式为
+\[
+ \frac12\,\mathrm d\ln(u^2+v^2)+\mathrm d\theta.
+\]
+两端半径相同，辐角差为 \(2(\pi-\arctan 2)=\pi+2\arctan(1/2)\)，即所求积分。若允许路径多绕奇点，则辐角增量相应增加 \(2k\pi\)（\(k\) 为有向绕数差）；反向时积分取相反数。
+\item[9.] 取向量场 \(F=\boldsymbol r/r\)，则 \(r>0\) 时 \(\operatorname{div}F=2/r\)，且 \(F\cdot\boldsymbol n=\cos(\widehat{\boldsymbol r,\boldsymbol n})\)（\(\boldsymbol n\) 取单位外法向）。应用散度定理即得。若区域遇到原点，先去掉半径 \(\varepsilon\) 的小球；新增球面通量绝对值不超过 \(4\pi\varepsilon^2\)，漏去的 \(1/r\) 积分不超过 \(2\pi\varepsilon^2\)。令 \(\varepsilon\downarrow0\)，利用外表面通量的可积性取极限。
+\item[10.] 设 \(I(\alpha)\) 为所求积分。用 \(xe^{-x^2}\) 作控制函数可在积分号内求导，再分部积分，得
+\[
+ I'(\alpha)=-\int_0^\infty xe^{-x^2}\sin(\alpha x)\dd x
+ =-\frac{\alpha}{2}I(\alpha).
+\]
+由高斯积分 \(I(0)=\sqrt\pi/2\)，故 \(I(\alpha)=\tfrac{\sqrt\pi}{2}e^{-\alpha^2/4}\)。
+\end{description}
+\end{document}

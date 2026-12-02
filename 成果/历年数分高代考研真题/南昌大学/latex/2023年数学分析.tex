@@ -1,0 +1,128 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dif}{\mathop{}\!\mathrm{d}}
+\begin{document}
+% S01，第 109–110 物理页，汇编第 115 卷。
+\begin{center}
+{\Large\bfseries 南昌大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+
+\item[一、] 计算题。
+\begin{enumerate}[label=(\arabic*)]
+\item 求极限
+\[
+\lim_{n\to\infty}\left(\frac{1}{\sqrt{n^2+1^2}}+\frac{1}{\sqrt{n^2+2^2}}+\cdots+\frac{1}{\sqrt{n^2+n^2}}\right).
+\]
+\item 求极限 \(\displaystyle\lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{x^2\tan^2x}\)。
+\item 设 \(f(x)=\int_1^x e^{-t^2}\dif t\)，求 \(\displaystyle\int_0^1 x^2f(x)\dif x\)。
+\item 设 \(u=x^2+y^2+z^2\)，\(z=f(x,y)\) 是由 \(x^2+y^2+z^2=3xyz\) 在 \(2z-3xy\ne0\) 处确定的隐函数，求 \(u_{xx}\)。
+\end{enumerate}
+\item[二、] 将积分 \(\displaystyle\int_0^1\dif x\int_0^{1-x}\dif y\int_0^{x+y} f(x,y,z)\dif z\) 交换积分次序，变为先对 \(x\) 再对 \(y\) 最后对 \(z\) 的累次积分。
+\item[三、] 记 \(\Sigma\colon z=\sqrt{a^2-x^2-y^2}\) 为半径 \(a>0\) 的上半球面，取上侧。求
+\[
+ I=\iint_\Sigma (x^3+az^2)\dif y\dif z+(y^3+ax^2)\dif z\dif x+(z^3+ay^2)\dif x\dif y.
+\]
+\item[四、] 设 \(f(x)\) 在 \((0,+\infty)\) 上可导，且 \(\lim_{x\to+\infty}f'(x)=0\)。证明 \(\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x}=0\)。
+\item[五、] 设 \(f(x)\) 在 \([a,b]\) 上有界，\(c_n\in[a,b]\)，数列 \(\{c_n\}\) 收敛。证明，若 \(f(x)\) 在 \([a,b]\) 上的间断点均在 \(\{c_n:n=1,2,\ldots\}\) 中，则 \(f(x)\) 在 \([a,b]\) 上可积。
+\item[六、] 设无穷积分 \(\displaystyle\int_a^{+\infty}f(x)\dif x\) 收敛，证明 \(F(x)=\int_a^x f(t)\dif t\) 在 \([a,+\infty)\) 上一致连续。
+\item[七、] 叙述数列柯西收敛准则，并用致密性定理证明该准则。
+\newpage
+\item[八、] 设数项级数 \(\sum_{n=1}^\infty a_n\) 收敛，则下列级数是否一定收敛？若收敛，请证明。若不收敛，请举例说明。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\displaystyle\sum_{n=1}^\infty a_n^2\)。
+\item \(\displaystyle\sum_{n=1}^\infty \sqrt{a_n}\)（\(a_n\ge0\)）。
+\item \(\displaystyle\sum_{n=1}^\infty \sqrt{a_na_{n+1}}\)（\(a_n\ge0\)）。
+\end{enumerate}
+\item[九、] 设 \(f(x)=\displaystyle\sum_{n=1}^\infty\frac{x^n}{n^2\ln(1+n)}\)。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item \(f(x)\) 在 \([-1,1]\) 上连续。
+\item \(f(x)\) 在 \(x=-1\) 处右可导。
+\end{enumerate}
+\item[十、] 设 \(p\) 为正整数，
+\[
+ f(x,y)=
+ \begin{cases}
+ (x+y)^p\sin\frac{1}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\
+ 0,&x^2+y^2=0.
+ \end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item \(p\) 取何值时，\(f(x,y)\) 在原点连续？
+\item \(p\) 取何值时，\(f_x(0,0),f_y(0,0)\) 存在？
+\item \(p\) 取何值时，\(f(x,y)\) 的一阶偏导数在原点处连续？
+\end{enumerate}
+\item[十一、] 证明关于参数 \(y\) 的积分 \(\displaystyle\int_0^{+\infty}e^{-xy}\sin x\dif x\) 在 \((0,+\infty)\) 上收敛，在 \([a,+\infty)\)（\(a>0\)）上一致收敛，在 \((0,+\infty)\) 上非一致收敛。
+
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+
+\item[一、]
+\begin{enumerate}[label=(\arabic*)]
+\item 写为 \(\frac1n\sum_{k=1}^n [1+(k/n)^2]^{-1/2}\)，故极限为 \(\int_0^1(1+t^2)^{-1/2}\dif t=\ln(1+\sqrt2)\)。
+\item 展开得 \(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)\)，\(e^{-x^2/2}=1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4)\)，且 \(x^2\tan^2 x\sim x^4\)，故极限为 \(-1/12\)。
+\item 换序后令 \(u=t^2\)，有
+\begin{align*}
+\int_0^1 x^2 f(x)\dif x
+&=-\int_0^1 e^{-t^2}\left(\int_0^t x^2\dif x\right)\dif t\\
+&=-\frac13\int_0^1 t^3 e^{-t^2}\dif t
+=-\frac16\int_0^1 u e^{-u}\dif u
+=\frac{2/e-1}{6}.
+\end{align*}
+\item 记 \(D=2z-3xy\)，\(q=(3yz-2x)/D\)。隐式求导得 \(z_x=q\)，\(Dz_{xx}=6yq-2-2q^2\)。由 \(u=3xyz\) 再求两次偏导，得
+\[
+ u_{xx}=3y\left(2q+x\frac{6yq-2-2q^2}{D}\right).
+\]
+\end{enumerate}
+\item[二、] 积分域满足 \(x,y\ge0,\ 0\le z\le x+y\le1\)。给定 \(z,y\) 时，\(x\) 的下限是 \(\max(0,z-y)\)，故结果为
+\[
+\int_0^1\dif z\left(
+\int_0^z\dif y\int_{z-y}^{1-y} f(x,y,z)\dif x
++\int_z^1\dif y\int_0^{1-y} f(x,y,z)\dif x
+\right).
+\]
+\item[三、] 上半球面的上侧是外侧。补入 \(z=0\) 的底圆盘，其外法向朝下，底面通量为
+\[
+-a\iint_{x^2+y^2\le a^2}y^2\dif x\dif y=-\frac{\pi a^5}{4}.
+\]
+由 Gauss 公式，闭面通量是上半球体内散度 \(3(x^2+y^2+z^2)\) 的积分，即 \(2\pi\int_0^a3r^4\dif r=6\pi a^5/5\)。两者相减得 \(I=29\pi a^5/20\)。
+\item[四、] 给定 \(\varepsilon>0\)，取 \(A>0\) 使 \(t>A\) 时 \(|f'(t)|<\varepsilon/2\)。对 \(x>A\) 用中值定理，得 \(|f(x)/x|\le |f(A)|/x+\frac{\varepsilon}{2}(x-A)/x<\varepsilon\) 对充分大的 \(x\) 成立。
+\item[五、] 设 \(|f|\le M\)。用一个任意短的开区间覆盖 \(\lim c_n\) 及数列尾部，再用有限个开区间覆盖其余各点，可使这些区间总长小于 \(\varepsilon/[4(M+1)]\)。将其并集的边界加入分划，覆盖部分对 Darboux 上下和之差的贡献小于 \(\varepsilon/2\)。剩余部分是有限个闭区间，\(f\) 在其上连续，故一致连续。适当细分这些闭区间可将其余贡献也控制在 \(\varepsilon/2\) 内，故 \(f\) 可积。
+\item[六、] 局部可积使 \(F\) 在每个紧区间上连续，而无穷积分收敛使 \(F(x)\to L\)。取 \(A\ge a\) 使 \(x\ge A\) 时 \(|F(x)-L|<\varepsilon/2\)，并由 \(F\) 在 \([a,A+1]\) 上的一致连续取相应 \(\delta\le1\)。若 \(|x-y|<\delta\) 且较小者低于 \(A\)，则两点都在该紧区间内。否则两点都在尾部，\(|F(x)-F(y)|<\varepsilon\)。故 \(F\) 一致连续。
+\item[七、] 实数列收敛当且仅当对任意 \(\varepsilon>0\)，存在 \(N\) 使 \(m,n\ge N\) 时 \(|a_n-a_m|<\varepsilon\)。必要性由三角不等式即得。反之，取 \(\varepsilon=1\) 知数列有界。由致密性定理，存在子列 \(a_{n_k}\to L\)。给定 \(\varepsilon>0\)，先对 \(\varepsilon/2\) 取 \(N\)，再选 \(n_k\ge N\) 且 \(|a_{n_k}-L|<\varepsilon/2\)，于是 \(n\ge N\) 时 \(|a_n-L|<\varepsilon\)。
+\newpage
+\item[八、]
+\begin{enumerate}[label=(\arabic*)]
+\item 不一定。取 \(a_n=(-1)^n/\sqrt n\)，原级数收敛而平方级数是调和级数。
+\item 不一定。取 \(a_n=1/n^2\)，开方后的级数发散。
+\item 一定。由 \(\sqrt{a_na_{n+1}}\le(a_n+a_{n+1})/2\)，比较即得。
+\end{enumerate}
+\item[九、]
+\begin{enumerate}[label=(\arabic*)]
+\item 在 \([-1,1]\) 上通项绝对值不超过 \(1/(n^2\ln 2)\)，由 Weierstrass 判别法，级数一致收敛，故和函数连续。
+\item 导数级数为 \(\sum_{n=1}^\infty x^{n-1}/[n\ln(1+n)]\)。当 \(x=-t\)，\(t\in[0,1]\) 时，其项交错且绝对值随 \(n\) 递减，余项一致地由 \(1/[(N+1)\ln(N+2)]\) 控制。故它在 \([-1,0]\) 一致收敛，其和 \(g\) 连续，并在 \((-1,0)\) 等于 \(f'\)。对 \([-1,x]\) 用中值定理后令 \(x\downarrow-1\)，得到右导数 \(g(-1)=\sum_{n=1}^\infty(-1)^{n-1}/[n\ln(1+n)]\)。
+\end{enumerate}
+\item[十、] 记 \(r=\sqrt{x^2+y^2}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 对所有正整数 \(p\)，\(|f(x,y)|\le(\sqrt2\,r)^p\)，故在原点连续。
+\item 两轴差商都为 \(h^{p-1}\sin(1/|h|)\)。当 \(p\ge2\) 时趋于零，当 \(p=1\) 时振荡，故恰在 \(p\ge2\) 时两个偏导都存在。
+\item 当 \(r>0\) 时，
+\[
+ f_x=p(x+y)^{p-1}\sin(1/r)-(x+y)^p\frac{x}{r^3}\cos(1/r),
+\]
+\(f_y\) 将第二项的 \(x\) 换为 \(y\)。两项分别为 \(O(r^{p-1})\) 与 \(O(r^{p-2})\)，故 \(p\ge3\) 时连续。若 \(p=2\)，取 \(x=1/(2\pi n),y=0\) 时 \(f_x=-1\)，取对称的点时 \(f_y=-1\)，与原点偏导值 \(0\) 不同。因此恰在 \(p\ge3\) 时两者都连续。
+\end{enumerate}
+\item[十一、] \(y>0\) 时可用 \(e^{-xy}\) 控制而绝对收敛。在 \(y\ge a>0\) 时，尾积分绝对值不超过 \(e^{-aR}/a\)，故一致收敛。对 \(R=2\pi m\)，尾积分恰为
+\(\int_R^\infty e^{-xy}\sin x\dif x=e^{-Ry}/(1+y^2)\)，当 \(y\downarrow0\) 趋于 \(1\)，故在 \(y>0\) 上尾积分不一致趋零。
+
+\end{description}
+\end{document}

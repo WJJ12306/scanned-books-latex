@@ -1,0 +1,112 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*),nosep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/55–56。参考答案自编。
+\begin{center}
+{\Large\bfseries 天津大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 证明数列 \(\{\sin n\}\) 发散。
+\item[二、] 设 \(f(x)\) 在 \(x=0\) 处连续，且对任意的 \(x\in\R\)，有 \(f(x)=f(3x)\)。证明 \(f(x)\) 是常值函数。
+\item[三、] 已知 \(f(x)\) 在 \((-1,1)\) 上有任意阶导数，\(f(0)=0\)，且对任意的正整数 \(n\) 都有 \(f^{(n)}(0)=0\)。设存在 \(C\ge0\)，使得对任意的正整数 \(n\) 和 \(x\in(-1,1)\)，有 \(\lvert f^{(n)}(x)\rvert\le n!C^n\)。证明 \(f(x)\) 在 \((-1,1)\) 上恒为零。
+\item[四、] 设 \(a,b,c,d\) 皆为常数，\(cd\ne0\)。说明并给出理由，当 \(a,b,c,d\) 满足什么条件时，\(f(x)=(ax+b)/(cx+d)\) 无极值（按非严格局部极值定义）。
+\item[五、] 设 \(f(x)\) 在 \((0,1)\) 上可导，在 \([0,1]\) 上连续，且 \(f(1)-f(0)=2\e^{-1}-1\)。证明存在 \(\xi\in(0,1)\)，使得
+\[
+\e^{\xi^2}f'(\xi)+2\xi^3=0.
+\]
+\item[六、] 设
+\[
+f(x)=\begin{cases}x^2,&x\in[0,\pi],\\(x+2\pi)^2,&x\in[-\pi,0).\end{cases}
+\]
+\begin{enumerate}
+\item 求 \(f(x)\) 的傅里叶级数与傅里叶级数的和函数。
+\item 证明 \(\displaystyle\sum_{n=1}^{\infty}n^{-2}=\pi^2/6\)。
+\end{enumerate}
+\item[七、] 设级数 \(\displaystyle\sum_{n=1}^\infty\frac{\sin nx}{1+nx^2}\)。
+\begin{enumerate}
+\item 当 \(x\) 取何值时，级数绝对收敛？并说明理由。
+\item 当 \(x\) 取何值时，级数条件收敛？并说明理由。
+\end{enumerate}
+\item[八、] 求积分 \(\displaystyle I(a)=\int_0^{+\infty}\frac{\arctan(ax)}{x(1+x^2)}\dd x,\quad a>0\)。
+\item[九、] 求曲面积分
+\[
+\iint_S (z^3-x)\dd y\dd z-xy\dd z\dd x-3z\dd x\dd y,
+\]
+其中 \(S\) 是由曲面 \(z=4-y^2\)，平面 \(x=0\)、\(x=3\) 以及 \(O_{xy}\) 平面围成立体的表面，取外侧。
+\item[十、] 说明在什么条件下，方程 \(F(x_1,x_2,\ldots,x_n)=0\) 能在 \(x_0\in\R^n\) 附近分别唯一确定可微函数
+\[
+x_j=x_j(x_1,\ldots,x_{j-1},x_{j+1},\ldots,x_n),
+\]
+并说明理由。在该方程所定义的曲面上、\(x_0\) 附近，求
+\[
+\frac{\partial x_1}{\partial x_2}(x)\cdot
+\frac{\partial x_2}{\partial x_3}(x)\cdots
+\frac{\partial x_{n-1}}{\partial x_n}(x)\cdot
+\frac{\partial x_n}{\partial x_1}(x).
+\]
+\item[十一、] 设函数 \(u\) 在 \(\R^n\) 上可微，且存在常数 \(c_0>0\)，使得
+\[
+\lim_{\lvert x\rvert\to+\infty}|x\cdot\nabla u(x)|\ge c_0,
+\qquad \nabla=(\partial_{x_1},\ldots,\partial_{x_n}).
+\]
+\begin{enumerate}
+\item 证明：若 \(\displaystyle\lim_{\lvert x\rvert\to+\infty}u(x)=+\infty\)；后续题文缺失。
+\item 当 \(n\ge2\) 时，证明存在 \(\xi_0\in\R^n\)，使得 \(\nabla u(\xi_0)=0\)。
+\end{enumerate}
+\item[十二、] 设 \(\R^3\) 上的函数 \(u\) 具有二阶连续偏导数，且不恒为常数，并满足 \(\Delta u+u^5=0\)，其中 \(\Delta=\partial_x^2+\partial_y^2+\partial_z^2\)。令 \(u_\lambda(x,y,z)=\lambda^\alpha u(\lambda x,\lambda y,\lambda z)\)，\(\alpha\) 是某非零常数，使得对任意 \(\lambda>0\)，都有 \(\Delta u_\lambda+u_\lambda^5=0\)。
+\begin{enumerate}
+\item 求常数 \(\alpha\)。
+\item 若 \(\displaystyle\int_{\R^3}|\nabla u|^2\dd x\dd y\dd z\) 收敛，证明对任意 \(\lambda>0\)，有 \(\displaystyle\int_{\R^3}|\nabla u_\lambda|^2\dd x\dd y\dd z=\int_{\R^3}|\nabla u|^2\dd x\dd y\dd z\)，其中 \(\nabla=(\partial_x,\partial_y,\partial_z)\)。
+\item 假设 \(D\) 是 \(\R^3\) 中由有界光滑曲面 \(\partial D\) 围成的区域，且 \(u|_{\partial D}=0\)。证明 \(\displaystyle\int_D|u|^6\dd x\dd y\dd z=\int_D|\nabla u|^2\dd x\dd y\dd z\)。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 若 \(\sin n\to L\)，由 \(\sin(n+2)+\sin n=2\cos 1\sin(n+1)\) 得 \(L=0\)。再由 \(\sin(n+1)=\sin n\cos 1+\cos n\sin 1\) 得 \(\cos n\to0\)，与平方和为 \(1\) 矛盾。
+\item[二、] \(f(x)=f(x/3^k)\to f(0)\)，故 \(f\equiv f(0)\)。
+\item[三、] \(C=0\) 时 \(f'=0\)。设 \(C>0\)，在任一点 \(a\) 的泰勒余项由 \((C|x-a|)^{m+1}\) 控制，故 \(f\) 在 \(|x-a|<1/C\) 内等于其泰勒级数。全体使 \(f\) 在某邻域恒零的点构成非空开集（包含 \(0\)）。若这些点趋于区间内的 \(a\)，则由各阶导数的连续性，\(f\) 及其各阶导数在 \(a\) 均为零。泰勒展开表明该集合也相对闭，故它是整个 \((-1,1)\)。
+\item[四、] 条件是 \(ad-bc\ne0\)。此时 \(f'(x)=(ad-bc)/(cx+d)^2\) 处处非零。若 \(ad-bc=0\)，则 \(f=a/c\)，定义域内各点都是局部极大点和局部极小点。
+\item[五、] 令 \(g(x)=f(x)-(1+x^2)\e^{-x^2}\)，有 \(g(1)=g(0)\)。由罗尔定理，某个 \(\xi\) 满足 \(0=g'(\xi)=f'(\xi)+2\xi^3\e^{-\xi^2}\)。
+\item[六、] 在一个周期 \((0,2\pi)\) 上可用 \(x^2\) 计算系数。分部积分得
+\[
+\frac{a_0}{2}=\frac{4\pi^2}{3},\qquad a_n=\frac4{n^2},\qquad b_n=-\frac{4\pi}{n}.
+\]
+故级数为 \(\displaystyle 4\pi^2/3+\sum_{n\ge1}(4\cos(nx)/n^2-4\pi\sin(nx)/n)\)。由狄利克雷收敛定理，在 \(2k\pi<x<2(k+1)\pi\) 时和为 \((x-2k\pi)^2\)，在 \(x=2k\pi\) 时和为 \(2\pi^2\)。代入 \(x=0\) 即得所求和式。
+\item[七、] \(x\in\pi\mathbb Z\) 时各项均为零。否则 \(\sin(nx)\) 的部分和有界（用几何和），而 \(1/(1+nx^2)\) 单调趋零，由狄利克雷判别法收敛。由
+\[
+|\sin x|\le|\sin((n+1)x)|+|\sin(nx)|
+\]
+可知 \(\sum_{n\ge1}|\sin(nx)|/n\) 发散，否则相邻两项的加权和也会收敛，与调和级数发散矛盾。因 \(1/(1+nx^2)\sim 1/(nx^2)\)，故此时条件收敛。
+\item[八、] 令 \(I(0)=0\)。被积函数对 \(a\) 的导数由 \(1/(1+x^2)\) 控制，故
+\[
+I'(a)=\int_0^\infty\frac{\dd x}{(1+x^2)(1+a^2x^2)}=\frac{\pi}{2(1+a)}.
+\]
+最后一步由部分分式（\(a=1\) 由连续性）或直接积分得出。故 \(I(a)=\tfrac{\pi}{2}\log(1+a)\)。
+\item[九、] 散度为 \(-4-x\)。横截面积为 \(\int_{-2}^2(4-y^2)\dd y=32/3\)，由高斯公式得值为 \(\frac{32}{3}\int_0^3(-4-x)\dd x=-176\)。
+\item[十、] 一组充分条件为 \(F\) 在 \(x_0\) 近旁为 \(C^1\)、\(F(x_0)=0\) 且 \(F_{x_j}(x_0)\ne0\) 对每个 \(j\) 成立。隐函数定理逐个给出所求函数。由隐式求导，\(\partial x_j/\partial x_k=-F_{x_k}/F_{x_j}\)（\(k\ne j\)），在曲面同一点相乘，结果为 \((-1)^n\)。
+\item[十一、] （1）缺失。
+
+（2）取 \(R\) 充分大，使 \(|x\cdot\nabla u(x)|\ge c_0/2\) 在 \(|x|\ge R\) 时成立。固定单位向量 \(\theta\)，函数 \(r\mapsto u(r\theta)\) 的导数绝对值不小于 \(c_0/(2r)\)，由导数的介值性在 \([R,\infty)\) 上保持同号。对 \(u(r\theta)\) 加减 \((c_0/2)\log r\) 后应用单调性，得
+\[
+|u(r\theta)-u(R\theta)|\ge \tfrac{c_0}{2}\log(r/R).
+\]
+在 \(r=2R\) 时，左边取绝对值之前的差是关于 \(\theta\) 的连续非零函数。单位球面连通，故所有射线的变化同号。结合 \(u\) 在半径 \(R\) 球面上的有界性，\(u(x)\) 在无穷远处一致趋于 \(+\infty\) 或 \(-\infty\)，从而取得全局最小值或最大值，极值点梯度为零。
+\item[十二、] （1）\(\Delta u_\lambda+u_\lambda^5=(\lambda^{5\alpha}-\lambda^{\alpha+2})u(\lambda x,\lambda y,\lambda z)^5\)。因 \(u\) 不恒为零，\(5\alpha=\alpha+2\)，即 \(\alpha=1/2\)。
+
+（2）梯度平方产生因子 \(\lambda^{2(\alpha+1)}=\lambda^3\)，变量替换产生 \(\lambda^{-3}\)，积分不变。
+
+（3）将方程乘以 \(u\) 并积分。由格林第一公式及 \(u|_{\partial D}=0\)，有 \(\int_Du\Delta u=-\int_D|\nabla u|^2\)，故结论成立。
+\end{description}
+\end{document}

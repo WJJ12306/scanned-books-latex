@@ -1,0 +1,106 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\begin{document}
+% 题面 S01/89–90；参考答案由本批编写。
+\begin{center}
+{\Large\bfseries 河海大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、判断题（每题 5 分，共 20 分）}
+证明说明理由，错误举出反例。
+\begin{description}
+\item[1.] 数列 \(\{a_n\}\) 满足对任意 \(p\in\mathbb N^+\)，有 \(\lim_{n\to\infty}(a_{n+p}-a_n)=0\)，则 \(\{a_n\}\) 为 Cauchy 列。
+\item[2.] 设 \(f\in C[a,b]\) 且 \(f(x)\ne0\)，则 \(f(x)\) 必有正下界或负上界。
+\item[3.] 非负函数 \(f(x)\) 满足 \(\int_a^{+\infty}f(x)\dd x\) 收敛，则 \(\lim_{x\to+\infty}f(x)=0\)。
+\item[4.] 级数 \(\sum_{n=1}^{\infty} a_n\) 收敛，则 \(a_n=o(1/n)\)。
+\end{description}
+\subsection*{二、叙述题（每题 5 分，共 20 分）}
+\begin{description}
+\item[5.] 叙述“\(x\to x_0^+\)，\(f(x)\to A\)”的否定命题。
+\item[6.] 叙述闭区间套及闭区间套定理。
+\item[7.] 叙述函数项级数 \(\sum_{n=1}^{\infty}a_n(x)b_n(x)\) 在 \(D\) 上一致收敛的 Abel 判别法。
+\item[8.] 叙述 Green 公式的条件及结论。
+\end{description}
+\subsection*{三、计算题（每题 10 分，共 50 分）}
+\begin{description}
+\item[9.] 计算极限 \(\displaystyle\lim_{x\to0}\frac{e^x\sin x-x(1+x)}{(1+3x)^{1/3}(1-\cos x)\arctan x}\)。
+\item[10.] 计算不定积分 \(\displaystyle\int e^{\sin x}\frac{x\cos^3x-\sin x}{\cos^2x}\dd x\)。
+\item[11.] 证明函数
+\[
+ f(x,y)=\begin{cases}
+ xy^2/(x^2+y^2),&x^2+y^2\ne0,\\
+ 0,&x^2+y^2=0
+ \end{cases}
+\]
+在 \((0,0)\) 处各个方向的方向导数存在，但在 \((0,0)\) 处不可微。
+\item[12.] 求幂级数 \(\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{2^n(n+1)}\) 的收敛域及和函数。
+\item[13.] 计算曲面积分
+\[
+ \iint_\Sigma \frac{x\dd y\dd z+y\dd z\dd x+z\dd x\dd y}{(x^2+y^2+z^2)^{3/2}},
+\]
+其中 \(\Sigma\) 为椭球面 \(x^2+4y^2+9z^2=1\)，取外侧。
+\end{description}
+\subsection*{四、解答题（每题 15 分，共 60 分）}
+\begin{description}
+\item[14.] 设 \(f\in C[0,1]\)，在 \((0,1)\) 内二阶可导，\(f(0)=0\)，\(f(1)=1\)，且对任意 \(x\in(0,1)\)，\(f''(x)\ne0\)。证明：
+\par （1）\(f(1/2)\ne1/2\)。
+\par （2）存在唯一的 \(\xi\in(1/2,1)\)，使得 \(f(\xi-1/2)=f(\xi)-1/2\)。
+\item[15.] 设 \(\alpha>0\)。
+\par （1）证明 \(\displaystyle\int_0^{+\infty}\frac{1}{(1+x^2)(1+x^2y^2)}\dd x\) 关于 \(y\) 在 \([0,\alpha]\) 上一致收敛。
+\par （2）求 \(\displaystyle\int_0^{+\infty}\frac{\arctan\alpha x}{x(1+x^2)}\dd x\)。
+\item[16.] 设 \(f(x)=1/(1-x-x^2)\)，\(a_n=f^{(n)}(0)/n!\)（\(n\ge0\)）。证明级数 \(\displaystyle\sum_{n=0}^{\infty}\frac{a_{n+1}}{a_na_{n+2}}\) 收敛，并求和。
+\item[17.] 解答如下问题：
+\par （1）证明：对任意 \(\delta\in(0,\pi/2]\)，
+\[
+ \lim_{n\to\infty}\frac{\int_0^{\pi/2-\delta}\sin^n x\dd x}{\int_0^{\pi/2}\sin^n x\dd x}=0.
+\]
+\par （2）设 \(f\in C[0,\pi/2]\)，证明：
+\[
+ \lim_{n\to\infty}\frac{\int_0^{\pi/2}f(x)\sin^n x\dd x}{\int_0^{\pi/2}\sin^n x\dd x}=f(\pi/2).
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 错。取 \(a_n=\log n\)，则固定 \(p\) 时差为 \(\log(1+p/n)\to0\)，但该数列无界。
+\item[2.] 对。连续性和介值定理保证 \(f\) 在区间上同号。若为正，闭区间上的最小值为正。若为负，最大值为负。
+\item[3.] 错。在 \(a+n\) 处取高为 \(1\)、半宽为 \(2^{-n-2}\) 的三角形尖峰（\(n\ge1\)），其他处为零。各尖峰互不重叠，面积之和有限，但 \(f(a+n)=1\)。
+\item[4.] 错。取 \(a_n=(-1)^{n-1}/n\)，用交错级数判别法得收敛，而 \(|na_n|=1\)。
+\item[5.] 存在 \(\varepsilon_0>0\)，使得对任意 \(\delta>0\)，存在 \(f\) 定义域内的 \(x\) 满足 \(0<x-x_0<\delta\) 且 \(|f(x)-A|\ge\varepsilon_0\)。
+\item[6.] 非空闭区间 \(I_n=[a_n,b_n]\) 满足 \(I_{n+1}\subseteq I_n\) 时构成闭区间套，公共点集非空。若 \(b_n-a_n\to0\)，则公共点唯一，且 \(a_n,b_n\) 都趋于该点。
+\item[7.] 若 \(\sum a_n(x)\) 在 \(D\) 上一致收敛，且对每个 \(x\)，\(b_n(x)\) 关于 \(n\) 单调，并存在常数 \(M\) 使得所有 \(n,x\in D\) 有 \(|b_n(x)|\le M\)，则 \(\sum a_n(x)b_n(x)\) 在 \(D\) 上一致收敛。
+\item[8.] 设有界平面区域 \(D\) 的边界分段光滑，按正向取向，即沿边界行进时区域在左侧。若 \(P,Q\) 在含 \(\overline D\) 的开集上具有连续的一阶偏导数，则
+\[
+ \oint_{\partial D}P\dd x+Q\dd y=\iint_D(Q_x-P_y)\dd x\dd y.
+\]
+\item[9.] 分子为 \(x^3/3+O(x^4)\)，分母与 \(x^3/2\) 等价，故极限为 \(2/3\)。
+\item[10.] 在 \(\cos x\ne0\) 的各区间上，被积函数是 \(e^{\sin x}(x-\sec x)\) 的导数，故原函数为 \(e^{\sin x}(x-\sec x)+C\)。
+\item[11.] 沿单位向量 \((u,v)\) 的差商恒为 \(uv^2\)。两坐标轴方向的导数为零，若可微则微分为零，但沿 \(y=x=t\)，有 \(f(t,t)=t/2\)，与 \(f(t,t)=o(|t|)\) 矛盾。
+\item[12.] 令 \(t=x/2\)。幂级数在 \(|t|<1\) 内收敛，\(t=1\) 发散，\(t=-1\) 由交错级数判别法收敛。将几何级数从 \(0\) 到 \(t\) 逐项积分，并由 Abel 定理延拓到 \(t=-1\)，得收敛域 \([-2,2)\)，和为 \(-2\log(1-x/2)/x\)（\(x\ne0\)），在 \(x=0\) 处为 \(1\)。
+\item[13.] 向量场 \(\boldsymbol F=(x,y,z)/(x^2+y^2+z^2)^{3/2}\) 在原点外散度为零。在椭球内挖去以原点为心、半径 \(r<1/3\) 的球，对余下区域用 Gauss 公式，得椭球通量等于球面向外通量 \(r^{-2}\cdot4\pi r^2=4\pi\)。
+\item[14.] （1）若 \(f(1/2)=1/2\)，则 \(f(x)-x\) 在 \(0,1/2,1\) 有三个零点，两次用 Rolle 定理得 \(f''\) 有零点，矛盾。
+\par （2）令 \(g(x)=f(x)-f(x-1/2)-1/2\)。由（1），\(g(1/2)=-g(1)\ne0\)，故存在内点零点。\(f''\) 作为导数有介值性且无零点，故恒同号，\(f'\) 严格单调，从而 \(g'(x)=f'(x)-f'(x-1/2)\) 恒正或恒负，零点唯一。
+\item[15.] （1）被积函数由 \(1/(1+x^2)\) 控制，其在 \([0,\infty)\) 上可积，故反常积分的尾部一致趋零。
+\par （2）先将 \(\arctan(\alpha x)/x\) 写为 \(\int_0^\alpha (1+x^2y^2)^{-1}\dd y\)，再由非负性换序。对 \(y>0,\ y\ne1\)，部分分式给出
+\[
+ \int_0^\infty\frac{\dd x}{(1+x^2)(1+x^2y^2)}
+ =\frac{\pi}{2(1-y^2)}(1-y)=\frac{\pi}{2(1+y)}.
+\]
+由控制收敛，该式在 \(y=0,1\) 也成立。所求为 \(\frac\pi2\log(1+\alpha)\)。
+\item[16.] 比较 \((1-x-x^2)\sum_{n\ge0}a_nx^n=1\) 的系数，得 \(a_0=a_1=1\)，\(a_{n+2}=a_{n+1}+a_n\)。数列为正且趋于无穷，故
+\[
+ \sum_{n=0}^N\frac{a_{n+1}}{a_na_{n+2}}
+ =\sum_{n=0}^N\left(\frac1{a_n}-\frac1{a_{n+2}}\right)
+ =2-\frac1{a_{N+1}}-\frac1{a_{N+2}}\longrightarrow2.
+\]
+\item[17.] （1）分子至多为 \((\pi/2)\cos^n\delta\)，分母在 \([\pi/2-\delta/2,\pi/2]\) 上的积分至少为 \((\delta/2)\cos^n(\delta/2)\)。两者之比趋零。
+\par （2）从比值减去 \(f(\pi/2)\)。给定 \(\varepsilon>0\)，取 \(\delta>0\) 使得末端区间上的 \(|f(x)-f(\pi/2)|<\varepsilon\)。末端区间对归一化积分的贡献至多为 \(\varepsilon\)，其余区间由（1）和有界性知贡献趋零。令 \(\varepsilon\downarrow0\) 即得结论。
+\end{description}
+\end{document}

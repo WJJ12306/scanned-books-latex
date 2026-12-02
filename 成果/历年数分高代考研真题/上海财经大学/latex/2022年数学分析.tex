@@ -1,0 +1,99 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+% 题面 S01/49，自卷首至第十一题；其后为下一卷。原附答案未见。
+\begin{center}
+{\Large\bfseries 上海财经大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （15 分）判断下列说法是否正确，并说明理由。
+\begin{enumerate}[label=\arabic*.]
+\item 对任意的 \(\varepsilon>0\)，存在正整数 \(N\)，存在实数 \(A\)，使得当 \(n>N\) 时，有 \(|x_n-A|<\varepsilon\)，则 \(\{x_n\}\) 收敛。
+\item \(x_1=1,\ x_n=x_{n-1}+1/x_{n-1}\)（\(n=2,3,\dots\)），则 \(\{x_n\}\) 收敛。
+\end{enumerate}
+\item[二、] （15 分）计算极限
+\[
+ \lim_{x\to0}\frac{\ln(1+\sin^2 x)-6\bigl(\sqrt[3]{2-\cos x}-1\bigr)}{x^4}.
+\]
+\item[三、] （15 分）计算曲面 \((x^2+y^2)^2+z^4=y\) 所围立体的体积。
+\item[四、] （15 分）由变换
+\[
+ x=t,\qquad y=\frac{t}{1+tu},\qquad z=\frac{t}{1+tv}
+\]
+将方程 \(x^2z_x+y^2z_y=z^2\) 化成以 \(v\) 为因变量、\(u,t\) 为自变量的方程。
+\item[五、] （15 分）计算
+\[
+ \int_0^1\cos\left(\ln\frac1x\right)\frac{x^b-x^a}{\ln x}\dd x
+ \qquad (b>a>0).
+\]
+\item[六、] （15 分）设 \(f(x)\) 连续可导，\(f(1)=1\)，且当 \(x\ge1\) 时，有 \(\displaystyle f'(x)=\frac1{x^2+f^2(x)}\)。证明 \(\displaystyle\lim_{x\to+\infty}f(x)\) 存在，且
+\[
+ \lim_{x\to+\infty}f(x)\le 1+\frac{\pi}{4}.
+\]
+\item[七、] （15 分）设下凸函数 \(f(x)\) 在 \((-\infty,+\infty)\) 上二阶可导，且 \(\displaystyle\lim_{x\to+\infty}f(x)\) 存在且有限。证明 \(\displaystyle\lim_{x\to+\infty}f'(x)=0\)。
+\item[八、] （15 分）设 \(\{a_n\}\) 满足 \(a_n>a_{n+1}>0\)，且 \(\displaystyle\sum_{n=1}^\infty a_n\) 收敛。证明 \(\displaystyle\sum_{n=1}^\infty n(a_n-a_{n-1})\) 收敛，并求其和。
+\item[九、] （10 分）设
+\[
+ f(x)=\begin{cases}
+ \displaystyle\sin\left(\left[\frac1x\right]+\left[\frac1{1-x}\right]\right),&0<x<1,\\
+ 0,&x=0,1.
+ \end{cases}
+\]
+证明 \(f(x)\) 在 \([0,1]\) 上黎曼可积。
+\item[十、] （10 分）讨论 \(\displaystyle\int_1^{+\infty}\frac{\sin x}{x^p}\dd x\) 的敛散性。
+\item[十一、] （10 分）设对每个自然数 \(n\)，\(f_n(x)\) 为单调函数。证明若函数列 \(\{f_n(x)\}\) 在有界闭区间 \([a,b]\) 上收敛于连续函数 \(f(x)\)，则其必一致收敛。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、]
+\begin{enumerate}[label=\arabic*.]
+\item 正确。给定 \(\varepsilon>0\)，用题设对 \(\varepsilon/2\) 选取同一对 \(N,A\)，则 \(m,n>N\) 时 \(|x_m-x_n|\le |x_m-A|+|x_n-A|<\varepsilon\)。由 Cauchy 准则得收敛。
+\item 错误。由正性及递推式有 \(x_n^2=x_{n-1}^2+2+1/x_{n-1}^2\ge x_{n-1}^2+2\)，故 \(x_n^2\ge2n-1\)，从而 \(x_n\to+\infty\)。
+\end{enumerate}
+\item[二、] 展开得
+\[
+ \ln(1+\sin^2 x)=x^2-\frac56x^4+o(x^4),\qquad
+ 6\bigl(\sqrt[3]{2-\cos x}-1\bigr)=x^2-\frac14x^4+o(x^4).
+\]
+后一式由 \(2-\cos x=1+x^2/2-x^4/24+o(x^4)\) 和 \((1+s)^{1/3}=1+s/3-s^2/9+o(s^2)\) 得到。相减除以 \(x^4\)，极限为 \(-7/12\)。
+\item[三、] 令 \(x=r\cos\theta,\ y=r\sin\theta,\ z=ru\)。略去零体积的轴线，体积元为 \(r^2\dd r\dd\theta\dd u\)，且
+\(0\le\theta\le\pi\)、\(u\in\R\)、\(0<r\le(\sin\theta/(1+u^4))^{1/3}\)。因而体积为
+\[
+ \frac13\int_0^\pi\sin\theta\dd\theta\int_\R\frac{\dd u}{1+u^4}
+ =\frac{\pi\sqrt2}{3}.
+\]
+这里设 \(J=\int_0^\infty\dd u/(1+u^4)\)，用 \(u\mapsto1/u\) 可得 \(2J=\int_0^\infty(1+u^2)\dd u/(1+u^4)\)。再令 \(s=u-1/u\)，得到 \(2J=\int_\R\dd s/(s^2+2)=\pi/\sqrt2\)。
+\item[四、] 在变换可逆且分母非零处，固定 \(u\) 求 \(t\) 偏导，有 \(x_t=1,\ y_t=y^2/t^2\)，故
+\[
+ \partial_t\!\left(\frac1z-\frac1t\right)
+ =-\frac{t^2z_x+y^2z_y}{t^2z^2}+\frac1{t^2}=0.
+\]
+由 \(v=1/z-1/t\)，所求方程为 \(v_t=0\)。
+\item[五、] 对 \(0<x<1\)，有 \((x^b-x^a)/\ln x=\int_a^b x^s\dd s\)。由于 \(|x^s\cos(\ln(1/x))|\le x^a\)，可换序积分。令 \(t=\ln(1/x)\)，内积分为
+\(\int_0^\infty e^{-(s+1)t}\cos t\dd t=(s+1)/((s+1)^2+1)\)。所求为
+\(\frac12\ln\bigl(((b+1)^2+1)/((a+1)^2+1)\bigr)\)。
+\item[六、] 因 \(f'>0\)，在 \([1,\infty)\) 上 \(f(x)\ge1\)，于是 \(0<f'(x)\le1/(x^2+1)\)。积分得 \(f(x)\le1+\arctan x-\pi/4\le1+\pi/4\)，故 \(f\) 单调有界，结论成立。
+\item[七、] 凸性给出 \(f(x)-f(x-1)\le f'(x)\le f(x+1)-f(x)\)。当 \(x\to+\infty\) 时，两侧均趋于零，故 \(f'(x)\to0\)。
+\item[八、] 记 \(S=\sum_{n=1}^\infty a_n\)。由单调性，
+\[
+ 0\le \frac{N}{2}a_N\le\sum_{n=\lfloor N/2\rfloor+1}^N a_n\longrightarrow 0.
+\]
+若 \(a_0\) 已给定，移项相减得
+\(\sum_{n=1}^N n(a_n-a_{n-1})=Na_N-a_0-\sum_{n=1}^{N-1}a_n\)，故级数收敛于 \(-a_0-S\)。若数列从 \(a_1\) 开始，则从 \(n=2\) 起的级数收敛于 \(-a_1-S\)。
+\item[九、] 函数绝对值不超过 \(1\)。对任意 \(0<\delta<1/2\)，两个取整函数在 \([\delta,1-\delta]\) 都只可能在有限个点跳跃，故该段可积。两端长度各为 \(\delta\) 的区间对上下和差的贡献至多 \(4\delta\)。令 \(\delta\downarrow0\)，由 Darboux 判据知全区间可积。
+\item[十、] 当 \(p>1\) 时，由 \(|\sin x|\le1\) 知绝对收敛。当 \(p>0\) 时，由 Dirichlet 判别法知积分收敛。对 \(p\le1\)，在区间
+\([2k\pi+\pi/6,\,2k\pi+5\pi/6]\) 上，\(\sin x\ge1/2\)，且 \(x^{-p}\ge C_p k^{-p}\)（\(k\ge1\)，\(C_p>0\)），故绝对值积分发散。对 \(p\le0\)，同一列区间上的带符号积分也不趋零，违反反常积分的 Cauchy 准则。因此 \(0<p\le1\) 时条件收敛，\(p\le0\) 时发散。
+\item[十一、] 给定 \(\varepsilon>0\)，由 \(f\) 一致连续取有限分点 \(a=t_0<\cdots<t_m=b\)，使同一小区间内 \(f\) 的振幅小于 \(\varepsilon/2\)。由逐点收敛，当 \(n\) 充分大时，每个分点处均有 \(|f_n(t_i)-f(t_i)|<\varepsilon/2\)。对 \(x\in[t_i,t_{i+1}]\)，单调性使 \(f_n(x)\) 介于该段两端点值之间，两端点值与 \(f(x)\) 都相差小于 \(\varepsilon\)，故 \(|f_n(x)-f(x)|<\varepsilon\)。单调方向可随 \(n\) 改变。
+\end{description}
+\end{document}

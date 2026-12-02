@@ -1,0 +1,102 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\newcommand{\blank}{\rule{2.8em}{.4pt}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\im}{Im}
+\begin{document}
+% 题面 S05/159–160，解析 S07/1697–1704。
+\begin{center}
+{\Large\bfseries 西南财经大学\quad 2025 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[itemsep=.12em,parsep=.12em]
+\item[1.] 求 $f(x)=2x^4+x^3-2x-1$ 的有理根和在复数域上的因式分解。
+\item[2.] 线性方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4=1,\\
+x_1+2x_2+3x_4=2,\\
+x_1+2x_2+ax_3+3x_4=b,\\
+x_1+3x_2-x_3+(a+5)x_4=3
+\end{cases}
+\]
+当 $a,b$ 取何值时有唯一解、无解、有无穷多解？有无穷多解时，求通解。
+\item[3.] 向量组 (I) 为 $\alpha_1,\alpha_2,\ldots,\alpha_m$，向量组 (II) 为 $\alpha_1,\alpha_2,\ldots,\alpha_m,\alpha_{m+1},\ldots,\alpha_n$。证明：向量组 (I) 与 (II) 的秩相同的充分必要条件是向量组 (II) 可由 (I) 线性表出。
+\item[4.] 设
+\[
+A=\begin{pmatrix}-1&1&0\\-2&2&0\\a&3&b\end{pmatrix},
+\]
+$\alpha_1,\alpha_2,\alpha_3$ 线性无关，且 $A\alpha_1=\alpha_1$，$A\alpha_2=\alpha_2$，$A\alpha_3=2\alpha_2$。证明：$A$ 与 $B=\begin{pmatrix}1&0&0\\0&1&2\\0&0&0\end{pmatrix}$ 相似，并计算 $a,b$。
+\item[5.] 已知
+\[
+A_1=\begin{pmatrix}2&1\\-1&3\end{pmatrix},\quad
+A_2=\begin{pmatrix}1&0\\2&0\end{pmatrix},\quad
+A_3=\begin{pmatrix}3&1\\1&3\end{pmatrix},\quad
+A_4=\begin{pmatrix}1&1\\-3&3\end{pmatrix}.
+\]
+求由其生成的子空间的一组基以及维数。
+\newpage
+\item[6.] $A$ 是 $n$ 阶实对称正定矩阵，$\alpha_1,\alpha_2,\ldots,\alpha_n,\beta$ 是 $n$ 维欧氏空间 $\mathbb R^n$ 中的 $n+1$ 个向量。条件为 (1) $\alpha_i\ne0$（$1\le i\le n$），(2) $\alpha_i^{\mathrm T}A\alpha_j=0$（$1\le i,j\le n$，$i\ne j$），(3) $\beta$ 与每个 $\alpha_j$ 正交。证明：$\beta=0$。
+\item[7.] $\sigma,\tau$ 是有限维线性空间中的线性变换。判断下列命题是否正确，并证明。
+\par (1) $\dim\ker(\sigma\tau)\le\dim\ker\sigma+\dim\ker\tau$。
+\par (2) $\dim\ker(\sigma\tau)=\dim\ker(\tau\sigma)$。
+\item[8.] 已知 $n$ 阶实矩阵
+\[
+A=\begin{pmatrix}
+\lambda&1&&&\\
+&\lambda&1&&\\
+&&\ddots&\ddots&\\
+&&&\lambda&1\\
+&&&&\lambda
+\end{pmatrix},
+\]
+其余元素为零。记 $W=\{B\mid AB=BA,\ B\text{ 为 }n\text{ 阶实矩阵}\}$。证明：$W$ 是线性空间，且其维数为 $n$。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 按项分组得 $f(x)=(2x+1)(x^3-1)=(2x+1)(x-1)(x^2+x+1)$。有理根为 $1,-\frac12$。令 $\omega=(-1+\sqrt3\,\mathrm i)/2$，则复数域上的分解为
+\[
+f(x)=(2x+1)(x-1)(x-\omega)(x-\overline\omega).
+\]
+\item[2.] 第三式减第二式、第四式减第二式的两倍再加第一式，分别得到 $ax_3=b-2$ 和 $ax_4=0$。前两式则等价于 $x_2=1+x_3-2x_4$、$x_1=-2x_3+x_4$。
+\par 若 $a\ne0$，有唯一解
+\[
+(x_1,x_2,x_3,x_4)=
+\left(\frac{4-2b}{a},\,\frac{a+b-2}{a},\,\frac{b-2}{a},\,0\right).
+\]
+若 $a=0,b\ne2$，无解。若 $a=0,b=2$，有无穷多解，通解为
+\[
+(x_1,x_2,x_3,x_4)=(-2s+t,\,1+s-2t,\,s,\,t),
+\qquad s,t\text{ 为任意参数}.
+\]
+\item[3.] 记两组向量生成的子空间为 $U,W$。由于 (I) 是 (II) 的一部分，有 $U\subseteq W$。故两组秩相同等价于 $\dim U=\dim W$，也等价于 $U=W$。而 $U=W$ 恰意味着 (II) 的所有向量都可以由 (I) 线性表出。
+\item[4.] 在基 $(\alpha_1,\alpha_2,\alpha_3)$ 下，$A$ 所对应的变换矩阵三列依次为 $(1,0,0)^{\mathrm T}$、$(0,1,0)^{\mathrm T}$、$(0,2,0)^{\mathrm T}$，即 $B$，故 $A$ 与 $B$ 相似。比较迹得 $1+b=2$，即 $b=1$。由 $\rank(A-I)=\rank(B-I)=1$，$A-I$ 的第三行 $(a,3,0)$ 必为第一行 $(-2,1,0)$ 的 $3$ 倍，得 $a=-6$。
+\item[5.] $A_3=A_1+A_2$，$A_4=A_1-A_2$。根据右上角元素，$A_1,A_2$ 线性无关。因此可取 $A_1,A_2$ 为一组基，维数为 $2$。
+\item[6.] $A$ 实对称正定，故 $\langle x,y\rangle_A=x^{\mathrm T}Ay$ 定义一个内积。由 (1)、(2)，$\alpha_1,\ldots,\alpha_n$ 在此内积下是两两正交的非零向量，因而线性无关并构成 $\mathbb R^n$ 的一组基。由 (3)，$\beta$ 在原欧氏内积下与每个基向量正交，因而与自身正交，故 $\beta=0$。
+\item[7.] (1) 正确。令 $K=\ker(\sigma\tau)$。限制映射 $\tau|_K$ 的核为 $\ker\tau$，像包含于 $\ker\sigma$，所以
+\[
+\dim K=\dim\ker\tau+\dim\im(\tau|_K)\le\dim\ker\tau+\dim\ker\sigma.
+\]
+\par (2) 不正确。在 $\mathbb R^2$ 上取
+\[
+\sigma=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+\tau=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+则 $\sigma\tau=O$ 而 $\tau\sigma=\tau$，相应核的维数为 $2$ 与 $1$。
+\item[8.] $W$ 是线性映射 $B\mapsto AB-BA$ 的核，因此是线性空间。令 $N=A-\lambda I$，则 $AB=BA$ 当且仅当 $NB=BN$。逐项比较得 $b_{i+1,j}=b_{i,j-1}$，其中超出下标范围的项取零。这使主对角线下方的元素全为零，且同一条上对角线上的元素均相等。因此
+\[
+W=\operatorname{span}\{I,N,\ldots,N^{n-1}\}.
+\]
+这 $n$ 个矩阵的非零元素分布在互不相同的对角线上，故线性无关，$\dim W=n$。
+\end{description}
+\end{document}
+

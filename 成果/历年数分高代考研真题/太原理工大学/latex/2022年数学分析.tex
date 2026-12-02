@@ -1,0 +1,78 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% S01 第 65 物理页。参考答案为本批自编。
+\begin{center}
+{\Large\bfseries 太原理工大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （10 分）求极限 \(\displaystyle\lim_{n\to\infty}\prod_{k=1}^n\left(1+\sqrt{\frac{k}{n}}\right)^{1/\sqrt{kn}}\)。
+\item[二、] （10 分）求极限 \(\displaystyle\lim_{x\to0}\frac{xe^x-\ln(1+x)}{(\sqrt{1+x}-1)(e^x-1)}\)。
+\item[三、] （10 分）计算曲线积分
+\[
+ I=\int_L (e^x\cos y+y^4)\,dx+(4xy^3-e^x\sin y)\,dy,
+\]
+其中 \(L\) 是从 \(P_0(-1,1)\) 到 \(P_1(1,1)\) 的有向曲线段 \(y=x^2\)。
+\item[四、] （10 分）计算积分 \(\displaystyle\int_0^1dy\int_y^1\left(\frac{e^{x^2}}{x}-e^{y^2}\right)dx\)。
+\item[五、] （10 分）计算曲面积分
+\[
+ I=\iint_S\frac{(x^3+1)\,dy\,dz+(y^3+1)\,dz\,dx+
+ (z^3+\frac{5049}{5})\,dx\,dy}{x^2+y^2+z^2+2021},
+\]
+其中 \(S\) 为半球面 \(z=\sqrt{1-x^2-y^2}\) 的下侧。
+\item[六、] （10 分）设 \(y=f(x)\) 是方程 \(x^3+y^3-3x+3y-2=0\) 所确定的隐函数，求 \(f(x)\) 的极值。
+\item[七、] （10 分）求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n(n+1)}\) 的和函数。
+\item[八、] （10 分）设 \(f(x)\) 在 \([0,1]\) 上可导，且 \(f(0)=0\)，\(f(1)=1\)。证明对任意正数 \(a,b\)，存在不同的 \(x_1,x_2\in(0,1)\)，使得
+\[
+ \frac{a}{f'(x_1)}+\frac{b}{f'(x_2)}=a+b.
+\]
+\newpage
+\item[九、] （10 分）证明
+\[
+ \frac{2}{2n+1}<\ln\left(1+\frac1n\right)
+ <\frac12\left(\frac1n+\frac1{n+1}\right),\qquad n=1,2,\ldots .
+\]
+\item[十、] （15 分）设函数 \(f(x)\) 在 \([a,+\infty)\) 内连续，且 \(\lim_{x\to+\infty}f(x)\) 存在且有限。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item \(f(x)\) 在 \([a,+\infty)\) 上有界。
+\item \(f(x)\) 在 \([a,+\infty)\) 上一致连续。
+\end{enumerate}
+\item[十一、] （15 分）讨论函数列 \(\displaystyle f_n(x)=\frac{x(\ln n)^\alpha}{n^x}\)（\(n=2,3,\ldots\)）在 \([0,+\infty)\) 上的一致收敛性，其中 \(\alpha\) 是实数。
+\item[十二、] （15 分）讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{\sin x\arctan x}{x^p}\,dx\)（\(p>0\)）的敛散性。
+\item[十三、] （15 分）设 \(\displaystyle f(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^3\ln(1+n)}\)。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item \(f'(x)\) 在 \([-1,1]\) 上连续。
+\item \(f'(x)\) 在 \(x=-1\) 处可导（取右导数）。
+\item \(\displaystyle\lim_{x\to1^-}f''(x)=+\infty\)。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 取对数得 \(\frac1n\sum_{k=1}^n g(k/n)\)，其中 \(g(t)=\ln(1+\sqrt t)/\sqrt t\) 在 \(0\) 处可连续延拓为 \(1\)。黎曼和趋于 \(2\int_0^1\ln(1+u)\,du=4\ln2-2\)。所求为 \(16/e^2\)。
+\item[二、] 分子为 \(\frac32x^2+o(x^2)\)，分母为 \(\frac12x^2+o(x^2)\)，故极限为 \(3\)。
+\item[三、] 被积形式为 \(d(e^x\cos y+xy^4)\)。代入两端点得 \((e-e^{-1})\cos1+2\)。
+\item[四、] 第一项非负，可换序，得 \(\int_0^1e^{x^2}\,dx\)。第二项为 \(\int_0^1(1-y)e^{y^2}\,dy\)。相减得 \(\int_0^1ye^{y^2}\,dy=(e-1)/2\)。
+\item[五、] 在球面上分母为 \(2022\)。向量场 \((x^3,y^3,z^3)\) 的散度为 \(3(x^2+y^2+z^2)\)，在底面通量为零，在上半球体内的散度积分为 \(6\pi/5\)。常场 \((1,1,5049/5)\) 的球面外向通量与底面外向通量相反，为 \(5049\pi/5\)。取下侧得 \(I=-(6+5049)\pi/(5\cdot2022)=-\pi/2\)。
+\item[六、] \(y^3+3y\) 严格递增且值域为 \(\mathbb R\)，隐函数全局唯一。\(f'(x)=(1-x^2)/(1+f(x)^2)\)，在 \((-1,1)\) 为正，在两侧为负。由原式得 \(f(-1)=0\) 为极小值，\(f(1)=1\) 为极大值。
+\item[七、] 由 \(\frac1{n(n+1)}=\frac1n-\frac1{n+1}\)，当 \(0<|x|<1\) 时和为 \(1+(x^{-1}-1)\ln(1-x)\)。级数在 \([-1,1]\) 一致绝对收敛，端点可取连续延拓。该式也适用于 \(x=-1\)，而 \(S(0)=0\)，\(S(1)=1\)。当 \(|x|>1\) 时通项不趋零。
+\item[八、] 若有两个不同的内点使 \(f'=1\)，取这两点即可。否则由中值定理恰有一个内点使 \(f'=1\)。固定任意 \(c\in(0,1)\)，在 \([0,c]\) 与 \([c,1]\) 分别应用中值定理。两段割线斜率以 \(c\) 和 \(1-c\) 为权的平均值为 \(1\)，且不能同时等于 \(1\)，故所得两个导数值一个小于 \(1\)，一个大于 \(1\)。由导数的介值性，充分小的 \(t>0\) 使 \(1/(1+t/a)\) 和 \(1/(1-t/b)\) 都能取到。取对应的不同点 \(x_1,x_2\) 即得结论。
+\newpage
+\item[九、] \(1/t\) 在 \([n,n+1]\) 上严格凸。积分严格大于中点处函数值，严格小于端点连线的积分，得到两侧不等式。
+\item[十、] 设极限为 \(L\)。尾部由 \(|f(x)-L|\le1\) 有界，有限区间由连续性有界。给定 \(\varepsilon>0\)，取 \(R\) 使 \(x\ge R\) 时 \(|f(x)-L|<\varepsilon/2\)，再在 \([a,R+1]\) 上取一致连续的 \(\delta\le1\)。距离小于 \(\delta\) 的两点或者都在该有限区间内，或者都在 \([R,+\infty)\) 内，故函数值之差小于 \(\varepsilon\)。
+\item[十一、] 逐点极限为 \(0\)。令 \(u=x\ln n\)，则 \(\sup_{x\ge0}|f_n(x)|=(\ln n)^{\alpha-1}\sup_{u\ge0}ue^{-u}=(\ln n)^{\alpha-1}/e\)，故当且仅当 \(\alpha<1\) 时一致收敛。
+\item[十二、] 在 \(0\) 端，被积函数等价于 \(x^{2-p}\)，故恰在 \(p<3\) 时收敛。在无穷端，\(\arctan x/x^p\) 最终单调趋零（其导数的符号由 \(x/(1+x^2)-p\arctan x\) 决定），故由 Dirichlet 判别法收敛。因 \(\arctan x\) 在尾部上下有正常数界，且 \(|\sin x|\) 在每周期内有固定长度的子区间不小于 \(1/2\)，无穷端绝对收敛恰在 \(p>1\) 时成立。因此 \(0<p\le1\) 条件收敛，\(1<p<3\) 绝对收敛，\(p\ge3\) 发散。
+\item[十三、] （1）一阶导数级数由 \(\sum 1/(n^2\ln(n+1))\) 控制，在 \([-1,1]\) 一致收敛。由逐项求导定理，\(f'\) 连续，端点取单侧导数。
+
+（2）令 \(b_n=(n-1)/(n^2\ln(n+1))\)（\(n\ge2\)）。在 \(x=-t\)，\(0\le t\le1\) 时，二阶导数级数为 \(\sum_{n\ge2}(-1)^n b_nt^{n-2}\)。各项绝对值随 \(n\) 递减，余项一致受 \(b_{N+1}\) 控制，因而 \(f'\) 在 \([-1,0]\) 可逐项求导，特别有右导数。
+
+（3）\(\sum b_n\) 与 \(\sum_{n\ge2}1/(n\ln n)\) 同敛散，故发散。对 \(0<x<1\)，二阶导数各项非负，先取任意大的有限部分和，再令 \(x\to1^-\)，即得所求。
+\end{description}
+\end{document}

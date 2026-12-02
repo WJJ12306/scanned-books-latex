@@ -1,0 +1,82 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/30–31，至第 15 题止。参考答案自编。
+\begin{center}
+{\Large\bfseries 中国石油大学（华东）\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 用 \(\varepsilon\)-\(N\) 语言叙述 \(\lim_{n\to\infty}a_n=a\)，用定义证明 \(\displaystyle\lim_{n\to\infty}\frac{\sqrt{n^2+1}}{n}=1\)。
+\item[2.] 求极限
+\[
+\lim_{n\to\infty}\left[\frac1{\sqrt{n^2}}+\frac1{\sqrt{n^2+1}}+\cdots+\frac1{\sqrt{(n+1)^2}}\right].
+\]
+\item[3.] 设 \(u(x,y,z)=(1+xy)^z\)，求全微分 \(\mathrm du\)。
+\item[4.] 设 \(f(x)=\begin{cases}x/(1+\e^{1/x}),&x\ne0,\\0,&x=0.\end{cases}\)
+求 \(f(x)\) 在 \(x=0\) 处的连续性和可微性。
+\item[5.] 计算不定积分 \(\displaystyle\int\frac{\e^x(x^2-2x-1)}{(x^2-1)^2}\dd x\)。
+\item[6.] 设 \(f(x,y)\) 在有界闭区域 \(D\) 上连续，\(\sigma\) 为 \(D\) 的面积。证明在 \(D\) 内至少存在一点 \((\xi,\eta)\)，使得 \(\displaystyle\iint_D f(x,y)\dd x\dd y=f(\xi,\eta)\sigma\)。
+\item[7.] 设 \(y=y(x)\) 由方程 \(|x|\e^{f(y)}=\e^y\ln2020\) 确定，其中 \(f\) 二阶可导，且 \(f'(x)\ne1\)。当 \(x\ne0\) 时，求 \(\mathrm d^2y/\mathrm dx^2\)。
+\item[8.] 计算三重积分 \(\displaystyle\iiint_V(x+y+z)\e^{x+y+z}\dd x\dd y\dd z\)，其中
+\[
+V=\{(x,y,z)\mid 0\le x-y\le1,\ 0\le x-z\le1,\ 0\le x+y+z\le1\}.
+\]
+\item[9.] 已知 \(f(0)=f'(0)=0,\ f''(0)=6\)，求极限 \(\displaystyle\lim_{x\to0}\frac{f(1-\cos x)}{x^4}\)。
+\item[10.] 设 \(f(x,y)=|x-y|g(x,y)\)，其中 \(g(x,y)\) 为连续函数。问 \(g(0,0)\) 取何值时，\(f(x,y)\) 在 \((0,0)\) 处的两个偏导数均存在？此时 \(f(x,y)\) 在 \((0,0)\) 处是否可微？
+\item[11.] 求幂级数 \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n+1}x^{n+1}\) 的收敛域与和函数。
+\item[12.] 计算第二型曲面积分
+\[
+\iint_\Sigma x\dd y\dd z+y\dd z\dd x+(z^2-2z)\dd x\dd y,
+\]
+其中 \(\Sigma:z=\sqrt{x^2+y^2}\ (0\le z\le1)\)，取外侧。
+\item[13.] 设 \(f(x)\) 在 \([a,b]\) 内有定义，且在每个点处的有限极限存在。证明 \(f(x)\) 在 \([a,b]\) 上有界。
+\item[14.] 设 \(L\) 是曲线 \(y=a\sin x\ (a>0)\) 从 \((0,0)\) 到 \((\pi,0)\) 的部分，求曲线积分 \(\displaystyle\Sigma(a)=\int_L(1+y^3)\dd x+(2x+y)\dd y\) 的最小值。
+\item[15.] 设 \(f(x)\) 在 \((-\infty,+\infty)\) 上有二阶连续导数，且 \(f''(x)>0\)，\(\lim_{x\to+\infty}f'(x)=\alpha>0\)，\(\lim_{x\to-\infty}f(x)=\beta<0\)。若存在一点 \(x_0\)，使得 \(f(x_0)<0\)，证明 \(f(x)=0\) 在 \((-\infty,+\infty)\) 有且仅有一个零点。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得 \(n>N\) 时 \(|a_n-a|<\varepsilon\)。在本题中
+\[
+0<\sqrt{1+n^{-2}}-1=\frac{n^{-2}}{\sqrt{1+n^{-2}}+1}\le\frac1{2n^2}.
+\]
+取正整数 \(N>(2\varepsilon)^{-1/2}\) 即可。
+\item[2.] 从 \(n^2\) 到 \((n+1)^2\) 共 \(2n+2\) 项，每项介于 \(1/(n+1)\) 与 \(1/n\) 之间。由夹逼定理极限为 \(2\)。
+\item[3.] 在实幂的通常定义域 \(1+xy>0\) 内，\(u=\exp(z\ln(1+xy))\)，故
+\[
+\mathrm du=(1+xy)^z\left[\frac{z(y\dd x+x\dd y)}{1+xy}+\ln(1+xy)\dd z\right].
+\]
+\item[4.] \(|f(x)|\le|x|\)，故在 \(0\) 连续。差商 \((1+\e^{1/x})^{-1}\) 从左趋于 \(1\)，从右趋于 \(0\)，故在 \(0\) 不可微。
+\item[5.] 对 \(\e^x/(x^2-1)\) 求导即为被积函数。因此各定义区间上的原函数为 \(\e^x/(x^2-1)+C\)。
+\item[6.] 记 \(f\) 在 \(D\) 上的最小、最大值为 \(m,M\)。积分平均值在 \([m,M]\) 内。由区域连通与连续性，\(f(D)=[m,M]\)，故存在所求点。若要求点在区域内部，则在 \(f\) 非常值时，积分平均值严格介于 \(m,M\)，可选内部一点的函数值低于平均值、另一点高于平均值，再在内部路径上应用介值定理。常值时任取内点。
+\item[7.] 取对数得 \(\ln|x|+f(y)=y+\ln(\ln2020)\)，故 \((1-f'(y))y'=1/x\)。再求导得
+\[
+y''=-\frac1{x^2(1-f'(y))}+\frac{f''(y)}{x^2(1-f'(y))^3}.
+\]
+\item[8.] 令 \((u,v,w)=(x-y,x-z,x+y+z)\)，正变换行列式为 \(3\)，积分域成为单位立方体。积分为 \(\tfrac13\int_0^1 w\e^w\dd w=\tfrac13\)。
+\item[9.] 由泰勒公式 \(f(t)=3t^2+o(t^2)\)，而 \(1-\cos x\sim x^2/2\)，故极限为 \(3/4\)。
+\item[10.] 两个轴向差商均有形式 \(\operatorname{sgn}(t)g(t,0)\) 或 \(\operatorname{sgn}(t)g(0,t)\)，所以两偏导数存在当且仅当 \(g(0,0)=0\)，且此时均为零。又 \(|x-y|\le\sqrt2\sqrt{x^2+y^2}\) 且 \(g(x,y)\to0\)，故 \(f\) 在原点可微，微分为零。
+\newpage
+\item[11.] 令 \(k=n+1\)，则级数为 \(\sum_{k=2}^\infty(-1)^kx^k/k\)。半径为 \(1\)，在 \(x=-1\) 发散，在 \(x=1\) 由交错级数判别法收敛，故收敛域为 \((-1,1]\)。由 \(\ln(1+x)\) 的展开，和为 \(x-\ln(1+x)\)，端点 \(1\) 的式子由 Abel 定理延拓得到。
+\item[12.] 加入顶盖 \(z=1\)，其外向通量为 \(-\pi\)。通量场的散度为 \(2z\)，故闭曲面通量为 \(\int_0^1 2z\cdot\pi z^2\dd z=\pi/2\)。侧面所求为 \(3\pi/2\)。
+\item[13.] 每点有有限极限，故在该点的某邻域内有界（中心的函数值也有限）。由闭区间紧性选有限子覆盖，取这些局部界的最大值即得全局界。
+\item[14.] 将 \(2x\dd y\) 分部积分，且 \(\int_L y\dd y=0\)，得
+\[
+\Sigma(a)=\int_0^\pi\bigl(1+a^3\sin^3x-2a\sin x\bigr)\dd x
+=\pi+\tfrac43 a^3-4a.
+\]
+导数为 \(4(a^2-1)\)，故在 \(a=1\) 取得最小值 \(\pi-\tfrac83\)。
+\item[15.] \(f'\) 严格递增。若 \(f'(c)\le0\)，则 \(f'(c-1)<0\)，并且 \(x<c-1\) 时 \(f'(x)\le f'(c-1)\)。积分这一不等式会得到 \(f(x)\to+\infty\)（\(x\to-\infty\)），与有限左极限矛盾。故 \(f'>0\)，至多有一个零点。因 \(f'(x)\to\alpha>0\)，充分靠右时 \(f'(x)\ge\alpha/2\)，所以 \(f(x)\to+\infty\)。结合 \(\beta<0\) 与连续性，零点存在且唯一。
+\end{description}
+\end{document}

@@ -1,0 +1,65 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/48，至第 10 题止。参考答案自编。
+\begin{center}
+{\Large\bfseries 东华大学\quad 2022 年\quad 数学分析（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 设 \(f(x)\) 为定义在 \([a,b]\) 上的函数，其在有理点处收敛。证明 \(f(x)\) 在 \([a,b]\) 上有界。
+\item[2.] 设 \(f(x,y)\) 在 \((0,0)\) 处可微，\(f(0,0)=0\)，\(f_x(0,0)=3\)，\(f_y(0,0)=2\)，求
+\(\displaystyle\lim_{x\to0}\frac{f(x,2x)}{3x+2x^2}\)。
+\item[3.] 若数列 \(\{b_n\}\) 收敛，且
+\[
+a_n=\frac{b_1}{1^{\sqrt2}}+\frac{b_2}{2^{\sqrt2}}+\cdots+\frac{b_n}{n^{\sqrt2}},
+\]
+证明数列 \(\{a_n\}\) 收敛。
+\item[4.] 已知 \(f(x)\) 在 \((1,+\infty)\) 上可导，且
+\[
+\lim_{x\to+\infty}\left(\frac{x-a}{x+a}\right)^x
+=\lim_{x\to+\infty}[f(x)-f(x-1)]=\e.
+\]
+求 \(a\) 的值。
+\item[5.] 设数列 \(\{u_n\}\) 满足 \(\lim_{n\to\infty} n/u_n=1\)，讨论级数
+\(\displaystyle\sum_{n=1}^{\infty}(-1)^n(1/u_n+1/u_{n+1})\) 的敛散性。
+\item[6.] 证明 \(\displaystyle F(p)=\int_1^{+\infty}\frac{\cos x}{x^p}\dd x\) 在 \((1,+\infty)\) 上连续。
+\item[7.] 证明 \(xyz=2\) 的切平面的三个截距乘积为常数。
+\item[8.] 方程组
+\[
+\begin{cases} F(x,y,z)=2,\\ G(x,y,z)=1 \end{cases}
+\]
+（具体数值忘记）在 \(P(-1,2,1)\) 处确定怎样的隐函数？
+\item[9.] 设 \(Q(x,y)\) 连续。已知曲线积分 \(\int_L 2xy\dd x+Q(x,y)\dd y\) 与路径 \(L\) 无关，且对任意 \(t\in\R\)，有
+\[
+\int_{(0,0)}^{(1,t)}2xy\dd x+Q(x,y)\dd y
+=\int_{(0,0)}^{(t,1)}2xy\dd x+Q(x,y)\dd y.
+\]
+求 \(Q(x,y)\)。
+\item[10.] 计算曲面积分 \(\displaystyle I=\iint_S(x\cos\alpha+y\cos\beta+z\cos\gamma)\,\mathrm dS\)，其中 \(\alpha,\beta,\gamma\) 为 \(S\) 正侧向量分别与 \(x,y,z\) 轴正向的夹角，\(S\) 是曲面 \(z^2=x^2+y^2\) 被平面 \(z=0,\ z=h\) 所截部分，取下侧为正侧。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 仅在每个有理点处有有限极限时，结论不成立。例如在 \([0,1]\) 上取无理数 \(c\in(0,1)\)，令 \(f(x)=1/|x-c|\)（\(x\ne c\)）且 \(f(c)=0\)。该函数在每个有理点连续，但在 \(c\) 的任意邻域无界。
+\item[2.] 由可微性 \(f(x,2x)=3x+4x+o(|x|)\)，除以 \(3x+2x^2\) 得 \(7/3\)。
+\item[3.] 因 \(\{b_n\}\) 收敛而有界，\(\sum |b_n|/n^{\sqrt2}\) 由 \(p\) 级数比较判别法收敛，故部分和 \(a_n\) 收敛。
+\item[4.] \(x[\ln(1-a/x)-\ln(1+a/x)]\to-2a\)，故 \(\e^{-2a}=\e\)，即 \(a=-1/2\)。
+\item[5.] 令 \(v_n=1/u_n\)，则 \(v_n\sim1/n\)。前 \(N\) 项和为 \(-v_1+(-1)^Nv_{N+1}\)，故收敛到 \(-v_1\)。绝对值级数的项最终等价于 \(2/n\)，故原级数条件收敛。
+\item[6.] 任取 \(p_0>1\) 及 \(1<q<p_0\)。在 \(p_0\) 附近有 \(|x^{-p}\cos x|\le x^{-q}\)（\(x\ge1\)）。右侧可积，且被积函数关于 \(p\) 逐点连续，由控制收敛得 \(F\) 在 \(p_0\) 连续。
+\item[7.] 于 \((a,b,c)\) 处的切平面为 \(bc(x-a)+ac(y-b)+ab(z-c)=0\)，即 \(x/a+y/b+z/c=3\)。三个有向截距为 \(3a,3b,3c\)，乘积 \(27abc=54\)。
+\item[8.] 缺失。
+\item[9.] 记由 \((0,0)\) 到 \((0,y)\) 的路积分为 \(H(y)\)。先竖后横得到势函数 \(H(y)+x^2y\)，故 \(Q(x,y)=H'(y)+x^2\)。题设对称关系给出 \(H(t)+t=H(1)+t^2\)，于是 \(Q(x,y)=x^2+2y-1\)。其势函数可取 \(x^2y+y^2-y\)，满足所给条件。
+\item[10.] 在锥面光滑部分，法向量平行于 \((-x,-y,z)\)，而 \((x,y,z)\cdot(-x,-y,z)=z^2-x^2-y^2=0\)，因此被积函数处处为零（锥顶不影响积分），\(I=0\)。
+\end{description}
+\end{document}

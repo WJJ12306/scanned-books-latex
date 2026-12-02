@@ -1,0 +1,82 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+% 题面据 S01 物理页 22。参考答案自编。
+\begin{center}
+{\Large\bfseries 中国科学院大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （16 分）求下列极限。
+\par （1）\(\displaystyle\lim_{n\to\infty}\frac{1+2^2\sqrt2+3^2\sqrt[3]3+\cdots+n^2\sqrt[n]n}{n^3}\)。
+\par （2）\(\displaystyle\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}\)。
+\item[二、] （16 分）若函数 \(f(x)\) 在有限区间 \((a,b)\) 上可导且无界，证明 \(f'(x)\) 在 \((a,b)\) 上也无界。举例说明反之不一定成立。
+\item[三、] （15 分）讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{\sin bx}{x^\lambda}\,\mathrm dx\)（\(b\ne0\)）当 \(\lambda\) 取何值时绝对收敛或条件收敛。
+\item[四、] （20 分）解答如下问题。
+\par （1）证明级数 \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}x^2}{(1+x^2)^n}\) 在 \(\mathbb R\) 上一致收敛。
+\par （2）证明级数 \(\displaystyle\sum_{n=1}^\infty\frac{x^2}{(1+x^2)^n}\) 在 \(\mathbb R\) 上收敛但不一致收敛。
+\item[五、] （15 分）在 \(xy\) 平面中的椭圆 \(\frac{x^2}{4}+y^2=1\) 上求一点，使得它到三条直线 \(3x-4y+12=0\)、\(3x+4y-12=0\) 和 \(y+3=0\) 的距离的平方和最小。
+\item[六、] （20 分）计算积分。
+\par （1）求 \(\displaystyle\int_C x^2\,\mathrm ds\)，其中 \(C\) 为曲面 \(x^2+y^2+z^2=a^2\)（\(a>0\)）和 \(z=\sqrt{x^2+y^2}\) 的交线。
+\par （2）求 \(\displaystyle\int_C\frac{x\,\mathrm dx+y\,\mathrm dy}{\sqrt{x^2+y^2}}\)，其中 \(C\) 是从 \(A(1,0)\) 到 \(B(0,2)\) 的分段光滑曲线（不过原点）。
+\item[七、] （12 分）设函数 \(f(x)\) 在区间 \([0,1]\) 上连续，且 \(f(0)=0,\ f(1)=1\)。证明：对每个正整数 \(n\)，存在 \(\xi_n\in[0,1-1/n]\)，使得
+\[
+f(\xi_n+1/n)=f(\xi_n)+1/n.
+\]
+\item[八、] （12 分）设函数 \(f(x)\) 在区间 \([0,2\pi]\) 上连续。证明
+\[
+\lim_{n\to\infty}\int_0^{2\pi} f(x)|\sin nx|\,\mathrm dx
+=\frac2\pi\int_0^{2\pi} f(x)\,\mathrm dx.
+\]
+\item[九、] （12 分）设 \(u(x)\in C^2(\mathbb R^3)\) 且满足
+\[
+\Delta u(x)=\left(\frac{\partial^2 u}{\partial x_1^2}+
+\frac{\partial^2 u}{\partial x_2^2}+\frac{\partial^2 u}{\partial x_3^2}\right)(x)=\lambda u(x),
+\]
+其中 \(\lambda\) 为正常数。若 \(u(x)\) 在 \(|x|\ge C\) 时恒为 \(0\)，\(C\) 为某个正常数，证明 \(u\) 在 \(\mathbb R^3\) 上恒为 \(0\)。
+\item[十、] （12 分）证明积分 \(\displaystyle J=\int_0^{\pi/2}\ln(\sin x)\,\mathrm dx\) 收敛，且 \(J=-\frac\pi2\ln 2\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）用 Stolz 定理，分子和分母相邻项之差的比为
+\(\displaystyle \frac{(n+1)^2(n+1)^{1/(n+1)}}{3n^2+3n+1}\to\frac13\)。
+所以所求极限为 \(1/3\)。
+\par （2）由 \(\ln(1+x)=x-\tfrac12x^2+O(x^3)\)，得极限为 \(-1/2\)。
+\item[二、] 若 \(|f'|\le M\)，固定 \(x_0\in(a,b)\)，中值定理给出
+\(\lvert f(x)\rvert\le\lvert f(x_0)\rvert+M(b-a)\)，与 \(f\) 无界矛盾。反例为 \(f(x)=\sqrt x\)（\(0<x<1\)），它有界而 \(f'(x)=1/(2\sqrt x)\) 无界。
+\item[三、] 在 \(0\) 附近，\(\sin bx\sim bx\)，因此此端当且仅当 \(\lambda<2\) 时收敛，此时也绝对收敛。在无穷端，\(\lambda>0\) 时由 Dirichlet 判别法收敛。若 \(\lambda\le0\)，沿 \(\sin bx\) 同号且绝对值至少为 \(1/2\) 的等长区间，积分的绝对值有统一正下界，违反 Cauchy 准则。无穷端在 \(\lambda>1\) 时绝对收敛。对 \(0<\lambda\le1\)，各周期内 \(|\sin bx|\ge1/2\) 的子区间给出与 \(\sum k^{-\lambda}\) 的下界比较，故非绝对收敛。综上，\(1<\lambda<2\) 绝对收敛，\(0<\lambda\le1\) 条件收敛，其余发散。
+\item[四、] （1）交错级数的尾项绝对值至多为
+\(\frac{x^2}{(1+x^2)^{N+1}}\le1/(N+1)\)，其中用了 \((1+x^2)^{N+1}\ge (N+1)x^2\)。故一致收敛。
+\par （2）在 \(x\ne0\) 时按等比级数求和得 \(1\)，在 \(x=0\) 时和为 \(0\)。每个部分和都连续，和函数在原点不连续，故不一致收敛。
+\item[五、] 所求距离平方和为
+\[
+D=\frac{18x^2+32(y-3)^2}{25}+(y+3)^2.
+\]
+用 \(x^2=4(1-y^2)\) 消去 \(x\)，得 \(D=(585-42y-15y^2)/25\)。在 \([-1,1]\) 上严格递减，故在 \((0,1)\) 取得最小值 \(528/25\)。
+\newpage
+\item[六、] （1）交线为 \(z=a/\sqrt2\) 上半径为 \(r=a/\sqrt2\) 的圆。令 \(x=r\cos t,\ y=r\sin t\)，则 \(\mathrm ds=r\,\mathrm dt\)，积分为 \(\pi r^3=\pi a^3/(2\sqrt2)\)。
+\par （2）被积微分为 \(\mathrm d\sqrt{x^2+y^2}\)，故积分为 \(2-1=1\)。
+\item[七、] 设 \(g(x)=f(x+1/n)-f(x)-1/n\)，则 \(g\) 在 \([0,1-1/n]\) 上连续，且 \(\sum_{k=0}^{n-1}g(k/n)=f(1)-f(0)-1=0\)。若这些取样中有零即得结论，否则必有正负两值，由介值定理得一个零点。
+\item[八、] 令 \(x_k=k\pi/n\)，\(0\le k\le2n\)。在每个 \([x_k,x_{k+1}]\) 上 \(\int_{x_k}^{x_{k+1}}|\sin nx|\,\mathrm dx=2/n\)。将各小区间的 \(f(x)\) 换成 \(f(x_k)\)，总误差至多 \(4\omega_f(\pi/n)\to0\)，其中 \(\omega_f\) 是 \(f\) 的连续模。得到的和为 \(\frac2\pi\sum_{k=0}^{2n-1}f(x_k)\pi/n\)，极限即右端。
+\item[九、] 在半径 \(R>C\) 的球内对 \(u\Delta u\) 积分。因为 \(u\) 在球的边界上为零，第一 Green 公式给出
+\[
+\lambda\int_{B_R}u^2\,\mathrm dx
+=\int_{B_R}u\Delta u\,\mathrm dx=-\int_{B_R}|\nabla u|^2\,\mathrm dx.
+\]
+两边符号相反且 \(\lambda>0\)，故 \(u=0\) 于 \(B_R\)，结合球外为零得结论。若取复值，对实部和虚部分别使用上述论证。
+\item[十、] \(x\to0^+\) 时，\(\ln\sin x=\ln x+O(x^2)\)，故积分收敛。换元 \(x\mapsto\pi/2-x\) 得 \(J=\int_0^{\pi/2}\ln\cos x\,\mathrm dx\)。相加后用倍角公式及正弦的对称性，得到
+\[
+2J=\frac12\int_0^\pi\ln\sin t\,\mathrm dt-\frac\pi2\ln2
+=J-\frac\pi2\ln2.
+\]
+于是 \(J=-\frac\pi2\ln2\)。
+\end{description}
+\end{document}

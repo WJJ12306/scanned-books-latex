@@ -1,0 +1,55 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*),nosep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/70，止于同页东北大学 2023 年卷标题之前。参考答案自编。
+\begin{center}
+{\Large\bfseries 东北大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （15 分）求极限 \(\displaystyle\lim_{x\to1}\frac{x-x^x}{1-x+\ln x}\)。
+\item[二、] （15 分）判断 \(\displaystyle\int_0^{+\infty}\frac{\dd x}{\e^x+1}\) 的敛散性。
+\item[三、] （15 分）设 \(f(x)=1/x+\ln x\)，求 \(f(x)\) 的最小值。
+\item[四、] （15 分）设数列 \(\{x_n\}\) 满足 \(1/x_{n+1}+\ln x_n<1\)。证明 \(\lim_{n\to\infty}x_n\) 存在，并求其值（可用上题结论）。
+\item[五、] （15 分）求定积分 \(\displaystyle I=\int_{-\pi}^{\pi}\frac{x\sin x\,\arctan(\e^{-x})}{1+\cos^2x}\dd x\)。
+\item[六、] （15 分）讨论 \(f(x)=\sin(x^2)\) 在 \((-\infty,+\infty)\) 上的一致连续性。
+\item[七、] （15 分）已知 \(\displaystyle\varphi(x)=\int_a^b |x-t|f(t)\dd t\)。若积分存在，且 \(f(x)>0\)，证明 \(\varphi(x)\) 为 \([a,b]\) 上的凸函数。
+\item[八、] （15 分）证明 \(\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac{n+x^2}{n^2}\) 在 \([a,b]\) 上一致收敛。
+\item[九、] （15 分）已知 \(f(x)\) 在 \([a,b]\) 上二阶可导，且 \(f''(x)\le0\)。证明 \(\displaystyle\int_a^b f(x)\dd x\le(b-a)f\bigl((a+b)/2\bigr)\)。
+\item[十、] （15 分）计算
+\[
+\iint_S x(x^2+1)\dd y\dd z+y(y^2+2)\dd z\dd x+z(z^2+3)\dd x\dd y,
+\]
+其中 \(S\) 是 \(x^2+y^2+z^2=1\) 的外侧。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 令 \(h=x-1\)，则 \(x-x^x=x[1-\exp(h\ln(1+h))]=-h^2+o(h^2)\)，而 \(1-x+\ln x=-h^2/2+o(h^2)\)，故极限为 \(2\)。
+\item[二、] 被积函数介于 \(0\) 和 \(\e^{-x}\) 之间，故收敛。令 \(t=\e^{-x}\)，还可得积分值 \(\int_0^1(1+t)^{-1}\dd t=\ln2\)。
+\item[三、] \(f'(x)=(x-1)/x^2\)，故 \(f\) 在 \((0,1)\) 递减，在 \((1,\infty)\) 递增，最小值 \(f(1)=1\)。
+\item[四、] 各 \(x_n>0\)。由 \(1/x_{n+1}+\ln x_n<1\le1/x_n+\ln x_n\) 得 \(x_{n+1}>x_n\)，并且 \(\ln x_n<1\)。故 \(x_n\) 有正极限 \(L\)。取极限得 \(1/L+\ln L\le1\)，由第三题知 \(L=1\)。
+\item[五、] \(x\sin x/(1+\cos^2x)\) 为偶函数，且 \(\arctan(\e^{-x})+\arctan(\e^x)=\pi/2\)，故
+\[
+ I=\frac{\pi}{2}\int_0^\pi\frac{x\sin x}{1+\cos^2x}\dd x
+   =\frac{\pi}{2}\left(\frac{\pi^2}{4}+\int_0^\pi\arctan(\cos x)\dd x\right).
+\]
+第二步对 \(-x\dd(\arctan(\cos x))\) 分部积分。末项由 \(x\mapsto\pi-x\) 知为零，故 \(I=\pi^3/8\)。
+\item[六、] 取 \(x_n=\sqrt{2n\pi}\)，\(y_n=\sqrt{2n\pi+\pi/2}\)。二者差趋于零，但对应函数值分别为 \(0\) 和 \(1\)，故不一致连续。
+\item[七、] 对 \(0\le\lambda\le1\)，有 \(|\lambda x+(1-\lambda)y-t|\le\lambda|x-t|+(1-\lambda)|y-t|\)。乘以 \(f(t)>0\) 后积分即得凸性。
+\item[八、] 拆成与 \(x\) 无关的交错调和级数及 \(\sum(-1)^nx^2/n^2\)。后者由 \(M^2/n^2\) 控制，其中 \(M=\max(|a|,|b|)\)，故二者均一致收敛。
+\item[九、] \(f''\le0\) 给出凹性，故 \(f(x)+f(a+b-x)\le2f((a+b)/2)\)。两边在 \([a,b]\) 上积分得到结论。
+\item[十、] 散度为 \(3(x^2+y^2+z^2)+6\)。由高斯公式和球坐标，积分为
+\(\displaystyle4\pi\int_0^1(3r^2+6)r^2\dd r=52\pi/5\)。
+\end{description}
+\end{document}

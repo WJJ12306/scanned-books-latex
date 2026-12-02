@@ -1,0 +1,98 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*),nosep}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/77，止于同页哈尔滨工程大学 2024 年卷标题之前。参考答案自编。
+\begin{center}
+{\Large\bfseries 哈尔滨工程大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begingroup
+\setlength{\abovedisplayskip}{5pt plus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\begin{description}[itemsep=2pt,parsep=1pt]
+\item[一、] （10 分）计算
+\(\displaystyle\lim_{x\to0^-}\frac{\int_0^{x^2}(\sin t)^{3/2}\dd t}{\int_0^x t(t-\sin t)\dd t}\)。
+\item[二、] （10 分）求定积分 \(\displaystyle\int_1^{\e}\sin(\ln x)\dd x\)。
+\item[三、] （10 分）数列 \(\{a_n\}\)、\(\{b_n\}\) 分别收敛于 \(a,b\)，证明
+\[
+\lim_{n\to\infty}\max\{a_n,b_n\}=\max\{a,b\},\qquad
+\lim_{n\to\infty}\min\{a_n,b_n\}=\min\{a,b\}.
+\]
+\item[四、] （10 分）求二重极限 \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sin(x^3+y^3)}{x^2+y^2}\)。
+\item[五、] （10 分）设 \(u=u(x,y)\) 是由方程组
+\[
+u=f(x,y,z,t),\qquad g(y,z,t)=0,\qquad h(z,t)=0
+\]
+所确定的函数，\(f,g,h\) 连续可微，且 \(\partial(g,h)/\partial(z,t)\ne0\)，求 \(\partial u/\partial y\)。
+\item[六、] （10 分）求 \(f(x,y,z)=\ln x+\ln y+3\ln z\) 的最大值，其中 \(x^2+y^2+z^2=5r^2\)，\(x>0,\ y>0,\ z>0\)。并据此证明对任意的正数 \(a,b,c\)，都有
+\[
+abc^3\le27\left(\frac{a+b+c}{5}\right)^5.
+\]
+\item[七、] （15 分）求二重积分 \(\displaystyle\iint_D \e^{y/(x+y)}\dd x\dd y\)，其中 \(D\) 为以 \((0,0),(0,1),(1,0)\) 为顶点的三角形。
+\item[八、] （15 分）设 \(\Sigma\) 是有界区域 \(\Omega\) 分片光滑的边界曲面，\(u,v\) 在 \(\overline\Omega\) 上二阶连续可微。证明
+\[
+\iiint_\Omega v\Delta u\dd x\dd y\dd z+
+\iiint_\Omega\nabla u\cdot\nabla v\dd x\dd y\dd z
+=\iint_\Sigma v\frac{\partial u}{\partial n}\dd S,
+\]
+其中 \(n\) 为 \(\Sigma\) 上的单位外法向量，\(\partial u/\partial n\) 为 \(u\) 在 \(n\) 方向上的方向导数。
+\item[九、] （15 分）证明当 \(|q|<1\) 时，
+\[
+\left(\sum_{n=0}^\infty q^n\right)\left(\sum_{n=0}^\infty q^n\right)
+=\sum_{n=0}^\infty(n+1)q^n.
+\]
+\item[十、] （15 分）设 \(f(x)\) 在 \((0,1)\) 上单调，且无界反常积分 \(\int_0^1 f(x)\dd x\) 收敛。证明
+\[
+\lim_{n\to\infty}\frac{f(1/n)+f(2/n)+\cdots+f((n-1)/n)}{n}
+=\int_0^1 f(x)\dd x.
+\]
+\item[十一、] （15 分）证明 \(f(x)\) 是区间 \(I\) 上的下凸函数，当且仅当对任意 \(\lambda>0\)，\(\e^{\lambda f(x)}\) 是区间 \(I\) 上的下凸函数。
+\item[十二、] （15 分）设 \(f\in C[0,1]\)，在 \((0,1)\) 上可导，并且 \(f(0)=0,\ f(1)=1\)。又设 \(k_1,k_2,\ldots,k_n\) 是满足 \(k_1+\cdots+k_n=1\) 的 \(n\) 个正数。证明在 \((0,1)\) 中存在 \(n\) 个不相同的数 \(t_1,t_2,\ldots,t_n\)，使得
+\[
+\frac{k_1}{f'(t_1)}+\frac{k_2}{f'(t_2)}+\cdots+\frac{k_n}{f'(t_n)}=1.
+\]
+\end{description}
+\endgroup
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 当 \(x\to0^-\) 时，分子等价于 \(\int_0^{x^2}t^{3/2}\dd t=(2/5)|x|^5\)。由于 \(t(t-\sin t)=t^4/6+O(t^6)\)，分母为 \(x^5/30+O(x^7)\)，所以极限为 \(-12\)。
+\item[二、] 令 \(t=\ln x\)，积分等于
+\(\displaystyle\int_0^1\e^t\sin t\dd t=\frac{1+\e(\sin1-\cos1)}2\)。
+\item[三、] 用 \(\max\{s,t\}=(s+t+|s-t|)/2\) 及 \(\min\{s,t\}=(s+t-|s-t|)/2\)，分别取极限。
+\item[四、] 令 \(\rho=\sqrt{x^2+y^2}\)。分子绝对值不超过 \(|x|^3+|y|^3\le \rho(x^2+y^2)\)，故商的极限为零。
+\item[五、] 记 \(J=g_z h_t-g_t h_z\)。固定 \(x\) 对 \(g=h=0\) 求导，解线性方程组得 \(z_y=-g_yh_t/J,\ t_y=g_yh_z/J\)。代入链式法则得
+\[
+\frac{\partial u}{\partial y}=f_y-\frac{g_y(f_z h_t-f_t h_z)}{J}.
+\]
+\item[六、] 可行域非空时 \(r\ne0\)。对 \(x^2,y^2,z^2/3,z^2/3,z^2/3\) 应用算术—几何平均不等式，得 \(x^2y^2z^6\le27(r^2)^5\)，在 \(x=y=|r|,\ z=\sqrt3\,|r|\) 取等号。故最大值为 \(\ln(3\sqrt3\,|r|^5)\)。令 \(x=\sqrt a,\ y=\sqrt b,\ z=\sqrt c\) 及 \(r^2=(a+b+c)/5\)，即得所证。
+\item[七、] 令 \(s=x+y,\ t=y/(x+y)\)，除零面积边界外 \(0<s<1,\ 0<t<1\)，逆变换为 \(x=s(1-t),\ y=st\)，雅可比绝对值为 \(s\)。积分为 \(\int_0^1s\dd s\int_0^1\e^t\dd t=(\e-1)/2\)。
+\item[八、] 对向量场 \(v\nabla u\) 用散度定理，其散度等于 \(v\Delta u+\nabla u\cdot\nabla v\)，法向分量等于 \(v\,\partial u/\partial n\)。
+\item[九、] 两个级数均绝对收敛。柯西乘积中 \(q^n\) 的系数是满足 \(i+j=n,\ i,j\ge0\) 的对数 \(n+1\)，故等式成立。
+\item[十、] 若 \(f\) 单调递增，记题中和式为 \(S_n\)。对 \(1\le k<n\)，分别在 \(((k-1)/n,k/n)\) 与 \((k/n,(k+1)/n)\) 上比较 \(f(x)\) 与 \(f(k/n)\)，求和得
+\[
+\int_0^{(n-1)/n}f(x)\dd x\le S_n\le\int_{1/n}^1f(x)\dd x.
+\]
+两侧由反常积分收敛而趋于同一极限。单调递减时对 \(-f\) 使用同一结论。
+\item[十一、] 这里的下凸指 \(f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)\)。若 \(f\) 下凸，则由 \(\e^{\lambda s}\) 的单调性与凸性得复合函数下凸。反之，记 \(z=\theta x+(1-\theta)y\)，由题设
+\[
+\frac{\e^{\lambda f(z)}-1}{\lambda}
+\le\theta\frac{\e^{\lambda f(x)}-1}{\lambda}+
+(1-\theta)\frac{\e^{\lambda f(y)}-1}{\lambda}.
+\]
+令 \(\lambda\downarrow0\) 即得 \(f\) 的下凸不等式。
+\item[十二、] 令 \(s_i=\sum_{j=1}^i k_j\)，取 \(x_0=0,\ x_n=1\)。依次在 \((x_{i-1},1)\) 中取 \(x_i\) 使 \(f(x_i)=s_i\)（\(1\le i<n\)），这由介值定理保证。各区间 \((x_{i-1},x_i)\) 内有中值点 \(t_i\) 使 \(f'(t_i)=k_i/(x_i-x_{i-1})\)。于是 \(k_i/f'(t_i)=x_i-x_{i-1}\)，求和得 \(1\)，且各 \(t_i\) 互异。
+\end{description}
+\end{document}

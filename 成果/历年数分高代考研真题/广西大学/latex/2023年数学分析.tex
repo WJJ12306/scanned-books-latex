@@ -1,0 +1,132 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\begin{document}
+% 题面 S01/151–152；参考答案由本批编写。
+\begin{center}
+{\Large\bfseries 广西大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、计算题（每题 10 分，共 90 分）}
+\begin{description}
+\item[1.] 计算 \(\displaystyle\lim_{x\to+\infty}\sin\frac3x\ln(1+2^x)\)。
+\item[2.] 若 \(e^{x^2+y}-x^2y=0\)，求 \(\displaystyle\frac{\dd^2 y}{\dd x^2}\)。
+\item[3.] 求定积分 \(\displaystyle\int_0^a x^2\sqrt{a^2-x^2}\dd x\)，其中 \(a>0\)。
+\item[4.] 求抛物线 \(y=x^2\) 与直线 \(x-2y-3=0\) 所围成的平面区域的面积。
+\item[5.] 求椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)（\(a,b>0\)）在第一象限的一条切线，使其被坐标轴所截得的线段最短。
+\item[6.] 求第一型曲线积分 \(\displaystyle\int_\Gamma\sqrt{1-x^2-y^2}\dd s\)，其中 \(\Gamma\) 是曲线 \(x^2+y^2=x\)。
+\item[7.] 求三重积分 \(\displaystyle\iiint_V\frac{\dd x\dd y\dd z}{(1+x+y+z)^3}\)，其中 \(V\) 是由平面 \(x+y+z=1\) 及三个坐标平面围成的立体图形。
+\item[8.] 将 \(f(x)=\arcsin(\sin x)\) 展成傅里叶级数。
+\item[9.] 求曲面积分
+\[
+ I=\iint_{x^2+y^2+z^2=R^2}\frac{\dd S}{\sqrt{x^2+y^2+(z-h)^2}},
+ \qquad h\ne R.
+\]
+\end{description}
+\subsection*{二、证明题（每题 10 分，共 60 分）}
+\begin{description}
+\item[1.] 设 \(a_1,a_2,\ldots,a_k\) 是 \(k\) 个正数，证明
+\[
+ \lim_{n\to\infty}\sqrt[n]{a_1^n+a_2^n+\cdots+a_k^n}=\max\{a_1,a_2,\ldots,a_k\}.
+\]
+\item[2.] 用一致连续的定义证明：若 \(f,g\) 都在区间 \(I\) 上一致连续，则 \(f+g\) 在 \(I\) 上也一致连续。
+\item[3.] 求证 \(y=x^\alpha\) 在 \([1,+\infty)\) 上一致连续，其中 \(0<\alpha<1\)。
+\item[4.] 证明 \(\displaystyle\int_{-\infty}^{+\infty}\frac{\sin x}{x}\dd x\) 条件收敛。
+\item[5.] 利用闭区间套定理证明：有界数列必有收敛子列。
+\item[6.] 证明 Green 定理：设闭区域 \(D\) 由分段光滑的简单闭曲线 \(L\) 围成，函数 \(P(x,y)\) 及 \(Q(x,y)\) 在 \(D\) 上有连续的一阶偏导数，证明
+\[
+ \iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)\dd x\dd y
+ =\oint_L P\dd x+Q\dd y,
+\]
+其中 \(L\) 是 \(D\) 的取正向的边界曲线。
+\item[10.] 已知 \(\lim_{n\to\infty}a_n=a\)，若 \(a_n,a>0\)，证明 \(\lim_{n\to\infty}\sqrt[n]{a_n}=1\)。
+\item[11.] 设 \(f(x)\) 在 \([a,+\infty)\) 上连续，且 \(\lim_{x\to+\infty}f(x)\) 存在，证明 \(f(x)\) 在 \([a,+\infty)\) 上一致连续。
+\item[12.] 证明 \(f(x)=x^3e^{-x^2}\) 是有界函数。
+\item[13.] 证明 \(\displaystyle\int_0^{+\infty}\frac{\sin(xy)}y\dd y\) 在 \([\delta,+\infty)\)（\(\delta>0\)）上一致收敛，在 \((0,+\infty)\) 上不一致收敛。
+\item[14.] 由闭域套定理证明 \(\mathbb R^2\) 中的有界无限点集 \(E\) 在 \(\mathbb R^2\) 中至少有一个聚点。
+\item[15.] 设 \(S\) 是包围 \(V\) 的光滑曲面，证明 \(V\) 的体积 \(\Delta V\) 为
+\[
+ \Delta V=\frac13\iint_S(x\cos\alpha+y\cos\beta+z\cos\gamma)\dd S,
+\]
+其中 \(\cos\alpha,\cos\beta,\cos\gamma\) 是曲面 \(S\) 外法线的方向余弦。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] \(\ln(1+2^x)=x\ln2+\ln(1+2^{-x})\)，且 \(x\sin(3/x)\to3\)，故极限为 \(3\ln2\)。
+\item[2.] 该方程无实数解。若成立，则 \(x\ne0,\ y>0\)。然而由 \(e^t>t\) 对 \(t>0\) 成立，有 \(e^{x^2+y}=e^{x^2}e^y>x^2y\)。因此没有实隐函数可求二阶导数。
+\item[3.] 令 \(x=a\sin t\)，积分化为
+\[
+ a^4\int_0^{\pi/2}\sin^2t\cos^2t\dd t
+ =\frac{a^4}{8}\int_0^{\pi/2}(1-\cos4t)\dd t=\frac{\pi a^4}{16}.
+\]
+\item[4.] 两条曲线的纵坐标之差为 \(x^2-(x-3)/2=(x-1/4)^2+23/16>0\)，故没有交点，也未围成有界区域。
+\item[5.] 切点可写为 \((a\cos t,b\sin t)\)，\(0<t<\pi/2\)。切线方程为 \((\cos t)x/a+(\sin t)y/b=1\)，截段长平方为 \(a^2/\cos^2t+b^2/\sin^2t\ge(a+b)^2\)。该不等式由 Cauchy--Schwarz 得到，等号当且仅当 \(\cos^2t=a/(a+b)\)。最短截段长为 \(a+b\)，所求切线为
+\[
+ \frac{x}{\sqrt{a(a+b)}}+\frac{y}{\sqrt{b(a+b)}}=1.
+\]
+\item[6.] 取 \(x=(1+\cos t)/2,\ y=\sin t/2\)，\(0\le t\le2\pi\)。则 \(x^2+y^2=x,\ \dd s=\dd t/2\)，积分等于 \(\frac12\int_0^{2\pi}\sin(t/2)\dd t=2\)。
+\item[7.] 令 \(t=x+y+z\)，以 \(x,y,t\) 为变量，Jacobi 行列式的绝对值为 \(1\)。固定 \(t\) 时 \(x,y\) 的区域面积为 \(t^2/2\)，故
+\[
+ \iiint_V\frac{\dd x\dd y\dd z}{(1+x+y+z)^3}
+ =\frac12\int_0^1\frac{t^2}{(1+t)^3}\dd t=\frac12\ln2-\frac5{16}.
+\]
+\item[8.] 该函数为奇函数且 \(2\pi\) 周期。在 \([0,\pi/2]\) 上为 \(x\)，在 \([\pi/2,\pi]\) 上为 \(\pi-x\)。分段积分得正弦系数
+\[
+ b_n=\frac2\pi\int_0^\pi f(x)\sin(nx)\dd x
+ =\frac4{\pi n^2}\sin\frac{n\pi}2.
+\]
+函数连续且分段光滑，故在每一点均有
+\(\displaystyle f(x)=\frac4\pi\sum_{m=0}^\infty\frac{(-1)^m\sin((2m+1)x)}{(2m+1)^2}\)。
+\item[9.] 设 \(R>0\)。用球坐标并记 \(u=z/R\)，得
+\[
+ I=2\pi R^2\int_{-1}^1\frac{\dd u}{\sqrt{R^2+h^2-2Rh u}}.
+\]
+当 \(h=0\) 时为 \(4\pi R\)。对 \(h\ne0\)，积分给出
+\[
+ I=\frac{2\pi R}{h}\bigl(|R+h|-|R-h|\bigr)
+   =\frac{4\pi R^2}{\max\{R,|h|\}}.
+\]
+若 \(h=-R\)，按广义积分取值，端点的平方根奇性可积，该式仍成立。
+\end{description}
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 记 \(M=\max_i a_i\)，则 \(M^n\le\sum_i a_i^n\le kM^n\)。开 \(n\) 次方后以夹逼定理得结论。
+\item[2.] 对给定的 \(\varepsilon>0\)，分别为 \(f,g\) 取对应 \(\varepsilon/2\) 的 \(\delta_f,\delta_g>0\)。若 \(x,y\in I\) 且 \(|x-y|<\min(\delta_f,\delta_g)\)，由三角不等式得 \(|(f+g)(x)-(f+g)(y)|<\varepsilon\)。
+\item[3.] 在 \([1,\infty)\) 上，导数满足 \(0<\alpha x^{\alpha-1}\le\alpha\)，故由中值定理 \(|x^\alpha-y^\alpha|\le\alpha|x-y|\)。
+\item[4.] 被积函数在零点可连续延拓，在正半轴的无穷端由 Dirichlet 判别法收敛，负半轴由偶性也收敛。另一方面，对 \(k\ge1\)，
+\[
+ \int_{k\pi}^{(k+1)\pi}\frac{|\sin x|}{x}\dd x
+ \ge\frac{2}{(k+1)\pi}.
+\]
+右端求和发散，故原积分条件收敛。
+\item[5.] 取含全部项的闭区间，每次二分并保留含无穷多个数列项的半段（按下标计）。闭区间套长度趋于零，公共点唯一。依次在第 \(k\) 个区间内取下标严格递增的一项，其与公共点的距离至多为该区间长度，故子列收敛。
+\item[6.] 先证 \(P\dd x\) 部分。除边界分段端点的横坐标及各段横坐标函数的临界值外，竖直截线与 \(L\) 横截于有限个点。所排除的横坐标集合测度为零（由一维 Sard 定理）。若该截线与 \(D\) 的交集由区间 \([u_j(x),v_j(x)]\) 组成，则
+\[
+ -\int_{D_x}P_y(x,y)\dd y=\sum_j\bigl[P(x,u_j(x))-P(x,v_j(x))\bigr].
+\]
+对 \(x\) 积分。在线积分中，按横坐标导数非零的开区间分段换元。正向边界在每个截段下端向右、上端向左，故右端积分正是 \(\oint_L P\dd x\)。横坐标导数为零的部分对该线积分无贡献。对水平截线同理，右端向上而左端向下，得 \(\iint_D Q_x\dd x\dd y=\oint_L Q\dd y\)。相加即得所证。
+\item[10.] 由连续性 \(\log a_n\to\log a\)，故 \(\log a_n/n\to0\)。取指数得 \(\sqrt[n]{a_n}\to1\)。
+\item[11.] 给定 \(\varepsilon>0\)，取 \(A\ge a\)，使 \(x\ge A\) 时 \(|f(x)-L|<\varepsilon/2\)，其中 \(L=\lim_{x\to\infty}f(x)\)。在 \([a,A+1]\) 上由连续性得一致连续，取相应的 \(\delta\le1\)。当 \(|x-y|<\delta\) 时，若一变量小于 \(A\)，二者都在 \([a,A+1]\) 内，否则由尾部估计得 \(|f(x)-f(y)|<\varepsilon\)。
+\item[12.] \(f\) 在实轴连续，且 \(\lim_{|x|\to\infty}|x|^3e^{-x^2}=0\)，故在两端及剩余的紧区间上均有界。
+\item[13.] 对每个 \(x>0\)，下端可连续延拓。对 \(0<A<B\)，令 \(u=xy\) 并分部积分，得
+\[
+ \left|\int_A^B\frac{\sin(xy)}y\dd y\right|
+ =\left|\int_{xA}^{xB}\frac{\sin u}u\dd u\right|\le\frac{2}{xA}.
+\]
+故 \(x\ge\delta\) 时尾部一致趋零。反之取 \(B=2A,\ x=\pi/(2A)\)，尾部积分恒为 \(\int_{\pi/2}^{\pi}(\sin u)/u\dd u>0\)，违反一致 Cauchy 准则。
+\item[14.] 用闭正方形包住 \(E\)。每次四等分并选含无穷多个 \(E\) 中点的小正方形，得到直径趋零的闭域套。其公共点 \(p\) 的每个邻域包含某个小正方形，因而包含无穷多个 \(E\) 中的点，故 \(p\) 是聚点。
+\item[15.] 取 \(\boldsymbol F=(x,y,z)\)，则 \(\nabla\cdot\boldsymbol F=3\)，单位外法向量为 \((\cos\alpha,\cos\beta,\cos\gamma)\)。Gauss 公式给出
+\[
+ \iint_S\boldsymbol F\cdot\boldsymbol n\dd S
+ =\iiint_V 3\dd x\dd y\dd z=3\Delta V.
+\]
+\end{description}
+\end{document}

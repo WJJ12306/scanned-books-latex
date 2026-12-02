@@ -1,0 +1,66 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\begin{document}
+% 题面 S01/150–151；参考答案由本批编写。
+\begin{center}
+{\Large\bfseries 广西大学\quad 2022 年\quad 数学分析（回忆版）}
+\end{center}
+\section*{试题}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 改变积分次序 \(\displaystyle\int_{-1}^1\dd x\int_0^{\sqrt{1-x^2}}f(x,y)\dd y=\underline{\hspace{2cm}}\)。
+\item[2.] 求极限 \(\displaystyle\lim_{x\to+\infty}\frac{(\ln(e^x+x)-x)^2}{x^2(1-\cos(1/e^x))}=\underline{\hspace{2cm}}\)。
+\item[3.] 求极限
+\[
+ \lim_{n\to\infty}\frac1n\left(\sqrt{1+\frac1n}+\sqrt{1+\frac2n}+\cdots+\sqrt{1+\frac nn}\right)
+ =\underline{\hspace{2cm}}.
+\]
+\item[4.] 平面区域 \(\Sigma\) 是球面 \(x^2+y^2+z^2=9\) 被平面 \(x+y+z=0\) 截得的圆周所围成的圆盘，求 \(\displaystyle\iint_\Sigma\dd S\)。
+\end{description}
+\begin{description}
+\item[二、] 缺失
+\end{description}
+\subsection*{三、综合题}
+\begin{description}
+\item[1.] 若 \(x_1=10,\ x_{n+1}=\sqrt{6+x_n}\)，证明数列 \(\{x_n\}\) 极限存在，并求其极限。
+\item[2.] 已知函数 \(f(x)\) 在 \([0,2a]\) 上连续，满足 \(f(0)=f(2a)\)。证明存在 \(x_0\in[0,a]\)，使 \(f(x_0)=f(x_0+a)\)。
+\item[3.] 运用致密性定理证明：若函数 \(f(x)\) 在 \([a,b]\) 上连续，则 \(f(x)\) 在 \([a,b]\) 上有界。
+\item[4.] 讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{\arctan x}{x^p}\dd x\) 的敛散性。
+\item[5.] 讨论函数
+\[
+ f(x,y)=\begin{cases}
+ xy^3/(x^2+y^4),&x^2+y^2\ne0,\\
+ 0,&x^2+y^2=0
+ \end{cases}
+\]
+在原点处的连续性、可偏导性、可微性。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 积分区域是单位上半圆盘，故换序后为
+\(\displaystyle\int_0^1\dd y\int_{-\sqrt{1-y^2}}^{\sqrt{1-y^2}}f(x,y)\dd x\)。
+\item[2.] \(\ln(e^x+x)-x=\ln(1+xe^{-x})\sim xe^{-x}\)，而 \(1-\cos(e^{-x})\sim e^{-2x}/2\)，故极限为 \(2\)。
+\item[3.] 由 Riemann 和定义，极限为 \(\displaystyle\int_0^1\sqrt{1+t}\dd t=\frac23(2\sqrt2-1)\)。
+\item[4.] 截平面经过球心，截得圆盘的半径为 \(3\)，故积分为其面积 \(9\pi\)。
+\end{description}
+\begin{description}
+\item[二、] 缺失
+\end{description}
+\subsection*{三、综合题}
+\begin{description}
+\item[1.] 若 \(x_n>3\)，则 \(3<\sqrt{6+x_n}<x_n\)，后一不等式等价于 \((x_n-3)(x_n+2)>0\)。故数列递减且以下界 \(3\) 有界。极限 \(L\ge3\) 满足 \(L=\sqrt{6+L}\)，解得 \(L=3\)。
+\item[2.] 令 \(g(x)=f(x)-f(x+a)\)。在 \([0,a]\) 上连续且 \(g(0)=-g(a)\)，由介值定理至少有一个零点。
+\item[3.] 若无界，可取 \(x_n\in[a,b]\) 使 \(|f(x_n)|>n\)。由致密性定理有子列 \(x_{n_k}\to x_*\in[a,b]\)。连续性给出 \(f(x_{n_k})\to f(x_*)\)，与 \(|f(x_{n_k})|>n_k\) 矛盾。
+\item[4.] 在 \(0^+\) 附近，被积函数与 \(x^{1-p}\) 等价，故当且仅当 \(p<2\) 收敛。在 \(+\infty\) 附近，被积函数与 \((\pi/2)x^{-p}\) 等价，故当且仅当 \(p>1\) 收敛。合起来是 \(1<p<2\)。
+\item[5.] 由 \(2|x||y|^2\le x^2+y^4\) 得 \(|f(x,y)|\le |y|/2\)，故在原点连续。两坐标轴上函数恒为零，故原点两偏导数均为零。沿 \(x=y^2\)，\(f(y^2,y)=y/2\)，于是 \(|f(y^2,y)|/\sqrt{y^4+y^2}\to1/2\)，故原点不可微。
+\end{description}
+\end{document}

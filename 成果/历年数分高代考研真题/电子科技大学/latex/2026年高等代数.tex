@@ -1,0 +1,117 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\newcommand{\blank}{\rule{2.5em}{.4pt}}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\begin{document}
+% 题面及解析 S07/1642–1654。校订与待核数据见过程记录。
+\begin{center}
+{\Large\bfseries 电子科技大学\quad 2026 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\subsection*{一、填空题（每题 5 分，共 30 分）}
+\begin{description}
+\item[1.] 矩阵 $A=\begin{pmatrix}3&2&4\\1&1&-1\\-3&6&1\end{pmatrix}$，$M_{ij}$ 表示 $|A|$ 中 $(i,j)$ 元素的余子式，则 $\sum_{i,j=1}^3M_{ij}=\blank$。
+\item[2.] 设 $f(\lambda)$ 是首一整系数多项式，若 $f(2+\sqrt3)=0$，则必整除 $f(5)$ 的最大正整数为 $\blank$。
+\item[3.] 线性空间 $V$ 的维数为 $30$，$\mathcal A,\mathcal B,\mathcal C$ 为 $V$ 上的线性变换，且 $\mathcal AV,\mathcal BV,\mathcal CV$ 的维数均为 $24$，则 $\mathcal A\mathcal B\mathcal CV$ 的最小维数为 $\blank$。
+\item[4.] 矩阵 $A$ 满足 $A^4+5I=4A^2$，且 $\det A=8$。设 $A^*$ 为 $A$ 的伴随矩阵，求 $A^*-2I$ 的最小多项式。
+\item[5.] 特征多项式为 $\lambda^3(\lambda-1)^4$ 的复矩阵按相似分类，可分为 $\blank$ 类。
+\item[6.] 设 $V$ 为 $12$ 维欧氏空间，子空间 $U,W$ 的维数分别为 $3,4$，则 $\dim(U^\perp\cap W^\perp)$ 的最小值为 $\blank$。
+\end{description}
+\subsection*{二、计算题（每题 15 分，共 60 分）}
+\begin{description}
+\item[7.] 在 $\mathbb R^3$ 中，定义 $(\alpha,\beta)=x_1y_1+x_2y_2+x_3y_3$，其中 $\alpha=(x_1,x_2,x_3)$，$\beta=(y_1,y_2,y_3)$。设 $u,v,w$ 的模长分别为 $1,2,4$，两两之间的夹角为 $\pi/3$。
+\par (1) 写出 $u,v,w$ 的 Gram 矩阵。
+\par (2) 求 $\det(I+uu^T+vv^T+ww^T)$ 的值，其中 $u,v,w$ 为列向量。
+\item[8.] 已知 $\beta=(2,1,7)^T$ 可表示为 $\alpha_1=(1,-2,4c)^T$，$\alpha_2=(2,c,10)^T$，$\alpha_3=(3,2,0)^T$ 的两种不同系数的线性组合。
+\par (1) 求 $c$ 的值。
+\par (2) 求下列方程组的通解。
+\[
+ \begin{cases}
+ x_1+x_2+x_3=6,\\
+ cx_1+2x_2-x_3=5,\\
+ 3x_1+5x_2+(12-c)x_3=7.
+ \end{cases}
+\]
+\item[9.] 令 $\mathcal A$ 是 $3$ 维线性空间 $V$ 上的线性变换。设 $\alpha\in V$ 满足 $V$ 中任意向量可由 $\alpha,\mathcal A\alpha,\mathcal A^2\alpha$ 线性表出，且 $2\alpha-5\mathcal A\alpha+4\mathcal A^2\alpha-\mathcal A^3\alpha=0$。
+\par (1) 求 $\mathcal A$ 的全部特征值与特征向量。
+\par (2) 是否存在 $V$ 的一组基，使得 $\mathcal A$ 在这组基下的矩阵为对角矩阵？若存在，求出此基。若不存在，说明理由。
+\item[10.] 设二次型 $f(x_1,x_2,x_3)=2x_1^2+x_2^2+x_3^2+2x_1x_2+2x_1x_3$。
+\par (1) 求 $f$ 的矩阵的特征值与特征向量。
+\par (2) 求正交线性替换 $X=CY$，使 $f$ 化为标准形。
+\par (3) 求 $f$ 在条件 $x_1^2+x_2^2+x_3^2=4$ 下的最大值。
+\end{description}
+\subsection*{三、证明题（每题 15 分，共 60 分）}
+\begin{description}
+\item[11.] 设 $A,B$ 为 $12$ 阶矩阵，记 $V_A=\ker A$，$V_B=\ker B$，$V_{A+B}=\ker(A+B)$，$V_{AB}=\ker(AB)$。已知 $\dim V_A=4$，$\dim V_B=5$，$\dim V_{A+B}=6$。
+\par (1) 求 $\dim V_{AB}$ 的最小值。
+\par (2) 证明对任意 $n$ 阶矩阵 $A,B$，有 $\rank(AB)\ge\rank A+\rank B-n$。
+\item[12.] (1) 已知 $h(x)\in\mathbb Z[x]$，$d(x)\in\mathbb Q[x]$，$g(x)\in\mathbb Z[x]$ 为本原多项式。若 $h(x)=d(x)g(x)$，证明 $d(x)\in\mathbb Z[x]$。
+\par (2) 设 $f(x)\in\mathbb Z[x]$，且方程 $f(x)^2=1$ 有三个不同的整数根 $a,b,c$。证明 $f(x)$ 无整数根。
+\item[13.] 设 $A,B$ 是 $n$ 阶实矩阵，且对任意非零 $v\in\mathbb R^n$，$Av,Bv$ 线性无关。
+\par (1) 证明 $AB$ 可逆。
+\par (2) 证明 $n$ 是偶数。
+\item[14.] 设 $A,B$ 是 $n$ 阶实正定矩阵。
+\par (1) 证明存在可逆矩阵 $C$ 使得 $C^TAC=I$，且 $C^TBC$ 是对角元均为正数的对角矩阵。
+\par (2) 证明 $\sqrt[n]{\det(A+B)}\ge\sqrt[n]{\det A}+\sqrt[n]{\det B}$。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 不带符号的余子式组成的矩阵为 $\begin{pmatrix}7&-2&9\\-22&15&24\\-6&-7&1\end{pmatrix}$，各项之和为 $19$。
+\item[2.] $2+\sqrt3$ 的最小多项式是 $x^2-4x+1$。它首一且整除 $f$，故商为整系数多项式，代入 $x=5$ 即见 $6\mid f(5)$。取 $f=x^2-4x+1$ 时 $f(5)=6$，故最大值为 $6$。
+\item[3.] 两次应用 Sylvester 秩不等式，得到 $\rank(\mathcal A\mathcal B\mathcal C)\ge3\cdot24-2\cdot30=12$。取三个对角投影，各自抹去六个坐标且所抹去的坐标两两不交，即可取到 $12$。
+\item[4.] 若 $\lambda$ 是 $A$ 的复特征值，则 $\lambda^4-4\lambda^2+5=0$，故 $\lambda^2=2\pm i$，从而 $|\lambda|=5^{1/4}$。设 $A$ 的阶数为 $n$，则 $8=|\det A|=5^{n/4}$，即 $4096=5^n$，矛盾。因此无满足条件的 $A$。
+\item[5.] 特征值 $0$ 的代数重数为 $3$，其 Jordan 块大小有 $3$ 种分拆。特征值 $1$ 的代数重数为 $4$，有 $5$ 种分拆。各自独立，共 $15$ 类。
+\item[6.] $U^\perp\cap W^\perp=(U+W)^\perp$，其维数至少为 $12-3-4=5$。取 $U\cap W=\{0\}$ 时取等号。
+\end{description}
+\subsection*{二、计算题}
+\begin{description}
+\item[7.] (1) 由两两夹角与模长，
+\[
+ G=\begin{pmatrix}1&1&2\\1&4&4\\2&4&16\end{pmatrix}.
+\]
+\par (2) 令 $M=(u,v,w)$，则 $M^TM=G$。利用 $\det(I+MM^T)=\det(I+M^TM)$，得所求为 $\det(I+G)=117$。
+\item[8.] (1) 令 $P=(\alpha_1,\alpha_2,\alpha_3)$。若 $\beta$ 可有两种表示，则 $P$ 奇异。但
+\[
+ \det P=-4(3c^2-4c+20)
+\]
+对任意实数 $c$ 非零，因为二次式判别式为 $-224$。即使允许复数，消去系数方程中的第三个未知量后，前两列在余下两行的系数分别为 $(-8,3c-4)$、$(4c,10)$，对应常数为 $-1,7$。若两行相容且成比例，则由首列和常数须有 $c=14$，与奇异条件矛盾。
+\par (2) 第 (1) 问不存在满足条件的 $c$，因此没有由题设确定的方程组可求通解。
+\item[9.] (1) 在基 $\alpha,\mathcal A\alpha,\mathcal A^2\alpha$ 下，矩阵为 $\begin{pmatrix}0&0&2\\1&0&-5\\0&1&4\end{pmatrix}$，特征多项式为 $(\lambda-1)^2(\lambda-2)$。对应 $1,2$ 的特征向量分别为
+\[
+ k(2\alpha-3\mathcal A\alpha+\mathcal A^2\alpha),\qquad
+ k(\alpha-2\mathcal A\alpha+\mathcal A^2\alpha),\qquad k\ne0.
+\]
+\par (2) 两个特征子空间各为 $1$ 维，特征向量不能构成 $V$ 的一组基，故不可对角化。
+\item[10.] (1) 对称矩阵为 $\begin{pmatrix}2&1&1\\1&1&0\\1&0&1\end{pmatrix}$。对应于特征值 $0,1,3$ 的特征子空间分别由下列向量张成。\[(-1,1,1)^T,\qquad(0,1,-1)^T,\qquad(2,1,1)^T.\]
+\par (2) 以上列向量分别除以 $\sqrt3,\sqrt2,\sqrt6$，依次作为 $C$ 的列，即得标准形 $y_2^2+3y_3^2$。
+\par (3) 在 $y_1^2+y_2^2+y_3^2=4$ 下，最大值为 $12$，于 $y_1=y_2=0$，$y_3=\pm2$ 取得。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[11.] (1) 因 $\ker B\subseteq\ker(AB)$，下界是 $5$。令 $B$ 的前 $7$ 个对角元为 $1$，其余为 $0$。令 $A$ 的前两个对角元为 $-1$，第 $3$ 至 $8$ 个为 $1$，其余为 $0$。此时二者的秩分别为 $8,7$，和的秩为 $6$，积的秩为 $7$，故下界取到。
+\par (2) 对限制映射 $A|_{\im B}$ 用秩-零度定理，有
+\[
+ \rank(AB)=\rank B-\dim(\im B\cap\ker A)\ge\rank B-(n-\rank A).
+\]
+\item[12.] (1) 若 $d=0$ 则结论成立。否则写 $d=D/q$，其中 $q$ 为最小公共分母，$D\in\mathbb Z[x]$。若素数 $p\mid q$，在 $\mathbb F_p[x]$ 中化简 $qh=Dg$。由于 $g$ 本原，其模 $p$ 像非零，故 $D$ 的模 $p$ 像为零。这与 $q$ 的最小性矛盾，因此 $q=1$。
+\par (2) 若 $d\in\mathbb Z$ 是 $f$ 的根，则对 $t\in\{a,b,c\}$ 有 $t-d\mid f(t)-f(d)=\pm1$，故 $t=d\pm1$。这与 $a,b,c$ 互异矛盾。
+\item[13.] (1) 两个像向量都非零，故 $A,B$ 的核均为零，因而 $AB$ 可逆。
+\par (2) 若 $A^{-1}B$ 有实特征值 $\lambda$，对应非零实向量 $v$ 满足 $Bv=\lambda Av$，矛盾。因此其特征多项式无实根，而实奇次多项式必有实根，所以 $n$ 为偶数。
+\item[14.] (1) 取正交矩阵 $Q$ 对角化 $A^{-1/2}BA^{-1/2}$，令 $C=A^{-1/2}Q$。则 $C^TAC=I$，而 $C^TBC=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，其中 $\lambda_i>0$。
+\par (2) 作上述合同变换后，三个行列式的 $n$ 次方根都乘相同正因子，故只需证
+\[
+ \prod_{i=1}^n(1+\lambda_i)\ge\left(1+\left(\prod_{i=1}^n\lambda_i\right)^{1/n}\right)^n.
+\]
+设 $P=\prod_i\lambda_i$。展开左端，对每个 $k$，所有 $k$ 元乘积的几何平均为 $P^{k/n}$，因为每个 $\lambda_i$ 出现次数相同。由算术-几何平均不等式，$k$ 次项和至少为 $\binom nk P^{k/n}$。对 $k=0,\ldots,n$ 求和即得。
+\end{description}
+\end{document}

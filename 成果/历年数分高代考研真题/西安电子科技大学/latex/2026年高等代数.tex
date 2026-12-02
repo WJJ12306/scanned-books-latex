@@ -1,0 +1,160 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+% 题面及解析 S07/1886–1895。
+\begin{center}
+{\Large\bfseries 西安电子科技大学\quad 2026 年\quad 高等代数}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[1.] （10 分）设 \(a_1,a_2,\ldots,a_n\) 是两两不同的非零实数，计算行列式
+\[
+ \begin{vmatrix}
+ 1&1&\cdots&1\\
+ a_1&a_2&\cdots&a_n\\
+ a_1^2&a_2^2&\cdots&a_n^2\\
+ \vdots&\vdots&&\vdots\\
+ a_1^{n-2}&a_2^{n-2}&\cdots&a_n^{n-2}\\
+ a_2a_3\cdots a_n&a_1a_3\cdots a_n&\cdots&a_1a_2\cdots a_{n-1}
+ \end{vmatrix}.
+\]
+
+\item[2.] （15 分）已知 \(n\)（\(n\ge2\)）个实系数多项式 \(f_i(x)\) 的次数 \(d_i\)（\(i=1,2,\ldots,n\)）满足 \(\displaystyle\sum_{i=1}^n d_i<\frac{n(n-1)}2\)，证明 \(f_1(x),f_2(x),\ldots,f_n(x)\) 在 \(\mathbb R\) 上线性相关。
+
+\item[3.] （15 分）设 \(A=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\) 为 \(4\) 阶矩阵，\(\beta\) 为 \(4\) 维列向量，方程组 \(AX=\beta\) 的通解为
+\[
+ (1,2,2,1)^{\mathrm T}+k(1,-2,4,0)^{\mathrm T}.
+\]
+记 \(B=(\alpha_3,\alpha_2,\alpha_1,\beta-\alpha_4)\)，求方程组 \(BX=\alpha_1-\alpha_2\) 的通解。
+
+\item[4.] （15 分）设 \(A\) 为 \(n\) 阶矩阵，满足 \(A^3-2A^2-A+2E=O\)，证明
+\[
+ r(A-E)+r(A+E)+r(A-2E)=2n.
+\]
+
+\item[5.] （10 分）设 \(n\) 阶复矩阵 \(A\) 的特征多项式为 \(f(\lambda)\)，若 \((f(\lambda),f'(\lambda))=\lambda\)，且 \(r(A)=r(A^2)\)，证明 \(A\) 可相似对角化。
+
+\item[6.] （10 分）已知 \(f(x_1,x_2,\ldots,x_n)\) 是一个秩为 \(n\)、符号差为 \(s\) 的实二次型。证明存在维数为 \(\frac{n-|s|}{2}\) 的 \(\mathbb R^n\) 的子空间 \(V_1\)，使得对任意 \(X=(x_1,x_2,\ldots,x_n)^{\mathrm T}\in V_1\)，有 \(f(X)=0\)。
+
+\item[7.] （15 分）已知 \(A\) 为实对称矩阵，\(B\) 为正定矩阵，\(A-B\) 为半正定矩阵。证明以下结论。
+\begin{enumerate}[label=(\arabic*)]
+\item \(f(\lambda)=\lvert A-\lambda B\rvert=0\) 的根大于等于 \(1\)。
+\item \(\lvert A\rvert\ge\lvert B\rvert\)。
+\end{enumerate}
+
+\item[8.] （10 分）设 \(A\) 为数域 \(P\) 上的 \(n\) 阶矩阵，\(r(A)=n-1\)，\(A^*\) 为 \(A\) 的伴随矩阵。记 \(AX=0\) 与 \(A^*X=0\) 的解空间分别为 \(V_A,V_{A^*}\)。证明 \(P^n=V_A\oplus V_{A^*}\) 的充要条件是 \(\tr(A^*)\ne0\)。
+
+\newpage
+\item[9.] （15 分）记 \(n\) 阶矩阵
+\[
+ A=\begin{pmatrix}
+ 2&1&&&\\
+ 1&4&1&&\\
+ &\ddots&\ddots&\ddots&\\
+ &&1&2(n-1)&1\\
+ &&&1&2n
+ \end{pmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 对任意 \(n\) 阶矩阵 \(B\)，若 \(AB=BA\)，证明 \(B\) 可对角化。
+\item \(C(A)=\{B\mid AB=BA\}\)，求 \(C(A)\) 的维数。
+\end{enumerate}
+
+\item[10.] （15 分）设 \(V=\{ax^2+bx+c\mid a,b,c\in\mathbb R\}\)，定义
+\[
+ (f(x),g(x))=\int_0^1 f(x)g(x)\,\mathrm dx.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(V\) 上的线性变换 \(\sigma:f(x)\mapsto f(1-x)\) 是对称变换。
+\item 求 \(\sigma\) 在基 \(1,x,x^2\) 下的矩阵。
+\end{enumerate}
+
+\item[11.] （20 分）\(\sigma,\tau\) 为 \(n\) 维欧氏空间 \(V\) 上的线性变换。若对任意的 \(\alpha,\beta\in V\)，有
+\[
+ (\sigma(\alpha),\beta)=(\alpha,\tau(\beta)),
+\]
+则称 \(\tau\) 与 \(\sigma\) 互为共轭变换。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(\sigma\) 与 \(\tau\) 互为共轭变换的充要条件是 \(\sigma,\tau\) 在标准正交基下的矩阵互为转置矩阵。
+\item 若 \(\sigma,\tau\) 互为共轭变换，证明 \(\sigma\) 的值域是 \(\tau\) 核空间的正交补，即 \(\im\sigma=(\ker\tau)^\perp\)。
+\end{enumerate}
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 令 \(P=\prod_{j=1}^n a_j\)，末行第 \(j\) 项为 \(P/a_j\)。各列分别乘以 \(a_j\) 后，行列式整体乘以 \(P\)，而末行成为 \((P,\ldots,P)\)。从末行提出 \(P\)，再把末行移至第一行，余下即范德蒙德行列式。故所求行列式为
+\[
+ (-1)^{n-1}\prod_{1\le i<j\le n}(a_j-a_i).
+\]
+
+\item[2.] 按次数从小到大编号，令 \(d_1\le\cdots\le d_n\)。若多项式组线性无关，则前 \(j\) 个多项式在维数为 \(d_j+1\) 的空间 \(\mathbb R[x]_{\le d_j}\) 中线性无关。因此 \(d_j\ge j-1\)。对 \(j\) 求和得 \(\sum_{j=1}^n d_j\ge n(n-1)/2\)，与题设矛盾。
+
+\item[3.] 已知 \(\beta-\alpha_4=\alpha_1+2\alpha_2+2\alpha_3\)，且 \(\ker A\) 由 \((1,-2,4,0)^{\mathrm T}\) 张成。因此
+\[
+ BX=\alpha_1-\alpha_2
+ \iff (x_3+x_4-1,x_2+2x_4+1,x_1+2x_4,0)^{\mathrm T}\in\ker A.
+\]
+令上式左侧列向量为 \(t(1,-2,4,0)^{\mathrm T}\)，再令 \(x_4=s\)，可得通解
+\[
+ X=(0,-1,1,0)^{\mathrm T}+t(4,-2,1,0)^{\mathrm T}
+   +s(-2,-2,-1,1)^{\mathrm T},\qquad s,t\in\mathbb R.
+\]
+
+\item[4.] 由题设，\((A-E)(A+E)(A-2E)=O\)。三个一次因子互素，故全空间为 \(\ker(A-E)\)、\(\ker(A+E)\)、\(\ker(A-2E)\) 的直和。这三个核空间的维数之和为 \(n\)。据秩与零度公式，所求秩之和为 \(3n-n=2n\)。
+
+\item[5.] 由 \((f,f')=\lambda\)，特征值 \(0\) 的代数重数为 \(2\)，各非零特征值均为单根。由 \(r(A)=r(A^2)\) 且 \(\ker A\subseteq\ker A^2\)，有 \(\ker A=\ker A^2\)。如果特征值 \(0\) 有大于一阶的 Jordan 块，则这两个核空间不同。故所有 Jordan 块均为一阶，\(A\) 可对角化。
+
+\item[6.] 设正、负惯性指数分别为 \(p,q\)。则 \(p+q=n,\ p-q=s\)，故 \(m=\min(p,q)=(n-|s|)/2\)。经过可逆变量替换，二次型成为 \(\sum_{i=1}^p y_i^2-\sum_{j=1}^q y_{p+j}^2\)。在新坐标中取 \(e_i+e_{p+i}\)（\(1\le i\le m\)）张成的子空间。这些向量线性无关，所张成的子空间上每对相应的平方项互相抵消。将子空间变回原坐标即可。
+
+\item[7.] 令 \(C=B^{-1/2}AB^{-1/2}\)。由于 \(C-I=B^{-1/2}(A-B)B^{-1/2}\) 半正定，\(C\) 的特征值均至少为 \(1\)。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\lvert A-\lambda B\rvert=\lvert B\rvert\,\lvert C-\lambda I\rvert\)，故方程的根就是 \(C\) 的特征值。
+\item \(\lvert A\rvert=\lvert B\rvert\lvert C\rvert\)，而 \(\lvert C\rvert\) 是 \(C\) 的特征值之积，至少为 \(1\)，故 \(\lvert A\rvert\ge\lvert B\rvert\)。
+\end{enumerate}
+
+\item[8.] 设 \(T=A^*\)，由 \(r(A)=n-1\) 可知 \(r(T)=1\)。因 \(AT=O\)，有 \(\im T\subseteq V_A\)，且两空间均为一维，所以相等。取 \(\im T\) 的非零生成元 \(u\)，有 \(Tu=\mu u\)。以 \(u\) 开始选一组全空间的基，在此基下 \(T\) 只有首行可能非零，故 \(\tr T=\mu\)。因此
+\[
+ \tr T\ne0\iff \im T\cap\ker T=\{0\}
+ \iff P^n=V_A\oplus V_{A^*},
+\]
+最后一步用到了 \(\dim\ker T=n-1\)。
+
+\item[9.]
+\begin{enumerate}[label=(\arabic*)]
+\item 由 \(Ax=\lambda x\) 的各行依次递推，任一特征向量由首坐标唯一确定，故每个特征空间至多一维。\(A\) 为实对称矩阵，可正交对角化，从而有 \(n\) 个互异的特征值。若 \(AB=BA\)，则 \(B\) 保持每个一维的特征子空间，因此 \(B\) 在 \(A\) 的特征基下也是对角矩阵。
+\item 在同一特征基下，任意对角矩阵均与 \(A\) 交换，且第 (1) 问说明这已给出全部与 \(A\) 交换的矩阵。故 \(\dim C(A)=n\)。
+\end{enumerate}
+
+\item[10.]
+\begin{enumerate}[label=(\arabic*)]
+\item 令 \(y=1-x\)，得
+\[
+ (\sigma f,g)=\int_0^1 f(1-x)g(x)\,\mathrm dx
+ =\int_0^1 f(y)g(1-y)\,\mathrm dy=(f,\sigma g).
+\]
+\item 基向量的像依次为 \(1,1-x,1-2x+x^2\)，其坐标列依次排成矩阵
+\[
+ [\sigma]_{(1,x,x^2)}=\begin{pmatrix}1&1&1\\0&-1&-2\\0&0&1\end{pmatrix}.
+\]
+\end{enumerate}
+
+\item[11.]
+\begin{enumerate}[label=(\arabic*)]
+\item 在一组标准正交基下，设 \(\sigma,\tau\) 的矩阵分别为 \(S,T\)。共轭关系等价于任意坐标列 \(x,y\) 满足 \(x^{\mathrm T}S^{\mathrm T}y=x^{\mathrm T}Ty\)，即 \(S^{\mathrm T}=T\)。
+\item 对任意 \(\beta\)，\(\beta\in(\im\sigma)^\perp\) 当且仅当对所有 \(\alpha\) 有 \(0=(\sigma\alpha,\beta)=(\alpha,\tau\beta)\)，即 \(\tau\beta=0\)。所以 \((\im\sigma)^\perp=\ker\tau\)，两边取正交补即得。
+\end{enumerate}
+\end{description}
+\end{document}
+

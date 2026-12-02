@@ -1,0 +1,181 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+% 题面 S05/152–153，参校 S07/1871–1885。解析据 S07，第二题依 S05 题面重算。
+\begin{center}
+{\Large\bfseries 西安电子科技大学\quad 2025 年\quad 高等代数}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[一、] 填空题。每题 \(5\) 分，共 \(25\) 分。
+\begin{enumerate}[label=\arabic*.]
+\item 实系数多项式 \(f(x)=x^3+px+q\) 有一个虚根 \(3+2i\)，另外两个根为 \underline{\hspace{2.2cm}}。
+\item \(A=\begin{pmatrix}0&0&4&1\\0&0&1&4\\4&1&0&0\\1&4&0&0\end{pmatrix}\)，\(A\) 的特征值为 \underline{\hspace{2.2cm}}。
+\item \(A,B\) 为 \(3\) 阶矩阵，\(\lvert A\rvert=2,\ \lvert B\rvert=3\)，则
+ \(\begin{vmatrix}O&2A\\B&O\end{vmatrix}=\underline{\hspace{2.2cm}}\)。
+\item \(A\) 为 \(4\) 阶实对称矩阵，满足 \(A^2+3A=O\)，且 \(r(A)=2\)，则 \(A\) 在复数域 \(\mathbb C\) 上的合同规范形为 \underline{\hspace{2.2cm}}，在 \(\mathbb R\) 上的合同规范形为 \underline{\hspace{2.2cm}}。
+\item \(A\) 为 \(n\) 阶矩阵，\(r(A)=r\)，且 \(A^2=A\)，则 \(\tr(A)=\underline{\hspace{2.2cm}}\)。
+\end{enumerate}
+
+\item[二、] （10 分）计算 \(n\ (n\ge2)\) 阶行列式
+\[
+ D_n=\begin{vmatrix}
+ 1+x^2& x&&&&\\
+ x+x^2&1+x^2&x&&&\\
+ &x+x^2&1+x^2&x&&\\
+ &&\ddots&\ddots&\ddots&\\
+ &&&x+x^2&1+x^2&x\\
+ &&&&x+x^2&1+x^2
+ \end{vmatrix}.
+\]
+
+\item[三、] （15 分）已知 \(\alpha_1=(4,1,1,1,0)'\)，\(\alpha_2=(8,2,4,3,0)'\)，\(\alpha_3=(4,1,5,3,0)'\) 为齐次线性方程组
+\[
+ \begin{cases}
+ x_1-3x_2+x_3-2x_4-x_5=0,\\
+ -3x_1+9x_2-3x_3+6x_4+4x_5=0,\\
+ 2x_1-6x_2+2x_3-4x_4-2x_5=0
+ \end{cases}
+\]
+的解向量。
+\begin{enumerate}[label=(\arabic*)]
+\item 试判断该方程组的解是否都可以由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表示？试说明理由。
+\item 给出该方程组的一个基础解系，尽可能多地含 \(\alpha_1,\alpha_2,\alpha_3\)。
+\end{enumerate}
+
+\newpage
+\item[四、] （10 分）解答如下问题。
+\begin{enumerate}[label=(\arabic*)]
+\item \(A^*\) 为 \(A\) 的伴随矩阵，\(A\) 为 \(n\) 阶矩阵，证明
+\[
+ r(A^*)=\begin{cases}
+ n,&r(A)=n,\\
+ 1,&r(A)=n-1,\\
+ 0,&r(A)<n-1.
+ \end{cases}
+\]
+\item \(A=(a_{ij})_{3\times3}\) 是非零矩阵，\(A_{ij}\) 为 \(a_{ij}\) 的代数余子式，且满足 \(A_{ij}+a_{ij}=0\)，\(i,j=1,2,3\)，求 \(\lvert A\rvert\)。
+\end{enumerate}
+
+\item[五、] （10 分）\(B\) 为 \(n\) 阶实正定矩阵，\(C\) 为 \(n\times k\) 实矩阵且列向量无关。记 \(A=\begin{pmatrix}B&C\\C'&O\end{pmatrix}\)，证明二次型 \(f(X)=X'AX\) 的正、负惯性指数分别为 \(n,k\)。
+
+\item[六、] （10 分）\(a_1,a_2,\ldots,a_n\) 为 \(n\) 个互不相同的整数。证明 \(f(x)=\prod_{i=1}^n(x-a_i)-1\) 在有理数域上不可约。
+
+\item[七、] （10 分）在线性空间 \(\mathbb R^{2\times2}\) 中，记
+\[
+ V_1=\left\{\begin{pmatrix}a&-a\\b&c\end{pmatrix}:a,b,c\in\mathbb R\right\},
+ \qquad
+ V_2=\left\{\begin{pmatrix}a&b\\-a&c\end{pmatrix}:a,b,c\in\mathbb R\right\}.
+\]
+证明并解答以下两问。
+\begin{enumerate}[label=(\arabic*)]
+\item \(V_1,V_2\) 都是 \(\mathbb R^{2\times2}\) 的子空间。
+\item 分别求 \(V_1+V_2,V_1\cap V_2\) 的一组基和维数。
+\end{enumerate}
+
+\item[八、] （15 分）设 \(V\) 为数域 \(P\) 上的 \(n\) 维线性空间，\(\sigma,\tau\) 为 \(V\) 上的线性变换，且 \(\sigma\) 在数域 \(P\) 上有 \(n\) 个互异的特征值。证明以下结论。
+\begin{enumerate}[label=(\arabic*)]
+\item \(\sigma\) 的特征向量均是 \(\tau\) 的特征向量的充要条件为 \(\sigma\tau=\tau\sigma\)。
+\item 若 \(\sigma\tau=\tau\sigma\)，则 \(\tau\) 为 \(I,\sigma,\sigma^2,\ldots,\sigma^{n-1}\) 的线性组合。
+\end{enumerate}
+
+\item[九、] （15 分）\(\sigma\) 为 \(n\) 维复线性空间 \(V\) 上的线性变换，且存在非零特征值。证明存在 \(\sigma\) 的不变子空间 \(V_1,V_2\)，使得 \(V=V_1\oplus V_2\)，且 \(\sigma\) 在 \(V_1\) 上的限制 \(\sigma|_{V_1}\) 是可逆的，在 \(V_2\) 上的限制 \(\sigma|_{V_2}\) 是幂零的。
+
+\item[十、] （15 分）已知矩阵
+\(\begin{pmatrix}1&0&0&0\\0&a&a&0\\a-2&0&1&0\\0&1&0&0\end{pmatrix}\)
+可对角化，求 \(a\) 的值。
+
+\item[十一、] （15 分）\(A\) 为 \(3\) 阶实矩阵，\(A'A=AA'\)，\(A\ne A'\)。证明存在正交矩阵 \(P\)，使得
+\[
+ P'AP=\begin{pmatrix}a&0&0\\0&b&c\\0&-c&b\end{pmatrix},
+ \qquad a,b,c\text{ 为实数}.
+\]
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、]
+\begin{enumerate}[label=\arabic*.]
+\item \(3-2i,-6\)。实系数保证共轭根，由 \(x^2\) 项系数为零知三根之和为零。
+\item \(5,3,-3,-5\)。写成 \(A=\begin{pmatrix}O&C\\ C&O\end{pmatrix}\)，其中 \(C=\begin{pmatrix}4&1\\1&4\end{pmatrix}\)。若 \(Cv=\lambda v\)，则 \((v,v)^{\mathrm T}\)、\((v,-v)^{\mathrm T}\)（按块写）对应 \(A\) 的特征值 \(\lambda,-\lambda\)。\(C\) 的特征值为 \(5,3\)。
+\item \(-48\)。交换两组三列引入符号 \((-1)^9\)，分块对角行列式为 \(\lvert 2A\rvert\lvert B\rvert=2^3\cdot2\cdot3\)。
+\item \(\operatorname{diag}(1,1,0,0)\)，\(\operatorname{diag}(-1,-1,0,0)\)。\(A\) 正交相似于 \(\operatorname{diag}(-3,-3,0,0)\)。在两域分别缩放非零平方项。
+\item \(r\)。最小多项式整除 \(x(x-1)\)，故 \(A\) 可对角化，特征值 \(1\) 的重数就是秩。
+\end{enumerate}
+
+\item[二、] 置 \(d=1+x^2,\ u=x,\ \ell=x+x^2\)。取 \(D_0=1,\ D_1=d\)。沿末行展开，再沿余子式的末列展开，得
+\[
+ D_n=d D_{n-1}-u\ell D_{n-2}\qquad(n\ge2).
+\]
+由递推式和 Pascal 公式归纳可得
+\[
+ D_n=\sum_{j=0}^{\lfloor n/2\rfloor}(-1)^j
+ \binom{n-j}{j}(1+x^2)^{n-2j}\,[x^2(1+x)]^j.
+\]
+其中 \(j=0\) 项为 \(d^n\)，递推中同次 \(u\ell\) 项的两个系数相加为 \(\binom{n-1-j}{j}+\binom{n-1-j}{j-1}=\binom{n-j}{j}\)，越界的二项式系数取零。
+
+\item[三、] 第三个方程是第一个的两倍，第二个加第一个的三倍得 \(x_5=0\)。通解为
+\[
+ (3s-t+2u,s,t,u,0)^{\mathrm T},\qquad s,t,u\in\mathbb R.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 解空间为三维，而 \(3\alpha_1-2\alpha_2+\alpha_3=0\)，因此所给向量不能表示全部解。
+\item 取 \(\beta=(3,1,0,0,0)^{\mathrm T}\)。三个向量 \(\alpha_1,\alpha_2,\beta\) 的参数列为 \((1,1,1)^{\mathrm T},(2,4,3)^{\mathrm T},(1,0,0)^{\mathrm T}\)，其行列式为 \(-1\)。故它们构成基础解系，其中两条来自题给向量，已达到最大数目。
+\end{enumerate}
+
+\item[四、]
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(r(A)=n\)，则 \(A^*=\lvert A\rvert A^{-1}\) 可逆。若 \(r(A)=n-1\)，由 \(AA^*=O\)，\(A^*\) 的列均在一维的 \(\ker A\) 中，又至少有一个 \(n-1\) 阶子式非零，故 \(r(A^*)=1\)。若 \(r(A)<n-1\)，所有代数余子式均为零，故 \(A^*=O\)。
+\item 由余子式矩阵为 \(-A\) 得 \(A^*=-A'\)，两边秩相同。若 \(A\) 奇异，则 \(r(A)\in\{1,2\}\)，与上问矛盾。因此 \(A\) 可逆，\(\det A^*=(\det A)^2=\det(-A')=-\det A\)，故 \(\lvert A\rvert=-1\)。
+\end{enumerate}
+
+\item[五、] 取可逆矩阵 \(P=\begin{pmatrix} I&-B^{-1}C\\ O&I\end{pmatrix}\)，则
+\[
+ P'AP=\begin{pmatrix}B&O\\O&-C'B^{-1}C\end{pmatrix}.
+\]
+由于 \(B^{-1}\) 正定且 \(C\) 列满秩，任取 \(y\ne0\)，有 \((Cy)'B^{-1}(Cy)>0\)。故对角块分别正定和负定，按合同下惯性指数不变，所求为 \(n,k\)。
+
+\item[六、] 令 \(\Phi(x)=\prod_i(x-a_i)\)。若 \(f\) 可约，由 Gauss 引理可写为 \(f=gh\)，其中 \(g,h\) 都是首一整系数多项式，\(1\le\deg g\le n/2\)。因为 \(g(a_i)h(a_i)=-1\)，有 \(g(a_i)^2-1=0\)，故 \(\Phi\mid g^2-1\)。若 \(2\deg g<n\)，则 \(g^2-1\equiv0\)，与 \(g\) 非常数矛盾。若 \(2\deg g=n\)，由首一性得 \(g^2-1=\Phi\)，故 \(gh=g^2-2\)，同样与非常数 \(g\) 不可能整除 \(-2\) 矛盾。
+
+\item[七、]
+\begin{enumerate}[label=(\arabic*)]
+\item \(V_1,V_2\) 分别由齐次线性条件 \(x_{11}+x_{12}=0\)、\(x_{11}+x_{21}=0\) 给出，均为三维子空间。
+\item 设 \(E_{ij}\) 为矩阵单位。交空间由同时满足两条件的矩阵组成，基可取 \(E_{11}-E_{12}-E_{21},E_{22}\)，维数为 \(2\)。由维数公式，和空间维数为 \(3+3-2=4\)，故其基可取四个矩阵单位。
+\end{enumerate}
+
+\item[八、] 取 \(\sigma\) 的 \(n\) 个互异特征值 \(\lambda_i\) 对应的特征向量 \(v_i\)，构成一组基。每个相应特征子空间为一维。
+\begin{enumerate}[label=(\arabic*)]
+\item 如果每个 \(v_i\) 都是 \(\tau\) 的特征向量，两变换在同一组基下均为对角矩阵，故交换。反之，若交换，则对任一满足 \(\sigma v=\lambda v\) 的 \(v\ne0\)，有 \(\sigma(\tau v)=\lambda\tau v\)，所以 \(\tau v\) 是 \(v\) 的倍数。
+\item 设 \(\tau v_i=\mu_i v_i\)。取次数至多 \(n-1\) 的插值多项式 \(p\)，使得 \(p(\lambda_i)=\mu_i\)。于是 \(p(\sigma)\) 与 \(\tau\) 在每个基向量上的值相同，故 \(\tau=p(\sigma)\)。
+\end{enumerate}
+
+\item[九、] 由广义特征子空间分解，取
+\[
+ V_1=\bigoplus_{\lambda\ne0}\ker(\sigma-\lambda I)^n,
+ \qquad V_2=\ker\sigma^n,
+\]
+其中和遍及 \(\sigma\) 的非零特征值，且当 \(0\) 不是特征值时 \(V_2=\{0\}\)。这些空间均在 \(\sigma\) 下不变，且 \(V=V_1\oplus V_2\)。在 \(V_2\) 上 \(\sigma^n=0\)。在每个非零广义特征子空间上 \(\sigma=\lambda I+N\)，其中 \(N^n=0\)。由有限几何级数，\(I+\lambda^{-1}N\) 可逆，所以 \(\sigma|_{V_1}\) 可逆。
+
+\item[十、] 记题给矩阵为 \(M\)，沿第四列、再沿第一行展开，得 \(\det(\lambda I-M)=\lambda(\lambda-a)(\lambda-1)^2\)。矩阵 \(M-I\) 的第二行 \((0,a-1,a,0)\) 非零，且与第四行 \((0,1,0,-1)\) 线性无关。若 \(a\ne2\)，第三行 \((a-2,0,0,0)\) 再增加一维，故特征值 \(1\) 的几何重数仅为 \(1\)，不可对角化。若 \(a=2\)，则 \(\rank(M-I)=2\)，特征值 \(1\) 有两个独立特征向量，其余特征值 \(0,2\) 各有一个，故可对角化。所求为 \(a=2\)。
+
+\item[十一、] \(A\) 视为复矩阵时是正规矩阵，故可酉对角化。若全部特征值为实数，酉对角化将推出 \(A=A^{\mathrm H}=A'\)，与题设矛盾。故特征值为 \(a,b+ci,b-ci\)，其中 \(c\ne0\)。取 \(b+ci\) 的特征向量 \(z=u+iv\)，有
+\[
+ Au=bu-cv,\quad Av=cu+bv,\qquad
+ 0=z^{\mathrm H}\bar z=\|u\|^2-\|v\|^2-2i\,u^{\mathrm T}v.
+\]
+故 \(u,v\) 正交且等长。取 \(a\) 的单位实特征向量 \(e_1\)，由不同特征值的特征向量正交，它与 \(u,v\) 皆正交。令 \(e_2=u/\|u\|,\ e_3=v/\|v\|\)，则 \(P=(e_1,e_2,e_3)\) 为正交矩阵，且其基下 \(A\) 的表示即为题给矩阵。
+\end{description}
+\end{document}
+

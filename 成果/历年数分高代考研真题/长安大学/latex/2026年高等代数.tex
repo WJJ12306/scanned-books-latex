@@ -1,0 +1,128 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\newcommand{\blank}{\rule{2.8em}{.4pt}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\begin{document}
+% 题面与解析：S07/1825–1836。
+\begin{center}{\Large\bfseries 长安大学\quad 2026 年\quad 高等代数}\end{center}
+\section*{试题}
+\subsection*{一、填空题（每题 5 分，共 30 分）}
+\begin{description}
+\item[1.] 设 \(f(x)\) 是一个实系数三次多项式，满足 \((x+1)^2\) 整除 \(f(x)+1\)，\((x-1)^2\) 整除 \(f(x)-1\)，则 \(f(x)=\blank\)。
+\item[2.] 实数域上四元二次型的不同规范形的个数是 \blank。
+\item[3.] 设 \(A\) 为 \(3\) 阶方阵，且 \(|A|=\frac12\)，则 \(\bigl|(3A)^{-1}-2A^*\bigr|=\blank\)。
+\item[4.] 设 \(A\) 为行列式等于 \(1\) 的 \(3\) 阶正交矩阵，则 \(A\) 必有实特征值 \blank。
+\item[5.] 所有与 \(n\) 阶方阵 \(A\) 可交换的矩阵集合 \(C(A)\) 是 \(P^{n\times n}\) 的一个子空间。当对角矩阵 \(A=\diag(a_1,a_2,\ldots,a_n)\) 的对角元素 \(a_i\)（\(1\le i\le n\)）互不相同时，\(C(A)\) 的维数为 \blank。
+\item[6.] \(n\) 阶方阵 \(A\) 满足 \(A^3=2E\)，\(B=A^2-2A+2E\)，则 \(B^{-1}=\blank\)。
+\end{description}
+\begin{description}
+\item[二、] （10 分）设 \(f(x)\) 是有理数域上的多项式。证明 \(f(x)\) 在有理数域上不可约当且仅当对任意有理数 \(a,b\)，其中 \(a\ne0\)，多项式 \(g(x)=f(ax+b)\) 在有理数域上不可约。
+\item[三、] （10 分）设 \(n\ge2\)，计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+\sin(2\alpha_1)&\sin(\alpha_1+\alpha_2)&\cdots&\sin(\alpha_1+\alpha_n)\\
+\sin(\alpha_2+\alpha_1)&\sin(2\alpha_2)&\cdots&\sin(\alpha_2+\alpha_n)\\
+\vdots&\vdots&\ddots&\vdots\\
+\sin(\alpha_n+\alpha_1)&\sin(\alpha_n+\alpha_2)&\cdots&\sin(2\alpha_n)
+\end{vmatrix}.
+\]
+\item[四、] （15 分）设非齐次线性方程组
+\[
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2,\\
+\qquad\vdots\\
+a_{s1}x_1+a_{s2}x_2+\cdots+a_{sn}x_n=b_s
+\end{cases}
+\]
+的系数矩阵为 \(A\)，向量 \(\beta=(b_1,b_2,\ldots,b_s)^{\mathsf T}\)。\\
+（1）若方程组有解且 \(\rank A=r\)，求方程组的解向量中最多线性无关解的数目。\\
+（2）若方程组对任意的 \(s\) 维列向量 \(\beta\) 都有解，求 \(\rank A\)。
+\newpage
+\item[五、] （15 分）设
+\[
+\alpha=\begin{pmatrix}1\\2\\3\\4\end{pmatrix},\quad
+A=\begin{pmatrix}2&1&3&4\\2&5&5&8\\3&6&10&11\\4&8&12&17\end{pmatrix}
+-\frac{1}{30^{2025}}(\alpha\alpha^{\mathsf T})^{2026},\quad
+B=\begin{pmatrix}2&1&3&4\\0&2&1&3\\0&0&2&1\\0&0&0&2\end{pmatrix}.
+\]
+（1）求矩阵 \(A\)。\\
+（2）若 \(X\) 满足 \(X(E-B^{-1}A)^{\mathsf T}B^{\mathsf T}=E\)，求矩阵 \(X\)。
+\item[六、] （15 分）已知矩阵 \(A=\begin{pmatrix}2&-1&-1\\2&-1&-2\\-1&1&2\end{pmatrix}\)，求 \(A^{100}\)。
+\item[七、] （15 分）设 \(A\) 为 \(n\) 阶方阵，\(A\) 的每一行每一列恰好有一个元素等于 \(1\)，其余元素均为 \(0\)。证明存在正整数 \(k\)，使得 \(A^k=E\)。
+\item[八、] （15 分）设 \(\sigma\) 是数域 \(P\) 上线性空间 \(V\) 上的线性变换，且 \(\sigma^2=\sigma\)。证明\\
+（1）\(\sigma\) 的特征值为 \(1\) 或 \(0\)。\\
+（2）\(V=\sigma^{-1}(0)\oplus\sigma(V)\)。
+\item[九、] （15 分）求矩阵 \(A=\begin{pmatrix}-4&9&-4\\-9&18&-8\\-15&29&-13\end{pmatrix}\) 的不变因子、初等因子、最小多项式、若尔当标准形与有理标准形。
+\item[十、] （10 分）设 \(A,B\) 为 \(m\times n\) 实矩阵，\(\rank(A+B)=n\)。证明 \(A^{\mathsf T}A+B^{\mathsf T}B\) 为正定矩阵。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 设 \(f(x)=ax^3+bx^2+cx+d\)。由 \(f'(-1)=f'(1)=0\) 得 \(b=0,c=-3a\)。再由 \(f(-1)=-1,f(1)=1\)，得 \(d=0,a+c=1\)，故 \(f(x)=(3x-x^3)/2\)。
+\item[2.] 规范形由正、负惯性指数决定。对每个秩 \(r=0,1,\ldots,4\)，正惯性指数有 \(r+1\) 个取值，负惯性指数随之确定，故共有 \(1+2+3+4+5=15\) 种。
+\item[3.] 由 \(A^*=\frac12 A^{-1}\) 得 \((3A)^{-1}-2A^*=-\frac23 A^{-1}\)，故所求行列式为 \((-\frac23)^3\cdot 2=-\frac{16}{27}\)。
+\item[4.] 正交矩阵的特征值模长均为 \(1\)，实特征值只能是 \(\pm1\)，非实特征值若存在则成对共轭且乘积为 \(1\)。无论是三个实特征值，还是一实两非实，三个特征值的乘积为 \(1\) 均保证 \(1\) 是其中之一。
+\item[5.] 设 \(X=(x_{ij})\)。\(AX=XA\) 等价于 \((a_i-a_j)x_{ij}=0\) 对所有 \(i,j\) 成立，故 \(X\) 恰可取任意对角矩阵，\(\dim C(A)=n\)。
+\item[6.] 用 \(A^3=2E\) 化简可验证
+\[
+(A^2-2A+2E)(A^2+3A+4E)
+=A^4+A^3-2A+8E=10E.
+\]
+两因子都是 \(A\) 的多项式，故 \(B^{-1}=(A^2+3A+4E)/10\)。
+\end{description}
+\begin{description}
+\item[二、] 对固定的 \(a,b\in\mathbb Q\)、\(a\ne0\)，代换 \(h(x)\mapsto h(ax+b)\) 是 \(\mathbb Q[x]\) 到自身的环同构，其逆为 \(h(x)\mapsto h((x-b)/a)\)。两种代换均保持多项式次数。若 \(f\) 或 \(g\) 能分解成两个正次数的有理系数多项式，施行相应代换即给出另一多项式的分解，故二者同时可约或同时不可约。
+\item[三、] 令 \(u=(\sin\alpha_i)_{i=1}^n\)、\(v=(\cos\alpha_i)_{i=1}^n\) 为列向量。由和角公式，原矩阵为 \(uv^{\mathsf T}+vu^{\mathsf T}\)，秩不超过 \(2\)，故 \(n\ge3\) 时 \(D_n=0\)。当 \(n=2\) 时，
+\[
+D_2=\sin(2\alpha_1)\sin(2\alpha_2)-\sin^2(\alpha_1+\alpha_2)
+=-\sin^2(\alpha_1-\alpha_2).
+\]
+\item[四、] （1）取一个特解 \(x_0\)，所有解为 \(x_0+\eta\)，\(\eta\in\ker A\)。由于 \(\beta\ne0\)，\(x_0\notin\ker A\)。解向量张成 \(L(x_0)\oplus\ker A\)，因为任意 \(\eta\in\ker A\) 都是两个解 \(x_0+\eta,x_0\) 的差。故最多有 \(n-r+1\) 个线性无关解。
+
+（2）对任意 \(\beta\) 都有解意味着 \(A\) 的列空间为整个 \(s\) 维空间，故 \(\rank A=s\)。
+\newpage
+\item[五、] （1）\(\alpha^{\mathsf T}\alpha=30\)，故 \((\alpha\alpha^{\mathsf T})^2=30\alpha\alpha^{\mathsf T}\)，进而 \((\alpha\alpha^{\mathsf T})^{2026}=30^{2025}\alpha\alpha^{\mathsf T}\)。代入得
+\[
+A=\begin{pmatrix}1&-1&0&0\\0&1&-1&0\\0&0&1&-1\\0&0&0&1\end{pmatrix}.
+\]
+（2）由 \((E-B^{-1}A)^{\mathsf T}B^{\mathsf T}=(B-A)^{\mathsf T}\)，知 \(X=((B-A)^{-1})^{\mathsf T}\)。计算得
+\[
+B-A=\begin{pmatrix}1&2&3&4\\0&1&2&3\\0&0&1&2\\0&0&0&1\end{pmatrix},\qquad
+X=\begin{pmatrix}1&0&0&0\\-2&1&0&0\\1&-2&1&0\\0&1&-2&1\end{pmatrix}.
+\]
+\item[六、] 令 \(N=A-E=\begin{pmatrix}1&-1&-1\\2&-2&-2\\-1&1&1\end{pmatrix}\)，直接计算得 \(N^2=O\)。由二项式公式，
+\[
+A^{100}=(E+N)^{100}=E+100N
+=\begin{pmatrix}101&-100&-100\\200&-199&-200\\-100&100&101\end{pmatrix}.
+\]
+\item[七、] \(A\) 是置换矩阵，设其对应的置换为 \(\pi\)，即 \(Ae_i=e_{\pi(i)}\)。取 \(k\) 为 \(\pi\) 各循环长度的最小公倍数，则 \(\pi^k\) 是恒等置换，故 \(A^k e_i=e_i\) 对各标准基向量成立，因而 \(A^k=E\)。
+\item[八、] （1）若 \(\sigma(\alpha)=\lambda\alpha\) 且 \(\alpha\ne0\)，则由 \(\sigma^2=\sigma\) 得 \((\lambda^2-\lambda)\alpha=0\)，故 \(\lambda=0\) 或 \(1\)。
+
+（2）对任意 \(\alpha\in V\)，\(\alpha=(\alpha-\sigma(\alpha))+\sigma(\alpha)\)，两项分别属于 \(\ker\sigma\) 和 \(\sigma(V)\)。若 \(\beta\) 同时属于两者，写 \(\beta=\sigma(\gamma)\)，则 \(\beta=\sigma^2(\gamma)=\sigma(\beta)=0\)。故 \(V=\ker\sigma\oplus\sigma(V)=\sigma^{-1}(0)\oplus\sigma(V)\)。
+\item[九、] \(\det(\lambda E-A)=(\lambda+1)(\lambda-1)^2\)，且 \(\rank(A-E)=2\)，所以在特征值 \(1\) 处有一个二阶 Jordan 块，在 \(-1\) 处有一个一阶块。初等因子为 \((\lambda-1)^2\)、\(\lambda+1\)，最小多项式是
+\[
+p(\lambda)=(\lambda-1)^2(\lambda+1)=\lambda^3-\lambda^2-\lambda+1.
+\]
+全部不变因子为 \(1,1,p(\lambda)\)。若尔当标准形和有理标准形分别为
+\[
+J=\begin{pmatrix}1&1&0\\0&1&0\\0&0&-1\end{pmatrix},\qquad
+R=\begin{pmatrix}0&0&-1\\1&0&1\\0&1&1\end{pmatrix},
+\]
+其中 \(R\) 为 \(p(\lambda)\) 的友矩阵。
+\item[十、] 对任意非零实列向量 \(x\)，有
+\[
+x^{\mathsf T}(A^{\mathsf T}A+B^{\mathsf T}B)x=\|Ax\|^2+\|Bx\|^2.
+\]
+若该值为零，则 \(Ax=Bx=0\)，从而 \((A+B)x=0\)。由 \(\rank(A+B)=n\) 得 \(x=0\)，矛盾，故上式为正，所给实对称矩阵正定。
+\end{description}
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\begin{document}
+% 题面 S01/146；参考答案由本批编写。
+\begin{center}
+{\Large\bfseries 暨南大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{n\to\infty}\frac{\sqrt[3]{n^2}\cos(n+1/n)\sin(1/(n+1))}{\sqrt[3]{n^2}+2023n-2022}\)。
+\item[2.] 求极限 \(\displaystyle\lim_{x\to\infty}\bigl(\cos\sqrt[3]{x+1}-\cos\sqrt[3]{x}\bigr)x^{1/3}\)。
+\item[3.] 求曲线积分 \(\displaystyle\int_L xy\dd s\)，其中 \(L\) 为 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)（\(a,b>0\)）在第一象限的部分。
+\item[4.] 设 \(f(x)=\begin{cases}e^{-1/x^2},&x\ne0,\\0,&x=0.\end{cases}\) 求 \(f^{(4)}(0)\)。
+\item[5.] 求不定积分 \(\displaystyle\int\frac{\arctan x}{x^2}\dd x\)。
+\item[6.] 求积分 \(\displaystyle\int_{-1}^{1}\frac{|x|^{1/3}(\sin\sqrt[3]x\cos\sqrt[3]x+\sin x\cos x)}{1+x^{4/3}}\dd x\)。
+\item[7.] 已知 \(f(x)=\displaystyle\sum_{n=0}^{\infty}\frac{x^{4n}}{(4n)!}\)，求 \(f^{(4)}(3)-f(3)\)。
+\item[8.] 已知 \(b>a>0\)，求积分 \(\displaystyle\int_0^1\sin\left(\ln\frac1x\right)\frac{x^b-x^a}{\ln x}\dd x\)。
+\item[9.] 设 \(f(x)=(1-1/x)^x\)，\(x\in(-\infty,0)\cup(1,+\infty)\)，求 \(f'(x)\)。
+\end{description}
+\newpage
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 已知 \(\{a_n\}\) 满足 \(\lim_{n\to\infty}a_n=a\)，证明
+\[
+ \lim_{n\to\infty}\frac{a_1+2a_2+\cdots+na_n}{1+2+\cdots+n}=a.
+\]
+\item[2.] 设 \(f_n(x)=\cos x+\cos^2x+\cdots+\cos^n x\)。证明对任意正整数 \(n\)，\(f_n(x)=1\) 在 \([0,\pi/3)\) 内有且仅有一个根 \(x_n\)，并证明 \(\lim_{n\to\infty}x_n=\pi/3\)。
+\item[3.] 设 \(f(x)\) 连续，且 \(f'(0)\) 存在。若对任意 \(x,y\in\mathbb R\) 有 \(f(x+y)=\frac{f(x)+f(y)}{1-f(x)f(y)}\)，证明 \(f(x)\) 在 \(\mathbb R\) 上可微。
+\item[4.] 设 \(f(x)\) 在 \([a,b]\) 上二阶可导，且 \(f''(x)\ge0\)。证明
+\[
+ f\left(\frac{a+b}{2}\right)\le\frac1{b-a}\int_a^b f(x)\dd x.
+\]
+\end{description}
+\subsection*{三、解答题}
+\begin{description}
+\item[1.] 记 \(f_n(x)=xn^k e^{-nx}\)，\(x\in(0,+\infty)\)。试问 \(k\) 在哪个区间时，\(\{f_n(x)\}\) 在 \((0,+\infty)\) 上一致收敛。
+\item[2.] 求曲面积分 \(\displaystyle\iint_S x^2\dd y\dd z+y^2\dd z\dd x+z^2\dd x\dd y\)，其中 \(S\) 为球面 \((x-a)^2+(y-b)^2+(z-c)^2=R^2\)（\(R>0\)）的外侧。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 分子绝对值至多 \(n^{2/3}/(n+1)\)，分母渐近于 \(2023n\)，故极限为 \(0\)。
+\item[2.] 余弦函数的差的绝对值不超过 \((x+1)^{1/3}-x^{1/3}\)，由中值定理后者至多为 \(\frac13 x^{-2/3}\)（\(x>0\)）。乘上 \(x^{1/3}\) 后趋于 \(0\)，故极限为 \(0\)。
+\item[3.] 令 \(x=a\cos t,\ y=b\sin t\)，\(0\le t\le\pi/2\)。再令 \(u=\sin^2t\)，得
+\[
+ \int_L xy\dd s=\frac{ab}{2}\int_0^1\sqrt{b^2+(a^2-b^2)u}\dd u
+ =\frac{ab(a^2+ab+b^2)}{3(a+b)}.
+\]
+当 \(a=b\) 时直接积分也得此式。
+\item[4.] 在 \(x\ne0\) 处逐次求导，每阶导数均为 \(e^{-1/x^2}\) 乘以 \(1/x\) 的某个多项式。因 \(e^{-1/x^2}|x|^{-m}\to0\) 对各 \(m\ge0\) 成立，逐阶应用原点处的差商可得各阶导数在原点均为 \(0\)，特别地 \(f^{(4)}(0)=0\)。
+\item[5.] 分部积分并拆分 \(\frac1{x(1+x^2)}=\frac1x-\frac{x}{1+x^2}\)，得
+\[
+ -\frac{\arctan x}{x}+\ln|x|-\tfrac12\ln(1+x^2)+C .
+\]
+\item[6.] 实数范围内 \(x^{4/3}=(\sqrt[3]x)^4\)，分母与 \(|x|^{1/3}\) 均为偶函数，括号内为奇函数，故积分为 \(0\)。
+\item[7.] 幂级数在实轴上处处收敛，逐项求四阶导数得到 \(f^{(4)}=f\)。所求为 \(0\)。
+\item[8.] 用 \((x^b-x^a)/\ln x=\int_a^b x^t\dd t\) 交换积分次序，绝对可积性由 \(|x^t\sin(\ln(1/x))|\le x^a\) 保证。置 \(u=-\ln x\)，得
+\[
+ \int_a^b\int_0^\infty e^{-(t+1)u}\sin u\dd u\dd t
+ =\int_a^b\frac{\dd t}{(t+1)^2+1}
+ =\arctan(b+1)-\arctan(a+1).
+\]
+\item[9.] 对 \(\ln f=x\ln(1-1/x)\) 求导，得到
+\(f'(x)=(1-1/x)^x[\ln(1-1/x)+1/(x-1)]\)。
+\end{description}
+\newpage
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 给定 \(\varepsilon>0\)，使 \(k>N\) 时 \(|a_k-a|<\varepsilon\)。所求比值减去 \(a\) 后，绝对值至多为
+\(\frac{\sum_{k=1}^N k|a_k-a|}{n(n+1)/2}+\varepsilon\)。令 \(n\to\infty\)，再令 \(\varepsilon\to0\)。
+\item[2.] \(f_n\) 在 \([0,\pi/3]\) 严格递减，且 \(f_n(0)=n\)，\(f_n(\pi/3)=1-2^{-n}\)。对 \(n=1\) 根为 \(0\)，对 \(n>1\) 根在区间内部，均唯一。因 \(f_{n+1}(x_n)>1\)，有 \(x_{n+1}>x_n\)。令 \(t_n=\cos x_n\)，等式 \(1=\sum_{j=1}^n t_n^j\) 给出 \(2t_n-1=t_n^{n+1}\)（\(n\ge2\)）。而 \(t_n\le t_2<1\)，故 \(t_n\to1/2\)。
+\item[3.] 取 \(y=0\) 得 \(f(0)(1+f(x)^2)=0\)，故 \(f(0)=0\)。利用原式，
+\[
+ \frac{f(x+h)-f(x)}h
+ =\frac{1+f(x)^2}{1-f(x)f(h)}\frac{f(h)}h
+ \longrightarrow (1+f(x)^2)f'(0).
+\]
+\item[4.] 令 \(m=(a+b)/2\)。由凸性 \(f(m)\le[f(x)+f(a+b-x)]/2\)，积分并除以 \(b-a\) 即得。
+\end{description}
+\subsection*{三、解答题}
+\begin{description}
+\item[1.] 固定 \(x>0\) 时 \(f_n(x)\to0\)。令 \(u=nx\)，则 \(\sup_{x>0}|f_n(x)|=n^{k-1}\sup_{u>0}ue^{-u}=n^{k-1}/e\)。因此当且仅当 \(k<1\) 时一致收敛。
+\item[2.] 由高斯公式，积分等于球体 \(B\) 上 \(2(x+y+z)\) 的体积分。以球心为原点平移后，坐标的一次项积分为零，故结果为 \(\frac{8\pi R^3}{3}(a+b+c)\)。
+\end{description}
+\end{document}
