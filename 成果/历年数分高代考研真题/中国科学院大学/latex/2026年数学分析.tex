@@ -1,0 +1,92 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.2em,labelsep=.6em}
+
+\begin{document}
+% 题面和参考答案均据 S06/202–211。
+\begin{center}
+{\Large\bfseries 中国科学院大学\quad 2026 年\quad 数学分析}
+\par 回忆版。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[第 1 题] 求极限。
+\[
+\text{（1）}\quad\lim_{n\to\infty}\frac1{n!}\sum_{p=1}^n p!,
+\qquad
+\text{（2）}\quad\lim_{\varepsilon\to0^+}\varepsilon\ln\bigl(e^{a/\varepsilon}+e^{b/\varepsilon}\bigr).
+\]
+\item[第 2 题] 数列 \(\{a_n\}\) 满足 \(a_1=1,\ a_{n+1}=1/(1+a_n)\)（\(n=1,2,\ldots\)）。证明 \(\{a_n\}\) 收敛，并求其极限。
+\item[第 3 题] 求函数 \(f(x_1,x_2,\ldots,x_n)=x_1^2+x_2^2+\cdots+x_n^2\) 在条件 \(\sum_{i=1}^n a_i x_i=1\) 下的最小值。
+\item[第 4 题] 函数 \(f(x)\) 在 \([0,a]\) 上二阶可导，且对 \(x\in[0,a]\) 有 \(|f''(x)|\le M\)。若 \(f(x)\) 在 \((0,a)\) 上存在最大值，证明 \(|f'(0)|+|f'(a)|\le Ma\)。
+\item[第 5 题] 求曲面积分
+\[
+\iint_\Sigma x^3\,\mathrm dy\,\mathrm dz+y^3\,\mathrm dz\,\mathrm dx+z^3\,\mathrm dx\,\mathrm dy,
+\]
+其中 \(\Sigma\) 为上半椭球面 \(x^2/a^2+y^2/b^2+z^2/c^2=1\)（\(z\ge0\)），取上侧。
+\item[第 6 题] 设 \(P(x,y),Q(x,y)\) 存在连续的偏导数，且对任意以 \((x_0,y_0)\in\mathbb R^2\) 为圆心、以 \(r>0\) 为半径的上半圆周
+\[
+L:\quad x=x_0+r\cos\theta,\qquad y=y_0+r\sin\theta,\qquad 0\le\theta\le\pi,
+\]
+都有 \(\int_L P(x,y)\,\mathrm dx+Q(x,y)\,\mathrm dy=0\)。证明 \(P(x,y)\equiv0\)，\(Q_x(x,y)\equiv0\)。
+\item[第 7 题] 求积分 \(\displaystyle\int_0^{+\infty}\frac{\cos(ax)}{1+x^2}\,\mathrm dx\)。
+\item[第 8 题] 在 \(\sin((x+a)/2)\ne0\) 的任一开区间内，设
+\[
+F_n=\int\left(\frac{\sin\frac{x-a}{2}}{\sin\frac{x+a}{2}}\right)^n\,\mathrm dx,\qquad 0<a<\pi.
+\]
+证明可相容地选取积分常数，使对 \(n\ge2\) 有
+\[
+F_n=\frac{2\sin a}{n-1}\left(\frac{\sin\frac{x-a}{2}}{\sin\frac{x+a}{2}}\right)^{n-1}
+   +2\cos a\,F_{n-1}-F_{n-2}.
+\]
+\item[第 9 题] 证明
+\begin{align*}
+&\iint_D f(m\sin\theta\cos\varphi+n\sin\theta\sin\varphi+p\cos\theta)
+               \sin\theta\,\mathrm d\theta\,\mathrm d\varphi\\
+&\qquad=2\pi\int_{-1}^1 f\bigl(u\sqrt{m^2+n^2+p^2}\bigr)\,\mathrm du,
+\end{align*}
+其中 \(D\) 由 \(0\le\theta\le\pi,\ 0\le\varphi\le2\pi\) 给出。
+\item[第 10 题] 设 \(f\) 在 \([a,b]\) 上可积。证明
+\[
+\lim_{n\to\infty}\int_a^b f(x)|\sin nx|\,\mathrm dx=\frac2\pi\int_a^b f(x)\,\mathrm dx.
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+据 S06 原附解析核算整理。
+\begin{description}
+\item[第 1 题] （1）第 \(n\) 项除以 \(n!\) 得 \(1\)，其余项之和不超过 \(\bigl((n-1)!+(n-2)(n-2)!\bigr)/n!\le2/n\)（\(n\ge2\)），故极限为 \(1\)。
+\par （2）令 \(M=\max(a,b)\)，\(m=\min(a,b)\)。原式等于 \(M+\varepsilon\ln(1+e^{(m-M)/\varepsilon})\)，余项在 \(0\) 与 \(\varepsilon\ln 2\) 之间，故极限为 \(M\)。
+
+\item[第 2 题] \(T(x)=1/(1+x)\) 将 \([1/2,1]\) 映入自身，故所有 \(a_n\) 都在其中。该区间上 \(|T'(x)|\le4/9\)，相邻项之差按几何速度减小，所以 \(\{a_n\}\) 是 Cauchy 数列。其极限 \(l\) 满足 \(l=1/(1+l)\)，取正根 \(l=(\sqrt5-1)/2\)。
+
+\item[第 3 题] 记 \(S=\sum a_i^2\)。若 \(S=0\)，约束无解。若 \(S>0\)，Cauchy--Schwarz 不等式给出 \(1\le S\sum x_i^2\)，在 \(x_i=a_i/S\) 时取等号，故最小值为 \(1/S\)。
+
+\item[第 4 题] 设最大点为 \(\xi\in(0,a)\)，则 \(f'(\xi)=0\)。分别在 \([0,\xi]\) 与 \([\xi,a]\) 对 \(f'\) 使用中值定理，得 \(|f'(0)|\le M\xi\)、\(|f'(a)|\le M(a-\xi)\)，相加即得结论。
+
+\item[第 5 题] 设半轴 \(a,b,c>0\)。补上底面，底面通量为零。由散度定理，所求值为半椭球内 \(3(x^2+y^2+z^2)\) 的体积分。用 \(x=au,\ y=bv,\ z=cw\) 化到单位上半球，其中 \(u^2,v^2,w^2\) 的体积分均为 \(2\pi/15\)，得
+\[
+\frac{2\pi abc}{5}\,(a^2+b^2+c^2).
+\]
+
+\item[第 6 题] 代入上半圆参数式，再将积分等式除以 \(r\) 并令 \(r\downarrow0\)。由连续性得到
+\[
+0=\int_0^\pi[-P(x_0,y_0)\sin\theta+Q(x_0,y_0)\cos\theta]\,\mathrm d\theta
+=-2P(x_0,y_0).
+\]
+故 \(P\equiv0\)。用水平直径闭合上半圆，直径上 \(\mathrm dy=0\)，闭合后的积分仍为零。Green 公式表明 \(Q_x\) 在任意上半圆盘上的积分为零。除以圆盘面积，再令 \(r\downarrow0\)，由 \(Q_x\) 连续得到 \(Q_x(x_0,y_0)=0\)。
+
+\item[第 7 题] 当 \(a\ge0\) 时，在上半平面用半圆轮廓积分 \(e^{iaz}/(1+z^2)\)。半径为 \(R>1\) 的圆弧上，\(|e^{iaz}|\le1\)，因此弧积分绝对值不超过 \(\pi R/(R^2-1)\)，趋于零。极点 \(i\) 的留数为 \(e^{-a}/(2i)\)，于是实轴积分为 \(\pi e^{-a}\)。取实部并用偶性，再对 \(a\) 作偶延拓，原积分为 \(\frac\pi2e^{-|a|}\)。
+
+\item[第 8 题] 当 \(n\ge2\) 时，在分母不为零的区间内置 \(u=\sin((x-a)/2)/\sin((x+a)/2)\)。令 \(v=(x+a)/2\)，有 \(u=\cos a-\sin a\cot v\)，故 \(2\sin a\,u'=u^2-2u\cos a+1\)。乘 \(u^{n-2}\) 并积分即得递推式，其中不定积分常数取相容的值。
+
+\item[第 9 题] 左端是 \(f((m,n,p)\cdot \omega)\) 在单位球面上的面积积分。若 \((m,n,p)\ne(0,0,0)\)，把极轴旋转到该向量方向，记 \(R=\sqrt{m^2+n^2+p^2}\)，则积分为 \(2\pi\int_0^\pi f(R\cos\theta)\sin\theta\,\mathrm d\theta\)。令 \(u=\cos\theta\) 即得。若 \(R=0\)，两边都等于 \(4\pi f(0)\)。
+
+\item[第 10 题] \(g(t)=|\sin t|-2/\pi\) 是平均值为零的 \(\pi\) 周期函数，原函数 \(G(t)=\int_0^t g(s)\,\mathrm ds\) 有界。对每个区间 \([u,v]\)，有 \(\int_u^v g(nx)\,\mathrm dx=(G(nv)-G(nu))/n\to0\)，故结论对阶梯函数成立。对任意 \(f\in L^1[a,b]\)，用阶梯函数 \(s\) 在 \(L^1\) 中逼近 \(f\)，并用 \(|\int_a^b(f-s)g(nx)\,\mathrm dx|\le\|g\|_\infty\|f-s\|_1\) 控制误差，即得所求。
+\end{description}
+\end{document}

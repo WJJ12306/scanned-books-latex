@@ -1,0 +1,82 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% H04 第 9–10 页，H13 第 102–103、147–151 页。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 1999 年\quad 高等代数}
+\par 科目 464，高等代数（含空间解析几何）。试题附在考卷内交回。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、]（6 分）计算 \(n+1\) 阶行列式的值。
+\[
+\begin{vmatrix}
+x&a_1&a_2&\cdots&a_n\\
+a_1&x&a_2&\cdots&a_n\\
+a_1&a_2&x&\cdots&a_n\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+a_1&a_2&a_3&\cdots&x
+\end{vmatrix}.
+\]
+\item[二、]（6 分）假设 \(B,C\) 分别是 \(n\times m\) 和 \(m\times n\) 矩阵。证明如果 \(E_m+CB\) 可逆，则 \(E_n+BC\) 可逆，且
+\[(E_n+BC)^{-1}=E_n-B(E_m+CB)^{-1}C.\]
+\item[三、]（10 分）已知三个矩阵 \(A_{m\times n},B_{n\times p},C_{p\times t}\)，且 \(r(A)=n,\ r(C)=p,\ ABC=0\)。证明 \(B=0\)。
+\item[四、]（12 分）\(\lambda\) 取何值时，线性方程组
+\[\begin{cases}
+\lambda x_1+x_2+x_3=1,\\
+x_1+\lambda x_2+x_3=\lambda,\\
+x_1+x_2+\lambda x_3=\lambda^2
+\end{cases}\]
+无解？有唯一解？有无穷多解？有解时求出其解。
+\item[五、]（10 分）设 \(W\) 是欧氏空间 \(V\) 的任意子空间，\(V=W\oplus W^\perp\)。\(V\) 中任意向量 \(\alpha\) 可唯一表示为 \(\alpha=\beta+\gamma\)，\(\beta\in W,\gamma\in W^\perp\)，此时称向量 \(\beta\) 为 \(\alpha\) 在子空间 \(W\) 的内射影。试证明，对于 \(\beta\in W\)，它是 \(\alpha\) 在 \(W\) 的内射影的充要条件是对任意 \(\xi\in W\)，恒有 \(|\alpha-\beta|\le|\alpha-\xi|\)。这里 \(W^\perp\) 表示正交补空间，\(\oplus\) 表示空间直和，\(|\alpha-\beta|\) 表示向量的模。
+\newpage
+\item[六、]（10 分）设 \(A,B\) 是 \(n\) 维线性空间 \(V\) 的线性变换。如果 \(A\) 的 \(n\) 个特征根互异，则 \(AB=BA\) 的充要条件是 \(A\) 的特征向量也是 \(B\) 的特征向量。
+\item[七、]（6 分）证明实矩阵 \(A\) 是正规矩阵的充要条件是对所有 \(x\in\mathbb R^n\)，有 \(|Ax|=|A^{\mathsf T}x|\)。
+\item[八、]（12 分）设 \(V=\mathbb C^4\)（\(\mathbb C\) 为复数域），\(f\) 为 \(V\) 上线性变换，\(\{e_1,e_2,e_3,e_4\}\) 为 \(V\) 的基底，且
+\[
+\begin{aligned}
+f(e_1)&=e_1+2e_2+6e_3+7e_4,\\
+f(e_2)&=-2e_1-4e_2-12e_3-14e_4,\\
+f(e_3)&=3e_1+5e_2+17e_3+18e_4,\\
+f(e_4)&=-4e_1+7e_2-9e_3+17e_4.
+\end{aligned}
+\]
+试求 \(\ker f\)（即 \(f^{-1}(0)\)）的基底与维数。
+\item[九、]（8 分）证明任何正定矩阵 \(A\) 都有算术平方根，即存在正定矩阵 \(B\)，使 \(B^2=A\)。
+\item[十、]（10 分）求经过下面三条直线的一个圆锥面的方程。
+\[
+x=y=z/4,\qquad x=y/4=z,\qquad
+\frac{x}{4-\sqrt2}=\frac{y}{1+2\sqrt2}=\frac{z}{1+2\sqrt2}.
+\]
+\item[十一、]（10 分）已知平面 \(\pi:x+3y-4z+8=0\) 和曲面
+\[S:6x^2+9y^2+z^2+6xy-4xz-2y-3=0.\]
+求 \(S\) 的直径平面（过中心点的平面），使它平行于平面 \(\pi\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 每行元素和都为 \(x+\sum_{i=1}^n a_i\)，故全 \(1\) 列是一个右特征向量。第 \(i\) 行减第 \(i+1\) 行为 \((x-a_i)(e_i-e_{i+1})^{\mathsf T}\)，所以 \(e_i-e_{i+1}\) 是转置矩阵的特征向量。其张成的零和子空间对转置矩阵不变，商空间上转置矩阵由行和诱导出一维乘法 \(x+\sum a_i\)。行列式为
+\[(x+a_1+\cdots+a_n)\prod_{i=1}^n(x-a_i).\]
+\item[二、] 令 \(M=E_m+CB\)。由 \((E_n+BC)B=BM\) 直接得
+\[(E_n+BC)(E_n-BM^{-1}C)=E_n+BC-BC=E_n.\]
+方阵存在右逆即为可逆，公式随之得出。
+\item[三、] 由 \(A\) 列满秩、\(C\) 行满秩，可分别取左逆 \(L\) 和右逆 \(R\)。于是 \(B=L(ABC)R=0\)。
+\item[四、] 记 \(s=x_1+x_2+x_3\)，则三式为 \((\lambda-1)x_i+s=\lambda^{i-1}\)，总和给出 \((\lambda+2)s=1+\lambda+\lambda^2\)。在 \(\lambda=-2\) 时无解。在 \(\lambda=1\) 时任意满足 \(x_1+x_2+x_3=1\) 的三元组均为解。否则以 \(s=(1+\lambda+\lambda^2)/(\lambda+2)\) 代入，唯一解为 \(x_i=(\lambda^{i-1}-s)/(\lambda-1)\)。
+\item[五、] 若 \(p\) 是正交投影，则 \(|\alpha-\xi|^2=|\alpha-p|^2+|p-\xi|^2\) 对每个 \(\xi\in W\) 成立，\(p\) 是唯一的最小点。故 \(\beta\in W\) 满足该条件恰当 \(\beta=p\)。
+\item[六、] 可交换蕴含 \(B\) 保持 \(A\) 的每个一维特征子空间。反之，\(A\) 的特征向量构成基，若其中每个都是 \(B\) 的特征向量，则两个变换在该基下均为对角的，故可交换。
+\item[七、] 范数平方相等即 \(x^{\mathsf T}(A^{\mathsf T}A-AA^{\mathsf T})x=0\) 对每个 \(x\) 成立。括号内为实对称矩阵，故由极化（或代入基向量及其两两之和）知它为零。这也反过来蕴含范数相等。
+\item[八、] 将题给的四个坐标列拼成矩阵，行化简后非零行为 \((1,-2,0,41)\) 和 \((0,0,1,-15)\)。故核维数为 \(2\)，一组基为 \(2e_1+e_2,\ -41e_1+15e_3+e_4\)。
+\item[九、] 将 \(A\) 正交对角化为 \(Q\operatorname{diag}(\lambda_i)Q^{\mathsf T}\)，所有 \(\lambda_i>0\)。令 \(B=Q\operatorname{diag}(\sqrt{\lambda_i})Q^{\mathsf T}\)，则 \(B\) 正定，且平方为 \(A\)。
+\item[十、] 取轴向量 \(n=(1,-2,-2)\)。三条直线的方向向量分别是 \(v_1=(1,1,4),v_2=(1,4,1),v_3=(4-\sqrt2,1+2\sqrt2,1+2\sqrt2)\)。前两者长度为 \(\sqrt{18}\)，与 \(n\) 的内积均为 \(-9\)；第三者长度为 \(6\)，内积为 \(-9\sqrt2\)。所以三条直线均与轴成锐角 \(\pi/4\)，所求的一个圆锥面为
+\[(x-2y-2z)^2=\tfrac92(x^2+y^2+z^2).\]
+\item[十一、] 设中心为 \((x_0,y_0,z_0)\)，消去平移后的一次项得到
+\(6x_0+3y_0-2z_0=0,\ 3x_0+9y_0=1,\ -2x_0+z_0=0\)。解为 \((-1/3,2/9,-2/3)\)。因此与 \(\pi\) 平行且过该点的直径平面为 \(x+3y-4z-3=0\)。
+\end{description}
+\end{document}

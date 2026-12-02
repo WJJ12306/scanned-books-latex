@@ -1,0 +1,132 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面对照 S05/265--266 与 S06/742--752，解析据 S06/742--752。
+\begin{center}
+{\Large\bfseries 太原理工大学\quad 2025 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{x\to0}\frac{(1+\sin^2x)^{1011}-(\cos x)^{2026}}{\sqrt{1+2x^2}-1}\)。
+\item[2.] 求极限
+\[
+\lim_{n\to\infty}\left[(n+2025)\left(\frac1{n^2+1}+\frac1{n^2+2^2}+\cdots+\frac1{n^2+n^2}\right)\right].
+\]
+\item[3.] 求不定积分 \(\displaystyle\int\frac{1+\sin x}{\sin x(1+\cos x)}\,\dd x\)。
+\item[4.] 求累次积分 \(\displaystyle\int_0^1x^2\left(\int_x^1e^{-y^2}\,\dd y\right)\dd x\)。
+\item[5.] 计算曲面积分
+\[
+I=\iint_\Sigma 4xz\,\dd y\,\dd z-2yz\,\dd z\,\dd x+(1-z^2)\,\dd x\,\dd y .
+\]
+其中 \(\Sigma\) 是旋转曲面 \(z=e^{\sqrt{x^2+y^2}}\) 介于 \(z=1\) 和 \(z=e^2\) 的部分，取下侧。
+\item[6.] 求幂级数 \(\displaystyle\sum_{n=1}^\infty(-1)^{n-1}n^2 x^n\) 的收敛域与和函数。
+\item[7.] 求 \(\displaystyle I(a)=\int_0^{+\infty}e^{-x^2}\cos(ax)\,\dd x\)。
+\item[8.] 讨论函数
+\[
+f(x,y)=\begin{cases}
+\dfrac{x^3-y^3}{x^2+y^2},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0
+\end{cases}
+\]
+在原点 \((0,0)\) 处的连续性、偏导数的存在性、可微性。
+\item[9.] \(f(x)\) 在 \([0,+\infty)\) 上非负连续，且 \(f(x)\le c+\int_0^x f(t)\,\dd t\)，\(x\ge0\)，其中 \(c>0\) 为常数。证明 \(f(x)\le ce^x\)，\(x\ge0\)。
+\item[10.] 证明：
+\par （1）当 \(x>0\) 时，\(\dfrac{x}{1+x}<\ln(1+x)<x\)。
+\par （2）\(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{n}\cdot\frac{\ln(1+x^n)}{x^n}\) 在 \((0,+\infty)\) 上一致收敛。
+\item[11.] \(f(x)\) 在 \([0,1]\) 上连续，在 \((0,1)\) 上可导，且 \(f(0)=f(1)=1\)。证明：
+\par （1）存在 \(\eta\in(0,1)\)，使得 \(e^\eta[f(\eta)+f'(\eta)]=e-1\)。
+\par （2）存在 \(\xi\in(0,1)\)，使得 \(e^{\eta-\xi}[f(\eta)+f'(\eta)]=1\)。
+\item[12.] 设 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛于 \(f(x)\)，且对每一个正整数 \(n\)，\(f_n(x)\) 均在 \([a,b]\) 上连续。证明：
+\par （1）\(f(x)\) 在 \([a,b]\) 上一致连续。
+\par （2）对任意的 \(\varepsilon>0\)，存在 \(\delta>0\)，对任意 \(x',x''\in[a,b]\)，只要 \(|x'-x''|<\delta\)，对任意正整数 \(n\) 都有 \(|f_n(x')-f_n(x'')|<\varepsilon\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 当 \(x\to0\) 时，\(\sin^2 x=x^2+O(x^4)\)，\(\cos x=1-\tfrac12x^2+O(x^4)\)，故
+\[
+(1+\sin^2x)^{1011}-(\cos x)^{2026}
+=(1011+1013)x^2+O(x^4).
+\]
+分母 \(\sqrt{1+2x^2}-1=2x^2/(\sqrt{1+2x^2}+1)\sim x^2\)，故极限为 \(2024\)。
+\item[2.] 原式可写作
+\[
+\frac{n+2025}{n}\cdot\frac1n\sum_{k=1}^n\frac1{1+(k/n)^2}.
+\]
+前因子趋于 \(1\)，后因子是黎曼和，故极限为 \(\int_0^1(1+t^2)^{-1}\dd t=\pi/4\)。
+\item[3.] 令 \(t=\tan(x/2)\)，有
+\[
+\sin x=\frac{2t}{1+t^2},\quad \cos x=\frac{1-t^2}{1+t^2},\quad
+\dd x=\frac{2\,\dd t}{1+t^2}.
+\]
+原积分化为 \(\int (t+1)^2/(2t)\,\dd t=t^2/4+t+\tfrac12\ln|t|+C\)。代回即得
+\[
+\frac14\tan^2\frac{x}{2}+\tan\frac{x}{2}+\frac12\ln\left|\tan\frac{x}{2}\right|+C .
+\]
+\item[4.] 在区域 \(0\le x\le y\le1\) 上交换积分次序，再令 \(u=y^2\)，得
+\[
+\int_0^1 e^{-y^2}\left(\int_0^y x^2\,\dd x\right)\dd y
+=\frac13\int_0^1y^3e^{-y^2}\,\dd y
+=\frac16\int_0^1ue^{-u}\,\dd u
+=\frac16(1-2/e).
+\]
+\item[5.] 令 \(\mathbf F=(4xz,-2yz,1-z^2)\)，则 \(\nabla\cdot\mathbf F=4z-2z-2z=0\)。
+用 \(z=e^2\) 上半径为 \(2\) 的圆盘 \(D_2\) 封闭 \(\Sigma\)，所围区域为 \(0\le r\le2,\ e^r\le z\le e^2\)，其在 \(\Sigma\) 上的外法向朝下。
+由 Gauss 公式，\(I=-\iint_{D_2}\mathbf F\cdot\mathbf n\,\dd S\)。圆盘取上侧法向，故 \(I=-4\pi(1-e^4)=4\pi(e^4-1)\)。
+\item[6.] 因 \(\lim_{n\to\infty}(n^2)^{1/n}=1\)，收敛半径为 \(1\)。在 \(x=\pm1\) 处通项均不趋于 \(0\)，故收敛域为 \((-1,1)\)。
+对几何级数两次应用算子 \(r\,\frac{\mathrm d}{\mathrm d r}\)，得
+\(\sum_{n=1}^\infty n^2r^n=r(1+r)/(1-r)^3\)，\(|r|<1\)。
+取 \(r=-x\) 并取负号，得和函数 \(x(1-x)/(1+x)^3\)。
+\item[7.] 由可积函数 \(xe^{-x^2}\) 控制被积函数对 \(a\) 的偏导数，可在积分号下求导。分部积分得
+\[
+I'(a)=-\int_0^\infty xe^{-x^2}\sin(ax)\,\dd x
+=\frac12\int_0^\infty\sin(ax)\,\dd(e^{-x^2})=-\frac a2 I(a).
+\]
+结合 \(I(0)=\sqrt\pi/2\)，有 \(I(a)=(\sqrt\pi/2)e^{-a^2/4}\)。
+\item[8.] 令 \(r=\sqrt{x^2+y^2}\)，则 \(|f(x,y)|\le2r\)，故在原点连续。
+由 \(f(h,0)=h,\ f(0,h)=-h\)，两个偏导数分别为 \(1,-1\)。
+若可微，其线性主部为 \(x-y\)，但
+\[
+ f(x,y)-(x-y)=\frac{xy(x-y)}{x^2+y^2}.
+\]
+沿 \(y=2x\)，上式除以 \(\sqrt{x^2+y^2}\) 得 \(-2x/(5\sqrt5\,|x|)\)，不趋于 \(0\)，故不可微。
+\item[9.] 令 \(F(x)=c+\int_0^xf(t)\,\dd t\)。由 \(F'=f\le F\)，有 \((e^{-x}F(x))'\le0\)。
+因此 \(e^{-x}F(x)\le F(0)=c\)，即 \(f(x)\le F(x)\le ce^x\)。
+\item[10.] （1）对 \(0<t<x\) 的不等式 \(1/(1+x)<1/(1+t)<1\) 积分即得。
+\par （2）记 \(a_n(x)=\ln(1+x^n)/(nx^n)\)。由（1）得 \(0<a_n(x)<1/n\)。
+对固定 \(x>0\) 令 \(A(t)=\ln(1+x^t)/(tx^t)\)，\(t>0\)。设 \(u=x^t\)，则
+\[
+ A'(t)=-\frac{H(u)}{t^2u},\qquad
+ H(u)=(1+\ln u)\ln(1+u)-\frac{u\ln u}{1+u}.
+\]
+这里 \(H(0^+)=0\)，且
+\[
+H'(u)=\frac{\ln(1+u)}u+\frac{u\ln u}{(1+u)^2}.
+\]
+当 \(u\ge1\) 时显然 \(H'(u)>0\)。当 \(0<u<1\) 时，由（1）及 \(-u\ln u\le1/e\) 得
+\[
+ H'(u)>\frac1{1+u}-\frac1{e(1+u)^2}>0.
+\]
+故 \(A'(t)\le0\)，于是 \(a_n(x)\) 随 \(n\) 递减，且一致趋于零。由一致 Leibniz 判别法得结论。
+\item[11.] （1）对 \(F(x)=e^xf(x)\) 使用 Lagrange 中值定理，得某 \(\eta\in(0,1)\) 满足 \(F'(\eta)=F(1)-F(0)=e-1\)，即所求。
+\par （2）沿用（1）的 \(\eta\)，取 \(\xi=\ln(e-1)\in(0,1)\)，则 \(e^{\eta-\xi}[f(\eta)+f'(\eta)]=e^{-\xi}(e-1)=1\)。
+\item[12.] （1）连续函数列的一致极限连续。由 \([a,b]\) 的紧性，\(f\) 在其上一致连续。
+\par （2）给定 \(\varepsilon>0\)，取 \(N\) 使 \(n\ge N\) 时 \(\sup_{[a,b]}|f_n-f|<\varepsilon/3\)。
+由 \(f\) 一致连续，存在 \(\delta_0>0\)，使得 \(|x'-x''|<\delta_0\) 时 \(|f(x')-f(x'')|<\varepsilon/3\)。用三角不等式，此时 \(n\ge N\) 均有
+\[
+ |f_n(x')-f_n(x'')|\le |f_n(x')-f(x')|+|f(x')-f(x'')|
+       +|f(x'')-f_n(x'')|<\varepsilon .
+\]
+有限个 \(n<N\) 对应的 \(f_n\) 各自在紧区间上一致连续，取所需正阈值的最小值为 \(\delta_1\)，若 \(N=1\) 则取任意 \(\delta_1>0\)。
+最终取 \(\delta=\min(\delta_0,\delta_1)\) 即可。
+\end{description}
+\end{document}

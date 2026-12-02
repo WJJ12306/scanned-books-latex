@@ -1,0 +1,107 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\setlist[enumerate]{label=(\arabic*)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+% S01/31–32，至第 15 题止。参考答案自编。
+\begin{center}
+{\Large\bfseries 中国石油大学（华东）\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （10 分）求极限
+\[
+\lim_{n\to\infty}\left(\frac{\pi}{\sqrt{n^2-1}}+\frac{\pi}{\sqrt{n^2-2}}+\cdots+\frac{\pi}{\sqrt{n^2-2n}}\right).
+\]
+\item[2.] （10 分）求极限 \(\displaystyle\lim_{x\to0}\left(\frac{\sin x}{x}\right)^{1/x^2}\)。
+\item[3.] （10 分）对任意自然数 \(n\ge1\)，有 \(a_n\le b_n\le c_n\)。已知级数 \(\sum_{n=1}^\infty a_n\) 与 \(\sum_{n=1}^\infty c_n\) 均收敛，证明 \(\sum_{n=1}^\infty b_n\) 也收敛。
+\item[4.] （10 分）设 \(f(x)\) 在 \([0,1]\) 上连续，且 \(f(\sin x)+f(\cos x)\ne0\)（\(0\le x\le\pi/2\)），求积分
+\[
+\int_0^{\pi/2}\frac{f(\sin x)}{f(\sin x)+f(\cos x)}\dd x.
+\]
+\item[5.] （10 分）求圆 \(x^2+(y-b)^2=a^2\)（\(b>a>0\)）所围圆盘绕 \(x\) 轴旋转所得的旋转体的体积。
+\item[6.] （10 分）设数列 \(\{a_n\}\) 满足：存在 \(M>0\)，对一切 \(n\ge2\) 有
+\[
+A_n=|a_2-a_1|+|a_3-a_2|+\cdots+|a_n-a_{n-1}|\le M.
+\]
+证明数列 \(\{a_n\}\) 与 \(\{A_n\}\) 都收敛。
+\item[7.] （10 分）记 \(F(t)=\iiint_V x\ln(1+x^2+y^2+z^2)\dd x\dd y\dd z\)，其中 \(V:x^2+y^2+z^2\le t,\ \sqrt{y^2+z^2}\le x\)。求 \(\mathrm dF(t)/\mathrm dt\)。
+\item[8.] （10 分）设 \(\Omega\) 是由 \(z=\sqrt{9-x^2-y^2}\) 与 \(z=\sqrt{x^2+y^2}\) 围成的区域，\(f(x,y,z)\) 为 \(\Omega\) 上的连续函数。将 \(\iiint_\Omega f(x,y,z)\dd x\dd y\dd z\) 分别用直角坐标、柱面坐标、球面坐标化为三重积分（无需计算）。
+\item[9.] （10 分）设 \(f(1/n)\) 对各正整数 \(n\) 均有定义，\(f\) 在 \(x=0\) 的某邻域内存在连续的二阶导数，且 \(\lim_{x\to0} f(x)/x=0\)。证明级数 \(\sum_{n=1}^\infty f(1/n)\) 绝对收敛。
+\newpage
+\item[10.] （10 分）计算曲面积分
+\[
+\iint_S(x-xy)\dd y\dd z+(y-yz)\dd z\dd x+(z-xy)\dd x\dd y,
+\]
+其中 \(S\) 是以原点为球心、半径为 \(a\) 的上半球面，取上侧。
+\item[11.] （10 分）求 \(y=\ln(1-3x+x^2)\) 的麦克劳林级数展开式。
+\item[12.] （10 分）设 \(f(x)\) 在 \((-\infty,+\infty)\) 上连续，且 \(\lim_{|x|\to\infty}f(x)/x=0\)。证明存在 \(\xi\in(-\infty,+\infty)\)，使得 \(f(\xi)=\xi\)。
+\item[13.] （10 分）设 \(f(x,y)=x+y+xy\)，曲线 \(C:x^2+y^2=2\)。
+\begin{enumerate}
+\item 求 \(f(x,y)\) 在 \(P(1,1)\) 沿方向 \(\boldsymbol l=(-1,-1)\) 的方向导数。
+\item 求 \(f(x,y)\) 在曲线 \(C\) 上的最大方向导数。
+\end{enumerate}
+\item[14.] （10 分）设 \(f(x)\) 在 \([1,2]\) 上可导，对任意 \(x\in[1,2]\)，有 \(f'(x)\ne1\) 且 \(f(x)\in(1,2)\)。证明存在唯一的 \(\xi\in[1,2]\)，使得 \(f(\xi)=\xi\)。
+\item[15.] （10 分）设 \(f(x)\) 在 \([a,b]\) 上可积，证明 \(f^2(x)\) 在 \([a,b]\) 上也可积。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 共 \(2n\) 项，\(n>2\) 时和介于 \(2n\pi/\sqrt{n^2-1}\) 与 \(2n\pi/\sqrt{n^2-2n}\) 之间。两端均趋于 \(2\pi\)，故极限为 \(2\pi\)。
+\item[2.] 由 \(\sin x/x=1-x^2/6+O(x^4)\)，得 \(x^{-2}\ln(\sin x/x)\to-1/6\)。故极限为 \(\e^{-1/6}\)。
+\item[3.] 由 \(0\le b_n-a_n\le c_n-a_n\) 及 \(\sum(c_n-a_n)\) 收敛，得 \(\sum(b_n-a_n)\) 收敛。再加上 \(\sum a_n\)。
+\item[4.] 用 \(x=\pi/2-t\) 代换，所得被积函数与原被积函数之和为 \(1\)。故积分值为 \(\pi/4\)。
+\item[5.] 圆盘面积为 \(\pi a^2\)，形心到 \(x\) 轴的距离为 \(b\)，且旋转轴不穿过圆盘。由帕普斯定理得 \(V=2\pi^2a^2b\)。
+\item[6.] \(A_n\) 单调不减且有上界，故收敛。对 \(m>n\ge2\)，\(|a_m-a_n|\le A_m-A_n\)，由柯西准则得 \(a_n\) 收敛。
+\item[7.] 以 \(x\) 轴正向为极轴取球坐标，\(x=r\cos\theta\)，\(0\le\theta\le\pi/4\)，\(0\le r\le\sqrt t\)。积分掉角变量得
+\[
+F(t)=\tfrac{\pi}{2}\int_0^{\sqrt t} r^3\ln(1+r^2)\dd r
+=\tfrac{\pi}{4}\int_0^t s\ln(1+s)\dd s.
+\]
+故 \(F'(t)=\pi t\ln(1+t)/4\)（\(t>0\)），在 \(t=0\) 右导数为零。
+\item[8.] 令 \(R=3/\sqrt2\)。按直角坐标写为
+\[
+\int_{-R}^R\dd x\int_{-\sqrt{R^2-x^2}}^{\sqrt{R^2-x^2}}\dd y
+\int_{\sqrt{x^2+y^2}}^{\sqrt{9-x^2-y^2}} f(x,y,z)\dd z.
+\]
+柱面坐标写为
+\[
+\int_0^{2\pi}\dd\phi\int_0^R r\dd r\int_r^{\sqrt{9-r^2}} f(r\cos\phi,r\sin\phi,z)\dd z.
+\]
+以 \(z\) 轴正向为极轴，球面坐标写为
+\[
+\int_0^{2\pi}\dd\phi\int_0^{\pi/4}\sin\theta\dd\theta
+\int_0^3 f(\rho\sin\theta\cos\phi,\rho\sin\theta\sin\phi,\rho\cos\theta)\rho^2\dd\rho.
+\]
+\newpage
+\item[9.] 连续性给出 \(f(0)=0\)，由所给极限又得 \(f'(0)=0\)。泰勒公式给出 \(f(x)=O(x^2)\)，故 \(|f(1/n)|=O(n^{-2})\)。
+\item[10.] 上半球的外侧即上侧。用 \(z=0\) 的圆盘封口，其外向通量为 \(\iint_{x^2+y^2\le a^2}xy\dd x\dd y=0\)。散度为 \(3-y-z\)，故由高斯公式，所求为
+\[
+3\cdot\frac{2\pi a^3}{3}-\int_0^a z\pi(a^2-z^2)\dd z
+=2\pi a^3-\frac{\pi a^4}{4},
+\]
+其中 \(y\) 项因对称积分为零。
+\item[11.] 设 \(\alpha=(3+\sqrt5)/2,\ \beta=(3-\sqrt5)/2\)。将真数分解成 \((1-\alpha x)(1-\beta x)\)，分别展开得
+\[
+\ln(1-3x+x^2)=-\sum_{n=1}^\infty \frac{\alpha^n+\beta^n}{n}x^n,
+\qquad -1/\alpha\le x<1/\alpha.
+\]
+左端点由交错级数和 Abel 定理纳入，右端点级数发散且原函数无定义。
+\item[12.] 由极限可取 \(R>0\)，使 \(|f(-R)/(-R)|<1/2,\ |f(R)/R|<1/2\)。于是 \(f(-R)+R>0\)，而 \(f(R)-R<0\)。对 \(f(x)-x\) 应用介值定理。
+\item[13.]
+\begin{enumerate}
+\item \(\nabla f(1,1)=(2,2)\)，与单位方向 \((-1,-1)/\sqrt2\) 点乘得 \(-2\sqrt2\)。
+\item 固定点处的最大方向导数为 \(|\nabla f|\)。在 \(C\) 上，\(|\nabla f|^2=(1+y)^2+(1+x)^2=4+2(x+y)\le8\)，在 \((1,1)\) 达到等号。故最大值为 \(2\sqrt2\)，方向为 \((1,1)/\sqrt2\)。
+\end{enumerate}
+\item[14.] 令 \(g(x)=f(x)-x\)，则 \(g(1)>0\)，\(g(2)<0\)，故有零点。若有两个零点，由罗尔定理，二者之间有 \(g'(x)=0\)，与 \(f'(x)\ne1\) 矛盾。
+\item[15.] 取 \(M>0\) 使 \(|f|\le M\)。任一子区间上有 \(|f(x)^2-f(y)^2|\le2M|f(x)-f(y)|\)，故 \(f^2\) 的达布上、下和之差至多为 \(f\) 的相应差值的 \(2M\) 倍。由达布判别法可积。
+\end{description}
+\end{document}

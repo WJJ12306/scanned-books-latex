@@ -1,0 +1,53 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% S12 第 3 页。
+\begin{center}
+{\Large\bfseries 湖南大学\quad 2014 年\quad 数学分析}
+\par 科目代码 610。满分 150 分，考试时间 180 分钟。答案须写在答题纸上，写在试题纸或草稿纸上无效。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 用极限的定义证明，若 \(\lim_{n\to\infty}a_n=a\)，则 \(\lim_{n\to\infty}(a_1+\cdots+a_n)/n=a\)。
+\item[2.] 计算题。
+\par （1）设 \(\displaystyle\lim_{x\to0}\frac{\ln(1+f(x)/\sin3x)}{2^x-1}=2\)，求 \(\displaystyle\lim_{x\to0}\frac{f(x)}{x^2}\)。
+\par （2）设 \(f(x)\) 有一阶连续的导数，且 \(f(0)=0,\ f'(0)=2\)，求 \(\displaystyle\lim_{x\to0}(1+f(x))^{1/\ln(1+x)}\)。
+\item[3.] 已知 \(f(x)\) 有三阶导数，且 \(g(x)=|x-1|^3f(x)\)。试证当 \(f(1)=0\) 时，\(g(x)\) 在 \(x=1\) 处有三阶导数，但当 \(f(1)\ne0\) 时，\(g(x)\) 在 \(x=1\) 处无三阶导数。
+\item[4.] 设 \(f(x)\) 在 \([0,1]\) 上连续可微，且 \(h=1/n\)，证明
+\[\int_0^1 f(x)\,\mathrm dx=\sum_{k=1}^{n}f(kh)h-\frac h2[f(1)-f(0)]+o(1/n).\]
+\item[5.] 设 \(f(x)\) 在 \([0,1]\) 上二阶导数连续，\(f(0)=f(1)=0\)，并且 \(x\in(0,1)\) 时，\(|f''(x)|\le A\)。求证 \(|f'(x)|\le A/2\)。
+\item[6.] 计算第一型曲面积分 \(\iint_S(x^2+y^2+z^2)^{-1}\,\mathrm dS\)，其中 \(S=\{(x,y,z):x^2+y^2=1,\ 0\le z\le1\}\)。
+\item[7.] 设 \(f_0\) 在 \([a,b]\) 上连续，\(g(x,y)\) 在闭区域 \(D=\{a\le x\le b,\ a\le y\le b\}\) 上连续。对任何 \(x\in[a,b]\)，令
+\[f_n(x)=\int_a^xg(x,y)f_{n-1}(y)\,\mathrm dy,\quad n=1,2,\ldots.\]
+证明函数列 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛于 \(0\)。
+\item[8.] 求椭球 \(x^2/a^2+y^2/b^2+z^2/c^2=1\) 在第一卦象中的切平面与三坐标平面所围成四面体的最小体积 \(V\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+本卷参考答案据现存题面独立编写。
+\begin{description}
+\item[1.] 给定 \(\varepsilon>0\)，取 \(N\) 使 \(k>N\) 时 \(|a_k-a|<\varepsilon/2\)。平均值与 \(a\) 的差的绝对值至多为 \(\sum_{k=1}^N|a_k-a|/n+\varepsilon/2\)，当 \(n\) 充分大时小于 \(\varepsilon\)。
+\item[2.] （1）先得到 \(u=f(x)/\sin3x\to0\)，然后用 \(\ln(1+u)/u\to1\)，\((2^x-1)/x\to\ln2\) 和 \(\sin3x/x\to3\)，答案为 \(6\ln2\)。
+\par （2）所求表达式的对数为 \(\ln(1+f(x))/\ln(1+x)\to f'(0)=2\)，故极限是 \(e^2\)。
+\item[3.] 写 \(h=x-1\)。直接取差商得 \(g'(1)=g''(1)=0\)。对 \(h\ne0\)，
+\[g''(1+h)=6|h|f(1+h)+6h|h|f'(1+h)+|h|^3f''(1+h).\]
+除以 \(h\)，第二、三项趋于零，第一项的单侧极限为 \(\pm6f(1)\)。所以恰在 \(f(1)=0\) 时三阶导数存在，且等于零。
+\item[4.] 在每一小区间 \([(k-1)h,kh]\) 上，对 \(f(kh)-f(t)\) 作一阶展开后积分，得 \(\frac12 h^2 f'(kh)+o(h^2)\)。由 \(f'\) 的一致连续性，余项对 \(k\) 一致。对 \(k\) 求和，用 \(h\sum_{k=1}^n f'(kh)\to f(1)-f(0)\)，即得所求。
+\item[5.] 因 \(\int_0^1 f'(t)\,\mathrm dt=0\)，
+\[
+|f'(x)|\le\int_0^1|f'(x)-f'(t)|\,\mathrm dt
+\le A\int_0^1|x-t|\,\mathrm dt=\frac A2[x^2+(1-x)^2]\le A/2.
+\]
+\item[6.] 用柱坐标参数 \((\theta,z)\)，有 \(\mathrm dS=\mathrm d\theta\,\mathrm dz\)，故积分为 \(2\pi\int_0^1(1+z^2)^{-1}\,\mathrm dz=\pi^2/2\)。
+\item[7.] 记 \(M=\sup_D|g|\)、\(K=\sup_{[a,b]}|f_0|\)，由积分逐次归纳得
+\[|f_n(x)|\le K M^n (x-a)^n/n!\le K[M(b-a)]^n/n!\to0.\]
+\item[8.] 设切点为 \((au,bv,cw)\)，\(u,v,w>0\)，且 \(u^2+v^2+w^2=1\)。平面为 \(ux/a+vy/b+wz/c=1\)，所围体积是 \(abc/(6uvw)\)。由均值不等式，\(uvw\le1/(3\sqrt3)\)，等号在 \(u=v=w=1/\sqrt3\) 取得。最小体积为 \(\sqrt3 abc/2\)。
+\end{description}
+\end{document}

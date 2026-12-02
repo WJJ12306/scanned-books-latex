@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 1996 年\quad 数学分析}
+\end{center}
+
+\section*{试题}
+\begin{description}[leftmargin=3em]
+\item[一、]（16 分）
+\par 1. 求 \(\displaystyle\lim_{t\to0}\frac{\int_0^{\sin t} f(t-x)\,\mathrm dx}{1-\cos t}\)，其中 \(f(0)=0\)，\(f'(0)\) 存在。
+\par 2. 证明不等式 \(\displaystyle\frac{x}{1+x}\le\ln(1+x)\le x\)（\(x>-1\)）。
+\item[二、]（12 分）求函数 \(f(x,y)=2x^2+12xy+y^2\) 在区域 \(x^2+4y^2\le25\) 上的最大值和最小值。
+\item[三、]（15 分）研究 \(f(x)=\displaystyle\sum_{n=0}^{\infty}\frac1{2^n+x}\) 在区间 \([0,+\infty)\) 上的连续性、一致连续性和可微性。
+\item[四、]（12 分）求 \(\displaystyle\int_L y\,\mathrm dx+z\,\mathrm dy+x\,\mathrm dz\)，\(L\) 为圆周
+\[
+  \begin{cases}
+    x^2+y^2+z^2=a^2,\\
+    x+y+z=0
+  \end{cases}
+  \qquad(a>0).
+\]
+\(L\) 的方向为从 \(Ox\) 轴正方向看去的逆时针方向。
+\item[五、]（15 分）证明 Dini 定理。设 \(\{f_n(x)\}_{n=1}^{\infty}\) 为 \([a,b]\) 上的连续函数列，对每一 \(x\in[a,b]\)，\(f_n(x)\le f_{n+1}(x)\)（\(n=1,2,\ldots\)），且 \(f_n(x)\) 收敛于 \(f(x)\)。若 \(f(x)\) 连续，证明 \(f_n(x)\) 在 \([a,b]\) 上一致收敛于 \(f(x)\)。
+\item[六、]（15 分）证明在 \((-\infty,+\infty)\) 上不存在连续函数 \(f(x)\)，使对每个实数 \(c\)，方程 \(f(x)=c\) 都正好有两个根。
+\item[七、]（15 分）曲面 \(x^2+y^2+az=4a^2\) 将球 \(x^2+y^2+z^2\le4az\) 分为两部分，求这两部分体积之比。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}[leftmargin=3em]
+\item[一、]
+\par 1. 设 \(d=f'(0)\)，则 \(f(u)=du+o(u)\)。当 \(x\) 介于 \(0\) 与 \(\sin t\) 之间时，\(|t-x|\le|t|\)，故 \(f(t-x)=d(t-x)+o(|t|)\)，其中余项对这段区间一致。于是
+\[
+  \int_0^{\sin t} f(t-x)\,\mathrm dx
+  =d\left(t\sin t-\frac{\sin^2t}{2}\right)+o(t^2)
+  =\frac{d}{2}t^2+o(t^2).
+\]
+因 \(1-\cos t\sim t^2/2\)，所求极限为 \(f'(0)\)。
+
+\par 2. 当 \(x\ne0\) 时，由中值定理，存在 \(0<\theta<1\) 使
+\(\ln(1+x)=x/(1+\theta x)\)。当 \(x>0\) 时，\(1<1+\theta x<1+x\)。当 \(-1<x<0\) 时，分母顺序反转，乘以负数 \(x\) 又反转一次。因此两种情形都有
+\(\frac{x}{1+x}<\ln(1+x)<x\)。当 \(x=0\) 时取等号。
+
+\item[二、] 令 \(u=x,\ v=2y\)，约束为 \(u^2+v^2\le25\)，二次型矩阵为
+\(\begin{pmatrix}2&3\\3&1/4\end{pmatrix}\)，特征值为 \(17/4\) 和 \(-2\)。因此二次型随半径的上下界分别为 \(\frac{17}{4}(u^2+v^2)\) 和 \(-2(u^2+v^2)\)，均可在半径为 \(5\) 的圆上取到。最大值为 \(425/4\)，在 \((x,y)=\pm(4,3/2)\) 处取得。最小值为 \(-50\)，在 \((x,y)=\pm(3,-2)\) 处取得。
+
+\item[三、] 由 \(0<(2^n+x)^{-1}\le2^{-n}\)，原级数在 \([0,+\infty)\) 上一致收敛，和函数连续。导函数级数的各项绝对值由 \(4^{-n}\) 控制，故可以逐项求导。在 \(x>0\) 处及 \(x=0\) 的右侧均有
+\[
+  f'(x)=-\sum_{n=0}^{\infty}\frac1{(2^n+x)^2},
+  \qquad |f'(x)|\le\sum_{n=0}^{\infty}4^{-n}=\frac43.
+\]
+由中值定理，\(|f(x)-f(y)|\le\frac43|x-y|\)，所以 \(f\) 在整个区间上一致连续。
+
+\item[四、] 取 \(L\) 所围平面圆盘 \(S\)，与所给取向相容的单位法向量为
+\(\boldsymbol n=(1,1,1)/\sqrt3\)。向量场 \(\boldsymbol F=(y,z,x)\) 的旋度为
+\((-1,-1,-1)\)。由 Stokes 公式，
+\[
+  \int_L \boldsymbol F\cdot\mathrm d\boldsymbol r
+  =\iint_S(\nabla\times\boldsymbol F)\cdot\boldsymbol n\,\mathrm dS
+  =-\sqrt3\,\pi a^2.
+\]
+
+\item[五、] 记 \(g_n=f-f_n\)，则 \(g_n\ge0\)、\(g_{n+1}\le g_n\)，且 \(g_n\) 连续。给定 \(\varepsilon>0\)，相对开集 \(U_n=\{x\in[a,b]:g_n(x)<\varepsilon\}\) 递增，并由逐点收敛覆盖 \([a,b]\)。紧性给出有限子覆盖，再取其下标的最大值 \(N\)，便有 \(U_N=[a,b]\)。故每个 \(n\ge N\) 都满足 \(|f_n-f|<\varepsilon\) 在 \([a,b]\) 上处处成立。
+
+\item[六、] 反设这样的 \(f\) 存在。任取 \(c\)，设 \(f(a)=f(b)=c\)，\(a<b\)。由连续性，\(f-c\) 在 \((a,b)\) 恒正或恒负。若恒负可用 \(-f\) 代替 \(f\)，故只需考虑恒正。设 \(M=\max_{[a,b]}f>c\)，取 \(c<\mu<M\)。在 \(a,b\) 与一个最大值点之间各有一个根满足 \(f(x)=\mu\)。再取 \(\lambda>M\)，由假设存在 \(x_3\notin[a,b]\) 使 \(f(x_3)=\lambda\)。从 \(x_3\) 到靠近它的端点 \(a\) 或 \(b\) 之间，介值定理给出第三个根，矛盾。
+
+\item[七、] 先取 \(a>0\)。球的水平截面半径平方为 \(4az-z^2\)，抛物面给出的半径平方为 \(4a^2-az\)（\(0\le z\le4a\)）。两者相等于 \(z=a\) 和 \(z=4a\)，前者在 \(0\le z\le a\) 较小，后者在 \(a\le z\le4a\) 较小。满足 \(x^2+y^2+az\le4a^2\) 的一部分体积为
+\[
+  V_1=\pi\int_0^a(4az-z^2)\,\mathrm dz
+     +\pi\int_a^{4a}(4a^2-az)\,\mathrm dz
+     =\frac{37}{6}\pi a^3.
+\]
+球半径为 \(2a\)，故 \(V_2=\frac{32}{3}\pi a^3-V_1=\frac{27}{6}\pi a^3\)，体积比为 \(37:27\)。\(a<0\) 时可反射 \(z\mapsto-z\)，体积比相同。\(a=0\) 时球退化，体积比无定义。
+\end{description}
+\end{document}

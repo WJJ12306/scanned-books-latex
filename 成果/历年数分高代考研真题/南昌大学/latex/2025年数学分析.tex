@@ -1,0 +1,109 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S05/165--166，解析据 S06/1317--1329。
+\begin{center}
+{\Large\bfseries 南昌大学\quad 2025 年\quad 数学分析}\\
+回忆版
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 填空题（每题 5 分，共 30 分）。
+\par （1）计算
+\[
+ \lim_{x\to0}\frac{\displaystyle\int_0^x
+ \sum_{n=0}^\infty\frac{(-1)^nt^{2n+1}}{2^n(2n+1)!}\,\dd t-x^2/2}
+ {x(\sqrt[3]{1+x}+e^x)}.
+\]
+\par （2）求 \(\displaystyle\int\frac{\dd x}{1+\sqrt{1-x^2}}\)。
+\par （3）求幂级数 \(\sum_{n=1}^\infty \ln(\cos(1/n^3))x^n\) 的收敛半径。
+\par （4）求平面 \(x+y+z+1=0\) 到椭球 \(18x^2+(\,\cdot\,)y^2+(\,\cdot\,)z^2=(\,\cdot\,)\) 的距离 \(d\)。（三个参数缺失。）
+\par （5）求 \(u=x^yy^zz^x\) 的全微分 \(\mathrm du\)。
+\par （6）求曲面 \(x^2+y^2=6-z\)、\(xz\) 平面、\(yz\) 平面和 \(y=4z,\ x=1,\ y=2\) 围成的立体体积。
+\item[二、] （10 分）设 \(a_n\to a,\ |q|<1\)，用 \(\varepsilon\)--\(N\) 语言证明
+\(\lim_{n\to\infty}(a_n+a_{n-1}q+\cdots+a_1q^{n-1})=a/(1-q)\)。
+\item[三、] （10 分）设 \(f\) 满足 Lipschitz 条件 \(|f(x)-f(y)|\le M|x-y|\)。当 \(a>0\) 时，证明 \(f(x)/x\) 在 \([a,+\infty)\) 上一致连续。
+\item[四、] （10 分）设 \(f\) 在 \([0,2]\) 上二阶可导，且 \(|f(x)|\le1,\ |f''(x)|\le2\)。证明 \(|f'(x)|\le3\)。
+\item[五、] （10 分）设 \(f\) 在 \([a,b]\) 上无界，证明对任意 \(\xi\in[a,b]\)，存在 \(\delta>0\)，使 \(f\) 在 \((\xi-\delta,\xi+\delta)\cap[a,b]\) 上无界。
+\item[六、] （10 分）证明无穷积分的 Abel 判别法：若 \(\int_a^{+\infty}f(x)\,\dd x\) 收敛，且 \(g(x)\) 在 \([a,+\infty)\) 上单调有界，则 \(\int_a^{+\infty}f(x)g(x)\,\dd x\) 收敛。
+\item[七、] （10 分）证明函数 \(f(x)\) 在 \([0,1]\) 上不可黎曼积分，其中有理点取 \(x^2\)，无理点取 \(0\)。
+\item[八、] （15 分）设
+\[
+ f(x)=\begin{cases}
+ \pi-x,&0<x\le\pi,\\
+ 0,&x=0,\\
+ -\pi-x,&-\pi\le x<0.
+ \end{cases}
+\]
+\par （1）写出 \(f\) 的傅里叶级数。
+\par （2）判断该傅里叶级数在 \((-\pi,\pi)\) 上是否一致收敛，并说明其在远离零点的闭子区间上的收敛性。
+\item[九、] （15 分）对函数项级数 \(\sum_{n=1}^\infty ne^{-nx}\)，（1）证明在 \((0,+\infty)\) 上收敛但不一致收敛。（2）求其和函数。
+\item[十、] （15 分）求 \(\displaystyle I(\alpha)=\int_0^{+\infty}\frac{\arctan x}{x^\alpha(2+x^3)}\,\dd x\) 的连续区间。
+\item[十一、] （15 分）计算
+\[
+ \iint_\Sigma\bigl(x^2\cos(\mathbf n,x)+y^2\cos(\mathbf n,y)
+       +z^2\cos(\mathbf n,z)\bigr)\,\dd S,
+\]
+其中 \(\Sigma:x^2+y^2=z^2,\ 0\le z\le h\)，\(\mathbf n\) 为外法向量。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）被积级数等于 \(\sqrt2\sin(t/\sqrt2)\)，故分子等于
+\(2(1-\cos(x/\sqrt2))-x^2/2=-x^4/48+O(x^6)\)。分母渐近于 \(2x\)，故极限为零。
+\par （2）令 \(x=\sin\theta\)，则积分化为 \(\int\cos\theta/(1+\cos\theta)\,\dd\theta=\theta-\tan(\theta/2)+C\)。代回得到 \(\arcsin x-x/(1+\sqrt{1-x^2})+C\)。
+\par （3）\(\ln(\cos(1/n^3))=-1/(2n^6)+O(n^{-12})\)，系数绝对值的 \(n\) 次方根趋于 \(1\)，故半径为 \(1\)。
+\par （4）数值答案缺失。汇编给出一般式：若椭球为 \(18x^2+By^2+Cz^2=D\)，\(B,C,D>0\)，由 Cauchy 不等式及其取等条件，\(x+y+z\) 的值域为 \([-M,M]\)，其中
+\(M=\sqrt{D(1/18+1/B+1/C)}\)。因此距离为 \(\max(0,1-M)/\sqrt3\)。
+\par （5）在 \(x,y,z>0\) 时，对 \(\ln u=y\ln x+z\ln y+x\ln z\) 求微分，得
+\[
+ \mathrm du=u\bigl[(y/x+\ln z)\,\dd x+(\ln x+z/y)\,\dd y
+                         +(\ln y+x/z)\,\dd z\bigr].
+\]
+\par （6）投影是 \(0\le x\le1,\ 0\le y\le2\)，上下边界分别为 \(6-x^2-y^2\) 和 \(y/4\)。两者之差最小为 \(1/2>0\)。故
+\[
+ V=\int_0^1\int_0^2(6-x^2-y^2-y/4)\,\dd y\,\dd x=\frac{49}{6}.
+\]
+\item[二、] 设 \(S_n=\sum_{k=0}^{n-1}a_{n-k}q^k\)、\(M=\sup_j|a_j-a|\)。给定 \(\varepsilon>0\)，选 \(K\) 使 \(M\sum_{k>K}|q|^k<\varepsilon/3\)，再选 \(N_1\) 使 \(j\ge N_1\) 时 \(|a_j-a|<\varepsilon(1-|q|)/3\)。对 \(n\ge N_1+K\)，有
+\[
+ \left|S_n-\frac{a}{1-q}\right|
+ \le\sum_{k=0}^K|a_{n-k}-a||q|^k
+     +M\sum_{k>K}|q|^k+\frac{|a||q|^n}{|1-q|}.
+\]
+令 \(n\) 足够大，使末项也小于 \(\varepsilon/3\)，即可。
+\item[三、] 由 \(|f(y)|\le |f(a)|+M(y-a)\) 得 \(|f(y)|/y\le C=M+|f(a)|/a\)。对 \(x,y\ge a\)，
+\[
+ \left|\frac{f(x)}x-\frac{f(y)}y\right|
+ \le\frac{|f(x)-f(y)|}{x}+\frac{|f(y)|}{y}\frac{|x-y|}{x}
+ \le\frac{M+C}{a}|x-y| .
+\]
+所以一致连续。
+\item[四、] 若 \(x\le1\)，取 \(h=1\)，否则取 \(h=-1\)，使 \(x+h\in[0,2]\)。Taylor 公式给出
+\(f(x+h)=f(x)+hf'(x)+h^2f''(\xi)/2\)。由题设可得 \(|f'(x)|\le2+1=3\)。
+\item[五、] 取 \(\delta>b-a\)，此时相对邻域包含整个 \([a,b]\)，故 \(f\) 在其上无界。
+\item[六、] 单调有界性给出 \(\ell=\lim_{x\to\infty}g(x)\)。令 \(\varphi=g-\ell\)，只需证 \(\int_a^\infty f\varphi\) 收敛。给定 \(\varepsilon>0\)，取足够大的 \(R\)，使 \(B>A\ge R\) 时 \(|\int_A^B f|<\varepsilon\)，且 \(x\ge R\) 时 \(|\varphi(x)|<1\)。
+在 \([A,B]\) 用积分第二中值定理，有 \(\eta\in[A,B]\) 使
+\[
+ \int_A^B f\varphi=\varphi(A)\int_A^\eta f+\varphi(B)\int_\eta^B f .
+\]
+右侧绝对值至多 \(2\varepsilon\)，由 Cauchy 判据得收敛。
+\item[七、] 任意分割中，无理点稠密使各小区间下确界为零，有理点稠密使上确界与 \(x^2\) 的上确界相同。故下积分为 \(0\)，上积分为 \(\int_0^1x^2\dd x=1/3\)，不可积。
+\item[八、] （1）\(f\) 为奇函数，只有正弦项。分部积分得
+\(b_n=\frac2\pi\int_0^\pi(\pi-x)\sin(nx)\,\dd x=2/n\)。故级数为 \(2\sum_{n=1}^\infty\sin(nx)/n\)，按 Fourier 收敛定理在所给区间逐点收敛到 \(f\)，在零点和为两侧极限的平均值 \(0\)。
+\par （2）每个部分和连续而 \(f\) 在零点跳跃，所以在整个 \((-\pi,\pi)\) 上不能一致收敛。对任意 \(\delta\in(0,\pi)\)，\(|\sum_{k=1}^N\sin(kx)|\le1/\sin(\delta/2)\) 在 \([\delta,\pi]\) 和 \([-\pi,-\delta]\) 上成立，由 Dirichlet 判别得两段上一致收敛。
+\item[九、] 对 \(x>0\) 取 \(q=e^{-x}\in(0,1)\)，由几何级数求导得 \(\sum_{n=1}^\infty nq^n=q/(1-q)^2\)，故和函数为 \(e^x/(e^x-1)^2\)。由于 \(\sup_{x>0}ne^{-nx}=n\)，通项不能一致趋零，故级数不一致收敛。
+\item[十、] 在 \(0^+\) 附近被积函数渐近于 \(x^{1-\alpha}/2\)，在无穷远处渐近于 \((\pi/2)x^{-\alpha-3}\)，故收敛域为 \((-2,2)\)。
+在任意紧参数区间 \([\alpha_1,\alpha_2]\subset(-2,2)\)，两段分别以 \(x^{1-\alpha_2}/2\)（\(0<x\le1\)）、\((\pi/2)x^{-\alpha_1-3}\)（\(x\ge1\)）为可积控制函数。由控制收敛定理，\(I\) 连续于整个收敛域。
+\item[十一、] 这是向量场 \((x^2,y^2,z^2)\) 通过圆锥侧面的外向通量。用顶面圆盘 \(z=h\) 闭合。由对称性，圆锥体内散度 \(2x+2y+2z\) 的积分为
+\(\int_0^h 2z\cdot\pi z^2\,\dd z=\pi h^4/2\)。顶面通量为 \(h^2\cdot\pi h^2\)，由 Gauss 公式，所求为 \(-\pi h^4/2\)。
+\end{description}
+\end{document}

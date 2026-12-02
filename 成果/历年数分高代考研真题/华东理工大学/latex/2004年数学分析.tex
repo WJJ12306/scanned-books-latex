@@ -1,0 +1,68 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% H06 第 14–15 页，H13 第 16–17、68–71 页。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 2004 年\quad 数学分析}
+\par 科目代码 319。答案必须写在答题纸上，写在试题上无效。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、]（30 分）
+\par （1）求极限 \(\displaystyle\lim_{n\to\infty}\frac{\sqrt1+\sqrt2+\cdots+\sqrt n}{n^{3/2}}\)。
+\par （2）求极限 \(\displaystyle\lim_{x\to0}\frac{\int_0^x(t-\sin t)\,\mathrm dt}{2x^4}\)。
+\par （3）设 \(c\) 为一正常数，\(x_1=\sqrt c,\ x_2=\sqrt{c+x_1},\ldots,x_n=\sqrt{c+x_{n-1}},\ldots\)。问当 \(n\to+\infty\) 时 \(x_n\) 是否存在极限？若存在，求此极限。
+\item[二、]（20 分）如果存在，求所给函数在给定区间内的最大、最小值。
+\par （1）\(f(x)=2x/(x^2+3),\ x\in(0,2]\)。
+\par （2）\(f(x)=2x^5-5x^4+7,\ x\in(-1,3)\)。
+\item[三、]（10 分）求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n(n+1)}\) 的收敛半径及和函数。
+\item[四、]（10 分）计算曲线积分
+\[
+I=\oint_L \sqrt{x^2+y^2}\,\mathrm dx+
+y[xy+\ln(x+\sqrt{x^2+y^2})]\,\mathrm dy,
+\]
+其中 \(L\) 为区域 \(D:0<x<\pi,\ 0<y<\sin x\) 的正向边界。
+\item[五、]（10 分）求积分 \(\displaystyle J=\int_0^{+\infty}\frac{e^{-ax}-e^{-bx}}x\,\mathrm dx\)（\(a>0,b>0\)）。
+\item[六、]（10 分）设 \(f(x)\) 是闭区间 \([a,b]\) 上的连续函数，\(f(a)<0,f(b)>0\)。求证存在 \(c\in(a,b)\)，使 \(f(c)=0\) 且对任意 \(x\in(c,b]\) 有 \(f(x)>0\)。
+\item[七、]（30 分）
+\par （1）设 \(y=f(x)\) 定义于区间 \(I\) 上，写出 \(f(x)\) 在 \(I\) 上一致连续的定义。
+\par （2）证明 \((a,b)\) 上的连续函数 \(f(x)\) 在 \((a,b)\) 上一致连续的充要条件是 \(f(a+0),f(b-0)\) 都存在。这里 \(f(a+0),f(b-0)\) 分别表示 \(f(x)\) 在 \(a,b\) 处的右、左极限。
+\par （3）设 \(f(x)\) 在 \([a,+\infty)\) 连续，当 \(x\to+\infty\) 时，\(y=f(x)\) 以 \(y=cx+d\) 为渐近线，求证 \(f\) 在 \([a,+\infty)\) 上一致连续。
+\item[八、]（30 分）
+\par （1）设 \(\{f_n\}_{n=1}^\infty\) 和 \(f\) 为定义于区间 \(I\) 上的函数，叙述函数列 \(f_n(x)\) 在 \(I\) 上一致收敛至 \(f\) 的定义。
+\par （2）设在 \([0,1]\) 上 \(f_n(x)\) 一致收敛到 \(f(x)\)，且每个 \(f_n(x)\) 在 \([0,1]\) 有界，求证（a）极限函数 \(f(x)\) 在 \([0,1]\) 有界；（b）函数列 \(\{f_n(x)\}\) 在 \([0,1]\) 一致有界。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）写成 \(n^{-1}\sum_{k=1}^n\sqrt{k/n}\)，极限为 \(\int_0^1\sqrt t\,\mathrm dt=2/3\)。
+\par （2）\(t-\sin t=t^3/6+O(t^5)\)，分子为 \(x^4/24+O(x^6)\)，故极限为 \(1/48\)。
+\par （3）令 \(L=(1+\sqrt{1+4c})/2\)，则 \(L=\sqrt{c+L}>\sqrt c\)。由迭代函数递增可知 \(x_n\) 递增，且始终小于 \(L\)。其极限是 \(x^2=x+c\) 的正根 \(L\)。
+\item[二、] （1）在 \(x=\sqrt3\) 取最大值 \(1/\sqrt3\)，由 \(x^2+3\ge2\sqrt3 x\) 即知。函数严格正，但 \(x\to0^+\) 时趋于 \(0\)，故无最小值。
+\par （2）\(f'(x)=10x^3(x-2)\)，故在 \((-1,0)\) 递增，\((0,2)\) 递减，\((2,3)\) 递增。四个分段端点值为 \(0,7,-9,88\)，故最小值 \(-9\) 于 \(2\) 取得，最大值不存在。
+\item[三、] 半径为 \(1\)，两端均绝对收敛。拆分系数 \(1/[n(n+1)]=1/n-1/(n+1)\)，利用 \(-\ln(1-x)\) 的展开，得
+\[
+S(x)=1+(1/x-1)\ln(1-x)\quad(-1\le x<1,\ x\ne0).
+\]
+其中 \(S(0)=0,S(1)=1\)，端点可由绝对一致收敛取极限，亦可直接求和。
+\item[四、] 设被积形式为 \(P\,\mathrm dx+Q\,\mathrm dy\)。在 \(D\) 有 \(Q_x-P_y=y^2+y/\sqrt{x^2+y^2}-y/\sqrt{x^2+y^2}=y^2\)。应用 Green 公式，并可先挖去原点小邻域再取极限，其附加边界积分趋零，因为 \(P,Q\) 在原点均连续补为零。于是
+\[
+I=\int_0^\pi\int_0^{\sin x}y^2\,\mathrm dy\,\mathrm dx
+=\frac13\int_0^\pi\sin^3 x\,\mathrm dx=\frac49.
+\]
+\item[五、] 被积函数等于 \(\int_a^b e^{-tx}\,\mathrm dt\)。若 \(a\le b\) 可按非负性换序，\(a>b\) 则先交换上下限。得 \(J=\int_a^b\mathrm dt/t=\ln(b/a)\)。
+\item[六、] 零点集为非空紧集。取其最大元 \(c\)，由右侧无零点且 \(f(b)>0\) 得所求。
+\item[七、] （1）对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得对任意 \(x,y\in I\)，若 \(|x-y|<\delta\)，则 \(|f(x)-f(y)|<\varepsilon\)。
+\par （2）若有有限端点极限，可以补成闭区间连续函数。反之，一致连续性使端点附近任意两点的函数值任意接近，故由 Cauchy 准则得到端点极限。
+\par （3）\(g(x)=f(x)-(cx+d)\) 连续且在无穷端趋于零。给定 \(\varepsilon\)，在一个充分靠右的尾区间内任意两 \(g\) 值相差小于 \(\varepsilon\)，而前面的闭区间用一致连续性。让这两个区间重叠一段，再将距离阈值限制为小于重叠长度，就得整个区间上 \(g\) 一致连续。加上线性函数即可。
+\item[八、] （1）对任意 \(\varepsilon>0\)，存在 \(N\)，使当 \(n\ge N\) 时对所有 \(x\in I\) 有 \(|f_n(x)-f(x)|<\varepsilon\)。
+\par （2）取 \(N\) 使对所有 \(n\ge N\) 有 \(\sup|f_n-f|\le1\)。于是 \(\sup|f|\le1+\sup|f_N|\)，证明（a）。将前 \(N-1\) 项各自的界与 \(1+\sup|f|\) 一同取最大，即为一致的界，证明（b）。
+\end{description}
+\end{document}

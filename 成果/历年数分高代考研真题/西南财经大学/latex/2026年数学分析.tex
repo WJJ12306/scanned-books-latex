@@ -1,0 +1,110 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% 已核原页 S06/1893 S06/1894 S06/1895 S06/1896 S06/1897 S06/1898 S06/1899 S06/1900
+\begin{center}
+{\Large\bfseries 西南财经大学\quad 2026年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[第一题] 求极限
+\[
+ \lim_{n\to\infty}
+ \left(1-\frac1{2^2+2}\right)^{1/n}
+ \left(1-\frac1{3^2+3}\right)^{1/n}
+ \cdots
+ \left(1-\frac1{n^2+n}\right)^{1/n}.
+\]
+\item[第二题] 求 \(z=\frac12(x^4+y^4)\) 在条件 \(x+y=a\)（\(x,y\ge0\)）下的最小值，并在此基础上证明不等式
+\[
+ \frac{x^4+y^4}{2}\ge\left(\frac{x+y}{2}\right)^4.
+\]
+\item[第三题] 设 \(f\) 二阶连续可微，且 \(4\frac{\partial^2f}{\partial u^2}-\frac{\partial^2f}{\partial v^2}=1\)，二元函数 \(g(x,y)=f(x^2+y^2,xy)\)。证明：
+\[
+ \frac{\partial^2g}{\partial x^2}-\frac{\partial^2g}{\partial y^2}=x^2-y^2.
+\]
+\item[第四题] 讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n\sqrt[n]{n}}\) 的敛散性。如果收敛，是绝对收敛还是条件收敛？
+\item[第五题] 已知二元函数
+\[
+ f(x,y)=\begin{cases} e^{-(x+y)},&xy>0,\\1,&xy\le0.\end{cases}
+\]
+积分区域 \(D=\{(x,y)\mid 0\le |x|+|y|\le1\}\)。求 \(\displaystyle\iint_D f(x,y)\,\mathrm dx\,\mathrm dy\)。
+\item[第六题] 已知 \(u_1>0\)，\(u_ne^{u_{n+1}}=e^{u_n}-1\)（\(n=1,2,\ldots\)）。证明：\(\displaystyle\lim_{n\to\infty}u_n\) 存在，并求其值。
+\item[第七题] 已知 \(f(x)\) 二阶连续可微，证明：
+\[
+ \int_a^b f(x)\,\mathrm dx-\frac12(b-a)[f(a)+f(b)]
+ =\frac12\int_a^b f''(x)(x-a)(x-b)\,\mathrm dx.
+\]
+\item[第八题] 设函数 \(f\) 在 \([0,+\infty)\) 上连续可导，\(f(0)>0\)，且 \(f'(x)\ge0\)（\(x\in[0,+\infty)\)）。证明：若 \(\displaystyle\int_0^{+\infty}\frac{\mathrm dx}{f(x)+f'(x)}\) 收敛，则反常积分 \(\displaystyle\int_0^{+\infty}\frac{\mathrm dx}{f(x)}\) 也收敛。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[第一题] 记极限号后的乘积为 \(P_n\)，则
+\[
+ \ln P_n=\frac1n\sum_{k=2}^n\ln\left(1-\frac1{k^2+k}\right).
+\]
+由于 \(\ln(1-1/(k^2+k))\sim-1/(k^2+k)\)，对数级数绝对收敛，故其部分和有界，从而 \(\ln P_n\to0\)。由指数函数连续性，所求极限为 \(1\)。
+\item[第二题] \(a=0\) 时，只有 \(x=y=0\)，最小值为零。\(a>0\) 时，令 \(y=a-x\)，则
+\[
+ z'(x)=2x^3-2(a-x)^3,\qquad z''(x)=6x^2+6(a-x)^2>0.
+\]
+故唯一的驻点 \(x=a/2\) 为 \([0,a]\) 上的最小点。此时 \(x=y=a/2\)，最小值为 \(a^4/16\)。对任意 \(x,y\ge0\) 取 \(a=x+y\)，即得 \((x^4+y^4)/2\ge((x+y)/2)^4\)。
+\item[第三题] 令 \(u=x^2+y^2\)、\(v=xy\)。由链式法则，\(g_x=2xf_u+yf_v\)，\(g_y=2yf_u+xf_v\)，其中 \(f\) 的各偏导在 \((u,v)\) 取值。再求导得
+\[
+\begin{aligned}
+ g_{xx}&=2f_u+4x^2f_{uu}+2xy(f_{uv}+f_{vu})+y^2 f_{vv},\\
+ g_{yy}&=2f_u+4y^2f_{uu}+2xy(f_{uv}+f_{vu})+x^2 f_{vv}.
+\end{aligned}
+\]
+两式相减得 \(g_{xx}-g_{yy}=(x^2-y^2)(4f_{uu}-f_{vv})=x^2-y^2\)。
+\item[第四题] 令 \(a_n=1/(n\sqrt[n]{n})\)。由于 \(n^{1/n}\to1\)，故 \(a_n\to0\)。写 \(a_n=e^{-h(n)}\)，其中 \(h(x)=(1+1/x)\ln x\)。由
+\[
+ h'(x)=\frac{x+1-\ln x}{x^2}>0\qquad(x\ge1),
+\]
+可知 \(a_n\) 递减。于是原级数由交错级数判别法收敛。又 \(a_n/(1/n)=n^{-1/n}\to1\)，由调和级数发散，绝对值级数发散，所以原级数条件收敛。
+\item[第五题] 按象限分解。第二、第四象限各为面积 \(1/2\) 的三角形，且 \(f=1\)，共贡献 \(1\)。坐标轴上的取值不改变积分。第一象限的贡献为
+\[
+ I_1=\int_0^1\int_0^{1-x} e^{-(x+y)}\,\mathrm dy\,\mathrm dx
+ =\int_0^1(e^{-x}-e^{-1})\,\mathrm dx=1-\frac2e.
+\]
+第三象限令 \(u=-x\)、\(v=-y\)，其贡献为
+\[
+ I_3=\int_0^1\int_0^{1-u}e^{u+v}\,\mathrm dv\,\mathrm du
+ =\int_0^1(e-e^u)\,\mathrm du=1.
+\]
+故所求积分为 \(3-2/e\)。
+\item[第六题] 若 \(u_n>0\)，则由 \(e^{u_n}>1+u_n\) 得
+\[
+ e^{u_{n+1}}=\frac{e^{u_n}-1}{u_n}>1,
+\]
+故 \(u_{n+1}>0\)。由 \(u_1>0\) 归纳得各项均为正。又 \(1-e^{-u_n}<u_n\)，故 \((e^{u_n}-1)/u_n<e^{u_n}\)，于是 \(u_{n+1}<u_n\)。因此数列单调有下界，设其极限为 \(\ell\ge0\)。由递推式取极限，得 \((1-\ell)e^\ell=1\)。函数 \(q(t)=(1-t)e^t\) 满足 \(q(0)=1\)、\(q'(t)=-te^t<0\)（\(t>0\)），故 \(\ell=0\)。
+\item[第七题] 令 \(p(x)=(x-a)(x-b)\)，则 \(p(a)=p(b)=0\)、\(p'(x)=2x-a-b\)、\(p''(x)=2\)。连续两次分部积分可得
+\[
+\begin{aligned}
+ \frac12\int_a^b f''(x)p(x)\,\mathrm dx
+ &=-\frac12\int_a^b f'(x)p'(x)\,\mathrm dx\\
+ &=-\frac12[f(x)p'(x)]_a^b+\frac12\int_a^b f(x)p''(x)\,\mathrm dx\\
+ &=\int_a^b f(x)\,\mathrm dx-\frac{b-a}{2}[f(a)+f(b)].
+\end{aligned}
+\]
+\item[第八题] 由题设 \(f(x)\ge f(0)>0\)。又有
+\[
+ 0\le\frac1{f(x)}-\frac1{f(x)+f'(x)}
+ =\frac{f'(x)}{f(x)(f(x)+f'(x))}
+ \le\frac{f'(x)}{f(x)^2}.
+\]
+对任意 \(T>0\)，积分右端等于 \(1/f(0)-1/f(T)\le 1/f(0)\)。因此
+\[
+ \int_0^T\frac{\mathrm dx}{f(x)}
+ \le\int_0^T\frac{\mathrm dx}{f(x)+f'(x)}+\frac1{f(0)}.
+\]
+右端由题设有统一上界，左端随 \(T\) 单调不减，故 \(\int_0^{+\infty}\mathrm dx/f(x)\) 收敛。
+\end{description}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% H06 第 7 页，H13 第 9、45–48 页。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 1999 年\quad 数学分析}
+\par 科目代码 309。试题附在考卷内交回。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、]（28 分）
+\par （1）设 \(f(x)=x(x-1)(x-2)\cdots(x-n)\)，求 \(f^{(n)}(1)\)。
+\par （2）若 \(\displaystyle\lim_{n\to\infty}\frac{n^{1999}}{n^x-(n-1)^x}=\frac1{2000}\)，求 \(x\)。
+\par （3）设 \(u=x^2-y^2,\ v=2xy\)，将 \(\partial^2w/\partial x^2+\partial^2w/\partial y^2=0\) 转变成关于 \(u,v\) 的方程。
+\par （4）求函数 \(f(a,b)=\int_0^1(x^2-a-bx)^2\,\mathrm dx\) 的最小值。
+\item[二、]（10 分）设 \(f(x)\) 在 \([a,b]\) 连续，在 \((a,b)\) 存在二阶导数，且 \(\max\{f(a),f(b)\}<f(c)\)，\(a<c<b\)。证明在 \((a,b)\) 内至少存在一点 \(\xi\) 和一点 \(\zeta\)，分别使 \(f'(\xi)=0\) 和 \(f''(\zeta)<0\)。
+\item[三、]（20 分）
+\par （1）求级数 \(\sum_{n=1}^\infty(-1)^{n-1}x^{2n}/(2n-1)\) 的收敛区域，并求和。
+\par （2）设 \(f(x)\) 在 \([0,a]\) 有定义，\(f(0)=f'(0)=0\)，\(f''(0)\) 存在。求证级数 \(\sum_{n=1}^\infty f(1/n)\) 绝对收敛。
+\item[四、]（20 分）
+\par （1）证明当 \(C\) 为沿顺时针方向绕原点一周的任一闭曲线时，
+\[\oint_C\frac{y\,\mathrm dx-x\,\mathrm dy}{x^2+y^2}=2\pi.\]
+\par （2）计算 \(\iint_S z\,\mathrm dx\,\mathrm dy+x\,\mathrm dy\,\mathrm dz+y\,\mathrm dz\,\mathrm dx\)。\(S\) 为柱面 \(x^2+y^2=1\) 介在平面 \(z=0\) 和 \(z=3\) 之间部分的外侧。
+\item[五、]（22 分）
+\par （1）\(f(t)\) 是 \([1,+\infty)\) 上非负连续函数，且满足 \(tf(t)\le c+\int_1^t f(x)\,\mathrm dx\)（\(1\le t<\infty\)），其中 \(c>0\) 为常数。试证明 \(f(t)\le c\)（\(t\ge1\)）。
+\par （2）已知非负函数 \(f(x)\) 在 \([a,b]\) 连续，\(\int_a^b f(x)\,\mathrm dx=1\)，\(k\) 为任意实数。求证
+\[
+\left[\int_a^b f(x)\cos kx\,\mathrm dx\right]^2+
+\left[\int_a^b f(x)\sin kx\,\mathrm dx\right]^2\le1.
+\]
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）两项最高次项为 \(x^{n+1}-n(n+1)x^n/2\)。求 \(n\) 阶导数并代 \(1\) 得 \((n+1)!(1-n/2)\)。
+\par （2）\(x=0\) 无定义。\(x\ne0\) 时分母与 \(xn^{x-1}\) 等价，故所求为 \(x=2000\)。
+\par （3）链式法则得 \(w_{xx}+w_{yy}=4(x^2+y^2)(w_{uu}+w_{vv})\)。在非原点变换局部可逆，方程化为 \(w_{uu}+w_{vv}=0\)，原点可在新坐标下有二阶连续导数时延拓。
+\par （4）\(r(x)=x^2-x+1/6\) 同时与 \(1,x\) 正交。因此平方积分等于 \(\int_0^1r^2\,\mathrm dx+\int_0^1(1/6+a+(b-1)x)^2\,\mathrm dx\)。最小值为 \(1/180\)，在 \(a=-1/6,b=1\) 取得。
+\item[二、] 最大值必在内点取得，故有 \(f'(\xi)=0\)。在 \([a,c]\) 与 \([c,b]\) 各用一次中值定理，得到依次排列的两点，其导数分别为正、负。对 \(f'\) 在这两点之间使用中值定理即得 \(f''(\zeta)<0\)。
+\item[三、] （1）\(|x|<1\) 时对几何级数积分，得和 \(x\arctan x\)；在 \(|x|=1\) 两端交错收敛，由 Abel 定理取端点值 \(\pi/4\)。\(|x|>1\) 时一般项不趋于零。
+\par （2）由原点二阶 Taylor 公式 \(f(x)=\frac12 f''(0)x^2+o(x^2)\)。因此当 \(1/n\in[0,a]\) 且 \(n\) 足够大时，\(f(1/n)=O(n^{-2})\)，绝对收敛。若原区间不足以定义若干首项，级数结论适用于有定义的尾部。
+\item[四、] （1）沿曲线取连续极角 \(\theta\)，被积式是 \(-\mathrm d\theta\)。顺时针一周使极角变化 \(-2\pi\)，积分为 \(2\pi\)。
+\par （2）柱侧面的外法向量是 \((\cos\theta,\sin\theta,0)\)，通量密度为 \(1\)，面积元为 \(\mathrm d\theta\,\mathrm dz\)。得 \(6\pi\)。
+\item[五、] （1）记 \(F(t)=c+\int_1^t f(x)\,\mathrm dx\)，则 \((F(t)/t)'=(tf(t)-F(t))/t^2\le0\)，故 \(f(t)\le F(t)/t\le F(1)=c\)。
+\par （2）左边是 \(\big|\int_a^b f(x)e^{ikx}\,\mathrm dx\big|^2\)，由积分三角不等式至多为 \(\big(\int_a^b f(x)\,\mathrm dx\big)^2=1\)。
+\end{description}
+\end{document}

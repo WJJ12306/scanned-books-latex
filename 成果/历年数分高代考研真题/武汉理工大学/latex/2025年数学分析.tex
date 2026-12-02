@@ -1,0 +1,84 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S05/258--259，解析据 S06/1485--1495。
+\begin{center}
+{\Large\bfseries 武汉理工大学\quad 2025 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 求 \(\displaystyle\lim_{x\to0}\frac{\sqrt[3]{1+\tan^2x}-\sqrt{\cos x}}{x\sin x}\)。
+\item[2.] 设 \(f(u,v)\) 在 \(\mathbb R^2\) 上有二阶连续偏导数，且 \(f_{uu}+f_{vv}=1\)。设 \(g(x,y)=f(xy,(x^2-y^2)/2)\)，求 \(g_{xx}+g_{yy}\)。
+\item[3.] 计算 \(\displaystyle\iint_D\frac{x\sin^2 y}{y^2}\,\dd x\,\dd y\)，其中 \(D\) 由 \(y=x,\ x=0,\ y=\pi\) 围成。
+\item[4.] 计算 \(\displaystyle\int_L ye^{y^2}\,\dd y+(xe^{y^2}+2xy^2e^{y^2})\,\dd x\)，其中 \(L\) 为 \(y=\sqrt[3]x\) 从 \((0,0)\) 到 \((1,1)\) 的部分。
+\item[5.] 设曲线 \(C\) 由 \(x^2+y^2=2az,\ x^2+y^2+xy=a^2\) 确定。求 \(C\) 上的点到坐标平面 \(xOy\) 的最大距离与最小距离。
+\item[6.] 讨论级数 \(\displaystyle\sum_{n=1}^\infty \frac{2^n}n x^{2n+1}\) 的收敛域并求其和函数。
+\end{description}
+\subsection*{二、简答题}
+\begin{description}
+\item[7.] 设 \(\varphi(x,y)\) 在原点的某邻域内连续，\(f(x,y)=|x-y|\varphi(x,y)\)。
+\par （1）讨论 \(\varphi\) 满足什么条件时，\(f_x(0,0),f_y(0,0)\) 存在。
+\par （2）讨论 \(\varphi\) 满足什么条件时，\(f\) 在原点可微。
+\item[8.] 讨论 \(\displaystyle\int_1^{+\infty}\frac{\sin x}{x^p}\,\dd x\)（\(p>0\)）的敛散性，并说明收敛时是绝对收敛还是条件收敛。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[9.] 设 \(f\) 在 \(\mathbb R\) 上一致连续，\(f(x)\in[a,b]\)，且 \(g\) 在 \([a,b]\) 上连续。证明 \(g(f(x))\) 在 \(\mathbb R\) 上一致连续。
+\item[10.] 证明若 \(f\) 在 \([a,b]\) 上连续，则 \(f\) 在 \([a,b]\) 上有界。
+\item[11.] 设 \(\{a_n\}\) 是恒正的单调增数列。证明：
+\par （1）若 \(\{a_n\}\) 有界，则 \(\sum_{n=1}^\infty(1-a_n/a_{n+1})\) 收敛。
+\par （2）若 \(\{a_n\}\) 无界，则该级数发散。
+\item[12.] 设 \(f\) 在 \([0,+\infty)\) 上连续，\(A>0\)，且 \(\int_A^{+\infty}f(x)/x\,\dd x\) 存在。证明对任意 \(a,b>0\)，
+\[
+ \int_0^{+\infty}\frac{f(bx)-f(ax)}x\,\dd x=f(0)\ln\frac ab .
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 在零点附近，\((1+\tan^2x)^{1/3}=(\cos x)^{-2/3}=1+x^2/3+O(x^4)\)，而 \(\sqrt{\cos x}=1-x^2/4+O(x^4)\)。分母为 \(x^2+O(x^4)\)，故极限为 \(7/12\)。
+\item[2.] 令 \(u=xy,\ v=(x^2-y^2)/2\)。有 \(\nabla u\cdot\nabla v=0\)，\(|\nabla u|^2=|\nabla v|^2=x^2+y^2\)，且 \(u_{xx}+u_{yy}=v_{xx}+v_{yy}=0\)。二阶链式法则给出 \(g_{xx}+g_{yy}=(x^2+y^2)(f_{uu}+f_{vv})=x^2+y^2\)。
+\item[3.] \(D\) 可表示为 \(0\le y\le\pi,\ 0\le x\le y\)。先对 \(x\) 积分，得 \(\frac12\int_0^\pi\sin^2y\,\dd y=\pi/4\)。
+\item[4.] 令 \(x=y^3\)，再令 \(t=y^2\)，积分化为
+\[
+ \frac12\int_0^1 e^t(1+3t^2+6t^3)\,\dd t .
+\]
+三项积分分别为 \(e-1,\ 3(e-2),\ 6(6-2e)\)，相加再除以二得 \((29-8e)/2\)。
+\item[5.] 若 \(a\ne0\)，令 \(x=r\cos\theta,\ y=r\sin\theta\)，则 \(r^2(1+\frac12\sin2\theta)=a^2\)，所以 \(2a^2/3\le r^2\le2a^2\)，两端均可取到。距离为 \(|z|=r^2/(2|a|)\)，最大、最小距离分别为 \(|a|,\ |a|/3\)。若 \(a=0\)，方程组退化为 \(z\) 轴，最小距离为零，无最大距离。
+\item[6.] 级数为 \(x\sum_{n=1}^\infty(2x^2)^n/n\)。当 \(|x|<1/\sqrt2\) 时，和为 \(-x\ln(1-2x^2)\)。两个端点均为常数乘调和级数，端点外通项不趋零。
+\end{description}
+\subsection*{二、简答题}
+\begin{description}
+\item[7.] （1）沿两条坐标轴的差商均为 \((|h|/h)\) 乘相应的 \(\varphi\) 值，左右极限分别为 \(\varphi(0,0)\) 与 \(-\varphi(0,0)\)。所以偏导数存在当且仅当 \(\varphi(0,0)=0\)，此时两者均为零。
+\par （2）可微必有偏导数。反之若 \(\varphi(0,0)=0\)，由
+\(|x-y|\le\sqrt2\sqrt{x^2+y^2}\) 得 \(f(x,y)=o(\sqrt{x^2+y^2})\)，所以在原点可微。
+\item[8.] \(x^{-p}\) 单调趋零，\(\sin x\) 的原函数有界，故由 Dirichlet 判别，对所有 \(p>0\) 收敛。若 \(p>1\)，由 \(|\sin x|/x^p\le x^{-p}\) 得绝对收敛。若 \(0<p\le1\)，在 \([2k\pi+\pi/6,2k\pi+5\pi/6]\) 上有 \(|\sin x|\ge1/2\)，各段绝对积分至少为常数乘 \(k^{-p}\)，故只是条件收敛。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[9.] \(g\) 在紧区间 \([a,b]\) 上一致连续。给定 \(\varepsilon>0\)，先取 \(g\) 所需的距离阈值 \(\eta>0\)，再用 \(f\) 的一致连续性取 \(\delta>0\)，使 \(|x-y|<\delta\) 时 \(|f(x)-f(y)|<\eta\)。所以 \(|g(f(x))-g(f(y))|<\varepsilon\)。
+\item[10.] 由连续性，每个 \(x\in[a,b]\) 有一个相对邻域使 \(|f(u)|\le|f(x)|+1\)。取有限子覆盖，将这些上界取最大值，即得全区间的界。
+\item[11.] 令 \(u_n=1-a_n/a_{n+1}\in[0,1)\)。由乘积消去，
+\[
+ \sum_{n=1}^N-\ln(1-u_n)=\ln(a_{N+1}/a_1).
+\]
+\par （1）若 \(a_n\) 有界，右侧有界，由 \(u_n\le-\ln(1-u_n)\) 得 \(\sum u_n\) 收敛。
+\par （2）若 \(a_n\) 无界，右侧趋于 \(+\infty\)。若 \(\sum u_n\) 收敛，则最终 \(u_n\le1/2\)，且 \(-\ln(1-u_n)\le2u_n\)，与前式矛盾。
+\item[12.] 先在 \([\varepsilon,R]\) 上分别换元，原积分化为
+\[
+ \int_{aR}^{bR}\frac{f(t)}t\,\dd t+\int_{b\varepsilon}^{a\varepsilon}\frac{f(t)}t\,\dd t .
+\]
+由无穷远端的 Cauchy 判据，第一项趋于零。第二项写成 \(f(0)\ln(a/b)\) 加余项，余项绝对值不超过
+\(\sup_{0\le t\le\max(a,b)\varepsilon}|f(t)-f(0)|\,|\ln(a/b)|\to0\)。这也分别证明了两端的反常收敛。
+\end{description}
+\end{document}

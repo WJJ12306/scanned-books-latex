@@ -1,0 +1,121 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面及解析据 S06/753--766。
+\begin{center}
+{\Large\bfseries 太原理工大学\quad 2026 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[第1题] 求极限
+\[
+\lim_{n\to\infty}\left(
+\frac{\sin(\pi/n)}{n+2026}+\frac{\sin(2\pi/n)}{n+2026/2}
++\cdots+\frac{\sin(n\pi/n)}{n+2026/n}\right).
+\]
+\item[第2题] 求极限 \(\displaystyle\lim_{x\to0}\frac{\tan(\tan x)-\sin(\sin x)}{x^2\arctan(2x)}\)。
+\item[第3题] 计算不定积分 \(\displaystyle\int\frac{\cos^2x}{(a^2\sin^2x+b^2\cos^2x)^2}\,\dd x\)。
+\item[第4题] 计算曲线 \((x^2/a^2+y^2/b^2)^2=x^2+y^2\)，其中 \(a,b>0\)，所围成的平面图形面积。
+\item[第5题] 计算曲线积分
+\[
+\oint_L(z-y)\,\dd x+(x-z)\,\dd y+(x-y)\,\dd z,
+\]
+其中 \(L\) 是 \(x^2+y^2=4\) 与 \(x-y+z=1\) 的交线，从 \(z\) 轴正向往负向看为顺时针。
+\item[第6题] 计算第二型曲面积分
+\[
+\iint_S2(1-x^2)\,\dd y\,\dd z+8xy\,\dd z\,\dd x-4xz\,\dd x\,\dd y,
+\]
+其中 \(S\) 是 \(x=5^y,\ 0\le y\le1\) 绕 \(x\) 轴形成的曲面的外侧。
+\item[第7题] 计算 \(\displaystyle\int_0^{+\infty}\frac{\arctan x}{x(1+x^2)}\,\dd x\)。
+\item[第8题] 判断反常积分 \(\displaystyle\int_0^{+\infty}\frac{x\ln x}{x^p+1}\,\dd x\)，\(p>0\)，的敛散性。
+\item[第9题] 在 \([0,\pi]\) 上令 \(f(x)=x(\pi-x)\)。
+\par （1）求 \(f(x)\) 在 \([0,\pi]\) 上的半区间余弦级数和正弦级数。
+\par （2）求 \(\displaystyle\sum_{n=1}^\infty\frac1{n^2}\) 和 \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{(2n-1)^3}\)。
+\item[第10题] 设 \(f\) 在 \([-1,1]\) 上连续。令
+\[
+ \varphi_n(x)=
+ \begin{cases}(1-x)^n,&0\le x\le1,\\(1+x)^n,&-1\le x\le0.\end{cases}
+\]
+证明 \(\displaystyle\lim_{n\to\infty}\frac{n+1}{2}\int_{-1}^1 f(x)\varphi_n(x)\,\dd x=f(0)\)。
+\item[第11题] 数列 \(\{a_n\}\) 满足 \(a_0=a_1=1\)，\(a_n=a_{n-1}+2a_{n-2}\)（\(n\ge2\)）。
+\par （1）证明 \((5/3)^{n-1}\le a_n\le3^{n-1}\)（\(n\ge1\)）。
+\par （2）证明 \(\displaystyle\sum_{n=2}^\infty1/\ln a_n\) 发散、\(\displaystyle\sum_{n=1}^\infty1/a_n\) 收敛。
+\par （3）若 \(\displaystyle\lim_{n\to\infty}a_n/a_{n+1}\) 存在，求幂级数 \(\displaystyle\sum_{n=1}^\infty a_nx^n\) 的收敛半径以及收敛区间内的和函数。
+\item[第12题] 解答下列问题。
+\par （1）设 \(f(x),g(x)\) 都是凸函数，\(f(x)g(x)\) 和 \(f(g(x))\) 是否是凸函数？若不是，给出反例。对于 \(f(g(x))\)，如何加一个充分条件使它成为凸函数？给出证明。
+\par （2）证明实数域上的有界凸函数必是常值函数。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[第1题] 将原和写作 \(S_n=\frac1n\sum_{k=1}^n\sin(k\pi/n)/(1+2026/(kn))\)。于是
+\[
+\left|S_n-\frac1n\sum_{k=1}^n\sin(k\pi/n)\right|
+ \le\frac{2026}{n^2}\sum_{k=1}^n\frac1k\le\frac{2026}{n}\to0.
+\]
+故极限为黎曼和的极限 \(\int_0^1\sin(\pi x)\,\dd x=2/\pi\)。
+\item[第2题] 将 \(\tan u=u+u^3/3+O(u^5)\)、\(\sin u=u-u^3/6+O(u^5)\) 分别复合，得 \(\tan(\tan x)=x+2x^3/3+O(x^5)\)，\(\sin(\sin x)=x-x^3/3+O(x^5)\)。分母为 \(2x^3+O(x^5)\)，故极限为 \(1/2\)。
+\item[第3题] 先设 \(ab\ne0\)。令 \(t=\tan x\)，将积分化为 \(\int(a^2t^2+b^2)^{-2}\,\dd t\)，再令 \(u=(a/b)t\)，得
+\[
+ \frac1{ab^3}\int\frac{\dd u}{(1+u^2)^2}
+ =\frac1{2ab^3}\left(\frac{u}{1+u^2}+\arctan u\right)+C,
+ \qquad u=(a/b)\tan x.
+\]
+该式在换元有效的各区间上使用，经过 \(\cos x=0\) 时可调整积分常数。若 \(a=0,b\ne0\)，原积分为 \(\tan x/b^4+C\)。若 \(b=0,a\ne0\)，原积分为 \(-\cot^3x/(3a^4)+C\)。
+\item[第4题] 极坐标下非零半径为 \(r=a^2b^2/(b^2\cos^2\theta+a^2\sin^2\theta)\)。由对称性和 \(t=\tan\theta\)，面积为
+\[
+ \frac12\int_0^{2\pi}r^2\,\dd\theta
+ =2a^4b^4\int_0^\infty\frac{1+t^2}{(b^2+a^2t^2)^2}\,\dd t.
+\]
+再用 \(u=at/b\)，两项积分分别为 \(\pi/(4ab^3)\)、\(\pi/(4a^3b)\)，代入得面积 \(\pi ab(a^2+b^2)/2\)。
+\item[第5题] 令 \(\mathbf F=(z-y,x-z,x-y)\)，则 \(\nabla\times\mathbf F=(0,0,2)\)。取平面 \(z=1-x+y\) 内以 \(L\) 为边界的面，顺时针对应向下的法向。由 Stokes 公式，以其在 \(xy\) 平面的圆盘投影计，通量为 \(-2\cdot4\pi=-8\pi\)。
+\item[第6题] \(\mathbf F=(2(1-x^2),8xy,-4xz)\) 的散度为 \(-4x+8x-4x=0\)。用圆盘 \(D=\{x=5,\ y^2+z^2\le1\}\) 封闭 \(S\)，得到 \(0\le r\le1,\,5^r\le x\le5\) 的区域。
+\(D\) 上外法向为 \((1,0,0)\)，通量为 \(2(1-25)\pi=-48\pi\)，故由 Gauss 公式，\(S\) 上外向通量为 \(48\pi\)。
+\item[第7题] 令 \(t=\arctan x\)，得原积分为 \(\int_0^{\pi/2}t\cot t\,\dd t\)。分部积分时 \(t\ln\sin t\) 在两个端点均趋于零，故结果为 \(-\int_0^{\pi/2}\ln\sin t\,\dd t=(\pi/2)\ln2\)。
+\item[第8题] 在 \(0^+\) 附近，被积函数与 \(x\ln x\) 同阶，绝对可积。在 \(+\infty\) 附近，被积函数渐近于 \(x^{1-p}\ln x\)。令 \(x=e^t\)，该尾积分化为 \(te^{(2-p)t}\) 的积分，故当且仅当 \(p>2\) 时收敛。
+\item[第9题] （1）作半区间余弦、正弦展开时，分别作偶延拓和奇延拓。
+分部积分得系数 \(a_0=\pi^2/3\)，\(a_n=-2(1+(-1)^n)/n^2\)，\(b_n=4(1-(-1)^n)/(\pi n^3)\)（\(n\ge1\)）。所以
+\[
+ x(\pi-x)=\frac{\pi^2}{6}-\sum_{m=1}^\infty\frac{\cos 2mx}{m^2},
+ \qquad 0\le x\le\pi,
+\]
+\[
+ x(\pi-x)=\frac8\pi\sum_{m=1}^\infty
+ \frac{\sin((2m-1)x)}{(2m-1)^3},\qquad 0\le x\le\pi.
+\]
+（2）分别在余弦展开取 \(x=0\)、正弦展开取 \(x=\pi/2\)，得到两级数之和依次为 \(\pi^2/6,\ \pi^3/32\)。
+\item[第10题] 记 \(K_n=(n+1)\varphi_n/2\)，则 \(K_n\ge0\) 且 \(\int_{-1}^1K_n(x)\,\dd x=1\)。给定 \(\varepsilon>0\)，取 \(\delta\in(0,1)\) 使 \(|x|<\delta\) 时 \(|f(x)-f(0)|<\varepsilon\)。令 \(M=\max_{[-1,1]}|f(x)-f(0)|\)。将 \(\int K_n(x)(f(x)-f(0))\,\dd x\) 分两段估计，绝对值不超过
+\(\varepsilon+M(n+1)(1-\delta)^n\)。令 \(n\to\infty\) 后再令 \(\varepsilon\downarrow0\) 即得。
+\item[第11题] （1）对 \(n=1,2\) 直接验证。归纳时令 \(r=5/3\)，则由下界得 \(a_n\ge(r+2)r^{n-3}\ge r^{n-1}\)，由上界得 \(a_n\le5\cdot3^{n-3}\le3^{n-1}\)。
+\par （2）当 \(n\ge2\) 时，\(0<\ln a_n\le(n-1)\ln3\)，故第一个级数由调和级数比较知发散。由 \(1/a_n\le(3/5)^{n-1}\) 得第二个收敛。
+\par （3）特征根为 \(2,-1\)，初值给出 \(a_n=(2^{n+1}+(-1)^n)/3\)。因而 \(a_n/a_{n+1}\to 1/2\)，收敛半径为 \(1/2\)。在 \(x=\pm1/2\) 处通项均不趋于零，故两个端点发散。在 \(|x|<1/2\) 内用两个几何级数求和，得
+\[
+ \sum_{n=1}^\infty a_nx^n
+ =\frac13\left(\frac{4x}{1-2x}-\frac{x}{1+x}\right)
+ =\frac{x(1+2x)}{(1-2x)(1+x)} .
+\]
+\item[第12题] （1）取 \(f(x)=x^2,g(x)=-1\) 时乘积为 \(-x^2\)。取 \(f(x)=-x,g(x)=x^2\) 时复合也为 \(-x^2\)。这两组的 \(f,g\) 都凸，而结果都不凸。
+若 \(f\) 还在包含 \(g\) 值域的区间上单调不减，对 \(\lambda\in[0,1]\)，先由 \(g\) 的凸性及 \(f\) 的单调性，再由 \(f\) 的凸性，有
+\[
+\begin{aligned}
+f(g(\lambda x+(1-\lambda)y))
+ &\le f(\lambda g(x)+(1-\lambda)g(y))\\
+ &\le\lambda f(g(x))+(1-\lambda)f(g(y)).
+\end{aligned}
+\]
+故复合函数凸。
+\par （2）若存在 \(x_1<x_2\) 使割线斜率 \(m\ne0\)，则凸函数的割线斜率单调性给出
+\(f(x)\ge f(x_2)+m(x-x_2)\)（\(x>x_2\)）以及
+\(f(x)\ge f(x_1)+m(x-x_1)\)（\(x<x_1\)）。
+若 \(m>0\)，前一式在 \(+\infty\) 无界。若 \(m<0\)，后一式在 \(-\infty\) 无界。两种情形都矛盾，故 \(f\) 为常值函数。
+\end{description}
+\end{document}

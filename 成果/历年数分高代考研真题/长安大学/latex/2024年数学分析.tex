@@ -1,0 +1,172 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+\begin{center}
+{\Large\bfseries 长安大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 计算题（每题 5 分，共 30 分）。
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{n\to\infty}(1+\tfrac1n+\tfrac1{n^2})^n\)。
+\item[2.] 求极限 \(\displaystyle\lim_{x\to+\infty}\left(\sqrt[5]{x^5+x^4}-\sqrt[5]{x^5-x^4}\right)\)。
+\item[3.] 求不定积分 \(\displaystyle\int x^2e^{-x}\,\mathrm dx\)。
+\item[4.] 函数 \(y=\frac{h}{\sqrt\pi}e^{-h^2x^2}\) 在 \(x=\pm\delta\)（\(\delta>0\)）处为拐点，求 \(h\) 的值（\(h>0\)）。
+\item[5.] 求心形线 \(r=a(1+\cos\theta)\)（\(a>0\)）所围图形的面积。
+\item[6.] 求坐标平面与 \(x=2,\ y=3,\ x+y+z=4\) 所围成的角柱体的体积。
+\end{description}
+\item[二、] 简答题（每题 10 分，共 40 分）。
+\begin{description}
+\item[1.] 证明数列 \(\{(1+\frac1{n+1})^n\}\) 是递增数列，并求极限 \(\displaystyle\lim_{n\to\infty}(1+\tfrac1{n+1})^n\)。
+\item[2.] 设 \(S(x)=\sum_{n=1}^{\infty}ne^{-nx}\)（\(x>0\)），求 \(\displaystyle\int_{\ln 2}^{\ln 3}S(t)\,\mathrm dt\)。
+\item[3.] 计算曲面积分 \(\displaystyle\iint_S(x+y+z)\,\mathrm dS\)，其中 \(S\) 是上半球面 \(x^2+y^2+z^2=a^2,\ z\ge0\)。
+\item[4.] 计算曲线积分 \(\displaystyle\int_L\frac{x\,\mathrm dy-y\,\mathrm dx}{x^2+y^2}\)，其中 \(L\) 是 \(xOy\) 平面上任一光滑的封闭曲线，且不过原点，\(L\) 的方向为逆时针方向。
+\end{description}
+\item[三、]（15 分）设 \(f(x)\) 在 \((a,+\infty)\) 上可导，且 \(\displaystyle\lim_{x\to+\infty}f'(x)=0\)。证明 \(\displaystyle\lim_{x\to+\infty}\frac{f(x)}x=0\)。
+\item[四、]（15 分）设 \(f(x)\) 为 \([a,b]\) 上的连续增函数，记
+\[
+ F(x)=\begin{cases}
+ \dfrac{1}{x-a}\displaystyle\int_a^x f(t)\,\mathrm dt,&x\in(a,b],\\
+ f(a),&x=a.
+ \end{cases}
+\]
+证明 \(F(x)\) 为 \([a,b]\) 上的单调增函数。
+\item[五、]（15 分）设
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{x^2y}{x^2+y^2},&x^2+y^2\ne0,\\
+ 0,&x^2+y^2=0.
+ \end{cases}
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 讨论 \(f(x,y)\) 在 \((0,0)\) 点的连续性。
+\item 证明 \(f(x,y)\) 在 \((0,0)\) 点偏导数存在。
+\item 讨论 \(f(x,y)\) 在 \((0,0)\) 点的可微性。
+\end{enumerate}
+\newpage
+\item[六、]（20 分）证明含参量广义积分 \(\displaystyle\int_0^{+\infty}\frac{\sin(xy)}y\,\mathrm dy\)
+\begin{enumerate}[label=(\arabic*)]
+\item 在 \([\delta,+\infty)\) 上一致收敛（\(\delta>0\)）。
+\item 在 \((0,+\infty)\) 上不一致收敛。
+\end{enumerate}
+\item[七、]（15 分）设 \(f(x)\) 在 \([a,b]\) 上有连续的导函数，且 \(f(a)=0\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(M^2\le(b-a)\displaystyle\int_a^b[f'(x)]^2\,\mathrm dx\)，其中 \(M=\max_{a\le x\le b}|f(x)|\)。
+\item 证明 \(\displaystyle\int_a^bf^2(x)\,\mathrm dx\le\frac{(b-a)^2}{2}\int_a^b[f'(x)]^2\,\mathrm dx\)。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 计算题
+\begin{description}
+\item[1.] 记 \(L_n=(1+\frac1n+\frac1{n^2})^n\)，令 \(u_n=\frac1n+\frac1{n^2}\)。由 \(\ln(1+u_n)=u_n-\frac12u_n^2+O(u_n^3)\)，有
+\[
+ \ln L_n=n\ln(1+u_n)=1+\frac1n-\frac1{2n}+O(n^{-2})\longrightarrow 1.
+\]
+因此 \(L_n\to e\)。
+\item[2.] 当 \(x>0\) 时，从两个五次根式提出 \(x\)。令 \(t=1/x\)，差式化为
+\[
+ \frac{(1+t)^{1/5}-(1-t)^{1/5}}{t}.
+\]
+因 \((1\pm t)^{1/5}=1\pm\frac15t+O(t^2)\)，故当 \(t\to0^+\) 时商趋于 \(\frac25\)。
+\item[3.] 取 \(u=x^2\)，\(\mathrm dv=e^{-x}\,\mathrm dx\)，则 \(\mathrm du=2x\,\mathrm dx\)，\(v=-e^{-x}\)。两次分部积分得
+\begin{align*}
+ \int x^2e^{-x}\,\mathrm dx&=-x^2e^{-x}+2\int xe^{-x}\,\mathrm dx,\\
+ \int xe^{-x}\,\mathrm dx&=-xe^{-x}+\int e^{-x}\,\mathrm dx.
+\end{align*}
+故原积分为 \(-(x^2+2x+2)e^{-x}+C\)。
+\item[4.] 由
+\[
+ y'=-\frac{2h^3x}{\sqrt\pi}e^{-h^2x^2},\qquad
+ y''=\frac{2h^3}{\sqrt\pi}(2h^2x^2-1)e^{-h^2x^2},
+\]
+得 \(y''(\pm\delta)=0\)，即 \(2h^2\delta^2=1\)。因 \(h>0\)，故 \(h=1/(\sqrt2\,\delta)\)。
+\item[5.] 心形线在 \(0\le\theta\le2\pi\) 描出一周。展开平方后，常数项、余弦项和余弦平方项的积分分别为 \(2\pi,0,\pi\)，所以
+\[
+ A=\frac12\int_0^{2\pi}r^2\,\mathrm d\theta
+  =\frac{a^2}{2}(2\pi+\pi)=\frac{3\pi a^2}{2}.
+\]
+\item[6.] 底面为 \(0\le x\le2,\ 0\le y\le3,\ x+y\le4\)，高为 \(4-x-y\)。按 \(x=1\) 分段得
+\begin{align*}
+ V&=\int_0^1\int_0^3(4-x-y)\,\mathrm dy\,\mathrm dx
+   +\int_1^2\int_0^{4-x}(4-x-y)\,\mathrm dy\,\mathrm dx\\
+  &=\int_0^1(\tfrac{15}{2}-3x)\,\mathrm dx
+    +\frac12\int_1^2(4-x)^2\,\mathrm dx
+   =6+\frac{19}{6}=\frac{55}{6}.
+\end{align*}
+\end{description}
+\item[二、] 简答题
+\begin{description}
+\item[1.] 记 \(a_n=(1+\frac1{n+1})^n\)，令 \(\phi(x)=x\ln(1+\frac1{x+1})\)（\(x>0\)），则 \(\phi(n)=\ln a_n\)。令 \(u=1/(x+1)\)，有
+\[
+ \phi'(x)=\ln\frac{x+2}{x+1}-\frac{x}{(x+1)(x+2)}
+ =\ln(1+u)-\frac{u(1-u)}{1+u}>0,
+\]
+因为 \(\ln(1+u)=\int_0^u\frac{\mathrm ds}{1+s}>\frac{u}{1+u}>\frac{u(1-u)}{1+u}\)。
+故 \(\ln a_n\) 和 \(a_n\) 都递增。又 \(\ln(1+t)\sim t\)（\(t\to0\)），所以 \(\ln a_n\sim n/(n+1)\to1\)，从而 \(a_n\to e\)。
+\item[2.] 在积分区间上，\(ne^{-nt}\le n2^{-n}\)，而 \(\sum_{n=1}^{\infty}n2^{-n}\) 收敛，故可逐项积分。于是
+\[
+ \int_{\ln 2}^{\ln 3}S(t)\,\mathrm dt
+ =\sum_{n=1}^{\infty}\bigl[-e^{-nt}\bigr]_{\ln 2}^{\ln 3}
+ =\sum_{n=1}^{\infty}(2^{-n}-3^{-n})=1-\tfrac12=\tfrac12.
+\]
+\item[3.] 由上半球面的对称性，\(x\) 项和 \(y\) 项的积分都为零。用球坐标
+\(x=a\sin\varphi\cos\theta,\ y=a\sin\varphi\sin\theta,\ z=a\cos\varphi\)。
+此处 \(0\le\varphi\le\pi/2,\ 0\le\theta\le2\pi\)，\(\mathrm dS=a^2\sin\varphi\,\mathrm d\varphi\,\mathrm d\theta\)，因此
+\[
+ \iint_S(x+y+z)\,\mathrm dS=\iint_S z\,\mathrm dS
+ =2\pi a^3\int_0^{\pi/2}\sin\varphi\cos\varphi\,\mathrm d\varphi=\pi a^3.
+\]
+\item[4.] 取极坐标 \(x=r\cos\theta,\ y=r\sin\theta\)。沿曲线作连续的极角选取，便有 \(x\,\mathrm dy-y\,\mathrm dx=r^2\,\mathrm d\theta\)。所以积分等于绕行一周的极角增量 \(2\pi\operatorname{Ind}(L,0)\)。对于逆时针定向的简单闭曲线，原点在内部时为 \(2\pi\)，在外部时为 \(0\)。
+\end{description}
+\item[三、] 任给 \(\varepsilon>0\)，取 \(A>\max\{a,0\}\)，使得 \(t>A\) 时 \(|f'(t)|<\varepsilon\)。对 \(x>A\)，由拉格朗日中值定理，
+\[
+ |f(x)-f(A)|=|f'(\xi)|(x-A)\le\varepsilon(x-A),\qquad \xi\in(A,x).
+\]
+所以 \(\left|\frac{f(x)}x\right|\le\frac{|f(A)|}{x}+\varepsilon\)。令 \(x\to+\infty\)，再用 \(\varepsilon\) 的任意性，即得所求。
+\item[四、] 当 \(a<x<b\) 时，由 \(f(t)\le f(x)\)（\(a\le t\le x\)）得
+\[
+ F'(x)=\frac{(x-a)f(x)-\int_a^x f(t)\,\mathrm dt}{(x-a)^2}\ge0.
+\]
+故由中值定理及在 \(b\) 处的连续性，\(F\) 在 \((a,b]\) 上单调增。又因 \(f(t)\ge f(a)\)，当 \(x>a\) 时有 \(F(x)\ge f(a)=F(a)\)。若 \(f\) 严格递增，上述导数和端点比较均严格为正，故 \(F\) 也严格递增。
+\item[五、]
+\begin{enumerate}[label=(\arabic*)]
+\item \(|f(x,y)|\le |y|\)，故 \(f(x,y)\to0=f(0,0)\)，在原点连续。
+\item 因 \(f(h,0)=f(0,h)=0\)，由偏导数的定义得 \(f_x(0,0)=f_y(0,0)=0\)。
+\item 若在原点可微，线性主部为零，故 \(f(x,y)/\sqrt{x^2+y^2}\to0\)。取 \(y=x\)，则 \(f(x,x)=x/2\)，故当 \(x\to0^+\) 时该商为 \(1/(2\sqrt2)\)。因此 \(f\) 在原点不可微。
+\end{enumerate}
+\item[六、]
+\begin{enumerate}[label=(\arabic*)]
+\item 对每个 \(x>0\)，被积函数可连续延拓到 \(y=0\)，只需考察无穷远端。设 \(B>A>0\)，令 \(u=xy\)，得
+\[
+ \int_A^B\frac{\sin(xy)}y\,\mathrm dy=\int_{Ax}^{Bx}\frac{\sin u}u\,\mathrm du.
+\]
+对 \(\beta>\alpha>0\)，分部积分得
+\[
+ \left|\int_\alpha^\beta\frac{\sin u}u\,\mathrm du\right|
+ \le\frac1\alpha+\frac1\beta+\int_\alpha^\beta\frac{\mathrm du}{u^2}
+ =\frac2\alpha.
+\]
+所以当 \(x\ge\delta\) 时尾积分的绝对值不超过 \(2/(A\delta)\)。由一致柯西准则，积分一致收敛。
+\item 任给 \(A>0\)，取 \(x=1/A,\ B=\pi A/2\)。对应的尾积分为固定正数 \(\displaystyle\int_1^{\pi/2}\frac{\sin u}u\,\mathrm du\)，违反一致柯西准则。
+\end{enumerate}
+\item[七、]
+\begin{enumerate}[label=(\arabic*)]
+\item 由 \(f(a)=0\) 以及柯西—施瓦茨不等式，
+\[
+ |f(x)|^2=\left|\int_a^x f'(t)\,\mathrm dt\right|^2
+ \le(x-a)\int_a^x[f'(t)]^2\,\mathrm dt
+ \le(x-a)\int_a^b[f'(t)]^2\,\mathrm dt.
+\]
+将 \(x-a\) 估为 \(b-a\)，再取最大值即得结论。
+\item 将上式最后一个估计对 \(x\) 从 \(a\) 到 \(b\) 积分。因 \(\int_a^b(x-a)\,\mathrm dx=(b-a)^2/2\)，即得所证。
+\end{enumerate}
+\end{description}
+\end{document}

@@ -1,0 +1,159 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.2em,labelsep=.6em}
+
+
+
+\begin{document}
+
+% 题面据 S01 物理页 29–30，答案据 S06 物理页 276–290 的第 03 批校订稿复核。
+
+\begin{center}
+
+{\Large\bfseries 中国矿业大学（北京）\quad 2024 年\quad 数学分析}
+
+\end{center}
+
+\section*{试题}
+
+\begin{description}
+
+\item[第 1 题] （10 分） 计算函数极限
+\[
+\lim_{x \rightarrow 0} \frac{(1+x)^{2/x} - e^2(1 - \ln(1+x))}{x^2}.
+\]
+
+\item[第 2 题] （10 分） 计算不定积分
+\[
+\int \frac{xe^x}{\sqrt{e^x+1}} dx.
+\]
+
+\item[第 3 题] （10 分） 函数 \(z = z(x, y)\) 是由方程 \(\frac{x}{z} = \ln \frac{z}{y}\)
+确定的隐函数，计算 \(\frac{\partial^2 z}{\partial x \partial y}.\)
+
+\item[第 4 题] （10 分） 计算二重积分
+\(\iint_D e^{-(x+y)^2} \, dx \, dy,\)
+其中 \(D\) 是由
+\(x+y=1, \quad x=0, \quad y=x\)
+所围成的区域。
+
+\item[第 5 题] （10 分） 计算曲线积分
+\[
+\oint_L \frac{3x dx - 4y dy}{3x^2 + 4y^2},
+\]
+其中  \(L\)  是  \(x^2 + y^2 = 1\)  的正向边界。
+
+\item[第 6 题] （10 分） 计算曲面积分
+\[
+\iint_{\Sigma} y^3 \, dz \, dx + (y + z) \, dx \, dy,
+\]
+其中  \(\Sigma\)  为  \(z = x^2 + y^2\)  被  \(z = 0, z = 1\)  所截部分的外侧。
+
+\item[第 7 题] （15 分） 求函数
+\[
+f(x) = \arctan \frac{1-x^2}{1+x^2}
+\]
+的单调区间、极值、凹凸区间、拐点和渐近线。
+
+\newpage
+\item[第 8 题] （15 分） 函数 \(f(x, y) = x^2 + (y-1)^2 \quad (x \neq 0)\)
+在 \(\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1\)
+条件下有最小值 1，且椭圆的面积最小，求 \(a, b\) 的值。
+
+\item[第 9 题] （15 分） 判断反常积分
+\[
+\int_0^{+\infty} \frac{e^{\sin x} \sin 2x}{x^p} dx \quad (p > 0)
+\]
+的敛散性，并讨论条件收敛和绝对收敛。
+
+\item[第 10 题] （15 分） 函数  \(f(x), g(x)\)  在区间  \([a, b]\)  上二阶可导，且
+\[
+f(a) = g(a), \quad f(b) = g(b),
+\]
+
+\(f(x), g(x)\)  在  \((a, b)\)  内有相同的最大值. 证明：存在
+\[
+\xi \in (a, b),
+\]
+使得
+\[
+f''(\xi) = g''(\xi).
+\]
+
+\item[第 11 题] （15 分） 设
+\[
+f(x) = \sum_{n=1}^{\infty} \frac{\cos nx}{\sqrt{n^3 + n}},
+\]
+
+\(g(x)\)  是  \(f(x)\)  的原函数，且  \(g(0) = 0\) . 证明：
+
+(1)  \(f(x)\)  在  \(\mathbb{R}\)  上连续.
+
+(2)
+\[
+\frac{\sqrt{2}}{2} - \frac{1}{15} < g\left(\frac{\pi}{2}\right) < \frac{\sqrt{2}}{2}.
+\]
+
+\item[第 12 题] （15 分） 叙述实数系的闭区间套定理和确界原理，并用闭区间套定理证明确界原理。
+
+\end{description}
+
+\clearpage
+
+\section*{参考答案}
+据 S06 原附解析核算整理。
+\begin{description}
+\item[第 1 题] 利用 \(2\ln(1+x)/x=2-x+\frac23x^2+O(x^3)\)，有
+\[
+(1+x)^{2/x}=e^2(1-x+\tfrac76x^2+O(x^3)),\qquad
+e^2(1-\ln(1+x))=e^2(1-x+\tfrac12x^2+O(x^3)).
+\]
+所以极限为 \(2e^2/3\)。
+
+\item[第 2 题] 以 \(t=\sqrt{e^x+1}>1\) 换元，原积分是 \(2\int\ln(t^2-1)\,\mathrm dt\)。分部积分得到
+\[
+2t\ln(t^2-1)-4t-2\ln\frac{t-1}{t+1}+C,\qquad t=\sqrt{e^x+1}.
+\]
+
+\item[第 3 题] 当 \(z/y>0\)、\(x+z\ne0\) 时，对 \(x/z-\ln(z/y)=0\) 作隐式求导，得
+\[
+z_x=\frac{z}{x+z},\qquad z_y=\frac{z^2}{y(x+z)}.
+\]
+再对第一式求 \(y\) 偏导，有 \(z_{xy}=xz_y/(x+z)^2=xz^2/[y(x+z)^3]\)。
+
+\item[第 4 题] 置 \(u=x+y\)，用 \(u,x\) 为新变量，绝对 Jacobian 为 \(1\)。区域化为 \(0\le u\le1,\ 0\le x\le u/2\)，所以积分为 \(\frac12\int_0^1 u e^{-u^2}\,\mathrm du=(1-e^{-1})/4\)。
+
+\item[第 5 题] 令 \(x=\cos t,\ y=\sin t\)，则被积式为 \(-7\sin t\cos t/(3\cos^2 t+4\sin^2 t)\,\mathrm dt\)。前半周和后半周各自关于中点反对称，积分为 \(0\)。
+
+\item[第 6 题] 取抛物面与顶盖 \(z=1\) 围成的区域 \(V\)。原向量场为 \((0,y^3,y+z)\)，散度 \(3y^2+1\)。在 \(V\) 上 \(1,y^2\) 的体积分分别为 \(\pi/2,\pi/12\)，所以总通量为 \(3\pi/4\)。顶盖通量为 \(\iint_{x^2+y^2\le1}(y+1)\,\mathrm dx\,\mathrm dy=\pi\)，故抛物面外侧通量为 \(-\pi/4\)。
+
+\item[第 7 题] \(f'(x)=-2x/(1+x^4)\)，故在 \((-\infty,0)\) 递增，在 \((0,+\infty)\) 递减。最大值为 \(\pi/4\)，在 \(x=0\) 取得，无最小值。令 \(a=3^{-1/4}\)，由 \(f''(x)=(6x^4-2)/(1+x^4)^2\)，知 \((-a,a)\) 上 \(f''<0\)，两侧 \(f''>0\)，拐点为 \((\pm a,\pi/12)\)。唯一渐近线为 \(y=-\pi/4\)。
+
+\newpage
+\item[第 8 题] 设半轴为正，置 \(A=a^2,\ B=b^2,\ s=y/b\)。排除 \(x=0\) 后 \(s\in(-1,1)\)，目标函数为
+\[
+1+A+(B-A)s^2-2bs.
+\]
+要使最小值 \(1\) 在内部取得，须有 \(B>A\)，顶点 \(s=b/(B-A)\in(-1,1)\)，且 \(A=B/(B-A)\)。化简得 \(B=A^2/(A-1)\)，顶点条件化为 \(1<A<2\)。椭圆面积平方除以 \(\pi^2\) 等于 \(AB=A^3/(A-1)\)，其导数为 \(A^2(2A-3)/(A-1)^2\)，故在 \(A=3/2\) 取得最小值，\(a=\sqrt{3/2},\ b=3/\sqrt2\)。
+
+\item[第 9 题] 被积函数 在 \(0^+\) 与 \(2x^{1-p}\) 等价，故该端当且仅当 \(p<2\) 时收敛，且绝对收敛。无穷端的分子 \(e^{\sin x}\sin 2x\) 有有界原函数 \(2e^{\sin x}(\sin x-1)\)，对所有 \(p>0\) 由 Dirichlet 判别法收敛。分子的绝对值为非零周期函数，各周期积分相同且为正，故绝对收敛当且仅当 \(p>1\)。综上，\(0<p\le1\) 条件收敛，\(1<p<2\) 绝对收敛，\(p\ge2\) 发散。
+
+\item[第 10 题] 置 \(h=f-g\)，有 \(h(a)=h(b)=0\)。若 \(f,g\) 分别在内部点 \(u,v\) 取得相同最大值，则 \(h(u)\ge0\)，\(h(v)\le0\)。由连续性，\(h\) 在 \((a,b)\) 内至少还有一个零点。用这三个零点连续两次应用 Rolle 定理，得某个 \(\xi\in(a,b)\) 满足 \(h''(\xi)=0\)。
+
+\item[第 11 题] （1）各项连续，且通项绝对值不超过 \(n^{-3/2}\)，用 Weierstrass 判别法得一致收敛，故 \(f\) 连续。
+\par （2）逐项积分得 \(g(x)=\sum_{n\ge1}\sin(nx)/(n\sqrt{n^3+n})\)。代入 \(x=\pi/2\)，只留下奇数项，且为交错级数，前两项为 \(\sqrt2/2\) 和 \(-1/(3\sqrt{30})\)。因此
+\[
+\frac{\sqrt2}{2}-\frac1{15}
+<\frac{\sqrt2}{2}-\frac1{3\sqrt{30}}
+<g(\pi/2)<\frac{\sqrt2}{2}.
+\]
+
+\item[第 12 题] 闭区间套定理断言，一列非空有界闭区间逐级嵌套且长度趋于零时，恰有一个公共点。确界原理断言，每个非空有上界的实数集有上确界，等价地，每个非空有下界的实数集有下确界。
+\par 对非空有上界的 \(S\)，选一个上界 \(b_0\) 和一个比某个集合元素小的 \(a_0\)。将 \([a_0,b_0]\) 二分，若中点是上界则保留左半，否则保留右半。始终维持左端点非上界，右端点为上界。区间套的唯一公共点 \(c\) 是右端点序列的极限，所以它是上界；又因左端点趋于 \(c\) 且均非上界，任给 \(t<c\) 也不是上界。因此 \(c=\sup S\)。对 \(-S\) 应用此结论即得下确界命题。
+\end{description}
+\end{document}

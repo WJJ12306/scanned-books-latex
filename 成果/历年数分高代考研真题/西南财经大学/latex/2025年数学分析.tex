@@ -1,0 +1,105 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% 已核原页 S06/1884 S06/1885 S06/1886 S06/1887 S06/1888 S06/1889 S06/1890 S06/1891 S06/1892 S05/158
+\begin{center}
+{\Large\bfseries 西南财经大学\quad 2025年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{x\to+\infty}e^{-x}\left(1+\frac1x\right)^{x^2}\)。
+\item[2.] 判断下面命题是否正确，并证明你的结论。函数 \(f(x)\) 在 \((a,b)\) 内处处有导数 \(f'(x)\)，则 \((a,b)\) 中的点不可能为 \(f'(x)\) 的第一类间断点。
+\item[3.] 函数 \(f(x)\) 在 \([a,b]\)（\(ab>0\)）上连续，在 \((a,b)\) 上可微。证明：存在 \(c\in(a,b)\)，使得
+\[
+ \frac{1}{b-a}\begin{vmatrix}b&a\\f(b)&f(a)\end{vmatrix}=f(c)-cf'(c).
+\]
+\item[4.] 判断积分 \(\displaystyle\int_1^{+\infty}\frac{\sin^2 x}{x^p(x^p+\sin x)}\,\mathrm dx\quad(p>0)\) 的敛散性。
+
+S06 汇编版本的分子为 \(\sin^4 x\)。
+\item[5.] 判断级数 \(\displaystyle\sum_{n=2}^{\infty}\frac{n\cos(n\pi)}{\sqrt{n^3-2n+1}}\) 是否收敛，并指出是绝对收敛还是条件收敛。
+\item[6.] 已知 \(f(x,y)=1/(xy)\)，\(r=\sqrt{x^2+y^2}\)，\(k>1\)，
+\[
+ D_1=\{(x,y)\mid x/k<y<kx\},\qquad
+ D_2=\{(x,y)\mid x>0,\ y>0\}.
+\]
+当 \(i=1,2\) 时，分别判断 \(\displaystyle\lim_{\substack{r\to+\infty\\(x,y)\in D_i}}f(x,y)\) 是否存在。
+\item[7.] 计算二重积分
+\[
+ \iint_{x^2+y^2\le3/16}
+ \min\left\{\sqrt{\frac3{16}-x^2-y^2},\,2(x^2+y^2)\right\}\,\mathrm dx\,\mathrm dy.
+\]
+\item[8.] 设 \(m,n\) 为正整数，并在原点的一个邻域内定义函数
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{x^my^m}{(x^2+y^2)^n}\arcsin(x^2+y^2),&(x,y)\ne(0,0),\\
+ 0,&(x,y)=(0,0).
+ \end{cases}
+\]
+判断 \(f(x,y)\) 在 \((0,0)\) 处的偏导数是否存在，是否可微。
+
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 取对数，并用 \(\ln(1+t)=t-t^2/2+O(t^3)\)（\(t\to0\)）。于是
+\[
+ -x+x^2\ln(1+1/x)=-x+x^2\left(\frac1x-\frac1{2x^2}+O(x^{-3})\right)
+ =-\tfrac12+O(x^{-1}).
+\]
+由指数函数的连续性，原极限为 \(e^{-1/2}\)。
+\item[2.] 命题正确。设 \(f'\) 在 \(x_0\in(a,b)\) 的左右极限 \(L_-,L_+\) 均存在且有限。若 \(L_-<L_+\)，取 \(L_-<\alpha<\gamma<\beta<L_+\)，且 \(\gamma\ne f'(x_0)\)。在充分小的左、右邻域内分别有 \(f'(x)<\alpha\) 与 \(f'(x)>\beta\)。在这两个邻域内分别取 \(u,v\)，由导函数的 Darboux 性质，\(f'\) 必在 \((u,v)\) 内取到 \(\gamma\)，与两侧的控制以及 \(\gamma\ne f'(x_0)\) 矛盾。\(L_->L_+\) 同理排除。
+
+若共同极限 \(L\ne f'(x_0)\)，在二者之间取 \(\gamma\)。充分靠近 \(x_0\) 且异于 \(x_0\) 时，\(f'(x)\) 充分接近 \(L\)，不会取到 \(\gamma\)。取充分靠近 \(x_0\) 的 \(u<x_0\)，\(\gamma\) 位于 \(f'(u)\) 和 \(f'(x_0)\) 之间，又由 Darboux 性质得矛盾。故 \(L=f'(x_0)\)，于是 \(f'\) 在 \(x_0\) 连续。
+\item[3.] 设 \(A=[bf(a)-af(b)]/(b-a)\)，令 \(g(x)=(f(x)-A)/x\)。因 \(ab>0\)，\(g\) 在 \([a,b]\) 上连续、在 \((a,b)\) 上可微。由 \(A(b-a)=bf(a)-af(b)\)，有 \(b(f(a)-A)=a(f(b)-A)\)，故 \(g(a)=g(b)\)。由 Rolle 定理，存在 \(c\in(a,b)\)，使
+\[
+ g'(c)=\frac{cf'(c)-f(c)+A}{c^2}=0.
+\]
+所以 \(f(c)-cf'(c)=A\)，即所求行列式除以 \(b-a\)。
+\item[4.] 两版本可用同一比较法。写分子为 \(\sin^j x\)，其中 \(j=2\) 或 \(4\)。\(x>1\) 时 \(x^p+\sin x\ge x^p-1>0\)，且 \(x=1\) 时分母也非零。充分大的 \(x\) 满足 \(x^p+\sin x\ge x^p/2\)，故被积函数介于 \(0\) 和 \(2x^{-2p}\) 之间。若 \(p>1/2\)，由比较判别法知积分收敛。
+
+对 \(m\ge1\)，取 \(I_m=[2m\pi+\pi/3,2m\pi+2\pi/3]\)。在 \(I_m\) 上，\(\sin^jx\ge9/16\)，且 \(x^p(x^p+\sin x)\le2x^{2p}\)。因此
+\[
+ \int_{I_m}\frac{\sin^jx}{x^p(x^p+\sin x)}\,\mathrm dx
+ \ge\frac9{32}\int_{I_m}x^{-2p}\,\mathrm dx.
+\]
+区间长度固定，且其上 \(x\) 与 \(m\) 同阶，故当 \(0<p\le1/2\) 时，由 \(\sum m^{-2p}\) 发散可知原积分发散。
+\item[5.] \(\cos(n\pi)=(-1)^n\)。令 \(\phi(x)=x/\sqrt{x^3-2x+1}\)（\(x\ge2\)），则 \(\phi(n)\sim n^{-1/2}\to0\)，且
+\[
+ \frac{\phi'(x)}{\phi(x)}
+ =\frac1x-\frac{3x^2-2}{2(x^3-2x+1)}
+ =\frac{-x^3-2x+2}{2x(x^3-2x+1)}<0.
+\]
+由交错级数判别法，原级数收敛。绝对值级数与 \(\sum n^{-1/2}\) 同敛散，故原级数条件收敛。
+\item[6.] 在 \(D_1\) 中，\(k>1\) 和 \(x/k<y<kx\) 给出 \(x,y>0\)，且 \(r^2<(1+k^2)x^2\)，故 \(xy>x^2/k>r^2/[k(1+k^2)]\)。于是
+\[
+ 0<f(x,y)<\frac{k(1+k^2)}{r^2}\longrightarrow0.
+\]
+在 \(D_2\) 中，沿 \(y=x\) 且 \(x\to+\infty\)，有 \(f=1/x^2\to0\)。沿 \(y=1/x\) 且 \(x\to+\infty\)，有 \(f=1\)。两条路径均有 \(r\to+\infty\)，故在 \(D_2\) 中极限不存在。
+\item[7.] 取极坐标，记 \(R=\sqrt3/4\)。令 \(t=r^2\)，由 \(\sqrt{R^2-r^2}=2r^2\) 得 \(4t^2+t-3/16=0\)，其正根为 \(1/8\)。记 \(r_0=1/(2\sqrt2)\)。在 \(0\le r\le r_0\) 时两者的较小值为 \(2r^2\)，在 \(r_0\le r\le R\) 时为 \(\sqrt{R^2-r^2}\)，故原积分为
+\[
+\begin{aligned}
+ 2\pi\left(\int_0^{r_0}2r^3\,\mathrm dr+\int_{r_0}^{R}\sqrt{R^2-r^2}\,r\,\mathrm dr\right)
+ &=2\pi\left(\frac{r_0^4}{2}+\frac{(R^2-r_0^2)^{3/2}}3\right)\\
+ &=2\pi\left(\frac1{128}+\frac1{192}\right)=\frac{5\pi}{192}.
+\end{aligned}
+\]
+\item[8.] 沿坐标轴 \(f(h,0)=f(0,h)=0\)，故两个偏导数均存在且为零。
+记 \(\rho=\sqrt{x^2+y^2}\)。由于 \(\arcsin(\rho^2)\sim\rho^2\)，且 \(|x^my^m|\le\rho^{2m}\)，当 \(m\ge n\) 时，
+\[
+ \frac{|f(x,y)|}{\rho}\le C\rho^{2m-2n+1}\longrightarrow0.
+\]
+所以在原点可微，且 \(\mathrm df(0,0)=0\)。当 \(m<n\) 时，沿 \(x=y=\rho/\sqrt2\)，
+\[
+ f(\rho/\sqrt2,\rho/\sqrt2)
+ =2^{-m}\rho^{2m-2n}\arcsin(\rho^2)
+ \sim 2^{-m}\rho^{2m-2n+2}.
+\]
+由于 \(m,n\) 为整数，指数不大于零，故沿此路径函数值不趋于零，于是在原点不连续，因而不可微。
+\end{description}
+\end{document}

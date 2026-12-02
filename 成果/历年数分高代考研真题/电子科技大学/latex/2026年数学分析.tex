@@ -1,0 +1,162 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 电子科技大学2026年数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[第一题] 设 \(a>0\)，求 \(\displaystyle\lim_{n\to\infty}n\bigl(\sqrt[n]{a}-\sqrt[2n]{a}\bigr)\)。
+\item[第二题] 求 \(\displaystyle\lim_{x\to+\infty}\frac1x\int_{1/x}^1\frac{\cos 2t}{t^2}\,\mathrm dt\)。
+\item[第三题] 求 \(\displaystyle\int\sqrt{x}\,e^{\sqrt{x}}\,\mathrm dx\)。
+\item[第四题] 令 \(u=\ln(x+y)\)，求 \(\left.\mathrm du\right|_{(1,2)}\)。
+\item[第五题] 求幂级数 \(\displaystyle\sum_{n=1}^\infty\frac{n!}{n^n}x^n\) 的收敛半径。
+\item[第六题] 求 \(\displaystyle\int_0^{+\infty}\frac{\cos x-\cos 2x}{x^2}\,\mathrm dx\)。
+\item[第七题] 已知 \(f\) 在 \([0,+\infty)\) 上连续，且 \(\lim_{x\to+\infty}f(x)=A\)，求 \(\displaystyle\lim_{n\to\infty}\int_0^1 f(nx)\,\mathrm dx\)。
+\item[第八题] 设
+\[
+ f(t)=\iint_{0\le x\le t,\ 0\le y\le t}e^{-tx/y^2}\,\mathrm dx\,\mathrm dy,\qquad t>0,
+\]
+求 \(f'(t)\)。
+\item[第九题] 已知曲面
+\[
+ \begin{cases}
+ x=\frac12(e^u+e^{-u})\cos v,\\
+ y=\frac12(e^u+e^{-u})\sin v,\\
+ z=\frac12(e^u-e^{-u}),
+ \end{cases}
+\]
+求曲面在 \((u,v)=(0,\pi/4)\) 处的切平面和法线方程。
+\item[第十题] 求曲面积分
+\[
+ \iint_{\Sigma}\frac1x\,\mathrm dy\,\mathrm dz
+  +\frac1y\,\mathrm dz\,\mathrm dx+\frac1z\,\mathrm dx\,\mathrm dy,
+\]
+其中 \(\Sigma\) 为椭球面 \(x^2/a^2+y^2/b^2+z^2/c^2=1\)（\(a,b,c>0\)），取外侧，通量密度在坐标大圆处按连续延拓取值。
+\item[第十一题] 设 \(F\subset\mathbb R\) 为非空闭集，定义 \(d(x)=\inf_{t\in F}|x-t|\)。证明 \(d(x)\) 为连续函数。
+\item[第十二题] 设 \(f\in R[0,1]\)，且 \(f\) 在 \(x=0\) 处连续。证明 \(\displaystyle\lim_{n\to\infty}\int_0^1 f(x^n)\,\mathrm dx=f(0)\)。
+\item[第十三题] 对 \(x\in[-\pi,\pi]\)，判断级数 \(\displaystyle\sum_{n=2}^{\infty}\frac{\cos nx}{\ln n}\) 的敛散性（绝对收敛、条件收敛或发散），并证明它不是某个黎曼可积函数在 \([-\pi,\pi]\) 上的傅里叶级数。
+\item[第十四题] 设 \(K\) 是一个非空紧集，\(\{f_n\}\) 为 \(K\) 上的连续函数列，且对任意 \(x\in K\)，\(f_n(x)\) 关于 \(n\) 单调递减趋于 \(0\)。证明 \(\{f_n\}\) 在 \(K\) 上一致收敛于 \(0\)。
+\item[第十五题] 设 \(\Omega\) 为 \(\mathbb R^2\) 中的光滑简单连通区域，\(f\in C^2(\Omega)\)。若
+\[
+ \Delta f=\frac{\partial^2 f}{\partial x_1^2}+
+ \frac{\partial^2 f}{\partial x_2^2}=0\quad\text{在 }\Omega\text{ 上},
+\]
+则称 \(f\) 为 \(\Omega\) 上的调和函数。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(\Omega\) 有界且 \(f\in C^2(\overline\Omega)\)，证明 \(\displaystyle\iint_\Omega\Delta f\,\mathrm d\sigma
+ =\int_{\partial\Omega}\frac{\partial f}{\partial n}\,\mathrm ds\)，其中 \(n\) 为单位外法向量。
+\item 证明 \(f\) 为 \(\Omega\) 上的调和函数当且仅当对任意 \(\overline{B(p,r)}\subset\Omega\)，
+\[
+ f(p)=\frac1{2\pi r}\int_{\partial B(p,r)}f(q)\,\mathrm ds_q
+ =\frac1{\pi r^2}\iint_{B(p,r)}f(q)\,\mathrm d\sigma_q.
+\]
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[第一题] 令 \(L=\ln a\)，则
+\[
+ n(e^{L/n}-e^{L/(2n)})=
+ n\left(1+\frac Ln-1-\frac L{2n}+O(n^{-2})\right)
+ \longrightarrow \frac{\ln a}{2}.
+\]
+\item[第二题] 令 \(s=1/x\)。由于 \(\cos 2t=1+O(t^2)\)，且 \((\cos 2t-1)/t^2\) 在 \((0,1]\) 上有界，
+\[
+ s\int_s^1\frac{\cos 2t}{t^2}\,\mathrm dt
+ =s\left(\frac1s-1+O(1)\right)\longrightarrow1.
+\]
+\item[第三题] 令 \(u=\sqrt{x}\)，则 \(\mathrm dx=2u\,\mathrm du\)。两次分部积分给出
+\[
+ 2\int u^2e^u\,\mathrm du=2e^u(u^2-2u+2)+C
+ =2e^{\sqrt{x}}(x-2\sqrt{x}+2)+C.
+\]
+\item[第四题] \(\mathrm du=(\mathrm dx+\mathrm dy)/(x+y)\)，故在 \((1,2)\) 处为 \((\mathrm dx+\mathrm dy)/3\)。
+\item[第五题] 令 \(c_n=n!/n^n\)。有
+\[
+ \frac{c_{n+1}}{c_n}=\left(\frac{n}{n+1}\right)^n
+ \longrightarrow e^{-1}.
+\]
+由比值判别法，对 \(|x|<e\) 收敛，对 \(|x|>e\) 发散，故收敛半径为 \(e\)。
+\item[第六题] 在零点附近，\(\cos x-\cos 2x=\tfrac32x^2+O(x^4)\)，而无穷远处被积函数绝对值不超过 \(2/x^2\)，故积分存在。分部积分的边界项 \(-(\cos x-\cos 2x)/x\) 在两端均趋于零，因此
+\[
+ \int_0^\infty\frac{\cos x-\cos 2x}{x^2}\,\mathrm dx
+ =-\int_0^\infty\frac{\sin x}{x}\,\mathrm dx
+  +2\int_0^\infty\frac{\sin 2x}{x}\,\mathrm dx
+ =\frac{\pi}{2},
+\]
+末步用 Dirichlet 积分 \(\int_0^\infty\sin(ax)/x\,\mathrm dx=\pi/2\)（\(a>0\)）。
+\item[第七题] 换元 \(u=nx\)，得 \(\int_0^1f(nx)\,\mathrm dx=n^{-1}\int_0^nf(u)\,\mathrm du\)。给定 \(\varepsilon>0\)，取 \(M\) 使 \(u\ge M\) 时 \(|f(u)-A|<\varepsilon\)。当 \(n>M\) 时，
+\[
+ \left|\frac1n\int_0^n f(u)\,\mathrm du-A\right|
+ \le \frac1n\int_0^M |f(u)-A|\,\mathrm du+\varepsilon.
+\]
+第一项趋于零，而 \(\varepsilon\) 可任意小，故极限为 \(A\)。
+\item[第八题] 令 \(x=ts,\ y=tr\)，则
+\[
+ f(t)=t^2C,\qquad
+ C=\int_0^1\int_0^1 e^{-s/r^2}\,\mathrm ds\,\mathrm dr
+   =\int_0^1 r^2(1-e^{-1/r^2})\,\mathrm dr.
+\]
+被积函数有界，边界 \(r=0\) 的取值不影响积分。因此 \(f'(t)=2tC=2f(t)/t\)。
+\item[第九题] 位置向量为 \(\mathbf r=(\cosh u\cos v,\cosh u\sin v,\sinh u)\)。当 \((u,v)=(0,\pi/4)\) 时，\(P=(\sqrt2/2,\sqrt2/2,0)\)，且
+\[
+ \mathbf r_u=(0,0,1),\qquad
+ \mathbf r_v=(-\sqrt2/2,\sqrt2/2,0).
+\]
+叉积平行于 \((1,1,0)\)。故切平面为 \(x+y=\sqrt2\)，法线为 \(x=y,\ z=0\)。
+\item[第十题] 令 \(x=aX,\ y=bY,\ z=cZ\)，外侧对应单位球面的外侧。球面上 \(\mathrm dY\,\mathrm dZ=X\,\mathrm dS\)，\(\mathrm dZ\,\mathrm dX=Y\,\mathrm dS\)，\(\mathrm dX\,\mathrm dY=Z\,\mathrm dS\)。因而在三个坐标大圆之外，原有向曲面积分化为
+\[
+ \iint_{S^2}\left(\frac{bc}{a}+\frac{ca}{b}+\frac{ab}{c}\right)\mathrm dS
+ =4\pi\left(\frac{bc}{a}+\frac{ca}{b}+\frac{ab}{c}\right).
+\]
+标量通量密度经约分后连续延拓至大圆上。
+\item[第十一题] 对 \(t\in F\) 有 \(|x-t|\le |x-y|+|y-t|\)，取下确界得 \(d(x)\le |x-y|+d(y)\)。交换 \(x,y\)，两式合并得 \(|d(x)-d(y)|\le |x-y|\)，所以 \(d\) 连续。
+\item[第十二题] 对固定 \(n\)，在任意 \([\eta,1]\)（\(\eta>0\)）上，变换 \(x\mapsto x^n\) 的逆是 Lipschitz 的，故它把 \(f\) 的零测间断点集拉回为零测集。令 \(\eta\downarrow0\) 可知有界函数 \(f(x^n)\) 黎曼可积。取 \(M\) 使 \(|f(u)-f(0)|\le M\)。给定 \(\varepsilon>0\)，由 \(f\) 在 \(0\) 连续，存在 \(\delta\in(0,1)\) 使 \(0\le u\le\delta\) 时 \(|f(u)-f(0)|<\varepsilon\)。以 \(\delta^{1/n}\) 为分点，
+\[
+ \left|\int_0^1f(x^n)\,\mathrm dx-f(0)\right|
+ \le \varepsilon\delta^{1/n}+M(1-\delta^{1/n}).
+\]
+由 \(\delta^{1/n}\to1\) 及 \(\varepsilon\) 的任意性即得结论。
+\item[第十三题] 当 \(x=0\) 时，由 \(1/\ln n>1/n\) 知级数发散。当 \(x\ne0\) 时，几何级数公式给出 \(\left|\sum_{n=2}^N e^{inx}\right|\le 2/|1-e^{ix}|\)，故 \(\sum\cos(nx)/\ln n\) 由 Dirichlet 判别法收敛。
+
+若 \(x/\pi\) 有理，\(|\cos nx|\) 周期性地取到 \(1\)，对相应等差数列求和知绝对值级数发散。若 \(x/\pi\) 无理，由等分布定理，满足 \(|\cos nx|\ge1/2\) 的正整数有正密度。因此充分大的每段 \([2^m,2^{m+1})\) 至少含 \(c\,2^m\) 个这样的整数，其中 \(c>0\)。该段的绝对值之和至少为 \(c\,2^m/(2\ln(2^{m+1}))\)，故绝对值级数也发散。所以除了 \(x=0\)，其余点均为条件收敛。
+
+若它是黎曼可积函数的傅里叶级数，则该函数在闭区间上有界，因而平方可积。由 Bessel 不等式，其傅里叶系数平方可和。然而 \(a_n=1/\ln n\)（\(n\ge2\)），且充分大的 \(n\) 满足 \(1/(\ln n)^2>1/n\)，矛盾。
+\item[第十四题] 因 \(f_n(x)\downarrow0\)，有 \(f_n(x)\ge0\)。任取 \(\varepsilon>0\)，令 \(G_n=\{x\in K:f_n(x)<\varepsilon\}\)。各 \(G_n\) 在 \(K\) 中相对开，且覆盖 \(K\)。
+由单调性 \(G_n\subseteq G_{n+1}\)。紧性给出有限子覆盖，取其最大下标 \(N\)，则 \(K=G_N\)。因此对 \(n\ge N\) 及 \(x\in K\)，都有 \(0\le f_n(x)\le f_N(x)<\varepsilon\)，即一致收敛于零。
+\item[第十五题]
+\begin{enumerate}[label=(\arabic*)]
+\item 由 Green 公式的通量形式，
+\[
+ \iint_\Omega\Delta f\,\mathrm d\sigma
+ =\iint_\Omega\operatorname{div}(\nabla f)\,\mathrm d\sigma
+ =\int_{\partial\Omega}\nabla f\cdot n\,\mathrm ds
+ =\int_{\partial\Omega}\frac{\partial f}{\partial n}\,\mathrm ds.
+\]
+\item 记 \(e_\theta=(\cos\theta,\sin\theta)\)，并设 \(M(\rho)=(2\pi)^{-1}\int_0^{2\pi}f(p+\rho e_\theta)\,\mathrm d\theta\)。在 \(\overline{B(p,r)}\subset\Omega\) 内，对 \(\rho\) 求导并对圆盘使用第 (1) 问，
+\[
+ M'(\rho)=\frac1{2\pi\rho}\int_{\partial B(p,\rho)}\frac{\partial f}{\partial n}\,\mathrm ds
+         =\frac1{2\pi\rho}\iint_{B(p,\rho)}\Delta f\,\mathrm d\sigma.
+\]
+如果 \(f\) 调和，则 \(M'(\rho)=0\)，且 \(M(\rho)\to f(p)\) 当 \(\rho\downarrow0\)，故圆周均值为 \(f(p)\)。在极坐标下积分得到圆盘均值
+\(\frac{1}{\pi r^2}\int_0^r 2\pi\rho M(\rho)\,\mathrm d\rho=f(p)\)。
+
+反之，若有圆周均值公式，对
+\[
+ f(p+h)=f(p)+\nabla f(p)\cdot h+\tfrac12 h^{\mathsf T}D^2f(p)h+o(|h|^2)
+\]
+取 \(h=re_\theta\) 并求角平均。一次项与交叉项的平均为零，\(\cos^2\theta\) 和 \(\sin^2\theta\) 的平均都为 \(1/2\)，故
+\(M(r)=f(p)+\tfrac{r^2}{4}\Delta f(p)+o(r^2)\)。
+由 \(M(r)=f(p)\)，除以 \(r^2\) 后令 \(r\downarrow0\)，得 \(\Delta f(p)=0\)。
+\end{enumerate}
+\end{description}
+\end{document}

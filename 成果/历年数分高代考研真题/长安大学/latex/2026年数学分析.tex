@@ -1,0 +1,141 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\Large\bfseries 长安大学\quad 2026 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 计算极限 \(\displaystyle\lim_{x\to0}\frac{\cos(\sqrt2\,x)-e^{-x^2}+x^4/3}{x^6}\)。
+\item[2.] 设函数 \(y=f(x)\) 由方程 \(y^3+xy^2+x^2y+6=0\) 确定，求 \(f(x)\) 的极值。
+\item[3.] 计算积分 \(J=\displaystyle\int_0^1\ln\frac{1+x}{1+x^2}\dd x\)。
+\item[4.] 计算重积分 \(\displaystyle\iint_Dy\sin(x+y)\dd x\dd y\)，其中
+\[
+ D=\{(x,y)\mid 0\le x+y\le\pi/2,\ 0\le x-y\le\pi/2\}.
+\]
+\item[5.] 已知有向曲线 \(L\) 为球面 \(x^2+y^2+z^2=2x\) 与平面 \(2x-z-1=0\) 的交线，从 \(z\) 轴正向往 \(z\) 轴负向看为逆时针方向。计算曲线积分
+\[
+ \oint_L(6xyz-yz^2)\dd x+2x^2z\dd y+xyz\dd z.
+\]
+\item[6.] 设 \(S\) 为有界数集。证明若 \(\sup S=a\notin S\)，则存在严格单调递增的数列 \(\{x_n\}\subset S\)，使得 \(\lim_{n\to\infty}x_n=a\)。
+\item[7.] 设函数 \(f(x),g(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内具有二阶导数，并在同一内点 \(c\) 取得相等的最大值。已知\(f(a)=g(a),\ f(b)=g(b)\)。证明存在 \(\xi\in(a,b)\) 使得 \(f''(\xi)=g''(\xi)\)。
+\item[8.] 证明若 \(f(x)\) 在 \([a,b]\) 上可积，\(F(x)\) 在 \([a,b]\) 上连续，且除有限个点外有 \(F'(x)=f(x)\)，则 \(\displaystyle\int_a^b f(x)\dd x=F(b)-F(a)\)。
+\item[9.] 证明若 \(f(x)\) 在 \([a,+\infty)\) 上可导，且 \(\displaystyle\int_a^{+\infty}f(x)\dd x\) 与 \(\displaystyle\int_a^{+\infty}f'(x)\dd x\) 都收敛，则 \(\lim_{x\to+\infty}f(x)=0\)。
+\item[10.] 设 \(f(x)=\displaystyle\sum_{n=2}^{\infty}\frac{x^n}{n^2\ln n}\)。证明
+\begin{enumerate}[label=(\arabic*)]
+\item \(f(x)\) 在 \([-1,1]\) 上连续。
+\item \(\displaystyle\lim_{x\to1^-}f'(x)=+\infty\)。
+\item \(\displaystyle\lim_{x\to1^-}f'(x)=+\infty\)。
+\item \(f(x)\) 在 \(x=1\) 处左不可导。
+\end{enumerate}
+\item[11.] 设 \(I(k,a)=\displaystyle\int_0^{+\infty} e^{-kx}\frac{\sin(ax)}x\dd x\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明对固定的 \(k\in[0,+\infty)\)，积分 \(I(k,a)\) 关于 \(a\) 在 \(|a|\ge\delta\)（\(\delta>0\)）上一致收敛。对固定的 \(a\ne0\)，积分 \(I(k,a)\) 关于 \(k\) 在 \([0,+\infty)\) 上一致收敛。
+\item 计算 \(I=\displaystyle\int_0^{+\infty}\frac{\sin x}x\dd x\) 的值。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 在零点展开得
+\begin{align*}
+ \cos(\sqrt2\,x)&=1-x^2+\frac{x^4}{6}-\frac{x^6}{90}+O(x^8),\\
+ e^{-x^2}&=1-x^2+\frac{x^4}{2}-\frac{x^6}{6}+O(x^8).
+\end{align*}
+故分子的常数项、二次项及四次项抵消，六次项系数为 \(-1/90+1/6=7/45\)，即所求极限。
+\item[2.] 记 \(F(x,y)=y^3+xy^2+x^2y+6\)。对各 \(x\)，\(F\) 关于 \(y\) 严格递增，且在 \(y\to\pm\infty\) 时趋于 \(\pm\infty\)，故有唯一零点。零点上 \(y\ne0\)，\(F_y=(x+y)^2+2y^2>0\)，故由隐函数定理 \(y'=-F_x/F_y\)。因 \(F_x=y(y+2x)\)，驻点满足 \(y=-2x\)。代回得 \(-6x^3+6=0\)，故唯一驻点为 \((1,-2)\)。在那里
+\[
+ y''=-F_{xx}/F_y=-(-4)/9=4/9>0.
+\]
+因此 \(f(1)=-2\) 为极小值，函数无极大值。
+\item[3.] 拆开对数。直接积分得
+\(\int_0^1\ln(1+x)\dd x=[(1+x)\ln(1+x)-(1+x)]_0^1=2\ln2-1\)。
+另由分部积分和 \(2x^2/(1+x^2)=2-2/(1+x^2)\)，有
+\[
+ \int_0^1\ln(1+x^2)\dd x=[x\ln(1+x^2)-2x+2\arctan x]_0^1
+ =\ln2-2+\pi/2.
+\]
+两者相减得 \(J=1+\ln2-\pi/2\)。
+\item[4.] 令 \(u=x+y,\ v=x-y\)，则 \(x=(u+v)/2,\ y=(u-v)/2\)。逆变换雅可比行列式为 \(-1/2\)，其绝对值为 \(1/2\)。区域化为 \(0\le u,v\le\pi/2\)，故
+\[
+ \iint_Dy\sin(x+y)\dd x\dd y
+ =\frac14\int_0^{\pi/2}\int_0^{\pi/2}(u-v)\sin u\dd v\dd u.
+\]
+内层积分为 \(\pi u/2-\pi^2/8\)，又
+\[
+ \int_0^{\pi/2}u\sin u\dd u=[-u\cos u+\sin u]_0^{\pi/2}=1,\qquad
+ \int_0^{\pi/2}\sin u\dd u=1,
+\]
+故原积分为 \(\frac14(\frac\pi2-\frac{\pi^2}8)=\pi(4-\pi)/32\)。
+\item[5.] 设 \(\mathbf F=(6xyz-yz^2,2x^2z,xyz)\)。取 \(L\) 所围平面区域 \(\Sigma\)，由题设定向取向上的有向面积元 \((-2,0,1)\dd x\dd y\)。旋度为
+\[
+ \nabla\times\mathbf F=(xz-2x^2,6xy-3yz,z^2-2xz).
+\]
+它与 \((-2,0,1)\) 的点积为 \((2x-z)^2=1\)。由斯托克斯公式，所求积分等于 \(\Sigma\) 在 \(xy\) 平面的投影面积。代入 \(z=2x-1\) 得投影椭圆
+\[
+ 5(x-\tfrac35)^2+y^2\le\tfrac45.
+\]
+半轴长为 \(2/5\) 和 \(2/\sqrt5\)，故积分为 \(4\pi/(5\sqrt5)\)。
+\item[6.] 由上确界的定义和 \(a\notin S\)，先取 \(x_1\in S\) 使 \(a-1<x_1<a\)。已取 \(x_n\) 时，令 \(b_n=\max\{x_n,a-1/(n+1)\}<a\)，再取 \(x_{n+1}\in S\) 使 \(b_n<x_{n+1}<a\)。这样得到严格递增的数列，且对每个 \(n\ge1\)，都有 \(a-1/n<x_n<a\)，由夹逼定理 \(x_n\to a\)。
+\item[7.] 令 \(h=f-g\)，有 \(h(a)=h(c)=h(b)=0\)。
+分别在 \([a,c]\) 和 \([c,b]\) 上对 \(h\) 应用罗尔定理，得到 \(\alpha\in(a,c)\)、\(\beta\in(c,b)\) 使 \(h'(\alpha)=h'(\beta)=0\)。在 \([\alpha,\beta]\) 上对 \(h'\) 再用罗尔定理，得 \(\xi\in(\alpha,\beta)\) 使 \(h''(\xi)=0\)，即 \(f''(\xi)=g''(\xi)\)。
+\item[8.] 将区间内的例外点与两个端点顺序排为 \(a=t_0<t_1<\cdots<t_{m+1}=b\)。在每个 \([t_j,t_{j+1}]\) 上取分割，对各小段应用中值定理，可将 \(F(t_{j+1})-F(t_j)\) 写成以内部点取样的 \(f\) 的黎曼和。令分割细度趋于零，得
+\[
+ F(t_{j+1})-F(t_j)=\int_{t_j}^{t_{j+1}}f(x)\dd x.
+\]
+对各段求和，得所证公式。
+\item[9.] 由牛顿–莱布尼茨公式，\(f(X)-f(a)=\int_a^X f'(x)\dd x\)。右端有有限极限，故 \(f(X)\) 有有限极限 \(L\)。若 \(L\ne0\)，则存在 \(A\ge a\)，当 \(x\ge A\) 时 \(f(x)\) 与 \(L\) 同号且 \(|f(x)|>|L|/2\)，从而
+\[
+ \left|\int_A^X f(x)\dd x\right|\ge \tfrac12|L|(X-A).
+\]
+这与第一项广义积分收敛矛盾，故 \(L=0\)。
+\item[10.]
+\begin{enumerate}[label=(\arabic*)]
+\item 当 \(|x|\le1\) 时，各项的绝对值由 \(1/(n^2\ln n)\) 控制。由优级数判别法，级数在 \([-1,1]\) 上一致收敛，其和函数连续。
+\item 幂级数在 \((-1,1)\) 内可逐项求导，得 \(f'(x)=\sum_{n=2}^{\infty}x^{n-1}/(n\ln n)\)。当 \(0<x<1\) 时，各项非负，故对每个 \(N\ge2\)，
+\[
+ \liminf_{x\to1^-}f'(x)\ge\sum_{n=2}^N\frac1{n\ln n}.
+\]
+由积分判别法，右边随 \(N\to\infty\) 发散到 \(+\infty\)，故所求导数极限为 \(+\infty\)。
+\item 本小问在底本中与（2）相同，证明见（2）。
+\item 当 \(0<x<1\) 时，
+\[
+ \frac{f(x)-f(1)}{x-1}
+ =\sum_{n=2}^\infty\frac{1+x+\cdots+x^{n-1}}{n^2\ln n}
+ \ge\sum_{n=2}^N\frac{1+x+\cdots+x^{n-1}}{n^2\ln n}.
+\]
+令 \(x\to1^-\)，差商的下极限至少为 \(\sum_{n=2}^N1/(n\ln n)\)。再令 \(N\to\infty\)，知左差商趋于 \(+\infty\)，故左导数不存在。
+\end{enumerate}
+\item[11.]
+\begin{enumerate}[label=(\arabic*)]
+\item 对每个 \(a\)，在 \(x=0\) 处将被积函数连续延拓为 \(a\)。令 \(w(x)=e^{-kx}/x\)，它在 \(x>0\) 单调递减。取 \(B>A>0\)，分部积分得
+\[
+ \left|\int_A^B w(x)\sin(ax)\dd x\right|
+ \le \frac{w(A)+w(B)+\int_A^B|w'(x)|\dd x}{|a|}
+ \le\frac{2}{|a|A}.
+\]
+该估计对 \(|a|\ge\delta\) 一致，也对固定 \(a\ne0\) 时的所有 \(k\ge0\) 一致。由一致柯西准则，原积分在两种情形均一致收敛。若把 \(0\) 也作为反常端点截去，对无界的 \(a\) 则没有一致的小区间估计。例如取 \(a=1/\varepsilon\)，则
+\[
+ \int_0^\varepsilon e^{-kx}\frac{\sin(x/\varepsilon)}x\dd x
+ \longrightarrow\int_0^1\frac{\sin u}u\dd u>0.
+\]
+\item 固定 \(k>0\)，参数偏导的绝对值由 \(e^{-kx}\) 控制，可在积分号下求导。因此
+\[
+ \frac{\partial I}{\partial a}
+ =\int_0^\infty e^{-kx}\cos(ax)\dd x
+ =\operatorname{Re}\frac{1}{k-ia}=\frac{k}{k^2+a^2}.
+\]
+由 \(I(k,0)=0\)，得 \(I(k,a)=\arctan(a/k)\)。再由（1），固定 \(a=1\) 时无穷远端一致收敛，有限区间上的积分关于 \(k\) 连续，故
+\[
+ I=I(0,1)=\lim_{k\to0^+}I(k,1)=\frac\pi2.
+\]
+\end{enumerate}
+\end{description}
+\end{document}

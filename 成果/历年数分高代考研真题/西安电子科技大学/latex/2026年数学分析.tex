@@ -1,0 +1,137 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\Large\bfseries 西安电子科技大学\quad 2026 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 设 \(0<x_n<2025\)，\(n=1,2,\ldots\)，求 \(\displaystyle\lim_{n\to\infty}\frac{x_n}{x_1+x_2+\cdots+x_n}\)。
+\item[2.] 求 \(\displaystyle\lim_{x\to0}\frac1x\int_x^{2x}\sin\frac1t\dd t\)。
+\item[3.] 计算 \(\displaystyle\iint_D|x^2+y^2-2y|\dd x\dd y\)，其中 \(D:x^2+y^2\le4\)。
+\item[4.] 求
+\[
+\iint_\Sigma x^3\dd y\dd z+y^3\dd z\dd x+(z^3+3)\dd x\dd y,
+\]
+其中 \(\Sigma:x^2+y^2+z^2=1,\ z\ge0\)，取下侧。
+\item[5.] 设 \(I_n=\displaystyle\int_0^{\pi/4}\sin^n x\cos x\dd x\)，\(n=0,1,2,\ldots\)，求 \(\displaystyle\sum_{n=0}^\infty I_n\)。
+\item[6.] 设
+\[
+ f(x)=\begin{cases}
+ x,&x\le0,\\[2pt]
+ 1/n,&1/(n+1)<x\le1/n,\quad n=1,2,\ldots,
+ \end{cases}
+\]
+求 \(f'(0)\)。
+\item[判断题]
+\begin{description}
+\item[1.] 若 \(a_n>0\) 且 \(\displaystyle\limsup_{n\to\infty}\frac{a_{n+1}}{a_n}>1\)，则级数 \(\sum_{n=1}^\infty a_n\) 发散。
+\item[2.] 任意数列都有单调子列。
+\item[3.] 设二元函数 \(f(x,y)\) 具有连续的偏导数，且 \(xf_x+yf_y=0\)，则 \(f(x,y)\) 为常值函数。
+\item[4.] 若函数 \(f\) 在任一闭区间 \([a,b]\) 上能取到介于 \(f(a)\) 与 \(f(b)\) 之间的每一个值，则 \(f\) 在 \(\mathbb R\) 上连续。
+\end{description}
+\item[三、] （14 分）证明
+\[
+ f(x)=\begin{cases}x(2+\sin(1/x)),&x\ne0,\\0,&x=0\end{cases}
+\]
+在 \(\mathbb R\) 上一致连续。
+\item[四、] （14 分）设 \(f(x)\) 在 \((a,+\infty)\) 内二阶可导，且 \(\lim_{x\to a^+}f(x)=\lim_{x\to+\infty}f(x)=A\)。\par
+（1）若 \(A\) 有限，证明存在 \(\xi\in(a,+\infty)\)，使得 \(f''(\xi)=0\)。\par
+（2）若 \(A=+\infty\) 或 \(-\infty\)，（1）中的结论是否仍然成立？
+\item[五、] （14 分）设 \(f(x)\) 连续，证明
+\[
+\iint_\Sigma f(ax+by+cz)\dd S=2\pi\int_{-1}^1 f\bigl(\sqrt{a^2+b^2+c^2}\,t\bigr)\dd t,
+\]
+其中 \(\Sigma:x^2+y^2+z^2=1\)。
+\item[六、] （14 分）设 \(\alpha>0\)，正项级数 \(\sum_{k=1}^\infty a_k\) 收敛，\(b_n=\displaystyle\prod_{k=1}^n(1+a_k^{1-k^{-\alpha}})\)。证明数列 \(\{b_n\}\) 收敛。
+\item[七、] （14 分）设 \(f(x)=\displaystyle\sum_{n=1}^\infty\frac{\cos nx}{\sqrt{n^3+n}}\)，证明：\par
+（1）\(f(x)\) 在 \((-\infty,+\infty)\) 上连续。\par
+（2）\(f(x)\) 在 \((0,2\pi)\) 上可导。\par
+（3）记 \(F(x)=\displaystyle\int_0^x f(t)\dd t\)，则
+\[
+\frac{\sqrt2}{2}-\frac1{15}<F\left(\frac{\pi}{2}\right)<\frac{\sqrt2}{2}.
+\]
+\item[八、] （14 分）设
+\[
+F_1(t)=\sqrt\pi\int_0^t e^{-x^2}\dd x,\qquad
+F_2(t)=\int_0^{+\infty}\frac{\sin(tx)}{x}e^{-x^2/4}\dd x.
+\]
+证明 \(F_1(t)=F_2(t)\)，\(t\in\mathbb R\)。
+
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 记 \(S_n=\sum_{k=1}^nx_k\)，它单调递增。若 \(S_n\to+\infty\)，则 \(0<x_n/S_n<2025/S_n\to0\)。若 \(S_n\) 收敛于有限值，则 \(x_n=S_n-S_{n-1}\to0\) 且 \(S_n\ge x_1>0\)，故 \(0<x_n/S_n\le x_n/x_1\to0\)。两种情形下极限均为 \(0\)。
+\item[2.] 令 \(t=xs\)，再取 \(u=1/s\) 和 \(\lambda=1/x\)。分部积分给出
+\[
+\frac1x\int_x^{2x}\sin\frac1t\dd t
+=\int_{1/2}^1\frac{\sin(\lambda u)}{u^2}\dd u
+=\left[-\frac{\cos(\lambda u)}{\lambda u^2}\right]_{1/2}^1
+-\frac2\lambda\int_{1/2}^1\frac{\cos(\lambda u)}{u^3}\dd u.
+\]
+右端各项均为 \(O(1/|\lambda|)\)，故极限为 \(0\)。
+\item[3.] 被积式去掉绝对值后为 \(x^2+(y-1)^2-1\)，其负值区域 \(E:x^2+(y-1)^2<1\) 包含于 \(D\)。由对称性 \(\iint_D y\dd x\dd y=0\)，而 \(\iint_D(x^2+y^2)\dd x\dd y=2\pi\int_0^2 r^3\dd r=8\pi\)。将 \(E\) 平移到单位圆，改用极坐标，故所求为
+\[
+8\pi+2\cdot 2\pi\int_0^1(1-r^2)r\dd r=9\pi.
+\]
+\item[4.] 对向量场 \(\mathbf F=(x^3,y^3,z^3+3)\)，有 \(\operatorname{div}\mathbf F=3(x^2+y^2+z^2)\)。由散度定理，上半单位球体的闭边界外通量为 \(2\pi\int_0^1 3r^4\dd r=6\pi/5\)。底盘取向下，通量为 \(-3\pi\)，故上半球面的外通量是 \(21\pi/5\)。题取下侧，所求为 \(-21\pi/5\)。
+\item[5.] 令 \(u=\sin x\)，并记 \(r=\sqrt2/2\)，则 \(I_n=\int_0^r u^n\dd u=r^{n+1}/(n+1)\)。由对数展开式，
+\[
+\sum_{n=0}^\infty I_n=-\ln(1-r)=\ln(2+\sqrt2).
+\]
+\item[6.] \(f(0)=0\)。当 \(x<0\)，差商为 \(1\)。当 \(1/(n+1)<x\le1/n\)，差商为 \(1/(nx)\)，满足 \(1\le1/(nx)<1+1/n\)。当 \(x\to0^+\) 时 \(n\to\infty\)，所以右差商也趋于 \(1\)，故 \(f'(0)=1\)。
+\item[判断题]
+\begin{description}
+\item[1.] 错。取 \(a_{2k-1}=4^{-k},\ a_{2k}=2^{-k}\)（\(k\ge1\)）。两几何子级数均收敛，但 \(a_{2k}/a_{2k-1}=2^k\to+\infty\)，故相邻项之比的上极限为 \(+\infty\)。
+\item[2.] 对。若 \(x_m\ge x_n\) 对每个 \(n>m\) 都成立，则称 \(m\) 为峰点的下标。若这样的下标有无穷多个，依次取出可得单调不增子列。若只有有限多个，从所有峰点之后开始，每次都可选一个更靠后的项且其值严格更大，得到单调递增子列。
+\item[3.] 错。取 \(f(x,y)=x/\sqrt{x^2+y^2}\)，定义在 \(\mathbb R^2\setminus\{(0,0)\}\) 上，有
+\[
+f_x=\frac{y^2}{(x^2+y^2)^{3/2}},\qquad f_y=-\frac{xy}{(x^2+y^2)^{3/2}}.
+\]
+从而 \(xf_x+yf_y=0\)，但 \(f(1,0)=1,\ f(0,1)=0\)。
+\item[4.] 错。令 \(f(x)=\sin(1/x)\)（\(x\ne0\)），\(f(0)=0\)。该函数在原点不连续。不含原点的闭区间上可直接应用介值定理。若非退化闭区间含原点，则在区间内至少有一个单侧邻域，在该邻域内 \(\sin(1/x)\) 取遍 \([-1,1]\)，所以也满足所需介值性质。
+\end{description}
+\item[三、] 写成 \(f(x)=2x+g(x)\)，其中 \(g(x)=x\sin(1/x)\)（\(x\ne0\)），\(g(0)=0\)。\(g\) 在 \([-2,2]\) 上连续，故一致连续。在 \(|x|\ge1\) 处，
+\[
+|g'(x)|=\left|\sin(1/x)-x^{-1}\cos(1/x)\right|\le2.
+\]
+给定 \(\varepsilon>0\)，取 \(\delta=\min\{\delta_1,1,\varepsilon/2\}\)，其中 \(\delta_1\) 是 \([-2,2]\) 上的相应一致连续模数。若 \(|x-y|<\delta\) 且两点不全在 \([-2,2]\) 内，则两点同在 \([1,+\infty)\) 或同在 \((-\infty,-1]\)，由中值定理 \(|g(x)-g(y)|\le2|x-y|<\varepsilon\)。因此 \(g\) 和 \(f\) 均在 \(\mathbb R\) 上一致连续。
+\item[四、] （1）若 \(f''\) 无零点，由导数的介值性，\(f''\) 恒正或恒负。若恒正，则 \(f'\) 严格递增。若某处 \(f'(x_0)>0\)，由中值定理 \(f(x)\ge f(x_0)+(x-x_0)f'(x_0)\)（\(x>x_0\)），与有限极限矛盾。因此 \(f'\le0\)，而单调不增的 \(f\) 两端极限同为 \(A\)，故 \(f\equiv A\)，矛盾。恒负的情形对 \(-f\) 同理。\par
+（2）结论不一定成立。\(A=+\infty\) 时取 \(f(x)=x-a+1/(x-a)\)，其两端极限均为 \(+\infty\)，而 \(f''(x)=2/(x-a)^3>0\)。\(A=-\infty\) 时取其相反数。
+\item[五、] 设 \(\rho=\sqrt{a^2+b^2+c^2}\)。若 \(\rho=0\)，两端均为 \(4\pi f(0)\)。若 \(\rho>0\)，作正交旋转把向量 \((a,b,c)\) 转到 \((0,0,\rho)\)，球面及面积元不变。用球坐标 \(z=\cos\varphi\)，原积分等于
+\[
+\int_0^{2\pi}\int_0^\pi f(\rho\cos\varphi)\sin\varphi\dd\varphi\dd\theta.
+\]
+令 \(t=\cos\varphi\)，即得 \(2\pi\int_{-1}^1 f(\rho t)\dd t\)。
+\item[六、] 因 \(a_k\to0\)，充分大的 \(k\) 满足 \(a_k\le1\) 及 \(k^{-\alpha}\le1/2\)。若 \(a_k\ge e^{-k^{\alpha/2}}\)，则 \(a_k^{-k^{-\alpha}}\le e^{k^{-\alpha/2}}\le e\)，从而 \(a_k^{1-k^{-\alpha}}\le ea_k\)。否则
+\[
+a_k^{1-k^{-\alpha}}\le e^{-\frac12k^{\alpha/2}}.
+\]
+后一上界在 \(k\) 足够大时小于 \(k^{-2}\)，所以两类项合起来可求和。由 \(0\le\ln(1+s)\le s\)（\(s\ge0\)），\(\ln b_n\) 收敛到有限数，故 \(b_n\) 收敛到有限正数。
+\item[七、] （1）各项绝对值不超过 \(n^{-3/2}\)，由 Weierstrass 判别法在 \(\mathbb R\) 上一致收敛。各项均连续，故 \(f\) 连续。\par
+（2）各项的导数为 \(-c_n\sin nx\)，其中 \(c_n=n/\sqrt{n^3+n}=1/\sqrt{n+1/n}\) 单调趋于零。
+在任意闭区间 \([\delta,2\pi-\delta]\subset(0,2\pi)\) 上，由有限三角和公式，
+\[
+\left|\sum_{n=1}^N\sin nx\right|
+=\left|\frac{\sin(Nx/2)\sin((N+1)x/2)}{\sin(x/2)}\right|
+\le\frac1{\sin(\delta/2)}.
+\]
+故导数项级数由 Dirichlet 判别法一致收敛，原级数在此区间可逐项求导。\par
+（3）由（1）可逐项积分，得 \(F(x)=\sum_{n\ge1}\sin(nx)/(n\sqrt{n^3+n})\)。取 \(x=\pi/2\) 后偶数项为零，奇数项交错。记 \(d_k=1/((2k+1)\sqrt{(2k+1)^3+2k+1})\)，其严格递减至零。于是 \(d_0-d_1<F(\pi/2)<d_0\)，其中 \(d_0=\sqrt2/2\)，\(d_1=1/(3\sqrt{30})<1/15\)，得到所需两侧估计。
+\item[八、] 有 \(F_1'(t)=\sqrt\pi e^{-t^2}\)，\(F_1(0)=0\)。由 \(|\sin(tx)/x|\le |t|\) 可知 \(F_2(t)\) 存在，且导数对应的被积式由 \(e^{-x^2/4}\) 控制，故
+\[
+F_2'(t)=\int_0^{+\infty}\cos(tx)e^{-x^2/4}\dd x.
+\]
+高斯 Fourier 积分公式 \(\int_{\mathbb R} e^{-x^2/4}e^{itx}\dd x=2\sqrt\pi e^{-t^2}\) 取实部，再用偶性，得 \(F_2'(t)=\sqrt\pi e^{-t^2}\)。又 \(F_2(0)=0\)，故 \(F_1=F_2\)。
+
+\end{description}
+\end{document}
+

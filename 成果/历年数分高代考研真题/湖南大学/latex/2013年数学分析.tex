@@ -1,0 +1,54 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% S12 第 2 页。
+\begin{center}
+{\Large\bfseries 湖南大学\quad 2013 年\quad 数学分析}
+\par 科目代码 610。满分 150 分，考试时间 180 分钟。答案须写在答题纸上，写在试题纸或草稿纸上无效。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.]（16 分）设 \(f(x)=2\int_0^{1/2}e^{1-x^2}f(x)\,\mathrm dx\)，证明存在 \(\xi\in(0,1)\)，使得 \(f'(\xi)=2\xi f(\xi)\)。
+\item[2.]（16 分）函数 \(f(x)\) 满足 \(|f'(x)|\le r<1\)（\(-\infty<x<+\infty\)）。设 \(x_{n+1}=f(x_n)\)，证明 \(\lim_{n\to\infty}x_n\) 存在。
+\item[3.]（16 分）展开下面函数为 \(x\) 的幂级数，并确定收敛域。
+\[f(x)=-\frac1{(1-x)^2}+x\ln(\sqrt{1+x^2}-x).\]
+\item[4.]（20 分）证明
+\par （1）\(\displaystyle\int_1^{k\pi}\frac{|\sin x|}{x}\,\mathrm dx>\frac2\pi\ln\frac{k+1}{2}\)。
+\par （2）\(\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,\mathrm dx\) 收敛但非绝对收敛。
+\item[5.]（16 分）设 \(S(x)=\sum_{n=1}^{\infty}a_nx^n\)，其中 \(a_1=a_2=1,\ a_n=a_{n-1}+a_{n-2}\)（\(n>2\)）。求和函数 \(S(x)\) 及其收敛半径。
+\item[6.]（18 分）已知
+\[u(x,t)=\frac12\int_0^t\mathrm d\eta\int_{x-t+\eta}^{x+t-\eta} f(\xi,\eta)\,\mathrm d\xi,\]
+且 \(f(\xi,\eta),f_\xi(\xi,\eta)\) 连续，试求 \(\partial^2u/\partial t^2-\partial^2u/\partial x^2\)。
+\item[7.]（16 分）设 \(f(x,y),f_y(x,y)\) 在 \((x_0,y_0)\) 的邻域内连续。证明在 \(x=x_0\) 的某邻域内，由方程 \(y=y_0+\int_{x_0}^{x} f(\xi,\eta)\,\mathrm d\xi\)（\(\eta\) 的定义缺失）可以确定某个可导函数 \(y=y(x)\)，并求 \(y'(x)\)。
+\item[8.]（16 分）证明不等式 \(e^y+x\ln x-x-xy\ge0\)（\(x\ge1,\ y\ge0\)）。
+\item[9.]（16 分）计算 \(I=\int_L y^2\,\mathrm dx+z^2\,\mathrm dy+x^2\,\mathrm dz\)，其中
+\[L:\quad x^2+y^2+z^2=R^2,\quad x^2+y^2=Rx,\quad R>0,\ z\ge0,\]
+取逆时针方向为正方向。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+本卷参考答案据现存题面独立编写。
+\begin{description}
+\item[1.] 等式右端与自变量无关，故 \(f\equiv C\)。代入得 \(C=2C\int_0^{1/2}e^{1-t^2}\,\mathrm dt\)，而积分的两倍大于 \(1\)，所以 \(C=0\)。任取 \(\xi\in(0,1)\) 即满足所求等式。
+\item[2.] 由中值定理，\(|x_{n+1}-x_n|\le r^{n-1}|x_2-x_1|\)。用几何级数估计相邻差的尾和可知 \(\{x_n\}\) 为 Cauchy 列。
+\item[3.] 因 \(\ln(\sqrt{1+x^2}-x)=-\int_0^x(1+t^2)^{-1/2}\,\mathrm dt\)，二项式展开给出
+\[f(x)=-\sum_{n=0}^{\infty}(n+1)x^n
+-\sum_{k=0}^{\infty}\frac{(-1)^k\binom{2k}{k}}{4^k(2k+1)}\,x^{2k+2}.\]
+收敛域 \((-1,1)\)。在两端，合并后的通项绝对值至少沿奇次幂子列不趋于零。
+\item[4.] （1）分成 \([1,\pi]\) 及各 \([j\pi,(j+1)\pi]\)。后者的每段积分大于 \(2/((j+1)\pi)\)，而 \(\sum_{j=1}^{k-1}1/(j+1)\ge\int_2^{k+1}\mathrm dt/t\)。首段积分为正，故 \(k\ge1\) 时结论成立。
+\par （2）原点处被积函数连续补为 \(1\)，无穷端由 Dirichlet 判别法收敛。（1）下界趋于无穷，故非绝对收敛。
+\item[5.] 递推给出 \(S-x-x^2=x(S-x)+x^2S\)，从而 \(S=x/(1-x-x^2)\)。分母的两个零点为 \((-1\pm\sqrt5)/2\)，离零最近的是真极点，故收敛半径为 \((\sqrt5-1)/2\)。
+\item[6.] 记 \(f_\pm=f(x\pm(t-\eta),\eta)\)。则 \(u_t=\frac12\int_0^t(f_++f_-)\,\mathrm d\eta\)，\(u_x=\frac12\int_0^t(f_+-f_-)\,\mathrm d\eta\)。再求导，两式均含有同一个积分项 \(\frac12\int_0^t[(f_\xi)_+-(f_\xi)_-]\,\mathrm d\eta\)，而 \(u_{tt}\) 另有端点项 \(f(x,t)\)。所求差为 \(f(x,t)\)。
+\item[7.] 缺失。
+\item[8.] 指数函数在 \(y=\ln x\) 的切线给出 \(e^y\ge x+x(y-\ln x)\)。等号当且仅当 \(y=\ln x\)。
+\item[9.] 按从正 \(z\) 轴俯视的逆时针方向，取 \(x=R\cos^2t,\ y=R\cos t\sin t,\ z=R|\sin t|\)，\(-\pi/2\le t\le\pi/2\)。第一、三项积分因奇性消失。中间一项为
+\[R^3\int_{-\pi/2}^{\pi/2}\sin^2t\cos2t\,\mathrm dt=-\pi R^3/4.\]
+\end{description}
+\end{document}

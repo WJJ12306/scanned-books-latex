@@ -1,0 +1,124 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 广西大学2026年数学分析试卷}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[第一题] 已知点集 \(S\subset\mathbb R\)，请叙述聚点的定义。若 \(S\) 为有限点集，它是否存在聚点？给出理由。
+\item[第二题] 已知 \(I\) 为函数 \(f(x)\) 定义域中的一个开区间，请用 \(\varepsilon\)-\(\delta\) 语言叙述 \(f\) 在 \(I\) 内不连续的定义，并给出所有间断点的类型及定义。
+\item[第三题] 请叙述二元函数 \(f(x,y)\) 在点 \(P_0(x_0,y_0)\) 处可微的定义及在该点的全微分。令 \(z_0=f(x_0,y_0)\)，写出可微时曲面 \(z=f(x,y)\) 在点 \(P(x_0,y_0,z_0)\) 处的切平面方程。
+\item[第四题] 设
+\[
+\begin{cases}
+x(t)=\displaystyle\int_0^t(e^u-1)\,\mathrm du,\\
+y(t)=\ln(1+t^2),
+\end{cases}
+\qquad\text{求 }\lim_{t\to0}\frac{y\sin y}{x^2}.
+\]
+\item[第五题] 求定积分 \(\displaystyle I_n=\int_0^{\pi/2}\cos^n x\,\mathrm dx\quad(n=1,2,\ldots)\)。
+\item[第六题] 设 \(a_1,a_2,\ldots,a_m\) 为 \(m\) 个正数，证明 \(\sqrt[n]{a_1^n+a_2^n+\cdots+a_m^n}\) 的极限存在，并求极限值。
+\item[第七题] 请叙述有限覆盖定理，并用其证明：若函数 \(f(x)\) 在 \([a,b]\) 上连续，则 \(f(x)\) 在 \([a,b]\) 上一致连续。
+\item[第八题] 请叙述罗尔定理和拉格朗日中值定理。已知函数 \(f(x)\) 在区间 \([a,b]\) 上满足拉格朗日中值定理的条件，\(S(x)\) 表示以 \((a,f(a)),(b,f(b)),(x,f(x))\) 三点为顶点构成的三角形的面积，请利用 \(S(x)\) 和罗尔定理证明拉格朗日中值定理。
+\item[第九题] 讨论函数 \(\displaystyle\Gamma(p)=\int_0^{+\infty}x^{p-1}e^{-x}\,\mathrm dx\) 的收敛性并证明。
+\item[第十题] 设函数 \(f(x,y)\in C^2(\mathbb R^2)\)，对任意 \((x,y)\in\mathbb R^2\)，都有 \(f_{xx}(x,y)+f_{yy}(x,y)<0\)。请写出 \(f(x,y)\) 的黑塞矩阵，并证明 \(f(x,y)\) 在 \(\mathbb R^2\) 上没有极小值点。
+\item[第十一题] 证明级数
+\[
+\frac{1!}{1}+\frac{2!}{2^2}+\frac{3!}{3^3}+\cdots+\frac{n!}{n^n}+\cdots
+\]
+收敛。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[第一题] 若对任意 \(\delta>0\) 都有
+\[
+((x_0-\delta,x_0+\delta)\setminus\{x_0\})\cap S\ne\varnothing,
+\]
+则称 \(x_0\) 为 \(S\) 的聚点。若 \(S\) 有限，任取 \(x_0\)。当 \(S\setminus\{x_0\}\) 为空时，任意去心邻域均不含 \(S\) 中的点。否则
+\[
+d=\min\{|x-x_0|:x\in S,\ x\ne x_0\}>0,
+\]
+取 \(\delta=d/2\)，相应去心邻域与 \(S\) 不相交。故有限集没有聚点。
+\item[第二题] \(f\) 在 \(I\) 内不连续，是指存在 \(x_0\in I\) 和 \(\varepsilon_0>0\)，使得对任意 \(\delta>0\)，存在 \(x\in I\) 满足 \(|x-x_0|<\delta\) 且 \(|f(x)-f(x_0)|\ge\varepsilon_0\)。
+对一个已知为间断点的内点 \(x_0\)，若左右极限均存在且有限，称为第一类间断点。其中两侧极限相等而与 \(f(x_0)\) 不等时为可去间断点，将函数值改为共同极限即可连续。若两侧极限不等，则为跳跃间断点。其余为第二类间断点，即至少一个单侧有限极限不存在。若某侧趋于 \(+\infty\) 或 \(-\infty\)，称为无穷间断点。某侧因振荡而没有极限的情形称为振荡间断。
+\item[第三题] 设 \(\Delta x=x-x_0,\ \Delta y=y-y_0,\ \rho=\sqrt{(\Delta x)^2+(\Delta y)^2}\)。若存在常数 \(A,B\)，使得
+\[
+f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0)=A\Delta x+B\Delta y+o(\rho),
+\]
+则称 \(f\) 在 \(P_0\) 可微。分别令 \(\Delta y=0\) 和 \(\Delta x=0\)，可得 \(A=f_x(P_0),\ B=f_y(P_0)\)。全微分为 \(\mathrm dz=f_x(P_0)\,\mathrm dx+f_y(P_0)\,\mathrm dy\)，切平面为
+\[
+z-z_0=f_x(P_0)(x-x_0)+f_y(P_0)(y-y_0).
+\]
+\item[第四题] 由 \(e^u-1=u+u^2/2+O(u^3)\) 积分得 \(x(t)=t^2/2+t^3/6+O(t^4)\)，故 \(x(t)\sim t^2/2\)。又 \(y(t)=t^2+O(t^4)\sim t^2\)，且 \(\sin y\sim y\)，故 \(y\sin y\sim t^4,\ x^2\sim t^4/4\)，所求极限为 \(4\)。
+\item[第五题] 当 \(n\ge2\) 时，对 \(\int_0^{\pi/2}\cos^{n-1}x\cos x\,\mathrm dx\) 分部积分，取 \(u=\cos^{n-1}x,\ \mathrm dv=\cos x\,\mathrm dx\)。边界项 \([\cos^{n-1}x\sin x]_0^{\pi/2}=0\)。
+于是
+\[
+I_n=(n-1)\int_0^{\pi/2}\cos^{n-2}x\sin^2x\,\mathrm dx
+=(n-1)(I_{n-2}-I_n).
+\]
+故 \(I_n=(n-1)I_{n-2}/n\)。由 \(I_0=\pi/2,\ I_1=1\)，反复应用递推式得
+\[
+\begin{aligned}
+I_{2m}&=\frac{(2m-1)!!}{(2m)!!}\frac{\pi}{2}
+=\frac{(2m)!}{2^{2m}(m!)^2}\frac{\pi}{2}\quad(m\ge1),\\
+I_{2m+1}&=\frac{(2m)!!}{(2m+1)!!}
+=\frac{2^{2m}(m!)^2}{(2m+1)!}\quad(m\ge0),
+\end{aligned}
+\]
+其中 \(0!!=1\)。
+\item[第六题] 设 \(M=\max\{a_1,\ldots,a_m\}>0\)。由 \(M^n\le a_1^n+\cdots+a_m^n\le mM^n\)，有
+\[
+M\le\sqrt[n]{a_1^n+\cdots+a_m^n}\le M\sqrt[n]m.
+\]
+因 \(\sqrt[n]m\to1\)，夹逼定理给出极限 \(M\)。
+\item[第七题] 有限覆盖定理指出，闭区间的任意开覆盖都有有限子覆盖。
+给定 \(\varepsilon>0\)，对每个 \(x\in[a,b]\)，由连续性取 \(\delta_x>0\)，使得 \(y\in[a,b]\) 且 \(|y-x|<\delta_x\) 时，\(|f(y)-f(x)|<\varepsilon/2\)。开区间 \(G_x=(x-\delta_x/2,x+\delta_x/2)\) 覆盖 \([a,b]\)，故可选出有限子覆盖 \(G_{x_1},\ldots,G_{x_N}\)。取 \(\delta=\frac12\min_{1\le k\le N}\delta_{x_k}\)。若 \(u,v\in[a,b]\) 且 \(|u-v|<\delta\)，选 \(k\) 使 \(u\in G_{x_k}\)，则
+\[
+|u-x_k|<\delta_{x_k}/2,\qquad
+|v-x_k|\le |v-u|+|u-x_k|<\delta+\delta_{x_k}/2\le\delta_{x_k}.
+\]
+因而 \(|f(u)-f(v)|\le |f(u)-f(x_k)|+|f(v)-f(x_k)|<\varepsilon\)，即 \(f\) 一致连续。
+\item[第八题] 罗尔定理指出，若 \(g\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内可导，且 \(g(a)=g(b)\)，则存在 \(\xi\in(a,b)\) 使 \(g'(\xi)=0\)。
+拉格朗日中值定理指出，若 \(f\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内可导，则存在 \(\xi\in(a,b)\) 使 \(f'(\xi)=(f(b)-f(a))/(b-a)\)。
+
+设三角形的有向二倍面积为
+\[
+\Phi(x)=(b-a)(f(x)-f(a))-(f(b)-f(a))(x-a),
+\qquad S(x)=\tfrac12|\Phi(x)|.
+\]
+由 \(f\) 的条件知 \(\Phi\) 在闭区间上连续、开区间内可导，且 \(\Phi(a)=\Phi(b)=0\)。由罗尔定理，存在 \(\xi\in(a,b)\) 使
+\[
+\Phi'(\xi)=(b-a)f'(\xi)-(f(b)-f(a))=0,
+\]
+从而得到拉格朗日中值定理的结论。
+\item[第九题] 在 \(x=1\) 处分开积分，分别考察 \(0\) 和 \(+\infty\)。
+在 \(0\) 附近，\(e^{-x}\to1\)，故 \(x^{p-1}e^{-x}\sim x^{p-1}\)，这一端当且仅当 \(p>0\) 时收敛。在 \(+\infty\) 附近，对固定的实数 \(p\)，函数 \(x^{p-1}e^{-x/2}\) 在 \([1,+\infty)\) 上有界，故存在 \(C>0\) 使
+\[
+0\le x^{p-1}e^{-x}\le Ce^{-x/2}\qquad(x\ge1).
+\]
+因此无穷远端收敛，原积分当且仅当 \(p>0\) 时收敛。
+\item[第十题] 黑塞矩阵为
+\[
+H_f(x,y)=
+\begin{pmatrix}f_{xx}(x,y)&f_{xy}(x,y)\\ f_{yx}(x,y)&f_{yy}(x,y)\end{pmatrix}.
+\]
+因 \(f\in C^2\)，有 \(f_{xy}=f_{yx}\)。若 \((x_0,y_0)\) 为极小值点，则 \(g(t)=f(x_0+t,y_0)\) 和 \(h(t)=f(x_0,y_0+t)\) 都在 \(t=0\) 取极小值。故 \(f_{xx}(x_0,y_0)=g''(0)\ge0,\ f_{yy}(x_0,y_0)=h''(0)\ge0\)，与两者之和严格小于零矛盾。
+\item[第十一题] 令 \(a_n=n!/n^n\)。则
+\[
+\frac{a_{n+1}}{a_n}
+=\frac{(n+1)!}{(n+1)^{n+1}}\frac{n^n}{n!}
+=\left(\frac{n}{n+1}\right)^n
+=\left(1+\frac1n\right)^{-n}\longrightarrow e^{-1}<1.
+\]
+由比值判别法知级数收敛。
+\end{description}
+\end{document}

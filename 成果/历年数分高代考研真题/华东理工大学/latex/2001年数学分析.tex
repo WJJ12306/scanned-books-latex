@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% H06 第 10–11 页，H13 第 12–13、54–58 页。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 2001 年\quad 数学分析}
+\par 科目代码 319。试题附在考卷内交回。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、]（24\%）
+\par （1）求极限 \(\displaystyle\lim_{x\to0}\frac{\cos(\sin x)-\cos x}{x^4}\)。
+\par （2）求不定积分 \(\displaystyle\int\frac{x\arccos x}{\sqrt{1-x^2}}\,\mathrm dx\)。
+\par （3）证明由方程 \(F(x+zy^{-1},y+zx^{-1})=0\) 所确定的函数 \(z=z(x,y)\) 满足 \(xz_x+yz_y=z-xy\)。
+\par （4）计算三重积分 \(I=\iiint_V(xy/z)\,\mathrm dx\,\mathrm dy\,\mathrm dz\)，其中 \(V\) 是由锥面 \((z/c)^2=(x/a)^2+(y/b)^2\)、坐标面 \(x=0,y=0\) 及 \(z=c>0\) 所围成的立体在第一卦限的部分。
+\item[二、]（12\%）设 \(f(x)\) 在 \([a,b]\) 连续，且 \(f(a)<0,f(b)>0\)。证明存在一个 \(c\in(a,b)\)，满足（i）\(f(c)=0\)，（ii）对任意 \(x\in(c,b)\)，\(f(x)>0\)。
+\item[三、]（12\%）设 \(x_1=\sqrt c,\ x_2=\sqrt{c+\sqrt c},\ldots,\ x_n=\sqrt{c+\sqrt{c+\cdots+\sqrt c}}\)（共 \(n\) 个根号），其中 \(c>0\)。问 \(x_n\) 是否收敛？若收敛，求其极限。
+\item[四、]（12\%）证明 \((a,b)\) 上的连续函数为一致连续的充要条件为 \(f(a+0)\) 和 \(f(b-0)\) 都存在。
+\item[五、]（12\%）设函数 \(f(x)\) 在 \((0,+\infty)\) 内可积，证明
+\[\lim_{\alpha\to0^+}\int_0^{+\infty}e^{-\alpha x}f(x)\,\mathrm dx
+=\int_0^{+\infty}f(x)\,\mathrm dx.\]
+\item[六、]（10\%）证明级数 \(y=\sum_{n=0}^{\infty}x^n/(n!)^2\) 满足方程 \(xy''+y'-y=0\)。
+\item[七、]（10\%）证明曲线积分 \(\displaystyle\int\frac{x\,\mathrm dx+y\,\mathrm dy}{x^2+y^2}\) 虽有奇点，但与路径无关。
+\item[八、]（8\%）设数列 \(\{x_n\}_{n=1}^\infty\) 满足 \(0<x_n<1\)（\(n=1,2,\ldots\)）且 \(x_n\ne x_m\)（\(n\ne m\)）。记符号函数
+\[\operatorname{sgn}x=\begin{cases}1,&x>0,\\0,&x=0,\\-1,&x<0.\end{cases}\]
+试讨论 \(f(x)=\sum_{n=1}^\infty\operatorname{sgn}(x-x_n)/2^n\) 在 \((0,1)\) 内的连续性。若有间断点，讨论间断点的类型。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）由 \(\cos(\sin x)-\cos x=\frac12(x^2-\sin^2x)+O(x^6)=x^4/6+O(x^6)\)，得 \(1/6\)。
+\par （2）对 \(\arccos x\) 与 \(\mathrm d(-\sqrt{1-x^2})\) 分部积分，得 \(-\sqrt{1-x^2}\arccos x-x+C\)。
+\par （3）令 \(D=x\partial_x+y\partial_y\)。以 \(U=x+z/y,\ V=y+z/x\) 记两个自变量，则
+\[
+D F(U,V)=(F_1/y+F_2/x)(Dz-z+xy)=0.
+\]
+在方程可由隐函数定理确定 \(z\) 的点，前因子非零，故有结论。
+\par （4）在高度 \(z\) 的截面取 \(x=(az/c)r\cos\theta,\ y=(bz/c)r\sin\theta\)。于是
+\[
+I=\frac{a^2b^2}{c^4}\int_0^c z^3\,\mathrm dz
+\int_0^1 r^3\,\mathrm dr\int_0^{\pi/2}\cos\theta\sin\theta\,\mathrm d\theta
+=\frac{a^2b^2}{32}.
+\]
+\item[二、] 零点集合是 \([a,b]\) 的非空紧子集，取其最大元 \(c\)。在 \((c,b)\) 无零点，由连续性及 \(f(b)>0\)，全为正。
+\item[三、] 设 \(L=(1+\sqrt{1+4c})/2\)，则 \(x_1<L=\sqrt{c+L}\)。迭代 \(x_{n+1}=\sqrt{c+x_n}\) 得 \(x_n\) 递增且小于 \(L\)。极限必须是方程 \(x^2=x+c\) 的非负根 \(L\)。
+\item[四、] 如端点有限极限存在，则补成闭区间连续函数，从而一致连续。反之由一致连续性，当两点同时靠近端点时，函数值之差可任意小，Cauchy 判别法给出两个端点极限。
+\item[五、] “可积”按右端广义积分存在理解。设 \(F(t)=\int_0^t f(x)\,\mathrm dx\to L\)，则 \(F\) 有界，分部积分得左端的积分为 \(\alpha\int_0^\infty e^{-\alpha t}F(t)\,\mathrm dt\)。减去 \(L=\alpha\int_0^\infty e^{-\alpha t}L\,\mathrm dt\)，把差拆在 \([0,M]\) 与 \([M,\infty)\)。前者随 \(\alpha\to0^+\) 趋零，后者由 \(\sup_{t\ge M}|F(t)-L|\) 控制，故所求成立。
+\item[六、] 幂级数收敛半径无穷，可逐项求导。有 \((xy')'=\sum_{n\ge1}n^2x^{n-1}/(n!)^2=y\)。
+\item[七、] 在去掉原点的平面上，该微分形式全局等于 \(\mathrm d[\tfrac12\ln(x^2+y^2)]\)，因此任意避开原点的路径上积分只取决于端点。
+\item[八、] 级数由 \(\sum2^{-n}\) 控制而一致收敛。在不属于 \(\{x_n\}\) 的点，各项连续，故和函数连续。在 \(x_m\)，去掉第 \(m\) 项后其余部分在该点连续，而第 \(m\) 项的跳跃量为 \(2^{1-m}\)，所以是第一类跳跃间断。
+\end{description}
+\end{document}

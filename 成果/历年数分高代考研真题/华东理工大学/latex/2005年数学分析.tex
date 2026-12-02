@@ -1,0 +1,77 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\usepackage{tikz}
+\begin{document}
+% H06 第 16–17 页，H13 第 18–19、72–77 页。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 2005 年\quad 数学分析}
+\par 科目代码 319。答案必须写在答题纸上，写在试题上无效。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.]（15 分）
+\par （1）计算 \(\displaystyle\lim_{n\to\infty}(1+1/n-1/n^2)^n\)。
+\par （2）设 \(\displaystyle\lim_{x\to+\infty}(\sqrt{x^2-x+1}-ax-b)=0\)，求 \(a,b\)。
+\item[2.]（15 分）计算积分
+\[
+\text{（1）}\ \int_{1/2}^{2}(1+x-1/x)e^{x+1/x}\,\mathrm dx,\qquad
+\text{（2）}\ \int_0^1 t|t-x|\,\mathrm dt.
+\]
+\item[3.]（15 分）判断下面命题是否正确，如正确给出证明，否则给出反例。
+\par （1）\(f(x)\) 在 \(x_0\) 处可导的充要条件是 \(\lim_{n\to\infty}n[f(x_0+1/n)-f(x_0)]\) 存在。
+\par （2）\(f(x)\) 在 \([0,+\infty)\) 上连续，广义积分 \(\int_0^\infty f(x)\,\mathrm dx\) 收敛，则 \(\lim_{x\to\infty}f(x)=0\)。
+\item[4.]（15 分）证明若函数 \(\phi\) 在 \((-\infty,+\infty)\) 上严格单调增加，则函数 \(f(x)\) 与函数 \(\phi(f(x))\) 有相同的极值点。
+\item[5.]（15 分）设 \(f(x)\) 在 \([a,b]\) 上可导，且 \(f'(a)f'(b)<0\)，证明存在 \(\xi\in(a,b)\) 使 \(f'(\xi)=0\)。
+\item[6.]（15 分）求证 Riemann \(\zeta\) 函数 \(\zeta(x)=\sum_{n=1}^\infty n^{-x}\) 具有如下性质
+\par （1）在 \(x>1\) 上连续。（2）在 \(x>1\) 上有连续的导函数。
+\item[7.]（15 分）计算由平面 \(a_ix+b_iy+c_iz=\pm h_i\)（\(i=1,2,3\)）所界的平行六面体体积，其中
+\[\Delta=\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}\ne0.\]
+\item[8.]（15 分）设 \(f:(0,+\infty)\to\mathbb R\) 在 \(x=1\) 处可导，且对所有 \(x>0,y>0\) 有 \(f(xy)=yf(x)+xf(y)\)。证明 \(f\) 可导，并求 \(f'\)。
+\item[9.]（15 分）若由曲线 \(y=\cos x\)（\(0\le x\le\pi/2\)）与两坐标轴所围成的图形面积被曲线 \(y=a\sin x\) 和 \(y=b\sin x\)（\(a>b>0\)）三等分，求 \(a,b\) 的值（见图）。
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=1.65cm]
+\fill[gray!28] plot[domain=0:.6435,samples=20] (\x,{(4/3)*sin(\x r)})
+  -- plot[domain=.6435:1.176,samples=20] (\x,{cos(\x r)})
+  -- plot[domain=1.176:0,samples=20] (\x,{(5/12)*sin(\x r)}) -- cycle;
+\draw[->] (0,0)--(1.8,0) node[right] {\(x\)};
+\draw[->] (0,0)--(0,1.2) node[above] {\(y\)};
+\draw plot[domain=0:1.5708,samples=35] (\x,{cos(\x r)});
+\draw plot[domain=0:.82,samples=26] (\x,{(4/3)*sin(\x r)}) node[above right] {\(a\sin x\)};
+\draw plot[domain=0:1.34,samples=30] (\x,{(5/12)*sin(\x r)}) node[right] {\(b\sin x\)};
+\node at (.32,1.04) {\(\cos x\)}; \node[below left] at (0,0) {\(0\)};
+\node[left] at (0,1) {\(1\)}; \node[below] at (1.57,0) {\(\pi/2\)};
+\end{tikzpicture}
+\end{center}
+\item[10.]（15 分）证明若函数 \(f(x,y)\) 分别地对每一变量 \(x,y\) 是连续的，并对其中的一个单调，则 \(f(x,y)\) 连续。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] （1）底数为 \(1+u_n\)，\(nu_n\to1,\ u_n\to0\)。取对数得极限 \(e\)。
+\par （2）在原式除以 \(x\) 再取极限得 \(a=1\)。有理化差 \(\sqrt{x^2-x+1}-x=(-x+1)/(\sqrt{x^2-x+1}+x)\to-1/2\)，故 \(b=-1/2\)。
+\item[2.] （1）被积函数为 \((x e^{x+1/x})'\)，积分是 \(3e^{5/2}/2\)。
+\par （2）当 \(x\le0\) 时为 \(1/3-x/2\)，当 \(x\ge1\) 时为 \(x/2-1/3\)。在 \(0<x<1\) 时以 \(x\) 处分段积分，得 \(1/3-x/2+x^3/3\)。
+\item[3.] （1）可导蕴含所给极限存在，反向错误。例如 \(f(x)=|x-x_0|\)，该极限等于 \(1\)，但左右导数不同。
+\par （2）错误。例如 \(f(x)=\sin(x^2)\)。在 \(x\ge1\) 令 \(u=x^2\)，所得积分 \(\frac12\int_1^\infty\sin u/\sqrt u\,\mathrm du\) 由 Dirichlet 判别法收敛，但原函数在无穷处无极限。
+\item[4.] 对任意 \(x,x_0\)，\(f(x)\le f(x_0)\) 等价于 \(\phi(f(x))\le\phi(f(x_0))\)，反向不等式同样成立。将此用于 \(x_0\) 的邻域便得到极大、极小点分别相同。
+\item[5.] 若 \(f'(a)>0,\ f'(b)<0\)，则端点都不可能是最大值点，故闭区间最大值在内点 \(\xi\) 取得，此处导数为零。若符号相反，则用最小值。
+\item[6.] 在每个 \([a,\infty)\)（\(a>1\)），函数项由 \(n^{-a}\) 控制，导数项由 \((\ln n)n^{-a}\) 控制，两个控制级数均收敛。故 \(\zeta\) 连续且可逐项求导，导数 \(-\sum_{n=1}^\infty(\ln n)n^{-x}\) 连续。任取 \(a>1\) 即得所求。
+\item[7.] 令 \(u_i=a_ix+b_iy+c_iz\)，该可逆线性变换把平行六面体映为边长 \(2|h_i|\) 的长方体，Jacobian 的绝对值是 \(|\Delta|\)。原体积为 \(8|h_1h_2h_3|/|\Delta|\)。
+\item[8.] 代 \(x=y=1\) 得 \(f(1)=0\)。对任意 \(x>0\)，将 \(y=1+h/x\) 代入方程并作差商，得
+\[\frac{f(x+h)-f(x)}{h}=\frac{f(x)}{x}+\frac{f(1+h/x)-f(1)}{h/x}.\]
+由此 \(f'(x)=f(x)/x+f'(1)\)。进一步 \((f(x)/x)'=f'(1)/x\)，结合 \(f(1)=0\)，可写成 \(f'(x)=f'(1)(1+\ln x)\)。
+\item[9.] 面积总和为 \(1\)。与 \(y=k\sin x\) 的交点横坐标 \(\alpha\) 满足 \(k\sin\alpha=\cos\alpha\)。水平轴以上、两曲线较低者以下的面积为
+\[
+k(1-\cos\alpha)+1-\sin\alpha=1+k-\sqrt{1+k^2}.
+\]
+分别令 \(k=a,b\) 时该值为 \(2/3,1/3\)，解得 \(a=4/3,\ b=5/12\)。
+\item[10.] 设单调变量为 \(x\)，以递增为例。固定 \((x_0,y_0)\)，先取 \(s<x_0<t\) 充分近，使 \(f(s,y_0),f(t,y_0)\) 均与 \(f(x_0,y_0)\) 相差小于 \(\varepsilon/2\)。再令 \(y\) 充分接近 \(y_0\)，使 \(f(s,y),f(t,y)\) 各自变化小于 \(\varepsilon/2\)。在 \(s<x<t\) 时两者夹住 \(f(x,y)\)，所求成立。若递减，交换上下界。
+\end{description}
+\end{document}

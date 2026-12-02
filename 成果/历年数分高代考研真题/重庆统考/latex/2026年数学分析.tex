@@ -1,0 +1,176 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面及解析据 S06 物理页 673--684。
+\begin{center}
+{\Large\bfseries 重庆统考\quad 2026 年\quad 数学分析}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[第1题] 求极限 \(\displaystyle\lim_{x\to+\infty}\frac{\ln\sqrt{x}+\sin^2 x}{x}\)。
+\item[第2题] 设 \(a>0\)，求极限
+\[
+\lim_{n\to\infty}\sqrt a\,\sqrt[4]a\,\sqrt[8]a\cdots\sqrt[2^n]a.
+\]
+\item[第3题] 求极限 \(\displaystyle\lim_{x\to+\infty}\left[x-x^3\ln\left(1+\frac1{x^2}\right)\right]\)。
+\item[第4题] 求极限
+\[
+\lim_{n\to\infty}\left(\frac1{\sqrt{n^2+1^2}}+\frac1{\sqrt{n^2+2^2}}+\cdots+\frac1{\sqrt{n^2+n^2}}\right).
+\]
+\item[第5题] 已知下列函数连续可微，其中 \(r>0\)：
+\[
+g(t)=
+\begin{cases}
+t+2, & t\ge0,\\
+At^3+Bt^2+Ct+D, & -r<t<0,\\
+0, & t\le-r.
+\end{cases}
+\]
+（1）求 \(A,B,C,D\) 的值。（2）求导函数 \(g'(t)\)。
+\item[第6题] 已知 \(\displaystyle f(x)=\int_1^{x^2}\frac{\sin t}{t}\,\dd t\)，求
+\(\displaystyle\int_0^1 x(f(x)+1)\,\dd x\)。
+\item[第7题] 求幂级数 \(\displaystyle\sum_{n=1}^{+\infty}\frac{x^n}{n+1}\) 的收敛域与和函数。
+\item[第8题] 求由方程 \(z\sin y+xe^z=1\) 所确定的隐函数 \(z=f(x,y)\) 在点 \((1,0)\) 的全微分。
+\item[第9题] 计算曲线积分 \(\displaystyle\oint_L xe^{2xy}\,\dd s\)，其中 \(L\) 是以 \(O(0,0)\)、\(A(1,0)\)、\(B(1,1)\) 为顶点的三角形边界。
+\item[第10题] 求曲面积分
+\[
+\iint_S x\,\dd y\,\dd z+y\,\dd z\,\dd x+z\,\dd x\,\dd y .
+\]
+其中 \(S\) 为立体 \(\Omega=\{(x,y,z):x^2+y^2+z^2\le2,\ z\ge\sqrt{x^2+y^2}\}\) 的表面，取外侧。
+\item[第11题] 设 \(\displaystyle F(\theta)=\int_0^\pi\ln(1-\theta\cos x)\,\dd x\)，\(\theta\in(-1,1)\)。
+（1）求 \(F'(\theta)\)。（2）求 \(F(\sqrt3/2)\) 的值。
+\item[第12题] 点 \(M_1(x_1,y_1)\)、\(M_2(x_2,y_2)\) 的距离定义为
+\[
+ d_1(M_1,M_2)=\sqrt{|x_2-x_1|^2+(y_2-y_1)^2},\qquad
+ d_2(M_1,M_2)=|x_2-x_1|+|y_2-y_1|.
+\]
+证明：平面点列 \(\{(x_n,y_n)\}\) 按距离 \(d_1\) 收敛到 \((x_0,y_0)\) 的充要条件是它按距离 \(d_2\) 收敛到 \((x_0,y_0)\)。
+\item[第13题] 设 \(a>1\)，证明 \(2a^{1/2}\le a^x+a^{1-x}\le1+a\)，\(x\in[0,1]\)。
+\item[第14题] 已知
+\[
+ f(x,y)=\begin{cases}
+(x^2+y^2)\cos\dfrac1{x^2+y^2},&x^2+y^2\ne0,\\
+0,&x^2+y^2=0.
+\end{cases}
+\]
+（1）证明 \(f(x,y)\) 在 \((0,0)\) 处可微。（2）证明 \(f(x,y)\) 的偏导数在 \((0,0)\) 处不连续。
+\item[第15题] 已知 \(f(x)\) 在 \((a,+\infty)\) 上可导，且 \(\lim_{x\to+\infty}f'(x)=A\)。
+（1）若 \(A>0\)，证明 \(\lim_{x\to+\infty}f(x)=+\infty\)。
+（2）若 \(A=0\)，证明 \(\lim_{x\to+\infty}f(x)/x=0\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[第1题] 由 \(\ln\sqrt{x}=\frac12\ln x\) 及 \(0\le\sin^2x\le1\)，两项分别除以 \(x\) 后均趋于 \(0\)，故极限为 \(0\)。
+\item[第2题] 设根式乘积为 \(P_n\)。由等比求和，
+\[
+P_n=a^{1/2+1/4+\cdots+1/2^n}=a^{1-2^{-n}}\longrightarrow a.
+\]
+\item[第3题] 令 \(u=x^{-2}\)，用 \(\ln(1+u)=u-\tfrac12u^2+O(u^3)\)，得
+\[
+x-x^3\ln(1+x^{-2})=\frac1{2x}+O(x^{-3})\longrightarrow0.
+\]
+\item[第4题] 原和是 \(\varphi(t)=(1+t^2)^{-1/2}\) 在 \([0,1]\) 上的黎曼和，故极限为
+\[
+\int_0^1\frac{\dd t}{\sqrt{1+t^2}}
+=\bigl[\ln(t+\sqrt{1+t^2})\bigr]_0^1=\ln(1+\sqrt2).
+\]
+\item[第5题] （1）在 \(t=0\) 处，函数及导数连续分别给出 \(D=2,C=1\)。
+在 \(t=-r\) 处同理得
+\[
+-Ar^3+Br^2=r-2,\qquad 3Ar^2-2Br=-1 .
+\]
+解得 \(A=(r-4)/r^3\)，\(B=2(r-3)/r^2\)。
+
+（2）由各段求导及两个端点处导数连续，
+\[
+g'(t)=\begin{cases}
+1, & t\ge0,\\
+\dfrac{3(r-4)}{r^3}t^2+\dfrac{4(r-3)}{r^2}t+1, & -r<t<0,\\
+0, & t\le-r.
+\end{cases}
+\]
+\item[第6题] 作代换 \(u=x^2\)，则 \(x\,\dd x=\tfrac12\dd u\)。在三角形 \(0\le u\le t\le1\) 上换序积分，得
+\[
+\int_0^1\int_1^u\frac{\sin t}{t}\,\dd t\,\dd u
+=-\int_0^1\int_0^t\frac{\sin t}{t}\,\dd u\,\dd t
+=-\int_0^1\sin t\,\dd t=\cos 1-1.
+\]
+所以所求积分为 \(\tfrac12(1+\cos 1-1)=\tfrac12\cos 1\)。
+\item[第7题] 比值判别给出收敛半径 \(1\)。在 \(x=1\) 处为发散的调和级数尾项，在 \(x=-1\) 处由交错级数判别收敛，故收敛域为 \([-1,1)\)。
+当 \(0<|x|<1\) 时，
+\[
+\sum_{n=1}^\infty\frac{x^n}{n+1}=\frac1x\sum_{m=2}^\infty\frac{x^m}{m}
+=\frac{-\ln(1-x)-x}{x}.
+\]
+在 \(x=0\) 处和为 \(0\)，在 \(x=-1\) 处由交错调和级数的和得 \(\ln2-1\)。
+\item[第8题] 点 \((1,0)\) 对应 \(e^z=1\)，即 \(z=0\)。令 \(H=z\sin y+xe^z-1\)，则
+\(H_x=e^z,\ H_y=z\cos y,\ H_z=\sin y+xe^z\)。
+在 \((1,0,0)\) 处这三个值分别为 \(1,0,1\)，由隐函数定理得 \(f_x=-1,f_y=0\)，故 \(\dd z=-\dd x\)。
+\item[第9题] 第一类曲线积分与方向无关。在 \(OA\) 上 \(y=0\)，积分为 \(\int_0^1x\,\dd x=\tfrac12\)。
+在 \(AB\) 上 \(x=1\)，积分为 \(\int_0^1e^{2y}\,\dd y=(e^2-1)/2\)。
+在 \(BO\) 上取参数 \((x,x)\)，\(0\le x\le1\)，则 \(\dd s=\sqrt2\,\dd x\)。令 \(u=2x^2\)，该段积分为
+\(\sqrt2\int_0^1 xe^{2x^2}\,\dd x=\frac{\sqrt2}{4}\int_0^2e^u\,\dd u\)。
+相加得
+\[
+\frac{e^2}{2}+\frac{\sqrt2}{4}(e^2-1).
+\]
+\item[第10题] 由 Gauss 公式，通量为 \(\iiint_\Omega\operatorname{div}(x,y,z)\,\dd V=3\operatorname{Vol}(\Omega)\)。
+球坐标下 \(0\le\rho\le\sqrt2\)，\(0\le\varphi\le\pi/4\)，\(0\le\theta\le2\pi\)，故
+\[
+3\operatorname{Vol}(\Omega)
+=2\pi(1-\cos(\pi/4))(\sqrt2)^3=4\pi(\sqrt2-1).
+\]
+\item[第11题] （1）在 \((-1,1)\) 的任意紧子区间上，\(1-\theta\cos x\) 有严格正的下界，故可在积分号下求导。
+当 \(\theta\ne0\) 时，
+\[
+F'(\theta)=\frac1\theta\left(\pi-\int_0^\pi\frac{\dd x}{1-\theta\cos x}\right)
+=\frac{\pi}{\theta}\left(1-\frac1{\sqrt{1-\theta^2}}\right).
+\]
+其中标准积分由 \(u=\tan(x/2)\) 化成
+\(2\int_0^\infty[(1-\theta)+(1+\theta)u^2]^{-1}\dd u
+=\pi/\sqrt{1-\theta^2}\)。
+直接代入求导式得 \(F'(0)=-\int_0^\pi\cos x\,\dd x=0\)。
+
+（2）函数 \(\Phi(\theta)=\pi\ln\bigl((1+\sqrt{1-\theta^2})/2\bigr)\) 与 \(F\) 导数相同，且 \(\Phi(0)=F(0)=0\)，故 \(F=\Phi\)。
+代入 \(\theta=\sqrt3/2\) 得 \(\pi\ln(3/4)\)。
+\item[第12题] 对点列与极限点令 \(\Delta x=x_n-x_0,\ \Delta y=y_n-y_0\)。
+平方比较和 Cauchy 不等式给出
+\[
+d_1=\sqrt{|\Delta x|^2+|\Delta y|^2}\le|\Delta x|+|\Delta y|=d_2\le\sqrt2\,d_1 .
+\]
+故两个距离中任一个趋于 \(0\) 时，另一个也趋于 \(0\)。
+\item[第13题] 算术--几何平均不等式给出 \(a^x+a^{1-x}\ge2\sqrt a\)。令 \(h(x)=a^x+a^{1-x}\)，则 \(h''(x)=(\ln a)^2h(x)>0\)。由凸性，
+\[
+h(x)\le(1-x)h(0)+xh(1)=1+a .
+\]
+\item[第14题] （1）由 \(|f(x,y)|\le x^2+y^2\)，有 \(f(x,y)=o(\sqrt{x^2+y^2})\)，故 \(f\) 在原点可微，微分为 \(0\)。
+
+（2）在原点 \(f_x=f_y=0\)。对 \(q=x^2+y^2>0\)，有
+\[
+f_x=2x\cos(1/q)+\frac{2x}{q}\sin(1/q),\qquad
+f_y=2y\cos(1/q)+\frac{2y}{q}\sin(1/q).
+\]
+取 \(x_n=(\pi/2+2n\pi)^{-1/2}\)，则 \(f_x(x_n,0)=2/x_n\to+\infty\)。由对称性，\(f_y(0,x_n)=2/x_n\to+\infty\)。故两个偏导数在原点均不连续。
+\item[第15题] （1）存在 \(R>a\)，使 \(t\ge R\) 时 \(f'(t)>A/2\)。
+对 \(x>R\) 用 Lagrange 中值定理，有
+\(f(x)-f(R)=f'(\xi)(x-R)\ge(A/2)(x-R)\)，其中 \(\xi\in(R,x)\)，故 \(f(x)\to+\infty\)。
+
+（2）给定 \(\varepsilon>0\)，取 \(R>\max\{a,0\}\)，使 \(t\ge R\) 时 \(|f'(t)|<\varepsilon\)。
+对 \(x>R\) 再用中值定理，得
+\[
+\left|\frac{f(x)}x\right|\le\frac{|f(R)|}{x}+\varepsilon\frac{x-R}{x}.
+\]
+取上极限后再令 \(\varepsilon\to0^+\)，故 \(f(x)/x\to0\)。
+\end{description}
+\end{document}

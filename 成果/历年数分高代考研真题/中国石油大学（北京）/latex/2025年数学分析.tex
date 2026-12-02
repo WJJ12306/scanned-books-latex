@@ -1,0 +1,133 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+
+\begin{document}
+% 题面 S05/223。与第 03 批同卷，解析参照 S06/349–358 独立核算。
+\begin{center}
+{\Large\bfseries 中国石油大学（北京）\quad 2025 年\quad 数学分析}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[一、] 计算题。每题 \(10\) 分，共 \(60\) 分。
+\begin{enumerate}[label=\arabic*.]
+\item 设 \(x_n=\cos\frac{x}{2}\cos\frac{x}{2^2}\cdots\cos\frac{x}{2^n}\)，求 \(\displaystyle\lim_{x\to0}\lim_{n\to\infty}x_n\)。
+\item 求极限 \(\displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{n!}}n\)。
+\item 已知
+\[
+ f(x)=\begin{cases}
+ x^2\sin\dfrac{\pi}{x},&x>0,\\
+ A,&x=0,\\
+ ax^2+b,&x<0.
+ \end{cases}
+\]
+\(f(x)\) 在 \(x=0\) 处可导，求 \(A,a,b\)。
+\item \(a_1,a_2,\ldots,a_n\) 为正数，\(n>2\)，
+\[
+ f(x)=\left(\frac{a_1^x+a_2^x+\cdots+a_n^x}{n}\right)^{1/x},
+\]
+求 \(\displaystyle\lim_{x\to0^+}f(x)\)。
+\item 求不定积分 \(\displaystyle\int\frac1x\sqrt{\frac{x+2}{x-2}}\,\mathrm dx\)。
+\item 求 \(I=\displaystyle\int_C(x^2+2xy)\,\mathrm dy\)，\(C\) 表示逆时针方向上半椭圆 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)。
+\end{enumerate}
+
+\item[二、] （15 分）计算 \(f(x)=\arcsin x\) 的麦克劳林公式到 \(x^5\) 项。
+
+\item[三、] （15 分）求 \(f(x,y)=x^2-xy+y^2-2x+y\) 在全平面上的最大与最小值。
+
+\item[四、] （15 分）作极坐标变换，将二重积分
+\[
+ \iint_D f\bigl(\sqrt{x^2+y^2}\bigr)\,\mathrm dx\,\mathrm dy
+\]
+化为定积分，\(D=\{(x,y)\mid 0\le y\le x\le1\}\)。
+
+\item[五、] （15 分）叙述数列 \(\{x_n\}\) 收敛的柯西收敛原理，并利用它证明：若数列 \(\{b_n\}\) 有界，则
+\[
+ a_n=\frac{b_1}{1\cdot2}+\frac{b_2}{2\cdot3}+\cdots+\frac{b_n}{n(n+1)},
+ \qquad n\in\mathbb N^+,
+\]
+收敛。
+
+\item[六、] （15 分）设 \(a_n>0\) 且单调递减，证明 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 与 \(\displaystyle\sum_{n=1}^{\infty}2^n a_{2^n}\) 同敛散。
+
+\item[七、] （15 分）讨论积分 \(I(p)=\displaystyle\int_0^1 x^{p-1}(\ln x)^2\,\mathrm dx\) 在 \([p_0,+\infty)\) 上的一致收敛性，其中 \(p_0>0\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、]
+\begin{enumerate}[label=\arabic*.]
+\item 由二倍角公式，对充分靠近零的 \(x\ne0\)，
+\[
+ x_n=\frac{\sin x}{2^n\sin(x/2^n)}.
+\]
+先令 \(n\to\infty\) 得 \(\sin x/x\)，再令 \(x\to0\) 得 \(1\)。
+\item 由 \(\ln t\) 的单调性，
+\[
+ \int_1^n\ln t\,\mathrm dt\le \ln(n!)\le\int_1^n\ln t\,\mathrm dt+\ln n.
+\]
+而积分为 \(n\ln n-n+1\)，故 \(n^{-1}\ln(n!)-\ln n\to -1\)。取指数得所求为 \(e^{-1}\)。
+\item 可导蕴含连续，故 \(A=b=0\)。此时右差商为 \(x\sin(\pi/x)\)，左差商为 \(ax\)，两者均趋于零，因此 \(a\) 可为任意实数。
+\item 令 \(m(x)=n^{-1}\sum_{j=1}^n a_j^x\)。因 \(m(0)=1\)，有
+\[
+ \lim_{x\to0^+}\ln f(x)=(\ln m)'(0)=\frac1n\sum_{j=1}^n\ln a_j.
+\]
+故极限为 \((a_1a_2\cdots a_n)^{1/n}\)。
+\item 在 \(|x|>2\) 的两个开区间上，令 \(t=\sqrt{(x+2)/(x-2)}\)，则 \(x=2(t^2+1)/(t^2-1)\)。积分化为
+\[
+ -4\int\frac{t^2}{t^4-1}\,\mathrm dt
+ =-\ln\left|\frac{t-1}{t+1}\right|-2\arctan t+C.
+\]
+\item 记半轴长 \(a_0=|a|,\ b_0=|b|\)，以 \(x=a_0\cos t,\ y=b_0\sin t\)（\(0\le t\le\pi\)）参数化。积分成为
+\[
+ a_0^2b_0\int_0^\pi\cos^3t\,\mathrm dt+
+ 2a_0b_0^2\int_0^\pi\cos^2t\sin t\,\mathrm dt=\frac43a_0b_0^2.
+\]
+若 \(a,b\) 按通常约定为正半轴长，结果即 \(4ab^2/3\)。
+\end{enumerate}
+
+\item[二、] 由 \((\arcsin x)'=(1-x^2)^{-1/2}=1+x^2/2+3x^4/8+O(x^6)\)，从零到 \(x\) 积分，得到
+\[
+ \arcsin x=x+\frac{x^3}{6}+\frac{3x^5}{40}+O(x^7).
+\]
+
+\item[三、] 配方得 \(f(x,y)+1=(x-1-y/2)^2+3y^2/4\)。最小值 \(-1\) 在 \((1,0)\) 取得。沿 \(y=0\) 且 \(x\to+\infty\)，\(f(x,0)\to+\infty\)，故无最大值。
+
+\newpage
+\item[四、] 极坐标下 \(0\le\theta\le\pi/4\)，\(0\le r\le1/\cos\theta\)。换序后，\(0\le r\le1\) 的角度宽度为 \(\pi/4\)，\(1\le r\le\sqrt2\) 的角度宽度为 \(\pi/4-\arccos(1/r)\)，故原积分为
+\[
+ \frac{\pi}{4}\int_0^1 r f(r)\,\mathrm dr+
+ \int_1^{\sqrt2}r f(r)\bigl(\tfrac\pi4-\arccos(1/r)\bigr)\,\mathrm dr.
+\]
+
+\item[五、] 实数列收敛当且仅当任给 \(\varepsilon>0\)，存在 \(N\)，使 \(m,n\ge N\) 时 \(|x_m-x_n|<\varepsilon\)。取 \(M\) 使 \(|b_k|\le M\)。若 \(m>n\)，则
+\[
+ |a_m-a_n|\le M\sum_{k=n+1}^m\frac1{k(k+1)}
+ =M\left(\frac1{n+1}-\frac1{m+1}\right)\le\frac{M}{n+1}.
+\]
+由柯西准则知 \(\{a_n\}\) 收敛。
+
+\item[六、] 由单调性，对每个 \(k\ge0\)，
+\[
+ 2^ka_{2^{k+1}}\le\sum_{m=2^k}^{2^{k+1}-1}a_m\le 2^ka_{2^k}.
+\]
+右端是压缩级数的一项，左端是压缩级数下一项的一半。从 \(k=0\) 起分块求和，有限个首项不影响敛散，由比较判别法即得结论。
+
+\item[七、] 当 \(p\ge p_0>0,\ 0<x\le1\) 时，
+\[
+ 0\le x^{p-1}(\ln x)^2\le x^{p_0-1}(\ln x)^2.
+\]
+作代换 \(x=e^{-t}\)，右侧的积分为 \(\int_0^\infty t^2e^{-p_0t}\,\mathrm dt\)，有限。故积分在 \([p_0,+\infty)\) 上一致收敛。
+\end{description}
+\end{document}
+

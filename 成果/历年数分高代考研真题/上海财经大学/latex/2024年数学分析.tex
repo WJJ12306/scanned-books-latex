@@ -1,0 +1,240 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=5.4em,labelsep=.6em}
+
+
+
+\begin{document}
+
+% S06 题面及答案物理页 565–578。题面对照 S01/50–51。
+
+\begin{center}
+
+{\Large\bfseries 上海财经大学\quad 2024 年\quad 数学分析}
+
+\end{center}
+
+\section*{试题}
+\subsection*{一、解答题}
+
+\begin{description}
+
+\item[1.] 计算
+\(\lim_{x \rightarrow +\infty} (x^{2/x} - 1)^{\frac{2}{\ln x}}.\)
+
+\item[2.] 计算
+\(\lim_{n \rightarrow \infty} \int_0^1 \frac{(2n-1)x^{n-1}}{1+2^x} \, dx.\)
+
+\item[3.] 设
+
+\[
+f(x) = \begin{cases} \sin \frac{x}{2}, & x > 0, \\ x \arctan x, & x \leq 0. \end{cases}
+\]
+
+求
+
+\[
+\int_0^{\pi+1} f(x-1) \, dx.
+\]
+
+\item[4.] 解答如下问题：
+
+(1) 计算
+
+\[
+f(x) = \frac{1}{1-x-x^2}
+\]
+
+在  \(x=0\)  处的幕级数展开式。
+
+(2) 设
+
+\[
+a_0 = a_1 = 1, \quad a_n = a_{n-2} + a_{n-1} \quad (n \geq 2),
+\]
+
+求幕级数
+
+\[
+\sum_{n=0}^{\infty} a_n x^n
+\]
+
+的和函数。
+
+\item[5.] 求一曲线旋转得到的旋转体的体积。
+
+\item[6.] 求曲线积分
+
+\[
+\int_L y^3 dx + |3x^2 - y| dy,
+\]
+
+其中
+
+\[
+L : x^2 + y^2 = 4,
+\]
+
+取逆时针方向。
+
+\item[7.] 求曲面积分
+
+\[
+\iint_{\Sigma} (y^2 - z^2) \, dy \, dz + (z^2 - x^2) \, dz \, dx + (x^2 - y^2) \, dx \, dy.
+\]
+
+其中  \(\Sigma\)  为上半椭球面
+
+\[
+\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1, \quad z \geq 0, \quad a, b, c > 0,
+\]
+
+方向取上侧。
+
+\item[8.] 已知
+
+\[
+\left(\frac{\partial f}{\partial x}\right)^2 + \left(\frac{\partial f}{\partial y}\right)^2 = 4,
+\]
+
+作变换
+
+\[
+x = uv, \quad y = \frac{1}{2}(u^2 - v^2)
+\]
+
+使得  \(f(x, y)\)  变为  \(g(u, v)\) 。
+
+(1) 若
+
+\[
+a\left(\frac{\partial g}{\partial u}\right)^2 + b\left(\frac{\partial g}{\partial v}\right)^2 = u^2 + v^2,
+\]
+
+求  \(a, b\) 。
+
+(2) 对 (1) 式求出的  \(a, b\) , 利用极坐标变换
+
+\[
+u = r \cos \theta, \quad v = r \sin \theta
+\]
+
+将  \(g\)  转化为  \(r, \theta\)  的表达式。
+
+\end{description}
+
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 讨论
+
+\[
+\int_0^1 \frac{\sin^2 x}{x^p(x^p + \sin x)} dx
+\]
+
+在  \(p\)  取什么范围时收敛。
+
+\item[2.] 解答如下问题：
+
+(1) 设  \(u_n(x)\)  是  \([a, b]\)  上的单调递增函数，且
+
+\[
+\sum_{n=1}^{\infty} u_n(a), \quad \sum_{n=1}^{\infty} u_n(b)
+\]
+
+绝对收敛。问
+
+\[
+\sum_{n=1}^{\infty} u_n(x)
+\]
+
+在  \([a, b]\)  上是否绝对收敛？是否一致收敛？
+
+(2) 设  \(u_n(x)\)  是  \([a, b]\)  上的单调递增函数，且
+
+\[
+\sum_{n=1}^{\infty} u_n(a), \quad \sum_{n=1}^{\infty} u_n(b)
+\]
+
+收敛。问
+
+\[
+\sum_{n=1}^{\infty} u_n(x)
+\]
+
+在  \([a, b]\)  上是否一致收敛？
+
+\item[3.] 设函数  \(f(x)\)  在  \([0, 1]\)  上二阶可导，且
+
+\[
+f(0) = f(1) = 0, \quad \min_{0 \leq x \leq 1} f(x) = -1.
+\]
+
+证明：
+
+\[
+f''(\xi)\geq8\quad\text{对某个 }\xi\in(0,1).
+\]
+
+\item[4.] 设  \(f(x)\)  在  \([0, 1]\)  上恒正连续,  \(m, M\)  是  \(f(x)\)  在此区间上的最小值和最大值。证明:
+
+\[
+1 \leq \int_0^1 \frac{1}{f(x)} \, dx \int_0^1 f(x) \, dx \leq \frac{(m+M)^2}{4Mm}.
+\]
+
+\item[5.] 设 \(f\) 定义在 \([a,b]\) 上。对每个 \(x\in[a,b]\)，存在 \(L_x>0\)、\(\delta_x>0\)，使得当 \(u,v\in(x-\delta_x,x+\delta_x)\cap[a,b]\) 时，有 \(|f(u)-f(v)|\le L_x|u-v|\)。证明存在 \(L>0\)，使任意 \(u,v\in[a,b]\) 均有 \(|f(u)-f(v)|\le L|u-v|\)。
+\item[6.] 证明
+
+\[
+\int_1^{+\infty} \frac{\cos(xt)}{1+x^2} dx
+\]
+
+在  \((-\infty, +\infty)\)  上一致收敛，并证明
+
+\[
+\lim_{t \rightarrow +\infty} \int_1^{+\infty} \frac{\cos(xt)}{1+x^2} dx = 0.
+\]
+
+\end{description}
+
+\clearpage
+
+\section*{参考答案}
+据 S06 原附解析整理。
+\subsection*{一、解答题}
+\begin{description}
+\item[1.] \(x^{2/x}-1\sim 2\ln x/x\)。原式的对数为 \(\frac{2}{\ln x}(-\ln x+\ln(2\ln x)+o(1))\to-2\)，故原极限为 \(e^{-2}\)。
+\item[2.] 令 \(t=x^n\)，原式变成 \((2-1/n)\int_0^1(1+2^{t^{1/n}})^{-1}\,\mathrm dt\)。对 \(t>0\)，\(t^{1/n}\to1\)，且被积函数一致有界，故极限为 \(2/3\)。
+\item[3.] 置 \(t=x-1\)，积分分成 \(\int_{-1}^0 t\arctan t\,\mathrm dt+\int_0^\pi\sin(t/2)\,\mathrm dt\)。第一项用偶性和分部积分得 \(\pi/4-1/2\)，第二项为 \(2\)，故和为 \(3/2+\pi/4\)。
+\item[4.] （1）设 \(\alpha=(1+\sqrt5)/2,\ \beta=(1-\sqrt5)/2\)。部分分式分解并展开为
+\[
+\frac1{1-x-x^2}=\sum_{n=0}^\infty\frac{\alpha^{n+1}-\beta^{n+1}}{\sqrt5}x^n,
+\qquad |x|<1/\alpha .
+\]
+\par （2）递推式与初值给出的系数恰与（1）相同，因此和函数为 \(1/(1-x-x^2)\)，收敛域为 \((-1/\alpha,1/\alpha)\)。两端的通项都不趋零。
+\item[5.] 缺失。
+\item[6.] 反射 \(x\mapsto-x\) 保持 \(|3x^2-y|\,\mathrm dy\) 并反转圆周方向，所以该项积分为零。设 \(D=\{x^2+y^2\le4\}\)，由 Green 公式，另一项积分为 \(-3\iint_D y^2\,\mathrm dx\,\mathrm dy=-12\pi\)。
+\item[7.] 向量场 \((y^2-z^2,z^2-x^2,x^2-y^2)\) 散度为零。以上半椭球和底盘为封闭曲面，底盘外法向朝下，故上半椭球通量为
+\[
+\iint_{x^2/a^2+y^2/b^2\le1}(x^2-y^2)\,\mathrm dx\,\mathrm dy
+=\frac{\pi ab}{4}(a^2-b^2).
+\]
+\item[8.] （1）链式法则给出 \(g_u=vf_x+uf_y,\ g_v=uf_x-vf_y\)，故 \(g_u^2+g_v^2=(u^2+v^2)(f_x^2+f_y^2)=4(u^2+v^2)\)，取 \(a=b=1/4\)。这是一切满足条件的 \(f\) 共有的系数。例如取 \(f(x,y)=2x\) 并分别取 \(v=0,u=0\)，即可确定两系数。
+\par （2）令 \(h(r,\theta)=g(r\cos\theta,r\sin\theta)\)，则 \(r>0\) 时 \(h_r^2+r^{-2}h_\theta^2=4r^2\)。若问代换后函数本身，则 \(h=f(\frac12r^2\sin 2\theta,\frac12r^2\cos2\theta)\)，原条件未指定唯一解。
+\end{description}
+
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 只需考察 \(0^+\)。当 \(p<1\) 时，\(\sin x\sim x\) 且 \(x=o(x^p)\)，被积式与 \(x^{2-2p}\) 等价；\(p=1\) 时趋于 \(1/2\)。当 \(p>1\) 时，它与 \(x^{1-p}\) 等价，须 \(p<2\)。故收敛当且仅当 \(p<2\)。
+\item[2.] （1）由 \(u_n(a)\le u_n(x)\le u_n(b)\)，\(|u_n(x)|\le |u_n(a)|+|u_n(b)|\)，故绝对且一致收敛。
+\par （2）对任意有限尾段，\(\sum_{n=N}^M u_n(x)\) 介于端点处两尾段和之间，故其绝对值不超过端点尾段绝对值的最大值。端点级数均收敛，由一致 Cauchy 准则得一致收敛。
+\item[3.] 令 \(c\in(0,1)\) 为最小点。函数 \(g(x)=f(x)+x(1-x)/(c(1-c))\) 在 \(0,c,1\) 三处为零，两次应用 Rolle 定理可取 \(\xi\in(0,1)\) 使 \(g''(\xi)=0\)。故 \(f''(\xi)=2/[c(1-c)]\ge8\)。
+\item[4.] 左不等式由 Cauchy--Schwarz 不等式得到。对 \(m\le f\le M\)，有 \(f+mM/f\le m+M\)。记 \(A=\int_0^1f\)，\(B=\int_0^1 f^{-1}\)，则 \(A+mMB\le m+M\)，而 \(4mMAB\le(A+mMB)^2\)，即得右不等式。
+\item[5.] 取这些相对邻域构成的开覆盖的有限子覆盖，设其 Lebesgue 数为 \(\lambda>0\)，各局部常数的最大值为 \(L\)。将 \([u,v]\)（\(u<v\)）分成长度小于 \(\lambda\) 的小区间，每一段在一个覆盖集内。对各段的估计相加，得到 \(|f(u)-f(v)|\le L(v-u)\)。
+\item[6.] \(|\cos xt|/(1+x^2)\le1/(1+x^2)\)，由比较准则对所有 \(t\) 一致收敛。对 \(t>0\)，以 \(\sin(xt)/t\) 为 \(\cos(xt)\) 的原函数作分部积分。边界项及剩余积分均为 \(O(1/t)\)，因为 \((1+x^2)^{-1}\) 在 \([1,\infty)\) 的导数绝对可积。故 \(t\to+\infty\) 时积分趋于零。
+\end{description}
+\end{document}

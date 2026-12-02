@@ -1,0 +1,163 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=5.4em,labelsep=.6em}
+
+
+
+\begin{document}
+
+% S06 题面及答案物理页 663–672。据原页校订。
+
+\begin{center}
+
+{\Large\bfseries 天津大学\quad 2026 年\quad 数学分析}
+
+\end{center}
+
+\section*{试题}
+
+\begin{description}
+
+\item[第1题] 设  \(f\)  是  \(\mathbb{R}^2\)  上的连续函数，且  \(f\)  在原点沿任意方向的方向导数存在。问： \(f\)  在原点是否一定可微？若可微，给出证明；若不可微，给出反例。
+
+\item[第2题] 证明：
+\[
+f(x) = \sin \frac{1}{x^2}
+\]
+在  \((0, 1]\)  上非一致连续，在  \([1, +\infty)\)  上一致连续。
+
+\item[第3题] 已知函数
+\[
+f(x) = \begin{cases} A, & 0 \leq x \leq \pi, \\ -A, & -\pi \leq x < 0, \end{cases} \quad A \neq 0.
+\]
+求该函数在区间  \([-\pi, \pi]\)  的 Fourier 级数，并证明
+\[
+\sum_{n=1}^{\infty} \frac{1}{(2n-1)^2} = \frac{\pi^2}{8}.
+\]
+
+\item[第4题] 设函数  \(f(x)\)  在  \([0, +\infty)\)  的任何有限闭区间上可积，令
+\[
+L(s) = \int_0^{+\infty} e^{-sx} f(x) \, dx.
+\]
+已知  \(L(s_0)\)  收敛，证明： \(L(s)\)  在  \(s \geq s_0 > 0\)  时收敛。
+
+\item[第5题] 设  \(f(x) \in C[0, 1]\) ，且
+\[
+\int_0^1 f(x) e^{nx} \, dx = 0
+\]
+对所有  \(n = 0, 1, 2, \dots\)  成立。证明：
+\[
+f(x) \equiv 0.
+\]
+
+\item[第6题] 设
+\[
+\mathbf{F} = (F^1, F^2, \dots, F^n) : \mathbb{R}^n \rightarrow \mathbb{R}^n
+\]
+在原点可微，且  \(\mathbf{F}(0) = 0\) 。已知
+\[
+\sum_{i,j=1}^n \left( \frac{\partial F^i(0)}{\partial x_j} \right)^2 < 1.
+\]
+证明：存在  \(\delta > 0\) ，当  \(|\mathbf{x}| \leq \delta\)  时，有
+\[
+|\mathbf{F}(\mathbf{x})| \leq \delta.
+\]
+
+\item[第7题] 设函数  \(f, g: \mathbb{R} \rightarrow \mathbb{R}\)  连续可微，且
+\[
+f(0) = 0, \quad f'(0) \neq 0.
+\]
+考虑方程
+\[
+f(x) = tg(x).
+\]
+(1) 证明：存在  \(\delta > 0\) ，使得方程在  \(t \in (-\delta, \delta)\)  时存在满足  \(x(0) = 0\)  的唯一局部解  \(x = x(t)\) ；
+(2) 求  \(x(t)\)  在  \(t = 0\)  处的一阶 Taylor 展开式。
+
+\item[第8题] 设  \(B\)  是  \(\mathbb{R}^3\)  中的单位开球，函数
+\[
+u \in C^2(B) \cap C(\overline{B})
+\]
+满足：
+
+- (i)  \(u\)  是  \(B\)  上的非零函数；
+- (ii)  \(u|_{\partial B} = 0\) ；
+- (iii) 存在  \(\lambda \in \mathbb{R}\) ，使得在  \(B\)  上有
+\[
+\Delta u = \lambda u.
+\]
+(1) 证明：
+\[
+\int_B |\nabla u|^2 \, dx \, dy \, dz + \lambda \int_B u^2 \, dx \, dy \, dz = 0.
+\]
+(2) 证明： \(\lambda < 0\) 。
+
+\item[第9题] 设  \(\{b_n\}\)  是严格单调递增趋于  \(+\infty\)  的数列，且
+\[
+\lim_{n \rightarrow \infty} \frac{a_n - a_{n-1}}{b_n - b_{n-1}} = A, \quad A \in \mathbb{R}.
+\]
+(1) 证明：
+\[
+\lim_{n \rightarrow \infty} \frac{a_n}{b_n} = A.
+\]
+(2) 计算
+\[
+\lim_{n \rightarrow \infty} \frac{1^k + 2^k + \cdots + n^k}{n^{k+1}},
+\]
+其中  \(k\)  为正整数。
+
+\item[第10题] 证明：自然常数  \(e\)  是无理数。
+
+\end{description}
+
+\clearpage
+
+\section*{参考答案}
+据 S06 原附解析核算整理。第 8 题在题设的边界正则性下用截断证明能量恒等式。
+\begin{description}
+\item[第1题] 取 \(f(x,y)=xy^2/(x^2+y^2)\)（\((x,y)\ne(0,0)\)），并置 \(f(0,0)=0\)。由 \(|f(x,y)|\le |x|\) 知在原点连续。对任意方向 \(v\)，有 \(f(tv)=tf(v)\)，故方向导数存在。两坐标方向的导数是零，若可微，线性主部只能为零。但沿 \(x=y=t\)，\(f(t,t)=t/2\)，不能满足可微所需的余项估计。
+\item[第2题] 取 \(x_n=(2\pi n+\pi/2)^{-1/2}\)、\(y_n=(2\pi n+3\pi/2)^{-1/2}\)。两者距离趋零，函数值分别为 \(1,-1\)，故在 \((0,1]\) 上不一致连续。对 \(x\ge1\)，有 \(|f'(x)|\le2/x^3\le2\)，所以在 \([1,+\infty)\) 上一致连续。
+\item[第3题] 常数与余弦系数为零。正弦系数为 \(b_n=2A(1-(-1)^n)/(\pi n)\)。因此 Fourier 级数为
+\[
+\frac{4A}{\pi}\sum_{k=1}^{\infty}\frac{\sin((2k-1)x)}{2k-1}.
+\]
+它在连续点等于 \(f(x)\)，在跳跃点取左右极限的平均 \(0\)。Parseval 等式给出 \(\sum_{n\ge1}b_n^2=(1/\pi)\int_{-\pi}^{\pi}f^2=2A^2\)。代入系数并约去 \(A^2\)，得所证级数和为 \(\pi^2/8\)。
+\item[第4题] 令 \(F(t)=\int_0^t e^{-s_0x}f(x)\,\mathrm dx\)，由 \(L(s_0)\) 收敛知 \(F\) 有界。当 \(s>s_0\) 时记 \(a=s-s_0>0\)。分部积分给出
+\[
+\int_0^T e^{-sx}f(x)\,\mathrm dx=e^{-aT}F(T)+a\int_0^T e^{-ax}F(x)\,\mathrm dx.
+\]
+右端第一项趋零，第二项绝对收敛，故 \(L(s)\) 收敛。\(s=s_0\) 为已知情形。
+\item[第5题] 令 \(t=e^x\)，并设 \(h(t)=f(\ln t)/t\)（\(1\le t\le e\)）。题设给出 \(\int_1^e h(t)t^n\,\mathrm dt=0\) 对所有非负整数 \(n\) 成立。因此 \(h\) 与任意多项式的乘积积分为零。由 Weierstrass 逼近定理，取多项式一致逼近 \(h\)，得 \(\int_1^e h^2=0\)。因 \(h\) 连续，必恒为零，故 \(f\equiv0\)。
+\item[第6题] 设 \(A=D\mathbf F(0)\)，其算子范数不超过 Frobenius 范数 \(q=(\sum_{i,j}A_{ij}^2)^{1/2}<1\)。由可微性 \(\mathbf F(x)=Ax+o(|x|)\)。取充分小的 \(\delta>0\)，对 \(0<|x|\le\delta\) 有 \(|\mathbf F(x)-Ax|\le(1-q)|x|/2\)。因此 \(|\mathbf F(x)|\le(1+q)|x|/2\le\delta\)。原点也满足所求。
+\item[第7题] （1）令 \(H(t,x)=f(x)-tg(x)\)。有 \(H(0,0)=0\)、\(H_x(0,0)=f'(0)\ne0\)，由隐函数定理，存在满足 \(x(0)=0\) 的唯一 \(C^1\) 局部解 \(x=x(t)\)。
+\par （2）将 \(H(t,x(t))=0\) 在 \(t=0\) 求导，得 \(x'(0)=g(0)/f'(0)\)，故 \(x(t)=[g(0)/f'(0)]t+o(t)\)。
+\item[第8题] （1）令 \(M=\|\Delta u\|_\infty<\infty\)，取 \(C>M/6\)。函数 \(\pm u-C(1-|x|^2)\) 的 Laplace 算子非负，且在球面为零。由最大值原理，
+\(|u(x)|\le C(1-|x|^2)\)。
+\par 取光滑截断 \(\chi_\varepsilon\)，在距边界至少 \(2\varepsilon\) 处为 \(1\)，距边界不足 \(\varepsilon\) 处为 \(0\)，且 \(|\nabla\chi_\varepsilon|\le C_1/\varepsilon\)。由上式和边界层的体积估计，有
+\(E_\varepsilon=\int_B u^2|\nabla\chi_\varepsilon|^2=O(\varepsilon)\)。
+对方程乘 \(u\chi_\varepsilon^2\) 并在球内分部积分，得
+\[
+A_\varepsilon+\lambda\int_B u^2\chi_\varepsilon^2
+=-2\int_B\chi_\varepsilon u\nabla u\cdot\nabla\chi_\varepsilon,
+\qquad A_\varepsilon=\int_B\chi_\varepsilon^2|\nabla u|^2 .
+\]
+右端绝对值不超过 \(2\sqrt{A_\varepsilon E_\varepsilon}\)。用 \(2\sqrt{AE}\le A/2+2E\) 得 \(A_\varepsilon\) 一致有界。由 Fatou 引理，\(\int_B|\nabla u|^2<\infty\)。再应用控制收敛且右端趋零，得到所证恒等式。
+\par （2）若 \(\int_B|\nabla u|^2=0\)，由球内连续性得 \(\nabla u\equiv0\)，结合边界值推出 \(u\equiv0\)，矛盾。因 \(u\) 非零，恒等式给出 \(\lambda=-\int_B|\nabla u|^2/\int_B u^2<0\)。
+\item[第9题] （1）对充分大的 \(n\)，
+\[
+|a_n-a_{n-1}-A(b_n-b_{n-1})|\le\varepsilon(b_n-b_{n-1}).
+\]
+从固定的 \(N+1\) 累加到 \(n\)，得 \(|a_n-A b_n|\le |a_N-A b_N|+\varepsilon(b_n-b_N)\)。除以 \(b_n\) 并令 \(n\to\infty\)，再令 \(\varepsilon\downarrow0\)，即得结论。
+\par （2）取分子为幂和 \(a_n=\sum_{j=1}^n j^k\)，分母 \(b_n=n^{k+1}\)。差分比 \(n^k/[n^{k+1}-(n-1)^{k+1}]\to1/(k+1)\)，故原极限为 \(1/(k+1)\)。
+\item[第10题] 假设 \(e=p/q\)，\(q\) 为正整数。展开 \(e=\sum_{k=0}^\infty1/k!\) 后乘 \(q!\)，左边与前 \(q+1\) 项之和为整数，所以尾和也应为整数。但尾和严格为正，且
+\[
+0<\sum_{r=1}^\infty\frac{q!}{(q+r)!}<\sum_{r=1}^\infty(q+1)^{-r}=\frac1q\le1,
+\]
+矛盾。
+\end{description}
+\end{document}

@@ -1,0 +1,197 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=5.4em,labelsep=.6em}
+
+
+
+\begin{document}
+
+% S06 题面及答案物理页 579–588。题面对照 S05/154–155。
+
+\begin{center}
+
+{\Large\bfseries 上海财经大学\quad 2025 年\quad 数学分析}
+
+\end{center}
+
+\section*{试题}
+\subsection*{一、计算题}
+
+\begin{description}
+
+\item[1.] （14 分） 计算
+
+\[
+\lim_{n \rightarrow \infty} (n+1)! \left( e - 1 - \frac{1}{1!} - \frac{1}{2!} - \cdots - \frac{1}{n!} \right).
+\]
+
+\item[2.] （14 分） 计算
+
+\[
+\lim_{n \rightarrow \infty} n \left( \frac{\sin \frac{\pi}{n}}{n^2+1} + \frac{\sin \frac{2\pi}{n}}{n^2+2} + \cdots + \frac{\sin \frac{n\pi}{n}}{n^2+n} \right).
+\]
+
+\item[3.] （14 分） 求
+
+\[
+\sum_{n=1}^{\infty} n(n+1)x^n
+\]
+
+的和函数。
+
+\item[4.] （14 分） 计算
+
+\[
+\iint_D \sqrt{\frac{1-x^2-y^2}{1+x^2+y^2}} dx dy,
+\]
+
+其中  \(D = \{(x, y) \mid x^2 + y^2 \leq 1\}\)  在第一象限的部分。
+
+\item[5.] （14 分） 计算
+
+\[
+\int_L (xy + yz) ds,
+\]
+
+其中  \(L\)  是球面
+
+\[
+x^2 + y^2 + z^2 = 1
+\]
+
+与平面
+
+\[
+x + y + z = 0
+\]
+
+的交线.
+
+\end{description}
+
+\subsection*{二、解答与证明}
+\begin{description}
+\item[6.] （10 分） 已知
+
+\[
+\lim_{n \rightarrow \infty} (a_{n+2} - a_n) = a.
+\]
+
+问
+
+\[
+\lim_{n \rightarrow \infty} \frac{a_n}{n}
+\]
+
+是否存在? 若存在, 请给出证明以及它的值.
+
+\item[7.] （10 分） 设  \(f(x)\)  在  \([0,3]\)  上可导，
+
+\[
+f(0) + f(1) + f(2) = 3, \quad f(3) = 1.
+\]
+
+求证：存在  \(\xi \in (0,3)\) ，使得
+
+\[
+f'(\xi) = 0.
+\]
+
+\item[8.] （10 分） 函数列  \(\{f_n(x)\}\)  在  \([a, b]\)  上连续，在  \((a, b)\)  上一致收敛。证明： \(\{f_n(x)\}\)  在点  \(a\)  和  \(b\)  处收敛，并说明极限函数在区间  \([a, b]\)  上连续。
+
+\item[9.] （10 分） 已知
+
+\[
+\sum_{n=1}^{\infty} n a_n
+\]
+
+收敛，判断
+
+\[
+\sum_{n=1}^{\infty} (n + 100) a_n
+\]
+
+的敛散性。
+
+\item[10.] （10 分） 设  \(f(x)\)  在  \([0, 1]\)  上连续且单调递增， \(g(x)\)  在  \([0, 1]\)  上连续且单调递减。证明：
+
+\[
+\int_0^1 f(x)g(x) \, dx \leq \int_0^1 f(x) \, dx \int_0^1 g(x) \, dx.
+\]
+
+\item[11.] （10 分） 设
+
+\[
+f(x, y) = \begin{cases} (x^2 + y^2) \sin \frac{1}{x^2 + y^2}, & (x, y) \neq (0, 0), \\ 0, & (x, y) = (0, 0). \end{cases}
+\]
+
+判断  \(f(x, y)\)  在  \((0, 0)\)  处是否可微，偏导数是否连续。
+
+\item[12.] （10 分） 设  \(\Sigma\)  是单位球面
+
+\[
+x^2 + y^2 + z^2 = 1,
+\]
+
+\(f\)  是一个连续函数。证明：
+
+\[
+\iint_{\Sigma} f(x + y + z) \, dS = 2\pi \int_{-1}^1 f(\sqrt{3}u) \, du.
+\]
+
+\item[13.] （10 分） 计算
+
+\[
+f(x, y, z) = \ln x + 2 \ln y + 4 \ln z
+\]
+
+在
+
+\[
+x^2 + y^2 + z^2 = 7R^2, \quad x, y, z > 0, \quad R > 0
+\]
+
+下的最大值，并证明对任意的正数  \(a, b, c\) ，都有
+
+\[
+ab^2 c^4 \leq 1024 \left( \frac{a + b + c}{7} \right)^7.
+\]
+
+\end{description}
+
+\clearpage
+
+\section*{参考答案}
+据 S06 原附解析核算整理。
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 将 \(e\) 展开为阶乘倒数之和。乘以 \((n+1)!\) 后，首个剩余项为 \(1\)，其余项之和至多为 \(\sum_{k=1}^{\infty}(n+2)^{-k}=1/(n+1)\)。故极限为 \(1\)。
+\item[2.] \(n/(n^2+k)=n^{-1}(1+k/n^2)^{-1}\)。对 \(1\le k\le n\)，括号内的倒数与 \(1\) 的差的绝对值至多为 \(1/n\)，故总误差趋零。余下 Riemann 和的极限为 \(\int_0^1\sin(\pi t)\,\mathrm dt=2/\pi\)。
+\item[3.] 对 \(|x|<1\)，将 \(\sum_{n\ge0}x^{n+1}=x/(1-x)\) 逐项求导两次再乘 \(x\)，得到 \(\sum_{n=1}^\infty n(n+1)x^n=2x/(1-x)^3\)。在 \(|x|\ge1\) 处通项不趋零。
+\item[4.] 极坐标下令 \(u=r^2\)，原积分为
+\[
+\frac{\pi}{4}\int_0^1\sqrt{\frac{1-u}{1+u}}\,\mathrm du
+=\frac{\pi}{4}\int_0^1\frac{1-u}{\sqrt{1-u^2}}\,\mathrm du
+=\frac{\pi}{4}\left(\frac{\pi}{2}-1\right).
+\]
+\item[5.] 在交线上 \(xy+yz=y(x+z)=-y^2\)。交线是平面 \(x+y+z=0\) 内的单位圆。将 \(y\) 轴单位向量投影到该平面，投影长度为 \(\sqrt{2/3}\)，若以投影方向为角度起点，则 \(y=\sqrt{2/3}\cos t\)、\(\mathrm ds=\mathrm dt\)。原积分为 \(-\frac23\int_0^{2\pi}\cos^2t\,\mathrm dt=-2\pi/3\)。
+\end{description}
+
+\subsection*{二、解答与证明}
+\begin{description}
+\item[6.] 偶数项有 \(a_{2m}=a_2+\sum_{j=1}^{m-1}(a_{2j+2}-a_{2j})\)，差分趋于 \(a\)，由 Cesàro 平均得 \(a_{2m}/(2m)\to a/2\)。奇数项相同处理也趋于 \(a/2\)，故总极限为 \(a/2\)。
+\item[7.] \(f(0),f(1),f(2)\) 的平均值为 \(1\)，因此其中至少有一个不超过 \(1\)、至少有一个不低于 \(1\)。连续性给出 \(c\in[0,2]\) 使 \(f(c)=1=f(3)\)。在 \([c,3]\) 上用 Rolle 定理，得内部点 \(\xi\) 满足 \(f'(\xi)=0\)。
+\item[8.] 一致收敛使 \(\{f_n\}\) 在 \((a,b)\) 上一致 Cauchy。对于充分大的 \(m,n\)，其差 \(f_m-f_n\) 在内部处处小于给定误差。向两端点取极限，由每个差函数连续可将相同上界延伸到端点。因此在 \([a,b]\) 上也一致 Cauchy，特别是端点收敛，且一致极限连续。
+\item[9.] \(\sum na_n\) 收敛，故由 Abel 判别法，乘以单调趋零的 \(1/n\) 后所得的 \(\sum a_n\) 收敛。于是 \(\sum(n+100)a_n=\sum na_n+100\sum a_n\) 收敛。
+\item[10.] 增减性给出 \((f(x)-f(y))(g(x)-g(y))\le0\)。在单位正方形上积分，左端等于 \(2\int_0^1fg-2(\int_0^1 f)(\int_0^1g)\)，所求不等式随即成立。
+\item[11.] 由 \(|f(x,y)|\le x^2+y^2\) 得 \(f\) 在原点可微，微分为零。沿 \(y=0\)、\(x\ne0\)，有 \(f_x(x,0)=2x\sin(1/x^2)-2x^{-1}\cos(1/x^2)\)。取 \(x=(2\pi n)^{-1/2}\)，该式不趋于 \(0=f_x(0,0)\)。交换 \(x,y\) 可得另一偏导也不连续。
+\item[12.] 将单位球的极轴取作 \((1,1,1)/\sqrt3\)，则 \(x+y+z=\sqrt3\cos\theta\)，面积元为 \(\sin\theta\,\mathrm d\theta\,\mathrm d\varphi\)。积分化为 \(2\pi\int_0^\pi f(\sqrt3\cos\theta)\sin\theta\,\mathrm d\theta\)，令 \(u=\cos\theta\) 即得结论。
+\item[13.] 对七个正数 \(x^2,y^2/2,y^2/2,z^2/4,z^2/4,z^2/4,z^2/4\) 用算术平均与几何平均不等式。其算术平均为 \(R^2\)，故 \(xy^2z^4\le32R^7\)，等号当且仅当 \(x=R,\ y=\sqrt2R,\ z=2R\)。因此最大值为 \(\ln(32R^7)\)。
+\par 同样对 \(a,b/2,b/2,c/4,c/4,c/4,c/4\) 用该不等式，得 \(ab^2c^4/1024\le((a+b+c)/7)^7\)，等号当且仅当 \(a=b/2=c/4\)。
+\end{description}
+\end{document}

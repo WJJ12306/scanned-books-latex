@@ -1,0 +1,171 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3.5em,labelsep=.5em}
+
+\begin{document}
+% 题面 H04/19–20，对照 H13/110–111。参考答案 H13/169–174。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 2004 年\quad 高等代数}
+\par 硕士研究生入学考试，科目代码 463。
+\par 答案必须写在答题纸上，写在试题上无效。
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[一、] （16 分，每小题 8 分）计算下列行列式的值：
+\[
+\text{（1）}\quad
+\begin{vmatrix}
+-2&5&-1&3\\1&-9&13&7\\3&-1&5&-5\\2&8&-7&-10
+\end{vmatrix},
+\qquad
+\text{（2）}\quad
+\begin{vmatrix}
+0&1&1&\cdots&1\\
+1&a_1&0&\cdots&0\\
+1&0&a_2&\cdots&0\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+1&0&0&\cdots&a_n
+\end{vmatrix},
+\]
+其中 \(a_1,a_2,\ldots,a_n\) 都不为 \(0\)。
+
+\item[二、] （12 分）\(\lambda\) 取何值时，线性方程组
+\[
+\begin{cases}
+\lambda x_1+x_2+x_3=1,\\
+x_1+\lambda x_2+x_3=\lambda,\\
+x_1+x_2+\lambda x_3=\lambda^2
+\end{cases}
+\]
+有唯一解、无解、无穷多解？说明理由。
+
+\item[三、] （12 分）设 \(A\) 为任一 \(n\) 阶方阵，证明
+\[
+\det\begin{pmatrix}A&A^2\\ A^2&A^3\end{pmatrix}=0.
+\]
+
+\item[四、] （18 分，每小题 9 分）
+\par （1）令 \(\alpha=(a_1,a_2,\ldots,a_n)^T\)，\(\beta=(b_1,b_2,\ldots,b_n)^T\)，求方阵 \(A=\alpha\beta^T\) 的特征多项式及特征值。
+\par （2）设 \(\omega=(\omega_1,\omega_2,\ldots,\omega_n)^T\) 为 \(n\) 维实单位向量，证明 \(H=I-2\omega\omega^T\) 为实对称正交阵，并求 \(H\) 的所有特征值。
+
+\item[五、] （12 分）证明如果 \(A\) 为一个反对称（\(A^T=-A\)）实矩阵，则 \(B=(E-A)(E+A)^{-1}\) 为正交矩阵。
+
+\item[六、] （12 分）将二次型 \(x_1^2+2x_2^2+3x_3^2-4x_1x_2-4x_2x_3\) 化为标准型，并写出所用的线性替换。
+
+\item[七、] （16 分，每小题 8 分）
+\par （1）证明对任一实正定对称矩阵 \(B\)，存在实可逆阵 \(C\)，使 \(B=CC^T\)。
+\par （2）设 \(B_1,B_2\) 均为实对称矩阵，且 \(B_2\) 为正定的，证明矩阵 \(A=B_1B_2\) 的特征值均为实数，并可相似于对角阵。
+\end{description}
+
+\newpage
+\begin{description}
+\item[八、] （10 分）设复方阵
+\[
+A=\begin{pmatrix}2&0&0\\a&2&0\\b&c&-1\end{pmatrix},
+\]
+证明 \(A\) 相似于对角阵当且仅当 \(a=0\)。
+
+\item[九、] （14 分）求矩阵
+\[
+A=\begin{pmatrix}-1&-2&6\\-1&0&3\\-1&-1&4\end{pmatrix}
+\]
+的不变因子、初等因子及 Jordan 标准型。
+
+\item[十、] （12 分）设 \(A\) 为 \(n\) 维线性空间 \(V\) 的线性变换，\(AV\) 及 \(A^{-1}(0)\) 分别为 \(A\) 的像空间以及核空间，证明
+\[
+\dim AV+\dim A^{-1}(0)=n.
+\]
+
+\item[十一、] （16 分，每小题 8 分）记 \(P(i,j)\) 为互换第 \(i\) 行及第 \(j\) 行所对应的初等矩阵，\(P(i(c))\) 为将第 \(i\) 行乘以非零常数 \(c\) 所对应的初等矩阵，\(P(i,j(k))\) 为将第 \(j\) 行的 \(k\) 倍加到第 \(i\) 行所对应的初等矩阵。
+\par （1）证明
+\[
+P(i,j)=P(i(-1))P(j,i(1))P(i,j(-1))P(j,i(1)).
+\]
+\par （2）设 \(a\) 为非零的数，试仅用一系列如上的第三种类型的初等矩阵左乘矩阵 \(D=\begin{pmatrix}a&0\\0&a^{-1}\end{pmatrix}\)，将其化为单位阵。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+原附解析经核算整理。第二题的推导在本批补写。
+\begin{description}
+\item[一、]
+（1）用第二行消去第一、三、四行首元，沿首列展开并继续消元，得
+\[
+-\begin{vmatrix}-13&25&17\\26&-34&-26\\26&-33&-24\end{vmatrix}
+=-\begin{vmatrix}-13&25&17\\0&16&8\\0&1&2\end{vmatrix}
+=312.
+\]
+（2）从首行减去第 \(i+1\) 行的 \(1/a_i\) 倍（\(i=1,\ldots,n\)）。所得矩阵为下三角阵，行列式为
+\[
+-\left(\sum_{i=1}^n\frac1{a_i}\right)\prod_{i=1}^n a_i.
+\]
+
+\item[二、] 系数阵为 \((\lambda-1)I+\boldsymbol{1}\boldsymbol{1}^T\)，其中 \(\boldsymbol{1}=(1,1,1)^T\)，故其行列式为 \((\lambda-1)^2(\lambda+2)\)。\(\lambda\notin\{1,-2\}\) 时有唯一解；\(\lambda=1\) 时三式同为 \(x_1+x_2+x_3=1\)，有无穷多解；\(\lambda=-2\) 时三式左边相加为 \(0\)，右边相加为 \(3\)，所以无解。
+
+\item[三、] 用第二块行减去第一块行左乘 \(A\) 所得的块行，第二块行化为零，故行列式为零。这一操作等价于左乘行列式为 \(1\) 的分块初等矩阵 \(\begin{pmatrix}I&0\\-A&I\end{pmatrix}\)。
+
+\item[四、]
+（1）由矩阵行列式引理，\(\lambda\ne0\) 时
+\[
+\det(\lambda I-\alpha\beta^T)=\lambda^{n-1}(\lambda-\beta^T\alpha).
+\]
+由多项式恒等性，该式也适用于 \(\lambda=0\)。特征值按重数为 \(n-1\) 个 \(0\) 和一个 \(\beta^T\alpha\)，二者重合时 \(0\) 为 \(n\) 重根。
+\par （2）\(H^T=H\)。因为 \((\omega\omega^T)^2=\omega\omega^T\)，所以 \(H^TH=H^2=I\)。在 \(\mathbb R\omega\) 上 \(H=-I\)，在 \(\omega^\perp\) 上 \(H=I\)，故 \(-1\) 重数为 \(1\)，\(1\) 重数为 \(n-1\)。
+
+\item[五、] 对实向量 \(v\)，有 \(v^TAv=0\)。所以 \((E\pm A)v=0\) 蕴含 \(v^Tv=0\)，两矩阵均可逆。又 \(E+A\) 与 \(E-A\) 可交换，故
+\[
+B^TB=(E-A)^{-1}(E+A)(E-A)(E+A)^{-1}=E.
+\]
+
+\item[六、] 二次型的对称矩阵为
+\[
+M=\begin{pmatrix}1&-2&0\\-2&2&-2\\0&-2&3\end{pmatrix}.
+\]
+它的特征值 \(5,2,-1\) 分别对应特征向量 \((1,-2,2)^T,(2,-1,-2)^T,(2,2,1)^T\)。令
+\[
+x=Py,\qquad P=\tfrac13\begin{pmatrix}1&2&2\\-2&-1&2\\2&-2&1\end{pmatrix}.
+\]
+则 \(P\) 正交，\(P^TMP=\operatorname{diag}(5,2,-1)\)，标准型为 \(5y_1^2+2y_2^2-y_3^2\)。
+
+\item[七、]
+（1）正交对角化 \(B=Q\operatorname{diag}(\lambda_i)Q^T\)，其中 \(\lambda_i>0\)。取 \(C=Q\operatorname{diag}(\sqrt{\lambda_i})\)，即有 \(B=CC^T\)。
+\par （2）写 \(B_2=CC^T\)，则 \(C^TAC^{-T}=C^TB_1C\) 为实对称阵。对后者作正交对角化即得结论。
+
+\item[八、] 特征值为 \(2,2,-1\)。可对角化当且仅当特征值 \(2\) 的特征空间维数为 \(2\)，即 \(\operatorname{rank}(A-2I)=1\)。\(A-2I\) 的第三行末元为 \(-3\)，第二行为 \((a,0,0)\)，故秩为 \(1\) 当且仅当 \(a=0\)。
+
+\item[九、] 令 \(N=A-I=(2,1,1)^T(-1,-1,3)\)。于是 \(N^2=0\)，\(\operatorname{rank}N=1\)，从而 \(A\) 有一个二阶 Jordan 块和一个一阶 Jordan 块，特征值均为 \(1\)。Jordan 标准型为
+\[
+\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+初等因子为 \((\lambda-1)^2,\lambda-1\)，不变因子为 \(1,\lambda-1,(\lambda-1)^2\)。
+
+\item[十、] 取核的一组基 \(v_1,\ldots,v_r\)，再延拓为 \(V\) 的基 \(v_1,\ldots,v_n\)。\(Av_{r+1},\ldots,Av_n\) 张成 \(AV\)。这些向量的任一零线性组合意味着同系数的 \(v_{r+1},\ldots,v_n\) 的线性组合属于核，故全部系数为零。\(\dim AV=n-r\)，得证。
+
+\item[十一、]
+（1）只需在依次取 \(i,j\) 的坐标块上计算。右边在该块上的矩阵为
+\[
+\begin{pmatrix}-1&0\\0&1\end{pmatrix}
+\begin{pmatrix}1&0\\1&1\end{pmatrix}
+\begin{pmatrix}1&-1\\0&1\end{pmatrix}
+\begin{pmatrix}1&0\\1&1\end{pmatrix}
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+（2）令 \(u=(1-a)/a\)。依次做行加法 \(R_2\gets R_2+a^{-1}R_1\)，\(R_1\gets R_1+(1-a)R_2\)，\(R_2\gets R_2-R_1\)，\(R_1\gets R_1-uR_2\)，得到
+\[
+\begin{pmatrix}a&0\\0&a^{-1}\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}a&0\\1&a^{-1}\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&u\\1&a^{-1}\end{pmatrix}
+\longrightarrow
+\begin{pmatrix}1&u\\0&1\end{pmatrix}
+\longrightarrow I.
+\]
+\end{description}
+\end{document}

@@ -1,0 +1,91 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+% 题面 S05/10–11，对照 S06/192–201。解析据 S06/192–201 核算整理。
+\begin{center}
+{\Large\bfseries 中国科学院大学\quad 2025 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[第 1 题] 计算下列极限。
+\[
+\text{（1）}\ \lim_{x\to1}x^{1/(1-x)},\qquad
+\text{（2）}\ \lim_{n\to\infty}\frac{1+2^3+\cdots+n^3}{n^4}.
+\]
+\item[第 2 题] 用闭区间套定理证明 \([0,1]\) 不可数。
+\item[第 3 题] 设 \(f(x)\) 在 \([0,1]\) 上连续可微，\(f(0)=0\)。证明
+\[
+\int_0^1|f'(x)f(x)|\,\mathrm dx\le \frac12\int_0^1|f'(x)|^2\,\mathrm dx.
+\]
+\item[第 4 题] 求重积分 \(\displaystyle\iint_D(x+y)\sin(x-y)\,\mathrm dx\,\mathrm dy\)，其中 \(D=\{(x,y)\mid 0\le x+y\le\pi,\ 0\le x-y\le\pi\}\)。
+\item[第 5 题] 求曲面积分
+\[
+\iint_{\Gamma}(y^2-x)\,\mathrm dy\,\mathrm dz+(z^2-y)\,\mathrm dz\,\mathrm dx+(x^2-z)\,\mathrm dx\,\mathrm dy,
+\]
+其中 \(\Gamma=\{(x,y,z)\mid z=1-x^2-y^2,\ z\ge0\}\)，方向取外侧。
+\item[第 6 题] 设 \(f(x)\) 在 \((-\pi/2,0)\) 上可积或绝对可积。怎么将 \(f(x)\) 延拓到 \((-\pi,\pi)\) 上，使其 Fourier 级数为 \(\displaystyle\sum_{n=1}^{\infty}b_{2n-1}\sin(2n-1)x\)？
+\item[第 7 题] 设 \(f(x)\) 在 \([0,\pi]\) 上连续且分段连续可微，并且 \(\displaystyle\int_0^\pi f(x)\,\mathrm dx=\pi\)。求系数 \(c_1,c_2,\ldots,c_n\)，使得
+\[
+\int_0^\pi\left[f(x)-\sum_{k=1}^n c_k\cos kx\right]^2\,\mathrm dx
+\]
+最小，并求 \(\displaystyle F(x)=\lim_{n\to\infty}\sum_{k=1}^n c_k\cos kx\) 的表达式。
+\item[第 8 题] 设 \(f(x)\) 三次连续可微，且 \(f'(0)=1\)，\(f''(0)=0\)，\(f'''(0)=-1\)。设 \(f(a_n)=a_{n+1}\)，且 \(\displaystyle\lim_{n\to\infty}a_n=0\)。求 \(\displaystyle\lim_{n\to\infty} n(a_n)^2\)。
+\item[第 9 题] 设 \(\{a_n\}\) 单调收敛到 \(0\)，\(\alpha\in(0,\pi)\)。证明 \(\displaystyle\sum_{n=1}^{\infty}a_n\cos nx\) 在 \([\alpha,2\pi-\alpha]\) 上一致收敛。
+\item[第 10 题] 求 \(\displaystyle\sum_{n=1}^{\infty}\left(1+\frac12+\cdots+\frac1n\right)x^n\) 的收敛域与和函数。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+据 S06 原附解析核算整理。
+\begin{description}
+\item[第 1 题] （1）对原式取对数，\(\ln x/(1-x)\to-1\)，故极限为 \(e^{-1}\)。
+\par （2）改写成 \(\frac1n\sum_{k=1}^n(k/n)^3\)，这是 \(t^3\) 在 \([0,1]\) 上的 Riemann 和，极限为 \(1/4\)。
+
+\item[第 2 题] 若 \([0,1]\) 可枚举为 \(\{x_1,x_2,\ldots\}\)，从 \([0,1]\) 开始逐次选取上一级区间的左、右三分之一闭子区间中避开 \(x_n\) 的一个。所得闭区间长度趋于零，且前后嵌套，由闭区间套定理有公共点。此点避开每个 \(x_n\)，矛盾。
+
+\item[第 3 题] 令 \(g(x)=\int_0^x|f'(t)|\,\mathrm dt\)，有 \(|f(x)|\le g(x)\)。于是
+\[
+\int_0^1 |f'(x)f(x)|\,\mathrm dx
+\le\int_0^1 g'(x)g(x)\,\mathrm dx
+=\tfrac12g(1)^2
+\le\tfrac12\int_0^1|f'(x)|^2\,\mathrm dx,
+\]
+最后一步用 Cauchy--Schwarz 不等式。
+
+\item[第 4 题] 令 \(u=x+y,\ v=x-y\)，则 \(\left|\partial(x,y)/\partial(u,v)\right|=1/2\)，积分化为
+\(\frac12\int_0^\pi u\,\mathrm du\int_0^\pi\sin v\,\mathrm dv=\pi^2/2\)。
+
+\item[第 5 题] 补上单位底圆盘。向量场的散度为 \(-3\)，封闭区域体积为 \(2\pi\int_0^1(1-r^2)r\,\mathrm dr=\pi/2\)。底圆盘外法向朝下，通量为 \(-\iint_{x^2+y^2\le1}x^2\,\mathrm dx\,\mathrm dy=-\pi/4\)。所求通量为 \(-3\pi/2+\pi/4=-5\pi/4\)。
+
+\item[第 6 题] 先令 \(F(x)=f(x)\)（\(-\pi/2<x<0\)），\(F(x)=-f(-x)\)（\(0<x<\pi/2\)）。再令 \(F(x)=F(\pi-x)\)（\(\pi/2<x<\pi\)），并令 \(F(-x)=-F(x)\)。分界点可赋任意有限值，取 \(F(0)=0\) 保持奇性。奇性使所有余弦系数为零，关于 \(\pi/2\) 的对称性使 \(\int_0^\pi F(x)\sin kx\,\mathrm dx=0\) 对偶数 \(k\) 成立。
+
+\item[第 7 题] 由余弦函数正交性，唯一最优系数为
+\[
+c_k=\frac2\pi\int_0^\pi f(x)\cos kx\,\mathrm dx,\qquad 1\le k\le n.
+\]
+将 \(f\) 作偶延拓，再作 \(2\pi\) 周期延拓。所得函数连续且分段连续可微，故其 Fourier 级数逐点收敛于该延拓函数。常数项为 \(\frac1\pi\int_0^\pi f(x)\,\mathrm dx=1\)，因此在 \([0,\pi]\) 上 \(F(x)=f(x)-1\)。
+
+\item[第 8 题] 由 \(a_{n+1}=f(a_n)\to0\)，得 \(f(0)=0\)。若某项为零，以后都为零，极限为 \(0\)。否则 Taylor 公式给出
+\[
+a_{n+1}=a_n\bigl(1-a_n^2/6+o(a_n^2)\bigr),\qquad
+\frac1{a_{n+1}^2}-\frac1{a_n^2}\longrightarrow\frac13.
+\]
+对差分求和取平均，得到 \(1/(na_n^2)\to1/3\)，故 \(na_n^2\to3\)。
+
+\item[第 9 题] 由几何和，\(\left|\sum_{k=1}^m e^{ikx}\right|\le1/|\sin(x/2)|\le1/\sin(\alpha/2)\)。取实部后，\(\cos nx\) 的部分和在该区间上一致有界。因 \(a_n\) 单调趋零，由 Dirichlet 判别法一致收敛。
+
+\item[第 10 题] 记 \(H_n=\sum_{k=1}^n k^{-1}\)。有 \(1\le H_n\le n\)，故收敛半径为 \(1\)。当 \(x=\pm1\) 时通项不趋于零，故收敛域为 \((-1,1)\)。在此域内绝对收敛允许交换求和次序，得到
+\[
+\sum_{n=1}^{\infty}H_nx^n
+=\sum_{k=1}^{\infty}\frac1k\sum_{n=k}^{\infty}x^n
+=-\frac{\ln(1-x)}{1-x}.
+\]
+\end{description}
+\end{document}

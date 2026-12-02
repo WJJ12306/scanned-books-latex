@@ -1,0 +1,73 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 西南交通大学2024年数学分析（回忆版）}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 已知 \(\lim_{n\to\infty}a_n=a\)，证明 \(\displaystyle\lim_{n\to\infty}\frac{[na_n]}n=a\)，其中 \([\cdot]\) 表示取整。
+\item[2.] 设 \(f(x)\) 在 \((a,b)\) 上连续，且 \(f(a+0),f(b-0)\) 存在。证明 \(f\) 在 \((a,b)\) 上一致连续。
+\item[3.] 设 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上可导，且 \(e^{\lambda a}f(a)=e^{\lambda b}f(b)\)。证明存在 \(\xi\in(a,b)\)，使 \(f'(\xi)+\lambda f(\xi)=0\)。
+\item[4.] 忘了。
+\item[5.] 设 \(f(x)\) 在 \([a,b]\) 上有界，判断 \(f,|f|,f^2\) 之间的可积性关系。
+\item[6.] 讨论级数 \(\displaystyle\sum_{n=1}^\infty\frac{\sin nx}{n^p}\) 的敛散性。
+\item[7.] 证明 \(f(x,y)=\sqrt{|xy|}\) 在 \((0,0)\) 处连续，并求 \(f_x(0,0),f_y(0,0)\)，判断 \(f\) 在 \((0,0)\) 的可微性。
+\item[8.] 设 \(f\) 在 \((0,+\infty)\) 上连续，在 \(0\) 的某个右邻域内单调递减。当 \(x\to0^+\) 时 \(f(x)\to+\infty\)，且 \(\int_0^1 f(x)\,\mathrm dx\) 收敛。证明 \(\lim_{x\to0^+}xf(x)=0\)。
+\item[9.] 设 \(u=u(x,y),\,v=v(x,y)\) 可微，其中 \(x=r\cos\theta,\,y=r\sin\theta,\ r>0\)，且 \(u_x=v_y,\,u_y=-v_x\)。证明其极坐标形式
+\[
+ u_r=\frac1r v_\theta,\qquad u_\theta=-rv_r.
+\]
+\item[10.] 求 \(y=mx^2,\ y=nx^2\)（\(0<m<n\)）以及 \(y=\alpha x,\ y=\beta x\)（\(0<\alpha<\beta\)）所围区域的面积。
+\item[11.] 设 \(\Omega\) 为单连通区域，\(L=\partial\Omega\)。在 \(\Omega\) 内或外取一定点作原点，\(r\) 为从 \(L\) 上一点指向原点的向量，\(n\) 为该点的单位切向量，求 \(\displaystyle\oint_L\frac{\cos(n,r)}{|r|}\,\mathrm ds\)。
+\item[12.] 设 \(f(x)\) 在 \([a,b]\) 上无界。证明存在 \(x_0\in[a,b]\)，使得对任意 \(\delta>0\)，\(f\) 在 \((x_0-\delta,x_0+\delta)\cap[a,b]\) 上无界。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 由 \([na_n]\le na_n<[na_n]+1\)，得 \(a_n-1/n<[na_n]/n\le a_n\)。两端趋于 \(a\)，夹逼即得。
+\item[2.] 令 \(F(a)=f(a+0)\)、\(F(b)=f(b-0)\)，且 \(F=f\) 于 \((a,b)\)。左右极限保证延拓 \(F\) 在 \([a,b]\) 上连续，故由闭区间连续函数的一致连续性，\(F\) 在 \([a,b]\) 上一致连续，限制于 \((a,b)\) 即为所求。
+\item[3.] 令 \(F(x)=e^{\lambda x}f(x)\)。由 \(F(a)=F(b)\)，可应用 Rolle 定理。于是某个 \(\xi\in(a,b)\) 满足 \(F'(\xi)=e^{\lambda \xi}(f'(\xi)+\lambda f(\xi))=0\)，即得结论。
+\item[4.] 缺失
+\item[5.] 有界黎曼可积函数与在其值域闭包上连续的函数复合后仍黎曼可积。分别使用绝对值、平方和平方根，得
+\[
+ f\in R[a,b]\ \Longrightarrow\ |f|\in R[a,b]\ \Longleftrightarrow\ f^2\in R[a,b].
+\]
+若令 \(f\) 在有理点取 \(1\)，在无理点取 \(-1\)，则在非退化区间上每个小区间的振幅均为 \(2\)，故 \(f\) 不可积，而 \(|f|=f^2=1\) 均可积。
+\item[6.] 若 \(x\in\pi\mathbb Z\)，各项为零。以下设 \(x\notin\pi\mathbb Z\)。若 \(p>1\)，由 \(|\sin nx|\le1\) 知绝对收敛。若 \(0<p\le1\)，由
+\[
+ \sum_{n=1}^N e^{inx}=e^{ix}\frac{1-e^{iNx}}{1-e^{ix}}
+\]
+知 \(\sin nx\) 的部分和有界，而 \(1/n^p\) 单调趋于零，故由 Dirichlet 判别法知级数收敛。
+再考察绝对收敛。若 \(x/\pi\) 有理，\(|\sin nx|\) 为非零周期序列，在某个等差数列上为正常数，故绝对值级数发散。若 \(x/\pi\) 无理，由等分布定理，满足 \(|\sin nx|\ge1/2\) 的正整数有正密度，因此充分大的区间 \([2^k,2^{k+1})\) 含至少 \(c\,2^k\) 个这样的整数（\(c>0\)）。该段绝对值之和至少为 \(c\,2^k/(2\cdot2^{(k+1)p})\)，故当 \(0<p\le1\) 时仅条件收敛。
+
+若 \(p\le0\)，则 \(n^{-p}\ge1\)。对 \(x\notin\pi\mathbb Z\)，若 \(\sin nx\to0\)，由 \(\sin((n+1)x)=\sin nx\cos x+\cos nx\sin x\) 将有 \(\cos nx\to0\)，与 \(\sin^2nx+\cos^2nx=1\) 矛盾。因此通项不趋于零，级数发散。
+\item[7.] 由 \(2|xy|\le x^2+y^2\) 有 \(0\le f(x,y)\le\sqrt{(x^2+y^2)/2}\)，故在原点连续。两坐标轴上 \(f\equiv0\)，所以原点的两个偏导数都为零。若可微，则 \(f(x,y)=o(\sqrt{x^2+y^2})\)。但沿 \(y=x\) 该比值恒为 \(1/\sqrt2\)（\(x\ne0\)），故在原点不可微。
+\item[8.] 由 \(f(x)\to+\infty\)，充分靠近 \(0\) 时 \(f>0\)，故
+\[
+ 0\le xf(x)\le2\int_{x/2}^x f(t)\,\mathrm dt\le2\int_0^x f(t)\,\mathrm dt\longrightarrow0.
+\]
+\item[9.] 由链式法则和 \(u_x=v_y,\,u_y=-v_x\) 得
+\[
+ \begin{aligned}
+ u_r&=u_x\cos\theta+u_y\sin\theta=v_y\cos\theta-v_x\sin\theta=\frac1r v_\theta,\\
+ u_\theta&=-ru_x\sin\theta+ru_y\cos\theta=-r(v_y\sin\theta+v_x\cos\theta)=-rv_r.
+ \end{aligned}
+\]
+\item[10.] 在第一象限，令 \(s=y/x^2,\ t=y/x\)，所求区域对应矩形 \([m,n]\times[\alpha,\beta]\)。逆变换为 \(x=t/s,\ y=t^2/s\)，其 Jacobi 行列式为 \(-t^2/s^3\)，故面积为
+\[
+ \int_m^n\int_\alpha^\beta\frac{t^2}{s^3}\,\mathrm dt\,\mathrm ds
+ =\left(\frac1{2m^2}-\frac1{2n^2}\right)\frac{\beta^3-\alpha^3}{3}.
+\]
+\item[11.] 沿其方向对闭曲线作弧长参数化 \(P(s)\)，有 \(r=-P(s)\)，因此 \(\cos(n,r)/|r|=-\frac{\mathrm d}{\mathrm ds}\ln|P(s)|\)，沿闭曲线积分为 \(0\)。
+
+\item[12.] 取 \(x_n\in[a,b]\) 使 \(|f(x_n)|>n\)。由紧性，可取子列 \(x_{n_k}\to x_0\in[a,b]\)。任给 \(\delta>0\)，子列的充分靠后项均位于 \((x_0-\delta,x_0+\delta)\cap[a,b]\)，而 \(|f(x_{n_k})|>n_k\to\infty\)，故函数在该交集上无界。
+\end{description}
+\end{document}

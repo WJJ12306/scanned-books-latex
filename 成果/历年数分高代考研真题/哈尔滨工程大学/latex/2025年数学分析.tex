@@ -1,0 +1,84 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S05/248，解析据 S06/946--954。
+\begin{center}
+{\Large\bfseries 哈尔滨工程大学\quad 2025 年\quad 数学分析}\\
+回忆版
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 计算 \(\displaystyle\lim_{x\to0}\left(\frac1{x^2}-\frac1{\tan^2x}\right)\)。
+\item[2.] 证明：对任意 \(x>0\)，有 \(0<1/\ln(1+x)-1/x<1\)。
+\item[3.] 讨论级数 \(\displaystyle\sum_{n=3}^\infty\frac1{n(\ln n)^p(\ln\ln n)^q}\) 的敛散性，其中 \(p,q\) 为实数。
+\item[4.] 设 \(f(x)\) 在 \(x=0\) 处连续，且对任意 \(x,y\in\mathbb R\)，有 \(f(x+y)=f(x)+f(y)\)。证明：
+\par （1）\(f\) 在 \(\mathbb R\) 上连续。
+\par （2）存在实数 \(M\)，使得 \(|f(x)|\le M|x|\)。
+\item[5.] 求积分 \(\displaystyle\int_0^1\frac{\ln x}{\sqrt{1-x^2}}\,\dd x\)。
+\item[6.] 设函数
+\[
+ u(x,y)=\sum_{n=1}^\infty\sum_{m=1}^\infty
+ A_{mn}\sin(m\pi x)\sin(n\pi y)
+\]
+在 \((0,1)\times(0,1)\) 内满足 \(u_{xx}+u_{yy}=x\)，并在边界连续取值 \(0\)。求 \(A_{mn}\)。
+\item[7.] 令 \(f\) 为定义在 \(\mathbb R\) 上的连续函数，证明对任意 \(x>0\)，
+\[
+ \int_0^x\int_0^y\int_0^z f(t)\,\dd t\,\dd z\,\dd y
+ =\frac12\int_0^x (x-t)^2f(t)\,\dd t .
+\]
+\item[8.] 求 \(f(x,y)=(x^2+2y^2)e^{-(x^2+y^2)}\) 在 \(D=\{(x,y):x^2+y^2\le4\}\) 上的最大值和最小值。
+\item[9.] 计算 \(\iint_R(x^2+y^2)\,\dd x\,\dd y\)，其中 \(R=\{(x,y):x^2-xy+y^2\le2\}\)。
+\item[10.] 设 \(B=B(0,1)\) 是 \(\mathbb R^3\) 中的单位开球，\(\partial B\) 为其表面。向量场 \(\mathbf u=(u,v,w)\) 在闭球上连续可微，且满足 \(u_x+v_y+w_z=0\)，且在 \(\partial B\) 上满足 \(\mathbf u\cdot\mathbf n=0\)，其中 \(\mathbf n\) 为单位外法向量。证明：
+\[
+ \iiint_B [(\mathbf u\cdot\nabla)\mathbf u]\cdot\mathbf u\,\dd x\,\dd y\,\dd z=0 .
+\]
+其中 \(\mathbf u\cdot\nabla=u\partial_x+v\partial_y+w\partial_z\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 当 \(x\to0\) 时，\(\cot x=x^{-1}-x/3+O(x^3)\)，故 \(\cot^2x=x^{-2}-2/3+O(x^2)\)。所求为 \(2/3\)。
+\item[2.] 对 \(x>0\)，有 \(0<\ln(1+x)<x\)，得到左侧不等式。右侧等价于 \((1+x)\ln(1+x)-x>0\)。此式左边在 \(x=0\) 为零，其导数为 \(\ln(1+x)>0\)，故成立。
+\item[3.] 相应连续函数最终为正且递减，可用积分判别。令 \(u=\ln x\)，相应的尾积分化为 \[\int^\infty u^{-p}(\ln u)^{-q}\dd u.\]当 \(p>1\) 时，选 \(1<\alpha<p\)，被积函数最终不超过 \(u^{-\alpha}\)，故收敛。当 \(p<1\) 时，选 \(p<\alpha<1\)，被积函数最终不小于 \(u^{-\alpha}\)，故发散。当 \(p=1\) 时，再令 \(v=\ln u\)，得到 \(\int^\infty v^{-q}\dd v\)，当且仅当 \(q>1\) 收敛。综上，收敛当且仅当 \(p>1\) 或 \(p=1,q>1\)。
+\item[4.] （1）\(f(0)=0\)，由 \(f(x)-f(x_0)=f(x-x_0)\) 及零点连续性知 \(f\) 处处连续。
+\par （2）由可加性先得 \(f(n)=nf(1)\)（\(n\in\mathbb Z\)）、\(f(1/m)=f(1)/m\)（\(m\ge1\)），继而 \(f(r)=rf(1)\) 对有理数 \(r\) 成立。由连续性扩展至实数，取 \(M=|f(1)|\) 即可。
+\item[5.] 令 \(x=\sin t\)，原积分为 \(I=\int_0^{\pi/2}\ln\sin t\,\dd t\)。由对称性亦有 \(I=\int_0^{\pi/2}\ln\cos t\,\dd t\)，故
+\[
+ 2I=\int_0^{\pi/2}\ln(\sin 2t)\,\dd t-\frac\pi2\ln2
+    = I-\frac\pi2\ln2 .
+\]
+最后一步利用 \(u=2t\) 及 \(\sin u\) 关于 \(\pi/2\) 的对称性。故 \(I=-\frac\pi2\ln2\)。
+\item[6.] 按通常的分离变量解释，方程在方形内部成立，正弦展开给出边界上的齐次 Dirichlet 条件。在能作正弦系数投影的正则性下，分别对 \(x,y\) 分部积分两次，有
+\[
+ -\pi^2(m^2+n^2)A_{mn}
+ =4\int_0^1 x\sin(m\pi x)\,\dd x\int_0^1\sin(n\pi y)\,\dd y
+ =\frac{4(-1)^{m+1}(1-(-1)^n)}{mn\pi^2}.
+\]
+故 \(A_{mn}=4(-1)^m(1-(-1)^n)/[mn\pi^4(m^2+n^2)]\)。
+\item[7.] 积分区域为 \(0\le t\le z\le y\le x\)。换序后固定 \(t\)，对应的 \((z,y)\) 区域面积为 \(\int_t^x(x-z)\,\dd z=(x-t)^2/2\)，故成立。\(y,z\) 均为积分变量。
+\item[8.] 令 \(x=r\cos\theta,y=r\sin\theta\)，得 \(f=r^2e^{-r^2}(1+\sin^2\theta)\)。在原点取得最小值 \(0\)。由 \(1+\sin^2\theta\le2\) 和 \(s e^{-s}\) 在 \(s\in[0,4]\) 上最大值为 \(1/e\)（于 \(s=1\) 处取得），得 \(f\le2/e\)，等号在 \((0,\pm1)\) 处成立。
+\item[9.] 令 \(u=(x+y)/\sqrt2,\ v=(x-y)/\sqrt2\)，Jacobian 的绝对值为 \(1\)，原区域化作 \(u^2/4+3v^2/4\le1\)。再令 \(u=2r\cos\theta,\ v=(2/\sqrt3)r\sin\theta\)，则所求为
+\[
+ \frac4{\sqrt3}\int_0^1 r^3\,\dd r\int_0^{2\pi}
+ \left(4\cos^2\theta+\tfrac43\sin^2\theta\right)\dd\theta
+ =\frac{16\pi}{3\sqrt3}.
+\]
+\item[10.] 由 \(\nabla\cdot\mathbf u=0\)，有
+\[
+ [(\mathbf u\cdot\nabla)\mathbf u]\cdot\mathbf u
+ =\tfrac12(\mathbf u\cdot\nabla)|\mathbf u|^2
+ =\nabla\cdot\bigl(\tfrac12|\mathbf u|^2\mathbf u\bigr).
+\]
+在 \(B\) 上积分并用 Gauss 公式，结果为
+\(\iint_{\partial B}\tfrac12|\mathbf u|^2(\mathbf u\cdot\mathbf n)\,\dd S=0\)。
+\end{description}
+\end{document}

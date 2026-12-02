@@ -1,0 +1,103 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 华东化工学院\quad 1997 年研究生入学考试试题}\par
+数学分析（204）\par
+（试题附在考卷内交回）
+\end{center}
+
+\section*{试题}
+\begin{description}[leftmargin=3em]
+\item[一、] 计算下列各题（共 30 分）
+\par 1. \(\displaystyle\lim_{x\to0}\sin x\cdot\left[\frac1x\right]\)，其中 \(\left[\frac1x\right]\) 表示离 \(\frac1x\) 最近且不大于 \(\frac1x\) 的整数。
+\par 2. \(\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^n}{1+x^n}\,\mathrm dx\)。
+\par 3. 设 \(f(x)=x^{1997}\cos x\)，求 \(f^{(2000)}(0)\)。
+\par 4. \(\displaystyle\int_0^\pi\frac{x\sin x}{1+\cos^2 x}\,\mathrm dx\)。
+\par 5. \(\displaystyle\iint_D|\cos(x+y)|\,\mathrm dx\,\mathrm dy\)，其中
+\(D=\{(x,y):0\le x\le\pi/2,\ 0\le y\le\pi/2\}\)。
+\par 6. \(\displaystyle\int_\ell\frac{x\,\mathrm dx+y\,\mathrm dy}{\sqrt{x^2+y^2}}\)，其中
+\(\ell\) 为沿曲线 \(y=(x-1)^2\) 从点 \((1,0)\) 到点 \((3,4)\) 的一段。
+
+\item[二、]（共 14 分）
+\par 1. 求级数 \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt n\,4^n}(x-2)^{2n-1}\) 的收敛区间。
+\par 2. 设 \(\displaystyle S(x)=\sum_{n=1}^\infty\frac{x^n}{3^n}\sin\frac{n\pi x}{2}\)，\(x\in[0,2]\)。
+证明 \(\displaystyle\lim_{x\to1}S(x)=S(1)\)，并求出其值。
+
+\item[三、]（共 16 分）
+\par 1. 设 \(f(x)=\frac12(x+|x|)\)，
+\(g(x)=\begin{cases}x,&x<0,\\ x^2-1,&x\ge0.\end{cases}\)
+讨论 \(f[g(x)]\) 的连续性和可导性。
+\par 2. 研究 Riemann 函数 \(f(x)\) 的连续性。
+\[
+  f(x)=
+  \begin{cases}
+    1/q,& x=p/q,\quad p,q\text{ 为互质的正整数},\\
+    0,& x\text{ 为正无理数}.
+  \end{cases}
+\]
+
+\item[四、] 证明下列各题（共 40 分）
+\par 1. 证明当 \(0<x\le2\) 时，\(4x\ln\frac{x}{2}-x^2+4\ge0\)。
+\par 2. 叙述有限覆盖定理，并用之证明任何有界无穷数列必有收敛子数列。
+\par 3. 设 \(f(x)\) 在 \([a,b]\) 连续，且
+\(\displaystyle\int_a^b f(x)\,\mathrm dx=\int_a^b xf(x)\,\mathrm dx\)，
+则至少存在两个点 \(x_1,x_2\in(a,b)\)，使 \(f(x_1)=f(x_2)=0\)。
+\par 4. 给定平面上一个三角形，求证在任意方向上都存在一条直线，将此三角形分成面积相等的两部分。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+本卷参考答案由本次整理。
+\begin{description}[leftmargin=3em]
+\item[一、]
+\par 1. 由 \(\lfloor1/x\rfloor=1/x-\{1/x\}\) 及 \(0\le\{1/x\}<1\)，所求极限为 \(\lim_{x\to0}\sin x/x=1\)。
+\par 2. 积分非负，且不超过 \(\int_0^1x^n\,\mathrm dx=1/(n+1)\)，故极限为 \(0\)。
+\par 3. \(x^{1997}\cos x\) 是奇函数，偶数阶导数在原点为 \(0\)，故 \(f^{(2000)}(0)=0\)。
+\par 4. 记 \(h(x)=\sin x/(1+\cos^2 x)\)，则 \(h(\pi-x)=h(x)\)。所求积分为
+\[
+  \frac{\pi}{2}\int_0^\pi h(x)\,\mathrm dx
+  =\frac{\pi}{2}\int_{-1}^{1}\frac{\mathrm du}{1+u^2}
+  =\frac{\pi^2}{4}.
+\]
+\par 5. 以 \((x,y)\mapsto(\pi/2-x,\pi/2-y)\) 反射，直线 \(x+y=\pi/2\) 两侧的积分相等。在 \(x+y\le\pi/2\) 的三角形上，余弦非负，故所求积分为
+\[
+  2\int_0^{\pi/2}\int_0^{\pi/2-x}\cos(x+y)\,\mathrm dy\,\mathrm dx
+  =2\int_0^{\pi/2}(1-\sin x)\,\mathrm dx=\pi-2.
+\]
+\par 6. 被积式为 \(\mathrm d\sqrt{x^2+y^2}\)，积分等于 \(\sqrt{3^2+4^2}-1=4\)。
+
+\item[二、]
+\par 1. 对 \(x\ne2\)，通项可写成
+\(\frac{1}{(x-2)\sqrt n}[-(x-2)^2/4]^n\)。
+当 \(|x-2|<2\) 时绝对收敛（\(x=2\) 时各项均为零）。当 \(|x-2|>2\) 时通项不趋于零。当 \(|x-2|=2\) 时是交错级数，条件收敛。故收敛区间为 \([0,4]\)。
+\par 2. 通项绝对值在 \([0,2]\) 上由 \((2/3)^n\) 控制，故级数一致收敛，\(S\) 连续，从而 \(\lim_{x\to1}S(x)=S(1)\)。在 \(x=1\) 时，偶数项为零，奇数项交错，故
+\[
+  S(1)=\frac13\sum_{k=0}^{\infty}\left(-\frac19\right)^k=\frac3{10}.
+\]
+
+\end{description}
+\newpage
+\begin{description}[leftmargin=3em]
+\item[三、]
+\par 1. \(f(t)=\max(t,0)\)，所以复合函数在 \(x\le1\) 时为 \(0\)，在 \(x>1\) 时为 \(x^2-1\)。它在 \(\mathbb R\) 上连续。在 \(x<1\) 时导数为 \(0\)，在 \(x>1\) 时导数为 \(2x\)。在 \(x=1\) 时左右导数分别为 \(0,2\)，故不可导。
+\par 2. 给定 \(x_0>0\) 和 \(\varepsilon>0\)，在 \(x_0\) 的有界邻域内，使 \(f(x)\ge\varepsilon\) 的既约分数满足 \(q\le1/\varepsilon\)，故仅有有限个。缩小邻域以避开除 \(x_0\) 外的这些点，得 \(\lim_{x\to x_0}f(x)=0\)。故 \(f\) 在正无理点连续，在正有理点可去间断。
+
+\item[四、]
+\par 1. 令 \(t=x/2\in(0,1]\)，左端等于 \(4H(t)\)，其中 \(H(t)=2t\ln t-t^2+1\)。
+由 \(\ln t\le t-1\)，\(H'(t)=2(\ln t+1-t)\le0\)，故 \(H(t)\ge H(1)=0\)。
+
+\par 2. 有限覆盖定理指出，闭有界区间的任一开覆盖有有限子覆盖。把有界数列的全部项包含在某个闭区间 \(I\) 中。若它没有收敛子列，则 \(I\) 中每点都有一个只含有限个数列项下标的邻域。否则可在该点的 \(1/k\) 邻域内逐次选择递增下标，得到收敛子列。这些邻域覆盖 \(I\)，取有限子覆盖后全体数列项的下标只能有有限个，矛盾。
+
+\par 3. 命题不成立。
+\par 4. 取所给直线方向的单位法向量 \(\boldsymbol n\)，记 \(A(t)\) 为三角形中满足
+\(\boldsymbol n\cdot\boldsymbol x\le t\) 的部分的面积。当 \(t\) 从该投影的最小值移到最大值时，面积从 \(0\) 变到三角形总面积。若 \(t\) 改变 \(\delta\)，两个区域之差落在宽 \(|\delta|\) 的条带中，且沿直线方向的投影宽度至多为三角形的直径，故 \(A\) 连续。由介值定理，某个 \(t\) 使 \(A(t)\) 等于总面积的一半，相应直线即所求。
+\end{description}
+\end{document}

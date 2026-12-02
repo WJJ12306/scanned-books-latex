@@ -1,0 +1,49 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% H06 第 12 页，H13 第 14、59–63 页。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 2002 年\quad 数学分析}
+\par 科目代码 319。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.]（10\%）设 \(f(x)\) 在 \((-\infty,+\infty)\) 上三阶连续可导，求 \(\dfrac{\mathrm d^3}{\mathrm dx^3}[x^2 f(1/x)]\)。
+\item[2.]（10\%）设 \(f(x)\) 在开区间 \((0,1)\) 内可导，且当 \(x\in(0,1)\) 时有 \(|f'(x)|<K<+\infty\)。求证 \(\lim_{x\to0^+}f(x)\) 存在。
+\item[3.]（10\%）证明收敛数列 \(\{x_n\}\) 至少达到它的上、下确界之一。
+\item[4.]（10\%）有一数列 \(\{x_n\}\)，若存在 \(M>0\)，对一切 \(n\) 有 \(S_n=\sum_{k=2}^n|x_k-x_{k-1}|\le M\)，证明数列 \(\{x_n\}\) 收敛。
+\item[5.]（10\%）设函数 \(f(x)\) 在闭区间 \([a,b]\) 连续，且对任意 \(x\in[a,b]\)，存在 \(y\in[a,b]\)，使 \(|f(y)|\le\frac12 |f(x)|\)。求证在 \([a,b]\) 内至少存在一点 \(x_0\)，使 \(f(x_0)=0\)。
+\item[6.]（10\%）设 \(f(x)\) 是定义在全直线上的正值连续函数，对任何 \(x,y\in\mathbb R\) 有 \(f(x+y)=f(x)f(y)\)。求 \(f(x)\) 的一般形式。
+\item[7.]（10\%）求极限 \(\displaystyle\lim_{n\to\infty}\frac{1^p+2^p+\cdots+n^p}{n^{p+1}}\)（\(p>0\)）。
+\item[8.]（10\%）设函数项级数 \(\sum_{k=1}^\infty u_k(x)\) 在 \((a,b)\) 上一致收敛，\(u_k(x)\)（\(k=1,2,\ldots\)）在 \([a,b]\) 连续，求证 \(\sum_{k=1}^\infty u_k(x)\) 在 \([a,b]\) 上一致连续。
+\item[9.]（10\%）求曲面 \((x^2+y^2+z^2)^2=a^2(x^2+y^2-z^2)\)（\(a>0\)）所围立体的体积。
+\item[10.]（10\%）计算曲线积分
+\[\int_{\widehat{AB}}(x^2-yz)\,\mathrm dx+(y^2-xz)\,\mathrm dy+(z^2-xy)\,\mathrm dz,\]
+积分从 \(A(a,0,0)\) 沿螺线 \(x=a\cos\varphi,\ y=a\sin\varphi,\ z=h\varphi/(2\pi)\) 到 \(B(a,0,h)\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 对 \(x\ne0\)，前两次导数为 \(2xf(1/x)-f'(1/x)\)、\(2f(1/x)-2f'(1/x)/x+f''(1/x)/x^2\)。再求导，同次项抵消，结果为 \(-f'''(1/x)/x^4\)。
+\item[2.] 中值定理给出 \(|f(x)-f(y)|\le K|x-y|\)。令 \(x,y\to0^+\) 后用函数极限的 Cauchy 准则，即得存在有限极限。
+\item[3.] 记极限为 \(L\)。若全列恒等于 \(L\)，结论直接成立。若某项 \(x_k>L\)，取 \(N>k\) 使 \(n\ge N\) 时 \(x_n<x_k\)，则全列上确界由前 \(N-1\) 项中的最大项达到。若有项小于 \(L\)，同理达到下确界。
+\item[4.] \(S_n\) 单调有界，故收敛，且 \(|x_n-x_m|\le S_n-S_m\)（\(n>m\)）。由 Cauchy 准则，原数列收敛。
+\item[5.] 在 \([a,b]\) 取 \(|f|\) 的最小点 \(x_0\)。题设给出 \(|f(x_0)|\le|f(y)|\le|f(x_0)|/2\)，故 \(f(x_0)=0\)。
+\item[6.] \(g=\ln f\) 连续且可加，故 \(g(q)=q\,g(1)\) 先在所有有理数 \(q\) 成立，再由连续性延至实数。故 \(f(x)=e^{cx}\)，\(c\in\mathbb R\)，且每个这样的函数均符合题意。
+\item[7.] 原式为 \(t^p\) 在 \([0,1]\) 上的等分右端点 Riemann 和，极限 \(\int_0^1t^p\,\mathrm dt=1/(p+1)\)。
+\item[8.] 有限的尾和连续，所以其在 \((a,b)\) 上的一致 Cauchy 界也成立于两端点。由此级数在 \([a,b]\) 上一致收敛，其和连续，闭区间上遂一致连续。
+\item[9.] 在球坐标中令 \(t=z/r\)。有 \(r^2=a^2(1-2t^2)\)，故区域满足 \(|t|\le1/\sqrt2,\ 0\le r\le a\sqrt{1-2t^2}\)。体积为
+\[
+\frac{2\pi a^3}{3}\int_{-1/\sqrt2}^{1/\sqrt2}(1-2t^2)^{3/2}\,\mathrm dt
+=\frac{\pi^2a^3}{4\sqrt2}.
+\]
+\item[10.] 被积式是 \(\mathrm d[(x^3+y^3+z^3)/3-xyz]\)，在 \(B,A\) 代入取差，得 \(h^3/3\)。
+\end{description}
+\end{document}

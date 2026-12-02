@@ -1,0 +1,93 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S01/147，分值和证明第三题详文见 S05/185--186，解析据 S06/1716--1725。
+\begin{center}
+{\Large\bfseries 暨南大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、计算题（每小题 10 分，共 90 分）}
+\begin{description}
+\item[1.] 求 \(\displaystyle\lim_{n\to\infty}\cos(x/2)\cos(x/4)\cdots\cos(x/2^n)\)，其中 \(x\ne0\)。
+\item[2.] 求 \(\displaystyle\lim_{x\to0}\frac{e^{\sin x}-\ln(1+x)-1}{[\ln(1+2x)]^2}\)。
+\item[3.] 求 \(\displaystyle\int_0^{2024\pi}\sqrt{1-\cos2x}\,\dd x\)。
+\item[4.] 设 \(y=x^2e^{2x}\)，求 \(y^{(20)}\)。
+\item[5.] 设 \(f(x)=(\arctan x)^{\ln x}\)，求 \(f'(x)\)。
+\item[6.] 求 \(\displaystyle\int\frac{5x^2+1}{x(x^2+1)}\,\dd x\)。
+\item[7.] 求 \(\displaystyle\int_0^1 x^m(\ln x)^n\,\dd x\)，其中 \(m,n\) 为正整数。
+\item[8.] 求 \(\displaystyle\lim_{n\to\infty}\left(\frac{n}{n^2+1^2}+\frac{n}{n^2+2^2}+\cdots+\frac{n}{n^2+n^2}\right)\)。
+\item[9.] 求 \(2y=x\) 与 \(y=x^2\) 围成区域绕 \(y\) 轴旋转所得旋转体的体积。
+\end{description}
+\subsection*{二、证明题（每小题 10 分，共 40 分）}
+\begin{description}
+\item[1.] 已知 \(\{a_n\},\{b_n\}\) 为正数列，\(k_n=b_na_n/a_{n+1}-b_{n+1}\)。若存在 \(c>0\)，使对所有正整数 \(n\) 均有 \(k_n>c\)，证明 \(\sum_{n=1}^\infty a_n\) 收敛。
+\item[2.] 设 \(f_0,f_1\) 为 \([a,b]\) 上的可微函数，且
+\[
+ f_0\ne0,\qquad
+ \begin{vmatrix}f_0&f_1\\f_0'&f_1'\end{vmatrix}\ne0 .
+\]
+证明任取非零实数 \(\lambda_0,\lambda_1\)，\(F(x)=\lambda_0f_0(x)+\lambda_1f_1(x)\) 在 \([a,b]\) 上至多有一个零点。若存在零点，证明 \(F\) 在该点的导数非零。
+\item[3.] 设 \(P,Q\) 是 \(\mathbb R^2\) 上的连续可微函数，\(D\) 是光滑简单闭曲线 \(L\) 围成的闭区域。设 \(L\) 参数为 \(x=\varphi(t),y=\psi(t)\)，\(t\in[0,1]\)，其中 \(\varphi(0)=\varphi(1),\ \psi(0)=\psi(1)\)。若 \(P_x+Q_y=0\) 在 \(D\) 上无解，证明下列方程组不可能在整个参数区间成立：
+\[
+ \varphi'(t)=P(\varphi(t),\psi(t)),\qquad
+ \psi'(t)=Q(\varphi(t),\psi(t)).
+\]
+\item[4.] 设 \(f\) 在 \([a,b]\) 上连续，且 \(\int_a^b f(x)^2\,\dd x=0\)。证明 \(f\) 在 \([a,b]\) 上恒为零。
+\end{description}
+\subsection*{三、分析题（每小题 10 分，共 20 分）}
+\begin{description}
+\item[1.] 设 \(f(x)=x^2\cos(\pi/2-x)-x^3+x^4\)，分析 \(x=0\) 是否为极值点。
+\item[2.] 设 \(f_n(x)=e^{n(x-1)}\)，\(0<x<1\)。分析 \(\{f_n\}\) 的收敛性和一致收敛性。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 反复用倍角公式得 \(\sin x=2^n\sin(x/2^n)\prod_{k=1}^n\cos(x/2^k)\)。因 \(2^n\sin(x/2^n)\to x\ne0\)，故极限为 \(\sin x/x\)。
+\item[2.] 分子由 Taylor 展开为
+\((1+x+x^2/2+O(x^3))-(x-x^2/2+O(x^3))-1=x^2+O(x^3)\)。分母为 \(4x^2+O(x^3)\)，故极限为 \(1/4\)。
+\item[3.] 根式为 \(\sqrt2|\sin x|\)，每个长度为 \(\pi\) 的周期积分为 \(2\sqrt2\)，故原积分为 \(4048\sqrt2\)。
+\item[4.] 由 Leibniz 公式，仅需保留 \(x^2\) 的零、一、二阶导数项。故
+\[
+ y^{(20)}=2^{20}e^{2x}\left(x^2+20x+95\right).
+\]
+\item[5.] 对 \(x>0\)，有 \(\ln f(x)=\ln x\ln(\arctan x)\)，求导得
+\[
+ f'(x)=(\arctan x)^{\ln x}
+ \left[\frac{\ln(\arctan x)}x+\frac{\ln x}{(1+x^2)\arctan x}\right].
+\]
+\item[6.] 将被积函数分为 \(1/x+4x/(x^2+1)\)，故结果为 \(\ln|x|+2\ln(x^2+1)+C\)。
+\item[7.] 令 \(t=-(m+1)\ln x\)，得
+\[
+ \frac{(-1)^n}{(m+1)^{n+1}}\int_0^\infty t^n e^{-t}\,\dd t
+ =\frac{(-1)^n n!}{(m+1)^{n+1}}.
+\]
+最后一步可由反复分部积分得到。
+\item[8.] 将第 \(k\) 项写成 \(\frac1n(1+(k/n)^2)^{-1}\)。黎曼和趋于 \(\int_0^1(1+x^2)^{-1}\dd x=\pi/4\)。
+\item[9.] 两曲线的交点横坐标为 \(0,1/2\)。用柱壳法得
+\[
+ V=2\pi\int_0^{1/2}x(x/2-x^2)\,\dd x=\frac{\pi}{96}.
+\]
+\end{description}
+\subsection*{二、证明题}
+\begin{description}
+\item[1.] 将 \(k_n>c\) 乘以 \(a_{n+1}>0\)，得 \(b_na_n-b_{n+1}a_{n+1}>ca_{n+1}\)。从 \(1\) 到 \(N\) 求和得 \(\sum_{n=1}^N a_{n+1}<b_1a_1/c\)。级数为正项级数，所以收敛。
+\item[2.] 令 \(r=f_1/f_0\)，则 \(r'=(f_0f_1'-f_0'f_1)/f_0^2\ne0\)。若 \(F\) 有两个零点，则 \(r\) 在这两个点上均等于 \(-\lambda_0/\lambda_1\)。由 Rolle 定理，二点之间 \(r'\) 有零点，矛盾。若 \(F(x_0)=0\)，对 \(F=f_0(\lambda_0+\lambda_1 r)\) 求导得 \(F'(x_0)=f_0(x_0)\lambda_1r'(x_0)\ne0\)。
+\item[3.] 若方程组恒成立，则沿 \(L\) 有 \(P\,\dd y-Q\,\dd x=(PQ-QP)\,\dd t=0\)。另一方面，Green 公式表明该积分等于 \(\iint_D(P_x+Q_y)\,\dd x\,\dd y\) 或其相反数，取决于 \(L\) 的定向。连续的 \(P_x+Q_y\) 在连通的 \(D\) 上非零，故恒同号，面积分非零，矛盾。
+\item[4.] 若某点 \(f(x_0)\ne0\)，由连续性，在其一个相对邻域内 \(f^2\) 有严格正的下界。该邻域长度为正，故 \(\int_a^b f^2>0\)，矛盾。
+\end{description}
+\subsection*{三、分析题}
+\begin{description}
+\item[1.] 因为 \(\cos(\pi/2-x)=\sin x=x-x^3/6+O(x^5)\)，所以 \(f(x)=x^4-x^5/6+O(x^7)\)，从而 \(f(x)/x^4\to1\)。因此 \(0\) 是严格局部极小点。
+\item[2.] 对固定 \(x\in(0,1)\)，有 \(n(x-1)\to-\infty\)，故 \(f_n(x)\to0\)。但 \(\sup_{0<x<1}e^{n(x-1)}=1\)，故不一致收敛。
+\end{description}
+\end{document}

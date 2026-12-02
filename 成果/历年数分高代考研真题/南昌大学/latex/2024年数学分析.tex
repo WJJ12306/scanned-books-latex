@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S01/110--111，解析据 S06/1307--1316。
+\begin{center}
+{\Large\bfseries 南昌大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （10 分）求极限 \(\displaystyle\lim_{n\to\infty}
+\frac{\sqrt[n]{2024}(1-\cos(1/n^2))n^3}{\sqrt{n^2+1}-n}\)。
+\item[二、] （10 分）求定积分 \(\displaystyle\int_0^\pi e^x\cos^2x\,\dd x\)。
+\item[三、] （10 分）计算曲线积分
+\[
+ I=\int_C\frac{y^2}{\sqrt{1+x^2}}\,\dd x
+  +\left[4x+2y\ln\left(x+\sqrt{1+x^2}\right)\right]\dd y .
+\]
+其中 \(C\) 是圆周 \(x^2+y^2=1\) 从 \(A(1,0)\) 逆时针到 \(B(-1,0)\) 的半圆。
+\item[四、] （10 分）求幂级数 \(\displaystyle\sum_{n=0}^\infty\frac{x^{4n+1}}{4n+1}\) 的和函数。
+\item[五、] （15 分）设 \(f\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内二阶可导。证明存在 \(\xi\in(a,b)\) 使
+\[
+ f(b)-2f\left(\frac{a+b}{2}\right)+f(a)=\frac{(b-a)^2}{4}f''(\xi).
+\]
+\item[六、] （15 分）求函数
+\[
+ f(x,y)=\begin{cases}
+ (x^3-y^3)/(x^2+y^2),&x^2+y^2\ne0,\\
+ 0,&x^2+y^2=0
+ \end{cases}
+\]
+的偏导数，并讨论 \(f(x,y)\) 在原点的可微性。
+\item[七、] （15 分）讨论级数 \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{n^{\alpha+1/n}}\)（\(\alpha>0\)）的绝对收敛性和条件收敛性。
+\item[八、] （15 分）求积分 \(\displaystyle I=\int_0^{+\infty}\frac{e^{-x^2}-e^{-2x^2}}x\,\dd x\)。
+\item[九、] （15 分）设 \(x_0=a\in(0,\pi/2)\)，\(x_n=\sin x_{n-1}\)（\(n=1,2,\ldots\)）。证明：
+\par （1）\(\{x_n\}\) 的极限存在且为零。
+\par （2）\(\displaystyle\lim_{n\to\infty}\sqrt{n/3}\,x_n=1\)。
+\item[十、] （15 分）设 \(f\) 在 \((0,+\infty)\) 内可导，且 \(\lim_{x\to+\infty}f(x)\) 与 \(\lim_{x\to+\infty}f'(x)\) 均存在。证明 \(\lim_{x\to+\infty}f'(x)=0\)。
+\item[十一、] （20 分）设 \(f\) 在 \([a,+\infty)\) 上一致连续，\(g\) 在 \([a,+\infty)\) 上连续，且 \(\lim_{x\to+\infty}[f(x)-g(x)]=0\)。证明 \(g\) 在 \([a,+\infty)\) 上一致连续。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] \(\sqrt[n]{2024}\to1\)，且 \(n^3(1-\cos(1/n^2))\sim1/(2n)\)。分母有理化也得 \(\sqrt{n^2+1}-n=1/(\sqrt{n^2+1}+n)\sim1/(2n)\)，故极限为 \(1\)。
+\item[二、] 由 \(\cos^2x=(1+\cos2x)/2\)，且 \(e^x(\cos2x+2\sin2x)/5\) 是 \(e^x\cos2x\) 的原函数，积分为
+\[
+ \frac12\left[(e^\pi-1)+\frac{e^\pi-1}{5}\right]=\frac35(e^\pi-1).
+\]
+\item[三、] 记被积表达式为 \(P\,\dd x+Q\,\dd y\)。由
+\(\frac{\mathrm d}{\mathrm d x}\ln(x+\sqrt{1+x^2})=1/\sqrt{1+x^2}\)，有 \(Q_x-P_y=4\)。
+沿 \(x\) 轴从 \(B\) 回到 \(A\) 以封闭曲线，该线段积分为零。由 Green 公式，所求为 \(4\) 乘单位上半圆面积，即 \(2\pi\)。
+\item[四、] 令和函数为 \(S\)，则在 \(|x|<1\) 内逐项求导得 \(S'(x)=1/(1-x^4)\)。由 \(S(0)=0\) 并作部分分式分解，
+\[
+ S(x)=\int_0^x\frac{\dd t}{1-t^4}
+ =\frac14\ln\frac{1+x}{1-x}+\frac12\arctan x .
+\]
+在 \(x=\pm1\) 均发散，故收敛域为 \((-1,1)\)。
+\item[五、] 设 \(m=(a+b)/2,\ h=(b-a)/2\)，令 \(L(x)\) 为端点连线。取
+\(K=[f(a)+f(b)-2f(m)]/(2h^2)\)，则
+\(\Phi(x)=f(x)-L(x)-K(x-a)(x-b)\) 在 \(a,m,b\) 处为零。两次应用 Rolle 定理，得 \(\Phi''(\xi)=0\)，即 \(f''(\xi)=2K\)，整理即为所证。
+\item[六、] 当 \((x,y)\ne(0,0)\) 时由商法则得
+\[
+ f_x=\frac{x^4+3x^2y^2+2xy^3}{(x^2+y^2)^2},\qquad
+ f_y=\frac{-2x^3y-3x^2y^2-y^4}{(x^2+y^2)^2}.
+\]
+在原点，直接作差商得 \(f_x(0,0)=1,\ f_y(0,0)=-1\)。若可微，线性主部应为 \(x-y\)，但余项为 \(xy(x-y)/(x^2+y^2)\)，沿 \(y=2x\) 除以 \(\sqrt{x^2+y^2}\) 的绝对值为 \(2/(5\sqrt5)\)，所以不可微。
+\item[七、] \(n^{-1/n}\to1\)，故绝对值级数与 \(\sum n^{-\alpha}\) 同敛散。
+设 \(\phi(x)=(\alpha+1/x)\ln x\)，则 \(\phi'(x)=\alpha/x+(1-\ln x)/x^2\) 最终为正，故 \(e^{-\phi(n)}\) 最终单调趋于零。由交错级数判别，所有 \(\alpha>0\) 都收敛，其中 \(\alpha>1\) 时绝对收敛，\(0<\alpha\le1\) 时条件收敛。
+\item[八、] 令 \(t=x^2\)，则 \(I=\tfrac12J(2)\)，其中 \(J(b)=\int_0^\infty(e^{-t}-e^{-bt})/t\,\dd t\)（\(b>0\)）。在任意紧参数区间内，被积函数对 \(b\) 的导数可由某个可积指数函数控制，故 \(J'(b)=\int_0^\infty e^{-bt}\dd t=1/b\)。由 \(J(1)=0\)，得 \(I=\frac12\ln2\)。
+\item[九、] （1）\(0<\sin t<t\) 对 \(0<t<\pi/2\) 成立，故 \(\{x_n\}\) 递减并有非负极限。极限 \(L=\sin L\)，故 \(L=0\)。
+\par （2）由 \(x_{n+1}=x_n-x_n^3/6+O(x_n^5)\)，得 \(x_n^2-x_{n+1}^2=x_n^4/3+O(x_n^6)\)，且 \(x_{n+1}/x_n\to1\)。因此 \(1/x_{n+1}^2-1/x_n^2\to1/3\)。对差分取 Cesàro 平均，得 \(1/(nx_n^2)\to1/3\)，故 \(\sqrt{n/3}\,x_n\to1\)。
+\item[十、] 设 \(f'(x)\to B\)。若 \(B>0\)，则对充分大的 \(x\) 有 \(f'(x)>B/2\)。固定足够大的 \(R\)，由中值定理 \(f(x)-f(R)\ge(B/2)(x-R)\)，与 \(f\) 有有限极限矛盾。若 \(B<0\)，对 \(-f\) 同理。故 \(B=0\)。
+\item[十一、] 设 \(h=g-f\)，则 \(h\) 连续并趋于零。给定 \(\varepsilon>0\)，取 \(R>a\) 使 \(x\ge R\) 时 \(|h(x)|<\varepsilon/2\)，故尾区间上任意两点的函数值相差小于 \(\varepsilon\)。由 \(h\) 在 \([a,R+1]\) 上一致连续，取对应 \(\delta\le1\)。若 \(x,y\ge a\) 且 \(|x-y|<\delta\)，则二者均在 \([a,R+1]\) 或均在 \([R,+\infty)\)，故 \(|h(x)-h(y)|<\varepsilon\)。因此 \(h\) 一致连续，\(g=f+h\) 也一致连续。
+\end{description}
+\end{document}

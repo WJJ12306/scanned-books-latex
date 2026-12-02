@@ -1,0 +1,90 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S05/72，解析据 S06/1363--1372。
+\begin{center}
+{\Large\bfseries 中国海洋大学\quad 2025 年\quad 数学分析}\\
+回忆版
+\end{center}
+\section*{试题}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 计算 \(\displaystyle\lim_{n\to\infty}n^2(\sqrt[n]2-\sqrt[n+1]2)\)。
+\item[2.] 忘了。
+\item[3.] 计算 \(\displaystyle\int_0^\infty\frac{e^{2x}-e^x}{x}\,\dd x\)（须判断可计算性）。
+\end{description}
+\subsection*{二、判断题}
+\begin{description}
+\item[1.] 设函数列 \(\{f_n\},\{g_n\}\) 分别一致收敛于 \(f,g\)。问 \(\{f_ng_n\}\) 是否一致收敛于 \(fg\)。
+\item[2.] 若 \(a_n>0\)，\(\{a_n\}\) 单调递减且 \(\sum_{n=0}^\infty a_n\) 收敛，则 \(na_n\to0\)。
+\item[3.] 判断积分 \(\displaystyle\int_2^\infty\frac{\sin^2x}{x^\lambda(x^\lambda+\sin x)}\,\dd x\) 的敛散性。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[1.] 设 \(f(x,y)\) 在 \((x_0,y_0)\) 连续，\(f_x,f_y\) 可微，证明 \(f_{xy}(x_0,y_0)=f_{yx}(x_0,y_0)\)。
+\item[2.] 设正项级数 \(\sum_{n=1}^\infty u_n\) 收敛。证明重排各项后按有限组相加得到的级数也收敛。
+\end{description}
+\begin{description}
+\item[四、] 考察隐式曲线 \(F(x,y)=x^3+y^3-3xy=0\)。
+\par （1）求渐近线。
+\par （2）求 \(y=f(x)\) 的二阶导数和极值。
+\item[五、] 用有限覆盖定理证明闭区间上的零点存在定理。
+\item[六、] 设 \(D=\{(x,y):x^2+y^2\le1\}\)，\(H\) 为 \(D\) 上的调和函数，即 \(H_{xx}+H_{yy}=0\)。证明若 \(H\equiv1\) 于 \(\partial D\)，则 \(H\equiv1\) 于 \(D\)。
+\item[七、] 计算
+\[
+ I=\iint_S\frac{x\,\dd y\,\dd z+y\,\dd z\,\dd x+z\,\dd x\,\dd y}{(x^2+y^2+z^2)^{3/2}},
+\]
+其中 \(S\) 是单位上半球面，取上侧。
+\item[八、] 求椭球面 \(x^2+2y^2+3z^2=1\) 与坐标平面 \(xOy\) 围成区域的体积。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 令 \(a=\ln2,\ \varphi(x)=e^{a/x}\)。在 \([n,n+1]\) 上用中值定理，得
+\(n^2(\varphi(n)-\varphi(n+1))=a(n/\xi_n)^2 e^{a/\xi_n}\)，其中 \(n<\xi_n<n+1\)。故极限为 \(\ln2\)。
+\item[2.] 缺失。
+\item[3.] 在零点附近，被积函数为 \(1+O(x)\)。对 \(x\ge1\)，有 \(e^{2x}-e^x\ge e^{2x}/2\)，故尾积分发散到 \(+\infty\)。
+\end{description}
+\subsection*{二、判断题}
+\begin{description}
+\item[1.] 一般不成立。取实轴上的 \(f_n(x)=x+1/n,\ g_n(x)=1/n\)，分别一致趋于 \(x,0\)，但乘积 \((x+1/n)/n\) 在实轴上无界。
+\item[2.] 正确。令 \(m=\lfloor n/2\rfloor+1\)，则 \(0\le na_n/2\le\sum_{k=m}^n a_k\)。由于级数收敛，右端趋于零。
+\item[3.] 对 \(\lambda>0\)，被积函数在 \([2,\infty)\) 连续，且在尾区间与 \(\sin^2x/x^{2\lambda}\) 可作上下常数倍比较。若 \(\lambda>1/2\)，由 \(x^{-2\lambda}\) 可积得收敛。若 \(0<\lambda\le1/2\)，在各区间 \([k\pi+\pi/4,k\pi+3\pi/4]\) 上有 \(\sin^2x\ge1/2\)，相应积分下界是常数乘 \(k^{-2\lambda}\)，故发散。
+\par 若 \(\lambda=0\)，在 \(x=3\pi/2+2k\pi\) 处分母有二阶零点且分子趋于 \(1\)。若 \(\lambda<0\)，在充分大的区间 \([2k\pi-\pi/6,2k\pi]\) 内，\(x^\lambda+\sin x\) 由负变正且导数为正，因此有简单零点，分子在该点非零。两种情形均出现不可积奇点。综上当且仅当 \(\lambda>1/2\) 时收敛。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[1.] 记 \(P=(x_0,y_0)\)，取边长 \(h>0\) 的小矩形。令 \(\Delta\) 为四个顶点的交叉差分。
+先在横向用一元中值定理，得
+\[
+ \Delta/h=f_x(x_0+\theta h,y_0+h)-f_x(x_0+\theta h,y_0),
+ \qquad 0<\theta<1.
+\]
+由 \(f_x\) 在 \(P\) 可微，右侧展开为 \(h f_{xy}(P)+o(h)\)，其中横向线性项抵消。交换两方向，得 \(\Delta/h=h f_{yx}(P)+o(h)\)。两式除以 \(h\) 后令 \(h\downarrow0\)，即得相等。此证明只要求 \(f_x,f_y\) 在 \(P\) 可微。
+\item[2.] 设原和为 \(S\)。每个分组部分和由原级数中互异的有限项组成，故不超过 \(S\)，又随组数单调递增，因而收敛。若每项恰好出现一次，则对任意 \(N\)，前 \(N\) 个原项最终全部计入部分和，令 \(N\to\infty\) 得重排后的和仍为 \(S\)。
+\end{description}
+\begin{description}
+\item[四、] （1）记 \(s=x+y,\ q=x^2-xy+y^2>0\)（原点之外）。曲线方程等价于 \((s+1)q=s^2\)。沿无界曲线，\(q\to\infty\)，而 \(0\le s^2/q\le4\)，故 \(s\) 有界，进一步 \(s+1=s^2/q\to0\)。无界分支可由 \(y=tx,\ x=3t/(1+t^3)\) 在 \(t\to-1\) 时看出，故渐近线为 \(x+y+1=0\)。
+\par （2）当 \(y^2\ne x\) 时，隐式求导两次得
+\[
+ y'=\frac{y-x^2}{y^2-x},\qquad
+ y''=\frac{2y'-2x-2y(y')^2}{y^2-x}.
+\]
+令 \(y'=0\)，在正则分支得唯一候选点 \((\sqrt[3]2,\sqrt[3]4)\)。该处 \(y''=-2<0\)，故是局部极大点，极大值 \(\sqrt[3]4\)。
+原点为曲线奇点。在参数表示 \(x=3t/(1+t^3),\,y=3t^2/(1+t^3)\) 中，\(t\) 接近零给出一条可写为 \(y=f(x)\) 的分支，其在原点有局部极小值 \(0\)。
+\item[五、] 若 \(f\in C[a,b]\)、\(f(a)f(b)<0\)，反设无零点。每一点便有相对开邻域，使 \(f\) 在其上与该点同号。取有限子覆盖，再取其 Lebesgue 数 \(\delta>0\)。将 \([a,b]\) 分成长度小于 \(\delta\) 的小区间，每小区间两端同号。逐段传递可知 \(f(a)\) 与 \(f(b)\) 同号，矛盾，故存在内点零点。
+\item[六、] 在闭圆盘连续、内部调和的通常条件下，对 \(H-1\) 与 \(1-H\) 分别用最大值原理，因边值都为零，二者均不超过零。故 \(H\equiv1\)。
+\item[七、] 在单位球面，分母为 \(1\)，向量场为 \((x,y,z)\)，正好是上半球面的外单位法向量。因此通量等于上半球面面积 \(2\pi\)。
+\item[八、] 椭球半轴为 \(1,1/\sqrt2,1/\sqrt3\)，体积为 \(4\pi/(3\sqrt6)\)。平面 \(z=0\) 将其分为等体积两部分，所求为 \(2\pi/(3\sqrt6)\)。
+\end{description}
+\end{document}

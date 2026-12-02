@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S01/115--116，解析据 S06/1353--1362。
+\begin{center}
+{\Large\bfseries 中国海洋大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{x\to0}\frac1x\left(\frac1x-\cos x\right)\)。
+\item[2.] 利用 \(\frac1{n+1}<\ln(1+1/n)<1/n\)（\(n\) 为正整数），计算 \(\displaystyle\lim_{n\to\infty}\frac{1+\frac12+\cdots+\frac1n}{\ln n}\)。
+\item[3.] 已知 \(\displaystyle\int_0^{+\infty}\frac{\sin x}{x}\,\dd x=\frac\pi2\)，计算 \(\displaystyle\int_0^{+\infty}\left(\frac{\sin(\alpha x)}x\right)^2\dd x\)（\(\alpha>0\)）。
+\end{description}
+\subsection*{二、判断题（须加以说明）}
+\begin{description}
+\item[1.] 判断正误：若 \(f\) 是 \([a,b]\) 上的非负函数，且 \(\int_a^b f(x)\,\dd x=0\)，则一定存在 \([a,b]\) 内的非空开区间使 \(f\) 恒为零。
+\item[2.] 设 \(f_n(x)=x^n-x^{3n}\)，\(0\le x\le1\)，判断 \(\{f_n\}\) 在 \([0,1]\) 上的收敛性和一致收敛性。
+\item[3.] 判断正误：在 \([0,1]\) 上存在函数，使它在每个有理点处连续，而在每个无理点处不连续。
+\item[4.] 设 \(a_n>0\) 且级数 \(\sum_{n=1}^\infty a_n\) 发散，判断 \(\displaystyle\sum_{n=1}^\infty\frac{a_n}{1+n^2a_n}\) 的敛散性。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[1.] 设 \(f(x)\) 为 \(x_0\) 的某个去心左邻域上的单调有界函数，证明 \(\lim_{x\to x_0^-}f(x)\) 存在。
+\item[2.] 叙述并证明 Lagrange 中值定理。
+\end{description}
+\begin{description}
+\item[四、] 设 \(f\) 在 \([0,1]\) 上连续，且 \(f(0)=f(1)\)。证明对任意正整数 \(n\)，存在 \(\xi\in[0,1-1/n]\) 使 \(f(\xi+1/n)=f(\xi)\)。
+\item[五、] 设 \(f\) 为 \([0,+\infty)\) 上的正值单调递减函数，且 \(\int_0^{+\infty}f(x)\,\dd x\) 收敛。证明
+\[
+ \lim_{h\to0^+}h\sum_{n=1}^\infty f(nh)=\int_0^{+\infty}f(x)\,\dd x .
+\]
+\item[六、] 计算第二类曲线积分 \(\displaystyle I=\int_L\frac{(x+y)\,\dd x-(x-y)\,\dd y}{x^2+y^2}\)，其中 \(L\) 是从 \(A(-1,0)\) 到 \(B(1,0)\) 的一条在 \(x\) 轴上侧且不通过原点的光滑曲线。
+\item[七、] 求 \(f(x,y,z)=x^4+y^4+z^4\) 在 \(xyz=1\) 下的极值，并判断极值类型，说明理由。
+\item[八、] 计算 \(\iiint_\Omega z\,\dd x\,\dd y\,\dd z\)。\(\Omega\) 是球面 \(x^2+y^2+z^2=8\) 的上半部分与抛物面 \(z=(x^2+y^2)/2\) 所围的立体。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 原式为 \((1-x\cos x)/x^2\)，当 \(x\to0\) 时分子趋于 \(1\)，故极限为 \(+\infty\)。
+\item[2.] 记 \(H_n=\sum_{k=1}^n1/k\)。将给出的不等式从 \(k=1\) 加到 \(n-1\)，得 \(H_n-1<\ln n<H_{n-1}\)，故 \(1<H_n/\ln n<1+1/\ln n\)，结果为 \(1\)。
+\item[3.] 令 \(u=\alpha x\)，原积分等于 \(\alpha\int_0^\infty\sin^2 u/u^2\,\dd u\)。分部积分的边界项 \(-\sin^2u/u\) 在两端均趋零，余下为 \(\int_0^\infty\sin(2u)/u\,\dd u=\pi/2\)。故结果为 \(\pi\alpha/2\)。
+\end{description}
+\subsection*{二、判断题}
+\begin{description}
+\item[1.] 错。取 \([0,1]\) 上的 Thomae 函数，无理点取零，既约有理数 \(p/q\) 处取 \(1/q\)。每个非空开区间都有有理数，函数在其中无法恒为零。给定 \(\varepsilon>0\)，可将有限个分母 \(q\) 小于等于 \(N\) 的点用总长度小于 \(\varepsilon/2\) 的区间覆盖，且取 \(1/N<\varepsilon/2\)。用这些区间的端点作分割，可令上和小于 \(\varepsilon\)，下和恒为零，故积分为零。
+\item[2.] 在 \(0\le x<1\) 及 \(x=1\) 都逐点趋于零。但令 \(t=x^n\)，则 \(f_n=t-t^3\)，其在 \(0\le t\le1\) 上最大值为 \(2/(3\sqrt3)\)。故不一致收敛。
+\item[3.] 错。函数的连续点集为 \(G_\delta\) 集：以振幅 \(\omega_f(x)\) 刻画连续性，集合 \(\{x:\omega_f(x)<1/m\}\) 相对开，所有这些集合的交就是连续点集。若有理点集是这样的交，其相对开集因包含稠密的有理点均稠密，无理点集便是可数个闭无内点集之并。又有理点是可数个单点之并，这与 \([0,1]\) 上的 Baire 定理矛盾。
+\item[4.] 由 \(0<a_n/(1+n^2a_n)<1/n^2\)，直接比较得收敛。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[1.] 若 \(f\) 单调递增，取左邻域上值域的上确界 \(L\)。任给 \(\varepsilon>0\)，可取 \(x_1<x_0\) 使 \(f(x_1)>L-\varepsilon\)，于是 \(x_1<x<x_0\) 时 \(L-\varepsilon<f(x_1)\le f(x)\le L\)。故左极限为 \(L\)。单调递减时用下确界同理。
+\item[2.] 若 \(f\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内可导，则存在 \(\xi\in(a,b)\) 使 \(f'(\xi)=[f(b)-f(a)]/(b-a)\)。证明：从 \(f(x)\) 减去连接端点的直线，所得函数在两端取值相同。对所得函数应用 Rolle 定理即得。
+\end{description}
+\begin{description}
+\item[四、] 当 \(n=1\) 时，\(\xi=0\) 满足等式。当 \(n\ge2\) 时，令 \(g(x)=f(x+1/n)-f(x)\)，\(0\le x\le1-1/n\)。由 \(\sum_{k=0}^{n-1}g(k/n)=f(1)-f(0)=0\)，这些点中若有正有负，介值定理给出一个正的零点。否则所有这些值均为零，可取 \(\xi=1/n>0\)。
+\item[五、] 对 \(x\in[(n-1)h,nh]\)，有 \(f(nh)\le f(x)\le f((n-1)h)\)。积分求和得
+\[
+ 0\le \int_0^{+\infty}f(x)\,\dd x-h\sum_{n=1}^\infty f(nh)\le hf(0).
+\]
+令 \(h\to0^+\)，由夹逼定理即得。
+\item[六、] 被积微分式等于 \(\mathrm d\ln r-\mathrm d\theta\)，其中 \(r=\sqrt{x^2+y^2}\)，沿上半平面取连续极角 \(\theta\in[0,\pi]\)。由起终点 \(r=1\) 且极角从 \(\pi\) 到 \(0\)，结果为 \(\pi\)。
+\item[七、] 由算术--几何平均不等式，\(f\ge3(x^4y^4z^4)^{1/3}=3\)。等号在 \(|x|=|y|=|z|=1,\ xyz=1\) 的四点成立。若有任何局部极值，Lagrange 乘子方程给出 \(4x^4=4y^4=4z^4\)，因为约束的梯度处处非零。故仅有上述四个极小点。沿 \(y=1,z=1/x\)，令 \(x\to+\infty\)，可见函数无上界。
+\item[八、] 设 \(r=\sqrt{x^2+y^2}\)，由两曲面相交得 \(r=2\)。柱坐标下
+\[
+ \iiint_\Omega z\,\dd V
+ =2\pi\int_0^2 r\int_{r^2/2}^{\sqrt{8-r^2}}z\,\dd z\,\dd r
+ =\pi\int_0^2 r(8-r^2-r^4/4)\,\dd r
+ =\frac{28\pi}{3}.
+\]
+\end{description}
+\end{document}

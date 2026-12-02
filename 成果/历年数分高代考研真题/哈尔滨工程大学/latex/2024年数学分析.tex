@@ -1,0 +1,102 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S01/77--78，解析据 S06/936--945。
+\begin{center}
+{\Large\bfseries 哈尔滨工程大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 令 \(A,B\) 为任意非空有界实数集，定义
+\(A+B=\{x+y:x\in A,y\in B\}\)，\(A-B=\{x-y:x\in A,y\in B\}\)。证明
+\(\sup(A+B)=\sup A+\sup B\)，\(\sup(A-B)=\sup A-\inf B\)。
+\item[2.] 计算 \(\displaystyle\lim_{n\to\infty}\sin(n!\alpha\pi)\)，其中 \(\alpha\) 为有理数。
+\item[3.] 求曲线 \((x^2/a^2+y^2/b^2)^2=x^2+y^2\) 所围平面图形的面积。
+\item[4.] 设 \(f(x,y)\) 在 \(P(x_0,y_0)\) 处可微，\(\ell_1,\dots,\ell_n\) 是在 \(P\) 处给定的 \(n\) 个方向不同的单位向量，相邻向量夹角为 \(2\pi/n\)。计算 \(\displaystyle\sum_{i=1}^n \frac{\partial f(x_0,y_0)}{\partial \ell_i}\)。
+\item[5.] 令 \(x=\frac1n\sum_{k=1}^n x_k\)，其中 \(x_k\in(0,\pi)\)。证明
+\(\displaystyle\prod_{k=1}^n\frac{\sin x_k}{x_k}\le\left(\frac{\sin x}x\right)^n\)。
+\item[6.] 求 \(f(x)=[x]\sin(\pi x)\) 的单侧导数。
+\item[7.] 如果 \(f\) 在 \([0,1]\) 上二次可微，\(f''\) 有界且黎曼可积，证明
+\[
+ \lim_{n\to\infty}n^2\left(\int_0^1 f(x)\,\dd x-\frac1n\sum_{i=1}^n f\left(\frac{2i-1}{2n}\right)\right)
+ =\frac{f'(1)-f'(0)}{24}.
+\]
+\item[8.] 令
+\[
+ u_n(x)=\begin{cases}
+ -n,&x\le-n,\\ x,&-n<x\le n,\\ n,& x>n.
+ \end{cases}
+\]
+设 \(f(x)\) 为实值函数。证明：\(f\) 连续当且仅当对任意固定的正整数 \(n\)，\(g_n(x)=u_n(f(x))\) 都是 \(x\) 的连续函数。
+\item[9.] 假设 \(f\in C^\infty[0,1]\)，\(f\not\equiv0\)，并且对 \(n=0,1,2,\dots\)，有 \(f^{(n)}(0)=f^{(n)}(1)=0\)。若实数列 \(\{a_n\}\) 使 \(\sum_{n=1}^\infty a_nf^{(n)}(x)\) 在 \([0,1]\) 上一致收敛，证明 \(n!a_n\to0\)。
+\item[10.] 证明 \(\displaystyle H_n(x)=(-1)^n e^{x^2}\frac{\mathrm d^n}{\mathrm dx^n}(e^{-x^2})\) 的所有根都是实数。
+\item[11.] 计算第二类曲面积分
+\[
+ \iint_S(f+x)\,\dd y\,\dd z+2f\,\dd z\,\dd x+(f+z)\,\dd x\,\dd y ,
+\]
+其中 \(f=f(x,y,z)\) 为连续函数，\(S\) 为平面 \(x-y+z=1\) 在 \(x\ge0,\ y\le0,\ z\ge0\) 的部分，取上侧。
+\item[12.] 设 \(f(x,y)\) 定义在 \(x^2+y^2\le1\) 上，具有连续偏导数，且 \(|f(x,y)|\le1\)。证明圆盘内有一点 \((x_0,y_0)\)，使得
+\[
+ |f_x(x_0,y_0)|^2+|f_y(x_0,y_0)|^2<16 .
+\]
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 记 \(\alpha=\sup A,\ \beta=\sup B,\ \gamma=\inf B\)。对任意 \(x\in A,y\in B\)，有 \(x+y\le\alpha+\beta,\ x-y\le\alpha-\gamma\)。给定 \(\varepsilon>0\)，分别选择 \(x>\alpha-\varepsilon/2\)，以及 \(y>\beta-\varepsilon/2\) 或 \(y<\gamma+\varepsilon/2\)。相应得到 \(x+y>\alpha+\beta-\varepsilon\) 或 \(x-y>\alpha-\gamma-\varepsilon\)，两条上确界等式成立。
+\item[2.] 写 \(\alpha=p/q\)，其中 \(p\in\mathbb Z,\ q\) 为正整数。当 \(n\ge q\) 时 \(q\mid n!\)，于是 \(n!\alpha\) 为整数，正弦为零，故极限为零。
+\item[3.] 设 \(a,b\ne0\)。极坐标下的外边界为 \(r=(\cos^2\theta/a^2+\sin^2\theta/b^2)^{-1}\)。面积为 \(\frac12\int_0^{2\pi}r^2\,\dd\theta\)。令 \(A=b^2,B=a^2\)，利用公式
+\[
+ \int_0^{2\pi}\frac{\dd\theta}{(A\cos^2\theta+B\sin^2\theta)^2}
+ =\frac{\pi(A+B)}{(AB)^{3/2}}
+\]
+（由对称性及 \(t=\tan\theta\) 可得），代入得面积 \(\pi|ab|(a^2+b^2)/2\)。若 \(a,b>0\)，绝对值可去掉。
+\item[4.] 各方向导数为 \(\nabla f(P)\cdot\ell_i\)。这些方向在单位圆上等间隔排列，其向量和为零，故所求为零。
+\item[5.] 设 \(\phi(t)=\ln(\sin t/t)\)，则在 \(0<t<\pi\) 时
+\(\phi''(t)=1/t^2-1/\sin^2 t<0\)。由 Jensen 不等式，\(\frac1n\sum_k\phi(x_k)\le\phi(x)\)。取指数即得。
+\item[6.] 若 \(x\notin\mathbb Z\)，取整函数在 \(x\) 附近恒定，故两侧导数均为 \([x]\pi\cos(\pi x)\)。若 \(x=m\in\mathbb Z\)，则 \(f(m)=0\)，且在右侧取整为 \(m\)，左侧为 \(m-1\)。由差商得
+\(f'_+(m)=m(-1)^m\pi,\ f'_-(m)=(m-1)(-1)^m\pi\)。
+\item[7.] 记 \(h=1/n,\ m_i=(2i-1)/(2n),\ I_i=[(i-1)h,ih]\)。Taylor 公式在每个 \(I_i\) 上给出
+\[
+ f(x)-f(m_i)-f'(m_i)(x-m_i)=\tfrac12 f''(\xi_x)(x-m_i)^2,\qquad \xi_x\in I_i .
+\]
+用 \(f''\) 在 \(I_i\) 上的下、上界 \(L_i,U_i\) 分别估计右边。积分后一次项为零，且 \(\tfrac12\int_{I_i}(x-m_i)^2\,\dd x=h^3/24\)，故
+\[
+ \frac{h}{24}\sum_i L_i
+ \le n^2\left(\int_0^1 f(x)\,\dd x-h\sum_i f(m_i)\right)
+ \le \frac{h}{24}\sum_i U_i .
+\]
+因 \(f''\) 黎曼可积，两端同趋于 \(\frac1{24}\int_0^1 f''(x)\,\dd x\)。以 \(f'\) 为原函数，此值为 \((f'(1)-f'(0))/24\)。
+\item[8.] 若 \(f\) 连续，\(u_n\) 连续，故复合连续。反之，在任一点 \(x_0\) 取正整数 \(N>|f(x_0)|+1\)。由 \(u_N\circ f\) 在 \(x_0\) 连续，邻域内有 \(|u_N(f(x))-f(x_0)|<1\)，这排除了 \(f(x)\ge N\) 或 \(f(x)\le-N\)。因此在该邻域 \(u_N(f(x))=f(x)\)，由复合函数的连续性即得 \(f\) 在 \(x_0\) 连续。
+\item[9.] 一致收敛给出 \(\|a_nf^{(n)}\|_\infty\to0\)。因 \(f\not\equiv0\)，存在整数 \(m\ge0\) 使 \(\int_0^1x^mf(x)\,\dd x\ne0\)，否则由多项式稠密性得到 \(\int_0^1f(x)^2\,\dd x=0\)。
+利用端点条件分部积分 \(n\) 次，
+\[
+ \int_0^1 x^{n+m}a_nf^{(n)}(x)\,\dd x
+ =(-1)^n a_n\frac{(n+m)!}{m!}\int_0^1x^m f(x)\,\dd x.
+\]
+左侧绝对值不超过 \(\|a_nf^{(n)}\|_\infty\)，故 \(a_n(n+m)!\to0\)，从而 \(a_nn!\to0\)。
+\item[10.] 由 Rodrigues 公式可递推得 \(H_{n+1}=2xH_n-H_n'\)，故 \(H_n\) 是 \(n\) 次多项式。对任意次数小于 \(n\) 的多项式 \(P\)，由分部积分 \(n\) 次得到
+\[
+ \int_{\mathbb R}H_n(x)P(x)e^{-x^2}\,\dd x=0 .
+\]
+边界项均因高斯衰减而为零。若 \(H_n\) 仅有 \(m<n\) 个互异的奇重实根，取这些实根的一次因子之积 \(P\)，则 \(H_nP\) 在实轴上不变号且不恒为零，与上式矛盾。故 \(H_n\) 有 \(n\) 个互异实根。
+\item[11.] 写 \(z=1-x+y\)，投影为 \(0\le x\le1,\ x-1\le y\le0\)。上侧有向面积元为 \((1,-1,1)\dd x\,\dd y\)，各 \(f\) 项抵消，故
+\[
+ I=\int_0^1\int_{x-1}^0(x+z)\,\dd y\,\dd x
+   =\int_0^1\int_{x-1}^0(1+y)\,\dd y\,\dd x=\frac13.
+\]
+\item[12.] 取 \(\sigma\in\{1,-1\}\) 使 \(\sigma f(0,0)\ge0\)，令 \(F(x,y)=\sigma f(x,y)-x^2-y^2\)。在单位圆周上 \(F\le0\)，而在圆心 \(F\ge0\)。若最大值大于零，其最大点在圆盘内部。若最大值等于零，圆心就是最大点。故可取内点 \((x_0,y_0)\) 使 \(\nabla F(x_0,y_0)=0\)，从而
+\[
+ |f_x(x_0,y_0)|^2+|f_y(x_0,y_0)|^2=4(x_0^2+y_0^2)<4<16 .
+\]
+\end{description}
+\end{document}

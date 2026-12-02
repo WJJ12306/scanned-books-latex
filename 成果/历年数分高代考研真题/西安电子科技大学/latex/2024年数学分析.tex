@@ -1,0 +1,171 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\Large\bfseries 西安电子科技大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 计算题（每题 7 分，共 42 分）。
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{n\to\infty}\sqrt[n]{1+a^n+(a^2/2)^n}\)（\(a>0\)）。
+\item[2.] 求不定积分 \(\displaystyle\int e^{-\sin x}\frac{\sin 2x}{\sin^4(\pi/4-x/2)}\dd x\)。
+\item[3.] 求极限 \(\displaystyle\lim_{x\to0}\frac{6(\sqrt[3]{2-\cos x}-1)+\ln(1-x^2)}{x^4}\)。
+\item[4.] 求重积分 \(\displaystyle\iint_D e^{y/(x+y)}\dd x\dd y\)，其中 \(D\) 是 \(x+y=1,\ x=0,\ y=0\) 所围成的区域。
+\item[5.] 求曲线积分 \(\displaystyle\oint_L\frac{x\dd y-y\dd x}{4x^2+y^2}\)，其中 \(L\) 是圆周 \((x-1)^2+y^2=R^2\)，取逆时针方向。
+\item[6.] 设 \(\Sigma\) 是 \(z=2-x^2-y^2\) 介于 \(z=1\) 和 \(z=2\) 之间的部分，取上侧，求曲面积分
+\[
+ \iint_\Sigma (x^3z+x)\dd y\dd z-x^2yz\dd z\dd x-x^2z^2\dd x\dd y.
+\]
+\end{description}
+\item[二、] 判断下列命题是否正确，若正确请给出证明，若错误则给出反例。每题 6 分，共 24 分。
+\begin{description}
+\item[1.] 若数列 \(\{a_n\}\) 以 \(0\) 为极限，数列 \(\{b_n\}\) 收敛，则级数 \(\sum_{n=1}^{\infty}a_nb_n\) 收敛。
+\item[2.] 设 \(f\colon\mathbb R\to\mathbb R\) 是连续映射，\(f_n=f\circ f\circ\cdots\circ f\) 为 \(f\) 的 \(n\) 次复合，若存在 \(x_0\in\mathbb R\) 使得数列 \(\{f_n(x_0)\}\) 收敛到 \(a\)，则 \(a\) 是 \(f\) 的不动点，即 \(f(a)=a\)。
+\item[3.] 设 \(f(x),f_n(x)\)（\(n=1,2,\ldots\)）均在 \([0,1]\) 上连续，且 \(\{f_n(x)\}\) 在 \([0,1]\) 上收敛于 \(f(x)\)，则 \(\{f_n(x)\}\) 在 \([0,1]\) 上一致收敛于 \(f(x)\)。
+\item[4.] 设 \(D\) 是凸区域，若在 \(D\) 内满足 \(f_x(x,y)=0\)，则 \(f(x,y)\) 在 \(D\) 内的取值与 \(x\) 无关。
+\end{description}
+\item[三、] （12 分）讨论 \(a,b,c\) 取何值时，级数 \(\displaystyle\sum_{n=3}^{\infty}\frac{a^n}{n^b(\ln n)^c}\) 绝对收敛、条件收敛、发散。
+\item[四、] （12 分）二元函数 \(f(x,y)\) 在点 \((1,0)\) 的某邻域有一阶连续偏导数，且 \(f(1,0)=0\)，\(f_y(1,0)\ne0\)。证明方程
+\[
+ f\left(x,\int_0^t\cos u\dd u\right)=0
+\]
+在点 \((1,0)\) 的某邻域内可确定隐函数 \(t=\varphi(x)\)，并求 \(\varphi'(1)\)。
+\item[五、] （15 分）设 \(f(x,y,z)=\ln x+2\ln y+\ln z\)，求 \(f(x,y,z)\) 在 \(x^2+y^2+z^2=4r^2\)（\(x,y,z>0\)）下的极大值，其中 \(r\) 为正常数。并证明任意正实数 \(a,b,c\) 满足
+\[
+ ab^2c\le4\left(\frac{a+b+c}{4}\right)^4.
+\]
+\newpage
+\item[六、] （15 分）设 \(f(x)=\displaystyle\sum_{n=0}^{\infty}\frac1{2^n+x}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(f(x)\) 在 \([0,+\infty)\) 上可导且一致连续。
+\item 证明反常积分 \(\displaystyle\int_0^{+\infty} f(x)\dd x\) 发散。
+\end{enumerate}
+\item[七、] （15 分）设 \(f(x)\) 在 \([0,2]\) 上连续，\(h\in(0,\frac12)\)，记
+\[
+ f_h(x)=\frac1{h^2}\int_0^h\mathrm du_2\int_0^h f(x+u_1+u_2)\dd u_1.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(f_h(x)\) 在 \([0,1]\) 上二阶可导，并求 \(f_h''(x)\)。
+\item 若 \(f(x)\) 在 \(x_0\in[0,1]\) 处存在二阶导数，证明 \(\lim_{h\to0^+}f_h''(x_0)=f''(x_0)\)。
+\end{enumerate}
+\item[八、] （15 分）设 \(f(x)\) 在 \([a,b]\) 上黎曼可积。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明对任意 \(\varepsilon>0\)，存在区间 \([c,d]\subset[a,b]\)，使得 \(f(x)\) 在 \([c,d]\) 上的振幅 \(\omega_f<\varepsilon\)。
+\item 证明 \(f(x)\) 的连续点在 \([a,b]\) 上稠密，即对任意 \([\alpha,\beta]\subset[a,b]\)，\(f(x)\) 在 \([\alpha,\beta]\) 内部有连续点。
+\item 若 \(f(x)\ge0\)，证明 \(\displaystyle\int_a^bf(x)\dd x=0\) 当且仅当 \(f(x)\) 在其连续点恒为 \(0\)。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 计算题
+\begin{description}
+\item[1.] 令 \(M=\max\{1,a,a^2/2\}\)，则 \(M^n\le1+a^n+(a^2/2)^n\le3M^n\)。取 \(n\) 次方根并令 \(n\to\infty\)，由夹逼定理得极限为 \(M\)。比较三项可得
+\[
+ M=\begin{cases}
+ 1,&0<a\le1,\\
+ a,&1<a\le2,\\
+ a^2/2,&a>2.
+ \end{cases}
+\]
+\item[2.] 由 \(\sin^2(\pi/4-x/2)=(1-\sin x)/2\)，以及 \(\sin2x=2\sin x\cos x\)，令 \(u=\sin x\)，原积分化为
+\[
+ 8\int \frac{ue^{-u}}{(1-u)^2}\dd u=\frac{8e^{-u}}{1-u}+C,
+\]
+其中等式可直接求导验证。还原得 \(8e^{-\sin x}/(1-\sin x)+C\)。
+\item[3.] 令 \(u=1-\cos x=x^2/2-x^4/24+O(x^6)\)，则
+\[
+ (1+u)^{1/3}=1+\frac u3-\frac{u^2}9+O(u^3)=1+\frac{x^2}{6}-\frac{x^4}{24}+O(x^6).
+\]
+又 \(\ln(1-x^2)=-x^2-x^4/2+O(x^6)\)，故分子为 \(-3x^4/4+O(x^6)\)，所求极限为 \(-3/4\)。
+\item[4.] 令 \(u=x+y,\ v=y/(x+y)\)，则 \(x=u(1-v)\)，\(y=uv\)，逆变换行列式为 \(u\)。积分域内部化为 \(0<u<1,\ 0<v<1\)，原点是可忽略的单点，因此
+\[
+ \iint_D e^{y/(x+y)}\dd x\dd y=\int_0^1 u\dd u\int_0^1e^v\dd v=\frac{e-1}{2}.
+\]
+\item[5.] 作正向线性变换 \(X=2x,\ Y=y\)，则
+\[
+ \frac{x\dd y-y\dd x}{4x^2+y^2}
+ =\frac12\frac{X\dd Y-Y\dd X}{X^2+Y^2}.
+\]
+变换后为逆时针椭圆 \((X-2)^2+4Y^2=4R^2\)。右式沿曲线的积分是极角总增量的一半，即 \(\pi\) 乘以关于原点的绕数。故 \(0<R<1\) 时积分为 \(0\)，\(R>1\) 时为 \(\pi\)。\(R=1\) 时曲线过原点，原形式在那里无定义。若按参数积分作可去延拓，令 \(x=1+\cos t,\ y=\sin t\)，则在 \(t\ne\pi\) 时被积系数可约为 \(1/(5+3\cos t)\)，延拓后积分为
+\(\int_0^{2\pi}(5+3\cos t)^{-1}\dd t=2\pi/\sqrt{25-9}=\pi/2\)。
+\item[6.] 投影域 \(D\) 为单位圆盘，向上的有向面积元为 \((2x,2y,1)\dd x\dd y\)。点乘得
+\[
+ I=\iint_D(2x^4z+2x^2-2x^2y^2z-x^2z^2)\dd x\dd y,\qquad z=2-x^2-y^2.
+\]
+用极坐标，\(\cos^4\theta,\ \cos^2\theta\sin^2\theta,\ \cos^2\theta\) 在一周上的积分依次为 \(3\pi/4,\pi/4,\pi\)。于是
+\[
+ I=\pi\int_0^1(r^4z+2r^2-r^2z^2)r\dd r
+  =\pi\int_0^1(-2r^3+6r^5-2r^7)\dd r=\frac\pi4.
+\]
+\end{description}
+\item[二、]
+\begin{description}
+\item[1.] 错。取 \(a_n=1/n,\ b_n=1\)，则 \(\sum a_nb_n\) 为发散的调和级数。
+\item[2.] 对。令 \(x_n=f_n(x_0)\)，则 \(x_{n+1}=f(x_n)\)。由连续性，\(a=\lim x_{n+1}=f(\lim x_n)=f(a)\)。
+\item[3.] 错。取 \(f_n(x)=nx(1-x)^n\)。在端点它恒为零，固定 \(0<x<1\) 时指数衰减快于 \(n\) 增长，故 \(f_n(x)\to0\)。但取 \(x_n=1/(n+1)\)，有 \(f_n(x_n)=\frac n{n+1}(\frac n{n+1})^n\to e^{-1}\)，故不一致收敛。
+\item[4.] 对。对固定的 \(y\)，若 \((x_1,y),(x_2,y)\in D\)，凸性保证整条水平线段在 \(D\) 中。
+令 \(\phi(s)=f(s,y)\)，则其导数为 \(f_x(s,y)=0\)，故由中值定理 \(f(x_1,y)=f(x_2,y)\)。
+\end{description}
+\item[三、] 对实数 \(a,b,c\)，\(|a|<1\) 时由根值判别法绝对收敛，\(|a|>1\) 时通项不趋于零而发散。\(|a|=1\) 时，绝对值级数为 \(\sum_{n=3}^{\infty}1/[n^b(\ln n)^c]\)。当 \(b\ne1\) 时，可利用任意 \(\varepsilon>0\) 下对数幂比较于 \(n^{\pm\varepsilon}\) 的增长速度与 \(p\) 级数比较。当 \(b=1\) 时，积分判别法中取 \(t=\ln x\)。因此在 \(|a|=1\) 时，绝对收敛恰在 \(b>1\) 或 \(b=1,\ c>1\) 成立。
+当 \(a=1\) 时，收敛即绝对收敛。当 \(a=-1\) 时，通项绝对值趋于零恰在 \(b>0\) 或 \(b=0,\ c>0\)，且这时 \(x^{-b}(\ln x)^{-c}\) 最终递减，可用交错级数判别法。因此条件收敛须有 \(a=-1\)，并且满足以下三种条件之一：\(0<b<1\)，\(b=1,c\le1\)，\(b=0,c>0\)。其余情形发散。
+\item[四、] 因 \(\int_0^t\cos u\dd u=\sin t\)，令 \(G(x,t)=f(x,\sin t)\)。则 \(G(1,0)=0\)，\(G_t(1,0)=f_y(1,0)\ne0\)，可由隐函数定理确定 \(C^1\) 函数 \(t=\varphi(x)\)，且 \(\varphi(1)=0\)。对 \(G(x,\varphi(x))=0\) 求导得
+\[
+ \varphi'(1)=-\frac{G_x(1,0)}{G_t(1,0)}=-\frac{f_x(1,0)}{f_y(1,0)}.
+\]
+\item[五、] 最大化 \(f\) 等价于最大化 \(xy^2z\)。后者在非负卦限的闭球面部分上连续，边界为零而内点取正值，故最大值在内点取得。由拉格朗日乘数法，驻点满足
+\[
+ 1=2\lambda x^2,\qquad 2=2\lambda y^2,\qquad 1=2\lambda z^2.
+\]
+结合约束，唯一驻点是 \((r,\sqrt2\,r,r)\)，故极大值为 \(\ln(2r^4)\)。
+对 \(a,b/2,b/2,c\) 用算术–几何平均不等式，得 \((ab^2c/4)^{1/4}\le(a+b+c)/4\)，四次方即得所证。
+\item[六、]
+\begin{enumerate}[label=(\arabic*)]
+\item 对 \(x\ge0\)，函数项由 \(2^{-n}\) 控制，导数项的绝对值由 \(4^{-n}\) 控制。两级数一致收敛，故可逐项求导，
+\[
+ f'(x)=-\sum_{n=0}^{\infty}\frac1{(2^n+x)^2},\qquad |f'(x)|\le\frac43.
+\]
+其中 \(x=0\) 取右导数。由中值定理，任意 \(x,y\ge0\) 有 \(|f(x)-f(y)|\le\frac43|x-y|\)，故一致连续。
+\item 由各项非负且首项为 \(1/(1+x)\)，得 \(\int_0^A f(x)\dd x\ge\ln(1+A)\to+\infty\)，故积分发散。
+\end{enumerate}
+\item[七、]
+\begin{enumerate}[label=(\arabic*)]
+\item 令 \(F(s)=\int_0^s f(v)\dd v\)，则 \(F'=f\)。计算内层积分得
+\[
+ f_h(x)=\frac1{h^2}\int_0^h[F(x+h+u_2)-F(x+u_2)]\dd u_2.
+\]
+求导后平移积分区间，得到
+\[
+ f_h'(x)=\frac1{h^2}\left[\int_{x+h}^{x+2h} f(v)\dd v-\int_x^{x+h} f(v)\dd v\right].
+\]
+再由连续性和变上限积分求导公式得
+\[
+ f_h''(x)=\frac{f(x+2h)-2f(x+h)+f(x)}{h^2}.
+\]
+端点按定义域取单侧导数。
+\item 对 \(f(x_0+h)\) 和 \(f(x_0+2h)\) 分别作带佩亚诺余项的二阶泰勒展开，
+\[
+ f(x_0+s)=f(x_0)+s f'(x_0)+\tfrac12s^2 f''(x_0)+o(s^2),\qquad s\to0^+.
+\]
+代入上式，一次项和常数项抵消，得 \(f_h''(x_0)=f''(x_0)+o(1)\)。
+\end{enumerate}
+\item[八、]
+\begin{enumerate}[label=(\arabic*)]
+\item 由达布判别准则可取分割 \(P:a=x_0<\cdots<x_m=b\)，使上、下和之差小于 \(\varepsilon(b-a)\)。而此差等于
+\[
+ \sum_{k=1}^m\omega(f;[x_{k-1},x_k])(x_k-x_{k-1}).
+\]
+若各段振幅都至少为 \(\varepsilon\)，该和至少为 \(\varepsilon(b-a)\)，矛盾。故至少有一段可作 \([c,d]\)。
+\item 任取 \(\alpha<\beta\)，先取非退化闭区间 \(I_1\subset(\alpha,\beta)\)。在 \(I_n\) 内部先取长度小于 \(1/(n+1)\) 的非退化闭区间，再在其上用（1），得 \(I_{n+1}\subset\operatorname{int}I_n\)，且 \(\omega(f;I_{n+1})<1/(n+1)\)。闭区间套有唯一公共点 \(x_0\)。因 \(x_0\in I_{n+1}\subset\operatorname{int}I_n\)，每个 \(I_n\) 包含 \(x_0\) 的一个邻域。振幅趋于零，故 \(f\) 在 \(x_0\) 连续。
+\item 若积分为零而某连续点 \(x_0\) 有 \(f(x_0)>0\)，则一个正长度的邻域内有 \(f(x)>f(x_0)/2\)，由非负性可知积分为正，矛盾。反之，若 \(f\) 在连续点恒为零，由（2）各非退化子区间上的下确界为零，故每个达布下和都等于零。由可积性，积分为零。
+\end{enumerate}
+\end{description}
+\end{document}

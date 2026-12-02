@@ -1,0 +1,148 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=5.4em,labelsep=.6em}
+
+
+
+\begin{document}
+
+% S06 题面及答案物理页 589–598。据原页校订。
+
+\begin{center}
+
+{\Large\bfseries 上海财经大学\quad 2026 年\quad 数学分析}
+
+\end{center}
+
+\section*{试题}
+
+\begin{description}
+
+\item[第1题] 判断下述命题是否正确并给出理由。
+
+(1) 设数列  \(\{b_n - a_n\}\)  无界，数列  \(\{a_n\}\)  收敛，则数列  \(\{b_n\}\)  无界。
+(2) 设数列  \(\{a_n\}\)  满足
+\[
+\lim_{n \rightarrow \infty} a_n = a,
+\]
+且  \(a_n\)  是集合  \(A\)  的上界，则  \(a\)  是集合  \(A\)  的上界。
+
+\item[第2题] 求极限
+\[
+\lim_{n \rightarrow \infty} \frac{1 \cdot 3 \cdot 5 \cdots (2n - 1)}{2 \cdot 4 \cdot 6 \cdots (2n)}.
+\]
+
+\item[第3题] 计算
+\[
+\int_0^{+\infty} \frac{1}{(1+x^2)(1+x^{2026})} dx.
+\]
+
+\item[第4题] 计算
+\[
+\iint_{x^2+y^2 \leq 1} |3x + 4y| dx dy.
+\]
+
+\item[第5题] 计算曲线积分
+\[
+\int_C \frac{y \, dx - x \, dy}{x^2 + y^2},
+\]
+其中  \(C\)  是
+\[
+\frac{x^2}{4} + \frac{y^2}{9} = 1
+\]
+从  \((2, 0)\)  到  \((-2, 0)\)  的一段曲线，取逆时针方向。
+
+\item[第6题] 求平面
+\[
+x + y + z = 0
+\]
+与椭球面
+\[
+x^2 + y^2 + 4z^2 = 1
+\]
+相交而成的椭圆面积.
+
+\item[第7题] 设
+\[
+f(x) = \begin{cases} p, & x = \frac{p}{q}, p \in \mathbb{N}^+, q \in \mathbb{Z} \setminus \{0\}, p, q \text{ 互素,} \\ 1, & x = 0, \\ 0, & x \text{ 是无理数.} \end{cases}
+\]
+证明： \(f(x)\)  在任意非退化区间上无界。
+
+\item[第8题] 设  \(f(x)\)  在  \([a, b]\)  上有定义。证明： \(f(x)\)  在  \([a, b]\)  上一致连续的充要条件是  \(f(x)\)  将  \([a, b]\)  上的任意 Cauchy 数列映射为 Cauchy 数列。
+
+\item[第9题] 已知  \(f(x)\)  在  \([a, b]\)  上二阶可导, 且
+\[
+f(a) = f(b) = 0.
+\]
+若存在  \(c \in (a, b)\)  使得
+\[
+f(c) > 0,
+\]
+证明: 存在  \(\xi \in (a, b)\) , 使得
+\[
+f''(\xi) < 0.
+\]
+
+\item[第10题] 设  \(f(x)\)  在  \([a, +\infty)\)  上三阶可导。证明：若
+\[
+\lim_{x \rightarrow +\infty} f(x), \quad \lim_{x \rightarrow +\infty} f'''(x)
+\]
+都存在且有限，则
+\[
+\lim_{x \rightarrow +\infty} f'(x) = \lim_{x \rightarrow +\infty} f''(x) = \lim_{x \rightarrow +\infty} f'''(x) = 0.
+\]
+
+\item[第11题] 设
+\[
+f(x, y) = \begin{cases} xy \cos \frac{1}{\sqrt{x^2 + y^2}}, & (x, y) \neq (0, 0), \\ 0, & (x, y) = (0, 0). \end{cases}
+\]
+证明： \(f(x, y)\)  在  \((0, 0)\)  处可微，但偏导函数不连续。
+
+\item[第12题] 设  \(a_n \geq 0\) , 且幂级数
+\[
+\sum_{n=1}^{\infty} a_n x^n
+\]
+的收敛半径为 \(R\in(0,+\infty)\)。证明:
+\[
+\lim_{x \rightarrow R^-} \sum_{n=1}^{\infty} a_n x^n = \sum_{n=1}^{\infty} a_n R^n.
+\]
+
+\end{description}
+
+\clearpage
+
+\section*{参考答案}
+据 S06 原附解析核算整理。
+\begin{description}
+\item[第1题] （1）正确。若 \(\{b_n\}\) 有界，则由 \(\{a_n\}\) 收敛可知二者之差也有界，矛盾。
+\par （2）正确。对每个 \(x\in A\)，都有 \(x\le a_n\)，取极限得 \(x\le a\)，故 \(a\) 也是上界。
+\item[第2题] 原比值等于 \(\prod_{k=1}^n(1-1/(2k))\)。取对数并用 \(\ln(1-t)\le-t\)，该对数不超过 \(-\frac12\sum_{k=1}^n1/k\to-\infty\)，故极限为零。
+\item[第3题] 记原积分为 \(I\)。用 \(x=1/t\) 得
+\[
+I=\int_0^\infty\frac{t^{2026}}{(1+t^2)(1+t^{2026})}\,\mathrm dt.
+\]
+与原式相加得 \(2I=\int_0^\infty(1+t^2)^{-1}\,\mathrm dt=\pi/2\)，故 \(I=\pi/4\)。
+\item[第4题] 转动坐标令 \(u=(3x+4y)/5\)，单位圆盘不变。截面长度为 \(2\sqrt{1-u^2}\)，积分为 \(20\int_0^1 u\sqrt{1-u^2}\,\mathrm du=20/3\)。
+\item[第5题] 用极角参数化上半椭圆，有 \((y\,\mathrm dx-x\,\mathrm dy)/(x^2+y^2)=-\mathrm d\theta\)。逆时针角度由 \(0\) 到 \(\pi\)，积分为 \(-\pi\)。
+\item[第6题] 在平面上取正交单位基 \(e_1=(1,-1,0)/\sqrt2,\ e_2=(1,1,-2)/\sqrt6\)。令 \((x,y,z)=s e_1+t e_2\)，则 \(x^2+y^2+4z^2=s^2+3t^2\)。两个半轴为 \(1\)、\(1/\sqrt3\)，故面积为 \(\pi/\sqrt3\)。
+\item[第7题] 在任意非退化区间的内部取非零有理数 \(p_0/q_0\)（\(p_0>0\)，\(q_0\ne0\)），取趋于无穷且为 \(|q_0|\) 倍数的正整数 \(k\)。则 \((p_0k+1)/(q_0k)\to p_0/q_0\)，且 \(p_0k+1\) 与 \(k\)、\(q_0\) 均互素。充分靠后的这些有理数在给定区间内，函数值为 \(p_0k+1\to+\infty\)。
+\item[第8题] 一致连续性直接保证 Cauchy 数列的像仍是 Cauchy 数列。反过来，若不一致连续，存在 \(\varepsilon>0\) 及两列 \(x_n,y_n\in[a,b]\) 满足 \(|x_n-y_n|\to0\) 而 \(|f(x_n)-f(y_n)|\ge\varepsilon\)。由紧性取 \(x_{n_j}\) 收敛子列，则 \(y_{n_j}\) 趋向同一点。将两子列交错排列得到 Cauchy 数列，其像却不满足 Cauchy 条件，矛盾。
+\item[第9题] 在 \([a,c]\) 与 \([c,b]\) 上使用中值定理，得 \(u\in(a,c)\)、\(v\in(c,b)\) 满足 \(f'(u)>0>f'(v)\)。再对 \(f'\) 使用中值定理，得 \(\xi\in(u,v)\) 满足 \(f''(\xi)=(f'(v)-f'(u))/(v-u)<0\)。
+\item[第10题] 设 \(f'''(x)\to L\)。对 \(k=1,2,3\)，Taylor 公式给出
+\[
+f(x+k)-f(x)=k f'(x)+\tfrac12 k^2 f''(x)+\tfrac16k^3 L+o(1).
+\]
+左端都趋零。用 \(k=2\) 的式子减去 \(k=1\) 的两倍，得 \(f''(x)\to-L\)。第一式再给出 \(f'(x)\to L/3\)。代入 \(k=3\) 的式子得 \(L=0\)，故三个极限均为零。
+\item[第11题] \(|f(x,y)|\le|xy|\le(x^2+y^2)/2\)，故在原点可微，微分为零。对 \(t>0\)，沿 \(x=y=t\) 有
+\[
+f_x(t,t)=t\cos\frac1{\sqrt2t}+\frac1{2\sqrt2}\sin\frac1{\sqrt2t}.
+\]
+取 \(t\downarrow0\) 使正弦恒为 \(1\)，可见偏导不能趋于原点值 \(0\)。交换 \(x,y\) 得 \(f_y\) 也不连续。
+\item[第12题] 按 \(0<R<\infty\) 理解。对 \(0<x<R\)，逐项由非负性得 \(\sum a_nx^n\le\sum a_nR^n\)。另一方面，对每个 \(N\)，左端和函数不小于前 \(N\) 项，令 \(x\uparrow R\) 得左极限不小于 \(\sum_{n=1}^N a_n R^n\)。再令 \(N\to\infty\)，即得等式，右端为 \(+\infty\) 时照样成立。
+\end{description}
+\end{document}

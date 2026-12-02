@@ -1,0 +1,80 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面及解析据 S06/825--832。
+\begin{center}
+{\Large\bfseries 东北大学\quad 2026 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[第1题] 求极限 \(\displaystyle\lim_{n\to\infty}\left[\ln\left(\left(1+\frac1n\right)^n\right)\right]^n\)。
+\item[第2题] 将 \(f(x)=\ln x\) 按 \((x-1)/(x+1)\) 进行幂级数展开。
+\item[第3题] 设 \(m,n\) 为正整数，求 \(\displaystyle I(m,n)=\int_0^1(\ln x)^m x^n\,\dd x\)。
+\item[第4题] 计算三重积分 \(\displaystyle\iiint_\Omega e^{|z|}\,\dd x\,\dd y\,\dd z\)，其中 \(\Omega\) 是单位球。
+\item[第5题] 叙述定义：（1）\(x\to+\infty\) 时 \(f(x)\to-\infty\)。（2）\(x\to0^+\) 时 \(f(x)\) 不以 \(A\) 为极限。
+\item[第6题] 证明级数
+\[
+ \sum_{n=1}^\infty\bigl[nxe^{-nx}-(n-1)xe^{-(n-1)x}\bigr]
+\]
+在 \([0,1]\) 上收敛但不一致收敛，而和函数连续。
+\item[第7题] 设 \(f(x)\) 在 \([x_1,x_2]\) 上连续（\(x_1x_2>0\)），在 \((x_1,x_2)\) 上可导。证明存在 \(\xi\in(x_1,x_2)\)，使得
+\[
+ \frac1{x_2-x_1}
+ \begin{vmatrix}x_1&f(x_1)\\x_2&f(x_2)\end{vmatrix}
+ =\xi f'(\xi)-f(\xi).
+\]
+\item[第8题] 设 \(f\) 在 \(\mathbb R\) 上二阶连续可微，且 \(f(x)+f''(x)=-xg(x)f'(x)\)，其中 \(g(x)\ge0\)。证明 \(f(x)\) 有界。
+\item[第9题] 设 \(f\) 为 \([a,b]\) 上的二阶可导函数，且 \(f''(x)\le0,\ f(x)\ge0\)。证明
+\[
+ \max_{x\in[a,b]}f(x)\le\frac2{b-a}\int_a^b f(x)\,\dd x.
+\]
+\item[第10题] 证明函数
+\[
+ f(x)=\begin{cases}
+ 1/n,& x=m/n,\ m,n\text{ 是互质正整数},\\
+ 0,&x\text{ 为无理数}
+ \end{cases}
+\]
+在无理点连续，在有理点不连续。按题面 \(m,n\) 的取值范围，在正实轴上讨论。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[第1题] 令 \(a_n=n\ln(1+1/n)\)。由 \(\ln(1+t)=t-t^2/2+O(t^3)\)，知 \(a_n=1-1/(2n)+O(n^{-2})\)。因此 \(n\ln a_n\to-1/2\)，所求极限为 \(e^{-1/2}\)。
+\item[第2题] 令 \(t=(x-1)/(x+1)\)，则 \(x=(1+t)/(1-t)\)。当 \(|t|<1\) 时，分别展开 \(\ln(1+t)\) 与 \(\ln(1-t)\)，相减只留奇次项，得
+\[
+ \ln x=2\sum_{k=0}^\infty\frac1{2k+1}
+              \left(\frac{x-1}{x+1}\right)^{2k+1},\qquad x>0.
+\]
+\item[第3题] 令 \(u=-(n+1)\ln x\)，则 \(x^n\,\dd x=-e^{-u}\dd u/(n+1)\)，所以
+\[
+ I(m,n)=\frac{(-1)^m}{(n+1)^{m+1}}\int_0^\infty u^m e^{-u}\,\dd u
+        =\frac{(-1)^m m!}{(n+1)^{m+1}}.
+\]
+\item[第4题] 高度 \(z\) 的球截面面积为 \(\pi(1-z^2)\)。由偶对称性，积分为
+\[
+ 2\pi\int_0^1e^z(1-z^2)\,\dd z=2\pi[-e^z(z-1)^2]_0^1=2\pi .
+\]
+\item[第5题] （1）对任意 \(M>0\)，存在 \(X>0\)，使每个 \(x>X\) 都满足 \(f(x)<-M\)。
+\par （2）存在 \(\varepsilon_0>0\)，使对任意 \(\delta>0\)，都存在 \(0<x<\delta\) 满足 \(|f(x)-A|\ge\varepsilon_0\)。
+\item[第6题] 级数的第 \(N\) 项部分和为 \(S_N(x)=Nxe^{-Nx}\)。对每个 \(x\in[0,1]\)，有 \(S_N(x)\to0\)，故和函数恒为零并连续。取 \(x_N=1/N\)，则 \(S_N(x_N)=e^{-1}\)，故不一致收敛。
+\item[第7题] 因区间不含零，可令 \(F(x)=f(x)/x,\ G(x)=-1/x\)，其中 \(G'(x)=1/x^2\ne0\)。Cauchy 中值定理给出
+\[
+ \frac{F(x_2)-F(x_1)}{G(x_2)-G(x_1)}
+ =\frac{F'(\xi)}{G'(\xi)}=\xi f'(\xi)-f(\xi).
+\]
+左侧通分即为题给行列式除以 \(x_2-x_1\)。
+\item[第8题] 令 \(E(x)=\tfrac12(f(x)^2+f'(x)^2)\)。则 \(E'(x)=f'(x)(f(x)+f''(x))=-xg(x)f'(x)^2\)。故 \(E\) 在 \((-\infty,0]\) 上单调不减，在 \([0,\infty)\) 上单调不增。由 \(E(x)\le E(0)\)，得 \(|f(x)|\le\sqrt{f(0)^2+f'(0)^2}\)。
+\item[第9题] 取 \(c\in[a,b]\) 使 \(f(c)=M=\max_{[a,b]}f\)。由凹性，函数图像在两段 \([a,c]\)、\([c,b]\) 上不低于各自端点的连线。积分分别得下界 \((c-a)(f(a)+M)/2\)、\((b-c)(M+f(b))/2\)，退化区间的积分取零。由端点非负，相加即得 \(\int_a^b f(x)\,\dd x\ge (b-a)M/2\)。
+\item[第10题] 对无理数 \(x_0>0\) 及 \(\varepsilon>0\)，取正整数 \(N\) 使 \(1/N<\varepsilon\)。在紧区间 \([x_0/2,3x_0/2]\) 中，既约分母不超过 \(N\) 的有理数只有有限个。取 \(x_0\) 的足够小的邻域排除这些点，余下各点的函数值均小于 \(\varepsilon\)，故连续。若 \(x_0=m_0/n_0>0\) 为既约有理数，取趋于 \(x_0\) 的无理数列，其函数值恒为零，而 \(f(x_0)=1/n_0>0\)，故不连续。
+\end{description}
+\end{document}

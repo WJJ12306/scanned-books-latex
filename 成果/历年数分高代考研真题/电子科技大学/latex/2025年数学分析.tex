@@ -1,0 +1,151 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+% 题面 S05/101–102，参校 S06/1823–1834。解析据 S06。
+\begin{center}
+{\Large\bfseries 电子科技大学2025年数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、填空题（每题 5 分，共 30 分）}
+\begin{description}
+\item[1.] 求 \(\displaystyle\lim_{n\to\infty}n[(1+1/n)^n-e]\)。
+\item[2.] 求幂级数 \(\displaystyle\sum_{n=1}^\infty(1+\frac12+\cdots+\frac1n)^2x^n\) 的收敛域。
+\item[3.] 已知 \(f(x)=x(\pi-x)\)，\(x\in[0,\pi]\)，求其余弦级数展开。
+\item[4.] 已知 \(z=x\ln\frac{x}{y}\)，求 \(\left.\mathrm d^2z\right|_{(1,1)}\)。
+\item[5.] 计算 \(\displaystyle\oint_L(xy+yz+zx)\,\mathrm ds\)，其中 \(L\) 为 \(x^2+y^2+z^2=a^2\) 与 \(x+y+z=0\) 的交线。
+\item[6.] 已知 \(b>a>0\)，计算 \(\displaystyle\int_0^1\frac{x^b-x^a}{\ln x}\,\mathrm dx\)。
+\end{description}
+\subsection*{二、计算题（每题 10 分，共 50 分）}
+\begin{description}
+\item[7.] 已知数列 \(\{a_n\}\) 满足
+\[
+ a_1=0,\qquad a_{2m}=\frac{a_{2m-1}}2,\qquad a_{2m+1}=\frac12+a_{2m}.
+\]
+求 \(\{a_n\}\) 的上下极限。
+\item[8.] 计算 \(\displaystyle\int_0^{\pi/2}\frac{f(x)}{\sqrt{x}}\,\mathrm dx\)，其中
+\[
+ f(x)=\int_{\sqrt{\pi/2}}^{\sqrt{x}}\frac{1}{1+\tan(u^2)}\,\mathrm du.
+\]
+\item[9.] 计算 \(\displaystyle\lim_{n\to\infty}\frac1n\sum_{j=1}^n\sum_{k=1}^n\frac{k}{j^2+k^2}\)。
+\item[10.] 计算 \(\displaystyle\int_L\frac{y\,\mathrm dx-(x-1)\,\mathrm dy}{(x-1)^2+y^2}\)，其中 \(L\) 为椭圆 \((x-2)^2+4y^2=4\)，取逆时针方向。
+\item[11.] 求第二类曲面积分 \(\displaystyle\iint_S\frac{x}{x^2+y^2+z^2}\,\mathrm dy\,\mathrm dz\)，其中 \(S\) 为圆柱面 \(x^2+y^2=1,\ -1\le z\le 1\)，方向为外侧。
+\end{description}
+\subsection*{三、证明题（每题 10 分，共 40 分）}
+\begin{description}
+\item[12.] \(A\) 是由数码 \(0,1\) 组成的所有数列的集合，证明 \(A\) 不可数。
+\item[13.] 证明级数 \(\displaystyle\sum_{n=1}^\infty\frac{\sin(n+1)\cos(n-1)}{n^p}\) 在 \(p>1\) 时收敛，在 \(p\le1\) 时发散。
+\item[14.] 证明函数 \(f(x)=\sqrt{x}\ln x\) 在 \([1,+\infty)\) 上一致连续。
+\item[15.] 证明级数 \(\displaystyle\sum_{n=1}^\infty(-1)^n\frac{x+n}{n^2}\) 在闭区间 \([a,b]\) 上一致收敛，但对任意固定的 \(x\) 都不绝对收敛。
+\end{description}
+\subsection*{四、综合题（每题 15 分，共 30 分）}
+\begin{description}
+\item[16.] \(\{x\}\) 表示 \(x\) 的小数部分。已知
+\[
+ f(x)=\sum_{n=1}^\infty\frac{\{nx\}}{n^2}\quad (x\in\mathbb R).
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 求 \(f(x)\) 的间断点。
+\item 证明 \(f(x)\) 在有界闭区间 \([a,b]\) 上黎曼可积。
+\end{enumerate}
+\item[17.] 已知 \(a_n>a_{n+1}>0\)，且 \(\displaystyle\sum_{n=1}^\infty a_n\) 收敛。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(\displaystyle\lim_{n\to\infty}na_n=0\)。
+\item 证明 \(\displaystyle\sum_{n=1}^\infty n(a_n-a_{n+1})\) 收敛。
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 取对数展开得 \(n\ln(1+1/n)=1-1/(2n)+O(n^{-2})\)，故 \((1+1/n)^n=e\exp(-1/(2n)+O(n^{-2}))=e(1-1/(2n)+O(n^{-2}))\)，原式趋于 \(-e/2\)。
+\item[2.] 记 \(H_n=1+\frac12+\cdots+\frac1n\)。由 \(H_n\sim\ln n\)，
+\[
+ \lim_{n\to\infty}\sqrt[n]{H_n^2}
+ =\exp\left(\lim_{n\to\infty}\frac{2\ln H_n}{n}\right)=1.
+\]
+因此收敛半径为 \(1\)。当 \(x=\pm1\) 时，通项绝对值为 \(H_n^2\)，级数均发散。收敛域为 \((-1,1)\)。
+\item[3.] 设余弦级数为 \(a_0/2+\sum_{n=1}^\infty a_n\cos nx\)，则
+\[
+ a_0=\frac2\pi\int_0^\pi x(\pi-x)\,\mathrm dx
+ =\frac2\pi\left(\frac{\pi^3}{2}-\frac{\pi^3}{3}\right)=\frac{\pi^2}3.
+\]
+对 \(n\ge1\)，分部积分得
+\[
+ \int_0^\pi x\cos nx\,\mathrm dx=\frac{(-1)^n-1}{n^2},
+ \qquad
+ \int_0^\pi x^2\cos nx\,\mathrm dx=\frac{2\pi(-1)^n}{n^2}.
+\]
+因此 \(\int_0^\pi x(\pi-x)\cos nx\,\mathrm dx=-\pi(1+(-1)^n)/n^2\)，
+且 \(a_n=-2(1+(-1)^n)/n^2\)。奇数项系数为零，\(a_{2m}=-1/m^2\)。
+由偶延拓的傅里叶级数收敛定理，
+\[
+ x(\pi-x)=\frac{\pi^2}{6}-\sum_{m=1}^\infty\frac{\cos 2mx}{m^2},
+ \qquad 0\le x\le\pi.
+\]
+\item[4.] 在 \((1,1)\) 附近，\(z=x\ln x-x\ln y\)，故 \(z_x=\ln(x/y)+1\)，\(z_y=-x/y\)。再求导得
+\[
+ z_{xx}=\frac1x,\qquad z_{xy}=-\frac1y,\qquad z_{yy}=\frac{x}{y^2}.
+\]
+在 \((1,1)\) 处这三个值分别为 \(1,-1,1\)，故 \(\left.\mathrm d^2z\right|_{(1,1)}=(\mathrm dx-\mathrm dy)^2\)。
+\item[5.] 在 \(L\) 上，\(0=(x+y+z)^2=a^2+2(xy+yz+zx)\)。交线是半径为 \(|a|\) 的圆，周长为 \(2\pi|a|\)，所以
+\[
+ \oint_L(xy+yz+zx)\,\mathrm ds=-\frac{a^2}{2}\,2\pi|a|=-\pi|a|^3.
+\]
+\item[6.] 对 \(x\in(0,1)\)，有 \(x^b-x^a=\int_a^b x^t\ln x\,\mathrm dt\)。因 \(x^t\) 非负，可交换积分次序，
+\[
+ \int_0^1\frac{x^b-x^a}{\ln x}\,\mathrm dx
+ =\int_a^b\left(\int_0^1 x^t\,\mathrm dx\right)\mathrm dt.
+\]
+由 \(\int_0^1x^t\,\mathrm dx=1/(t+1)\)，原积分等于 \(\int_a^b\frac{\mathrm dt}{t+1}=\ln\frac{b+1}{a+1}\)。
+\item[7.] 令 \(c_m=a_{2m+1}\)。由 \(c_0=0\) 和 \(c_m=\frac12+\frac12c_{m-1}\)，得 \(c_m=1-2^{-m}\)，从而
+\[
+ a_{2m+1}=1-2^{-m},\qquad a_{2m}=\tfrac12(1-2^{-(m-1)})=\tfrac12-2^{-m}.
+\]
+奇、偶子列分别趋于 \(1,\frac12\)，故上极限为 \(1\)，下极限为 \(\frac12\)。
+\item[8.] 记 \(A=\sqrt{\pi/2}\) 及 \(g(u)=1/(1+\tan(u^2))\)，取 \(g(A)=0\) 作连续延拓。令 \(x=t^2\)，交换积分次序得
+\[
+ 2\int_0^A\int_A^t g(u)\,\mathrm du\,\mathrm dt
+ =-2\int_0^A\int_t^A g(u)\,\mathrm du\,\mathrm dt
+ =-2\int_0^A ug(u)\,\mathrm du.
+\]
+令 \(v=u^2\)，上式为 \(-J\)，其中 \(J=\int_0^{\pi/2}\frac{\mathrm dv}{1+\tan v}\)。以 \(v=\pi/2-s\) 作代换，又有 \(J=\int_0^{\pi/2}\frac{\tan s}{1+\tan s}\,\mathrm ds\)。两式相加得 \(2J=\pi/2\)，原积分为 \(-\pi/4\)。
+\item[9.] 由于交换求和下标 \(j,k\) 后和式不变，可以用 \(j\) 代替分子的 \(k\)。令 \(x_j=j/n,\ y_k=k/n\)，原和式为 \(n^{-2}\sum_{j,k=1}^n x_j/(x_j^2+y_k^2)\)。在远离原点处，这些是连续函数的黎曼和。对 \(\max(j,k)\le \lfloor n\delta\rfloor\) 的部分，按 \(\max(j,k)=m\) 分层，则每层至多 \(2m-1\) 项，且 \(j/(j^2+k^2)\le 1/m\)，故该部分的原和式不超过 \(2\delta\)。对应小方块上的积分也不超过 \(2\delta\)，因为 \(x/(x^2+y^2)\le1/\max(x,y)\)。令 \(\delta\downarrow0\)，可得原极限等于
+\[
+ \int_0^1\int_0^1\frac{x}{x^2+y^2}\,\mathrm dx\,\mathrm dy
+ =\frac12\int_0^1\ln(1+y^2)\,\mathrm dy-\int_0^1\ln y\,\mathrm dy.
+\]
+后一个积分为 \(-1\)，前一个对数函数的原函数为 \(y\ln(1+y^2)-2y+2\arctan y\)，故原极限为 \(\frac\pi4+\frac12\ln2\)。
+\item[10.] 令 \(X=x-1,\ Y=y\)，被积式化为 \(\frac{Y\,\mathrm dX-X\,\mathrm dY}{X^2+Y^2}\)。
+若 \(\theta=\arg(X+iY)\) 是沿曲线连续选取的极角，则被积式为 \(-\mathrm d\theta\)。逆时针椭圆 \((x-2)^2+4y^2=4\) 围绕内点 \((1,0)\) 一周，极角变化为 \(2\pi\)，故积分为 \(-2\pi\)。
+\item[11.] 参数化圆柱面为 \((\cos\theta,\sin\theta,z)\)，外法向面积向量为 \((\cos\theta,\sin\theta,0)\,\mathrm d\theta\,\mathrm dz\)，故所求通量为
+\[
+ \int_0^{2\pi}\cos^2\theta\,\mathrm d\theta\int_{-1}^{1}\frac{\mathrm dz}{1+z^2}
+ =\pi\cdot\frac\pi2=\frac{\pi^2}{2}.
+\]
+\item[12.] 若 \(A\) 可数，可将其元素排列为 \(\alpha^{(m)}=(a_{m1},a_{m2},\dots)\)（\(m\ge1\)）。令 \(b_m=1-a_{mm}\)，则数列 \(\beta=(b_m)_{m\ge1}\) 属于 \(A\)，却与每个 \(\alpha^{(m)}\) 在第 \(m\) 项不同，矛盾。
+\item[13.] 记 \(b_n=\sin(n+1)\cos(n-1)=\tfrac12(\sin 2n+\sin 2)\)。当 \(p>1\) 时，级数绝对收敛。当 \(0<p\le1\) 时，\(\sum\sin(2n)/n^p\) 由 Dirichlet 判别法收敛，因为 \(\sin(2n)\) 的部分和由几何级数公式知有界，而 \(n^{-p}\) 单调趋于 \(0\)。同时 \(\sin 2>0\)，且 \(\sum n^{-p}\) 发散，故原级数发散。当 \(p\le0\) 时，\(N^{-1}\sum_{n=1}^N b_n\to\sin 2/2\ne0\)，所以 \(b_n\) 不趋于零。又 \(n^{-p}\ge1\)，故原级数通项不趋于零。
+\item[14.] \(f'(x)=(\ln x+2)/(2\sqrt{x})\) 在 \([1,\infty)\) 上连续，且趋于 \(0\)，故有界。设 \(|f'|\le M\)，由中值定理，\(|f(x)-f(y)|\le M|x-y|\)，从而 \(f\) 一致连续。
+\item[15.] 将级数拆为 \(\sum_{n\ge1}(-1)^nx/n^2\) 和 \(\sum_{n\ge1}(-1)^n/n\)。在 \([a,b]\) 上，\(|x|\le M\)，其中 \(M=\max\{|a|,|b|\}\)。
+由 Weierstrass 判别法，第一个级数一致收敛。第二个级数是与 \(x\) 无关的收敛交错调和级数，也一致收敛。对任意固定的 \(x\)，当 \(n\ge 2|x|\) 时有 \(|x+n|/n^2\ge 1/(2n)\)，故绝对值级数发散。
+\item[16.] 由于 \(0\le\{nx\}/n^2\le1/n^2\)，该级数在 \(\mathbb R\) 上一致收敛。
+\begin{enumerate}[label=(\arabic*)]
+\item 任意无理点 \(x_0\) 都使各项在 \(x_0\) 处连续，故 \(f\) 在 \(x_0\) 连续。若 \(x_0=p/q\) 为既约分数且 \(q>0\)，恰当 \(q\mid n\) 时 \(\{nx\}\) 在该点的左极限与右极限之差为 \(1\)，其余项连续。一致收敛允许逐项取单侧极限，因此 \(f\) 在该点的跳跃大小为 \(\sum_{m=1}^\infty 1/(mq)^2>0\)。间断点全体为 \(\mathbb Q\)。
+\item 在 \([a,b]\) 上，每个有限部分和有界且仅有有限个间断点，因而黎曼可积。由一致极限保持黎曼可积性，\(f\) 在 \([a,b]\) 上黎曼可积。
+\end{enumerate}
+\item[17.] \begin{enumerate}[label=(\arabic*)]
+\item 由递减性，\(\sum_{k=n+1}^{2n}a_k\ge n a_{2n}\)，且 \(\sum_{k=n}^{2n-1}a_k\ge n a_{2n-1}\)。两段和都趋于 \(0\)，故 \(2na_{2n}\to 0\) 和 \((2n-1)a_{2n-1}\to0\)，即 \(na_n\to0\)。
+\item 对部分和移项相减，
+\[
+ \sum_{n=1}^N n(a_n-a_{n+1})
+ =\sum_{m=1}^N a_m-N a_{N+1}.
+\]
+由第 (1) 问，\(N a_{N+1}\to0\)，故所求级数收敛，且和为 \(\sum_{m=1}^\infty a_m\)。
+\end{enumerate}
+\end{description}
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面及解析据 S06/1373--1382。
+\begin{center}
+{\Large\bfseries 中国海洋大学\quad 2026 年\quad 数学分析}\\
+回忆版
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 计算题。
+\par （1）求 \(\displaystyle\lim_{n\to\infty}\left(\ln n-\frac1n\sum_{k=1}^n\ln k\right)\)。
+\par （2）求 \(\displaystyle\lim_{x\to0}\frac{(1+x)^x-\cos(\pi/2)}{x(\sin x-\sin(\pi/2))}\)。
+\par （3）求 \(\displaystyle\int_0^1\frac{x^3-x}{\ln x}\,\dd x\)，并说明计算的合理性。
+\item[二、] 判断题。正确的给出证明，错误的给出反例。
+\par （1）任何数列都有单调子列。
+\par （2）若 \(\sum_{n=1}^\infty(a_{3n-2}+a_{3n-1}+a_{3n})\) 收敛且 \(a_n\to0\)，则 \(\sum_{n=1}^\infty a_n\) 收敛。
+\par （3）设 \(f\) 在 \(\mathbb R\) 上二阶可导。对任意 \(\xi\in\mathbb R\)，一定存在不同的 \(x_1,x_2\in\mathbb R\)，使
+\(f'(\xi)=[f(x_2)-f(x_1)]/(x_2-x_1)\)。
+\par （4）若 \(f\) 在 \([a,+\infty)\) 上单调非负且无界，则 \(\int_a^{+\infty} f(x)\,\dd x\) 必发散。
+\item[三、] 判断下列结论。
+\par （1）若 \((a_1+\cdots+a_n)/n\to a\)，则 \(a_n\to a\)。
+\par （2）若 \(f\) 在 \([a,+\infty)\) 上可导，且 \(\lim_{x\to a^+}f(x)=\lim_{x\to+\infty}f(x)=A\)，其中 \(A\) 有限，则存在 \(\xi\in(a,+\infty)\) 使 \(f'(\xi)=0\)。
+\item[四、] 证明函数项级数 \(\displaystyle\sum_{n=1}^\infty\frac{a_n}{n!}\int_0^x e^{-t}t^n\,\dd t\) 在 \([0,+\infty)\) 上一致收敛的充要条件为 \(\sum_{n=1}^\infty a_n\) 收敛。
+\item[五、] 设 \(z=z(x,y)\) 二阶连续可微。求 \(a\)，使通过 \(u=x+3y,\ v=x+ay\) 将 \(6z_{xx}+z_{xy}-z_{yy}=0\) 化为 \(z_{uv}=0\)。
+\item[六、] （1）证明 \(\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{x^{2n}+2^n/[n(n+1)]}\) 在 \(\mathbb R\) 上一致收敛。
+\par （2）求上述级数的和函数在 \(x\to0\) 时的极限。
+\item[七、] 计算 \(\displaystyle\iint_D\sqrt{|y-x^2|}\,\dd x\,\dd y\)，其中 \(D=\{(x,y):x^2\le y\le2\}\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）由 Stirling 公式，\(\ln(n!)=n\ln n-n+O(\ln n)\)。所以括号内为 \(1+O(\ln n/n)\)，极限为 \(1\)。
+\par （2）分子趋于 \(1\)，分母渐近于 \(-x\)。右极限为 \(-\infty\)，左极限为 \(+\infty\)，故两侧极限不存在。
+\par （3）对 \(0<x<1\)，有 \((x^3-x)/\ln x=\int_1^3 x^s\,\dd s\)。被积函数 \(x^s\) 在矩形上有界，故可换序，得到
+\[
+ \int_1^3\int_0^1x^s\,\dd x\,\dd s=\int_1^3\frac{\dd s}{s+1}=\ln2 .
+\]
+\item[二、] （1）正确。称 \(n\) 为峰值下标，若对所有 \(m>n\) 都有 \(a_n\ge a_m\)。若峰值下标无限，依序取出便得不增子列。若只有有限个，从最后一个之后出发，每项之后都可找更大项，递推得到递增子列。
+\par （2）正确。记 \(S_m=\sum_{k=1}^m a_k\)，题设给出 \(S_{3n}\to L\)。由 \(a_n\to0\)，另外两列 \(S_{3n+1},S_{3n+2}\) 也趋于 \(L\)，故原级数收敛。
+\par （3）错误。取 \(f(x)=x^3,\xi=0\)，则 \(f'(0)=0\)。但任意两异点的割线斜率 \(x_1^2+x_1x_2+x_2^2>0\)。
+\par （4）正确。单调非负且无界，迫使 \(f\) 单调不减。在某个尾区间上 \(f(x)\ge1\)，故积分发散。
+\item[三、] （1）错误。取 \(a_n=a+(-1)^n\)，其算术平均趋于 \(a\)，数列本身无极限。
+\par （2）正确。若 \(f\) 恒等于 \(A\)，结论显然。若某点 \(x_0>a\) 满足 \(f(x_0)>A\)，由两个端部的极限，可取 \(a<b<x_0<c\)，使 \(f(b),f(c)<f(x_0)\)。于是 \(f\) 在 \([b,c]\) 的最大值在内部取得，该处导数为零。若 \(f(x_0)<A\)，同理取内部最小点。
+\item[四、] 令 \(\phi_n(x)=\frac1{n!}\int_0^x e^{-t}t^n\,\dd t=1-e^{-x}\sum_{j=0}^n x^j/j!\)。对 \(x\ge0\)，\(0\le\phi_n\le1\)，且随 \(n\) 递减。
+若 \(\sum a_n\) 收敛，记 \(R_n=\sum_{k=n}^\infty a_k\)。Abel 变换给出
+\[
+ \sum_{n=N}^M a_n\phi_n
+ =R_N\phi_N-R_{M+1}\phi_M+\sum_{n=N+1}^M R_n(\phi_n-\phi_{n-1}).
+\]
+由单调性与有界性，右侧绝对值不超过 \(3\sup_{n\ge N}|R_n|\to0\)，一致 Cauchy 判别给出充分性。
+反之，若函数项级数一致收敛，对有限尾和应用一致 Cauchy 判别，再令 \(x\to+\infty\)。因每个固定 \(n\) 的 \(\phi_n(x)\to1\)，得到数项级数的 Cauchy 判据。
+\item[五、] 有 \(\partial_x=\partial_u+\partial_v,\ \partial_y=3\partial_u+a\partial_v\)。代入后原方程化为
+\[
+ 5(3-a)z_{uv}+(6+a-a^2)z_{vv}=0 .
+\]
+要求 \(6+a-a^2=0\)，故 \(a=3\) 或 \(-2\)。由于 \(a=3\) 时变换不可逆，取 \(a=-2\)，此时系数 \(5(3-a)=25\ne0\)。
+\item[六、] （1）每项绝对值至多为 \(n(n+1)/2^n\)，其和有限，由 Weierstrass 判别得绝对一致收敛。
+\par （2）一致收敛容许逐项取极限。用几何级数求导所得的 \(\sum_{n\ge1}n(n+1)r^n=2r/(1-r)^3\)，取 \(r=-1/2\)，得极限为 \(-8/27\)。
+\item[七、] 在 \(D\) 内 \(y-x^2\ge0\)。先对 \(y\) 积分，再由偶对称性令 \(x=\sqrt2\sin\theta\)，得到
+\[
+ \int_{-\sqrt2}^{\sqrt2}\int_{x^2}^2\sqrt{y-x^2}\,\dd y\,\dd x
+ =\frac43\int_0^{\sqrt2}(2-x^2)^{3/2}\,\dd x
+ =\frac{16}3\int_0^{\pi/2}\cos^4\theta\,\dd\theta
+ =\pi .
+\]
+\end{description}
+\end{document}

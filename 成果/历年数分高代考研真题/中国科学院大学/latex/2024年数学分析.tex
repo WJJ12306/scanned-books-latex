@@ -1,0 +1,166 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.2em,labelsep=.6em}
+
+
+
+\begin{document}
+
+% 题面 S01/23–24，对照 S06/181–191。参考答案据 S06/181–191。
+
+\begin{center}
+
+{\Large\bfseries 中国科学院大学\quad 2024 年\quad 数学分析}
+
+\par 回忆版。
+
+\end{center}
+
+\section*{试题}
+
+\begin{description}
+
+\item[一、] （15 分）解答题.
+
+(1) 证明:
+\[
+\left| e - \left(1 + \frac{1}{n}\right)^n \right| < \frac{3}{n}, \quad n \in \mathbb{N}^+.
+\]
+(2) 设非负数列  \(\{a_n\}\)  满足
+\[
+a_{n+m} \leq a_n + a_m,
+\]
+证明:
+\[
+\lim_{n \rightarrow \infty} \frac{a_n}{n} = \inf \left\{ \frac{a_n}{n} \right\}.
+\]
+(3) 求极限
+\[
+\lim_{x \rightarrow +\infty} \frac{\left( \int_0^x e^{t^2} dt \right)^2}{\int_0^x e^{2t^2} dt}.
+\]
+
+\item[二、] （15 分）设  \(f(x)\)  在  \((a, b)\)  上连续，证明以下条件等价：
+
+(1)  \(f(x)\)  在  \((a, b)\)  上一致连续。
+
+(2)  \(f(x)\)  在端点  \(a\)  和  \(b\)  处极限存在。
+
+(3)  \(f(x)\)  可延拓成  \([a, b]\)  上的连续函数。
+
+\item[三、] （15 分）设  \(f(x)\)  在  \([a, b]\)  上二阶可导, 且
+\[
+f'(a) = f'(b) = 0,
+\]
+证明: 存在  \(\xi \in (a, b)\) , 使得
+\[
+|f''(\xi)| \geq \frac{4}{(b-a)^2} |f(b) - f(a)|.
+\]
+
+\item[四、] （15 分）设  \(f(x)\)  在  \([0, 1]\)  上连续，求极限
+\[
+\lim_{n \rightarrow \infty} \int_0^1 f(\sqrt[n]{x}) \, dx.
+\]
+
+\item[五、] （15 分）设  \(f(x, y)\)  为二阶连续可微函数，且
+\[
+\frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2} = x^2 y^2,
+\]
+求重积分
+\[
+\iint_{x^2+y^2 \leq 1} \left( \frac{x}{\sqrt{x^2+y^2}} \frac{\partial f}{\partial x} + \frac{y}{\sqrt{x^2+y^2}} \frac{\partial f}{\partial y} \right) dx dy.
+\]
+
+\item[六、] （15 分）估计  \(\ln 2\)  的近似值，精确到 0.0001。
+
+\item[七、] （15 分）设  \(f\)  为  \(\mathbb{R}\)  上的凸函数,  \(\varphi\)  为非退化闭区间 \(E\) 上的连续函数, 证明:
+\[
+f\left(\frac{1}{\mu(E)} \int_E \varphi(x) \, dx\right) \leq \frac{1}{\mu(E)} \int_E f \circ \varphi(x) \, dx.
+\]
+其中  \(\mu(E)\)  为  \(E\)  的长度。
+
+\item[八、] （15 分）设
+\[
+I = \iiint_V (x + y - z + 10) \, dV,
+\]
+其中
+\[
+V : x^2 + y^2 + z^2 \leq 3,
+\]
+证明:
+\[
+28\sqrt{3}\pi \leq I \leq 52\sqrt{3}\pi.
+\]
+
+\item[九、] （15 分）计算曲线积分
+\[
+I = \oint_L (y^2 - z^2) \, dx + (z^2 - x^2) \, dy + (x^2 - y^2) \, dz.
+\]
+其中  \(L\)  是
+\[
+[0, a] \times [0, a] \times [0, a]
+\]
+的表面与平面
+\[
+x + y + z = \frac{3}{2}a
+\]
+的交线, 从上往下看取逆时针方向.
+
+\item[十、] （15 分）证明：光滑曲线
+\[
+y = f(x) \quad (f(x) > 0)
+\]
+绕  \(x\)  轴旋转一周所得旋转曲面面积为
+\[
+S = 2\pi \int_a^b f(x) \sqrt{1 + (f'(x))^2} \, dx.
+\]
+
+\end{description}
+
+\clearpage
+
+\section*{参考答案}
+据 S06 原附解析整理。第八题另给积分的精确值。
+\begin{description}
+\item[一、] （1）对 \(t>0\)，由积分可得 \(t-t^2/2<\ln(1+t)<t\)。故 \(1-1/(2n)<n\ln(1+1/n)<1\)，从而
+\[
+0<e-(1+1/n)^n<e(1-e^{-1/(2n)})<\frac{e}{2n}<\frac3n.
+\]
+\par （2）令 \(L=\inf_{n\ge1}a_n/n\)。固定 \(k\)，写 \(n=qk+r\)，\(0\le r<k\)。若定义 \(a_0=0\)，次可加性给出 \(a_n\le q a_k+a_r\)，故 \(\limsup a_n/n\le a_k/k\)。对 \(k\) 取下确界，再用 \(a_n/n\ge L\)，即得极限等于 \(L\)。
+\par （3）对 \(c>0\)，由 L'Hôpital 法则，
+\(\int_0^x e^{ct^2}\,\mathrm dt\sim e^{cx^2}/(2cx)\)（\(x\to+\infty\)）。分别取 \(c=1,2\)，得原式与 \(1/x\) 等价，极限为 \(0\)。
+
+\item[二、] 一致连续时，从区间内部趋向任一端点的函数值满足 Cauchy 条件，故端点处存在有限单侧极限。用这两个极限定义端点值，得到闭区间上的连续延拓。闭区间上的连续函数一致连续，其限制也一致连续。
+
+\item[三、] 令 \(K=4|f(b)-f(a)|/(b-a)^2\)。若 \(K=0\)，结论立即成立。设 \(K>0\)，若处处 \(|f''|<K\)，分别从 \(a,b\) 作中值估计，得 \(|f'(x)|<K\min\{x-a,b-x\}\)（\(a<x<b\)）。积分得到
+\[
+|f(b)-f(a)|\le\int_a^b|f'(x)|\,\mathrm dx
+<K\frac{(b-a)^2}{4},
+\]
+与 \(K\) 的定义矛盾。
+
+\item[四、] \(x^{1/n}\to1\) 对所有 \(x\in(0,1]\) 成立，连续性给出 \(f(x^{1/n})\to f(1)\)。各被积函数都由 \(\max_{[0,1]}|f|\) 控制，故极限为 \(f(1)\)。
+
+\item[五、] 写 \(r=\sqrt{x^2+y^2}\)，被积函数为 \(\partial_r f\)。由平面散度公式，半径为 \(r\) 的圆周上的通量为
+\[
+\int_0^{2\pi}\partial_r f(r\cos\theta,r\sin\theta)\,r\,\mathrm d\theta
+=\iint_{x^2+y^2\le r^2}x^2y^2\,\mathrm dx\,\mathrm dy
+=\frac{\pi r^6}{24}.
+\]
+对 \(r\) 从 \(0\) 到 \(1\) 积分得到 \(\pi/168\)。
+
+\item[六、] 由 \(\ln\frac{1+t}{1-t}=2\sum_{k=0}^{\infty}t^{2k+1}/(2k+1)\)，取 \(t=1/3\)。前四项之和约为 \(0.6931348\)，余项不超过 \(2/[9\cdot3^9(1-1/9)]<0.000013\)，故可取 \(0.6931\)。
+
+\item[七、] 对 \(E\) 作均匀划分，在各小区间取一点。有限和的 Jensen 不等式给出 \(f\) 在样本均值处的函数值不超过各样本函数值的均值。由于 \(f\) 在 \(\mathbb R\) 上连续且 \(\varphi\) 连续，令网格宽度趋于零，即得所证积分式。
+
+\item[八、] 球体关于原点中心对称，故 \(x+y-z\) 的积分为零。\(I=10\cdot\frac{4\pi}{3}(\sqrt3)^3=40\sqrt3\pi\)，确在所给范围内。
+
+\item[九、] 取以 \(L\) 为边界的平面截面，法向朝上。被积向量场的旋度与向量 \((1,1,1)\) 的点积为 \(-4(x+y+z)=-6a\)。截面投影到 \(xy\) 平面是边长为 \(a\) 的正方形切去两个直角边长为 \(a/2\) 的角三角形，面积为 \(3a^2/4\)。由 Stokes 公式，\(I=-6a\cdot3a^2/4=-9a^3/2\)。
+
+\item[十、] 参数化旋转面为 \((x,f(x)\cos\theta,f(x)\sin\theta)\)，其中 \(a\le x\le b\)，\(0\le\theta\le2\pi\)。两参数偏导的叉积的模为 \(f(x)\sqrt{1+(f'(x))^2}\)，对参数域积分即得所证公式。
+\end{description}
+\end{document}

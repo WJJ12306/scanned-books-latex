@@ -1,0 +1,90 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+% 题面 S05/206，对照 S06/543–552。答案据 S06/543–552 核算整理。
+\begin{center}
+{\Large\bfseries 东华大学\quad 2025 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 计算题。每题 8 分，共 40 分。
+\par （1）求极限 \(\displaystyle\lim_{n\to\infty}n\sin(2\pi n!e)\)。
+\par （2）求极限 \(\displaystyle\lim_{x\to0}(\sin x/x)^{1/(1-\cos x)}\)。
+\par （3）求积分 \(\displaystyle\int_0^{\pi/4}\ln\sin(2x)\,\mathrm dx\)。
+\par （4）求曲线积分 \(\displaystyle\oint_L\frac{y\,\mathrm dx-x\,\mathrm dy}{3x^2-2xy+3y^2}\)，其中 \(L\) 为 \(|x|+|y|=1\)，沿逆时针一周。
+\par （5）设 \(\Omega=\{(x,y,z)\mid x^2+y^2+z^2\le1,\ x\ge0,\ y\ge0,\ z\ge0\}\)，求
+\[
+\iiint_\Omega\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\right)\,\mathrm dV.
+\]
+
+\item[二、] （15 分）设 \(f(x)\) 在区间 \([a,b]\) 上为增函数，且 \(f(a)\ge a,\ f(b)\le b\)。证明存在 \(\xi\in[a,b]\)，使得 \(f(\xi)=\xi\)。
+
+\item[三、] （15 分）设函数 \(f(x)\) 在区间 \([0,2024]\) 上连续可微，且 \(f(0)=0\)。证明
+\[
+\int_0^{2024}|f(x)f'(x)|\,\mathrm dx\le1012\int_0^{2024}(f'(x))^2\,\mathrm dx.
+\]
+
+\item[四、] （15 分）讨论函数
+\[
+f(x,y)=
+\begin{cases}
+x-y+\dfrac{xy^3}{x^2+y^4}, & x^2+y^2\ne0,\\
+0, & x^2+y^2=0
+\end{cases}
+\]
+在原点 \((0,0)\) 是否连续，偏导数是否存在，是否可微。
+
+\item[五、] 解答如下问题。每题 15 分，共 45 分。
+\par （1）判断并证明级数 \(\displaystyle\sum_{n=1}^{\infty}\sin\bigl(\sqrt{n^2+1}\,\pi\bigr)\) 的收敛性。
+\par （2）判断并证明积分 \(\displaystyle\int_1^{+\infty}\frac{y\sin(xy)}{x(1+y^2)}\,\mathrm dy\) 在 \((0,1)\) 上的一致收敛性。
+\par （3）判断并证明函数列 \(f_n(x)=nx(1-x)^n\) 在 \([0,1]\) 上的一致收敛性。
+
+\item[六、] （20 分）证明 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^n}=\int_0^1x^{-x}\,\mathrm dx\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+据 S06 原附解析核算整理。
+\begin{description}
+\item[一、] （1）写 \(n!e=\sum_{k=0}^n n!/k!+r_n\)，前一和为整数，而 \(r_n=1/(n+1)+O(n^{-2})\)。因此 \(n\sin(2\pi n!e)=n\sin(2\pi r_n)\to2\pi\)。
+\par （2）取对数，有 \(\ln(\sin x/x)/(1-\cos x)\to(-1/6)/(1/2)=-1/3\)，故原极限为 \(e^{-1/3}\)。
+\par （3）置 \(t=2x\) 后积分为 \(J/2\)，其中 \(J=\int_0^{\pi/2}\ln\sin t\,\mathrm dt=\int_0^{\pi/2}\ln\cos t\,\mathrm dt\)。用 \(\sin t\cos t=\frac12\sin2t\)，相加得 \(2J=J-(\pi/2)\ln2\)，故所求为 \(-(\pi/4)\ln2\)。
+\par （4）以极角参数化菱形。因 \(y\,\mathrm dx-x\,\mathrm dy=-r^2\mathrm d\theta\)，原积分为
+\[
+-\int_0^{2\pi}\frac{\mathrm d\theta}{3-\sin2\theta}
+=-\frac{2\pi}{\sqrt{3^2-1}}
+=-\frac{\pi}{\sqrt2}.
+\]
+中间等式可先令 \(u=2\theta-\pi/2\)，再在一个完整周期内作半角正切换元。
+\par （5）在单位球第一卦限，\(x^2,y^2,z^2\) 的积分相等，各为单位球上 \(r^2\) 积分的 \(1/24\)，即 \(\pi/30\)。结果为 \(\frac{\pi}{30}(a^{-2}+b^{-2}+c^{-2})\)。
+
+\item[二、] 令 \(A=\{x\in[a,b]\mid f(x)\ge x\}\)，则 \(a\in A\)。置 \(c=\sup A\)，由单调性知 \(f(c)\ge f(x)\ge x\)（\(x\in A\)），故 \(f(c)\ge c\)。若 \(f(c)>c\)，取 \(c<y<f(c)\le b\)，得 \(f(y)\ge f(c)>y\)，从而 \(y\in A\)，矛盾。因此 \(f(c)=c\)。
+
+\item[三、] 令 \(g(x)=\int_0^x|f'(t)|\,\mathrm dt\)，则 \(|f|\le g\)。由 Cauchy--Schwarz 不等式，
+\[
+\int_0^{2024}|ff'|\,\mathrm dx\le\tfrac12g(2024)^2
+\le1012\int_0^{2024}|f'|^2\,\mathrm dx.
+\]
+
+\item[四、] 由 \(2|x|y^2\le x^2+y^4\)，余项的绝对值不超过 \(|y|/2\)，故连续。沿坐标轴求差商得到 \(f_x(0,0)=1,\ f_y(0,0)=-1\)。若可微，线性主部应为 \(x-y\)。但沿 \(x=y^2\) 余项等于 \(y/2\)，与 \(\sqrt{x^2+y^2}\) 的比值绝对值趋于 \(1/2\)，故不可微。
+
+\item[五、] （1）设 \(\delta_n=\sqrt{n^2+1}-n=1/(\sqrt{n^2+1}+n)\)。通项为 \((-1)^n\sin(\pi\delta_n)\)，其中 \(\sin(\pi\delta_n)\) 单调趋零且与 \(\pi/(2n)\) 等价，故条件收敛。
+\par （2）固定 \(x>0\) 时，由 Dirichlet 判别法积分收敛。取 \(x=1/N\)、积分段 \(y\in[N,2N]\)，其中 \(\sin(xy)\) 有正的下界，且当 \(N\ge2\) 时 \(y/[x(1+y^2)]\ge1/4\)。相应尾段积分至少为某个正数乘 \(N\)，违反积分一致收敛的 Cauchy 准则。
+\par （3）逐点极限为零，但 \(x_n=1/(n+1)\) 时 \(f_n(x_n)=(n/(n+1))^{n+1}\to e^{-1}\)，故不一致收敛。
+
+\item[六、] 用 \(x^{-x}=e^{-x\ln x}=\sum_{k=0}^{\infty}x^k(-\ln x)^k/k!\)。各项非负，可逐项积分。令 \(t=-\ln x\)，则
+\[
+\int_0^1x^k(-\ln x)^k\,\mathrm dx
+=\int_0^{\infty}e^{-(k+1)t}t^k\,\mathrm dt
+=\frac{k!}{(k+1)^{k+1}}.
+\]
+最后一个等式可分部积分 \(k\) 次。对 \(k\) 求和并换编号即得所证恒等式。
+\end{description}
+\end{document}

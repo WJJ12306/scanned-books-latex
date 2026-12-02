@@ -1,0 +1,88 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S01/71，解析据 S06/809--816。
+\begin{center}
+{\Large\bfseries 东北大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、计算题（每题 15 分）}
+\begin{description}
+\item[1.] 求极限 \(\displaystyle\lim_{x\to0}\frac{x/(1+x)-\ln(1+x)}{x^2}\)。
+\item[2.] 已知 \(\displaystyle f(x)=\int_1^x e^{-y^2}\,\dd y\)，求 \(\displaystyle\int_0^1x^2 f(x)\,\dd x\)。
+\item[3.] 求级数 \(\displaystyle\sum_{n=0}^\infty\frac{(-1)^n(n^2-n+1)}{2^n}\) 的和。
+\item[4.] 求曲面积分 \(I=\iint_\Sigma(xy+yz+zx)\,\dd S\)。其中 \(\Sigma\) 为锥面 \(z=\sqrt{x^2+y^2}\) 被柱面 \(x^2+y^2=2ax\) 所截的部分。
+\end{description}
+\subsection*{二、证明题（每题 15 分）}
+\begin{description}
+\item[5.] 设 \(0\le\alpha\le1\)，证明 \(f(x)=x^\alpha\) 在 \([0,+\infty)\) 上一致连续。
+\item[6.] 证明 \(\displaystyle\sum_{n=1}^\infty(1-\cos(x/n))\) 在 \((-a,a)\) 上一致收敛。
+\item[7.] 设数列 \(\{x_n\}\) 有界且 \(\lim_{n\to\infty}(x_{2n}+2x_n)\) 存在。证明 \(\lim_{n\to\infty}x_n\) 也存在。
+\item[8.] 证明数列 \(\displaystyle x_n=\sum_{i=1}^n\frac{(-1)^{i-1}}i\) 收敛。
+\item[9.] 设 \(f(x)\in C[a,b]\) 且单调增加，证明
+\[
+ \int_a^b xf(x)\,\dd x\ge\frac{a+b}{2}\int_a^b f(x)\,\dd x .
+\]
+\item[10.] 设 \(f\) 定义在有限闭区间 \([a,b]\) 上，且任意 \(x\in[a,b]\) 都有 \(a\le f(x)\le b\)。又存在 \(L\in(0,1)\)，使得任意 \(x,y\in[a,b]\) 都有 \(|f(x)-f(y)|\le L|x-y|\)。对任意 \(x_0\in[a,b]\)，定义 \(x_n=f(x_{n-1})\)，\(n=1,2,\ldots\)。证明 \(x_n\to\xi\in[a,b]\)，并且 \(f(\xi)=\xi\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 由 \(x/(1+x)=x-x^2+O(x^3)\) 和 \(\ln(1+x)=x-x^2/2+O(x^3)\)，分子为 \(-x^2/2+O(x^3)\)，故极限为 \(-1/2\)。
+\item[2.] 由 \(f'(x)=e^{-x^2}\)、\(f(1)=0\)，分部积分后令 \(t=x^2\)，得
+\[
+ \int_0^1x^2f(x)\,\dd x=-\frac13\int_0^1x^3e^{-x^2}\,\dd x
+ =-\frac16\int_0^1te^{-t}\,\dd t=\frac{2/e-1}{6}.
+\]
+\item[3.] 令 \(r=-1/2\)。由几何级数及其逐项求导可得
+\[
+ \sum_{n=0}^\infty r^n=\frac1{1-r},\quad
+ \sum_{n=0}^\infty nr^n=\frac r{(1-r)^2},\quad
+ \sum_{n=0}^\infty n^2r^n=\frac{r(1+r)}{(1-r)^3}.
+\]
+代入 \(r=-1/2\) 后组合，得 \(-2/27-(-2/9)+2/3=22/27\)。
+\item[4.] 当 \(a>0\) 时，设 \(x=r\cos\theta,\ y=r\sin\theta,\ z=r\)，则 \(\dd S=\sqrt2\,r\,\dd r\,\dd\theta\)，且
+\(0\le r\le2a\cos\theta,\ -\pi/2\le\theta\le\pi/2\)。
+积分先对 \(r\) 计算，含 \(\sin\theta\) 的两项关于 \(\theta\) 为奇函数，因而
+\[
+ I=4\sqrt2\,a^4\int_{-\pi/2}^{\pi/2}\cos^5\theta\,\dd\theta
+   =\frac{64\sqrt2}{15}a^4.
+\]
+若 \(a<0\)，将 \(x\) 反射为 \(-x\)，同时用关于 \(y\) 的对称性消去 \(xy,yz\) 两项，结果为 \(-64\sqrt2\,a^4/15\)。若 \(a=0\)，所截部分退化为一点，面积为零。
+\end{description}
+\subsection*{二、证明题}
+\begin{description}
+\item[5.] 对 \(\alpha=0\)，取 \(x^0\) 在 \(x=0\) 的常值延拓 \(1\)。对 \(\alpha=1\)，函数为恒等映射。两者均一致连续。
+若 \(0<\alpha<1\) 且 \(x>y\ge0\)，令 \(h=x-y,\ t=y/h\)。函数
+\(\phi(t)=(t+1)^\alpha-t^\alpha\) 在 \(t>0\) 导数为负，故 \(\phi(t)\le\phi(0)=1\)。
+从而 \(x^\alpha-y^\alpha=h^\alpha\phi(t)\le h^\alpha\)。交换 \(x,y\) 得 \(|x^\alpha-y^\alpha|\le|x-y|^\alpha\)，故一致连续。
+\item[6.] 由 \(0\le1-\cos u\le u^2/2\)，对 \(|x|<a\) 有 \(0\le1-\cos(x/n)\le a^2/(2n^2)\)。
+后者组成收敛的数项级数，由 Weierstrass 判别法得一致收敛。
+\item[7.] 设已知极限为 \(A\)，令 \(y_n=x_n-A/3,\ \delta_n=y_{2n}+2y_n\to0\)，则
+\[
+y_n=(-1/2)^k y_{2^k n}+\frac12\sum_{j=0}^{k-1}(-1/2)^j\delta_{2^j n}.
+\]
+设 \(|y_n|\le M\)。给定 \(\varepsilon>0\)，先取 \(k\) 使 \(M\,2^{-k}<\varepsilon/2\)，再取 \(N\) 使 \(|\delta_m|<\varepsilon/2\) 对 \(m\ge N\) 成立。对 \(n\ge N\)，由几何和估计得到 \(|y_n|<\varepsilon\)。故 \(x_n\to A/3\)。
+\item[8.] 对 \(m>n\)，由于 \(1/i\) 递减，交错尾和满足 \(|x_m-x_n|\le1/(n+1)\)。故 \(\{x_n\}\) 为 Cauchy 列，因而收敛。
+\item[9.] 令 \(c=(a+b)/2\)，则 \(\int_a^b(x-c)\,\dd x=0\)。由 \(f\) 单调增加，
+\[
+\int_a^b(x-c)f(x)\,\dd x=\int_a^b(x-c)(f(x)-f(c))\,\dd x\ge0.
+\]
+整理即得所证。
+\item[10.] 由 \(f([a,b])\subseteq[a,b]\) 得 \(x_n\in[a,b]\)。压缩条件给出
+\(|x_{n+1}-x_n|\le L^n |x_1-x_0|\)。对 \(m>n\)，由三角不等式和几何和，
+\[
+ |x_m-x_n|\le |x_1-x_0|\sum_{k=n}^{m-1}L^k\le |x_1-x_0|\frac{L^n}{1-L}.
+\]
+故 \(\{x_n\}\) 为 Cauchy 列，收敛到 \(\xi\in[a,b]\)。由 Lipschitz 条件，\(f\) 连续，对 \(x_{n+1}=f(x_n)\) 取极限得 \(\xi=f(\xi)\)。
+\end{description}
+\end{document}

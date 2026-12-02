@@ -1,0 +1,96 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S05/36 并对照 S06/817--824，解析据 S06/817--824。
+\begin{center}
+{\Large\bfseries 东北大学\quad 2025 年\quad 数学分析}\\
+回忆版
+\end{center}
+\section*{试题}
+\subsection*{一、计算题（每题 15 分，共 60 分）}
+\begin{description}
+\item[1.] 求 \(\displaystyle\lim_{n\to\infty}\int_0^1\ln(1+x^n)\,\dd x\)。
+\item[2.] 已知 \(a>0\)，求 \(x^2+y^2\le ax\)、\(0\le z\le\sqrt{x^2+y^2}\) 所确定立体的体积。
+\item[3.] 求级数 \(\displaystyle\sum_{n=1}^\infty n^3x^n\) 的和函数，其中 \(|x|<1\)。
+\item[4.] 求积分 \(\displaystyle I=\iiint_\Omega\sqrt{x^2+y^2+z^2}\,\dd V\)，其中
+\(\Omega=\{(x,y,z):x^2+y^2\le z^2,\ x^2+y^2+z^2\le R^2,\ z\ge0\}\)。
+\end{description}
+\subsection*{二、证明题（每题 15 分，共 90 分）}
+\begin{description}
+\item[5.] 设 \(f(x)\) 在 \([0,1]\) 上可微，且 \(|f'(x)|\le M\)。证明：对任意正整数 \(n\)，有
+\[
+ \left|\int_0^1 f(x)\,\dd x-\frac1n\sum_{i=1}^n f(i/n)\right|\le\frac Mn .
+\]
+\item[6.] 设 \(f(x)\) 在 \([a,b]\) 上可积且为正，\(1/f\) 可积，且 \(\int_a^b f(x)\,\dd x=A\)。证明
+\[
+ \left(\int_a^b f(x)e^{f(x)}\,\dd x\right)
+ \left(\int_a^b\frac{\dd x}{f(x)}\right)
+ \ge(b-a)(b-a+A).
+\]
+\item[7.] 证明函数列 \(f_n(x)=\ln(nx)/(nx^2)\) 在 \((1,+\infty)\) 上一致收敛。
+\item[8.] 设 \(f(x)\) 在 \([a,b]\) 上二阶可导，且 \(f'(a)=f'(b)=0\)。证明至少存在一点 \(c\in(a,b)\)，使得
+\[
+ |f''(c)|\ge\frac4{(b-a)^2}|f(b)-f(a)|.
+\]
+\item[9.] 证明 \(f(x)=|\sin x|/x\) 在区间 \(J_1=(-1,0)\) 和 \(J_2=(0,1)\) 上均一致连续，但在 \(J_1\cup J_2\) 上不一致连续。
+\item[10.] 证明反常积分 \(\displaystyle\int_0^{+\infty}\frac{\dd x}{1+x^2\sin^2 x}\) 发散。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\subsection*{一、计算题}
+\begin{description}
+\item[1.] 对 \(0\le x<1\)，有 \(\ln(1+x^n)\to0\)，且在 \([0,1]\) 上 \(0\le\ln(1+x^n)\le\ln2\)。由控制收敛定理，积分趋于 \(0\)。也可直接用 \(\ln(1+x^n)\le x^n\)，从而原积分不超过 \(1/(n+1)\)。
+\item[2.] 用柱坐标得 \(-\pi/2\le\theta\le\pi/2,\ 0\le r\le a\cos\theta,\ 0\le z\le r\)。所以
+\[
+ V=\int_{-\pi/2}^{\pi/2}\int_0^{a\cos\theta}r^2\,\dd r\,\dd\theta
+ =\frac{a^3}{3}\int_{-\pi/2}^{\pi/2}\cos^3\theta\,\dd\theta
+ =\frac{4a^3}{9}.
+\]
+\item[3.] 对几何级数应用算子 \(x\,\frac{\mathrm d}{\mathrm dx}\) 两次，得到 \(\sum_{n=1}^\infty n^2x^n=x(1+x)/(1-x)^3\)。再次应用该算子，得所求和函数
+\[
+ \frac{x(1+4x+x^2)}{(1-x)^4},\qquad |x|<1.
+\]
+\item[4.] 球坐标下 \(0\le\rho\le |R|\)，\(0\le\varphi\le\pi/4\)，\(0\le\theta\le2\pi\)。被积函数为 \(\rho\)，故
+\[
+ I=\int_0^{2\pi}\int_0^{\pi/4}\int_0^{|R|}\rho^3\sin\varphi\,\dd\rho\,\dd\varphi\,\dd\theta
+ =\frac{\pi R^4}{2}\left(1-\frac{\sqrt2}{2}\right).
+\]
+\end{description}
+\subsection*{二、证明题}
+\begin{description}
+\item[5.] 将积分按 \(I_i=[(i-1)/n,i/n]\) 分段。由中值定理，
+\(|f(x)-f(i/n)|\le M(i/n-x)\) 对 \(x\in I_i\) 成立。分段积分并求和，误差不超过 \(nM/(2n^2)=M/(2n)\le M/n\)。
+\item[6.] 记 \(\ell=b-a>0\)。由 Cauchy--Schwarz 不等式及 Jensen 不等式，
+\[
+ \left(\int_a^b fe^f\,\dd x\right)\left(\int_a^b1/f\,\dd x\right)
+ \ge\left(\int_a^b e^{f/2}\,\dd x\right)^2\ge\ell^2e^{A/\ell}.
+\]
+用 \(e^u\ge1+u\) 即得 \(\ell^2e^{A/\ell}\ge\ell(\ell+A)\)。
+\item[7.] 在 \(x>1\) 上，\(x^{-2}\le1\)，而 \(\ln x/x^2\) 在 \(x=\sqrt e\) 处取得最大值 \(1/(2e)\)。所以
+\[
+ \sup_{x>1}|f_n(x)|\le\frac{\ln n}{n}+\frac1{2en}\to0 .
+\]
+故一致收敛于 \(0\)。
+\item[8.] 若 \(\Delta=f(b)-f(a)=0\)，结论显然。否则令 \(K=4|\Delta|/(b-a)^2\)。若处处 \(|f''|<K\)，分别从两端对 \(f'\) 用中值定理，得
+\(|f'(x)|<K\min(x-a,b-x)\) 对 \(a<x<b\) 成立。
+由 \(f'\) 连续及微积分基本定理，
+\[
+ |\Delta|\le\int_a^b|f'(x)|\,\dd x
+ <K\int_a^b\min(x-a,b-x)\,\dd x=|\Delta|,
+\]
+矛盾，故结论成立。
+\item[9.] 在 \(J_2\) 上，\(f=\sin x/x\)，可连续延拓至 \([0,1]\)，在零点取值 \(1\)。在 \(J_1\) 上，\(f=-\sin x/x\)，可连续延拓至 \([-1,0]\)，在零点取值 \(-1\)。故在两个单独区间上一致连续。
+取 \(x_n=1/n,\ y_n=-1/n\)（\(n\ge2\)），则 \(|x_n-y_n|\to0\)，但 \(|f(x_n)-f(y_n)|\to2\)，所以在并集上不一致连续。
+\item[10.] 对 \(k\ge1\) 取互不相交的区间 \(I_k=[k\pi,k\pi+1/k]\)。在 \(I_k\) 上有 \(|\sin x|\le1/k\)、\(x\le(\pi+1)k\)，故被积函数不小于常数 \(C=[1+(\pi+1)^2]^{-1}>0\)。
+于是原反常积分至少为 \(\sum_{k\ge1}C/k=+\infty\)，所以发散。
+\end{description}
+\end{document}

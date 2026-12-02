@@ -1,0 +1,129 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 1998 年研究生入学考试试题}\par
+数学分析（209）\par
+（试题附在考卷内交回）
+\end{center}
+
+\section*{试题}
+（七、八两题任选一题）
+
+\begin{description}[leftmargin=3em]
+\item[一、] 计算（16\%）
+\[
+  \text{（1）}\ \lim_{x\to0}\left[\tan\left(\frac\pi4-x\right)\right]^{\cot x},
+  \qquad
+  \text{（2）}\ \int\frac{\sin x\cos x}{\sin x+\cos x}\,\mathrm dx.
+\]
+\item[二、]（15\%）椭圆 \(b^2x^2+a^2y^2=a^2b^2\) 绕 \(x\) 轴旋转得一旋转椭球体。把它沿 \(x\) 轴方向打一个穿心的圆孔，使剩下的环形体积等于该椭球体体积的一半，确定钻孔的半径 \(\rho\)。
+\item[三、]（14\%）设有曲面 \(S:\frac{x^2}{2}+y^2+\frac{z^2}{4}=1\)，平面 \(\pi:2x+2y+z+5=0\)，试求曲面 \(S\) 与平面 \(\pi\) 之间的最短距离。
+\item[四、]（15\%）计算曲面积分
+\[
+ \iint_S x\,\mathrm dy\,\mathrm dz+y\,\mathrm dz\,\mathrm dx+z\,\mathrm dx\,\mathrm dy,
+\]
+积分沿曲面 \(S\) 的外侧。曲面 \(S\) 由下面的参数方程给出
+\[
+  S:\quad
+  \begin{cases}
+    x=(a+b\cos\theta)\cos\varphi,\\
+    y=(a+b\cos\theta)\sin\varphi,\\
+    z=b\sin\theta,
+  \end{cases}
+  \qquad 0\le\theta\le2\pi,\quad 0\le\varphi\le2\pi,\quad a>b>0.
+\]
+\item[五、]（15\%）设级数 \(\displaystyle\sum_{n=1}^{+\infty}a_n\) 收敛。证明级数 \(\displaystyle\sum_{n=1}^{+\infty}a_ne^{-nx}\) 在 \([0,+\infty)\) 内一致收敛。
+\item[六、]（15\%）设函数 \(f:[a,b]\to[a,b]\) 是连续函数，并满足
+\[
+  |f(x)-f(y)|<|x-y|\qquad(x,y\in[a,b],\ x\ne y).
+\]
+任取 \(x_0\in[a,b]\)，由递推公式 \(x_{n+1}=\frac12(x_n+f(x_n))\)（\(n=0,1,\ldots\)）定义一列数 \(\{x_n\}_{n=1}^{+\infty}\)。
+\par （1）求证 \(\displaystyle\lim_{n\to\infty}x_n\) 存在。
+\par （2）记 \(x^*=\displaystyle\lim_{n\to\infty}x_n\)，求证 \(x^*=f(x^*)\)。
+\item[七、]（10\%）设 \(f(x)\) 在 \([0,+\infty)\) 中处处可导，并且在 \([0,+\infty)\) 中 \(f(x)+f'(x)\le1\)，\(f(x)>0\)。求证 \(f(x)\) 在 \([0,+\infty)\) 中有界。
+\item[八、]（10\%）设函数 \(f(x)\) 在 \([a,b]\) 上有定义，并且在 \([a,b]\) 上每一点处皆有极限，试证 \(f(x)\) 在 \([a,b]\) 上有界。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}[leftmargin=3em]
+\item[一、]
+\par （1）底数在 \(x=0\) 附近为正。对式子取对数，利用
+\(\left.\frac{\mathrm d}{\mathrm dx}\ln\tan(\pi/4-x)\right|_{x=0}=-2\) 和 \(x\cot x\to1\)，得
+\[
+  \lim_{x\to0}\cot x\,\ln\tan\left(\frac\pi4-x\right)=-2.
+\]
+故原极限为 \(e^{-2}\)。
+
+\par （2）由 \(2\sin x\cos x=(\sin x+\cos x)^2-1\) 及
+\(\sin x+\cos x=\sqrt2\sin(x+\pi/4)\)，所求积分为
+\[
+  \frac12\left(\sin x-\cos x-\frac1{\sqrt2}
+    \ln\left|\tan\left(\frac x2+\frac\pi8\right)\right|\right)+C.
+\]
+
+\item[二、] 设 \(a,b>0\)。钻孔前的体积为 \(V=\frac43\pi ab^2\)。沿 \(x\) 轴打半径为 \(\rho\) 的圆孔后，截面有剩余的条件是
+\[
+  b^2(1-x^2/a^2)\ge\rho^2
+  \quad\Longleftrightarrow\quad |x|\le a\sqrt{1-\rho^2/b^2}.
+\]
+记 \(h=a\sqrt{1-\rho^2/b^2}\)。在 \(|x|\le h\) 上，剩余环形截面的面积为
+\(\pi[b^2(1-x^2/a^2)-\rho^2]\)，故
+\[
+  V_{\text{余}}=\pi\int_{-h}^{h}\left[b^2\left(1-\frac{x^2}{a^2}\right)-\rho^2\right]
+    \mathrm dx
+   =\frac43\pi ab^2\left(1-\frac{\rho^2}{b^2}\right)^{3/2}.
+\]
+令 \(V_{\text{余}}=V/2\)，得 \(\rho=b\sqrt{1-2^{-2/3}}\)。
+
+\item[三、] 在 \(S\) 上，向量 \((x/\sqrt2,y,z/2)\) 是单位向量。由 Cauchy 不等式，
+\[
+ |2x+2y+z|\le\lVert(2\sqrt2,2,2)\rVert=4.
+\]
+下界 \(-4\) 在 \((x,y,z)=(-1,-1/2,-1)\) 处取得。因此点到平面距离
+\(\frac{|2x+2y+z+5|}{\sqrt{2^2+2^2+1^2}}\) 的最小值为 \(1/3\)。
+
+\item[四、] 设 \(\Omega\) 为环面包围的实体。所求是 \((x,y,z)\) 的向外通量，由 Gauss 公式等于 \(3\operatorname{Vol}(\Omega)\)。在高度 \(z\) 处（\(|z|\le b\)），令 \(s=\sqrt{b^2-z^2}\)。截面是外半径 \(a+s\)、内半径 \(a-s\) 的圆环，面积为 \(4\pi as\)。所以
+\[
+  3\operatorname{Vol}(\Omega)=12\pi a\int_{-b}^{b}\sqrt{b^2-z^2}\,\mathrm dz
+  =6\pi^2ab^2.
+\]
+
+\end{description}
+\newpage
+\begin{description}[leftmargin=3em]
+\item[五、] 任给 \(\varepsilon>0\)，由 \(\sum a_n\) 的 Cauchy 条件，\(m\) 足够大时，对所有 \(k\ge m\) 都有
+\(\lvert A_k\rvert<\varepsilon\)，其中 \(A_k=\sum_{n=m}^k a_n\)。
+记 \(w_k=e^{-kx}\)，则对一切 \(x\ge0\)，\(0<w_k\le1\) 且 \(w_k\ge w_{k+1}\)。分部求和给出
+\[
+  \left|\sum_{k=m}^n a_k w_k\right|
+  \le \varepsilon\left(w_n+\sum_{k=m}^{n-1}(w_k-w_{k+1})\right)
+  =\varepsilon w_m\le\varepsilon .
+\]
+由一致收敛的 Cauchy 准则，级数在 \([0,+\infty)\) 上一致收敛。
+
+\item[六、]
+\par （1）令 \(g(x)=(x+f(x))/2\)。有 \(g([a,b])\subseteq[a,b]\)，且当 \(x<y\) 时，
+\[
+ g(y)-g(x)=\frac{y-x+f(y)-f(x)}2\ge0.
+\]
+因此若 \(x_1\ge x_0\)，迭代列单调不减。若 \(x_1\le x_0\)，则单调不增。两种情形下数列都在 \([a,b]\) 中有界，故收敛。
+\par （2）由 \(g\) 连续，在 \(x_{n+1}=g(x_n)\) 中取极限得 \(x^*=g(x^*)\)，即 \(x^*=f(x^*)\)。
+
+\item[七、] 令 \(F(x)=e^x(f(x)-1)\)，则 \(F'(x)=e^x(f'(x)+f(x)-1)\le0\)。从而
+\[
+ 0<f(x)\le1+(f(0)-1)e^{-x}\le\max\{1,f(0)\},\qquad x\ge0.
+\]
+故 \(f\) 有界。
+
+\item[八、] 设 \(c\in[a,b]\)。因 \(f\) 在 \(c\) 的有限极限存在，某个相对去心邻域内 \(f\) 有界。将 \(f(c)\) 计入上界，即得整个相对邻域内有界。由紧性选取有限个这样的邻域覆盖 \([a,b]\)，其界的最大值就是 \(f\) 在 \([a,b]\) 上的界。
+\end{description}
+\end{document}

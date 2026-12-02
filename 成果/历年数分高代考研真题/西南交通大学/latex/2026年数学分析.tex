@@ -1,0 +1,117 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% 已核原页 S06/1865 S06/1866 S06/1867 S06/1868 S06/1869 S06/1870 S06/1871 S06/1872 S06/1873 S06/1874
+\begin{center}
+{\Large\bfseries 西南交通大学\quad 2026 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+% 原题及题解据 S06 回忆版。
+\item[第一题] 已知 \(\{x_n\}\) 是无界数列，但非无穷大量。证明：存在 \(\{x_n\}\) 的两个子列，其中一个子列是无穷大量，另一个是收敛子列。
+\item[第二题] 应用 Bolzano--Weierstrass 定理证明闭区间上连续函数的有界性定理。
+\item[第三题] 设 \(f'_+(x_0)>0\)，\(f'_-(x_0)<0\)。证明：\(x_0\) 是 \(f(x)\) 的极小值点。
+\item[第四题] 设
+\[
+ f(x)=\begin{cases}x^2,&x\text{ 为有理数},\\0,&x\text{ 为无理数}.\end{cases}
+\]
+证明：\(f(x)\) 只在 \(x=0\) 处可导。
+\item[第五题] 讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{\ln(1+x)}{x^n}\,\mathrm dx\) 的敛散性，其中 \(n\) 为实数。
+\item[第六题] 讨论函数项级数 \(\displaystyle\sum_{n=1}^{\infty}2^n\sin\frac{1}{3^nx}\)，\(x\in(0,+\infty)\)，在指定区间上的一致收敛性。
+\item[第七题] 判断序列 \(\displaystyle f_n(x)=\frac{nx}{1+n^2x^2}\quad(n=1,2,\ldots)\) 在 \([0,1]\) 上的一致收敛性。
+\item[第八题] 设函数 \(f(x,y)\) 在矩形 \([a,A]\times[b,B]\) 上连续，函数列 \(\{\varphi_n(x)\}\) 在 \([a,A]\) 上一致收敛，且 \(b\le\varphi_n(x)\le B\)。证明：\(F_n(x)=f(x,\varphi_n(x))\) 在 \([a,A]\) 上一致收敛。
+\item[第九题] 设二元函数 \(f(x,y)=\varphi(|xy|)\)，其中 \(\varphi(0)=0\)，且在 \(u=0\) 附近满足 \(|\varphi(u)|\le u^2\)。证明：\(f(x,y)\) 在原点 \((0,0)\) 处可微。
+\item[第十题] 计算 \(\displaystyle\iint_D|\sin(x-y)|\,\mathrm dx\,\mathrm dy\)，其中 \(D=\{(x,y)\mid 0\le x\le y\le2\pi\}\)。
+\item[第十一题] 设 \(f(x)\) 在 \([0,+\infty)\) 上连续，且 \(\int_0^{+\infty}f(x)\,\mathrm dx\) 收敛。证明：存在 \(\{x_n\}\subset[0,+\infty)\)，满足 \(x_n\to+\infty\)，且 \(f(x_n)\to0\)。
+
+另一个版本：设 \(f(x)\) 在 \([0,+\infty)\) 上可导，且 \(\int_0^{+\infty}f(x)\,\mathrm dx\) 收敛。证明：存在 \(\{x_n\}\subset[0,+\infty)\)，满足 \(x_n\to+\infty\)，且 \(f'(x_n)\to0\)。
+\item[第十二题] 计算曲面积分
+\[
+ \iint_S (x-y)\,\mathrm dx\,\mathrm dy+x(y-z)\,\mathrm dy\,\mathrm dz.
+\]
+另一个版本为
+\[
+ \iint_S xy^2\,\mathrm dx\,\mathrm dy+x(y-z)\,\mathrm dy\,\mathrm dz.
+\]
+其中 \(S\) 是圆柱面 \(x^2+y^2=1\) 被 \(z=0\)、\(z=3\) 所截部分的外侧。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[第一题] 删去有限项后，数列仍无界。故可递推选取 \(n_1<n_2<\cdots\)，使 \(|x_{n_k}|>k\)，从而 \(|x_{n_k}|\to+\infty\)。
+因为 \(|x_n|\) 不趋于 \(+\infty\)，存在 \(M>0\)，使得无穷多个指标 \(m\) 满足 \(|x_m|\le M\)。这些项构成一个有界子列，由 Bolzano--Weierstrass 定理，此子列有一个收敛子列，也是原数列的子列。
+\item[第二题] 设 \(f\in C[a,b]\)。若 \(f\) 在 \([a,b]\) 上无界，则对每个正整数 \(n\)，都可取 \(x_n\in[a,b]\) 使 \(|f(x_n)|>n\)。
+由 Bolzano--Weierstrass 定理，有子列 \(x_{n_k}\to x_0\)。区间闭，故 \(x_0\in[a,b]\)。连续性给出 \(f(x_{n_k})\to f(x_0)\)，于是该子列的函数值有界，与 \(|f(x_{n_k})|>n_k\to+\infty\) 矛盾。
+\item[第三题] 由右导数 \(f'_+(x_0)>0\)，存在 \(\delta_1>0\)，使得当 \(x_0<x<x_0+\delta_1\) 时，
+\[
+\frac{f(x)-f(x_0)}{x-x_0}>0.
+\]
+因分母为正，得 \(f(x)>f(x_0)\)。同理由左导数 \(f'_-(x_0)<0\)，存在 \(\delta_2>0\)，使得当 \(x_0-\delta_2<x<x_0\) 时差商为负。此时分母也为负，仍有 \(f(x)>f(x_0)\)。取 \(\delta=\min\{\delta_1,\delta_2\}\)，则 \(0<|x-x_0|<\delta\) 时 \(f(x)>f(x_0)\)，故为严格局部极小值点。
+\item[第四题] 对 \(h\ne0\)，差商 \((f(h)-f(0))/h\) 在 \(h\) 为有理数时等于 \(h\)，在 \(h\) 为无理数时等于 \(0\)，故 \(f'(0)=0\)。当 \(x_0\ne0\) 时，沿有理数趋于 \(x_0\) 所得函数值极限为 \(x_0^2\)，沿无理数所得为 \(0\)。二者不同，故 \(f\) 在 \(x_0\) 处不连续，从而不可导。
+\item[第五题] 当 \(x\to0^+\) 时，\(\ln(1+x)\sim x\)，故被积函数与 \(x^{1-n}\) 等价，原积分在零点附近收敛当且仅当 \(n<2\)。
+
+当 \(x\to+\infty\) 时，被积函数与 \(\ln x/x^n\) 等价。当 \(n>1\) 时，分部积分得
+\[
+ \int_1^R\frac{\ln x}{x^n}\,\mathrm dx
+ =\left.\frac{x^{1-n}\ln x}{1-n}\right|_1^R
+ -\frac{1}{1-n}\int_1^R x^{-n}\,\mathrm dx,
+\]
+右端在 \(R\to+\infty\) 时有有限极限。若 \(n=1\)，积分为 \(\tfrac12(\ln R)^2\to+\infty\)。若 \(n<1\)，在 \(x\ge1\) 上有 \(\ln x/x^n\ge\ln x/x\)，故也发散。原积分收敛当且仅当 \(1<n<2\)。
+\item[第六题] 固定 \(x>0\)，因 \(1/(3^nx)\to0\)，有
+\[
+ 2^n\sin\frac{1}{3^nx}\sim\frac1x\left(\frac23\right)^n,
+\]
+故级数逐点收敛。取 \(x_n=2/(\pi3^n)>0\)，则
+\[
+ \sup_{x>0}\left|2^n\sin\frac{1}{3^nx}\right|
+ \ge 2^n\sin\frac{\pi}{2}=2^n.
+\]
+通项不一致趋于零，故级数在 \((0,+\infty)\) 上不一致收敛。补充：任给 \(a>0\)，在 \([a,+\infty)\) 上，
+\(\left|2^n\sin\frac1{3^nx}\right|\le a^{-1}(2/3)^n\)，故由 Weierstrass 判别法知其一致收敛。
+\item[第七题] \(f_n(0)=0\)，而固定 \(x>0\) 时，\(f_n(x)=(x/n)/(x^2+1/n^2)\to0\)。故逐点极限为零。令 \(t=nx\)，则 \(t\in[0,n]\)，\(f_n(x)=g(t)=t/(1+t^2)\)。由 \(g'(t)=(1-t^2)/(1+t^2)^2\) 知最大值在 \(t=1\) 处取得。于是 \(f_n(1/n)=1/2\)，从而 \(\sup_{x\in[0,1]}|f_n(x)|=1/2\)，故不一致收敛。
+\item[第八题] 设 \(\varphi_n\) 一致收敛于 \(\varphi\)。逐点取极限得 \(b\le\varphi(x)\le B\)。函数 \(f\) 在紧矩形 \([a,A]\times[b,B]\) 上一致连续。任取 \(\varepsilon>0\)，取 \(\delta>0\)，使矩形内两点距离小于 \(\delta\) 时，其函数值之差的绝对值小于 \(\varepsilon\)。由 \(\varphi_n\) 的一致收敛性，存在 \(N\)，当 \(n\ge N\) 时，对所有 \(x\in[a,A]\) 均有 \(|\varphi_n(x)-\varphi(x)|<\delta\)。这正是两点 \((x,\varphi_n(x))\) 与 \((x,\varphi(x))\) 的距离，故
+\[
+ |F_n(x)-f(x,\varphi(x))|<\varepsilon\qquad(x\in[a,A]).
+\]
+因而 \(F_n\) 一致收敛于 \(f(x,\varphi(x))\)。
+\item[第九题] 因为 \(f(0,0)=f(h,0)=f(0,k)=\varphi(0)=0\)，所以 \(f_x(0,0)=f_y(0,0)=0\)。令 \(r=\sqrt{x^2+y^2}\)，则 \(|xy|\le r^2/2\)。当 \(r\) 充分小时，
+\[
+ |f(x,y)|=|\varphi(|xy|)|\le |xy|^2\le r^4/4.
+\]
+于是对 \(r>0\)，有 \(|f(x,y)-f(0,0)|/r\le r^3/4\to0\)，故 \(f\) 在原点可微且 \(\mathrm df(0,0)=0\)。
+\item[第十题] 作变量代换 \(u=y-x\)，保留 \(x\)，雅可比行列式的绝对值为 \(1\)。积分域变为 \(0\le u\le2\pi\)，\(0\le x\le2\pi-u\)，故所求积分为
+\[
+ \int_0^{2\pi}\int_0^{2\pi-u}|\sin u|\,\mathrm dx\,\mathrm du
+ =\int_0^\pi(2\pi-u)\sin u\,\mathrm du
+ +\int_\pi^{2\pi}(2\pi-u)(-\sin u)\,\mathrm du.
+\]
+分部积分给出第一项为 \(4\pi-\pi=3\pi\)，第二项为 \(\pi\)，故积分值为 \(4\pi\)。
+\item[第十一题] 对连续函数版本，若不存在所求序列，则 \(\liminf_{x\to+\infty}|f(x)|>0\)。故存在 \(\varepsilon,R>0\)，使 \(x\ge R\) 时 \(|f(x)|\ge\varepsilon\)。由连续性，\(f\) 在 \([R,+\infty)\) 上符号恒定，故
+\[
+ \left|\int_R^T f(x)\,\mathrm dx\right|
+ =\int_R^T |f(x)|\,\mathrm dx\ge\varepsilon(T-R)\to+\infty,
+\]
+与反常积分收敛矛盾。
+
+对可导版本，若不存在所求序列，同理存在 \(\varepsilon,R>0\)，使 \(x\ge R\) 时 \(|f'(x)|\ge\varepsilon\)。由导函数的 Darboux 性质，\(f'\) 在 \([R,+\infty)\) 上符号恒定，故 \(f\) 单调。由中值定理，
+\[
+ |f(x)-f(R)|\ge\varepsilon(x-R)\qquad(x\ge R).
+\]
+因此 \(|f(x)|\ge\varepsilon(x-R)-|f(R)|\to+\infty\)，与连续函数版本给出的 \(t_n\to+\infty\)、\(f(t_n)\to0\) 矛盾。
+\item[第十二题] 参数化圆柱侧面为 \(\mathbf r(\theta,z)=(\cos\theta,\sin\theta,z)\)，其中 \(0\le\theta\le2\pi\)、\(0\le z\le3\)。外侧有向面积向量由
+\(\mathbf r_\theta\times\mathbf r_z=(\cos\theta,\sin\theta,0)\)
+给出，故 \(\mathrm dx\,\mathrm dy=0\)，\(\mathrm dy\,\mathrm dz=\cos\theta\,\mathrm d\theta\,\mathrm dz\)。两版积分均化为
+\[
+ \int_0^3\int_0^{2\pi}\cos^2\theta(\sin\theta-z)\,\mathrm d\theta\,\mathrm dz.
+\]
+因 \(\int_0^{2\pi}\cos^2\theta\sin\theta\,\mathrm d\theta=0\)，而
+\(\int_0^{2\pi}\cos^2\theta\,\mathrm d\theta=\pi\)，所得结果为
+\(-\pi\int_0^3 z\,\mathrm dz=-9\pi/2\)。
+\end{description}
+\end{document}

@@ -1,0 +1,92 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面及解析据 S06/1496--1506。
+\begin{center}
+{\Large\bfseries 武汉理工大学\quad 2026 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 求 \(\displaystyle\lim_{n\to\infty}n^2\left(\arctan\frac{2026}n-\arctan\frac{2026}{n+1}\right)\)。
+\item[二、] 设 \(z=z(x,y)\) 由 \(f(z-x,z-y)=0\) 确定，其中 \(f(u,v)\) 有连续的一阶偏导数，且 \(f_u+f_v\ne0\)。求 \(z_x+z_y\)。
+\item[三、] 已知 \(\displaystyle f(x)=\int_{\sqrt x}^{\sqrt{\pi/2}}\frac{\dd y}{1+\tan(y^2)}\)，求 \(\displaystyle\int_0^{\pi/2}\frac{f(x)}{\sqrt x}\,\dd x\)。
+\item[四、] 求第二型曲面积分
+\[
+ \iint_S\frac{x\,\dd y\,\dd z+z\,\dd x\,\dd y}{\sqrt{(x^2+y^2+z^2)^3}},
+\]
+其中 \(S:z=-\sqrt{a^2-x^2-y^2}\)，方向向上。
+\item[五、] 求由 \(x^2+2xy+2y^2=1\) 确定的隐函数 \(y=y(x)\) 的所有极值，并判别极值类型。
+\item[六、] 求幂级数 \(\displaystyle\sum_{n=1}^\infty(-1)^{n-1}n(x-1)^n\) 的收敛域与和函数。
+\item[七、] 已知
+\[
+ f(x,y)=\begin{cases}
+ \dfrac{x^3+x^2y+xy^2+2y^4}{x^2+y^2},&x^2+y^2\ne0,\\
+ 0,&x^2+y^2=0.
+ \end{cases}
+\]
+\par （1）判断 \(f\) 在原点的连续性。
+\par （2）判断两个一阶偏导数在原点是否存在，若存在则求值。
+\par （3）判断 \(f\) 在原点的可微性，并说明理由。
+\item[八、] 当 \(p>0\) 时，讨论 \(\displaystyle\sum_{n=2}^\infty\ln\left(1+\frac{(-1)^n}{n^p}\right)\) 何时绝对收敛、条件收敛或发散。
+\item[九、] 证明函数列 \(f_n(x)=\ln(nx)/(nx^2)\) 在 \((1,+\infty)\) 上一致收敛。
+\item[十、] 证明 \(f(x)\) 在 \((0,1)\) 上一致连续的充要条件是：对任意 \((0,1)\) 中的 Cauchy 列 \(\{x_n\}\)，\(\{f(x_n)\}\) 也是 Cauchy 列。
+\item[十一、] 证明数列 \(a_n=1+1/\sqrt2+1/\sqrt3+\cdots+1/\sqrt n-2\sqrt n\) 收敛。
+\item[十二、] 解答以下问题。
+\par （1）设 \(k\) 为正整数，证明
+\[
+ \int_{(k-1)\pi}^{k\pi}\frac{\dd x}{1+x^2\sin^2x}
+ \ge 2\int_0^{\pi/2}\frac{\dd x}{1+k^2\pi^2\sin^2x}.
+\]
+\par （2）证明反常积分 \(\displaystyle\int_0^{+\infty}\frac{\dd x}{1+x^2\sin^2x}\) 发散。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 设 \(h(x)=\arctan(2026/x)\)，则 \(h'(x)=-2026/(x^2+2026^2)\)。由中值定理，原式为 \(2026n^2/(\xi_n^2+2026^2)\)，其中 \(n<\xi_n<n+1\)。因 \(\xi_n/n\to1\)，极限为 \(2026\)。
+\item[二、] 用链式法则分别对 \(x,y\) 求导，
+\[
+ (f_u+f_v)z_x=f_u,\qquad (f_u+f_v)z_y=f_v .
+\]
+相加并除以非零的 \(f_u+f_v\)，得 \(z_x+z_y=1\)。
+\item[三、] 令 \(A=\sqrt{\pi/2}\)，先取 \(x=t^2\)，对三角形 \(0\le t\le y\le A\) 换序，再取 \(s=y^2\)，得
+\[
+ I=2\int_0^A\int_t^A\frac{\dd y\,\dd t}{1+\tan(y^2)}
+   =2\int_0^A\frac{y\,\dd y}{1+\tan(y^2)}
+   =\int_0^{\pi/2}\frac{\dd s}{1+\tan s}.
+\]
+被积函数可连续延拓至右端点。用 \(s=\pi/2-u\) 得 \(I=\int_0^{\pi/2}\tan u/(1+\tan u)\,\dd u\)。相加得 \(I=\pi/4\)。
+\item[四、] 记球半径 \(r=|a|>0\)。在下半球面，向上的单位法向量为 \(-(x,y,z)/r\)，所以积分为 \(-r^{-4}\iint_S(x^2+z^2)\,\dd S\)。由球面对称性，每个坐标平方在整球面的积分为 \(4\pi r^4/3\)，在下半球为其一半。故结果为 \(-4\pi/3\)。
+\item[五、] 在 \(x+2y\ne0\) 时，\(y'=-(x+y)/(x+2y)\)。驻点满足 \(x+y=0\)，代入原式得到 \((-1,1)\) 与 \((1,-1)\)。又 \((x+y)^2+y^2=1\)，故在前者取极大值 \(1\)，在后者取极小值 \(-1\)。若把显式分支 \(y=(-x\pm\sqrt{2-x^2})/2\) 的端点也按单侧极值计，两分支在 \(x=\pm\sqrt2\) 接合，此时上支各有单侧极小值、下支各有单侧极大值。
+\item[六、] 令 \(t=x-1\)，由根值判别，收敛半径为 \(1\)，在 \(t=\pm1\) 时通项不趋零。由几何级数逐项求导，得 \(\sum_{n=1}^\infty(-1)^{n-1}nt^n=t/(1+t)^2\)。故收敛域为 \((0,2)\)，和函数为 \((x-1)/x^2\)。
+\item[七、] （1）令 \(r=\sqrt{x^2+y^2}\)。由 \(|x|,|y|\le r\) 得 \(|f(x,y)|\le3r+2r^2\to0\)，故连续。
+\par （2）由 \(f(h,0)=h,\ f(0,h)=2h^2\)，得 \(f_x(0,0)=1,\ f_y(0,0)=0\)。
+\par （3）若可微，线性主部为 \(x\)。取 \(y=x>0\)，则 \((f(x,x)-x)/(\sqrt2 x)=(1+2x)/(2\sqrt2)\to1/(2\sqrt2)\ne0\)，故不可微。
+\item[八、] 令 \(u_n=(-1)^n/n^p\)。展开得 \(\ln(1+u_n)=u_n-\tfrac12n^{-2p}+O(n^{-3p})\)，第一项组成收敛的交错级数，后两项合起来渐近于 \(-\tfrac12n^{-2p}\)。故当且仅当 \(p>1/2\) 时收敛。又 \(|\ln(1+u_n)|\sim n^{-p}\)，故 \(p>1\) 绝对收敛，\(1/2<p\le1\) 条件收敛，\(0<p\le1/2\) 发散到 \(-\infty\)。
+\item[九、] 在 \(x>1\) 上，\(x^{-2}\le1\)，而 \(\ln x/x^2\) 的最大值为 \(1/(2e)\)，在 \(x=\sqrt e\) 取得。因此 \(0\le f_n(x)\le(\ln n)/n+1/(2en)\to0\)，从而一致收敛于零。
+\item[十、] 若 \(f\) 一致连续，则距离小于统一阈值的两点的像距离也小，故 Cauchy 列的像是 Cauchy 列。反之，若 \(f\) 不一致连续，则有 \(\varepsilon_0>0\)，并可取 \(x_n,y_n\in(0,1)\) 使 \(|x_n-y_n|<1/n\)，而 \(|f(x_n)-f(y_n)|\ge\varepsilon_0\)。取 \(x_{n_k}\) 收敛到 \([0,1]\) 中一点，则 \(y_{n_k}\) 收敛到同一点。将两列交错排列得到 \((0,1)\) 中的 Cauchy 列，但其像的相邻配对距离始终不小于 \(\varepsilon_0\)，矛盾。
+\item[十一、] 因
+\[
+ a_{n+1}-a_n=\frac1{\sqrt{n+1}}-\frac2{\sqrt{n+1}+\sqrt n}<0 ,
+\]
+数列递减。又由积分比较，
+\(\sum_{k=1}^n k^{-1/2}\ge\int_1^{n+1}x^{-1/2}\,\dd x=2\sqrt{n+1}-2\)，
+故 \(a_n>-2\)。由单调有界定理得收敛。
+\item[十二、] （1）令 \(x=(k-1)\pi+t\)，则 \(0\le t\le\pi\)，且 \(\sin^2x=\sin^2t,\ x\le k\pi\)。逐点比较分母，随后由 \(\sin^2 t\) 的对称性，将右侧积分化成 \([0,\pi/2]\) 上积分的两倍。
+\par （2）令 \(u=\tan x\)，有
+\[
+ 2\int_0^{\pi/2}\frac{\dd x}{1+k^2\pi^2\sin^2x}
+ =2\int_0^\infty\frac{\dd u}{u^2+1+k^2\pi^2}
+ =\frac{\pi}{\sqrt{1+k^2\pi^2}} .
+\]
+这些下界从 \(k=1\) 求和，与调和级数同敛散。由（1）原反常积分发散。
+\end{description}
+\end{document}

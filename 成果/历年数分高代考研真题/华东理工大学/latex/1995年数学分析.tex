@@ -1,0 +1,110 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 1995 年\quad 数学分析}
+\end{center}
+
+\section*{试题}
+\begin{description}[leftmargin=2.5em]
+\item[1.]（20 分）
+\par （a）证明以下极限不存在
+\[
+  \lim_{(x,y)\to(0,0)}\frac{x^2-y^2}{x^2+y^2}.
+\]
+\par （b）求 \(a,b\)，使下式成立
+\[
+  \lim_{x\to0}\frac{1}{bx-\sin x}\int_0^x\frac{t^2}{\sqrt{a+t^2}}\,\mathrm dt=1.
+\]
+\item[2.]（16 分）设 \(\{f_n(x)\}\) 为 \([0,+\infty)\) 上的连续函数列，且
+\par （a）\(\lvert f_n(x)\rvert\le g(x)\)；
+\qquad （b）\(\displaystyle\int_0^{+\infty}g(x)\,\mathrm dx\) 收敛；
+\par （c）对任一 \(A>0\)，\(\{f_n(x)\}\) 在 \([0,A]\) 上一致收敛于 \(f(x)\)。
+\par 证明
+\[
+  \lim_{n\to\infty}\int_0^{+\infty}f_n(x)\,\mathrm dx
+    =\int_0^{+\infty}f(x)\,\mathrm dx.
+\]
+\item[3.]（16 分）将函数 \(f(x)=x^2\) 在 \((0,2\pi)\) 上展开成 Fourier 级数，讨论其收敛性，并由此求出级数
+\(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2}\) 之和。
+\item[4.]（16 分）计算以下几个条件所限定空间的体积
+\[
+  \begin{cases}
+    \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}\le 1,\\[0.4em]
+    y\ge \dfrac{b}{a}x,\\
+    x\ge0,\quad y\ge0,\quad z\ge0.
+  \end{cases}
+\]
+\item[5.]（16 分）求目标函数 \(f(x,y,z)=xyz\) 在条件 \(x+y+z=0\) 和
+\(x^2+y^2+z^2=1\) 约束下的最大值和最小值。
+\item[6.]（16 分）对下列 Riemann 函数
+\[
+  f(x)=
+  \begin{cases}
+    \dfrac1p, & x=\dfrac qp\ne0\quad (p>0,\ p,q\text{ 为互质整数}),\\[0.3em]
+    0, & x=0\text{ 或 }x\text{ 为无理数},
+  \end{cases}
+\]
+讨论 \(f(x)\) 在 \([0,1]\) 中不连续点的类型。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}[leftmargin=2.5em]
+\item[1.]
+\par （a）沿 \(y=x\) 趋近原点，商恒为 \(0\)。沿 \(y=0\) 趋近原点，商恒为 \(1\)。故极限不存在。
+
+\par （b）实值积分要求 \(a\ge0\)。当 \(a=0\) 时，将被积函数在 \(t=0\) 处连续补为 \(0\)，积分为 \(x|x|/2\)。此时 \(b\ne1\) 则所求极限为 \(0\)，\(b=1\) 则商趋于 \(+\infty\)。当 \(a>0\) 时，
+\[
+  \int_0^x\frac{t^2}{\sqrt{a+t^2}}\,\mathrm dt
+   =\frac{x^3}{3\sqrt a}+O(x^5),\qquad
+  bx-\sin x=(b-1)x+\frac{x^3}{6}+O(x^5).
+\]
+故须 \(b=1\)，此时极限为 \(2/\sqrt a\)。所以 \(a=4,\ b=1\)。
+
+\item[2.] 局部一致收敛保证 \(f\) 连续，逐点取极限得 \(|f|\le g\)。于是各积分绝对收敛。给定 \(\varepsilon>0\)，先取 \(A>0\) 使
+\(\int_A^{+\infty}g(x)\,\mathrm dx<\varepsilon/3\)，再由 \([0,A]\) 上一致收敛取 \(N\)，使 \(n\ge N\) 时 \(\sup_{[0,A]}|f_n-f|<\varepsilon/(3A)\)。此时
+\[
+ \left|\int_0^{+\infty} f_n(x)\,\mathrm dx-\int_0^{+\infty} f(x)\,\mathrm dx\right|
+ \le A\sup_{[0,A]}|f_n-f|+2\int_A^{+\infty} g(x)\,\mathrm dx
+ <\varepsilon.
+\]
+
+\item[3.] 按 \(2\pi\) 周期延拓，由积分及分部积分得
+\[
+  a_0=\frac{8\pi^2}{3},\qquad a_n=\frac{4}{n^2},\qquad b_n=-\frac{4\pi}{n}
+  \quad(n\ge1).
+\]
+其 Fourier 级数为
+\[
+  \frac{4\pi^2}{3}
+  +\sum_{n=1}^{\infty}\left(\frac{4}{n^2}\cos nx-\frac{4\pi}{n}\sin nx\right).
+\]
+由 Dirichlet 收敛定理，级数在 \(0<x<2\pi\) 收敛于 \(x^2\)，在 \(x=0,2\pi\) 收敛于两侧极限的平均值 \(2\pi^2\)。若在整个 \((0,2\pi)\) 上一致收敛，则连续周期的部分和在闭区间上也一致 Cauchy，极限在两端相等。但 \(x^2\) 两端的单侧极限不同，故无法一致收敛。在 \(x=\pi\) 代入得
+\[
+  \pi^2=\frac{4\pi^2}{3}+4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2},
+  \qquad
+  \sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n^2}=\frac{\pi^2}{12}.
+\]
+
+\item[4.] 令 \(x=|a|u,\ y=|b|v,\ z=|c|w\)，体积因子为 \(|abc|\)。按半轴 \(a,b,c>0\)，条件 \(y\ge(b/a)x\) 化为 \(v\ge u\)，恰取第一卦限单位球的半部，体积为 \(\frac{\pi abc}{12}\)。
+一般地，\(a,b,c\) 非零且 \(b/a>0\) 时，体积为 \(\frac{\pi|abc|}{12}\)。若 \(b/a<0\)，该条件对 \(x,y\ge0\) 自动成立，整个第一卦限均取入，体积为 \(\frac{\pi|abc|}{6}\)。
+
+\item[5.] 两个约束的梯度在约束集上处处线性无关，且约束集紧。用 Lagrange 乘子法，驻点满足
+\[
+  yz=\lambda+2\mu x,\qquad xz=\lambda+2\mu y,\qquad xy=\lambda+2\mu z.
+\]
+两两相减得到 \((x-y)(z+2\mu)=(y-z)(x+2\mu)=(z-x)(y+2\mu)=0\)。
+若 \(x,y,z\) 两两不同，则 \(x=y=z=-2\mu\)，矛盾。故至少有两个坐标相等，设 \(x=y\)，则 \(z=-2x\)，\(x=\pm1/\sqrt6\)。
+最大值为 \(1/(3\sqrt6)\)，在 \((-1,-1,2)/\sqrt6\) 的各排列处取得。最小值为 \(-1/(3\sqrt6)\)，在 \((1,1,-2)/\sqrt6\) 的各排列处取得。
+
+\item[6.] 任给 \(\varepsilon>0\)，使 \(f(x)\ge\varepsilon\) 的既约正分数须满足 \(p\le1/\varepsilon\)，在 \([0,1]\) 中仅有有限个。因此每点的相对去心极限均为 \(0\)。\(f(0)=0\)，且无理点的函数值为 \(0\)，故这些点连续。其余有理点的函数值为正，都是可去间断点，其中 \(x=1\) 按左极限判断。
+\end{description}
+\end{document}

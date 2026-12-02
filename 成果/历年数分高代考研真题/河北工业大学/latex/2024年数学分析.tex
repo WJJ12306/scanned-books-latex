@@ -1,0 +1,135 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+
+\begin{document}
+% 题面据 S01 物理页 64，解析据 S06 物理页 731--741。
+\begin{center}
+{\Large\bfseries 河北工业大学\quad 2024 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\subsection*{一、填空题（每题 5 分，共 30 分）}
+\begin{description}
+\item[1.] 求和函数 \(\displaystyle\sum_{n=1}^{\infty} nx^{n-1}\)。
+\item[2.] 求极限 \(\displaystyle\lim_{x\to0}\frac{e^x\sin x-x(1+x)}{x^3}\)。
+\item[3.] 求球面 \(x^2+y^2+z^2=1\) 在点 \((\sqrt2/2,0,\sqrt2/2)\) 处的切平面方程。
+\item[4.] 求函数 \(f(x)=(x-2)^{2/3}\) 在区间 \([-1,2]\) 上的最大值和最小值。
+\item[5.] 设 \(S=\{(x,y,z):x^2+y^2+z^2=1\}\)，方向向外，求曲面积分
+\[
+\iint_S x\,\dd y\,\dd z+y\,\dd z\,\dd x+z\,\dd x\,\dd y.
+\]
+\item[6.] 求极限
+\[
+\lim_{n\to\infty}\left[\frac1{n\ln^2 n}+
+\frac1{(n+1)\ln^2(n+1)}+\cdots+\frac1{(2n-1)\ln^2(2n-1)}\right].
+\]
+\end{description}
+\subsection*{二、计算题（每题 10 分，共 60 分）}
+\begin{description}
+\item[1.] 判断函数 \(f(x)=x^2/4-\cos x\) 的凸性。
+\item[2.] 设 \(F\) 为二阶可微的三元函数，又设由方程 \(F(xy,y+z,xz)=0\) 确定隐函数 \(z=f(x,y)\)，且 \(F_2+xF_3\ne0\)，其中 \(F_i\) 表示 \(F\) 对第 \(i\) 个变量的偏导数在 \((xy,y+z,xz)\) 处的值。求偏导数 \(\partial f/\partial x\) 和 \(\partial f/\partial y\)。
+\item[3.] 设曲面 \(\Sigma\) 为球面 \(x^2+y^2+z^2=1\) 在 \(z^2\ge1/2\) 的部分，求 \(I=\iint_\Sigma(1-z^2)\,\dd S\)。
+\item[4.] 设 \(L\) 是从 \(A(2,0)\) 出发，先沿直线 \(x+2y=2\) 到 \(B(0,1)\)，再沿圆周 \(x^2+y^2=1\) 在第二象限的圆弧到 \(C(-1,0)\)，最后由 \(C\) 点沿 \(x\) 轴到 \(A\) 的定向曲线，计算第二类曲线积分
+\[
+\int_L (x^2-3y)\,\dd x+(3x+e^y)\,\dd y .
+\]
+\item[5.] 求不定积分 \(\displaystyle\int\frac{\dd x}{1+x^3}\)。
+\item[6.] 计算 \(\displaystyle\int_0^{+\infty}\frac{e^{-x^2}-e^{-4x^2}}{x^2}\,\dd x\)。
+\end{description}
+\subsection*{三、证明题（每题 15 分，共 60 分）}
+\begin{description}
+\item[1.] 设 \(f(x)=x^s\)，其中参数 \(0<s<1\)。证明 \(f(x)\) 在 \([0,+\infty)\) 上一致连续。
+\item[2.] 设 \(D\) 为平面上一个有界区域，它在 \(x\) 轴与 \(y\) 轴上投影长度分别为 \(a\) 和 \(b\)，\(D\) 的面积为 \(A\)，且 \((x_0,y_0)\in D\)。证明：
+\[
+\begin{aligned}
+\text{（1）}&\quad\left|\iint_D(x-x_0)(y-y_0)\,\dd x\,\dd y\right|\le abA,\\
+\text{（2）}&\quad\left|\iint_D(x-x_0)(y-y_0)\,\dd x\,\dd y\right|\le\tfrac14a^2b^2.
+\end{aligned}
+\]
+\item[3.] 证明函数 \(\displaystyle J(x)=\frac1\pi\int_0^\pi\cos(t-x\sin t)\,\dd t\) 满足 Bessel 方程
+\[
+x^2J''(x)+xJ'(x)+(x^2-1)J(x)=0 .
+\]
+\item[4.] 设函数 \(f(x)\) 在 \([a,b]\) 上连续，证明 \(M(x)=\sup_{a\le t\le x}f(t)\) 在 \([a,b]\) 上连续。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\subsection*{一、填空题}
+\begin{description}
+\item[1.] 对几何级数 \(\sum_{n=0}^\infty x^n=(1-x)^{-1}\) 在 \(|x|<1\) 逐项求导，得到 \((1-x)^{-2}\)。当 \(|x|\ge1\) 时，通项不趋于零，级数发散。
+\item[2.] 由 \(e^x=1+x+x^2/2+O(x^3)\)、\(\sin x=x-x^3/6+O(x^5)\)，得 \(e^x\sin x=x+x^2+x^3/3+O(x^4)\)，故极限为 \(1/3\)。
+\item[3.] 梯度 \((2x,2y,2z)\) 在给定点处平行于 \((1,0,1)\)，故切平面为 \(x+z=\sqrt2\)。
+\item[4.] 在 \([-1,2]\) 上 \(f(x)=(2-x)^{2/3}\) 单调递减，在 \(-1\) 处取最大值 \(3^{2/3}\)，在 \(2\) 处取最小值 \(0\)。
+\item[5.] 这是向量场 \((x,y,z)\) 的外向通量。其散度为 \(3\)，由 Gauss 公式得 \(3\cdot4\pi/3=4\pi\)。
+\item[6.] 当 \(n\ge2\) 时，\(0\le\sum_{k=n}^{2n-1}(k\ln^2 k)^{-1}\le1/\ln^2 n\to0\)，故极限为 \(0\)。
+\end{description}
+\subsection*{二、计算题}
+\begin{description}
+\item[1.] \(f''(x)=1/2+\cos x\)。对任意 \(k\in\mathbb Z\)，\(f\) 在 \([2k\pi-2\pi/3,2k\pi+2\pi/3]\) 上凸，在 \([2k\pi+2\pi/3,2k\pi+4\pi/3]\) 上凹，因此全实轴上既非凸函数也非凹函数。
+\item[2.] 记 \(F_i\) 为 \(F\) 对第 \(i\) 个变量求偏导后在 \((xy,y+z,xz)\) 的值。在 \(F_2+xF_3\ne0\) 的点，由隐函数定理及链式法则，
+\[
+\begin{aligned}
+(F_2+xF_3)z_x&=-(yF_1+zF_3),\\
+(F_2+xF_3)z_y&=-(xF_1+F_2).
+\end{aligned}
+\]
+故 \(z_x=-(yF_1+zF_3)/(F_2+xF_3)\)，\(z_y=-(xF_1+F_2)/(F_2+xF_3)\)。
+\item[3.] \(z^2\ge1/2\) 给出上下两个球冠，贡献相等。令 \(z=\cos\varphi\)，则
+\[
+I=4\pi\int_0^{\pi/4}\sin^3\varphi\,\dd\varphi
+=4\pi\bigl[-\cos\varphi+\tfrac13\cos^3\varphi\bigr]_0^{\pi/4}
+=\frac{\pi}{3}(8-5\sqrt2).
+\]
+\item[4.] 闭合曲线为正向，围成的面积为 \(1+\pi/4\)。令 \(P=x^2-3y\)、\(Q=3x+e^y\)，则 \(Q_x-P_y=6\)。由 Green 公式得原积分为 \(6(1+\pi/4)=6+3\pi/2\)。
+\item[5.] 部分分式分解给出
+\[
+\frac1{1+x^3}=\frac1{3(x+1)}-\frac{2x-1}{6(x^2-x+1)}+\frac1{2(x^2-x+1)}.
+\]
+逐项积分，并对最后一项配方，得
+\[
+\frac13\ln|x+1|-\frac16\ln(x^2-x+1)
++\frac1{\sqrt3}\arctan\frac{2x-1}{\sqrt3}+C .
+\]
+\item[6.] 在零点附近，分子为 \(3x^2+O(x^4)\)，在无穷远处有指数衰减。令
+\[
+ F(a)=\int_0^\infty\frac{1-e^{-ax^2}}{x^2}\,\dd x,\qquad a\ge0.
+\]
+对 \(a>0\) 在积分号下求导，得 \(F'(a)=\int_0^\infty e^{-ax^2}\,\dd x=\sqrt\pi/(2\sqrt a)\)。
+当 \(a\downarrow0\) 时，原被积函数可用 \(a\le1\) 对应的可积上界 \(\min(1,x^{-2})\) 控制，故 \(F(a)\to F(0)=0\)。因此 \(F(a)=\sqrt{\pi a}\)，所求为 \(F(4)-F(1)=\sqrt\pi\)。
+\end{description}
+\subsection*{三、证明题}
+\begin{description}
+\item[1.] 若 \(x>y\ge0\)，令 \(h=x-y\)、\(t=y/h\)。由于 \(\psi(t)=(t+1)^s-t^s\) 在 \(t>0\) 的导数为负，且 \(\psi(0)=1\)，故
+\(x^s-y^s=h^s\psi(t)\le h^s\)。交换 \(x,y\) 得 \(|x^s-y^s|\le |x-y|^s\)。对任意 \(\varepsilon>0\) 取 \(\delta=\varepsilon^{1/s}\) 即可。
+\item[2.] 取投影所在的区间 \(I,J\)，长度分别为 \(a,b\)。因 \((x_0,y_0)\in D\subseteq I\times J\)，被积函数的绝对值不超过 \(ab\)，所以（1）成立。
+\par （2）在 \(I\times J\) 上积分 \(|x-x_0||y-y_0|\) 得到上界 \(\int_I|x-x_0|\dd x\int_J|y-y_0|\dd y\)。若 \(I=[\alpha,\alpha+a]\)，则
+\[
+\int_I|x-x_0|\,\dd x
+=\tfrac12\bigl((x_0-\alpha)^2+(\alpha+a-x_0)^2\bigr)\le a^2/2.
+\]
+同理，后一因子不超过 \(b^2/2\)，两者相乘即得。
+\item[3.] 设 \(\phi=t-x\sin t\)。在积分号下两次求导，得
+\[
+ J'(x)=\frac1\pi\int_0^\pi\sin t\sin\phi\,\dd t,\qquad
+ J''(x)=-\frac1\pi\int_0^\pi\sin^2t\cos\phi\,\dd t.
+\]
+代入方程左侧，得到
+\[
+ \frac1\pi\int_0^\pi\bigl[(x^2\cos^2t-1)\cos\phi+x\sin t\sin\phi\bigr]\,\dd t.
+\]
+被积函数等于 \(-\frac{\mathrm d}{\mathrm d t}[(1+x\cos t)\sin\phi]\)。因为 \(t=0,\pi\) 时 \(\sin\phi=0\)，积分为零。
+\item[4.] \(f\) 在紧区间上一致连续。给定 \(\varepsilon>0\)，取其对应的阈值 \(\delta>0\)。若 \(a\le x\le y\le b\) 且 \(y-x<\delta\)，取 \(t_y\in[a,y]\) 使 \(M(y)=f(t_y)\)。
+若 \(t_y\le x\)，则 \(M(y)=M(x)\)。若 \(t_y>x\)，则
+\[
+0\le M(y)-M(x)\le f(t_y)-f(x)\le|f(t_y)-f(x)|<\varepsilon.
+\]
+故 \(M\) 在 \([a,b]\) 上一致连续，从而连续。
+\end{description}
+\end{document}

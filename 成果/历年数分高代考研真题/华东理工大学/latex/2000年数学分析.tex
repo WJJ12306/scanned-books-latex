@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.8em,labelsep=.5em}
+\begin{document}
+% H06 第 8–9 页，H13 第 10–11、49–53 页。
+\begin{center}
+{\Large\bfseries 华东理工大学\quad 2000 年\quad 数学分析}
+\par 科目代码 309。试题附在考卷内交回。
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、]（28\%）
+\par （1）求极限 \(\displaystyle\lim_{x\to0}\left[\frac{(1+x)^{1/x}}e\right]^{1/x}\)。
+\par （2）计算悬链线 \(y=\operatorname{ch}x=(e^x+e^{-x})/2\) 在 \(x\in[a,b]\) 部分的弧长及其绕 \(x\) 轴旋转所成旋转体的侧面积。
+\par （3）求级数 \(\displaystyle\sum_{n=1}^\infty\frac{3^n+(-2)^n}{n}(x+1)^n\) 的收敛半径和收敛区域。
+\par （4）已知 \(x^2u_{xx}+y^2u_{yy}+xu_x+yu_y=0\)，试用变换 \(x=e^s,\ y=e^t\) 化简方程。
+\item[二、]（24\%）
+\par （1）计算曲面积分 \(\iint_S z^3(x^2+y^2)\,\mathrm dS\)，\(S\) 为单位球面 \(x^2+y^2+z^2=1\) 在第一卦限的部分。
+\par （2）计算曲线积分 \(\oint_C(x+y)\,\mathrm dx-(x-y)\,\mathrm dy\)，其中 \(C\) 为椭圆 \(x^2/a^2+y^2/b^2=1\)。
+\par （3）已知三个半径为 \(2\) 的圆，每二圆都通过第三个圆的圆心，求三圆公共部分的面积。
+\item[三、]（18\%）
+\par （1）证明不等式 \(e^x-1>(1+x)\ln(1+x)\)（\(x>0\)）。
+\par （2）证明积分 \(I(t)=\int_0^{+\infty} te^{-tx}\,\mathrm dx\) 在区间 \([a,b]\) 内一致收敛，其中 \(a>0\)。
+\item[四、]（10\%）设 \(0<C\le1,\ x_1=C/2,\ x_{n+1}=C/2+x_n^2/2\)（\(n=1,2,\ldots\)）。
+\par （1）证明 \(\{x_n\}\) 有极限。（2）求此极限。（3）若 \(C>1\)，问此数列可有极限？
+\item[五、]（12\%）在 \([0,1]\) 内定义函数
+\[f(x)=\begin{cases}
+1/p,&x=q/p,\ p,q\text{ 为互质的正整数},\\
+0,&x=0\text{ 或 }x\text{ 为无理数}.
+\end{cases}\]
+\par （1）求此函数的连续点和间断点。
+\par （2）讨论不连续点的类型。能否重新定义函数在其不连续点的值，使之在 \([0,1]\) 连续？
+\item[六、]（8\%）设 \(f(x)\) 在 \([a,+\infty)\) 上一致连续，\(g(x)\) 在 \([a,+\infty)\) 上连续，\(\lim_{x\to+\infty}[f(x)-g(x)]=0\)，证明 \(g(x)\) 在 \([a,+\infty)\) 上一致连续。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）取对数，得 \([\ln(1+x)-x]/x^2\to-1/2\)，故极限为 \(e^{-1/2}\)。
+\par （2）由于 \(\sqrt{1+\sinh^2 x}=\cosh x\)，弧长为 \(\sinh b-\sinh a\)。侧面积为 \(2\pi\int_a^b\cosh^2x\,\mathrm dx=\pi(b-a)+\frac\pi2(\sinh2b-\sinh2a)\)。
+\par （3）系数绝对值的 \(n\) 次方根趋于 \(3\)，故半径为 \(1/3\)。在 \(x+1=-1/3\) 时，级数分为交错调和级数与绝对收敛级数；在 \(x+1=1/3\) 时，有一个发散的调和级数部分。因此收敛域为 \([-4/3,-2/3)\)。
+\par （4）链式法则给出 \(u_{ss}=x^2u_{xx}+xu_x\)，\(u_{tt}=y^2u_{yy}+yu_y\)，故为 \(u_{ss}+u_{tt}=0\)。
+\item[二、] （1）在单位球面取方位角 \(\theta\in[0,\pi/2]\) 与高度 \(z\in[0,1]\) 为参数，\(\mathrm dS=\mathrm d\theta\,\mathrm dz\)。故积分为 \(\frac\pi2\int_0^1 z^3(1-z^2)\,\mathrm dz=\pi/24\)。
+\par （2）按逆时针绕行，Green 公式给出 \((-1-1)\pi ab=-2\pi ab\)。反向绕行则为 \(2\pi ab\)。
+\par （3）三圆的圆心构成边长 \(2\) 的正三角形。公共部分为三角形与三块角度 \(\pi/3\) 的弓形之和，面积为 \(\sqrt3+3(2\pi/3-\sqrt3)=2\pi-2\sqrt3\)。
+\item[三、] （1）两边于 \(x=0\) 都为零。右边的导数 \(1+\ln(1+x)\) 小于 \(1+x\)，而 \(1+x<e^x\)，所以结论成立。
+\par （2）截去 \(M\) 以前的部分，尾积分为 \(e^{-tM}\le e^{-aM}\)，一致趋于零。
+\item[四、] （1）令 \(q=1-\sqrt{1-C}\)，则 \(q=C/2+q^2/2\)。初值不超过 \(q\)，迭代函数在非负半轴递增，且 \(x_2\ge x_1\)，故数列递增且不超过 \(q\)。
+\par （2）极限满足 \(L=C/2+L^2/2\)，在 \(L\le q\) 的条件下只能是 \(q\)。
+\par （3）\(C>1\) 时该二次方程无实根，故无有限极限。数列仍递增，因而趋于 \(+\infty\)。
+\item[五、] 对每个 \(\varepsilon>0\)，只有有限个有理点的分母不超过 \(1/\varepsilon\)。在任一点充分小的去心邻域内排除这些点，可知去心极限为 \(0\)（端点取单侧）。因此在无理点及 \(0\) 连续，在其余有理点均有可去间断。把这些点的值都改为 \(0\) 即得连续函数。
+\item[六、] 记 \(h=g-f\)。给定 \(\varepsilon>0\)，取 \(M\) 使 \(x\ge M\) 时 \(|h(x)|<\varepsilon/4\)。在尾部用 \(f\) 的一致连续性，得充分近的两点 \(g\) 值差小于 \(\varepsilon\)。此外 \(g\) 在 \([a,M+1]\) 上一致连续。两个阈值取较小者并限制在 \(1\) 以内，则每对足够近的点总能落在其中一个区间内。
+\end{description}
+\end{document}
