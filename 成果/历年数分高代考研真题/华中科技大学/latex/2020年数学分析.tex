@@ -1,0 +1,112 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、计算题第1题（15分）：求极限 \(\lim_{n\to\infty}\left(\frac{\sin(x/n)}{n+1}+\frac{2\sin(2x/n)}{2n+1}+\cdots+\frac{n\sin(nx/n)}{n^2+1}\right)\)。
+
+\item[第 2 题] （15 分）二．（15分）求定积分
+\[
+\int_0^{\pi/2}\frac{\sin x\cos x}{a^2\sin^2x+b^2\cos^2x}\,dx.
+\]
+
+\item[第 3 题] （15 分）一、计算题第3题（15分）：求二重积分 \(\iint_D\frac{x}{y^2(1+xy)}\,dx\,dy\)，其中 D 是由 \(xy=1\)、\(xy=3\)、\(y^2=x\)、\(y^2=3x\) 围成的区域。
+
+\item[第 4 题] （15 分）四．（15分）求第二型曲线积分
+\[
+\int_L\frac{x\,dy+y\,dx}{4x^2+y^2}.
+\]
+其中 \(L\) 是以 \((1,0)\) 为中心、\(R=2\) 的圆周，方向取逆时针。
+
+\item[第 5 题] （15 分）五．（15分）将
+\[
+f(x)=\begin{cases}
+-\dfrac\pi4,&-\pi<x<0,\\[4pt]
+\dfrac\pi4,&0\le x\le\pi
+\end{cases}
+\]
+展成傅里叶级数，并求 \(\displaystyle\sum_{n=1}^{\infty}\frac1{(2n-1)^2}\)。
+
+\item[第 6 题] （15 分）二、证明题第6题（15分）：设 \(f(x)\) 在 \([0,+\infty)\) 上一致连续，\(g(x)\) 在 \([0,+\infty)\) 上连续，且 \(\lim_{x\to+\infty}[f(x)-g(x)]=0\)。证明：\(g(x)\) 在 \([0,+\infty)\) 上一致连续。
+
+\item[第 7 题] （15 分）二、证明题第7题（15分）：设 \(f(x)\) 在 \((0,1)\) 上二阶可导，且有 \(f'(0)=f'(1)=0\)。证明：存在 \(\xi\in(0,1)\)，使得 \(|f''(\xi)|\ge2|f(1)-f(0)|\)。
+
+\item[第 8 题] （15 分）二、证明题第8题（15分）：设 \(f(x)\) 在 \([a,b]\) 上连续且正，证明：\(\left(\int_a^b f(x)\,dx\right)\left(\int_a^b\frac{1}{f(x)}\,dx\right)\ge(b-a)^2\)。
+
+\item[第 9 题] （15 分）二、证明题第9题（15分）：设 \(\sum_{n=1}^{\infty}a_n\) 绝对收敛，证明：\(\sum_{n=1}^{\infty}(a_1+a_2+\cdots+a_n)a_n\) 绝对收敛。
+
+\item[第 10 题] （15 分）二、证明题第10题（15分）：若 \(\sum_{n=1}^{\infty}a_n\) 收敛，\(\{b_n\}\) 是单调递增的正数列且 \(\lim_{n\to\infty}b_n=+\infty\)，证明：\(\lim_{n\to\infty}\frac{a_1b_1+a_2b_2+\cdots+a_nb_n}{b_n}=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对固定的 x，将括号内写成 \(\sum_{k=1}^n\frac{k\sin(kx/n)}{kn+1}=\frac1n\sum_{k=1}^n\frac{\sin(xk/n)}{1+1/(kn)}\)。这是黎曼和，故极限为 \(\int_0^1\sin(xt)\,dt=\frac{1-\cos x}{x}\)（\(x\ne0\)）；当 \(x=0\) 时极限为 0，亦与该式的连续延拓一致。
+
+\item[第 2 题] 令 \(t=\sin^2x\)，则 \(dt=2\sin x\cos x\,dx\)。当 \(ab\ne0\) 时，
+\[
+I=\frac12\int_0^1\frac{dt}{b^2+(a^2-b^2)t}
+=\begin{cases}
+\displaystyle\frac{\ln(a^2/b^2)}{2(a^2-b^2)},&a^2\ne b^2,\\[6pt]
+\displaystyle\frac1{2a^2},&a^2=b^2.
+\end{cases}
+\]
+若恰有一个参数为零，相应的广义积分发散；若 \(a=b=0\)，被积函数无定义。
+
+\item[第 3 题] 作变换 \(u=xy\)、\(v=y^2/x\)。区域变为 \(1\le u\le3\)、\(1\le v\le3\)，且 \(\left|\frac{\partial(u,v)}{\partial(x,y)}\right|=\frac{3y^2}{x}\)，故 \(dx\,dy=\frac{1}{3v}\,du\,dv\)。又 \(x/y^2=1/v\)，于是积分为 \(\frac13\int_1^3\frac{du}{1+u}\int_1^3\frac{dv}{v^2}=\frac{\ln2}{6}\)。
+
+\item[第 4 题] 取参数 \(x=1+2\cos t\)、\(y=2\sin t\)，\(0\le t\le2\pi\)。则
+\[
+I=\frac12\int_0^{2\pi}\frac{\cos t+2\cos2t}{2+4\cos t+3\cos^2t}\,dt.
+\]
+令 \(u=\tan(t/2)\)，分段换元并合并积分，得到
+\[
+I=\int_{-\infty}^{\infty}\frac{u^4-8u^2+3}{(u^2+1)(u^4-2u^2+9)}\,du
+=\int_{-\infty}^{\infty}\left(\frac1{u^2+1}-\frac{6(u^2+1)}{u^4-2u^2+9}\right)du.
+\]
+利用标准积分 \(\int_{-\infty}^{\infty}dt/(t^4+pt^2+1)=\pi/\sqrt{2+p}\)，再作伸缩换元，可得
+\[
+\int_{-\infty}^{\infty}\frac{du}{u^4-2u^2+9}=\frac\pi6,\qquad
+\int_{-\infty}^{\infty}\frac{u^2\,du}{u^4-2u^2+9}=\frac\pi2.
+\]
+因此 \(I=\pi-6(\pi/6+\pi/2)=-3\pi\)。
+
+\item[第 5 题] 由傅里叶系数公式，\(a_0=a_n=0\)，且
+\[
+b_n=\frac1\pi\int_{-\pi}^{\pi}f(x)\sin(nx)\,dx
+=\frac{1-(-1)^n}{2n}.
+\]
+因此其傅里叶级数为
+\[
+\sum_{n=1}^{\infty}\frac{\sin((2n-1)x)}{2n-1}.
+\]
+该级数在 \((-\pi,0)\cup(0,\pi)\) 上收敛于 \(f(x)\)，在 \(x=0,\pm\pi\) 处收敛于零。由帕塞瓦尔等式，
+\[
+\sum_{n=1}^{\infty}\frac1{(2n-1)^2}
+=\frac1\pi\int_{-\pi}^{\pi}f(x)^2\,dx
+=\frac{\pi^2}{8}.
+\]
+
+\item[第 6 题] 任取 \(\varepsilon>0\)。取 T 使得当 \(t\ge T\) 时 \(|f(t)-g(t)|<\varepsilon/3\)。由 f 的一致连续性，取 \(\delta_1>0\)，使 \(|x-y|<\delta_1\) 时 \(|f(x)-f(y)|<\varepsilon/3\)。又 g 在紧区间 \([0,T+1]\) 上一致连续，取对应的 \(\delta_2>0\)。令 \(\delta=\min(1,\delta_1,\delta_2)\)。若 x、y 均不小于 T，则 \(|g(x)-g(y)|<\varepsilon\)；否则在 \(|x-y|<\delta\) 下二者均属于 \([0,T+1]\)，由 g 在该紧区间上的一致连续性可令差小于 \(\varepsilon\)。故 g 一致连续。
+
+\item[第 7 题] 由二阶泰勒中值定理，存在 \(\xi\in(0,1)\)，使 \(f(1)=f(0)+f'(0)+\frac12f''(\xi)\)。因 \(f'(0)=0\)，得 \(|f''(\xi)|=2|f(1)-f(0)|\)，从而所求不等式成立。
+
+\item[第 8 题] 由积分柯西—施瓦茨不等式，
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \left(\int_a^b 1\,dx\right)^2=\left(\int_a^b\sqrt{f(x)}\,\frac1{\sqrt{f(x)}}\,dx\right)^2\le\left(\int_a^b f(x)\,dx\right)\left(\int_a^b\frac1{f(x)}\,dx\right)\text{。}\)}\]
+因此结论成立。
+
+\item[第 9 题] 令 \(A=\sum_{n=1}^{\infty}|a_n|<\infty\)。对每个 n，\(|a_1+\cdots+a_n|\le A\)，所以 \(\sum_{n=1}^{\infty}|(a_1+\cdots+a_n)a_n|\le A\sum_{n=1}^{\infty}|a_n|=A^2<\infty\)。
+
+\item[第 10 题] 令 \(S_n=\sum_{k=1}^n a_k\)，且 \(S_n\to S\)。分部求和得 \(\frac1{b_n}\sum_{k=1}^n a_kb_k=S_n-\frac1{b_n}\sum_{k=1}^{n-1}S_k(b_{k+1}-b_k)\)。后一个加权和除以 \(b_n\) 趋于 S：固定有限个 k 的贡献因 \(b_n\to\infty\) 而趋于 0；对其余 k，\(S_k\) 可一致取到任意接近 S，而 \(\sum_{k=1}^{n-1}(b_{k+1}-b_k)=b_n-b_1\)。故右侧趋于 \(S-S=0\)，结论成立。
+\end{description}
+\end{document}

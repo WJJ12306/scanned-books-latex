@@ -1,0 +1,64 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京大学 2020 · 高等代数}
+\end{center}
+\noindent\textit{确认缺题或缺文（第1题；第6题；第8题；第五题第2小问）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 2 题] 二、已知 \(\alpha=\sqrt{2}+\sqrt{-5}\)。
+
+1. 求包含 \(\alpha\) 的最小数域 \(F\)。
+
+2. 证明：第一问所求的 \(F\) 为数域 \(\mathbb{Q}\) 上的线性空间，并求一组基。
+
+\item[第 3 题] 三、已知多项式 \(f(x)=x^7+7x^2+1\)。
+
+1. 证明：\(f(x)\) 在 \(\mathbb{Q}\) 上不可约。
+
+2. 证明：\(f(x)\) 至少存在一个实根。
+
+3. 对任意 \(\beta\in\mathbb{Q}\)，存在 \(u(x)\in\mathbb{Q}[x]\)，使得 \(u(\alpha)=\dfrac{1}{\alpha-\beta}\)。
+
+\item[第 4 题] 四、设 \(n\ge3\)，已知 \(n\) 阶复对称矩阵 \(A\) 的二次型 \(f(x_1,x_2,\ldots,x_n)=X'AX\) 可约，即存在两个非常数多项式，使得 \(f(x_1,x_2,\ldots,x_n)=f_1(x_1,x_2,\ldots,x_n)f_2(x_1,x_2,\ldots,x_n)\)。证明：\(|A|=0\)。
+
+\item[第 5 题] 五、已知 \(A\) 是 \(m\times n\) 的矩阵，且 \(r(A)=r\)，并且定义 \(M(A)=\{\beta\in\mathbb{P}^{n\times n}\mid AX=\beta\text{ 有解}\}\)。
+
+1. 证明：\(M(A)\) 是 \(\mathbb{P}^{n}\) 的子空间，并求其维数。
+
+2. 给出一个具体的 \(4\times4\) 的矩阵 \(A\)，求 \(M(A)\) 的一组基。
+
+\item[第 7 题] 七、已知 \(A^2=I_n\)，且 \(r(I_n-A)=r\)，对于 \(n\times n\) 阶矩阵 \(X\) 定义线性变换 \(\sigma(X)=AX\)。求 \(\sigma\) 的特征多项式以及所有特征子空间的维数。
+
+\item[第 9 题] 九、已知 \(A,B,C\) 是正定矩阵，且 \(ABC\) 是对称矩阵，证明：\(ABC\) 是正定矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 2 题] 令 \(s=\sqrt{2}\)，\(t=\sqrt{-5}\)。有 \(\alpha(s-t)=s^2-t^2=7\)，故 \(s=(\alpha+7/\alpha)/2\)，\(t=(\alpha-7/\alpha)/2\)。于是 \(\mathbb{Q}(\alpha)=\mathbb{Q}(s,t)\)。由于 \(\mathbb{Q}(s)\subset\mathbb{R}\)，而 \(t\notin\mathbb{R}\)，故 \([\mathbb{Q}(s,t):\mathbb{Q}]=4\)。因此最小数域为 \(F=\mathbb{Q}(\sqrt{2},\sqrt{-5})\)，其一组 \(\mathbb{Q}\)-基为 \(\{1,\sqrt{2},\sqrt{-5},\sqrt{-10}\}\)。
+
+\item[第 3 题] 1. 作平移，\(f(x-1)=x^7-7x^6+21x^5-35x^4+35x^3-14x^2-7x+7\)。该多项式满足 Eisenstein 判别法（素数 \(7\)），故在 \(\mathbb{Q}[x]\) 上不可约。平移保持不可约性，所以 \(f\) 在 \(\mathbb{Q}\) 上不可约。
+
+2. \(f\) 是奇数次实系数多项式，且当 \(x\to-\infty\) 时 \(f(x)\to-\infty\)，而 \(f(0)=1\)。由介值定理，\(f\) 至少有一个实根。
+
+3. 按前面小问的语境取 \(f(\alpha)=0\)。不可约性说明 \(f\) 没有有理根，故对任意 \(\beta\in\mathbb{Q}\)，\(x-\beta\) 与 \(f(x)\) 互素。由 Bézout 定理，存在 \(u,v\in\mathbb{Q}[x]\) 使 \(u(x)(x-\beta)+v(x)f(x)=1\)。代入 \(x=\alpha\) 得 \(u(\alpha)(\alpha-\beta)=1\)，从而所求成立。
+
+\item[第 4 题] 因 \(f\) 是二次齐次多项式，若它分解为两个非常数多项式，则两个因子都是一次齐次多项式。写作 \(f=(u^TX)(v^TX)\)，其中 \(u,v\in\mathbb{C}^n\)。由 \(A\) 对称，\(A=(uv^T+vu^T)/2\)，故 \(r(A)\le 2\)。由于 \(n\ge3\)，所以 \(|A|=0\)。
+
+\item[第 5 题] 印刷定义在 \(m\ne n\) 时维数不相容。按通常且维数一致的意图，将 \(\beta\) 视为 \(m\times n\) 矩阵；若照原式，则须有 \(m=n\)。此时 \(M(A)=\{AX:X\in\mathbb{P}^{n\times n}\}\)，是线性映射 \(X\mapsto AX\) 的像，故为子空间。每一列可独立取自 \(A\) 的列空间，该列空间维数为 \(r\)，所以 \(\dim M(A)=rn\)。若 \(u_1,\ldots,u_r\) 是 \(A\) 的列空间的一组基，且 \(e_1,\ldots,e_n\) 是标准基，则 \(\{u_i e_j^T:1\le i\le r,\ 1\le j\le n\}\) 是 \(M(A)\) 的一组基。
+原页未给出第（2）问的具体矩阵，无法确定其对应的基。
+
+\item[第 7 题] 若底域的特征不为 \(2\)，则 \(A\) 可分解为特征值 \(1,-1\) 的特征子空间直和。由 \(r(I_n-A)=r\)，\(-1\) 特征子空间维数为 \(r\)，\(1\) 特征子空间维数为 \(n-r\)。左乘变换对矩阵的每一列分别作用为 \(A\)，故 \(\sigma\) 的特征多项式为 \((\lambda-1)^{n(n-r)}(\lambda+1)^{nr}\)；对应特征子空间维数分别为 \(n(n-r)\) 和 \(nr\)。若底域特征为 \(2\)，则 \(-1=1\)，且 \((A-I_n)^2=0\)：唯一特征值为 \(1\)，特征多项式为 \((\lambda-1)^{n^2}\)，其特征子空间维数为 \(n(n-r)\)。
+
+\item[第 9 题] 令 \(S=AB\)。由 \(ABC\) 对称，得 \(SC=CS^T\)。令 \(T=C^{-1/2}SC^{1/2}\)，则由此关系可得 \(T=T^T\)。又 \(S=AB\) 与正定矩阵 \(A^{1/2}BA^{1/2}\) 相似，故 \(S\) 的特征值均为正数；\(T\) 与 \(S\) 相似，因此 \(T\) 对称且特征值均为正数，即 \(T\) 正定。最后 \(ABC=SC=C^{1/2}TC^{1/2}\)，这是正定矩阵 \(T\) 的合同变换，故 \(ABC\) 正定。
+\end{description}
+\end{document}

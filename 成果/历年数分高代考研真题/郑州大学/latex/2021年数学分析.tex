@@ -1,0 +1,80 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 郑州大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 计算题。
+
+(1) 求极限 \(\displaystyle \lim_{x\to0^+}\frac{\int_0^{x^2}\sin^{3/2}t\,dt}{\int_0^x t(t-\sin t)\,dt}\)。
+
+(2) 求极限 \(\displaystyle \lim_{n\to\infty}\sum_{k=1}^n(n^k+1)^{-1/k}\)。
+
+(3) 求 \(\displaystyle \frac{d}{dx}\left(\frac{e^x-1}{x}\right)\) 展成 \(x\) 的幂级数，并由此推出 \(\displaystyle \sum_{n=1}^{\infty}\frac{n}{(n+1)!}=1\)。
+
+(4) 求积分 \(\displaystyle \int_0^{+\infty}\frac{\ln x}{4+x^2}\,dx\)。
+
+(5) 设 \(D\) 是由曲线 \(xy=1\)、\(xy=3\)、\(y^2=x\)、\(y^2=3x\) 所围成的区域，求二重积分 \(\displaystyle \iint_D\frac{3x}{y^2+xy^3}\,dx\,dy\)。
+
+(6) 已知 \(\displaystyle f(x)=\int_0^1\frac{e^{-x^2(y^2+1)}}{y^2+1}\,dy\)，\(\displaystyle g(x)=\left(\int_0^x e^{-y^2}\,dy\right)^2\)，\(x\ge0\)，求 \(f(x)+g(x)\)。
+
+\item[第 2 题] 2. 已知 \(\displaystyle f(x,y)=\begin{cases}y\arctan\dfrac{1}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}\) 求 \(f(x,y)\) 在 \((0,0)\) 处的极限、连续性、偏导数的存在性、可微性。
+
+\item[第 3 题] 3. 设函数 \(f(x)\) 在 \([1,+\infty)\) 上满足：对任意的 \(x,y\in[1,+\infty)\)，有 \(\lvert f(x)-f(y)\rvert\le L\lvert x-y\rvert\)，其中 \(L>0\) 为常数。证明：\(\displaystyle \frac{f(x)}x\) 在 \([1,+\infty)\) 上一致连续。
+
+\item[第 4 题] 4. 设 \(f(x)\) 为 \(( -\infty,+\infty)\) 上的二次可微函数，且 \(\displaystyle M_k=\sup_{x\in\mathbb R}|f^{(k)}(x)|<+\infty\ (k=0,2)\)，其中 \(f^{(0)}\) 表示 \(f(x)\)。证明：\(\displaystyle M_1=\sup_{x\in\mathbb R}|f'(x)|<+\infty\)，且 \(M_1^2\le2M_0M_2\)。
+
+\item[第 5 题] 5. 解答如下问题：
+
+(1) 证明：\(\displaystyle \sum_{n=0}^{\infty}\frac{e^{-nx}}{n^2+1}\) 当 \(x\ge0\) 时收敛，当 \(x<0\) 时发散；
+
+(2) 证明：\(\displaystyle f(x)=\sum_{n=0}^{\infty}\frac{e^{-nx}}{n^2+1}\) 在 \([0,+\infty)\) 上连续，在 \((0,+\infty)\) 上有任意阶导数。
+
+\item[第 6 题] 6. 设 \(f(x)\in C^2[0,+\infty)\) 是一个正函数且有界，如果存在 \(\alpha>0\)，使得 \(f''(x)\ge\alpha f(x)\ (x\ge0)\)。证明：
+
+(1) \(f'(x)\) 是单调递增函数，且 \(\displaystyle \lim_{x\to+\infty}f'(x)=0\)；
+
+(2) \(\displaystyle \lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 7 题] 7. 设 \(f(x)\) 在 \([a,b]\) 上可导，\(f'(x)\) 在 \([a,b]\) 上可积，对任意的 \(n\in\mathbb N^+\)，记 \(\displaystyle A_n=\frac{b-a}{n}\sum_{i=1}^n f\left(a+i\frac{b-a}{n}\right)-\int_a^b f(x)\,dx\)。证明：\(\displaystyle \lim_{n\to\infty}nA_n=\frac{b-a}{2}[f(b)-f(a)]\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 当 \(t\to0^+\) 时，\(\sin t\sim t\)，且 \(t-\sin t\sim t^3/6\)。因此分子等价于 \(\int_0^{x^2}t^{3/2}\,dt=\frac25x^5\)，分母等价于 \(\frac16\int_0^x t^4\,dt=\frac1{30}x^5\)，极限为 \(12\)。
+
+(2) 有 \(\displaystyle (n^k+1)^{-1/k}=\frac1n(1+n^{-k})^{-1/k}\)，且 \(2^{-1/k}\le(1+n^{-k})^{-1/k}\le1\)。故该和被 \(\displaystyle \frac1n\sum_{k=1}^n2^{-1/k}\) 与 \(1\) 夹住；由 \(2^{-1/k}\to1\) 及 Cesàro 定理，下界趋于 \(1\)，所求极限为 \(1\)。
+
+(3) 在 \(x=0\) 处按可去奇点延拓，\(\displaystyle \frac{e^x-1}{x}=\sum_{m=0}^{\infty}\frac{x^m}{(m+1)!}\)，故 \(\displaystyle \frac{d}{dx}\left(\frac{e^x-1}{x}\right)=\sum_{m=1}^{\infty}\frac{m x^{m-1}}{(m+1)!}=\sum_{n=0}^{\infty}\frac{(n+1)x^n}{(n+2)!}\)。令 \(x=1\)，导数由原式求得为 \(1\)，于是 \(\displaystyle \sum_{n=1}^{\infty}\frac{n}{(n+1)!}=1\)。
+
+(4) 该广义积分收敛。作代换 \(x=2/t\)，得 \(\displaystyle I=\frac12\int_0^{\infty}\frac{\ln(2/t)}{1+t^2}\,dt\)。利用代换 \(t=1/u\) 可知 \(\displaystyle \int_0^{\infty}\frac{\ln t}{1+t^2}\,dt=0\)，且 \(\displaystyle \int_0^{\infty}\frac{dt}{1+t^2}=\frac\pi2\)，所以 \(I=\frac{\pi\ln2}{4}\)。
+
+(5) 在所围成的第一象限区域作变量代换 \(u=xy\)、\(v=y^2/x\)。该区域对应于 \(1\le u\le3\)、\(1\le v\le3\)，且 \(\displaystyle \left|\frac{\partial(u,v)}{\partial(x,y)}\right|=3v\)。又 \(\displaystyle \frac{3x}{y^2+xy^3}=\frac{3}{v(1+u)}\)，故积分为 \(\displaystyle \int_1^3\int_1^3\frac{1}{v^2(1+u)}\,dv\,du=\frac23\ln2\)。
+
+(6) 对 \(x>0\) 在积分号下求导并令 \(t=xy\)，得 \(\displaystyle f'(x)=-2xe^{-x^2}\int_0^1e^{-x^2y^2}\,dy=-2e^{-x^2}\int_0^xe^{-t^2}\,dt\)。而 \(\displaystyle g'(x)=2e^{-x^2}\int_0^xe^{-t^2}\,dt\)，故 \(f+g\) 为常数。由 \(f(0)=\int_0^1\frac{dy}{1+y^2}=\frac\pi4\)、\(g(0)=0\)，得 \(f(x)+g(x)=\frac\pi4\)。
+
+\item[第 2 题] 令 \(r=\sqrt{x^2+y^2}\)。当 \(r>0\) 时，\(\lvert f(x,y)\rvert\le\frac\pi2|y|\le\frac\pi2r\)，故 \(\lim_{(x,y)\to(0,0)}f(x,y)=0=f(0,0)\)，函数在原点连续。\(\displaystyle f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=0\)，且 \(\displaystyle f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-f(0,0)}h=\lim_{h\to0}\arctan\frac1{|h|}=\frac\pi2\)，两个偏导数均存在。对于 \(r>0\)，有 \(\displaystyle \arctan\frac1r=\frac\pi2-\arctan r\)，于是 \(\displaystyle \left|f(x,y)-\frac\pi2y\right|=|y|\arctan r\le |y|r\le r^2\)。因此该差除以 \(r\) 趋于零，函数在原点可微，其微分为 \(df=\frac\pi2\,dy\)。
+
+\item[第 3 题] 不妨设 \(1\le x\le y\)。由条件，\(\lvert f(x)\rvert\le |f(1)|+L(x-1)\le |f(1)|+Lx\)，从而 \(\displaystyle \left|\frac{f(x)}x-\frac{f(y)}y\right|\le\frac{|f(x)-f(y)|}{y}+|f(x)|\left(\frac1x-\frac1y\right)\le L(y-x)+\frac{(|f(1)|+Lx)(y-x)}{xy}\le(2L+|f(1)|)(y-x)\)。交换 \(x,y\) 后同样成立，故 \(f(x)/x\) 满足 Lipschitz 条件，因而在 \([1,+\infty)\) 上一致连续。
+
+\item[第 4 题] 若 \(M_0=0\)，则 \(f\equiv0\)；若 \(M_2=0\)，则 \(f\) 为有界仿射函数，故为常数。这两种情形结论均成立。否则对任意 \(x\in\mathbb R\)、\(h>0\)，分别在 \(x\) 处对 \(f(x+h)\)、\(f(x-h)\) 作 Taylor 展开，余项绝对值各不超过 \(M_2h^2/2\)。因此 \(\displaystyle 2h|f'(x)|\le |f(x+h)-f(x-h)|+M_2h^2\le2M_0+M_2h^2\)，即 \(\displaystyle |f'(x)|\le M_0/h+M_2h/2\)。取 \(\displaystyle h=\sqrt{2M_0/M_2}\)，得对所有 \(x\)，\(\displaystyle |f'(x)|\le\sqrt{2M_0M_2}\)。取上确界并平方即得所证。
+
+\item[第 5 题] (1) 当 \(x\ge0\) 时，\(\displaystyle 0\le\frac{e^{-nx}}{n^2+1}\le\frac1{n^2+1}\)，由比较判别法级数收敛。当 \(x<0\) 时，\(\displaystyle \frac{e^{-nx}}{n^2+1}=\frac{e^{n|x|}}{n^2+1}\) 不趋于零，故级数发散。
+
+(2) 在 \([0,+\infty)\) 上各项满足 \(\displaystyle \left|\frac{e^{-nx}}{n^2+1}\right|\le\frac1{n^2+1}\)，因此级数一致收敛，且其和函数连续。任取紧区间 \([a,b]\subset(0,+\infty)\) 及任意整数 \(m\ge1\)，逐项求导所得各项（\(n\ge1\)）为 \(\displaystyle \frac{(-n)^m e^{-nx}}{n^2+1}\)，其绝对值不超过 \(\displaystyle \frac{n^m e^{-na}}{n^2+1}\)，相应级数收敛，故该导数级数在 \([a,b]\) 一致收敛，可以逐项求导。对任意 \(m\) 均成立，所以 \(f\) 在 \((0,+\infty)\) 上有任意阶导数。
+
+\item[第 6 题] 由 \(f(x)>0\) 及 \(f''(x)\ge\alpha f(x)\)，有 \(f''(x)>0\)，故 \(f'\) 严格递增。若存在 \(x_0\) 使 \(f'(x_0)>0\)，则对所有 \(x\ge x_0\)，\(f'(x)\ge f'(x_0)>0\)，这与 \(f\) 有界矛盾；故 \(f'\le0\)。递增函数 \(f'\) 有极限，且该极限不大于零；若极限小于零，则 \(f\) 最终以斜率有界离零的速度下降，与 \(f>0\) 矛盾。因此 \(\lim_{x\to+\infty}f'(x)=0\)。又因 \(f'\le0\)，\(f\) 单调递减且为正，故存在极限 \(A\ge0\)。若 \(A>0\)，则 \(f''(x)\ge\alpha A\)，积分得 \(f'(x)\ge f'(0)+\alpha Ax\)，这与 \(f'\le0\) 矛盾。因此 \(A=0\)，即 \(\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 7 题] 令 \(h=(b-a)/n\)，并将 \([a,b]\) 分成 \(n\) 个长度为 \(h\) 的小区间，左端点记为 \(x_{i-1}=a+(i-1)h\)。分部积分可得 \(\displaystyle h f(x_i)-\int_{x_{i-1}}^{x_i}f(t)\,dt=\int_{x_{i-1}}^{x_i}(t-x_{i-1})f'(t)\,dt\)。因此，令 \(\phi_n(t)=((t-a)/h)-\lfloor(t-a)/h\rfloor\)（端点取值不影响积分），有 \(\displaystyle nA_n=(b-a)\int_a^b\phi_n(t)f'(t)\,dt\)。函数 \(\phi_n\) 在每个小区间上的平均值为 \(1/2\)，且随区间长度趋于零，对任意 Riemann 可积的 \(f'\)，有 \(\displaystyle \int_a^b\phi_n(t)f'(t)\,dt\to\frac12\int_a^b f'(t)\,dt\)（可由连续函数对 \(f'\) 的 \(L^1\) 逼近及连续情形逐区间验证）。又由微积分基本定理，\(\displaystyle \int_a^b f'(t)\,dt=f(b)-f(a)\)，故所求极限为 \(\displaystyle \frac{b-a}{2}[f(b)-f(a)]\)。
+\end{description}
+\end{document}

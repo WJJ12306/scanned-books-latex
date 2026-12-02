@@ -1,0 +1,44 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 哈尔滨工业大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 原卷第一题：设 \(n\) 为正整数。求使\(x^{2n}+x^n+1\)在 \(\mathbb Q[x]\) 中不可约的全部 \(n\)。
+
+\item[第 2 题] 原卷第二题：已知\(f(x)=x^3-49x-120\)的根为\(a,b,c\)，求\(\begin{vmatrix}s_0&s_1&s_2\\s_1&s_2&s_3\\s_2&s_3&s_4\end{vmatrix}\)，其中\(s_i=a^i+b^i+c^i\)。
+
+\item[第 3 题] 原卷第三题：求\(\begin{pmatrix}3&2m&0&0&0\\0&3&2m&0&0\\0&0&3&2m&0\\1&m&0&4&0\\0&1&m&0&4\end{pmatrix}\)的秩，其中\(m\in\mathbb R\)。
+
+\item[第 4 题] 原卷第四题：已知\(A\)为\(n\times n\)阶实矩阵，且\(A^2=-AA'\)，是否有\(A=-A'\)？若正确给出证明，错误举出反例。
+
+\item[第 5 题] 原卷第五题：已知\(A\)为实矩阵，问是否存在可逆矩阵\(P\)，使得\(P'(AA'+A+A')P=A'A+A+A'\)？若正确给出证明，错误举出反例。
+
+\item[第 6 题] 原卷第六题：已知\(A,B\)为\(4\times4\)阶的正定矩阵，且\(A^4=B^4\)，问是否有\(A=B\)成立？若正确给出证明，错误举出反例。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 写\(n=3^k u\)，其中\(3\nmid u\)。由\(x^{2n}+x^n+1=(x^{3n}-1)/(x^n-1)\)，有\(x^{2n}+x^n+1=\prod_{e\mid u}\Phi_{3^{k+1}e}(x)\)，其中\(\Phi_d\)为第d个分圆多项式。各分圆多项式在\(\mathbb Q[x]\)中不可约；该乘积仅在\(u=1\)时只有一个因子。因此当且仅当\(n=3^k\)（\(k\ge 0\)）时不可约。
+
+\item[第 2 题] 令\(V=\begin{pmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{pmatrix}\)，则题中矩阵为\(VV^T\)，故其行列式为\((\det V)^2=\prod_{r<t}(a_r-a_t)^2\)。又\(f(x)=(x-8)(x+3)(x+5)\)，所以根为\(8,-3,-5\)。行列式为\((8+3)^2(8+5)^2((-3)-(-5))^2=11^2\cdot13^2\cdot2^2=81796\)。
+
+\item[第 3 题] 该矩阵的行列式为\(16(m^3+27)=16(m+3)(m^2-3m+9)\)。对实数m，二次因子\(m^2-3m+9\)恒正，因此当\(m\ne-3\)时行列式非零，秩为5。当\(m=-3\)时行列式为0；取第1、2、3、5行与第1、2、3、5列构成的4阶子式，其行列式为108，故秩为4。
+
+\item[第 4 题] 成立。对条件两边取迹，得\(\operatorname{tr}(A^2)=-\operatorname{tr}(AA')=-\|A\|_F^2\)。于是\(\|A+A'\|_F^2=2\|A\|_F^2+2\operatorname{tr}(A^2)=0\)。实矩阵的Frobenius范数平方为零只能是零矩阵，故\(A+A'=0\)，即\(A=-A'\)。
+
+\item[第 5 题] 存在。令\(C=A+I\)，则左侧被合同的矩阵为\(CC'-I\)，右侧为\(C'C-I\)。取实矩阵的奇异值分解\(C=U\Sigma V'\)，其中\(U,V\)为正交矩阵，则\(CC'-I=U(\Sigma^2-I)U'\)，且\(C'C-I=V(\Sigma^2-I)V'\)。令\(P=UV'\)，则\(P\)为可逆正交矩阵，并且\(P'(CC'-I)P=C'C-I\)，故所求等式成立。
+
+\item[第 6 题] 成立。按正定矩阵的通常定义，\(A,B\)均为实对称正定矩阵。令\(C=A^4=B^4\)，则\(C\)正定。正定矩阵有唯一的正定四次方根：若\(C=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_4)Q'\)，其中\(\lambda_i>0\)，则其正定四次方根为\(Q\operatorname{diag}(\lambda_1^{1/4},\ldots,\lambda_4^{1/4})Q'\)。因此\(A\)和\(B\)都是\(C\)的唯一正定四次方根，故\(A=B\)。
+\end{description}
+\end{document}

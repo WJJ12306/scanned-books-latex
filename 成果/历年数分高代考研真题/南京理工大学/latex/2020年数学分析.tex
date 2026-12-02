@@ -1,0 +1,124 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京理工大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、1. 求 \(\displaystyle\lim_{x\to0}\frac1x\left(\frac1x-\cot x\right)\)。2. 证明：\(\displaystyle\lim_{n\to\infty}\tan n\) 不存在。
+
+\item[第 2 题] 二、已知二元函数
+\[f(x,y)=\begin{cases}(x^2+y^2)\sin\dfrac1{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0).\end{cases}\]
+证明：\(f(x,y)\) 在 \((0,0)\) 点处的两个一阶偏导数存在，并说明它在该点处的可微性及理由。
+
+\item[第 3 题] 三、1. \(\displaystyle\sum_{n=3}^{\infty}\ln\cos\frac{\pi}{n}\)。2. 求 \(\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n}\)，并求 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}n\)。
+
+\item[第 4 题] 四、已知函数 \(f(x),g(x)\) 在区间 \(I\) 上一致连续。1. 证明：\(f(x)+g(x)\) 也在区间 \(I\) 上一致连续。2. 证明：在有限区间上，\(f(x)g(x)\) 在区间 \(I\) 上一致连续。3. 在无限区间举例说明 \(f(x)g(x)\) 在区间 \(I\) 上不一定一致连续。
+
+\item[第 5 题] 五、已知 \(f_n(x)\) 在区间 \([0,1]\) 上是有界可积函数，并且
+\[f_n(x)=\int_0^x f_{n-1}(t)\,dt.\]
+证明：函数列 \(\{f_n(x)\}\ (n\ge1)\) 在区间 \([0,1]\) 上一致收敛。
+
+\item[第 6 题] 六、计算第二型曲线积分
+\[\oint_L\frac1x\arctan\frac yx\,dx+\frac2y\arctan\frac xy\,dy.\]
+其中 \(L\) 为第一象限中由 \(x^2+y^2=1\)、\(x^2+y^2=4\)、\(y=x\)、\(y=\sqrt3x\) 围成的区域的边界，取逆时针方向。
+
+\item[第 7 题] 七、判断下列第二型曲面积分是否收敛
+\[\iint_D(2f(x,y,z)+x)\,dy\,dz+(f(x,y,z)+y)\,dz\,dx+(3f(x,y,z)+z)\,dx\,dy.\]
+其中 \(D\) 为平面 \(x+y-z=1\) 在第一卦限的上侧部分。
+
+\item[第 8 题] 八、求
+\[\iiint_D\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\right)\,dx\,dy\,dz.\]
+其中 \(D=\{(x,y,z):x^2+y^2+z^2\le1,\ z\ge\tfrac12\}\)，且 \(abc\ne0\)。
+
+\item[第 9 题] 九、用聚点定理证明柯西收敛准则。
+
+\item[第 10 题] 十、1. 已知函数 \(f(x)\) 在 \(0\) 的某邻域存在二阶导函数，且 \(\displaystyle\lim_{x\to0}\frac{f(x)}x=a\ (a\ge0)\)，讨论级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}f(1/n)\) 的敛散性；若收敛，说明是条件收敛还是绝对收敛。2. 证明：以自然对数为底的 \(e\) 是无理数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 利用 \(\sin x-x\cos x=\frac{x^3}{3}+o(x^3)\) 及 \(\sin x=x+o(x)\)，有
+\[\frac1x\left(\frac1x-\cot x\right)=\frac{\sin x-x\cos x}{x^2\sin x}\longrightarrow \frac13.\]
+
+2. 令 \(t=\tan 1\ne0\)。所有整数 \(n\) 处 \(\tan n\) 均有定义。若 \(\tan n\to L\in\mathbb R\)，则由
+\[\tan(n+1)=\frac{\tan n+t}{1-t\tan n}\]
+可知分母极限不能为零：若 \(1-tL=0\)，分子极限 \(L+t\ne0\)，右端不可能收敛到有限值。因此取极限得 \(L=(L+t)/(1-tL)\)，从而 \(tL^2=-t\)，即 \(L^2=-1\)，矛盾。故该极限不存在。
+
+\item[第 2 题] 由偏导数定义，
+\[f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=\lim_{h\to0}h\sin\frac1{h^2}=0,\qquad f_y(0,0)=0.\]
+令 \(r=\sqrt{h^2+k^2}\)。当 \((h,k)\ne(0,0)\) 时，
+\[\frac{|f(h,k)-f(0,0)-f_x(0,0)h-f_y(0,0)k|}{r}=r\left|\sin\frac1{r^2}\right|\le r\longrightarrow0.\]
+因此 \(f\) 在 \((0,0)\) 可微，其微分为零。
+
+\item[第 3 题] 1. 当 \(n\ge3\) 时 \(\cos(\pi/n)>0\)，且当 \(u\to0\) 时 \(\ln\cos u=-u^2/2+O(u^4)\)。故 \(\left|\ln\cos(\pi/n)\right|=O(n^{-2})\)，由比较判别法，该级数绝对收敛。
+
+2. 该幂级数的收敛半径为 1。对 \(|x|<1\)，由几何级数逐项积分得
+\[\sum_{n=1}^{\infty}\frac{x^n}{n}=-\ln(1-x).\]
+在 \(x=-1\) 处交错级数收敛，和为 \(-\ln2\)；在 \(x=1\) 处为调和级数而发散；\(|x|>1\) 时通项不趋于零。因此幂级数的收敛区间为 \([-1,1)\)，其和函数在该区间上为 \(-\ln(1-x)\)。此外，\(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}/n=\ln2\)。
+
+\item[第 4 题] 1. 给定 \(\varepsilon>0\)，分别由 \(f,g\) 的一致连续性取对应的 \(\delta_f,\delta_g>0\)。当 \(|x-y|<\min(\delta_f,\delta_g)\) 时，\[|(f+g)(x)-(f+g)(y)|\le |f(x)-f(y)|+|g(x)-g(y)|<\varepsilon.\]
+
+2. 在有界区间上，一致连续函数有界。设 \(|f|\le M_f, |g|\le M_g\)。则
+\[|f(x)g(x)-f(y)g(y)|\le M_f|g(x)-g(y)|+M_g|f(x)-f(y)|.\]
+利用 \(f,g\) 的一致连续性，右端可对所有 \(x,y\in I\) 同时小于任意给定的正数，故乘积一致连续。
+
+3. 取 \(I=\mathbb R\)，令 \(f(x)=g(x)=x\)。二者均一致连续，但乘积 \(x^2\) 不一致连续：取 \(x_n=n, y_n=n+1/n\)，则 \(|x_n-y_n|\to0\)，而 \(|x_n^2-y_n^2|=2+1/n^2\not\to0\)。
+
+\item[第 5 题] 令 \(M=\sup_{x\in[0,1]}|f_1(x)|<\infty\)。对 \(n\ge2\)，反复使用递推式并作归纳，得到
+\[|f_n(x)|\le M\frac{x^{n-1}}{(n-1)!}\le\frac{M}{(n-1)!},\qquad 0\le x\le1.\]
+因此 \(\sup_{x\in[0,1]}|f_n(x)|\to0\)，故 \(f_n\) 一致收敛于零函数。
+
+\item[第 6 题] 设 \(P=\frac1x\arctan(y/x)\)、\(Q=\frac2y\arctan(x/y)\)。在该区域内 \(x,y>0\)，且
+\[\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=\frac2{x^2+y^2}-\frac1{x^2+y^2}=\frac1{x^2+y^2}.\]
+由格林公式，区域可写成极坐标 \(1\le r\le2,\ \pi/4\le\theta\le\pi/3\)，故
+\[\oint_L P\,dx+Q\,dy=\int_{\pi/4}^{\pi/3}\int_1^2\frac1{r^2}r\,dr\,d\theta=\frac{\pi}{12}\ln2.\]
+
+\item[第 7 题] 把平面写成 \(z=x+y-1\)。上侧的有向面积元为 \((-z_x,-z_y,1)\,dx\,dy=(-1,-1,1)\,dx\,dy\)。被积向量与该面积元的点积为
+\[-(2f+x)-(f+y)+(3f+z)=z-x-y=-1.\]
+投影区域为 \(E=\{(x,y):x\ge0,\ y\ge0,\ x+y\ge1\}\)，它无界。因此相应的广义积分为 \(-\iint_E1\,dx\,dy=-\infty\)，不存在有限值。
+
+\item[第 8 题] 固定 \(z\in[1/2,1]\)，截面是半径 \(R=\sqrt{1-z^2}\) 的圆盘。圆盘面积为 \(\pi R^2\)，由极坐标
+\[
+\iint_{x^2+y^2\le R^2} x^2\,dx\,dy
+=\int_0^R r^3\,dr\int_0^{2\pi}\cos^2\theta\,d\theta
+=\frac{\pi R^4}{4}.
+\]
+由对称性，截面上 \(y^2\) 的积分相同。因此
+\[
+\begin{aligned}
+\iiint_D x^2\,dV=\iiint_D y^2\,dV
+  &=\frac{\pi}{4}\int_{1/2}^1(1-z^2)^2\,dz
+    =\frac{53\pi}{1920},\\
+\iiint_D z^2\,dV
+  &=\pi\int_{1/2}^1 z^2(1-z^2)\,dz=\frac{47\pi}{480}.
+\end{aligned}
+\]
+故所求积分为
+\[
+\frac{\pi}{1920}\left(\frac{53}{a^2}+\frac{53}{b^2}+\frac{188}{c^2}\right).
+\]
+
+\item[第 9 题] 对实数列，柯西收敛准则是：数列收敛当且仅当它是柯西数列。收敛数列必为柯西数列，这是由极限定义直接得到的。反之，设 \(\{x_n\}\) 为柯西数列，则它有界。由聚点定理，存在收敛子列 \(x_{n_k}\to L\)。给定 \(\varepsilon>0\)，取 \(N\) 使得 \(m,n\ge N\) 时 \(|x_m-x_n|<\varepsilon/2\)，再取足够大的 \(k\) 使 \(n_k\ge N\) 且 \(|x_{n_k}-L|<\varepsilon/2\)。于是对任意 \(n\ge N\)，\[|x_n-L|\le|x_n-x_{n_k}|+|x_{n_k}-L|<\varepsilon.\]
+故 \(x_n\to L\)，准则得证。
+
+\item[第 10 题] 1. 由题设及可导性，\(f(0)=0\)、\(f'(0)=a\)，并且
+\[f(x)=ax+\frac{f''(0)}2x^2+o(x^2)\quad(x\to0).\]
+若 \(a=0\)，则 \(f(1/n)=O(n^{-2})\)，故级数绝对收敛。若 \(a>0\)，则 \(f(1/n)\sim a/n\)，所以绝对值级数发散。又因 \(f'\) 在零点连续且 \(f'(0)=a>0\)，在零点右侧足够小的区间上 \(f'(x)>0\)。因此 \(f(1/n)>0\) 最终单调趋于零，交错级数由莱布尼茨判别法收敛，且为条件收敛。
+
+2. 利用 \(e=\sum_{n=0}^{\infty}1/n!\)。若 \(e=p/q\)（\(p,q\) 为正整数），则
+\[q!e=\sum_{n=0}^{q}\frac{q!}{n!}+\sum_{n=q+1}^{\infty}\frac{q!}{n!}.\]
+右侧第一项是整数，而尾项为正且
+\[0<\sum_{n=q+1}^{\infty}\frac{q!}{n!}<\sum_{k=1}^{\infty}\frac1{(q+1)^k}=\frac1q\le1.\]
+故 \(q!e\) 是整数加上严格介于零与一之间的数，不可能是整数；但若 \(e=p/q\)，则 \(q!e=p(q-1)!\) 是整数，矛盾。因此 \(e\) 是无理数。
+\end{description}
+\end{document}

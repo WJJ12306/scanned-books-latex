@@ -1,0 +1,133 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 厦门大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知数列 \(\{a_n\},\{b_n\}\) 满足 \(a_1>b_1>0\)，且
+\[
+a_n=\frac{a_{n-1}+b_{n-1}}{2},\qquad b_n=\frac{2a_{n-1}b_{n-1}}{a_{n-1}+b_{n-1}}\quad(n=2,3,\ldots).
+\]
+证明：\(\displaystyle\lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=\sqrt{a_1b_1}\)。
+
+\item[第 2 题] 设 \(f(x)\in C^2(-\infty,+\infty)\) 满足：对任意的 \(x\in\mathbb R\) 及 \(h>0\)，均有
+\[
+f(x+h)+f(x-h)-2f(x)\ge 0.
+\]
+证明：\(f''(x)\ge 0\)，\(x\in\mathbb R\)。
+
+\item[第 3 题] 已知函数项级数 \(\displaystyle\sum_{n=1}^{\infty}u_n(x)\) 满足：
+(i) 对任意的 \(n\ge1\)，\(u_n(x)\) 在区间 \([0,1]\) 上连续；
+(ii) \(\displaystyle\sum_{n=1}^{\infty}u_n(x)\) 在 \((0,1)\) 上一致收敛于 \(S(x)\)。
+试证明：
+
+(1) 级数 \(\displaystyle\sum_{n=1}^{\infty}u_n(0)\) 和 \(\displaystyle\sum_{n=1}^{\infty}u_n(1)\) 收敛；
+
+(2) 函数 \(S(x)\) 在 \((0,1)\) 上一致连续。
+
+\item[第 4 题] 设函数 \(g(x)\) 在 \([a,b]\) 上单调增加，证明：对任意的 \(c\in(a,b)\)，\(f(x)=\displaystyle\int_c^x g(t)\,dt\) 为 \([a,b]\) 上的凸函数。
+
+\item[第 5 题] 证明二元函数 \(z=(1+e^y)\cos x-ye^y\) 在 \(\mathbb R^2\) 上有无穷多个极大值点，但无极小值点。
+
+\item[第 6 题] 设 \(u=f(z)\)，其中 \(z=z(x,y)\) 由 \(z=x+yg(z)\) 确定，其中 \(f,g\) 均二阶连续可微。若 \(1-yg'(z)\ne0\)，证明：
+\[
+\frac{\partial^k u}{\partial y^k}=\frac{\partial^{k-1}}{\partial x^{k-1}}\left(g^k(z)\frac{\partial u}{\partial x}\right),\qquad k=1,2.
+\]
+
+\item[第 7 题] 计算曲线积分
+\[
+I=\int_L z^2\,ds,
+\]
+其中 \(L\) 为 \(x^2+y^2+z^2=1\) 与 \(x+y=1\) 的交线。
+
+\item[第 8 题] 设 \(f(x,y,z)\) 为 \(k\ne0\) 次齐次函数，即对任意的 \(x,y,z\in\mathbb R\) 及 \(t>0\)，总有
+\[
+f(tx,ty,tz)=t^k f(x,y,z).
+\]
+已知 \(B\) 为以原点为中心的单位球，\(\partial B\) 为 \(B\) 的边界。设 \(f\) 在闭球的某个邻域内二阶连续可微，证明
+\[
+\iint_{\partial B} f(x,y,z)\,dS=\frac1k\iiint_B\left(\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}+\frac{\partial^2f}{\partial z^2}\right)\,dx\,dy\,dz.
+\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由算术—调和平均不等式，若 \(a_{n-1}\ge b_{n-1}>0\)，则 \(a_{n-1}\ge a_n\ge b_n\ge b_{n-1}>0\)。故 \(\{a_n\}\) 单调递减且有下界，\(\{b_n\}\) 单调递增且有上界，二者均收敛。又
+\[
+a_nb_n=\frac{a_{n-1}+b_{n-1}}2\cdot\frac{2a_{n-1}b_{n-1}}{a_{n-1}+b_{n-1}}=a_{n-1}b_{n-1}=a_1b_1.
+\]
+设极限分别为 \(A,B\)。对递推式取极限，得 \(A=(A+B)/2\)，故 \(A=B\)。结合 \(AB=a_1b_1\) 及正性，得 \(A=B=\sqrt{a_1b_1}\)。
+
+\item[第 2 题] 固定任意 \(x\in\mathbb R\)。由二阶导数的对称差分极限，
+\[
+f''(x)=\lim_{h\to0^+}\frac{f(x+h)+f(x-h)-2f(x)}{h^2}.
+\]
+题设使上式极限中的每一项均非负，因此 \(f''(x)\ge0\)。由于 \(x\) 任意，结论成立。
+
+\item[第 3 题] (1) 由级数在 \((0,1)\) 上一致收敛，其部分和满足一致的柯西条件：给定 \(\varepsilon>0\)，存在 \(N\)，当 \(m>n\ge N\) 时，对所有 \(x\in(0,1)\)，有 \(\left|\sum_{j=n+1}^m u_j(x)\right|<\varepsilon\)。有限和 \(\sum_{j=n+1}^m u_j(x)\) 在 \([0,1]\) 上连续，故由内点逼近端点，以上不等式在 \(x=0,1\) 也成立。因此两端点处的数项级数均满足柯西准则，故收敛。
+
+
+(2) 对任意 \(\varepsilon>0\)，由一致收敛取部分和 \(S_N(x)=\sum_{n=1}^N u_n(x)\)，使得在 \((0,1)\) 上 \(|S(x)-S_N(x)|<\varepsilon/3\)。因 \(S_N\) 在紧区间 \([0,1]\) 上连续，故一致连续。取 \(\delta>0\)，使得当 \(x,y\in(0,1)\) 且 \(|x-y|<\delta\) 时，\(|S_N(x)-S_N(y)|<\varepsilon/3\)。于是 \(|S(x)-S(y)|<\varepsilon\)，证明了 \(S\) 在 \((0,1)\) 上一致连续。
+
+\item[第 4 题] 任取 \(x<y<z\) 属于 \([a,b]\)。由 \(g\) 单调不减，对 \(t\in[x,y]\)、\(s\in[y,z]\) 有 \(g(t)\le g(s)\)，从而
+\[
+\frac{1}{y-x}\int_x^y g(t)\,dt\le \frac{1}{z-y}\int_y^z g(s)\,ds.
+\]
+而这两个平均值分别等于 \(\frac{f(y)-f(x)}{y-x}\) 和 \(\frac{f(z)-f(y)}{z-y}\)。因此相邻区间上的割线斜率递增，这是凸函数的割线斜率判别条件，故 \(f\) 在 \([a,b]\) 上凸。
+
+\item[第 5 题] 其一阶偏导为
+\[
+z_x=-(1+e^y)\sin x,\qquad z_y=e^y(\cos x-y-1).
+\]
+临界点满足 \(\sin x=0\) 且 \(\cos x=y+1\)，故只有两类：\((2k\pi,0)\) 与 \(((2k+1)\pi,-2)\)，其中 \(k\in\mathbb Z\)。二阶偏导组成的 Hessian 矩阵在 \((2k\pi,0)\) 处为 \(\begin{pmatrix}-2&0\\0&-1\end{pmatrix}\)，负定，故这些点都是严格极大值点，且有无穷多个。在 \(((2k+1)\pi,-2)\) 处 Hessian 矩阵为 \(\begin{pmatrix}1+e^{-2}&0\\0&-e^{-2}\end{pmatrix}\)，行列式为负，故这些点均为鞍点。可微函数的局部极小值点必须是临界点，而上述临界点无一为极小值点，所以函数无极小值点。
+
+\item[第 6 题] 由隐函数定理与链式法则，
+\[
+z_x=\frac{1}{1-yg'(z)},\qquad z_y=\frac{g(z)}{1-yg'(z)}=g(z)z_x.
+\]
+因此 \(u_y=f'(z)z_y=g(z)u_x\)，即得 \(k=1\) 的结论。接着对该等式再对 \(y\) 求导，并对 \(u_y=g(z)u_x\) 对 \(x\) 求导，得到
+\[
+u_{yy}=g'(z)z_yu_x+g(z)u_{xy},\qquad u_{xy}=g'(z)z_xu_x+g(z)u_{xx}.
+\]
+代入 \(z_y=g(z)z_x\)，可得
+\[
+u_{yy}=2g(z)g'(z)z_xu_x+g^2(z)u_{xx}=\frac{\partial}{\partial x}\left(g^2(z)u_x\right),
+\]
+这就是 \(k=2\) 的结论。
+
+\item[第 7 题] 交圆的圆心为 \((1/2,1/2,0)\)，半径为 \(1/\sqrt2\)。可参数化为
+\[
+x=\frac12+\frac12\cos t,\quad y=\frac12-\frac12\cos t,\quad z=\frac{1}{\sqrt2}\sin t,\quad 0\le t\le2\pi.
+\]
+此时 \(ds=\frac{1}{\sqrt2}\,dt\)，故
+\[
+I=\int_0^{2\pi}\frac12\sin^2t\cdot\frac{1}{\sqrt2}\,dt=\frac{\pi}{2\sqrt2}.
+\]
+
+\item[第 8 题] 由齐次关系，对 \(t\) 求导并令 \(t=1\)，得到欧拉公式
+\[
+x f_x+y f_y+z f_z=kf.
+\]
+单位球面上的外单位法向量为 \(\mathbf n=(x,y,z)\)，因此在 \(\partial B\) 上有
+\[
+\nabla f\cdot\mathbf n=kf.
+\]
+对向量场 \(\nabla f\) 应用散度定理，得
+\[
+\iiint_B\Delta f\,dV
+=\iint_{\partial B}\nabla f\cdot\mathbf n\,dS
+=k\iint_{\partial B}f\,dS.
+\]
+由于 \(k\ne0\)，两边除以 \(k\) 即得所证等式。
+\end{description}
+\end{document}

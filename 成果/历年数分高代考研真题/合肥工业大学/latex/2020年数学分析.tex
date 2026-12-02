@@ -1,0 +1,58 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 合肥工业大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求极限：（1）\(\displaystyle\lim_{n\to\infty}\frac{n}{\sqrt[n]{n!}}\)；（2）\(\displaystyle\lim_{n\to\infty}\left(\frac{\sin\frac{\pi}{n}}{n^2+1}+\frac{\sin\frac{2\pi}{n}}{n^2+2}+\cdots+\frac{\sin\frac{n\pi}{n}}{n^2+n}\right)\)。
+
+\item[第 2 题] 二、\(f\) 在\((0,a]\)上连续，在\((0,a)\)内可微，且\(\displaystyle\lim_{x\to0^+}\sqrt{x}f'(x)\)存在。证明\(f\)在\((0,a]\)上一致连续。
+
+\item[第 3 题] 三、\(f\)在\([0,1]\)上连续，在\((0,1)\)内可微，\(f(0)=0\)，\(f(1)=1\)。对任意两个正数\(a,b\)，证明存在\(\xi,\eta\in(0,1)\)，使得\(\displaystyle\frac{a}{f'(\xi)}+\frac{b}{f'(\eta)}=a+b\)。
+
+\item[第 4 题] 四、已知\(f\)连续。（1）证明：
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \int_0^\pi x f(\sin x)\,dx=\frac\pi2\int_0^\pi f(\sin x)\,dx\text{；}\)}\]
+（2）求\(\displaystyle\int_{-\pi}^{\pi}\frac{x\sin x}{1+\cos^2x}\arctan e^x\,dx\)。
+
+\item[第 5 题] 五、设\(u=x^2-y^2\)，\(v=2xy\)，将\(\displaystyle\frac{\partial^2z}{\partial x^2}+\frac{\partial^2z}{\partial y^2}=1\)化成\(u,v\)的形式。
+
+\item[第 6 题] 六、\(a_1,a_2,\ldots,a_n\)为\(n\)个正数，\(\displaystyle f(x_1,\ldots,x_n)=\sum_{k=1}^n a_kx_k\)。求\(x_1^2+x_2^2+\cdots+x_n^2\leq1\)下\(f\)的最大值。
+
+\item[第 7 题] 七、\(f\)为\(\mathbb R^2\)上的二阶连续可微函数，且满足\(\displaystyle\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}=e^{-(x^2+y^2)}\)。证明：对任意\(t>0\)，\(\displaystyle\oint_{x^2+y^2=t^2}\frac{\partial f}{\partial n}\,ds=\pi(1-e^{-t^2})\)，其中圆周取正向，\(n\)为外法线方向。
+
+\item[第 8 题] 八、求曲面积分\(\displaystyle I=\iint_\Sigma\frac{x-1}{r^3}\,dy\,dz+\frac{y-2}{r^3}\,dz\,dx+\frac{z-3}{r^3}\,dx\,dy\)，其中\(\Sigma\)为\(\displaystyle (x-1)^2+\frac{(y-2)^2}{2}+\frac{(z-3)^2}{3}=1\) 的外侧，且 \(r=\sqrt{(x-1)^2+(y-2)^2+(z-3)^2}\)。
+
+\item[第 9 题] 九、判断级数\(\displaystyle\sum_{n=1}^{\infty}\sin\bigl(\pi\sqrt{n^2+1}\bigr)\)的敛散性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）有\(\log\frac{\sqrt[n]{n!}}n=\frac1n\sum_{k=1}^n\log\frac{k}{n}\to\int_0^1\log x\,dx=-1\)，故\(\sqrt[n]{n!}/n\to e^{-1}\)，所求极限为\(e\)。（2）各项非负，且\(0\leq\sum_{k=1}^n\frac{\sin(k\pi/n)}{n^2+k}\leq\frac{n}{n^2+1}\to0\)，故极限为\(0\)。
+
+\item[第 2 题] 设上述极限为有限数。存在\(\delta>0\)及\(M>0\)，使得\(|f'(x)|\leq M/\sqrt{x}\)（\(0<x<\delta\)）。对\(0<x<y<\delta\)，函数\(f(x)-2M\sqrt{x}\)递减，\(f(x)+2M\sqrt{x}\)递增，故\(|f(y)-f(x)|\leq2M(\sqrt y-\sqrt x)\)。因此\(f(x)\)在\(x\to0^+\)时有有限极限，可连续延拓到\([0,a]\)。延拓函数在紧区间\([0,a]\)上连续，因而一致连续；其在\((0,a]\)上的限制也一致连续。
+
+\item[第 3 题] 由拉格朗日中值定理，存在\(c\in(0,1)\)，使得\(f'(c)=\frac{f(1)-f(0)}{1-0}=1\)。取\(\xi=\eta=c\)，则左边为\(a+b\)，结论成立。
+
+\item[第 4 题] （1）令\(g(x)=f(\sin x)\)，则\(g(\pi-x)=g(x)\)。作代换\(x\mapsto\pi-x\)，得\(\int_0^\pi xg(x)\,dx=\int_0^\pi(\pi-x)g(x)\,dx\)，两式相加即得所证。（2）令\(q(x)=\sin x/(1+\cos^2x)\)，它是奇函数，且\(q(\pi-x)=q(x)\)。对\(x>0\)，\(\arctan e^x+\arctan e^{-x}=\pi/2\)，故原积分等于\(\frac\pi2\int_0^\pi xq(x)\,dx\)。由对称性，\(\int_0^\pi xq(x)\,dx=\frac\pi2\int_0^\pi q(x)\,dx\)，而令\(u=\cos x\)得\(\int_0^\pi q(x)\,dx=\int_{-1}^1\frac{du}{1+u^2}=\pi/2\)。所求为\(\pi^3/8\)。
+
+\item[第 5 题] 链式法则给出\(z_x=2xz_u+2yz_v\)，\(z_y=-2yz_u+2xz_v\)，从而\(z_{xx}+z_{yy}=4(x^2+y^2)(z_{uu}+z_{vv})\)。又\(u^2+v^2=(x^2+y^2)^2\)，所以在\((x,y)\ne(0,0)\)处，变换后的方程为\(\displaystyle 4\sqrt{u^2+v^2}\,(z_{uu}+z_{vv})=1\)，即\(\displaystyle z_{uu}+z_{vv}=\frac1{4\sqrt{u^2+v^2}}\)。变换在原点不可逆，故该形式只在原点以外的局部坐标范围内适用。
+
+\item[第 6 题] 由柯西不等式，\(f\leq\sqrt{\sum_{k=1}^n a_k^2}\sqrt{\sum_{k=1}^n x_k^2}\leq\sqrt{\sum_{k=1}^n a_k^2}\)。取\(x_k=a_k/\sqrt{\sum_{j=1}^n a_j^2}\)时取等号，故最大值为\(\sqrt{\sum_{k=1}^n a_k^2}\)。
+
+\item[第 7 题] 对半径为\(t\)的圆盘应用格林公式（散度定理），有\(\displaystyle\oint_{x^2+y^2=t^2}\frac{\partial f}{\partial n}\,ds=\iint_{x^2+y^2\leq t^2}(f_{xx}+f_{yy})\,dx\,dy\)。改用极坐标，右边为\(\displaystyle\int_0^{2\pi}\int_0^t e^{-r^2}r\,dr\,d\theta=2\pi\cdot\frac{1-e^{-t^2}}2=\pi(1-e^{-t^2})\)，得证。
+
+\item[第 8 题] 被积式是向量场\(\mathbf F=(x-1,y-2,z-3)/r^3\)通过椭球面外侧的通量。该场在中心点以外的散度为零。在椭球内挖去以中心为球心、半径为\(\varepsilon\)的小球，对穿孔区域应用散度定理。小球内边界的法向与径向相反，故其通量为\(-4\pi\)，从而椭球面的通量为\(4\pi\)。
+
+\item[第 9 题] 令\(\delta_n=\sqrt{n^2+1}-n=1/(\sqrt{n^2+1}+n)\)。则\(0<\delta_n<1/2\)，且\(\delta_n\)递减趋于零，并有\(\delta_n\sim1/(2n)\)。因此\(\sin(\pi\sqrt{n^2+1})=(-1)^n\sin(\pi\delta_n)\)，其中\(\sin(\pi\delta_n)\)递减趋于零，交错级数判别法说明原级数收敛。另一方面\(\sin(\pi\delta_n)\sim\pi/(2n)\)，故绝对值级数发散。原级数条件收敛。
+\end{description}
+\end{document}

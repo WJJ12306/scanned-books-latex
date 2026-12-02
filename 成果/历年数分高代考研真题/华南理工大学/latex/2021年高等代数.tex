@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南理工大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对于任意非零多项式 \(f(x),h(x),g(x)\in P[x]\)，证明：
+\[\adjustbox{max width=\linewidth}{\(\displaystyle [f(x),(g(x),h(x))]=([f(x),g(x)],[f(x),h(x)])\text{。}\)}\]
+
+
+\item[第 2 题] 设 \(A\) 为 \(n\) 阶矩阵，\(a_{ij}=1\) 当 \(i\le j\)，而 \(a_{ij}=0\) 当 \(i>j\)。其中 \(A_{ij}\) 为元素 \(a_{ij}\) 对应的代数余子式。1. 求 \(2A_{11}+2^2A_{12}+\cdots+2^nA_{1n}\) 的值；2. 求 \(|A|\) 的所有代数余子式之和。
+
+\item[第 3 题] 已知 \(P[x]_3\) 上的两组基分别为 \((I): f_1(x)=1+2x^2,\ f_2(x)=x+2x^2,\ f_3(x)=1+2x+5x^2\)，和 \((II): g_1(x)=1-x,\ g_2(x)=1+x^2,\ g_3(x)=x+2x^2\)。且线性变换 \(\mathcal A\) 满足 \(\mathcal A(f_1(x))=2+x^2,\ \mathcal A(f_2(x))=x,\ \mathcal A(f_3(x))=1+x+x^2\)。1. 求 \(\mathcal A\) 在基 \(II\) 下的矩阵；2. 已知 \(f(x)=1+2x+3x^2\)，求 \(\mathcal A(f(x))\)。
+
+\item[第 4 题] 设矩阵 \(A=(a_{ij})_{n\times n}\) 满足 \(\sum_{i=1}^{n}a_{ij}=1\ (j=1,2,\ldots,n)\)。1. 证明：\(A\) 必有特征值 1。2. 设 \(\alpha_0\) 为 \(A\) 的特征值 \(\lambda_0\) 对应的特征向量，且 \(\lambda_0\ne1\)，证明：\(\alpha_0\) 的所有分量之和为 0。
+
+\item[第 5 题] 设 \(A\) 为 \(n\times n\) 的实对称矩阵，且 \(A^3-2A^2-3A=O\)。若 \(\operatorname{rank}(A)=r\)，\(A\) 的正惯性指数为 \(k\)，其中 \(n>r>k>0\)，求 \(|2E-A|\) 的值。
+
+\item[第 6 题] 设 \(V_1,V_2\) 是有限维欧氏空间 \(V\) 的子空间，且 \(\dim V_1<\dim V_2\)，证明：\(V_2\) 空间中必有一非零向量垂直于 \(V_1\) 中的一切向量。
+
+\item[第 7 题] 已知复数域上的两个 \(n\) 阶矩阵 \(A,B\)，其中 \(A_{i,i+1}=1\ (i=1,2,\ldots,n-1)\)，\(A_{n,1}=1\)，其余元素为 0；\(B=\operatorname{diag}(\xi_1,\xi_2,\ldots,\xi_n)\)。其中 \(\xi_i\ (i=1,2,\ldots,n)\) 为全部 \(n\) 次单位根，证明：\(A\) 与 \(B\) 相似。
+
+\item[第 8 题] 若 \(A\) 为 \(n\times n\) 的半正定矩阵，\(B\) 为 \(n\times n\) 的实矩阵。若存在正整数 \(s\)，使得 \(A^sB=BA^s\)，证明：\(AB=BA\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 在 \(P[x]\) 中，记 \(v_p(u)\) 为不可约多项式 \(p\) 在非零多项式 \(u\) 中的次数。最大公因式和最小公倍式分别满足 \(v_p((u,v))=\min(v_p(u),v_p(v))\)、\(v_p([u,v])=\max(v_p(u),v_p(v))\)。因此对任意不可约 \(p\)，
+\[\adjustbox{max width=\linewidth}{\(\displaystyle v_p([f,(g,h)])=\min(v_p(f),\max(v_p(g),v_p(h)))=\max(\min(v_p(f),v_p(g)),\min(v_p(f),v_p(h)))=v_p(([f,g],[f,h]))\text{。}\)}\]
+两边相伴；按首一最大公因式、最小公倍式的约定，等式成立。
+
+\item[第 2 题] 1. 将 \(A\) 的第一行替换为 \((2,2^2,\ldots,2^n)\)，所得行列式按第一行展开，恰为所求和。新矩阵第一列除首项 2 外全为 0；删去第一行、第一列后得到对角线及其上方全为 1 的上三角矩阵，行列式为 1。因此所求为 \(2\)。2. \(A\) 是对角线及其上方全为 1 的上三角矩阵，故 \(|A|=1\)，且 \(A^{-1}\) 的对角线元素为 1、紧邻对角线的上方元素为 \(-1\)，其余元素为 0。代数余子式矩阵的转置为 \(\operatorname{adj}(A)=|A|A^{-1}=A^{-1}\)，故所有代数余子式之和等于 \(A^{-1}\) 所有元素之和，即 \(n-(n-1)=1\)。
+
+\item[第 3 题] 1. 将三项像分别用基 \(II\) 表示：\(2+x^2=-g_1+3g_2-g_3\)，\(x=-2g_1+2g_2-g_3\)，\(1+x+x^2=-2g_1+3g_2-g_3\)。因此按列取像的坐标，\([\mathcal A]_{II}=\begin{pmatrix}-1&-2&-2\\3&2&3\\-1&-1&-1\end{pmatrix}\)。2. 由系数比较，\(f=-2f_1-4f_2+3f_3\)。故 \(\mathcal A(f)=-2(2+x^2)-4x+3(1+x+x^2)=-1-x+x^2\)。
+
+\item[第 4 题] 1. 令 \(\mathbf 1=(1,\ldots,1)^T\)。由每列元素之和为 1，得 \(A^T\mathbf 1=\mathbf 1\)，所以 1 是 \(A^T\) 的特征值。由于 \(A\) 与 \(A^T\) 的特征多项式相同，1 也是 \(A\) 的特征值。2. 设 \(s=\sum_i(\alpha_0)_i\)。由列和条件，\(\sum_i(A\alpha_0)_i=\sum_j(\alpha_0)_j=s\)。另一方面 \(A\alpha_0=\lambda_0\alpha_0\)，故 \(\lambda_0s=s\)。因 \(\lambda_0\ne1\)，得到 \(s=0\)。
+
+\item[第 5 题] 由实对称矩阵的谱定理，\(A\) 可正交对角化。每个特征值 \(\lambda\) 满足 \(\lambda^3-2\lambda^2-3\lambda=\lambda(\lambda-3)(\lambda+1)=0\)，故只能为 \(0,3,-1\)。正惯性指数为 \(k\)，所以特征值 3 的重数为 \(k\)；由秩为 \(r\)，非零特征值总重数为 \(r\)，故特征值 \(-1\) 的重数为 \(r-k\)，特征值 0 的重数为 \(n-r\)。于是 \(|2E-A|=2^{n-r}(-1)^k3^{r-k}\)。
+
+\item[第 6 题] 考虑从 \(V_2\) 到 \(V_1\) 的正交投影限制 \(T=P_{V_1}|_{V_2}:V_2\to V_1\)。由秩—零度定理，\(\dim\ker T\ge \dim V_2-\dim V_1>0\)，故存在非零 \(v\in V_2\) 使 \(P_{V_1}v=0\)。这等价于 \(v\) 与 \(V_1\) 中每个向量都垂直。
+
+\item[第 7 题] 对任意 \(n\) 次单位根 \(\xi\)，令 \(v_\xi=(1,\xi,\xi^2,\ldots,\xi^{n-1})^T\)。由 \(\xi^n=1\)，可得 \(Av_\xi=(\xi,\xi^2,\ldots,\xi^{n-1},1)^T=\xi v_\xi\)。全部 \(n\) 次单位根互不相同，相应向量组成的矩阵是 Vandermonde 矩阵，因而可逆。因此 \(A\) 可对角化，且其对角特征值恰为全部 \(n\) 次单位根。适当排列特征向量后，对角矩阵就是 \(B\)，所以 \(A\) 与 \(B\) 相似。
+
+\item[第 8 题] 由半正定矩阵的谱定理，\(A\) 的特征值均为非负实数。函数 \(t\mapsto t^s\) 在非负实数上为单射，因此对 \(A\) 的不同特征值 \(\lambda\)，数值 \(\lambda^s\) 也互不相同。可在有限个数 \(\lambda^s\) 上作多项式插值，取多项式 \(p\) 满足 \(p(\lambda^s)=\lambda\)。由谱分解可知 \(A=p(A^s)\)。既然 \(B\) 与 \(A^s\) 交换，就与 \(A^s\) 的任意多项式交换，故 \(AB=BA\)。
+\end{description}
+\end{document}

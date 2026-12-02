@@ -1,0 +1,196 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京科技大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （40 分）一、解答题（每题10分，共40分）
+
+1. 已知实数 \(a,b\) 满足 \(\displaystyle\lim_{x\to+\infty}\bigl[(ax+b)e^{1/x}-x\bigr]=2\)，求 \(a,b\) 的值。
+
+2. 设 \(\displaystyle a_n=\frac32\int_0^{\frac{n}{n+1}}x^{n-1}\sqrt{1+x^n}\,dx\)，计算极限 \(\displaystyle\lim_{n\to+\infty}\frac{a_n}{\ln(1+\frac1n)}\)。
+
+3. 计算 \(\displaystyle\lim_{n\to+\infty}\frac{\sqrt[n]{(n+1)(n+2)\cdots(n+n)}}{n}\)。
+
+4. 设 \(n\) 是正整数，证明不等式 \(\displaystyle\frac1{2(n+1)}<\int_0^1\frac{t^n}{1+t^2}\,dt<\frac1{2n}\)。
+
+\item[第 2 题] （15 分）二、（15分）设
+\[
+f(x)=\begin{cases}
+\dfrac{\sin x(1-\cos x)}{x^\alpha(e^x-1)^\beta},&0<x<1,\\[4pt]
+\dfrac{\ln(1+x^{-\alpha})}{x^\beta\ln\cos\frac1x},&1\le x<+\infty,
+\end{cases}
+\]
+其中 \(\alpha>0,\ \beta>0\)。若反常积分 \(\displaystyle\int_0^{+\infty}f(x)\,dx\) 收敛，计算 \(\alpha,\beta\) 的取值范围。
+
+\item[第 3 题] （15 分）三、（15分）讨论
+\[
+f(x)=\begin{cases}
+\dfrac1{\sin x}-\dfrac1{e^x-1},&x\ne0,\\[4pt]
+\dfrac12,&x=0
+\end{cases}
+\]
+在 \(x=0\) 处的连续性与可微性。
+
+\item[第 4 题] （15 分）四、（15分）\(f(x)\) 在 \([0,+\infty)\) 可微，且 \(0\le f(x)\le\dfrac{x}{1+x^2}\)，证明：存在 \(\xi>0\)，使得
+\[
+f'(\xi)=\frac{1-\xi^2}{(1+\xi^2)^2}.
+\]
+
+\item[第 5 题] （15 分）五、（15分）已知 \(a_1=1,\ a_2=1,\ a_{n+1}=3a_n+a_{n-1}\ (n=2,3,4,\ldots)\)。
+
+1. 证明级数 \(\displaystyle\frac{a_1}{a_2}+\sum_{k=1}^{\infty}\left(\frac{a_{k+1}}{a_{k+2}}-\frac{a_k}{a_{k+1}}\right)\) 收敛。
+
+2. 计算级数 \(\displaystyle\sum_{n=1}^{\infty}a_nx^n\) 的收敛半径与和函数。
+
+\item[第 6 题] （15 分）六、（15分）证明含参广义积分 \(\displaystyle\int_0^{+\infty}ye^{-xy}\,dx\)：
+
+1. 在 \([c_1,c_2]\)（\(c_1>0\)）上一致收敛。
+
+2. 在 \([0,c]\) 上不一致收敛。
+
+\item[第 7 题] （15 分）七、（15分）设
+\[
+u(x,y)=\int_0^1 f(t)\,|t-x^2y^2|\,dt,
+\]
+其中 \(f\) 在区间 \([0,1]\) 上连续，求 \(\dfrac{\partial u}{\partial x},\dfrac{\partial u}{\partial y}\)。
+
+\item[第 8 题] （10 分）八、（10分）计算曲面积分
+\[
+\iint_S x^3\,dy\,dz+y^3\,dz\,dx+z^3\,dx\,dy,
+\]
+其中 \(S\) 为椭球面 \(x^2+\dfrac{y^2}{4}+\dfrac{z^2}{2}=1\) 的外侧。
+
+\item[第 9 题] （10 分）九、（10分）根据下面每一个条件能否断定 \(\displaystyle\sum_{n=1}^{\infty}a_nb_n\) 收敛，并说明理由。
+
+1. \(\displaystyle\sum_{n=1}^{\infty}a_n\) 与 \(\displaystyle\sum_{n=1}^{\infty}b_n\) 皆收敛。
+
+2. \(\displaystyle\sum_{n=1}^{\infty}a_n\) 与 \(\displaystyle\sum_{n=1}^{\infty}b_n\) 皆收敛，且至少一个绝对收敛。
+
+3. \(\displaystyle\sum_{n=1}^{\infty}a_n\) 收敛，且 \(b_n\to1\ (n\to\infty)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 当极限有限时，\((ax+b)e^{1/x}-x=(a-1)x+(a+b)+o(1)\)，故必须有 \(a=1\)，再由极限等于2得 \(b+1=2\)，所以 \(a=b=1\)。
+
+2. 令 \(u=x^n\)，则
+\[
+a_n=\frac{3}{2n}\int_0^{(\frac{n}{n+1})^n}\sqrt{1+u}\,du.
+\]
+由于 \((\frac{n}{n+1})^n\to e^{-1}\)，且 \(n\ln(1+1/n)\to1\)，所求极限为
+\[
+\frac32\int_0^{e^{-1}}\sqrt{1+u}\,du=(1+e^{-1})^{3/2}-1.
+\]
+
+3. 将每个因子提出 \(n\)，原式等于
+\[
+\exp\left(\frac1n\sum_{k=1}^n\ln(1+k/n)\right)\longrightarrow \exp\left(\int_0^1\ln(1+t)\,dt\right)=\frac4e.
+\]
+
+4. 对 \(0\le t<1\)，有 \(1/(1+t^2)>1/2\)，故
+\[
+\int_0^1\frac{t^n}{1+t^2}\,dt>\frac12\int_0^1t^n\,dt=\frac1{2(n+1)}.
+\]
+又因 \(2t\le1+t^2\)，有 \(t^n/(1+t^2)\le t^{n-1}/2\)，且在一段正长度的区间上严格不等，故
+\[
+\int_0^1\frac{t^n}{1+t^2}\,dt<\frac12\int_0^1t^{n-1}\,dt=\frac1{2n}.
+\]
+
+\item[第 2 题] 当 \(x\to0^+\) 时，\(\sin x(1-\cos x)\sim x^3/2\)，且 \(e^x-1\sim x\)，所以 \(f(x)\sim \tfrac12 x^{3-\alpha-\beta}\)。在零点附近可积当且仅当 \(3-\alpha-\beta>-1\)，即 \(\alpha+\beta<4\)。
+当 \(x\to+\infty\) 时，\(\ln(1+x^{-\alpha})\sim x^{-\alpha}\)，\(\ln\cos(1/x)\sim-1/(2x^2)\)，故 \(f(x)\sim-2x^{2-\alpha-\beta}\)。无穷远处的积分收敛当且仅当 \(2-\alpha-\beta<-1\)，即 \(\alpha+\beta>3\)。在 \(x=1\) 处无奇点。因此取值范围为
+\[
+\alpha>0,\quad\beta>0,\quad 3<\alpha+\beta<4.
+\]
+
+\item[第 3 题] 在 \(x\to0\) 时，
+\[
+\frac1{\sin x}=\frac1x+\frac{x}{6}+O(x^3),\qquad
+\frac1{e^x-1}=\frac1x-\frac12+\frac{x}{12}+O(x^3).
+\]
+因此 \(f(x)=\frac12+\frac{x}{12}+O(x^3)\)。故 \(\lim_{x\to0}f(x)=f(0)=\frac12\)，函数在零点连续；且
+\[
+f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}x=\frac1{12},
+\]
+所以在零点可微。
+
+\item[第 4 题] 令 \(g(x)=x/(1+x^2)\)，\(h(x)=f(x)-g(x)\)。由条件知 \(h(x)\le0\)，且 \(h(0)=0\)。又因 \(-g(x)\le h(x)\le0\) 且 \(g(x)\to0\)，有 \(h(x)\to0\)（\(x\to+\infty\)）。若 \(h\) 恒为零，则任取 \(\xi>0\) 均有 \(h'(\xi)=0\)。否则存在一点使 \(h<0\)；结合 \(h(0)=0\) 及 \(h(x)\to0\)，可知 \(h\) 在某个内部点 \(\xi>0\) 取得负的最小值，从而 \(h'(\xi)=0\)。因此 \(f'(\xi)=g'(\xi)=(1-\xi^2)/(1+\xi^2)^2\)。
+
+\item[第 5 题] 1. 前 \(N\) 项部分和为
+\[
+\frac{a_1}{a_2}+\sum_{k=1}^{N}\left(\frac{a_{k+1}}{a_{k+2}}-\frac{a_k}{a_{k+1}}\right)=\frac{a_{N+1}}{a_{N+2}}.
+\]
+递推特征方程为 \(r^2-3r-1=0\)，较大根 \(r=(3+\sqrt{13})/2\)，另一个根的绝对值小于 \(r\)，故 \(a_{n+1}/a_n\to r\)。于是该级数收敛，和为
+\[
+\frac1r=\frac{\sqrt{13}-3}{2}.
+\]
+
+2. 设 \(A(x)=\sum_{n=1}^{\infty}a_nx^n\)。由递推关系
+\[
+A-x-x^2=3x(A-x)+x^2A,
+\]
+从而在收敛区间内
+\[
+A(x)=\frac{x(1-2x)}{1-3x-x^2}.
+\]
+特征根给出 \(a_n\sim C r^{n-1}\)，其中 \(C>0\)，故收敛半径为
+\[
+R=\frac1r=\frac{\sqrt{13}-3}{2}.
+\]
+因此和函数为上式，适用于 \(|x|<R\)；在两个端点，级数的通项均不趋于零，故发散。
+
+\item[第 6 题] 令 \(I_A(y)=\int_0^A ye^{-xy}\,dx\)。对 \(y>0\)，有 \(I_A(y)=1-e^{-Ay}\)；对 \(y=0\)，有 \(I_A(0)=0\)。
+
+1. 当 \(y\in[c_1,c_2]\) 时，积分尾部满足
+\[
+\int_A^{+\infty}ye^{-xy}\,dx=e^{-Ay}\le e^{-Ac_1}\longrightarrow0.
+\]
+此估计与 \(y\) 无关，故一致收敛。
+
+2. 若 \(c>0\)，点态极限函数在 \(y=0\) 处为0，而在每个 \(y>0\) 处为1，不连续。由于每个截断积分 \(I_A(y)\) 关于 \(y\) 连续，一致收敛的连续函数列之极限应连续，故在 \([0,c]\) 上不一致收敛。（等价地，尾积分在 \(y\in(0,c]\) 上的上确界为1，不能趋于0。）
+
+\item[第 7 题] 令 \(s=x^2y^2\ge0\)，并记
+\[
+H(s)=\begin{cases}
+\displaystyle\int_0^s f(t)\,dt-\int_s^1 f(t)\,dt,&0\le s\le1,\\[4pt]
+\displaystyle\int_0^1 f(t)\,dt,&s\ge1.
+\end{cases}
+\]
+对 \(F(s)=\int_0^1 f(t)|t-s|\,dt\)，由对 \(s\) 求导（单点 \(t=s\) 不影响积分）得 \(F'(s)=H(s)\)。链式法则给出
+\[
+\frac{\partial u}{\partial x}=2xy^2H(x^2y^2),\qquad
+\frac{\partial u}{\partial y}=2x^2yH(x^2y^2).
+\]
+该表达式也适用于 \(x^2y^2=0\) 或 \(x^2y^2=1\)。
+
+\item[第 8 题] 将被积形式视为向量场 \(\mathbf F=(x^3,y^3,z^3)\) 的外向通量。由高斯公式，积分等于
+\[
+\iiint_V\operatorname{div}\mathbf F\,dV=3\iiint_V(x^2+y^2+z^2)\,dV,
+\]
+其中 \(V\) 是半轴为 \(1,2,\sqrt2\) 的椭球体。其体积 \(V_0=8\pi\sqrt2/3\)，且椭球内各坐标平方的积分分别为体积乘相应半轴平方再除以5。因此
+\[
+3\iiint_V(x^2+y^2+z^2)\,dV
+=3\frac{V_0}{5}(1+4+2)=\frac{56\pi\sqrt2}{5}.
+\]
+
+\item[第 9 题] 1. 不能断定。取 \(a_n=b_n=(-1)^n/\sqrt n\)，两级数均由交错级数判别法收敛，但 \(a_nb_n=1/n\)，乘积级数发散。
+
+2. 可以断定。若不妨设 \(\sum a_n\) 绝对收敛，则由 \(\sum b_n\) 收敛知 \((b_n)\) 有界，设 \(|b_n|\le M\)。于是 \(\sum|a_nb_n|\le M\sum|a_n|<\infty\)，故乘积级数绝对收敛。若绝对收敛的是 \(\sum b_n\)，同理。
+
+3. 不能断定。取 \(a_n=(-1)^n/\sqrt n\)，并令 \(b_n=1+(-1)^n/\sqrt n\)。则 \(\sum a_n\) 收敛且 \(b_n\to1\)，但
+\[
+a_nb_n=\frac{(-1)^n}{\sqrt n}+\frac1n,
+\]
+其级数由一个收敛级数与调和级数相加而发散。
+\end{description}
+\end{document}

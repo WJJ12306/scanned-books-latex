@@ -1,0 +1,130 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 \(x_1\in(0,1)\)，\(x_{n+1}=x_n(1-x_n)\)（\(n=1,2,\ldots\)），证明：\(\lim_{n\to\infty}nx_n=1\)。
+
+\item[第 2 题] 用闭区间套定理证明实数集不可数。
+
+\item[第 3 题] f(x) 在 (a,b) 一致连续，将连续扩充为 [a,b] 上的连续函数。
+
+\item[第 4 题] 举例一个函数在某点可导，在其他点处不连续，并证明。
+
+\item[第 5 题] 计算题。
+
+1. 设 \(k\) 为正整数，证明 \(\displaystyle\lim_{n\to\infty}n\left(\frac{1^k+2^k+\cdots+n^k}{n^{k+1}}-\frac1{k+1}\right)=\frac12\)。
+
+2. L 是 \(\displaystyle\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\)（a,b>0）在第一象限的部分，求 \(\displaystyle\int_L xy\,ds\)。
+
+3. 已知曲面 \(z=2-x^2-y^2\)、\(z\geq0\) 的密度函数为 \(\rho(x,y)=x^2+y^2\)，求曲面的质量。
+
+4. 已知 \(D:\{x\geq0,\ y\geq0,\ x+y\leq1\}\)，求重积分 \(\displaystyle\iint_D e^{\frac{x-y}{x+y}}\,dxdy\)。
+
+5. 求不定积分 \(\displaystyle\int\frac{1}{\sin x+2\cos x+3}\,dx\)。
+
+6. 求极限 \(\displaystyle\lim_{x\to0}\frac{\ln\cos x}{(\tan x)^2}\)。
+
+\item[第 6 题] 设 \(a<b\) 且 \(ab\ge0\)。\(f(x)\) 在 \([a,b]\) 上连续，在 (a,b) 可导，且 \(f(a)\ne f(b)\)，求证：存在 \(\eta,\xi\in(a,b)\) 且 \(\eta\ne0\)，满足 \(\displaystyle f'(\xi)=\frac{a+b}{2\eta}f'(\eta)\)。
+
+\item[第 7 题] 讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{\sqrt n}\)，\(x\in\mathbb R\) 的条件收敛域、绝对收敛性。
+
+\item[第 8 题] 已知周期为 \(2\pi\) 的函数 \(\displaystyle f(x)=\frac14x(2\pi-x)\)，\(x\in[0,2\pi]\)。
+
+1. 将 f(x) 展开为傅里叶级数，并求 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}\)。
+
+2. 通过傅里叶级数的逐项积分，求 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^4}\)。
+
+\item[第 9 题] 设幂级数 \(\displaystyle S(x)=\sum_{n=0}^{\infty}a_nx^n\) 的收敛区间为 (-1,1)，且 \(\displaystyle\lim_{n\to\infty}na_n=0\)，\(\displaystyle\lim_{x\to1-}S(x)=S\)，证明：级数 \(\displaystyle\sum_{n=0}^{\infty}a_n\) 收敛，且其和为 S。
+
+\item[第 10 题] 证明：\(\displaystyle\iiint_V\frac{dx\,dy\,dz}{r}=\frac12\iint_S\cos(\widehat{\mathbf r},\mathbf n)\,dS\)。其中 S 是封闭曲面，其包围区域为 V，n 为 S 的单位外法向量，\((x_1,y_1,z_1)\) 为曲面 S 外一点，且 \(\mathbf r=(x-x_1,y-y_1,z-z_1)\)，\(\displaystyle r=\sqrt{(x-x_1)^2+(y-y_1)^2+(z-z_1)^2}\)。
+
+\item[第 11 题] 求极限 \(\displaystyle\lim_{R\to+\infty}\int_{L_R}\frac{x\,dy-y\,dx}{(x^2+xy+y^2)^{3/2}}\)，其中 \(L_R\) 是以原点 O 为圆心、R 为半径的圆。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由递推式可知 \(0<x_{n+1}<x_n<1\)，故 \(x_n\) 单调递减且有极限 \(l\geq0\)。取递推式极限得 l=l(1-l)，所以 l=0。又
+\[\frac1{x_{n+1}}-\frac1{x_n}=\frac1{1-x_n}\longrightarrow1.\]
+因此由 Cesàro 定理，
+\[\frac1{nx_n}=\frac1n\left(\frac1{x_1}+\sum_{j=1}^{n-1}\frac1{1-x_j}\right)\longrightarrow1,\]
+从而 \(nx_n\to1\)。
+
+\item[第 2 题] 反设实数集可数，记为 \(\mathbb R=\{x_1,x_2,\ldots\}\)。从 \(I_0=[0,1]\) 开始，递归地在 \(I_{n-1}\) 内取两个互不相交的非空闭子区间，长度均不超过 \(|I_{n-1}|/3\)；至多一个含有 \(x_n\)，故选取不含 \(x_n\) 的那个作为 \(I_n\)。于是 \(I_n\) 为闭区间套，且 \(|I_n|\to0\)。由闭区间套定理，存在 \(x\in\bigcap_{n=1}^\infty I_n\)。由于 \(x_n\notin I_n\)，故 \(x\ne x_n\) 对每个 n，这与列举了全部实数矛盾。因此 \(\mathbb R\) 不可数。
+
+\item[第 3 题] 由一致连续性，对任意趋于 a 的序列 \(x_n\in(a,b)\)，数列 \(f(x_n)\) 是 Cauchy 列，故有有限极限。若另取 \(y_n\to a\)，则 \(|f(x_n)-f(y_n)|\to0\)，所以所得极限与所选序列无关。定义 \(f(a)=\lim_{x\to a+}f(x)\)。同理定义 \(f(b)=\lim_{x\to b-}f(x)\)。在 (a,b) 保持原函数值。按端点极限的定义，扩充后的函数在 a、b 连续，在 (a,b) 仍连续，故在 [a,b] 连续。该扩充唯一。
+
+\item[第 4 题] 取定义在 \(\mathbb R\) 上的函数
+\[f(x)=\begin{cases}x^2,&x\text{ 为无理数},\\0,&x\text{ 为有理数}\text{。}\end{cases}\]
+有 f(0)=0。若 h 为有理数，f(h)/h=0；若 h 为无理数，f(h)/h=h。因此 \(f'(0)=\lim_{h\to0}f(h)/h=0\)。对任意 \(x\ne0\)，取有理数列趋于 x，函数值趋于0；取无理数列趋于 x，函数值趋于 \(x^2\)。两极限不同，故 f 在每个 \(x\ne0\) 处不连续。
+
+\item[第 5 题] 1. 令 \(\varphi(t)=t^k\)。左侧括号中的商为 \(\frac1n\sum_{j=1}^n\varphi(j/n)\)。对固定正整数 k，Euler–Maclaurin 公式给出
+\[\frac1n\sum_{j=1}^n\varphi(j/n)=\int_0^1\varphi(t)\,dt+\frac{\varphi(1)-\varphi(0)}{2n}+O(n^{-2})=\frac1{k+1}+\frac1{2n}+O(n^{-2}).\]
+乘以 n 即得极限为 1/2。
+
+2. 取参数方程 \(x=a\cos t\)、\(y=b\sin t\)（\(0\leq t\leq\pi/2\)），则
+\[\int_Lxy\,ds=ab\int_0^{\pi/2}\sin t\cos t\sqrt{a^2\sin^2t+b^2\cos^2t}\,dt=\frac{ab(a^2+ab+b^2)}{3(a+b)}.\]
+该式在 a=b 时也成立，值为 \(a^3/2\)。
+
+3. 令 \(r^2=x^2+y^2\)。曲面面积元为 \(dS=\sqrt{1+4r^2}\,dxdy\)，底域为 \(r\leq\sqrt2\)。因此
+\[M=2\pi\int_0^{\sqrt2}r^3\sqrt{1+4r^2}\,dr=\frac{149\pi}{30}.\]
+
+4. 除原点外作变量代换 u=x+y、v=(x-y)/(x+y)，则 \(0<u\leq1\)、\(-1\leq v\leq1\)，Jacobian 为 u/2。原点是零测集，被积函数在其余区域有界，故
+\[\iint_D e^{\frac{x-y}{x+y}}\,dxdy=\int_0^1\int_{-1}^1e^v\frac u2\,dvdu=\frac{e-e^{-1}}4.\]
+
+5. 令 \(t=\tan(x/2)\)，则积分化为 \(\int\frac{2\,dt}{(t+1)^2+4}\)，故一个局部原函数为
+\[\arctan\left(\frac{\tan(x/2)+1}{2}\right)+C.\]
+在 \(x=(2m+1)\pi\) 处按连续分支延拓即可；此处写出的反正切表达式须在避开其分支跳跃的区间内理解。
+
+6. 由 \(\ln\cos x=-x^2/2+o(x^2)\)、\(\tan x=x+o(x)\)，极限为 \(-1/2\)。
+
+\item[第 6 题] 对 \(f(x)\) 与 \(x^2\) 应用柯西中值定理，得某个 \(\eta\in(a,b)\) 使
+\[
+(b^2-a^2)f'(\eta)=2\eta\bigl(f(b)-f(a)\bigr).
+\]
+因为 \(ab\ge0\) 且 \(a<b\)，有 \(\eta\ne0\)。将上式除以 \(2\eta(b-a)\)，得到 \(\frac{a+b}{2\eta}f'(\eta)=\frac{f(b)-f(a)}{b-a}\)。由拉格朗日中值定理，存在 \(\xi\in(a,b)\) 使 \(f'(\xi)=\frac{f(b)-f(a)}{b-a}\)，故结论成立。
+
+\item[第 7 题] 若 \(x\notin2\pi\mathbb Z\)，\(\sum_{n=1}^N\sin(nx)\) 有界，而 \(1/\sqrt n\) 单调趋于0，故由 Dirichlet 判别法级数收敛。若 \(x\in2\pi\mathbb Z\)，所有项为0。因此级数对每个实数 x 都收敛。若 \(x\in\pi\mathbb Z\)，所有项仍为0，级数绝对收敛。若 \(x/\pi\) 为有理数但 \(x\notin\pi\mathbb Z\)，\(|\sin(nx)|\) 周期且每周期至少有一项非零，故绝对值级数发散。若 \(x/\pi\) 为无理数，\(nx\) 模 \(2\pi\) 等分布，存在正比例的 n 使 \(|\sin(nx)|\geq1/2\)，故 \(\sum|\sin(nx)|/\sqrt n\) 发散。因此绝对收敛当且仅当 \(x\in\pi\mathbb Z\)；条件收敛域为 \(\mathbb R\setminus\pi\mathbb Z\)。
+
+\item[第 8 题] 傅里叶系数为 \(a_0/2=\pi^2/6\)、\(a_n=-1/n^2\)、\(b_n=0\)，所以
+\[f(x)=\frac{\pi^2}{6}-\sum_{n=1}^{\infty}\frac{\cos(nx)}{n^2}.\]
+在 x=0 处，周期延拓连续，傅里叶级数收敛到 f(0)=0，故 \(\sum_{n=1}^{\infty}1/n^2=\pi^2/6\)。
+再令 \(G(x)=\int_0^x(x-t)f(t)\,dt\)，对上式逐项积分两次得
+\[G(x)=\frac{\pi^2x^2}{12}-\sum_{n=1}^{\infty}\frac{1-\cos(nx)}{n^4}.\]
+取 \(x=\pi\)，直接由 \(f(t)=\pi t/2-t^2/4\) 算得 \(G(\pi)=\pi^4/16\)，从而
+\[\sum_{n\text{为奇数}}\frac1{n^4}=\frac{\pi^4}{96}.\]
+偶数项之和为总和的 \(1/16\)，奇数项之和为总和的 \(15/16\)，因此 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^4}=\frac{\pi^4}{90}\)。
+
+\item[第 9 题] 记 \(A_N=\sum_{k=0}^N a_k\)，取 \(r_N=1-1/N\)（\(N\geq2\)）。则
+\[A_N-S(r_N)=\sum_{k=0}^Na_k(1-r_N^k)-\sum_{k>N}a_kr_N^k.\]
+由 \(ka_k\to0\)，对任意 \(\varepsilon>0\)，存在 K 使 \(k\geq K\) 时 \(|a_k|\leq\varepsilon/k\)。首个和中 k<K 的有限项随 N 趋于无穷而趋于0；其余项满足
+\[\sum_{K\leq k\leq N}|a_k|(1-r_N^k)\leq\varepsilon\sum_{k=1}^N\frac{1-r_N^k}{k}\leq\varepsilon,\]
+因为 \(1-r_N^k\leq k/N\)。尾和满足
+\[\sum_{k>N}|a_k|r_N^k\leq\frac{\varepsilon}{N}\sum_{k>N}r_N^k\leq\varepsilon.\]
+故 \(\limsup_{N\to\infty}|A_N-S(r_N)|\leq2\varepsilon\)，任意取 \(\varepsilon\) 得差趋于0。又 \(S(r_N)\to S\)，所以 \(A_N\to S\)，即原级数收敛且和为 S。
+
+\item[第 10 题] 令 \(P=(x_1,y_1,z_1)\)，在 \(P\) 以外定义向量场 \(\mathbf F=\mathbf r/r\)。直接计算得
+\[\nabla\cdot\mathbf F=\frac{\partial}{\partial x}\frac{x-x_1}{r}+\frac{\partial}{\partial y}\frac{y-y_1}{r}+\frac{\partial}{\partial z}\frac{z-z_1}{r}=\frac2r.\]
+若 \(P\) 在 \(V\) 外，则 \(\mathbf F\) 在 \(V\) 上无奇点，由高斯公式得
+\[2\iiint_V\frac{dx\,dy\,dz}{r}=\iint_S\mathbf F\cdot\mathbf n\,dS.\]
+若 \(P\) 在 \(V\) 内，取充分小的 \(\varepsilon>0\)，从 \(V\) 中挖去以 \(P\) 为球心、\(\varepsilon\) 为半径的球。在剩余区域应用高斯公式，内球面的外法向量为 \(-\mathbf r/r\)，故其通量为 \(-4\pi\varepsilon^2\)。于是
+\[2\iiint_{V\setminus B_\varepsilon(P)}\frac{dx\,dy\,dz}{r}=\iint_S\mathbf F\cdot\mathbf n\,dS-4\pi\varepsilon^2.\]
+又因为 \(\iiint_{B_\varepsilon(P)}r^{-1}\,dV=2\pi\varepsilon^2\)，令 \(\varepsilon\to0\) 后，同样得到上述通量等式。
+最后利用 \(\mathbf F\cdot\mathbf n=\cos(\widehat{\mathbf r},\mathbf n)\)，两边除以2即得所证。
+
+\item[第 11 题] 取逆时针参数方程 \(x=R\cos\theta\)、\(y=R\sin\theta\)（\(0\leq\theta\leq2\pi\)），则 \(x\,dy-y\,dx=R^2d\theta\)，且 \(x^2+xy+y^2=R^2(1+\sin\theta\cos\theta)\)。因此积分为
+\[\frac1R\int_0^{2\pi}\frac{d\theta}{(1+\sin\theta\cos\theta)^{3/2}}.\]
+由于 \(1+\sin\theta\cos\theta\geq1/2\)，积分绝对值不超过 \(2\pi\,2^{3/2}/R\)，故极限为0。反向取向只改变积分符号，极限仍为0。
+\end{description}
+\end{document}

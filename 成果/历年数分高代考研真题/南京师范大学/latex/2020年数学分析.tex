@@ -1,0 +1,65 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2020 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（第十题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题。1. \(\displaystyle\lim_{n\to\infty}[(n+1)^\alpha-n^\alpha]\ (0<\alpha<1)\)。2. \(\displaystyle\lim_{x\to0}\frac{1-\cos x\sqrt{\cos 2x}}{x^2}\)。3. \(\displaystyle\lim_{n\to\infty}\left(\frac{n+1}{n^2+1^2}+\frac{n+\frac12}{n^2+2^2}+\cdots+\frac{n+\frac1n}{n^2+n^2}\right)\)。
+
+\item[第 2 题] 二、设 \(f(x)\in C[a,+\infty)\)，且当 \(x\to+\infty\) 时，它以直线 \(y=bx+c\) 为渐近线，证明：\(f(x)\) 在 \([a,+\infty)\) 上一致连续。
+
+\item[第 3 题] 三、1. 设函数 \(f(x)\) 在 \([a,b]\) 内可导，且 \(f(a)=0\)，导函数 \(f'(x)\) 在 \([a,b]\) 内可积，证明：\(\displaystyle |f(x)|\le\int_a^x|f'(t)|\,dt\quad(x\in[a,b])\)。2. 设 \(f(x)\) 在 \([0,1]\) 内连续可导，证明：\(\displaystyle |f(x)|\le\int_0^1[|f(t)|+|f'(t)|]dt\quad(x\in[0,1])\)。
+
+\item[第 4 题] 四、设 \(f(x)\) 在 \([-1,1]\) 上可导，且 \(f(0)=1\)，\(f(-1)=f(1)=0\)，证明：对任意的 \(a\in(-1,1)\)，存在 \(\xi\in(-1,1)\)，使得 \(f'(\xi)=a\)。
+
+\item[第 5 题] 五、设函数 \(f(x)\) 在 0 点的某邻域内二阶连续可微，且 \(f(0),f'(0),f''(0)\) 均不为 0，证明：存在唯一一组实数 \(\lambda_1,\lambda_2,\lambda_3\)，使得 \(\lambda_1f(h)+\lambda_2f(2h)+\lambda_3f(4h)-f(0)=o(h^2)\)。
+
+\item[第 6 题] 六、证明：1. 判断 \(\displaystyle\int_1^{+\infty}\sin^2x\,dx\) 的敛散性。2. \(\displaystyle\lim_{x\to+\infty}\int_x^{x+1}\sin t^2\,dt=0\)。
+
+\item[第 7 题] 七、叙述函数项级数 \(\displaystyle\sum_{n=1}^{\infty}u_n(x)\) 在区间 \(I\) 上不一致收敛的柯西准则。
+
+\item[第 8 题] 八、设平面薄板为区域 \(D\)，其中 \(D\) 由坐标轴及曲线 \(\sqrt{x}+\sqrt{y}=1\) 围成，平面薄板的密度函数为 \(\rho(x,y)=\sqrt{x}+\sqrt{y}\)，求此平板质量。
+
+\item[第 9 题] 九、求第二型曲面积分：\(\displaystyle\iint_{\Sigma}\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{|x^2+y^2+z^2|^{3/2}}\)。其中 \(\Sigma\) 为曲面 \(\displaystyle 1-\frac z5=\frac{(x-2)^2}{16}+\frac{(y-1)^2}{9}\)，\(z\ge0\)，方向取上侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 由中值定理，\((n+1)^\alpha-n^\alpha=\alpha\xi_n^{\alpha-1}\)，其中 \(n<\xi_n<n+1\)，故该差趋于 0。
+
+2. 当 \(x\to0\)，\(\cos x=1-\frac{x^2}{2}+o(x^2)\)，且 \(\sqrt{\cos 2x}=1-x^2+o(x^2)\)。两者乘积为 \(1-\frac32x^2+o(x^2)\)，极限为 \(\frac32\)。
+
+3. 将和写成 \(\sum_{k=1}^n\frac{n+1/k}{n^2+k^2}=\frac1n\sum_{k=1}^n\frac{1+1/(nk)}{1+(k/n)^2}\)。其中含 \(1/(nk)\) 的部分趋于 0；其余部分是黎曼和，趋于 \(\int_0^1\frac{dt}{1+t^2}=\frac\pi4\)。
+
+\item[第 2 题] 令 \(g(x)=f(x)-(bx+c)\)，则 \(g\) 连续且 \(g(x)\to0\)。这样的函数在 \([a,+\infty)\) 上一致连续：给定 \(\varepsilon>0\)，取 \(R\) 使得 \(x\ge R\) 时 \(|g(x)|<\varepsilon/3\)，则当 \(x,y\ge R\) 时 \(|g(x)-g(y)|<2\varepsilon/3\)。在紧区间 \([a,R+1]\) 上，\(g\) 一致连续；取相应的 \(\delta<1\)，即可同时处理至少有一点小于 \(R\) 且 \(|x-y|<\delta\) 的情形。故 \(g\) 一致连续。仿射函数 \(bx+c\) 一致连续，因此 \(f=g+bx+c\) 一致连续。
+
+\item[第 3 题] 1. 由 \(f(a)=0\) 及牛顿—莱布尼茨公式，\(f(x)=\int_a^x f'(t)\,dt\)，因而 \(|f(x)|\le\int_a^x |f'(t)|\,dt\)。
+
+2. 对 \(t,x\in[0,1]\)，有 \(|f(x)|\le |f(t)|+\int_0^1|f'(s)|\,ds\)。对 \(t\) 在 \([0,1]\) 上积分即得结论。
+
+\item[第 4 题] 令 \(g(x)=f(x)-ax\)。则 \(g(0)=1\)，\(g(-1)=a\)，\(g(1)=-a\)。由于 \(-1<a<1\)，有 \(g(0)>g(-1)\) 且 \(g(0)>g(1)\)。连续函数 \(g\) 在 \([-1,1]\) 上取到最大值，且最大值不可能只在端点取得，故在某个 \(\xi\in(-1,1)\) 处取得最大值。由费马定理，\(g'(\xi)=0\)，于是 \(f'(\xi)=a\)。
+
+\item[第 5 题] 在 0 点作二阶展开：\(f(kh)=f(0)+khf'(0)+\frac{k^2h^2}{2}f''(0)+o(h^2)\)，其中 \(k=1,2,4\)。要使题中表达式为 \(o(h^2)\)，常数项、一次项和二次项的系数必须分别为 0，即 \(\lambda_1+\lambda_2+\lambda_3=1\)，\(\lambda_1+2\lambda_2+4\lambda_3=0\)，\(\lambda_1+4\lambda_2+16\lambda_3=0\)。该线性方程组有唯一解 \((\lambda_1,\lambda_2,\lambda_3)=(\frac83,-2,\frac13)\)。代回展开式，余项为 \(o(h^2)\)，故结论成立且系数唯一。
+
+\item[第 6 题] 1.对 \(T>1\)，\(\displaystyle\int_1^T\sin^2x\,dx=\frac{T-1}{2}-\frac{\sin 2T-\sin 2}{4}\to+\infty\)，故该反常积分发散。
+
+2. 分部积分，利用 \(\frac{d}{dt}[-\frac{\cos(t^2)}{2t}]=\sin(t^2)+\frac{\cos(t^2)}{2t^2}\)，得 \(\displaystyle\int_x^{x+1}\sin(t^2)dt=[-\frac{\cos(t^2)}{2t}]_x^{x+1}-\int_x^{x+1}\frac{\cos(t^2)}{2t^2}dt\)。当 \(x>0\) 时，其绝对值不超过 \(\frac1{2x} +\frac1{2(x+1)}+\frac12\int_x^{x+1}t^{-2}dt\)，该上界趋于 0，故极限为 0。
+
+\item[第 7 题] 该级数在区间 \(I\) 上不一致收敛的柯西准则是：存在 \(\varepsilon_0>0\)，对任意正整数 \(N\)，总存在整数 \(m>n\ge N\) 和 \(x\in I\)，使得 \(\left|\sum_{k=n+1}^{m}u_k(x)\right|\ge\varepsilon_0\)。
+
+\item[第 8 题] 令 \(u=\sqrt{x}\)、\(v=\sqrt{y}\)，则 \(x=u^2\)、\(y=v^2\)，且 \(dxdy=4uv\,dudv\)。区域变为 \(u\ge0,v\ge0,u+v\le1\)，所以质量为 \(\displaystyle M=4\int_0^1\int_0^{1-u}uv(u+v)\,dv\,du=8\int_0^1\int_0^{1-u}u^2v\,dv\,du=4\int_0^1u^2(1-u)^2du=\frac{2}{15}\)。
+
+\item[第 9 题] 令 \(\mathbf F=(x,y,z)/(x^2+y^2+z^2)^{3/2}\)，所求积分是 \(\mathbf F\) 通过 \(\Sigma\) 的向上通量，也就是该曲面从原点所张的有向立体角。对任一上半球方向 \((u,v,w)\)，其中 \(w>0\)，从原点出发的射线可写为 \((tu,tv,tw)\)。与曲面相交的参数满足 \(\frac{(tu-2)^2}{16}+\frac{(tv-1)^2}{9}+\frac{tw}{5}=1\)。左边在 \(t=0\) 时为 \(13/36<1\)，并随 \(t\to\infty\) 趋于无穷；移项后是常数项为负、二次项系数为正的二次方程，故恰有一个正根。因此曲面从原点的径向投影恰覆盖上半球一次。向上法向与该径向投影的取向一致，积分等于上半球的面积，即 \(2\pi\)。
+\end{description}
+\end{document}

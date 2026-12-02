@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 厦门大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 原卷题号：一。已知数列 \(\{x_k\}\) 满足 \(x_{k+1}=\frac{x_k^2}{2(x_k-1)}\ (k=0,1,\ldots)\)，且 \(x_1>0\)，证明：数列 \(\{x_k\}\) 收敛，并求其极限。
+
+\item[第 2 题] 原卷题号：二。已知 \(a_n=\left(e-\left(1+\frac1n\right)^n\right)^p\)，p 为实数，判断级数 \(\sum_{n=1}^{\infty}a_n\) 的收敛性并证明。
+
+\item[第 3 题] 原卷题号：三。已知 f(x) 在 \(\mathbb R\) 上连续可微，且 |f'(x)|<1，证明：对每个 \(R>0\)，存在 \(0<M<1\)，使对 \(|x|\le R\) 不等式 \(|f(x)-f(0)|\le M|x|\) 成立。
+
+\item[第 4 题] 原卷题号：四。已知 \(f\in C([0,1])\cap C^2((0,1))\)，且 f(0)=f(1)=0，x 在 (0,1) 内且 \(f(x)\ne0\)，证明：\(\int_0^1\left|\frac{f''(x)}{f(x)}\right|\,dx>4\)。
+
+\item[第 5 题] 原卷题号：五。已知 f(x) 连续，且 0<a<b，\(\lim_{x\to+\infty}f(x)=k\)。证明：\(\int_0^{+\infty}\frac{f(ax)-f(bx)}{x}\,dx=(f(0)-k)\ln\frac ba\)。
+
+\item[第 6 题] 原卷题号：六。证明不等式 \(\sqrt{\frac{\pi}{2}\left(1-e^{-u^2/2}\right)}\le\int_0^ue^{-x^2/2}\,dx\le\sqrt{\frac{\pi}{2}\left(1-e^{-u^2}\right)}\quad(u>0)\)。
+
+\item[第 7 题] 原卷题号：七。已知 \(2x^2+y^2+z^2+2xy-2x-2y+4z-4=0\)，求 z=z(x,y) 的极值。
+
+\item[第 8 题] 原卷题号：八。已知 \(\int_{-\infty}^{+\infty}f(x)\,dx\) 绝对收敛，且 \(f(x)\in C(-\infty,+\infty)\)，证明：\(g(x)=\int_{-\infty}^{+\infty}f(t)\sin(tx)\,dt\) 一致连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(T(x)=\frac{x^2}{2(x-1)}\)。数列有定义意味着 \(x_1\ne1\)。若 \(0<x_1<1\)，则 \(x_2<0\)；对 \(x_k<0\)，有 \(|x_{k+1}|=\frac{|x_k|^2}{2(1+|x_k|)}<\frac12|x_k|\)，故 \(x_k\to0\)。若 \(x_1>1\)，则 \(x_2-2=\frac{(x_1-2)^2}{2(x_1-1)}\ge0\)。对 \(x\ge2\)，\(2\le T(x)\le x\)，故从 \(x_2\) 起数列单调不增且下有界，极限 \(L\ge2\) 满足 \(L=\frac{L^2}{2(L-1)}\)，解得 L=2。因此极限为：\(0<x_1<1\) 时为 0；\(x_1>1\) 时为 2。
+
+\item[第 2 题] 由 \(n\ln(1+1/n)=1-\frac{1}{2n}+O(n^{-2})\)，得 \(\left(1+\frac1n\right)^n=e\left(1-\frac{1}{2n}+O(n^{-2})\right)\)，从而 \(e-\left(1+\frac1n\right)^n\sim\frac{e}{2n}>0\)。于是 \(a_n\sim(e/2)^p n^{-p}\)。由 p 级数判别，原级数当且仅当 p>1 收敛；\(p\le1\) 时发散。
+
+\item[第 3 题] 固定 \(R>0\)。由连续性，\(|f'|\) 在 \([-R,R]\) 上取得最大值 \(m<1\)。取 \(M=(1+m)/2\)，则 \(0<M<1\)。对 \(0\) 与任意 \(x\in[-R,R]\) 之间的线段使用中值定理，得 \(|f(x)-f(0)|\le m|x|\le M|x|\)。
+
+\item[第 4 题] 令 q=f''/f；若 \(\int_0^1|q|=+\infty\)，结论显然。否则 \(f''=qf\in L^1(0,1)\)。令 \(G(x,t)=\min(x,t)\bigl(1-\max(x,t)\bigr)\)，由 Dirichlet Green 表示式，\(f(x)=-\int_0^1G(x,t)f''(t)\,dt\)。设 \(M=\max_{[0,1]}|f|>0\)，并取 \(|f(x_0)|=M\)，则 \(M\le M\int_0^1G(x_0,t)|q(t)|\,dt\)。因 \(0\le G\le1/4\)，且 \(G(x_0,t)<1/4\) 几乎处处；又 q 不可能几乎处处为零（否则 f''=0，结合端点值会有 \(f\equiv0\)），故上式推出 \(\int_0^1|q(t)|\,dt>4\)。
+
+\item[第 5 题] 对 \(0<\varepsilon<R\) 作变量代换，得 \(\int_\varepsilon^R\frac{f(ax)-f(bx)}x\,dx=\int_{a\varepsilon}^{b\varepsilon}\frac{f(t)}t\,dt-\int_{aR}^{bR}\frac{f(t)}t\,dt\)。由 f 在 0 连续，第一项在 \(\varepsilon\to0^+\) 时趋于 \(f(0)\ln(b/a)\)；由 \(f(t)\to k\)，第二项在 \(R\to+\infty\) 时趋于 \(k\ln(b/a)\)。因此所求积分（按端点的反常积分理解）等于 \((f(0)-k)\ln(b/a)\)。
+
+\item[第 6 题] 令 \(F(u)=\int_0^u e^{-x^2/2}\,dx\)。\(F(u)^2\) 是正方形 \([0,u]^2\) 上 \(e^{-(x^2+y^2)/2}\) 的二重积分。第一象限半径 u 的四分之一圆盘包含于该正方形，正方形又包含于第一象限半径 \(\sqrt2u\) 的四分之一圆盘。径向积分给出 \(\frac\pi2(1-e^{-u^2/2})\le F(u)^2\le\frac\pi2(1-e^{-u^2})\)，开方即得相应的不等式。
+
+\item[第 7 题] 配方得 \((z+2)^2=9-\bigl(2x^2+2x(y-1)+(y-1)^2\bigr)\)。括号内的二次型正定，故其最小值为 0，在 (x,y)=(0,1) 处取得。因此整个关系上 \(-5\le z\le1\)；在 (0,1) 处方程给出 z=-5 或 z=1，故最小值为 -5，最大值为 1。一般而言该方程对应两支，以上为整个关系上的极值。
+
+\item[第 8 题] 由 \(|\sin(tx)-\sin(ty)|\le\min\{2,|t||x-y|\}\)，对任意 R>0 有 \(|g(x)-g(y)|\le R|x-y|\int_{-R}^R|f(t)|\,dt+2\int_{|t|>R}|f(t)|\,dt\)。给定 \(\varepsilon>0\)，先取 R 充分大，使第二项小于 \(\varepsilon/2\)；再取 \(\delta>0\)，使 \(|x-y|<\delta\) 时第一项小于 \(\varepsilon/2\)。于是 \(|g(x)-g(y)|<\varepsilon\)，且所取 \(\delta\) 与 x,y 无关，故 g 在 \(\mathbb R\) 上一致连续。
+\end{description}
+\end{document}

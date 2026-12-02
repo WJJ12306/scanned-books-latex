@@ -1,0 +1,65 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京航空航天大学 2020 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（原卷第7题；原卷第11题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求极限 \(\displaystyle\lim_{n\to\infty}\tan^n\left(\frac{\pi}{4}+\frac{1}{n}\right)\)。
+
+\item[第 2 题] 二、求极限 \(\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^{n}\sec^2\frac{i\pi}{4n}\)。
+
+\item[第 3 题] 三、计算不定积分 \(\displaystyle\int\frac{\sin x\cos x}{\sin x+\cos x}\,dx\)。
+
+\item[第 4 题] 四、已知 \(f(x)\) 在 \(0\) 的某个邻域可导，且 \(f''(0)\) 存在，证明：\(f(x)=f(0)+f'(0)\sin x+\frac12f''(0)\sin^2x+o(x^2)\ (x\to0)\)。
+
+\item[第 5 题] 五、已知 \(f(x)\) 可导，则导函数 \(f'(x)\) 至多有第二类间断点。
+
+\item[第 6 题] 六、数列 \(a_n\) 是无界数列但不是无穷大，求证 \(a_n\) 存在两个子列，一个为收敛子列，一个为无穷大量。
+
+\item[第 8 题] 八、已知 \(f(x)=\frac{e^x-1}{1-x}\)。1. 求 \(f(x)\) 的幂级数。2. 求 \(\displaystyle\sum_{n=1}^{\infty}\frac{\frac1{1!}+\frac1{2!}+\cdots+\frac1{n!}}{2^n}\)。
+
+\item[第 9 题] 九、已知抛物型体 \(\Omega\) 的密度均匀：\(x^2+y^2\le z\le1\)。1. 求 \(\Omega\) 的重心坐标。2. 求 \(\Omega\) 的重心坐标到侧边界 \(S:\ z=x^2+y^2,\ 0\le z\le1\) 的距离的最小值。
+
+\item[第 10 题] 十、已知曲线 \(C:y=\sin x,\ 0\le x\le\pi\)。1. 将 \(I=\int_C x\,dS\) 化为定积分，并证明 \(I=\frac\pi2\int_0^\pi\sqrt{1+\cos^2x}\,dx\)。2. 证明：\(\frac{3\sqrt2}{8}\pi^2\le I\le\frac{\sqrt2\pi^2}{2}\)。
+
+\item[第 12 题] 十二、已知 \(\Sigma\) 是圆柱体 \(x^2+y^2=1\) 被 \(z=0\) 和 \(x+y+z=2\) 所截得曲面的外侧，求：\(\displaystyle\iint_\Sigma(x^2\,dy\,dz+y^2\,dz\,dx+z^2\,dx\,dy)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 h=1/n。因为 \(\left.\frac{d}{dx}\ln\tan x\right|_{x=\pi/4}=2\)，故 \(\ln\tan(\frac{\pi}{4}+h)=2h+o(h)\)。于是 \(n\ln\tan(\frac{\pi}{4}+\frac1n)\to2\)，所求极限为 \(e^2\)。
+
+\item[第 2 题] 这是黎曼和，极限为 \(\int_0^1\sec^2(\frac{\pi x}{4})\,dx=\frac4\pi\tan\frac\pi4=\frac4\pi\)。
+
+\item[第 3 题] 在 \(\sin x+\cos x\ne0\) 的区间上，令 \(u=\sin x+\cos x\)，利用 \(\sin x\cos x=(u^2-1)/2\)，得 \(\frac{\sin x\cos x}{\sin x+\cos x}=\frac12(\sin x+\cos x)-\frac1{2(\sin x+\cos x)}\)。因此原积分为 \(\frac12(\sin x-\cos x)-\frac1{2\sqrt2}\ln\left|\tan(\frac{x}{2}+\frac\pi8)\right|+C\)。
+
+\item[第 4 题] 二阶 Peano 展开给出 \(f(x)=f(0)+f'(0)x+\frac12f''(0)x^2+o(x^2)\)。又 \(\sin x=x+O(x^3)\)，\(\sin^2x=x^2+O(x^4)\)，故将 x、x\textsuperscript{2}分别换成 \(\sin x\)、\(\sin^2x\) 只改变 \(o(x^2)\) 项，得到题中结论。
+
+\item[第 5 题] 导函数具有介值性（Darboux 定理）。若 \(f'\) 在某点 c 有第一类间断，则其左右极限均有限。设右极限为 L。若 L\(\ne\)f'(c)，取严格介于二者之间的数 y；由右极限定义，c 右侧足够近处的函数值都在 L 附近，而由介值性，在区间 [c,c+h] 上可取到 y。令 h\(\to\)0，取到 y 的点趋于 c，便与右极限为 L 矛盾。因此右极限必须等于 f'(c)；同理左极限也等于 f'(c)，从而 f' 在 c 连续。故 f' 不可能有第一类间断点，其间断点只能是第二类。
+
+\item[第 6 题] 按实分析中“无穷大”指 \(|a_n|\to\infty\) 理解。由于数列不是无穷大，存在 M>0，使得任意 N 后面仍有某个 n>N 满足 \(|a_n|\le M\)。据此可选出有界子列，依 Bolzano–Weierstrass 定理，它有收敛子列。另一方面，原数列无界，任意尾部仍无界（有限项不可能造成无界）；递归选取递增指标 \(m_k\)，使 \(|a_{m_k}|>k\)，则 \(|a_{m_k}|\to\infty\)，得到无穷大量子列。
+
+\item[第 8 题] 1. 在 \(|x|<1\) 时，将 \(e^x-1\) 与 \(1/(1-x)\) 的幂级数相乘，得 \(f(x)=\sum_{n=1}^{\infty}\left(\sum_{k=1}^{n}\frac1{k!}\right)x^n\)。系数趋于 \(e-1\)，故收敛半径为 1；在 x=\(\pm\)1 时级数通项不趋于 0，所以收敛区间为 \((-1,1)\)。
+
+2. 由非负项级数换序，\(\sum_{n=1}^{\infty}\frac1{2^n}\sum_{k=1}^{n}\frac1{k!}=\sum_{k=1}^{\infty}\frac1{k!}\sum_{n=k}^{\infty}\frac1{2^n}=2\sum_{k=1}^{\infty}\frac{(1/2)^k}{k!}=2(e^{1/2}-1)\)。
+
+\item[第 9 题] 1. 以高度 z 的截面为圆盘，面积为 \(\pi z\)。由对称性，\(\bar x=\bar y=0\)；体积 \(V=\int_0^1\pi z\,dz=\pi/2\)，且 \(\iiint_\Omega z\,dV=\int_0^1\pi z^2\,dz=\pi/3\)，故重心为 \((0,0,2/3)\)。
+
+2. 令 \(t=x^2+y^2\in[0,1]\)，到重心距离平方为 \(t+(t-2/3)^2\)。其在 \(t=1/6\) 处取最小值 \(5/12\)，故最小距离为 \(\sqrt{15}/6\)。
+
+\item[第 10 题]  \(dS=\sqrt{1+\cos^2x}\,dx\)，故 \(I=\int_0^\pi x\sqrt{1+\cos^2x}\,dx\)。因根号内的函数关于 \(\pi/2\) 对称，换元 x\(\mapsto\)\(\pi\)\(-\)x 可得 \(I=\frac\pi2\int_0^\pi\sqrt{1+\cos^2x}\,dx\)。对 \(0\le t\le1\)，凹函数 \(\sqrt{1+t}\) 位于端点连线之上，故 \(\sqrt{1+t}\ge1+(\sqrt2-1)t\)。取 \(t=\cos^2x\) 并积分，得 \(I\ge\frac{1+\sqrt2}{4}\pi^2\ge\frac{3\sqrt2}{8}\pi^2\)。又 \(\sqrt{1+\cos^2x}\le\sqrt2\)，故 \(I\le\frac{\sqrt2\pi^2}{2}\)。
+
+\item[第 12 题] 令 \(\mathbf F=(x^2,y^2,z^2)\)，则积分为侧曲面的向外通量。取圆柱内、两平面之间的立体 E；上界为 \(h=2-x-y\)，底面通量为 0。由散度定理，侧面通量等于 \(\iiint_E\nabla\cdot\mathbf F\,dV\) 减去顶面通量。记 \(s=x+y\)、\(r^2=x^2+y^2\)，则体积分被积函数沿 z 积分后为 \(2s h+h^2=4-s^2\)；顶面面积向量为 \((1,1,1)\,dx\,dy\)，顶面通量被积函数为 \(r^2+h^2\)。故侧面通量为 \(\iint_{x^2+y^2\le1}(4s-2s^2-r^2)\,dx\,dy\)。利用圆盘对称性，\(\iint s\,dA=0\)，且 \(\iint s^2\,dA=\iint r^2\,dA=\pi/2\)，结果为 \(-3\pi/2\)。
+\end{description}
+\end{document}

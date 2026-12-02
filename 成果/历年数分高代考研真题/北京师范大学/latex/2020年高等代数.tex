@@ -1,0 +1,40 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、设 $F$ 为数域，$f(x)$ 是 $F$ 上的多项式，对任意 $x$ 有 $f(x)=f(x+a)$，其中 $a$ 为常数且 $a\ne 0$，证明：$f(x)$ 是常数多项式。
+
+\item[第 2 题] 二、若 $A$ 是 $m\times n$ 实矩阵，$B$ 是 $m$ 维列向量，证明：1. $r(A^{\mathsf T}A)=r(A)$；2. 形如 $A^{\mathsf T}AX=A^{\mathsf T}B$ 的方程一定有解。
+
+\item[第 3 题] 三、若 $A\text{、}B$ 均为 $n$ 阶方阵，证明：$(AB)^*=B^*A^*$。
+
+\item[第 4 题] 四、已知实对称矩阵 $A$，且 $|A|<0$，证明：存在 $x$，有 $x^{\mathsf T}Ax<0$。
+
+\item[第 5 题] 五、设 $\sigma$ 是两个维数相同的有限维线性空间之间的线性映射，证明：$\sigma$ 是同构映射当且仅当是单射当且仅当是满射。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 反设 $\deg f=d>0$，首项系数为 $c\ne0$。则 $f(x+a)-f(x)$ 的 $x^{d-1}$ 项系数为 $cda\ne0$，不可能对所有 $x$ 恒为零，故 $f$ 为常数。
+
+\item[第 2 题] 1. 对任意 $x\in\mathbb R^n$，有 $x^{\mathsf T}A^{\mathsf T}Ax=\|Ax\|^2$，故 $A^{\mathsf T}Ax=0$ 当且仅当 $Ax=0$，即 $\ker(A^{\mathsf T}A)=\ker A$。由秩—零度定理，$r(A^{\mathsf T}A)=r(A)$。2. 令 $C=A^{\mathsf T}A$。因 $C$ 对称，$\operatorname{Im}C=(\ker C)^\perp=(\ker A)^\perp=\operatorname{Im}(A^{\mathsf T})$。而 $A^{\mathsf T}B\in\operatorname{Im}(A^{\mathsf T})=\operatorname{Im}C$，故存在 $X$ 使 $CX=A^{\mathsf T}B$。
+
+\item[第 3 题] 把 $A\text{、}B$ 的元素先视为相互独立的变量。在其所在的有理函数域上，通用矩阵 $A\text{、}B$ 可逆，且 $M^*=\det(M)M^{-1}$。因此 $(AB)^*=\det(A)\det(B)(AB)^{-1}=\det(B)B^{-1}\det(A)A^{-1}=B^*A^*$。两边各元素都是 $A\text{、}B$ 元素的多项式，故该恒等式作为多项式恒等式成立；将任意 $n$ 阶方阵代入，即得结论。
+
+\item[第 4 题] 由实对称矩阵的谱定理，$A$ 的特征值均为实数，且行列式是这些特征值的乘积。$|A|<0$ 表明至少有一个特征值 $\lambda<0$。取对应的非零特征向量 $x$，则 $x^{\mathsf T}Ax=\lambda x^{\mathsf T}x<0$。
+
+\item[第 5 题] 设定义域为 $V$、值域空间为 $W$。由秩—零度定理，$\dim\ker\sigma+\dim\operatorname{Im}\sigma=\dim V$。因此 $\sigma$ 单射当且仅当 $\ker\sigma=\{0\}$，当且仅当 $\dim\operatorname{Im}\sigma=\dim V=\dim W$，当且仅当 $\sigma$ 满射。线性映射是同构当且仅当它是双射，故三者等价。
+\end{description}
+\end{document}

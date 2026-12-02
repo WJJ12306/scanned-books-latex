@@ -1,0 +1,45 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、求极限：1.（10分）\(\displaystyle\lim_{x\to0}(\cos x)^{1/\sin^2 x}\)。2.（10分）\(\displaystyle\lim_{n\to\infty}\frac{1}{\sqrt[n]{n!}}\)。
+
+\item[第 2 题] （45 分）二、讨论题：1.（15分）已知 \(f(x,y)=\begin{cases}\dfrac{1-e^{x(x^2+y^2)}}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),\end{cases}\) 讨论 \(f(x,y)\) 在原点的连续性、偏导数的存在性、可微性。2.（15分）利用条件极值导出不等式 \(ab^2c^3\le108\left(\dfrac{a+b+c}{6}\right)^6\)，其中 \(a,b,c\) 均为正数。3.（15分）讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{e^{-nx}}{n}\) 的收敛区间和一致收敛区间。
+
+\item[第 3 题] （30 分）三、计算题：1.（15分）求重积分 \(\displaystyle I=\iint_{|x|+|y|\le1}\frac{x^2-y^2}{\sqrt{x+y+4}}\,dx\,dy\)。2.（15分）求曲面积分 \(\displaystyle I=\iint_{\Sigma}\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(x^2+y^2+z^2)^{3/2}}\)，其中 \(\Sigma\) 为立体 \(\{(x,y,z)\mid |x|\le2,\ |y|\le2,\ |z|\le2\}\) 的表面，方向为外侧。
+
+\item[第 4 题] （55 分）四、证明题：1.（15分）已知 \(f(x)\) 为 \([0,2]\) 上的可微函数，且 \(|f'(x)|\le1\)，\(f(0)=f(2)=1\)，证明：\(\displaystyle\int_0^2 f(x)\,dx>1\)。2.（15分）记 \(\displaystyle A_n=\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{n+n}\)，证明：\(\displaystyle\lim_{n\to\infty}n(\ln2-A_n)=\frac14\)。3.（15分）设 \(p\ge1\)，证明：\(\displaystyle\sum_{n=1}^{\infty}\frac1{(n+1)\sqrt[p]{n}}\le p\)。4.（10分）设 \(f(x)\) 是 \([a,b]\) 上的凸函数，证明 \(f(x)\) 在 \((a,b)\) 上处处存在左、右导数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 在 \(x\) 的邻域内取对数，有 \(\ln((\cos x)^{1/\sin^2x})=\frac{\ln\cos x}{\sin^2x}\to-\frac12\)，故极限为 \(e^{-1/2}\)。2. 由 Stirling 公式 \(\sqrt[n]{n!}\sim n/e\to\infty\)，故极限为 \(0\)。
+
+\item[第 2 题] 1. 令 \(r^2=x^2+y^2\)。当 \((x,y)\to(0,0)\) 时，展开指数函数得 \(f(x,y)=-x+O(x^2r^2)\)，故 \(f(x,y)\to0=f(0,0)\)，在原点连续。又 \(\displaystyle f_x(0,0)=\lim_{h\to0}\frac{1-e^{h^3}}{h^3}=-1\)，而 \(f(0,k)=0\)，所以 \(f_y(0,0)=0\)。并且 \(f(x,y)-f(0,0)-[-x]=O(x^2r^2)=o(r)\)，故在原点可微，微分为 \(df=-dx\)，梯度为 \((-1,0)\)。在原点以外函数光滑。
+
+2. 令 \(s=a+b+c\) 固定。\(ab^2c^3\) 在闭单纯形上有最大值，且边界取值为零，内部有正值，故最大值在内部取得。对 \(\ln a+2\ln b+3\ln c\) 用拉格朗日乘数法，得到 \(1/a=2/b=3/c\)。所以最大值在 \(a=s/6,b=2s/6,c=3s/6\) 取得，等于 \(108(s/6)^6\)。
+
+3. 若 \(x>0\)，该级数绝对收敛；若 \(x=0\)，它是调和级数；若 \(x<0\)，通项不趋于零。因此收敛区间为 \((0,+\infty)\)。在任意满足 \(\inf I=\delta>0\) 的区间 \(I\subset(0,+\infty)\) 上，通项绝对值不超过 \(e^{-n\delta}/n\)，由 Weierstrass 判别法一致收敛。若区间 \(I\subset(0,+\infty)\) 的下确界为 \(0\)，则对每个 \(N\)，令 \(x\in I\) 趋于 \(0\)，得
+\[
+\sup_{x\in I}\sum_{n=N}^{2N}\frac{e^{-nx}}n
+=\sum_{n=N}^{2N}\frac1n\ge\frac12.
+\]
+故不满足一致柯西准则，级数在 \(I\) 上不一致收敛。
+
+\item[第 3 题] 1. 区域 \(|x|+|y|\le1\) 关于交换 \(x,y\) 对称，分母 \(\sqrt{x+y+4}\) 在交换下不变，分子 \(x^2-y^2\) 变号。因此积分等于其相反数，\(I=0\)。2. 这是向量场 \(\mathbf F=(x,y,z)/(x^2+y^2+z^2)^{3/2}\) 在立方体表面上的外向通量。原点处场有奇点，挖去原点附近半径为 \(\varepsilon\) 的球后，区域内 \(\nabla\cdot\mathbf F=0\)。小球内边界的区域外法向指向球心，其通量为 \(-4\pi\)；由散度定理，立方体外表面的通量为 \(4\pi\)。故 \(I=4\pi\)。
+
+\item[第 4 题] 1. 由中值定理及导数界，对任意 \(x\in[0,2]\)，有 \(|f(x)-1|\le x\) 且 \(|f(x)-1|\le2-x\)。于是 \(f(x)\ge\max\{1-x,x-1\}=|x-1|\)，从而 \(\int_0^2 f(x)\,dx\ge\int_0^2|x-1|\,dx=1\)。若等号成立，则连续非负函数 \(f(x)-|x-1|\) 的积分为零，故它处处为零；这将使可微函数 \(f\) 等于在 \(x=1\) 不可微的 \(|x-1|\)，矛盾。因此积分严格大于 \(1\)。2. 令 \(g(t)=1/(1+t)\)，其积分为 \(\int_0^1g(t)\,dt=\ln2\)，且右端点和 \(R_n=\frac1n\sum_{j=1}^ng(j/n)=A_n\)。令 \(T_n\) 为复合梯形公式，则 \(T_n-R_n=\frac{g(0)-g(1)}{2n}=\frac1{4n}\)。因 \(g\) 二阶连续可导，复合梯形公式误差满足 \(T_n-\ln2=O(n^{-2})\)。故 \(n(\ln2-A_n)=n(\ln2-T_n)+\frac14\to\frac14\)。3. 令 \(q=1/p\in(0,1]\)，并在 \([n,n+1]\) 上积分。取 \(s=1/(n+1)\)，由凹函数 \(t^q\) 在 \(t=1\) 处的切线不等式，\((1-s)^q\le1-qs\)，所以 \(\displaystyle\int_n^{n+1}x^{-1-q}\,dx=p n^{-q}\left[1-\left(\frac{n}{n+1}\right)^q\right]\ge\frac{n^{-q}}{n+1}\)。逐项求和得 \(\displaystyle\sum_{n=1}^{\infty}\frac1{(n+1)n^{1/p}}\le\int_1^{\infty}x^{-1-1/p}\,dx=p\)。4. 凸函数的割线斜率具有单调性。固定任意 \(x\in(a,b)\)，当 \(t\uparrow x\) 时，左侧割线斜率 \(\frac{f(x)-f(t)}{x-t}\) 单调且由固定的邻近割线斜率夹住，故有有限极限；该极限即左导数。类似地，当 \(t\downarrow x\) 时，右侧割线斜率 \(\frac{f(t)-f(x)}{t-x}\) 也有有限极限，即右导数。因此两侧导数在每个内点均存在。
+\end{description}
+\end{document}

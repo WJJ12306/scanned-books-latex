@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 四川大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 计算题。（1）计算 \(\int_0^{\pi/2}\frac{\sin 2021x}{\sin x}\,dx\)。（2）求极限 \(\lim_{x\to+\infty}e^{-\sqrt{x}}\left(1+\frac{1}{\sqrt{x}}\right)^x\)。（3）求 \(y=e^{-x^2}\) 绕 \(x\) 轴旋转所得旋转体的体积。（4）求曲线 \(\begin{cases}x+y+z=1,\\x^2+y^2+z^2=9\end{cases}\) 在点 \((2,1,-2)\) 处的切线方程。（5）求曲面积分 \(I=\iint_\Sigma(x^3\,dy\,dz+y^3\,dz\,dx+z^3\,dx\,dy)\)，其中 \(\Sigma\) 为上半球面 \(z=\sqrt{1-x^2-y^2}\)，方向为上侧。
+
+\item[第 2 题] 2. 证明：\(f(x)=x\cos\frac{1}{x}\) 在 \((0,+\infty)\) 上一致连续。
+
+\item[第 3 题] 3. 设 \(f(x),g(x)\) 在 \([0,1]\) 上黎曼可积，且 \(0\le f(x)\le1\)，问复合函数 \(g(f(x))\) 在 \([0,1]\) 上是否黎曼可积？给出证明或反例。
+
+\item[第 4 题] 4. 试将级数 \(\sum_{n=1}^{\infty}x_n=\sum_{n=1}^{\infty}\frac{(-1)^n}{n}\) 进行重排，使得重排的级数 \(\sum_{n=1}^{\infty}x_n=+\infty\)。
+
+\item[第 5 题] 5. 将长度为一米的铁丝分为三段，分别围成圆形、正方形、三角形，三段均为正长度，所围图形均非退化。求三者面积之和的下确界，并判断能否达到。
+
+\item[第 6 题] 6. 讨论反常二重积分 \(\displaystyle\iint_{\mathbb R^2}\frac{\sin(x^2+y^2)}{(x^2+y^2)^p}\,dx\,dy\ (p>0)\) 的收敛性。
+
+\item[第 7 题] 7. 设 \(x_1\in\mathbb R\)，且 \(x_{n+1}=x_n-x_n^3\ (n=1,2,\ldots)\)，讨论数列 \(\{x_n\}\) 的收敛性。
+
+\item[第 8 题] 8. 设函数 \(f(x)\) 在 \([0,1]\) 上二阶可导，\(f(0)=f(1)=0\)，\(|f''(x)|\le1\)，证明：\(|f'(x)|\le\frac12\)，\(|f(x)|\le\frac18\)。
+
+\item[第 9 题] 9. 求函数项级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{\sin nx}{n+1}\) 的收敛域 \(D\)，并讨论函数 \(S(x)\) 在 \(D\) 上每一点的连续性。
+
+\item[第 10 题] 10. 设函数 \(f(x)\) 在 \((0,+\infty)\) 上连续，\(L\) 为 \(\mathbb R^2\) 上不过原点的封闭曲线，问是否一定有 \(\displaystyle\oint_L f(x^2+y^2)(x\,dx+y\,dy)=0\)？并说明理由。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）由 \(\frac{\sin((2m+1)x)}{\sin x}=1+2\sum_{k=1}^m\cos(2kx)\)，取 \(m=1010\)，积分后余弦项均为零，故结果为 \(\frac{\pi}{2}\)。（2）取对数得 \(-\sqrt{x}+x\ln(1+x^{-1/2})\to-\frac12\)，故极限为 \(e^{-1/2}\)。（3）用垂直于旋转轴的截面，体积为 \(\pi\int_{-\infty}^{+\infty}e^{-2x^2}\,dx=\pi\sqrt{\frac{\pi}{2}}\)。（4）两曲面的法向量分别为 \((1,1,1)\) 与 \((2,1,-2)\)，切向量可取其叉积 \((-3,4,-1)\)。切线为 \((x,y,z)=(2,1,-2)+t(-3,4,-1)\)，即 \(\frac{x-2}{-3}=\frac{y-1}{4}=\frac{z+2}{-1}\)。（5）取向量场 \(F=(x^3,y^3,z^3)\)，其散度为 \(3(x^2+y^2+z^2)=3\)。将上半球与底圆盘组成闭曲面，底圆盘上的通量为零；由散度定理，所求积分等于 \(3\) 乘以半径为1的半球体积，故 \(I=2\pi\)。
+
+\item[第 2 题] 令 \(f(0)=0\)，则 \(|x\cos(1/x)|\le x\)，故延拓后的函数在 \([0,1]\) 连续，从而在该紧区间上一致连续。在 \([1/2,+\infty)\) 上，\(f'(x)=\cos(1/x)+\frac{\sin(1/x)}{x}\)，所以 \(|f'(x)|\le 1+2=3\)，由中值定理知它在此区间上 Lipschitz 连续。取 \(\delta<1/2\)：距离小于 \(\delta\) 的两点若有一点小于 \(1/2\)，两点都在 \([0,1]\) 内；否则两点都在 \([1/2,+\infty)\) 内。结合上述两段的一致连续性，得原函数在 \((0,+\infty)\) 上一致连续。
+
+\item[第 3 题] 不一定。取 \([0,1]\) 中一个具有正测度、无内点的闭集 \(C\)（例如 Smith–Volterra 集），令 \(f(x)=\operatorname{dist}(x,C)\)，则 \(f\) 连续且取值在 \([0,1]\)。令 \(g(t)=1\) 当 \(t=0\)，而 \(t\ne0\) 时 \(g(t)=0\)；此函数只有一个不连续点，故黎曼可积。但 \(g(f(x))=\mathbf 1_C(x)\)，其不连续点集为 \(C\)，测度为正，因此不黎曼可积。
+
+\item[第 4 题] 将正项 \(1/2,1/4,1/6,\ldots\) 依原顺序逐项取出，直到本组正项之和首次超过1；接着取下一个尚未使用的负项 \(-1/(2k-1)\)。如此重复，其中第 \(k\) 组后接第 \(k\) 个负项。每组有限，因为正项级数发散；全部正项和负项都会被依次用完。每组正项和大于1，而所接负项的绝对值不超过1，所以每组的和均为正；从第二组起每组和大于 \(1-1/3=2/3\)。故重排级数的部分和趋于 \(+\infty\)。
+
+\item[第 5 题] 面积之和总为正。取 \(0<\varepsilon<1/2\)，圆和正方形各用长度 \(\varepsilon\)，它们的面积分别为 \(\varepsilon^2/(4\pi)\) 和 \(\varepsilon^2/16\)。余下的铁丝围成一个周长为 \(1-2\varepsilon\) 的等腰三角形，可使底边从小于 \((1-2\varepsilon)/2\) 的一侧趋于该数，于是高和面积都趋于零。令 \(\varepsilon\to0^+\)，并逐次把三角形面积取得小于 \(\varepsilon\)，可使总面积任意接近零。故下确界为 \(0\)，无法达到。
+
+\item[第 6 题] 作极坐标变换并令 \(t=r^2\)，径向截断下积分化为 \(2\pi\int_0^\infty r^{1-2p}\sin(r^2)\,dr=\pi\int_0^\infty t^{-p}\sin t\,dt\)。在零点附近，被积函数与 \(t^{1-p}\) 同阶，故收敛当且仅当 \(p<2\)；在无穷远处，\(t^{-p}\) 单调趋于零且 \(\int_0^T\sin t\,dt\) 有界，故对所有 \(p>0\) 条件收敛。绝对值积分在无穷远处收敛当且仅当 \(p>1\)。因此 \(1<p<2\) 时绝对收敛；\(0<p\le1\) 时条件收敛；\(p\ge2\) 时因原点附近发散而不收敛。
+
+\item[第 7 题] 令 \(y_n=|x_n|\)，则 \(y_{n+1}=y_n|1-y_n^2|\)。若 \(0<y_1<\sqrt2\)，则 \(y_n\) 严格递减且非负，故有极限 \(L\)；由递推式，若 \(L>0\)，须有 \(|1-L^2|=1\)，这只可能为 \(L=\sqrt2\)，与 \(L\le y_1<\sqrt2\) 矛盾，故 \(L=0\)。\(y_1=0\) 时数列恒为0。若 \(y_1=\sqrt2\)，则数列在 \(\sqrt2\) 与 \(-\sqrt2\) 间交替，不收敛。若 \(y_1>\sqrt2\)，则 \(y_{n+1}=y_n(y_n^2-1)>y_n\)，且模趋于无穷，故不收敛。因此数列收敛当且仅当 \(|x_1|<\sqrt2\)，此时极限为0。
+
+\item[第 8 题] 由 \(f(1)-f(0)=\int_0^1 f'(t)\,dt=0\)，以及中值定理给出的 \(|f'(x)-f'(t)|\le|x-t|\)，有 \(|f'(x)|=\left|\int_0^1(f'(x)-f'(t))\,dt\right|\le\int_0^1|x-t|\,dt=\frac{x^2+(1-x)^2}{2}\le\frac12\)。对任意 \(0<x<1\)，取 \(c=f(x)/(x(x-1))\)，函数 \(h(t)=f(t)-ct(t-1)\) 在 \(0,x,1\) 三点为零。连续应用两次罗尔定理，存在 \(\xi\in(0,1)\) 使 \(h''(\xi)=0\)，故 \(c=f''(\xi)/2\)。于是 \(|f(x)|=|c|x(1-x)\le x(1-x)/2\le1/8\)。端点处结论显然成立。
+
+\item[第 9 题] 当 \(x\notin2\pi\mathbb Z\) 时，\(\sum_{n=1}^N\sin(nx)\) 有界，且 \(1/(n+1)\) 单调趋于0，故由狄利克雷判别法级数收敛；当 \(x\in2\pi\mathbb Z\) 时各项为0。因此 \(D=\mathbb R\)。在任一不含 \(2\pi\mathbb Z\) 的紧区间上，正弦部分和一致有界，狄利克雷判别法给出级数一致收敛，故 \(S\) 在这些点连续。又有 \(\frac1{n+1}=\frac1n-\frac1{n(n+1)}\)，其中 \(\sum\sin(nx)/[n(n+1)]\) 一致收敛且定义连续函数；而在 \(0<x<2\pi\) 上 \(\sum\sin(nx)/n=(\pi-x)/2\)。因此在 \(2\pi k\) 处，\(S(2\pi k)=0\)，但左右极限分别为 \(\pi/2\) 与 \(-\pi/2\)，故在这些点不连续。
+
+\item[第 10 题] 是。由于 \(L\) 不经过原点，曲线上 \(x^2+y^2>0\)。取原函数 \(F(s)=\int_{s_0}^{s}f(u)\,du\)，则 \(d\bigl(\frac12F(x^2+y^2)\bigr)=f(x^2+y^2)(x\,dx+y\,dy)\)。被积形式为全微分，沿封闭曲线的积分为0。
+\end{description}
+\end{document}

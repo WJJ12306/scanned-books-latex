@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 同济大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）一、（10分）设函数 \(f(x)\) 在 \(\mathbb R\) 上连续且 \(f(0)=1\)，求 \(\displaystyle \lim_{x\to0}\frac{\int_0^{x^2}(x-\sqrt t)f(t)\,dt}{x^2\ln(1+x)}\)。
+
+\item[第 2 题] （15 分）二、（15分）用任一实数理论完备性定理证明闭区间连续函数的有界性定理。
+
+\item[第 3 题] （15 分）三、（15分）已知 \(f(x)\) 在 \([0,+\infty)\) 上一致连续，且对每一个固定的 \(x\in[0,+\infty)\)，成立 \(\displaystyle\lim_{n\to\infty}f(x+n)=0\)。证明：当 \(n\to\infty\) 时，函数列 \(\{f(x+n)\}\) 在 \([0,1]\) 上一致收敛于 \(0\)。
+
+\item[第 4 题] （15 分）四、（15分）确定实数 \(p\) 的取值范围，使得平面无界区域 \(D=\{(x,y)\mid x\ge1,\ 0\le y\le 1/x^p\}\) 绕 \(x\) 轴旋转一周所得旋转体的体积有限而其表面积无限，并计算该旋转体的体积。
+
+\item[第 5 题] （15 分）五、（15分）由曲面 \(\Sigma:\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\) 围成的有限区域记为 \(\Omega\)，其中 \(a,b,c>0\)。记 \(\Sigma\) 在 \(P_0(x_0,y_0,z_0)\) 点处的切平面为 \(\Pi_0\)，计算积分 \(\displaystyle I=\int_\Omega f(p)\,dV\)，其中 \(f(p)\) 是 \(p\) 到平面 \(\Pi_0\) 距离的平方。
+
+\item[第 6 题] （20 分）六、（20分）设函数 \(f(x)\) 在 \([0,1]\) 上二阶可导，且 \(f''(x)<0\)，并满足 \(f(0)=f(1)=0\)，试证明：1. 对任意非零整数 \(n\)，存在唯一 \(x_n\in(0,1)\)，使得 \(f'(x_n)=\frac{M}{n}\)，其中 \(M\) 是 \(f(x)\) 在 \([0,1]\) 上的最大值。2. \(\{x_n\}\) 收敛且 \(\displaystyle\lim_{n\to\infty}f(x_n)=M\)。
+
+\item[第 7 题] （20 分）七、（20分）设 \(a_0=1\)，\(a_{n+1}=a_n+\frac{1}{(n+1)!}\)，\(n\in\mathbb N\)，求幂级数 \(\displaystyle\sum_{n=0}^{\infty}a_nx^n\) 的收敛域以及和函数。
+
+\item[第 8 题] （20 分）八、（20分）说明方程 \(2x^2+y^2+z+e^x=1\) 可以确定唯一的具有连续偏导数，并且定义在全平面上的隐函数 \(z=z(x,y)\)，求 \(z=z(x,y)\) 的极值。
+
+\item[第 9 题] （20 分）九、（20分）指出函数 \(\displaystyle\phi(r)=\int_0^{+\infty}e^{-x^2}\cos(xr)\,dx\) 的定义域，并用初等函数表示 \(\phi(r)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(f(0)=1\) 及连续性，\(\int_0^{x^2}f(t)\,dt=x^2(1+o(1))\)，且 \(\int_0^{x^2}\sqrt t f(t)\,dt=\frac23|x|^3(1+o(1))\)。故分子为 \(x^3(1+o(1))-\frac23|x|^3(1+o(1))\)，分母为 \(x^3(1+o(1))\)。当 \(x\to0^+\) 时比值趋于 \(1/3\)；当 \(x\to0^-\) 时比值趋于 \(5/3\)。左右极限不相等，故所求二侧极限不存在。
+
+\item[第 2 题] 反设连续函数 \(f\) 在闭区间 \([a,b]\) 上无界，则可取 \(x_n\in[a,b]\)，使 \(|f(x_n)|\ge n\)。由闭区间的序列紧致性，存在子列 \(x_{n_k}\to x_0\in[a,b]\)。由连续性，\(f(x_{n_k})\to f(x_0)\)，故该子列有界；但 \(|f(x_{n_k})|\ge n_k\to\infty\)，矛盾。因此 \(f\) 在 \([a,b]\) 上有界。
+
+\item[第 3 题] 任取 \(\varepsilon>0\)。由一致连续性，存在 \(\delta>0\)，使得 \(u,v\ge0\) 且 \(|u-v|<\delta\) 时有 \(|f(u)-f(v)|<\varepsilon/2\)。取有限个点 \(x_1,\ldots,x_m\in[0,1]\)，使每个 \(x\in[0,1]\) 都满足 \(|x-x_i|<\delta\)（某个 \(i\)）。由题设对每个固定的 \(x_i\) 有 \(f(x_i+n)\to0\)，故存在 \(N\)，使 \(n\ge N\) 时对所有这些有限个点均有 \(|f(x_i+n)|<\varepsilon/2\)。于是对任意 \(x\in[0,1]\)，选取相应的 \(x_i\)，则 \(|f(x+n)|\le |f(x+n)-f(x_i+n)|+|f(x_i+n)|<\varepsilon\)。因此该函数列在 \([0,1]\) 上一致收敛于 \(0\)。
+
+\item[第 4 题] 体积为 \(V=\pi\int_1^{+\infty}x^{-2p}\,dx\)，故体积有限当且仅当 \(p>1/2\)，此时 \(V=\pi/(2p-1)\)。由曲线 \(y=x^{-p}\) 旋转所得侧面积为 \(2\pi\int_1^{+\infty}x^{-p}\sqrt{1+p^2x^{-2p-2}}\,dx\)。在体积有限的情形 \(p>1/2\)，根号因子趋于 \(1\)，故该积分发散当且仅当 \(p\le1\)。端面面积有限，不影响发散判定。因此所求范围为 \(1/2<p\le1\)，旋转体体积为 \(\displaystyle \frac{\pi}{2p-1}\)。
+
+\item[第 5 题] 切平面方程为 \(Ax+By+Cz=1\)，其中 \(A=x_0/a^2\)、\(B=y_0/b^2\)、\(C=z_0/c^2\)，且 \(x_0^2/a^2+y_0^2/b^2+z_0^2/c^2=1\)。因此距离平方为 \((Ax+By+Cz-1)^2/(A^2+B^2+C^2)\)。利用椭球关于原点的对称性，线性项积分为零，并有 \(\int_\Omega 1\,dV=4\pi abc/3\)、\(\int_\Omega x^2\,dV=4\pi abc\,a^2/15\)，以及相应的 \(y^2,z^2\) 积分。于是 \(I=\frac{4\pi abc}{A^2+B^2+C^2}\left(\frac13+\frac1{15}\left(\frac{x_0^2}{a^2}+\frac{y_0^2}{b^2}+\frac{z_0^2}{c^2}\right)\right)=\frac{8\pi abc}{5\left(\frac{x_0^2}{a^4}+\frac{y_0^2}{b^4}+\frac{z_0^2}{c^4}\right)}\)。
+
+\item[第 6 题] 由严格凹性及端点值，\(f\) 在区间内部取得正的最大值 \(M\)，且存在唯一 \(c\in(0,1)\) 使 \(f'(c)=0\)。又 \(f'\) 严格递减。由凹函数位于端点切线下方，\(M=f(c)\le c f'(0)\) 且 \(M\le(1-c)(-f'(1))\)，故 \(f'(0)>M\)、\(f'(1)<-M\)。因此对任意非零整数 \(n\)，\(M/n\in[-M,M]\subset(f'(1),f'(0))\)；由连续性和严格单调性，方程有唯一解 \(x_n\in(0,1)\)。对正整数 \(n\to\infty\)，有 \(f'(x_n)=M/n\to0=f'(c)\)。由 \(f'\) 严格递减且连续，得 \(x_n\to c\)，从而 \(f(x_n)\to f(c)=M\)。
+
+\item[第 7 题] 递推得 \(a_n=1+\sum_{k=1}^n1/k!\)，故 \(a_n\to e\)，幂级数收敛半径为 \(1\)。当 \(|x|<1\) 时，交换绝对收敛级数求和次序：\(\displaystyle\sum_{n=0}^{\infty}a_nx^n=\frac1{1-x}+\sum_{k=1}^{\infty}\frac1{k!}\sum_{n=k}^{\infty}x^n=\frac1{1-x}+\frac{e^x-1}{1-x}=\frac{e^x}{1-x}\)。在 \(x=1\) 处通项不趋于零；在 \(x=-1\) 处通项 \(a_n(-1)^n\) 也不趋于零，故两端点均发散。实数收敛域为 \((-1,1)\)，和函数为 \(e^x/(1-x)\)。
+
+\item[第 8 题] 方程可直接解得 \(z(x,y)=1-2x^2-y^2-e^x\)，故它在全平面上唯一且具有连续偏导数。其 Hessian 矩阵为 \(\operatorname{diag}(-4-e^x,-2)\)，处处负定，故至多有一个极值点。驻点条件为 \(y=0\) 及 \(e^x=-4x\)。令 \(u=-x>0\)，则 \(ue^u=1/4\)，该方程有唯一正根 \(u\)。因此唯一驻点为 \((x,y)=(-u,0)\)，是全局最大点，最大值为 \(1-2u^2-e^{-u}=1-2u^2-4u\)。当 \(|x|+|y|\to\infty\) 时函数无下界，故无最小值。
+
+\item[第 9 题] 对任意实数 \(r\)，被积函数绝对值不超过 \(e^{-x^2}\)，故积分收敛，定义域为 \(\mathbb R\)。可在积分号下求导，并分部积分得 \(\phi'(r)=-\int_0^{\infty}xe^{-x^2}\sin(xr)\,dx=-\frac r2\phi(r)\)。又 \(\phi(0)=\int_0^{\infty}e^{-x^2}\,dx=\sqrt\pi/2\)。解微分方程得 \(\displaystyle\phi(r)=\frac{\sqrt\pi}{2}e^{-r^2/4}\)，对所有 \(r\in\mathbb R\) 成立。
+\end{description}
+\end{document}

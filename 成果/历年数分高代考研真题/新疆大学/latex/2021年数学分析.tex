@@ -1,0 +1,76 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 新疆大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、计算题：
+
+1. 求极限 \(\displaystyle \lim_{x\to+\infty}\left(\frac{\pi}{2}-\arctan x\right)^{1/\ln x}\)。
+
+\item[第 2 题] （15 分）一、计算题第2题：求极限 \(\displaystyle \lim_{x\to+\infty}\frac{(\int_0^x e^{t^2}\,dt)^2}{\int_0^x e^{2t^2}\,dt}\)。
+
+\item[第 3 题] （15 分）二、求函数 \(f(x)=e^{-x^2/2}\) 的麦克劳林展开式，并求 \(f^{(98)}(0)\) 和 \(f^{(99)}(0)\)。
+
+\item[第 4 题] （15 分）三、求不定积分 \(\displaystyle \int e^x\left(\frac{1-x}{1+x^2}\right)^2\,dx\)。
+
+\item[第 5 题] （15 分）四、求函数 \(\displaystyle f(x)=\begin{cases}ax,&-\pi<x\le 0,\\ bx,&0<x<\pi,\end{cases}\quad(a\ne b,\ ab\ne0)\) 的傅里叶展开式。
+
+\item[第 6 题] （15 分）五、已知 \(z=f(x+y+z,xyz)\)，求 \(\displaystyle \frac{\partial z}{\partial x},\frac{\partial x}{\partial y},\frac{\partial y}{\partial z}\)。
+
+\item[第 7 题] （15 分）六、讨论二元函数 \(f(x,y)\) 在 \((0,0)\) 点处的连续性，其中
+\[\adjustbox{max width=\linewidth}{\(\displaystyle f(x,y)=\begin{cases}\frac{x}{(x^2+y^2)^p},&x^2+y^2\ne0\ (p>0),\\0,&x^2+y^2=0.\end{cases}\)}\]
+
+
+\item[第 8 题] （15 分）七、求曲线积分 \(\displaystyle \oint_L (x+y)^2\,dx-(x^2+y^2)\,dy\)，其中 \(L\) 是以 \(A(1,1)\text{、}B(3,2)\text{、}C(2,5)\) 为顶点的三角形，取逆时针方向。
+
+\item[第 9 题] （15 分）八、已知 \(f(x)\) 在 \((a,b)\) 上连续，且 \(f(a+0)=f(b-0)=+\infty\)，证明 \(f(x)\) 在 \((a,b)\) 上可以取到最小值。
+
+\item[第 10 题] （15 分）九、已知 \(f(x)\) 在 \([0,a]\) 上二阶可导，且 \(|f''(x)|\le M\)。若 \(f(x)\) 在 \((0,a)\) 内可取到最大值，求证：\(\displaystyle |f'(0)|+|f'(a)|\le Ma\)。
+
+\item[第 11 题] （15 分）十、已知 \(f(x)\) 是 \([a,+\infty)\) 上的单调递减且连续可微函数，且 \(\displaystyle \lim_{x\to+\infty}f(x)=0\)，求证：\(\displaystyle \int_a^{+\infty}f(x)\,dx\) 收敛等价于 \(\displaystyle \int_a^{+\infty}x f'(x)\,dx\) 收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x>0\) 时，\(\frac{\pi}{2}-\arctan x=\arctan(1/x)\sim 1/x\)，故 \(\displaystyle \frac{\ln(\frac{\pi}{2}-\arctan x)}{\ln x}\to -1\)。因此原极限为 \(e^{-1}\)。
+
+\item[第 2 题] 记 \(A(x)=\int_0^x e^{t^2}\,dt\)、\(B(x)=\int_0^x e^{2t^2}\,dt\)。由洛必达法则，原式极限等于 \(\displaystyle \lim_{x\to\infty}2A(x)e^{-x^2}\)。而 \(A(x)e^{-x^2}=A(x)/e^{x^2}\to0\)，再由洛必达法则，该比值与 \(1/(2x)\) 同趋于零。因此两问的答案分别为 \(e^{-1}\) 和 \(0\)。
+
+\item[第 3 题] \(\displaystyle e^{-x^2/2}=\sum_{k=0}^{\infty}\frac{(-1)^k}{2^k k!}x^{2k}\)。因此 \(\displaystyle f^{(98)}(0)=98!\frac{(-1)^{49}}{2^{49}49!}=-\frac{98!}{2^{49}49!}\)，而展开式中没有奇次幂项，故 \(f^{(99)}(0)=0\)。
+
+\item[第 4 题] 注意到 \(\displaystyle \frac{d}{dx}\left(\frac{e^x}{1+x^2}\right)=e^x\frac{1+x^2-2x}{(1+x^2)^2}=e^x\left(\frac{1-x}{1+x^2}\right)^2\)。故原积分为 \(\displaystyle \frac{e^x}{1+x^2}+C\)。
+
+\item[第 5 题] 采用形式 \(\displaystyle f(x)\sim \frac{A_0}{2}+\sum_{n=1}^{\infty}(A_n\cos nx+B_n\sin nx)\)。按系数公式计算得 \(\displaystyle A_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\,dx=\frac{(b-a)\pi}{2}\)，
+\[\adjustbox{max width=\linewidth}{\(\displaystyle A_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\cos nx\,dx=\frac{(a-b)(1-(-1)^n)}{\pi n^2}\text{，}\)}\]
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle B_n=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\sin nx\,dx=\frac{(-1)^{n+1}(a+b)}{n}\text{。}\)}\]
+因此
+\[\adjustbox{max width=\linewidth}{\(\displaystyle f(x)\sim \frac{(b-a)\pi}{4}+\sum_{n=1}^{\infty}\left[\frac{(a-b)(1-(-1)^n)}{\pi n^2}\cos nx+\frac{(-1)^{n+1}(a+b)}{n}\sin nx\right]\text{。}\)}\]
+在周期延拓的跳跃点，级数取左右极限的平均值。
+
+\item[第 6 题] 令 \(u=x+y+z\)、\(v=xyz\)，并记 \(f_1=\partial f/\partial u\)、\(f_2=\partial f/\partial v\)，均在 \((u,v)\) 处取值。对隐式关系求导，若 \(D=1-f_1-xyf_2\ne0\)，则 \(\displaystyle \frac{\partial z}{\partial x}=\frac{f_1+yzf_2}{D}\)，\(\displaystyle \frac{\partial z}{\partial y}=\frac{f_1+xzf_2}{D}\)。按通常把 \(x,y\) 作为独立变量的理解，\(\partial x/\partial y=0\)；但给出的关系只确定（在适当条件下）\(z\) 关于 \(x,y\) 的隐函数，不能确定 \(\partial y/\partial z\)。
+
+补充：若将 \(x\) 固定，并在 \(f\) 满足隐函数定理条件且 \(f_1+xzf_2\ne0\) 时把 \(y\) 局部看作 \(x,z\) 的函数，则对 \(z\) 求偏导得 \(1=f_1(1+\frac{\partial y}{\partial z})+f_2(xy+xz\frac{\partial y}{\partial z})\)，故 \(\displaystyle \left.\frac{\partial y}{\partial z}\right|_x=\frac{1-f_1-xyf_2}{f_1+xzf_2}=\frac{D}{f_1+xzf_2}\)。因此，前述“不能确定”应理解为：未指定保持哪个变量不变及相应非退化条件时，不能确定该偏导。
+
+\item[第 7 题] 令 \(r=\sqrt{x^2+y^2}\)。有 \(\displaystyle |f(x,y)|=\frac{|x|}{r^{2p}}\le r^{1-2p}\)。若 \(0<p<\frac12\)，右侧趋于零，故函数在原点连续。若 \(p=\frac12\)，沿 \(y=0,x>0\) 有 \(f(x,0)=x^{-0}=1\)，而沿 \(x=0\) 函数恒为零，极限不存在。若 \(p>\frac12\)，沿 \(y=0,x>0\) 有 \(f(x,0)=x^{1-2p}\to+\infty\)，也不连续。因此仅当 \(0<p<\frac12\) 时在原点连续。
+
+\item[第 8 题] 取 \(P=(x+y)^2\)、\(Q=-(x^2+y^2)\)。由格林公式，\(\displaystyle \oint_L P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dA=\iint_D(-4x-2y)\,dA\)。三角形面积为 \(7/2\)，形心为 \((2,8/3)\)，故积分等于 \(\displaystyle \frac72\left(-4\cdot2-2\cdot\frac83\right)=-\frac{140}{3}\)。
+
+\item[第 9 题] 任取 \(x_0\in(a,b)\)。由两端极限为 \(+\infty\)，存在 \(\delta>0\)，使得在 \((a,a+\delta)\) 和 \((b-\delta,b)\) 上均有 \(f(x)>f(x_0)\)。在紧区间 \([a+\delta,b-\delta]\) 上，连续函数 \(f\) 取得最小值。该最小值不大于 \(f(x_0)\)，而区间两端之外的函数值均大于 \(f(x_0)\)，所以它也是 \((a,b)\) 上的最小值。
+
+\item[第 10 题] 设最大值在 \(c\in(0,a)\) 处取得，则由费马定理 \(f'(c)=0\)。由中值定理及 \(|f''(x)|\le M\)，有 \(\displaystyle |f'(0)|=|f'(0)-f'(c)|\le Mc\)，并且 \(\displaystyle |f'(a)|=|f'(a)-f'(c)|\le M(a-c)\)。两式相加即得 \(\displaystyle |f'(0)|+|f'(a)|\le Ma\)。
+
+\item[第 11 题] 由单调递减且极限为零，\(f(x)\ge0\)、\(f'(x)\le0\)。分部积分得 \(\displaystyle \int_a^R xf'(x)\,dx=Rf(R)-af(a)-\int_a^R f(x)\,dx\)。若 \(\int_a^{\infty}f(x)\,dx\) 收敛，则对充分大的 \(x>0\)，单调性给出 \(\displaystyle xf(x)\le2\int_{x/2}^{x}f(t)\,dt\to0\)。代入分部积分式，即知 \(\int_a^{\infty}xf'(x)\,dx\) 收敛。反之，若后一个积分收敛，则其尾部因 \(x f'(x)\le0\) 而绝对可积。对充分大的 \(x>0\)，由 \(f(+\infty)=0\) 得 \(\displaystyle xf(x)=x\int_x^{\infty}(-f'(t))\,dt\le\int_x^{\infty}t(-f'(t))\,dt\to0\)。再由分部积分式可知 \(\int_a^R f(x)\,dx\) 有有限极限，因此 \(\int_a^{\infty}f(x)\,dx\) 收敛。有限的初始区间不影响上述反向积分的收敛性。
+\end{description}
+\end{document}

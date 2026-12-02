@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算极限：\(\displaystyle \lim_{x\to+\infty}x^3\left(\sqrt[3]{\frac{x^3+x}{x^6+x^5+1}}-\sin\frac1x\right)\)。
+
+\item[第 2 题] 二、设 \(\{a_n\}\) 为非负单调不增数列。证明级数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 与 \(\displaystyle\sum_{n=1}^{\infty}2^{n-1}a_{2^n}\) 同敛散。
+
+\item[第 3 题] 三、证明：\(f(x)=\sqrt{x}\ln x\) 在 \((0,+\infty)\) 上一致连续。
+
+\item[第 4 题] 四、设 \(a>0\)。证明曲面 \(x^{2/3}+y^{2/3}+z^{2/3}=a^{2/3}\) 在任意三坐标均非零的点处，切平面与三坐标轴的截距平方和为 \(a^2\)。
+
+\item[第 5 题] 五、计算三重积分 \(\displaystyle\iiint_{\Omega}|x^2+y^2-1|\,dx\,dy\,dz\)。其中 \(\Omega\) 是 \(x^2+y^2=2z\) 与 \(z=2\) 所围成的区域。
+
+\item[第 6 题] 六、计算含参量积分：\(\displaystyle\int_0^{+\infty}\frac{\cos bx-\cos ax}{x}\,dx\)。其中 \(b>a>0\) 为常数。
+
+\item[第 7 题] 七、若 \(\overline A\) 表示区域 \(A\) 的闭包，\(\overline A\) 有界，且 \(f(x)\) 在 \(\overline A\) 上连续，在 \(A\) 上可导，对于 \(\forall x\in\overline A\setminus A\) 有 \(f(x)=0\)，证明：存在 \(\theta\in A\) 使得 \(f'(\theta)=0\)。
+
+\item[第 8 题] 八、若对 \(\forall x_0\in[a,b]\)，\(\displaystyle\lim_{x\to x_0}f(x)\) 存在且有限，证明：\(f\) 在 \([a,b]\) 上至多有可数个间断点，并且在 \([a,b]\) 上黎曼可积。
+
+\item[第 9 题] 九、若函数 \(f(x)=\frac{e^x-e^{-x}}{e^{\pi}+e^{-\pi}}\)。1. 计算 \(f(x)\) 在 \([-\pi,\pi]\) 上的傅里叶级数。2. 具体记不清，是利用第（1）问级数求 \(f(\pi)\) 的值。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=1/x\)，则 \(t\to0^+\)，且根式等于 \(t\left(\frac{1+t^2}{1+t+t^6}\right)^{1/3}\)。展开得 \(\left(\frac{1+t^2}{1+t+t^6}\right)^{1/3}=1-\frac t3+\frac{5t^2}{9}+O(t^3)\)。因此括号内为 \(-\frac{t^2}{3}+\frac{13t^3}{18}+O(t^4)\)，原式为 \(-\frac1{3t}+\frac{13}{18}+O(t)\)，故极限为 \(-\infty\)。
+
+\item[第 2 题] 对每个 \(n\ge1\)，在分组 \(2^{n-1}\le k<2^n\) 中有 \(a_k\ge a_{2^n}\)，故 \(2^{n-1}a_{2^n}\le\sum_{k=2^{n-1}}^{2^n-1}a_k\)。反过来，对 \(n\ge2\)，有 \(\sum_{k=2^{n-1}}^{2^n-1}a_k\le2^{n-1}a_{2^{n-1}}=2\cdot2^{n-2}a_{2^{n-1}}\)。累加可得两级数的部分和彼此有上述常数倍控制，因而同敛散。
+
+\item[第 3 题] 将函数在 \(x=0\) 处补定义为 \(f(0)=0\)。由于 \(\lim_{x\to0^+}\sqrt{x}\ln x=0\)，它在 \([0,2]\) 上连续，故在该紧区间上一致连续。另一方面，\(f'(x)=\frac{\ln x+2}{2\sqrt{x}}\)，在 \([1,+\infty)\) 上有界（连续且趋于零），所以由中值定理，\(f\) 在该区间上满足 Lipschitz 条件。取 \(\delta\le1\)：若 \(|x-y|<\delta\) 且其中一点小于 1，则两点都在 \([0,2]\)，可用紧区间上的一致连续性；若两点都不小于 1，则用导数有界性。故 \(f\) 在 \((0,+\infty)\) 上一致连续。
+
+\item[第 4 题] 设切点为 \((u,v,w)\)。由梯度公式，切平面为
+\[
+\frac{x}{u^{1/3}}+\frac{y}{v^{1/3}}+\frac{z}{w^{1/3}}=a^{2/3}.
+\]
+交三坐标轴得截距 \(a^{2/3}u^{1/3},a^{2/3}v^{1/3},a^{2/3}w^{1/3}\)。它们的平方和为 \(a^{4/3}(u^{2/3}+v^{2/3}+w^{2/3})=a^2\)。
+
+\item[第 5 题] 用柱坐标，区域为 \(0\le r\le2\)、\(r^2/2\le z\le2\)、\(0\le\theta\le2\pi\)。因此积分为 \(2\pi\int_0^2|r^2-1|r(2-r^2/2)\,dr\)。令 \(u=r^2\)，得 \(\frac{\pi}{2}\int_0^4|u-1|(4-u)\,du=\frac{\pi}{2}\left(\frac{11}{6}+\frac92\right)=\boxed{\frac{19\pi}{6}}\)。
+
+\item[第 6 题] 在原积分中加入阻尼因子 \(e^{-sx}\)（\(s>0\)）。利用 \(\int_0^{+\infty}e^{-sx}(\cos bx-\cos ax)\,dx/x=\frac12\ln\frac{s^2+a^2}{s^2+b^2}\)，令 \(s\to0^+\)。由无穷远处的狄利克雷收敛及原点处被积函数为 \(O(x)\)，阻尼极限等于原广义积分，故积分值为 \(\boxed{\ln(a/b)}\)。
+
+\item[第 7 题] 由于 \(\overline A\) 有界且闭，故为紧集，连续函数 \(|f|\) 在其上取得最大值。若该最大值为零，则 \(f\) 在 \(A\) 上恒为零，任取 \(\theta\in A\) 即有 \(f'(\theta)=0\)。若最大值为正，取达到最大值的点 \(\theta\)。边界上 \(f=0\)，故 \(\theta\notin\overline A\setminus A\)，从而 \(\theta\in A\)。此处 \(f(\theta)\ne0\)，且 \(|f|\) 在内点取得最大值，因此 \(f\) 在 \(\theta\) 处取得局部极值。由费马定理，\(f'(\theta)=0\)。
+
+\item[第 8 题] 端点处的极限按区间内的单侧极限理解。记 \(g(x)=\lim_{t\to x}f(t)\)。函数在 \(x\) 处连续当且仅当 \(f(x)=g(x)\)。对每个正整数 \(m\)，令 \(D_m=\{x:|f(x)-g(x)|\ge1/m\}\)。每个 \(D_m\) 都是有限集：否则可取其中互异点 \(x_k\to x_*\)。由 \(f\) 在 \(x_*\) 处有极限，邻近 \(x_*\) 的函数值都趋近于同一有限值；再由 \(g(x_k)\) 是 \(f\) 在 \(x_k\) 处的极限，也可知 \(g(x_k)\) 趋近该值，于是 \(|f(x_k)-g(x_k)|\to0\)，与 \(x_k\in D_m\) 矛盾。因此间断点集 \(\bigcup_{m=1}^{\infty}D_m\) 至多可数。又因每点处极限有限，\(f\) 在该点邻域内有界；由紧致性，\(f\) 在 \([a,b]\) 上有界。其间断点集可数，故测度为零。由黎曼可积的勒贝格判别准则，\(f\) 在 \([a,b]\) 上黎曼可积。
+
+\item[第 9 题] 令 \(C=e^{\pi}+e^{-\pi}=2\cosh\pi\)，则 \(f(x)=\sinh x/\cosh\pi\)，为奇函数，故常数项及余弦系数均为零。正弦系数为 \(b_n=\frac{2}{\pi\cosh\pi}\int_0^{\pi}\sinh x\sin(nx)\,dx=\frac{2\tanh\pi}{\pi}\frac{(-1)^{n+1}n}{n^2+1}\)。因此 \(f(x)\sim\frac{2\tanh\pi}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}n}{n^2+1}\sin(nx)\)。关于第（2）问，按函数原定义，\(f(\pi)=\tanh\pi\)。但在 \(x=\pi\) 代入第（1）问的傅里叶级数，级数值为零；这是因为傅里叶级数在端点收敛到周期延拓左右极限的平均值 \((f(\pi^-)+f(-\pi^+))/2=0\)，并不等于原定义的端点值。故若第（2）问是要求由该级数求端点处的傅里叶和，答案为 \(0\)；若问函数原定义的 \(f(\pi)\)，答案为 \(\tanh\pi\)。
+\end{description}
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2020 · 高等代数}
+\end{center}
+\noindent\textit{确认缺题或缺文（第二题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算行列式：\[\begin{vmatrix}a+1&a&a&\cdots&a\\a&a+\frac12&a&\cdots&a\\a&a&a+\frac13&\cdots&a\\\vdots&\vdots&\vdots&&\vdots\\a&a&a&\cdots&a+\frac1{2020}\end{vmatrix}.\]
+
+\item[第 3 题] （卷面第三题）已知 \(A=\begin{pmatrix}0&0&\cdots&0&-a_n\\1&0&\cdots&0&-a_{n-1}\\0&1&\cdots&0&-a_{n-2}\\\vdots&\vdots&\ddots&\vdots&\vdots\\0&0&\cdots&1&-a_1\end{pmatrix}\)。（1）求 \(A\) 的特征多项式；（2）证明：\(A\) 的最小多项式与 \(A\) 的特征多项式相同。
+
+\item[第 4 题] （卷面第四题）已知复矩阵 \(A\) 有 \(n\) 个特征值 \(\lambda_1,\lambda_2,\ldots,\lambda_n\)，且 \(\lambda_1,\lambda_2,\ldots,\lambda_n\) 两两互异。证明：复矩阵 \(B\) 的特征值也为 \(\lambda_1,\lambda_2,\ldots,\lambda_n\) 的充分必要条件为存在矩阵 \(P,Q\)，使得 \(A=PQ,\ B=QP\)。
+
+\item[第 5 题] （卷面第五题）已知矩阵 \(A,B\) 均为可逆矩阵，证明：\(A'A=B'B\) 的充分必要条件为存在正交矩阵 \(C\)，使得 \(A=CB\)。
+
+\item[第 6 题] （卷面第六题）已知 \(A\) 为 \(n\) 级实对称矩阵，\(x\) 为 \(n\) 维实列向量，\(A\) 的正、负惯性指数分别为 \(p\) 和 \(q\)。已知 \(f(x)=\left|\begin{array}{cc}A&x\\x'&0\end{array}\right|\)。（1）证明：\(f(x)=-x'A^*x\)；（2）求 \(f(x)\) 的正负惯性指数。
+
+\item[第 7 题] （卷面第七题）已知 \(F^{n\times n}\) 为域 \(F\) 上 \(n\) 级矩阵所组成的线性空间，且对特定矩阵 \(A\)，\(X\in F^{n\times n}\) 有线性变换 \(\mathcal A(X)=A'XA\)。证明：\(\mathcal A\) 为零变换的充要条件为 \(A\) 为零矩阵。
+
+\item[第 8 题] （卷面第八题）\(A,B\) 为 \(n\) 阶实矩阵，且有 \(AB=BA\)。（1）证明：\(\operatorname{rank}(AB)\ge\operatorname{rank}(A)+\operatorname{rank}(B)-n\)；（2）证明：存在矩阵 \(C\) 和 \(D\) 使得 \(AC+BD=E\)，证明：\(\operatorname{rank}(AB)=\operatorname{rank}(A)+\operatorname{rank}(B)-n\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(D=\operatorname{diag}(1,\frac12,\ldots,\frac1{2020})\)，\(\mathbf e=(1,\ldots,1)^T\)。由行列式引理，原行列式为 \(\det(D+a\mathbf e\mathbf e^T)=\det D\,(1+a\mathbf e^TD^{-1}\mathbf e)\)。因此结果为 \[\frac{1+a\sum_{k=1}^{2020}k}{2020!}=\frac{1+2041210a}{2020!}.\]
+
+\item[第 3 题] 令 \(p(t)=t^n+a_1t^{n-1}+\cdots+a_n\)。有 \(Ae_j=e_{j+1}\)（\(1\le j<n\)），且 \(Ae_n=-a_ne_1-a_{n-1}e_2-\cdots-a_1e_n\)。因此 \(e_1,Ae_1,\ldots,A^{n-1}e_1\) 是一组基，且 \(p(A)e_1=0\)。由于 \(p(A)\) 与 \(A\) 可交换，\(p(A)A^ke_1=0\) 对 \(0\le k<n\) 成立，故 \(p(A)=0\)。任何次数小于 \(n\) 的非零多项式都不可能湮灭 \(e_1\)，因为 \(e_1,Ae_1,\ldots,A^{n-1}e_1\) 线性无关。因此最小多项式为 \(p(t)\)。特征多项式被最小多项式整除，且二者均为首一的 \(n\) 次多项式，故特征多项式也为 \(p(t)\)，并与最小多项式相同。
+
+\item[第 4 题] 若 \(A=PQ\)、\(B=QP\)，由行列式恒等式 \(\det(tI-PQ)=\det(tI-QP)\)，知 \(A,B\) 的特征多项式相同，故特征值相同。反之，若 \(B\) 的特征值也恰为这些互异的 \(\lambda_i\)，则 \(A,B\) 都可对角化，且都相似于 \(\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)。于是存在可逆矩阵 \(S\) 使 \(B=S^{-1}AS\)。取 \(P=S\)、\(Q=S^{-1}A\)，便有 \(PQ=A\)、\(QP=B\)。
+
+\item[第 5 题] 若 \(A=CB\) 且 \(C^TC=I\)，则 \(A^TA=B^TC^TCB=B^TB\)。反之，若 \(A^TA=B^TB\)，令 \(C=AB^{-1}\)，则 \(A=CB\)，并且 \(C^TC=B^{-T}A^TAB^{-1}=B^{-T}B^TBB^{-1}=I\)，所以 \(C\) 是正交矩阵。
+
+\item[第 6 题] （1）当 \(A\) 可逆时，由分块行列式公式，\[f(x)=-\det(A)x'A^{-1}x=-x'A^*x.\]由于可逆实对称矩阵在实对称矩阵中稠密，而等式两边均连续，故等式对任意实对称矩阵 \(A\) 成立。
+
+（2）令 \(r=n-p-q\)。由实对称矩阵的正交对角化，存在正交矩阵 \(Q\)，使 \(Q'AQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，其中正、负及零特征值分别有 \(p,q,r\) 个。对应地，\(Q'A^*Q\) 为对角矩阵，其第 \(i\) 个对角元为 \(\prod_{j\ne i}\lambda_j\)。故 \(f\) 的正、负惯性指数如下：
+若 \(r=0\)，则 \(q\) 为偶数时为 \((q,p)\)，\(q\) 为奇数时为 \((p,q)\)。
+若 \(r=1\)，则只有对应零特征值位置的伴随矩阵对角元非零；\(q\) 为偶数时正、负惯性指数为 \((0,1)\)，\(q\) 为奇数时为 \((1,0)\)。
+若 \(r\ge2\)，则 \(A^*=0\)，正、负惯性指数均为 \(0\)。
+
+\item[第 7 题] 若 \(A=0\)，显然 \(\mathcal A(X)=0\) 对所有 \(X\) 成立。反之，若 \(A\ne0\)，取 \(A\) 的一个非零列 \(u\)，选取 \(u_r\ne0,u_s\ne0\)，并令 \(X\) 的第 \((r,s)\) 个元素为 \(1\)，其余元素为 \(0\)。设 \(u=Ae_j\)，则 \((A^TXA)_{jj}=u^TXu=u_ru_s\ne0\)。故 \(\mathcal A\) 不是零变换。
+
+\item[第 8 题] （1）将 \(A\) 限制在 \(\operatorname{im}B\) 上，则其像为 \(\operatorname{im}(AB)\)，其核为 \(\ker A\cap\operatorname{im}B\)。因此 \(\operatorname{rank}(AB)=\operatorname{rank}(B)-\dim(\ker A\cap\operatorname{im}B)\ge\operatorname{rank}(B)-(n-\operatorname{rank}(A))\)。（2）由 \(AC+BD=E\) 得 \(\operatorname{im}A+\operatorname{im}B=\mathbb R^n\)。因 \(AB=BA\)，映射 \(A\) 在商空间 \(\mathbb R^n/\operatorname{im}B\) 上诱导出线性映射。上述像空间等式表明该诱导映射满射；商空间有限维，故它也是单射。因此若 \(x\in\ker A\)，则 \(x\in\operatorname{im}B\)，即 \(\ker A\subseteq\operatorname{im}B\)。于是 \(\ker(A|_{\operatorname{im}B})=\ker A\)，由秩-零度定理，\(\operatorname{rank}(AB)=\operatorname{rank}(B)-\dim\ker A=\operatorname{rank}(A)+\operatorname{rank}(B)-n\)。
+\end{description}
+\end{document}

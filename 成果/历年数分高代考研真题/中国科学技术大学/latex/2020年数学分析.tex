@@ -1,0 +1,91 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国科学技术大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （40 分）一（40分）计算题。1.（10分）求极限 \(\displaystyle \lim_{x\to0}\frac{(1+x^2)^{3/2}-\cos x}{\sin(x^2)}\)。2.（10分）设 \(f(x)\) 连续，已知 \(f(0)\ne0\)，计算 \(\displaystyle \lim_{x\to0}\frac{\int_0^x f(t)(x-t)\,dt}{x\int_0^x f(2x-2t)\,dt}\)。3.（10分）已知 \(z=f(x^2-2y,g(xy))\)，且 \(f\) 二阶连续可微，\(g\) 二阶可微，求 \(\displaystyle\frac{\partial^2z}{\partial x\partial y}\)。4.（10分）求积分 \(\displaystyle\iiint_V\bigl(\sqrt{x^2+y^2+z^2}+x^5+y^2\sin y\bigr)\,dV\)，其中 \(V\) 为 \(x^2+y^2+z^2=2z\) 所围成的区域。
+
+\item[第 2 题] （15 分）二（15分）计算曲面积分 \(\displaystyle\iint_S\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(4x^2+2y^2+z^2)^{3/2}}\)，其中 \(S\) 是曲面 \(x^2+y^2+z^2=1\)，取外侧。
+
+\item[第 3 题] （15 分）三（15分）已知 \(f(x)\) 是 \((0,+\infty)\) 上的连续函数，满足 \(x=f(x)^{f(x)}\)，求证：1. \(f(x)\) 单调递增；2. \(\displaystyle\lim_{x\to+\infty}f(x)=+\infty\)；3. \(\displaystyle\lim_{x\to+\infty}\frac{f(x)}{\ln x}=1\)。
+
+\item[第 4 题] （15 分）四（15分）证明：\(\displaystyle\sum_{n=0}^{\infty}\frac{\cos((2n+1)\pi x)}{(2n+1)^2}=\frac{\pi^2}{8}-\frac{\pi^2}{4}|x|\)，\(|x|\le1\)。并且计算 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}\) 和 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^4}\)。
+
+\item[第 5 题] （15 分）五（15分）讨论积分 \(\displaystyle\int_0^{+\infty}\frac{\sin x}{x^u}\,dx\) 的绝对收敛性与条件收敛性。
+
+\item[第 6 题] （15 分）六（15分）设 \(f(x)\) 在 \([0,1]\) 上连续，并且满足对任意的 \(x\in[0,1]\)，\(\displaystyle\int_x^1 f(t)\,dt\ge\frac{1-x^2}{2}\)，证明：\(\displaystyle\int_0^1 f^2(t)\,dt\ge\frac13\)。
+
+\item[第 7 题] （15 分）七（15分）1. 设 \(f\in C^{n+1}([-1,1])\)，证明：\(\displaystyle f(x)=\sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k+\frac1{n!}\int_0^x(x-t)^n f^{(n+1)}(t)\,dt\)，其中 \(n\) 是正整数。2. 设 \(f\in C^\infty([-1,1])\)。若 \(f^{(n)}(x)\ge0\) 对所有的 \(n\in\mathbb N\)、\(x\in[-1,1]\) 都成立，证明：\(f(x)\) 在 \([-1,1]\) 上可以展成幂级数。
+
+\item[第 8 题] （15 分）八（15分）设 \(f_n(x)\) 在 \([a,b]\) 上可微，且存在 \(M>0\)，使得对所有的 \(x\in[a,b]\) 及所有的 \(n\) 都有 \(|f'_n(x)|\le M\)。若 \(f_n(x)\) 在 \([a,b]\) 上收敛到 \(f(x)\)，证明：\(f_n(x)\) 在 \([a,b]\) 上一致收敛到 \(f(x)\)。
+
+\item[第 9 题] （10 分）九（10分）设 \(g(x)\) 在 \([0,1]\) 上单调递增，证明：\(\displaystyle\lim_{y\to+\infty}\int_0^1g(x)\frac{\sin(xy)}x\,dx=\frac\pi2g(0^+)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 展开得 \((1+x^2)^{3/2}=1+\tfrac32x^2+O(x^4)\)，\(\cos x=1-\tfrac12x^2+O(x^4)\)，且 \(\sin(x^2)\sim x^2\)，故极限为 \(2\)。
+
+2. 由 \(f\) 在 0 连续，分子为 \(f(0)\int_0^x(x-t)\,dt+o(x^2)=\tfrac12f(0)x^2+o(x^2)\)。内层积分为 \(xf(0)+o(|x|)\)，故分母为 \(f(0)x^2+o(x^2)\)，极限为 \(\tfrac12\)。
+
+3. 令 \(u=x^2-2y\)、\(v=g(xy)\)。链式法则给出
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle z_{xy}=-4x f_{11}(u,v)+2(x^2-y)g'(xy)f_{12}(u,v)+(g'(xy)+xyg''(xy))f_2(u,v)+xy(g'(xy))^2f_{22}(u,v),\)}\]
+
+其中 \(f_i,f_{ij}\) 表示对第 \(i,j\) 个自变量求偏导。
+
+4. 区域是球心 \((0,0,1)\)、半径 1 的球。由关于 \(x\) 和 \(y\) 的对称性，\(x^5\) 与 \(y^2\sin y\) 的积分均为 0。以原点为球心作球坐标，区域对应 \(0\le\theta\le\pi/2\)、\(0\le r\le2\cos\theta\)，于是
+\[
+\iiint_V\sqrt{x^2+y^2+z^2}\,dV=\int_0^{2\pi}\int_0^{\pi/2}\int_0^{2\cos\theta}r^3\sin\theta\,dr\,d\theta\,d\varphi=\frac{8\pi}{5}.
+\]
+
+\item[第 2 题] 这是向量场 \(\mathbf F=(x,y,z)/(4x^2+2y^2+z^2)^{3/2}\) 穿过单位球面的通量。单位球面外法向量为 \((x,y,z)\)，故通量化为
+\[
+\iint_{S^2}\frac{dS}{(4x^2+2y^2+z^2)^{3/2}}.
+\]
+对正定矩阵 \(A\)，有 \(\int_{S^2}(u^TAu)^{-3/2}\,dS=4\pi/\sqrt{\det A}\)。取 \(A=\operatorname{diag}(4,2,1)\)，积分值为 \(4\pi/\sqrt8=\boxed{\pi/\sqrt2}\)。
+
+\item[第 3 题] 按通常实数幂的定义须有 \(f(x)>0\)。函数 \(t^t\) 在 \(t>0\) 上的最小值为 \(e^{-1/e}\)：取对数后求导，\((t\ln t)'=\ln t+1\)，极小点为 \(t=e^{-1}\)。因此等式右侧恒不小于 \(e^{-1/e}\)，不可能等于任意小的正数 \(x\)。题设所称的函数不存在，故三个结论无法作为非空泛命题证明；若仅按逻辑蕴含理解，则均为真空成立。
+
+\item[第 4 题] 在 \([-1,1]\) 上对 \(|x|\) 作周期为 2 的傅里叶展开。其常数项为 \(1/2\)，余弦系数为奇数阶 \(-4/(n^2\pi^2)\)、偶数阶 0，故
+\[
+|x|=\frac12-\frac4{\pi^2}\sum_{n=0}^{\infty}\frac{\cos((2n+1)\pi x)}{(2n+1)^2},
+\]
+即得题设恒等式。在 \(x=0\) 处，奇数项平方倒数之和为 \(\pi^2/8\)，而其占全部平方倒数和的比例为 \(1-2^{-2}=3/4\)，故 \(\sum_{n\ge1}n^{-2}=\pi^2/6\)。再由 Parseval 等式，\(\int_{-1}^1x^2\,dx=1/2+\sum_{n\ge1}a_n^2\)，其中奇数阶 \(a_n=-4/(n^2\pi^2)\)，从而奇数项四次倒数之和为 \(\pi^4/96\)。它占全部四次倒数和的比例为 \(1-2^{-4}=15/16\)，所以 \(\sum_{n\ge1}n^{-4}=\pi^4/90\)。
+
+\item[第 5 题] 在 0 附近，\(\sin x/x^u\sim x^{1-u}\)，故局部可积当且仅当 \(u<2\)；绝对值在无穷远处可积当且仅当 \(u>1\)。因此绝对收敛当且仅当 \(1<u<2\)。当 \(u>0\) 时，\(x^{-u}\) 单调趋于 0，由狄利克雷判别法，积分在无穷远处收敛；结合 0 附近条件，且绝对收敛不成立的情形，条件收敛当且仅当 \(0<u\le1\)。其余情形发散：\(u\le0\) 时无穷远处不收敛，\(u\ge2\) 时 0 附近发散。
+
+\item[第 6 题] 令 \(h(x)=\int_x^1(f(t)-t)\,dt\)，则题设给出 \(h(x)\ge0\)，且 \(h(1)=0\)、\(h'(x)=-(f(x)-x)\)。分部积分得
+\[
+\int_0^1 t(f(t)-t)\,dt=-\int_0^1t h'(t)\,dt=\int_0^1h(t)\,dt\ge0.
+\]
+因此
+\[
+\int_0^1f^2(t)\,dt=\int_0^1t^2\,dt+2\int_0^1t(f(t)-t)\,dt+\int_0^1(f(t)-t)^2\,dt\ge\frac13.
+\]
+
+\item[第 7 题] 1. 反复应用微积分基本定理（或 Taylor 积分余项公式）即得所写恒等式，且对负的 \(x\) 积分按有向积分理解。
+
+2. 记 \(a_k=f^{(k)}(0)/k!\)。对 \(k\ge1\)，有 \(a_k\ge0\)。由 Taylor 积分余项公式，对 \(0<r\le1\)，余项非负，故 \(\sum_{k=1}^N a_kr^k\le f(r)-f(0)\)。固定 \(0\le x<1\)，取 \(x<r\le1\)。余项核满足 \((x-t)^N\le(x/r)^N(r-t)^N\)（\(0\le t\le x\)），于是 \(0\le R_N(x)\le(x/r)^N R_N(r)\le(x/r)^N(f(r)-f(0))\to0\)。所以 \(f(x)=\sum_{k=0}^{\infty}a_kx^k\) 对 \(0\le x<1\) 成立。
+若 \(-1<x<0\)，由 \(f^{(N+1)}\) 在 \([-1,0]\) 上不大于 \(f^{(N+1)}(0)\)，Taylor 余项的绝对值不超过 \(a_{N+1}|x|^{N+1}\)。对任取的 \(|x|<r<1\)，上面的系数估计给出 \(a_{N+1}r^{N+1}\le f(r)-f(0)\)，故余项趋于 0，展开对负的内点也成立。令 \(r\uparrow1\)，由系数非负及 \(f\) 连续可得 \(\sum_{k=1}^{\infty}a_k=f(1)-f(0)<\infty\)；因此级数在 \([-1,1]\) 上绝对一致收敛，并由连续性将展开延伸到两端点。
+
+\item[第 8 题] 由中值定理有 \(|f_n(x)-f_n(y)|\le M|x-y|\)；令 \(n\to\infty\)，得极限函数 \(f\) 也满足同一 Lipschitz 估计。给定 \(\varepsilon>0\)，在目标紧区间取有限的 \(\delta\)-网，其中 \(2M\delta<2\varepsilon/3\)。各网点处由逐点收敛，充分大的 \(n\) 使误差均小于 \(\varepsilon/3\)。任取区间内的 \(x\)，选距其小于 \(\delta\) 的网点，利用两项 Lipschitz 估计即得 \(|f_n(x)-f(x)|<\varepsilon\)。故在该目标区间上一致收敛。
+
+\item[第 9 题] 令 \(L=g(0^+)\)、\(h(x)=g(x)-L\)，则在 \((0,1]\) 上 \(h\) 单调递增、非负，且 \(h(0^+)=0\)。设 \(A_y(x)=\int_0^x\sin(yt)/t\,dt=\int_0^{xy}\sin u/u\,du\)。函数 \(A_y\) 一致有界，且对每个 \(x>0\)，\(A_y(x)\to\pi/2\)。常数部分的积分趋于 \(L\pi/2\)。对余项作 Stieltjes 分部积分：
+\[
+\int_0^1h(x)\,dA_y(x)=h(1)A_y(1)-\int_{(0,1]}A_y(x)\,dh(x).
+\]
+测度 \(dh\) 有限，且总质量为 \(h(1)\)。由有界收敛定理，右侧趋于 \(h(1)\pi/2-h(1)\pi/2=0\)。故所求极限为 \(\pi g(0^+)/2\)。
+\end{description}
+\end{document}

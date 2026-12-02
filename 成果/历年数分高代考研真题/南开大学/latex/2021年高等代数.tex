@@ -1,0 +1,64 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（20分）计算行列式 \(\begin{vmatrix}a&-a&-1&0\\a&-a&0&-1\\1&0&a&-a\\0&1&a&-a\end{vmatrix}\)。
+
+\item[第 2 题] （20 分）（20分）设 \(A\) 为 \(n\) 阶方阵，其中 \(n\ge 3\)，且 \(A\) 的第 \(i\) 行第 \(j\) 列元素为 \((i-j)^2\)，求 \(A\) 的秩。
+
+\item[第 3 题] （20 分）（20分）设 \(A\) 为 \(3\) 阶实对称矩阵，其特征值为 \(-1,1\)（\(1\) 为二重特征值），且 \(\alpha_1=(-1,2,2)^T\)、\(\alpha_2=(1,1,4)^T\) 是属于特征值 \(1\) 的特征向量。
+
+（1）求 \(A\) 的属于特征值 \(-1\) 的特征向量；
+
+（2）求矩阵 \(A\)。
+
+\item[第 4 题] （10 分）（10分）设 \(A,B\) 为 \(n\) 阶实可逆方阵，且 \(A+B\) 也可逆，如果 \((A+B)^{-1}=A^{-1}+B^{-1}\)，证明 \(|A|=|B|\)。
+
+\item[第 5 题] （20 分）（20分）在 \(\mathbb R^4\) 中，线性方程组 \(\begin{cases}x_1-7x_3-8x_4=0,\\x_2+5x_3+6x_4=0\end{cases}\) 与 \(\begin{cases}x_1+2x_2+3x_3=0,\\x_4=0\end{cases}\) 的解空间分别为 \(V,W\)。
+
+（1）证明 \(V+W\) 是 \(3\) 维线性子空间；
+
+（2）求线性函数 \(l\)，使得 \(V+W=\{X\in\mathbb R^4\mid l(X)=0\}\)。
+
+\item[第 6 题] （20 分）（20分）给定 \(A\in\mathbb C^{m\times m},\ B\in\mathbb C^{n\times n}\)，在线性空间 \(V=\mathbb C^{m\times n}\) 上定义线性变换 \(\varphi\) 满足 \(\varphi(X)=AX-XB,\ X\in V\)。如果 \(A,B\) 没有公共的特征值，证明 \(\varphi\) 是可逆的。
+
+\item[第 7 题] （15 分）（15分）在实线性空间 \(V=\mathbb R^{n\times n}\) 上定义二次型 \(q(A)=\operatorname{tr}(A^2),\ A\in V\)。试计算 \(q\) 的正惯性指数和负惯性指数。
+
+\item[第 8 题] （15 分）（15分）设 \(\tau\) 是数域 \(P\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，\(U,W\) 分别为 \(\tau^n\) 的值域与核，证明 \(V=U\oplus W\)。
+
+\item[第 9 题] （10 分）（10分）如果 \(n\) 阶方阵 \(A_1,A_2,\ldots,A_m\) 满足 \(A_i^2\ne O\ (i=1,2,\ldots,m)\)，且当 \(i\ne j\) 时，\(A_iA_j=O\)，证明 \(m\le n\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(P=a\begin{pmatrix}1&-1\\1&-1\end{pmatrix}\)，则题中矩阵为 \(\begin{pmatrix}P&-I_2\\I_2&P\end{pmatrix}\)，且 \(P^2=0\)。由分块行列式公式，\(\det\begin{pmatrix}P&-I_2\\I_2&P\end{pmatrix}=\det(I_2+P^2)=1\)。
+
+\item[第 2 题] 令 \(u_0=(1,\ldots,1)^T\)、\(u_1=(1,2,\ldots,n)^T\)、\(u_2=(1^2,2^2,\ldots,n^2)^T\)，则 \(A=u_2u_0^T+u_0u_2^T-2u_1u_1^T\)，故 \(\operatorname{rank}A\le 3\)。其左上角 \(3\times3\) 子式为 \(\begin{vmatrix}0&1&4\\1&0&1\\4&1&0\end{vmatrix}=8\ne0\)，故 \(\operatorname{rank}A\ge3\)。因此 \(\operatorname{rank}A=3\)。
+
+\item[第 3 题] 属于特征值 \(1\) 的两个向量线性无关，故其张成的平面就是特征值 \(1\) 的特征子空间。取该平面的法向量 \(v=\alpha_1\times\alpha_2=(2,2,-1)^T\)，则 \(v\) 是属于特征值 \(-1\) 的特征向量。又 \(v^Tv=9\)，对称矩阵 \(A\) 在 \(v\) 方向取特征值 \(-1\)，在其正交补上取特征值 \(1\)，因此 \(A=I-\frac{2}{v^Tv}vv^T=\begin{pmatrix}\frac19&-\frac89&\frac49\\-\frac89&\frac19&\frac49\\\frac49&\frac49&\frac79\end{pmatrix}\)。
+
+\item[第 4 题] 两边左乘 \(A+B\)，得 \(2I+AB^{-1}+BA^{-1}=I\)。令 \(C=AB^{-1}\)，则 \(C^{-1}=BA^{-1}\)，所以 \(C+C^{-1}=-I\)，从而 \(C^2+C+I=0\)。因此 \(C\) 的复特征值均为方程 \(z^2+z+1=0\) 的根，即两个非实三次单位根。由于 \(C\) 为实矩阵，这两种共轭特征值成对出现，每对乘积为 \(1\)，故 \(\det C=1\)。于是 \(|A|/|B|=\det(AB^{-1})=1\)，即 \(|A|=|B|\)。
+
+\item[第 5 题] 两个方程组各有两个线性无关的约束，故 \(\dim V=\dim W=2\)。解 \(V\cap W\)：由 \(x_4=0\) 及 \(V\) 的方程得 \(x_1=7x_3,\ x_2=-5x_3\)，且满足 \(W\) 的方程，故 \(V\cap W=\operatorname{span}\{(7,-5,1,0)^T\}\)，维数为 \(1\)。因此 \(\dim(V+W)=2+2-1=3\)。令 \(l(X)=x_1+2x_2+3x_3+4x_4\)。在 \(V\) 上，\(l=(x_1-7x_3-8x_4)+2(x_2+5x_3+6x_4)=0\)；在 \(W\) 上，\(l=(x_1+2x_2+3x_3)+4x_4=0\)。所以 \(V+W\subseteq\ker l\)。因 \(l\ne0\)，\(\dim\ker l=3\)，结合 \(\dim(V+W)=3\)，得 \(V+W=\ker l\)。
+
+\item[第 6 题] 设 \(p_A,p_B\) 分别为 \(A,B\) 的特征多项式。没有公共特征值意味着 \(p_A,p_B\) 互素，故存在多项式 \(u,v\) 使 \(up_A+vp_B=1\)。若 \(\varphi(X)=0\)，则 \(AX=XB\)，从而对任意多项式 \(p\) 有 \(p(A)X=Xp(B)\)。取 \(p=p_A\)，由 Cayley–Hamilton 定理得 \(0=Xp_A(B)\)。将互素关系在 \(B\) 处代入，得 \(u(B)p_A(B)=I\)，所以 \(p_A(B)\) 可逆，进而 \(X=0\)。因此 \(\varphi\) 单射。其定义域和值域均为有限维空间 \(\mathbb C^{m\times n}\)，故 \(\varphi\) 可逆。
+
+\item[第 7 题] 设 \(A=(a_{ij})\)，则 \(q(A)=\sum_i a_{ii}^2+2\sum_{i<j}a_{ij}a_{ji}\)。对每个 \(i<j\)，作可逆变量替换 \(u_{ij}=(a_{ij}+a_{ji})/\sqrt2\)、\(v_{ij}=(a_{ij}-a_{ji})/\sqrt2\)，则 \(2a_{ij}a_{ji}=u_{ij}^2-v_{ij}^2\)。因此每个对角变量贡献一个正平方，每对非对角变量贡献一个正平方和一个负平方。正惯性指数为 \(n+\binom n2=\frac{n(n+1)}2\)，负惯性指数为 \(\binom n2=\frac{n(n-1)}2\)。
+
+\item[第 8 题] 幂零核序列 \(\ker\tau^k\) 单调递增，维数至多为 \(n\)，故至迟在某一步稳定；一旦 \(\ker\tau^k=\ker\tau^{k+1}\)，此后各步均相等。因此 \(\ker\tau^n=\ker\tau^{2n}\)。若 \(x\in\operatorname{im}\tau^n\cap\ker\tau^n\)，写作 \(x=\tau^ny\)，则 \(\tau^{2n}y=0\)，由上述稳定性得 \(\tau^ny=0\)，所以 \(x=0\)。故两子空间交为零。又由秩-零化度定理，\(\dim\operatorname{im}\tau^n+\dim\ker\tau^n=n\)，于是 \(V=U\oplus W\)。
+
+\item[第 9 题] 对每个 \(i\)，取向量 \(x_i\) 使 \(A_i^2x_i\ne0\)，令 \(v_i=A_ix_i\)。若 \(\sum_{i=1}^m c_iv_i=0\)，对任意 \(k\) 左乘 \(A_k\)，利用 \(A_kA_i=O\ (i\ne k)\)，得到 \(c_kA_k^2x_k=0\)，故 \(c_k=0\)。因此 \(v_1,\ldots,v_m\) 线性无关，是 \(n\) 维空间中的线性无关向量组，故 \(m\le n\)。
+\end{description}
+\end{document}

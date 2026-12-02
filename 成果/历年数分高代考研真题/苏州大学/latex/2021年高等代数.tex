@@ -1,0 +1,48 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 苏州大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （25 分）1.（25 分）设 \(A\) 是 \(n\) 阶方阵，\(E\) 是 \(n\) 阶单位矩阵，证明 \(A^2=A\) 的充要条件是 \(r(A)+r(A-E)=n\)。
+
+\item[第 2 题] （20 分）2.（20 分）设 \(V=\mathbb{C}[x]_n\)（\(n>1\)）为所有次数小于 \(n\) 的复系数多项式及零多项式生成的线性空间，考虑 \(V\) 上的线性变换 \(\sigma:V\to V\)，\(f(x)\mapsto f'(x)\)，其中 \(f'(x)\) 为 \(f(x)\) 的形式导数。证明：不存在 \(V\) 的一组基，使得 \(\sigma\) 在这组基下的矩阵为对角矩阵。
+
+\item[第 3 题] （20 分）3.（20 分）设 \(V\) 为实数域上的 \(n\) 维线性空间，\(\sigma\) 是 \(V\) 上的线性变换，满足 \(\operatorname{Ker}\sigma=\operatorname{Ker}\sigma^2\)，证明 \(V=\operatorname{Ker}\sigma\oplus\sigma(V)\)。其中 \(\operatorname{Ker}\sigma\)、\(\sigma(V)\) 分别表示线性变换 \(\sigma\) 的核与值域。
+
+\item[第 4 题] （20 分）4.（20 分）设 \(A,B\) 为 \(n\) 阶实对称矩阵，证明：存在正交矩阵 \(P\)，使得 \(P^TAP\text{、}P^TBP\) 同时为对角矩阵的充要条件是 \(AB=BA\)，其中 \(P^T\) 表示 \(P\) 的转置矩阵。
+
+\item[第 5 题] （20 分）5.（20 分）解答如下问题：（1）证明：两个 3 阶复方阵相似当且仅当它们的特征多项式和最小多项式对应相等；（2）上述结论对于更高阶的方阵是否成立？若成立，给出证明，否则给出反例。
+
+\item[第 6 题] （20 分）6.（20 分）设 \(W\) 是由一些 \(n\) 阶复方阵组成的复数域上的线性空间，且 \(W\) 中任意非零元均可逆，证明 \(W\) 的维数小于等于 1。
+
+\item[第 7 题] （25 分）7.（25 分）设 \(n\) 阶复方阵 \(A,B\) 满足 \(AB-BA=A\)，证明：（1）\(A^kB-BA^k=kA^k\) 对任意正整数 \(k\) 都成立；（2）\(A\) 是幂零矩阵，即存在正整数 \(m\)，使得 \(A^m=O\)；（3）\(A,B\) 有公共的特征向量。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若 \(A^2=A\)，则 \(\ker(A-E)=\operatorname{Im}A\)：若 \(Ax=x\)，则 \(x\in\operatorname{Im}A\)；若 \(x=Ay\)，则 \(Ax=A^2y=Ay=x\)。故 \(r(A-E)=n-\dim\ker(A-E)=n-r(A)\)。反之，设 \(r(A)+r(A-E)=n\)。令 \(U=\operatorname{Im}A\)、\(W=\operatorname{Im}(A-E)\)。由 \(E=A-(A-E)\) 得 \(U+W=\mathbb{F}^n\)，而 \(\dim U+\dim W=n\)，故 \(U\cap W=\{0\}\)。又 \(A\) 与 \(A-E\) 可交换，因此 \(A(A-E)\) 的像同时包含于 \(U\) 和 \(W\)，只能为零。于是 \(A^2-A=0\)，即 \(A^2=A\)。
+
+\item[第 2 题] \(\sigma^n=0\)，因为次数小于 \(n\) 的多项式经 \(n\) 次求导后为零；但 \(\sigma(x)=1\ne0\)，所以 \(\sigma\ne0\)。若 \(\sigma\) 在某组基下的矩阵为对角矩阵，则该对角矩阵也满足其 \(n\) 次幂为零，因而所有对角元均为零，即该矩阵为零。这将推出 \(\sigma=0\)，矛盾。因此不存在这样的基。
+
+\item[第 3 题] 若 \(y\in\operatorname{Ker}\sigma\cap\sigma(V)\)，则存在 \(x\in V\) 使 \(y=\sigma x\)，且 \(\sigma y=0\)，所以 \(\sigma^2x=0\)。由 \(\operatorname{Ker}\sigma^2=\operatorname{Ker}\sigma\) 得 \(\sigma x=0\)，故 \(y=0\)。因此两子空间交为零。又由秩-零度定理，\(\dim\operatorname{Ker}\sigma+\dim\sigma(V)=n=\dim V\)。故 \(V=\operatorname{Ker}\sigma\oplus\sigma(V)\)。
+
+\item[第 4 题] 必要性：若 \(P^TAP\) 与 \(P^TBP\) 均为对角矩阵，则它们可交换。由于 \(P^{-1}=P^T\)，有 \((P^TAP)(P^TBP)=P^TABP\)，反向乘积为 \(P^TBAP\)，故 \(AB=BA\)。充分性：设 \(AB=BA\)。由实对称矩阵的谱定理，\(\mathbb{R}^n\) 是 \(A\) 的互相正交的特征子空间之和。若 \(Ax=\lambda x\)，则 \(A(Bx)=B(Ax)=\lambda Bx\)，故每个 \(A\) 的特征子空间在 \(B\) 作用下不变。\(B\) 在每个这样的子空间上的限制仍为对称变换，故可在其中选取一组正交规范的 \(B\) 的特征向量。合并这些基，得到 \(A,B\) 的共同正交规范特征基；以该基为列构成正交矩阵 \(P\)，则 \(P^TAP\) 与 \(P^TBP\) 同时为对角矩阵。
+
+\item[第 5 题] （1）在复数域上，矩阵相似当且仅当其 Jordan 标准形相同。对每个特征值 \(\lambda\)，特征多项式给出其 Jordan 块大小之和（代数重数），而最小多项式中 \((x-\lambda)\) 的指数给出对应最大 Jordan 块的大小。对 3 阶矩阵，代数重数为 1、2、3 时，给定最大块大小后，块大小分拆分别唯一：重数 1 只有 \(1\)；重数 2 为 \(1+1\) 或 \(2\)；重数 3 为 \(1+1+1\)、\(2+1\) 或 \(3\)。因此特征多项式与最小多项式相同的两个 3 阶矩阵具有相同 Jordan 标准形，故相似。反过来，相似矩阵有相同的特征多项式和最小多项式。（2）对更高阶矩阵该结论不成立。取 \(J_2=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)，并令 \(C_1=\operatorname{diag}(J_2,J_2)\)、\(C_2=\operatorname{diag}(J_2,0,0)\)。二者的特征多项式均为 \(x^4\)，最小多项式均为 \(x^2\)，但 \(r(C_1)=2\)、\(r(C_2)=1\)，故不相似。
+
+\item[第 6 题] 反设 \(\dim W\ge2\)，取线性无关的 \(A,B\in W\)。二者均非零，故可逆。对任意 \(t\in\mathbb{C}\)，\(A+tB\ne0\)，因而 \(A+tB\) 可逆。令 \(C=A^{-1}B\)，则 \(C\) 可逆；在复数域上它有非零特征值 \(\lambda\)。取 \(t=-1/\lambda\)，则 \(I+tC\) 奇异，而 \(A+tB=A(I+tC)\) 也奇异，矛盾。因此 \(\dim W\le1\)。
+
+\item[第 7 题] （1）对 \(k\) 归纳。\(k=1\) 时即为已知条件。若结论对 \(k\) 成立，则 \(A^{k+1}B-BA^{k+1}=A^k(AB-BA)+(A^kB-BA^k)A=A^{k+1}+kA^{k+1}=(k+1)A^{k+1}\)，归纳得证。（2）对（1）的等式取迹。由迹的循环性质，\(\operatorname{tr}(A^kB-BA^k)=0\)，故对每个正整数 \(k\)，有 \(k\operatorname{tr}(A^k)=0\)，即 \(\operatorname{tr}(A^k)=0\)。特别地，对 \(k=1,\ldots,n\)，这些幂和为零。由 Newton 恒等式，特征多项式为 \(x^n\)；再由 Cayley–Hamilton 定理，\(A^n=O\)，故 \(A\) 幂零。（3）幂零矩阵 \(A\) 有非零核。若 \(x\in\operatorname{Ker}A\)，则 \(ABx=BAx+Ax=0\)，所以 \(Bx\in\operatorname{Ker}A\)。因此 \(\operatorname{Ker}A\) 是非零复线性空间且在 \(B\) 下不变。复数域上的线性变换在非零有限维空间上有特征向量，故存在非零 \(v\in\operatorname{Ker}A\) 及 \(\lambda\in\mathbb{C}\)，使 \(Bv=\lambda v\)。又 \(Av=0\)，所以 \(v\) 是 \(A,B\) 的公共特征向量。
+\end{description}
+\end{document}

@@ -1,0 +1,66 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北工业大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）一、计算题（每题10分，共30分）：1.（1）用 \(\varepsilon-\delta\) 叙述 \(f(x)\) 在 \(x_0\) 连续的定义；（2）判别 \(f(x)=xD(x)\) 在 \(x=0\) 处的连续性，其中 \(D(x)=\begin{cases}1,&x\text{ 为有理数},\\0,&x\text{ 为无理数}\text{。}\end{cases}\) 2. 计算 \(I=\int_{-\pi}^{\pi}\frac{x\sin x}{1+\cos^2x}\,dx\) 的值。3. 求极限 \(\displaystyle\lim_{x\to+\infty}x\left[\left(1+\frac1x\right)^x-e\right]\)。
+
+\item[第 2 题] （20 分）二、（20分）证明：设 \(f,g\) 为定义在 \(D\) 上的有界函数。（1）\(\inf_{x\in D}\{-f(x)\}=-\sup_{x\in D}\{f(x)\}\)；（2）\(\sup_{x\in D}\{f(x)\}+\inf_{x\in D}\{g(x)\}\le \sup_{x\in D}\{f(x)+g(x)\}\)。
+
+\item[第 3 题] （20 分）三、（20分）（1）证明：若 \(f(x)\) 在 \([a,+\infty)\) 上连续，且 \(\lim_{x\to+\infty}f(x)=A\)（有限），则 \(f(x)\) 在 \([a,+\infty)\) 上一致连续。（2）讨论 \(f(x)=x^\alpha\) 在区间 \((0,+\infty)\) 上的一致连续性。
+
+\item[第 4 题] （30 分）四、（30分）讨论：（1）级数 \(\displaystyle\sum_{n=1}^{\infty}\ln\left(1+\frac1{n^\alpha}\right)\ (\alpha\in\mathbb R)\) 的收敛性。（2）求级数的和：\(\displaystyle\sum_{n=1}^{\infty}\frac{x^{2n+1}}{3n+1}\)。
+
+\item[第 5 题] （15 分）五、（15分）讨论 \(f(x,y)=|xy|^\alpha\ (\alpha>0)\) 在原点的连续性、偏导数存在性及可微性。
+
+\item[第 6 题] （25 分）六、（25分）（1）设 \(f\) 在 \([a,+\infty)\) 的每个有限闭子区间上黎曼可积。证明：若 \(\displaystyle\int_a^{+\infty}f(x)\,dx\) 绝对收敛，且 \(\lim_{x\to+\infty}f(x)=0\)，则 \(\displaystyle\int_a^{+\infty}f^2(x)\,dx\) 必定收敛。（2）求积分 \(\displaystyle\int_0^{+\infty}e^{-x^2/2}\,dx\) 的值。（3）求曲面 \(z=\sqrt{x^2+y^2}\) 被 \(x^2+y^2=ax\) 所截曲面的面积。
+
+\item[第 7 题] （10 分）七、（10分）\(f(x)\) 在 \(( -\infty,+\infty)\) 上二阶可导，且 \(f(x)\) 有两条水平渐近线，且 \(f'(x)\) 有界。证明：存在 \(\xi\in(-\infty,+\infty)\)，使得 \(f''(\xi)=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1.（1）对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得当 \(x\) 在定义域内且 \(|x-x_0|<\delta\) 时，\(|f(x)-f(x_0)|<\varepsilon\)。
+（2）\(f(0)=0\)，且 \(|f(x)|=|xD(x)|\le |x|\)，故 \(\lim_{x\to0}f(x)=0=f(0)\)，所以 \(f\) 在 \(0\) 处连续。
+
+2. 被积函数为偶函数。令 \(J=\int_0^\pi\frac{x\sin x}{1+\cos^2x}\,dx\)。利用 \(d[-\arctan(\cos x)]=\frac{\sin x}{1+\cos^2x}\,dx\)，分部积分得 \(J=[-x\arctan(\cos x)]_0^\pi+\int_0^\pi\arctan(\cos x)\,dx=\frac{\pi^2}{4}\)，其中最后一个积分由关于 \(\pi/2\) 的反对称性为零。因此 \(I=2J=\frac{\pi^2}{2}\)。
+
+3. \(x\ln(1+1/x)=1-\frac1{2x}+O(x^{-2})\)，从而 \(\left(1+\frac1x\right)^x=e\left(1-\frac1{2x}+O(x^{-2})\right)\)，所求极限为 \(-\frac e2\)。
+
+\item[第 2 题] 设 \(M=\sup_{x\in D}f(x)\)。对每个 \(x\in D\)，有 \(-f(x)\ge -M\)，故 \(\inf_D(-f)\ge -M\)。另一方面，对任意 \(\varepsilon>0\)，存在 \(x_\varepsilon\in D\) 使 \(f(x_\varepsilon)>M-\varepsilon\)，于是 \(\inf_D(-f)\le -f(x_\varepsilon)<-M+\varepsilon\)。令 \(\varepsilon\to0\)，得 \(\inf_D(-f)=-M\)。
+再设 \(A=\sup_D f\)、\(B=\inf_D g\)。对任意 \(\varepsilon>0\)，取 \(x_\varepsilon\in D\) 使 \(f(x_\varepsilon)>A-\varepsilon\)。因 \(g(x_\varepsilon)\ge B\)，有 \(\sup_D(f+g)\ge f(x_\varepsilon)+g(x_\varepsilon)>A+B-\varepsilon\)。令 \(\varepsilon\to0\)，即得所证不等式。
+
+\item[第 3 题] （1）给定 \(\varepsilon>0\)，取 \(R\ge a\)，使得 \(x\ge R\) 时 \(|f(x)-A|<\varepsilon/3\)。由 \(f\) 在紧区间 \([a,R+1]\) 上连续，它在该区间上一致连续，故存在 \(\delta_0>0\)，使区间内两点距离小于 \(\delta_0\) 时函数值之差小于 \(\varepsilon\)。取 \(\delta=\min(\delta_0,1)\)。若 \(|x-y|<\delta\)，且二者都不小于 \(R\)，则 \(|f(x)-f(y)|<2\varepsilon/3\)；否则二者都落在 \([a,R+1]\)，于是 \(|f(x)-f(y)|<\varepsilon\)。故 \(f\) 一致连续。
+
+（2）按 \(\alpha\in\mathbb R\) 讨论。若 \(0<\alpha\le1\)，则对正数 \(x,y\)，有 \(|x^\alpha-y^\alpha|\le |x-y|^\alpha\)，故一致连续；\(\alpha=0\) 时函数恒为 1，也一致连续。若 \(\alpha>1\)，取 \(x_n=n,y_n=n+1\)，则 \(|x_n-y_n|=1\)，而 \(|y_n^\alpha-x_n^\alpha|\to\infty\)，故不一致连续。若 \(\alpha<0\)，取 \(x_n=1/n,y_n=1/(2n)\)，则 \(|x_n-y_n|\to0\)，但 \(|x_n^\alpha-y_n^\alpha|=n^{-\alpha}|1-2^{-\alpha}|\to\infty\)，也不一致连续。因此恰在 \(0\le\alpha\le1\) 时一致连续。
+
+\item[第 4 题] （1）若 \(\alpha>0\)，则 \(\ln(1+n^{-\alpha})\sim n^{-\alpha}\)，故由 \(p\)-级数判别法，原级数当且仅当 \(\alpha>1\) 收敛。若 \(\alpha=0\)，每项为 \(\ln2\)，级数发散；若 \(\alpha<0\)，通项 \(\ln(1+n^{-\alpha})\) 不趋于零，级数发散。因此收敛当且仅当 \(\alpha>1\)。
+
+（2）级数的收敛域为 \(|x|<1\)：当 \(|x|>1\) 通项不趋于零；\(x=\pm1\) 时分别为符号固定的调和型级数，也发散。对于 \(|x|<1\)，逐项积分可得
+\[S(x)=x\int_0^1\frac{x^2t^3}{1-x^2t^3}\,dt=x^3\int_0^1\frac{t^3}{1-x^2t^3}\,dt=\frac{x^3}{4}\,{}_2F_1\!\left(1,\frac43;\frac73;x^2\right).\]
+其中 \({}_2F_1\) 为高斯超几何函数；积分表达式也给出了该和函数。
+
+\item[第 5 题] 有 \(|xy|\le (x^2+y^2)/2\)，故 \(|xy|^\alpha\to0=f(0,0)\)，函数在原点连续。沿坐标轴函数恒为零，因此两个偏导数均存在且 \(f_x(0,0)=f_y(0,0)=0\)。可微的候选微分只能是零映射。令 \(r=\sqrt{x^2+y^2}\)，则
+\[\frac{|f(x,y)-f(0,0)|}{r}=\frac{|xy|^\alpha}{r}\le 2^{-\alpha}r^{2\alpha-1}.\]
+当 \(\alpha>1/2\) 时此比值趋于零，故可微。反之沿 \(x=y=t\) 有比值 \(|t|^{2\alpha-1}/\sqrt2\)，当 \(0<\alpha\le1/2\) 时不趋于零，故不可微。因此原点处可微当且仅当 \(\alpha>1/2\)。
+
+\item[第 6 题] （1）取 \(R\)，使得 \(x\ge R\) 时 \(|f(x)|\le1\)。于是尾部有 \(f(x)^2\le |f(x)|\)，从而 \(\int_R^{+\infty}f(x)^2\,dx\le\int_R^{+\infty}|f(x)|\,dx<\infty\)；有限区间上的积分也有限，结论成立。
+
+（2）设 \(I=\int_0^{+\infty}e^{-x^2/2}\,dx\)。平方后改用第一象限极坐标，得 \(I^2=\int_0^{\pi/2}\int_0^{+\infty}e^{-r^2/2}r\,dr\,d\theta=\pi/2\)，故 \(I=\sqrt{\pi/2}\)。
+
+（3）锥面是图形 \(z=\sqrt{x^2+y^2}\)。除原点外，其面积元为 \(\sqrt{1+z_x^2+z_y^2}\,dx\,dy=\sqrt2\,dx\,dy\)。在 \(xy\) 平面上的投影区域为 \((x-a/2)^2+y^2\le a^2/4\)，面积为 \(\pi a^2/4\)。因此所求面积为 \(\sqrt2\,\pi a^2/4\)（包括 \(a=0\) 时面积为零）。
+
+\item[第 7 题] 反设 \(f''(x)\ne0\) 对一切 \(x\) 成立。由于 \(f''\) 是 \(f'\) 的导数，具有介值性，故 \(f''\) 不可能改变符号；于是 \(f'\) 严格单调。又因 \(f'\) 有界，其在正、负无穷处均有有限极限。由水平渐近线，\(f(n+1)-f(n)\to0\) 及 \(f(-n+1)-f(-n)\to0\)。分别对区间 \([n,n+1]\) 和 \([-n,-n+1]\) 用拉格朗日中值定理，得到趋向正、负无穷的点列处的 \(f'\) 值均趋于零。结合 \(f'\) 单调，推出 \(f'\) 在两端的极限都为零。单调函数两端极限相同只能为常数，这与 \(f'\) 严格单调矛盾。因此存在 \(\xi\) 使 \(f''(\xi)=0\)。
+\end{description}
+\end{document}

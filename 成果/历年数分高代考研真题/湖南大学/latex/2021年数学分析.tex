@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 \(x_0\in\left(-\frac\pi2,\frac\pi2\right)\)，且 \(x_{n+1}=\frac\pi2\sin x_n\ (n=0,1,2,\ldots)\)，证明：\(\{x_n\}\) 收敛，并求 \(\lim_{n\to\infty}x_n\)。
+
+\item[第 2 题] 证明函数 \(f(x)=\cos\sqrt{x}\) 在 \([0,+\infty)\) 上一致连续。
+
+\item[第 3 题] 已知函数 \(f(x)\) 在 \(a\) 点二阶可导，\(f''(a)\ne0\)。若当 \(h\) 充分小时（\(h>0\)），有 \[f(a+h)-f(a)=f'(a+\theta h)h,\] 证明：\(\displaystyle\lim_{h\to0^+}\theta(h)=\frac12\)。
+
+\item[第 4 题] 设连续的函数列 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛，数列 \(\{x_n\}\subseteq[a,b]\) 满足 \(x_n\to x_0\ (n\to\infty)\)，证明：\[\lim_{n\to\infty}f_n(x_n)=f(x_0).\]
+
+\item[第 5 题] 已知函数 \(f(x)\) 在 \([a,b]\) 上可积，且满足 \(|f(x)|\ge M>0\)，证明：\(\frac1{f(x)}\) 在 \([a,b]\) 上也可积。
+
+\item[第 6 题] 证明：在 \((1,1)\) 的某邻域内存在唯一连续可微函数 \(y=f(x)\)，满足 \(f(1)=1\)，且 \[xf(x)+2\ln x+3\ln f(x)-1=0.\] 并求 \(f'(x)\)。
+
+\item[第 7 题] 已知 \(f(x)\) 为连续函数，且 \[F(x)=\frac1{h^2}\int_0^h d\xi\int_0^h f(x+\xi+\eta)\,d\eta\quad(h>0),\] 求 \(F''(x)\)。
+
+\item[第 8 题] 求区域 \(0\le x\le1,\ 0\le y\le x,\ x+y\le z\le e^{x+y}\) 的体积。
+
+\item[第 9 题] 求曲线积分 \[I=\oint_{L_+}(x-1)\,dy-(y+1)\,dx+z\,dz.\] 其中 \(L\) 为上半球面 \(x^2+y^2+z^2=1\ (z\ge0)\) 与柱体 \(x^2+y^2=x\) 的交线，从 \(z\) 轴正向往下看为逆时针方向。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(u_n=|x_n|\)。符号在迭代中保持不变，且 \(u_{n+1}=\frac\pi2\sin u_n\)。当 \(0<u<\frac\pi2\) 时，凹函数 \(\sin u\) 位于连接两端点的弦上方，故 \(\sin u>\frac{2u}{\pi}\)，从而 \(u_{n+1}>u_n\)；同时 \(u_{n+1}<\frac\pi2\)。若 \(x_0\ne0\)，则 \(u_n\) 单调有界，设其极限为 \(L>0\)，递推式给出 \(L=\frac\pi2\sin L\)。在 \((0,\frac\pi2)\) 内有 \(\sin L>2L/\pi\)，所以只能有 \(L=\frac\pi2\)。因此 \(x_n\) 收敛，且极限为 \(\frac\pi2\)（若 \(x_0>0\)）或 \(-\frac\pi2\)（若 \(x_0<0\)）；若 \(x_0=0\)，则恒有 \(x_n=0\)，极限为 \(0\)。
+
+\item[第 2 题] 对任意 \(x,y\ge0\)，由余弦函数的 Lipschitz 性及平方根的不等式，\[|\cos\sqrt{x}-\cos\sqrt{y}|\le|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}.\] 给定 \(\varepsilon>0\)，取 \(\delta=\varepsilon^2\)，当 \(|x-y|<\delta\) 时，函数值之差小于 \(\varepsilon\)。故 \(f\) 在整个 \([0,+\infty)\) 上一致连续。
+
+\item[第 3 题] 记 \(c=f''(a)\ne0\)。在 \(a\) 点的 Taylor 展开为 \[f(a+h)-f(a)=f'(a)h+\frac c2h^2+o(h^2).\] 又因 \(f'\) 在 \(a\) 可导，且 \(0\le\theta\le1\)，有 \[f'(a+\theta h)=f'(a)+c\theta h+o(h),\] 其中余项对 \(0\le\theta\le1\) 一致成立。代入题设等式并除以 \(h^2\)，得 \(c(\frac12-\theta)=o(1)\)。因 \(c\ne0\)，故 \(\theta(h)\to\frac12\)。
+
+\item[第 4 题] 记 \(\{f_n\}\) 的一致极限为 \(f\)。连续函数列的一致极限 \(f\) 在 \([a,b]\) 上连续。由三角不等式，\[|f_n(x_n)-f(x_0)|\le \sup_{x\in[a,b]}|f_n(x)-f(x)|+|f(x_n)-f(x_0)|.\] 第一项由一致收敛趋于零，第二项由 \(x_n\to x_0\) 及 \(f\) 的连续性趋于零，故所证极限成立。
+
+\item[第 5 题] 对任意 \(x,y\in[a,b]\)，\[\left|\frac1{f(x)}-\frac1{f(y)}\right|=\frac{|f(x)-f(y)|}{|f(x)f(y)|}\le\frac{|f(x)-f(y)|}{M^2}.\] 因此，任意子区间上 \(1/f\) 的振幅不超过 \(f\) 的振幅的 \(1/M^2\) 倍。由黎曼可积的振幅判别准则及 \(f\) 的可积性，\(1/f\) 在 \([a,b]\) 上黎曼可积。
+
+\item[第 6 题] 令 \(F(x,y)=xy+2\ln x+3\ln y-1\)。在 \((1,1)\) 处，\(F(1,1)=0\)，且 \(F_y(1,1)=x+3/y|_{(1,1)}=4\ne0\)。由隐函数定理，存在该点附近唯一的连续可微函数 \(y=f(x)\) 满足方程及 \(f(1)=1\)。对方程两边求导：\[f(x)+xf'(x)+\frac2x+3\frac{f'(x)}{f(x)}=0.\] 因而 \[f'(x)=-\frac{f(x)+2/x}{x+3/f(x)}.\]
+
+\item[第 7 题] 令 \(G(t)=\int_0^t f(s)\,ds\)，则 \(G\) 连续可导。先对积分改写并求一次导数：\[F'(x)=\frac1{h^2}\int_0^h\bigl(f(x+\xi+h)-f(x+\xi)\bigr)\,d\xi=\frac1{h^2}\left(\int_{x+h}^{x+2h}f(t)\,dt-\int_x^{x+h}f(t)\,dt\right).\] 由于 \(f\) 连续，再由微积分基本定理求导，得到 \[F''(x)=\frac{f(x+2h)-2f(x+h)+f(x)}{h^2}.\]
+
+\item[第 8 题] 体积为 \[V=\int_0^1\int_0^x\bigl(e^{x+y}-x-y\bigr)\,dy\,dx.\] 其中 \[\int_0^1\int_0^x e^{x+y}\,dy\,dx=\frac{(e-1)^2}{2},\qquad \int_0^1\int_0^x(x+y)\,dy\,dx=\frac12.\] 因此 \[V=\frac{(e-1)^2-1}{2}=\frac{e^2}{2}-e.\]
+
+\item[第 9 题] 投影到 \(xy\) 平面后，\(L_+\) 的投影是圆 \(x^2+y^2=x\) 的正向边界，其所围圆盘面积为 \(\pi/4\)。令 \(P=-(y+1)\)、\(Q=x-1\)，则由格林公式，\[\oint_{L_+}(x-1)\,dy-(y+1)\,dx=\iint_D(Q_x-P_y)\,dx\,dy=\iint_D2\,dx\,dy=\frac\pi2.\] 另外 \(\oint_{L_+}z\,dz=\oint_{L_+}d(z^2/2)=0\)。故 \(I=\frac\pi2\)。
+\end{description}
+\end{document}

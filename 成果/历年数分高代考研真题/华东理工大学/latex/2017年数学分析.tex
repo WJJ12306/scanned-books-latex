@@ -1,0 +1,68 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东理工大学 2017 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 $f(x)$ 在有限开区间 $(a,b)$ 上连续，证明：$f$ 在 $(a,b)$ 上一致连续的充要条件是 $\lim_{x\to a+}f(x)$ 与 $\lim_{x\to b-}f(x)$ 都存在。
+
+\item[第 2 题] 在什么条件下函数
+\[
+f(x)=\begin{cases}x^n\sin(1/x),&x\ne0,\\0,&x=0,\end{cases}\qquad n\text{ 为自然数},
+\]
+
+(1) 在 $x=0$ 连续；(2) 在 $x=0$ 处可导；(3) 在 $x=0$ 处导函数连续（或一致连续，忘记了）。
+
+\item[第 3 题] 证明：可微函数 $F(x,y,z)$ 为 $k$ 次齐次函数的充要条件是
+\[
+xF_x(x,y,z)+yF_y(x,y,z)+zF_z(x,y,z)=kF(x,y,z).
+\]
+
+\item[第 4 题] 设连续函数列 $\{f_n(x)\}$ 在 $[a,b]$ 上一致收敛到 $f(x)$，而 $g$ 在 $(-\infty,+\infty)$ 上连续，证明 $\{g(f_n(x))\}$ 在 $[a,b]$ 上一致收敛到 $g(f(x))$。
+
+\item[第 5 题] 证明：若
+\[
+\frac{a_0}{n+1}+\frac{a_1}{n}+\cdots+\frac{a_{n-1}}{2}+a_n=0,
+\]
+则方程 $a_0x^n+a_1x^{n-1}+\cdots+a_n=0$ 在 $(0,1)$ 内至少有一个实根。
+
+\item[第 6 题] 设函数列 $\{f_n(x)\}$ 在区间 $I$ 上一致收敛于 $f(x)$，且每个 $f_n$ 在 $I$ 上一致连续，证明 $f$ 在 $I$ 上一致连续。
+
+\item[第 7 题] 求 $\displaystyle\int_0^1\frac{1}{\sqrt{1-x^2}}\,dx$。
+
+\item[第 8 题] 函数 $f(x)$ 在 $[a,b]$ 上一致连续，又在 $[b,c]$ 上一致连续，$a<b<c$。用定义证明 $f$ 在 $[a,c]$ 上一致连续。
+
+\item[第 9 题] 设 $a\ge0$，$f$ 在 $[a,+\infty)$ 上连续，且 $x>0$ 时 $f'(x)>k>0$（$k$ 为常数），证明：当 $f(a)<0$ 时，方程 $f(x)=0$ 在区间 $[a,a-f(a)/k]$ 内有且仅有一个根。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 必要性：由一致连续性，任取趋于同一端点的两个点列，其函数值之差趋于零，且函数值列为 Cauchy 列，故存在唯一有限端点极限。充分性：将 $f$ 在两端分别补为其有限极限，所得函数在 $[a,b]$ 上连续。由 Heine–Cantor 定理一致连续，限制到 $(a,b)$ 即得结论。
+
+\item[第 2 题] 按非负整数理解自然数：(1) 当且仅当 $n\ge1$；(2) 差商为 $x^{n-1}\sin(1/x)$，故当且仅当 $n\ge2$，此时 $f'(0)=0$；(3) 对 $x\ne0$，\[f'(x)=nx^{n-1}\sin(1/x)-x^{n-2}\cos(1/x).\]结合原点可导性，导函数在原点连续当且仅当 $n\ge3$。若自然数从 1 开始，结论范围直接限制为正整数即可。
+
+\item[第 3 题] 若 $F(tx,ty,tz)=t^kF(x,y,z)$（$t>0$），对 $t$ 求导并令 $t=1$ 得所需等式。反之令 $g(t)=F(tx,ty,tz)$；在射线上应用所给等式得 $tg'(t)=kg(t)$，于是 $(t^{-k}g(t))'=0$，故 $g(t)=t^kg(1)$。
+
+\item[第 4 题] 一致极限 $f$ 连续，故其值域有界；由一致收敛，所有充分大的 $n$ 的 $f_n$ 值域也落在同一个有界闭区间内。$g$ 在该闭区间上一致连续，与 $f_n\to f$ 一致收敛结合即得结论。
+
+\item[第 5 题] 设多项式为 $P(x)$，题设即 $\int_0^1P(x)\,dx=0$。由积分中值定理，存在 $\xi\in(0,1)$ 使 $P(\xi)=\int_0^1P(x)\,dx=0$。
+
+\item[第 6 题] 给定 $\varepsilon>0$，取 $N$ 使 $\sup_I|f-f_N|<\varepsilon/3$。由 $f_N$ 的一致连续性，存在 $\delta>0$，当 $x,y\in I$ 且 $|x-y|<\delta$ 时，$|f_N(x)-f_N(y)|<\varepsilon/3$。由三角不等式即得 $|f(x)-f(y)|<\varepsilon$。
+
+\item[第 7 题] 作为反常积分取右端极限，值为 $\lim_{t\to1-}\arcsin t=\pi/2$。
+
+\item[第 8 题] 给定 $\varepsilon>0$，在两段上分别对 $\varepsilon/2$ 取一致连续的距离，令 $\delta$ 为两者较小值。若 $x,y$ 在同一段内，直接得到差小于 $\varepsilon$；若 $x\le b\le y$，则 $|x-b|,|y-b|\le|x-y|<\delta$，两段估计相加得到 $|f(x)-f(y)|<\varepsilon$。
+
+\item[第 9 题] 记 $d=a-f(a)/k>a$。由中值定理，$f(d)-f(a)>k(d-a)=-f(a)$，故 $f(d)>0$；介值定理给出零点。又 $f'>0$ 保证严格递增，从而零点唯一。
+\end{description}
+\end{document}

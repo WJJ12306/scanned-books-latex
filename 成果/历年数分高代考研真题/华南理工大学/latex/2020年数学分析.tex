@@ -1,0 +1,124 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南理工大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （11 分）一（11分）计算 \(\displaystyle \lim_{n\to\infty}\left(\frac{1+\sqrt[n]{3}}{2}\right)^n\)。
+
+\item[第 2 题] （11 分）二（11分）若 \(\alpha>0\)，求 \(\displaystyle\lim_{x\to+\infty}\big((x+1)^\alpha-x^\alpha\big)\)。
+
+\item[第 3 题] （11 分）三（11分）求级数 \(\displaystyle\sum_{n=1}^{\infty}n^2x^{n-1}\) 的和函数。
+
+\item[第 4 题] （11 分）四（11分）计算 \(\displaystyle\int_0^{+\infty}\frac{\sin(5x)-\sin(3x)}{x}e^{-2x}\,dx\)。
+
+\item[第 5 题] （13 分）五（13分）设 \(L\) 为 \(y=0\) 与 \(y=\sin x\)，\(0\le x\le\pi\) 所围区域的边界，积分方向取正，计算 \(\displaystyle\int_L e^x(1-\cos y)\,dx-e^x(y-\sin y)\,dy\)。
+
+\item[第 6 题] （13 分）六（13分）设函数 \(f(x)\) 在闭区间 \([a,b]\) 上可积，证明：\(\displaystyle\int_a^b f^2(x)\,dx=0\) 当且仅当 \(f(x)\) 的任意连续点都有 \(f(x)=0\)。
+
+\item[第 7 题] （13 分）七（13分）设函数 \(f(x)\) 在 \([0,+\infty)\) 上单调递减，\(\displaystyle\lim_{x\to+\infty}f(x)=0\)，\(f'(x)\) 连续，证明：积分 \(\displaystyle\int_0^{+\infty}f'(x)\sin^2x\,dx\) 收敛。
+
+\item[第 8 题] （13 分）八（13分）设函数 \(f(x)\) 在 \([a,b]\) 上可微且导函数连续，\(f(a)=0\)，试证：\(\displaystyle M^2\le(b-a)\int_a^b(f'(x))^2\,dx\)，其中 \(\displaystyle M=\sup_{x\in[a,b]}|f(x)|\)。
+
+\item[第 9 题] （13 分）九（13分）求曲面 \(2x^2+y^2+3z^2=84\) 的切平面，使得该切平面与平面 \(4x+y+6z=0\) 平行。
+
+\item[第 10 题] （13 分）十（13分）设函数 \(f(x)\) 在 \([0,2]\) 上二阶可微，且 \(|f(x)|\le1\)、\(|f''(x)|\le1\)，证明：\(|f'(x)|\le2\)。
+
+\item[第 11 题] （13 分）十一（13分）已知 \(\displaystyle\lim_{n\to\infty}a_n=0\)，\(\displaystyle\lim_{n\to\infty}b_n=b\)，试证：\(\displaystyle\lim_{n\to\infty}\frac{a_1b_n+a_2b_{n-1}+\cdots+a_nb_1}{n}=0\)。
+
+\item[第 12 题] （15 分）十二（15分）设 \(f(x)\) 在 \([0,+\infty)\) 上一致连续，对任意 \(x\ge0\) 有 \(\displaystyle\lim_{n\to\infty}f(x+n)=0\)，证明：\(\displaystyle\lim_{x\to+\infty}f(x)=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] \(\sqrt[n]{3}=e^{(\ln 3)/n}\)，且 \(\sqrt[n]{3}=1+\frac{\ln 3}{n}+o(1/n)\)。因此
+\[
+\left(\frac{1+\sqrt[n]{3}}2\right)^n=\left(1+\frac{\ln 3}{2n}+o(1/n)\right)^n\longrightarrow e^{(\ln 3)/2}=\sqrt3.
+\]
+
+\item[第 2 题] 由中值定理，存在 \(\xi_x\in(x,x+1)\)，使得
+\[
+(x+1)^\alpha-x^\alpha=\alpha\xi_x^{\alpha-1}.
+\]
+当 \(0<\alpha<1\) 时，右端趋于 \(0\)；当 \(\alpha=1\) 时等于 \(1\)；当 \(\alpha>1\) 时趋于 \(+\infty\)。故极限为
+\[
+\begin{cases}0,&0<\alpha<1,\\1,&\alpha=1,\\+\infty,&\alpha>1.\end{cases}
+\]
+
+\item[第 3 题] 当 \(|x|<1\) 时，由几何级数求导，
+\[
+\sum_{n=1}^{\infty}n^2x^{n-1}=\frac{d}{dx}\left(\sum_{n=1}^{\infty}nx^n\right)=\frac{d}{dx}\frac{x}{(1-x)^2}=\frac{1+x}{(1-x)^3}.
+\]
+当 \(|x|\ge1\) 时，级数通项不趋于零，故发散。因此和函数为 \(\frac{1+x}{(1-x)^3}\)，定义域为 \((-1,1)\)。
+
+\item[第 4 题] 令 \(F(b)=\int_0^{+\infty}e^{-2x}\frac{\sin(bx)}x\,dx\)。对 \(b\) 求导得
+\[
+F'(b)=\int_0^{+\infty}e^{-2x}\cos(bx)\,dx=\frac{2}{4+b^2},\qquad F(0)=0,
+\]
+故 \(F(b)=\arctan(b/2)\)。所求积分为
+\[
+F(5)-F(3)=\arctan\frac52-\arctan\frac32=\arctan\frac4{19}.
+\]
+
+\item[第 5 题] 取 \(P=e^x(1-\cos y)\)、\(Q=-e^x(y-\sin y)\)。由格林公式，所求为
+\[
+\iint_D(Q_x-P_y)\,dx\,dy=-\iint_D y\,dx\,dy
+=-\frac12\int_0^\pi e^x\sin^2x\,dx.
+\]
+又
+\[
+\int_0^\pi e^x\sin^2x\,dx=\frac12\int_0^\pi e^x(1-\cos2x)\,dx=\frac25(e^\pi-1),
+\]
+所以积分值为 \(-\frac15(e^\pi-1)\)。
+
+\item[第 6 题] 若积分为零，而 \(c\) 是 \(f\) 的连续点且 \(f(c)\ne0\)，则由连续性，\(c\) 的某个邻域内有 \(f^2(x)\ge \frac12 f^2(c)>0\)，从而积分为正，矛盾。因此每个连续点均有 \(f(c)=0\)。反之，若每个连续点均有 \(f(c)=0\)，则 \(f^2\) 在 \(f\) 的每个连续点处为零。可积函数的不连续点集为零测集，故可积函数 \(f^2\) 几乎处处为零，从而 \(\int_a^b f^2(x)\,dx=0\)。
+
+\item[第 7 题] 单调递减且可导，故 \(f'(x)\le0\)；又因 \(f(x)\to0\)，有 \(f(x)\ge0\)。对任意 \(R>0\)，
+\[
+\int_0^R|f'(x)\sin^2x|\,dx\le\int_0^R(-f'(x))\,dx=f(0)-f(R)\le f(0).
+\]
+因此该广义积分绝对收敛，因而收敛。
+
+\item[第 8 题] 对任意 \(x\in[a,b]\)，由 \(f(a)=0\) 及柯西—施瓦茨不等式，
+\[
+|f(x)|^2=\left|\int_a^x f'(t)\,dt\right|^2\le(x-a)\int_a^x(f'(t))^2\,dt\le(b-a)\int_a^b(f'(t))^2\,dt.
+\]
+对 \(x\) 取上确界，即得所证不等式。
+
+\item[第 9 题] 令 \(F(x,y,z)=2x^2+y^2+3z^2\)，则曲面在切点 \((x_0,y_0,z_0)\) 处的法向量为 \((4x_0,2y_0,6z_0)\)。由于切平面与平面 \(4x+y+6z=0\) 平行，故存在实数 \(\lambda\)，使得 \((4x_0,2y_0,6z_0)=\lambda(4,1,6)\)，即切点为 \((\lambda,\lambda/2,\lambda)\)。代入曲面方程，得 \(\frac{21}{4}\lambda^2=84\)，所以 \(\lambda=\pm4\)。由切平面经过切点且法向量为 \((4,1,6)\)，得所求切平面为
+\[
+4x+y+6z=42,\qquad 4x+y+6z=-42.
+\]
+
+\item[第 10 题] 对任意 \(x\in[0,2]\)，由泰勒公式（余项估计）写成
+\[
+f(0)=f(x)-xf'(x)+r_0,\quad |r_0|\le\frac{x^2}{2},
+\]
+\[
+f(2)=f(x)+(2-x)f'(x)+r_2,\quad |r_2|\le\frac{(2-x)^2}{2}.
+\]
+相减并利用 \(|f(2)-f(0)|\le2\)，得
+\[
+2|f'(x)|\le2+\frac{x^2+(2-x)^2}{2}.
+\]
+由于 \(x^2+(2-x)^2\le4\)，故 \(|f'(x)|\le2\)。
+
+\item[第 11 题] 收敛数列 \(\{b_n\}\) 有界，设 \(|b_n|\le B\)。任取 \(\varepsilon>0\)，取 \(K\) 使得 \(k\ge K\) 时 \(|a_k|<\varepsilon\)。对 \(n\ge K\)，将分子按 \(k<K\) 与 \(k\ge K\) 拆分。前一部分只有有限项，除以 \(n\) 后趋于零；后一部分除以 \(n\) 后的绝对值不超过 \(\varepsilon B\)。令 \(n\to\infty\)，再令 \(\varepsilon\to0\)，即得所证极限为零。
+
+\item[第 12 题] 任取 \(\varepsilon>0\)。由一致连续性，存在 \(\delta>0\)，使得 \(|u-v|<\delta\) 时 \(|f(u)-f(v)|<\varepsilon/2\)。在 \([0,1]\) 中取有限个点 \(r_1,\ldots,r_m\)，使每个 \(r\in[0,1]\) 到某个 \(r_j\) 的距离小于 \(\delta\)。对每个固定的 \(r_j\)，由题设存在整数 \(N_j\)，使得 \(n\ge N_j\) 时 \(|f(r_j+n)|<\varepsilon/2\)。取 \(N=\max_jN_j\)。若 \(x\ge N\)，写成 \(x=n+r\)，其中整数 \(n\ge N\)、\(r\in[0,1)\)，并选取满足 \(|r-r_j|<\delta\) 的点 \(r_j\)。则
+\[
+|f(x)|\le|f(n+r)-f(n+r_j)|+|f(n+r_j)|<\varepsilon.
+\]
+故 \(f(x)\to0\)（\(x\to+\infty\)）。
+\end{description}
+\end{document}

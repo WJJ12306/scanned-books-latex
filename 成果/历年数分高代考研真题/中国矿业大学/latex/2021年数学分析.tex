@@ -1,0 +1,61 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国矿业大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（原卷一，15分）求 \(\alpha,\beta\)，使得 \(\displaystyle\lim_{x\to+\infty}\left(\frac{x^2+x-1}{x-1}-\alpha x-\beta\right)=0\)。
+
+\item[第 2 题] （15 分）（原卷二，15分）已知 \(a_n>0\)，且 \(\displaystyle\lim_{n\to\infty}\frac{a_n}{a_{n+1}}=l>1\)，证明：\(\displaystyle\lim_{n\to\infty}a_n=0\)。
+
+\item[第 3 题] （15 分）（原卷三，15分）证明函数 \(f(x)\) 在 \((a,b)\) 内一致连续的充要条件是 \(f(x)\) 在 \((a,b)\) 内连续，且 \(\displaystyle\lim_{x\to a^+}f(x)\) 和 \(\displaystyle\lim_{x\to b^-}f(x)\) 存在。
+
+\item[第 4 题] （15 分）（原卷四，15分）\(f(x)\) 在 \([a,b]\) 上存在二阶导数，且 \(f'(a)=f'(b)=0\)。证明：存在一点 \(\xi\in(a,b)\)，使得 \(\displaystyle |f''(\xi)|\ge\frac{4}{(b-a)^2}|f(b)-f(a)|\)。
+
+\item[第 5 题] （15 分）（原卷五，15分）设 \(\displaystyle f(x,y)=\begin{cases}xy\sin\frac{1}{\sqrt{x^2+y^2}},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),\end{cases}\) 讨论：1. \(f(x,y)\) 在 \((0,0)\) 点连续性、可微性；2. \(f_x(x,y),f_y(x,y)\) 在 \((0,0)\) 点连续性。
+
+\item[第 6 题] （15 分）（原卷六，15分）求曲线积分 \(\displaystyle\int_L\frac{x-y}{x^2+y^2}\,dx+\frac{x+y}{x^2+y^2}\,dy\)，其中 \(L\) 是从 \(A(-a,0)\) 开始沿椭圆 \(\displaystyle\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\ (a,b>0,\ y\ge0)\) 的上半部到 \(B(a,0)\) 的曲线。
+
+\item[第 7 题] （15 分）（原卷七，15分）设 \(\displaystyle F(t)=\int_1^{+\infty}e^{-tx}\frac{\sin x}{x}\,dx\)。证明：1. \(F(t)\) 在 \([0,+\infty)\) 上一致收敛；2. \(F(t)\) 在 \([0,+\infty)\) 上连续。
+
+\item[第 8 题] （15 分）（原卷八，15分）\(f(x)\) 在 \(x=0\) 的某邻域内二阶可导，且 \(\displaystyle\lim_{x\to0}\frac{f(x)}x=0\)。证明：1. \(f(0)=f'(0)=0\)；2. 级数 \(\displaystyle\sum_{n=1}^{\infty}f\left(\frac1n\right)\) 绝对收敛。
+
+\item[第 9 题] （15 分）（原卷九，15分）设 \(a+b=12\)，\(a,b\ge0\)，求 \(\sqrt{4+a^2}+\sqrt{9+b^2}\) 的最小值。
+
+\item[第 10 题] （15 分）（原卷十，15分）已知 \(F(x,y)\) 在 \(D:\{a\le x\le b,\ -\infty<y<+\infty\}\) 上连续，关于 \(y\) 的偏导 \(F_y(x,y)\) 存在，且存在 \(m>0\) 使得 \(F_y(x,y)>m>0\)。证明方程 \(F(x,y)=0\) 在 \([a,b]\) 上确定唯一的隐函数 \(y=f(x)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 多项式除法得 \(\displaystyle\frac{x^2+x-1}{x-1}=x+2+\frac{1}{x-1}\)。故极限中的表达式为 \((1-\alpha)x+(2-\beta)+\frac{1}{x-1}\)。要使其趋于 0，必须有 \(\alpha=1\)、\(\beta=2\)；代入后余项趋于 0。因此 \(\boxed{\alpha=1,\ \beta=2}\)。
+
+\item[第 2 题] 由条件，\(\displaystyle\frac{a_{n+1}}{a_n}\to\frac1l<1\)。取 \(q\) 满足 \(1/l<q<1\)，则存在 \(N\)，使得对所有 \(n\ge N\)，\(a_{n+1}/a_n<q\)。递推得 \(0<a_n\le a_Nq^{n-N}\)（\(n\ge N\)）。因 \(q^n\to0\)，由夹逼定理得 \(a_n\to0\)。
+
+\item[第 3 题] 必要性：若 \(f\) 在 \((a,b)\) 上一致连续，则当 \(x,y\to a^+\) 时，\(|x-y|\to0\)，从而 \(|f(x)-f(y)|\to0\)。因此对任意趋于 \(a^+\) 的数列，函数值构成柯西数列；由实数完备性，\(\lim_{x\to a^+}f(x)\) 存在。该极限与所取数列无关。对端点 \(b\) 同理。
+充分性：若两个单侧极限均存在，定义 \(f(a)=\lim_{x\to a^+}f(x)\)、\(f(b)=\lim_{x\to b^-}f(x)\)，则所得函数在 \([a,b]\) 上连续。由闭区间上的连续函数一致连续定理，它在 \([a,b]\) 上一致连续，故原函数在 \((a,b)\) 上一致连续。
+
+\item[第 4 题] 令 \(h=b-a\)、\(\Delta=f(b)-f(a)\)。若 \(\Delta=0\)，结论显然。否则令 \(C=4|\Delta|/h^2\)，反设对所有 \(x\in(a,b)\) 都有 \(|f''(x)|<C\)。由拉格朗日中值定理及 \(f'(a)=f'(b)=0\)，对任意 \(x\in(a,b)\)，有 \(|f'(x)|<C(x-a)\) 且 \(|f'(x)|<C(b-x)\)。于是 \(|f'(x)|<C\min(x-a,b-x)\)。由微积分基本定理，\(\displaystyle |\Delta|\le\int_a^b|f'(x)|\,dx<C\int_a^b\min(x-a,b-x)\,dx=C\frac{h^2}{4}=|\Delta|\)，矛盾。因此存在所需的 \(\xi\)。证明不要求 \(f''\) 连续。
+
+\item[第 5 题] 令 \(r=\sqrt{x^2+y^2}\)。由 \(|xy|\le r^2/2\)，有 \(|f(x,y)|\le r^2/2\to0\)，故 \(f\) 在原点连续。又 \(|f(x,y)|/r\le r/2\to0\)，所以 \(f\) 在原点可微，微分为零。沿坐标轴计算得 \(f_x(0,0)=f_y(0,0)=0\)。当 \((x,y)\ne(0,0)\) 时，\(\displaystyle f_x=y\sin\frac1r-\frac{x^2y}{r^3}\cos\frac1r\)，\(\displaystyle f_y=x\sin\frac1r-\frac{xy^2}{r^3}\cos\frac1r\)。取 \(x=y=t>0\)，两偏导均为 \(\displaystyle t\sin\frac{1}{\sqrt2t}-\frac{1}{2\sqrt2}\cos\frac{1}{\sqrt2t}\)。第一项趋于零，第二项随 \(t\to0^+\) 振荡而无极限。因此两个偏导数在原点均不连续。
+
+\item[第 6 题] 取极坐标 \((x,y)=(r\cos\theta,r\sin\theta)\)，沿曲线 \(\theta\) 从 \(\pi\) 递减至 \(0\)。有 \(\displaystyle\frac{x-y}{x^2+y^2}\,dx+\frac{x+y}{x^2+y^2}\,dy=\frac{x\,dx+y\,dy}{r^2}+\frac{x\,dy-y\,dx}{r^2}=d\ln r+d\theta\)。两端均有 \(r=a\)，故 \(\int_Ld\ln r=0\)，而 \(\int_Ld\theta=0-\pi=-\pi\)。所以积分为 \(\boxed{-\pi}\)。
+
+\item[第 7 题] 令 \(g_t(x)=e^{-tx}/x\)。对每个 \(t\ge0\)，\(g_t(x)\) 关于 \(x\) 单调递减至零，且 \(\sup_{t\ge0}g_t(R)=1/R\)。函数 \(\sin x\) 的任意区间积分有界，故由一致狄利克雷判别法，\(\int_1^{+\infty}e^{-tx}\sin x/x\,dx\) 对 \(t\in[0,+\infty)\) 一致收敛。对固定 \(R>1\)，截断积分 \(\displaystyle F_R(t)=\int_1^R e^{-tx}\sin x/x\,dx\) 关于 \(t\) 连续；而 \(F_R\) 一致收敛于 \(F\)，所以一致极限定理给出 \(F\) 在 \([0,+\infty)\) 上连续。
+
+\item[第 8 题] 因 \(f\) 在 0 连续，且 \(f(x)/x\to0\)，可知 \(f(x)\to0\)，故 \(f(0)=0\)。于是 \(\displaystyle f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}x=0\)。又因 \(f''(0)\) 存在，\(f'(x)=f'(0)+f''(0)x+o(x)=O(x)\)。由拉格朗日中值定理，对充分小的 \(x\)，存在 \(\xi_x\) 介于 0 与 \(x\) 之间，使 \(f(x)-f(0)=f'(\xi_x)x\)，从而 \(f(x)=O(x^2)\)。因此存在常数 \(C>0\)，使充分大的 \(n\) 满足 \(\left|f(1/n)\right|\le C/n^2\)。比较 \(p\)-级数得 \(\displaystyle\sum_{n=1}^{\infty}\left|f(1/n)\right|\) 收敛。
+
+\item[第 9 题] 由三角不等式，\(\sqrt{a^2+2^2}+\sqrt{b^2+3^2}\ge\sqrt{(a+b)^2+(2+3)^2}=\sqrt{12^2+5^2}=13\)。当向量 \((a,2)\) 与 \((b,3)\) 同向时取等号，即 \(a/2=b/3\)。联立 \(a+b=12\)，得 \(a=24/5\)、\(b=36/5\)，满足非负条件。因此最小值为 \(\boxed{13}\)。
+
+\item[第 10 题] 固定任意 \(x\in[a,b]\)。由中值定理，对任意 \(y\)，\(F(x,y)-F(x,0)=F_y(x,\eta)y\)，其中 \(\eta\) 介于 0 与 \(y\) 之间。因此当 \(y\to+\infty\) 时 \(F(x,y)\to+\infty\)，当 \(y\to-\infty\) 时 \(F(x,y)\to-\infty\)。又因 \(F_y>m>0\)，函数 \(F(x,y)\) 关于 \(y\) 严格递增。由连续性和介值定理，方程对每个 \(x\) 恰有一个实根，记为 \(y=f(x)\)。再证 \(f\) 连续：固定 \(x_0\)，令 \(y_0=f(x_0)\)。对任意 \(\varepsilon>0\)，严格递增性给出 \(F(x_0,y_0-\varepsilon)<0<F(x_0,y_0+\varepsilon)\)。由 \(F\) 的连续性，当 \(x\) 充分接近 \(x_0\) 时这两个不等式仍成立，故唯一根满足 \(y_0-\varepsilon<f(x)<y_0+\varepsilon\)。因此 \(f\) 在 \([a,b]\) 上连续，且是方程唯一确定的隐函数。
+\end{description}
+\end{document}

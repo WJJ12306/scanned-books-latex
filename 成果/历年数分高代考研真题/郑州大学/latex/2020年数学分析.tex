@@ -1,0 +1,57 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 郑州大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求函数极限 \(\displaystyle\lim_{x\to+\infty}e^{-x}\left(1+\frac1x\right)^{x^2}\)。
+
+\item[第 2 题] 二、求不定积分 \(\displaystyle\int\frac{\sin 2x}{\sin^2x+\cos x}\,dx\)。
+
+\item[第 3 题] 三、已知 \(\displaystyle\lim_{n\to\infty}\frac{u_n}{n}=0\)，\(u_n>0\)，问级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^n\left(\frac1{u_n}+\frac1{u_{n+1}}\right)\) 是否收敛？若收敛，是条件收敛还是绝对收敛？
+
+\item[第 4 题] 四、求曲面积分 \(\displaystyle\iint_S\frac{ax\,dy\,dz+(z-a)\,dx\,dy}{(x^2+y^2+z^2)^{1/2}}\)。其中 \(S\) 为 \(z=-\sqrt{a^2-x^2-y^2}\) 的上侧，\(a>0\)。
+
+\item[第 5 题] 五、设 \(D=[0,1]^2\)，函数 \(f\) 在 \(D\) 上二阶连续可微，且 \(f_x(x,1)=0\)、\(f_y(1,y)=0\)。记 \(A=\iint_D f(x,y)\,dx\,dy\)。试用 \(A\) 和 \(f(1,1)\) 表示
+\[\iint_D xy\frac{\partial^2 f}{\partial x\partial y}\,dx\,dy.\]
+
+\item[第 6 题] 六、证明不等式 \(\displaystyle\ln^2\left(1+\frac1x\right)<\frac1{x(1+x)}\)，\(x>0\)。
+
+\item[第 7 题] 七、设 \(I\) 是闭有界区间，\(f\) 在 \(I\) 上每点处的相对极限都存在且有限，证明：\(f(x)\) 在 \(I\) 上有界。
+
+\item[第 8 题] 八、证明：\(\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac{x^n}{n(1+x^{n+1})^2}\) 在 \((0,1)\) 上一致收敛，且在 \((0,1)\) 上有连续导函数。
+
+\item[第 9 题] 九、已知 \(f(x,y)=x^2+y^2+2xy\)，且曲线 \(C:x^2+y^2-xy=0\)。（1）计算 \(f(x,y)\) 在方向 \((1,1)\) 上的方向导数。（2）计算 \(f(x,y)\) 在曲线 \(C\) 上的最大方向导数和那一点的方向向量。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 取对数：\( -x+x^2\ln(1+1/x)=x^2[\ln(1+1/x)-1/x]\to-1/2\)，其中用到 \(\lim_{t\to0}[\ln(1+t)-t]/t^2=-1/2\)。故原极限为 \(e^{-1/2}\)。
+
+\item[第 2 题] 令 \(t=\cos x\)，则 \(\sin 2x\,dx=-2t\,dt\)，且分母为 \(D=1+t-t^2\)。由于 \(-2t=D'-1\)，原积分为 \(\ln|D|-\int dt/D\)。令 \(\alpha=(1+\sqrt5)/2\)、\(\beta=(1-\sqrt5)/2\)，则 \(D=(\alpha-t)(t-\beta)\)，从而 \(\int dt/D=(1/\sqrt5)\ln|(t-\beta)/(\alpha-t)|\)。因此答案为 \(\displaystyle\ln|1+\cos x-\cos^2x|-\frac1{\sqrt5}\ln\left|\frac{\cos x-\beta}{\alpha-\cos x}\right|+C\)，在被积函数有定义的区间上成立。
+
+\item[第 3 题] 令 \(b_n=1/u_n\)。部分和满足 \(S_N=-b_1+(-1)^N b_{N+1}\)。故级数收敛当且仅当 \(b_n\to0\)，也就是当且仅当 \(u_n\to+\infty\)。仅由题设不能断定收敛：例如 \(u_n=1\) 时发散；\(u_n=\sqrt n\) 时收敛。若收敛，因 \(u_n/n\to0\)，最终有 \(u_n<n\)，所以 \(\sum 1/u_n\) 发散，原级数不绝对收敛。因此在收敛时为条件收敛。
+
+\item[第 4 题] 投影区域为 \(D: x^2+y^2\le a^2\)，且曲面上 \((x^2+y^2+z^2)^{1/2}=a\)。取向上法向，图形曲面形式的分子化为 \((-axz_x+z-a)\,dx\,dy=(ax^2/z+z-a)\,dx\,dy\)，其中 \(z_x=-x/z\)。故积分等于 \(\iint_D[x^2/z+(z-a)/a]dxdy\)。用极坐标 \(z=-\sqrt{a^2-r^2}\)，第一项为 \(-\pi\int_0^a r^3/\sqrt{a^2-r^2}\,dr=-2\pi a^3/3\)；第二项为 \((2\pi/a)\int_0^a r[-\sqrt{a^2-r^2}-a]dr=-5\pi a^2/3\)。答案为 \(-2\pi a^3/3-5\pi a^2/3\)。
+
+\item[第 5 题] 分部积分得 \(\iint_D xyf_{xy}\,dxdy=-\iint_D yf_y\,dxdy=A-\int_0^1 f(x,1)\,dx\)。由 \(f_x(x,1)=0\)，\(f(x,1)\) 为常数，等于 \(f(1,1)\)。因此所求值为 \(A-f(1,1)\)。
+
+\item[第 6 题] 令 \(t=1/x>0\)。设 \(h(t)=t/\sqrt{1+t}-\ln(1+t)\)，则 \(h(0)=0\)，且 \(\displaystyle h'(t)=\frac{1+t/2-\sqrt{1+t}}{(1+t)^{3/2}}>0\)，因为 \((1+t/2)^2>1+t\)。故 \(0<\ln(1+t)<t/\sqrt{1+t}\)，平方后得 \(\ln^2(1+t)<t^2/(1+t)=1/[x(1+x)]\)。
+
+\item[第 7 题] 对任意 \(c\in I\)，由有限极限可取 \(c\) 的相对去心邻域，使其中的函数值有界。把单点值 \(f(c)\) 也纳入上界，就得到 \(c\) 的一个相对开邻域，其上 \(|f|\) 有界。由 \(I\) 的紧性，可从这些邻域中取有限个覆盖 \(I\)。取相应界的最大值，得 \(f\) 在 \(I\) 上有界。
+
+\item[第 8 题] 令 \(a_n(x)=x^n/[n(1+x^{n+1})^2]\)。对固定 \(0<x<1\)，有 \(\displaystyle\frac{a_{n+1}(x)}{a_n(x)}=\frac n{n+1}x\left(\frac{1+x^{n+1}}{1+x^{n+2}}\right)^2<1\)；其中 \(x[(1+t)/(1+xt)]^2<1\)（取 \(t=x^{n+1}\)）。又 \(a_n(x)\le1/n\)，故交错级数余项不超过 \(a_{N+1}(x)\le1/(N+1)\)，一致趋于零，原级数一致收敛。记 \(f_n(x)=(-1)^na_n(x)\)，则 \(\displaystyle a_n'(x)=\frac{x^{n-1}}{(1+x^{n+1})^2}-\frac{2(n+1)x^{2n}}{n(1+x^{n+1})^3}\)。对任意 \(0<r<1\)，在 \([0,r]\) 上有 \(|a_n'(x)|\le r^{n-1}+4r^{2n}\)，右侧可求和。因此导数级数在每个紧子区间上一致收敛；结合原级数收敛，逐项求导定理表明其和在 \((0,1)\) 上可导且导函数连续。
+
+\item[第 9 题] 有 \(\nabla f=(2x+2y,2x+2y)\)。（1）方向 \((1,1)\) 的单位向量为 \((1,1)/\sqrt2\)，故方向导数为 \(2\sqrt2(x+y)\)。（2）\(x^2+y^2-xy=\tfrac12[(x-y)^2+x^2+y^2]\)，所以 \(C\) 仅含原点。在原点 \(\nabla f=(0,0)\)，最大方向导数为 \(0\)，且每个单位方向都取得该值；方向向量不唯一，可为任意单位向量。
+\end{description}
+\end{document}

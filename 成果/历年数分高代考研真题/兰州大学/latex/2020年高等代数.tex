@@ -1,0 +1,67 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 兰州大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （22 分）一、（22分）证明题。（1）（10分）已知 $f,g\in\mathbb C[x]$ 分别为首项系数为1的3次多项式，且 $f\ne g$。若 $x^4+x^2+1\mid f(x^3)+x^4g(x^3)$，证明 $(f(x),g(x))=(x+1)(x-1)$。（2）（12分）证明实系数多项式 $f$ 可表示为两个实系数多项式的平方和的充要条件是对任意 $a\in\mathbb R$，有 $f(a)\ge0$。
+
+\item[第 2 题] （18 分）二、（18分）计算题。（1）（8分）求 $n$ 阶行列式 $D_n$：主对角元为 $x_1,\ldots,x_n$，主对角线上方元素全为 $a$，下方全为 $b$。（2）（10分）求 $D_n=\det(1+x_i^j)_{1\le i,j\le n}$。
+
+\item[第 3 题] （15 分）三、（15分）设 $A=(a_{ij})$ 为 $n$ 阶实矩阵，证明：（1）若 $|a_{ii}|>\sum_{j\ne i}|a_{ij}|$，则 $|A|\ne0$。（2）若 $a_{ii}>\sum_{j\ne i}|a_{ij}|$，则 $|A|>0$。
+
+\item[第 4 题] （23 分）四、（23分）证明：（1）（10分）$A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times s$ 矩阵，$C$ 为 $s\times t$ 矩阵，则 $\operatorname{rank}(AB)+\operatorname{rank}(BC)-\operatorname{rank}(B)\le\operatorname{rank}(ABC)$。（2）（13分）实系数矩阵特征值为实数的充要条件是存在正交矩阵 $Q$，使 $Q^{-1}AQ$ 为三角阵。
+
+\item[第 5 题] （15 分）五、（15分）已知 $P$ 为数域，$f,g\in P[x]$ 且 $(f,g)=1$，$A\in P^{n\times n}$。证明 $f(A)g(A)X=0$ 的解空间 $V$ 是 $f(A)X=0$ 与 $g(A)X=0$ 的解空间 $V_1,V_2$ 的直和。
+
+\item[第 6 题] （20 分）六、（20分）已知二次型 $f(x_1,\ldots,x_n)=l_1^2+\cdots+l_p^2-l_{p+1}^2-\cdots-l_{p+q}^2$，其中 $l_i$ 为 $x_1,\ldots,x_n$ 的一次齐次式。证明 $f$ 的正惯性指数小于等于 $p$。
+
+\item[第 7 题] （20 分）七、（20分）设 $\sigma$ 是 $n$ 维欧几里得空间的对称变换，特征多项式 $f(x)=\prod_{j=1}^m(x-\lambda_j)^{r_j}$，各 $\lambda_j$ 互异、$r_j\ge1$。证明对每个 $i$，$\ker(\sigma-\lambda_i\varepsilon)=\ker(\sigma-\lambda_i\varepsilon)^{r_i}$，$\varepsilon$ 为恒等变换。
+
+\item[第 8 题] （17 分）八、（17分）二次曲面 $x^2+ay^2+z^2+2bxy+2xz+2yz=4$ 可经正交变换化为椭圆柱面 $y_1^2+4y_2^2=4$。求 $a,b$ 及所有这样的正交变换。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）令 $\omega=e^{2\pi i/3}$。$\omega,\omega^2$ 都是除式的根，代入得 $f(1)+\omega g(1)=f(1)+\omega^2g(1)=0$，故 $f(1)=g(1)=0$。另取 $e^{i\pi/3},e^{-i\pi/3}$，它们的立方均为 $-1$，四次方分别为 $\omega^2,\omega$，故 $f(-1)=g(-1)=0$。于是 $f(t)=(t^2-1)(t-u)$、$g(t)=(t^2-1)(t-v)$。首一且 $f\ne g$ 保证 $u\ne v$，两个一次因子互素，所以首一最大公因式为 $t^2-1$。
+
+（2）平方和非负给出必要性。反之，零多项式为 $0^2+0^2$。非零且处处非负的实多项式首项系数为正、每个实根重数为偶数；否则根两侧变号。实因式分解后，它是正数、若干偶次实线性因子和若干正的不可约实二次因子的乘积。每个正二次因子配方成 $(ux+v)^2+w^2$，偶次实因子为平方。反复利用 $(p^2+q^2)(r^2+s^2)=(pr-qs)^2+(ps+qr)^2$ 即得所求表示。
+
+\item[第 2 题] （1）若 $a\ne b$，
+\[D_n=\frac{a\prod_{i=1}^n(x_i-b)-b\prod_{i=1}^n(x_i-a)}{a-b}.\]
+可由逐行相减或按末行展开得到递推 $D_n=(x_n-b)D_{n-1}+b\prod_{i=1}^{n-1}(x_i-a)$，$D_1=x_1$；代入归纳即得公式。若 $a=b=c$，矩阵为 $\operatorname{diag}(x_i-c)+c\mathbf1\mathbf1^T$，按列多线性展开且取两列常数列的项为0，得 $D_n=\prod_i(x_i-c)+c\sum_i\prod_{j\ne i}(x_j-c)$。该表达式无除零问题。
+
+（2）记 $e_k$ 为 $x_1,\ldots,x_n$ 的 $k$ 次基本对称多项式，$e_0=1$。则
+\[D_n=\prod_{i<j}(x_j-x_i)\left(e_n+\sum_{k=1}^n(-1)^{k-1}e_{n-k}\right).\]
+每列为幂列 $p_j=(x_i^j)_i$ 加常数列 $p_0$。展开只可能不取 $p_0$ 或恰取一次；前者为Vandermonde乘 $e_n$。第 $k$ 列改取 $p_0$ 时移到首列产生符号 $(-1)^{k-1}$，余下幂次数为 $0,1,\ldots,\widehat{k},\ldots,n$，其交错式为Vandermonde乘 $e_{n-k}$。此恒等式也可通过 $\prod_i(t-x_i)=\sum_{j=0}^n(-1)^{n-j}e_{n-j}t^j$ 消去 $p_n$ 后得到；因此对重复或零的 $x_i$ 也成立。
+
+\item[第 3 题] （1）若 $Ax=0$ 有非零解，取 $|x_k|=\max_i|x_i|>0$。第 $k$ 行给出 $|a_{kk}||x_k|\le\sum_{j\ne k}|a_{kj}||x_j|\le(\sum_{j\ne k}|a_{kj}|)|x_k|$，与严格不等式矛盾，故 $A$ 可逆。
+
+（2）设 $D=\operatorname{diag}(a_{11},\ldots,a_{nn})$、$A(t)=D+t(A-D)$，$0\le t\le1$。每个 $A(t)$ 都满足（1）的严格对角占优，行列式从不为0；其连续性保证符号恒定。$\det A(0)=\prod_i a_{ii}>0$，所以 $\det A>0$。
+
+\item[第 4 题] （1）令 $U=\operatorname{im}B$、$W=\operatorname{im}(BC)\subset U$。限制映射 $A|_U$ 的核维数为 $\dim U-\dim A(U)=r(B)-r(AB)$，故 $\dim(W\cap\ker A)\le r(B)-r(AB)$。由 $r(ABC)=\dim A(W)=r(BC)-\dim(W\cap\ker A)$ 得结论。
+
+（2）正交相似不改变特征值，实三角阵的特征值即其实对角元，必要性成立。充分性对阶数归纳：取一个实特征值 $\lambda$ 及单位实特征向量 $q_1$，扩充成实正交基，所得矩阵为 $\begin{pmatrix}\lambda&*\\0&B\end{pmatrix}$。$B$ 的特征值也是 $A$ 的其余实特征值，按归纳假设可作正交变换成上三角阵。将该变换与第一坐标上的恒等变换合成，即得所求 $Q$。
+
+\item[第 5 题] 由Bezout等式有 $uf+vg=1$。对 $x\in V$，$x=v(A)g(A)x+u(A)f(A)x$。第一项被 $f(A)$ 消去，第二项被 $g(A)$ 消去，因为各矩阵均为 $A$ 的多项式而可交换。因此 $V\subset V_1+V_2$。反向包含由 $f(A)g(A)$ 消去两空间的向量可知。若 $x\in V_1\cap V_2$，同一Bezout等式给出 $x=u(A)f(A)x+v(A)g(A)x=0$，故和为直和。
+
+\item[第 6 题] 设正惯性指数为 $r$。由惯性定理存在 $r$ 维子空间 $E$，使 $f$ 在 $E\setminus\{0\}$ 上严格为正。若 $r>p$，线性映射 $E\to P^p$，$x\mapsto(l_1(x),\ldots,l_p(x))$ 有非零核向量 $x$。于是 $f(x)=-\sum_{i=p+1}^{p+q}l_i(x)^2\le0$，与正定性矛盾，所以 $r\le p$。正惯性指数及不等号按实二次型理解。
+
+\item[第 7 题] 由实对称变换的谱定理，$V=\bigoplus_jE_{\lambda_j}$，且在 $E_{\lambda_j}$ 上 $\sigma-\lambda_i\varepsilon$ 为数乘 $\lambda_j-\lambda_i$。其任意正整数次幂在 $j=i$ 时为零，在 $j\ne i$ 时为非零数乘。因此两个核都恰为 $E_{\lambda_i}$，得证。
+
+\item[第 8 题] 二次型矩阵为 $A=\begin{pmatrix}1&b&1\\b&a&1\\1&1&1\end{pmatrix}$，特征值须为 $1,4,0$。比较迹得 $a+2=5$，故 $a=3$。比较 $\operatorname{tr}A^2=15+2b^2=17$ 得 $b^2=1$。又 $\det A=-(b-1)^2=0$，故 $b=1$。
+取单位特征向量 $u_1=(1,-1,1)^T/\sqrt3$、$u_2=(1,2,1)^T/\sqrt6$、$u_3=(1,0,-1)^T/\sqrt2$，分别对应 $1,4,0$；直接相乘验证，且彼此正交。因此所有满足指定顺序标准形的正交变换为
+\[(x,y,z)^T=Q(y_1,y_2,y_3)^T,\qquad Q=(s_1u_1,s_2u_2,s_3u_3),\quad s_i\in\{1,-1\}.\]
+三个特征值互异，各单位特征向量只有正负两种选择，故恰有这8个矩阵。
+\end{description}
+\end{document}

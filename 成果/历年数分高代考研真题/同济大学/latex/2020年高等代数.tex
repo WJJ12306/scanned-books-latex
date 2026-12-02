@@ -1,0 +1,69 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 同济大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、已知 \(\sqrt{2}-\sqrt{3}\) 是首项系数为 1 且不可约的有理多项式 \(f(x)\) 的根，求 \(f(x)\) 且证明 \(f(x)\) 不可约。
+
+\item[第 2 题] 二、设 \(n\ge1\)，在复数域上讨论 \(F(x)=x^n-1\)。试证：
+
+1. \(F(x)\) 没有重根。
+
+2. 已知 \(\omega_1,\ldots,\omega_{n-1}\) 是 \(F(x)\) 的全部非 \(1\) 根，证明：
+\(\prod_{i=1}^{n-1}(1-\omega_i)=n\)。
+
+\item[第 3 题] 三、已知一个 \(n\) 阶矩阵 \(A=a(i,j)\)，且 \(a(i,j)=\min(i,j)\)，求 \(|A|\) 及 \(A^{-1}\)。
+
+\item[第 4 题] 四、设 \(A\) 为 \(m\times n\) 矩阵，\(B\) 为 \(n\) 阶矩阵。证明：存在可逆矩阵 \(C\) 使 \(A=ABC\) 的充要条件是 \(r(AB)=r(A)\)。
+
+\item[第 5 题] 五、已知矩阵 \(\lambda E-A\) 与下列矩阵等价：
+\[\begin{pmatrix}-\lambda-4&0&0\\0&\lambda-2&0\\0&0&\lambda-4\end{pmatrix},\]
+求 \(A\) 的特征多项式、最小多项式、初等因子以及不变因子。
+
+\item[第 6 题] 六、已知 \(f(x_1,x_2,x_3)=2ax_1^2+2ax_2^2+2ax_3^2-2x_1x_2-2x_1x_3+2x_2x_3\)。
+
+1. 求实可逆矩阵 \(Q\)，使得二次型经 \(X=QY\) 化为规范形，并写出该规范形。
+
+2. 求 \(a\) 为何值时，\(f(x_1,x_2,x_3)\) 的二次型矩阵的秩为 2。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(\alpha=\sqrt{2}-\sqrt{3}\)。有 \(\alpha^2=5-2\sqrt{6}\)，故 \(\alpha^4-10\alpha^2+1=0\)。因此 \(f(x)=x^4-10x^2+1\)。又 \(\alpha^{-1}=-(\sqrt{2}+\sqrt{3})\)，所以 \(\sqrt{2}=(\alpha-\alpha^{-1})/2\)、\(\sqrt{3}=-(\alpha+\alpha^{-1})/2\)，从而 \(\mathbb Q(\alpha)=\mathbb Q(\sqrt{2},\sqrt{3})\)。后者在 \(\mathbb Q\) 上次数为 4，故 \(\alpha\) 的最小多项式次数为 4。上述首一四次多项式以 \(\alpha\) 为根，因而就是其最小多项式，故在 \(\mathbb Q[x]\) 上不可约。
+
+\item[第 2 题] 1. \(F'(x)=nx^{n-1}\)，与 \(F(x)=x^n-1\) 没有公共根，故 \(F\) 没有重根。
+
+2. 由
+\[
+\prod_{i=1}^{n-1}(x-\omega_i)=1+x+\cdots+x^{n-1},
+\]
+令 \(x=1\) 得 \(\prod_{i=1}^{n-1}(1-\omega_i)=n\)。当 \(n=1\) 时左边为空积，等于 \(1\)。
+
+\item[第 3 题] 令 \(L=(l_{ij})\) 为下三角矩阵，其中 \(l_{ij}=1\)（\(i\ge j\)），否则为 0。则 \(A=LL^{\mathsf T}\)，因为 \((LL^{\mathsf T})_{ij}=\min(i,j)\)。又 \(\det L=1\)，故 \(|A|=1\)。
+\(L^{-1}\) 的主对角线为 1、第一条下副对角线为 \(-1\)，其余元素为 0。因此 \(A^{-1}=L^{-\mathsf T}L^{-1}\)，即主对角线前 \(n-1\) 项为 2、末项为 1，相邻副对角线元素为 \(-1\)，其余元素为 0：
+\[A^{-1}=\begin{pmatrix}2&-1&&&0\\-1&2&-1&&\\&\ddots&\ddots&\ddots&\\&&-1&2&-1\\0&&&-1&1\end{pmatrix}.\]
+当 \(n=1\) 时该式理解为 \(A^{-1}=(1)\)。
+
+\item[第 4 题] 若 \(A=ABC\) 且 \(C\) 可逆，则 \(r(A)=r(AB)\)。
+
+反之，由 \(\operatorname{im}(AB)\subseteq\operatorname{im}A\) 及秩相等，两者有共同的像空间。取该空间的一组基，分别对 \(A\) 与 \(AB\) 选取对应的原像，并分别添上其核的一组基，得到定义域中的两组基。令 \(C\) 把 \(A\) 侧的基向量按顺序映到 \(AB\) 侧的基向量，则 \(C\) 可逆，而且在第一组基的每个向量上 \(ABC\) 与 \(A\) 的作用相同，故 \(A=ABC\)。
+
+\item[第 5 题] 按多项式矩阵的等价理解，求其 Smith 标准形。对角项两两的最大公因式为 1，全部对角项的最大公因式也为 1，故前两个不变因子为 1、1；第三个不变因子为行列式因子除以前两个，即首一化后的 \((\lambda+4)(\lambda-2)(\lambda-4)\)。因此 \(A\) 的不变因子为 \(1,1,(\lambda+4)(\lambda-2)(\lambda-4)\)。特征多项式为首一的行列式因子 \((\lambda+4)(\lambda-2)(\lambda-4)\)；最小多项式为最大不变因子，也即同一多项式。由于三个一次因子互不相同，初等因子为 \(\lambda+4\)、\(\lambda-2\)、\(\lambda-4\)。
+
+\item[第 6 题] 二次型矩阵为 \(M=\begin{pmatrix}2a&-1&-1\\-1&2a&1\\-1&1&2a\end{pmatrix}\)。取正交矩阵
+\[U=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\-\frac1{\sqrt3}&\frac1{\sqrt2}&-\frac1{\sqrt6}\\-\frac1{\sqrt3}&0&\frac2{\sqrt6}\end{pmatrix}.\]
+则 \(U^{\mathsf T}MU=\operatorname{diag}(2a+2,2a-1,2a-1)\)。令 \(d_1=|2a+2|^{-1/2}\)（若 \(a=-1\)，取 \(d_1=1\)），令 \(d_2=d_3=|2a-1|^{-1/2}\)（若 \(a=\tfrac12\)，取 \(d_2=d_3=1\)），并取 \(Q=U\operatorname{diag}(d_1,d_2,d_3)\)。在 \(X=QY\) 下，标准形为 \(\operatorname{sgn}(2a+2)y_1^2+\operatorname{sgn}(2a-1)(y_2^2+y_3^2)\)，其中 \(\operatorname{sgn}(0)=0\)。等价地，按 \(a\) 的范围，标准形依次为：\(a>\tfrac12\) 时 \(y_1^2+y_2^2+y_3^2\)；\(a=\tfrac12\) 时 \(y_1^2\)；\(-1<a<\tfrac12\) 时 \(y_1^2-y_2^2-y_3^2\)；\(a=-1\) 时 \(-y_2^2-y_3^2\)；\(a<-1\) 时 \(-y_1^2-y_2^2-y_3^2\)。
+二次型矩阵的特征值为 \(2a+2,2a-1,2a-1\)。其秩为 2 当且仅当 \(a=-1\)：此时特征值为 \(0,-3,-3\)。
+\end{description}
+\end{document}

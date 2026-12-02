@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 国防科技大学 2021 · 数分高代综合}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求曲线 \(y=\dfrac{x^2+1}{x-1}\) 的渐近线。
+
+\item[第 2 题] 二、计算下列极限：1. \(\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}\)；2. \(\displaystyle\lim_{n\to\infty}\sqrt[n]{1+a^{2n}+\cos^2 n}\)。
+
+\item[第 3 题] 三、已知 \(f(x)=x^5\arctan x\)，求 \(f^{(n)}(0)\)。
+
+\item[第 4 题] 四、求曲面 \(z=\sqrt{2+x^2+4y^2}\) 到平面 \(x-2y+3z=1\) 的最近点。
+
+\item[第 5 题] 五、求三重积分 \(\displaystyle\iiint_{\Omega}(xy+2z)\,dV\)，其中 \(\Omega\) 为锥体 \(x^2+y^2=z^2\) 的上半部分与球面 \(x^2+y^2+z^2=4\) 所围成的立体。
+
+\item[第 6 题] 六、已知函数 \(f(x)\) 在 \(\mathbb R\) 上有界且二次可导，证明：存在 \(\xi\in\mathbb R\)，使得 \(f''(\xi)=0\)。
+
+\item[第 7 题] 七、已知 \(A,B\) 为三阶方阵，且 \(A^{-1}BA=6A+BA\)，其中 \(A=\begin{pmatrix}\frac13&0&0\\0&\frac14&0\\0&0&\frac17\end{pmatrix}\)，求 \(B\)。
+
+\item[第 8 题] 八、已知 \(A=\begin{pmatrix}1&b&1\\b&a&1\\1&1&1\end{pmatrix}\) 与 \(B=\begin{pmatrix}0&0&0\\0&1&0\\0&0&4\end{pmatrix}\) 相似，求 \(a,b\) 的值。
+
+\item[第 9 题] 九、已知 \(A,B\) 为 \(n\) 阶实正交矩阵，且 \(|A|\ne|B|\)，证明：\(A+B\) 不可逆。
+
+\item[第 10 题] 十、1. 已知 \(n\) 阶矩阵 \(A\) 满足 \(A^2=A\)，证明：\(A\) 与对角矩阵 \(C=\operatorname{diag}(1,\ldots,1,0,\ldots,0)\) 相似。2. 已知 \(n\) 阶矩阵 \(A,B\) 满足 \(A^2=A\)、\(B^2=B\)、\(AB=BA\)，证明：存在 \(n\) 阶矩阵 \(P\)，使得 \(P^{-1}AP\) 与 \(P^{-1}BP\) 都为对角矩阵，且对角线元素为 0 或 1。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] \(\dfrac{x^2+1}{x-1}=x+1+\dfrac{2}{x-1}\)，故垂直渐近线为 \(x=1\)，斜渐近线为 \(y=x+1\)。
+
+\item[第 2 题] 1. 取对数，\(\ln L=\lim_{x\to0}\dfrac{\ln(\cos x)}{x^2}=-\dfrac12\)，故极限为 \(e^{-1/2}\)。2. 设 \(a\in\mathbb R\)。若 \(|a|\le1\)，被开方数有界且不小于 1，故极限为 1；若 \(|a|>1\)，提取 \(|a|^{2n}\)，得 \(\sqrt[n]{1+a^{2n}+\cos^2n}=a^2\sqrt[n]{1+\dfrac{1+\cos^2n}{a^{2n}}}\to a^2\)。因此极限为 \(\max\{1,a^2\}\)。
+
+\item[第 3 题] 由 \(\arctan x=\displaystyle\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k+1}}{2k+1}\)，有 \(f(x)=\displaystyle\sum_{k=0}^{\infty}\frac{(-1)^k x^{2k+6}}{2k+1}\)。所以当 \(n=2k+6\)（\(k\ge0\)）时，\(f^{(n)}(0)=\dfrac{(-1)^k n!}{2k+1}=\dfrac{(-1)^{(n-6)/2}n!}{n-5}\)；其余非负整数 \(n\) 下，\(f^{(n)}(0)=0\)。
+
+\item[第 4 题] 令 \(\rho=\sqrt{x^2+4y^2}\)。在固定 \(\rho\) 时，\(x-2y\ge-\sqrt2\rho\)，等号当且仅当 \((x,2y)=-\rho(1,-1)/\sqrt2\)。故平面左端的最小值由 \(g(\rho)=-\sqrt2\rho+3\sqrt{2+\rho^2}\) 给出。由 \(g'(\rho)=0\) 得 \(\rho=2/\sqrt7\)，且这是全局最小点。因此曲面上的最近点为 \(P=(-\sqrt{2/7},\,1/\sqrt{14},\,3\sqrt{2/7})\)，并且 \(x-2y+3z=\sqrt{14}>1\)，故曲面与平面不相交。最近距离为 \((\sqrt{14}-1)/\sqrt{14}\)；若也要求平面上的对应最近点，它是 \(P-\dfrac{\sqrt{14}-1}{14}(1,-2,3)\)。
+
+\item[第 5 题] 区域关于坐标平面对称，故 \(\iiint_\Omega xy\,dV=0\)。用球坐标，区域为 \(0\le\rho\le2\)、\(0\le\theta\le\pi/4\)、\(0\le\varphi\le2\pi\)，且 \(z=\rho\cos\theta\)。因此 \(\displaystyle\iiint_\Omega2z\,dV=\int_0^{2\pi}\int_0^{\pi/4}\int_0^2 2\rho^3\cos\theta\sin\theta\,d\rho\,d\theta\,d\varphi=4\pi\)。
+
+\item[第 6 题] 反设 \(f''(x)\ne0\) 对所有 \(x\) 成立。导数具有 Darboux 性质，故 \(f''\) 不可能变号，因而恒正或恒负。由中值定理，\(f'\) 严格单调。若 \(f'\) 严格递增，若某点导数为正，则向右积分使 \(f\) 无界；若处处不为正，则向左导数严格小于某个负数，也使 \(f\) 无界。严格递减的情形同理。均与 \(f\) 有界矛盾，故存在 \(\xi\) 使 \(f''(\xi)=0\)。
+
+\item[第 7 题] 设 \(A=\operatorname{diag}(a_1,a_2,a_3)\)。比较矩阵元，\(B_{ij}a_j/a_i=6a_i\delta_{ij}+B_{ij}a_j\)。当 \(i\ne j\) 时，\(B_{ij}a_j(1/a_i-1)=0\)，故 \(B_{ij}=0\)。当 \(i=j\) 时，\(B_{ii}=6a_i/(1-a_i)\)。代入三个对角元，得到 \(B=\operatorname{diag}(3,2,1)\)。
+
+\item[第 8 题] 相似矩阵迹相等，故 \(a+2=5\)，即 \(a=3\)。又 \(\det A=-(b-1)^2\)，而 \(\det B=0\)，故 \(b=1\)。此时 \(A\) 的特征值为 \(0,1,4\)（例如特征多项式为 \(\lambda(\lambda-1)(\lambda-4)\)），与 \(B\) 的特征值相同且互异，故确实相似。答案：\(a=3,b=1\)。
+
+\item[第 9 题] 令 \(Q=A^{-1}B\)。则 \(Q\) 为正交矩阵，且 \(\det Q=\det B/\det A=-1\)，因为正交矩阵的行列式为 \(\pm1\)。实正交矩阵的非实特征值成共轭对且乘积为 1，故 \(\det Q=-1\) 意味着 \(-1\) 是其特征值。因此 \(I+Q\) 奇异，而 \(A+B=A(I+Q)\)，所以 \(A+B\) 不可逆。
+
+\item[第 10 题] 1. 有 \(\mathbb R^n=\operatorname{im}A\oplus\ker A\)：任意 \(x\) 可写为 \(x=Ax+(x-Ax)\)，其中 \(Ax\in\operatorname{im}A\)，且 \(A(x-Ax)=0\)；交集为零。取 \(\operatorname{im}A\) 与 \(\ker A\) 的基组成基，\(A\) 在此基下为 \(\operatorname{diag}(I_r,0)\)，其中 \(r=\operatorname{rank}A\)，即题设形式的 \(C\)。2. 四个矩阵 \(AB,A(I-B),(I-A)B,(I-A)(I-B)\) 两两乘积为零，且和为 \(I\)。它们的像空间直和为全空间；在各像空间上，\(A,B\) 分别作用为对应的 \(0\) 或 \(1\) 倍恒等变换。取这些像空间的基合并为一组基，即得到所需的 \(P\)，且两矩阵的对角元均为 \(0\) 或 \(1\)。
+\end{description}
+\end{document}

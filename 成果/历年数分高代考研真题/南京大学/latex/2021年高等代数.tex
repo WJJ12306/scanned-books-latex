@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 $f(x)$ 是数域 $P$ 上的七次多项式，且 $(x-1)^3\mid f(x)+1$，$(x+1)^3\mid f(x)-1$，求满足条件的所有 $f(x)$。
+
+\item[第 2 题] 已知 $F=\{a+b\sqrt2+c\sqrt3+d\sqrt6\mid a,b,c,d\in\mathbb Q\}$。
+
+（1）证明 $F$ 为数域；
+
+（2）已知 $\varphi$ 为 $F$ 上的变换，且对任意的 $\alpha,\beta\in F$，有 $\varphi(\alpha+\beta)=\varphi(\alpha)+\varphi(\beta)$，$\varphi(\alpha\beta)=\varphi(\alpha)\varphi(\beta)$，求所有满足条件的 $\varphi$。
+
+\item[第 3 题] 已知 $A=\begin{pmatrix}x_1-1&x_2-1&x_3-1&x_4-1\\x_1^2-1&x_2^2-1&x_3^2-1&x_4^2-1\\x_1^3-1&x_2^3-1&x_3^3-1&x_4^3-1\\x_1^4-1&x_2^4-1&x_3^4-1&x_4^4-1\end{pmatrix}$。求 $|A|$ 及 $|A|$ 的所有代数余子式的和。
+
+\item[第 4 题] 在复数域上解答如下问题：
+
+（1）证明 $n$ 阶矩阵 $A=\begin{pmatrix}0&1&&\\&0&\ddots&\\&&\ddots&1\\1&&&0\end{pmatrix}$ 可对角化；
+
+（2）证明存在可逆矩阵 $P$，使得对任意的 $a_i\in\mathbb C\ (i=0,1,\ldots,n-1)$，都有 $P^{-1}BP$ 为对角矩阵，其中 $B=\begin{pmatrix}a_0&a_1&a_2&\cdots&a_{n-1}\\a_{n-1}&a_0&a_1&\cdots&\\a_{n-2}&a_{n-1}&a_0&\cdots&a_2\\\vdots&\ddots&\ddots&\ddots&a_1\\a_1&\cdots&a_{n-2}&a_{n-1}&a_0\end{pmatrix}$。
+
+\item[第 5 题] 已知 $A,B$ 为 $3$ 阶方阵，且 $2$ 是 $AB$ 的特征值，$\alpha_1=(1,2,3)^{\mathsf T}$、$\alpha_2=(0,1,-1)^{\mathsf T}$ 为对应特征向量。若 $B=\begin{pmatrix}1&0&1\\1&2&1\\2&2&2\end{pmatrix}$，证明 $2$ 也是 $BA$ 的特征值，并求对应的特征向量。
+
+\item[第 6 题] 已知 $V$ 为 $n$ 维线性空间，$\mathcal A\in\operatorname{End}(V)$，其中 $\operatorname{End}(V)$ 表示 $V$ 上所有线性变换构成的线性空间。记 $K(\mathcal A)=\{\mathcal B\in\operatorname{End}(V)\mid\mathcal A\mathcal B=\mathcal O\}$。
+
+（1）证明 $K(\mathcal A)$ 是 $\operatorname{End}(V)$ 的一个线性子空间；
+（2）求满足 $\dim K(\mathcal A)=n$ 的所有 $\mathcal A$。
+
+\item[第 7 题] 在 $\mathbb R[x]_n$ 上定义二元运算 $(f(x),g(x))=\int_0^1f(x)g(x)\,dx$。
+
+（1）证明如上定义的运算是 $\mathbb R[x]_n$ 上的内积；
+
+（2）求基 $1,x,x^2,\ldots,x^{n-1}$ 的度量矩阵；
+
+（3）设 $\mathcal D$ 为 $\mathbb R[x]_n$ 上的微分变换，即 $\mathcal D(f(x))=f'(x)$，$f(x)\in\mathbb R[x]_n$。$\mathcal D^*$ 为 $\mathcal D$ 的共轭变换，求 $(\ker\mathcal D^*)^\perp$。
+
+\item[第 8 题] 已知 $A,B$ 为 $n$ 阶方阵，证明 $r(A-ABA)=r(A)+r(I_n-BA)-n$。
+
+\item[第 9 题] 已知 $A,C$ 为正定矩阵，证明矩阵方程 $AX+XA=C$ 存在唯一解 $B$，且 $B$ 也是正定矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $h(x)=\frac{-3x^5+10x^3-15x}{8}$。直接计算得 $h(x)+1$ 被 $(x-1)^3$ 整除，且 $h(x)-1$ 被 $(x+1)^3$ 整除。因此所有满足整除条件且次数不超过 $7$ 的多项式为 $f(x)=h(x)+(x^2-1)^3(ux+v)$，其中 $u,v\in P$。由于题设要求七次，须且只须 $u\ne0$。这里数域的特征为零。
+
+\item[第 2 题] （1）$F$ 对加法、减法和乘法封闭，且包含 $1$。它是实数域的子环，故无零因子；又因其作为 $\mathbb Q$-向量空间维数有限，对任意非零 $x\in F$，乘法映射 $y\mapsto xy$ 是 $F$ 上的单射，因而满射，存在 $y\in F$ 使 $xy=1$。故 $F$ 是数域。
+
+（2）由乘法性，$\varphi(1)=1$，且 $\varphi$ 固定有理数。又 $\varphi(\sqrt2)^2=2$、$\varphi(\sqrt3)^2=3$，所以分别有 $\varphi(\sqrt2)=\varepsilon\sqrt2$、$\varphi(\sqrt3)=\delta\sqrt3$，其中 $\varepsilon,\delta\in\{1,-1\}$。由加法性及乘法性，所有可能的映射恰为 $\varphi_{\varepsilon,\delta}(a+b\sqrt2+c\sqrt3+d\sqrt6)=a+\varepsilon b\sqrt2+\delta c\sqrt3+\varepsilon\delta d\sqrt6$。这四种选择均给出满足条件的映射。
+
+\item[第 3 题] 每列提出因子 $x_j-1$ 后，剩下的矩阵各行对应多项式 $1,1+x,1+x+x^2,1+x+x^2+x^3$，它们首项系数均为 $1$。因此 $|A|=\prod_{j=1}^4(x_j-1)\prod_{1\le i<j\le4}(x_j-x_i)$。
+令 $e_k$ 为 $x_1,x_2,x_3,x_4$ 的第 $k$ 个基本对称多项式。所有代数余子式之和等于 $\left.\frac{d}{dt}\det(A+t\mathbf1\mathbf1^{\mathsf T})\right|_{t=0}$，其中 $\mathbf1=(1,1,1,1)^{\mathsf T}$。按行展开该导数，即把原矩阵的第 $i$ 行依次替换为全 $1$ 行并求和；各项化为交错行列式后，其对称因子依次为 $e_3,-e_2,e_1,-1$。故所有代数余子式之和为 $\prod_{1\le i<j\le4}(x_j-x_i)(e_3-e_2+e_1-1)$。
+
+\item[第 4 题] （1）$A^n=I_n$，故 $A$ 的最小多项式整除 $x^n-1$。在复数域上 $x^n-1$ 无重根，因此 $A$ 可对角化。
+
+（2）由矩阵形式可知 $B=\sum_{k=0}^{n-1}a_kA^k$。取 $\omega=e^{2\pi i/n}$，令 $P$ 的第 $j$ 列为 $(1,\omega^j,\omega^{2j},\ldots,\omega^{(n-1)j})^{\mathsf T}$，其中 $j=0,1,\ldots,n-1$。这是可逆的 Vandermonde 矩阵，且 $AP=P\operatorname{diag}(1,\omega,\ldots,\omega^{n-1})$。于是 $P^{-1}BP=\operatorname{diag}\bigl(\sum_{k=0}^{n-1}a_k\omega^{jk}\bigr)_{j=0}^{n-1}$，为对角矩阵。
+
+\item[第 5 题] 若 $AB\alpha=2\alpha$，则 $BA(B\alpha)=B(AB\alpha)=2B\alpha$。对题给特征向量，$B\alpha_1=(4,8,12)^{\mathsf T}=4\alpha_1$，$B\alpha_2=(-1,1,0)^{\mathsf T}$，二者均非零。因此它们是 $BA$ 对应于特征值 $2$ 的特征向量；可取 $(1,2,3)^{\mathsf T}$ 和 $(-1,1,0)^{\mathsf T}$。
+
+\item[第 6 题] （1）零变换属于 $K(\mathcal A)$；若 $\mathcal B_1,\mathcal B_2\in K(\mathcal A)$、$c_1,c_2$ 为标量，则 $\mathcal A(c_1\mathcal B_1+c_2\mathcal B_2)=c_1\mathcal A\mathcal B_1+c_2\mathcal A\mathcal B_2=\mathcal O$，故 $K(\mathcal A)$ 为线性子空间。
+（2）$\mathcal A\mathcal B=0$ 当且仅当 $\operatorname{im}\mathcal B\subseteq\ker\mathcal A$，所以 $K(\mathcal A)\cong\operatorname{Hom}(V,\ker\mathcal A)$，从而 $\dim K(\mathcal A)=n\dim\ker\mathcal A$。题设等价于 $\dim\ker\mathcal A=1$，即所有满足 $\operatorname{rank}\mathcal A=n-1$ 的线性变换。
+
+\item[第 7 题] （1）积分运算满足双线性和对称性。若 $f\ne0$，则非零多项式在 $[0,1]$ 上不恒为零，故 $\int_0^1f(x)^2\,dx>0$。因此该运算是内积。
+
+（2）以 $1,x,\ldots,x^{n-1}$ 为序，度量矩阵 $G=(g_{ij})_{0\le i,j\le n-1}$ 满足 $g_{ij}=\int_0^1x^{i+j}\,dx=\frac1{i+j+1}$。
+
+（3）有限维内积空间中 $ (\ker\mathcal D^*)^\perp=\operatorname{im}\mathcal D$。微分变换的像为 $\operatorname{span}\{1,x,\ldots,x^{n-2}\}$（$n=1$ 时为零空间），故这就是所求。
+
+\item[第 8 题] 令 $T=I_n-BA$，则 $A-ABA=AT$。若 $y\in\ker A$，则 $Ty=y-BAy=y$，所以 $\ker A\subseteq\operatorname{im}T$。将 $A$ 限制在 $\operatorname{im}T$ 上，其核为 $\operatorname{im}T\cap\ker A=\ker A$。因此 $r(AT)=r(T)-\dim\ker A=r(T)+r(A)-n$，即所需结论。
+
+\item[第 9 题] 设 $A$、$C$ 为实对称正定矩阵。定义 $B=\int_0^\infty e^{-tA}Ce^{-tA}\,dt$，该积分收敛。由于 $A$ 的特征值均为正，$e^{-tA}\to0$；对被积矩阵求导并积分，得 $AB+BA=C$。对任意非零向量 $v$，有 $v^{\mathsf T}Bv=\int_0^\infty(e^{-tA}v)^{\mathsf T}C(e^{-tA}v)\,dt>0$，故 $B$ 正定。最后，将 $A$ 正交对角化为 $\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$，其中 $\lambda_i>0$。在该基下，齐次方程 $AY+YA=0$ 的元素满足 $(\lambda_i+\lambda_j)y_{ij}=0$，故 $Y=0$。因此解唯一。
+\end{description}
+\end{document}

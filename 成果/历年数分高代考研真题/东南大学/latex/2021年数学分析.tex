@@ -1,0 +1,92 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东南大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\frac{1}{\sqrt{n^2+k}}\)。
+
+\item[第 2 题] 求极限 \(\displaystyle\lim_{x\to0}\frac{e^x+2\cos\sqrt{x}-3}{x^2}\)。
+
+\item[第 3 题] （可能有误）试问微分方程 \(y'+xe^y=1\) 在何处有解？在有解时求出它的解。
+
+\item[第 4 题] 求 \(f(x,y,z)=\frac{x}{y}+\frac{y}{z}+\frac{z}{x}\)（\(x,y,z>0\)）的极值。
+
+\item[第 5 题] 计算累次积分 \(\displaystyle\int_0^1dy\int_y^1\left(\frac{e^{x^2}}{x}-e^{y^2}\right)dx\)。
+
+\item[第 6 题] 计算曲线积分 \(\displaystyle I=\oint_L\frac{x}{x^2+y^2-2}\,dx+\frac{y}{x^2+y^2-2}\,dy\)。其中 \(L:x^2+y^2=4\)，取逆时针方向。
+
+\item[第 7 题] 计算三重积分 \(\displaystyle I=\iiint_V y\sqrt{1-x^2}\,dx\,dy\,dz\)。其中 \(V\) 是由 \(x^2+z^2=1\)、\(y=-\sqrt{x^2+z^2}\) 及 \(y=1\) 所围成的区域。
+
+\item[第 8 题] 求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{x^{n-1}}{n\cdot2^n}\) 的收敛域与和函数。
+
+\item[第 9 题] 问函数项级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^n(1-x)x^n\) 在 \([0,1]\) 上是否一致收敛，并说明理由。
+
+\item[第 10 题] 已知 \(f(x)\) 在 \([a,b]\) 上单调递增，且值域为 \([f(a),f(b)]\)，证明 \(f(x)\) 在 \([a,b]\) 上一致连续。
+
+\item[第 11 题] 已知 \(a_1>0\)，且 \(a_{n+1}=\frac12\left(a_n+\frac4{a_n}\right)\)。
+
+(1) 证明 \(\{a_n\}\) 收敛，并求其极限；
+
+(2) 考察级数 \(\displaystyle\sum_{n=1}^{\infty}\left(\frac{a_n}{a_{n+1}}-1\right)\) 的收敛性。
+
+\item[第 12 题] 已知 \(f_{xy}(x,y)\) 与 \(f_{yx}(x,y)\) 均在 \((x_0,y_0)\) 处连续，证明 \(f_{xy}(x_0,y_0)=f_{yx}(x_0,y_0)\)。
+
+\item[第 13 题] 设 \(f(x)\ge0\)，且无穷积分 \(\displaystyle\int_0^{+\infty}f(x)\,dx\) 收敛。
+
+(1) 证明存在趋近于 \(+\infty\) 的数列 \(\{x_n\}\subset[0,+\infty)\)，使得 \(\lim_{n\to\infty}f(x_n)=0\)。
+
+(2) 请问是否一定有 \(\displaystyle\lim_{x\to+\infty}f(x)=0\)？给出证明或反例。
+
+\item[第 14 题] 已知 \(f(x)\) 在 \([0,1]\) 上连续，且 \(\displaystyle\int_0^1 f(x)\,dx=\int_0^1xf(x)\,dx=0\)，证明 \(f(x)\) 在 \([0,1]\) 上至少有两个零点。
+
+\item[第 15 题] 用有限覆盖定理证明闭区间上的连续函数有最大值与最小值。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对 \(1\le k\le n\)，有 \(n\le\sqrt{n^2+k}\le\sqrt{n^2+n}\)，故 \(\frac{n}{\sqrt{n^2+n}}\le\sum_{k=1}^{n}\frac1{\sqrt{n^2+k}}\le1\)。两端均趋于 \(1\)，由夹逼定理，极限为 \(1\)。
+
+\item[第 2 题] 在实数定义域内取 \(x\to0^+\)。展开得 \(e^x=1+x+\frac{x^2}{2}+o(x^2)\)，\(\cos\sqrt{x}=1-\frac{x}{2}+\frac{x^2}{24}+o(x^2)\)。因此分子为 \(\frac{7}{12}x^2+o(x^2)\)，所求极限为 \(\frac{7}{12}\)。
+
+\item[第 3 题] 令 \(u=e^{-y}>0\)，则 \(u'=-e^{-y}y'=x-u\)，即 \(u'+u=x\)。解得 \(u=x-1+Ce^{-x}\)，所以通解为 \(y=-\ln(x-1+Ce^{-x})\)，其中 \(C\) 为常数，定义区间须满足 \(x-1+Ce^{-x}>0\)。特别地，对任意初始点 \((x_0,y_0)\)，取 \(C=e^{x_0}(e^{-y_0}-x_0+1)\)，括号内在 \(x_0\) 处为正，故该方程在每个初始点附近都有解。
+
+\item[第 4 题] 由均值不等式，\(\frac{x}{y}+\frac{y}{z}+\frac{z}{x}\ge 3\sqrt[3]{\frac{x}{y}\frac{y}{z}\frac{z}{x}}=3\)。当且仅当 \(x=y=z\) 时取等号，故最小值为 \(3\)。函数无最大值，例如取 \((x,y,z)=(t,1,1)\)，函数值为 \(t+1+1/t\to+\infty\)。
+
+\item[第 5 题] 积分区域为 \(0\le y\le x\le1\)。交换积分次序，第一项为 \(\int_0^1\frac{e^{x^2}}x\int_0^xdy\,dx=\int_0^1e^{x^2}dx\)；第二项为 \(\int_0^1(1-y)e^{y^2}dy\)。故原积分等于 \(\int_0^1ye^{y^2}dy=\frac{e-1}{2}\)。在边界处按广义积分理解，积分值有限。
+
+\item[第 6 题] 在 \(L\) 上，\(x^2+y^2-2=2\)，所以 \(I=\frac12\oint_L(x\,dx+y\,dy)=\frac14\oint_Ld(x^2+y^2)=0\)。
+
+\item[第 7 题] 区域可写为 \(x^2+z^2\le1\)、\(-\sqrt{x^2+z^2}\le y\le1\)。先对 \(y\) 积分，得 \(I=\frac12\iint_{x^2+z^2\le1}(1-x^2-z^2)\sqrt{1-x^2}\,dx\,dz\)。令 \(a=\sqrt{1-x^2}\)，则对固定的 \(x\)，\(z\) 的范围为 \([-a,a]\)，且 \(\int_{-a}^a(a^2-z^2)\,dz=\frac43a^3\)。因此 \(I=\frac23\int_{-1}^1(1-x^2)^2dx=\frac{32}{45}\)。
+
+\item[第 8 题] 收敛半径为 \(2\)。当 \(|x|<2\) 且 \(x\ne0\) 时，利用 \(\sum_{n=1}^{\infty}\frac{t^n}{n}=-\ln(1-t)\)，得和函数为 \(-\frac{1}{x}\ln(1-\frac{x}{2})\)；在 \(x=0\) 处级数值为 \(\frac12\)。当 \(x=-2\) 时级数为收敛的交错调和级数，和为 \(\frac12\ln2\)；当 \(x=2\) 时级数发散。因此收敛域为 \([-2,2)\)。
+
+\item[第 9 题] 一致收敛。令 \(a_n(x)=(1-x)x^n\)。对每个 \(x\in[0,1]\)，\(a_n(x)\) 随 \(n\) 单调不增，且 \(\sup_{0\le x\le1}a_n(x)\le\frac1{n+1}\to0\)（对 \(x\in(0,1)\)，最大值在 \(x=n/(n+1)\) 处取得）。由一致交错级数判别法，级数一致收敛。
+
+\item[第 10 题] 单调函数若在某点不连续，则该点存在跳跃：函数值与某侧极限之间（或两侧极限之间）有非空开区间，其中的值不会被函数取到。这与值域恰为整个 \([f(a),f(b)]\) 矛盾。因此 \(f\) 在 \([a,b]\) 上连续。由闭区间上的连续函数一致连续定理，\(f\) 在 \([a,b]\) 上一致连续。
+
+\item[第 11 题] (1) 对任意 \(a_n>0\)，由均值不等式有 \(a_{n+1}\ge2\)，且 \(a_{n+1}-2=\frac{(a_n-2)^2}{2a_n}\)。故从 \(n=2\) 起 \(a_n\ge2\)；当 \(a_n\ge2\) 时，\(a_{n+1}\le a_n\)。于是从第二项起数列单调不增且有下界，故收敛。其极限 \(L\ge2\) 满足 \(L=\frac12(L+4/L)\)，所以 \(L=2\)。
+
+(2) 令 \(q_n=a_n-2\ge0\)（\(n\ge2\)），则 \(q_{n+1}=q_n^2/(2a_n)\le q_n/2\)，故 \(\sum_{n=2}^{\infty}q_n\) 收敛。又 \(0\le\frac{a_n}{a_{n+1}}-1=\frac{a_n-a_{n+1}}{a_{n+1}}=\frac{q_n-q_{n+1}}{a_{n+1}}\le q_n/2\) 对 \(n\ge2\) 成立。因此原级数除首项外绝对收敛，整个级数收敛。
+
+\item[第 12 题] 取充分小的非零 \(h,k\)，令 \(\Delta=f(x_0+h,y_0+k)-f(x_0+h,y_0)-f(x_0,y_0+k)+f(x_0,y_0)\)。先对 \(x\) 再对 \(y\) 使用中值定理，存在趋于 \((x_0,y_0)\) 的点 \((\xi,\eta)\)，使 \(\Delta/(hk)=f_{xy}(\xi,\eta)\)。按相反次序使用中值定理，也有 \(\Delta/(hk)=f_{yx}(\xi',\eta')\)，其中 \((\xi',\eta')\to(x_0,y_0)\)。令 \(h,k\to0\)，利用两混合偏导在该点连续，得到两者在 \((x_0,y_0)\) 的值相等。
+
+\item[第 13 题] (1) 因为非负函数的积分收敛，故 \(\int_n^{n+1}f(x)\,dx\to0\)。对每个充分大的 \(n\)，可取 \(x_n\in[n,n+1]\) 使 \(f(x_n)\le\int_n^{n+1}f(x)\,dx+1/n\)；于是 \(x_n\to+\infty\) 且 \(f(x_n)\to0\)。
+
+(2) 不一定。令 \(f(x)=1\) 于 \(\bigcup_{n=1}^{\infty}[n,n+n^{-2}]\)，其余处令 \(f(x)=0\)。则 \(f\ge0\)，且其无穷积分为 \(\sum_{n=1}^{\infty}n^{-2}<\infty\)，但 \(f(n)=1\)，故 \(f(x)\) 不趋于 \(0\)。
+
+\item[第 14 题] 若 \(f\equiv0\)，结论显然。否则由连续性及 \(\int_0^1f(x)dx=0\)，\(f\) 必取正值和负值。若零点至多一个，则存在唯一零点 \(c\in(0,1)\)，且 \(f\) 在 \(c\) 两侧异号。因此 \((x-c)f(x)\) 在两侧同号，并且不恒为零，故其积分不为零。但 \(\int_0^1(x-c)f(x)dx=\int_0^1xf(x)dx-c\int_0^1f(x)dx=0\)，矛盾。故至少有两个零点。
+
+\item[第 15 题] 设 \(f\) 在闭区间 \([a,b]\) 上连续。对每个 \(c\in[a,b]\)，由连续性可取相对开邻域 \(U_c\)，使得对 \(x\in U_c\)，\(|f(x)-f(c)|<1\)。有限覆盖定理给出有限子覆盖，因而 \(f\) 有界，故存在上确界 \(M\)。若 \(M\) 未取到，则对每个 \(c\)，有 \(f(c)<M\)；由连续性，可取包含 \(c\) 的相对开邻域 \(V_c\)，使其中 \(f(x)<(M+f(c))/2<M\)。这些邻域覆盖 \([a,b]\)，取有限子覆盖 \(V_{c_1},\ldots,V_{c_m}\)。令 \(K=\max_i(M+f(c_i))/2<M\)，则对所有 \(x\in[a,b]\) 都有 \(f(x)<K\)，与 \(M\) 为上确界矛盾。因此 \(f\) 取到最大值。对 \(-f\) 应用同一结论，得 \(f\) 也取到最小值。
+\end{description}
+\end{document}

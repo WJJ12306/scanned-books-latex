@@ -1,0 +1,72 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （原卷一）计算 n 阶行列式：\(D_n=\begin{vmatrix}0&1&2&3&\cdots&n-1\\1&0&1&2&\cdots&n-2\\2&1&0&1&\cdots&n-3\\3&2&1&0&\cdots&n-4\\\vdots&\vdots&\vdots&\vdots&\ddots&\vdots\\n-1&n-2&n-3&n-4&\cdots&0\end{vmatrix}\)。
+
+\item[第 2 题] （原卷二）设 \(A_n=(a_{ij})_{n\times n}\)，\(i,j\in\mathbb Z^+\)，\(a_{ij}\in\mathbb Z\)，\(k\in\mathbb Z\) 且 \(k\ge2\)。证明：\(D_n=\begin{vmatrix}a_{11}-\frac1k&a_{12}&a_{13}&\cdots&a_{1n}\\a_{21}&a_{22}-\frac1k&a_{23}&\cdots&a_{2n}\\\vdots&\vdots&\vdots&\ddots&\vdots\\a_{n1}&a_{n2}&a_{n3}&\cdots&a_{nn}-\frac1k\end{vmatrix}\ne0\)。
+
+\item[第 3 题] （原卷三）已知 \(A,C\) 为正定矩阵，若矩阵方程 \(AX+XA=C\) 有唯一解 \(B\)，证明：\(B\) 是正定矩阵。
+
+\item[第 4 题] （原卷四）已知 \(\mathcal M\) 是 \(M_{2\times2}(\mathbb R)\) 上的线性变换，且对任意 \(\alpha\in M_{2\times2}(\mathbb R)\)，\(\mathcal M(\alpha)=\begin{pmatrix}1&2\\-1&4\end{pmatrix}\alpha\)。求 \(\mathcal M\) 的特征值和特征子空间。
+
+\item[第 5 题] （原卷五）已知 \(A\) 的特征值都是实数，且 \(A\) 的一阶主子式之和和二阶主子式之和都为零，证明：\(A^n=O\)。
+
+\item[第 6 题] （原卷六）已知多项式 \(f_1(x),f_2(x)\) 互素（即 \((f_1(x),f_2(x))=1\)），证明：对任意 \(g(x)\in K[x]\)，有 \((f_1(x)f_2(x),g(x))=(f_1(x),g(x))\cdot(f_2(x),g(x))\)。
+
+\item[第 7 题] （原卷七）已知 \(A\) 是可逆矩阵，证明：\(A=QT\)，其中 \(Q\) 为正交矩阵，\(T\) 为非奇异上三角矩阵。
+
+\item[第 8 题] （原卷八）已知 \(\tau\) 是 \(n\) 维欧氏空间上的线性变换，且 \(\tau^3+\tau=0\)，证明：\(\tau\) 在基下对应的矩阵的迹为 \(0\)。
+
+\item[第 9 题] （原卷九）已知 \(V\) 为无限域上的 \(n\) 维向量空间，\(\alpha_1,\alpha_2,\ldots,\alpha_n\) 为一组基，证明：对任意 \(m>n\)，必存在由 \(m\) 个向量组成的向量组，其中任意 \(n\) 个线性无关。
+
+\item[第 10 题] （原卷十）设 \(A\) 为数域上的方阵，且其特征值全为 \(1\)，证明：对任意正整数 \(s\)，\(A\) 与 \(A^s\) 相似。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记矩阵第 \(i,j\) 个元素为 \(|i-j|\)。依次作行变换 \(R_i\leftarrow R_i-R_{i-1}\)（\(i=n,n-1,\ldots,2\)），再依次作列变换 \(C_j\leftarrow C_j-C_{j-1}\)（\(j=n,n-1,\ldots,2\)），均不改变行列式。所得矩阵为 \(\begin{pmatrix}0&\mathbf 1^T\\\mathbf 1&-2I_{n-1}\end{pmatrix}\)，其中 \(\mathbf 1\) 是全 1 列向量。对 \(n\ge2\)，由分块行列式公式，\(D_n=\det(-2I_{n-1})\bigl(0-\mathbf 1^T(-2I_{n-1})^{-1}\mathbf 1\bigr)=(-2)^{n-1}\frac{n-1}{2}=(-1)^{n-1}(n-1)2^{n-2}\)。当 \(n=1\) 时 \(D_1=0\)。
+
+\item[第 2 题] 反设 \(D_n=0\)，则 \(\frac1k\) 是整数矩阵 \(A_n\) 的特征值，因此是首一整系数特征多项式 \(\chi_{A_n}(t)=\det(tI-A_n)\) 的有理根。由有理根定理，首一整系数多项式的有理根必为整数；但 \(0<\frac1k<1\)，矛盾。因此 \(D_n\ne0\)。
+
+\item[第 3 题] 设 \(A\) 的特征值均为正数。令 \(B_0=\int_0^{\infty}e^{-tA}Ce^{-tA}\,dt\)，该积分收敛。令 \(F(t)=e^{-tA}Ce^{-tA}\)，则 \(F'(t)=-AF(t)-F(t)A\)，且 \(F(0)=C\)、\(F(t)\to0\)（\(t\to\infty\)）。积分后得 \(AB_0+B_0A=C\)。由题设解唯一，\(B=B_0\)。对任意非零向量 \(x\)，\(x^TBx=\int_0^{\infty}(e^{-tA}x)^TC(e^{-tA}x)\,dt>0\)：因为 \(e^{-tA}\) 可逆，故被积函数处处为正。因此 \(B\) 正定。
+
+\item[第 4 题] 记 \(P=\begin{pmatrix}1&2\\-1&4\end{pmatrix}\)。其特征多项式为 \(\det(\lambda I-P)=(\lambda-2)(\lambda-3)\)，故 \(\mathcal M\) 的特征值为 \(2,3\)。左乘 \(P\) 作用于矩阵的每一列；\(P\) 的 \(2\) 特征子空间由 \((2,1)^T\) 张成，\(3\) 特征子空间由 \((1,1)^T\) 张成。因此 \(E_2=\left\{\begin{pmatrix}2a&2b\\a&b\end{pmatrix}:a,b\in\mathbb R\right\}\)，\(E_3=\left\{\begin{pmatrix}a&b\\a&b\end{pmatrix}:a,b\in\mathbb R\right\}\)。
+
+\item[第 5 题] 设 \(A\) 的特征值（按代数重数计）为实数 \(\lambda_1,\ldots,\lambda_n\)。一阶主子式之和为 \(\operatorname{tr}A=\sum_i\lambda_i=0\)；二阶主子式之和等于 \(\sum_{i<j}\lambda_i\lambda_j=0\)。于是 \(\sum_i\lambda_i^2=(\sum_i\lambda_i)^2-2\sum_{i<j}\lambda_i\lambda_j=0\)。由于各 \(\lambda_i\) 为实数，故均为零。特征多项式为 \(t^n\)，由 Cayley–Hamilton 定理得 \(A^n=O\)。
+
+\item[第 6 题] 约定非零多项式的最大公因式取首一代表，并取 \((0,0)=0\)。若 \(g=0\)，则等式左边为 \(f_1f_2\) 的首一代表（若乘积为零则为零），右边为 \(f_1\) 和 \(f_2\) 各自的首一代表之积，故等式成立。
+
+若 \(g\ne 0\) 且 \(f_1\) 或 \(f_2\) 为零，由互素条件可知另一个多项式为非零常数。此时等式两边均为 \(g\) 的首一代表。
+
+以下设 \(f_1,f_2,g\) 均非零。对任一首一不可约多项式 \(p\)，记 \(v_p(f)\) 为 \(p\) 在 \(f\) 中的指数。因 \(f_1,f_2\) 互素，\(v_p(f_1),v_p(f_2)\) 至少有一个为零，因此
+\[
+\min\{v_p(f_1)+v_p(f_2),v_p(g)\}=\min\{v_p(f_1),v_p(g)\}+\min\{v_p(f_2),v_p(g)\}.
+\]
+这说明等式两边每个不可约因子的指数均相同，故两边的首一最大公因式相等。若不约定非零最大公因式首一，则等式应理解为两边相伴。
+
+\item[第 7 题] 对 \(A\) 的列向量作 Gram–Schmidt 正交化。由于 \(A\) 可逆，其列向量线性无关，正交化过程中得到的每个向量均非零。将所得单位正交向量作为列组成矩阵 \(Q\)，则 \(Q^TQ=I\)。Gram–Schmidt 过程表明每个原列向量都是前若干个所得正交向量的线性组合，故 \(T=Q^TA\) 为上三角矩阵，且 \(A=QT\)。由 \(A,Q\) 均可逆，\(T=Q^TA\) 也可逆。
+
+\item[第 8 题] 在复数域上考虑该变换的复化。其最小多项式整除 \(t^3+t=t(t-i)(t+i)\)，此多项式的根互异，故复化可对角化，全部特征值属于 \(\{0,i,-i\}\)。原矩阵为实矩阵，故特征值 \(i,-i\) 的代数重数相同；其余特征值为零。因此特征值之和为零，即矩阵的迹为零。迹与所选基无关，结论对任一基成立。
+
+\item[第 9 题] 取底域中 \(m\) 个互不相同的元素 \(t_1,\ldots,t_m\)，令
+\[
+\beta_i=\alpha_1+t_i\alpha_2+\cdots+t_i^{n-1}\alpha_n\quad(1\leq i\leq m).
+\]
+任取其中 \(n\) 个向量，它们在基 \(\alpha_1,\ldots,\alpha_n\) 下的坐标构成 Vandermonde 矩阵，其行列式为相应参数两两之差的乘积，非零。因此任意 \(n\) 个向量线性无关。
+
+\item[第 10 题] 将 \(A\) 化为 Jordan 标准形，其 Jordan 块均为 \(J=I+N\)，其中 \(N\) 为幂零矩阵。对每个块，\(J^s-I=NQ(N)\)，其中 \(Q(0)=s\ne0\)，故 \(Q(N)\) 可逆，且与 \(N\) 交换。于是对每个 \(r\ge0\)，\((J^s-I)^r=N^rQ(N)^r\)，其秩等于 \(N^r\) 的秩。因此 \(J^s-I\) 与 \(N=J-I\) 有相同的 Jordan 块大小；又 \(J^s\) 的唯一特征值为 \(1\)，故 \(J^s\) 与 \(J\) 相似。对所有 Jordan 块分别应用此结论，得到 \(A^s\) 与 \(A\) 相似。
+\end{description}
+\end{document}

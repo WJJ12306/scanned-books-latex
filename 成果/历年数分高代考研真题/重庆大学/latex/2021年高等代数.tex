@@ -1,0 +1,153 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 重庆大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 n 阶矩阵 \(A\) 的顺序主子式都不为零，证明：存在 n 阶下三角矩阵 \(B\)，使得 \(BA\) 为上三角矩阵。
+
+\item[第 2 题] 已知 \(f(x),g(x)\) 为多项式，且 \(h(x)\) 为首一多项式，证明
+\[
+\bigl(f(x)h(x),g(x)h(x)\bigr)=\bigl(f(x),g(x)\bigr)h(x).
+\]
+
+\item[第 3 题] 已知 \(A=(\alpha_1,\alpha_2,\ldots,\alpha_n)\) 为数域上的 n 阶方阵，且 \(A\) 的前 \(n-1\) 个列向量线性相关，后 \(n-1\) 个向量线性无关，记 \(\beta=\alpha_1+\alpha_2+\cdots+\alpha_n\)。
+
+（1）证明方程组 \(AX=\beta\) 有无穷多解；
+
+（2）求方程组 \(AX=\beta\) 的通解。
+
+\item[第 4 题] 已知 \(A,B\) 为 n 阶正定矩阵，且 \(AB=BA\)，证明 \(AB\) 也为正定矩阵。
+
+\item[第 5 题] 已知矩阵 \(A\) 经过过渡矩阵 \(P\) 变成相似矩阵 \(C\)，且 \(C\) 为对角矩阵，证明矩阵 \(P\) 由 \(A\) 的特征向量构成。
+
+\item[第 6 题] 已知 \(A\) 为数域上的 n 阶方阵，证明若 \(A\) 为幂零矩阵，则对任意正整数 \(k\)，有 \(\operatorname{tr}(A^k)=0\)；反之，若对任意的 \(1\le k\le n\)，均有 \(\operatorname{tr}(A^k)=0\)，则 \(A\) 为幂零矩阵。
+
+\item[第 7 题] 解答如下问题：
+
+（1）已知 \(A\) 是实反称矩阵，证明 \(Q=(E-A)(E+A)^{-1}\) 为正交矩阵；
+
+（2）已知 \(Q\) 为正交矩阵，且 \(E+Q\) 可逆，证明存在实反称矩阵 \(A\)，使得 \(Q=(E-A)(E+A)^{-1}\)。
+
+\item[第 8 题] 已知 \(V_1\) 是方程组 \(x_1+x_2+\cdots+x_n=0\) 的解空间，\(V_2\) 是方程组 \(x_1=x_2=\cdots=x_n\) 的解空间，证明 \(\mathbb R^n=V_1\oplus V_2\)。
+
+\item[第 9 题] 证明：一个实二次型可以分解为两个实系数的一次齐次多项式的乘积的充要条件是：它的秩为 2 且符号差为 0，或它的秩为 1。
+
+\item[第 10 题] 已知 \(A,B\) 分别为 \(n\times m\) 与 \(m\times n\) 阶矩阵。
+
+（1）证明 \(|I_n-AB|=|I_m-BA|\)，其中 \(I_n,I_m\) 分别为 n 阶与 m 阶的单位矩阵；
+
+（2）计算行列式
+\[
+D_n=\begin{vmatrix}
+1+a_1+x_1&a_1+x_2&a_1+x_3&\cdots&a_1+x_n\\
+a_2+x_1&1+a_2+x_2&a_2+x_3&\cdots&a_2+x_n\\
+a_3+x_1&a_3+x_2&1+a_3+x_3&\cdots&a_3+x_n\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+a_n+x_1&a_n+x_2&a_n+x_3&\cdots&1+a_n+x_n
+\end{vmatrix}.
+\]
+
+\item[第 11 题] 已知 \(\varphi\) 为 n 维线性空间 \(V\) 上的线性变换，\(f(\lambda)\) 是它的特征多项式，且 \(f(\lambda)=f_1(\lambda)f_2(\lambda)\)，其中 \((f_1(\lambda),f_2(\lambda))=1\)，记 \(V_1=\operatorname{Im}f_1(\varphi),\ V_2=\operatorname{Im}f_2(\varphi)\)。证明：
+（1）\(V_1=\ker f_2(\varphi),\ V_2=\ker f_1(\varphi)\)；
+（2）\(V_1,V_2\) 为 \(\varphi\)-子空间，且 \(V\) 是 \(V_1\) 与 \(V_2\) 的直和。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记 \(\Delta_k\) 为 \(A\) 的前 k 阶顺序主子式，并令 \(\Delta_0=1\)。高斯消元第 k 步的主元为 \(\Delta_k/\Delta_{k-1}\)，均非零，故无需交换行即可消元，得到 \(A=LU\)，其中 \(L\) 为可逆下三角矩阵，\(U\) 为上三角矩阵。取 \(B=L^{-1}\)，则 \(B\) 为下三角矩阵，且 \(BA=U\) 为上三角矩阵。
+
+\item[第 2 题] 按通常约定，多项式取自同一域上的多项式环，非零多项式组的最大公因式取首一，且 \((0,0)=0\)。
+
+若 \(f=g=0\)，则 \(fh=gh=0\)，两边均为零多项式，结论成立。
+
+否则，设 \(d=(f,g)\) 为首一最大公因式。因为 \(d\mid f\) 且 \(d\mid g\)，所以 \(dh\mid fh\) 且 \(dh\mid gh\)。又由 Bézout 等式，存在多项式 \(a,b\)，使得 \(af+bg=d\)，从而
+\[
+a(fh)+b(gh)=dh.
+\]
+因此 \(fh\) 和 \(gh\) 的任一公因式都整除 \(dh\)，故 \(dh\) 是它们的最大公因式。由于 \(d\) 和 \(h\) 均首一，\(dh\) 也首一，于是
+\[
+(fh,gh)=dh=(f,g)h.
+\]
+
+\item[第 3 题] 由于 \(\alpha_2,\ldots,\alpha_n\) 线性无关，而 \(\alpha_1,\ldots,\alpha_{n-1}\) 线性相关，存在唯一的系数 \(c_2,\ldots,c_{n-1}\)，使
+\[
+\alpha_1=\sum_{i=2}^{n-1}c_i\alpha_i.
+\]
+因此
+\[
+\beta=\sum_{i=2}^{n-1}(1+c_i)\alpha_i+\alpha_n.
+\]
+因 \(\alpha_2,\ldots,\alpha_n\) 线性无关，方程 \(AX=\beta\) 等价于 \(x_1c_i+x_i=1+c_i\ (2\le i\le n-1)\) 及 \(x_n=1\)。令 \(x_1=1+t\)，通解为
+\[
+X=(1+t,\,1-c_2t,\ldots,1-c_{n-1}t,\,1)^{\mathsf T},\qquad t\text{ 任意}.
+\]
+在实数域或复数域上，参数取值无穷多，故方程有无穷多解。
+
+\item[第 4 题] 实正定矩阵 \(A,B\) 均为对称矩阵。由 \(AB=BA\)，有 \((AB)^{\mathsf T}=BA=AB\)，故 \(AB\) 对称。又因两个相互可交换的实对称矩阵可同时正交对角化，存在正交矩阵 \(U\)，使 \(U^{\mathsf T}AU=\operatorname{diag}(a_1,\ldots,a_n)\)、\(U^{\mathsf T}BU=\operatorname{diag}(b_1,\ldots,b_n)\)，其中 \(a_i,b_i>0\)。于是 \(U^{\mathsf T}ABU=\operatorname{diag}(a_1b_1,\ldots,a_nb_n)\) 正定，故 \(AB\) 正定。
+
+\item[第 5 题] 按通常约定 \(C=P^{-1}AP\)，故 \(AP=PC\)。设 \(P=(p_1,\ldots,p_n)\)，且 \(C=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)。比较两边的列，得 \(Ap_i=\lambda_i p_i\)。由于 \(P\) 可逆，每个 \(p_i\ne0\)，所以 \(p_i\) 是 \(A\) 的特征向量，因而 \(P\) 的列由 \(A\) 的特征向量构成。
+
+\item[第 6 题] 若 \(A\) 幂零，则 \(A^k\) 也幂零。幂零矩阵的特征值全为零，故其迹为零，于是 \(\operatorname{tr}(A^k)=0\)。反之，设特征多项式为
+\[
+\chi_A(\lambda)=\lambda^n+c_1\lambda^{n-1}+\cdots+c_n,
+\]
+并令 \(s_i=\operatorname{tr}(A^i)\)。Newton 恒等式给出，对 \(1\le k\le n\)，
+\[
+k c_k+c_{k-1}s_1+c_{k-2}s_2+\cdots+c_1s_{k-1}+s_k=0.
+\]
+由题设 \(s_1=\cdots=s_n=0\)，逐次得 \(c_1=\cdots=c_n=0\)。所以 \(\chi_A(\lambda)=\lambda^n\)，由 Cayley–Hamilton 定理，\(A^n=0\)，即 \(A\) 幂零。
+
+\item[第 7 题] （1）先证 \(E+A\) 可逆：若 \((E+A)x=0\)，则 \(0=x^{\mathsf T}(E+A)x=x^{\mathsf T}x\)，因为 \(A^{\mathsf T}=-A\) 蕴含 \(x^{\mathsf T}Ax=0\)，故 \(x=0\)。又因 \(E-A\) 与 \(E+A\) 及其逆相互可交换，
+\[
+Q^{\mathsf T}Q=(E-A)^{-1}(E+A)(E-A)(E+A)^{-1}=E.
+\]
+因此 \(Q\) 正交。
+
+
+（2）令 \(A=(E-Q)(E+Q)^{-1}\)。利用 \(Q^{\mathsf T}=Q^{-1}\)，可得
+\[
+A^{\mathsf T}=(E+Q^{-1})^{-1}(E-Q^{-1})=(E+Q)^{-1}(Q-E)=-A,
+\]
+故 \(A\) 为实反称矩阵。并且 \(A\) 与 \(Q\) 可交换，且 \(A(E+Q)=E-Q\)，整理得 \(E-A=Q(E+A)\)。由（1）知 \(E+A\) 可逆，于是 \(Q=(E-A)(E+A)^{-1}\)。
+
+\item[第 8 题] 令 \(e=(1,\ldots,1)^{\mathsf T}\)。对任意 \(x=(x_1,\ldots,x_n)^{\mathsf T}\in\mathbb R^n\)，有分解
+\[
+x=\left(x-\frac{x_1+\cdots+x_n}{n}e\right)+\frac{x_1+\cdots+x_n}{n}e.
+\]
+第一项坐标和为零，属于 \(V_1\)；第二项各坐标相等，属于 \(V_2\)，故 \(\mathbb R^n=V_1+V_2\)。若 \(x\in V_1\cap V_2\)，则 \(x=ce\) 且 \(nc=0\)，所以 \(c=0\)，交集仅为零向量。因此此和为直和。
+
+\item[第 9 题] 设二次型为 \(q\)。若 \(q=L_1L_2\)，其中 \(L_1,L_2\) 是非零实线性齐次式：若二者线性无关，取它们为两个坐标，则 \(q=uv=\frac{(u+v)^2-(u-v)^2}{4}\)，故秩为 2，正、负惯性指数各为 1，符号差为 0；若二者线性相关，则 \(q=cL_1^2\ (c\ne0)\)，秩为 1。
+反之，若秩为 1，经实可逆线性变换可写成 \(q=c y_1^2=(y_1)(c y_1)\)，其中 \(c\ne0\)。若秩为 2 且符号差为 0，则正、负惯性指数均为 1，经实可逆线性变换可写成 \(q=y_1^2-y_2^2=(y_1-y_2)(y_1+y_2)\)。故两种情形都可分解为两个实一次齐次式的乘积。
+
+\item[第 10 题] （1）考虑分块矩阵 \(M=\begin{pmatrix}I_n&A\\B&I_m\end{pmatrix}\)。分别对两个对角单位块作 Schur 补，得
+\[
+\det M=\det(I_m-BA)=\det(I_n-AB),
+\]
+故所证成立。
+
+
+（2）令 \(a=(a_1,\ldots,a_n)^{\mathsf T}\)、\(x=(x_1,\ldots,x_n)^{\mathsf T}\)、\(e=(1,\ldots,1)^{\mathsf T}\)，则 \(D_n=\det(I_n+ae^{\mathsf T}+ex^{\mathsf T})\)。取 \(U=(a\ e)\)、\(V=\begin{pmatrix}e^{\mathsf T}\\x^{\mathsf T}\end{pmatrix}\)，由 \(\det(I+UV)=\det(I+VU)\)，
+\[
+D_n=\det\begin{pmatrix}1+\sum_i a_i&n\\\sum_i a_ix_i&1+\sum_i x_i\end{pmatrix}
+=\left(1+\sum_{i=1}^n a_i\right)\left(1+\sum_{i=1}^n x_i\right)-n\sum_{i=1}^n a_ix_i.
+\]
+
+\item[第 11 题] 由 Cayley–Hamilton 定理，\(f_1(\varphi)f_2(\varphi)=0\)。因此 \(\operatorname{Im}f_1(\varphi)\subseteq\ker f_2(\varphi)\)。又由互素条件，存在多项式 \(u,v\) 使 \(uf_1+vf_2=1\)。若 \(x\in\ker f_2(\varphi)\)，则
+\[
+x=u(\varphi)f_1(\varphi)x+v(\varphi)f_2(\varphi)x=u(\varphi)f_1(\varphi)x\in V_1,
+\]
+故 \(V_1=\ker f_2(\varphi)\)。交换下标同理得 \(V_2=\ker f_1(\varphi)\)。
+由于多项式变换与 \(\varphi\) 可交换，两个像空间均为 \(\varphi\)-不变子空间。对任意 \(x\in V\)，Bézout 等式给出 \(x=u(\varphi)f_1(\varphi)x+v(\varphi)f_2(\varphi)x\in V_1+V_2\)，故 \(V=V_1+V_2\)。若 \(x\in V_1\cap V_2\)，则 \(f_1(\varphi)x=f_2(\varphi)x=0\)，再用 Bézout 等式得 \(x=0\)。所以 \(V=V_1\oplus V_2\)。
+\end{description}
+\end{document}

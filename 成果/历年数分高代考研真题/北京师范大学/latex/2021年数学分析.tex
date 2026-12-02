@@ -1,0 +1,87 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）已知 \(\displaystyle \lim_{n\to+\infty} n^{2n\ln\frac{1}{n}}a_n=1\)，判断级数 \(\displaystyle \sum_{n=1}^{+\infty}a_n\) 的收敛性。
+
+\item[第 2 题] （20 分）二、（20分）设 \(0<a<b<+\infty\)，证明：存在 \(\theta\in(a,b)\)，使得 \(\displaystyle ae^b-be^a=(1-\theta)e^\theta(a-b)\)。
+
+\item[第 3 题] （20 分）三、（20分）设 \(f(x)=\arctan x\)，\(A\) 为常数，若 \(\displaystyle B=\lim_{n\to+\infty}\left(\sum_{k=1}^{n}f\left(\frac{k}{n}\right)-An\right)\) 存在且有限，求 \(A\) 和 \(B\)。
+
+\item[第 4 题] （20 分）四、（20分）证明题：1. 若 \(f\in C(a,b)\)，其中 \((a,b)\) 为有限区间，证明：\(f\) 在 \((a,b)\) 上一致连续当且仅当 \(f(a+0)\) 和 \(f(b-0)\) 都存在。2. 若区间为 \((a,+\infty)\) 形式，上述结论是否仍成立？叙述你的结论并证明。
+
+\item[第 5 题] （20 分）五、（20分）判断函数项级数 \(\displaystyle S(x)=\sum_{n=1}^{+\infty}\frac{x^{2n}}{n(2n+1)}\) 的收敛域，并求级数 \(\displaystyle S=\sum_{n=1}^{+\infty}\frac{1}{n(2n+1)2^n}\) 的和。
+
+\item[第 6 题] （15 分）六、（15分）求曲线 \((x^2+y^2)^2=32xy\) 和曲线 \((x^2+y^2)^2=8xy\) 在第一象限所围图形的面积。
+
+\item[第 7 题] （20 分）七、（20分）计算曲线积分 \(\displaystyle I=\oint_C\frac{x\,dy-y\,dx}{x^2+8y^2}\)，其中 \(C\) 是以点 \((1,0)\) 为圆心、\(R\) 为半径的圆（\(R>0\) 且 \(R\ne1\)），取逆时针方向。
+
+\item[第 8 题] （20 分）八、（20分）判断含参变量积分 \(\displaystyle f(t)=\int_0^1\frac1{x^t}\sin\frac1x\,dx\) 在开区间 \((0,2)\) 上的一致收敛性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由已知条件，\(a_n\sim n^{-2n\ln(1/n)}=\exp\bigl(2n(\ln n)^2\bigr)\)，故 \(a_n\not\to0\)（事实上 \(a_n\to+\infty\)）。级数发散。
+
+\item[第 2 题] 令 \(q(x)=(1-x)e^x\)，则 \(q'(x)=-xe^x<0\)（\(x>0\)）。设 \(d=b-a>0\)，并令 \(R=(ae^b-be^a)/(a-b)\)。直接化简得
+\[
+R-q(a)=\frac{ae^a(e^d-d-1)}{a-b}<0,
+\qquad
+R-q(b)=\frac{be^a((1-d)e^d-1)}{a-b}>0.
+\]
+这里用到 \(e^d>1+d\) 以及 \((1-d)e^d<1\)（后者由该函数在 \(d>0\) 上严格递减且在 \(0\) 处等于 \(1\) 得到）。因此 \(q(b)<R<q(a)\)。由连续性，存在 \(\theta\in(a,b)\) 使 \(q(\theta)=R\)，即所证等式。
+
+\item[第 3 题] 对光滑函数的右端点黎曼和应用梯形公式（或 Euler–Maclaurin 公式），有
+\[
+\sum_{k=1}^n f(k/n)=n\int_0^1 f(x)\,dx+\frac{f(1)-f(0)}2+o(1).
+\]
+故极限有限要求且只可能有 \(A=\int_0^1\arctan x\,dx\)。分部积分得
+\[
+A=\left[x\arctan x-\frac12\ln(1+x^2)\right]_0^1=\frac\pi4-\frac12\ln2.
+\]
+于是 \(B=(f(1)-f(0))/2=\pi/8\)。
+
+\item[第 4 题] 1. 这里端点极限指有限实数极限。若 \(f\) 一致连续，则对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使同处于端点 \(a\) 的 \(\delta\)-邻域内的任意 \(x,y\) 满足 \(|f(x)-f(y)|<\varepsilon\)。因此当 \(x,y\to a+\) 时函数值满足 Cauchy 条件，实数完备性给出有限极限 \(f(a+0)\)；在 \(b\) 端同理。反之，若两个端点极限都存在，将 \(f\) 在端点分别取为这些极限，便得到闭区间 \([a,b]\) 上的连续延拓。闭区间上的连续函数一致连续，故原函数在 \((a,b)\) 上一致连续。
+
+
+2. 原来的“当且仅当端点有限极限存在”不能直接推广为半直线上的判别。对连续的 \(f:(a,+\infty)\to\mathbb R\)，一致连续仍必然推出有限的 \(f(a+0)\)：证明与第1问端点处的 Cauchy 论证相同。但仅有此极限并不足够，例如 \(f(x)=(x-a)^2\) 在 \(a+\) 有有限极限，却不一致连续。另一方面，一致连续也不要求在无穷远有有限极限，例如 \(\sin x\) 一致连续但在 \(+\infty\) 无极限。若额外有有限的 \(\lim_{x\to+\infty}f(x)\) 且有限的 \(f(a+0)\)，则这两个条件足以推出一致连续：作变量替换 \(s=(x-a)/(1+x-a)\)，将 \((a,+\infty)\) 映到 \((0,1)\)，两个有限端点极限使复合函数连续延拓到紧区间 \([0,1]\)，因而一致连续；且映射 \(x\mapsto s\) 是 Lipschitz 的，所以 \(f\) 一致连续。
+
+\item[第 5 题] 系数的 \(n\) 次方根趋于 \(1\)，故收敛半径为 \(1\)。当 \(|x|=1\) 时，级数与 \(\sum 1/n^2\) 同阶而收敛；当 \(|x|>1\) 时通项不趋于零。因此实数收敛域为 \([-1,1]\)。对 \(|x|<1\)，利用 \(1/[n(2n+1)]=1/n-2/(2n+1)\)，得
+\[
+S(x)=-\ln(1-x^2)-2\left(\frac{\operatorname{artanh}x}{x}-1\right),
+\]
+其中 \(x=0\) 处取连续延拓值。题设的和为 \(S(1/\sqrt2)\)，故
+\[
+S=2+\ln2-\sqrt2\ln(3+2\sqrt2).
+\]
+
+\item[第 6 题] 取极坐标，\(x=r\cos\theta,\ y=r\sin\theta\)，其中 \(0\leq\theta\leq\pi/2\)。两曲线分别给出 \(r^2=16\sin2\theta\) 与 \(r^2=4\sin2\theta\)。所求两曲线之间的面积为
+\[
+\frac12\int_0^{\pi/2}(16-4)\sin2\theta\,d\theta=6.
+\]
+
+\item[第 7 题] 令 \(u=x,\ v=\sqrt8\,y\)，则
+\[
+\frac{x\,dy-y\,dx}{x^2+8y^2}=\frac1{\sqrt8}\frac{u\,dv-v\,du}{u^2+v^2}=\frac1{\sqrt8}\,d\arg(u+iv).
+\]
+变换保持方向。若 \(R<1\)，曲线不包围原点，绕数为 \(0\)，故 \(I=0\)。若 \(R>1\)，曲线逆时针绕原点一周，故 \(I=2\pi/\sqrt8=\pi/\sqrt2\)。
+
+\item[第 8 题] 对每个固定的 \(t\in(0,2)\)，令 \(u=1/x\)，积分在零点附近化为 \(\int_1^{+\infty}u^{t-2}\sin u\,du\)，由 Dirichlet 判别法收敛。但收敛不一致：对任意大的 \(A=2\pi m\)，有
+\[
+\lim_{t\to2^-}\int_A^{A+\pi/2}u^{t-2}\sin u\,du=\int_A^{A+\pi/2}\sin u\,du=1.
+\]
+因此这些尾段积分对 \(t\in(0,2)\) 的上确界不趋于零，违反一致收敛的 Cauchy 准则。故该含参积分不一致收敛。
+\end{description}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 首都师范大学 2021 · 高等代数}
+\end{center}
+\noindent\textit{确认缺题或缺文（第 9 大题；第 10 大题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求行列式：\(D=\begin{vmatrix}17&0&0&0&0&0&0&0&0&18\\0&13&0&0&0&0&0&0&14&0\\0&0&9&0&0&0&0&10&0&0\\0&0&0&5&0&0&6&0&0&0\\0&0&0&0&1&2&0&0&0&0\\0&0&0&0&3&4&0&0&0&0\\0&0&0&7&0&0&8&0&0&0\\0&0&11&0&0&0&0&12&0&0\\0&15&0&0&0&0&0&0&16&0\\19&0&0&0&0&0&0&0&0&20\end{vmatrix}\)。
+
+\item[第 2 题] 二、判断下列整系数多项式在有理数域上是否可约。1. \(1+x+x^2+x^3+x^4\)；2. \(x^3+4x+3\)。
+
+\item[第 3 题] 三、设 \(A\in\mathbb F^{n\times n}\)，证明：\(|A|=0\) 等价于存在非零的 \(C\in\mathbb F^{n\times n}\)，使得 \(CA=0\)。
+
+\item[第 4 题] 四、已知 \(A=\begin{pmatrix}1&-1&1&-1\\2&-2&2&-2\\-3&3&-3&3\\-4&4&-4&4\end{pmatrix}\)，求 \(A\) 的特征多项式、最小多项式、Jordan 标准形，并判断 \(A\) 是否可对角化。
+
+\item[第 5 题] 五、设 \(A,B\) 为 \(n\) 阶半正定矩阵，证明：\(\operatorname{tr}(AB)\ge 0\)。
+
+\item[第 6 题] 六、设 \(f\) 为特征不为 \(11\) 的域上的 \(n\) 维线性空间 \(V\) 上线性变换，\(p(x)=x^2+2\)，\(q(x)=x+3\)，而 \(p(x)q(x)\) 为 \(f\) 的零化多项式，证明：\(V=p(f)V\oplus q(f)V\)。
+
+\item[第 7 题] 七、设 \(\mathcal A\) 为 \(n\) 维线性空间 \(V\) 上的线性变换，其特征多项式为 \(p(x)\)，设 \(W\) 为 \(V\) 的不变子空间，\(\mathcal A|_W\) 的特征多项式为 \(q(x)\)，证明：\(q(x)\mid p(x)\)。
+
+\item[第 8 题] 八、设 \(V\) 为数域 \(P\) 上次数小于 \(n\) 的多项式及零多项式构成的线性空间，令变换 \(\mathcal A(f(x))=(x+1)f'(x)\)，\(f(x)\in V\)。证明：\(\mathcal A\) 为 \(V\) 上线性变换，并求其特征值、特征向量。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将行按 \((1,10),(2,9),(3,8),(4,7),(5,6)\) 分组，并将列按 \((1,10),(2,9),(3,8),(4,7),(5,6)\) 分组。行列置换相同，行列式符号相乘为 \(+1\)，所得矩阵为分块对角矩阵，其五个 \(2\times2\) 对角块的行列式依次为 \(17\cdot20-18\cdot19=-2\)、\(13\cdot16-14\cdot15=-2\)、\(9\cdot12-10\cdot11=-2\)、\(5\cdot8-6\cdot7=-2\)、\(1\cdot4-2\cdot3=-2\)。故 \(D=(-2)^5=-32\)。
+
+\item[第 2 题] 1. \(1+x+x^2+x^3+x^4=\Phi_5(x)\)，是第五分圆多项式，故在 \(\mathbb Q[x]\) 中不可约。也可将其作平移，\(\Phi_5(x+1)=x^4+5x^3+10x^2+10x+5\)，由 Eisenstein 判别法（素数 5）知不可约。
+
+2. 三次多项式在 \(\mathbb Q[x]\) 中可约当且仅当有有理根。由有理根定理，可能的有理根为 \(\pm1,\pm3\)；代入分别得到 \(8,-2,42,-36\)，均不为零。因此该多项式不可约。
+
+\item[第 3 题] 若 \(|A|=0\)，则 \(A\) 奇异，存在非零行向量 \(u\) 使 \(uA=0\)。取一个非零矩阵 \(C\)，令其第一行为 \(u\)，其余行为零，则 \(CA=0\)。反之，若存在非零 \(C\) 使 \(CA=0\)，则 \(C\) 至少有一行非零；该行是 \(A\) 的非零左零向量，故 \(A\) 奇异，从而 \(|A|=0\)。
+
+\item[第 4 题] 令 \(u=(1,2,-3,-4)^T\)，\(v=(1,-1,1,-1)^T\)，则 \(A=uv^T\)，且 \(v^Tu=1-2-3+4=0\)，所以 \(A^2=0\)。由于 \(A\ne0\)，最小多项式为 \(m_A(x)=x^2\)。\(A\) 为非零平方为零的秩一矩阵，特征多项式为 \(\chi_A(x)=x^4\)，Jordan 标准形为 \(J_2(0)\oplus J_1(0)\oplus J_1(0)\)。因最小多项式有二重根，\(A\) 不可对角化。
+
+\item[第 5 题] 半正定矩阵有半正定平方根 \(A^{1/2}\)。由迹的循环性质，\(\operatorname{tr}(AB)=\operatorname{tr}(A^{1/2}BA^{1/2})\)。矩阵 \(A^{1/2}BA^{1/2}\) 半正定，因为对任意向量 \(x\)，有 \(x^*A^{1/2}BA^{1/2}x=(A^{1/2}x)^*B(A^{1/2}x)\ge0\)。半正定矩阵的特征值均非负，故其迹非负，结论成立。
+
+\item[第 6 题] \(p(-3)=11\ne0\)，故 \(p,q\) 互素。由 Bézout 等式，存在多项式 \(a,b\) 使 \(a(x)p(x)+b(x)q(x)=1\)。对任意 \(z\in V\)，有 \(z=a(f)p(f)z+b(f)q(f)z\)，所以 \(V=p(f)V+q(f)V\)。若 \(y\in p(f)V\cap q(f)V\)，则 \(y=p(f)u=q(f)v\)。由 \(p(f)q(f)=0\)，得 \(p(f)y=q(f)y=0\)；将 Bézout 等式作用于 \(y\)，得 \(y=0\)。故交为零，直和分解成立。
+
+\item[第 7 题] 取适配于 \(W\) 的一组基，\(\mathcal A\) 的矩阵为分块上三角矩阵，其对角块分别为 \(\mathcal A|_W\) 的矩阵和诱导变换在商空间 \(V/W\) 上的矩阵。因此其特征多项式是这两个对角块特征多项式的乘积，故 \(q(x)\) 整除 \(p(x)\)。
+
+\item[第 8 题] 对任意 \(f,g\in V\) 和 \(a,b\in P\)，有 \(\mathcal A(af+bg)=a\mathcal A(f)+b\mathcal A(g)\)。且 \((x+1)f'(x)\) 的次数仍小于 \(n\)，因此 \(\mathcal A\) 是 \(V\) 上的线性变换。
+取基 \(1,x+1,\ldots,(x+1)^{n-1}\)，则对 \(k=0,1,\ldots,n-1\)，有 \(\mathcal A((x+1)^k)=k(x+1)^k\)。故特征值为 \(0,1,\ldots,n-1\)；对应特征值 \(k\) 的全部特征向量为 \(c(x+1)^k\)，其中 \(c\in P\) 且 \(c\ne0\)。
+\end{description}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东理工大学 2018 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（原卷第1题：序列小问的具体要求；原卷第1题：不等式小问；原卷第2题：曲面积分小问；原卷第2题：二次式极值小问；原卷第2题：一致收敛小问）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. （1）求极限 \(\displaystyle\lim_{x\to0}\frac{\cos x-e^{-x/2}}{\sin^4x}\)。
+
+（2）数列题。缺失。
+
+（3）证明级数 \(\displaystyle\sum_{n=1}^{\infty}\left[\frac1n-\ln\left(\frac{n+1}{n}\right)\right]\) 收敛。
+
+（4）对数不等式题。缺失。
+
+\item[第 2 题] 2. 已知 \(f(x)\) 为上凸函数，证明 \(\displaystyle F(x)=\frac1x\int_0^x f(t)\,dt\) 为上凸函数。
+\(x^2+y^2=z\) 被 \(2x+2y-z+2=0\) 截，求 \(\iint(2x+2y-z+2)(dy\,dz+dz\,dx+)\)。
+\(z=x^2+?xy+?y^2\) 在限制 \(x^2+y^2=25\) 下的极限点、极值。
+\(w=(u,v),\ x=v,\ y=u/v,\ xz+y=w\)，化方程 \(\displaystyle y\frac{\partial^2z}{\partial y^2}+2\frac{\partial z}{y}=\frac2x\)。
+（一致收敛题）
+
+\item[第 3 题] 3. 已知 \(f(x)\) 与 \(g(x)\) 在 \([0,1]\) 上连续，且 \(f(x)\ge0,\ g(x)>0\)，证明
+\[\lim_{n\to\infty}\left[\int_0^1 f^n(x)g(x)\,dx\right]^{1/n}=\max_{x\in[0,1]}f(x).\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）因为 \(\cos x-e^{-x/2}=x/2+O(x^2)\)、\(\sin^4x\sim x^4\)，所以商等价于 \(1/(2x^3)\)。右极限为 \(+\infty\)，左极限为 \(-\infty\)，故所求极限不存在。
+
+（2）缺失。
+
+（3）由 Taylor 公式，
+\[
+\ln\left(1+\frac1n\right)=\frac1n-\frac1{2n^2}+O(n^{-3}).
+\]
+故通项等价于 \(1/(2n^2)\)，由比较判别法，级数收敛。
+
+（4）缺失。
+
+\item[第 2 题] 上凸函数题：在 \(f\) 定义于含所需线段的区间、且 \(x\ne0\) 的适用范围内，代换得 \(F(x)=\int_0^1 f(sx)\,ds\)。按上凸表示凹函数，对每个 \(s\in[0,1]\)，\(f(sx)\) 关于 \(x\) 为凹函数，积分保持凹性，故 \(F\) 上凸。
+变量变换题：原页的一阶导数项分母印作 \(y\)，并写有 \(w=(u,v)\)，字面不完整。若分别理解为 \(\partial z/\partial y\) 和 \(w=w(u,v)\)，则 \(u=xy,\ v=x,\ w=xz+y\)，在固定 \(x\) 对 \(y\) 求导时，\(z_y=w_u-1/v\)，\(z_{yy}=v w_{uu}\)。代入得到 \(u w_{uu}+2w_u=4/v\)，其中 \(v\ne0\)。
+曲面积分的微分形式、极值题的系数及一致收敛题的具体题面均缺失，无法确定答案。
+
+\item[第 3 题] 令 \(M=\max f\)。有 \(\int_0^1 f^n g\leq M^n\int_0^1g\)，故上极限不超过 \(M\)。若 \(M>0\)，对任意 \(0<\varepsilon<M\)，在某个最大值点的邻域内有 \(f\geq M-\varepsilon\)，且该邻域上 \(g\) 的积分为正，所以积分的 \(n\) 次方根下极限至少为 \(M-\varepsilon\)。令 \(\varepsilon\to0\) 得极限为 \(M\)；若 \(M=0\)，因 \(f\geq0\)，结论也成立。
+\end{description}
+\end{document}

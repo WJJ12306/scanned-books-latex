@@ -1,0 +1,58 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 兰州大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （50 分）一、（10\(\times\)5=50分）计算题。（1）对任意 $\alpha\in\mathbb R$，证明 $\lim_{n\to\infty}\int_0^1(1+x^n)^\alpha\,dx=1$。（2）计算 $I=\iint_S\frac{d\sigma}{(x^2+y^2+z^2)^{3/2}\sqrt{x^2/a^4+y^2/b^4+z^2/c^4}}$，$S:x^2/a^2+y^2/b^2+z^2/c^2=1$，$a,b,c>0$。（3）计算 $\oint_L(y^2+z^2)\,dx+(z^2+x^2)\,dy+(x^2+y^2)\,dz$，其中 $L$ 是 $x^2+y^2+z^2=2Rx$ 与 $x^2+y^2=2rx$ 的交线，$0<r<R$。分别沿上、下两支各走一圈，方向均取其在 $xy$ 平面上的投影为逆时针。（4）若 $F(x)=\int_0^x\sin(1/t)\,dt$，求 $F'(0)$。（5）计算 $\lim_{x\to+\infty}(\int_0^x e^{t^2}\,dt)^{1/x^2}$。
+
+\item[第 2 题] （10 分）二、（10分）若 $f(x)$ 在 $[-1,1]$ 上连续且二次可微，$M=\sup_{x\in[-1,1]}|f^{\prime\prime}(x)|$，$f(0)=0$，证明 $|\int_{-1}^1f(x)\,dx|\le M/3$。
+
+\item[第 3 题] （15 分）三、（15分）若 $\int_a^{+\infty}f(x)\,dx$ 收敛，且 $f$ 在 $[a,+\infty)$ 上一致连续，证明 $\lim_{x\to+\infty}f(x)=0$。
+
+\item[第 4 题] （15 分）四、（15分）若 $\int_a^{+\infty}f(x)\,dx$ 收敛，且 $f$ 在 $[a,+\infty)$ 上单调，证明 $\lim_{x\to+\infty}xf(x)=0$。
+
+\item[第 5 题] （15 分）五、（15分）若连续函数列 $\{f_n\}$ 在 $[a,b]$ 上一致收敛于 $f$，证明 $\{f_n\}$ 在 $[a,b]$ 上等度连续。
+
+\item[第 6 题] （15 分）六、（15分）讨论 $\int_0^{+\infty}\sin(x+1/x)/x^\alpha\,dx$ 的收敛性与绝对收敛性。
+
+\item[第 7 题] （15 分）七、（15分）若 $f$ 在 $[0,2\pi]$ 上连续可微，证明 $\lim_{n\to\infty}n\int_0^{2\pi}f(x)\sin nx\,dx=f(0)-f(2\pi)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）对 $0\le x<1$ 被积函数趋于1，且其绝对值被常数 $\max(1,2^\alpha)$ 控制，故由有界收敛定理极限为1；单点 $x=1$ 不影响积分。
+
+（2）记 $\rho=\sqrt{x^2+y^2+z^2}$、$k=\sqrt{x^2/a^4+y^2/b^4+z^2/c^4}$。椭球单位外法向为 $\mathbf n=(x/a^2,y/b^2,z/c^2)/k$，故 $\mathbf r\cdot\mathbf n=1/k$。原积分为向量场 $\mathbf r/\rho^3$ 通过椭球的通量。去掉以原点为心、位于椭球内部的小球后，该场散度为0；由高斯公式其通量等于小球向外通量 $4\pi$，故 $I=4\pi$。
+
+（3）两方程相减得 $z^2=2(R-r)x$。在交线上，原微分形式为 $2Rx(dx+dy+dz)-(x^2dx+y^2dy+z^2dz)$。闭路积分中 $x\,dx$ 和三个平方项为全微分，且 $x\,dz=z^2\,dz/[2(R-r)]$ 也为全微分，故结果为 $2R\oint_Lx\,dy$。上、下半空间的每条分支投影都是圆 $(x-r)^2+y^2=r^2$。由格林公式，每支的 $\oint x\,dy=\pi r^2$，对应积分为 $2\pi Rr^2$，两支合计 $4\pi Rr^2$。
+
+（4）对 $x>0$，换元 $u=1/t$ 得 $F(x)=\int_{1/x}^{\infty}\sin u/u^2\,du$。分部积分估计绝对值不超过 $2x^2$；负侧同样为 $O(x^2)$。所以 $F(0)=0$ 且 $F'(0)=\lim_{x\to0}F(x)/x=0$。
+
+（5）记积分为 $J(x)>0$。对任意 $0<\varepsilon<1$，$\varepsilon x e^{(1-\varepsilon)^2x^2}\le J(x)\le x e^{x^2}$。取对数除以 $x^2$，得下极限至少 $(1-\varepsilon)^2$、上极限至多1，令 $\varepsilon\downarrow0$ 得 $\ln J(x)/x^2\to1$，结果为 $e$。
+
+\item[第 2 题] 若 $M=+\infty$，不等式按扩展实数理解成立。$M<\infty$ 时，由Taylor定理，$f(x)=f^{\prime}(0)x+R(x)$，$|R(x)|\le Mx^2/2$。一次项在对称区间积分为0，因此 $|\int_{-1}^1f|\le\int_{-1}^1Mx^2/2\,dx=M/3$。
+
+\item[第 3 题] 反设存在 $\varepsilon_0>0$ 和 $x_n\to\infty$，使 $|f(x_n)|\ge\varepsilon_0$。由一致连续性存在固定 $\delta>0$，使 $|x-x_n|\le\delta/2$ 时 $|f(x)-f(x_n)|<\varepsilon_0/2$。于是该区间内同号且 $|f(x)|\ge\varepsilon_0/2$，故 $|\int_{x_n-\delta/2}^{x_n+\delta/2}f(x)\,dx|\ge\delta\varepsilon_0/2$。两端点趋于无穷，这与反常积分的Cauchy准则矛盾。
+
+\item[第 4 题] 单调函数有扩展极限；若其极限不为0，积分尾部将同号且绝对值有正下界，积分不可能收敛。因此 $f(x)\to0$。若单调递减则 $f\ge0$，且对充分大的正数 $x$，$0\le xf(x)/2\le\int_{x/2}^xf(t)\,dt\to0$，故 $xf(x)\to0$。若单调递增，对 $-f$ 使用同一论证即可。
+
+\item[第 5 题] 一致极限 $f$ 连续，故在紧区间上一致连续。给定 $\varepsilon>0$，取 $N$ 使 $n>N$ 时 $\|f_n-f\|_\infty<\varepsilon/3$。取 $\delta_0>0$，使 $|x-y|<\delta_0$ 时 $|f(x)-f(y)|<\varepsilon/3$，则尾部各 $f_n$ 的值差小于 $\varepsilon$。有限个 $f_1,\ldots,f_N$ 各自一致连续，分别取对应 $\delta_i$，再令 $\delta=\min_{0\le i\le N}\delta_i$，即可对所有 $n$ 同时控制。
+
+\item[第 6 题] 先分别处理两个端点。$x\to\infty$ 时，$\sin(x+1/x)=\sin x+O(1/x)$，故 $\alpha>0$ 时由Dirichlet判别和绝对可积误差，尾积分收敛。$\alpha\le0$ 时，在充分大的正半波中取相位位于 $[2k\pi+\pi/6,2k\pi+5\pi/6]$ 的区间，正弦至少为1/2，区间长度趋于 $2\pi/3$，且权 $x^{-\alpha}$ 不趋于0，区间积分不趋于0，违反Cauchy准则，故发散。无穷端绝对收敛当且仅当 $\alpha>1$：充分性由比较，必要性可用上述正半波下界并与 $\sum k^{-\alpha}$ 比较。
+在0端换元 $t=1/x$，变成无穷端的 $\int\sin(t+1/t)/t^{2-\alpha}\,dt$。所以0端收敛当且仅当 $\alpha<2$，绝对收敛当且仅当 $\alpha<1$。
+两端合并：当且仅当 $0<\alpha<2$ 时条件收敛；没有任何实数 $\alpha$ 使整个积分绝对收敛。其余 $\alpha$ 发散。
+
+\item[第 7 题] 分部积分得 $n\int_0^{2\pi}f(x)\sin nx\,dx=f(0)-f(2\pi)+\int_0^{2\pi}f^{\prime}(x)\cos nx\,dx$。连续可微保证 $f^{\prime}$ 在紧区间连续可积，由Riemann—Lebesgue引理最后一项趋于0。该引理在此可由把连续函数一致逼近为阶梯函数证明：阶梯函数各段的余弦积分为 $O(1/n)$，一致逼近误差的积分不超过区间长度乘误差。
+\end{description}
+\end{document}

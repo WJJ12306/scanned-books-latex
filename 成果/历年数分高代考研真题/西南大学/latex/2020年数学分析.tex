@@ -1,0 +1,74 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）一、（3\(\times\)10=30分）计算题。
+
+1. 求 \(\lim_{n\to\infty}\sqrt[n]{1^n+2^n+\cdots+100^n}\)。
+
+2. 求 \(\lim_{x\to0}\frac{\int_0^{x^2}\sin t^2\,dt}{x^6}\)。
+
+3. 求 \(\int_{-\pi/2}^{\pi/2}\frac{x+x^3+\cos x}{1+\sin^2x}\,dx\)。
+
+\item[第 2 题] （30 分）二、（3\(\times\)10=30分）完成下列各题。
+
+1. 讨论反常积分 \(\int_0^{+\infty}\frac{x^{\alpha-1}}{1+x}\,dx\) 的敛散性。
+
+2. 设 \(z=f(xy)+g\left(\frac{x}{y}\right)\)，\(f(x)\) 和 \(g(x)\) 均具有连续的二阶导数，求 \(\frac{\partial^2z}{\partial x\partial y}\)。
+
+3. 求二重积分 \(\iint_D y\left[1+xe^{\frac{x^2+y^2}{2}}\right]dxdy\)，其中 \(D\) 为直线 \(y=x\)、\(y=-1\) 和 \(x=1\) 所围成的区域。
+
+\item[第 3 题] （15 分）三、（15分）设函数 $f(x)$ 在 $U^\circ(x_0)$ 上有定义，$A$ 为实数，证明：$\lim_{x\to x_0^-}f(x)=A$ 的充分必要条件是对任何以 $x_0$ 为极限的递增数列 $\{x_n\}\subset U^\circ(x_0)$，有 $\lim_{n\to\infty}f(x_n)=A$。
+
+\item[第 4 题] （15 分）四、（15分）设 \(f(x)=a_1\sin x+a_2\sin2x+\cdots+a_n\sin nx\)，且 \(|f(x)|\le|\sin x|\)，证明：\(|a_1+2a_2+\cdots+na_n|\le1\)。
+
+\item[第 5 题] （15 分）五、（15分）设函数 \(f(x)\) 在 \((-\infty,a]\) 上连续且 \(\lim_{x\to-\infty}f(x)\) 存在，证明：\(f(x)\) 在 \((-\infty,a]\) 上一致连续。
+
+\item[第 6 题] （15 分）六、（15分）用有限覆盖定理证明聚点定理。
+
+\item[第 7 题] （15 分）七、（15分）设函数 \(f(x)\) 在 \((-\infty,+\infty)\) 上有连续的二阶导函数，且 \(f(0)=0\)，\[g(x)=\begin{cases}\dfrac{f(x)}{x},&x\ne0,\\f'(0),&x=0.\end{cases}\]证明：\(g(x)\) 在 \((-\infty,+\infty)\) 上有连续的一阶导函数。
+
+\item[第 8 题] （15 分）八、（15分）设函数 \(f\) 在 \([0,1]\) 上有定义，并在 \(x=0\) 的某邻域内有二阶连续导数，且 \(\lim_{x\to0}\frac{f(x)}x=0\)，证明：级数 \(\sum_{n=1}^{\infty}\sqrt nf\left(\frac1n\right)\) 收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 由 \(100^n\leq 1^n+\cdots+100^n\leq100\cdot100^n\)，取 \(n\) 次方根并令 \(n\to\infty\)，得极限为 \(100\)。
+
+2. 当 \(t\to0\) 时，\(\sin(t^2)\sim t^2\)，故 \(\int_0^{x^2}\sin(t^2)\,dt\sim x^6/3\)，极限为 \(1/3\)。
+
+3. 奇函数部分积分为零。令 \(u=\sin x\)，得原积分为 \(\int_{-1}^{1}\frac{du}{1+u^2}=\pi/2\)。
+
+\item[第 2 题] （1）零点附近与 $x^{\alpha-1}$ 同阶，无穷远与 $x^{\alpha-2}$ 同阶，因此当且仅当 $0<\alpha<1$ 收敛。
+
+（2）原页为 $z=f(xy)+g(x/y)$。在 $y\ne0$ 处，先求 $z_x=yf'(xy)+g'(x/y)/y$，再求导得
+\[z_{xy}=f'(xy)+xyf''(xy)-\frac{g'(x/y)}{y^2}-\frac{xg''(x/y)}{y^3}.\]
+（3）$D=\{-1\le x\le1,-1\le y\le x\}$。第一项积分为 $\int_{-1}^1(x^2-1)/2\,dx=-2/3$。第二项先对 $y$ 积分后为 $\int_{-1}^1x(e^{x^2}-e^{(x^2+1)/2})\,dx=0$，所以结果为 $-2/3$。
+
+\item[第 3 题] 递增且趋于 \(x_0\) 的去心点列各项均小于 \(x_0\)，故必要性由左极限的定义立即得到。
+
+反之，若左极限不为 \(A\)，存在 \(\varepsilon_0>0\)，使得 \(x_0\) 的每个左去心邻域内都有点 \(x\) 满足 \(|f(x)-A|\ge\varepsilon_0\)。以此递归选取递增点列 \(x_n<x_0\)，同时令 \(x_0-x_n<1/n\) 且 \(|f(x_n)-A|\ge\varepsilon_0\)。该点列趋于 \(x_0\) 而函数值不趋于 \(A\)，矛盾。
+
+\item[第 4 题] 当 \(\sin x\ne0\) 时，\(|f(x)/\sin x|\le1\)。令 \(x\to0\)，利用 \(\lim_{x\to0}\sin(kx)/\sin x=k\)，即得 \(|a_1+2a_2+\cdots+na_n|\le1\)。
+
+\item[第 5 题] 设极限为 \(L\)。给定 \(\varepsilon>0\)，取 \(b<a\)，使 \(x\le b\) 时 \(|f(x)-L|<\varepsilon/3\)。由紧区间上的一致连续性，存在 \(\delta_0>0\)，使 \(x,y\in[b-1,a]\) 且 \(|x-y|<\delta_0\) 时 \(|f(x)-f(y)|<\varepsilon\)。取 \(\delta=\min\{1,\delta_0\}\)。若 \(x,y\le b\)，则函数值之差小于 \(2\varepsilon/3\)；否则，当 \(|x-y|<\delta\) 时，二者均属于 \([b-1,a]\)，其函数值之差小于 \(\varepsilon\)。故结论成立。
+
+\item[第 6 题] 设 \(E\) 为实数轴上的有界无限点集，取闭区间 \([m,M]\) 包含 \(E\)。若 \(E\) 没有聚点，则对每个 \(x\in[m,M]\)，存在开邻域 \(U_x\)，使 \(U_x\cap E\) 至多含有限个点。由有限覆盖定理，有限个这样的邻域覆盖 \([m,M]\)，从而 \(E\) 是有限个有限集之并的子集，矛盾。因此 \(E\) 有聚点。
+
+\item[第 7 题] 当 \(x\ne0\) 时，\(g'(x)=[xf'(x)-f(x)]/x^2\)。由零点处的二阶 Taylor 展开，\(g'(0)=f''(0)/2\)。又由 \(f(0)=0\)，对 \(x\ne0\) 有 \(xf'(x)-f(x)=\int_0^x t f''(t)\,dt\)，因而 \(g'(x)=\int_0^1u f''(xu)\,du\to f''(0)/2=g'(0)\)。故 \(g'\) 在零点连续；在其他点的连续性显然。
+
+\item[第 8 题] 由连续性和所给极限可知 \(f(0)=0\)，再由导数定义得 \(f'(0)=0\)。在零点某闭邻域内，\(|f''|\) 有界，故 Taylor 公式给出充分大 \(n\) 时 \(|f(1/n)|\le M/(2n^2)\)。于是 \(\sqrt n|f(1/n)|\le(M/2)n^{-3/2}\)，由比较判别法，级数的尾部收敛。由于初始有限项均有定义，整个级数绝对收敛。
+\end{description}
+\end{document}

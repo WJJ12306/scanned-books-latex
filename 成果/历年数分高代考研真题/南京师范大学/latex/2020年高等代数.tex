@@ -1,0 +1,58 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）计算题。1. 求行列式 \(\begin{vmatrix}1&1&1&1\\2&1&1&-3\\1&2&2&5\\4&3&2&1\end{vmatrix}\)。2. 求行列式
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \begin{vmatrix}x_1-m&x_2&\cdots&x_n\\x_1&x_2-m&\cdots&x_n\\\vdots&\vdots&\ddots&\vdots\\x_1&x_2&\cdots&x_n-m\end{vmatrix}_{n\times n}\text{。}\)}\]
+
+
+\item[第 2 题] （15 分）二、（15分）证明高斯引理：两个本原多项式的乘积还是本原多项式。
+
+\item[第 3 题] （15 分）三、（15分）设多项式 \(f(x)=x^3+(1+t)x^2+4x+k\)，\(g(x)=x^3+tx^2+k\)。常数 \(t\) 和 \(k\) 为多少时，最大公因式 \((f(x),g(x))\) 是二次多项式？
+
+\item[第 4 题] （15 分）四、（15分）当常数 \(a,b,c\) 满足什么条件时，下列线性方程组有解？并在有解的条件下求出全部解（用特解和相应齐次线性方程组的基础解系表示）：\(\begin{cases}x_1+2x_2+x_3-x_4+x_5-2x_6+3x_7=1,\\2x_1+4x_2+3x_3+5x_5-3x_6+7x_7=a,\\-3x_1-6x_2-2x_3+5x_4+8x_6-7x_7=b,\\-x_1-2x_2+x_3+5x_4+5x_5+5x_6=c.\end{cases}\)
+
+\item[第 5 题] （15 分）五、（15分）设矩阵 \(A,B\) 分别是数域 \(P\) 上的 \(m\times n\) 和 \(s\times n\) 矩阵，证明：线性方程组 \(AX=0\) 与 \(BX=0\) 同解的充分必要条件是存在矩阵 \(T_1,T_2\)，使得 \(A=T_1B\)，\(B=T_2A\)。
+
+\item[第 6 题] （20 分）六、（20分）设矩阵 \(A,D\) 分别为 \(n\) 阶和 \(m\) 阶可逆矩阵，\(B,C\) 分别为 \(n\times m\) 和 \(m\times n\) 矩阵，证明：1. \(\begin{vmatrix}A&B\\C&D\end{vmatrix}=|A|\,|D-CA^{-1}B|\)。2. \(r(A-BD^{-1}C)-r(D-CA^{-1}B)=n-m\)。
+
+\item[第 7 题] （15 分）七、（15分）设 \(a_1,\ldots,a_n\) 为互异实数，定义 \(M_n\) 的第 \((i,j)\) 元为 \(\sum_{k=0}^{n-1}(a_i a_j)^k\)。证明，\(M_n\) 为正定矩阵。
+
+\item[第 8 题] （20 分）八、（20分）设 \(\mathcal A\) 为实线性空间 \(\mathbb R^3\) 上的线性变换，\(\varepsilon\) 为恒等变换，\(\mathcal A\) 的特征多项式为 \(\lambda^3-1\)，令 \(V_1=\{\alpha\mid(\mathcal A-\varepsilon)\alpha=0\}\)，\(V_2=\{\alpha\mid(\mathcal A^2+\mathcal A+\varepsilon)\alpha=0\}\)。证明：1. \(V_1\) 和 \(V_2\) 都是 \(\mathcal A\) 的不变子空间。2. \(\mathbb R^3=V_1\oplus V_2\)。
+
+\item[第 9 题] （15 分）九、（15分）设 \(A,B\) 都是 \(n\) 阶实对称矩阵，证明：存在正交矩阵 \(U\)，使得 \(U^{-1}AU\) 和 \(U^{-1}BU\) 同时为对角矩阵的充分必要条件是 \(AB=BA\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 对第2、3、4行分别作变换 \(R_2\leftarrow R_2-2R_1\)、\(R_3\leftarrow R_3-R_1\)、\(R_4\leftarrow R_4-4R_1\)，按第一列展开，原行列式等于 \(\begin{vmatrix}-1&-1&-5\\1&1&4\\-1&-2&-3\end{vmatrix}=1\)。2. 该矩阵为 \(-mI+\mathbf 1(x_1,\ldots,x_n)\)，由秩一扰动行列式公式（先取 \(m\ne0\)，再由多项式恒等式推广）得 \((-m)^n\left(1-\frac{x_1+\cdots+x_n}{m}\right)=(-m)^{n-1}(x_1+\cdots+x_n-m)\)。
+
+\item[第 2 题] 设 \(f,g\in\mathbb Z[x]\) 均为本原多项式。若 \(fg\) 不是本原的，则存在素数 \(p\) 整除 \(fg\) 的所有系数。模 \(p\) 化简后，\(\bar f,\bar g\in\mathbb F_p[x]\) 均非零（否则 \(p\) 整除某个多项式的所有系数），但 \(\bar f\bar g=0\)。这与 \(\mathbb F_p[x]\) 是整环矛盾。因此 \(fg\) 本原。
+
+\item[第 3 题] 有 \(f-g=x^2+4x=x(x+4)\)。若最大公因式次数为2，则它是首一多项式且整除 \(f-g\)，故必为 \(x(x+4)\)。这要求 \(g(0)=k=0\) 且 \(g(-4)=-64+16t+k=0\)，从而 \(t=4,k=0\)。此时 \(g=x^2(x+4)\)，而 \(f=x(x+1)(x+4)\)，最大公因式确为 \(x(x+4)\)。
+
+\item[第 4 题] 对系数矩阵作消元，得到相容条件 \(c=a+b\)，且主变量满足 \(x_6+x_7=b-a+5\)、\(x_3+2x_4+3x_5+x_6+x_7=a-2\)，第一行给出 \(x_1+2x_2+x_3-x_4+x_5-2x_6+3x_7=1\)。因此当且仅当 \(c=a+b\) 时有解。令自由变量依次为 \(x_2=p,x_4=q,x_5=r,x_7=s\)，全部解为 \(\begin{pmatrix}x_1\\x_2\\x_3\\x_4\\x_5\\x_6\\x_7\end{pmatrix}=\begin{pmatrix}18-4a+3b\\0\\2a-b-7\\0\\0\\b-a+5\\0\end{pmatrix}+p\begin{pmatrix}-2\\1\\0\\0\\0\\0\\0\end{pmatrix}+q\begin{pmatrix}3\\0\\-2\\1\\0\\0\\0\end{pmatrix}+r\begin{pmatrix}2\\0\\-3\\0\\1\\0\\0\end{pmatrix}+s\begin{pmatrix}-5\\0\\0\\0\\0\\-1\\1\end{pmatrix}\)，其中 \(p,q,r,s\) 任意。四个方向向量构成对应齐次方程组的基础解系。
+
+\item[第 5 题] 若 \(A=T_1B\) 且 \(B=T_2A\)，则 \(BX=0\Rightarrow AX=0\)，且 \(AX=0\Rightarrow BX=0\)，故两齐次方程组同解。反之，若 \(\ker A=\ker B\)，则 \(A\) 与 \(B\) 的行空间均等于该公共零空间的湮灭子，因而行空间相同。于是 \(A\) 的每一行都是 \(B\) 的行的线性组合，存在 \(m\times s\) 矩阵 \(T_1\) 使 \(A=T_1B\)；同理存在 \(s\times m\) 矩阵 \(T_2\) 使 \(B=T_2A\)。
+
+\item[第 6 题] 对分块矩阵作可逆分块消元，利用 \(A\) 可逆得 \(\begin{pmatrix}I&0\\-CA^{-1}&I\end{pmatrix}\begin{pmatrix}A&B\\C&D\end{pmatrix}=\begin{pmatrix}A&B\\0&D-CA^{-1}B\end{pmatrix}\)，故其行列式为 \(|A|\,|D-CA^{-1}B|\)。同理利用 \(D\) 可逆，分块消元给出该分块矩阵的秩为 \(m+r(A-BD^{-1}C)\)；利用 \(A\) 可逆则其秩为 \(n+r(D-CA^{-1}B)\)。两式相等即得所需秩等式。
+
+\item[第 7 题] 对任意实向量 \(x=(x_1,\ldots,x_n)^T\)，有 \(x^TM_nx=\sum_{k=0}^{n-1}\left(\sum_{i=1}^n x_i a_i^k\right)^2\ge0\)。若该值为零，则所有 \(k=0,\ldots,n-1\) 的和都为零；由于 \(a_i\) 两两不同，范德蒙德矩阵可逆，故 \(x=0\)。因此对一切非零实向量该二次型严格为正，\(M_n\) 正定。
+
+\item[第 8 题] 因 \(V_1,V_2\) 分别是多项式 \(\mathcal A-\varepsilon\) 与 \(\mathcal A^2+\mathcal A+\varepsilon\) 的零空间，且这些多项式都与 \(\mathcal A\) 交换，故二者均为 \(\mathcal A\)-不变子空间。由 Cayley–Hamilton 定理，\((\mathcal A-\varepsilon)(\mathcal A^2+\mathcal A+\varepsilon)=\mathcal A^3-\varepsilon=0\)。两个多项式 \(x-1\) 与 \(x^2+x+1\) 在 \(\mathbb R[x]\) 中互素。由 Bézout 恒等式，对每个向量可分解为一个属于 \(V_1\) 的向量与一个属于 \(V_2\) 的向量之和；又因两多项式互素，其零空间交为 \(\{0\}\)。故 \(\mathbb R^3=V_1\oplus V_2\)。
+
+\item[第 9 题] 若存在这样的正交矩阵，则 \(A,B\) 同时正交相似于对角矩阵，故它们可交换。反之，设 \(AB=BA\)。按实对称矩阵的谱定理，将空间正交分解为 \(A\) 的各特征子空间。由交换关系，若 \(Av=\lambda v\)，则 \(A(Bv)=B(Av)=\lambda Bv\)，故每个 \(A\) 的特征子空间在 \(B\) 下不变。\(B\) 在各子空间上的限制仍为对称变换，因而可在每个子空间内选取一组正交的 \(B\) 特征向量。合并这些基得到共同正交特征基，其变换矩阵 \(U\) 即满足要求。
+\end{description}
+\end{document}

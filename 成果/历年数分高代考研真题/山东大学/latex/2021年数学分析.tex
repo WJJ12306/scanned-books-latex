@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 \(y=\sin\left(\ln\frac{x}{1+x^2}\right)\)（\(x>0\)），求 \(y'\)。
+
+\item[第 2 题] 求级数 \(\displaystyle\sum_{n=2}^{\infty}(-1)^{n+1}\frac{x^{n+1}}{n^2-1}\) 的收敛域与和函数。
+
+\item[第 3 题] 设 \(u=u(x,y,z)\) 是二阶连续可微函数，且满足调和方程 \(\Delta u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}=0\)。设 \(V\) 为有界区域，\(u\) 在 \(\overline V\) 的邻域内满足上述条件，且 \(S=\partial V\) 为逐段光滑闭曲面，\(n\) 为曲面 \(S\) 的单位外法向量，\(\frac{\partial u}{\partial n}\) 表示 \(u\) 沿 \(n\) 方向的方向导数，求 \(\iint_S\frac{\partial u}{\partial n}\,dS\)。
+
+\item[第 4 题] 记 \(I_n=\displaystyle\int_0^{\pi/2}\sin^n x\,dx\)。(1) 证明：\(I_n=\frac{n-1}{n}I_{n-2}\)；(2) 证明：\(\displaystyle\lim_{n\to\infty}I_n=0\)。
+
+\item[第 5 题] 设 \(F(x,y,z)\) 具有连续的一阶偏导数，且 \(y\frac{\partial F}{\partial x}-x\frac{\partial F}{\partial y}+\frac{\partial F}{\partial z}\geq\alpha>0\)。其中 \(\alpha\) 为常数，证明：动点 \((x,y,z)\) 沿着曲线 \(\begin{cases}x=-\cos t,\\y=\sin t,\\z=t\end{cases}\) 趋近于 \(+\infty\) 时，\(F(x,y,z)\to+\infty\)。
+
+\item[第 6 题] 设函数 \(f(x)\) 在 \([0,1]\) 上连续，且 \(f(1)=0\)，证明：函数列 \(\{x^n f(x)\}\) 在 \([0,1]\) 上一致收敛。
+
+\item[第 7 题] 设 \(f(x)\) 是 \((-\infty,+\infty)\) 上的凸函数，记 \(x_n=\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{2n}\)（\(n=1,2,\ldots\)）。(1) 证明：\(\{x_n\}\) 收敛；(2) 证明：\(\displaystyle\lim_{n\to\infty}f(x_n)\) 存在。
+
+\item[第 8 题] 讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{\ln(1+x)}{x^\alpha}\,dx\) 的敛散性，并证明自己的结论。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(g(x)=\ln\frac{x}{1+x^2}\)，则 \(g'(x)=\frac1x-\frac{2x}{1+x^2}=\frac{1-x^2}{x(1+x^2)}\)。由链式法则，\(y'=\frac{1-x^2}{x(1+x^2)}\cos\left(\ln\frac{x}{1+x^2}\right)\)。
+
+\item[第 2 题] 这是幂级数，收敛半径为 1。\(|x|<1\) 时绝对收敛；\(x=\pm1\) 时也绝对收敛；\(|x|>1\) 时通项不趋于零。因此收敛域为 \([-1,1]\)。令 \(k=n+1\)，并用 \(1/[k(k-2)]=\tfrac12(1/(k-2)-1/k)\)，在 \(-1<x\leq1\) 有 \[S(x)=\frac12\left((1-x^2)\ln(1+x)-x+\frac{x^2}{2}\right).\] 当 \(x=-1\) 时，级数化为 \(\sum_{n=2}^{\infty}1/(n^2-1)=\tfrac34\)（由部分分式望远镜求和）。故和函数为上述公式（\(-1<x\leq1\)），且 \(S(-1)=\tfrac34\)。
+
+\item[第 3 题] 由散度定理，\[\iint_S\frac{\partial u}{\partial n}\,dS=\iint_S\nabla u\cdot n\,dS=\iiint_V\nabla\cdot(\nabla u)\,dV=\iiint_V\Delta u\,dV=0.\]
+
+\item[第 4 题] (1) 对 \(n\geq2\)，分部积分得 \[I_n=\left[-\sin^{n-1}x\cos x\right]_0^{\pi/2}+(n-1)\int_0^{\pi/2}\sin^{n-2}x\cos^2x\,dx=(n-1)(I_{n-2}-I_n),\] 故 \(I_n=\frac{n-1}{n}I_{n-2}\)。(2) 对每个 \(x\in[0,\pi/2)\)，\(\sin^n x\to0\)，且 \(0\leq\sin^n x\leq1\)。由控制收敛定理，\(I_n\to0\)。
+
+\item[第 5 题] 令 \(G(t)=F(-\cos t,\sin t,t)\)。由链式法则，\[G'(t)=F_x\sin t+F_y\cos t+F_z=yF_x-xF_y+F_z\geq\alpha.\] 因而对 \(t\geq0\)，\(G(t)\geq G(0)+\alpha t\to+\infty\)。这正是沿题给曲线趋近于 \(+\infty\) 时 \(F(x,y,z)\to+\infty\)。
+
+\item[第 6 题] 证明该函数列一致收敛于零。给定 \(\varepsilon>0\)，由 \(f(1)=0\) 及连续性，可取 \(\delta\in(0,1)\)，使得当 \(1-\delta<x\leq1\) 时 \(|f(x)|<\varepsilon\)。令 \(M=\max_{[0,1]}|f(x)|\)。在 \([0,1-\delta]\) 上，\(|x^nf(x)|\leq M(1-\delta)^n\to0\)；在 \((1-\delta,1]\) 上，\(|x^nf(x)|\leq|f(x)|<\varepsilon\)。故 \(\sup_{x\in[0,1]}|x^nf(x)|\to0\)，即一致收敛于零。
+
+\item[第 7 题] (1) 将 \(x_n\) 写成 \(x_n=\frac1n\sum_{k=1}^n\frac1{1+k/n}\)，这是函数 \(1/t\) 在 \([1,2]\) 上的右端点黎曼和，故 \(x_n\to\int_1^2\frac{dt}{t}=\ln2\)。(2) 定义在整个实数轴上的有限凸函数连续，因此由 \(x_n\to\ln2\)，有 \(f(x_n)\to f(\ln2)\)，极限存在。
+
+\item[第 8 题] 假设 \(\alpha\in\mathbb R\)。当 \(x\to0^+\) 时，\(\ln(1+x)\sim x\)，故被积函数等价于 \(x^{1-\alpha}\)，在零点附近可积当且仅当 \(1-\alpha>-1\)，即 \(\alpha<2\)。当 \(x\to+\infty\) 时，\(\ln(1+x)\sim\ln x\)，而 \(\int_1^{+\infty}\frac{\ln x}{x^\alpha}\,dx\) 收敛当且仅当 \(\alpha>1\)。因此原反常积分当且仅当 \(1<\alpha<2\) 收敛；其余情形发散。
+\end{description}
+\end{document}

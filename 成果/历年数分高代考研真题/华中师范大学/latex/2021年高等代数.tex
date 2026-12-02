@@ -1,0 +1,94 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中师范大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 计算行列式 \(D=\det(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\)。其中 \(\alpha_i=(1,\cos\theta_i,\cos 2\theta_i,\cos 3\theta_i)'\)。
+
+\item[第 2 题] 解答如下问题：
+
+(1) 已知 \(A\) 为 \(n\) 阶矩阵，证明：\(\operatorname{rank}(A)=1\) 当且仅当存在非零向量 \(\alpha=(a_1,a_2,\cdots,a_n)\)、\(\beta=(\beta_1,\beta_2,\cdots,\beta_n)\)，使得 \(A=\alpha'\beta\)。
+
+(2) 对上述矩阵 \(A=\alpha'\beta\)，计算行列式 \(\det(E_n+A)\)。
+
+\item[第 3 题] 已知 \(f(x)=x^3+(a+1)x^2+bx-4\) 与 \(g(x)=x^3+ax^2+(b-2)x-b\) 的首一最大公因式为 \(d(x)\)，且 \(d(x)\) 为二次多项式。
+
+(1) 求 \(a,b\) 的值；
+
+(2) 求多项式 \(u(x),v(x)\)，使得 \(u(x)f(x)+v(x)g(x)=d(x)\)。
+
+\item[第 4 题] （可能有误）已知矩阵 \(A=\begin{pmatrix}0&0&0&1\\1&0&0&1\\0&1&0&-1\\0&0&1&1\end{pmatrix}\)。
+
+(1) 求 \(\lambda E_4-A\) 的标准形；
+
+(2) 求 \(A\) 的右若当标准形。
+
+\item[第 5 题] 设 \(A,B\) 为 \(n\) 阶复方阵，且有 \(AB=BA\)。
+
+(1) 设 \(\lambda_1\) 是 \(A\) 的特征值，\(V_{\lambda_1}\) 是对应的特征子空间，证明：对任意的 \(X\in V_{\lambda_1}\)，有 \(BX\in V_{\lambda_1}\)；
+
+(2) 证明：\(A,B\) 有公共的特征向量；
+
+(3) 若 \(A\) 有 \(n\) 个不同的特征值，证明：存在可逆矩阵 \(P\)，使得 \(P^{-1}AP,P^{-1}BP\) 都为对角矩阵。
+
+\item[第 6 题] 设 \(V\) 是实数域上所有 \(2\times2\) 矩阵构成的线性空间，\(A,B\in V\) 是两个给定的 2 阶实矩阵，定义 \(V\) 上的映射 \(f\) 为 \(f(X)=AX+XB\)，\(X\in V\)。
+
+(1) 证明：\(f\) 为 \(V\) 上的线性变换；
+
+(2) 求 \(\operatorname{Im}f\) 和 \(\ker f\) 的基及维数（\(A,B\) 的具体元素缺失）。
+
+\item[第 7 题] 已知矩阵 \(A=\begin{pmatrix}B&C\\C'&O\end{pmatrix}\)，其中 \(B\) 为 \(n\) 阶正定矩阵，\(C\) 为 \(n\) 阶可逆实矩阵，求 \(A\) 的正惯性指数与负惯性指数。
+
+\item[第 8 题] 设 \(V\) 为 \(n\) 维欧氏空间，\(\langle *,*\rangle\) 是 \(V\) 上的内积，已知 \(V\) 上的线性变换 \(\varphi\) 满足：对任意的 \(\alpha,\beta\in V\)，有 \(\langle\varphi(\alpha),\beta\rangle=-\langle\alpha,\varphi(\beta)\rangle\)。
+
+(1) 若 \(\varphi\) 为同构映射，证明 \(n\) 为偶数；
+
+(2) 若 \(\lambda\) 是 \(\varphi\) 的一个特征值，则 \(\lambda\) 是零或者纯虚数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(x_i=\cos\theta_i\)。利用 \(\cos 2\theta_i=2x_i^2-1\)、\(\cos 3\theta_i=4x_i^3-3x_i\)，从幂次行列式到题设行列式的行变换系数行列式为 \(1\cdot1\cdot2\cdot4=8\)。因此 \(D=8\det\begin{pmatrix}1&1&1&1\\x_1&x_2&x_3&x_4\\x_1^2&x_2^2&x_3^2&x_4^2\\x_1^3&x_2^3&x_3^3&x_4^3\end{pmatrix}=8\prod_{1\le i<j\le4}(x_j-x_i)=8\prod_{1\le i<j\le4}(\cos\theta_j-\cos\theta_i)\)。
+
+\item[第 2 题] (1) 若 \(A=\alpha'\beta\)，且 \(\alpha,\beta\ne0\)，则 \(A\) 的列都与 \(\alpha'\) 成比例，且至少有一列非零，故 \(\operatorname{rank}(A)=1\)。反之，若 \(\operatorname{rank}(A)=1\)，取其一个非零列向量 \(u\)，则每一列都是 \(u\) 的倍数，故可写成 \(A=u v\)，其中 \(v\) 是非零行向量。令 \(u=\alpha'\)、\(v=\beta\)，即得所需表示。
+
+(2) 由秩一行列式公式 \(\det(I+uv)=1+vu\)，取 \(u=\alpha'\)、\(v=\beta\)，得到 \(\det(E_n+A)=1+\beta\alpha'=1+\sum_{i=1}^n a_i\beta_i\)。
+
+\item[第 3 题] 有 \(f(x)-g(x)=x^2+2x+b-4\)。由于首一最大公因式的次数为 2，且它整除 \(f-g\)，可知 \(d(x)=x^2+2x+b-4\)。将 \(x^2=-2x-b+4\) 代入 \(f\)，其关于 \(d\) 的余式为 \((6-2a)x+(b-4)(1-a)-4\)。余式为零给出 \(a=3\)、\(b=2\)。此时 \(d(x)=x^2+2x-2\)，且 \(f=(x+2)d\)、\(g=(x+1)d\)，两一次因子互素，故确为首一最大公因式。取 \(u(x)=1\)、\(v(x)=-1\)，则 \(uf+vg=f-g=d\)。
+
+\item[第 4 题] 记 \(p(\lambda)=\det(\lambda E_4-A)\)。直接计算得 \(p(\lambda)=\lambda^4-\lambda^3+\lambda^2-\lambda-1\)。
+
+(1) 在多项式环上，\(\lambda E_4-A\) 的 Smith 标准形为 \(\operatorname{diag}(1,1,1,p(\lambda))\)：前三个不变因子为 1（例如存在行列式为 \(-1\) 的三阶子式），最后一个为其行列式。
+
+(2) \(\gcd(p,p')=1\)，故 \(p\) 的四个复根互异。设这些根为 \(\lambda_1,\lambda_2,\lambda_3,\lambda_4\)，则在复数域上 \(A\) 的若当标准形为 \(\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3,\lambda_4)\)。
+
+\item[第 5 题] (1) 若 \(X\in V_{\lambda_1}\)，则 \(A(BX)=B(AX)=\lambda_1 BX\)，故 \(BX\in V_{\lambda_1}\)。
+
+(2) 取 \(A\) 的一个特征值 \(\lambda\)。由（1），\(V_\lambda\) 在 \(B\) 下不变。复数域上，限制变换 \(B|_{V_\lambda}\) 有非零特征向量 \(X\)，它也是 \(A\) 对应于 \(\lambda\) 的特征向量。
+
+(3) 由 \(A\) 的 \(n\) 个不同特征值各取一个特征向量，得一组基。每个一维特征子空间由 \(B\) 保持，故这些向量也是 \(B\) 的特征向量。以该组基向量作列构成 \(P\)，即可同时对角化两个矩阵。
+
+\item[第 6 题] (1) 对 \(X,Y\in V\) 及 \(c,d\in\mathbb R\)，直接有 \(f(cX+dY)=cf(X)+df(Y)\)，故 \(f\) 线性。
+
+(2) 缺失。
+
+\item[第 7 题] 对任意 \(x,y\in\mathbb R^n\)，对应二次型为 \(x^TBx+2x^TCy\)。配方得 \((x+B^{-1}Cy)^TB(x+B^{-1}Cy)-y^TC^TB^{-1}Cy\)。第一项对应正定的 \(n\) 维部分；由于 \(B^{-1}\) 正定且 \(C\) 可逆，\(C^TB^{-1}C\) 正定，因此第二项对应负定的 \(n\) 维部分。故正惯性指数为 \(n\)，负惯性指数为 \(n\)。
+
+\item[第 8 题] 在一组正交规范基下，\(\varphi\) 的矩阵 \(M\) 满足 \(M^T=-M\)。
+
+(1) 若 \(\varphi\) 是同构，则 \(\det M\ne0\)。而 \(\det M=\det M^T=\det(-M)=(-1)^n\det M\)，故 \((-1)^n=1\)，从而 \(n\) 为偶数。
+
+(2) 将 \(V\) 复化，并将内积相应延拓为 Hermitian 内积。若 \(z\ne0\) 是特征向量且 \(\varphi z=\lambda z\)，则由反自伴性质 \(\langle\varphi z,z\rangle=-\langle z,\varphi z\rangle\)，得到 \((\lambda+\overline{\lambda})\langle z,z\rangle=0\)。因 \(\langle z,z\rangle>0\)，故 \(\operatorname{Re}\lambda=0\)，即 \(\lambda=0\) 或为纯虚数。
+\end{description}
+\end{document}

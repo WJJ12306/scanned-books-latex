@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、已知 \(\displaystyle \lim_{x\to0}\frac{x-\sin x}{x(\sqrt{x^2+1}-1)}=\lim_{x\to0}\left(\cos x-\frac12x^2\right)^{a/x^2}\)。求参数 \(a\)。
+
+\item[第 2 题] 二、已知 \(c>0\)，\(0<x_0<\frac1c\)，构造迭代数列 \(x_{n+1}=x_n(2-cx_n)\)。1. 证明：\(0<x_n<\frac1c\)。2. 证明：\(\{x_n\}\) 极限存在，并求极限。
+
+\item[第 3 题] 三、已知函数 \(f(x)\) 在 \([0,+\infty)\) 上可微，且 \(f(0)=0\)，\(f'(x)\) 在 \([0,+\infty)\) 上递增，证明：\(F(x)=\begin{cases}\frac{f(x)}x,&x>0,\\ f'(0),&x=0\end{cases}\) 在 \([0,+\infty)\) 上递增。
+
+\item[第 4 题] 四、设 \(u=x^3y^2z^2\)，其中 \(z\) 是由 \(x^3+y^3+z^3=3xyz\) 在开区域上确定的关于 \(x,y\) 的实值连续函数，求 \(\frac{\partial u}{\partial x}\)。
+
+\item[第 5 题] 五、已知 \(p\ge1\)、\(a\ge0\)，求函数 \(z=\frac{x^p+y^p}{2}\) 在 \(x,y\ge0\)、\(x+y=a\) 的条件下的最小值，并证明对任意 \(x,y\ge0\) 均有 \(\frac{x^p+y^p}{2}\ge\left(\frac{x+y}{2}\right)^p\)。
+
+\item[第 6 题] 六、证明以下积分与路径无关，并求 \(\displaystyle\int_{(1,0)}^{(6,8)}\frac{x\,dx+y\,dy}{\sqrt{x^2+y^2}}\)。其中路径不经过原点。
+
+\item[第 7 题] 七、计算曲面积分 \(\displaystyle I=\iint_{\Sigma}x^2\,dy\,dz+y^2\,dz\,dx+z^2\,dx\,dy\)。其中曲面 \(\Sigma\) 为锥面 \(x^2+y^2=z^2\ (0\le z\le m)\) 的下侧。
+
+\item[第 8 题] 八、已知积分 \(\displaystyle f(y)=\int_1^{+\infty}\frac{\cos xy}{1+x^2}\,dx\)。证明：1. \(f(y)\) 在 \(( -\infty,+\infty)\) 上一致收敛；2. \(f(y)\) 在 \(( -\infty,+\infty)\) 上一致连续。
+
+\item[第 9 题] 九、已知二元函数 \(u(x,y)\) 在平面区域 \(D\) 上存在二阶连续偏导数，证明：在 \(D\) 上 \(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0\) 的充要条件是对任意的 \(P_0(x_0,y_0)\in D\) 满足 \(u(x_0,y_0)=\frac1{2\pi}\int_0^{2\pi}u(x_0+r\cos\theta,y_0+r\sin\theta)\,d\theta\)。这里 \(0\le r<d(P_0)\)，其中 \(d(P_0)\) 为 \(P_0\) 到区域 \(D\) 的边界 \(\partial(D)\) 的距离。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 左边利用泰勒展开：\(x-\sin x=\frac{x^3}{6}+o(x^3)\)，且 \(x(\sqrt{1+x^2}-1)=\frac{x^3}{2}+o(x^3)\)，故左边极限为 \(\frac13\)。右边底数在零附近为正，并且 \(\cos x-\frac12x^2=1-x^2+O(x^4)\)，所以 \(\lim_{x\to0}\frac{1}{x^2}\ln(\cos x-\frac12x^2)=-1\)。右边极限为 \(e^{-a}\)。令两边相等，得 \(e^{-a}=\frac13\)，故 \(a=\ln 3\)。
+
+\item[第 2 题] 设 \(t_n=cx_n\)，则 \(t_0\in(0,1)\)，且 \(t_{n+1}=t_n(2-t_n)=1-(1-t_n)^2\)。若 \(0<t_n<1\)，则 \(0<t_{n+1}<1\)，归纳得 \(0<x_n<1/c\)。又 \(t_{n+1}-t_n=t_n(1-t_n)>0\)，故 \(\{t_n\}\) 单调递增且有上界 1，从而收敛。设极限为 \(L\)，由递推式得 \(L=L(2-L)\)，故 \(L=0\) 或 \(L=1\)。由于 \(t_n\ge t_0>0\)，极限不为 0，所以 \(L=1\)，即 \(\lim_{n\to\infty}x_n=1/c\)。
+
+\item[第 3 题] 任取 \(0<x<y\)。由拉格朗日中值定理及 \(f'\) 递增，\(f(y)-f(x)\ge (y-x)f'(x)\)，且 \(f(x)-f(0)\le xf'(x)\)，即 \(f(x)\le xf'(x)\)。因此 \(x f(y)-y f(x)=x[f(y)-f(x)]-(y-x)f(x)\ge0\)，从而 \(F(y)\ge F(x)\)。又由中值定理，\(f(x)/x=f'(\xi)\ge f'(0)=F(0)\)，其中 \(0<\xi<x\)。故 F 在整个 \([0,+\infty)\) 上递增。
+
+\item[第 4 题] 有恒等式 \(x^3+y^3+z^3-3xyz=(x+y+z)(x^2+y^2+z^2-xy-yz-zx)\)，且第二因子等于 \(\frac12[(x-y)^2+(y-z)^2+(z-x)^2]\)。当 \(x\ne y\) 时第二因子为正，故 \(z=-x-y\)。由连续性，此式在对角线上也成立，因此 \(z_x=-1\)。于是 \(\frac{\partial u}{\partial x}=3x^2y^2z^2+2x^3y^2z z_x=3x^2y^2(x+y)^2+2x^3y^2(x+y)=x^2y^2(x+y)(5x+3y)\)。
+
+\item[第 5 题] 函数 \(t\mapsto t^p\) 在 \([0,+\infty)\) 上凸。由凸性，\(\frac{x^p+y^p}{2}\ge\left(\frac{x+y}{2}\right)^p\)，若 \(p>1\)，等号当且仅当 \(x=y\)；若 \(p=1\)，恒取等号。结合 \(x+y=a\)，最小值为 \((a/2)^p\)，在 \(x=y=a/2\) 处取得；当 \(p=1\) 时所有可行点均取同一函数值。
+
+\item[第 6 题] 在去心平面上，\(\frac{x\,dx+y\,dy}{\sqrt{x^2+y^2}}=d\sqrt{x^2+y^2}\)，故被积微分形式为全微分，积分与路径无关。积分值为端点势函数之差：\(\sqrt{6^2+8^2}-\sqrt{1^2+0^2}=10-1=9\)。
+
+\item[第 7 题] 将积分看作向量场 \(\mathbf F=(x^2,y^2,z^2)\) 的通量。取参数化 \((x,y,z)=(r\cos\theta,r\sin\theta,r)\)，其中 \(0\le r\le m\)、\(0\le\theta\le2\pi\)。下侧的有向面积元为 \((r\cos\theta,r\sin\theta,-r)\,dr\,d\theta\)。因此 \(I=\int_0^{2\pi}\int_0^m r^3(\cos^3\theta+\sin^3\theta-1)\,dr\,d\theta=-\frac{\pi m^4}{2}\)（题设高度区间非空时 \(m\ge0\)）。
+
+\item[第 8 题] 对任意 \(T>R\ge1\)，有 \(\sup_y\left|\int_R^T\frac{\cos(xy)}{1+x^2}\,dx\right|\le\int_R^{+\infty}\frac{dx}{1+x^2}\to0\)。故广义积分关于 y 一致收敛。再任取 \(A>1\)，利用余弦函数的 Lipschitz 性，\(|f(y+h)-f(y)|\le |h|\int_1^A\frac{x}{1+x^2}\,dx+2\int_A^{+\infty}\frac{dx}{1+x^2}\)。先取 A 使第二项任意小，再取 \(|h|\) 足够小使第一项任意小；此估计与 y 无关，故 f 在实轴上一致连续。
+
+\item[第 9 题] 记圆周平均为 \(M(r)=\frac1{2\pi}\int_0^{2\pi}u(x_0+r\cos\theta,y_0+r\sin\theta)\,d\theta\)。若 \(\Delta u=0\)，对 \(0<r<d(P_0)\)，由散度定理，\(M'(r)=\frac1{2\pi r}\iint_{B_r(P_0)}\Delta u\,dx\,dy=0\)。故 M 为常数，令 \(r\to0\) 得 \(M(r)=u(P_0)\)。反之，若所有充分小的 r 均有 \(M(r)=u(P_0)\)，在 \(P_0\) 处作二阶泰勒展开并对 \(\theta\) 求平均，得到 \(M(r)=u(P_0)+\frac{r^2}{4}\Delta u(P_0)+o(r^2)\)。因此 \(\Delta u(P_0)=0\)。\(P_0\) 任意，故 \(\Delta u=0\) 于 D。
+\end{description}
+\end{document}

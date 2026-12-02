@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东理工大学 2020 · 高等代数}
+\end{center}
+\noindent\textit{确认缺题或缺文（第5题；第9题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、设 $A,B$ 为 $n$ 阶矩阵。(1) 确认下列命题与 $AB=BA$ 等价的命题：
+(i) $(A+B)^2=A^2+2AB+B^2$；
+(ii) $(A+B)^3=A^3+3A^2B+3AB^2+B^3$；
+(iii) $A^2B^2=(AB)^2$；
+(iv) $B^2A^2=(BA)^2$。
+
+(2) 对不等价的命题举出反例。
+
+\item[第 2 题] 二、设 $A$ 为 $n$ 阶矩阵，对任意 $n$ 维列向量 $x$ 有 $x^TAx=0$，证明 $A$ 为反对称矩阵。
+
+\item[第 3 题] 三、已知 $n$ 阶矩阵 $A,B$ 中 $A$ 可逆，$B$ 是幂零矩阵，且 $AB=BA$，求证 $A+B$ 可逆。
+
+\item[第 4 题] 四、设 $A,B$ 分别是 $3\times2$、$2\times3$ 实矩阵，若 $AB=C=\begin{pmatrix}8&0&-4\\-3/2&9&-6\\-2&0&1\end{pmatrix}$。(1) 求 $AB$ 的最小多项式；(2) 描述 $AB$ 与 $BA$ 的特征值之间的关系，并求 $BA$ 的全部特征值；(3) 求矩阵 $BA$。
+
+\item[第 6 题] 六、在 $\mathbb R^n$ 中，记 $V_1=\{x\in\mathbb R^n:x_1+\cdots+x_n=0\}$，$V_2=\{x\in\mathbb R^n:x_1=\cdots=x_n\}$。证明 $\mathbb R^n=V_1\oplus V_2$。
+
+\item[第 7 题] 七、对 $m\times n$ 矩阵 $A$：(1) 描述矩阵 $A$ 的标准型分解定理；(2) 证明：对于与 $A$ 同维的矩阵 $B$，若 $r(A)=r(B)$，则 $A$ 与 $B$ 等价。(3) 证明：在 $m=n$ 时，$r(A)<n$ 的充要条件是存在 $n$ 阶非零矩阵 $B$，使 $AB=BA=O$。
+
+\item[第 8 题] 八、(1) 设 $n$ 阶实对称矩阵 $A$ 的特征值 $\lambda_1\ge\cdots\ge\lambda_n$，证明：$\lambda_1=\max_{\|x\|=1}x^TAx$，$\lambda_n=\min_{\|x\|=1}x^TAx$，并说明在对应的单位特征向量上分别取到最大值和最小值。(2) 求有理式 $q(x)=\dfrac{3x_1^2+2x_1x_2+3x_2^2}{x_1^2+x_2^2}$ 的最大值、最小值及相应取值点。
+
+\item[第 10 题] 十、设 $A=\begin{pmatrix}2&-1&-1\\2&-1&-2\\-1&1&2\end{pmatrix}$。求 $A$ 的若尔当矩阵 $J_A$，并求可逆矩阵 $P$ 使 $P^{-1}AP=J_A$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 只有 (i) 等价：展开平方即得 $AB+BA=2AB\Longleftrightarrow AB=BA$。其余命题都由 $AB=BA$ 推出，但反向不成立。对 (ii)，取 $A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix}$，$B=\begin{pmatrix}-1&0&0\\0&-1&1\\0&0&-1\end{pmatrix}$，直接计算两边均为零，但 $AB-BA\ne0$。对 (iii)，取 $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$，$B=\begin{pmatrix}1&0\\-1&0\end{pmatrix}$，则 $AB=0$ 而 $BA\ne0$，所以 (iii) 成立但不交换；交换这两个矩阵即为 (iv) 的反例。
+
+\item[第 2 题] 对任意 $x,y$ 展开 $(x+y)^TA(x+y)=0$，得 $x^TAy+y^TAx=0$，即 $x^T(A+A^T)y=0$。由 $x,y$ 的任意性得 $A+A^T=0$。
+
+\item[第 3 题] 因 $A^{-1}B=BA^{-1}$，$N=A^{-1}B$ 仍为幂零矩阵。若 $N^m=0$，则 $(I+N)^{-1}=I-N+\cdots+(-N)^{m-1}$，故 $A+B=A(I+N)$ 可逆。
+
+\item[第 4 题] 直接计算 $C^2=9C$，且 $C\ne0,9I$，故最小多项式为 $t(t-9)$。$AB$ 与 $BA$ 的非零特征值及其代数重数相同，$C$ 的特征多项式为 $t(t-9)^2$，故 $BA$ 的特征值为 $9,9$。又 $C$ 可对角化且特征值 $9$ 的特征空间维数为 $2$。$B$ 将该空间单射到 $BA$ 的特征值 $9$ 的特征空间，所以 $BA$ 有两个线性无关的 $9$ 特征向量，即 $BA=9I_2$。
+
+\item[第 6 题] 任取 $x$，令 $\bar{x}=(\sum_i x_i)/n$，则 $x=(x-\bar{x}e)+\bar{x}e$，其中第一项在 $V_1$、第二项在 $V_2$。若 $t e\in V_1$，则 $nt=0$，故交为零。
+
+\item[第 7 题] (1) 若 $r(A)=r$，存在可逆矩阵 $P,Q$ 使 $PAQ=\begin{pmatrix}I_r&0\\0&0\end{pmatrix}$。(2) 同秩矩阵都等价于同一个标准形，故互相等价。(3) 若存在这样的非零 $B$，由 $AB=0$ 知 $A$ 不可逆。反之若 $A$ 奇异，取非零向量 $u\in\ker A$ 与 $v\in\ker A^T$，令 $B=uv^T\ne0$，则 $AB=BA=0$。
+
+\item[第 8 题] (1) 取正交特征向量组，将单位向量写为 $x=\sum_i c_i u_i$，则 $x^TAx=\sum_i\lambda_i c_i^2$，且 $\sum_i c_i^2=1$，故介于 $\lambda_n,\lambda_1$ 之间，并在对应单位特征向量处取到。(2) 对应矩阵 $\begin{pmatrix}3&1\\1&3\end{pmatrix}$ 的特征值为 $4,2$。最大值 $4$ 在 $x=t(1,1)^T$ 取得，最小值 $2$ 在 $x=t(1,-1)^T$ 取得，其中 $t\ne0$。
+
+\item[第 10 题] 记 $N=A-I=\begin{pmatrix}1\\2\\-1\end{pmatrix}(1,-1,-1)$。因 $(1,-1,-1)(1,2,-1)^T=0$，有 $N^2=0$ 且 $N\ne0$。可取 $J_A=\begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix}$，$P=\begin{pmatrix}1&1&1\\0&2&0\\1&-1&0\end{pmatrix}$。其三列依次满足 $Np_1=Np_2=0$、$Np_3=p_2$，且 $P$ 可逆，所以 $AP=PJ_A$。
+\end{description}
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）1.（20分）已知数列 \(\{a_n\}\) 满足 \(a_1=-\frac12,\quad a_{n+1}=-\frac12+\frac{a_n^2}{2}\)，证明 \(\{a_n\}\) 收敛，并求其极限。
+
+\item[第 2 题] （20 分）2.（20分）已知函数 \(f(x)\) 在 \([a,+\infty)\) 上连续，\(\lim_{x\to+\infty}f(x)=+\infty\)，\(c\in(a,+\infty)\) 为 \(f(x)\) 的最小值点，且 \(a\le f(c)<c<f(a)\)，证明 \(f(f(x))\) 至少在两个点处取得最小值。
+
+\item[第 3 题] （30 分）3.（30分）已知 \(z=z(x,y)\)、\(w=w(x,y)\) 的二阶偏导数均连续，在变换 \(x=uy,\ v=x,\ w=xz-y\) 下，将
+\[
+x^3\frac{\partial^2z}{\partial x^2}+2x^2y\frac{\partial^2z}{\partial x\partial y}+xy^2\frac{\partial^2z}{\partial y^2}=2(xz-y)
+\]
+变成 \(w=w(u,v)\) 关于 \(u,v\) 的微分方程。
+
+\item[第 4 题] （20 分）4.（20分）求第二型曲线积分
+\[
+I=\int_L y\,dx+2z\,dy+3x\,dz.
+\]
+其中 \(L\) 为球面 \(x^2+y^2+z^2=4\) 与平面 \(x+y+z=0\) 的交线，从 \(x\) 轴的正向看，方向为逆时针。
+
+\item[第 5 题] （30 分）5.（30分）已知不定积分
+\[
+\int\frac{dx}{1+b\cos x}=\frac{2}{\sqrt{1-b^2}}\arctan\left(\sqrt{\frac{1-b}{1+b}}\tan\frac{x}{2}\right)+C,\qquad |b|<1.
+\]
+且定积分 \(\displaystyle\int_0^{\pi/2}\ln(\sin x)\,dx=-\frac{\pi}{2}\ln2\)，计算含参量积分
+\[
+I(a)=\int_0^\pi\ln(1-2a\cos x+a^2)\,dx.
+\]
+其中 \(a\) 为实数。
+
+\item[第 6 题] （15 分）6.（15分）已知 \(n\) 为正整数，讨论广义积分
+\[
+\int_0^{+\infty}x^n e^{-x^{12}\sin^2x}\,dx
+\]
+的敛散性。
+
+\item[第 7 题] （15 分）7.（15分）已知 \(r\in(0,1)\)，函数 \(f(x)\) 在 \((0,a]\) 上可导，且 \(\lim_{x\to0+}x^r f'(x)\) 存在，证明 \(f(x)\) 在 \((0,a]\) 上一致连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(T(x)=\frac{x^2-1}{2}\)。若 \(x\in[-\frac12,0]\)，则 \(T(x)\in[-\frac12,-\frac38]\subset[-\frac12,0]\)，故由归纳法知所有 \(a_n\in[-\frac12,0]\)。方程 \(T(x)=x\) 在此区间内的根为 \(\alpha=1-\sqrt2\)。于是
+\[
+|a_{n+1}-\alpha|=\frac12|a_n-\alpha|\,|a_n+\alpha|\le\frac12|a_n-\alpha|,
+\]
+因为 \(a_n,\alpha\in[-\frac12,0]\)，故 \(|a_n+\alpha|\le1\)。因此 \(a_n\to\alpha=1-\sqrt2\)。
+
+\item[第 2 题] 对任意 \(x\ge a\)，由 \(c\) 是最小值点及 \(f(c)\ge a\)，有 \(f(x)\ge f(c)\ge a\)，故复合函数有定义，且
+\[
+f(f(x))\ge f(c).
+\]
+又因 \(f(a)>c>f(c)\)，由连续性，存在 \(x_1\in(a,c)\) 使 \(f(x_1)=c\)。由于 \(f(x)\to+\infty\)，可取 \(R>c\) 使 \(f(R)>c\)；再由 \(f(c)<c\)及连续性，在 \((c,R)\) 内存在 \(x_2\) 使 \(f(x_2)=c\)。于是 \(x_1\ne x_2\)，并且 \(f(f(x_1))=f(f(x_2))=f(c)\)。结合下界可知，这两点均为 \(f(f(x))\) 的最小值点。
+
+\item[第 3 题] 在变换可逆处 \(uv\ne0\)，有 \(x=v,\ y=v/u\)，且 \(z=w/v+1/u\)。令 \(D=x\partial_x+y\partial_y\)，则原方程左端为 \(x(D^2-D)z\)。由于 \(u=x/y\) 在 \(D\) 下不变、\(D v=v\)，故在新变量下 \(D=v\partial_v\)，从而
+\[
+x(D^2-D)z=v^3z_{vv}=v^2w_{vv}-2vw_v+2w.
+\]
+原方程右端为 \(2(xz-y)=2w\)，因此所求方程为
+\[
+\boxed{v^2\frac{\partial^2w}{\partial v^2}-2v\frac{\partial w}{\partial v}=0.}
+\]
+
+\item[第 4 题] 令 \(\mathbf F=(y,2z,3x)\)，则
+\[
+\nabla\times\mathbf F=(-2,-3,-1).
+\]
+按从 \(x\) 轴正向观察为逆时针的方向，取圆盘法向量 \(\mathbf n=(1,1,1)/\sqrt3\)。该圆盘半径为 \(2\)，面积为 \(4\pi\)。由斯托克斯公式，
+\[
+I=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS
+=\frac{-6}{\sqrt3}\,4\pi
+=\boxed{-8\sqrt3\pi}.
+\]
+
+\item[第 5 题] 当 \(|a|<1\) 时，利用对数幂级数，
+\[
+\ln(1-2a\cos x+a^2)=-2\sum_{n=1}^{\infty}\frac{a^n}{n}\cos(nx).
+\]
+此级数在 \([0,\pi]\) 上一致收敛，且 \(\int_0^\pi\cos(nx)\,dx=0\)，故 \(I(a)=0\)。当 \(a=1\) 时，被积函数为 \(\ln(4\sin^2(x/2))\)，由题给积分得 \(I(1)=0\)；当 \(a=-1\) 时为 \(\ln(4\cos^2(x/2))\)，同理 \(I(-1)=0\)。若 \(|a|>1\)，则
+\[
+1-2a\cos x+a^2=a^2\left(1-2\frac1a\cos x+\frac1{a^2}\right),
+\]
+所以 \(I(a)=2\pi\ln|a|+I(1/a)=2\pi\ln|a|\)。因此
+\[
+\boxed{I(a)=\begin{cases}0,&|a|\le1,\\2\pi\ln|a|,&|a|>1.\end{cases}}
+\]
+在 \(a=\pm1\) 时端点的对数奇性可积。
+
+\item[第 6 题] 将积分区间按 \(k\pi\) 分段。对充分大的整数 \(k\)，在 \(|x-k\pi|\le\pi/2\) 上，\(x\) 与 \(k\) 同阶，且 \(|\sin x|\ge c|x-k\pi|\)，其中 \(c>0\) 为常数。因此该段积分至多为
+\[
+Ck^n\int_{-\pi/2}^{\pi/2}e^{-c'k^{12}t^2}\,dt\le C'k^{n-6}.
+\]
+反之，在 \(|x-k\pi|\le k^{-6}\) 上，\(x^n\ge c k^n\)，且 \(x^{12}\sin^2x\le C\)，故该段积分至少为 \(c'k^{n-6}\)。所以整个积分的敛散性与级数 \(\sum_{k=1}^{\infty}k^{n-6}\) 相同：当 \(n\le4\) 时收敛；当 \(n\ge5\) 时发散。
+
+\item[第 7 题] 设 \(\lim_{x\to0+}x^r f'(x)=L\in\mathbb R\)。则存在 \(\delta>0\) 和 \(C>0\)，使得 \(|f'(x)|\le Cx^{-r}\)（\(0<x\le\delta\)）。对 \(0<x<y\le\delta\)，将 \([x,y]\) 按端点倍增分段；在每段 \([t,\min(2t,y)]\) 上由中值定理有
+\[
+|f(\min(2t,y))-f(t)|\le Ct^{-r}\min(t,y-t)\le Ct^{1-r}.
+\]
+各段下端点按倍增增长，且 \(1-r>0\)，故几何级数求和给出 \(|f(y)-f(x)|\le C' y^{1-r}\)。于是 \(f(x)\) 在 \(x\to0+\) 时有有限极限；令 \(f(0)\) 等于该极限，则 \(f\) 连续延拓到紧区间 \([0,a]\)。连续函数在紧区间上一致连续，故原函数在 \((0,a]\) 上一致连续。
+\end{description}
+\end{document}

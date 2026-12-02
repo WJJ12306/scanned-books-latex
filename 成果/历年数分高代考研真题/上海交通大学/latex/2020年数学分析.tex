@@ -1,0 +1,75 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2020 · 数学分析}
+\end{center}
+\noindent\textit{确认缺题或缺文（第 2 大题第 二、4 小题）}\par
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）一、（6\(\times\)5=30分）判断下列命题是否正确，若正确给出证明，若错误举出反例。1. 若数列\(\{a_n\}\)收敛且\(a_n>0\)，则\(\lim_{n\to\infty}\frac{a_{n+1}}{a_n}=1\)。2. 若函数\(f(x)\)在点\(x_0\)二阶可导，则函数\(f(x)\)在点\(x_0\)附近连续。3. 若函数\(f(x),g(x)\)在\([a,b]\)上可导，且\(a=\min_{x\in[a,b]}g(x)\)，\(b=\max_{x\in[a,b]}g(x)\)，则存在\(\xi\in[a,b]\)，使得\(f(b)-f(a)=f'(g(\xi))(b-a)\)。4. 若级数\(\sum_{n=1}^{\infty}a_n\)与\(\sum_{n=1}^{\infty}b_n\)收敛，则\(\sum_{n=1}^{\infty}(a_n+b_n)^2\)也收敛。5. 设\(D\)为凸区域，若函数\(f(x,y)\)在\(D\)内满足\(f_x(x,y)=0\)，则\(f(x,y)\)的取值与\(x\)无关。
+
+\item[第 2 题] 二、（10\(\times\)5=50分）计算题。
+
+1. 求极限\(\lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{\ln(\sin^4x+1)}\)。
+
+2. 已知\(\lim_{x\to0}\frac{f(x)}x=A\)，函数\(f(x)\)在\((-\infty,+\infty)\)上连续，且\(g(x)=\begin{cases}\dfrac{\int_0^x f(t)\,dt}{x},&x\ne0,\\0,&x=0.\end{cases}\)求\(g'(x)\)，并讨论\(g'(x)\)在\(x=0\)的连续性。
+
+3. 求第二类曲线积分\(I=\oint_C\frac{x\,dy-y\,dx}{4x^2+y^2}\)，其中\(C\)是以\((1,0)\)为圆心、以2为半径的圆，方向取逆时针。
+
+5. 设\(I_n=\int_0^{\pi/2}\frac{\sin^2(nt)}{\sin t}\,dt\)，求\(\lim_{n\to\infty}\frac{I_n}{\ln n}\)。
+
+\item[第 3 题] （70 分）三、（5\(\times\)14=70分）证明题。
+
+1. 设数列\(\{x_n\}\)满足\(\lim_{n\to\infty}(x_{n+1}-x_n)=0\)，用\(\varepsilon-N\)语言证明\(\lim_{n\to\infty}\frac{x_n}{n}=0\)。
+
+2. 设函数\(f(x)\)在\([a,b]\)上恒正，且对\(\forall x_0\in[a,b]\)，有限极限 \(\lim_{x\to x_0}f(x)\) 存在。证明：存在 \(c>0\)，使得对\(\forall x\in[a,b]\)，有\(f(x)\le c\)。
+
+3. 设函数\(f(x)\)二阶连续可导，证明：存在\(\xi\in(a,b)\)，使得\(\int_a^b f(x)\,dx=f\left(\frac{a+b}{2}\right)(b-a)+\frac{f''(\xi)}{24}(b-a)^3\)。
+
+4. 设数列\(\{a_n\}\)有极限\(L\)，证明：\(f(x)=\sum_{n=1}^{\infty}a_nx^n\)在\((-1,1)\)内有定义，且\(\lim_{x\to1^-}(1-x)f(x)=L\)。
+
+5. 设函数 \(f(x,y,z)\) 在 \(\Omega\) 内有连续一阶偏导数。证明下列两个条件等价。
+
+(1) 对于 \(\Omega\) 内任意闭合双侧曲面 \(\Sigma\)，考虑积分
+\[
+\iint_\Sigma f(x,y,z)(x\,dy\,dz+y\,dz\,dx+z\,dx\,dy).
+\]
+关于该积分的条件缺失。
+
+(2) 对\(\forall\lambda>0\)、\(\forall(x,y,z)\in\Omega\)，有\(f(\lambda x,\lambda y,\lambda z)=\lambda^{-3}f(x,y,z)\)成立。
+
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 错。取\(a_n=2^{-n}\)，则\(a_n\to0\)，但\(a_{n+1}/a_n=1/2\)。2. 对。二阶可导蕴含一阶可导，而可导蕴含在该点连续。3. 对。令\(m=\min g\)、\(M=\max g\)。若\(m<M\)，由介值定理，\(g\)取遍\([m,M]\)；由拉格朗日中值定理，存在\(c\in(m,M)\)使\(f(M)-f(m)=f'(c)(M-m)\)。取\(\xi\)使\(g(\xi)=c\)即得结论。若\(m=M\)，等式两边均为零。4. 错。取\(a_n=(-1)^n/\sqrt n\)、\(b_n=0\)。两级数均收敛，但\(\sum(a_n+b_n)^2=\sum1/n\)发散。5. 对。任取\((x_1,y),(x_2,y)\in D\)，凸性保证连接线段在\(D\)内。令\(\varphi(t)=f(x_1+t(x_2-x_1),y)\)，则\(\varphi'(t)=(x_2-x_1)f_x=0\)，故\(f(x_1,y)=f(x_2,y)\)。
+
+\item[第 2 题] 1. 泰勒展开得\(\cos x-e^{-x^2/2}=-x^4/12+o(x^4)\)，而\(\ln(1+\sin^4x)=x^4+o(x^4)\)，故极限为\(-1/12\)。
+
+2. 当\(x\ne0\)时，\(g'(x)=\dfrac{xf(x)-\int_0^x f(t)\,dt}{x^2}\)。由\(f(t)=At+o(t)\)，有\(\int_0^h f(t)\,dt=Ah^2/2+o(h^2)\)，故\(g'(0)=\lim_{h\to0}g(h)/h=A/2\)。又\(xf(x)=Ax^2+o(x^2)\)，所以\(\lim_{x\to0}g'(x)=A/2=g'(0)\)，即\(g'\)在0处连续。
+
+3. 令\(u=2x,v=y\)，则\(d\arg(u+iv)=2(x\,dy-y\,dx)/(4x^2+y^2)\)。曲线在此映射下成为逆时针椭圆，包围原点一次，辐角总变化为\(2\pi\)，故\(I=\pi\)。
+
+5. 因\(1/\sin t-1/t\)在\((0,\pi/2]\)上可积，\(I_n=\int_0^{\pi/2}\sin^2(nt)/t\,dt+O(1)=\int_0^{n\pi/2}\sin^2u/u\,du+O(1)\)。由\(\sin^2u=(1-\cos2u)/2\)和狄利克雷判别法，后一个积分等于\(\tfrac12\ln n+O(1)\)，故所求极限为\(1/2\)。
+
+\item[第 3 题] 1. 任给\(\varepsilon>0\)，取\(N_0\)使得\(k\ge N_0\)时\(|x_{k+1}-x_k|<\varepsilon/2\)。对\(n>N_0\)，\(|x_n|/n\le |x_{N_0}|/n+(n-N_0)\varepsilon/(2n)\)。再取充分大的\(N\)，使\(n\ge N\)时第一项小于\(\varepsilon/2\)，则\(|x_n|/n<\varepsilon\)，证毕。
+
+2. 每点处的有限极限给出该点的一个相对邻域，在其中除该点外\(f\)有界；该点的函数值也有限，故整个相对邻域上有界。由\([a,b]\)的紧致性取有限子覆盖，得到全区间上的统一上界；因\(f>0\)，可取正上界。端点处极限按区间内单侧极限理解。
+
+3. 令\(m=(a+b)/2\)。泰勒积分余项及对称性给出\(\int_a^b f(x)\,dx-(b-a)f(m)=\int_a^b K(t)f''(t)\,dt\)，其中\(K(t)=(t-a)^2/2\)（\(a\le t\le m\)），\(K(t)=(b-t)^2/2\)（\(m\le t\le b\)）。核非负且\(\int_a^bK(t)\,dt=(b-a)^3/24\)。由积分中值定理，存在\(\xi\in(a,b)\)使右端等于\(f''(\xi)(b-a)^3/24\)，得证。
+
+4. 因\(a_n\to L\)，数列有界，故对每个\(|x|<1\)幂级数绝对收敛。写\(a_n=L+b_n\)，其中\(b_n\to0\)，则\((1-x)f(x)=Lx+(1-x)\sum_{n=1}^{\infty}b_nx^n\)。任给\(\varepsilon>0\)，取\(N\)使\(n\ge N\)时\(|b_n|<\varepsilon\)。当\(x\to1^-\)时，有限部分乘\(1-x\)趋于0，尾部绝对值不超过\(\varepsilon(1-x)\sum_{n=N}^{\infty}x^n\le\varepsilon\)。因此所求极限为\(L\)。
+
+5. 缺失。
+
+\end{description}
+\end{document}

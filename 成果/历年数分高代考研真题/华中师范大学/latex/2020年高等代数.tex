@@ -1,0 +1,62 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中师范大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）1.（20分）设 A 为一个方阵，若它的每行元素之和均为零，每列元素之和均为零，证明：A 的各个位置的元素的代数余子式均相等。举例说明：若 A 的各个位置的元素的代数余子式均相等，A 的各行元素之和不一定为零。
+
+\item[第 2 题] （15 分）2.（15分）计算如下 \(n\) 阶行列式：\(\displaystyle D_n=\begin{vmatrix}x&0&\cdots&0&a_n\\-1&x&\ddots&\vdots&a_{n-1}\\0&-1&\ddots&0&\vdots\\\vdots&\ddots&\ddots&x&a_2\\0&\cdots&0&-1&x+a_1\end{vmatrix}\)。
+
+\item[第 3 题] （20 分）3.（20分）设 \(Q\) 为一个 \(n\) 阶实方阵，\(\lambda_1,\ldots,\lambda_n\) 是 \(n\) 个正实数，\(\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\) 表示主对角线元素为 \(\lambda_1,\ldots,\lambda_n\) 的对角阵。证明：\(Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q\) 当且仅当 \(Q\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})Q\)。
+
+\item[第 4 题] （15 分）4.（15分）设 \(m,n\) 为正整数，证明：多项式 \(x^m-1\) 与 \(x^n-1\) 的首一最大公因式为 \(x-1\) 当且仅当 \(m\) 与 \(n\) 互素。
+
+\item[第 5 题] （15 分）5.（15分）用 \(\mathbb R\) 表示实数域，对 \(\mathbb R^3\) 的基底 \(\alpha_1=(-1,1,0),\ \alpha_2=(2,0,1),\ \alpha_3=(1,1,-2)\)，应用格拉姆-施密特正交化方法求出标准正交基。
+
+\item[第 6 题] （30 分）6.（30分）设 \(F\) 是一个数域，\(V,W\) 分别为一个 \(n\) 维和 \(m\) 维的 \(F\)-向量空间。
+
+（1）对任意的尺寸为 \(m\times n\) 的 \(F\)-矩阵 \(A\)，证明：总存在从 \(V\) 到 \(W\) 的一个线性映射 \(\theta\) 和 \(V\) 的一组有序基及 \(W\) 的一组有序基，使得在该有序基之下 \(\theta\) 的矩阵为 \(A\)。
+
+（2）设 \(A\) 及 \(\theta\) 如（1）中所示，证明：\(\theta\) 的像空间 \(\operatorname{Im}(\theta)\) 的维数等于矩阵 \(A\) 的秩。
+
+\item[第 7 题] （15 分）7.（15分）求矩阵 \(\begin{pmatrix}1&3&0&0\\0&1&4&0\\0&0&2&5\\0&0&0&2\end{pmatrix}\) 的首一极小多项式。
+
+\item[第 8 题] （20 分）8.（20分）证明：欧氏空间的一个线性变换为正交变换当且仅当这个线性变换在任何一组标准正交基之下的矩阵为正交矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 记全 1 列向量为 \(\mathbf 1\)，代数余子式矩阵为 \(\operatorname{adj}(A)\) 的转置。行、列元素和为零给出 \(A\mathbf 1=0\) 及 \(\mathbf 1^{\mathsf T}A=0\)，故 \(\det A=0\)。若 \(\operatorname{rank}A\le n-2\)，所有 \((n-1)\) 阶子式均为零，因而所有代数余子式相等。若 \(\operatorname{rank}A=n-1\)，则 \(\ker A=\operatorname{span}\{\mathbf 1\}\)，且左零空间也由 \(\mathbf 1^{\mathsf T}\) 张成。由 \(A\operatorname{adj}(A)=\operatorname{adj}(A)A=0\)，可知 \(\operatorname{adj}(A)=c\mathbf 1\mathbf 1^{\mathsf T}\)，所以所有代数余子式相等。\(n=1\) 时结论显然。反例取 \(A=\operatorname{diag}(1,0,0)\)：其秩为 1，所有二阶子式（故所有代数余子式）均为零，但各行元素和为 \((1,0,0)\)。
+
+\item[第 2 题] 按第一行展开，首项给出 \(xD_{n-1}\)，末项的代数余子式符号与其子式行列式符号相抵，贡献为 \(a_n\)，故 \(D_n=xD_{n-1}+a_n\)。由 \(D_1=x+a_1\) 递推得 \(D_n=x^n+a_1x^{n-1}+a_2x^{n-2}+\cdots+a_{n-1}x+a_n\)。
+
+\item[第 3 题] 令 \(D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)。矩阵 \(QD=DQ\) 的第 \((i,j)\) 个元素条件是 \(q_{ij}\lambda_j=\lambda_iq_{ij}\)，即 \(q_{ij}(\lambda_j-\lambda_i)=0\)。而 \(Q\operatorname{diag}(\sqrt{\lambda_i})=\operatorname{diag}(\sqrt{\lambda_i})Q\) 的对应条件是 \(q_{ij}(\sqrt{\lambda_j}-\sqrt{\lambda_i})=0\)。由于 \(\lambda_i,\lambda_j>0\)，平方根在正实数上为单射，两个差同时为零或同时非零，故所有对应条件等价。
+
+\item[第 4 题] 当 \(m\ge n\) 时，
+\[
+x^m-1-x^{m-n}(x^n-1)=x^{m-n}-1.
+\]
+所以 \((x^m-1,x^n-1)=(x^{m-n}-1,x^n-1)\)。按指数反复进行辗转相除，最终得到首一最大公因式为 \(x^d-1\)，其中 \(d=\gcd(m,n)\)。因此该公因式等于 \(x-1\) 当且仅当 \(d=1\)。
+
+\item[第 5 题] 按格拉姆-施密特法，令 \(u_1=\alpha_1=(-1,1,0)\)，则 \(\|u_1\|=\sqrt2\)。又 \(\langle\alpha_2,u_1\rangle=-2\)，故 \(u_2=\alpha_2-\frac{\langle\alpha_2,u_1\rangle}{\langle u_1,u_1\rangle}u_1=(2,0,1)+(-1,1,0)=(1,1,1)\)，且 \(\|u_2\|=\sqrt3\)。此外，\(\alpha_3\) 与 \(u_1,u_2\) 均正交，且 \(\|\alpha_3\|=\sqrt6\)。所以所求标准正交基为 \(\left\{\frac{(-1,1,0)}{\sqrt2},\frac{(1,1,1)}{\sqrt3},\frac{(1,1,-2)}{\sqrt6}\right\}\)。
+
+\item[第 6 题] （1）取 \(V\) 的一组有序基 \((e_1,\ldots,e_n)\) 和 \(W\) 的一组有序基 \((f_1,\ldots,f_m)\)。若 \(A=(a_{ij})\)，定义 \(\theta(e_j)=\sum_{i=1}^m a_{ij}f_i\)，并线性延拓到 \(V\)。按这两组基，\(\theta\) 的矩阵正是 \(A\)，故所求映射和基存在。
+
+（2）由定义，\(\operatorname{Im}(\theta)=\operatorname{span}\{\theta(e_1),\ldots,\theta(e_n)\}\)。在基 \((f_1,\ldots,f_m)\) 下，这些向量的坐标列恰为 \(A\) 的各列。坐标映射是 \(W\) 到 \(F^m\) 的同构，因此 \(\dim\operatorname{Im}(\theta)\) 等于这些列向量张成空间的维数，也就是 \(\operatorname{rank}(A)\)。
+
+\item[第 7 题] 矩阵为上三角矩阵，故特征多项式为 \((t-1)^2(t-2)^2\)。对于特征值 \(1\)，解 \((A-I)v=0\) 得 \(v_2=v_3=v_4=0\)，故其特征子空间维数为 1；对于特征值 \(2\)，解 \((A-2I)v=0\) 得 \(v_4=0,\ v_2=4v_3,\ v_1=12v_3\)，其特征子空间维数也为 1。两个特征值的代数重数均为 2，而几何重数均为 1，因此各自对应的最大 Jordan 块大小为 2。首一极小多项式为 \((t-1)^2(t-2)^2\)。
+
+\item[第 8 题] 任取标准正交基 \(e_1,\ldots,e_n\)，记变换的矩阵为 \(Q\)。变换保持内积当且仅当各基向量的像满足 \(\langle T e_i,T e_j\rangle=\delta_{ij}\)，这等价于 \(Q^TQ=I\)，即 \(Q\) 为正交矩阵。此论证对任意标准正交基成立，故得到所求充要条件。
+\end{description}
+\end{document}

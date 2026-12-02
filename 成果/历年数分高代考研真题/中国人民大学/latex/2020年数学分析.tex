@@ -1,0 +1,87 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、(1) 叙述数列极限的 Cauchy 收敛准则。
+
+(2) 设数列 \({x_n}\) 满足 \(|x_{n+1}-x_n|\le q|x_n-x_{n-1}|\)，0<q<1。试证 \({x_n}\) 收敛。
+
+\item[第 2 题] 二、f(x) 在 [a,b] 上连续且在 (a,b) 内二阶可导，f(a)=f(b)=0，存在 c\(\in\)(a,b)，使 f(c)>0。证明：存在 t\(\in\)(a,b)，使 f''(t)<0。
+
+\item[第 3 题] 三、已知 \(f(x)=\begin{cases}e^{-1/x},&x\ne0,\\0,&x=0.\end{cases}\) 求 \(f'(0)\)。
+
+\item[第 4 题] 四、设 \(f\) 在区间 \(I\) 上连续，\(x_1,\ldots,x_n\in I\)。证明存在 \(c\in I\)，使得 \(f(c)=\frac{f(x_1)+f(x_2)+\cdots+f(x_n)}{n}\)。
+
+\item[第 5 题] 五、将 \(f(x)=\frac{e^x-e^{-x}}{2}\) 幂级数展开，并求收敛范围。
+
+\item[第 6 题] 六、设 \(f(x,y)=x^2+2xy+y^2\)，\(P=(-1,1)^T\)。
+
+(1) 求 \(\overrightarrow{OP}\) 方向上 f 在 P 处的方向导数；
+
+(2) 求方向导数最大的方向；
+
+(3) 求最大的方向导数的值。
+
+\item[第 7 题] 七、已知 \(f_n(x)=(\sin x)^{1/n}\)。
+
+(1) \({f_n(x)}\) 在 [0,\(\pi\)] 上是否一致收敛；
+
+(2) \({f_n(x)}\) 在 [\(\delta\),\(\pi\)\(-\)\(\delta\)] 上是否一致收敛，其中 \(0<\delta\le\pi/2\)。
+
+\item[第 8 题] 八、求 \(\int_1^3 dx\int_{x-1}^{2}\sin y^2\,dy\)。
+
+\item[第 9 题] 九、设 \(F(x)=\int_0^{+\infty}e^{-y^2}\cos(xy)\,dy\)。
+
+(1) F(x) 可导；
+
+(2) F(x) 满足 2F'(x)+xF(x)=0；
+
+(3) 若已知 \(\int_0^{+\infty}e^{-u^2}\,du=\frac{\sqrt{\pi }}{2}\)，求 F(x)。
+
+\item[第 10 题] 十、设 \(I=\iint_S\left(f(yz)-\frac{xy^2}{2500\pi }\right)\,dy\,dz+\left(g(xz)-\frac{yz^2}{2500\pi }\right)\,dz\,dx+\left(h(xy)-\frac{zx^2}{2500\pi }\right)\,dx\,dy\)。f、g、h 均可导，S 为 \(x^2+y^2+z^2=25\) 的内侧，求 I。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 实数列 \({x_n}\) 收敛的充要条件是：对任意 \(\epsilon\)>0，存在 N，使得当 m,n\(\ge\)N 时，\(|x_m-x_n|<\epsilon \)。
+
+(2) 令 \(d_n=|x_{n+1}-x_n|\)。由条件归纳得 \(d_n\le q^{n-1}d_1\)。若 m>n，则 \(|x_m-x_n|\le \sum _{k=n}^{m-1}d_k\le d_1q^{n-1}/(1-q)\)。右端随 n\(\to\)\(\infty\) 趋于 0，故 \({x_n}\) 为 Cauchy 数列，从而在实数域中收敛。
+
+\item[第 2 题] 取题设的 c。由拉格朗日中值定理，存在 u\(\in\)(a,c)、v\(\in\)(c,b)，使 f'(u)=f(c)/(c-a)>0，f'(v)=-f(c)/(b-c)<0。再对 f' 在 [u,v] 使用中值定理，存在 t\(\in\)(u,v)，使 f''(t)=(f'(v)-f'(u))/(v-u)<0。
+
+\item[第 3 题] 由导数定义，考察差商 \(\dfrac{f(h)-f(0)}{h}=\dfrac{e^{-1/h}}{h}\)。当 \(h\to0^+\) 时，差商趋于 0；当 \(h\to0^-\) 时，差商趋于 \(-\infty\)。因此 \(f'(0)\) 不存在。
+
+\item[第 4 题] 令 \(m=\min_i f(x_i)\)、\(M=\max_i f(x_i)\)，则 \(m\le \frac{1}{n}\sum_{i=1}^n f(x_i)\le M\)。取函数值分别为 m、M 的两个点，它们之间的区间上 f 连续，故由介值定理存在 c，使 f(c) 等于上述平均值；若 m=M，取任一 \(x_i\) 即可。
+
+\item[第 5 题] 由 \(e^x\) 与 \(e^{-x}\) 的幂级数展开相减，得 \(f(x)=\sum_{k=0}^{\infty}\frac{x^{2k+1}}{(2k+1)!}=x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots\)。该级数对一切实数 x 绝对收敛，收敛范围为 \((-\infty,+\infty)\)。
+
+\item[第 6 题] \(\nabla\)f(x,y)=(2x+2y,2x+2y)，故 \(\nabla\)f(P)=(0,0)。(1) 沿 \(\overrightarrow{OP}\) 的单位方向向量为 \((-1,1)/\sqrt{2}\)，方向导数为 \(\nabla f(P)\cdot (-1,1)/\sqrt{2}=0\)。(2) 对任意单位方向向量，方向导数均为 0，因此所有方向都是使方向导数最大的方向。(3) 最大值为 0。
+
+\item[第 7 题] (1) 点态极限为 g(0)=g(\(\pi\))=0，且对 0<x<\(\pi\) 有 g(x)=1。该极限函数不连续，而每个 \(f_n\) 连续，因此不可能一致收敛；也可见对每个 n，\(\sup_{x\in[0,\pi ]}|f_n(x)-g(x)|=1\)。(2) 对 0<\(\delta\)<\(\pi\)/2，区间上 \(\sin x\ge \sin \delta >0\)，且 \(\sup_{x\in[\delta ,\pi -\delta ]}|f_n(x)-1|\le 1-(\sin \delta )^{1/n}\to 0\)，故一致收敛到 1。\(\delta\)=\(\pi\)/2 时区间为单点，函数恒为 1，也一致收敛。
+
+\item[第 8 题] 积分区域可改写为 0\(\le\)y\(\le\)2，1\(\le\)x\(\le\)y+1。交换积分次序，原积分为 \(\int_0^2\int_1^{y+1}\sin(y^2)\,dx\,dy=\int_0^2 y\sin(y^2)\,dy=\frac{1-\cos4}{2}\)。
+
+\item[第 9 题] (1) 被积函数对 \(x\) 的导数为 \(-ye^{-y^2}\sin(xy)\)，其绝对值由可积函数 \(ye^{-y^2}\) 控制，因此
+\[
+F'(x)=-\int_0^\infty ye^{-y^2}\sin(xy)\,dy.
+\]
+
+(2) 对 \(e^{-y^2}\sin(xy)\) 关于 \(y\) 求导并积分。两端边界值均为零，所以 \(xF(x)+2F'(x)=0\)。
+
+(3) 上式给出 \((e^{x^2/4}F(x))'=0\)。由 \(F(0)=\sqrt\pi/2\)，得 \(F(x)=\frac{\sqrt\pi}{2}e^{-x^2/4}\)。
+
+\item[第 10 题] 按“内侧”取内法向。对应向量场为 \(\mathbf A=(f(yz)-xy^2/(2500\pi ),\ g(xz)-yz^2/(2500\pi ),\ h(xy)-zx^2/(2500\pi ))\)。其散度为 \(-(x^2+y^2+z^2)/(2500\pi )\)，因为 f(yz)、g(xz)、h(xy) 分别对 x、y、z 的偏导为 0。外法向通量由散度定理为 \(-\frac{1}{2500\pi }\iiint_{x^2+y^2+z^2\le25}(x^2+y^2+z^2)\,dV=-\frac{1}{2500\pi }\cdot4\pi \int_0^5r^4\,dr=-1\)。内法向与外法向相反，故 I=1。
+\end{description}
+\end{document}

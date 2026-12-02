@@ -1,0 +1,96 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题：
+
+1. 已知函数 $f(x)$ 的一个原函数为 $\arctan x$，求 $\int x f'(x)\,dx$。
+
+2. 求 $\lim_{\alpha\to 0}\int_{\alpha}^{1+\alpha}\frac{1}{1+x^2+\alpha^2}\,dx$。
+
+3. 已知 $\begin{cases}x=\varphi(t),\\ y=\psi(t),\end{cases}$ 且满足 $\varphi'(t)=e^t+1$，$\dfrac{d^3y}{dx^3}=e^t+2t$，求 $\dfrac{d^4y}{dx^4}$。
+
+4. 已知 $\lim_{x\to-\infty}\bigl(\sqrt{x^2-x+1}-ax-b\bigr)=0$，求 $a,b$ 的值。
+
+\item[第 2 题] 二、已知数列 $\{x_n\}$ 满足 $\sum_{k=1}^{n}|x_{k+1}-x_k|\le M$，证明：数列 $\{x_n\}$ 收敛。
+
+\item[第 3 题] 三、讨论曲线 $\begin{cases}x=a(t-\sin t),\\ y=a(1-\cos t),\end{cases}\quad (0\le t<2\pi)$ 的凸性。
+
+\item[第 4 题] 四、证明：$f(x)=\sin\dfrac{1}{x}$ 在 $(0,1)$ 上不一致连续。
+
+\item[第 5 题] 五、已知 $f(x)\in[a,b]$，且 $f(x)$ 单调递增，证明：$\int_a^b xf(x)\,dx\ge\dfrac{a+b}{2}\int_a^b f(x)\,dx$。
+
+\item[第 6 题] 六、已知 $u_n(x)=\dfrac{\cos nx}{n\sqrt n}$，$x\in(-\infty,+\infty)$，证明：
+
+1. $\sum_{n=1}^{\infty}u_n(x)$ 在 $(-\infty,+\infty)$ 上一致收敛。
+
+2. 设 $S(x)=\sum_{n=1}^{\infty}u_n(x)$，求 $\int_0^{\pi}S(x)\,dx$。
+
+3. 问：在区间 $(0,2\pi)$ 上 $S(x)$ 是否可以逐项求导，若可以，求 $S'(x)$，$x\in(0,2\pi)$；若不可，说明理由。
+
+\item[第 7 题] 七、已知 $f(x)\in C[a,b]$，$F(y)=\int_a^b f(x)|y-x|\,dx$。问：$F''(x)$ 的值是多少？
+
+\item[第 8 题] 八、已知 $f(x,y)=\begin{cases}\dfrac{xy}{\sqrt{x^2+y^2}},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}$ 证明：$f(x,y)$ 在 $(0,0)$ 处的偏导数存在，但不可微。
+
+\item[第 9 题] 九、计算第一型曲面积分 $\displaystyle I=\iint_{\Sigma}\frac{dS}{\sqrt{x^2+y^2+(z+a)^2}}$，其中 $\Sigma$ 为 $x^2+y^2+z^2=a^2$（$z>0$）。
+
+\item[第 10 题] 十、已知 $f(x)\in C[0,1]$，二阶导数连续，且 $f(0)=f(1)=0$。对于 $\forall x\in(0,1)$，均有 $|f''(x)|\le A$，证明：$|f'(x)|\le\dfrac A2$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 由原函数可知 $f(x)=\dfrac{1}{1+x^2}$。分部积分得 $\int x f'(x)\,dx=xf(x)-\int f(x)\,dx=\dfrac{x}{1+x^2}-\arctan x+C$。
+
+2. 当 $\alpha\to0$ 时，积分区间趋于 $[0,1]$，被积函数连续趋于 $1/(1+x^2)$，故极限为 $\int_0^1\dfrac{dx}{1+x^2}=\dfrac{\pi}{4}$。
+
+3. 因 $dx/dt=e^t+1\ne0$，有 $\dfrac{d^4y}{dx^4}=\dfrac{1}{dx/dt}\dfrac{d}{dt}\left(\dfrac{d^3y}{dx^3}\right)=\dfrac{e^t+2}{e^t+1}$。
+
+4. 当 $x\to-\infty$ 时，$\sqrt{x^2-x+1}/(-x)\to1$，为使极限有限，须有 $a=-1$。此时 $\sqrt{x^2-x+1}+x=\dfrac{-x+1}{\sqrt{x^2-x+1}-x}\to\dfrac12$，故 $b=\dfrac12$。
+
+\item[第 2 题] 令 $V_n=\sum_{k=1}^{n}|x_{k+1}-x_k|$。则 $V_n$ 单调递增且有上界 $M$，所以 $V_n$ 收敛。对 $m>n$，有 $|x_m-x_n|\le\sum_{k=n}^{m-1}|x_{k+1}-x_k|=V_{m-1}-V_{n-1}$，其右端在 $n\to\infty$ 时趋于 $0$，且与 $m>n$ 无关。因此 $\{x_n\}$ 是柯西数列，故收敛。
+
+\item[第 3 题] 当 $a\ne0$ 且 $0<t<2\pi$ 时，$x'=a(1-\cos t)=2a\sin^2(t/2)\ne0$，并且 $\dfrac{dy}{dx}=\dfrac{y'}{x'}=\cot(t/2)$。因此 $\dfrac{d^2y}{dx^2}=\dfrac{1}{x'}\dfrac{d}{dt}\cot(t/2)=-\dfrac{1}{4a\sin^4(t/2)}$。故 $a>0$ 时曲线严格凹（$y''<0$）；$a<0$ 时严格凸（$y''>0$）；$a=0$ 时曲线退化为一点。
+
+\item[第 4 题] 取 $x_n=\dfrac{1}{2n\pi+\pi/2}$、$y_n=\dfrac{1}{2n\pi+3\pi/2}$。则 $x_n,y_n\in(0,1)$（取充分大的 $n$），且 $|x_n-y_n|\to0$；但 $f(x_n)=1$、$f(y_n)=-1$，故 $|f(x_n)-f(y_n)|=2$ 不趋于 $0$。由一致连续的序列判别法，$f$ 在 $(0,1)$ 上不一致连续。
+
+\item[第 5 题] 对 $x,y\in[a,b]$，单调递增性给出 $(x-y)(f(x)-f(y))\ge0$。因此
+$\displaystyle 0\le\int_a^b\int_a^b(x-y)(f(x)-f(y))\,dx\,dy=2(b-a)\int_a^b xf(x)\,dx-(a+b)(b-a)\int_a^b f(x)\,dx$。
+当 $a<b$ 时除以 $2(b-a)>0$ 即得所证；$a=b$ 时等式成立。
+
+\item[第 6 题] 1. 对所有 $x$，$|u_n(x)|\le n^{-3/2}$，而 $\sum_{n=1}^{\infty}n^{-3/2}$ 收敛，故由 Weierstrass 判别法，原级数在 $\mathbb R$ 上一致收敛。
+
+2. 由一致收敛可逐项积分，故 $\displaystyle\int_0^{\pi}S(x)\,dx=\sum_{n=1}^{\infty}\frac{1}{n\sqrt n}\int_0^{\pi}\cos(nx)\,dx=0$。
+
+3. 导数项为 $u_n'(x)=-\dfrac{\sin(nx)}{\sqrt n}$。在任意紧子区间 $K\subset(0,2\pi)$ 上，$\sum_{n=1}^{N}\sin(nx)$ 对 $x\in K$ 一致有界；由 Dirichlet 判别法，导数级数在 $K$ 上一致收敛。因此可以在 $(0,2\pi)$ 上局部逐项求导，$\displaystyle S'(x)=-\sum_{n=1}^{\infty}\frac{\sin(nx)}{\sqrt n}$。
+
+\item[第 7 题] 对 $a<x<b$，拆分积分并求导得 $F'(x)=\int_a^x f(t)\,dt-\int_x^b f(t)\,dt$，故 $F''(x)=2f(x)$。在 $x<a$ 或 $x>b$ 时 $F$ 是仿射函数，故 $F''(x)=0$。在端点 $a,b$，普通二阶导数分别仅在 $f(a)=0$、$f(b)=0$ 时存在，且存在时为 $0$；通常所求公式 $F''(x)=2f(x)$ 适用于 $a<x<b$。
+
+\item[第 8 题] 在原点，$f_x(0,0)=\lim_{h\to0}\dfrac{f(h,0)-f(0,0)}h=0$，同理 $f_y(0,0)=0$。若 $f$ 在原点可微，其微分只能是零线性映射，因而应有 $f(x,y)=o(\sqrt{x^2+y^2})$。但沿 $y=x=t$，$f(t,t)=\dfrac{|t|}{\sqrt2}$，所以 $\dfrac{|f(t,t)|}{\sqrt{t^2+t^2}}=\dfrac12\not\to0$。故 $f$ 在原点不可微。
+
+\item[第 9 题] 当 $a\ne 0$ 时，令 $r=|a|$，作参数化
+$x=r\sin\theta\cos\varphi$，$y=r\sin\theta\sin\varphi$，$z=r\cos\theta$，其中 $0\leq\theta<\pi/2$，$0\leq\varphi<2\pi$。此时 $dS=r^2\sin\theta\,d\theta\,d\varphi$。
+
+若 $a>0$，则被积函数的分母为 $2a\cos(\theta/2)$，所以
+\[I=2\pi a\int_0^{\pi/2}\sin(\theta/2)\,d\theta=4\pi a\left(1-\frac{1}{\sqrt2}\right).\]
+若 $a<0$，则分母为 $2r\sin(\theta/2)$。北极点处被积函数无定义，按广义积分计算得
+\[I=2\pi r\int_0^{\pi/2}\cos(\theta/2)\,d\theta=2\sqrt2\pi r=2\sqrt2\pi|a|.\]
+若 $a=0$，满足球面方程与 $z>0$ 的点集为空，积分为 $0$。
+
+因此
+\[I=\begin{cases}4\pi a\left(1-\dfrac{1}{\sqrt2}\right),&a>0,\\0,&a=0,\\2\sqrt2\pi|a|,&a<0.\end{cases}\]
+
+\item[第 10 题] 固定 $x\in(0,1)$。由 Taylor 定理，存在 $\xi_0\in(0,x)$、$\xi_1\in(x,1)$，使得 $0=f(0)=f(x)-xf'(x)+\dfrac{x^2}{2}f''(\xi_0)$，以及 $0=f(1)=f(x)+(1-x)f'(x)+\dfrac{(1-x)^2}{2}f''(\xi_1)$。两式相减并利用 $|f''|\le A$，得 $|f'(x)|\le\dfrac A2\bigl(x^2+(1-x)^2\bigr)\le\dfrac A2$，因为 $x^2+(1-x)^2\le1$。
+\end{description}
+\end{document}

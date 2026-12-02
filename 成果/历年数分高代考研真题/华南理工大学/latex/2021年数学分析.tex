@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南理工大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （原卷第一题）设实数 \(c_0,c_1,\ldots,c_n\) 满足 \(\displaystyle\sum_{k=0}^{n}\frac{c_k}{k+1}=0\)，证明：方程 \(c_0+c_1x+\cdots+c_nx^n=0\) 在 \((0,1)\) 内至少有一个实根。
+
+\item[第 2 题] （原卷第二题）版本一：已知数列 \(\{x_n\}\) 满足：对任意正整数 \(n\)，\(\lvert x_2-x_1\rvert+\lvert x_3-x_2\rvert+\cdots+\lvert x_n-x_{n-1}\rvert\le M\)，其中 \(M\) 为固定正数。证明：\(\{x_n\}\) 收敛。版本二：若数列 \(\{x_n\}\) 满足 \(\lvert x_{n+1}-x_n\rvert\le q\lvert x_n-x_{n-1}\rvert\)（\(0<q<1\)），证明：\(\{x_n\}\) 收敛。
+
+\item[第 3 题] （原卷第三题）定义函数 \(R(x)=\begin{cases}\dfrac1n,&x=\dfrac mn,\ m\in\mathbb Z\setminus\{0\},\ n\in\mathbb N^+,\ (m,n)=1;\\1,&x=0;\\0,&x\in\mathbb R\setminus\mathbb Q.\end{cases}\) 证明：\(R(x)\) 在任意有理点处不连续，在任意无理点处连续。
+
+\item[第 4 题] （原卷第四题）已知函数 \(f(x)\) 在 \([a,b]\) 上黎曼可积，证明：函数 \(f(x)\) 的连续点在 \([a,b]\) 上处处稠密。
+
+\item[第 5 题] 设函数列 \(\{f_n(x)\}\) 的每一项在 \((-\infty,+\infty)\) 上一致连续，且 \(\{f_n(x)\}\) 在 \((-\infty,+\infty)\) 上一致收敛于 \(f(x)\)，证明：\(f(x)\) 在 \((-\infty,+\infty)\) 上一致连续。
+
+\item[第 6 题] （原卷第六题）设正项级数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 收敛，且 \(\{na_n\}\) 单调递减，证明：\(\displaystyle\lim_{n\to\infty}na_n\ln n=0\)。
+
+\item[第 7 题] （原卷第七题）已知函数 \(f(x)\) 在 \([0,1]\) 上有二阶连续导数，且满足 \(f(0)=f(1)\)。对于任意的 \(x\in[0,1]\)，有 \(|f''(x)|\le M\)。证明：对于任意的 \(x\in[0,1]\)，有 \(|f'(x)|\le M/2\)。
+
+\item[第 8 题] （原卷第八题）证明等式 \(\displaystyle\int_0^1\frac1{x^x}\,dx=\sum_{n=1}^{\infty}\frac1{n^n}\)。
+
+\item[第 9 题] （原卷第九题）版本一：求隐函数 \((x^2+y^2)^2-4(x^2-y^2)=0\) 的极值。版本二：求隐函数 \((x^2+y^2)^2-4xy=0\) 的极值。
+
+\item[第 10 题] （原卷第十题）计算 \(\displaystyle\iint_{\Sigma} yz\,dz\,dx\)。其中 \(\Sigma\) 为 \(x^2+y^2+z^2-1=0\) 的上半部分，方向取外侧。
+
+\item[第 11 题] （原卷第十一题）证明：在点 \((0,1)\) 附近存在连续函数 \(g(x,y)\) 和 \(h(x,y)\)，使得：(i) \(g(0,1)=-1,\ h(0,1)=1\)；(ii) \([g(x,y)]^3+yh(x,y)=x,\ [h(x,y)]^3+xg(x,y)=y\)。
+
+\item[第 12 题] （原卷第十二题）设 \(p>0\)，讨论含参反常积分
+\[
+\int_1^{+\infty}\frac{x\sin(xy)}{1+x^p}\,dx,\qquad y\in(0,+\infty)
+\]
+的逐点收敛性和一致收敛性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(P(x)=\sum_{k=0}^{n}c_kx^k\)，则 \(\int_0^1P(x)\,dx=\sum_{k=0}^{n}c_k/(k+1)=0\)。若 \(P\) 不恒为零且在 \((0,1)\) 无根，由连续性知它在该区间恒为正或恒为负，因而积分不为零，矛盾。若 \(P\equiv0\)，则区间内每一点都是方程的根。因此结论成立。
+
+\item[第 2 题] 版本一：令 \(S_n=\sum_{k=1}^{n-1}|x_{k+1}-x_k|\)。则 \(S_n\) 单调递增且有上界 \(M\)，故收敛。对 \(m>n\)，\(|x_m-x_n|\le S_m-S_n\)，右端在 \(m,n\to\infty\) 时趋于零，所以数列为柯西列，因而收敛。版本二：令 \(d_n=|x_{n+1}-x_n|\)。递推得 \(d_n\le q^{n-1}d_1\)。于是对 \(m>n\)，\(|x_m-x_n|\le\sum_{k=n}^{m-1}d_k\le d_1q^{n-1}/(1-q)\to0\)。数列为柯西列，故收敛。
+
+\item[第 3 题] 设 \(\alpha\) 是无理数，给定 \(\varepsilon>0\)，取正整数 \(N\) 使 \(1/N<\varepsilon\)。分母小于 \(N\) 的有理数在 \(\alpha\) 的某个邻域内只有有限个，缩小邻域即可排除它们。在该邻域内，若 \(x\) 是有理数，其既约分母至少为 \(N\)，故 \(0\le R(x)\le1/N<\varepsilon\)；若 \(x\) 是无理数则 \(R(x)=0\)。又 \(R(\alpha)=0\)，所以 \(R\) 在 \(\alpha\) 连续。若 \(r\ne0\) 是有理数，则 \(R(r)>0\)，但可取趋于 \(r\) 的无理数列，其函数值恒为零，故在 \(r\) 不连续。对 \(r=0\)，同样取趋于零的无理数列，其函数值为零而 \(R(0)=1\)，故也不连续。
+
+\item[第 4 题] 由有界函数的黎曼可积判别准则，\(f\) 在 \([a,b]\) 上的不连续点集测度为零。任取 \([a,b]\) 中一个非空相对开区间，它的长度为正，不可能全由测度为零的不连续点集构成。因此每个这样的区间都含有连续点，连续点在 \([a,b]\) 上稠密。
+
+\item[第 5 题] 给定 \(\varepsilon>0\)，由一致收敛性，可取 \(N\)，使得对所有 \(x\in\mathbb R\)，都有 \(|f_N(x)-f(x)|<\varepsilon/3\)。由 \(f_N\) 一致连续，存在 \(\delta>0\)，使得当 \(|x-y|<\delta\) 时，\(|f_N(x)-f_N(y)|<\varepsilon/3\)。因此，当 \(|x-y|<\delta\) 时，\(|f(x)-f(y)|\leq |f(x)-f_N(x)|+|f_N(x)-f_N(y)|+|f_N(y)-f(y)|<\varepsilon\)。故 \(f\) 在 \(\mathbb R\) 上一致连续。
+
+\item[第 6 题] 令 \(b_n=na_n\)，则 \(b_n\ge0\) 且单调递减。取 \(m=\lceil\sqrt n\rceil\)，有 \(b_n\sum_{k=m}^{n}1/k\le\sum_{k=m}^{n}b_k/k=\sum_{k=m}^{n}a_k\le\sum_{k=m}^{\infty}a_k\to0\)。同时 \(\sum_{k=m}^{n}1/k\sim\tfrac12\ln n\)，故 \(b_n\ln n\to0\)，即所证。
+
+\item[第 7 题] 由牛顿—莱布尼茨公式，\(\int_0^1 f'(t)\,dt=f(1)-f(0)=0\)。因此对任意 \(x\in[0,1]\)，\(f'(x)=\int_0^1(f'(x)-f'(t))\,dt\)。由中值定理及 \(|f''|\le M\)，\(|f'(x)-f'(t)|\le M|x-t|\)，从而 \(|f'(x)|\le M\int_0^1|x-t|\,dt=\frac M2(x^2+(1-x)^2)\le M/2\)。
+
+\item[第 8 题] 对 \(0<x\le1\)，有 \(x^{-x}=e^{-x\ln x}=\sum_{k=0}^{\infty}\frac{x^k(-\ln x)^k}{k!}\)，各项非负，故可用单调收敛定理逐项积分。利用 \(\int_0^1x^k(-\ln x)^k\,dx=\frac{k!}{(k+1)^{k+1}}\)，得到 \(\int_0^1x^{-x}\,dx=\sum_{k=0}^{\infty}\frac1{(k+1)^{k+1}}=\sum_{n=1}^{\infty}\frac1{n^n}\)。
+
+\item[第 9 题] 将极值理解为曲线上坐标 \(y\) 的最大、最小值。版本一：令 \(s=x^2+y^2\)，则 \(s^2=4(x^2-y^2)\)，故 \(y^2=s/2-s^2/8\)，且 \(0\le s\le4\)。右端最大值为 \(1/2\)，在 \(s=2\) 时取得。因此 \(y_{\max}=1/\sqrt2\)，\(y_{\min}=-1/\sqrt2\)，取得点满足 \(x^2=3/2,\ y=\pm1/\sqrt2\)。版本二：令 \(s=x^2+y^2\)。曲线上 \(s^2=4xy\)，且 \(xy\le s/2\)，所以 \(s\le2\)，曲线有界。记 \(F=(x^2+y^2)^2-4xy\)，除原点外曲线正则；原点不是极值点，因为曲线上原点附近有正、负的 \(y\) 值。正则点处若 \(y\) 取极值，须有 \(F_x=4(xs-y)=0\)，即 \(y=xs\)。结合 \(F=0\)，对 \(s>0\) 得 \(s=4x^2\)，并由 \(y^2=s-x^2=3s/4\) 及 \(y^2=x^2s^2=s^3/4\) 得 \(s=\sqrt3\)。于是 \(y^2=3\sqrt3/4\)，故 \(y_{\max}=3^{3/4}/2\)，\(y_{\min}=-3^{3/4}/2\)。
+
+\item[第 10 题] 将积分看作向量场 \(\mathbf F=(0,yz,0)\) 的通量。上半球与圆盘 \(z=0\) 构成上半球体的边界，圆盘上的通量为零；且 \(\nabla\cdot\mathbf F=z\)。由高斯公式，所求积分为上半球体内 \(z\) 的体积分：\(\int_0^1 z\,\pi(1-z^2)\,dz=\pi/4\)。
+
+\item[第 11 题] 令 \(H(g,h,x,y)=(g^3+yh-x,\ h^3+xg-y)\)。在 \((g,h,x,y)=(-1,1,0,1)\) 处，\(H=0\)，且关于 \((g,h)\) 的雅可比矩阵为 \(\begin{pmatrix}3g^2&y\\x&3h^2\end{pmatrix}=\begin{pmatrix}3&1\\0&3\end{pmatrix}\)，行列式为 \(9\ne0\)。由隐函数定理，存在点 \((0,1)\) 的邻域及其中的连续（事实上光滑）函数 \(g(x,y),h(x,y)\)，满足两方程及给定初值。
+
+\item[第 12 题] 令 \(A_p(x)=x/(1+x^p)\)。
+
+若 \(0<p\le1\)，对 \(x\ge1\) 有 \(A_p(x)\ge1/2\)。对每个固定的 \(y>0\)，在任意靠后的正半波内，\(\sin(xy)\) 的积分为 \(2/y\)，故对应区间上原被积函数的积分至少为 \(1/y\)。由柯西准则，积分逐点发散。
+
+若 \(p>1\)，则 \(A_p(x)\) 最终单调下降到零；固定 \(y>0\) 时，Dirichlet 判别法给出收敛。若 \(1<p\le2\)，取 \(y=1/T\)，当 \(x\in[T,2T]\) 时 \(\sin(x/T)\ge\sin1\)，故
+\[
+\int_T^{2T}A_p(x)\sin(x/T)\,dx
+\ge\frac{\sin1}{2}\int_T^{2T}x^{1-p}\,dx.
+\]
+右端不趋于零，因此积分在 \((0,+\infty)\) 上不一致收敛。
+
+若 \(p>2\)，\(A_p\) 在 \([1,+\infty)\) 上可积且 \(|A_p(x)\sin(xy)|\le A_p(x)\)，故积分在 \((0,+\infty)\) 上一致收敛。
+\end{description}
+\end{document}

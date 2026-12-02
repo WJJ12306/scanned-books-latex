@@ -1,0 +1,70 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国矿业大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）求函数极限：\(\displaystyle\lim_{x\to0}(x\tan x+\cos x)^{1/x^2}\)。
+
+\item[第 2 题] （15 分）二、（15分）若函数\(f(x)\)在\([a,+\infty)\)上连续，且\(\displaystyle\lim_{x\to+\infty}f(x)\)存在，\(a\)为常数，证明：\(f(x)\)在\([a,+\infty)\)上一致连续。
+
+\item[第 3 题] （15 分）三、（15分）设函数\(f(x)\)在 \([1,3]\) 上三阶连续可导，且\(f(1)=1\)，\(f(3)=3\)，\(f'(2)=0\)，证明：存在 \(\xi\in(1,3)\)，使得 \(|f'''(\xi)|\ge6\)。
+
+\item[第 4 题] （15 分）四、（15分）设函数\(f(x)\)在\([0,1]\)上一阶连续可导，且\(f(0)=0\)，\(0\le f'(x)\le1\)，证明：\(\displaystyle\int_0^1 f^3(x)\,dx\le\left[\int_0^1 f(x)\,dx\right]^2\)。
+
+\item[第 5 题] （15 分）五、（15分）设函数\(f(x)=\begin{cases}1,&|x|<\delta,\\\frac12,&|x|=\delta,\\0,&\delta<|x|\le\pi,\end{cases}\)其中\(0<\delta<\pi\)，且\(f(x+2\pi)=f(x)\)。求\(f(x)\)的傅里叶级数展开式并证明：\(\displaystyle\sum_{n=1}^{\infty}\frac{\sin(n\delta)}{n}=\frac{\pi-\delta}{2}\)。
+
+\item[第 6 题] （15 分）六、（15分）设\(\displaystyle f_n(x)=\frac{x^2}{x^2+(1-nx)^2}\)，\(0\le x\le1\)，\(n=1,2,\ldots\)，证明：\(f_n(x)\)不一致收敛。
+
+\item[第 7 题] （15 分）七、（15分）计算\(\displaystyle\iint_D\left|xy-\frac14\right|dxdy\)，其中\(D=\{(x,y)\mid0\le x\le1,\ 0\le y\le1\}\)。
+
+\item[第 8 题] （15 分）八、（15分）设\(u(x,y)\)二阶连续可导，且\(\displaystyle\frac{\partial^2u}{\partial x^2}=\frac{\partial^2u}{\partial y^2}\)，\(u(x,2x)=x\)，\(u_x(x,2x)=x^2\)，求\(u_{xx}(x,2x)\)、\(u_{xy}(x,2x)\)、\(u_{yy}(x,2x)\)。
+
+\item[第 9 题] （15 分）九、（15分）叙述闭区间套定理和聚点定理，并用闭区间套定理证明聚点定理。
+
+\item[第 10 题] （15 分）十、（15分）计算曲面积分\(\displaystyle\iint_S (z^2+x)\,dydz-z\,dxdy\)，其中\(S\)为旋转抛物面\(z=\frac12(x^2+y^2)\)介于平面\(z=0\)及\(z=2\)之间部分的下侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当\(x\to0\)时，\(x\tan x+\cos x=1+\frac{x^2}{2}+O(x^4)\)，故\(\frac{1}{x^2}\ln(x\tan x+\cos x)\to\frac12\)。因此原极限为\(e^{1/2}\)。
+
+\item[第 2 题] 设\(\lim_{x\to+\infty}f(x)=L\)。给定\(\varepsilon>0\)，取\(R\ge a\)，使得当\(x\ge R\)时\(|f(x)-L|<\varepsilon/3\)。由\(f\)在紧区间\([a,R+1]\)上连续，知其在该区间上一致连续，故存在\(\delta_0>0\)，使区间内两点距离小于\(\delta_0\)时函数值之差小于\(\varepsilon\)。令\(\delta=\min\{\delta_0,1\}\)。若\(x,y\ge R\)，则\(|f(x)-f(y)|<2\varepsilon/3<\varepsilon\)；若至少一个小于\(R\)，且\(|x-y|<\delta\)，则二者都在\([a,R+1]\)内，因而\(|f(x)-f(y)|<\varepsilon\)。故\(f\)一致连续。
+
+\item[第 3 题] 在 \(x=2\) 处作二阶 Taylor 展开，分别取 \(x=3,1\)。存在 \(\xi_+\in(2,3)\)、\(\xi_-\in(1,2)\)，使得
+\[
+f(3)-f(1)=2f'(2)+\frac{f'''(\xi_+)+f'''(\xi_-)}6.
+\]
+代入已知条件得 \(f'''(\xi_+)+f'''(\xi_-)=12\)，故至少一处有 \(|f'''(\xi)|\ge6\)。
+
+\item[第 4 题] 由\(f(0)=0\)及\(0\le f'\le1\)，有\(0\le f(x)\le x\)。固定\(x\in[0,1]\)。当\(x-f(x)\le t\le x\)时，\(f(x)-f(t)=\int_t^x f'(s)ds\le x-t\)，故\(f(t)\ge f(x)-(x-t)\)。于是\(\int_0^x f(t)dt\ge\int_{x-f(x)}^x[f(x)-(x-t)]dt=\frac{f(x)^2}{2}\)。令\(F(x)=\int_0^x f(t)dt\)，则\(f(x)^3\le2f(x)F(x)=(F(x)^2)'\)。两边在\([0,1]\)上积分，得到\(\int_0^1f^3(x)dx\le F(1)^2=\left[\int_0^1f(x)dx\right]^2\)。
+
+\item[第 5 题] 傅里叶系数为\(a_0=\frac{1}{\pi}\int_{-\pi}^{\pi}f(x)dx=\frac{2\delta}{\pi}\)，\(a_n=\frac{1}{\pi}\int_{-\delta}^{\delta}\cos(nx)dx=\frac{2\sin(n\delta)}{n\pi}\)，且\(b_n=0\)。因此傅里叶级数为\(\displaystyle f(x)\sim\frac{\delta}{\pi}+\frac{2}{\pi}\sum_{n=1}^{\infty}\frac{\sin(n\delta)}{n}\cos(nx)\)。在\(x=0\)处函数连续，级数收敛到\(f(0)=1\)，代入即得所证恒等式。
+
+\item[第 6 题] 对每个固定的\(x>0\)，当\(n\to\infty\)时\(f_n(x)\to0\)，而\(f_n(0)=0\)，所以点态极限为零。但取\(x=1/n\)，有\(f_n(1/n)=1\)，从而\(\sup_{0\le x\le1}|f_n(x)-0|\ge1\)对所有\(n\)成立。因此不一致收敛。
+
+\item[第 7 题] 在整个正方形上，\(\iint_D(xy-\frac14)dxdy=0\)，故绝对值积分等于负值区域积分绝对值的两倍。负值区域为\(xy<1/4\)。其积分为\(\displaystyle\int_0^{1/4}(\frac14-\frac{x}{2})dx+\int_{1/4}^1\int_0^{1/(4x)}(\frac14-xy)dydx=\frac{3}{64}+\frac{\ln2}{16}\)。因此原积分为\(\displaystyle\frac{3}{32}+\frac{\ln2}{8}\)。
+
+\item[第 8 题] 沿直线\(y=2x\)对\(u(x,2x)=x\)求导，得\(u_x+2u_y=1\)，再求导得\(u_{xx}+4u_{xy}+4u_{yy}=0\)。对\(u_x(x,2x)=x^2\)求导，得\(u_{xx}+2u_{xy}=2x\)。令\(A=u_{xx}(x,2x)=u_{yy}(x,2x)\)，\(B=u_{xy}(x,2x)\)，则\(5A+4B=0\)、\(A+2B=2x\)。解得\(A=-\frac{4x}{3}\)，\(B=\frac{5x}{3}\)。故\(u_{xx}(x,2x)=u_{yy}(x,2x)=-\frac{4x}{3}\)，\(u_{xy}(x,2x)=\frac{5x}{3}\)。
+
+\item[第 9 题] 闭区间套定理：设非空闭区间列 \(I_n=[a_n,b_n]\) 满足 \(I_{n+1}\subseteq I_n\)，则 \(\bigcap_{n=1}^{\infty}I_n\ne\varnothing\)；若还满足 \(b_n-a_n\to0\)，则该交集恰含一个点。
+
+聚点定理：实数集中的每个有界无限点集至少有一个聚点。
+
+证明：设 \(E\) 为有界无限点集，取包含 \(E\) 的有界闭区间 \(I_0\)。将 \(I_0\) 二等分，至少有一个半区间包含 \(E\) 的无穷多个点，取它为 \(I_1\)。如此递归，得到闭区间套 \(I_k\)，使每个 \(I_k\) 都包含 \(E\) 的无穷多个点，且 \(|I_k|\to0\)。由闭区间套定理，存在唯一的 \(\xi\in\bigcap_{k=1}^{\infty}I_k\)。
+
+对于任意 \(\varepsilon>0\)，取 \(k\) 使 \(|I_k|<\varepsilon\)。由于 \(I_k\cap E\) 含无穷多个点，可取 \(x\in I_k\cap E\) 且 \(x\ne\xi\)。于是 \(0<|x-\xi|\le |I_k|<\varepsilon\)，故 \(\xi\) 是 \(E\) 的聚点。
+
+\item[第 10 题] 将被积式视为向量场\(\mathbf F=(z^2+x,0,-z)\)的通量形式。曲面是图形\(z=g(x,y)=\frac12(x^2+y^2)\)，下侧的有向面积元为\((g_x,g_y,-1)dxdy=(x,y,-1)dxdy\)，投影区域为\(x^2+y^2\le4\)。故积分为\(\displaystyle\iint_{x^2+y^2\le4}(xz^2+x^2+z)dxdy\)。其中\(xz^2\)关于\(x\to-x\)为奇函数，积分为零。用极坐标得\(\displaystyle\int_0^2\int_0^{2\pi}(r^2\cos^2\theta+\frac{r^2}{2})r\,d\theta dr=8\pi\)。
+\end{description}
+\end{document}

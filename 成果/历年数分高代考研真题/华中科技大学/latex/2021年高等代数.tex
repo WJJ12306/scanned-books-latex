@@ -1,0 +1,78 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(A\) 为 \(n\) 阶方阵，且 \(A\) 的元素均为整数，证明：\(\frac12\) 不是 \(A\) 的特征值。
+
+\item[第 2 题] 求 \(a,b\) 满足什么条件时，方程组
+\[\begin{cases}x_1+x_2+x_3+2x_4=3,\\2x_1+3x_2+(a+1)x_3+7x_4=8,\\x_1+2x_3+3x_4=3,\\-x_2+x_3+(a-1)x_4=b-1\end{cases}\]
+无解、有解，并在有解的时候求其通解。
+
+\item[第 3 题] 已知 \(A,B\) 为同阶方阵，且 \(AB=BA\)，证明：\[\operatorname{rank}(AB)+\operatorname{rank}(A+B)\leq \operatorname{rank}(A)+\operatorname{rank}(B).\]
+
+\item[第 4 题] 设 \(V\) 为数域 \(F\) 上的 \(n\) 维线性空间，\(W_1,W_2,\ldots,W_n\) 为 \(V\) 的 \(n\) 个真子空间，证明：存在 \(V\) 的一组基 \(\alpha_1,\alpha_2,\ldots,\alpha_n\)，使得对任意的 \(i,j\in\{1,2,\ldots,n\}\)，有 \(\alpha_i\notin W_j\)。
+
+\item[第 5 题] 设 \(\sigma\) 为欧氏空间 \(V\) 上的正交变换，且 \(\sigma\) 的特征值均为实数，证明：对任意的 \(\alpha,\beta\in V\)，都有 \((\sigma(\alpha),\beta)=(\alpha,\sigma(\beta))\)。
+
+\item[第 6 题] 设 \(A\) 为数域上的 \(n\) 阶方阵，且 \(\operatorname{tr}(A)=0\)，证明：\(A\) 相似于一个对角线元素全为零的矩阵。
+
+\item[第 7 题] 设 \(A,S\) 为两个同阶实矩阵，且 \(A\) 为正定矩阵，\(S\) 为反称矩阵，证明：\(\det(A+S)\geq\det A\)，并说明不等式中等号何时成立。
+
+\item[第 8 题] 设 \(A\) 为 \(n\) 阶正定矩阵，\(X\in\mathbb R^n\) 为非零列向量，证明：
+
+(1) 矩阵 \(A+XX^{\mathsf T}\) 可逆；
+
+(2) \(0<X^{\mathsf T}(A+XX^{\mathsf T})^{-1}X<1\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若 \(\frac12\) 是特征值，则 \(\det(\frac12 I-A)=0\)，从而 \(\det(I-2A)=0\)。但 \(I-2A\) 是整数矩阵，且模 \(2\) 同余于 \(I\)，故 \(\det(I-2A)\equiv 1\pmod 2\)，不可能为零，矛盾。因此 \(\frac12\) 不是 \(A\) 的特征值。
+
+\item[第 2 题] 由第一、三式可得 \(x_2=x_3+x_4\)、\(x_1=3-2x_3-3x_4\)。代入第二、四式，方程组等价于
+\[a x_3+4x_4=2,\qquad (a-2)x_4=b-1.\]
+若 \(a\notin\{0,2\}\)，对任意 \(b\) 均有唯一解。令 \(u=\frac{b-1}{a-2}\)、\(v=\frac{2-4u}{a}\)，则解为 \((x_1,x_2,x_3,x_4)=(3-2v-3u,v+u,v,u)\)。
+若 \(a=0\)，第一式化为 \(x_4=\frac12\)，第二式要求 \(b=0\)。因此 \(a=0,b\ne0\) 时无解；\(a=0,b=0\) 时令 \(x_3=t\)，通解为 \((\frac32-2t,\frac12+t,t,\frac12)\)。
+若 \(a=2\)，第二式要求 \(b=1\)。因此 \(a=2,b\ne1\) 时无解；\(a=2,b=1\) 时令 \(x_4=t\)，通解为 \((1+t,1-t,1-2t,t)\)。
+
+\item[第 3 题] 令 \(U=\operatorname{Im}A\)、\(W=\operatorname{Im}B\)。有 \(\operatorname{Im}(A+B)\subseteq U+W\)。又因 \(AB=BA\)，\(\operatorname{Im}(AB)\subseteq U\cap W\)，故 \(\dim(U\cap W)\geq\operatorname{rank}(AB)\)。于是
+\[\operatorname{rank}(A+B)\leq\dim(U+W)=\dim U+\dim W-\dim(U\cap W)\leq\operatorname{rank}(A)+\operatorname{rank}(B)-\operatorname{rank}(AB),\]
+即得所证。
+
+\item[第 4 题] 数域 \(F\) 是无限域。无限域上的有限个真子空间不能覆盖整个空间：对每个真子空间可取一个非零线性函数在其上恒为零，这些线性函数的乘积是非零多项式，故不可能在整个 \(V\) 上恒为零。
+依次选取向量。已选取 \(\alpha_1,\ldots,\alpha_{k-1}\) 线性无关时，其张成空间是真子空间。它与 \(W_1,\ldots,W_n\) 的并仍是有限个真子空间的并，不能覆盖 \(V\)，故可取 \(\alpha_k\) 同时不属于这些子空间。这样得到的 \(n\) 个向量线性无关，因而构成 \(V\) 的一组基；且每个 \(\alpha_k\) 均不属于任何 \(W_j\)。
+
+\item[第 5 题] 正交变换的复化是酉变换，故可酉对角化，且其特征值的模均为 \(1\)。题设特征值均为实数，因此每个特征值只能是 \(1\) 或 \(-1\)，从而 \(\sigma^2=I\)。由正交性，\(\sigma^{-1}=\sigma^*\)；又 \(\sigma^{-1}=\sigma\)，所以 \(\sigma^*=\sigma\)。因此
+\[(\sigma(\alpha),\beta)=(\alpha,\sigma^*(\beta))=(\alpha,\sigma(\beta)),\]
+得证。
+
+\item[第 6 题] 对维数归纳。若 \(A\) 是数量矩阵，则由 \(\operatorname{tr}(A)=0\) 得 \(A=0\)，结论成立。否则存在向量 \(v\)，使 \(v,Av\) 线性无关。可取线性函数 \(\varphi\) 满足 \(\varphi(v)=1\)、\(\varphi(Av)=0\)，并令 \(W=\ker\varphi\)，则 \(V=\langle v\rangle\oplus W\)。
+在该分解下，矩阵左上角的对角元为 \(\varphi(Av)=0\)。右下角块代表把 \(A|_W\) 沿 \(\langle v\rangle\) 投影到 \(W\) 所得的算子，其迹等于 \(\operatorname{tr}(A)-\varphi(Av)=0\)。由归纳假设，可在 \(W\) 中选取基使该块的对角元全为零；连同 \(v\) 即得所需基。因此 \(A\) 相似于对角线元素全为零的矩阵。
+
+\item[第 7 题] 令 \(C=A^{-1/2}SA^{-1/2}\)，则 \(C^{\mathsf T}=-C\)，且
+\[\det(A+S)=\det(A)\det(I+C).\]
+实反称矩阵可正交化为若干个块 \(\begin{pmatrix}0&-\mu_j\\\mu_j&0\end{pmatrix}\) 与零块的直和，因此
+\[\det(I+C)=\prod_j(1+\mu_j^2)\geq1.\]
+由 \(\det A>0\)，得到 \(\det(A+S)\geq\det A\)。等号成立当且仅当所有 \(\mu_j=0\)，即 \(C=0\)，等价于 \(S=0\)。
+
+\item[第 8 题] 令 \(y=A^{-1/2}X\)，则 \(y\ne0\)，且
+\[A+XX^{\mathsf T}=A^{1/2}(I+yy^{\mathsf T})A^{1/2}.\]
+对任意非零向量 \(z\)，有 \(z^{\mathsf T}(I+yy^{\mathsf T})z=\|z\|^2+(y^{\mathsf T}z)^2>0\)，故 \(I+yy^{\mathsf T}\) 正定，从而 \(A+XX^{\mathsf T}\) 可逆。又
+\[(I+yy^{\mathsf T})^{-1}y=\frac{y}{1+y^{\mathsf T}y},\]
+所以
+\[X^{\mathsf T}(A+XX^{\mathsf T})^{-1}X=y^{\mathsf T}(I+yy^{\mathsf T})^{-1}y=\frac{y^{\mathsf T}y}{1+y^{\mathsf T}y}.\]
+因 \(y\ne0\)，该值严格介于 \(0\) 与 \(1\) 之间。
+\end{description}
+\end{document}

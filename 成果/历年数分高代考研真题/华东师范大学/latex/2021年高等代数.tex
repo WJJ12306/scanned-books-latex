@@ -1,0 +1,58 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东师范大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）设 \(A\in M_{m\times n}(\mathbb C)\)，\(\beta\in M_{m\times 1}(\mathbb C)\)，记 \(\operatorname{rank}(A)=r\)。则线性方程组 \(Ax=\beta\) 有多少个线性无关的解？并说明理由。
+
+\item[第 2 题] （15 分）二、（15分）设 \(2n\) 阶方阵 \(S=\begin{pmatrix}O&E_n\\-E_n&O\end{pmatrix}\)。给出复线性空间 \(SP_n=\{X\in M_{2n\times2n}(\mathbb C)\mid SX=-X^TS\}\) 的一组基，并计算其维数。
+
+\item[第 3 题] （15 分）三、（15分）设 \(n\) 阶矩阵 \(A(t)=(a_{ij}(t))_{n\times n}\) 中元素 \(a_{ij}(t)\) 为实变量 \(t\) 的可微函数，记 \(A'(t)=\left(\frac{d}{dt}a_{ij}(t)\right)_{n\times n}\)。证明：若对 \(\forall t\in\mathbb R\)，有 \(|A(t)|>0\)，则 \(\frac{d}{dt}\ln|A(t)|=\operatorname{tr}(A^{-1}(t)A'(t))\)。
+
+\item[第 4 题] （15 分）四、（15分）\(n\) 阶复矩阵 \(A,B\) 满足 \(AB=BA\)，且 \(B\) 有 \(n\) 个不同的特征值，证明：\(A\) 可以对角化。
+
+\item[第 5 题] （15 分）五、（15分）设 \(c_1,c_2,c_3\) 是多项式 \(f(x)=2x^3-4x^2+6x-1\) 的三个复根，求 \((c_1c_2+c_3^2)(c_2c_3+c_1^2)(c_1c_3+c_2^2)\)。
+
+\item[第 6 题] （20 分）六、（20分）设 \(\mathbb R^2\) 上的函数 \(f(x,y)=a_{11}x^2+2a_{12}xy+a_{22}y^2+2b_1x+2b_2y+c\)。令 \(A_f=\begin{pmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{pmatrix}\)，\(B_f=\begin{pmatrix}a_{11}&a_{12}&b_1\\a_{12}&a_{22}&b_2\\b_1&b_2&c\end{pmatrix}\)。证明：函数 \(f\) 在坐标变换 \(\begin{pmatrix}x'\\y'\end{pmatrix}=Q\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}d_1\\d_2\end{pmatrix}\) 下，对应的 \(\operatorname{tr}(A_f),\det(A_f),\det(B_f)\) 保持不变。其中 \(Q\) 是二阶正交矩阵。
+
+\item[第 7 题] （20 分）七、（20分）设实矩阵 \(A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，\(a,b,c,d>0\)。证明：一定存在 \(A\) 的特征向量 \(\begin{pmatrix}x\\y\end{pmatrix}\in\mathbb R^2\)，满足 \(x,y>0\)。
+
+\item[第 8 题] （15 分）八、（15分）设 6 阶复矩阵 \(A,B\) 都是幂零矩阵，且它们有相同的秩和极小多项式，证明：\(A,B\) 相似。
+
+\item[第 9 题] （20 分）九、（20分）设 \(A\) 是 \(n\) 阶实矩阵，\(B\) 是 \(n\) 阶实对称正定矩阵。1. 证明：存在唯一 \(n\) 阶实矩阵 \(C\) 满足 \(BC+CB=A\)；2. 证明：对（1）中矩阵 \(C\)，\(BC=CB\) 当且仅当 \(AB=BA\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若方程组无解，则没有线性无关的解。若有解，记 \(N(A)=\{x:Ax=0\}\)，则 \(\dim N(A)=n-r\)。当 \(\beta=0\) 时，解集为 \(N(A)\)，最多有 \(n-r\) 个线性无关的解。当 \(\beta\ne0\) 时，取一个特解 \(x_0\)，解集为 \(x_0+N(A)\)，且 \(x_0\notin N(A)\)。若 \(v_1,\ldots,v_{n-r}\) 是 \(N(A)\) 的一组基，则 \(x_0,x_0+v_1,\ldots,x_0+v_{n-r}\) 线性无关，故最多有 \(n-r+1\) 个线性无关的解。
+
+\item[第 2 题] 将 \(X\) 分块写成 \(X=\begin{pmatrix}A&B\\C&D\end{pmatrix}\)。条件等价于 \(SX\) 对称，比较分块得 \(B=B^T\)、\(C=C^T\)、\(D=-A^T\)，其中 \(A\) 任意。令 \(E_{ij}\) 为 \(n\) 阶矩阵单位，则一组基为 \(\begin{pmatrix}E_{ij}&0\\0&-E_{ji}\end{pmatrix}\ (1\le i,j\le n)\)，以及 \(\begin{pmatrix}0&E_{ii}\\0&0\end{pmatrix},\begin{pmatrix}0&E_{ij}+E_{ji}\\0&0\end{pmatrix}\ (i<j)\)，和 \(\begin{pmatrix}0&0\\E_{ii}&0\end{pmatrix},\begin{pmatrix}0&0\\E_{ij}+E_{ji}&0\end{pmatrix}\ (i<j)\)。因此维数为 \(n^2+2\cdot\frac{n(n+1)}2=n(2n+1)\)。
+
+\item[第 3 题] 由行列式的微分公式，\(\frac{d}{dt}\det A(t)=\det A(t)\operatorname{tr}(A^{-1}(t)A'(t))\)。例如令 \(M=A^{-1}A'\)，利用 \(\det(I+hM+o(h))=1+h\operatorname{tr}(M)+o(h)\) 即得该公式。因 \(\det A(t)\ne0\)，\(\frac{d}{dt}\ln|\det A(t)|=\frac{(\det A(t))'}{\det A(t)}=\operatorname{tr}(A^{-1}(t)A'(t))\)。
+
+\item[第 4 题] 取 \(B\) 的一组特征向量基 \(v_1,\ldots,v_n\)，对应两两不同的特征值 \(\lambda_1,\ldots,\lambda_n\)。由 \(AB=BA\)，有 \(B(Av_i)=A(Bv_i)=\lambda_i Av_i\)，故 \(Av_i\) 属于 \(B\) 的 \(\lambda_i\)-特征子空间。该特征子空间是一维的，所以 \(Av_i=\mu_i v_i\) 对某个 \(\mu_i\in\mathbb C\) 成立。因此 \(v_1,\ldots,v_n\) 也是 \(A\) 的特征向量基，\(A\) 可对角化。
+
+\item[第 5 题] 令 \(e_1=c_1+c_2+c_3\)、\(e_2=c_1c_2+c_2c_3+c_1c_3\)、\(e_3=c_1c_2c_3\)。由韦达定理，\(e_1=2,e_2=3,e_3=\frac12\)。展开可得原式为 \(2e_3^2+e_3(c_1^3+c_2^3+c_3^3)+(c_1c_2)^3+(c_2c_3)^3+(c_1c_3)^3\)。其中 \(c_1^3+c_2^3+c_3^3=e_1^3-3e_1e_2+3e_3=-\frac{17}{2}\)，且 \((c_1c_2)^3+(c_2c_3)^3+(c_1c_3)^3=e_2^3-3e_2e_1e_3+3e_3^2=\frac{75}{4}\)。故原式为 \(2\cdot\frac14+\frac12\cdot(-\frac{17}{2})+\frac{75}{4}=15\)。
+
+\item[第 6 题] 记 \(z=(x,y)^T\)、\(z'=(x',y')^T\)，并令 \(P=\begin{pmatrix}Q&d\\0&1\end{pmatrix}\)，其中 \(d=(d_1,d_2)^T\)。则 \((z',1)^T=P(z,1)^T\)，且 \(f=(z,1)B_f(z,1)^T\)。在新坐标下的矩阵为 \(B_f'=P^{-T}B_fP^{-1}\)，其左上角二阶块为 \(A_f'=QA_fQ^T\)。因为 \(Q^{-1}=Q^T\)，\(A_f'\) 与 \(A_f\) 相似，故迹和行列式不变。又 \(\det P=\det Q=\pm1\)，所以 \(\det B_f'=(\det P)^{-2}\det B_f=\det B_f\)。
+
+\item[第 7 题] 特征多项式的判别式为 \((a-d)^2+4bc>0\)，故较大的特征值 \(\lambda_+=\frac{a+d+\sqrt{(a-d)^2+4bc}}2\) 为实数。取向量 \(v=(b,\lambda_+-a)^T\)。因 \(b>0\)，且 \(\sqrt{(a-d)^2+4bc}>|a-d|\)，有 \(\lambda_+-a=\frac{d-a+\sqrt{(a-d)^2+4bc}}2>0\)。因此 \(v\) 的两个分量均为正。第一行直接给出 \(Av=\lambda_+v\) 的第一分量，第二分量由 \((\lambda_+-a)(\lambda_+-d)=bc\) 得到，故 \(v\) 是所求特征向量。
+
+\item[第 8 题] 幂零矩阵的 Jordan 标准形由若干个幂零 Jordan 块组成。若块大小为 \(k_1,\ldots,k_m\)，则秩为 \(6-m\)，而极小多项式为 \(x^{\max_i k_i}\)。因此相同的秩确定 Jordan 块个数 \(m\)，相同的极小多项式确定最大块大小。对 6 的分拆，块个数与最大块大小的组合唯一确定分拆：可能的分拆为
+\[\adjustbox{max width=\linewidth}{\(\displaystyle (6),(5,1),(4,2),(4,1,1),(3,3),(3,2,1),(3,1,1,1),(2,2,2),(2,2,1,1),(2,1,1,1,1),(1,1,1,1,1,1)\text{，}\)}\]
+每种块个数和最大块大小的组合均不重复。故 \(A,B\) 的 Jordan 块大小相同，从而相似。
+
+\item[第 9 题] 由实对称矩阵的谱定理，存在正交矩阵 \(Q\)，使 \(Q^TBQ=D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，且 \(\lambda_i>0\)。令 \(A'=Q^TAQ\)、\(C'=Q^TCQ\)，则方程等价于 \(DC'+C'D=A'\)，逐项为 \((\lambda_i+\lambda_j)c'_{ij}=a'_{ij}\)。由于 \(\lambda_i+\lambda_j>0\)，唯一解是 \(c'_{ij}=a'_{ij}/(\lambda_i+\lambda_j)\)，故唯一存在实矩阵 \(C\)。若 \(BC=CB\)，则 \(A=BC+CB=2BC\)，从而 \(AB=2BCB=BA\)。反之，若 \(AB=BA\)，则在上述基底中 \(A'D=DA'\)，即 \((\lambda_j-\lambda_i)a'_{ij}=0\)。当 \(\lambda_i\ne\lambda_j\) 时，\(a'_{ij}=0\)，故 \(c'_{ij}=0\)；当 \(\lambda_i=\lambda_j\) 时，\((DC'-C'D)_{ij}=0\) 也成立。因此 \(DC'=C'D\)，即 \(BC=CB\)。
+\end{description}
+\end{document}

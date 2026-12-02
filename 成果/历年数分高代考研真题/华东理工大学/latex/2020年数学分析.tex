@@ -1,0 +1,87 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东理工大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（15分）求极限 \(\displaystyle\lim_{x\to+\infty}\frac{x(x^{1/x}-1)}{\ln x}\)。
+
+\item[第 2 题] （15 分）（15分）证明：\(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}\left[(n^k+1)^{-1/k}+(n^k-1)^{-1/k}\right]=2\)。
+
+\item[第 3 题] （15 分）（15分）将 \(f(x)=2+|x|\)（\(-1\le x\le1\)）展开成以 \(2\) 为周期的傅里叶级数，并由此求 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}\) 的和。
+
+\item[第 4 题] （20 分）（20分）设 \(f\) 在 \([a,b]\) 上连续，且对任意不同的 \(x_1,x_2\in[a,b]\) 满足
+\[
+\frac1{x_2-x_1}\int_{x_1}^{x_2}f(x)\,dx=\frac{f(x_1)+f(x_2)}2.
+\]
+求函数 \(f(x)\)。
+
+\item[第 5 题] （15 分）（15分）设 \(f(x,y)\) 在 \(a\le x\le b,\ 1\le y<+\infty\) 上连续，积分 \(I(x)=\int_1^{+\infty}f(x,y)\,dy\) 关于 \(x\) 在 \([a,b]\) 上一致收敛，证明 \(I(x)\) 在 \([a,b]\) 上连续。
+
+\item[第 6 题] （20 分）（20分）设 \(u=f(x,y,z)\)，\(\varphi(x^2,e^y,z)=0\)，\(y=\sin x\) 确定了函数 \(u=u(x)\)，这里 \(f,\varphi\) 都有一阶连续偏导数，且 \(\varphi_z\ne0\)，求 \(du/dx\)。
+
+\item[第 7 题] （15 分）（15分）计算曲线积分
+\[
+I=\int_L(y-z)\,dx+(z-x)\,dy+(x-y)\,dz,
+\]
+其中 \(L\) 是球面 \(x^2+y^2+z^2=a^2\) 与平面 \(x+y+z=0\) 的交线，从 \(z\) 轴正方向看 \(L\) 为逆时针方向。
+
+\item[第 8 题] （15 分）（15分）计算积分
+\[
+\iint_S yz\,dy\,dz+(x^2+z^2)y\,dz\,dx+xy\,dx\,dy,
+\]
+其中 \(S\) 为曲面 \(4-y=x^2+z^2\) 上 \(y\ge0\) 的部分，在点 \((0,4,0)\) 方向为 \((0,1,0)\)。
+
+\item[第 9 题] （20 分）（20分）证明 \(\displaystyle\int_0^{+\infty}\frac{\sin 2x}{x+\alpha}e^{-\alpha x}\,dx\) 关于 \(\alpha\) 在 \([0,b]\) 上一致收敛（\(b>0\)）。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=(\ln x)/x\to0\)，原式等于 \((e^t-1)/t\to1\)。
+
+\item[第 2 题] 当 \(n>1\)、\(1\le k\le n\) 时，\((n-1)^k\le n^k-1<n^k<n^k+1\le(n+1)^k\)，从而
+\[
+\frac{n}{n+1}\le\sum_{k=1}^n(n^k+1)^{-1/k}\le1,\qquad 1\le\sum_{k=1}^n(n^k-1)^{-1/k}\le\frac{n}{n-1}.
+\]
+由夹逼定理，两个和的极限均为 \(1\)，故所求极限为 \(2\)。
+
+\item[第 3 题] 函数为偶函数，计算得 \(a_0=5\)，\(a_n=2[(-1)^n-1]/(\pi^2n^2)\)，\(b_n=0\)，故
+\[
+f(x)=\frac52-\frac4{\pi^2}\sum_{n=1}^{\infty}\frac{\cos((2n-1)\pi x)}{(2n-1)^2}.
+\]
+令 \(x=0\)，得奇数项倒数平方和为 \(\pi^2/8\)；该和为全部平方倒数和的 \(3/4\)，所以 \(\sum_{n=1}^{\infty}1/n^2=\pi^2/6\)。
+
+\item[第 4 题] 设 \(m=(u+v)/2\)，将所给等式分别用于 \([u,v]\)、\([u,m]\)、\([m,v]\)，并利用积分可加性，得到 \(f(m)=[f(u)+f(v)]/2\)。由连续性，反复对半分并取极限，可知 \(f\) 在任意两点之间等于线性插值，故 \(f(x)=kx+c\)。直接代入可验证所有此类函数均满足题意。
+
+\item[第 5 题] 对每个 \(Y>1\)，\(I_Y(x)=\int_1^Y f(x,y)\,dy\) 在 \([a,b]\) 上连续。由题意，\(I_Y\to I\) 在该区间上一致成立，因此由连续函数列的一致极限定理，\(I\) 连续。
+
+\item[第 6 题] 对隐式方程求导，得
+\[
+z'=-\frac{2x\varphi_1+e^{\sin x}\cos x\,\varphi_2}{\varphi_3},
+\]
+其中 \(\varphi_i\) 在 \((x^2,e^{\sin x},z)\) 处取值。因此
+\[
+\frac{du}{dx}=f_x+f_y\cos x-f_z\frac{2x\varphi_1+e^{\sin x}\cos x\,\varphi_2}{\varphi_3},
+\]
+其中 \(f\) 的偏导数在 \((x,\sin x,z)\) 处取值。
+
+\item[第 7 题] 取平面圆盘的法向量 \(\mathbf n=(1,1,1)/\sqrt3\)，与给定方向相容。向量场的旋度为 \((-2,-2,-2)\)，由 Stokes 公式，\(I=-2\sqrt3\pi a^2\)。
+
+\item[第 8 题] 补上 \(y=0\) 的圆盘，该圆盘上的通量为零。闭合曲面的外法向在顶点满足题设方向。由 Gauss 公式，
+\[
+\iiint_{x^2+z^2\le4-y,\ 0\le y\le4}(x^2+z^2)\,dV=2\pi\int_0^2r^3(4-r^2)\,dr=\frac{32\pi}{3}.
+\]
+
+\item[第 9 题] 在 \(0<x\le1\) 上，对所有 \(\alpha\ge0\)，被积函数绝对值不超过 \(2\)，故零端积分一致收敛。对 \(R\ge1\)，令 \(h_\alpha(x)=e^{-\alpha x}/(x+\alpha)\)，它在 \([R,+\infty)\) 上非负单调递减，且 \(h_\alpha(R)\le1/R\)。任取 \(T>R\) 分部积分，由 \(\sin 2x\) 原函数有界，得尾积分绝对值不超过 \(C/R\)，其中 \(C\) 与 \(\alpha,T\) 无关，故无穷远端一致收敛。\(\alpha=0\) 时，\(x=0\) 处按可去间断点处理。
+\end{description}
+\end{document}

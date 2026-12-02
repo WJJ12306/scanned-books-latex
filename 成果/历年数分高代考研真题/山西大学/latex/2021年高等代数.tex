@@ -1,0 +1,162 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山西大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、已知 \(f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\) 为整数系数多项式，证明：若 \(a_n+a_{n-1}+\cdots+a_1+a_0\) 是奇数，则 \(f(x)\) 不能被 \(x-1\) 和 \(x+1\) 整除。
+
+\item[第 2 题] 二、计算 \(n\) 阶行列式
+\[
+D_n=\begin{vmatrix}
+1+a_1+x_1&a_1+x_2&\cdots&a_1+x_n\\
+a_2+x_1&1+a_2+x_2&\cdots&a_2+x_n\\
+\vdots&\vdots&\ddots&\vdots\\
+a_n+x_1&a_n+x_2&\cdots&1+a_n+x_n
+\end{vmatrix}.
+\]
+
+\item[第 3 题] 三、已知方程组
+\[
+\begin{pmatrix}1&2&1\\2&3&a+2\\1&a&-2\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=\begin{pmatrix}1\\3\\0\end{pmatrix}.
+\]
+无解，求 \(a\) 的值。
+
+\item[第 4 题] 四、已知 \(A\) 为 \(n\) 级方阵，\(E\) 为 \(n\) 级单位阵，证明：\(A^2+2A-3E=O\) 的充要条件是
+\[
+r(A+3E)+r(A-E)=n.
+\]
+
+\item[第 5 题] 五、已知 \(A\) 为 \(n\) 级实可逆矩阵，\(\beta\) 为 \(n\) 维列向量，\(\gamma\) 为 \(n\) 维行向量，且 \(\gamma A^{-1}\beta\ne1\)。证明：
+
+1. \(P=\begin{pmatrix}A&\beta\\\gamma&1\end{pmatrix}\) 可逆，并求 \(P\) 的逆。
+
+2. \(A-\beta\gamma\) 可逆，并求其逆。
+
+\item[第 6 题] 六、证明：一个线性空间不能写成它的两个真子空间的并。
+
+\item[第 7 题] 七、已知 \(\alpha,\beta,\gamma\) 为线性空间 \(V\) 的一组基，\(\mathcal A\) 为 \(V\) 上的线性变换，且
+\[
+\mathcal A(\alpha+2\beta+\gamma)=\alpha,\quad \mathcal A(3\beta+4\gamma)=\beta,\quad \mathcal A(4\beta+5\gamma)=\gamma.
+\]
+求 \(\mathcal A\) 在 \(\alpha,2\beta+\gamma,\gamma\) 下的矩阵。
+
+\item[第 8 题] 八、已知
+\[
+A=\begin{pmatrix}1&1&0\\-1&0&1\\-3&0&0\end{pmatrix}.
+\]
+
+1. 求 \(A\) 的特征多项式 \(f(\lambda)\)；
+
+2. 求 \(A\) 的最小多项式；
+
+3. 判断 \(A\) 是否相似于对角形。
+
+\item[第 9 题] 九、已知
+\[
+A=\begin{pmatrix}-5&0&-2\\6&-1&3\\8&0&3\end{pmatrix},
+\]
+求 \(A\) 的若尔当标准型和有理标准型。
+
+\item[第 10 题] 十、把二次型
+\[
+f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2-4x_1x_2+4x_1x_3+4x_2x_3
+\]
+化为标准形。
+
+\item[第 11 题] 十一、已知 \(A\) 为 \(n\) 阶正定矩阵，\(P\) 为 \(n\) 阶实矩阵，且 \(B=A-P^TAP\) 也为正定矩阵，证明：
+
+1. 对任意的非零 \(n\) 维复列向量 \(\alpha\)，都有 \(\overline{\alpha}^{\,T}A\alpha>0\)。
+
+2. \(P\) 的特征值模长小于 \(1\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由因式定理，若 \(x-1\mid f(x)\)，则 \(f(1)=\sum_{k=0}^n a_k=0\)，与该和为奇数矛盾。又因 \((-1)^k\equiv1\pmod 2\)，有 \(f(-1)=\sum_{k=0}^n(-1)^ka_k\equiv\sum_{k=0}^na_k\equiv1\pmod2\)，故 \(f(-1)\ne0\)，从而 \(x+1\nmid f(x)\)。
+
+\item[第 2 题] 令 \(\boldsymbol a=(a_1,\ldots,a_n)^T\)、\(\boldsymbol x=(x_1,\ldots,x_n)^T\)、\(\boldsymbol e=(1,\ldots,1)^T\)，则矩阵为 \(I+\boldsymbol a\boldsymbol e^T+\boldsymbol e\boldsymbol x^T\)。由 \(\det(I+UV^T)=\det(I+V^TU)\)，可化为二阶行列式：
+\[
+D_n=\det\begin{pmatrix}1+\sum_{i=1}^n a_i&n\\[2pt]\sum_{i=1}^n a_ix_i&1+\sum_{i=1}^n x_i\end{pmatrix}
+=\left(1+\sum_{i=1}^n a_i\right)\left(1+\sum_{i=1}^n x_i\right)-n\sum_{i=1}^n a_ix_i.
+\]
+
+\item[第 3 题] 记未知数为 \(x,y,z\)。用第二个方程减去第一个方程的两倍，得 \(y=az-1\)；用第三个方程减去第一个方程，得 \((a-2)y-3z=-1\)。代入得
+\[
+(a^2-2a-3)z=a-3,
+\qquad (a-3)(a+1)z=a-3.
+\]
+当 \(a=-1\) 时等式化为 \(0=-4\)，方程组无解。当 \(a=3\) 时该式恒成立，方程组有解；其余 \(a\ne-1,3\) 时可取 \(z=1/(a+1)\)，也有解。因此 \(\boxed{a=-1}\)。
+
+\item[第 4 题] 令 \(U=A+3E\)、\(V=A-E\)，则 \(U-V=4E\)，且题设方程等价于 \(UV=0\)。恒有 \(\ker U\cap\ker V=\{0\}\)，因为同时属于两核的向量 \(x\) 满足 \(4x=(U-V)x=0\)。故 \(\dim\ker U+\dim\ker V\le n\)，即 \(r(U)+r(V)\ge n\)。若 \(UV=0\)，则 \(\operatorname{Im}V\subseteq\ker U\)，所以 \(r(V)\le n-r(U)\)，从而秩和等于 \(n\)。反之，若秩和等于 \(n\)，则两核维数之和为 \(n\)，结合交为零可知空间为 \(\ker U\oplus\ker V\)。在 \(\ker U\) 上 \(A=-3E\)，在 \(\ker V\) 上 \(A=E\)，故 \((A-E)(A+3E)=0\)，即 \(A^2+2A-3E=O\)。
+
+\item[第 5 题] 令 \(\delta=1-\gamma A^{-1}\beta\ne0\)。对 \(P\) 作 Schur 补，右下 Schur 补为 \(\delta\)，故 \(P\) 可逆，且
+\[
+P^{-1}=\begin{pmatrix}
+A^{-1}+A^{-1}\beta\delta^{-1}\gamma A^{-1}&-A^{-1}\beta\delta^{-1}\\
+-\delta^{-1}\gamma A^{-1}&\delta^{-1}
+\end{pmatrix}.
+\]
+又直接验证（或用秩一更新公式）可得
+\[
+(A-\beta\gamma)^{-1}=A^{-1}+A^{-1}\beta\delta^{-1}\gamma A^{-1}.
+\]
+右式与 \(A-\beta\gamma\) 相乘为单位阵，故第二个矩阵也可逆。
+
+\item[第 6 题] 设两个真子空间为 \(U,W\)。若其中一个包含另一个，则它们的并仍是一个真子空间，不可能等于整个空间。否则可取 \(u\in U\setminus W\)、\(w\in W\setminus U\)。若 \(u+w\in U\)，则 \(w=(u+w)-u\in U\)，矛盾；若 \(u+w\in W\)，则 \(u=(u+w)-w\in W\)，也矛盾。因此 \(u+w\notin U\cup W\)，故空间不等于 \(U\cup W\)。
+
+\item[第 7 题] 设 \(u=\mathcal A\alpha\)、\(v=\mathcal A\beta\)、\(w=\mathcal A\gamma\)。由后两式解得 \(v=-5\beta+4\gamma\)、\(w=4\beta-3\gamma\)，再由第一式得 \(u=\alpha+6\beta-5\gamma\)。令 \(\delta=2\beta+\gamma\)，则
+\[
+\mathcal A\alpha=\alpha+3\delta-8\gamma,\quad
+\mathcal A\delta=-3\delta+8\gamma,\quad
+\mathcal A\gamma=2\delta-5\gamma.
+\]
+因此相对于有序基 \((\alpha,\delta,\gamma)\) 的矩阵为
+\[
+\boxed{\begin{pmatrix}1&0&0\\3&-3&2\\-8&8&-5\end{pmatrix}}.
+\]
+
+\item[第 8 题] 取特征多项式约定 \(f(\lambda)=\det(\lambda I-A)\)，计算得
+\[
+f(\lambda)=\lambda^3-\lambda^2+\lambda+3=(\lambda+1)(\lambda^2-2\lambda+3).
+\]
+三个复根 \(-1,1+i\sqrt2,1-i\sqrt2\) 互异，故最小多项式为 \(m_A(\lambda)=f(\lambda)\)。因此在复数域上 \(A\) 有三个互异特征值，能相似对角化；在实数域上因有非实特征值，不能相似于实对角矩阵。
+
+\item[第 9 题] 令 \(N=A+I\)，则 \(N\ne0\)、\(\operatorname{rank}N=1\)、\(N^2=0\)，且特征多项式为 \((\lambda+1)^3\)。所以最小多项式为 \((\lambda+1)^2\)，若尔当块大小为 \(2,1\)，若尔当标准型为
+\[
+J_2(-1)\oplus(-1)=\begin{pmatrix}-1&1&0\\0&-1&0\\0&0&-1\end{pmatrix}.
+\]
+有理标准型的非恒定不变因子为 \(\lambda+1\) 与 \((\lambda+1)^2\)。采用 \(p(\lambda)=\lambda^2+2\lambda+1\) 的伴随矩阵约定 \(C(p)=\begin{pmatrix}0&-1\\1&-2\end{pmatrix}\)，有理标准型为
+\[
+(-1)\oplus C((\lambda+1)^2)=\begin{pmatrix}-1&0&0\\0&0&-1\\0&1&-2\end{pmatrix}.
+\]
+
+\item[第 10 题] 作可逆线性变换 \(y_1=x_1-2x_2+2x_3\)、\(y_2=x_2-2x_3\)、\(y_3=x_3\)，则
+\[
+f=y_1^2-3y_2^2+9y_3^2.
+\]
+再令 \(z_1=y_1\)、\(z_2=\sqrt3\,y_2\)、\(z_3=3y_3\)，可得标准形 \(\boxed{z_1^2-z_2^2+z_3^2}\)。
+
+\item[第 11 题] 1. 设非零复列向量 \(\alpha=u+iv\)，其中 \(u,v\) 为实列向量。由于 \(A\) 为实对称正定矩阵，且 \(u,v\) 不同时为零，故
+\[
+\overline{\alpha}^{\,T}A\alpha=u^TAu+v^TAv>0.
+\]
+
+
+2. 设 \(\lambda\) 为 \(P\) 的任一复特征值，\(z\ne0\) 为对应的复特征向量，即 \(Pz=\lambda z\)。由 \(B\) 的正定性及第一问，
+\[
+0<z^*Bz=z^*Az-(Pz)^*A(Pz)=(1-|\lambda|^2)z^*Az.
+\]
+又 \(z^*Az>0\)，所以 \(1-|\lambda|^2>0\)，即 \(\boxed{|\lambda|<1}\)。
+\end{description}
+\end{document}

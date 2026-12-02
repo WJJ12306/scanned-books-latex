@@ -1,0 +1,75 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 同济大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、已知函数 $f(x)$ 在 $[a,+\infty)$ 上一致连续，$g(x)$ 在 $[a,+\infty)$ 上连续，且 $\lim_{x\to+\infty}[f(x)-g(x)]=0$，证明：$g(x)$ 在 $[a,+\infty)$ 上一致连续。
+
+\item[第 2 题] 二、设函数
+\[f(x)=\begin{cases}\alpha\operatorname{sgn}(x)|x|^{\alpha-1}\sin\frac1x-|x|^{\alpha-2}\cos\frac1x,&x\ne0,\\0,&x=0.\end{cases}\]
+分别确定 $\alpha$ 的范围使得 $f(x)$ 满足：
+
+1. 在 $\mathbb R$ 上有原函数；
+
+2. 在 $[-1,1]$ 上黎曼可积；
+
+3. 在 $\mathbb R$ 上连续。
+
+\item[第 3 题] 三、已知 $\rho>0$，且 $f(x)$ 在 $U^\circ(x_0;\rho)$ 上单调递增，证明：$f(x)$ 在 $x_0$ 的左右极限存在，且
+\[f(x_0-0)=\sup_{x\in(x_0-\rho,x_0)}f(x),\qquad f(x_0+0)=\inf_{x\in(x_0,x_0+\rho)}f(x).\]
+
+\item[第 4 题] 四、证明：开区间上的凸函数是连续的。
+
+\item[第 5 题] 五、已知函数 $f(x)$ 在 $\mathbb R$ 上二阶可导，记 $M_k=\sup|f^{(k)}(x)|$，$k=0,1,2$。证明：若 $M_0,M_2<+\infty$，则 $M_1^2\le2M_0M_2<+\infty$。
+
+\item[第 6 题] 六、已知函数 $f(x)$ 在 $(0,+\infty)$ 上连续，且 $0<f(x)<1$。证明：若 $\int_0^{+\infty}xf(x)\,dx$ 收敛，则 $\int_0^{+\infty}f(x)\,dx$ 收敛，且
+\[\frac12\left(\int_0^{+\infty}f(x)\,dx\right)^2<\int_0^{+\infty}xf(x)\,dx.\]
+
+\item[第 7 题] 七、计算极限：$\lim_{n\to+\infty}n^2\left(\sin\frac{\pi}{n}-\sin\frac{\pi}{n+1}\right)$。
+
+\item[第 8 题] 八、已知函数 $f(x)$ 在 $[-1,1]$ 上有连续的二阶导数，且 $\lim_{x\to0}\frac{f(x)}{x}=0$，证明：级数 $\sum_{n=1}^{\infty}f\left(\frac1n\right)$ 绝对收敛。
+
+\item[第 9 题] 九、已知 $f(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2\ln(1+n)}$，证明：$f(x)$ 在 $[-1,1]$ 上连续，在 $-1$ 处可导，在 $1$ 处不可导，且 $\lim_{x\to1^-}f'(x)=+\infty$。
+
+\item[第 10 题] 十、已知 $f(x)$ 在 $\mathbb R$ 上连续，且 $\int_0^{+\infty}t^\lambda f(t)\,dt$ 在 $\lambda=a$ 和 $\lambda=b$ 时都收敛，证明：$\int_0^{+\infty}t^\lambda f(t)\,dt$ 在 $[a,b]$ 上一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 任取 $\varepsilon>0$。由 $f(x)-g(x)\to0$，取 $R\ge a$，使得 $x\ge R$ 时 $|f(x)-g(x)|<\varepsilon/3$。由 $f$ 一致连续，存在 $\delta_1>0$，使 $|x-y|<\delta_1$ 时 $|f(x)-f(y)|<\varepsilon/3$。由 $g$ 在紧区间 $[a,R+1]$ 上连续，它在该区间上一致连续，取相应的 $\delta_2>0$。令 $\delta=\min\{\delta_1,\delta_2,1\}$。若 $x,y\ge R$ 且 $|x-y|<\delta$，则 $|g(x)-g(y)|<\varepsilon$。若 $x,y$ 不同时大于等于 $R$，则由 $|x-y|<1$ 知二者都在 $[a,R+1]$ 内，故也有 $|g(x)-g(y)|<\varepsilon$。因此 $g$ 一致连续。
+
+\item[第 2 题] 1. 令 $F(x)=|x|^\alpha\sin(1/x)$（$x\ne0$）。在 $x\ne0$ 时 $F'(x)=f(x)$。若 $f$ 在 $\mathbb R$ 上有原函数，则原函数在 $0$ 连续；在两侧分别与 $F$ 相差常数。若 $\alpha\le0$，$F(x)$ 在 $0$ 附近没有有限极限；若 $0<\alpha\le1$，其在 $0$ 的差商 $F(x)/x$ 不趋于有限值。因此必须 $\alpha>1$。反之，$\alpha>1$ 时令 $F(0)=0$，有 $F'(0)=\lim_{x\to0}|x|^\alpha\sin(1/x)/x=0=f(0)$，故 $F$ 是原函数。答案：$\alpha>1$。
+
+2. 黎曼可积函数必须有界。取 $x_k=1/(k\pi)$，则 $\sin(1/x_k)=0$、$|\cos(1/x_k)|=1$，当 $\alpha<2$ 时 $|f(x_k)|=|x_k|^{\alpha-2}\to\infty$，故不可积。若 $\alpha\ge2$，$f$ 在 $0$ 附近有界，且除 $0$ 外连续，故在 $[-1,1]$ 上黎曼可积。答案：$\alpha\ge2$。
+
+3. 当 $\alpha>2$ 时，公式中两项均趋于 $0$，故 $f$ 在 $0$ 连续；当 $\alpha=2$ 时第二项为 $-\cos(1/x)$，无极限；当 $\alpha<2$ 时上面的序列显示函数无界。答案：$\alpha>2$。
+
+\item[第 3 题] 由单调递增性，左侧函数值随 $x\uparrow x_0$ 单调递增，且被任取的右侧点处的函数值所上界，故左侧函数值的上确界有限。对任意 $\varepsilon>0$，由上确界定义可取 $c<x_0$，使 $f(c)>\sup_{x<x_0}f(x)-\varepsilon$；当 $c<x<x_0$ 时，$f(c)\le f(x)\le\sup_{u<x_0}f(u)$，因此左极限存在且等于该上确界。类似地，右侧函数值随 $x\downarrow x_0$ 单调递减，以下确界为极限，得到右极限存在且等于所述下确界。
+
+\item[第 4 题] 设 $f$ 在开区间 $I$ 上凸，任取 $x_0\in I$，取 $u<x_0<v$ 且 $[u,v]\subset I$。凸函数的割线斜率满足：当 $u<x<x_0<y<v$ 时，$\frac{f(x_0)-f(x)}{x_0-x}$ 与 $\frac{f(y)-f(x_0)}{y-x_0}$ 均被固定的割线斜率（由 $u,x_0,v$ 确定）所控制，因而对 $x$ 充分接近 $x_0$，差商 $\frac{f(x)-f(x_0)}{x-x_0}$ 有界。于是存在常数 $C$，使 $|f(x)-f(x_0)|\le C|x-x_0|$，从而 $f(x)\to f(x_0)$。故 $f$ 在 $x_0$ 连续；$x_0$ 任意，结论成立。
+
+\item[第 5 题] 对任意 $x\in\mathbb R$、$h>0$，由二阶导数有界的泰勒估计，$|f(x+h)-f(x)-hf'(x)|\le M_2h^2/2$，且 $|f(x-h)-f(x)+hf'(x)|\le M_2h^2/2$。相减并利用 $|f|\le M_0$，得 $2h|f'(x)|\le2M_0+M_2h^2$，即 $|f'(x)|\le M_0/h+M_2h/2$。若 $M_0,M_2>0$，取 $h=\sqrt{2M_0/M_2}$，得到 $|f'(x)|\le\sqrt{2M_0M_2}$，对 $x$ 取上确界即得结论。若 $M_0=0$，则 $f\equiv0$；若 $M_2=0$，则 $f$ 为仿射函数，因其有界而为常数，结论同样成立。
+
+\item[第 6 题] 在 $(0,1)$ 上 $f<1$，故 $\int_0^1f(x)\,dx<\infty$；在 $[1,+\infty)$ 上 $f(x)\le xf(x)$，故由假设 $\int_1^{+\infty}f(x)\,dx<\infty$。令 $F(t)=\int_0^t f(s)\,ds$，则 $F(t)<t$，因为 $f(s)<1$。利用正性及二重积分换序，$\frac12(\int_0^{+\infty}f)^2=\int_0^{+\infty}f(t)F(t)\,dt<\int_0^{+\infty}t f(t)\,dt$。严格不等式成立是因为 $f(t)>0$ 且 $t-F(t)>0$。
+
+\item[第 7 题] 由拉格朗日中值定理，存在 $\xi_n\in(\frac{\pi}{n+1},\frac{\pi}{n})$，使 $\sin\frac{\pi}{n}-\sin\frac{\pi}{n+1}=\cos\xi_n\,\frac{\pi}{n(n+1)}$。因此原极限为 $\lim_{n\to\infty}\pi\frac{n}{n+1}\cos\xi_n=\pi$。
+
+\item[第 8 题] 由 $f$ 连续及给定极限，$f(0)=0$；又 $f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}x=0$。令 $M=\max_{[-1,1]}|f''(x)|<\infty$。泰勒公式给出 $|f(x)|\le Mx^2/2$。故 $\sum_{n=1}^{\infty}|f(1/n)|\le(M/2)\sum_{n=1}^{\infty}1/n^2<\infty$，级数绝对收敛。
+
+\item[第 9 题] 令 $c_n=1/[n^2\ln(n+1)]$。因 $\sum c_n<\infty$，原级数在 $[-1,1]$ 一致收敛，故 $f$ 连续。令 $g(t)=f(-t)=\sum_{n\ge1}(-1)^nc_nt^n$。其导数级数 $\sum_{n\ge1}(-1)^n t^{n-1}/[n\ln(n+1)]$ 在 $[0,1]$ 上由交错级数估计一致收敛（$1/[n\ln(n+1)]$ 递减趋于 $0$），故可逐项求导至端点，$g'(1)$ 存在，从而 $f$ 在 $-1$ 处有单侧导数。对 $0<x<1$，逐项求导得 $f'(x)=\sum_{n\ge1}x^{n-1}/[n\ln(n+1)]$。由于 $\sum_{n\ge1}1/[n\ln(n+1)]$ 发散，且各项为正，令 $x\to1^-$ 得 $f'(x)\to+\infty$。再由拉格朗日中值定理，对 $x<1$ 有 $[f(1)-f(x)]/(1-x)=f'(\xi_x)$，其中 $x<\xi_x<1$；当 $x\to1^-$ 时该商趋于 $+\infty$，故 $f$ 在 $1$ 处没有有限的单侧导数，即不可导。
+
+\item[第 10 题] 在 $[1,+\infty)$ 上取 $g(t)=t^bf(t)$。由 $\int_1^{+\infty}g(t)\,dt$ 收敛，对任意 $\varepsilon>0$，可取 $R\ge1$，使任意 $V\ge U\ge R$ 均有 $|\int_U^Vg(t)\,dt|<\varepsilon$。对 $\lambda\in[a,b]$，令 $h(t)=t^{\lambda-b}$，则 $0<h\le1$ 且 $h$ 单调不增。分部积分并利用原函数尾积分的上述界，得 $|\int_U^Vh(t)g(t)\,dt|\le2\varepsilon$，一致于 $\lambda$。故无穷远端一致收敛。
+在 $(0,1]$ 上取 $g(t)=t^af(t)$。由 $\int_0^1g(t)\,dt$ 收敛，取 $\delta>0$，使任意 $0<U<V\le\delta$ 均有 $|\int_U^Vg(t)\,dt|<\varepsilon$。此时 $h(t)=t^{\lambda-a}$ 满足 $0<h\le1$ 且单调不减。相同的分部积分估计给出 $|\int_U^Vh(t)g(t)\,dt|\le2\varepsilon$，一致于 $\lambda$。因此零点附近也一致收敛；中间任意紧区间上的积分无问题，结论成立。
+\end{description}
+\end{document}

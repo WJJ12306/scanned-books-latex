@@ -1,0 +1,104 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京理工大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、填空题。
+
+1. 计算5阶行列式
+\[D=\begin{vmatrix}1&a_1&0&0&0\\-1&1-a_1&a_2&0&0\\0&-1&1-a_2&a_3&0\\0&0&-1&1-a_3&a_4\\0&0&0&-1&1-a_4\end{vmatrix}=\underline{\qquad}\text{。}\]
+
+2. 已知\(n\)阶矩阵\(A\)的一个特征值为3，则\(A^*\)有一个特征值是\underline{\hspace{2em}}。
+
+3. 已知\(A=\begin{pmatrix}1&a&2\\b&0&c\\3&d&4\end{pmatrix}\)，\(B\)是3阶非零方阵，且\(AB=O\)，则\(A\)的秩是\underline{\hspace{2em}}，\(B=\)\underline{\hspace{2em}}。
+
+4. 已知线性方程组
+\[\begin{cases}x_1+2x_2+\lambda x_3=2,\\2x_1+\lambda x_2-x_3=0,\\x_1-3x_3=1,\end{cases}\]
+存在唯一解，则\(\lambda\)的取值是\underline{\hspace{2em}}。
+
+5. 已知\(\alpha_1,\alpha_2,\alpha_3\)是\(\mathbb R^3\)的一组基，求\(\alpha_1,\frac12\alpha_2,\frac13\alpha_3\)到\(\alpha_1,\alpha_1+\alpha_2,\alpha_1+\alpha_2+\alpha_3\)的过渡矩阵是\underline{\hspace{2em}}。
+
+6. 已知\(a\)为实数，且\(f(x_1,x_2,x_3)=(x_1+ax_2)^2+(x_2+ax_3)^2+(x_3+ax_1)^2\)为正定二次型，则\(a\)的取值范围是\underline{\hspace{2em}}。
+
+\item[第 2 题] 二、已知 \(f(x)=(f(x),f'(x))g(x)\)，其中 \((f,f')\) 表示首一最大公因式。已知 \(g(x)\) 在复数域上只有 \(-2,5\) 这两个根，且 \(g(1)=-18\)、\(f(0)=-1500\)。求 \(f(x)\)。
+
+\item[第 3 题] 三、已知\(E+AB\)为可逆矩阵，证明：\(E+BA\)也是可逆矩阵，并且\((E+BA)^{-1}+B(E+AB)^{-1}A=E\)。
+
+\item[第 4 题] 四、已知\(A\)为实矩阵，证明：\(r(A'A)=r(A)\)。
+
+\item[第 5 题] 五、已知\(\mathcal A\)为\(n\)维线性空间\(V\)上的线性变换，证明：\(r(\mathcal A^2)=r(\mathcal A)\)的充分必要条件是\(\mathcal A V\cap\mathcal A^{-1}(0)=\{0\}\)。
+
+\item[第 6 题] 六、已知\(A\)为实对称正定矩阵，证明：存在唯一的正定矩阵\(B\)，使得\(A=B^2\)。
+
+\item[第 7 题] 七、已知\(f(\alpha,\beta)\)为对称双线性函数，且\(f(\alpha,\beta)=g(\alpha)h(\beta)\)，其中\(g,h\)为线性函数，证明：存在一个线性函数\(k\)，且\(\lambda\in P\)，使得\(f(\alpha,\beta)=\lambda k(\alpha)k(\beta)\)。
+
+\item[第 8 题] 八、已知\(e_1,e_2,e_3\)为一组基，\(f_1,f_2,f_3\)为其对偶基，且\(\alpha_1=e_1-e_2\)，\(\alpha_2=e_2+e_3\)，\(\alpha_3=e_1-e_2+e_3\)。证明：\(\alpha_1,\alpha_2,\alpha_3\)也是一组基，并求其对偶基。
+
+\item[第 9 题] 九、已知\(A\)为三阶方阵，且每一行的和为3，且\(\alpha'=(1,-1,0)\)、\(\beta'=(0,1,-1)\)为\(AX=0\)的解。
+
+1. 求\(A\)。
+
+2. 证明：存在正交矩阵\(Q\)，对角矩阵\(C\)，使得\(Q'AQ=C\)。
+
+\item[第 10 题] 十、已知\(n\)阶实矩阵 \(A\) 对任意 \(\alpha,\beta\in\mathbb R^n\) 满足\((A\alpha,\beta)=-(\alpha,A\beta)\)。证明：
+
+1. \(A^2\)相似于一个对角矩阵。
+
+2. \(A\)作为复矩阵时，有\(n\)个特征值为0或者纯虚数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 左上角主子式满足递推\(D_k=(1-a_{k-1})D_{k-1}+a_{k-1}D_{k-2}\)，且\(D_1=D_2=1\)，故\(D=1\)。
+
+2. \(|A|/3\)。事实上，若\(Av=3v\)，则\(3A^*v=|A|v\)。
+
+3. \(r(A)=2\)。第一、三行线性无关，而\(AB=O\)、\(B\ne O\)保证\(r(A)<3\)。令\(v=(4a-2d,2,d-3a)'\)，则在题设下\(\ker A=\operatorname{span}\{v\}\)，故\(B=v(t_1,t_2,t_3)\)，其中\((t_1,t_2,t_3)\ne(0,0,0)\)。
+
+4. 系数行列式为\(10-3\lambda-\lambda^2=-(\lambda-2)(\lambda+5)\)，故\(\lambda\ne2,-5\)。
+
+5. 过渡矩阵为\(\begin{pmatrix}1&1&1\\0&2&2\\0&0&3\end{pmatrix}\)，其各列为后一组基向量在前一组基下的坐标。
+
+6. 令\(M=\begin{pmatrix}1&a&0\\0&1&a\\a&0&1\end{pmatrix}\)，则\(f(x)=\|Mx\|^2\)。正定当且仅当\(\det M=1+a^3\ne0\)，所以\(a\ne-1\)。
+
+\item[第 2 题] 若 \(f\) 有一个 \(k\) 重根，则其在 \((f,f')\) 中的重数为 \(k-1\)，故 \(g\) 恰含 \(f\) 的各不同根一次。因此
+\[
+f(x)=C(x+2)^m(x-5)^n,\qquad g(x)=C(x+2)(x-5),\qquad m,n\ge1.
+\]
+由 \(g(1)=-18\) 得 \(C=3/2\)。由 \(f(0)=-1500\) 得 \(2^m(-5)^n=-1000=-2^3 5^3\)，故 \(m=n=3\)。所求为 \(f(x)=\frac32(x+2)^3(x-5)^3\)。
+
+\item[第 3 题] 直接计算得\[(E+BA)\bigl[E-B(E+AB)^{-1}A\bigr]=E+BA-B(E+AB)(E+AB)^{-1}A=E\text{。}\]因此\(E+BA\)可逆，且\((E+BA)^{-1}=E-B(E+AB)^{-1}A\)，结论成立。
+
+\item[第 4 题] 对任意实向量\(x\)，\(x'A'Ax=\|Ax\|^2\)，故\(A'Ax=0\)当且仅当\(Ax=0\)。两矩阵零空间相同，由秩—零度定理得\(r(A'A)=r(A)\)。
+
+\item[第 5 题] 由秩—零度定理和\(\ker\mathcal A\subseteq\ker\mathcal A^2\)，秩相等当且仅当\(\ker\mathcal A^2=\ker\mathcal A\)。而\(x\in\ker\mathcal A^2\)当且仅当\(\mathcal Ax\in\mathcal AV\cap\ker\mathcal A\)，故上述零空间相等当且仅当\(\mathcal AV\cap\ker\mathcal A=\{0\}\)。
+
+\item[第 6 题] 按实正定矩阵指实对称正定矩阵的约定，由谱定理，\(A=U\operatorname{diag}(\lambda_1,\ldots,\lambda_n)U'\)，其中 \(U\) 为正交矩阵且 \(\lambda_i>0\)。令 \(B=U\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})U'\)，则 \(B\) 为正定矩阵且 \(B^2=A\)，故存在性成立。
+若正定矩阵 \(C\) 也满足 \(C^2=A\)，则 \(C\) 与 \(A\) 交换，因而保持 \(A\) 的各特征子空间。在 \(A\) 的特征值 \(\lambda\) 对应的特征子空间上，\(C^2=\lambda I\)。由 \(C\) 的对称正定性可知，其在该子空间上的限制为 \(\sqrt{\lambda}I\)。因此 \(C=B\)，唯一性成立。
+
+\item[第 7 题] 若\(g=0\)或\(h=0\)，取\(\lambda=0\)即可。否则由对称性，\(g(u)h(v)=g(v)h(u)\)。取\(v_0\)使\(h(v_0)\ne0\)，则\(g(u)=\frac{g(v_0)}{h(v_0)}h(u)\)。令\(\lambda=\frac{g(v_0)}{h(v_0)}\)、\(k=h\)，即得结论。
+
+\item[第 8 题] 三个向量相对于原基的坐标矩阵为\(C=\begin{pmatrix}1&0&1\\-1&1&-1\\0&1&1\end{pmatrix}\)，\(\det C=1\)，故它们是一组基。其对偶基为\[2f_1+f_2-f_3,\qquad f_1+f_2,\qquad -f_1-f_2+f_3\text{。}\]
+
+\item[第 9 题] 1. 由两个解可知\(A\)的每行三个元素相等；每行和为3，故\(A=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}\)。
+
+2. 令\(Q\)的列依次为\((1,1,1)'/\sqrt3\)、\((1,-1,0)'/\sqrt2\)、\((1,1,-2)'/\sqrt6\)，则\(Q\)正交，且\(Q'AQ=\operatorname{diag}(3,0,0)\)。
+
+\item[第 10 题] 由题设恒等式得\(A'=-A\)。
+
+1. \((A^2)'=(A')^2=A^2\)，故\(A^2\)为实对称矩阵，可正交对角化。
+
+2. 若\(Az=\lambda z\)，其中复向量\(z\ne0\)，则\(A^*=-A\)，所以\(z^*Az\)为纯虚数或零。由\(z^*Az=\lambda z^*z\)及\(z^*z>0\)，知\(\lambda\)为纯虚数或零。复特征多项式按代数重数有\(n\)个根，故结论成立。
+\end{description}
+\end{document}

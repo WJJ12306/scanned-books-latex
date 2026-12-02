@@ -1,0 +1,87 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京航空航天大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求极限：\(\displaystyle \lim_{n\to\infty}\left(\frac{1}{n^2+n}+\frac{2}{n^2+2n}+\cdots+\frac{n}{n^2+n}\right)\)。
+
+\item[第 2 题] 二、解答下列问题：
+
+1. 若函数 \(f(x)\) 在 \(x\in(0,1]\) 上一致连续，证明：\(\displaystyle\lim_{x\to0^+}f(x)\) 存在。
+
+2. 已知 \(g(x)=\cos\frac1x\)，判断 \(g(x)\) 在 \((0,1]\) 上是否一致连续。
+
+\item[第 3 题] 三、解答下列问题：
+
+1. 已知 \(\displaystyle f(x)=\begin{cases}x,&x<0,\\[2pt]\frac1n,&\frac1{n+1}<x\le\frac1n,\ n\in\mathbb N^+\text{。}\end{cases}\) 求 \(f(0)\)，使所得函数在 \(0\) 处可微，并求 \(f'(0)\)。
+
+2. 已知 \(\displaystyle P(x)=\frac{d^n}{dx^n}(1-x^m)^n\)，求 \(P(1)\)。
+
+\item[第 4 题] 四、已知 \(\displaystyle a_n=1+\frac12+\frac13+\cdots+\frac1n\)，问：\(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\frac{a_n}{2n-1}\) 是否收敛？
+
+\item[第 5 题] 五、已知 \(\displaystyle I(a)=\int_{-1}^{1}|x-a|e^x\,dx\)。
+
+1. 求 \(I(a)\) 的表达式。
+
+2. 求 \(I(a)\) 的最小值。
+
+\item[第 6 题] 六、（可能有误）求 \((x^2+y^2+z^2+1)^2=16(x^2+y^2)\) 所围立体的体积。
+
+\item[第 7 题] 七、求曲面积分：\(\displaystyle\iint_S -x^2y\,dy\,dz+2y\,dz\,dx+z^2\,dx\,dy\)。其中 \(S\) 为球面 \(x^2+y^2+z^2-2x=0\) 被锥面 \(z^2=x^2+y^2\) 所截曲面的上侧。
+
+\item[第 8 题] 八、设函数 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上二阶可导，且 \(|f''(x)|\ge1\)，又 \(f(a)=f(b)=0\)，证明：\(\displaystyle\max_{[a,b]}|f(x)|\ge\frac18(b-a)^2\)。
+
+\item[第 9 题] 九、求 \(f(x)=x(\pi-x)\) 在 \((0,\pi)\) 上的余弦级数，并求 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}\)。
+
+\item[第 10 题] 十、将 \(\displaystyle x\frac{\partial u}{\partial x}-y\frac{\partial u}{\partial y}\) 化简为 \(u\) 关于 \(r,\theta\) 的形式，其中 \(x=r\cos\theta,\ y=r\sin\theta\)。
+
+\item[第 11 题] 十一、已知 \(\displaystyle I=\int\frac{ax^3+bx^2+cx+d}{x^2(x^2+1)}\,dx\)。
+
+1. 当 \(a,b,c,d\) 满足什么条件时，\(I\) 不包含反三角函数？
+
+2. 当 \(a,b,c,d\) 满足什么条件时，\(I\) 不包含对数函数？
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将和式写为 \(\displaystyle \frac1n\sum_{k=1}^n\frac{k/n}{1+k/n}\)。这是黎曼和，故极限为 \(\displaystyle \int_0^1\frac{x}{1+x}\,dx=1-\ln 2\)。
+
+\item[第 2 题] 1. 任取数列 \(x_n\in(0,1]\) 且 \(x_n\to0\)。一致连续性说明对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得 \(|x-y|<\delta\) 时 \(|f(x)-f(y)|<\varepsilon\)。当 \(m,n\) 足够大时，\(|x_m-x_n|<\delta\)，故 \(f(x_n)\) 是柯西数列，因而收敛。由此（或由柯西收敛准则）得 \(\lim_{x\to0^+}f(x)\) 存在。
+
+2. 不一致连续。取 \(x_n=1/(2\pi n)\)、\(y_n=1/((2n+1)\pi)\)，则 \(x_n,y_n\to0\)，但 \(|x_n-y_n|\to0\)，而 \(|g(x_n)-g(y_n)|=|1-(-1)|=2\)，违反一致连续的柯西准则。
+
+\item[第 3 题] 1. 由于可微必连续，且 \(\lim_{x\to0^-}f(x)=0\)，故必须取 \(f(0)=0\)。这时左侧差商为 \(1\)。当 \(1/(n+1)<x\le1/n\) 时，\(1\le f(x)/x=1/(nx)<(n+1)/n\)，故右侧差商也趋于 \(1\)，于是 \(f'(0)=1\)。
+
+2. 在 \(x=1\) 附近，\(1-x^m=-m(x-1)+O((x-1)^2)\)，故 \((1-x^m)^n=(-1)^nm^n(x-1)^n+O((x-1)^{n+1})\)。因此 \(P(1)=(-1)^n n!m^n\)。
+
+\item[第 4 题] 令 \(b_n=a_n/(2n-1)\)。有 \(a_{n+1}(2n-1)<a_n(2n+1)\)，因为这等价于 \((2n-1)/(n+1)<2a_n\)，而左端小于 \(2\)、右端不小于 \(2\)。故 \(b_n\) 递减；又 \(a_n=O(\ln n)\)，所以 \(b_n\to0\)。交错级数判别法说明原级数收敛。另一方面，\(a_n\ge\ln(n+1)\)，故 \(\sum b_n\) 发散。因此原级数条件收敛。
+
+\item[第 5 题] 按 \(a\) 与积分区间的位置分段计算：
+\[I(a)=\begin{cases}-ae+(a+2)e^{-1},&a\le-1,\\2e^a-ae-(a+2)e^{-1},&-1\le a\le1,\\ae-(a+2)e^{-1},&a\ge1.\end{cases}\]
+在 \([-1,1]\) 内，\(I'(a)=2e^a-e-e^{-1}\)，其唯一零点为 \(a_0=\ln\frac{e+e^{-1}}2=\ln(\cosh1)\)，且在该点由负变正。区间外的分段式也分别递减、递增，因此这是全局最小点。最小值为 \(\displaystyle I(a_0)=2\sinh1-2\cosh1\ln(\cosh1)\)。
+
+\item[第 6 题] 令 \(r=\sqrt{x^2+y^2}\)。因 \(r^2+z^2+1>0\)，方程等价于 \(r^2+z^2+1=4r\)，即 \((r-2)^2+z^2=3\)。所围立体是大圆半径 \(2\)、管半径 \(\sqrt3\) 的环面体；由帕普斯定理，其体积为 \(2\pi\cdot2\cdot\pi(\sqrt3)^2=12\pi^2\)。
+
+\item[第 7 题] 取上侧图形 \(z=\sqrt{2x-x^2-y^2}\)，其投影区域为 \(D=\{(x,y):x^2+y^2\le x\}\)。令 \(P=-x^2y,\ Q=2y,\ R=z^2\)，上侧曲面积分化为 \(\iint_D(-Pz_x-Qz_y+R)\,dx\,dy\)。其中 \(z_x=(1-x)/z,\ z_y=-y/z\)，所以被积函数为 \(x^2y(1-x)/z+2y^2/z+z^2\)。第一项关于 \(y\) 为奇函数，积分为零。
+用极坐标 \(x=r\cos\theta,\ y=r\sin\theta\)，区域为 \(-\pi/2\le\theta\le\pi/2,\ 0\le r\le\cos\theta\)，且 \(z^2=2r\cos\theta-r^2\)。计算得 \(\displaystyle\iint_D z^2\,dx\,dy=\frac{5\pi}{32}\)。对另一项，代换 \(r=2\cos\theta\sin^2u\) 得 \(\displaystyle 2\iint_D\frac{y^2}{z}\,dx\,dy=\frac{128}{15}\int_0^{\pi/4}\sin^6u\,du=\frac{2\pi}{3}-\frac{92}{45}\)。故曲面积分为 \(\displaystyle\frac{79\pi}{96}-\frac{92}{45}\)。
+
+\item[第 8 题] 由于 \(f''\) 具有达布性质且处处满足 \(|f''|\ge1\)，它在 \((a,b)\) 上不能变号。若 \(f''\ge1\)，令 \(h(x)=f(x)-x^2/2\)，则 \(h''\ge0\)，故 \(h\) 凸。取中点 \(m=(a+b)/2\)，有 \(h(m)\le[h(a)+h(b)]/2\)，从而 \(f(m)\le-(b-a)^2/8\)。若 \(f''\le-1\)，对 \(-f\) 使用同一论证，得到 \(f(m)\ge(b-a)^2/8\)。两种情形均推出所证不等式。
+
+\item[第 9 题] 余弦系数为 \(a_0=\frac2\pi\int_0^\pi x(\pi-x)\,dx=\frac{\pi^2}{3}\)，且 \(a_n=\frac2\pi\int_0^\pi x(\pi-x)\cos(nx)\,dx=-\frac{2(1+(-1)^n)}{n^2}\)。因此 \(\displaystyle x(\pi-x)=\frac{\pi^2}{6}-\sum_{n=1}^{\infty}\frac{\cos(2nx)}{n^2}\)，\(0<x<\pi\)。令 \(x\to0^+\)，由余弦级数在端点收敛到函数值 \(0\)，得到 \(\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6}\)。
+
+\item[第 10 题] 由链式法则，\(u_x=\cos\theta\,u_r-\frac{\sin\theta}{r}u_\theta\)，\(u_y=\sin\theta\,u_r+\frac{\cos\theta}{r}u_\theta\)。代入并整理得 \(\displaystyle x u_x-y u_y=r\cos(2\theta)u_r-\sin(2\theta)u_\theta\)。
+
+\item[第 11 题] 部分分式分解为 \(\displaystyle\frac{c}{x}+\frac{d}{x^2}+\frac{(a-c)x+(b-d)}{x^2+1}\)，故 \(\displaystyle I=c\ln|x|-\frac d x+\frac{a-c}{2}\ln(x^2+1)+(b-d)\arctan x+C\)。因此不含反三角函数的条件是 \(b=d\)；不含对数函数的条件是 \(c=0\) 且 \(a-c=0\)，即 \(a=c=0\)。
+\end{description}
+\end{document}

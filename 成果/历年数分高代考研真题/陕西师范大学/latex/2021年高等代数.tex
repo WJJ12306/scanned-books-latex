@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 陕西师范大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求 \(\ell\) 的值，使得 \(f(x)=x^3-3x^2+\ell x-1\) 有重根。
+
+\item[第 2 题] 二、计算 n+1 阶行列式 \[D=\begin{vmatrix}a_0&1&1&\cdots&1\\1&a_1&0&\cdots&0\\1&0&a_2&\cdots&0\\\vdots&\vdots&\vdots&\ddots&\vdots\\1&0&0&\cdots&a_n\end{vmatrix},\qquad\text{其中 }a_1a_2\cdots a_n\ne0.\]
+
+\item[第 3 题] 三、已知 A 是 n 阶实对称矩阵，且 |A|<0，则必存在 n 维实列向量 \(X\ne0\)，使得 \(X^TAX<0\)。
+
+\item[第 4 题] 四、证明：|\(A^{*}\)|=\(|A|^{n-1}\)，其中 A 是 \(n\times n\) 阶矩阵（\(n\ge2\)）。
+
+\item[第 5 题] 五、若 \(V_1\)、\(V_2\) 是有限维线性空间 V 的子空间，且 \(V_1\subseteq V_2\)，证明：若 \(\dim V_1=\dim V_2\)，则有 \(V_1=V_2\)。
+
+\item[第 6 题] 六、已知 A 是 \(n\times n\) 矩阵，证明：存在 \(n\times n\) 的非零矩阵 B，使得 AB=O 的充要条件是 |A|=0。
+
+\item[第 7 题] 七、证明：\(\sum_{i=1}^{s}V_i\) 是直和的充要条件是 \(V_i\cap\sum_{j=1}^{i-1}V_j=\{0\}\quad(i=2,3,\ldots,s)\)。
+
+\item[第 8 题] 八、已知 A 是 \(n\times n\) 实矩阵，证明：存在正交矩阵 T，使得 \(T^{-1}AT\) 为上三角形矩阵的充要条件是 A 的特征多项式的根均为实数。
+
+\item[第 9 题] 九、设 \(e_1,e_2,e_3,e_4\) 是线性空间 V 的一组基，且线性变换 \(\sigma\) 在这组基下的矩阵为 \[A=\begin{pmatrix}5&-2&-4&3\\3&-1&-3&2\\-3&\frac12&\frac92&-\frac52\\-10&3&11&-7\end{pmatrix}.\] 1. 求 \(\sigma\) 在基 \(\eta_1=e_1+2e_2+e_3+e_4\)，\(\eta_2=2e_1+3e_2+e_3\)，\(\eta_3=e_3\)，\(\eta_4=e_4\) 下的矩阵。2. 求 \(\sigma\) 的特征值和特征向量。3. 求可逆矩阵 T，使得 \(T^{-1}AT\) 为对角矩阵。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 三次多项式有重根当且仅当判别式为零。这里 \(\Delta=-4\ell^3+9\ell^2+54\ell-135=-(\ell-3)^2(4\ell+15)\)，故 \(\ell=3\) 或 \(\ell=-\frac{15}{4}\)。分别有 \(f(x)=(x-1)^3\) 和 \(f(x)=(x+\frac12)^2(x-4)\)。
+
+\item[第 2 题] 对右下角对角块 \(\operatorname{diag}(a_1,\ldots,a_n)\) 使用 Schur 补，得 \[D=\left(\prod_{i=1}^n a_i\right)\left(a_0-\sum_{i=1}^n\frac1{a_i}\right).\]
+
+\item[第 3 题] 由实对称矩阵的谱定理，A 的特征值均为实数，且其乘积为 |A|<0。因此至少有一个特征值 \(\lambda<0\)。取对应的非零实特征向量 X，则 \(X^TAX=\lambda X^TX<0\)。
+
+\item[第 4 题] 若 \(|A|\ne0\)，则 \(A^*=|A|A^{-1}\)，从而 \(|A^*|=|A|^n|A^{-1}|=|A|^{n-1}\)。若 |A|=0 且 \(\operatorname{rank}A\le n-2\)，则 \(A^{*}\) 的所有余子式均为零；若 \(\operatorname{rank}A=n-1\)，由 \(AA^{*}\)=0 可知 \(A^{*}\) 的列均属于一维的 \(\ker A\)，故 \(\operatorname{rank}A^*\le1<n\)，因而 |\(A^{*}\)|=0。两种奇异情形下等式两边也都为零，结论成立。
+
+\item[第 5 题] 取 \(V_1\) 的一组基。若 \(V_1\ne V_2\)，可取 \(v\in V_2\setminus V_1\)；把 v 加入这组基仍线性无关，于是 \(\dim V_2\ge\dim V_1+1\)，与维数相等矛盾，故 \(V_1=V_2\)。
+
+\item[第 6 题] 若存在非零 B 且 AB=O，则 B 至少有一列非零；该列属于 \(\ker A\)，故 A 奇异且 |A|=0。反之，若 |A|=0，取非零列向量 \(x\in\ker A\)，并取任意非零列向量 y，令 \(B=xy^T\)。则 \(B\ne O\)，且 \(AB=(Ax)y^T=O\)。
+
+\item[第 7 题] 若和为直和，取 \(x\in V_i\cap\sum_{j=1}^{i-1}V_j\)，则 x 可分别表示为第 i 个子空间中的向量及前面子空间中向量的和；直和表示的唯一性推出 x=0。反之，若给定的交集条件成立，并有 \(v_1+\cdots+v_s=0\)（\(v_i\in V_i\)），则 \(v_s\in V_s\cap\sum_{j=1}^{s-1}V_j\)，故 \(v_s=0\)。依次向前重复此论证得 \(v_{s-1}=\cdots=v_1=0\)，故和为直和。
+
+\item[第 8 题] 必要性：上三角矩阵的特征多项式是对角元对应一次因式的乘积；相似不改变特征多项式，故其根均为实数。充分性用归纳法。若特征多项式的根均为实数，则 A 有实特征值 \(\lambda\) 和单位实特征向量 x。以 x 为第一列扩充成正交矩阵 Q，则 \[Q^TAQ=\begin{pmatrix}\lambda&*\\0&B\end{pmatrix}.\] 因特征多项式为 \((t-\lambda)\det(tI-B)\)，B 的特征多项式的根也均为实数。由归纳假设存在正交矩阵 U 将 B 正交相似为上三角矩阵；取 \(T=Q\operatorname{diag}(1,U)\)，则 T 正交且 \(T^{-1}AT\) 为上三角矩阵。n=1 时结论显然，归纳成立。
+
+\item[第 9 题] 1. 令 P 的列为 \(\eta_i\) 在原基下的坐标，则 \[P=\begin{pmatrix}1&2&0&0\\2&3&0&0\\1&1&1&0\\1&0&0&1\end{pmatrix},\qquad [\sigma]_{\eta}=P^{-1}AP=\begin{pmatrix}0&0&6&-5\\0&0&-5&4\\0&0&\frac72&-\frac32\\0&0&5&-2\end{pmatrix}.\] 2. 特征多项式为 \(\lambda^2(\lambda-1)(\lambda-\frac12)\)。特征值 0 的特征空间为 \(\operatorname{span}\{(1,2,1,1)^T,(2,3,1,0)^T\}\)；特征值 1 的一个特征向量为 \((3,1,1,-2)^T\)；特征值 \(\frac12\) 的一个特征向量为 \((4,2,-1,-6)^T\)。这里向量坐标均相对于原基 \(e_1,e_2,e_3,e_4\)。3. 取这些特征向量依次作列，\[T=\begin{pmatrix}1&2&3&4\\2&3&1&2\\1&1&1&-1\\1&0&-2&-6\end{pmatrix},\qquad \det T=-1,\qquad T^{-1}AT=\operatorname{diag}(0,0,1,\frac12).\]
+\end{description}
+\end{document}

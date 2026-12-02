@@ -1,0 +1,50 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（印刷题号：一）计算极限 \(\displaystyle \lim_{x\to 0}\frac{e^{\arctan x}-e^x}{\tan^3 x}\)。
+
+\item[第 2 题] （20 分）（印刷题号：二）判断函数 \(f(x)=\frac{x^3}{x+1}\sin\frac1x\) 在 \((0,+\infty)\) 上的一致连续性，并说明理由。
+
+\item[第 3 题] （30 分）（印刷题号：三）设 \(p>0\)，讨论广义积分 \(\displaystyle \int_0^{+\infty}\frac{x^{p-1}}{1+x^p}\cos x\,dx\) 的条件收敛与绝对收敛性。
+
+\item[第 4 题] （30 分）（印刷题号：四）计算级数 \(\displaystyle \sum_{n=1}^{\infty}\frac{n^2+1}{n\cdot2^n}\) 的和。
+
+\item[第 5 题] （30 分）（印刷题号：五）求函数 \(f(x,y)=y(x^2+y^2+\sqrt{2}x-2)\) 在闭区域 \(D=\{(x,y)\mid x^2+y^2\le3\}\) 上的最大值与最小值。
+
+\item[第 6 题] （10 分）（印刷题号：六）设 \(f(x)\) 在 \([0,2]\) 上可导，在 \((0,2)\) 上三阶可导，且 \(f(0)=f'(0)=0\)，\(\displaystyle\int_0^2 f(x)\,dx=8\int_0^1 f(x)\,dx\)。证明存在 \(\xi\in(0,2)\)，使得 \(f'''(\xi)=0\)。
+
+\item[第 7 题] （10 分）（印刷题号：七）设 \(G\) 为 \(\mathbb R^3\) 中的有界闭区域，其边界 \(\partial G\) 是由有限个逐片光滑曲面构成的。函数 \(u\in C^2(G)\)，且 \(u\) 在 \(\partial G\) 上恒等于零。记 \(\displaystyle \Delta u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}\)，\(\nabla u\) 表示 \(u\) 的梯度。证明：对任意的 \(\lambda>0\)，都有 \(\displaystyle \lambda\iiint_G u^2\,dx\,dy\,dz+\frac1\lambda\iiint_G(\Delta u)^2\,dx\,dy\,dz\ge2\iiint_G|\nabla u|^2\,dx\,dy\,dz\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(\arctan x-x=-\frac{x^3}{3}+o(x^3)\)，有 \(e^{\arctan x}-e^x=e^x\bigl(e^{\arctan x-x}-1\bigr)=-\frac{x^3}{3}+o(x^3)\)。又 \(\tan^3x=x^3+o(x^3)\)，故极限为 \(-\frac13\)。
+
+\item[第 2 题] 函数一致连续。令 \(g(x)=\frac{x^3}{x+1}\)，则 \(f'(x)=\frac{x^2(2x+3)}{(x+1)^2}\sin\frac1x-\frac{x}{x+1}\cos\frac1x\)。当 \(0<x\le1\) 时，\(f'\) 有界；当 \(x\ge1\) 时，利用 \(|\sin(1/x)|\le1/x\)，有 \(\left|\frac{x^2(2x+3)}{(x+1)^2}\sin\frac1x\right|\le\frac{x(2x+3)}{(x+1)^2}\le2\)，且 \(\frac{x}{x+1}\le1\)。故 \(f'\) 在 \((0,+\infty)\) 上有界。由中值定理，\(f\) 在该区间上一致连续。
+
+\item[第 3 题] 在 \(0\) 附近，被积函数绝对值不超过 \(x^{p-1}\)，故因 \(p>0\)，积分在 \(0\) 处收敛。令 \(a(x)=\frac{x^{p-1}}{1+x^p}\)。当 \(x\to+\infty\) 时，\(a(x)\to0\)；且 \(a'(x)=\frac{x^{p-2}((p-1)-x^p)}{(1+x^p)^2}\)，所以 \(a\) 在充分大的 \(x\) 上单调递减。由狄利克雷判别法，积分在无穷远处收敛。因此该广义积分对所有 \(p>0\) 均收敛。另一方面，\(x a(x)\to1\)，故充分大时 \(a(x)\ge c/x\)（某个 \(c>0\)）。而 \(\int_1^{+\infty}|\cos x|/x\,dx\) 发散，故原积分不绝对收敛。结论：对所有 \(p>0\)，积分条件收敛，不绝对收敛。
+
+\item[第 4 题] \(\displaystyle \sum_{n=1}^{\infty}\frac{n^2+1}{n\cdot2^n}=\sum_{n=1}^{\infty}\frac{n}{2^n}+\sum_{n=1}^{\infty}\frac{1}{n2^n}=2+\ln2\)。
+
+\item[第 5 题] 内部驻点满足 \(f_x=y(2x+\sqrt2)=0\)、\(f_y=x^2+3y^2+\sqrt2x-2=0\)。其中 \(y=0\) 时，驻点方程给出 \(x=(-\sqrt2+\sqrt{10})/2\)（另一根在区域外），函数值为 \(0\)；\(y\ne0\) 时，\(x=-\sqrt2/2\)、\(y^2=5/6\)，函数值为 \(\mp\frac53\sqrt{5/6}\)。在边界令 \(x=\sqrt3\cos t,y=\sqrt3\sin t\)，则 \(f=\sqrt3\sin t(1+\sqrt6\cos t)\)。边界驻点满足 \(\cos t+\sqrt6\cos2t=0\)，即 \(\cos t=\sqrt6/4\) 或 \(\cos t=-\sqrt{2/3}\)。相应函数值为 \(\pm5\sqrt{30}/8\) 和 \(\pm1\)。比较全部驻点值，最大值为 \(5\sqrt{30}/8\)，最小值为 \(-5\sqrt{30}/8\)。
+
+\item[第 6 题] 令 \(F(x)=\int_0^x f(t)\,dt\)，并设 \(H(x)=F(x)-F(1)x^3\)。由题设，\(F(2)=8F(1)\)，因此 \(H(0)=H(1)=H(2)=0\)。此外 \(H'(0)=f(0)=0\)，且 \(H''(0)=f'(0)=0\)。对 \(H\) 重复应用罗尔定理（将 \(0\) 处的零点按其导数条件计入），存在 \(\xi\in(0,2)\) 使 \(H^{(4)}(\xi)=0\)。而 \(H^{(4)}=f'''\)，故 \(f'''(\xi)=0\)。
+
+\item[第 7 题] 由散度定理及边界条件，\(\displaystyle \iiint_G|\nabla u|^2=-\iiint_Gu\Delta u\)，因为边界项 \(\iint_{\partial G}u\,\partial_nu\,dS=0\)。由柯西不等式及算术—几何平均不等式，
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \lambda\iiint_Gu^2+\frac1\lambda\iiint_G(\Delta u)^2\ge2\sqrt{\left(\iiint_Gu^2\right)\left(\iiint_G(\Delta u)^2\right)}\ge2\left|\iiint_Gu\Delta u\right|=2\iiint_G|\nabla u|^2\text{，}\)}\]
+即得所证。
+\end{description}
+\end{document}

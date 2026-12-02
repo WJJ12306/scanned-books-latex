@@ -1,0 +1,68 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、解答题（原题1）：求函数极限 \(\displaystyle \lim_{x\to 0}\frac{\ln(1+x)-\ln(1+\sin x)}{x^3}\)。
+
+\item[第 2 题] （15 分）一、解答题（原题2）：设 \(f:\mathbb R\to\mathbb R\) 可导且满足 \(|f'(x)|<\frac12\)，证明：存在唯一的 \(x\)，使得 \(f(x)=x\)。
+
+\item[第 3 题] （15 分）一、解答题（原题3）：举例：\(f(x)\) 在 \([0,1]\) 上可积，但 \(F(x)=\int_0^x f(t)\,dt\) 在 \([0,1]\) 上不可导；若增加条件 \(f(x)\) 单调，证明：\(F(x)\) 存在单侧导数（不需要举例）。
+
+\item[第 4 题] （15 分）一、解答题（原题4）：已知函数 \(f(x)\) 二阶连续可微，且是周期为1的周期函数，设 \(a_n=\int_0^1 f(x)\cos 2\pi nx\,dx\)，证明：\(\displaystyle\sum_{n=1}^{\infty}|a_n|\) 收敛。
+
+\item[第 5 题] （15 分）一、解答题（原题5）：已知幂级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(2n-1)!!}{(2n)!!}x^n\)，求收敛半径，并判断端点处是否收敛。
+
+\item[第 6 题] （15 分）一、解答题（原题6）：计算第二型曲线积分 \(\displaystyle\int_L\frac{x\,dy-(y-1)\,dx}{x^2+(y-1)^2}\)。其中 \(L\) 为 \(x^2+\frac{y^2}{4}=1\)，方向为逆时针方向。
+
+\item[第 7 题] （15 分）一、解答题（原题7）：已知 \(f_n(x)=\begin{cases}x^n\sqrt{\ln\frac1x},&0<x\le1,\\0,&x=0\text{，}\end{cases}\) 判断 \(\displaystyle\sum_{n=1}^{\infty}f_n(x)\) 是否在 \([0,1]\) 上一致收敛。
+
+\item[第 8 题] 二、计算第一型曲面积分：\(\displaystyle\iint_{x^2+y^2+z^2=1}x\cos(x+y+z)\,d\sigma\)。
+
+\item[第 9 题] 三、设 \(r>0\)，\(B_r(0)\) 是以 \(r\) 为半径、原点为圆心的 \(n\) 维球域，\(F\) 是 \(B_r(0)\) 上的 \(C^1\) 函数，且 \(F(\vec 0)=0\)，\(JF(\vec 0)=E\)。证明：对任意 \(0<\varepsilon<1\)，存在 \(\delta_0>0\)，使得对 \(0<\delta<\delta_0\)，有 \(B_{(1-\varepsilon)\delta}(0)\subset F(B_\delta(0))\subset B_{(1+\varepsilon)\delta}(0)\)。
+
+\item[第 10 题] 四、已知 \(u(\vec{x})\) 在 \(\overline{B_1(0)}\) 上连续，在 \(B_1(0)\) 内有连续偏导，\(B_1(0)\) 是 \(n\) 维开单位球，且 \(u|_{\partial B}=0\)，\(u(\vec{0})=-l<0\)。证明：\(B_l(0)\subset\nabla u(B_1(0))\)。其中 \(\nabla u\) 为梯度：\(B_1(0)\to\mathbb R^n\)。
+
+\item[第 11 题] 五、设 \(f\) 是 \((a,b)\) 上的实解析函数，即它在区间内每一点附近都等于其在该点的 Taylor 级数。若存在一列两两不同的零点 \(x_n\in(a,b)\)，且 \(x_n\to x_0\in(a,b)\)，证明 \(f\equiv0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(\sin x=x-\frac{x^3}{6}+O(x^5)\)，且 \(\ln(1+u)\) 在零点附近可作泰勒展开，得 \(\ln(1+x)-\ln(1+\sin x)=\frac{x^3}{6}+O(x^4)\)。故所求极限为 \(\boxed{\frac16}\)。
+
+\item[第 2 题] 令 \(g(x)=f(x)-x\)。由中值定理，\(|f(x)-f(0)|\le |x|/2\)，所以 \(x\to+\infty\) 时 \(g(x)\le f(0)-x/2\to-\infty\)，而 \(x\to-\infty\) 时 \(g(x)\ge f(0)-x/2\to+\infty\)。介值定理给出零点。又 \(g'(x)=f'(x)-1<-1/2\)，故 \(g\) 严格递减，零点唯一。
+
+\item[第 3 题] 取 \(f(0)=0\)，并令 \(f(x)=\sin(\ln x)\)（\(0<x\le1\)）。它有界且只可能在零点不连续，故在 \([0,1]\) 上黎曼可积。对 \(x>0\)，\(F(x)=\int_0^x\sin(\ln t)\,dt=\frac{x}{2}(\sin(\ln x)-\cos(\ln x))\)，而 \(F(0)=0\)。于是 \(F(x)/x\) 在 \(x\downarrow0\) 时无极限，故 \(F\) 在零点不可导。
+若 \(f\) 单调，则在每个内点 \(x\)，单侧极限 \(f(x+)\)、\(f(x-)\) 存在。由 \(\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f(t)\,dt\)，分别令 \(h\to0+\) 和 \(h\to0-\)，积分平均值趋于相应的单侧极限，故 \(F'_+(x)=f(x+)\)、\(F'_-(x)=f(x-)\)。端点处相应的单侧导数同理存在。
+
+\item[第 4 题] 令 \(\omega=2\pi n\)。分部积分两次，并利用 \(f(0)=f(1)\)、\(f'(0)=f'(1)\)，得到 \(a_n=-\frac1{\omega^2}\int_0^1 f''(x)\cos(\omega x)\,dx\)。因此 \(|a_n|\le \frac{1}{4\pi^2n^2}\int_0^1|f''(x)|\,dx\)。由 \(\sum_{n=1}^\infty n^{-2}\) 收敛，知 \(\sum_{n=1}^\infty|a_n|\) 收敛。
+
+\item[第 5 题] 记 \(c_n=\frac{(2n-1)!!}{(2n)!!}=\frac{\binom{2n}{n}}{4^n}\)。由中心二项式系数渐近式，\(c_n\sim(\pi n)^{-1/2}\)，故收敛半径为 \(R=1\)。当 \(x=1\) 时，级数与 \(\sum n^{-1/2}\) 同阶，发散；当 \(x=-1\) 时，\(\sum(-1)^nc_n\) 为项趋于零的交错级数，且 \(c_{n+1}/c_n=(2n+1)/(2n+2)<1\)，故收敛（非绝对收敛）。因此收敛区间为 \([-1,1)\)。
+
+\item[第 6 题] 令 \(X=x\)、\(Y=y-1\)，则被积形式为 \(\frac{X\,dY-Y\,dX}{X^2+Y^2}=d\arg(X+iY)\)。积分等于曲线 \(L\) 绕点 \((0,1)\) 的绕数乘 \(2\pi\)。点 \((0,1)\) 在椭圆内部，因为 \(0^2+1^2/4<1\)；曲线按逆时针方向绕行一次，故积分为 \(\boxed{2\pi}\)。
+
+\item[第 7 题] 对 \(0<x<1\)，点态和为 \(S(x)=\sqrt{\ln(1/x)}\sum_{n=1}^{\infty}x^n=\frac{x\sqrt{\ln(1/x)}}{1-x}\)。令 \(x=e^{-t}\)，当 \(t\downarrow0\) 时，\(S(e^{-t})=\frac{e^{-t}\sqrt t}{1-e^{-t}}\sim t^{-1/2}\to+\infty\)。点态和在 \([0,1]\) 上无界，而一致收敛的连续函数列在紧区间上的极限必须连续且有界。因此该级数不一致收敛。
+
+\item[第 8 题] 在单位球面上作变换 \((x,y,z)\mapsto(-x,-y,-z)\)。曲面及面积元不变，而被积函数变为 \((-x)\cos(-x-y-z)=-x\cos(x+y+z)\)，故积分等于其相反数，结果为 \(\boxed{0}\)。
+
+\item[第 9 题] 由 \(JF(0)=I\) 及连续性，对任意足够小的 \(\eta>0\)，可取邻域使 \(\|JF(x)-I\|\le\eta\)。沿线段积分得 \(|F(x)-x|\le\eta|x|\)，故 \(|F(x)|\le(1+\eta)|x|\)；取 \(\eta<\varepsilon\) 并令 \(\delta\) 足够小，即得外侧包含。
+由逆函数定理，原点附近存在反函数 \(G=F^{-1}\)，且 \(G(0)=0\)、\(DG(0)=I\)。缩小邻域后有 \(|G(y)-y|\le\eta|y|\)。选取 \(\eta>0\) 使 \((1+\eta)(1-\varepsilon)<1\)。当 \(|y|<(1-\varepsilon)\delta\) 且 \(\delta\) 足够小时，\(|G(y)|\le(1+\eta)|y|<\delta\)，所以 \(y=F(G(y))\in F(B_\delta(0))\)，得内侧包含。
+
+\item[第 10 题] 任取 \(\xi\in\mathbb R^n\) 且 \(|\xi|<l\)，令 \(v(x)=u(x)-\xi\cdot x\)。在边界上，\(v(x)=-\xi\cdot x\ge-|\xi|>-l=v(0)\)。由闭球上的连续性，\(v\) 在闭球上取得最小值；因边界值严格大于 \(v(0)\)，最小值在球内取得。在该内点 \(x_0\) 有 \(\nabla v(x_0)=0\)，即 \(\nabla u(x_0)=\xi\)。因此每个 \(|\xi|<l\) 都属于 \(\nabla u(B_1(0))\)，从而 \(B_l(0)\subset\nabla u(B_1(0))\)。
+
+\item[第 11 题] 设 \(f(x)=\sum_{k\ge0}a_k(x-x_0)^k\) 在 \(x_0\) 的邻域成立。如果有非零系数，令 \(m\) 为最小的此类下标，则 \(f(x)=(x-x_0)^m g(x)\)，其中 \(g\) 连续且 \(g(x_0)=a_m\ne0\)。因此 \(x_0\) 附近再无其他零点，与互异零点 \(x_n\to x_0\) 矛盾。故 \(f\) 在 \(x_0\) 附近恒为零。
+
+令 \(S\) 为 \(f\) 在其某个邻域内恒为零的点组成的集合。\(S\) 非空且相对开；若点 \(x\in(a,b)\) 是 \(S\) 的极限点，同一幂级数论证说明 \(f\) 在 \(x\) 附近也恒为零，故 \(S\) 相对闭。由区间连通，\(S=(a,b)\)，即 \(f\equiv0\)。
+\end{description}
+\end{document}

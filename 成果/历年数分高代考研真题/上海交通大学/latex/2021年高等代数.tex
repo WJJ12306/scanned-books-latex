@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）解答下列问题。1. 证明：实数域上奇次多项式必有实根；2. 证明：有理数域上存在任意次不可约多项式。
+
+\item[第 2 题] （20 分）二、（20分）设 \(A\in\mathbb R^{m\times n}\)，证明：1. \(r(A)=m\) 当且仅当存在 \(B\in\mathbb R^{n\times m}\)，使得 \(AB=I_m\)；2. \(r(A)=1\) 当且仅当存在 \(0\ne\alpha\in\mathbb R^m\)、\(0\ne\beta\in\mathbb R^n\)，使得 \(A=\alpha\beta^T\)。
+
+\item[第 3 题] （20 分）三、（20分）设 \(A\in\mathbb R^{m\times n}\)，证明：线性方程组 \(Ax=b\) 有解当且仅当 \(A^Ty=0,\ y^Tb=1\) 无解。
+
+\item[第 4 题] （20 分）四、（20分）设 \(A=(\alpha,\beta,\gamma,\delta)\in\mathbb R^{m\times4}\)，设 \(\alpha-\beta+2\gamma+\delta=0\)，\(\alpha+2\beta-\gamma-2\delta=0\)。1. 设 \(\alpha,\beta\) 线性无关，求线性方程组 \(AX=\gamma+\delta\) 的通解；2. 设 \(\alpha^T\alpha=\beta^T\beta=1\)，且 \(\alpha^T\beta=0\)，求矩阵 \(P\in\mathbb R^{m\times m}\)，满足下列条件：\(r(P)=r(A),\ P^T=P^2=P,\ P\gamma=\gamma,\ P\delta=\delta\)。
+
+\item[第 5 题] （20 分）五、（20分）定义在 \(\mathbb R^3\) 上的线性变换 \(\sigma\) 如下：\(\sigma:(x_1,x_2,x_3)^T\mapsto(3x_1+x_2,x_2+2x_3,x_2+2x_3)^T\)，\(\forall(x_1,x_2,x_3)^T\in\mathbb R^3\)。1. 求 \(\sigma\) 的特征值；2. 求 \(\sigma\) 的特征子空间；3. 求 \(\mathbb R^3\) 的一组基使得 \(\sigma\) 在该基下的矩阵为 Jordan 标准形；4. 对任意正整数 \(k\)，求 \(J^k\)。
+
+\item[第 6 题] （20 分）六、（20分）设 \(A,B\in\mathbb R^{n\times n}\)，\(A^T=A\)，\(B^T=B\)，记 \(C=\begin{pmatrix}A&B\\B&A\end{pmatrix}\)。1. 证明：\(C\) 可逆当且仅当 \(A-B,A+B\) 可逆；2. 证明：\(C\) 为正定矩阵当且仅当 \(A,A-BA^{-1}B\) 都为正定矩阵。
+
+\item[第 7 题] （20 分）七、（20分）设 \(V=\mathbb R^{n\times m}\)，对任意 \(A,B\in V\)，定义 \((A,B)=\operatorname{tr}(A^TB)\)。1. 证明：函数 \((\cdot,\cdot)\) 是 \(V\) 上的一个内积；2. 试求 \(V\) 的一个标准正交基。
+
+\item[第 8 题] （10 分）八、（10分）设 \(\sigma\) 是 \(n\) 维向量空间 \(V\) 上的线性变换，证明：\(V=\operatorname{Im}(\sigma^n)\oplus\operatorname{Ker}(\sigma^n)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 设实系数奇次多项式 \(f(x)=a_dx^d+\cdots+a_0\)，其中 \(d\) 为奇数且 \(a_d\ne0\)。当 \(x\to+\infty\) 与 \(x\to-\infty\) 时，\(f(x)\) 的符号相反。因此存在足够大的 \(R>0\)，使 \(f(R)f(-R)<0\)。由连续函数的介值定理，存在 \(c\in(-R,R)\) 使 \(f(c)=0\)。2. 对任意正整数 \(d\)，考虑 \(x^d-2\in\mathbb Q[x]\)。它满足素数 \(2\) 的 Eisenstein 判别法：首项系数不被 \(2\) 整除，其余系数都被 \(2\) 整除，常数项 \(-2\) 不被 \(4\) 整除。因此 \(x^d-2\) 在 \(\mathbb Q[x]\) 中不可约，故任意正次数均存在不可约多项式。
+
+\item[第 2 题] 1. 若存在 \(B\) 使 \(AB=I_m\)，则 \(m=r(I_m)=r(AB)\le r(A)\le m\)，故 \(r(A)=m\)。反之，若 \(r(A)=m\)，则线性映射 \(x\mapsto Ax\) 满射。对标准基 \(e_1,\ldots,e_m\)，分别取 \(b_i\in\mathbb R^n\) 使 \(Ab_i=e_i\)，令 \(B=(b_1,\ldots,b_m)\)，便有 \(AB=I_m\)。2. 若 \(A=\alpha\beta^T\) 且 \(\alpha,\beta\ne0\)，则 \(A\) 非零且列空间为 \(\operatorname{span}\{\alpha\}\)，所以 \(r(A)=1\)。反之，若 \(r(A)=1\)，取 \(A\) 的一个非零列 \(\alpha\)。每一列都是 \(\alpha\) 的倍数，设第 \(j\) 列为 \(\beta_j\alpha\)，令 \(\beta=(\beta_1,\ldots,\beta_n)^T\)，则 \(A=\alpha\beta^T\)。因 \(A\ne0\)，有 \(\beta\ne0\)。
+
+\item[第 3 题] 若 \(Ax=b\) 有解，而存在 \(y\) 满足 \(A^Ty=0\) 及 \(y^Tb=1\)，则 \(1=y^Tb=y^TAx=(A^Ty)^Tx=0\)，矛盾。反之，若 \(Ax=b\) 无解，则 \(b\notin W:=\operatorname{Im}(A)\)。令 \(p\) 为 \(b\) 在子空间 \(W\) 上的正交投影，并取 \(y=b-p\ne0\)。则 \(y\perp W\)，故 \(A^Ty=0\)，且 \(y^Tb=y^T(p+y)=\|y\|^2>0\)。将 \(y\) 除以 \(\|y\|^2\)，即可得到满足 \(A^Ty=0,\ y^Tb=1\) 的向量。因此该方程组有解当且仅当所述条件组无解。
+
+\item[第 4 题] 由题设两式解得 \(\gamma=-\alpha\)、\(\delta=\alpha+\beta\)，故 \(\gamma+\delta=\beta\)，且 \(A=(\alpha,\beta,-\alpha,\alpha+\beta)\)。1. 令 \(X=(x_1,x_2,x_3,x_4)^T\)，则 \(AX=(x_1-x_3+x_4)\alpha+(x_2+x_4)\beta\)。由 \(\alpha,\beta\) 线性无关，\(AX=\beta\) 等价于 \(x_1-x_3+x_4=0\)、\(x_2+x_4=1\)。因此通解为 \(X=(s-t,1-t,s,t)^T\)，其中 \(s,t\in\mathbb R\)。2. 由 \(\alpha,\beta\) 正交且均为单位向量，\(\operatorname{span}\{\alpha,\beta\}\) 的维数为 \(2\)，并且 \(\operatorname{Im}(A)=\operatorname{span}\{\alpha,\beta\}\)，故 \(r(A)=2\)。满足 \(P^T=P^2=P\) 的矩阵是正交投影；又因 \(P\gamma=\gamma\)、\(P\delta=\delta\)，它固定 \(\gamma,\delta\)，而这两向量张成 \(\operatorname{span}\{\alpha,\beta\}\)。结合 \(r(P)=2\)，其像恰为该子空间，故唯一解为 \(P=\alpha\alpha^T+\beta\beta^T\)。
+
+\item[第 5 题] 在标准基下，\(\sigma\) 的矩阵为 \(M=\begin{pmatrix}3&1&0\\0&1&2\\0&1&2\end{pmatrix}\)，其特征多项式为 \(\det(\lambda I-M)=\lambda(\lambda-3)^2\)。1. 特征值为 \(0,3\)。2. 解 \(Mx=0\) 得 \(E_0=\operatorname{span}\{(2,-6,3)^T\}\)；解 \((M-3I)x=0\) 得 \(E_3=\operatorname{span}\{(1,0,0)^T\}\)。3. 取 \(v_1=(1,0,0)^T\)、\(v_2=(0,1,1)^T\)、\(v_3=(2,-6,3)^T\)。有 \(\sigma(v_1)=3v_1\)、\(\sigma(v_2)=v_1+3v_2\)、\(\sigma(v_3)=0\)，故该基下 \(J=\begin{pmatrix}3&1&0\\0&3&0\\0&0&0\end{pmatrix}\)。4. 对任意正整数 \(k\)，\(J^k=\begin{pmatrix}3^k&k3^{k-1}&0\\0&3^k&0\\0&0&0\end{pmatrix}\)。
+
+\item[第 6 题] 1. 令 \(S=\frac1{\sqrt2}\begin{pmatrix}I&I\\I&-I\end{pmatrix}\)，则 \(S^T=S\)、\(S^2=I\)，且 \(S^TCS=\begin{pmatrix}A+B&0\\0&A-B\end{pmatrix}\)。因此 \(C\) 可逆当且仅当 \(A+B\) 与 \(A-B\) 均可逆。2. 若 \(C\) 正定，其主子矩阵 \(A\) 正定，故可逆。由 Schur 补判别法，\(C\) 正定当且仅当 \(A\) 正定且 \(A-BA^{-1}B\) 正定；这里用到 \(B^T=B\)，故下方 Schur 补为 \(A-B A^{-1}B\)。
+
+\item[第 7 题] 1. 由迹的性质，\((A,B)=\operatorname{tr}(A^TB)=\sum_{i=1}^n\sum_{j=1}^m a_{ij}b_{ij}\)，故该函数对实数线性、对称，并且 \((A,A)=\sum_{i,j}a_{ij}^2\ge0\)，且等号当且仅当 \(A=0\)。因此它是内积。2. 令 \(E_{ij}\in\mathbb R^{n\times m}\) 为第 \((i,j)\) 个位置为 \(1\)、其余位置为 \(0\) 的矩阵，则 \((E_{ij},E_{kl})=\delta_{ik}\delta_{jl}\)。故 \(\{E_{ij}:1\le i\le n,\ 1\le j\le m\}\) 是 \(V\) 的标准正交基。
+
+\item[第 8 题] 记 \(K_j=\operatorname{Ker}(\sigma^j)\)。这些子空间递增，且维数至多为 \(n\)，因此在不迟于第 \(n\) 次幂时稳定：\(K_n=K_{n+1}\)，并由此 \(K_{2n}=K_n\)。若 \(x\in\operatorname{Im}(\sigma^n)\cap\operatorname{Ker}(\sigma^n)\)，写作 \(x=\sigma^n y\)，则 \(\sigma^{2n}y=0\)，所以 \(y\in K_{2n}=K_n\)，从而 \(x=0\)。故两子空间交为零。又由秩-零化度定理，\(\dim\operatorname{Im}(\sigma^n)+\dim\operatorname{Ker}(\sigma^n)=\dim V=n\)。于是它们的直和就是 \(V\)。
+\end{description}
+\end{document}

@@ -1,0 +1,75 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算：\(\displaystyle\sum_{n=0}^{\infty}\left(\frac{2^n n}{n!}+\frac{n}{2^n}\right)\)。
+
+\item[第 2 题] 二、已知 \(z=f(u)\)，且 \(u=u(x,y)\) 由方程 \(u=\varphi(u)+\displaystyle\int_y^x\varphi(t)\,dt\) 决定，\(f,\varphi\) 有连续导函数，\(\varphi'(u)\ne1\)。证明：\(\varphi(y)\dfrac{\partial z}{\partial x}+\varphi(x)\dfrac{\partial z}{\partial y}=0\)。
+
+\item[第 3 题] 三、已知 \(f(x)\in C[0,+\infty)\)，且 \(|f(x)|\le M\)，证明：\(\displaystyle I=\lim_{y\to0^+}\frac{2}{\pi}\int_0^{+\infty}\frac{yf(x)}{x^2+y^2}\,dx=f(0)\)。
+
+\item[第 4 题] 四、证明：\(x+x^2+\cdots+x^n=1\) 在 \([0,1]\) 有唯一的根，设根为 \(x_n\)，求 \(\displaystyle\lim_{n\to\infty}x_n\)。
+
+\item[第 5 题] 五、已知 \(f(x)\) 在 \(( -\infty,+\infty)\) 上无穷次可导，且满足：1. \(|f^{(n)}(x)|\le M\)，\(-\infty<x<+\infty\)，\(n=0,1,2,\ldots\)；2. \(f\!\left(\dfrac1m\right)=0\)，\(m=1,2,\ldots\)。求证 \(f(x)\equiv0\)。
+
+\item[第 6 题] 六、设 \(n\ge1\)、\(a<b\)，且 \(f\in C^n([a,b])\)。若 \(f^{(k)}(a)=f^{(k)}(b)=0\)（\(1\le k<n\)），证明存在 \(c\in(a,b)\) 使
+\[
+|f^{(n)}(c)|\ge \frac{2^{n-1}n!}{(b-a)^n}|f(b)-f(a)|.
+\]
+
+\item[第 7 题] 七、讨论 \(\displaystyle\int_1^{+\infty}\frac{\sin x}{x^\alpha}\,dx\)（\(\alpha>0\)）何时收敛？何时绝对收敛？以及 \(\displaystyle F(\alpha)=\int_1^{+\infty}\frac{\sin x}{x^\alpha}\,dx\)（\(\alpha>0\)）的连续性。
+
+\item[第 8 题] 八、设 \(p\) 为曲面 \(F(x,y,z)=0\) 上离原点最近的点，\(F\) 在 \(p\) 附近连续可微且 \(\nabla F(p)\ne0\)。证明该曲面在 \(p\) 的法线过原点。
+
+\item[第 9 题] 九、判断下列第二型曲线积分是否只依赖于端点，并说明理由。
+\[\int_{L^+}\frac{(x+y)\,dx+(x-y)\,dy}{x^2+y^2}.\]
+其中 \(L^+\) 是从 \(A(-1,0)\) 到 \(B(1,0)\) 的不过原点的光滑曲线。
+
+\item[第 10 题] 十、求第二型曲面积分：\(\displaystyle\iint_S(x+2y-z)\,dy\,dz+(2y+\sin(x+y))\,dz\,dx+(3z+e^{x+y})\,dx\,dy\)。其中 \(S\) 是 \(|x+y-z|+|x+z-y|+|y+z-x|=1\) 的外侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 拆成两项求和：\(\displaystyle\sum_{n=0}^{\infty}\frac{n2^n}{n!}=2e^2\)，而 \(\displaystyle\sum_{n=0}^{\infty}\frac{n}{2^n}=2\)。故原和为 \(\boxed{2e^2+2}\)。
+
+\item[第 2 题] 对隐式方程分别关于 \(x,y\) 求偏导，得 \((1-\varphi'(u))u_x=\varphi(x)\)，\((1-\varphi'(u))u_y=-\varphi(y)\)。由链式法则，\(z_x=f'(u)u_x\)、\(z_y=f'(u)u_y\)。因此 \(\varphi(y)z_x+\varphi(x)z_y=\dfrac{f'(u)}{1-\varphi'(u)}[\varphi(y)\varphi(x)-\varphi(x)\varphi(y)]=0\)。
+
+\item[第 3 题] 令 \(K_y(x)=\dfrac{2y}{\pi(x^2+y^2)}\)。有 \(K_y\ge0\)，且 \(\int_0^{+\infty}K_y(x)\,dx=1\)。故 \(I-f(0)=\lim_{y\to0^+}\int_0^{+\infty}K_y(x)[f(x)-f(0)]\,dx\)。给定 \(\varepsilon>0\)，由 \(f\) 在 0 连续，取 \(\delta>0\) 使得 \(0\le x<\delta\) 时 \(|f(x)-f(0)|<\varepsilon\)。该区间上的积分绝对值不超过 \(\varepsilon\)；而在 \([\delta,+\infty)\) 上，\(|f(x)-f(0)|\le2M\)，且 \(\int_\delta^{+\infty}K_y(x)\,dx\le \dfrac{2y}{\pi\delta}\to0\)。于是极限为 0，结论成立。
+
+\item[第 4 题] 函数 \(S_n(x)=x+x^2+\cdots+x^n\) 在 \([0,1]\) 严格递增，且 \(S_n(0)=0\)、\(S_n(1)=n\)，故对正整数 \(n\) 存在唯一根。对 \(n\ge2\)，有 \(x_n\le x_2<1\)，且随 \(n\) 增大根递减，故有极限 \(L<1\)。对任意固定 \(N\)，由方程及 \(x_n\le x_2\) 可将尾和一致地控制为 \(\sum_{k>N}x_n^k\le\dfrac{x_2^{N+1}}{1-x_2}\)。令 \(n\to\infty\) 再令 \(N\to\infty\)，得到 \(1=\sum_{k=1}^{\infty}L^k=\dfrac{L}{1-L}\)，所以 \(\boxed{L=\tfrac12}\)。
+
+\item[第 5 题] 零点 \(1/m\) 趋于 0。由光滑性及零点在 0 聚集，可知所有阶导数在 0 处均为 0：否则若存在最小的 \(k\) 使 \(f^{(k)}(0)\ne0\)，Taylor 展开给出 \(f(x)=\dfrac{f^{(k)}(0)}{k!}x^k+o(x^k)\)，这与任意小的正零点矛盾。对任意固定 \(x\) 和正整数 \(n\)，在 0 处作 Taylor 展开并用余项估计，得 \(|f(x)|\le M\dfrac{|x|^n}{n!}\)。令 \(n\to\infty\)，右端趋于 0，故对每个 \(x\) 都有 \(f(x)=0\)。
+
+\item[第 6 题] 设 \(m=(a+b)/2\)、\(h=(b-a)/2\)。分别以 \(a,b\) 为中心在 \(m\) 处用 Taylor 公式。由各阶端点导数为零，存在 \(\xi_a\in(a,m)\)、\(\xi_b\in(m,b)\) 使
+\[
+f(m)-f(a)=\frac{h^n}{n!}f^{(n)}(\xi_a),\qquad
+f(m)-f(b)=\frac{(-h)^n}{n!}f^{(n)}(\xi_b).
+\]
+两式相减并取绝对值，得
+\[
+|f(b)-f(a)|\le\frac{2h^n}{n!}
+\max\{|f^{(n)}(\xi_a)|,|f^{(n)}(\xi_b)|\}.
+\]
+选取使右边达到该最大值的点为 \(c\)，即得所证。
+
+\item[第 7 题] 对任意 \(\alpha>0\)，\(x^{-\alpha}\) 单调趋于 0，而 \(\int_1^R\sin x\,dx\) 有界，由 Dirichlet 判别法，积分收敛。绝对值积分在 \(\alpha>1\) 时由 \(\int_1^{+\infty}x^{-\alpha}\,dx\) 收敛而收敛；若 \(0<\alpha\le1\)，在每个区间 \([k\pi+\pi/6,k\pi+5\pi/6]\) 上 \(|\sin x|\ge1/2\)，故绝对值积分下界包含与 \(\sum k^{-\alpha}\) 同阶的发散级数。因此 \(0<\alpha\le1\) 时仅条件收敛，\(\alpha>1\) 时绝对收敛。对任意紧区间 \([\alpha_0,\alpha_1]\subset(0,+\infty)\)，分部积分或 Dirichlet 估计给出尾积分一致趋于 0（可用界 \(C_{\alpha_0,\alpha_1}R^{-\alpha_0}\)）。有限区间上的积分关于 \(\alpha\) 连续，结合一致收敛可知 \(F\) 在 \((0,+\infty)\) 连续。
+
+\item[第 8 题] 在约束面 \(F=0\) 上，函数 \(g(x,y,z)=x^2+y^2+z^2\) 于 \(p\) 取极小值。由拉格朗日乘数法，\(\nabla g(p)=2p=\lambda\nabla F(p)\)。故向量 \(p\) 与法向量 \(\nabla F(p)\) 平行，法线经过 \(p\) 并沿 \(\nabla F(p)\) 方向延伸，因而经过原点。若 \(p=0\)，结论也显然成立。
+
+\item[第 9 题] 积分依赖路径。例如取上半圆 \(x=\cos t,\ y=\sin t\)，\(t\) 从 \(\pi\) 到 0，积分为 0。另取上半椭圆 \(x=\cos t,\ y=2\sin t\)，同样令 \(t\) 从 \(\pi\) 到 0。此时被积式化为 \(\dfrac{2\cos 2t-\frac52\sin 2t}{\cos^2t+4\sin^2t}\,dt\)；利用关于 \(t\mapsto\pi-t\) 的对称性，积分为 \(-2\int_0^\pi\dfrac{\cos 2t}{\cos^2t+4\sin^2t}\,dt=-\dfrac{\pi}{3}\)。两条曲线所得结果不同，故积分并不只由端点决定。
+
+\item[第 10 题] 令向量场 \(\mathbf F=(x+2y-z,\,2y+\sin(x+y),\,3z+e^{x+y})\)。曲面积分是向外通量，且 \(\nabla\cdot\mathbf F=6+\cos(x+y)\)。令 \(a=x+y-z\)、\(b=x+z-y\)、\(c=y+z-x\)，则 \(x=(a+b)/2\)、\(y=(a+c)/2\)、\(z=(b+c)/2\)，且 \(dV=\tfrac14\,da\,db\,dc\)。区域变为 \(|a|+|b|+|c|\le1\)，故其体积为 \(\tfrac13\)。因此通量为 \(2+\iiint_\Omega\cos(x+y)\,dV\)。再令 \(s=b+c\)、\(d=b-c\)，有 \(|b|+|c|=\max(|s|,|d|)\)，且 \(x+y=a+s/2\)。设 \(r=1-|a|\)，则余弦项的体积分为 \(\int_{-1}^1 r\cos a\sin(r/2)\,da=2\int_0^1(1-a)\cos a\sin((1-a)/2)\,da=\frac49\bigl(3\cos\tfrac12+10\sin\tfrac12-8\sin1\bigr)\)。故所求为 \(\boxed{2+\frac49\bigl(3\cos\tfrac12+10\sin\tfrac12-8\sin1\bigr)}\)。
+\end{description}
+\end{document}

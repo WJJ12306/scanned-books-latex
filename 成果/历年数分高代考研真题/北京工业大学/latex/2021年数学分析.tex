@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京工业大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限：$\displaystyle \lim_{n\to\infty}\frac{1}{n^a}\sum_{k=1}^{n}k^{a-1}$，$a>1$。
+
+\item[第 2 题] 应用聚点定理证明闭区间连续函数的有界性定理。
+
+\item[第 3 题] 函数 $f(x)$ 在 $[a,b]$ 上连续，$x_1,x_2,\ldots,x_n\in[a,b]$，$t_1+t_2+\cdots+t_n=1$，$t_i>0$（$i=1,2,\ldots,n$），证明：存在 $\xi\in[a,b]$，使得 $f(\xi)=t_1f(x_1)+t_2f(x_2)+\cdots+t_nf(x_n)$。
+
+\item[第 4 题] 已知函数 $f(x)$ 在 $[0,1]$ 上可导，证明：存在 $\xi\in(0,1)$，使得 $f'(\xi)=2\xi[f(1)-f(0)]$。
+
+\item[第 5 题] 设函数 $f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n$ 满足 $a_n\ne0$，$f^{(k)}(a)\ge0$（$k=0,1,\ldots,n$），证明函数 $f(x)$ 在 $(a,+\infty)$ 上无零点。
+
+\item[第 6 题] 已知函数 $f(x)$ 在 $[0,1]$ 上连续，且对任意 $x,y\in[0,1]$，有 $|f(x)-f(y)|\le|x-y|$。证明：对任意的正整数 $n$，有 $\displaystyle \left|\int_0^1 f(x)\,dx-\frac1n\sum_{k=1}^{n}f\left(\frac{k}{n}\right)\right|\le\frac1n$。
+
+\item[第 7 题] 证明：若函数级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $x=a$ 和 $x=b$ 收敛，且对任意 $n\in\mathbb{N}_+$，$u_n(x)$ 在 $[a,b]$ 单调递增，则级数 $\displaystyle\sum_{n=1}^{\infty}u_n(x)$ 在 $[a,b]$ 上一致收敛。
+
+\item[第 8 题] 求函数 $f(x,y,z)=\ln x+2\ln y+3\ln z$ 在球面 $x^2+y^2+z^2=6$（$x,y,z>0$）上的最大值。
+
+\item[第 9 题] 证明：$\displaystyle \frac{61}{165}\pi\le\iint_D\sin\sqrt{(x^2+y^2)^3}\,dxdy\le\frac25\pi$，其中 $D:x^2+y^2\le1$。
+
+\item[第 10 题] 计算：$\displaystyle \int_0^1\frac{x^b-x^a}{\ln x}\sin\left(\ln\frac1x\right)dx$，$b>a>0$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将其改写为黎曼和：$\displaystyle \frac{1}{n^a}\sum_{k=1}^{n}k^{a-1}=\frac{1}{n}\sum_{k=1}^{n}\left(\frac{k}{n}\right)^{a-1}\to\int_0^1x^{a-1}\,dx=\frac{1}{a}$。
+
+\item[第 2 题] 反设连续函数 $f$ 在闭区间 $[a,b]$ 上无界，则可取 $x_n\in[a,b]$ 使 $|f(x_n)|>n$。由聚点定理，序列 $(x_n)$ 有收敛子列 $x_{n_j}\to x_0\in[a,b]$。由连续性，$f(x_{n_j})\to f(x_0)$，故该子列函数值有界；但 $|f(x_{n_j})|>n_j\to\infty$，矛盾。因此 $f$ 在 $[a,b]$ 上有界。
+
+\item[第 3 题] 令 $m=\min_i f(x_i)$、$M=\max_i f(x_i)$，并令 $c=\sum_{i=1}^n t_if(x_i)$。因 $t_i>0$ 且 $\sum_i t_i=1$，有 $m\le c\le M$。取使得 $f(x_i)=m$ 和 $f(x_j)=M$ 的指标 $i,j$。由 $f$ 在连接 $x_i,x_j$ 的区间上连续，介值定理保证存在 $\xi$ 使 $f(\xi)=c$。若 $m=M$，则任取 $\xi=x_1$ 即可。
+
+\item[第 4 题] 令 $g(x)=f(x)-[f(1)-f(0)]x^2$。则 $g(1)=g(0)$，由罗尔定理，存在 $\xi\in(0,1)$ 使 $g'(\xi)=0$。因此 $f'(\xi)-2\xi[f(1)-f(0)]=0$，即得结论。
+
+\item[第 5 题] 多项式在 $a$ 点的泰勒展开是恒等式：$\displaystyle f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k$。当 $x>a$ 时，各项均非负。又因 $a_n\ne0$，$f$ 不恒为零，所以 $f^{(0)}(a),\ldots,f^{(n)}(a)$ 不可能全为零；结合它们均非负，至少有一项为正。因此对每个 $x>a$，$f(x)>0$，从而在 $(a,+\infty)$ 上无零点。
+
+\item[第 6 题] 将积分按区间 $[(k-1)/n,k/n]$ 分割，则由题设，$\displaystyle \left|\int_0^1f(x)\,dx-\frac1n\sum_{k=1}^nf\left(\frac{k}{n}\right)\right|\le\sum_{k=1}^n\int_{(k-1)/n}^{k/n}\left|f(x)-f\left(\frac{k}{n}\right)\right|dx\le\sum_{k=1}^n\int_{(k-1)/n}^{k/n}\left(\frac{k}{n}-x\right)dx=\frac{1}{2n}\le\frac1n$。
+
+\item[第 7 题] 由两端点处级数收敛，对任意 $\varepsilon>0$，存在 $N$，使得当 $m>n\ge N$ 时，$\left|\sum_{k=n+1}^m u_k(a)\right|<\varepsilon$ 且 $\left|\sum_{k=n+1}^m u_k(b)\right|<\varepsilon$。由于每个 $u_k$ 在 $[a,b]$ 上单调递增，$T(x)=\sum_{k=n+1}^m u_k(x)$ 也单调递增，故 $T(a)\le T(x)\le T(b)$。于是对所有 $x\in[a,b]$，$|T(x)|\le\max\{|T(a)|,|T(b)|\}<\varepsilon$。部分和满足一致柯西准则，因此该级数在 $[a,b]$ 上一致收敛。
+
+\item[第 8 题] 在约束下，当任一变量趋于 $0$ 时，$f\to-\infty$，故最大值在内部取得。用拉格朗日乘数法：$\frac1x=2\lambda x$，$\frac2y=2\lambda y$，$\frac3z=2\lambda z$，因此 $x^2:y^2:z^2=1:2:3$。结合 $x^2+y^2+z^2=6$，得 $x=1$、$y=\sqrt2$、$z=\sqrt3$。最大值为 $\ln 1+2\ln\sqrt2+3\ln\sqrt3=\ln(6\sqrt3)$。
+
+\item[第 9 题] 用极坐标，令积分为 $I$，则 $I=2\pi\int_0^1r\sin(r^3)\,dr$。对 $0\le t\le1$，有 $t-t^3/6\le\sin t\le t$。因此 $\displaystyle 2\pi\int_0^1r\left(r^3-\frac{r^9}{6}\right)dr\le I\le2\pi\int_0^1r\cdot r^3dr$。计算得下界为 $2\pi(1/5-1/66)=61\pi/165$，上界为 $2\pi/5$，即所证。
+
+\item[第 10 题] 令 $t=\ln(1/x)$，则 $x=e^{-t}$，原积分化为 $\displaystyle \int_0^{+\infty}\frac{e^{-(a+1)t}-e^{-(b+1)t}}{t}\sin t\,dt$。对 $p>0$，令 $F(p)=\int_0^{+\infty}e^{-pt}\frac{\sin t}{t}\,dt$。微分得 $F'(p)=-\int_0^{+\infty}e^{-pt}\sin t\,dt=-1/(p^2+1)$，且 $F(p)\to0$（$p\to+\infty$），故 $F(p)=\arctan(1/p)$。所以原积分等于 $\displaystyle \arctan\frac1{a+1}-\arctan\frac1{b+1}$。
+\end{description}
+\end{document}

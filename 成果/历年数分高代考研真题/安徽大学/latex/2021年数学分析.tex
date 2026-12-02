@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 安徽大学 2021 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(E\) 是非空有下界的数集，且 \(\inf E=x\notin E\)，证明：在 \(E\) 中存在一个严格单调递减的数列 \(\{x_n\}\)，使得 \(\lim_{n\to\infty}x_n=x\)。
+
+\item[第 2 题] 求极限：
+
+(1) \(\displaystyle\lim_{n\to\infty}\frac{\sqrt1+\sqrt3+\cdots+\sqrt{2n-1}}{\sqrt{n^3}}\)。
+
+(2) \(\displaystyle\lim_{(x,y)\to(0,0)}(x^2+y^2)^{x^2y^2}\)。
+
+\item[第 3 题] 已知函数 \(f(x)\) 在 \([0,1]\) 上连续，在 \((0,1)\) 上可导，\(f(0)=0\)，且 \(0<f'(x)<1\)，\(x\in(0,1)\)，证明：\(\displaystyle\left(\int_0^1 f(x)\,dx\right)^2>\int_0^1 f^3(x)\,dx\)。
+
+\item[第 4 题] 设函数 \(f(x)\) 在 \([0,1]\) 上二阶可导，且当 \(x\in[0,1]\) 时，有 \(|f(x)|\le1\)，\(|f''(x)|\le2\)，证明：对任意的 \(x\in[0,1]\)，有 \(|f'(x)|\le3\)。
+
+\item[第 5 题] 设函数 \(f(x)\) 在 \([0,+\infty)\) 上一致连续，且无穷积分 \(\displaystyle\int_0^{+\infty}f(x)\,dx\) 收敛，证明：\(\displaystyle\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 6 题] 证明：函数项级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^n x^n(1-x)\) 在 \([0,1]\) 上绝对收敛并且一致收敛，但 \(\displaystyle\sum_{n=1}^{\infty}x^n(1-x)\) 在 \([0,1]\) 上不一致收敛。
+
+\item[第 7 题] 求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{n(n+1)}{2^n}\) 的和。
+
+\item[第 8 题] 设 \(f(x,y)\) 有二阶连续偏导数，且满足 \(f(tx,ty)=t^n f(x,y)\)。证明：
+
+(1) \(\displaystyle x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=nf(x,y)\)；
+
+(2) \(\displaystyle x^2\frac{\partial^2 f}{\partial x^2}+2xy\frac{\partial^2 f}{\partial x\partial y}+y^2\frac{\partial^2 f}{\partial y^2}=n(n-1)f(x,y)\)。
+
+\item[第 9 题] 设 \(\Omega\) 由有向光滑的封闭曲面 \(\Sigma\) 所围成，其中 \(\mathbf n\) 为曲面 \(\Sigma\) 的单位外法向量，证明：
+
+(1) 如果 \(\mathbf r\) 为一定的非零向量，则 \(\displaystyle\iint_{\Sigma}\cos(\widehat{\mathbf n,\mathbf r})\,dS=0\)；
+
+(2) 如果 \(\mathbf r=(x,y,z)\)，\(\|\mathbf r\|=\sqrt{x^2+y^2+z^2}\)，则 \(\displaystyle\iint_{\Sigma}\cos(\widehat{\mathbf n,\widehat{\mathbf r}})\,dS=2\iiint_{\Omega}\frac{dx\,dy\,dz}{\|\mathbf r\|}\)。
+
+\item[第 10 题] 求参变量积分 \(\displaystyle I(y)=\int_0^{+\infty}e^{-x^2}\cos(xy)\,dx\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(x=\inf E\) 且 \(x\notin E\)，对任意 \(a>x\)，都有 \(E\cap(x,a)\ne\varnothing\)。先取 \(x_1\in E\cap(x,x+1)\)。取定 \(x_n\) 后，再取 \(x_{n+1}\in E\cap(x,\min\{x_n,x+1/(n+1)\})\)。于是 \(x<x_{n+1}<x_n\)，故数列严格递减，且 \(0<x_n-x<1/n\)（从相应步骤起成立），因此 \(x_n\to x\)。
+
+\item[第 2 题] (1) 将分子除以 \(n^{3/2}\)，可写成 \(\displaystyle\frac1n\sum_{k=1}^n\sqrt{\frac{2k-1}{n}}\)。这是黎曼和，极限为 \(\displaystyle\int_0^1\sqrt{2t}\,dt=\frac{2\sqrt2}{3}\)。
+
+(2) 对表达式取对数，得 \(x^2y^2\ln(x^2+y^2)\)。令 \(r^2=x^2+y^2\)，则 \(x^2y^2\le r^4/4\)，故该对数趋于0，因为 \(r^4|\ln r^2|\to0\)。所以原极限为 \(e^0=1\)。
+
+\item[第 3 题] 由中值定理，对 \(x\in(0,1]\)，有 \(0<f(x)<x\)。固定 \(x>0\)。当 \(x-f(x)<t<x\) 时，由中值定理及 \(f'<1\)，有 \(f(t)>f(x)-(x-t)\)。因此 \(\displaystyle\int_0^x f(t)\,dt>\int_{x-f(x)}^x[f(x)-(x-t)]\,dt=\frac{f(x)^2}{2}\)。于是 \(f(x)^3<2f(x)\int_0^x f(t)\,dt\)。对 \(x\in[0,1]\) 积分，并令 \(F(x)=\int_0^x f(t)\,dt\)，得到 \(\displaystyle\int_0^1 f(x)^3\,dx<2\int_0^1 f(x)F(x)\,dx=F(1)^2\)，即所证。
+
+\item[第 4 题] 由 \(|f''|\le2\) 及中值定理，\(|f'(t)-f'(x)|\le2|t-x|\)。若 \(f'(x)>3\)，则 \(\displaystyle f(1)-f(0)=\int_0^1 f'(t)\,dt\ge f'(x)-2\int_0^1|t-x|\,dt=f'(x)-[x^2+(1-x)^2]>2\)，与 \(|f(1)-f(0)|\le2\) 矛盾。若 \(f'(x)<-3\)，同理有 \(f(1)-f(0)<-2\)，也矛盾。因此 \(|f'(x)|\le3\)。
+
+\item[第 5 题] 由反证法，假设 \(f(x)\) 不趋于零，则存在 \(\varepsilon>0\) 和数列 \(x_n\to+\infty\)，使得对每个 \(n\)，都有 \(|f(x_n)|\geq\varepsilon\)。
+
+由 \(f\) 在 \([0,+\infty)\) 上一致连续，存在 \(\delta>0\)，使得当 \(|x-y|<\delta\) 时，\(|f(x)-f(y)|<\varepsilon/2\)。取 \(h=\delta/2\)，则对任意 \(x\in[x_n,x_n+h]\)，有 \(|f(x)-f(x_n)|<\varepsilon/2\)。因此 \(f\) 在该区间上与 \(f(x_n)\) 同号，且 \(|f(x)|>\varepsilon/2\)，从而
+\[
+\left|\int_{x_n}^{x_n+h}f(x)\,dx\right|\geq\frac{\varepsilon h}{2}.
+\]
+另一方面，由无穷积分 \(\int_0^{+\infty}f(x)\,dx\) 收敛的柯西准则，随着 \(n\to\infty\)，上述积分趋于零，矛盾。故 \(\displaystyle\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 6 题] 对固定的 \(x\in[0,1)\)，有 \(\displaystyle\sum_{n=1}^{\infty}|(-1)^nx^n(1-x)|=(1-x)\frac{x}{1-x}=x\)；在 \(x=1\) 时各项为0，所以逐点绝对收敛。令 \(b_n(x)=(1-x)x^n\)，则对每个 \(x\in[0,1]\)，\(b_n(x)\) 随 \(n\) 不增。交错级数余项满足 \(|R_N(x)|\le(1-x)x^{N+1}\)，而其在 \([0,1]\) 上的上确界不超过 \(1/(N+2)\)，故交错级数一致收敛。
+另一方面，正项级数的和在 \(0\le x<1\) 时为 \(x\)，在 \(x=1\) 时为0，故其点态和在 \(x=1\) 不连续。其部分和均为连续函数，因此不可能一致收敛。
+
+\item[第 7 题] 利用 \(\displaystyle\sum_{n=1}^{\infty}nr^n=\frac{r}{(1-r)^2}\) 及 \(\displaystyle\sum_{n=1}^{\infty}n^2r^n=\frac{r(1+r)}{(1-r)^3}\)，取 \(r=\frac12\)，得到 \(\displaystyle\sum_{n=1}^{\infty}\frac{n}{2^n}=2\)、\(\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{2^n}=6\)。故所求和为 \(6+2=8\)。
+
+\item[第 8 题] 对恒等式 \(f(tx,ty)=t^nf(x,y)\) 关于 \(t\) 求导并令 \(t=1\)，得 \(xf_x+yf_y=nf\)，即(1)。令算子 \(D=x\partial_x+y\partial_y\)，则(1)为 \(Df=nf\)。再对(1)作用 \(D\)：左边为 \(Df+x^2f_{xx}+2xyf_{xy}+y^2f_{yy}\)，右边为 \(nDf=n^2f\)。代入 \(Df=nf\)，即得(2)。
+
+\item[第 9 题] (1) 令 \(\mathbf a=\mathbf r/\|\mathbf r\|\)，则被积函数为 \(\mathbf n\cdot\mathbf a\)。由散度定理，\(\displaystyle\iint_\Sigma\mathbf n\cdot\mathbf a\,dS=\iiint_\Omega\nabla\cdot\mathbf a\,dV=0\)。
+
+(2) 在原点以外取向量场 \(\mathbf F=\mathbf r/\|\mathbf r\|\)，则 \(\nabla\cdot\mathbf F=2/\|\mathbf r\|\)，且曲面积分被积函数为 \(\mathbf n\cdot\mathbf F\)。若原点在 \(\Omega\) 内，先从区域中挖去半径为 \(\varepsilon\) 的球再用散度定理；小球面上的通量绝对值为 \(4\pi\varepsilon^2\)，趋于0。令 \(\varepsilon\to0\)，即得所证；若原点不在区域内，直接用散度定理即可。
+
+\item[第 10 题] 在有界的 \(y\) 区间内可在积分号下求导，得 \(\displaystyle I'(y)=-\int_0^{+\infty}xe^{-x^2}\sin(xy)\,dx\)。对 \(e^{-x^2}\sin(xy)\) 关于 \(x\) 积分其导数，边界项为0，故 \(\displaystyle -2\int_0^{+\infty}xe^{-x^2}\sin(xy)\,dx+yI(y)=0\)，从而 \(I'(y)=-\frac y2 I(y)\)。又 \(I(0)=\int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt\pi}{2}\)，解此微分方程得 \(\displaystyle I(y)=\frac{\sqrt\pi}{2}e^{-y^2/4}\)。
+\end{description}
+\end{document}

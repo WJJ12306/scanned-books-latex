@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）计算 \(n\ (n\ge 3)\) 阶行列式 \(D_n=\begin{vmatrix}0&1&1&\cdots&1&1\\1&0&x&\cdots&x&x\\1&x&0&\cdots&x&x\\\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\1&x&x&\cdots&0&x\\1&x&x&\cdots&x&0\end{vmatrix}\)。
+
+\item[第 2 题] （20 分）用正交线性替换把二次型 \(f(x_1,x_2,x_3)=x_1^2+x_2^2+x_3^2-4x_1x_2-4x_1x_3-4x_2x_3\) 化为标准形，并写出所做的正交替换。
+
+\item[第 3 题] （20 分）设 \(\mathbb C\) 为复数域，\(a,b\in\mathbb C\)，令 \(V_a=\{f(x)\in\mathbb C[x]\mid f(a)=0\}\)，\(V_b=\{f(x)\in\mathbb C[x]\mid f(b)=0\}\)。证明：（1）\(V_a,V_b\) 为 \(\mathbb C[x]\) 的线性子空间；（2）\(V_a\) 与 \(V_b\) 同构。
+
+\item[第 4 题] （20 分）设 \(f(x)=x^2-6x+8\in\mathbb Q[x]\)，\(V\) 为 \(\mathbb Q\) 上的 \(n\ (n\ge2)\) 维线性空间，\(\sigma\) 为 \(V\) 上的一个非数乘变换的线性变换，且 \(f(\sigma)=0\)。证明：（1）\(\sigma\) 只有两个互不相同的特征值 \(\lambda_1,\lambda_2\)（不考虑重数）；（2）\(V=V_{\lambda_1}\oplus V_{\lambda_2}\)，其中 \(V_\lambda\) 表示特征子空间。
+
+\item[第 5 题] （20 分）设 \(A=\begin{pmatrix}2&1&0&0\\0&2&0&0\\0&0&3&2\\0&0&0&3\end{pmatrix}\)。 （1）求 \(A^n\)；（2）求 \(A^{-1}\)；（3）求 \(A\) 的最小多项式。
+
+\item[第 6 题] （20 分）设 \(V=\{A\mid A=\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_n),\ \lambda_i\in P\}\) 为数域 \(P\) 上所有对角矩阵构成的集合，\(i_1i_2\cdots i_n\) 是 \(1,2,\ldots,n\) 的一个排列。证明：（1）\(V\) 是数域 \(P\) 上的线性空间，并求其维数；（2）\(\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_n)\) 与 \(\operatorname{diag}(\lambda_{i_1},\lambda_{i_2},\ldots,\lambda_{i_n})\) 合同；（3）上述两个矩阵相似。
+
+\item[第 7 题] （15 分）设 \(f(x)=a_0+a_1x+a_2x^2+a_3x^3\) 为复数域上的多项式，\(P,A\) 为复数域上的 4 阶矩阵，其中 \(P=\begin{pmatrix}0&1&0&0\\0&0&1&0\\0&0&0&1\\1&0&0&0\end{pmatrix}\)，\(A=\begin{pmatrix}a_0&a_1&a_2&a_3\\a_3&a_0&a_1&a_2\\a_2&a_3&a_0&a_1\\a_1&a_2&a_3&a_0\end{pmatrix}\)。证明：（1）\(A=f(P)\)；（2）\(A\) 可逆的充要条件是 \((f(x),x^4-1)=1\)。
+
+\item[第 8 题] （15 分）证明多项式 \(f(x)=a_1x^{p_1}+a_2x^{p_2}+\cdots+a_nx^{p_n}\) 不可能有非零重数大于 \(n-1\) 的根，其中 \(a_i\ne0\ (i=1,2,\ldots,n)\)，且 \(p_1,p_2,\ldots,p_n\) 互不相同。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(m=n-1\)，则 \(D_n=\det\begin{pmatrix}0&\mathbf1^T\\\mathbf1&x(J_m-I_m)\end{pmatrix}\)，其中 \(J_m\) 是全 1 矩阵。对 \(x\ne0\)，矩阵 \(B=x(J_m-I_m)\) 的特征值为 \(x(m-1)\)（对应 \(\mathbf1\)）及 \(-x\)（重数 \(m-1\)），故 \(\det B=x^m(m-1)(-1)^{m-1}\)，且 \(\mathbf1^TB^{-1}\mathbf1=m/[x(m-1)]\)。由分块行列式公式，\(D_n=-\det(B)\mathbf1^TB^{-1}\mathbf1=(-1)^m m x^{m-1}\)。两边均为关于 \(x\) 的多项式，故该等式对所有 \(x\) 成立。因此 \(\boxed{D_n=(-1)^{n-1}(n-1)x^{n-2}}\)。
+
+\item[第 2 题] 对应的对称矩阵为 \(M=\begin{pmatrix}1&-2&-2\\-2&1&-2\\-2&-2&1\end{pmatrix}=3I-2J\)。取正交规范特征向量 \(u_1=(1,1,1)^T/\sqrt3\)、\(u_2=(1,-1,0)^T/\sqrt2\)、\(u_3=(1,1,-2)^T/\sqrt6\)，其特征值分别为 \(-3,3,3\)。令 \(Q=(u_1\ u_2\ u_3)\)，并作正交替换 \(y=Q^Tx\)，即 \(y_1=(x_1+x_2+x_3)/\sqrt3\)、\(y_2=(x_1-x_2)/\sqrt2\)、\(y_3=(x_1+x_2-2x_3)/\sqrt6\)。于是 \(Q^TMQ=\operatorname{diag}(-3,3,3)\)，标准形为 \(\boxed{f=-3y_1^2+3y_2^2+3y_3^2}\)。
+
+\item[第 3 题] （1）零多项式在两集合中；若 \(f,g\in V_a\)、\(c,d\in\mathbb C\)，则 \((cf+dg)(a)=cf(a)+dg(a)=0\)，故 \(cf+dg\in V_a\)。因此 \(V_a\) 是线性子空间；同理 \(V_b\) 也是。 （2）若 \(a=b\)，两空间相同，恒等映射给出同构。若 \(a\ne b\)，每个 \(f\in V_a\) 唯一写成 \(f=(x-a)q\)。定义 \(T(f)=(x-b)q\)，则 \(T(f)\in V_b\)，且这是线性映射。其逆映射为：对 \(g=(x-b)r\in V_b\)，令 \(T^{-1}(g)=(x-a)r\)。故 \(T\) 为线性同构。
+
+\item[第 4 题] \(f(x)=(x-2)(x-4)\)。设 \(m_\sigma(x)\) 为 \(\sigma\) 的最小多项式，则 \(m_\sigma\mid(x-2)(x-4)\)。因 \(\sigma\) 非数乘，\(m_\sigma\) 不可能是一次多项式，故 \(m_\sigma=(x-2)(x-4)\)。因此 \(2,4\) 都是特征值：若其中一个 \(\sigma-\lambda I\) 可逆，由 \((\sigma-2I)(\sigma-4I)=0\) 即会推出 \(\sigma\) 是数乘变换，矛盾。故两个互不相同的特征值恰为 \(2,4\)。对任意 \(v\in V\)，有 \(v=\frac{4I-\sigma}{2}v+\frac{\sigma-2I}{2}v\)；由 \((\sigma-2I)(\sigma-4I)=0\)，第一项属于 \(V_2\)，第二项属于 \(V_4\)。且 \(V_2\cap V_4=\{0\}\)，故 \(\boxed{V=V_2\oplus V_4}\)。
+
+\item[第 5 题] 将 \(A\) 看作两个二阶 Jordan 块的分块对角矩阵。若 \(N^2=0\)，则 \((\lambda I+N)^n=\lambda^nI+n\lambda^{n-1}N\)。因此 \(\boxed{A^n=\begin{pmatrix}2^n&n2^{n-1}&0&0\\0&2^n&0&0\\0&0&3^n&2n3^{n-1}\\0&0&0&3^n\end{pmatrix}}\)。逐块求逆得 \(\boxed{A^{-1}=\begin{pmatrix}\tfrac12&-\tfrac14&0&0\\0&\tfrac12&0&0\\0&0&\tfrac13&-\tfrac29\\0&0&0&\tfrac13\end{pmatrix}}\)。两个 Jordan 块各自的最大块长均为 2，特征值分别为 2、3，故 \(\boxed{m_A(x)=(x-2)^2(x-3)^2}\)。
+
+\item[第 6 题] 对角矩阵的和及数乘仍为对角矩阵，且零矩阵属于 \(V\)，故 \(V\) 是线性空间。所有矩阵单位 \(E_{11},E_{22},\ldots,E_{nn}\) 构成其一组基，所以 \(\boxed{\dim_P V=n}\)。令置换矩阵 \(S\) 的第 \(k\) 列为标准基向量 \(e_{i_k}\)，则 \(S^{-1}=S^T\)，并且 \(S^T\operatorname{diag}(\lambda_1,\ldots,\lambda_n)S=\operatorname{diag}(\lambda_{i_1},\ldots,\lambda_{i_n})\)。该等式既是合同变换的形式 \(S^TAS\)，又因 \(S^{-1}=S^T\) 是相似变换的形式 \(S^{-1}AS\)，故（2）、（3）均成立。
+
+\item[第 7 题] 直接计算可得 \(P^4=I\)，且 \(a_0I+a_1P+a_2P^2+a_3P^3=A\)，故 \(A=f(P)\)。若 \((f(x),x^4-1)=1\)，由 Bézout 等式存在多项式 \(u,v\) 使 \(u(x)f(x)+v(x)(x^4-1)=1\)。代入 \(P\) 得 \(u(P)A=I\)，所以 \(A\) 可逆。反之，若二者不互素，则因 \(x^4-1\) 在复数域上分解为四个互异一次因子，存在 \(\zeta^4=1\) 使 \(f(\zeta)=0\)。矩阵 \(P\) 有特征值 \(\zeta\)，故 \(f(P)=A\) 有特征值 \(f(\zeta)=0\)，不可逆。因此 \(\boxed{A\text{ 可逆}\iff(f(x),x^4-1)=1}\)。
+
+\item[第 8 题] 设 \(\alpha\ne0\) 是重数至少为 \(n\) 的根，则对 \(k=0,1,\ldots,n-1\)，有 \(f^{(k)}(\alpha)=0\)。记 \((p)_k=p(p-1)\cdots(p-k+1)\)，并令 \(c_i=a_i\alpha^{p_i}\ne0\)。将第 \(k\) 个导数方程乘以 \(\alpha^k\)，得到 \(\sum_{i=1}^n c_i(p_i)_k=0\)。多项式 \((p)_k\) 关于 \(p\) 的次数为 \(k\)，首项系数为 1，故 \((p)_0,\ldots,(p)_{n-1}\) 张成次数不超过 \(n-1\) 的多项式空间；于是 \(\sum_i c_i p_i^k=0\) 对 \(k=0,\ldots,n-1\) 都成立。该线性方程组的系数矩阵是 Vandermonde 矩阵，其行列式为 \(\prod_{i<j}(p_j-p_i)\ne0\)。因此所有 \(c_i=0\)，与 \(c_i\ne0\) 矛盾。故任何非零根的重数至多为 \(\boxed{n-1}\)。
+\end{description}
+\end{document}

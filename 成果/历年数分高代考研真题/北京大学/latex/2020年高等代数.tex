@@ -1,0 +1,58 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京大学 2020 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）一、（10分）设 \(V_0=\{0\},V_1,V_2,\ldots,V_n=\{0\}\) 是 \(n+1\) 个有限维线性空间，定义线性变换 \(\varphi_i:V_i\to V_{i+1}\)，\(i=1,2,\ldots,n-1\)。若对 \(i=0,1,2,\ldots,n-1\)，均有 \(\ker\varphi_{i+1}=\operatorname{Im}\varphi_i\)，证明：\(\displaystyle\sum_{i=0}^{n}(-1)^iV_i=0\)。
+
+\item[第 2 题] （15 分）二、（15分）设 \(c_0,c_1,\ldots,c_k\) 是 \(k+1\) 个复数，证明：存在唯一一个次数不超过 \(k\) 的复系数多项式函数 \(p(x)\)，使得 \(p(0)=c_0,p(1)=c_1,\ldots,p(k)=c_k\)，且这样的多项式是唯一的。
+
+\item[第 3 题] （20 分）三、（20分）设 \(A\) 是秩为 \(r\) 的实对称矩阵，证明：必存在一个非零的 \(r\) 阶主子式使得它的行列式非零，并且任意一个非零的 \(r\) 阶主子式符号相同。
+
+\item[第 4 题] （20 分）四、（20分）设 \(n\) 阶方阵 \(A=(a_{ij})_{n\times n}\) 可相似对角化，它的特征值为 \(\lambda_1,\lambda_2,\ldots,\lambda_n\)，每个特征值 \(\lambda_i\) 的特征子空间都由一族特征向量 \(\alpha_{i1},\ldots,\alpha_{i n_i}\) 张成。设 \(A^*=(A_{ij})_{n\times n}\)，\(A_{ij}\) 是 \(a_{ij}\) 对应的代数余子式，求 \(A^*\) 的特征值和特征向量。
+
+\item[第 5 题] （15 分）五、（15分）设 \(\varphi\) 是有限维线性空间上的线性变换，且其特征多项式在底域上分裂，\(\lambda_1,\lambda_2,\ldots,\lambda_k\) 是 \(\varphi\) 的特征值，证明：\(\varphi\) 可对角化的充分必要条件是对 \(\varphi\) 的每一个特征值 \(\lambda\)，均有 \(\dim(\operatorname{Im}(\lambda\operatorname{id}-\varphi))=\dim(\operatorname{Im}((\lambda\operatorname{id}-\varphi)^2))\)，其中 \(\operatorname{id}\) 为恒等变换。
+
+\item[第 6 题] （15 分）六、（15分）设 \(\eta\) 是欧氏空间 \(V\) 中的单位向量，定义镜像变换 \(\sigma\)：\(\sigma(\alpha)=\alpha-2(\alpha,\eta)\eta\)，其中 \((\ ,\ )\) 表示内积。1. 证明：\(\sigma\) 为正交变换。2. 证明：\(V\) 的任意正交变换都可以表示成若干镜像变换的乘积。
+
+\item[第 7 题] （15 分）七、（15分）已知向量 \(\vec u,\vec v,\vec w\) 满足 \(|\vec u|=|\vec v|=|\vec w|>0\)，\(\vec u\cdot\vec v=\vec v\cdot\vec w=\vec w\cdot\vec u\)。若对任意非零向量 \(\vec x\)，均存在实数 \(a,b,c\)，使得 \(\vec x\times\vec u=a\vec u+b\vec v+c\vec w\)，\(\vec x\times\vec v=a\vec v+b\vec w+c\vec u\)，证明：\(\vec x\times\vec w=a\vec w+b\vec u+c\vec v\)。
+
+\item[第 8 题] （20 分）八、（20分）设平面直角坐标系下二次曲线 \(\gamma\) 的方程为 \(x^2+2y^2+6xy+8x+10y+6=0\)。1. 证明：\(\gamma\) 是双曲线。2. 求 \(\gamma\) 的长半轴和短半轴的方程与长轴和短轴长，并且说明哪条与 \(\gamma\) 相交。
+
+\item[第 9 题] （20 分）九、（20分）求椭圆 \(x^2+8y^2+4xy+10x+12y+4=0\) 的内接三角形的面积的最大值。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 按通常的有限正合列理解，所求应为维数交错和 \(\sum_{i=0}^{n}(-1)^i\dim V_i=0\)。设列为 \(0=V_0\to V_1\to\cdots\to V_n=0\)，并在各中间空间正合。对 \(1\le i\le n-1\)，由秩-零化度定理及正合性，\(\dim V_i=\dim\operatorname{Im}\varphi_{i-1}+\dim\operatorname{Im}\varphi_i\)。将这些等式乘以 \((-1)^i\) 后求和，相邻映射像的维数项两两抵消；端点映射的像为零（因端点空间为零），故交错和为零。注意：题面中的 \(\sum(-1)^iV_i\) 应理解为维数的交错和；映射指标如题面所写则不完整，严格按原指标无法定义全部映射。
+
+\item[第 2 题] 对 \(0\le j\le k\)，定义拉格朗日基多项式 \(L_j(x)=\displaystyle\prod_{\substack{0\le m\le k\\m\ne j}}\frac{x-m}{j-m}\)。它的次数不超过 \(k\)，且 \(L_j(m)=\delta_{jm}\)。因此 \(p(x)=\sum_{j=0}^k c_jL_j(x)\) 满足全部插值条件，证明了存在。若 \(p_1,p_2\) 都满足条件，则 \(p_1-p_2\) 次数不超过 \(k\)，却有互异的 \(k+1\) 个根 \(0,1,\ldots,k\)，故只能是零多项式，唯一性得证。
+
+\item[第 3 题] 由实对称矩阵的谱定理，存在列正交矩阵 \(U\in\mathbb R^{n\times r}\) 和可逆对角矩阵 \(D=\operatorname{diag}(\lambda_1,\ldots,\lambda_r)\)，使 \(A=UDU^T\)，其中 \(\lambda_i\ne0\)。对任意含 \(r\) 个指标的集合 \(I\)，记 \(U_I\) 为取出 \(U\) 中对应行所得的 \(r\times r\) 矩阵，则对应的主子式满足 \(\det A[I,I]=\det(U_IDU_I^T)=\det(D)\det(U_I)^2\)。由于 \(U\) 列满秩，至少有一个 \(r\) 行子矩阵 \(U_I\) 可逆，故至少有一个这样的主子式非零。对任意非零的此类主子式，\(\det(U_I)^2>0\)，其符号都等于 \(\det D\) 的符号，结论成立。
+
+\item[第 4 题] 将各特征子空间的向量取成基，组成矩阵 \(P\)，则 \(A=PDP^{-1}\)，其中 \(D\) 的对角元是按重数排列的特征值。对角元位置 \(j\) 对应的特征值记为 \(\lambda_j\)，令 \(\mu_j=\prod_{\ell\ne j}\lambda_\ell\)，空积取 \(1\)。由定义，\(A^*\) 是余子式矩阵，即 \(A^*=\operatorname{adj}(A^T)\)。因此 \(A^*=P^{-T}\operatorname{adj}(D)P^T\)，其特征值为各个 \(\mu_j\)，对应特征向量为 \(P^{-T}e_j\)，即原特征向量基的对偶基向量。若特征值 \(\lambda\) 的重数为 \(m_\lambda\)，则该特征值对应的对偶基向量均对应特征值 \(\lambda^{m_\lambda-1}\prod_{\nu\ne\lambda}\nu^{m_\nu}\)。对任一特征值 \(\mu\)，所有满足 \(\mu_j=\mu\) 的 \(P^{-T}e_j\) 构成相应特征子空间的一组基。
+
+\item[第 5 题] 固定特征值 \(\lambda\)，令 \(T=\lambda\operatorname{id}-\varphi\)。由秩-零化度定理，题设维数相等等价于 \(\dim\ker T=\dim\ker T^2\)；又因 \(\ker T\subseteq\ker T^2\)，故等价于 \(\ker T=\ker T^2\)。若 \(\varphi\) 可对角化，则在特征值为 \(\lambda\) 的特征子空间上 \(T=0\)，在其余特征子空间上 \(T\) 可逆，故 \(\ker T=\ker T^2\)，得到必要性。反之，对每个特征值均有该核相等。按广义特征子空间分解空间；在广义 \(\lambda\)-特征子空间上，\(T\) 是幂零算子。若它非零，则存在长度至少为二的幂零链，从而可找到向量属于 \(\ker T^2\) 却不属于 \(\ker T\)，矛盾。因此每个广义特征子空间上 \(T=0\)，即每个广义特征向量都是特征向量，\(\varphi\) 可对角化。
+
+\item[第 6 题] 1. 对任意 \(\alpha,\beta\in V\)，展开内积并利用 \((\eta,\eta)=1\)，得 \((\sigma\alpha,\sigma\beta)=(\alpha,\beta)-2(\alpha,\eta)(\beta,\eta)-2(\beta,\eta)(\alpha,\eta)+4(\alpha,\eta)(\beta,\eta)=(\alpha,\beta)\)。故 \(\sigma\) 保持内积，是正交变换。
+
+2. 对有限维 \(V\) 作归纳。设 \(T\) 为正交变换，取单位向量 \(e\)。若 \(Te=e\)，则 \(T\) 保持 \(e^\perp\)，可对其限制应用归纳假设。若 \(Te\ne e\)，取单位向量 \(\eta=(Te-e)/\|Te-e\|\)，则镜像 \(R_\eta\) 满足 \(R_\eta(Te)=e\)。于是 \(R_\eta T\) 固定 \(e\)，并保持 \(e^\perp\)；由归纳假设，其在 \(e^\perp\) 上是若干镜像的乘积，这些镜像也可看作 \(V\) 中的镜像。故 \(T=R_\eta(R_\eta T)\) 也是若干镜像的乘积。零维情形显然，归纳完成。
+
+\item[第 7 题] 记 \(p=|\vec u|^2\)，并令 \(q=\vec u\cdot\vec v=\vec v\cdot\vec w=\vec w\cdot\vec u\)。令 \(y=a\vec w+b\vec u+c\vec v\)。由第一式与 \(\vec u\) 点乘，以及 \(\vec x\times\vec u\perp\vec u\)，得 \(pa+q(b+c)=0\)。又由第一、二式及叉积的反对称性，\((\vec x\times\vec u)\cdot\vec v=-(\vec x\times\vec v)\cdot\vec u\)，故 \(2qa+(p+q)(b+c)=0\)。直接点乘可得 \((\vec x\times\vec w-y)\cdot\vec u=(\vec x\times\vec w-y)\cdot\vec v=-2qa-(p+q)(b+c)=0\)，且 \((\vec x\times\vec w-y)\cdot\vec w=0\)。所以差向量垂直于 \(W=\operatorname{span}\{\vec u,\vec v,\vec w\}\)。若 \(\dim W=3\)，立即有差向量为零。若 \(\dim W=2\)，则 \(\vec u,\vec v\) 线性无关。由 \(\vec x\times\vec u,\vec x\times\vec v\in W\)，将 \(\vec x\) 分解为其在 \(W\) 与 \(W^\perp\) 上的分量可知其在 \(W\) 内的分量同时平行于 \(\vec u,\vec v\)，故为零；于是 \(\vec x\times\vec w\in W\)，而 \(y\in W\)，差向量既属于又垂直于 \(W\)，仍为零。若 \(\dim W=1\)，等长及三组点积相等推出 \(\vec u=\vec v=\vec w\)。第一式点乘 \(\vec u\) 得 \(a+b+c=0\)，于是所求两边均为零。结论成立。
+
+\item[第 8 题] 令 \(X=x+1,\ Y=y+1\)，原方程化为 \(X^2+6XY+2Y^2=3\)。二次型矩阵为 \(\begin{pmatrix}1&3\\3&2\end{pmatrix}\)，其特征值为 \(\lambda_+=(3+\sqrt{37})/2>0\) 与 \(\lambda_-=(3-\sqrt{37})/2<0\)。故二次型不定，且右端非零，\(\gamma\) 为双曲线。对应方向可取 \(d_+=(6,1+\sqrt{37})\)、\(d_-=(6,1-\sqrt{37})\)，两方向正交。经过中心 \((-1,-1)\) 的轴线分别为 \(6(y+1)=(1+\sqrt{37})(x+1)\) 和 \(6(y+1)=(1-\sqrt{37})(x+1)\)。沿正特征值方向的实半轴长为 \(a=\sqrt{3/\lambda_+}=\sqrt{6/(3+\sqrt{37})}\)；沿负特征值方向的共轭半轴长为 \(b=\sqrt{3/|\lambda_-|}=\sqrt{6/(\sqrt{37}-3)}\)。相应全轴长为 \(2a\) 和 \(2b\)，且 \(b>a\)。双曲线的标准术语是实轴与共轭轴：实轴沿 \(d_+\)，与 \(\gamma\) 相交于顶点；共轭轴沿 \(d_-\)，不与 \(\gamma\) 相交。若按长度称长轴、短轴，则长轴沿 \(d_-\)，短轴沿 \(d_+\)，因此相交的是短轴。
+
+\item[第 9 题] 令 \(X=x+7,\ Y=y-1\)，方程化为 \(X^2+4XY+8Y^2=25\)，即 \((X,Y)Q(X,Y)^T=25\)，其中 \(Q=\begin{pmatrix}1&2\\2&8\end{pmatrix}\)，\(\det Q=4\)。由线性变换把单位圆映到该椭圆，面积放大因子为 \(25/\sqrt{\det Q}=25/2\)。单位圆内接三角形的面积为 \(2\sin A\sin B\sin C\)，其中 \(A+B+C=\pi\)；当 \(A=B=C=\pi/3\) 时面积最大，为 \(3\sqrt3/4\)。可逆仿射变换按固定面积因子缩放所有三角形的面积，故椭圆内接三角形的最大面积为 \((25/2)(3\sqrt3/4)=75\sqrt3/8\)。
+\end{description}
+\end{document}

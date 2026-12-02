@@ -1,0 +1,63 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 云南大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、填空题。1. 求极限 \(\lim_{x\to\infty}x\left(\frac{\pi}{2}-\arctan x\right)\)。2. \(y^2=4(x+1)\) 与 \(y^2=4(1-x)\) 所夹面积为多少？3. 已知 \(u=x^y\)，求 \(du\)。4. \(y=\frac{1-4x}{x^2}+1\) 的水平渐近线为多少？5. 曲面 \(x^2+y^2+z^2-xy-3=0\) 与直线 \(\begin{cases}x+y+1=0,\\ z-3=0\end{cases}\) 垂直的所有切平面。
+
+\item[第 2 题] 二、已知 \(0<x_1\le 2\)，\(x_{n+1}=\frac{4(1+x_n)}{4+x_n}\)，\(n=1,2,\ldots\)。证明 \(\{x_n\}\) 收敛并求极限。
+
+\item[第 3 题] 三、已知 \(f(x)=\begin{cases}\sin x,&x<0,\\ \ln(1+x^2),&x\ge0\text{，}\end{cases}\) 求其连续性与可微性。
+
+\item[第 4 题] 四、求 \(\lim_{n\to\infty}\int_{n^2}^{n^2+n}\frac{1}{\sqrt{x}}e^{-1/x}\,dx\)。
+
+\item[第 5 题] 五、求级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\left(1+\frac{1}{n(2n+1)}\right)x^{2n+1}\) 的收敛域与和函数。
+
+\item[第 6 题] 六、判断级数 \(\displaystyle\sum_{n=2}^{\infty}\sin\left(n\pi+\frac{1}{\ln n}\right)\) 是绝对收敛还是条件收敛。
+
+\item[第 7 题] 七、设 \(S\) 为平面 \(x+y+z=0\) 与闭球 \(x^2+y^2+z^2\le1\) 的交圆盘，取法向量的 \(z\) 分量为负的一侧。计算
+\[
+\iint_S z\,dy\,dz+x\,dz\,dx+y\,dx\,dy.
+\]
+
+\item[第 8 题] 八、已知 \(f(x)\) 在 \([-1,1]\) 上具有三阶连续导数，\(f(-1)=0\)，\(f(1)=2\)，\(f'(0)=0\)。证明：至少存在一点 \(\xi\)，使 \(f'''(\xi)=6\)。
+
+\item[第 9 题] 九、求积分 \(\displaystyle\int_0^{1/2}\frac{1}{x^p\ln x}\,dx\)（\(p>0\)）的收敛性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 因 \(\frac{\pi}{2}-\arctan x=\arctan(1/x)\sim 1/x\)，极限为 \(1\)。2. 两曲线在 \(x=0, y=\pm2\) 相交。由对称性，面积为 \(2\left(\int_{-1}^{0}2\sqrt{x+1}\,dx+\int_{0}^{1}2\sqrt{1-x}\,dx\right)=\frac{16}{3}\)。3. 在实变量幂的定义域 \(x>0\) 上，\(du=yx^{y-1}\,dx+x^y\ln x\,dy\)。4. \(y=1-4/x+1/x^2\)，故水平渐近线为 \(y=1\)。5. 给定直线的方向向量为 \((1,-1,0)\)。令 \(F=x^2+y^2+z^2-xy-3\)，切平面的法向量为 \(\nabla F=(2x-y,2y-x,2z)\)。与该直线垂直要求法向量平行于 \((1,-1,0)\)，于是 \(z=0\)、\(x+y=0\)。代入曲面得 \(x=\pm1, y=\mp1\)，对应切平面为 \(x-y-2=0\) 或 \(x-y+2=0\)。
+
+\item[第 2 题] 令 \(\varphi(x)=\frac{4(1+x)}{4+x}\)。当 \(0<x\le2\) 时，\(\varphi(x)>0\)，且 \(\varphi(x)-2=\frac{2(x-2)}{x+4}\le0\)，故由归纳法知 \(0<x_n\le2\)。又 \(x_{n+1}-x_n=\frac{4-x_n^2}{4+x_n}\ge0\)，所以 \(\{x_n\}\) 单调递增且有上界，因而收敛。设极限为 \(L\)，由递推式连续性得 \(L=\frac{4(1+L)}{4+L}\)，即 \(L^2=4\)。结合 \(0<L\le2\)，得 \(L=2\)。
+
+\item[第 3 题] 在 \(x=0\) 处，左右极限均为 \(0=f(0)\)，故 \(f\) 在 \(0\) 连续；其余各点也连续。因此 \(f\) 在 \(\mathbb R\) 上连续。左导数为 \(\lim_{x\to0^-}\frac{\sin x}{x}=1\)，右导数为 \(\lim_{x\to0^+}\frac{\ln(1+x^2)}{x}=0\)，故在 \(0\) 不可导。在 \(x<0\) 时 \(f'(x)=\cos x\)，在 \(x>0\) 时 \(f'(x)=\frac{2x}{1+x^2}\)，所以 \(f\) 在 \(\mathbb R\setminus\{0\}\) 可微。
+
+\item[第 4 题] 在 \(n^2\le x\le n^2+n\) 上，\(\frac{e^{-1/n^2}}{\sqrt{n^2+n}}\le \frac{e^{-1/x}}{\sqrt{x}}\le\frac1n\)。因此 \(\frac{e^{-1/n^2}}{\sqrt{1+1/n}}\le\int_{n^2}^{n^2+n}\frac{e^{-1/x}}{\sqrt{x}}\,dx\le1\)。由夹逼定理，所求极限为 \(1\)。
+
+\item[第 5 题] 系数的 \(2n+1\) 次方根趋于 \(1\)，故收敛半径为 \(1\)。当 \(|x|<1\) 时，\(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}x^{2n+1}=\frac{x^3}{1+x^2}\)。又 \(\frac1{n(2n+1)}=\frac1n-\frac2{2n+1}\)，所以 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^{2n+1}}{n(2n+1)}=x\ln(1+x^2)-2x+2\arctan x\)。因此收敛域为 \((-1,1)\)，和函数为 \(\displaystyle S(x)=\frac{x^3}{1+x^2}+x\ln(1+x^2)-2x+2\arctan x\)。在 \(x=\pm1\) 处通项不趋于零，在 \(|x|>1\) 时通项也不趋于零，故端点及区间外均发散。
+
+\item[第 6 题] 通项为 \((-1)^n\sin(1/\ln n)\)。对 \(n\ge2\)，有 \(0<1/\ln n<\pi/2\)，因此 \(\sin(1/\ln n)\) 单调趋于零，交错级数收敛。另一方面，\(\sin(1/\ln n)\sim1/\ln n\)，而 \(1/\ln n\ge1/n\) 对充分大的 \(n\) 成立，故绝对值级数发散。所给级数条件收敛。
+
+\item[第 7 题] 向下的单位法向量为 \(\mathbf n=-(1,1,1)/\sqrt3\)，故 \((z,x,y)\cdot\mathbf n=-(x+y+z)/\sqrt3=0\) 在 \(S\) 上恒成立。所求通量为零。
+
+\item[第 8 题] 对 \(f\) 在零点作二阶 Taylor 展开，分别代入 \(1\) 和 \(-1\) 再相减。存在 \(\xi_+\in(0,1)\)、\(\xi_-\in(-1,0)\)，使
+\[
+2=f(1)-f(-1)=2f'(0)+\frac{f'''(\xi_+)+f'''(\xi_-)}6.
+\]
+由于 \(f'(0)=0\)，两个三阶导数值的平均数为 \(6\)。由连续性，存在 \(\xi\in(-1,1)\) 使 \(f'''(\xi)=6\)。
+
+\item[第 9 题] 只需考察 \(x\to0^+\) 处。令 \(t=-\ln x\)，则被积函数绝对值对应的积分尾部为 \(\displaystyle\int^{\infty}\frac{e^{(p-1)t}}{t}\,dt\)。当 \(0<p<1\) 时该积分收敛；当 \(p=1\) 时化为 \(\int^{\infty}dt/t\)，发散；当 \(p>1\) 时也发散。因此原反常积分在 \(0<p<1\) 时收敛，在 \(p\ge1\) 时发散。
+\end{description}
+\end{document}

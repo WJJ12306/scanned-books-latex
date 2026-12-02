@@ -1,0 +1,63 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南师范大学 2021 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）证明：\(x^2+x+1\)整除\(x^{2021}+x^{1021}+x^{21}\)。
+
+\item[第 2 题] （15 分）二、（15分）计算下列行列式：\(\begin{vmatrix}x_1-m&x_2&\cdots&x_n\\x_1&x_2-m&\cdots&x_n\\\vdots&\vdots&\ddots&\vdots\\x_1&x_2&\cdots&x_n-m\end{vmatrix}\)。
+
+\item[第 3 题] （15 分）三、（15分）已知\(A=\begin{pmatrix}1&0&0\\1&0&1\\1&1&0\end{pmatrix}\)。1. 证明：\(A^n=A^{n-2}+A^2-I\ (n\ge3)\)。2. 求\(A^{2021}\)。
+
+\item[第 4 题] （15 分）四、（15分）已知\(\alpha_1=(1,-1,1,0)'\)，\(\alpha_2=(1,1,0,1)'\)，\(\alpha_3=(3,1,1,2)'\)，求一齐次线性方程组以\(\alpha_1,\alpha_2,\alpha_3\)为解空间。
+
+\item[第 5 题] （15 分）五、（15分）已知\(A\)为\(m\times n\)的矩阵，\(B\)为\(k\times n\)的矩阵，证明：\(A\)与\(B\)行向量等价当且仅当方程组\(AX=0\)与\(BX=0\)同解。
+
+\item[第 6 题] （15 分）六、（15分）已知矩阵\(A=\begin{pmatrix}4&2&2\\2&4&2\\2&2&4\end{pmatrix}\)。1. 证明：\(A\)为正定矩阵；2. 证明：存在正定矩阵\(B\)，使得\(A=B^2\)；3. 求矩阵\(B\)。
+
+\item[第 7 题] （20 分）七、（20分）已知\(A,B,C,D\)均为\(n\)阶方阵。请解答如下问题：1. \(\begin{vmatrix}A&B\\C&D\end{vmatrix}=|AD-CB|\)是否成立，为什么？2. 若上述等式不成立，那满足什么条件等式成立，并证明结论。
+
+\item[第 8 题] （20 分）八、（20分）解答如下问题：1. 写出正交矩阵的定义。2. 已知\(A\)是特征值全为实数的\(n\)阶实矩阵。(1) 证明：存在正交矩阵\(T\)，使得\(T^{-1}AT\)为上三角矩阵。(2) 若\(A\)为正交矩阵，则\(A\)为对称矩阵。
+
+\item[第 9 题] （20 分）九、（20分）已知\(A\)是线性空间\(V\)上的线性变换\(\sigma\)在某一组基下的矩阵，证明：\(\operatorname{rank}(A)=\operatorname{rank}(A^2)\)当且仅当\(V=\operatorname{Ker}(\sigma)\oplus\operatorname{Im}(\sigma)\)，其中\(\operatorname{rank}(A)\)为\(A\)的秩。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 模\(x^2+x+1\)有\(x^3\equiv1\)。由于\(2021\equiv2\)、\(1021\equiv1\)、\(21\equiv0\pmod 3\)，故原多项式模\(x^2+x+1\)的余式为\(x^2+x+1\equiv0\)，整除关系成立。
+
+\item[第 2 题] 记\(\mathbf 1=(1,\ldots,1)^T\)，\(x=(x_1,\ldots,x_n)^T\)，则矩阵为\(-mI+\mathbf 1x^T\)。按列的多重线性展开，取两列或更多列自\(\mathbf 1x^T\)的项均为零。因此行列式为\[(-m)^n+(-m)^{n-1}\sum_{i=1}^n x_i=(-m)^{n-1}\left(\sum_{i=1}^n x_i-m\right).\]
+
+\item[第 3 题] 计算得\(A^2=\begin{pmatrix}1&0&0\\2&1&0\\2&0&1\end{pmatrix}\)，且\(A^3=A^2+A-I\)。因此\(A(A^2-I)=A^2-I\)，对\(n\ge3\)，\(A^n-A^{n-2}=A^{n-3}(A^3-A)=A^2-I\)。反复使用此关系，得\[A^{2021}=A+1010(A^2-I)=\begin{pmatrix}1&0&0\\2021&0&1\\2021&1&0\end{pmatrix}.\]
+
+\item[第 4 题] 理解题意为所求解空间由三个向量张成。由于\(\alpha_3=\alpha_1+2\alpha_2\)，任意解可写成\(s\alpha_1+t\alpha_2=(s+t,-s+t,s,t)'\)。因此所求方程组可取\[\begin{cases}x_1-x_3-x_4=0,\\x_2+x_3-x_4=0.\end{cases}\]反过来，该方程组的任意解均为\(x_3\alpha_1+x_4\alpha_2\)。
+
+\item[第 5 题] 两个矩阵的行向量组等价，当且仅当它们的行空间相同。齐次方程组的解空间是相应行空间的湮灭子；在有限维空间中，取两次湮灭子恢复原子空间。因此两个行空间相同，当且仅当\(\ker A=\ker B\)，即两个方程组同解。
+
+\item[第 6 题] 令\(J\)为三阶全1矩阵，则\(A=2I+2J\)。对任意非零\(x\in\mathbb R^3\)，\(x^TAx=2x^Tx+2(x_1+x_2+x_3)^2>0\)，故\(A\)正定。取\[B=\sqrt2 I+\frac{\sqrt2}{3}J=\frac{\sqrt2}{3}\begin{pmatrix}4&1&1\\1&4&1\\1&1&4\end{pmatrix}.\]由\(J^2=3J\)可得\(B^2=A\)；\(B\)的特征值为\(\sqrt2,\sqrt2,2\sqrt2\)，故\(B\)正定。这也是\(A\)唯一的正定平方根。
+
+\item[第 7 题] 1. 一般不成立。取\(A=\begin{pmatrix}1&0\\0&0\end{pmatrix}\)、\(B=I\)、\(C=\begin{pmatrix}0&1\\0&0\end{pmatrix}\)、\(D=\begin{pmatrix}0&0\\1&0\end{pmatrix}\)。交换两组分块列并消元，左边为\(\det(C-DA)=1\)，而右边为\(\det(-C)=0\)。
+
+2. 一个充分条件是\(AC=CA\)。当\(A\)可逆时，分块消元得\[\det\begin{pmatrix}A&B\\C&D\end{pmatrix}=\det(A)\det(D-CA^{-1}B)=\det(AD-ACA^{-1}B)=\det(AD-CB).\]若\(A\)不可逆，令\(A_t=A+tI\)，则\(A_tC=CA_t\)，且在充分接近0的非零\(t\)中可取\(A_t\)可逆。对\(A_t\)应用上述等式，再令\(t\to0\)，由行列式的连续性得到结论。此条件是充分条件，不是必要条件。
+
+\item[第 8 题] 1. 实方阵\(T\)称为正交矩阵，若\(T^TT=I\)，等价于\(T^{-1}=T^T\)。
+
+2. (1) 对阶数归纳。取\(A\)的单位实特征向量并扩充为标准正交基，得到正交相似的分块矩阵\(\begin{pmatrix}\lambda&r^T\\0&A_1\end{pmatrix}\)。由特征多项式分解，\(A_1\)的特征值也全为实数；对\(A_1\)归纳即可得到所需上三角矩阵。
+
+(2) 正交矩阵为实矩阵，故可应用第(1)问。令\(U=T^TAT\)，则\(U\)既上三角又正交。实上三角正交矩阵必为对角矩阵，故\(U\)对称，从而\(A=TUT^T\)对称。
+
+\item[第 9 题] 由题中矩阵表示，按有限维空间处理。若\(\operatorname{rank}(A)=\operatorname{rank}(A^2)\)，由秩零度定理及\(\ker\sigma\subseteq\ker\sigma^2\)，得\(\ker\sigma=\ker\sigma^2\)。若\(v\in\ker\sigma\cap\operatorname{Im}\sigma\)，写成\(v=\sigma u\)，则\(\sigma^2u=0\)，故\(u\in\ker\sigma\)，从而\(v=0\)。又\(\dim\ker\sigma+\dim\operatorname{Im}\sigma=\dim V\)，故所给直和分解成立。
+反之，若该直和分解成立，则\(\sigma\)在\(\operatorname{Im}\sigma\)上的限制是到自身的单射。有限维下它也是满射，所以\(\operatorname{Im}\sigma^2=\operatorname{Im}\sigma\)，两者的秩相等。
+\end{description}
+\end{document}

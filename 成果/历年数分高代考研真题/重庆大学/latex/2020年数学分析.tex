@@ -1,0 +1,120 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 重庆大学 2020 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题。
+
+（1）求数列极限：\(\displaystyle \lim_{n\to\infty}\left(\frac{\cos(\pi/n)}{n+\frac12}+\frac{\cos(\pi/n)}{n+\frac1{2^2}}+\cdots+\frac{\cos(\pi/n)}{n+\frac1{2^n}}\right)\)。
+
+（2）求函数极限：\(\displaystyle \lim_{x\to0}\frac{(\sin x-\sin(\sin x))\tan x}{e^{x^4}-1}\)。
+
+（3）求数列极限：\(\displaystyle \lim_{n\to\infty}\tan^n\left(\frac\pi4+\frac1n\right)\)。
+
+\item[第 2 题] 二、设 \(x_1\in(0,1)\)，且 \(x_{n+1}=\arctan x_n\)。
+
+（1）证明：\(\{x_n\}\) 极限存在，并求其极限。
+
+（2）求 \(\displaystyle \lim_{n\to\infty}\left(\frac{x_n}{x_{n+1}}\right)^{\frac1{x_n^2+1}}\)。
+
+\item[第 3 题] 三、判断函数
+\[
+f(x)=\begin{cases}\sin(\pi x),&x\text{ 为有理数},\\0,&x\text{ 为无理数}\end{cases}
+\]
+的不连续点及其间断点类型。
+
+\item[第 4 题] 四、设正项级数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 收敛于 \(S\)，求：
+（1）\(\displaystyle \lim_{n\to\infty}\frac{na_1+(n-1)a_2+\cdots+a_n}{n}\)。
+（2）\(\displaystyle \lim_{n\to\infty}\frac{a_1+2a_2+\cdots+na_n}{n}\)。
+
+\item[第 5 题] 五、设 \(f(x)\) 是 \([0,+\infty)\) 上的单调递减函数，且反常积分 \(\displaystyle\int_0^{+\infty}f(x)\,dx\) 收敛，证明：\(\displaystyle\lim_{x\to+\infty}xf(x)=0\)。
+
+\item[第 6 题] 六、设 \(\{f_n(x)\}\) 中每一项 \(f_n(x)\) 都是 \([a,b]\) 上的单调函数。证明：若每一项 \(f_n(x)\) 的单调性相同，且 \(\displaystyle\sum_{n=1}^{\infty}f_n(a)\) 与 \(\displaystyle\sum_{n=1}^{\infty}f_n(b)\) 收敛，则 \(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛。
+
+\item[第 7 题] 七、求级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\left[1+\frac1{n(n+2)}\right]x^n\) 的收敛区间与和函数 \(f(x)\)。
+
+\item[第 8 题] 八、求第二型曲面积分 \(\displaystyle\iint_S z\,dx\,dy\)。其中 \(S\) 是 \(x^2+y^2+z^2=1\) 球面的外侧。
+
+\item[第 9 题] 九、求第一型曲线积分 \(\displaystyle\int_L x^2\,dS\)。其中 \(L\) 是 \(x^2+y^2+z^2=a^2\) 与 \(x+y+z=0\) 的交线。
+
+\item[第 10 题] 十、设 \(f(x)\) 是 \([0,1]\) 上的上半连续函数，即对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，当 \(x\in[0,1]\)、\(|x-x_0|<\delta\) 时，有 \(f(x)<f(x_0)+\varepsilon\)。证明：函数 \(f(x)\) 在 \([0,1]\) 上有上界，且能取到最大值。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）对每个 \(k=1,\ldots,n\)，有 \(n<n+2^{-k}\le n+\tfrac12\)，故
+\[
+\frac{n}{n+1/2}\le \sum_{k=1}^n\frac1{n+2^{-k}}\le 1.
+\]
+两端均趋于 1，且 \(\cos(\pi/n)\to1\)，所以极限为 \(1\)。
+
+
+（2）当 \(x\to0\) 时，\(\sin x-\sin(\sin x)\sim x^3/6\)，\(\tan x\sim x\)，且 \(e^{x^4}-1\sim x^4\)，故极限为 \(\tfrac16\)。
+
+
+（3）令 \(h=1/n\)。由 \(\log\tan(\pi/4+h)=2h+O(h^2)\)，得
+\[
+ n\log\tan\left(\frac\pi4+\frac1n\right)\longrightarrow 2,
+\]
+故原极限为 \(e^2\)。
+
+\item[第 2 题] （1）若 \(x_n>0\)，则 \(0<\arctan x_n<x_n\)。因此 \(\{x_n\}\) 正且递减，极限存在。设极限为 \(l\ge0\)，由递推式和连续性得 \(l=\arctan l\)，这只有 \(l=0\) 成立。因此 \(x_n\to0\)。
+
+
+（2）当 \(x\to0\) 时，\(\arctan x=x-x^3/3+O(x^5)\)，所以 \(x/\arctan x\to1\)。又 \(x_n\to0\)，故底数趋于 1、指数趋于 1，所求极限为 \(1\)。
+
+\item[第 3 题] 在任意 \(x_0\) 处，沿无理数趋近时函数值恒为 0；沿有理数趋近时函数值趋于 \(\sin(\pi x_0)\)。若 \(x_0\in\mathbb Z\)，两者均为 0，且由 \(\sin(\pi x)\) 的连续性可知 \(f\) 在 \(x_0\) 连续。若 \(x_0\notin\mathbb Z\)，则 \(\sin(\pi x_0)\ne0\)，两类趋近所得极限不同，故函数不连续。此时任一侧的极限均不存在，属于第二类间断点。因此不连续点为 \(\mathbb R\setminus\mathbb Z\)，且均为第二类间断点。
+
+\item[第 4 题] （1）将式子写成 \(\sum_{k=1}^n(1-(k-1)/n)a_k\)。对每个固定的 \(k\)，系数趋于 1，且系数在 \([0,1]\) 内。由于 \(\sum a_k\) 收敛，先固定有限项取极限，再用级数尾和控制余项，得到极限为 \(\sum_{k=1}^{\infty}a_k=S\)。
+
+
+（2）式子为 \(\sum_{k=1}^n(k/n)a_k\)。对固定的 \(k\)，系数趋于 0，且 \(0\le k/n\le1\)。同样由 \(\sum a_k\) 收敛并控制尾项，极限为 \(0\)。
+
+\item[第 5 题] 递减性保证 \(f(x)\ge0\)：若某处函数值为负，则其后函数值不大于某个负常数，积分不可能有限。对 \(x>0\)，由递减性，\(f(t)\ge f(x)\)（\(x/2\le t\le x\)），所以
+\[
+0\le xf(x)\le 2\int_{x/2}^{x}f(t)\,dt\le 2\int_{x/2}^{+\infty}f(t)\,dt\longrightarrow0.
+\]
+因此 \(\lim_{x\to+\infty}xf(x)=0\)。
+
+\item[第 6 题] 任取有限尾和 \(T_{m,n}(x)=\sum_{k=m}^n f_k(x)\)。若各项均递增，则
+\[
+T_{m,n}(a)\le T_{m,n}(x)\le T_{m,n}(b),\qquad x\in[a,b];
+\]
+若各项均递减，则不等号方向相反。两个端点级数均收敛，故对充分大的 \(m\)，任意 \(n\ge m\)，端点上的尾和绝对值都可任意小。由上述夹逼，对所有 \(x\in[a,b]\)，\(|T_{m,n}(x)|\) 也一致地任意小。因此函数项级数满足一致柯西准则，在 \([a,b]\) 上一致收敛。
+
+\item[第 7 题] 系数趋于 \((-1)^{n-1}\) 的模长 1，故收敛半径为 1。\(x=1\) 时通项不趋于 0；\(x=-1\) 时通项也不趋于 0。因此收敛区间为 \((-1,1)\)。
+
+对 \(|x|<1\)，利用 \(1/[n(n+2)]=\tfrac12(1/n-1/(n+2))\)，有
+\[
+\begin{aligned}
+f(x)&=\sum_{n=1}^{\infty}(-1)^{n-1}x^n+\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n(n+2)}\\
+&=\frac{x}{1+x}+\frac12\left[\ln(1+x)-\frac{\ln(1+x)-x+x^2/2}{x^2}\right],\qquad 0<|x|<1.
+\end{aligned}
+\]
+在 \(x=0\) 处，级数和为 \(f(0)=0\)。
+
+\item[第 8 题] 外侧定向下，\(dx\,dy=n_z\,dS\)，而单位球面的外法向量满足 \(n_z=z\)。因此
+\[
+\iint_S z\,dx\,dy=\iint_S z^2\,dS=\frac13\iint_S(x^2+y^2+z^2)\,dS=\frac13\cdot4\pi=\frac{4\pi}{3}.
+\]
+
+\item[第 9 题] 交线是平面内半径 \(r=|a|\) 的圆。设其圆周参数为 \(r(u\cos t+v\sin t)\)，其中 \(u,v\) 是该平面内一组正交单位向量。向量 \(e_x=(1,0,0)\) 在此平面上的投影平方为 \(1-(1/\sqrt3)^2=2/3\)，故沿圆周的 \(x^2\) 平均值为 \(r^2(2/3)/2=r^2/3\)。圆周长为 \(2\pi r\)，于是
+\[
+\int_Lx^2\,dS=\frac{r^2}{3}\cdot2\pi r=\frac{2\pi|a|^3}{3}.
+\]
+若按通常约定取 \(a>0\)，结果为 \(2\pi a^3/3\)。
+
+\item[第 10 题] 对每个 \(x_0\in[0,1]\)，取 \(\varepsilon=1\)。存在其邻域使该邻域内 \(f(x)<f(x_0)+1\)。这些邻域覆盖紧集 \([0,1]\)，取有限子覆盖，即得 \(f\) 在 \([0,1]\) 上有上界。令 \(M=\sup_{[0,1]}f\)，取 \(x_n\) 使 \(f(x_n)\to M\)。由紧性，可取子列 \(x_{n_k}\to x_*\in[0,1]\)。上半连续性给出 \(\limsup_{k\to\infty}f(x_{n_k})\le f(x_*)\)，故 \(M\le f(x_*)\)。结合 \(f(x_*)\le M\)，得 \(f(x_*)=M\)，即函数在该区间能取到最大值。
+\end{description}
+\end{document}
