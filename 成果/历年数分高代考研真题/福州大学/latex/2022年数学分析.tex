@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 福州大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）计算下列各题。
+
+1. \(\displaystyle \lim_{x\to+\infty}\left(\frac{2}{\pi}\arctan x\right)^x\)。
+
+2. \(\displaystyle \int\frac{1}{2+\cos x}\,dx\)。
+
+\item[第 2 题] （20 分）二、（20分）设函数 \(f(x)\) 在 \([a,b]\) 上连续，且 \(f(x)\geq 0\)，证明：\[\lim_{p\to+\infty}\left(\int_a^b(f(x))^p\,dx\right)^{1/p}=\max_{x\in[a,b]}f(x).\]
+
+\item[第 3 题] （15 分）三、（15分）讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{\ln n}{n^p}\) 的敛散性。
+
+\item[第 4 题] （15 分）四、（15分）把 \(f(x)=\cos ax\)（这里 \(a\) 不是整数）在 \([-\pi,\pi]\) 上展开为 Fourier 级数。
+
+\item[第 5 题] （20 分）五、（20分）抛物面 \(z=x^2+y^2\) 被平面 \(x+y+z=1\) 截成一个椭圆，求原点到这个椭圆的最大距离与最小距离。
+
+\item[第 6 题] （20 分）六、（20分）计算第二类曲面积分 \(\displaystyle\iint_{\Sigma}x^3\,dy\,dz+y^3\,dz\,dx+z^3\,dx\,dy\)。其中 \(\Sigma\) 为单位球外表面。
+
+\item[第 7 题] （20 分）七、（20分）计算第二型曲线积分 \(\displaystyle\oint_L\frac{x\,dy-y\,dx}{3x^2+4y^2}\)。其中 \(L\) 是椭圆 \(2x^2+3y^2=1\)，方向沿逆时针方向。
+
+\item[第 8 题] （20 分）八、（20分）证明：Riemann 函数 \(\zeta(x)=\displaystyle\sum_{n=1}^{\infty}\frac1{n^x}\) 在 \((1,+\infty)\) 内连续，且具有一阶连续导数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 当 \(x\to+\infty\) 时，\(\arctan x=\frac{\pi}{2}-\frac1x+O(x^{-3})\)，故 \(\frac{2}{\pi}\arctan x=1-\frac{2}{\pi x}+O(x^{-3})\)。于是 \(x\ln\bigl(\frac{2}{\pi}\arctan x\bigr)\to-\frac2\pi\)，所求极限为 \(e^{-2/\pi}\)。
+
+
+2. 令 \(t=\tan\frac{x}{2}\)，则 \(\cos x=\frac{1-t^2}{1+t^2}\)、\(dx=\frac{2\,dt}{1+t^2}\)，从而
+\[\int\frac{dx}{2+\cos x}=\int\frac{2\,dt}{3+t^2}=\frac{2}{\sqrt3}\arctan\left(\frac{t}{\sqrt3}\right)+C=\frac{2}{\sqrt3}\arctan\left(\frac{\tan(x/2)}{\sqrt3}\right)+C.\]
+该表达式在每个不含奇数倍 \(\pi\) 的区间上成立；在区间间调整积分常数即可得到全实轴上的原函数。
+
+\item[第 2 题] 设 \(M=\max_{x\in[a,b]}f(x)\)，并按通常约定取 \(a<b\)。若 \(M=0\)，结论显然。若 \(M>0\)，则
+\[\left(\int_a^b f(x)^p\,dx\right)^{1/p}\leq M(b-a)^{1/p},\]
+故左侧极限上限不超过 \(M\)。取 \(x_0\in[a,b]\) 使 \(f(x_0)=M\)。对任意 \(0<\varepsilon<M\)，由连续性，存在正测度的区间部分 \(E\subseteq[a,b]\)，使得在 \(E\) 上 \(f(x)>M-\varepsilon\)。因此
+\[\left(\int_a^b f(x)^p\,dx\right)^{1/p}\geq (M-\varepsilon)|E|^{1/p},\]
+从而左侧极限下限至少为 \(M-\varepsilon\)。令 \(\varepsilon\to0^+\)，得所证。
+
+\item[第 3 题] 当 \(p>0\) 时，函数 \(\frac{\ln x}{x^p}\) 最终单调递减至0，可用积分判别法。其积分 \(\int_2^{\infty}\frac{\ln x}{x^p}\,dx\) 当且仅当 \(p>1\) 收敛（\(p>1\) 时可分部积分得到有限值）。因此级数在 \(p>1\) 时收敛，在 \(0<p\leq1\) 时发散。若 \(p\leq0\)，级数通项 \(\frac{\ln n}{n^p}\) 不趋于0，故发散。综上，级数当且仅当 \(p>1\) 收敛。
+
+\item[第 4 题] 记 Fourier 展开为 \(\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx)\)。由偶性，\(b_n=0\)，且
+\[\frac{a_0}{2}=\frac{1}{\pi}\int_0^{\pi}\cos(ax)\,dx=\frac{\sin(\pi a)}{\pi a}.\]
+对 \(n\geq1\)，利用积化和差公式可得
+\[a_n=\frac1\pi\int_{-\pi}^{\pi}\cos(ax)\cos(nx)\,dx=\frac{2a(-1)^n\sin(\pi a)}{\pi(a^2-n^2)}.\]
+故
+\[\cos(ax)=\frac{\sin(\pi a)}{\pi a}+\frac{2a\sin(\pi a)}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n\cos(nx)}{a^2-n^2},\qquad -\pi\leq x\leq\pi.\]
+由于 \(a\notin\mathbb Z\)，系数均有定义且为 \(O(n^{-2})\)，级数绝对且一致收敛；端点处的周期延拓取值也与原函数端点值一致。
+
+\item[第 5 题] 令 \(s=x^2+y^2\)，则椭圆上的点满足 \(z=s\)，而平面方程给出 \(x+y+s=1\)。在 \(xy\) 平面上的投影满足
+\[x^2+y^2+x+y=1\quad\Longleftrightarrow\quad\left(x+\frac12\right)^2+\left(y+\frac12\right)^2=\frac32.\]
+这是圆心到原点距离为 \(d=1/\sqrt2\)、半径为 \(R=\sqrt{3/2}\) 的圆，且原点在圆内。因此圆上点到原点的最小、最大距离分别为 \(R-d\)、\(R+d\)，相应的 \(s=x^2+y^2\) 的最小、最大值为 \(2-\sqrt3\)、\(2+\sqrt3\)。空间距离的平方为
+\[x^2+y^2+z^2=s+s^2,\]
+它随 \(s\geq0\) 严格递增。故最小距离为 \(\sqrt{9-5\sqrt3}\)，最大距离为 \(\sqrt{9+5\sqrt3}\)。
+
+\item[第 6 题] 取向量场 \(\mathbf F=(x^3,y^3,z^3)\)，按球外表面的外侧取向，所求积分为其通量。由 Gauss 公式，
+\[\iint_{\Sigma}x^3\,dy\,dz+y^3\,dz\,dx+z^3\,dx\,dy=\iiint_{x^2+y^2+z^2\leq1}\nabla\cdot\mathbf F\,dV=\iiint_{r\leq1}3r^2\,dV.\]
+用球坐标计算得
+\[3\int_0^1 r^2\cdot4\pi r^2\,dr=\frac{12\pi}{5}.\]
+
+\item[第 7 题] 取逆时针参数方程 \(x=\frac1{\sqrt2}\cos t\)、\(y=\frac1{\sqrt3}\sin t\)，\(0\leq t\leq2\pi\)。则 \(x\,dy-y\,dx=\frac1{\sqrt6}\,dt\)，且 \(3x^2+4y^2=\frac32\cos^2t+\frac43\sin^2t\)。因此
+\[\oint_L\frac{x\,dy-y\,dx}{3x^2+4y^2}=\frac1{\sqrt6}\int_0^{2\pi}\frac{dt}{\frac32\cos^2t+\frac43\sin^2t}=\frac1{\sqrt6}\frac{2\pi}{\sqrt{(3/2)(4/3)}}=\frac{\pi}{\sqrt3}.\]
+
+\item[第 8 题] 任取紧区间 \([1+\delta,A]\subset(1,+\infty)\)，其中 \(\delta>0\)。对其中的 \(x\)，有 \(n^{-x}\leq n^{-1-\delta}\)，故定义级数一致收敛。逐项求导所得级数为
+\[\sum_{n=1}^{\infty}-\frac{\ln n}{n^x}.\]
+在该区间上，其各项绝对值不超过 \(\frac{\ln n}{n^{1+\delta}}\)，而 \(\sum_{n=1}^{\infty}\frac{\ln n}{n^{1+\delta}}\) 收敛，故导数级数也一致收敛。由一致收敛级数逐项求导定理，\(\zeta\) 在该区间上连续可导，且
+\[\zeta'(x)=-\sum_{n=1}^{\infty}\frac{\ln n}{n^x}.\]
+导数级数在每个这样的紧区间上一致收敛，故 \(\zeta'\) 连续。由于任意 \(x>1\) 均包含于某个此类紧区间中，结论成立。
+\end{description}
+\end{document}

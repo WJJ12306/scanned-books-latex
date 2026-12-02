@@ -1,0 +1,72 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京航空航天大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题。（1）求极限 \(\displaystyle \lim_{x\to0}\frac{\sqrt{1+2x}-e^x+x^2}{\arcsin x-\sin x}\)。（2）求积分 \(\displaystyle \int_0^{\pi/2}\frac{1}{1+\tan^{2023}x}\,dx\)。
+
+\item[第 2 题] 二、对任意的正数 \(a\)，证明 \(f(x)=\sin x^2\) 在 \([0,a]\) 上一致连续，但在 \(\mathbb R\) 上非一致连续。
+
+\item[第 3 题] 三、设 \(f(x),g(x),h(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上可导，证明存在 \(\xi\in(a,b)\)，使得 \(\begin{vmatrix}f(a)&g(a)&h(a)\\f(b)&g(b)&h(b)\\f'(\xi)&g'(\xi)&h'(\xi)\end{vmatrix}=0\)。并由此推出柯西中值定理。
+
+\item[第 4 题] 四、设 \(f(x)\) 在任意有限区间上可积，且 \(\displaystyle\lim_{x\to+\infty}f(x)=l\)，证明 \(\displaystyle\lim_{x\to+\infty}\frac1x\int_0^x f(t)\,dt=l\)。
+
+\item[第 5 题] 五、证明 \(\displaystyle\int_0^{\pi/2}\frac{\sin x}{1+x^2}\,dx<\int_0^{\pi/2}\frac{\cos x}{1+x^2}\,dx\)。
+
+\item[第 6 题] 六、判断 \(\displaystyle\int_0^{+\infty}\frac{\sqrt{x}\cos x}{x+100}\,dx\) 绝对收敛还是条件收敛。
+
+\item[第 7 题] 七、设 \(a_1=1,a_2=2,a_{n+1}=3a_n-a_{n-1}\ (n=2,3,\cdots)\)，记 \(x_n=\frac1{a_n}\)，证明 \(\{x_n\}\) 收敛，并求 \(\displaystyle\lim_{n\to+\infty}x_n\)，判断级数 \(\displaystyle\sum_{n=1}^{\infty}x_n\) 的敛散性。
+
+\item[第 8 题] 八、将 \(f(x)=1-x^2\ (0\le x\le\pi)\) 展开成余弦级数，并求 \(\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac1{n^2}\)。
+
+\item[第 9 题] 九、设方程组 \(\begin{cases}x+y^2=u,\\y+z^2=v,\\z+x^2=w.\end{cases}\) 在满足 \(1+8xyz\ne0\) 的解点附近确定了 \(x,y,z\) 为 \(u,v,w\) 的函数，求 \(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u},\frac{\partial^2x}{\partial u^2}\)。
+
+\item[第 10 题] 十、计算曲面积分 \(\displaystyle\iint_S\left(\frac{x^3}{a^2}+yz\right)\,dy\,dz+\left(\frac{y^3}{b^2}+z^2x^2\right)\,dz\,dx+\left(\frac{z^3}{c^2}+x^3y^3\right)\,dx\,dy\)，其中 \(S\) 为 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\ (x\ge0)\)，取后侧，\(a,b,c>0\)。
+
+\item[第 11 题] 十一、求重积分 \(\displaystyle\iiint_\Omega\sqrt{1-\frac{x^2}{a^2}-\frac{y^2}{b^2}-\frac{z^2}{c^2}}\,dx\,dy\,dz\)，其中 \(\Omega=\{(x,y,z)\mid\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1\}\)，\(a,b,c>0\)。
+
+\item[第 12 题] 十二、求均匀曲线 \(x^2+y^2+z^2=a^2,\ xyz=0\)（\(a>0\)） 的重心。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）在 \(x=0\) 附近，\(\sqrt{1+2x}=1+x-\frac{x^2}{2}+\frac{x^3}{2}+O(x^4)\)，\(e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+O(x^4)\)，故分子为 \(\frac{x^3}{3}+O(x^4)\)。又 \(\arcsin x-\sin x=\frac{x^3}{3}+O(x^5)\)，极限为 \(1\)。（2）令 \(I\) 为所求积分。作代换 \(x\mapsto\frac\pi2-x\)，有 \(I=\int_0^{\pi/2}\frac{\tan^{2023}x}{1+\tan^{2023}x}\,dx\)。两式相加得 \(2I=\frac\pi2\)，所以 \(I=\frac\pi4\)。
+
+\item[第 2 题] 在紧区间 \([0,a]\) 上，\(f\) 连续，故由紧区间上的连续函数一致连续定理，\(f\) 一致连续。令 \(x_n=\sqrt{2\pi n+\frac\pi2}\)、\(y_n=\sqrt{2\pi n+\frac{3\pi}2}\)，则 \(|x_n-y_n|=\frac{\pi}{x_n+y_n}\to0\)，但 \(|f(x_n)-f(y_n)|=|1-(-1)|=2\)。因此 \(f\) 在 \(\mathbb R\) 上不一致连续。
+
+\item[第 3 题] 记 \(F(t)=(f(t),g(t),h(t))\)。若 \(F(a),F(b)\) 线性相关，则题中行列式对任意 \(\xi\in(a,b)\) 都为零。若二者线性无关，取非零向量 \(c=F(a)\times F(b)\)，令 \(\varphi(t)=c\cdot F(t)\)。则 \(\varphi(a)=\varphi(b)=0\)，由罗尔定理存在 \(\xi\in(a,b)\) 使 \(\varphi'(\xi)=c\cdot F'(\xi)=0\)，即题中行列式为零。令 \(h\equiv1\)，得到 \((f(b)-f(a))g'(\xi)-(g(b)-g(a))f'(\xi)=0\)，这就是柯西中值定理的行列式形式。
+
+\item[第 4 题] 写成 \(\frac1x\int_0^x f(t)\,dt-l=\frac1x\int_0^x(f(t)-l)\,dt\)。给定 \(\varepsilon>0\)，取 \(A>0\)，使得 \(t>A\) 时 \(|f(t)-l|<\varepsilon\)。当 \(x>A\)，有 \(\left|\frac1x\int_0^x(f(t)-l)\,dt\right|\le\frac1x\left|\int_0^A(f(t)-l)\,dt\right|+\varepsilon\frac{x-A}{x}\)。令 \(x\to+\infty\)，上式的上极限不超过 \(\varepsilon\)。由 \(\varepsilon\) 任意，所证极限成立。
+
+\item[第 5 题] 令 \(w(x)=\frac1{1+x^2}\)，它在 \([0,\frac\pi2]\) 上严格递减。两积分之差（右侧减左侧）为 \(\int_0^{\pi/2}(\cos x-\sin x)w(x)\,dx=\int_0^{\pi/4}(\cos x-\sin x)[w(x)-w(\frac\pi2-x)]\,dx\)。在 \([0,\frac\pi4)\) 上，两个方括号均为正，故该积分严格大于零，结论成立。
+
+\item[第 6 题] 令 \(g(x)=\frac{\sqrt{x}}{x+100}\)。它趋于零，且在 \(x>100\) 时递减；由狄利克雷判别法，\(\int_0^{+\infty}g(x)\cos x\,dx\) 收敛（原点附近也可积）。但当 \(x\ge100\) 时，\(g(x)\ge\frac1{2\sqrt{x}}\)，而 \(\int_{100}^{+\infty}\frac{|\cos x|}{\sqrt{x}}\,dx\) 发散：在每个长度为 \(\pi\) 的周期区间上，\(|\cos x|\) 的积分为 \(2\)，相应加权积分的量级不小于常数乘以区间序号的 \(-1/2\) 次方。因此原积分不绝对收敛，结论为条件收敛。
+
+\item[第 7 题] 特征方程 \(r^2-3r+1=0\) 的根为 \(\alpha=\frac{3+\sqrt5}{2}>1\)、\(\beta=\frac{3-\sqrt5}{2}\in(0,1)\)。由初值可得 \(a_n=\frac{(2-\beta)\alpha^{n-1}+ (\alpha-2)\beta^{n-1}}{\alpha-\beta}\)。两系数均为正，所以 \(a_n\to+\infty\)，从而 \(x_n\to0\)，数列收敛。又 \(a_n\ge\frac{2-\beta}{\alpha-\beta}\alpha^{n-1}\)，故 \(0<x_n\le\frac{\alpha-\beta}{2-\beta}\alpha^{-(n-1)}\)。由几何级数比较，\(\sum_{n=1}^{\infty}x_n\) 收敛。
+
+\item[第 8 题] 余弦级数的常数项为 \(\frac1\pi\int_0^\pi(1-x^2)\,dx=1-\frac{\pi^2}{3}\)。对 \(n\ge1\)，\(a_n=\frac2\pi\int_0^\pi(1-x^2)\cos(nx)\,dx=-\frac{4(-1)^n}{n^2}\)。因此 \(1-x^2=1-\frac{\pi^2}{3}-4\sum_{n=1}^{\infty}\frac{(-1)^n\cos(nx)}{n^2}\)。令 \(x=0\)，得 \(1=1-\frac{\pi^2}{3}-4\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2}\)，所以该级数之和为 \(-\frac{\pi^2}{12}\)。
+
+\item[第 9 题] 记 \(D=1+8xyz\)。关于 \((x,y,z)\) 的雅可比矩阵为 \(\begin{pmatrix}1&2y&0\\0&1&2z\\2x&0&1\end{pmatrix}\)，行列式为 \(D\)。在 \(D\ne0\) 的点，由隐函数定理，沿固定 \(v,w\) 对 \(u\) 求导，得到 \(x_u+2yy_u=1\)、\(y_u+2zz_u=0\)、\(z_u+2xx_u=0\)。解得 \(\frac{\partial x}{\partial u}=\frac1D\)、\(\frac{\partial y}{\partial u}=\frac{4xz}{D}\)、\(\frac{\partial z}{\partial u}=-\frac{2x}{D}\)。再对 \(x_u=D^{-1}\) 求导，\(D_u=8(x_u yz+xy_u z+xyz_u)=\frac{8(yz+4x^2z^2-2x^2y)}D\)，故 \(\frac{\partial^2x}{\partial u^2}=-\frac{8(yz+4x^2z^2-2x^2y)}{D^3}\)。
+
+\item[第 10 题] 令 \(\mathbf F=(\frac{x^3}{a^2}+yz,\frac{y^3}{b^2}+z^2x^2,\frac{z^3}{c^2}+x^3y^3)\)，则 \(\nabla\cdot\mathbf F=3(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2})\)。将半椭球面与平面 \(x=0\) 上的椭圆盘补成闭曲面。椭圆盘的外法向为 \((-1,0,0)\)，其通量为 \(-\iint yz\,dy\,dz=0\)。对半椭球体作代换 \((x,y,z)=(au,bv,cw)\)，由散度定理，半椭球面的外侧通量为
+\[
+3abc\iiint_{\substack{u^2+v^2+w^2\le 1\\u\ge 0}}(u^2+v^2+w^2)\,du\,dv\,dw=\frac{6\pi abc}{5}.
+\]
+由于 \(x\ge 0\)，半椭球面外法向的 \(x\) 分量为正；题目所取后侧的法向 \(x\) 分量为负，故为内侧，方向与外法向相反。因此所求积分为 \(-\frac{6\pi abc}{5}\)。
+
+\item[第 11 题] 作代换 \(x=au,y=bv,z=cw\)，积分化为 \(abc\iiint_{u^2+v^2+w^2\le1}\sqrt{1-u^2-v^2-w^2}\,du\,dv\,dw\)。用球坐标计算得 \(4\pi abc\int_0^1r^2\sqrt{1-r^2}\,dr\)。令 \(r=\sin t\)，径向积分为 \(\int_0^{\pi/2}\sin^2t\cos^2t\,dt=\frac\pi{16}\)，故所求为 \(\frac{\pi^2abc}{4}\)。
+
+\item[第 12 题] 该曲线是三个坐标平面与半径为 \(a\) 的球面的交圆之并。每个圆关于原点中心对称，故其线密度均匀时重心均为原点；交点是有限个点，对弧长积分没有影响。于是整个曲线的重心为 \((0,0,0)\)。
+\end{description}
+\end{document}

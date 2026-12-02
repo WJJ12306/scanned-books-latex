@@ -1,0 +1,58 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 原卷题号：一。已知有理系数多项式 \(f(x)=x^2+(k+4)x+4k+2\)，\(g(x)=x^2+(k+2)x+2k\)，求 \(k\) 的值，使得 \(f(x),g(x)\) 的最大公因式为一次多项式，并求此时的最大公因式 \((f(x),g(x))\)。
+
+\item[第 2 题] 原卷题号：二。计算下列 \(n\) 阶行列式（\(n\ge 3\)）：第一行为 \(x,a,a,\ldots,a\)；第2至第 \(n\) 行的第一项均为 \(b\)，右下角 \((n-1)\) 阶块的对角元均为 \(c\)、非对角元均为 \(d\)。
+
+\item[第 3 题] 原卷题号：三。设矩阵 \(A=\begin{pmatrix}2&0&0\\a&2&0\\b&c&-1\end{pmatrix}\)，证明 \(A\) 可对角化当且仅当 \(a=0\)。
+
+\item[第 4 题] 原卷题号：四。设 \(A_1,A_2,A_3,A_4\) 是3阶方阵，证明：存在不全为零的 \(x_1,x_2,x_3,x_4\)，使得 \(\left|x_1A_1+x_2A_2+x_3A_3+x_4A_4\right|=0\)。
+
+\item[第 5 题] 原卷题号：五。设 \(m,n\) 为正整数，且 \(m\le n\)，\(A\) 为 \(n\) 阶实对称矩阵。证明：\(A\) 正定当且仅当对任意的 \(n\times m\) 列满秩实矩阵 \(B\)，均有 \(B^TAB\) 正定。
+
+\item[第 6 题] 原卷题号：六。设 \(A,B,X\) 是复数域上的 \(n\) 阶方阵，且满足 \(XA=BX\)。证明：(1) 对任意的复系数多项式 \(f(x)\)，有 \(Xf(A)=f(B)X\)；(2) 若 \(A,B\) 没有相同的特征值，则 \(X=O\)。
+
+\item[第 7 题] 原卷题号：七。设 \(A=\begin{pmatrix}-1&2\cos\theta\\0&1\end{pmatrix}\)，\(B=\begin{pmatrix}1&0\\2\cos\theta&-1\end{pmatrix}\)。证明：(1) 当 \(\theta=0\) 时，不存在正整数 \(n\) 使得 \((AB)^n\) 为单位阵；(2) 对任意整数 \(m\ge2\)，当 \(\theta=\frac{\pi}{m}\) 时，使得 \((AB)^k\) 为单位阵的最小正整数 \(k\) 恰为 \(m\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 有 \(f(x)-g(x)=2(x+k+1)\)。若两多项式的最大公因式为一次式，则其公因式必须整除差式，故可能的首一一次公因式为 \(x+k+1\)。代入 \(g\)：\(g(-k-1)=k-1\)，所以两式有此公因式当且仅当 \(k=1\)。此时 \(f(x)=(x+2)(x+3)\)，\(g(x)=(x+2)(x+1)\)，故 \((f(x),g(x))=x+2\)。
+
+\item[第 2 题] 令 \(m=n-1\)，右下角块可写为 \((c-d)I_m+dJ_m\)，其中 \(J_m\) 为全1矩阵。其在全1向量方向上的特征值为 \(c+(m-1)d=c+(n-2)d\)，在其正交补上的特征值为 \(c-d\)，后者重数为 \(m-1=n-2\)。与首行、首列耦合的二维块为 \(\begin{pmatrix}x&a\sqrt{n-1}\\ b\sqrt{n-1}&c+(n-2)d\end{pmatrix}\)。因此行列式为 \[\boxed{(c-d)^{n-2}\bigl(x(c+(n-2)d)-(n-1)ab\bigr)}.\]
+
+\item[第 3 题] 特征多项式为 \((\lambda-2)^2(\lambda+1)\)。特征值 \(-1\) 的代数重数为1，且 \(A+I\) 的方程给出 \(x=y=0\)，故其特征子空间维数为1。对特征值2，\((A-2I)(x,y,z)^T=0\) 等价于 \(ax=0\) 及 \(bx+cy-3z=0\)。若 \(a=0\)，后一个方程给出一个独立约束，故特征子空间维数为2，矩阵可对角化。若 \(a\ne0\)，则 \(x=0\)，再由 \(cy-3z=0\) 得特征子空间维数为1，矩阵不可对角化。因此 \(A\) 可对角化当且仅当 \(a=0\)。
+
+\item[第 4 题] 在底域上任取非零三维列向量 \(v\)。四个列向量 \(A_1v,\ldots,A_4v\) 属于三维空间，故线性相关。于是存在不全为零的 \(x_1,\ldots,x_4\)，使
+\[
+(x_1A_1+x_2A_2+x_3A_3+x_4A_4)v=0.
+\]
+因为 \(v\ne0\)，括号内的矩阵不可逆，行列式为零。
+
+\item[第 5 题] 若 \(A\) 正定，任取列满秩 \(B\) 和非零向量 \(y\in\mathbb R^m\)，有 \(By\ne0\)，故 \(y^TB^TAB y=(By)^TA(By)>0\)，于是 \(B^TAB\) 正定。反之，假设对任意这样的 \(B\)，\(B^TAB\) 均正定。任取非零 \(x\in\mathbb R^n\)，将 \(x\) 补成一个列满秩矩阵 \(B\) 的第一列，则 \(x^TAx=e_1^TB^TABe_1>0\)，所以 \(A\) 正定。
+
+\item[第 6 题] (1) 由 \(XA=BX\) 归纳得 \(XA^j=B^jX\) 对每个整数 \(j\ge0\) 成立。将任意多项式写成 \(f(t)=\sum_j c_jt^j\)，逐项相加即得 \(Xf(A)=f(B)X\)。
+
+(2) 取 \(p(t)=\det(tI-A)\)。由 Cayley–Hamilton 定理，\(p(A)=O\)，故由(1)有 \(p(B)X=Xp(A)=O\)。因为 \(A,B\) 没有共同特征值，\(p\) 在 \(B\) 的每个特征值处都不为零，因而 \(p(B)\) 可逆。于是 \(X=O\)。
+
+\item[第 7 题] 令 \(T=AB=\begin{pmatrix}4\cos^2\theta-1&-2\cos\theta\\2\cos\theta&-1\end{pmatrix}\)，则 \(\det T=1\)，\(\operatorname{tr}T=2\cos 2\theta\)。
+
+(1) 当 \(\theta=0\) 时，\(T=I+N\)，其中 \(N=\begin{pmatrix}2&-2\\2&-2\end{pmatrix}\ne O\) 且 \(N^2=O\)。因此对任意正整数 \(n\)，\(T^n=I+nN\ne I\)。
+
+(2) 若 \(m\ge3\)，则 \(T\) 的特征值为 \(e^{2\pi i/m}\) 与 \(e^{-2\pi i/m}\)，二者不同；故 \(T\) 可对角化，且 \(T^m=I\)。若 \(T^k=I\)，则 \(e^{2\pi i k/m}=1\)，从而 \(m\mid k\)，所以最小的正整数为 \(m\)。当 \(m=2\) 时，\(T=-I\)，最小正整数同样为2。
+\end{description}
+\end{document}

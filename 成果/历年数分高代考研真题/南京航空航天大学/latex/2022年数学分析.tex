@@ -1,0 +1,72 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京航空航天大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求极限。（1）\(\displaystyle\lim_{x\to0}\frac{x^2-\sin^2x}{x^3(\sqrt{1+x}-\sqrt{1-x})}\)。（2）\(\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^n\sec^2\frac{i\pi}{4n}\)。
+
+\item[第 2 题] 二、解答如下问题：（1）写出数列 \(\{a_n\}\) 不收敛于 \(a\) 的定义；（2）证明数列 \(\{a_n\}\) 不收敛于 \(a\) 的充要条件是存在 \(\varepsilon_0>0\) 和子列 \(\{a_{n_k}\}\)，满足 \(|a_{n_k}-a|\ge\varepsilon_0\)。
+
+\item[第 3 题] 三、设 \(f(x)\) 在 \([a,b]\) 上可导，\(f\!\left(\frac{a+b}{2}\right)=0\)，且 \(|f'(x)|\le M\)。证明：\(\displaystyle\int_a^b f(x)\,dx\le\frac M4(b-a)^2\)。
+
+\item[第 4 题] 四、求曲线 \(y=\displaystyle\int_0^x\sqrt{\sin t}\,dt\;(0\le x\le\pi)\) 的全长。
+
+\item[第 5 题] 五、求 \(a,b\)，使得 \(\displaystyle\cot x=\frac{1+ax^2}{x+bx^3}+o(x^3)\;(x\to0)\)。
+
+\item[第 6 题] 六、讨论反常积分 \(\displaystyle\int_0^{+\infty}\frac{\sin^2x}{x^p}\,dx\) 的收敛性、绝对收敛性。
+
+\item[第 7 题] 七、解答如下问题：（1）设函数列 \(\{f_n(x)\}\) 在区间 D 上收敛于 \(f(x)\)，且存在数列 \(\{a_n\}\)，使得对任意的正整数 n 及 \(x\in D\)，有 \(|f_n(x)-f(x)|\le a_n\)，同时 \(\lim_{n\to\infty}a_n=0\)，证明：\(\{f_n(x)\}\) 在 D 上一致收敛于 \(f(x)\)。
+
+（2）缺失。
+
+\item[第 8 题] 八、（可能有误）设 \(f(x,y)=e^{-x}(ax^2+b-y)\)，当 \(a,b\) 满足什么条件时，\((-1,0)\) 是 \(f(x,y)\) 的极值点？是极大值点还是极小值点？
+
+\item[第 9 题] 九、设函数 \(\displaystyle f(x,y)=\begin{cases}y\sin\!\frac1{\sqrt{x^2+y^2}},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),\end{cases}\) 讨论 \(f(x,y)\) 在 \((0,0)\) 处的连续性、偏导数及方向导数的存在性。
+
+\item[第 10 题] 十、求累次积分 \(\displaystyle I=\int_{-1}^{1}dx\int_0^{\sqrt{1-x^2}}dy\int_1^{1+\sqrt{1-x^2-y^2}}\frac{1}{\sqrt{x^2+y^2+z^2}}\,dz\)。
+
+\item[第 11 题] 十一、求 \(a,b\) 的值，使得级数 \(\displaystyle\sum_{n=1}^{\infty}\ln\bigl[n(n+1)^a(n+2)^b\bigr]\) 收敛。
+
+\item[第 12 题] 十二、已知曲线积分 \(\displaystyle\int_L 2xy\,dx+Q(x,y)\,dy\) 与路径 L 无关，且对任意的 \(t\in\mathbb R\)，有 \(\displaystyle\int_{(0,0)}^{(1,t)}2xy\,dx+Q(x,y)\,dy=\int_{(0,0)}^{(t,1)}2xy\,dx+Q(x,y)\,dy\)。求 \(Q(x,y)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）当 x\(\to\)0 时，\(\sin^2x=x^2-\frac{x^4}{3}+O(x^6)\)，且 \(\sqrt{1+x}-\sqrt{1-x}=x+O(x^3)\)。故分子为 \(\frac{x^4}{3}+O(x^6)\)，分母为 \(x^4+O(x^6)\)，极限为 \(\boxed{\frac13}\)。（2）这是黎曼和，极限为 \(\displaystyle\int_0^1\sec^2\frac{\pi t}{4}\,dt=\frac4\pi\tan\frac\pi4=\boxed{\frac4\pi}\)。
+
+\item[第 2 题] （1）按数列收敛定义的否定，\(\{a_n\}\) 不收敛于 a，当且仅当存在 \(\varepsilon_0>0\)，使得对任意正整数 N，都存在 n>N 满足 \(|a_n-a|\ge\varepsilon_0\)。（2）若数列不收敛于 a，取上述 \(\varepsilon_0\)，递归选取严格递增的指标 \(n_k\)，使 \(|a_{n_k}-a|\ge\varepsilon_0\)，即得所需子列。反之，若存在这样的子列，则对每个 N 都有某个 \(n_k>N\) 且 \(|a_{n_k}-a|\ge\varepsilon_0\)，违反收敛于 a 的定义，故数列不收敛于 a。
+
+\item[第 3 题] 令 \(c=(a+b)/2\)。由中值定理，对每个 \(x\in[a,b]\)，有 \(|f(x)|=|f(x)-f(c)|\le M|x-c|\)。因此 \(\displaystyle\int_a^b f(x)\,dx\le\int_a^b|f(x)|\,dx\le M\int_a^b|x-c|\,dx=\frac M4(b-a)^2\)。
+
+\item[第 4 题] 由微积分基本定理，\(y'=\sqrt{\sin x}\)。曲线长为 \(\displaystyle L=\int_0^\pi\sqrt{1+(y')^2}\,dx=\int_0^\pi\sqrt{1+\sin x}\,dx\)。在此区间 \(\sqrt{1+\sin x}=\sin\frac x2+\cos\frac x2\)，故 \(\displaystyle L=[-2\cos\frac x2+2\sin\frac x2]_0^\pi=\boxed4\)。
+
+\item[第 5 题] 展开得 \(\displaystyle\cot x=\frac1x-\frac x3-\frac{x^3}{45}+O(x^5)\)，而 \(\displaystyle\frac{1+ax^2}{x+bx^3}=\frac1x+(a-b)x+(b^2-ab)x^3+O(x^5)\)。两式之差为 \(o(x^3)\) 要求 \(a-b=-\frac13\)、\(b^2-ab=-\frac1{45}\)。由第一式得 \(b-a=\frac13\)，于是 \(b/3=-1/45\)，故 \(\boxed{b=-\frac1{15},\ a=-\frac25}\)。
+
+\item[第 6 题] 在 0 附近，\(\sin^2x\sim x^2\)，被积函数与 \(x^{2-p}\) 同阶，故该端收敛当且仅当 \(p<3\)。在无穷远处，被积函数非负；在每个周期内均有长度固定的区间使 \(\sin^2x\ge\frac12\)，所以无穷远端收敛当且仅当 \(\int_1^{+\infty}x^{-p}\,dx\) 收敛，即 \(p>1\)。因此原积分当且仅当 \(\boxed{1<p<3}\) 收敛。由于被积函数非负，绝对收敛与收敛条件相同。
+
+\item[第 7 题] （1）任给 \(\varepsilon>0\)，由 \(a_n\to0\) 可取 \(N\)，当 \(n\ge N\) 时 \(a_n<\varepsilon\)。此时对所有 \(x\in D\)，均有 \(|f_n(x)-f(x)|\le a_n<\varepsilon\)，故 \(f_n\) 在 \(D\) 上一致收敛于 \(f\)。
+
+（2）缺失。
+
+\item[第 8 题] 不存在满足条件的 \(a,b\)。固定 \(x=-1\)，有 \(f(-1,y)=e(a+b-y)\)，它关于 y 是斜率为 \(-e\) 的非恒定线性函数。因此在 \((-1,0)\) 的任意邻域内，沿 y 方向取正、负的小增量都会使函数值分别增大、减小，故该点对任何 \(a,b\) 都不是极大值点或极小值点。
+
+\item[第 9 题] 由 \(|f(x,y)|\le |y|\le\sqrt{x^2+y^2}\)，得 \(f(x,y)\to0=f(0,0)\)，所以在原点连续。\(x\) 偏导数为 \(\displaystyle\lim_{h\to0}\frac{f(h,0)}h=0\)，存在；\(y\) 偏导数的差商为 \(\displaystyle\frac{f(0,h)}h=\sin\frac1{|h|}\)，极限不存在。对方向向量 \((u,v)\ne(0,0)\)，方向差商为 \(\displaystyle\frac{f(tu,tv)}t=v\sin\frac1{|t|\sqrt{u^2+v^2}}\)。当 \(v=0\) 时方向导数为 0；当 \(v\ne0\) 时振荡无极限。因此仅沿 x 轴方向的方向导数存在。
+
+\item[第 10 题] 积分区域为 \(y\ge0\)、\(x^2+y^2\le1\)、\(1\le z\le1+\sqrt{1-x^2-y^2}\)。改用球坐标 \((r,\varphi,\theta)\)，其中 \(0\le\theta\le\pi\)、\(0\le\varphi\le\pi/4\)，且 \(\sec\varphi\le r\le2\cos\varphi\)，可得 \(\displaystyle I=\pi\int_0^{\pi/4}\sin\varphi\int_{\sec\varphi}^{2\cos\varphi}r\,dr\,d\varphi=\frac\pi2\int_0^{\pi/4}(4\cos^2\varphi-\sec^2\varphi)\sin\varphi\,d\varphi=\frac{\pi(7-4\sqrt2)}6\)。
+
+\item[第 11 题] 通项展开为 \(\displaystyle\ln\bigl[n(n+1)^a(n+2)^b\bigr]=(1+a+b)\ln n+\frac{a+2b}{n}+O(n^{-2})\)。通项趋于 0 首先要求 \(1+a+b=0\)；在此条件下，若 \(a+2b\ne0\)，通项含非零的 \((a+2b)/n\)，级数发散。因此还须 \(a+2b=0\)，解得 \(\boxed{a=-2,\ b=1}\)。此时通项为 \(\displaystyle\ln\frac{n(n+2)}{(n+1)^2}=\ln\left(1-\frac1{(n+1)^2}\right)=O(n^{-2})\)，故级数收敛。
+
+\item[第 12 题] 由路径无关，存在势函数 F，使 \(F_x=2xy\)、\(F_y=Q\)。积分得 \(F(x,y)=x^2y+g(y)\)，故 \(Q(x,y)=x^2+g'(y)\)。题设等式等价于 \(F(1,t)=F(t,1)\)，即 \(t+g(t)=t^2+g(1)\)。对 t 求导得 \(1+g'(t)=2t\)，因此 \(\boxed{Q(x,y)=x^2+2y-1}\)。
+\end{description}
+\end{document}

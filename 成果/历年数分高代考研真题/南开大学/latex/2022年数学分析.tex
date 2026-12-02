@@ -1,0 +1,48 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）计算定积分：\(\displaystyle \int_0^{\pi/4}\frac{\sin x\cos x}{\sin^4x+\cos^4x-5}\,dx\)。
+
+\item[第 2 题] （20 分）二、（20分）已知区域 \(D=\{(x,y)\mid 0\le x\le\sqrt\pi,\ 0\le y\le\sqrt\pi\}\)，计算二重积分：\(\displaystyle \iint_D\sin(\max\{x^2,y^2\})\,dx\,dy\)。
+
+\item[第 3 题] （30 分）三、（30分）求级数 \(\displaystyle \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n+1)}\) 的和。
+
+\item[第 4 题] （30 分）四、（30分）设 \(f(x,y)=x^3-3x^2y-y^3+x^2-y\)。（1）证明：存在 \(\delta>0\) 和定义在 \((-\delta,\delta)\) 上的连续可微函数 \(y=y(x)\)，满足 \(y(0)=0\)，且 \(f(x,y(x))=0\)，\(\forall x\in(-\delta,\delta)\)。（2）证明：点 \(0\) 是（1）中 \(y(x)\) 的极小值点。
+
+\item[第 5 题] （20 分）五、（20分）已知函数 \(f(x)\) 在 \((-\infty,+\infty)\) 上可导且下凸，证明：对任意实数 \(x\)，有 \(f(x+f'(x))\ge f(x)\)。
+
+\item[第 6 题] （20 分）六、（20分）设 \(x_n=\displaystyle\sum_{k=0}^n\frac1{k!}\)，\(n=1,2,\ldots\)，求极限：\(\displaystyle\lim_{n\to\infty}\left(\frac{\ln x_n}{\sqrt[n]{e}+1}-n\right)\)。
+
+\item[第 7 题] （10 分）七、（10分）设函数 \(f(x),g(x)\) 都在 \([a,b]\) 上可积，证明：存在点 \(x_0\in[a,b]\)，使得 \(f(x),g(x)\) 都在点 \(x_0\) 处连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=\sin^2x\)，则 \(dt=2\sin x\cos x\,dx\)，且 \(\sin^4x+\cos^4x-5=2(t-2)(t+1)\)。因此原积分为\[\frac14\int_0^{1/2}\frac{dt}{(t-2)(t+1)}=\frac1{12}\left.\ln\left|\frac{t-2}{t+1}\right|\right|_0^{1/2}=-\frac{\ln2}{12}.\]
+
+\item[第 2 题] 将正方形沿 \(y=x\) 分成两部分，利用对称性，\[\iint_D\sin(\max\{x^2,y^2\})\,dx\,dy=2\int_0^{\sqrt\pi}\int_0^x\sin x^2\,dy\,dx=2\int_0^{\sqrt\pi}x\sin x^2\,dx=1-\cos\pi=2.\]
+
+\item[第 3 题] 由 \(\frac1{n(2n+1)}=\frac1n-\frac2{2n+1}\)，以及 \(\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}n=\ln2\)、\(\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{2n+1}=1-\frac\pi4\)，得\[\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n+1)}=\ln2-2\left(1-\frac\pi4\right)=\ln2-2+\frac\pi2.\]
+
+\item[第 4 题] （1）有 \(f(0,0)=0\)，且 \(f_y(x,y)=-3x^2-3y^2-1\)，故 \(f_y(0,0)=-1\ne0\)。由隐函数定理，存在 \(\delta>0\) 及定义在 \((-\delta,\delta)\) 上的连续可微函数 \(y=y(x)\)，满足 \(y(0)=0\) 且 \(f(x,y(x))=0\)。（2）由方程可得\[y(x)(1+y(x)^2)=x^2\bigl(1+x-3y(x)\bigr).\]由 \(y\) 在零点连续且 \(y(0)=0\)，缩小邻域后可令 \(1+x-3y(x)>0\)。于是对邻域内所有 \(x\ne0\)，右端严格为正，故 \(y(x)>0=y(0)\)。因此 \(0\) 是严格局部极小值点。
+
+\item[第 5 题] 可导凸函数满足切线不等式：对任意 \(u,v\in\mathbb R\)，\(f(v)\ge f(u)+f'(u)(v-u)\)。取 \(u=x\)、\(v=x+f'(x)\)，得\[f(x+f'(x))\ge f(x)+[f'(x)]^2\ge f(x).\]
+
+\item[第 6 题] 由指数级数，\(x_n\to e\)，所以 \(\ln x_n\to1\)；又 \(\sqrt[n]{e}\to1\)，故 \(\frac{\ln x_n}{\sqrt[n]{e}+1}\to\frac12\)。因此原式趋于 \(-\infty\)。
+
+\item[第 7 题] 由黎曼可积判别准则，\(f\) 和 \(g\) 的不连续点集分别为零测集。两者的并仍为零测集；若 \(a<b\)，它不可能覆盖正测度区间 \([a,b]\)，故可取 \(x_0\in[a,b]\) 同时不是两函数的不连续点。若 \(a=b\)，在单点区间上的连续性也成立。
+\end{description}
+\end{document}

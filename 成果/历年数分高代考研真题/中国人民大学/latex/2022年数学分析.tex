@@ -1,0 +1,64 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）已知 $f_n(x)=x+x^2+\cdots+x^n\ (n=2,3,\ldots)$，证明：1. $f_n(x)=1$ 在 $(\frac12,1)$ 内有唯一实根 $a_n$；2. $\{a_n\}_{n\ge2}$ 收敛，并求 $\lim_{n\to\infty}a_n$。
+
+\item[第 2 题] （15 分）二、（15分）已知函数 $f(x)$ 在 $[a,+\infty)$ 上一致连续，$g(x)$ 在 $[a,+\infty)$ 上连续，且 $\lim_{x\to+\infty}|f(x)-g(x)|=0$，证明：$g(x)$ 在 $[a,+\infty)$ 上一致连续。
+
+\item[第 3 题] （15 分）三、（15分）已知 $f(x)$ 在 $[a,b]$ 上二阶可导，且 $f'(a)=f'(b)=0$，证明：存在 $\xi\in(a,b)$，使得 $|f''(\xi)|\ge \frac{4}{(b-a)^2}|f(b)-f(a)|$。
+
+\item[第 4 题] （10 分）四、（10分）证明：$\int_0^1\frac{\cos x}{\sqrt{1-x^2}}\,dx>\int_0^1\frac{\sin x}{\sqrt{1-x^2}}\,dx$。
+
+\item[第 5 题] （15 分）五、（15分）求 $f(x,y)=(1+e^y)\cos x-ye^y$ 在 $xy$ 平面上的极值。
+
+\item[第 6 题] （15 分）六、（15分）已知平面上的函数 $f(x,y)$ 满足 $\frac{\partial f(x,y)}{\partial y}=2(y+1)$，且 $f(y,y)=(y+1)^2-(2-y)\ln y$，求 $f(x,y)=0$ 绕 $y=-1$ 所旋转形成的旋转体的体积。
+
+\item[第 7 题] （10 分）七、（10分）求 $\iiint_D ze^{-(x^2+y^2+z^2)}\,dx\,dy\,dz$。其中 $D$ 为锥面 $z=\sqrt{x^2+y^2}$ 与球面 $x^2+y^2+z^2=1$ 所围成的区域。
+
+\item[第 8 题] （15 分）八、（15分）已知 $\Sigma$ 为封闭光滑曲面，$n$ 为曲面 $\Sigma$ 的单位外法向量，$l$ 为任意固定的已知向量，$\cos(n,l)$ 为 $n$ 与 $l$ 的夹角余弦，证明：$\iint_\Sigma\cos(n,l)\,dS=0$。
+
+\item[第 9 题] （20 分）九、（20分）已知 $f(x)$ 是以 $2\pi$ 为周期的函数，在 $[0,2\pi]$ 上有 $f(x)=\frac14x(2\pi-x)$，求证：$\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6}$，$\sum_{n=1}^{\infty}\frac1{n^4}=\frac{\pi^4}{90}$。
+
+\item[第 10 题] （15 分）十、（15分）证明：函数项级数 $\sum_{n=1}^{\infty}\frac{x^n\cos nx}{1+x+x^2+\cdots+x^{2n-1}}$ 在 $[0,1]$ 上一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对 $x\in(\frac12,1)$，$f_n'(x)=\sum_{k=1}^n kx^{k-1}>0$，且 $f_n(\frac12)=1-2^{-n}<1<f_n(1)=n$，故根存在且唯一。又 $f_{n+1}(a_n)=1+a_n^{n+1}>1$，由严格单调性得 $a_{n+1}<a_n$。由等比求和，$2a_n-1=a_n^{n+1}$。因 $\frac12<a_n\le a_2<1$，有 $a_n^{n+1}\to0$，故 $a_n\to\frac12$。
+
+\item[第 2 题] 令 $h=g-f$。则 $h$ 连续且 $h(x)\to0$，所以 $h$ 在 $[a,+\infty)$ 上一致连续：给定 $\varepsilon>0$，取 $R$ 使得 $x\ge R$ 时 $|h(x)|<\varepsilon/3$；$h$ 在紧区间 $[a,R+1]$ 上一致连续。取相应的 $\delta<1$，若 $|x-y|<\delta$，则 $x,y\ge R$ 时 $|h(x)-h(y)|<2\varepsilon/3$；否则两点都在 $[a,R+1]$，由紧区间上的一致连续性可令差小于 $\varepsilon$。故 $h$ 一致连续。由于 $g=f+h$，$g$ 一致连续。
+
+\item[第 3 题] 令 $L=b-a$、$D=|f(b)-f(a)|$。若结论不成立，则对所有 $x\in(a,b)$，$|f''(x)|<4D/L^2=:C$。由中值定理及 $f'(a)=f'(b)=0$，对每个 $x\in(a,b)$ 有 $|f'(x)|<C\min(x-a,b-x)$。因此 $D=|\int_a^b f'(x)\,dx|<C\int_a^b\min(x-a,b-x)\,dx=CL^2/4=D$，矛盾。若 $D=0$，结论显然成立；故所求 $\xi$ 存在。
+
+\item[第 4 题] 令 $x=\sin t$，两积分之差为 $\int_0^{\pi/2}(\cos(\sin t)-\sin(\sin t))\,dt$。设 $H(z)=\cos z-\sin z$。对 $0\le z\le1$，由 $\cos z\ge1-z^2/2$、$\sin z\le z$，得 $H(z)\ge1-z-z^2/2$。将积分中的 $t$ 与 $\pi/2-t$ 配对，令 $u=\sin t,v=\cos t$，则 $H(u)+H(v)\ge 3/2-(u+v)\ge3/2-\sqrt2>0$。故两积分之差为正。
+
+\item[第 5 题] $f_x=-(1+e^y)\sin x$、$f_y=e^y(\cos x-y-1)$，故驻点满足 $x=k\pi$、$y=\cos x-1$。当 $x=2k\pi,y=0$ 时，$f=2$，且 Hessian 矩阵为 $\begin{pmatrix}-2&0\\0&-1\end{pmatrix}$，是严格极大点；事实上也是全局最大点。当 $x=(2k+1)\pi,y=-2$ 时，$f=-1+e^{-2}$，Hessian 行列式为负，故为鞍点。没有极小点；例如固定 $x=0$ 令 $y\to+\infty$，有 $f\to-\infty$。
+
+\item[第 6 题] 积分得 $f(x,y)=(y+1)^2+C(x)$。代入 $x=y$ 的条件，得 $C(x)=-(2-x)\ln x$，所以 $f(x,y)=(y+1)^2-(2-x)\ln x$。其零曲线围成的区域满足 $1\le x\le2$、$(y+1)^2\le(2-x)\ln x$。绕 $y=-1$ 旋转，截面圆半径平方为 $(2-x)\ln x$，故体积为 $V=\pi\int_1^2(2-x)\ln x\,dx=\pi(2\ln2-\frac54)$。
+
+\item[第 7 题] 取球坐标 $x=\rho\sin\varphi\cos\theta$、$y=\rho\sin\varphi\sin\theta$、$z=\rho\cos\varphi$。区域为 $0\le\rho\le1$、$0\le\varphi\le\pi/4$、$0\le\theta\le2\pi$。因此积分为 $2\pi\int_0^1\rho^3e^{-\rho^2}\,d\rho\int_0^{\pi/4}\cos\varphi\sin\varphi\,d\varphi=\frac{\pi}{4}(1-\frac2e)$。
+
+\item[第 8 题] 夹角余弦有定义时，必有 $l\ne 0$。设 $\Omega$ 为 $\Sigma$ 所围区域，由散度定理，对常向量场 $l$ 有
+\[\iint_\Sigma l\cdot n\,dS=\iiint_\Omega\operatorname{div}l\,dV=0.\]
+因为 $n$ 是单位向量，$l\cdot n=|l|\cos(n,l)$，且 $|l|>0$，所以
+\[\iint_\Sigma\cos(n,l)\,dS=0.\]
+当 $l=0$ 时，夹角余弦无定义，题中积分表达式亦无定义。
+
+\item[第 9 题] 计算傅里叶系数得 $f(x)=\frac{\pi^2}{6}-\sum_{n=1}^{\infty}\frac{\cos nx}{n^2}$。在 $x=0$ 处傅里叶级数收敛到 $f(0)=0$，故 $\sum_{n=1}^{\infty}n^{-2}=\pi^2/6$。再由 Parseval 等式，$\frac1\pi\int_0^{2\pi}f(x)^2\,dx=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)$，其中 $a_0=\pi^2/3$、$a_n=-1/n^2$、$b_n=0$。左端为 $\pi^4/15$，所以 $\pi^4/15=\pi^4/18+\sum_{n=1}^{\infty}n^{-4}$，即 $\sum_{n=1}^{\infty}n^{-4}=\pi^4/90$。
+
+\item[第 10 题] 令 $a_n(x)=\frac{x^n}{1+x+\cdots+x^{2n-1}}$。在 $[0,1/2]$ 上，$|a_n(x)\cos(nx)|\le(1/2)^n$，故级数一致绝对收敛。在 $[1/2,1]$ 上，$a_n(x)$ 随 $n$ 单调递减，且分母中每对 $x^k,x^{2n-1-k}$ 的和至少为 $2x^{n-1/2}\ge2x^n$，所以 $a_n(x)\le1/(2n)$。此外，$\sum_{n=p}^q\cos(nx)$ 的绝对值在 $x\in[1/2,1]$ 上有与 $p,q,x$ 无关的上界，因为 $|\sin(x/2)|$ 有正下界。由一致的 Dirichlet 判别法，级数在 $[1/2,1]$ 上一致收敛，故在整个 $[0,1]$ 上一致收敛。
+\end{description}
+\end{document}

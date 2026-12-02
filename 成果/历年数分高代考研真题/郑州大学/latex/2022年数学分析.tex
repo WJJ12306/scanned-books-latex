@@ -1,0 +1,82 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 郑州大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、解答题：
+
+1. 计算\(\displaystyle\lim_{x\to0}\frac{\int_0^x e^{t^2}\,dt-x}{\ln(1+x^3)}\)。
+
+2. 计算\(\displaystyle\lim_{n\to\infty}\prod_{k=1}^{n}\cos\frac{x}{2^k}\)，其中\(x\in\mathbb R\)。
+
+3. 计算\(\displaystyle\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx\)。
+
+4. 设区域\(D=\{(x,y)\in\mathbb R^2:x^2+y^2\le1\}\)，计算\(\displaystyle\iint_D|x-y|\,dx\,dy\)。
+
+5. 判断级数\(\displaystyle\sum_{n=2}^{\infty}\frac{1}{\ln\!\left(n^{\ln n}\right)}\)的敛散性。
+
+6. 计算\(\displaystyle\int_0^1\frac{x-1}{\ln x}\,dx\)。
+
+\item[第 2 题] 二、设函数\(f(x)\)在区间\(I\)上有定义，并称\(W_f(\delta)=\sup_{x',x''\in I,\,|x'-x''|<\delta}|f(x')-f(x'')|\)为\(f\)的连续模数，证明：\(f(x)\)在\(I\)上一致连续的充要条件为\(\displaystyle\lim_{\delta\to0^+}W_f(\delta)=0\)。
+
+\item[第 3 题] 三、设二元函数\(f(x,y)=\begin{cases}(x^2+y^2)\sin\dfrac{1}{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0,\end{cases}\)讨论\(f(x,y)\)在原点\((0,0)\)处的连续性、可微性以及偏导数在原点处的连续性。
+
+\item[第 4 题] 四、设\(f(x)\ge0\)、\(g(x)>0\)，两个函数在\([a,b]\)上都连续，证明：\(\displaystyle\lim_{n\to\infty}\left[\int_a^b(f(x))^n g(x)\,dx\right]^{1/n}=\max_{a\le x\le b}f(x)\)。
+
+\item[第 5 题] 五、设\(a<b\)，\(f(x)\)在\((a,b)\)上连续。
+
+1. 假设\(x_0\in(a,b)\)，\(f(x)\)在点\(x_0\)的某个去心右邻域内可导，且存在\(A\in\mathbb R\)，使得\(\displaystyle\lim_{x\to x_0^+}f'(x)=A\)。证明：\(f(x)\)在点\(x_0\)处的右导数\(f'_+(x_0)\)存在且为\(A\)。
+
+2. 设\(f(x)\)在\((a,b)\)内处处可导，那么对任意\(x\in(a,b)\)，证明：\(x\)要么是\(f'(x)\)的连续点，要么是\(f'(x)\)的第二类间断点。
+
+\item[第 6 题] 六、将\(f(x)=|x|\)在\([-\pi,\pi]\)上展成傅里叶级数，并由此求出\(\displaystyle\sum_{n=1}^{\infty}\frac1{n^2}\)的值。
+
+\item[第 7 题] 七、设\(\Omega\)是由\(\mathbb R^3\)中简单光滑闭曲面\(\Sigma\)所围成的有界区域。
+
+1. 假设\(u(x,y,z)\in C^2(\overline\Omega)\)，且\(\Delta u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}=0\)在\(\Omega\)上恒成立，证明：\(\displaystyle\iiint_\Omega|\nabla u|^2\,dx\,dy\,dz=\iint_\Sigma u\frac{\partial u}{\partial\nu}\,dS\)。其中\(\nabla u=(\frac{\partial u}{\partial x},\frac{\partial u}{\partial y},\frac{\partial u}{\partial z})\)，\(\nu\)是\(\Sigma\)的单位外法向量。
+
+2. 考察问题\(\begin{cases}-\Delta u=f(x,y,z),&(x,y,z)\in\Omega,\\u=g(x,y,z),&(x,y,z)\in\Sigma.\end{cases}\)其中\(f(x,y,z),g(x,y,z)\in C(\overline\Omega)\)，\(u(x,y,z)\in C^2(\overline\Omega)\)。如果\(u_1,u_2\in C^2(\overline\Omega)\)都是该问题的解，证明\(u_1(x,y,z)=u_2(x,y,z)\)对一切\((x,y,z)\in\overline\Omega\)成立，即该问题至多有一个解。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 当\(x\to0\)时，\(e^{t^2}=1+t^2+O(t^4)\)，故\(\int_0^x e^{t^2}\,dt-x=\frac{x^3}{3}+O(x^5)\)，且\(\ln(1+x^3)=x^3+O(x^6)\)。极限为\(\boxed{\frac13}\)。
+
+2. 由倍角公式，\(\sin x=2^n\sin(x/2^n)\prod_{k=1}^n\cos(x/2^k)\)。固定\(x\ne0\)，令\(n\to\infty\)，得极限\(\sin x/x\)；当\(x=0\)时乘积恒为1。因此答案为\(\boxed{\sin x/x}\)（\(x=0\)时取连续值1）。
+
+3. 令积分为\(I\)，作代换\(x\mapsto\pi/2-x\)，得\(I=\int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}\,dx\)。两式相加得\(2I=\pi/2\)，故\(\boxed{I=\pi/4}\)。
+
+4. 作正交变换\(u=(x-y)/\sqrt2,\ v=(x+y)/\sqrt2\)，区域仍为单位圆盘，且\(|x-y|=\sqrt2|u|\)。因此积分为\(\sqrt2\int_{u^2+v^2\le1}|u|\,du\,dv=\sqrt2\cdot4\int_0^1u\sqrt{1-u^2}\,du=\boxed{4\sqrt2/3}\)。
+
+5. 因 \(\ln(n^{\ln n})=(\ln n)^2\)，级数为\(\sum_{n=2}^{\infty}1/(\ln n)^2\)。由于充分大的\(n\)有\((\ln n)^2\le n\)，其项不小于\(1/n\)，所以级数\(\boxed{\text{发散}}\)。
+
+6. 对\(0<x<1\)，有\(\frac{x-1}{\ln x}=\int_0^1x^t\,dt\)。由非负积分交换次序，\(\int_0^1\frac{x-1}{\ln x}\,dx=\int_0^1\int_0^1x^t\,dt\,dx=\int_0^1\frac{dt}{t+1}=\boxed{\ln2}\)。
+
+\item[第 2 题] 若\(f\)一致连续，任给\(\varepsilon>0\)，存在\(\delta_0>0\)，使得当\(x',x''\in I\)且\(|x'-x''|<\delta_0\)时，\(|f(x')-f(x'')|<\varepsilon\)。故当\(0<\delta\le\delta_0\)时，\(W_f(\delta)\le\varepsilon\)，从而\(W_f(\delta)\to0\)。反之，若\(W_f(\delta)\to0\)，任给\(\varepsilon>0\)，可取\(\delta>0\)使\(W_f(\delta)<\varepsilon\)。于是\(|x'-x''|<\delta\)时，\(|f(x')-f(x'')|\le W_f(\delta)<\varepsilon\)，这正是一致连续的定义。
+
+\item[第 3 题] 记\(r=\sqrt{x^2+y^2}\)。有\(|f(x,y)|\le r^2\)，故\(f\)在原点连续。并且\(|f(x,y)-f(0,0)|/r\le r\to0\)，所以\(f\)在原点可微，其微分为零，\(f_x(0,0)=f_y(0,0)=0\)。当\(r\ne0\)时，\(f_x=2x\sin(1/r^2)-\frac{2x}{r^2}\cos(1/r^2)\)，\(f_y=2y\sin(1/r^2)-\frac{2y}{r^2}\cos(1/r^2)\)。取\(x_k=(2\pi k)^{-1/2},y=0\)，则\(f_x(x_k,0)=-2/x_k\)，不趋于\(f_x(0,0)=0\)；同理沿\(x=0,y_k=(2\pi k)^{-1/2}\)，\(f_y(0,y_k)=-2/y_k\)。因此两个偏导数在原点均不连续。
+
+\item[第 4 题] 令\(M=\max_{[a,b]}f\)，并记\(G=\int_a^b g(x)\,dx>0\)。有\(\int_a^b f^n g\le M^nG\)，故上极限不超过\(M\)。若\(M=0\)，结论立即成立。若\(M>0\)，任取\(0<\varepsilon<M\)，由连续性及最大值可取\([a,b]\)内正长度的区间\(J\)，使得\(f(x)\ge M-\varepsilon\)于\(J\)上。又因\(g>0\)且连续，\(g\)在\([a,b]\)上的最小值\(m_g>0\)，于是\(\int_a^b f^n g\ge (M-\varepsilon)^n m_g|J|\)。取\(n\)次方根并令\(n\to\infty\)，下极限至少为\(M-\varepsilon\)。令\(\varepsilon\to0^+\)，即得所证。
+
+\item[第 5 题] 1. 对任意充分小的\(h>0\)，在\([x_0,x_0+h]\)上应用拉格朗日中值定理，存在\(\xi_h\in(x_0,x_0+h)\)，使得\(\frac{f(x_0+h)-f(x_0)}h=f'(\xi_h)\)。当\(h\to0^+\)时，\(\xi_h\to x_0^+\)，故右差商趋于\(A\)，右导数存在且等于\(A\)。
+
+2. 固定\(x\in(a,b)\)。若\(f'\)在\(x\)的左右极限都存在且有限，记为\(L_+,L_-\)。对\(h>0\,\)应用中值定理，\(\frac{f(x+h)-f(x)}h=f'(\xi_h)\)，其中\(x<\xi_h<x+h\)。令\(h\to0^+\)，左侧趋于\(f'(x)\)，右侧趋于\(L_+\)，故\(L_+=f'(x)\)。同理\(L_-=f'(x)\)。所以此时\(f'\)在\(x\)连续。于是若\(f'\)在\(x\)不连续，则至少一个单侧极限不存在或为无穷，按定义\(x\)是\(f'\)的第二类间断点。
+
+\item[第 6 题] \(|x|\)是偶函数，故\(b_n=0\)，且\(a_0=\frac1\pi\int_{-\pi}^{\pi}|x|\,dx=\pi\)。对\(n\ge1\)，\(a_n=\frac2\pi\int_0^\pi x\cos(nx)\,dx=\frac{2}{\pi n^2}((-1)^n-1)\)。因此\(|x|=\frac\pi2-\frac4\pi\sum_{k=0}^{\infty}\frac{\cos((2k+1)x)}{(2k+1)^2}\)。在\(x=0\)处代入，得\(\sum_{k=0}^{\infty}(2k+1)^{-2}=\pi^2/8\)。奇数项之和为全体平方倒数和的\(3/4\)，故\(\boxed{\sum_{n=1}^{\infty}1/n^2=\pi^2/6}\)。
+
+\item[第 7 题] 1. 由\(\Delta u=0\)，有\(\operatorname{div}(u\nabla u)=|\nabla u|^2+u\Delta u=|\nabla u|^2\)。应用散度定理，得\(\displaystyle\iiint_\Omega|\nabla u|^2\,dV=\iint_\Sigma u\nabla u\cdot\nu\,dS=\iint_\Sigma u\frac{\partial u}{\partial\nu}\,dS\)。
+
+2. 令\(w=u_1-u_2\)，则\(\Delta w=0\)于\(\Omega\)，且\(w=0\)于\(\Sigma\)。由第1问，\(\displaystyle\iiint_\Omega|\nabla w|^2\,dV=\iint_\Sigma w\frac{\partial w}{\partial\nu}\,dS=0\)。由连续性知\(\nabla w=0\)于\(\Omega\)，故\(w\)在每个连通分支上为常数；由边界值为零，该常数为零。因此\(u_1=u_2\)于\(\overline\Omega\)，解至多一个。
+\end{description}
+\end{document}

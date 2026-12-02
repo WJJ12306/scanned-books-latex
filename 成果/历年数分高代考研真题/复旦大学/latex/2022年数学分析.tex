@@ -1,0 +1,62 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 复旦大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 第一部分：数学分析
+一、填空题。
+
+1. 设 \(f(x)=\sqrt{x-\ln(1+x)}\)，\(x\geq 0\)，则 \(f'(0)=\underline{\qquad}\)，\(f''(0)=\underline{\qquad}\)。
+
+2. 极限 \(\displaystyle\lim_{n\to\infty}\int_0^{10n}\left(1-\left|\sin\frac{x}{n}\right|\right)^n\,dx=\underline{\qquad}\)。
+
+3. 设 \(\alpha\in\mathbb R\)，若函数项级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^\alpha}\sin\left(nx+\frac{1}{n\pi x}\right)\) 关于 \(x\in(0,2\pi)\) 内闭一致收敛，则 \(\alpha\) 的取值范围为 \(\underline{\qquad}\)。
+
+4. 定积分 \(\displaystyle\int_0^\pi(\sin x)^{1/3}(\cos x)^{2/3}\,dx=\underline{\qquad}\)。
+
+5. 重积分 \(\displaystyle\iiint_{2x^2+y^2\leq z^2\leq x^2+2x+8y}(x+y)\,dx\,dy\,dz=\underline{\qquad}\)。
+
+\item[第 2 题] 二、设 \(f\) 为 \([-1,1]\) 上的实函数，满足：存在 \(M>0\)，使得对任意的 \(x,y\in[-1,1]\)，成立 \(|f(x)-f(y)|\leq M|x-y|\)。且对任意固定的 \(x\)，成立 \(\displaystyle\lim_{n\to\infty}n f\left(\frac{x}{n}\right)=0\)。证明：\(f(x)\) 在 \(x=0\) 处可导，且导数为 0。
+
+\item[第 3 题] 三、计算级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{H_n}{2^n(n+1)}\) 的值，其中 \(\displaystyle H_n=\sum_{k=1}^n\frac1k\)。
+
+\item[第 4 题] 四、证明：
+
+1. 曲线积分 \(\displaystyle\int_C e^{-2xy}\cos(x^2-y^2)\,dx-e^{-2xy}\sin(x^2-y^2)\,dy\) 与路径 \(C\) 无关。
+
+2. \(\displaystyle\lim_{R\to+\infty}\left(\int_0^R\cos x^2\,dx-\int_0^R e^{-2x^2}\,dx\right)=0\)。
+
+3. \(\displaystyle\lim_{R\to+\infty}\left(\int_0^R\sin x^2\,dx-\int_0^R e^{-2x^2}\,dx\right)=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 按端点右导数理解，由 \(x-\ln(1+x)=x^2/2-x^3/3+O(x^4)\)，得 \(f(x)=x/\sqrt2-x^2/(3\sqrt2)+O(x^3)\)。因此 \(f'(0)=1/\sqrt2\)，\(f''(0)=-2/(3\sqrt2)\)。
+
+2. 换元 \(t=x/n\)，积分变为 \(n\int_0^{10}(1-|\sin t|)^n\,dt\)。零点 0 贡献 1，内部零点 \(\pi,2\pi,3\pi\) 各贡献 2，故极限为 7。
+
+3. 答案为 \(\alpha>0\)。在 \((0,2\pi)\) 的任一紧子区间上，\(\sum n^{-\alpha}\sin nx\) 由 Dirichlet 判别法一致收敛，原级数与它的差按 \(O(n^{-\alpha-1})\) 一致绝对收敛。若 \(\alpha\leq0\)，在固定紧区间 \([\pi/2,\pi]\) 上可对充分大的 n 选取 \(x_n\)，使正弦因子的绝对值为 1，故第 n 项不一致趋于零。
+
+4. 按实数立方根约定，\((\cos x)^{2/3}=|\cos x|^{2/3}\)。由对称性和 Beta 积分，答案为 \(\displaystyle B(2/3,5/6)=\frac{\Gamma(2/3)\Gamma(5/6)}{\Gamma(3/2)}\)。
+
+5. 以下给出精确的绝对收敛级数。令 \(u=x-1,v=y-4\)，投影为圆盘 \(D:u^2+v^2\leq17\)，并记 \(P_U=u^2+4u+8v+35\)、\(P_L=2u^2+v^2+4u+8v+18\)。原积分为 \(2\int_D(5+u+v)(\sqrt{P_U}-\sqrt{P_L})\,du\,dv\)。令 \(J_{mn}=0\)（m 或 n 为奇数）；当 m、n 均为偶数时，令 \(\displaystyle J_{mn}=17^{(m+n+2)/2}\frac{\Gamma((m+1)/2)\Gamma((n+1)/2)}{\Gamma((m+n+4)/2)}\)。对多项式 P 定义 \(\displaystyle A_k(P)=\sum_{m,n\geq0}[u^mv^n]\big((5+u+v)(P-70)^k\big)J_{mn}\)。则答案是 \(\displaystyle 2\sqrt{70}\sum_{k=0}^{\infty}\binom{1/2}{k}70^{-k}\big(A_k(P_U)-A_k(P_L)\big)\)。这里 \([u^mv^n]\) 表示取系数；该式由二项展开及圆盘矩积分得到。
+
+\item[第 2 题] 取 \(x=0\) 得 \(f(0)=0\)。对 \(h\ne0\)，令 \(N=\lfloor1/|h|\rfloor\)、\(s=\operatorname{sgn}h\)。当 \(h\to0\) 时，\(N|h|\to1\)，且 \(\left|h-s/N\right|\leq1/[N(N+1)]\)。由 Lipschitz 条件，\(\displaystyle\left|\frac{f(h)}h\right|\leq\frac{|Nf(s/N)|}{N|h|}+M\frac{|h-s/N|}{|h|}\to0\)，其中第一项分别由题设取固定的 \(x=1\) 和 \(x=-1\) 得到。因此 \(f'(0)=0\)。
+
+\item[第 3 题] 由生成函数 \(\displaystyle\sum_{n=1}^{\infty}H_nx^n=-\frac{\ln(1-x)}{1-x}\)，积分并除以 x，得 \(\displaystyle\sum_{n=1}^{\infty}\frac{H_nx^n}{n+1}=\frac{\ln^2(1-x)}{2x}\)。取 \(x=1/2\)，得原级数的值为 \(\ln^2 2\)。
+
+\item[第 4 题] 1. 令 \(z=x+iy\)，题中微分形式为 \(\operatorname{Re}(e^{iz^2}\,dz)\)。由于 \(e^{iz^2}\) 是整函数，它有整原函数，故该形式为全微分，积分只依赖端点。
+2、3. Fresnel 积分公式给出 \(\displaystyle\int_0^\infty e^{ix^2}\,dx=\frac{\sqrt\pi}{2\sqrt2}(1+i)\)，所以余弦、正弦两积分均为 \(\sqrt\pi/(2\sqrt2)\)。而高斯积分 \(\displaystyle\int_0^\infty e^{-2x^2}\,dx=\sqrt\pi/(2\sqrt2)\)，分别相减即得两个极限均为零。
+\end{description}
+\end{document}

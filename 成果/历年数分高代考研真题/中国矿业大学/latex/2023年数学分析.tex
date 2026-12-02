@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国矿业大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求常数 \(a\) 和 \(b\)，使得函数 \(f(x)=\begin{cases}\dfrac{\sqrt{1-ax}-1}{x},&x<0,\\ ax+b,&0\le x\le1,\\ \arctan\dfrac{1}{x-1},&x>1\end{cases}\) 在 \((-\infty,+\infty)\) 上连续。
+
+\item[第 2 题] 讨论含参量积分 \(I(s)=\int_0^{+\infty}x^{s-1}e^{-x}\,dx\)，\(s\in\mathbb R\) 的收敛性。
+
+\item[第 3 题] 设 \(f,g\) 均为定义在 \([a,b]\) 上的有界函数，仅在 \([a,b]\) 上有有限个点处 \(f(x)\ne g(x)\)。证明：若 \(f\) 在 \([a,b]\) 上可积，则 \(g\) 在 \([a,b]\) 上也可积，且 \(\int_a^b f(x)\,dx=\int_a^b g(x)\,dx\)。
+
+\item[第 4 题] 叙述实数的确界原理及有限覆盖定理，并用确界原理证明有限覆盖定理。
+
+\item[第 5 题] 设单调有界函数 \(f(x)\) 在 \((a,b)\) 上连续，证明 \(f(x)\) 在 \((a,b)\) 上一致连续。
+
+\item[第 6 题] 设 \(\{u_n(x)\}\) 为 \([a,b]\) 上的正的递减且收敛于 \(0\) 的函数列，且每个 \(u_n(x)\) 都是 \([a,b]\) 上的单调函数。证明：\(\sum_{n=1}^{\infty}(-1)^n u_n(x)\) 在 \([a,b]\) 上一致收敛。
+
+\item[第 7 题] 证明：若正项级数 \(\sum_{n=1}^{\infty}u_n\) 收敛，且数列 \(\{u_n\}\) 单调，则 \(\lim_{n\to\infty}nu_n=0\)。
+
+\item[第 8 题] 已知函数 \(f(x,y)=\begin{cases}\dfrac{1-e^{x(x^2+y^2)}}{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}\) 讨论 \(f(x,y)\) 在 \((0,0)\) 处的连续性与可微性。
+
+\item[第 9 题] 求曲面 \(x^2+y^2+z^2=x\) 的切平面，使其垂直于平面 \(x-y-\dfrac z2=2\) 和 \(x-y-z=2\)。
+
+\item[第 10 题] 证明：若 \(S\) 为封闭曲面，\(l\) 为任意固定的单位向量，则 \(\iint_S\cos(\vec n,\vec l)\,dS=0\)。其中 \(\vec n\) 是 \(S\) 的单位外法向量，\(\cos(\vec n,\vec l)\) 是 \(\vec n\) 和 \(\vec l\) 的夹角余弦。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 连续性只需检查分段点。由有理化，\(\lim_{x\to0^-}\dfrac{\sqrt{1-ax}-1}{x}=\lim_{x\to0^-}\dfrac{-a}{\sqrt{1-ax}+1}=-\dfrac a2\)，故 \(b=-\dfrac a2\)。又 \(\lim_{x\to1^+}\arctan\dfrac1{x-1}=\dfrac\pi2\)，因此 \(a+b=\dfrac\pi2\)。联立得 \(a=\pi,\ b=-\dfrac\pi2\)。
+
+\item[第 2 题] 将积分拆为 \(\int_0^1+\int_1^{+\infty}\)。在无穷远处，指数衰减快于任意幂函数，故对任意实数 \(s\)，\(\int_1^{+\infty}x^{s-1}e^{-x}\,dx\) 收敛。在零点附近，\(e^{-x}\to1\)，被积函数与 \(x^{s-1}\) 同阶；\(\int_0^1x^{s-1}\,dx\) 当且仅当 \(s>0\) 收敛。因此原积分当且仅当 \(s>0\) 收敛。
+
+\item[第 3 题] 令 \(h=g-f\)。则 \(h\) 有界，且除有限个点外恒为零。设这些点为 \(x_1,\ldots,x_m\)，并记 \(|h|\le M\)。可用有限个总长度任意小的区间覆盖这些点；在这些区间之外 \(h=0\)，故按黎曼可积判别准则，\(h\) 可积。又这些覆盖区间的总长度可任意小，故 \(\int_a^b h(x)\,dx=0\)。于是 \(g=f+h\) 可积，且 \(\int_a^b g=\int_a^b f+\int_a^b h=\int_a^b f\)。
+
+\item[第 4 题] 确界原理：实数的任一非空且有上界的子集都有上确界。有限覆盖定理：闭区间 \([a,b]\) 的任一开覆盖都存在有限子覆盖。证明：设 \(\mathcal U\) 是 \([a,b]\) 的开覆盖，令 \(E=\{x\in[a,b]:[a,x]\text{ 可由 }\mathcal U\text{ 中有限个开集覆盖}\}\)。当 \(a<b\) 时，由覆盖 \(a\) 的开集含有 \(a\) 的邻域，\(E\) 非空；且 \(E\) 有上界 \(b\)。令 \(c=\sup E\)。取 \(\mathcal U\) 中一个包含 \(c\) 的开集 \(U\)，使得某个邻域 \((c-\delta,c+\delta)\) 包含于 \(U\)。由上确界定义，可取 \(x\in E\) 满足 \(c-\delta<x\le c\)（若 \(c=a\)，直接由覆盖 \(a\) 的开集处理）。有限覆盖 \([a,x]\) 的开集连同 \(U\) 覆盖 \([a,c]\)，故 \(c\in E\)。若 \(c<b\)，同一个开集 \(U\) 还能覆盖从 \(c\) 向右一段区间，于是存在 \(y>c\) 属于 \(E\)，与 \(c=\sup E\) 矛盾。因此 \(c=b\)，从而 \([a,b]\) 有有限子覆盖。若 \(a=b\)，结论由覆盖该点的一个开集即得。
+
+\item[第 5 题] 单调且有界保证端点单侧极限存在且有限，记为 \(A=\lim_{x\to a^+}f(x)\)、\(B=\lim_{x\to b^-}f(x)\)。在端点定义 \(f(a)=A\)、\(f(b)=B\)，则所得函数在 \([a,b]\) 上连续：区间内部由题设连续，端点由极限定义连续。由闭区间上的连续函数一致连续定理，扩展后的函数在 \([a,b]\) 上一致连续，故原函数在 \((a,b)\) 上一致连续。
+
+\item[第 6 题] 对每个固定的 \(x\)，\(u_n(x)\) 随 \(n\) 递减且趋于零，故交错级数收敛，并且其余项满足 \(|R_N(x)|\le u_{N+1}(x)\)。由于每个 \(u_n\) 关于 \(x\) 单调，\(\sup_{x\in[a,b]}u_n(x)=\max\{u_n(a),u_n(b)\}\)。而 \(u_n(a)\to0\)、\(u_n(b)\to0\)，所以 \(\sup_{x\in[a,b]}u_n(x)\to0\)。因此 \(\sup_{x\in[a,b]}|R_N(x)|\le\sup_{x\in[a,b]}u_{N+1}(x)\to0\)，级数一致收敛。
+
+\item[第 7 题] 因 \(u_n>0\) 且数列单调，若其单调递增，正项级数不可能收敛；故在题设下 \(u_n\) 必为单调递减。令 \(m=\lfloor n/2\rfloor\)。对 \(m<k\le n\)，有 \(u_k\ge u_n\)，于是 \((n-m)u_n\le\sum_{k=m+1}^{n}u_k\)。又 \(n/(n-m)\le2\)，故 \(0\le nu_n\le2\sum_{k=m+1}^{\infty}u_k\to0\)，结论成立。
+
+\item[第 8 题] 令 \(r^2=x^2+y^2\)、\(t=xr^2\)。当 \((x,y)\ne(0,0)\) 时，\(f(x,y)=-x+\dfrac{1-e^t+t}{r^2}\)。当 \((x,y)\to(0,0)\) 时，\(t\to0\)，且由泰勒估计 \(|1-e^t+t|\le C t^2\)，所以余项满足 \(\left|\dfrac{1-e^t+t}{r^2}\right|\le Cx^2r^2\to0\)。因此 \(f(x,y)\to0=f(0,0)\)，函数在原点连续。进一步，\(f(x,y)-f(0,0)-(-x)=\dfrac{1-e^t+t}{r^2}=O(x^2r^2)\)，而 \(x^2r^2/r\to0\)。故 \(f\) 在原点可微，其微分为 \(Df(0,0)(h,k)=-h\)，即梯度为 \((-1,0)\)。
+
+\item[第 9 题] 将曲面写为 \(F(x,y,z)=x^2+y^2+z^2-x=0\)，其切平面的法向量为 \(N=(2x-1,2y,2z)\)。两个已知平面的法向量分别为 \(v_1=(1,-1,-\tfrac12)\)、\(v_2=(1,-1,-1)\)。切平面分别与这两个平面垂直，要求 \(N\cdot v_1=N\cdot v_2=0\)，故 \(N\) 平行于 \(v_1\times v_2=(1,1,0)\)。于是 \(z=0\)、\(2y=2x-1\)，即 \(y=x-\tfrac12\)。代入曲面方程得 \(2x^2-2x+\tfrac14=0\)，所以 \(x=\tfrac12\pm\tfrac{\sqrt2}{4}\)，\(y=\pm\tfrac{\sqrt2}{4}\)，符号相同。相应切平面为 \(x+y=\dfrac{1+\sqrt2}{2}\) 和 \(x+y=\dfrac{1-\sqrt2}{2}\)。
+
+\item[第 10 题] 取常向量场 \(\mathbf F=\vec l\)，则 \(\operatorname{div}\mathbf F=0\)，且 \(\mathbf F\cdot\vec n=\cos(\vec n,\vec l)\)。由高斯公式，\(\iint_S\cos(\vec n,\vec l)\,dS=\iint_S\mathbf F\cdot\vec n\,dS=\iiint_V\operatorname{div}\mathbf F\,dV=0\)，其中 \(V\) 为 \(S\) 所围区域。
+\end{description}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）（印刷题号：一）（30分）设 \(f(x)=x^2+x+1\)，\(g(x)=x^3-x^2\)，求次数最低的实系数多项式 \(h(x)\)，使得 \(f(x)\mid h(x)\)，\(g(x)\mid h(x)+3\)。
+
+\item[第 2 题] （20 分）（印刷题号：二）（20分）证明：\(\displaystyle \begin{vmatrix}\cos t&1&0&0\\1&2\cos t&1&0\\0&1&2\cos t&1\\0&0&1&2\cos t\end{vmatrix}=\cos 4t\)。
+
+\item[第 3 题] （20 分）（印刷题号：三）（20分）设向量组 \(\alpha_1,\alpha_2,\ldots,\alpha_s\in P^n\) 是某齐次线性方程组的一个基础解系，向量 \(\beta\in P^n\) 不是该方程组的解，证明：向量组 \(\beta,\beta+\alpha_1,\ldots,\beta+\alpha_s\) 线性无关。
+
+\item[第 4 题] （20 分）（印刷题号：四）（20分）如果矩阵 \(A=\begin{pmatrix}4&-3&0\\2&-1&0\\a&-1&1\end{pmatrix}\) 与矩阵 \(B=\begin{pmatrix}4&-5&4\\2&-3&4\\1&-2&3\end{pmatrix}\) 相似，求实数 \(a\) 的值。
+
+\item[第 5 题] （20 分）（印刷题号：五）（20分）设 \(A\in\mathbb R^{n\times n}\) 是正定矩阵，\(\beta\in\mathbb R^n\)，\(c\in\mathbb R\)。如果存在 \(x\in\mathbb R^n\) 使得 \(x^TAx+2\beta^Tx+c=0\)，证明：\(\beta^TA^{-1}\beta\ge c\)。
+
+\item[第 6 题] （20 分）（印刷题号：六）（20分）设 \(\alpha\) 是 \(n\) 维复线性空间 \(V\) 上的线性变换，0 是 \(\alpha\) 的特征多项式的 \(r\) 重根，证明 \(\operatorname{rank}\alpha\ge n-r\)，并说明何时取等号。
+
+\item[第 7 题] （10 分）（印刷题号：七）（10分）是否存在矩阵 \(A\in\mathbb Q^{2\times2}\)，使得 \(A^6=E\)（单位矩阵），\(A^3\ne E\)，\(A^2\ne E\)，且 \(A\) 中所有元素之和为2023？如果存在，请给出一个具体的例子；如果不存在，请说明理由。
+
+\item[第 8 题] （10 分）（印刷题号：八）（10分）设 \(V\) 是 \(n\) 维欧氏空间，\(\mathcal A,\mathcal B,\mathcal C\) 是 \(V\) 上的线性变换，且满足下述条件：\( (1)\ \mathcal A^2\alpha=0\)，对任意的 \(\alpha\in V\)；\( (2)\ (\mathcal A\alpha,\beta)=(\alpha,\mathcal B\beta)\)，对任意的 \(\alpha,\beta\in V\)；\( (3)\ \mathcal C=\mathcal A\mathcal B+\mathcal B\mathcal A\)。证明：\(V\) 可以写成子空间 \(\mathcal C^{-1}(0)\)、\(\mathcal A V\) 以及 \(\mathcal B V\) 的直和。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(h=fq\)，且 \(g=x^2(x-1)\)。由 \(g\mid h+3\)，得 \(h(0)=-3\)、\(h'(0)=0\)、\(h(1)=-3\)。因此 \(q(0)=-3\)；由 \(h'(0)=f'(0)q(0)+f(0)q'(0)=0\)，得 \(q'(0)=3\)；又因 \(f(1)=3\)，得 \(q(1)=-1\)。满足这些条件的最低次数多项式为 \(q(x)=-x^2+3x-3\)：次数不超过1的多项式无法同时满足三个条件，而任意两个满足条件的 \(q\) 之差均被 \(x^2(x-1)\) 整除。因此 \(h(x)=(x^2+x+1)(-x^2+3x-3)=-x^4+2x^3-x^2-3\)，最低次数为4。
+
+\item[第 2 题] 记 \(c=\cos t\)，令 \(D_k\) 为左上角 \(k\) 阶子式的行列式，且 \(D_0=1\)。则 \(D_1=c\)，并由三对角行列式递推得 \(D_k=2cD_{k-1}-D_{k-2}\)（\(k=2,3,4\)）。于是 \(D_2=2c^2-1=\cos 2t\)，\(D_3=2c\cos 2t-\cos t=\cos 3t\)，\(D_4=2c\cos 3t-\cos 2t=\cos 4t\)，即得所证。
+
+\item[第 3 题] 设 \(c_0\beta+\sum_{i=1}^s c_i(\beta+\alpha_i)=0\)。令 \(\lambda=c_0+\sum_{i=1}^s c_i\)，则 \(\lambda\beta+\sum_{i=1}^s c_i\alpha_i=0\)。若 \(\lambda\ne0\)，则 \(\beta=-\lambda^{-1}\sum_i c_i\alpha_i\) 属于该齐次方程组的解空间，与题设矛盾，故 \(\lambda=0\)。于是 \(\sum_i c_i\alpha_i=0\)。由于 \(\alpha_1,\ldots,\alpha_s\) 线性无关，所有 \(c_i=0\)（\(i\ge1\)）；再由 \(\lambda=0\) 得 \(c_0=0\)。故所给向量组线性无关。
+
+\item[第 4 题] 两矩阵的特征多项式均为 \((\lambda-1)^2(\lambda-2)\)。对特征值1，\(A-I=\begin{pmatrix}3&-3&0\\2&-2&0\\a&-1&0\end{pmatrix}\)，故当 \(a\ne1\) 时其秩为2、特征空间维数为1；当 \(a=1\) 时其秩为1、特征空间维数为2。另一方面，\(B-I\) 的秩为2，故其特征值1的特征空间维数为1。相似矩阵的特征空间维数相同，必须有 \(a\ne1\)。反之，若 \(a\ne1\)，两矩阵的特征多项式相同，且特征值1的几何重数均为1；特征值2是单根。因此二者有相同的 Jordan 标准形，确实相似。故 \(a\in\mathbb R\setminus\{1\}\)。
+
+\item[第 5 题] 令 \(y=x+A^{-1}\beta\)。按实对称正定矩阵的通常约定，配方得 \(x^TAx+2\beta^Tx+c=y^TAy+c-\beta^TA^{-1}\beta\)。由题设该式为零，故 \(\beta^TA^{-1}\beta-c=y^TAy\ge0\)，其中最后一步由 \(A\) 正定得出。因此 \(\beta^TA^{-1}\beta\ge c\)。
+
+\item[第 6 题] 零特征值的几何重数 \(\dim\ker\alpha\) 不超过其代数重数 \(r\)。由秩–零度定理，
+\[
+\operatorname{rank}\alpha=n-\dim\ker\alpha\ge n-r.
+\]
+等号成立当且仅当 \(\dim\ker\alpha=r\)，即所有属于零特征值的 Jordan 块都是一阶块。
+
+\item[第 7 题] 存在。例如取 \(A=\begin{pmatrix}340707&341719\\-339697&-340706\end{pmatrix}\)。其元素和为2023，且直接计算得 \(\operatorname{tr}A=1\)、\(\det A=1\)，故特征多项式为 \(\lambda^2-\lambda+1\)。由 Cayley–Hamilton 定理，\(A^2-A+E=0\)，从而 \(A^3=-E\)，所以 \(A^6=E\) 且 \(A^3\ne E\)。若 \(A^2=E\)，代入 \(A^2-A+E=0\) 得 \(A=2E\)，这与 \(A^2=E\) 矛盾。因此该矩阵满足全部条件。
+
+\item[第 8 题] 由条件(1)，\(\mathcal A^2=0\)；由条件(2)，\(\mathcal B=\mathcal A^*\)。对任意 \(x,y\in V\)，有 \((\mathcal A x,\mathcal B y)=(\mathcal A^2x,y)=0\)，所以 \(\mathcal A V\perp\mathcal B V\)。若 \(z\in\ker\mathcal C\)，则 \(0=(\mathcal Cz,z)=(\mathcal Bz,\mathcal Bz)+(\mathcal Az,\mathcal Az)\)，故 \(\mathcal Az=\mathcal Bz=0\)，从而 \(z\perp\mathcal A V+\mathcal B V\)。反过来，若 \(z\perp\mathcal A V+\mathcal B V\)，由伴随关系可得 \(\mathcal Bz=0\) 且 \(\mathcal Az=0\)，因此 \(\mathcal Cz=0\)。故 \((\mathcal A V+\mathcal B V)^\perp=\ker\mathcal C=\mathcal C^{-1}(0)\)。有限维欧氏空间中，子空间与其正交补直和为全空间；再结合 \(\mathcal A V\perp\mathcal B V\)，得到 \(V=\mathcal C^{-1}(0)\oplus\mathcal A V\oplus\mathcal B V\)。
+\end{description}
+\end{document}

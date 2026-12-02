@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2022 · 高等代数与解析几何}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（20分）设 \(\Omega\) 是一个数域，\(f,g\in\Omega[x]\) 是首项系数为1的多项式，证明：\([f,g]=fg\) 当且仅当 \([f^3,g^4]=f^3g^4\)。其中 \([f,g]\) 表示 \(f\) 与 \(g\) 的首一最小公倍式。
+
+\item[第 2 题] （20 分）（20分）设 \(V\) 是数域 \(\Omega\) 上 \(n\) 阶矩阵在加法与数乘下构成的向量空间，\(A,B\in V\)，记 \(T=\{X\in V\mid AXB=O\}\)。
+
+（1）证明：\(T\) 是 \(V\) 的子空间；
+
+（2）若 \(\operatorname{rank}(A)=\operatorname{rank}(B)=1\)，求 \(\dim T\)。
+
+\item[第 3 题] （20 分）（20分）设 \(A\) 为数域 \(\Omega\) 上的 \(n\) 阶非零矩阵，\(n\ge 2\)，证明：存在 \(\Omega\) 上的 \(n\) 阶非零矩阵 \(B\)，使得 \((AB)^n=(BA)^n=O\)。
+
+\item[第 4 题] （20 分）（20分）设 \(A,B\) 为 \(n\) 阶实对称矩阵，且 \(A^2B+BA^2\) 正定，证明：\(B\) 正定。
+
+\item[第 5 题] （20 分）（20分）设 \(V\) 为 \(n\) 维欧氏空间，\(n\ge2\)，\(\sigma\) 是 \(V\) 的线性变换，若 \(\sigma\) 是反称变换，且 \(\sigma^2\) 是正交变换，证明：\(\sigma^{-1}=\sigma^3\)。
+
+\item[第 6 题] （15 分）求过 $M(1,1,1)$ 且与 $L_1:\dfrac{x-1}{1}=\dfrac y2=\dfrac z1$ 和 $L_2:\begin{cases}x+2y=0,\\y+z+2=0\end{cases}$ 平行的平面方程。
+
+\item[第 7 题] （15 分）求空间中到直线 $L:\begin{cases}x+y=1,\\z=0\end{cases}$ 与平面 $\pi:x+y+2z=3$ 距离相等的点的轨迹方程。
+
+\item[第 8 题] （20 分）证明单叶双曲面 $\dfrac{x^2}{4}+\dfrac{y^2}{4}-\dfrac{z^2}{4}=1$ 的正交直母线交点轨迹是一个圆。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 在数域 \(\Omega\) 上，\(\Omega[x]\) 是唯一分解整环。首一最小公倍式满足 \([f,g]=fg\) 当且仅当 \(\gcd(f,g)=1\)。而 \(f\) 与 \(g\) 有非平凡公因子，当且仅当存在不可约多项式同时整除 \(f\) 与 \(g\)，这又当且仅当该不可约多项式同时整除 \(f^3\) 与 \(g^4\)。故 \(\gcd(f,g)=1\) 当且仅当 \(\gcd(f^3,g^4)=1\)。再次应用首一最小公倍式与乘积相等的判定，即得结论。
+
+\item[第 2 题] （1）零矩阵属于 \(T\)。若 \(X,Y\in T\)、\(\alpha,\beta\in\Omega\)，则 \(A(\alpha X+\beta Y)B=\alpha AXB+\beta AYB=O\)，故 \(\alpha X+\beta Y\in T\)。因此 \(T\) 是子空间。
+
+（2）由于 \(A,B\) 均秩为1，可写成 \(A=uv^{T}\)、\(B=st^{T}\)，其中 \(u,v,s,t\) 均为非零列向量。于是 \(AXB=u(v^{T}Xs)t^{T}\)。线性映射 \(L:V\to V\)，\(L(X)=AXB\)，的像包含于 \(\operatorname{span}\{ut^{T}\}\)。泛函 \(X\mapsto v^{T}Xs\) 非零：取 \(v_i\ne0,s_j\ne0\)，则对矩阵单位 \(E_{ij}\)，有 \(v^{T}E_{ij}s=v_i s_j\ne0\)。所以 \(\operatorname{rank}L=1\)。由秩-零化度定理，\(\dim T=\dim\ker L=n^2-1\)。
+
+\item[第 3 题] 若 \(A\) 奇异，取非零向量 \(u\in\ker A\)，并任取非零向量 \(v\)。若 \(A\) 可逆，任取非零向量 \(u\)；因 \(Au\ne0\) 且 \(n\ge2\)，可取非零向量 \(v\) 使 \(v^{T}Au=0\)。两种情形下均有非零矩阵 \(B=uv^{T}\)，且 \(v^{T}Au=0\)。于是 \(AB=(Au)v^{T}\)、\(BA=u(v^{T}A)\)，从而 \((AB)^2=(Au)(v^{T}Au)v^{T}=O\)，\((BA)^2=u(v^{T}Au)(v^{T}A)=O\)。由于 \(n\ge2\)，得到 \((AB)^n=(BA)^n=O\)。
+
+\item[第 4 题] 令 \(C=A^2\)、\(Q=CB+BC\)。因 \(A\) 对称，\(C\) 对称半正定，且 \(Q\) 正定。若 \(C\) 奇异，则存在非零 \(x\) 使 \(Cx=0\)。由 \(C\) 对称，\(x^{T}Qx=x^{T}CBx+x^{T}BCx=(Cx)^{T}Bx+x^{T}B(Cx)=0\)，与 \(Q\) 正定矛盾。因此 \(C\) 正定。
+考虑矩阵指数，有 \(\frac{d}{dt}(e^{-Ct}Be^{-Ct})=-e^{-Ct}(CB+BC)e^{-Ct}=-e^{-Ct}Qe^{-Ct}\)。由于 \(C\) 正定，\(e^{-Ct}Be^{-Ct}\to O\) 当 \(t\to\infty\)。积分得 \(B=\int_0^{\infty}e^{-Ct}Qe^{-Ct}\,dt\)。对任意非零向量 \(x\)，\(e^{-Ct}x\ne0\)，故 \(x^{T}Bx=\int_0^{\infty}(e^{-Ct}x)^{T}Q(e^{-Ct}x)\,dt>0\)。所以 \(B\) 正定。
+
+\item[第 5 题] 记伴随变换为 \(\sigma^{*}\)。反称变换满足 \(\sigma^{*}=-\sigma\)，因此 \((\sigma^2)^{*}=\sigma^2\)。由 \(\sigma^2\) 正交，\((\sigma^2)^{*}\sigma^2=I\)，于是 \(\sigma^4=I\)。因此 \(\sigma\) 可逆，且 \(\sigma\sigma^3=\sigma^3\sigma=I\)，故 \(\sigma^{-1}=\sigma^3\)。
+
+\item[第 6 题] $L_1$ 的方向向量为 $(1,2,1)$，$L_2$ 的方向向量可取 $(-2,1,-1)$。两者叉积为 $(-3,-1,5)$，因此所求平面为 $-3(x-1)-(y-1)+5(z-1)=0$，即 $-3x-y+5z-1=0$。该平面分别与两条直线不相交，故满足平行要求。
+
+\item[第 7 题] 点 $(x,y,z)$ 到 $L$ 的距离平方为 $\dfrac{(x+y-1)^2}{2}+z^2$，到 $\pi$ 的距离平方为 $\dfrac{(x+y+2z-3)^2}{6}$。故轨迹方程为 $3(x+y-1)^2+6z^2=(x+y+2z-3)^2$。
+
+\item[第 8 题] 记 $X=x/2,Y=y/2,Z=z/2$，则曲面为 $X^2+Y^2-Z^2=1$。在曲面上一点 $(X,Y,Z)$，两族直母线的方向向量可取 $d_+=(XZ-Y,YZ+X,1+Z^2)$ 和 $d_-=(XZ+Y,YZ-X,1+Z^2)$。它们都与曲面相切，且满足对应二次型为零，因此通过该点的直线落在曲面上。利用 $X^2+Y^2=1+Z^2$ 可得 $d_+\cdot d_-=2Z^2(1+Z^2)$，故两条直母线正交当且仅当 $Z=0$。交点轨迹为 $z=0,\ x^2+y^2=4$，是半径为 $2$ 的圆。
+\end{description}
+\end{document}

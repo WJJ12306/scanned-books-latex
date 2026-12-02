@@ -1,0 +1,74 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 安徽大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）计算下列极限。
+（1）\(\displaystyle \lim_{n\to\infty}\left(\frac{1}{n+\sqrt{1}}+\frac{1}{n+\sqrt{2}}+\cdots+\frac{1}{n+\sqrt{n}}\right)\)；
+（2）\(\displaystyle \lim_{x\to 0}\frac{x-\int_0^x(1+\sin^2 t)^2\,dt}{x^2\sin x}\)。
+
+\item[第 2 题] （20 分）二、（20分）解答下列问题。
+
+（1）叙述区间套定理；
+
+（2）利用区间套定理证明聚点定理，即实数集 \(\mathbb R\) 中任意有界无限子集至少有一个聚点。
+
+\item[第 3 题] （10 分）三、（10分）设 \(f\) 为 \([a,b]\) 上的单调函数，且 \(f(x)\) 可取到 \(f(a)\) 与 \(f(b)\) 之间的一切值，证明 \(f(x)\) 为 \([a,b]\) 上的连续函数。
+
+\item[第 4 题] （20 分）四、（20分）设函数 \(f\) 在 \((a,b)\) 上可导，\(x_1,x_2\in(a,b)\)，\(x_1<x_2\)。若 \(f'(x_1)f'(x_2)<0\)，证明：存在 \(\xi\in(x_1,x_2)\)，使得 \(f'(\xi)=0\)。
+
+\item[第 5 题] （20 分）五、（20分）设无穷积分 \(\displaystyle\int_a^{+\infty}f(x)\,dx\) 收敛。
+
+（1）证明：若 \(f\) 在 \([a,+\infty)\) 上一致连续，则 \(\displaystyle\lim_{x\to+\infty}f(x)=0\)；
+
+（2）若去掉“一致连续”能否推出 \(\displaystyle\lim_{x\to+\infty}f(x)=0\)？若可以，请证明；否则请举出反例。
+
+\item[第 6 题] （15 分）六、（15分）设 \(a_{2n-1}=\frac1n\)，\(a_{2n}=\displaystyle\int_n^{n+1}\frac1x\,dx\)。证明：\(\displaystyle\sum_{n=1}^{\infty}(-1)^na_n\) 条件收敛。
+
+\item[第 7 题] （20 分）七、（20分）设二元函数
+\(\displaystyle f(x,y)=\begin{cases}\frac{2xy^3}{x^2+y^4},&x^2+y^2\ne0,\\[2pt]0,&x^2+y^2=0.\end{cases}\)
+讨论 \(f\) 在原点的连续性、偏导数的存在性及 \(f\) 在原点的可微性。
+
+\item[第 8 题] （20 分）八、（20分）证明方程 \(x+\frac12y^2+\frac12z+\sin z=0\) 在 \((0,0,0)\) 附近唯一确定了隐函数 \(z=f(x,y)\)，进一步将 \(f(x,y)\) 在 \((0,0)\) 处展开为带佩亚诺型余项的泰勒公式，展开到二阶。
+
+\item[第 9 题] （10 分）九、（10分）求积分 \(\displaystyle I=\int_L e^x(1-\cos y)\,dx-e^x(y-\sin y)\,dy\)。其中 \(L\) 为曲线 \(y=\sin x\) 从 \((0,0)\) 到 \((\pi,0)\) 的一段。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）记和为 \(S_n\)。对 \(1\le k\le n\)，有 \(n+1\le n+\sqrt{k}\le n+\sqrt n\)，故 \(\frac{n}{n+\sqrt n}\le S_n\le\frac{n}{n+1}\)。两端均趋于 \(1\)，所以极限为 \(1\)。
+
+（2）分子可写为 \(\int_0^x[1-(1+\sin^2t)^2]dt=-\int_0^x(2\sin^2t+\sin^4t)dt\sim-\frac23x^3\)，而 \(x^2\sin x\sim x^3\)。因此极限为 \(-\frac23\)。
+
+\item[第 2 题] （1）区间套定理：若闭区间列 \([a_n,b_n]\) 满足 \([a_{n+1},b_{n+1}]\subseteq[a_n,b_n]\)，且 \(b_n-a_n\to0\)，则这些区间有且仅有一个公共点。令 \(c=\sup_n a_n\)，由区间套的包含关系可得 \(a_n\le c\le b_n\)，故 \(c\) 属于每个区间；公共点唯一性由区间长度趋于零得出。
+
+（2）设 \(E\subset\mathbb R\) 有界且无限。取一个包含 \(E\) 的闭区间，将其二等分，选取其中与 \(E\) 有无限多个点相交的一半；反复进行，得到闭区间套 \(I_n\)，每个 \(I_n\) 都含有 \(E\) 的无限多个点，且区间长度趋于零。由区间套定理，存在唯一公共点 \(c\)。任给 \(\varepsilon>0\)，取 \(n\) 使 \(|I_n|<\varepsilon\)。从 \(E\cap I_n\) 中取一点 \(x\ne c\)，则 \(0<|x-c|<\varepsilon\)。因此 \(c\) 是 \(E\) 的聚点。
+
+\item[第 3 题] 若 \(f\) 单调递减，可对 \(-f\) 使用下述论证，故不妨设 \(f\) 单调递增。单调函数在每个点的左右极限（端点处的相应单侧极限）均存在。若在某点 \(x_0\) 左侧有跳跃，即 \(f(x_0-)<f(x_0)\)，取 \(c\in(f(x_0-),f(x_0))\)。由题设，存在 \(\xi\in[a,b]\) 使 \(f(\xi)=c\)；单调性迫使 \(\xi<x_0\)，但对 \(\xi<t<x_0\) 有 \(f(t)\ge c\)，与左极限小于 \(c\) 矛盾。右侧跳跃同理：若 \(f(x_0)<f(x_0+)\)，取两者之间的值 \(c\)，其原像必在 \(x_0\) 右侧，单调性又与右极限大于 \(c\) 矛盾。端点处用相同的单侧论证。因此处处连续。
+
+\item[第 4 题] 若 \(f'(x_1)>0\)、\(f'(x_2)<0\)，由导数定义，\(x_1\) 右侧有函数值大于 \(f(x_1)\) 的点，且 \(x_2\) 左侧有函数值大于 \(f(x_2)\) 的点。函数在 \([x_1,x_2]\) 上连续，故在该闭区间取得最大值；两个端点都不可能是最大值点，因此某个最大值点 \(\xi\) 在 \((x_1,x_2)\)，由费马定理 \(f'(\xi)=0\)。若 \(f'(x_1)<0\)、\(f'(x_2)>0\)，同理可知最小值在内点取得，结论仍成立。
+
+\item[第 5 题] （1）反设结论不成立，则存在 \(\varepsilon>0\) 及 \(x_n\to+\infty\)，使 \(|f(x_n)|\ge\varepsilon\)。由一致连续性，存在 \(\delta>0\)，使得当 \(|x-x_n|<\delta\) 时，\(|f(x)-f(x_n)|<\varepsilon/2\)。于是 \([x_n,x_n+\delta/2]\) 上的 \(f\) 与 \(f(x_n)\) 同号，且 \(|f(x)|\ge\varepsilon/2\)，从而 \(\left|\int_{x_n}^{x_n+\delta/2}f(x)\,dx\right|\ge\varepsilon\delta/4\)。这与广义积分收敛所满足的柯西准则矛盾。
+
+（2）不能。取足够大的整数 \(N\)，使下列三角形函数的支集互不相交且均落在 \([a,+\infty)\) 内，并令 \(f(x)=\sum_{n=N}^{\infty}\max\{1-2^n|x-n|,0\}\)。每个三角形的面积为 \(2^{-n}\)，故 \(\int_a^{+\infty}f(x)\,dx=\sum_{n=N}^{\infty}2^{-n}<\infty\)；但 \(f(n)=1\)，所以 \(f(x)\) 不趋于 \(0\)。
+
+\item[第 6 题] 按相邻两项分组，偶数项部分和对应的级数为 \(\sum_{k=1}^{\infty}\left(\log(1+\frac1k)-\frac1k\right)\)。有 \(0<\frac1k-\log(1+\frac1k)=\int_k^{k+1}(\frac1k-\frac1x)\,dx\le\frac1{2k^2}\)，故该分组级数绝对收敛。奇数项部分和与相应偶数项部分和之差趋于零，因为 \(a_{2k+1}=1/(k+1)\to0\)，所以原级数收敛。另一方面，\(\sum_{n=1}^{\infty}|a_n|\ge\sum_{k=1}^{\infty}a_{2k-1}=\sum_{k=1}^{\infty}1/k=+\infty\)，故为条件收敛。
+
+\item[第 7 题] 当 \((x,y)\ne(0,0)\) 时，利用 \(2|x|y^2\le x^2+y^4\)，有 \(|f(x,y)|\le |y|\)，故 \(f(x,y)\to0=f(0,0)\)，函数在原点连续。又因 \(f(h,0)=f(0,k)=0\)，故 \(f_x(0,0)=f_y(0,0)=0\)。若在原点可微，其微分只能为零线性映射；但沿路径 \(x=y^2\)，有 \(f(y^2,y)=y\)，且 \(\frac{|f(y^2,y)|}{\sqrt{y^4+y^2}}\to1\)，不趋于零。因此 \(f\) 在原点不可微。
+
+\item[第 8 题] 令 \(F(x,y,z)=x+\frac12y^2+\frac12z+\sin z\)。有 \(F(0,0,0)=0\)，且 \(F_z(0,0,0)=\frac12+\cos0=\frac32\ne0\)。由隐函数定理，方程在原点附近唯一确定光滑隐函数 \(z=f(x,y)\)，且 \(f(0,0)=0\)。利用 \(\sin z=z+O(z^3)\)，原方程给出 \(x+\frac12y^2+\frac32z+O(z^3)=0\)。由于 \(f\) 光滑且 \(f(0,0)=0\)，有 \(z=O(\sqrt{x^2+y^2})\)，故 \(z^3=o(x^2+y^2)\)。解得二阶展开 \(\displaystyle f(x,y)=-\frac23x-\frac13y^2+o(x^2+y^2)\)。
+
+\item[第 9 题] 令 \(P=e^x(1-\cos y)\)、\(Q=-e^x(y-\sin y)\)，取区域 \(D=\{(x,y):0\le x\le\pi,\ 0\le y\le\sin x\}\)。正向边界由 \(x\) 轴从左向右、再沿 \(L\) 反向组成，且 \(x\) 轴上的积分为零。因此 \(-I=\oint_{\partial D}P\,dx+Q\,dy=\iint_D(Q_x-P_y)\,dxdy=-\iint_D e^xy\,dxdy\)。于是 \(\displaystyle I=\frac12\int_0^\pi e^x\sin^2x\,dx=\frac{e^\pi-1}{5}\)。
+\end{description}
+\end{document}

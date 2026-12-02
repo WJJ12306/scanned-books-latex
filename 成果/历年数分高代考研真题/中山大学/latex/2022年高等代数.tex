@@ -1,0 +1,115 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中山大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）1.（15分）计算行列式
+\[
+D=\begin{vmatrix}2&1&1&1&1\\1&\frac32&1&1&1\\1&1&\frac43&1&1\\1&1&1&\frac54&1\\1&1&1&1&\frac65\end{vmatrix}\text{。}
+\]
+
+\item[第 2 题] （15 分）2.（15分）设 \(\mathbb R^5\) 中的向量组 \(\{\alpha_1,\alpha_2,\alpha_3,\alpha_4\}\) 如下：
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \alpha_1=(0,1,2,1,3)^T,\quad \alpha_2=(1,0,1,2,3)^T,\quad \alpha_3=(1,1,0,-1,4)^T,\quad \alpha_4=(-1,4,4,-2,7)^T\text{。}\)}\]
+
+求一组极大线性无关组，并且将余下的向量用它的线性组合表出。
+
+\item[第 3 题] （20 分）3.（20分）设矩阵
+\[
+A=\begin{pmatrix}-3&-4&4&4\\1&3&-1&-1\\-1&-1&2&1\\-2&-1&2&3\end{pmatrix}\text{，}
+\]
+求：(1) 矩阵 \(A\) 的特征多项式 \(f_A(x)\)；(2) 矩阵 \(A\) 的最小多项式 \(m_A(x)\)；(3) 矩阵 \(A\) 的若当（Jordan）标准型。
+
+\item[第 4 题] （20 分）4.（20分）设数列 \(\{x_n\}_{n=1}^{\infty}\) 满足递推关系
+\[
+\begin{cases}x_{3k+3}=x_{3k-2},\\x_{3k+2}=x_{3k}+x_{3k-1},\\x_{3k+1}=x_{3k}+x_{3k-2},\end{cases}
+\]
+其中 \(k\ge 1\)，并且 \(x_1=x_2=0,\ x_3=1\)，求 \(x_{3k+2}\) 的通项公式。
+
+\item[第 5 题] （20 分）5.（20分）设 \(F:V\to V\) 是 \(n\) 维复线性空间 \(V\) 上的一个线性变换，它的秩 \(\operatorname{rank}F=r\)，证明：存在 \(V\) 的两组基 \(\{\alpha_1,\alpha_2,\ldots,\alpha_n\}\) 和 \(\{\beta_1,\beta_2,\ldots,\beta_n\}\)，满足如下性质：对任意向量 \(\xi\in V\)，若 \(\xi=\sum_{j=1}^{n}k_j\alpha_j\)，则
+\[
+F(\xi)=\sum_{j=1}^{r}k_j\beta_j\text{。}
+\]
+
+\item[第 6 题] （15 分）6.（15分）设 \(A=(a_{ij})\) 为 \(n\) 阶复方阵，证明：若 \(A^2B=BA^2\) 对任意的 \(n\) 阶复方阵 \(B\) 成立，则必有 \(I_n+A\) 可逆或 \(I_n+A^2\) 可逆成立。
+
+\item[第 7 题] （15 分）7.（15分）设 \(A,B,C\) 为 \(n\) 阶复方阵，且 \(C\) 的所有特征值均为实数，证明：若 \(AB-BA=C^2\)，则 \(C^n=O\)。
+
+\item[第 8 题] （15 分）8.（15分）设 \(A,B\) 为 \(n\) 阶正定矩阵，且 \(AB=BA\)。若 \(A\) 的特征值都严格小于 1，则 \(AB-A^2B\) 也是正定矩阵。
+
+\item[第 9 题] （15 分）9.（15分）设 \(A\) 是 \(n\) 阶实方阵，\(f_A(x)\) 是 \(A\) 的特征多项式，且 \(f_A(x)\) 在 \(\mathbb R[x]\) 上有不可约分解
+\[
+f_A(x)=p_1(x)^{l_1}p_2(x)^{l_2}\cdots p_k(x)^{l_k}\text{，}
+\]
+其中 \(\deg(p_i(x))\in\{1,2\}\)，\(l_i\ge1\)，\(i=1,2,\ldots,k\)。证明：
+\[
+\sum_{i=1}^k l_i\operatorname{rank}(p_i(A))\le n\left(\sum_{i=1}^k l_i-1\right)\text{。}
+\]
+其中 \(\operatorname{rank}(p_i(A))\) 是方阵 \(p_i(A)\) 的秩，\(i=1,2,\ldots,k\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(J\) 为全 1 矩阵，则该矩阵为 \(D_0+J\)，其中 \(D_0=\operatorname{diag}(1,\frac12,\frac13,\frac14,\frac15)\)。由行列式引理，\(\det(D_0+J)=\det(D_0)(1+\mathbf 1^{T}D_0^{-1}\mathbf 1)\)。因此
+\[
+D=\frac1{120}(1+1+2+3+4+5)=\boxed{\frac2{15}}\text{。}
+\]
+
+\item[第 2 题] 先验证 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关。若 \(c_1\alpha_1+c_2\alpha_2+c_3\alpha_3=0\)，由前三个坐标依次得到 \(c_2+c_3=0\)、\(c_1+c_3=0\)、\(2c_1+c_2=0\)，从而 \(c_1=c_2=c_3=0\)。又直接计算得
+\[
+\alpha_4=3\alpha_1-2\alpha_2+\alpha_3\text{。}
+\]
+故一组极大线性无关组为 \(\{\alpha_1,\alpha_2,\alpha_3\}\)，余下向量的表示如上。
+
+\item[第 3 题] 计算得 \(\operatorname{tr}A=5\)、\(\operatorname{tr}(A^2)=7\)、\(\operatorname{tr}(A^3)=11\)、\(\det A=2\)。由牛顿恒等式，
+\[
+f_A(x)=x^4-5x^3+9x^2-7x+2=(x-1)^3(x-2)\text{。}
+\]
+因此特征值 \(1\) 的代数重数为 3，特征值 \(2\) 的代数重数为 1。解 \((A-I)x=0\) 可得条件 \(x_2=0\)、\(x_3+x_4=x_1\)，故 \(\dim\ker(A-I)=2\)。所以特征值 1 对应的若当块大小为 2 和 1；特征值 2 对应一个一阶块。于是
+\[
+m_A(x)=(x-1)^2(x-2),\qquad J=\begin{pmatrix}1&1\\0&1\end{pmatrix}\oplus(1)\oplus(2)\text{。}
+\]
+
+\item[第 4 题] 令 \(a_k=x_{3k+1}\)、\(b_k=x_{3k+2}\)、\(c_k=x_{3k+3}\)（\(k\ge0\)）。初值为 \(a_0=b_0=0,c_0=1\)，递推关系给出
+\[
+a_k=c_{k-1}+a_{k-1},\quad b_k=c_{k-1}+b_{k-1},\quad c_k=a_{k-1}\quad(k\ge1)\text{。}
+\]
+由初值及前两个递推式，归纳得 \(a_k=b_k\)。于是 \(b_1=1\)，且对 \(k\ge2\)，\(b_k=b_{k-1}+b_{k-2}\)。令斐波那契数列满足 \(F_0=0,F_1=1,F_k=F_{k-1}+F_{k-2}\)，则
+\[
+\boxed{x_{3k+2}=F_k\quad(k\ge0)}\text{。}
+\]
+
+\item[第 5 题] 取 \(\alpha_{r+1},\ldots,\alpha_n\) 为 \(\ker F\) 的一组基，并将其补成 \(V\) 的一组基 \(\alpha_1,\ldots,\alpha_n\)。由于 \(\alpha_1,\ldots,\alpha_r\) 在 \(\ker F\) 的补空间中，\(F(\alpha_1),\ldots,F(\alpha_r)\) 线性无关，且构成 \(\operatorname{Im}F\) 的一组基。令 \(\beta_j=F(\alpha_j)\)（\(1\le j\le r\)），再将它们补成 \(V\) 的一组基 \(\beta_1,\ldots,\beta_n\)。于是 \(F(\alpha_j)=0\)（\(j>r\)），故对任意 \(\xi=\sum_{j=1}^n k_j\alpha_j\)，有 \(F(\xi)=\sum_{j=1}^r k_j\beta_j\)。
+
+\item[第 6 题] 令 \(M=A^2\)。题设说明 \(M\) 与每个 \(n\) 阶复方阵都可交换，特别是与所有矩阵单位 \(E_{ij}\) 可交换，故 \(M=cI_n\)（某个 \(c\in\mathbb C\)）。若 \(c\ne-1\)，则 \(I_n+A^2=(1+c)I_n\) 可逆。若 \(c=-1\)，则
+\[
+(I_n+A)(I_n-A)=I_n-A^2=2I_n\text{，}
+\]
+所以 \(I_n+A\) 可逆。
+
+\item[第 7 题] 对题设等式取迹，得 \(\operatorname{tr}(C^2)=\operatorname{tr}(AB-BA)=0\)。设 \(C\) 的特征值按代数重数为 \(\lambda_1,\ldots,\lambda_n\)。由于 \(C\) 的特征值均为实数，且 \(\operatorname{tr}(C^2)=\sum_{i=1}^n\lambda_i^2=0\)，可知每个 \(\lambda_i=0\)。因此 \(C\) 的特征多项式为 \(x^n\)，由 Cayley–Hamilton 定理，\(C^n=O\)。
+
+\item[第 8 题] 正定矩阵为实对称矩阵。由于 \(A,B\) 实对称且可交换，它们可同时正交对角化。设共同正交基下 \(A=\operatorname{diag}(a_1,\ldots,a_n)\)、\(B=\operatorname{diag}(b_1,\ldots,b_n)\)。正定性及题设给出 \(0<a_i<1\)、\(b_i>0\)。于是
+\[
+AB-A^2B=\operatorname{diag}\bigl(a_1(1-a_1)b_1,\ldots,a_n(1-a_n)b_n\bigr)\text{，}
+\]
+其对角元全为正，故 \(AB-A^2B\) 正定。
+
+\item[第 9 题] 令 \(d_i=\deg p_i\)。若 \(d_i=1\)，则 \(p_i(x)=x-\lambda\)，且 \(\lambda\) 是 \(A\) 的特征值，故 \(\dim\ker p_i(A)\ge1=d_i\)。若 \(d_i=2\)，因 \(p_i\) 在实数域上不可约，它有一对不同的共轭复根；二者都是复化矩阵的特征值，对应的特征向量线性无关且均属于 \(\ker p_i(A)\) 的复化空间。因此 \(\dim_{\mathbb R}\ker p_i(A)\ge2=d_i\)。所以 \(\operatorname{rank}(p_i(A))\le n-d_i\)。又 \(n=\deg f_A=\sum_{i=1}^k l_i d_i\)，从而
+\[
+\sum_{i=1}^k l_i\operatorname{rank}(p_i(A))\le\sum_{i=1}^k l_i(n-d_i)=n\sum_{i=1}^k l_i-n=n\left(\sum_{i=1}^k l_i-1\right)\text{，}
+\]
+得证。
+\end{description}
+\end{document}

@@ -1,0 +1,100 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东师范大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 $\displaystyle \lim_{x\to 0^+}\frac{\sqrt{1-e^{-x^2}}-\sqrt{1-\cos x}}{\sqrt{\sin x}}$。
+
+\item[第 2 题] 计算积分 $\displaystyle \int_0^1\frac{1}{x+\sqrt{1-x^2}}\,dx$。
+
+\item[第 3 题] 求级数 $\displaystyle\sum_{n=1}^{\infty}\frac{n(n+3)}{2^n}$ 的和。
+
+\item[第 4 题] 设 $D$ 是由 $y=x^3$、$y=c^3$ 和 $x=-c$（$c\ne0$）所围成的积分区域，$f(x)$ 是 $\mathbb R$ 上的连续函数，计算二重积分 $\displaystyle I=\iint_D x\bigl(1+yf(|\sin x|+\cos y)\bigr)\,dx\,dy$。
+
+\item[第 5 题] 设空间区域 $\Omega$ 是 $yOz$ 面内曲线 $y^2+z^4-4z^2=0$、$z\ge0$ 绕 $z$ 轴旋转一周所形成的曲面与 $xOy$ 平面所围成。在点 $(x,y,z)\in\Omega$ 处密度为 $\mu(x,y,z)=z$，求其重心的坐标。
+
+\item[第 6 题] 设 $a>1$，函数 $f(x)=\begin{cases}x^a,&x\text{ 为有理数},\\0,&x\text{ 为无理数},\end{cases}$ 讨论 $f$ 在 $[0,+\infty)$ 上的可微性，并在端点求右导数。
+
+\item[第 7 题] 证明含参量积分 $\displaystyle\int_0^{+\infty}e^{-ax^2}\,dx$ 在 $0<a_0\le a<+\infty$ 上一致收敛；此外，它在 $0<a<+\infty$ 上是否一致收敛？请给出证明。
+
+\item[第 8 题] 设函数 $f(x)$ 在闭区间 $[a,b]$ 上可导，满足 $f'_+(a)<f'_-(b)$。若 $f'_+(a)<c<f'_-(b)$，证明存在点 $\xi\in(a,b)$，使得 $f'(\xi)=c$。
+
+\item[第 9 题] 给出函数 $\alpha(x)=2[x]-[2x]$ 的最小正周期并加以证明（$[x]$ 表示不超过 $x$ 的最大整数）。
+
+\item[第 10 题] 设 $\alpha>0$，证明：若 $nx_n=1+o(n^{-\alpha})$，则数列 $x_1+x_2+\cdots+x_n-\ln n$ 收敛。
+
+\item[第 11 题] 设一元函数 $f(x)$ 在 $[0,+\infty)$ 上可导，且存在正数 $A<B$，使得 $A\le |f'(x)|\le B$。证明函数 $f(\sqrt{x^2+y^2})$ 在 $\mathbb R^2$ 上一致连续，但函数 $f(x^3+y^3)$ 在 $\{(x,y)\in\mathbb R^2:x^3+y^3\ge0\}$ 上不一致连续。
+
+\item[第 12 题] 设数列 $\{a_n\}$ 满足 $(2-a_n)a_{n+1}=1$。证明：
+
+（1）存在正整数 $k$，使得 $a_k\le1$；
+
+（2）数列 $\{a_n\}$ 极限存在，并求出该极限的值；
+
+（3）若 $a_1\ne1$，则 $a_n$（$n=1,2,\ldots$）两两不相等；
+
+（4）满足题设条件并且 $a_1\ne1$ 的数列 $\{a_n\}$ 存在。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 $x\to0^+$ 时，$\sqrt{1-e^{-x^2}}=x+O(x^3)$，$\sqrt{1-\cos x}=\frac{x}{\sqrt2}+O(x^3)$，且 $\sqrt{\sin x}\sim\sqrt{x}$。因此原式为 $\frac{(1-1/\sqrt2)x+O(x^3)}{\sqrt{x}(1+o(1))}\to0$，极限为 $0$。
+
+\item[第 2 题] 令 $x=\sin t$，则 $t\in[0,\pi/2]$，积分化为 $I=\int_0^{\pi/2}\frac{\cos t}{\sin t+\cos t}\,dt$。作代换 $t\mapsto\frac\pi2-t$ 可知 $I=\int_0^{\pi/2}\frac{\sin t}{\sin t+\cos t}\,dt$。两式相加得 $2I=\frac\pi2$，故积分为 $\frac\pi4$。
+
+\item[第 3 题] 利用 $\sum_{n=1}^{\infty}nr^n=\frac{r}{(1-r)^2}$、$\sum_{n=1}^{\infty}n^2r^n=\frac{r(1+r)}{(1-r)^3}$，取 $r=\frac12$，得 $\sum n2^{-n}=2$、$\sum n^2 2^{-n}=6$。所以原级数之和为 $6+3\cdot2=12$。
+
+\item[第 4 题] 先设 $c>0$。此时 $D$ 可写为 $-c\le x\le c$、$x^3\le y\le c^3$。积分中不含 $f$ 的部分为 $\int_{-c}^c x(c^3-x^3)\,dx=-\frac{2c^5}{5}$。记含 $f$ 的部分为 $J$。将 $x=u$ 与 $x=-u$ 配对，并用 $|\sin(-u)|=|\sin u|$，得
+
+\[\adjustbox{max width=\linewidth}{\(\displaystyle J=\int_0^c u\left(\int_{u^3}^{c^3} y f(|\sin u|+\cos y)\,dy-\int_{-u^3}^{c^3}y f(|\sin u|+\cos y)\,dy\right)du
+=-\int_0^c u\int_{-u^3}^{u^3}y f(|\sin u|+\cos y)\,dy\,du=0,\)}\]
+
+因为被积函数关于 $y$ 为奇函数。故 $I=-\frac{2c^5}{5}$。若 $c<0$，变换 $(x,y)\mapsto(-x,-y)$ 将 $D_c$ 映到 $D_{-c}$；含 $f$ 的积分在此变换下不变，仍为零，而不含 $f$ 的部分变号。因此同一公式仍成立，答案为 $\boxed{-\frac{2c^5}{5}}$。
+
+\item[第 5 题] 旋转所得区域可写为 $0\le z\le2$、$x^2+y^2\le z^2(4-z^2)$。由对称性，$\bar x=\bar y=0$。质量为
+\[
+M=\int_0^2 z\,\pi z^2(4-z^2)\,dz=\frac{16\pi}{3}.
+\]
+关于 $xOy$ 平面的第一矩为
+\[
+M_z=\int_0^2 z^2\,\pi z^2(4-z^2)\,dz=\pi\left(\frac{128}{5}-\frac{128}{7}\right)=\frac{256\pi}{35}.
+\]
+因此 $\bar z=M_z/M=\frac{48}{35}$，重心为 $\boxed{(0,0,48/35)}$。
+
+\item[第 6 题] 对于任意 $x_0>0$，取分别趋于 $x_0$ 的有理数列和无理数列，函数值分别趋于 $x_0^a>0$ 和 $0$。因此 $f$ 在 $x_0$ 处不连续，故不可微。
+
+在 $x=0$ 处，$f(0)=0$，对 $h>0$ 有
+\[\frac{f(h)-f(0)}{h}=\begin{cases}h^{a-1},&h\text{ 为有理数},\\0,&h\text{ 为无理数}\text{。}\end{cases}\]
+由于 $a>1$，右侧在 $h\to0^+$ 时趋于 $0$，故 $f'_+(0)=0$。
+
+因此，在上述定义域内，所有内点均不可微；端点 $0$ 的右导数为 $0$。
+
+\item[第 7 题] 在 $a\ge a_0>0$ 时，$0\le e^{-ax^2}\le e^{-a_0x^2}$，且 $\int_0^{+\infty}e^{-a_0x^2}\,dx<\infty$。由比较判别法，积分在 $a\ge a_0$ 上一致收敛。对参数范围 $a>0$，一致收敛的柯西条件要求尾积分对 $a$ 一致趋于零，但对任意 $R>0$，$\sup_{a>0}\int_R^{+\infty}e^{-ax^2}\,dx=+\infty$（令 $a\to0^+$ 即可）。故在 $0<a<+\infty$ 上不一致收敛。
+
+\item[第 8 题] 令 $g(x)=f(x)-cx$，则 $g'_+(a)=f'_+(a)-c<0$，$g'_-(b)=f'_-(b)-c>0$。由单侧导数的定义，存在靠近 $a$ 的内部点使 $g(x)<g(a)$，也存在靠近 $b$ 的内部点使 $g(x)<g(b)$。函数 $g$ 在 $[a,b]$ 上连续，故在该区间取得最小值；上述不等式说明最小值不在端点，因而在某个 $\xi\in(a,b)$ 处取得。由费马定理，$g'(\xi)=0$，于是 $f'(\xi)=c$。
+
+\item[第 9 题] 写 $x=n+r$，其中 $n\in\mathbb Z$、$0\le r<1$，则 $\alpha(x)=-\lfloor2r\rfloor$。所以当 $0\le r<\frac12$ 时 $\alpha(x)=0$，当 $\frac12\le r<1$ 时 $\alpha(x)=-1$。其不连续点集恰为 $\frac12\mathbb Z$。若 $T>0$ 是周期，不连续点集平移后不变，故 $T\in\frac12\mathbb Z$。若 $T$ 是奇数个半周期，则 $\alpha(T)=-1\ne\alpha(0)$，不可能是周期；因此正周期必须是正整数。又 $1$ 确为周期，故最小正周期为 $\boxed{1}$。
+
+\item[第 10 题] 写成 $nx_n=1+\varepsilon_n$，其中 $\varepsilon_n=o(n^{-\alpha})$。于是 $x_n=\frac1n+r_n$，其中 $r_n=\varepsilon_n/n=o(n^{-\alpha-1})$。因 $\alpha>0$，级数 $\sum r_n$ 绝对收敛。另一方面，$\sum_{k=1}^n\frac1k-\ln n$ 收敛（趋于欧拉常数）。故 $\sum_{k=1}^n x_k-\ln n=\left(\sum_{k=1}^n\frac1k-\ln n\right)+\sum_{k=1}^n r_k$ 收敛。
+
+\item[第 11 题] 对 $u,v\ge0$，由中值定理及 $|f'|\le B$，有 $|f(u)-f(v)|\le B|u-v|$。又 $\bigl|\sqrt{x^2+y^2}-\sqrt{X^2+Y^2}\bigr|\le\sqrt{(x-X)^2+(y-Y)^2}$，故第一个函数是 Lipschitz 函数，从而一致连续。
+对任意 $u,v\ge0$，由中值定理有 $|f(u)-f(v)|\ge A|u-v|$。取 $P_n=(n,0)$、$Q_n=((n^3+1)^{1/3},0)$，则 $\|P_n-Q_n\|=(n^3+1)^{1/3}-n\to0$，而两个函数值之差为 $|f(n^3+1)-f(n^3)|\ge A$。故在 $x^3+y^3\ge0$ 的定义域上该复合函数不一致连续。
+
+\item[第 12 题] 若 $a_1=1$，递推式给出 $a_n=1$ 对所有 $n$ 成立，前两结论显然成立。若 $a_1\ne1$，则递推关系保证所有 $a_n\ne1$；令 $b_n=1/(a_n-1)$，由递推式得 $b_{n+1}=b_n-1$。于是
+\[
+a_n=1+\frac{1}{b_1-(n-1)}=1+\frac{1}{\frac1{a_1-1}-n+1}.
+\]
+题设数列对每个正整数 $n$ 均有定义，因此上式分母不为零。取充分大的 $k$，使分母为负，便有 $a_k<1$，证明（1）。上式还直接给出 $a_n\to1$，证明（2）；分母随 $n$ 严格变化，故各项两两不相等，证明（3）。最后取 $a_1=0$，可得 $a_n=1-\frac1n$，且 $(2-a_n)a_{n+1}=\frac{n+1}{n}\cdot\frac{n}{n+1}=1$，这是满足条件且 $a_1\ne1$ 的数列，证明（4）。
+\end{description}
+\end{document}

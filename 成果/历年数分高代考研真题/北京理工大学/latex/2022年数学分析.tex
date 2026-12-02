@@ -1,0 +1,120 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京理工大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题。
+
+1. 求极限 $\displaystyle\lim_{x\to0}\frac{\sin 4x}{\sqrt{1+x}-1}$。
+
+2. 求极限 $\displaystyle\lim_{n\to+\infty}\frac{\sqrt{n+\sqrt n}-\sqrt n}{\sqrt[n]{3^n+2^n}}$。
+
+3. 已知 $\begin{cases}y=t^2-t+1,\\x=e^{2t},\end{cases}$ 求 $\dfrac{d^2y}{dx^2}$。
+
+4. 计算 $\displaystyle\iint_D(\sqrt{x}+y)\,dx\,dy$，其中 $D=\{(x,y)\mid 0\le x\le1,\ x\le y\le2x\}$。
+
+5. 计算 $\displaystyle\int_L x\,dy-y\,dx$，其中 $L$：$x^2+y^2=1$，取逆时针方向。
+
+6. 设 $f$ 有连续的二阶偏导数，且 $z=f(u,v)$，其中 $u=2x+y,\ v=x^2$，求 $\dfrac{\partial z}{\partial x},\ \dfrac{\partial z}{\partial y},\ \dfrac{\partial^2z}{\partial x^2},\ \dfrac{\partial^2z}{\partial x\partial y}$。
+
+\item[第 2 题] 二、证明题。
+
+1. 证明：$\dfrac{\tan x}{x}>\dfrac{x}{\sin x}$，其中 $x\in(0,\frac\pi2)$。
+
+2. 已知 $z=x^2F\left(\dfrac{y}{x^2}\right)$，其中 $F(u)$ 的一阶偏导数存在，证明：$x\dfrac{\partial z}{\partial x}+2y\dfrac{\partial z}{\partial y}=2z$。
+
+3. 证明：级数 $\displaystyle\sum_{n=1}^{+\infty}\dfrac{(2n-1)!!}{n!3^n}$ 收敛。
+
+4. 证明：广义积分 $\displaystyle\int_0^1\dfrac{\ln x}{\sqrt{x}}\,dx$ 收敛。
+
+\item[第 3 题] 三、已知 $y=\arctan x$，证明：
+
+(1) $2xy'+(1+x^2)y''=0$；
+
+(2) 求 $y^{(n)}$。
+
+\item[第 4 题] 四、已知 $a_1=2,\ a_{n+1}=\dfrac12\left(a_n+\dfrac1{a_n}\right)$，证明：
+
+(1) 数列 $\{a_n\}$ 收敛；
+
+(2) $\displaystyle\sum_{n=1}^{+\infty}\left(\dfrac{a_n}{a_{n+1}}-1\right)$ 收敛。
+
+\item[第 5 题] 五、已知幂级数 $\displaystyle\sum_{n=1}^{+\infty}(-1)^n n(n+1)x^n$。
+
+(1) 求幂级数的收敛半径、收敛区间以及和函数。
+
+(2) 计算 $\displaystyle\sum_{n=1}^{+\infty}\dfrac{(-1)^n n(n+1)}{4^n}$。
+
+\item[第 6 题] 六、已知二元函数 $f(x,y)=\begin{cases}\dfrac{x^2+y^2}{x^2-y^2}xy,&x^2\ne y^2;\\0,&(x,y)=(0,0).\end{cases}$
+
+(1) 求 $f_x(0,y)$；
+
+(2) 证明：$f_{xy}(0,0)=-1$。
+
+\item[第 7 题] 七、已知函数 $f(x)$ 在 $[0,1]$ 上连续、在 $(0,1)$ 上可导，且 $f(1)=3\int_0^{1/3}e^{x-1}f(x)\,dx$。证明：存在 $\xi\in(0,1)$，使得 $f(\xi)+f'(\xi)=0$。
+
+\item[第 8 题] 八、已知函数 $f(x)$ 在 $[a,+\infty)$ 上连续，且 $\lim_{x\to+\infty}f(x)$ 存在。证明：
+
+(1) 函数 $f(x)$ 有界。
+
+(2) 存在 $\xi\in[a,+\infty)$，使得 $f(\xi)$ 为 $f(x)$ 在 $[a,+\infty)$ 上的最大值或最小值。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 有理化得 $\displaystyle\frac{\sin4x}{\sqrt{1+x}-1}=\frac{\sin4x}{x}(\sqrt{1+x}+1)$，故极限为 $8$。
+
+2. 分子等于 $\displaystyle\frac{\sqrt n}{\sqrt{n+\sqrt n}+\sqrt n}\to\frac12$，分母趋于 $3$，故极限为 $\frac16$。
+
+3. $\displaystyle\frac{dy}{dx}=\frac{2t-1}{2e^{2t}}$，再对 $x$ 求导得 $\displaystyle\frac{d^2y}{dx^2}=(1-t)e^{-4t}$。
+
+4. $\displaystyle\int_0^1\int_x^{2x}(\sqrt{x}+y)\,dy\,dx=\frac25+\frac12=\frac9{10}$。
+
+5. 由格林公式，积分等于 $\displaystyle\iint_{x^2+y^2\le1}2\,dx\,dy=2\pi$。
+
+6. 由链式法则，$z_x=2f_u+2xf_v$，$z_y=f_u$，$z_{xx}=4f_{uu}+8xf_{uv}+4x^2f_{vv}+2f_v$，$z_{xy}=2f_{uu}+2xf_{uv}$。右侧偏导数均在 $(u,v)=(2x+y,x^2)$ 处取值。
+
+\item[第 2 题] 1. 令 $H(x)=2\ln(\sin x/x)-\ln\cos x$，则 $H(0+)=0$，且 $H'(x)=K(x)/(x\sin x\cos x)$，其中 $K(x)=x(1+\cos^2x)-2\sin x\cos x$。由 $\tan x>x$，得 $K'(x)=\sin^2x(3-2x\cot x)>0$。又 $K(0)=0$，故 $H(x)>0$，这等价于所证不等式。
+
+2. 令 $u=y/x^2$，则 $z_x=2xF(u)-2yF'(u)/x$，$z_y=F'(u)$，因此 $xz_x+2yz_y=2x^2F(u)=2z$。
+
+3. 记通项为 $a_n$，则 $a_{n+1}/a_n=(2n+1)/(3n+3)\to2/3<1$，由比值判别法知级数收敛。
+
+4. 令 $x=t^2$，则积分等于 $4\int_0^1\ln t\,dt=-4$，故收敛。
+
+\item[第 3 题] (1) 由 $y'=1/(1+x^2)$、$y''=-2x/(1+x^2)^2$，直接代入即得。
+
+(2) 对 $n\ge1$，由 $\displaystyle y'=\frac1{2i}\left(\frac1{x-i}-\frac1{x+i}\right)$，得到
+\[\adjustbox{max width=\linewidth}{\(\displaystyle y^{(n)}=\frac{(-1)^{n-1}(n-1)!}{2i}\left(\frac1{(x-i)^n}-\frac1{(x+i)^n}\right)=\frac{(-1)^{n-1}(n-1)!}{(1+x^2)^{n/2}}\sin\left(n\left(\frac\pi2-\arctan x\right)\right)\text{。}\)}\]
+
+
+\item[第 4 题] (1) 由递推式，$a_{n+1}-1=(a_n-1)^2/(2a_n)>0$，且 $a_n-a_{n+1}=(a_n^2-1)/(2a_n)>0$。因此 $a_n>1$ 且递减，极限存在；代入递推式得极限为 $1$。
+
+(2) 令 $q_n=a_n-1$，则 $q_{n+1}=q_n^2/(2a_n)<q_n/2$，故 $\sum q_n$ 收敛。又 $0\le a_n/a_{n+1}-1=(a_n^2-1)/(a_n^2+1)\le q_n$，由比较判别法知所给级数收敛。
+
+\item[第 5 题] (1) 收敛半径 $R=1$。在 $x=\pm1$ 时通项不趋于零，故收敛区间为 $(-1,1)$。由 $\displaystyle\sum_{n=1}^\infty n(n+1)t^n=2t/(1-t)^3$，得和函数 $\displaystyle S(x)=-2x/(1+x)^3$。
+
+(2) 取 $x=1/4$，得所求和为 $-32/125$。
+
+\item[第 6 题] 当 $y\ne0$ 时，$f(0,y)=0$，故 $\displaystyle f_x(0,y)=\lim_{h\to0}\frac{f(h,y)}h=\lim_{h\to0}\frac{y(h^2+y^2)}{h^2-y^2}=-y$。当 $y=0$ 时同样有 $f_x(0,0)=0$。因此 $f_x(0,y)=-y$，从而 $f_{xy}(0,0)=-1$。
+
+\item[第 7 题] 令 $g(x)=e^xf(x)$。题设等式可写为 $g(1)=3\int_0^{1/3}g(x)\,dx$。由积分中值定理，存在 $c\in[0,1/3]$ 使 $g(c)=g(1)$。在 $[c,1]$ 上应用罗尔定理，得到 $\xi\in(c,1)$ 使 $g'(\xi)=e^\xi(f(\xi)+f'(\xi))=0$，故 $f(\xi)+f'(\xi)=0$。
+
+\item[第 8 题] 将极限理解为有限实数，记为 $L$。
+
+(1) 由极限存在，$f$ 在充分远的尾部有界；在剩余的紧区间上由连续性有界，故 $f$ 在整个区间有界。
+
+(2) 若存在 $x_0$ 使 $f(x_0)>L$，则充分远的尾部满足 $f(x)<f(x_0)$，故全局最大值在某个紧区间上取得。若不存在这样的点，但存在 $x_1$ 使 $f(x_1)<L$，同理可得全局最小值在某个紧区间上取得。若两种点均不存在，则 $f\equiv L$，最大值和最小值均取得。
+\end{description}
+\end{document}

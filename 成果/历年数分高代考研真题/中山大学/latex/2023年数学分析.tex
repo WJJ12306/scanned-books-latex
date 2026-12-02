@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中山大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）计算积分。1.（7分）\(\displaystyle \int \frac{1+x^4}{1+x^6}\,dx\)。2.（8分）\(\displaystyle \int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}\,dx\)。
+
+\item[第 2 题] （15 分）二、（15分）判别敛散性。（1）（7分）\(\displaystyle \sum_{n=1}^{\infty}2022^n\sin\frac{\pi}{2023^n}\)。（2）（8分）\(\displaystyle \sum_{n=1}^{\infty}(-1)^n\frac{1}{2^n}\left(1+\frac1n\right)^{n^2}\)。
+
+\item[第 3 题] （15 分）三、（15分）求 \(f(x)=\displaystyle\frac{x^2}{(1+x^2)^2}\) 在 \(x=0\) 处的幂级数展开式。
+
+\item[第 4 题] （15 分）四、（15分）设 \(f(x)\) 为 \(( -\infty,+\infty)\) 上的连续函数，且当 \(x\ne0\) 时，有 \(|f(x)|<|x|\)，定义 \(f_1(x)=f(x),\ f_2(x)=f(f_1(x)),\ldots,\ f_{n+1}(x)=f(f_n(x)),\ldots\)。求证：\(\{f_n(x)\}\) 在任意有限区间 \([-a,a]\) 上一致收敛于 \(0\)。
+
+\item[第 5 题] （15 分）五、（15分）设 \(f(x)\) 是以 \(2\pi\) 为周期的函数，其傅里叶级数展开系数为 \(a_0,a_n,b_n\ (n=1,2,\ldots)\)。若存在 \(L\in(0,1]\)，使得对任意的 \(x,y\)，有 \(|f(x)-f(y)|\le L|x-y|^\alpha\)。求证：\(a_n,b_n=O\!\left(\frac1{n^\alpha}\right)\)，即存在常数 \(D>0\)，使得 \(|a_n|,|b_n|\le\frac{D}{n^\alpha}\)。
+
+\item[第 6 题] （15 分）六、（15分）求重积分 \(\displaystyle\iint_{|x|+|y|\le1}\cos(x+y)\,dx\,dy\)。
+
+\item[第 7 题] （15 分）七、（15分）求椭球面 \(\displaystyle\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1\ (a,b,c>0)\) 上一点处的切平面，使得该平面与坐标平面围成的立体的体积最小。
+
+\item[第 8 题] （15 分）八、（15分）求曲线积分 \(\displaystyle\int_L e^y\cos x\,dx+(e^y\sin x-x^2)\,dy\)。其中 \(L\) 为右半圆 \(x^2+y^2=ay\ (y\ge0)\)，方向从 \((0,0)\) 到 \((0,a)\)。
+
+\item[第 9 题] （15 分）九、（15分）求 \(\displaystyle\iint_\Sigma x^2\,dy\,dz\)，\(\Sigma\) 为 \((x-1)^2+(y-2)^2+(z-3)^2=1\)，方向取外侧。
+
+\item[第 10 题] （15 分）十、（15分）已知 \(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\) 在 \((x_0,y_0)\) 的一个邻域内存在，且 \(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\) 在 \((x_0,y_0)\) 处可微，证明：\(\displaystyle\frac{\partial^2f}{\partial x\partial y}(x_0,y_0)=\frac{\partial^2f}{\partial y\partial x}(x_0,y_0)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 分解为 \(\frac{1+x^4}{1+x^6}=\frac{2}{3(1+x^2)}+\frac{x^2+1}{3(x^4-x^2+1)}\)。令 \(G(x)=\arctan(x-1/x)\)（\(x<0\)），\(G(x)=\arctan(x-1/x)+\pi\)（\(x>0\)），并令 \(G(0)=\pi/2\)，则 \(G'(x)=\frac{x^2+1}{x^4-x^2+1}\)，包括在 \(x=0\) 处的连续延拓。因此原积分为 \(\frac23\arctan x+\frac13G(x)+C\)。2. 令积分为 \(I\)，作代换 \(x\mapsto\pi/2-x\) 得 \(I=\int_0^{\pi/2}\frac{\sin x}{\sin x+\cos x}\,dx\)。两式相加得 \(2I=\pi/2\)，故 \(I=\pi/4\)。
+
+\item[第 2 题] （1）当 \(n\to\infty\) 时，\(\sin(\pi/2023^n)\sim\pi/2023^n\)，故通项与 \(\pi(2022/2023)^n\) 等价。后者为收敛的几何级数，原级数收敛。（2）设通项为 \(a_n\)，则 \(\sqrt[n]{|a_n|}=\frac12(1+1/n)^n\to e/2>1\)。因此通项不趋于零，级数发散。
+
+\item[第 3 题] 按麦克劳林展开，利用 \((1+t)^{-2}=\sum_{n=0}^{\infty}(-1)^n(n+1)t^n\)（\(|t|<1\)），取 \(t=x^2\)，得 \[\frac{x^2}{(1+x^2)^2}=\sum_{n=0}^{\infty}(-1)^n(n+1)x^{2n+2},\qquad |x|<1.\] 收敛半径为 \(1\)；在 \(x=\pm1\) 时级数通项不趋于零，故端点发散。
+
+\item[第 4 题] 由连续性及 \(|f(x)|<|x|\)（\(x\ne0\)），令 \(x\to0\) 得 \(f(0)=0\)。固定 \(x\)，记 \(z_n=f_n(x)\)，则 \(|z_{n+1}|<|z_n|\)（只要 \(z_n\ne0\)）；若某项为零，后续各项也为零。因此 \(|z_n|\) 单调不增并有极限 \(r\ge0\)。若 \(r>0\)，由有界数列 \(z_n\) 可取子列 \(z_{n_j}\to z\)，且 \(|z|=r\)。连续性给出 \(|f(z)|=\lim_j|z_{n_j+1}|=r=|z|\)，与 \(z\ne0\) 时的严格不等式矛盾。故 \(f_n(x)\to0\) 对每个 \(x\) 成立。每个 \(g_n(x)=|f_n(x)|\) 在紧区间 \([-a,a]\) 上连续，且 \(g_n\downarrow0\)。由 Dini 定理，\(g_n\) 在该区间上一致趋于零，即所求。
+
+\item[第 5 题] 令 \(c_n=(2\pi)^{-1}\int_{-\pi}^{\pi}f(x)e^{-inx}\,dx\)，取 \(h=\pi/n\)。由周期性平移积分变量，有 \(\int_{-\pi}^{\pi}f(x+h)e^{-inx}\,dx=e^{inh}\int_{-\pi}^{\pi}f(x)e^{-inx}\,dx=-\int_{-\pi}^{\pi}f(x)e^{-inx}\,dx\)。故 \[2|c_n|=\left|\frac1{2\pi}\int_{-\pi}^{\pi}(f(x+h)-f(x))e^{-inx}\,dx\right|\le Lh^\alpha=L\pi^\alpha n^{-\alpha}.\] 对实函数，\(|a_n|,|b_n|\le2|c_n|\)，取 \(D=L\pi^\alpha\) 即得结论。
+
+\item[第 6 题] 令 \(u=x+y,\ v=x-y\)，则 \(|x|+|y|=\max(|u|,|v|)\)，积分区域变为 \([-1,1]^2\)，且 \(dx\,dy=\frac12du\,dv\)。因此 \[\iint_{|x|+|y|\le1}\cos(x+y)\,dx\,dy=\frac12\int_{-1}^1\int_{-1}^1\cos u\,dv\,du=2\sin1.\]
+
+\item[第 7 题] 设切点为 \((x_0,y_0,z_0)\)。切平面为 \(xx_0/a^2+yy_0/b^2+zz_0/c^2=1\)，其与坐标轴截距的绝对值分别为 \(a^2/|x_0|,b^2/|y_0|,c^2/|z_0|\)，故围成的四面体体积为 \(a^2b^2c^2/(6|x_0y_0z_0|)\)。因此要使体积最小，须在椭球约束下最大化 \(|x_0y_0z_0|\)。令 \(u=x_0/a,v=y_0/b,w=z_0/c\)，则 \(u^2+v^2+w^2=1\)，且由均值不等式 \(u^2v^2w^2\le1/27\)，等号当且仅当 \(|u|=|v|=|w|=1/\sqrt3\)。故最小体积为 \(\sqrt3abc/2\)；例如取第一卦限切点，所求切平面为 \(\frac{x}{a\sqrt3}+\frac{y}{b\sqrt3}+\frac{z}{c\sqrt3}=1\)。其余对称切点也取得同一最小值。
+
+\item[第 8 题] 因为 \(d(e^y\sin x)=e^y\cos x\,dx+e^y\sin x\,dy\)，所以原积分等于 \([e^y\sin x]_{(0,0)}^{(0,a)}-\int_Lx^2\,dy=-\int_Lx^2\,dy\)。按题给方向参数化右半圆：\(x=\frac a2\sin t,\ y=\frac a2(1-\cos t)\)，\(0\le t\le\pi\)。于是 \[\int_Lx^2\,dy=\frac{a^3}{8}\int_0^\pi\sin^3t\,dt=\frac{a^3}{6}.\] 因此原积分为 \(-\frac{a^3}{6}\)。
+
+\item[第 9 题] 将积分视为向量场 \(\mathbf F=(x^2,0,0)\) 的外向通量。由散度定理，\[\iint_\Sigma x^2\,dy\,dz=\iiint_B\nabla\cdot\mathbf F\,dV=\iiint_B2x\,dV,\] 其中 \(B\) 是球心为 \((1,2,3)\)、半径为 \(1\) 的球。球内 \(x\) 的平均值为球心坐标 \(1\)，故结果为 \(2\cdot1\cdot\frac{4\pi}{3}=\frac{8\pi}{3}\)。
+
+\item[第 10 题] 记 \(P=f_x\)、\(Q=f_y\)，并设 \(B=\partial_y f_x(x_0,y_0)\)、\(C=\partial_x f_y(x_0,y_0)\)。由 \(P,Q\) 在该点可微，存在常数 \(A,D\)，使得 \[P(x_0+u,y_0+v)=P(x_0,y_0)+Au+Bv+o(\sqrt{u^2+v^2}),\] \[Q(x_0+u,y_0+v)=Q(x_0,y_0)+Cu+Dv+o(\sqrt{u^2+v^2}).\] 对充分小的 \(h>0\)，记 \[\Delta_h=f(x_0+h,y_0+h)-f(x_0,y_0+h)-f(x_0+h,y_0)+f(x_0,y_0).\] 对函数 \(x\mapsto f(x,y_0+h)-f(x,y_0)\) 应用一元中值定理，存在 \(\theta_h\in(0,1)\)，使得 \[\Delta_h=h\bigl[P(x_0+\theta_h h,y_0+h)-P(x_0+\theta_h h,y_0)\bigr]=Bh^2+o(h^2).\] 同理，对函数 \(y\mapsto f(x_0+h,y)-f(x_0,y)\) 应用一元中值定理，存在 \(\eta_h\in(0,1)\)，使得 \[\Delta_h=h\bigl[Q(x_0+h,y_0+\eta_h h)-Q(x_0,y_0+\eta_h h)\bigr]=Ch^2+o(h^2).\] 两式相减并除以 \(h^2\)，令 \(h\to0^+\)，得到 \(B=C\)，即所证混合偏导数相等。
+\end{description}
+\end{document}

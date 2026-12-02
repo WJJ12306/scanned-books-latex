@@ -1,0 +1,63 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 合肥工业大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）解答下列问题。1.（10分）求 \(\displaystyle \int_0^{\pi/2}\frac{1}{4\cos^2 x+\sin^2 x}\,dx\)。2.（10分）给出 Riemann 积分 \(\displaystyle \int_a^b f(x)\,dx\) 的定义，并求极限 \(\displaystyle \lim_{n\to\infty}\sum_{i=0}^{n-1}\left(\frac{i}{n}\right)^5\frac{1}{n}\)。
+
+\item[第 2 题] （15 分）二、（15分）设 \(\displaystyle y=\frac{x^3-1}{x^2-2x-3}\)，求 \(y^{(n)}\)，其中 \(n\ge 2\)。
+
+\item[第 3 题] （15 分）三、（15分）设 \(0<x_1<\frac1q\)，其中 \(0<q\le1\)，且 \(x_{n+1}=x_n(1-qx_n)\)，证明：\(\displaystyle\lim_{n\to\infty}nx_n=\frac1q\)。
+
+\item[第 4 题] （15 分）四、（15分）设 \(f(x)\) 在 \([0,\frac{\pi}{2}]\) 上可导，且 \(\displaystyle\int_0^{\pi/2}f(x)\sin x\,dx=0\)，证明：存在 \(\xi\in(0,\frac{\pi}{2})\)，使得 \(f(\xi)=-f'(\xi)\tan\xi\)。
+
+\item[第 5 题] （10 分）五、（10分）证明：当 \(0<x<\pi\) 时，有 \(\displaystyle\sin\frac{x}{2}>\frac{x}{\pi}\)。
+
+\item[第 6 题] （15 分）六、（15分）证明：函数 \(\displaystyle f(x,y)=\begin{cases}\frac{x^2y}{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0\end{cases}\) 在点 \((0,0)\) 处连续且偏导数存在，在 \((0,0)\) 处不可微。
+
+\item[第 7 题] （15 分）七、（15分）计算二重积分 \(\displaystyle I=\iint_D|x^2+y^2-2|\,dx\,dy\)。其中 \(D\) 是由 \(x^2+y^2\le3\)、\(y\ge0\) 确定的闭区域。
+
+\item[第 8 题] （15 分）八、（15分）计算曲面积分 \(\displaystyle I=\iint_{\Sigma}(ax+by+cz+d)^2\,dS\)。其中 \(\Sigma\) 是球面 \(x^2+y^2+z^2=R^2\)，\(a,b,c,d\) 是常数。
+
+\item[第 9 题] （15 分）九、（15分）证明：级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\left(e^{1/\sqrt n}-1-\frac1{\sqrt n}\right)\) 条件收敛。
+
+\item[第 10 题] （15 分）十、（15分）计算反常积分 \(\displaystyle I=\int_0^{+\infty}e^{-2x}\frac{\sin bx-\sin ax}{x}\,dx\quad(0<a<b)\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 令 \(t=\tan x\)，则 \(dx=dt/(1+t^2)\)，且 \(4\cos^2x+\sin^2x=(4+t^2)/(1+t^2)\)。因此原积分为 \(\displaystyle\int_0^{+\infty}\frac{dt}{t^2+4}=\frac{\pi}{4}\)。
+
+
+2. 对有界函数 \(f\) 作分割 \(a=x_0<x_1<\cdots<x_m=b\)，在每个小区间取标记点 \(\xi_i\)。若当分割的网格趋于零时，Riemann 和 \(\displaystyle\sum_{i=1}^m f(\xi_i)(x_i-x_{i-1})\) 趋于与分割及标记点选取无关的同一极限 \(A\)，则称 \(f\) 在 \([a,b]\) 上 Riemann 可积，并定义 \(\displaystyle\int_a^b f(x)\,dx=A\)。题中极限是 \([0,1]\) 上函数 \(x^5\) 的左端点 Riemann 和，故 \(\displaystyle\lim_{n\to\infty}\sum_{i=0}^{n-1}(i/n)^5\,1/n=\int_0^1x^5\,dx=\frac16\)。
+
+\item[第 2 题] 因 \(x^2-2x-3=(x-3)(x+1)\)，部分分式分解得 \(\displaystyle y=x+2+\frac{13}{2(x-3)}+\frac{1}{2(x+1)}\)。在原式定义域 \(x\ne -1,3\) 上，对 \(n\ge2\) 求导（多项式部分的高阶导数为零）：\[y^{(n)}=(-1)^n n!\left(\frac{13}{2(x-3)^{n+1}}+\frac{1}{2(x+1)^{n+1}}\right).\]
+
+\item[第 3 题] 令 \(y_n=qx_n\)，则 \(0<y_1<1\)，且 \(y_{n+1}=y_n(1-y_n)\)。于是 \(0<y_{n+1}<y_n\)，故 \(y_n\) 有极限 \(L\ge0\)。由递推式得 \(L=L(1-L)\)，所以 \(L=0\)。再令 \(z_n=1/y_n\)，则 \[z_{n+1}-z_n=\frac{1}{y_n(1-y_n)}-\frac1{y_n}=\frac1{1-y_n}\longrightarrow1.\] 因而由 Stolz 定理（或取差分的 Cesàro 平均）有 \(z_n/n\to1\)，即 \(ny_n\to1\)。由于 \(y_n=qx_n\)，得到 \(\displaystyle nx_n\to\frac1q\)。
+
+\item[第 4 题] 令 \(h(x)=f(x)\sin x\)，则 \(h\) 连续、可导，且 \(h(0)=0\)、\(\int_0^{\pi/2}h(x)\,dx=0\)。若 \(h\equiv0\)，则任取内部点都有 \(h'=0\)。否则，连续性及积分为零说明 \(h\) 在区间内取正值和负值，故存在 \(c\in(0,\frac\pi2)\) 使 \(h(c)=0\)。由 Rolle 定理，存在 \(\xi\in(0,c)\) 使 \(h'(\xi)=0\)。于是 \(f'(\xi)\sin\xi+f(\xi)\cos\xi=0\)。因 \(\sin\xi>0\)，整理得 \(f(\xi)=-f'(\xi)\tan\xi\)。
+
+\item[第 5 题] 令 \(t=x/2\)，则 \(0<t<\pi/2\)。函数 \(\sin t\) 在 \([0,\pi/2]\) 上严格凹，因此在区间内部严格位于连接端点 \((0,0)\) 与 \((\pi/2,1)\) 的弦之上，即 \(\sin t>2t/\pi\)。代入 \(t=x/2\)，得 \(\displaystyle\sin\frac{x}{2}>\frac{x}{\pi}\)。
+
+\item[第 6 题] 当 \((x,y)\ne(0,0)\) 时，\(\displaystyle |f(x,y)|=|y|\frac{x^2}{x^2+y^2}\le |y|\le\sqrt{x^2+y^2}\)，故 \(f(x,y)\to0=f(0,0)\)，函数在原点连续。沿坐标轴有 \(f(h,0)=f(0,h)=0\)，所以 \(f_x(0,0)=f_y(0,0)=0\)。若在原点可微，其微分只能为零，因而应有 \(f(x,y)/\sqrt{x^2+y^2}\to0\)。但沿 \(y=x=t\ne0\)，\[\frac{|f(t,t)|}{\sqrt{t^2+t^2}}=\frac{|t|/2}{\sqrt2|t|}=\frac{1}{2\sqrt2},\]不趋于零，故在原点不可微。
+
+\item[第 7 题] 改用极坐标，区域为 \(0\le r\le\sqrt3\)、\(0\le\theta\le\pi\)，故 \[I=\pi\int_0^{\sqrt3}|r^2-2|r\,dr=\pi\left(\int_0^{\sqrt2}(2-r^2)r\,dr+\int_{\sqrt2}^{\sqrt3}(r^2-2)r\,dr\right).\] 两项分别为 \(1\) 和 \(\frac14\)，所以 \(\displaystyle I=\frac{5\pi}{4}\)。
+
+\item[第 8 题] 利用球面的对称性，所有奇函数项及交叉项积分均为零，且 \(\displaystyle\iint_\Sigma x^2\,dS=\iint_\Sigma y^2\,dS=\iint_\Sigma z^2\,dS\)。三者之和为 \(\iint_\Sigma(x^2+y^2+z^2)\,dS=R^2\cdot4\pi R^2\)，故每个积分为 \(4\pi R^4/3\)。又 \(\iint_\Sigma1\,dS=4\pi R^2\)。展开被积式后得到 \[\displaystyle I=\frac{4\pi R^4}{3}(a^2+b^2+c^2)+4\pi R^2d^2.\]
+
+\item[第 9 题] 令 \(b_n=e^{1/\sqrt n}-1-1/\sqrt n\)。函数 \(\phi(t)=e^t-1-t\) 在 \(t>0\) 时为正且严格递增，而 \(1/\sqrt n\) 递减至零，故 \(b_n>0\)、单调递减且趋于零。由 Leibniz 判别法，原交错级数收敛。另一方面，利用 \(e^t=1+t+t^2/2+o(t^2)\)，得 \(\displaystyle nb_n\to\frac12\)，故 \(\sum b_n\) 与调和级数同阶而发散。因此原级数条件收敛。
+
+\item[第 10 题] 令 \(F(c)=\displaystyle\int_0^{+\infty}e^{-2x}\frac{\sin(cx)}{x}\,dx\)。在积分号下对参数求导，得 \(\displaystyle F'(c)=\int_0^{+\infty}e^{-2x}\cos(cx)\,dx=\frac{2}{4+c^2}\)，且 \(F(0)=0\)。因此 \(F(c)=\arctan(c/2)\)，从而 \[\displaystyle I=F(b)-F(a)=\arctan\frac b2-\arctan\frac a2.\]
+\end{description}
+\end{document}

@@ -1,0 +1,133 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南开大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）设函数 \(\varphi(x)\) 在 \((-\infty,+\infty)\) 上二阶连续可导，\(n\) 是正整数，证明：\(u=x^n\varphi\left(\frac{y}{x}\right)\) 满足
+\[
+x^2\frac{\partial^2u}{\partial x^2}+2xy\frac{\partial^2u}{\partial x\partial y}+y^2\frac{\partial^2u}{\partial y^2}=n(n-1)u.
+\]
+
+\item[第 2 题] （20 分）二、（20分）求极限
+\[
+\lim_{x\to0}\frac{\cos(\sin x)-e^{\cos x-1}}{\tan^2x-\sin^2x}.
+\]
+
+\item[第 3 题] （25 分）三、（25分）计算曲面积分
+\[
+\iint_S x^3\,dy\,dz+y^3\,dz\,dx+z^3\,dx\,dy,
+\]
+其中 \(S\) 为 \(z=4\)、\(z=4-(x^2+y^2)\) 与 \(x^2+y^2=4\) 所围区域的表面，方向取外侧。
+
+\item[第 4 题] （25 分）四、（25分）设 \(f(x)=\displaystyle\sum_{n=1}^{\infty}\frac{e^{-nx}}{n^2+1}\)，\(x\geq 0\)，证明：\(f(x)\) 在 \((0,+\infty)\) 可导，且 \(f'_+(0)\) 不存在。
+
+\item[第 5 题] （20 分）五、（20分）设 \(\alpha\) 为实数，记
+\[
+f(x)=\begin{cases}
+x^\alpha\cos\dfrac1x,&x>0,\\
+0,&x=0.
+\end{cases}
+\]
+已知 \(f(x)\) 在 \([0,+\infty)\) 上一致连续，求 \(\alpha\) 的取值范围。
+
+\item[第 6 题] （15 分）六、（15分）设 \(\{a_n\}\) 是单调递减的正数列，且 \(\varlimsup_{n\to\infty}na_n>0\)，证明级数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 发散。
+
+\item[第 7 题] （15 分）七、（15分）令函数
+\[
+\varphi(x)=\begin{cases}\sin x,&x\ge0,\\ \cos x,&x<0.\end{cases}
+\]
+证明：不存在 \((-\infty,+\infty)\) 上的可微函数 \(f(x)\)，使得对任意实数 \(x\)，都有 \(f(f(x))-|x|f'(x)=\varphi(x)\)。
+
+\item[第 8 题] （10 分）八、（10分）令 \(f(x)\) 在 \([0,+\infty)\) 上连续可微且单调递减，广义积分 \(\int_0^{+\infty}x^3f(x)\,dx\) 收敛。证明：
+\[
+\left[\int_0^{+\infty}x^2f(x)\,dx\right]^2\le\frac89\int_0^{+\infty}xf(x)\,dx\int_0^{+\infty}x^3f(x)\,dx.
+\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(D=x\partial_x+y\partial_y\)。在题设表达式的定义域 \(x\ne 0\) 上，\(D(y/x)=0\)，故 \(Du=nu\)，从而 \(D^2u=n^2u\)。另一方面，展开得
+\[
+D^2u=Du+x^2u_{xx}+2xyu_{xy}+y^2u_{yy}.
+\]
+代入 \(Du=nu\) 和 \(D^2u=n^2u\)，即得所证。
+
+\item[第 2 题] 在 \(x\to0\) 时，
+\[
+\cos(\sin x)=1-\frac{x^2}{2}+\frac{5x^4}{24}+o(x^4),\qquad e^{\cos x-1}=1-\frac{x^2}{2}+\frac{x^4}{6}+o(x^4),
+\]
+且 \(\tan^2x-\sin^2x=x^4+o(x^4)\)。因此分子为 \(\frac{x^4}{24}+o(x^4)\)，所求极限为 \(\boxed{\frac1{24}}\)。
+
+\item[第 3 题] 设所围区域为 \(\Omega\)。由高斯公式，原积分为
+\[
+3\iiint_\Omega (x^2+y^2+z^2)\,dV.
+\]
+利用柱坐标，\(\Omega\) 可表示为 \(0\le\theta\le2\pi\)、\(0\le r\le2\)、\(4-r^2\le z\le4\)。令 $s=r^2$。因此原积分等于
+\[
+3\int_0^{2\pi}\!d\theta\int_0^2\!r\,dr\int_{4-r^2}^{4}(r^2+z^2)\,dz
+=3\pi\int_0^4\left(16s-3s^2+\frac{s^3}{3}\right)\,ds
+=256\pi.
+\]
+
+\item[第 4 题] 对任意 \(a>0\)，导数项级数 \(\sum_{n=1}^{\infty}-\frac{n e^{-nx}}{n^2+1}\) 在 \([a,+\infty)\) 上一致收敛，故可逐项求导。因此 \(f\) 在 \((0,+\infty)\) 可导。
+
+对 \(h>0\)，有
+\[
+\frac{f(0)-f(h)}{h}=\sum_{n=1}^{\infty}\frac{1-e^{-nh}}{h(n^2+1)}.
+\]
+各项非负，而对任意正整数 \(N\)，当 \(h\to0+\) 时，前 \(N\) 项之和趋于 \(\sum_{n=1}^{N}\frac{n}{n^2+1}\)。由于这个部分和随 \(N\to\infty\) 趋于无穷大，故 \(\frac{f(h)-f(0)}{h}\to-\infty\)。因此有限右导数 \(f'_+(0)\) 不存在。
+
+\item[第 5 题] 一致连续蕴含在 \(0\) 处连续。取 \(x_n=1/(2\pi n)\to0+\)，有 \(f(x_n)=x_n^\alpha\)，故必须 \(\alpha>0\)。
+
+若 \(\alpha>1\)，则当 \(x\to+\infty\) 时，
+\[
+f(x+1)-f(x)=\alpha x^{\alpha-1}(1+o(1))\to+\infty.
+\]
+但一致连续函数在相距为 \(1\) 的点处的函数值之差必有统一上界（可将长度为 \(1\) 的区间分成有限个足够短的小区间），矛盾。因此 \(\alpha\leq1\)。
+
+反之，若 \(0<\alpha\leq1\)，则 \(f(x)\to0=f(0)\)（\(x\to0+\)），所以 \(f\) 在 \([0,1]\) 上一致连续。对 \(x\geq1\)，
+\[
+f'(x)=\alpha x^{\alpha-1}\cos\frac1x+x^{\alpha-2}\sin\frac1x,
+\]
+其导数有界，故 \(f\) 在 \([1,+\infty)\) 上一致连续。结合两区间在公共点 \(1\) 处的连续性，\(f\) 在整个 \([0,+\infty)\) 上一致连续。所求范围为 \(\boxed{0<\alpha\leq1}\)。
+
+\item[第 6 题] 反证：若正项级数 \(\sum_{n=1}^{\infty}a_n\) 收敛，则其尾和趋于零。由单调递减性，
+\[
+\left(n-\left\lfloor\frac n2\right\rfloor\right)a_n\leq\sum_{k=\lfloor n/2\rfloor+1}^{n}a_k\longrightarrow0.
+\]
+由于 \(n-\lfloor n/2\rfloor\geq n/2\)，可得 \(na_n\to0\)，这与 \(\varlimsup_{n\to\infty}na_n>0\) 矛盾。因此原级数发散。
+
+\item[第 7 题] 反设存在这样的 \(f\)，令 \(g(x)=f(f(x))\)。由 \(x=0\) 处的方程得 \(g(0)=0\)，且由 \(f\) 的连续性，\(g(x)\to0\) 当 \(x\to0\)。对 \(x<0\)，原方程给出 \(g(x)+xf'(x)=\cos x\)，故
+\[
+xf'(x)=\cos x-g(x)\longrightarrow1\qquad(x\to0^-).
+\]
+取任意趋于 \(0^-\) 的 \(x\)，在区间 \([2x,x]\) 上用中值定理，存在 \(\xi_x\in(2x,x)\) 使
+\[
+f(x)-f(2x)=-x f'(\xi_x)=-\frac{x}{\xi_x}\,\xi_x f'(\xi_x).
+\]
+当 \(x\to0^-\) 时，\(x/\xi_x\in(1/2,1)\)，且 \(\xi_xf'(\xi_x)\to1\)，所以右侧不趋于零；但由 \(f\) 在零点连续，左侧趋于零，矛盾。因此这样的可微函数不存在。
+
+\item[第 8 题] 若某点 \(f(x_0)<0\)，单调递减将使 \(f(x)\le f(x_0)<0\) 对所有 \(x\ge x_0\) 成立，与给定广义积分收敛矛盾。因此 \(f\ge0\)。又因单调性及积分收敛，\(f(x)\to0\)；三个所需矩均有限。
+
+对 \(0<t<f(0)\)，令 \(a(t)=\sup\{x\ge0:f(x)>t\}\)。由单调性，集合 \(\{x:f(x)>t\}\) 是从零开始的区间。用层蛋糕表示并交换积分次序，得
+\[
+\int_0^{+\infty}x^kf(x)\,dx=\frac1{k+1}\int_0^{f(0)}a(t)^{k+1}\,dt\quad(k=1,2,3).
+\]
+由柯西-施瓦茨不等式，
+\[
+\left(\int_0^{f(0)}a(t)^3\,dt\right)^2\le\left(\int_0^{f(0)}a(t)^2\,dt\right)\left(\int_0^{f(0)}a(t)^4\,dt\right).
+\]
+代入上述矩表达式，即得所证不等式。
+\end{description}
+\end{document}

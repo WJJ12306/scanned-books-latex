@@ -1,0 +1,95 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （80 分）一、计算题（每题10分，共80分）
+
+1. 求极限 $\displaystyle\lim_{n\to\infty}\frac{(1+\cos1)^3+(2+\cos2)^3+\cdots+(n+\cos n)^3}{n^4}$。
+
+2. 求极限 $\displaystyle\lim_{n\to\infty}n^2\left[\sin\left(\cos\frac1n\right)-\sin1\right]$。
+
+3. 求极限 $\displaystyle\lim_{x\to0}\frac{\int_{x^2}^{x}(\tan t)^3\,dt}{\ln(1+x^2)(e^{2x^2}-1)}$。
+
+4. 求极限 $\displaystyle\lim_{n\to\infty}n\int_0^1x^n\sqrt[4]{3+x}\,dx$。
+
+5. 求极限 $\displaystyle\lim_{n\to\infty}\frac1n\left(\cos\frac\pi n+\cos\frac{2\pi}n+\cdots+\cos\frac{(n-1)\pi}n\right)$。
+
+6. 设 $y=y(x),z=z(x)$ 是由方程组 $\begin{cases}z=x^2+y^2,\\x^2+2y^2+3z^2=1\end{cases}$ 所确定的隐函数，求 $\dfrac{dy}{dx},\dfrac{dz}{dx}$。
+
+7. 计算第二型曲线积分 $\displaystyle\int_Lxy\,dx$，其中 $L$ 是圆周 $(x-a)^2+y^2=a^2\ (a>0)$ 与 $x$ 轴在第一象限内围成区域的边界，按逆时针方向。
+
+8. 求定积分 $\displaystyle\int_0^1\frac{x}{e^x+e^{1-x}}\,dx$。
+
+\item[第 2 题] （12 分）二、（12分）求函数 $f(x,y,z)=xyz$ 在圆周 $\begin{cases}x+y+z=0,\\x^2+y^2+z^2=1\end{cases}$ 上的最大值和最小值。
+
+\item[第 3 题] （12 分）三、（12分）证明数项级数 $\displaystyle\sum_{n=1}^{\infty}\cos\left(\pi\sqrt{n^2+n}\right)\arcsin\frac{n}{n+1}$ 是条件收敛的。
+
+\item[第 4 题] （12 分）四、（12分）求幂级数 $\displaystyle\sum_{n=1}^{\infty}n^2x^{n-1}$ 的收敛域，并求和函数。
+
+\item[第 5 题] （12 分）五、（12分）数列 $\{x_n\}$ 是方程 $x\cot x=\dfrac\pi2\cot x-10$ 在 $(\dfrac\pi2,+\infty)$ 上的解序列，试证明 $\displaystyle\lim_{n\to\infty}\left[x_n-\left(n-\frac12\right)\pi\right]=0$。
+
+\item[第 6 题] （12 分）六、（12分）设 $f(x)$ 在 $[1,+\infty)$ 上有定义，且存在正的常数 $l,L$，对任意 $x_1,x_2\in[1,+\infty)$，都有 $l|x_2-x_1|\le|f(x_2)-f(x_1)|\le L|x_2-x_1|$。证明存在 $X\in[1,+\infty)$，使得 $\dfrac{x+e^{-x}}{f(x)}$ 在 $[X,+\infty)$ 上一致连续。
+
+\item[第 7 题] （10 分）七、（10分）设 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 上可导，且 $f(0)=0$。证明：对任意的正整数 $k$，至少存在一点 $\xi\in(0,1)$，使得 $\xi f'(\xi)+kf(\xi)=f'(\xi)$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 展开被加数。由分部求和及 $\sum_{k=1}^n\cos k=O(1)$，有 $\sum_{k=1}^nk^2\cos k=O(n^2)$；另外 $\sum k\cos^2k=O(n^2)$、$\sum\cos^3k=O(n)$。故除以 $n^4$ 后这些项均趋于零，而 $\frac1{n^4}\sum_{k=1}^nk^3=\frac{(n+1)^2}{4n^2}\to\frac14$，极限为 $\boxed{\frac14}$。
+
+2. $\cos(1/n)=1-\frac1{2n^2}+O(n^{-4})$，因此 $\sin(\cos(1/n))-\sin1=-\frac{\cos1}{2n^2}+O(n^{-4})$，极限为 $\boxed{-\frac{\cos1}{2}}$。
+
+3. $\tan^3t=t^3+O(t^5)$，故分子为 $\frac{x^4-x^8}{4}+O(|x|^6)=\frac{x^4}{4}+O(|x|^6)$。分母为 $[x^2+O(x^4)][2x^2+O(x^4)]=2x^4+O(x^6)$，极限为 $\boxed{\frac18}$。
+
+4. 由端点渐近公式 $n\int_0^1x^nf(x)\,dx\to f(1)$（$f$ 在 $1$ 连续），取 $f(x)=\sqrt[4]{3+x}$，极限为 $f(1)=\boxed{\sqrt2}$。
+
+5. 利用有限余弦和公式，$\sum_{k=1}^{n-1}\cos(k\pi/n)=0$，故极限为 $\boxed0$。
+
+6. 对两式求导：$z'=2x+2yy'$，$2x+4yy'+6zz'=0$。联立解得
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \boxed{y'=-\dfrac{x(1+6z)}{2y(1+3z)},\quad z'=\dfrac{x}{1+3z}}\text{。}\)}\]
+这里按题意取由方程组确定的局部隐函数分支。
+
+7. 令 $P=xy,Q=0$，由格林公式及逆时针方向，$\int_Lxy\,dx=-\iint_Dx\,dA$。$D$ 是以 $(a,0)$ 为圆心、半径 $a$ 的上半圆盘，故 $\iint_Dx\,dA=a\cdot\frac{\pi a^2}{2}$，积分为 $\boxed{-\frac{\pi a^3}{2}}$。
+
+8. 令积分为 $I$，换元 $x\mapsto1-x$ 得 $2I=\int_0^1\frac{dx}{e^x+e^{1-x}}=\frac1{\sqrt e}\int_0^{1/2}\operatorname{sech}u\,du$。又 $\int_0^a\operatorname{sech}u\,du=\arctan(\sinh a)$，所以 $\boxed{I=\dfrac{\arctan(\sinh(1/2))}{2\sqrt e}}$。
+
+\item[第 2 题] 由 $x+y+z=0$ 及 $x^2+y^2+z^2=1$，得 $xy+yz+zx=-\frac12$。以 $x,y,z$ 为根的三次方程为 $t^3-\frac12t-xyz=0$。其三根均为实数，故判别式 $\frac12-27(xyz)^2\ge0$，从而 $|xyz|\le\frac1{3\sqrt6}$。当两个变量相等时可取到等号：令 $x=y=1/\sqrt6,z=-2/\sqrt6$ 得 $xyz=-1/(3\sqrt6)$；取相反数则得 $xyz=1/(3\sqrt6)$。最大值为 $\boxed{1/(3\sqrt6)}$，最小值为 $\boxed{-1/(3\sqrt6)}$。
+
+\item[第 3 题] 由展开式 $\sqrt{n^2+n}=n+\frac12-\frac1{8n}+O(n^{-2})$，令 $\delta_n=\pi\left(n+\frac12-\sqrt{n^2+n}\right)$，则 $\delta_n=\frac{\pi}{8n}+O(n^{-2})$，且 $\cos(\pi\sqrt{n^2+n})=(-1)^n\sin\delta_n=(-1)^n\left(\frac{\pi}{8n}+O(n^{-2})\right)$。又 $\arcsin\frac{n}{n+1}=\frac\pi2+O(n^{-1/2})$，故级数通项为 $(-1)^n\left(\frac{\pi^2}{16n}+O(n^{-3/2})\right)$。它与常数倍交错调和级数之差绝对收敛，故原级数收敛；又通项绝对值等价于 $\pi^2/(16n)$，绝对值级数发散。因此原级数条件收敛。
+
+\item[第 4 题] 系数的根值判别给出收敛半径 $R=1$。当 $x=1$ 时通项不趋于零；当 $x=-1$ 时通项 $n^2(-1)^{n-1}$ 也不趋于零，故收敛域为 $\boxed{(-1,1)}$。在 $|x|<1$ 时，由 $\sum_{n=1}^{\infty}n^2x^{n}=\frac{x(1+x)}{(1-x)^3}$，得和函数 $\boxed{S(x)=\frac{1+x}{(1-x)^3}}$。
+
+\item[第 5 题] 方程等价于 $(x-\pi/2)\cot x=-10$，故根只能位于区间 $((n-\frac12)\pi,n\pi)$。令 $x_n=(n-\frac12)\pi+\delta_n$，其中 $0<\delta_n<\pi/2$，方程化为 $((n-1)\pi+\delta_n)\tan\delta_n=10$。左端关于 $\delta_n$ 严格递增，从 $0$ 增至 $+\infty$，故每个区间恰有一个根。对 $n\ge2$，由 $\tan\delta_n\ge\delta_n$ 得 $0<\delta_n\le\frac{10}{(n-1)\pi}\to0$，即所求极限为 $0$。
+
+\item[第 6 题] 由下界，
+\[
+|f(x)|\ge l(x-1)-|f(1)|.
+\]
+故可取 \(X\ge1\)，使 \(x\ge X\) 时 \(|f(x)|\ge lx/2>0\)。记 \(N(x)=x+e^{-x}\)，则 \(N\) 在这一半轴上是 Lipschitz 函数，且 \(0<N(x)\le x+1\le2x\)。
+
+对任意 \(x,y\ge X\)，
+\[
+\begin{aligned}
+\left|\frac{N(x)}{f(x)}-\frac{N(y)}{f(y)}\right|
+&\le \frac{|N(x)-N(y)|}{|f(x)|}+
+\frac{|N(y)|\,|f(x)-f(y)|}{|f(x)f(y)|}\\
+&\le \left(\frac{2}{lX}+\frac{8L}{l^2X}\right)|x-y|.
+\end{aligned}
+\]
+故所给函数在 \([X,+\infty)\) 上一致连续。
+
+\item[第 7 题] 令 $F(x)=(1-x)^k f(x)$。则 $F$ 在 $[0,1]$ 上连续、在 $(0,1)$ 上可导，且 $F(0)=F(1)=0$。由罗尔定理，存在 $\xi\in(0,1)$ 使 $F'(\xi)=0$。而 $F'(x)=(1-x)^{k-1}[(1-x)f'(x)-kf(x)]$，故 $(1-\xi)f'(\xi)-kf(\xi)=0$，即 $\xi f'(\xi)+kf(\xi)=f'(\xi)$。
+\end{description}
+\end{document}

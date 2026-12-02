@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知 \(n\) 阶行列式 \(\left|a_{ij}\right|=1\)，且满足 \(a_{ij}=-a_{ji}\ (i,j=1,2,\ldots,n)\)，\(b\) 为任意常数，求行列式 \(\left|a_{ij}+b\right|\)。
+
+\item[第 2 题] 已知 \(A,B\) 为 \(n\) 阶方阵，且 \(r(B)=r(AB)\)，求证：对任意的 \(n\) 阶方阵 \(C\)，有 \(r(BC)=r(ABC)\)。
+
+\item[第 3 题] 已知 \(A=\begin{pmatrix}2&-2&0\\-2&1&-2\\0&-2&0\end{pmatrix}\)，求正交矩阵 \(T\)，使得 \(T^{-1}AT\) 为对角矩阵。
+
+\item[第 4 题] 求 \(A=\begin{pmatrix}2&6&-15\\1&1&-5\\1&2&-6\end{pmatrix}\) 的若尔当典范形。
+
+\item[第 5 题] 已知 \(B\) 为 \(r\times r\) 矩阵，\(C\) 为 \(r\times n\) 矩阵，\(r(C)=r\)，求证：（1）若 \(BC=O\)，则 \(B=O\)；（2）若 \(BC=C\)，则 \(B=E_r\)，其中 \(E_r\) 为 \(r\) 阶单位矩阵。
+
+\item[第 6 题] 已知 \(f_1(x),f_2(x)\) 是次数不超过 \(3\) 的首项系数为 \(1\) 的互异多项式，且 \(x^4+x^2+1\mid f_1(x^3)+x^4f_2(x^3)\)，求 \(f_1(x)\) 和 \(f_2(x)\) 的最大公因式。
+
+\item[第 7 题] 已知 \(A\) 为 \(n\) 阶实对称矩阵，\(r(A)=r\)，求证：存在 \(n\) 阶实对称矩阵 \(B\)，且 \(r(B)=n-r\)，使得 \(AB=O\)。
+
+\item[第 8 题] 已知 \(A,B\) 均为 \(n\) 阶方阵，且 \(AB=BA\)，求证：若 \(A,B\) 均可对角化，则存在可逆矩阵 \(T\)，使得 \(T^{-1}AT,T^{-1}BT\) 均为对角矩阵。
+
+\item[第 9 题] 已知 \(A\) 是 \(n\) 阶非奇异实矩阵，求证：存在正交矩阵 \(Q_1,Q_2\)，使得 \(Q_1AQ_2=\begin{pmatrix}a_1&0&\cdots&0\\0&a_2&\cdots&0\\\vdots&\vdots&\ddots&\vdots\\0&0&\cdots&a_n\end{pmatrix}\)，其中 \(a_i>0\ (i=1,2,\ldots,n)\)。
+
+\item[第 10 题] 已知 \(A,B\) 是 \(n\) 阶实矩阵，且 \(B\) 半正定，若存在自然数 \(m>0\) 使得 \(B^mA=AB^m\)，求证：\(BA=AB\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(A=(a_{ij})\)，\(u=(1,\ldots,1)^T\)，则所求为 \(\det(A+buu^T)\)。由 \(\det A=1\)，矩阵行列式引理给出 \(\det(A+buu^T)=\det A\bigl(1+b u^TA^{-1}u\bigr)\)。由于 \(A^T=-A\)，有 \((A^{-1})^T=-A^{-1}\)，故在特征不为 \(2\) 的数域上，\(u^TA^{-1}u=0\)。因此所求行列式为 \(1\)。
+
+\item[第 2 题] 把矩阵看作线性映射。令 \(U=\operatorname{im}B\)，则 \(A(U)=\operatorname{im}(AB)\)。由 \(r(B)=r(AB)\) 得 \(\dim A(U)=\dim U\)，所以 \(A\) 在 \(U\) 上的限制是单射。又 \(\operatorname{im}(BC)\subseteq U\)，而 \(\operatorname{im}(ABC)=A(\operatorname{im}(BC))\)。单射保持子空间维数，故 \(r(ABC)=\dim A(\operatorname{im}(BC))=\dim\operatorname{im}(BC)=r(BC)\)。
+
+\item[第 3 题] 取 \(T=\frac13\begin{pmatrix}2&2&1\\-2&1&2\\1&-2&2\end{pmatrix}\)。其列向量两两正交且长度均为 \(3\)，故 \(T\) 正交。直接计算可得这三列分别是 \(A\) 对应特征值 \(4,1,-2\) 的特征向量，因此 \(T^{-1}AT=T^TAT=\operatorname{diag}(4,1,-2)\)。
+
+\item[第 4 题] 计算得 \(\det(tI-A)=(t+1)^3\)，且 \(N=A+I=\begin{pmatrix}3&6&-15\\1&2&-5\\1&2&-5\end{pmatrix}\)。矩阵 \(N\) 的秩为 \(1\)，并且 \(N^2=0\)。因此特征值只有 \(-1\)，所有若尔当块的大小至多为 \(2\)；\(\operatorname{rank}N=1\) 表明恰有一个二阶块。故若尔当典范形为 \(J_2(-1)\oplus(-1)=\begin{pmatrix}-1&1&0\\0&-1&0\\0&0&-1\end{pmatrix}\)。
+
+\item[第 5 题] 由 \(r(C)=r\)，线性映射 \(C:\mathbb F^n\to\mathbb F^r\) 满射。（1）若 \(BC=O\)，则 \(B\) 在 \(\operatorname{im}C=\mathbb F^r\) 上恒为零，因此 \(B=O\)。（2）若 \(BC=C\)，则 \((B-E_r)C=O\)。由同一满射性，\(B-E_r\) 在整个 \(\mathbb F^r\) 上为零，故 \(B=E_r\)。
+
+\item[第 6 题] 令 \(p(x)=x^4+x^2+1\)。它有四个互异复根，满足 \(x^6=1\) 且 \(x^2\ne1\)；其中两个根满足 \(x^3=1\)，另两个满足 \(x^3=-1\)。在满足 \(x^3=1\) 的两个根处，整除条件给出 \(f_1(1)+x f_2(1)=0\)，故 \(f_1(1)=f_2(1)=0\)。在满足 \(x^3=-1\) 的两个根处，因 \(x^4=-x\)，得到 \(f_1(-1)-x f_2(-1)=0\)，故 \(f_1(-1)=f_2(-1)=0\)。于是 \(x^2-1\) 同时整除 \(f_1,f_2\)。写成 \(f_i=(x^2-1)g_i\)，则 \(g_i\) 都是次数不超过 \(1\) 的首一多项式。因 \(f_1\ne f_2\)，有 \(g_1\ne g_2\)，所以 \(g_1,g_2\) 互素。因此最大公因式为 \(x^2-1\)（取首一形式）。
+
+\item[第 7 题] 取 \(\ker A\) 的一组标准正交基，并令 \(B\) 为到 \(\ker A\) 上的正交投影矩阵（若 \(\ker A=\{0\}\)，取零矩阵）。正交投影矩阵对称，且其像为 \(\ker A\)，所以 \(AB=0\)。又 \(r(B)=\dim\ker A=n-r\)，满足要求。
+
+\item[第 8 题] 将空间分解为 \(A\) 的各特征子空间之直和。若 \(v\) 属于特征值 \(\lambda\) 的特征子空间，则 \(A(Bv)=B(Av)=\lambda Bv\)，故该子空间在 \(B\) 下不变。由于 \(B\) 可对角化，其最小多项式无重根；其在每个不变子空间上的限制的最小多项式也无重根，因此该限制可对角化。于是可在每个 \(A\) 的特征子空间内选取由 \(B\) 的特征向量组成的基。合并这些基得到公共特征向量基；以该基为列向量组成 \(T\)，则两个相似变换结果均为对角矩阵。
+
+\item[第 9 题] 由实对称矩阵谱定理，存在正交矩阵 \(V\)，使 \(V^TA^TAV=\operatorname{diag}(a_1^2,\ldots,a_n^2)\)，其中因 \(A\) 非奇异，所有 \(a_i>0\)。令 \(v_i\) 为 \(V\) 的列向量，并令 \(u_i=Av_i/a_i\)。则 \(u_i^Tu_j=(v_i^TA^TAv_j)/(a_i a_j)=\delta_{ij}\)，故以 \(u_i\) 为列向量组成的矩阵 \(U\) 正交，且 \(U^TAV=\operatorname{diag}(a_1,\ldots,a_n)\)。取 \(Q_1=U^T,Q_2=V\)，即得结论。
+
+\item[第 10 题] 由 \(B\) 半正定，存在正交矩阵 \(U\)，使 \(B=U\operatorname{diag}(\lambda_1,\ldots,\lambda_n)U^T\)，其中 \(\lambda_i\ge0\)。在有限个不同的数 \(\lambda_i^m\) 上作插值，可取多项式 \(p\) 满足 \(p(\lambda_i^m)=\lambda_i\) 对所有 \(i\) 成立；这里使用了 \(\lambda\mapsto\lambda^m\) 在非负实数上为单射。因此 \(B=p(B^m)\)。由 \(A\) 与 \(B^m\) 可交换，\(A\) 与其任意多项式也可交换，故 \(AB=BA\)。
+\end{description}
+\end{document}

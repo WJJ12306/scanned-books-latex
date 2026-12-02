@@ -1,0 +1,68 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京交通大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （12 分）一、（12分）证明：\(1+\frac12+\frac13+\cdots+\frac1{2n}-\ln(2n)\) 严格单调递减且有下界。
+
+\item[第 2 题] （12 分）二、（12分）求极限 \(\displaystyle\lim_{x\to+\infty}\left[x-x^2\ln\left(1+\frac1x\right)-\frac{x+1}{x+e^{\sin x}}\right]\)。
+
+\item[第 3 题] （12 分）三、（12分）设 \(f\) 有连续的二阶偏导数，且 \(u=f(x^2+y^2,x^2-y^2,xy)\)，求 \(\frac{\partial u}{\partial x},\frac{\partial^2u}{\partial x\partial y}\)。
+
+\item[第 4 题] （12 分）四、（12分）求二重积分 \(\displaystyle\iint_D\sin x\cdot\sin y\cdot\max\{x,y\}\,dxdy\)，其中 \(D=\{(x,y)\mid 0\leq x\leq\pi,\ 0\leq y\leq\pi\}\)。
+
+\item[第 5 题] （12 分）五、（12分）求曲线积分 \(\displaystyle\int_L\frac{(1+\sqrt{x^2+y^2})(x\,dx+y\,dy)}{x^2+y^2}\)，其中 \(L\) 为不过坐标原点、从 \(A(1,0)\) 到 \(B(0,2)\) 的分段光滑曲线。
+
+\item[第 6 题] （12 分）六、（12分）求曲面积分 \(\displaystyle\iint_S\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(x^2+y^2+z^2)^{3/2}}\)：1. \(S\) 为 \(x^2+y^2+z^2=R^2,\ z\geq0\) 的上侧；2. \(S\) 为 \((x-2)^2+2y^2+4z^2=1\) 的外侧。
+
+\item[第 7 题] （12 分）七、（12分）证明：\(\displaystyle\frac12<\int_{\pi/4}^{\pi/2}\frac{\sin x}{x}\,dx<\frac1{\sqrt2}\)。
+
+\item[第 8 题] （12 分）八、（12分）已知函数 \(f(x)\) 在 \([a,b]\) 上可导，证明：1. 若 \(f'(a)<0,f'(b)>0\)，则存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=0\)；2. 若 \(f'(a)<c<f'(b)\)，则存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=c\)。
+
+\item[第 9 题] （12 分）九、（12分）计算级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n(2n-1)}\left(\frac13\right)^n\)。
+
+\item[第 10 题] （12 分）十、（12分）求含参量反常积分 \(\displaystyle\int_0^{+\infty}\frac{e^{-x}\sin\beta x}{x}\,dx\quad(\beta\in\mathbb R)\)。
+
+\item[第 11 题] （15 分）十一、（15分）证明：\(n\) 元实二次型 \(\displaystyle\sum_{i=1}^n\sum_{j=1}^n a_{ij}x_ix_j\)（\(a_{ij}=a_{ji}\)）在单位球面 \(\displaystyle\sum_{i=1}^n x_i^2=1\) 上的限制的最大、最小值恰为对称阵 \(A=(a_{ij})_{n\times n}\) 的最大、最小特征根。
+
+\item[第 12 题] （15 分）十二、（15分）已知 \(f_0(x)\) 在 \([a,b]\) 上可积，且 \(\displaystyle f_{n+1}(x)=\int_a^x f_n(t)\,dt\quad(n=0,1,2,\ldots)\)，证明：\(\displaystyle\sum_{n=0}^{\infty}f_n(x)\) 在 \([a,b]\) 上一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(H_m=\sum_{k=1}^m\frac1k\)。有 \(H_{m+1}-\ln(m+1)-(H_m-\ln m)=\frac1{m+1}-\ln(1+\frac1m)<0\)，因为 \(\ln(1+t)>\frac{t}{1+t}\)（\(t>0\)）。故 \(H_m-\ln m\) 严格递减，其偶数项 \(H_{2n}-\ln(2n)\) 也严格递减。又 \(H_m\geq\int_1^{m+1}\frac{dx}{x}=\ln(m+1)\)，所以 \(H_{2n}-\ln(2n)>0\)，有下界。
+
+\item[第 2 题] 当 \(x\to+\infty\) 时，\(x^2\ln(1+\frac1x)=x-\frac12+O(\frac1x)\)，故前两项之差趋于 \(\frac12\)。并且 \(\frac{x+1}{x+e^{\sin x}}\to1\)，因为 \(e^{\sin x}\) 有界。因此所求极限为 \(\frac12-1=-\frac12\)。
+
+\item[第 3 题] 记 \((\xi_1,\xi_2,\xi_3)=(x^2+y^2,x^2-y^2,xy)\)，以下各偏导均在 \((\xi_1,\xi_2,\xi_3)\) 处取值。链式法则给出 \(u_x=2x(f_1+f_2)+yf_3\)。利用二阶混合偏导相等，\[u_{xy}=f_3+4xy(f_{11}-f_{22})+2(x^2+y^2)f_{13}+2(x^2-y^2)f_{23}+xyf_{33}.\]
+
+\item[第 4 题] 被积函数关于交换 \(x,y\) 对称，故 \[I=2\int_0^\pi\int_0^x x\sin x\sin y\,dy\,dx=2\int_0^\pi x\sin x(1-\cos x)\,dx.\] 其中 \(\int_0^\pi x\sin x\,dx=\pi\)，且 \(\int_0^\pi x\sin x\cos x\,dx=-\frac\pi4\)。因此 \(I=2(\pi+\frac\pi4)=\frac{5\pi}{2}\)。
+
+\item[第 5 题] 令 \(r=\sqrt{x^2+y^2}\)，则 \(x\,dx+y\,dy=r\,dr\)，故被积微分形式为 \((\frac1r+1)\,dr=d(\ln r+r)\)。曲线不经过原点，因而 \(\int_L d(\ln r+r)=[\ln r+r]_1^2=1+\ln2\)。
+
+\item[第 6 题] 被积曲面积分是向量场 \(\mathbf F=(x,y,z)/(x^2+y^2+z^2)^{3/2}\) 的通量。1. 在上半球上，上侧法向与球面的外法向一致，且 \(|\mathbf F|=1/R^2\)，半球面积为 \(2\pi R^2\)，通量为 \(2\pi\)。2. 椭球围成的区域不含原点，且 \(\nabla\cdot\mathbf F=0\)（原点以外）。由高斯公式，外侧通量为 \(0\)。
+
+\item[第 7 题] 在 \((0,\pi/2)\) 上，凹函数 \(\sin x\) 位于连接端点 \((0,0)\)、\((\pi/2,1)\) 的弦上方，因此 \(\sin x>2x/\pi\)，从而积分严格大于 \((2/\pi)(\pi/4)=1/2\)。另一方面，\(\sin x/x\) 在正半轴严格递减，所以在积分区间上 \(\sin x/x\leq (\sin(\pi/4))/(\pi/4)=2\sqrt2/\pi\)，且除左端点外严格小于该值。故积分严格小于 \((\pi/4)(2\sqrt2/\pi)=1/\sqrt2\)。
+
+\item[第 8 题] 1. 由 \(f'(a)<0\)，在 \(a\) 的右侧充分近处有 \(f(x)<f(a)\)；由 \(f'(b)>0\)，在 \(b\) 的左侧充分近处有 \(f(x)<f(b)\)。函数在紧区间上连续，故其最小值在某个内点 \(\xi\in(a,b)\) 处取得。由费马定理，\(f'(\xi)=0\)。2. 对 \(g(x)=f(x)-cx\) 应用第1问，因为 \(g'(a)=f'(a)-c<0\)、\(g'(b)=f'(b)-c>0\)，存在内点 \(\xi\) 使 \(g'(\xi)=0\)，即 \(f'(\xi)=c\)。
+
+\item[第 9 题] 分解 \(\frac1{n(2n-1)}=-\frac1n+\frac2{2n-1}\)。令 \(x=\frac13\)，利用 \(\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}=\ln(1+x)\) 及 \(\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{2n-1}=\sqrt{x}\arctan\sqrt{x}\)，得 \[S=-\ln(1+x)+2\sqrt{x}\arctan\sqrt{x}=\frac{\pi}{3\sqrt3}-\ln\frac43.\]
+
+\item[第 10 题] 令 \(F(\beta)=\int_0^{+\infty}e^{-x}\frac{\sin(\beta x)}x\,dx\)。对参数求导可由可积控制函数 \(e^{-x}\) 保证交换积分与求导，得 \(F'(\beta)=\int_0^{+\infty}e^{-x}\cos(\beta x)\,dx=\frac1{1+\beta^2}\)。又 \(F(0)=0\)，故 \(F(\beta)=\int_0^\beta\frac{dt}{1+t^2}=\arctan\beta\)。
+
+\item[第 11 题] 由实对称矩阵的谱定理，存在正交矩阵 \(Q\) 使 \(Q^TAQ=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，其中 \(\lambda_1\leq\cdots\leq\lambda_n\) 为 \(A\) 的特征值。令 \(y=Q^Tx\)，则 \(\sum_i y_i^2=1\)，且二次型等于 \(\sum_i\lambda_i y_i^2\)。这是特征值的加权平均，故介于 \(\lambda_1\) 与 \(\lambda_n\) 之间；分别取对应单位特征向量即可取到两端。因此最小值、最大值分别为最小、最大特征根。
+
+\item[第 12 题] 由于 \(f_0\) 在紧区间上可积，存在 \(M\) 使 \(|f_0(x)|\leq M\)。递推并归纳可得，对所有 \(n\geq0\) 及 \(x\in[a,b]\)，\( |f_n(x)|\leq M\frac{(x-a)^n}{n!}\)。于是 \(|f_n(x)|\leq M\frac{(b-a)^n}{n!}\)，而 \(\sum_{n=0}^{\infty}M\frac{(b-a)^n}{n!}=Me^{b-a}\) 收敛。由魏尔斯特拉斯判别法，\(\sum_{n=0}^{\infty}f_n(x)\) 在 \([a,b]\) 上一致收敛。
+\end{description}
+\end{document}

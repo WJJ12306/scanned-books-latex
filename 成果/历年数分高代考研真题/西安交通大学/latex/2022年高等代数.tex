@@ -1,0 +1,155 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西安交通大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、解答如下问题。
+
+（1）计算行列式
+\[
+D_n=\begin{vmatrix}
+x&0&0&\cdots&0&a_0\\
+-1&x&0&\cdots&0&a_1\\
+0&-1&x&\cdots&0&a_2\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+0&0&0&\cdots&x&a_{n-2}\\
+0&0&0&\cdots&-1&x+a_{n-1}
+\end{vmatrix}.
+\]
+
+（2）若A为幂零矩阵，即存在正整数l，使得\(A^l=O\)。证明I\(-\)A可逆，并求出逆。
+
+\item[第 2 题] 二、设n阶矩阵A存在n个互不相同的特征值，且n阶矩阵B满足AB=BA，证明：存在多项式
+\[
+f(x)=c_0+c_1x+\cdots+c_nx^n
+\]
+使得f(A)=B。
+
+\item[第 3 题] 三、若n阶矩阵A、B、C满足AB\(-\)BA=C，AC=CA，证明：对任意正整数k，有\(tr(C^k)=0\)。
+
+\item[第 4 题] 四、设n阶矩阵
+\[
+A=\begin{pmatrix}
+0&1&&&\\
+1&0&1&&\\
+&1&0&\ddots&\\
+&&\ddots&\ddots&1\\
+&&&1&0
+\end{pmatrix},
+\]
+证明：A的特征值均为实数，且两两不相同。
+
+\item[第 5 题] 五、设 \(V\) 为全体从 \(\mathbb R\) 到 \(\mathbb R\) 的函数构成的集合。
+
+（1）证明V关于函数的加法及数与函数的乘法构成实数域上的线性空间；
+
+（2）记V\textsubscript{1}是偶函数构成的集合，V\textsubscript{2}是奇函数构成的集合，证明：V=V\textsubscript{1}\(\oplus\)V\textsubscript{2}。
+
+\item[第 6 题] 六、设V是实数域上二阶矩阵构成的线性空间，A\(\in\)V，定义线性变换\(\sigma\)(X)=AX，X\(\in\)V。
+
+（1）证明\(\sigma\)为可逆线性变换的充要条件是A可逆；
+
+（2）若
+\[
+A=\begin{pmatrix}1&4\\4&16\end{pmatrix},
+\]
+证明存在V的一组基，使得\(\sigma\)在这组基下的矩阵为对角矩阵。
+
+\item[第 7 题] 七、已知V是数域P上的四维线性空间，\(\alpha\)\textsubscript{1}、\(\alpha\)\textsubscript{2}、\(\alpha\)\textsubscript{3}、\(\alpha\)\textsubscript{4}是V的一组基，定义V上的线性变换T，其在\(\alpha\)\textsubscript{1}、\(\alpha\)\textsubscript{2}、\(\alpha\)\textsubscript{3}、\(\alpha\)\textsubscript{4}下对应的矩阵为A=（数据未知）。记
+\[
+\eta_1=\alpha_1-2\alpha_2+\alpha_4,\quad
+\eta_2=\alpha_2+\alpha_3+2\alpha_4,\quad
+\eta_3=\text{（数据未知）},\quad
+\eta_4=2\alpha_4.
+\]
+求T在\(\eta\)\textsubscript{1}、\(\eta\)\textsubscript{2}、\(\eta\)\textsubscript{3}、\(\eta\)\textsubscript{4}下的矩阵。
+
+\item[第 8 题] 八、设M为n\(\times\)m矩阵，若\(\lambda\)\textsubscript{0}是
+\[
+\begin{pmatrix}O&M\\M^T&O\end{pmatrix}
+\]
+的特征值，则\(-\)\(\lambda\)\textsubscript{0}也为它的特征值。
+
+\item[第 9 题] 九、设n为奇数，\(n\) 阶实矩阵 \(A\) 的主对角线元素为零，其余元素均为 \(1\) 或 \(-1\)，且每一行中 \(1\) 与 \(-1\) 的个数相同，证明：A的秩rank(A)=n\(-\)1。
+
+\item[第 10 题] 十、设
+\[
+A=\begin{pmatrix}2&-1&1\\1&2&-1\\-1&1&2\end{pmatrix},
+\]
+证明：对任意正整数k，\(A^k\)中所有元素之和可以被6整除。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）按最后一列展开。对应于\(a_j\)（0\(\le\)j\(\le\)n\(-\)2）的代数余子式为\(x^j\)；对应于最后一行最后一列的代数余子式为\(x^{n-1}\)。因此
+\[
+D_n=\sum_{j=0}^{n-2}a_jx^j+(x+a_{n-1})x^{n-1}=x^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0.
+\]
+
+（2）利用\(A^l=O\)，
+\[
+(I-A)(I+A+\cdots+A^{l-1})=I-A^l=I,
+\]
+且乘法次序交换后同样成立，故
+\[
+(I-A)^{-1}=I+A+\cdots+A^{l-1}.
+\]
+
+\item[第 2 题] 设A的互异特征值为\(\lambda\)\textsubscript{1},…,\(\lambda\)\textsubscript{n}，取对应特征向量v\textsubscript{1},…,v\textsubscript{n}，它们构成一组基。由AB=BA可知\(A(Bv_i)=B(Av_i)=\lambda _iBv_i\)；因\(\lambda _i\)的特征空间是一维，存在\(\beta _i\)使\(Bv_i=\beta _iv_i\)。令
+\[
+f(x)=\sum_{i=1}^n\beta_i\prod_{j\ne i}\frac{x-\lambda_j}{\lambda_i-\lambda_j}.
+\]
+则\(f(\lambda _i)=\beta _i\)，故\(f(A)v_i=\beta _iv_i=Bv_i\)对所有i成立。由于这些向量构成一组基，f(A)=B。该多项式次数至多n\(-\)1，符合题设形式。
+
+\item[第 3 题] 因为A与C交换，A也与\(C^{k-1}\)交换，于是
+\[
+[A,BC^{k-1}]=[A,B]C^{k-1}+B[A,C^{k-1}]=C^k.
+\]
+任意两个同阶方阵的交换子的迹为零，故
+\[
+\operatorname{tr}(C^k)=\operatorname{tr}([A,BC^{k-1}])=0.
+\]
+
+\item[第 4 题] A为实对称矩阵，故其特征值均为实数。若Ax=\(\lambda\)x，按分量有x\textsubscript{2}=\(\lambda\)x\textsubscript{1}，且对中间各行有\(x_{i+1}=\lambda x_i-x_{i-1}\)。因此特征向量由x\textsubscript{1}唯一决定；若x\textsubscript{1}=0，递推得到所有分量均为0，所以每个特征空间维数至多为1。实对称矩阵可对角化，故每个特征值的代数重数等于其特征空间维数，所有特征值两两不同。
+
+\item[第 5 题] 定义加法和数乘为逐点运算。零函数、相反函数仍属于V，且逐点运算满足交换律、结合律和数乘分配律等线性空间公理，故V是实线性空间。
+对任意f\(\in\)V，令
+\[
+f_1(x)=\frac{f(x)+f(-x)}2,\qquad f_2(x)=\frac{f(x)-f(-x)}2.
+\]
+则f\textsubscript{1}为偶函数、f\textsubscript{2}为奇函数，且f=f\textsubscript{1}+f\textsubscript{2}，故V=V\textsubscript{1}+V\textsubscript{2}。若g同时为偶函数和奇函数，则g(x)=g(\(-\)x)=\(-\)g(x)，从而g=0，故V\textsubscript{1}\(\cap\)V\textsubscript{2}={0}。因此V=V\textsubscript{1}\(\oplus\)V\textsubscript{2}。
+
+\item[第 6 题] （1）若A可逆，则\(\sigma\)的逆变换为\(X\mapsto A^{-1}X\)。反之，若\(\sigma\)可逆，则存在X使AX=I\textsubscript{2}，故A有右逆；方阵有右逆即为可逆。因此\(\sigma\)可逆当且仅当A可逆。
+
+（2）取\(u=(1,4)^T\)、\(v=(4,-1)^T\)，则Au=17u、Av=0。令e\textsubscript{1}、e\textsubscript{2}为R\textsuperscript{2}的标准基，则
+\[
+ue_1^T,\ ue_2^T,\ ve_1^T,\ ve_2^T
+\]
+构成V的一组基。在此基下，\(\sigma\)分别将前两个基向量乘以17，将后两个基向量映为0，故其矩阵为\(\operatorname{diag}(17,17,0,0)\)。
+
+\item[第 7 题] 原页所示矩阵A及\(\eta\)\textsubscript{3}均为“数据未知”，无法确定T或\(\eta\)\textsubscript{3}，故不能求出该矩阵。
+
+若记 \(\eta_3=c_1\alpha_1+c_2\alpha_2+c_3\alpha_3+c_4\alpha_4\)，则从 \(\eta_1,\eta_2,\eta_3,\eta_4\) 到 \(\alpha_1,\alpha_2,\alpha_3,\alpha_4\) 的坐标矩阵为 \(C=\begin{pmatrix}1&0&c_1&0\\-2&1&c_2&0\\0&1&c_3&0\\1&2&c_4&2\end{pmatrix}\)，且 \(\det C=2(c_3-c_2)\)。当 \(c_3\ne c_2\) 时，所求矩阵形式上为 \(C^{-1}AC\)；但由于 \(A\) 和 \(\eta_3\) 未知，无法确定其具体数值，也无法验证 \(\eta_1,\eta_2,\eta_3,\eta_4\) 是否构成基。
+
+\item[第 8 题] 令H=\(\begin{pmatrix}O&M\\M^T&O\end{pmatrix}\)，S=\(\operatorname{diag}(I_n,-I_m)\)。有\(S^{-1}=S\)且SHS=\(-\)H。若Hz=\(\lambda\)\textsubscript{0}z，则由HS=\(-\)SH可得H(Sz)=\(-\)\(\lambda\)\textsubscript{0}(Sz)；S可逆，故Sz非零。因此\(-\)\(\lambda\)\textsubscript{0}也是H的特征值。
+
+\item[第 9 题] 各行元素之和为零，故 \(A\mathbf 1=0\)，从而 \(\operatorname{rank}(A)\le n-1\)。若 \(n=1\)，结论显然。若 \(n>1\)，删去 \(A\) 的最后一行及最后一列得矩阵 \(B\)。在 \(\mathbb F_2\) 上有 \(B=J-I\)，其中 \(J\) 为全 \(1\) 矩阵。若 \((J-I)x=0\)，令 \(s=\sum_i x_i\)，则 \(x=s\mathbf 1\)。因为 \(n-1\) 为偶数，有 \(s=(n-1)s=0\)，故 \(x=0\)。所以 \(B\) 的整数行列式为奇数，特别地不为零，得到 \(\operatorname{rank}(A)\ge n-1\)。
+
+\item[第 10 题] 令\(\mathbf{1}=(1,1,1)^T\)。A的每行元素之和均为2，所以\(A\mathbf{1}=2\mathbf{1}\)，进而\(A^k\mathbf{1}=2^k\mathbf{1}\)。\(A^k\)所有元素之和为
+\[
+\mathbf{1}^TA^k\mathbf{1}=3\cdot2^k=6\cdot2^{k-1},
+\]
+对任意正整数k均可被6整除。
+\end{description}
+\end{document}

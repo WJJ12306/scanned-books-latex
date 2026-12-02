@@ -1,0 +1,81 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东南大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 已知非齐次线性方程组 $AX=b$ 解的集合为 $S$，其中 $A$ 为 $s\times n$ 矩阵，且 $r(A)=r$。证明：$S$ 中存在 $n-r+1$ 个线性无关的向量，任意 $n-r+2$ 个向量线性相关。
+
+\item[第 2 题] 若 $A$ 是可逆实矩阵，证明：存在正交矩阵 $Q$，使得 $QA$ 为上三角矩阵，且对角元全为正数。
+
+\item[第 3 题] 设 $A,B$ 都是二阶实对称矩阵，行列式都为负数，证明：存在可逆矩阵 $C$，使得 $C^TAC=B$。
+
+\item[第 4 题] 若 $A$ 为元素全为有理数的 $n$ 阶方阵，且 $\sqrt{3}$ 为 $A$ 的一个特征值。
+
+(1) 证明：$-\sqrt{3}$ 也是 $A$ 的一个特征值；
+
+(2) 证明：当 $n=3$ 时，存在实可逆矩阵 $P$，使得 $P^{-1}AP$ 为对角阵。
+
+\item[第 5 题] 设 $V$ 是数域 $P$ 上所有二阶矩阵构成的线性空间，定义 $V$ 上的变换 $f$ 为 $f(X)=X^*$，$X\in V$，其中 $X^*$ 为 $X$ 的伴随矩阵。
+
+(1) 证明 $f$ 为 $V$ 上的线性变换；
+
+(2) 求 $f$ 在基 $E_{11},E_{12},E_{21},E_{22}$ 下的矩阵，并求 $V$ 的一组基，使得 $f$ 在该基下的矩阵为对角矩阵 $\Lambda$，并求出对角阵。
+
+\item[第 6 题] 设 $A$ 是一个 $m\times n$ 实矩阵，证明：
+
+(1) $\operatorname{rank}(A^TA)=\operatorname{rank}(A)$；
+
+(2) $A^TA$ 是半正定矩阵，并且 $A^TA$ 正定当且仅当 $\operatorname{rank}A=n$。
+
+\item[第 7 题] 已知 $\alpha_1=\frac{1}{\sqrt3}(1,1,1)^T$，试求向量 $\alpha_2,\alpha_3$，使得 $\alpha_1,\alpha_2,\alpha_3$ 是三维空间 $\mathbb R^3$ 的一组标准正交基。
+
+\item[第 8 题] 设实矩阵 $A$ 的特征多项式和最小多项式都是 $(\lambda^2+p\lambda+q)^2$，$a+bi\ (b\ne0)$ 为 $A$ 的一个特征值，证明：存在实可逆矩阵 $C$，使得 $C^{-1}AC=\begin{pmatrix}a&-b&0&0\\b&a&0&0\\1&0&a&-b\\0&1&b&a\end{pmatrix}$。
+
+\item[第 9 题] 设 $f$ 是 $n$ 维线性空间 $V$ 上的线性变换，$V_1=\{\alpha\in V\mid f(\alpha)=0\}$，$V_2=\{f(\beta)\mid\beta\in V\}$，且 $f$ 在某组基下的矩阵为 $A$。证明以下命题等价：
+
+(1) $V=V_1+V_2$；
+
+(2) $V_1+V_2$ 为直和；
+
+(3) $r(A)=r(A^2)$。
+
+\item[第 10 题] 设 $f$ 为 $n$ 维欧氏空间 $V$ 上的对称变换，即 $(f(\alpha),\beta)=(\alpha,f(\beta))$ 对任意的 $\alpha,\beta\in V$ 成立。证明：$f$ 的特征值全为实数，且 $\min_{0\ne\alpha\in V}\frac{(\alpha,f(\alpha))}{(\alpha,\alpha)}=\lambda_1$，其中 $\lambda_1$ 为 $f$ 的最小特征值。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 $d=n-r$。取一个解 $x_0\in S$，并取 $\ker A$ 的一组基 $u_1,\ldots,u_d$。由于方程组非齐次，$b\ne0$，故 $x_0\notin\ker A$。向量 $x_0,x_0+u_1,\ldots,x_0+u_d$ 都属于 $S$，且线性无关：若其线性组合为零，利用 $x_0\notin\ker A$ 及 $u_i$ 的线性无关性，即得所有系数均为零。故存在 $d+1=n-r+1$ 个线性无关向量。另一方面，$S\subseteq \operatorname{span}\{x_0\}+\ker A$，而该空间维数为 $d+1$，所以任意 $d+2=n-r+2$ 个 $S$ 中的向量线性相关。
+
+\item[第 2 题] 对 $A$ 的列向量作 Gram–Schmidt 正交化，得到正交矩阵 $U$ 及上三角矩阵 $R$，使 $A=UR$。由于 $A$ 可逆，$R$ 的对角元非零；在正交化时选择单位向量的方向，可使 $R$ 的对角元全为正。因此令 $Q=U^T$，则 $Q$ 正交且 $QA=U^TA=R$，满足要求。
+
+\item[第 3 题] 实对称矩阵可正交对角化。由于 $\det A<0$，$A$ 的两个特征值一正一负；同理，$B$ 的两个特征值也一正一负。故由合同变换的惯性定理，存在可逆矩阵 $S_A,S_B$，使 $S_A^TAS_A=J=S_B^TBS_B$，其中 $J=\operatorname{diag}(1,-1)$。取 $C=S_AS_B^{-1}$，则 $C$ 可逆，且 $C^TAC=S_B^{-T}JS_B^{-1}=B$。
+
+\item[第 4 题] (1) $A$ 的特征多项式属于 $\mathbb{Q}[\lambda]$。既然 $\sqrt3$ 是其根，而 $\sqrt3$ 在 $\mathbb Q$ 上的最小多项式为 $\lambda^2-3$，特征多项式必被 $\lambda^2-3$ 整除。因此 $-\sqrt3$ 也是特征值。
+
+(2) 当 $n=3$ 时，特征多项式可写成 $(\lambda^2-3)(\lambda-c)$，其中 $c\in\mathbb Q$。三个根 $\sqrt3,-\sqrt3,c$ 两两不同，因为有理数 $c$ 不可能等于 $\pm\sqrt3$。因此 $A$ 有三个互异实特征值，从而在实数域上可对角化，即存在实可逆矩阵 $P$ 使 $P^{-1}AP$ 为对角阵。
+
+\item[第 5 题] 写 $X=\begin{pmatrix}a&b\\c&d\end{pmatrix}$，则 $f(X)=X^*=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$，故 $f$ 对矩阵的加法和数乘均保持，因而是线性变换。
+在有序基 $(E_{11},E_{12},E_{21},E_{22})$ 下，$f(E_{11})=E_{22}$，$f(E_{12})=-E_{12}$，$f(E_{21})=-E_{21}$，$f(E_{22})=E_{11}$，故矩阵为 $\begin{pmatrix}0&0&0&1\\0&-1&0&0\\0&0&-1&0\\1&0&0&0\end{pmatrix}$。取基 $(E_{11}+E_{22},E_{11}-E_{22},E_{12},E_{21})$，对应的特征值依次为 $1,-1,-1,-1$，因此 $\Lambda=\operatorname{diag}(1,-1,-1,-1)$。
+
+\item[第 6 题] 对任意 $x\in\mathbb R^n$，有 $x^TA^TAx=\|Ax\|^2\ge0$，所以 $A^TA$ 半正定。并且 $A^TAx=0$ 当且仅当 $x^TA^TAx=0$，这又当且仅当 $Ax=0$，故 $\ker(A^TA)=\ker A$。由秩—零度定理，二者都是 $n$ 列矩阵，因而 $\operatorname{rank}(A^TA)=\operatorname{rank}(A)$。此外，$A^TA$ 正定当且仅当对每个非零 $x$ 都有 $\|Ax\|^2>0$，即 $\ker A=\{0\}$，这等价于 $\operatorname{rank}A=n$。
+
+\item[第 7 题] 可取 $\alpha_2=\frac1{\sqrt2}(1,-1,0)^T$，$\alpha_3=\frac1{\sqrt6}(1,1,-2)^T$。直接计算可得三者的范数均为 $1$，且两两内积为 $0$，故它们构成所求标准正交基。
+
+\item[第 8 题] 令 $\lambda=a+bi$。由于 $A$ 为实矩阵，$\bar\lambda=a-bi$ 也是特征值，且对应的实二次因子为 $(t-a)^2+b^2$。特征多项式和最小多项式均为该二次因子的平方，因此在复数域上，$\lambda$ 与 $\bar\lambda$ 各有且仅有一个大小为 $2$ 的 Jordan 块。可取复向量 $u,v$ 满足 $Au=\lambda u$、$(A-\lambda I)v=u$。写 $u=x+iy$、$v=s+it$，其中 $x,y,s,t$ 为实向量。在实基 $(s,-t,x,-y)$ 下，由上述关系有 $As=as+b(-t)+x$，$A(-t)=-bs+a(-t)+(-y)$，$Ax=ax+b(-y)$，$A(-y)=-bx+a(-y)$。因此 $A$ 在该基下的矩阵正是题设矩阵。该基向量线性无关，因为 $u,v$ 与其共轭分别属于两个不同特征值的广义特征空间，且各自构成 Jordan 链，故相应的实变换矩阵 $C$ 可逆。
+
+\item[第 9 题] 由秩—零度定理，$\dim V_1+\dim V_2=\dim\ker f+\dim\operatorname{im}f=n$。所以 $V_1+V_2=V$ 当且仅当 $V_1\cap V_2=\{0\}$，而这也正是 $V_1+V_2$ 为直和的条件，故 (1) 与 (2) 等价。再看 $f$ 在 $V_2=\operatorname{im}f$ 上的限制，其像为 $\operatorname{im}f^2$，核为 $V_2\cap V_1$。由秩—零度定理，$\operatorname{rank}(f^2)=\operatorname{rank}(f)-\dim(V_1\cap V_2)$。因此 $r(A)=r(A^2)$ 当且仅当 $V_1\cap V_2=\{0\}$，等价于 (1) 和 (2)。
+
+\item[第 10 题] 对称变换的矩阵在任一正交标准基下为实对称矩阵。由实对称矩阵的谱定理，$f$ 有一组正交标准特征向量基，且所有特征值均为实数。设该基为 $e_1,\ldots,e_n$，对应特征值为 $\lambda_1\le\cdots\le\lambda_n$。对任意非零 $\alpha=\sum_i c_i e_i$，有 $\frac{(\alpha,f(\alpha))}{(\alpha,\alpha)}=\frac{\sum_i\lambda_i c_i^2}{\sum_i c_i^2}\ge\lambda_1$。取对应于 $\lambda_1$ 的非零特征向量时取等号，故所求最小值为 $\lambda_1$。
+\end{description}
+\end{document}

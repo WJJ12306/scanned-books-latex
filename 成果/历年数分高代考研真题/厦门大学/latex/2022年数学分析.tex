@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 厦门大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、设 $f(x)$ 在 $\mathbb R$ 上有连续的二阶导数，且 $f(x)$ 与 $f''(x)$ 都有界，设 $M_0=\sup_{x\in\mathbb R}|f(x)|$，$M_2=\sup_{x\in\mathbb R}|f''(x)|$，证明：$\displaystyle \sup_{x\in\mathbb R}|f'(x)|^2\le 4M_0M_2$。
+
+\item[第 2 题] 二、证明：$\displaystyle \sum_{n=0}^{\infty}\int_0^x t^n\sin(\pi t)\,dt$ 关于 $x\in[0,1]$ 一致收敛。
+
+\item[第 3 题] 三、设数列 $\{x_n\}$ 由以下迭代产生：$x_1=\frac12$，$x_{n+1}=x_n^2+x_n$。证明：
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \lim_{n\to\infty}\left(\frac1{1+x_1}+\frac1{1+x_2}+\cdots+\frac1{1+x_n}\right)=2\text{。}\)}\]
+
+
+\item[第 4 题] 四、设 $f(x)$ 在 $(a,b)$ 上可导，对任意的 $x_0\in(a,b)$，证明：存在 $x_n\in(a,b)$，使得 $\displaystyle\lim_{n\to\infty}x_n=x_0$ 且 $\displaystyle\lim_{n\to\infty}f'(x_n)=f'(x_0)$。
+
+\item[第 5 题] 五、已知曲面 $z=z(x,y)$ 由方程 $F\left(\frac{x-a}{z-c},\frac{y-b}{z-c}\right)=0$ 确定，其中 $a,b,c$ 为常数，并且该方程在所讨论的点附近唯一确定一个二阶连续可微的图像。证明：
+
+(1) 曲面的切平面经过定点 $(a,b,c)$；
+
+(2) 函数 $z=z(x,y)$ 满足方程 $\displaystyle \frac{\partial^2z}{\partial x^2}\frac{\partial^2z}{\partial y^2}-\left(\frac{\partial^2z}{\partial x\partial y}\right)^2=0$。
+
+\item[第 6 题] 六、计算第二型曲面积分 $\displaystyle \iint_S xy\,dy\,dz+(x^2+y^2)y\,dz\,dx+xz\,dx\,dy$。其中 $S$ 为 $4-y=x^2+z^2$（$y\ge0$）的外侧。
+
+\item[第 7 题] 七、证明：$\displaystyle f(x,y)=\frac1{1-xy}$ 在 $D=([0,1]\times[0,1])\setminus\{(1,1)\}$ 上不一致连续。
+
+\item[第 8 题] 八、证明：$\displaystyle \int_0^{+\infty}\frac{\sin(x^2)}{1+x^p}\,dx$ 当 $p\ge0$ 时收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若 $M_2=0$，则 $f''\equiv0$，故 $f$ 为有界仿射函数，只能为常数，结论成立。设 $M_2>0$。对任意 $x$，取 $h=f'(x)/M_2$。由 Taylor 公式，$f(x+h)=f(x)+hf'(x)+R$，其中 $|R|\le M_2h^2/2$。于是 $|f'(x)|^2/M_2=hf'(x)\le 2M_0+|f'(x)|^2/(2M_2)$，从而 $|f'(x)|^2\le4M_0M_2$。对 $x$ 取上确界即得结论。
+
+\item[第 2 题] 记 $u_n(x)=\int_0^x t^n\sin(\pi t)\,dt$。在 $[0,1]$ 上 $u_n(x)\ge0$，且 $\sin(\pi t)=\sin(\pi(1-t))\le\pi(1-t)$，故对所有 $x\in[0,1]$，$|u_n(x)|\le\int_0^1t^n\sin(\pi t)\,dt\le\pi\int_0^1t^n(1-t)\,dt=\pi/((n+1)(n+2))$。右侧关于 $n$ 可求和，故由 Weierstrass 判别法，该函数项级数在 $[0,1]$ 上一致收敛（事实上绝对一致收敛）。
+
+\item[第 3 题] 由 $x_{n+1}=x_n(1+x_n)$，有 $\frac1{x_n}-\frac1{x_{n+1}}=\frac1{1+x_n}$。因此部分和等于 $\frac1{x_1}-\frac1{x_{n+1}}=2-\frac1{x_{n+1}}$。数列 $x_n$ 正且递增；若其有界，则有有限极限 $L\ge\frac12$，递推式给出 $L=L^2+L$，矛盾。因此 $x_n\to\infty$，部分和的极限为 $2$。
+
+\item[第 4 题] 取 $h_n=\min\{1/n,(b-x_0)/2\}>0$。由微分中值定理，存在 $x_n\in(x_0,x_0+h_n)$ 使得 $f'(x_n)=\bigl(f(x_0+h_n)-f(x_0)\bigr)/h_n$。因为 $h_n\to0$，故 $x_n\to x_0$；又由 $f$ 在 $x_0$ 可导，右侧差商趋于 $f'(x_0)$，于是 $f'(x_n)\to f'(x_0)$。
+
+\item[第 5 题] 令 $u=x-a$、$v=y-b$、$w=z-c$。方程只含 $u/w,v/w$，故若 $(x,y,z)$ 在该曲面上，则射线点 $(a+\lambda u,b+\lambda v,c+\lambda w)$ 仍满足方程。由局部唯一性，这条射线的切向量 $(u,v,w)$ 属于曲面在 $(x,y,z)$ 处的切平面；因此该切平面经过 $(x,y,z)-(u,v,w)=(a,b,c)$，得 (1)。
+同一缩放关系给出 $z(a+\lambda u,b+\lambda v)-c=\lambda w$。对 $\lambda$ 在 $1$ 处求导得 $u z_x+v z_y=z-c$。再分别对 $x,y$ 求偏导，得到 $u z_{xx}+v z_{xy}=0$、$u z_{xy}+v z_{yy}=0$。若 $(u,v)=(0,0)$，则在该点附近沿竖直线改变 $z$ 仍满足方程，与局部唯一性矛盾。因此 $(u,v)\ne(0,0)$；故 Hessian 矩阵有非零零向量，行列式为零，即 $z_{xx}z_{yy}-z_{xy}^2=0$。
+
+\item[第 6 题] 将被积形式看作向量场 $\mathbf F=(xy,(x^2+y^2)y,xz)$ 的通量。以底面圆盘 $y=0$ 补成闭曲面；底面上的通量为零，因为第二分量在 $y=0$ 时为零。所围区域为 $D=\{(x,y,z):0\le y\le4-x^2-z^2\}$，且 $x^2+z^2\le4$。由散度定理，所求积分为 $\iiint_D\operatorname{div}\mathbf F\,dV$，其中 $\operatorname{div}\mathbf F=y+(x^2+3y^2)+x=x^2+x+y+3y^2$。关于 $x$ 对称的 $x$ 项积分为零。令 $x=r\cos\theta,z=r\sin\theta$，则 $0\le r\le2$、$0\le\theta\le2\pi$、$0\le y\le4-r^2$。因此 $\iiint_Dx^2\,dV=\pi\int_0^2r^3(4-r^2)\,dr=16\pi/3$，$\iiint_Dy\,dV=\pi\int_0^2r(4-r^2)^2\,dr=32\pi/3$，$\iiint_D3y^2\,dV=2\pi\int_0^2r(4-r^2)^3\,dr=64\pi$。所求为 $16\pi/3+32\pi/3+64\pi=80\pi$。
+
+\item[第 7 题] 在 $D$ 中取 $P_n=(1,1-1/n)$、$Q_n=(1,1-1/(2n))$（$n\ge2$）。则 $|P_n-Q_n|=1/(2n)\to0$，但 $f(P_n)=n$、$f(Q_n)=2n$，故 $|f(P_n)-f(Q_n)|=n$ 不趋于零。因此在该去点定义域上不一致连续。
+
+\item[第 8 题] 在 $[0,1]$ 上被积函数有界，故局部可积。对尾积分令 $t=x^2$，得到 $\displaystyle \int_1^{+\infty}\frac{\sin t}{2\sqrt t(1+t^{p/2})}\,dt$。当 $p\ge0$ 时，$g(t)=1/[2\sqrt t(1+t^{p/2})]$ 在 $[1,\infty)$ 上递减且趋于零，而 $\int_1^T\sin t\,dt$ 有界。由 Dirichlet 判别法，尾积分收敛，故原广义积分收敛。
+\end{description}
+\end{document}

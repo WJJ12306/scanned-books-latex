@@ -1,0 +1,71 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 南京师范大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （25 分）一、计算题（每题5分，共25分）：（1）求 \(\displaystyle\lim_{n\to\infty}\left(1+\frac12+\cdots+\frac1n\right)^{1/n}\)；（2）求 \(\displaystyle\lim_{x\to\infty}\left(\cos\frac1x\right)^{x^2}\)；（3）求 \(\displaystyle\int\frac{xe^x}{(1+x)^2}\,dx\)；（4）设 \(f(x)\) 可微，\(y=f(\ln x)e^{f(x)}\)，求 \(dy\)；（5）设 \(f\) 在 \(\mathbb R\) 上可导，令 \(\displaystyle F(t)=\int_1^t dy\int_y^t f(x)\,dx\)，求 \(F''(t)\)。
+
+\item[第 2 题] （10 分）二、（10分）设 \(f(x)\in C(a,b)\)，证明：\(f(x)\) 在 \((a,b)\) 上一致连续的充要条件是 \(\lim_{x\to a^+}f(x)\) 与 \(\lim_{x\to b^-}f(x)\) 均存在。
+
+\item[第 3 题] （10 分）三、（10分）讨论无穷积分 \(\displaystyle\int_3^{+\infty}\frac{dx}{x\ln^p x\,\ln^q(\ln x)}\ (p,q>0)\) 的敛散性。
+
+\item[第 4 题] （15 分）四、（15分）设 \(x_1=\sqrt2\)，\(x_{n+1}=\frac1{2+x_n}\ (n=1,2,3,\ldots)\)，证明：数列 \(\{x_n\}\) 收敛，并求极限 \(\lim_{n\to\infty}x_n\)。
+
+\item[第 5 题] （15 分）五、（15分）设 \(f(x)\) 在 \([a,b]\) 上二阶可导，对于 \(\forall x\in[a,b]\)，\(f(x)f''(x)\ge0\)，并且 \(f(x)\) 在 \([a,b]\) 的任意子区间上不恒为0。证明：在 \([a,b]\) 上 \(f(x)\) 至多有一个零点。
+
+\item[第 6 题] （15 分）六、（15分）证明：若 \(\{f_n(x)\}\) 在区间 \(I\) 上一致收敛于 \(f(x)\)，并且对 \(\forall n\in\mathbb N\)，\(f_n(x)\) 在 \(I\) 上有界，则 \(\{f_n(x)\}\) 在 \(I\) 上一致有界。
+
+\item[第 7 题] （15 分）七、（15分）设 \(f(x,y)\) 是 \([a,b]\times[c,+\infty)\) 上的非负连续函数，\(\displaystyle I(x)=\int_c^{+\infty}f(x,y)\,dy\) 在 \([a,b]\) 上连续。证明：\(I(x)\) 在 \([a,b]\) 上一致收敛。
+
+\item[第 8 题] （15 分）八、（15分）设 \(u(x,y)\) 在 \(\mathbb R^2\) 上具有二阶连续偏导数，证明：\(u(x,y)\) 为调和函数（即 \(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=0\)）的充要条件是对于 \(\mathbb R^2\) 中的任意光滑封闭曲线 \(C\)，成立 \(\displaystyle\int_C\frac{\partial u}{\partial n}\,ds=0\)，其中 \(\frac{\partial u}{\partial n}\) 为 \(u(x,y)\) 沿 \(C\) 的外法方向的方向导数。
+
+\item[第 9 题] （15 分）九、（15分）已知球体 \(x^2+y^2+z^2\le2az\)（\(a\ne0\)），其上任意一点处的密度等于该点到原点距离的平方，求该球体的质量和质心坐标。
+
+\item[第 10 题] （15 分）十、（15分）已知正项级数 \(\displaystyle\sum_{n=1}^{\infty}x_n\) 发散，讨论 \(\displaystyle\sum_{n=1}^{\infty}\frac{x_n}{1+x_n}\) 和 \(\displaystyle\sum_{n=1}^{\infty}\frac{x_n}{1+nx_n}\) 的敛散性并给出理由。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）记 \(H_n=\sum_{k=1}^n1/k\)。由 \(1\le H_n\le1+\ln n\)，得 \(\ln H_n/n\to0\)，故极限为 \(1\)。
+（2）\(x^2\ln(\cos(1/x))\to-1/2\)，故极限为 \(e^{-1/2}\)。
+
+（3）由于 \(\left(e^x/(1+x)\right)'=xe^x/(1+x)^2\)，积分为 \(\displaystyle\frac{e^x}{1+x}+C\)。
+（4）
+\[\adjustbox{max width=\linewidth}{\(\displaystyle dy=e^{f(x)}\left[\frac{f'(\ln x)}x+f(\ln x)f'(x)\right]dx\text{，}\)}\]
+其中 \(x>0\)，且有关函数值须有定义。
+
+（5）变上限求导得 \(F'(t)=(t-1)f(t)\)。再用乘积法则得 \(F''(t)=f(t)+(t-1)f'(t)\)。
+
+\item[第 2 题] 这里端点极限指有限极限。若两端极限均存在，用它们定义端点函数值，可将 \(f\) 连续延拓到 \([a,b]\)，故 \(f\) 在 \((a,b)\) 上一致连续。反之，若 \(f\) 一致连续，则对任意趋于 \(a\) 的区间内点列，函数值构成柯西列；任意两这样的点列对应的极限相同，故右极限存在。对 \(b\) 同理。
+
+\item[第 3 题] 令 \(t=\ln x\)，积分化为 \(\displaystyle\int_{\ln3}^{+\infty}t^{-p}(\ln t)^{-q}\,dt\)。由幂函数与对数函数的比较，\(p>1\) 时收敛，\(0<p<1\) 时发散。\(p=1\) 时再令 \(u=\ln t\)，得到 \(\int u^{-q}\,du\)，故此时当且仅当 \(q>1\) 收敛。综上，收敛的充要条件为 \(p>1\) 或 \(p=1,q>1\)。
+
+\item[第 4 题] 各项均为正，对 \(x,y\ge0\)，有 \(\left|\frac1{2+x}-\frac1{2+y}\right|\le\frac14|x-y|\)。故相邻项差的绝对值被几何数列控制，\(\sum_{n=1}^{\infty}|x_{n+1}-x_n|\) 收敛，数列为柯西列。设其极限为 \(L\ge0\)，则 \(L=1/(2+L)\)，解得 \(L=\sqrt2-1\)。
+
+\item[第 5 题] 反设 \(r<s\) 是两个零点；由于 \(f\) 在 \([r,s]\) 上不恒为零，存在 \((r,s)\) 内不为零的点。取其所在的非零集连通分支，该分支两端函数值为零，内部函数恒正或恒负。恒正时 \(f''\ge0\)，凸性及两端值为零推出内部 \(f\le0\)，矛盾；恒负时同理由凹性得到矛盾。
+
+\item[第 6 题] 由一致收敛，存在 \(N\)，使得 \(n\ge N\) 时对所有 \(x\in I\) 均有 \(|f_n(x)-f(x)|<1\)。由 \(f_N\) 有界知 \(f\) 有界，进而 \(n\ge N\) 的函数有共同的界。再与有限个函数 \(f_1,\ldots,f_{N-1}\) 各自的界取最大值，即得一致有界。
+
+\item[第 7 题] 令 \(g_m(x)=\int_c^{c+m}f(x,y)\,dy\)。各 \(g_m\) 连续，且由 \(f\ge0\)，\(g_m\) 单调递增并逐点趋于连续函数 \(I\)。由 Dini 定理，\(g_m\to I\) 在 \([a,b]\) 上一致成立。因此 \(\sup_{x\in[a,b]}\int_{c+m}^{+\infty}f(x,y)\,dy\to0\)，反常积分一致收敛。
+
+\item[第 8 题] 记 \(P=-u_y\)、\(Q=u_x\)，则 \(P_y=-u_{yy}\)、\(Q_x=u_{xx}\)。若 \(u\) 调和，就有 \(P_y=Q_x\)。由于 \(P,Q\) 在单连通区域 \(\mathbb R^2\) 上具有连续一阶偏导数，微分形式 \(-u_y\,dx+u_x\,dy\) 是恰当微分。因此，它沿任意光滑封闭曲线的积分均为零。给封闭曲线选定一个走向，沿一致选取的单位法向有 \(\frac{\partial u}{\partial n}\,ds=\pm(-u_y\,dx+u_x\,dy)\)，故沿外法方向的积分也为零；这一论证不要求曲线是简单闭曲线。
+
+反之，任取 \(P\in\mathbb R^2\) 和 \(r>0\)，令 \(C\) 为以 \(P\) 为圆心、\(r\) 为半径的圆。由题设和散度定理，\(\iint_{B_r(P)}\Delta u\,dA=\int_C\frac{\partial u}{\partial n}\,ds=0\)。两边除以 \(\pi r^2\)，令 \(r\to0\)，由 \(\Delta u\) 的连续性得到 \(\Delta u(P)=0\)。因为 \(P\) 任意，所以 \(u\) 在 \(\mathbb R^2\) 上调和。
+
+\item[第 9 题] 令 \(Z=z-a\)，则球心为 \((0,0,a)\)，半径 \(R=|a|\)，密度为 \(x^2+y^2+Z^2+2aZ+a^2\)。利用球对称性，质量为 \(M=4\pi R^5/5+a^2(4\pi R^3/3)=32\pi R^5/15\)。水平两个质量矩为零；关于 \(xy\) 平面的质量矩为 \(aM+2a\iiint Z^2\,dV=8\pi aR^5/3\)。故质心为 \((0,0,5a/4)\)。
+
+\item[第 10 题] 第一个级数必发散，因为 \(x_n/(1+x_n)\ge\frac12\min(x_n,1)\)，而 \(\sum\min(x_n,1)\) 收敛将推出 \(\sum x_n\) 收敛。
+第二个级数的敛散性不能确定。取 \(x_n=1/n\)，则该级数为 \(\sum1/(2n)\)，发散。另取 \(x_n=1\)（\(n\) 为2的幂），其余 \(n\) 取 \(x_n=1/n^2\)。此时 \(\sum x_n\) 发散，而第二个级数在2的幂处的项之和被 \(\sum_k2^{-k}\) 控制，其余项不超过 \(1/n^2\)，故收敛。
+\end{description}
+\end{document}

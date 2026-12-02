@@ -1,0 +1,211 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西安交通大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题。
+
+（1）计算 n 阶行列式
+\[
+D_n=\begin{vmatrix}
+1&3&3&\cdots&3&1\\
+3&1&3&\cdots&3&1\\
+3&3&1&\cdots&3&1\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+3&3&3&\cdots&1&1\\
+1&1&1&\cdots&1&1
+\end{vmatrix}.
+\]
+
+（2）求 n 阶矩阵 A 的逆，其中
+\[
+A=\begin{pmatrix}
+2&1&1&\cdots&1\\
+1&2&1&\cdots&1\\
+1&1&2&\cdots&1\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+1&1&1&\cdots&2
+\end{pmatrix}.
+\]
+
+\item[第 2 题] 二、已知 A、B 均为 n 阶实对称矩阵，证明：
+（1）AB-BA 的特征值为 0 或纯虚数；
+
+（2）证明 \(\operatorname{Tr}((AB)^2)\leq \operatorname{Tr}(A^2B^2)\)，\(\operatorname{Tr}(M)\) 表示矩阵 M 的迹。
+
+\item[第 3 题] 三、已知 V 是数域 F 上的 n 维线性空间，L(V) 为 V 上的线性变换构成的线性空间，v\(\in\)V 且 v\(\ne\)0，记
+\[
+E=\{T\in L(V)\mid Tv=0\}.
+\]
+
+（1）证明：E 为 L(V) 的线性子空间；
+
+（2）求 E 的维数。
+
+\item[第 4 题] 四、解答以下问题：
+
+（1）已知 n 阶方阵 A、B 满足 \(A-B+AB=0\)，证明：\(AB=BA\)。
+
+（2）是否存在 2 阶实矩阵 A，使得
+\[
+A^2=\begin{pmatrix}-1&0\\0&-2\end{pmatrix}?
+\]
+若存在，请举例；若不存在，请加以证明。
+
+\item[第 5 题] 五、已知 \(A=(a_{ij})\) 是 n 阶矩阵，
+\[
+a_{ij}=\begin{cases}1,&1\leq i<j\leq n,\\0,&\text{其他。}\end{cases}
+\]
+
+（1）证明：\(A^n=0\)；
+
+（2）若 n 阶矩阵 B 满足 \(AB+BA=B\)，证明：\(B=0\)。
+
+\item[第 6 题] 六、已知 n 阶三对角矩阵
+\[
+A=\begin{pmatrix}
+3&-1&&&\\
+-2&3&-1&&\\
+&-2&3&\ddots&\\
+&&\ddots&\ddots&-1\\
+&&&-2&3
+\end{pmatrix}.
+\]
+证明 A 可逆。
+
+\item[第 7 题] 七、已知 n 阶矩阵 A、B 满足 \(A^2=A\)、\(B^2=B\)，记 \(M=AB\)。证明：
+\[
+r(I_n-M)\leq 2\bigl(n-r(M)\bigr),
+\]
+其中 \(I_n\) 为 n 阶单位矩阵。
+
+\item[第 8 题] 八、设 \(P\) 为数域。对任意的 \(p(x)\in P[x]\)，证明：存在唯一的 \(q(x)\in P[x]\) 满足
+\[
+\bigl((x^2+3x-5)q(x)\bigr)''=p(x),
+\]
+其中 \((f(x))''\) 表示 \(f(x)\) 的二阶导数。
+
+\item[第 9 题] 九、设 V 是全体 n 阶矩阵按照矩阵的加法和数乘构成的线性空间，\(A\in V\)，且 A 有 n 个互异的特征值。定义 V 上的线性变换
+\[
+T(X)=AX-XA.
+\]
+证明：存在 V 的一组基，使得 T 在此基下的矩阵为对角矩阵。
+
+\item[第 10 题] 十、设 n 阶矩阵 A 的元素均为 0 或 1，且 A 的特征值均大于零，证明：\(\det A=1\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）设 m=n-1，记 \(J_m\) 为 m 阶全 1 矩阵，则
+\[
+D_n=\det\begin{pmatrix}3J_m-2I_m&\mathbf 1\\ \mathbf 1^T&1\end{pmatrix}
+=\det(3J_m-2I_m-J_m)=\det\bigl(2(J_m-I_m)\bigr).
+\]
+当 \(n\ge 2\) 时，\(J_m-I_m\) 的特征值为 m-1（一次）及 -1（m-1 次），因此
+\[
+D_n=2^m(m-1)(-1)^{m-1}=(-1)^{n-2}2^{n-1}(n-2).
+\]
+若 n=1，则 \(D_1=1\)。
+（2）\(A=I_n+J_n\)，且 \(J_n^2=nJ_n\)，故
+\[
+A^{-1}=I_n-\frac{1}{n+1}J_n,
+\]
+即对角元为 n/(n+1)，非对角元为 -1/(n+1)。直接相乘可验证此式。
+
+\item[第 2 题] （1）令 C=AB-BA，则 \(C^T=BA-AB=-C\)。若 \(Cz=\lambda z\)（在复数域上取特征向量），则 \(C^{*}\)=-C，从而
+\[
+\lambda\,z^*z=z^*Cz=-\overline{z^*Cz}=-\overline{\lambda}\,z^*z.
+\]
+故 \(\lambda=-\overline{\lambda}\)，即 \(\lambda\) 为纯虚数；其中也允许 \(\lambda=0\)。
+
+（2）利用 \(A^T=A\)、\(B^T=B\) 及迹的循环性质，
+\[
+\begin{aligned}
+\|AB-BA\|_F^2
+&=\operatorname{Tr}\bigl((AB-BA)^T(AB-BA)\bigr)\\
+&=2\operatorname{Tr}(A^2B^2)-2\operatorname{Tr}(ABAB)\\
+&=2\bigl(\operatorname{Tr}(A^2B^2)-\operatorname{Tr}((AB)^2)\bigr)\geq 0.
+\end{aligned}
+\]
+于是得到所需不等式。
+
+\item[第 3 题] （1）零变换属于 E。若 \(T_1,T_2\in E\)、a,b\(\in\)F，则
+\[
+(aT_1+bT_2)v=aT_1v+bT_2v=0,
+\]
+故 \(aT_1+bT_2\in E\)，因而 E 是线性子空间。
+
+（2）考虑线性映射 \(\varphi:L(V)\to V\)，\(\varphi(T)=Tv\)。它是满射：取以 v 为首个基向量的一组基，对任意 w\(\in\)V，可定义线性变换将 v 映为 w、其余基向量映为 0。由秩-零度定理，
+\[
+\dim E=\dim\ker\varphi=n^2-n=n(n-1).
+\]
+
+\item[第 4 题] （1）由题设，
+\[
+(I-A)(I+B)=I+B-A-AB=I.
+\]
+方阵有右逆即为可逆，因此 \((I+B)(I-A)=I\)。展开得 \(B-A-BA=0\)，而原式给出 \(AB=B-A\)，故 \(AB=BA\)。
+
+（2）不存在。令 \(D=\operatorname{diag}(-1,-2)=A^2\)，则 A 与 \(A^2\) 交换，故 AD=DA。由于 D 的两个对角元不同，逐项比较可知与 D 交换的 2 阶实矩阵必为对角矩阵。若 A=\(\operatorname{diag}(a,b)\)，则 \(A^2=\operatorname{diag}(a^2,b^2)\)，不可能等于 \(\operatorname{diag}(-1,-2)\)，因为实数平方非负。
+
+\item[第 5 题] （1）A 是严格上三角矩阵。\(A^k\) 的第 (i,j) 个元素只有在存在严格递增的 k 步指标链时才可能非零，因而只有 \(j-i\geq k\) 时才可能非零。对 k=n 不可能满足，故 \(A^n=0\)。
+
+（2）定义 \(S(X)=AX+XA\)。左乘 A 与右乘 A 是两个可交换的线性算子，且各自的 n 次幂为零。因此
+\[
+S^{2n-1}(X)=\sum_{j=0}^{2n-1}\binom{2n-1}{j}A^jXA^{2n-1-j}=0,
+\]
+因为每一项中 \(j\geq n\) 或 \(2n-1-j\geq n\)。题设为 S(B)=B，于是 \(B=S^{2n-1}(B)=0\)。
+
+\item[第 6 题] 记 \(d_n=\det A\)，并令 \(d_0=1\)。按首行展开可得
+\[
+d_1=3,\qquad d_n=3d_{n-1}-2d_{n-2}\quad(n\geq2).
+\]
+解此递推得 \(d_n=2^{n+1}-1\)（代入初值及递推式即可验证）。因此 \(\det A\neq0\)，A 可逆。
+
+\item[第 7 题] 由恒等式
+\[
+I_n-AB=(I_n-A)+A(I_n-B)
+\]
+及秩的次可加性，
+\[
+r(I_n-AB)\leq r(I_n-A)+r(A(I_n-B))\leq r(I_n-A)+r(I_n-B).
+\]
+幂等矩阵 A、B 在像与核的直和分解下分别为投影，故 \(r(I_n-A)=n-r(A)\)、\(r(I_n-B)=n-r(B)\)。又 \(r(AB)\leq r(A)\) 且 \(r(AB)\leq r(B)\)，所以
+\[
+r(I_n-M)\leq 2n-r(A)-r(B)\leq 2n-2r(AB)=2\bigl(n-r(M)\bigr).
+\]
+
+\item[第 8 题] 令 \(h(x)=x^2+3x-5\)。取 \(R_0\in P[x]\) 使 \(R_0''=p\)，并作多项式除法
+\[
+R_0=hq+ax+b,
+\]
+其中 \(a,b\in P\)、\(q\in P[x]\)。于是 \((hq)''=R_0''-(ax+b)''=p\)，得到解。若 \(q_1,q_2\) 都是解，则 \(h(q_1-q_2)\) 的二阶导数为零，故它的次数至多为 1；但若 \(q_1-q_2\neq0\)，其与二次多项式 h 的乘积次数至少为 2，矛盾。因此解唯一。
+
+\item[第 9 题] 取 A 的特征向量基 \(u_1,\ldots,u_n\)，对应特征值 \(\lambda_1,\ldots,\lambda_n\)。令 \(\varphi_1,\ldots,\varphi_n\) 为该基的对偶基，并定义 \(E_{ij}=u_i\varphi_j\)（即将向量 x 映为 \(\varphi_j(x)u_i\)）。这些 \(n^2\) 个变换构成 V 的一组基。由 \(Au_i=\lambda_i u_i\) 及 \(\varphi_j A=\lambda_j\varphi_j\)，有
+\[
+T(E_{ij})=AE_{ij}-E_{ij}A=(\lambda_i-\lambda_j)E_{ij}.
+\]
+故这组基下 T 的矩阵为对角矩阵。
+
+\item[第 10 题] 设 A 的特征值（按代数重数计）为 \(\lambda_1,\ldots,\lambda_n\)。它们均为正实数，且
+\[
+\sum_{i=1}^n\lambda_i=\operatorname{tr}(A)\leq n,
+\]
+因为 A 的对角元均为 0 或 1。由算术—几何平均不等式，
+\[
+\det A=\prod_{i=1}^n\lambda_i\leq\left(\frac{\operatorname{tr}(A)}{n}\right)^n\leq1.
+\]
+另一方面，A 的元素为整数，故 \(\det A\) 是整数；又因所有特征值均为正，\(\det A>0\)。因此 \(\det A\) 是不超过 1 的正整数，只能等于 1。
+\end{description}
+\end{document}

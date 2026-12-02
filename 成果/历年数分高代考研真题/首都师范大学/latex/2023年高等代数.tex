@@ -1,0 +1,62 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 首都师范大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(z_i\ne c_j\)（\(1\le i,j\le n\)）。证明：\(\displaystyle \det\left(\frac{1}{z_i-c_j}\right)_{n\times n}=\frac{\prod_{1\le i<j\le n}(z_i-z_j)(c_j-c_i)}{\prod_{1\le i,j\le n}(z_i-c_j)}\)。
+
+\item[第 2 题] 记 \(\displaystyle \binom{x}{r}=\begin{cases}\frac{x(x-1)\cdots(x-r+1)}{r!},&r\ge1,\\1,&r=0.\end{cases}\) 设 \(\displaystyle f(x)=\sum_{j=0}^{n}c_j\binom{x}{j}\in\mathbb Q[x]\) 为一个有理系数多项式。证明：如果存在一个整数 \(k_0\)，使得对任意正整数 \(k\ge k_0\)，都有 \(f(k)\in\mathbb Z\)，那么 \(c_0,c_1,\ldots,c_n\in\mathbb Z\)。
+
+\item[第 3 题] 设 \(p_1(x),p_2(x),\ldots,p_n(x)\) 为 \(\mathbb R[x]\) 中的非零多项式，其次数各不相同，分别为 \(n_1,n_2,\ldots,n_n\)。证明：\(p_1(x),p_2(x),\ldots,p_n(x)\) 在实数域上线性无关。
+
+\item[第 4 题] 设 \(P\) 为一个数域，\(A\in P^{p\times m}\)，\(r(A)=n\)；\(B\in P^{m\times(m-n)}\)，\(r(B)=m-n\)，且 \(AB=0\)。同时 \(\eta\) 为 \(AX=0\) 的一个解。证明方程组 \(BY=\eta\) 存在唯一解。
+
+\item[第 5 题] 令 \(\alpha_1=(1,0,-1,2,1)\)，\(\alpha_2=(-1,1,0,0,1)\)，\(\alpha_3=(-1,2,-1,2,3)\) 为欧氏空间 \(\mathbb R^5\) 中的三个向量，\(V=L(\alpha_1,\alpha_2,\alpha_3)\) 为由 \(\alpha_1,\alpha_2,\alpha_3\) 生成的子空间。求 \(V\) 在 \(\mathbb R^5\) 中的正交补 \(V^\perp\)，并求 \(V^\perp\) 的一组标准正交基。
+
+\item[第 6 题] 设正实数 \(p,q\) 满足 \(p+q=1\)，考虑 \(n\) 阶方阵（\(n\ge3\)）\(A=(a_{ij})\)，其中 \(a_{i,i+1}=p\)（\(1\le i<n\)），\(a_{i+1,i}=q\)（\(1\le i<n\)），其余元素均为零。证明：(1) 若 \(\alpha=(a_1,a_2,\ldots,a_n)^T\) 为 \(A\) 的特征向量，则 \(|a_1|,|a_2|,\ldots,|a_n|\) 不全相等；(2) 若 \(\lambda\) 是 \(A\) 的特征值，则 \(|\lambda|<1\)。
+
+\item[第 7 题] 设 \(V\) 是一个 \(n\) 维实线性空间，\(A:V\to V\) 为一个线性变换，\(A\) 的特征多项式为 \((x-\lambda_1)^k(x-\lambda_2)^{n-k}\)，其中 \(\lambda_1,\lambda_2\) 为互异实数，\(0<k<n\)。令 \(V_1=\{\alpha\in V\mid(A-\lambda_1I)^k\alpha=0\}\)，\(V_2=\{\alpha\in V\mid(A-\lambda_2I)^{n-k}\alpha=0\}\)，其中 \(I\) 为恒等变换。证明 \(V=V_1\oplus V_2\)。
+
+\item[第 8 题] 设 \(A,B\) 为实数域上的 \(n\) 阶方阵，满足 \(AB=-A-B\)，证明：\(AB=BA\)。
+
+\item[第 9 题] 求下面矩阵的若尔当标准形：\(\begin{pmatrix}0&1&0&0&0\\0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1\\1&-5&10&-10&5\end{pmatrix}\)。
+
+\item[第 10 题] 使用正交线性替换把二次型 \(7x_1^2+x_2^2+x_3^2-8x_1x_2+8x_1x_3+16x_2x_3\) 化为标准形。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(D=\prod_{i,j}(z_i-c_j)\)。将行列式乘以 \(D\) 得到关于 \(z_i,c_j\) 的多项式。它对任意两行互换变号，也对任意两列互换变号，故分别被 \(\prod_{i<j}(z_i-z_j)\) 和 \(\prod_{i<j}(c_j-c_i)\) 整除。两边总次数均为 \(n(n-1)\)，所以相差一个常数因子。令 \(z_i=c_i+t\)，并取两两不同的 \(c_i\)，当 \(t\to0\) 时，行列式的主项为 \(t^{-n}\)；右端分子与分母中非对角因子的主项相消，右端主项也为 \(t^{-n}\)。常数因子为 1，得到所证。由多项式恒等式，该结论也涵盖分子为零的情形，只要分母非零。
+
+\item[第 2 题] 取整数 \(K\ge\max\{1,k_0\}\)。对 \(r=0,1,\ldots,n\)，\(f(K+r)\) 都是整数，故其有限差分 \(d_i=\Delta^i f(K)\)（\(0\le i\le n\)）均为整数。以 \(x=0\) 为中心的牛顿展开给出 \(f(K+x)=\sum_{i=0}^n d_i\binom{x}{i}\)。另一方面，由 \(\binom{x+K}{j}=\sum_{i=0}^j\binom{K}{j-i}\binom{x}{i}\)，比较 \(\binom{x}{i}\) 的系数得 \(d_i=\sum_{j=i}^n c_j\binom{K}{j-i}\)。从 \(i=n\) 向下递推：\(d_n=c_n\)，且 \(c_i=d_i-\sum_{j=i+1}^n c_j\binom{K}{j-i}\)。因 \(d_i\) 与二项式系数均为整数，逐次得到所有 \(c_i\in\mathbb Z\)。
+
+\item[第 3 题] 设存在不全为零的实数 \(a_i\)，使 \(\sum_i a_i p_i(x)=0\)。在所有满足 \(a_i\ne0\) 的项中，取次数最大的多项式 \(p_s\)。由于各多项式次数互不相同，只有 \(a_s p_s\) 能提供该最高次数项，其首项系数非零，故和式不可能为零，矛盾。因此这些多项式线性无关。
+
+\item[第 4 题] 把 \(A\) 看作从 \(P^m\) 到 \(P^p\) 的线性映射，则 \(\dim\ker A=m-r(A)=m-n\)。由 \(AB=0\)，\(\operatorname{Im}B\subseteq\ker A\)。又 \(r(B)=m-n\)，所以 \(\dim\operatorname{Im}B=m-n=\dim\ker A\)，从而 \(\operatorname{Im}B=\ker A\)。因 \(A\eta=0\)，有 \(\eta\in\ker A=\operatorname{Im}B\)，故存在 \(Y\) 使 \(BY=\eta\)。此外，\(B\) 的列数与秩均为 \(m-n\)，其零空间为零，故该解唯一。
+
+\item[第 5 题] 有 \(\alpha_3=\alpha_1+2\alpha_2\)，故 \(V=L(\alpha_1,\alpha_2)\)。令 \(x=(x_1,x_2,x_3,x_4,x_5)\)。由 \(x\perp V\) 得 \(x_1-x_3+2x_4+x_5=0\)、\(-x_1+x_2+x_5=0\)。因此 \(x=(s,s-u,s+2t+u,t,u)\)，其中 \(s,t,u\in\mathbb R\)，即 \(V^\perp=L\{(1,1,1,0,0),(0,0,2,1,0),(0,-1,1,0,1)\}\)。对这组向量作施密特正交化，可得标准正交基 \(\left\{\frac{(1,1,1,0,0)}{\sqrt3},\frac{(-2,-2,4,3,0)}{\sqrt{33}},\frac{(4,-7,3,-6,11)}{\sqrt{231}}\right\}\)。三向量两两正交，范数分别为 \(1\)。
+
+\item[第 6 题] (1) 反设各分量模长相同，为 \(c\)。因 \(\alpha\ne0\)，有 \(c>0\)。首末行特征方程分别给出 \(|\lambda|c=pc\) 和 \(|\lambda|c=qc\)，故 \(p=q=\tfrac12\)。此时 \(A\) 为实对称矩阵，故 \(\lambda\) 为实数，且 \(\lambda=\pm\tfrac12\)。首行方程给出 \(a_2=2\lambda a_1\)；第二行方程给出 \(a_3=2\lambda a_2-a_1=(4\lambda^2-1)a_1=0\)，与 \(|a_3|=c>0\) 矛盾。
+
+(2) 取特征向量中模长最大的分量，记最大模长为 \(M>0\)。每行的绝对值行和至多为 \(1\)，故特征方程给出 \(|\lambda|M\le M\)，即 \(|\lambda|\le1\)。若 \(|\lambda|=1\)，最大模长分量不可能位于首行或末行，因为这两行的行和分别为 \(p<1\)、\(q<1\)。对位于内部的最大分量，三角不等式取等且 \(p,q>0\)，迫使其相邻分量也都具有模长 \(M\)。沿路径递推至端点，所有分量模长均为 \(M\)；首行方程遂给出 \(M=pM\)，矛盾。因此 \(|\lambda|<1\)。
+
+\item[第 7 题] 令 \(f(x)=(x-\lambda_1)^k\)、\(g(x)=(x-\lambda_2)^{n-k}\)。二者互素，故存在多项式 \(u,v\) 使 \(u(x)f(x)+v(x)g(x)=1\)。由凯莱—哈密顿定理，\(f(A)g(A)=0\)。对任意 \(\alpha\in V\)，\(\alpha=v(A)g(A)\alpha+u(A)f(A)\alpha\)：第一项属于 \(\ker f(A)=V_1\)，第二项属于 \(\ker g(A)=V_2\)，故 \(V=V_1+V_2\)。若 \(\alpha\in V_1\cap V_2\)，则贝祖等式代入 \(A\) 得 \(\alpha=u(A)f(A)\alpha+v(A)g(A)\alpha=0\)。因此和为直和。
+
+\item[第 8 题] 由条件有 \((A+I)(B+I)=AB+A+B+I=I\)。两个方阵的乘积为单位阵，故 \(A+I\) 可逆且 \(B+I=(A+I)^{-1}\)。因此 \(A+I\) 与 \(B+I\) 交换，展开即得 \(AB=BA\)。
+
+\item[第 9 题] 这是伴随矩阵形式，其特征多项式为 \(x^5-5x^4+10x^3-10x^2+5x-1=(x-1)^5\)。该伴随矩阵是循环矩阵，故最小多项式等于特征多项式。因而特征值 \(1\) 只有一个大小为 \(5\) 的若尔当块，若尔当标准形为 \(J_5(1)=\begin{pmatrix}1&1&0&0&0\\0&1&1&0&0\\0&0&1&1&0\\0&0&0&1&1\\0&0&0&0&1\end{pmatrix}\)。
+
+\item[第 10 题] 对应的对称矩阵为 \(M=\begin{pmatrix}7&-4&4\\-4&1&8\\4&8&1\end{pmatrix}\)。取互相正交的单位特征向量 \(u_1=(0,1,1)/\sqrt2\)、\(u_2=(4,-1,1)/(3\sqrt2)\)、\(u_3=(1,2,-2)/3\)，对应特征值分别为 \(9,9,-9\)。令 \(y_1=u_1^Tx=(x_2+x_3)/\sqrt2\)、\(y_2=u_2^Tx=(4x_1-x_2+x_3)/(3\sqrt2)\)、\(y_3=u_3^Tx=(x_1+2x_2-2x_3)/3\)。这是正交线性替换，二次型化为标准形 \(9y_1^2+9y_2^2-9y_3^2\)。
+\end{description}
+\end{document}

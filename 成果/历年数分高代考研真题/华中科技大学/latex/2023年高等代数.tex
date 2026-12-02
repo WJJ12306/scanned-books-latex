@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华中科技大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）计算行列式 \(D=\det\bigl(i^j-i\bigr)_{2\le i,j\le 2023}\)。
+
+\item[第 2 题] （15 分）二、（15分）设 \(A\) 是 \(n\) 阶幂零矩阵。令 \(M\) 为 \(n\times n\) 分块矩阵，每块为 \(n\times n\)，其第 \((i,j)\) 块为 \(M_{ij}=A^{n-1+i-j}\)（当 \(i\le j\)），当 \(i>j\) 时为零。求 \(\operatorname{rank}(M)\)。
+
+\item[第 3 题] （20 分）三、（20分）\(A\) 是三阶实矩阵，\(A^3=A^2+A+2E\)，设 \(B=xA^2+yA+E\)。（1）\(x,y\) 满足什么条件（充要条件），矩阵 \(B\) 可逆？（2）当 \(x=-1,y=1\) 时，求尽可能低次数的 \(f(x)\)，使得 \(Bf(A)=E\)。
+
+\item[第 4 题] （20 分）四、（20分）设 \(A\) 为 \(n\) 阶实对称矩阵，且方程组 \(AX=\alpha\) 无解，\(\alpha\in\mathbb R^n\)，\(d>0\)。证明：\(n+1\) 阶矩阵 \(\begin{pmatrix}A&\alpha\\\alpha^T&d\end{pmatrix}\) 是不定的（既不正定，也不负定）。
+
+\item[第 5 题] （20 分）五、（20分）设 \(\sigma\) 是 \(n\) 维线性空间 \(V\) 上的线性变换，证明：（1）\(\ker(\sigma)=\ker(\sigma^2)\) 当且仅当 \(\ker(\sigma)\cap\operatorname{Im}(\sigma)=\{0\}\)；（2）\(\operatorname{Im}(\sigma)=\operatorname{Im}(\sigma^2)\) 当且仅当 \(V=\ker(\sigma)+\operatorname{Im}(\sigma)\)。
+
+\item[第 6 题] （20 分）六、（20分）设 \(\sigma\) 是线性空间 \(\mathbb R^3\) 上的线性变换，且 \(\sigma^2=0\)。证明：存在线性函数 \(f:\mathbb R^3\to\mathbb R\) 和 \(y\in\mathbb R^3\)，使得对任意的 \(x\in\mathbb R^3\)，有 \(\sigma(x)=f(x)y\)。
+
+\item[第 7 题] （20 分）七、（20分）设 \(n\) 阶实矩阵 \(A\) 的最小多项式为 \(m(\lambda)\)，\(f(\lambda),g(\lambda)\) 是实系数多项式，\(h(\lambda)=[f(\lambda),g(\lambda)]\) 是 \(f(\lambda),g(\lambda)\) 的最小公倍式。若 \(m(\lambda)\mid h(\lambda)\)，求证：\(\operatorname{rank}(f(A))+\operatorname{rank}(g(A))\le n\)。
+
+\item[第 8 题] （20 分）八、（20分）已知 \(n\) 维线性空间 \(V\) 中存在一族至少有一个不为零变换的线性变换 \(\sigma_{ij}\)（\(1\le i,j\le n\)），且满足：当 \(j=h\) 时 \(\sigma_{ij}\sigma_{hk}=\sigma_{ik}\)；当 \(j\ne h\) 时 \(\sigma_{ij}\sigma_{hk}=0\)。证明：存在 \(V\) 的一组基 \(v_1,v_2,\ldots,v_n\)，使得 \(\sigma_{ij}(v_k)=v_i\)（当 \(j=k\)），而 \(\sigma_{ij}(v_k)=0\)（当 \(j\ne k\)）。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对每个元素有 \(i^j-i=i(i-1)(1+i+\cdots+i^{j-2})\)。提出各行的因子 \(i(i-1)\) 后，第 \(j\) 列对应关于 \(i\) 的首一多项式，次数为 \(j-2\)。因此剩下的行列式是取值点 \(2,3,\ldots,2023\) 上的 Vandermonde 行列式：\(D=\bigl(\prod_{i=2}^{2023}i(i-1)\bigr)\prod_{2\le i<k\le2023}(k-i)=2023!\,2022!\prod_{r=1}^{2021}r!\)。
+
+\item[第 2 题] 将分块列倒序后，所得矩阵第 \((i,j)\) 块在原矩阵非零的位置为 \(A^{i+j-2}\)，其余位置为零；而其余位置对应的指数至少为 \(n\)，故也有 \(A^{i+j-2}=0\)，因为 \(A^n=0\)。倒序后的矩阵因此等于 \(CR\)，其中 \(C=(E,A,\ldots,A^{n-1})^T\)，\(R=(E,A,\ldots,A^{n-1})\)。\(C\) 含有单位矩阵块，故列秩为 \(n\)；\(R\) 含有单位矩阵块，故是满行秩矩阵。于是 \(R\) 满射且 \(C\) 单射，\(\operatorname{rank}(M)=\operatorname{rank}(CR)=n\)。
+
+\item[第 3 题] 令 \(p(t)=t^3-t^2-t-2=(t-2)(t^2+t+1)\)，则 \(p(A)=0\)。由于 \(A\) 是实三阶矩阵，其最小多项式只能是 \(t-2\) 或 \(p(t)\)：单独以不可约二次多项式 \(t^2+t+1\) 为最小多项式会使实空间维数为偶数。因此若 \(A=2E\)，则 \(B=(4x+2y+1)E\)，可逆当且仅当 \(4x+2y+1\ne0\)。若 \(A\ne2E\)，最小多项式为 \(p\)，故 \(B=q(A)\) 可逆当且仅当 \(q(t)=xt^2+yt+1\) 与 \(p(t)\) 互素。具体地，需有 \(q(2)=4x+2y+1\ne0\)，且对 \(\omega^2+\omega+1=0\) 的根 \(\omega\)，\(q(\omega)=(1-x)+(y-x)\omega\ne0\)。其模平方为 \(x^2+y^2-xy-x-y+1\)，该式为零当且仅当 \(x=y=1\)。所以此情形的充要条件是 \(4x+2y+1\ne0\) 且 \(x^2+y^2-xy-x-y+1\ne0\)。若要求对所有满足题设的 \(A\) 都可逆，则两项条件都必须满足。 （2）此时 \(B=-A^2+A+E\)，且 \(BA=-A^3+A^2+A=-2E\)，故 \(B^{-1}=-A/2\)，取 \(f(t)=-t/2\) 可行。若 \(A\ne2E\)，次数不能为零：否则 \(B\) 是标量矩阵，从而有次数不超过二的非零多项式消去 \(A\)，与其最小多项式为三次的 \(p\) 矛盾，故最低次数为一。若 \(A=2E\)，则 \(B=-E\)，取常数多项式 \(f(t)=-1\) 即可，最低次数为零。
+
+\item[第 4 题] 因为 \(A\) 对称，\(\operatorname{Im}(A)=(\ker A)^\perp\)。方程无解说明 \(\alpha\notin\operatorname{Im}(A)\)，故存在 \(u\in\ker A\) 使得 \(\alpha^Tu\ne0\)。对向量 \((tu,1)^T\)，相应二次型的值为 \(t^2u^TAu+2t\alpha^Tu+d=2t\alpha^Tu+d\)，其中用到了 \(Au=0\)。取正、负号适当且绝对值足够大的 \(t\)，此值分别为正和负。因此该矩阵既非正定也非负定。
+
+\item[第 5 题] （1）总有 \(\ker(\sigma)\subseteq\ker(\sigma^2)\)。若 \(0\ne y\in\ker(\sigma)\cap\operatorname{Im}(\sigma)\)，取 \(x\) 使 \(y=\sigma x\)，则 \(\sigma^2x=0\) 而 \(\sigma x\ne0\)，两核不相等。反之，若两核不相等，取 \(x\in\ker(\sigma^2)\setminus\ker(\sigma)\)，则 \(0\ne\sigma x\in\ker(\sigma)\cap\operatorname{Im}(\sigma)\)。 （2）由秩—零度定理及 \(\ker(\sigma)\subseteq\ker(\sigma^2)\)，\(\operatorname{Im}(\sigma)=\operatorname{Im}(\sigma^2)\) 当且仅当 \(\ker(\sigma)=\ker(\sigma^2)\)，也当且仅当由（1）有 \(\ker(\sigma)\cap\operatorname{Im}(\sigma)=\{0\}\)。又 \(\dim\ker(\sigma)+\dim\operatorname{Im}(\sigma)=n\)，故该交为零当且仅当 \(V=\ker(\sigma)\oplus\operatorname{Im}(\sigma)\)，等价于题中的和空间条件。
+
+\item[第 6 题] 由 \(\sigma^2=0\) 得 \(\operatorname{Im}(\sigma)\subseteq\ker(\sigma)\)。若 \(r=\operatorname{rank}(\sigma)\)，则 \(r\le3-r\)，所以 \(r\le1\)。若 \(r=0\)，取 \(f=0,y=0\) 即可。若 \(r=1\)，取非零向量 \(y\) 张成 \(\operatorname{Im}(\sigma)\)。对每个 \(x\)，存在唯一标量 \(f(x)\) 使 \(\sigma(x)=f(x)y\)；由 \(\sigma\) 的线性及表示的唯一性，\(f\) 是线性函数。
+
+\item[第 7 题] 若 \(f\) 或 \(g\) 为零多项式，结论显然。否则将最小多项式分解为 \(m=\prod_s p_s^{e_s}\)，其中 \(p_s\) 为互不相同的不可约实多项式。由 \(m\mid\operatorname{lcm}(f,g)\)，对每个 \(s\)，至少有一个多项式（不妨为 \(f\) 或 \(g\)）含因子 \(p_s^{e_s}\)。按最小多项式的主分解，\(V=\bigoplus_s\ker p_s(A)^{e_s}\)。相应的主分量被 \(\ker f(A)\) 或 \(\ker g(A)\) 包含，因此 \(V=\ker f(A)+\ker g(A)\)，从而 \(\dim\ker f(A)+\dim\ker g(A)\ge n\)。于是 \(\operatorname{rank}(f(A))+\operatorname{rank}(g(A))=2n-\dim\ker f(A)-\dim\ker g(A)\le n\)。
+
+\item[第 8 题] 记 \(E_{ij}=\sigma_{ij}\)。若某个 \(E_{ij}\ne0\)，由关系 \(E_{ii}E_{ij}=E_{ij}\) 得 \(E_{ii}\ne0\)。取 \(r=i\)，并取非零 \(v_r\in\operatorname{Im}(E_{rr})\)；因 \(E_{rr}^2=E_{rr}\)，有 \(E_{rr}v_r=v_r\)。对每个 \(k\) 定义 \(v_k=E_{kr}v_r\)。由 \(E_{rk}v_k=v_r\)，每个 \(v_k\ne0\)。若 \(\sum_k c_kv_k=0\)，作用以 \(E_{rj}\) 得 \(c_jv_r=0\)，所以所有 \(c_j=0\)；故这些向量线性无关，在 \(n\) 维空间中构成一组基。最后，\(E_{ij}v_k=E_{ij}E_{kr}v_r\)：若 \(j=k\)，结果为 \(E_{ir}v_r=v_i\)；若 \(j\ne k\)，结果为零，正是所求。
+\end{description}
+\end{document}

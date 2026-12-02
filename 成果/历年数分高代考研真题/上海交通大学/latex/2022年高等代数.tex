@@ -1,0 +1,96 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（20分）设 \(\mathbb F\) 为域，\(f,g\in\mathbb F[x]\)。证明：\(f,g\) 互素的充要条件是存在 \(u,v\in\mathbb F[x]\)，使得 \(u(x)f(x)+v(x)g(x)=1\)。
+
+\item[第 2 题] （20 分）（20分）设矩阵 \(A=\begin{pmatrix}0.25&2a&a\\a&b&0.75\end{pmatrix}\)。
+
+（1）是否存在 \(B\) 使得 \(BA=I\)？若存在则求出 \(B\)；若不存在请说明理由；
+
+（2）设 \(e_1^TAA^Te_2=0\)，求 \((A^TA)^{2021}\)，其中 \(e_1,e_2\) 分别为二维标准单位向量；
+
+（3）是否存在 \(a,b\)，使得 \(AA^T=I\)？若存在，求出 \(a,b\)；若不存在，请说明理由。
+
+\item[第 3 题] （20 分）（20分）设集合 \(S=\{\alpha\in\mathbb R^2\mid \alpha^T\alpha\leq1\}\)，记 \(AS=\{A\alpha\mid\alpha\in S\}\)。
+
+（1）当 \(A=\begin{pmatrix}1&1\\1&1\end{pmatrix}\) 时，\(AS\) 代表的形状是什么？
+
+（2）当 \(A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\) 时，\(AS\) 代表的形状又是什么？
+
+（3）对于任意的二阶实矩阵 \(A\)，讨论 \(AS\) 所代表的几何图形。
+
+\item[第 4 题] （20 分）（20分）设 \(A\) 为 \(n\) 阶矩阵，证明：
+
+（1）若 \(A^{n+1}=O\)，则 \(A^n=O\)；
+（2）\(r(A^n)=r(A^{n+1})\)。
+
+\item[第 5 题] （20 分）（20分）设 \(A=\begin{pmatrix}1&0&1\\1&0&0\\0&0&1\end{pmatrix}\)。
+
+（1）求 \(A\) 的 Jordan 标准型；
+
+（2）令 \(B=A^TA\)，求 \(B\) 的谱分解；
+
+（3）令 \(C=\begin{pmatrix}B\\B\end{pmatrix}\)，求 \(C\) 的奇异值分解。
+
+\item[第 6 题] （20 分）（20分）设 \(U,W\) 分别为 \(n\) 维欧氏空间 \(V\) 的子空间，证明或举反例否定：
+（1）\((U+W)^\perp=U^\perp\cap W^\perp\)；
+（2）\((U\cap W)^\perp=U^\perp+W^\perp\)。
+
+\item[第 7 题] （20 分）（20分）设 \(A\) 为 \(n\) 阶实对称矩阵，那么 \(A\) 至少有 \(k\) 个正特征值的充要条件是存在维数为 \(k\) 的 \(\mathbb R^n\) 子空间 \(V\)，使得对任意非零向量 \(v\in V\)，有 \(v^TAv>0\)。
+
+\item[第 8 题] （10 分）（10分）设 \(V,W\) 为数域 \(F\) 上的两个线性空间，\(U\) 为 \(V\) 的子空间，\(\pi\) 是 \(V\) 到 \(V/U\) 的商映射。证明：对于 \(\operatorname{Hom}(V,W)\) 中的元素 \(\sigma\)，存在 \(\tau\in\operatorname{Hom}(V/U,W)\) 使得 \(\sigma=\tau\circ\pi\) 的充要条件是 \(U\subseteq\ker\sigma\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若 \(u f+v g=1\)，则 \(f,g\) 的任一公因式都整除 1，故它们互素。反之，若 \(f,g\) 互素，则其最大公因式为非零常数；将其归一化为 1，由多项式带余除法的扩展欧几里得算法，存在 \(u,v\in\mathbb F[x]\) 使 \(u f+v g=1\)。
+
+\item[第 2 题] （1）\(A\) 为 \(2\times3\) 矩阵。若 \(BA=I\)，则 \(B\) 必须为 \(3\times2\) 矩阵，且 \(BA\) 为 \(3\times3\) 矩阵。但 \(\operatorname{rank}(BA)\leq\operatorname{rank}(A)\leq2\)，不可能等于 \(I_3\) 的秩 3，故不存在。
+
+（2）记 \(A\) 的两行为 \(r_1=(\tfrac14,2a,a)\)、\(r_2=(a,b,\tfrac34)\)。条件等价于 \(r_1r_2^T=a(1+2b)=0\)。令 \(\lambda_1=\|r_1\|^2=\tfrac1{16}+5a^2\)，\(\lambda_2=\|r_2\|^2=a^2+b^2+\tfrac9{16}\)，则 \(AA^T=\operatorname{diag}(\lambda_1,\lambda_2)\)。对正整数 \(m\)，\((A^TA)^m=A^T(AA^T)^{m-1}A\)，所以
+\[(A^TA)^{2021}=\lambda_1^{2020}\begin{pmatrix}\tfrac1{16}&\tfrac a2&\tfrac a4\\\tfrac a2&4a^2&2a^2\\\tfrac a4&2a^2&a^2\end{pmatrix}+\lambda_2^{2020}\begin{pmatrix}a^2&ab&\tfrac{3a}{4}\\ab&b^2&\tfrac{3b}{4}\\\tfrac{3a}{4}&\tfrac{3b}{4}&\tfrac9{16}\end{pmatrix}.\]
+
+（3）要求两行正交且模长均为 1。由第一行模长条件 \(\tfrac1{16}+5a^2=1\)，得 \(a=\pm\tfrac{\sqrt3}{4}\)；此时 \(a\ne0\)，正交条件给出 \(b=-\tfrac12\)。代入得第二行模长平方为 \(\tfrac3{16}+\tfrac14+\tfrac9{16}=1\)。故存在，且 \((a,b)=(\tfrac{\sqrt3}{4},-\tfrac12)\) 或 \((-\tfrac{\sqrt3}{4},-\tfrac12)\)。
+
+\item[第 3 题] （1）\(A\alpha=(x+y,x+y)^T\)，其中 \(x^2+y^2\leq1\)。由柯西—施瓦茨不等式，\(|x+y|\leq\sqrt2\)，且该范围内每个值均可取到。因此 \(AS=\{(t,t)^T:|t|\leq\sqrt2\}\)，是沿直线 \(y=x\) 的闭线段。
+
+（2）此时 \(A^TA=2I\)，故 \(\|A\alpha\|^2=2\|\alpha\|^2\)。所以 \(AS=\{z\in\mathbb R^2:z^Tz\leq2\}\)，是以原点为中心、半径为 \(\sqrt2\) 的圆盘。
+（3）\(AS\) 是单位圆盘经线性变换得到的中心在原点的椭圆或退化椭圆。若 \(A\) 满秩，则为实心椭圆，其半轴长为 \(A\) 的两个奇异值，面积为 \(\pi|\det A|\)；若 \(\operatorname{rank}(A)=1\)，则为沿一条直线的闭线段；若 \(A=0\)，则退化为原点。
+
+\item[第 4 题] （1）反设 \(A^n\ne O\)，取 \(x\) 使 \(A^nx\ne0\)。向量 \(x,Ax,\ldots,A^nx\) 线性无关：若存在非零关系，令其中最小的非零下标为 \(j\)，将关系左乘 \(A^{n-j}\)，便得到某个非零系数乘 \(A^nx\) 等于零（其余项含 \(A^{n+1}\)），矛盾。因此有 \(n+1\) 个线性无关向量，违背空间维数为 \(n\)，故 \(A^n=O\)。
+
+（2）像空间构成降链 \(\mathbb F^n\supseteq\operatorname{im}A\supseteq\cdots\supseteq\operatorname{im}A^{n+1}\)。若某处 \(\operatorname{im}A^k=\operatorname{im}A^{k+1}\)，再对两边施加 \(A\) 即得下一项也相等，之后各项均稳定。若 \(r(A^n)>r(A^{n+1})\)，此前各步也必须严格下降，于是从 \(r(I)=n\) 起连续下降 \(n+1\) 次，不可能。因此 \(r(A^n)=r(A^{n+1})\)。
+
+\item[第 5 题] （1）特征多项式为 \(\det(\lambda I-A)=\lambda(\lambda-1)^2\)。且 \(\dim\ker(A-I)=1\)，故特征值 1 对应一个二阶 Jordan 块；特征值 0 对应一阶块。因此 Jordan 标准型为 \(J=\begin{pmatrix}1&1&0\\0&1&0\\0&0&0\end{pmatrix}\)。
+（2）\(B=A^TA=\begin{pmatrix}2&0&1\\0&0&0\\1&0&2\end{pmatrix}\)。令 \(v_1=\tfrac1{\sqrt2}(1,0,1)^T\)、\(v_2=\tfrac1{\sqrt2}(1,0,-1)^T\)、\(v_3=(0,1,0)^T\)，则它们构成标准正交特征向量组，对应特征值分别为 3、1、0。因此
+\[B=3v_1v_1^T+v_2v_2^T+0\,v_3v_3^T.\]
+
+（3）取 \(V_0=(v_1\ v_2\ v_3)\)，并令 \(u_1=\tfrac1{\sqrt2}\begin{pmatrix}v_1\\v_1\end{pmatrix}\)、\(u_2=\tfrac1{\sqrt2}\begin{pmatrix}v_2\\v_2\end{pmatrix}\)、\(u_3=\tfrac1{\sqrt2}\begin{pmatrix}v_1\\-v_1\end{pmatrix}\)，\(U_0=(u_1\ u_2\ u_3)\)。这两组向量的列均正交归一，且 \(C^TC=2B^2\)，故奇异值为 \(3\sqrt2,\sqrt2,0\)。于是一个奇异值分解为
+\[C=U_0\begin{pmatrix}3\sqrt2&0&0\\0&\sqrt2&0\\0&0&0\end{pmatrix}V_0^T.\]
+
+\item[第 6 题] 两式均成立。
+
+（1）向量与 \(U+W\) 中所有向量正交，当且仅当它同时与 \(U\) 和 \(W\) 中所有向量正交。因此 \((U+W)^\perp=U^\perp\cap W^\perp\)。
+
+（2）利用有限维欧氏空间中 \(X^{\perp\perp}=X\)，以及第一式，有
+\[(U^\perp+W^\perp)^\perp=U^{\perp\perp}\cap W^{\perp\perp}=U\cap W.\]
+两边取正交补即得 \((U\cap W)^\perp=U^\perp+W^\perp\)。
+
+\item[第 7 题] 由实对称矩阵的谱定理，取正特征值对应特征向量所张成的空间。若正特征值（按重数计）至少有 \(k\) 个，则在正特征子空间中取一个 \(k\) 维子空间 \(V\)，对任意非零 \(v\in V\) 均有 \(v^TAv>0\)。反之，设正特征值总数为 \(p<k\)，令 \(E_{\leq0}\) 为非正特征值对应特征子空间之和，则 \(\dim E_{\leq0}=n-p\)。任意 \(k\) 维子空间 \(V\) 满足 \(\dim(V\cap E_{\leq0})\geq k-p>0\)。取其中非零向量 \(v\)，则 \(v^TAv\leq0\)，与题设矛盾。因此正特征值至少有 \(k\) 个。
+
+\item[第 8 题] 若存在这样的 \(\tau\)，则对任意 \(u\in U\)，有 \(\pi(u)=0\)，故 \(\sigma(u)=\tau(\pi(u))=0\)，于是 \(U\subseteq\ker\sigma\)。反之，若 \(U\subseteq\ker\sigma\)，定义 \(\tau(v+U)=\sigma(v)\)。若 \(v+U=v'+U\)，则 \(v-v'\in U\subseteq\ker\sigma\)，故 \(\sigma(v)=\sigma(v')\)，所以 \(\tau\) 定义良好且为线性映射，并满足 \(\sigma=\tau\circ\pi\)。
+\end{description}
+\end{document}

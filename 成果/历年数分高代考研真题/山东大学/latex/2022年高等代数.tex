@@ -1,0 +1,64 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）设向量组\(\alpha_1,\alpha_2,\ldots,\alpha_m\)（\(m\ge 2\)）中\(\alpha_m\ne 0\)，证明：向量组\(\beta_1=\alpha_1+k_1\alpha_m,\beta_2=\alpha_2+k_2\alpha_m,\ldots,\beta_{m-1}=\alpha_{m-1}+k_{m-1}\alpha_m\)对每一组 \(k_1,k_2,\ldots,k_{m-1}\) 都线性无关，当且仅当 \(\alpha_1,\alpha_2,\ldots,\alpha_m\) 线性无关。
+
+\item[第 2 题] （10 分）设\(\alpha_1=(1,2,1,0)\)、\(\alpha_2=(-1,1,1,1)\)，\(\beta_1=(2,-1,0,1)\)、\(\beta_2=(1,-1,3,7)\)，求向量组\(\alpha_1,\alpha_2\)生成的子空间与向量组\(\beta_1,\beta_2\)生成的子空间的交的基与维数。
+
+\item[第 3 题] （10 分）设向量组\(\alpha_1,\alpha_2,\alpha_3\)是数域\(K\)上线性空间\(V\)的一组基，\(\sigma\)是\(V\)的一个线性变换，且\(\sigma(\alpha_1)=\alpha_1\)、\(\sigma(\alpha_2)=\alpha_1+\alpha_2\)、\(\sigma(\alpha_3)=\alpha_1+\alpha_2+\alpha_3\)。(1)证明：\(\sigma\)是\(V\)上的可逆线性变换；(2)求\(2\sigma-\sigma^{-1}\)在基\(\alpha_1,\alpha_2,\alpha_3\)下的矩阵。
+
+\item[第 4 题] （10 分）设\(A\in M_n(K)\)，\(\lambda_1,\lambda_2,\ldots,\lambda_n\)是\(A\)的特征多项式\(f(\lambda)\)在复数域上的所有根，证明：\(\operatorname{tr}(A)=\lambda_1+\lambda_2+\cdots+\lambda_n\)，\(|A|=\lambda_1\lambda_2\cdots\lambda_n\)。
+
+\item[第 5 题] （10 分）已知两个向量组的秩相同，且其中一个可以被另一个线性表出，试证明这两个向量组等价。
+
+\item[第 6 题] （10 分）已知矩阵\(A=\begin{pmatrix}1&0&1\\0&2&0\\-1&0&1\end{pmatrix}\)，满足\(AB+E=A^2+B\)，求矩阵\(B\)。
+
+\item[第 7 题] （10 分）设矩阵\(A=\begin{pmatrix}1&1&1\\1&2&3\\1&3&5\end{pmatrix}\)，利用初等变换法求可逆矩阵\(C\)和对角矩阵\(D\)，使得\(C^TAC=D\)。
+
+\item[第 8 题] （10 分）设\(A\)是\(m\times n\)矩阵，\(B\)是\(n\)阶方阵，且\(r(A)=n\)。证明：(1)若\(AB=0\)，则\(B=0\)；(2)若\(AB=A\)，则\(B=E\)。
+
+\item[第 9 题] （10 分）设\(A(\lambda)\)是\(n\)阶\(\lambda\)-矩阵，证明：\(A(\lambda)^T\)与\(A(\lambda)\)等价。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若 \(\alpha_1,\ldots,\alpha_m\) 线性无关，对任意给定的 \(k_i\)，由
+\[
+\sum_{i=1}^{m-1}c_i\beta_i
+=\sum_{i=1}^{m-1}c_i\alpha_i+
+\left(\sum_{i=1}^{m-1}c_i k_i\right)\alpha_m=0
+\]
+得所有 \(c_i=0\)。因此每组 \(k_i\) 对应的 \(\beta_i\) 均线性无关。
+
+反之，若 \(\sum_{i=1}^m c_i\alpha_i=0\) 是非零线性关系，由 \(\alpha_m\ne0\)，存在 \(j<m\) 使 \(c_j\ne0\)。取 \(k_j=c_m/c_j\)，其余 \(k_i=0\)，则 \(\sum_{i=1}^{m-1}c_i\beta_i=0\) 是非零线性关系，与条件矛盾。
+
+\item[第 2 题] 令交中向量满足\(x\alpha_1+y\alpha_2=u\beta_1+v\beta_2\)。比较坐标得\(x-y=2u+v\)、\(2x+y=-u-v\)、\(x+y=3v\)、\(y=u+7v\)。解得\(u=-3v\)、\(x=-v\)、\(y=4v\)。因此交中的向量为\(v(-\alpha_1+4\alpha_2)=v(-5,2,3,4)\)，故交的基可取\(\{(-5,2,3,4)\}\)，维数为\(1\)。
+
+\item[第 3 题] 在给定基下，\([\sigma]=\begin{pmatrix}1&1&1\\0&1&1\\0&0&1\end{pmatrix}\)，其行列式为\(1\)，故\(\sigma\)可逆。其逆矩阵为\([\sigma^{-1}]=\begin{pmatrix}1&-1&0\\0&1&-1\\0&0&1\end{pmatrix}\)。因此\([2\sigma-\sigma^{-1}]=2[\sigma]-[\sigma^{-1}]=\begin{pmatrix}1&3&2\\0&1&3\\0&0&1\end{pmatrix}\)。
+
+\item[第 4 题] 按重数计，\(f(\lambda)=\det(\lambda I-A)=\prod_{i=1}^n(\lambda-\lambda_i)\)。展开后，\(f(\lambda)=\lambda^n-(\sum_{i=1}^n\lambda_i)\lambda^{n-1}+\cdots+(-1)^n\prod_{i=1}^n\lambda_i\)。另一方面，特征多项式的系数展开给出\(f(\lambda)=\lambda^n-\operatorname{tr}(A)\lambda^{n-1}+\cdots+(-1)^n\det A\)。比较首项次高项及常数项系数，即得所证。
+
+\item[第 5 题] 设向量组\(A\)可由向量组\(B\)线性表出，则\(\operatorname{span}(A)\subseteq\operatorname{span}(B)\)。又两组秩相同，即这两个有限维子空间维数相等。有限维子空间若包含关系成立且维数相等，则两者相等。因此\(\operatorname{span}(A)=\operatorname{span}(B)\)，两组向量互相可由对方线性表出，故等价。
+
+\item[第 6 题] 将方程整理为\((A-E)B=A^2-E=(A-E)(A+E)\)。由于\(\det(A-E)=1\ne0\)，可左乘\((A-E)^{-1}\)，得\(B=A+E\)。因此\(B=\begin{pmatrix}2&0&1\\0&3&0\\-1&0&2\end{pmatrix}\)。
+
+\item[第 7 题] 取\(C=\begin{pmatrix}1&-1&1\\0&1&-2\\0&0&1\end{pmatrix}\)，其行列式为\(1\)，故可逆。直接计算得\(C^TAC=\begin{pmatrix}1&0&0\\0&1&0\\0&0&0\end{pmatrix}\)。因此可取\(D=\operatorname{diag}(1,1,0)\)。
+
+\item[第 8 题] 由\(r(A)=n\)，线性映射\(x\mapsto Ax\)的核为\(\{0\}\)。(1)若\(AB=0\)，则\(A\)乘以\(B\)的每一列均为零，因而\(B\)的每一列都属于\(\ker A=\{0\}\)，故\(B=0\)。(2)若\(AB=A\)，则\(A(B-E)=0\)。\(B-E\)的每一列都属于\(\ker A\)，故\(B-E=0\)，即\(B=E\)。
+
+\item[第 9 题] 在系数域上的多项式环中，矩阵可经可逆的初等行、列变换化为Smith标准形。故存在可逆多项式矩阵\(P(\lambda),Q(\lambda)\)，使\(P(\lambda)A(\lambda)Q(\lambda)=D(\lambda)\)，其中\(D(\lambda)\)为对角矩阵。转置该式，得\(Q(\lambda)^T A(\lambda)^T P(\lambda)^T=D(\lambda)^T=D(\lambda)\)。因此\(A(\lambda)^T\)与\(A(\lambda)\)都等价于同一矩阵\(D(\lambda)\)，从而二者等价。
+\end{description}
+\end{document}

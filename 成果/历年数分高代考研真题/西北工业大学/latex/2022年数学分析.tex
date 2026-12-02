@@ -1,0 +1,86 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北工业大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、1. 用 \(\varepsilon-\delta\) 语言叙述 \(f(x,y)\) 在 \((x_0,y_0)\) 处连续，并证明 \(f(x,y)=\frac1{x+y}\) 在 \((0,1)\times(0,1)\) 上连续。
+
+2. \(\displaystyle\int_0^\pi\frac{|\cos x|}{\sin x+|\cos x|}\,\mathrm dx\)。
+
+3. \(\displaystyle\lim_{n\to\infty}\sum_{i=n^2}^{(n+1)^2}\frac1{\sqrt i}\)。
+
+4. \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^n\frac{n^2}{n^2+i^2}\sin\frac1n\)。
+
+5. \(\displaystyle\lim_{x\to+\infty}\left(\frac\pi2-\arctan x\right)^{1/\ln x}\)。
+
+\item[第 2 题] 二、已知数列 \(\{x_n\}\) 满足：\(x_1=0\)，\(x_{n+1}=\frac1{2+x_n}\)，求 \(\displaystyle\lim_{n\to\infty}x_n\)。
+
+\item[第 3 题] 三、解答如下问题：
+
+(1) 证明：\(f(x)=\sqrt x\) 在 \([0,+\infty)\) 上一致连续；
+
+(2) 已知 \(F(x)\) 在 \((0,1]\) 上可导，且 \(\displaystyle\lim_{x\to0^+}\sqrt{x}F'(x)\) 存在，证明：\(F(x)\) 在 \((0,1]\) 上一致连续。
+
+\item[第 4 题] 四、求 \(\displaystyle\sum_{n=0}^{\infty}\frac{n}{(n+1)2^n}x^n\) 的收敛域及和函数。
+
+\item[第 5 题] 五、已知函数 \(f(x)\) 在 \([0,+\infty)\) 上连续，\(0<a<b\)，且 \(\displaystyle\int_a^{+\infty}\frac{f(x)}x\,\mathrm dx\) 收敛，证明：\[\int_0^{+\infty}\frac{f(ax)-f(bx)}x\,\mathrm dx=f(0)\ln\frac ba.\]
+
+\item[第 6 题] 六、解答如下问题：
+
+1. 讨论 \(\displaystyle\int_0^{+\infty}\frac{x^m\arctan x}{1+x^n}\,\mathrm dx\)（\(n>0\)）的收敛性；
+
+2. 求 \(f(x)=\operatorname{sgn}x\)（\(-\pi\leq x\leq\pi\)）的傅里叶级数，并求 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{2n-1}\) 的和；
+
+3. 求 \(z=x^2+y^2\) 和 \(z=2-\sqrt{x^2+y^2}\) 所围立体的体积和表面积。
+
+\item[第 7 题] 七、已知 \(f_n(x)=x^n\)，证明：
+
+1. \(\{f_n(x)-f_{2n}(x)\}\) 在 \([0,1]\) 上收敛但不一致收敛；
+
+2. \(\{f_n(x)-f_{n+1}(x)\}\) 在 \([0,1]\) 上一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 连续的定义：对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使定义域内满足 \(\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta\) 的点均满足 \(|f(x,y)-f(x_0,y_0)|<\varepsilon\)。令 \(s_0=x_0+y_0>0\)，\(r=\sqrt{(x-x_0)^2+(y-y_0)^2}\)。当 \(r<s_0/(2\sqrt2)\) 时，\(x+y>s_0/2\)，从而 \(\left|\frac1{x+y}-\frac1{s_0}\right|\leq 2\sqrt2r/s_0^2\)。取 \(\delta=\min\{s_0/(2\sqrt2),\varepsilon s_0^2/(2\sqrt2)\}\) 即可。
+
+2. 由对称性，原积分为 \(2J\)，其中 \(J=\int_0^{\pi/2}\frac{\cos x}{\sin x+\cos x}\,\mathrm dx\)。作代换 \(x\mapsto\pi/2-x\)，得 \(2J=\pi/2\)，故原积分为 \(\pi/2\)。
+
+3. 共有 \(2n+1\) 项，每项介于 \(1/(n+1)\) 与 \(1/n\) 之间，夹逼得极限为 \(2\)。
+
+4. 原式为 \(n\sin(1/n)\cdot\frac1n\sum_{i=1}^n\frac1{1+(i/n)^2}\)，极限为 \(\int_0^1\frac{\mathrm dt}{1+t^2}=\pi/4\)。
+
+5. 因 \(\pi/2-\arctan x=\arctan(1/x)\sim1/x\)，故原式的对数趋于 \(-1\)，极限为 \(e^{-1}\)。
+
+\item[第 2 题] 令 \(\alpha=\sqrt2-1\)，则 \(\alpha=1/(2+\alpha)\)。由递推式知 \(x_n\geq0\)，所以 \(|x_{n+1}-\alpha|=\frac{|x_n-\alpha|}{(2+x_n)(2+\alpha)}\leq\frac14|x_n-\alpha|\)。因此 \(x_n\to\alpha=\sqrt2-1\)。
+
+\item[第 3 题] (1) 对 \(x,y\geq0\)，有 \(|\sqrt x-\sqrt y|\leq\sqrt{|x-y|}\)。给定 \(\varepsilon>0\)，取 \(\delta=\varepsilon^2\) 即可。
+
+(2) 由有限极限存在，存在 \(C,\delta_0>0\)，使 \(0<x\leq\delta_0\) 时 \(|F'(x)|\leq C/\sqrt x\)。对 \(0<x<y\leq\delta_0\)，由单调性得 \(|F(y)-F(x)|\leq2C(\sqrt y-\sqrt x)\leq2C\sqrt{y-x}\)。故 \(F\) 在 \(0\) 处有有限右极限，按该极限补定义后在 \([0,1]\) 上连续，因而一致连续；其在 \((0,1]\) 上的限制也一致连续。
+
+\item[第 4 题] 收敛半径为 \(2\)。在 \(x=\pm2\) 时通项均不趋于零，故收敛域为 \((-2,2)\)。令 \(t=x/2\)，当 \(0<|t|<1\) 时，\[\sum_{n=0}^{\infty}\frac n{n+1}t^n=\frac1{1-t}+\frac{\ln(1-t)}t.\] 在 \(x=0\) 时和为 \(0\)。
+
+\item[第 5 题] 对 \(0<\varepsilon<R\) 分别代换，得到 \[\int_\varepsilon^R\frac{f(ax)-f(bx)}x\,\mathrm dx=\int_{a\varepsilon}^{b\varepsilon}\frac{f(u)}u\,\mathrm du-\int_{aR}^{bR}\frac{f(u)}u\,\mathrm du.\] 由题设尾积分收敛，第二项在 \(R\to\infty\) 时趋于零；由 \(f\) 在零处连续，第一项在 \(\varepsilon\to0^+\) 时趋于 \(f(0)\ln(b/a)\)。故结论成立。
+
+\item[第 6 题] 1. 按实参数 \(m\) 讨论。被积函数在零附近等价于 \(x^{m+1}\)，在无穷远处等价于 \((\pi/2)x^{m-n}\)。故积分收敛当且仅当 \(-2<m<n-1\)，否则发散。
+
+2. \(f\) 为奇函数，其傅里叶级数为 \[\frac4\pi\sum_{k=0}^{\infty}\frac{\sin((2k+1)x)}{2k+1}.\] 级数在 \((-\pi,\pi)\) 内收敛到 \(f(x)\)，在端点 \(\pm\pi\) 收敛到零。取 \(x=\pi/2\)，得所求级数之和为 \(\pi/4\)。
+
+3. 用柱坐标，交线满足 \(r^2=2-r\)，故 \(r=1\)。体积为 \(2\pi\int_0^1(2-r-r^2)r\,\mathrm dr=5\pi/6\)。抛物面面积为 \(2\pi\int_0^1r\sqrt{1+4r^2}\,\mathrm dr=\pi(5\sqrt5-1)/6\)，圆锥面面积为 \(\pi\sqrt2\)，故总表面积为 \(\pi\sqrt2+\pi(5\sqrt5-1)/6\)。
+
+\item[第 7 题] 1. 对每个 \(x\in[0,1]\)，\(x^n-x^{2n}\to0\)。但令 \(t=x^n\)，可得 \(\sup_{x\in[0,1]}(x^n-x^{2n})=\sup_{t\in[0,1]}t(1-t)=1/4\)，故不一致收敛。
+
+2. \(x^n-x^{n+1}=x^n(1-x)\geq0\)，其在 \([0,1]\) 上的最大值为 \(n^n/(n+1)^{n+1}\to0\)，故一致收敛到零。
+\end{description}
+\end{document}

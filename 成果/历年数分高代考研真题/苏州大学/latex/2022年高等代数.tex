@@ -1,0 +1,48 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 苏州大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）已知 \(f(x)=a_nx^n+\cdots+a_1x+a_0\) 为整系数多项式，且 \(a_n+\cdots+a_1+a_0\) 为奇数，证明：\(f(x)\) 既不等被 \(x-1\) 整除，也不能被 \(x+1\) 整除。
+
+\item[第 2 题] （20 分）二、（20分）若对 \(n\) 阶方阵 \(A\)，存在正整数 \(k\)，使得 \(A^k=O\)，则称 \(A\) 为幂零矩阵。（1）证明：\(A\) 是幂零矩阵的充要条件是 \(A\) 的特征值全为 \(0\)；（2）若 \(A\) 即不可逆也不幂零，则存在可逆矩阵 \(P\)，使得 \(P^{-1}AP=\begin{pmatrix}B&0\\0&C\end{pmatrix}\)，其中 \(B\) 为可逆矩阵，\(C\) 为幂零矩阵。
+
+\item[第 3 题] （25 分）三、（25分）已知二次型 \(f(x_1,x_2,x_3)=-ax_1^2+(1-a)x_2^2-ax_3^2+2x_1x_3-2x_2x_3\)。（1）求二次型 \(f(x_1,x_2,x_3)\) 相应对称矩阵的特征值；（2）若二次型 \(f(x_1,x_2,x_3)\) 的实规范型为 \(-y_1^2+y_2^2\)，求 \(a\) 的值；（3）若二次型 \(f(x_1,x_2,x_3)\) 的复规范型为 \(y_1^2+y_2^2\)，求 \(a\) 的所有可能值。
+
+\item[第 4 题] （25 分）四、（25分）已知复矩阵 \(A=\begin{pmatrix}a_0&a_1&a_2\\a_2&a_0&a_1\\a_1&a_2&a_0\end{pmatrix}\)，\(B=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\)。（1）试求多项式 \(f(x)\)，使得 \(A=f(B)\)；（2）试证明存在可逆矩阵 \(P\)，使得 \(P^{-1}AP\)、\(P^{-1}BP\) 都为对角矩阵。
+
+\item[第 5 题] （20 分）五、（20分）设 \(A\) 为 \(n\) 阶实矩阵，证明：\(A^2=AA^T\) 当且仅当 \(A=A^T\)。
+
+\item[第 6 题] （20 分）六、（20分）设 \(A,B\) 分别为数域 \(F\) 上的 \(m\times n\) 和 \(n\times m\) 矩阵，记 \(W=\{X\in F^n\mid BAX=0\}\)，\(V=\{AX\mid X\in W\}\)。证明：\(V\) 是 \(F^m\) 的子空间，且 \(V\) 的维数等于 \(r(A)-r(BA)\)，其中 \(r(\cdot)\) 代表秩。
+
+\item[第 7 题] （20 分）七、（20分）设 \(A,B\) 为 \(n\) 阶实对称矩阵，且 \(B\) 是半正定矩阵，证明：（1）对任意的 \(\alpha\in\mathbb R^n\)，若 \(\alpha^TB\alpha=0\)，则 \(B\alpha=0\)；（2）若 \(A+iB\) 行列式为零，则方程组 \((A+iB)X=0\) 有非零实解，其中 \(i\) 是虚数单位。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由因式定理，若 \(x-1\mid f(x)\)，则 \(f(1)=a_n+\cdots+a_0=0\)，与该整数为奇数矛盾。又因 \((-1)^k\equiv 1\pmod 2\)，有 \(f(-1)\equiv a_n+\cdots+a_0\equiv 1\pmod 2\)，故 \(f(-1)\ne 0\)，从而 \(x+1\nmid f(x)\)。
+
+\item[第 2 题] （1）若 \(A^k=0\)，对任一特征值 \(\lambda\) 及对应非零特征向量 \(v\)，有 \(0=A^kv=\lambda^kv\)，故 \(\lambda=0\)。反之，若所有特征值均为零，则特征多项式为 \(t^n\)，由 Cayley–Hamilton 定理，\(A^n=0\)，所以 \(A\) 幂零。（2）取充分大的整数（例如 \(n\)），由 Fitting 分解，\(\mathbb F^n=\operatorname{im}A^n\oplus\ker A^n\)。在 \(\operatorname{im}A^n\) 上，\(A\) 的限制满射，因而可逆；在 \(\ker A^n\) 上，\(A^n=0\)，因而幂零。以这两个子空间的基依次组成矩阵 \(P\)，即得所需分块形式。由于 \(A\) 不可逆，\(\ker A^n\ne0\)；由于 \(A\) 不幂零，\(\operatorname{im}A^n\ne0\)。
+
+\item[第 3 题] 对应对称矩阵为 \(M=\begin{pmatrix}-a&0&1\\0&1-a&-1\\1&-1&-a\end{pmatrix}\)。令 \(t=-a-\lambda\)，则 \(\det(M-\lambda I)=(t+1)(t^2-1)-t=t^3+t^2-2t-1\)。设 \(r_1=2\cos\frac{2\pi}{7}\)、\(r_2=2\cos\frac{4\pi}{7}\)、\(r_3=2\cos\frac{6\pi}{7}\)，它们是方程 \(r^3+r^2-2r-1=0\) 的三个互异实根。因此（1）特征值为 \(-a-r_1,-a-r_2,-a-r_3\)。（2）实规范型要求秩为二且一正一负。令某一特征值为零，即 \(a=-r_j\)，其余特征值为 \(r_j-r_k\)。只有取中间根 \(r_2\) 时，其余两个特征值异号，故 \(a=-r_2=2\cos\frac{3\pi}{7}\)。（3）复规范型 \(y_1^2+y_2^2\) 的秩为二。矩阵秩为二当且仅当有一个特征值为零；由于三个根互异，对应的参数为 \(a\in\{-r_1,-r_2,-r_3\}\)。
+
+\item[第 4 题] （1）由 \(B^2=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\)，有 \(A=a_0I+a_1B+a_2B^2\)，故可取 \(f(x)=a_0+a_1x+a_2x^2\)。（2）令 \(\omega=e^{2\pi i/3}\)，取 \(P=\begin{pmatrix}1&1&1\\1&\omega&\omega^2\\1&\omega^2&\omega\end{pmatrix}\)。其列向量分别是 \(B\) 对应特征值 \(1,\omega,\omega^2\) 的特征向量，且 \(P\) 可逆。因此 \(P^{-1}BP=\operatorname{diag}(1,\omega,\omega^2)\)，由 \(A=f(B)\) 得 \(P^{-1}AP=\operatorname{diag}(f(1),f(\omega),f(\omega^2))\)，两者均为对角矩阵。
+
+\item[第 5 题] 若 \(A=A^T\)，则显然 \(A^2=AA^T\)。反之，若 \(A^2=AA^T\)，取迹得 \(\operatorname{tr}(A^2)=\operatorname{tr}(AA^T)\)。写 \(A=(a_{ij})\)，则 \(\operatorname{tr}(AA^T)-\operatorname{tr}(A^2)=\frac12\sum_{i,j}(a_{ij}-a_{ji})^2=0\)。各项均非负，故对所有 \(i,j\)，\(a_{ij}=a_{ji}\)，即 \(A=A^T\)。
+
+\item[第 6 题] 由定义，\(V=\operatorname{im}A\cap\ker B\)：若 \(Y=AX\in V\)，则 \(BY=BAX=0\)；反之，若 \(Y\in\operatorname{im}A\cap\ker B\)，写成 \(Y=AX\)，则 \(BAX=BY=0\)，故 \(Y\in V\)。所以 \(V\) 是 \(F^m\) 的子空间。将 \(B\) 限制在 \(\operatorname{im}A\) 上，其像为 \(\operatorname{im}(BA)\)，其核为 \(V\)。由秩-零度定理，\(\dim V=\dim\operatorname{im}A-\dim\operatorname{im}(BA)=r(A)-r(BA)\)。
+
+\item[第 7 题] （1）由实对称半正定矩阵的谱分解，存在实矩阵 \(S\) 使 \(B=S^TS\)。于是 \(\alpha^TB\alpha=\|S\alpha\|^2=0\)，故 \(S\alpha=0\)，进而 \(B\alpha=S^TS\alpha=0\)。（2）因 \(\det(A+iB)=0\)，存在非零 \(z\in\mathbb C^n\) 使 \((A+iB)z=0\)。左乘 \(z^*\)，得 \(z^*Az+i z^*Bz=0\)。其中 \(z^*Az\) 为实数，且 \(z^*Bz\ge0\)，故取虚部得 \(z^*Bz=0\)。将 \(z=u+iv\)（\(u,v\in\mathbb R^n\)）代入，有 \(z^*Bz=u^TBu+v^TBv=0\)，两项均非负，因此由（1）得 \(Bu=Bv=0\)。原方程遂给出 \(Az=0\)，故 \(Au=Av=0\)。由于 \(z\ne0\)，\(u,v\) 不全为零，故至少有一个非零实向量 \(u\) 或 \(v\) 满足 \((A+iB)X=0\)。
+\end{description}
+\end{document}

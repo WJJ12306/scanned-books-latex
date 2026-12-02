@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算行列式：\(D_n=\begin{vmatrix}1+a&2&3&\cdots&n\\1&2+a&3&\cdots&n\\1&2&3+a&\cdots&n\\\vdots&\vdots&\vdots&\ddots&\vdots\\1&2&3&\cdots&n+a\end{vmatrix}\)。
+
+\item[第 2 题] 二、设矩阵\(A=\begin{pmatrix}4&4&4\\0&4&4\\0&0&4\end{pmatrix}\)，二次型\(p(x_1,x_2,x_3)=(x_1,x_2,x_3)A(x_1,x_2,x_3)^{\mathsf T}\)。求正交矩阵\(T\)，作非退化线性替换\(\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=T\begin{pmatrix}y_1\\y_2\\y_3\end{pmatrix}\)，使得\(p(y_1,y_2,y_3)\)是标准形。
+
+\item[第 3 题] 三、设复数\(c\)是\(\mathbb Q[x]\)上某多项式的根，设\(J=\{f(x)\in\mathbb Q[x]\mid f(c)=0\}\)。证明：存在以\(c\)为根的整系数多项式\(p(x)\)，对\(J\)中任一\(f(x)\)，有\(f(x)=p(x)q(x)\)，其中\(q(x)\in\mathbb Q[x]\)。
+
+\item[第 4 题] 四、设\(V\)是\(\mathbb R\)上的向量空间，\(\alpha_1,\alpha_2,\ldots,\alpha_n\)是\(V\)中不为零的向量，\(\alpha_1,\alpha_2,\ldots,\alpha_n\)的秩是\(r\)。设\[W=\left\{(k_1,k_2,\ldots,k_n)\in\mathbb R^n\mid \sum_{k=1}^n k_k\alpha_k=0\right\}.\]证明：\(W\)是\(\mathbb R^n\)的\(n-r\)维子空间。
+
+\item[第 5 题] 五、设\(A\)是正定矩阵，证明：(1) 存在主对角元素都是正数的上三角矩阵\(C\)，使得\(A=C^{\mathsf T}C\)；(2) 上述分解唯一。
+
+\item[第 6 题] 六、设\(A\)是\(m\)阶复矩阵，\(B\)是\(n\)阶复矩阵，且\(A,B\)没有公共的特征值。证明：矩阵方程\(AX=XB\)只有零解。
+
+\item[第 7 题] 七、(1) 计算外积。(2) 求曲面切平面。(3) 求锥面或旋转面方程。(4) 与直线面有关的问题。(5) 判断二次曲面的类型。各小问的具体题设缺失。
+
+\item[第 8 题] 八、给定两条异面直线，求通过公垂线中点且与公垂线垂直的平面方程。
+
+\item[第 9 题] 九、给定二次曲面，将其转化为标准方程，并判断类型。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令\(u=(1,\ldots,1)^{\mathsf T}\)，\(v=(1,2,\ldots,n)^{\mathsf T}\)，则矩阵为\(aI+uv^{\mathsf T}\)。由行列式引理（先对\(a\ne0\)使用，再由多项式恒等式延拓），\[D_n=a^n\left(1+\frac{v^{\mathsf T}u}{a}\right)=a^{n-1}\left(a+\frac{n(n+1)}2\right).\]
+
+\item[第 2 题] 二次型只由\(A\)的对称部分\(S=(A+A^{\mathsf T})/2=\begin{pmatrix}4&2&2\\2&4&2\\2&2&4\end{pmatrix}\)决定。其特征值为\(8,2,2\)，可取对应的标准正交特征向量为\(\frac1{\sqrt3}(1,1,1)^{\mathsf T}\)、\(\frac1{\sqrt2}(1,-1,0)^{\mathsf T}\)、\(\frac1{\sqrt6}(1,1,-2)^{\mathsf T}\)。因此取\[T=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&-\frac1{\sqrt2}&\frac1{\sqrt6}\\\frac1{\sqrt3}&0&-\frac2{\sqrt6}\end{pmatrix},\qquad p=8y_1^2+2y_2^2+2y_3^2.\]
+
+\item[第 3 题] 因\(c\)代数，存在其在\(\mathbb Q[x]\)上的首一最小多项式\(m_c(x)\)。将\(m_c\)乘以适当非零整数并取本原整系数多项式，得\(p(x)\in\mathbb Z[x]\)，且\(p\)与\(m_c\)在\(\mathbb Q[x]\)中仅相差非零常数倍。若\(f(c)=0\)，则由最小多项式的整除性质，\(m_c\mid f\)于\(\mathbb Q[x]\)，故\(p\mid f\)于\(\mathbb Q[x]\)，即存在\(q\in\mathbb Q[x]\)使\(f=pq\)。
+
+\item[第 4 题] 定义线性映射\(\Phi:\mathbb R^n\to V\)，\(\Phi(k_1,\ldots,k_n)=\sum_{i=1}^n k_i\alpha_i\)。则\(W=\ker\Phi\)，且\(\operatorname{Im}\Phi=\operatorname{span}\{\alpha_1,\ldots,\alpha_n\}\)，其维数为\(r\)。由秩—零度定理，\(\dim W=n-r\)，故\(W\)是\(\mathbb R^n\)的\(n-r\)维子空间。
+
+\item[第 5 题] 按实对称正定矩阵的通常定义，用归纳法证明存在性。写\(A=\begin{pmatrix}a&r^{\mathsf T}\\r&D\end{pmatrix}\)，其中\(a>0\)。其Schur补\(D-rr^{\mathsf T}/a\)仍正定。由归纳假设存在主对角线为正的上三角矩阵\(U\)，使\(D-rr^{\mathsf T}/a=U^{\mathsf T}U\)。于是\[C=\begin{pmatrix}\sqrt a&r^{\mathsf T}/\sqrt a\\0&U\end{pmatrix}\]为主对角线为正的上三角矩阵，且\(C^{\mathsf T}C=A\)。
+若\(A=C^{\mathsf T}C=D_1^{\mathsf T}D_1\)，其中\(C,D_1\)均为主对角线为正的上三角矩阵，令\(R=D_1C^{-1}\)。则\(R\)为上三角矩阵且\(R^{\mathsf T}R=I\)。上三角正交矩阵只能是对角元为\(\pm1\)的对角矩阵；又因\(R\)的对角元为正，故\(R=I\)，从而\(D_1=C\)。
+
+\item[第 6 题] 设\(\chi_A,\chi_B\)分别为\(A,B\)的特征多项式。由\(AX=XB\)可归纳得到\(A^kX=XB^k\)，故对任意多项式\(f\)，有\(f(A)X=Xf(B)\)。取\(f=\chi_A\)，由Cayley–Hamilton定理得\(X\chi_A(B)=0\)。因为\(A,B\)没有公共特征值，\(\chi_A,\chi_B\)互素；存在\(u,v\in\mathbb C[x]\)使\(u\chi_A+v\chi_B=1\)。代入\(B\)并用\(\chi_B(B)=0\)，得\(u(B)\chi_A(B)=I\)。因此\(X=Xu(B)\chi_A(B)=0\)，所求只有零解。
+
+\item[第 7 题] 缺失。
+
+\item[第 8 题] 设两直线为\(L_1:p+tu\)、\(L_2:q+sv\)，令\(w=q-p\)。公垂线两端点\(P=p+t_0u\)、\(Q=q+s_0v\)满足\((Q-P)\cdot u=(Q-P)\cdot v=0\)，即\[t_0(u\cdot u)-s_0(u\cdot v)=w\cdot u,\qquad t_0(u\cdot v)-s_0(v\cdot v)=w\cdot v.\]由于两直线异面，其方向向量不平行，故该方程组有唯一解。令\(M=(P+Q)/2\)、\(n=u\times v\)，则公垂线方向平行于\(n\)。所求平面垂直于公垂线并过其中点，方程为\[n\cdot(x-M)=0.\]
+
+\item[第 9 题] 题面没有给出二次曲面方程，无法进行坐标变换或判定曲面类型。
+
+原稿未给出二次曲面的具体方程，无法求出标准方程或判断类型。
+\end{description}
+\end{document}

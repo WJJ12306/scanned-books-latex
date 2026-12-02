@@ -1,0 +1,64 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京工业大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）用数列极限定理证明：若 \(\lim_{n\to\infty}a_n=A\)（\(A\)为实数或\(A=+\infty\)），则 \(\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=A\)。
+
+\item[第 2 题] （15 分）二、（15分）设 \(f(x)\) 在闭区间 \([a,b]\) 上可导，且 \(f'_+(a)<f'_-(b)\)。证明：对 \(\eta\in(f'_+(a),f'_-(b))\)，存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=\eta\)。
+
+\item[第 3 题] （15 分）三、（15分）用致密性定理（有界数列必有收敛子列）证明：有限闭区间上的连续函数必一致连续。
+
+\item[第 4 题] （15 分）四、（15分）设 \(f_n(x)\) 在 \(\mathbb R\) 上一致连续（\(n=1,2,\ldots\)），且 \(\sum_{n=1}^{\infty}f_n(x)\) 在 \(\mathbb R\) 上一致收敛于函数 \(S(x)\)。证明：\(S(x)\) 在 \(\mathbb R\) 上一致连续。
+
+\item[第 5 题] （15 分）五、（15分）设 \(f(x,y)=\begin{cases}e^{-\frac{1}{x^2+y^2}},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}\) 求 \(f''_{xy}(0,0)\)。
+
+\item[第 6 题] （15 分）六、（15分）利用偏导数求函数 \(z=xy+\frac4x+\frac2y\) 的极值。
+
+\item[第 7 题] （15 分）七、（15分）计算 \[I=\iint_{\Sigma}x^3\,dy\,dz+y^3\,dz\,dx+z^3\,dx\,dy,\] 其中 \(\Sigma\) 为上半球面 \(z=\sqrt{1-x^2-y^2}\) 的外侧。
+
+\item[第 8 题] （15 分）八、（15分）计算 \[I=\int_0^{+\infty}\frac{\arctan ax-\arctan bx}{x}\,dx\qquad(a\ge b>0).\]
+
+\item[第 9 题] （15 分）九、（15分）计算 \[I=\lim_{n\to\infty}\sum_{k=1}^n\frac{n}{n^2+k^2+k}.\]
+
+\item[第 10 题] （15 分）十、（15分）证明：\[\lim_{h\to0^+}\int_0^1\frac{h}{h^2+x^2}e^x\,dx=\frac\pi2.\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 若 \(A\in\mathbb R\)，任取 \(\varepsilon>0\)，存在 \(N\)，使得 \(k>N\) 时 \(|a_k-A|<\varepsilon\)。于是对 \(n>N\)，\[\left|\frac1n\sum_{k=1}^n a_k-A\right|\leq \frac1n\left|\sum_{k=1}^N(a_k-A)\right|+\frac{n-N}{n}\varepsilon.\] 令 \(n\to\infty\)，右侧上极限不超过 \(\varepsilon\)，故算术平均趋于 \(A\)。若 \(a_n\to+\infty\)，任取实数 \(M\)，存在 \(N\) 使得 \(k>N\) 时 \(a_k\geq M+1\)。因此 \[\frac1n\sum_{k=1}^n a_k\geq \frac1n\sum_{k=1}^N a_k+\frac{n-N}{n}(M+1)\longrightarrow M+1>M.\] 因 \(M\) 任意，算术平均趋于 \(+\infty\)。
+
+\item[第 2 题] 令 \(g(x)=f(x)-\eta x\)。则 \(g'_+(a)=f'_+(a)-\eta<0\)，故存在靠近 \(a\) 的点 \(x>a\) 使 \(g(x)<g(a)\)，所以 \(a\) 不是 \(g\) 在 \([a,b]\) 上的最小点。同理，\(g'_-(b)=f'_-(b)-\eta>0\)，故存在靠近 \(b\) 的点 \(x<b\) 使 \(g(x)<g(b)\)，所以 \(b\) 也不是最小点。由连续函数在闭区间上取到最小值，\(g\) 在某个 \(\xi\in(a,b)\) 处取到最小值。于是 \(g'(\xi)=0\)，即 \(f'(\xi)=\eta\)。
+
+\item[第 3 题] 反设连续函数 \(f\) 在 \([a,b]\) 上不一致连续。则存在 \(\varepsilon_0>0\) 及数列 \(x_n,y_n\in[a,b]\)，使得 \(|x_n-y_n|<1/n\)，但 \(|f(x_n)-f(y_n)|\geq\varepsilon_0\)。由致密性定理，\((x_n)\) 有收敛子列 \((x_{n_j})\)，设其极限为 \(c\in[a,b]\)。又因 \(|x_{n_j}-y_{n_j}|\to0\)，有 \(y_{n_j}\to c\)。由 \(f\) 在 \(c\) 处连续，\(f(x_{n_j})\to f(c)\) 且 \(f(y_{n_j})\to f(c)\)，从而 \(|f(x_{n_j})-f(y_{n_j})|\to0\)，与其始终不小于 \(\varepsilon_0\) 矛盾。因此 \(f\) 一致连续。
+
+\item[第 4 题] 令 \(S_N(x)=\sum_{n=1}^N f_n(x)\)。有限个一致连续函数之和一致连续，所以每个 \(S_N\) 一致连续。又因级数一致收敛，部分和 \(S_N\) 一致收敛于 \(S\)。任取 \(\varepsilon>0\)，取 \(N\) 使得对所有 \(x\in\mathbb R\)，\(|S(x)-S_N(x)|<\varepsilon/3\)。由 \(S_N\) 一致连续，存在 \(\delta>0\)，当 \(|x-y|<\delta\) 时，\(|S_N(x)-S_N(y)|<\varepsilon/3\)。于是 \[|S(x)-S(y)|\leq |S(x)-S_N(x)|+|S_N(x)-S_N(y)|+|S_N(y)-S(y)|<\varepsilon.\] 故 \(S\) 在 \(\mathbb R\) 上一致连续。
+
+\item[第 5 题] 对 \(y\ne0\)，由表达式求得 \(f_x(0,y)=0\)；并且 \[f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=\lim_{h\to0}\frac{e^{-1/h^2}}h=0.\] 因此 \(f_x(0,y)\) 对所有 \(y\) 恒为零，故其在 \(y=0\) 处的导数为零，即 \(f''_{xy}(0,0)=0\)。若按相反次序理解混合偏导，同理可得 \(f_y(x,0)=0\) 对所有 \(x\) 成立，结果仍为零。
+
+\item[第 6 题] 定义域为 \(x\ne0,\ y\ne0\)。驻点满足 \[z_x=y-\frac4{x^2}=0,\qquad z_y=x-\frac2{y^2}=0.\] 因而 \(x,y>0\)，代入得 \(x=2/y^2=x^4/8\)，故 \(x=2,\ y=1\)。此时 \(z_{xx}=8/x^3=1\)、\(z_{yy}=4/y^3=4\)、\(z_{xy}=1\)，Hessian 行列式为 \(1\cdot4-1=3>0\)，且 \(z_{xx}>0\)，所以 \((2,1)\) 为极小点，极小值为 \(z(2,1)=6\)。这是唯一驻点，故没有其他局部极值；在整个定义域上函数无绝对最大值或绝对最小值（例如固定 \(y=1\)，令 \(x\to0^-\) 时函数趋于 \(-\infty\)，令 \(x\to+\infty\) 时趋于 \(+\infty\)）。
+
+\item[第 7 题] 将 \(\Sigma\) 与底圆盘 \(z=0\) 合成上半球体的边界。向量场 \(\mathbf F=(x^3,y^3,z^3)\) 在底圆盘上的通量为零，且 \(\nabla\cdot\mathbf F=3(x^2+y^2+z^2)\)。由高斯公式和球坐标变换，
+\[
+I=\iiint_{x^2+y^2+z^2\le1,\ z\ge0}3(x^2+y^2+z^2)\,dV
+=6\pi\int_0^1 r^4\,dr=\frac{6\pi}{5}.
+\]
+
+\item[第 8 题] 固定 \(b>0\)，令 \(F(a)=\int_0^{+\infty}\frac{\arctan(ax)-\arctan(bx)}x\,dx\)。对 \(a>0\) 求导得 \[F'(a)=\int_0^{+\infty}\frac{1}{1+a^2x^2}\,dx=\frac{\pi}{2a}.\] 又 \(F(b)=0\)，故 \[I=F(a)=\int_b^a\frac{\pi}{2t}\,dt=\frac{\pi}{2}\ln\frac ab.\]
+
+\item[第 9 题] 改写为 \[\sum_{k=1}^n\frac1n\frac{1}{1+(k/n)^2+k/n^2}.\] 当 \(1\le k\le n\) 时，\(0\le k/n^2\le1/n\)，故该和与黎曼和 \(\frac1n\sum_{k=1}^n\frac1{1+(k/n)^2}\) 之差趋于零。因此 \[I=\int_0^1\frac{dx}{1+x^2}=\arctan 1-\arctan 0=\frac\pi4.\]
+
+\item[第 10 题] 分解为 \[\int_0^1\frac{h}{h^2+x^2}\,dx+\int_0^1\frac{h}{h^2+x^2}(e^x-1)\,dx.\] 第一项等于 \(\arctan(1/h)\to\pi/2\)。在 \(0\le x\le1\) 上，\(0\le e^x-1\le ex\)，所以第二项满足 \[0\le\int_0^1\frac{h(e^x-1)}{h^2+x^2}\,dx\le e\int_0^1\frac{hx}{h^2+x^2}\,dx=\frac{eh}{2}\ln\frac{h^2+1}{h^2}\longrightarrow0.\] 因此所求极限为 \(\pi/2\)。
+\end{description}
+\end{document}

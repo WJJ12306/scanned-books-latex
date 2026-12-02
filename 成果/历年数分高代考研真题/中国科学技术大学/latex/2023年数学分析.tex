@@ -1,0 +1,62 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国科学技术大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）计算函数 \(y=\sqrt{x+\sqrt[3]{x+\sqrt[4]{x}}}\) 的导数，并求极限
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \lim_{x\to+\infty}\left(\sqrt{x+\sqrt[3]{x+\sqrt[4]{x}}}-\sqrt{x}\right)\text{，}\)}\]
+\(y\) 在它的定义域上是否一致连续？
+
+\item[第 2 题] （15 分）二、（15分）求极限。（1）（8分）\(\displaystyle\lim_{n\to\infty}\left(\frac{n}{n^2+1^2}+\frac{n}{n^2+2^2}+\cdots+\frac{n}{n^2+n^2}\right)\)；（2）（7分）\(\displaystyle\lim_{x\to1}\frac{x^{1/x}-x}{\ln x-x+1}\)。
+
+\item[第 3 题] （15 分）三、（15分）求积分 \(\displaystyle\int_0^{+\infty}(x+1)e^{-x^2}\,dx\)。
+
+\item[第 4 题] （14 分）四、（14分）设函数 \(\varphi:\mathbb R\to\mathbb R\) 满足 \(\varphi'>0\)，又设方程 \(\varphi\left(x+\frac zy+\frac zx\right)=0\) 在 \((x_0,y_0,z_0)\) 附近确定了隐函数 \(z=f(x,y)\)，求 \(x\frac{\partial z}{\partial x}+y\frac{\partial z}{\partial y}\) 在 \((x_0,y_0)\) 处的值。
+
+\item[第 5 题] （15 分）五、（15分）设 \(\mathbb R^3\) 中满足右手法则的坐标系 \((x,y,z)\)，又设 \(\Gamma\) 是平面 \(x+y=2\) 和球面 \((x-1)^2+(y-1)^2+z^2=2\) 相交所得的圆周。从原点看过去，以逆时针方向为 \(\Gamma\) 的正方向，计算 \(\displaystyle\oint_\Gamma y\,dx+z\,dy+x\,dz\)。
+
+\item[第 6 题] （15 分）六、（15分）设 \[f(x)=\begin{cases}x^2\left(\sin\frac1x\right)^2,&x\ne0,\\0,&x=0.\end{cases}\]计算 \(f\) 的导数 \(f'\)，并讨论 \(f'\) 的连续性。
+
+\item[第 7 题] （15 分）七、（15分）考虑如下含参量的反常积分 \(\displaystyle I(\alpha)=\int_1^{+\infty}e^{-\alpha x}\sin x\,dx\)。证明以上反常积分在 \(\alpha\in(0,1]\) 上不是一致收敛的。
+
+\item[第 8 题] （15 分）八、（15分）设 \(f\) 是 \([a,b]\) 上定义的连续函数。（1）计算 \(\displaystyle\int_0^{2\pi}|\sin x|\,dx\)；（2）计算 \(\displaystyle\lim_{n\to\infty}\int_a^b|\sin nx|\,dx\)；（3）确定常数 \(c\)，使得以下极限成立，并证明之：\(\displaystyle\lim_{n\to\infty}\int_a^b f(x)|\sin nx|\,dx=c\int_a^b f(x)\,dx\)。
+
+\item[第 9 题] （15 分）九、（15分）若 \(x\) 取值于 \(\mathbb R\)，讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n}x^n\) 的收敛集合，并给出证明。若 \(x\) 取值于 \(\mathbb C\)，重复上面的问题。
+
+\item[第 10 题] （15 分）十、（15分）设 \(\displaystyle g_n(x)=e^{x^2}\frac{d^n}{dx^n}(e^{-x^2})\)。（1）求证：\(g_n\) 是 \(n\) 次多项式；（2）求证：\(g_n\) 的所有根都是实数。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 定义域为 \([0,+\infty)\)。令 \(B(x)=(x+x^{1/4})^{1/3}\)。对 \(x>0\)，\[y'=\frac{1}{2\sqrt{x+B(x)}}\left[1+\frac{1+\frac14x^{-3/4}}{3(x+x^{1/4})^{2/3}}\right].\] 在 \(x=0\) 处，\(y(h)/h\sim h^{-23/24}\to+\infty\)，故右导数不是有限值。将差有理化得 \[y-\sqrt{x}=\frac{(x+x^{1/4})^{1/3}}{\sqrt{x+(x+x^{1/4})^{1/3}}+\sqrt{x}}\sim\frac12x^{-1/6}\to0.\] 因此所求极限为 \(0\)。函数 \(h(x)=y(x)-\sqrt{x}\) 连续且在无穷远处趋于 \(0\)，故在 \([0,+\infty)\) 上一致连续；而 \(\sqrt{x}\) 也一致连续，所以 \(y=\sqrt{x}+h(x)\) 一致连续。
+
+\item[第 2 题] （1）写成黎曼和：\[\sum_{k=1}^n\frac{n}{n^2+k^2}=\frac1n\sum_{k=1}^n\frac{1}{1+(k/n)^2}\longrightarrow\int_0^1\frac{dt}{1+t^2}=\frac\pi4.\]（2）令 \(t=\ln x\to0\)，则 \(x^{1/x}=e^{te^{-t}}=1+t-\tfrac12t^2+O(t^3)\)，\(x=e^t=1+t+\tfrac12t^2+O(t^3)\)，且 \(\ln x-x+1=-\tfrac12t^2+O(t^3)\)。故极限为 \(2\)。
+
+\item[第 3 题] 拆分积分并分别计算：\[\int_0^{+\infty}xe^{-x^2}\,dx=\frac12,\qquad \int_0^{+\infty}e^{-x^2}\,dx=\frac{\sqrt\pi}{2}.\]因此原积分为 \(\displaystyle\frac{1+\sqrt\pi}{2}\)。
+
+\item[第 4 题] 令 \(g=x+z/y+z/x\)。由 \(\varphi'(g)>0\)，对隐式方程求导时可约去共同因子 \(\varphi'(g)\)：\[z_x=-\frac{1-z/x^2}{1/x+1/y},\qquad z_y=\frac{z/y^2}{1/x+1/y}.\]于是\[xz_x+yz_y=\frac{-x+z/x+z/y}{1/x+1/y}=z-\frac{xy}{x+y}.\]所求值为 \(\displaystyle z_0-\frac{x_0y_0}{x_0+y_0}\)。隐函数在题设点附近成立，故该式中的分母非零。
+
+\item[第 5 题] 取向量场 \(\mathbf F=(y,z,x)\)，则 \(\nabla\times\mathbf F=(-1,-1,-1)\)。交圆所围圆盘的半径为 \(\sqrt2\)，面积为 \(2\pi\)。从原点观察时逆时针对应的单位法向量指向原点，即 \(\mathbf n=(-1,-1,0)/\sqrt2\)。由 Stokes 公式，\[\oint_\Gamma\mathbf F\cdot d\mathbf r=\iint_D(\nabla\times\mathbf F)\cdot\mathbf n\,dS=\sqrt2\cdot2\pi=2\pi\sqrt2.\]
+
+\item[第 6 题] 当 \(x\ne0\) 时，\[f'(x)=2x\sin^2\frac1x-2\sin\frac1x\cos\frac1x=2x\sin^2\frac1x-\sin\frac2x.\]在 \(0\) 处，\(f'(0)=\lim_{h\to0}h\sin^2(1/h)=0\)。所以 \(f'\) 在非零点连续；在 \(0\) 处不连续，因为 \(2x\sin^2(1/x)\to0\)，而 \(-\sin(2/x)\) 在 \(x\to0\) 时无极限。
+
+\item[第 7 题] 对每个 \(\alpha>0\)，该积分都收敛。其尾积分为\[\int_T^{+\infty}e^{-\alpha x}\sin x\,dx=\frac{e^{-\alpha T}(\alpha\sin T+\cos T)}{1+\alpha^2}.\]取 \(T_n=2\pi n\)、\(\alpha_n=1/T_n\in(0,1]\)，则\[\int_{T_n}^{+\infty}e^{-\alpha_n x}\sin x\,dx=\frac{e^{-1}}{1+\alpha_n^2}\longrightarrow e^{-1}\ne0.\]故一致收敛所需的尾积分一致趋零条件不成立，积分在给定参数区间上不一致收敛。
+
+\item[第 8 题] （1）由 \(|\sin x|\) 的周期性，\(\displaystyle\int_0^{2\pi}|\sin x|\,dx=4\)。（2）\(|\sin x|\) 的周期为 \(\pi\)，周期平均值为 \(\frac1\pi\int_0^\pi\sin x\,dx=\frac2\pi\)，故极限为 \(\frac{2}{\pi}(b-a)\)。（3）因此 \(c=\frac2\pi\)。证明：令 \(g(t)=|\sin t|-2/\pi\)，它是零平均值周期函数，故其一个原函数 \(G(t)=\int_0^t g(s)\,ds\) 有界。对任意固定区间 \([u,v]\)，\(\left|\int_u^v g(nx)\,dx\right|=|G(nv)-G(nu)|/n\to0\)。将连续函数 \(f\) 一致逼近为阶梯函数；对每个阶梯函数，由上述区间结论，其与 \(g(nx)\) 的积分趋于零；一致逼近误差也可任意小，因为 \(g\) 有界。于是 \(\int_a^b f(x)g(nx)\,dx\to0\)，即所给等式成立。
+
+\item[第 9 题] 实数情形：当 \(|x|<1\) 时绝对收敛；\(x=1\) 时为交错调和级数，收敛（和为 \(-\ln2\)）；\(x=-1\) 时为调和级数而发散；当 \(|x|>1\) 时通项不趋于零。因此收敛集合为 \((-1,1]\)。复数情形：\(|z|<1\) 时绝对收敛；\(|z|>1\) 时通项不趋于零。若 \(|z|=1\) 且 \(z\ne-1\)，则 \((-z)^n\) 的部分和有界，结合 \(1/n\searrow0\) 用 Dirichlet 判别法得级数收敛，且因各项绝对值为 \(1/n\)，不是绝对收敛；若 \(z=-1\)，级数为调和级数而发散。因此复数收敛集合为 \(\{z:|z|<1\}\cup\{z:|z|=1,\ z\ne-1\}\)。
+
+\item[第 10 题] 由 \(g_0=1\) 及求导可得递推式 \(g_{n+1}=g_n'-2xg_n\)。归纳得 \(g_n\) 是多项式，且其最高次项系数为 \((-2)^n\)，故次数为 \(n\)。又 \(g_n(x)e^{-x^2}=\frac{d^n}{dx^n}e^{-x^2}\)。对任意次数小于 \(n\) 的多项式 \(p\)，分部积分 \(n\) 次（边界项因高斯因子而消失）得\[\int_{-\infty}^{+\infty}g_n(x)p(x)e^{-x^2}\,dx=(-1)^n\int_{-\infty}^{+\infty}e^{-x^2}p^{(n)}(x)\,dx=0.\]若 \(g_n\) 的实根中变号根少于 \(n\) 个，取由这些变号根构成的多项式 \(p\)（各取一次），则 \(\deg p<n\)，且 \(g_np\) 在实轴上不变号、并非恒为零。因此其对正权 \(e^{-x^2}\) 的积分不为零，与上式矛盾。故 \(g_n\) 至少有 \(n\) 个实变号根；由于次数为 \(n\)，所有根均为实数，且互异。
+\end{description}
+\end{document}

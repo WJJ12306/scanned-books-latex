@@ -1,0 +1,76 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 吉林大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题第1题：求极限 \(\displaystyle \lim_{n\to\infty}\frac{1+\sqrt{2+2^2}+\sqrt[3]{3+2^3}+\cdots+\sqrt[n]{n+2^n}}{n}\)。
+
+\item[第 2 题] 一、计算题第2题：求极限 \(\displaystyle\lim_{x\to0}\frac{\cos(\tan x)-\cos x}{x^3\sin x}\)。
+
+\item[第 3 题] 一、计算题第3题：求极限 \(\displaystyle\lim_{x\to+\infty}\frac{\sqrt[3]{x^3+x}-\sqrt{x}}{\ln(e^x+x)}\)。
+
+\item[第 4 题] 一、计算题第4题：求极限 \(\displaystyle\lim_{n\to\infty}n\int_0^1x^ne^x\,dx\)。
+
+\item[第 5 题] 一、计算题第5题：设 \(u=u(x,y),\ v=v(x,y)\) 由方程 \(\begin{cases}x=ve^u+u+v,\\y=ue^v+u-v\end{cases}\) 所确定。在右端关于 \((u,v)\) 的雅可比行列式非零处，求 \(\displaystyle\frac{\partial u}{\partial x},\ \frac{\partial v}{\partial x}\)。
+
+\item[第 6 题] 一、计算题第6题：求第二型曲线积分 \(\displaystyle\int_s\frac{y}{x^2+y^2}\,dx\)，其中 \(s\) 为椭圆 \(x^2+1+4y^2-4x=0\)，方向为逆时针。
+
+\item[第 7 题] 一、计算题第7题：求三重积分 \(\displaystyle\iiint_\Lambda(x^2+y^2)\,dx\,dy\,dz\)，其中 \(\Lambda\) 为 \(x^2+y^2=2z\) 与 \(z=1\) 围成的区域。
+
+\item[第 8 题] 二、简答题第1题：求证 \(\displaystyle\lim_{n\to\infty}\left(\int_0^{\pi/2}(\cos x)^n\,dx\right)^{1/n}=1\)。
+
+\item[第 9 题] 二、简答题第2题：求证 \(\displaystyle\lim_{n\to\infty}\left(\frac n3-\sum_{k=1}^n\frac{k^2}{n^2}\right)=-\frac12\)。
+
+\item[第 10 题] 二、简答题第3题：求椭圆 \(\displaystyle\frac{x^2}{4}+y^2=1\) 到直线 \(x+2y-3=0\) 距离的最小值。
+
+\item[第 11 题] 二、简答题第4题：设 \(a<b\) 且 \(b>0\)。若 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上可导，且 \(f(a)=0\)，证明：存在 \(\xi\in(a,b)\)，使得 \(\displaystyle f'(\xi)=\frac{\xi f(\xi)}{b-\xi}\)。
+
+\item[第 12 题] 三、证明题：证明级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{\cos n}{\sqrt n}\arcsin\frac{n}{n+1}\) 条件收敛。
+
+\item[第 13 题] 四、求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{(2n+1)x^{2n}}{n!}\) 的和函数 \(S(x)\)。
+
+\item[第 14 题] 五、设 \(f(x)\) 为 \([1,+\infty)\) 上的函数，已知存在 \(L>\ell>0\)，使得对任意 \(x_1,x_2\in[1,+\infty)\)，满足 \(\ell|x_1-x_2|\le|f(x_1)-f(x_2)|\le L|x_1-x_2|\)。求证：存在 \(X\in[1,+\infty)\)，使得 \(\displaystyle\frac{xe^{-x}}{f(x)}\) 在 \([X,+\infty)\) 上一致连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对 \(k\ge2\)，有 \(\sqrt[k]{k+2^k}=2(1+k/2^k)^{1/k}\to2\)。因此由 Cesàro 平均定理，\(\displaystyle\frac{1+\sum_{k=2}^n\sqrt[k]{k+2^k}}n\to2\)。
+
+\item[第 2 题] 由 \(\tan x=x+\frac{x^3}{3}+O(x^5)\)，得 \(\cos(\tan x)-\cos x=-\frac{x^4}{3}+O(x^6)\)，而 \(x^3\sin x=x^4+O(x^6)\)。故极限为 \(-\frac13\)。
+
+\item[第 3 题] 当 \(x\to+\infty\) 时，\(\sqrt[3]{x^3+x}=x(1+x^{-2})^{1/3}\sim x\)，\(\sqrt{x}=o(x)\)，且 \(\ln(e^x+x)=x+\ln(1+xe^{-x})\sim x\)。故极限为 \(1\)。
+
+\item[第 4 题] 端点渐近公式给出：若 \(g\) 在 \([0,1]\) 连续，则 \(n\int_0^1x^ng(x)\,dx\to g(1)\)。取 \(g(x)=e^x\)，极限为 \(e\)。
+
+\item[第 5 题] 记 \(\Delta=(ve^u+1)(ue^v-1)-(e^u+1)(e^v+1)\)。对方程关于 \(x\) 求导，得 \((ve^u+1)u_x+(e^u+1)v_x=1\)，\((e^v+1)u_x+(ue^v-1)v_x=0\)。解得 \(\displaystyle u_x=\frac{ue^v-1}{\Delta},\qquad v_x=-\frac{e^v+1}{\Delta}\)。
+
+\item[第 6 题] 取逆时针参数 \(x=2+\sqrt3\cos t,\ y=\frac{\sqrt3}{2}\sin t\ (0\le t\le2\pi)\)。令 \(D(t)=9\cos^2t+16\sqrt3\cos t+19\)，则积分 \(I=-6\int_0^{2\pi}\frac{\sin^2t}{D(t)}dt=-12J\)，其中 \(J=\int_0^\pi\frac{1-\cos^2t}{D(t)}dt\)。令 \(K_0=\int_0^\pi\frac{dt}{D(t)}\)、\(K_1=\int_0^\pi\frac{\cos t\,dt}{D(t)}\)，由分解 \(\frac{1-c^2}{9c^2+16\sqrt3c+19}=-\frac19+\frac{16\sqrt3}{9}\frac{c}{9c^2+16\sqrt3c+19}+\frac{28}{9}\frac1{9c^2+16\sqrt3c+19}\)，得 \(J=-\frac\pi9+\frac{16\sqrt3}{9}K_1+\frac{28}{9}K_0\)。设 \(r_+=\frac{-8\sqrt3+\sqrt{21}}9,\ r_-=\frac{-8\sqrt3-\sqrt{21}}9\)，\(A_\pm=(r_\pm^2-1)^{-1/2}\)。因 \(r_\pm<-1\) 且 \(\int_0^\pi\frac{dt}{\cos t-r}=\frac\pi{\sqrt{r^2-1}}\)，有 \(K_0=\frac\pi{2\sqrt{21}}(A_+-A_-)\)，\(K_1=\frac\pi{2\sqrt{21}}(r_+A_+-r_-A_-)\)。因此 \(\displaystyle I=\frac{4\pi}{3}-\frac{32\pi}{3\sqrt7}(r_+A_+-r_-A_-)-\frac{56\pi}{3\sqrt{21}}(A_+-A_-)\)。
+
+\item[第 7 题] 用柱坐标，区域为 \(0\le z\le1,\ 0\le r\le\sqrt{2z},\ 0\le\theta\le2\pi\)。故积分为 \(\displaystyle2\pi\int_0^1\int_0^{\sqrt{2z}}r^3\,dr\,dz=2\pi\int_0^1z^2\,dz=\frac{2\pi}{3}\)。
+
+\item[第 8 题] 对任意 \(0<\delta<\pi/2\)，有 \(\delta(\cos\delta)^n\le\int_0^{\pi/2}(\cos x)^n dx\le\pi/2\)。取 \(n\) 次方根并令 \(n\to\infty\)，得极限下界至少为 \(\cos\delta\)，上界至多为 \(1\)。再令 \(\delta\downarrow0\)，即得极限为 \(1\)。
+
+\item[第 9 题] 利用平方和公式，\(\displaystyle\sum_{k=1}^n\frac{k^2}{n^2}=\frac{n(n+1)(2n+1)}{6n^2}=\frac n3+\frac12+\frac1{6n}\)。括号内等于 \(-\frac12-\frac1{6n}\)，故极限为 \(-\frac12\)。
+
+\item[第 10 题] 在椭圆上，线性函数 \(x+2y\) 的最大值为 \(\sqrt{4\cdot1^2+1\cdot2^2}=2\sqrt2\)（例如由椭圆参数式或柯西不等式得到）。由于 \(2\sqrt2<3\)，点到直线的距离为 \((3-x-2y)/\sqrt5\)，其最小值为 \(\displaystyle\frac{3-2\sqrt2}{\sqrt5}\)。
+
+\item[第 11 题] 令 \(g(x)=e^x(b-x)^bf(x)\)（在 \(x=b\) 处取连续延拓值 \(0\)）。则 \(g(a)=g(b)=0\)，由 Rolle 定理存在 \(\xi\in(a,b)\) 使 \(g'(\xi)=0\)。而 \(g'(x)=e^x(b-x)^b\left(f'(x)-\frac{x f(x)}{b-x}\right)\)，遂得所证。
+
+\item[第 12 题] 令 \(A(x)=\arcsin\frac{x}{x+1}\)，则 \(A(x)\to\frac\pi2\)，且 \(A'(x)=\frac1{(x+1)\sqrt{2x+1}}\)。函数 \(B(x)=A(x)/\sqrt{x}\) 满足 \(B'(x)=x^{-3/2}(xA'(x)-A(x)/2)<0\) 当 \(x\) 充分大时，并且 \(B(x)\to0\)。由于 \(\sum_{k=1}^n\cos k\) 有界，Dirichlet 判别法说明原级数收敛。另一方面，充分大的 \(n\) 有 \(A(n)\ge\pi/4\)，且 \(|\cos n|\ge\cos^2n\)。而 \(\displaystyle\sum\frac{\cos^2n}{\sqrt n}=\frac12\sum\frac1{\sqrt n}+\frac12\sum\frac{\cos(2n)}{\sqrt n}=+\infty\)：第二项由 Dirichlet 判别法收敛，第一项发散。因此原级数不绝对收敛，故为条件收敛。
+
+\item[第 13 题] 令 \(t=x^2\)。由 \(\sum_{n=1}^{\infty}t^n/n!=e^t-1\) 及 \(\sum_{n=1}^{\infty}nt^n/n!=te^t\)，得 \(\displaystyle S(x)=2x^2e^{x^2}+e^{x^2}-1=(2x^2+1)e^{x^2}-1\)。
+
+\item[第 14 题] 由下界及反三角不等式，\(|f(x)|\ge|f(x)-f(1)|-|f(1)|\ge\ell(x-1)-|f(1)|\)。故可取足够大的 \(X\)，使对所有 \(x\ge X\)，\(|f(x)|\ge cx\)，其中 \(c=\ell/2>0\)。设 \(h(x)=xe^{-x}\)，其在 \([1,+\infty)\) 上导数有界，因而是 Lipschitz 函数。对 \(x,y\ge X\)，\[\left|\frac{h(x)}{f(x)}-\frac{h(y)}{f(y)}\right|\le\frac{|h(x)-h(y)|}{|f(x)|}+\frac{|h(y)|\,|f(y)-f(x)|}{|f(x)f(y)|}.\]第一项至多为 \(c^{-1}|h(x)-h(y)|\)，由 \(h\) 的 Lipschitz 性受常数乘 \(|x-y|\) 控制；第二项至多为 \(\frac{L e^{-y}}{c^2x}|x-y|\le\frac{L}{c^2}|x-y|\)。因此该函数在 \([X,+\infty)\) 上 Lipschitz，特别一致连续。
+\end{description}
+\end{document}

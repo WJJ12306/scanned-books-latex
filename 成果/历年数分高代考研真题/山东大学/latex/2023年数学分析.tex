@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（一、计算题第1题，20分）求极限 \(\displaystyle \lim_{x\to 0}\frac{x\sqrt{1+x^2}-xe^{x^2}}{\arcsin x-\sin x}\)。
+
+\item[第 2 题] （20 分）（一、计算题第2题，20分）求积分 \(\displaystyle \iint_A e^{-x^2-y^2}\,dxdy\)，其中 \(A:1\le x^2+y^2\le3\)。
+
+\item[第 3 题] （20 分）（一、计算题第3题，20分）计算积分 \(\displaystyle \int_0^{+\infty}e^{-px}\frac{\sin bx-\sin ax}{x}\,dx\quad(p>0,\ b>a>0)\)。
+
+\item[第 4 题] （20 分）（二、证明题第1题，20分）设 \(a_n\ge0\)，\(\displaystyle\limsup_{n\to\infty}\sqrt[n]{a_n}\le1\)，证明：对任意的 \(l>1\)，有 \(\displaystyle\lim_{n\to\infty}\frac{a_n}{l^n}=0\)。
+
+\item[第 5 题] （20 分）（二、证明题第2题，20分）设 \(a_1=2\)，\(\displaystyle a_{n+1}=\frac12\left(a_n+\frac1{a_n}\right)\)，\(n=1,2,\ldots\)，证明：（1）\(\displaystyle\lim_{n\to\infty}a_n\) 存在；（2）级数 \(\displaystyle\sum_{n=1}^{\infty}\left(\frac{a_n}{a_{n+1}}-1\right)\) 收敛。
+
+\item[第 6 题] （20 分）（二、证明题第3题，20分）设函数 \(f(x)\) 在区间 \([a,b]\) 上可积，且对 \([a,b]\) 上的任一连续函数 \(g(x)\)，有 \(\displaystyle\int_a^b f(x)g(x)\,dx=0\)。证明：\(f(x)\) 在连续点的取值为0。
+
+\item[第 7 题] （15 分）（三、证明与分析题第1题，15分）设 \(f(x,y)\) 在 \(D=\{(x,y)\mid x^2+y^2\le1\}\) 上非负连续，且 \(|f(x,y)|\le1\)，证明：\[\left(\iint_D f(x,y)\cos(x+y)\,dxdy\right)^2+\left(\iint_D f(x,y)\sin(x+y)\,dxdy\right)^2\le\pi^2.\]
+
+\item[第 8 题] （15 分）（三、证明与分析题第2题，15分）设函数 \(f(x)\) 在闭区间 \([0,1]\) 上连续且恒正，讨论 \(\displaystyle F(y)=\int_0^1\frac{yf(x)}{x^2+y^2}\,dx\) 在 \(y\ne0\) 上的连续性，并判断能否连续延拓到 \(y=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to0\) 时，\(\sqrt{1+x^2}=1+\frac{x^2}{2}+O(x^4)\)，\(e^{x^2}=1+x^2+O(x^4)\)，故分子为 \(-\frac{x^3}{2}+O(x^5)\)。又 \(\arcsin x-\sin x=\frac{x^3}{3}+O(x^5)\)，所以极限为 \(-\frac32\)。
+
+\item[第 2 题] 改用极坐标，区域为 \(1\le r\le\sqrt3\)、\(0\le\theta\le2\pi\)。因此 \[\iint_A e^{-x^2-y^2}\,dxdy=2\pi\int_1^{\sqrt3}e^{-r^2}r\,dr=\pi(e^{-1}-e^{-3}).\]
+
+\item[第 3 题] 令 \(J(c)=\int_0^{+\infty}e^{-px}\frac{\sin(cx)}x\,dx\)。对 \(c\) 求导得 \(J'(c)=\int_0^{+\infty}e^{-px}\cos(cx)\,dx=\frac{p}{p^2+c^2}\)，且 \(J(0)=0\)，故 \(J(c)=\arctan(c/p)\)。所求积分为 \(J(b)-J(a)=\arctan\frac bp-\arctan\frac ap\)。
+
+\item[第 4 题] 任取 \(l>1\)，选取 \(q\) 使 \(1<q<l\)。由 \(\limsup\sqrt[n]{a_n}\le1<q\)，存在 \(N\)，当 \(n\ge N\) 时有 \(\sqrt[n]{a_n}\le q\)。于是 \(0\le a_n/l^n\le(q/l)^n\to0\)，结论成立。
+
+\item[第 5 题] 由 \(a_1>1\)，且当 \(a_n>1\) 时，\(1<a_{n+1}<a_n\)，可知 \(a_n\) 单调递减且下有界，故极限 \(L\) 存在。递推式取极限得 \(L=(L+1/L)/2\)，又 \(L\ge1\)，所以 \(L=1\)。此外，\[\frac{a_n}{a_{n+1}}-1=\frac{a_n^2-1}{a_n^2+1}\le\frac{a_n^2-1}{2a_n}=a_n-a_{n+1},\]其中不等式等价于 \((a_n-1)^2\ge0\)。各项非负，且 \(\sum_{n=1}^N(a_n-a_{n+1})=a_1-a_{N+1}\le1\)，故所给级数收敛。
+
+\item[第 6 题] 设 \(c\in[a,b]\) 是 \(f\) 的连续点。若 \(f(c)>0\)，由连续性可取 \(c\) 的相对邻域使其中 \(f(x)>0\)。取一个连续函数 \(g\ge0\)，支集包含在该邻域内且 \(g\) 不恒为零，则 \(\int_a^b f(x)g(x)\,dx>0\)，矛盾。若 \(f(c)<0\)，同理取这样的 \(g\)，则积分小于零，也矛盾。端点处使用区间内的单侧邻域即可。因此 \(f(c)=0\)。
+
+\item[第 7 题] 记两重积分分别为 \(A,B\)。对任意 \(\theta\)，\[A\cos\theta+B\sin\theta=\iint_D f(x,y)\cos(x+y-\theta)\,dxdy\le\iint_D f(x,y)\,dxdy\le\operatorname{area}(D)=\pi,\]这里用到 \(0\le f\le1\)。而 \(\sqrt{A^2+B^2}=\max_{\theta}(A\cos\theta+B\sin\theta)\)，故 \(\sqrt{A^2+B^2}\le\pi\)，平方即得结论。
+
+\item[第 8 题] 对每个 \(y\ne0\)，被积函数关于 \((x,y)\) 连续，且在 \(y\) 的任一非零邻域内分母有正下界，故积分关于 \(y\) 连续。令 \(s>0\)，换元 \(x=st\) 得 \[F(s)=\int_0^{1/s}\frac{f(st)}{1+t^2}\,dt,\qquad F(-s)=-\int_0^{1/s}\frac{f(st)}{1+t^2}\,dt.\]由支配收敛定理（以 \(\|f\|_\infty/(1+t^2)\) 为控制函数），\(\lim_{y\to0^+}F(y)=\frac{\pi}{2}f(0)\)，\(\lim_{y\to0^-}F(y)=-\frac{\pi}{2}f(0)\)。由于 \(f(0)>0\)，两侧极限不同。故 \(F\) 在 \(y\ne0\) 上连续，且不能连续延拓到 \(y=0\)。
+\end{description}
+\end{document}

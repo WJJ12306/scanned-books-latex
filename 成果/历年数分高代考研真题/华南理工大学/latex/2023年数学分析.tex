@@ -1,0 +1,83 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南理工大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 求极限 \(\displaystyle \lim_{x\to+\infty}\left(\sqrt[m]{x^m+x^{m-1}}-\sqrt[m]{x^m-x^{m-1}}\right)\)。
+
+\item[第 2 题] 解答如下问题：
+
+（1）已知 \(\displaystyle \lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=a\)（有限数），证明：\(\displaystyle \lim_{n\to\infty}\frac{a_n}{n}=0\)。
+
+（2）利用柯西收敛准则证明数列 \(\displaystyle a_n=1+\frac1{2^k}+\frac1{3^k}+\cdots+\frac1{n^k}\)（\(0<k\le 1\)）发散。
+
+\item[第 3 题] 函数 \(f(x)\) 在 \((a,+\infty)\) 上可导，且 \(\displaystyle \lim_{x\to a^+}f(x)=\lim_{x\to+\infty}f(x)\)，证明：在 \((a,+\infty)\) 至少存在一点 \(c\)，使得 \(f'(c)=0\)。
+
+\item[第 4 题] 求曲面积分 \(\displaystyle \iint_{\Sigma}(x+y+z)\,dS\)，其中 \(\Sigma\) 为上半球面 \(x^2+y^2+z^2=1\)（\(z\ge0\)）。
+
+\item[第 5 题] 记球面 \(\Omega:x^2+y^2+z^2=1\)，函数 \(f(x,y,z)=x+y+z\)。
+
+（1）求 \(f(x,y,z)\) 在球面 \(\Omega\) 上点 \(P_0(x_0,y_0,z_0)\) 处沿球面在该点的外法线方向的方向导数；
+（2）\(f(x,y,z)\) 在球面哪一点的外法线方向的方向导数最大？最大值是多少？
+
+\item[第 6 题] 求极限 \(\displaystyle \lim_{n\to\infty}\int_0^1\frac{x^n}{1+\sqrt{x}}\,dx\)。
+
+\item[第 7 题] \(f(x,y)\) 在开域 \(\Omega\) 上分别对变量 \(x,y\) 是连续的，并且每当固定 \(x\) 时，\(f(x,y)\) 对 \(y\) 单调下降。证明：\(f(x,y)\) 在开域 \(\Omega\) 上连续。
+
+\item[第 8 题] 设 \(F(x)\) 在 \([0,1]\) 上有定义且有界，并且 \(F(0)=0\)。\(a,b\) 是大于 1 的常数，对 \(0<x<1/a\)，有 \(F(ax)=bF(x)\)。证明：\(F(x)\) 在 \(x=0\) 处右连续。
+
+\item[第 9 题] 证明 \(\displaystyle g(s)=\int_0^{+\infty}x^{s-1}e^{-2x}\,dx\) 对 \(s\in(0,+\infty)\) 可微。
+
+\item[第 10 题] 已知 \(\{a_n\}\) 满足 \(a_1\ge a_2\ge\cdots\ge a_n\ge0\)，证明 \(\displaystyle\sum_{k=1}^{\infty}a_k\) 收敛当且仅当 \(\displaystyle\sum_{i=0}^{\infty}2^i a_{2^i}\) 收敛。
+
+\item[第 11 题] 已知 \(\displaystyle f(x)=\sum_{n=0}^{\infty}\frac1{2^n+x}\)。证明：
+（1）\(f(x)\) 在 \([0,+\infty)\) 上可导，并一致连续；
+
+（2）反常积分 \(\displaystyle\int_0^{+\infty}f(x)\,dx\) 发散。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 将两项提出 x，原式为 \(x[(1+1/x)^{1/m}-(1-1/x)^{1/m}]\)。当 \(x\to+\infty\) 时，\((1+t)^{1/m}=1+t/m+o(t)\)，故括号为 \(2/(mx)+o(1/x)\)，极限为 \(\boxed{2/m}\)。
+
+\item[第 2 题] （1）令 \(S_n=\sum_{j=1}^n a_j\)。对 \(n\ge2\)，\(\displaystyle \frac{a_n}{n}=\frac{S_n}{n}-\frac{n-1}{n}\frac{S_{n-1}}{n-1}\)。两项均趋于 a，故差趋于 0。
+
+（2）考察级数 \(\sum_{j=1}^{\infty}j^{-k}\) 的柯西准则。对任意整数 \(r\ge1\)，在区间 \(2^r\le j<2^{r+1}\) 内有 \(j^{-k}\ge 2^{-k(r+1)}\)，因此 \(\displaystyle \sum_{j=2^r}^{2^{r+1}-1}\frac1{j^k}\ge 2^r2^{-k(r+1)}=2^{-k}2^{r(1-k)}\ge 2^{-k}\)。尾部可包含任意多个这样的块，故级数尾和不可能任意小，违反柯西收敛准则，数列 \(a_n\) 发散。
+
+\item[第 3 题] 设两个极限的共同值为 L，令 \(g(x)=f(x)-L\)，则 \(g\) 在两端的极限均为 0。若 \(g\equiv0\)，则任取 \(c>a\) 都有 \(f'(c)=0\)。否则取 \(x_0>a\) 使 \(g(x_0)\ne0\)。若 \(g(x_0)>0\)，由两端极限为 0，可取 \(a<u<x_0<v\) 使 \(g(u),g(v)<g(x_0)\)。连续函数 g 在 \([u,v]\) 上取最大值，最大值不在端点，故在某个内点 c 取到；由费马定理 \(g'(c)=0\)，即 \(f'(c)=0\)。若 \(g(x_0)<0\)，同理取内点最小值，结论相同。
+
+\item[第 4 题] 由对称性，\(\iint_\Sigma x\,dS=\iint_\Sigma y\,dS=0\)。用球坐标 \(z=\cos\theta\)、\(dS=\sin\theta\,d\theta\,d\varphi\)，其中 \(0\le\theta\le\pi/2\)、\(0\le\varphi\le2\pi\)。因此积分为 \(\displaystyle \int_0^{2\pi}\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\,d\varphi=\boxed{\pi/2}\)。
+
+\item[第 5 题] 球面单位外法向量在 \(P_0\) 处为 \(\boldsymbol n=(x_0,y_0,z_0)\)。函数的梯度为 \(\nabla f=(1,1,1)\)，故（1）外法线方向导数为 \(\nabla f(P_0)\cdot\boldsymbol n=\boxed{x_0+y_0+z_0}\)。
+
+（2）由柯西不等式，\(x_0+y_0+z_0\le\sqrt3\sqrt{x_0^2+y_0^2+z_0^2}=\sqrt3\)。等号当且仅当 \((x_0,y_0,z_0)=(1/\sqrt3,1/\sqrt3,1/\sqrt3)\)，最大值为 \(\boxed{\sqrt3}\)。
+
+\item[第 6 题] 被积函数非负，且 \(\displaystyle 0\le\int_0^1\frac{x^n}{1+\sqrt{x}}\,dx\le\int_0^1x^n\,dx=\frac1{n+1}\)。由夹逼定理，极限为 \(\boxed{0}\)。
+
+\item[第 7 题] 任取 \((x_0,y_0)\in\Omega\)。因 \(\Omega\) 开，可取该点附近的矩形包含于 \(\Omega\)。任取充分小的 \(\delta>0\)，当 \((x,y)\) 在此矩形内且 \(y_0-\delta<y<y_0+\delta\) 时，由对 y 单调下降，\(f(x,y_0+\delta)\le f(x,y)\le f(x,y_0-\delta)\)。固定 \(y_0\pm\delta\) 时，f 对 x 连续，故当 \((x,y)\to(x_0,y_0)\)，两侧界分别趋于 \(f(x_0,y_0+\delta)\) 和 \(f(x_0,y_0-\delta)\)。再令 \(\delta\to0^+\)，由固定 \(x_0\) 时 f 对 y 连续，两侧均趋于 \(f(x_0,y_0)\)。夹逼即得 \(f(x,y)\to f(x_0,y_0)\)，所以 f 在该点连续。点任意，结论成立。
+
+\item[第 8 题] 取 \(M>0\) 使 \(|F(x)|\le M\)。对 \(0<x<1/a\)，取整数 \(n\ge0\) 使 \(1/a\le a^n x<1\)。对前 \(n\) 步逐次使用函数关系，得 \(F(a^n x)=b^n F(x)\)，故 \(|F(x)|\le M b^{-n}\)。当 \(x\to0^+\) 时，\(n\to\infty\)，于是 \(F(x)\to0=F(0)\)。
+
+\item[第 9 题] 任取参数紧区间 \([c,d]\subset(0,+\infty)\)。被积函数关于 \(s\) 的导数为 \(x^{s-1}(\ln x)e^{-2x}\)。其绝对值在 \(0<x\le1\) 时不超过 \(x^{c-1}|\ln x|\)，在 \(x\ge1\) 时不超过 \(x^{d-1}\ln x\,e^{-2x}\)，两者在相应区间均可积。被积函数本身也分别由 \(x^{c-1}\) 和 \(x^{d-1}e^{-2x}\) 控制。故可对参数积分求导，且
+\[
+g'(s)=\int_0^\infty x^{s-1}(\ln x)e^{-2x}\,dx.
+\]
+
+\item[第 10 题] 对每个 \(i\ge0\)，由 \(a_n\) 非负且单调不增，在块 \(2^i\le k<2^{i+1}\) 上有 \(\displaystyle 2^i a_{2^{i+1}}\le\sum_{k=2^i}^{2^{i+1}-1}a_k\le2^i a_{2^i}\)。令 \(C_i=2^i a_{2^i}\)，则左端为 \(C_{i+1}/2\)，右端为 \(C_i\)。对 i 求和可知，原级数的块和收敛当且仅当 \(\sum_i C_i\) 收敛（两者至多相差常数因子及有限项）。故所证等价成立。
+
+\item[第 11 题] （1）函数项级数在 \([0,+\infty)\) 上一致收敛，因为 \(0<1/(2^n+x)\le1/2^n\)，而 \(\sum_{n=0}^{\infty}2^{-n}\) 收敛。各项导数为 \(-1/(2^n+x)^2\)，且其绝对值不超过 \(1/4^n\)，故导数级数也一致收敛。逐项求导定理给出 \(\displaystyle f'(x)=-\sum_{n=0}^{\infty}\frac1{(2^n+x)^2}\)（在端点 0 取右导数）。此外 \(\displaystyle |f'(x)|\le\sum_{n=0}^{\infty}4^{-n}=4/3\)，由中值定理 f 在 \([0,+\infty)\) 上为 Lipschitz 函数，因而一致连续。
+
+（2）所有项非负，且 \(\displaystyle f(x)\ge\frac1{1+x}\)（取 n=0 项），所以 \(\displaystyle\int_0^{+\infty}f(x)\,dx\ge\int_0^{+\infty}\frac{dx}{1+x}=+\infty\)。
+\end{description}
+\end{document}

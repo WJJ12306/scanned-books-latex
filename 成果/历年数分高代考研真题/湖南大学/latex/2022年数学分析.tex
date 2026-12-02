@@ -1,0 +1,70 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （16 分）（16分）设 \(\lim_{n\to\infty}x_n=a\)，\(\lim_{n\to\infty}y_n=b\)，证明：\(\displaystyle\lim_{n\to\infty}\frac{x_1y_n+x_2y_{n-1}+\cdots+x_ny_1}{n}=ab\)。
+
+\item[第 2 题] （16 分）（16分）证明：\(\displaystyle\lim_{x\to1^-}\left(\sqrt{\frac{1}{1-x}+1}-\sqrt{\frac{1}{1-x}-1}\right)=0\)。
+
+\item[第 3 题] （16 分）（16分）证明：在实数轴 \(\mathbb R\) 上满足方程 \(f(x+y)=f(x)f(y)\) 的唯一不恒等于零的连续函数是 \(f(x)=a^x\)（\(a>0\) 为常数）。
+
+\item[第 4 题] （16 分）（16分）设函数 \(f(x)\) 在 \((0,1)\) 上有定义，且函数 \(e^x f(x)\) 与 \(e^{-f(x)}\) 在 \((0,1)\) 上单调不减，证明：函数 \(f(x)\) 在 \((0,1)\) 上连续。
+
+\item[第 5 题] （16 分）（16分）已知函数 \(f(x)\) 在区间 \([0,1]\) 内具有二阶连续导数，且满足 \(f(0)=f(1)\)，\(|f''(x)|\le M\)，证明：对任意 \(x\in[0,1]\)，都有 \(|f'(x)|\le \frac{M}{2}\)。
+
+\item[第 6 题] （16 分）（16分）证明：对于任何正实数 \(a,b,c\)，都有不等式成立：\(\displaystyle a^2b^2c\le16\left(\frac{a+b+c}{5}\right)^5\)。
+
+\item[第 7 题] （20 分）（20分）设 \(\{f_n(x)\}\) 是定义在 \([a,b]\) 上的无穷次可微的函数列，且逐点收敛，并且存在 \(M>0\)，使得对任意正整数 \(n\) 及 \(x\in[a,b]\)，有 \(|f_n'(x)|\le M\)。
+
+（1）证明：\(\{f_n(x)\}\) 在 \([a,b]\) 上一致收敛；
+
+（2）设 \(f(x)=\lim_{n\to\infty}f_n(x)\)，问：\(f(x)\) 是否一定在 \([a,b]\) 上处处可导？如果是请给出证明，如果不是请给出反例。
+
+\item[第 8 题] （18 分）（18分）设函数 \(f(x,y)\) 在点 \((x_0,y_0)\) 的邻域上二次连续可微，且 \(f_x(x_0,y_0)=0\)，\(f_{xx}(x_0,y_0)>0\)。证明：
+
+1. 存在 \(y_0\) 的 \(\delta\) 邻域 \(U(y_0;\delta)\)，使得对任何 \(y\in U(y_0;\delta)\) 能求得 \(f(x,y)\) 关于 \(x\) 的一个极小值 \(g(y)\)；
+
+2. \(g_y(y_0)=f_y(x_0,y_0)\)。
+
+\item[第 9 题] （16 分）（16分）计算曲面积分：\(\displaystyle J=\iint_S y(x-z)\,dy\,dz+x^2\,dz\,dx+(y^2+xz)\,dx\,dy\)。其中 \(S\) 为曲面 \(z=5-x^2-y^2\) 在 \(z\ge1\) 的部分，方向取外侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(j=n+1-k\)，则分子中的第 \(k\) 项为 \(x_k y_j\)。由于两列收敛，\((x_n)\)、\((y_n)\) 有界。任取 \(\varepsilon>0\)，取 \(N\) 使得当 \(k>N\) 时，\(|x_k-a|<\varepsilon\)、\(|y_k-b|<\varepsilon\)。对满足 \(k>N\) 且 \(j>N\) 的项，\(|x_k y_j-ab|\le \varepsilon\sup_n|y_n|+|a|\varepsilon\)。其余项至多 \(2N\) 项，且 \(|x_k y_j-ab|\) 有统一上界。因此，将平均值与 \(ab\) 之差按这些项拆分，先令 \(n\to\infty\)，边缘项的贡献趋于零；再令 \(\varepsilon\to0\)，得所求极限为 \(ab\)。
+
+\item[第 2 题] 令 \(t=\frac{1}{1-x}\)，则 \(x\to1^-\) 时 \(t\to+\infty\)。有 \(\displaystyle\sqrt{t+1}-\sqrt{t-1}=\frac{2}{\sqrt{t+1}+\sqrt{t-1}}\to0\)，故原极限为 \(0\)。
+
+\item[第 3 题] 令 \(x=y=0\)，得 \(f(0)=f(0)^2\)。若 \(f(0)=0\)，则由 \(f(x)=f(x)f(0)\) 得 \(f\equiv0\)。因此对非零解，\(f(0)=1\)。又 \(f(x)f(-x)=f(0)=1\)，故 \(f\) 处处非零；并且 \(f(x)=f(x/2)^2>0\)。令 \(h(x)=\ln f(x)\)，则 \(h\) 连续且满足 \(h(x+y)=h(x)+h(y)\)。连续的加法函数必为 \(h(x)=cx\)，其中 \(c=h(1)\)。所以 \(f(x)=e^{cx}=a^x\)，取 \(a=e^c>0\)。反之，每个这样的函数都连续且满足方程。
+
+\item[第 4 题] 因 \(e^{-f(x)}\) 单调不减，\(f\) 单调不增。对 \(x<y\)，由 \(e^x f(x)\) 单调不减可得
+\[
+e^{x-y}f(x)\le f(y)\le f(x).
+\]
+固定 \(x\)，令 \(y\downarrow x\)，得 \(f(y)\to f(x)\)。同理，当 \(y<x\) 时有 \(f(x)\le f(y)\le e^{x-y}f(x)\)，令 \(y\uparrow x\)，也得 \(f(y)\to f(x)\)。故 \(f\) 在 \((0,1)\) 上连续。
+
+\item[第 5 题] 由牛顿—莱布尼茨公式，\(\int_0^1 f'(t)\,dt=f(1)-f(0)=0\)。故对任意 \(x\in[0,1]\)，\(\displaystyle f'(x)=\int_0^1(f'(x)-f'(t))\,dt\)。由中值定理及 \(|f''|\le M\)，有 \(|f'(x)-f'(t)|\le M|x-t|\)，从而 \(\displaystyle |f'(x)|\le M\int_0^1|x-t|\,dt=\frac{M}{2}\bigl(x^2+(1-x)^2\bigr)\le\frac{M}{2}\)。
+
+\item[第 6 题] 对正数 \(\frac a2,\frac b2,c\) 使用权重分别为 \(\frac25,\frac25,\frac15\) 的加权算术—几何平均不等式：\(\displaystyle\frac25\frac a2+\frac25\frac b2+\frac15c\ge\left[\left(\frac a2\right)^2\left(\frac b2\right)^2c\right]^{1/5}=\left(\frac{a^2b^2c}{16}\right)^{1/5}\)。左边为 \((a+b+c)/5\)，两边取五次方即得所证。等号在 \(a=b=2c\) 时成立。
+
+\item[第 7 题] （1）由中值定理，每个 \(f_n\) 都满足 \(|f_n(x)-f_n(y)|\le M|x-y|\)。任取 \(\varepsilon>0\)，取有限个点构成 \([a,b]\) 的 \(\delta\)-网，其中 \(\delta=\varepsilon/(4M)\)。在这有限个网点上，由逐点收敛可取同一个 \(N\)，使得 \(n,m\ge N\) 时各网点处 \(|f_n-f_m|<\varepsilon/2\)。对任意 \(x\in[a,b]\)，取距其小于 \(\delta\) 的网点 \(x_i\)，则 \(|f_n(x)-f_m(x)|\le 2M\delta+|f_n(x_i)-f_m(x_i)|<\varepsilon\)。故函数列一致收敛。
+
+（2）不一定可导。若 \(a<b\)，令 \(c=(a+b)/2\)，取 \(f_n(x)=\sqrt{(x-c)^2+1/n}\)。每个 \(f_n\) 在 \([a,b]\) 上无穷次可微，且 \(\displaystyle |f_n'(x)|=\frac{|x-c|}{\sqrt{(x-c)^2+1/n}}\le1\)。其逐点极限为 \(f(x)=|x-c|\)，在内点 \(c\) 不可导。
+
+\item[第 8 题] 令 \(F(x,y)=f_x(x,y)\)。有 \(F(x_0,y_0)=0\)，且 \(F_x(x_0,y_0)=f_{xx}(x_0,y_0)>0\)。由隐函数定理，存在 \(y_0\) 的邻域及可微函数 \(x=\varphi(y)\)，满足 \(\varphi(y_0)=x_0\)、\(f_x(\varphi(y),y)=0\)。由 \(f_{xx}\) 的连续性，缩小邻域后，相关点处 \(f_{xx}>0\)，故 \(x=\varphi(y)\) 是 \(f(\cdot,y)\) 的严格局部极小点，令 \(g(y)=f(\varphi(y),y)\)。链式法则给出 \(g'(y)=f_x(\varphi(y),y)\varphi'(y)+f_y(\varphi(y),y)=f_y(\varphi(y),y)\)，所以 \(g_y(y_0)=f_y(x_0,y_0)\)。
+
+\item[第 9 题] 曲面投影区域为圆盘 \(D:\ x^2+y^2\le4\)。参数化为 \((x,y,5-x^2-y^2)\)，取外侧的向上法向量面积元为 \((2x,2y,1)\,dx\,dy\)。将 \(P=y(x-z)\)、\(Q=x^2\)、\(R=y^2+xz\) 代入，得 \(\displaystyle J=\iint_D\bigl[2xy(x-z)+2yx^2+y^2+xz\bigr]dx\,dy\)，其中 \(z=5-x^2-y^2\)。除 \(y^2\) 外，其余各项关于圆盘的积分均因奇对称而为零。因此 \(\displaystyle J=\iint_D y^2\,dx\,dy=\frac{\pi\cdot 2^4}{4}=4\pi\)。
+\end{description}
+\end{document}

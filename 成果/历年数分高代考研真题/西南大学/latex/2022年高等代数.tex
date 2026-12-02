@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（20分）解答下列问题：（1）求多项式 \(f(x)=x^3-2\) 与 \(g(x)=x^5+4x^3-4x-4\) 的首一最大公因式；（2）给出多项式 \(h(x)=x^{2022}-2\) 在实数域上的标准分解式。
+
+\item[第 2 题] （20 分）（20分）计算 \(n\) 阶行列式 \(D_n\)：其对角线元素为 \(a\)，主对角线上方元素均为 \(a+b\)，主对角线下方元素均为 \(a-b\)，即 \[D_n=\det\begin{pmatrix}a&a+b&\cdots&a+b\\a-b&a&\cdots&a+b\\\vdots&\vdots&\ddots&\vdots\\a-b&a-b&\cdots&a\end{pmatrix}.\]
+
+\item[第 3 题] （20 分）（20分）设 \(A\) 为 \(n\) 阶方阵，\(E\) 为 \(n\) 阶单位矩阵，矩阵 \(X\) 满足 \(AX=A+X\)。（1）证明 \(A-E\) 可逆；（2）求 \(A-E\) 的逆矩阵及 \(X\)；（3）\(AX=XA\) 是否成立？
+
+\item[第 4 题] （20 分）（20分）设 \(A\) 为3阶实对称矩阵，且满足 \(A^2-5A=6E\)，写出所有可能的与 \(A\) 相似的对角矩阵。
+
+\item[第 5 题] （15 分）（15分）记 \[S=\left\{\begin{pmatrix}1&a&b\\0&1&c\\0&0&1\end{pmatrix}\mid a,b,c\in\mathbb R\right\},\] 且 \(Z(S)=\{A\in S\mid \forall B\in S,\ AB=BA\}\)，证明：\[T=\{A^{-1}B^{-1}AB\mid A,B\in S\}=Z(S).\]
+
+\item[第 6 题] （15 分）（15分）设 \(A,B\) 均为 \(n\) 列矩阵，证明：\(n\) 元齐次线性方程组 \(AX=0\) 与 \(BX=0\) 同解，当且仅当 \(A,B\) 的行向量组等价。
+
+\item[第 7 题] （15 分）（15分）设 \(A=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix}\)，\(E\) 为3阶单位矩阵，\(n\ge3\)。（1）证明：\(A^n=A^{n-2}+A^2-E\)；（2）求 \(A^{100}\)。
+
+\item[第 8 题] （15 分）（15分）设 \(\alpha_1,\alpha_2,\ldots,\alpha_s\) 与 \(\beta_1,\beta_2,\ldots,\beta_t\) 是线性空间 \(P^n\) 中的两个线性无关的列向量组，它们生成的子空间分别为 \(V_1,V_2\)。证明：\(V_1\cap V_2\) 的维数等于齐次线性方程组 \[x_1\alpha_1+x_2\alpha_2+\cdots+x_s\alpha_s+y_1\beta_1+y_2\beta_2+\cdots+y_t\beta_t=0\] 的解空间的维数。
+
+\item[第 9 题] （10 分）（10分）在 \(n\) 维欧几里得空间中，设 \(\alpha_1,\alpha_2,\ldots,\alpha_m\) 中任意两个不同的向量之间的夹角都是钝角，证明：\(m\le n+1\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）有 \(g-x^2f=4x^3+2x^2-4x-4\)，再减去 \(4f\) 得 \(2q(x)\)，其中 \(q(x)=x^2-2x+2\)。又 \(f=(x+2)q+2(x-3)\)，且 \(q(3)=5\)，故 \(\gcd(f,g)=1\)。（2）令 \(r=\sqrt[2022]{2}\)。实数域上的标准分解为 \[x^{2022}-2=(x-r)(x+r)\prod_{k=1}^{1010}\left(x^2-2r\cos\frac{2\pi k}{2022}\,x+r^2\right).\]各二次因子的判别式为负，故均为实数域上的不可约因子。
+
+\item[第 2 题] 将每个原第 \(i\) 行减去原第 \(i+1\) 行（\(i=1,\ldots,n-1\)），保留最后一行；此行变换的行列式为1。前 \(n-1\) 行变为 \(b(e_i^{\mathsf T}+e_{i+1}^{\mathsf T})\)，提出因子 \(b^{n-1}\)。剩余行列式前 \(n-1\) 行为 \(e_i^{\mathsf T}+e_{i+1}^{\mathsf T}\)，最后一行为 \((a-b,\ldots,a-b,a)\)。删去前 \(n-1\) 行的任一列所得子式均为1，故按最后一行展开，剩余行列式为 \(\sum_{j=1}^n(-1)^{n+j}r_j\)，其中 \(r_j=a-b\ (j<n), r_n=a\)。当 \(n\) 为偶数时该和为 \(b\)；当 \(n\) 为奇数时该和为 \(a\)。因此 \[D_n=\begin{cases}b^n,&n\text{为偶数},\\ab^{n-1},&n\text{为奇数}.\end{cases}\]
+
+\item[第 3 题] 由 \(AX=A+X\) 得 \((A-E)X=A\)，于是 \[(A-E)(X-E)=A-(A-E)=E.\]方阵有右逆即可逆，所以 \((A-E)^{-1}=X-E\)，并且 \[X=(A-E)^{-1}A=E+(A-E)^{-1}.\]由于 \(A=(A-E)+E\)，矩阵 \((A-E)^{-1}\) 与 \(A\) 可交换，故 \(X\) 与 \(A\) 可交换。因此第（3）问成立。
+
+\item[第 4 题] 实对称矩阵可正交对角化，且其特征值 \(\lambda\) 满足 \(\lambda^2-5\lambda-6=(\lambda-6)(\lambda+1)=0\)，故只能为 \(6\) 或 \(-1\)。因此所有可能的对角矩阵为 \(\operatorname{diag}(d_1,d_2,d_3)\)，其中每个 \(d_i\in\{6,-1\}\)；这些情形均可由相应的对角矩阵本身实现。
+
+\item[第 5 题] 记 \(U(a,b,c)=\begin{pmatrix}1&a&b\\0&1&c\\0&0&1\end{pmatrix}\)。有 \(U(a,b,c)U(a',b',c')=U(a+a',b+b'+ac',c+c')\)。由此，两个这样的矩阵交换当且仅当 \(ac'-a'c=0\)；要与所有 \(U(a',b',c')\) 交换，必须且只须 \(a=c=0\)。所以 \(Z(S)=\{U(0,b,0):b\in\mathbb R\}\)。另一方面，乘法公式给出 \[U(a,b,c)^{-1}U(a',b',c')^{-1}U(a,b,c)U(a',b',c')=U(0,ac'-a'c,0).\]故 \(T\subseteq Z(S)\)。任取 \(t\in\mathbb R\)，取 \(A=U(1,0,0)\)、\(B=U(0,0,t)\)，则 \(A^{-1}B^{-1}AB=U(0,t,0)\)，故 \(Z(S)\subseteq T\)，从而两者相等。
+
+\item[第 6 题] 记 \(N(A)=\ker A\)，记 \(R(A)\) 为 \(A\) 的行向量所张成的空间。对向量组 \(W\)，记其零化子为 \(W^\circ=\{x:r x=0\text{ 对所有 }r\in W\}\)。由定义 \(N(A)=R(A)^\circ\)。又由秩-零度定理，\(\dim R(A)=\operatorname{rank}A=n-\dim N(A)\)，故 \(R(A)=N(A)^\circ\)。因此若两个方程组同解，则 \(R(A)=N(A)^\circ=N(B)^\circ=R(B)\)，即两行向量组等价；反过来，若两行向量组等价，则其零化子相同，两个方程组同解。
+
+\item[第 7 题] 直接计算得 \(A^2=\begin{pmatrix}1&0&0\\1&1&0\\1&0&1\end{pmatrix}\)，且 \(A^3=A^2+A-E\)。对 \(k\ge3\)，将后一等式乘以 \(A^{k-3}\)，得 \(A^k-A^{k-2}=A^{k-1}-A^{k-3}\)。因此 \(A^k-A^{k-2}\) 对 \(k\ge2\) 为常量，等于 \(A^2-E\)，从而得证第（1）问。逐次对偶数次幂使用该关系，\(A^{100}=A^2+49(A^2-E)=50A^2-49E\)，故 \[A^{100}=\begin{pmatrix}1&0&0\\50&1&0\\50&0&1\end{pmatrix}.\]
+
+\item[第 8 题] 设该方程组的解空间为 \(K\)。定义线性映射 \(\phi:K\to V_1\cap V_2\)，\(\phi(x_1,\ldots,x_s,y_1,\ldots,y_t)=\sum_{i=1}^s x_i\alpha_i\)。由方程，\(\phi(x,y)=-\sum_{j=1}^t y_j\beta_j\)，故其值属于交空间。若 \(\phi(x,y)=0\)，由 \(\alpha_i\) 线性无关得所有 \(x_i=0\)，再由方程及 \(\beta_j\) 线性无关得所有 \(y_j=0\)，故映射单射。任取 \(u\in V_1\cap V_2\)，写成 \(u=\sum_i x_i\alpha_i=\sum_j z_j\beta_j\)，则 \((x_1,\ldots,x_s,-z_1,\ldots,-z_t)\in K\)，且映到 \(u\)，故映射满射。于是两空间同构，维数相等。
+
+\item[第 9 题] 令 \(G=(\langle\alpha_i,\alpha_j\rangle)_{i,j=1}^m\) 为 Gram 矩阵。它半正定，且当 \(i\ne j\) 时 \(G_{ij}<0\)。若 \(c\in\ker G\) 非零，则 \(c^{\mathsf T}Gc=0\)。令 \(|c|=(|c_1|,\ldots,|c_m|)^{\mathsf T}\)，由非对角元为负，\[|c|^{\mathsf T}G|c|=c^{\mathsf T}Gc+2\sum_{i<j}G_{ij}(|c_ic_j|-c_ic_j)\le0.\]半正定性又给出该式非负，故等号成立；若 \(c\) 有两个异号的非零坐标，和式将严格小于零，矛盾。因此 \(\ker G\) 中每个非零向量的非零坐标都同号。因此线性泛函 \(c\mapsto\sum_{i=1}^m c_i\) 在 \(\ker G\) 中的核为零。因此 \(\dim\ker G\le1\)，从而 \(\operatorname{rank}G\ge m-1\)。Gram 矩阵的秩等于这些向量张成空间的维数，至多为 \(n\)，故 \(m-1\le n\)，即 \(m\le n+1\)。
+\end{description}
+\end{document}

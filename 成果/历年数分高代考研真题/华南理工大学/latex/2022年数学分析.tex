@@ -1,0 +1,71 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南理工大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{x^{2n}}{2n}\) 的逐项求导后的级数的收敛域，并求 \(\displaystyle\sum_{n=1}^{\infty}\frac{x^{2n}}{2n}\) 的和。
+
+\item[第 2 题] 二、求 \(y=\cos x\)（\(0\le x\le\frac{\pi}{2}\)）绕 \(x\) 轴、\(y\) 轴旋转所围成的立体的体积。
+
+\item[第 3 题] 三、求 \(\displaystyle\int_{AB}(e^x\sin y-2y)\,dx+(e^x\cos y-2)\,dy\)。其中 \(AB\) 为由 \((a,0)\) 到 \((0,0)\) 经过圆 \(x^2+y^2=ax\) 上半部分的路径。
+
+\item[第 4 题] 四、将 \(f(x)=x\) 在 \([-\pi,\pi]\) 上展开为傅里叶级数并求和函数，求 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{2n-1}\)。
+
+\item[第 5 题] 五、求 \(x^2+y^2+2z=16\) 将 \(x^2+y^2+z^2-8z\le0\) 所切成两部分的体积。
+
+\item[第 6 题] 六、已知 \(\begin{cases}x=u+v,\\y=u^2+v^2,\\z=u^3+v^3,\end{cases}\) 确定了隐函数 \(z(x,y)\)，求全微分 \(dz\)。
+
+\item[第 7 题] 七、利用 \(x^2y^3z\) 在 \(x+y+z=k\)（\(x,y,z>0,\ k>0\)）下的极值证明：\(\displaystyle x^2y^3z\le\frac{(x+y+z)^6}{432}\)。
+
+\item[第 8 题] 八、已知 \(\displaystyle f(x)=\lim_{n\to\infty}\frac{\ln(e^x+x^n)}{n}\)（\(x>0\)）。1. 求 \(f(x)\) 的解析式；2. 判断 \(f(x)\) 在其定义域内是否连续。
+
+\item[第 9 题] 九、已知函数 \(f(x)\) 定义在 \(\mathbb R\) 上，且 \(f(x_1+x_2)=f(x_1)f(x_2)\)。若 \(f'(0)=1\)，证明：\(f'(x)=f(x)\)。
+
+\item[第 10 题] 十、已知 \(f(x)\) 在 \((a,+\infty)\) 上可导，若 \(\displaystyle\lim_{x\to+\infty}f(x)\)、\(\displaystyle\lim_{x\to+\infty}f'(x)\) 都存在，求 \(\displaystyle\lim_{x\to+\infty}f'(x)\)。
+
+\item[第 11 题] 十一、已知函数 \(f(x)\) 在 \([a,+\infty)\) 上连续，且无穷积分 \(\displaystyle\int_a^{+\infty}f(x)\,dx\) 收敛，证明：存在 \(\{x_n\}\subset[a,+\infty)\) 满足 \(\displaystyle\lim_{n\to\infty}x_n=+\infty\)，且 \(\displaystyle\lim_{n\to\infty}f(x_n)=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 逐项求导得 \(\displaystyle\sum_{n=1}^{\infty}x^{2n-1}\)。该几何级数在且仅在 \(|x|<1\) 时收敛，故收敛域为 \((-1,1)\)。在此域内，令 \(t=x^2\)，由 \(\displaystyle\sum_{n=1}^{\infty}\frac{t^n}{n}=-\ln(1-t)\)，得原级数的和为 \(\displaystyle-\frac12\ln(1-x^2)\)。
+
+\item[第 2 题] 将曲线与坐标轴围成的区域分别绕两轴旋转。绕 \(x\) 轴：\(\displaystyle V_x=\pi\int_0^{\pi/2}\cos^2x\,dx=\frac{\pi^2}{4}\)。绕 \(y\) 轴用柱壳法：\(\displaystyle V_y=2\pi\int_0^{\pi/2}x\cos x\,dx=2\pi\left(\frac{\pi}{2}-1\right)=\pi^2-2\pi\)。
+
+\item[第 3 题] 有 \(e^x\sin y\,dx+e^x\cos y\,dy=d(e^x\sin y)\)，而端点处 \(y=0\)，故该部分积分为零；又 \(\int_{AB}dy=0\)，所以原积分为 \(-2\int_{AB}y\,dx\)。圆的半径为 \(|a|/2\)。按从 \((a,0)\) 到 \((0,0)\) 的方向沿上半圆计算，\(\int_{AB}y\,dx=-\frac{\pi a|a|}{8}\)，故积分为 \(\displaystyle\frac{\pi a|a|}{4}\)。当 \(a=0\) 时路径退化，积分为零；若取通常的 \(a>0\)，结果为 \(\pi a^2/4\)。
+
+\item[第 4 题] 函数为奇函数，傅里叶系数给出 \(\displaystyle x=2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin nx\)，\(-\pi<x<\pi\)。其和函数作 \(2\pi\) 周期延拓：在 \((2k-1)\pi<x<(2k+1)\pi\) 时为 \(x-2k\pi\)，在跳跃点 \(x=(2k+1)\pi\) 处为左右极限的平均值 \(0\)。令 \(x=\pi/2\)，得 \(\displaystyle\sum_{k=0}^{\infty}\frac{(-1)^k}{2k+1}=\frac{\pi}{4}\)，故题求和为 \(\displaystyle-\frac{\pi}{4}\)。
+
+\item[第 5 题] 令 \(r^2=x^2+y^2\)。球体为 \(r^2+(z-4)^2\le16\)，其上下边界为 \(z_\pm=4\pm\sqrt{16-r^2}\)；抛物面为 \(z=8-r^2/2\)。两曲面在 \(r=0,z=8\) 及 \(r=\sqrt{12},z=2\) 相交。抛物面以下的部分体积为
+\(\displaystyle V_-=2\pi\int_0^{\sqrt{12}}r\left(8-\frac{r^2}{2}-4+\sqrt{16-r^2}\right)dr=\frac{148\pi}{3}.\)
+球体总体积为 \(256\pi/3\)，故抛物面以上的另一部分体积为 \(\displaystyle V_+=\frac{256\pi}{3}-\frac{148\pi}{3}=36\pi\)。
+
+\item[第 6 题] 由 \(uv=((u+v)^2-(u^2+v^2))/2=(x^2-y)/2\)，得 \(z=u^3+v^3=(u+v)^3-3uv(u+v)=\frac{3xy-x^3}{2}\)。因此 \(\displaystyle dz=\frac{3(y-x^2)}{2}\,dx+\frac{3x}{2}\,dy\)。
+
+\item[第 7 题] 令 \(k=x+y+z\)。加权均值不等式给出
+\(\displaystyle k=\frac13(3x)+\frac12(2y)+\frac16(6z)\ge (3x)^{1/3}(2y)^{1/2}(6z)^{1/6}.\)
+两边取六次方即得 \(\displaystyle k^6\ge432x^2y^3z\)。等号当且仅当 \(3x=2y=6z\)，即 \(x:y:z=2:3:1\) 时成立。
+
+\item[第 8 题] 若 \(0<x<1\)，则 \(x^n\to0\)，分子趋于 \(x\)，故 \(f(x)=0\)。当 \(x=1\) 时分子为常数，故 \(f(1)=0\)。若 \(x>1\)，则
+\(\displaystyle \frac{\ln(e^x+x^n)}{n}=\ln x+\frac1n\ln\left(1+\frac{e^x}{x^n}\right)\longrightarrow\ln x.\)
+所以 \(\displaystyle f(x)=\begin{cases}0,&0<x\le1,\\\ln x,&x>1.\end{cases}\) 两段在 \(x=1\) 处均趋于零，故 \(f\) 在定义域 \((0,+\infty)\) 上连续。
+
+\item[第 9 题] 由函数方程，若 \(f\) 不恒为零，则 \(f(0)=1\)；而 \(f\) 不恒为零由 \(f'(0)=1\) 保证。对任意 \(x\)，
+\(\displaystyle f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h=f(x)\lim_{h\to0}\frac{f(h)-1}{h}=f(x)f'(0)=f(x).\)
+
+\item[第 10 题] 按两个极限均为有限实数理解，设 \(\lim_{x\to+\infty}f'(x)=L\)，且 \(f(x)\) 有有限极限。若 \(L>0\)，则充分大的 \(x\) 有 \(f'(x)>L/2\)，由中值定理可知 \(f(x)\) 至少以正斜率线性增长，与 \(f(x)\) 有有限极限矛盾；若 \(L<0\) 同理也矛盾。因此 \(\displaystyle\lim_{x\to+\infty}f'(x)=0\)。
+
+\item[第 11 题] 对每个正整数 \(n\)，存在 \(x_n\ge a+n\) 使 \(|f(x_n)|<1/n\)。否则，对某个 \(n\)，所有 \(x\ge a+n\) 都有 \(|f(x)|\ge1/n\)。由连续性及介值定理，\(f\) 在该整段上符号固定，于是尾积分不可能收敛，矛盾。因此可如此选取 \(x_n\)，并有 \(x_n\to+\infty\)、\(|f(x_n)|<1/n\)，从而 \(f(x_n)\to0\)。
+\end{description}
+\end{document}

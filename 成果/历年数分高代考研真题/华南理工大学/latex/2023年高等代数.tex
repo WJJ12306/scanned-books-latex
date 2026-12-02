@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华南理工大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（15分）设 \(f_k(x)\ (k=1,2,\ldots,n)\) 是数域 \(P\) 上的多项式。证明：\(\sum_{i=0}^{n}x^i\mid\sum_{k=1}^{n}x^{n-k}f_k(x^{n+1})\) 的充要条件为 \((x-1)\mid f_i(x)\ (i=1,2,\ldots,n)\)。
+
+\item[第 2 题] （20 分）（20分）证明：当 \(n\) 为奇数时，下列 \(n\) 阶行列式 \(D_n\ne0\)：其第 \(i\) 行第 \(j\) 列元素为 \((\min\{i+j-1,n+1\})^i\ (1\le i,j\le n)\)。
+
+\item[第 3 题] （20 分）（20分）当 \(\lambda,\mu\) 为何值时，线性方程组分别有唯一解、无解、有无穷多解？并在有无穷多解时求出其通解：\[\begin{cases}x_1+x_2+x_3+x_4=0,\\x_1+3x_2+5x_3+5x_4=2,\\-x_2+(\lambda-3)x_3-2x_4=\mu,\\3x_1+2x_2+x_3+\lambda x_4=-1.\end{cases}\]
+
+\item[第 4 题] （20 分）（20分）设 \(A\) 为 \(n\) 阶正定矩阵，\(B\) 为 \(n\) 阶可逆实矩阵，设 \(2n\) 元二次型 \[f(x_1,x_2,\ldots,x_{2n})=X'\begin{pmatrix}A&B\\B^T&O\end{pmatrix}X.\]（1）证明：\(B^TA^{-1}B\) 是正定矩阵；（2）求二次型的正、负惯性指数。
+
+\item[第 5 题] （20 分）（20分）设 \(V\) 是实数域 \(\mathbb R\) 上的 \(n\) 维线性空间，\(\mathcal A\) 是 \(V\) 上的线性变换。证明：如果 \(\mathcal A\) 的特征多项式有虚根 \(\lambda=a+bi\ (b\ne0)\)，则 \(V\) 有 2 维子空间 \(W\) 使得 \(\mathcal A(W)\subseteq W\)。
+
+\item[第 6 题] （20 分）（20分）设 \(f(x)\) 是数域 \(P\) 上的二次多项式，在数域 \(P\) 内有互异的根 \(x_1,x_2\)。\(\mathcal A\) 是数域 \(P\) 上线性空间 \(V\) 上的线性变换，\(\mathcal A\ne x_1\mathcal E\)，\(\mathcal A\ne x_2\mathcal E\)，\(\mathcal E\) 为恒等变换，且满足 \(f(\mathcal A)=\mathcal O\)。证明：（1）\(x_1,x_2\) 是 \(\mathcal A\) 的特征值；（2）\(V\) 可以分解为 \(\mathcal A\) 属于 \(x_1,x_2\) 的特征子空间 \(V_{x_1}\) 与 \(V_{x_2}\) 的直和。
+
+\item[第 7 题] （20 分）（20分）设 \(V\) 是 \(n\) 维欧氏空间，\((\alpha,\beta)\) 表示 \(V\) 上的内积，设 \(\gamma\) 是 \(V\) 中的非零向量，定义 \(V\) 上的线性变换 \[\mathcal A(\alpha)=\alpha-2\frac{(\alpha,\gamma)}{(\gamma,\gamma)}\gamma,\qquad \alpha\in V.\] 并记 \(W_0=\{\alpha\in V\mid(\alpha,\gamma)=0\}\)。（1）验证 \(W_0\) 是 \(\mathcal A\) 的不变子空间，并求 \(W_0\) 的维数；（2）若 \(W\) 是 \(\mathcal A\) 的不变子空间，证明：\(\gamma\in W\) 或 \(W\subseteq W_0\)。
+
+\item[第 8 题] （15 分）（15分）设 \(A,B\) 为两个 \(n\) 阶正交矩阵，且 \(|A|=-1,\ |B|=1\)。证明：（1）\(-1\) 为 \(A\) 的特征值；（2）\(|A+B|=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(S(x)=\sum_{i=0}^{n}x^i\)，并记 \(H(x)=\sum_{k=1}^{n}x^{n-k}f_k(x^{n+1})\)。数域特征为 0，故 \(S(x)=(x^{n+1}-1)/(x-1)\) 有 \(n\) 个互异根，即所有满足 \(\zeta^{n+1}=1\)、\(\zeta\ne1\) 的根。若 \(S\mid H\)，对每个这样的 \(\zeta\)，有 \(0=H(\zeta)=\sum_{k=1}^{n}\zeta^{n-k}f_k(1)\)。多项式 \(q(t)=\sum_{k=1}^{n}f_k(1)t^{n-k}\) 次数不超过 \(n-1\)，却有 \(n\) 个互异根，故 \(q=0\)，从而所有 \(f_k(1)=0\)，即 \((x-1)\mid f_k(x)\)。反之，若每个 \(f_k(1)=0\)，则 \(f_k(x^{n+1})\) 被 \(x^{n+1}-1=(x-1)S(x)\) 整除，故 \(S\mid H\)。
+
+\item[第 2 题] 令 \(n=2m+1\)。将整数矩阵 \((a_{ij})\) 的元素模 2 化。因正整数 \(r\) 满足 \(r^i\equiv r\pmod 2\)，故 \(a_{ij}\equiv\min\{i+j-1,n+1\}\pmod2\)。由于 \(n+1\) 为偶数，模 2 后该元素为 1 当且仅当 \(i,j\) 同奇偶且 \(i+j\le n+1\)，否则为 0。将奇数行、奇数列排在前面，偶数行、偶数列排在后面，矩阵化为两个对角块。奇数指标写作 \(i=2r-1,j=2s-1\)，对应块元素为 1 当且仅当 \(r+s\le m+2\)；反转该块的列后，元素在 \(r\le s\) 时为 1、在 \(r>s\) 时为 0，是对角元全为 1 的三角矩阵。偶数指标写作 \(i=2r,j=2s\)，对应块元素为 1 当且仅当 \(r+s\le m+1\)；反转列后同样得到对角元全为 1 的三角矩阵。因此两个块的行列式模 2 均为 1，故 \(D_n\equiv1\pmod2\)，从而 \(D_n\ne0\)。
+
+\item[第 3 题] 由第一式消去 \(x_1\)，第二式与第一式相减得 \(x_2+2x_3+2x_4=1\)。将 \(x_1=-x_2-x_3-x_4\) 代入第四式，并利用上式，得到 \((\lambda-1)x_4=0\)；将 \(x_2=1-2x_3-2x_4\) 代入第三式，得到 \((\lambda-1)x_3=\mu+1\)。因此：\(\lambda\ne1\) 时，对任意 \(\mu\) 有唯一解，\[x_3=\frac{\mu+1}{\lambda-1},\quad x_4=0,\quad x_2=1-2x_3,\quad x_1=-1+x_3.\]\(\lambda=1,\ \mu\ne-1\) 时无解。\(\lambda=1,\ \mu=-1\) 时有无穷多解；令 \(x_3=s,x_4=t\)，通解为 \[ (x_1,x_2,x_3,x_4)=(-1+s+t,\ 1-2s-2t,\ s,\ t),\qquad s,t\in\mathbb R. \]
+
+\item[第 4 题] （1）矩阵 \(B^TA^{-1}B\) 对称。对任意非零向量 \(y\)，因 \(B\) 可逆，\(By\ne0\)，且 \(A^{-1}\) 正定，所以 \(y^TB^TA^{-1}By=(By)^TA^{-1}(By)>0\)，故该矩阵正定。（2）令 \(M=\begin{pmatrix}A&B\\B^T&O\end{pmatrix}\)，作可逆合同变换，取 \(P=\begin{pmatrix}I&-A^{-1}B\\0&I\end{pmatrix}\)，则 \[P^TMP=\begin{pmatrix}A&0\\0&-B^TA^{-1}B\end{pmatrix}.\] 两个对角块分别正定、负定且阶数均为 \(n\)，由惯性定理，正惯性指数为 \(n\)，负惯性指数为 \(n\)。
+
+\item[第 5 题] 在复化空间上取对应于特征值 \(a+bi\) 的非零特征向量 \(z=u+iv\)，其中 \(u,v\in V\)。由 \(\mathcal A z=(a+bi)z\)，比较实部、虚部得 \(\mathcal A u=au-bv\)，\(\mathcal A v=bu+av\)。\(u,v\) 线性无关：若相关，则存在非零实向量 \(w\) 使 \(\mathcal A w=(a+bi)w\)，这与 \(\mathcal A w\in V\) 且 \(b\ne0\) 矛盾。因此 \(W=\operatorname{span}_{\mathbb R}\{u,v\}\) 是 2 维子空间，且 \(\mathcal A(W)\subseteq W\)。
+
+\item[第 6 题] 设 \(f(t)=c(t-x_1)(t-x_2)\)，其中 \(c\ne0\)。由 \(f(\mathcal A)=\mathcal O\)，有 \((\mathcal A-x_1\mathcal E)(\mathcal A-x_2\mathcal E)=\mathcal O\)。定义 \(P_1=(\mathcal A-x_2\mathcal E)/(x_1-x_2)\)，\(P_2=(\mathcal A-x_1\mathcal E)/(x_2-x_1)\)。则 \(P_1+P_2=\mathcal E\)，且 \((\mathcal A-x_1\mathcal E)P_1=\mathcal O\)、\((\mathcal A-x_2\mathcal E)P_2=\mathcal O\)，所以 \(\operatorname{Im}P_1\subseteq V_{x_1}\)、\(\operatorname{Im}P_2\subseteq V_{x_2}\)。由 \(P_1+P_2=\mathcal E\)，每个向量均可写成这两个特征子空间中向量之和；又因 \(x_1\ne x_2\)，两个特征子空间交为零，故 \(V=V_{x_1}\oplus V_{x_2}\)。若其中一个特征子空间为零，则 \(\mathcal A\) 等于另一个根乘恒等变换，这与题设排除的两个情形之一矛盾，故两者均非零，\(x_1,x_2\) 均为特征值。
+
+\item[第 7 题] （1）若 \(\alpha\in W_0\)，则 \(\mathcal A(\alpha)=\alpha\)，故 \(W_0\) 为不变子空间。它是非零向量 \(\gamma\) 的正交补，因此 \(\dim W_0=n-1\)。（2）若 \(W\not\subseteq W_0\)，取 \(\alpha\in W\) 使 \((\alpha,\gamma)\ne0\)。由不变性，\(\mathcal A(\alpha)\in W\)，从而 \[\alpha-\mathcal A(\alpha)=2\frac{(\alpha,\gamma)}{(\gamma,\gamma)}\gamma\in W.\] 系数非零，故 \(\gamma\in W\)。因此必有 \(\gamma\in W\) 或 \(W\subseteq W_0\)。
+
+\item[第 8 题] （1）正交矩阵的复特征值模长为 1；非实特征值成共轭对，每对乘积为 1，实特征值只能是 \(1\) 或 \(-1\)。因 \(\det A=-1\)，\(-1\) 特征值的个数（计重数）为奇数，故 \(-1\) 是 \(A\) 的特征值。（2）令 \(C=B^TA\)，则 \(C\) 为正交矩阵且 \(\det C=\det(B^T)\det A=-1\)。由（1），存在非零向量 \(x\) 使 \(Cx=-x\)。左乘 \(B\) 得 \(Ax=-Bx\)，故 \((A+B)x=0\)，因此 \(\det(A+B)=0\)。
+\end{description}
+\end{document}

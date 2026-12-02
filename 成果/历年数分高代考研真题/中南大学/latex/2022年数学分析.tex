@@ -1,0 +1,86 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中南大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （40 分）一、计算题（每题10分，共40分）
+
+1. 求极限 $\lim_{x\to0}\frac{(x-\sin x)e^{-x^2}}{\sqrt{1-x^3}-1}$。
+
+2. 已知函数 $f(x)$ 在 $[0,1]$ 上连续可微，且 $\int_0^1 f(x)\,dx=\frac52$，$\int_0^1 xf(x)\,dx=\frac32$，求 $\int_0^1 x(1-x)(3-f'(x))\,dx$。
+
+3. 求重极限 $\lim_{\substack{x\to2\\y\to+\infty}}\left(\cos\frac{x^2}{y}\right)^{\frac{y^2+x}{x^3}}$。
+
+4. 求第二型曲面积分 $\iint_\Sigma x^3\,dy\,dz$，其中 $\Sigma$ 为球面 $x^2+y^2+z^2=1$ 的外侧。
+
+\item[第 2 题] （15 分）二、（15分）已知函数 $f(x)$ 在 $[0,1]$ 上连续，在 $(0,1)$ 内可导，且 $f(0)=0$，$f(1)=1$，证明：
+
+（1）存在 $x_0\in(0,1)$，使得 $f(x_0)=2-3x_0$；
+
+（2）存在 $\xi,\eta\in(0,1)$，使得 $(1+f'(\xi))(1+f'(\eta))=4$，其中 $\xi\ne\eta$。
+
+\item[第 3 题] （15 分）三、（15分）已知函数 $f(x)$ 在 $[a,b]$ 上连续，$M,m$ 分别为 $f(x)$ 在 $[a,b]$ 上的最大值与最小值。问：是否存在非退化闭区间 $[\alpha,\beta]\subset[a,b]$，使得
+（1）$m<f(x)<M$，$x\in(\alpha,\beta)$；
+（2）$f(\alpha),f(\beta)$ 刚好为 $f(x)$ 在 $[\alpha,\beta]$ 上的最值。
+
+\item[第 4 题] （15 分）四、（15分）求幂级数 $\displaystyle\sum_{n=1}^{\infty}\left[1-n\ln\left(1+\frac1n\right)\right]x^n$ 的收敛半径及收敛域。
+
+\item[第 5 题] （15 分）五、（15分）已知函数 $f(x)$ 在 $(0,+\infty)$ 上可导，且 $\lim_{x\to+\infty}f'(x)=0$，证明：$\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x}=0$。
+
+\item[第 6 题] （20 分）六、（20分）讨论二元函数
+$f(x,y)=\begin{cases}\dfrac{xy(x-y)}{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}$
+在原点的连续性，偏导数的存在性，可微性，二阶混合偏导数的存在性。
+
+\item[第 7 题] （15 分）七、（15分）讨论积分 $\displaystyle\int_0^{+\infty}xe^{-xy}\,dy$ 在 $(1,+\infty)$ 以及 $(0,+\infty)$ 上的一致收敛性。
+
+\item[第 8 题] （15 分）八、（15分）曲线 $L$ 是球面 $x^2+y^2+z^2=3$ 与平面 $x+y+z=1$ 的交线。
+
+（1）求曲线 $L$ 在点 $P(1,1,-1)$ 的切线方程；
+
+（2）求 $\displaystyle\int_L[(x+1)^2+(y-2)^2]$ $ds$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 由 $x-\sin x\sim x^3/6$、$\sqrt{1-x^3}-1\sim -x^3/2$ 且 $e^{-x^2}\to1$，极限为 $-1/3$。
+
+2. 分部积分得 $\int_0^1x(1-x)f'(x)\,dx=-\int_0^1(1-2x)f(x)\,dx=-\frac52+2\cdot\frac32=\frac12$。又 $3\int_0^1x(1-x)\,dx=\frac12$，故所求为 $0$。
+
+3. 取对数，利用 $\ln(\cos u)\sim-u^2/2$，得 $\frac{y^2+x}{x^3}\ln\cos(x^2/y)\to-\frac{x}{2}\to-1$，故极限为 $e^{-1}$。
+
+4. 由散度定理，取 $\mathbf F=(x^3,0,0)$，则所求为 $\iiint_{x^2+y^2+z^2\le1}3x^2\,dV=3\cdot\frac13\iiint_{B} (x^2+y^2+z^2)\,dV=\frac{4\pi}{5}$。
+
+\item[第 2 题] （1）令 $H(x)=f(x)+3x-2$。则 $H(0)=-2$，$H(1)=2$，由介值定理存在 $x_0\in(0,1)$ 使 $H(x_0)=0$，即 $f(x_0)=2-3x_0$。
+
+（2）令 $h(x)=f(x)-x$，则 $h(0)=h(1)=0$。由罗尔定理，存在 $c\in(0,1)$ 使 $h'(c)=0$，故 $1+f'(c)=2$。若另有 $d\ne c$ 使 $h'(d)=0$，取 $\xi=c,\eta=d$ 即可。否则 $h'$ 在 $(0,c)$、$(c,1)$ 上分别不为零；由导数的达布性质，它在各区间符号固定。两侧符号必须相反，否则 $h$ 在两侧同向严格单调，与 $h(0)=h(1)$ 矛盾。设一侧 $h'$ 取正值 $p>0$，另一侧取负值 $q<0$。由达布性质，两侧分别能取到任意充分小的正值 $u$ 及负值 $v$。取 $0<u<p$ 充分小，使 $v=-2u/(2+u)$ 落在另一侧的取值范围内。于是可在两侧取不同的 $\xi,\eta$，使 $h'(\xi)=u$、$h'(\eta)=v$。因为 $1+f'=2+h'$，故 $(1+f'(\xi))(1+f'(\eta))=(2+u)(2+v)=4$。
+
+\item[第 3 题] 当 $M=m$ 时条件（1）不可能成立。若 $M>m$，取一点 $x_m$ 使 $f(x_m)=m$，并沿区间从 $x_m$ 向某个满足 $f(x_M)=M$ 的点 $x_M$ 行进。取第一次达到 $M$ 的位置作为一个端点，再取此前最后一次达到 $m$ 的位置作为另一个端点。由连续性，这两个端点之间没有取到 $m$ 或 $M$，故内部严格满足 $m<f(x)<M$，端点分别取到最小值和最大值。因此非退化区间存在当且仅当 $M>m$。
+
+\item[第 4 题] 令 $c_n=1-n\ln(1+1/n)=\int_0^1\frac{t}{n+t}\,dt$。于是 $c_n>0$，$c_n$ 随 $n$ 递减，且 $c_n\sim1/(2n)$。因此 $\lim_{n\to\infty}c_n^{1/n}=1$，收敛半径为 $R=1$。当 $x=1$ 时，因 $c_n\sim1/(2n)$，级数发散；当 $x=-1$ 时，交错级数由 $c_n\downarrow0$ 收敛（但不绝对收敛）。故实数收敛域为 $[-1,1)$。
+
+\item[第 5 题] 任取 $\varepsilon>0$，由 $\lim_{x\to+\infty}f'(x)=0$，存在 $A>0$，使得当 $t>A$ 时，$|f'(t)|<\varepsilon$。对任意 $x>A$，由拉格朗日中值定理，存在 $\xi\in(A,x)$，使得 $f(x)-f(A)=f'(\xi)(x-A)$。因此
+\[\left|\frac{f(x)}{x}\right|\leq\frac{|f(A)|}{x}+\varepsilon\frac{x-A}{x}.\]
+令 $x\to+\infty$，得到 $\displaystyle\limsup_{x\to+\infty}\left|\frac{f(x)}{x}\right|\leq\varepsilon$。由 $\varepsilon$ 的任意性，知 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}{x}=0$。
+
+\item[第 6 题] 令 $r=\sqrt{x^2+y^2}$。有 $|xy|\le r^2/2$、$|x-y|\le\sqrt2r$，故 $|f(x,y)|\le r/\sqrt2\to0$，函数在原点连续。由定义，$f_x(0,0)=f_y(0,0)=0$，故偏导数存在。
+若在原点可微，其线性微分须由两个偏导数确定为零。但沿 $y=-x$ 有 $f(x,-x)=-x$，故 $f(x,-x)/\sqrt{x^2+(-x)^2}$ 不趋于零，函数在原点不可微。
+在原点以外直接求导得 $f_x=\frac{y^2(x^2+2xy-y^2)}{(x^2+y^2)^2}$、$f_y=\frac{x^2(x^2-2xy-y^2)}{(x^2+y^2)^2}$。因此 $f_x(0,y)=-1$（$y\ne0$），而 $f_x(0,0)=0$；故 $\partial_y f_x(0,0)$ 不存在。同理，$f_y(x,0)=1$（$x\ne0$），而 $f_y(0,0)=0$，故 $\partial_x f_y(0,0)$ 不存在。两个二阶混合偏导数在原点均不存在。
+
+\item[第 7 题] 对每个 $x>0$，积分值为 $\int_0^{+\infty}xe^{-xy}\,dy=1$。尾积分为 $\int_A^{+\infty}xe^{-xy}\,dy=e^{-xA}$。在 $x>1$ 上，$\sup_{x>1}e^{-xA}=e^{-A}\to0$，故积分在 $(1,+\infty)$ 上一致收敛。在 $x>0$ 上，$\sup_{x>0}e^{-xA}=1$，尾积分不一致趋于零，故不一致收敛。
+
+\item[第 8 题] （1）球面在 $P$ 处的法向量为 $(1,1,-1)$，平面的法向量为 $(1,1,1)$，故交线切向量可取 $(1,-1,0)$。切线为 $(x,y,z)=(1,1,-1)+t(1,-1,0)$，即 $x=1+t,\ y=1-t,\ z=-1$。
+
+（2）交圆圆心为 $C=(1/3,1/3,1/3)$，半径 $\rho=\sqrt{3-1/3}=\sqrt{8/3}$，周长为 $2\pi\rho=4\pi\sqrt6/3$。以圆上的点写作 $C+(X,Y,Z)$，有 $X^2+Y^2+Z^2=\rho^2$ 且 $X+Y+Z=0$。沿圆周平均值满足 $\overline X=\overline Y=0$，并由圆在平面内的对称性得 $\overline{X^2+Y^2}=2\rho^2/3=16/9$。因此 $\overline{x^2+y^2}=2$，且 $\overline{2x-4y}=-2/3$。被积函数展开为 $x^2+y^2+2x-4y+5$，其圆周平均值为 $19/3$。所求积分为 $\frac{19}{3}\cdot\frac{4\pi\sqrt6}{3}=\frac{76\pi\sqrt6}{9}$。
+\end{description}
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西北大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求下列极限。（1）\(\displaystyle\lim_{x\to0}\frac{e^x\sin x-x(1+x)}{x^3}\)；（2）\(\displaystyle\lim_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{n+2n}\right)\)。
+
+\item[第 2 题] 二、设 \(x_1=1\)，令 \(x_{n+1}=\frac{3(1+x_n)}{3+x_n}\)（\(n=1,2,\ldots\)），证明：（1）\(0<x_n<\sqrt3\)（\(n=1,2,\ldots\)）；（2）极限 \(\displaystyle\lim_{n\to\infty}x_n\) 存在，并求其极限值。
+
+\item[第 3 题] 三、设函数 \(f(x)\) 在 \([0,1]\) 上二阶可微，且 \(f(0)=f(1)\)，\(|f''(x)|\le 1\)（\(0\le x\le 1\)），证明：对于任意 \(x\in[0,1]\)，有 \(|f'(x)|\le\frac12\)。
+
+\item[第 4 题] 四、设 \(z=(x^2+y^2)e^{-\arctan(y/x)}\)，求 \(dz\) 和 \(\frac{\partial^2z}{\partial x\partial y}\)。
+
+\item[第 5 题] 五、计算第二类曲线积分 \(\displaystyle\int_L(e^{-x^2}\cos y+x^4)\,dy-2xe^{-x^2}\sin y\,dx\)。其中 \(L\) 为点 \((1,0)\) 到点 \((-1,0)\) 的上半圆 \(y=\sqrt{1-x^2}\)（\(-1\le x\le1\)）。
+
+\item[第 6 题] 六、计算第二类曲面积分 \(\displaystyle\iint_\Sigma z\,dx\,dy+x\,dy\,dz+y\,dz\,dx\)。其中 \(\Sigma\) 为圆柱面 \(x^2+y^2=1\) 被 \(z=0\) 和 \(z=3\) 所截部分的外侧。
+
+\item[第 7 题] 七、计算累次积分 \(\displaystyle\int_0^1 dx\int_1^\pi\frac{y\sin(xy)}{y-\sin y}\,dy\)。
+
+\item[第 8 题] 八、求级数 \(\displaystyle\sum_{n=1}^{\infty}nx^{n-1}\) 的收敛域与和函数，求 \(\displaystyle\sum_{n=1}^{\infty}\frac{n}{3^n}\cdot2^n\) 的和。
+
+\item[第 9 题] 九、设 \(\displaystyle x_n=\int_0^{\pi/2}\cos^n t\,dt\)（\(n=0,1,2,\ldots\)），证明：（1）数列 \(\{(n+1)x_{n+1}x_n\}_{n=0}^{\infty}\) 是常值列；（2）\(\displaystyle\lim_{n\to\infty}\frac{x_{n+1}}{x_n}=1\)；（3）当 \(\alpha>2\) 时，级数 \(\displaystyle\sum_{n=1}^{\infty}x_n^\alpha\) 收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）由泰勒展开，\(e^x\sin x=x+x^2+\frac{x^3}{3}+o(x^3)\)，故极限为 \(\frac13\)。
+
+（2）将和式写为 \(\frac1n\sum_{k=1}^{2n}\frac1{1+k/n}\)。这是黎曼和，故极限为 \(\int_0^2\frac{dt}{1+t}=\ln 3\)。
+
+\item[第 2 题] 令 \(\varphi(x)=\frac{3(1+x)}{3+x}\)。若 \(0<x<\sqrt3\)，则 \(\varphi(x)>0\)，且 \(\varphi(x)<\sqrt3\) 等价于 \(3+3x<3\sqrt3+\sqrt3 x\)，即 \(x<\sqrt3\)；因此由归纳法，\(0<x_n<\sqrt3\)。又 \(x_{n+1}-x_n=\frac{3-x_n^2}{3+x_n}>0\)，故 \(\{x_n\}\) 单调递增且有上界，极限存在。设极限为 \(L\)，递推式给出 \(L=\frac{3(1+L)}{3+L}\)，所以 \(L^2=3\)。由 \(L>0\)，得 \(L=\sqrt3\)。
+
+\item[第 3 题] 由 \(f(1)-f(0)=0\)，有 \(\int_0^1 f'(t)\,dt=0\)。对任意 \(x,t\in[0,1]\)，由中值定理及 \(|f''|\le1\)，\(|f'(x)-f'(t)|\le|x-t|\)。因此 \(|f'(x)|=\left|\int_0^1(f'(x)-f'(t))\,dt\right|\le\int_0^1|x-t|\,dt=\frac{x^2+(1-x)^2}{2}\le\frac12\)。
+
+\item[第 4 题] 令 \(r=x^2+y^2\)、\(t=\arctan(y/x)\)，则 \(t_x=-y/r\)、\(t_y=x/r\)。从而 \(z_x=e^{-t}(2x+y)\)，\(z_y=e^{-t}(2y-x)\)，故 \(dz=e^{-\arctan(y/x)}\bigl[(2x+y)\,dx+(2y-x)\,dy\bigr]\)。再对 \(z_x\) 关于 \(y\) 求导，得 \(\displaystyle\frac{\partial^2z}{\partial x\partial y}=e^{-\arctan(y/x)}\left(1-\frac{x(2x+y)}{x^2+y^2}\right)=e^{-\arctan(y/x)}\frac{y^2-x^2-xy}{x^2+y^2}\)。
+
+\item[第 5 题] 有 \(d(e^{-x^2}\sin y)=-2xe^{-x^2}\sin y\,dx+e^{-x^2}\cos y\,dy\)，其沿 \(L\) 的积分为端点值之差，等于 \(0\)。剩余积分为 \(\int_Lx^4\,dy\)。取参数 \(x=\cos t,\ y=\sin t\)（\(0\le t\le\pi\)），则该积分为 \(\int_0^\pi\cos^5t\,dt=0\)。故原积分为 \(0\)。
+
+\item[第 6 题] 将被积形式看作向量场 \(F=(z,x,y)\) 的通量。参数化圆柱面为 \((x,y,z)=(\cos\theta,\sin\theta,z)\)，\(0\le\theta\le2\pi\)、\(0\le z\le3\)，外向面积向量为 \((\cos\theta,\sin\theta,0)\,d\theta\,dz\)。通量为 \(\int_0^3\int_0^{2\pi}(z\cos\theta+\cos\theta\sin\theta)\,d\theta\,dz=0\)。
+
+\item[第 7 题] 被积函数在积分区域连续，交换积分次序后先对 \(x\) 积分：\(\int_0^1y\sin(xy)\,dx=1-\cos y\)。因此原积分为 \(\int_1^\pi\frac{1-\cos y}{y-\sin y}\,dy=\left.\ln(y-\sin y)\right|_1^\pi=\ln\frac{\pi}{1-\sin1}\)。
+
+\item[第 8 题] 当 \(|x|<1\) 时，由几何级数求导得 \(\displaystyle\sum_{n=1}^{\infty}nx^{n-1}=\frac1{(1-x)^2}\)。在 \(x=1\) 时级数发散；在 \(x=-1\) 时通项不趋于零；当 \(|x|>1\) 时也不收敛。因此收敛域为 \((-1,1)\)，和函数为 \(\frac1{(1-x)^2}\)。另令 \(r=\frac23\)，则 \(\displaystyle\sum_{n=1}^{\infty}\frac{n}{3^n}2^n=\sum_{n=1}^{\infty}nr^n=\frac{r}{(1-r)^2}=6\)。
+
+\item[第 9 题] 分部积分可得 \(x_{n+1}=\frac{n}{n+1}x_{n-1}\)（\(n\ge1\)），且 \(x_0=\frac\pi2,\ x_1=1\)。于是 \((n+1)x_{n+1}x_n=nx_{n-1}x_n\)，该量与前一项相等；其初值为 \(x_1x_0=\frac\pi2\)，故数列恒为 \(\frac\pi2\)。
+又 \(x_n\) 随 \(n\) 递减，且 \(x_{n+2}=\frac{n+1}{n+2}x_n\)，所以 \(\frac{n+1}{n+2}=\frac{x_{n+2}}{x_n}\le\frac{x_{n+1}}{x_n}\le1\)，夹逼得 \(\frac{x_{n+1}}{x_n}\to1\)。由 \(x_nx_{n+1}=\frac{\pi}{2(n+1)}\)，可得 \(x_n^2\sim\frac{\pi}{2n}\)，从而 \(x_n^\alpha\sim(\frac\pi2)^{\alpha/2}n^{-\alpha/2}\)。当 \(\alpha>2\) 时 \(\alpha/2>1\)，由与 \(p\)-级数比较，所给级数收敛。
+\end{description}
+\end{document}

@@ -1,0 +1,72 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （30 分）一、计算题（每题10分，共30分）：
+
+1. 求极限 \(\displaystyle\lim_{x\to0}\left(\frac{1}{x^2}-\frac{1}{\sin^2x}\right)\)。
+
+2. 求极限 \(\displaystyle\lim_{n\to\infty}\left(\frac{1}{\sqrt{2n^2+1}}+\frac{1}{\sqrt{2n^2+2}}+\cdots+\frac{1}{\sqrt{2n^2+n}}\right)\)。
+
+3. 求定积分 \(\displaystyle J=\int_0^1\frac{\ln(1+x)}{1+x^2}\,dx\)。
+
+\item[第 2 题] （30 分）二、计算题（每题10分，共30分）：
+
+1. 设 \(f\) 可微，且 \(z=f(xy,x-y)\)，求 \(\frac{\partial z}{\partial x},\frac{\partial z}{\partial y}\)。
+
+2. 求重积分 \(\displaystyle\iint_D xy\,d\sigma\)，其中 \(D\) 为 \(y^2=x\) 与 \(y=x-2\) 围成的区域。
+
+3. 求曲面积分 \(\displaystyle\iint_S y(x-z)\,dy\,dz+x^2\,dz\,dx+x(z-y)\,dx\,dy\)，其中 \(S\) 是边长为 \(a\) 的正立方体表面，方向取外侧，其中心为 \((x_0,y_0,z_0)\)。
+
+\item[第 3 题] （15 分）三、（15分）设函数 \(f(x)\) 在 \(U^-(x_0)\) 上有定义，且 \(f(x)\) 单调递增有上界，证明：\(\displaystyle\lim_{x\to x_0^-}f(x)\) 存在。
+
+\item[第 4 题] （15 分）四、（15分）叙述数列收敛的柯西准则，并用其证明 \(\{a_n\}\) 收敛，这里 \(\displaystyle a_n=\frac{\cos1}{3}+\frac{\cos2}{3^2}+\cdots+\frac{\cos n}{3^n}\)。
+
+\item[第 5 题] （15 分）五、（15分）讨论级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac{1}{\sqrt{n^2+2n}}\) 的敛散性，若收敛，说明它是条件收敛还是绝对收敛。
+
+\item[第 6 题] （15 分）六、（15分）设 \(f(x)\) 在 \([0,1]\) 上连续，在 \((0,1)\) 上可导，\(f(0)=0,f(1)=2\)，证明：存在 \(\tau\in(0,1)\)，使得 \(f(\tau)=2-\tau\)，且存在 \(\xi,\eta\in(0,1)\)，使得 \((1-\tau)f'(\xi)f'(\eta)=2-\tau\)。
+
+\item[第 7 题] （15 分）七、（15分）设 \(f(x)\) 是 \([a,+\infty)\) 上的连续函数，且满足 \(\displaystyle\lim_{x\to+\infty}[bx-f(x)]=0\)，其中 \(b\) 为非零常数。证明：\(f(x)\) 在 \([a,+\infty)\) 上一致连续。
+
+\item[第 8 题] （15 分）八、（15分）设函数 \(f(x)\) 在 \([0,1]\) 上可微，且 \(\displaystyle 2\int_0^{1/2}xf(x)\,dx=f(1)\)，证明：存在 \(\xi\in(0,1)\)，使得 \(f(\xi)+\xi f'(\xi)=0\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 1. 由 \(\sin x=x-\frac{x^3}{6}+O(x^5)\)，得 \(\frac{1}{\sin^2x}=\frac{1}{x^2}+\frac13+O(x^2)\)，故极限为 \(-\frac13\)。
+
+2. 对每个 \(1\le k\le n\)，有 \(\frac{1}{\sqrt{2n^2+n}}\le\frac{1}{\sqrt{2n^2+k}}\le\frac{1}{\sqrt{2n^2+1}}\)。求和后两端分别趋于 \(\frac1{\sqrt2}\)，故极限为 \(\frac1{\sqrt2}\)。
+
+3. 令 \(x=\tan t\)，则 \(J=\int_0^{\pi/4}\ln(1+\tan t)\,dt\)。利用 \(1+\tan(\frac\pi4-t)=\frac{2}{1+\tan t}\)，有 \(\ln(1+\tan t)+\ln(1+\tan(\frac\pi4-t))=\ln2\)。对称积分得 \(2J=\frac\pi4\ln2\)，所以 \(J=\frac\pi8\ln2\)。
+
+\item[第 2 题] 1. 记 \(u=xy,v=x-y\)，由链式法则，\(\frac{\partial z}{\partial x}=y f_u(xy,x-y)+f_v(xy,x-y)\)，\(\frac{\partial z}{\partial y}=x f_u(xy,x-y)-f_v(xy,x-y)\)。
+
+2. 两曲线交于 \(y=-1,2\)，且该区域可写为 \(-1\le y\le2,\ y^2\le x\le y+2\)。因此积分为 \(\int_{-1}^2\int_{y^2}^{y+2}xy\,dx\,dy=\int_{-1}^2\frac{-y^5+y^3+4y^2+4y}{2}\,dy=\frac{45}{8}\)。
+
+3. 令 \(\mathbf F=(y(x-z),x^2,x(z-y))\)，则题中曲面积分是 \(\mathbf F\) 的外向通量，且 \(\nabla\cdot\mathbf F=x+y\)。由散度定理，通量为立方体体积乘以 \(x+y\) 在立方体上的平均值，即 \(a^3(x_0+y_0)\)。
+
+\item[第 3 题] 取左邻域 \((x_0-\delta,x_0)\subset U^-(x_0)\)，令 \(L=\sup\{f(x):x_0-\delta<x<x_0\}\)。由有上界及集合非空，\(L\) 是有限实数。任给 \(\varepsilon>0\)，存在 \(c\in(x_0-\delta,x_0)\) 使 \(f(c)>L-\varepsilon\)。当 \(c<x<x_0\) 时，单调性给出 \(L-\varepsilon<f(c)\le f(x)\le L\)，故 \(f(x)\to L\)（当 \(x\to x_0^-\)），极限存在。
+
+\item[第 4 题] 柯西准则：数列 \(\{a_n\}\) 收敛，当且仅当对任意 \(\varepsilon>0\)，存在正整数 \(N\)，使得 \(m,n\ge N\) 时 \(|a_m-a_n|<\varepsilon\)。若 \(m>n\)，则 \(|a_m-a_n|\le\sum_{k=n+1}^{m}3^{-k}\le\frac12 3^{-n}\to0\)；交换 \(m,n\) 情形相同。因此 \(\{a_n\}\) 满足柯西准则，故收敛。
+
+\item[第 5 题] 令 \(b_n=(n^2+2n)^{-1/2}\)。\(b_n\) 单调递减且趋于0，故由莱布尼茨判别法，原交错级数收敛。另一方面，\(\frac{b_n}{1/n}=\frac{n}{\sqrt{n^2+2n}}\to1\)，所以 \(\sum b_n\) 与调和级数同敛散，发散。因此原级数条件收敛。
+
+\item[第 6 题] 令 \(g(x)=f(x)+x-2\)，则 \(g(0)=-2<0<1=g(1)\)，由介值定理存在 \(\tau\in(0,1)\) 使 \(f(\tau)=2-\tau\)。分别在 \([0,\tau]\) 与 \([\tau,1]\) 上应用拉格朗日中值定理，存在 \(\xi\in(0,\tau)\)、\(\eta\in(\tau,1)\)，使 \(f'(\xi)=\frac{f(\tau)-f(0)}{\tau}=\frac{2-\tau}{\tau}\)，且 \(f'(\eta)=\frac{f(1)-f(\tau)}{1-\tau}=\frac{\tau}{1-\tau}\)。故 \((1-\tau)f'(\xi)f'(\eta)=2-\tau\)。
+
+\item[第 7 题] 令 \(h(x)=f(x)-bx\)。则 \(h\) 连续且 \(h(x)\to0\)（当 \(x\to+\infty\)）。这样的函数在 \([a,+\infty)\) 上一致连续：给定 \(\varepsilon>0\)，取 \(R>a\) 使 \(x\ge R\) 时 \(|h(x)|<\varepsilon/3\)；由 \(h\) 在紧区间 \([a,R+1]\) 上一致连续，取相应的 \(\delta_0>0\)，并令 \(\delta\le\min\{\delta_0,1,\varepsilon/(3|b|)\}\)。若 \(|x-y|<\delta\)，两点都在 \([a,R+1]\) 时，\(|h(x)-h(y)|<\varepsilon/3\)；否则两点都大于 \(R\)，从而 \(|h(x)-h(y)|<2\varepsilon/3\)。再结合 \(|b(x-y)|<\varepsilon/3\)，得 \(|f(x)-f(y)|<\varepsilon\)。
+
+\item[第 8 题] 令 \(g(x)=xf(x)\)，则 \(g(0)=0\)、\(g(1)=f(1)=2\int_0^{1/2}g(x)\,dx\)，且 \(g'(x)=f(x)+xf'(x)\)。若 \(g'\) 在 \((0,1)\) 内无零点，由导函数的介值性质，\(g'\) 在该区间恒正或恒负；由中值定理，\(g\) 在 \([0,1]\) 上严格递增或严格递减。若严格递增，则对 \(0\le x\le1/2\)，有 \(g(x)<g(1)\)，从而 \(2\int_0^{1/2}g(x)\,dx<g(1)\)；若严格递减则反向不等式成立。两种情形均与题设等式矛盾。因此存在 \(\xi\in(0,1)\) 使 \(g'(\xi)=0\)，即所求结论。
+\end{description}
+\end{document}

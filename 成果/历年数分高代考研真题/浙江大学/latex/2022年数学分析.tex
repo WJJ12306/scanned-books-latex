@@ -1,0 +1,63 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 浙江大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、计算题（原卷大题一，印刷小题1—4）：（1）\(\displaystyle\lim_{x\to0}\frac{(1+\sin^2x)^{2022}-(\cos x)^{2022}}{\ln(1+x^2)}\)；（2）\(\displaystyle\iint_{y>x^2+1}\frac{dx\,dy}{x^4+y^2}\)；（3）求 \(f(x)=e^{-x^2/3}\) 的麦克劳林展开式，并由此计算 \(f^{(2021)}(0),f^{(2022)}(0)\)；（4）\(\displaystyle\iint_S\frac{x\,dy\,dz+y\,dz\,dx+z\,dx\,dy}{(x^2+y^2+z^2)^{3/2}}\)，其中 \(S\) 为 \(\{|x|\le2,|y|\le2,|z|\le2\}\) 所围区域的外表面，取外侧。
+
+\item[第 2 题] 二、设 \(x_0>0\)，\(x_n=\arctan x_{n-1}\ (n\ge1)\)。（1）证明：\(\displaystyle\lim_{n\to+\infty}x_n=0\)；（2）证明：数列 \(\{\sqrt n\,x_n\}\) 收敛，并求极限。
+
+\item[第 3 题] 三、证明 \(f(x)=x^\alpha\ln x\) 在 \((0,+\infty)\) 上一致连续的充要条件是 \(0<\alpha<1\)。
+
+\item[第 4 题] 四、设 \(a_n>0\)，\(\displaystyle\frac{a_n}{a_{n+1}}=1+\frac{\alpha}{n}+O\!\left(\frac1{n^2}\right)\)。这里 \(O(1/n^2)\) 表示存在 \(M>0\)，使得对一切 \(n\in\mathbb N^*\)，有 \(\left|O(1/n^2)\right|\le M/n^2\)。证明级数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 收敛当且仅当 \(\alpha>1\)。
+
+\item[第 5 题] 五、设 \(f(x),g(x)\) 在 \([0,+\infty)\) 上连续，且 \(\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)}=1\)，\(\displaystyle\int_0^{+\infty}g(x)\,dx\) 收敛。（1）证明：广义积分 \(\displaystyle\int_0^{+\infty}f(x)\,dx\) 也收敛；（2）如果没有连续性条件，举例 \(f(x)\) 使 \(\displaystyle\int_0^{+\infty}f(x)\,dx\) 发散。
+
+\item[第 6 题] 六、解答如下问题：（1）叙述实数域上的有限覆盖定理和致密性定理；（2）用有限覆盖定理证明致密性定理。
+
+\item[第 7 题] 七、证明 \(\displaystyle G(p)=\int_0^{\pi}\frac{\sin x}{x^p(\pi-x)^{2-p}}\,dx\) 在 \((0,2)\) 连续。
+
+\item[第 8 题] 八、设 \(f(x)\) 为 \(\mathbb R\) 上单调递增的连续函数，\(f(x+1)=f(x)+1\)，\(f^n(x)\) 表示 \(f(x)\) 进行 \(n\) 次复合得到的函数，\(\varphi_n(x)=f^n(x)-x\)。（1）证明：\(\varphi_n(x)\ (n\ge1)\) 均为周期函数；（2）证明 \(\displaystyle\lim_{n\to\infty}\frac{\varphi_n(x)}n\) 极限存在且值与 \(x\) 的选取无关。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）由泰勒展开，\((1+\sin^2x)^{2022}=1+2022x^2+o(x^2)\)，\((\cos x)^{2022}=1-1011x^2+o(x^2)\)，且 \(\ln(1+x^2)=x^2+o(x^2)\)，故极限为 \(3033\)。
+
+（2）被积函数非负，可先对 \(y\) 积分。对 \(x\ne0\)，\(\displaystyle\int_{x^2+1}^{\infty}\frac{dy}{x^4+y^2}=\frac1{x^2}\arctan\frac{x^2}{x^2+1}\)。令 \(h(x)=\arctan\frac{x^2}{x^2+1}\)，则分部积分得 \(\displaystyle\int_0^\infty\frac{h(x)}{x^2}\,dx=\int_0^\infty\frac{h'(x)}x\,dx=2\int_0^\infty\frac{dx}{2x^4+2x^2+1}\)。因此原积分为 \(\displaystyle4\int_0^\infty\frac{dx}{2x^4+2x^2+1}\)。令 \(x=2^{-1/4}t\)，并用 \(\displaystyle\int_0^\infty\frac{dt}{t^4+pt^2+1}=\frac{\pi}{2\sqrt{p+2}}\)（可由 \(t\mapsto1/t\) 后令 \(u=t-1/t\) 得到），取 \(p=\sqrt2\)，结果为 \(\displaystyle\frac{2^{3/4}\pi}{\sqrt{2+\sqrt2}}\)。
+（3）\(\displaystyle e^{-x^2/3}=\sum_{k=0}^{\infty}\frac{(-1)^k}{3^k k!}x^{2k}\)。故 \(f^{(2021)}(0)=0\)，\(\displaystyle f^{(2022)}(0)=\frac{2022!(-1)^{1011}}{3^{1011}1011!}\)。
+
+（4）取向量场 \(\mathbf F=(x,y,z)/(x^2+y^2+z^2)^{3/2}\)。其散度在原点以外为零。将立方体内部挖去以原点为心、半径趋于零的小球，对穿孔区域用散度定理；小球内侧边界的通量取向与球面外法向相反，故立方体外表面的通量等于单位径向场穿过小球面的通量 \(4\pi\)。答案为 \(4\pi\)。
+
+\item[第 2 题] 因为 \(0<\arctan t<t\)（\(t>0\)），数列 \(x_n\) 正且递减，故有极限 \(L\ge0\)。由递推式和连续性，\(L=\arctan L\)，所以 \(L=0\)。又当 \(u\to0^+\) 时，\(\displaystyle\frac1{(\arctan u)^2}-\frac1{u^2}=\frac23+O(u^2)\)。因此 \(\displaystyle\frac1{x_{n+1}^2}-\frac1{x_n^2}\to\frac23\)，求和并取 Cesàro 平均得 \(1/(n x_n^2)\to2/3\)，从而 \(\displaystyle\sqrt n\,x_n\to\sqrt{\frac32}\)。
+
+\item[第 3 题] 若 \(0<\alpha<1\)，则令 \(f(0)=0\)，函数在 \([0,1]\) 连续，故在该紧区间上一致连续；在 \([1,+\infty)\) 上，\(f'(x)=x^{\alpha-1}(\alpha\ln x+1)\) 有界，故函数在该区间上一致连续。两段结论合起来给出在 \((0,+\infty)\) 上一致连续。
+若 \(\alpha\le0\)，取 \(y_n=2x_n\)、\(x_n\to0^+\)。此时 \(|y_n-x_n|\to0\)，但 \(f(2x_n)-f(x_n)=x_n^\alpha((2^\alpha-1)\ln x_n+2^\alpha\ln2)\) 不趋于零（\(\alpha=0\) 时恒为 \(\ln2\)）。若 \(\alpha\ge1\)，取相距为1的 \(n,n+1\)，则 \(f(n+1)-f(n)\sim\alpha n^{\alpha-1}\ln n\)，不趋于零。故这些情形均不一致连续，充要条件正是 \(0<\alpha<1\)。
+
+\item[第 4 题] 记误差项为 \(r_n=O(n^{-2})\)。由题设，\(\ln a_{n+1}-\ln a_n=-\ln(1+\alpha/n+r_n)=-\alpha/n+O(n^{-2})\)。求和可得 \(\ln a_n=-\alpha\ln n+C+o(1)\)，其中 \(C\) 为有限常数，故 \(n^\alpha a_n\to e^C>0\)。于是 \(a_n\) 与 \(n^{-\alpha}\) 等价。由 \(p\)-级数判别，\(\sum a_n\) 收敛当且仅当 \(\alpha>1\)。
+
+\item[第 5 题] （1）由比值极限，存在 \(R\)，使得对所有 \(x\ge R\)，\(g(x)\ne0\) 且 \(|f(x)/g(x)|\le2\)。连续函数 \(g\) 在连通区间 \([R,+\infty)\) 上不为零，因而符号不变。题设的 \(\int_R^{+\infty}g(x)\,dx\) 收敛遂意味着 \(\int_R^{+\infty}|g(x)|\,dx<\infty\)。于是 \(|f(x)|\le2|g(x)|\)，故 \(\int_R^{+\infty}f(x)\,dx\) 绝对收敛；有限区间上由连续性可积，结论成立。
+
+（2）对整数 \(n\ge0\)，在 \([n,n+1)\) 上定义 \(\displaystyle g(x)=\frac{(-1)^n}{n+1}\)，\(\displaystyle f(x)=g(x)\left(1+\frac{(-1)^n}{\ln(n+2)}\right)\)。二者不连续，但 \(g\) 处处非零，且 \(f(x)/g(x)\to1\)。\(\int_0^{+\infty}g(x)\,dx\) 为交错调和级数，收敛；而在整数端点处，\(\int_0^N f(x)\,dx=\sum_{n=0}^{N-1}(-1)^n/(n+1)+\sum_{n=0}^{N-1}1/((n+1)\ln(n+2))\to+\infty\)，故 \(\int_0^{+\infty}f(x)\,dx\) 发散。
+
+\item[第 6 题] 有限覆盖定理：闭区间 \([a,b]\) 的任一开覆盖都存在有限子覆盖。致密性定理（Bolzano–Weierstrass 定理）：实数域中任一有界无限点集至少有一个聚点。
+证明：设 \(E\subset\mathbb R\) 有界且无限，取闭区间 \([a,b]\) 包含 \(E\)。反设 \(E\) 没有聚点，则对每个 \(x\in[a,b]\)，存在开邻域 \(U_x\)，使 \(U_x\cap E\) 有限。由有限覆盖定理，\([a,b]\) 可被有限个这样的邻域覆盖。于是 \(E\) 是有限个有限集的并，从而有限，矛盾。因此 \(E\) 有聚点。
+
+\item[第 7 题] 任取 \(p_0\in(0,2)\)，取闭区间 \([p_-,p_+]\subset(0,2)\) 使 \(p_0\) 位于其内部。对 \(p\in[p_-,p_+]\)，在 \(0<x\le\pi/2\) 上，利用 \(\sin x\le x\) 可得被积函数不超过 \(C x^{1-p_+}\)；在 \(\pi/2\le x<\pi\) 上，利用 \(\sin x\le\pi-x\) 可得其不超过 \(C(\pi-x)^{p_--1}\)。常数 \(C\) 与 \(p\) 无关。因 \(1-p_+>-1\)、\(p_--1>-1\)，这两个控制函数均可积。被积函数对 \(p\) 逐点连续，故由控制收敛定理，\(G(p)\) 在 \(p_0\) 连续。\(p_0\) 任意，结论成立。
+
+\item[第 8 题] （1）由递推归纳得 \(f^n(x+1)=f^n(x)+1\)，故 \(\varphi_n(x+1)=\varphi_n(x)\)，周期为1。
+
+（2）记 \(a_n(x)=\varphi_n(x)\)，并令 \(A_n=\max_{x\in[0,1]}a_n(x)\)、\(B_n=\min_{x\in[0,1]}a_n(x)\)。这些极值存在，因为 \(a_n\) 连续且周期为1。复合关系给出 \(a_{m+n}(x)=a_m(f^n(x))+a_n(x)\)，故 \(A_{m+n}\le A_m+A_n\)，\(B_{m+n}\ge B_m+B_n\)。由 Fekete 引理，\(A_n/n\) 与 \(B_n/n\) 各自收敛。若 \(x\le y\le x+1\)，单调性及 \(f^n(x+1)=f^n(x)+1\) 给出 \(0\le f^n(y)-f^n(x)\le1\)，故 \(|a_n(y)-a_n(x)|\le1\)。利用周期性可知 \(A_n-B_n\le1\)，所以两列商的极限相同。对任意 \(x\)，有 \(B_n\le a_n(x)\le A_n\)，夹逼即得 \(a_n(x)/n\) 收敛，且极限与 \(x\) 无关。
+\end{description}
+\end{document}

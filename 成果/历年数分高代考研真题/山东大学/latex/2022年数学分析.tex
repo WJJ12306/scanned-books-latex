@@ -1,0 +1,54 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 山东大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、计算题第1题（20分）：设二元函数 \(f(x,y)=\begin{cases}xy\dfrac{x^2-y^2}{x^2+y^2},&(x,y)\ne(0,0),\\0,&(x,y)=(0,0),\end{cases}\) 求 \(f_{xy}''(0,0)\) 和 \(f_{yx}''(0,0)\)。
+
+\item[第 2 题] （20 分）一、计算题第2题（20分）：已知 \(f(x,y)\) 在区域 \(D=\{(x,y)\mid x^2+y^2\le1\}\) 上有连续二阶偏导数，且 \(\dfrac{\partial^2 f}{\partial x^2}+\dfrac{\partial^2 f}{\partial y^2}=e^{-(x^2+y^2)}\)，证明：\[\iint_D\left(x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}\right)\,dx\,dy=\frac{\pi}{2e}.\]
+
+\item[第 3 题] （20 分）一、计算题第3题（20分）：求级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^n\frac{1}{(2n+1)(2n+1)}\) 的和。
+
+\item[第 4 题] （20 分）一、计算题第4题（20分）：已知 \(y=y(x)\) 的参数方程表示为 \(\begin{cases}x=\dfrac{t^3}{1+t^2},\\y=\dfrac{t^3-2t^2}{1+t^2},\end{cases}\quad (t\in\mathbb R)\)，求 \(y=y(x)\) 的极值。
+
+\item[第 5 题] （15 分）二、证明题第1题（15分）：已知 \(f(x)\) 在 \((a,+\infty)\) 上可导，且 \(\displaystyle\lim_{x\to+\infty}\bigl(f(x)+xf'(x)\ln x\bigr)=\ell\)，证明：\(\displaystyle\lim_{x\to+\infty}f(x)=\ell\)。
+
+\item[第 6 题] （15 分）二、证明题第2题（15分）：证明：\(\displaystyle f(x)=\sum_{n=1}^{\infty}\frac{\sin nx}{n^3}\) 在 \(\mathbb R\) 上连续，且具有连续的导函数。
+
+\item[第 7 题] （20 分）三、计算与证明题第1题（20分）：计算积分 \(\displaystyle I(x)=\int_0^{+\infty}e^{-t^2}\cos(2xt)\,dt\)。
+
+\item[第 8 题] （20 分）三、计算与证明题第2题（20分）：设 \(f(x)\) 在 \([0,1]\) 上有连续的二阶导数，且 \(f(0)=f(1)=f'(0)=0,\ f'(1)=1\)，证明：\(\displaystyle\int_0^1|f''(x)|^2\,dx\ge4\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对 \(y\ne0\)，由定义计算得 \(f_x(0,y)=-y\)；而 \(f_x(0,0)=0\)，故 \(f_x(0,y)=-y\) 对所有 \(y\) 成立。因此 \(f_{xy}''(0,0)=\left.\dfrac{d}{dy}f_x(0,y)\right|_{y=0}=-1\)。类似地，\(f_y(x,0)=x\)，从而 \(f_{yx}''(0,0)=\left.\dfrac{d}{dx}f_y(x,0)\right|_{x=0}=1\)。
+
+\item[第 2 题] 令 \(M(r)=\dfrac1{2\pi}\int_0^{2\pi}f(r\cos\theta,r\sin\theta)\,d\theta\)。对 \(0<r\le1\)，将方程写成极坐标并对 \(\theta\) 取平均；角向二阶导数的积分为零，故 \(M''(r)+\dfrac1rM'(r)=e^{-r^2}\)，即 \((rM'(r))'=re^{-r^2}\)。由 \(f\) 的光滑性，\(rM'(r)\to0\) 当 \(r\to0^+\)，因此 \(rM'(r)=\dfrac{1-e^{-r^2}}2\)。又由极坐标变换，
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \iint_D(xf_x+yf_y)\,dx\,dy=\int_0^1\int_0^{2\pi}r f_r(r,\theta)\,r\,d\theta\,dr=2\pi\int_0^1r^2M'(r)\,dr=\pi\int_0^1r(1-e^{-r^2})\,dr=\frac{\pi}{2e}.\)}\]
+
+
+\item[第 3 题] 令 Catalan 常数 \(G=\displaystyle\sum_{k=0}^{\infty}\frac{(-1)^k}{(2k+1)^2}=\int_0^1\frac{\arctan t}{t}\,dt\)。题设级数为 \(\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{(2n+1)^2}=G-1\)，故其和为 \(\displaystyle\int_0^1\frac{\arctan t}{t}\,dt-1\)（即 \(G-1\)）。
+
+\item[第 4 题] 有 \(x'(t)=\dfrac{t^2(t^2+3)}{(1+t^2)^2}\geq 0\)，且 \(x(t)\) 在实数轴上严格递增并取遍实数。对 \(t\ne 0\)，\[\frac{dy}{dx}=\frac{y'(t)}{x'(t)}=\frac{t^3+3t-4}{t(t^2+3)}=\frac{(t-1)(t^2+t+4)}{t(t^2+3)}.\] 因 \(t^2+t+4>0\)，该导数在 \(( -\infty,0)\) 为正、在 \((0,1)\) 为负、在 \((1,+\infty)\) 为正。又 \(y(0)=0\)，且 \(y(t)=\dfrac{t^2(t-2)}{1+t^2}<0\) 对充分接近零的非零 \(t\) 成立，所以 \(x=0\) 处有局部极大值 \(0\)。在 \(t=1\) 时，\(x=\tfrac12\)，\(y=-\tfrac12\)，导数由负变正，故 \(x=\tfrac12\) 处有局部极小值 \(-\tfrac12\)。当 \(t\to\pm\infty\) 时，\(y(t)\to\pm\infty\)，故函数没有绝对最大值或绝对最小值。
+
+\item[第 5 题] 令 \(h(x)=f(x)-\ell\)，并令 \(g(x)=h(x)+x\ln x\,h'(x)\)。由题设 \(g(x)\to0\)。当 \(x>1\) 时，\[(h(x)\ln x)'=h'(x)\ln x+\frac{h(x)}x=\frac{g(x)}x.\] 固定充分大的 \(X>1\)，积分得 \(h(x)\ln x=h(X)\ln X+\int_X^x\dfrac{g(t)}t\,dt\)。由于 \(g(t)\to0\)，有 \(\int_X^x g(t)/t\,dt=o(\ln x)\)：对任意 \(\varepsilon>0\)，取足够大的 \(X_0\)，使得 \(|g(t)|<\varepsilon\) 对 \(t\ge X_0\) 成立，尾积分的绝对值至多为 \(\varepsilon\ln(x/X_0)\)，而有限区间上的积分除以 \(\ln x\) 趋于零。于是 \(h(x)\ln x=o(\ln x)\)，从而 \(h(x)\to0\)，即 \(f(x)\to\ell\)。
+
+\item[第 6 题] 因为 \(\left|\sin(nx)/n^3\right|\le1/n^3\) 且 \(\sum_{n=1}^{\infty}1/n^3\) 收敛，原级数在 \(\mathbb R\) 上一致收敛，故其和函数连续。各项导数构成级数 \(\displaystyle\sum_{n=1}^{\infty}\frac{\cos nx}{n^2}\)，而 \(\left|\cos(nx)/n^2\right|\le1/n^2\)，故该导数级数也在 \(\mathbb R\) 上一致收敛，其和连续。由函数项级数逐项求导定理，\(f\) 可导且 \(\displaystyle f'(x)=\sum_{n=1}^{\infty}\frac{\cos nx}{n^2}\)，因此 \(f'\) 连续。
+
+\item[第 7 题] 在积分号下求导可得 \(I'(x)=-2\int_0^{+\infty}t e^{-t^2}\sin(2xt)\,dt\)。利用 \(d(e^{-t^2})=-2t e^{-t^2}dt\) 分部积分，边界项为零，且 \[\int_0^{+\infty}t e^{-t^2}\sin(2xt)\,dt=x\int_0^{+\infty}e^{-t^2}\cos(2xt)\,dt=xI(x).\] 因而 \(I'(x)=-2xI(x)\)。由高斯积分 \(I(0)=\int_0^{+\infty}e^{-t^2}dt=\sqrt\pi/2\)，解此微分方程得 \(\displaystyle I(x)=\frac{\sqrt\pi}{2}e^{-x^2}\)。
+
+\item[第 8 题] 由题设及微积分基本定理，\[\int_0^1 f''(t)\,dt=f'(1)-f'(0)=1.\] 又由 \(f(1)-f(0)=0\) 及 \(f'(0)=0\)，得 \[0=\int_0^1 f'(x)\,dx=\int_0^1(1-t)f''(t)\,dt.\] 因而 \(\int_0^1 t f''(t)\,dt=1\)，从而 \[\int_0^1(6t-2)f''(t)\,dt=4.\] 由 Cauchy–Schwarz 不等式及 \(\int_0^1(6t-2)^2\,dt=4\)，有 \[16\le\left(\int_0^1(6t-2)^2\,dt\right)\left(\int_0^1|f''(t)|^2\,dt\right)=4\int_0^1|f''(t)|^2\,dt.\] 故 \(\displaystyle\int_0^1|f''(x)|^2\,dx\ge4\)。等号可由 \(f(x)=x^3-x^2\) 取得。
+\end{description}
+\end{document}

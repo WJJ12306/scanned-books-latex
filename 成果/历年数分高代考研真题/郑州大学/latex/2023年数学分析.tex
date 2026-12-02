@@ -1,0 +1,64 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 郑州大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）（原卷一，10分）求函数极限 \(\displaystyle\lim_{x\to+\infty}\left(\sqrt[6]{x^6+x^5}-\sqrt[4]{x^4-x^3}\right)\)。
+
+\item[第 2 题] （10 分）（原卷二，10分）求不定积分 \(\displaystyle\int\frac{x\ln x}{(1+x^2)^2}\,dx\)。
+
+\item[第 3 题] （10 分）（原卷三，10分）设 \(f(x)\) 在 \(\mathbb R\) 上是连续函数，求二重积分 \(\displaystyle\iint_D x[1-2y f(x^2-y^2)]\,dxdy\)，其中 \(D\) 为 \(y=x^3\)、\(y=1\)、\(x=-1\) 所围成的区域。
+
+\item[第 4 题] （10 分）（原卷四，10分）设 \(f(x)\) 可导，\(\displaystyle z(x,y)=\int_0^{xy}e^t f(x-t)\,dt\)，求 \(\displaystyle\frac{\partial^2z}{\partial x\partial y}\)。
+
+\item[第 5 题] （10 分）（原卷五，10分）讨论数项级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}(\sqrt[n]{n}-1)\) 的条件收敛和绝对收敛性。
+
+\item[第 6 题] （10 分）（原卷六，10分）讨论函数 \(f(x)=x^2+\sin x\) 的一致连续性。
+
+\item[第 7 题] （15 分）（原卷七，15分）设 \(f(x)\) 在 \([0,\frac{\pi}{2}]\) 上黎曼可积，求极限 \(\displaystyle\lim_{n\to\infty}\int_0^{\pi/2}\frac{f(x)}{1+x}\sin^n x\,dx\)。
+
+\item[第 8 题] （15 分）（原卷八，15分）设 \(f(x)=f_1(x)=\frac{x}{\sqrt{1+x^2}}\)，\(f_{n+1}(x)=f(f_n(x))\)，\(n=1,2,\ldots\)。 （1）求 \(f_n(x)\) 的表达式；（2）证明函数列 \(\{f_n(x)\}\) 在 \(\mathbb R\) 上一致收敛。
+
+\item[第 9 题] （20 分）（原卷九，20分）证明题。 （1）设函数 \(f(x)\) 在 \((a,b)\) 内可导，且 \(\displaystyle\lim_{x\to a+}f(x)=\lim_{x\to b-}f(x)\)，证明：存在 \(\xi\in(a,b)\)，使得 \(f'(\xi)=0\)。 （2）设 \(f(x)\) 在 \([a,b]\) 上二阶可导，且 \(f(a)=f(b)=0\)、\(\sup_{x\in[a,b]}|f''(x)|<\infty\)，证明：\(\displaystyle\max_{x\in[a,b]}|f(x)|\le\frac18(b-a)^2\sup_{x\in[a,b]}|f''(x)|\)。
+
+\item[第 10 题] （20 分）（原卷十，20分）定义 \(\displaystyle f(x)=\sum_{n=1}^{\infty}\frac{3^{-nx}}{1+n^2}\)，证明： （1）\(f(x)\) 的定义域为 \([0,+\infty)\)；（2）\(f(x)\) 在 \([0,+\infty)\) 上是连续函数；（3）\(f(x)\) 在 \((0,+\infty)\) 上有连续的导函数。
+
+\item[第 11 题] （20 分）（原卷十一，20分）对任意 \(x\in(-\infty,+\infty)\)，证明：\(\displaystyle\int_0^{+\infty}e^{-t}\frac{\sin(tx)}{t}\,dt=\arctan x\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 当 \(x\to+\infty\) 时，原式为 \(x\big[(1+x^{-1})^{1/6}-(1-x^{-1})^{1/4}\big]\)。由泰勒展开，\((1+x^{-1})^{1/6}=1+\frac{1}{6x}+O(x^{-2})\)，\((1-x^{-1})^{1/4}=1-\frac{1}{4x}+O(x^{-2})\)，故极限为 \(\frac16+\frac14=\boxed{\frac{5}{12}}\)。
+
+\item[第 2 题] 令 \(u=\ln x\)，\(dv=\frac{x}{(1+x^2)^2}dx\)，则 \(v=-\frac{1}{2(1+x^2)}\)。分部积分得 \(\displaystyle I=-\frac{\ln x}{2(1+x^2)}+\frac12\int\frac{dx}{x(1+x^2)}\)。又 \(\displaystyle\int\frac{dx}{x(1+x^2)}=\ln x-\frac12\ln(1+x^2)\)，所以 \(\displaystyle I=-\frac{\ln x}{2(1+x^2)}+\frac12\ln x-\frac14\ln(1+x^2)+C\)（定义域为 \(x>0\)）。
+
+\item[第 3 题] 区域可写为 \(-1\le x\le1\)、\(x^3\le y\le1\)。取 \(F'=f\)，则 \(\frac{d}{dy}F(x^2-y^2)=-2y f(x^2-y^2)\)。因此积分等于 \(\displaystyle\int_{-1}^1 x\left[(1-x^3)+F(x^2-1)-F(x^2-x^6)\right]dx\)。两个含 \(F\) 的项都是奇函数，积分为零；又 \(\int_{-1}^1x(1-x^3)dx=-\frac25\)。答案为 \(\boxed{-\frac25}\)。
+
+\item[第 4 题] 先对 \(y\) 求偏导，由变上限积分求导得 \(z_y=x e^{xy}f(x-xy)\)。再对 \(x\) 求导：\(\displaystyle z_{xy}=e^{xy}\left[(1+xy)f(x-xy)+x(1-y)f'(x-xy)\right]\)。
+
+\item[第 5 题] 令 \(a_n=n^{1/n}-1=\exp(\frac{\ln n}{n})-1\)。当 \(n\to\infty\) 时，\(a_n\sim\frac{\ln n}{n}\)，故 \(a_n\to0\)；并且 \(n\ge3\) 时 \(a_n\) 单调递减。因此由莱布尼茨判别法，原交错级数收敛。另一方面，\(\sum a_n\) 与 \(\sum\frac{\ln n}{n}\) 同敛散，而后者发散，所以原级数绝对发散。结论：原级数条件收敛。
+
+\item[第 6 题] 该函数在 \(\mathbb R\) 上不一致连续。取 \(x_n=n\)、\(y_n=n+n^{-1/2}\)，则 \(|y_n-x_n|=n^{-1/2}\to0\)，但 \(f(y_n)-f(x_n)=2\sqrt n+n^{-1}+\sin(y_n)-\sin(x_n)\to+\infty\)，因为正弦项之差绝对值不超过 \(2\)。这与一致连续性要求的函数值差趋于零矛盾。
+
+\item[第 7 题] 函数 \(f\) 有界，且 \(\frac{f(x)}{1+x}\sin^n x\) 的绝对值被可积函数 \(\frac{|f(x)|}{1+x}\) 控制。对每个 \(x\in[0,\frac{\pi}{2})\)，有 \(\sin^n x\to0\)；端点 \(x=\frac{\pi}{2}\) 是零测集。因此由控制收敛定理，所求极限为 \(\boxed{0}\)。
+
+\item[第 8 题] 归纳可得 \(\displaystyle f_n(x)=\frac{x}{\sqrt{1+nx^2}}\)。当公式对 \(n\) 成立时，\(\displaystyle f_{n+1}(x)=\frac{f_n(x)}{\sqrt{1+f_n(x)^2}}=\frac{x}{\sqrt{1+(n+1)x^2}}\)，故归纳成立。并且对所有 \(x\in\mathbb R\)，\(\displaystyle |f_n(x)|=\frac{|x|}{\sqrt{1+nx^2}}\le\frac1{\sqrt n}\)。所以 \(\sup_{x\in\mathbb R}|f_n(x)-0|\le n^{-1/2}\to0\)，函数列在 \(\mathbb R\) 上一致收敛于零函数。
+
+\item[第 9 题] （1）设两端极限的共同值为 \(L\)。若 \(L\) 有限，将 \(f\) 在端点延拓为 \(f(a)=f(b)=L\)，所得函数在 \([a,b]\) 上连续、在 \((a,b)\) 内可导，由罗尔定理存在 \(\xi\in(a,b)\) 使 \(f'(\xi)=0\)。若共同极限为 \(+\infty\) 或 \(-\infty\)，则函数在两端趋于同一无穷方向，分别在区间内部取得最小值或最大值，且该极值点为内点，故导数为零。 （2）令 \(M=\sup_{[a,b]}|f''(x)|\)，并令 \(q(x)=\frac M2(x-a)(b-x)\)。有 \(q''=-M\)，所以 \((f-q)''=f''+M\ge0\)，由凸函数端点弦线性质得 \(f-q\le0\)，即 \(f\le q\)。同理，\((f+q)''=f''-M\le0\)，故 \(f+q\ge0\)，即 \(f\ge-q\)。于是 \(|f(x)|\le q(x)\le\frac M2\frac{(b-a)^2}{4}=\frac18(b-a)^2M\)，结论成立。
+
+\item[第 10 题] （1）当 \(x\ge0\) 时，\(0<3^{-nx}\le1\)，故级数由收敛级数 \(\sum_{n=1}^\infty(1+n^2)^{-1}\) 控制，收敛。当 \(x<0\) 时，通项 \(3^{n|x|}/(1+n^2)\) 不趋于零，级数发散。因此定义域恰为 \([0,+\infty)\)。 （2）在 \([0,+\infty)\) 上，级数各项连续，且其绝对值不超过 \((1+n^2)^{-1}\)，由 Weierstrass 判别法知级数一致收敛，故和函数连续。 （3）对每项求导得 \(\displaystyle -\frac{n\ln3\,3^{-nx}}{1+n^2}\)。任取 \(\delta>0\)，在 \([\delta,+\infty)\) 上这些导数的绝对值不超过 \(\frac{n\ln3\,3^{-n\delta}}{1+n^2}\)，其级数收敛，故导数级数一致收敛。逐项求导定理表明 \(f\) 在 \([\delta,+\infty)\) 上可导且导函数连续。由于 \(\delta>0\) 任意，结论在 \((0,+\infty)\) 上成立。
+
+\item[第 11 题] 记左端为 \(I(x)\)。积分在零点附近有界，在无穷远处绝对收敛。对 \(x\) 求导时，被积函数的导数为 \(e^{-t}\cos(tx)\)，其绝对值不超过可积函数 \(e^{-t}\)，故可在积分号下求导：\(\displaystyle I'(x)=\int_0^{+\infty}e^{-t}\cos(tx)\,dt=\frac{1}{1+x^2}\)。又 \(I(0)=0\)，因此 \(I(x)=\arctan x\)，等式对所有实数 \(x\) 成立。
+\end{description}
+\end{document}

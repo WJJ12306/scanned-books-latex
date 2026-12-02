@@ -1,0 +1,101 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京科技大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （40 分）一、解答如下问题，每题 10 分，共 40 分：
+
+(1) 求极限 \(\lim_{x\to+\infty}\left(\cos\frac1x\right)^{x^2}\)。
+
+(2) 已知函数 \(u(x,y)\) 满足 \(2\frac{\partial^2u}{\partial x^2}+3\frac{\partial u}{\partial x}+3\frac{\partial u}{\partial y}-2\frac{\partial^2u}{\partial y^2}=0\)。求 \(a,b\) 的值，使得在变换 \(u(x,y)=v(x,y)e^{ax+by}\) 下，上述等式可化为函数 \(v(x,y)\) 的不含一阶偏导数的等式。
+
+(3) 计算极限 \(\lim_{n\to\infty}\left(\frac1{\sqrt{n^2+1}}+\frac1{\sqrt{n^2+2^2}}+\cdots+\frac1{\sqrt{n^2+n^2}}\right)\)。
+
+(4) 设函数 \(f(x)\) 连续，且 \(\lim_{x\to0}\frac{f(x)}x=1\)，\(g(x)=\int_0^1 f(xt)\,dt\)，求 \(g'(x)\)，并讨论 \(g'(x)\) 在 \(x=0\) 处是否连续。
+
+\item[第 2 题] （15 分）二、（15分）设 \(f(x)\) 在 \([0,1]\) 上连续，在 \((0,1)\) 上可导，且对任何 \(x\in(0,1)\)，有 \(|f'(x)|\le M\)。证明：对任何正整数 \(n\)，有 \(\left|\int_0^1 f(x)\,dx-\frac1n\sum_{i=1}^n f\left(\frac{i}{n}\right)\right|\le\frac Mn\)。其中 \(M\) 是一个与 \(x\) 无关的常数。
+
+\item[第 3 题] （15 分）三、（15分）利用确界原理证明定义在闭区间上的连续函数必然是有界的。
+
+\item[第 4 题] （15 分）四、（15分）设数列 \(\{a_n\}\) 为单调递减的非负数列。证明：级数 \(\sum_{n=1}^{\infty}a_n\) 与 \(\sum_{n=1}^{\infty}2^n a_{2^n}\) 具有相同的敛散性。
+
+\item[第 5 题] （15 分）五、（15分）解答如下问题：
+
+(1) 求函数 \(f(x)=|x|\)，\(x\in[-\pi,\pi]\) 的傅里叶级数。
+
+(2) 证明 \(\sum_{k=1}^{\infty}\frac1{k^2}=\frac{\pi^2}{6}\)。
+
+\item[第 6 题] （15 分）三、（15分）利用确界原理证明定义在闭区间上的连续函数必然是有界的。
+
+\item[第 7 题] （15 分）七、（15分）计算三重积分 \(I=\iiint_{r<10}[r] \,dx\,dy\,dz\)，其中 \(r=\sqrt{x^2+y^2+z^2}\)，\([r]\) 表示不超过 \(r\) 的最大整数。
+
+\item[第 8 题] （15 分）八、（15分）设 \(a>2,b>2\)，函数 \(f(u)\) 连续可微，\(S\) 为曲面 \(z=x^2+y^2\) 与 \(z=8-x^2-y^2\) 所围立体的表面，方向取外侧。计算第二型曲面积分 \(I=\iint_S \frac{2}{b+y}f\left(\frac{a+x}{(b+y)^2}\right)dy\,dz+\frac{1}{a+x}f\left(\frac{a+x}{(b+y)^2}\right)dz\,dx+z\,dx\,dy\)。
+
+\item[第 9 题] （10 分）九、（10分）设 \(F(x),G(x)\) 连续可微，且 \(F(0)=F(4),\ G(0)=G(4)\)。区域 \(D\) 由 \(y=x,\ y=4x,\ xy=1,\ xy=4\) 围成，其边界 \(\partial D\) 取逆时针方向。计算曲线积分 \(I=\oint_{\partial D}\frac{F(xy)}x\,dx+\frac{G(xy)}y\,dy\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] (1) 令 \(L\) 为所求极限，则 \(\ln L=x^2\ln\cos(1/x)\to-\tfrac12\)，故 \(L=e^{-1/2}\)。
+
+(2) 代入并除以 \(e^{ax+by}\)，得 \(2v_{xx}-2v_{yy}+(4a+3)v_x+(3-4b)v_y+(2a^2+3a+3b-2b^2)v=0\)。令一阶项系数为零，得 \(a=-\tfrac34,b=\tfrac34\)；此时零阶项系数也为零，化为 \(2v_{xx}-2v_{yy}=0\)。
+
+(3) 该和为 \(\frac1n\sum_{k=1}^n\frac1{\sqrt{1+(k/n)^2}}\)，是黎曼和，极限为 \(\int_0^1\frac{dx}{\sqrt{1+x^2}}=\ln(1+\sqrt2)\)。
+
+(4) 对 \(x\ne0\)，由换元及微积分基本定理，\(g(x)=\frac1x\int_0^x f(s)\,ds\)，所以 \(g'(x)=\frac{xf(x)-\int_0^x f(s)\,ds}{x^2}\)。又由题设 \(f(0)=0\)，且 \(f(x)=x+o(x)\)，故 \(g'(0)=\lim_{x\to0}g(x)/x=\tfrac12\)。此外，\(xf(x)=x^2+o(x^2)\)，\(\int_0^x f(s)ds=\tfrac12x^2+o(x^2)\)，故 \(\lim_{x\to0}g'(x)=\tfrac12=g'(0)\)，因此 \(g'\) 在零点连续。
+
+\item[第 2 题] 由中值定理及端点处的连续性，对每个区间 \([(i-1)/n,i/n]\) 上的 \(x\)，有 \(|f(x)-f(i/n)|\le M(i/n-x)\)。因此 \(\left|\int_0^1 f(x)dx-\frac1n\sum_{i=1}^n f(i/n)\right|\le\sum_{i=1}^n\int_{(i-1)/n}^{i/n}|f(x)-f(i/n)|dx\le n\cdot\frac{M}{2n^2}=\frac{M}{2n}\le\frac Mn\)。
+
+\item[第 3 题] 设区间为 \([a,b]\)，且 \(a<b\)。令 \(A=\{c\in[a,b]:f\text{ 在 }[a,c]\text{ 上有界}\}\)。由 \(f\) 在 \(a\) 处连续，\(A\) 非空。令 \(c_0=\sup A\)。由 \(f\) 在 \(c_0\) 处连续，存在 \(\delta>0\)，使 \(f\) 在 \((c_0-\delta,c_0+\delta)\cap[a,b]\) 上有界。由上确界定义，可取 \(c\in A\) 且 \(c>c_0-\delta\)；结合 \([a,c]\) 上有界，知 \([a,c_0]\) 上有界，故 \(c_0\in A\)。若 \(c_0<b\)，连续性又使 \(f\) 在 \([c_0,c_0+\varepsilon]\) 上有界（某个 \(\varepsilon>0\)），于是 \([a,c_0+\varepsilon]\) 上有界，与 \(c_0=\sup A\) 矛盾。因此 \(c_0=b\)，\(f\) 在 \([a,b]\) 上有界。若 \(a=b\)，结论显然成立。
+
+\item[第 4 题] 对 \(k\ge1\)，由单调性，在每个分组 \(2^k\le n<2^{k+1}\) 中有 \(a_{2^{k+1}}\le a_n\le a_{2^k}\)，因此 \(2^k a_{2^{k+1}}\le\sum_{n=2^k}^{2^{k+1}-1}a_n\le2^k a_{2^k}\)。记 \(c_k=2^k a_{2^k}\)，则分组和介于 \(c_{k+1}/2\) 与 \(c_k\) 之间。故 \(\sum_k c_k\) 收敛蕴含 \(\sum_n a_n\) 收敛；反之，若 \(\sum_n a_n\) 收敛，则由下界得 \(\sum_k c_{k+1}\le2\sum_n a_n<\infty\)，从而 \(\sum_k c_k\) 收敛。有限个初始项不影响敛散性，结论成立。
+
+\item[第 5 题] (1) \(|x|\) 为偶函数，故 \(b_n=0\)，且 \(a_0/2=\pi/2\)。计算得 \(a_n=\frac2\pi\int_0^\pi x\cos(nx)dx=\frac{2}{\pi}\frac{(-1)^n-1}{n^2}\)。因此其傅里叶级数为 \(\frac\pi2-\frac4\pi\sum_{k=0}^{\infty}\frac{\cos((2k+1)x)}{(2k+1)^2}\)。
+
+(2) 在上式取 \(x=0\)，得 \(\sum_{k=0}^{\infty}(2k+1)^{-2}=\pi^2/8\)。令 \(S=\sum_{k=1}^{\infty}k^{-2}\)，偶数项之和为 \(S/4\)，奇数项之和为 \(\pi^2/8\)，故 \(S=S/4+\pi^2/8\)，从而 \(S=\pi^2/6\)。
+
+\item[第 6 题] 设函数 \(f\) 在闭区间 \([a,b]\) 上连续。若 \(a=b\)，结论显然。以下设 \(a<b\)。令 \(E=\{x\in[a,b]:f\text{ 在 }[a,x]\text{ 上有界}\}\)。由于 \(a\in E\)，且 \(E\) 有上界 \(b\)，由确界原理，存在 \(c=\sup E\)。
+
+由 \(f\) 在 \(c\) 处连续，存在 \(\delta>0\)，使得当 \(x\in[a,b]\) 且 \(|x-c|<\delta\) 时，\(|f(x)|\le |f(c)|+1\)。由上确界的定义，可取 \(x_0\in E\)，使 \(x_0>c-\delta/2\)。\(f\) 在 \([a,x_0]\) 上有界，而在 \([x_0,c]\) 上也有界，故 \(f\) 在 \([a,c]\) 上有界。
+
+若 \(c<b\)，取 \(y\in(c,\min\{b,c+\delta/2\}]\)，则 \(f\) 在 \([c,y]\) 上有界，因而在 \([a,y]\) 上有界，即 \(y\in E\)，这与 \(c=\sup E\) 矛盾。因此 \(c=b\)，故 \(f\) 在 \([a,b]\) 上有界。
+
+\item[第 7 题] 用球坐标分层，在 \(k\le r<k+1\) 上有 \([r]=k\)，故 \(I=4\pi\sum_{k=0}^{9}k\int_k^{k+1}r^2dr=\frac{4\pi}{3}\sum_{k=0}^{9}k((k+1)^3-k^3)\)。利用 \(\sum_{k=1}^9 k=45\)、\(\sum_{k=1}^9 k^2=285\)、\(\sum_{k=1}^9 k^3=2025\)，括号内的和为 \(3\cdot2025+3\cdot285+45=6975\)，所以 \(I=9300\pi\)。
+
+\item[第 8 题] 令 \(U=(a+x)/(b+y)^2\)。由 (a>2,b>2)，被积向量场在立体及其边界的邻域内连续可微，且
+\[
+\frac{\partial}{\partial x}\left(\frac{2f(U)}{b+y}\right)+\frac{\partial}{\partial y}\left(\frac{f(U)}{a+x}\right)+\frac{\partial z}{\partial z}
+=\frac{2f'(U)}{(b+y)^3}-\frac{2f'(U)}{(b+y)^3}+1=1.
+\]
+由高斯公式，积分等于立体的体积。两曲面交于 \(x^2+y^2=4\)，因此
+\[
+I=\int_0^2(8-2r^2)2\pi r\,dr=16\pi.
+\]
+
+\item[第 9 题] 按两条双曲线与两条直线围成的全部有界部分取 \(D\)，它由第一、第三象限中两个分支组成。令 \(P=F(xy)/x\)、\(Q=G(xy)/y\)，在两个分支上分别用格林公式，有
+\[
+I=\iint_D\bigl(G'(xy)-F'(xy)\bigr)\,dx\,dy.
+\]
+在第一象限分支作变换 \(u=xy,\ v=y/x\)，得到 \(1\le u\le4\)、\(1\le v\le4\)，且 \(dx\,dy=\frac{1}{2v}\,du\,dv\)。故该分支的积分为
+\[
+\frac12\int_1^4\frac{dv}{v}\int_1^4\bigl(G'(u)-F'(u)\bigr)\,du
+=\ln2\,[G(4)-G(1)-F(4)+F(1)].
+\]
+第三象限分支在中心对称变换 \((x,y)\mapsto(-x,-y)\) 下与第一象限分支对应，贡献相同。因此
+\[
+\boxed{I=2\ln2\,[G(4)-G(1)-F(4)+F(1)]}.
+\]
+题给 \(F(0)=F(4)\)、\(G(0)=G(4)\) 不足以进一步确定该表达式的数值。
+\end{description}
+\end{document}

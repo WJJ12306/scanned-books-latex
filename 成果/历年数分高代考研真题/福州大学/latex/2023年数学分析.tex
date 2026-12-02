@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 福州大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）设 \(a_1>0\)，且 \(a_{n+1}=\frac{3(1+a_n)}{3+a_n}\ (n=1,2,\ldots)\)，证明数列 \(\{a_n\}\) 收敛，并求出极限。
+
+\item[第 2 题] （20 分）二、（20分）证明：闭区间 \([a,b]\) 上的连续函数 \(f(x)\)，如果满足端点处函数值异号，则 \(f(x)\) 在开区间 \((a,b)\) 内存在零点，即存在 \(\xi\in(a,b)\)，使 \(f(\xi)=0\)。
+
+\item[第 3 题] （20 分）三、（20分）设函数 \(f(x)\) 在 \([0,1]\) 上可微，当 \(x\in(0,1)\) 时，\(0<f'(x)<1\)，\(f(0)=0\)。证明：\(\left(\int_0^1 f(x)\,dx\right)^2>\int_0^1 f^3(x)\,dx\)。
+
+\item[第 4 题] （20 分）四、（20分）证明：\(\zeta(x)=\sum_{n=1}^{\infty}\frac1{n^x}\) 在 \((1,+\infty)\) 连续，并有连续的各阶导函数。
+
+\item[第 5 题] （20 分）五、（20分）设 \(f(x,y)=|x-y|\varphi(x,y)\)，其中 \(\varphi(x,y)\) 在点 \((0,0)\) 的某邻域连续。（1）\(\varphi(x,y)\) 在什么条件下，偏导数 \(f_x(0,0),f_y(0,0)\) 存在？（2）\(\varphi(x,y)\) 在什么条件下，\(f(x,y)\) 在点 \((0,0)\) 处可微？
+
+\item[第 6 题] （20 分）六、（20分）设 \(A,B>0\) 且 \(\gamma\ne0\)。求平面 \(\alpha x+\beta y+\gamma z=0\) 与圆柱面 \(\frac{x^2}{A^2}+\frac{y^2}{B^2}=1\) 截出的椭圆面积。
+
+\item[第 7 题] （15 分）七、（15分）求曲面积分 \(\iint_S(x^2\cos^2\alpha+y^2\cos^2\beta+z^2\cos^2\gamma)\,dS\)。其中 \(S:\ x^2+y^2=z^2,\ 0\le z\le1\)，\(\cos\alpha,\cos\beta,\cos\gamma\) 为外法线方向余弦。
+
+\item[第 8 题] （15 分）八、（15分）讨论级数 \(\displaystyle\sum_{n=1}^{\infty}\left(1+\frac12+\cdots+\frac1n\right)\frac{\sin\frac{n\pi}{2}}{n}\) 的敛散性。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(T(x)=\frac{3(1+x)}{3+x}\)。对 \(x>0\)，有 \(T(x)>0\)，且 \(T'(x)=\frac{6}{(3+x)^2}>0\)。方程 \(T(x)=x\) 的正根为 \(\sqrt3\)，并且 \(T(x)-x=\frac{3-x^2}{3+x}\)。若 \(a_1<\sqrt3\)，由 \(T\) 单调递增可归纳得 \(a_n<\sqrt3\)，且 \(a_{n+1}>a_n\)，故数列递增有上界，因而收敛。若 \(a_1>\sqrt3\)，同理 \(a_n>\sqrt3\) 且数列递减有下界，也收敛；若 \(a_1=\sqrt3\)，数列为常数列。设极限为 \(L>0\)，由递推式得 \(L=\frac{3(1+L)}{3+L}\)，故 \(L^2=3\)，于是 \(L=\sqrt3\)。
+
+\item[第 2 题] 端点函数值异号意味着 \(f(a)f(b)<0\)。不妨设 \(f(a)<0<f(b)\)（另一种情形同理）。由介值定理，连续函数 \(f\) 在 \([a,b]\) 上取到介于 \(f(a)\) 与 \(f(b)\) 之间的值 \(0\)，故存在 \(\xi\in[a,b]\) 使 \(f(\xi)=0\)。由于 \(f(a)\ne0\)、\(f(b)\ne0\)，该点只能属于 \((a,b)\)。
+
+\item[第 3 题] 由中值定理，对 \(0\le t<x\le1\)，有 \(0<f(x)-f(t)<x-t\)。特别地，\(0<f(x)<x\)（\(x>0\)）。对固定的 \(x>0\)，在 \(t\in[x-f(x),x]\) 上，\(f(t)>f(x)-x+t\)，所以 \(\int_0^x f(t)\,dt>\int_{x-f(x)}^x(f(x)-x+t)\,dt=\frac{f^2(x)}2\)。乘以 \(2f(x)>0\)，再对 \(x\) 积分，得 \(\int_0^1 f^3(x)\,dx<2\int_0^1 f(x)\int_0^x f(t)\,dt\,dx\)。而 \(2\int_0^1 f(x)\int_0^x f(t)\,dt\,dx=\left(\int_0^1 f(x)\,dx\right)^2\)，故所证不等式成立。
+
+\item[第 4 题] 任取紧区间 \([1+\delta,M]\subset(1,+\infty)\)，其中 \(\delta>0\)。对任意整数 \(k\ge0\)，级数 \(\sum_{n=1}^{\infty}\frac{(-\ln n)^k}{n^x}\) 在该区间上一致收敛：其各项绝对值不超过 \((\ln n)^k/n^{1+\delta}\)，而该数项级数收敛。因此原级数在此区间一致收敛，且各阶逐项求导所得级数也一致收敛。由一致收敛级数的逐项求导定理，\(\zeta\) 在该区间具有连续各阶导数，且 \(\zeta^{(k)}(x)=\sum_{n=1}^{\infty}\frac{(-\ln n)^k}{n^x}\)。紧区间任意，结论在整个 \((1,+\infty)\) 上成立。
+
+\item[第 5 题] 记 \(c=\varphi(0,0)\)，则 \(f(0,0)=0\)。有 \(\frac{f(h,0)-f(0,0)}h=\operatorname{sgn}(h)\varphi(h,0)\)，其左右极限相等当且仅当 \(c=0\)；同理，\(\frac{f(0,k)-f(0,0)}k=-\operatorname{sgn}(k)\varphi(0,k)\)，故两个偏导数（各自及同时）存在当且仅当 \(\varphi(0,0)=0\)，且此时均为 \(0\)。若 \(\varphi(0,0)=0\)，由连续性有 \(\varphi(h,k)=o(1)\)，且 \(|h-k|\le\sqrt2\sqrt{h^2+k^2}\)，于是 \(f(h,k)=o(\sqrt{h^2+k^2})\)，故 \(f\) 在原点可微，微分为零。反之，可微必有偏导数，因而必有 \(\varphi(0,0)=0\)。所以两问的条件均为 \(\varphi(0,0)=0\)。
+
+\item[第 6 题] 平面可写为 \(z=-\frac{\alpha}{\gamma}x-\frac{\beta}{\gamma}y\)。将椭圆投影到 \(xy\) 平面，所得椭圆面积为 \(\pi AB\)。图形 \(z=z(x,y)\) 的面积伸缩因子为 \(\sqrt{1+z_x^2+z_y^2}=\sqrt{1+\frac{\alpha^2+\beta^2}{\gamma^2}}\)，故所求面积为 \(\boxed{\pi AB\frac{\sqrt{\alpha^2+\beta^2+\gamma^2}}{|\gamma|}}\)。
+
+\item[第 7 题] 取参数化 \((x,y,z)=(z\cos\theta,z\sin\theta,z)\)，其中 \(0\le z\le1\)、\(0\le\theta\le2\pi\)。单位法向量可取 \((\cos\theta,\sin\theta,-1)/\sqrt2\) 或其相反向量，故 \(\cos^2\alpha=\cos^2\theta/2\)、\(\cos^2\beta=\sin^2\theta/2\)、\(\cos^2\gamma=1/2\)，且 \(dS=\sqrt2 z\,d\theta\,dz\)。因此积分为 \(\frac{\sqrt2}{2}\int_0^1z^3\,dz\int_0^{2\pi}(\cos^4\theta+\sin^4\theta+1)\,d\theta\)。利用 \(\int_0^{2\pi}(\cos^4\theta+\sin^4\theta+1)\,d\theta=\frac{7\pi}{2}\)，得所求为 \(\boxed{\frac{7\pi\sqrt2}{16}}\)。
+
+\item[第 8 题] 记 \(H_n=1+\frac12+\cdots+\frac1n\)。偶数项为零；令 \(n=2k+1\)，奇数项为 \((-1)^k\frac{H_{2k+1}}{2k+1}\)。数列 \(H_n/n\) 递减，因为 \(H_{n+1}/(n+1)<H_n/n\) 等价于 \(n/(n+1)<H_n\)，后者成立；且 \(H_n/n\to0\)。故奇数项构成的交错级数收敛，原级数收敛。其绝对值级数包含 \(\sum_{k=0}^{\infty}\frac{1}{2k+1}\)，因为 \(H_{2k+1}\ge1\)，而该级数发散。因此原级数条件收敛。
+\end{description}
+\end{document}

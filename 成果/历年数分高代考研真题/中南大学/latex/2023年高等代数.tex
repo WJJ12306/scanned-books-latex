@@ -1,0 +1,89 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中南大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （16 分）（16分）设 \(f_1(x),f_2(x),\ldots,f_n(x)\) 为 \(n\ (n\ge 2)\) 个实系数多项式，且
+\[
+(x^n+x^{n-1}+\cdots+x+1)\mid\bigl[x^{n-1}f_1(x^{n+1})+x^{n-2}f_2(x^{n+1})+\cdots+f_n(x^{n+1})\bigr].
+\]
+证明：\(f_k(1)=0\ (k=1,2,\ldots,n)\)。
+
+\item[第 2 题] （16 分）（16分）计算 \(n+1\) 阶行列式
+\[
+D_{n+1}=\begin{vmatrix}
+a&-1&0&0&\cdots&0\\
+ax&a&-1&0&\cdots&0\\
+ax^2&ax&a&-1&\cdots&0\\
+ax^3&ax^2&ax&a&\cdots&0\\
+\vdots&\vdots&\vdots&\vdots&\ddots&\vdots\\
+ax^n&ax^{n-1}&ax^{n-2}&ax^{n-3}&\cdots&a
+\end{vmatrix}.
+\]
+
+\item[第 3 题] （16 分）（16分）已知实系数方程组 \(AX=b\) 有唯一解，其中 \(A\) 为 \(m\times n\) 矩阵（\(m\ge n\)），\(b\) 为 \(m\) 维向量。证明：\(A'A\) 非奇异，且这个唯一解为 \(X=(A'A)^{-1}A'b\)。
+
+\item[第 4 题] （16 分）（16分）设 \(A\) 为 \(m\times n\) 实矩阵，\(n_1,n_2,\ldots,n_{n-r}\) 是方程组 \(AX=0\) 的基础解系，\(B=(n_1,n_2,\ldots,n_{n-r})\)。证明：如果 \(n\times t\) 矩阵 \(C\) 满足 \(AC=0\)，则存在唯一的矩阵 \(D\) 使得 \(C=BD\)。
+
+\item[第 5 题] （16 分）（16分）设 \(A_1,A_2,B_1,B_2\) 是 \(n\) 阶方阵，\(A_2,B_2\) 可逆。证明：存在可逆矩阵 \(P,Q\)，使得 \(B_i=PA_iQ\ (i=1,2)\) 成立的充分必要条件是 \(A_1A_2^{-1}\) 与 \(B_1B_2^{-1}\) 相似。
+
+\item[第 6 题] （20 分）（20分）设 \(A\) 为 \(n\) 阶实对称正定矩阵，\(B\) 为 \(n\) 阶实反对称矩阵，证明：\(|A+B|>0\)。
+
+\item[第 7 题] （16 分）（16分）设 \(\sigma\) 为 \(n\) 维线性空间 \(V\) 的可逆线性变换，且 \(W\) 是 \(\sigma\)-不变子空间。证明：\(W\) 是 \(\sigma^{-1}\)-不变子空间。
+
+\item[第 8 题] （18 分）（18分）设 \(A,B,C,D\) 为两两可交换的 \(n\) 阶实方阵，且 \(AC+BD=E\)（\(E\) 为 \(n\) 阶单位矩阵），并设 \(ABX=0\)、\(BX=0\)、\(AX=0\) 的解空间分别为 \(W,V_1,V_2\)，证明：\(W=V_1\oplus V_2\)。
+
+\item[第 9 题] （16 分）（16分）设 \(V_1,V_2\) 是 \(n\) 维欧氏空间 \(V\) 的两个子空间，且 \(\dim(V_1)<\dim(V_2)\)。证明：\(V_2\) 中必有一个非零向量 \(\alpha\) 使得 \(\alpha\perp V_1\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(c_k=f_k(1)\)，并设 \(g(t)=\sum_{k=1}^n c_k t^{n-k}\)，则 \(\deg g\le n-1\)。多项式 \(x^n+x^{n-1}+\cdots+x+1\) 的根是满足 \(\zeta^{n+1}=1\) 且 \(\zeta\ne1\) 的 \(n\) 个互异复数。由题设整除关系，对每个这样的 \(\zeta\)，代入得 \(g(\zeta)=0\)。因此次数不超过 \(n-1\) 的多项式 \(g\) 有 \(n\) 个互异根，只能恒为零，故所有系数 \(c_k=0\)，即 \(f_k(1)=0\ (k=1,2,\ldots,n)\)。
+
+\item[第 2 题] 按从下到上的顺序，对第 \(i\) 行（\(i=n+1,n,\ldots,2\)）作行变换 \(R_i\leftarrow R_i-xR_{i-1}\)，此时第 \(i-1\) 行仍是原行。变换后第一行不变，其余各行只有主对角线上的 \(a+x\) 和紧邻其右侧的 \(-1\) 非零。因此所得矩阵为上三角矩阵，主对角线元素为 \(a,a+x,\ldots,a+x\)。行列式不变，故
+\[
+D_{n+1}=a(a+x)^n.
+\]
+
+\item[第 3 题] 设唯一解为 \(X_0\)。若存在非零向量 \(y\) 使 \(Ay=0\)，则 \(X_0+y\) 也是方程组的解，与解的唯一性矛盾。因此 \(\ker A=\{0\}\)。对任意非零向量 \(y\)，有
+\[
+y'A'Ay=(Ay)'(Ay)=\|Ay\|^2>0,
+\]
+故 \(A'A\) 正定，从而非奇异。由 \(AX_0=b\)，左乘 \(A'\) 得 \(A'AX_0=A'b\)，于是 \(X_0=(A'A)^{-1}A'b\)。
+
+\item[第 4 题] 把 \(C\) 的列记为 \(c_1,\ldots,c_t\)。由 \(AC=0\)，每个 \(c_j\) 都属于 \(\ker A\)。而 \(n_1,\ldots,n_{n-r}\) 是 \(\ker A\) 的一组基，所以对每个 \(j\)，存在唯一的系数 \(d_{1j},\ldots,d_{n-r,j}\)，使 \(c_j=\sum_{i=1}^{n-r}d_{ij}n_i\)。令 \(D=(d_{ij})\)，这些列等式合起来就是 \(C=BD\)。每列的基表示唯一，故 \(D\) 唯一。
+
+\item[第 5 题] 若存在可逆矩阵 \(P,Q\) 满足 \(B_i=PA_iQ\)，则
+\[
+B_1B_2^{-1}=PA_1Q(PA_2Q)^{-1}=P(A_1A_2^{-1})P^{-1},
+\]
+所以两矩阵相似。反之，若 \(B_1B_2^{-1}=P(A_1A_2^{-1})P^{-1}\)，其中 \(P\) 可逆，令 \(Q=A_2^{-1}P^{-1}B_2\)，则 \(Q\) 可逆，且 \(PA_2Q=B_2\)，同时
+\[
+PA_1Q=P(A_1A_2^{-1})P^{-1}B_2=B_1B_2^{-1}B_2=B_1.
+\]
+因此所给条件充分必要。
+
+\item[第 6 题] 对 \(0\le t\le1\)，令 \(M(t)=A+tB\)。若 \(M(t)x=0\)，则
+\[
+0=x'M(t)x=x'Ax+t x'Bx=x'Ax,
+\]
+因为 \(B'=-B\) 蕴含 \(x'Bx=0\)。由 \(A\) 正定可知 \(x=0\)，所以每个 \(M(t)\) 都非奇异，且 \(\det M(t)\ne0\)。\(\det M(t)\) 关于 \(t\) 连续，故在区间 \([0,1]\) 上不变号。又 \(\det M(0)=\det A>0\)，从而 \(|A+B|=\det M(1)>0\)。
+
+\item[第 7 题] 由 \(W\) 是 \(\sigma\)-不变子空间，\(\sigma(W)\subseteq W\)。由于 \(\sigma\) 可逆，其限制在 \(W\) 上为单射，故 \(\dim\sigma(W)=\dim W\)。有限维性给出 \(\sigma(W)=W\)。于是对任意 \(w\in W\)，存在 \(u\in W\) 使得 \(w=\sigma(u)\)，从而 \(\sigma^{-1}(w)=u\in W\)。因此 \(\sigma^{-1}(W)\subseteq W\)，即 \(W\) 是 \(\sigma^{-1}\)-不变子空间。
+
+\item[第 8 题] 若 \(x\in V_1=\ker B\) 或 \(x\in V_2=\ker A\)，则 \(ABx=0\)，所以 \(V_1,V_2\subseteq W\)。对任意 \(x\in W\)，由 \(AC+BD=E\) 得 \(x=ACx+BDx\)。利用矩阵两两可交换及 \(ABx=0\)，有 \(B(ACx)=AC(Bx)=CABx=0\)，故 \(ACx\in V_1\)；同理 \(A(BDx)=BD(Ax)=DABx=0\)，故 \(BDx\in V_2\)。所以 \(W=V_1+V_2\)。若 \(x\in V_1\cap V_2\)，则 \(Ax=Bx=0\)，从而 \(x=(AC+BD)x=CAx+DBx=0\)。故 \(V_1\cap V_2=\{0\}\)，因此 \(W=V_1\oplus V_2\)。
+
+\item[第 9 题] 取到 \(V_1\) 上的正交投影 \(P:V\to V_1\)，考虑其在 \(V_2\) 上的限制 \(P|_{V_2}:V_2\to V_1\)。因 \(\dim V_2>\dim V_1\)，该线性映射的核非零。取非零 \(\alpha\in\ker(P|_{V_2})\)，则 \(\alpha\in V_2\) 且 \(P\alpha=0\)。正交投影到 \(V_1\) 为零当且仅当向量与 \(V_1\) 正交，故 \(\alpha\perp V_1\)。
+\end{description}
+\end{document}

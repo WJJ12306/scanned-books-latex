@@ -1,0 +1,80 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 哈尔滨工业大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 判断以下命题正误，正确请给出证明，错误请给出反例。（1）函数 f(x) 在 \([a,+\infty)\) 上连续并且单调递增，若 f(x) 有上界，则 f(x) 在 \([a,+\infty)\) 上一致连续。（2）数列 \(\{a_n\}\) 收敛的充要条件是：对任意的正整数 p，有 \(\lim_{n\to\infty}|a_{n+p}-a_n|=0\)。（3）函数 f 在区间 I 上可导，且 f' 在 I 中每一点的某个相对邻域内有界，则 f' 在 I 上有界。（4）对于数列 \(\{a_n\},\{b_n\}\)，总有 \(a_n\le b_n\)，若 \(\sum_{n=1}^{\infty}b_n\) 收敛，则 \(\sum_{n=1}^{\infty}a_n\) 收敛。（5）已知二元函数 f(x,y) 在 (0,0) 处的两个偏导数存在，则 f(x,y) 在 (0,0) 处连续。
+
+\item[第 2 题] 设 f(x) 在 x=a 处可微，且 \(f(a)\ne0\)，求极限 \(\lim_{n\to\infty}\left(\frac{f\left(a+\frac1n\right)}{f(a)}\right)^n\)。
+
+\item[第 3 题] 设 f(x) 在 \(\mathbb R\) 上二次可微，且对任意的 h>0，有 \(f(x)\le\frac12\bigl(f(x+h)+f(x-h)\bigr)\)，证明：\(f''(x)\ge0\)。
+
+\item[第 4 题] 设 f(x) 在 \((-\infty,+\infty)\) 上连续，g(x) 在 \((-\infty,+\infty)\) 上一致连续且有界，证明：f(g(x)) 在 \((-\infty,+\infty)\) 上一致连续。若去掉“g(x) 有界”，则 f(g(x)) 是否一致连续？正确请给出证明，错误请给出反例。
+
+\item[第 5 题] 设 f(x) 在 [a,b] 上连续且不恒为零，同时 \(\int_a^b f(x)\,dx=0\)。（1）证明 f(x) 在 (a,b) 上有一个零点；（2）若 \(\int_a^b xf(x)\,dx=0\)，证明 f(x) 在 (a,b) 至少有两个零点。
+
+\item[第 6 题] 证明级数 \(\sum_{n=1}^{\infty}\left(\frac1{\sqrt n}-\sqrt{\ln\frac{n+1}{n}}\right)\) 收敛，并且其和小于 1。
+
+\item[第 7 题] 设函数列 \(f_n(x)=\left(\frac{\sin x}{x}\right)^n\)，说明 \(\{f_n(x)\}\) 在 (0,1) 上的一致收敛性。
+
+\item[第 8 题] 设 \(f(x,y)=\varphi(|xy|)\)，其中 \(\varphi\) 满足 \(\varphi(0)=0\)，且存在 \(\delta>0\)，使得 \(|u|<\delta\) 时有 \(|\varphi(u)|\le u^2\)。证明 f(x,y) 在 (0,0) 处可微。
+
+\item[第 9 题] 计算极限 \(\lim_{t\to0^+}\frac1{t^4}\iiint_{x^2+y^2+z^2\le t^2}f\left(\sqrt{x^2+y^2+z^2}\right)\,dx\,dy\,dz\)，其中 f(0)=0，f'(0)=2。
+
+\item[第 10 题] 计算曲面积分
+\[
+\iint_S(xy^2+z^3)\,dy\,dz+(yz^2+x^3)\,dz\,dx+(zx^2+a^3)\,dx\,dy,
+\]
+其中 S 为上半球面 \(z=\sqrt{a^2-x^2-y^2}\)（a>0），方向向上。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）正确。设 \(L=\sup_{x\ge a}f(x)\)。由单调性及有上界，\(f(x)\to L\)（\(x\to+\infty\)）。给定 \(\varepsilon>0\)，取 R 使 \(x\ge R\) 时 \(|f(x)-L|<\varepsilon/3\)。于是 \(x,y\ge R\) 时 \(|f(x)-f(y)|<2\varepsilon/3\)。另一方面，f 在紧区间 [a,R+1] 上一致连续。取相应的 \(\delta<1\)；若 \(|x-y|<\delta\)，则 x,y 要么都大于 R，要么都属于 [a,R+1]，故 f 在整个 \([a,+\infty)\) 上一致连续。（2）错误。取 \(a_n=\ln n\)。对每个固定正整数 p，\(|a_{n+p}-a_n|=\ln(1+p/n)\to0\)，但 \(a_n\) 发散。（3）错误。取 \(I=\mathbb R\)、\(f(x)=x^2\)，则 f'(x)=2x 在每一点有限（且局部有界），但在 I 上无界。（4）错误。取 \(a_n=-1\)、\(b_n=0\)，则 \(a_n\le b_n\)，\(\sum b_n=0\) 收敛，而 \(\sum a_n\) 发散。（5）错误。令 f(0,0)=0，且 \(f(x,y)=xy/(x^2+y^2)\)（\((x,y)\ne(0,0)\)）。两偏导数在原点均存在且为 0；但沿 y=x 趋近原点时 f(x,x)=1/2，故 f 在原点不连续。
+
+\item[第 2 题] 由 f 在 a 处可微，\(\frac{f(a+1/n)}{f(a)}=1+\frac{f'(a)}{nf(a)}+o(1/n)\)。因此 \(\lim_{n\to\infty}\left(\frac{f\left(a+\frac1n\right)}{f(a)}\right)^n=\exp\left(\frac{f'(a)}{f(a)}\right)\)。
+
+\item[第 3 题] 对任意 h>0，\(\frac{f(x+h)-2f(x)+f(x-h)}{h^2}\ge0\)。令 \(h\to0^+\)，由 f''(x) 存在，左边趋于 f''(x)，故 \(f''(x)\ge0\)。
+
+\item[第 4 题] 设 \(|g(x)|\le M\)。则 g 的值域包含于紧区间 [-M,M]，连续函数 f 在该区间上一致连续。又 g 在 \(\mathbb R\) 上一致连续，故复合函数 \(f\circ g\) 一致连续。去掉有界条件后结论不成立。取 \(g(x)=\sqrt{|x|}\)、\(f(t)=t^3\)。对任意 x,y，有 \(|g(x)-g(y)|\le\sqrt{|x-y|}\)，所以 g 一致连续；但 f(g(x))=\(|x|^{3/2}\)。取 \(x_n=n^2\)、\(y_n=n^2+1/n\)，则 \(|x_n-y_n|\to0\)，而 \(|f(g(y_n))-f(g(x_n))|=(n^2+1/n)^{3/2}-n^3\to3/2\)，故复合函数不一致连续。
+
+\item[第 5 题] （1）若 f 在 (a,b) 内没有零点，由连续性，f 在该区间恒取正值或恒取负值。又 f 不恒为零且连续，故其积分严格为正或严格为负，与积分为零矛盾。（2）由（1），f 至少有一个内点零点。若恰有一个内点零点 c，则 f 在 (a,c) 和 (c,b) 上分别不为零且各自符号固定。结合 \(\int_a^b f(x)\,dx=0\)，可知两侧符号相反。因此 (x-c)f(x) 在 (a,c) 与 (c,b) 上同号且不恒为零，故 \(\int_a^b(x-c)f(x)\,dx\ne0\)。但由两个积分条件，\(\int_a^b(x-c)f(x)\,dx=\int_a^bxf(x)\,dx-c\int_a^bf(x)\,dx=0\)，矛盾。因此至少有两个内点零点。
+
+\item[第 6 题] 对 \(n\ge1\)，有 \(\frac1{n+1}<\ln(1+1/n)<1/n\)。因此
+\[
+0<\frac1{\sqrt n}-\sqrt{\ln(1+1/n)}<\frac1{\sqrt n}-\frac1{\sqrt{n+1}}.
+\]
+右侧级数望远镜求和为 1，故原级数收敛且其和不超过 1。由于上述逐项上界在 n=1 时严格，原级数的和严格小于 1。
+
+\item[第 7 题] 对每个固定 \(x\in(0,1)\)，有 \(0<\sin x/x<1\)，故 \(f_n(x)\to0\)。点态极限为 0。但对每个 n，\(\sup_{0<x<1}|f_n(x)|=1\)，因为当 \(x\to0^+\) 时 \(\sin x/x\to1\)。因此 \(\sup_{0<x<1}|f_n(x)-0|=1\) 不趋于零，函数列在 (0,1) 上不一致收敛。
+
+\item[第 8 题] 令 \(r=\sqrt{x^2+y^2}\)。当 (x,y) 足够接近 (0,0) 时，\(|xy|<\delta\)，且 \(|xy|\le r^2/2\)。因此
+\[
+|f(x,y)-f(0,0)|=|\varphi(|xy|)|\le |xy|^2\le r^4/4=o(r).
+\]
+故 f 在原点可微，其全微分为零。
+
+\item[第 9 题] 由 f(0)=0、f'(0)=2，得 f(r)=2r+o(r)（\(r\to0^+\)）。用球坐标，积分为 \(4\pi\int_0^t f(r)r^2\,dr\)，故
+\[
+\frac{4\pi}{t^4}\int_0^t f(r)r^2\,dr=\frac{4\pi}{t^4}\int_0^t(2r+o(r))r^2\,dr\longrightarrow 2\pi.
+\]
+答案为 \(2\pi\)。
+
+\item[第 10 题] 令 \(F=(xy^2+z^3,\ yz^2+x^3,\ zx^2+a^3)\)，则 \(\nabla\cdot F=x^2+y^2+z^2\)。用底圆盘 D 将 S 封闭为上半球体。封闭曲面的外向通量为
+\[
+\iiint_{x^2+y^2+z^2\le a^2,\ z\ge0}(x^2+y^2+z^2)\,dV=2\pi\int_0^a r^4\,dr=\frac{2\pi a^5}{5}.
+\]
+底圆盘的外法向向下，且 F 的第三分量在 z=0 时为 \(a^3\)，故底盘通量为 \(-\pi a^5\)。于是 S 上向上通量为 \(\frac{2\pi a^5}{5}-(-\pi a^5)=\frac{7\pi a^5}{5}\)。
+\end{description}
+\end{document}

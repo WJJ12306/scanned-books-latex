@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 四川大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求下列极限：（1）\(\displaystyle \lim_{n\to\infty}\frac{1^3+3^3+5^3+\cdots +(2n+1)^3}{n^4}\)；（2）\(\displaystyle \lim_{n\to+\infty}\left(n-\frac{1}{\sqrt[n]{e}-1}\right)\)；（3）\(\displaystyle \lim_{x\to0}\frac{\cos(x^2)}{x}\left[1-\frac{\ln(1+x)}{x}\right]\)；（4）\(\displaystyle \lim_{x\to0}\frac{\int_0^x(u\tan u-\sin^2u)\,du}{x^5}\)。
+
+\item[第 2 题] 二、计算下列积分：（1）\(\displaystyle \int\frac{dx}{(2+\sin x)\cos x}\)；（2）\(\displaystyle \int_L\frac{(4x+y)\,dx+(y-x)\,dy}{4x^2+y^2}\)，其中 \(L\) 为右半圆周 \(x=\sqrt{1-y^2}\)，从点 \(A(0,-1)\) 到点 \(B(0,1)\)；（3）\(\displaystyle \iint_\Sigma x^2\,dy\,dz+z\,dx\,dy\)，其中 \(\Sigma\) 为 \(z=x^2+y^2\) 介于 \(z=0\) 与 \(z=1\) 之间的部分，方向取下侧；（4）\(\displaystyle \int_0^{+\infty}\frac{\sin^2 3x}{x^2}\,dx\)。
+
+\item[第 3 题] 三、求级数 \(\displaystyle \sum_{n=0}^{\infty}\frac{(n+1)^2}{4^n n!}\) 的和。
+
+\item[第 4 题] 四、设函数 \(z=z(x,y)\) 具有一阶连续偏导数，且满足下列微分方程：\((xy+z)\frac{\partial z}{\partial x}+(1-y^2)\frac{\partial z}{\partial y}=x+yz\)。令 \(u=yz-x\)，\(v=xz-y\)，\(w=xy-z\)，证明：\(\frac{\partial w}{\partial v}=0\)，并求方程的通解。
+
+\item[第 5 题] 五、设函数 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内可导，且 \(f(a)=f(b)\)，证明：存在两个不同的点 \(c,d\in(a,b)\)，使得 \(f'(c)=-f'(d)\)。
+
+\item[第 6 题] 六、设函数 \(f(x)\) 在 \([a,b]\) 上可积，且 \(\displaystyle\int_a^b f(x)\,dx>0\)，证明：存在 \([c,d]\subset[a,b]\)，使得 \(f(x)>0\)。
+
+\item[第 7 题] 七、求椭圆 \(18x^2+5y^2=45\) 到直线 \(4x+3y=16\) 的最短距离。
+
+\item[第 8 题] 八、证明：\(\displaystyle f(x)=\sum_{n=1}^{\infty}\frac{\sin nx}{n^2\sqrt[3]{n}}\) 在 \((-\infty,+\infty)\) 上连续且具有连续导函数。
+
+\item[第 9 题] 九、设函数 \(f(x)\) 在 \((-\infty,+\infty)\) 上一致连续，则存在正数 \(a,b\)，使得 \(|f(x)|\le a|x|+b\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）令 \(k=0,1,\ldots,n\)，则该式为 \(\frac1n\sum_{k=0}^n(2k/n+1/n)^3\)，是黎曼和，极限为 \(\int_0^1(2t)^3\,dt=2\)。 （2）由 \(e^{1/n}-1=\frac1n+\frac1{2n^2}+O(n^{-3})\)，得 \(\frac1{e^{1/n}-1}=n-\frac12+O(n^{-1})\)，故极限为 \(\frac12\)。 （3）\(\ln(1+x)/x=1-x/2+O(x^2)\)，且 \(\cos(x^2)\to1\)，所以原式为 \(\frac{1}{x}(x/2+O(x^2))(1+o(1))\to\frac12\)。 （4）当 \(u\to0\) 时，\(u\tan u=u^2+u^4/3+O(u^6)\)，\(\sin^2u=u^2-u^4/3+O(u^6)\)，故被积函数为 \(2u^4/3+O(u^6)\)。积分后原式为 \(\frac{2}{15}+O(x^2)\)，极限为 \(\frac{2}{15}\)。
+
+\item[第 2 题] （1）令 \(t=\sin x\)，则积分化为 \(\int\frac{dt}{(t+2)(1-t^2)}\)。部分分式分解为 \(-\frac1{3(t+2)}+\frac1{6(1-t)}+\frac1{2(1+t)}\)，故原积分为 \(-\frac13\ln|2+\sin x|-\frac16\ln|1-\sin x|+\frac12\ln|1+\sin x|+C\)（在 integrand 有定义的区间上）。 （2）取参数 \(x=\cos t,\ y=\sin t\)，\(-\pi/2\le t\le\pi/2\)，方向与题设一致。分子化为 \((-1-3\sin t\cos t)\,dt\)，分母为 \(4\cos^2t+\sin^2t\)。奇函数项积分为零，且 \(\int_{-\pi/2}^{\pi/2}\frac{dt}{4\cos^2t+\sin^2t}=\int_{-\infty}^{\infty}\frac{du}{u^2+4}=\frac\pi2\)，其中 \(u=\tan t\)。故积分为 \(-\frac\pi2\)。 （3）曲面向上的面积向量为 \((-2x,-2y,1)\,dx\,dy\)，向下则为 \((2x,2y,-1)\,dx\,dy\)。对应向量场为 \((x^2,0,z)\)，故积分为 \(\iint_{x^2+y^2\le1}(2x^3-x^2-y^2)\,dx\,dy=-\iint_{x^2+y^2\le1}(x^2+y^2)\,dx\,dy=-\frac\pi2\)。 （4）利用 \(\int_0^{+\infty}(1-\cos bx)/x^2\,dx=\pi b/2\)，并写成 \(\sin^2(3x)=(1-\cos6x)/2\)，得积分值 \(3\pi/2\)。
+
+\item[第 3 题] 令 \(t=1/4\)。由 \(\sum_{n=0}^{\infty}n^2t^n/n!=(t^2+t)e^t\)、\(\sum_{n=0}^{\infty}nt^n/n!=te^t\) 及 \(\sum_{n=0}^{\infty}t^n/n!=e^t\)，有 \(\sum_{n=0}^{\infty}(n+1)^2t^n/n!=(t^2+3t+1)e^t\)。代入得级数和为 \(\frac{29}{16}e^{1/4}\)。
+
+\item[第 4 题] 取特征向量场 \(X=(xy+z)\partial_x+(1-y^2)\partial_y+(x+yz)\partial_z\)。直接计算得 \(Xu=z(1-y^2)+y(x+yz)-(xy+z)=0\)，\(Xw=y(xy+z)+x(1-y^2)-(x+yz)=0\)，而 \(Xv=z(xy+z)+x(x+yz)-(1-y^2)=x^2+y^2+z^2+2xyz-1\)。记最后一式为 \(J\)；它也是 \((x,y,z)\mapsto(u,v,w)\) 的雅可比行列式。因此在 \(J\ne0\) 的局部坐标区域，\(X=J\partial_v\)，从而 \(\partial w/\partial v=0\)（固定 \(u\)）。积分得局部通解 \(w=\Phi(u)\)，即 \(xy-z=\Phi(yz-x)\)，其中 \(\Phi\) 为任意可微函数；取其能局部确定 \(z=z(x,y)\) 的正则分支。
+
+\item[第 5 题] 若 \(f\) 为常数，则在 \((a,b)\) 任取两个不同点即可。否则，\(f'\) 不可能在整个 \((a,b)\) 上恒非负或恒非正：若如此，由中值定理 \(f\) 单调，再结合 \(f(a)=f(b)\) 可得 \(f\) 为常数。因此存在点使导数为正，也存在点使导数为负。导函数具有达布介值性。取 \(\lambda>0\)，小于这两个导数值绝对值的较小者，则 \(\lambda\) 与 \(-\lambda\) 都是 \(f'\) 的值。分别取到这两个值的点为 \(c,d\)，因两导数值不同，\(c\ne d\)，且 \(f'(c)=-f'(d)\)。
+
+\item[第 6 题] 按黎曼可积理解。黎曼可积函数在几乎处处连续。若每个连续点处都有 \(f(x)\le0\)，则 \(f\le0\) 几乎处处，因而 \(\int_a^b f(x)\,dx\le0\)，矛盾。因此存在内点 \(x_0\) 是 \(f\) 的连续点且 \(f(x_0)>0\)。由连续性，存在 \(\delta>0\)，使得在 \((x_0-\delta,x_0+\delta)\cap[a,b]\) 上 \(f(x)>0\)。在此邻域内取一个非退化闭区间 \([c,d]\)，即得结论。
+
+\item[第 7 题] 由柯西不等式，\((4x+3y)^2\le(18x^2+5y^2)(16/18+9/5)=121\)，故椭圆上 \(4x+3y\le11\)，且在 \((x,y)=(10/11,27/11)\) 处取等号。点到直线的距离为 \(|4x+3y-16|/5\)，在椭圆上其最小值为 \((16-11)/5=1\)。
+
+\item[第 8 题] 原级数各项绝对值不超过 \(1/n^{7/3}\)，故由魏尔斯特拉斯判别法一致收敛。逐项求导所得级数为 \(\sum_{n=1}^{\infty}\cos(nx)/n^{4/3}\)，各项绝对值不超过 \(1/n^{4/3}\)，也一致收敛。由逐项求导定理，\(f\) 可导且 \(f'(x)=\sum_{n=1}^{\infty}\cos(nx)/n^{4/3}\)。原级数及导数级数均为连续函数列的一致收敛极限，故 \(f\) 与 \(f'\) 在全实轴连续。
+
+\item[第 9 题] 由一致连续性，存在 \(\delta>0\)，使得 \(|x-y|<\delta\) 时 \(|f(x)-f(y)|<1\)。对任意 \(x\)，取正整数 \(m>2|x|/\delta\)，并将从 \(0\) 到 \(x\) 的线段等分为 \(m\) 段。每段长度小于 \(\delta\)，故 \(|f(x)-f(0)|\le m\)。可取 \(m\le 2|x|/\delta+1\)，于是 \(|f(x)|\le |f(0)|+2|x|/\delta+1\)。取 \(a=2/\delta>0\)、\(b=|f(0)|+1>0\)，结论成立。
+\end{description}
+\end{document}

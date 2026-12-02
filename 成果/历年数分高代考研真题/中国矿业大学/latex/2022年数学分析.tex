@@ -1,0 +1,79 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国矿业大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）一、（15分）用数列极限的“\(\varepsilon-N\)”定义证明 \(\displaystyle\lim_{n\to\infty}\frac{n^5+1}{3n^5+n^3-3n+2}=\frac13\)。
+
+\item[第 2 题] （15 分）二、（15分）证明反常积分 \(\displaystyle I=\int_0^{+\infty}\frac{\ln x}{1+x^2}\,\mathrm{d}x\) 收敛并求其值。
+
+\item[第 3 题] （15 分）三、（15分）叙述实数系有限覆盖定理与聚点定理，并用有限覆盖定理证明聚点定理。
+
+\item[第 4 题] （15 分）（15分）设函数 \(f(x)\) 在 \([a,b]\) 上可积，且在 \([a,b]\) 上满足 \(|f(x)|\ge\lambda>0\)，\(\lambda\) 为常数，证明：\(\displaystyle\frac1{f(x)}\) 在 \([a,b]\) 上可积。
+
+\item[第 5 题] （15 分）（15分）计算曲线积分 \(\displaystyle I=\int_C\sqrt{x^2+y^2}\,dx+y\bigl[xy+\ln(x+\sqrt{x^2+y^2})\bigr]dy\)。其中 \(C\) 是 \(y=\sin x\) 上由 \(A(2\pi,0)\) 到 \(B(3\pi,0)\) 的一段。
+
+\item[第 6 题] （15 分）（15分）已知 \(x>0\)，证明：\(\displaystyle x-\frac{x^2}{2}<\ln(1+x)<x\)。
+
+\item[第 7 题] （15 分）（15分）证明：若 \(\displaystyle\sum_{n=1}^{\infty}a_n\) 绝对收敛，则 \(\displaystyle\sum_{n=1}^{\infty}a_n(a_1+a_2+\cdots+a_n)\) 绝对收敛。
+
+\item[第 8 题] （15 分）（15分）计算曲面积分 \(\displaystyle I=\iint_S 2x^3\,dy\,dz+2y^3\,dz\,dx+3(z^2-1)\,dx\,dy\)。其中 \(S\) 是由曲面 \(z=1-x^2-y^2\)（\(z\ge0\)）的上侧。
+
+\item[第 9 题] （15 分）九、（15分）设 $f(x)$ 在 $(0,1]$ 上可导，且 $\displaystyle\lim_{x\to0^+}\sqrt{x}f\prime(x)=A$，证明：$f(x)$ 在 $(0,1]$ 上一致连续。
+
+\item[第 10 题] （15 分）十、（15分）设数列 \(\{a_n\}\) 单调收敛于 0，证明：\(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n\cos nx\) 在 \([-\pi+\delta,\pi-\delta]\)（\(0<\delta<\pi\)）上一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 对正整数 \(n\)，有 \(n^3-3n+2=(n-1)^2(n+2)\ge0\)。因此
+\[
+\left|\frac{n^5+1}{3n^5+n^3-3n+2}-\frac13\right|=\frac{|1-n^3+3n|}{3(3n^5+n^3-3n+2)}\le\frac{n^3+3n+1}{9n^5}\le\frac{5}{9n^2}.
+\]
+任给 \(\varepsilon>0\)，取正整数 \(N>\sqrt{5/(9\varepsilon)}\)。当 \(n\ge N\) 时，上式小于 \(\varepsilon\)。由数列极限的定义，所求极限为 \(1/3\)。
+
+\item[第 2 题] 在 \((0,1]\) 上，\(\displaystyle\left|\frac{\ln x}{1+x^2}\right|\le-\ln x\)，而 \(\displaystyle\int_0^1-\ln x\,\mathrm{d}x<\infty\)，故该部分绝对收敛。在 \([1,+\infty)\) 上，以 \(x=1/t\) 代换可得
+\[
+\int_1^{+\infty}\frac{\ln x}{1+x^2}\,\mathrm{d}x=\int_0^1\frac{-\ln t}{1+t^2}\,\mathrm{d}t<\infty.
+\]
+因此原反常积分绝对收敛，且上述等式右端恰为 \(\displaystyle-\int_0^1\frac{\ln t}{1+t^2}\,\mathrm{d}t\)，故 \(I=0\)。
+
+\item[第 3 题] 有限覆盖定理：闭区间 \([a,b]\) 的任意开覆盖都有有限子覆盖。
+
+聚点定理：实数系中任一有界无限集合至少有一个聚点。
+
+证明：设有界无限集合 \(E\subset[a,b]\)。若 \(E\) 没有聚点，则对每个 \(x\in[a,b]\)，存在开邻域 \(U_x\)，使 \(U_x\cap E\) 至多含一个点。\(\{U_x:x\in[a,b]\}\) 是 \([a,b]\) 的开覆盖，由有限覆盖定理，可从中选出有限个集合覆盖 \([a,b]\)。于是 \(E\) 被有限个各自至多含一个 \(E\) 中点的集合覆盖，故 \(E\) 有限，矛盾。因此 \(E\) 至少有一个聚点。
+
+\item[第 4 题] 可积函数 \(f\) 有界，设其值域包含于 \([-M,M]\)。定义连续函数 \(G\)：当 \(|u|\ge\lambda\) 时取 \(G(u)=1/u\)，当 \(|u|\le\lambda\) 时取 \(G(u)=u/\lambda^2\)。两段在 \(u=\pm\lambda\) 处相接，故 \(G\) 连续。连续函数与黎曼可积函数复合仍黎曼可积，因此 \(G(f(x))\) 可积。由 \(|f(x)|\ge\lambda\)，有 \(G(f(x))=1/f(x)\)，结论成立。
+
+\item[第 5 题] 记 \(r=\sqrt{x^2+y^2}\)，并令 \(F(x,y)=\tfrac12\bigl(xr+y^2\ln(x+r)\bigr)\)。沿曲线所在区域 \(x>0\)，直接求导得 \(dF=r\,dx+(y\ln(x+r)+y/2)\,dy\)。因此 \(I=F(B)-F(A)-[y^2/4]_A^B+\int_Cxy^2\,dy\)。两端均有 \(y=0\)，且 \(F(B)-F(A)=((3\pi)^2-(2\pi)^2)/2=5\pi^2/2\)。又 \(\displaystyle\int_Cxy^2\,dy=\int_{2\pi}^{3\pi}x\sin^2x\cos x\,dx=-\frac13\int_{2\pi}^{3\pi}\sin^3x\,dx=-\frac49\)，其中分部积分后边界项为零。故 \(\displaystyle I=\frac{5\pi^2}{2}-\frac49\)。
+
+\item[第 6 题] 令 \(g(x)=\ln(1+x)-x+x^2/2\)，则 \(g(0)=0\)，且 \(g'(x)=x^2/(1+x)>0\)（\(x>0\)），所以 \(g(x)>0\)。再令 \(h(x)=x-\ln(1+x)\)，则 \(h(0)=0\)，且 \(h'(x)=x/(1+x)>0\)，所以 \(h(x)>0\)。两者合并即得所证不等式。
+
+\item[第 7 题] 由三角不等式，\(\displaystyle\sum_{n=1}^{\infty}\left|a_n(a_1+\cdots+a_n)\right|\le\sum_{n=1}^{\infty}|a_n|\sum_{k=1}^{n}|a_k|\le\left(\sum_{n=1}^{\infty}|a_n|\right)^2<\infty\)。因此所给级数绝对收敛。
+
+\item[第 8 题] 把积分看作向量场 \(\mathbf F=(2x^3,2y^3,3(z^2-1))\) 穿过曲面的向上通量。曲面为 \(z=g(x,y)=1-x^2-y^2\)，向上面积向量为 \((-g_x,-g_y,1)\,dx\,dy=(2x,2y,1)\,dx\,dy\)，投影区域为 \(x^2+y^2\le1\)。因此
+\[
+I=\iint_{x^2+y^2\le1}\bigl[4x^4+4y^4+3((1-x^2-y^2)^2-1)\bigr]\,dx\,dy.
+\]
+改用极坐标，并利用 \(\int_0^{2\pi}(\cos^4\theta+\sin^4\theta)\,d\theta=3\pi/2\)，得
+\[
+I=\int_0^1(12\pi r^4-12\pi r^2)r\,dr=2\pi-3\pi=-\pi.
+\]
+
+\item[第 9 题] 由极限存在，存在 $\delta\in(0,1)$ 和 $C>0$，使 $0<x\le\delta$ 时 $|f\prime(x)|\le C/\sqrt{x}$。令 $g(t)=f(t^2)$，由中值定理得，对 $0<x<y\le\delta$，$|f(y)-f(x)|\le2C|\sqrt y-\sqrt x|\le2C\sqrt{y-x}$，故 $f$ 在 $(0,\delta]$ 上一致连续。又 $f$ 在 $[\delta/2,1]$ 上连续，故一致连续；两个区间重叠，因此 $f$ 在 $(0,1]$ 上一致连续。
+
+\item[第 10 题] 单调收敛于零的实数列要么非负且递减，要么非正且递增，因此 $|a_n|$ 单调递减至零。对 $x\in[-\pi+\delta,\pi-\delta]$，几何级数求和给出任意部分和 $\left|\sum_{k=p}^q(-1)^{k-1}e^{ikx}\right|\le1/|\cos(x/2)|\le1/\sin(\delta/2)$。取实部并用一致狄利克雷判别法，级数在该区间一致收敛。
+\end{description}
+\end{document}

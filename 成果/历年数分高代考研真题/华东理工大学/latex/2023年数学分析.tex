@@ -1,0 +1,66 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 华东理工大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求极限。
+
+（1）求极限 \(\displaystyle\lim_{x\to0}\frac{e^{ax^2}\cos^{2a}x-1}{x^2}\)。
+
+（2）求极限 \(\displaystyle\lim_{n\to\infty}n^2\left(\arcsin\frac an-\arcsin\frac a{n+1}\right)\)（\(a\ne0\)）。
+
+\item[第 2 题] 二、已知 \(f(x,y)\) 为二元连续函数，交换累次积分 \(\displaystyle\int_0^\pi dx\int_{-\sin(x/2)}^{\sin x}f(x,y)\,dy\) 的顺序，使其值保持不变。
+
+\item[第 3 题] 三、求幂级数 \(\displaystyle\sum_{n=1}^{\infty}\left(1+\frac12+\cdots+\frac1n\right)^{-1}x^n\) 的收敛域。
+
+\item[第 4 题] 四、已知 \(f(x)\) 在 \(\mathbb R\) 上连续，\(h>0\)，记 \(\displaystyle F(x)=\frac1{h^2}\int_0^h ds\int_0^h f(x+s+t)\,dt\)，求 \(F''(x)\)。
+
+\item[第 5 题] 五、给定曲面 \(f(ax-bz,ay-cz)=0\)，其中 \(f\) 具有连续的偏导数，\(a,b,c\) 是不同时为 0 的常数。证明：曲面在每个切平面存在的点处，其切平面都包含同一个固定方向。
+
+\item[第 6 题] 六、将函数 \(f(x,y)=\frac yx\) 在点 \((1,1)\) 处展开为带 Peano 型余项的 Taylor 公式至三次项。
+
+\item[第 7 题] 七、设 \(f(x)\) 在 \((0,+\infty)\) 上可导，且 \(\displaystyle\lim_{x\to+\infty}[f(x)+xf'(x)\ln x]=a\)，证明：\(\displaystyle\lim_{x\to+\infty}f(x)=a\)。
+
+\item[第 8 题] 八、设 \(\Gamma\) 是平面上过原点的正则简单光滑闭曲线，\(L_\varepsilon\) 是以原点为圆心、半径为 \(\varepsilon\) 的圆周，\(\Gamma_\varepsilon\) 表示 \(\Gamma\) 上截取含在 \(L_\varepsilon\) 中的曲线段得到的曲线，取正向。积分在原点两侧分别按反常积分理解。求极限 \(\displaystyle\lim_{\varepsilon\to0+}\int_{\Gamma_\varepsilon}\frac{x\,dy-y\,dx}{x^2+y^2}\)。
+
+\item[第 9 题] 九、已知 \(f(x)\) 在 \((0,1]\) 上可导，且极限 \(\displaystyle\lim_{x\to0+}\sqrt{x}f'(x)\) 存在。证明：\(f(x)\) 在 \((0,1]\) 上一致连续。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）当 \(x\to0\) 时，\(e^{ax^2}=1+ax^2+o(x^2)\)，\(\cos^{2a}x=1-ax^2+o(x^2)\)，故极限为 \(0\)。
+
+（2）由中值定理，存在位于 \(a/n\) 与 \(a/(n+1)\) 之间的 \(\xi_n\)，使原式为 \(\frac{an}{n+1}(1-\xi_n^2)^{-1/2}\)，故极限为 \(a\)。
+
+\item[第 2 题] 按 \(y\ge0\) 和 \(y\le0\) 分割积分区域，得 \(\displaystyle\int_0^1dy\int_{\arcsin y}^{\pi-\arcsin y}f(x,y)\,dx+\int_{-1}^0dy\int_{-2\arcsin y}^{\pi}f(x,y)\,dx\)。
+
+\item[第 3 题] 记 \(H_n=\sum_{k=1}^n1/k\)。由 \(H_n/H_{n+1}\to1\)，收敛半径为 1。\(x=-1\) 时由交错级数判别法收敛；\(x=1\) 时，\(1/H_n\ge1/n\)，故发散。因此收敛域为 \([-1,1)\)。
+
+\item[第 4 题] 对变限积分求导两次，得 \(\displaystyle F''(x)=\frac{f(x+2h)-2f(x+h)+f(x)}{h^2}\)。解析版遗漏了题面中的因子 \(1/h^2\)，此处已修正。
+
+\item[第 5 题] 令 $G(x,y,z)=f(ax-bz,ay-cz)$，取非零向量 $v=(b,c,a)$。沿 $v$ 平移时，$ax-bz$ 和 $ay-cz$ 都不变，故过曲面任一点、方向为 $v$ 的整条直线均在该曲面内。因此，在切平面存在的点，其切平面包含方向 $v$。
+
+\item[第 6 题] 令 \(u=x-1\)、\(v=y-1\)、\(\rho=\sqrt{u^2+v^2}\)，则 \(\displaystyle\frac yx=1-u+v+u^2-uv-u^3+u^2v+o(\rho^3)\)。
+
+\item[第 7 题] 令 \(g(x)=f(x)\ln x\)，则 \(\displaystyle\frac{g'(x)}{(\ln x)'}=f(x)+xf'(x)\ln x\to a\)。因 \(\ln x\to+\infty\)，由广义 L’Hôpital 法则，\(f(x)=g(x)/\ln x\to a\)。
+
+\item[第 8 题] 在原点附近按定向取参数 $t$，使 $\gamma(0)=0$、$\gamma'(0)=v\ne0$。设 $w(t)=\gamma(t)/t$（$t\ne0$），并令 $w(0)=v$，则 $w$ 在零点连续，且小邻域内非零。选取连续辐角 $\theta(t)=\arg w(t)$。对 $t\ne0$，有
+\[
+\frac{x(t)y'(t)-y(t)x'(t)}{x(t)^2+y(t)^2}=\theta'(t).
+\]
+当 $\varepsilon$ 足够小时，所截弧段的两端参数 $t_-<0<t_+$ 均趋于 $0$。分别在零点两侧取反常积分，得到 $\theta(0)-\theta(t_-)$ 与 $\theta(t_+)-\theta(0)$。两者之和 $\theta(t_+)-\theta(t_-)\to0$。
+
+\item[第 9 题] 存在 \(c\in(0,1)\) 和 \(M>0\)，使得 \(|\sqrt{x}f'(x)|\le M\)（\(0<x<c\)）。由 Cauchy 中值定理，对 \(x,y\in(0,c]\)，有 \(|f(x)-f(y)|\le2M|\sqrt{x}-\sqrt{y}|\le2M\sqrt{|x-y|}\)。故 \(f\) 在 \((0,c]\) 上一致连续；它在紧区间 \([c,1]\) 上也一致连续。两区间在 \(c\) 相接，故 \(f\) 在 \((0,1]\) 上一致连续。
+\end{description}
+\end{document}

@@ -1,0 +1,73 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湖南大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（一）（15分）设函数 \(f(x)\) 在区间 \([a,+\infty)\) 上一致连续，且 \(\int_a^{+\infty} f(x)\,dx\) 收敛，求证：\(\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 2 题] （15 分）（二）（15分）设函数 \(f(x)\) 在区间 \([a,b]\) 上连续，由积分中值定理有 \(\int_a^x f(t)\,dt=f(\xi)(x-a)\)（\(a\leq \xi\leq x\leq b\)）。若导数 \(f'_+(a)\) 存在且非零，求 \(\lim_{x\to a^+}\frac{\xi-a}{x-a}\)。
+
+\item[第 3 题] （15 分）（三）（15分）设函数 \(f(x)\) 在区间 \([a,b]\) 上连续，在 \((a,b)\) 内可导，且 \(f(a)=0\)，\(f(x)>0\)，\(\forall x\in(a,b)\)。证明：不存在常数 \(M>0\) 使得 \(\left|\frac{f'(x)}{f(x)}\right|\leq M\)，\(\forall x\in(a,b)\)。
+
+\item[第 4 题] （15 分）（四）（15分）设函数 \(f(x)\) 在 \([0,+\infty)\) 上是凸函数，求证 \(F(x)=\frac1x\int_0^x f(t)\,dt\) 为区间 \((0,+\infty)\) 上的凸函数。
+
+\item[第 5 题] （15 分）（五）（15分）解答如下问题：（1）证明施瓦茨积分不等式：\(\left(\int_a^b f(x)g(x)\,dx\right)^2\leq\int_a^b f^2(x)\,dx\int_a^b g^2(x)\,dx\)。其中 \(f,g\) 在 \([a,b]\) 上可积。（2）利用施瓦茨不等式证明：\(\left(\int_a^b f(x)\cos kx\,dx\right)^2+\left(\int_a^b f(x)\sin kx\,dx\right)^2\leq1\)。其中 \(f(x)\) 为区间 \([a,b]\) 上的非负连续函数，且 \(\int_a^b f(x)\,dx=1\)，实数 \(k\ne0\)。
+
+\item[第 6 题] （15 分）（六）（15分）证明级数 \(\sum_{n=1}^{\infty}(-1)^n\frac{e^{x^2}+\sqrt n}{n^{3/2}}\) 在任何有界闭区间 \([a,b]\) 上一致收敛，但任何一点 \(x_0\) 处不绝对收敛。
+
+\item[第 7 题] （15 分）（七）（15分）设 \(f(x,y)\) 具有二阶连续偏导数，\(g(x,y)=f(e^{xy},x^2+y^2)\)，且 \(f(x,y)=1-x-y+o\!\left(\sqrt{(x-1)^2+y^2}\right)\)，证明：\(g(x,y)\) 在 \((0,0)\) 处取得极值，判断此极值是极大值还是极小值，并求出此极值。
+
+\item[第 8 题] （15 分）（八）（15分）设 \(f(x,y)=\begin{cases}\dfrac{\sin xy}{y},&y\ne0,\\0,&y=0.\end{cases}\) 讨论函数的间断点，并讨论间断点的偏导数和方向导数是否存在，若存在，求其偏导数和方向导数。
+
+\item[第 9 题] （15 分）（九）（15分）计算积分 \(\iint_S (y-z)\,dy\,dz+(z-x)\,dz\,dx+(x-y)\,dx\,dy\)。其中 \(S\) 为圆锥面 \(z=\sqrt{x^2+y^2}\)、\(z\leq h\)（\(h>0\)），并取曲面的外侧。
+
+\item[第 10 题] （15 分）（十）（15分）设 \(f(x,y)\) 在 \([0,\pi]\times[0,\pi]\) 上连续并恒取正值，求
+\[\adjustbox{max width=\linewidth}{\(\displaystyle \lim_{n\to\infty}\iint_{0\leq x\leq\pi,\ 0\leq y\leq\pi}(\sin x)(f(x,y))^{1/n}\,d\sigma\text{。}\)}\]
+
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(f\) 在 \([a,+\infty)\) 上一致连续，对任意 \(\varepsilon>0\)，存在 \(\delta>0\)，使得当 \(x,y\ge a\) 且 \(|x-y|<\delta\) 时，\(|f(x)-f(y)|<\varepsilon/2\)。取 \(h=\delta/2\)。由于广义积分 \(\int_a^{+\infty}f(t)\,dt\) 收敛，其柯西准则表明，充分大的 \(x\) 满足
+\[
+\left|\int_x^{x+h}f(t)\,dt\right|<\frac{\varepsilon h}{2}.
+\]
+对这样的 \(x\)，由一致连续性有
+\[
+\begin{aligned}
+|f(x)|&\le \frac1h\left|\int_x^{x+h}f(t)\,dt\right|+\frac1h\int_x^{x+h}|f(x)-f(t)|\,dt\\
+&<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\end{aligned}
+\]
+因此 \(\displaystyle\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 2 题] 设 \(L=f'_+(a)\ne0\)，\(h=x-a>0\)，并令 \(\theta=(\xi-a)/h\in[0,1]\)。由右导数定义，\(f(a+s)=f(a)+Ls+o(s)\)（\(s\downarrow0\)），故 \(\frac1h\int_a^{a+h}f(t)\,dt=f(a)+\frac{Lh}{2}+o(h)\)。另一方面，因 \(0\leq \xi-a\leq h\)，有 \(f(\xi)=f(a)+L\theta h+o(h)\)。将积分中值等式两边除以 \(h\) 并比较，得到 \(L\theta h+o(h)=Lh/2+o(h)\)，从而 \(\theta\to1/2\)。所求极限为 \(\boxed{1/2}\)。
+
+\item[第 3 题] 反设存在这样的 \(M\)。任取 \(c\in(a,b)\)，对 \(x\in(a,c)\) 在 \([x,c]\) 上积分 \((\log f)'=f'/f\)，得 \(|\log f(c)-\log f(x)|\leq M(c-x)\)，故 \(f(x)\geq f(c)e^{-M(c-x)}\)。令 \(x\to a^+\)，由连续性得 \(f(a)\geq f(c)e^{-M(c-a)}>0\)，与 \(f(a)=0\) 矛盾。
+
+\item[第 4 题] 作代换得 \(F(x)=\int_0^1 f(tx)\,dt\)。任取 \(x,y>0\) 和 \(0\leq\lambda\leq1\)，由 \(f\) 的凸性，对每个 \(t\in[0,1]\) 有 \(f(t(\lambda x+(1-\lambda)y))\leq\lambda f(tx)+(1-\lambda)f(ty)\)。对 \(t\) 积分即得 \(F(\lambda x+(1-\lambda)y)\leq\lambda F(x)+(1-\lambda)F(y)\)，故 \(F\) 凸。
+
+\item[第 5 题] （1）对任意实数 \(t\)，有 \(\int_a^b(f-tg)^2\,dx\geq0\)，即 \(At^2-2Bt+C\geq0\)，其中 \(A=\int g^2\)、\(B=\int fg\)、\(C=\int f^2\)。若 \(A>0\)，该二次式判别式不大于零，故 \(B^2\leq AC\)；若 \(A=0\)，则 \(g=0\) 几乎处处，结论也成立。（2）分别对 \(\sqrt f\) 与 \(\sqrt f\cos kx\)、\(\sqrt f\) 与 \(\sqrt f\sin kx\) 使用施瓦茨不等式，得 \((\int f\cos kx)^2\leq(\int f)(\int f\cos^2 kx)\) 及 \((\int f\sin kx)^2\leq(\int f)(\int f\sin^2 kx)\)。相加并用 \(\int f=1\)、\(\cos^2 kx+\sin^2 kx=1\)，即得左边不超过 \((\int f)^2=1\)。
+
+\item[第 6 题] 将级数写成 \(e^{x^2}\sum_{n=1}^{\infty}(-1)^n n^{-3/2}+\sum_{n=1}^{\infty}(-1)^n n^{-1}\)。在任意 \([a,b]\) 上，\(e^{x^2}\) 有界；第一数项级数绝对收敛，第二数项级数收敛，因此该函数级数在 \([a,b]\) 上一致收敛。另一方面，对任意固定 \(x_0\)，绝对值级数的项为 \(e^{x_0^2}n^{-3/2}+n^{-1}\)，其和因调和级数发散而发散。
+
+\item[第 7 题] 令 \(r^2=x^2+y^2\)。当 \((x,y)\to(0,0)\) 时，\(e^{xy}=1+xy+O(r^4)\)，且 \(\sqrt{(e^{xy}-1)^2+(x^2+y^2)^2}=O(r^2)\)，并且该量至少为 \(r^2\)。将题给展开用于 \((e^{xy},x^2+y^2)\)，得 \(g(x,y)=1-e^{xy}-(x^2+y^2)+o(r^2)=-[x^2+xy+y^2]+o(r^2)\)。又 \(x^2+xy+y^2\geq\frac12(x^2+y^2)\)，故充分靠近原点且不等于原点时 \(g(x,y)<0\)。由连续性及题给展开，\(g(0,0)=f(1,0)=0\)，所以 \((0,0)\) 为严格极大值点，极大值为 \(\boxed{0}\)。
+
+\item[第 8 题] 当 \(y\ne0\) 时函数光滑。且 \(|f(x,y)|\leq|x|\)，所以在 \((0,0)\) 连续；在 \((a,0)\)、\(a\ne0\) 处，沿 \(x=a\)、\(y\to0\) 有 \(f(a,y)\to a\ne f(a,0)=0\)，故间断点恰为 \((a,0)\)（\(a\ne0\)）。在该点，\(x\) 偏导数为 \(\lim_{h\to0}[f(a+h,0)-f(a,0)]/h=0\)；\(y\) 偏导数的差商为 \(\sin(ak)/k^2\sim a/k\)，无有限极限，故不存在。对方向 \((u,v)\)，方向差商为 \([f(a+tu,tv)-f(a,0)]/t\)。若 \(v=0\)，该差商恒为 0，方向导数存在且为 0；若 \(v\ne0\)，差商为 \(\sin(avt+uvt^2)/(vt^2)\sim a/t\)，无有限极限。因此仅水平方向（包括零方向）方向导数存在，值为 0。
+
+\item[第 9 题] 令 \(\mathbf F=(y-z,z-x,x-y)\)，则散度 \(\nabla\cdot\mathbf F=0\)。将圆锥侧面与顶面圆盘 \(z=h,\ x^2+y^2\leq h^2\) 合成闭曲面，应用高斯公式，闭曲面的通量为 0。顶面外法向为 \((0,0,1)\)，其通量为 \(\iint_{x^2+y^2\leq h^2}(x-y)\,dx\,dy=0\)，故圆锥侧面的通量为 \(\boxed{0}\)。
+
+\item[第 10 题] 由连续性及严格正值，存在常数 \(0<m\leq f(x,y)\leq M<\infty\)。于是 \(f^{1/n}\to1\) 在矩形上均匀收敛。故可将极限移入积分，所求为 \(\int_0^\pi\int_0^\pi\sin x\,dy\,dx=\pi\int_0^\pi\sin x\,dx=\boxed{2\pi}\)。
+\end{description}
+\end{document}

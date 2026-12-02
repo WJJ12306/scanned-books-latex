@@ -1,0 +1,52 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 厦门大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）一、（20分）设 \(0<k<1\)，且 \(\lim_{n\to\infty}a_n=a\)，证明：\(\lim_{n\to\infty}(a_n+ka_{n-1}+\cdots+k^{n-1}a_1+k^na_0)=\frac{a}{1-k}\)。
+
+\item[第 2 题] （20 分）二、（20分）设 \(f(x)\) 在 \([0,1]\) 上二阶连续可微，且存在 \(M>0\)，使得 \(|f''(x)|\le M\)（\(x\in(0,1)\)），又有 \(f(x)\) 在 \((0,1)\) 内可取到最大值。证明：\(|f'(0)|+|f'(1)|\le M\)。
+
+\item[第 3 题] （15 分）三、（15分）设级数 \(\sum_{n=1}^{\infty}a_n\) 收敛，证明：函数项级数 \(\sum_{n=1}^{\infty}a_nx^n\) 在 \(x\in[0,1)\) 上一致收敛。
+
+\item[第 4 题] （20 分）四、（20分）设 \(f(x)\) 是 \([0,+\infty)\) 上的可导函数，且导函数 \(f'\) 处处连续。假设 \(\int_0^{+\infty}f^2(x)\,dx\) 与 \(\int_0^{+\infty}|f'(x)|^2\,dx\) 均收敛，证明：\(\lim_{x\to+\infty}f(x)=0\)。
+
+\item[第 5 题] （20 分）五、（20分）设 \(f(x)\) 是 \([a,b]\)（\(a<b\)）上的连续函数，且 \(f(x)>0\)，\(x\in[a,b]\)。证明：\(\lim_{p\to0^+}\left(\frac{1}{b-a}\int_a^b f^p(x)\,dx\right)^{1/p}=\exp\left(\frac{1}{b-a}\int_a^b\ln f(x)\,dx\right)\)。其中 \(\exp(t)=e^t\) 表示指数函数。
+
+\item[第 6 题] （15 分）六、（15分）设 \(a_1,a_2,\ldots,a_n\) 为 \(n\) 个非零实数。证明：\(n\) 维欧氏空间 \(\mathbb R^n\) 上定义的函数 \(f(x_1,x_2,\ldots,x_n)=x_1^2+x_2^2+\cdots+x_n^2\)，在条件 \(\frac{x_1}{a_1}+\frac{x_2}{a_2}+\cdots+\frac{x_n}{a_n}=1\) 下的最小值存在，并求最小值。
+
+\item[第 7 题] （20 分）七、（20分）判断广义二重积分 \(\displaystyle\iint_{\{(x,y)\in\mathbb R^2\mid x\ge1,\ y\ge1\}}\frac{x^2-y^2}{(x^2+y^2)^2}\,dx\,dy\) 的敛散性，并判断是否绝对收敛。
+
+\item[第 8 题] （20 分）八、（20分）计算曲面积分 \(\displaystyle\iint_{\Sigma}(x+y^2+z^2)\,dy\,dz-z\,dx\,dy\)。其中 \(\Sigma\) 为旋转抛物面 \(z=x^2+y^2\) 介于 \(z=0\) 和 \(z=2\) 之间的部分的下侧。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(S_n=\sum_{j=0}^{n}k^j a_{n-j}\)。由于 \(a_n\) 收敛，存在常数 \(C\) 使 \(|a_n-a|\le C\)。于是 \(\left|S_n-a\sum_{j=0}^{n}k^j\right|\le\sum_{j=0}^{n}k^j|a_{n-j}-a|\)。给定 \(\varepsilon>0\)，取 \(N\) 使得 \(m\ge N\) 时 \(|a_m-a|<\varepsilon\)。对固定的 \(J\)，当 \(n\ge N+J\) 时，前 \(J+1\) 项之和趋于 0；其余项绝对值不超过 \(2C\sum_{j=J+1}^{n}k^j\le 2Ck^{J+1}/(1-k)\)，可令 \(J\) 足够大使其任意小。因此上式趋于 0。又 \(\sum_{j=0}^{n}k^j\to 1/(1-k)\)，故 \(S_n\to a/(1-k)\)。
+
+\item[第 2 题] 设最大值在 \(c\in(0,1)\) 处取得，则 \(f'(c)=0\)。由中值定理及二阶导数界，\(|f'(0)|=|f'(0)-f'(c)|\le Mc\)，且 \(|f'(1)|=|f'(1)-f'(c)|\le M(1-c)\)。相加即得 \(|f'(0)|+|f'(1)|\le M\)。
+
+\item[第 3 题] 事实上，该级数在 \([0,1]\) 上也一致收敛。由 \(\sum a_n\) 收敛，对任意 \(\varepsilon>0\)，可取 \(m\) 使得对所有 \(n\ge j\ge m\)，有 \(\left|A_j\right|<\varepsilon\)，其中 \(A_j=\sum_{r=m}^{j}a_r\)。分部求和得 \(\sum_{j=m}^{n}a_jx^j=A_nx^n+\sum_{j=m}^{n-1}A_j(x^j-x^{j+1})\)。对 \(0\le x\le1\)，其绝对值不超过 \(\varepsilon[x^n+(x^m-x^n)]\le\varepsilon\)。故由一致柯西准则，级数在 \([0,1]\) 上一致收敛，从而在 \([0,1)\) 上一致收敛。
+
+\item[第 4 题] 任取 \(\varepsilon>0\)。由 \(\int_0^{\infty}|f'|^2<\infty\)，可取 \(R_1\) 使得 \(\int_{R_1}^{\infty}|f'(t)|^2dt<\varepsilon^2/16\)。若 \(x\ge R_1\)，则对 \(t\in[x,x+1]\)，由柯西—施瓦茨不等式，\(|f(t)-f(x)|\le\left(\int_x^{x+1}|f'(u)|^2du\right)^{1/2}<\varepsilon/4\)。又因 \(\int_0^{\infty}f^2<\infty\)，可取 \(R_2\) 使得 \(\int_{R_2}^{\infty}f^2(t)dt<\varepsilon^2/16\)。若存在 \(x\ge\max(R_1,R_2)\) 使 \(|f(x)|\ge\varepsilon\)，则在 \([x,x+1]\) 上 \(|f(t)|>3\varepsilon/4\)，从而 \(\int_x^{x+1}f^2(t)dt>9\varepsilon^2/16\)，与尾积分小于 \(\varepsilon^2/16\) 矛盾。因此充分大的 \(x\) 均有 \(|f(x)|<\varepsilon\)，结论成立。
+
+\item[第 5 题] 令 \(g(x)=\ln f(x)\)，则 \(g\) 在 \([a,b]\) 上连续且有界。令 \(G=(b-a)^{-1}\int_a^b g(x)\,dx\)。当 \(p\to0^+\) 时，因 \(g\) 有界，均匀地有 \(e^{pg(x)}=1+pg(x)+o(p)\)，故 \(\frac{1}{b-a}\int_a^b f^p(x)\,dx=1+pG+o(p)\)。取对数并除以 \(p\)，得到 \(\frac1p\ln\left(\frac{1}{b-a}\int_a^b f^p(x)\,dx\right)\to G\)。两边取指数即得所证。
+
+\item[第 6 题] 由柯西—施瓦茨不等式，\(1=\left(\sum_{i=1}^n x_i/a_i\right)^2\le\left(\sum_{i=1}^n x_i^2\right)\left(\sum_{i=1}^n1/a_i^2\right)\)。因此 \(f\ge 1/\sum_{i=1}^n1/a_i^2\)。取 \(x_i=\lambda/a_i\)，其中 \(\lambda=(\sum_{i=1}^n1/a_i^2)^{-1}\)，即可满足约束并取到等号。因此最小值存在，且为 \(\displaystyle\frac{1}{\sum_{i=1}^n1/a_i^2}\)。
+
+\item[第 7 题] 令 \(F(x,y)=(x^2-y^2)/(x^2+y^2)^2\)。绝对积分发散：在区域 \(x\ge2y\)、\(y\ge1\) 上，\(F\ge 12/(25x^2)\)，故 \(\iint |F|\,dxdy\ge\frac{12}{25}\int_2^{\infty}(x/2-1)x^{-2}dx=\infty\)。但题面未规定无界区域上的截断方式，带符号积分的极限不唯一。对称正方形截断 \([1,R]^2\) 上的积分因交换 \(x,y\) 变号而恒为 0；而对矩形穷竭 \([1,R]\times[1,2R]\)，积分为 \(\arctan(1/2)-\arctan(1/(2R))-\arctan R+\pi/4\)，极限是 \(\arctan(1/2)-\pi/4\ne0\)。故按不依赖穷竭方式的通常定义，该广义二重积分不收敛，也不绝对收敛；若题目意指对称截断的主值，则主值为 0。
+
+\item[第 8 题] 将曲面写成 \(z=x^2+y^2\)，其在下侧的有向面积向量为 \((z_x,z_y,-1)\,dxdy=(2x,2y,-1)\,dxdy\)，投影区域为 \(D=\{(x,y):x^2+y^2\le2\}\)。第二型曲面积分中，\(P=x+y^2+z^2\)、\(Q=0\)、\(R=-z\)，故积分等于 \(\iint_D(2xP+z)\,dxdy=\iint_D[2x(x+y^2+(x^2+y^2)^2)+x^2+y^2]\,dxdy\)。其中关于 \(x\) 为奇函数的项积分为零，故结果为 \(2\iint_Dx^2\,dxdy+\iint_D(x^2+y^2)\,dxdy=2\pi+2\pi=4\pi\)。
+\end{description}
+\end{document}

@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 湘潭大学 2023 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 设 \(f(x)\) 是一个整数系数多项式，且满足 \(f(0)f(1)=2023\)，请问 \(f(x)\) 是否有整数根？并证明你的结论。
+
+\item[第 2 题] 求行列式 \(D_n=\begin{vmatrix}1&a_1&a_1^2&\cdots&a_1^{n-3}&a_1^{n-1}&a_1^n\\1&a_2&a_2^2&\cdots&a_2^{n-3}&a_2^{n-1}&a_2^n\\\vdots&\vdots&\vdots&&\vdots&\vdots&\vdots\\1&a_n&a_n^2&\cdots&a_n^{n-3}&a_n^{n-1}&a_n^n\end{vmatrix}\)。
+
+\item[第 3 题] 设有齐次线性方程组：\(\begin{cases}(1+\lambda)x_1+2x_2+3x_3+\cdots+nx_n=0,\\x_1+(2+\lambda)x_2+3x_3+\cdots+nx_n=0,\\\cdots\\x_1+2x_2+3x_3+\cdots+(n+\lambda)x_n=0.\end{cases}\) 讨论该方程组解的情况。
+
+\item[第 4 题] 设 \(A\) 是 \(n\) 阶方阵，满足 \(A^2=2022A+2023E\)，求实数 \(C_0,C_1\)（\(C_0<C_1\)）使得 \(r(A+C_0E)+r(A+C_1E)=n\)。并证之，这里 \(r(A)\) 表示矩阵 \(A\) 的秩。
+
+\item[第 5 题] 设 \(A,B\) 是 \(n\) 阶正定矩阵。（1）证明：\(A^*\) 是正定矩阵；（2）\(AB=BA\) 是 \(AB\) 为正定矩阵的什么条件？并证明你的结论。
+
+\item[第 6 题] 设 \(A=(a_{ij})_{m\times n}\)，\(V_1\) 为 \(AX=0\) 的解空间，令 \(\alpha_i=(a_{i1},a_{i2},\cdots,a_{in})\ (i=1,2,\cdots,m)\)，\(V_2=(\alpha_1,\alpha_2,\cdots,\alpha_m)\)，证明：\(\mathbb{R}^n=V_1\oplus V_2\)。
+
+\item[第 7 题] 设 \(n\) 阶方阵 \(A\) 和 \(B\) 满足 \(AB=A-B\)，证明：（1）\(\lambda=1\) 不是 \(B\) 的特征值；（2）若 \(B\) 相似于对角阵，则有可逆矩阵 \(T\)，使得 \(T^{-1}AT\) 与 \(T^{-1}BT\) 均为对角矩阵。
+
+\item[第 8 题] 已知方阵 \(A\) 的最小多项式为 \(m(\lambda)=\lambda^3+\lambda^2-\lambda-1\)。（1）证明：\(A\) 可逆，\(A+E,A-E\) 均不可逆；（2）如果 \(A\) 的特征多项式为 \(f(\lambda)=(\lambda-1)^2(\lambda+1)^3\)，求 \(A\) 的 Jordan 标准形。
+
+\item[第 9 题] 设 \(\Gamma\) 是线性空间 \(V\) 上的线性变换，\(\lambda_1,\lambda_2,\cdots,\lambda_k\) 是 \(\Gamma\) 的 \(k\) 个不同的特征值，且 \(\alpha_1,\alpha_2,\cdots,\alpha_k\) 分别为这些特征值对应的特征向量。证明：若 \(\alpha_1+\alpha_2+\cdots+\alpha_k\in W\)，且 \(W\) 是 \(\Gamma\) 的不变子空间，则 \(\dim(W)\ge k\)。
+
+\item[第 10 题] 设 \(A,B\) 均为 \(n\times n\) 实对称矩阵，且 \(|A|\ne0\)。证明：\(A\) 为正定矩阵的充分必要条件是对所有正定矩阵 \(B\)，恒有 \(\operatorname{tr}(AB)>0\)，这里 \(\operatorname{tr}(A)\) 表示矩阵 \(A\) 的迹，即 \(A\) 的主对角元之和。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 不一定有整数根。取 \(f(x)=1+2022x\)，则 \(f(0)f(1)=1\cdot2023=2023\)，而其唯一的根为 \(-1/2022\)，不是整数。因此题设不能保证 \(f(x)\) 有整数根。
+
+\item[第 2 题] 令 \(\Delta=\prod_{1\le i<j\le n}(a_j-a_i)\)。这是广义 Vandermonde 行列式，指数为 \(0,1,\ldots,n-3,n-1,n\)；与普通 Vandermonde 行列式相除，所得对称多项式为对应分拆 \((1,1)\) 的 Schur 多项式，即第二初等对称多项式。因此 \(D_n=\Delta\sum_{1\le i<j\le n}a_i a_j\)。该恒等式对任意 \(a_1,\ldots,a_n\) 均成立。
+
+\item[第 3 题] 系数矩阵为 \(M=\lambda I+uv^{T}\)，其中 \(u=(1,\ldots,1)^T\)，\(v=(1,2,\ldots,n)^T\)。由行列式引理，\(\det M=\lambda^{n-1}(\lambda+S)\)，其中 \(S=1+2+\cdots+n=\frac{n(n+1)}2\)。若 \(\lambda\ne0,-S\)，方程组只有零解。若 \(\lambda=0\)，方程组等价于 \(x_1+2x_2+\cdots+nx_n=0\)，解空间维数为 \(n-1\)。若 \(\lambda=-S\)，则 \(M=-SI+uv^T\)，其零空间为 \(\operatorname{span}\{(1,\ldots,1)^T\}\)，解空间维数为 \(1\)。
+
+\item[第 4 题] 取 \(C_0=-2023\)，\(C_1=1\)。由题设，\((A-2023E)(A+E)=0\)。令 \(U=\ker(A-2023E)\)，\(W=\ker(A+E)\)。对任意向量 \(x\)，\(x=\frac{(A+E)x}{2024}+\frac{(2023E-A)x}{2024}\)，其中第一项属于 \(U\)，第二项属于 \(W\)；且 \(U\cap W=\{0\}\)，故 \(\mathbb{R}^n=U\oplus W\)。矩阵 \(A-2023E\) 的像恰为 \(W\)，矩阵 \(A+E\) 的像恰为 \(U\)，因此 \(r(A-2023E)+r(A+E)=\dim W+\dim U=n\)。
+
+\item[第 5 题] 按高等代数中常用记号，将 \(A^*\) 理解为 \(A\) 的伴随矩阵。因 \(A\) 正定，\(A\) 可逆且 \(\det A>0\)，并且 \(A^{-1}\) 正定。由 \(A^*=\det(A)A^{-1}\)，可知 \(A^*\) 正定。（2）\(AB=BA\) 是 \(AB\) 正定的充要条件。若 \(AB\) 正定，则它对称，故 \(AB=(AB)^T=BA\)。反之，若 \(AB=BA\)，则两个实对称矩阵 \(A,B\) 可同时正交对角化；在该基下它们的对角元均为正数，故 \(AB\) 的对角元也均为正数，因而 \(AB\) 正定。
+
+\item[第 6 题] 这里 \(V_2\) 是由矩阵 \(A\) 的各行向量张成的子空间。对任意 \(x\in\mathbb{R}^n\)，有 \(x\in V_1\) 当且仅当 \(Ax=0\)，这又等价于 \(x\) 与 \(A\) 的每一行向量正交，即 \(V_1=V_2^\perp\)。有限维内积空间满足 \(\mathbb{R}^n=V_2^\perp\oplus V_2\)，故结论成立。
+
+\item[第 7 题] （1）若 \(Bv=v\) 且 \(v\ne0\)，由 \(AB=A-B\) 得 \(Av=Av-v\)，从而 \(v=0\)，矛盾。因此 \(1\) 不是 \(B\) 的特征值，\(B-E\) 可逆。（2）由原式得 \(A(B-E)=-B\)，故 \(A=-B(B-E)^{-1}\)。若取可逆矩阵 \(T\) 使 \(T^{-1}BT\) 为对角矩阵，则 \(T^{-1}AT=-(T^{-1}BT)(T^{-1}BT-E)^{-1}\) 也为对角矩阵。
+
+\item[第 8 题] 分解得 \(m(\lambda)=(\lambda-1)(\lambda+1)^2\)。由 \(A^3+A^2-A-E=0\)，有 \(A(A^2+A-E)=E\)，所以 \(A\) 可逆。最小多项式的根 \(1,-1\) 都是 \(A\) 的特征值，故 \(A-E\) 与 \(A+E\) 均不可逆。（2）特征值 \(1\) 的代数重数为 \(2\)，且最小多项式中 \((\lambda-1)\) 的指数为 \(1\)，所以对应两个一阶 Jordan 块。特征值 \(-1\) 的代数重数为 \(3\)，且最小多项式中 \((\lambda+1)\) 的指数为 \(2\)，故对应 Jordan 块大小为 \(2\) 和 \(1\)。因此 Jordan 标准形为 \(\operatorname{diag}(1,1,\begin{pmatrix}-1&1\\0&-1\end{pmatrix},-1)\)。
+
+\item[第 9 题] 对每个 \(i\)，取 Lagrange 插值多项式 \(p_i(t)=\prod_{j\ne i}\frac{t-\lambda_j}{\lambda_i-\lambda_j}\)，则 \(p_i(\lambda_j)=\delta_{ij}\)。因为 \(W\) 对 \(\Gamma\) 不变，所以也对 \(p_i(\Gamma)\) 不变。因此 \(p_i(\Gamma)(\alpha_1+\cdots+\alpha_k)=\alpha_i\in W\)。不同特征值对应的特征向量线性无关，故 \(W\) 至少包含 \(k\) 个线性无关向量，\(\dim(W)\ge k\)。
+
+\item[第 10 题] 若 \(A\) 正定，则存在正定平方根 \(A^{1/2}\)。对任意正定矩阵 \(B\)，矩阵 \(A^{1/2}BA^{1/2}\) 正定，故其迹为正；又由迹的循环性质，\(\operatorname{tr}(AB)=\operatorname{tr}(A^{1/2}BA^{1/2})>0\)。反之，若非正定，由于 \(A\) 对称且可逆，它有负特征值 \(\mu<0\)，取对应单位特征向量 \(u\)。令 \(B=I+tuu^T\)，其中 \(t>0\)，则 \(B\) 正定，且 \(\operatorname{tr}(AB)=\operatorname{tr}(A)+t\,u^TAu=\operatorname{tr}(A)+t\mu\)。取充分大的 \(t\)，该迹为负，与题设矛盾。因此 \(A\) 必为正定矩阵。
+\end{description}
+\end{document}

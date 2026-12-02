@@ -1,0 +1,60 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 中国人民大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（15分）设 \(a,b,c>0\)，求极限 \(\displaystyle \lim_{n\to\infty}\left(\frac{\sqrt[n]{a}+\sqrt[n]{b}+\sqrt[n]{c}}{3}\right)^n\)。
+
+\item[第 2 题] （15 分）（15分）设函数 \(f(x)\) 为定义在区间 \([0,1]\) 上的连续函数，且 \(f(0)=0\)，\(f(1)=1\)。证明：对任意的正整数 \(n\)，存在 \(\xi_n\in[0,1]\)，使得 \(f\!\left(\xi_n+\frac1n\right)=f(\xi_n)+\frac1n\)。
+
+\item[第 3 题] （15 分）（15分）设函数 \(F(x)=\int_0^x e^{-t}\cos t\,dt\)，计算 \(F(x)\) 在 \([0,2\pi]\) 上的最大值与最小值。
+
+\item[第 4 题] （15 分）（15分）设函数 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 内有二阶导数，\(c\) 为 \((a,b)\) 内任意一点，证明：存在 \(\xi\in(a,b)\)，使得 \(\displaystyle \frac{f(a)}{(a-b)(a-c)}+\frac{f(b)}{(b-c)(b-a)}+\frac{f(c)}{(c-a)(c-b)}=\frac12 f''(\xi)\)。
+
+\item[第 5 题] （15 分）（15分）设 \(f(x),g(x)\) 为定义在 \([a,b]\) 上的连续函数，\(f(x)\geq 0\)，\(g(x)>0\)。记 \(M=\max_{x\in[a,b]}f(x)\)。证明：\(\displaystyle \lim_{n\to\infty}\left(\int_a^b(f(x))^n g(x)\,dx\right)^{1/n}=M\)。
+
+\item[第 6 题] （15 分）（15分）求曲面 \(e^z-z+xy=3\) 在点 \((2,1,0)\) 处的切平面与法线方程。
+
+\item[第 7 题] （15 分）（15分）设 \(p(x)\) 是定义在 \([a,b]\) 上的非负连续函数，\(f(x),g(x)\) 是定义在 \([a,b]\) 上的连续单调递增函数。证明：\(\displaystyle \int_a^b p(x)f(x)\,dx\int_a^b p(x)g(x)\,dx\leq\int_a^b p(x)\,dx\int_a^b p(x)f(x)g(x)\,dx\)。
+
+\item[第 8 题] （15 分）（15分）设 \(r>0\)，计算球体 \(x^2+y^2+z^2\le r^2\) 与圆柱体 \(x^2+y^2\le rx\) 的公共部分的体积。
+
+\item[第 9 题] （15 分）（15分）设定义在 \(\mathbb R\setminus\{0\}\) 的函数 \(f(t)\) 在 \(( -\infty,0)\) 及 \((0,+\infty)\) 有连续导数，\(f(1)=0\)，试确定 \(f\)，使得对任意与直线 \(y=x\) 及 \(y=-x\) 不相交的光滑闭曲线 \(L\)，都有 \(\displaystyle \int_L(2-f(x^2-y^2))y\,dx+f(x^2-y^2)x\,dy=0\)。
+
+\item[第 10 题] （15 分）（15分）设函数 \(f(x)\) 为定义在 \([0,1]\) 上的连续函数，令 \(\displaystyle f_n(x)=\int_0^x f(t^n)\,dt\)，\(x\in[0,1],\ n\ge1\)。证明：函数列 \(\{f_n(x)\}\) 在 \([0,1]\) 上一致收敛。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(a^{1/n}=1+\frac{\ln a}{n}+O(n^{-2})\)，同理可展开 \(b^{1/n},c^{1/n}\)，故括号内为 \(1+\frac{\ln(abc)}{3n}+O(n^{-2})\)。因此原极限为 \(\exp\!\left(\frac{\ln(abc)}3\right)=\sqrt[3]{abc}\)。
+
+\item[第 2 题] 在 \([0,1-1/n]\) 上令 \(g(x)=f(x+1/n)-f(x)-1/n\)，则 \(g\) 连续。对 \(j=0,1,\ldots,n-1\)，有 \(\sum_{j=0}^{n-1}g(j/n)=f(1)-f(0)-1=0\)。因此这些值中必有一个为零，或有正有负；后一种情形由介值定理，\(g\) 在相应网格点之间有零点。取该零点为 \(\xi_n\)，它属于 \([0,1-1/n]\)，从而等式中的两个函数自变量均在定义域内。此论证也包含 \(n=1\) 的情形。
+
+\item[第 3 题] 计算得 \(F(x)=\frac12+\frac12e^{-x}(\sin x-\cos x)\)，且 \(F'(x)=e^{-x}\cos x\)。临界点为 \(x=\pi/2,3\pi/2\)。由导数符号，\(F\) 在 \([0,\pi/2]\) 递增、在 \([\pi/2,3\pi/2]\) 递减、在 \([3\pi/2,2\pi]\) 递增。比较端点及临界点函数值，最大值为 \(F(\pi/2)=\frac{1+e^{-\pi/2}}2\)，最小值为 \(F(0)=0\)。
+
+\item[第 4 题] 令 \(P\) 为经过 \((a,f(a)),(b,f(b)),(c,f(c))\) 的二次插值多项式，并记题中左端为 \(D\)。二次插值公式给出 \(P''=2D\)。函数 \(h=f-P\) 在互异的 \(a,c,b\) 处均为零。连续性及两次应用 Rolle 定理可得某个 \(\xi\in(a,b)\) 满足 \(h''(\xi)=0\)，故 \(f''(\xi)=P''=2D\)，即得结论。
+
+\item[第 5 题] 若 \(M=0\)，则 \(f\equiv0\)，结论成立。设 \(M>0\)。由 \(f\le M\)，有 \(\int_a^b f^n g\le M^n\int_a^b g\)，故极限上界不超过 \(M\)。任取 \(0<\varepsilon<M\)，在某个使 \(f(x_0)=M\) 的点 \(x_0\) 的相对邻域 \(E\subset[a,b]\) 上，由连续性有 \(f\ge M-\varepsilon\)。该邻域可取为正长度，且因 \(g>0\) 连续，\(\int_Eg>0\)。于是 \(\int_a^b f^n g\ge(M-\varepsilon)^n\int_Eg\)，从而极限下界至少为 \(M-\varepsilon\)。令 \(\varepsilon\to0^+\)，上下界相合，结论成立。
+
+\item[第 6 题] 令 \(G(x,y,z)=e^z-z+xy-3\)，则 \(\nabla G=(y,x,e^z-1)\)，且 \(\nabla G(2,1,0)=(1,2,0)\)。因此切平面为 \((x-2)+2(y-1)=0\)，即 \(x+2y-4=0\)；法线为 \((x,y,z)=(2,1,0)+t(1,2,0)\)，即 \(x=2+t,\ y=1+2t,\ z=0\)。
+
+\item[第 7 题] 将右端减左端写成对称的二重积分：\(\displaystyle \left(\int_a^b p\right)\left(\int_a^b pfg\right)-\left(\int_a^b pf\right)\left(\int_a^b pg\right)=\frac12\int_a^b\int_a^b p(x)p(y)[f(x)-f(y)][g(x)-g(y)]\,dx\,dy\)。由于 \(f,g\) 同为单调递增函数，两个差的乘积非负；又 \(p(x)p(y)\ge0\)，故该二重积分非负，所证不等式成立。
+
+\item[第 8 题] 圆柱在 \(xy\) 平面的截面为 \(x^2+y^2\le rx\)，极坐标下即 \(-\pi/2\le\theta\le\pi/2\)、\(0\le\rho\le r\cos\theta\)。球内对应的竖直高度为 \(2\sqrt{r^2-\rho^2}\)，故 \(\displaystyle V=\int_{-\pi/2}^{\pi/2}\int_0^{r\cos\theta}2\rho\sqrt{r^2-\rho^2}\,d\rho\,d\theta=\frac{2r^3}{3}\left(\pi-\frac43\right)=\left(\frac{2\pi}{3}-\frac89\right)r^3\)。
+
+\item[第 9 题] 记 \(s=x^2-y^2\)，令 \(P=(2-f(s))y\)、\(Q=f(s)x\)。在避开两条直线的任一开区域内，闭曲线积分恒为零要求 \(Q_x=P_y\)；由 Green 定理也可对任意局部小闭曲线推出此条件。计算得 \(P_y=2-f(s)+2y^2f'(s)\)、\(Q_x=f(s)+2x^2f'(s)\)，故对所有 \(s\ne0\)，有 \(sf'(s)+f(s)-1=0\)。于是 \(f(s)=1+C/s\)，在正负半轴上常数可分别取值。条件 \(f(1)=0\) 给出正半轴上的常数为 \(-1\)，而负半轴常数不受该条件限制。全部解为 \(\displaystyle f(t)=\begin{cases}1-1/t,&t>0,\\1+C/t,&t<0,\end{cases}\quad C\in\mathbb R.\) 反之，在每个避开两条直线的连通区域内，相应的积分形式有势函数 \(\displaystyle \Phi(x,y)=xy-\frac C2\ln\left|\frac{x-y}{x+y}\right|\)（正半轴取 \(C=-1\)，负半轴取任意常数 \(C\)）；故任意题设闭曲线的积分确为零。
+
+\item[第 10 题] 对每个固定的 \(x\in[0,1]\)，候选极限为 \(f(0)x\)。并且 \(\displaystyle \sup_{0\le x\le1}|f_n(x)-f(0)x|\le\int_0^1|f(t^n)-f(0)|\,dt\)。令 \(M=\max_{[0,1]}|f|\)。任取 \(\varepsilon>0\)，由连续性可取 \(\delta>0\)，使得 \(0\le u\le\delta\) 时 \(|f(u)-f(0)|<\varepsilon\)。取 \(0<\eta<1\)，再令 \(n\) 足够大使 \((1-\eta)^n\le\delta\)。在 \([0,1-\eta]\) 上，被积函数小于 \(\varepsilon\)；在 \([1-\eta,1]\) 上不超过 \(2M\)。因此上式至多为 \(\varepsilon+2M\eta\)。先令 \(\eta\) 足够小，再令 \(\varepsilon\) 足够小，即得该上确界趋于零，故 \(f_n\) 在 \([0,1]\) 上一致收敛到 \(f(0)x\)。
+\end{description}
+\end{document}

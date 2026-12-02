@@ -1,0 +1,121 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 陕西师范大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （20 分）（20分）设 \(f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0\) 是一个整系数多项式，而 \(\frac{r}{s}\) 是它的一个有理根，其中 \(r,s\) 互素，且 \(s\ne0\)。证明 \(s\mid a_n\)，并证明当 \(r\ne0\) 时 \(r\mid a_0\)，当 \(r=0\) 时 \(a_0=0\)。
+
+\item[第 2 题] （20 分）（20分）计算 \(n\) 阶行列式
+\[
+\begin{vmatrix}
+x&a&a&\cdots&a\\
+-a&x&a&\cdots&a\\
+-a&-a&x&\cdots&a\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+-a&-a&-a&\cdots&x
+\end{vmatrix}.
+\]
+
+\item[第 3 题] （20 分）（20分）设 \(\alpha_i=(a_{i1},a_{i2},\ldots,a_{in})\)，\(i=1,2,\ldots,s\)；\(\beta=(b_1,b_2,\ldots,b_n)\)。证明：方程组
+\[
+\begin{cases}
+a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=0,\\
+a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=0,\\
+\qquad\vdots\\
+a_{s1}x_1+a_{s2}x_2+\cdots+a_{sn}x_n=0
+\end{cases}
+\]
+的解全是方程 \(b_1x_1+b_2x_2+\cdots+b_nx_n=0\) 的解的充分必要条件是 \(\beta\) 可由 \(\alpha_1,\alpha_2,\ldots,\alpha_s\) 线性表出。
+
+\item[第 4 题] （20 分）（20分）设 \(A,B\in\mathbb P^{n\times n}\)，证明：\((AB)^*=B^*A^*\)，其中 \(n\ge2\)，\(A^*\) 为 \(A\) 的伴随矩阵。
+
+\item[第 5 题] （20 分）（20分）设 \(A,C\in\mathbb R^{n\times n}\) 是正定矩阵，实矩阵 \(B\) 是矩阵方程 \(AX+XA=C\) 的唯一解，证明：\(B\) 是正定矩阵。
+
+\item[第 6 题] （20 分）（20分）设 \(n\) 阶方阵 \(A,B,C,D\) 两两可交换，且满足 \(AC+BD=I\)。方程组 \(ABX=0\)、\(AX=0\)、\(BX=0\) 的解空间分别为 \(W,W_1,W_2\)，证明：\(W=W_1\oplus W_2\)。
+
+\item[第 7 题] （20 分）（20分）已知 \(V_1,V_2,\ldots,V_s\) 是线性空间 \(V\) 的一些子空间，证明下列命题等价：
+（1）\(W=\sum_{i=1}^sV_i\) 是直和；
+
+（2）零向量的分解式唯一；
+（3）\(V_i\cap\sum_{j\ne i}V_j=\{0\}\)（\(i=1,2,\ldots,s\)）。
+
+\item[第 8 题] （10 分）（10分）设 \(\sigma,\tau\) 是非零有限维欧氏空间 \(V\) 上的对称变换。
+
+（1）证明：若 \(\sigma\) 与 \(\tau\) 可同时对角化，则 \(\sigma\) 与 \(\tau\) 可交换；
+
+（2）证明：若 \(\sigma\) 与 \(\tau\) 可交换，则 \(\sigma,\tau\) 至少有一个公共的特征向量。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 由 \(f(r/s)=0\)，两边乘以 \(s^n\)，得
+\[
+a_nr^n+a_{n-1}r^{n-1}s+\cdots+a_1rs^{n-1}+a_0s^n=0.
+\]
+模 \(s\) 考察，得到 \(s\mid a_nr^n\)。因 \(\gcd(r,s)=1\)，故 \(s\mid a_n\)。若 \(r\ne0\)，模 \(r\) 考察得到 \(r\mid a_0s^n\)，从而 \(r\mid a_0\)。若 \(r=0\)，则根条件直接给出 \(a_0=f(0)=0\)。
+
+\item[第 2 题] 令 \(K\) 为对角元为零、上三角非对角元为 \(1\)、下三角非对角元为 \(-1\) 的矩阵，则所求行列式为 \(\det(xI+aK)\)。对每个满足 \(q^n=-1\) 的复数 \(q\)，令 \(v=(1,q,\ldots,q^{n-1})^T\) 且 \(\lambda=(1+q)/(1-q)\)。有
+\[
+(Kv)_i-(Kv)_{i+1}=v_i+v_{i+1}=\lambda(v_i-v_{i+1}),
+\]
+且第一行给出 \((Kv)_1=q(1-q^{n-1})/(1-q)=\lambda\)，故 \(Kv=\lambda v\)。这些 \(n\) 个特征值互异。因此（当 \(a\ne0\)）所求行列式的根为 \(x=-a(1+q)/(1-q)\)，其中 \(q^n=-1\)。多项式
+\[
+\frac{(x+a)^n+(x-a)^n}{2}
+\]
+是首一的，且在这些根处为零，因为 \((x+a)/(x-a)=q\)。两者均为首一的 \(n\) 次多项式，故行列式等于该式。\(a=0\) 时结论也成立。因此答案为
+\[
+\boxed{\frac{(x+a)^n+(x-a)^n}{2}}.
+\]
+
+\item[第 3 题] 令 \(U=\operatorname{span}\{\alpha_1,\ldots,\alpha_s\}\)。原方程组的解集为 \(U^\perp\)。若 \(\beta\in U\)，则每个 \(x\in U^\perp\) 都满足 \(\beta\cdot x=0\)，故原方程组的每个解都是目标方程的解。反之，若 \(U^\perp\subseteq\{x:\beta\cdot x=0\}\)，则 \(\beta\) 与 \(U^\perp\) 中每个向量正交，即 \(\beta\in(U^\perp)^\perp=U\)。这正是 \(\beta\) 可由这些 \(\alpha_i\) 线性表出。
+
+\item[第 4 题] 当 \(A,B\) 均可逆时，由 \(A^*=\det(A)A^{-1}\) 得
+\[
+(AB)^*=\det(AB)(AB)^{-1}=\det(A)\det(B)B^{-1}A^{-1}=B^*A^*.
+\]
+此恒等式两边的每个元素都是 \(A,B\) 各元素的整系数多项式。把矩阵元素先视为有理数域上的独立不定元，在可逆矩阵处上述等式成立，故两边作为多项式恒等；因此将不定元替换为任意域 \(\mathbb P\) 上的矩阵元素，等式仍成立，包括奇异情形。
+
+\item[第 5 题] 因 \(A\) 正定，矩阵指数 \(e^{-At}\) 当 \(t\to\infty\) 时趋于零。令
+\[
+B_0=\int_0^\infty e^{-At}Ce^{-At}\,dt.
+\]
+该积分收敛。对被积函数求导并积分，得到
+\[
+AB_0+B_0A=-\int_0^\infty\frac{d}{dt}(e^{-At}Ce^{-At})\,dt=C,
+\]
+故由方程解的唯一性，\(B=B_0\)。被积矩阵对称，所以 \(B\) 对称。对任意非零向量 \(x\)，
+\[
+x^TBx=\int_0^\infty (e^{-At}x)^TC(e^{-At}x)\,dt>0,
+\]
+因为 \(e^{-At}\) 可逆，且 \(C\) 正定。因此 \(B\) 正定。
+
+\item[第 6 题] 若 \(x\in W_1\) 或 \(x\in W_2\)，利用矩阵可交换性可知 \(ABx=0\)，故 \(W_1,W_2\subseteq W\)。对任意 \(x\in W\)，由 \(AC+BD=I\)，
+\[
+x=ACx+BDx.
+\]
+又因矩阵两两可交换且 \(ABx=0\)，有 \(B(ACx)=CABx=0\)，故 \(ACx\in W_2\)；同理 \(A(BDx)=DBAx=0\)，故 \(BDx\in W_1\)。所以 \(W\subseteq W_1+W_2\)，从而 \(W=W_1+W_2\)。若 \(y\in W_1\cap W_2\)，则 \(Ay=By=0\)，于是 \(y=(AC+BD)y=0\)。故和为直和，结论成立。
+
+\item[第 7 题] 由直和的定义，\(W=\sum_{i=1}^s V_i\) 是直和，当且仅当每个 \(w\in W\) 的表示 \(w=v_1+\cdots+v_s\)（\(v_i\in V_i\)）唯一。两个表示之差给出零向量的分解，反之，零向量的分解唯一意味着两个表示对应的分量相等。因此（1）与（2）等价。
+若（2）成立，取 \(v\in V_i\cap\sum_{j\ne i}V_j\)，则 \(v=\sum_{j\ne i}v_j\)，其中 \(v_j\in V_j\)。于是 \(v-\sum_{j\ne i}v_j=0\)，这是零向量的一个分解，其第 \(i\) 项为 \(v\)，其余项为 \(-v_j\)。由零向量分解的唯一性，得 \(v=0\)，故（3）成立。
+若（3）成立且 \(\sum_{i=1}^s v_i=0\)，其中 \(v_i\in V_i\)，则对每个 \(i\)，\(v_i=-\sum_{j\ne i}v_j\in V_i\cap\sum_{j\ne i}V_j\)，故 \(v_i=0\)。于是零向量的分解唯一，即（2）成立。因此三个命题等价。
+
+\item[第 8 题] （1）在使二者同时对角化的同一组基下，\(\sigma\) 与 \(\tau\) 的矩阵均为对角矩阵，故其乘积可交换，即 \(\sigma\tau=\tau\sigma\)。
+
+（2）取 \(\sigma\) 的一个特征值 \(\lambda\)，其特征子空间 \(E_\lambda\) 非零。若 \(v\in E_\lambda\)，则
+\[
+\sigma(\tau v)=\tau(\sigma v)=\lambda\tau v,
+\]
+所以 \(\tau v\in E_\lambda\)，即 \(E_\lambda\) 在 \(\tau\) 下不变。由于 \(\tau\) 对称，其在非零欧氏子空间 \(E_\lambda\) 上的限制仍为对称变换，因而有非零特征向量 \(v\)。此向量同时满足 \(\sigma v=\lambda v\) 和 \(\tau v=\mu v\)，是公共特征向量。
+\end{description}
+\end{document}

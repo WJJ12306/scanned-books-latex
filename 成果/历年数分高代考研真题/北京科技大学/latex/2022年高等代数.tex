@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京科技大学 2022 · 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （原卷一）计算行列式：\(\begin{vmatrix}a_1-x_1&a_2&\cdots&a_n\\a_1&a_2-x_2&\cdots&a_n\\\vdots&\vdots&\ddots&\vdots\\a_1&a_2&\cdots&a_n-x_n\end{vmatrix}\)。
+
+\item[第 2 题] （原卷二）求如下方程组的解：\[\begin{cases}x_1+a_1x_2+\cdots+a_1^{n-1}x_n=a_1^2,\\x_1+a_2x_2+\cdots+a_2^{n-1}x_n=a_2^2,\\\qquad\vdots\\x_1+a_nx_2+\cdots+a_n^{n-1}x_n=a_n^2,\end{cases}\qquad(a_i\ne a_j\text{，}i\ne j).\]
+
+\item[第 3 题] （原卷三）在次数不超过 \(4\) 的实系数多项式空间 \(P[x]_4\) 中，设 \(W_1=L(f_1(x),f_2(x),f_3(x))\)，\(W_2=L(f_4(x),f_5(x))\)，其中\[f_1(x)=1-3x-x^2+2x^3,\quad f_2(x)=-1+x+2x^2-x^3,\quad f_3(x)=-1+5x-3x^2,\]\[f_4(x)=-1-2x+4x^2,\quad f_5(x)=-14x+9x^2+5x^3.\]（1）求 \(W_1\cap W_2\) 的基与维数；（2）将 \(W_1\) 的基扩充为 \(P[x]_4\) 的基。
+
+\item[第 4 题] （原卷四）设 \(A,B\) 都是方阵，若 \(r(A)=r(BA)\)，则 \(r(A^2)=r(BA^2)\)。
+
+\item[第 5 题] （原卷五）已知矩阵 \(A=\begin{pmatrix}4&6&0\\-3&-5&0\\-3&-6&1\end{pmatrix}\)，求 \(\lambda I-A\) 的不变因子、初等因子及 \(A\) 的若尔当标准形。
+
+\item[第 6 题] （原卷六）已知二次型 \(f(x_1,x_2,x_3)=x_1^2-2x_2^2-2x_3^2-4x_1x_2+4x_1x_3+8x_2x_3\)。（1）将 \(f\) 化为标准形；（2）证明：\(f(x_1,x_2,x_3)\le 2(x_1^2+x_2^2+x_3^2)\)。
+
+\item[第 7 题] （原卷七）设 \(d\) 为正整数，\(n\) 为非负整数。证明 \((x^d-1)\mid(x^n-1)\) 当且仅当 \(d\mid n\)。
+
+\item[第 8 题] （原卷八）已知 \(A=\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}\)，且 \(B=(kE+A)^2\)，其中 \(k\in\mathbb R\)。（1）求对角矩阵 \(\Lambda\)，使得 \(B\) 相似于 \(\Lambda\)；（2）当 \(k\) 为何值时，\(B\) 正定？
+
+\item[第 9 题] （原卷九）设 \(V\) 是数域 \(P\) 上的 \(n\) 维线性空间，\(\sigma\) 是 \(V\) 上的线性变换，若 \(\sigma\) 在数域 \(P\) 上存在 \(n\) 个不同的特征值 \(\lambda_1,\lambda_2,\ldots,\lambda_n\)，证明：\(\alpha,\sigma(\alpha),\ldots,\sigma^{n-1}(\alpha)\) 线性无关的充要条件是 \(\alpha=\sum_{i=1}^n\alpha_i\)，其中 \(\alpha_i\ (i=1,2,\ldots,n)\) 是 \(\sigma\) 的属于特征值 \(\lambda_i\) 的特征向量。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(D=\operatorname{diag}(x_1,\ldots,x_n)\)，\(\mathbf 1=(1,\ldots,1)^T\)，\(a=(a_1,\ldots,a_n)^T\)，原矩阵为 \(\mathbf 1a^T-D\)。由行列式的多重线性展开（或秩一扰动公式），\[\det(\mathbf 1a^T-D)=(-1)^n\left(\prod_{i=1}^n x_i-\sum_{j=1}^n a_j\prod_{i\ne j}x_i\right).\]
+
+\item[第 2 题] 把未知数看作多项式 \(p(t)=x_1+x_2t+\cdots+x_nt^{n-1}\) 的系数。它满足 \(p(a_i)=a_i^2\)，且次数至多为 \(n-1\)。由不同节点上的插值唯一性，\[ (x_1,\ldots,x_n)=\begin{cases}(a_1^2),&n=1,\\(-a_1a_2,\ a_1+a_2),&n=2,\\(0,0,1,0,\ldots,0),&n\ge 3.\end{cases}\]
+
+\item[第 3 题] 以 \((1,x,x^2,x^3)\) 为坐标，\(W_1\) 中各多项式都满足 \(2c_0+c_1+c_2+c_3=0\)。\(f_1,f_2,f_3\) 线性无关（其前三个系数构成的行列式为 \(6\)），故 \(\dim W_1=3\)。又 \(f_4,f_5\) 均满足上述关系，且二者线性无关，因此 \(W_2\subset W_1\)，\[W_1\cap W_2=W_2,\qquad \dim(W_1\cap W_2)=2,\]其一组基为 \(\{f_4(x),f_5(x)\}\)。（2）\(P[x]_4\) 的维数为 \(5\)；\(1\notin W_1\)，且 \(x^4\) 不在次数不超过 \(3\) 的多项式空间中。因此可取扩充基 \(\{f_1(x),f_2(x),f_3(x),1,x^4\}\)。
+
+\item[第 4 题] 因 \(\ker A\subseteq\ker(BA)\)，且两者秩相同，秩-零度定理给出 \(\ker A=\ker(BA)\)。显然 \(\ker(A^2)\subseteq\ker(BA^2)\)。反过来，若 \(BA^2x=0\)，则 \(BA(Ax)=0\)，由 \(\ker(BA)=\ker A\) 得 \(A^2x=0\)。故 \(\ker(A^2)=\ker(BA^2)\)，再由秩-零度定理得到 \(r(A^2)=r(BA^2)\)。
+
+\item[第 5 题] 在实数域上，\[\det(\lambda I-A)=(\lambda-1)^2(\lambda+2).\]对特征值 \(1\)，\(A-I\) 的秩为 \(1\)，故其特征空间维数为 \(2\)；对特征值 \(-2\)，特征空间维数为 \(1\)。因此 \(A\) 可对角化，最小多项式为 \((\lambda-1)(\lambda+2)\)。不变因子为 \(d_1(\lambda)=\lambda-1\)、\(d_2(\lambda)=(\lambda-1)(\lambda+2)\)；初等因子为 \(\lambda-1,\lambda-1,\lambda+2\)。若尔当标准形为 \(\operatorname{diag}(1,1,-2)\)。
+
+\item[第 6 题] 直接展开得 \[f=2(x_1^2+x_2^2+x_3^2)-(x_1+2x_2-2x_3)^2.\]取正交变量 \[y_1=\frac{x_1+2x_2-2x_3}{3},\quad y_2=\frac{2x_1-x_2}{\sqrt5},\quad y_3=\frac{-2x_1-4x_2-5x_3}{3\sqrt5}.\]该变换为正交变换，故标准形为 \(f=-7y_1^2+2y_2^2+2y_3^2\)。（2）由上式 \(f=2(x_1^2+x_2^2+x_3^2)-(x_1+2x_2-2x_3)^2\le 2(x_1^2+x_2^2+x_3^2)\)。
+
+\item[第 7 题] 若 \(d\mid n\)，设 \(n=qd\)，则 \(x^n-1=(x^d-1)\sum_{j=0}^{q-1}x^{dj}\)；当 \(q=0\) 时左边为零多项式，整除关系仍成立。反之，将 \(n\) 除以 \(d\)，得 \(n=qd+r\)，其中 \(0\le r<d\)。模 \(x^d-1\) 有 \(x^n-1\equiv x^r-1\)。若 \(x^d-1\mid x^n-1\)，则 \(x^d-1\mid x^r-1\)。当 \(r>0\) 时，\(x^r-1\) 非零且次数小于 \(d\)，矛盾。因此 \(r=0\)，即 \(d\mid n\)。
+
+\item[第 8 题] 矩阵 \(A\) 的特征值为 \(2,2,0\)，且 \(A\) 为实对称矩阵。于是 \(B\) 的特征值为 \((k+2)^2,(k+2)^2,k^2\)，可取 \[\Lambda=\operatorname{diag}((k+2)^2,(k+2)^2,k^2).\]对实数 \(k\)，\(B\) 正定当且仅当这些特征值均严格为正，即 \(k\ne-2\) 且 \(k\ne0\)。
+
+\item[第 9 题] 取对应于 \(\lambda_i\) 的非零特征向量 \(e_i\)。不同特征值的特征向量线性无关，故 \(e_1,\ldots,e_n\) 构成基，且可唯一写成 \(\alpha=\sum_{i=1}^n c_i e_i\)。若每个 \(c_i\ne0\)，假设 \(\sum_{j=0}^{n-1}b_j\sigma^j(\alpha)=0\)，令 \(p(t)=\sum_{j=0}^{n-1}b_jt^j\)，比较各特征方向的系数得 \(c_i p(\lambda_i)=0\)，所以 \(p\) 有 \(n\) 个不同根。由于 \(\deg p\le n-1\)，只能有 \(p=0\)，从而所有 \(b_j=0\)，轨道向量线性无关。反之，若某个 \(c_i=0\)，则 \(\alpha,\sigma(\alpha),\ldots\) 全在至多 \(n-1\) 维的其余特征子空间之和中，故不可能线性无关。因此充要条件是每个分量 \(c_i e_i\) 都非零，即 \(\alpha=\sum_i\alpha_i\)，其中每个 \(\alpha_i\) 是属于 \(\lambda_i\) 的非零特征向量。
+\end{description}
+\end{document}

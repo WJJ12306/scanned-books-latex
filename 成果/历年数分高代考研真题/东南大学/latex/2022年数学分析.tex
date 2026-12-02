@@ -1,0 +1,56 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 东南大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 一、求极限 \(\displaystyle \lim_{n\to\infty}(\arctan n+\sin n)^n\)。
+
+\item[第 2 题] 二、求曲面积分 \(\displaystyle \iint_{\Sigma}\frac{(z+1)\,dy\,dz+(y+1)\,dz\,dx+(x+1)\,dx\,dy}{x^2+y^2+z^2}\)，其中 \(\Sigma:z=\sqrt{9-x^2-y^2}\)，取下侧。
+
+\item[第 3 题] 三、求 \(2x-y=1\) 与 \(x^2+y^2+z^2=1\) 的交线上的点到原点的最近距离。
+
+\item[第 4 题] 四、判断 \(\displaystyle f(y)=\int_0^{+\infty}\frac{\sin(x^2y)}{x}\,dx\) 关于实参数 \(y\) 在 \(\mathbb R\) 上是否一致收敛。
+
+\item[第 5 题] 五、证明：若 \(\displaystyle\lim_{n\to\infty}n\left(\frac{a_n}{a_{n+1}}-1\right)=\lambda>0\)，则交错级数 \(\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}a_n\) 收敛。
+
+\item[第 6 题] 六、设定义在 \(\mathbb R\) 上的可导函数 \(f(x)\) 满足 \(f(0)=0\)，\(f'(x)\) 单调递增，证明：\(\frac{f(x)}{x}\) 单调。
+
+\item[第 7 题] 七、设 \(\Omega\) 是 \(\mathbb R^3\) 中的光滑区域，\(u\) 在 \(\overline\Omega\) 上连续，在 \(\Omega\) 内连续可微，判断是否一定存在 \(x_0\in\Omega\) 使 \(\nabla u(x_0)=0\)，并说明理由。
+
+\item[第 8 题] 八、设 \(\{f_n(x)\}\) 是 \([a,b]\) 上的可积函数列，且一致收敛于 \(f(x)\)，证明：\(f(x)\) 在 \([a,b]\) 上可积。
+
+\item[第 9 题] 九、用闭区间套定理证明确界存在定理。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 该极限不存在。由于 \(1/(2\pi)\) 为无理数，数列 \(n\pmod{2\pi}\) 在圆周上稠密，故存在子列使 \(\sin n\to1\)，也存在子列使 \(\sin n\to-1\)。又 \(\arctan n\to\pi/2\)。前一子列的底数趋于 \(\pi/2+1>1\)，其幂趋于 \(+\infty\)；后一子列的底数趋于 \(\pi/2-1\in(0,1)\)，其幂趋于 \(0\)。因此原数列不收敛。
+
+\item[第 2 题] 对应向量场 \(F=(z+1,y+1,x+1)\)。在上半球 \(x^2+y^2+z^2=9\) 上，取向外法向时 \(n=r/3\)，故通量为 \(\frac1{27}\iint_{\Sigma}F\cdot r\,dS\)。其中 \(F\cdot r=2xz+x+y^2+y+z\)。由对称性，\(\iint_\Sigma xz\,dS=\iint_\Sigma x\,dS=\iint_\Sigma y\,dS=0\)；并且 \(\iint_\Sigma y^2\,dS=54\pi\)，\(\iint_\Sigma z\,dS=27\pi\)。所以向外通量为 \((54\pi+27\pi)/27=3\pi\)。题目取下侧，方向相反，所求为 \(-3\pi\)。
+
+\item[第 3 题] 交线上的每个点都满足 \(x^2+y^2+z^2=1\)，故其到原点的距离恒为 \(1\)。该交线非空，因为平面 \(2x-y=1\) 到原点的距离为 \(1/\sqrt5<1\)。因此最近距离为 \(1\)。
+
+\item[第 4 题] 对每个固定的 \(y\)，积分均收敛。令 \(t=|y|x^2\)，则 \(f(0)=0\)，且 \(f(y)=\frac{\pi}{4}\operatorname{sgn}(y)\)（\(y\ne0\)），利用狄利克雷积分 \(\int_0^{\infty}\sin t/t\,dt=\pi/2\)。该积分关于 \(y\) 在 \(\mathbb R\) 上不一致收敛。对上端尾积分，\(\int_A^{\infty}\sin(yx^2)/x\,dx=\frac12\int_{yA^2}^{\infty}\sin t/t\,dt\)（\(y>0\)）；令 \(y=A^{-4}\)，当 \(A\to\infty\) 此尾积分趋于 \(\pi/4\)，不趋于零，违反一致收敛的柯西准则。
+
+\item[第 5 题] 记 \(r_n=a_n/a_{n+1}\)。由条件，充分大的 \(n\) 满足 \(r_n\ge 1+\lambda/(2n)>1\)，且 \(r_n>0\)，故此后各项同号，且 \(|a_{n+1}|=|a_n|/r_n<|a_n|\)。此外，\(|a_n|\le C\prod_{k=N}^{n-1}(1+\lambda/(2k))^{-1}\to0\)，因为该乘积的倒数发散（取对数可见其至少按调和级数发散）。因此 \(|a_n|\) 从某项起单调递减至零，交错级数判别法给出级数收敛。
+
+\item[第 6 题] 对 \(x\ne0\)，令 \(q(x)=f(x)/x\)，则 \(q'(x)=[xf'(x)-f(x)]/x^2\)。若 \(x>0\)，由 \(f(x)=\int_0^x f'(t)\,dt\le xf'(x)\)，得 \(q'(x)\ge0\)。若 \(x<0\)，则 \(f(x)=-\int_x^0 f'(t)\,dt\)，而 \(f'(t)\ge f'(x)\) 对 \(t\in[x,0]\) 成立，故 \(xf'(x)-f(x)=xf'(x)+\int_x^0 f'(t)\,dt\ge0\)，仍有 \(q'(x)\ge0\)。并且 \(q(x)\to f'(0)\) 当 \(x\to0\)；在负半轴 \(q(x)\le f'(0)\)，在正半轴 \(q(x)\ge f'(0)\)。因此在其定义域 \(\mathbb R\setminus\{0\}\) 上单调递增（补定义 \(q(0)=f'(0)\) 后也单调递增）。
+
+\item[第 7 题] 不一定。取 \(\Omega=\{x\in\mathbb R^3:|x|<1\}\)，并令 \(u(x)=x_1\)。则 \(u\) 在 \(\overline\Omega\) 上连续、在 \(\Omega\) 内连续可微，但 \(\nabla u=(1,0,0)\) 处处成立，不存在满足题目结论的 \(x_0\)。
+
+\item[第 8 题] 一致极限 \(f\) 有界：取一个 \(f_N\) 使 \(\sup_{[a,b]}|f-f_N|<1\)，即可由 \(f_N\) 有界推出 \(f\) 有界。给定 \(\varepsilon>0\)，取 \(N\) 使 \(\sup|f-f_N|<\varepsilon/[4(b-a)]\)。因 \(f_N\) 黎曼可积，存在分割 \(P\) 使 \(U(f_N,P)-L(f_N,P)<\varepsilon/2\)。每个分割小区间上，\(f\) 的振幅至多比 \(f_N\) 的振幅多 \(2\sup|f-f_N|\)，故 \(U(f,P)-L(f,P)\le U(f_N,P)-L(f_N,P)+2(b-a)\sup|f-f_N|<\varepsilon\)。由黎曼可积判别准则，\(f\) 在 \([a,b]\) 上可积。
+
+\item[第 9 题] 设非空集合 \(S\subset\mathbb R\) 有上界。若 \(S\) 有最大值，该最大值即为其上确界。否则取 \(a_0\in S\) 和一个上界 \(b_0\)，于是 \(a_0\) 不是上界。递归二分区间 \([a_n,b_n]\)：若其中点 \(m_n\) 是 \(S\) 的上界，取 \([a_{n+1},b_{n+1}]=[a_n,m_n]\)；否则取 \([a_{n+1},b_{n+1}]=[m_n,b_n]\)。每一步左端点都不是上界，右端点都是上界，且区间套长度趋于零。由闭区间套定理，存在唯一 \(c\in\bigcap_n[a_n,b_n]\)。若存在 \(s\in S\) 使 \(s>c\)，则充分大的 \(n\) 有 \(b_n<s\)，与 \(b_n\) 是上界矛盾，所以 \(c\) 是上界。若 \(d<c\)，取充分大的 \(n\) 使 \(a_n>d\)；因 \(a_n\) 不是上界，存在 \(s\in S\) 满足 \(s>a_n>d\)，故 \(d\) 不是上界。因此 \(c\) 是 \(S\) 的最小上界，确界存在定理得证。
+\end{description}
+\end{document}

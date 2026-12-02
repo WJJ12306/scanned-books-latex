@@ -1,0 +1,75 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 合肥工业大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）一、（10分）设
+\[
+f(x,y)=\begin{cases}x\cos\dfrac1y+y\cos\dfrac1x,&xy\ne0,\\0,&xy=0.\end{cases}
+\]
+讨论三个极限 \(\displaystyle\lim_{x\to0}\lim_{y\to0}f(x,y)\)、\(\displaystyle\lim_{y\to0}\lim_{x\to0}f(x,y)\)、\(\displaystyle\lim_{\substack{x\to0\\y\to0}}f(x,y)\) 是否存在，并说明理由。
+
+\item[第 2 题] （10 分）二、（10分）设 \(u=f(\xi,\eta)\)，其中 \(\xi=r\)，\(\eta=r\cos\theta\)，且 \(f\) 在 \((r,r\cos\theta)\) 处可微。求 \(\dfrac{\partial u}{\partial r}\)、\(\dfrac{\partial u}{\partial\theta}\)。
+
+\item[第 3 题] （10 分）三、（10分）设 \(f(x)\) 在闭区间 \([0,1]\) 上每个点极限都存在，证明：\(f(x)\) 在 \([0,1]\) 上有界。
+
+\item[第 4 题] （15 分）四、（15分）若 \(f(x)\) 在 \([0,1]\) 上有三阶导数，且 \(f(1)=0\)，设 \(F(x)=x^3f(x)\)，证明：在 \((0,1)\) 上至少存在一点 \(\xi\)，使得 \(F'''(\xi)=0\)。
+
+\item[第 5 题] （15 分）五、（15分）设 \(f(x)\) 在 \([0,2]\) 满足 \(|f(x)|\le1\)，\(|f''(x)|\le1\)。证明：在 \([0,2]\) 上，\(|f'(x)|\le2\)。并举例说明存在 \(f(x)\) 满足题目条件且存在 \(c\in[0,2]\)，使得 \(|f'(c)|=2\)。
+
+\item[第 6 题] （15 分）六、（15分）证明：\(\displaystyle\lim_{n\to\infty}\int_0^{\pi/2}(\sin x)^{1/n}\,dx=\dfrac{\pi}{2}\)。
+
+\item[第 7 题] （15 分）七、（15分）设函数 \(f(x)=\dfrac{1}{1-2x-x^2}\)，判断级数 \(\displaystyle\sum_{n=0}^{\infty}\dfrac{n!}{f^{(n)}(0)}\) 是否收敛，并证明你的结论。
+
+\item[第 8 题] （15 分）八、（15分）设 \(\displaystyle f(x)=\sum_{n=1}^{\infty}\left(x+\frac1n\right)^n\)，请确定 \(f(x)\) 的定义域，并讨论 \(f(x)\) 在定义域内的连续性。
+
+\item[第 9 题] （15 分）九、（15分）证明：\(\displaystyle\int_0^{+\infty}\frac{1}{1+x^4}\,dx=\int_0^{+\infty}\frac{x^2}{1+x^4}\,dx\)。
+
+\item[第 10 题] （15 分）十、（15分）计算
+\[
+I=\iint_{\Sigma}\frac{x^3}{3}\,dy\,dz+\frac{y^3}{3}\,dz\,dx+(z+1)\,dx\,dy,
+\]
+其中 \(\Sigma:z=1-x^2-y^2\ (z\ge0)\)，取上侧。
+
+\item[第 11 题] （15 分）十一、（15分）计算 \(\displaystyle I=\iint_{x^2+y^2+z^2=4}f(x,y,z)\,dS\)，其中
+\[
+f(x,y,z)=\begin{cases}x^2+y^2,&z\ge\sqrt{x^2+y^2},\\0,&z<\sqrt{x^2+y^2}.\end{cases}
+\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 固定 \(x\ne0\)，沿 \(y_k=1/(2\pi k)\) 和 \(y'_k=1/((2k+1)\pi)\) 趋于零，\(f(x,y)\) 分别趋于 \(x\) 和 \(-x\)，故内层极限不存在，第一个迭代极限不存在。同理第二个迭代极限也不存在。由 \(|f(x,y)|\le |x|+|y|\)，二重极限存在且等于 \(0\)。
+
+\item[第 2 题] 由链式法则，\[\frac{\partial u}{\partial r}=f_\xi+\cos\theta\,f_\eta,\qquad \frac{\partial u}{\partial\theta}=-r\sin\theta\,f_\eta,\]其中偏导数均在 \((r,r\cos\theta)\) 处取值。
+
+\item[第 3 题] 反设 \(f\) 无界，取 \(x_n\in[0,1]\) 使 \(|f(x_n)|\ge n\)。由紧致性，可取子列 \(x_{n_k}\to x_*\in[0,1]\)。由于 \(f(x_*)\) 是有限值，舍去有限项后可令 \(x_{n_k}\ne x_*\)。题设在 \(x_*\) 处的有限极限存在，端点处取区间内单侧极限，因此 \(f(x_{n_k})\) 最终有界，矛盾。
+
+\item[第 4 题] 有 \(F(0)=F'(0)=F''(0)=0\)，且 \(F(1)=0\)。先对 \(F\) 在 \([0,1]\) 上应用罗尔定理，得 \(a\in(0,1)\) 使 \(F'(a)=0\)；再对 \(F'\) 在 \([0,a]\) 上应用罗尔定理，得 \(b\in(0,a)\) 使 \(F''(b)=0\)；最后对 \(F''\) 在 \([0,b]\) 上应用罗尔定理，得 \(\xi\in(0,b)\) 满足 \(F'''(\xi)=0\)。
+
+\item[第 5 题] 由中值定理，\(|f'(t)-f'(x)|\le |t-x|\)。固定 \(x\in[0,2]\)，记 \(p=f'(x)\)。若 \(p>2\)，则 \[f(2)-f(0)\ge2p-\int_0^2|t-x|\,dt\ge2p-2>2,\]与 \(|f|\le1\) 矛盾。类似地，\(p<-2\) 也会导致 \(f(2)-f(0)<-2\)，故 \(|f'(x)|\le2\)。取 \(f(x)=-1+2x-x^2/2\)，则 \(f''=-1\)，且 \(f\) 在 \([0,2]\) 上递增，值域为 \([-1,1]\)；取 \(c=0\)，有 \(|f'(c)|=2\)。端点处导数按区间内单侧导数理解。
+
+\item[第 6 题] 对每个 \(x\in(0,\pi/2]\)，\((\sin x)^{1/n}\to1\)，且被积函数介于 \(0\) 和 \(1\) 之间。由控制收敛定理，积分极限为 \(\int_0^{\pi/2}1\,dx=\pi/2\)。
+
+\item[第 7 题] 设 \(f(x)=\sum_{n=0}^{\infty}a_nx^n\)。由 \((1-2x-x^2)f(x)=1\)，得 \(a_0=1\)、\(a_1=2\)、\(a_n=2a_{n-1}+a_{n-2}\)，因此 \[a_n=\frac{(1+\sqrt2)^{n+1}-(1-\sqrt2)^{n+1}}{2\sqrt2}>0.\]又 \(f^{(n)}(0)=n!a_n\)，原级数为 \(\sum1/a_n\)。由于 \(a_n/a_{n+1}\to1/(1+\sqrt2)<1\)，由比值判别法可知原级数收敛。
+
+\item[第 8 题] 通项绝对值的 \(n\) 次方根为 \(|x+1/n|\to|x|\)，故 \(|x|<1\) 时绝对收敛，\(|x|>1\) 时发散。\(x=1\) 时通项趋于 \(e\)，\(x=-1\) 时通项的绝对值趋于 \(e^{-1}\)，故两个端点均发散。定义域为 \((-1,1)\)。任取其紧子区间，存在 \(q<1\)，使得充分大 \(n\) 的通项绝对值一致地不超过 \(q^n\)。级数在该紧子区间一致收敛，故和函数在整个定义域上连续。
+
+\item[第 9 题] 两侧反常积分均收敛。在右侧作代换 \(x=1/t\)，得 \[\int_0^{+\infty}\frac{x^2}{1+x^4}\,dx=\int_0^{+\infty}\frac{1}{1+t^4}\,dt,\]即为左侧积分。
+
+\item[第 10 题] 令 \(D=\{x^2+y^2\le1\}\)。由上侧曲面投影公式，\[I=\iint_D\left[\frac23(x^4+y^4)+2-x^2-y^2\right]dx\,dy.\]其中四次项的积分为 \(\pi/6\)，其余项的积分为 \(3\pi/2\)，所以 \(I=5\pi/3\)。
+
+\item[第 11 题] 取从正 \(z\) 轴起算的球坐标极角 \(\varphi\)。非零区域为 \(0\le\varphi\le\pi/4\)，球面上 \(x^2+y^2=4\sin^2\varphi\)，\(dS=4\sin\varphi\,d\varphi\,d\theta\)。因此 \[I=32\pi\int_0^{\pi/4}\sin^3\varphi\,d\varphi=\frac{8\pi}{3}(8-5\sqrt2).\]
+\end{description}
+\end{document}

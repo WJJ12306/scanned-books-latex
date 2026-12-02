@@ -1,0 +1,85 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 上海交通大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （25 分）一、是非判断题：判断下列说法是否正确，正确的打“√”，错误的写“\(\times\)”。每题5分，共25分。
+
+（1）存在处处不连续但有界的函数。
+（2）Riemann可积函数一定存在原函数。
+
+（3）级数 $\sum_{n=1}^{\infty}a_n$ 收敛，则任意加括号，只要不改变其先后次序，所得的新级数仍然收敛。
+
+（4）函数 $|f|$ 在 $[a,b]$ 上 Riemann 可积，则函数 $f$ 在 $[a,b]$ 上也 Riemann 可积。
+
+（5）设二元函数 $f(x,y)$ 在点 $(x_0,y_0)$ 的二阶混合偏导数 $f_{xy}(x_0,y_0),f_{yx}(x_0,y_0)$ 均存在，则它们必相等。
+
+\item[第 2 题] （20 分）二、（20分）计算
+\[I:=\iiint_{\Omega} z\,dx\,dy\,dz,\]
+其中 $\Omega$ 是两个球面 $x^2+y^2+z^2=2z$ 和 $x^2+y^2+z^2=z$ 之间的点集。
+
+\item[第 3 题] （20 分）三、（20分）设函数 $f(x)$ 在区间 $[0,1]$ 上可导，其值域也在区间 $[0,1]$，且存在 $0<\theta<1$，使得 $|f'(x)|\le\theta$。证明：$f(x)=x$ 在 $[0,1]$ 上存在唯一一解。
+
+\item[第 4 题] （20 分）四、（20分）用有限覆盖定理证明有界区间 $[a,b]$ 上的连续函数一定一致连续。
+
+\item[第 5 题] （20 分）五、（20分）设可微函数列 $\{f_n\}$ 在 $[a,b]$ 上收敛，$\{f_n'\}$ 在 $[a,b]$ 上一致有界。证明：$\{f_n\}$ 在 $[a,b]$ 上一致收敛。
+
+\item[第 6 题] （20 分）六、（20分）设 $a_n>0$，且 $\sum_{n=1}^{\infty}a_n$ 收敛，令 $r_n=\sum_{m=n}^{\infty}a_m$。
+
+（1）证明 $\sum_{n=1}^{\infty}\frac{a_n}{r_n}$ 发散；
+
+（2）证明 $\sum_{n=1}^{\infty}\frac{a_n}{\sqrt{r_n}}$ 收敛。
+
+\item[第 7 题] （25 分）七、（25分）设 $v=v(x_1,x_2,\cdots,x_n)$ 是三阶连续可导的 $n$ 元函数。记
+\[\nabla:=\left(\frac{\partial}{\partial x_1},\frac{\partial}{\partial x_2},\cdots,\frac{\partial}{\partial x_n}\right),\qquad \Delta:=\frac{\partial^2}{\partial x_1^2}+\frac{\partial^2}{\partial x_2^2}+\cdots+\frac{\partial^2}{\partial x_n^2}.\]
+同时 $D^2v:=\left(\frac{\partial^2v}{\partial x_i\partial x_j}\right)_{n\times n}$ 为矩阵，$|D^2v|=\left(\sum_{i,j=1}^n v_{x_ix_j}^2\right)^{1/2}$。证明：
+\[\nabla v\cdot\nabla\Delta v=\frac12\Delta|\nabla v|^2-|D^2v|^2.\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （1）正确。Dirichlet函数 $f(x)=\mathbf 1_{\mathbb Q}(x)$ 有界且处处不连续。
+
+（2）错误。取阶跃函数 $f(x)=0$（$x<0$）、$f(x)=1$（$x\ge 0$），它在有界闭区间上 Riemann 可积，但不可能处处是某函数的导数，因为导函数具有 Darboux 中间值性质，而该阶跃函数不具有此性质。
+
+（3）正确。加括号后各部分和是原级数部分和的一个子列，仍趋于原级数的和。
+
+（4）错误。令 $f(x)=1$（$x\in\mathbb Q$）、$f(x)=-1$（$x\notin\mathbb Q$），则 $|f|=1$ 可积，而 $f$ 不可积。
+
+（5）错误。例如令 $f(x,y)=\frac{xy(x^2-y^2)}{x^2+y^2}$（$(x,y)\ne(0,0)$），且 $f(0,0)=0$。可算得 $f_{xy}(0,0)=-1$、$f_{yx}(0,0)=1$。
+
+\item[第 2 题] 两个球分别为球心 $(0,0,1)$、半径 $1$ 的球，以及球心 $(0,0,\tfrac12)$、半径 $\tfrac12$ 的球；小球包含于大球。因此 $\Omega$ 是大球减去小球。球心为 $z=c$、半径为 $R$ 的球上，$\iiint z\,dV=c\cdot\frac{4\pi R^3}{3}$，因为相对于球心的 $z-c$ 积分为零。故
+\[I=1\cdot\frac{4\pi}{3}-\frac12\cdot\frac{4\pi}{3}\left(\frac12\right)^3=\frac{5\pi}{4}.\]
+
+\item[第 3 题] 令 $g(x)=f(x)-x$。因 $f([0,1])\subseteq[0,1]$，有 $g(0)=f(0)\ge0$、$g(1)=f(1)-1\le0$。由连续性和介值定理，存在 $c\in[0,1]$ 使 $g(c)=0$，即 $f(c)=c$。若 $c,d$ 都是解，拉格朗日中值定理给出 $|c-d|=|f(c)-f(d)|\le\theta|c-d|$。由于 $\theta<1$，必有 $c=d$，故解唯一。
+
+\item[第 4 题] 设 $f$ 在 $[a,b]$ 上连续，任取 $\varepsilon>0$。对每个 $x\in[a,b]$，由连续性可取 $r_x>0$，使得当 $|y-x|<r_x$ 时，$|f(y)-f(x)|<\varepsilon/2$。开区间 $(x-r_x/2,x+r_x/2)$ 覆盖 $[a,b]$；由有限覆盖定理，存在有限子覆盖，其中心记为 $x_1,\ldots,x_m$。令 $\delta=\min_i(r_{x_i}/2)>0$。若 $u,v\in[a,b]$ 且 $|u-v|<\delta$，取一个 $i$ 使 $|u-x_i|<r_{x_i}/2$，则 $|v-x_i|<r_{x_i}$。于是 $|f(u)-f(x_i)|<\varepsilon/2$ 且 $|f(v)-f(x_i)|<\varepsilon/2$，从而 $|f(u)-f(v)|<\varepsilon$。故 $f$ 一致连续。
+
+\item[第 5 题] 设 $|f_n'(x)|\le M$ 对所有 $n$ 及 $x\in[a,b]$ 成立。由中值定理，$|f_n(x)-f_n(y)|\le M|x-y|$。令 $f(x)=\lim_{n\to\infty}f_n(x)$，取极限可得 $|f(x)-f(y)|\le M|x-y|$。若 $M=0$，各 $f_n$ 均为常数，一致收敛结论显然成立。若 $M>0$，给定 $\varepsilon>0$，取有限个网格点，使每个 $x\in[a,b]$ 距某个网格点 $x_j$ 小于 $\delta$，其中 $2M\delta<\varepsilon/2$。由有限个点上的逐点收敛，存在 $N$，当 $n\ge N$ 时对所有网格点均有 $|f_n(x_j)-f(x_j)|<\varepsilon/2$。于是对任意 $x$，选取这样的 $x_j$，有
+\[|f_n(x)-f(x)|\le |f_n(x)-f_n(x_j)|+|f_n(x_j)-f(x_j)|+|f(x_j)-f(x)|\le 2M\delta+\frac{\varepsilon}{2}<\varepsilon.\]
+故 $f_n$ 一致收敛于 $f$。
+
+\item[第 6 题] 由 $r_n-r_{n+1}=a_n$ 且 $r_n\to0$。
+
+（1）令 $u_n=a_n/r_n$，则 $0<u_n<1$ 且 $1-u_n=r_{n+1}/r_n$。若 $\sum u_n$ 收敛，则无穷乘积 $\prod_{n=1}^{N}(1-u_n)$ 有正的极限；但该乘积等于 $r_{N+1}/r_1\to0$，矛盾。因此 $\sum a_n/r_n$ 发散。
+
+（2）有
+\[\frac{a_n}{\sqrt{r_n}}=(\sqrt{r_n}-\sqrt{r_{n+1}})\frac{\sqrt{r_n}+\sqrt{r_{n+1}}}{\sqrt{r_n}}\le 2(\sqrt{r_n}-\sqrt{r_{n+1}}).\]
+故部分和不超过 $2(\sqrt{r_1}-\sqrt{r_{N+1}})\le2\sqrt{r_1}$，因各项为正，级数收敛。
+
+\item[第 7 题] 对 $|\nabla v|^2=\sum_i v_{x_i}^2$ 逐项求导，得到
+\[\frac12\Delta|\nabla v|^2=\frac12\sum_{k=1}^n\sum_{i=1}^n\partial_{x_kx_k}(v_{x_i}^2)=\sum_{i,k=1}^n v_{x_ix_k}^2+\sum_{i=1}^n v_{x_i}\sum_{k=1}^n v_{x_ix_kx_k}.\]
+混合偏导可交换，故 $\sum_k v_{x_ix_kx_k}=\partial_{x_i}\Delta v$。因此右侧等于 $|D^2v|^2+\nabla v\cdot\nabla\Delta v$，移项即得所证恒等式。
+\end{description}
+\end{document}

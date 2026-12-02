@@ -1,0 +1,62 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 武汉大学 2022 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（第一部分\(\cdot\)第1题）求极限：\(\displaystyle \lim_{x\to0}\frac{2\sqrt{1+x}-x-2\cos x}{xe^x-\ln(1+x)}\)。
+
+\item[第 2 题] （15 分）（第一部分\(\cdot\)第2题）已知\(a_n=\displaystyle\int_0^{n^2\pi}(|\sin t|+|\cos t|)\,dt\)，\(b_n=\displaystyle\int_0^{1/n}e^{-t^2}\sin t\,dt\)，求\(\displaystyle\lim_{n\to+\infty}a_nb_n\)。
+
+\item[第 3 题] （15 分）（第二部分\(\cdot\)第1题）已知\(f(x)\)在\((-1,1)\)内\(n+1\)次可微，且\(f^{(n+1)}(0)\ne0\)。当\(0<|x|<1\)时，有\[f(x)=f(0)+f'(0)x+\cdots+\frac{f^{(n-1)}(0)}{(n-1)!}x^{n-1}+\frac{f^{(n)}(\theta x)}{n!}x^n.\]求\(\displaystyle\lim_{x\to0}\theta\)。
+
+\item[第 4 题] （15 分）（第二部分\(\cdot\)第2题）已知函数\(f(x),g(x)\in C[a,b]\)，对\(x\in[a,b)\)，有\(g(x)>0\)。由积分第一中值定理，对每个\(x\in[a,b)\)，有\[\int_a^x f(t)g(t)\,dt=f(\xi)\int_a^x g(t)\,dt,\qquad a\le \xi\le x.\]已知\(f'(a)\)存在且非零，求\(\displaystyle\lim_{x\to a^+}\frac{\xi-a}{x-a}\)。
+
+\item[第 5 题] （15 分）（第二部分\(\cdot\)第3题）已知\(V\)是由三个坐标平面及平面\(x+y+2z=1\)与\(x+y+2z=2\)所围成的区域，求\(\displaystyle\iiint_V\frac{dx\,dy\,dz}{(x+y+2z)^2}\)。
+
+\item[第 6 题] （15 分）（第二部分\(\cdot\)第4题）求\[\iint_S (ye^{z^2}+x)\,dy\,dz+(ze^{x^2}+y)\,dz\,dx+(x\cos(xy)+z)\,dx\,dy,\]其中\(S:\{(x,y,z)\mid x^2+4y^2+9z^2=1,\ z\le0\}\)，方向取下侧。
+
+\item[第 7 题] （15 分）（第三部分\(\cdot\)第1题）已知函数\(f(x)\)在\([a,b]\)上三次可导，且\(f(a)=f'(a)=f(b)=0\)，\(|f'''(x)|\le M\)在\([a,b]\)上恒成立，证明：\[\left|\int_a^b f(x)\,dx\right|\le\frac{M(b-a)^4}{72}.\]
+
+\item[第 8 题] （15 分）（第三部分\(\cdot\)第2题）证明：（1）含参量积分\(\displaystyle\int_{e^3}^{+\infty}\frac{\sin(xy)}{\ln(\ln y)}\,dy\)在\([\delta,+\infty)\)上关于\(x\)一致收敛（\(\delta>0\)）；（2）上述含参量积分在\((0,+\infty)\)上关于\(x\)非一致收敛。
+
+\item[第 9 题] （15 分）（第三部分\(\cdot\)第3题）已知\(\{u_n(x)\}\)是\([a,b]\)上的可微函数列，且\(\sum_{n=1}^{\infty}u_n'(x)\)在\([a,b]\)上一致有界。证明：若\(\sum_{n=1}^{\infty}u_n(x)\)收敛，则\(\sum_{n=1}^{\infty}u_n(x)\)必定一致收敛。
+
+\item[第 10 题] （15 分）（第三部分\(\cdot\)第4题）已知\(u\)是\(\Omega=[0,1]\times[0,1]\times[0,1]\)上的正值连续函数，\[I_p(u)=\left(\iiint_\Omega u^p\,dx\,dy\,dz\right)^{1/p},\]证明：\[\lim_{p\to0^+}I_p(u)=\exp\left(\iiint_\Omega\ln u\,dx\,dy\,dz\right).\]
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 展开至二阶：\(2\sqrt{1+x}-x-2\cos x=\frac34x^2+O(x^3)\)，且\(xe^x-\ln(1+x)=\frac32x^2+O(x^3)\)。故极限为\(\frac{3/4}{3/2}=\boxed{\frac12}\)。
+
+\item[第 2 题] \(|\sin t|+|\cos t|\)以\(\pi\)为周期，且每个周期上的积分为\(4\)，所以\(a_n=4n^2\)。当\(t\to0\)时，\(e^{-t^2}\sin t=t+O(t^3)\)，因此\(b_n=\frac{1}{2n^2}+O(n^{-4})\)。于是\(\boxed{\lim_{n\to\infty}a_nb_n=2}\)。
+
+\item[第 3 题] 将等式与在\(0\)处的泰勒展开到\(n+1\)阶比较，得\[f^{(n)}(\theta x)=f^{(n)}(0)+\frac{f^{(n+1)}(0)}{n+1}x+o(x).\]又因\(f^{(n)}\)在\(0\)可微，且\(0<\theta<1\)，\[f^{(n)}(\theta x)=f^{(n)}(0)+f^{(n+1)}(0)\theta x+o(x).\]利用\(f^{(n+1)}(0)\ne0\)，比较两式并除以\(x\)，得到\(\boxed{\lim_{x\to0}\theta=\frac1{n+1}}\)。
+
+\item[第 4 题] 令\(h=x-a\)。由\(g(a)>0\)、\(f(a+s)=f(a)+f'(a)s+o(s)\)及\(g(a+s)=g(a)+o(1)\)，可得\[\frac{\int_a^{a+h}f(t)g(t)\,dt}{\int_a^{a+h}g(t)\,dt}=f(a)+\frac{f'(a)}2h+o(h).\]令\(\eta=\xi-a\)，则\(0\le\eta\le h\)，且\(f(\xi)=f(a)+f'(a)\eta+o(h)\)。由中值等式及\(f'(a)\ne0\)，有\(\eta/h\to1/2\)。故极限为\(\boxed{\frac12}\)。
+
+\item[第 5 题] 由三个坐标平面可知\(x,y,z\ge0\)，故\(V=\{x,y,z\ge0:1\le x+y+2z\le2\}\)。令\(s=x+y+2z\)。第一卦限内满足\(x+y+2z\le s\)的体积为\(s^3/12\)，其对\(s\)的导数为\(s^2/4\)。因此\[\iiint_V\frac{dx\,dy\,dz}{(x+y+2z)^2}=\int_1^2\frac1{s^2}\frac{s^2}{4}\,ds=\boxed{\frac14}.\]
+
+\item[第 6 题] 令\(\mathbf F=(ye^{z^2}+x,\ ze^{x^2}+y,\ x\cos(xy)+z)\)。其散度为\(\nabla\cdot\mathbf F=1+1+1=3\)。将下半椭球面与底面椭圆盘合成闭曲面，曲面部分的下侧方向正是其外侧方向。底面盘上的通量为\(\iint_{x^2+4y^2\le1}x\cos(xy)\,dx\,dy=0\)，因为被积函数关于\(x\)为奇函数。下半椭球体积为\(\frac12\cdot\frac{4\pi}{3}\cdot1\cdot\frac12\cdot\frac13=\frac\pi9\)。由高斯公式，所求为\(3\cdot\frac\pi9=\boxed{\frac\pi3}\)。
+
+\item[第 7 题] 令\(L=b-a\)。对\(0\le t\le L\)，泰勒积分公式给出\[f(a+t)=\frac{f''(a)}2t^2+\int_0^t\frac{(t-s)^2}{2}f'''(a+s)\,ds.\]由\(f(b)=0\)，得\(\frac{f''(a)}2=-\frac1{L^2}\int_0^L\frac{(L-s)^2}{2}f'''(a+s)\,ds\)。对\(f(a+t)\)积分并代入，得到\[\int_a^b f(x)\,dx=-\int_0^L\frac{s(L-s)^2}{6}f'''(a+s)\,ds.\]所以\[\left|\int_a^b f(x)\,dx\right|\le\frac M6\int_0^L s(L-s)^2\,ds=\frac{ML^4}{72}=\frac{M(b-a)^4}{72},\]得证。
+
+\item[第 8 题] 令\(h(y)=1/\ln(\ln y)\)。在\([e^3,+\infty)\)上，\(h\)正、单调递减且趋于\(0\)。对\(x\ge\delta>0\)，分部积分（或狄利克雷估计）给出\[\left|\int_A^B h(y)\sin(xy)\,dy\right|\le\frac{2h(A)}x\le\frac{2h(A)}\delta,\qquad B>A\ge e^3.\]令\(A\to\infty\)，右端趋于零，故积分在\([\delta,+\infty)\)上一致收敛。
+
+为证非一致收敛，取任意足够大的\(A\to\infty\)，令\(B>A\)、\(x=1/B\)。当\(A\le y\le B\)时，\(0<y/B\le1\)，故\(\sin(y/B)\ge (\sin1)y/B\)。于是\[\int_A^B\frac{\sin(y/B)}{\ln(\ln y)}\,dy\ge\frac{\sin1}{B\ln(\ln B)}\int_A^B y\,dy=\frac{\sin1\,(B^2-A^2)}{2B\ln(\ln B)}.\]固定\(A\)并令\(B\to\infty\)，右端趋于\(+\infty\)。因此一致柯西准则不成立，积分在\((0,+\infty)\)上非一致收敛。
+
+\item[第 9 题] 令\(S_N(x)=\sum_{n=1}^N u_n(x)\)。一致有界意味着存在\(M\)，使所有\(N\)及\(x\in[a,b]\)均有\(|S_N'(x)|=|\sum_{n=1}^N u_n'(x)|\le M\)。由中值定理，\(|S_N(x)-S_N(y)|\le M|x-y|\)，故\(\{S_N\}\)等度连续。又\(S_N(x)\)逐点收敛于\(S(x)\)，且取极限可知\(S\)也满足\(|S(x)-S(y)|\le M|x-y|\)。由\([a,b]\)紧致，对任意\(\varepsilon>0\)取有限个点构成足够细的网；在这些有限点上逐点收敛可保证当\(N\)充分大时误差均小于\(\varepsilon/3\)，再利用上述共同的利普希茨界控制网点之间的误差，即得\(\sup_{x\in[a,b]}|S_N(x)-S(x)|\to0\)。因此该级数一致收敛。
+
+\item[第 10 题] 因\(u\)在紧集\(\Omega\)上正且连续，\(\ln u\)有界。记\(J(p)=\iiint_\Omega u^p\,dx\,dy\,dz\)，则\(J(0)=\operatorname{vol}(\Omega)=1\)，且\(J'(0)=\iiint_\Omega\ln u\,dx\,dy\,dz\)。于是\[\ln I_p(u)=\frac{\ln J(p)}p\longrightarrow\frac{J'(0)}{J(0)}=\iiint_\Omega\ln u\,dx\,dy\,dz.\]两边取指数即得所证。
+\end{description}
+\end{document}

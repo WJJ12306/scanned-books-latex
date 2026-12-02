@@ -1,0 +1,68 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 西南大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （10 分）一、计算题（第1题，10分）：求极限 \(\displaystyle\lim_{n\to\infty}n^2\left(1-n\sin\frac1n\right)\)。
+
+\item[第 2 题] （10 分）一、计算题（第2题，10分）：求极限 \(\displaystyle\lim_{x\to0}\frac{\sin(\sin x)+\sin 2x}{\tan x-3\arctan 2x}\)。
+
+\item[第 3 题] （10 分）一、计算题（第3题，10分）：设 \(f(x,y)\) 为可微函数，\(f(1,1)=1\)，\(f_x(1,1)=a\)，\(f_y(1,1)=b\)，记 \(\varphi(x)=f\bigl(x,f(x,f(x,x))\bigr)\)。求 \(\varphi'(1)\)。
+
+\item[第 4 题] （10 分）二、计算积分（第1题，10分）：求 \(\displaystyle I=\int_L(e^x+1)\cos y\,dx-\bigl[(e^x+x)\sin y-x\bigr]dy\)。其中 \(L\) 为由点 \(A(2,0)\) 沿曲线 \(y=\sqrt{4-x^2}\) 到点 \(B(-2,0)\) 的有限曲线段。
+
+\item[第 5 题] （10 分）二、计算积分（第2题，10分）：求 \(\displaystyle\int_0^1dy\int_y^1\frac{y}{\sqrt{1+x^3}}\,dx\)。
+
+\item[第 6 题] （10 分）二、计算积分（第3题，10分）：求 \(\displaystyle\iiint_V(y-z)\arctan z\,dx\,dy\,dz\)。其中 \(V\) 是由曲面 \(x^2+\frac12(y-z)^2=r^2\)、\(z=0\) 及 \(z=h\) 所围成的立体。
+
+\item[第 7 题] （15 分）三、（15分）设 $f(x)$ 在 $[a,b]$ 上有定义，且对任意的 $x\in[a,b]$，存在 $\delta_x>0$，使得 $f(x)$ 在 $[x-\delta_x,x+\delta_x]\cap[a,b]$ 上递增。证明：$f(x)$ 在 $[a,b]$ 上递增。
+
+\item[第 8 题] （15 分）四、（15分）证明导函数介值定理：若 $f(x)$ 在 $[a,b]$ 上可导，且 $f_+\prime(a)\ne f_-\prime(b)$，$k$ 为介于 $f_+\prime(a)$ 与 $f_-\prime(b)$ 之间的任一实数，则至少存在一点 $\xi\in(a,b)$，使得 $f\prime(\xi)=k$。
+
+\item[第 9 题] （15 分）五、（15分）设 $f(x)$ 在 $(0,1]$ 上可导，且 $\displaystyle\lim_{x\to0^+}\sqrt{x}f\prime(x)=A$，求证：$f(x)$ 在 $(0,1]$ 上一致连续。
+
+\item[第 10 题] （15 分）六、（15分）：讨论函数 \(\displaystyle f(x)=\sum_{n=1}^{\infty}ne^{-nx}\) 在 \((0,+\infty)\) 上的连续性，并说明理由。
+
+\item[第 11 题] （15 分）七、（15分）：设 \(f(x)\) 是 \(\mathbb R\) 上的连续可微函数，且 \(\displaystyle f(x)=x+x\int_0^1f(t)\,dt+x^2\lim_{x\to0}\frac{f(x)}x\)。求 \(f(x)\)。
+
+\item[第 12 题] （15 分）八、（15分）：设函数 \(f(x)\) 在 \(\mathbb R\) 上三阶可导，且 \(f(-1)=0\)、\(f(1)=1\)、\(f'(0)=0\)。证明：\(\displaystyle\sup_{x\in[-1,1]}f'''(x)\ge3\)。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 令 \(t=1/n\)。由 \(\sin t=t-t^3/6+O(t^5)\)，有 \(n\sin(1/n)=1-1/(6n^2)+O(n^{-4})\)。因此所求极限为 \(\displaystyle\lim_{n\to\infty}\left(\frac16+O(n^{-2})\right)=\frac16\)。
+
+\item[第 2 题] 当 \(x\to0\) 时，\(\sin(\sin x)=x+O(x^3)\)，\(\sin 2x=2x+O(x^3)\)，故分子为 \(3x+O(x^3)\)。又 \(\tan x-3\arctan(2x)=x-6x+O(x^3)=-5x+O(x^3)\)。所以极限为 \(-3/5\)。
+
+\item[第 3 题] 设 \(u(x)=f(x,x)\)，则 \(u(1)=1\)，\(u'(1)=a+b\)。再设 \(v(x)=f(x,u(x))\)，则 \(v(1)=1\)，\(v'(1)=a+b(a+b)\)。于是 \(\varphi'(1)=a+bv'(1)=a+ab+ab^2+b^3\)。
+
+\item[第 4 题] 令 \(P=(e^x+1)\cos y\)，\(Q=-(e^x+x)\sin y+x\)。用从 \(B\) 到 \(A\) 的线段闭合上半圆弧，所得正向边界满足 \(Q_x-P_y=1\)，故闭曲线积分由格林公式为上半圆面积 \(2\pi\)。闭合线段上的积分为 \(\int_{-2}^{2}(e^x+1)\,dx=e^2-e^{-2}+4\)。因此原积分为 \(2\pi-e^2+e^{-2}-4\)。
+
+\item[第 5 题] 积分区域为 \(0\le y\le x\le1\)。交换积分次序得 \(\displaystyle\int_0^1\frac{1}{\sqrt{1+x^3}}\left(\int_0^x y\,dy\right)dx=\frac12\int_0^1\frac{x^2}{\sqrt{1+x^3}}dx\)。令 \(u=1+x^3\)，结果为 \(\displaystyle\frac16\int_1^2u^{-1/2}du=\frac{\sqrt2-1}{3}\)。
+
+\item[第 6 题] 固定 \(z\) 后，截面 \(x^2+\frac12(y-z)^2\le r^2\) 关于变换 \(y-z\mapsto -(y-z)\) 对称，而 \((y-z)\arctan z\) 对该变换为奇函数。因此每个截面上的二重积分均为零，三重积分为 \(0\)。
+
+\item[第 7 题] 任取 $a\le u<v\le b$。各点对应的开邻域覆盖紧区间 $[u,v]$，存在 Lebesgue 数 $\eta>0$，使区间内直径小于 $\eta$ 的任意子集落在某个这样的邻域中。将 $[u,v]$ 作足够细的有限分割，使每个小区间长度小于 $\eta$；每个小区间上 $f$ 递增，因此依次比较得 $f(u)\le f(v)$。故 $f$ 在 $[a,b]$ 上递增。
+
+\item[第 8 题] 不妨设 $f_+\prime(a)<k<f_-\prime(b)$；另一种顺序对 $-f$ 同理。令 $g(x)=f(x)-kx$，则 $g_+\prime(a)<0$、$g_-\prime(b)>0$。因此 $g$ 在 $a$ 的右侧和 $b$ 的左侧分别有比端点更小的值。$g$ 在闭区间上连续，必取得最小值，而最小值不能在端点取得，故某 $\xi\in(a,b)$ 为极小值点。由费马定理 $g\prime(\xi)=0$，即 $f\prime(\xi)=k$。
+
+\item[第 9 题] 由极限存在，存在 $\delta\in(0,1)$ 和 $C>0$，使得 $0<x\le\delta$ 时 $|f\prime(x)|\le C/\sqrt{x}$。对 $0<x<y\le\delta$，令 $g(t)=f(t^2)$，由中值定理及 $|g\prime(t)|=|2tf\prime(t^2)|\le2C$，得到 $|f(y)-f(x)|\le2C|\sqrt y-\sqrt x|\le2C\sqrt{y-x}$，故 $f$ 在 $(0,\delta]$ 上一致连续。另一方面，$f$ 在紧区间 $[\delta/2,1]$ 上连续，故一致连续；两区间重叠，因此 $f$ 在其并 $(0,1]$ 上一致连续。
+
+\item[第 10 题] 任取 \(\delta>0\)，对 \(x\ge\delta\) 有 \(0\le ne^{-nx}\le ne^{-n\delta}\)，且 \(\sum_{n=1}^{\infty}ne^{-n\delta}\) 收敛。因此级数在 \([\delta,+\infty)\) 上一致收敛；各项连续，故其和在那里连续。任一点 \(x_0>0\) 都有一个这样的邻域，故 \(f\) 在 \((0,+\infty)\) 上连续。并且由幂级数求和，\(f(x)=e^{-x}/(1-e^{-x})^2\)。
+
+\item[第 11 题] 令 \(A=\int_0^1f(t)\,dt\)，\(L=\lim_{x\to0}f(x)/x\)。题设给出 \(f(x)=(1+A)x+Lx^2\)，故取极限得 \(L=1+A\)。再积分得 \(A=(1+A)/2+L/3=5(1+A)/6\)，所以 \(A=5\)、\(L=6\)。因此 \(f(x)=6x+6x^2\)。代回可验证其满足题设。
+
+\item[第 12 题] 令 \(q(x)=(x^3+1)/2\)，则 \(q(-1)=0\)、\(q(1)=1\)、\(q'(0)=0\)、\(q'''=3\)。设 \(h=f-q\)，于是 \(h(-1)=h(1)=0\)、\(h'(0)=0\)。若对所有 \(x\in(-1,1)\) 都有 \(h'''(x)<0\)，则 \(h'\) 严格凹，故对每个 \(t\in(0,1)\)，\(h'(t)+h'(-t)<2h'(0)=0\)。积分得到 \(h(1)-h(-1)=\int_0^1[h'(t)+h'(-t)]dt<0\)，与 \(h(1)=h(-1)=0\) 矛盾。因此存在 \(\xi\in(-1,1)\) 使 \(h'''(\xi)\ge0\)，从而 \(f'''(\xi)=3+h'''(\xi)\ge3\)。
+\end{description}
+\end{document}

@@ -1,0 +1,62 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,mathdots,enumitem,adjustbox}
+\usepackage[margin=2.5cm]{geometry}
+\setmainfont{Libertinus Serif}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\begin{document}
+% 原卷定位见项目根目录的试卷来源.tsv、逐题来源.tsv。
+% 参考解析源自已有转录，有些为后补，来源记录见逐题来源.tsv。
+\begin{center}
+{\Large\bfseries 北京师范大学 2023 · 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] （15 分）（15分）设 $f:\mathbb R\to\mathbb R$，且对任意实数 $x,y$，有 $|f(x)-f(y)|\le L|x-y|$，$L\in(0,1)$。证明：存在唯一的 $x$，使得 $f(x)=x$。
+
+\item[第 2 题] （15 分）（15分）已知 $f(x)$ 在 $[a,b]$ 上连续，证明：$M(x)=\max_{a\le t\le x}f(t)$ 在 $[a,b]$ 上也连续。
+
+\item[第 3 题] （15 分）（15分）设 $f(x)$ 在 $[a,b]$ 上二阶可导，且 $f(a)=f(b)=0$，证明：$\max_{x\in[a,b]}|f(x)|\le\frac18(b-a)^2\max_{x\in[a,b]}|f''(x)|$。
+
+\item[第 4 题] （15 分）（15分）已知 $a_n=\int_0^1\frac{x^n}{1+x}\,dx$，证明：$a_n=\frac{1}{2n}-\frac{1}{4n^2}+o\!\left(\frac1{n^2}\right)$。
+
+\item[第 5 题] （15 分）（15分）已知 $f(x,y)=|x-y|\varphi(x,y)$，其中 $\varphi(x,y)$ 在原点的某邻域有定义，且在原点处连续。证明：$\varphi(0,0)=0$ 当且仅当 $f(x,y)$ 在 $(0,0)$ 处可微。
+
+\item[第 6 题] （15 分）（15分）设 \(a\in\mathbb R\)。求曲面 $x^2+y^2=2az$ 被 $x^2+xy+y^2=a^2$ 所截曲线的高度（$z$ 的坐标）的最值。
+
+\item[第 7 题] （15 分）（15分）计算由球面 $x^2+y^2+z^2=2ax$ 与柱面 $x^2+y^2=a^2$ 所围成的立体图形的体积。
+
+\item[第 8 题] （15 分）（15分）计算第二型曲面积分 $\iint_S\frac{xz}{a^2}\,dy\,dz+\frac{yz}{b^2}\,dz\,dx+\frac{z^2}{c^2}\,dx\,dy$，其中 $S=\{(x,y,z)\mid \frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1,\ z\ge0\}$ 为上半椭球面，$a,b,c$ 为非零实数，方向取上半椭球体的外侧。
+
+\item[第 9 题] （15 分）（15分）确定含参量积分 $g(\alpha)=\int_0^{+\infty}\frac{\ln(1+x^3)}{x^\alpha}\,dx$ 的连续区间。
+
+\item[第 10 题] （15 分）（15分）解答下列问题，其中 $\alpha\in(0,1)$。（1）（9分）将 $f(x)=\cos\alpha x$ 在 $[-\pi,\pi]$ 上展开成傅里叶级数；（2）（6分）证明：$\displaystyle\pi=\int_0^\pi\frac{\sin x}{x}\,dx+\sum_{n=1}^{\infty}(-1)^n\int_0^\pi\frac{2x\sin x}{x^2-n^2\pi^2}\,dx$。
+\end{description}
+\clearpage
+\section*{参考解析}
+\begin{description}[leftmargin=5em,labelsep=.6em]
+\item[第 1 题] 任取 $x_0\in\mathbb R$，令 $x_{n+1}=f(x_n)$。由条件，$|x_{n+1}-x_n|\le L^n|x_1-x_0|$，故对 $m>n$，$|x_m-x_n|\le \frac{L^n}{1-L}|x_1-x_0|\to0$。于是 $(x_n)$ 是 Cauchy 列，在 $\mathbb R$ 中收敛于某个 $x^*$。由 Lipschitz 条件知 $f$ 连续，故 $f(x^*)=\lim f(x_n)=\lim x_{n+1}=x^*$。若 $u,v$ 都是不动点，则 $|u-v|=|f(u)-f(v)|\le L|u-v|$，因 $L<1$ 得 $u=v$，故不动点唯一。
+
+\item[第 2 题] 由连续函数在紧区间上能取最大值，$M(x)$ 有定义。若 $a\le x\le y\le b$，则 $M(y)\ge M(x)$。取 $t_y\in[a,y]$ 使 $f(t_y)=M(y)$。若 $t_y\le x$，则 $M(y)=M(x)$；若 $t_y>x$，则 $M(y)-M(x)\le f(t_y)-f(x)\le |f(t_y)-f(x)|$。由于 $f$ 在 $[a,b]$ 上一致连续，存在其连续模 $\omega(\delta)\to0$（$\delta\to0^+$），从而 $0\le M(y)-M(x)\le\omega(y-x)$。因此 $M$ 一致连续，特别连续。
+
+\item[第 3 题] 记 $C=\max_{[a,b]}|f''|$。对 $x\in[a,b]$，用 Dirichlet Green 函数表示（或两次积分并利用端点条件）可得 $f(x)=-\int_a^b G(x,t)f''(t)\,dt$，其中 $G(x,t)=\frac{(t-a)(b-x)}{b-a}$（$a\le t\le x$），$G(x,t)=\frac{(x-a)(b-t)}{b-a}$（$x\le t\le b$）。此核非负，且 $\int_a^bG(x,t)\,dt=\frac12(x-a)(b-x)$。所以 $|f(x)|\le\frac C2(x-a)(b-x)\le\frac C8(b-a)^2$，对 $x$ 取最大即得结论。
+
+\item[第 4 题] 利用恒等式 $\frac1{1+x}=\frac12+\frac{1-x}{4}+\frac{(1-x)^2}{4(1+x)}$，得 $a_n=\frac1{2(n+1)}+\frac1{4(n+1)(n+2)}+R_n$，其中 $0\le R_n\le\frac14\int_0^1x^n(1-x)^2\,dx=O(n^{-3})$。将前两项展开为 $\frac1{2n}-\frac1{2n^2}+O(n^{-3})$ 和 $\frac1{4n^2}+O(n^{-3})$，故 $a_n=\frac1{2n}-\frac1{4n^2}+O(n^{-3})$，从而得到所证渐近式。
+
+\item[第 5 题] 若 $\varphi(0,0)=0$，则 $f(0,0)=0$，且由 $|x-y|\le\sqrt2\sqrt{x^2+y^2}$ 及 $\varphi$ 在原点连续，$|f(x,y)|\le\sqrt2\sqrt{x^2+y^2}\,|\varphi(x,y)|=o(\sqrt{x^2+y^2})$，故 $f$ 在原点可微，微分为零。反之，若 $f$ 在原点可微，则沿 $y=0$ 且 $h>0$，有 $f(h,0)/h=\varphi(h,0)\to\varphi(0,0)$；沿 $y=0$ 且 $h<0$，有 $f(h,0)/h=-\varphi(h,0)\to-\varphi(0,0)$。可微性要求这两个极限均等于同一个偏导数，故 $\varphi(0,0)=-\varphi(0,0)$，即 $\varphi(0,0)=0$。
+
+\item[第 6 题] 令 $u=(x+y)/\sqrt2$、$v=(x-y)/\sqrt2$，则 $x^2+y^2=u^2+v^2$，而约束为 $\frac32u^2+\frac12v^2=a^2$。当 $a>0$ 时，$u^2+v^2$ 的最大值为 $2a^2$（取 $u=0$），最小值为 $\frac23a^2$（取 $v=0$）；由于 $z=(u^2+v^2)/(2a)$，故 $z_{\max}=a$、$z_{\min}=a/3$。当 $a<0$ 时除以 $2a$ 会反转大小，故 $z_{\max}=a/3$、$z_{\min}=a$。当 $a=0$ 时交集为 $x=y=0$ 的 $z$ 轴，$z$ 无最大值或最小值。
+
+\item[第 7 题] 设 $A=|a|>0$；若 $a<0$，反射 $x$ 轴即可化为 $a=A$ 的情形。对固定的 $x=At$，$0\le t\le1$，球内的 $yz$ 截面是半径 $A\sqrt{2t-t^2}$ 的圆盘；柱面还要求 $|y|\le A\sqrt{1-t^2}$。当 $0\le t\le1/2$，圆盘完全落在该范围内，截面积为 $\pi A^2(2t-t^2)$，其体积贡献为 $5\pi A^3/24$。当 $1/2\le t\le1$，截面为圆盘被两条直线 $y=\pm A\sqrt{1-t^2}$ 截出的部分，面积为 $2A^2\left[\sqrt{(1-t^2)(2t-1)}+(2t-t^2)\arcsin\sqrt{\frac{1-t^2}{2t-t^2}}\right]$。因此体积的精确值为
+\[V=A^3\left\{\frac{5\pi}{24}+2\int_{1/2}^1\left[\sqrt{(1-t^2)(2t-1)}+(2t-t^2)\arcsin\sqrt{\frac{1-t^2}{2t-t^2}}\right]dt\right\}.\]
+当 $a=0$ 时，图形退化，体积为 $0$。
+
+\item[第 8 题] 取上半椭球的向上外法向，并将 $S$ 与底面 $z=0$ 合成闭曲面。令 $\mathbf F=(xz/a^2,yz/b^2,z^2/c^2)$，则 $\nabla\cdot\mathbf F=z(1/a^2+1/b^2+2/c^2)$。底面上 $F_z=0$，故所求积分等于 $\mathbf F$ 在上半椭球体 $E$ 上的散度积分。变量代换 $x=|a|u$、$y=|b|v$、$z=|c|w$ 给出 $\iiint_E z\,dV=\pi|ab|c^2/4$，因为 $\iiint_{u^2+v^2+w^2\le1,\,w\ge0}w\,du\,dv\,dw=\pi/4$。所以积分为 $\frac{\pi|ab|c^2}{4}\left(\frac1{a^2}+\frac1{b^2}+\frac2{c^2}\right)$；若 $a,b,c>0$，即 $\frac\pi4\left(\frac{bc^2}{a}+\frac{ac^2}{b}+2ab\right)$。
+
+\item[第 9 题] 当 $x\to0^+$ 时，$\ln(1+x^3)\sim x^3$，故被积函数与 $x^{3-\alpha}$ 同阶，零点附近收敛当且仅当 $3-\alpha>-1$，即 $\alpha<4$。当 $x\to+\infty$ 时，$\ln(1+x^3)\sim3\ln x$，故无穷远处与 $3(\ln x)x^{-\alpha}$ 同阶，收敛当且仅当 $\alpha>1$。在 $\alpha=1$ 或 $\alpha=4$ 时相应端点仍发散。因此积分收敛的连续区间为 $(1,4)$。
+
+\item[第 10 题] （1）函数为偶函数，故只有余弦项。系数为 $a_0/2=\sin(\pi\alpha)/(\pi\alpha)$，且对 $n\ge1$，$a_n=\frac1\pi\int_{-\pi}^{\pi}\cos(\alpha x)\cos(nx)\,dx=\frac{2\alpha(-1)^n\sin(\pi\alpha)}{\pi(\alpha^2-n^2)}$。因此 $\displaystyle\cos(\alpha x)=\frac{\sin(\pi\alpha)}{\pi\alpha}+\frac{2\alpha\sin(\pi\alpha)}\pi\sum_{n=1}^{\infty}\frac{(-1)^n\cos(nx)}{\alpha^2-n^2}$，在 $[-\pi,\pi]$ 上成立。（2）在（1）的级数中令其自变量为 $0$，得 $1=\frac{\sin(\pi\alpha)}{\pi\alpha}+\sum_{n=1}^{\infty}\frac{2\alpha(-1)^n\sin(\pi\alpha)}{\pi(\alpha^2-n^2)}$。再令 $\alpha=x/\pi$，得到 $\displaystyle1=\frac{\sin x}{x}+\sum_{n=1}^{\infty}(-1)^n\frac{2x\sin x}{x^2-n^2\pi^2}$。在 $x=0,\pi$ 处按连续延拓理解；级数关于 $x\in[0,\pi]$ 一致收敛（各项一致为 $O(n^{-2})$），故可逐项积分，积分即为题设恒等式。
+\end{description}
+\end{document}
