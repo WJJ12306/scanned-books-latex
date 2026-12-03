@@ -3,6 +3,20 @@
 \usepackage{mathtools,amssymb,graphicx,enumitem,needspace,xeCJKfntef,fancyhdr,emptypage}
 \setmainfont{Times New Roman}
 \usepackage[hidelinks]{hyperref}
+% 重积分使用独立字形，保留其余数学符号的字体。
+\DeclareFontFamily{TU}{bookintegrals}{}
+\DeclareFontShape{TU}{bookintegrals}{m}{n}{<-> "[latinmodern-math.otf]"}{}
+\DeclareSymbolFont{bookintegrals}{TU}{bookintegrals}{m}{n}
+\Umathchardef\BookDoubleIntegral=1 \symbookintegrals "222C\relax
+\Umathchardef\BookTripleIntegral=1 \symbookintegrals "222D\relax
+\Umathchardef\BookQuadrupleIntegral=1 \symbookintegrals "2A0C\relax
+\Umathchardef\BookSurfaceOint=1 \symbookintegrals "222F\relax
+\makeatletter
+\renewcommand{\iint}{\DOTSI\BookDoubleIntegral\ilimits@}
+\renewcommand{\iiint}{\DOTSI\BookTripleIntegral\ilimits@}
+\renewcommand{\iiiint}{\DOTSI\BookQuadrupleIntegral\ilimits@}
+\makeatother
+
 \allowdisplaybreaks[2]
 \setlength{\emergencystretch}{2em}
 \setlength{\parindent}{2em}
