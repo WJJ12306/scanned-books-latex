@@ -33,9 +33,9 @@
 
 \item[第 8 题] 八、设 \(p\) 为曲面 \(F(x,y,z)=0\) 上离原点最近的点，\(F\) 在 \(p\) 附近连续可微且 \(\nabla F(p)\ne0\)。证明该曲面在 \(p\) 的法线过原点。
 
-\item[第 9 题] 九、判断下列第二型曲线积分是否只依赖于端点，并说明理由。
+\item[第 9 题] 九、计算第二型曲线积分：
 \[\int_{L^+}\frac{(x+y)\,dx+(x-y)\,dy}{x^2+y^2}.\]
-其中 \(L^+\) 是从 \(A(-1,0)\) 到 \(B(1,0)\) 的不过原点的光滑曲线。
+其中 \(L^+\) 是从 \(A(-1,0)\) 到 \(B(1,0)\) 的椭圆 \(x^2+y^2/4=1\) 的上半弧。
 
 \item[第 10 题] 十、求第二型曲面积分：\(\displaystyle\iint_S(x+2y-z)\,dy\,dz+(2y+\sin(x+y))\,dz\,dx+(3z+e^{x+y})\,dx\,dy\)。其中 \(S\) 是 \(|x+y-z|+|x+z-y|+|y+z-x|=1\) 的外侧。
 \end{description}
@@ -68,7 +68,16 @@ f(m)-f(b)=\frac{(-h)^n}{n!}f^{(n)}(\xi_b).
 
 \item[第 8 题] 在约束面 \(F=0\) 上，函数 \(g(x,y,z)=x^2+y^2+z^2\) 于 \(p\) 取极小值。由拉格朗日乘数法，\(\nabla g(p)=2p=\lambda\nabla F(p)\)。故向量 \(p\) 与法向量 \(\nabla F(p)\) 平行，法线经过 \(p\) 并沿 \(\nabla F(p)\) 方向延伸，因而经过原点。若 \(p=0\)，结论也显然成立。
 
-\item[第 9 题] 积分依赖路径。例如取上半圆 \(x=\cos t,\ y=\sin t\)，\(t\) 从 \(\pi\) 到 0，积分为 0。另取上半椭圆 \(x=\cos t,\ y=2\sin t\)，同样令 \(t\) 从 \(\pi\) 到 0。此时被积式化为 \(\dfrac{2\cos 2t-\frac52\sin 2t}{\cos^2t+4\sin^2t}\,dt\)；利用关于 \(t\mapsto\pi-t\) 的对称性，积分为 \(-2\int_0^\pi\dfrac{\cos 2t}{\cos^2t+4\sin^2t}\,dt=-\dfrac{\pi}{3}\)。两条曲线所得结果不同，故积分并不只由端点决定。
+\item[第 9 题] 令 \(x=\cos t,\ y=2\sin t\)，\(t\) 从 \(\pi\) 变到 \(0\)。积分为
+\[
+-\int_0^\pi \frac{2\cos 2t-\tfrac52\sin 2t}{\cos^2t+4\sin^2t}\,\mathrm dt.
+\]
+正弦项关于 \(t=\pi/2\) 反对称，积分为零。余弦项关于该点对称，在半区间令 \(u=\tan t\)，得
+\[
+-4\int_0^\infty\frac{1-u^2}{(1+u^2)(1+4u^2)}\,\mathrm du
+=-4\int_0^\infty\left(-\frac{2}{3(1+u^2)}+\frac{5}{3(1+4u^2)}\right)\mathrm du
+=-\frac{\pi}{3}.
+\]
 
 \item[第 10 题] 令向量场 \(\mathbf F=(x+2y-z,\,2y+\sin(x+y),\,3z+e^{x+y})\)。曲面积分是向外通量，且 \(\nabla\cdot\mathbf F=6+\cos(x+y)\)。令 \(a=x+y-z\)、\(b=x+z-y\)、\(c=y+z-x\)，则 \(x=(a+b)/2\)、\(y=(a+c)/2\)、\(z=(b+c)/2\)，且 \(dV=\tfrac14\,da\,db\,dc\)。区域变为 \(|a|+|b|+|c|\le1\)，故其体积为 \(\tfrac13\)。因此通量为 \(2+\iiint_\Omega\cos(x+y)\,dV\)。再令 \(s=b+c\)、\(d=b-c\)，有 \(|b|+|c|=\max(|s|,|d|)\)，且 \(x+y=a+s/2\)。设 \(r=1-|a|\)，则余弦项的体积分为 \(\int_{-1}^1 r\cos a\sin(r/2)\,da=2\int_0^1(1-a)\cos a\sin((1-a)/2)\,da=\frac49\bigl(3\cos\tfrac12+10\sin\tfrac12-8\sin1\bigr)\)。故所求为 \(\boxed{2+\frac49\bigl(3\cos\tfrac12+10\sin\tfrac12-8\sin1\bigr)}\)。
 \end{description}

@@ -38,11 +38,11 @@ y&1+x&z&\ddots&\vdots\\
 \item[3.] 设 \(\alpha_1,\alpha_2,\alpha_3\) 是 \(\mathbb R^3\) 的一组基，且
 \[
 \beta_1=2\alpha_1+(2+k)\alpha_3,\qquad
-\beta_2=2\alpha_1,\qquad
-\beta_3=\alpha_1+(k+1)\alpha_3.
+\beta_2=2\alpha_2,\qquad
+\beta_3=\alpha_1+\tfrac{k+3}{2}\alpha_3.
 \]
 
-（1）判断是否存在 \(k\)，使得 \(\beta_1,\beta_2,\beta_3\) 也是 \(\mathbb R^3\) 的一组基。
+（1）证明 \(\beta_1,\beta_2,\beta_3\) 也是 \(\mathbb R^3\) 的一组基。
 
 （2）求使下列条件成立的 \(k\) 及所有相应的非零向量 \(\xi\)：存在同一组系数 \(u_1,u_2,u_3\)，使得 \(\xi=\sum_{j=1}^3u_j\alpha_j=\sum_{j=1}^3u_j\beta_j\)。
 \item[4.] 已知 \(n\) 阶分块矩阵 \(A=\begin{pmatrix}O&A_1\\A_2&O\end{pmatrix}\)，其中 \(A_1=\diag(1,\frac12,\ldots,\frac1{n-1})\)，\(A_2=(\frac1n)\)。求 \(\displaystyle\sum_{i=1}^n\sum_{j=1}^n A_{ij}\)。
@@ -78,13 +78,14 @@ D_n=\sum_{j=0}^n x^j=\begin{cases}
 n+1,&x=1.
 \end{cases}
 \]
-\item[3.] （1）不存在。三个 \(\beta_j\) 均属于 \(\operatorname{span}\{\alpha_1,\alpha_3\}\)，该空间只有二维。
-
-（2）将 \(\beta_j\) 在原基下的坐标依次作为矩阵 \(C\) 的列。同系数条件等价于 \((C-E)u=0\)，其中
+\item[3.] （1）设 \(C\) 的列为 \(\beta_j\) 在 \(\alpha\) 基下的坐标，则
 \[
-C-E=\begin{pmatrix}1&2&1\\0&-1&0\\k+2&0&k\end{pmatrix}.
+C=\begin{pmatrix}2&0&1\\0&2&0\\k+2&0&(k+3)/2\end{pmatrix},
+\qquad \det C=2[(k+3)-(k+2)]=2.
 \]
-其行列式恒为 \(-[k-(k+2)]=2\)，故只能有 \(u=0\)。不存在满足条件的 \(k\) 和非零 \(\xi\)。
+故三向量对每个实数 \(k\) 都构成基。
+
+（2）同坐标条件为 \((C-E)u=0\)。其中 \(\det(C-E)=-(k+3)/2\)，故非零解要求 \(k=-3\)。代入得 \(u_2=0,\ u_3=-u_1\)。所求非零向量为 \(s(\alpha_1-\alpha_3)\)，其中 \(s\ne0\)。
 \item[4.] 矩阵的所有非零元素都在 \(A_1,A_2\) 中，因此所求为 \(\displaystyle 1+\frac12+\cdots+\frac1n=\sum_{r=1}^n\frac1r\)。
 \item[5.] 取正交矩阵 \(Q\)，使 \(Q\T AQ=\diag(\lambda_1,\ldots,\lambda_n)\)。令 \(Y=Q\T X\)，则 \(\sum_i y_i^2=1\)。设 \(M=\max_{1\le i\le n}\lambda_i\)，有
 \[

@@ -19,11 +19,11 @@
 \begin{description}
 \item[1.] 求极限 \(\displaystyle\lim_{x\to0}\frac{\sqrt{1+x\sin x}-\sqrt{\cos x}}{x\tan x}\)。
 \item[2.] 求幂级数 \(\displaystyle\sum_{n=1}^\infty\frac{x^{2n+1}}{2n}\) 的和函数。
-\item[3.] 设 \(f(u)\) 具有连续导数，\(S\) 为空间立体
+\item[3.] 设 \(f\in C^1(\mathbb R)\)，且存在常数 \(C>0\) 使 \(|f(u)|\le C/(1+u^2)\)。设 \(S\) 为空间立体
 \[
 1\le x^2+y^2+z^2\le4,\qquad z\ge\sqrt{x^2+y^2}
 \]
-的表面，方向取外侧。判断下列曲面积分是否必定存在，并求其关于 \(y=0\) 的对称截断极限（先在 \(S\cap\{|y|>\varepsilon\}\) 上积分，再令 \(\varepsilon\downarrow0\)）：
+的表面，方向取外侧。计算下列第二型曲面积分（在 \(y=0\) 处按绝对收敛的反常曲面积分理解）：
 \[
 \iint_S\left[\frac{x}{y}f\!\left(\frac{x}{y}\right)+x^3\right]\dd y\dd z
 +\left[f\!\left(\frac{x}{y}\right)+y^3\right]\dd z\dd x
@@ -60,9 +60,13 @@ abc^3\le27\left(\frac{a+b+c}{5}\right)^5.
 \]
 分子为 \((3/2)x^2+o(x^2)\)，分母为 \(2x^2+o(x^2)\)，故极限为 \(3/4\)。
 \item[2.] 收敛域为 \((-1,1)\)：在 \(x=\pm1\) 处为调和级数的常数倍，在 \(|x|>1\) 时通项不趋于零。用 \(\sum_{n\ge1}t^n/n=-\ln(1-t)\)（\(|t|<1\)），得和为 \(-\frac{x}{2}\ln(1-x^2)\)。
-\item[3.] 取 \(f\equiv1\)，在外球面上，奇异部分的法向分量是 \((x^2+y^2-z^2)/(2y)\)。在远离锥面边界和轴线的一段 \(y=0\) 子午线两侧，分子保持负且绝对值有正下界，故正负两部分的积分各自发散。通常的曲面积分未必存在。
+\item[3.] 记 \(\rho=\sqrt{x^2+y^2}\) 及 \(F_s=(xf(x/y)/y,\,f(x/y),\,-zf(x/y)/y)\)。由衰减条件，前两分量有界，且
+\[
+|zf(x/y)/y|\le C|z|\frac{|y|}{\rho^2}\le \frac{C|z|}{\rho}.
+\]
+锥面片上 \(\rho\ge1/\sqrt2\)，球面片靠近轴线处面积元与 \(\rho\,\mathrm d\rho\,\mathrm d\theta\) 同阶。因此各项的通量在 \(S\) 上绝对可积。
 
-令 \(F_s=(xf(x/y)/y,\,f(x/y),\,-zf(x/y)/y)\)。变换 \((x,y,z)\mapsto(-x,-y,z)\) 保持区域及对称截断，外法向量的前两分量变号、第三分量不变。\(F_s\) 的前两分量保持、第三分量变号，因此法向分量的积分在每次截断下都是零。多项式部分连续，去掉的带状区域面积趋于零，可在整个 \(S\) 上用高斯公式。以正 \(z\) 轴为极轴，其散度为 \(3r^2\)，故截断极限为
+变换 \((x,y,z)\mapsto(-x,-y,z)\) 保持 \(S\) 和面积元，使外法向前两分量变号，而 \(F_s\) 仅第三分量变号。通量密度成对抵消，故只剩多项式部分。由高斯公式，其通量为
 \[
 3\int_1^2 r^4\dd r\int_0^{\pi/4}\sin\theta\dd\theta\int_0^{2\pi}\dd\phi
 =\frac{186\pi}{5}\left(1-\frac1{\sqrt2}\right).

@@ -16,9 +16,9 @@
 \subsection*{一、计算题（每题 10 分，共 90 分）}
 \begin{description}
 \item[1.] 计算 \(\displaystyle\lim_{x\to+\infty}\sin\frac3x\ln(1+2^x)\)。
-\item[2.] 若 \(e^{x^2+y}-x^2y=0\)，求 \(\displaystyle\frac{\dd^2 y}{\dd x^2}\)。
+\item[2.] 设 \(x\ne0\)，函数 \(y=y(x)\) 由 \(e^{x^2-y}-x^2y=0\) 确定，求 \(\displaystyle\frac{\dd^2 y}{\dd x^2}\)。
 \item[3.] 求定积分 \(\displaystyle\int_0^a x^2\sqrt{a^2-x^2}\dd x\)，其中 \(a>0\)。
-\item[4.] 求抛物线 \(y=x^2\) 与直线 \(x-2y-3=0\) 所围成的平面区域的面积。
+\item[4.] 求抛物线 \(y=x^2\) 与直线 \(x-2y+3=0\) 所围成的平面区域的面积。
 \item[5.] 求椭圆 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)（\(a,b>0\)）在第一象限的一条切线，使其被坐标轴所截得的线段最短。
 \item[6.] 求第一型曲线积分 \(\displaystyle\int_\Gamma\sqrt{1-x^2-y^2}\dd s\)，其中 \(\Gamma\) 是曲线 \(x^2+y^2=x\)。
 \item[7.] 求三重积分 \(\displaystyle\iiint_V\frac{\dd x\dd y\dd z}{(1+x+y+z)^3}\)，其中 \(V\) 是由平面 \(x+y+z=1\) 及三个坐标平面围成的立体图形。
@@ -61,13 +61,20 @@
 \subsection*{一、计算题}
 \begin{description}
 \item[1.] \(\ln(1+2^x)=x\ln2+\ln(1+2^{-x})\)，且 \(x\sin(3/x)\to3\)，故极限为 \(3\ln2\)。
-\item[2.] 该方程无实数解。若成立，则 \(x\ne0,\ y>0\)。然而由 \(e^t>t\) 对 \(t>0\) 成立，有 \(e^{x^2+y}=e^{x^2}e^y>x^2y\)。因此没有实隐函数可求二阶导数。
+\item[2.] 方程等价于 \(ye^y=e^{x^2}/x^2\)。右端为正，而 \(ye^y\) 在 \(y>0\) 上严格递增且值域为 \((0,\infty)\)，故每个 \(x\ne0\) 对应唯一正根。记 \(h=2(x-1/x)\)。取对数得 \(y+\ln y=x^2-2\ln|x|\)，求导两次得
+\[
+y'=\frac{hy}{1+y},\qquad y''=\frac{2(1+1/x^2)y}{1+y}+\frac{h^2y}{(1+y)^3}.
+\]
 \item[3.] 令 \(x=a\sin t\)，积分化为
 \[
  a^4\int_0^{\pi/2}\sin^2t\cos^2t\dd t
  =\frac{a^4}{8}\int_0^{\pi/2}(1-\cos4t)\dd t=\frac{\pi a^4}{16}.
 \]
-\item[4.] 两条曲线的纵坐标之差为 \(x^2-(x-3)/2=(x-1/4)^2+23/16>0\)，故没有交点，也未围成有界区域。
+\item[4.] 联立得 \(2x^2-x-3=0\)，根为 \(-1,3/2\)。直线在两交点之间位于抛物线之上，面积为
+\[
+\int_{-1}^{3/2}\left(\frac{x+3}{2}-x^2\right)\mathrm dx
+=\int_{-1}^{3/2}(x+1)(3/2-x)\,\mathrm dx=\frac{125}{48}.
+\]
 \item[5.] 切点可写为 \((a\cos t,b\sin t)\)，\(0<t<\pi/2\)。切线方程为 \((\cos t)x/a+(\sin t)y/b=1\)，截段长平方为 \(a^2/\cos^2t+b^2/\sin^2t\ge(a+b)^2\)。该不等式由 Cauchy--Schwarz 得到，等号当且仅当 \(\cos^2t=a/(a+b)\)。最短截段长为 \(a+b\)，所求切线为
 \[
  \frac{x}{\sqrt{a(a+b)}}+\frac{y}{\sqrt{b(a+b)}}=1.

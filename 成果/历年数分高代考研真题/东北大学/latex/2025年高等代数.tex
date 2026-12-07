@@ -42,7 +42,7 @@
 \begin{aligned}
 \mathcal A(\varepsilon_1)&=-3\varepsilon_1-a\varepsilon_2-90\varepsilon_3,\\
 \mathcal A(\varepsilon_2)&=-3\varepsilon_1+15\varepsilon_2-90\varepsilon_3,\\
-\mathcal A(\varepsilon_3)&=\varepsilon_1-b\varepsilon_2+30\varepsilon_3,
+\mathcal A(\varepsilon_3)&=\varepsilon_1-b\varepsilon_2+36\varepsilon_3,
 \end{aligned}
 \qquad
 \begin{aligned}
@@ -53,7 +53,7 @@
 \]
 其中 \(\varepsilon_1,\varepsilon_2,\varepsilon_3\) 与 \(\eta_1,\eta_2,\eta_3\) 分别是 \(V\) 的两组基。
 \par (1) 求参数 \(a,b,c\) 的值。
-\par (2) 求基 \(\eta_1,\eta_2,\eta_3\) 到基 \(\varepsilon_1,\varepsilon_2,\varepsilon_3\) 的过渡矩阵。
+\par (2) 求一个将 \(\eta\) 基坐标转换为 \(\varepsilon\) 基坐标的矩阵。
 
 \item[4.] 设 \(V\) 是三维欧氏空间，其一组基 \(\alpha_1,\alpha_2,\alpha_3\) 的度量矩阵为
 \(\begin{pmatrix}5&a&4\\a&1&2\\4&2&5\end{pmatrix}\)。
@@ -117,10 +117,19 @@ v_1&=(1,0,-3,6)^T,&v_2&=(0,1,-6,13)^T.
 
 \item[3.] (1) 在 \(\varepsilon\) 基下的矩阵为
 \[
-M=\begin{pmatrix}-3&-3&1\\-a&15&-b\\-90&-90&30\end{pmatrix}.
+M=\begin{pmatrix}-3&-3&1\\-a&15&-b\\-90&-90&36\end{pmatrix}.
 \]
-第三行为第一行的 \(30\) 倍，故 \(\det M=0\)。与 \(\operatorname{diag}(6,12,c)\) 比较行列式，得 \(72c=0\)，即 \(c=0\)。但比较迹又得 \(42=18+c\)，即 \(c=24\)，矛盾。因此不存在满足这些条件的 \(a,b,c\)。
-\par (2) 不存在满足题设的两组基，因而无所求的过渡矩阵。
+由迹相等得 \(c=48-6-12=30\)。比较特征多项式
+\[
+\lambda^3-48\lambda^2+(-3a-90b+477)\lambda+18a+270
+=(\lambda-6)(\lambda-12)(\lambda-30)
+\]
+的常数项及一次项，唯一得到 \(a=-135,\ b=3\)。
+\par (2) 分别解三个特征值的齐次方程，可取
+\[
+P=\begin{pmatrix}0&1&2\\1&15&3\\3&60&75\end{pmatrix}.
+\]
+直接计算得 \(MP=P\operatorname{diag}(6,12,30)\) 且 \(\det P=-36\)，故其列可作为所求特征基在 \(\varepsilon\) 基下的坐标。
 
 \item[4.] (1) 度量矩阵 \(G\) 须正定。顺序主子式为 \(5,\ 5-a^2,\ -(a-1)(5a-11)\)，同时为正等价于 \(1<a<11/5\)。
 \par (2) 令 \(u=\alpha_1-a\alpha_2,\ v=\alpha_3-2\alpha_2\)，则 \(u,v\) 都与单位向量 \(\alpha_2\) 正交，且

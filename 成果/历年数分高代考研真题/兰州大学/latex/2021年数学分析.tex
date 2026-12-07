@@ -51,7 +51,7 @@
 \[\int_0^{+\infty}\frac{\sin x}{x^p+\sin x}\,dx\]
 的敛散性（包括绝对收敛和条件收敛）。
 
-\item[第 9 题] （15 分）九、（15分）设函数 \(f(x)\) 在 \(\mathbb R\) 上可微，且 \(f'(x)\) 在 \(\mathbb R\) 上连续。判断下列曲面积分是否对每个这样的函数都存在，并说明理由
+\item[第 9 题] （15 分）九、（15分）设函数 \(f(x)\) 在 \(\mathbb R\) 上可微，且 \(f'(x)\) 在 \(\mathbb R\) 上连续，并且存在常数 \(C>0\) 使 \(|f(u)|\le C/(1+u^2)\)。计算下列曲面积分（在 \(y=0\) 处按绝对收敛的反常曲面积分理解）
 \[\iint_S\left[\frac{x}{y}f\left(\frac{x}{y}\right)+x^3\right]dy\,dz+\left[f\left(\frac{x}{y}\right)+y^3\right]dz\,dx-\left[\frac{z}{y}f\left(\frac{x}{y}\right)-z^3\right]dx\,dy.\]
 其中 \(S\) 是曲面 \(x^2+y^2+z^2=2z\) 的内侧。
 \end{description}
@@ -95,10 +95,17 @@
 \[\frac{\sin x}{x^p+\sin x}=\frac{\sin x}{x^p}-\frac{\sin^2x}{x^p(x^p+\sin x)}.\]
 第一项对任意 \(p>0\) 由 Dirichlet 判别法收敛。第二项在无穷远处非负，且与 \(\sin^2x/x^{2p}\) 同阶：当 \(p>1/2\) 时其积分收敛；当 \(0<p\le1/2\) 时其积分发散。因此原积分在 \(p>1/2\) 时收敛，其中 \(1/2<p\le1\) 为条件收敛；在 \(0<p\le1/2\) 时趋于 \(-\infty\) 而发散。
 
-\item[第 9 题] 积分未必存在。取 \(f(t)=t\)。在下半球片上写 \(z=z(x,y)=1-\sqrt{1-x^2-y^2}\)，取含 \((x,y)=(1/2,0)\) 的小矩形作为投影。内侧向量面积元为 \((-z_x,-z_y,1)\,dx\,dy\)。通量密度中与 \(f\) 有关的部分为
+\item[第 9 题] 令 \(\rho=\sqrt{x^2+y^2}\)。与 \(f\) 有关的向量场为
 \[
-\frac{-x^2 z_x-xy z_y-zx}{y^2}.
+F_s=\left(\frac{x}{y}f(x/y),\,f(x/y),\,-\frac{z}{y}f(x/y)\right).
 \]
-分子在 \((1/2,0)\) 处严格小于零，故可缩小矩形，使分子小于某个负常数。其余立方项的通量密度在该曲面片上有界。由于 \(1/y^2\) 在 \(y=0\) 附近不可积，所给曲面积分不一定存在。
+前两分量有界，末分量的绝对值不超过 \(C|z||y|/\rho^2\le C|z|/\rho\)。在两个轴上极点附近，球面面积元与 \(\rho\,\mathrm d\rho\,\mathrm d\theta\) 同阶，故通量绝对可积。旋转 \((x,y,z)\mapsto(-x,-y,z)\) 使 \(F_s\) 的第三分量和内法向的前两分量分别变号，通量成对抵消。
+
+对剩下的 \((x^3,y^3,z^3)\) 用高斯公式。设 \(V\) 是球心 \((0,0,1)\)、半径 \(1\) 的球，因取内侧，通量为
+\[
+-3\iiint_V(x^2+y^2+z^2)\,\mathrm dV
+=-3\left(\frac{4\pi}{5}+\frac{4\pi}{3}\right)=-\frac{32\pi}{5}.
+\]
+平移到球心后，线性项由对称性积分为零。
 \end{description}
 \end{document}

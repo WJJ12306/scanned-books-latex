@@ -18,7 +18,7 @@
 
 \item[第 2 题] （5 分）一、计算题第2题：设函数 \(f\) 在 \(( -\infty,+\infty)\) 上可导，\(f(0)=0\)，求 \(\displaystyle\lim_{n\to\infty}\sum_{k=1}^{n}f\left(\frac{k}{n^2}\right)\)。
 
-\item[第 3 题] （5 分）一、计算题第3题：设 \(\displaystyle\lim_{x\to\infty}\frac{1}{bx-\sin x}\int_0^x\frac{t^2}{\sqrt{a+t^2}}\,dt=1\)。判断是否存在满足条件的正数 \(a,b\)。
+\item[第 3 题] （5 分）一、计算题第3题：设 \(\displaystyle\lim_{x\to0}\frac{1}{bx-\sin x}\int_0^x\frac{t^2}{\sqrt{a+t^2}}\,dt=1\)。求正数 \(a,b\) 的值。
 
 \item[第 4 题] （5 分）一、计算题第4题：求级数 \(\displaystyle\sum_{n=0}^{\infty}\frac{2^n(n+1)}{n!}\) 的和。
 
@@ -70,11 +70,13 @@ f(1)=k\int_0^{1/k}xe^{1-x}f(x)\,dx\quad(k>1),
 \]
 所求极限为 \(f'(0)/2\)。
 
-\item[第 3 题] \(t^2/\sqrt{a+t^2}\sim t\)，故
+\item[第 3 题] 当 \(x\to0\) 时，
 \[
-\int_0^x\frac{t^2}{\sqrt{a+t^2}}\,dt\sim\frac{x^2}{2},\qquad bx-\sin x\sim bx.
+\int_0^x\frac{t^2}{\sqrt{a+t^2}}\,dt
+=\frac{x^3}{3\sqrt a}+O(x^5),\qquad
+bx-\sin x=(b-1)x+\frac{x^3}{6}+O(x^5).
 \]
-因此原式等价于 \(x/(2b)\)，趋于 \(+\infty\)，不可能等于1。因此无正数 \(a,b\) 满足条件。
+若 \(b\ne1\)，极限为 \(0\)，故 \(b=1\)。此时极限为 \(2/\sqrt a\)，等于 \(1\) 当且仅当 \(a=4\)。两值均为正，代入即得题给极限。
 
 \item[第 4 题] 利用指数级数及其导数，
 \[
