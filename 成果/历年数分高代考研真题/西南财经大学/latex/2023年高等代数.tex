@@ -1,0 +1,79 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3.6em,labelsep=.5em}
+\setlist[enumerate,1]{leftmargin=2.4em,label=\arabic*.}
+\setlist[enumerate,2]{leftmargin=2.5em,label=(\arabic*)}
+\begin{document}
+% S02 物理页 182–183
+\begin{center}
+{\Large\bfseries 西南财经大学\quad 2023 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （15 分）求行列式
+\[
+\begin{vmatrix}
+a&b&c&d\\d&a&b&c\\c&d&a&b\\b&c&d&a
+\end{vmatrix}.
+\]
+\item[2.] （20 分）已知 \(A\) 为 4 阶方阵，且 \(A^{-1}XA-A^*=A^{-1}X\)，其中 \(A^*\) 为 \(A\) 的伴随矩阵。若
+\[
+A=\begin{pmatrix}1&1&0&0\\0&1&2&0\\0&0&1&3\\4&0&0&1\end{pmatrix},
+\]
+求矩阵 \(X\)。
+\item[3.] （20 分）设向量组
+\[
+\alpha_1=\begin{pmatrix}\ast\\\ast\\\ast\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}\ast\\\ast\\\ast\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}\ast\\\ast\\\ast\end{pmatrix}
+\quad\text{（具体数据未知）},\qquad
+\beta=\begin{pmatrix}0\\2k\\0\end{pmatrix}.
+\]
+讨论 \(k\) 的取值，使得 \(\beta\) 不可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出；\(\beta\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 唯一线性表出；\(\beta\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出，且表示方法不唯一。并求出一般表达式。
+\item[4.] （20 分）求 \(t\) 为何值时，多项式 \(f(x)=x^3+6x^2+tx+8\) 有重根，并求出重根的值与重数。
+\item[5.] （20 分）已知二次型
+\[
+f(x_1,x_2,x_3)=(1+a)x_1^2+(1+a)x_2^2+2x_3^2+2(a-1)x_1x_2
+\]
+的秩为 2，求 \(a\) 的值，并将二次型经过正交替换 \(X=QY\) 化为标准形，同时求 \(f(x_1,x_2,x_3)=0\) 的解。
+\item[6.] （20 分）已知 \(\sigma\) 为欧几里得空间 \(V\) 上的对称变换，若对任意的非零向量 \(\alpha\in V\)，有 \((\sigma(\alpha),\alpha)>0\)，则称 \(\sigma\) 为正定的对称变换。证明：对称变换 \(\sigma\) 是正定的，当且仅当 \(\sigma\) 的特征值全大于零。
+\item[7.] （20 分）设 \(\sigma,\tau\) 是线性空间 \(V\) 上的线性变换，且 \(\sigma\tau=\tau\sigma\)，记
+\[
+V^{\lambda_0}=\{\alpha\in V\mid\text{存在正整数 }m\text{ 使得 }(\sigma-\lambda_0\varepsilon)^m\alpha=0\}.
+\]
+其中 \(\varepsilon\) 为恒等变换。证明：\(V^{\lambda_0}\) 为 \(V\) 的子空间，且 \(V^{\lambda_0}\) 是 \(\sigma\) 与 \(\tau\) 的不变子空间。
+\item[8.] （15 分）设 \(A\) 是数域 \(P\) 上的 \(n\) 阶方阵，\(f_1(x),f_2(x)\in P[x]\)，且 \(f_1(x),f_2(x)\) 互素。\(V\) 为齐次线性方程组 \(f_1(A)f_2(A)X=0\) 的解空间，\(V_1\) 为 \(f_1(A)X=0\) 的解空间，\(V_2\) 为 \(f_2(A)X=0\) 的解空间。求证 \(V=V_1\oplus V_2\)。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 对每个 \(z\in\{1,-1,i,-i\}\)，将行列式中的矩阵乘以 \((1,z,z^2,z^3)^T\)，得到特征值 \(a+bz+cz^2+dz^3\)。四个向量构成基，因为相应 Vandermonde 行列式非零。故四个特征值的乘积为
+\[
+(a+b+c+d)(a-b+c-d)\bigl[(a-c)^2+(b-d)^2\bigr].
+\]
+\item[2.] 设 \(N=A-E\)。由行列式展开得 \(\det A=1-24=-23\)。将已知等式左乘 \(A\)，并用 \(AA^*=(\det A)E\)，得 \(XN=-23E\)。\(N\) 为可逆的带权循环置换矩阵，因此
+\[
+X=-23N^{-1}
+=\begin{pmatrix}
+0&0&0&-23/4\\
+-23&0&0&0\\
+0&-23/2&0&0\\
+0&0&-23/3&0
+\end{pmatrix}.
+\]
+\item[3.] 缺失。
+\item[4.] 设重根为 \(r\)，则 \(f'(r)=0\) 给出 \(t=-3r^2-12r\)。代入 \(f(r)=0\)，得 \(r^3+3r^2-4=(r-1)(r+2)^2=0\)。
+当 \(r=1\) 时 \(t=-15\)，\(f(x)=(x-1)^2(x+8)\)，重数为 2。当 \(r=-2\) 时 \(t=12\)，\(f(x)=(x+2)^3\)，重数为 3。
+\item[5.] 二次型对称矩阵的特征值为 \(2a,2,2\)，对应的单位特征向量为
+\[(1,1,0)^T/\sqrt2,\qquad (1,-1,0)^T/\sqrt2,\qquad (0,0,1)^T.\]秩为 2 给出 \(a=0\)。以所列向量为列构成 \(Q\)，作 \(X=QY\) 得标准形 \(2y_2^2+2y_3^2\)。零集由 \(y_2=y_3=0\) 给出，即 \((x_1,x_2,x_3)=(s,s,0)\)，\(s\in\mathbb R\)。
+\item[6.] 若 \(\sigma\) 正定，令非零特征向量 \(\alpha\) 的特征值为 \(\lambda\)，则 \(\lambda\|\alpha\|^2=(\sigma(\alpha),\alpha)>0\)。反之，由实对称变换的谱定理，取正交单位特征向量基 \(e_1,\ldots,e_n\)。对非零向量 \(\alpha=\sum_i x_i e_i\)，有 \((\sigma(\alpha),\alpha)=\sum_i\lambda_i x_i^2>0\)。
+\item[7.] 令 \(T=\sigma-\lambda_0\varepsilon\)。若 \(T^m\alpha=0\)、\(T^n\beta=0\)，则 \(T^{\max(m,n)}\) 将两向量及其任意线性组合都映为零，故 \(V^{\lambda_0}\) 为子空间。因 \(\sigma,\tau\) 均与 \(T\) 交换，\(T^m\alpha=0\) 蕴含 \(T^m\sigma\alpha=T^m\tau\alpha=0\)，故二者都保持此空间。
+\item[8.] 由互素性，存在 \(g_1,g_2\in P[x]\) 使 \(g_1f_1+g_2f_2=1\)。令 \(F_i=f_i(A)\)、\(G_i=g_i(A)\)，则 \(G_1F_1+G_2F_2=E\)，且这些矩阵两两交换。对于 \(X\in V\)，有 \(X=G_2F_2X+G_1F_1X\)，两项顺次属于 \(V_1,V_2\)。反之 \(V_1,V_2\subset V\)。若 \(X\in V_1\cap V_2\)，由同一恒等式得 \(X=0\)，故和为直和。
+\end{description}
+\end{document}

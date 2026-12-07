@@ -1,0 +1,82 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+% S02 物理页 72–73
+\begin{center}
+{\Large\bfseries 河北工业大学\quad 2023 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 已知 \(f_1(x)\mid g(x),\ f_2(x)\mid g(x)\)，且 \((f_1(x),f_2(x))=1\)，证明 \(f_1(x)f_2(x)\mid g(x)\)。
+\item[2.] 设 \(n\) 阶行列式
+\[
+D=\begin{vmatrix}
+1&1&1&\cdots&1\\
+a_1&a_2&a_3&\cdots&a_n\\
+a_1^2&a_2^2&a_3^2&\cdots&a_n^2\\
+\vdots&\vdots&\vdots&&\vdots\\
+a_1^{n-1}&a_2^{n-1}&a_3^{n-1}&\cdots&a_n^{n-1}
+\end{vmatrix}.
+\]
+求 \(\displaystyle\sum_{i=1}^n\sum_{j=1}^n A_{ij}\)，其中 \(A_{ij}\) 为第 \(i\) 行第 \(j\) 列元素的代数余子式。
+\item[3.] 若向量组 \(\alpha_1,\alpha_2,\ldots,\alpha_r\) 中每个向量都可由 \(\beta_1,\beta_2,\ldots,\beta_s\) 线性表出，且 \(r>s\)。证明 \(\alpha_1,\alpha_2,\ldots,\alpha_r\) 线性相关。
+\item[4.] 设
+\(\displaystyle A=\begin{pmatrix}a&1&0\\1&a&-1\\0&1&a\end{pmatrix}\)
+满足 \(A^3=O\)，求 \(a\) 的值。若矩阵 \(X\) 满足 \(X-AX-XA^2+AXA^2=E\)，求 \(X\)。
+\item[5.] 设 \(A,B\) 分别是 \(m\times n,n\times m\) 矩阵，且 \(E_m-AB\) 可逆，求证 \(E_n-BA\) 可逆。
+\item[6.] 设 \(\tau_1,\tau_2\) 是 \(n\) 维线性空间 \(V\) 中的两个线性变换，证明 \(\tau_2 V\subseteq\tau_1 V\) 的充要条件是存在线性变换 \(\tau\)，使得 \(\tau_2=\tau_1\tau\)。
+\item[7.] 设 \(V_1\) 由 \((1,2,1),(1,1,-1),(1,3,3)\) 张成，\(V_2\) 由 \((2,3,-1),(1,2,2),(1,1,-3)\) 张成。求 \(V_1+V_2\) 与 \(V_1\cap V_2\) 的基与维数。
+\item[8.] 设 \(A\) 为实可逆矩阵。
+\begin{enumerate}
+\item 设二次型
+\(\displaystyle f(X)=\begin{vmatrix}0&-X^{\mathsf T}\\X&A\end{vmatrix}\)，求二次型 \(f\) 的矩阵。
+\item 若 \(A\) 为实对称矩阵，求 \(A\) 与 \(f\) 的正负惯性指数的关系。
+\end{enumerate}
+\item[9.] 设 \(A,B\) 为 \(n\) 阶实对称矩阵，且 \(AB=BA\)。证明 \(A,B\) 有公共的特征向量组成欧氏空间 \(\mathbb R^n\) 的标准正交基。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 写 \(g=f_1h\)。由互素性，存在 \(u,v\) 使 \(uf_1+vf_2=1\)，故 \(h=ug+vf_2h\)。两项均被 \(f_2\) 整除，因此 \(f_2\mid h\)，结论成立。
+\item[2.] 将第 \(i\) 行换成全 \(1\) 的一行，按该行展开，所得行列式等于 \(\sum_j A_{ij}\)。当 \(i=1\) 时该值为 \(D\)，当 \(i>1\) 时两行相同，该值为零。因此所求为
+\[
+ D=\prod_{1\le i<j\le n}(a_j-a_i).
+\]
+\item[3.] 向量 \(\alpha_i\) 都属于 \(\operatorname{span}(\beta_1,\ldots,\beta_s)\)，该空间维数至多为 \(s\)。其中任意 \(r>s\) 个向量线性相关。
+\item[4.] \(A^3=O\) 表明 \(A\) 幂零，故迹 \(3a=0\)，得 \(a=0\)。代入可得
+\[
+ A^2=\begin{pmatrix}1&0&-1\\0&0&0\\1&0&-1\end{pmatrix},\qquad A^3=O.
+\]
+原方程即 \((E-A)X(E-A^2)=E\)。由 \(A^3=O\) 可得两个因子的逆分别为 \(E+A+A^2\) 和 \(E+A^2\)，所以
+\[
+ X=(E+A+A^2)(E+A^2)=E+A+2A^2
+ =\begin{pmatrix}3&1&-2\\1&1&-1\\2&1&-1\end{pmatrix}.
+\]
+\item[5.] 若 \((E_n-BA)x=0\)，则 \((E_m-AB)Ax=A(E_n-BA)x=0\)。故 \(Ax=0\)，进而 \(x=BAx=0\)。因此 \(E_n-BA\) 可逆。
+\item[6.] 若 \(\tau_2=\tau_1\tau\)，则 \(\tau_2V\subseteq\tau_1V\)。反之，取 \(V\) 的一组基 \(e_1,\ldots,e_n\)，对每个 \(i\) 选取 \(u_i\in V\) 使 \(\tau_1u_i=\tau_2e_i\)。令 \(\tau e_i=u_i\) 并线性延拓，则 \(\tau_1\tau\) 和 \(\tau_2\) 在基上相等，故相等。
+\newpage
+\item[7.] 第一组的第三个向量为 \(2(1,2,1)-(1,1,-1)\)，第二组的第一个为后两个向量之和。用两组各自的两个独立向量可得
+\[
+ V_1=\{(x,y,z):-3x+2y-z=0\},\qquad
+ V_2=\{(x,y,z):-8x+5y-z=0\}.
+\]
+两个平面不同，故 \(V_1+V_2=\mathbb R^3\)，维数为 \(3\)，可取标准基。联立两式得 \(V_1\cap V_2=\operatorname{span}\{(3,5,1)\}\)，维数为 \(1\)。
+\item[8.] （1）将分块矩阵的第一块行加上 \(X^{\mathsf T}A^{-1}\) 乘第二块行，得
+\[
+ f(X)=\det A\cdot X^{\mathsf T}A^{-1}X.
+\]
+故 \(f\) 的对称矩阵为 \(\dfrac{\det A}{2}\bigl(A^{-1}+(A^{-1})^{\mathsf T}\bigr)\)。
+
+（2）若 \(A\) 对称，\(f\) 的矩阵为 \((\det A)A^{-1}\)。若 \(A\) 的特征值为 \(\lambda_i\)，该矩阵的特征值为 \((\det A)/\lambda_i\)。当 \(\det A>0\)（负惯性指数为偶数）时，两者的正、负惯性指数分别相等。当 \(\det A<0\) 时，正、负惯性指数互换。
+\item[9.] 将 \(\mathbb R^n\) 按 \(A\) 的特征子空间作正交直和。若 \(Ax=\lambda x\)，则 \(A(Bx)=B(Ax)=\lambda Bx\)，故各特征子空间在 \(B\) 下不变。
+\(B\) 在各子空间上的限制仍为实对称变换，各取一组标准正交特征基并合并，即得所求。
+\end{description}
+\end{document}

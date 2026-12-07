@@ -1,0 +1,79 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 长安大学\quad 2022 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\subsection*{一、计算题}
+\item[1.] \(\displaystyle\lim_{x\to0^+}x^x\)。
+\item[2.] \(\displaystyle\lim_{x\to+\infty}\frac{\int_1^x[t^2(e^{1/t}-1)-t]\,\mathrm dt}{x^2\ln(1+1/x)}\)。
+\item[3.] \(\displaystyle\int\sqrt{x}\sin\sqrt{x}\,\mathrm dx\)。
+\item[4.] \(\displaystyle\int_1^e\frac{\mathrm dx}{x(2+\ln^2x)}\)。
+\item[5.] \(\displaystyle\int_0^{\pi/2}\sin^n x\,\mathrm dx\)。
+\item[6.] 求曲线 \(x^y=x^2y\) 在 \((1,1)\) 处的切线方程。
+\item[7.] \(\displaystyle\int_0^{+\infty}\frac{e^{-ax}-e^{-bx}}x\,\mathrm dx\)（\(0<a<b\)）。
+\item[8.] 计算第二型曲面积分
+\[
+\iint_\Sigma (x-1)^3\,\mathrm dy\,\mathrm dz+(y-1)^3\,\mathrm dz\,\mathrm dx
++(z-1)\,\mathrm dx\,\mathrm dy,
+\]
+其中 \(\Sigma\) 为 \(z=x^2+y^2\) 在 \(z\le1\) 的部分，方向取上侧。
+\subsection*{二、论述题（判断下列说法是否正确，正确的给出证明，错误的举出反例）}
+\item[9.] 若数列 \(\{a_n\}\) 的子列 \(\{a_{2k}\}\) 和 \(\{a_{2k+1}\}\) 收敛到同一极限，则数列 \(\{a_n\}\) 收敛。
+\item[10.] 设 \(a_n>0\)，且 \(\displaystyle\lim_{n\to\infty}\frac{a_n}{1/n}=0\)，那么数项级数 \(\sum_{n=1}^{\infty}a_n\) 收敛。
+\item[11.] 已知 \(\int_a^{+\infty}f(x)\,\mathrm dx\) 收敛，且 \(\lim_{x\to+\infty}f(x)=A\)，则 \(A=0\)。
+\item[12.] 若 \(f(x,y)\) 沿任一过原点的直线趋于原点时的极限都存在且相等，则 \(f(x,y)\) 在 \((0,0)\) 处的二重极限存在。
+\subsection*{三、证明题}
+\item[13.] 已知函数 \(f(x)\) 在 \([a,b]\) 上连续，在 \((a,b)\) 上可导。证明存在 \(\xi\in(a,b)\)，使得
+\[
+2\xi[f(b)-f(a)]=(b^2-a^2)f'(\xi).
+\]
+\item[14.] 若函数 \(f(x),g(x)\) 在 \([a,b]\) 上连续，且 \(g(x)\) 在 \([a,b]\) 上不变号，证明至少存在一点 \(\xi\in[a,b]\)，使得
+\[
+\int_a^b f(x)g(x)\,\mathrm dx=f(\xi)\int_a^b g(x)\,\mathrm dx.
+\]
+\item[15.] 证明若正项级数 \(\sum_{n=1}^{\infty}u_n\) 收敛，且 \(\{u_n\}\) 单调，则 \(\lim_{n\to\infty}nu_n=0\)。
+\item[16.] 证明函数 \(f(x)\) 在 \((a,b)\) 上一致连续的充要条件是 \(f(x)\) 在 \((a,b)\) 上连续，且 \(f(a+0)\) 与 \(f(b-0)\) 为有限值。
+\item[17.] 证明 \(\int_c^{+\infty}f(x,y)\,\mathrm dy\) 在 \(I\) 上一致收敛的充要条件是，对任意趋于 \(+\infty\) 的递增数列 \(\{A_n\}\)，其中 \(A_1=c\)，函数项级数
+\[
+\sum_{n=1}^{\infty}\int_{A_n}^{A_{n+1}}f(x,y)\,\mathrm dy
+=\sum_{n=1}^{\infty}u_n(x)
+\]
+在 \(I\) 上一致收敛。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\subsection*{一、计算题}
+\item[1.] \(x\ln x\to0\)，故 \(x^x=e^{x\ln x}\to1\)。
+\item[2.] 当 \(t\to\infty\) 时，被积函数为 \(1/2+O(t^{-1})\)，因此分子为 \(x/2+O(\ln x)\)，而分母为 \(x+O(1)\)，极限为 \(1/2\)。
+\item[3.] 令 \(u=\sqrt x\)，原积分为 \(2\int u^2\sin u\,\mathrm du\)。两次分部积分得 \(-2x\cos\sqrt x+4\sqrt x\sin\sqrt x+4\cos\sqrt x+C\)。
+\item[4.] 令 \(u=\ln x\)，得 \(\int_0^1(2+u^2)^{-1}\,\mathrm du=2^{-1/2}\arctan(2^{-1/2})\)。
+\item[5.] 设所求为 \(I_n\)。分部积分得 \(I_n=(n-1)I_{n-2}/n\)（整数 \(n\ge2\)），且 \(I_0=\pi/2,\ I_1=1\)。故 \(I_{2m}=\dfrac{(2m-1)!!}{(2m)!!}\dfrac{\pi}{2}\)，\(I_{2m+1}=\dfrac{(2m)!!}{(2m+1)!!}\)，其中 \(0!!=(-1)!!=1\)。一般实数 \(n>-1\) 时，令 \(s=\sin^2x\)，得 \(I_n=\tfrac12 B((n+1)/2,1/2)\)。
+\item[6.] 取 \(F(x,y)=x^y-x^2y\)。在 \((1,1)\) 有 \(F_x=F_y=-1\)，故切线为 \(x+y=2\)。
+\item[7.] 被积函数等于 \(\int_a^b e^{-sx}\,\mathrm ds\)。由非负性可交换积分，得到 \(\int_a^b\mathrm ds/s=\ln(b/a)\)。
+\item[8.] 对单位圆盘取上侧法向面积元 \((-2x,-2y,1)\,\mathrm dx\,\mathrm dy\)。利用对称性消去奇次项，剩余被积式为 \(-2(x^4+y^4)-5(x^2+y^2)-1\)。极坐标下三项的积分分别为 \(-\pi/2,-5\pi/2,-\pi\)，故结果为 \(-4\pi\)。
+\subsection*{二、论述题}
+\item[9.] 正确。对任意误差限，同时取两个子列进入该误差限的下标界，充分大的所有偶项和奇项均满足界限。
+\item[10.] 错误。取 \(a_n=1/[n\ln(n+1)]\)，则 \(na_n\to0\)，但对 \(n\ge2\)，\(\ln(n+1)\le2\ln n\)，由积分判别法可知级数发散。
+\item[11.] 正确。若 \(A\ne0\)，则充分大的 \(x\) 上 \(f(x)\) 与 \(A\) 同号且 \(|f(x)|\ge |A|/2\)，积分发散。
+\item[12.] 错误。令 \(f(x,y)=x^2y/(x^4+y^2)\)（原点处取 \(0\)）。沿 \(x=0\) 或 \(y=kx\) 极限都为 \(0\)，沿 \(y=x^2\) 则恒为 \(1/2\)。
+\subsection*{三、证明题}
+\item[13.] 对 \(f(x)\) 与 \(x^2\) 用柯西中值定理的乘积形式，即得结论。
+\item[14.] 可设 \(g\ge0\)。若 \(\int_a^b g=0\)，则 \(g\equiv0\)，任一点均可。否则 \(\int_a^b fg/\int_a^b g\) 介于 \(f\) 的最小值与最大值之间，用介值定理即可。
+\item[15.] 由 \(u_n>0\) 且 \(u_n\to0\) 知 \(\{u_n\}\) 单调递减。于是 \((n-\lfloor n/2\rfloor)u_n\le\sum_{k=\lfloor n/2\rfloor+1}^n u_k\to0\)，所以 \(nu_n\to0\)。
+\item[16.] 一致连续蕴含连续，且将趋向任一端点的柯西数列映成柯西数列。交错任意两列可知所得有限极限与选列无关，因而端点单侧极限存在。反之，用有限单侧极限在两端赋值，所得函数在紧区间 \([a,b]\) 上连续，因而一致连续。
+\item[17.] 写 \(F_T(x)=\int_c^T f(x,y)\,\mathrm dy\)。级数的部分和为 \(F_{A_{n+1}}(x)\)，故必要性立即成立。若 \(F_T\) 不一致收敛，由一致柯西准则，可取 \(\varepsilon>0\) 与
+\(c<S_1<T_1<S_2<T_2<\cdots\)，其中 \(S_k\to\infty\)，且对每个 \(k\) 存在 \(x_k\in I\) 使 \(|F_{T_k}(x_k)-F_{S_k}(x_k)|\ge\varepsilon\)。
+将 \(c,S_1,T_1,S_2,T_2,\ldots\) 取作 \(\{A_n\}\)，对应部分和列不满足一致柯西准则，矛盾。
+\end{description}
+\end{document}

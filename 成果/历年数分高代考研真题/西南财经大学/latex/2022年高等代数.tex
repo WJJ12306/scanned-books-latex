@@ -1,0 +1,88 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3.6em,labelsep=.5em}
+\setlist[enumerate,1]{leftmargin=2.4em,label=\arabic*.}
+\setlist[enumerate,2]{leftmargin=2.5em,label=(\arabic*)}
+\begin{document}
+% S02 物理页 182
+\begin{center}
+{\Large\bfseries 西南财经大学\quad 2022 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 设矩阵
+\[A=\begin{pmatrix}1&2&0&0\\2&5&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix},\]
+且矩阵 \(B\) 满足 \(AB+AA^*=A\)，其中 \(A^*\) 为 \(A\) 的伴随矩阵。求 \(B\)。
+\item[2.] 设向量组
+\[
+\alpha_1=\begin{pmatrix}1\\-1\\2\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}2\\4\\k\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}k\\3\\-1\end{pmatrix},\quad
+\beta=\begin{pmatrix}-1\\-5\\-1\end{pmatrix}.
+\]
+讨论 \(k\) 的取值，使得
+\begin{enumerate}[label=(\arabic*)]
+\item \(\beta\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 唯一线性表出；
+\item \(\beta\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出，且表示法有无穷多种；
+\item \(\beta\) 不可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出。
+\end{enumerate}
+\item[3.] 已知 \(x^2+3x+2\mid x^4+mx^2-px+2\)，求 \(m,p\) 的值。
+\item[4.] 利用正交替换将二次型 \(x_1^2+x_2^2+x_3^2+4x_1x_2+4x_2x_3+4x_1x_3\) 化为标准形。
+\item[5.] 设 \(n\) 阶实对称矩阵 \(A\) 满足 \(A^2+A=O\)。证明存在正交矩阵 \(Q\)，使得
+\[
+Q^{-1}AQ=\begin{pmatrix}-E_r&O\\ O&O\end{pmatrix},
+\]
+其中 \(r\) 为 \(A\) 的秩。
+\item[6.] 设 \(\tau\) 为 4 维线性空间 \(V\) 上的线性变换，其在基 \(\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4\) 下的矩阵为
+\[
+A=\begin{pmatrix}1&-1&2&1\\-1&2&1&3\\1&0&5&5\\-1&3&4&7\end{pmatrix}.
+\]
+求 \(\tau\) 的值域与核。
+\item[7.] 已知 \(\alpha_1,\alpha_2,\alpha_3\) 线性无关，\(\alpha_1,\alpha_2,\alpha_3,\beta\) 线性相关。证明 \(\beta\) 可以被 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出，且表示法唯一。
+\item[8.] 设 \(A,B,C,D\in P^{n\times n}\)，定义 \(P^{n\times n}\) 上的变换 \(\tau\) 为 \(\tau(X)=AXB-CX-DX\)，\(X\in P^{n\times n}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(\tau\) 为线性变换。
+\item 若 \(C=D=O\)，证明 \(\tau\) 为可逆线性变换的充要条件是 \(A,B\) 可逆。
+\end{enumerate}
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] \(A\) 的两个对角块的行列式分别为 \(1,-1\)，故 \(\det A=-1\)。有 \(A^*=-A^{-1}\)，从原式得 \(B=E-A^*=E+A^{-1}\)，即
+\[
+B=\begin{pmatrix}6&-2&0&0\\-2&2&0&0\\0&0&0&1\\0&0&1&1\end{pmatrix}.
+\]
+\item[2.] 令 \(M=(\alpha_1,\alpha_2,\alpha_3)\)，则 \(\det M=-k^2-11k+6\)。又 \(\det(\alpha_1,\alpha_2,\beta)=6(k-3)\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 当 \(k\notin\{(-11+\sqrt{145})/2,\,(-11-\sqrt{145})/2\}\) 时，\(\det M\ne0\)，故可唯一表出。
+\item 无这种 \(k\)。因为 \(\det M=0\) 时 \(k\ne3\)，故增广矩阵的秩为 3，系数矩阵秩小于 3。
+\item 当 \(k=(-11\pm\sqrt{145})/2\) 时不可表出。
+\end{enumerate}
+\item[3.] \(x^2+3x+2=(x+1)(x+2)\)。将 \(-1,-2\) 分别代入被除式得 \(m+p=-3,\ 2m+p=-9\)，解得 \(m=-6,\ p=3\)。
+\item[4.] 二次型矩阵为 \(2ee^T-E\)，其中 \(e=(1,1,1)^T\)。在 \(e\) 方向的特征值为 5，其正交补上的特征值为 \(-1\)。取 \(Q\) 的三列依次为
+\[
+\frac1{\sqrt3}(1,1,1)^T,\qquad
+\frac1{\sqrt2}(1,-1,0)^T,\qquad
+\frac1{\sqrt6}(1,1,-2)^T.
+\]
+于是 \(X=QY\) 将二次型化为 \(5y_1^2-y_2^2-y_3^2\)。
+\item[5.] 由对称矩阵的谱定理，\(A\) 有正交单位特征向量基。由 \(A(A+E)=O\)，特征值只能为 \(-1,0\)。非零特征值 \(-1\) 的重数为 \(r\)，将其特征向量排在前面即得所求 \(Q\)。
+\item[6.] 在给定基下，\(A\) 的主元列是第 1、2 列。其行最简形的前两行是 \((1,0,5,5),(0,1,3,4)\)，其余两行全零。故
+\begin{align*}
+\operatorname{im}\tau&=\operatorname{span}\{\varepsilon_1-\varepsilon_2+\varepsilon_3-\varepsilon_4,\ -\varepsilon_1+2\varepsilon_2+3\varepsilon_4\},\\
+\ker\tau&=\operatorname{span}\{-5\varepsilon_1-3\varepsilon_2+\varepsilon_3,\ -5\varepsilon_1-4\varepsilon_2+\varepsilon_4\}.
+\end{align*}
+\item[7.] 取非平凡关系 \(\sum_{i=1}^3c_i\alpha_i+d\beta=0\)。若 \(d=0\)，前三向量的线性无关性推出 \(c_i=0\)，矛盾。故 \(d\ne0\)，可解出 \(\beta=-\sum_{i=1}^3(c_i/d)\alpha_i\)。若有两种表示，相减得到前三个向量的齐次关系，各系数之差必为零。
+\item[8.]
+\begin{enumerate}[label=(\arabic*)]
+\item 左、右矩阵乘法对矩阵变量均满足加法与数乘分配律，故 \(\tau(sX+tY)=s\tau(X)+t\tau(Y)\)。
+\item 若 \(A,B\) 可逆，逆变换为 \(Y\mapsto A^{-1}YB^{-1}\)。反之，\(\tau\) 满射时，存在 \(X\) 使 \(AXB=E\)。取行列式即得 \(\det A,\det B\ne0\)。
+\end{enumerate}
+\end{description}
+\end{document}

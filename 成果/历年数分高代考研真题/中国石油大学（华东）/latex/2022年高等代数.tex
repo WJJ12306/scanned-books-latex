@@ -1,0 +1,92 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=2.5em,labelsep=.6em}
+
+\begin{document}
+% S02，物理页 36--37，第 26 项
+\begin{center}
+{\Large\bfseries 中国石油大学（华东）\quad 2022 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 已知 \(f(x)\) 是 \(l\) 次多项式，其中 \(0<l<+\infty\)。在复数范围内讨论其根。
+\par（1）设 \(n\ge2\) 为整数。若 \(f(x)\mid f(x^n)\)，则 \(f(x)\) 的根只能是 0 或单位根。
+\par（2）若 \(f(x)\) 的非零根恰为全部 \(m\) 次单位根，且这些非零根的重数相同，则对任意正整数 \(n\)，有 \(f(x)\mid f(x^n)\)。
+\item[二、] 计算行列式
+\[
+D_n=\begin{vmatrix}
+x&y&y&\cdots&y\\z&x&y&\cdots&y\\z&z&x&\cdots&y\\
+\vdots&\vdots&\vdots&&\vdots\\z&z&z&\cdots&x
+\end{vmatrix}.
+\]
+\item[三、] 讨论当 \(k\) 取何值时，下列方程组有解或无解，并在有解时求全部解。
+\[
+\begin{cases}
+x_1+x_2+kx_3=4,\\
+-x_1+kx_2+x_3=k^2,\\
+x_1-x_2+2x_3=-4.
+\end{cases}
+\]
+\item[四、] 已知 \(A\) 为 \(n\) 阶实矩阵，证明 \(r(A^TA)=r(A)=r(AA^T)\)。
+\item[五、] 已知 \(D=\begin{pmatrix}A&C\\C^T&B\end{pmatrix}\) 正定，其中 \(A,B\) 分别为 \(m,n\) 阶实对称矩阵，\(C\) 为 \(m\times n\) 实矩阵。证明 \(B-C^TA^{-1}C\) 也正定。
+\item[六、] 已知 \(\alpha_1,\alpha_2,\alpha_3\) 为三维线性空间 \(V\) 的一组基，且
+\[
+\beta_1+\beta_2=\alpha_1+\alpha_2+\alpha_3,\qquad
+\beta_1+\beta_3=\alpha_2+\alpha_3,\qquad
+\beta_2+\beta_3=\alpha_1+\alpha_3.
+\]
+（1）证明 \(\beta_1,\beta_2,\beta_3\) 也是 \(V\) 的一组基。
+\par（2）求 \(\beta_1,\beta_2,\beta_3\) 到 \(\alpha_1,\alpha_2,\alpha_3\) 的过渡矩阵。
+\par（3）求 \(\alpha=\alpha_1-2\alpha_2+\alpha_3\) 在 \(\beta_1,\beta_2,\beta_3\) 下的坐标。
+\newpage
+\item[七、] 已知 \(A,B\) 为 \(n\) 阶复矩阵，且 \(AB=BA\)。证明 \(A,B\) 有公共的特征向量。
+\item[八、] 已知 \(\sigma\) 是欧氏空间 \(V\) 上的线性变换，\(\tau\) 为 \(V\) 上的一个变换，且对任意 \(\alpha,\beta\in V\)，有 \((\sigma(\alpha),\beta)=(\alpha,\tau(\beta))\)。
+\par（1）证明 \(\tau\) 为线性变换。
+\par（2）证明 \(\tau\) 的值域 \(\operatorname{Im}\tau\) 等于 \(\sigma\) 的核 \(\ker\sigma\) 的正交补。
+\item[九、] 设 \(A\) 是数域 \(P\) 上的 \(n\) 阶方阵，且 \(A\) 在 \(P\) 上有 \(n\) 个不同的特征值 \(\lambda_1,\lambda_2,\ldots,\lambda_n\)。证明向量组 \(\xi,A\xi,\ldots,A^{n-1}\xi\) 线性无关的充要条件是 \(\xi=\sum_{i=1}^n\xi_i\)，其中 \(\xi_i\) 是 \(A\) 的属于特征值 \(\lambda_i\) 的特征向量（\(i=1,2,\ldots,n\)）。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] （1）若 \(\alpha\ne0\) 是根，则由整除关系，\(\alpha^{n},\alpha^{n^2},\ldots\) 均为根。因根集有限，存在 \(0\le i<j\) 使 \(\alpha^{n^i}=\alpha^{n^j}\)，故 \(\alpha^{n^j-n^i}=1\)。
+\par（2）可写 \(f(x)=cx^s(x^m-1)^d\)，其中 \(c\ne0,\ s\ge0,\ d\ge1\)。由于 \(ns\ge s\)，且 \(x^m-1\mid x^{mn}-1\)，得到 \(f(x)\mid f(x^n)\)。
+\item[二、] 记 \(a=x-z,\ b=x-y\)。从底行到第二行依次减上一行。新矩阵第一行不变，第 \(i\) 行（\(i\ge2\)）只在第 \(i-1,i\) 列分别有 \(-a,b\)。沿第一行展开，有
+\[
+D_n=xb^{n-1}+y\sum_{j=2}^{n}a^{j-1}b^{n-j}.
+\]
+其中删去第 \(j\) 列后的两块三角矩阵给出乘积 \((-a)^{j-1}b^{n-j}\)，余子式符号抵消负号。此式包含 \(y=z\) 的情形。
+\item[三、] 令 \(x_3=t\)，由第一、三式得 \(x_1=-(k+2)t/2,\ x_2=4+(2-k)t/2\)。代入第二式得
+\[
+(4-k)(k+1)t/2=k(k-4).
+\]
+当 \(k=-1\) 时无解；当 \(k=4\) 时 \(t\) 任意，解为 \((-3t,4-t,t)\)；其余情形有唯一解，取 \(t=-2k/(k+1)\) 代入上述 \(x_1,x_2\) 即得。
+\item[四、] 由 \(x^TA^TAx=\|Ax\|^2\)，得 \(\ker(A^TA)=\ker A\)，所以前两秩相同。对 \(A^T\) 同理，再用 \(r(A^T)=r(A)\) 即得。
+\item[五、] 取非零向量 \((x^T,0)^T\) 检验，得 \(A\) 正定，故可逆。任取 \(y\ne0\)，将 \(u=(-A^{-1}Cy,y)^T\) 按块看作列向量，则
+\(0<u^TDu=y^T(B-C^TA^{-1}C)y\)。Schur 补实对称，故正定。
+\item[六、] （1）三式相加减得
+\(\beta_1=\alpha_2+\alpha_3/2,\ \beta_2=\alpha_1+\alpha_3/2,\ \beta_3=\alpha_3/2\)。
+反解可得 \(\alpha_1=\beta_2-\beta_3,\ \alpha_2=\beta_1-\beta_3,\ \alpha_3=2\beta_3\)，故 \(\beta\) 组张成 \(V\)，是基。
+\par（2）按 \((\alpha_1,\alpha_2,\alpha_3)=(\beta_1,\beta_2,\beta_3)P\) 定义，
+\(P=\begin{pmatrix}0&1&0\\1&0&0\\-1&-1&2\end{pmatrix}\)。
+\par（3）\(\alpha=-2\beta_1+\beta_2+3\beta_3\)，所求坐标为 \((-2,1,3)^T\)。
+\newpage
+\item[七、] 取 \(A\) 的一个非零特征子空间 \(W=\ker(A-\lambda I)\)。由交换性，\(BW\subseteq W\)。复空间上的 \(B|_W\) 有特征向量，该向量也是 \(A\) 的特征向量。
+\item[八、] （1）任取 \(s,t\in\mathbb R,\ \beta,\gamma\in V\)。由关系式，对任意 \(\alpha\) 有
+\[
+(\alpha,\tau(s\beta+t\gamma)-s\tau(\beta)-t\tau(\gamma))=0,
+\]
+故第二个变量中的向量为零，\(\tau\) 线性。
+\par（2）\(\alpha\in(\operatorname{Im}\tau)^\perp\) 当且仅当对所有 \(\beta\) 有 \((\sigma(\alpha),\beta)=0\)，也即 \(\alpha\in\ker\sigma\)。取正交补即得。
+\item[九、] 选取对应的特征基 \(v_1,\ldots,v_n\)，写 \(\xi=\sum c_iv_i\)。以这些基向量写出所给向量组的坐标矩阵，第 \(i\) 行是 \(c_i(1,\lambda_i,\ldots,\lambda_i^{n-1})\)。其行列式为
+\[
+\left(\prod_{i=1}^n c_i\right)\prod_{1\le i<j\le n}(\lambda_j-\lambda_i),
+\]
+故线性无关当且仅当各 \(c_i\ne0\)。这时各 \(\xi_i=c_iv_i\) 正是所求非零特征向量，反向也由相同的计算得到。
+\end{description}
+\end{document}

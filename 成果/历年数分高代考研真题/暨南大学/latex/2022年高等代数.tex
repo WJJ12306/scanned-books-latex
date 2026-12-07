@@ -1,0 +1,100 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% S02 物理页 165–166，第 148 项。
+\begin{center}
+{\Large\bfseries 暨南大学\quad 2022 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 计算 \(n\) 阶行列式
+\[
+ |A|=\begin{vmatrix}
+ 0&1&1&\cdots&1\\1&0&1&\cdots&1\\1&1&0&\cdots&1\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\1&1&1&\cdots&0
+ \end{vmatrix}.
+\]
+\item[二、] 利用 \(f(x),g(x)\) 互素当且仅当存在 \(u(x),v(x)\) 满足 \(u(x)f(x)+v(x)g(x)=1\)，试证：
+\begin{enumerate}[label=(\arabic*)]
+\item 上式中的 \(u(x),v(x)\) 互素；
+\item 若 \(\deg f>0,\deg g>0\)，则满足上式且 \(\deg u<\deg g,\deg v<\deg f\) 的 \(u(x),v(x)\) 是唯一的；
+\item 若 \((f(x),g(x))=(f(x),h(x))=1\)，则 \((f(x),g(x)h(x))=1\)。
+\end{enumerate}
+\item[三、] 设数域 \(K\) 上的线性方程组为
+\[
+ \begin{cases}
+ \lambda x_1+x_2+x_3=\lambda-3,\\
+ x_1+\lambda x_2+x_3=-2,\\
+ x_1+x_2+\lambda x_3=-2.
+ \end{cases}
+\]
+讨论 \(\lambda\) 取何值时方程组无解、有唯一解、有无穷多解。在有无穷多解时，试用其导出组的基础解系表示全部解。
+\item[四、] 若矩阵 \(A=\begin{pmatrix}2&6&a\\b&1&-5\\1&2&-6\end{pmatrix}\) 满足 \(\operatorname{rank}(A+E)=1\)，求 \(a,b\) 及 \(A\) 的初等因子和 Jordan 标准形。
+\item[五、] 设 \(A=\begin{pmatrix}3&2&4\\2&0&2\\4&2&3\end{pmatrix}\)，求正交矩阵 \(T\)，使得 \(T^TAT\) 是对角矩阵。
+\item[六、] 设 \(A,C\) 分别是 \(n,m\) 阶实方阵，\(B\) 是 \(n\times m\) 实矩阵，且 \(\begin{pmatrix}A&B\\ B^T&C\end{pmatrix}\) 是正定矩阵。证明：
+\[
+ \det\begin{pmatrix}A&B\\ B^T&C\end{pmatrix}
+ \le \det(A)\det(C),
+\]
+且等号成立当且仅当 \(B=O\)。
+\item[七、] 用 \(J\) 表示元素全为 \(1\) 的 \(n\) 阶方阵，\(n\ge2\)。设 \(f(x)=a+bx\)（\(b\ne0\)）是有理数域 \(\mathbb Q\) 上的一元多项式，令 \(A=f(J)\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 求 \(J\) 的全部特征值、全部特征向量及所有特征子空间；
+\item \(A\) 是否可以对角化？如果可以，求有理数域 \(\mathbb Q\) 上的一个可逆矩阵 \(P\)，使得 \(P^{-1}AP\) 为对角矩阵，并写出这个对角矩阵。
+\end{enumerate}
+\item[八、] 若 \(n\) 阶方阵 \(A,B\) 相似，且 \(A^2=A\)。
+\begin{enumerate}[label=(\arabic*)]
+\item \(A,B\) 的迹有何关系？
+\item \(A\) 的秩与 \(B-E\) 的秩相加，写出所有可能得到的值；
+\item 若 \((A+B)^2=A+B\)，则 \(AB\) 是否一定为零矩阵？
+\end{enumerate}
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] \(A=\mathbf1\mathbf1^T-I\)，在全 \(1\) 向量张成的直线上特征值为 \(n-1\)，在坐标和为零的子空间上特征值为 \(-1\)。故 \(|A|=(n-1)(-1)^{n-1}\)。
+\item[二、] \begin{enumerate}[label=(\arabic*)]
+\item \(u,v\) 的任一公因式都整除 \(uf+vg=1\)，故互素。
+\item 由互素先取 \(uf+vg=1\)。将 \(u=qg+r\) 代入，得 \(rf+(v+qf)g=1\)。已有 \(\deg r<\deg g\)，由 \((v+qf)g=1-rf\) 得 \(\deg(v+qf)<\deg f\)。若有两对满足次数要求的系数，作差得 \(g\mid (u_1-u_2)f\)，从而 \(g\mid u_1-u_2\)。次数限制迫使差为零，继而 \(v_1=v_2\)。
+\item 由互素分别写 \(uf+vg=1,\ sf+th=1\)，相乘得 \(f(usf+uth+vsg)+vtgh=1\)，故 \(f\) 与 \(gh\) 互素。
+\end{enumerate}
+\item[三、] 系数矩阵为 \((\lambda-1)I+\mathbf1\mathbf1^T\)，行列式为 \((\lambda-1)^2(\lambda+2)\)。当 \(\lambda\notin\{1,-2\}\) 时有唯一解。当 \(\lambda=-2\) 时，三式相加得 \(0=-9\)，故无解。当 \(\lambda=1\) 时只剩 \(x_1+x_2+x_3=-2\)，有无穷多解，通解为
+\[
+ (-2,0,0)^T+s(-1,1,0)^T+t(-1,0,1)^T,\qquad s,t\in K,
+\]
+其中后两个向量构成导出组的基础解系。
+\item[四、] \(N=A+I\) 的第三行为 \((1,2,-5)\)，第一、二行须分别为该行的 \(3,1\) 倍，故 \(a=-15,\ b=1\)。于是 \(N=(3,1,1)^T(1,2,-5)\)，满足 \(N^2=0\) 且秩为 \(1\)。所以 \(A\) 的 Jordan 形为 \(J_2(-1)\oplus[-1]\)，初等因子为 \((x+1)^2\) 和 \(x+1\)。
+\item[五、] 向量 \((2,1,2)^T,(1,0,-1)^T,(1,-4,1)^T\) 两两正交，直接相乘知相应特征值为 \(8,-1,-1\)。取
+\[
+ T=\begin{pmatrix}
+ 2/3&1/\sqrt2&1/\sqrt{18}\\
+ 1/3&0&-4/\sqrt{18}\\
+ 2/3&-1/\sqrt2&1/\sqrt{18}
+ \end{pmatrix}
+\]
+便有 \(T^TAT=\operatorname{diag}(8,-1,-1)\)。
+\item[六、] 记分块矩阵为 \(M\)。其主子矩阵 \(A,C\) 正定。对 \(M\) 作分块消元，得
+\[
+ \det M=\det A\cdot\det(C-B^TA^{-1}B).
+\]
+代入非零向量 \((-A^{-1}By,y)^T\) 的二次型可知 \(C-B^TA^{-1}B\) 正定。故半正定矩阵 \(D=C^{-1/2}B^TA^{-1}BC^{-1/2}\) 的特征值 \(d_i\) 满足 \(0\le d_i<1\)。因此
+\(\det M=\det A\det C\prod_{i=1}^{m}(1-d_i)\le\det A\det C\)。
+取等当且仅当 \(D=0\)，而 \(D=(A^{-1/2}BC^{-1/2})^T(A^{-1/2}BC^{-1/2})\)，故等价于 \(B=O\)。
+\item[七、] \(Jx=(\sum_i x_i)\mathbf1\)。特征值 \(n\) 的特征子空间为 \(\mathbb Q\mathbf1\)，特征值 \(0\) 的特征子空间为 \(\{x:\sum_i x_i=0\}\)。各空间内的所有非零向量就是相应的全部特征向量。取有理矩阵
+\[
+ P=(\mathbf1,\ e_2-e_1,\ldots,e_n-e_1).
+\]
+这些列构成一组基，且 \(P^{-1}AP=\operatorname{diag}(a+bn,a,\ldots,a)\)。
+\item[八、] \begin{enumerate}[label=(\arabic*)]
+\item 相似矩阵的迹相等，故 \(\operatorname{tr}A=\operatorname{tr}B\)。
+\item \(B\) 也幂等。由于 \(\ker(B-I)=\operatorname{im}B\)，有 \(\operatorname{rank}(B-I)=n-\operatorname{rank}B\)。相似矩阵的秩相等，故所求和恒为 \(n\)。
+\item 在数域上一定有 \(AB=0\)。展开得 \(AB+BA=0\)，左右同乘 \(A\) 得 \(2ABA=0\)，继而左乘 \(A\) 的等式为 \(AB+ABA=0\)，故 \(AB=0\)。
+\end{enumerate}
+\end{description}
+\end{document}

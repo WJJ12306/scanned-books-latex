@@ -1,0 +1,75 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em}
+\newcommand{\dif}{\,\mathrm d}
+\newcommand{\blank}{\underline{\hspace{2em}}}
+\begin{document}
+% 题面：S01/159–160（物理页）。解析为本批编写。
+\begin{center}
+{\Large\bfseries 西南交通大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.]（10 分）若 $\displaystyle\lim_{n\to\infty}a_n=a$，证明：$\displaystyle\lim_{n\to\infty}\frac{a_1+a_2+\cdots+a_n}{n}=a$。
+\item[2.]（10 分）求 $\displaystyle\lim_{x\to0}\frac{1-\cos x\cos 2x\cos 3x}{1-\cos x}$。
+\item[3.]（15 分）设 $f(x)$ 在 $(a,+\infty)$ 内可微，且 $\displaystyle\lim_{x\to a^+}f(x)=\lim_{x\to+\infty}f(x)=L$。求证：存在 $\xi\in(a,+\infty)$，使得 $f'(\xi)=0$。
+\item[4.]（10 分）证明：$\displaystyle\lim_{n\to\infty}\int_0^{\pi/4}\sin^{n+\frac13}x\dif x=0$。
+\item[5.]（10 分）设 $f(x,y)=\begin{cases}xy\dfrac{x^2-y^2}{x^2+y^2},&x^2+y^2\ne0,\\0,&x^2+y^2=0.\end{cases}$ 证明：$f''_{xy}(0,0)\ne f''_{yx}(0,0)$。
+\item[6.]（20 分）判断级数的敛散性，若收敛，指出是条件收敛还是绝对收敛：
+\[
+\sum_{n=1}^\infty\frac{(-1)^n\cos n}{n}\left(1+\frac1n\right)^n.
+\]
+\item[7.]（10 分）证明：函数项级数 $\displaystyle\sum_{n=1}^\infty e^{-nx}\cos nx$ 在 $(0,+\infty)$ 上不一致收敛，但其和函数 $F(x)$ 在 $(0,+\infty)$ 上连续。
+\item[8.]（15 分）设有界函数 $f(x)$ 在 $(-\infty,+\infty)$ 上二次可微，求证：存在 $x_0\in(-\infty,+\infty)$，使得 $f''(x_0)=0$。
+\item[9.]（20 分）设 $z=f(x,y)$ 是二次连续可微函数，又有关系式 $u=x+ay,\ v=x-ay$，其中 $a$ 是不为 $0$ 的常数。证明：
+\[
+a^2\frac{\partial^2 z}{\partial x^2}-\frac{\partial^2 z}{\partial y^2}
+=4a^2\frac{\partial^2 z}{\partial u\partial v}.
+\]
+\item[10.]（10 分）求 $\displaystyle\iiint_V y\cos(x+z)\dif V$，其中 $V$ 由 $y=\sqrt{x},\ y=0,\ z=0$ 及 $x+z=\dfrac\pi2$ 所围成。
+\item[11.]（10 分）设 $S$ 是锥面 $z^2=x^2+y^2$ 与平面 $z=\sqrt2\left(\dfrac{x}{2}+1\right)$ 所围区域 $V$ 的全表面，求 $S$ 的面积。
+\item[12.]（10 分）设 $S$ 是单位球面 $x^2+y^2+z^2=1$ 的外侧，求曲面积分
+\[
+\iint_S \frac{x\dif y\dif z+y\dif z\dif x+z\dif x\dif y}{\bigl(\sqrt{2x^2+2y^2+z^2}\bigr)^3}.
+\]
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 给定 $\varepsilon>0$，选 $N$ 使 $|a_k-a|<\varepsilon$（$k\ge N$）。则当 $n\ge N$ 时，
+$\left|\frac1n\sum_{k=1}^na_k-a\right|\le\frac1n\sum_{k<N}|a_k-a|+\varepsilon$，前项随 $n\to\infty$ 趋于零，结论成立。
+\item[2.] 由 $\cos(kx)=1-k^2x^2/2+O(x^4)$（$k=1,2,3$），分子为 $(1+4+9)x^2/2+O(x^4)$，分母为 $x^2/2+O(x^4)$，故极限为 $14$。
+\item[3.] 若 $f\equiv L$，任一点皆可。否则取 $c$ 使 $f(c)\ne L$，必要时以 $-f$ 代 $f$，使 $f(c)>L$。由两端极限可取 $a<u<c<v$，使 $f(u),f(v)<f(c)$，故 $f$ 在 $[u,v]$ 的最大值只能于内点取得，导数为零。
+\item[4.] 由于 $0\le\sin x\le\sqrt2/2$（$0\le x\le\pi/4$），所给积分介于 $0$ 与 $(\pi/4)(\sqrt2/2)^{n+1/3}$ 之间，故趋于零。
+\item[5.] 按先对 $x$ 后对 $y$ 的记号，$f_x(0,y)=-y$，而 $f_y(x,0)=x$，两式在原点也成立。于是 $f''_{xy}(0,0)=-1$，$f''_{yx}(0,0)=1$。
+\item[6.] 由 $\left(1+1/n\right)^n=e+O(1/n)$，原级数与 $e\sum (-1)^n\cos n/n$ 之差绝对收敛。后者由 $\sum_{n=1}^N e^{in(\pi+1)}$ 有界及狄利克雷判别法而收敛。又
+\[
+\sum_{n=1}^N \frac{|\cos n|}{n}\ \ge\ \sum_{n=1}^N\frac{\cos^2 n}{n}
+=\frac12\sum_{n=1}^N\frac1n+\frac12\sum_{n=1}^N\frac{\cos 2n}{n}\longrightarrow+\infty.
+\]
+这里最后一个余弦级数由狄利克雷判别法收敛，故原级数条件收敛。
+\item[7.] 对任意 $\delta>0$，在 $[\delta,+\infty)$ 上有 $|e^{-nx}\cos nx|\le e^{-n\delta}$，由 Weierstrass 判别法一致收敛，故 $F$ 在 $(0,+\infty)$ 上连续。但对每个 $n$，当 $x\to0^+$ 时通项趋于 $1$，故通项在 $(0,+\infty)$ 上不一致趋于零，级数不一致收敛。
+\item[8.] 若 $f''$ 从不为零，由导数的介值性它恒正或恒负。必要时以 $-f$ 代替 $f$，可设 $f''>0$，此时 $f'$ 严格递增，故存在 $c$ 使 $f'(c)\ne0$。若 $f'(c)>0$，中值定理给出 $f(x)\ge f(c)+f'(c)(x-c)$（$x>c$）；若 $f'(c)<0$，同一不等式在 $x<c$ 时成立。两种情形均与 $f$ 有界矛盾。
+\item[9.] 链式法则给出 $\partial_x=\partial_u+\partial_v$ 与 $\partial_y=a(\partial_u-\partial_v)$。两式各作用两次，利用二阶混合偏导相等，得到 $z_{xx}=z_{uu}+2z_{uv}+z_{vv}$ 和 $z_{yy}=a^2(z_{uu}-2z_{uv}+z_{vv})$，相减即得。
+\item[10.] 积分域为 $0\le x\le\pi/2$，$0\le z\le\pi/2-x$，$0\le y\le\sqrt{x}$，故
+\[
+\iiint_V y\cos(x+z)\dif V=\int_0^{\pi/2}\frac{x}{2}(1-\sin x)\dif x=\frac{\pi^2}{16}-\frac12.
+\]
+\item[11.] 有界区域位于上半锥与平面之间。其投影由
+\[
+\sqrt{x^2+y^2}\le\sqrt2(x/2+1)
+\quad\Longleftrightarrow\quad \frac{(x-2)^2}{2}+y^2\le4
+\]
+给出，右侧椭圆上有 $x>-2$，故平方过程等价。椭圆半轴长 $2\sqrt2$ 和 $2$，面积为 $4\sqrt2\pi$。上半锥面的面积因子为 $\sqrt2$（顶点对面积无影响），平面的面积因子为 $\sqrt{1+(\sqrt2/2)^2}=\sqrt{3/2}$，全表面积为 $4\pi(2+\sqrt3)$。
+\item[12.] 单位球面外法向量为 $(x,y,z)$，故积分为 $\iint_S(2-z^2)^{-3/2}\dif S$。以 $t=z$ 及经度参数化，$\dif S=\dif t\dif\theta$，因此积分等于
+\[
+2\pi\int_{-1}^1(2-t^2)^{-3/2}\dif t
+=2\pi\left[\frac{t}{2\sqrt{2-t^2}}\right]_{-1}^1=2\pi.
+\]
+\end{description}
+\end{document}

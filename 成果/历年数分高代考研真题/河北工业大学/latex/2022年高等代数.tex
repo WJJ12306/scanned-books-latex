@@ -1,0 +1,106 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+% S02 物理页 71–72
+\begin{center}
+{\Large\bfseries 河北工业大学\quad 2022 年\quad 高等代数}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[一、]（15 分）设 \(f(x),g(x)\) 为两个不全为零的多项式，\(m\) 是一个正整数，证明
+\[
+ (f(x),g(x))^m=(f^m(x),g^m(x)).
+\]
+\item[二、]（15 分）计算 \(n\) 阶行列式
+\[
+ d_n=\begin{vmatrix}
+ 2\alpha&\alpha^2&0&\cdots&0&0\\
+ 1&2\alpha&\alpha^2&\cdots&0&0\\
+ 0&1&2\alpha&\cdots&0&0\\
+ \vdots&\vdots&\vdots&&\vdots&\vdots\\
+ 0&0&0&\cdots&2\alpha&\alpha^2\\
+ 0&0&0&\cdots&1&2\alpha
+ \end{vmatrix}.
+\]
+\item[三、]（15 分）讨论齐次线性方程组
+\[
+ \begin{cases}
+ (1+a)x_1+x_2+\cdots+x_n=0,\\
+ 2x_1+(2+a)x_2+\cdots+2x_n=0,\\
+ \qquad\cdots\cdots\\
+ nx_1+nx_2+\cdots+(n+a)x_n=0
+ \end{cases}
+\]
+何时有非零解？并求其基础解系来表示全部解。
+\item[四、]（15 分）设 \(A\) 为数域 \(P\) 上的 \(n\) 阶矩阵，证明 \(A^2=A\) 当且仅当
+\(\operatorname{rank} A+\operatorname{rank}(E-A)=n\)，其中 \(E\) 为 \(n\) 阶单位矩阵。
+\item[五、]（15 分）设 \(\alpha_1,\alpha_2,\ldots,\alpha_t\) 是齐次线性方程组 \(AX=0\) 的一个基础解系，向量 \(\beta\) 不是 \(AX=0\) 的解，证明向量组
+\(\beta,\alpha_1+\beta,\alpha_2+\beta,\ldots,\alpha_t+\beta\) 线性无关。
+\newpage
+\item[六、]（15 分）设 \(A\) 是 \(n\) 阶实对称矩阵，证明 \(A\) 正定的充分必要条件为存在 \(n\) 阶正定矩阵 \(B\)，使得 \(A=B^2\)。
+\item[七、]（20 分）设 \(\sigma\) 与 \(\tau\) 都是数域 \(P\) 上 \(n\) 维线性空间 \(V\) 上的线性变换，令
+\(W=\{\tau(\alpha)\mid \sigma\tau(\alpha)=0,\ \alpha\in V\}\)。证明
+\begin{enumerate}
+\item （10 分）\(W\) 是 \(V\) 的子空间；
+\item （10 分）\(\dim W=\operatorname{rank}\tau-\operatorname{rank}(\sigma\tau)\)。
+\end{enumerate}
+\item[八、]（20 分）设矩阵
+\(\displaystyle A=\begin{pmatrix}a&-2&0\\ b&1&-2\\ c&-2&0\end{pmatrix}\)
+的特征值分别为 \(4,1,-2\)。
+\begin{enumerate}
+\item （10 分）求 \(a,b,c\) 的值；
+\item （10 分）求一正交矩阵 \(P\)，使得 \(P^{-1}AP\) 为对角矩阵。
+\end{enumerate}
+\item[九、]（20 分）设 \(A,B\) 为 \(n\) 阶复矩阵，证明方程 \(AX=XB\) 有非零解的充分必要条件是 \(A,B\) 有公共的特征值。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 取首一最大公因式 \(d=(f,g)\)，写 \(f=du,\ g=dv\)，则 \((u,v)=1\)。若 \(u^m,v^m\) 有公共不可约因子，它必同时整除 \(u,v\)，矛盾。因此 \((u^m,v^m)=1\)，从而 \((f^m,g^m)=d^m\)。其中一个多项式为零时，非零多项式的首一化及其 \(m\) 次幂也给出该结论。
+\item[二、] 约定 \(d_0=1\)，则 \(d_1=2\alpha\)。沿第一行展开，第二项的余子式再沿第一列展开，可得
+\[
+ d_n=2\alpha d_{n-1}-\alpha^2 d_{n-2}\quad(n\ge 2).
+\]
+代入初值并归纳，得 \(d_n=(n+1)\alpha^n\)。
+\item[三、] 记 \(s=\sum_{i=1}^n x_i,\ N=n(n+1)/2\)。各式为 \(ax_i+is=0\)，相加得 \((a+N)s=0\)。
+若 \(a=-N\)，全部解为 \(t(1,2,\ldots,n)^{\mathsf T}\)，括号内向量构成一组基。
+若 \(a=0\)，则仅要求 \(s=0\)，基础解系为 \(e_i-e_n\ (1\le i<n)\)，全部解为这些向量的线性组合。当 \(n=1\) 时此情形只有零解。
+其余 \(a\) 使 \(s=0\) 且 \(a\ne0\)，因此只有零解。
+\item[四、] 恒有 \(\operatorname{im} A+\operatorname{im}(E-A)=P^n\)。若 \(A^2=A\)，则 \(A\) 在前一个像空间上为恒等，在后一个上为零，两空间的交为零，故秩和为 \(n\)。
+反之若秩和为 \(n\)，维数公式表明两像空间交为零。对任意 \(x\)，
+\(A(E-A)x=(E-A)Ax\) 属于两者之交，故 \(A(E-A)=0\)，即 \(A^2=A\)。
+\item[五、] 若 \(c_0\beta+\sum_{i=1}^t c_i(\alpha_i+\beta)=0\)，左乘 \(A\) 得
+\((c_0+\sum_i c_i)A\beta=0\)。因 \(A\beta\ne0\)，括号内系数为零，故 \(\sum_i c_i\alpha_i=0\)。
+由基础解系的线性无关性，所有 \(c_i\) 均为零，继而 \(c_0=0\)。
+\item[六、] 若 \(A\) 正定，取正交对角化
+\(A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^{\mathsf T}\)，其中 \(\lambda_i>0\)。
+令
+\[ B=Q\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})Q^{\mathsf T}, \]
+则 \(B\) 正定且 \(B^2=A\)。
+若存在这样的 \(B\)，则 \(B\) 对称且可逆，对任意非零 \(x\) 有 \(x^{\mathsf T}Ax=\|Bx\|^2>0\)。
+\item[七、] （1）\(W=\operatorname{im}\tau\cap\ker\sigma\)，故为子空间。
+（2）将 \(\sigma\) 限制在 \(\operatorname{im}\tau\) 上，其核为 \(W\)，其像为 \(\operatorname{im}(\sigma\tau)\)。由秩与零度公式即得所求。
+\item[八、] （1）由迹 \(a+1=3\) 得 \(a=2\)。二阶主子式之和为 \(a+2b-4=-6\)，故 \(b=-2\)。由 \(\det A=-4a+4c=-8\) 得 \(c=0\)。
+（2）对应 \(4,1,-2\) 分别可取特征向量
+\((2,-2,1)^{\mathsf T},(2,1,-2)^{\mathsf T},(1,2,2)^{\mathsf T}\)。
+三者正交且长度均为 \(3\)，故可取
+\[
+ P=\frac13\begin{pmatrix}2&2&1\\-2&1&2\\1&-2&2\end{pmatrix},
+ \qquad P^{-1}AP=\operatorname{diag}(4,1,-2).
+\]
+\item[九、] 若有公共特征值 \(\lambda\)，取非零向量 \(u,v\) 使 \(Au=\lambda u,\ B^{\mathsf T}v=\lambda v\)。
+则 \(X=uv^{\mathsf T}\ne0\) 且 \(AX=XB\)。
+反之若 \(AX=XB\)，对任意多项式 \(p\) 有 \(p(A)X=Xp(B)\)。
+若 \(A,B\) 的谱不交，其特征多项式 \(\chi_A,\chi_B\) 互素，故由裴蜀等式与 \(\chi_B(B)=0\) 知 \(\chi_A(B)\) 可逆。
+而 \(\chi_A(A)=0\) 给出 \(X\chi_A(B)=0\)，从而 \(X=0\)。因此非零解要求谱相交。
+\end{description}
+\end{document}

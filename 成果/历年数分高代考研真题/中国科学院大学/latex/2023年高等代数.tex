@@ -1,0 +1,77 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.15em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=3em,labelsep=.6em,itemsep=.15em}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=0pt,topsep=2pt}
+\begin{document}
+% S02 物理页 26，卷序 17。
+\begin{center}
+{\Large\bfseries 中国科学院大学\quad 2023 年\quad 高等代数}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[1.] 解答如下问题。
+\begin{enumerate}
+\item 设 \(g(x),h(x)\) 互素，证明对任意的 \(f(x)\)，有 \((f(x)h(x),g(x))=(f(x),g(x))\)。
+\item 设 \(f(x)=x^3+ax^2+bx+c\) 为整系数多项式。证明若 \(ac+bc\) 为奇数，则 \(f(x)\) 在有理数域上不可约。
+\end{enumerate}
+\item[2.] 设 \(f(x)\) 是一元多项式，\(B\) 是 \(n\) 阶方阵。
+\begin{enumerate}
+\item 设 \(\lambda_1,\lambda_2,\dots,\lambda_n\) 是 \(B\) 的所有特征值。证明 \(f(\lambda_1),f(\lambda_2),\dots,f(\lambda_n)\) 是 \(f(B)\) 的所有特征值。
+\item 设 \(f\) 是 \(A\) 的特征多项式。证明 \(A,B\) 有公共特征值的充要条件是 \(f(B)\) 不可逆。
+\end{enumerate}
+\item[3.] 设有 \(n\) 元实二次型
+\begin{align*}
+f(x_1,x_2,\dots,x_n)={}&(x_1+a_1x_2)^2+(x_2+a_2x_3)^2+\cdots\\
+&+(x_{n-1}+a_{n-1}x_n)^2+(x_n+a_nx_1)^2.
+\end{align*}
+其中 \(a_i\in\mathbb R\)（\(i=1,2,\dots,n\)）。试问 \(a_1,a_2,\dots,a_n\) 满足何种条件时，该二次型为正定二次型？
+\item[4.] 设 \(M_{2\times2}\) 是二阶矩阵集合，\(A=\begin{pmatrix}1&-1\\2&0\end{pmatrix}\)，\(B=\begin{pmatrix}4&0\\3&1\end{pmatrix}\)，\(L\colon X\mapsto AXB\)。求 \(L\) 的迹和行列式。
+\item[5.] 设 \(A,B\) 是 \(\mathbb R^{n\times n}\) 上的线性变换，且 \(A^2=B^2=E\)，其中 \(E\) 为恒等变换。证明：
+\begin{enumerate}
+\item 若 \(n\) 为奇数，则 \(A,B\) 有公共的特征向量。
+\item 若 \(n\) 为偶数，则存在同时为 \(A\) 和 \(B\) 所保持的不变子空间 \(W\)，且 \(\dim W\in\{1,2,4\}\)。
+\end{enumerate}
+\item[6.] 求 \(\operatorname{rank}\begin{pmatrix}A&\alpha^T\\\alpha&0\end{pmatrix}\)，其中 \(A\) 是可逆的实反对称矩阵，\(\alpha\) 是相应大小的实行向量。
+\item[7.] 设 \(U,V,W\) 是某一线性空间的子空间。证明：
+\[
+(U+V)\cap(U+W)\cap(W+V)=(U\cap(W+V))+(V\cap(U+W)).
+\]
+\item[8.] 设 \(A\) 为实方阵。证明存在正交矩阵 \(Q\) 使得 \(Q^TAQ\) 为对角矩阵的充要条件是 \(A\) 的特征值均为实数，且 \(A^TA=AA^T\)。
+\item[9.] 设 \(V\) 是有限维实内积空间，\(f\) 是 \(V\) 上保持非零向量夹角不变的线性变换。证明存在 \(\lambda>0\)，使得 \(\lambda f\) 是正交变换。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\small
+\begin{description}
+\item[1.]
+\begin{enumerate}
+\item 由互素性，存在 \(u,v\) 使 \(uh+vg=1\)。同乘 \(f\) 得 \(ufh+vfg=f\)，故 \(fh,g\) 的公因子也是 \(f,g\) 的公因子。反向包含显然，取首一最大公因式得证。
+\item \(c(a+b)\) 为奇数，故 \(c,a+b\) 均为奇数。在模 \(2\) 下，\(f(0)\equiv c\equiv1\)、\(f(1)\equiv1+a+b+c\equiv1\)。因此模 \(2\) 的三次多项式无一次因子，从而不可约。由 Gauss 引理，整数首一多项式 \(f\) 在 \(\mathbb Q\) 上不可约。
+\end{enumerate}
+\item[2.]
+\begin{enumerate}
+\item 在代数闭包中把 \(B\) 相似变换成上三角矩阵 \(T\)。\(f(T)\) 仍是上三角矩阵，其对角元为 \(f(\lambda_i)\)。由 \(f(B)\) 与 \(f(T)\) 相似即得结论（含重数）。
+\item \(f(B)\) 不可逆等价于 \(f(\lambda_i)=0\) 对某个 \(i\) 成立。因 \(f\) 是 \(A\) 的特征多项式，此式恰表示 \(\lambda_i\) 也是 \(A\) 的特征值。
+\end{enumerate}
+\item[3.] 令 \(x_{n+1}=x_1\)。二次型是 \(\sum_i(x_i+a_ix_{i+1})^2\)，故正定等价于方程组 \(x_i+a_ix_{i+1}=0\) 只有零解。沿环递推得
+\(x_1=(-1)^n(a_1\cdots a_n)x_1\)。若 \(a_1\cdots a_n\ne(-1)^n\)，则 \(x_1=0\)，再从第 \(n\) 式向前推出其余分量为零。若等号成立，取 \(x_1=1\) 并由第 \(n\) 式向前确定 \(x_n,\dots,x_2\)，第 \(1\) 式也成立。故所求条件是 \(a_1\cdots a_n\ne(-1)^n\)。
+\item[4.] 把 \(X\) 按列写成 \((x_1,x_2)\)，则 \(AXB=(4Ax_1+3Ax_2,Ax_2)\)。在列序基下，\(L\) 的矩阵为 \(\begin{pmatrix}4A&3A\\0&A\end{pmatrix}\)，故 \(\operatorname{tr}L=5\operatorname{tr}A=5\)，\(\det L=16(\det A)^2=64\)。
+\item[5.] 记 \(T=AB\)，则 \(ATA=T^{-1}\)、\(B=AT\)。
+\begin{enumerate}
+\item \(T\) 与 \(T^{-1}\) 相似，故复特征值按代数重数在取倒数下配对。因为空间维数 \(n^2\) 为奇数，\(T\) 至少有一个特征值 \(\varepsilon=1\) 或 \(-1\)，对应的非零实特征子空间在 \(A\) 下不变。\(A^2=E\)，故可在其中取 \(A\) 的实特征向量。该向量同时为 \(T\) 的特征向量，因而也是 \(B=AT\) 的特征向量。
+\item 若 \(T\) 有实特征值，取相应的实特征线 \(U\)。否则取一个复特征向量的实部、虚部所张成的实平面 \(U\)，此平面在 \(T\) 下不变，且无非零真 \(T\)-不变子空间。因 \(TA=AT^{-1}\)，\(AU\) 也在 \(T\) 下不变。令 \(W=U+AU\)，它在 \(A,T\) 下不变，因而也在 \(B\) 下不变。若 \(U\) 为线，\(W\) 的维数为 \(1\) 或 \(2\)。若 \(U\) 为平面，\(U\cap AU\) 是 \(U\) 的 \(T\)-不变子空间，只能为零或 \(U\)，故 \(W\) 的维数为 \(4\) 或 \(2\)。
+\end{enumerate}
+\item[6.] 用可逆的分块初等变换消去左下块和右上块，原矩阵化为 \(\operatorname{diag}(A,-\alpha A^{-1}\alpha^T)\)。由 \((A^{-1})^T=-A^{-1}\)，标量 \(\alpha A^{-1}\alpha^T\) 等于其相反数，故为零。所求秩为 \(r(A)\)，即 \(A\) 的阶数。
+\item[7.] 取左端任一 \(x\)，由 \(x\in U+V\) 写 \(x=u+v\)，其中 \(u\in U,\ v\in V\)。因 \(x\in W+V\)，得 \(u=x-v\in W+V\)。同理由 \(x\in U+W\) 得 \(v=x-u\in U+W\)，于是 \(x\) 属于右端。反之，右端的两个加数子空间都包含在左端的三个和空间中，故右端包含于左端。
+\item[8.] 若存在实正交对角化，\(A=QDQ^T\) 立即给出实谱及 \(A^TA=AA^T\)。反之，取单位实特征向量 \(v\)，对应特征值为 \(\lambda\)。矩阵 \(C=A-\lambda I\) 满足 \(C^TC=CC^T\)，故 \(\|C^Tv\|^2=\|Cv\|^2=0\)，即 \(A^Tv=\lambda v\)。因此 \(v^\perp\) 在 \(A\) 和 \(A^T\) 下都不变，其上限制仍满足同一等式，且特征值仍为实数。按维数归纳可得到 \(A\) 的一组标准正交特征基，以之为列构造 \(Q\)。
+\item[9.] 零维情形任取 \(\lambda>0\)。若 \(u,v\) 是不共线的单位向量，则 \(u+v\) 与 \(u-v\) 正交。保持夹角给出
+\(\langle f(u)+f(v),f(u)-f(v)\rangle=0\)，于是 \(\|f(u)\|=\|f(v)\|\)。共线的单位向量也有相等的像范数。设该公共范数为 \(c>0\)，则对所有 \(x\) 有 \(\|f(x)\|=c\|x\|\)。取 \(\lambda=1/c\)，由极化恒等式可知 \(\lambda f\) 保持内积，且它是有限维空间上的单射，从而是正交变换。
+\end{description}
+\end{document}

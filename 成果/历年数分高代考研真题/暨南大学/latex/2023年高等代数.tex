@@ -1,0 +1,102 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% S02 物理页 166–167，第 149 项。
+\begin{center}
+{\Large\bfseries 暨南大学\quad 2023 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 计算行列式
+\[
+ D_n=\begin{vmatrix}
+ a_0&x&x&\cdots&x\\
+ x&a_1&0&\cdots&0\\
+ x&0&a_2&\cdots&0\\
+ \vdots&\vdots&\vdots&\ddots&\vdots\\
+ x&0&0&\cdots&a_{n-1}
+ \end{vmatrix},
+\]
+其中 \(a_1a_2\cdots a_{n-1}\ne0\)。
+\item[二、] 设 \(\beta_1,\beta_2,\beta_3,\beta_4\) 是线性方程组 \(AX=0\) 的一个基础解系，记
+\[
+\begin{aligned}
+ \gamma_1&=\beta_1+a\beta_2,&\gamma_2&=\beta_2+a\beta_3,\\
+ \gamma_3&=\beta_3+a\beta_4,&\gamma_4&=\beta_4+a\beta_1.
+\end{aligned}
+\]
+问 \(a\) 在什么条件下，\(\gamma_1,\gamma_2,\gamma_3,\gamma_4\) 也是 \(AX=0\) 的一个基础解系？
+\item[三、] 已知矩阵 \(A=\begin{pmatrix}1&2&-3\\-1&4&-3\\1&k&5\end{pmatrix}\) 有一个二重特征值，求 \(k\) 的值并回答 \(A\) 能否对角化。
+\item[四、] 已知
+\[
+ \alpha_1=(a,2,10)^T,\quad \alpha_2=(-2,1,5)^T,\quad
+ \alpha_3=(-1,1,4)^T,\quad \beta=(1,b,c)^T.
+\]
+当 \(a,b,c\) 满足什么条件时，下面结论分别成立？
+\begin{enumerate}[label=(\arabic*)]
+\item \(\beta\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出，且表示唯一；
+\item \(\beta\) 不可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出；
+\item \(\beta\) 可由 \(\alpha_1,\alpha_2,\alpha_3\) 线性表出，且表示不唯一，并写出表示形式。
+\end{enumerate}
+\item[五、] 二次型 \(f(x,y,z)=\alpha x^2+2y^2-2z^2+2\beta xz\)（\(\beta>0\)）的矩阵为 \(A\)。若 \(A\) 的特征值之积为 \(-12\)，和为 \(1\)，求 \(\alpha,\beta\)，并求正交变换使之成为标准形，写出对应的正交矩阵。
+\item[六、] 若 \(A_{m\times n}\) 的秩为 \(n\)，则 \(A^TA\) 是否一定可逆？请证明或举反例。
+\item[七、] 线性变换的最小多项式是否一定整除特征多项式？请给出证明或举出反例。
+\item[八、] 在什么条件下，分块矩阵的行列式满足
+\[
+ \det\begin{pmatrix}A&C\\O&B\end{pmatrix}=\det A\cdot \det B?
+\]
+证明你的结论。
+\item[九、] 欧氏空间 \(V\) 上的线性变换 \(\mathcal A\) 与其共轭变换可交换。设 \(W\) 是 \(\mathcal A\) 的不变子空间，问 \(W\) 的正交补空间 \(N\) 是否也是 \(\mathcal A\) 的不变子空间？
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 用第一行依次减去下方第 \(j+1\) 行的 \(x/a_j\) 倍（\(1\le j\le n-1\)），得到下三角矩阵。因此
+\[
+ D_n=\left(a_0-x^2\sum_{j=1}^{n-1}\frac1{a_j}\right)\prod_{j=1}^{n-1}a_j.
+\]
+\item[二、] 四个新向量仍是解。在原基础解系下，它们的坐标矩阵为
+\[
+ \begin{pmatrix}1&0&0&a\\a&1&0&0\\0&a&1&0\\0&0&a&1\end{pmatrix}.
+\]
+行列式为 \(1-a^4\)，故所求条件是 \(a^4\ne1\)。实数域上即 \(a\ne\pm1\)。
+\item[三、] 展开得
+\[
+ \det(\lambda I-A)=(\lambda-2)(\lambda^2-8\lambda+18+3k).
+\]
+若 \(2\) 也是二次因式的根，则 \(k=-2\)，此时特征值为 \(2\)（二重）和 \(6\)。矩阵 \(A-2I\) 的三行依次为 \((-1,2,-3)\)、\((-1,2,-3)\) 及其相反向量，故秩为 \(1\)，二重特征值的特征子空间为二维，\(A\) 可对角化。
+
+若重根来自二次因式本身，则判别式 \(64-4(18+3k)=0\)，得 \(k=-2/3\)，二重特征值为 \(4\)。矩阵 \(A-4I\) 的左上二阶子式为 \(2\)，故其秩为 \(2\)，二重特征值的特征子空间为一维，\(A\) 不可对角化。
+\item[四、] 设 \(\beta=u\alpha_1+v\alpha_2+w\alpha_3\)。用第三式与第二式消去 \(w\)，再代回第二式，得
+\[
+ w=5b-c,\qquad v=c-4b-2u,\qquad (a+4)u=1-3b+c.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item \(a\ne-4\) 时，对任意 \(b,c\) 均有唯一表示。
+\item \(a=-4,\ c\ne3b-1\) 时无解。
+\item \(a=-4,\ c=3b-1\) 时，通式为
+\(\beta=t\alpha_1+(c-4b-2t)\alpha_2+(5b-c)\alpha_3\)，其中 \(t\) 任意。
+\end{enumerate}
+\item[五、] \(\operatorname{tr}A=\alpha=1\)，且 \(\det A=2(-2\alpha-\beta^2)=-12\)，所以 \(\beta=2\)。取
+\[
+ Q=\begin{pmatrix}
+ 2/\sqrt5&0&1/\sqrt5\\0&1&0\\1/\sqrt5&0&-2/\sqrt5
+ \end{pmatrix}.
+\]
+三列为相互正交的单位特征向量，特征值依次为 \(2,2,-3\)。作 \((x,y,z)^T=Q(u,v,w)^T\)，得标准形 \(2u^2+2v^2-3w^2\)。
+\item[六、] 若 \(A\) 是实矩阵，则一定可逆。任意实向量 \(x\) 满足 \(x^TA^TAx=\lVert Ax\rVert^2\)，故 \(\ker(A^TA)=\ker A\)。满列秩使此核为零。若允许复矩阵且 \(T\) 表示普通转置，取 \(A=(1,\mathrm i)^T\)，满列秩但 \(A^TA=0\)。
+\item[七、] 一定整除。由 Cayley--Hamilton 定理，特征多项式 \(\chi\) 零化该变换。用最小多项式 \(m\) 除 \(\chi\) 得余式 \(r\)，则 \(r\) 也零化该变换。若 \(r\ne0\)，将其首一化得到次数小于 \(m\) 的首一零化多项式，矛盾。故 \(r=0\)。
+\item[八、] 只需 \(A,B\) 分别为方阵，\(C\) 的行数等于 \(A\) 的阶数、列数等于 \(B\) 的阶数，左下块为对应尺寸的零矩阵。按下方各行作拉普拉斯展开，只有使用最右边各列的子式可能非零。该项符号为正，所取子式为 \(\det B\)，互补子式为 \(\det A\)，故结论成立。
+\item[九、] 是。按 \(V=W\oplus N\) 选标准正交基，由 \(W\) 不变，\(\mathcal A\) 的矩阵形如
+\[
+ M=\begin{pmatrix}D&E\\0&F\end{pmatrix}.
+\]
+其伴随变换的矩阵为 \(M^T\)。\(M^TM=MM^T\) 的左上块给出 \(D^TD=DD^T+EE^T\)，取迹得 \(\operatorname{tr}(EE^T)=0\)。左边是 \(E\) 的元素平方和，故 \(E=0\)，从而 \(N\) 也不变。
+\end{description}
+\end{document}

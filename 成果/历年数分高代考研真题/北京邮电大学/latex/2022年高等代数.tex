@@ -1,0 +1,86 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 北京邮电大学\quad 2022 年\quad 高等代数}
+\end{center}
+
+\section*{试题}
+\begin{description}
+\item[一、] 计算 \(n\) 阶行列式
+\[
+D=\begin{vmatrix}
+a+x_1&a+x_2&\cdots&a+x_n\\
+a^2+x_1^2&a^2+x_2^2&\cdots&a^2+x_n^2\\
+\vdots&\vdots&&\vdots\\
+a^n+x_1^n&a^n+x_2^n&\cdots&a^n+x_n^n
+\end{vmatrix}.
+\]
+\item[二、] 设 \(f(x)=x^{100}+x^{99}+\cdots+x+1\)，矩阵
+\(A=\begin{pmatrix}1&0&0\\0&0&0\\0&1&0\end{pmatrix}\)。
+\begin{enumerate}[label=（\arabic*）]
+\item 求 \(f(A)\)；
+\item 若 \(f(B)=O\)，求 \(B^{-1}\)。
+\end{enumerate}
+\item[三、] 未知。
+\item[四、] 未知。
+\item[五、] 设 \(A\) 为 \(n\) 阶实对称矩阵。证明：\(A\) 为半正定矩阵的充要条件是对任意的 \(\mu>0\)，\(B=\mu E+A\) 正定。
+\item[六、] 设 \(A,B,C,D\) 为 \(n\) 阶实矩阵，且两两可交换，并满足 \(AC+BD=E_n\)。如果
+\[
+V=\{X\in\mathbb R^n\mid ABX=0\},\quad
+V_1=\{X\in\mathbb R^n\mid BX=0\},\quad
+V_2=\{X\in\mathbb R^n\mid AX=0\},
+\]
+证明 \(V=V_1\oplus V_2\)。
+\item[七、] 未知。
+\item[八、] 已知 \(\sigma\) 是 \(n\) 维欧氏空间 \(V\) 上的线性变换，\(\varepsilon_1,\varepsilon_2,\dots,\varepsilon_n\) 是 \(V\) 的一组基，其度量矩阵为 \(G\)，\(\sigma\) 在这组基下的矩阵为 \(A\)。证明：\(\sigma\) 为对称变换的充要条件是 \(A^{\mathsf T}G=GA\)。
+\item[九、] 未知。
+\item[十、] 设 \(\sigma\) 为 \(n\) 维欧氏空间 \(V\) 上的对称变换。证明：\(\sigma(V)\) 是 \(\sigma^{-1}(0)\) 的正交补。
+\end{description}
+
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 从节点 \(a,x_1,\dots,x_n\) 的范德蒙德矩阵出发，将左上角的 \(1\) 改为 \(-1\)。所得行列式按该元素的变化计算，等于
+\[
+\left(\prod_{i=1}^n(x_i-a)-2\prod_{i=1}^n x_i\right)
+\prod_{1\le i<j\le n}(x_j-x_i),
+\]
+因为删去首行首列后，第 \(i\) 列可提出 \(x_i\)。另一方面，把第一列分别加到其余各列，按首行展开即得 \(-D\)。所以
+\[
+D=\left(2\prod_{i=1}^n x_i-\prod_{i=1}^n(x_i-a)\right)
+\prod_{1\le i<j\le n}(x_j-x_i).
+\]
+\item[二、] （1）对 \(k\ge2\)，\(A^k=\operatorname{diag}(1,0,0)\)，故
+\[
+f(A)=E+A+99\operatorname{diag}(1,0,0)
+=\begin{pmatrix}101&0&0\\0&1&0\\0&1&1\end{pmatrix}.
+\]
+（2）由 \((B-E)f(B)=B^{101}-E=O\)，得 \(B^{-1}=B^{100}\)。
+\item[三、] 缺失。
+\item[四、] 缺失。
+\item[五、] 实对称矩阵 \(\mu E+A\) 的特征值是 \(\mu+\lambda_i\)，其中 \(\lambda_i\) 为 \(A\) 的特征值。所有 \(\lambda_i\ge0\) 时，对每个 \(\mu>0\) 均有 \(\mu+\lambda_i>0\)。若有 \(\lambda_i<0\)，取 \(\mu=-\lambda_i>0\) 即出现零特征值。
+\item[六、] 由可交换性可知 \(V_1,V_2\subset V\)。对 \(X\in V\)，有
+\(X=ACX+BDX\)，且 \(B(ACX)=CABX=0\)，\(A(BDX)=DABX=0\)，故 \(V=V_1+V_2\)。
+若 \(X\in V_1\cap V_2\)，则 \(X=CAX+DBX=0\)，所以和为直和。
+\item[七、] 缺失。
+\item[八、] 若 \(u,v\) 的坐标列为 \(x,y\)，则
+\[
+\langle\sigma u,v\rangle=x^{\mathsf T}A^{\mathsf T}Gy,\qquad
+\langle u,\sigma v\rangle=x^{\mathsf T}GAy.
+\]
+对任意 \(x,y\) 两式相等，当且仅当 \(A^{\mathsf T}G=GA\)。
+\item[九、] 缺失。
+\item[十、] 对任意 \(u\in V,\ v\in\ker\sigma\)，有
+\(\langle \sigma u,v\rangle=\langle u,\sigma v\rangle=0\)。
+故 \(\operatorname{im}\sigma\subseteq(\ker\sigma)^\perp\)。
+两边的维数均为 \(n-\dim\ker\sigma\)，所以相等。
+\end{description}
+\end{document}

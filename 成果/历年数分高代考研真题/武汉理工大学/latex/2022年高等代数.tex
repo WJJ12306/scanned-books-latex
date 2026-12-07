@@ -1,0 +1,112 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[enumerate,1]{leftmargin=2.4em}
+\setlist[enumerate,2]{label=(\arabic*),leftmargin=2.5em}
+\begin{document}
+% S02 物理页 146
+\begin{center}
+{\Large\bfseries 武汉理工大学\quad 2022 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] 计算行列式
+\[
+ D_n=\begin{vmatrix}
+ a_1&b_1&0&\cdots&0\\
+ 0&a_2&b_2&\ddots&\vdots\\
+ \vdots&\ddots&\ddots&\ddots&0\\
+ 0&\cdots&0&a_{n-1}&b_{n-1}\\
+ b_n&0&\cdots&0&a_n
+ \end{vmatrix}.
+\]
+\item[2.] 设 \(A\) 为 \(n\) 阶方阵，存在正整数 \(k\)，使得 \(A^k=O\)。求 \(2E-A\) 的逆矩阵。
+\item[3.] 讨论当 \(a,b\) 取何值时，方程组
+\[
+\begin{cases}
+x_1+x_2+x_3+x_4+x_5=1,\\
+3x_1+2x_2+x_3+x_4-3x_5=a,\\
+2x_2+2x_3+2x_4+6x_5=3,\\
+5x_1+4x_2+3x_3+3x_4-x_5=b
+\end{cases}
+\]
+有解、无解，并在有解时求解集的极大线性无关组。
+\item[4.] 设 \(A=\begin{pmatrix}-2&0&0\\2&x&2\\3&1&1\end{pmatrix}\)，
+\(B=\begin{pmatrix}-1&0&0\\0&2&0\\0&0&y\end{pmatrix}\)。
+若存在可逆矩阵 \(P\) 满足 \(P^{-1}AP=B\)，求 \(x,y\) 的值及 \(A^{100}\)。
+\item[5.] 设 \(A=\begin{pmatrix}-2&0&0\\2&x&2\\3&1&1\end{pmatrix}\)，
+\(P=\begin{pmatrix}0&1&0\\1&0&1\\0&0&1\end{pmatrix}\)，
+\(B=P^{-1}A^*P\)，其中 \(A^*\) 为 \(A\) 的伴随矩阵。求 \(B+2E\) 的特征值与特征向量。
+\item[6.] 设 \(V\) 为三阶实对称矩阵组成的线性空间，记
+\(W_1=\{A\in V\mid\operatorname{tr}A=0\}\)，\(W_2=\{kE_3\mid k\in\mathbb R\}\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(W_1,W_2\) 都是 \(V\) 的子空间。
+\item 求 \(W_1,W_2\) 的基与维数。
+\item 证明 \(V=W_1\oplus W_2\)。
+\end{enumerate}
+\item[7.] 设 \(\mathbb R[x]_3=\{a_0+a_1x+a_2x^2\mid a_0,a_1,a_2\in\mathbb R\}\)。
+对任意 \(f=a_0+a_1x+a_2x^2\) 和 \(g=b_0+b_1x+b_2x^2\)，定义内积
+\((f,g)=a_0b_0+a_1b_1+a_2b_2\)。定义变换
+\[
+ T(f)=(a_1-a_2)+(a_0-a_2)x+(a_0-a_1)x^2.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(T\) 是 \(\mathbb R[x]_3\) 上的线性变换。
+\item 求 \(T\) 在基 \(1,x,x^2\) 下的矩阵。
+\item 求 \(\ker T\) 及其正交补的维数和一组标准正交基。
+\end{enumerate}
+\item[8.] 设 \(A,B\) 均为 \(n\) 阶实对称矩阵，其中 \(A\) 正定，\(B\) 幂零。证明 \(|A+2022B|=|A|\)。
+\item[9.] 设 \(A\) 为 \(n\) 阶实可逆矩阵。证明存在正交矩阵 \(Q\) 和对角线元素大于零的上三角矩阵 \(R\)，使得 \(A=QR\)，且分解唯一。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 按排列展开，选取任意一个非对角位置即依次迫使所有行选取循环位置。因此只有恒等排列和一个 \(n\) 循环有贡献，
+\(D_n=\prod_{i=1}^n a_i+(-1)^{n-1}\prod_{i=1}^n b_i\)。
+\item[2.] 由有限等比恒等式，\((2E-A)^{-1}=\sum_{j=0}^{k-1}2^{-j-1}A^j\)，其中 \(A^0=E\)。
+\item[3.] 第四个系数行等于第二行加两倍第一行，故须 \(b=a+2\)。此时令 \(x_5=t,x_4=s\)，前三式给出全部解
+\[
+ u+s v+t w,\quad
+ u=(-\tfrac12,a,\tfrac32-a,0,0)^T,\quad
+ v=(0,0,-1,1,0)^T,\quad w=(2,0,-3,0,1)^T.
+\]
+\(u,u+v,u+w\) 均为解且线性无关，因为 \(v,w\) 独立，而第一行系数向量作用于 \(u\) 得 \(1\)、作用于 \(v,w\) 得 \(0\)。这三向量张成所有解的线性包。若 \(b\ne a+2\)，无解。
+\item[4.] 左上块给出特征值 \(-2\)，故 \(y=-2\)。右下二阶块特征值为 \(-1,2\)，其迹为 \(1\)，得 \(x=0\)，此时行列式确为 \(-2\)。三个特征值互异，矩阵可对角化。利用在 \(-2,-1,2\) 上取值分别为 \(2^{100},1,2^{100}\) 的插值多项式，得
+\[
+ A^{100}=2^{100}E+\frac{2^{100}-1}{3}(A^2-4E)
+ =2^{100}E+\frac{2^{100}-1}{3}
+ \begin{pmatrix}0&0&0\\2&-2&2\\-1&1&-1\end{pmatrix}.
+\]
+\item[5.] \(B+2E\) 与下列矩阵相似
+\[
+ C=A^*+2E=\begin{pmatrix}x&0&0\\4&0&4\\2-3x&2&2-2x\end{pmatrix}.
+\]
+特征值为 \(x\) 及二次方程 \(\lambda^2-(2-2x)\lambda-8=0\) 的两根。对每个特征值 \(\lambda\)，全部特征向量为
+\[
+ P^{-1}(c,u,\lambda u/4-c)^T\ne0,
+ \qquad
+ (x-\lambda)c=0,\quad
+ (\lambda-x)c+\left(2+\frac{(2-2x-\lambda)\lambda}{4}\right)u=0.
+\]
+这由 \(C-\lambda E\) 的第二行消去第三个分量后得到，也涵盖 \(x\) 与二次方程根重合的情形。
+\item[6.] \(W_1\) 是迹映射的核，\(W_2=\operatorname{span}\{E_3\}\)，均为子空间。
+用 \(E_{ij}\) 表示矩阵单位，\(W_1\) 的一组基为 \(E_{11}-E_{33},E_{22}-E_{33},E_{ij}+E_{ji}\ (1\le i<j\le3)\)，维数为 \(5\)。\(W_2\) 的基为 \(E_3\)，维数为 \(1\)。每个 \(A\) 唯一分解为
+\[
+ (A-\tfrac{\operatorname{tr} A}{3}E_3)+\tfrac{\operatorname{tr} A}{3}E_3,
+\]
+因为倍数单位矩阵迹为零时只能是零矩阵。
+\item[7.] 各输出系数是输入系数的线性组合，故 \(T\) 线性。其矩阵为
+\(\begin{pmatrix}0&1&-1\\1&0&-1\\1&-1&0\end{pmatrix}\)。
+核由 \(a_0=a_1=a_2\) 确定，维数为 \(1\)，标准正交基为
+\(\{(1+x+x^2)/\sqrt3\}\)。正交补维数为 \(2\)，标准正交基可取
+\(\{(1-x)/\sqrt2,(1+x-2x^2)/\sqrt6\}\)。
+\item[8.] \(B\) 实对称，故正交相似于对角矩阵。其幂零性迫使所有特征值为零，因而 \(B=O\)，结论成立。
+\item[9.] 对 \(A\) 的有序列向量作 Gram--Schmidt 正交化，并以残差的正范数作归一化因子，所得单位列组成 \(Q\)。每列只使用到同序及以前的单位列，且同序系数为正范数，故 \(R=Q^TA\) 满足要求。
+若 \(A=Q_1R_1=Q_2R_2\)，则 \(Q_2^TQ_1=R_2R_1^{-1}\) 同时为正交矩阵和正对角的上三角矩阵。其逆等于其转置，由逆仍上三角可知其为对角矩阵，再由正交性和正对角知其为 \(E\)。
+\end{description}
+\end{document}
+

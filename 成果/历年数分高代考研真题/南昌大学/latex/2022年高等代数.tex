@@ -1,0 +1,96 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% S02 物理第 132 页，第 114 项。参考答案自编。
+\begin{center}
+{\Large\bfseries 南昌大学\quad 2022 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] 设 \(p(x)\) 是域上的非常数多项式。证明 \(p(x)\) 不可约的充要条件是：对任意多项式 \(f(x),g(x)\)，若 \(p(x)\mid f(x)g(x)\)，则 \(p(x)\mid f(x)\) 或 \(p(x)\mid g(x)\)。
+\item[二、] 计算行列式
+\[
+\begin{vmatrix}
+2^n-2 & 2^{n-1}-2 & \cdots & 2^3-2 & 2^2-2\\
+3^n-3 & 3^{n-1}-3 & \cdots & 3^3-3 & 3^2-3\\
+\vdots & \vdots & & \vdots & \vdots\\
+n^n-n & n^{n-1}-n & \cdots & n^3-n & n^2-n
+\end{vmatrix}.
+\]
+\item[三、] 已知非齐次线性方程组
+\[
+\begin{cases}
+x_1+x_2+2x_3+3x_4=1,\\
+x_1+3x_2+6x_3+15x_4=3,\\
+3x_1-x_2-k_1x_3+15x_4=3,\\
+x_1-5x_2-10x_3+12x_4=k_2.
+\end{cases}
+\]
+问 \(k_1,k_2\) 取何值时，方程组有唯一解、无穷多解、无解。有无穷多解时求其一般解。
+\item[四、] 已知矩阵 \(A=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix}\)，且 \(A^*X=A^{-1}+2X\)，求 \(X\)。
+\item[五、] 设 \(A=(a_{ij})\) 为 \(n\) 阶实矩阵，证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 若对每个 \(i\) 都有 \(\lvert a_{ii}\rvert>\sum_{j\ne i}\lvert a_{ij}\rvert\)，则 \(\det A\ne0\)。
+\item 若对每个 \(i\) 都有 \(a_{ii}>\sum_{j\ne i}\lvert a_{ij}\rvert\)，则 \(\det A>0\)。
+\end{enumerate}
+\item[六、] 设 \(m\times n\) 矩阵 \(A\) 的秩为 \(r\)，证明存在列满秩矩阵 \(P\) 与行满秩矩阵 \(Q\)，使得 \(A=PQ\)。
+\item[七、] 证明 \(\dim V_1+\dim V_2=\dim(V_1\cap V_2)+\dim(V_1+V_2)\)，其中 \(V_1,V_2\) 为同一线性空间的有限维子空间。
+\item[八、] 设 \(\varepsilon_1,\varepsilon_2,\varepsilon_3\) 是复数域上线性空间 \(V\) 的一组基，线性变换 \(\sigma\) 在该基下的矩阵为
+\[
+J=\begin{pmatrix}2&0&0\\1&2&0\\0&0&-1\end{pmatrix}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 写出 \(J\) 的初等因子组和不变因子组。
+\item 已知 \(\xi=c_1\varepsilon_1+c_2\varepsilon_2\)，求 \(\sigma(\xi)\) 在该基下的坐标。
+\item 证明 \(L(\varepsilon_1,\varepsilon_2)\) 是 \(\sigma\) 的不变子空间，且 \(V=L(\varepsilon_1,\varepsilon_2)\oplus L(\varepsilon_3)\)。
+\end{enumerate}
+\item[九、] 设实二次型 \(f(x_1,x_2,x_3)=2x_1^2+tx_2^2+3x_3^2+4x_1x_2-4x_1x_3-8x_2x_3\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 写出二次型的矩阵 \(A\)，并说明 \(t\) 取何值时 \(A\) 正定。
+\item 当 \(t=5\) 时，求正交矩阵 \(T\)，作非退化线性变换 \(X=TY\) 使 \(f\) 化为标准型。
+\end{enumerate}
+\item[十、] 已知 \(A\) 为 \(n\) 阶正定矩阵，\(B\) 为 \(n\) 阶实反对称矩阵，证明 \(\det(A+B)\ge\det A\)。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 若 \(p\) 不可约且 \(p\nmid f\)，则 \((p,f)=1\)，故存在多项式 \(u,v\) 使 \(up+vf=1\)。乘以 \(g\) 后，由 \(p\mid fg\) 得 \(p\mid g\)。反之，若 \(p=fg\) 可约，可取 \(f,g\) 的次数均介于 \(0\) 与 \(\deg p\) 之间。此时 \(p\mid fg\)，且 \(p\) 不能整除其中任一因子，矛盾。
+\item[二、] 第 \(x\) 行（\(x=2,\ldots,n\)）提出公因子 \(x(x-1)\)。余下第 \(k\) 次幂所在列的元素为 \(1+x+\cdots+x^{k-2}\)。将列倒序后，各列依次为 \(0,1,\ldots,n-2\) 次首一多项式的取值，经列消元即为 Vandermonde 行列式。因此原式为
+\[
+(-1)^{(n-1)(n-2)/2}\prod_{x=2}^n x(x-1)
+\prod_{2\le i<j\le n}(j-i)
+= (-1)^{(n-1)(n-2)/2}\prod_{j=1}^n j!.
+\]
+\item[三、] 前两式给出 \(x_2+2x_3+6x_4=1\) 和 \(x_1=3x_4\)。代入后两式得
+\[
+(2-k_1)x_3+30x_4=4,\qquad 45x_4=k_2+5.
+\]
+当 \(k_1\ne2\) 时必有唯一解。当 \(k_1=2\) 时，必须有 \(x_4=2/15\)，即 \(k_2=1\)。此时一般解为
+\[
+(x_1,x_2,x_3,x_4)=(2/5,\,1/5-2s,\,s,\,2/15),\quad s\in\mathbb R.
+\]
+当 \(k_1=2,\ k_2\ne1\) 时无解。
+\item[四、] 由 \(\det A=4\) 和 \(AA^*=4I\)，原式左乘 \(A\) 得 \((4I-2A)X=I\)。直接相乘可验证
+\[
+(4I-2A)^{-1}=\frac14\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix},
+\]
+故右边的矩阵即 \(X\)。
+\item[五、] （1）若 \(Ax=0\) 且 \(x\ne0\)，取 \(\lvert x_i\rvert=\max_j\lvert x_j\rvert>0\)，则由第 \(i\) 行
+\(\lvert a_{ii}\rvert\lvert x_i\rvert\le\sum_{j\ne i}\lvert a_{ij}\rvert\lvert x_i\rvert\)，矛盾。（2）设 \(D=\operatorname{diag}(a_{11},\ldots,a_{nn})\)。对 \(s\in[0,1]\)，矩阵 \(D+s(A-D)\) 始终严格行对角占优，故行列式连续且始终非零。由 \(\det D>0\) 得 \(\det A>0\)。
+\item[六、] 从 \(A\) 的列中取 \(r\) 个极大线性无关列组成 \(P\)。把每一列在这组基下的坐标排成 \(Q\)，即有 \(A=PQ\)。\(Q\) 中对应所选列的子矩阵为单位阵，故 \(Q\) 行满秩。
+\item[七、] 映射 \(V_1\times V_2\to V_1+V_2,\ (u,v)\mapsto u+v\) 满射，核由 \((w,-w)\) 组成，其中 \(w\in V_1\cap V_2\)。由秩与零度公式得所求等式。
+\item[八、] （1）大小为 \(2\) 的特征值 \(2\) 的 Jordan 块和大小为 \(1\) 的特征值 \(-1\) 的块，给出初等因子 \((\lambda-2)^2,\lambda+1\)。它们互素，故不变因子为 \(1,1,(\lambda-2)^2(\lambda+1)\)。
+（2）由 \(J(c_1,c_2,0)^{\mathsf T}\) 得坐标 \((2c_1,c_1+2c_2,0)^{\mathsf T}\)。
+（3）上述坐标的第三分量为零，故前两个基向量的张成空间不变。三个基向量线性无关且张成 \(V\)，所以给定分解为直和。
+\item[九、] （1）\(A=\begin{pmatrix}2&2&-2\\2&t&-4\\-2&-4&3\end{pmatrix}\)，顺序主子式为 \(2,2t-4,2t-12\)。由 Sylvester 判据，\(A\) 正定当且仅当 \(t>6\)。
+（2）取 \(v_1=(-2,1,0)^{\mathsf T}\)，则 \(Av_1=v_1\)。在正交补的标准正交基 \((1,2,0)^{\mathsf T}/\sqrt5,(0,0,1)^{\mathsf T}\) 下，限制矩阵为 \(\begin{pmatrix}6&-2\sqrt5\\-2\sqrt5&3\end{pmatrix}\)，特征值为 \(\lambda_\pm=(9\pm\sqrt{89})/2\)。相应特征向量可取 \(v_\pm=(2,4,6-\lambda_\pm)^{\mathsf T}\)。将 \(v_1,v_+,v_-\) 分别单位化后按列排成 \(T\)，得到 \(f=y_1^2+\lambda_+y_2^2+\lambda_-y_3^2\)。
+\item[十、] 令 \(C=A^{-1/2}BA^{-1/2}\)。\(C\) 为实反对称矩阵，正交相似于由 \(\begin{pmatrix}0&-a\\a&0\end{pmatrix}\) 及零块组成的块对角矩阵，故 \(\det(I+C)=\prod_a(1+a^2)\ge1\)。由 \(A+B=A^{1/2}(I+C)A^{1/2}\) 即得结论。
+\end{description}
+\end{document}
+

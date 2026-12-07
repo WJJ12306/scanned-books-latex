@@ -1,0 +1,110 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+\begin{document}
+% S02 物理页 133–134，第 115 项。
+\begin{center}
+{\Large\bfseries 南昌大学\quad 2023 年\quad 高等代数}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[一、] （15 分）设
+\[
+ f(x)=x^4+3x^3-x^2-4x-3,\qquad g(x)=3x^3+10x^2+2x-3.
+\]
+求 \((f(x),g(x))\)，并求 \(u(x),v(x)\) 使得 \((f(x),g(x))=u(x)f(x)+v(x)g(x)\)。
+\item[二、] （15 分）设
+\[
+g(y)=\begin{vmatrix}
+y&0&0&0&\cdots&0&1\\
+y^2&2&0&0&\cdots&0&1\\
+y^3&3&3&0&\cdots&0&1\\
+\vdots&\vdots&\vdots&\vdots&&\vdots&\vdots\\
+y^n&n&\binom n2&\binom n3&\cdots&\binom n{n-1}&1\\
+y^{n+1}&n+1&\binom{n+1}2&\binom{n+1}3&\cdots&\binom{n+1}{n-1}&1
+\end{vmatrix}.
+\]
+求 \(g(y+1)-g(y)\)。
+\item[三、] （15 分）设矩阵
+\[
+ A=\begin{pmatrix}
+ a_{11}&a_{12}&\cdots&a_{1n}\\
+ a_{21}&a_{22}&\cdots&a_{2n}\\
+ \vdots&\vdots&&\vdots\\
+ a_{(n-1)1}&a_{(n-1)2}&\cdots&a_{(n-1)n}
+ \end{pmatrix}
+\]
+的行向量是线性方程 \(x_1+x_2+\cdots+x_n=0\) 的解。令 \(M_i\) 表示 \(A\) 中划掉第 \(i\) 列所得的 \(n-1\) 阶行列式。
+\begin{enumerate}[label=(\arabic*)]
+\item 证明 \(\sum_{i=1}^{n}(-1)^iM_i=0\) 的充要条件是 \(A\) 的行向量组不是 \(x_1+x_2+\cdots+x_n=0\) 的基础解系。
+\item 令 \(\sum_{i=1}^{n}(-1)^iM_i=1\)，求 \(M_i\)。
+\end{enumerate}
+\item[四、] （15 分）设 \(n\times n\) 矩阵
+\[
+ A=\begin{pmatrix}
+ 0&0&0&\cdots&0&1\\
+ 1&0&0&\cdots&0&0\\
+ 0&1&0&\cdots&0&0\\
+ \vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
+ 0&0&0&\cdots&0&0\\
+ 0&0&0&\cdots&1&0
+ \end{pmatrix}.
+\]
+求 \(A\) 的不变因子、初等因子及复数域上的 Jordan 标准形。
+\item[五、] （15 分）设 \(A\) 为实对称矩阵，\(B\) 为半正定矩阵，且 \(|A+\mathrm i B|=0\)。证明：
+\begin{enumerate}[label=(\arabic*)]
+\item 方程组 \(AX=0,\ BX=0\) 有非零实解。
+\item \(|A|=|B|=0\)。
+\end{enumerate}
+\item[六、] （15 分）设 \(n\) 阶矩阵 \(A\) 的特征多项式为 \((\lambda-1)^n\)。证明对任意整数 \(k\)（\(2\le k\le n\)），\(A\) 与 \(A^k\) 相似。
+\item[七、] （15 分）设 \(P\) 是数域，\(\sigma\) 是 \(P\) 上 \(n\) 维线性空间 \(V\) 的线性变换，\(m(x)\) 是 \(\sigma\) 的最小多项式。证明对任意 \(f(x)\in P[x]\)，若 \((f(x),m(x))=d(x)\)，则 \(f(\sigma)\) 的秩等于 \(d(\sigma)\) 的秩。
+\item[八、] （15 分）设 \(f(x),g(x)\) 为数域 \(P\) 上互素的多项式，\(M\in P^{n\times n}\)，\(A=f(M)\)，\(B=g(M)\)。证明方程组 \(ABX=0\) 的解空间是方程组 \(AX=0\) 与 \(BX=0\) 的解空间的直和。
+\item[九、] （15 分）设矩阵
+\[
+ A=\begin{pmatrix}0&1&1&-1\\1&0&-1&1\\1&-1&0&1\\-1&1&1&0\end{pmatrix}.
+\]
+求正交矩阵 \(U\) 满足 \(|U|=1\)，且使 \(U^TAU\) 成对角形。
+\item[十、] （15 分）设 \(A\) 是 \(n\) 阶正定矩阵，\(B\) 是 \(n\) 阶半正定矩阵。若 \(|(1-\lambda)A+B|=0\) 的根全大于 \(1\)，证明 \(B\) 为正定矩阵。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[一、] 两式均含因子 \(x+3\)。直接展开得
+\[
+ \left(\frac{3x}{5}-1\right)f(x)+\frac{-x^2+2x}{5}g(x)=x+3.
+\]
+故首一最大公因式为 \(x+3\)，上式的两个系数即为所求。
+\item[二、] 按首列的线性性，所求是把首列第 \(i\) 项换成 \(h_i=(y+1)^i-y^i\) 所得的行列式。把最后一行换成原各行的线性组合，系数为 \((-1)^{n+1-i}\binom n{i-1}\)（\(1\le i\le n+1\)）。末行自身系数为 \(1\)，故行列式不变。除首列外，各列都是 \(i\) 的次数小于 \(n\) 的多项式，其 \(n\) 阶差分为零。由二项式定理，
+\[
+ \sum_{i=1}^{n+1}(-1)^{n+1-i}\binom n{i-1}z^i=z(z-1)^n,
+\]
+故末行首项为 \((y+1)y^n-y(y-1)^n\)。沿末行展开，余子式的列按 \(1,\binom i1,\ldots,\binom i{n-1}\) 排列时，行列式为 \(1\)，因为由下往上逐行减去上一行后得到单位对角的上三角矩阵。将常数列从末列移到首列的符号为 \((-1)^{n-1}\)，与展开符号 \((-1)^n\) 相乘得 \(-1\)。因此所求为
+\[
+ y(y-1)^n-(y+1)y^n.
+\]
+\item[三、] 令 \(w=((-1)^1M_1,\ldots,(-1)^nM_n)^T\)。把任一行重复接入 \(A\) 并展开得 \(Aw=0\)，且 \(A\mathbf 1=0\)。若 \(\operatorname{rank}A=n-1\)，则 \(w\ne0\) 且 \(w=c\mathbf 1\)，故分量和 \(nc\ne0\)。若秩低于 \(n-1\)，则各 \(M_i=0\)。行向量是基础解系恰当秩为 \(n-1\)，由此得（1）。在（2）中 \(nc=1\)，故 \(M_i=(-1)^i/n\)。
+\item[四、] \(A^ke_1=e_{k+1}\)（\(0\le k<n\)），且 \(A^n=I\)，故最小多项式及特征多项式均为 \(x^n-1\)。不变因子是 \(n-1\) 个 \(1\) 和 \(x^n-1\)。令 \(\omega=e^{2\pi\mathrm i/n}\)，初等因子为 \(x-\omega^j\)（\(0\le j<n\)），复 Jordan 形为 \(\operatorname{diag}(1,\omega,\ldots,\omega^{n-1})\)。
+\item[五、] 取非零复列向量 \(z\) 使 \((A+\mathrm i B)z=0\)。由 \(z^*Az,z^*Bz\) 均为实数，得 \(z^*Bz=0\)。把 \(B\) 正交对角化，利用其特征值非负知 \(Bz=0\)，进而 \(Az=0\)。取 \(z\) 非零的实部或虚部作为共同实零向量，即得（1）；两矩阵因此均奇异，得到（2）。
+\item[六、] 令 \(N=A-I\)，则 \(N\) 幂零且
+\(A^k-I=N(kI+\binom k2N+\cdots+N^{k-1})\)。括号中矩阵可逆且与 \(N\) 交换，故对每个 \(j\ge1\)，两幂零矩阵 \(A^k-I\) 与 \(N\) 的 \(j\) 次幂零度相同。幂零 Jordan 块由这些零度决定，所以 \(A^k\sim A\)。
+\item[七、] 由 \(d\mid f\) 得 \(\ker d(\sigma)\subseteq\ker f(\sigma)\)。又由 Bézout 等式 \(d=uf+vm\) 及 \(m(\sigma)=0\) 得反向包含。两核相同，故秩相同。
+\item[八、] 取 \(u,v\) 使 \(uf+vg=1\)，于是 \(u(M)A+v(M)B=I\)。两核的交为零。对 \(X\in\ker(AB)\)，分解 \(X=v(M)BX+u(M)AX\)，由于这些矩阵两两交换，两项依次落在 \(\ker A,\ker B\)。反向包含也由 \(AB=BA\) 立即得到。
+\item[九、] 取
+\[
+ U=\frac12\begin{pmatrix}
+ 1&1&1&-1\\1&1&-1&1\\1&-1&1&1\\1&-1&-1&-1
+ \end{pmatrix}.
+\]
+各列两两正交且长度为 \(1\)，展开得 \(\det U=1\)。四列对应特征值 \(1,1,1,-3\)，故 \(U^TAU=\operatorname{diag}(1,1,1,-3)\)。
+\item[十、] 令 \(C=A^{-1/2}BA^{-1/2}\)。原方程的根是 \(I+C\) 的特征值，因为
+\[
+ (1-\lambda)A+B=A^{1/2}\big((1-\lambda)I+C\big)A^{1/2}.
+\]
+根全大于 \(1\)，故 \(C\) 的特征值全正。因 \(C\) 对称，\(C\) 正定，其合同矩阵 \(B=A^{1/2}CA^{1/2}\) 也正定。
+\end{description}
+\end{document}

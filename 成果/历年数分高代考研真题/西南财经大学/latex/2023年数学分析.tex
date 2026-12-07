@@ -1,0 +1,54 @@
+\documentclass[UTF8,a4paper,11pt]{ctexart}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,mathrsfs,enumitem,graphicx}
+\allowdisplaybreaks[1]
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{2em}
+\setlist[description]{leftmargin=4.7em,labelsep=.6em}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries 西南财经大学\quad 2023 年\quad 数学分析}
+\end{center}
+\section*{试题}
+\begin{description}
+\item[1.] （20 分）求极限 \(\displaystyle\lim_{x\to0}\frac{\int_0^x t\cos t\,\mathrm dt-1+\cos x}{\sqrt{1+x\tan x}-\sqrt{1+x\sin x}}\)。
+\item[2.] （20 分）求级数 \(\displaystyle\sum_{n=0}^{\infty}\frac{n^2+1}{(1/2)^n n!}x^n\) 的和函数。
+\item[3.] （20 分）设 \(f(x)\) 在 \([0,1]\) 上二阶可导，且 \(f(0)=f(1)=0\)。试证明存在 \(\xi\in(0,1)\)，使得 \(f''(\xi)=\dfrac{2f'(\xi)}{1-\xi}\)。
+\item[4.] （15 分）已知 \(x+y-z=e^z,\ xe^x=\tan t,\ y=\cos t\)，求
+\(\left.\dfrac{\mathrm dx}{\mathrm dt}\right|_{t=0}\)、
+\(\left.\dfrac{\mathrm dy}{\mathrm dt}\right|_{t=0}\)、
+\(\left.\dfrac{\mathrm d^2z}{\mathrm dt^2}\right|_{t=0}\)。
+\item[5.] （20 分）计算二重积分
+\[
+\iint_D r^2\sin\theta\sqrt{1-r^2\cos 2\theta}\,\mathrm dr\,\mathrm d\theta,\qquad
+D=\{0\le r\le\sec\theta,\ 0\le\theta\le\pi/4\}.
+\]
+\item[6.] （20 分）证明 \(\displaystyle\lim_{(x,y)\to(0,0)}x^y\) 不存在，其中 \(x>0,\ y>0\)。
+\item[7.] （20 分）求 \(u=ax^2+by^2+cz^2\)（\(a,b,c>0\)）在条件 \(x+y+z=1\) 下的最小值。
+\item[8.] （15 分）判断反常积分 \(\displaystyle\int_0^{+\infty}\frac{\sin(x+1/x)}{x^p}\,\mathrm dx\) 的敛散性。
+\end{description}
+\clearpage
+\section*{参考答案}
+\begin{description}
+\item[1.] 分子为 \(x\sin x+2\cos x-2=-x^4/12+O(x^6)\)。
+分母有理化后，分子为 \(x(\tan x-\sin x)=x^4/2+O(x^6)\)，分母趋于 \(2\)。故原极限为 \(-1/3\)。
+\item[2.] 令 \(t=2x\)，用 \(n^2=n(n-1)+n\) 拆项，得到 \((t^2+t+1)e^t=(4x^2+2x+1)e^{2x}\)，对所有实数 \(x\) 成立。
+\item[3.] 罗尔定理给出 \(c\in(0,1)\) 使 \(f'(c)=0\)。函数 \(g(x)=(1-x)^2f'(x)\) 满足 \(g(c)=g(1)=0\)。再用罗尔定理，得 \(g'(\xi)=0\)，化简即得所证等式。
+\item[4.] 在 \(t=0\) 有 \(x=0,\ y=1,\ z=0\)，且两处隐式关系对各自未知量的导数均非零。对 \(xe^x=\tan t\) 求导两次，得 \(x'(0)=1,\ x''(0)=-2\)。直接得到 \(y'(0)=0,\ y''(0)=-1\)。又 \(x'+y'=(1+e^z)z'\)，故 \(z'(0)=1/2\)。再求导得 \(-3=2z''(0)+1/4\)，所以 \(z''(0)=-13/8\)。
+\item[5.] 令 \(x=r\cos\theta,\ y=r\sin\theta\)，区域变为 \(0\le y\le x\le 1\)，积分变为
+\[
+\int_0^1\int_0^x y\sqrt{1-x^2+y^2}\,\mathrm dy\,\mathrm dx
+=\frac13\int_0^1[1-(1-x^2)^{3/2}]\,\mathrm dx
+=\frac13-\frac{\pi}{16}.
+\]
+最后一步用 \(x=\sin t\) 及 \(\int_0^{\pi/2}\cos^4t\,\mathrm dt=3\pi/16\)。
+\item[6.] 取 \(x=e^{-n}\)。沿 \(y=1/n\) 时 \(x^y=e^{-1}\)，沿 \(y=2/n\) 时 \(x^y=e^{-2}\)，所以极限不存在。
+\item[7.] 柯西不等式给出 \(1\le u(a^{-1}+b^{-1}+c^{-1})\)。取
+\((x,y,z)=(a^{-1},b^{-1},c^{-1})/(a^{-1}+b^{-1}+c^{-1})\) 即取等号，故最小值为 \((a^{-1}+b^{-1}+c^{-1})^{-1}\)。
+\item[8.] 对充分大的 \(x\)，令 \(t=x+1/x\)，则权重 \(x^{-p}/(1-x^{-2})\) 渐近于 \(t^{-p}\)。当 \(p>0\) 时权重最终单调趋零，由狄利克雷判别法收敛。当 \(p\le0\) 时，在 \([2k\pi+\pi/6,2k\pi+5\pi/6]\) 上的积分不趋于零，由柯西准则发散。逐周期估计绝对值积分得无穷远处绝对收敛当且仅当 \(p>1\)。
+ 
+在零端先令 \(s=1/x\)，所得尾积分的被积函数为 \(s^{p-2}\sin(s+1/s)\)。以上结论给出零端收敛当且仅当 \(p<2\)，绝对收敛当且仅当 \(p<1\)。因此 \(0<p<2\) 时条件收敛，其余情形发散。
+\end{description}
+\end{document}
